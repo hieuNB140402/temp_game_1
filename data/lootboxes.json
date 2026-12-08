@@ -1,0 +1,50 @@
+{
+  "lootboxes": [
+    {
+      "id": "box_standard",
+      "name": "Ironbound Chest",
+      "cost": {
+        "currency": "standardKeys",
+        "amount": 1
+      },
+      "fallbackCost": {
+        "currency": "gold",
+        "amount": 500
+      },
+      "dailyAdFreeLimit": 2,
+      "adCooldownSeconds": 14400,
+      "dropWeights": {
+        "COMMON": 72,
+        "RARE": 25,
+        "EPIC": 3
+      },
+      "pityConfig": {
+        "guaranteedRarity": "RARE",
+        "maxPulls": 10
+      }
+    },
+    {
+      "id": "box_golden",
+      "name": "Reliquary Golden Chest",
+      "cost": {
+        "currency": "goldenKeys",
+        "amount": 1
+      },
+      "fallbackCost": {
+        "currency": "gems",
+        "amount": 150
+      },
+      "dailyAdFreeLimit": 0,
+      "adCooldownSeconds": 0,
+      "dropWeights": {
+        "COMMON": 25,
+        "RARE": 60,
+        "EPIC": 15
+      },
+      "pityConfig": {
+        "guaranteedRarity": "EPIC",
+        "maxPulls": 10
+      }
+    }
+  ]
+}

@@ -1,0 +1,296 @@
+class_name BattleFSM
+extends Node
+## Decoupled 11-state Turn-Based + Real-Time Parry/Dodge combat FSM (deliberate pacing, no QTE).
+
+enum State {
+	BATTLE_INIT, TURN_START, PLAYER_DECISION, PLAYER_ACTION,
+	ENEMY_TELEGRAPH, ENEMY_HIT_RESOLVE, PLAYER_COUNTERATTACK,
+	POST_ACTION_CHECK, REVIVE_PROMPT, BATTLE_VICTORY, BATTLE_DEFEAT,
+}
+
+const PLAYER_IMPACT_MS: int = 340
+const PLAYER_ACTION_DURATION_MS: int = 850
+const ENEMY_TELEGRAPH_HOLD_MS: int = 450
+const COUNTER_IMPACT_MS: int = 260
+const COUNTER_DURATION_MS: int = 750
+const PARRY_BREAK_DAMAGE: int = 20
+
+@export var auto_process: bool = true
+var current_state: State = State.BATTLE_INIT
+var timing: TimingController = TimingController.new()
+var hero_data: Dictionary = {}
+var player_stats: Dictionary = {}
+var stage_data: Dictionary = {}
+var enemy_data: Dictionary = {}
+var active_attack: Dictionary = {}
+var waves: Array = []
+var wave_index: int = 0
+var player_hp: int = 1
+var player_max_hp: int = 1
+var player_ap: int = 3
+var player_max_ap: int = 9
+var enemy_hp: int = 1
+var enemy_max_hp: int = 1
+var enemy_break: int = 0
+var enemy_max_break: int = 100
+var enemy_phase: int = 1
+var is_player_turn: bool = true
+var hit_index: int = 0
+var all_hits_parried: bool = true
+var revive_used: bool = false
+var force_crit_override: int = -1
+
+var _active_skill: Dictionary = {}
+var _state_elapsed_ms: int = 0
+var _stunned: Dictionary = {"player": false, "enemy": false}
+var _statuses: Dictionary = {"player": [], "enemy": []}
+var _flags: Dictionary = {"impactDone": false, "hitCue": false, "strikeCue": false, "committed": false}
+
+func _process(delta: float) -> void:
+	if auto_process:
+		step_combat(int(round(delta * 1000.0)))
+
+func change_state(next_state: State) -> void:
+	current_state = next_state
+	_state_elapsed_ms = 0
+	_autoload("EventBus").emit_signal("battle_state_changed", int(next_state))
+
+func start_battle(hero_id: String, chapter: int, stage: int) -> void:
+	change_state(State.BATTLE_INIT)
+	var dm: Node = _autoload("DataManager")
+	var loaded: Dictionary = CombatFormula.load_hero_combat_stats(dm, _autoload("InventoryManager"), hero_id)
+	hero_data = loaded["hero"]
+	player_stats = loaded["stats"]
+	stage_data = dm.call("get_stage", chapter, stage)
+	player_max_hp = int(player_stats["maxHp"])
+	player_hp = player_max_hp
+	player_max_ap = int(player_stats["maxAp"])
+	player_ap = int(player_stats["startAp"])
+	_stunned = {"player": false, "enemy": false}
+	_statuses = {"player": [], "enemy": []}
+	revive_used = false
+	_flags["committed"] = false
+	waves = stage_data.get("waves", [])
+	wave_index = 0
+	_spawn_wave(0)
+	_autoload("EventBus").emit_signal("unit_hp_changed", true, player_hp, player_max_hp)
+	_autoload("EventBus").emit_signal("player_ap_changed", player_ap, player_max_ap)
+	is_player_turn = true
+	_enter_turn_start()
+
+func submit_player_action(skill_id: String) -> bool:
+	if current_state != State.PLAYER_DECISION:
+		return false
+	if skill_id != str(hero_data.get("basicAttackId", "")) and not hero_data.get("skillIds", []).has(skill_id):
+		return false
+	var skill: Dictionary = _autoload("DataManager").call("get_skill", skill_id)
+	var ap_cost: int = int(skill.get("apCost", 0))
+	if skill.is_empty() or player_ap < ap_cost:
+		return false
+	_set_player_ap(player_ap - ap_cost + int(skill.get("apGain", 0)))
+	_active_skill = skill
+	_flags["impactDone"] = false
+	change_state(State.PLAYER_ACTION)
+	_autoload("EventBus").emit_signal("player_action_started", str(skill.get("name", "")), false)
+	return true
+
+func submit_defense_tap(action: String) -> Dictionary:
+	var hits: Array = active_attack.get("hits", [])
+	if current_state != State.ENEMY_HIT_RESOLVE or hit_index >= hits.size():
+		return {"accepted": false}
+	var hit: Dictionary = hits[hit_index]
+	var res: Dictionary = timing.submit_defense_tap(action, hit, _state_elapsed_ms)
+	var outcome: String = str(res.get("result", ""))
+	if not bool(res.get("accepted", false)) or outcome == "MISS_WINDOW":
+		return res
+	var bus: Node = _autoload("EventBus")
+	if outcome == "PARRY":
+		_set_player_ap(player_ap + 1)
+		_damage_enemy_break(PARRY_BREAK_DAMAGE)
+		bus.emit_signal("defense_resolved", "PARRY", 0)
+		bus.emit_signal("hit_stop_requested", 0.06, 0.05)
+		bus.emit_signal("camera_shake_requested", 10.0, 0.12)
+	elif outcome == "PERFECT_DODGE" or outcome == "DODGE":
+		all_hits_parried = false
+		if outcome == "PERFECT_DODGE":
+			_set_player_ap(player_ap + 1)
+		bus.emit_signal("defense_resolved", outcome, 0)
+	else:
+		_apply_enemy_hit_to_player(hit)
+	_advance_enemy_hit_or_finish()
+	return res
+
+func resolve_revive(accepted: bool) -> void:
+	if current_state != State.REVIVE_PROMPT:
+		return
+	if not accepted:
+		change_state(State.BATTLE_DEFEAT)
+		return
+	revive_used = true
+	player_hp = maxi(1, roundi(float(player_max_hp) * 0.5))
+	(_statuses["player"] as Array).clear()
+	is_player_turn = true
+	_autoload("EventBus").emit_signal("unit_hp_changed", true, player_hp, player_max_hp)
+	_enter_turn_start()
+
+func commit_victory_rewards(double_loot: bool) -> Dictionary:
+	if current_state != State.BATTLE_VICTORY or bool(_flags["committed"]):
+		return {}
+	_flags["committed"] = true
+	return CombatFormula.commit_victory_to_save(_autoload("SaveManager"), stage_data, double_loot)
+
+func step_combat(delta_ms: int) -> void:
+	if delta_ms <= 0:
+		return
+	_state_elapsed_ms += delta_ms
+	match current_state:
+		State.PLAYER_ACTION:
+			_step_action_timeline(_active_skill, PLAYER_IMPACT_MS, PLAYER_ACTION_DURATION_MS)
+		State.ENEMY_TELEGRAPH:
+			if _state_elapsed_ms >= ENEMY_TELEGRAPH_HOLD_MS:
+				_begin_enemy_hit_resolve()
+		State.ENEMY_HIT_RESOLVE:
+			_process_enemy_hit_timeline()
+		State.PLAYER_COUNTERATTACK:
+			_step_action_timeline(_active_skill, COUNTER_IMPACT_MS, COUNTER_DURATION_MS)
+
+func _enter_turn_start() -> void:
+	change_state(State.TURN_START)
+	_tick_active_statuses()
+	if player_hp <= 0 or enemy_hp <= 0:
+		_enter_post_action_check(); return
+	var key: String = "player" if is_player_turn else "enemy"
+	if bool(_stunned[key]):
+		_stunned[key] = false
+		if not is_player_turn:
+			enemy_break = 0
+			_autoload("EventBus").emit_signal("enemy_break_changed", 0, enemy_max_break)
+		is_player_turn = not is_player_turn
+		_enter_turn_start(); return
+	if is_player_turn:
+		change_state(State.PLAYER_DECISION)
+		_autoload("EventBus").emit_signal("enemy_intent_updated", str(active_attack.get("intentIcon", "SLASH")), active_attack.get("hits", []).size())
+		return
+	hit_index = 0
+	all_hits_parried = true
+	_flags["hitCue"] = false
+	_flags["strikeCue"] = false
+	change_state(State.ENEMY_TELEGRAPH)
+
+func _begin_enemy_hit_resolve() -> void:
+	timing.begin_enemy_combo(int(player_stats["parryWindowMs"]), int(player_stats["dodgeWindowMs"]), 0)
+	change_state(State.ENEMY_HIT_RESOLVE)
+
+func _step_action_timeline(skill: Dictionary, impact_ms: int, duration_ms: int) -> void:
+	if not bool(_flags["impactDone"]) and _state_elapsed_ms >= impact_ms:
+		_flags["impactDone"] = true
+		_resolve_skill_against_enemy(skill, int(skill.get("apGain", 0)) if current_state == State.PLAYER_COUNTERATTACK else 0)
+	if _state_elapsed_ms >= duration_ms:
+		_enter_post_action_check()
+
+func _process_enemy_hit_timeline() -> void:
+	var p: Dictionary = timing.poll_enemy_hit(active_attack.get("hits", []), hit_index, bool(_flags["hitCue"]), bool(_flags["strikeCue"]), _state_elapsed_ms, int(player_stats["parryWindowMs"]), int(player_stats["dodgeWindowMs"]))
+	if bool(p["done"]):
+		_enter_post_action_check(); return
+	if bool(p["fireCue"]):
+		_flags["hitCue"] = true
+		_autoload("EventBus").emit_signal("enemy_telegraph_cue", bool(p["canParry"]), int(p["timeToImpactMs"]))
+	if bool(p["fireStrikeFrame"]):
+		_flags["strikeCue"] = true
+		_autoload("EventBus").emit_signal("enemy_strike_frame_started", bool(p["canParry"]), int(p["activeWindowMs"]))
+	if bool(p["timedOut"]):
+		_apply_enemy_hit_to_player(p["hit"])
+		_advance_enemy_hit_or_finish()
+
+func _advance_enemy_hit_or_finish() -> void:
+	if player_hp > 0 and hit_index + 1 < active_attack.get("hits", []).size():
+		hit_index += 1; _flags["hitCue"] = false; _flags["strikeCue"] = false; return
+	if player_hp > 0 and all_hits_parried:
+		_active_skill = _autoload("DataManager").call("get_skill", str(hero_data.get("counterAttackId", "")))
+		_flags["impactDone"] = false
+		change_state(State.PLAYER_COUNTERATTACK)
+		var bus: Node = _autoload("EventBus")
+		bus.emit_signal("counterattack_triggered")
+		bus.emit_signal("player_action_started", str(_active_skill.get("name", "Counter")), true)
+		bus.emit_signal("hit_stop_requested", 0.06, 0.05)
+		bus.emit_signal("camera_shake_requested", 16.0, 0.15)
+		return
+	_enter_post_action_check()
+
+func _enter_post_action_check() -> void:
+	change_state(State.POST_ACTION_CHECK)
+	if enemy_hp > 0 and enemy_break >= enemy_max_break:
+		_stunned["enemy"] = true
+	if enemy_hp <= 0:
+		if wave_index + 1 < waves.size():
+			wave_index += 1; _spawn_wave(wave_index); is_player_turn = true; _enter_turn_start()
+		else:
+			change_state(State.BATTLE_VICTORY)
+		return
+	if player_hp <= 0:
+		change_state(State.REVIVE_PROMPT if not revive_used else State.BATTLE_DEFEAT); return
+	is_player_turn = not is_player_turn
+	if is_player_turn:
+		active_attack = CombatFormula.roll_weighted_attack(enemy_data.get("attacks", []), enemy_phase)
+	_enter_turn_start()
+
+func _resolve_skill_against_enemy(skill: Dictionary, extra_ap: int) -> void:
+	var res: Dictionary = CombatFormula.resolve_skill_hit(player_stats, skill, enemy_data, enemy_hp, enemy_max_hp, enemy_phase, bool(_stunned["enemy"]), force_crit_override)
+	enemy_hp = int(res["hp"]); enemy_phase = int(res["phase"])
+	if bool(res["phaseChanged"]):
+		active_attack = CombatFormula.roll_weighted_attack(enemy_data.get("attacks", []), enemy_phase)
+	if extra_ap > 0:
+		_set_player_ap(player_ap + extra_ap)
+	_damage_enemy_break(int(skill.get("breakDamage", 0)))
+	for st: Variant in skill.get("statusEffects", []):
+		if typeof(st) == TYPE_DICTIONARY: (_statuses["enemy"] as Array).append(st.duplicate())
+	var bus: Node = _autoload("EventBus")
+	bus.emit_signal("player_action_impact", str(skill.get("name", "")), int(res["damage"]), bool(res["isCrit"]))
+	if bool(res["isCrit"]):
+		bus.emit_signal("hit_stop_requested", 0.05, 0.05)
+		bus.emit_signal("camera_shake_requested", 10.0, 0.12)
+	bus.emit_signal("unit_hp_changed", false, enemy_hp, enemy_max_hp)
+
+func _apply_enemy_hit_to_player(hit: Dictionary) -> void:
+	all_hits_parried = false
+	var res: Dictionary = CombatFormula.resolve_enemy_hit(enemy_data, hit, player_stats, player_hp)
+	player_hp = int(res["hp"])
+	if not (res["status"] as Dictionary).is_empty():
+		(_statuses["player"] as Array).append(res["status"])
+	var bus: Node = _autoload("EventBus")
+	bus.emit_signal("unit_hp_changed", true, player_hp, player_max_hp)
+	bus.emit_signal("defense_resolved", "HIT", int(res["damage"]))
+	bus.emit_signal("camera_shake_requested", 6.0, 0.12)
+
+func _spawn_wave(idx: int) -> void:
+	var rw: Variant = waves[idx] if idx < waves.size() else ""
+	enemy_data = _autoload("DataManager").call("get_enemy", str(rw) if typeof(rw) == TYPE_STRING else str(rw.get("enemyId", "")))
+	var w: Dictionary = CombatFormula.build_enemy_wave(enemy_data)
+	enemy_max_hp = int(w["maxHp"]); enemy_hp = int(w["hp"]); enemy_max_break = int(w["maxBreak"])
+	enemy_break = 0; enemy_phase = 1; _stunned["enemy"] = false
+	(_statuses["enemy"] as Array).clear(); active_attack = w["attack"]
+	_autoload("EventBus").emit_signal("unit_hp_changed", false, enemy_hp, enemy_max_hp)
+	_autoload("EventBus").emit_signal("enemy_break_changed", 0, enemy_max_break)
+
+func _tick_active_statuses() -> void:
+	var key: String = "player" if is_player_turn else "enemy"
+	var list: Array[Dictionary] = []
+	for item: Variant in _statuses[key]: list.append(item)
+	var tick: Dictionary = CombatFormula.tick_status_list(list)
+	_statuses[key] = tick["remaining"]
+	if is_player_turn: player_hp = maxi(0, player_hp - int(tick["dot"]))
+	else: enemy_hp = maxi(0, enemy_hp - int(tick["dot"]))
+	_autoload("EventBus").emit_signal("unit_hp_changed", is_player_turn, player_hp if is_player_turn else enemy_hp, player_max_hp if is_player_turn else enemy_max_hp)
+
+func _set_player_ap(val: int) -> void:
+	player_ap = clampi(val, 0, player_max_ap)
+	_autoload("EventBus").emit_signal("player_ap_changed", player_ap, player_max_ap)
+
+func _damage_enemy_break(amount: int) -> void:
+	var res: Dictionary = CombatFormula.apply_break_damage(enemy_break, enemy_max_break, amount, float(player_stats["breakDamageMult"]))
+	enemy_break = int(res["break"])
+	if bool(res["broken"]): _stunned["enemy"] = true
+	_autoload("EventBus").emit_signal("enemy_break_changed", enemy_break, enemy_max_break)
+
+func _autoload(node_name: String) -> Node:
+	return (Engine.get_main_loop() as SceneTree).root.get_node(node_name)

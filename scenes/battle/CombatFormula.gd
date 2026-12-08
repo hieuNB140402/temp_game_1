@@ -1,0 +1,228 @@
+class_name CombatFormula
+extends RefCounted
+## Pure static combat formulas, hero stat aggregation, defense mitigation, and Break Gauge math.
+
+const STUNNED_DAMAGE_MULTIPLIER: float = 1.30
+const RARITY_STAT_MULT: Dictionary = {"COMMON": 1.0, "RARE": 1.25, "EPIC": 1.60}
+
+
+static func compute_equipment_bonus(item_instance: Dictionary, template: Dictionary) -> Dictionary:
+	if template.is_empty():
+		return {"stats": {}, "passives": {}}
+	var rarity: String = str(item_instance.get("rarity", "COMMON"))
+	var level: int = maxi(1, int(item_instance.get("level", 1)))
+	var rarity_mult: float = float(RARITY_STAT_MULT.get(rarity, 1.0))
+	var base_stats: Dictionary = template.get("baseStats", {})
+	var growth: Dictionary = template.get("statGrowthPerLevel", {})
+	var stats: Dictionary = {}
+	for key: Variant in base_stats.keys():
+		stats[key] = (float(base_stats[key]) + float(growth.get(key, 0.0)) * float(level - 1)) * rarity_mult
+	var passives: Dictionary = template.get("passivesByRarity", {}).get(rarity, {})
+	return {"stats": stats, "passives": passives}
+
+
+static func aggregate_hero_stats(hero_data: Dictionary, gear_bonuses: Array[Dictionary] = []) -> Dictionary:
+	var base: Dictionary = hero_data.get("baseStats", {})
+	var flat_hp: float = float(base.get("maxHp", 100))
+	var flat_atk: float = float(base.get("attack", 10))
+	var flat_def: float = float(base.get("defense", 0))
+	var crit_rate: float = float(base.get("critRate", 0.0))
+	var crit_damage: float = float(base.get("critDamage", 1.5))
+	var start_ap: int = int(base.get("startAp", 3))
+	var max_ap: int = int(base.get("maxAp", 9))
+	var parry_window_ms: int = int(base.get("parryWindowMs", 120))
+	var dodge_window_ms: int = int(base.get("dodgeWindowMs", 200))
+
+	var hp_pct: float = 0.0
+	var atk_pct: float = 0.0
+	var def_pct: float = 0.0
+	var break_bonus: float = 0.0
+
+	for entry: Dictionary in gear_bonuses:
+		var resolved: Dictionary = entry
+		if entry.has("instance") and entry.has("template"):
+			resolved = compute_equipment_bonus(entry["instance"], entry["template"])
+		var stats: Dictionary = resolved.get("stats", {})
+		var passives: Dictionary = resolved.get("passives", {})
+
+		flat_hp += float(stats.get("maxHp", 0.0))
+		flat_atk += float(stats.get("attack", 0.0))
+		flat_def += float(stats.get("defense", 0.0))
+		crit_rate += float(stats.get("critRate", 0.0))
+		crit_damage += float(stats.get("critDamage", 0.0))
+
+		hp_pct += float(passives.get("HP_PERCENT", 0.0))
+		atk_pct += float(passives.get("ATK_PERCENT", 0.0))
+		def_pct += float(passives.get("DEF_PERCENT", 0.0))
+		crit_rate += float(passives.get("CRIT_RATE_BONUS", 0.0))
+		crit_damage += float(passives.get("CRIT_DAMAGE_BONUS", 0.0))
+		parry_window_ms += int(passives.get("PARRY_WINDOW_BONUS_MS", 0))
+		dodge_window_ms += int(passives.get("DODGE_WINDOW_BONUS_MS", 0))
+		start_ap += int(passives.get("START_AP_BONUS", 0))
+		break_bonus += float(passives.get("BREAK_DAMAGE_BONUS", 0.0))
+
+	return {
+		"maxHp": maxi(1, roundi(flat_hp * (1.0 + hp_pct))),
+		"attack": maxi(1, roundi(flat_atk * (1.0 + atk_pct))),
+		"defense": maxi(0, roundi(flat_def * (1.0 + def_pct))),
+		"critRate": clampf(crit_rate, 0.0, 1.0),
+		"critDamage": maxf(1.0, crit_damage),
+		"startAp": clampi(start_ap, 0, max_ap),
+		"maxAp": max_ap,
+		"parryWindowMs": maxi(10, parry_window_ms),
+		"dodgeWindowMs": maxi(10, dodge_window_ms),
+		"breakDamageMult": maxf(0.1, 1.0 + break_bonus),
+	}
+
+
+static func calc_defense_mitigation(target_def: float, ignore_def_ratio: float = 0.0) -> float:
+	var effective_def: float = maxf(0.0, target_def * (1.0 - clampf(ignore_def_ratio, 0.0, 1.0)))
+	return 100.0 / (100.0 + effective_def)
+
+
+static func roll_crit(crit_rate: float) -> bool:
+	return randf() < clampf(crit_rate, 0.0, 1.0)
+
+
+static func calculate_damage(
+	attacker_atk: float,
+	skill_mult: float,
+	target_def: float,
+	ignore_def_ratio: float = 0.0,
+	is_crit: bool = false,
+	attacker_crit_damage: float = 1.5,
+	target_is_stunned: bool = false
+) -> int:
+	var mitigation: float = calc_defense_mitigation(target_def, ignore_def_ratio)
+	var crit_mult: float = attacker_crit_damage if is_crit else 1.0
+	var stun_mult: float = STUNNED_DAMAGE_MULTIPLIER if target_is_stunned else 1.0
+	var raw_dmg: float = attacker_atk * skill_mult * mitigation * crit_mult * stun_mult
+	return maxi(1, roundi(raw_dmg))
+
+
+static func apply_break_damage(
+	current_break: int,
+	max_break: int,
+	base_break_damage: int,
+	break_mult: float = 1.0
+) -> Dictionary:
+	var added: int = maxi(0, roundi(float(base_break_damage) * maxf(0.0, break_mult)))
+	var next_break: int = clampi(current_break + added, 0, maxi(1, max_break))
+	return {
+		"break": next_break,
+		"added": added,
+		"broken": max_break > 0 and next_break >= max_break,
+	}
+
+
+static func tick_status_list(statuses: Array[Dictionary]) -> Dictionary:
+	var total_dot: int = 0
+	var kept: Array[Dictionary] = []
+	for eff: Dictionary in statuses:
+		total_dot += maxi(0, int(eff.get("damagePerTurn", 0)))
+		var dur: int = int(eff.get("duration", 1)) - 1
+		if dur > 0:
+			var next_eff: Dictionary = eff.duplicate()
+			next_eff["duration"] = dur
+			kept.append(next_eff)
+	return {"dot": total_dot, "remaining": kept}
+
+
+static func roll_weighted_attack(attacks: Array, max_phase: int) -> Dictionary:
+	var pool: Array[Dictionary] = []
+	var total_w: float = 0.0
+	for atk: Variant in attacks:
+		if typeof(atk) == TYPE_DICTIONARY and int(atk.get("phase", 1)) <= max_phase:
+			pool.append(atk)
+			total_w += maxf(1.0, float(atk.get("weight", 1)))
+	if pool.is_empty():
+		return {}
+	var roll: float = randf() * total_w
+	var acc: float = 0.0
+	for atk: Dictionary in pool:
+		acc += maxf(1.0, float(atk.get("weight", 1)))
+		if roll <= acc:
+			return atk
+	return pool[0]
+
+
+static func compute_victory_rewards(stage_data: Dictionary, cleared: Dictionary, double_loot: bool) -> Dictionary:
+	var r: Dictionary = stage_data.get("rewards", {})
+	var mult: int = 2 if double_loot else 1
+	var ch: int = int(stage_data.get("chapter", 1))
+	var st: int = int(stage_data.get("stage", 1))
+	var key: String = "%d:%d" % [ch, st]
+	var first_gems: int = int(r.get("firstClearGems", 0)) if not cleared.has(key) else 0
+	return {
+		"gold": int(r.get("gold", 0)) * mult,
+		"upgradeStones": int(r.get("upgradeStones", 0)) * mult,
+		"gems": int(r.get("gems", 0)) * mult + first_gems,
+		"stageKey": key,
+		"chapter": ch,
+		"stage": st,
+	}
+
+
+static func commit_victory_to_save(sm: Node, stage_data: Dictionary, double_loot: bool) -> Dictionary:
+	var prog: Dictionary = sm.get("data").get("progression", {})
+	var cleared: Dictionary = prog.get("clearedStages", {})
+	var rew: Dictionary = compute_victory_rewards(stage_data, cleared, double_loot)
+	cleared[rew["stageKey"]] = true
+	prog["clearedStages"] = cleared
+	var ch: int = int(rew["chapter"])
+	var st: int = int(rew["stage"])
+	if ch > int(prog.get("highestChapter", 1)) or (ch == int(prog.get("highestChapter", 1)) and st >= int(prog.get("highestStage", 1))):
+		prog["highestChapter"] = ch
+		prog["highestStage"] = mini(10, st + 1)
+	sm.get("data")["progression"] = prog
+	for key: String in ["gold", "upgradeStones", "gems"]:
+		sm.call("add_currency", key, int(rew[key]), false)
+	sm.call("save_game")
+	return rew
+
+
+static func build_enemy_wave(enemy_data: Dictionary) -> Dictionary:
+	var bs: Dictionary = enemy_data.get("baseStats", {})
+	var max_hp: int = maxi(1, int(bs.get("maxHp", 100)))
+	var max_break: int = maxi(1, int(bs.get("maxBreakGauge", 100)))
+	return {
+		"maxHp": max_hp,
+		"hp": max_hp,
+		"maxBreak": max_break,
+		"break": 0,
+		"phase": 1,
+		"attack": roll_weighted_attack(enemy_data.get("attacks", []), 1),
+	}
+
+
+static func resolve_skill_hit(
+	player_stats: Dictionary,
+	skill: Dictionary,
+	enemy_data: Dictionary,
+	enemy_hp: int,
+	enemy_max_hp: int,
+	enemy_phase: int,
+	enemy_stunned: bool,
+	force_crit: int
+) -> Dictionary:
+	var is_crit: bool = (force_crit == 1) if force_crit >= 0 else roll_crit(float(player_stats["critRate"]))
+	var enemy_def: float = float(enemy_data.get("baseStats", {}).get("defense", 0))
+	var dmg: int = calculate_damage(float(player_stats["attack"]), float(skill.get("damageMultiplier", 1.0)), enemy_def, float(skill.get("ignoreDefRatio", 0.0)), is_crit, float(player_stats["critDamage"]), enemy_stunned)
+	var next_hp: int = maxi(0, enemy_hp - dmg)
+	var p2: float = float(enemy_data.get("phase2ThresholdHpRatio", 0.0))
+	var next_phase: int = 2 if (enemy_phase == 1 and p2 > 0.0 and next_hp > 0 and float(next_hp) / float(enemy_max_hp) <= p2) else enemy_phase
+	return {"damage": dmg, "isCrit": is_crit, "hp": next_hp, "phase": next_phase, "phaseChanged": next_phase != enemy_phase}
+
+
+static func resolve_enemy_hit(enemy_data: Dictionary, hit: Dictionary, player_stats: Dictionary, player_hp: int) -> Dictionary:
+	var dmg: int = calculate_damage(float(enemy_data.get("baseStats", {}).get("attack", 20)), float(hit.get("damageMultiplier", 1.0)), float(player_stats["defense"]))
+	var eff: Variant = hit.get("statusEffect", null)
+	return {"damage": dmg, "hp": maxi(0, player_hp - dmg), "status": (eff as Dictionary).duplicate() if typeof(eff) == TYPE_DICTIONARY else {}}
+
+
+static func load_hero_combat_stats(dm: Node, im: Node, hero_id: String) -> Dictionary:
+	var hero_data: Dictionary = dm.call("get_hero", hero_id)
+	var gear: Array[Dictionary] = []
+	for item: Dictionary in im.call("get_equipped_items", hero_id):
+		gear.append({"instance": item, "template": dm.call("get_equipment", str(item.get("templateId", "")))})
+	return {"hero": hero_data, "stats": aggregate_hero_stats(hero_data, gear)}

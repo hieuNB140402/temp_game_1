@@ -1,0 +1,52 @@
+{
+  "quests": [
+    {
+      "id": "q_clear_1",
+      "title": "First Blood (Clear Ch.1-1 Ashbound Gate)",
+      "type": "CLEAR_STAGE",
+      "target": "1:1",
+      "currency": "gold",
+      "amount": 300
+    },
+    {
+      "id": "q_clear_3",
+      "title": "Purge the Cloister (Clear Ch.1-3)",
+      "type": "CLEAR_STAGE",
+      "target": "1:3",
+      "currency": "upgradeStones",
+      "amount": 12
+    },
+    {
+      "id": "q_clear_5",
+      "title": "Choir Slayer (Defeat Ch.1-5 Choir Inquisitor)",
+      "type": "CLEAR_STAGE",
+      "target": "1:5",
+      "currency": "gems",
+      "amount": 80
+    },
+    {
+      "id": "q_clear_10",
+      "title": "Eclipse Sovereign (Defeat Ch.1-10 Cathedral Warden)",
+      "type": "CLEAR_STAGE",
+      "target": "1:10",
+      "currency": "goldenKeys",
+      "amount": 2
+    },
+    {
+      "id": "q_gear_3",
+      "title": "Armory Collector (Own 3+ Reliquary Gear)",
+      "type": "OWN_GEAR",
+      "target": 3,
+      "currency": "upgradeStones",
+      "amount": 15
+    },
+    {
+      "id": "q_ads_3",
+      "title": "Patron's Boon (Watch 3 Weekly Ads)",
+      "type": "WATCH_ADS",
+      "target": 3,
+      "currency": "standardKeys",
+      "amount": 2
+    }
+  ]
+}

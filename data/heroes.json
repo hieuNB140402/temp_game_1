@@ -1,0 +1,73 @@
+{
+  "heroes": [
+    {
+      "id": "hero_ronin",
+      "name": "Ashen Ronin",
+      "archetype": "Parry Striker",
+      "unlockType": "FREE",
+      "unlockCost": 0,
+      "iapProductId": "",
+      "baseStats": {
+        "maxHp": 420,
+        "attack": 48,
+        "defense": 22,
+        "critRate": 0.15,
+        "critDamage": 1.65,
+        "startAp": 3,
+        "maxAp": 9,
+        "parryWindowMs": 120,
+        "dodgeWindowMs": 200
+      },
+      "gimmick": "Counter-Edge: Parrying all combo hits triggers Ember Riposte with heavy Break damage.",
+      "basicAttackId": "sk_ronin_basic",
+      "counterAttackId": "sk_ronin_counter",
+      "skillIds": ["sk_ronin_iaido", "sk_ronin_cinder_cleave"]
+    },
+    {
+      "id": "hero_kunoichi",
+      "name": "Eclipse Kunoichi",
+      "archetype": "Dodge Assassin",
+      "unlockType": "GEMS",
+      "unlockCost": 1200,
+      "iapProductId": "hero_unlock_kunoichi",
+      "baseStats": {
+        "maxHp": 340,
+        "attack": 56,
+        "defense": 15,
+        "critRate": 0.25,
+        "critDamage": 1.85,
+        "startAp": 4,
+        "maxAp": 9,
+        "parryWindowMs": 110,
+        "dodgeWindowMs": 230
+      },
+      "gimmick": "Shadow Step: Extended dodge window and deadly bleed strikes.",
+      "basicAttackId": "sk_kunoichi_basic",
+      "counterAttackId": "sk_kunoichi_counter",
+      "skillIds": ["sk_kunoichi_lacerate", "sk_kunoichi_phantom_flurry"]
+    },
+    {
+      "id": "hero_vanguard",
+      "name": "Crypt Vanguard",
+      "archetype": "Guard Breaker",
+      "unlockType": "IAP",
+      "unlockCost": 0,
+      "iapProductId": "hero_unlock_vanguard",
+      "baseStats": {
+        "maxHp": 560,
+        "attack": 44,
+        "defense": 36,
+        "critRate": 0.10,
+        "critDamage": 1.55,
+        "startAp": 3,
+        "maxAp": 9,
+        "parryWindowMs": 140,
+        "dodgeWindowMs": 185
+      },
+      "gimmick": "Iron Bulwark: Generous Parry window and crushing Break Gauge slams.",
+      "basicAttackId": "sk_vanguard_basic",
+      "counterAttackId": "sk_vanguard_counter",
+      "skillIds": ["sk_vanguard_shield_bash", "sk_vanguard_oathbreaker"]
+    }
+  ]
+}

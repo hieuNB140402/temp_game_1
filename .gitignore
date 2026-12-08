@@ -1,0 +1,33 @@
+# Godot 4+ local editor & import cache (auto-generated on open)
+.godot/
+*.translation
+
+# Godot Android build template & Gradle outputs (~1.4GB; reinstall via Project -> Install Android Build Template)
+android/
+.gradle/
+
+# Exported binaries, bundles, packages & signing keys
+build/
+*.aab
+*.apk
+*.abb
+*.pck
+*.exe
+*.dmg
+*.zip
+*.keystore
+*.jks
+
+# Raw intermediate art & temp files
+assets/sprites/_raw/
+*.tmp
+*.bak
+*.log
+__pycache__/
+*.pyc
+
+# OS / IDE metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

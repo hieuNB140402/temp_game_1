@@ -1,0 +1,136 @@
+{
+  "skills": [
+    {
+      "id": "sk_ronin_basic",
+      "name": "Ash Slash",
+      "type": "BASIC",
+      "apCost": 0,
+      "apGain": 1,
+      "damageMultiplier": 1.05,
+      "breakDamage": 18,
+      "ignoreDefRatio": 0.0,
+      "statusEffects": []
+    },
+    {
+      "id": "sk_ronin_counter",
+      "name": "Ember Riposte",
+      "type": "COUNTER",
+      "apCost": 0,
+      "apGain": 1,
+      "damageMultiplier": 1.95,
+      "breakDamage": 48,
+      "ignoreDefRatio": 0.15,
+      "statusEffects": []
+    },
+    {
+      "id": "sk_ronin_iaido",
+      "name": "Crimson Iaido",
+      "type": "SKILL",
+      "apCost": 2,
+      "apGain": 0,
+      "damageMultiplier": 1.85,
+      "breakDamage": 36,
+      "ignoreDefRatio": 0.10,
+      "statusEffects": [{"type": "BLEED", "damagePerTurn": 18, "duration": 2}]
+    },
+    {
+      "id": "sk_ronin_cinder_cleave",
+      "name": "Cinder Sever",
+      "type": "SKILL",
+      "apCost": 4,
+      "apGain": 0,
+      "damageMultiplier": 2.85,
+      "breakDamage": 58,
+      "ignoreDefRatio": 0.20,
+      "statusEffects": [{"type": "BURN", "damagePerTurn": 24, "duration": 2}]
+    },
+    {
+      "id": "sk_kunoichi_basic",
+      "name": "Veil Kunai",
+      "type": "BASIC",
+      "apCost": 0,
+      "apGain": 1,
+      "damageMultiplier": 1.05,
+      "breakDamage": 15,
+      "ignoreDefRatio": 0.05,
+      "statusEffects": []
+    },
+    {
+      "id": "sk_kunoichi_counter",
+      "name": "Moonlit Sever",
+      "type": "COUNTER",
+      "apCost": 0,
+      "apGain": 1,
+      "damageMultiplier": 2.05,
+      "breakDamage": 42,
+      "ignoreDefRatio": 0.20,
+      "statusEffects": [{"type": "BLEED", "damagePerTurn": 16, "duration": 2}]
+    },
+    {
+      "id": "sk_kunoichi_lacerate",
+      "name": "Vein Lacerate",
+      "type": "SKILL",
+      "apCost": 2,
+      "apGain": 0,
+      "damageMultiplier": 1.65,
+      "breakDamage": 30,
+      "ignoreDefRatio": 0.15,
+      "statusEffects": [{"type": "BLEED", "damagePerTurn": 26, "duration": 3}]
+    },
+    {
+      "id": "sk_kunoichi_phantom_flurry",
+      "name": "Eclipse Flurry",
+      "type": "SKILL",
+      "apCost": 4,
+      "apGain": 0,
+      "damageMultiplier": 2.95,
+      "breakDamage": 48,
+      "ignoreDefRatio": 0.25,
+      "statusEffects": []
+    },
+    {
+      "id": "sk_vanguard_basic",
+      "name": "Tomb Cleaver",
+      "type": "BASIC",
+      "apCost": 0,
+      "apGain": 1,
+      "damageMultiplier": 1.10,
+      "breakDamage": 26,
+      "ignoreDefRatio": 0.0,
+      "statusEffects": []
+    },
+    {
+      "id": "sk_vanguard_counter",
+      "name": "Aegis Judgment",
+      "type": "COUNTER",
+      "apCost": 0,
+      "apGain": 1,
+      "damageMultiplier": 1.85,
+      "breakDamage": 62,
+      "ignoreDefRatio": 0.10,
+      "statusEffects": []
+    },
+    {
+      "id": "sk_vanguard_shield_bash",
+      "name": "Bastion Crush",
+      "type": "SKILL",
+      "apCost": 2,
+      "apGain": 0,
+      "damageMultiplier": 1.60,
+      "breakDamage": 60,
+      "ignoreDefRatio": 0.10,
+      "statusEffects": []
+    },
+    {
+      "id": "sk_vanguard_oathbreaker",
+      "name": "Oathbreaker Slam",
+      "type": "SKILL",
+      "apCost": 4,
+      "apGain": 0,
+      "damageMultiplier": 2.65,
+      "breakDamage": 88,
+      "ignoreDefRatio": 0.20,
+      "statusEffects": []
+    }
+  ]
+}

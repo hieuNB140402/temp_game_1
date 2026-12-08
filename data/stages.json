@@ -1,0 +1,164 @@
+{
+  "stages": [
+    {
+      "chapter": 1,
+      "stage": 1,
+      "name": "Ashbound Gate",
+      "isBoss": false,
+      "recommendedPower": 100,
+      "waves": ["enemy_hollow_footman"],
+      "rewards": {
+        "gold": 120,
+        "upgradeStones": 5,
+        "gems": 0,
+        "firstClearGems": 30,
+        "equipmentDropChance": 0.25,
+        "dropPool": ["eq_iron_katana", "eq_tattered_haori"]
+      }
+    },
+    {
+      "chapter": 1,
+      "stage": 2,
+      "name": "Sunken Courtyard",
+      "isBoss": false,
+      "recommendedPower": 140,
+      "waves": ["enemy_hollow_footman", "enemy_crypt_hound"],
+      "rewards": {
+        "gold": 160,
+        "upgradeStones": 7,
+        "gems": 0,
+        "firstClearGems": 30,
+        "equipmentDropChance": 0.28,
+        "dropPool": ["eq_iron_katana", "eq_bone_signet"]
+      }
+    },
+    {
+      "chapter": 1,
+      "stage": 3,
+      "name": "Weeping Cloister",
+      "isBoss": false,
+      "recommendedPower": 185,
+      "waves": ["enemy_crypt_hound", "enemy_plague_acolyte"],
+      "rewards": {
+        "gold": 210,
+        "upgradeStones": 9,
+        "gems": 0,
+        "firstClearGems": 35,
+        "equipmentDropChance": 0.30,
+        "dropPool": ["eq_tattered_haori", "eq_ember_charm"]
+      }
+    },
+    {
+      "chapter": 1,
+      "stage": 4,
+      "name": "Ossuary Steps",
+      "isBoss": false,
+      "recommendedPower": 230,
+      "waves": ["enemy_plague_acolyte", "enemy_iron_flagellant"],
+      "rewards": {
+        "gold": 260,
+        "upgradeStones": 11,
+        "gems": 0,
+        "firstClearGems": 40,
+        "equipmentDropChance": 0.35,
+        "dropPool": ["eq_bone_signet", "eq_penitent_shroud"]
+      }
+    },
+    {
+      "chapter": 1,
+      "stage": 5,
+      "name": "Choir of Thorns",
+      "isBoss": true,
+      "recommendedPower": 300,
+      "waves": ["enemy_plague_acolyte", "enemy_choir_inquisitor"],
+      "rewards": {
+        "gold": 420,
+        "upgradeStones": 18,
+        "gems": 15,
+        "firstClearGems": 80,
+        "equipmentDropChance": 0.65,
+        "dropPool": ["eq_oathbreaker_blade", "eq_crypt_plate"]
+      }
+    },
+    {
+      "chapter": 1,
+      "stage": 6,
+      "name": "Lanternless Nave",
+      "isBoss": false,
+      "recommendedPower": 340,
+      "waves": ["enemy_hollow_footman", "enemy_obsidian_arbalest"],
+      "rewards": {
+        "gold": 320,
+        "upgradeStones": 14,
+        "gems": 0,
+        "firstClearGems": 40,
+        "equipmentDropChance": 0.35,
+        "dropPool": ["eq_grave_cleaver", "eq_void_bell"]
+      }
+    },
+    {
+      "chapter": 1,
+      "stage": 7,
+      "name": "Bell-Ringer's Crossing",
+      "isBoss": false,
+      "recommendedPower": 390,
+      "waves": ["enemy_iron_flagellant", "enemy_obsidian_arbalest"],
+      "rewards": {
+        "gold": 370,
+        "upgradeStones": 16,
+        "gems": 0,
+        "firstClearGems": 45,
+        "equipmentDropChance": 0.38,
+        "dropPool": ["eq_ashen_rosary", "eq_void_bell"]
+      }
+    },
+    {
+      "chapter": 1,
+      "stage": 8,
+      "name": "Gilded Reliquary",
+      "isBoss": false,
+      "recommendedPower": 440,
+      "waves": ["enemy_crypt_hound", "enemy_iron_flagellant", "enemy_plague_acolyte"],
+      "rewards": {
+        "gold": 430,
+        "upgradeStones": 18,
+        "gems": 0,
+        "firstClearGems": 50,
+        "equipmentDropChance": 0.42,
+        "dropPool": ["eq_blood_loop", "eq_crypt_plate"]
+      }
+    },
+    {
+      "chapter": 1,
+      "stage": 9,
+      "name": "Threshold of Eclipse",
+      "isBoss": false,
+      "recommendedPower": 500,
+      "waves": ["enemy_obsidian_arbalest", "enemy_iron_flagellant", "enemy_plague_acolyte"],
+      "rewards": {
+        "gold": 490,
+        "upgradeStones": 22,
+        "gems": 0,
+        "firstClearGems": 60,
+        "equipmentDropChance": 0.45,
+        "dropPool": ["eq_oathbreaker_blade", "eq_blood_loop"]
+      }
+    },
+    {
+      "chapter": 1,
+      "stage": 10,
+      "name": "Sanctum of the Warden",
+      "isBoss": true,
+      "recommendedPower": 580,
+      "waves": ["enemy_iron_flagellant", "enemy_obsidian_arbalest", "enemy_cathedral_warden"],
+      "rewards": {
+        "gold": 750,
+        "upgradeStones": 35,
+        "gems": 30,
+        "firstClearGems": 150,
+        "equipmentDropChance": 1.0,
+        "dropPool": ["eq_crimson_reaper", "eq_sovereign_mail", "eq_eclipse_band", "eq_warden_seal"]
+      }
+    }
+  ]
+}
