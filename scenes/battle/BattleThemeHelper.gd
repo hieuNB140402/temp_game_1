@@ -83,13 +83,85 @@ static func set_banner(bg: PanelContainer, lbl: Label, txt: String, text_col: Co
 		tw.tween_property(bg, "scale", Vector2.ONE, 0.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
-static func style_intent_tag(tag: PanelContainer, lbl: Label, intent_icon: String, hit_count: int) -> void:
+static func style_intent_tag(tag: PanelContainer, lbl: Label, intent_icon: String, hit_count: int, masked: bool = false) -> void:
+	if masked:
+		var fog_col: Color = Color(0.78, 0.68, 0.96)
+		lbl.text = "INTENT: ??? (FOG)"
+		lbl.add_theme_color_override("font_color", fog_col)
+		tag.add_theme_stylebox_override("panel", make_box(Color(0.13, 0.10, 0.20, 0.95), fog_col, 2, 4))
+		return
 	var is_red: bool = intent_icon == "UNBLOCKABLE"
 	var col: Color = Color(1.0, 0.28, 0.34) if is_red else Color(1.0, 0.82, 0.42)
 	var bg_col: Color = Color(0.22, 0.06, 0.09, 0.95) if is_red else Color(0.16, 0.13, 0.07, 0.95)
 	lbl.text = "%s (%dx)" % [intent_icon, hit_count]
 	lbl.add_theme_color_override("font_color", col)
 	tag.add_theme_stylebox_override("panel", make_box(bg_col, col, 2, 4))
+
+
+static func make_modal_button(txt: String, accent: Color, min_h: float = 96.0, font_sz: int = 24) -> Button:
+	var btn := Button.new()
+	btn.text = txt
+	btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	btn.custom_minimum_size = Vector2(0, min_h)
+	btn.add_theme_font_size_override("font_size", font_sz)
+	style_skill_button(btn)
+	btn.add_theme_stylebox_override("normal", make_box(Color(0.12, 0.11, 0.16, 0.98), accent, 3, 6))
+	btn.add_theme_stylebox_override("hover", make_box(Color(0.18, 0.16, 0.23, 1.0), accent.lightened(0.22), 3, 6))
+	return btn
+
+
+static func rebuild_skill_buttons(box: VBoxContainer, dm: Node, hero_data: Dictionary, player_stats: Dictionary, on_pick: Callable) -> Dictionary:
+	for child: Node in box.get_children():
+		child.queue_free()
+	var btn_map: Dictionary = {}
+	var ids: Array[String] = [str(hero_data.get("basicAttackId", ""))]
+	for sid: Variant in hero_data.get("skillIds", []):
+		ids.append(str(sid))
+	for sid: String in ids:
+		var sk: Dictionary = dm.call("get_skill", sid)
+		if sk.is_empty():
+			continue
+		var btn := Button.new()
+		btn.custom_minimum_size = Vector2(0, 126 if ids.size() <= 4 else 86)
+		btn.add_theme_font_size_override("font_size", 30 if ids.size() <= 4 else 24)
+		style_skill_button(btn)
+		var ap_cost: int = int(sk.get("apCost", 0))
+		var tag: String = "+%d AP" % int(sk.get("apGain", 0)) if ap_cost == 0 else "-%d AP" % ap_cost
+		var drain_pct: int = roundi((float(sk.get("lifestealRatio", 0.0)) + float(player_stats.get("lifestealBonus", 0.0))) * 100.0)
+		var det_st: String = str(sk.get("detonateStatus", ""))
+		var info: String = "Break %d" % int(sk.get("breakDamage", 0))
+		if bool(sk.get("selfOnly", false)): info = "Buff"
+		if float(sk.get("hpCostPct", 0.0)) > 0.0: info += " | HP -%d%%" % roundi(float(sk.get("hpCostPct", 0.0)) * 100.0)
+		if drain_pct > 0:
+			info += " | Drain %d%%" % drain_pct
+		elif not det_st.is_empty():
+			info += " | Burst %s" % det_st
+		btn.text = "%s   [%s]   (%s)" % [str(sk.get("name", sid)).to_upper(), tag, info]
+		btn.pressed.connect(func() -> void: on_pick.call(sid))
+		box.add_child(btn)
+		btn_map[sid] = {"btn": btn, "cost": ap_cost}
+	return btn_map
+
+
+## Buff/stance skills: hold a pose in place (no dash) and return to idle.
+static func play_self_cast(actor: UnitActor, pose_name: String) -> void:
+	actor.set_pose(pose_name)
+	actor.get_tree().create_timer(0.75).timeout.connect(func() -> void: if is_instance_valid(actor): actor.set_pose("idle"))
+
+
+## Skills with a `windupAnim`: the ritual clip plays in place first, then the usual dash and strike.
+static func play_windup_strike(actor: UnitActor, enemy_x: float, skill: Dictionary) -> void:
+	actor.set_pose(str(skill.get("windupAnim", "idle")))
+	SkillVfx.windup_fx(actor, str(skill.get("windupAnim", "")))
+	actor.get_tree().create_timer(float(SkillEffects.windup_ms(skill)) / 1000.0).timeout.connect(func() -> void: if is_instance_valid(actor): actor.play_attack_dash(enemy_x, false, str(skill.get("anim", "strike"))))
+
+
+static func format_victory_summary(stage_data: Dictionary, cleared: Dictionary, double_loot: bool, bonus: Dictionary) -> String:
+	var rew: Dictionary = CombatFormula.compute_victory_rewards(stage_data, cleared, double_loot, bonus)
+	var key_line: String = ("\nKeys: +%d" % int(rew["standardKeys"])) if int(rew.get("standardKeys", 0)) > 0 else ""
+	var gear_line: String = "\nBonus Gear Chest: +1!" if double_loot else ""
+	var ember_line: String = ("\nHell Ember: +%d" % int(rew["hellEmber"])) if int(rew.get("hellEmber", 0)) > 0 else ""
+	return "Gold: +%d\nStones: +%d\nGems: +%d%s%s%s" % [int(rew["gold"]), int(rew["upgradeStones"]), int(rew["gems"]), ember_line, key_line, gear_line]
 
 
 static func build_ap_orbs(container: HBoxContainer, max_ap: int) -> Array[Panel]:

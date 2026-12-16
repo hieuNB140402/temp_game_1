@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="SpriteFrames" path="vfx_soul_drain.tres" id="1_frames"]
+
+[node name="vfx_soul_drain" type="AnimatedSprite2D"]
+texture_filter = 1
+sprite_frames = ExtResource("1_frames")
+animation = &"burst"
+autoplay = "burst"
+centered = false
+offset = Vector2(-128.0, -128.0)

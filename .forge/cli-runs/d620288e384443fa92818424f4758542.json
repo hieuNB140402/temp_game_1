@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 2,
+  "provider": "openai",
+  "kind": "image",
+  "route": "codex-cli",
+  "requestedModel": "codex-image_gen",
+  "options": {
+    "tool": "image_gen"
+  },
+  "promptSha256": "3d3109d483d4f08b187c87a71f74dec4fed79bae8a29719bcd9d2a88195d18ff",
+  "references": [
+    {
+      "sha256": "f694286e44581d78eef0bccf554860331b04f4e9480e2b363c6a7b266641096b",
+      "bytes": 56956
+    },
+    {
+      "sha256": "da156d11ea3c7a0f2ab40cf8100561143b3c7d2ca7f13419b62b3a70c517472c",
+      "bytes": 7644
+    }
+  ],
+  "fingerprint": "15d770818bcd88215ed283f20b4506306062f880a37e98e4d5b574f598e88676",
+  "estimate": {
+    "usd": 0.0,
+    "currency": "USD",
+    "pricesVersion": "2026-10-06",
+    "items": [],
+    "basis": "subscription quota call: no per-call USD price; counted by call caps"
+  },
+  "consent": {
+    "provider": "openai",
+    "model": "codex-image_gen",
+    "calls": 1,
+    "estimateUsd": 0.0,
+    "route": "codex-cli",
+    "quota": true,
+    "account": "the user's own Codex sign-in (ChatGPT)",
+    "note": "uses the subscription quota of that sign-in, never API credit"
+  },
+  "artSource": "host_image",
+  "execution": "execute",
+  "status": "failed",
+  "outputDir": "../../art_src/hero_hellfire_samurai/skill_brand/take1",
+  "receipt": {
+    "startedAt": "2026-12-15T09:32:08.693Z",
+    "submittedAt": "2026-12-15T09:32:08.704Z",
+    "completedAt": "2026-12-15T09:32:25.737Z",
+    "wallMs": 17044,
+    "providerMs": 17026,
+    "attempt": 1,
+    "purpose": "route_media image",
+    "toolVersion": "cli_media/0.7.0",
+    "outcomeCode": "TOOL_UNAVAILABLE"
+  },
+  "ledger": {
+    "projectDir": "../..",
+    "reservationId": "f83620ce5322478b8a88878b23e68f51",
+    "status": "failed"
+  },
+  "cliRun": {
+    "tool": "codex",
+    "runId": "d620288e384443fa92818424f4758542",
+    "cwd": "<tmp>/forge-cli-d620288e3844-ea506dca",
+    "startedAt": "2026-12-15T09:32:08.693Z",
+    "version": "0.155.1",
+    "versionText": "codex-cli 0.155.1",
+    "recipe": "codex-exec-imagegen/1",
+    "home": "CODEX_HOME",
+    "verifiedBefore": false,
+    "threadId": "01a2790b-9156-7bb1-a946-73805dcc0561"
+  },
+  "error": {
+    "code": "TOOL_UNAVAILABLE",
+    "message": "the CLI does not offer its native image tool to this sign-in"
+  },
+  "errorType": "CliMediaError"
+}

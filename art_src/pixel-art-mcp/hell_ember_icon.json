@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "name": "hell_ember_icon",
+  "kind": "icon",
+  "image": "hell_ember_icon.png",
+  "size": {
+    "w": 32,
+    "h": 32
+  },
+  "sourceSize": {
+    "w": 32,
+    "h": 32
+  },
+  "pixelsPerUnit": 16,
+  "paletteId": "hellfire",
+  "layout": {
+    "type": "png"
+  },
+  "frames": [
+    {
+      "name": "hell_ember_icon_0",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "durationMs": 110,
+      "pivotPx": {
+        "x": 16,
+        "y": 16
+      }
+    }
+  ],
+  "tags": []
+}

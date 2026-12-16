@@ -155,3 +155,61 @@
   - **Files:** `export_presets.cfg`, Android Build Template
   - **Action:** Connect Poing Studios AdMob & Godot Google Play Billing plugins to `MonetizationManager.gd`, test Airplane Mode launch/combat/save, test clock-rollback anti-cheat, and export signed `.aab`.
   - **DoD:** Signed `.aab` installs on Android, runs smoothly at 60 FPS offline, and passes all monetization test IDs when online.
+
+---
+
+## PHASE 7: ROGUELITE MINI-EXPEDITION, 1v1 CHALLENGE MECHANICS & PUSH-YOUR-LUCK
+*Goal: Transform single-battle stages into 5–7 node roguelite mini-expeditions with persistent HP/AP, Sekiro-inspired 1v1 enemy mechanics, Greed Dungeon, and 5 natural Rewarded Ad placements.*
+
+- [x] **Task 7.1: Expedition Data, Stage Mutators & Enemy Challenge Configs**
+  - **Ref:** `docs/ai_specs/01_combat_fsm_spec.md`, `docs/ai_specs/03_data_and_signals.md`
+  - **Files:** `res://data/expedition.json`, `res://data/stages.json`, `res://data/enemies.json`, `res://autoload/DataManager.gd`
+  - **Action:** Define Blessings (`COMMON`/`RARE`/`EPIC`), Random Events (`CAMPFIRE`, `CURSED_ALTAR`, `MERCHANT`), and Blood Contracts in `expedition.json`. Upgrade stages across Chapters 1–3 with 5–7 expedition `nodes[]` and `mutator` (`NONE`, `POISON_MIASMA`, `BLIND_FOG`). Upgrade enemies with Mixed Combos, Delayed Feints (`feintOffsetMs`), and 3-layer Mechanic Shields (`shieldLayers`, `shieldDamageReduction`).
+  - **DoD:** `validate_data.py` passes with 0 errors and `DataManager` indexes all expedition definitions.
+
+- [x] **Task 7.2: 1v1 Challenge Combat Upgrades & `ExpeditionManager`**
+  - **Ref:** `docs/ai_specs/01_combat_fsm_spec.md`, `docs/ai_specs/02_economy_monetization.md`
+  - **Files:** `res://autoload/ExpeditionManager.gd`, `res://scenes/battle/TimingController.gd`, `res://scenes/battle/BattleFSM.gd`, `res://scenes/battle/CombatFormula.gd`, `res://autoload/EventBus.gd`
+  - **Action:** Set `INPUT_LOCKOUT_MS = 250`, add `PERFECT_PARRY` (`<= 60ms`, `+2 AP`, strips 1 Mechanic Shield layer & cleanses/heals 5% HP under `POISON_MIASMA`), preserve `all_hits_parried` when dodging unblockable (`canParry == false`) hits in Mixed Combos, emit Delayed Feint cues (`feintOffsetMs`), and track multi-node HP/AP, Blessings, Blood Contracts, and Greed Dungeon loot pot in `ExpeditionManager.gd`.
+  - **DoD:** All scripts remain `< 300` lines with strict static typing; headless tests verify Mixed Combo Counterattack, Feint lockout, Shield break, Mutators, and persistent Expedition state.
+
+- [x] **Task 7.3: Expedition Overlay UI, Greed Dungeon & 5 Natural Ad Placements**
+  - **Ref:** `docs/ai_specs/02_economy_monetization.md`
+  - **Files:** `res://scenes/battle/ExpeditionOverlay.gd`, `res://scenes/battle/BattleHUD.gd`, `res://scenes/battle/BattleJuiceController.gd`, `res://scenes/home/MainHome.gd`, `res://scenes/home/HeroGearTab.gd`, `res://autoload/SaveManager.gd`
+  - **Action:** Build node progress bar, Blessing picker (`blessing_reroll` & Elite `blessing_take_two` Ads), Campfire/Altar/Merchant modal (`campfire_overcharge` Ad: `100% HP + 5 AP`), optional Blood Contract modal, Second Wind `60% HP` revive (`expedition_second_wind`), Boss `x2` + bonus chest roll (`boss_double_loot`), Greed Dungeon Retreat/Continue/Insurance Ad (`greed_insurance`), and `HeroGearTab` Upgrade Relief Pack Ad (`upgrade_relief_pack`, max 3/day).
+  - **DoD:** Full 5–7 node Expedition and Greed Dungeon loops run end-to-end in Godot 4.7+ with zero parser/runtime errors.
+
+---
+
+## PHASE 8: HERO SKILL TREES (HELLFIRE SAMURAI FIRST)
+*Goal: Farm-to-unlock skill tree per hero with a 6-skill loadout, starting with Hellfire Samurai.*
+
+- [x] **Task 8.1: Skill Tree Data, Hell Ember & Unlock Logic**
+  - **Files:** `data/skill_tree.json`, `data/skills.json`, `autoload/SkillTreeManager.gd`, `autoload/DataManager.gd`, `autoload/SaveManager.gd`, `scenes/battle/CombatFormula.gd`, `autoload/ExpeditionManager.gd`
+  - **Action:** 8 Samurai skills across Hellfire / Grudge / Blade Way branches, unlocked with Hell Ember + Gold, 6-skill loadout, Ember drops from stage clears, Bosses and Elite nodes.
+  - **DoD:** `validate_data.py` passes; headless tests confirm requirement chains, spending, loadout cap and drops.
+
+- [x] **Task 8.2: Skill Mechanics & Skill Tree UI**
+  - **Files:** `scenes/battle/SkillEffects.gd`, `scenes/battle/BattleFSM.gd`, `scenes/battle/BattleHUD.gd`, `scenes/battle/BattleThemeHelper.gd`, `scenes/home/SkillTreePopup.gd`, `scenes/home/HeroGearTab.gd`
+  - **Action:** HP-cost/buff/lost-HP/execute/multi-hit/self-burn mechanics, `SKILL TREE` popup from Hero & Gear, battle HUD fits 6 skills.
+  - **DoD:** Headless FSM test and in-engine screenshots verified.
+
+- [x] **Task 8.3: Skill Balance Pass & Per-Skill VFX**
+  - **Files:** `data/skills.json`, `data/skill_tree.json`, `scenes/battle/SkillVfx.gd`, `scenes/battle/VfxKit.gd`, `scenes/battle/BattleJuiceController.gd`, `scenes/battle/BattleFSM.gd`
+  - **Action:** Rebalance multipliers, buffs and unlock costs (see Spec 02), add a distinct procedural VFX for each of the 7 new/updated Samurai skills.
+  - **DoD:** Headless tests pass (51 checks), in-engine frame captures confirm every VFX renders.
+
+- [x] **Task 8.4: Skill Windup Animation (Cinder Brand pilot, code-drawn)**
+  - **Files:** `art_src/hero_hellfire_samurai/skill_brand/build_frames.py`, `assets/sprites/units/hero_hellfire_samurai/skill_brand-atlas.png` + `.tres`, `data/skills.json`, `scenes/battle/SkillEffects.gd`, `BattleFSM.gd`, `BattleHUD.gd`, `BattleThemeHelper.gd`, `SkillVfx.gd`
+  - **Action:** 12-frame ignite-the-katana clip played before the dash (`windupAnim` / `windupMs`), synced sparks; remaining 6 skills reuse the same pipeline.
+  - **DoD:** Headless timing test (impact delayed by the windup, basic attack unchanged) and in-engine frame sequence verified.
+
+- [x] **Task 9.1: Home Screen UI Rebuild (pixel icons)**
+  - **Files:** `assets/sprites/ui/*`, `scenes/ui/UiKit.gd`, `HomeIconButton.gd`, `CurrencyChip.gd`, `scenes/home/HomeTopBar.gd`, `HomeStageView.gd`, `HomeBottomNav.gd`, `MainHome.tscn`, `MainHome.gd`
+  - **Action:** New top bar chips, icon side columns, runed hero podium, name plate + Skills shortcut, stage banner with Boss/Poison/Fog tags, PLAY button and icon bottom nav, all with pixel-art-mcp icons and frames.
+  - **DoD:** Headless interaction test (20 checks) passes; frame captures at 9:16, 9:20 and 3:4 reviewed; other tabs unaffected.
+
+- [x] **Task 9.2: Hub Tabs & Popups UI Rebuild**
+  - **Files:** `scenes/ui/UiKit.gd` (theme), `InfoCard.gd`, `TabHeader.gd`, `ItemSlot.gd`, `scenes/home/HeroShowcase.gd`, `HeroGearTab.gd`, `ShopLootboxTab.gd`, `ModesTab.gd`, `TalentsTab.gd`, popups, `MainHome.tscn/gd`, `assets/sprites/ui/home_icons.png`
+  - **Action:** Pixel theme for all tabs/popups, 11 more pixel-art-mcp icons, rebuilt Shop / Hero & Gear / Modes / Talents and the Daily, Quests, Ads and AFK popups.
+  - **DoD:** Headless interaction test (28 checks) passes; frame captures of every tab and popup reviewed.

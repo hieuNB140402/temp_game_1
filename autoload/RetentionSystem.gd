@@ -211,12 +211,41 @@ func _refresh_ad_milestone_periods(now_ts: int = -1) -> void:
 	if str(milestones.get("dailyDayKey", "")) != day_key:
 		milestones["dailyDayKey"] = day_key
 		milestones["dailyShopClaims"] = {}
+	if str(milestones.get("upgradeReliefDayKey", "")) != day_key:
+		milestones["upgradeReliefDayKey"] = day_key
+		milestones["upgradeReliefUsedToday"] = 0
 	var weekly_reset: int = int(milestones.get("weeklyResetTimestamp", 0))
 	if weekly_reset <= 0 or (now - weekly_reset) >= WEEKLY_RESET_SECONDS:
 		milestones["weeklyResetTimestamp"] = now
 		milestones["weeklyAdsWatched"] = 0
 		milestones["claimedWeeklyTiers"] = []
 	SaveManager.data["adMilestones"] = milestones
+
+
+func evaluate_upgrade_relief(instance_id: String, now_ts: int = -1) -> Dictionary:
+	var cost: Dictionary = InventoryManager.get_upgrade_cost(instance_id)
+	if bool(cost.get("maxed", true)):
+		return {"eligible": false, "missingGold": 0, "missingStones": 0}
+	var mg: int = maxi(0, int(cost["gold"]) - SaveManager.get_currency("gold"))
+	var ms: int = maxi(0, int(cost["upgradeStones"]) - SaveManager.get_currency("upgradeStones"))
+	var clock_ok: bool = SaveManager.evaluate_clock_integrity(now_ts)
+	if clock_ok:
+		_refresh_ad_milestone_periods(now_ts)
+	var used: int = int(SaveManager.data.get("adMilestones", {}).get("upgradeReliefUsedToday", 0))
+	var ok: bool = clock_ok and used < 3 and (mg > 0 or ms > 0) and mg <= 200 and ms <= 10
+	return {"eligible": ok, "missingGold": mg, "missingStones": ms, "used": used}
+
+
+func claim_upgrade_relief(instance_id: String, now_ts: int = -1) -> Dictionary:
+	var rel: Dictionary = evaluate_upgrade_relief(instance_id, now_ts)
+	if not bool(rel.get("eligible", false)):
+		return {"claimed": false}
+	var milestones: Dictionary = SaveManager.data.get("adMilestones", {})
+	milestones["upgradeReliefUsedToday"] = int(milestones.get("upgradeReliefUsedToday", 0)) + 1
+	milestones["weeklyAdsWatched"] = int(milestones.get("weeklyAdsWatched", 0)) + 1
+	SaveManager.data["adMilestones"] = milestones
+	_grant_currencies({"gold": int(rel["missingGold"]), "upgradeStones": int(rel["missingStones"])}, now_ts)
+	return {"claimed": true, "gold": int(rel["missingGold"]), "upgradeStones": int(rel["missingStones"])}
 
 
 func _grant_currencies(rewards: Dictionary, now_ts: int = -1) -> void:

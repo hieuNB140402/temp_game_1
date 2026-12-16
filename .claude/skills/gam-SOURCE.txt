@@ -1,0 +1,2 @@
+Source: https://github.com/hyhy111/gam-skills (MIT) copied unmodified; audited before install.
+These skills drive the separate "GAM" desktop app (https://github.com/hyhy111/game-assets-maker), which is NOT installed.

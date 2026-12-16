@@ -12,6 +12,7 @@ const DEFAULT_QUESTS: Array[Dictionary] = [
 
 
 func _ready() -> void:
+	UiKit.setup_popup($Card, $Card/VBox/Title as Label)
 	$Card/VBox/CloseBtn.pressed.connect(func() -> void: visible = false)
 	refresh()
 
@@ -29,20 +30,35 @@ func refresh() -> void:
 		var qid: String = str(q.get("id", ""))
 		var done: bool = _is_quest_completed(q, data)
 		var already: bool = bool(claimed_map.get(qid, false))
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 16)
+		var row := PanelContainer.new()
+		var hb := HBoxContainer.new()
+		hb.add_theme_constant_override("separation", 16)
+		row.add_child(hb)
+		hb.add_child(UiKit.icon_rect("scroll" if not already else "check", 48))
+		var info := VBoxContainer.new()
+		info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		info.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		hb.add_child(info)
 		var lbl := Label.new()
-		lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		lbl.add_theme_font_size_override("font_size", 24)
-		lbl.text = "%s\nReward: +%d %s" % [str(q.get("title", qid)), int(q.get("amount", 0)), str(q.get("currency", "gold"))]
+		lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		UiKit.style_label(lbl, 24, UiKit.CREAM if not already else Color(0.6, 0.6, 0.66), 5)
+		lbl.text = str(q.get("title", qid))
+		info.add_child(lbl)
+		var reward := HBoxContainer.new()
+		reward.add_theme_constant_override("separation", 6)
+		reward.add_child(UiKit.currency_icon(str(q.get("currency", "gold")), 48))
+		var rl := Label.new()
+		rl.text = "+%d" % int(q.get("amount", 0))
+		rl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		UiKit.style_label(rl, 26, UiKit.GOLD, 5)
+		reward.add_child(rl)
+		info.add_child(reward)
 		var btn := Button.new()
 		btn.custom_minimum_size = Vector2(190, 84)
-		btn.add_theme_font_size_override("font_size", 24)
 		btn.text = "CLAIMED" if already else ("CLAIM" if done else "LOCKED")
 		btn.disabled = already or not done
 		btn.pressed.connect(_claim_quest.bind(q))
-		row.add_child(lbl)
-		row.add_child(btn)
+		hb.add_child(btn)
 		quest_list.add_child(row)
 
 

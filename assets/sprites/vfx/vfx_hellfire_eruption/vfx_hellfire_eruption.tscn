@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="SpriteFrames" path="vfx_hellfire_eruption.tres" id="1_frames"]
+
+[node name="vfx_hellfire_eruption" type="AnimatedSprite2D"]
+texture_filter = 1
+sprite_frames = ExtResource("1_frames")
+animation = &"burst"
+autoplay = "burst"
+centered = false
+offset = Vector2(-384.0, -288.0)

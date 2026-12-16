@@ -30,8 +30,14 @@
       "apGain": 0,
       "damageMultiplier": 1.85,
       "breakDamage": 36,
-      "ignoreDefRatio": 0.10,
-      "statusEffects": [{"type": "BLEED", "damagePerTurn": 18, "duration": 2}]
+      "ignoreDefRatio": 0.1,
+      "statusEffects": [
+        {
+          "type": "BLEED",
+          "damagePerTurn": 18,
+          "duration": 2
+        }
+      ]
     },
     {
       "id": "sk_ronin_cinder_cleave",
@@ -41,8 +47,14 @@
       "apGain": 0,
       "damageMultiplier": 2.85,
       "breakDamage": 58,
-      "ignoreDefRatio": 0.20,
-      "statusEffects": [{"type": "BURN", "damagePerTurn": 24, "duration": 2}]
+      "ignoreDefRatio": 0.2,
+      "statusEffects": [
+        {
+          "type": "BURN",
+          "damagePerTurn": 24,
+          "duration": 2
+        }
+      ]
     },
     {
       "id": "sk_kunoichi_basic",
@@ -63,8 +75,14 @@
       "apGain": 1,
       "damageMultiplier": 2.05,
       "breakDamage": 42,
-      "ignoreDefRatio": 0.20,
-      "statusEffects": [{"type": "BLEED", "damagePerTurn": 16, "duration": 2}]
+      "ignoreDefRatio": 0.2,
+      "statusEffects": [
+        {
+          "type": "BLEED",
+          "damagePerTurn": 16,
+          "duration": 2
+        }
+      ]
     },
     {
       "id": "sk_kunoichi_lacerate",
@@ -75,7 +93,13 @@
       "damageMultiplier": 1.65,
       "breakDamage": 30,
       "ignoreDefRatio": 0.15,
-      "statusEffects": [{"type": "BLEED", "damagePerTurn": 26, "duration": 3}]
+      "statusEffects": [
+        {
+          "type": "BLEED",
+          "damagePerTurn": 26,
+          "duration": 3
+        }
+      ]
     },
     {
       "id": "sk_kunoichi_phantom_flurry",
@@ -94,7 +118,7 @@
       "type": "BASIC",
       "apCost": 0,
       "apGain": 1,
-      "damageMultiplier": 1.10,
+      "damageMultiplier": 1.1,
       "breakDamage": 26,
       "ignoreDefRatio": 0.0,
       "statusEffects": []
@@ -107,7 +131,7 @@
       "apGain": 1,
       "damageMultiplier": 1.85,
       "breakDamage": 62,
-      "ignoreDefRatio": 0.10,
+      "ignoreDefRatio": 0.1,
       "statusEffects": []
     },
     {
@@ -116,9 +140,9 @@
       "type": "SKILL",
       "apCost": 2,
       "apGain": 0,
-      "damageMultiplier": 1.60,
+      "damageMultiplier": 1.6,
       "breakDamage": 60,
-      "ignoreDefRatio": 0.10,
+      "ignoreDefRatio": 0.1,
       "statusEffects": []
     },
     {
@@ -129,7 +153,239 @@
       "apGain": 0,
       "damageMultiplier": 2.65,
       "breakDamage": 88,
-      "ignoreDefRatio": 0.20,
+      "ignoreDefRatio": 0.2,
+      "statusEffects": []
+    },
+    {
+      "id": "sk_eclipse_basic",
+      "name": "Azure Cleave",
+      "type": "BASIC",
+      "apCost": 0,
+      "apGain": 1,
+      "damageMultiplier": 1.08,
+      "breakDamage": 20,
+      "ignoreDefRatio": 0.05,
+      "statusEffects": []
+    },
+    {
+      "id": "sk_eclipse_counter",
+      "name": "Crescent Counter",
+      "type": "COUNTER",
+      "apCost": 0,
+      "apGain": 1,
+      "damageMultiplier": 2.0,
+      "breakDamage": 54,
+      "ignoreDefRatio": 0.15,
+      "statusEffects": [
+        {
+          "type": "BURN",
+          "damagePerTurn": 18,
+          "duration": 2
+        }
+      ]
+    },
+    {
+      "id": "sk_eclipse_crescent_arc",
+      "name": "Moonfall Arc",
+      "type": "SKILL",
+      "apCost": 2,
+      "apGain": 0,
+      "damageMultiplier": 1.8,
+      "breakDamage": 42,
+      "ignoreDefRatio": 0.15,
+      "statusEffects": []
+    },
+    {
+      "id": "sk_eclipse_azure_inferno",
+      "name": "Soul Eclipse",
+      "type": "SKILL",
+      "apCost": 4,
+      "apGain": 0,
+      "damageMultiplier": 2.45,
+      "breakDamage": 64,
+      "ignoreDefRatio": 0.2,
+      "lifestealRatio": 0.45,
+      "anim": "skill_drain",
+      "vfxId": "vfx_soul_drain",
+      "statusEffects": []
+    },
+    {
+      "id": "sk_hellfire_basic",
+      "name": "Magma Cut",
+      "type": "BASIC",
+      "apCost": 0,
+      "apGain": 1,
+      "damageMultiplier": 1.06,
+      "breakDamage": 18,
+      "ignoreDefRatio": 0.05,
+      "statusEffects": [
+        {
+          "type": "BURN",
+          "damagePerTurn": 12,
+          "duration": 2
+        }
+      ]
+    },
+    {
+      "id": "sk_hellfire_counter",
+      "name": "Infernal Iaido",
+      "type": "COUNTER",
+      "apCost": 0,
+      "apGain": 1,
+      "damageMultiplier": 2.05,
+      "breakDamage": 52,
+      "ignoreDefRatio": 0.15,
+      "statusEffects": [
+        {
+          "type": "BURN",
+          "damagePerTurn": 24,
+          "duration": 2
+        }
+      ]
+    },
+    {
+      "id": "sk_hellfire_sear",
+      "name": "Cinder Brand",
+      "type": "SKILL",
+      "apCost": 2,
+      "apGain": 0,
+      "damageMultiplier": 1.55,
+      "breakDamage": 38,
+      "ignoreDefRatio": 0.15,
+      "statusEffects": [
+        {
+          "type": "BURN",
+          "damagePerTurn": 28,
+          "duration": 3
+        }
+      ],
+      "vfxId": "vfx_cinder_brand",
+      "windupAnim": "skill_brand",
+      "windupMs": 1100
+    },
+    {
+      "id": "sk_hellfire_eruption",
+      "name": "Hellfire Eruption",
+      "type": "SKILL",
+      "apCost": 4,
+      "apGain": 0,
+      "damageMultiplier": 2.8,
+      "breakDamage": 70,
+      "ignoreDefRatio": 0.25,
+      "detonateStatus": "BURN",
+      "detonateMult": 1.6,
+      "anim": "skill_eruption",
+      "vfxId": "vfx_hellfire_eruption",
+      "statusEffects": []
+    },
+    {
+      "id": "sk_hellfire_grudge",
+      "name": "Grudge Slash",
+      "type": "SKILL",
+      "apCost": 2,
+      "apGain": 0,
+      "damageMultiplier": 2.0,
+      "scaleByLostHp": 1.8,
+      "breakDamage": 34,
+      "ignoreDefRatio": 0.1,
+      "statusEffects": [],
+      "vfxId": "vfx_grudge_slash"
+    },
+    {
+      "id": "sk_hellfire_oath",
+      "name": "Blood Oath",
+      "type": "SKILL",
+      "apCost": 1,
+      "apGain": 2,
+      "damageMultiplier": 0.0,
+      "selfOnly": true,
+      "hpCostPct": 0.15,
+      "selfBuff": {
+        "atkPct": 0.45,
+        "turns": 4
+      },
+      "anim": "telegraph",
+      "breakDamage": 0,
+      "ignoreDefRatio": 0.0,
+      "statusEffects": [],
+      "vfxId": "vfx_blood_oath"
+    },
+    {
+      "id": "sk_hellfire_soulsever",
+      "name": "Soul Sever",
+      "type": "SKILL",
+      "apCost": 3,
+      "apGain": 0,
+      "damageMultiplier": 2.8,
+      "executeThreshold": 0.35,
+      "executeBonus": 1.4,
+      "breakDamage": 40,
+      "ignoreDefRatio": 0.6,
+      "statusEffects": [],
+      "vfxId": "vfx_soul_sever"
+    },
+    {
+      "id": "sk_hellfire_chains",
+      "name": "Ashen Chains",
+      "type": "SKILL",
+      "apCost": 3,
+      "apGain": 0,
+      "damageMultiplier": 1.0,
+      "hits": 2,
+      "breakDamage": 46,
+      "ignoreDefRatio": 0.15,
+      "statusEffects": [
+        {
+          "type": "BURN",
+          "damagePerTurn": 18,
+          "duration": 3
+        }
+      ],
+      "vfxId": "vfx_ashen_chains"
+    },
+    {
+      "id": "sk_hellfire_ward",
+      "name": "Burning Ward",
+      "type": "SKILL",
+      "apCost": 2,
+      "apGain": 0,
+      "damageMultiplier": 0.0,
+      "selfOnly": true,
+      "selfBuff": {
+        "parryWindowMs": 45,
+        "reflectBurn": {
+          "type": "BURN",
+          "damagePerTurn": 36,
+          "duration": 3
+        },
+        "turns": 2
+      },
+      "anim": "parry_dodge",
+      "breakDamage": 0,
+      "ignoreDefRatio": 0.0,
+      "statusEffects": [],
+      "vfxId": "vfx_burning_ward"
+    },
+    {
+      "id": "sk_hellfire_naraka",
+      "name": "Naraka Gate",
+      "type": "SKILL",
+      "apCost": 6,
+      "apGain": 0,
+      "damageMultiplier": 3.5,
+      "breakDamage": 95,
+      "ignoreDefRatio": 0.35,
+      "detonateStatus": "BURN",
+      "detonateMult": 2.6,
+      "selfStatus": [
+        {
+          "type": "BURN",
+          "damagePerTurn": 20,
+          "duration": 2
+        }
+      ],
+      "anim": "skill_eruption",
+      "vfxId": "vfx_naraka_gate",
       "statusEffects": []
     }
   ]

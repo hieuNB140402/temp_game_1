@@ -6,15 +6,51 @@
       "name": "Ashbound Gate",
       "isBoss": false,
       "recommendedPower": 100,
-      "waves": ["enemy_hollow_footman"],
+      "waves": [
+        "enemy_hollow_footman"
+      ],
       "rewards": {
         "gold": 120,
         "upgradeStones": 5,
         "gems": 0,
         "firstClearGems": 30,
         "equipmentDropChance": 0.25,
-        "dropPool": ["eq_iron_katana", "eq_tattered_haori"]
-      }
+        "dropPool": [
+          "eq_iron_katana",
+          "eq_tattered_haori"
+        ]
+      },
+      "mutator": "NONE",
+      "nodes": [
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_hollow_footman",
+          "statScale": 0.93,
+          "shieldLayers": 0
+        },
+        {
+          "type": "EVENT",
+          "eventId": "ev_crossroads"
+        },
+        {
+          "type": "BATTLE",
+          "role": "ELITE",
+          "enemyId": "enemy_iron_flagellant",
+          "statScale": 1.02,
+          "shieldLayers": 2
+        },
+        {
+          "type": "REST"
+        },
+        {
+          "type": "BATTLE",
+          "role": "BOSS",
+          "enemyId": "enemy_choir_inquisitor",
+          "statScale": 0.77,
+          "shieldLayers": 2
+        }
+      ]
     },
     {
       "chapter": 1,
@@ -22,15 +58,52 @@
       "name": "Sunken Courtyard",
       "isBoss": false,
       "recommendedPower": 140,
-      "waves": ["enemy_hollow_footman", "enemy_crypt_hound"],
+      "waves": [
+        "enemy_hollow_footman",
+        "enemy_crypt_hound"
+      ],
       "rewards": {
         "gold": 160,
         "upgradeStones": 7,
         "gems": 0,
         "firstClearGems": 30,
         "equipmentDropChance": 0.28,
-        "dropPool": ["eq_iron_katana", "eq_bone_signet"]
-      }
+        "dropPool": [
+          "eq_iron_katana",
+          "eq_bone_signet"
+        ]
+      },
+      "mutator": "NONE",
+      "nodes": [
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_crypt_hound",
+          "statScale": 1.01,
+          "shieldLayers": 0
+        },
+        {
+          "type": "EVENT",
+          "eventId": "ev_crossroads"
+        },
+        {
+          "type": "BATTLE",
+          "role": "ELITE",
+          "enemyId": "enemy_iron_flagellant",
+          "statScale": 1.11,
+          "shieldLayers": 2
+        },
+        {
+          "type": "REST"
+        },
+        {
+          "type": "BATTLE",
+          "role": "BOSS",
+          "enemyId": "enemy_choir_inquisitor",
+          "statScale": 0.84,
+          "shieldLayers": 2
+        }
+      ]
     },
     {
       "chapter": 1,
@@ -38,15 +111,59 @@
       "name": "Weeping Cloister",
       "isBoss": false,
       "recommendedPower": 185,
-      "waves": ["enemy_crypt_hound", "enemy_plague_acolyte"],
+      "waves": [
+        "enemy_crypt_hound",
+        "enemy_plague_acolyte"
+      ],
       "rewards": {
         "gold": 210,
         "upgradeStones": 9,
         "gems": 0,
         "firstClearGems": 35,
-        "equipmentDropChance": 0.30,
-        "dropPool": ["eq_tattered_haori", "eq_ember_charm"]
-      }
+        "equipmentDropChance": 0.3,
+        "dropPool": [
+          "eq_tattered_haori",
+          "eq_ember_charm"
+        ]
+      },
+      "mutator": "NONE",
+      "nodes": [
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_plague_acolyte",
+          "statScale": 1.09,
+          "shieldLayers": 0
+        },
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_iron_flagellant",
+          "statScale": 1.09,
+          "shieldLayers": 0
+        },
+        {
+          "type": "EVENT",
+          "eventId": "ev_crossroads"
+        },
+        {
+          "type": "BATTLE",
+          "role": "ELITE",
+          "enemyId": "enemy_iron_flagellant",
+          "statScale": 1.22,
+          "shieldLayers": 2
+        },
+        {
+          "type": "REST"
+        },
+        {
+          "type": "BATTLE",
+          "role": "BOSS",
+          "enemyId": "enemy_choir_inquisitor",
+          "statScale": 0.91,
+          "shieldLayers": 3
+        }
+      ]
     },
     {
       "chapter": 1,
@@ -54,15 +171,59 @@
       "name": "Ossuary Steps",
       "isBoss": false,
       "recommendedPower": 230,
-      "waves": ["enemy_plague_acolyte", "enemy_iron_flagellant"],
+      "waves": [
+        "enemy_plague_acolyte",
+        "enemy_iron_flagellant"
+      ],
       "rewards": {
         "gold": 260,
         "upgradeStones": 11,
         "gems": 0,
         "firstClearGems": 40,
         "equipmentDropChance": 0.35,
-        "dropPool": ["eq_bone_signet", "eq_penitent_shroud"]
-      }
+        "dropPool": [
+          "eq_bone_signet",
+          "eq_penitent_shroud"
+        ]
+      },
+      "mutator": "NONE",
+      "nodes": [
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_iron_flagellant",
+          "statScale": 1.17,
+          "shieldLayers": 0
+        },
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_obsidian_arbalest",
+          "statScale": 1.17,
+          "shieldLayers": 0
+        },
+        {
+          "type": "EVENT",
+          "eventId": "ev_crossroads"
+        },
+        {
+          "type": "BATTLE",
+          "role": "ELITE",
+          "enemyId": "enemy_iron_flagellant",
+          "statScale": 1.31,
+          "shieldLayers": 2
+        },
+        {
+          "type": "REST"
+        },
+        {
+          "type": "BATTLE",
+          "role": "BOSS",
+          "enemyId": "enemy_choir_inquisitor",
+          "statScale": 0.98,
+          "shieldLayers": 3
+        }
+      ]
     },
     {
       "chapter": 1,
@@ -70,15 +231,66 @@
       "name": "Choir of Thorns",
       "isBoss": true,
       "recommendedPower": 300,
-      "waves": ["enemy_plague_acolyte", "enemy_choir_inquisitor"],
+      "waves": [
+        "enemy_plague_acolyte",
+        "enemy_choir_inquisitor"
+      ],
       "rewards": {
         "gold": 420,
         "upgradeStones": 18,
         "gems": 15,
         "firstClearGems": 80,
         "equipmentDropChance": 0.65,
-        "dropPool": ["eq_oathbreaker_blade", "eq_crypt_plate"]
-      }
+        "dropPool": [
+          "eq_oathbreaker_blade",
+          "eq_crypt_plate"
+        ]
+      },
+      "mutator": "NONE",
+      "nodes": [
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_obsidian_arbalest",
+          "statScale": 1.25,
+          "shieldLayers": 0
+        },
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_hollow_footman",
+          "statScale": 1.25,
+          "shieldLayers": 0
+        },
+        {
+          "type": "EVENT",
+          "eventId": "ev_crossroads"
+        },
+        {
+          "type": "BATTLE",
+          "role": "ELITE",
+          "enemyId": "enemy_iron_flagellant",
+          "statScale": 1.44,
+          "shieldLayers": 3
+        },
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_plague_acolyte",
+          "statScale": 1.31,
+          "shieldLayers": 0
+        },
+        {
+          "type": "REST"
+        },
+        {
+          "type": "BATTLE",
+          "role": "BOSS",
+          "enemyId": "enemy_choir_inquisitor",
+          "statScale": 1.0,
+          "shieldLayers": 3
+        }
+      ]
     },
     {
       "chapter": 1,
@@ -86,15 +298,59 @@
       "name": "Lanternless Nave",
       "isBoss": false,
       "recommendedPower": 340,
-      "waves": ["enemy_hollow_footman", "enemy_obsidian_arbalest"],
+      "waves": [
+        "enemy_hollow_footman",
+        "enemy_obsidian_arbalest"
+      ],
       "rewards": {
         "gold": 320,
         "upgradeStones": 14,
         "gems": 0,
         "firstClearGems": 40,
         "equipmentDropChance": 0.35,
-        "dropPool": ["eq_grave_cleaver", "eq_void_bell"]
-      }
+        "dropPool": [
+          "eq_grave_cleaver",
+          "eq_void_bell"
+        ]
+      },
+      "mutator": "NONE",
+      "nodes": [
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_hollow_footman",
+          "statScale": 1.33,
+          "shieldLayers": 0
+        },
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_crypt_hound",
+          "statScale": 1.33,
+          "shieldLayers": 0
+        },
+        {
+          "type": "EVENT",
+          "eventId": "ev_crossroads"
+        },
+        {
+          "type": "BATTLE",
+          "role": "ELITE",
+          "enemyId": "enemy_obsidian_arbalest",
+          "statScale": 1.49,
+          "shieldLayers": 2
+        },
+        {
+          "type": "REST"
+        },
+        {
+          "type": "BATTLE",
+          "role": "BOSS",
+          "enemyId": "enemy_cathedral_warden",
+          "statScale": 1.12,
+          "shieldLayers": 3
+        }
+      ]
     },
     {
       "chapter": 1,
@@ -102,15 +358,59 @@
       "name": "Bell-Ringer's Crossing",
       "isBoss": false,
       "recommendedPower": 390,
-      "waves": ["enemy_iron_flagellant", "enemy_obsidian_arbalest"],
+      "waves": [
+        "enemy_iron_flagellant",
+        "enemy_obsidian_arbalest"
+      ],
       "rewards": {
         "gold": 370,
         "upgradeStones": 16,
         "gems": 0,
         "firstClearGems": 45,
         "equipmentDropChance": 0.38,
-        "dropPool": ["eq_ashen_rosary", "eq_void_bell"]
-      }
+        "dropPool": [
+          "eq_ashen_rosary",
+          "eq_void_bell"
+        ]
+      },
+      "mutator": "NONE",
+      "nodes": [
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_crypt_hound",
+          "statScale": 1.41,
+          "shieldLayers": 0
+        },
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_plague_acolyte",
+          "statScale": 1.41,
+          "shieldLayers": 0
+        },
+        {
+          "type": "EVENT",
+          "eventId": "ev_crossroads"
+        },
+        {
+          "type": "BATTLE",
+          "role": "ELITE",
+          "enemyId": "enemy_obsidian_arbalest",
+          "statScale": 1.58,
+          "shieldLayers": 2
+        },
+        {
+          "type": "REST"
+        },
+        {
+          "type": "BATTLE",
+          "role": "BOSS",
+          "enemyId": "enemy_cathedral_warden",
+          "statScale": 1.19,
+          "shieldLayers": 3
+        }
+      ]
     },
     {
       "chapter": 1,
@@ -118,15 +418,60 @@
       "name": "Gilded Reliquary",
       "isBoss": false,
       "recommendedPower": 440,
-      "waves": ["enemy_crypt_hound", "enemy_iron_flagellant", "enemy_plague_acolyte"],
+      "waves": [
+        "enemy_crypt_hound",
+        "enemy_iron_flagellant",
+        "enemy_plague_acolyte"
+      ],
       "rewards": {
         "gold": 430,
         "upgradeStones": 18,
         "gems": 0,
         "firstClearGems": 50,
         "equipmentDropChance": 0.42,
-        "dropPool": ["eq_blood_loop", "eq_crypt_plate"]
-      }
+        "dropPool": [
+          "eq_blood_loop",
+          "eq_crypt_plate"
+        ]
+      },
+      "mutator": "NONE",
+      "nodes": [
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_plague_acolyte",
+          "statScale": 1.49,
+          "shieldLayers": 0
+        },
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_iron_flagellant",
+          "statScale": 1.49,
+          "shieldLayers": 0
+        },
+        {
+          "type": "EVENT",
+          "eventId": "ev_crossroads"
+        },
+        {
+          "type": "BATTLE",
+          "role": "ELITE",
+          "enemyId": "enemy_obsidian_arbalest",
+          "statScale": 1.67,
+          "shieldLayers": 2
+        },
+        {
+          "type": "REST"
+        },
+        {
+          "type": "BATTLE",
+          "role": "BOSS",
+          "enemyId": "enemy_cathedral_warden",
+          "statScale": 1.26,
+          "shieldLayers": 3
+        }
+      ]
     },
     {
       "chapter": 1,
@@ -134,15 +479,60 @@
       "name": "Threshold of Eclipse",
       "isBoss": false,
       "recommendedPower": 500,
-      "waves": ["enemy_obsidian_arbalest", "enemy_iron_flagellant", "enemy_plague_acolyte"],
+      "waves": [
+        "enemy_obsidian_arbalest",
+        "enemy_iron_flagellant",
+        "enemy_plague_acolyte"
+      ],
       "rewards": {
         "gold": 490,
         "upgradeStones": 22,
         "gems": 0,
         "firstClearGems": 60,
         "equipmentDropChance": 0.45,
-        "dropPool": ["eq_oathbreaker_blade", "eq_blood_loop"]
-      }
+        "dropPool": [
+          "eq_oathbreaker_blade",
+          "eq_blood_loop"
+        ]
+      },
+      "mutator": "NONE",
+      "nodes": [
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_iron_flagellant",
+          "statScale": 1.57,
+          "shieldLayers": 0
+        },
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_obsidian_arbalest",
+          "statScale": 1.57,
+          "shieldLayers": 0
+        },
+        {
+          "type": "EVENT",
+          "eventId": "ev_crossroads"
+        },
+        {
+          "type": "BATTLE",
+          "role": "ELITE",
+          "enemyId": "enemy_obsidian_arbalest",
+          "statScale": 1.76,
+          "shieldLayers": 2
+        },
+        {
+          "type": "REST"
+        },
+        {
+          "type": "BATTLE",
+          "role": "BOSS",
+          "enemyId": "enemy_cathedral_warden",
+          "statScale": 1.33,
+          "shieldLayers": 3
+        }
+      ]
     },
     {
       "chapter": 1,
@@ -150,14 +540,702 @@
       "name": "Sanctum of the Warden",
       "isBoss": true,
       "recommendedPower": 580,
-      "waves": ["enemy_iron_flagellant", "enemy_obsidian_arbalest", "enemy_cathedral_warden"],
+      "waves": [
+        "enemy_iron_flagellant",
+        "enemy_obsidian_arbalest",
+        "enemy_cathedral_warden"
+      ],
       "rewards": {
         "gold": 750,
         "upgradeStones": 35,
         "gems": 30,
         "firstClearGems": 150,
         "equipmentDropChance": 1.0,
-        "dropPool": ["eq_crimson_reaper", "eq_sovereign_mail", "eq_eclipse_band", "eq_warden_seal"]
+        "dropPool": [
+          "eq_crimson_reaper",
+          "eq_sovereign_mail",
+          "eq_eclipse_band",
+          "eq_warden_seal"
+        ]
+      },
+      "mutator": "NONE",
+      "nodes": [
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_obsidian_arbalest",
+          "statScale": 1.65,
+          "shieldLayers": 0
+        },
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_hollow_footman",
+          "statScale": 1.65,
+          "shieldLayers": 0
+        },
+        {
+          "type": "EVENT",
+          "eventId": "ev_crossroads"
+        },
+        {
+          "type": "BATTLE",
+          "role": "ELITE",
+          "enemyId": "enemy_obsidian_arbalest",
+          "statScale": 1.9,
+          "shieldLayers": 3
+        },
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_plague_acolyte",
+          "statScale": 1.73,
+          "shieldLayers": 0
+        },
+        {
+          "type": "REST"
+        },
+        {
+          "type": "BATTLE",
+          "role": "BOSS",
+          "enemyId": "enemy_cathedral_warden",
+          "statScale": 1.0,
+          "shieldLayers": 3
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "stage": 1,
+      "name": "Miasma Fen",
+      "isBoss": false,
+      "mutator": "POISON_MIASMA",
+      "recommendedPower": 650,
+      "waves": [
+        "enemy_iron_flagellant",
+        "enemy_choir_inquisitor"
+      ],
+      "nodes": [
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_iron_flagellant",
+          "statScale": 1.38,
+          "shieldLayers": 0
+        },
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_obsidian_arbalest",
+          "statScale": 1.38,
+          "shieldLayers": 0
+        },
+        {
+          "type": "EVENT",
+          "eventId": "ev_crossroads"
+        },
+        {
+          "type": "BATTLE",
+          "role": "ELITE",
+          "enemyId": "enemy_iron_flagellant",
+          "statScale": 1.59,
+          "shieldLayers": 3
+        },
+        {
+          "type": "REST"
+        },
+        {
+          "type": "BATTLE",
+          "role": "BOSS",
+          "enemyId": "enemy_choir_inquisitor",
+          "statScale": 1.45,
+          "shieldLayers": 3
+        }
+      ],
+      "rewards": {
+        "gold": 720,
+        "upgradeStones": 32,
+        "gems": 0,
+        "firstClearGems": 65,
+        "equipmentDropChance": 0.55,
+        "dropPool": [
+          "eq_crimson_reaper",
+          "eq_sovereign_mail",
+          "eq_eclipse_band",
+          "eq_warden_seal"
+        ]
+      }
+    },
+    {
+      "chapter": 2,
+      "stage": 2,
+      "name": "Blighted Reedbed",
+      "isBoss": false,
+      "mutator": "POISON_MIASMA",
+      "recommendedPower": 700,
+      "waves": [
+        "enemy_obsidian_arbalest",
+        "enemy_choir_inquisitor"
+      ],
+      "nodes": [
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_obsidian_arbalest",
+          "statScale": 1.46,
+          "shieldLayers": 0
+        },
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_hollow_footman",
+          "statScale": 1.46,
+          "shieldLayers": 0
+        },
+        {
+          "type": "EVENT",
+          "eventId": "ev_crossroads"
+        },
+        {
+          "type": "BATTLE",
+          "role": "ELITE",
+          "enemyId": "enemy_obsidian_arbalest",
+          "statScale": 1.68,
+          "shieldLayers": 3
+        },
+        {
+          "type": "REST"
+        },
+        {
+          "type": "BATTLE",
+          "role": "BOSS",
+          "enemyId": "enemy_choir_inquisitor",
+          "statScale": 1.53,
+          "shieldLayers": 3
+        }
+      ],
+      "rewards": {
+        "gold": 790,
+        "upgradeStones": 36,
+        "gems": 0,
+        "firstClearGems": 65,
+        "equipmentDropChance": 0.55,
+        "dropPool": [
+          "eq_crimson_reaper",
+          "eq_sovereign_mail",
+          "eq_eclipse_band",
+          "eq_warden_seal"
+        ]
+      }
+    },
+    {
+      "chapter": 2,
+      "stage": 3,
+      "name": "Censer Bog",
+      "isBoss": false,
+      "mutator": "POISON_MIASMA",
+      "recommendedPower": 750,
+      "waves": [
+        "enemy_hollow_footman",
+        "enemy_choir_inquisitor"
+      ],
+      "nodes": [
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_hollow_footman",
+          "statScale": 1.54,
+          "shieldLayers": 0
+        },
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_crypt_hound",
+          "statScale": 1.54,
+          "shieldLayers": 0
+        },
+        {
+          "type": "EVENT",
+          "eventId": "ev_crossroads"
+        },
+        {
+          "type": "BATTLE",
+          "role": "ELITE",
+          "enemyId": "enemy_iron_flagellant",
+          "statScale": 1.77,
+          "shieldLayers": 3
+        },
+        {
+          "type": "REST"
+        },
+        {
+          "type": "BATTLE",
+          "role": "BOSS",
+          "enemyId": "enemy_choir_inquisitor",
+          "statScale": 1.62,
+          "shieldLayers": 3
+        }
+      ],
+      "rewards": {
+        "gold": 860,
+        "upgradeStones": 40,
+        "gems": 0,
+        "firstClearGems": 65,
+        "equipmentDropChance": 0.55,
+        "dropPool": [
+          "eq_crimson_reaper",
+          "eq_sovereign_mail",
+          "eq_eclipse_band",
+          "eq_warden_seal"
+        ]
+      }
+    },
+    {
+      "chapter": 2,
+      "stage": 4,
+      "name": "Rotwood Shrine",
+      "isBoss": false,
+      "mutator": "POISON_MIASMA",
+      "recommendedPower": 800,
+      "waves": [
+        "enemy_crypt_hound",
+        "enemy_choir_inquisitor"
+      ],
+      "nodes": [
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_crypt_hound",
+          "statScale": 1.62,
+          "shieldLayers": 0
+        },
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_plague_acolyte",
+          "statScale": 1.62,
+          "shieldLayers": 0
+        },
+        {
+          "type": "EVENT",
+          "eventId": "ev_crossroads"
+        },
+        {
+          "type": "BATTLE",
+          "role": "ELITE",
+          "enemyId": "enemy_obsidian_arbalest",
+          "statScale": 1.86,
+          "shieldLayers": 3
+        },
+        {
+          "type": "REST"
+        },
+        {
+          "type": "BATTLE",
+          "role": "BOSS",
+          "enemyId": "enemy_choir_inquisitor",
+          "statScale": 1.7,
+          "shieldLayers": 3
+        }
+      ],
+      "rewards": {
+        "gold": 930,
+        "upgradeStones": 44,
+        "gems": 0,
+        "firstClearGems": 65,
+        "equipmentDropChance": 0.55,
+        "dropPool": [
+          "eq_crimson_reaper",
+          "eq_sovereign_mail",
+          "eq_eclipse_band",
+          "eq_warden_seal"
+        ]
+      }
+    },
+    {
+      "chapter": 2,
+      "stage": 5,
+      "name": "Altar of Pestilence",
+      "isBoss": true,
+      "mutator": "POISON_MIASMA",
+      "recommendedPower": 850,
+      "waves": [
+        "enemy_plague_acolyte",
+        "enemy_cathedral_warden"
+      ],
+      "nodes": [
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_plague_acolyte",
+          "statScale": 1.7,
+          "shieldLayers": 0
+        },
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_iron_flagellant",
+          "statScale": 1.7,
+          "shieldLayers": 0
+        },
+        {
+          "type": "EVENT",
+          "eventId": "ev_crossroads"
+        },
+        {
+          "type": "BATTLE",
+          "role": "ELITE",
+          "enemyId": "enemy_iron_flagellant",
+          "statScale": 1.95,
+          "shieldLayers": 3
+        },
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_plague_acolyte",
+          "statScale": 1.7,
+          "shieldLayers": 0
+        },
+        {
+          "type": "REST"
+        },
+        {
+          "type": "BATTLE",
+          "role": "BOSS",
+          "enemyId": "enemy_cathedral_warden",
+          "statScale": 2.04,
+          "shieldLayers": 3
+        }
+      ],
+      "rewards": {
+        "gold": 1000,
+        "upgradeStones": 48,
+        "gems": 35,
+        "firstClearGems": 160,
+        "equipmentDropChance": 1.0,
+        "dropPool": [
+          "eq_crimson_reaper",
+          "eq_sovereign_mail",
+          "eq_eclipse_band",
+          "eq_warden_seal"
+        ]
+      }
+    },
+    {
+      "chapter": 3,
+      "stage": 1,
+      "name": "Veiled Causeway",
+      "isBoss": false,
+      "mutator": "BLIND_FOG",
+      "recommendedPower": 900,
+      "waves": [
+        "enemy_obsidian_arbalest",
+        "enemy_cathedral_warden"
+      ],
+      "nodes": [
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_obsidian_arbalest",
+          "statScale": 1.73,
+          "shieldLayers": 0
+        },
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_hollow_footman",
+          "statScale": 1.73,
+          "shieldLayers": 0
+        },
+        {
+          "type": "EVENT",
+          "eventId": "ev_crossroads"
+        },
+        {
+          "type": "BATTLE",
+          "role": "ELITE",
+          "enemyId": "enemy_iron_flagellant",
+          "statScale": 1.99,
+          "shieldLayers": 3
+        },
+        {
+          "type": "REST"
+        },
+        {
+          "type": "BATTLE",
+          "role": "BOSS",
+          "enemyId": "enemy_cathedral_warden",
+          "statScale": 1.82,
+          "shieldLayers": 3
+        }
+      ],
+      "rewards": {
+        "gold": 970,
+        "upgradeStones": 42,
+        "gems": 0,
+        "firstClearGems": 65,
+        "equipmentDropChance": 0.55,
+        "dropPool": [
+          "eq_crimson_reaper",
+          "eq_sovereign_mail",
+          "eq_eclipse_band",
+          "eq_warden_seal"
+        ]
+      }
+    },
+    {
+      "chapter": 3,
+      "stage": 2,
+      "name": "Whispering Nave",
+      "isBoss": false,
+      "mutator": "BLIND_FOG",
+      "recommendedPower": 950,
+      "waves": [
+        "enemy_hollow_footman",
+        "enemy_cathedral_warden"
+      ],
+      "nodes": [
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_hollow_footman",
+          "statScale": 1.81,
+          "shieldLayers": 0
+        },
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_crypt_hound",
+          "statScale": 1.81,
+          "shieldLayers": 0
+        },
+        {
+          "type": "EVENT",
+          "eventId": "ev_crossroads"
+        },
+        {
+          "type": "BATTLE",
+          "role": "ELITE",
+          "enemyId": "enemy_obsidian_arbalest",
+          "statScale": 2.08,
+          "shieldLayers": 3
+        },
+        {
+          "type": "REST"
+        },
+        {
+          "type": "BATTLE",
+          "role": "BOSS",
+          "enemyId": "enemy_cathedral_warden",
+          "statScale": 1.9,
+          "shieldLayers": 3
+        }
+      ],
+      "rewards": {
+        "gold": 1040,
+        "upgradeStones": 46,
+        "gems": 0,
+        "firstClearGems": 65,
+        "equipmentDropChance": 0.55,
+        "dropPool": [
+          "eq_crimson_reaper",
+          "eq_sovereign_mail",
+          "eq_eclipse_band",
+          "eq_warden_seal"
+        ]
+      }
+    },
+    {
+      "chapter": 3,
+      "stage": 3,
+      "name": "LanternGrave",
+      "isBoss": false,
+      "mutator": "BLIND_FOG",
+      "recommendedPower": 1000,
+      "waves": [
+        "enemy_crypt_hound",
+        "enemy_cathedral_warden"
+      ],
+      "nodes": [
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_crypt_hound",
+          "statScale": 1.89,
+          "shieldLayers": 0
+        },
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_plague_acolyte",
+          "statScale": 1.89,
+          "shieldLayers": 0
+        },
+        {
+          "type": "EVENT",
+          "eventId": "ev_crossroads"
+        },
+        {
+          "type": "BATTLE",
+          "role": "ELITE",
+          "enemyId": "enemy_iron_flagellant",
+          "statScale": 2.17,
+          "shieldLayers": 3
+        },
+        {
+          "type": "REST"
+        },
+        {
+          "type": "BATTLE",
+          "role": "BOSS",
+          "enemyId": "enemy_cathedral_warden",
+          "statScale": 1.98,
+          "shieldLayers": 3
+        }
+      ],
+      "rewards": {
+        "gold": 1110,
+        "upgradeStones": 50,
+        "gems": 0,
+        "firstClearGems": 65,
+        "equipmentDropChance": 0.55,
+        "dropPool": [
+          "eq_crimson_reaper",
+          "eq_sovereign_mail",
+          "eq_eclipse_band",
+          "eq_warden_seal"
+        ]
+      }
+    },
+    {
+      "chapter": 3,
+      "stage": 4,
+      "name": "Blind Belltower",
+      "isBoss": false,
+      "mutator": "BLIND_FOG",
+      "recommendedPower": 1050,
+      "waves": [
+        "enemy_plague_acolyte",
+        "enemy_cathedral_warden"
+      ],
+      "nodes": [
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_plague_acolyte",
+          "statScale": 1.97,
+          "shieldLayers": 0
+        },
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_iron_flagellant",
+          "statScale": 1.97,
+          "shieldLayers": 0
+        },
+        {
+          "type": "EVENT",
+          "eventId": "ev_crossroads"
+        },
+        {
+          "type": "BATTLE",
+          "role": "ELITE",
+          "enemyId": "enemy_obsidian_arbalest",
+          "statScale": 2.27,
+          "shieldLayers": 3
+        },
+        {
+          "type": "REST"
+        },
+        {
+          "type": "BATTLE",
+          "role": "BOSS",
+          "enemyId": "enemy_cathedral_warden",
+          "statScale": 2.07,
+          "shieldLayers": 3
+        }
+      ],
+      "rewards": {
+        "gold": 1180,
+        "upgradeStones": 54,
+        "gems": 0,
+        "firstClearGems": 65,
+        "equipmentDropChance": 0.55,
+        "dropPool": [
+          "eq_crimson_reaper",
+          "eq_sovereign_mail",
+          "eq_eclipse_band",
+          "eq_warden_seal"
+        ]
+      }
+    },
+    {
+      "chapter": 3,
+      "stage": 5,
+      "name": "Sanctum of Mist",
+      "isBoss": true,
+      "mutator": "BLIND_FOG",
+      "recommendedPower": 1100,
+      "waves": [
+        "enemy_iron_flagellant",
+        "enemy_cathedral_warden"
+      ],
+      "nodes": [
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_iron_flagellant",
+          "statScale": 2.05,
+          "shieldLayers": 0
+        },
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_obsidian_arbalest",
+          "statScale": 2.05,
+          "shieldLayers": 0
+        },
+        {
+          "type": "EVENT",
+          "eventId": "ev_crossroads"
+        },
+        {
+          "type": "BATTLE",
+          "role": "ELITE",
+          "enemyId": "enemy_iron_flagellant",
+          "statScale": 2.36,
+          "shieldLayers": 3
+        },
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_plague_acolyte",
+          "statScale": 2.05,
+          "shieldLayers": 0
+        },
+        {
+          "type": "REST"
+        },
+        {
+          "type": "BATTLE",
+          "role": "BOSS",
+          "enemyId": "enemy_cathedral_warden",
+          "statScale": 2.46,
+          "shieldLayers": 3
+        }
+      ],
+      "rewards": {
+        "gold": 1250,
+        "upgradeStones": 58,
+        "gems": 35,
+        "firstClearGems": 160,
+        "equipmentDropChance": 1.0,
+        "dropPool": [
+          "eq_crimson_reaper",
+          "eq_sovereign_mail",
+          "eq_eclipse_band",
+          "eq_warden_seal"
+        ]
       }
     }
   ]

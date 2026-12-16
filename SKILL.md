@@ -3,7 +3,7 @@
 ## 1. Project Identity & Tech Stack
 - **Engine:** Godot 4.x (GDScript, strict static typing enabled).
 - **Platform:** Android Mobile, **Portrait-Only Adaptive Layout** (base design reference `1080x1920`, `stretch/mode = "canvas_items"`, `stretch/aspect = "expand"`, `window/handheld/orientation = 1`, `default_texture_filter = Nearest` for crisp Pixel Art). Never hardcode fixed screen dimensions in UI or world coordinates; always use Godot `Control` anchors, `SafeArea` insets, and relative viewport ratios (`get_viewport().get_visible_rect().size`).
-- **Genre:** 2D Offline Turn-Based Dark Fantasy Pixel Art RPG (1v1 Duel) with deliberate real-time **Dodge, Parry, and Counterattack** (no QTE tapping).
+- **Genre:** 2D Offline Turn-Based Dark Fantasy Pixel Art Roguelite RPG (1v1 Duel Mini-Expeditions of 5–7 Nodes + Greed Dungeon) with deliberate real-time **Perfect Parry, Dodge, Delayed Feints, Mechanic Shields, and Counterattack** (no QTE tapping).
 - **Network Mode:** 100% Offline-first. NEVER block gameplay when offline.
 - **Asset Pipeline:** Dark Fantasy Pixel Art (6 distinct articulated Key-Pose sprites + Godot Tween/Shader/Particle Juice).
 
@@ -16,10 +16,10 @@
 6. **Offline Save Security:** Always persist player data via `FileAccess.open_encrypted_with_pass()` to `user://save_data.dat` with SHA-256 checksum validation.
 
 ## 3. Directory Structure (STRICT)
-- `res://autoload/` -> `DataManager.gd`, `SaveManager.gd`, `RetentionSystem.gd`, `InventoryManager.gd`, `EventBus.gd`, `MonetizationManager.gd`, `AudioManager.gd`
-- `res://data/` -> `heroes.json`, `skills.json`, `enemies.json`, `equipment.json`, `lootboxes.json`, `stages.json`, `quests.json`
-- `res://scenes/home/` -> Main hub, Daily Login, AFK Chest, Shop/Lootbox, Hero/Gear
-- `res://scenes/battle/` -> `BattleScene.tscn`, `BattleFSM.gd`, `TimingController.gd`, `CombatFormula.gd`, `UnitActor.tscn`, `BattleJuiceController.gd`, `BattleHUD.gd`
+- `res://autoload/` -> `DataManager.gd`, `SaveManager.gd`, `RetentionSystem.gd`, `InventoryManager.gd`, `EventBus.gd`, `MonetizationManager.gd`, `AudioManager.gd`, `ExpeditionManager.gd`, `SkillTreeManager.gd`
+- `res://data/` -> `heroes.json`, `skills.json`, `enemies.json`, `equipment.json`, `lootboxes.json`, `stages.json`, `quests.json`, `expedition.json`
+- `res://scenes/home/` -> Main hub, Daily Login, AFK Chest, Shop/Lootbox, Hero/Gear, Modes (Greed Dungeon)
+- `res://scenes/battle/` -> `BattleScene.tscn`, `BattleFSM.gd`, `TimingController.gd`, `CombatFormula.gd`, `UnitActor.tscn`, `BattleJuiceController.gd`, `BattleHUD.gd`, `ExpeditionOverlay.gd`
 - `res://scenes/ui/` -> Reusable UI components (`FloatingText`, `ItemSlot`)
 - `res://assets/` -> `sprites/` (Pixel Art PNGs), `shaders/`, `audio/`
 

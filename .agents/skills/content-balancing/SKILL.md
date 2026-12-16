@@ -2,10 +2,10 @@
 name: content-balancing
 description: >-
   Author and validate data-driven JSON configs for Blade Pulse (heroes.json,
-  skills.json, enemies.json, equipment.json, lootboxes.json, stages.json)
+  skills.json, enemies.json, equipment.json, lootboxes.json, stages.json, expedition.json)
   according to docs/ai_specs/03_data_and_signals.md, ensuring valid cross-ID
-  references, combat timing sanity, and Dark Fantasy thematic naming.
-  Use when adding or balancing heroes, skills, enemies, gear, chests, or stages.
+  references, combat timing sanity, roguelite expedition nodes, and Dark Fantasy thematic naming.
+  Use when adding or balancing heroes, skills, enemies, gear, chests, stages, blessings, or contracts.
 ---
 
 # Blade Pulse — Content Authoring & Data Validation
@@ -18,10 +18,11 @@ Use this skill whenever creating or editing JSON files in `res://data/`.
 3. **Timing Sanity (Deliberate Pacing):**
    - Every enemy hit MUST satisfy `0 <= telegraphCueMs < impactTimeMs`.
    - Leave at least `550ms–800ms` between `telegraphCueMs` and `impactTimeMs` so human players can read the wind-up comfortably.
-   - Multi-hit combo gaps should be `>= 650ms` to maintain a deliberate, readable combat rhythm and stay well clear of the `280ms` anti-spam lockout.
-4. **Progression Sanity:**
-   - Stages 1–5 are onboarding stages (lower HP, mostly parryable 1–2 hit combos, introducing unblockable red attacks gradually from Stage 3+).
-   - Stage 5 (Mini-Boss) and Stage 10 (Chapter Boss) MUST define `phase2ThresholdHpRatio` (e.g., `0.5`) and at least one Phase 2 attack pattern.
+   - Multi-hit combo gaps should be `>= 650ms` to maintain a deliberate, readable combat rhythm and stay well clear of the `250ms` anti-spam lockout.
+   - Optional Delayed Feints (`feintOffsetMs`) MUST satisfy `350ms <= feintOffsetMs < (impactTimeMs - telegraphCueMs)`.
+4. **Progression, Expedition Nodes & 1v1 Challenge Sanity:**
+   - Every stage in `stages.json` should define 5–7 `nodes[]` (`BATTLE`, `EVENT`, `REST`) ending in a `BOSS` node, plus a valid `mutator` (`NONE`, `POISON_MIASMA`, `BLIND_FOG`).
+   - Elite and Phase 2 Boss encounters should mix parryable yellow and unblockable red hits (`Mixed Combos`), optional `feintOffsetMs`, and `shieldLayers` (`1..4`, `shieldDamageReduction` `0.5..0.9`).
    - Equipment slots MUST be one of `WEAPON`, `ARMOR`, `RING`, `TALISMAN`, with rarities `COMMON`, `RARE`, `EPIC`.
 
 ## Validation Command

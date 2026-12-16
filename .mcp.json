@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "pixel-art": {
+      "command": "npx",
+      "args": ["-y", "@davidkim9/pixel-art-mcp@0.2.0", "--output-dir", "art_src/pixel-art-mcp"]
+    }
+  }
+}

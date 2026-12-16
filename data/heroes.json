@@ -68,6 +68,52 @@
       "basicAttackId": "sk_vanguard_basic",
       "counterAttackId": "sk_vanguard_counter",
       "skillIds": ["sk_vanguard_shield_bash", "sk_vanguard_oathbreaker"]
+    },
+    {
+      "id": "hero_eclipse_knight",
+      "name": "Eclipse Knight",
+      "archetype": "Azure Flame Sentinel",
+      "unlockType": "FREE",
+      "unlockCost": 0,
+      "iapProductId": "",
+      "baseStats": {
+        "maxHp": 490,
+        "attack": 50,
+        "defense": 28,
+        "critRate": 0.16,
+        "critDamage": 1.70,
+        "startAp": 3,
+        "maxAp": 9,
+        "parryWindowMs": 130,
+        "dodgeWindowMs": 205
+      },
+      "gimmick": "Soul Eclipse: Single azure-flame greatsword sentinel that drains foe vitality via Soul Eclipse.",
+      "basicAttackId": "sk_eclipse_basic",
+      "counterAttackId": "sk_eclipse_counter",
+      "skillIds": ["sk_eclipse_crescent_arc", "sk_eclipse_azure_inferno"]
+    },
+    {
+      "id": "hero_hellfire_samurai",
+      "name": "Hellfire Samurai",
+      "archetype": "Infernal Executioner",
+      "unlockType": "FREE",
+      "unlockCost": 0,
+      "iapProductId": "",
+      "baseStats": {
+        "maxHp": 450,
+        "attack": 54,
+        "defense": 24,
+        "critRate": 0.20,
+        "critDamage": 1.80,
+        "startAp": 3,
+        "maxAp": 9,
+        "parryWindowMs": 125,
+        "dodgeWindowMs": 205
+      },
+      "gimmick": "Magma Crucible: Ignites foes with stacking Burn and detonates all active Burn stacks via Hellfire Eruption.",
+      "basicAttackId": "sk_hellfire_basic",
+      "counterAttackId": "sk_hellfire_counter",
+      "skillIds": ["sk_hellfire_sear", "sk_hellfire_eruption"]
     }
   ]
 }

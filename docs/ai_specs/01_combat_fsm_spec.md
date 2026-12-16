@@ -1,71 +1,57 @@
-# SPEC 01: COMBAT STATE MACHINE, TIMING & FORMULAS
+# SPEC 01: MINI-EXPEDITION LOOP, COMBAT FSM, TIMING & 1v1 CHALLENGE MECHANICS
 
-## 1. Finite State Machine (`BattleFSM.gd`)
-Do NOT bypass states. All transitions must go through `change_state(next_state: State)`.
-Combat pacing is **deliberate and readable** (no QTE tapping during player attacks; generous telegraph wind-ups before enemy strikes).
+## 1. Roguelite Mini-Expedition Loop (`ExpeditionManager.gd` + `BattleFSM.gd`)
+Each stage is a **3–5 minute Mini-Expedition of 5 to 7 Nodes** where **Hero HP and AP persist across nodes** (no free full heal between encounters):
+1. **Node 1 (`BATTLE / NORMAL`):** Warm-up fight -> On clear, pick **1 of 3 Blessings** for the current run.
+2. **Node 2 (`BATTLE / NORMAL`):** Test the chosen Blessing -> Pick **1 of 3 Blessings** ( skipped in 5-node onboarding stages 1–2).
+3. **Node 3 (`EVENT`):** Non-combat choice:
+   - **Campfire:** Free `+40% Max HP` heal, OR Watch Ad (`campfire_overcharge`) for **`100% Max HP + +5 AP`**.
+   - **Cursed Altar:** Sacrifice `30% current HP` (min 1 HP) to gain a random **`EPIC` Blessing**.
+   - **Wandering Merchant:** Spend run/wallet Gold for an instant stat/shield buff.
+4. **Node 4 (`BATTLE / ELITE`):** Preceded by optional **Blood Contract** (Push-Your-Luck). Tougher enemy with Mechanic Shield / Feints -> Drops guaranteed Rare/Epic Blessing (Ad `blessing_take_two` lets player take 2 Blessings once per run) + bonus Upgrade Stones.
+5. **Node 5 (`BATTLE / NORMAL` in 7-node Boss stages, omitted in 6-node stages):** Vanguard guard fight.
+6. **Pre-Boss Rest (`REST`):** Final Campfire / Blessing upgrade before the Boss (`40% HP` free or `100% HP + 5 AP` via Ad).
+7. **Final Node (`BATTLE / BOSS` — 2 Phases):** Preceded by optional **Blood Contract**. Full test of Parry/Dodge mastery and assembled Blessing build.
 
-### State Flow
-1. `BATTLE_INIT`:
-   - Load Hero base stats + sum equipped Gear stats & passives.
-   - Spawn Wave 1 enemy. Set `ap = hero.startAp` (default 3, max 9), `revive_used = false`.
-   - Next -> `TURN_START` (Player turn).
-2. `TURN_START`:
-   - Tick status effects (Bleed, Burn, Buff/Debuff durations).
-   - If active unit `is_stunned == true`: clear stun, reset Break Gauge to 0, switch turn -> `TURN_START`.
-   - Else if Player turn -> `PLAYER_DECISION`.
-   - Else if Enemy turn -> `ENEMY_TELEGRAPH`.
-3. `PLAYER_DECISION`:
-   - Display Enemy's pre-rolled `Intent` icon above enemy.
-   - Wait for UI signal: Basic Attack (`apCost = 0`, `+1 AP`) or Skill (`apCost = 2..5`).
-   - Next -> `PLAYER_ACTION`.
-4. `PLAYER_ACTION`:
-   - Deliberate attack cadence (~`850ms` total): Hero enters `telegraph` wind-up (`0..320ms`), dashes forward into `strike` impact (`320ms`), triggers hit-flash/SFX and applies Damage, Break Damage, and Status Effects directly (no QTE prompts).
-   - Settles back to `idle` (`320..850ms`), then transitions -> `POST_ACTION_CHECK`.
-5. `ENEMY_TELEGRAPH`:
-   - Hide skill bar; show 2 large thumb buttons: `DODGE` (left) and `PARRY` (right).
-   - Set `hit_index = 0`, `all_hits_parried = true`.
-   - Hold readable wind-up (`450ms`) in `telegraph` pose before starting combo timeline -> `ENEMY_HIT_RESOLVE`.
-6. `ENEMY_HIT_RESOLVE`:
-   - Trigger telegraph cue (`telegraphCueMs`) when enemy begins dashing from home toward Hero in `telegraph` wind-up pose (`time_to_impact_ms` duration).
-   - Just as enemy arrives at melee clash range (`impactTimeMs - parryWindowMs`), emit `enemy_strike_frame_started`: enemy swaps to crisp `strike` pose right in front of the Hero — **this active strike frame IS the Parry / Dodge window**!
-   - Evaluate player tap timestamp against `hits[hit_index].impactTimeMs` via `TimingController.gd`.
-   - On `PARRY`: Hero guards (`parry_dodge`), gold sparks + hit-stop + clang, enemy recoils. On `DODGE`: Hero slips back (`parry_dodge`). On `HIT`: Hero takes damage (`hurt`).
-   - If more hits remain in combo AND Player HP > 0 -> increment `hit_index`, stay in `ENEMY_HIT_RESOLVE`.
-   - If combo ends AND Player HP > 0 AND `all_hits_parried == true` -> `PLAYER_COUNTERATTACK`.
-   - Else -> enemy returns to home -> `POST_ACTION_CHECK`.
-7. `PLAYER_COUNTERATTACK`:
-   - Execute Hero's `counterAttackId` automatically after a brief beat (~`600ms`) (high damage + heavy Break damage + hit-stop).
-   - Next -> `POST_ACTION_CHECK`.
-8. `POST_ACTION_CHECK`:
-   - Check Break Gauge: if `enemy_break >= maxBreakGauge`, set `enemy.is_stunned = true`.
-   - If Enemy HP <= 0 AND waves remain -> spawn next wave -> `TURN_START`.
-   - If Enemy HP <= 0 AND no waves remain -> `BATTLE_VICTORY`.
-   - If Player HP <= 0 AND `!revive_used` -> `REVIVE_PROMPT`.
-   - If Player HP <= 0 AND `revive_used` -> `BATTLE_DEFEAT`.
-   - Otherwise -> swap active turn -> `TURN_START`.
-9. `REVIVE_PROMPT`:
-   - Pause combat. Show Rewarded Ad / VIP Skip Ads modal.
-   - On Ad Rewarded -> `revive_used = true`, restore 50% Max HP, clear debuffs -> `TURN_START` (Player turn).
-   - On Decline / Offline -> `BATTLE_DEFEAT`.
-10. `BATTLE_VICTORY` / `BATTLE_DEFEAT`:
-    - Victory offers `x2 Loot (Rewarded Ad)` before committing rewards to `SaveManager`.
+## 2. Finite State Machine (`BattleFSM.gd`)
+All transitions go through `change_state(next_state: State)`. Combat pacing is **deliberate and readable** (no QTE tapping during player attacks).
+- `BATTLE_INIT`: Aggregate Hero base + Equipped Gear + active **Expedition Blessings**. Restore persistent `player_hp` & `player_ap` from `ExpeditionManager` (or `maxHp`/`startAp` on Node 1). Apply stage `mutator` and node `role`/`statScale`/`Blood Contract` modifiers. Initialize enemy `shield_layers` if configured.
+- `TURN_START`:
+  - Tick status effects (`BLEED`, `BURN`).
+  - **Stage Mutator (`POISON_MIASMA`):** On Player turn start, drain `5% Max HP` (clamped so HP never drops below `1`).
+  - If active unit is Stunned: clear stun, reset Break Gauge to `0`, swap turn.
+  - Player turn -> `PLAYER_DECISION` (under `BLIND_FOG` mutator, HUD masks Enemy Intent as `???`). Enemy turn -> `ENEMY_TELEGRAPH`.
+- `PLAYER_DECISION` -> `PLAYER_ACTION`: Execute Basic Attack (`0 AP`, `+1 AP`) or Skill (`2..5 AP`), applying Damage (reduced by Mechanic Shield if active), Break Damage, Lifesteal, Status Effects, and Status Detonations.
+- `ENEMY_TELEGRAPH` -> `ENEMY_HIT_RESOLVE`:
+  - Emit `enemy_telegraph_cue` at `telegraphCueMs`.
+  - **Delayed Feint (`feintOffsetMs > 0`):** Emit `enemy_feint_cue` at `impactTimeMs - feintOffsetMs` (subtle fake shoulder twitch/glint before the real strike frame) to bait premature taps into the `250ms` lockout.
+  - Open active clash window at `enemy_strike_frame_started` and evaluate taps via `TimingController.gd`.
+  - **Mixed Combo Counter Rule:** `all_hits_parried` starts `true`. For parryable yellow hits (`canParry == true`), `PARRY` / `PERFECT_PARRY` keeps `all_hits_parried = true` while `DODGE` or `HIT` sets it `false`. For unblockable red hits (`canParry == false`), a clean **`DODGE` or `PERFECT_DODGE` preserves `all_hits_parried`**! Completing the entire combo with `all_hits_parried == true` triggers `PLAYER_COUNTERATTACK`.
+- `PLAYER_COUNTERATTACK`: Automatic high-damage riposte + strips **1 Mechanic Shield layer**.
+- `POST_ACTION_CHECK`:
+  - Guard Break (`enemy_break >= enemy_max_break`) stuns enemy for 1 turn (`+30%` damage taken) and shatters **all remaining Mechanic Shield layers**.
+  - On Enemy HP `<= 0`: advance to next wave/expedition node (showing Blessing / Event / Greed Retreat overlay) or `BATTLE_VICTORY` on final node.
+  - On Player HP `<= 0`: offer `REVIVE_PROMPT` (`expedition_second_wind`: restores **`60% Max HP`**, clears debuffs, preserves all Blessings; `1` per run), else `BATTLE_DEFEAT` (in Greed Dungeon, offers `greed_insurance` Ad to keep `100%` of the loot pot instead of losing `50%`).
 
-## 2. Timing Rules (`TimingController.gd`)
+## 3. Timing Rules (`TimingController.gd`)
 Let `delta_ms = abs(tap_time_ms - impact_time_ms)`.
-- **Anti-Spam Lockout:** Any failed/early tap outside valid windows triggers `INPUT_LOCKOUT_MS = 280` where subsequent taps are ignored.
-- **PARRY (`canParry == true`):**
-  - Success if `delta_ms <= hero.parryWindowMs + gear_parry_bonus_ms` (deliberate default 120ms each side = 240ms total).
-  - Result: 0 damage taken, `+1 AP`, deal parry Break damage to enemy.
-  - Fail: take full damage, `all_hits_parried = false`.
-- **DODGE (`canDodge == true`):**
-  - Success if `delta_ms <= hero.dodgeWindowMs` (deliberate default 200ms each side = 400ms total).
-  - Result: 0 damage taken, `all_hits_parried = false`.
-  - **Perfect Dodge:** If `delta_ms <= 85ms`, grant `+1 AP`.
-- **Unblockable Attacks (`canParry == false`):** Telegraph flashes RED. Pressing Parry always fails; player must Dodge.
+- **Anti-Spam Lockout:** Any failed or premature tap outside valid windows triggers **`INPUT_LOCKOUT_MS = 250`** where subsequent taps are ignored.
+- **`PERFECT_PARRY` (`canParry == true`, `delta_ms <= 60ms`):**
+  - `0` damage taken, **`+2 AP`**, `1.5x` Parry Break damage, strips **`1` Mechanic Shield layer**, and under **`POISON_MIASMA`** cleanses poison & heals **`5% Max HP`**.
+- **`PARRY` (`canParry == true`, `60ms < delta_ms <= hero.parryWindowMs + bonus`):**
+  - `0` damage taken, **`+1 AP`**, standard Parry Break damage.
+- **`DODGE` / `PERFECT_DODGE` (`canDodge == true`, `delta_ms <= hero.dodgeWindowMs`):**
+  - `0` damage taken; `PERFECT_DODGE` (`<= 85ms`) grants **`+1 AP`**. Preserves `all_hits_parried` on `canParry == false` hits.
+- **Unblockable Attacks (`canParry == false`):** Red outline (`#FF2A3B`); pressing Parry always fails and triggers lockout.
 
-## 3. Core Combat Formulas (`CombatFormula.gd`)
+## 4. Core Combat & Mechanic Shield Formulas (`CombatFormula.gd`)
 - **Defense Mitigation:** `mitigation = 100.0 / (100.0 + target_def * (1.0 - ignore_def_ratio))`
-- **Final Damage:** `dmg = max(1, round(attacker_atk * skill_mult * mitigation * crit_mult * stunned_mult))`
-  - `crit_mult`: `attacker.critDamage` if `randf() < attacker.critRate`, else `1.0`.
-  - `stunned_mult`: `1.30` while target is Stunned, else `1.0`.
-- **Break Damage:** Added directly to `enemy_break`. When `enemy_break >= maxBreakGauge`, enemy is Stunned for 1 full turn and takes `+30%` bonus damage while stunned.
+- **Mechanic Shield Mitigation:** While `enemy_shield_layers > 0`, incoming direct player attack damage is multiplied by `(1.0 - shieldDamageReduction)` (default `0.20`, i.e. **`80%` damage reduction**). Broken layers stay off until Phase 2 or wave end.
+- **Final Damage:** `dmg = max(1, round(attacker_atk * skill_mult * mitigation * crit_mult * stunned_mult * shield_mult * blessing_dmg_mult))`
+
+## 5. Data-Driven Skill Mechanics (`SkillEffects.gd`) & Skill Tree
+Optional fields on a `skills.json` entry (all resolved by `SkillEffects`, never hardcoded in `BattleFSM`):
+- `selfOnly` (no enemy damage; stance/buff skill), `anim` (pose to hold), `hpCostPct` (pay % of current HP on cast, never below 1 HP).
+- `selfBuff {atkPct, parryWindowMs, reflectBurn, turns}`: stat buff counted down at each player turn start; `reflectBurn` applies a status to the enemy on every successful Parry while active.
+- `scaleByLostHp` (adds `scale * lostHpRatio` to the damage multiplier), `executeThreshold` + `executeBonus` (bonus multiplier vs enemies at or below that HP ratio), `hits` (N-hit skill: multiplies damage and repeats `statusEffects` per hit), `selfStatus` (statuses applied to the player on cast).
+- Equipped skills come from `SkillTreeManager.get_loadout(heroId)` (max `maxLoadout`) for heroes that have a tree; other heroes use `heroes.json` `skillIds`.

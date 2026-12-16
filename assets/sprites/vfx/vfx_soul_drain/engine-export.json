@@ -1,0 +1,274 @@
+{
+  "schema": "generate2dsprite.engine_export.v1",
+  "name": "vfx_soul_drain",
+  "tool": {
+    "name": "export_engine.py",
+    "version": "0.7.0"
+  },
+  "source": {
+    "path": "../vfx_clips/animation-clips.json",
+    "sha256": "be7f8de12edbc53c8a532f3ea7c1e8294550fc2c4dd4cf126a0595119865c128",
+    "bytes": 11821,
+    "schema": "generate2dsprite.animation_clips.v2"
+  },
+  "targets": [
+    "godot-spriteframes"
+  ],
+  "frame_size": [
+    256,
+    256
+  ],
+  "anchor_px": [
+    128.0,
+    128.0
+  ],
+  "sampling": "nearest",
+  "pixel_art": true,
+  "art_source": "host_image",
+  "default_clip": "burst",
+  "atlas": {
+    "max_size": 4096,
+    "padding": 2,
+    "extrude": 1,
+    "pages": [
+      {
+        "index": 0,
+        "size": [
+          522,
+          522
+        ],
+        "cells": 4,
+        "clips": [
+          "burst"
+        ]
+      }
+    ]
+  },
+  "scale": {
+    "pixel_size": 0.01,
+    "subject_height_px": 159.5,
+    "world_height": 1.595,
+    "source": "Godot default pixel size",
+    "subject_height_source": "median visible height of clip burst"
+  },
+  "clips": {
+    "burst": {
+      "frames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "duration_ms": [
+        83,
+        100,
+        117,
+        100
+      ],
+      "total_duration_ms": 400,
+      "loop": false,
+      "loop_policy": "oneshot",
+      "events_ms": [],
+      "page": 0,
+      "role": "fx",
+      "tick_grid": {
+        "hz": 60,
+        "max_drift_ms": 0.333,
+        "frame_ticks": [
+          5,
+          6,
+          7,
+          6
+        ],
+        "zero_tick_positions": [],
+        "even": false,
+        "cycle_ticks": 24.0,
+        "cycle_aligned": true,
+        "method": "cumulative integer-ms frame boundaries rounded half-up to the nearest tick"
+      },
+      "ticks": [
+        5,
+        6,
+        7,
+        6
+      ],
+      "tick_hz": 60,
+      "godot": {
+        "speed": 60.0,
+        "basis": "fixed fps",
+        "relative_durations": [
+          4.98,
+          6.0,
+          7.02,
+          6.0
+        ]
+      }
+    }
+  },
+  "states": {
+    "burst": "burst"
+  },
+  "unused_frames": [],
+  "mapping": {
+    "anchor_px": [
+      128.0,
+      128.0
+    ],
+    "frame_size": [
+      256,
+      256
+    ],
+    "anchor_normalized_top_left": [
+      0.5,
+      0.5
+    ],
+    "sampling": "nearest",
+    "godot": {
+      "animated_sprite_2d": {
+        "centered": false,
+        "offset": [
+          -128.0,
+          -128.0
+        ],
+        "texture_filter": 1
+      },
+      "animated_sprite_3d": {
+        "centered": true,
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "pixel_size": 0.01,
+        "texture_filter": 0
+      }
+    },
+    "unity": {
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pixels_per_unit": 100.0,
+      "filter_mode": "Point"
+    },
+    "phaser": {
+      "origin": [
+        0.5,
+        0.5
+      ],
+      "pixel_art": true
+    },
+    "pixi": {
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "scale_mode": "nearest"
+    },
+    "pitch_compensation": {
+      "applies_to": "yaw-only (fixed-y) billboards seen by a pitched camera",
+      "formula": "scale_y = 1 / cos(camera_pitch), applied about the anchor"
+    }
+  },
+  "files": [
+    {
+      "path": "godot/vfx_soul_drain-atlas-00.png",
+      "sha256": "684b51ea0e72b569b2a8cfb68ae943f5085f20321d72546044c168440556c61e",
+      "bytes": 101865
+    },
+    {
+      "path": "godot/vfx_soul_drain.tres",
+      "sha256": "1983f09b4bd8bafe61fb4bdbc8f670d2d3490c6a56c77d2c93cfdf0d64256908",
+      "bytes": 1071
+    },
+    {
+      "path": "godot/vfx_soul_drain.tscn",
+      "sha256": "66171821fe044013bfce5c83b628db3507d4bf7728552cc91c6b2f7ae18c92c7",
+      "bytes": 313
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "method": "round trip: every written atlas, Aseprite JSON, SpriteFrames .tres, scene .tscn and Sprite3D contract was parsed back and compared with the source frames (exact RGBA), integer durations, loop flags, events and the shared anchor",
+    "notProven": [
+      "Imports into the Aseprite, Godot 4, Phaser, PixiJS and Unity editors or runtimes were not run; only parse-level round trips were checked.",
+      "Engine import settings (filter, compression, mipmaps) are not written; set them as engine-export.md describes.",
+      "Animation quality, timing feel and silhouette consistency are not judged."
+    ],
+    "checks": [
+      {
+        "id": "godot_spriteframes_roundtrip",
+        "status": "pass",
+        "value": {
+          "animations": 1
+        },
+        "threshold": null
+      },
+      {
+        "id": "godot_spriteframes_duration_error_ms",
+        "status": "pass",
+        "value": 0.0,
+        "threshold": 1e-06
+      },
+      {
+        "id": "atlas_max_side_px",
+        "status": "pass",
+        "value": 522,
+        "threshold": 4096
+      },
+      {
+        "id": "source_frame_hashes",
+        "status": "pass",
+        "value": {
+          "verified": 4,
+          "frames": 4
+        },
+        "threshold": null
+      }
+    ],
+    "inputs": [
+      {
+        "path": "../vfx_clips/animation-clips.json",
+        "sha256": "be7f8de12edbc53c8a532f3ea7c1e8294550fc2c4dd4cf126a0595119865c128",
+        "bytes": 11821
+      },
+      {
+        "path": "../vfx_clips/frames/frame-00.png",
+        "sha256": "96eb43a45d8804af5f327b85a75f90caa5ae86aa7d3ea804361da6e94520a196",
+        "bytes": 23001
+      },
+      {
+        "path": "../vfx_clips/frames/frame-01.png",
+        "sha256": "65703a98f66fc1ebd0948329cebdcd958738ce72a75e9eeec6c8faac440a55ee",
+        "bytes": 35394
+      },
+      {
+        "path": "../vfx_clips/frames/frame-02.png",
+        "sha256": "db4104a40416f48b824b5d8ad65c0356b1dc70e6ac3ae2dbb149bc46a71594e5",
+        "bytes": 37447
+      },
+      {
+        "path": "../vfx_clips/frames/frame-03.png",
+        "sha256": "d25a370334ea9306c4f13965f9b5e68c3d2152b2708543a88fb2606fce86a443",
+        "bytes": 6197
+      }
+    ],
+    "outputs": [
+      {
+        "path": "godot/vfx_soul_drain-atlas-00.png",
+        "sha256": "684b51ea0e72b569b2a8cfb68ae943f5085f20321d72546044c168440556c61e"
+      },
+      {
+        "path": "godot/vfx_soul_drain.tres",
+        "sha256": "1983f09b4bd8bafe61fb4bdbc8f670d2d3490c6a56c77d2c93cfdf0d64256908"
+      },
+      {
+        "path": "godot/vfx_soul_drain.tscn",
+        "sha256": "66171821fe044013bfce5c83b628db3507d4bf7728552cc91c6b2f7ae18c92c7"
+      }
+    ],
+    "tool": {
+      "name": "export_engine.py",
+      "version": "0.7.0"
+    }
+  }
+}

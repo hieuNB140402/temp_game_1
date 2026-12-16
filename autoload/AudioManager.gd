@@ -8,13 +8,17 @@ const SFX_NAMES: Array[String] = [
 	"sfx_ui_click", "sfx_victory", "sfx_defeat",
 ]
 const BGM_NAMES: Array[String] = ["bgm_home", "bgm_battle", "bgm_boss"]
+const PARRY_SFX_DIR: String = "res://assets/audio/sfx/parry/"
+const AUDIO_EXTS: Array[String] = [".wav", ".ogg", ".mp3"]
 const SFX_POOL_SIZE: int = 6
 
 var _sfx_streams: Dictionary = {}
+var _parry_streams: Array[AudioStream] = []
 var _bgm_streams: Dictionary = {}
 var _sfx_pool: Array[AudioStreamPlayer] = []
 var _bgm_player: AudioStreamPlayer
 var _pool_idx: int = 0
+var _last_parry_idx: int = -1
 var _current_bgm: String = ""
 var _break_sfx_armed: bool = true
 var muted: bool = false
@@ -43,6 +47,7 @@ func _preload_audio() -> void:
 		var path: String = "res://assets/audio/sfx/%s.wav" % sname
 		if ResourceLoader.exists(path):
 			_sfx_streams[sname] = load(path)
+	_preload_parry_sfx()
 	for bname: String in BGM_NAMES:
 		var path: String = "res://assets/audio/bgm/%s.wav" % bname
 		if ResourceLoader.exists(path):
@@ -53,11 +58,33 @@ func _preload_audio() -> void:
 			_bgm_streams[bname] = stream
 
 
+func _preload_parry_sfx() -> void:
+	_parry_streams.clear()
+	var dir: DirAccess = DirAccess.open(PARRY_SFX_DIR)
+	if dir == null:
+		return
+	var seen: Dictionary = {}
+	var files: PackedStringArray = dir.get_files()
+	files.sort()
+	for raw_name: String in files:
+		var clean_name: String = raw_name.trim_suffix(".remap").trim_suffix(".import")
+		var ext: String = "." + clean_name.get_extension().to_lower()
+		if not AUDIO_EXTS.has(ext) or seen.has(clean_name):
+			continue
+		seen[clean_name] = true
+		var full_path: String = PARRY_SFX_DIR + clean_name
+		if ResourceLoader.exists(full_path):
+			var stream: AudioStream = load(full_path) as AudioStream
+			if stream != null:
+				_parry_streams.append(stream)
+
+
 func _connect_bus() -> void:
 	var bus: Node = get_tree().root.get_node_or_null("EventBus")
 	if bus == null:
 		return
 	bus.connect("enemy_telegraph_cue", _on_telegraph_cue)
+	bus.connect("enemy_feint_cue", func(_ms: int) -> void: play_sfx("sfx_dodge_whoosh"))
 	bus.connect("defense_resolved", _on_defense_resolved)
 	bus.connect("enemy_break_changed", _on_enemy_break_changed)
 	bus.connect("counterattack_triggered", func() -> void: play_sfx("sfx_counter_slash"))
@@ -66,11 +93,35 @@ func _connect_bus() -> void:
 
 
 func play_sfx(sfx_name: String) -> void:
+	if sfx_name == "sfx_parry_clang" and not _parry_streams.is_empty():
+		play_random_parry_sfx()
+		return
 	if muted or not _sfx_streams.has(sfx_name) or _sfx_pool.is_empty():
+		return
+	_play_stream(_sfx_streams[sfx_name] as AudioStream)
+
+
+func play_random_parry_sfx() -> void:
+	if muted or _sfx_pool.is_empty():
+		return
+	if _parry_streams.is_empty():
+		if _sfx_streams.has("sfx_parry_clang"):
+			_play_stream(_sfx_streams["sfx_parry_clang"] as AudioStream)
+		return
+	var count: int = _parry_streams.size()
+	var idx: int = randi() % count
+	if count > 1 and idx == _last_parry_idx:
+		idx = (idx + 1 + randi() % (count - 1)) % count
+	_last_parry_idx = idx
+	_play_stream(_parry_streams[idx])
+
+
+func _play_stream(stream: AudioStream) -> void:
+	if stream == null:
 		return
 	var player: AudioStreamPlayer = _sfx_pool[_pool_idx]
 	_pool_idx = (_pool_idx + 1) % _sfx_pool.size()
-	player.stream = _sfx_streams[sfx_name]
+	player.stream = stream
 	player.play()
 
 
@@ -102,8 +153,10 @@ func _on_telegraph_cue(can_parry: bool, _time_to_impact_ms: int) -> void:
 
 
 func _on_defense_resolved(result: String, _damage_taken: int) -> void:
-	if result == "PARRY":
-		play_sfx("sfx_parry_clang")
+	if result == "PARRY" or result == "PERFECT_PARRY":
+		play_random_parry_sfx()
+		if result == "PERFECT_PARRY":
+			play_sfx("sfx_qte_perfect")
 	elif result == "DODGE" or result == "PERFECT_DODGE":
 		play_sfx("sfx_dodge_whoosh")
 	elif result == "HIT":

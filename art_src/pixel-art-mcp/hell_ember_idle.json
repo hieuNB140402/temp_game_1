@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "name": "hell_ember_idle",
+  "kind": "icon",
+  "image": "hell_ember_idle.png",
+  "size": {
+    "w": 138,
+    "h": 36
+  },
+  "sourceSize": {
+    "w": 32,
+    "h": 32
+  },
+  "pixelsPerUnit": 16,
+  "paletteId": "hellfire",
+  "layout": {
+    "type": "spritesheet",
+    "layout": "row",
+    "padding": 2,
+    "extrude": 1,
+    "tag": "idle"
+  },
+  "frames": [
+    {
+      "name": "hell_ember_idle_0",
+      "rect": {
+        "x": 2,
+        "y": 2,
+        "w": 32,
+        "h": 32
+      },
+      "durationMs": 110,
+      "pivotPx": {
+        "x": 16,
+        "y": 16
+      }
+    },
+    {
+      "name": "hell_ember_idle_1",
+      "rect": {
+        "x": 36,
+        "y": 2,
+        "w": 32,
+        "h": 32
+      },
+      "durationMs": 110,
+      "pivotPx": {
+        "x": 16,
+        "y": 16
+      }
+    },
+    {
+      "name": "hell_ember_idle_2",
+      "rect": {
+        "x": 70,
+        "y": 2,
+        "w": 32,
+        "h": 32
+      },
+      "durationMs": 110,
+      "pivotPx": {
+        "x": 16,
+        "y": 16
+      }
+    },
+    {
+      "name": "hell_ember_idle_3",
+      "rect": {
+        "x": 104,
+        "y": 2,
+        "w": 32,
+        "h": 32
+      },
+      "durationMs": 110,
+      "pivotPx": {
+        "x": 16,
+        "y": 16
+      }
+    }
+  ],
+  "tags": [
+    {
+      "name": "idle",
+      "from": 0,
+      "to": 3,
+      "direction": "forward"
+    }
+  ]
+}

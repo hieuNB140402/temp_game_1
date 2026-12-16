@@ -10,6 +10,7 @@ var _pending_offer: String = ""
 
 
 func _ready() -> void:
+	UiKit.setup_popup($Card, $Card/VBox/Title as Label)
 	$Card/VBox/CloseBtn.pressed.connect(func() -> void: visible = false)
 	var bus: Node = get_tree().root.get_node("EventBus")
 	bus.connect("ad_reward_granted", _on_ad_rewarded)
@@ -28,19 +29,32 @@ func refresh() -> void:
 	var online: bool = true if mon == null else bool(mon.call("is_online"))
 
 	var offer_defs: Array = [
-		["ad_daily_gold", "350 Gold (Ad)"],
-		["ad_daily_gems", "30 Gems (Ad)"],
-		["ad_daily_stones", "8 Stones (Ad)"],
+		["ad_daily_gold", "350", "gold"],
+		["ad_daily_gems", "30", "gems"],
+		["ad_daily_stones", "8", "upgradeStones"],
 	]
 	for entry: Array in offer_defs:
 		var oid: String = str(entry[0])
 		var rem: int = int(rs.call("get_daily_ad_offer_remaining", oid))
 		var btn := Button.new()
-		btn.custom_minimum_size = Vector2(0, 88)
-		btn.add_theme_font_size_override("font_size", 25)
-		btn.text = "%s - Offline" % str(entry[1]) if not online else "%s [%d left]" % [str(entry[1]), rem]
+		btn.custom_minimum_size = Vector2(0, 96)
 		btn.disabled = rem <= 0 or not online
 		btn.pressed.connect(_request_offer_ad.bind(oid))
+		var h := HBoxContainer.new()
+		h.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		h.alignment = BoxContainer.ALIGNMENT_CENTER
+		h.add_theme_constant_override("separation", 12)
+		h.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		btn.add_child(h)
+		h.add_child(UiKit.icon_rect("ad", 48))
+		h.add_child(UiKit.currency_icon(str(entry[2]), 48))
+		var l := Label.new()
+		l.text = ("+%s   OFFLINE" % str(entry[1])) if not online else ("+%s   %d left" % [str(entry[1]), rem])
+		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		UiKit.style_label(l, 30, UiKit.CREAM, 6)
+		h.add_child(l)
+		h.modulate = Color.WHITE if not btn.disabled else Color(1.0, 1.0, 1.0, 0.45)
 		offers_box.add_child(btn)
 
 	var milestones: Dictionary = get_tree().root.get_node("SaveManager").get("data").get("adMilestones", {})

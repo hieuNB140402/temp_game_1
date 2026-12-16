@@ -43,7 +43,9 @@ func create_default_save(now_ts: int = -1) -> Dictionary:
 			"upgradeStones": 5,
 			"standardKeys": 1,
 			"goldenKeys": 0,
+			"hellEmber": 0,
 		},
+		"skillTree": {},
 		"progression": {
 			"highestChapter": 1,
 			"highestStage": 1,
@@ -53,7 +55,7 @@ func create_default_save(now_ts: int = -1) -> Dictionary:
 		},
 		"roster": {
 			"selectedHeroId": "hero_ronin",
-			"unlockedHeroes": ["hero_ronin"],
+			"unlockedHeroes": ["hero_ronin", "hero_eclipse_knight", "hero_hellfire_samurai"],
 			"heroTrial": {
 				"heroId": "",
 				"expiresAt": 0,
@@ -83,12 +85,10 @@ func create_default_save(now_ts: int = -1) -> Dictionary:
 			"lastClaimTimestamp": 0,
 		},
 		"adMilestones": {
-			"dailyDayKey": "",
-			"dailyShopClaims": {},
-			"weeklyAdsWatched": 0,
-			"weeklyResetTimestamp": now,
-			"claimedWeeklyTiers": [],
-			"boxAdHistory": {},
+			"dailyDayKey": "", "dailyShopClaims": {},
+			"weeklyAdsWatched": 0, "weeklyResetTimestamp": now,
+			"claimedWeeklyTiers": [], "boxAdHistory": {},
+			"upgradeReliefDayKey": "", "upgradeReliefUsedToday": 0,
 		},
 		"monetization": {
 			"hasNoAds": false,
@@ -137,8 +137,23 @@ func load_game(now_ts: int = -1) -> bool:
 		return false
 
 	data = _merge_defaults(inner_json.data, create_default_save(now_ts))
+	_sync_free_heroes()
 	evaluate_clock_integrity(now_ts)
 	return true
+
+
+func _sync_free_heroes() -> void:
+	var dm: Node = get_tree().root.get_node_or_null("DataManager") if get_tree() != null else null
+	if dm == null:
+		return
+	var roster: Dictionary = data.get("roster", {})
+	var unlocked: Array = roster.get("unlockedHeroes", ["hero_ronin"])
+	for h: Dictionary in dm.call("get_all_heroes"):
+		var hid: String = str(h.get("id", ""))
+		if str(h.get("unlockType", "")) == "FREE" and not unlocked.has(hid):
+			unlocked.append(hid)
+	roster["unlockedHeroes"] = unlocked
+	data["roster"] = roster
 
 
 func save_game(now_ts: int = -1) -> bool:

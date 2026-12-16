@@ -1,0 +1,20 @@
+Create exactly ONE image with aspect 3:2 containing a 12-pose animation sheet of the SAME pixel-art character: 12 equal cells in 3 rows x 4 columns, read left to right, top row first. The FIRST attached image is the approved character: copy his design EXACTLY (horned black samurai helmet with glowing orange eyes, layered charred-black armour with glowing orange lava cracks and a glowing orange core on his chest, the same katana, the same pixel-art style, outline weight, chunky pixel size, palette and shading). The SECOND attached image is a layout guide only: do not draw any of its lines, boxes, grey bands or stick figures.
+
+Style: crisp chunky retro pixel art, strong dark outline, limited palette, cel shading, no blur, no smooth gradients, no photo or 3D look. Every pose is the same character at the same scale as the FIRST image, clearly FACING RIGHT in every cell (his face and the katana point toward the RIGHT edge), feet on the same ground line, same root position, same camera. The whole figure including the katana and its flames stays inside its own cell with a clear margin; nothing touches or crosses a cell edge. No gutters, no separators, no text, no numbers, no labels.
+
+Action: "igniting the katana" in the style of a fire-enchant ritual. The katana is held HORIZONTALLY IN FRONT OF HIS CHEST (blade level, pointing to the RIGHT toward the enemy, at chest height, NOT overhead). His main hand grips the hilt at his chest; his FREE HAND (off-hand, on the far side of his body) wipes along the blade from the hilt guard toward the tip, and the blade catches fire behind the sliding hand. The blade starts as a dull, dark, charred steel blade with no glow. Poses in order:
+1. Neutral ready stance, katana low in his main hand, blade dark and dull (not burning).
+2. He steps in and raises the katana toward his chest, blade tilting up toward horizontal, dark.
+3. The katana is held level in front of his chest, blade pointing RIGHT, dark; his free hand rises to the hilt guard.
+4. The free hand lays its palm flat on the blade just past the guard; first faint orange embers glow under his palm.
+5. The hand slides along the blade; the part of the blade behind his hand glows deep orange-red.
+6. The hand slides further, the blade behind it glows bright orange-yellow, small flames lick upward.
+7. The hand reaches the far part of the blade and sweeps off the end in a flicking motion; flames race along the whole blade.
+8. The hand lifts away; the whole blade blazes with orange flames and a white-yellow hot core, he leans back slightly.
+9. Peak: the blade burns at its brightest and biggest, a few sparks, his body braced, flames licking around his gauntlets.
+10. He lifts the blazing katana up and back, sweeping toward the overhead.
+11. Crouched, katana cocked back behind his shoulder, burning fiercely.
+12. Ready-to-strike stance, katana raised high behind his head, burning (a wind-up pose).
+
+Only the katana's own flames may appear, attached to the blade and small enough to stay inside the cell. No separate fire effects, no ground fire, no dust, no shadows, no aura on the background.
+Background: solid flat pure magenta #FF00FF everywhere outside the character, no checkerboard, no glow on the background.

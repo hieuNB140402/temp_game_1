@@ -1,0 +1,40 @@
+{
+  "skills": {
+	"codeart2d": {
+	  "commit": "7c9266a681eb78b0061fe3a497274b4576acf71a",
+	  "computedHash": "af9374337a49f357f16041c810400f2af7239131c205fa6a087c1a73f37865c4",
+	  "skillPath": "skills/codeart2d/SKILL.md",
+	  "source": "0x0funky/agent-sprite-forge",
+	  "sourceType": "github"
+	},
+	"generate2dmap": {
+	  "commit": "7c9266a681eb78b0061fe3a497274b4576acf71a",
+	  "computedHash": "99c770d2588fbf181f902951a3585cd97a34b1761c8a19cf39beccfa98aea6f5",
+	  "skillPath": "skills/generate2dmap/SKILL.md",
+	  "source": "0x0funky/agent-sprite-forge",
+	  "sourceType": "github"
+	},
+	"generate2dmedia": {
+	  "commit": "7c9266a681eb78b0061fe3a497274b4576acf71a",
+	  "computedHash": "45b460fcad275aaf80beee397901f759eee40dcb46f3c9d19ad7c1a9a7a4d2a2",
+	  "skillPath": "skills/generate2dmedia/SKILL.md",
+	  "source": "0x0funky/agent-sprite-forge",
+	  "sourceType": "github"
+	},
+	"generate2dsprite": {
+	  "commit": "7c9266a681eb78b0061fe3a497274b4576acf71a",
+	  "computedHash": "40190cbfa89422680493b220975747b4e5ff974544241373aadb5ccef813f978",
+	  "skillPath": "skills/generate2dsprite/SKILL.md",
+	  "source": "0x0funky/agent-sprite-forge",
+	  "sourceType": "github"
+	},
+	"video2dsprite": {
+	  "commit": "7c9266a681eb78b0061fe3a497274b4576acf71a",
+	  "computedHash": "ab4976ffec44583fe7e74d61d17eee389a0ef004fa99337149efa965b5319938",
+	  "skillPath": "skills/video2dsprite/SKILL.md",
+	  "source": "0x0funky/agent-sprite-forge",
+	  "sourceType": "github"
+	}
+  },
+  "version": 2
+}

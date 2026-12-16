@@ -10,6 +10,11 @@ var _waiting_ad: bool = false
 
 
 func _ready() -> void:
+	UiKit.setup_popup($Card, $Card/VBox/Title as Label)
+	var chest: TextureRect = UiKit.icon_rect("chest_gold", 144)
+	chest.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	$Card/VBox.add_child(chest)
+	$Card/VBox.move_child(chest, 1)
 	$Card/VBox/CloseBtn.pressed.connect(func() -> void: visible = false)
 	claim_btn.pressed.connect(_on_claim)
 	ff_btn.pressed.connect(_on_fast_forward)

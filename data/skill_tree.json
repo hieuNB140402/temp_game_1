@@ -1,0 +1,172 @@
+{
+  "trees": {
+    "hero_hellfire_samurai": {
+      "maxLoadout": 6,
+      "branches": [
+        {
+          "id": "HELLFIRE",
+          "name": "Hellfire",
+          "color": "#FF7A2B"
+        },
+        {
+          "id": "GRUDGE",
+          "name": "Grudge",
+          "color": "#D9304A"
+        },
+        {
+          "id": "BLADE",
+          "name": "Blade Way",
+          "color": "#E8C25A"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "n_sear",
+          "skillId": "sk_hellfire_sear",
+          "branch": "HELLFIRE",
+          "tier": 1,
+          "requires": [],
+          "cost": {
+            "hellEmber": 0,
+            "gold": 0
+          },
+          "pos": [
+            0,
+            0
+          ],
+          "desc": "Brand the foe with cinder. Applies a strong Burn."
+        },
+        {
+          "id": "n_grudge",
+          "skillId": "sk_hellfire_grudge",
+          "branch": "GRUDGE",
+          "tier": 1,
+          "requires": [],
+          "cost": {
+            "hellEmber": 5,
+            "gold": 250
+          },
+          "pos": [
+            1,
+            0
+          ],
+          "desc": "The more HP you have lost, the harder it cuts (up to x3.8 at 1 HP)."
+        },
+        {
+          "id": "n_eruption",
+          "skillId": "sk_hellfire_eruption",
+          "branch": "HELLFIRE",
+          "tier": 2,
+          "requires": [
+            "n_sear"
+          ],
+          "cost": {
+            "hellEmber": 12,
+            "gold": 500
+          },
+          "pos": [
+            0,
+            1
+          ],
+          "desc": "Erupts hellfire and detonates all Burn on the foe for x1.6."
+        },
+        {
+          "id": "n_oath",
+          "skillId": "sk_hellfire_oath",
+          "branch": "GRUDGE",
+          "tier": 2,
+          "requires": [
+            "n_grudge"
+          ],
+          "cost": {
+            "hellEmber": 12,
+            "gold": 500
+          },
+          "pos": [
+            1,
+            1
+          ],
+          "desc": "Pay 15% HP. Gain +2 AP and +45% ATK for your next 3 attacks."
+        },
+        {
+          "id": "n_ward",
+          "skillId": "sk_hellfire_ward",
+          "branch": "BLADE",
+          "tier": 2,
+          "requires": [
+            "n_sear"
+          ],
+          "cost": {
+            "hellEmber": 15,
+            "gold": 700
+          },
+          "pos": [
+            2,
+            1
+          ],
+          "desc": "Burning guard for 2 enemy turns: wider Parry window; each Parry scorches the foe."
+        },
+        {
+          "id": "n_chains",
+          "skillId": "sk_hellfire_chains",
+          "branch": "HELLFIRE",
+          "tier": 3,
+          "requires": [
+            "n_eruption"
+          ],
+          "cost": {
+            "hellEmber": 25,
+            "gold": 1000
+          },
+          "pos": [
+            0,
+            2
+          ],
+          "desc": "Two chain strikes that stack Burn and hammer the Break gauge."
+        },
+        {
+          "id": "n_sever",
+          "skillId": "sk_hellfire_soulsever",
+          "branch": "GRUDGE",
+          "tier": 3,
+          "requires": [
+            "n_oath"
+          ],
+          "cost": {
+            "hellEmber": 25,
+            "gold": 1000
+          },
+          "pos": [
+            1,
+            2
+          ],
+          "desc": "Ignores 60% DEF. Deals massive bonus damage to foes under 35% HP."
+        },
+        {
+          "id": "n_naraka",
+          "skillId": "sk_hellfire_naraka",
+          "branch": "BLADE",
+          "tier": 4,
+          "requires": [
+            "n_ward",
+            "n_chains"
+          ],
+          "cost": {
+            "hellEmber": 45,
+            "gold": 1800
+          },
+          "pos": [
+            2,
+            3
+          ],
+          "desc": "Opens the Gate of Hell. Detonates Burn x2.6, but scorches you too."
+        }
+      ]
+    }
+  },
+  "emberDrops": {
+    "stageClear": 2,
+    "bossClear": 6,
+    "eliteNode": 3
+  }
+}

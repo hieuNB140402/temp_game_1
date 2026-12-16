@@ -1,0 +1,90 @@
+class_name SkillEffects
+extends RefCounted
+## Pure helpers for data-driven skill mechanics: HP cost, self buffs, lost-HP scaling, execute bonus, multi-hit.
+
+
+## Hero data with the player's equipped skill-tree loadout (heroes without a tree keep their default skillIds).
+static func hero_with_loadout(base: Dictionary, hero_id: String) -> Dictionary:
+	var hd: Dictionary = base.duplicate(true)
+	var stm: Node = (Engine.get_main_loop() as SceneTree).root.get_node_or_null("SkillTreeManager")
+	if stm != null and bool(stm.call("has_tree", hero_id)):
+		hd["skillIds"] = stm.call("get_loadout", hero_id)
+	return hd
+
+
+## Length (ms) of the in-place ritual clip played before the dash; shifts the impact and action timeline.
+static func windup_ms(skill: Dictionary) -> int:
+	return maxi(0, int(skill.get("windupMs", 0)))
+
+
+static func hp_cost(skill: Dictionary, hp: int) -> int:
+	var pct: float = float(skill.get("hpCostPct", 0.0))
+	if pct <= 0.0 or hp <= 1:
+		return 0
+	return clampi(roundi(float(hp) * pct), 1, hp - 1)
+
+
+## Returns a copy of `skill` with damage multiplier and status list resolved for the current fight state.
+static func prepare(skill: Dictionary, hp: int, max_hp: int, enemy_hp: int, enemy_max_hp: int) -> Dictionary:
+	var out: Dictionary = skill.duplicate(true)
+	var mult: float = float(skill.get("damageMultiplier", 1.0))
+	var lost_ratio: float = 1.0 - clampf(float(hp) / float(maxi(1, max_hp)), 0.0, 1.0)
+	mult += float(skill.get("scaleByLostHp", 0.0)) * lost_ratio
+	var threshold: float = float(skill.get("executeThreshold", 0.0))
+	if threshold > 0.0 and float(enemy_hp) / float(maxi(1, enemy_max_hp)) <= threshold:
+		mult += float(skill.get("executeBonus", 0.0))
+	var hits: int = maxi(1, int(skill.get("hits", 1)))
+	out["damageMultiplier"] = mult * float(hits)
+	if hits > 1:
+		var repeated: Array = []
+		for _i: int in range(hits):
+			repeated.append_array((skill.get("statusEffects", []) as Array).duplicate(true))
+		out["statusEffects"] = repeated
+	return out
+
+
+## Applies self buff and self statuses of a cast skill. Mutates `stats`, `buffs` and `player_statuses`.
+static func on_cast(skill: Dictionary, stats: Dictionary, buffs: Array, player_statuses: Array) -> void:
+	for st: Variant in skill.get("selfStatus", []):
+		if typeof(st) == TYPE_DICTIONARY:
+			player_statuses.append((st as Dictionary).duplicate())
+	var cfg: Variant = skill.get("selfBuff", null)
+	if typeof(cfg) != TYPE_DICTIONARY:
+		return
+	remove_buff(str(skill.get("id", "")), stats, buffs)
+	var buff: Dictionary = {"id": str(skill.get("id", "")), "turns": int((cfg as Dictionary).get("turns", 1)), "reflectBurn": (cfg as Dictionary).get("reflectBurn", {})}
+	var atk_delta: int = roundi(float(stats["attack"]) * float((cfg as Dictionary).get("atkPct", 0.0)))
+	var parry_delta: int = int((cfg as Dictionary).get("parryWindowMs", 0))
+	stats["attack"] = int(stats["attack"]) + atk_delta
+	stats["parryWindowMs"] = int(stats["parryWindowMs"]) + parry_delta
+	buff["atkDelta"] = atk_delta; buff["parryDelta"] = parry_delta
+	buffs.append(buff)
+
+
+static func remove_buff(buff_id: String, stats: Dictionary, buffs: Array) -> void:
+	for i: int in range(buffs.size() - 1, -1, -1):
+		var b: Dictionary = buffs[i]
+		if str(b["id"]) == buff_id:
+			stats["attack"] = maxi(1, int(stats["attack"]) - int(b["atkDelta"]))
+			stats["parryWindowMs"] = maxi(10, int(stats["parryWindowMs"]) - int(b["parryDelta"]))
+			buffs.remove_at(i)
+
+
+## Call at the start of each player turn: counts buffs down and expires them.
+static func tick_buffs(stats: Dictionary, buffs: Array) -> void:
+	var expired: Array[String] = []
+	for b: Variant in buffs:
+		(b as Dictionary)["turns"] = int((b as Dictionary)["turns"]) - 1
+		if int((b as Dictionary)["turns"]) <= 0:
+			expired.append(str((b as Dictionary)["id"]))
+	for bid: String in expired:
+		remove_buff(bid, stats, buffs)
+
+
+## Status to apply on the enemy when the player lands a Parry while a reflecting buff is active.
+static func parry_reflect(buffs: Array) -> Dictionary:
+	for b: Variant in buffs:
+		var rb: Variant = (b as Dictionary).get("reflectBurn", {})
+		if typeof(rb) == TYPE_DICTIONARY and not (rb as Dictionary).is_empty():
+			return (rb as Dictionary).duplicate()
+	return {}

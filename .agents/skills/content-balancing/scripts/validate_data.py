@@ -19,6 +19,8 @@ MANDATORY_SFX = (
 )
 VALID_SLOTS = {"WEAPON", "ARMOR", "RING", "TALISMAN"}
 VALID_RARITIES = {"COMMON", "RARE", "EPIC"}
+VALID_MUTATORS = {"NONE", "POISON_MIASMA", "BLIND_FOG"}
+VALID_NODE_TYPES = {"BATTLE", "EVENT", "REST"}
 
 
 def load_json(path: Path, errors: List[str]) -> Dict[str, Any]:
@@ -47,6 +49,7 @@ def validate(data_dir: Path, assets_dir: Path | None) -> List[str]:
     equip_doc = load_json(data_dir / "equipment.json", errors)
     boxes_doc = load_json(data_dir / "lootboxes.json", errors)
     stages_doc = load_json(data_dir / "stages.json", errors)
+    exp_doc = load_json(data_dir / "expedition.json", errors)
 
     skill_ids: Set[str] = set()
     for sk in skills_doc.get("skills", []):
@@ -101,6 +104,9 @@ def validate(data_dir: Path, assets_dir: Path | None) -> List[str]:
                 imp = hit.get("impactTimeMs", 0)
                 if cue >= imp:
                     errors.append(f"[{hctx}] telegraphCueMs ({cue}) must be < impactTimeMs ({imp})")
+                feint = int(hit.get("feintOffsetMs", 0))
+                if feint > 0 and (feint < 300 or imp - feint <= cue):
+                    errors.append(f"[{hctx}] invalid feintOffsetMs ({feint}) for cue={cue}, impact={imp}")
                 if prev_impact >= 0 and imp <= prev_impact:
                     errors.append(f"[{hctx}] impactTimeMs ({imp}) must increase monotonically after {prev_impact}")
                 prev_impact = imp
@@ -120,10 +126,34 @@ def validate(data_dir: Path, assets_dir: Path | None) -> List[str]:
     for st in stages_doc.get("stages", []):
         ctx = f"stages:ch{st.get('chapter', '?')}_st{st.get('stage', '?')}"
         check_keys(st, ["chapter", "stage", "waves", "rewards"], ctx, errors)
+        mut = st.get("mutator", "NONE")
+        if mut not in VALID_MUTATORS:
+            errors.append(f"[{ctx}] invalid mutator '{mut}'")
         for w_idx, wave in enumerate(st.get("waves", [])):
             eid = wave if isinstance(wave, str) else wave.get("enemyId")
             if eid and eid not in enemy_ids:
                 errors.append(f"[{ctx}.wave[{w_idx}]] enemyId '{eid}' not found in enemies.json")
+        nodes = st.get("nodes", [])
+        if nodes:
+            if not (5 <= len(nodes) <= 7):
+                errors.append(f"[{ctx}] expedition nodes length ({len(nodes)}) must be 5..7")
+            for n_idx, nd in enumerate(nodes):
+                ntype = nd.get("type", "")
+                if ntype not in VALID_NODE_TYPES:
+                    errors.append(f"[{ctx}.node[{n_idx}]] invalid node type '{ntype}'")
+                if ntype == "BATTLE":
+                    neid = nd.get("enemyId", "")
+                    if neid not in enemy_ids:
+                        errors.append(f"[{ctx}.node[{n_idx}]] enemyId '{neid}' not found in enemies.json")
+
+    for bl in exp_doc.get("blessings", []):
+        bctx = f"expedition.blessing:{bl.get('id', '?')}"
+        check_keys(bl, ["id", "name", "rarity", "desc", "bonuses"], bctx, errors)
+        if bl.get("rarity") not in VALID_RARITIES:
+            errors.append(f"[{bctx}] invalid rarity '{bl.get('rarity')}'")
+    for ct in exp_doc.get("contracts", []):
+        cctx = f"expedition.contract:{ct.get('id', '?')}"
+        check_keys(ct, ["id", "name", "desc"], cctx, errors)
 
     if assets_dir is not None:
         for uid in sorted(hero_ids | enemy_ids):
@@ -136,7 +166,57 @@ def validate(data_dir: Path, assets_dir: Path | None) -> List[str]:
             if not p.exists():
                 errors.append(f"[assets] missing mandatory SFX: {p}")
 
+    validate_skill_tree(data_dir, hero_ids, skill_ids, errors)
     return errors
+
+
+def validate_skill_tree(data_dir: Path, hero_ids: Set[str], skill_ids: Set[str], errors: List[str]) -> None:
+    doc = load_json(data_dir / "skill_tree.json", errors)
+    for hid, tree in doc.get("trees", {}).items():
+        ctx = f"skill_tree:{hid}"
+        if hid not in hero_ids:
+            errors.append(f"[{ctx}] unknown hero id")
+        branches = {b.get("id") for b in tree.get("branches", [])}
+        node_ids: Set[str] = set()
+        used_skills: Set[str] = set()
+        positions: Set[tuple] = set()
+        nodes = tree.get("nodes", [])
+        max_loadout = int(tree.get("maxLoadout", 6))
+        if len(nodes) < max_loadout:
+            errors.append(f"[{ctx}] fewer nodes ({len(nodes)}) than maxLoadout ({max_loadout})")
+        for n in nodes:
+            nctx = f"{ctx}:{n.get('id', '?')}"
+            check_keys(n, ["id", "skillId", "branch", "tier", "requires", "cost", "pos"], nctx, errors)
+            if n.get("id") in node_ids:
+                errors.append(f"[{nctx}] duplicate node id")
+            node_ids.add(n.get("id"))
+            if n.get("skillId") not in skill_ids:
+                errors.append(f"[{nctx}] unknown skillId '{n.get('skillId')}'")
+            if n.get("skillId") in used_skills:
+                errors.append(f"[{nctx}] skill used by more than one node")
+            used_skills.add(n.get("skillId"))
+            if n.get("branch") not in branches:
+                errors.append(f"[{nctx}] unknown branch '{n.get('branch')}'")
+            pos = tuple(n.get("pos", []))
+            if pos in positions:
+                errors.append(f"[{nctx}] grid position {pos} already used")
+            positions.add(pos)
+            cost = n.get("cost", {})
+            if int(cost.get("hellEmber", 0)) < 0 or int(cost.get("gold", 0)) < 0:
+                errors.append(f"[{nctx}] negative cost")
+        tiers = {n.get("id"): int(n.get("tier", 1)) for n in nodes}
+        for n in nodes:
+            for req in n.get("requires", []):
+                if req not in node_ids:
+                    errors.append(f"[{ctx}:{n.get('id')}] unknown requirement '{req}'")
+                elif tiers[req] >= int(n.get("tier", 1)):
+                    errors.append(f"[{ctx}:{n.get('id')}] requirement '{req}' must be a lower tier (cycle risk)")
+        if not any(not n.get("requires") for n in nodes):
+            errors.append(f"[{ctx}] needs at least one root node (no requirements)")
+    drops = doc.get("emberDrops", {})
+    for key in ("stageClear", "bossClear", "eliteNode"):
+        if int(drops.get(key, 0)) <= 0:
+            errors.append(f"[skill_tree] emberDrops.{key} must be > 0")
 
 
 def main() -> None:

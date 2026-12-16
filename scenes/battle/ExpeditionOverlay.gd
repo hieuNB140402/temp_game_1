@@ -1,0 +1,204 @@
+class_name ExpeditionOverlay
+extends Control
+## Roguelite 5-7 Node Expedition & Greed Dungeon UI coordinator (Blessings, Events, Blood Contracts, Greed Pot & Ads).
+
+const Builder = preload("res://scenes/battle/ExpeditionModalBuilder.gd")
+
+var _hud: CanvasLayer
+var _fsm: BattleFSM
+var _hero_id: String = "hero_ronin"
+var _strip_panel: PanelContainer
+var _strip_lbl: Label
+var _backdrop: ColorRect
+var _title_lbl: Label
+var _sub_lbl: Label
+var _btn_box: VBoxContainer
+
+var _blessing_choices: Array[Dictionary] = []
+var _blessing_min_rarity: String = "COMMON"
+var _blessing_role: String = "NORMAL"
+var _reroll_used_this_popup: bool = false
+var _picks_remaining: int = 1
+var _picked_ids: Array[String] = []
+var _pending_ad: String = ""
+
+func _ready() -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var shell: Dictionary = Builder.build_shell(self)
+	_strip_panel = shell["stripPanel"]; _strip_lbl = shell["stripLbl"]; _backdrop = shell["backdrop"]
+	_title_lbl = shell["title"]; _sub_lbl = shell["sub"]; _btn_box = shell["btnBox"]
+	var bus: Node = get_tree().root.get_node_or_null("EventBus")
+	if bus != null:
+		bus.connect("ad_reward_granted", _on_ad_reward_granted)
+		bus.connect("ad_failed_or_closed", _on_ad_failed_or_closed)
+		bus.connect("expedition_node_changed", func(_i: int, _t: int, _tp: String) -> void: refresh_strip())
+
+func setup(hud: CanvasLayer, fsm: BattleFSM) -> void:
+	_hud = hud; _fsm = fsm
+
+func begin_or_resume_expedition(hero_id: String) -> void:
+	_hero_id = hero_id; refresh_strip(); _enter_current_node()
+
+func refresh_strip() -> void:
+	var em: Node = _em()
+	if em == null or not bool(em.get("active_run")): _strip_panel.visible = false; return
+	_strip_panel.visible = true
+	_strip_lbl.text = Builder.format_strip_text(em)
+
+func _enter_current_node() -> void:
+	var em: Node = _em()
+	if em == null or not bool(em.get("active_run")): return
+	refresh_strip()
+	var node: Dictionary = em.call("get_current_node")
+	var ntype: String = str(node.get("type", "BATTLE"))
+	if ntype == "EVENT": _show_event_modal(false)
+	elif ntype == "REST": _show_event_modal(true)
+	else:
+		var role: String = str(node.get("role", "NORMAL"))
+		var nidx: int = int(em.get("node_index"))
+		if str(em.get("mode")) == "STAGE" and role in ["ELITE", "BOSS"] and int(em.get("contract_prompted_for_node")) != nidx:
+			em.set("contract_prompted_for_node", nidx); _show_contract_modal(role)
+		else: _launch_battle_node(node)
+
+func _launch_battle_node(node: Dictionary) -> void:
+	_backdrop.visible = false
+	var em: Node = _em()
+	var atk_mult: float = float((em.get("active_contract") as Dictionary).get("enemyAtkMult", 1.0))
+	_fsm.start_expedition_node(
+		_hero_id, em.get("stage_data"), node, str(em.get("mutator")),
+		int(em.get("persistent_hp")), int(em.get("persistent_ap")),
+		em.call("compute_blessing_modifiers"), atk_mult, bool(em.get("second_wind_used"))
+	)
+	if _hud != null and _hud.has_method("sync_combat_actors"): _hud.call("sync_combat_actors")
+	refresh_strip()
+
+func handle_battle_victory() -> bool:
+	var em: Node = _em()
+	if em == null or not bool(em.get("active_run")): return false
+	var rec: Dictionary = em.call("record_battle_clear", _fsm.player_hp, _fsm.player_ap)
+	var role: String = str((em.call("get_current_node") as Dictionary).get("role", "NORMAL"))
+	if str(em.get("mode")) == "STAGE" and role == "ELITE":
+		get_tree().root.get_node("SaveManager").call("add_currency", "upgradeStones", 4, true)
+	refresh_strip()
+	if str(em.get("mode")) == "GREED": _show_greed_clear_modal(bool(rec.get("guaranteedEpic", false))); return true
+	if bool(em.call("is_final_node")): return false
+	_open_blessing_picker(role, bool(rec.get("guaranteedEpic", false)))
+	return true
+
+func handle_battle_defeat() -> bool:
+	var em: Node = _em()
+	if em == null or not bool(em.get("active_run")) or str(em.get("mode")) != "GREED": return false
+	_show_greed_defeat_modal()
+	return true
+
+func _open_blessing_picker(role: String, force_epic: bool) -> void:
+	_blessing_role = role
+	_blessing_min_rarity = "EPIC" if force_epic else ("RARE" if role == "ELITE" else "COMMON")
+	_reroll_used_this_popup = false; _picks_remaining = 1; _picked_ids.clear()
+	_blessing_choices = _em().call("roll_blessing_choices", 3, _blessing_min_rarity)
+	_render_blessing_modal()
+
+func _render_blessing_modal() -> void:
+	_clear_buttons(); _backdrop.visible = true
+	var bonus_txt: String = " (+4 Upgrade Stones looted!)" if (_blessing_role == "ELITE" and str(_em().get("mode")) == "STAGE") else ""
+	_title_lbl.text = "CHOOSE A BLESSING (%d LEFT)" % _picks_remaining
+	_sub_lbl.text = "Node cleared%s! Temporary buff lasts for this expedition." % bonus_txt
+	var can_take2: bool = _blessing_role == "ELITE" and not bool(_em().get("elite_take_two_used")) and _picks_remaining == 1 and _picked_ids.is_empty()
+	Builder.populate_blessings(_btn_box, _blessing_choices, _picked_ids, not _reroll_used_this_popup, can_take2, _is_online(), _on_pick_blessing, _request_ad)
+
+func _on_pick_blessing(blessing_id: String) -> void:
+	var em: Node = _em()
+	var added: Dictionary = em.call("add_blessing", blessing_id)
+	var hp_pct: float = float(added.get("bonuses", {}).get("maxHpPct", 0.0))
+	if hp_pct > 0.0 and int(em.get("persistent_hp")) > 0:
+		em.set("persistent_hp", int(em.get("persistent_hp")) + maxi(1, roundi(float(int(em.get("persistent_hp"))) * hp_pct)))
+	_picked_ids.append(blessing_id); _picks_remaining -= 1
+	if _picks_remaining > 0: _render_blessing_modal(); return
+	_step_to_next_node()
+
+func _show_event_modal(is_rest_only: bool) -> void:
+	_clear_buttons(); _backdrop.visible = true
+	var st: Dictionary = _current_hero_stats()
+	var max_hp: int = int(st["maxHp"]); var max_ap: int = int(st["maxAp"]); var em: Node = _em()
+	var cur_hp: int = max_hp if int(em.get("persistent_hp")) < 0 else mini(max_hp, int(em.get("persistent_hp")))
+	var cur_ap: int = int(st["startAp"]) if int(em.get("persistent_ap")) < 0 else int(em.get("persistent_ap"))
+	var gold: int = int(get_tree().root.get_node("SaveManager").call("get_currency", "gold"))
+	var online: bool = _is_online()
+	_title_lbl.text = "PRE-BOSS SANCTUARY" if is_rest_only else "ASHEN CROSSROADS"
+	_sub_lbl.text = "HP: %d / %d   •   AP: %d / %d   •   Gold: %d" % [cur_hp, max_hp, cur_ap, max_ap, gold]
+	Builder.add_choice_btn(_btn_box, "CAMPFIRE REST (FREE) — Recover +40% Max HP", Color(0.36, 0.90, 0.56), 100.0, false, func() -> void: em.call("apply_campfire", max_hp, max_ap, false); _step_to_next_node())
+	Builder.add_choice_btn(_btn_box, "SACRED BONFIRE [WATCH AD] — 100% Full HP + +5 AP!" if online else "SACRED BONFIRE (OFFLINE)", Color(1.0, 0.84, 0.32), 104.0, not online, func() -> void: _request_ad("campfire_overcharge"))
+	if is_rest_only:
+		Builder.add_choice_btn(_btn_box, "WHETSTONE MEDITATION — Gain 1 Random RARE Blessing", Color(0.42, 0.80, 1.0), 98.0, false, func() -> void:
+			var r: Array[Dictionary] = em.call("roll_blessing_choices", 1, "RARE")
+			if not r.is_empty(): em.call("add_blessing", str(r[0]["id"]))
+			_step_to_next_node()
+		)
+	else:
+		Builder.add_choice_btn(_btn_box, "CURSED ALTAR — Sacrifice 30% Current HP for 1 EPIC Blessing", Color(0.96, 0.32, 0.42), 100.0, false, func() -> void: em.call("apply_cursed_altar", max_hp); _step_to_next_node())
+		Builder.add_choice_btn(_btn_box, "WANDERING MERCHANT (80 Gold) — Buy 1 RARE Blessing + +2 AP", Color(0.45, 0.82, 1.0), 100.0, gold < 80, func() -> void:
+			if bool((em.call("apply_merchant", max_ap) as Dictionary).get("bought", false)): _step_to_next_node()
+		)
+
+func _show_contract_modal(role: String) -> void:
+	_clear_buttons(); _backdrop.visible = true
+	_title_lbl.text = "BLOOD CONTRACT (%s AHEAD)" % role
+	_sub_lbl.text = "Optional Push-Your-Luck Pact: boost enemy power for bonus treasure?"
+	for c: Variant in get_tree().root.get_node("DataManager").call("get_expedition_contracts"):
+		if typeof(c) != TYPE_DICTIONARY: continue
+		var cd: Dictionary = c as Dictionary; var cid: String = str(cd.get("id", ""))
+		Builder.add_choice_btn(_btn_box, "%s\n%s" % [str(cd.get("name", "")), str(cd.get("desc", ""))], Color(0.98, 0.36, 0.36), 112.0, false, func() -> void: _em().call("set_active_contract", cid); _launch_battle_node(_em().call("get_current_node")))
+	Builder.add_choice_btn(_btn_box, "DECLINE CONTRACT — Fight Normally", Color(0.62, 0.64, 0.70), 92.0, false, func() -> void: _em().call("set_active_contract", ""); _launch_battle_node(_em().call("get_current_node")))
+
+func _show_greed_clear_modal(force_epic: bool) -> void:
+	_clear_buttons(); _backdrop.visible = true
+	var em: Node = _em(); var pot: Dictionary = em.get("greed_pot"); var fl: int = int(em.get("greed_floor"))
+	_title_lbl.text = "GREED FLOOR %d CLEARED!" % fl
+	_sub_lbl.text = "Banked Pot: +%d Gold, +%d Stones, +%d Gems\nDefeat deeper loses 50%% of your Pot!" % [int(pot.get("gold", 0)), int(pot.get("upgradeStones", 0)), int(pot.get("gems", 0))]
+	Builder.add_choice_btn(_btn_box, "RETREAT SAFELY — Claim 100% Banked Pot", Color(0.36, 0.92, 0.58), 108.0, false, func() -> void: em.call("claim_greed_pot", true); _hud.call("_return_home_or_restart"))
+	Builder.add_choice_btn(_btn_box, "PUSH DEEPER -> FLOOR %d (x%.1f Loot + Pick Blessing)" % [fl + 1, 1.0 + float(fl) * 0.5], Color(1.0, 0.78, 0.28), 112.0, false, func() -> void: _open_blessing_picker("ELITE" if fl % 2 == 0 else "NORMAL", force_epic))
+
+func _show_greed_defeat_modal() -> void:
+	_clear_buttons(); _backdrop.visible = true
+	var em: Node = _em(); var pot: Dictionary = em.get("greed_pot"); var online: bool = _is_online()
+	_title_lbl.text = "FALLEN IN GREED DUNGEON"
+	_sub_lbl.text = "Full Pot: %dG / %dS / %d Gems\nWithout Insurance, 50%% is lost to the abyss." % [int(pot.get("gold", 0)), int(pot.get("upgradeStones", 0)), int(pot.get("gems", 0))]
+	Builder.add_choice_btn(_btn_box, "GREED INSURANCE [WATCH AD] — Keep 100% Pot!" if online else "INSURANCE (OFFLINE)", Color(1.0, 0.84, 0.30), 112.0, not online, func() -> void: _request_ad("greed_insurance"))
+	Builder.add_choice_btn(_btn_box, "ACCEPT LOSS — Leave with 50% Pot", Color(0.75, 0.38, 0.42), 98.0, false, func() -> void: em.call("claim_greed_pot", false); _hud.call("_return_home_or_restart"))
+
+func _step_to_next_node() -> void:
+	_backdrop.visible = false; _em().call("advance_to_next_node"); _enter_current_node()
+
+func _request_ad(placement: String) -> void:
+	_pending_ad = placement
+	var mon: Node = get_tree().root.get_node_or_null("MonetizationManager")
+	if mon != null: mon.call("show_rewarded_ad", placement)
+	else: _on_ad_reward_granted(placement)
+
+func _on_ad_reward_granted(placement_id: String) -> void:
+	if placement_id != _pending_ad: return
+	_pending_ad = ""
+	if placement_id == "blessing_reroll": _reroll_used_this_popup = true; _blessing_choices = _em().call("roll_blessing_choices", 3, _blessing_min_rarity); _render_blessing_modal()
+	elif placement_id == "blessing_take_two": _em().set("elite_take_two_used", true); _picks_remaining = 2; _render_blessing_modal()
+	elif placement_id == "campfire_overcharge":
+		var st: Dictionary = _current_hero_stats()
+		_em().call("apply_campfire", int(st["maxHp"]), int(st["maxAp"]), true); _step_to_next_node()
+	elif placement_id == "greed_insurance": _em().call("claim_greed_pot", true); _hud.call("_return_home_or_restart")
+
+func _on_ad_failed_or_closed(placement_id: String) -> void:
+	if placement_id == _pending_ad: _pending_ad = ""
+
+func _current_hero_stats() -> Dictionary:
+	var loaded: Dictionary = CombatFormula.load_hero_combat_stats(get_tree().root.get_node("DataManager"), get_tree().root.get_node("InventoryManager"), _hero_id)
+	return CombatFormula.apply_blessing_modifiers(loaded["stats"], _em().call("compute_blessing_modifiers"))
+
+func _clear_buttons() -> void:
+	for c: Node in _btn_box.get_children(): c.queue_free()
+
+func _is_online() -> bool:
+	var mon: Node = get_tree().root.get_node_or_null("MonetizationManager")
+	return true if mon == null else bool(mon.call("is_online"))
+
+func _em() -> Node:
+	return get_tree().root.get_node_or_null("ExpeditionManager")

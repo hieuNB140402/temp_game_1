@@ -1,0 +1,306 @@
+{
+ "format": "pixel-art-mcp-project",
+ "version": 1,
+ "settings": {
+  "pixelsPerUnit": 16,
+  "outputDir": "art_src/pixel-art-mcp",
+  "atlasPadding": 2,
+  "atlasExtrude": 1,
+  "metadataMode": "sidecar",
+  "importRoots": [],
+  "characterExport": "atlas",
+  "defaultPaletteId": "ui_dark"
+ },
+ "docCounter": 1,
+ "palettes": [
+  {
+   "id": "ui_dark",
+   "name": "ui_dark",
+   "colors": [
+    "#000000",
+    "#0f1117",
+    "#1b191c",
+    "#343136",
+    "#58545a",
+    "#78707a",
+    "#7a2412",
+    "#c8340e",
+    "#f46212",
+    "#ff9a1e",
+    "#ffd042",
+    "#fff096",
+    "#7a5414",
+    "#c88c1e",
+    "#ffc83c",
+    "#ffeb96",
+    "#184c6e",
+    "#2c8cbe",
+    "#6ed7f0",
+    "#c8f5ff",
+    "#464c5c",
+    "#788094",
+    "#b4bccc",
+    "#462c1e",
+    "#704628",
+    "#a06e3c",
+    "#286e3c",
+    "#5ac864",
+    "#c8b896",
+    "#ebdebe"
+   ],
+   "ramps": {}
+  }
+ ],
+ "documents": [
+  {
+   "id": "doc_1",
+   "name": "home_icons",
+   "kind": "icon",
+   "width": 24,
+   "height": 24,
+   "paletteId": "ui_dark",
+   "layers": [
+    {
+     "id": "style_outline",
+     "name": "style_outline",
+     "visible": true,
+     "locked": true,
+     "blend": "normal"
+    },
+    {
+     "id": "icon",
+     "name": "icon",
+     "visible": true,
+     "locked": false,
+     "blend": "normal"
+    },
+    {
+     "id": "guide",
+     "name": "guide",
+     "visible": true,
+     "locked": true,
+     "blend": "normal",
+     "guide": true
+    }
+   ],
+   "frames": [
+    {
+     "durationMs": 100,
+     "label": "coin"
+    },
+    {
+     "durationMs": 100,
+     "label": "gem"
+    },
+    {
+     "durationMs": 100,
+     "label": "key"
+    },
+    {
+     "durationMs": 100,
+     "label": "gear"
+    },
+    {
+     "durationMs": 100,
+     "label": "gift"
+    },
+    {
+     "durationMs": 100,
+     "label": "scroll"
+    },
+    {
+     "durationMs": 100,
+     "label": "ad"
+    },
+    {
+     "durationMs": 100,
+     "label": "bag"
+    },
+    {
+     "durationMs": 100,
+     "label": "chest"
+    },
+    {
+     "durationMs": 100,
+     "label": "shop"
+    },
+    {
+     "durationMs": 100,
+     "label": "helmet"
+    },
+    {
+     "durationMs": 100,
+     "label": "torii"
+    },
+    {
+     "durationMs": 100,
+     "label": "swords"
+    },
+    {
+     "durationMs": 100,
+     "label": "star"
+    },
+    {
+     "durationMs": 100,
+     "label": "skull"
+    },
+    {
+     "durationMs": 100,
+     "label": "sword"
+    },
+    {
+     "durationMs": 100,
+     "label": "drop"
+    },
+    {
+     "durationMs": 100,
+     "label": "fog"
+    },
+    {
+     "durationMs": 100,
+     "label": "heart"
+    },
+    {
+     "durationMs": 100,
+     "label": "shield"
+    },
+    {
+     "durationMs": 100,
+     "label": "lock"
+    },
+    {
+     "durationMs": 100,
+     "label": "armor"
+    },
+    {
+     "durationMs": 100,
+     "label": "ring"
+    },
+    {
+     "durationMs": 100,
+     "label": "talisman"
+    },
+    {
+     "durationMs": 100,
+     "label": "chest_gold"
+    },
+    {
+     "durationMs": 100,
+     "label": "bolt"
+    },
+    {
+     "durationMs": 100,
+     "label": "close"
+    },
+    {
+     "durationMs": 100,
+     "label": "check"
+    },
+    {
+     "durationMs": 100,
+     "label": "stone"
+    }
+   ],
+   "cels": {
+    "guide:0": "deflate:42bgxgpxAG6cMqPqh7d67MmEGwA=",
+    "guide:1": "deflate:42bgxgpxAG6cMqPqh7d67MmEGwA=",
+    "guide:10": "deflate:42bgxgpxAG6cMqPqh7d67MmEGwA=",
+    "guide:11": "deflate:42bgxgpxAG6cMqPqh7d67MmEGwA=",
+    "guide:12": "deflate:42bgxgpxAG6cMqPqh7d67MmEGwA=",
+    "guide:13": "deflate:42bgxgpxAG6cMqPqh7d67MmEGwA=",
+    "guide:14": "deflate:42bgxgpxAG6cMqPqh7d67MmEGwA=",
+    "guide:15": "deflate:42bgxgpxAG6cMqPqh7d67MmEGwA=",
+    "guide:16": "deflate:42bgxgpxAG6cMqPqh7d67MmEGwA=",
+    "guide:17": "deflate:42bgxgpxAG6cMqPqh7d67MmEGwA=",
+    "guide:18": "deflate:42bgxgpxAG6cMqPqh7d67MmEGwA=",
+    "guide:19": "deflate:42bgxgpxAG6cMqPqh7d67MmEGwA=",
+    "guide:2": "deflate:42bgxgpxAG6cMqPqh7d67MmEGwA=",
+    "guide:20": "deflate:42bgxgpxAG6cMqPqh7d67MmEGwA=",
+    "guide:21": "deflate:42bgxgpxAG6cMqPqh7d67MmEGwA=",
+    "guide:22": "deflate:42bgxgpxAG6cMqPqh7d67MmEGwA=",
+    "guide:23": "deflate:42bgxgpxAG6cMqPqh7d67MmEGwA=",
+    "guide:24": "deflate:42bgxgpxAG6cMqPqh7d67MmEGwA=",
+    "guide:25": "deflate:42bgxgpxAG6cMqPqh7d67MmEGwA=",
+    "guide:26": "deflate:42bgxgpxAG6cMqPqh7d67MmEGwA=",
+    "guide:27": "deflate:42bgxgpxAG6cMqPqh7d67MmEGwA=",
+    "guide:28": "deflate:42bgxgpxAG6cMqPqh7d67MmEGwA=",
+    "guide:3": "deflate:42bgxgpxAG6cMqPqh7d67MmEGwA=",
+    "guide:4": "deflate:42bgxgpxAG6cMqPqh7d67MmEGwA=",
+    "guide:5": "deflate:42bgxgpxAG6cMqPqh7d67MmEGwA=",
+    "guide:6": "deflate:42bgxgpxAG6cMqPqh7d67MmEGwA=",
+    "guide:7": "deflate:42bgxgpxAG6cMqPqh7d67MmEGwA=",
+    "guide:8": "deflate:42bgxgpxAG6cMqPqh7d67MmEGwA=",
+    "guide:9": "deflate:42bgxgpxAG6cMqPqh7d67MmEGwA=",
+    "icon:0": "deflate:nVHREoAgDPID2Pb/f9uF05jl1cUjMGWstZ8AcWeNWBRYWEIFBK19COI+WXd3KpBHyFK5BFinI1JAsZ9/6MCwM40MJG/P/IjPTG/+KeQKKDndSs45kHtBFpYesBSUvaEWOkquPW/vsr3jZxw=",
+    "icon:1": "deflate:vZFBDgAhCAN5Qmv//9cNqBGVm8n24GFaiIDZL0Ib4o4htSbn3PEoIJMB1+LMuBskMQ0VSnl5h3iORrq4JY7rQ5rxbYDFj4HduLl1jhPHLjxfrNR5tWqU8Sioj6OHw34=",
+    "icon:10": "deflate:nZFBDoAgDAQ39sSlXNz+/6kGlFIwJOgcKAwbIAX4jOpdcx6FesWwxssjBIyqZIyXqZHVkz1eI+5DHLTo+0tJuq93tPjgfcMmmj8n/nqQ0mFoKeV4EBl6TUlJpAzTJ/gxmx4LvfSbXA==",
+    "icon:11": "deflate:Y2CgHmBCAzBhFjTAhKqcnR1FAwumOAt29WjWs7OjO4gDLAQmOJBkOdAAwgBUQEgc2VBk84e8OAkAAA==",
+    "icon:12": "deflate:lY87CgAxCETtBTsH73/Shf3oGG12iuC8JyER+R3VvetYzAEFnWaUcLgsouMUJ37FxLfY8CO27zn4uRmDQ21is/eYeIrsXVBj0ZaqHJeSkIjEEVZj419pmGqjK6Bc",
+    "icon:13": "deflate:ndFJDgAhCERR98Rf979tR3pSoYfI8hVRxFLWi1evgcF5DhBZP4eHY5Q6KAucBWEUycxEn7g2NtOd7Hr5mHA6jHdAC+DvnI/vSvZQh711XLs9x/6P/1qrDQ==",
+    "icon:14": "deflate:vZBRCgAhCERlvjpBX839rxlWpG6yLPvRSyRmZChFfsLBIVemBjfp9MNgwOSaG3oHrLt0QKXZ3TxQMChqeN0I+WnONFadH0B8TYzip/286G2dqLeN3KED",
+    "icon:15": "deflate:rY8xCsAwDAM9mhg0Cv//pSEthRIrQ9JqvBMyNvsaRkhMmhB0NtvF8cdIiTeJ6ZwIFhhQ+BIKD5GUJzNzgYHKRxtV3CNFPNuziHy/d5oO",
+    "icon:16": "deflate:rdIxDgAgCENRz8Hn/uc0GMMgZSEyvjYM6FrjgYZ1gA7QHmgiCDYrDvhxVL31N7hrlGcfwdXdPvW9ci6qpyNHnrl9gPEn2A==",
+    "icon:17": "deflate:rZAxDgAgCAN9hHTj/980KmqAOuktJNdKiKX8R6EAsROqNQTL+QCerZUHUa8AVy/USyBcdFaSv3B6vE4VU3tILiRZO2mTqTl4gcgnGg==",
+    "icon:18": "deflate:vdFBDoAwCETRWfUP97+wi4qKpSsT2TR5Q0gJ0h8F8HyTbQcSUQIctk3WNcQuTnpsnMq3v0pdMCjfTx289jp5LAtPRk2wsNopGaztM+hYopkync11Plz2AA==",
+    "icon:19": "deflate:Y2CgHhBBA4TFRUGAjw9MoYiLieEQx6Eehzl8SIAYcYQ5aO6HiqO6HyrBh+YtmAQfhjDECmziIAk+LMIgk/iwCMMCFVcs4IgeHPFGQZwDAA==",
+    "icon:2": "deflate:nZLJDQAhDANThO3+S0WQ3ZeNhJLnjJUDUTUpAEhUkswceozzKuONXaDxFq889rnN/fckle9y8b1DEF0zQTKKyHc65+/xPJijn7AA",
+    "icon:20": "deflate:vdFBCsAgDETRIetMXSX3P2qxtlRiCoLSv5I3kI3AX3ktYZgZPGEAw9B4HNzuh8152hF6nH2q+nopJEUkOhvXYdm/7vPiGdfQzl89AQ==",
+    "icon:21": "deflate:rdBLCsAgDATQ2YTsshq9/1FL01YTP5RCZ6M+w4AC/4ZrrY8zDNDTt42rH1XJMIKbZ+fazaycUfXFzF499jTf9YMl9pT2suzC/N7eM3zE7LkfaxdsejBcXC4YndP4hxw=",
+    "icon:22": "deflate:rZFBCsAwCAR9wC5F/f9fixKKNvYSugeRmRBMFPk/PlIz9xGbD0JXPsR+D0aOi1RVAhsmNUoVCJBdF3F8tZWDD24CBYuc8ybaPBznKaJjEeTT+P6HNJHjXd8=",
+    "icon:23": "deflate:Y2AgF/Dy8vJiE4YTFIhz8PHx8vGBCTY0cRggTpwdDogVh5iCTT1IlHhxPpA4FcwBmcFHtPvZEIAYccoBAA==",
+    "icon:24": "deflate:tc1LCsAgDARQ95kxMN7/rsWm/qCFfugsjL5ETel7/IqnRj6yzAe5e+s0dg+MdWIg7gC10z0P77/M59X91JOZGWA2aryPPVmScuzDSRKgSlGtJO+59Mg56jv/NRs=",
+    "icon:25": "deflate:pdExDsAwCENRVr7vf9+qZGoxlVA9vniAEPEnDMzA8i4t6vj6zYq0DJCPoShXvbX6B+vFlVY/GRjP5W7fgdH0ybm7yeqyLRc=",
+    "icon:26": "deflate:Y2CgAxAVxcoRFRNDSCBxRMWws5E4KMIILpowTABDGCqBKQyRwCLMwCCKWxiHMbisxeVMnN7CGQwYbKzhiSv8qQEA",
+    "icon:27": "deflate:vZAxDgAgCMR4R/n/P00QB+VYTJSxDaHB7PfgaOxKBKbBXGHcG5wB+02WOFJIUW6mqClTiMLcEOGgcAj0GzV+NgM=",
+    "icon:28": "deflate:rdCxDsAgCARQNlLnO/7/UxsUGxG7yeDwDiEqcqHacoqImSRooWZk7hzqHknm7oSc2oHFOR04uSJ7MLAF7moEnuSkj1Yfrtm9qo/gieG7U3eeF35cC/dAy2s/Z/FYnT/zRr0=",
+    "icon:3": "deflate:nZFLEsAgCEM9RB73P2rH4geq7bTNwsEQQUIpfwEsVD3MGHFQciK/AgxJWhJWOZCIhYqJBkWaQacELvfe6vU99ltLEPgkeuJ721lnjrXre/2ntgOkucrpgPug7BvNNwXf7n0O++LFHj/gAA==",
+    "icon:4": "deflate:rY1JDsAgDANzCvSS/v+3yCSoLEGIwpzscQREvxAnobwyJC1Wv4SiNKleqLURSAGl8rpYXPinwzyFDO41lY9DnPg87NwfefY9+/e8fv8GCQ==",
+    "icon:5": "deflate:rZFBDsAgCAS5bZ9Qk+X/32xENChtWpPOcSCLiMi/FGeV6sTSkF568085oso+l+Tkz87iA5/8bk5rBnDXj6MW8vuB2bd9SPPhG8ZIyy/ZGyXlVJlPk++1wQU=",
+    "icon:6": "deflate:Y2CgNRDFAkDiIkwYQIQIcX4c4lz8/NjFubj4cYjDtaCLw2QwxSGGYRHHbg52e7G7E8NfWADxoU2cOGlmYwMA",
+    "icon:7": "deflate:rc4xDsAgDANAPuB0rPn/RytBCDF0oFI9MJxJlFJ+zh2Pcm3Ziuo5dfMszOFU5thDvrsUnQE0pzrMDDLgfPViDsT3L572T9d7kuf7xZk4HeoNhaPZ+DwP",
+    "icon:8": "deflate:tc1LDoAgDATQHoCyYDGd3v+iBqoCURM/cTaFN6GIfE0p5aoZzr5m4qCccy36nkYN16ozEG+A2uzu3bdfZLzPnk9dcEjsNzMDXFXVgXoLJ0mAmpLWSfKeqz5y9vnOf80C",
+    "icon:9": "deflate:vc+xCsAwCARQcRFCnc/l/v83S5MUrCFb6IEITxEUOZZrSWczM5LM/R8HsgNjsHMxQEg+B2X6eAwl78NApGTXlOJtVvG221dt3seLu/t3P2Jc6KwR1bX4idw=",
+    "style_outline:0": "deflate:Y2AgABjBAFMUlYYJY2WisJE4aKYyYheGCTBicRsecUasnhk4cVLdjzMccIYbznDGGS844xFnvGMAAA==",
+    "style_outline:1": "deflate:Y2CgKmCEA1RhrEwUNhKHkQGrZkYMy7ALQ4QYsToPt3psEozYLWbE706c/qKL58kJFEYckUlEhAMA",
+    "style_outline:10": "deflate:tZFXDgAgCEP77n9pE+MAFceHBNKmslQpNPBYCNk7VmKinttESrg6M6OlN5DcmEFXqKO9jtZ9fuvhntOFV5yb2lB/fcP8IwA6WAI=",
+    "style_outline:11": "deflate:Y2AgHTCiAZgwhjrswlAhHOKMWG3EKgG1GeEMVPdAdEHFkQzA4U6SxWHmw+xkxOLaISnOgByGjIx40wIA",
+    "style_outline:12": "deflate:jZIBDsAgCAO5/3962eKwdTSZMYa2gCJUxQUj5tlCL0yhETeg41Bvtv0KYipyuvFJL+ZLW/5BoP7yIU+4N7wz1BX+wZw2wFujAmOwVcRwuMDR+W4fDANyAQ==",
+    "style_outline:13": "deflate:hZFbCgAgCASb+186KHpoI/mTzQq62to/qDCqTk4WFszC5IqXplxnzMW8WczPj9cIlXnq+vHefVO3aqXiC+f4btiL93q/iPHP3UN0",
+    "style_outline:14": "deflate:Y2AgABjBAFMYhUIXRpdgxMpEVcSIXRjBZSTSDfQSx+VOnP7CGQ40F4fGItaYpAwAAA==",
+    "style_outline:15": "deflate:jdJBCgAgDAPB7P8/7UUq1UQqiDAErVVpOgDLe1rGsQj8xItxrMSa8G+Dm0lp3O1py7CSFJfvoTn3dJyUpjtyba/XYfIrFg==",
+    "style_outline:16": "deflate:Y2AgCBgZsQuDETZhrBKMDFglGBmwijNiMPCKM2JlEiVOsl5S3UYtcUr8gtMuWORiizAQIJg4AA==",
+    "style_outline:17": "deflate:rVLLDgAgCJL//+nW1ImPLi4vJQoZJbIP3BhQXSrcNtRcCkUVEzPyYYQHrtAvXOz24QLYGFQBN6aTrN1Z1B8Ws9UBAVTISmmefPL4krs/cAA=",
+    "style_outline:18": "deflate:rZBJDgAgCAM7//+0FzcEIolykHZYNEo/A2DPA/eDabSp0YrFx7jHbt8bz+51BQJ1mExns8tRe8PlU1CdixgrwyYa",
+    "style_outline:19": "deflate:Y2AgHTCiAZgwhrrhLY4uwYiFhcbBxcalF8FjJNJtUBFGBqwSjFijE7swAy5hFAAA",
+    "style_outline:2": "deflate:jZJBDgAgCMPo/z/txQR0A/WgWMIgCxHTAXA074oluH8I31KC862cI3hzp9P1beccEimF880k6szGW6KpwvVPwidWN24XzQaMG7IA",
+    "style_outline:20": "deflate:Y2CgNmAEASzCSCSKMCOcRBMGGYMmwYiknhHVcEZUBj5xRjSA4kIMJw9bcVzhQBIAAA==",
+    "style_outline:21": "deflate:zdIxDgAgCATB2/9/2kIxEEQTKilnMRYq9YazYgGC2gFc2ZuAA4rLfvMcUMtTKBw1PQb09Pkma+7/YAA=",
+    "style_outline:22": "deflate:nZJbCgAgCASd+186ggzUFUF/Eh/rJJrtDR1FJtAdaCm6GV098a3ddOAkj2uVge+ifkRkC6LLeB428Xji8TPvod2byzDewAE=",
+    "style_outline:23": "deflate:Y2AgBBgZGRmxCcMJNGGwekYs4lACzWyoehQ7GBmwc0bFqSsODnsYYCALAAA=",
+    "style_outline:24": "deflate:Y2AgHjDiEkaSYIQCiDAjXBAhjySMagwjIw5rGHHZzojLVYw4HItHnBTzh5Q4PEoQgIF6AAA=",
+    "style_outline:25": "deflate:pZFBDgAwCMLo/z+92xIzMHPzWIkBlG6GhAlqwpEBb7DAO0RQdvgUAYtnXDVsG9Goz/XbTscHOH32VC8=",
+    "style_outline:26": "deflate:Y2CgImBkxMphBCMMDiOcQOXgIpE4KMIILpowVkMY0DiMaF7ALozVEDzqcZiPwz043I/Dv3hDCUt44gp/nPFFCgAA",
+    "style_outline:27": "deflate:tZHRBgAwCEU7///Te5lRnRizSJyi2y3iVwCKdwqWBqGcUJ7xEUDbgeOkrhZ8dZOCSioNfIarM0e3RnfHbzzHAg==",
+    "style_outline:28": "deflate:nZDRCgAgCAN3///TUVEpKWR7kHnGrKSCMLUbFmbXSXFAmLPYwckaE/yiu0s4KnHid2Uc1fhzfvH+hPbJp18olvSnBg==",
+    "style_outline:3": "deflate:hZFRCgAgCEN99790H4WobSUEutK5FvEL4ILGSZiDsfPymt6ZxRwpLgiFOzjLXLsnlUTl1IkPvErqjDfvc0+vazRg9Abff5a+WB+t7yIW",
+    "style_outline:4": "deflate:Y2DACxixsMAcRgwWVA0jGguLECOqiciGgUlGVAWMjJgOQFJALXFMCUaGYS0OCmgUwEAGAAA=",
+    "style_outline:5": "deflate:Y2AgDzBCAbogFiYDI5pW7MJwAVziuMwZaeJUCzdc8YUzfrEAAA==",
+    "style_outline:6": "deflate:Y2CgFmDEAkDCWNWOipMrjiucEQpQGdC4wWShK2LEEZf4Yx0A",
+    "style_outline:7": "deflate:Y2AgEzDCCTRhRkZGRgwJRgwGVcUZsTJRFeFQg9suOB+HOCP2MBl04ngiA1cAgSMRBvAmAwA=",
+    "style_outline:8": "deflate:Y2AgFjAyMmIVhmKEKjAAseDiSFoZGZCEsZvDiM0KLMJQIUbsjsLlWGI8Qcj8ISUOjxIEYKAeAAA=",
+    "style_outline:9": "deflate:Y2AgGTBiAIgwFpXYhcGCAyLOwIhTHO5YZEczYvUYLg8zMgwpcQas0UgiAAA="
+   },
+   "icon": {
+    "size": 24,
+    "margin": 1,
+    "style": {
+     "outline": {
+      "color": 1,
+      "connectivity": 4
+     },
+     "shadow": null
+    }
+   }
+  }
+ ]
+}

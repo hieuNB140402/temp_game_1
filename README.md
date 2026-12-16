@@ -1,6 +1,6 @@
 # Blade Pulse — Dark Fantasy Pixel Art RPG (Godot 4)
 
-Portrait `1080×1920` Dark Fantasy Pixel Art Turn-Based + Real-Time Parry/Dodge RPG built with **Godot 4.7+**.
+Portrait `1080×1920` Dark Fantasy Pixel Art Roguelite Mini-Expedition + Real-Time Parry/Dodge RPG built with **Godot 4.7+**.
 
 ## Cách chạy sau khi clone
 
@@ -27,8 +27,8 @@ Thư mục `android/` (~1.4 GB template Gradle build) và file `.aab`/`.apk` tro
 
 ## Kiểm tra dữ liệu & cấu trúc
 
-- `autoload/` — `EventBus`, `DataManager`, `SaveManager`, `InventoryManager`, `RetentionSystem`, `MonetizationManager`, `AudioManager`
-- `scenes/home/` — `MainHome`, Hero & Gear, Shop & Lootbox, Daily Login, Quests, AFK Chest
-- `scenes/battle/` — `BattleFSM`, `TimingController`, `CombatFormula`, `UnitActor`, `BattleHUD`, `BattleJuiceController`
-- `data/` — JSON data-driven configs (`heroes.json`, `skills.json`, `enemies.json`, `equipment.json`, `lootboxes.json`, `quests.json`, `stages.json`)
+- `autoload/` — `EventBus`, `DataManager`, `SaveManager`, `InventoryManager`, `RetentionSystem`, `MonetizationManager`, `AudioManager`, `ExpeditionManager`, `SkillTreeManager`
+- `scenes/home/` — `MainHome`, Hero & Gear (with Upgrade Relief Ad), Shop & Lootbox, Daily Login, Quests, AFK Chest, Greed Dungeon Mode
+- `scenes/battle/` — `BattleFSM`, `TimingController`, `CombatFormula`, `UnitActor`, `BattleHUD`, `BattleJuiceController`, `ExpeditionOverlay`
+- `data/` — JSON data-driven configs (`heroes.json`, `skills.json`, `skill_tree.json`, `enemies.json`, `equipment.json`, `lootboxes.json`, `quests.json`, `stages.json`, `expedition.json`)
 - `assets/` — Dark Fantasy Pixel Art sprites, backgrounds, shaders & local `.wav` BGM/SFX

@@ -1,0 +1,125 @@
+{
+  "blessings": [
+    {
+      "id": "bl_iron_resolve",
+      "name": "Ashen Edge",
+      "rarity": "COMMON",
+      "desc": "+18% Attack for this expedition.",
+      "bonuses": {"atkPct": 0.18}
+    },
+    {
+      "id": "bl_grave_ward",
+      "name": "Crypt Ward",
+      "rarity": "COMMON",
+      "desc": "+25% Defense & +12% Max HP.",
+      "bonuses": {"defPct": 0.25, "maxHpPct": 0.12}
+    },
+    {
+      "id": "bl_keen_reflex",
+      "name": "Watcher's Eye",
+      "rarity": "COMMON",
+      "desc": "+25ms Parry timing window.",
+      "bonuses": {"parryWindowMs": 25}
+    },
+    {
+      "id": "bl_shatter_blow",
+      "name": "Ironbreaker",
+      "rarity": "COMMON",
+      "desc": "+30% Break Gauge damage.",
+      "bonuses": {"breakMult": 0.30}
+    },
+    {
+      "id": "bl_crimson_thirst",
+      "name": "Blood Chalice",
+      "rarity": "RARE",
+      "desc": "Drain 18% of attack damage as HP.",
+      "bonuses": {"lifestealRatio": 0.18}
+    },
+    {
+      "id": "bl_assassin_eye",
+      "name": "Executioner's Mark",
+      "rarity": "RARE",
+      "desc": "+15% Crit Rate & +35% Crit Damage.",
+      "bonuses": {"critRate": 0.15, "critDamage": 0.35}
+    },
+    {
+      "id": "bl_ember_parry",
+      "name": "Sanctified Guard",
+      "rarity": "RARE",
+      "desc": "Every Parry restores 4% Max HP.",
+      "bonuses": {"parryHealPct": 0.04}
+    },
+    {
+      "id": "bl_surging_spirit",
+      "name": "Pulse Conduit",
+      "rarity": "RARE",
+      "desc": "Every Parry grants +1 extra AP.",
+      "bonuses": {"parryBonusAp": 1}
+    },
+    {
+      "id": "bl_eclipse_sovereign",
+      "name": "Sovereign's Wrath",
+      "rarity": "EPIC",
+      "desc": "+35% Attack & +30% Crit Damage.",
+      "bonuses": {"atkPct": 0.35, "critDamage": 0.30}
+    },
+    {
+      "id": "bl_undying_covenant",
+      "name": "Vampiric Covenant",
+      "rarity": "EPIC",
+      "desc": "30% Lifesteal & +20% Max HP.",
+      "bonuses": {"lifestealRatio": 0.30, "maxHpPct": 0.20}
+    },
+    {
+      "id": "bl_chronos_edge",
+      "name": "Stillwater Stance",
+      "rarity": "EPIC",
+      "desc": "+45ms Parry window & +50% Break Damage.",
+      "bonuses": {"parryWindowMs": 45, "breakMult": 0.50}
+    },
+    {
+      "id": "bl_infernal_aegis",
+      "name": "Aegis of Cinders",
+      "rarity": "EPIC",
+      "desc": "Parry heals 8% Max HP & grants +1 extra AP.",
+      "bonuses": {"parryHealPct": 0.08, "parryBonusAp": 1}
+    }
+  ],
+  "events": [
+    {
+      "id": "ev_crossroads",
+      "name": "Forsaken Crossroads",
+      "desc": "A momentary respite amidst the ruins. Choose your path:",
+      "choices": [
+        {"id": "CAMPFIRE", "label": "Campfire Rest (+40% Max HP)"},
+        {"id": "CAMPFIRE_AD", "label": "Sacred Bonfire [AD] (100% HP + 5 AP)"},
+        {"id": "CURSED_ALTAR", "label": "Cursed Altar (-30% HP -> EPIC Blessing)"},
+        {"id": "MERCHANT", "label": "Merchant (80 Gold -> RARE Blessing + 2 AP)"}
+      ]
+    }
+  ],
+  "contracts": [
+    {
+      "id": "ct_blood_bounty",
+      "name": "Blood Pact: Greed",
+      "desc": "Foe gains +25% ATK -> Earn +1 Standard Key & x1.5 Gold on clear.",
+      "enemyAtkMult": 1.25,
+      "parryPenaltyMs": 0,
+      "goldMult": 1.5,
+      "stoneMult": 1.0,
+      "bonusKeys": 1,
+      "guaranteedEpicBlessing": false
+    },
+    {
+      "id": "ct_razor_oath",
+      "name": "Blood Pact: Razor Edge",
+      "desc": "Foe +20% ATK & Parry -20ms -> Guaranteed EPIC Blessing & x1.5 Stones.",
+      "enemyAtkMult": 1.20,
+      "parryPenaltyMs": 20,
+      "goldMult": 1.0,
+      "stoneMult": 1.5,
+      "bonusKeys": 0,
+      "guaranteedEpicBlessing": true
+    }
+  ]
+}

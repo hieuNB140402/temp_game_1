@@ -81,7 +81,6 @@ columns = 4
 
 [node name="ActionBar" type="PanelContainer" parent="VBox"]
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_hg")
 
 [node name="VBox" type="VBoxContainer" parent="VBox/ActionBar"]
 layout_mode = 2

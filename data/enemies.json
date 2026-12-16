@@ -96,7 +96,7 @@
           "phase": 1,
           "weight": 55,
           "hits": [
-            {"telegraphCueMs": 640, "impactTimeMs": 1380, "damageMultiplier": 1.25, "canParry": true, "canDodge": true, "statusEffect": {"type": "BLEED", "damagePerTurn": 14, "duration": 2}}
+            {"telegraphCueMs": 520, "impactTimeMs": 1720, "feintOffsetMs": 600, "damageMultiplier": 1.25, "canParry": true, "canDodge": true, "statusEffect": {"type": "BLEED", "damagePerTurn": 14, "duration": 2}}
           ]
         },
         {
@@ -107,7 +107,7 @@
           "hits": [
             {"telegraphCueMs": 540, "impactTimeMs": 1160, "damageMultiplier": 0.60, "canParry": true, "canDodge": true, "statusEffect": null},
             {"telegraphCueMs": 1480, "impactTimeMs": 2100, "damageMultiplier": 0.65, "canParry": true, "canDodge": true, "statusEffect": null},
-            {"telegraphCueMs": 2440, "impactTimeMs": 3100, "damageMultiplier": 0.85, "canParry": true, "canDodge": true, "statusEffect": null}
+            {"telegraphCueMs": 2440, "impactTimeMs": 3120, "damageMultiplier": 0.90, "canParry": false, "canDodge": true, "statusEffect": null}
           ]
         }
       ]
@@ -145,6 +145,8 @@
       "tier": "BOSS",
       "baseStats": {"maxHp": 490, "attack": 44, "defense": 18, "maxBreakGauge": 145},
       "phase2ThresholdHpRatio": 0.5,
+      "shieldLayers": 3,
+      "shieldDamageReduction": 0.80,
       "attacks": [
         {
           "id": "atk_inq_censer_combo",
@@ -162,7 +164,7 @@
           "phase": 1,
           "weight": 35,
           "hits": [
-            {"telegraphCueMs": 660, "impactTimeMs": 1400, "damageMultiplier": 1.38, "canParry": false, "canDodge": true, "statusEffect": null}
+            {"telegraphCueMs": 520, "impactTimeMs": 1720, "feintOffsetMs": 600, "damageMultiplier": 1.38, "canParry": false, "canDodge": true, "statusEffect": null}
           ]
         },
         {
@@ -184,6 +186,8 @@
       "tier": "BOSS",
       "baseStats": {"maxHp": 680, "attack": 48, "defense": 22, "maxBreakGauge": 180},
       "phase2ThresholdHpRatio": 0.5,
+      "shieldLayers": 3,
+      "shieldDamageReduction": 0.80,
       "attacks": [
         {
           "id": "atk_warden_halberd_combo",
@@ -201,7 +205,7 @@
           "phase": 1,
           "weight": 40,
           "hits": [
-            {"telegraphCueMs": 700, "impactTimeMs": 1460, "damageMultiplier": 1.45, "canParry": false, "canDodge": true, "statusEffect": null}
+            {"telegraphCueMs": 560, "impactTimeMs": 1820, "feintOffsetMs": 600, "damageMultiplier": 1.45, "canParry": false, "canDodge": true, "statusEffect": null}
           ]
         },
         {
@@ -212,7 +216,7 @@
           "hits": [
             {"telegraphCueMs": 560, "impactTimeMs": 1200, "damageMultiplier": 0.70, "canParry": true, "canDodge": true, "statusEffect": null},
             {"telegraphCueMs": 1520, "impactTimeMs": 2160, "damageMultiplier": 0.75, "canParry": true, "canDodge": true, "statusEffect": null},
-            {"telegraphCueMs": 2480, "impactTimeMs": 3180, "damageMultiplier": 1.15, "canParry": true, "canDodge": true, "statusEffect": {"type": "BLEED", "damagePerTurn": 16, "duration": 2}}
+            {"telegraphCueMs": 2480, "impactTimeMs": 3180, "damageMultiplier": 1.25, "canParry": false, "canDodge": true, "statusEffect": {"type": "BLEED", "damagePerTurn": 16, "duration": 2}}
           ]
         },
         {
@@ -221,8 +225,8 @@
           "phase": 2,
           "weight": 35,
           "hits": [
-            {"telegraphCueMs": 580, "impactTimeMs": 1220, "damageMultiplier": 0.75, "canParry": true, "canDodge": true, "statusEffect": null},
-            {"telegraphCueMs": 1580, "impactTimeMs": 2280, "damageMultiplier": 1.50, "canParry": false, "canDodge": true, "statusEffect": {"type": "BURN", "damagePerTurn": 18, "duration": 2}}
+            {"telegraphCueMs": 500, "impactTimeMs": 1700, "feintOffsetMs": 600, "damageMultiplier": 0.80, "canParry": true, "canDodge": true, "statusEffect": null},
+            {"telegraphCueMs": 2100, "impactTimeMs": 2820, "damageMultiplier": 1.50, "canParry": false, "canDodge": true, "statusEffect": {"type": "BURN", "damagePerTurn": 18, "duration": 2}}
           ]
         }
       ]

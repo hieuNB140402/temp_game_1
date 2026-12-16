@@ -29,3 +29,7 @@ polygon = PackedVector2Array(0, -8, 128, -14, 146, -4, 128, 6, 0, 8)
 
 [node name="Sprite" type="Sprite2D" parent="VisualRoot"]
 visible = false
+
+[node name="AnimatedSprite" type="AnimatedSprite2D" parent="VisualRoot"]
+visible = false
+texture_filter = 1

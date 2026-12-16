@@ -1,0 +1,466 @@
+{
+  "version": 1,
+  "name": "home_icons",
+  "kind": "icon",
+  "image": "home_icons.png",
+  "size": {
+    "w": 158,
+    "h": 132
+  },
+  "sourceSize": {
+    "w": 24,
+    "h": 24
+  },
+  "pixelsPerUnit": 16,
+  "paletteId": "ui_dark",
+  "layout": {
+    "type": "icons",
+    "padding": 2,
+    "extrude": 1,
+    "columns": 6
+  },
+  "frames": [
+    {
+      "name": "coin",
+      "rect": {
+        "x": 2,
+        "y": 2,
+        "w": 24,
+        "h": 24
+      },
+      "durationMs": 100,
+      "pivotPx": {
+        "x": 12,
+        "y": 12
+      }
+    },
+    {
+      "name": "gem",
+      "rect": {
+        "x": 28,
+        "y": 2,
+        "w": 24,
+        "h": 24
+      },
+      "durationMs": 100,
+      "pivotPx": {
+        "x": 12,
+        "y": 12
+      }
+    },
+    {
+      "name": "key",
+      "rect": {
+        "x": 54,
+        "y": 2,
+        "w": 24,
+        "h": 24
+      },
+      "durationMs": 100,
+      "pivotPx": {
+        "x": 12,
+        "y": 12
+      }
+    },
+    {
+      "name": "gear",
+      "rect": {
+        "x": 80,
+        "y": 2,
+        "w": 24,
+        "h": 24
+      },
+      "durationMs": 100,
+      "pivotPx": {
+        "x": 12,
+        "y": 12
+      }
+    },
+    {
+      "name": "gift",
+      "rect": {
+        "x": 106,
+        "y": 2,
+        "w": 24,
+        "h": 24
+      },
+      "durationMs": 100,
+      "pivotPx": {
+        "x": 12,
+        "y": 12
+      }
+    },
+    {
+      "name": "scroll",
+      "rect": {
+        "x": 132,
+        "y": 2,
+        "w": 24,
+        "h": 24
+      },
+      "durationMs": 100,
+      "pivotPx": {
+        "x": 12,
+        "y": 12
+      }
+    },
+    {
+      "name": "ad",
+      "rect": {
+        "x": 2,
+        "y": 28,
+        "w": 24,
+        "h": 24
+      },
+      "durationMs": 100,
+      "pivotPx": {
+        "x": 12,
+        "y": 12
+      }
+    },
+    {
+      "name": "bag",
+      "rect": {
+        "x": 28,
+        "y": 28,
+        "w": 24,
+        "h": 24
+      },
+      "durationMs": 100,
+      "pivotPx": {
+        "x": 12,
+        "y": 12
+      }
+    },
+    {
+      "name": "chest",
+      "rect": {
+        "x": 54,
+        "y": 28,
+        "w": 24,
+        "h": 24
+      },
+      "durationMs": 100,
+      "pivotPx": {
+        "x": 12,
+        "y": 12
+      }
+    },
+    {
+      "name": "shop",
+      "rect": {
+        "x": 80,
+        "y": 28,
+        "w": 24,
+        "h": 24
+      },
+      "durationMs": 100,
+      "pivotPx": {
+        "x": 12,
+        "y": 12
+      }
+    },
+    {
+      "name": "helmet",
+      "rect": {
+        "x": 106,
+        "y": 28,
+        "w": 24,
+        "h": 24
+      },
+      "durationMs": 100,
+      "pivotPx": {
+        "x": 12,
+        "y": 12
+      }
+    },
+    {
+      "name": "torii",
+      "rect": {
+        "x": 132,
+        "y": 28,
+        "w": 24,
+        "h": 24
+      },
+      "durationMs": 100,
+      "pivotPx": {
+        "x": 12,
+        "y": 12
+      }
+    },
+    {
+      "name": "swords",
+      "rect": {
+        "x": 2,
+        "y": 54,
+        "w": 24,
+        "h": 24
+      },
+      "durationMs": 100,
+      "pivotPx": {
+        "x": 12,
+        "y": 12
+      }
+    },
+    {
+      "name": "star",
+      "rect": {
+        "x": 28,
+        "y": 54,
+        "w": 24,
+        "h": 24
+      },
+      "durationMs": 100,
+      "pivotPx": {
+        "x": 12,
+        "y": 12
+      }
+    },
+    {
+      "name": "skull",
+      "rect": {
+        "x": 54,
+        "y": 54,
+        "w": 24,
+        "h": 24
+      },
+      "durationMs": 100,
+      "pivotPx": {
+        "x": 12,
+        "y": 12
+      }
+    },
+    {
+      "name": "sword",
+      "rect": {
+        "x": 80,
+        "y": 54,
+        "w": 24,
+        "h": 24
+      },
+      "durationMs": 100,
+      "pivotPx": {
+        "x": 12,
+        "y": 12
+      }
+    },
+    {
+      "name": "drop",
+      "rect": {
+        "x": 106,
+        "y": 54,
+        "w": 24,
+        "h": 24
+      },
+      "durationMs": 100,
+      "pivotPx": {
+        "x": 12,
+        "y": 12
+      }
+    },
+    {
+      "name": "fog",
+      "rect": {
+        "x": 132,
+        "y": 54,
+        "w": 24,
+        "h": 24
+      },
+      "durationMs": 100,
+      "pivotPx": {
+        "x": 12,
+        "y": 12
+      }
+    },
+    {
+      "name": "heart",
+      "rect": {
+        "x": 2,
+        "y": 80,
+        "w": 24,
+        "h": 24
+      },
+      "durationMs": 100,
+      "pivotPx": {
+        "x": 12,
+        "y": 12
+      }
+    },
+    {
+      "name": "shield",
+      "rect": {
+        "x": 28,
+        "y": 80,
+        "w": 24,
+        "h": 24
+      },
+      "durationMs": 100,
+      "pivotPx": {
+        "x": 12,
+        "y": 12
+      }
+    },
+    {
+      "name": "lock",
+      "rect": {
+        "x": 54,
+        "y": 80,
+        "w": 24,
+        "h": 24
+      },
+      "durationMs": 100,
+      "pivotPx": {
+        "x": 12,
+        "y": 12
+      }
+    },
+    {
+      "name": "armor",
+      "rect": {
+        "x": 80,
+        "y": 80,
+        "w": 24,
+        "h": 24
+      },
+      "durationMs": 100,
+      "pivotPx": {
+        "x": 12,
+        "y": 12
+      }
+    },
+    {
+      "name": "ring",
+      "rect": {
+        "x": 106,
+        "y": 80,
+        "w": 24,
+        "h": 24
+      },
+      "durationMs": 100,
+      "pivotPx": {
+        "x": 12,
+        "y": 12
+      }
+    },
+    {
+      "name": "talisman",
+      "rect": {
+        "x": 132,
+        "y": 80,
+        "w": 24,
+        "h": 24
+      },
+      "durationMs": 100,
+      "pivotPx": {
+        "x": 12,
+        "y": 12
+      }
+    },
+    {
+      "name": "chest_gold",
+      "rect": {
+        "x": 2,
+        "y": 106,
+        "w": 24,
+        "h": 24
+      },
+      "durationMs": 100,
+      "pivotPx": {
+        "x": 12,
+        "y": 12
+      }
+    },
+    {
+      "name": "bolt",
+      "rect": {
+        "x": 28,
+        "y": 106,
+        "w": 24,
+        "h": 24
+      },
+      "durationMs": 100,
+      "pivotPx": {
+        "x": 12,
+        "y": 12
+      }
+    },
+    {
+      "name": "close",
+      "rect": {
+        "x": 54,
+        "y": 106,
+        "w": 24,
+        "h": 24
+      },
+      "durationMs": 100,
+      "pivotPx": {
+        "x": 12,
+        "y": 12
+      }
+    },
+    {
+      "name": "check",
+      "rect": {
+        "x": 80,
+        "y": 106,
+        "w": 24,
+        "h": 24
+      },
+      "durationMs": 100,
+      "pivotPx": {
+        "x": 12,
+        "y": 12
+      }
+    },
+    {
+      "name": "stone",
+      "rect": {
+        "x": 106,
+        "y": 106,
+        "w": 24,
+        "h": 24
+      },
+      "durationMs": 100,
+      "pivotPx": {
+        "x": 12,
+        "y": 12
+      }
+    }
+  ],
+  "tags": [],
+  "icons": {
+    "coin": 0,
+    "gem": 1,
+    "key": 2,
+    "gear": 3,
+    "gift": 4,
+    "scroll": 5,
+    "ad": 6,
+    "bag": 7,
+    "chest": 8,
+    "shop": 9,
+    "helmet": 10,
+    "torii": 11,
+    "swords": 12,
+    "star": 13,
+    "skull": 14,
+    "sword": 15,
+    "drop": 16,
+    "fog": 17,
+    "heart": 18,
+    "shield": 19,
+    "lock": 20,
+    "armor": 21,
+    "ring": 22,
+    "talisman": 23,
+    "chest_gold": 24,
+    "bolt": 25,
+    "close": 26,
+    "check": 27,
+    "stone": 28
+  },
+  "icon": {
+    "size": 24,
+    "margin": 1
+  }
+}

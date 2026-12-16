@@ -5,14 +5,18 @@ const DATA_DIR: String = "res://data/"
 
 var _heroes: Dictionary = {}
 var _skills: Dictionary = {}
+var _skill_tree_raw: Dictionary = {}
 var _enemies: Dictionary = {}
 var _equipment: Dictionary = {}
 var _lootboxes: Dictionary = {}
 var _stages: Dictionary = {}
+var _blessings: Dictionary = {}
+var _expedition_raw: Dictionary = {}
 
 var _hero_order: Array[String] = []
 var _equipment_order: Array[String] = []
 var _lootbox_order: Array[String] = []
+var _blessing_order: Array[String] = []
 var _stage_list: Array[Dictionary] = []
 var _is_loaded: bool = false
 
@@ -32,6 +36,9 @@ func reload_all() -> void:
 	_load_indexed("enemies.json", "enemies", _enemies)
 	_load_indexed("equipment.json", "equipmentTemplates", _equipment, _equipment_order)
 	_load_indexed("lootboxes.json", "lootboxes", _lootboxes, _lootbox_order)
+	_load_indexed("expedition.json", "blessings", _blessings, _blessing_order)
+	_expedition_raw = _read_json_dict(DATA_DIR + "expedition.json")
+	_skill_tree_raw = _read_json_dict(DATA_DIR + "skill_tree.json")
 	_load_stages("stages.json")
 	_is_loaded = true
 
@@ -98,6 +105,44 @@ func get_chapter_stages(ch: int) -> Array[Dictionary]:
 		if int(st_dict.get("chapter", 0)) == ch:
 			result.append(st_dict)
 	return result
+
+
+func get_all_stages() -> Array[Dictionary]:
+	_ensure_loaded()
+	return _stage_list
+
+
+func get_blessing(id: String) -> Dictionary:
+	_ensure_loaded()
+	return _blessings.get(id, {})
+
+
+func get_all_blessings() -> Array[Dictionary]:
+	_ensure_loaded()
+	var res: Array[Dictionary] = []
+	for id: String in _blessing_order:
+		res.append(_blessings[id])
+	return res
+
+
+func get_skill_tree(hero_id: String) -> Dictionary:
+	_ensure_loaded()
+	return _skill_tree_raw.get("trees", {}).get(hero_id, {})
+
+
+func get_ember_drops() -> Dictionary:
+	_ensure_loaded()
+	return _skill_tree_raw.get("emberDrops", {})
+
+
+func get_expedition_events() -> Array:
+	_ensure_loaded()
+	return _expedition_raw.get("events", [])
+
+
+func get_expedition_contracts() -> Array:
+	_ensure_loaded()
+	return _expedition_raw.get("contracts", [])
 
 
 func _load_indexed(

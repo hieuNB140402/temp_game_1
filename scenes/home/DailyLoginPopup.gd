@@ -10,6 +10,7 @@ var _waiting_ad: bool = false
 
 
 func _ready() -> void:
+	UiKit.setup_popup($Card, $Card/VBox/Title as Label)
 	$Card/VBox/CloseBtn.pressed.connect(func() -> void: visible = false)
 	claim_btn.pressed.connect(_on_claim.bind(false))
 	double_btn.pressed.connect(_on_claim.bind(true))
@@ -26,15 +27,13 @@ func refresh() -> void:
 	var info: Dictionary = rs.call("get_daily_login_status")
 	var cur_day: int = int(info["currentDay"])
 	var can_claim: bool = bool(info["canClaim"])
+	var grid := GridContainer.new()
+	grid.columns = 4
+	grid.add_theme_constant_override("h_separation", 12)
+	grid.add_theme_constant_override("v_separation", 12)
+	day_list.add_child(grid)
 	for entry: Dictionary in info["table"]:
-		var d: int = int(entry["day"])
-		var lbl := Label.new()
-		var mark: String = "  <-- TODAY" if d == cur_day else ""
-		lbl.text = "Day %d: %s%s" % [d, str(entry["label"]), mark]
-		lbl.add_theme_font_size_override("font_size", 24)
-		if d == cur_day:
-			lbl.add_theme_color_override("font_color", Color(1.0, 0.91, 0.54))
-		day_list.add_child(lbl)
+		grid.add_child(_day_tile(entry, cur_day, can_claim))
 
 	var mon: Node = get_tree().root.get_node_or_null("MonetizationManager")
 	var is_online: bool = true if mon == null else bool(mon.call("is_online"))
@@ -42,6 +41,40 @@ func refresh() -> void:
 	double_btn.disabled = not can_claim or not is_online
 	double_btn.text = "x2 (OFFLINE)" if not is_online else "x2 REWARD (AD)"
 	status_lbl.text = "Ready to Claim Day %d!" % cur_day if can_claim else "Already claimed today (or clock tampered)."
+
+
+func _day_tile(entry: Dictionary, cur_day: int, can_claim: bool) -> Control:
+	var d: int = int(entry["day"])
+	var tile := PanelContainer.new()
+	tile.custom_minimum_size = Vector2(190.0, 210.0)
+	tile.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var vb := VBoxContainer.new()
+	vb.alignment = BoxContainer.ALIGNMENT_CENTER
+	vb.add_theme_constant_override("separation", 4)
+	tile.add_child(vb)
+	var day_lbl := Label.new()
+	day_lbl.text = "DAY %d" % d
+	day_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	UiKit.style_label(day_lbl, 24, UiKit.GOLD if d == cur_day else UiKit.CREAM, 5)
+	vb.add_child(day_lbl)
+	var ic: Control = UiKit.currency_icon(str(entry["currency"]), 72)
+	ic.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	vb.add_child(ic)
+	var amt := Label.new()
+	amt.text = str(entry["label"])
+	amt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	amt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	UiKit.style_label(amt, 22, UiKit.CREAM, 4)
+	vb.add_child(amt)
+	if d < cur_day:
+		vb.modulate = Color(1.0, 1.0, 1.0, 0.45)
+		tile.self_modulate = Color(0.6, 0.6, 0.65)
+		var ck: TextureRect = UiKit.icon_rect("check", 48)
+		ck.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		vb.add_child(ck)
+	elif d == cur_day:
+		tile.self_modulate = Color(1.0, 0.72, 0.35) if can_claim else Color(0.8, 0.8, 0.85)
+	return tile
 
 
 func _on_claim(double_ad: bool) -> void:

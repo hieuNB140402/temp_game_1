@@ -1,7 +1,11 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scenes/home/MainHome.gd" id="1_home"]
-[ext_resource type="PackedScene" path="res://scenes/battle/UnitActor.tscn" id="2_actor"]
+[ext_resource type="Script" path="res://scenes/home/HomeTopBar.gd" id="3_top"]
+[ext_resource type="Script" path="res://scenes/home/HomeStageView.gd" id="4_stage"]
+[ext_resource type="Script" path="res://scenes/home/HomeBottomNav.gd" id="5_nav"]
+[ext_resource type="Script" path="res://scenes/home/ModesTab.gd" id="6_modes"]
+[ext_resource type="Script" path="res://scenes/home/TalentsTab.gd" id="7_talents"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
 bg_color = Color(0.11, 0.1, 0.16, 0.94)
@@ -56,248 +60,24 @@ grow_vertical = 2
 expand_mode = 1
 stretch_mode = 6
 
-[node name="TopBar" type="ColorRect" parent="."]
+[node name="TopBar" type="Control" parent="."]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_bottom = 110.0
+offset_bottom = 124.0
 grow_horizontal = 2
-color = Color(0.07, 0.06, 0.11, 0.92)
-
-[node name="HBox" type="HBoxContainer" parent="TopBar"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 24.0
-offset_top = 18.0
-offset_right = -24.0
-offset_bottom = -18.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/separation = 16
-
-[node name="GoldLbl" type="Label" parent="TopBar/HBox"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_colors/font_color = Color(1, 0.88, 0.45, 1)
-theme_override_font_sizes/font_size = 26
-text = "Gold: 250"
-vertical_alignment = 1
-
-[node name="GemsLbl" type="Label" parent="TopBar/HBox"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.45, 0.88, 1, 1)
-theme_override_font_sizes/font_size = 26
-text = "Gems: 60"
-vertical_alignment = 1
-
-[node name="KeysLbl" type="Label" parent="TopBar/HBox"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 24
-text = "Keys: 1 / 0"
-vertical_alignment = 1
-
-[node name="SettingsBtn" type="Button" parent="TopBar/HBox"]
-custom_minimum_size = Vector2(140, 0)
-layout_mode = 2
-theme_override_font_sizes/font_size = 24
-text = "SETTINGS"
+script = ExtResource("3_top")
 
 [node name="HomeView" type="Control" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = 110.0
-offset_bottom = -170.0
+offset_top = 124.0
+offset_bottom = -204.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="LeftColumn" type="VBoxContainer" parent="HomeView"]
-layout_mode = 1
-offset_left = 24.0
-offset_top = 48.0
-offset_right = 224.0
-offset_bottom = 440.0
-theme_override_constants/separation = 20
-
-[node name="DailyBtn" type="Button" parent="HomeView/LeftColumn"]
-custom_minimum_size = Vector2(0, 96)
-layout_mode = 2
-theme_override_font_sizes/font_size = 22
-text = "DAILY\nLOGIN"
-
-[node name="RedDot" type="ColorRect" parent="HomeView/LeftColumn/DailyBtn"]
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -32.0
-offset_top = 8.0
-offset_right = -10.0
-offset_bottom = 30.0
-grow_horizontal = 0
-color = Color(1, 0.22, 0.25, 1)
-
-[node name="QuestsBtn" type="Button" parent="HomeView/LeftColumn"]
-custom_minimum_size = Vector2(0, 96)
-layout_mode = 2
-theme_override_font_sizes/font_size = 22
-text = "QUESTS"
-
-[node name="FreeAdsBtn" type="Button" parent="HomeView/LeftColumn"]
-custom_minimum_size = Vector2(0, 96)
-layout_mode = 2
-theme_override_font_sizes/font_size = 22
-text = "FREE ADS"
-
-[node name="RightColumn" type="VBoxContainer" parent="HomeView"]
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -224.0
-offset_top = 48.0
-offset_right = -24.0
-offset_bottom = 360.0
-grow_horizontal = 0
-theme_override_constants/separation = 20
-
-[node name="IapBtn" type="Button" parent="HomeView/RightColumn"]
-custom_minimum_size = Vector2(0, 96)
-layout_mode = 2
-theme_override_font_sizes/font_size = 22
-text = "PACKS"
-
-[node name="AfkBtn" type="Button" parent="HomeView/RightColumn"]
-custom_minimum_size = Vector2(0, 112)
-layout_mode = 2
-theme_override_font_sizes/font_size = 22
-text = "AFK CHEST"
-
-[node name="SubLabel" type="Label" parent="HomeView/RightColumn/AfkBtn"]
-layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -38.0
-offset_bottom = -8.0
-grow_horizontal = 2
-grow_vertical = 0
-theme_override_colors/font_color = Color(1, 0.88, 0.45, 1)
-theme_override_font_sizes/font_size = 18
-text = "+0 Gold"
-horizontal_alignment = 1
-
-[node name="CenterStage" type="Control" parent="HomeView"]
-layout_mode = 1
-anchors_preset = 13
-anchor_left = 0.5
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -300.0
-offset_top = 40.0
-offset_right = 300.0
-offset_bottom = -20.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="GameLogo" type="Label" parent="HomeView/CenterStage"]
-layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_bottom = 80.0
-grow_horizontal = 2
-theme_override_colors/font_color = Color(1, 0.91, 0.54, 1)
-theme_override_font_sizes/font_size = 52
-text = "BLADE PULSE"
-horizontal_alignment = 1
-
-[node name="HeroPreviewAnchor" type="Node2D" parent="HomeView/CenterStage"]
-position = Vector2(300, 620)
-
-[node name="HeroPreview" parent="HomeView/CenterStage/HeroPreviewAnchor" instance=ExtResource("2_actor")]
-scale = Vector2(1.4, 1.4)
-
-[node name="HeroTapBtn" type="Button" parent="HomeView/CenterStage"]
-modulate = Color(1, 1, 1, 0.01)
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.5
-anchor_top = 0.42
-anchor_right = 0.5
-anchor_bottom = 0.42
-offset_left = -200.0
-offset_top = -340.0
-offset_right = 200.0
-offset_bottom = 60.0
-flat = true
-
-[node name="HeroTitleLbl" type="Label" parent="HomeView/CenterStage"]
-layout_mode = 1
-anchors_preset = -1
-anchor_top = 0.50
-anchor_right = 1.0
-anchor_bottom = 0.50
-offset_bottom = 52.0
-grow_horizontal = 2
-theme_override_font_sizes/font_size = 30
-text = "Ashen Ronin (Parry Striker)"
-horizontal_alignment = 1
-
-[node name="StageSelectBox" type="HBoxContainer" parent="HomeView/CenterStage"]
-layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -310.0
-offset_bottom = -220.0
-grow_horizontal = 2
-grow_vertical = 0
-theme_override_constants/separation = 16
-
-[node name="PrevStageBtn" type="Button" parent="HomeView/CenterStage/StageSelectBox"]
-custom_minimum_size = Vector2(90, 0)
-layout_mode = 2
-theme_override_font_sizes/font_size = 34
-text = "<"
-
-[node name="StageLabel" type="Label" parent="HomeView/CenterStage/StageSelectBox"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 28
-text = "Ch.1-1: Ashbound Gate"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="NextStageBtn" type="Button" parent="HomeView/CenterStage/StageSelectBox"]
-custom_minimum_size = Vector2(90, 0)
-layout_mode = 2
-theme_override_font_sizes/font_size = 34
-text = ">"
-
-[node name="PlayBtn" type="Button" parent="HomeView/CenterStage"]
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -240.0
-offset_top = -175.0
-offset_right = 240.0
-offset_bottom = -25.0
-grow_horizontal = 2
-grow_vertical = 0
-theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
-theme_override_font_sizes/font_size = 44
-theme_override_styles/normal = SubResource("StyleBoxFlat_play")
-text = "PLAY"
+script = ExtResource("4_stage")
 
 [node name="TabContent" type="Control" parent="."]
 layout_mode = 1
@@ -328,137 +108,36 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="ModesView" type="PanelContainer" parent="TabContent"]
+[node name="ModesView" type="Control" parent="TabContent"]
 visible = false
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -460.0
-offset_top = -340.0
-offset_right = 460.0
-offset_bottom = 340.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+script = ExtResource("6_modes")
 
-[node name="VBox" type="VBoxContainer" parent="TabContent/ModesView"]
-layout_mode = 2
-theme_override_constants/separation = 28
-
-[node name="Title" type="Label" parent="TabContent/ModesView/VBox"]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.91, 0.54, 1)
-theme_override_font_sizes/font_size = 40
-text = "TRIAL MODES"
-horizontal_alignment = 1
-
-[node name="TowerBtn" type="Button" parent="TabContent/ModesView/VBox"]
-custom_minimum_size = Vector2(0, 140)
-layout_mode = 2
-theme_override_font_sizes/font_size = 30
-text = "ECLIPSE TOWER (MINI-BOSS CH.1-5)"
-
-[node name="DailyBossBtn" type="Button" parent="TabContent/ModesView/VBox"]
-custom_minimum_size = Vector2(0, 140)
-layout_mode = 2
-theme_override_font_sizes/font_size = 30
-text = "DAILY BOSS (WARDEN CH.1-10)"
-
-[node name="TalentsView" type="PanelContainer" parent="TabContent"]
+[node name="TalentsView" type="Control" parent="TabContent"]
 visible = false
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -460.0
-offset_top = -300.0
-offset_right = 460.0
-offset_bottom = 300.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+script = ExtResource("7_talents")
 
-[node name="VBox" type="VBoxContainer" parent="TabContent/TalentsView"]
-layout_mode = 2
-theme_override_constants/separation = 28
-
-[node name="Title" type="Label" parent="TabContent/TalentsView/VBox"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.4, 0.94, 1, 1)
-theme_override_font_sizes/font_size = 40
-text = "BLADE TALENTS"
-horizontal_alignment = 1
-
-[node name="StatusLbl" type="Label" parent="TabContent/TalentsView/VBox"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 26
-text = "Channel Gold into permanent Parry & Reflex focus."
-horizontal_alignment = 1
-
-[node name="TrainAtkBtn" type="Button" parent="TabContent/TalentsView/VBox"]
-custom_minimum_size = Vector2(0, 130)
-layout_mode = 2
-theme_override_font_sizes/font_size = 30
-text = "TEMPER BLADE (200 GOLD)"
-
-[node name="BottomNav" type="ColorRect" parent="."]
+[node name="BottomNav" type="Control" parent="."]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -170.0
+offset_top = -204.0
 grow_horizontal = 2
 grow_vertical = 0
-color = Color(0.075, 0.065, 0.115, 0.96)
-
-[node name="HBox" type="HBoxContainer" parent="BottomNav"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 16.0
-offset_top = 18.0
-offset_right = -16.0
-offset_bottom = -18.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/separation = 12
-
-[node name="ShopBtn" type="Button" parent="BottomNav/HBox"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 24
-text = "SHOP"
-
-[node name="HeroBtn" type="Button" parent="BottomNav/HBox"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 24
-text = "HERO"
-
-[node name="HomeBtn" type="Button" parent="BottomNav/HBox"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 26
-text = "HOME"
-
-[node name="ModesBtn" type="Button" parent="BottomNav/HBox"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 24
-text = "MODES"
-
-[node name="TalentsBtn" type="Button" parent="BottomNav/HBox"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 24
-text = "TALENTS"
+script = ExtResource("5_nav")
 
 [node name="PopupHost" type="Control" parent="."]
 layout_mode = 1
@@ -483,7 +162,6 @@ offset_right = 420.0
 offset_bottom = 370.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 
 [node name="VBox" type="VBoxContainer" parent="SettingsModal"]
 layout_mode = 2
@@ -526,7 +204,6 @@ offset_right = 440.0
 offset_bottom = 480.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 
 [node name="VBox" type="VBoxContainer" parent="IAPModal"]
 layout_mode = 2
