@@ -109,7 +109,7 @@ func _fallback_pos(is_hero: bool) -> Vector2:
 func _on_player_action_impact(_skill_name: String, _dmg: int, is_crit: bool) -> void:
 	var pos: Vector2 = (enemy_actor.global_position if enemy_actor != null else _fallback_pos(false)) + Vector2(-45, -135)
 	_spawn_slash_arc(pos, _is_counter_active)
-	if _is_counter_active: _fire_burst_at(_counter_burst, pos); trigger_hit_stop(0.09, 0.04); request_shake(18.0, 0.18)
+	if _is_counter_active: _fire_burst_at(_counter_burst, pos)   # the counter's freeze / shake / zoom belong to ClashFx
 	elif not is_crit: trigger_hit_stop(0.035, 0.12); request_shake(6.0, 0.10)
 	_is_counter_active = false
 
@@ -119,7 +119,7 @@ func _on_enemy_telegraph_cue(can_parry: bool, _time_to_impact_ms: int) -> void:
 
 func _on_enemy_feint_cue(_time_to_impact_ms: int) -> void:
 	var pos: Vector2 = (enemy_actor.global_position if enemy_actor != null else _fallback_pos(false)) + Vector2(-24, -145)
-	_spawn_shock_ring(pos, Color(1.0, 0.56, 0.22, 0.85), 80.0)
+	ClashVfx.streaks(self, pos, 10, 40.0, 110.0, 150.0, Color(1.0, 0.72, 0.4), 0.25)
 	if enemy_actor != null:
 		enemy_actor.trigger_hit_flash()
 		var tw: Tween = enemy_actor.visual_root.create_tween()
@@ -133,10 +133,7 @@ func _on_enemy_strike_frame_started(can_parry: bool, _active_window_ms: int) -> 
 func _on_defense_resolved(result: String, _damage_taken: int) -> void:
 	if enemy_actor != null: enemy_actor.set_telegraph_glow(false, true)
 	if result == "PARRY" or result == "PERFECT_PARRY":
-		var pos: Vector2 = (hero_actor.global_position if hero_actor != null else _fallback_pos(true)) + Vector2(105, -145)
-		_fire_burst_at(_parry_sparks, pos); _spawn_parry_flash(pos)
-		if result == "PERFECT_PARRY": _spawn_shock_ring(pos, Color(0.45, 1.0, 0.94, 0.95), 140.0)
-		trigger_hit_stop(0.11 if result == "PERFECT_PARRY" else 0.10, 0.04); request_shake(14.0 if result == "PERFECT_PARRY" else 12.0, 0.14)
+		pass   # sparks, flash, freeze, shake, zoom and slow-mo are ClashFx's (it calls back into _fire_burst_at / _spawn_* here)
 	elif not _last_telegraph_can_parry:
 		var slam_pos: Vector2 = (hero_actor.global_position if hero_actor != null else _fallback_pos(true)) + Vector2(45, 22)
 		_fire_burst_at(_stone_shatter, slam_pos); _spawn_ground_cracks(slam_pos); request_shake(11.0, 0.16)
@@ -144,7 +141,7 @@ func _on_defense_resolved(result: String, _damage_taken: int) -> void:
 func _on_enemy_shield_changed(current_layers: int, _max_layers: int) -> void:
 	if _prev_shield_layers > current_layers and _prev_shield_layers > 0:
 		var pos: Vector2 = (enemy_actor.global_position if enemy_actor != null else _fallback_pos(false)) + Vector2(-15, -145)
-		_fire_burst_at(_break_shards, pos); _spawn_shock_ring(pos, Color(0.42, 0.94, 1.0, 0.92), 130.0)
+		_fire_burst_at(_break_shards, pos); _break_fx(pos, 18)
 	_prev_shield_layers = current_layers
 
 func _on_enemy_break_changed(current_break: int, max_break: int) -> void:
@@ -152,7 +149,7 @@ func _on_enemy_break_changed(current_break: int, max_break: int) -> void:
 	if is_broken and not _last_break_triggered:
 		_last_break_triggered = true
 		var pos: Vector2 = (enemy_actor.global_position if enemy_actor != null else _fallback_pos(false)) + Vector2(0, -140)
-		_fire_burst_at(_break_shards, pos); _spawn_shock_ring(pos, Color(0.40, 0.94, 1.0, 0.90), 150.0)
+		_fire_burst_at(_break_shards, pos); _break_fx(pos, 24)
 		trigger_hit_stop(0.08, 0.04); request_shake(16.0, 0.18)
 	elif current_break < max_break:
 		_last_break_triggered = false
@@ -198,12 +195,14 @@ func _load_vfx_offset(base_dir: String) -> Vector2:
 func _on_status_detonated(_status_type: String, _burst_damage: int) -> void:
 	var pos: Vector2 = (enemy_actor.global_position if enemy_actor != null else _fallback_pos(false)) + Vector2(0, -135)
 	_fire_burst_at(_counter_burst, pos)
-	_spawn_shock_ring(pos, Color(1.0, 0.45, 0.12, 0.95), 175.0)
+	ClashVfx.streaks(self, pos, 16, 60.0, 170.0, 260.0, Color(1.0, 0.55, 0.18), 0.32)
+	VfxKit.flare(self, pos, Color(1.0, 0.7, 0.3), 150.0, 0.26)
 
 func _on_unit_healed(is_player: bool, _heal_amount: int) -> void:
 	var actor: UnitActor = hero_actor if is_player else enemy_actor
 	var pos: Vector2 = (actor.global_position if actor != null else _fallback_pos(is_player)) + Vector2(0, -135)
-	_spawn_shock_ring(pos, Color(0.32, 0.98, 0.72, 0.90), 105.0)
+	var motes: Node2D = VfxKit.root(self, pos, 1.0, 31)   # a heal is soft green motes rising, not a ring
+	VfxKit.embers(motes, Vector2.ZERO, 16, Color(0.75, 1.0, 0.88), Color(0.2, 0.8, 0.5), Vector2(25.0, 90.0), 55.0, Vector2(0, -1), -40.0, 0.8, Vector2(1.2, 2.4))
 	if actor != null:
 		var tw: Tween = actor.visual_root.create_tween()
 		tw.tween_property(actor.visual_root, "modulate", Color(0.70, 1.35, 1.15), 0.10)
@@ -266,18 +265,10 @@ func _spawn_ground_cracks(pos: Vector2) -> void:
 	var tw: Tween = crack.create_tween()
 	tw.tween_interval(0.95); tw.tween_property(crack, "modulate:a", 0.0, 0.45); tw.tween_callback(crack.queue_free)
 
-func _spawn_shock_ring(pos: Vector2, col: Color, max_radius: float) -> void:
-	var ring := Line2D.new()
-	ring.global_position = pos; ring.z_index = 25; ring.width = 6.0; ring.default_color = col; ring.closed = true
-	var pts := PackedVector2Array()
-	for i: int in range(12):
-		var a: float = float(i) * TAU / 12.0
-		pts.append(Vector2(cos(a) * 18.0, sin(a) * 18.0))
-	ring.points = pts; add_child(ring)
-	var s: float = max_radius / 18.0
-	var tw: Tween = ring.create_tween().set_parallel(true)
-	tw.tween_property(ring, "scale", Vector2(s, s), 0.22).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
-	tw.tween_property(ring, "modulate:a", 0.0, 0.24); tw.chain().tween_callback(ring.queue_free)
+## Guard / shield break: cyan shards (the burst) plus cyan streaks and a cold flare.
+func _break_fx(pos: Vector2, streak_count: int) -> void:
+	ClashVfx.streaks(self, pos, streak_count, 70.0, 190.0, 300.0, Color(0.6, 0.96, 1.0), 0.34)
+	VfxKit.flare(self, pos, Color(0.7, 0.97, 1.0), 170.0, 0.26)
 
 
 func _make_pixel_tex(sz: int, diamond: bool) -> ImageTexture:

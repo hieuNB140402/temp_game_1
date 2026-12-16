@@ -162,9 +162,10 @@ func _on_player_action_started(skill_name: String, is_counter: bool) -> void:
 	action_hint_lbl.text = "%s!" % skill_name.to_upper()
 	var ban_txt: String = ("COUNTERATTACK! %s" % skill_name.to_upper()) if is_counter else skill_name.to_upper()
 	ThemeHelper.set_banner(state_banner_bg, state_banner, ban_txt, Color(1.0, 0.86, 0.42), Color(0.95, 0.26, 0.28) if is_counter else Color(0.86, 0.62, 0.24), true)
-	if bool(fsm.get_active_skill().get("selfOnly", false)) and not is_counter: ThemeHelper.play_self_cast(hero_actor, fsm.get_active_skill_anim())
+	if bool(fsm.get_active_skill().get("selfOnly", false)) and not is_counter: ThemeHelper.play_self_cast(hero_actor, fsm.get_active_skill())
 	elif SkillEffects.windup_ms(fsm.get_active_skill()) > 0 and not is_counter: ThemeHelper.play_windup_strike(hero_actor, enemy_actor.position.x, fsm.get_active_skill())
-	else: hero_actor.play_attack_dash(enemy_actor.position.x, is_counter, "strike" if is_counter else fsm.get_active_skill_anim())
+	elif is_counter: ThemeHelper.play_counter_dash(hero_actor, enemy_actor, float(BattleFSM.COUNTER_LEAD_MS) / 1000.0)
+	else: hero_actor.play_attack_dash(enemy_actor.position.x, false, fsm.get_active_skill_anim())
 func _on_unit_healed(is_player: bool, heal_amount: int) -> void:
 	_spawn_floating_text("+%d HP" % heal_amount, (hero_actor.position if is_player else enemy_actor.position) + Vector2(0, -295), Color(0.35, 1.0, 0.72), 40)
 func _on_status_detonated(status_type: String, burst_damage: int) -> void:
@@ -239,10 +240,10 @@ func _on_enemy_strike_frame_started(can_parry: bool, _active_window_ms: int) -> 
 func _on_defense_resolved(result: String, _damage_taken: int) -> void:
 	_reset_strike_meter()
 	if result == "PERFECT_PARRY":
-		enemy_actor.play_clash_recoil(); hero_actor.play_parry_dodge(true, true)
+		hero_actor.play_parry_dodge(true, true)   # the enemy recoils after the freeze (ClashFx)
 		_spawn_floating_text("PERFECT PARRY! +2 AP", hero_actor.position + Vector2(36, -290), Color(0.42, 1.0, 0.92), 42)
 	elif result == "PARRY":
-		enemy_actor.play_clash_recoil(); hero_actor.play_parry_dodge(true, false)
+		hero_actor.play_parry_dodge(true, false)
 		_spawn_floating_text("PARRY! +1 AP", hero_actor.position + Vector2(36, -280), Color(1.0, 0.91, 0.45), 40)
 	elif result == "PERFECT_DODGE":
 		hero_actor.play_parry_dodge(false, true); _spawn_floating_text("PERFECT DODGE!", hero_actor.position + Vector2(-18, -280), Color(0.40, 0.95, 1.0), 38)
@@ -251,7 +252,7 @@ func _on_defense_resolved(result: String, _damage_taken: int) -> void:
 
 func _on_counterattack_triggered() -> void:
 	ThemeHelper.set_banner(state_banner_bg, state_banner, "COUNTERATTACK!", Color(1.0, 0.85, 0.35), Color(0.95, 0.28, 0.28), true)
-	_spawn_floating_text("COUNTER!", hero_actor.position + Vector2(90, -310), Color(1.0, 0.72, 0.28), 44)
+	get_tree().create_timer(float(BattleFSM.COUNTER_LEAD_MS) / 1000.0).timeout.connect(func() -> void: _spawn_floating_text("COUNTER!", hero_actor.position + Vector2(90, -310), Color(1.0, 0.72, 0.28), 44))   # with the dash, after the parry beat
 
 func _update_victory_modal() -> void:
 	var cleared: Dictionary = get_tree().root.get_node("SaveManager").get("data").get("progression", {}).get("clearedStages", {})

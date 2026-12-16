@@ -213,3 +213,86 @@
   - **Files:** `scenes/ui/UiKit.gd` (theme), `InfoCard.gd`, `TabHeader.gd`, `ItemSlot.gd`, `scenes/home/HeroShowcase.gd`, `HeroGearTab.gd`, `ShopLootboxTab.gd`, `ModesTab.gd`, `TalentsTab.gd`, popups, `MainHome.tscn/gd`, `assets/sprites/ui/home_icons.png`
   - **Action:** Pixel theme for all tabs/popups, 11 more pixel-art-mcp icons, rebuilt Shop / Hero & Gear / Modes / Talents and the Daily, Quests, Ads and AFK popups.
   - **DoD:** Headless interaction test (28 checks) passes; frame captures of every tab and popup reviewed.
+
+- [x] **Task 9.3: Pilot - 3D to pixel pipeline (Dead Cells style), not integrated**
+  - **Files:** `tools/pixel3d/*`, `art_src/hero_hellfire_samurai/skill_brand_3d/*`
+  - **Result:** technique works in Godot (rig + IK + key-pose interpolation + low-res render + palette/outline post); the procedural block samurai is not good enough to replace the 2D art. Decision pending: invest in a real 3D model, use 3D only for weapon/FX, or keep the 2D pipeline.
+
+- [x] **Task 9.4: 3D weapons & FX on 2D bodies (hybrid), Cinder Brand**
+  - **Files:** `tools/pixel3d/WeaponRig.gd`, `render_weapon.gd`, `blade_heat.gdshader`, `art_src/hero_hellfire_samurai/skill_brand_hybrid/*`, `assets/sprites/units/hero_hellfire_samurai/skill_brand-atlas.png`
+  - **Action:** 3D katana/flames/sparks/trail layer mapped 1:1 onto the sprite canvas and composited over 2D bodies; replaces the hand-coded blade and fire in the windup clip.
+  - **DoD:** Frame-by-frame comparison with the previous clip, in-game capture of the full skill sequence.
+
+- [x] **Task 9.5: Grudge Slash windup (hybrid, blood ramp)**
+  - **Files:** `art_src/hero_hellfire_samurai/skill_grudge_hybrid/*`, `tools/pixel3d/WeaponRig.gd` (ramps, rage aura), `skill_grudge-atlas.png` + `.tres`, `data/skills.json`, `scenes/battle/SkillVfx.gd`
+  - **Action:** 12-frame kneel-and-rise clip with a crimson 3D blade, aura and arc; windup timing 1067 ms.
+  - **DoD:** In-game capture of the full skill; impact delayed until the windup ends (checked: no damage at 1000 ms, damage after).
+
+- [x] **Task 9.6: Blood Oath clip (self-buff, drip + seal)**
+  - **Files:** `art_src/hero_hellfire_samurai/skill_oath_hybrid/*`, `tools/pixel3d/WeaponRig.gd` (drip, ring), `render_weapon.gd`, `skill_oath-atlas.png` + `.tres`, `data/skills.json`, `SkillEffects.timeline_extra_ms`, `BattleThemeHelper.play_self_cast`
+  - **Action:** 12-frame oath ritual (raise, blood drip, seal, blazing crimson blade); self-only skills now play their clip instead of a held pose, and the HP-cost hurt tween no longer cuts it.
+  - **DoD:** Regression script 67/67 (clip present, 12 frames, ticks match windupMs, buff and HP cost applied, clip still playing at 700 ms, action ends in ~1.46 s); in-game capture reviewed.
+
+- [x] **Task 9.7: Burning Ward clip (flame cage, two-pass layering)**
+  - **Files:** `art_src/hero_hellfire_samurai/skill_ward_hybrid/*`, `tools/pixel3d/WardRig.gd`, `render_weapon.gd` (back/front passes), `skill_ward-atlas.png` + `.tres`, `data/skills.json`, `SkillVfx.gd`, `UnitActor.return_to_home(reset_pose)`
+  - **Action:** 12-frame guard ritual with a voxel flame cage around the hero (back half behind the body, front half over it); self-cast clips are no longer cut by a pending return-home or hurt tween.
+  - **DoD:** Regression script 89/89 (all clips 12 frames and matching windupMs; clip still playing at 700 ms even when the hero is mid-return); in-game capture reviewed.
+
+- [x] **Task 10.1: Cut-out rig for Hellfire Samurai (60 fps base animations)**
+  - **Files:** `art_src/hero_hellfire_samurai/rig/*`, `assets/sprites/units/hero_hellfire_samurai/rig/*`, `scenes/battle/CutoutRig.gd`, `RigView.gd`, `UnitAssets.gd`, `UnitActor.gd`, `tools/rig/preview_rig.gd`
+  - **Action:** body split into 7 parts and animated by keyframes at the display rate for idle, telegraph, strike, parry/dodge and hurt; skill clips and `defeated` still use the SpriteFrames until they are re-authored on the rig.
+  - **DoD:** Regression script 104/104 (rig attached, animations present, keyframe values at sample times, rig/SpriteFrames hand-over, shared material, afterimage snapshot); in-game captures reviewed; the rig image changes on every rendered frame (100/s here) versus 3.7 updates/s for the old idle.
+  - **Next:** port `defeated` and the four skill clips to the rig (blade heat/flames as engine-side FX), then repeat for other heroes.
+
+- [x] **Task 10.2: Skill clips on the rig (Brand, Grudge, Oath, Ward) + engine-side FX**
+  - **Files:** `scenes/battle/RigFx.gd`, `CutoutRig.gd` (fx tracks, blend), `assets/shaders/rig_blade.gdshader`, `art_src/hero_hellfire_samurai/rig/rig_skills.py`, `tools/rig/preview_play.gd`, `SkillVfx.windup_fx` (procedural rings removed)
+  - **Action:** the four windup clips are keyframed on the rig and the katana heat, flames, sparks, aura, blood drip, seal, flame cage and trail run as engine FX bound to the rig; no baked frames, 60 fps.
+  - **DoD:** Regression script 118/118 (clips present, durations equal `windupMs`, fx state at sampled times, rig/SpriteFrames hand-over, idle has no blade shader); in-game captures of all four skills reviewed.
+  - **Next:** `defeated` and `skill_eruption` on the rig; keep the crimson blade through telegraph/strike while a crimson skill's buff is active.
+
+- [x] **Task 10.3: Eruption and defeated on the rig**
+  - **Files:** `art_src/hero_hellfire_samurai/rig/rig_skills.py` (`skill_eruption`, `defeated`), `scenes/battle/RigFx.gd` (trail width, flame boost)
+  - **Action:** Hellfire Eruption is a huge overhead slash with a fat flame trail and deep lunge (the hit lands at t=0 of the clip, like `strike`); defeated recoils, sinks onto one knee with the katana on the ground and the blade cools to steel. Every Hellfire Samurai animation is now rig-driven; the SpriteFrames are fallback only.
+  - **DoD:** Regression script 125/125 (both clips on the rig, durations, trail width, blade hot at the start and cold at the end of `defeated`, kneeling pose); in-game captures of both reviewed.
+  - **Next:** same treatment for the other heroes and enemies (needs a part cut per sprite); keep the crimson blade through telegraph/strike while a crimson skill's buff is active.
+
+- [x] **Task 10.4: Rig quality pass (joints, IK poses, buff look)**
+  - **Files:** `art_src/hero_hellfire_samurai/rig/{build_rig,rig_pose,rig_skills,rig_anims}.py`, `scenes/battle/{CutoutRig,RigFx,BuffLook,UnitActor}.gd`, `BattleScene.tscn`, `data/skills.json` (`buffLook`)
+  - **Action:** 7 -> 15 parts (elbows, knees, feet, shoulder plates on the torso); every combat and skill clip re-authored as IK poses (feet stay planted, knees and elbows bend); the blade keeps its crimson / ember look while Blood Oath or Burning Ward is active and through the telegraph and strike of Grudge Slash.
+  - **DoD:** Regression script 133/133; the new rig reproduces the original rest cell (441 differing px of 262144); in-game captures of lunge, crouch, kneel, Oath and Ward buffs reviewed.
+  - **Next:** the same cut + IK pipeline for the other heroes and enemies.
+
+- [x] **Task 10.5: Fix BattleJuiceController node_paths**
+  - **Files:** `scenes/battle/BattleScene.tscn`
+  - **Action:** `BattleJuiceController` assigned `camera`, `hero_actor` and `enemy_actor` as bare `NodePath(...)` without `node_paths=PackedStringArray(...)` in the node header, so all three stayed null: no hit-flash / rim / telegraph-outline materials, no camera shake, juice positions fell back to the arena metrics. The header now lists them.
+  - **DoD:** Regression script 140/140 (juice wired, materials on hero rig and enemy, outline toggles, camera shake moves the camera); a flow run of 3 rounds, a win, a loss and a second hero (Ronin) printed no script errors; captures show the enemy telegraph outline and the strike flash.
+
+- [x] **Task 11.1: Parry and counter feel (reference: Ghost of Tsushima perfect parry)**
+  - **Files:** `scenes/battle/ClashFx.gd` (new, wired in `BattleScene.tscn` with `node_paths`), `BattleFSM.gd` (`COUNTER_LEAD_MS`), `BattleHUD.gd`, `BattleThemeHelper.play_counter_dash`, `BattleJuiceController.gd`, `UnitActor.gd`, `RigFx.gd` / `CutoutRig.gd`, rig clips `parry` and `counter` in `rig_skills.py`, `telegraph_glow.gdshader` (rim tint 0.2)
+  - **Action:** a parry now has a real beat: freeze frame (time scale 0.02 for 0.15 s perfect / 0.09 s plain), the clash point bursts (cyan ring, spark spokes, screen flash, units flash white and vibrate), camera shake and a zoom punch toward the clash, then a slow-motion tail. The FSM delays the counter by `COUNTER_LEAD_MS` (300 ms) so the beat is seen (before, the counter fired in the same frame and replaced the parry pose). The counter is one decisive slash (rig `counter` clip, wide flame trail, deep lunge) with its own freeze (0.20 s), shake 36, zoom 1.13, flash, a lens-shaped slash streak across the enemy, a shove on the enemy and a slow-mo tail. Other heroes keep their parry/strike poses.
+  - **DoD:** a scripted two-hit perfect parry and an early (plain) parry: time scale dips to 0.02, camera zoom 1.09 / 1.13, flash fires, hero plays parry then counter, the counter lands 0.7-0.83 s after the last tap, time scale and camera are restored; Ronin (no rig) runs the same flow; regression 140/140; flow run (3 rounds, win, loss) without script errors.
+
+- [x] **Task 11.2: Parry consistency (katana, contact and motion)**
+  - **Files:** `art_src/hero_hellfire_samurai/rig/rig_skills.py` (`parry`), `rig_pose.anim(blend=)`, `CutoutRig.play` (per-clip `blend`, `blade_point`), `RigView.blade_world`, `ClashFx.gd`, `UnitActor.gd` (`CLASH_LEAD_SEC`), `BattleHUD.gd`
+  - **Bug:** the freeze frame started at the tap, when the parry clip had run 0.01 s, so the katana still stood at its rest angle (-38 deg) while the sparks and ring fired at a fixed point; the raise only happened later, in slow motion. The enemy also switched to its hurt pose 50 ms before the freeze.
+  - **Fix:** the clip hard-cuts in (blend 0); the motion is a fast raise high to the enemy's side (t=0.045), then one hard stroke down and outward that crosses the enemy's weapon at its own height (contact t=0.085, where the frame freezes), then a carry-through in slow motion that shoves the weapon aside. ClashFx waits `CLASH_LEAD_SEC` (0.085 s, real time) before the beat, puts the sparks / ring / spokes on the katana (`blade_world(0.4)`), only the enemy whitens, and the enemy keeps its strike pose through the freeze and is thrown back after it. The hero steps 26 px into the clash.
+  - **Follow-up fix (blade snapped off the hand):** the blade was a child of the forearm, pivoting alone about the wrist, while the fist kept the forearm's angle; any swing beyond ~40 deg from the rest angle (the parry at 0.085-0.34 s: +8 to +34 deg against -38.5) pulled the blade root 15-20 px off the fist. A new `hand_front` part (fist + hilt) now carries the katana rigidly (`blade` is its child, same wrist pivot); the hand overlaps the forearm and the blade reaches into the hand so no seam shows. Applies to every clip. Rig is 16 parts; `rig_pose` `bw`/`blade` set the hand rotation; idle's blade sway moved to `hand_front`.
+  - **DoD:** at the frozen frame the clip is at 0.09 s, the katana is at +11 deg (stroke end), the contact sits on the katana (0.01 px) and the enemy is still in its strike pose; parry test 15/15 (Ronin 10/10), regression 143/143, flow run clean.
+
+- [x] **Task 11.3: Parry like Sekiro, overhead counter chop (demo approved first)**
+  - **Files:** `art_src/hero_hellfire_samurai/rig/rig_skills.py` (`parry`, `counter`), `rig_pose.py` (`UNREACHABLE` leg-reach warnings), `build_rig.py`, `tools/rig/sample_sweep.gd` (new), `scenes/battle/ClashVfx.gd` (new), `ClashFx.gd`, `UnitActor.gd` (`adopt_action_tween`), `BattleThemeHelper.gd` (`_rig_counter`, `COUNTER_CHOP_SEC`, `COUNTER_REACH`), `BattleHUD.gd`, `RigView.rig_world`
+  - **Reference:** TikTok @okami804 (Sekiro "Perfect Parry"): upright block, dense white-gold spark burst, soft orange shock ring, streaks and embers, enemy staggers. Demo (GIF + key frames) in `art_src/hero_hellfire_samurai/rig/demo/` was built in a project copy and approved before porting.
+  - **Parry:** the katana scoops up into an upright block at chest height (freeze frame = contact), carries on and ends held over the head, burning. ClashFx: streak sparks that keep flying through the hit-stop, glowing core, soft halo ring (+ thin cyan ring on a perfect parry), embers, shorter flash, lingering sparks as the enemy's weapon is knocked aside.
+  - **Counter:** hold, coil (arched back), then one overhead chop through ~200 deg in ~70 ms with a lunge; smear along the blade's own baked path; impact: 0.22 s freeze, burst thrown down/forward, soft ground ellipse, dust, cracks, enemy squashed; zoom centred between the two fighters. The old counter looked fake because only the blade rotated; the body (legs, hips, spine, root lunge) now takes part. Legs: rear leg straight with heel up, front knee bent ~75 deg (the old pose asked a foot to reach 31 px past its leg, so it floated).
+  - **DoD:** parry test 21/21 (upright block at contact, katana over the head after the deflect, sparks/halo present, smear present, counter freeze, enemy squash, front knee > 35 deg / back leg < 20 deg), Ronin (no rig) 10/10, regression 145/145, flow run clean, validator 0 errors; no counter pose out of leg reach.
+
+- [x] **Task 12.1: Per-hero / per-skill sounds; samurai basic attack sound**
+  - **Files:** `data/audio.json` (new), `autoload/SfxBank.gd` (new), `AudioManager.gd` (`play_key`, `_preload_custom`, volume / pitch), `DataManager.gd` (`get_audio_map`, `get_skill_id_by_name`), `tools/audio/to_wav.sh` (new), `assets/audio/sfx/heroes/hero_hellfire_samurai/basic_attack.wav`, `art_src/audio_src/hero_hellfire_samurai/basic_attack.m4a` (source), `validate_data.py`
+  - **Action:** every hero / skill event (`start`, `impact`, `impactCrit`; hero `counter`, `parry`, `perfectParry`, `dodge`, `hurt`) resolves skill -> hero -> default through data, `"none"` silences. The supplied `normar_attach.m4a` (Godot cannot import m4a) was converted to WAV (44.1 kHz stereo 16-bit, 0.88 s) and set as the Hellfire Samurai basic attack (`sk_hellfire_basic`): it starts with the action, the generic hit on impact is silenced, a crit still adds the heavy hit.
+  - **DoD:** audio test 26/26 (resolution order, silence, lists, samurai basic sound at the start with no generic hit on impact, crit adds the heavy hit, other heroes and skills unchanged, mute, delay, volume); in a real battle the sound is at 0.328 s when the impact fires at 0.330 s (its loudest part is at 0.353 s); validator passes and rejects a bad file / key / id / event.
+
+- [x] **Task 12.2: No circular effects**
+  - **Files:** `VfxKit.gd` (`ring` / `circle` removed; `flare`, `tongues` added), `ClashVfx.gd` (`glow` / `halo` / `ring` removed), `ClashFx.gd`, `SkillVfx.gd`, `BattleJuiceController.gd` (`_spawn_shock_ring` removed, `_break_fx`), `RigFx.gd` (`_Seal`, `_wall`), `BuffLook.gd`
+  - **Action:** every ring, halo, dome, ground ellipse and round bloom in combat VFX is gone (parry, counter, guard / shield break, status burst, heal, Cinder Brand, Grudge, Blood Oath, Soul Sever, Ashen Chains, Burning Ward, Naraka Gate, rig seal / cage); replacements and the rule are in spec 04. Flares run in real time so they do not linger through the freeze.
+  - **DoD:** parry test 22/22 including "no closed ring / radial blob appears" (Ronin 10/10), regression 145/145, flow run clean, audio 26/26; in-game captures of all 8 skill VFX, parry, counter, Blood Oath and Burning Ward show no round shapes.
+

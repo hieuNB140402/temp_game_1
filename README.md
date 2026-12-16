@@ -27,7 +27,7 @@ Thư mục `android/` (~1.4 GB template Gradle build) và file `.aab`/`.apk` tro
 
 ## Kiểm tra dữ liệu & cấu trúc
 
-- `autoload/` — `EventBus`, `DataManager`, `SaveManager`, `InventoryManager`, `RetentionSystem`, `MonetizationManager`, `AudioManager`, `ExpeditionManager`, `SkillTreeManager`
+- `autoload/` — `EventBus`, `DataManager`, `SaveManager`, `InventoryManager`, `RetentionSystem`, `MonetizationManager`, `AudioManager` (+ `SfxBank`: per-hero / per-skill sound lookup from `data/audio.json`), `ExpeditionManager`, `SkillTreeManager`
 - `scenes/home/` — `MainHome`, Hero & Gear (with Upgrade Relief Ad), Shop & Lootbox, Daily Login, Quests, AFK Chest, Greed Dungeon Mode
 - `scenes/battle/` — `BattleFSM`, `TimingController`, `CombatFormula`, `UnitActor`, `BattleHUD`, `BattleJuiceController`, `ExpeditionOverlay`
 - `data/` — JSON data-driven configs (`heroes.json`, `skills.json`, `skill_tree.json`, `enemies.json`, `equipment.json`, `lootboxes.json`, `quests.json`, `stages.json`, `expedition.json`)

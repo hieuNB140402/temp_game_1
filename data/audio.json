@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "_doc": "Per-hero / per-skill sound map. Resolution for an event: heroes.<hero>.skills.<skill>.<event>, then heroes.<hero>.<event>, then defaults.<event>. A value is a sound key (an entry of `sounds`, or a built-in SFX such as sfx_hit_light), a list of keys (one picked at random), or \"none\" for silence. Skill events: start (action begins), impact (the hit lands), impactCrit. Hero events: counter, parry, perfectParry, dodge, hurt. Convert new files with tools/audio/to_wav.sh.",
+  "sounds": {
+    "samurai_basic_attack": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/basic_attack.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.0
+    }
+  },
+  "defaults": {
+    "start": "none",
+    "impact": "sfx_hit_light",
+    "impactCrit": "sfx_hit_heavy",
+    "counter": "sfx_counter_slash",
+    "parry": "sfx_parry_clang",
+    "perfectParry": "sfx_qte_perfect",
+    "dodge": "sfx_dodge_whoosh",
+    "hurt": "sfx_hit_light"
+  },
+  "heroes": {
+    "hero_ronin": {"skills": {}},
+    "hero_kunoichi": {"skills": {}},
+    "hero_vanguard": {"skills": {}},
+    "hero_eclipse_knight": {"skills": {}},
+    "hero_hellfire_samurai": {
+      "skills": {
+        "sk_hellfire_basic": {"start": "samurai_basic_attack", "impact": "none"}
+      }
+    }
+  }
+}

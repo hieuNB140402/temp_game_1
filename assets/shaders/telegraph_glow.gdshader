@@ -27,7 +27,7 @@ void fragment() {
 
 	float pulse = 0.85 + 0.35 * sin(TIME * pulse_speed);
 	float outline_mask = clamp(neighbor_alpha - base.a, 0.0, 1.0);
-	vec3 tinted_body = mix(base.rgb, rim_tint.rgb, rim_amount * 0.45);
+	vec3 tinted_body = mix(base.rgb, rim_tint.rgb, rim_amount * 0.2);   // a light wash; 0.45 hid the sprite details during counters
 	vec3 body_rgb = mix(tinted_body, flash_color.rgb, flash_amount);
 	vec4 body_col = vec4(body_rgb, base.a);
 	vec4 glow_col = vec4(outline_color.rgb * outline_intensity * pulse, outline_mask * outline_color.a);

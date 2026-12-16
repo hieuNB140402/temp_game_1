@@ -1,6 +1,6 @@
 class_name VfxKit
 extends RefCounted
-## Shared procedural-VFX building blocks: additive material, pixel particles, rings, tapered slashes, screen flash, shake.
+## Shared procedural-VFX building blocks: additive material, pixel particles, flares, flame tongues, tapered slashes, screen flash, shake. No circles or rings (project rule).
 
 const SPEED_MUL: float = 2.3
 const SIZE_MUL: float = 1.5
@@ -29,14 +29,6 @@ static func poly(flat: Array) -> PackedVector2Array:
 	var pts := PackedVector2Array()
 	for i: int in range(0, flat.size() - 1, 2):
 		pts.append(Vector2(float(flat[i]), float(flat[i + 1])))
-	return pts
-
-
-static func circle(radius: float, steps: int) -> PackedVector2Array:
-	var pts := PackedVector2Array()
-	for i: int in range(steps):
-		var a: float = float(i) * TAU / float(steps)
-		pts.append(Vector2(cos(a), sin(a)) * radius)
 	return pts
 
 
@@ -83,15 +75,36 @@ static func embers(parent: Node2D, pos: Vector2, count: int, col_a: Color, col_b
 	tw.tween_callback(holder.queue_free)
 
 
-static func ring(parent: Node2D, pos: Vector2, col: Color, radius: float, secs: float, squash: float = 1.0, width: float = 6.0) -> void:
-	var r := Line2D.new()
-	r.position = pos; r.width = width; r.default_color = col; r.closed = true; r.material = additive(); r.points = circle(18.0, 20)
-	r.scale = Vector2(0.3, 0.3 * squash)
-	parent.add_child(r)
-	var s: float = radius / 18.0
-	var tw: Tween = r.create_tween().set_parallel(true)
-	tw.tween_property(r, "scale", Vector2(s, s * squash), secs).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
-	tw.tween_property(r, "modulate:a", 0.0, secs)
+## A lens-flare cross: two long slivers (horizontal and vertical, `slant` turns them) that flash and fade. The non-round way to say "something burst here".
+static func flare(parent: Node, pos: Vector2, col: Color, length: float, secs: float, slant: float = 0.0) -> void:
+	for turn: float in [0.0, PI * 0.5]:
+		var s := Polygon2D.new()
+		s.polygon = poly([-length, 0, 0, -length * 0.045, length, 0, 0, length * 0.045])
+		s.color = col; s.material = additive(); s.z_index = 63
+		s.scale = Vector2(0.15, 1.0)
+		parent.add_child(s)
+		s.global_position = pos
+		s.rotation = turn + slant
+		var tw: Tween = s.create_tween().set_ignore_time_scale(true).set_parallel(true)   # real time: it must not linger through a freeze / slow-motion
+		tw.tween_property(s, "scale", Vector2.ONE, secs * 0.3).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+		tw.tween_property(s, "modulate:a", 0.0, secs).set_delay(secs * 0.15)
+		tw.chain().tween_callback(s.queue_free)
+
+
+## A row of flame tongues rising from `pos` (centred on it), `spacing` apart, up to `height` tall, staggered. Used for buffs and surges instead of rings.
+static func tongues(parent: Node2D, pos: Vector2, col_a: Color, col_b: Color, count: int, spacing: float, height: float, secs: float, glow: bool = true) -> void:
+	for i: int in range(count):
+		var t := Polygon2D.new()
+		t.polygon = poly([-11, 0, 11, 0, 0, -70])
+		t.color = col_a if i % 2 == 0 else col_b
+		if glow:
+			t.material = additive()
+		t.position = pos + Vector2((float(i) - float(count - 1) * 0.5) * spacing, 0.0)
+		t.scale = Vector2(1.0, 0.15)
+		parent.add_child(t)
+		var tw: Tween = t.create_tween().set_parallel(true)
+		tw.tween_property(t, "scale", Vector2(1.0, height / 70.0 * (1.0 + 0.2 * float(i % 3))), secs).set_delay(0.03 * float(i)).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		tw.tween_property(t, "modulate:a", 0.0, secs * 0.9).set_delay(secs * 0.7)
 
 
 static func fade_scale(node: CanvasItem, from_s: Vector2, to_s: Vector2, grow_secs: float, fade_secs: float) -> void:

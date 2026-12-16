@@ -12,6 +12,7 @@ const PLAYER_IMPACT_MS: int = 340
 const PLAYER_ACTION_DURATION_MS: int = 850
 const ENEMY_TELEGRAPH_HOLD_MS: int = 450
 const COUNTER_IMPACT_MS: int = 260
+const COUNTER_LEAD_MS: int = 300   # the parry beat (clash, freeze, slow-mo) plays before the counter starts; BattleHUD delays the dash by the same amount
 const COUNTER_DURATION_MS: int = 750
 const PARRY_BREAK_DAMAGE: int = 20
 const PERFECT_PARRY_BREAK_DAMAGE: int = 32
@@ -118,8 +119,7 @@ func submit_defense_tap(action: String) -> Dictionary:
 		var heal_pct: float = float(player_stats.get("parryHealPct", 0.0)) + (0.05 if (is_perf and stage_mutator == "POISON_MIASMA") else 0.0)
 		if heal_pct > 0.0: _heal_player(maxi(1, roundi(float(player_max_hp) * heal_pct)))
 		bus.emit_signal("defense_resolved", outcome, 0)
-		bus.emit_signal("hit_stop_requested", 0.08 if is_perf else 0.06, 0.04 if is_perf else 0.05)
-		bus.emit_signal("camera_shake_requested", 14.0 if is_perf else 10.0, 0.14)
+		# the parry feel (freeze, shake, zoom, flash, slow-mo) is ClashFx's job
 	elif outcome == "PERFECT_DODGE" or outcome == "DODGE":
 		if bool(hit.get("canParry", true)): all_hits_parried = false
 		if outcome == "PERFECT_DODGE": _set_player_ap(player_ap + 1)
@@ -147,11 +147,11 @@ func step_combat(delta_ms: int) -> void:
 	if delta_ms <= 0: return
 	_state_elapsed_ms += delta_ms
 	match current_state:
-		State.PLAYER_ACTION: _step_action_timeline(_active_skill, PLAYER_IMPACT_MS + SkillEffects.windup_ms(_active_skill), PLAYER_ACTION_DURATION_MS + SkillEffects.windup_ms(_active_skill))
+		State.PLAYER_ACTION: _step_action_timeline(_active_skill, PLAYER_IMPACT_MS + SkillEffects.timeline_extra_ms(_active_skill), PLAYER_ACTION_DURATION_MS + SkillEffects.timeline_extra_ms(_active_skill))
 		State.ENEMY_TELEGRAPH:
 			if _state_elapsed_ms >= ENEMY_TELEGRAPH_HOLD_MS: _begin_enemy_hit_resolve()
 		State.ENEMY_HIT_RESOLVE: _process_enemy_hit_timeline()
-		State.PLAYER_COUNTERATTACK: _step_action_timeline(_active_skill, COUNTER_IMPACT_MS, COUNTER_DURATION_MS)
+		State.PLAYER_COUNTERATTACK: _step_action_timeline(_active_skill, COUNTER_IMPACT_MS + COUNTER_LEAD_MS, COUNTER_DURATION_MS + COUNTER_LEAD_MS)
 
 func _enter_turn_start() -> void:
 	change_state(State.TURN_START); _tick_active_statuses()
@@ -199,7 +199,7 @@ func _advance_enemy_hit_or_finish() -> void:
 		_flags["impactDone"] = false; change_state(State.PLAYER_COUNTERATTACK)
 		var bus: Node = _autoload("EventBus")
 		bus.emit_signal("counterattack_triggered"); bus.emit_signal("player_action_started", str(_active_skill.get("name", "Counter")), true)
-		bus.emit_signal("hit_stop_requested", 0.06, 0.05); bus.emit_signal("camera_shake_requested", 16.0, 0.15); return
+		return
 	_enter_post_action_check()
 
 func _enter_post_action_check() -> void:

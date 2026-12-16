@@ -10,11 +10,12 @@ const SFX_NAMES: Array[String] = [
 const BGM_NAMES: Array[String] = ["bgm_home", "bgm_battle", "bgm_boss"]
 const PARRY_SFX_DIR: String = "res://assets/audio/sfx/parry/"
 const AUDIO_EXTS: Array[String] = [".wav", ".ogg", ".mp3"]
-const SFX_POOL_SIZE: int = 6
+const SFX_POOL_SIZE: int = 8   # a long character sound (up to ~1 s) must not be cut by the next effects
 
 var _sfx_streams: Dictionary = {}
 var _parry_streams: Array[AudioStream] = []
 var _bgm_streams: Dictionary = {}
+var _custom: Dictionary = {}   # data/audio.json `sounds`: key -> {stream, volume_db, delay (s), pitch (variance)}
 var _sfx_pool: Array[AudioStreamPlayer] = []
 var _bgm_player: AudioStreamPlayer
 var _pool_idx: int = 0
@@ -48,6 +49,7 @@ func _preload_audio() -> void:
 		if ResourceLoader.exists(path):
 			_sfx_streams[sname] = load(path)
 	_preload_parry_sfx()
+	_preload_custom()
 	for bname: String in BGM_NAMES:
 		var path: String = "res://assets/audio/bgm/%s.wav" % bname
 		if ResourceLoader.exists(path):
@@ -56,6 +58,20 @@ func _preload_audio() -> void:
 				var wav: AudioStreamWAV = stream as AudioStreamWAV
 				wav.loop_mode = AudioStreamWAV.LOOP_FORWARD
 			_bgm_streams[bname] = stream
+
+
+## Character / skill sounds declared in data/audio.json (see SfxBank): loaded once, played by key through play_key().
+func _preload_custom() -> void:
+	_custom.clear()
+	var sounds: Dictionary = DataManager.get_audio_map().get("sounds", {}) as Dictionary
+	for key: String in sounds:
+		var sound: Dictionary = sounds[key] as Dictionary
+		var path: String = str(sound.get("file", ""))
+		var stream: AudioStream = load(path) as AudioStream if ResourceLoader.exists(path) else null
+		if stream == null:
+			push_warning("AudioManager: sound '%s' has no loadable file '%s'" % [key, path])
+			continue
+		_custom[key] = {"stream": stream, "volume_db": float(sound.get("volumeDb", 0.0)), "delay": float(sound.get("delayMs", 0)) / 1000.0, "pitch": float(sound.get("pitchVariance", 0.0))}
 
 
 func _preload_parry_sfx() -> void:
@@ -87,7 +103,8 @@ func _connect_bus() -> void:
 	bus.connect("enemy_feint_cue", func(_ms: int) -> void: play_sfx("sfx_dodge_whoosh"))
 	bus.connect("defense_resolved", _on_defense_resolved)
 	bus.connect("enemy_break_changed", _on_enemy_break_changed)
-	bus.connect("counterattack_triggered", func() -> void: play_sfx("sfx_counter_slash"))
+	bus.connect("counterattack_triggered", func() -> void: play_key(_event_key("counter")))
+	bus.connect("player_action_started", _on_player_action_started)
 	bus.connect("player_action_impact", _on_player_action_impact)
 	bus.connect("battle_state_changed", _on_battle_state_changed)
 
@@ -99,6 +116,28 @@ func play_sfx(sfx_name: String) -> void:
 	if muted or not _sfx_streams.has(sfx_name) or _sfx_pool.is_empty():
 		return
 	_play_stream(_sfx_streams[sfx_name] as AudioStream)
+
+
+## Plays a key resolved from data/audio.json: a custom sound (with its volume, delay and pitch variance) or a built-in SFX name; "none" is silence.
+func play_key(key: String) -> void:
+	if muted or SfxBank.is_silent(key):
+		return
+	if not _custom.has(key):
+		play_sfx(key)
+		return
+	var sound: Dictionary = _custom[key] as Dictionary
+	if float(sound["delay"]) > 0.0:
+		await get_tree().create_timer(float(sound["delay"]), true, false, true).timeout
+		if muted:
+			return
+	var jitter: float = float(sound["pitch"])
+	_play_stream(sound["stream"] as AudioStream, float(sound["volume_db"]), 1.0 + randf_range(-jitter, jitter))
+
+
+## The key for an event of the hero in battle (the selected hero) and, for skill events, of the skill whose display name a battle signal carries.
+func _event_key(event: String, skill_name: String = "") -> String:
+	var hero_id: String = str((SaveManager.data.get("roster", {}) as Dictionary).get("selectedHeroId", ""))
+	return SfxBank.sound_key(DataManager.get_audio_map(), hero_id, DataManager.get_skill_id_by_name(skill_name), event)
 
 
 func play_random_parry_sfx() -> void:
@@ -116,12 +155,14 @@ func play_random_parry_sfx() -> void:
 	_play_stream(_parry_streams[idx])
 
 
-func _play_stream(stream: AudioStream) -> void:
+func _play_stream(stream: AudioStream, volume_db: float = 0.0, pitch: float = 1.0) -> void:
 	if stream == null:
 		return
 	var player: AudioStreamPlayer = _sfx_pool[_pool_idx]
 	_pool_idx = (_pool_idx + 1) % _sfx_pool.size()
 	player.stream = stream
+	player.volume_db = volume_db
+	player.pitch_scale = pitch
 	player.play()
 
 
@@ -154,13 +195,13 @@ func _on_telegraph_cue(can_parry: bool, _time_to_impact_ms: int) -> void:
 
 func _on_defense_resolved(result: String, _damage_taken: int) -> void:
 	if result == "PARRY" or result == "PERFECT_PARRY":
-		play_random_parry_sfx()
+		play_key(_event_key("parry"))
 		if result == "PERFECT_PARRY":
-			play_sfx("sfx_qte_perfect")
+			play_key(_event_key("perfectParry"))
 	elif result == "DODGE" or result == "PERFECT_DODGE":
-		play_sfx("sfx_dodge_whoosh")
+		play_key(_event_key("dodge"))
 	elif result == "HIT":
-		play_sfx("sfx_hit_light")
+		play_key(_event_key("hurt"))
 
 
 func _on_enemy_break_changed(current_break: int, max_break: int) -> void:
@@ -171,8 +212,12 @@ func _on_enemy_break_changed(current_break: int, max_break: int) -> void:
 		_break_sfx_armed = true
 
 
-func _on_player_action_impact(_skill_name: String, _damage_dealt: int, is_crit: bool) -> void:
-	play_sfx("sfx_hit_heavy" if is_crit else "sfx_hit_light")
+func _on_player_action_started(skill_name: String, _is_counter: bool) -> void:
+	play_key(_event_key("start", skill_name))
+
+
+func _on_player_action_impact(skill_name: String, _damage_dealt: int, is_crit: bool) -> void:
+	play_key(_event_key("impactCrit" if is_crit else "impact", skill_name))
 
 
 func _on_battle_state_changed(new_state: int) -> void:

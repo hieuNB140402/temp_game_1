@@ -34,40 +34,40 @@ static func play(host: Node, vfx_id: String, e_ground: Vector2, h_ground: Vector
 
 ## Sparks and flare synced with the frames of a windup clip (called when the clip starts, actor stands still).
 static func windup_fx(actor: Node2D, windup_id: String) -> void:
-	if windup_id != "skill_brand":
-		return
-	_puff_later(actor, 0.37, Vector2(70, -182), 10, 46.0, 0.0)    # hand starts wiping, first embers
-	_puff_later(actor, 0.53, Vector2(135, -190), 22, 80.0, 5.0)  # flick: fire runs along the blade
-	_puff_later(actor, 0.66, Vector2(175, -195), 26, 100.0, 0.0)  # whole blade ablaze
+	# The rig clips carry their own flames, sparks, aura, drip, seal and cage (RigFx); only light camera beats are added here.
+	match windup_id:
+		"skill_grudge": _pulse_later(actor, 0.80, Vector2(40, -110), 7.0)             # the surge as he rises
+		"skill_oath": _pulse_later(actor, 0.30, Vector2(60, -140), 2.0)              # first blood
+		"skill_ward": _beat(actor, 0.55, 4.0)    # the cage closes
+		"skill_brand": _beat(actor, 0.60, 2.0)   # the fire runs along the blade
 
 
-static func _puff_later(actor: Node2D, delay: float, off: Vector2, count: int, radius: float, shake: float) -> void:
+static func _beat(actor: Node2D, delay: float, shake: float) -> void:
+	VfxKit.later(actor, delay, func() -> void: if is_instance_valid(actor): actor.get_tree().root.get_node("EventBus").emit_signal("camera_shake_requested", shake, 0.12))
+
+
+static func _pulse_later(actor: Node2D, delay: float, off: Vector2, shake: float, tint: Color = CRIMSON) -> void:
 	var at: Vector2 = actor.global_position + off
-	VfxKit.later(actor, delay, _puff.bind(actor, at, count, radius, shake))
+	VfxKit.later(actor, delay, _pulse.bind(actor, at, shake, tint))
 
 
-static func _puff(actor: Node2D, at: Vector2, count: int, radius: float, shake: float) -> void:
+static func _pulse(actor: Node2D, at: Vector2, shake: float, tint: Color) -> void:
 	if not is_instance_valid(actor):
 		return
 	var fx: Node2D = VfxKit.root(actor, at, 0.9, 31)
-	VfxKit.ring(fx, Vector2.ZERO, ORANGE, radius, 0.28)
-	VfxKit.embers(fx, Vector2.ZERO, count, AMBER, ORANGE, Vector2(18, 70), 60.0, Vector2(0, -1), -25.0, 0.6, Vector2(1.0, 2.2))
-	if shake > 0.0:
-		actor.get_tree().root.get_node("EventBus").emit_signal("camera_shake_requested", shake, 0.14)
+	VfxKit.tongues(fx, Vector2(0, 40), tint.lightened(0.3), tint, 5, 22.0, 100.0, 0.4)
+	VfxKit.embers(fx, Vector2.ZERO, 16, tint.lightened(0.45), tint, Vector2(18, 80), 70.0, Vector2(0, -1), -25.0, 0.7, Vector2(1.0, 2.2))
+	actor.get_tree().root.get_node("EventBus").emit_signal("camera_shake_requested", shake, 0.16)
 
 
 # ---------------------------------------------------------------- skills
 
 static func _cinder_brand(host: Node, e: Vector2) -> void:
 	var fx: Node2D = VfxKit.root(host, e, 1.2)
-	var sigil := Line2D.new()
-	sigil.width = 6.0; sigil.default_color = ORANGE; sigil.closed = true; sigil.material = VfxKit.additive(); sigil.points = VfxKit.circle(46.0, 18)
-	fx.add_child(sigil)
-	VfxKit.fade_scale(sigil, Vector2(0.5, 0.5), Vector2(1.0, 1.0), 0.18, 0.9)
 	VfxKit.slash(fx, Vector2(-115, -115), Vector2(115, 115), AMBER, 30.0, 0.42)
 	VfxKit.slash(fx, Vector2(115, -115), Vector2(-115, 115), ORANGE, 18.0, 0.42, 0.06)
 	VfxKit.embers(fx, Vector2.ZERO, 22, AMBER, ORANGE, Vector2(60, 190), 70.0, Vector2(0, -1), -40.0, 0.9, Vector2(1.5, 3.5))
-	VfxKit.ring(fx, Vector2.ZERO, ORANGE, 95.0, 0.3)
+	VfxKit.flare(fx, Vector2.ZERO, AMBER, 130.0, 0.32, deg_to_rad(45.0))
 	VfxKit.shake(host, 7.0, 0.12)
 
 
@@ -77,24 +77,14 @@ static func _grudge_slash(host: Node, e: Vector2) -> void:
 	VfxKit.slash(fx, Vector2(-160, -150), Vector2(170, 160), Color(1.0, 0.75, 0.75), 14.0, 0.44, 0.02)
 	VfxKit.slash(fx, Vector2(170, -170), Vector2(-150, 170), Color(0.70, 0.06, 0.18), 36.0, 0.50, 0.10)
 	VfxKit.embers(fx, Vector2.ZERO, 30, CRIMSON, Color(0.25, 0.02, 0.08), Vector2(120, 340), 180.0, Vector2(0, -1), 520.0, 0.8, Vector2(1.5, 4.0))
-	VfxKit.ring(fx, Vector2.ZERO, CRIMSON, 130.0, 0.26)
+	VfxKit.flare(fx, Vector2.ZERO, Color(1.0, 0.45, 0.5), 170.0, 0.3)
 	VfxKit.shake(host, 12.0, 0.16)
 	VfxKit.hit_stop(host, 0.07, 0.05)
 
 
 static func _blood_oath(host: Node, h_ground: Vector2, h: Vector2) -> void:
 	var fx: Node2D = VfxKit.root(host, h_ground, 1.5)
-	VfxKit.ring(fx, Vector2(0, 6), CRIMSON, 150.0, 0.55, 0.32, 8.0)
-	VfxKit.later(host, 0.22, func() -> void: VfxKit.ring(fx, Vector2(0, 6), Color(1.0, 0.35, 0.35), 115.0, 0.5, 0.32, 6.0))
-	for i: int in range(7):
-		var tongue := Polygon2D.new()
-		tongue.polygon = VfxKit.poly([-11, 0, 11, 0, 0, -70])
-		tongue.color = Color(1.0, 0.22, 0.28) if i % 2 == 0 else Color(0.62, 0.05, 0.14)
-		tongue.position = Vector2(-66.0 + float(i) * 22.0, 8); tongue.scale = Vector2(1.0, 0.15)
-		fx.add_child(tongue)
-		var tw: Tween = tongue.create_tween().set_parallel(true)
-		tw.tween_property(tongue, "scale", Vector2(1.0, 1.5 + 0.2 * float(i % 3)), 0.45).set_delay(0.03 * float(i)).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-		tw.tween_property(tongue, "modulate:a", 0.0, 0.5).set_delay(0.35)
+	VfxKit.tongues(fx, Vector2(0, 8), Color(1.0, 0.22, 0.28), Color(0.62, 0.05, 0.14), 9, 20.0, 125.0, 0.5, false)
 	VfxKit.embers(fx, Vector2(0, -60), 34, Color(1.0, 0.45, 0.45), CRIMSON, Vector2(40, 150), 40.0, Vector2(0, -1), -60.0, 1.0, Vector2(1.5, 3.5))
 	var actor: UnitActor = host.get("hero_actor") as UnitActor
 	if actor != null:
@@ -118,7 +108,7 @@ static func _soul_sever(host: Node, e: Vector2) -> void:
 		tw.tween_property(shard, "position", Vector2(side * 90.0, side * -26.0), 0.45).set_delay(0.12).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
 		tw.tween_property(shard, "modulate:a", 0.0, 0.4).set_delay(0.2)
 	VfxKit.embers(fx, Vector2.ZERO, 26, Color(1, 1, 1), VIOLET, Vector2(160, 420), 180.0, Vector2(0, -1), 300.0, 0.7, Vector2(1.0, 3.0))
-	VfxKit.ring(fx, Vector2.ZERO, VIOLET, 150.0, 0.3)
+	VfxKit.flare(fx, Vector2.ZERO, Color(0.8, 0.7, 1.0), 220.0, 0.34, deg_to_rad(-62.0))
 	VfxKit.shake(host, 14.0, 0.18)
 	VfxKit.hit_stop(host, 0.09, 0.04)
 
@@ -157,46 +147,16 @@ static func _place_links(links: Array[Polygon2D], a: Vector2, b: Vector2, progre
 
 
 static func _chain_wrap(fx: Node2D, e: Vector2, idx: int) -> void:
-	var band := Line2D.new()
-	band.width = 7.0; band.default_color = ORANGE; band.closed = true; band.material = VfxKit.additive(); band.points = VfxKit.circle(62.0 + 16.0 * float(idx), 14)
-	band.global_position = e; band.scale = Vector2(1.5, 1.5)
-	fx.add_child(band)
-	var tw: Tween = band.create_tween().set_parallel(true)
-	tw.tween_property(band, "scale", Vector2(0.85, 0.85), 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	tw.tween_property(band, "modulate:a", 0.0, 0.55).set_delay(0.2)
+	var lean: float = 1.0 if idx == 0 else -1.0   # the chains cinch in as two crossing strokes
+	VfxKit.slash(fx, e + Vector2(-80, -70 * lean), e + Vector2(80, 70 * lean), ORANGE, 14.0, 0.3)
 	VfxKit.embers(fx, e, 16, AMBER, ORANGE, Vector2(50, 170), 90.0, Vector2(0, -1), -30.0, 0.8, Vector2(1.5, 3.0))
-	VfxKit.ring(fx, e, ORANGE, 110.0, 0.25)
 
 
 static func _burning_ward(host: Node, h_ground: Vector2, h: Vector2) -> void:
 	var fx: Node2D = VfxKit.root(host, h, 1.6, 27)
-	var dome := Polygon2D.new()
-	dome.polygon = VfxKit.circle(120.0, 28)
-	dome.color = Color(1.0, 0.50, 0.12, 0.30); dome.material = VfxKit.additive(); dome.scale = Vector2(0.3, 0.3)
-	fx.add_child(dome)
-	var tw: Tween = dome.create_tween()
-	tw.tween_property(dome, "scale", Vector2(1.0, 1.0), 0.25).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
-	tw.tween_interval(0.8)
-	tw.tween_property(dome, "modulate:a", 0.0, 0.4)
-	var rim := Line2D.new()
-	rim.width = 6.0; rim.default_color = Color(1.0, 0.85, 0.4); rim.closed = true; rim.points = VfxKit.circle(120.0, 28); rim.scale = Vector2(0.3, 0.3)
-	fx.add_child(rim)
-	var rt: Tween = rim.create_tween().set_parallel(true)
-	rt.tween_property(rim, "scale", Vector2(1.0, 1.0), 0.25).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
-	rt.tween_property(rim, "modulate:a", 0.0, 0.5).set_delay(0.9)
-	var orbit := Node2D.new()
-	fx.add_child(orbit)
-	for i: int in range(8):
-		var flame := Polygon2D.new()
-		flame.polygon = VfxKit.poly([-15, 0, 15, 0, 0, -50])
-		flame.color = AMBER if i % 2 == 0 else Color(1.0, 0.35, 0.08)
-		var a: float = float(i) * TAU / 8.0
-		flame.position = Vector2(cos(a), sin(a)) * 118.0; flame.rotation = a + PI * 0.5
-		orbit.add_child(flame)
-	var tw2: Tween = orbit.create_tween().set_parallel(true)
-	tw2.tween_property(orbit, "rotation", TAU * 0.9, 1.3)
-	tw2.tween_property(orbit, "modulate:a", 0.0, 0.4).set_delay(0.95)
-	VfxKit.ring(fx, h_ground - h + Vector2(0, 8), AMBER, 140.0, 0.45, 0.32, 7.0)
+	var ground: Vector2 = h_ground - h + Vector2(0, 8)   # two walls of flame rise at his sides
+	for side: float in [-1.0, 1.0]:
+		VfxKit.tongues(fx, ground + Vector2(side * 120.0, 0), AMBER, ORANGE, 5, 17.0, 190.0, 0.5)
 	VfxKit.embers(fx, Vector2(0, 40), 20, ORANGE, Color(1.0, 0.25, 0.05), Vector2(30, 120), 360.0, Vector2(0, -1), -50.0, 1.1, Vector2(1.5, 3.0))
 	VfxKit.shake(host, 5.0, 0.12)
 
@@ -223,12 +183,9 @@ static func _naraka_gate(host: Node, e_ground: Vector2, h: Vector2) -> void:
 		pt.tween_property(pillar, "scale", Vector2(1.0, 1.0), 0.28).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		pt.tween_interval(0.9)
 		pt.tween_property(pillar, "modulate:a", 0.0, 0.5)
-	var arch := Line2D.new()
-	var arch_pts := PackedVector2Array()
-	for i: int in range(21):
-		var a: float = PI + float(i) * PI / 20.0
-		arch_pts.append(Vector2(cos(a) * 118.0, -310.0 + sin(a) * 78.0))
-	arch.points = arch_pts; arch.width = 9.0; arch.default_color = Color(1.0, 0.25, 0.12); arch.material = VfxKit.additive(); arch.modulate.a = 0.0
+	var arch := Line2D.new()   # a torii-like lintel with upturned ends
+	arch.points = PackedVector2Array([Vector2(-158, -296), Vector2(-120, -318), Vector2(120, -318), Vector2(158, -296)])
+	arch.width = 11.0; arch.default_color = Color(1.0, 0.25, 0.12); arch.material = VfxKit.additive(); arch.modulate.a = 0.0
 	gate.add_child(arch)
 	var at: Tween = arch.create_tween()
 	at.tween_property(arch, "modulate:a", 1.0, 0.25).set_delay(0.18)

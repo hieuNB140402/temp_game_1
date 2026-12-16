@@ -289,7 +289,9 @@
       "breakDamage": 34,
       "ignoreDefRatio": 0.1,
       "statusEffects": [],
-      "vfxId": "vfx_grudge_slash"
+      "vfxId": "vfx_grudge_slash",
+      "windupAnim": "skill_grudge",
+      "windupMs": 1067
     },
     {
       "id": "sk_hellfire_oath",
@@ -308,7 +310,10 @@
       "breakDamage": 0,
       "ignoreDefRatio": 0.0,
       "statusEffects": [],
-      "vfxId": "vfx_blood_oath"
+      "vfxId": "vfx_blood_oath",
+      "windupAnim": "skill_oath",
+      "windupMs": 1183,
+      "buffLook": "blood"
     },
     {
       "id": "sk_hellfire_soulsever",
@@ -364,7 +369,10 @@
       "breakDamage": 0,
       "ignoreDefRatio": 0.0,
       "statusEffects": [],
-      "vfxId": "vfx_burning_ward"
+      "vfxId": "vfx_burning_ward",
+      "windupAnim": "skill_ward",
+      "windupMs": 1167,
+      "buffLook": "ward"
     },
     {
       "id": "sk_hellfire_naraka",

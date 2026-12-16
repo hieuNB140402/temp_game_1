@@ -12,6 +12,8 @@ var _lootboxes: Dictionary = {}
 var _stages: Dictionary = {}
 var _blessings: Dictionary = {}
 var _expedition_raw: Dictionary = {}
+var _audio_raw: Dictionary = {}
+var _skill_id_by_name: Dictionary = {}
 
 var _hero_order: Array[String] = []
 var _equipment_order: Array[String] = []
@@ -39,6 +41,10 @@ func reload_all() -> void:
 	_load_indexed("expedition.json", "blessings", _blessings, _blessing_order)
 	_expedition_raw = _read_json_dict(DATA_DIR + "expedition.json")
 	_skill_tree_raw = _read_json_dict(DATA_DIR + "skill_tree.json")
+	_audio_raw = _read_json_dict(DATA_DIR + "audio.json")
+	_skill_id_by_name.clear()
+	for sid: String in _skills:
+		_skill_id_by_name[str((_skills[sid] as Dictionary).get("name", ""))] = sid
 	_load_stages("stages.json")
 	_is_loaded = true
 
@@ -123,6 +129,18 @@ func get_all_blessings() -> Array[Dictionary]:
 	for id: String in _blessing_order:
 		res.append(_blessings[id])
 	return res
+
+
+## The per-hero / per-skill sound map (data/audio.json); see SfxBank.
+func get_audio_map() -> Dictionary:
+	_ensure_loaded()
+	return _audio_raw
+
+
+## Battle signals carry a skill's display name; sounds are keyed by id. Names are unique in skills.json.
+func get_skill_id_by_name(skill_name: String) -> String:
+	_ensure_loaded()
+	return str(_skill_id_by_name.get(skill_name, ""))
 
 
 func get_skill_tree(hero_id: String) -> Dictionary:

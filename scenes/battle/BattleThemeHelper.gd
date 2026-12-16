@@ -2,6 +2,9 @@ class_name BattleThemeHelper
 extends RefCounted
 ## Builds crisp dark-fantasy gothic stone & pixel-HUD StyleBoxes, banners, and AP orb indicators.
 
+const COUNTER_CHOP_SEC: float = 0.19   # rig "counter" clip: the hold and the coil last this long, then the chop (impact 0.07 s later)
+const COUNTER_REACH: float = 290.0   # the hero ends the counter lunge this far in front of the enemy origin
+
 
 static func make_box(bg: Color, border: Color, bw: int = 2, radius: int = 4) -> StyleBoxFlat:
 	var sb := StyleBoxFlat.new()
@@ -144,9 +147,41 @@ static func rebuild_skill_buttons(box: VBoxContainer, dm: Node, hero_data: Dicti
 
 
 ## Buff/stance skills: hold a pose in place (no dash) and return to idle.
-static func play_self_cast(actor: UnitActor, pose_name: String) -> void:
-	actor.set_pose(pose_name)
-	actor.get_tree().create_timer(0.75).timeout.connect(func() -> void: if is_instance_valid(actor): actor.set_pose("idle"))
+static func play_self_cast(actor: UnitActor, skill: Dictionary) -> void:
+	var clip: String = str(skill.get("windupAnim", skill.get("anim", "idle")))
+	# A "hurt" tween (HP cost) or a return-home tween may still be running; both end by resetting the pose to idle, which would cut the clip.
+	actor.return_to_home(0.12, false)
+	actor.set_pose(clip)
+	SkillVfx.windup_fx(actor, str(skill.get("windupAnim", "")))
+	var secs: float = float(SkillEffects.windup_ms(skill)) / 1000.0 if skill.has("windupAnim") else 0.75
+	actor.get_tree().create_timer(secs).timeout.connect(func() -> void: if is_instance_valid(actor): actor.set_pose("idle"))
+
+
+## Counter after a parry: the dash waits `lead_sec` (the parry beat); uses the rig's heavy `counter` clip when there is one.
+static func play_counter_dash(actor: UnitActor, enemy: UnitActor, lead_sec: float) -> void:
+	actor.get_tree().create_timer(lead_sec).timeout.connect(func() -> void:
+		if not is_instance_valid(actor) or not is_instance_valid(enemy):
+			return
+		var rig: Variant = actor.get("_rig")
+		if rig != null and (rig as RigView).rig.has_anim("counter"):
+			_rig_counter(actor, enemy)
+		else:
+			actor.play_attack_dash(enemy.position.x, true, "strike"))
+
+
+## Rig counter: the "counter" clip starts on the raised katana of the parry; this tween only moves the body: stand through the hold and the coil, lunge during the chop, hold, go home.
+static func _rig_counter(actor: UnitActor, enemy: UnitActor) -> void:
+	actor.set_pose("counter")
+	var dir: float = 1.0 if actor.is_player else -1.0
+	var tw: Tween = actor.create_tween()
+	actor.adopt_action_tween(tw)
+	tw.tween_interval(COUNTER_CHOP_SEC)
+	tw.tween_callback(actor.spawn_afterimage_trail.bind(4, 0.014, Color(1.0, 0.45, 0.16, 0.7)))
+	var tx: float = enemy.position.x - dir * COUNTER_REACH
+	tx = maxf(tx, actor.position.x) if dir > 0.0 else minf(tx, actor.position.x)   # never step back: the lunge comes from the clip's root motion
+	tw.tween_property(actor, "position:x", tx, 0.07).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
+	tw.tween_interval(0.30)
+	tw.tween_callback(actor.return_to_home.bind(0.22))
 
 
 ## Skills with a `windupAnim`: the ritual clip plays in place first, then the usual dash and strike.

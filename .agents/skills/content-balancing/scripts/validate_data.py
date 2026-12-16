@@ -167,7 +167,58 @@ def validate(data_dir: Path, assets_dir: Path | None) -> List[str]:
                 errors.append(f"[assets] missing mandatory SFX: {p}")
 
     validate_skill_tree(data_dir, hero_ids, skill_ids, errors)
+    validate_audio(data_dir, hero_ids, skill_ids, errors)
     return errors
+
+
+AUDIO_SKILL_EVENTS = {"start", "impact", "impactCrit"}
+AUDIO_HERO_EVENTS = {"counter", "parry", "perfectParry", "dodge", "hurt"}
+
+
+def validate_audio(data_dir: Path, hero_ids: Set[str], skill_ids: Set[str], errors: List[str]) -> None:
+    """data/audio.json: every sound file exists, every key an event points at is a declared sound or a built-in SFX, ids exist, events are known."""
+    path = data_dir / "audio.json"
+    if not path.exists():
+        return
+    doc = load_json(path, errors)
+    root = data_dir.parent
+    sounds = doc.get("sounds", {})
+    builtin = {p.stem for p in (root / "assets" / "audio" / "sfx").glob("*.wav")}
+    for key, snd in sounds.items():
+        ctx = f"audio.sound:{key}"
+        file = str(snd.get("file", ""))
+        if not file.startswith("res://") or not (root / file[len("res://"):]).exists():
+            errors.append(f"[{ctx}] file '{file}' does not exist")
+        if float(snd.get("delayMs", 0)) < 0 or not 0.0 <= float(snd.get("pitchVariance", 0)) <= 0.5:
+            errors.append(f"[{ctx}] delayMs must be >= 0 and pitchVariance within 0..0.5")
+
+    def check_value(value: Any, ctx: str) -> None:
+        for key in value if isinstance(value, list) else [value]:
+            if key != "none" and key not in sounds and key not in builtin:
+                errors.append(f"[{ctx}] unknown sound key '{key}' (declare it in `sounds` or use a built-in SFX / \"none\")")
+
+    for event, value in doc.get("defaults", {}).items():
+        if event not in AUDIO_SKILL_EVENTS | AUDIO_HERO_EVENTS:
+            errors.append(f"[audio.defaults] unknown event '{event}'")
+        check_value(value, f"audio.defaults.{event}")
+    for hid, hero in doc.get("heroes", {}).items():
+        hctx = f"audio.heroes.{hid}"
+        if hid not in hero_ids:
+            errors.append(f"[{hctx}] unknown hero id")
+        for event, value in hero.items():
+            if event == "skills":
+                continue
+            if event not in AUDIO_HERO_EVENTS | AUDIO_SKILL_EVENTS:
+                errors.append(f"[{hctx}] unknown event '{event}'")
+            check_value(value, f"{hctx}.{event}")
+        for sid, ev in hero.get("skills", {}).items():
+            sctx = f"{hctx}.skills.{sid}"
+            if sid not in skill_ids:
+                errors.append(f"[{sctx}] unknown skill id")
+            for event, value in ev.items():
+                if event not in AUDIO_SKILL_EVENTS:
+                    errors.append(f"[{sctx}] unknown skill event '{event}' (skill events: start, impact, impactCrit)")
+                check_value(value, f"{sctx}.{event}")
 
 
 def validate_skill_tree(data_dir: Path, hero_ids: Set[str], skill_ids: Set[str], errors: List[str]) -> None:

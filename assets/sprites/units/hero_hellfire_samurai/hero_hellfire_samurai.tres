@@ -1,7 +1,10 @@
-[gd_resource type="SpriteFrames" load_steps=30 format=3]
+[gd_resource type="SpriteFrames" load_steps=69 format=3]
 
 [ext_resource type="Texture2D" path="hero_hellfire_samurai-atlas-00.png" id="1_atlas00"]
 [ext_resource type="Texture2D" path="skill_brand-atlas.png" id="2_brand"]
+[ext_resource type="Texture2D" path="skill_grudge-atlas.png" id="3_grudge"]
+[ext_resource type="Texture2D" path="skill_oath-atlas.png" id="4_oath"]
+[ext_resource type="Texture2D" path="skill_ward-atlas.png" id="5_ward"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_p0c0"]
 atlas = ExtResource("1_atlas00")
@@ -135,6 +138,186 @@ filter_clip = true
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_brand11"]
 atlas = ExtResource("2_brand")
+region = Rect2(1536, 1024, 512, 512)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_grudge0"]
+atlas = ExtResource("3_grudge")
+region = Rect2(0, 0, 512, 512)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_grudge1"]
+atlas = ExtResource("3_grudge")
+region = Rect2(512, 0, 512, 512)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_grudge2"]
+atlas = ExtResource("3_grudge")
+region = Rect2(1024, 0, 512, 512)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_grudge3"]
+atlas = ExtResource("3_grudge")
+region = Rect2(1536, 0, 512, 512)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_grudge4"]
+atlas = ExtResource("3_grudge")
+region = Rect2(0, 512, 512, 512)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_grudge5"]
+atlas = ExtResource("3_grudge")
+region = Rect2(512, 512, 512, 512)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_grudge6"]
+atlas = ExtResource("3_grudge")
+region = Rect2(1024, 512, 512, 512)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_grudge7"]
+atlas = ExtResource("3_grudge")
+region = Rect2(1536, 512, 512, 512)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_grudge8"]
+atlas = ExtResource("3_grudge")
+region = Rect2(0, 1024, 512, 512)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_grudge9"]
+atlas = ExtResource("3_grudge")
+region = Rect2(512, 1024, 512, 512)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_grudge10"]
+atlas = ExtResource("3_grudge")
+region = Rect2(1024, 1024, 512, 512)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_grudge11"]
+atlas = ExtResource("3_grudge")
+region = Rect2(1536, 1024, 512, 512)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oath0"]
+atlas = ExtResource("4_oath")
+region = Rect2(0, 0, 512, 512)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oath1"]
+atlas = ExtResource("4_oath")
+region = Rect2(512, 0, 512, 512)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oath2"]
+atlas = ExtResource("4_oath")
+region = Rect2(1024, 0, 512, 512)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oath3"]
+atlas = ExtResource("4_oath")
+region = Rect2(1536, 0, 512, 512)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oath4"]
+atlas = ExtResource("4_oath")
+region = Rect2(0, 512, 512, 512)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oath5"]
+atlas = ExtResource("4_oath")
+region = Rect2(512, 512, 512, 512)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oath6"]
+atlas = ExtResource("4_oath")
+region = Rect2(1024, 512, 512, 512)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oath7"]
+atlas = ExtResource("4_oath")
+region = Rect2(1536, 512, 512, 512)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oath8"]
+atlas = ExtResource("4_oath")
+region = Rect2(0, 1024, 512, 512)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oath9"]
+atlas = ExtResource("4_oath")
+region = Rect2(512, 1024, 512, 512)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oath10"]
+atlas = ExtResource("4_oath")
+region = Rect2(1024, 1024, 512, 512)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oath11"]
+atlas = ExtResource("4_oath")
+region = Rect2(1536, 1024, 512, 512)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ward0"]
+atlas = ExtResource("5_ward")
+region = Rect2(0, 0, 512, 512)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ward1"]
+atlas = ExtResource("5_ward")
+region = Rect2(512, 0, 512, 512)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ward2"]
+atlas = ExtResource("5_ward")
+region = Rect2(1024, 0, 512, 512)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ward3"]
+atlas = ExtResource("5_ward")
+region = Rect2(1536, 0, 512, 512)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ward4"]
+atlas = ExtResource("5_ward")
+region = Rect2(0, 512, 512, 512)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ward5"]
+atlas = ExtResource("5_ward")
+region = Rect2(512, 512, 512, 512)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ward6"]
+atlas = ExtResource("5_ward")
+region = Rect2(1024, 512, 512, 512)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ward7"]
+atlas = ExtResource("5_ward")
+region = Rect2(1536, 512, 512, 512)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ward8"]
+atlas = ExtResource("5_ward")
+region = Rect2(0, 1024, 512, 512)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ward9"]
+atlas = ExtResource("5_ward")
+region = Rect2(512, 1024, 512, 512)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ward10"]
+atlas = ExtResource("5_ward")
+region = Rect2(1024, 1024, 512, 512)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ward11"]
+atlas = ExtResource("5_ward")
 region = Rect2(1536, 1024, 512, 512)
 filter_clip = true
 
@@ -298,5 +481,128 @@ animations = [{
 }],
 "loop": false,
 "name": &"skill_brand",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_grudge0")
+}, {
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_grudge1")
+}, {
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_grudge2")
+}, {
+"duration": 6.0,
+"texture": SubResource("AtlasTexture_grudge3")
+}, {
+"duration": 6.0,
+"texture": SubResource("AtlasTexture_grudge4")
+}, {
+"duration": 6.0,
+"texture": SubResource("AtlasTexture_grudge5")
+}, {
+"duration": 6.0,
+"texture": SubResource("AtlasTexture_grudge6")
+}, {
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_grudge7")
+}, {
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_grudge8")
+}, {
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_grudge9")
+}, {
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_grudge10")
+}, {
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_grudge11")
+}],
+"loop": false,
+"name": &"skill_grudge",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_oath0")
+}, {
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_oath1")
+}, {
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_oath2")
+}, {
+"duration": 6.0,
+"texture": SubResource("AtlasTexture_oath3")
+}, {
+"duration": 6.0,
+"texture": SubResource("AtlasTexture_oath4")
+}, {
+"duration": 6.0,
+"texture": SubResource("AtlasTexture_oath5")
+}, {
+"duration": 7.0,
+"texture": SubResource("AtlasTexture_oath6")
+}, {
+"duration": 7.0,
+"texture": SubResource("AtlasTexture_oath7")
+}, {
+"duration": 8.0,
+"texture": SubResource("AtlasTexture_oath8")
+}, {
+"duration": 6.0,
+"texture": SubResource("AtlasTexture_oath9")
+}, {
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_oath10")
+}, {
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_oath11")
+}],
+"loop": false,
+"name": &"skill_oath",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_ward0")
+}, {
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_ward1")
+}, {
+"duration": 6.0,
+"texture": SubResource("AtlasTexture_ward2")
+}, {
+"duration": 6.0,
+"texture": SubResource("AtlasTexture_ward3")
+}, {
+"duration": 6.0,
+"texture": SubResource("AtlasTexture_ward4")
+}, {
+"duration": 6.0,
+"texture": SubResource("AtlasTexture_ward5")
+}, {
+"duration": 6.0,
+"texture": SubResource("AtlasTexture_ward6")
+}, {
+"duration": 6.0,
+"texture": SubResource("AtlasTexture_ward7")
+}, {
+"duration": 8.0,
+"texture": SubResource("AtlasTexture_ward8")
+}, {
+"duration": 6.0,
+"texture": SubResource("AtlasTexture_ward9")
+}, {
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_ward10")
+}, {
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_ward11")
+}],
+"loop": false,
+"name": &"skill_ward",
 "speed": 60.0
 }]
