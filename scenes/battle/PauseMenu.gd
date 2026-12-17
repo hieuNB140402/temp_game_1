@@ -119,6 +119,7 @@ func _build_dialog() -> void:
 	_overlay.add_child(center)
 	_card = PanelContainer.new()
 	_card.add_theme_stylebox_override("panel", UiKit.frame_box("panel"))
+	UiLive.glints(_card)
 	center.add_child(_card)
 	var margin: MarginContainer = MarginContainer.new()
 	for side: String in ["left", "right", "top", "bottom"]:
@@ -133,10 +134,10 @@ func _build_dialog() -> void:
 	_music = _slider_row(_main, "MUSIC", float(_audio().get("music_volume")), func(v: float) -> void: _audio().call("set_music_volume", v))
 	_sfx = _slider_row(_main, "EFFECTS", float(_audio().get("sfx_volume")), func(v: float) -> void: _audio().call("set_sfx_volume", v))
 	_sfx.drag_ended.connect(func(_changed: bool) -> void: _audio().call("play_sfx", "sfx_ui_click"))
-	var resume: Button = ThemeHelper.make_modal_button("RESUME", Color(1.0, 0.84, 0.36), 92, 32)
+	var resume: Button = ThemeHelper.make_modal_button("RESUME", Color(1.0, 0.84, 0.36), 96, 32)
 	resume.pressed.connect(close)
 	_main.add_child(resume)
-	var leave: Button = ThemeHelper.make_modal_button("EXIT TO HOME", Color(0.95, 0.36, 0.38), 92, 30)
+	var leave: Button = ThemeHelper.make_modal_button("EXIT TO HOME", Color(0.95, 0.36, 0.38), 96, 30)
 	leave.pressed.connect(_show_confirm)
 	_main.add_child(leave)
 	_confirm = VBoxContainer.new()
@@ -149,12 +150,12 @@ func _build_dialog() -> void:
 	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	UiKit.style_label(note, 28, UiKit.CREAM, 4)
 	_confirm.add_child(note)
-	var yes: Button = ThemeHelper.make_modal_button("LEAVE", Color(0.95, 0.36, 0.38), 92, 32)
+	var yes: Button = ThemeHelper.make_modal_button("LEAVE", Color(0.95, 0.36, 0.38), 96, 32)
 	yes.pressed.connect(func() -> void:
 		close()
 		exit_confirmed.emit())
 	_confirm.add_child(yes)
-	var no: Button = ThemeHelper.make_modal_button("KEEP FIGHTING", Color(1.0, 0.84, 0.36), 92, 30)
+	var no: Button = ThemeHelper.make_modal_button("KEEP FIGHTING", Color(1.0, 0.84, 0.36), 96, 30)
 	no.pressed.connect(_show_main)
 	_confirm.add_child(no)
 
@@ -180,7 +181,8 @@ static func _title(txt: String) -> Label:
 	var lbl: Label = Label.new()
 	lbl.text = txt
 	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	UiKit.style_label(lbl, 46, UiKit.GOLD, 8)
+	UiTokens.style(lbl, "title", UiTokens.GOLD_LIGHT)
+	UiLive.plaque(lbl)
 	return lbl
 
 
@@ -205,28 +207,12 @@ func _slider_row(parent: Control, caption: String, start: float, apply: Callable
 	slider.step = 1.0
 	slider.value = start * 100.0
 	slider.custom_minimum_size = Vector2(0.0, 52.0)
-	slider.add_theme_stylebox_override("slider", ThemeHelper.make_box(Color(0.08, 0.08, 0.11), Color(0.42, 0.37, 0.30), 3, 2))
-	slider.add_theme_stylebox_override("grabber_area", ThemeHelper.make_box(Color(0.95, 0.72, 0.28), Color(1.0, 0.90, 0.60), 2, 2))
-	slider.add_theme_stylebox_override("grabber_area_highlight", ThemeHelper.make_box(Color(1.0, 0.80, 0.36), Color(1.0, 0.94, 0.70), 2, 2))
-	slider.add_theme_icon_override("grabber", _grabber_texture())
-	slider.add_theme_icon_override("grabber_highlight", _grabber_texture())
-	slider.add_theme_icon_override("grabber_disabled", _grabber_texture())
 	slider.value_changed.connect(func(v: float) -> void:
 		pct.text = "%d%%" % roundi(v)
 		apply.call(v / 100.0))
 	row.add_child(slider)
 	parent.add_child(row)
 	return slider
-
-
-static func _grabber_texture() -> ImageTexture:
-	var img: Image = Image.create(14, 18, false, Image.FORMAT_RGBA8)
-	for y: int in range(18):
-		for x: int in range(14):
-			var edge: bool = x == 0 or y == 0 or x == 13 or y == 17
-			img.set_pixel(x, y, UiKit.INK if edge else UiKit.CREAM)
-	img.resize(42, 54, Image.INTERPOLATE_NEAREST)
-	return ImageTexture.create_from_image(img)
 
 
 static func _pause_texture() -> ImageTexture:

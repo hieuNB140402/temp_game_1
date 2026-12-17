@@ -10,6 +10,7 @@ var body: VBoxContainer
 
 
 func setup(icon_name: String, title: String, desc: String, button_text: String, button_icon: String = "sword") -> InfoCard:
+	theme_type_variation = "Card"
 	var hb := HBoxContainer.new()
 	hb.add_theme_constant_override("separation", 22)
 	add_child(hb)
@@ -22,17 +23,18 @@ func setup(icon_name: String, title: String, desc: String, button_text: String, 
 	hb.add_child(body)
 	title_label = Label.new()
 	title_label.text = title
-	UiKit.style_label(title_label, 36, UiKit.GOLD, 8)
+	UiTokens.style(title_label, "heading", UiTokens.GOLD_LIGHT)
 	body.add_child(title_label)
 	desc_label = Label.new()
 	desc_label.text = desc
 	desc_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	UiKit.style_label(desc_label, 24, UiKit.CREAM, 4)
+	UiTokens.style(desc_label, "small", UiTokens.TEXT_MUTED)
 	body.add_child(desc_label)
 	button = Button.new()
 	button.custom_minimum_size = Vector2(250.0, 104.0)
 	button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	button.focus_mode = Control.FOCUS_NONE
+	button.theme_type_variation = "BtnPrimary"
 	var bh := HBoxContainer.new()
 	bh.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	bh.alignment = BoxContainer.ALIGNMENT_CENTER

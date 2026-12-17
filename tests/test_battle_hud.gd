@@ -18,6 +18,7 @@ func _initialize() -> void:
 	var am: Node = root.get_node("AudioManager")
 	var bus: Node = root.get_node("EventBus")
 	sm.save_path = "user://test_hud_tmp.dat"; sm.reset_save()
+	am.load_volumes()   # the autoload read the real save at startup; follow the fresh test save
 	sm.data["roster"]["selectedHeroId"] = "hero_hellfire_samurai"
 	var sc: Node = load("res://scenes/battle/BattleScene.tscn").instantiate()
 	root.add_child(sc); current_scene = sc
@@ -62,15 +63,51 @@ func _initialize() -> void:
 	chk("a wide viewport keeps the HUD at 1080 units", HudLayout.content_width(Vector2(2560, 1440), {}) == 1080.0 and HudLayout.content_width(Vector2(1080, 1920), {}) == 1080.0 and HudLayout.content_width(Vector2(720, 1280), {}) == 720.0)
 	hud._apply_responsive_layout()
 
+	# --- skill deck: two-column grid of compact buttons, SKIP TURN on its own in the header, hold to inspect
+	var deck_grid: GridContainer = null
+	for c: Node in hud.skill_buttons_box.get_children():
+		if c is GridContainer: deck_grid = c as GridContainer
+	chk("skills sit in a two-column grid", deck_grid != null and deck_grid.columns == 2 and deck_grid.get_child_count() >= 2)
+	var skip_btn: Button = hud.decision_box.find_child("SkipTurnBtn", true, false) as Button
+	chk("SKIP TURN is its own button, outside the skill grid", skip_btn != null and not hud.skill_buttons_box.is_ancestor_of(skip_btn))
+	chk("the skip button says SKIP TURN", skip_btn != null and (skip_btn.find_child("*", true, false) != null) and str(skip_btn.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)).contains("SKIP TURN"))
+	var sk_btns: Array[Button] = []
+	for c: Node in deck_grid.get_children(): sk_btns.append(c as Button)
+	var names_ok: bool = true
+	for b: Button in sk_btns:
+		var nl: Label = b.get_node_or_null("Row/Name") as Label
+		var cl: Label = b.get_node_or_null("Row/Cost/Val") as Label
+		if nl == null or cl == null or nl.text.contains("(") or not cl.text.contains("AP"): names_ok = false
+	chk("each skill shows only its name and an AP chip", names_ok)
+	chk("the basic attack shows its AP gain", (sk_btns[0].get_node("Row/Cost/Val") as Label).text.begins_with("+"))
+	var inspect: Button = sk_btns[1] if sk_btns.size() > 1 else sk_btns[0]
+	var st0: int = fsm.current_state
+	inspect.button_down.emit()
+	await _wait(SkillDeck.HOLD_SEC + 0.3)
+	var card: Control = hud.get_node_or_null("SkillDetail") as Control
+	chk("holding a skill opens its detail card", card != null and card.visible)
+	chk("the card names the skill", card != null and str(card.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)).contains(str(inspect.get_node("Row/Name").get("text"))))
+	inspect.button_up.emit(); inspect.pressed.emit()
+	await _wait(0.4)
+	chk("releasing closes the card and casts nothing", not card.visible and fsm.current_state == st0)
+	fsm._set_player_ap(0)
+	await process_frame
+	var dear: Button = null
+	for b: Button in sk_btns:
+		if int(b.get_meta(&"ap_cost", 0)) > 0: dear = b
+	chk("a skill the AP cannot pay is dimmed", dear != null and not bool(dear.get_meta(&"affordable", true)) and dear.modulate.r < 0.9)
+	if dear != null: dear.pressed.emit()
+	await process_frame
+	chk("tapping it casts nothing", fsm.current_state == st0)
+	fsm._set_player_ap(5)
+	await process_frame
 	# --- skip turn: no AP, the turn goes to the enemy, a bonus action from Dấu Ấn is given up with it
-	var skip_btn: Button = hud.skill_buttons_box.get_node_or_null("SkipTurnBtn") as Button
-	chk("a SKIP TURN button ends the skill list", skip_btn != null and hud.skill_buttons_box.get_child(hud.skill_buttons_box.get_child_count() - 1) == skip_btn)
-	chk("the skip button costs 0 AP in its label", skip_btn != null and skip_btn.text.contains("0 AP"))
 	var skips: Array[int] = [0]
 	bus.connect("player_turn_skipped", func() -> void: skips[0] += 1)
 	fsm.player_ap = 5
 	if fsm.karma != null: fsm.karma.extra_ready = true
-	var ok_skip: bool = fsm.skip_turn()
+	skip_btn.pressed.emit()
+	var ok_skip: bool = fsm.current_state != BattleFSM.State.PLAYER_DECISION
 	chk("skip_turn() works in the decision state", ok_skip and skips[0] == 1)
 	chk("skipping keeps the AP", fsm.player_ap == 5)
 	chk("skipping gives up a pending bonus action", fsm.karma == null or not fsm.karma.extra_ready)
@@ -116,6 +153,21 @@ func _initialize() -> void:
 	chk("volumes are clamped to 0..1", am.sfx_volume == 1.0 and am.music_volume == 0.0)
 	am.set_music_volume(1.0); am.save_volumes()
 
+	# --- the clash zoom punch brings the camera back to where the layout put it (18:9 phones: 1080x2160)
+	var cam: Camera2D = sc.get_node("Camera2D") as Camera2D
+	cam.set_meta(&"home", Vector2(540.0, 1080.0)); cam.position = Vector2(540.0, 1080.0)
+	bus.emit_signal("defense_resolved", "PERFECT_PARRY", 0)
+	await _wait(0.25)
+	bus.emit_signal("defense_resolved", "PERFECT_PARRY", 0)   # a second punch while the first eases out
+	await _wait(2.0)
+	chk("after parry punches the camera is back at the layout home (%s)" % str(cam.position), cam.position.distance_to(Vector2(540.0, 1080.0)) < 0.5 and cam.zoom.is_equal_approx(Vector2.ONE))
+	chk("time scale is back to 1 after the clash beats", is_equal_approx(Engine.time_scale, 1.0))
+	hud._apply_responsive_layout()
+
+	# --- cards: portraits, gems
+	var portraits: Array = hud.find_children("*", "", true, false).filter(func(n: Node) -> bool: return n is HudLive.Portrait)
+	chk("both cards show a portrait of their unit", portraits.size() == 2 and portraits.all(func(n: Node) -> bool: return (n.get_child(0) as TextureRect).texture != null))
+	chk("AP crystals use the pixel gem style", hud._ap_orbs.size() > 0 and hud._ap_orbs[0].get_theme_stylebox("panel") is PixelBarBox)
 	# --- bar and AP motion
 	var hero_fx: HudFx.BarFx = hud._hero_fx
 	chk("the hero bar has its motion layer", hero_fx != null and hud._enemy_fx != null and hud._break_fx != null)
@@ -129,6 +181,12 @@ func _initialize() -> void:
 	chk("a heal starts a glow and a shine", hero_fx.shine >= 0.0 or hero_fx.trail >= 0.0 or hud.hero_hp_bar.value > float(full - 150))
 	await _wait(1.1)
 	chk("a heal reaches the new value", is_equal_approx(hud.hero_hp_bar.value, float(full - 30)))
+	bus.emit_signal("unit_hp_changed", true, int(full * 0.2), full)
+	await _wait(1.2)
+	chk("a low HP bar turns blood red", (hud.hero_hp_bar.get_theme_stylebox("fill") as PixelBarBox).top == UiTokens.BLOOD_LIGHT)
+	bus.emit_signal("unit_hp_changed", true, full - 30, full)
+	await _wait(1.2)
+	chk("a healthy bar is jade again", (hud.hero_hp_bar.get_theme_stylebox("fill") as PixelBarBox).top == UiTokens.JADE_LIGHT)
 	chk("the HP text counts to the new value", hud.hero_hp_lbl.text.contains(str(full - 30)))
 	bus.emit_signal("unit_hp_changed", false, 10, hud.enemy_hp_bar.max_value)
 	chk("the enemy bar loses with the same trail, filling from the right", hud.enemy_hp_bar.fill_mode == ProgressBar.FILL_END_TO_BEGIN and hud._enemy_fx.trail >= 0.0)

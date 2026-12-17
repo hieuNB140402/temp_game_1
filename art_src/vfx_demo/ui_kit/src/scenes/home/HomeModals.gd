@@ -1,0 +1,80 @@
+class_name HomeModals
+extends RefCounted
+## Behaviour shared by the Home hub's dialogs: a dim backdrop that closes on tap, pop-in / pop-out motion,
+## the Settings content (music / effects sliders; the QA offline toggle only in builds with the "qa" feature)
+## and styling of the Settings / Packs dialogs.
+
+
+## Builds the dim backdrops and the Settings / Packs content once.
+static func setup(main: Control, settings: PanelContainer, iap: PanelContainer) -> void:
+	for modal: PanelContainer in [settings, iap]:
+		var dim := ColorRect.new()
+		dim.name = modal.name + "Dim"
+		dim.color = UiTokens.DIM
+		dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+		dim.visible = false
+		dim.gui_input.connect(func(ev: InputEvent) -> void:
+			if ev is InputEventMouseButton and (ev as InputEventMouseButton).pressed:
+				close(modal))
+		main.add_child(dim)
+		main.move_child(dim, modal.get_index())
+		UiTokens.style(modal.get_node("VBox/Title") as Label, "title", UiTokens.GOLD_LIGHT)
+		(modal.get_node("VBox/Title") as Label).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		UiLive.plaque(modal.get_node("VBox/Title") as Label)
+		UiLive.glints(modal)
+		(modal.get_node("VBox/CloseBtn") as Button).text = "CLOSE"
+	var vb: VBoxContainer = settings.get_node("VBox") as VBoxContainer
+	vb.add_theme_constant_override("separation", 28)
+	var am: Node = main.get_tree().root.get_node("AudioManager")
+	var music: Control = UiKit.slider_row("Music", "music", float(am.get("music_volume")), func(v: float) -> void: am.call("set_music_volume", v))
+	var sfx: Control = UiKit.slider_row("Effects", "sound", float(am.get("sfx_volume")), func(v: float) -> void: am.call("set_sfx_volume", v))
+	vb.add_child(music)
+	vb.move_child(music, 1)
+	vb.add_child(sfx)
+	vb.move_child(sfx, 2)
+	var sep := HSeparator.new()
+	vb.add_child(sep)
+	vb.move_child(sep, 3)
+	(settings.get_node("VBox/OfflineToggle") as Control).visible = OS.has_feature("qa")
+	(settings.get_node("VBox/RestoreBtn") as Button).text = "Restore purchases"
+	for b: Button in [iap.get_node("VBox/StarterPackBtn"), iap.get_node("VBox/NoAdsBtn"), iap.get_node("VBox/VipSkipBtn"), iap.get_node("VBox/ChapterPassBtn")]:
+		b.theme_type_variation = "BtnGold"
+		b.add_theme_font_size_override("font_size", 26)
+		UiLive.shine(b, 0.45 * float(b.get_index()))
+
+
+static func open(modal: Control) -> void:
+	var dim: Control = modal.get_parent().get_node_or_null(NodePath(str(modal.name) + "Dim")) as Control
+	if dim != null:
+		dim.visible = true
+		UiMotion.fade_in(dim)
+	modal.visible = true
+	UiMotion.pop_in(modal)
+
+
+static func close(modal: Control) -> void:
+	if not modal.visible:
+		return
+	var dim: Control = modal.get_parent().get_node_or_null(NodePath(str(modal.name) + "Dim")) as Control
+	var am: Node = modal.get_tree().root.get_node_or_null("AudioManager")
+	if am != null and modal.name == &"SettingsModal":
+		am.call("save_volumes")
+	UiMotion.pop_out(modal, func() -> void:
+		if dim != null:
+			dim.visible = false)
+
+
+## A popup scene with a "Dim" backdrop and a "Card": animate it in, and let a tap on the backdrop close it.
+static func animate_popup(pop: Control) -> void:
+	var dim: Control = pop.get_node_or_null("Dim") as Control
+	var card: Control = pop.get_node_or_null("Card") as Control
+	if dim != null:
+		UiMotion.fade_in(dim)
+		if not dim.has_meta("tap_close"):
+			dim.set_meta("tap_close", true)
+			dim.mouse_filter = Control.MOUSE_FILTER_STOP
+			dim.gui_input.connect(func(ev: InputEvent) -> void:
+				if ev is InputEventMouseButton and (ev as InputEventMouseButton).pressed and card != null:
+					UiMotion.pop_out(card, func() -> void: pop.visible = false; card.visible = true))
+	if card != null:
+		UiMotion.pop_in(card)

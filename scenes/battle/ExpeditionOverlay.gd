@@ -149,7 +149,7 @@ func _show_contract_modal(role: String) -> void:
 		if typeof(c) != TYPE_DICTIONARY: continue
 		var cd: Dictionary = c as Dictionary; var cid: String = str(cd.get("id", ""))
 		Builder.add_choice_btn(_btn_box, "%s\n%s" % [str(cd.get("name", "")), str(cd.get("desc", ""))], Color(0.98, 0.36, 0.36), 112.0, false, func() -> void: _em().call("set_active_contract", cid); _launch_battle_node(_em().call("get_current_node")))
-	Builder.add_choice_btn(_btn_box, "DECLINE CONTRACT — Fight Normally", Color(0.62, 0.64, 0.70), 92.0, false, func() -> void: _em().call("set_active_contract", ""); _launch_battle_node(_em().call("get_current_node")))
+	Builder.add_choice_btn(_btn_box, "DECLINE CONTRACT — Fight Normally", Color(0.62, 0.64, 0.70), 96.0, false, func() -> void: _em().call("set_active_contract", ""); _launch_battle_node(_em().call("get_current_node")))
 
 func _show_greed_clear_modal(force_epic: bool) -> void:
 	_clear_buttons(); _backdrop.visible = true

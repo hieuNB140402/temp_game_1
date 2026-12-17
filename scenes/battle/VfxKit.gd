@@ -36,8 +36,20 @@ static func expire(host: Node, node: Node, life: float) -> void:
 	later(host, life, func() -> void: if is_instance_valid(node): node.queue_free())
 
 
-static func later(host: Node, secs: float, action: Callable) -> void:
-	host.get_tree().create_timer(secs, true, false, true).timeout.connect(action)
+## Runs `action` after `secs` on a Timer that is a child of `host`, so it dies with the host (a SceneTree timer would
+## outlive a battle that is left and call into freed nodes). Real time by default (hit-stop must not stretch it).
+static func later(host: Node, secs: float, action: Callable, ignore_time_scale: bool = true) -> void:
+	if host == null or not host.is_inside_tree():
+		return
+	var tm := Timer.new()
+	tm.one_shot = true
+	tm.wait_time = maxf(0.001, secs)
+	tm.ignore_time_scale = ignore_time_scale
+	tm.timeout.connect(func() -> void:
+		tm.queue_free()
+		action.call())
+	host.add_child(tm)
+	tm.start()
 
 
 static func root(host: Node, pos: Vector2, life: float, z: int = 30) -> Node2D:
@@ -144,9 +156,24 @@ static func flash(host: Node, col: Color, secs: float) -> void:
 	tw.tween_callback(layer.queue_free)
 
 
+## The battle's juice controller: `host` itself when it is one, else the scene's BattleJuiceController (null outside a
+## battle). Effects drawn by other nodes (KarmaAura's reflect burst) can then ask for a shake too.
+static func juice(host: Node) -> Node:
+	if host == null or not host.is_inside_tree():
+		return null
+	if host.has_method("request_shake"):
+		return host
+	var sc: Node = host.get_tree().current_scene
+	return sc.get_node_or_null("BattleJuiceController") if sc != null else null
+
+
 static func shake(host: Node, intensity: float, secs: float) -> void:
-	host.call("request_shake", intensity, secs)
+	var j: Node = juice(host)
+	if j != null:
+		j.call("request_shake", intensity, secs)
 
 
 static func hit_stop(host: Node, secs: float, time_scale: float) -> void:
-	host.call("trigger_hit_stop", secs, time_scale)
+	var j: Node = juice(host)
+	if j != null:
+		j.call("trigger_hit_stop", secs, time_scale)

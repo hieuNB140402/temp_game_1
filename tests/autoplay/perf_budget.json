@@ -1,0 +1,17 @@
+{
+  "_doc": "Performance budgets the autoplay bot judges on Android (tests/autoplay/PerfProbe.gd; device memory by tools/android/autoplay.sh). status: 'proposed' until the owner approves the numbers. enforce: 'warn' lists OVER in the report only; 'block' also makes the desktop runner exit 1. A metric with no budget (null) or that a run cannot measure is NOT ASSESSED, never a pass. WARNING = within 10% of the budget. A hitch is a frame of hitch_ms or more; one that carries a scene change counts against load_ms_max instead (screens fade there), the others against hitches_per_min_max (per minute of bot play: the bot taps faster than a person).",
+  "status": "approved",
+  "approved": "2026-12-17: targets for the performance phase (not the current state)",
+  "enforce": "warn",
+  "device": "Pixel 3 (Android 12, 1080x2160, 60 Hz)",
+  "android": {
+    "frame_ms_p95": 18.0,
+    "hitch_ms": 100,
+    "hitches_per_min_max": 0.5,
+    "load_ms_max": 1500,
+    "draw_calls_max": 400,
+    "video_mem_mb_max": 256,
+    "nodes_max": 3000,
+    "pss_mb_max": 450
+  }
+}

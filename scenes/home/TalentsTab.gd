@@ -24,6 +24,7 @@ func _ready() -> void:
 	_tree_card.button.pressed.connect(func() -> void: skill_tree_pressed.emit())
 	vb.add_child(_tree_card)
 	_temper_card = InfoCard.new().setup("sword", "TEMPER BLADE", "Channel Gold into permanent Parry & Reflex focus.", "200", "coin")
+	_temper_card.button.theme_type_variation = "BtnGold"
 	_temper_card.button.pressed.connect(func() -> void: train_pressed.emit())
 	vb.add_child(_temper_card)
 	_status = Label.new()

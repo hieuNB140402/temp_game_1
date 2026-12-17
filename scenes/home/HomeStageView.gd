@@ -45,7 +45,7 @@ func _ready() -> void:
 	_logo = Label.new()
 	_logo.text = "BLADE PULSE"
 	_logo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	UiKit.style_label(_logo, 76, UiKit.GOLD, 12)
+	UiTokens.style(_logo, "display", UiTokens.GOLD_LIGHT)
 	_logo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_logo)
 	_left = _column()
@@ -164,7 +164,7 @@ func _build_banner() -> void:
 	_banner.add_child(hb)
 	var prev: Button = _chevron_button(-1, "PrevStageBtn")
 	remove_child(prev)
-	prev.custom_minimum_size = Vector2(84.0, 84.0)
+	prev.custom_minimum_size = Vector2(96.0, 96.0)
 	prev.pressed.connect(func() -> void: stage_step.emit(-1))
 	hb.add_child(prev)
 	var mid := VBoxContainer.new()
@@ -183,7 +183,7 @@ func _build_banner() -> void:
 	mid.add_child(_tags)
 	var nxt: Button = _chevron_button(1, "NextStageBtn")
 	remove_child(nxt)
-	nxt.custom_minimum_size = Vector2(84.0, 84.0)
+	nxt.custom_minimum_size = Vector2(96.0, 96.0)
 	nxt.pressed.connect(func() -> void: stage_step.emit(1))
 	hb.add_child(nxt)
 	add_child(_banner)
@@ -193,10 +193,11 @@ func _build_play() -> void:
 	_play = Button.new()
 	_play.name = "PlayBtn"
 	_play.focus_mode = Control.FOCUS_NONE
-	_play.add_theme_stylebox_override("normal", UiKit.frame_box("btn_hot"))
-	_play.add_theme_stylebox_override("hover", UiKit.frame_box("btn_hot"))
-	_play.add_theme_stylebox_override("pressed", UiKit.frame_box("btn_press"))
-	_play.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	_play.theme_type_variation = "BtnPrimary"
+	UiLive.breathe(_play)
+	UiLive.halo(_play)
+	UiLive.embers(_play)
+	UiLive.shine(_play)
 	var hb := HBoxContainer.new()
 	hb.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	hb.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -208,7 +209,7 @@ func _build_play() -> void:
 	lbl.text = "PLAY"
 	lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	UiKit.style_label(lbl, 84, Color(1.0, 0.95, 0.75), 12)
+	UiTokens.style(lbl, "display", UiTokens.TEXT)
 	hb.add_child(lbl)
 	_play.pressed.connect(func() -> void: play_pressed.emit())
 	add_child(_play)
@@ -255,10 +256,10 @@ func _relayout() -> void:
 	_hero_anchor.scale = Vector2(hs, hs)
 	_tap.position = Vector2(cx - 200.0, feet_y - 300.0 * hs)
 	_tap.size = Vector2(400.0, 320.0 * hs)
-	for pair: Array in [[_prev_hero, cx - 322.0], [_next_hero, cx + 322.0 - 84.0]]:
+	for pair: Array in [[_prev_hero, cx - 322.0], [_next_hero, cx + 322.0 - 96.0]]:
 		var b: Button = pair[0] as Button
 		b.position = Vector2(float(pair[1]), feet_y - 170.0 * hs * 0.8)
-		b.size = Vector2(84.0, 130.0)
+		b.size = Vector2(96.0, 130.0)
 	_plate.position = Vector2(cx - 330.0, plate_top)
 	_plate.size = Vector2(660.0, 128.0)
 	_skills_btn.position = Vector2(cx + 346.0, plate_top + 8.0)

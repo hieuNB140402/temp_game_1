@@ -17,6 +17,8 @@ class BarFx extends Control:
 	var glow: float = 0.0          # 0..1 opacity of the heal segment
 	var shine: float = -1.0        # 0..1 position of the sweep (-1: off)
 	var flash: float = 0.0         # 0..1 white pulse over the filled part
+	var gaining: bool = false      # a heal tween is moving bar.value
+	var ticks: int = 0             # tick marks every 1/ticks of the bar (0: none)
 	var _tw: Tween
 
 	func _ready() -> void:
@@ -46,6 +48,8 @@ class BarFx extends Control:
 		if bar == null or size.x < 8.0:
 			return
 		var cur: float = _ratio(bar.value)
+		for i: int in range(1, ticks):
+			draw_rect(Rect2(3.0 + (size.x - 6.0) * float(i) / float(ticks), 6.0, 3.0, size.y - 12.0), Color(0, 0, 0, 0.32))
 		if trail > bar.value:
 			draw_rect(_seg(cur, _ratio(trail)), Color(1.0, 0.92, 0.70, 0.95))
 		if glow > 0.0 and glow_from >= 0.0 and bar.value > glow_from:
@@ -66,9 +70,11 @@ class BarFx extends Control:
 		if _tw != null and _tw.is_valid():
 			_tw.kill()
 		_tw = create_tween()
+		gaining = false
 		set_process(true)
 		_tw.finished.connect(func() -> void:
 			set_process(false)
+			gaining = false
 			trail = -1.0
 			glow = 0.0
 			shine = -1.0
@@ -88,6 +94,7 @@ class BarFx extends Control:
 	## The bar climbs to the new value; the gained part glows green while a shine sweeps along the fill.
 	func gain(old_v: float, new_v: float) -> void:
 		var tw: Tween = _begin()
+		gaining = true
 		trail = -1.0
 		glow_from = old_v
 		glow = 1.0
@@ -132,6 +139,8 @@ static func set_bar(fx: BarFx, new_v: float, max_v: float) -> void:
 		fx.lose(old_v, new_v)
 	elif new_v > old_v + 0.5:
 		fx.gain(old_v, new_v)
+	elif fx.gaining:
+		fx.gain(old_v, new_v)   # a running heal tween would otherwise carry the bar back to its old target
 	else:
 		bar.value = new_v
 

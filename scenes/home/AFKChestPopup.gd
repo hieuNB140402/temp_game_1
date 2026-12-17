@@ -16,6 +16,9 @@ func _ready() -> void:
 	$Card/VBox.add_child(chest)
 	$Card/VBox.move_child(chest, 1)
 	$Card/VBox/CloseBtn.pressed.connect(func() -> void: visible = false)
+	claim_btn.theme_type_variation = "BtnGold"
+	ff_btn.theme_type_variation = "BtnPrimary"
+	UiLive.shine(claim_btn)
 	claim_btn.pressed.connect(_on_claim)
 	ff_btn.pressed.connect(_on_fast_forward)
 	var bus: Node = get_tree().root.get_node("EventBus")
@@ -38,7 +41,7 @@ func refresh() -> void:
 	var mon: Node = get_tree().root.get_node_or_null("MonetizationManager")
 	var online: bool = true if mon == null else bool(mon.call("is_online"))
 	ff_btn.disabled = rem <= 0 or not online
-	ff_btn.text = "FAST FORWARD 2H (OFFLINE)" if not online else "FAST FORWARD +2H (AD) [%d/3]" % rem
+	ff_btn.text = "Fast forward 2h (offline)" if not online else "Fast forward +2h  ·  watch ad (%d left)" % rem
 
 
 func _on_claim() -> void:

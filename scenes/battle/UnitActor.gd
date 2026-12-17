@@ -203,11 +203,11 @@ func spawn_afterimage_trail(count: int, interval_sec: float, tint: Color) -> voi
 		return
 	for i: int in range(count):
 		if i > 0:
+			if not is_inside_tree(): return
 			await get_tree().create_timer(interval_sec).timeout
 		var snap: Dictionary = _current_frame_snapshot() if is_inside_tree() else {}
 		var tex: Texture2D = snap.get("tex") as Texture2D
-		if tex == null:
-			return
+		if tex == null: return
 		var ghost := Sprite2D.new()
 		ghost.texture = tex
 		ghost.centered = bool(snap.get("centered", true))

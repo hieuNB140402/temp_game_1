@@ -48,7 +48,7 @@ func _ready() -> void:
 	settings_btn = HomeIconButton.new()
 	settings_btn.icon_name = "gear"
 	settings_btn.icon_px = 48
-	settings_btn.custom_minimum_size = Vector2(76.0, 76.0)
+	settings_btn.custom_minimum_size = Vector2(96.0, 96.0)
 	settings_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	settings_btn.pressed.connect(func() -> void: settings_pressed.emit())
 	_row.add_child(settings_btn)

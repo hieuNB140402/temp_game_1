@@ -5,14 +5,15 @@ extends RefCounted
 
 const MAX_W: float = 1080.0
 const MARGIN: float = 24.0
-const PAUSE_SIZE: float = 84.0
-const GAP: float = 108.0       # the pause button and 12 units either side
-const CARD_H: float = 216.0
+const PAUSE_SIZE: float = 96.0
+const GAP: float = 120.0       # the pause button and 12 units either side
+const CARD_H: float = 252.0
+const STRIP_H: float = 40.0    # the expedition strip (node, role, blessings) between the cards and the banner
 
 
-## The game is portrait-only, so the left / right safe-area insets (a desktop window reports odd ones) are not used: the layout stays symmetric about the centre line.
-static func content_width(vp: Vector2, _safe: Dictionary) -> float:
-	return minf(vp.x, MAX_W)
+## The content column: symmetric about the centre line, clear of a side cutout on either side, at most MAX_W wide.
+static func content_width(vp: Vector2, safe: Dictionary) -> float:
+	return minf(vp.x - 2.0 * maxf(float(safe.get("left", 0.0)), float(safe.get("right", 0.0))), MAX_W)
 
 
 static func apply(hud: CanvasLayer, vp: Vector2, safe: Dictionary) -> void:
@@ -31,17 +32,32 @@ static func apply(hud: CanvasLayer, vp: Vector2, safe: Dictionary) -> void:
 	var pause: PauseMenu = hud.get_node_or_null("PauseMenu") as PauseMenu
 	if pause != null:
 		pause.place(vp, Vector2(cx - PAUSE_SIZE * 0.5, top + 14.0), PAUSE_SIZE)
+	var below: float = top + CARD_H + 10.0
+	var strip: Control = hud.find_child("ExpeditionStrip", true, false) as Control
+	if strip != null:
+		if not strip.has_meta(&"relayout"):   # the strip shows and hides with the run: move the banner with it
+			strip.set_meta(&"relayout", true)
+			strip.visibility_changed.connect(func() -> void: apply(hud, vp, safe))
+		var sw: float = minf(cw * 0.78, 820.0)
+		strip.anchor_left = 0.5
+		strip.anchor_right = 0.5
+		strip.offset_left = -sw * 0.5
+		strip.offset_right = sw * 0.5
+		strip.offset_top = below
+		strip.offset_bottom = below + STRIP_H
+		if strip.visible:
+			below += STRIP_H + 6.0
 	var banner: Control = hud.get_node_or_null("StateBannerBg") as Control
 	if banner != null:
 		var bw: float = minf(cw * 0.78, 820.0)
 		banner.offset_left = -bw * 0.5
 		banner.offset_right = bw * 0.5
-		banner.offset_top = top + CARD_H + 14.0
-		banner.offset_bottom = top + CARD_H + 76.0
+		banner.offset_top = below + 4.0
+		banner.offset_bottom = below + 66.0
 		banner.pivot_offset = Vector2(bw * 0.5, 31.0)
 	var pad: float = (vp.x - cw) * 0.5
 	var bottom: float = float(safe["bottom"])
-	_inset(hud.get_node_or_null("BottomPanel/StoneInnerFrame") as Control, pad + 24.0, -24.0 - bottom)
+	_inset(hud.get_node_or_null("BottomPanel/StoneInnerFrame") as Control, 24.0, -24.0 - bottom)   # full bleed; content stays in the column
 	_inset(hud.get_node_or_null("BottomPanel/PlayerDecisionBox") as Control, pad + 48.0, -44.0 - bottom)
 	for path: String in ["BottomPanel/DefenseButtons", "BottomPanel/ActionHintLabel"]:
 		var c: Control = hud.get_node_or_null(path) as Control

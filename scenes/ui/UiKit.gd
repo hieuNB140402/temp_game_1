@@ -4,7 +4,7 @@ extends RefCounted
 
 const ICON_SHEET: String = "res://assets/sprites/ui/home_icons.png"
 const ICON_NAMES: Array[String] = ["coin", "gem", "key", "gear", "gift", "scroll", "ad", "bag", "chest", "shop", "helmet", "torii", "swords", "star", "skull", "sword", "drop", "fog",
-	"heart", "shield", "lock", "armor", "ring", "talisman", "chest_gold", "bolt", "close", "check", "stone"]
+	"heart", "shield", "lock", "armor", "ring", "talisman", "chest_gold", "bolt", "close", "check", "stone", "music", "sound", "hourglass"]
 const ICON_COLUMNS: int = 6
 const ICON_ORIGIN: int = 2
 const ICON_STEP: int = 26
@@ -62,29 +62,21 @@ static func currency_icon(currency: String, px: int) -> Control:
 	return r
 
 
-## Popup card: shrinks to its content (centred) and gets a gold title.
+## Popup card: shrinks to its content (centred) and gets a gothic gold title.
 static func setup_popup(card: Control, title: Label) -> void:
 	card.offset_top = -1.0
 	card.offset_bottom = 1.0
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	style_label(title, 46, GOLD, 8)
+	UiTokens.style(title, "title", UiTokens.GOLD_LIGHT)
+	UiLive.plaque(title)
+	UiLive.glints(card)
 
 
-## 9-slice frame drawn from a 24x24 pixel frame, upscaled `scale`x with nearest filtering so borders match the icons.
-static func frame_box(frame_name: String, scale: int = 3, margin: int = 8) -> StyleBoxTexture:
-	var key: String = "%s_%d_%d" % [frame_name, scale, margin]
-	if not _boxes.has(key):
-		var img: Image = (load(FRAME_PATH % frame_name) as Texture2D).get_image()
-		img.resize(img.get_width() * scale, img.get_height() * scale, Image.INTERPOLATE_NEAREST)
-		var box := StyleBoxTexture.new()
-		box.texture = ImageTexture.create_from_image(img)
-		var m: float = float(margin * scale)
-		box.texture_margin_left = m
-		box.texture_margin_right = m
-		box.texture_margin_top = m
-		box.texture_margin_bottom = m
-		_boxes[key] = box
-	return (_boxes[key] as StyleBoxTexture).duplicate() as StyleBoxTexture
+## Pixel-gothic frame (PixelBox). Old frame names keep working: btn, btn_press, btn_hot, panel, chip, nav_active.
+## `scale` / `margin` are kept for the old call sites; the box is drawn on the UiTokens.PX grid at any size.
+static func frame_box(frame_name: String, _scale: int = 3, _margin: int = 8) -> StyleBox:
+	var kind: String = str({"btn_hot": "primary", "nav_active": "tab_active"}.get(frame_name, frame_name))
+	return PixelBox.make(kind)
 
 
 static func dot_texture() -> ImageTexture:
@@ -127,72 +119,47 @@ static func chevron(dir: int) -> ImageTexture:
 	return tex
 
 
-## Pixel theme for the whole home hub: framed buttons, gold-bevel panels, chunky progress bars, outlined cream text.
+## Project-wide theme (built by UiTheme, set on the root window by UiRouter).
 static func build_theme() -> Theme:
-	var t := Theme.new()
-	t.default_font_size = 26
-	var normal: StyleBoxTexture = frame_box("btn")
-	var pressed: StyleBoxTexture = frame_box("btn_press")
-	for box: StyleBoxTexture in [normal, pressed]:
-		box.content_margin_left = 22.0
-		box.content_margin_right = 22.0
-		box.content_margin_top = 14.0
-		box.content_margin_bottom = 14.0
-	pressed.content_margin_top = 18.0
-	pressed.content_margin_bottom = 10.0
-	t.set_stylebox("normal", "Button", normal)
-	t.set_stylebox("hover", "Button", normal.duplicate() as StyleBoxTexture)
-	t.set_stylebox("pressed", "Button", pressed)
-	t.set_stylebox("disabled", "Button", pressed.duplicate() as StyleBoxTexture)
-	t.set_stylebox("focus", "Button", StyleBoxEmpty.new())
-	t.set_color("font_color", "Button", CREAM)
-	t.set_color("font_hover_color", "Button", Color(1.0, 0.95, 0.70))
-	t.set_color("font_pressed_color", "Button", Color(0.90, 0.84, 0.68))
-	t.set_color("font_disabled_color", "Button", Color(0.50, 0.50, 0.56))
-	t.set_color("font_outline_color", "Button", INK)
-	t.set_constant("outline_size", "Button", 4)
-	t.set_font_size("font_size", "Button", 26)
-	t.set_color("font_color", "Label", CREAM)
-	t.set_color("font_outline_color", "Label", INK)
-	t.set_constant("outline_size", "Label", 4)
-	var panel: StyleBoxTexture = frame_box("panel")
-	panel.content_margin_left = 24.0
-	panel.content_margin_right = 24.0
-	panel.content_margin_top = 20.0
-	panel.content_margin_bottom = 20.0
-	t.set_stylebox("panel", "PanelContainer", panel)
-	var bar_bg := StyleBoxFlat.new()
-	bar_bg.bg_color = Color(0.06, 0.05, 0.08)
-	bar_bg.set_border_width_all(3)
-	bar_bg.border_color = Color(0.48, 0.33, 0.08)
-	var bar_fill := StyleBoxFlat.new()
-	bar_fill.bg_color = Color(0.96, 0.46, 0.10)
-	bar_fill.border_width_bottom = 5
-	bar_fill.border_color = Color(0.78, 0.20, 0.06)
-	t.set_stylebox("background", "ProgressBar", bar_bg)
-	t.set_stylebox("fill", "ProgressBar", bar_fill)
-	t.set_color("font_color", "ProgressBar", CREAM)
-	t.set_color("font_outline_color", "ProgressBar", INK)
-	t.set_constant("outline_size", "ProgressBar", 4)
-	var line := StyleBoxFlat.new()
-	line.bg_color = Color(0.48, 0.33, 0.08)
-	line.content_margin_top = 2.0
-	line.content_margin_bottom = 2.0
-	t.set_stylebox("separator", "HSeparator", line)
-	var grab := StyleBoxFlat.new()
-	grab.bg_color = Color(0.62, 0.43, 0.10)
-	var scroll_bg := StyleBoxFlat.new()
-	scroll_bg.bg_color = Color(0.05, 0.04, 0.07, 0.8)
-	for bar: String in ["VScrollBar", "HScrollBar"]:
-		t.set_stylebox("scroll", bar, scroll_bg)
-		t.set_stylebox("grabber", bar, grab)
-		t.set_stylebox("grabber_highlight", bar, grab)
-		t.set_stylebox("grabber_pressed", bar, grab)
-	return t
+	return UiTheme.build()
 
 
+## A labelled 0..100 slider row with an icon, the value in pixel digits, applied live through `apply(value 0..1)`.
+static func slider_row(caption: String, icon_name: String, start: float, apply: Callable) -> Control:
+	var row := VBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", 14)
+	head.add_child(icon_rect(icon_name, 48))
+	var name_lbl := Label.new()
+	name_lbl.text = caption
+	name_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	UiTokens.style(name_lbl, "body")
+	head.add_child(name_lbl)
+	var pct := Label.new()
+	pct.text = "%d%%" % roundi(start * 100.0)
+	UiTokens.style(pct, "number", UiTokens.GOLD_LIGHT)
+	head.add_child(pct)
+	row.add_child(head)
+	var slider := HSlider.new()
+	slider.min_value = 0.0
+	slider.max_value = 100.0
+	slider.step = 1.0
+	slider.value = start * 100.0
+	slider.custom_minimum_size = Vector2(0.0, 64.0)
+	slider.value_changed.connect(func(v: float) -> void:
+		pct.text = "%d%%" % roundi(v)
+		apply.call(v / 100.0))
+	row.add_child(slider)
+	return row
+
+
+## Old helper kept for the existing screens: sizes >= 44 get the gothic title face, the rest the body face.
 static func style_label(lbl: Label, size: int, col: Color, outline: int = 6) -> void:
-	lbl.add_theme_font_size_override("font_size", size)
+	lbl.add_theme_font_override("font", UiTokens.title_font() if size >= 44 else UiTokens.bold_font())
+	lbl.add_theme_font_size_override("font_size", size + (6 if size >= 44 else 0))
 	lbl.add_theme_color_override("font_color", col)
-	lbl.add_theme_color_override("font_outline_color", INK)
-	lbl.add_theme_constant_override("outline_size", outline)
+	lbl.add_theme_color_override("font_outline_color", UiTokens.INK)
+	lbl.add_theme_constant_override("outline_size", maxi(3, outline))
+	lbl.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.5))
+	lbl.add_theme_constant_override("shadow_offset_y", 3)

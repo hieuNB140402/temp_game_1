@@ -3,7 +3,7 @@
 *.translation
 
 # Godot Android build template & Gradle outputs (~1.4GB; reinstall via Project -> Install Android Build Template)
-android/
+/android/
 .gradle/
 
 # Exported binaries, bundles, packages & signing keys

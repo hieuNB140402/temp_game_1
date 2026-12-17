@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "name": "icon_sound",
+  "kind": "icon",
+  "image": "icon_sound.png",
+  "size": {
+    "w": 24,
+    "h": 24
+  },
+  "sourceSize": {
+    "w": 24,
+    "h": 24
+  },
+  "pixelsPerUnit": 16,
+  "paletteId": "ui_dark",
+  "layout": {
+    "type": "png"
+  },
+  "frames": [
+    {
+      "name": "icon_sound_0",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 24
+      },
+      "durationMs": 100,
+      "pivotPx": {
+        "x": 12,
+        "y": 12
+      }
+    }
+  ],
+  "tags": []
+}

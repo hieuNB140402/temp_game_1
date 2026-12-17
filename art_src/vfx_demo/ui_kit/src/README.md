@@ -1,0 +1,1 @@
+Pilot of the pixel-gothic UI kit (phase 1). Files are the demo copies of project files; fonts are in the demo copy under assets/fonts (Be Vietnam Pro, Grenze Gotisch, VT323, OFL). Record with ui_batch.sh (Xvfb + lavapipe).

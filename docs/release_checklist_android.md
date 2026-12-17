@@ -1,0 +1,108 @@
+# Checklist phát hành Android: Blade Pulse
+
+Cập nhật lần cuối: 2026-12-17, theo tình trạng thật của project (preset, code, test, bot trên Pixel 3). Khung lấy ý từ
+`/release-checklist` của Donchitos/Claude-Code-Game-Studios (MIT); phần Android và nội dung từng mục là của project này.
+
+**Trạng thái:** ĐẠT · CHƯA (biết là chưa làm) · CẦN KIỂM (chưa thử, chưa biết) · CHƯA ĐÁNH GIÁ (thiếu ngân sách hoặc
+thông tin để chấm). Mục nào chưa có bằng chứng thì không ghi ĐẠT.
+
+## Kết luận hiện tại: CHƯA SẴN SÀNG
+
+Các mục chặn phát hành:
+1. Chưa có mua hàng và quảng cáo thật (chưa cài plugin), nên shop và nút xem quảng cáo không hoạt động trên điện thoại.
+2. App icon, splash và 48 âm thanh vẫn là đồ tạm.
+3. Chưa có chính sách bảo mật, Data safety, phân loại nội dung, trang cửa hàng.
+4. Chưa build bản release bằng Gradle (AAB, ký bằng keystore release).
+5. Chưa thử app xuống nền giữa trận rồi quay lại.
+6. Hiệu năng trên Pixel 3 vượt ngân sách (khựng khi bấm ở Home, draw call, bộ nhớ đồ họa), xem mục 6.
+
+## 1. Build và ký
+
+| Mục | Trạng thái | Ghi chú | Ai làm |
+|---|---|---|---|
+| Build release bằng preset "Android" (Gradle) | CẦN KIỂM | Template Gradle 4.7.2 đã cài (`android/build`). Chưa build thử bản release lần nào. | Claude |
+| Định dạng AAB | CHƯA | Preset đang xuất APK (`gradle_build/export_format=0`). Play cần AAB: đổi thành 1. | Claude |
+| Ký bằng keystore release, có bản sao lưu | CHƯA ĐÁNH GIÁ | Bạn tự tạo keystore và tự nhập mật khẩu trong editor (Claude không nhập). Nên bật Play App Signing. Mất keystore là không cập nhật được app. | Bạn |
+| Target API 36 | ĐẠT | Preset "Android" = 36. Play yêu cầu API 36 cho app mới và bản cập nhật từ 31/8/2026 ([Play Console Help](https://support.google.com/googleplay/android-developer/answer/11926878?hl=en)). Preset "Android Debug" để trống (dùng mặc định), chỉ để thử. | — |
+| Min SDK 24, có arm64-v8a | ĐẠT | Bật cả armeabi-v7a và arm64-v8a. | — |
+| versionCode / versionName | CHƯA | Đang 1 / 1.0.0. Tăng versionCode mỗi lần tải lên Play. | Claude |
+| Cỡ app | ĐẠT (ước tính) | APK debug 66 MB, gần hết là thư viện engine bản debug cho 2 kiến trúc; tài nguyên game khoảng 8 MB. AAB chia theo máy nên nhỏ hơn, dưới giới hạn tải về của Play. | — |
+| Không lộ công cụ test | ĐẠT | Nút QA chỉ hiện với cờ `qa`; `AutoplayRunner` tự tắt khi không có cờ `autoplay`. `art_src/` có `.gdignore` nên không vào APK. Lưu ý: không loại `tests/` khỏi bản release, vì autoload `AutoplayRunner` nằm trong `tests/autoplay/` (thư mục này chỉ khoảng 0,1 MB). | — |
+
+## 2. Chất lượng
+
+| Mục | Trạng thái | Ghi chú | Ai làm |
+|---|---|---|---|
+| Test tự động | ĐẠT | `test_karma`, `test_audio`, `test_battle_hud`, fuzz, `test_wire_cues.py`, validator dữ liệu: đều đạt ở lần chạy gần nhất. | Claude |
+| Bot tự chơi trên máy | ĐẠT | `tools/android/autoplay.sh`: 15 phút trên Pixel 3, 0 lỗi, 0 vi phạm bất biến. | Claude |
+| Chạy dài (soak) | CHƯA | Khung gốc đòi chơi liên tục từ 4 giờ. Bot mới chạy 15 phút mỗi lượt (`BUDGET_SEC` trong `AutoplayRunner.gd`). | Claude |
+| Hiệu năng trong ngân sách | CHƯA | Vượt 5 trên 8 ngân sách, xem mục 6. | Claude |
+| App xuống nền giữa trận rồi quay lại | CẦN KIỂM | Game không xử lý `NOTIFICATION_APPLICATION_PAUSED`: không tự tạm dừng trận, không lưu khi xuống nền. Nhịp đỡ đòn tính theo đồng hồ thật (`TimingController`), nên đòn địch đang đánh có thể bị tính là trúng khi quay lại. | Claude |
+| Android tắt app khi đang ở nền | CẦN KIỂM | Tiến trình trong một chuyến expedition có được lưu không thì chưa thử. | Claude |
+| Nút Back | CẦN KIỂM | Trong trận: mở hộp tạm dừng. Ở Home và các popup: chưa kiểm. | Claude |
+| Nhiều cỡ màn hình, tai thỏ | CẦN KIỂM | Autoload `SafeArea` đo vùng an toàn theo cửa sổ và đo lại khi app quay về; mọi màn nằm trong cột giữa rộng tối đa 1080. `tests/test_layout.gd` kiểm 216 trạng thái màn ở 6 tỉ lệ (1:1 đến 21:9), có và không có tai thỏ giả lập: 0 lỗi. Pixel 3 không có tai thỏ, nên chưa thử trên máy có tai thỏ thật. | Bạn / Claude |
+| Tràn viền (edge-to-edge) trên Android 15+ | CẦN KIỂM | Cả ba preset đã bật `screen/edge_to_edge` (cùng immersive), nên máy cũ cũng vẽ tràn viền như Android 15+; bố cục né vùng an toàn. Pixel 3 (Android 12) chạy bình thường. Chưa có máy Android 15+ để thử. | Bạn / Claude |
+
+## 3. Nội dung
+
+| Mục | Trạng thái | Ghi chú | Ai làm |
+|---|---|---|---|
+| Thay hết asset tạm | CHƯA | 48 âm thanh của samurai là âm tổng hợp tạm. App icon đang là sprite trang bị `eq_crimson_reaper.png`, các ô launcher icon trong preset để trống. Splash là logo Godot mặc định. | Bạn (âm thanh) / Claude |
+| Credit trong game | CHƯA | Font (giấy phép OFL) và pixelfx (MIT) mới ghi trong README và `CREDITS.txt`; file `.txt` không được đóng vào APK. Cần một màn Credits trong game. | Claude |
+| Soát chữ hiển thị | CẦN KIỂM | UI tiếng Anh, tên chiêu tiếng Việt. Chuỗi đang viết thẳng trong code, chưa sẵn sàng để dịch. | Bạn / Claude |
+| Mix âm thanh | CHƯA | Chờ âm thanh thật. | Bạn |
+
+## 4. Mua hàng và quảng cáo
+
+| Mục | Trạng thái | Ghi chú | Ai làm |
+|---|---|---|---|
+| Mua hàng (Google Play Billing) | CHƯA | Chưa cài plugin `GodotGooglePlayBilling`. Trên điện thoại không có plugin thì game coi là offline: mọi nút mua đều thất bại. Cần cài plugin (bản Gradle) hoặc ẩn shop trong bản đầu. | Bạn chọn |
+| Quảng cáo có thưởng (AdMob) | CHƯA | Chưa cài plugin `PoingAdMob`: nút xem quảng cáo luôn thất bại trên điện thoại. Cùng lựa chọn như trên. | Bạn chọn |
+| Khôi phục giao dịch | CHƯA | Có `restore_purchases()` nhưng chỉ chạy khi có plugin. | Claude |
+
+## 5. Quyền và chính sách Play
+
+| Mục | Trạng thái | Ghi chú | Ai làm |
+|---|---|---|---|
+| Quyền có lý do | CHƯA | VIBRATE: rung khi bấm nút, hợp lý. INTERNET và ACCESS_NETWORK_STATE đang bật nhưng game chạy offline và chưa có quảng cáo hay mua hàng: bỏ đi, hoặc giữ khi cài plugin. | Claude |
+| Chính sách bảo mật (link) | CHƯA | Play Console cần một link chính sách bảo mật. | Bạn |
+| Data safety | CHƯA | Hiện game offline, không tài khoản, không analytics. Khi có AdMob thì phải khai dữ liệu quảng cáo. | Bạn |
+| Phân loại nội dung, đối tượng người dùng | CHƯA | Bảng câu hỏi IARC trong Play Console. | Bạn |
+| Trang cửa hàng | CHƯA | Icon 512×512, ảnh nổi bật 1024×500, ảnh chụp màn hình, mô tả ngắn và dài. | Bạn / Claude |
+| Thử kín trước khi lên chính thức | CẦN KIỂM | Tài khoản nhà phát triển cá nhân mới phải thử kín với ít nhất 12 người trong 14 ngày. Tùy loại tài khoản của bạn. | Bạn |
+
+## 6. Hiệu năng trên Pixel 3
+
+Ngân sách: `tests/autoplay/perf_budget.json` (bạn duyệt ngày 2026-12-17, là mục tiêu cho giai đoạn hiệu năng, không phải hiện trạng). Bot đo mỗi lần chạy
+`tools/android/autoplay.sh` và ghi vào `build/autoplay/report.txt` (mục `== performance` và `== device memory`).
+
+Lượt đo gần nhất: 2026-12-17, 15 phút bot chơi (seed 91576: 10 trận, đủ 5 hero, 19 lần thắng), 0 lỗi.
+
+| Chỉ số | Ngân sách | Đo được | Trạng thái |
+|---|---|---|---|
+| Thời gian khung, p95 | ≤ 18 ms | p50 16,5 · p95 26,0 · p99 59,8 ms | OVER |
+| Khung dài nhất lúc chuyển màn | ≤ 1500 ms | 1373 ms (28 khung ≥ 100 ms) | WARNING |
+| Khựng ≥ 100 ms ngoài lúc chuyển màn | ≤ 0,5 lần/phút | 302 lần, 20 lần/phút | OVER |
+| Draw call một khung | ≤ 400 | p95 715 · đỉnh 847 | OVER |
+| Bộ nhớ đồ họa (video) | ≤ 256 MB | đỉnh 401 MB | OVER |
+| Bộ nhớ app (PSS, đo qua adb) | ≤ 450 MB | đỉnh 459 MB, cuối lượt khoảng 380 MB | OVER |
+| Số node | ≤ 3000 | đỉnh 1101 | OK |
+
+Những gì số đo cho thấy (đầu vào cho giai đoạn hiệu năng):
+- **Khựng nằm ở Home, không nằm trong trận.** 225 trên 302 cú khựng xảy ra ngay sau khi bấm ở Home (đổi tab, đổi hero),
+  57 sau khi mở popup ở Home, chỉ 1 sau khi ra chiêu. Mở tab SHOP lần đầu đứng hình 3,1 giây.
+- **Chuyển màn** (vào trận, sang địch kế tiếp, về Home) mất 0,8 đến 1,4 giây cho một khung.
+- **Bộ nhớ đồ họa tăng theo số hero đã xem:** 299 MB ở lượt xem ít hero, 401 MB ở lượt xem đủ 5 hero. Có thể do texture
+  frame 512 px không được nén hay giải phóng; cần đo thêm.
+- **Không thấy rò rỉ:** PSS giảm dần về khoảng 380 MB và số node ổn định, 0 node mồ côi.
+- **Cách đọc:** bot bấm nhanh hơn người chơi nhiều, nên số lần khựng mỗi phút cao hơn thực tế. Nhưng mỗi cú khựng là
+  có thật ở thao tác đó.
+
+Lượt trước (seed 90498, chưa tách chuyển màn): p95 19,6 ms, draw call đỉnh 717, bộ nhớ đồ họa đỉnh 299 MB, PSS đỉnh 411 MB.
+
+## 7. Sau khi ra mắt
+
+| Mục | Trạng thái | Ghi chú |
+|---|---|---|
+| Báo lỗi crash | CHƯA ĐÁNH GIÁ | Không có công cụ riêng. Play Console có sẵn Android vitals (crash, ANR). |
+| Bản sửa nhanh | CHƯA ĐÁNH GIÁ | Play không cho hạ versionCode: sửa lỗi bằng một bản mới, không quay lại bản cũ được. |

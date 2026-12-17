@@ -51,14 +51,14 @@ layout_mode = 2
 theme_override_constants/separation = 16
 
 [node name="SelectHeroBtn" type="Button" parent="VBox/HeroActionBox"]
-custom_minimum_size = Vector2(0, 74)
+custom_minimum_size = Vector2(0, 96)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 24
 text = "ACTIVE HERO"
 
 [node name="TrialAdBtn" type="Button" parent="VBox/HeroActionBox"]
-custom_minimum_size = Vector2(0, 74)
+custom_minimum_size = Vector2(0, 96)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 24
@@ -97,21 +97,21 @@ layout_mode = 2
 theme_override_constants/separation = 12
 
 [node name="EquipBtn" type="Button" parent="VBox/ActionBar/VBox/Btns"]
-custom_minimum_size = Vector2(0, 82)
+custom_minimum_size = Vector2(0, 96)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 22
 text = "EQUIP"
 
 [node name="UpgradeBtn" type="Button" parent="VBox/ActionBar/VBox/Btns"]
-custom_minimum_size = Vector2(0, 82)
+custom_minimum_size = Vector2(0, 96)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 20
 text = "UPGRADE"
 
 [node name="MergeBtn" type="Button" parent="VBox/ActionBar/VBox/Btns"]
-custom_minimum_size = Vector2(0, 82)
+custom_minimum_size = Vector2(0, 96)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 20

@@ -15,7 +15,7 @@ var _token: int = 0
 var _vib_until: int = 0
 var _vib_amp: float = 0.0
 var _flash: ColorRect
-var _cam_home: Vector2 = Vector2(540.0, 960.0)
+var _zoom_tw: Tween
 
 
 func _ready() -> void:
@@ -27,8 +27,6 @@ func _ready() -> void:
 	_flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_flash.set_anchors_preset(Control.PRESET_FULL_RECT)
 	layer.add_child(_flash)
-	if camera != null:
-		_cam_home = camera.position
 	var bus: Node = get_node_or_null("/root/EventBus")
 	if bus != null:
 		bus.connect("defense_resolved", _on_defense_resolved)
@@ -37,6 +35,7 @@ func _ready() -> void:
 
 
 func _exit_tree() -> void:
+	_token += 1   # a running time beat must not set a slow time scale again after the battle is gone
 	Engine.time_scale = 1.0
 
 
@@ -71,6 +70,8 @@ func _rig_counter() -> bool:
 ## It runs on the actor's own (time-scaled) timeline, so it lines up with the chop.
 func _chop_smear(delay: float) -> void:
 	await get_tree().create_timer(delay).timeout
+	if not is_inside_tree():
+		return
 	var rv: RigView = hero_actor.get("_rig") as RigView if hero_actor != null else null
 	if rv == null or enemy_actor == null or not _counter:
 		return
@@ -100,6 +101,8 @@ func _parry(perfect: bool) -> void:
 		return
 	# The scoop plays at full speed first (UnitActor.CLASH_LEAD_SEC); the beat starts when the blades meet, so the frame that freezes shows the katana at the contact.
 	await get_tree().create_timer(UnitActor.CLASH_LEAD_SEC, true, false, true).timeout
+	if not is_inside_tree():
+		return
 	var p: Vector2 = _contact_point()
 	last_contact = p
 	var host: Node = get_parent()
@@ -120,6 +123,8 @@ func _parry(perfect: bool) -> void:
 	var freeze: float = 0.13 if perfect else 0.08
 	_time_beat(freeze, 0.02, 0.30 if perfect else 0.45, 0.26 if perfect else 0.16)
 	await get_tree().create_timer(freeze, true, false, true).timeout   # the enemy keeps its strike pose (weapon on the katana) through the freeze, then is thrown back
+	if not is_inside_tree():
+		return
 	ClashVfx.streaks(host, p, 14, 50.0, 150.0, 220.0, Color(1.0, 0.78, 0.38), 0.4, -PI * 0.5, PI)   # the lingering wave: sparks thrown up as the weapon is knocked aside
 	if enemy_actor != null:
 		enemy_actor.play_clash_recoil()
@@ -168,7 +173,7 @@ func _time_beat(freeze: float, freeze_scale: float, slow_scale: float, slow_secs
 	var tok: int = _token
 	Engine.time_scale = freeze_scale
 	await get_tree().create_timer(freeze, true, false, true).timeout
-	if tok != _token:
+	if tok != _token or not is_inside_tree():
 		return
 	var t0: int = Time.get_ticks_msec()
 	while tok == _token:
@@ -177,6 +182,8 @@ func _time_beat(freeze: float, freeze_scale: float, slow_scale: float, slow_secs
 			break
 		Engine.time_scale = lerpf(slow_scale, 1.0, k * k)
 		await get_tree().process_frame
+		if not is_inside_tree():
+			return
 	if tok == _token:
 		Engine.time_scale = 1.0
 
@@ -196,12 +203,18 @@ func _flash_screen(col: Color, alpha: float, secs: float) -> void:
 func _zoom_punch(p: Vector2, zoom: float, hold: float, out_secs: float) -> void:
 	if camera == null:
 		return
+	# the home is where the responsive layout put the camera for this screen (1080x2160 on an 18:9 phone), read at the
+	# moment of the punch: a value kept from _ready (before the layout ran) left the view shifted after every parry
+	var home: Vector2 = camera.get_meta(&"home", camera.get_viewport_rect().size * 0.5) as Vector2
+	if _zoom_tw != null and _zoom_tw.is_valid():
+		_zoom_tw.kill()   # a counter punch right after a parry punch: one tween owns the camera
 	var tw: Tween = create_tween().set_ignore_time_scale(true).set_parallel(true)
+	_zoom_tw = tw
 	tw.tween_property(camera, "zoom", Vector2(zoom, zoom), 0.05).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
-	tw.tween_property(camera, "position", _cam_home + (p - _cam_home) * 0.12, 0.05)
+	tw.tween_property(camera, "position", home + (p - home) * 0.12, 0.05)
 	tw.chain().tween_interval(hold)
 	tw.chain().tween_property(camera, "zoom", Vector2.ONE, out_secs).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	tw.parallel().tween_property(camera, "position", _cam_home, out_secs).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tw.parallel().tween_property(camera, "position", home, out_secs).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 
 ## Radial speed lines bursting from the clash point.

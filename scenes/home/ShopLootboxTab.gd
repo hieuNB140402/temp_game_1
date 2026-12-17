@@ -32,6 +32,7 @@ func _build_chrome() -> void:
 	vbox.move_child(vbox.get_child(vbox.get_child_count() - 1), 0)
 	vbox.remove_child(result_lbl)
 	var panel := PanelContainer.new()
+	panel.theme_type_variation = "Card"
 	var hb := HBoxContainer.new()
 	hb.add_theme_constant_override("separation", 16)
 	_result_icon = TextureRect.new()
@@ -69,6 +70,12 @@ func refresh() -> void:
 		var golden: bool = bid == "box_golden"
 
 		var card := PanelContainer.new()
+		card.theme_type_variation = "Card"
+		if golden:
+			var gold_box: PixelBox = PixelBox.make("card")
+			gold_box.band = UiTokens.GOLD; gold_box.band_light = UiTokens.GOLD_LIGHT; gold_box.band_dark = UiTokens.GOLD_DARK; gold_box.band_px = 2
+			card.add_theme_stylebox_override("panel", gold_box)
+			UiLive.twinkle(card)
 		var hb := HBoxContainer.new()
 		hb.add_theme_constant_override("separation", 20)
 		card.add_child(hb)
@@ -116,8 +123,9 @@ func refresh() -> void:
 func _cost_button(currency: String, amount: int, enabled: bool, handler: Callable) -> Button:
 	var b := Button.new()
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	b.custom_minimum_size = Vector2(0.0, 92.0)
+	b.custom_minimum_size = Vector2(0.0, UiTokens.TOUCH)
 	b.focus_mode = Control.FOCUS_NONE
+	b.theme_type_variation = "BtnGold"
 	b.disabled = not enabled
 	b.pressed.connect(handler)
 	var h := HBoxContainer.new()
@@ -143,9 +151,12 @@ func _cost_button(currency: String, amount: int, enabled: bool, handler: Callabl
 func _ad_button(online: bool, handler: Callable) -> Button:
 	var b := Button.new()
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	b.custom_minimum_size = Vector2(0.0, 92.0)
+	b.custom_minimum_size = Vector2(0.0, UiTokens.TOUCH)
 	b.focus_mode = Control.FOCUS_NONE
+	b.theme_type_variation = "BtnPrimary"
 	b.disabled = not online
+	if online:
+		UiLive.shine(b, 0.8)
 	b.pressed.connect(handler)
 	var h := HBoxContainer.new()
 	h.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -167,7 +178,7 @@ func _ad_button(online: bool, handler: Callable) -> Button:
 func _open_box(box_id: String, mode: String) -> void:
 	var res: Dictionary = _root("InventoryManager").call("open_lootbox", box_id, mode)
 	if not bool(res.get("opened", false)):
-		result_lbl.text = "Cannot open chest (%s)." % str(res.get("reason", "ERR"))
+		result_lbl.text = "Not enough keys or currency to open this chest." if str(res.get("reason", "")) == "PAYMENT_FAILED" else "The chest stays sealed. Try again."
 		return
 	var item: Dictionary = res["item"]
 	var tmpl: Dictionary = _root("DataManager").call("get_equipment", str(item["templateId"]))

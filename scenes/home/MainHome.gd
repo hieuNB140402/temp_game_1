@@ -23,12 +23,12 @@ var _popups: Dictionary = {}
 
 
 func _ready() -> void:
-	theme = UiKit.build_theme()
-	_style_modals()
+	HomeModals.setup(self, settings_modal, iap_modal)
 	_load_home_background()
 	_apply_responsive_layout()
 	if get_viewport() != null:
 		get_viewport().size_changed.connect(_apply_responsive_layout)
+	Responsive.on_safe_area_changed(self, _apply_responsive_layout)
 	_connect_ui()
 	_mount_optional_tabs()
 	_refresh_all()
@@ -39,27 +39,21 @@ func _ready() -> void:
 
 func _apply_responsive_layout() -> void:
 	var vp: Vector2 = Responsive.get_viewport_size(self)
-	var insets: Dictionary = Responsive.get_safe_insets(self)
-	var st: float = float(insets["top"])
-	var sb: float = float(insets["bottom"])
-	top_bar.apply_insets(st, float(insets["left"]), float(insets["right"]))
-	bottom_nav.apply_insets(sb, float(insets["left"]), float(insets["right"]))
-	home_view.offset_top = UiKit.TOP_H + st
-	home_view.offset_bottom = -UiKit.NAV_H - sb
-	$TabContent.offset_top = UiKit.TOP_H + st
-	$TabContent.offset_bottom = -UiKit.NAV_H - sb
+	var cm: Dictionary = Responsive.get_column_margins(self)   # safe insets, and the centred column (at most 1080 wide)
+	var st: float = float(cm["top"])
+	var sb: float = float(cm["bottom"])
+	top_bar.apply_insets(st, float(cm["left"]), float(cm["right"]))
+	bottom_nav.apply_insets(sb, float(cm["left"]), float(cm["right"]))
+	for c: Control in [home_view, $TabContent as Control]:
+		c.offset_top = UiKit.TOP_H + st
+		c.offset_bottom = -UiKit.NAV_H - sb
+		c.offset_left = float(cm["left"])
+		c.offset_right = -float(cm["right"])
 	Responsive.center_modal(settings_modal, vp, 0.82, 840.0, 0.42, 740.0)
 	Responsive.center_modal(iap_modal, vp, 0.85, 880.0, 0.55, 960.0)
 	for m: Control in [settings_modal, iap_modal]:
 		m.offset_top = -1.0
 		m.offset_bottom = 1.0
-
-
-func _style_modals() -> void:
-	UiKit.style_label($SettingsModal/VBox/Title as Label, 46, UiKit.GOLD, 8)
-	UiKit.style_label($IAPModal/VBox/Title as Label, 46, UiKit.GOLD, 8)
-	($SettingsModal/VBox/Title as Label).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	($IAPModal/VBox/Title as Label).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
 
 func _load_home_background() -> void:
@@ -71,8 +65,8 @@ func _load_home_background() -> void:
 
 
 func _connect_ui() -> void:
-	top_bar.settings_pressed.connect(func() -> void: settings_modal.visible = true)
-	$SettingsModal/VBox/CloseBtn.pressed.connect(func() -> void: settings_modal.visible = false)
+	top_bar.settings_pressed.connect(HomeModals.open.bind(settings_modal))
+	$SettingsModal/VBox/CloseBtn.pressed.connect(HomeModals.close.bind(settings_modal))
 	$SettingsModal/VBox/RestoreBtn.pressed.connect(_on_restore_purchases)
 	offline_chk.toggled.connect(_on_offline_toggled)
 
@@ -80,8 +74,8 @@ func _connect_ui() -> void:
 	home_view.quests_pressed.connect(_open_popup.bind("quests", "res://scenes/home/QuestsPopup.tscn"))
 	home_view.ads_pressed.connect(_open_popup.bind("ads", "res://scenes/home/AdRewardsPopup.tscn"))
 	home_view.afk_pressed.connect(_open_popup.bind("afk", "res://scenes/home/AFKChestPopup.tscn"))
-	home_view.packs_pressed.connect(func() -> void: iap_modal.visible = true)
-	$IAPModal/VBox/CloseBtn.pressed.connect(func() -> void: iap_modal.visible = false)
+	home_view.packs_pressed.connect(HomeModals.open.bind(iap_modal))
+	$IAPModal/VBox/CloseBtn.pressed.connect(HomeModals.close.bind(iap_modal))
 
 	for entry: Array in [
 		[$IAPModal/VBox/StarterPackBtn, "starter_pack_v1"],
@@ -127,6 +121,9 @@ func switch_tab(tab_name: String) -> void:
 	talents_view.visible = tab_name == "TALENTS"
 	_mount_optional_tabs()
 	_refresh_all()
+	for v: Control in [home_view, shop_tab_host, hero_tab_host, modes_view, talents_view]:
+		if v.visible:
+			UiMotion.fade_in(v, 0.18)
 
 
 func _open_popup(key: String, scene_path: String) -> void:
@@ -141,6 +138,7 @@ func _open_popup(key: String, scene_path: String) -> void:
 		_popups[key] = inst
 	var pop: Control = _popups[key]
 	pop.visible = true
+	HomeModals.animate_popup(pop)
 	if pop.has_method("refresh"):
 		pop.call("refresh")
 
@@ -231,14 +229,14 @@ func _on_play_pressed() -> void:
 	var em: Node = _root_node("ExpeditionManager")
 	if em != null:
 		em.call("start_stage_expedition", int(prog.get("selectedChapter", 1)), int(prog.get("selectedStage", 1)))
-	get_tree().change_scene_to_file(BATTLE_SCENE_PATH)
+	_root_node("UiRouter").call("go", BATTLE_SCENE_PATH)
 
 
 func _launch_greed_dungeon() -> void:
 	var em: Node = _root_node("ExpeditionManager")
 	if em != null:
 		em.call("start_greed_dungeon")
-	get_tree().change_scene_to_file(BATTLE_SCENE_PATH)
+	_root_node("UiRouter").call("go", BATTLE_SCENE_PATH)
 
 
 func _launch_special_mode(stage_num: int) -> void:
@@ -250,7 +248,7 @@ func _launch_special_mode(stage_num: int) -> void:
 	var em: Node = _root_node("ExpeditionManager")
 	if em != null:
 		em.call("start_stage_expedition", 1, stage_num)
-	get_tree().change_scene_to_file(BATTLE_SCENE_PATH)
+	_root_node("UiRouter").call("go", BATTLE_SCENE_PATH)
 
 
 func _train_talent_atk() -> void:

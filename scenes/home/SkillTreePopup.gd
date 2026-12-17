@@ -45,11 +45,12 @@ func _build_shell() -> void:
 	dim.color = Color(0.0, 0.0, 0.0, 0.80)
 	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(dim)
+	var column := SafeFrame.new()   # clear of the notch and the bars, centred, at most 1080 wide
+	column.pad = Vector4(24.0, 24.0, 24.0, 24.0)
+	add_child(column)
 	var panel := PanelContainer.new()
-	panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	panel.offset_left = 24.0; panel.offset_right = -24.0; panel.offset_top = 60.0; panel.offset_bottom = -60.0
-	panel.add_theme_stylebox_override("panel", BattleThemeHelper.make_box(Color(0.08, 0.07, 0.11, 0.98), Color(0.62, 0.34, 0.20, 1.0), 3, 10))
-	add_child(panel)
+	var frame: PixelBox = PixelBox.make("panel"); PixelKinds.margins(frame, 0, 0); panel.add_theme_stylebox_override("panel", frame); UiLive.glints(panel)
+	column.add_child(panel)
 	var margin := MarginContainer.new()
 	for side: String in ["left", "right", "top", "bottom"]:
 		margin.add_theme_constant_override("margin_" + side, 18)
@@ -63,13 +64,12 @@ func _build_shell() -> void:
 	var title := Label.new()
 	title.text = "SKILL TREE — %s" % str(_dm().call("get_hero", hero_id).get("name", hero_id))
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	title.add_theme_font_size_override("font_size", 32)
-	title.add_theme_color_override("font_color", Color(1.0, 0.72, 0.38))
+	UiTokens.style(title, "heading", UiTokens.GOLD_LIGHT)
 	head.add_child(title)
 	var close_btn := Button.new()
 	close_btn.text = "X"
-	close_btn.custom_minimum_size = Vector2(84, 64)
-	close_btn.add_theme_font_size_override("font_size", 28)
+	close_btn.custom_minimum_size = Vector2(96, 96)
+	close_btn.add_theme_font_size_override("font_size", 28); close_btn.theme_type_variation = "BtnDanger"
 	close_btn.pressed.connect(_on_close)
 	head.add_child(close_btn)
 
@@ -123,7 +123,7 @@ func _build_shell() -> void:
 
 func _make_action_button(parent: Control, handler: Callable) -> Button:
 	var b := Button.new()
-	b.custom_minimum_size = Vector2(0, 84)
+	b.custom_minimum_size = Vector2(0, 96)
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	b.add_theme_font_size_override("font_size", 26)
 	BattleThemeHelper.style_skill_button(b)
@@ -150,7 +150,7 @@ func _rebuild_loadout(loadout: Array, max_slots: int) -> void:
 		c.queue_free()
 	for i: int in range(max_slots):
 		var b := Button.new()
-		b.custom_minimum_size = Vector2(0, 76)
+		b.custom_minimum_size = Vector2(0, 96)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # Vietnamese names are long: wrap instead of clipping
 		b.add_theme_font_size_override("font_size", 16)
@@ -200,9 +200,9 @@ func _style_node_button(btn: Button, nd: Dictionary) -> void:
 	btn.text = "%s\n%s" % [str(sk.get("name", nd.get("skillId", ""))).to_upper(), state_txt]
 	var bg: Color = accent.darkened(0.55) if unlocked else Color(0.10, 0.09, 0.13, 0.96)
 	var border: Color = Color(1.0, 0.90, 0.45) if (equipped or nid == _sel) else (accent if (unlocked or can) else accent.darkened(0.6))
-	btn.add_theme_stylebox_override("normal", BattleThemeHelper.make_box(bg, border, 4 if nid == _sel else 3, 8))
-	btn.add_theme_stylebox_override("hover", BattleThemeHelper.make_box(bg.lightened(0.1), border.lightened(0.2), 3, 8))
-	btn.add_theme_stylebox_override("pressed", BattleThemeHelper.make_box(bg.lightened(0.05), border, 4, 8))
+	btn.add_theme_stylebox_override("normal", PixelKinds.tinted(bg, border, 4 if nid == _sel else 3))
+	btn.add_theme_stylebox_override("hover", PixelKinds.tinted(bg.lightened(0.1), border.lightened(0.2), 3))
+	btn.add_theme_stylebox_override("pressed", PixelKinds.tinted(bg.lightened(0.05), border, 4))
 	btn.add_theme_color_override("font_color", Color(0.95, 0.90, 0.80) if (unlocked or can) else Color(0.55, 0.53, 0.58))
 
 

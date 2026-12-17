@@ -17,7 +17,7 @@ func setup(icon_control: Control, value_color: Color) -> CurrencyChip:
 	value_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	value_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	value_label.clip_text = true
-	UiKit.style_label(value_label, 30, value_color, 5)
+	UiTokens.style(value_label, "number", value_color)
 	hb.add_child(value_label)
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	return self

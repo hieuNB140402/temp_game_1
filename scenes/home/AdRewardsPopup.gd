@@ -37,7 +37,8 @@ func refresh() -> void:
 		var oid: String = str(entry[0])
 		var rem: int = int(rs.call("get_daily_ad_offer_remaining", oid))
 		var btn := Button.new()
-		btn.custom_minimum_size = Vector2(0, 96)
+		btn.custom_minimum_size = Vector2(0, UiTokens.TOUCH)
+		btn.theme_type_variation = "BtnPrimary"
 		btn.disabled = rem <= 0 or not online
 		btn.pressed.connect(_request_offer_ad.bind(oid))
 		var h := HBoxContainer.new()
@@ -67,10 +68,12 @@ func refresh() -> void:
 	for tier: int in [3, 5, 10]:
 		var b := Button.new()
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.custom_minimum_size = Vector2(0, 90)
+		b.custom_minimum_size = Vector2(0, UiTokens.TOUCH)
 		b.add_theme_font_size_override("font_size", 22)
 		var is_claimed: bool = claimed.has(tier)
-		b.text = "%d Ads\nCLAIMED" % tier if is_claimed else "%d Ads\nCLAIM" % tier
+		b.text = "%d ads\nclaimed" % tier if is_claimed else "%d ads\nclaim" % tier
+		if not is_claimed and watched >= tier:
+			b.theme_type_variation = "BtnGold"
 		b.disabled = is_claimed or watched < tier
 		b.pressed.connect(func() -> void:
 			rs.call("claim_weekly_ad_milestone", tier)

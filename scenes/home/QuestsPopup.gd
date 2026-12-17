@@ -31,6 +31,7 @@ func refresh() -> void:
 		var done: bool = _is_quest_completed(q, data)
 		var already: bool = bool(claimed_map.get(qid, false))
 		var row := PanelContainer.new()
+		row.theme_type_variation = "Card"
 		var hb := HBoxContainer.new()
 		hb.add_theme_constant_override("separation", 16)
 		row.add_child(hb)
@@ -54,7 +55,10 @@ func refresh() -> void:
 		reward.add_child(rl)
 		info.add_child(reward)
 		var btn := Button.new()
-		btn.custom_minimum_size = Vector2(190, 84)
+		btn.custom_minimum_size = Vector2(200, UiTokens.TOUCH)
+		btn.theme_type_variation = "BtnGold" if done and not already else ""
+		if done and not already:
+			UiLive.shine(btn)
 		btn.text = "CLAIMED" if already else ("CLAIM" if done else "LOCKED")
 		btn.disabled = already or not done
 		btn.pressed.connect(_claim_quest.bind(q))

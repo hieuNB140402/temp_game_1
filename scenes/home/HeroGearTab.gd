@@ -27,18 +27,21 @@ var _skill_tree_btn: Button
 func _ready() -> void:
 	select_hero_btn.pressed.connect(_on_select_or_unlock_hero)
 	trial_ad_btn.pressed.connect(_on_trial_ad_pressed)
+	select_hero_btn.theme_type_variation = "BtnPrimary"
+	equip_btn.theme_type_variation = "BtnPrimary"
+	upgrade_btn.theme_type_variation = "BtnGold"
 	equip_btn.pressed.connect(_on_equip_pressed)
 	upgrade_btn.pressed.connect(_on_upgrade_pressed)
 	merge_btn.pressed.connect(_on_merge_pressed)
 	_build_showcase_and_headings()
 	_skill_tree_btn = Button.new()
-	_skill_tree_btn.custom_minimum_size = Vector2(0, 74); _skill_tree_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_skill_tree_btn.custom_minimum_size = Vector2(0, 96); _skill_tree_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_skill_tree_btn.add_theme_font_size_override("font_size", 24); _skill_tree_btn.text = "SKILL TREE"
 	_skill_tree_btn.pressed.connect(_on_skill_tree_pressed)
 	$VBox/HeroActionBox.add_child(_skill_tree_btn)
 	_relief_ad_btn = Button.new()
 	_relief_ad_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_relief_ad_btn.custom_minimum_size = Vector2(0, 80)
+	_relief_ad_btn.custom_minimum_size = Vector2(0, 96)
 	_relief_ad_btn.add_theme_font_size_override("font_size", 21)
 	_relief_ad_btn.visible = false
 	_relief_ad_btn.pressed.connect(_on_relief_ad_pressed)
@@ -152,21 +155,30 @@ func _refresh_selected_item_bar() -> void:
 	var tmpl: Dictionary = _root("DataManager").call("get_equipment", str(item["templateId"]))
 	var cost: Dictionary = im.call("get_upgrade_cost", _selected_iid)
 	var stats: Dictionary = im.call("compute_item_stats", item)
-	item_detail_lbl.text = "%s [%s Lv.%d]  Stats:%s  Passives:%s" % [
-		str(tmpl.get("name", "")), str(item["rarity"]), int(item["level"]), str(stats["stats"]), str(stats["passives"])
-	]
+	item_detail_lbl.text = "%s  ·  %s  Lv.%d\n%s" % [str(tmpl.get("name", "")), str(item["rarity"]).capitalize(), int(item["level"]), _stat_line(stats)]
 	equip_btn.disabled = false
 	var relief: Dictionary = can_offer_relief_pack(_selected_iid)
 	var maxed: bool = bool(cost["maxed"])
 	upgrade_btn.disabled = maxed or int(relief["missingGold"]) > 0 or int(relief["missingStones"]) > 0
-	upgrade_btn.text = "MAXED" if maxed else "UPGRADE (%dG / %dS)" % [int(cost["gold"]), int(cost["upgradeStones"])]
+	upgrade_btn.text = "MAXED" if maxed else "UPGRADE  %d gold · %d stones" % [int(cost["gold"]), int(cost["upgradeStones"])]
 	merge_btn.disabled = _find_merge_trio(_selected_iid).is_empty()
 	if _relief_ad_btn != null:
 		_relief_ad_btn.visible = bool(relief["eligible"])
 		var mon: Node = _root("MonetizationManager")
 		var online: bool = true if mon == null else bool(mon.call("is_online"))
 		_relief_ad_btn.disabled = not online
-		_relief_ad_btn.text = ("RELIEF [AD] (+%dG +%dS)" % [int(relief["missingGold"]), int(relief["missingStones"])]) if online else "RELIEF (OFFLINE)"
+		_relief_ad_btn.text = ("Watch ad: +%d gold, +%d stones" % [int(relief["missingGold"]), int(relief["missingStones"])]) if online else "Relief (offline)"
+
+## "ATK +24  ·  HP +129  ·  CRIT +3%" plus the passive names, instead of raw dictionaries.
+static func _stat_line(stats: Dictionary) -> String:
+	var names: Dictionary = {"attack": "ATK", "maxHp": "HP", "defense": "DEF", "critRate": "CRIT", "critDamage": "CRIT DMG", "parryWindowMs": "PARRY", "dodgeWindowMs": "DODGE"}
+	var parts: PackedStringArray = []
+	for k: String in (stats.get("stats", {}) as Dictionary):
+		var v: float = float((stats["stats"] as Dictionary)[k])
+		parts.append("%s +%s" % [str(names.get(k, k.capitalize())), ("%d%%" % roundi(v * 100.0)) if absf(v) < 1.0 and v != 0.0 else str(roundi(v))])
+	for p: String in (stats.get("passives", {}) as Dictionary):
+		parts.append(p.capitalize())
+	return "  ·  ".join(parts)
 
 func can_offer_relief_pack(instance_id: String) -> Dictionary:
 	return _root("RetentionSystem").call("evaluate_upgrade_relief", instance_id)

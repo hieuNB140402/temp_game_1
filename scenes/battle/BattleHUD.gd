@@ -64,7 +64,7 @@ func _ready() -> void:
 		bg_node.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST; bg_node.texture = load("res://assets/sprites/backgrounds/bg_battle.png"); bg_node.visible = true
 		var floor_poly: Polygon2D = get_parent().get_node_or_null("ArenaFloor") as Polygon2D
 		if floor_poly != null: floor_poly.visible = false
-	ThemeHelper.apply_hud_theme(hero_card, enemy_card, stone_frame, hero_hp_bar, enemy_hp_bar, enemy_break_bar, dodge_btn, parry_btn)
+	ThemeHelper.apply_hud_theme(hero_card, enemy_card, stone_frame, hero_hp_bar, enemy_hp_bar, enemy_break_bar, dodge_btn, parry_btn); ThemeHelper.style_end_modals(self, dodge_btn, parry_btn); HudStyle.apply(self)
 	ThemeHelper.set_banner(state_banner_bg, state_banner, "YOUR TURN", Color(0.92, 0.90, 0.84), Color(0.45, 0.40, 0.32), false)
 	$ModalOverlay/ReviveCard/VBox/Desc.text = "SECOND WIND: Revive with 60% HP, cleanse debuffs & keep all Blessings!"
 	_exp_overlay = ExpOverlayScript.new() as ExpeditionOverlay
@@ -72,7 +72,7 @@ func _ready() -> void:
 	_hero_fx = HudFx.attach(hero_hp_bar, false); _enemy_fx = HudFx.attach(enemy_hp_bar, true); _break_fx = HudFx.attach(enemy_break_bar, true)   # the enemy's bars fill from the right: the HUD mirrors
 	_pause = PauseMenu.attach(self); _pause.exit_confirmed.connect(_on_home_pressed)
 	_apply_responsive_layout()
-	if get_viewport() != null: get_viewport().size_changed.connect(_apply_responsive_layout)
+	if get_viewport() != null: get_viewport().size_changed.connect(_apply_responsive_layout); Responsive.on_safe_area_changed(self, _apply_responsive_layout)
 	_connect_signals(); _start_configured_battle()
 
 func _apply_responsive_layout() -> void:
@@ -120,8 +120,7 @@ func sync_combat_actors() -> void:
 	hero_actor.set_home_position(hero_actor.position)
 	hero_actor.setup_unit(str(fsm.hero_data.get("id", "hero_ronin")), true, false)
 	_sync_enemy_header(); _refresh_enemy_hp_text()
-	_skill_btn_map = ThemeHelper.rebuild_skill_buttons(skill_buttons_box, get_tree().root.get_node("DataManager"), fsm.hero_data, fsm.player_stats, func(sid: String) -> void: fsm.submit_player_action(sid))
-	ThemeHelper.add_skip_button(skill_buttons_box, fsm.skip_turn)
+	_skill_btn_map = SkillDeck.rebuild(decision_box, skill_buttons_box, get_tree().root.get_node("DataManager"), fsm.hero_data, fsm.player_stats, func(sid: String) -> void: fsm.submit_player_action(sid), fsm.skip_turn)
 	_refresh_skill_buttons(fsm.player_ap); KarmaHud.attach(self, fsm, hero_card.get_node("VBox") as Control, enemy_card.get_node("VBox") as Control)
 
 func _sync_enemy_header() -> void:
@@ -137,7 +136,7 @@ func _sync_enemy_header() -> void:
 	enemy_actor.setup_unit(str(fsm.enemy_data.get("id", "enemy_hollow_footman")), false, tier == "BOSS")
 
 func _refresh_skill_buttons(current_ap: int) -> void:
-	ThemeHelper.refresh_skill_buttons(_skill_btn_map, fsm, current_ap)
+	SkillDeck.refresh(_skill_btn_map, fsm, current_ap)
 
 func _on_battle_state_changed(new_state: int) -> void:
 	decision_box.visible = new_state == BattleFSM.State.PLAYER_DECISION
@@ -145,11 +144,11 @@ func _on_battle_state_changed(new_state: int) -> void:
 	defense_box.visible = new_state in [BattleFSM.State.ENEMY_TELEGRAPH, BattleFSM.State.ENEMY_HIT_RESOLVE]
 	if new_state == BattleFSM.State.BATTLE_VICTORY:
 		enemy_actor.play_defeated()
-		if _exp_overlay != null and _exp_overlay.handle_battle_victory(): modal_overlay.visible = false; return
+		if _exp_overlay != null and _exp_overlay.handle_battle_victory(): modal_overlay.visible = false; _pause.set_available(false); return   # no pause over the expedition dialogs
 		_update_victory_modal()
 	elif new_state == BattleFSM.State.BATTLE_DEFEAT:
 		hero_actor.play_defeated()
-		if _exp_overlay != null and _exp_overlay.handle_battle_defeat(): modal_overlay.visible = false; return
+		if _exp_overlay != null and _exp_overlay.handle_battle_defeat(): modal_overlay.visible = false; _pause.set_available(false); return
 	elif new_state == BattleFSM.State.REVIVE_PROMPT: $ModalOverlay/ReviveCard/VBox/ReviveAdBtn.disabled = not _is_online()
 	elif new_state == BattleFSM.State.PLAYER_DECISION:
 		_sync_enemy_header(); enemy_actor.return_to_home(0.28)
@@ -250,7 +249,7 @@ func _on_defense_resolved(result: String, _damage_taken: int) -> void:
 
 func _on_counterattack_triggered() -> void:
 	ThemeHelper.set_banner(state_banner_bg, state_banner, "COUNTERATTACK!", Color(1.0, 0.85, 0.35), Color(0.95, 0.28, 0.28), true)
-	get_tree().create_timer(float(BattleFSM.COUNTER_LEAD_MS) / 1000.0).timeout.connect(func() -> void: _spawn_floating_text("COUNTER!", hero_actor.position + Vector2(90, -310), Color(1.0, 0.72, 0.28), 44))   # with the dash, after the parry beat
+	VfxKit.later(self, float(BattleFSM.COUNTER_LEAD_MS) / 1000.0, func() -> void: _spawn_floating_text("COUNTER!", hero_actor.position + Vector2(90, -310), Color(1.0, 0.72, 0.28), 44), false)   # with the dash, after the parry beat
 
 func _update_victory_modal() -> void:
 	var cleared: Dictionary = get_tree().root.get_node("SaveManager").get("data").get("progression", {}).get("clearedStages", {})

@@ -18,12 +18,15 @@ config/icon="res://assets/sprites/items/eq_crimson_reaper.png"
 [autoload]
 
 EventBus="*res://autoload/EventBus.gd"
+SafeArea="*res://autoload/SafeArea.gd"
 DataManager="*res://autoload/DataManager.gd"
 SaveManager="*res://autoload/SaveManager.gd"
 RetentionSystem="*res://autoload/RetentionSystem.gd"
 InventoryManager="*res://autoload/InventoryManager.gd"
 MonetizationManager="*res://autoload/MonetizationManager.gd"
 AudioManager="*res://autoload/AudioManager.gd"
+UiRouter="*res://autoload/UiRouter.gd"
+AutoplayRunner="*res://tests/autoplay/AutoplayRunner.gd"
 ExpeditionManager="*res://autoload/ExpeditionManager.gd"
 SkillTreeManager="*res://autoload/SkillTreeManager.gd"
 

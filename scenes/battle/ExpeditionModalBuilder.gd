@@ -12,12 +12,13 @@ const RARITY_COLORS: Dictionary = {
 
 static func build_shell(host: Control) -> Dictionary:
 	var strip_panel := PanelContainer.new()
+	strip_panel.name = "ExpeditionStrip"   # HudLayout places it under the cards and moves the banner below it
 	strip_panel.anchor_left = 0.5; strip_panel.anchor_right = 0.5
 	strip_panel.offset_left = -410.0; strip_panel.offset_right = 410.0
 	strip_panel.offset_top = 356.0; strip_panel.offset_bottom = 396.0
 	strip_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	strip_panel.visible = false
-	strip_panel.add_theme_stylebox_override("panel", ThemeHelper.make_box(Color(0.06, 0.06, 0.09, 0.90), Color(0.54, 0.44, 0.28, 0.92), 2, 4))
+	strip_panel.add_theme_stylebox_override("panel", PixelKinds.tinted(Color(0.06, 0.06, 0.09, 0.92), Color(0.54, 0.44, 0.28), 2))
 	var strip_lbl := Label.new()
 	strip_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	strip_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -35,7 +36,7 @@ static func build_shell(host: Control) -> Dictionary:
 	var card := PanelContainer.new()
 	card.anchor_left = 0.5; card.anchor_right = 0.5; card.anchor_top = 0.5; card.anchor_bottom = 0.5
 	card.offset_left = -440.0; card.offset_right = 440.0; card.offset_top = -510.0; card.offset_bottom = 510.0
-	card.add_theme_stylebox_override("panel", ThemeHelper.make_box(Color(0.08, 0.08, 0.11, 0.98), Color(0.64, 0.52, 0.32, 0.98), 3, 8))
+	var frame: PixelBox = PixelBox.make("panel"); PixelKinds.margins(frame, 0, 0); card.add_theme_stylebox_override("panel", frame); UiLive.glints(card)
 	backdrop.add_child(card)
 
 	var margin := MarginContainer.new()
@@ -48,15 +49,14 @@ static func build_shell(host: Control) -> Dictionary:
 
 	var title_lbl := Label.new()
 	title_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title_lbl.add_theme_font_size_override("font_size", 36)
-	title_lbl.add_theme_color_override("font_color", Color(1.0, 0.88, 0.48))
+	UiTokens.style(title_lbl, "title", UiTokens.GOLD_LIGHT)
+	UiLive.plaque(title_lbl)
 	root_vbox.add_child(title_lbl)
 
 	var sub_lbl := Label.new()
 	sub_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	sub_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	sub_lbl.add_theme_font_size_override("font_size", 23)
-	sub_lbl.add_theme_color_override("font_color", Color(0.86, 0.84, 0.80))
+	UiTokens.style(sub_lbl, "small", UiTokens.TEXT_MUTED)
 	root_vbox.add_child(sub_lbl)
 
 	var btn_box := VBoxContainer.new()
@@ -93,12 +93,12 @@ static func populate_blessings(box: VBoxContainer, choices: Array[Dictionary], p
 		b.disabled = picked_ids.has(bid)
 		b.pressed.connect(func() -> void: on_pick.call(bid))
 		box.add_child(b)
-	var reroll_btn: Button = ThemeHelper.make_modal_button("REROLL 3 BLESSINGS [WATCH AD]" if online else "REROLL (OFFLINE)", Color(0.45, 0.88, 1.0), 86.0, 22)
+	var reroll_btn: Button = ThemeHelper.make_modal_button("REROLL 3 BLESSINGS [WATCH AD]" if online else "REROLL (OFFLINE)", Color(0.45, 0.88, 1.0), 96.0, 22)
 	reroll_btn.disabled = not can_reroll or not online
 	reroll_btn.pressed.connect(func() -> void: on_ad.call("blessing_reroll"))
 	box.add_child(reroll_btn)
 	if can_take2:
-		var take2: Button = ThemeHelper.make_modal_button("ELITE BONUS: TAKE 2 BLESSINGS [WATCH AD]" if online else "TAKE 2 (OFFLINE)", Color(1.0, 0.82, 0.30), 86.0, 22)
+		var take2: Button = ThemeHelper.make_modal_button("ELITE BONUS: TAKE 2 BLESSINGS [WATCH AD]" if online else "TAKE 2 (OFFLINE)", Color(1.0, 0.82, 0.30), 96.0, 22)
 		take2.disabled = not online
 		take2.pressed.connect(func() -> void: on_ad.call("blessing_take_two"))
 		box.add_child(take2)

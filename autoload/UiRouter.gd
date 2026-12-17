@@ -1,0 +1,89 @@
+extends CanvasLayer
+## Global UI behaviour: the project theme on the root window, press feedback for every button
+## (squash, click sound, a short buzz on phones) and fade transitions between scenes.
+## A button opts out of the feedback with the group "no_press_fx" (the time-critical DODGE / PARRY buttons).
+
+const PRESS_SCALE: float = 0.93
+const FADE_OUT_SEC: float = 0.18
+const FADE_IN_SEC: float = 0.26
+
+var _fade: ColorRect
+var _theme: Theme
+var _busy: bool = false
+
+
+func _ready() -> void:
+	layer = 120
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	_theme = UiKit.build_theme()
+	get_tree().root.theme = _theme
+	_fade = ColorRect.new()
+	_fade.color = UiTokens.INK
+	_fade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_fade.modulate.a = 0.0
+	add_child(_fade)
+	get_tree().node_added.connect(_on_node_added)
+
+
+func _on_node_added(n: Node) -> void:
+	# a theme does not cross a CanvasLayer / Node2D: give every Control tree that starts under one the project theme
+	var c: Control = n as Control
+	if c != null and c.theme == null and not (c.get_parent() is Control):
+		c.theme = _theme
+	var b: BaseButton = n as BaseButton
+	if b == null or b.has_meta(&"press_fx"):   # a node re-entering the tree (re-parented) is hooked once only
+		return
+	b.set_meta(&"press_fx", true)
+	b.button_down.connect(_on_down.bind(b))
+	b.button_up.connect(_on_up.bind(b))
+	b.pressed.connect(_on_pressed.bind(b))
+
+
+func _skip(b: BaseButton) -> bool:
+	return b.is_in_group("no_press_fx") or b.disabled
+
+
+func _on_down(b: BaseButton) -> void:
+	if _skip(b):
+		return
+	b.pivot_offset = b.size * 0.5
+	var tw: Tween = b.create_tween()
+	tw.tween_property(b, "scale", Vector2.ONE * PRESS_SCALE, 0.05).set_ease(Tween.EASE_OUT)
+
+
+func _on_up(b: BaseButton) -> void:
+	if b.is_in_group("no_press_fx"):
+		return
+	var tw: Tween = b.create_tween()
+	tw.tween_property(b, "scale", Vector2.ONE, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+func _on_pressed(b: BaseButton) -> void:
+	if b.is_in_group("no_press_fx"):
+		return
+	var am: Node = get_tree().root.get_node_or_null("AudioManager")
+	if am != null:
+		am.call("play_sfx", "sfx_ui_click", -4.0)
+	if OS.has_feature("mobile"):
+		Input.vibrate_handheld(12, 0.35)
+
+
+## Fade to ink, change scene, fade back in. Input is blocked while the curtain is up.
+func go(scene_path: String) -> void:
+	if _busy:
+		return
+	_busy = true
+	_fade.mouse_filter = Control.MOUSE_FILTER_STOP
+	var tw: Tween = create_tween()
+	tw.tween_property(_fade, "modulate:a", 1.0, FADE_OUT_SEC).set_ease(Tween.EASE_IN)
+	await tw.finished
+	get_tree().paused = false
+	get_tree().change_scene_to_file(scene_path)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var tw2: Tween = create_tween()
+	tw2.tween_property(_fade, "modulate:a", 0.0, FADE_IN_SEC).set_ease(Tween.EASE_OUT)
+	await tw2.finished
+	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_busy = false

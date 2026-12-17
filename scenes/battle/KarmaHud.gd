@@ -13,21 +13,19 @@ var _pips: _Pips
 var _row: HBoxContainer
 
 
-## Nine small squares: the filled ones are Nghiệp Hỏa stacks.
+## Nine small flame crystals: the lit ones are Nghiệp Hỏa stacks.
 class _Pips extends Control:
 	var filled: int = 0
 	var total: int = 9
+	var _lit: PixelBarBox = PixelBarBox.make("gem", UiTokens.EMBER_LIGHT, UiTokens.BLOOD)
+	var _off: PixelBarBox = PixelBarBox.make("gem", UiTokens.STONE_700, UiTokens.STONE_950)
 
 	func _init() -> void:
-		custom_minimum_size = Vector2(160, 18)
+		custom_minimum_size = Vector2(9.0 * 21.0, 27.0)
 
 	func _draw() -> void:
-		var size_px: float = 14.0
-		var gap: float = 3.0
 		for i: int in range(total):
-			var r := Rect2(Vector2(float(i) * (size_px + gap), 2.0), Vector2(size_px, size_px))
-			draw_rect(r, Color(1.0, 0.42 - 0.03 * float(i), 0.10) if i < filled else Color(0.16, 0.12, 0.12, 0.9))
-			draw_rect(r, Color(0.05, 0.03, 0.03), false, 1.5)
+			(_lit if i < filled else _off).draw(get_canvas_item(), Rect2(Vector2(float(i) * 21.0, 0.0), Vector2(18.0, 27.0)))
 
 
 static func attach(hud: Node, fsm_in: BattleFSM, hero_box: Control, enemy_box: Control) -> void:
@@ -65,8 +63,12 @@ func _label(box: Control) -> RichTextLabel:
 	l.scroll_active = false
 	l.autowrap_mode = TextServer.AUTOWRAP_OFF
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	l.add_theme_font_size_override("normal_font_size", 17)
-	l.add_theme_font_size_override("bold_font_size", 17)
+	l.add_theme_font_override("normal_font", UiTokens.body_font())
+	l.add_theme_font_override("bold_font", UiTokens.bold_font())
+	l.add_theme_font_size_override("normal_font_size", 23)
+	l.add_theme_font_size_override("bold_font_size", 23)
+	l.add_theme_color_override("font_outline_color", UiTokens.INK)
+	l.add_theme_constant_override("outline_size", 4)
 	box.add_child(l)
 	return l
 

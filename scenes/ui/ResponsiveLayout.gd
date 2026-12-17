@@ -13,24 +13,31 @@ static func get_viewport_size(node: Node) -> Vector2:
 	return Vector2(1080.0, 1920.0)
 
 
+## The safe-area insets in viewport units, from the SafeArea autoload (window-relative, re-read on resume).
 static func get_safe_insets(node: Node) -> Dictionary:
-	var result: Dictionary = {"top": 0.0, "bottom": 0.0, "left": 0.0, "right": 0.0}
+	var zero: Dictionary = {"top": 0.0, "bottom": 0.0, "left": 0.0, "right": 0.0}
 	if node == null or not node.is_inside_tree():
-		return result
-	var vp_size: Vector2 = get_viewport_size(node)
-	var win_size: Vector2i = DisplayServer.window_get_size()
-	if win_size.x <= 0 or win_size.y <= 0:
-		return result
-	var safe: Rect2i = DisplayServer.get_display_safe_area()
-	if safe.size.x <= 0 or safe.size.y <= 0:
-		return result
-	var sx: float = vp_size.x / float(win_size.x)
-	var sy: float = vp_size.y / float(win_size.y)
-	result["left"] = clampf(float(safe.position.x) * sx, 0.0, 120.0)
-	result["top"] = clampf(float(safe.position.y) * sy, 0.0, 160.0)
-	result["right"] = clampf(float(win_size.x - (safe.position.x + safe.size.x)) * sx, 0.0, 120.0)
-	result["bottom"] = clampf(float(win_size.y - (safe.position.y + safe.size.y)) * sy, 0.0, 160.0)
-	return result
+		return zero
+	var sa: Node = node.get_tree().root.get_node_or_null("SafeArea")
+	return (sa.get("insets") as Dictionary).duplicate() if sa != null else zero
+
+
+## What a full-screen layout leaves on each side: the safe insets top and bottom, and left / right so the content
+## stays in the centred column of at most SafeArea.MAX_W (see SafeArea.content_rect).
+static func get_column_margins(node: Node) -> Dictionary:
+	var vp: Vector2 = get_viewport_size(node)
+	var sa: Node = node.get_tree().root.get_node_or_null("SafeArea") if node != null and node.is_inside_tree() else null
+	if sa == null:
+		var side: float = maxf(0.0, (vp.x - 1080.0) * 0.5)
+		return {"left": side, "top": 0.0, "right": side, "bottom": 0.0}
+	return sa.call("margins", vp) as Dictionary
+
+
+## Re-run layout when the safe area changes (resume from background, rotation, a simulated notch in tests).
+static func on_safe_area_changed(node: Node, callback: Callable) -> void:
+	var sa: Node = node.get_tree().root.get_node_or_null("SafeArea") if node.is_inside_tree() else null
+	if sa != null and not sa.is_connected("changed", callback):
+		sa.connect("changed", callback)
 
 
 static func compute_arena_metrics(vp_size: Vector2, safe_top: float = 0.0) -> Dictionary:
@@ -54,11 +61,16 @@ static func compute_arena_metrics(vp_size: Vector2, safe_top: float = 0.0) -> Di
 	}
 
 
-static func center_modal(card: Control, vp_size: Vector2, width_ratio: float, max_w: float, height_ratio: float, max_h: float) -> void:
+## Centres a modal card. With fit, its height is its content's (it grows both ways from the centre), so short
+## content leaves no empty band; height_ratio / max_h then only apply when it is not a Container.
+static func center_modal(card: Control, vp_size: Vector2, width_ratio: float, max_w: float, height_ratio: float, max_h: float,
+		fit: bool = false) -> void:
 	if card == null:
 		return
 	var w: float = minf(vp_size.x * width_ratio, max_w)
-	var h: float = minf(vp_size.y * height_ratio, max_h)
+	var h: float = 0.0 if fit and card is Container else minf(vp_size.y * height_ratio, max_h)
+	card.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	card.grow_vertical = Control.GROW_DIRECTION_BOTH
 	card.anchor_left = 0.5
 	card.anchor_top = 0.5
 	card.anchor_right = 0.5
@@ -96,6 +108,7 @@ static func apply_battle_scene_layout(scene_root: Node, hud: CanvasLayer, hero_a
 		var cam: Camera2D = scene_root.get_node_or_null("Camera2D") as Camera2D
 		if cam != null:
 			cam.position = vp * 0.5
+			cam.set_meta(&"home", vp * 0.5)   # where camera effects (the clash zoom punch) must bring it back
 
 	if hero_actor != null:
 		hero_actor.call("update_home_position", Vector2(float(m["hero_x"]), ground_y))
@@ -103,6 +116,5 @@ static func apply_battle_scene_layout(scene_root: Node, hud: CanvasLayer, hero_a
 		enemy_actor.call("update_home_position", Vector2(float(m["enemy_x"]), ground_y))
 
 	HudLayout.apply(hud, vp, insets)   # cards, pause button, banner and the bottom panel, symmetric about the centre line
-	center_modal(hud.get_node_or_null("ModalOverlay/ReviveCard") as Control, vp, 0.82, 820.0, 0.36, 680.0)
-	center_modal(hud.get_node_or_null("ModalOverlay/VictoryCard") as Control, vp, 0.82, 820.0, 0.42, 760.0)
-	center_modal(hud.get_node_or_null("ModalOverlay/DefeatCard") as Control, vp, 0.82, 820.0, 0.38, 700.0)
+	for card: String in ["ReviveCard", "VictoryCard", "DefeatCard"]:
+		center_modal(hud.get_node_or_null("ModalOverlay/" + card) as Control, vp, 0.82, 820.0, 0.0, 0.0, true)

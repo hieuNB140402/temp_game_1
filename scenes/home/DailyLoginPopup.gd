@@ -12,6 +12,9 @@ var _waiting_ad: bool = false
 func _ready() -> void:
 	UiKit.setup_popup($Card, $Card/VBox/Title as Label)
 	$Card/VBox/CloseBtn.pressed.connect(func() -> void: visible = false)
+	claim_btn.theme_type_variation = "BtnGold"
+	double_btn.theme_type_variation = "BtnPrimary"
+	UiLive.shine(claim_btn)
 	claim_btn.pressed.connect(_on_claim.bind(false))
 	double_btn.pressed.connect(_on_claim.bind(true))
 	var bus: Node = get_tree().root.get_node("EventBus")
@@ -40,12 +43,19 @@ func refresh() -> void:
 	claim_btn.disabled = not can_claim
 	double_btn.disabled = not can_claim or not is_online
 	double_btn.text = "x2 (OFFLINE)" if not is_online else "x2 REWARD (AD)"
-	status_lbl.text = "Ready to Claim Day %d!" % cur_day if can_claim else "Already claimed today (or clock tampered)."
+	status_lbl.text = "Ready to Claim Day %d!" % cur_day if can_claim else "Today's gift is claimed. Come back tomorrow!"
 
 
 func _day_tile(entry: Dictionary, cur_day: int, can_claim: bool) -> Control:
 	var d: int = int(entry["day"])
 	var tile := PanelContainer.new()
+	tile.theme_type_variation = "Card"
+	if d == cur_day:
+		var hot: PixelBox = PixelBox.make("card")
+		hot.band = UiTokens.GOLD; hot.band_light = UiTokens.GOLD_LIGHT; hot.band_dark = UiTokens.GOLD_DARK; hot.band_px = 2
+		hot.fill_top = UiTokens.STONE_600
+		tile.add_theme_stylebox_override("panel", hot)
+		UiLive.twinkle(tile)
 	tile.custom_minimum_size = Vector2(190.0, 210.0)
 	tile.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var vb := VBoxContainer.new()

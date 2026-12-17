@@ -14,9 +14,11 @@
 4. **GDScript 4 Standards:** Always use static types (`var hp: int = 100`, `func calc_dmg() -> int:`). Use `@export` for scene references, `@onready` for child nodes, and `Tween` for procedural animation.
 5. **Monetization Mock Mode:** `MonetizationManager.gd` MUST check `OS.has_feature("mobile")`. When running in Godot Editor/PC, simulate Rewarded Ads (1s delay -> emit `ad_rewarded`) and IAPs so all loops are testable without an Android device.
 6. **Offline Save Security:** Always persist player data via `FileAccess.open_encrypted_with_pass()` to `user://save_data.dat` with SHA-256 checksum validation.
+7. **Hand-editing `.tscn` / `.tres` / `.uid` / `project.godot` / `export_presets.cfg`:** follow `.claude/rules/scene-files.md` (format, ids, uids, the user's open editor, re-import and load check).
+8. **Screen layout:** read the notch and system bars from the `SafeArea` autoload (never `DisplayServer` directly) and keep a screen's content in its centred column (at most 1080 wide; `SafeFrame`, or `ResponsiveLayout.get_column_margins`); backgrounds and dims stay full bleed. Buttons are at least 96 units on their short side. Run `tests/test_layout.gd` after any UI change.
 
 ## 3. Directory Structure (STRICT)
-- `res://autoload/` -> `DataManager.gd`, `SaveManager.gd`, `RetentionSystem.gd`, `InventoryManager.gd`, `EventBus.gd`, `MonetizationManager.gd`, `AudioManager.gd`, `ExpeditionManager.gd`, `SkillTreeManager.gd`
+- `res://autoload/` -> `DataManager.gd`, `SaveManager.gd`, `RetentionSystem.gd`, `InventoryManager.gd`, `EventBus.gd`, `SafeArea.gd`, `MonetizationManager.gd`, `AudioManager.gd`, `ExpeditionManager.gd`, `SkillTreeManager.gd`
 - `res://data/` -> `heroes.json`, `skills.json`, `enemies.json`, `equipment.json`, `lootboxes.json`, `stages.json`, `quests.json`, `expedition.json`
 - `res://scenes/home/` -> Main hub, Daily Login, AFK Chest, Shop/Lootbox, Hero/Gear, Modes (Greed Dungeon)
 - `res://scenes/battle/` -> `BattleScene.tscn`, `BattleFSM.gd`, `TimingController.gd`, `CombatFormula.gd`, `UnitActor.tscn`, `BattleJuiceController.gd`, `BattleHUD.gd`, `ExpeditionOverlay.gd`
@@ -29,3 +31,5 @@ Before modifying or creating any feature, ALWAYS read the corresponding spec fil
 - Home UI, AFK, Daily Login, Lootbox, Equipment, Ads/IAP -> `docs/ai_specs/02_economy_monetization.md`
 - JSON schemas, Save Data fields, EventBus signals -> `docs/ai_specs/03_data_and_signals.md`
 - Pixel Art character poses, Tweens, Shaders, Hit-stop, Audio cues -> `docs/ai_specs/04_ai_asset_and_juice.md`
+- Android release readiness (build, signing, Play policy, performance budgets) -> `docs/release_checklist_android.md`
+- What is still not done (overhaul phases, open questions, performance, stubs) -> `docs/TODO.md`
