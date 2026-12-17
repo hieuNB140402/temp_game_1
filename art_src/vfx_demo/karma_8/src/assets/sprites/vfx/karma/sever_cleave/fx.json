@@ -1,0 +1,542 @@
+{
+ "schema": "generate2dsprite.pixelfx.v1",
+ "tool": {
+  "name": "fx_pixelfx",
+  "version": "0.7.0"
+ },
+ "artSource": "code-drawn by pixelfx (third-party code-driven pixel-art effects, MIT)",
+ "pixelfx": {
+  "repository": "https://github.com/patch-gg/pixelfx",
+  "remote": null,
+  "commit": null,
+  "dirty": null,
+  "version": "0.3.1",
+  "license": "MIT",
+  "copyright": [
+   "Copyright (c) 2026 Patch",
+   "Copyright (c) 2026 Hugo Duprez"
+  ]
+ },
+ "credits": "CREDITS.txt (pixelfx LICENSE and NOTICE.md; ship it with the frames)",
+ "effect": {
+  "id": "melee/heavy-cleave",
+  "name": "Heavy cleave",
+  "loop": false,
+  "fps": 20.0,
+  "frames": 39,
+  "frameSize": [
+   208,
+   116
+  ],
+  "pivot": [
+   68,
+   96
+  ],
+  "act": {
+   "windup": 0.42,
+   "recovery": 0,
+   "onBody": false,
+   "targets": [
+    66
+   ],
+   "hits": [
+    {
+     "t": 0.335,
+     "freeze": 0.2,
+     "shake": 0.34,
+     "amp": 3,
+     "push": 3.2
+    }
+   ],
+   "poses": [
+    {
+     "t": -0.42,
+     "how": "smooth",
+     "pose": {
+      "crouch": 3,
+      "fx": 11,
+      "fy": -21,
+      "bx": 9,
+      "by": -21,
+      "ffx": 7,
+      "fbx": -7,
+      "weapon": "greatsword",
+      "two": true,
+      "sa": -1,
+      "x": -4
+     }
+    },
+    {
+     "t": -0.3,
+     "how": "smooth",
+     "pose": {
+      "crouch": 4,
+      "fx": 13,
+      "fy": -29,
+      "bx": 9,
+      "by": -21,
+      "ffx": 7,
+      "fbx": -7,
+      "weapon": "greatsword",
+      "two": true,
+      "sa": -1.3,
+      "x": -3
+     }
+    },
+    {
+     "t": -0.12,
+     "how": "smooth",
+     "pose": {
+      "crouch": 4,
+      "fx": 1,
+      "fy": -42,
+      "bx": 9,
+      "by": -21,
+      "ffx": 8,
+      "fbx": -7,
+      "weapon": "greatsword",
+      "two": true,
+      "sa": -2.45,
+      "x": -4,
+      "lean": -2
+     }
+    },
+    {
+     "t": 0.2,
+     "how": "smooth",
+     "pose": {
+      "crouch": 3,
+      "fx": 1,
+      "fy": -42,
+      "bx": 9,
+      "by": -21,
+      "ffx": 8,
+      "fbx": -7,
+      "weapon": "greatsword",
+      "two": true,
+      "sa": -2.45,
+      "x": -4,
+      "lean": -2
+     }
+    },
+    {
+     "t": 0.27,
+     "how": "snap",
+     "pose": {
+      "crouch": 0,
+      "fx": 11,
+      "fy": -42,
+      "bx": 9,
+      "by": -21,
+      "ffx": 10,
+      "fbx": -7,
+      "weapon": "greatsword",
+      "two": true,
+      "sa": -1.45,
+      "x": -1,
+      "y": -2,
+      "lean": 2,
+      "ghost": 1
+     }
+    },
+    {
+     "t": 0.31,
+     "how": "snap",
+     "pose": {
+      "crouch": 3,
+      "fx": 18,
+      "fy": -33,
+      "bx": 9,
+      "by": -21,
+      "ffx": 12,
+      "fbx": -7,
+      "weapon": "greatsword",
+      "two": true,
+      "sa": -0.45,
+      "x": 0,
+      "y": -1,
+      "lean": 4,
+      "ghost": 1
+     }
+    },
+    {
+     "t": 0.335,
+     "how": "snap",
+     "pose": {
+      "crouch": 7,
+      "fx": 17,
+      "fy": -21,
+      "bx": 9,
+      "by": -21,
+      "ffx": 11,
+      "fbx": -10,
+      "weapon": "greatsword",
+      "two": true,
+      "sa": 0.72,
+      "x": 0,
+      "lean": 6,
+      "toeB": true
+     }
+    },
+    {
+     "t": 0.85,
+     "how": "smooth",
+     "pose": {
+      "crouch": 6,
+      "fx": 17,
+      "fy": -21,
+      "bx": 9,
+      "by": -21,
+      "ffx": 11,
+      "fbx": -10,
+      "weapon": "greatsword",
+      "two": true,
+      "sa": 0.72,
+      "x": 0,
+      "lean": 5,
+      "toeB": true
+     }
+    },
+    {
+     "t": 1.3,
+     "how": "smooth",
+     "pose": {
+      "crouch": 4,
+      "fx": 15,
+      "fy": -23,
+      "bx": 9,
+      "by": -21,
+      "ffx": 7,
+      "fbx": -7,
+      "weapon": "greatsword",
+      "two": true,
+      "sa": 0.1,
+      "x": -2,
+      "lean": 2
+     }
+    },
+    {
+     "t": 1.7,
+     "how": "smooth",
+     "pose": {
+      "crouch": 3,
+      "fx": 11,
+      "fy": -21,
+      "bx": 9,
+      "by": -21,
+      "ffx": 7,
+      "fbx": -7,
+      "weapon": "greatsword",
+      "two": true,
+      "sa": -1,
+      "x": -4
+     }
+    }
+   ]
+  }
+ },
+ "options": {
+  "palette": [
+   "#1a1a30",
+   "#3a3a68",
+   "#6a6aa8",
+   "#a8a8e0",
+   "#d8d8ff",
+   "#ffffff"
+  ]
+ },
+ "seed": null,
+ "actor": false,
+ "recolour": {
+  "ramp": [
+   "#1a1a30",
+   "#3a3a68",
+   "#6a6aa8",
+   "#a8a8e0",
+   "#d8d8ff",
+   "#ffffff"
+  ],
+  "snap": null
+ },
+ "alpha": "binary",
+ "engine": {
+  "sampling": "nearest",
+  "pixelArt": true,
+  "pivot": [
+   46,
+   79
+  ],
+  "cropped": [
+   22,
+   17,
+   169,
+   109
+  ]
+ },
+ "qa": {
+  "status": "needs-visual-review",
+  "method": "fx_pixelfx v1: pixelfx tools/render.mjs --sheet --no-actor --bg none (the effect alone on transparency), sliced by its Aseprite JSON, optional binary alpha and nearest-colour snap (luminance-weighted RGB), re-packed",
+  "notProven": [
+   "That the effect reads at the game's scale and against its backgrounds (look at preview.gif and in the game).",
+   "Timing against the character's action (pivot and hit frames are the effect's own; place it in the game).",
+   "That the license notice reaches the player-facing credits: CREDITS.txt must ship with the frames."
+  ],
+  "checks": [
+   {
+    "id": "frames",
+    "status": "pass",
+    "value": 39,
+    "threshold": 39
+   },
+   {
+    "id": "not-empty",
+    "status": "pass",
+    "value": 1859,
+    "threshold": 1
+   },
+   {
+    "id": "edge-contact",
+    "status": "pass",
+    "value": [],
+    "threshold": [],
+    "note": "frames with visible pixels on the canvas border (a cut glow shows as a box)"
+   },
+   {
+    "id": "colours",
+    "status": "skipped",
+    "value": 6106,
+    "threshold": null,
+    "note": "distinct colours over every frame (a measurement, not a gate)"
+   },
+   {
+    "id": "alpha-levels",
+    "status": "skipped",
+    "value": 2,
+    "threshold": null,
+    "note": "2 = binary alpha (the default); more = --alpha keep: soft, near-black glow edges"
+   }
+  ],
+  "inputs": [],
+  "outputs": [
+   {
+    "path": "frames/heavy-cleave_000.png",
+    "sha256": "788083ce595105423aeca275a6de7aa6ec33accc01ced62002049d6b91b2f61b",
+    "bytes": 199
+   },
+   {
+    "path": "frames/heavy-cleave_001.png",
+    "sha256": "33e34863ed08e9a90330273160b0ebe80daf041d9c4a7b6c63a86ebe1d615bbf",
+    "bytes": 571
+   },
+   {
+    "path": "frames/heavy-cleave_002.png",
+    "sha256": "86448d873b59eeb552239f74af3e2516a86532e89140a18925058317f0b7f4ca",
+    "bytes": 533
+   },
+   {
+    "path": "frames/heavy-cleave_003.png",
+    "sha256": "fe9d55efcd52501270c8e7896017e2b37b6cccc8ef3aa85a8834e0c6bfe6afc8",
+    "bytes": 659
+   },
+   {
+    "path": "frames/heavy-cleave_004.png",
+    "sha256": "ce27d30eba0f5521ede956a041b48b7b1e19ddca615f4cf789013a506057caa0",
+    "bytes": 662
+   },
+   {
+    "path": "frames/heavy-cleave_005.png",
+    "sha256": "7adc1366b70b409e4e6df9b623e6efbe00a0c66c1e61be0c8e7954be6494c00d",
+    "bytes": 669
+   },
+   {
+    "path": "frames/heavy-cleave_006.png",
+    "sha256": "703669e4099e86d88482a4b823a824bce4f63c5b569a06f57aa98f712d71e136",
+    "bytes": 1131
+   },
+   {
+    "path": "frames/heavy-cleave_007.png",
+    "sha256": "d91bfce0e167648acd74510780eb37dd56ead50be282133475cd59dae8ac1857",
+    "bytes": 3087
+   },
+   {
+    "path": "frames/heavy-cleave_008.png",
+    "sha256": "43e99c7712192ae824e2ad2ccea4f1f4d4655c72746d0574f798b27c9fc95f80",
+    "bytes": 3176
+   },
+   {
+    "path": "frames/heavy-cleave_009.png",
+    "sha256": "053be06617d1acc768bea2b42785385775172b9564da6b6f9e0b96a80a537e86",
+    "bytes": 4356
+   },
+   {
+    "path": "frames/heavy-cleave_010.png",
+    "sha256": "0909cfab42654dee0558670ed94f6f84eb4f169a1eba1a552c5daad35a71ed70",
+    "bytes": 4325
+   },
+   {
+    "path": "frames/heavy-cleave_011.png",
+    "sha256": "1550257fe3305aa34a24ef09f829b30ed11e379faecfc664dfd2dee5a9e540a3",
+    "bytes": 4424
+   },
+   {
+    "path": "frames/heavy-cleave_012.png",
+    "sha256": "8d4282edf5330ad58d6e62b8add7b088725800a4622bb7df3f2e432f2b1d128b",
+    "bytes": 4616
+   },
+   {
+    "path": "frames/heavy-cleave_013.png",
+    "sha256": "9f410d159d33bfc7c4e62176d364481dccb662e145e546cdac52f9c35d503c1a",
+    "bytes": 4523
+   },
+   {
+    "path": "frames/heavy-cleave_014.png",
+    "sha256": "e20f1e756023f72bb6403e565675bf1d22ce3bd497ab76c83f0e886c0856f088",
+    "bytes": 4546
+   },
+   {
+    "path": "frames/heavy-cleave_015.png",
+    "sha256": "3c01d372aeb2d126cc3ca838b7bfca182cae294c0c9c408d3cc672eae044e34f",
+    "bytes": 4467
+   },
+   {
+    "path": "frames/heavy-cleave_016.png",
+    "sha256": "6f45ebba07046ab4729127f7b4e1799f67e291ecb840012c3ff09aa84f2f9c22",
+    "bytes": 4405
+   },
+   {
+    "path": "frames/heavy-cleave_017.png",
+    "sha256": "7eb8c6ae1c2b0a08e3aed4baea9f949c01202d1740dc275912f210b3c66f40a5",
+    "bytes": 4407
+   },
+   {
+    "path": "frames/heavy-cleave_018.png",
+    "sha256": "de12e38de0d7dc05c39a8e66d838d798f72e22be930e0c5a2aa9e52871f90184",
+    "bytes": 4386
+   },
+   {
+    "path": "frames/heavy-cleave_019.png",
+    "sha256": "9ab8419f6e43f410cf25e2d7797321812d366f79b6003b7cda406771efcf6784",
+    "bytes": 4183
+   },
+   {
+    "path": "frames/heavy-cleave_020.png",
+    "sha256": "08d4cf64b7985de85f4fc853a319bf3855eb0812a2642a1a3f6024755a0cd2e8",
+    "bytes": 4189
+   },
+   {
+    "path": "frames/heavy-cleave_021.png",
+    "sha256": "dc26bc4b011e5ea66a07a4a7fac7d7a7b63f5d08eeca59b44b8655b517b63349",
+    "bytes": 3960
+   },
+   {
+    "path": "frames/heavy-cleave_022.png",
+    "sha256": "4f61c2bd905348a5113ab6b50f9d97aeb350569984ad9b13725a5c3b35cf323d",
+    "bytes": 3626
+   },
+   {
+    "path": "frames/heavy-cleave_023.png",
+    "sha256": "f298e3f5ab58bcad2637f34a7fa6c8dcb1206c3a0d4b87a27999b0527756c837",
+    "bytes": 3295
+   },
+   {
+    "path": "frames/heavy-cleave_024.png",
+    "sha256": "4c368efecb713fc92bdaa1982dcb62123c2d347a816bf19526940ab4520f4026",
+    "bytes": 3181
+   },
+   {
+    "path": "frames/heavy-cleave_025.png",
+    "sha256": "07fe6f197400046641a3979f89dcd9711c977ada189a866659930efdccabab45",
+    "bytes": 3032
+   },
+   {
+    "path": "frames/heavy-cleave_026.png",
+    "sha256": "7c1bb8cf35c02267db0435d14b7cbfb11a516f8d15f33540a4f66f6faa6aee6a",
+    "bytes": 2731
+   },
+   {
+    "path": "frames/heavy-cleave_027.png",
+    "sha256": "ba43e49bd60b6f0997aaefdf958e2c46a4fa8890e60d26196cc0d45bb4982080",
+    "bytes": 2425
+   },
+   {
+    "path": "frames/heavy-cleave_028.png",
+    "sha256": "59033e1f7845e593fc0b6b99d2d9b821b9cd3ea53dd743ce29866912a5707f79",
+    "bytes": 2251
+   },
+   {
+    "path": "frames/heavy-cleave_029.png",
+    "sha256": "dc1e1aded4034e13dc50db20d2bc3281813a72af1d61ff3bbb53e35611bdba99",
+    "bytes": 1913
+   },
+   {
+    "path": "frames/heavy-cleave_030.png",
+    "sha256": "4baa7b60973e3a2efdb1ed0a4eefb332b034981b438f3c65a8adcaa0f0d7e28c",
+    "bytes": 1538
+   },
+   {
+    "path": "frames/heavy-cleave_031.png",
+    "sha256": "ffad5807fdb0206736a7682c826a2d5bfe8515e2d6c40f7cd35fe83ab24b81da",
+    "bytes": 1199
+   },
+   {
+    "path": "frames/heavy-cleave_032.png",
+    "sha256": "dd754d1a57260079b4d746594ec54ab2083d068a5e6f7babd8dc02b08c2779da",
+    "bytes": 755
+   },
+   {
+    "path": "frames/heavy-cleave_033.png",
+    "sha256": "b6bff9151a56a6422bcf74400d21b83f03019ebc73f177feaacf32a566160acb",
+    "bytes": 380
+   },
+   {
+    "path": "frames/heavy-cleave_034.png",
+    "sha256": "01b1448f64d5d37d18f46d7adbf9bb81697ec86a142b5b178dac4652f5626a8a",
+    "bytes": 276
+   },
+   {
+    "path": "frames/heavy-cleave_035.png",
+    "sha256": "47e4badab81795ad18f72b166ed65ef4d5cf2da9e52ef07b989807ae3e51016a",
+    "bytes": 238
+   },
+   {
+    "path": "frames/heavy-cleave_036.png",
+    "sha256": "0afd700875c6e5055da3ae0eb4eb2ea389e2c352c2cf2cd3075338176bbb9d3e",
+    "bytes": 185
+   },
+   {
+    "path": "frames/heavy-cleave_037.png",
+    "sha256": "343bbb6bb5d16f2f280cbef83ecfcd512a554194cdc28bf048455c0df3a1c8cd",
+    "bytes": 174
+   },
+   {
+    "path": "frames/heavy-cleave_038.png",
+    "sha256": "343bbb6bb5d16f2f280cbef83ecfcd512a554194cdc28bf048455c0df3a1c8cd",
+    "bytes": 174
+   },
+   {
+    "path": "sheet.png",
+    "sha256": "9ec20d03303cfa9ebc77ebcf887b84152da1796fe26004a2c73d57474c40cf24",
+    "bytes": 87211
+   },
+   {
+    "path": "sheet.json",
+    "sha256": "4431168fdf83c64be8dc7718830cc538b68959cc920761ada39180b13df42706",
+    "bytes": 20358
+   },
+   {
+    "path": "preview.gif",
+    "sha256": "d202d5d90a11cc9d022d6eaf474ac47b4a26d06b6804570089dc8e20ae764da9",
+    "bytes": 180993
+   },
+   {
+    "path": "CREDITS.txt",
+    "sha256": "dc4a0e5c3e1b2c3230260326a013afc42999ddd1354bfd33f4033483887df0cf",
+    "bytes": 2265
+   }
+  ],
+  "tool": {
+   "name": "fx_pixelfx",
+   "version": "0.7.0"
+  }
+ }
+}

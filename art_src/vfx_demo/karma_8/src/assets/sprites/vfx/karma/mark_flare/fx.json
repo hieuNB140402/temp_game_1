@@ -1,0 +1,530 @@
+{
+ "schema": "generate2dsprite.pixelfx.v1",
+ "tool": {
+  "name": "fx_pixelfx",
+  "version": "0.7.0"
+ },
+ "artSource": "code-drawn by pixelfx (third-party code-driven pixel-art effects, MIT)",
+ "pixelfx": {
+  "repository": "https://github.com/patch-gg/pixelfx",
+  "remote": "https://github.com/patch-gg/pixelfx",
+  "commit": "5294518ce7c72e48b6100a744596e0acf57f2826",
+  "dirty": false,
+  "version": "0.3.1",
+  "license": "MIT",
+  "copyright": [
+   "Copyright (c) 2026 Patch",
+   "Copyright (c) 2026 Hugo Duprez"
+  ]
+ },
+ "credits": "CREDITS.txt (pixelfx LICENSE and NOTICE.md; ship it with the frames)",
+ "effect": {
+  "id": "projectiles/flare",
+  "name": "Signal flare",
+  "loop": false,
+  "fps": 15.0,
+  "frames": 76,
+  "frameSize": [
+   152,
+   232
+  ],
+  "pivot": [
+   76,
+   226
+  ],
+  "act": null
+ },
+ "options": {
+  "palette": [
+   "#2a0a08",
+   "#6b1a0c",
+   "#b3340e",
+   "#f26a12",
+   "#ffa02a",
+   "#ffd24a",
+   "#fff3b0"
+  ]
+ },
+ "seed": null,
+ "actor": false,
+ "recolour": {
+  "ramp": [
+   "#2a0a08",
+   "#6b1a0c",
+   "#b3340e",
+   "#f26a12",
+   "#ffa02a",
+   "#ffd24a",
+   "#fff3b0"
+  ],
+  "snap": null
+ },
+ "alpha": "binary",
+ "engine": {
+  "sampling": "nearest",
+  "pixelArt": true,
+  "pivot": [
+   53,
+   179
+  ],
+  "cropped": [
+   23,
+   47,
+   139,
+   232
+  ]
+ },
+ "qa": {
+  "status": "needs-visual-review",
+  "method": "fx_pixelfx v1: pixelfx tools/render.mjs --sheet --no-actor --bg none (the effect alone on transparency), sliced by its Aseprite JSON, optional binary alpha and nearest-colour snap (luminance-weighted RGB), re-packed",
+  "notProven": [
+   "That the effect reads at the game's scale and against its backgrounds (look at preview.gif and in the game).",
+   "Timing against the character's action (pivot and hit frames are the effect's own; place it in the game).",
+   "That the license notice reaches the player-facing credits: CREDITS.txt must ship with the frames."
+  ],
+  "checks": [
+   {
+    "id": "frames",
+    "status": "pass",
+    "value": 76,
+    "threshold": 76
+   },
+   {
+    "id": "not-empty",
+    "status": "pass",
+    "value": 2109,
+    "threshold": 1
+   },
+   {
+    "id": "edge-contact",
+    "status": "warn",
+    "value": [
+     0
+    ],
+    "threshold": [],
+    "note": "frames with visible pixels on the canvas border (a cut glow shows as a box)"
+   },
+   {
+    "id": "colours",
+    "status": "skipped",
+    "value": 13034,
+    "threshold": null,
+    "note": "distinct colours over every frame (a measurement, not a gate)"
+   },
+   {
+    "id": "alpha-levels",
+    "status": "skipped",
+    "value": 2,
+    "threshold": null,
+    "note": "2 = binary alpha (the default); more = --alpha keep: soft, near-black glow edges"
+   }
+  ],
+  "inputs": [],
+  "outputs": [
+   {
+    "path": "frames/flare_000.png",
+    "sha256": "73f08cdf271219a6407d5fdddf9a64fe0b686fe0a9d26a07c3c741f64b317f6f",
+    "bytes": 727
+   },
+   {
+    "path": "frames/flare_001.png",
+    "sha256": "d3ce391acffa86a4cfb5d2fa5a9bc3c09c7418fcdd96ea25030cbf63214a8d23",
+    "bytes": 639
+   },
+   {
+    "path": "frames/flare_002.png",
+    "sha256": "ed415cc12a77fd9d095c5fff96d347b984a1535b195c7318f13ace9e6ee82111",
+    "bytes": 963
+   },
+   {
+    "path": "frames/flare_003.png",
+    "sha256": "341923fa141db8de29c1b1ef8a69f1af278e78135074f77acea9a9a852a03299",
+    "bytes": 1336
+   },
+   {
+    "path": "frames/flare_004.png",
+    "sha256": "e10b0837891423f6d1f7af7f725cd7ce127200fb4337896d1db4c53a44a7a85d",
+    "bytes": 1620
+   },
+   {
+    "path": "frames/flare_005.png",
+    "sha256": "2e0c8cc8b7826428e264f83a7c49b6292f1b1d1d7113b52ec043bb3025aef98f",
+    "bytes": 1761
+   },
+   {
+    "path": "frames/flare_006.png",
+    "sha256": "5b0d7a9fa8b10c799242d06ff86b5c860bbc9882570e28fb313af520337c2ea5",
+    "bytes": 2006
+   },
+   {
+    "path": "frames/flare_007.png",
+    "sha256": "a81d8aaeb697ff5768a702e7647710c105dc4e1e91ff091a9cbf3f5738a7543a",
+    "bytes": 2066
+   },
+   {
+    "path": "frames/flare_008.png",
+    "sha256": "b1d644717e97ad2dfee5167aafdb7c6b19fcb7770dd0b2cbf2c2385f6049ff59",
+    "bytes": 2229
+   },
+   {
+    "path": "frames/flare_009.png",
+    "sha256": "18294288a4dbabbd1aaef9ace23401bcf03a03a7949502c59622c7dcaaa20717",
+    "bytes": 2151
+   },
+   {
+    "path": "frames/flare_010.png",
+    "sha256": "904829a8fe1aeaf6310415e5d5b00692bb13aa6bf9d87db516effc94072c5edc",
+    "bytes": 2099
+   },
+   {
+    "path": "frames/flare_011.png",
+    "sha256": "072750813f8bb29cd136a5d80ee16939b0c5cb4c59206d6f87b507e54c96c5c4",
+    "bytes": 2068
+   },
+   {
+    "path": "frames/flare_012.png",
+    "sha256": "cf1bdf19e60d4e6398ca9dc0b6a632d712f97b2fd9bc0449157c0e80886dc538",
+    "bytes": 2069
+   },
+   {
+    "path": "frames/flare_013.png",
+    "sha256": "e5f257b781fe40d64b8f9ae9f362a8f12ae0329a6f86ed6e53466e76ca33fb21",
+    "bytes": 5362
+   },
+   {
+    "path": "frames/flare_014.png",
+    "sha256": "f21671e73a319c29d397abfcebca17e5b98a2fb53dfceb5b38b4e831764abec2",
+    "bytes": 5017
+   },
+   {
+    "path": "frames/flare_015.png",
+    "sha256": "31a8d732b6fb356289de1ea2f17bc0f6fe3dc48cdf9f07aacce9d523f4744c93",
+    "bytes": 4613
+   },
+   {
+    "path": "frames/flare_016.png",
+    "sha256": "8cb1ba0d895964ae65d7a2de04ced7f1e75fc30955608cdb3f47398e5da07762",
+    "bytes": 4070
+   },
+   {
+    "path": "frames/flare_017.png",
+    "sha256": "a3c8b0f66881703549b87fab68ea110b3a004c78e607a082e32407547642ad45",
+    "bytes": 3089
+   },
+   {
+    "path": "frames/flare_018.png",
+    "sha256": "3df3a59ba5179cf72e325682c1b7f2b42c6e2ddb82f35c0e997b82a48ebd11e5",
+    "bytes": 3221
+   },
+   {
+    "path": "frames/flare_019.png",
+    "sha256": "ca9d195f825b105b89e017c0d8afcdec5dcc5dec576acc82fa4697430d213a61",
+    "bytes": 3145
+   },
+   {
+    "path": "frames/flare_020.png",
+    "sha256": "1932c92e1fce01f7ba9efa0dff53bcdb19e181ecbf265379fef42817713ef081",
+    "bytes": 2712
+   },
+   {
+    "path": "frames/flare_021.png",
+    "sha256": "1a6ced7aad23f7703ec866ad14cbf99d9f25021fbca4d537252466d9af281293",
+    "bytes": 2433
+   },
+   {
+    "path": "frames/flare_022.png",
+    "sha256": "b93d210de60e4159fcee0146a6d00ada1f8fdf9562fa0d9dcd8b7d5810470fbb",
+    "bytes": 2411
+   },
+   {
+    "path": "frames/flare_023.png",
+    "sha256": "1ca9edf4720247bb0e12e8cd9e9c08551e92b04b846d1935c24f2c623c3c141f",
+    "bytes": 2474
+   },
+   {
+    "path": "frames/flare_024.png",
+    "sha256": "ec9caa0989c16f259cecdf10eb25f43213e57e2ee62241473b00fbee1bb72724",
+    "bytes": 2282
+   },
+   {
+    "path": "frames/flare_025.png",
+    "sha256": "595704fcf6d413752b22eed02a5ea345d10b93d8aafaba91d74ebc9036cbc1d7",
+    "bytes": 2520
+   },
+   {
+    "path": "frames/flare_026.png",
+    "sha256": "41ede23f88e677ae510880e9513ca071f8a83c82b83ea09ff414f5189e50e34c",
+    "bytes": 2504
+   },
+   {
+    "path": "frames/flare_027.png",
+    "sha256": "9f2905bebfc0832fb75f0a396fe5ec7e3e0fa4e9a02b9cfc3bbb34f13d91ddeb",
+    "bytes": 2640
+   },
+   {
+    "path": "frames/flare_028.png",
+    "sha256": "2ba60ae490bbb765c3116e8f2097cef6a3d0db0b5c8cd1d33e6e5b38d1ddf45f",
+    "bytes": 2833
+   },
+   {
+    "path": "frames/flare_029.png",
+    "sha256": "25bab82fe3ed8acbdf8bdbd22e6a0a41ce0c0efce5e1387883f4ff24b13a8784",
+    "bytes": 2391
+   },
+   {
+    "path": "frames/flare_030.png",
+    "sha256": "da37f4c0fd2a5679388a7976192c0f241c1347341560b210a38b32f8a6a71553",
+    "bytes": 2506
+   },
+   {
+    "path": "frames/flare_031.png",
+    "sha256": "b71283b3b7ee504a1c444126730d5cfe24bd899f549c96ac88996219904047d6",
+    "bytes": 2613
+   },
+   {
+    "path": "frames/flare_032.png",
+    "sha256": "ca18038d456c0caa90853fc43a2ce921ca141fb6a65812daad3f5dd030690ca3",
+    "bytes": 2146
+   },
+   {
+    "path": "frames/flare_033.png",
+    "sha256": "6b948dd7172ff3621998bd8a42fb38aada3c8a2419195ab29dd75420e4a7634c",
+    "bytes": 2732
+   },
+   {
+    "path": "frames/flare_034.png",
+    "sha256": "c8f2f751801f93c8af0a03eff9c3008f2eb0f8e9178105e582849f4c9cb494dd",
+    "bytes": 2773
+   },
+   {
+    "path": "frames/flare_035.png",
+    "sha256": "53bf214e3b319d50e8682eaa53ae9c467655b0ac247c3af31188cb76d52baa68",
+    "bytes": 2845
+   },
+   {
+    "path": "frames/flare_036.png",
+    "sha256": "a413ee6076da78710c2b0121d64d1cf6eb9c3e31bbc576837684b3b3b14f856d",
+    "bytes": 2079
+   },
+   {
+    "path": "frames/flare_037.png",
+    "sha256": "b5d75895cf90fe70d5d15a28e4dc04332fef002114efebe88efc8c2d7b29ddea",
+    "bytes": 2352
+   },
+   {
+    "path": "frames/flare_038.png",
+    "sha256": "5c1682342b72f9c7786956bf4e9bcec464fb1bf82a27f66434f0c24f52299e32",
+    "bytes": 2808
+   },
+   {
+    "path": "frames/flare_039.png",
+    "sha256": "0deb8e91bb047f21c06126d011fbf829ce21f9998ca1e4cdaf2f11564db65532",
+    "bytes": 2871
+   },
+   {
+    "path": "frames/flare_040.png",
+    "sha256": "e654914d17226cef664fff688f2df848d656c21b6d54108614aa0d4a7dbdcb42",
+    "bytes": 2778
+   },
+   {
+    "path": "frames/flare_041.png",
+    "sha256": "42f92e5d5d2731b9d642f02c8f6521971981a8e17790402c76b0ef6678b6bbbc",
+    "bytes": 2437
+   },
+   {
+    "path": "frames/flare_042.png",
+    "sha256": "db3bd87ac103733539afdf718bb1106fdab743ac45a4c391bae83f566c7f92b6",
+    "bytes": 2666
+   },
+   {
+    "path": "frames/flare_043.png",
+    "sha256": "0d3b0659fdffb873defe242690eafb591a8ec688bea8bef79998ae1e840cbd2a",
+    "bytes": 2632
+   },
+   {
+    "path": "frames/flare_044.png",
+    "sha256": "96e3f22027194f9ccd80ec3abf61f3088602b5414a16a00fae02b07c6359f74b",
+    "bytes": 2533
+   },
+   {
+    "path": "frames/flare_045.png",
+    "sha256": "5e5213f4c66bc8223e18dc98818d3479f6b8bb4b04c2330ea805851603ce0751",
+    "bytes": 2581
+   },
+   {
+    "path": "frames/flare_046.png",
+    "sha256": "468beb7253ab4f676622365ec46ebbd2ea021295127c5a1aee5d7f0c2a3910c0",
+    "bytes": 1972
+   },
+   {
+    "path": "frames/flare_047.png",
+    "sha256": "d2d556517d0f6929b28388d98bd9de48979ef0972e87b222c1347a124176c049",
+    "bytes": 2385
+   },
+   {
+    "path": "frames/flare_048.png",
+    "sha256": "7ca7253c3e9f4eba2396e7742c78295c0a8d1ec773839585149ac6a485fecb93",
+    "bytes": 2389
+   },
+   {
+    "path": "frames/flare_049.png",
+    "sha256": "c03612d9f4341ec8cf6b41d6353492c0d20974960a44a42d9724b58a76eda683",
+    "bytes": 2569
+   },
+   {
+    "path": "frames/flare_050.png",
+    "sha256": "06327ca04cd74af7e469f745161782d4cf5a01a4494f2fd6cfdbfbfca7058e6c",
+    "bytes": 2311
+   },
+   {
+    "path": "frames/flare_051.png",
+    "sha256": "676b36f06a80ceb9b1e4b007d0043aab73fef1af00a495a5098eb4179a7f636c",
+    "bytes": 1891
+   },
+   {
+    "path": "frames/flare_052.png",
+    "sha256": "53d4cd21fc257098c66de7f07326909067f18e19c8f03c23c5bda582f6171c30",
+    "bytes": 1801
+   },
+   {
+    "path": "frames/flare_053.png",
+    "sha256": "893d672ad36675375c8173b059bc941812e5d8eec2b4dc8624d18ad4ceea2c7d",
+    "bytes": 1591
+   },
+   {
+    "path": "frames/flare_054.png",
+    "sha256": "15c8d83680055cc330102925c26c1ebb22514afc8b6c0731be4bcf553805c75e",
+    "bytes": 1457
+   },
+   {
+    "path": "frames/flare_055.png",
+    "sha256": "02c0ea1c8a84f9ecc6d98f5a800bdaed901a3a4958fcc52b4398d95078eb2f9b",
+    "bytes": 1290
+   },
+   {
+    "path": "frames/flare_056.png",
+    "sha256": "72fc38ed1a0214bec28ac88bb446698b73189c4d3cefa16d26cd30e59f0b50bc",
+    "bytes": 1138
+   },
+   {
+    "path": "frames/flare_057.png",
+    "sha256": "c0a414d0250e50b0662fffafac7e87812f55ec7bbe8c2dc3e792aa79a7a572af",
+    "bytes": 908
+   },
+   {
+    "path": "frames/flare_058.png",
+    "sha256": "c826d6fb1500a29a317f6ee64ea43265d4fbbc90622f8b882719c792b9027683",
+    "bytes": 779
+   },
+   {
+    "path": "frames/flare_059.png",
+    "sha256": "b0e3f99a3fa48632874287fc2b1c98955021ce576509b268fb66d844c01cb450",
+    "bytes": 688
+   },
+   {
+    "path": "frames/flare_060.png",
+    "sha256": "f160b310ef9c8ff5c43d2323aaaf95bd472f46b0087e55229a933ac0b074f98f",
+    "bytes": 644
+   },
+   {
+    "path": "frames/flare_061.png",
+    "sha256": "67df07caf67409a64775dc7874cfbdce543a668a10bf8608251020f136cf7ffb",
+    "bytes": 576
+   },
+   {
+    "path": "frames/flare_062.png",
+    "sha256": "337ca6f269939b57ce3cfd8c9da8ca58f1e90d3d9f072f8dccfcef2a87addf9a",
+    "bytes": 555
+   },
+   {
+    "path": "frames/flare_063.png",
+    "sha256": "e9d49c7c83a68c5d39343ba45eff270434d1ba6b3a540f54a6d13f2eae1f47b4",
+    "bytes": 529
+   },
+   {
+    "path": "frames/flare_064.png",
+    "sha256": "4b34d92fa754bc71a98e50151893334a4700f49f55536fff22a3764da84275c1",
+    "bytes": 495
+   },
+   {
+    "path": "frames/flare_065.png",
+    "sha256": "2d20d87c9c65f08ec75ea51b82959e707c4d2a1a318bf3cdbb3a145c2c786cc5",
+    "bytes": 430
+   },
+   {
+    "path": "frames/flare_066.png",
+    "sha256": "1f07e4853354c62e270b27523481e6552dd50208ee8578bd08da3285f97faf90",
+    "bytes": 389
+   },
+   {
+    "path": "frames/flare_067.png",
+    "sha256": "014b3904c0b080d7b982512d672183865b26517a04b01fb708f20495ede6166f",
+    "bytes": 288
+   },
+   {
+    "path": "frames/flare_068.png",
+    "sha256": "2becd4846065e896eb6a78ce0803519c7192660100772c8ff38d5948eb64d50c",
+    "bytes": 217
+   },
+   {
+    "path": "frames/flare_069.png",
+    "sha256": "2becd4846065e896eb6a78ce0803519c7192660100772c8ff38d5948eb64d50c",
+    "bytes": 217
+   },
+   {
+    "path": "frames/flare_070.png",
+    "sha256": "2becd4846065e896eb6a78ce0803519c7192660100772c8ff38d5948eb64d50c",
+    "bytes": 217
+   },
+   {
+    "path": "frames/flare_071.png",
+    "sha256": "2becd4846065e896eb6a78ce0803519c7192660100772c8ff38d5948eb64d50c",
+    "bytes": 217
+   },
+   {
+    "path": "frames/flare_072.png",
+    "sha256": "2becd4846065e896eb6a78ce0803519c7192660100772c8ff38d5948eb64d50c",
+    "bytes": 217
+   },
+   {
+    "path": "frames/flare_073.png",
+    "sha256": "2becd4846065e896eb6a78ce0803519c7192660100772c8ff38d5948eb64d50c",
+    "bytes": 217
+   },
+   {
+    "path": "frames/flare_074.png",
+    "sha256": "2becd4846065e896eb6a78ce0803519c7192660100772c8ff38d5948eb64d50c",
+    "bytes": 217
+   },
+   {
+    "path": "frames/flare_075.png",
+    "sha256": "2becd4846065e896eb6a78ce0803519c7192660100772c8ff38d5948eb64d50c",
+    "bytes": 217
+   },
+   {
+    "path": "sheet.png",
+    "sha256": "d2d7cc3a6b26e509bae61e3cbd02e5b0aaa7aaa36bc18180a1e3ac296a587e6e",
+    "bytes": 127554
+   },
+   {
+    "path": "sheet.json",
+    "sha256": "dab4ed906de8012d8cc47296c15076bbb8eeead063ff023b0d73dbb1a883c7aa",
+    "bytes": 29480
+   },
+   {
+    "path": "preview.gif",
+    "sha256": "7e8239f53c5eb6416e00d17abffaa5db26b0930b0aa6bffd9ddfab9b444475df",
+    "bytes": 253497
+   },
+   {
+    "path": "CREDITS.txt",
+    "sha256": "9ebc57a318a9864c1675d329dce7839810152f27645449dad1bf6b5677d50aa3",
+    "bytes": 2301
+   }
+  ],
+  "tool": {
+   "name": "fx_pixelfx",
+   "version": "0.7.0"
+  }
+ }
+}

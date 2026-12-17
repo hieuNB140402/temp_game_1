@@ -211,190 +211,378 @@
     },
     {
       "id": "sk_hellfire_basic",
-      "name": "Magma Cut",
+      "name": "Song Trảm Vô Vỏ",
       "type": "BASIC",
       "apCost": 0,
       "apGain": 1,
-      "damageMultiplier": 1.06,
+      "damageMultiplier": 0.6,
       "breakDamage": 18,
       "ignoreDefRatio": 0.05,
-      "statusEffects": [
-        {
-          "type": "BURN",
-          "damagePerTurn": 12,
-          "duration": 2
+      "statusEffects": [],
+      "hits": 2,
+      "karma": {
+        "engrave": 1,
+        "apGainIn": {
+          "ASH": 1
         }
-      ]
+      },
+      "info": "2 nhát | +1 NH"
     },
     {
       "id": "sk_hellfire_counter",
-      "name": "Infernal Iaido",
+      "name": "Phản Kích Địa Ngục",
       "type": "COUNTER",
       "apCost": 0,
       "apGain": 1,
       "damageMultiplier": 2.05,
       "breakDamage": 52,
       "ignoreDefRatio": 0.15,
-      "statusEffects": [
-        {
-          "type": "BURN",
-          "damagePerTurn": 24,
-          "duration": 2
-        }
-      ]
+      "statusEffects": [],
+      "karma": {},
+      "info": "Phản kích"
     },
     {
-      "id": "sk_hellfire_sear",
-      "name": "Cinder Brand",
+      "id": "sk_karma_chain",
+      "name": "Xích Hỏa Liên Trảm",
       "type": "SKILL",
       "apCost": 2,
       "apGain": 0,
-      "damageMultiplier": 1.55,
-      "breakDamage": 38,
-      "ignoreDefRatio": 0.15,
-      "statusEffects": [
-        {
-          "type": "BURN",
-          "damagePerTurn": 28,
-          "duration": 3
-        }
-      ],
-      "vfxId": "vfx_cinder_brand",
-      "windupAnim": "skill_brand",
-      "windupMs": 1100
+      "damageMultiplier": 0.5,
+      "hits": 3,
+      "breakDamage": 34,
+      "ignoreDefRatio": 0.0,
+      "statusEffects": [],
+      "karma": {
+        "stanceTo": "INFERNO",
+        "engrave": 2,
+        "bonus": [
+          {
+            "when": {
+              "stance": "ASH"
+            },
+            "mult": 0.25,
+            "engrave": 1
+          }
+        ]
+      },
+      "info": "3 nhát | +2 NH | Hỏa Ngục",
+      "anim": "skill_chain",
+      "vfxId": "vfx_karma_chain"
     },
     {
-      "id": "sk_hellfire_eruption",
-      "name": "Hellfire Eruption",
+      "id": "sk_karma_wave",
+      "name": "Huyết Hỏa Đao Khí",
+      "type": "SKILL",
+      "apCost": 3,
+      "apGain": 0,
+      "damageMultiplier": 1.5,
+      "breakDamage": 40,
+      "ignoreDefRatio": 0.0,
+      "statusEffects": [],
+      "karma": {
+        "stanceTo": "ASH",
+        "engrave": 2,
+        "bonus": [
+          {
+            "when": {
+              "karmaMin": 3
+            },
+            "engrave": 1
+          }
+        ]
+      },
+      "info": "+2 NH | Tàn Tro",
+      "anim": "skill_wave",
+      "motion": "stay",
+      "vfxId": "vfx_karma_wave"
+    },
+    {
+      "id": "sk_karma_rush",
+      "name": "Địa Ngục Xung Kích",
       "type": "SKILL",
       "apCost": 4,
       "apGain": 0,
-      "damageMultiplier": 2.8,
-      "breakDamage": 70,
-      "ignoreDefRatio": 0.25,
-      "detonateStatus": "BURN",
-      "detonateMult": 1.6,
-      "anim": "skill_eruption",
-      "vfxId": "vfx_hellfire_eruption",
-      "statusEffects": []
+      "damageMultiplier": 1.6,
+      "breakDamage": 45,
+      "ignoreDefRatio": 0.3,
+      "statusEffects": [],
+      "karma": {
+        "perStackMult": 0.1,
+        "bonus": [
+          {
+            "when": {
+              "karmaMin": 5
+            },
+            "refundAp": 2,
+            "ignoreDef": 0.5
+          }
+        ]
+      },
+      "info": "Xuyên giáp | +10%/NH",
+      "anim": "skill_rush",
+      "motion": "pierce",
+      "vfxId": "vfx_karma_rush"
     },
     {
-      "id": "sk_hellfire_grudge",
-      "name": "Grudge Slash",
+      "id": "sk_karma_pyre",
+      "name": "Thiên Hỏa Phần Thành",
       "type": "SKILL",
-      "apCost": 2,
+      "apCost": 7,
       "apGain": 0,
-      "damageMultiplier": 2.0,
-      "scaleByLostHp": 1.8,
-      "breakDamage": 34,
+      "damageMultiplier": 0.6,
+      "hits": 5,
+      "breakDamage": 80,
       "ignoreDefRatio": 0.1,
       "statusEffects": [],
-      "vfxId": "vfx_grudge_slash",
-      "windupAnim": "skill_grudge",
-      "windupMs": 1067
-    },
-    {
-      "id": "sk_hellfire_oath",
-      "name": "Blood Oath",
-      "type": "SKILL",
-      "apCost": 1,
-      "apGain": 2,
-      "damageMultiplier": 0.0,
-      "selfOnly": true,
-      "hpCostPct": 0.15,
-      "selfBuff": {
-        "atkPct": 0.45,
-        "turns": 4
+      "karma": {
+        "stanceTo": "INFERNO",
+        "engrave": 5,
+        "bonus": [
+          {
+            "when": {
+              "stance": "INFERNO"
+            },
+            "brittle": 2
+          }
+        ]
       },
-      "anim": "telegraph",
-      "breakDamage": 0,
-      "ignoreDefRatio": 0.0,
-      "statusEffects": [],
-      "vfxId": "vfx_blood_oath",
-      "windupAnim": "skill_oath",
-      "windupMs": 1183,
-      "buffLook": "blood"
+      "info": "5 đợt | +5 NH | Hỏa Ngục",
+      "anim": "skill_pyre",
+      "motion": "stay",
+      "vfxId": "vfx_karma_pyre"
     },
     {
-      "id": "sk_hellfire_soulsever",
-      "name": "Soul Sever",
-      "type": "SKILL",
-      "apCost": 3,
-      "apGain": 0,
-      "damageMultiplier": 2.8,
-      "executeThreshold": 0.35,
-      "executeBonus": 1.4,
-      "breakDamage": 40,
-      "ignoreDefRatio": 0.6,
-      "statusEffects": [],
-      "vfxId": "vfx_soul_sever"
-    },
-    {
-      "id": "sk_hellfire_chains",
-      "name": "Ashen Chains",
-      "type": "SKILL",
-      "apCost": 3,
-      "apGain": 0,
-      "damageMultiplier": 1.0,
-      "hits": 2,
-      "breakDamage": 46,
-      "ignoreDefRatio": 0.15,
-      "statusEffects": [
-        {
-          "type": "BURN",
-          "damagePerTurn": 18,
-          "duration": 3
-        }
-      ],
-      "vfxId": "vfx_ashen_chains"
-    },
-    {
-      "id": "sk_hellfire_ward",
-      "name": "Burning Ward",
+      "id": "sk_karma_guard",
+      "name": "Thế Thủ Luyện Ngục",
       "type": "SKILL",
       "apCost": 2,
       "apGain": 0,
-      "damageMultiplier": 0.0,
       "selfOnly": true,
-      "selfBuff": {
-        "parryWindowMs": 45,
-        "reflectBurn": {
-          "type": "BURN",
-          "damagePerTurn": 36,
-          "duration": 3
-        },
-        "turns": 2
-      },
-      "anim": "parry_dodge",
+      "damageMultiplier": 0.0,
       "breakDamage": 0,
       "ignoreDefRatio": 0.0,
       "statusEffects": [],
-      "vfxId": "vfx_burning_ward",
-      "windupAnim": "skill_ward",
-      "windupMs": 1167,
-      "buffLook": "ward"
+      "anim": "parry_dodge",
+      "selfBuff": {
+        "parryWindowMs": 45,
+        "turns": 1
+      },
+      "karma": {
+        "stanceTo": "PURGATORY",
+        "shield": 1,
+        "bonus": [
+          {
+            "when": {
+              "any": [
+                {
+                  "hpBelowPct": 60
+                },
+                {
+                  "hasDebuff": true
+                }
+              ]
+            },
+            "apGain": 1,
+            "shield": 1
+          }
+        ]
+      },
+      "info": "Khiên | Luyện Ngục",
+      "windupAnim": "skill_guard",
+      "windupMs": 1250,
+      "vfxId": "vfx_karma_guard"
     },
     {
-      "id": "sk_hellfire_naraka",
-      "name": "Naraka Gate",
+      "id": "sk_karma_absorb",
+      "name": "Tàn Tro Hấp Thụ",
+      "type": "SKILL",
+      "apCost": 3,
+      "apGain": 0,
+      "noDamage": true,
+      "damageMultiplier": 0.0,
+      "breakDamage": 0,
+      "ignoreDefRatio": 0.0,
+      "statusEffects": [],
+      "karma": {
+        "stanceTo": "ASH",
+        "absorb": 3,
+        "healPctPerAbsorb": 0.0833,
+        "bonus": [
+          {
+            "when": {
+              "stance": "INFERNO"
+            },
+            "costTo": 0,
+            "cleanse": true
+          }
+        ]
+      },
+      "info": "Hút NH, hồi HP | Tàn Tro",
+      "anim": "skill_absorb",
+      "motion": "stay",
+      "vfxId": "vfx_karma_absorb"
+    },
+    {
+      "id": "sk_karma_riposte",
+      "name": "Nghịch Lân Phản Trảm",
+      "type": "SKILL",
+      "apCost": 4,
+      "apGain": 0,
+      "damageMultiplier": 3.2,
+      "breakDamage": 60,
+      "ignoreDefRatio": 0.1,
+      "statusEffects": [],
+      "karma": {
+        "stanceTo": "INFERNO",
+        "engrave": 3,
+        "bonus": [
+          {
+            "when": {
+              "counterLast": true
+            },
+            "costTo": 1,
+            "forceCrit": true
+          }
+        ]
+      },
+      "info": "+3 NH | Hỏa Ngục",
+      "anim": "skill_riposte",
+      "motion": "lunge",
+      "vfxId": "vfx_karma_riposte"
+    },
+    {
+      "id": "sk_karma_body",
+      "name": "Bất Diệt Hỏa Thân",
       "type": "SKILL",
       "apCost": 6,
       "apGain": 0,
+      "selfOnly": true,
+      "damageMultiplier": 0.0,
+      "breakDamage": 0,
+      "ignoreDefRatio": 0.0,
+      "statusEffects": [],
+      "anim": "telegraph",
+      "karma": {
+        "stanceTo": "PURGATORY",
+        "body": 2
+      },
+      "info": "Phản nổ 2 lượt | Luyện Ngục",
+      "windupAnim": "skill_body",
+      "windupMs": 850,
+      "vfxId": "vfx_karma_body"
+    },
+    {
+      "id": "sk_karma_mark",
+      "name": "Hỏa Ngục Dấu Ấn",
+      "type": "SKILL",
+      "apCost": 2,
+      "apGain": 0,
+      "noDamage": true,
+      "damageMultiplier": 0.0,
+      "breakDamage": 0,
+      "ignoreDefRatio": 0.0,
+      "statusEffects": [],
+      "karma": {
+        "mark": 2,
+        "bonus": [
+          {
+            "when": {
+              "karmaZero": true
+            },
+            "extraAction": true
+          }
+        ]
+      },
+      "info": "Dấu Ấn 2 lượt",
+      "anim": "skill_mark",
+      "motion": "stay",
+      "vfxId": "vfx_karma_mark"
+    },
+    {
+      "id": "sk_karma_step",
+      "name": "U Minh Bộ",
+      "type": "SKILL",
+      "apCost": 4,
+      "apGain": 0,
+      "noDamage": true,
+      "damageMultiplier": 0.0,
+      "breakDamage": 25,
+      "ignoreDefRatio": 0.0,
+      "statusEffects": [],
+      "karma": {
+        "stanceTo": "ASH",
+        "blast": true,
+        "bonus": [
+          {
+            "when": {
+              "any": [
+                {
+                  "karmaMin": 6
+                },
+                {
+                  "killed": true
+                }
+              ]
+            },
+            "refundAp": 3,
+            "autoMark": 2
+          }
+        ]
+      },
+      "info": "Nổ NH | Tàn Tro",
+      "anim": "skill_step",
+      "motion": "shadow_step",
+      "vfxId": "vfx_karma_step"
+    },
+    {
+      "id": "sk_karma_sever",
+      "name": "Đoạn Hồn Trảm",
+      "type": "SKILL",
+      "apCost": 6,
+      "apGain": 0,
+      "damageMultiplier": 3.0,
+      "breakDamage": 70,
+      "ignoreDefRatio": 0.1,
+      "statusEffects": [],
+      "karma": {
+        "stanceTo": "ASH",
+        "lostHpMult": 1.5,
+        "stackMult": 0.12,
+        "bonus": [
+          {
+            "when": {
+              "stance": "INFERNO",
+              "karmaMin": 7
+            },
+            "ignoreDef": 1.0,
+            "ignoreShield": true
+          }
+        ]
+      },
+      "info": "Theo HP mất & NH | Tàn Tro",
+      "anim": "skill_sever",
+      "motion": "pierce",
+      "vfxId": "vfx_karma_sever"
+    },
+    {
+      "id": "sk_karma_realm",
+      "name": "Khai Mở: A Tu La Giới",
+      "type": "SKILL",
+      "apCost": 9,
+      "apGain": 0,
       "damageMultiplier": 3.5,
-      "breakDamage": 95,
-      "ignoreDefRatio": 0.35,
-      "detonateStatus": "BURN",
-      "detonateMult": 2.6,
-      "selfStatus": [
-        {
-          "type": "BURN",
-          "damagePerTurn": 20,
-          "duration": 2
-        }
-      ],
-      "anim": "skill_eruption",
-      "vfxId": "vfx_naraka_gate",
-      "statusEffects": []
+      "breakDamage": 90,
+      "ignoreDefRatio": 0.15,
+      "statusEffects": [],
+      "karma": {
+        "stanceTo": "REALM",
+        "engrave": 4,
+        "realm": 3
+      },
+      "info": "+4 NH | A Tu La 3 lượt",
+      "anim": "skill_realm",
+      "motion": "stay",
+      "vfxId": "vfx_karma_realm"
     }
   ]
 }

@@ -50,6 +50,7 @@ var _state_elapsed_ms: int = 0
 var _enemy_p2_ratio: float = 0.0
 var _stunned: Dictionary = {"player": false, "enemy": false}
 var _statuses: Dictionary = {"player": [], "enemy": []}
+var karma: KarmaCombat = null   # hero mechanic (Vô Vỏ Chi Kiếm) when the hero data has one
 var _buffs: Array = []
 var _flags: Dictionary = {"impactDone": false, "hitCue": false, "feintCue": false, "strikeCue": false, "anyParry": false, "reviveGrace": false, "committed": false}
 
@@ -73,7 +74,7 @@ func _init_combat(hero_id: String, st_data: Dictionary, wave_list: Array, mut: S
 	stage_data = st_data; stage_mutator = mut; enemy_atk_scale = atk_sc
 	player_max_hp = int(player_stats["maxHp"]); player_hp = player_max_hp if carry_hp < 0 else clampi(carry_hp, 1, player_max_hp)
 	player_max_ap = int(player_stats["maxAp"]); player_ap = int(player_stats["startAp"]) if carry_ap < 0 else clampi(carry_ap, 0, player_max_ap)
-	_stunned = {"player": false, "enemy": false}; _statuses = {"player": [], "enemy": []}; _buffs = []
+	_stunned = {"player": false, "enemy": false}; _statuses = {"player": [], "enemy": []}; _buffs = []; karma = KarmaCombat.create(hero_data)
 	revive_used = used_revive; _flags["committed"] = false; waves = wave_list; wave_index = 0; _spawn_wave(0)
 	_autoload("EventBus").emit_signal("unit_hp_changed", true, player_hp, player_max_hp)
 	_autoload("EventBus").emit_signal("player_ap_changed", player_ap, player_max_ap)
@@ -83,12 +84,22 @@ func submit_player_action(skill_id: String) -> bool:
 	if current_state != State.PLAYER_DECISION: return false
 	if skill_id != str(hero_data.get("basicAttackId", "")) and not hero_data.get("skillIds", []).has(skill_id): return false
 	var skill: Dictionary = _autoload("DataManager").call("get_skill", skill_id)
-	var ap_cost: int = int(skill.get("apCost", 0))
+	var ap_cost: int = skill_cost(skill)
 	if skill.is_empty() or player_ap < ap_cost: return false
-	_set_player_ap(player_ap - ap_cost + int(skill.get("apGain", 0)))
+	_set_player_ap(player_ap - ap_cost + int(skill.get("apGain", 0)) + (karma.ap_gain_bonus(skill) if karma != null else 0))
 	_apply_cast_effects(skill); _active_skill = skill; _flags["impactDone"] = false; change_state(State.PLAYER_ACTION)
 	_autoload("EventBus").emit_signal("player_action_started", str(skill.get("name", "")), false)
 	return true
+
+## "Skip turn": no action and no AP; the turn passes to the enemy (an extra action from Hỏa Ngục Dấu Ấn is given up with it).
+func skip_turn() -> bool:
+	if current_state != State.PLAYER_DECISION: return false
+	if karma != null: karma.extra_ready = false
+	_autoload("EventBus").emit_signal("player_turn_skipped"); _enter_post_action_check()
+	return true
+
+## AP a skill costs right now (a hero mechanic can change it: Tàn Tro Hấp Thụ in Hỏa Ngục, Nghịch Lân after a Counterattack).
+func skill_cost(skill: Dictionary) -> int: return int(skill.get("apCost", 0)) if karma == null else karma.cost(skill, PlayerActionResolver.ctx(self))
 
 func get_active_skill() -> Dictionary: return _active_skill
 
@@ -108,18 +119,7 @@ func submit_defense_tap(action: String) -> Dictionary:
 	if not bool(res.get("accepted", false)) or outcome == "MISS_WINDOW": return res
 	var bus: Node = _autoload("EventBus")
 	if outcome == "PERFECT_PARRY" or outcome == "PARRY":
-		var is_perf: bool = (outcome == "PERFECT_PARRY")
-		_flags["anyParry"] = true; var refl: Dictionary = SkillEffects.parry_reflect(_buffs)
-		if not refl.is_empty(): (_statuses["enemy"] as Array).append(refl)
-		_set_player_ap(player_ap + (2 if is_perf else 1) + int(player_stats.get("parryBonusAp", 0)))
-		_damage_enemy_break(PERFECT_PARRY_BREAK_DAMAGE if is_perf else PARRY_BREAK_DAMAGE)
-		if is_perf:
-			_strip_enemy_shield(1)
-			if stage_mutator == "POISON_MIASMA": (_statuses["player"] as Array).clear()
-		var heal_pct: float = float(player_stats.get("parryHealPct", 0.0)) + (0.05 if (is_perf and stage_mutator == "POISON_MIASMA") else 0.0)
-		if heal_pct > 0.0: _heal_player(maxi(1, roundi(float(player_max_hp) * heal_pct)))
-		bus.emit_signal("defense_resolved", outcome, 0)
-		# the parry feel (freeze, shake, zoom, flash, slow-mo) is ClashFx's job
+		PlayerActionResolver.on_parry(self, outcome)
 	elif outcome == "PERFECT_DODGE" or outcome == "DODGE":
 		if bool(hit.get("canParry", true)): all_hits_parried = false
 		if outcome == "PERFECT_DODGE": _set_player_ap(player_ap + 1)
@@ -155,6 +155,7 @@ func step_combat(delta_ms: int) -> void:
 
 func _enter_turn_start() -> void:
 	change_state(State.TURN_START); _tick_active_statuses()
+	if karma != null: karma.on_turn_start(is_player_turn)
 	if is_player_turn: SkillEffects.tick_buffs(player_stats, _buffs)
 	if is_player_turn and stage_mutator == "POISON_MIASMA" and player_hp > 1 and not bool(_flags.get("reviveGrace", false)):
 		player_hp = maxi(1, player_hp - maxi(1, roundi(float(player_max_hp) * 0.05)))
@@ -198,6 +199,7 @@ func _advance_enemy_hit_or_finish() -> void:
 		_active_skill = _autoload("DataManager").call("get_skill", str(hero_data.get("counterAttackId", "")))
 		_flags["impactDone"] = false; change_state(State.PLAYER_COUNTERATTACK)
 		var bus: Node = _autoload("EventBus")
+		if karma != null: karma.on_counter_triggered()
 		bus.emit_signal("counterattack_triggered"); bus.emit_signal("player_action_started", str(_active_skill.get("name", "Counter")), true)
 		return
 	_enter_post_action_check()
@@ -210,43 +212,18 @@ func _enter_post_action_check() -> void:
 		else: change_state(State.BATTLE_VICTORY)
 		return
 	if player_hp <= 0: change_state(State.REVIVE_PROMPT if not revive_used else State.BATTLE_DEFEAT); return
+	if karma != null and is_player_turn and karma.consume_extra_action():   # Hỏa Ngục Dấu Ấn on a clean target: act again, the enemy turn is skipped once
+		change_state(State.PLAYER_DECISION); _autoload("EventBus").emit_signal("enemy_intent_updated", str(active_attack.get("intentIcon", "SLASH")), active_attack.get("hits", []).size()); return
 	is_player_turn = not is_player_turn
 	if is_player_turn: active_attack = CombatFormula.roll_weighted_attack(enemy_data.get("attacks", []), enemy_phase)
 	_enter_turn_start()
 
-func _resolve_skill_against_enemy(skill_in: Dictionary, extra_ap: int) -> void:
-	if bool(skill_in.get("selfOnly", false)): _autoload("EventBus").emit_signal("player_action_impact", str(skill_in.get("name", "")), 0, false); _autoload("EventBus").emit_signal("skill_vfx_requested", str(skill_in.get("vfxId", "")), false); return
-	var skill: Dictionary = SkillEffects.prepare(skill_in, player_hp, player_max_hp, enemy_hp, enemy_max_hp)
-	var res: Dictionary = CombatFormula.resolve_skill_hit(player_stats, skill, enemy_data, enemy_hp, enemy_max_hp, enemy_phase, bool(_stunned["enemy"]), force_crit_override, enemy_shield, _enemy_p2_ratio)
-	enemy_hp = int(res["hp"]); enemy_phase = int(res["phase"])
-	if current_state == State.PLAYER_COUNTERATTACK: _strip_enemy_shield(1)
-	if bool(res["phaseChanged"]):
-		active_attack = CombatFormula.roll_weighted_attack(enemy_data.get("attacks", []), enemy_phase)
-		if enemy_phase == 2 and enemy_max_shield > 0:
-			enemy_shield = enemy_max_shield; _autoload("EventBus").emit_signal("enemy_shield_changed", enemy_shield, enemy_max_shield)
-	if extra_ap > 0: _set_player_ap(player_ap + extra_ap)
-	_damage_enemy_break(int(skill.get("breakDamage", 0)))
-	for st: Variant in skill.get("statusEffects", []):
-		if typeof(st) == TYPE_DICTIONARY: (_statuses["enemy"] as Array).append(st.duplicate())
-	var bus: Node = _autoload("EventBus")
-	bus.emit_signal("player_action_impact", str(skill.get("name", "")), int(res["damage"]), bool(res["isCrit"]))
-	var steal_ratio: float = float(skill.get("lifestealRatio", 0.0)) + float(player_stats.get("lifestealBonus", 0.0))
-	if steal_ratio > 0.0 and int(res["damage"]) > 0: _heal_player(maxi(1, roundi(float(res["damage"]) * steal_ratio)))
-	var vfx_id: String = str(skill.get("vfxId", ""))
-	if not vfx_id.is_empty(): bus.emit_signal("skill_vfx_requested", vfx_id, true)
-	var det_type: String = str(skill.get("detonateStatus", ""))
-	if not det_type.is_empty() and enemy_hp > 0:
-		var det: Dictionary = CombatFormula.consume_status_burst(_statuses["enemy"], det_type, float(skill.get("detonateMult", 1.5)))
-		_statuses["enemy"] = det["remaining"]
-		if int(det["burst"]) > 0:
-			enemy_hp = maxi(0, enemy_hp - int(det["burst"])); _damage_enemy_break(25)
-			bus.emit_signal("status_detonated", det_type, int(det["burst"]))
-	if bool(res["isCrit"]): bus.emit_signal("hit_stop_requested", 0.05, 0.05); bus.emit_signal("camera_shake_requested", 10.0, 0.12)
-	bus.emit_signal("unit_hp_changed", false, enemy_hp, enemy_max_hp)
+func _resolve_skill_against_enemy(skill_in: Dictionary, extra_ap: int) -> void: PlayerActionResolver.resolve(self, skill_in, extra_ap)
 
 func _apply_enemy_hit_to_player(hit: Dictionary) -> void:
 	all_hits_parried = false
 	var res: Dictionary = CombatFormula.resolve_enemy_hit(enemy_data, hit, player_stats, player_hp, enemy_atk_scale)
+	if karma != null: res = karma.modify_incoming(res, player_hp)
 	player_hp = int(res["hp"])
 	if not (res["status"] as Dictionary).is_empty(): (_statuses["player"] as Array).append(res["status"])
 	var bus: Node = _autoload("EventBus")
@@ -265,6 +242,7 @@ func _spawn_wave(idx: int) -> void:
 	enemy_max_shield = int(w["shieldLayers"]); enemy_shield = enemy_max_shield; _enemy_p2_ratio = float(w["p2Ratio"])
 	enemy_break = 0; enemy_phase = 1; _stunned["enemy"] = false
 	(_statuses["enemy"] as Array).clear(); active_attack = w["attack"]
+	if karma != null: karma.reset_for_enemy()
 	var bus: Node = _autoload("EventBus")
 	bus.emit_signal("unit_hp_changed", false, enemy_hp, enemy_max_hp)
 	bus.emit_signal("enemy_break_changed", 0, enemy_max_break); bus.emit_signal("enemy_shield_changed", enemy_shield, enemy_max_shield)
@@ -276,7 +254,7 @@ func _tick_active_statuses() -> void:
 	var tick: Dictionary = CombatFormula.tick_status_list(list)
 	_statuses[key] = tick["remaining"]
 	if is_player_turn: player_hp = maxi(0, player_hp - int(tick["dot"]))
-	else: enemy_hp = maxi(0, enemy_hp - int(tick["dot"]))
+	else: enemy_hp = maxi(0, enemy_hp - int(tick["dot"]) - (karma.burn(player_stats) if karma != null else 0))
 	_autoload("EventBus").emit_signal("unit_hp_changed", is_player_turn, player_hp if is_player_turn else enemy_hp, player_max_hp if is_player_turn else enemy_max_hp)
 
 func _heal_player(amount: int) -> void:

@@ -102,27 +102,7 @@ static func apply_battle_scene_layout(scene_root: Node, hud: CanvasLayer, hero_a
 	if enemy_actor != null:
 		enemy_actor.call("update_home_position", Vector2(float(m["enemy_x"]), ground_y))
 
-	var top_bars: Control = hud.get_node_or_null("TopBars") as Control
-	if top_bars != null:
-		top_bars.offset_top = safe_top; top_bars.offset_bottom = 260.0 + safe_top
-		top_bars.offset_left = safe_left; top_bars.offset_right = -safe_right
-	var banner: Control = hud.get_node_or_null("StateBannerBg") as Control
-	if banner != null:
-		var bw: float = minf(vp.x * 0.78, 820.0)
-		banner.offset_left = -bw * 0.5; banner.offset_right = bw * 0.5
-		banner.offset_top = 256.0 + safe_top; banner.offset_bottom = 318.0 + safe_top
-		banner.pivot_offset = Vector2(bw * 0.5, 31.0)
-	var meter: Control = hud.get_node_or_null("StrikeMeter") as Control
-	if meter != null:
-		var mw: float = minf(vp.x * 0.58, 640.0)
-		meter.offset_left = -mw * 0.5; meter.offset_right = mw * 0.5
-		meter.offset_top = 330.0 + safe_top; meter.offset_bottom = 350.0 + safe_top
-	var stone: Control = hud.get_node_or_null("BottomPanel/StoneInnerFrame") as Control
-	if stone != null:
-		stone.offset_bottom = -24.0 - safe_bottom
-	var decision: Control = hud.get_node_or_null("BottomPanel/PlayerDecisionBox") as Control
-	if decision != null:
-		decision.offset_bottom = -44.0 - safe_bottom
+	HudLayout.apply(hud, vp, insets)   # cards, pause button, banner and the bottom panel, symmetric about the centre line
 	center_modal(hud.get_node_or_null("ModalOverlay/ReviveCard") as Control, vp, 0.82, 820.0, 0.36, 680.0)
 	center_modal(hud.get_node_or_null("ModalOverlay/VictoryCard") as Control, vp, 0.82, 820.0, 0.42, 760.0)
 	center_modal(hud.get_node_or_null("ModalOverlay/DefeatCard") as Control, vp, 0.82, 820.0, 0.38, 700.0)

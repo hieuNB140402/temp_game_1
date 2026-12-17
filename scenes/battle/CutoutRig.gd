@@ -19,6 +19,7 @@ var playing: bool = false
 var meta: Dictionary = {}
 var fx: RigFx = null
 var _look: String = ""    # buff look kept while a self-buff lasts (see BuffLook)
+var _z_rest: Dictionary = {}   # part -> draw order from rig.json (a clip may override some, see _apply_z)
 var _carry: String = ""   # look carried from a skill clip into the telegraph / strike that follow it
 var _anims: Dictionary = {}
 var _joints: Dictionary = {}
@@ -65,6 +66,7 @@ func load_rig(json_path: String) -> bool:
 			joint.add_child(spr)
 			_joints[pname] = joint
 			_sprites[pname] = spr
+			_z_rest[pname] = spr.z_index
 			_rest[pname] = rest
 	if _joints.size() != parts.size() + 1:
 		return false
@@ -114,6 +116,7 @@ func play(anim_name: String, blend: float = 0.1) -> void:
 	current = anim_name
 	time = 0.0
 	playing = true
+	_apply_z(anim_name)
 	evaluate(0.0)
 
 
@@ -123,7 +126,15 @@ func seek(anim_name: String, t: float) -> void:
 	time = t
 	playing = false
 	_blend_dur = 0.0
+	_apply_z(anim_name)
 	evaluate(t)
+
+
+## A clip may carry "z": {part: order} to draw a part above or below its usual place while it plays (the free hand over the blade); every other clip restores the rig.json order.
+func _apply_z(anim_name: String) -> void:
+	var over: Dictionary = (_anims.get(anim_name, {}) as Dictionary).get("z", {}) as Dictionary
+	for part: String in _z_rest:
+		(_sprites[part] as Sprite2D).z_index = int(over.get(part, _z_rest[part]))
 
 
 func _process(delta: float) -> void:

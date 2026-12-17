@@ -1,0 +1,388 @@
+{
+ "schema": "generate2dsprite.pixelfx.v1",
+ "tool": {
+  "name": "fx_pixelfx",
+  "version": "0.7.0"
+ },
+ "artSource": "code-drawn by pixelfx (third-party code-driven pixel-art effects, MIT)",
+ "pixelfx": {
+  "repository": "https://github.com/patch-gg/pixelfx",
+  "remote": "https://github.com/patch-gg/pixelfx",
+  "commit": "5294518ce7c72e48b6100a744596e0acf57f2826",
+  "dirty": false,
+  "version": "0.3.1",
+  "license": "MIT",
+  "copyright": [
+   "Copyright (c) 2026 Patch",
+   "Copyright (c) 2026 Hugo Duprez"
+  ]
+ },
+ "credits": "CREDITS.txt (pixelfx LICENSE and NOTICE.md; ship it with the frames)",
+ "effect": {
+  "id": "nature/quake",
+  "name": "Quake",
+  "loop": false,
+  "fps": 15.0,
+  "frames": 48,
+  "frameSize": [
+   288,
+   104
+  ],
+  "pivot": [
+   144,
+   88
+  ],
+  "act": null
+ },
+ "options": {
+  "palette": [
+   "#0f0620",
+   "#2a0f4f",
+   "#5a1f96",
+   "#8a35c8",
+   "#c070ff",
+   "#e8b8ff",
+   "#ffffff"
+  ]
+ },
+ "seed": null,
+ "actor": false,
+ "recolour": {
+  "ramp": [
+   "#0f0620",
+   "#2a0f4f",
+   "#5a1f96",
+   "#8a35c8",
+   "#c070ff",
+   "#e8b8ff",
+   "#ffffff"
+  ],
+  "snap": null
+ },
+ "alpha": "binary",
+ "engine": {
+  "sampling": "nearest",
+  "pixelArt": true,
+  "pivot": [
+   130,
+   50
+  ],
+  "cropped": [
+   14,
+   38,
+   266,
+   95
+  ]
+ },
+ "qa": {
+  "status": "needs-visual-review",
+  "method": "fx_pixelfx v1: pixelfx tools/render.mjs --sheet --no-actor --bg none (the effect alone on transparency), sliced by its Aseprite JSON, optional binary alpha and nearest-colour snap (luminance-weighted RGB), re-packed",
+  "notProven": [
+   "That the effect reads at the game's scale and against its backgrounds (look at preview.gif and in the game).",
+   "Timing against the character's action (pivot and hit frames are the effect's own; place it in the game).",
+   "That the license notice reaches the player-facing credits: CREDITS.txt must ship with the frames."
+  ],
+  "checks": [
+   {
+    "id": "frames",
+    "status": "pass",
+    "value": 48,
+    "threshold": 48
+   },
+   {
+    "id": "not-empty",
+    "status": "pass",
+    "value": 3496,
+    "threshold": 1
+   },
+   {
+    "id": "edge-contact",
+    "status": "pass",
+    "value": [],
+    "threshold": [],
+    "note": "frames with visible pixels on the canvas border (a cut glow shows as a box)"
+   },
+   {
+    "id": "colours",
+    "status": "skipped",
+    "value": 11960,
+    "threshold": null,
+    "note": "distinct colours over every frame (a measurement, not a gate)"
+   },
+   {
+    "id": "alpha-levels",
+    "status": "skipped",
+    "value": 2,
+    "threshold": null,
+    "note": "2 = binary alpha (the default); more = --alpha keep: soft, near-black glow edges"
+   }
+  ],
+  "inputs": [],
+  "outputs": [
+   {
+    "path": "frames/quake_000.png",
+    "sha256": "65ac1574968593e48042a312c359eda0f580376d7f19fd564ba108d078edef6b",
+    "bytes": 196
+   },
+   {
+    "path": "frames/quake_001.png",
+    "sha256": "345854442a6f00c19d70f03c58e7604ef734964ee59beb5e2b0c35891a1e5692",
+    "bytes": 960
+   },
+   {
+    "path": "frames/quake_002.png",
+    "sha256": "90aab65a323bde44673755eaf99b760684d1e349334160ad13f250c0dd43163d",
+    "bytes": 1999
+   },
+   {
+    "path": "frames/quake_003.png",
+    "sha256": "f67253c0a6e5dd8d7a70294e5b2351ec6ad6bf04804d40ad78872ae5498153df",
+    "bytes": 3009
+   },
+   {
+    "path": "frames/quake_004.png",
+    "sha256": "47aa35b5cdc271ef16386938b4dd2d83649e8efa427f3144038a506f6493ee15",
+    "bytes": 3510
+   },
+   {
+    "path": "frames/quake_005.png",
+    "sha256": "72e69ef18e1c9d0c1c5d676d40dae929f38c56e725a5cdf5ec3d561ab880411d",
+    "bytes": 3705
+   },
+   {
+    "path": "frames/quake_006.png",
+    "sha256": "a1dbd84a1bc8042d4d277ffbbf090624bad9d01ad42242b5a5b9dc57c711d39b",
+    "bytes": 3900
+   },
+   {
+    "path": "frames/quake_007.png",
+    "sha256": "3c4564ca9d54730d18e6cdf735d02bdc3ce0a73f195d037d4394ec7e333ee98a",
+    "bytes": 3873
+   },
+   {
+    "path": "frames/quake_008.png",
+    "sha256": "41d14e004014c2100b1cf769d052ef050eb9d78d576d9adbcc37838142f5a202",
+    "bytes": 6215
+   },
+   {
+    "path": "frames/quake_009.png",
+    "sha256": "e0673cf6319566b84bc25035a70029e13b2837fa2c10f2c8074aa18986743cb6",
+    "bytes": 6938
+   },
+   {
+    "path": "frames/quake_010.png",
+    "sha256": "206b401b2b51e69e4608756cb02c8c303352a8267f08e70ef06622b0518eafc4",
+    "bytes": 7520
+   },
+   {
+    "path": "frames/quake_011.png",
+    "sha256": "68ecdafbec6ebf82670274c0fd15c8d613ddbfcdd3c9f27af7bf99109f9cd21d",
+    "bytes": 7949
+   },
+   {
+    "path": "frames/quake_012.png",
+    "sha256": "fd802a84e5c4452f2b5c5988ab4fe0a03c6694248249db7780bbaff21d725f61",
+    "bytes": 7917
+   },
+   {
+    "path": "frames/quake_013.png",
+    "sha256": "e493ae07cffc26ce51b9d7bffec4ac01318f54e5c725088b071cfcb20438bcd2",
+    "bytes": 7830
+   },
+   {
+    "path": "frames/quake_014.png",
+    "sha256": "6999f493b2d60483f16a1b4c733fd226a7b016bf79d870bbe6698612d252c46f",
+    "bytes": 9522
+   },
+   {
+    "path": "frames/quake_015.png",
+    "sha256": "adc05dfa929248b9e5d1413be53a265c6be1233aff56fda1d2667f5edcc18e02",
+    "bytes": 9663
+   },
+   {
+    "path": "frames/quake_016.png",
+    "sha256": "d0042134100b739d08f8ab4a9406eb653f2d35984e1bc4a5a3d8b2e96dc24c29",
+    "bytes": 9281
+   },
+   {
+    "path": "frames/quake_017.png",
+    "sha256": "c487e07c4072ed8b781d00b0c09324fdc9a00f04c15abc39617de3f97d2fc203",
+    "bytes": 8923
+   },
+   {
+    "path": "frames/quake_018.png",
+    "sha256": "02885eb09111c1cb482746eed319776fdf05f13f3918dc25a35dd9e97a731109",
+    "bytes": 8853
+   },
+   {
+    "path": "frames/quake_019.png",
+    "sha256": "0cd4ddd723ab6e14f4afbc6a0fbbdc1166e4e680ebc257b41246bdfe7a2ea438",
+    "bytes": 8127
+   },
+   {
+    "path": "frames/quake_020.png",
+    "sha256": "92c4f10a399df9649a6aa0fda3e1a9f8c45615d3a2d995dbfa30b423c2523213",
+    "bytes": 7521
+   },
+   {
+    "path": "frames/quake_021.png",
+    "sha256": "262c5899c809539f80a9ff1f74bc72e77db4146f08553aa8b26e242fc5544969",
+    "bytes": 7000
+   },
+   {
+    "path": "frames/quake_022.png",
+    "sha256": "da0bd2058b3eef6b60e3ea89cee5bbb9ffdb17ed4246be151144f2be8fe04f29",
+    "bytes": 6874
+   },
+   {
+    "path": "frames/quake_023.png",
+    "sha256": "f0a75ed3fb2d32c41a2c40d9a9d4f0ae07e62c773df9df36a88d9dda8e1a9569",
+    "bytes": 6708
+   },
+   {
+    "path": "frames/quake_024.png",
+    "sha256": "d0df5ce092dd2d31e2a965f97716058f1b892a9e9e137846b1fca22d09bf1a14",
+    "bytes": 6299
+   },
+   {
+    "path": "frames/quake_025.png",
+    "sha256": "72702c01469d0ca282364d19929b69e7b9132d60aa1ecbe091bea8e6012efcb4",
+    "bytes": 5789
+   },
+   {
+    "path": "frames/quake_026.png",
+    "sha256": "593c96ef398b0db1163705cc2252ed04258c9ef84261330a27c3881054ade7b3",
+    "bytes": 5271
+   },
+   {
+    "path": "frames/quake_027.png",
+    "sha256": "309ccfe591ea032d7a24bce2b993b0797d7e4b47c03a4dbfa8bb44d6c5541246",
+    "bytes": 5079
+   },
+   {
+    "path": "frames/quake_028.png",
+    "sha256": "c04597d1ea59f6ccd42352cf22826ac17dcf952eb006510a597c95810476f6fb",
+    "bytes": 5248
+   },
+   {
+    "path": "frames/quake_029.png",
+    "sha256": "e02255678b215de3a63d8d09774279b13c3fe6390dc142cf95a2ddb23f9724ca",
+    "bytes": 5162
+   },
+   {
+    "path": "frames/quake_030.png",
+    "sha256": "bd837c02b680a53496d34deb79e4bca75f56757214b6962842e4522ba24d7db1",
+    "bytes": 4750
+   },
+   {
+    "path": "frames/quake_031.png",
+    "sha256": "ab5916014a63551be63cbf1f3fd3900452eba72c48e14b443489d0d536c71bc6",
+    "bytes": 4235
+   },
+   {
+    "path": "frames/quake_032.png",
+    "sha256": "5e956e538cc3239c26b20240e847fe62d8eee7ea4b8e24d094aeee0f6ceebdb0",
+    "bytes": 3570
+   },
+   {
+    "path": "frames/quake_033.png",
+    "sha256": "0bbbe9fd01c9a9b90402a0c77a098f30ed2dcca2a322852dd5ced1cc49d3d91c",
+    "bytes": 3384
+   },
+   {
+    "path": "frames/quake_034.png",
+    "sha256": "99a4c6c1876531a1d1c4fbf09e4dc20a366c924ea189acf1d51d9679cc9d7a29",
+    "bytes": 3278
+   },
+   {
+    "path": "frames/quake_035.png",
+    "sha256": "5934862b6f2a4e8423c1d83d1c14ef515e4a97a253a845acab04daabe97437d3",
+    "bytes": 2423
+   },
+   {
+    "path": "frames/quake_036.png",
+    "sha256": "8d00c609452a4646946fb2dcd2678674ebcdb246bea6d7c5fca24453865740fb",
+    "bytes": 1447
+   },
+   {
+    "path": "frames/quake_037.png",
+    "sha256": "becdc6dd87930177806ef0c7f93791e74e2f06314c4bf8137389aeb7ed1bb6aa",
+    "bytes": 1351
+   },
+   {
+    "path": "frames/quake_038.png",
+    "sha256": "733bd4d3ed560ff5fc3a17dba060e42505633ca69e25cfbe1501695d70e19dcb",
+    "bytes": 1226
+   },
+   {
+    "path": "frames/quake_039.png",
+    "sha256": "7311414fcc097f4eb6d8a8a653c388b56b7fee882d76d806b029b3399e457731",
+    "bytes": 682
+   },
+   {
+    "path": "frames/quake_040.png",
+    "sha256": "8687c65fc0a4ffa439e718b0c43dc03efd4b3a5d409e7a302c9202a8b9f9758d",
+    "bytes": 563
+   },
+   {
+    "path": "frames/quake_041.png",
+    "sha256": "2389cd5e923d603f7a2bcbb9f585d5ffc7aafc280834308788680f3ccbd19e66",
+    "bytes": 437
+   },
+   {
+    "path": "frames/quake_042.png",
+    "sha256": "f6d80bcdad21a927abc8c563d09f3add20706a843f296a1a5636da4b90cc796c",
+    "bytes": 279
+   },
+   {
+    "path": "frames/quake_043.png",
+    "sha256": "2420df8ec04d813b950db53d6aa52928b1a0874726dfc7ab3ba7326b8103feea",
+    "bytes": 204
+   },
+   {
+    "path": "frames/quake_044.png",
+    "sha256": "65ac1574968593e48042a312c359eda0f580376d7f19fd564ba108d078edef6b",
+    "bytes": 196
+   },
+   {
+    "path": "frames/quake_045.png",
+    "sha256": "65ac1574968593e48042a312c359eda0f580376d7f19fd564ba108d078edef6b",
+    "bytes": 196
+   },
+   {
+    "path": "frames/quake_046.png",
+    "sha256": "65ac1574968593e48042a312c359eda0f580376d7f19fd564ba108d078edef6b",
+    "bytes": 196
+   },
+   {
+    "path": "frames/quake_047.png",
+    "sha256": "65ac1574968593e48042a312c359eda0f580376d7f19fd564ba108d078edef6b",
+    "bytes": 196
+   },
+   {
+    "path": "sheet.png",
+    "sha256": "01b41b6d688cccf53880398b64fddc723ec5729193ed5355fe5bf557ae8d9066",
+    "bytes": 188402
+   },
+   {
+    "path": "sheet.json",
+    "sha256": "7464a688ba6be5d46543c8f55ea014d3fb9d99853116d5c49d832d55a4e16dda",
+    "bytes": 18822
+   },
+   {
+    "path": "preview.gif",
+    "sha256": "d657a1b870985ccdea808d05311ebce9c3b2b4106f2f8f425aeae5a877dd53c8",
+    "bytes": 363144
+   },
+   {
+    "path": "CREDITS.txt",
+    "sha256": "b4c7eeefcbf161386db10bf191da800014c9d635ef8b98c43628a855a57af9dc",
+    "bytes": 2289
+   }
+  ],
+  "tool": {
+   "name": "fx_pixelfx",
+   "version": "0.7.0"
+  }
+ }
+}

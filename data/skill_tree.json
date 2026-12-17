@@ -2,28 +2,29 @@
   "trees": {
     "hero_hellfire_samurai": {
       "maxLoadout": 6,
+      "version": 2,
       "branches": [
         {
-          "id": "HELLFIRE",
-          "name": "Hellfire",
+          "id": "TRAM",
+          "name": "Hỏa Ngục Trảm",
           "color": "#FF7A2B"
         },
         {
-          "id": "GRUDGE",
-          "name": "Grudge",
+          "id": "PHANKICH",
+          "name": "Vô Vỏ Phản Kích",
           "color": "#D9304A"
         },
         {
-          "id": "BLADE",
-          "name": "Blade Way",
-          "color": "#E8C25A"
+          "id": "ASURA",
+          "name": "A Tu La Kết Giới",
+          "color": "#B08CFF"
         }
       ],
       "nodes": [
         {
-          "id": "n_sear",
-          "skillId": "sk_hellfire_sear",
-          "branch": "HELLFIRE",
+          "id": "n_chain",
+          "skillId": "sk_karma_chain",
+          "branch": "TRAM",
           "tier": 1,
           "requires": [],
           "cost": {
@@ -34,134 +35,237 @@
             0,
             0
           ],
-          "desc": "Brand the foe with cinder. Applies a strong Burn."
+          "desc": "Chém 3 nhát, khắc 2 Nghiệp Hỏa, sang Thế Hỏa Ngục. Từ Thế Tàn Tro: nhát 3 mạnh thêm 50% và khắc thêm 1."
         },
         {
-          "id": "n_grudge",
-          "skillId": "sk_hellfire_grudge",
-          "branch": "GRUDGE",
+          "id": "n_wave",
+          "skillId": "sk_karma_wave",
+          "branch": "TRAM",
+          "tier": 2,
+          "requires": [
+            "n_chain"
+          ],
+          "cost": {
+            "hellEmber": 9,
+            "gold": 330
+          },
+          "pos": [
+            0,
+            1
+          ],
+          "desc": "Làn sóng lửa đen, khắc 2 Nghiệp Hỏa, về Thế Tàn Tro. Đã có từ 3 Nghiệp Hỏa: khắc thêm 1."
+        },
+        {
+          "id": "n_rush",
+          "skillId": "sk_karma_rush",
+          "branch": "TRAM",
+          "tier": 3,
+          "requires": [
+            "n_wave"
+          ],
+          "cost": {
+            "hellEmber": 12,
+            "gold": 440
+          },
+          "pos": [
+            0,
+            2
+          ],
+          "desc": "Xung kích xuyên giáp, +10% sát thương mỗi Nghiệp Hỏa. Từ 5 Nghiệp Hỏa: hoàn 2 AP, bỏ qua 50% giáp."
+        },
+        {
+          "id": "n_pyre",
+          "skillId": "sk_karma_pyre",
+          "branch": "TRAM",
+          "tier": 4,
+          "requires": [
+            "n_rush"
+          ],
+          "cost": {
+            "hellEmber": 21,
+            "gold": 770
+          },
+          "pos": [
+            0,
+            3
+          ],
+          "desc": "Cột lửa 5 đợt, mỗi đợt khắc 1 Nghiệp Hỏa. Đang ở Hỏa Ngục: Vỡ Giáp (+25% sát thương nhận 2 lượt)."
+        },
+        {
+          "id": "n_guard",
+          "skillId": "sk_karma_guard",
+          "branch": "PHANKICH",
           "tier": 1,
           "requires": [],
           "cost": {
-            "hellEmber": 5,
-            "gold": 250
+            "hellEmber": 6,
+            "gold": 220
           },
           "pos": [
             1,
             0
           ],
-          "desc": "The more HP you have lost, the harder it cuts (up to x3.8 at 1 HP)."
+          "desc": "Khiên lửa chặn 1 đòn, nới khung Parry đến lượt địch kế, sang Thế Luyện Ngục. HP dưới 60% hoặc đang bị bất lợi: +1 AP và khiên dày gấp đôi."
         },
         {
-          "id": "n_eruption",
-          "skillId": "sk_hellfire_eruption",
-          "branch": "HELLFIRE",
+          "id": "n_absorb",
+          "skillId": "sk_karma_absorb",
+          "branch": "PHANKICH",
           "tier": 2,
           "requires": [
-            "n_sear"
+            "n_guard"
           ],
           "cost": {
-            "hellEmber": 12,
-            "gold": 500
-          },
-          "pos": [
-            0,
-            1
-          ],
-          "desc": "Erupts hellfire and detonates all Burn on the foe for x1.6."
-        },
-        {
-          "id": "n_oath",
-          "skillId": "sk_hellfire_oath",
-          "branch": "GRUDGE",
-          "tier": 2,
-          "requires": [
-            "n_grudge"
-          ],
-          "cost": {
-            "hellEmber": 12,
-            "gold": 500
+            "hellEmber": 9,
+            "gold": 330
           },
           "pos": [
             1,
             1
           ],
-          "desc": "Pay 15% HP. Gain +2 AP and +45% ATK for your next 3 attacks."
+          "desc": "Hút tối đa 3 Nghiệp Hỏa để hồi HP (25% nếu hút đủ 3), về Thế Tàn Tro. Đang ở Hỏa Ngục: 0 AP và giải trừ bất lợi."
         },
         {
-          "id": "n_ward",
-          "skillId": "sk_hellfire_ward",
-          "branch": "BLADE",
-          "tier": 2,
+          "id": "n_riposte",
+          "skillId": "sk_karma_riposte",
+          "branch": "PHANKICH",
+          "tier": 3,
           "requires": [
-            "n_sear"
+            "n_absorb"
           ],
           "cost": {
-            "hellEmber": 15,
-            "gold": 700
+            "hellEmber": 12,
+            "gold": 440
+          },
+          "pos": [
+            1,
+            2
+          ],
+          "desc": "Chém phản đòn cực nặng, khắc 3 Nghiệp Hỏa. Vừa Counterattack ở lượt địch trước: chỉ 1 AP và chắc chắn chí mạng."
+        },
+        {
+          "id": "n_body",
+          "skillId": "sk_karma_body",
+          "branch": "PHANKICH",
+          "tier": 4,
+          "requires": [
+            "n_riposte"
+          ],
+          "cost": {
+            "hellEmber": 18,
+            "gold": 660
+          },
+          "pos": [
+            1,
+            3
+          ],
+          "desc": "2 lượt: mỗi lần Parry thành công, lưỡi kiếm nổ lửa phản lại (0,8 ATK) và khắc 1 Nghiệp Hỏa. Sang Thế Luyện Ngục."
+        },
+        {
+          "id": "n_mark",
+          "skillId": "sk_karma_mark",
+          "branch": "ASURA",
+          "tier": 1,
+          "requires": [],
+          "cost": {
+            "hellEmber": 6,
+            "gold": 220
+          },
+          "pos": [
+            2,
+            0
+          ],
+          "desc": "Khắc Dấu Ấn 2 lượt: đòn tiếp theo +50% sát thương và nhân đôi Nghiệp Hỏa khắc ra. Địch chưa có Nghiệp Hỏa: được hành động thêm."
+        },
+        {
+          "id": "n_step",
+          "skillId": "sk_karma_step",
+          "branch": "ASURA",
+          "tier": 2,
+          "requires": [
+            "n_mark"
+          ],
+          "cost": {
+            "hellEmber": 12,
+            "gold": 440
           },
           "pos": [
             2,
             1
           ],
-          "desc": "Burning guard for 2 enemy turns: wider Parry window; each Parry scorches the foe."
-        },
-        {
-          "id": "n_chains",
-          "skillId": "sk_hellfire_chains",
-          "branch": "HELLFIRE",
-          "tier": 3,
-          "requires": [
-            "n_eruption"
-          ],
-          "cost": {
-            "hellEmber": 25,
-            "gold": 1000
-          },
-          "pos": [
-            0,
-            2
-          ],
-          "desc": "Two chain strikes that stack Burn and hammer the Break gauge."
+          "desc": "Kích nổ toàn bộ Nghiệp Hỏa thành sát thương chuẩn. Từ 6 stack hoặc kết liễu: +3 AP và tự gắn Dấu Ấn. Về Thế Tàn Tro."
         },
         {
           "id": "n_sever",
-          "skillId": "sk_hellfire_soulsever",
-          "branch": "GRUDGE",
+          "skillId": "sk_karma_sever",
+          "branch": "ASURA",
           "tier": 3,
           "requires": [
-            "n_oath"
+            "n_step"
           ],
           "cost": {
-            "hellEmber": 25,
-            "gold": 1000
+            "hellEmber": 18,
+            "gold": 660
           },
           "pos": [
-            1,
+            2,
             2
           ],
-          "desc": "Ignores 60% DEF. Deals massive bonus damage to foes under 35% HP."
+          "desc": "Chém kết liễu: mạnh theo HP địch đã mất và số Nghiệp Hỏa (không tiêu). Hỏa Ngục + từ 7 stack: bỏ qua 100% giáp và khiên."
         },
         {
-          "id": "n_naraka",
-          "skillId": "sk_hellfire_naraka",
-          "branch": "BLADE",
+          "id": "n_realm",
+          "skillId": "sk_karma_realm",
+          "branch": "ASURA",
           "tier": 4,
           "requires": [
-            "n_ward",
-            "n_chains"
+            "n_sever"
           ],
           "cost": {
-            "hellEmber": 45,
-            "gold": 1800
+            "hellEmber": 27,
+            "gold": 990
           },
           "pos": [
             2,
             3
           ],
-          "desc": "Opens the Gate of Hell. Detonates Burn x2.6, but scorches you too."
+          "desc": "9 AP: 3 lượt có cả Hỏa Ngục và Luyện Ngục; khắc 4 Nghiệp Hỏa. U Minh Bộ không tiêu stack, mỗi Counterattack tự nổ một đợt."
         }
-      ]
+      ],
+      "legacyRefund": {
+        "n_sear": {
+          "hellEmber": 0,
+          "gold": 0
+        },
+        "n_grudge": {
+          "hellEmber": 5,
+          "gold": 250
+        },
+        "n_eruption": {
+          "hellEmber": 12,
+          "gold": 500
+        },
+        "n_oath": {
+          "hellEmber": 12,
+          "gold": 500
+        },
+        "n_ward": {
+          "hellEmber": 15,
+          "gold": 700
+        },
+        "n_chains": {
+          "hellEmber": 25,
+          "gold": 1000
+        },
+        "n_sever": {
+          "hellEmber": 25,
+          "gold": 1000
+        },
+        "n_naraka": {
+          "hellEmber": 45,
+          "gold": 1800
+        }
+      }
     }
   },
   "emberDrops": {

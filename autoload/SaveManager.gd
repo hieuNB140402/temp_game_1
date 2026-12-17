@@ -90,6 +90,7 @@ func create_default_save(now_ts: int = -1) -> Dictionary:
 			"claimedWeeklyTiers": [], "boxAdHistory": {},
 			"upgradeReliefDayKey": "", "upgradeReliefUsedToday": 0,
 		},
+		"settings": {"musicVolume": 1.0, "sfxVolume": 1.0},
 		"monetization": {
 			"hasNoAds": false,
 			"hasVipSkipAds": false,

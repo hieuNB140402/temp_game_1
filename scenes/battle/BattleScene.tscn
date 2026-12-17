@@ -190,22 +190,6 @@ custom_minimum_size = Vector2(0, 16)
 layout_mode = 2
 show_percentage = false
 
-[node name="IntentRow" type="HBoxContainer" parent="HUD/TopBars/EnemyCard/VBox"]
-layout_mode = 2
-alignment = 2
-
-[node name="IntentTag" type="PanelContainer" parent="HUD/TopBars/EnemyCard/VBox/IntentRow"]
-layout_mode = 2
-
-[node name="IntentLabel" type="Label" parent="HUD/TopBars/EnemyCard/VBox/IntentRow/IntentTag"]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.82, 0.42, 1)
-theme_override_colors/font_outline_color = Color(0.04, 0.04, 0.06, 1)
-theme_override_constants/outline_size = 3
-theme_override_font_sizes/font_size = 20
-text = "INTENT: SLASH (1x)"
-horizontal_alignment = 2
-
 [node name="StateBannerBg" type="PanelContainer" parent="HUD"]
 anchors_preset = 5
 anchor_left = 0.5
@@ -225,31 +209,6 @@ theme_override_font_sizes/font_size = 32
 text = "YOUR TURN"
 horizontal_alignment = 1
 vertical_alignment = 1
-
-[node name="StrikeMeter" type="ProgressBar" parent="HUD"]
-visible = false
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -300.0
-offset_top = 330.0
-offset_right = 300.0
-offset_bottom = 350.0
-grow_horizontal = 2
-max_value = 100.0
-show_percentage = false
-
-[node name="SweetSpot" type="ColorRect" parent="HUD/StrikeMeter"]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.86
-anchor_right = 0.86
-anchor_bottom = 1.0
-offset_left = -4.0
-offset_top = -3.0
-offset_right = 4.0
-offset_bottom = 3.0
-color = Color(1, 0.96, 0.72, 0.95)
 
 [node name="FloatingTextLayer" type="Control" parent="HUD"]
 layout_mode = 3

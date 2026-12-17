@@ -1,0 +1,510 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scenes/battle/BattleFSM.gd" id="1_fsm"]
+[ext_resource type="PackedScene" path="res://scenes/battle/UnitActor.tscn" id="2_actor"]
+[ext_resource type="Script" path="res://scenes/battle/BattleJuiceController.gd" id="3_juice"]
+[ext_resource type="Script" path="res://scenes/battle/BattleHUD.gd" id="4_hud"]
+[ext_resource type="Script" path="res://scenes/battle/BattleAtmosphere.gd" id="5_atmo"]
+[ext_resource type="Script" path="res://scenes/battle/BuffLook.gd" id="99_buff"]
+[ext_resource type="Script" path="res://scenes/battle/ClashFx.gd" id="98_clash"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+bg_color = Color(0.09, 0.085, 0.12, 0.94)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.45, 0.39, 0.30, 0.95)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="BattleScene" type="Node2D"]
+
+[node name="Background" type="ColorRect" parent="."]
+offset_right = 1080.0
+offset_bottom = 1920.0
+color = Color(0.05, 0.05, 0.075, 1)
+
+[node name="ArenaBackdrop" type="ColorRect" parent="."]
+offset_right = 1080.0
+offset_bottom = 1056.0
+color = Color(0.10, 0.11, 0.14, 1)
+
+[node name="BgTexture" type="TextureRect" parent="."]
+visible = false
+offset_right = 1080.0
+offset_bottom = 1920.0
+expand_mode = 1
+stretch_mode = 6
+
+[node name="ArenaFloor" type="Polygon2D" parent="."]
+color = Color(0.18, 0.17, 0.24, 1)
+polygon = PackedVector2Array(0, 840, 1080, 840, 1080, 1056, 0, 1056)
+
+[node name="BattleAtmosphere" type="Node2D" parent="."]
+script = ExtResource("5_atmo")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(540, 960)
+
+[node name="ClashFx" type="Node" parent="." node_paths=PackedStringArray("camera", "hero_actor", "enemy_actor", "juice")]
+script = ExtResource("98_clash")
+camera = NodePath("../Camera2D")
+hero_actor = NodePath("../HeroActor")
+enemy_actor = NodePath("../EnemyActor")
+juice = NodePath("../BattleJuiceController")
+
+[node name="BuffLook" type="Node" parent="." node_paths=PackedStringArray("fsm", "hero_actor")]
+script = ExtResource("99_buff")
+fsm = NodePath("../BattleFSM")
+hero_actor = NodePath("../HeroActor")
+
+[node name="BattleFSM" type="Node" parent="."]
+script = ExtResource("1_fsm")
+
+[node name="HeroActor" parent="." instance=ExtResource("2_actor")]
+position = Vector2(260, 955)
+
+[node name="EnemyActor" parent="." instance=ExtResource("2_actor")]
+position = Vector2(820, 955)
+
+[node name="BattleJuiceController" type="Node" parent="." node_paths=PackedStringArray("camera", "hero_actor", "enemy_actor")]
+script = ExtResource("3_juice")
+camera = NodePath("../Camera2D")
+hero_actor = NodePath("../HeroActor")
+enemy_actor = NodePath("../EnemyActor")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("4_hud")
+
+[node name="TopBars" type="Control" parent="HUD"]
+layout_mode = 3
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 260.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="HeroCard" type="PanelContainer" parent="HUD/TopBars"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.465
+offset_left = 24.0
+offset_top = 24.0
+offset_right = -6.0
+offset_bottom = 228.0
+
+[node name="VBox" type="VBoxContainer" parent="HUD/TopBars/HeroCard"]
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="HeroName" type="Label" parent="HUD/TopBars/HeroCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.92, 0.85, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.04, 0.06, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 28
+text = "Ashen Ronin"
+
+[node name="HeroHpBar" type="ProgressBar" parent="HUD/TopBars/HeroCard/VBox"]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+value = 100.0
+show_percentage = false
+
+[node name="HpRow" type="HBoxContainer" parent="HUD/TopBars/HeroCard/VBox"]
+layout_mode = 2
+
+[node name="HeroHpLabel" type="Label" parent="HUD/TopBars/HeroCard/VBox/HpRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_outline_color = Color(0.04, 0.04, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 20
+text = "420 / 420"
+
+[node name="ApLabel" type="Label" parent="HUD/TopBars/HeroCard/VBox/HpRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.45, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.04, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 20
+text = "AP 3/9"
+horizontal_alignment = 2
+
+[node name="ApOrbsRow" type="HBoxContainer" parent="HUD/TopBars/HeroCard/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="EnemyCard" type="PanelContainer" parent="HUD/TopBars"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.535
+anchor_right = 1.0
+offset_left = 6.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = 242.0
+
+[node name="VBox" type="VBoxContainer" parent="HUD/TopBars/EnemyCard"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="HeaderRow" type="HBoxContainer" parent="HUD/TopBars/EnemyCard/VBox"]
+layout_mode = 2
+
+[node name="WaveLabel" type="Label" parent="HUD/TopBars/EnemyCard/VBox/HeaderRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68, 0.72, 0.78, 1)
+theme_override_font_sizes/font_size = 18
+text = "Wave 1/1"
+
+[node name="EnemyName" type="Label" parent="HUD/TopBars/EnemyCard/VBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.96, 0.90, 0.88, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.04, 0.06, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 26
+text = "Cathedral Warden"
+horizontal_alignment = 2
+
+[node name="EnemyHpBar" type="ProgressBar" parent="HUD/TopBars/EnemyCard/VBox"]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+value = 100.0
+show_percentage = false
+
+[node name="EnemyHpLabel" type="Label" parent="HUD/TopBars/EnemyCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.04, 0.04, 0.06, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 20
+text = "680 / 680"
+horizontal_alignment = 2
+
+[node name="EnemyBreakBar" type="ProgressBar" parent="HUD/TopBars/EnemyCard/VBox"]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+show_percentage = false
+
+[node name="StateBannerBg" type="PanelContainer" parent="HUD"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -390.0
+offset_top = 256.0
+offset_right = 390.0
+offset_bottom = 318.0
+grow_horizontal = 2
+pivot_offset = Vector2(390, 31)
+
+[node name="StateBanner" type="Label" parent="HUD/StateBannerBg"]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.05, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 32
+text = "YOUR TURN"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FloatingTextLayer" type="Control" parent="HUD"]
+layout_mode = 3
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.55
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BottomPanel" type="ColorRect" parent="HUD"]
+anchors_preset = -1
+anchor_top = 0.55
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.068, 0.068, 0.082, 1)
+
+[node name="StoneLedgeTop" type="ColorRect" parent="HUD/BottomPanel"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 14.0
+grow_horizontal = 2
+color = Color(0.18, 0.19, 0.22, 1)
+
+[node name="BrassTrim" type="ColorRect" parent="HUD/BottomPanel"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 14.0
+offset_bottom = 18.0
+grow_horizontal = 2
+color = Color(0.54, 0.44, 0.28, 1)
+
+[node name="StoneInnerFrame" type="PanelContainer" parent="HUD/BottomPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 32.0
+offset_right = -24.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PlayerDecisionBox" type="VBoxContainer" parent="HUD/BottomPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 48.0
+offset_top = 52.0
+offset_right = -48.0
+offset_bottom = -44.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 22
+
+[node name="Title" type="Label" parent="HUD/BottomPanel/PlayerDecisionBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.79, 0.64, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.05, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 26
+text = "SELECT TECHNIQUE"
+horizontal_alignment = 1
+
+[node name="SkillButtons" type="VBoxContainer" parent="HUD/BottomPanel/PlayerDecisionBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 18
+
+[node name="ActionHintLabel" type="Label" parent="HUD/BottomPanel"]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 0.35
+anchor_right = 0.95
+anchor_bottom = 0.56
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.91, 0.54, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.05, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 44
+text = "STRIKE!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DefenseButtons" type="HBoxContainer" parent="HUD/BottomPanel"]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 0.18
+anchor_right = 0.95
+anchor_bottom = 0.80
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 34
+
+[node name="DodgeBtn" type="Button" parent="HUD/BottomPanel/DefenseButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.40, 0.94, 1.0, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.06, 0.09, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 52
+text = "DODGE"
+
+[node name="SubHint" type="Label" parent="HUD/BottomPanel/DefenseButtons/DodgeBtn"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -92.0
+offset_bottom = -42.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.58, 0.92, 0.98, 0.85)
+theme_override_font_sizes/font_size = 20
+text = "EVADE  •  UNBLOCKABLE"
+horizontal_alignment = 1
+
+[node name="ParryBtn" type="Button" parent="HUD/BottomPanel/DefenseButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1.0, 0.90, 0.45, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.01, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 52
+text = "PARRY"
+
+[node name="SubHint" type="Label" parent="HUD/BottomPanel/DefenseButtons/ParryBtn"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -92.0
+offset_bottom = -42.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1.0, 0.88, 0.56, 0.85)
+theme_override_font_sizes/font_size = 20
+text = "DEFLECT  •  +1 AP"
+horizontal_alignment = 1
+
+[node name="ModalOverlay" type="ColorRect" parent="HUD"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.02, 0.04, 0.78)
+
+[node name="ReviveCard" type="PanelContainer" parent="HUD/ModalOverlay"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = -320.0
+offset_right = 400.0
+offset_bottom = 320.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="VBox" type="VBoxContainer" parent="HUD/ModalOverlay/ReviveCard"]
+layout_mode = 2
+theme_override_constants/separation = 26
+
+[node name="Title" type="Label" parent="HUD/ModalOverlay/ReviveCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.35, 0.38, 1)
+theme_override_font_sizes/font_size = 42
+text = "DEFEATED?"
+horizontal_alignment = 1
+
+[node name="Desc" type="Label" parent="HUD/ModalOverlay/ReviveCard/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Watch an Ad or use VIP to Revive with 50% HP!"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="ReviveAdBtn" type="Button" parent="HUD/ModalOverlay/ReviveCard/VBox"]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "REVIVE (AD / VIP)"
+
+[node name="GiveUpBtn" type="Button" parent="HUD/ModalOverlay/ReviveCard/VBox"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "ACCEPT DEFEAT"
+
+[node name="VictoryCard" type="PanelContainer" parent="HUD/ModalOverlay"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = -380.0
+offset_right = 400.0
+offset_bottom = 380.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="VBox" type="VBoxContainer" parent="HUD/ModalOverlay/VictoryCard"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Title" type="Label" parent="HUD/ModalOverlay/VictoryCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.91, 0.54, 1)
+theme_override_font_sizes/font_size = 46
+text = "VICTORY"
+horizontal_alignment = 1
+
+[node name="LootSummaryLabel" type="Label" parent="HUD/ModalOverlay/VictoryCard/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Gold: +120"
+horizontal_alignment = 1
+
+[node name="DoubleLootBtn" type="Button" parent="HUD/ModalOverlay/VictoryCard/VBox"]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "x2 REWARDS (WATCH AD)"
+
+[node name="ContinueBtn" type="Button" parent="HUD/ModalOverlay/VictoryCard/VBox"]
+custom_minimum_size = Vector2(0, 110)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "CONTINUE"
+
+[node name="DefeatCard" type="PanelContainer" parent="HUD/ModalOverlay"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = -330.0
+offset_right = 400.0
+offset_bottom = 330.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="VBox" type="VBoxContainer" parent="HUD/ModalOverlay/DefeatCard"]
+layout_mode = 2
+theme_override_constants/separation = 26
+
+[node name="Title" type="Label" parent="HUD/ModalOverlay/DefeatCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.28, 0.32, 1)
+theme_override_font_sizes/font_size = 46
+text = "DEFEAT"
+horizontal_alignment = 1
+
+[node name="Tip" type="Label" parent="HUD/ModalOverlay/DefeatCard/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Upgrade or Merge your Gear to sharpen your Parry & Power."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="RetryBtn" type="Button" parent="HUD/ModalOverlay/DefeatCard/VBox"]
+custom_minimum_size = Vector2(0, 115)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "RETRY BATTLE"
+
+[node name="HomeBtn" type="Button" parent="HUD/ModalOverlay/DefeatCard/VBox"]
+custom_minimum_size = Vector2(0, 105)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "RETURN HOME"

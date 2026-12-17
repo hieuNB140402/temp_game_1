@@ -1,0 +1,533 @@
+{
+ "frames": [
+  {
+   "filename": "mark_flare 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 185
+   },
+   "duration": 67
+  },
+  {
+   "filename": "mark_flare 1",
+   "frame": {
+    "x": 116,
+    "y": 0,
+    "w": 116,
+    "h": 185
+   },
+   "duration": 67
+  },
+  {
+   "filename": "mark_flare 2",
+   "frame": {
+    "x": 232,
+    "y": 0,
+    "w": 116,
+    "h": 185
+   },
+   "duration": 67
+  },
+  {
+   "filename": "mark_flare 3",
+   "frame": {
+    "x": 348,
+    "y": 0,
+    "w": 116,
+    "h": 185
+   },
+   "duration": 67
+  },
+  {
+   "filename": "mark_flare 4",
+   "frame": {
+    "x": 464,
+    "y": 0,
+    "w": 116,
+    "h": 185
+   },
+   "duration": 67
+  },
+  {
+   "filename": "mark_flare 5",
+   "frame": {
+    "x": 580,
+    "y": 0,
+    "w": 116,
+    "h": 185
+   },
+   "duration": 67
+  },
+  {
+   "filename": "mark_flare 6",
+   "frame": {
+    "x": 696,
+    "y": 0,
+    "w": 116,
+    "h": 185
+   },
+   "duration": 67
+  },
+  {
+   "filename": "mark_flare 7",
+   "frame": {
+    "x": 812,
+    "y": 0,
+    "w": 116,
+    "h": 185
+   },
+   "duration": 67
+  },
+  {
+   "filename": "mark_flare 8",
+   "frame": {
+    "x": 928,
+    "y": 0,
+    "w": 116,
+    "h": 185
+   },
+   "duration": 67
+  },
+  {
+   "filename": "mark_flare 9",
+   "frame": {
+    "x": 1044,
+    "y": 0,
+    "w": 116,
+    "h": 185
+   },
+   "duration": 67
+  },
+  {
+   "filename": "mark_flare 10",
+   "frame": {
+    "x": 1160,
+    "y": 0,
+    "w": 116,
+    "h": 185
+   },
+   "duration": 67
+  },
+  {
+   "filename": "mark_flare 11",
+   "frame": {
+    "x": 1276,
+    "y": 0,
+    "w": 116,
+    "h": 185
+   },
+   "duration": 67
+  },
+  {
+   "filename": "mark_flare 12",
+   "frame": {
+    "x": 1392,
+    "y": 0,
+    "w": 116,
+    "h": 185
+   },
+   "duration": 67
+  },
+  {
+   "filename": "mark_flare 13",
+   "frame": {
+    "x": 1508,
+    "y": 0,
+    "w": 116,
+    "h": 185
+   },
+   "duration": 67
+  },
+  {
+   "filename": "mark_flare 14",
+   "frame": {
+    "x": 1624,
+    "y": 0,
+    "w": 116,
+    "h": 185
+   },
+   "duration": 67
+  },
+  {
+   "filename": "mark_flare 15",
+   "frame": {
+    "x": 1740,
+    "y": 0,
+    "w": 116,
+    "h": 185
+   },
+   "duration": 67
+  },
+  {
+   "filename": "mark_flare 16",
+   "frame": {
+    "x": 1856,
+    "y": 0,
+    "w": 116,
+    "h": 185
+   },
+   "duration": 67
+  },
+  {
+   "filename": "mark_flare 17",
+   "frame": {
+    "x": 1972,
+    "y": 0,
+    "w": 116,
+    "h": 185
+   },
+   "duration": 67
+  },
+  {
+   "filename": "mark_flare 18",
+   "frame": {
+    "x": 2088,
+    "y": 0,
+    "w": 116,
+    "h": 185
+   },
+   "duration": 67
+  },
+  {
+   "filename": "mark_flare 19",
+   "frame": {
+    "x": 2204,
+    "y": 0,
+    "w": 116,
+    "h": 185
+   },
+   "duration": 67
+  },
+  {
+   "filename": "mark_flare 20",
+   "frame": {
+    "x": 2320,
+    "y": 0,
+    "w": 116,
+    "h": 185
+   },
+   "duration": 67
+  },
+  {
+   "filename": "mark_flare 21",
+   "frame": {
+    "x": 2436,
+    "y": 0,
+    "w": 116,
+    "h": 185
+   },
+   "duration": 67
+  },
+  {
+   "filename": "mark_flare 22",
+   "frame": {
+    "x": 2552,
+    "y": 0,
+    "w": 116,
+    "h": 185
+   },
+   "duration": 67
+  },
+  {
+   "filename": "mark_flare 23",
+   "frame": {
+    "x": 2668,
+    "y": 0,
+    "w": 116,
+    "h": 185
+   },
+   "duration": 67
+  },
+  {
+   "filename": "mark_flare 24",
+   "frame": {
+    "x": 2784,
+    "y": 0,
+    "w": 116,
+    "h": 185
+   },
+   "duration": 67
+  },
+  {
+   "filename": "mark_flare 25",
+   "frame": {
+    "x": 2900,
+    "y": 0,
+    "w": 116,
+    "h": 185
+   },
+   "duration": 67
+  },
+  {
+   "filename": "mark_flare 26",
+   "frame": {
+    "x": 3016,
+    "y": 0,
+    "w": 116,
+    "h": 185
+   },
+   "duration": 67
+  },
+  {
+   "filename": "mark_flare 27",
+   "frame": {
+    "x": 3132,
+    "y": 0,
+    "w": 116,
+    "h": 185
+   },
+   "duration": 67
+  },
+  {
+   "filename": "mark_flare 28",
+   "frame": {
+    "x": 3248,
+    "y": 0,
+    "w": 116,
+    "h": 185
+   },
+   "duration": 67
+  },
+  {
+   "filename": "mark_flare 29",
+   "frame": {
+    "x": 3364,
+    "y": 0,
+    "w": 116,
+    "h": 185
+   },
+   "duration": 67
+  },
+  {
+   "filename": "mark_flare 30",
+   "frame": {
+    "x": 3480,
+    "y": 0,
+    "w": 116,
+    "h": 185
+   },
+   "duration": 67
+  },
+  {
+   "filename": "mark_flare 31",
+   "frame": {
+    "x": 3596,
+    "y": 0,
+    "w": 116,
+    "h": 185
+   },
+   "duration": 67
+  },
+  {
+   "filename": "mark_flare 32",
+   "frame": {
+    "x": 3712,
+    "y": 0,
+    "w": 116,
+    "h": 185
+   },
+   "duration": 67
+  },
+  {
+   "filename": "mark_flare 33",
+   "frame": {
+    "x": 3828,
+    "y": 0,
+    "w": 116,
+    "h": 185
+   },
+   "duration": 67
+  },
+  {
+   "filename": "mark_flare 34",
+   "frame": {
+    "x": 3944,
+    "y": 0,
+    "w": 116,
+    "h": 185
+   },
+   "duration": 67
+  },
+  {
+   "filename": "mark_flare 35",
+   "frame": {
+    "x": 0,
+    "y": 185,
+    "w": 116,
+    "h": 185
+   },
+   "duration": 67
+  },
+  {
+   "filename": "mark_flare 36",
+   "frame": {
+    "x": 116,
+    "y": 185,
+    "w": 116,
+    "h": 185
+   },
+   "duration": 67
+  },
+  {
+   "filename": "mark_flare 37",
+   "frame": {
+    "x": 232,
+    "y": 185,
+    "w": 116,
+    "h": 185
+   },
+   "duration": 67
+  },
+  {
+   "filename": "mark_flare 38",
+   "frame": {
+    "x": 348,
+    "y": 185,
+    "w": 116,
+    "h": 185
+   },
+   "duration": 67
+  },
+  {
+   "filename": "mark_flare 39",
+   "frame": {
+    "x": 464,
+    "y": 185,
+    "w": 116,
+    "h": 185
+   },
+   "duration": 67
+  },
+  {
+   "filename": "mark_flare 40",
+   "frame": {
+    "x": 580,
+    "y": 185,
+    "w": 116,
+    "h": 185
+   },
+   "duration": 67
+  },
+  {
+   "filename": "mark_flare 41",
+   "frame": {
+    "x": 696,
+    "y": 185,
+    "w": 116,
+    "h": 185
+   },
+   "duration": 67
+  },
+  {
+   "filename": "mark_flare 42",
+   "frame": {
+    "x": 812,
+    "y": 185,
+    "w": 116,
+    "h": 185
+   },
+   "duration": 67
+  },
+  {
+   "filename": "mark_flare 43",
+   "frame": {
+    "x": 928,
+    "y": 185,
+    "w": 116,
+    "h": 185
+   },
+   "duration": 67
+  },
+  {
+   "filename": "mark_flare 44",
+   "frame": {
+    "x": 1044,
+    "y": 185,
+    "w": 116,
+    "h": 185
+   },
+   "duration": 67
+  },
+  {
+   "filename": "mark_flare 45",
+   "frame": {
+    "x": 1160,
+    "y": 185,
+    "w": 116,
+    "h": 185
+   },
+   "duration": 67
+  },
+  {
+   "filename": "mark_flare 46",
+   "frame": {
+    "x": 1276,
+    "y": 185,
+    "w": 116,
+    "h": 185
+   },
+   "duration": 67
+  },
+  {
+   "filename": "mark_flare 47",
+   "frame": {
+    "x": 1392,
+    "y": 185,
+    "w": 116,
+    "h": 185
+   },
+   "duration": 67
+  },
+  {
+   "filename": "mark_flare 48",
+   "frame": {
+    "x": 1508,
+    "y": 185,
+    "w": 116,
+    "h": 185
+   },
+   "duration": 67
+  },
+  {
+   "filename": "mark_flare 49",
+   "frame": {
+    "x": 1624,
+    "y": 185,
+    "w": 116,
+    "h": 185
+   },
+   "duration": 67
+  },
+  {
+   "filename": "mark_flare 50",
+   "frame": {
+    "x": 1740,
+    "y": 185,
+    "w": 116,
+    "h": 185
+   },
+   "duration": 67
+  }
+ ],
+ "meta": {
+  "app": "karma render_karma_fx.py (pixelfx frames, cropped)",
+  "image": "sheet.png",
+  "size": {
+   "w": 4060,
+   "h": 370
+  },
+  "pivot": [
+   53,
+   179
+  ],
+  "loop": false,
+  "fps": 15.0,
+  "source": "projectiles/flare",
+  "cropped_from": [
+   152,
+   232
+  ]
+ }
+}

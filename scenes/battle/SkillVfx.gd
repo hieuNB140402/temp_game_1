@@ -14,10 +14,13 @@ const VIOLET: Color = Color(0.62, 0.45, 1.0)
 
 
 static func has_vfx(vfx_id: String) -> bool:
-	return IDS.has(vfx_id)
+	return IDS.has(vfx_id) or KarmaVfx.has_vfx(vfx_id)
 
 
 static func play(host: Node, vfx_id: String, e_ground: Vector2, h_ground: Vector2) -> void:
+	if KarmaVfx.has_vfx(vfx_id):
+		KarmaVfx.play(host, vfx_id, e_ground, h_ground)
+		return
 	var e: Vector2 = e_ground + Vector2(-20, -145)
 	var h: Vector2 = h_ground + Vector2(20, -145)
 	match vfx_id:

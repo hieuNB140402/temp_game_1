@@ -143,6 +143,11 @@ func get_skill_id_by_name(skill_name: String) -> String:
 	return str(_skill_id_by_name.get(skill_name, ""))
 
 
+func get_skill_tree_hero_ids() -> Array:
+	_ensure_loaded()
+	return (_skill_tree_raw.get("trees", {}) as Dictionary).keys()
+
+
 func get_skill_tree(hero_id: String) -> Dictionary:
 	_ensure_loaded()
 	return _skill_tree_raw.get("trees", {}).get(hero_id, {})

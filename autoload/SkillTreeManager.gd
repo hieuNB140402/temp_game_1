@@ -4,6 +4,43 @@ extends Node
 const EMBER_KEY: String = "hellEmber"
 
 
+func _ready() -> void:
+	migrate_all()
+
+
+## A tree with a newer `version` than the player's saved one replaces the old tree: the unlocked nodes and the loadout are cleared and what they cost
+## (tree `legacyRefund`, by old node id) goes back to the wallet. Returns the refund of the last migrated hero (for tests / a message).
+func migrate_all() -> Dictionary:
+	var refunded: Dictionary = {}
+	for hero_id: Variant in _dm().call("get_skill_tree_hero_ids"):
+		var r: Dictionary = migrate(str(hero_id))
+		if not r.is_empty():
+			refunded[str(hero_id)] = r
+	return refunded
+
+
+func migrate(hero_id: String) -> Dictionary:
+	var def: Dictionary = get_tree_def(hero_id)
+	var version: int = int(def.get("version", 1))
+	var all: Dictionary = _sm().get("data").get("skillTree", {})
+	var raw: Dictionary = all.get(hero_id, {})
+	if version <= int(raw.get("version", 1)):
+		return {}
+	var refund: Dictionary = {EMBER_KEY: 0, "gold": 0}
+	for old_id: Variant in raw.get("unlocked", []):
+		var cost: Dictionary = (def.get("legacyRefund", {}) as Dictionary).get(str(old_id), {}) as Dictionary
+		refund[EMBER_KEY] = int(refund[EMBER_KEY]) + int(cost.get(EMBER_KEY, 0))
+		refund["gold"] = int(refund["gold"]) + int(cost.get("gold", 0))
+	var had_progress: bool = not (raw.get("unlocked", []) as Array).is_empty() or raw.has("loadout")
+	all[hero_id] = {"unlocked": [], "version": version}
+	_sm().get("data")["skillTree"] = all
+	for key: String in refund:
+		if int(refund[key]) > 0:
+			_sm().call("add_currency", key, int(refund[key]), false)
+	_sm().call("save_game")
+	return refund if had_progress else {EMBER_KEY: 0, "gold": 0}
+
+
 func has_tree(hero_id: String) -> bool:
 	return not get_tree_def(hero_id).is_empty()
 
@@ -133,7 +170,7 @@ func _state(hero_id: String) -> Dictionary:
 func _save_state(hero_id: String, st: Dictionary) -> void:
 	var sm: Node = _sm()
 	var all: Dictionary = sm.get("data").get("skillTree", {})
-	var entry: Dictionary = {"unlocked": st["unlocked"]}
+	var entry: Dictionary = {"unlocked": st["unlocked"], "version": int(get_tree_def(hero_id).get("version", 1))}
 	if bool(st["loadoutSet"]):
 		entry["loadout"] = st["loadout"]
 	all[hero_id] = entry

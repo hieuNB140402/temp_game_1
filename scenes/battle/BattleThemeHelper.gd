@@ -22,7 +22,7 @@ static func make_box(bg: Color, border: Color, bw: int = 2, radius: int = 4) -> 
 	return sb
 
 
-static func apply_hud_theme(hero_card: PanelContainer, enemy_card: PanelContainer, stone_frame: PanelContainer, hero_hp_bar: ProgressBar, enemy_hp_bar: ProgressBar, enemy_break_bar: ProgressBar, strike_meter: ProgressBar, dodge_btn: Button, parry_btn: Button) -> void:
+static func apply_hud_theme(hero_card: PanelContainer, enemy_card: PanelContainer, stone_frame: PanelContainer, hero_hp_bar: ProgressBar, enemy_hp_bar: ProgressBar, enemy_break_bar: ProgressBar, dodge_btn: Button, parry_btn: Button) -> void:
 	var card_style: StyleBoxFlat = make_box(Color(0.065, 0.068, 0.095, 0.88), Color(0.42, 0.37, 0.30, 0.92), 2, 4)
 	hero_card.add_theme_stylebox_override("panel", card_style)
 	enemy_card.add_theme_stylebox_override("panel", card_style)
@@ -30,7 +30,6 @@ static func apply_hud_theme(hero_card: PanelContainer, enemy_card: PanelContaine
 	style_progress_bar(hero_hp_bar, Color(0.24, 0.78, 0.44), Color(0.10, 0.10, 0.14), Color(0.45, 0.42, 0.34))
 	style_progress_bar(enemy_hp_bar, Color(0.84, 0.22, 0.28), Color(0.11, 0.08, 0.11), Color(0.48, 0.38, 0.34))
 	style_progress_bar(enemy_break_bar, Color(0.32, 0.92, 1.0), Color(0.08, 0.12, 0.16), Color(0.26, 0.56, 0.66))
-	style_progress_bar(strike_meter, Color(1.0, 0.86, 0.35), Color(0.07, 0.07, 0.10, 0.92), Color(0.55, 0.48, 0.36))
 	style_thumb_button(dodge_btn, Color(0.35, 0.92, 1.0), Color(0.06, 0.15, 0.20, 0.98))
 	style_thumb_button(parry_btn, Color(1.0, 0.84, 0.36), Color(0.17, 0.13, 0.07, 0.98))
 
@@ -86,19 +85,13 @@ static func set_banner(bg: PanelContainer, lbl: Label, txt: String, text_col: Co
 		tw.tween_property(bg, "scale", Vector2.ONE, 0.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
-static func style_intent_tag(tag: PanelContainer, lbl: Label, intent_icon: String, hit_count: int, masked: bool = false) -> void:
-	if masked:
-		var fog_col: Color = Color(0.78, 0.68, 0.96)
-		lbl.text = "INTENT: ??? (FOG)"
-		lbl.add_theme_color_override("font_color", fog_col)
-		tag.add_theme_stylebox_override("panel", make_box(Color(0.13, 0.10, 0.20, 0.95), fog_col, 2, 4))
-		return
-	var is_red: bool = intent_icon == "UNBLOCKABLE"
-	var col: Color = Color(1.0, 0.28, 0.34) if is_red else Color(1.0, 0.82, 0.42)
-	var bg_col: Color = Color(0.22, 0.06, 0.09, 0.95) if is_red else Color(0.16, 0.13, 0.07, 0.95)
-	lbl.text = "%s (%dx)" % [intent_icon, hit_count]
-	lbl.add_theme_color_override("font_color", col)
-	tag.add_theme_stylebox_override("panel", make_box(bg_col, col, 2, 4))
+## The last row of the skill list: pass the turn to the enemy (no action, no AP).
+static func add_skip_button(box: VBoxContainer, on_pick: Callable) -> Button:
+	var btn: Button = make_modal_button("SKIP TURN   [0 AP]   (pass to the enemy)", Color(0.58, 0.62, 0.72), 86.0, 26)
+	btn.name = "SkipTurnBtn"
+	btn.pressed.connect(on_pick)
+	box.add_child(btn)
+	return btn
 
 
 static func make_modal_button(txt: String, accent: Color, min_h: float = 96.0, font_sz: int = 24) -> Button:
@@ -129,21 +122,35 @@ static func rebuild_skill_buttons(box: VBoxContainer, dm: Node, hero_data: Dicti
 		btn.add_theme_font_size_override("font_size", 30 if ids.size() <= 4 else 24)
 		style_skill_button(btn)
 		var ap_cost: int = int(sk.get("apCost", 0))
-		var tag: String = "+%d AP" % int(sk.get("apGain", 0)) if ap_cost == 0 else "-%d AP" % ap_cost
-		var drain_pct: int = roundi((float(sk.get("lifestealRatio", 0.0)) + float(player_stats.get("lifestealBonus", 0.0))) * 100.0)
-		var det_st: String = str(sk.get("detonateStatus", ""))
-		var info: String = "Break %d" % int(sk.get("breakDamage", 0))
-		if bool(sk.get("selfOnly", false)): info = "Buff"
-		if float(sk.get("hpCostPct", 0.0)) > 0.0: info += " | HP -%d%%" % roundi(float(sk.get("hpCostPct", 0.0)) * 100.0)
-		if drain_pct > 0:
-			info += " | Drain %d%%" % drain_pct
-		elif not det_st.is_empty():
-			info += " | Burst %s" % det_st
-		btn.text = "%s   [%s]   (%s)" % [str(sk.get("name", sid)).to_upper(), tag, info]
+		btn.text = skill_button_text(sk, ap_cost, player_stats)
 		btn.pressed.connect(func() -> void: on_pick.call(sid))
 		box.add_child(btn)
-		btn_map[sid] = {"btn": btn, "cost": ap_cost}
+		btn_map[sid] = {"btn": btn, "cost": ap_cost, "skill": sk, "stats": player_stats}
 	return btn_map
+
+
+## "NAME   [-2 AP]   (info)": a skill's own `info` text (hero mechanics) or the generic break / buff / drain line.
+static func skill_button_text(sk: Dictionary, ap_cost: int, player_stats: Dictionary) -> String:
+	var tag: String = "+%d AP" % int(sk.get("apGain", 0)) if ap_cost == 0 and int(sk.get("apGain", 0)) > 0 else ("-%d AP" % ap_cost if ap_cost > 0 else "0 AP")
+	var drain_pct: int = roundi((float(sk.get("lifestealRatio", 0.0)) + float(player_stats.get("lifestealBonus", 0.0))) * 100.0)
+	var det_st: String = str(sk.get("detonateStatus", ""))
+	var info: String = str(sk["info"]) if sk.has("info") else "Break %d" % int(sk.get("breakDamage", 0))
+	if not sk.has("info") and bool(sk.get("selfOnly", false)): info = "Buff"
+	if not sk.has("info") and float(sk.get("hpCostPct", 0.0)) > 0.0: info += " | HP -%d%%" % roundi(float(sk.get("hpCostPct", 0.0)) * 100.0)
+	if not sk.has("info") and drain_pct > 0: info += " | Drain %d%%" % drain_pct
+	elif not sk.has("info") and not det_st.is_empty(): info += " | Burst %s" % det_st
+	return "%s   [%s]   (%s)" % [str(sk.get("name", "")).to_upper(), tag, info]
+
+
+## Re-prices the skill buttons (a hero mechanic can change a skill's AP cost) and greys out what the current AP cannot pay.
+static func refresh_skill_buttons(btn_map: Dictionary, fsm: BattleFSM, current_ap: int) -> void:
+	for entry: Dictionary in btn_map.values():
+		var cost: int = fsm.skill_cost(entry["skill"] as Dictionary)
+		var btn: Button = entry["btn"] as Button
+		btn.disabled = current_ap < cost
+		if cost != int(entry["cost"]):
+			entry["cost"] = cost
+			btn.text = skill_button_text(entry["skill"] as Dictionary, cost, entry["stats"] as Dictionary)
 
 
 ## Buff/stance skills: hold a pose in place (no dash) and return to idle.
@@ -153,6 +160,7 @@ static func play_self_cast(actor: UnitActor, skill: Dictionary) -> void:
 	actor.return_to_home(0.12, false)
 	actor.set_pose(clip)
 	SkillVfx.windup_fx(actor, str(skill.get("windupAnim", "")))
+	KarmaVfxEx.start_self(actor, skill)   # Thế Thủ / Bất Diệt Hỏa Thân time their effects from here (no-op for other skills)
 	var secs: float = float(SkillEffects.windup_ms(skill)) / 1000.0 if skill.has("windupAnim") else 0.75
 	actor.get_tree().create_timer(secs).timeout.connect(func() -> void: if is_instance_valid(actor): actor.set_pose("idle"))
 
@@ -213,14 +221,10 @@ static func build_ap_orbs(container: HBoxContainer, max_ap: int) -> Array[Panel]
 	return orbs
 
 
-static func update_ap_orbs(orbs: Array[Panel], current_ap: int, prev_ap: int) -> void:
+static func update_ap_orbs(orbs: Array[Panel], current_ap: int, _prev_ap: int) -> void:
 	var lit_style: StyleBoxFlat = make_box(Color(1.0, 0.84, 0.28), Color(1.0, 0.96, 0.72), 2, 11)
 	var dim_style: StyleBoxFlat = make_box(Color(0.13, 0.12, 0.17), Color(0.34, 0.32, 0.40), 2, 11)
 	for i: int in range(orbs.size()):
 		var orb: Panel = orbs[i]
 		var is_lit: bool = i < current_ap
-		orb.add_theme_stylebox_override("panel", lit_style if is_lit else dim_style)
-		if is_lit and i >= prev_ap and prev_ap >= 0:
-			orb.scale = Vector2(1.45, 1.45)
-			var tw: Tween = orb.create_tween()
-			tw.tween_property(orb, "scale", Vector2.ONE, 0.20).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		orb.add_theme_stylebox_override("panel", lit_style if is_lit else dim_style)   # the pop / spark motion is HudFx.ap_gain / ap_spend

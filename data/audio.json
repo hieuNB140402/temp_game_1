@@ -7,6 +7,294 @@
       "volumeDb": 0.0,
       "delayMs": 0,
       "pitchVariance": 0.0
+    },
+    "hs_chain_wind": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/chain_wind.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "hs_chain_cut1": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/chain_cut1.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.06
+    },
+    "hs_chain_cut3": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/chain_cut3.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "hs_wave_charge": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/wave_charge.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "hs_wave_sweep": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/wave_sweep.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "hs_wave_fly": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/wave_fly.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "hs_wave_hit": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/wave_hit.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "hs_rush_draw": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/rush_draw.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "hs_rush_dash": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/rush_dash.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "hs_rush_pierce": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/rush_pierce.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "hs_pyre_plant": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/pyre_plant.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "hs_pyre_pillar": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/pyre_pillar.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.08
+    },
+    "hs_guard_raise": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/guard_raise.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "hs_guard_stroke": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/guard_stroke.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "hs_guard_flick": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/guard_flick.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "hs_absorb_orb": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/absorb_orb.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "hs_absorb_threads": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/absorb_threads.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "hs_absorb_heal": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/absorb_heal.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "hs_riposte_sink": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/riposte_sink.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "hs_riposte_cut": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/riposte_cut.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "hs_riposte_burst": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/riposte_burst.wav",
+      "volumeDb": 2.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "hs_body_plant": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/body_plant.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "hs_body_roar": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/body_roar.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "hs_body_ignite": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/body_ignite.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "hs_mark_signal": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/mark_signal.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "hs_mark_thrust": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/mark_thrust.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "hs_mark_flare": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/mark_flare.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "hs_mark_stamp": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/mark_stamp.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "hs_step_vanish": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/step_vanish.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "hs_step_stab": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/step_stab.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "hs_step_burst": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/step_burst.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "hs_sever_draw": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/sever_draw.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "hs_sever_dash": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/sever_dash.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "hs_sever_cut": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/sever_cut.wav",
+      "volumeDb": 1.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "hs_sever_souls": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/sever_souls.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "hs_realm_crouch": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/realm_crouch.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "hs_realm_leap": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/realm_leap.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "hs_realm_slam": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/realm_slam.wav",
+      "volumeDb": 3.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "hs_realm_rift": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/realm_rift.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "hs_realm_pillar": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/realm_pillar.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "hs_stance_ash": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/stance_ash.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "hs_stance_inferno": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/stance_inferno.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "hs_stance_purgatory": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/stance_purgatory.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "hs_stance_realm": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/stance_realm.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "hs_karma_burn": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/karma_burn.wav",
+      "volumeDb": -3.0,
+      "delayMs": 0,
+      "pitchVariance": 0.1
+    },
+    "hs_shield_block": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/shield_block.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "hs_shield_break": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/shield_break.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "hs_body_reflect": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/body_reflect.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
     }
   },
   "defaults": {
@@ -20,13 +308,340 @@
     "hurt": "sfx_hit_light"
   },
   "heroes": {
-    "hero_ronin": {"skills": {}},
-    "hero_kunoichi": {"skills": {}},
-    "hero_vanguard": {"skills": {}},
-    "hero_eclipse_knight": {"skills": {}},
+    "hero_ronin": {
+      "skills": {}
+    },
+    "hero_kunoichi": {
+      "skills": {}
+    },
+    "hero_vanguard": {
+      "skills": {}
+    },
+    "hero_eclipse_knight": {
+      "skills": {}
+    },
     "hero_hellfire_samurai": {
       "skills": {
-        "sk_hellfire_basic": {"start": "samurai_basic_attack", "impact": "none"}
+        "sk_hellfire_basic": {
+          "start": "samurai_basic_attack",
+          "impact": "none"
+        },
+        "sk_karma_chain": {
+          "start": {
+            "layers": [
+              {
+                "key": "hs_chain_wind",
+                "delayMs": 0
+              },
+              {
+                "key": "hs_chain_cut1",
+                "delayMs": 390
+              },
+              {
+                "key": "hs_chain_cut1",
+                "delayMs": 500
+              },
+              {
+                "key": "hs_chain_cut3",
+                "delayMs": 630
+              }
+            ]
+          }
+        },
+        "sk_karma_wave": {
+          "start": {
+            "layers": [
+              {
+                "key": "hs_wave_charge",
+                "delayMs": 0
+              },
+              {
+                "key": "hs_wave_sweep",
+                "delayMs": 170
+              },
+              {
+                "key": "hs_wave_fly",
+                "delayMs": 250
+              },
+              {
+                "key": "hs_wave_hit",
+                "delayMs": 340
+              }
+            ]
+          }
+        },
+        "sk_karma_rush": {
+          "start": {
+            "layers": [
+              {
+                "key": "hs_rush_draw",
+                "delayMs": 0
+              },
+              {
+                "key": "hs_rush_dash",
+                "delayMs": 290
+              },
+              {
+                "key": "hs_rush_pierce",
+                "delayMs": 340
+              }
+            ]
+          }
+        },
+        "sk_karma_pyre": {
+          "start": {
+            "layers": [
+              {
+                "key": "hs_pyre_plant",
+                "delayMs": 310
+              },
+              {
+                "key": "hs_pyre_pillar",
+                "delayMs": 340
+              },
+              {
+                "key": "hs_pyre_pillar",
+                "delayMs": 470
+              },
+              {
+                "key": "hs_pyre_pillar",
+                "delayMs": 600
+              },
+              {
+                "key": "hs_pyre_pillar",
+                "delayMs": 730
+              },
+              {
+                "key": "hs_pyre_pillar",
+                "delayMs": 860
+              }
+            ]
+          }
+        },
+        "sk_karma_guard": {
+          "start": {
+            "layers": [
+              {
+                "key": "hs_guard_raise",
+                "delayMs": 0
+              },
+              {
+                "key": "hs_guard_stroke",
+                "delayMs": 420
+              },
+              {
+                "key": "hs_guard_flick",
+                "delayMs": 1080
+              }
+            ]
+          }
+        },
+        "sk_karma_absorb": {
+          "start": {
+            "layers": [
+              {
+                "key": "hs_absorb_orb",
+                "delayMs": 100
+              },
+              {
+                "key": "hs_absorb_threads",
+                "delayMs": 120
+              },
+              {
+                "key": "hs_absorb_heal",
+                "delayMs": 520
+              }
+            ]
+          }
+        },
+        "sk_karma_riposte": {
+          "start": {
+            "layers": [
+              {
+                "key": "hs_riposte_sink",
+                "delayMs": 0
+              },
+              {
+                "key": "hs_riposte_cut",
+                "delayMs": 300
+              },
+              {
+                "key": "hs_riposte_burst",
+                "delayMs": 340
+              }
+            ]
+          }
+        },
+        "sk_karma_body": {
+          "start": {
+            "layers": [
+              {
+                "key": "hs_body_plant",
+                "delayMs": 300
+              },
+              {
+                "key": "hs_body_roar",
+                "delayMs": 450
+              },
+              {
+                "key": "hs_body_ignite",
+                "delayMs": 520
+              }
+            ]
+          }
+        },
+        "sk_karma_mark": {
+          "start": {
+            "layers": [
+              {
+                "key": "hs_mark_signal",
+                "delayMs": 0
+              },
+              {
+                "key": "hs_mark_thrust",
+                "delayMs": 250
+              },
+              {
+                "key": "hs_mark_flare",
+                "delayMs": 280
+              },
+              {
+                "key": "hs_mark_stamp",
+                "delayMs": 700
+              }
+            ]
+          }
+        },
+        "sk_karma_step": {
+          "start": {
+            "layers": [
+              {
+                "key": "hs_step_vanish",
+                "delayMs": 0
+              },
+              {
+                "key": "hs_step_stab",
+                "delayMs": 340
+              },
+              {
+                "key": "hs_step_burst",
+                "delayMs": 360
+              }
+            ]
+          }
+        },
+        "sk_karma_sever": {
+          "start": {
+            "layers": [
+              {
+                "key": "hs_sever_draw",
+                "delayMs": 0
+              },
+              {
+                "key": "hs_sever_dash",
+                "delayMs": 280
+              },
+              {
+                "key": "hs_sever_cut",
+                "delayMs": 400
+              },
+              {
+                "key": "hs_sever_souls",
+                "delayMs": 520
+              }
+            ]
+          }
+        },
+        "sk_karma_realm": {
+          "start": {
+            "layers": [
+              {
+                "key": "hs_realm_crouch",
+                "delayMs": 0
+              },
+              {
+                "key": "hs_realm_leap",
+                "delayMs": 180
+              },
+              {
+                "key": "hs_realm_slam",
+                "delayMs": 340
+              },
+              {
+                "key": "hs_realm_rift",
+                "delayMs": 360
+              },
+              {
+                "key": "hs_realm_pillar",
+                "delayMs": 420
+              }
+            ]
+          }
+        }
+      },
+      "stanceAsh": {
+        "layers": [
+          {
+            "key": "hs_stance_ash",
+            "delayMs": 0
+          }
+        ]
+      },
+      "stanceInferno": {
+        "layers": [
+          {
+            "key": "hs_stance_inferno",
+            "delayMs": 0
+          }
+        ]
+      },
+      "stancePurgatory": {
+        "layers": [
+          {
+            "key": "hs_stance_purgatory",
+            "delayMs": 0
+          }
+        ]
+      },
+      "stanceRealm": {
+        "layers": [
+          {
+            "key": "hs_stance_realm",
+            "delayMs": 0
+          }
+        ]
+      },
+      "karmaBurn": {
+        "layers": [
+          {
+            "key": "hs_karma_burn",
+            "delayMs": 0
+          }
+        ]
+      },
+      "shieldBlock": {
+        "layers": [
+          {
+            "key": "hs_shield_block",
+            "delayMs": 0
+          }
+        ]
+      },
+      "shieldBreak": {
+        "layers": [
+          {
+            "key": "hs_shield_break",
+            "delayMs": 0
+          }
+        ]
+      },
+      "bodyReflect": {
+        "layers": [
+          {
+            "key": "hs_body_reflect",
+            "delayMs": 0
+          }
+        ]
       }
     }
   }

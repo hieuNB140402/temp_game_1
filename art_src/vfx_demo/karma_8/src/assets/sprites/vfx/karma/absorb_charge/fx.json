@@ -1,0 +1,380 @@
+{
+ "schema": "generate2dsprite.pixelfx.v1",
+ "tool": {
+  "name": "fx_pixelfx",
+  "version": "0.7.0"
+ },
+ "artSource": "code-drawn by pixelfx (third-party code-driven pixel-art effects, MIT)",
+ "pixelfx": {
+  "repository": "https://github.com/patch-gg/pixelfx",
+  "remote": null,
+  "commit": null,
+  "dirty": null,
+  "version": "0.3.1",
+  "license": "MIT",
+  "copyright": [
+   "Copyright (c) 2026 Patch",
+   "Copyright (c) 2026 Hugo Duprez"
+  ]
+ },
+ "credits": "CREDITS.txt (pixelfx LICENSE and NOTICE.md; ship it with the frames)",
+ "effect": {
+  "id": "arcane/spell-charge",
+  "name": "Spell charge",
+  "loop": true,
+  "fps": 15.0,
+  "frames": 24,
+  "frameSize": [
+   120,
+   86
+  ],
+  "pivot": [
+   44,
+   80
+  ],
+  "act": {
+   "windup": 0.46,
+   "recovery": 0,
+   "onBody": false,
+   "targets": [],
+   "hits": [],
+   "poses": [
+    {
+     "t": -0.46,
+     "how": "smooth",
+     "pose": {
+      "crouch": 3,
+      "fx": 11,
+      "fy": -21,
+      "bx": 9,
+      "by": -21,
+      "ffx": 7,
+      "fbx": -7,
+      "x": -3
+     }
+    },
+    {
+     "t": -0.12,
+     "how": "smooth",
+     "pose": {
+      "crouch": 3,
+      "fx": 18,
+      "fy": -22,
+      "bx": 11,
+      "by": -17,
+      "ffx": 10,
+      "fbx": -8,
+      "x": -3,
+      "lean": 2
+     }
+    },
+    {
+     "t": 0,
+     "how": "smooth",
+     "pose": {
+      "crouch": 4,
+      "fx": 18,
+      "fy": -22,
+      "bx": 11,
+      "by": -17,
+      "ffx": 10,
+      "fbx": -8,
+      "x": -3,
+      "lean": 2
+     }
+    },
+    {
+     "t": 0.4,
+     "how": "smooth",
+     "pose": {
+      "crouch": 5,
+      "fx": 18,
+      "fy": -22,
+      "bx": 11,
+      "by": -17,
+      "ffx": 10,
+      "fbx": -8,
+      "x": -3,
+      "lean": 2
+     }
+    },
+    {
+     "t": 0.8,
+     "how": "smooth",
+     "pose": {
+      "crouch": 4,
+      "fx": 18,
+      "fy": -22,
+      "bx": 11,
+      "by": -17,
+      "ffx": 10,
+      "fbx": -8,
+      "x": -3,
+      "lean": 3
+     }
+    },
+    {
+     "t": 1.2,
+     "how": "smooth",
+     "pose": {
+      "crouch": 5,
+      "fx": 18,
+      "fy": -22,
+      "bx": 11,
+      "by": -17,
+      "ffx": 10,
+      "fbx": -8,
+      "x": -3,
+      "lean": 2
+     }
+    },
+    {
+     "t": 1.6,
+     "how": "smooth",
+     "pose": {
+      "crouch": 4,
+      "fx": 18,
+      "fy": -22,
+      "bx": 11,
+      "by": -17,
+      "ffx": 10,
+      "fbx": -8,
+      "x": -3,
+      "lean": 2
+     }
+    }
+   ]
+  }
+ },
+ "options": {
+  "palette": [
+   "#2a1608",
+   "#6b3a0c",
+   "#b36a0e",
+   "#f2a212",
+   "#ffc82a",
+   "#ffe84a",
+   "#fffbd0"
+  ]
+ },
+ "seed": null,
+ "actor": false,
+ "recolour": {
+  "ramp": [
+   "#2a1608",
+   "#6b3a0c",
+   "#b36a0e",
+   "#f2a212",
+   "#ffc82a",
+   "#ffe84a",
+   "#fffbd0"
+  ],
+  "snap": null
+ },
+ "alpha": "binary",
+ "engine": {
+  "sampling": "nearest",
+  "pixelArt": true,
+  "pivot": [
+   42,
+   74
+  ],
+  "cropped": [
+   2,
+   6,
+   101,
+   78
+  ]
+ },
+ "qa": {
+  "status": "needs-visual-review",
+  "method": "fx_pixelfx v1: pixelfx tools/render.mjs --sheet --no-actor --bg none (the effect alone on transparency), sliced by its Aseprite JSON, optional binary alpha and nearest-colour snap (luminance-weighted RGB), re-packed",
+  "notProven": [
+   "That the effect reads at the game's scale and against its backgrounds (look at preview.gif and in the game).",
+   "Timing against the character's action (pivot and hit frames are the effect's own; place it in the game).",
+   "That the license notice reaches the player-facing credits: CREDITS.txt must ship with the frames."
+  ],
+  "checks": [
+   {
+    "id": "frames",
+    "status": "pass",
+    "value": 24,
+    "threshold": 24
+   },
+   {
+    "id": "not-empty",
+    "status": "pass",
+    "value": 660,
+    "threshold": 1
+   },
+   {
+    "id": "edge-contact",
+    "status": "pass",
+    "value": [],
+    "threshold": [],
+    "note": "frames with visible pixels on the canvas border (a cut glow shows as a box)"
+   },
+   {
+    "id": "colours",
+    "status": "skipped",
+    "value": 1559,
+    "threshold": null,
+    "note": "distinct colours over every frame (a measurement, not a gate)"
+   },
+   {
+    "id": "alpha-levels",
+    "status": "skipped",
+    "value": 2,
+    "threshold": null,
+    "note": "2 = binary alpha (the default); more = --alpha keep: soft, near-black glow edges"
+   }
+  ],
+  "inputs": [],
+  "outputs": [
+   {
+    "path": "frames/spell-charge_000.png",
+    "sha256": "3c2259cc2a98bca5b4b7f0e261f47a9ae65ffc8a55421538d163fbd7aeada6a8",
+    "bytes": 1313
+   },
+   {
+    "path": "frames/spell-charge_001.png",
+    "sha256": "ea6c2be5e680cf82cfa7595aa909cee5b81994f7ec88b9f1100927e8c07c3756",
+    "bytes": 1438
+   },
+   {
+    "path": "frames/spell-charge_002.png",
+    "sha256": "f663e995c47b768eda0c2cf07fa6981d477670ea46dd2759d2d151e72bb3150f",
+    "bytes": 2003
+   },
+   {
+    "path": "frames/spell-charge_003.png",
+    "sha256": "f4321cf652cb6cb7ed4a121dfa2c15a994ac189f58ec5da9ab0c74b19d818aaa",
+    "bytes": 1482
+   },
+   {
+    "path": "frames/spell-charge_004.png",
+    "sha256": "71916e36412fd1aab0f9d32aa9f44de43ade44eff433622babaa2e566b1cdc3a",
+    "bytes": 1120
+   },
+   {
+    "path": "frames/spell-charge_005.png",
+    "sha256": "0877e26a7b391ee3f8950c7a02a94896867836b8a38a68990b4e88caab019449",
+    "bytes": 1185
+   },
+   {
+    "path": "frames/spell-charge_006.png",
+    "sha256": "a7a74157c1c85c5fcfd32d246561e760a59e5211b15ef486918b5e5da116c058",
+    "bytes": 1291
+   },
+   {
+    "path": "frames/spell-charge_007.png",
+    "sha256": "22e49a978a925b0ac6620a55c3eb4b99821809f68bfdacc97a1e700ff6fc9991",
+    "bytes": 1262
+   },
+   {
+    "path": "frames/spell-charge_008.png",
+    "sha256": "48d3ac94f1633d84c2287b90b9f2de5ce1c1fa8567b9bc4c9be5df7b1d6dd683",
+    "bytes": 2188
+   },
+   {
+    "path": "frames/spell-charge_009.png",
+    "sha256": "a078c9700fbf1458cc7d22ba35d653832c581645be802493a729fc1cf18794bb",
+    "bytes": 1706
+   },
+   {
+    "path": "frames/spell-charge_010.png",
+    "sha256": "8f98e12d6a83fbb1ffca596b95df64319ea6f8c50bd61d8fb8ceaa0ff36a01aa",
+    "bytes": 1238
+   },
+   {
+    "path": "frames/spell-charge_011.png",
+    "sha256": "95162f847e81309fb238eeb47d0fa5ce1aef7eadd9161d8b6497f188a409de88",
+    "bytes": 1344
+   },
+   {
+    "path": "frames/spell-charge_012.png",
+    "sha256": "50a3eda18c67ac1f1d0ea30f314a723206cbcba94b83f2f437ea7cf790163f13",
+    "bytes": 1308
+   },
+   {
+    "path": "frames/spell-charge_013.png",
+    "sha256": "652dbf73c2e932708fa0b90d45b845fc179e16331666307295c51a0c413c1af9",
+    "bytes": 1273
+   },
+   {
+    "path": "frames/spell-charge_014.png",
+    "sha256": "209e3c8bde923406e53832403b413b3243f430a3647b86b3a279313111c74e1a",
+    "bytes": 1894
+   },
+   {
+    "path": "frames/spell-charge_015.png",
+    "sha256": "50d75b846d902a008de2a45ef00d8f276c7eda8902c5f2d42794172bbefe5a95",
+    "bytes": 1436
+   },
+   {
+    "path": "frames/spell-charge_016.png",
+    "sha256": "4f88defae5c126bb74d2c900c1ab0a3580367026275bc285bc3aac97f1bb1937",
+    "bytes": 1438
+   },
+   {
+    "path": "frames/spell-charge_017.png",
+    "sha256": "2b47ae45f1ba737c84538de15072d42a2cbd634001e157dea1492c23d15abbab",
+    "bytes": 1416
+   },
+   {
+    "path": "frames/spell-charge_018.png",
+    "sha256": "a3209c6882aee7e49a22f94e3466b9636cfe753b3b10fd38a3cb0a91985d7396",
+    "bytes": 1402
+   },
+   {
+    "path": "frames/spell-charge_019.png",
+    "sha256": "e4ebe6051de67c9d0ee75789227a5164f3770073c401b3b5caba4de7cd1c87ad",
+    "bytes": 1382
+   },
+   {
+    "path": "frames/spell-charge_020.png",
+    "sha256": "ed93243a2deaacd04ea44360caa8845ba421a6582b4956036e972d1ce6d7c2c6",
+    "bytes": 2051
+   },
+   {
+    "path": "frames/spell-charge_021.png",
+    "sha256": "02f747dc18b74bb5b23977d7d461e2c80fb53d94b1b29fbace5b23e0e8762dd8",
+    "bytes": 1527
+   },
+   {
+    "path": "frames/spell-charge_022.png",
+    "sha256": "4c99cee14dffaee06d6d08b93093494236f5339cd5576391bb4602a0c1f04e6d",
+    "bytes": 1303
+   },
+   {
+    "path": "frames/spell-charge_023.png",
+    "sha256": "e4c87fabeb8dc41cf8c04c36baacea1de95309a49e7c02640ac5542c485fedba",
+    "bytes": 1325
+   },
+   {
+    "path": "sheet.png",
+    "sha256": "789ecc6f1c3d3519b26f5c674ae96cb7bd3c44d75e35aa900c8f03a7f3c2b192",
+    "bytes": 31525
+   },
+   {
+    "path": "sheet.json",
+    "sha256": "ea6de1d886183e10638f4a47ec77bd72ae695f36eed07cbac191060f6d248237",
+    "bytes": 12314
+   },
+   {
+    "path": "preview.gif",
+    "sha256": "ea01729edb7e369404ced265cf461ab7ec481f8bd808f0888ad8ac5b9ebd13b5",
+    "bytes": 79379
+   },
+   {
+    "path": "CREDITS.txt",
+    "sha256": "89c0409161e5f9aa63fa3ccc88cbc5632ed5ee93110be62d5c53c1cd0de498ea",
+    "bytes": 2277
+   }
+  ],
+  "tool": {
+   "name": "fx_pixelfx",
+   "version": "0.7.0"
+  }
+ }
+}

@@ -9,11 +9,19 @@ const RAMPS: Dictionary = {
 	"fire": ["#7a2412", "#c8340e", "#f46212", "#ff9a1e", "#ffd042", "#fff096"],
 	"blood": ["#4a0c1c", "#8a1428", "#c01c34", "#e8404f", "#ff8f93", "#ffd9d9"],
 	"spark": ["#27415e", "#3f7fb5", "#7cc8f5", "#b4e6ff", "#e6f8ff", "#ffffff"],   # steel on steel: the parry
+	"ash": ["#1c0d10", "#3a1812", "#66280f", "#964016", "#c8601e", "#f0a050"],   # Thế Tàn Tro: smouldering cinders
+	"inferno": ["#4a0810", "#9a1418", "#e0281c", "#ff5a22", "#ffa23c", "#fff0b0"],   # Thế Hỏa Ngục: red-hot
+	"purgatory": ["#101a3a", "#1f3f8a", "#3d78d6", "#6fb7ff", "#bfe3ff", "#ffffff"],   # Thế Luyện Ngục: cold fire
+	"realm": ["#14062a", "#4a1a78", "#8a2fb8", "#d97bff", "#f2c2ff", "#ffffff"],   # A Tu La Giới: violet-black
 }
 ## Baseline FX while a buff look is active and the current clip has no fx of its own.
 const LOOKS: Dictionary = {
 	"blood": {"ramp": "blood", "p": {"heat": 1.0, "flame": 0.35, "aura": 0.22, "sparks": 0.1}},
 	"ward": {"ramp": "fire", "p": {"heat": 1.0, "flame": 0.3, "ward": 0.32, "sparks": 0.1}},
+	"karma_ash": {"ramp": "ash", "p": {"heat": 1.0, "flame": 0.1, "sparks": 0.04}},
+	"karma_inferno": {"ramp": "inferno", "p": {"heat": 1.0, "flame": 0.7, "sparks": 0.28}},
+	"karma_purgatory": {"ramp": "purgatory", "p": {"heat": 1.0, "flame": 0.45, "sparks": 0.15}},
+	"karma_realm": {"ramp": "realm", "p": {"heat": 1.0, "flame": 0.6, "aura": 0.25, "sparks": 0.2}},
 }
 const STEEL: Array = ["#262b34", "#3e4552", "#5a6372", "#8a93a2"]
 
@@ -165,7 +173,7 @@ func _drive(e: CPUParticles2D, v: float, vmin: float, vmax: float, smin: float, 
 	e.scale_amount_min = smin * k * _u
 	e.scale_amount_max = smax * k * _u
 	if follow_up:   # flames rise in world space whatever the katana angle
-		e.direction = Vector2.UP.rotated(-e.global_rotation)
+		e.direction = e.global_transform.basis_xform_inv(Vector2.UP).normalized()   # also right under a mirrored blade (the katana turned back)
 
 
 func _trail_step(on: bool) -> void:

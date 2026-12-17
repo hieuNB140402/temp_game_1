@@ -1,0 +1,193 @@
+{
+ "frames": [
+  {
+   "filename": "wave_cross 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 99,
+    "h": 84
+   },
+   "duration": 50
+  },
+  {
+   "filename": "wave_cross 1",
+   "frame": {
+    "x": 99,
+    "y": 0,
+    "w": 99,
+    "h": 84
+   },
+   "duration": 50
+  },
+  {
+   "filename": "wave_cross 2",
+   "frame": {
+    "x": 198,
+    "y": 0,
+    "w": 99,
+    "h": 84
+   },
+   "duration": 50
+  },
+  {
+   "filename": "wave_cross 3",
+   "frame": {
+    "x": 297,
+    "y": 0,
+    "w": 99,
+    "h": 84
+   },
+   "duration": 50
+  },
+  {
+   "filename": "wave_cross 4",
+   "frame": {
+    "x": 396,
+    "y": 0,
+    "w": 99,
+    "h": 84
+   },
+   "duration": 50
+  },
+  {
+   "filename": "wave_cross 5",
+   "frame": {
+    "x": 495,
+    "y": 0,
+    "w": 99,
+    "h": 84
+   },
+   "duration": 50
+  },
+  {
+   "filename": "wave_cross 6",
+   "frame": {
+    "x": 594,
+    "y": 0,
+    "w": 99,
+    "h": 84
+   },
+   "duration": 50
+  },
+  {
+   "filename": "wave_cross 7",
+   "frame": {
+    "x": 693,
+    "y": 0,
+    "w": 99,
+    "h": 84
+   },
+   "duration": 50
+  },
+  {
+   "filename": "wave_cross 8",
+   "frame": {
+    "x": 792,
+    "y": 0,
+    "w": 99,
+    "h": 84
+   },
+   "duration": 50
+  },
+  {
+   "filename": "wave_cross 9",
+   "frame": {
+    "x": 891,
+    "y": 0,
+    "w": 99,
+    "h": 84
+   },
+   "duration": 50
+  },
+  {
+   "filename": "wave_cross 10",
+   "frame": {
+    "x": 990,
+    "y": 0,
+    "w": 99,
+    "h": 84
+   },
+   "duration": 50
+  },
+  {
+   "filename": "wave_cross 11",
+   "frame": {
+    "x": 1089,
+    "y": 0,
+    "w": 99,
+    "h": 84
+   },
+   "duration": 50
+  },
+  {
+   "filename": "wave_cross 12",
+   "frame": {
+    "x": 1188,
+    "y": 0,
+    "w": 99,
+    "h": 84
+   },
+   "duration": 50
+  },
+  {
+   "filename": "wave_cross 13",
+   "frame": {
+    "x": 1287,
+    "y": 0,
+    "w": 99,
+    "h": 84
+   },
+   "duration": 50
+  },
+  {
+   "filename": "wave_cross 14",
+   "frame": {
+    "x": 1386,
+    "y": 0,
+    "w": 99,
+    "h": 84
+   },
+   "duration": 50
+  },
+  {
+   "filename": "wave_cross 15",
+   "frame": {
+    "x": 1485,
+    "y": 0,
+    "w": 99,
+    "h": 84
+   },
+   "duration": 50
+  },
+  {
+   "filename": "wave_cross 16",
+   "frame": {
+    "x": 1584,
+    "y": 0,
+    "w": 99,
+    "h": 84
+   },
+   "duration": 50
+  }
+ ],
+ "meta": {
+  "app": "karma render_karma_fx.py (pixelfx frames, cropped)",
+  "image": "sheet.png",
+  "size": {
+   "w": 1683,
+   "h": 84
+  },
+  "pivot": [
+   -8,
+   81
+  ],
+  "loop": false,
+  "fps": 20.0,
+  "source": "melee/double-slash",
+  "cropped_from": [
+   164,
+   108
+  ]
+ }
+}

@@ -1,0 +1,417 @@
+{
+ "schema": "generate2dsprite.pixelfx.v1",
+ "tool": {
+  "name": "fx_pixelfx",
+  "version": "0.7.0"
+ },
+ "artSource": "code-drawn by pixelfx (third-party code-driven pixel-art effects, MIT)",
+ "pixelfx": {
+  "repository": "https://github.com/patch-gg/pixelfx",
+  "remote": null,
+  "commit": null,
+  "dirty": null,
+  "version": "0.3.1",
+  "license": "MIT",
+  "copyright": [
+   "Copyright (c) 2026 Patch",
+   "Copyright (c) 2026 Hugo Duprez"
+  ]
+ },
+ "credits": "CREDITS.txt (pixelfx LICENSE and NOTICE.md; ship it with the frames)",
+ "effect": {
+  "id": "melee/uppercut",
+  "name": "Uppercut",
+  "loop": false,
+  "fps": 24.0,
+  "frames": 21,
+  "frameSize": [
+   132,
+   128
+  ],
+  "pivot": [
+   48,
+   110
+  ],
+  "act": {
+   "windup": 0.42,
+   "recovery": 0.13,
+   "onBody": false,
+   "targets": [
+    44
+   ],
+   "hits": [
+    {
+     "t": 0.076,
+     "freeze": 0.13,
+     "shake": 0.18,
+     "amp": 2,
+     "push": -2.6
+    }
+   ],
+   "poses": [
+    {
+     "t": -0.42,
+     "how": "smooth",
+     "pose": {
+      "crouch": 3,
+      "fx": 12,
+      "fy": -25,
+      "bx": 9,
+      "by": -27,
+      "ffx": 7,
+      "fbx": -7,
+      "lean": 1
+     }
+    },
+    {
+     "t": -0.16,
+     "how": "smooth",
+     "pose": {
+      "crouch": 7,
+      "fx": 8,
+      "fy": -11,
+      "bx": 8,
+      "by": -27,
+      "ffx": 10,
+      "fbx": -9,
+      "lean": 3
+     }
+    },
+    {
+     "t": 0,
+     "how": "smooth",
+     "pose": {
+      "crouch": 8,
+      "fx": 8,
+      "fy": -11,
+      "bx": 8,
+      "by": -27,
+      "ffx": 10,
+      "fbx": -9,
+      "lean": 3
+     }
+    },
+    {
+     "t": 0.03,
+     "how": "snap",
+     "pose": {
+      "crouch": 1,
+      "fx": 18,
+      "fy": -27,
+      "bx": -5,
+      "by": -23,
+      "ffx": 9,
+      "fbx": -7,
+      "lean": 4,
+      "y": -4,
+      "toeB": true,
+      "ghost": 1
+     }
+    },
+    {
+     "t": 0.076,
+     "how": "snap",
+     "pose": {
+      "crouch": -1,
+      "fx": 12,
+      "fy": -42,
+      "bx": -6,
+      "by": -21,
+      "ffx": 8,
+      "fbx": -3,
+      "lean": 2,
+      "x": 1,
+      "y": -11,
+      "ffy": -8,
+      "fby": -2,
+      "toeB": true,
+      "ghost": 1
+     }
+    },
+    {
+     "t": 0.3,
+     "how": "smooth",
+     "pose": {
+      "crouch": -1,
+      "fx": 12,
+      "fy": -42,
+      "bx": -6,
+      "by": -21,
+      "ffx": 8,
+      "fbx": -3,
+      "lean": 2,
+      "x": 1,
+      "y": -13,
+      "ffy": -8,
+      "fby": -2,
+      "toeB": true
+     }
+    },
+    {
+     "t": 0.56,
+     "how": "in",
+     "pose": {
+      "crouch": 2,
+      "fx": 13,
+      "fy": -31,
+      "bx": -6,
+      "by": -21,
+      "ffx": 7,
+      "fbx": -5,
+      "lean": 2,
+      "x": 1,
+      "y": 0,
+      "ffy": -6,
+      "fby": -5,
+      "toeB": true
+     }
+    },
+    {
+     "t": 0.6,
+     "how": "snap",
+     "pose": {
+      "crouch": 7,
+      "fx": 12,
+      "fy": -14,
+      "bx": -6,
+      "by": -16,
+      "ffx": 10,
+      "fbx": -9,
+      "lean": 3,
+      "y": 0
+     }
+    },
+    {
+     "t": 0.98,
+     "how": "smooth",
+     "pose": {
+      "crouch": 3,
+      "fx": 12,
+      "fy": -25,
+      "bx": 9,
+      "by": -27,
+      "ffx": 7,
+      "fbx": -7,
+      "lean": 1
+     }
+    }
+   ]
+  }
+ },
+ "options": {
+  "palette": [
+   "#2a0a08",
+   "#6b1a0c",
+   "#b3340e",
+   "#f26a12",
+   "#ffa02a",
+   "#ffd24a",
+   "#fff3b0"
+  ]
+ },
+ "seed": null,
+ "actor": false,
+ "recolour": {
+  "ramp": [
+   "#2a0a08",
+   "#6b1a0c",
+   "#b3340e",
+   "#f26a12",
+   "#ffa02a",
+   "#ffd24a",
+   "#fff3b0"
+  ],
+  "snap": null
+ },
+ "alpha": "binary",
+ "engine": {
+  "sampling": "nearest",
+  "pixelArt": true,
+  "pivot": [
+   43,
+   102
+  ],
+  "cropped": [
+   5,
+   8,
+   114,
+   110
+  ]
+ },
+ "qa": {
+  "status": "needs-visual-review",
+  "method": "fx_pixelfx v1: pixelfx tools/render.mjs --sheet --no-actor --bg none (the effect alone on transparency), sliced by its Aseprite JSON, optional binary alpha and nearest-colour snap (luminance-weighted RGB), re-packed",
+  "notProven": [
+   "That the effect reads at the game's scale and against its backgrounds (look at preview.gif and in the game).",
+   "Timing against the character's action (pivot and hit frames are the effect's own; place it in the game).",
+   "That the license notice reaches the player-facing credits: CREDITS.txt must ship with the frames."
+  ],
+  "checks": [
+   {
+    "id": "frames",
+    "status": "pass",
+    "value": 21,
+    "threshold": 21
+   },
+   {
+    "id": "not-empty",
+    "status": "pass",
+    "value": 1012,
+    "threshold": 1
+   },
+   {
+    "id": "edge-contact",
+    "status": "pass",
+    "value": [],
+    "threshold": [],
+    "note": "frames with visible pixels on the canvas border (a cut glow shows as a box)"
+   },
+   {
+    "id": "colours",
+    "status": "skipped",
+    "value": 2531,
+    "threshold": null,
+    "note": "distinct colours over every frame (a measurement, not a gate)"
+   },
+   {
+    "id": "alpha-levels",
+    "status": "skipped",
+    "value": 2,
+    "threshold": null,
+    "note": "2 = binary alpha (the default); more = --alpha keep: soft, near-black glow edges"
+   }
+  ],
+  "inputs": [],
+  "outputs": [
+   {
+    "path": "frames/uppercut_000.png",
+    "sha256": "35137860002ef8d83429d05ed92f269b200bcfcd29f65c6252e252f97015c6eb",
+    "bytes": 145
+   },
+   {
+    "path": "frames/uppercut_001.png",
+    "sha256": "fe88428dffd65f76344513f4d4c407a3c7558fbfc14617418f80b16b4709744d",
+    "bytes": 1334
+   },
+   {
+    "path": "frames/uppercut_002.png",
+    "sha256": "3572fbb041bb3e6142649b03f830de13bf1d4acdfba14dc4580d277b808f62d0",
+    "bytes": 2959
+   },
+   {
+    "path": "frames/uppercut_003.png",
+    "sha256": "05b43c81047849ef82cefb4b7eff6cd83d99ceac558e1a7ec253505fbacc1dca",
+    "bytes": 2963
+   },
+   {
+    "path": "frames/uppercut_004.png",
+    "sha256": "2f7901b83a1068ece8301358c224c01831288067ea1d6035aceed287971e369f",
+    "bytes": 2819
+   },
+   {
+    "path": "frames/uppercut_005.png",
+    "sha256": "4dd74cf3ffba19f33d230dcc824097a39a87e852e9c33e4aae34cfcfee11118d",
+    "bytes": 2663
+   },
+   {
+    "path": "frames/uppercut_006.png",
+    "sha256": "5b05ab854f6ee8625409c0c22e6b67bd179cdf960e59afcb5a0ef37b586025af",
+    "bytes": 2288
+   },
+   {
+    "path": "frames/uppercut_007.png",
+    "sha256": "5abaf76cbd25896ea3d8d6cc7dc81f6a13262995d1634dd7fad61d076cb7949a",
+    "bytes": 1811
+   },
+   {
+    "path": "frames/uppercut_008.png",
+    "sha256": "38737eb179ef6ea02435b80bf97a4b9a47e323e60ce954fb196097f2706918ca",
+    "bytes": 1407
+   },
+   {
+    "path": "frames/uppercut_009.png",
+    "sha256": "7dd18758b2722656fd24620842cd8defb56873290be339ef832851cf1fb24774",
+    "bytes": 1052
+   },
+   {
+    "path": "frames/uppercut_010.png",
+    "sha256": "e35d99d7a3ebfbbd3b22c5584ab77b6ee1510eff55999ff5740bb8746f0e48b2",
+    "bytes": 668
+   },
+   {
+    "path": "frames/uppercut_011.png",
+    "sha256": "bde1dfa5d35d6761931dea39d9d4373a94fc11bb0050b2e43d3d3b461ebf7ac3",
+    "bytes": 335
+   },
+   {
+    "path": "frames/uppercut_012.png",
+    "sha256": "d272c96a709ead5d77ecb431cdaf6bc78878f7716d5a36a880bbb9a44290ab02",
+    "bytes": 250
+   },
+   {
+    "path": "frames/uppercut_013.png",
+    "sha256": "94fbea7debe090c6112807c0bd8d35e7d017f28c89f8aadf176ef8caf09a8e5b",
+    "bytes": 174
+   },
+   {
+    "path": "frames/uppercut_014.png",
+    "sha256": "9a965325bfb6fd0264857a13e615b1c5cb1559ff4e2076a7672d143c15333f35",
+    "bytes": 173
+   },
+   {
+    "path": "frames/uppercut_015.png",
+    "sha256": "35137860002ef8d83429d05ed92f269b200bcfcd29f65c6252e252f97015c6eb",
+    "bytes": 145
+   },
+   {
+    "path": "frames/uppercut_016.png",
+    "sha256": "35137860002ef8d83429d05ed92f269b200bcfcd29f65c6252e252f97015c6eb",
+    "bytes": 145
+   },
+   {
+    "path": "frames/uppercut_017.png",
+    "sha256": "35137860002ef8d83429d05ed92f269b200bcfcd29f65c6252e252f97015c6eb",
+    "bytes": 145
+   },
+   {
+    "path": "frames/uppercut_018.png",
+    "sha256": "35137860002ef8d83429d05ed92f269b200bcfcd29f65c6252e252f97015c6eb",
+    "bytes": 145
+   },
+   {
+    "path": "frames/uppercut_019.png",
+    "sha256": "35137860002ef8d83429d05ed92f269b200bcfcd29f65c6252e252f97015c6eb",
+    "bytes": 145
+   },
+   {
+    "path": "frames/uppercut_020.png",
+    "sha256": "35137860002ef8d83429d05ed92f269b200bcfcd29f65c6252e252f97015c6eb",
+    "bytes": 145
+   },
+   {
+    "path": "sheet.png",
+    "sha256": "72b6698ac947ede9bc29e42df6255cc2a154561ed482ef9a67fe4e3bac094953",
+    "bytes": 20536
+   },
+   {
+    "path": "sheet.json",
+    "sha256": "3af357d187e9f69b6e665e5630155dc6357f04217bf579c5757d9828d028d497",
+    "bytes": 12291
+   },
+   {
+    "path": "preview.gif",
+    "sha256": "8e553fea5904ae106ce98e67ea56670e6e96d80bd7fb3180455fccbf126870f8",
+    "bytes": 42642
+   },
+   {
+    "path": "CREDITS.txt",
+    "sha256": "882a9db4f38755a872b4bc9880a2fde061fff3f4d988528d354bffff09bc0bfb",
+    "bytes": 2268
+   }
+  ],
+  "tool": {
+   "name": "fx_pixelfx",
+   "version": "0.7.0"
+  }
+ }
+}

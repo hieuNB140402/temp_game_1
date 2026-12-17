@@ -6,15 +6,31 @@ extends RefCounted
 const SILENT: String = "none"
 
 
-## The sound key for an event: a string key, or "none". A list value picks one entry at random. `skill_id` may be empty for hero-level events.
+## The sound key for an event: a string key, or "none". A list value picks one entry at random; a layered value gives its first layer's key. `skill_id` may be empty for hero-level events.
 static func sound_key(map: Dictionary, hero_id: String, skill_id: String, event: String) -> String:
+	var layer_list: Array = layers(map, hero_id, skill_id, event)
+	return SILENT if layer_list.is_empty() else str((layer_list[0] as Dictionary)["key"])
+
+
+## Everything an event plays: [{key, delayMs, volumeDb}], empty for silence. A value is a key, a list of keys (one at random), "none", or {"layers": [{key | [keys], delayMs, volumeDb}, ...]}:
+## several sounds on one timeline (three cuts, five pillars...), each `delayMs` counted from the event.
+static func layers(map: Dictionary, hero_id: String, skill_id: String, event: String) -> Array:
 	var heroes: Dictionary = map.get("heroes", {}) as Dictionary
 	var hero: Dictionary = heroes.get(hero_id, {}) as Dictionary
 	var skill: Dictionary = (hero.get("skills", {}) as Dictionary).get(skill_id, {}) as Dictionary
+	var out: Array = []
 	for source: Dictionary in [skill, hero, map.get("defaults", {}) as Dictionary]:
-		if source.has(event):
-			return _pick(source[event])
-	return SILENT
+		if not source.has(event):
+			continue
+		var value: Variant = source[event]
+		var entries: Array = ((value as Dictionary).get("layers", []) as Array) if value is Dictionary else [{"key": value}]
+		for item: Variant in entries:
+			var layer: Dictionary = item as Dictionary
+			var key: String = _pick(layer.get("key", SILENT))
+			if not is_silent(key):
+				out.append({"key": key, "delayMs": maxi(0, int(layer.get("delayMs", 0))), "volumeDb": float(layer.get("volumeDb", 0.0))})
+		return out
+	return out
 
 
 ## The `sounds` entry of a key ({file, volumeDb, delayMs, pitchVariance}); empty for a built-in SFX name or "none".

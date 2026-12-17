@@ -1,0 +1,283 @@
+{
+ "frames": [
+  {
+   "filename": "sever_cleave 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 147,
+    "h": 92
+   },
+   "duration": 50
+  },
+  {
+   "filename": "sever_cleave 1",
+   "frame": {
+    "x": 147,
+    "y": 0,
+    "w": 147,
+    "h": 92
+   },
+   "duration": 50
+  },
+  {
+   "filename": "sever_cleave 2",
+   "frame": {
+    "x": 294,
+    "y": 0,
+    "w": 147,
+    "h": 92
+   },
+   "duration": 50
+  },
+  {
+   "filename": "sever_cleave 3",
+   "frame": {
+    "x": 441,
+    "y": 0,
+    "w": 147,
+    "h": 92
+   },
+   "duration": 50
+  },
+  {
+   "filename": "sever_cleave 4",
+   "frame": {
+    "x": 588,
+    "y": 0,
+    "w": 147,
+    "h": 92
+   },
+   "duration": 50
+  },
+  {
+   "filename": "sever_cleave 5",
+   "frame": {
+    "x": 735,
+    "y": 0,
+    "w": 147,
+    "h": 92
+   },
+   "duration": 50
+  },
+  {
+   "filename": "sever_cleave 6",
+   "frame": {
+    "x": 882,
+    "y": 0,
+    "w": 147,
+    "h": 92
+   },
+   "duration": 50
+  },
+  {
+   "filename": "sever_cleave 7",
+   "frame": {
+    "x": 1029,
+    "y": 0,
+    "w": 147,
+    "h": 92
+   },
+   "duration": 50
+  },
+  {
+   "filename": "sever_cleave 8",
+   "frame": {
+    "x": 1176,
+    "y": 0,
+    "w": 147,
+    "h": 92
+   },
+   "duration": 50
+  },
+  {
+   "filename": "sever_cleave 9",
+   "frame": {
+    "x": 1323,
+    "y": 0,
+    "w": 147,
+    "h": 92
+   },
+   "duration": 50
+  },
+  {
+   "filename": "sever_cleave 10",
+   "frame": {
+    "x": 1470,
+    "y": 0,
+    "w": 147,
+    "h": 92
+   },
+   "duration": 50
+  },
+  {
+   "filename": "sever_cleave 11",
+   "frame": {
+    "x": 1617,
+    "y": 0,
+    "w": 147,
+    "h": 92
+   },
+   "duration": 50
+  },
+  {
+   "filename": "sever_cleave 12",
+   "frame": {
+    "x": 1764,
+    "y": 0,
+    "w": 147,
+    "h": 92
+   },
+   "duration": 50
+  },
+  {
+   "filename": "sever_cleave 13",
+   "frame": {
+    "x": 1911,
+    "y": 0,
+    "w": 147,
+    "h": 92
+   },
+   "duration": 50
+  },
+  {
+   "filename": "sever_cleave 14",
+   "frame": {
+    "x": 2058,
+    "y": 0,
+    "w": 147,
+    "h": 92
+   },
+   "duration": 50
+  },
+  {
+   "filename": "sever_cleave 15",
+   "frame": {
+    "x": 2205,
+    "y": 0,
+    "w": 147,
+    "h": 92
+   },
+   "duration": 50
+  },
+  {
+   "filename": "sever_cleave 16",
+   "frame": {
+    "x": 2352,
+    "y": 0,
+    "w": 147,
+    "h": 92
+   },
+   "duration": 50
+  },
+  {
+   "filename": "sever_cleave 17",
+   "frame": {
+    "x": 2499,
+    "y": 0,
+    "w": 147,
+    "h": 92
+   },
+   "duration": 50
+  },
+  {
+   "filename": "sever_cleave 18",
+   "frame": {
+    "x": 2646,
+    "y": 0,
+    "w": 147,
+    "h": 92
+   },
+   "duration": 50
+  },
+  {
+   "filename": "sever_cleave 19",
+   "frame": {
+    "x": 2793,
+    "y": 0,
+    "w": 147,
+    "h": 92
+   },
+   "duration": 50
+  },
+  {
+   "filename": "sever_cleave 20",
+   "frame": {
+    "x": 2940,
+    "y": 0,
+    "w": 147,
+    "h": 92
+   },
+   "duration": 50
+  },
+  {
+   "filename": "sever_cleave 21",
+   "frame": {
+    "x": 3087,
+    "y": 0,
+    "w": 147,
+    "h": 92
+   },
+   "duration": 50
+  },
+  {
+   "filename": "sever_cleave 22",
+   "frame": {
+    "x": 3234,
+    "y": 0,
+    "w": 147,
+    "h": 92
+   },
+   "duration": 50
+  },
+  {
+   "filename": "sever_cleave 23",
+   "frame": {
+    "x": 3381,
+    "y": 0,
+    "w": 147,
+    "h": 92
+   },
+   "duration": 50
+  },
+  {
+   "filename": "sever_cleave 24",
+   "frame": {
+    "x": 3528,
+    "y": 0,
+    "w": 147,
+    "h": 92
+   },
+   "duration": 50
+  },
+  {
+   "filename": "sever_cleave 25",
+   "frame": {
+    "x": 3675,
+    "y": 0,
+    "w": 147,
+    "h": 92
+   },
+   "duration": 50
+  }
+ ],
+ "meta": {
+  "app": "karma render_karma_fx.py (pixelfx frames, cropped)",
+  "image": "sheet.png",
+  "size": {
+   "w": 3822,
+   "h": 92
+  },
+  "pivot": [
+   46,
+   79
+  ],
+  "loop": false,
+  "fps": 20.0,
+  "source": "melee/heavy-cleave",
+  "cropped_from": [
+   208,
+   116
+  ]
+ }
+}

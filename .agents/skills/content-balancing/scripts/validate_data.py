@@ -168,11 +168,66 @@ def validate(data_dir: Path, assets_dir: Path | None) -> List[str]:
 
     validate_skill_tree(data_dir, hero_ids, skill_ids, errors)
     validate_audio(data_dir, hero_ids, skill_ids, errors)
+    validate_karma(heroes_doc, skills_doc, errors)
     return errors
 
 
+KARMA_STANCES = {"ASH", "INFERNO", "PURGATORY", "REALM"}
+KARMA_KEYS = {"stanceTo", "engrave", "perStackMult", "lostHpMult", "stackMult", "mark", "absorb", "healPctPerAbsorb", "blast", "shield", "brittle", "body", "realm", "apGainIn", "bonus"}
+KARMA_BONUS_KEYS = {"when", "mult", "engrave", "costTo", "apGain", "refundAp", "ignoreDef", "ignoreShield", "forceCrit", "extraAction", "cleanse", "shield", "autoMark", "brittle"}
+KARMA_WHEN_KEYS = {"stance", "karmaMin", "karmaZero", "hpBelowPct", "hasDebuff", "counterLast", "killed", "any"}
+
+
+def _check_when(when: Dict[str, Any], ctx: str, errors: List[str]) -> None:
+    for key, val in when.items():
+        if key not in KARMA_WHEN_KEYS:
+            errors.append(f"[{ctx}] unknown condition '{key}'")
+        if key == "stance":
+            for st in val if isinstance(val, list) else [val]:
+                if st not in KARMA_STANCES:
+                    errors.append(f"[{ctx}] unknown stance '{st}'")
+        if key == "any":
+            for sub in val:
+                _check_when(sub, ctx, errors)
+
+
+def validate_karma(heroes_doc: Dict[str, Any], skills_doc: Dict[str, Any], errors: List[str]) -> None:
+    """Heroes with `mechanic: karma` need a mechanicConfig with known stances; every skill `karma` block uses known keys, stances and conditions."""
+    for hero in heroes_doc.get("heroes", []):
+        if hero.get("mechanic") == "karma":
+            cfg = hero.get("mechanicConfig", {})
+            for key in ("maxStacks", "burnPctAtk", "markDealt", "brittleTaken", "stances"):
+                if key not in cfg:
+                    errors.append(f"[hero:{hero.get('id')}] mechanicConfig missing '{key}'")
+            for st in cfg.get("stances", {}):
+                if st not in KARMA_STANCES:
+                    errors.append(f"[hero:{hero.get('id')}] unknown stance '{st}' in mechanicConfig")
+    for sk in skills_doc.get("skills", []):
+        block = sk.get("karma")
+        if block is None:
+            continue
+        ctx = f"skills:{sk.get('id')}.karma"
+        for key in block:
+            if key not in KARMA_KEYS:
+                errors.append(f"[{ctx}] unknown key '{key}'")
+        if block.get("stanceTo", "ASH") not in KARMA_STANCES:
+            errors.append(f"[{ctx}] unknown stanceTo '{block.get('stanceTo')}'")
+        for st in block.get("apGainIn", {}):
+            if st not in KARMA_STANCES:
+                errors.append(f"[{ctx}] unknown stance '{st}' in apGainIn")
+        for i, bonus in enumerate(block.get("bonus", [])):
+            bctx = f"{ctx}.bonus[{i}]"
+            for key in bonus:
+                if key not in KARMA_BONUS_KEYS:
+                    errors.append(f"[{bctx}] unknown key '{key}'")
+            if "when" not in bonus:
+                errors.append(f"[{bctx}] missing 'when'")
+            _check_when(bonus.get("when", {}), bctx, errors)
+
+
 AUDIO_SKILL_EVENTS = {"start", "impact", "impactCrit"}
-AUDIO_HERO_EVENTS = {"counter", "parry", "perfectParry", "dodge", "hurt"}
+AUDIO_HERO_EVENTS = {"counter", "parry", "perfectParry", "dodge", "hurt",
+                     "stanceAsh", "stanceInferno", "stancePurgatory", "stanceRealm", "karmaBurn", "shieldBlock", "shieldBreak", "bodyReflect"}
 
 
 def validate_audio(data_dir: Path, hero_ids: Set[str], skill_ids: Set[str], errors: List[str]) -> None:
@@ -192,10 +247,27 @@ def validate_audio(data_dir: Path, hero_ids: Set[str], skill_ids: Set[str], erro
         if float(snd.get("delayMs", 0)) < 0 or not 0.0 <= float(snd.get("pitchVariance", 0)) <= 0.5:
             errors.append(f"[{ctx}] delayMs must be >= 0 and pitchVariance within 0..0.5")
 
-    def check_value(value: Any, ctx: str) -> None:
+    def check_keys(value: Any, ctx: str) -> None:
         for key in value if isinstance(value, list) else [value]:
             if key != "none" and key not in sounds and key not in builtin:
                 errors.append(f"[{ctx}] unknown sound key '{key}' (declare it in `sounds` or use a built-in SFX / \"none\")")
+
+    def check_value(value: Any, ctx: str) -> None:
+        if not isinstance(value, dict):
+            check_keys(value, ctx)
+            return
+        layers = value.get("layers")   # several sounds on one timeline: {"layers": [{"key": k | [k...], "delayMs": n, "volumeDb": db}]}
+        if not isinstance(layers, list) or not layers:
+            errors.append(f"[{ctx}] a layered value needs a non-empty `layers` list")
+            return
+        for i, layer in enumerate(layers):
+            lctx = f"{ctx}.layers[{i}]"
+            if not isinstance(layer, dict) or "key" not in layer:
+                errors.append(f"[{lctx}] a layer is an object with a `key`")
+                continue
+            check_keys(layer["key"], lctx)
+            if float(layer.get("delayMs", 0)) < 0 or not -40.0 <= float(layer.get("volumeDb", 0)) <= 12.0:
+                errors.append(f"[{lctx}] delayMs must be >= 0 and volumeDb within -40..12")
 
     for event, value in doc.get("defaults", {}).items():
         if event not in AUDIO_SKILL_EVENTS | AUDIO_HERO_EVENTS:

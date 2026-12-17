@@ -1,0 +1,1 @@
+Demo of the battle HUD rework (pause dialog, skip turn, symmetric HUD, bar / AP motion, no timing meter, no intent tag). The files here are the demo's copies of the project files; shot2.gd + run_shot.sh record it under Xvfb + lavapipe (VK_ICD_FILENAMES=.../lvp_icd.json xvfb-run ... --fixed-fps 30).

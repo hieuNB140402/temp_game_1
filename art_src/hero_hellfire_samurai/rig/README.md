@@ -31,6 +31,12 @@ Note: Node-typed `@export` properties assigned in a `.tscn` need `node_paths=Pac
 ## Effects are never round
 `RigFx` draws the `seal` param as a fissure of flame stubs along the ground (not a ring) and `ward` as flame walls (a straight wall behind him, a post at each side), see spec 04 "No circular effects".
 
+## Turning the katana back (`flip`) and the free hand (`z`, `on_blade`)
+- `flip=True` in a pose key mirrors the whole `hand_front` (fist, hilt, blade) about the wrist, so with `bw=-180` the katana lies level across the chest with the TIP toward the character's back and the edge up; the hilt always lies along the blade. Toggle it between two keys 0.01 s apart while the blade points straight up (`bw=-90`), so the mirror happens inside the spin. `rig_pose.solve` adds `-(180 + BLADE0)` to the hand rotation while flipped; `anim()` writes the `hand_front` scale track.
+- A clip may carry `z={"fore_back": 12}`: draw-order overrides while it plays (the free hand is drawn over the blade, which is at 11); `CutoutRig._apply_z` restores the rig.json order for every other clip.
+- `on_blade(torso, fh, bw, frac, off)` (in `rig_skills.py`) gives the IK target of the free hand resting `frac` along the blade held at `fh`. The back arm is only 84 px long: with the tip forward it reaches about 1/3 of the 163 px blade, with the tip turned back toward that hand it covers the middle to the tip.
+- Pilot clips of the 12-skill kit: `skill_chain` (three cuts), `skill_rush` (draw-cut through the enemy), `skill_guard` (the stroke, 1.5 s), `skill_step` (crouch, vanish, stab); their lengths must match `skills.json` (`windupMs` + 250 ms for self-only skills).
+
 ## Parry clip
 `parry` is a hard-cut (blend 0) clip modelled on the Sekiro deflect: the katana scoops up into an upright block in front of the chest (0.085 s = contact, where `ClashFx` freezes the frame; the enemy art's weapons sit at chest height, so a blade held overhead could never touch them), then carries on upward in slow motion and ends over the head (the telegraph pose), where it is held and starts to burn. Sparks use the `spark` ramp (steel blue) and follow the katana.
 

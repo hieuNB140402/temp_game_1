@@ -152,8 +152,8 @@ func _rebuild_loadout(loadout: Array, max_slots: int) -> void:
 		var b := Button.new()
 		b.custom_minimum_size = Vector2(0, 76)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.clip_text = true
-		b.add_theme_font_size_override("font_size", 17)
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # Vietnamese names are long: wrap instead of clipping
+		b.add_theme_font_size_override("font_size", 16)
 		BattleThemeHelper.style_skill_button(b)
 		if i < loadout.size():
 			var sid: String = str(loadout[i])
@@ -256,6 +256,11 @@ func _update_detail() -> void:
 
 func _skill_stats(sk: Dictionary) -> String:
 	var parts: Array[String] = ["%d AP" % int(sk.get("apCost", 0))]
+	if sk.has("info"):
+		parts.append(str(sk["info"]))   # hero mechanics describe themselves (Nghiệp Hỏa, stances)
+		if not bool(sk.get("selfOnly", false)) and not bool(sk.get("noDamage", false)):
+			parts.append("x%.2f dmg" % (float(sk.get("damageMultiplier", 1.0)) * float(maxi(1, int(sk.get("hits", 1))))))
+		return " | ".join(parts)
 	if bool(sk.get("selfOnly", false)):
 		parts.append("Buff")
 	else:

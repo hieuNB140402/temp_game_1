@@ -22,6 +22,10 @@ signal enemy_feint_cue(time_to_impact_ms: int)
 signal enemy_strike_frame_started(can_parry: bool, active_window_ms: int)
 signal defense_resolved(result: String, damage_taken: int) # "PERFECT_PARRY" | "PARRY" | "PERFECT_DODGE" | "DODGE" | "HIT"
 signal counterattack_triggered()
+signal player_turn_skipped   # the player gave up the turn (no action, no AP)
+signal karma_burn(stacks: int, damage: int)   # Nghiệp Hỏa burned the enemy at the start of its turn
+signal karma_reflect(damage: int)   # Bất Diệt Hỏa Thân: a parry set the blade off against the attacker
+signal karma_changed(state: Dictionary)   # Vô Vỏ Chi Kiếm: {stance, stance_name, stacks, mark_turns, shield, realm_turns, brittle_turns, body_turns, counter_last}
 signal hit_stop_requested(duration_sec: float, time_scale: float)
 signal camera_shake_requested(intensity: float, duration_sec: float)
 

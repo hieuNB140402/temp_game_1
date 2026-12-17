@@ -3,7 +3,7 @@
 ## 1. JSON File Contracts (`res://data/`)
 Preserve exact field names when generating or parsing JSON:
 - **`heroes.json`**: `heroes[]` -> `id`, `name`, `archetype`, `unlockType`, `unlockCost`, `iapProductId`, `baseStats` (`maxHp`, `attack`, `defense`, `critRate`, `critDamage`, `startAp`, `maxAp`, `parryWindowMs`, `dodgeWindowMs`), `gimmick`, `basicAttackId`, `counterAttackId`, `skillIds[]`.
-- **`skills.json`**: `skills[]` -> `id`, `name`, `type` (`BASIC`|`SKILL`|`COUNTER`), `apCost`, `apGain`, `damageMultiplier`, `breakDamage`, `ignoreDefRatio`, `statusEffects[]`, optional `lifestealRatio`, `detonateStatus`, `detonateMult`, `anim`, `vfxId`.
+- **`skills.json`**: `skills[]` -> `id`, `name`, `type` (`BASIC`|`SKILL`|`COUNTER`), `apCost`, `apGain`, `damageMultiplier`, `breakDamage`, `ignoreDefRatio`, `statusEffects[]`, optional `lifestealRatio`, `detonateStatus`, `detonateMult`, `anim`, `vfxId`, `hits`, `selfOnly`, `noDamage`, `info` and a hero-mechanic `karma` block (see `05_karma_stances.md`). `heroes.json` may declare `mechanic` + `mechanicConfig`. Signals: `karma_changed(state: Dictionary)` (state includes `last_blast`), `karma_burn(stacks: int, damage: int)`, `karma_reflect(damage: int)` (a parry under Bất Diệt Hỏa Thân). `data/karma_fx.json`: `layers` (skill `vfxId` -> pixelfx effects with anchor, time, size) and `drop` (procedural parts a skill's layers replace), see `FxLayers.gd`. Skill fields for effects: `motion` (`pierce` | `shadow_step`), `windupAnim` / `windupMs` (self-only skills: the clip is the whole action).
 - **`enemies.json`**: `enemies[]` -> `id`, `name`, `tier`, `baseStats` (`maxHp`, `attack`, `defense`, `maxBreakGauge`), `phase2ThresholdHpRatio`, optional `shieldLayers`, `shieldDamageReduction`, `attacks[]` (`id`, `intentIcon`, `phase`, `weight`, `hits[]` -> `telegraphCueMs`, `impactTimeMs`, `damageMultiplier`, `canParry`, `canDodge`, `statusEffect`, optional `feintOffsetMs`).
 - **`equipment.json`**: `equipmentTemplates[]` -> `id`, `name`, `slot`, `baseRarity`, `baseStats`, `statGrowthPerLevel`, `passivesByRarity`.
 - **`lootboxes.json`**: `lootboxes[]` -> `id`, `cost`, `fallbackCost`, `dailyAdFreeLimit`, `adCooldownSeconds`, `dropWeights`, `pityConfig`.
@@ -12,7 +12,7 @@ Preserve exact field names when generating or parsing JSON:
   - `blessings[]` -> `id`, `name`, `rarity` (`COMMON`|`RARE`|`EPIC`), `desc`, `bonuses` (`atkPct`, `defPct`, `maxHpPct`, `critRate`, `critDamage`, `parryWindowMs`, `breakMult`, `lifestealRatio`, `parryBonusAp`, `parryHealPct`).
   - `events[]` -> `id`, `name`, `desc`, `choices[]`.
   - `contracts[]` -> `id`, `name`, `desc`, `enemyAtkMult`, `parryPenaltyMs`, `goldMult`, `stoneMult`, `bonusKeys`, `guaranteedEpicBlessing`.
-- **`save_data.json`**: Root keys: `schemaVersion`, `antiCheat`, `currencies`, `progression`, `roster`, `inventory[]`, `pityCounters`, `afkRewards`, `dailyLogin`, `adMilestones`, `monetization`.
+- **`save_data.json`**: Root keys: `schemaVersion`, `antiCheat`, `currencies`, `progression`, `roster`, `inventory[]`, `pityCounters`, `afkRewards`, `dailyLogin`, `adMilestones`, `monetization`, `settings` (`musicVolume`, `sfxVolume`, 0..1; written by the pause dialog, merged into old saves by `_merge_defaults`).
 
 ## 2. EventBus Autoload Signals (`res://autoload/EventBus.gd`)
 ```gdscript
@@ -23,7 +23,8 @@ signal unit_healed(is_player: bool, heal_amount: int)
 signal enemy_break_changed(current_break: int, max_break: int)
 signal enemy_shield_changed(current_layers: int, max_layers: int)
 signal player_ap_changed(current_ap: int, max_ap: int)
-signal enemy_intent_updated(intent_icon: String, hit_count: int)
+signal enemy_intent_updated(intent_icon: String, hit_count: int)   # still emitted; the HUD no longer shows an intent tag
+signal player_turn_skipped()   # SKIP TURN: no action, no AP
 
 # Combat Timing & Feedback
 signal player_action_started(skill_name: String, is_counter: bool)

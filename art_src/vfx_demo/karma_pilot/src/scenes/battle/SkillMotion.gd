@@ -1,0 +1,62 @@
+class_name SkillMotion
+extends RefCounted
+## How the hero's body moves for skills that are not "dash to the enemy and strike": a pierce through the enemy (`motion: "pierce"`, Địa Ngục Xung Kích) and a shadow step to the
+## enemy's back (`motion: "shadow_step"`, U Minh Bộ). Anything else (including no `motion`) is the usual dash and strike. One tween owned by the actor (adopt_action_tween), the pose comes
+## from the skill's rig clip (`anim`). The FSM's impact lands 0.34 s into the action; both sequences put the blow there.
+
+const IMPACT_SEC: float = 0.34
+const SMOKE: Color = Color(0.20, 0.05, 0.07)
+
+
+static func play(actor: UnitActor, enemy: UnitActor, skill: Dictionary) -> void:
+	match str(skill.get("motion", "")):
+		"pierce": _pierce(actor, enemy, str(skill.get("anim", "strike")))
+		"shadow_step": _shadow_step(actor, enemy, str(skill.get("anim", "strike")))
+		_: actor.play_attack_dash(enemy.position.x, false, str(skill.get("anim", "strike")))
+
+
+## Crouch with the katana drawn back (the clip), then burst through the enemy and stop behind it; slide back home afterwards.
+static func _pierce(actor: UnitActor, enemy: UnitActor, clip: String) -> void:
+	actor.set_pose(clip)
+	var tw: Tween = actor.create_tween()
+	actor.adopt_action_tween(tw)
+	tw.tween_interval(0.14)
+	tw.tween_callback(actor.spawn_afterimage_trail.bind(5, 0.022, Color(1.0, 0.42, 0.12, 0.72)))
+	tw.tween_property(actor, "position:x", enemy.position.x + 150.0, IMPACT_SEC - 0.14).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
+	tw.tween_interval(0.22)
+	tw.tween_callback(actor.return_to_home.bind(0.3))
+
+
+## Crouch, vanish in dark smoke, reappear behind the enemy facing it (the sprite is flipped), stab; vanish again and come back home.
+static func _shadow_step(actor: UnitActor, enemy: UnitActor, clip: String) -> void:
+	actor.set_pose(clip)
+	var home_x: float = actor.position.x
+	var face: float = absf(actor.visual_root.scale.x)
+	var tw: Tween = actor.create_tween()
+	actor.adopt_action_tween(tw)
+	tw.tween_interval(0.12)
+	tw.tween_callback(_smoke.bind(actor))
+	tw.tween_property(actor.visual_root, "modulate:a", 0.0, 0.07)
+	tw.tween_callback(func() -> void:
+		actor.position.x = enemy.position.x + 150.0
+		actor.visual_root.scale.x = -face)
+	tw.tween_interval(0.06)
+	tw.tween_callback(_smoke.bind(actor))
+	tw.tween_property(actor.visual_root, "modulate:a", 1.0, 0.04)
+	tw.tween_interval(IMPACT_SEC - 0.29 + 0.22)
+	tw.tween_property(actor.visual_root, "modulate:a", 0.0, 0.06)
+	tw.tween_callback(func() -> void:
+		actor.position.x = home_x
+		actor.visual_root.scale.x = face
+		actor.set_pose("idle"))
+	tw.tween_property(actor.visual_root, "modulate:a", 1.0, 0.1)
+
+
+## He comes apart into dark smoke and red embers where he vanishes, and gathers out of the same where he appears.
+static func _smoke(actor: UnitActor) -> void:
+	if not is_instance_valid(actor):
+		return
+	var fx: Node2D = VfxKit.root(actor.get_parent(), actor.global_position, 0.9, 31)
+	KarmaVfx.burst(fx, Vector2(0, -90), 28, Vector2(40.0, 190.0), 0.8, Vector2(5.0, 10.0), [Color(0.62, 0.1, 0.1), Color(0.3, 0.05, 0.07), Color(0.08, 0.02, 0.03, 0.0)], Vector2.UP, 150.0, Vector2(0.0, -30.0), Vector2(24.0, 70.0), 0.85)
+	KarmaVfx.burst(fx, Vector2(0, -90), 12, Vector2(80.0, 260.0), 0.7, Vector2(3.0, 5.0), [Color(1.0, 0.7, 0.3), Color(1.0, 0.3, 0.1), Color(0.3, 0.03, 0.03, 0.0)], Vector2.UP, 150.0, Vector2(0.0, 40.0), Vector2(20.0, 60.0), 0.9)
+	VfxKit.flare(fx, Vector2(0, -90), Color(0.9, 0.25, 0.2), 120.0, 0.24)

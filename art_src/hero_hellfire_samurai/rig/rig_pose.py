@@ -5,6 +5,7 @@ A pose key is a dict (all fields optional; omitted = rest):
   t        time in seconds           ease  "s" | "l" | "i" | "o" | "b" (ease of the segment that ends at this key)
   torso    (dx, dy, rot)             head  rot | (rot, dx, dy)             root  (dx, dy) for the whole rig
   fh, bh   hand target (x, y) in the torso frame (IK)      fa, ba   (upper_rot, fore_rot) instead of IK
+  flip     True = the hand with its hilt and blade is mirrored (edge up, tip turned back toward the free hand): with bw = -180 the katana lies level across the chest pointing back
   bw       blade angle on screen in degrees (-38.5 = the rest blade, 0 = level to the right, -90 = straight up)   blade   wrist rot relative to the forearm
            (the hand, hilt and blade turn together about the wrist; the forearm keeps the IK angle)
   ff, bf   ankle offset (dx, dy) from the rest ankle in the world: the feet stay planted by default (the knees bend when the torso moves)
@@ -103,7 +104,10 @@ def solve(key):
     parts, fore_rot = arm("front", key.get("fh"), key.get("fa"))
     out.update(parts)
     # The fist, hilt and blade are one rigid body (the blade is a child of hand_front), so the wrist turns the whole thing: `bw` / `blade` set the hand.
-    out["hand_front"] = (0.0, 0.0, key["bw"] - (torso[2] + fore_rot) - BLADE0 if "bw" in key else key.get("blade", 0.0))
+    flip = bool(key.get("flip", False))
+    base = -(180.0 + BLADE0) if flip else BLADE0   # a mirrored blade points at (180 - BLADE0) from the hand's own axis, i.e. -(180 + BLADE0) relative to a rest blade
+    out["hand_front"] = (0.0, 0.0, key["bw"] - (torso[2] + fore_rot) - base if "bw" in key else key.get("blade", 0.0))
+    out["_flip"] = flip
     parts, _ = arm("back", key.get("bh"), key.get("ba"))
     out.update(parts)
     out.update(leg("front", torso, key.get("ff", (0.0, 0.0)), key.get("ffr", 0.0)))
@@ -111,7 +115,7 @@ def solve(key):
     return out
 
 
-def anim(duration, keys, fx=None, ramp="fire", loop=False, carry=None, blend=None):
+def anim(duration, keys, fx=None, ramp="fire", loop=False, carry=None, blend=None, z=None):
     """Pose keys -> an animation dict in the rig.json format (canvas units)."""
     solved = [(k, solve(k)) for k in sorted(keys, key=lambda k: k["t"])]
     tracks = []
@@ -120,13 +124,18 @@ def anim(duration, keys, fx=None, ramp="fire", loop=False, carry=None, blend=Non
         for k, pose in solved:
             dx, dy, rot = pose[part]
             ks.append([round(k["t"], 4), round(dx, 2), round(dy, 2), round(rot, 2), k.get("ease", "s")])
-        if any(abs(v) > 0.01 for key in ks for v in key[1:4]):
+        if part == "hand_front" and any(pose["_flip"] for _, pose in solved):   # the fist, hilt and blade are mirrored together while `flip` is set, so the hilt lies along the blade
+            ks = [[k["t"], round(pose["hand_front"][0], 2), round(pose["hand_front"][1], 2), round(pose["hand_front"][2], 2), -1.0 if pose["_flip"] else 1.0, 1.0, k.get("ease", "s")] for k, pose in solved]
+            tracks.append({"part": part, "keys": ks})
+        elif any(abs(v) > 0.01 for key in ks for v in key[1:4]):
             tracks.append({"part": part, "keys": ks})
     a = {"duration": duration, "loop": loop, "ramp": ramp, "tracks": tracks}
     if fx:
         a["fx"] = fx
     if blend is not None:
         a["blend"] = blend   # cross-fade seconds when this clip starts (0 = hard cut)
+    if z:
+        a["z"] = z   # draw-order overrides while this clip plays, e.g. {"fore_back": 12} puts the free hand over the blade
     if carry:
         a["carry"] = carry   # the telegraph / strike that follow keep this buff look until the next idle
     return a

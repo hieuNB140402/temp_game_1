@@ -1,0 +1,528 @@
+{
+ "schema": "generate2dsprite.pixelfx.v1",
+ "tool": {
+  "name": "fx_pixelfx",
+  "version": "0.7.0"
+ },
+ "artSource": "code-drawn by pixelfx (third-party code-driven pixel-art effects, MIT)",
+ "pixelfx": {
+  "repository": "https://github.com/patch-gg/pixelfx",
+  "remote": null,
+  "commit": null,
+  "dirty": null,
+  "version": "0.3.1",
+  "license": "MIT",
+  "copyright": [
+   "Copyright (c) 2026 Patch",
+   "Copyright (c) 2026 Hugo Duprez"
+  ]
+ },
+ "credits": "CREDITS.txt (pixelfx LICENSE and NOTICE.md; ship it with the frames)",
+ "effect": {
+  "id": "fire/flame-pillar",
+  "name": "Flame pillar",
+  "loop": false,
+  "fps": 15.0,
+  "frames": 76,
+  "frameSize": [
+   184,
+   256
+  ],
+  "pivot": [
+   92,
+   232
+  ],
+  "act": null
+ },
+ "options": {
+  "palette": [
+   "#2a0a08",
+   "#6b1a0c",
+   "#b3340e",
+   "#f26a12",
+   "#ffa02a",
+   "#ffd24a",
+   "#fff3b0"
+  ]
+ },
+ "seed": null,
+ "actor": false,
+ "recolour": {
+  "ramp": [
+   "#2a0a08",
+   "#6b1a0c",
+   "#b3340e",
+   "#f26a12",
+   "#ffa02a",
+   "#ffd24a",
+   "#fff3b0"
+  ],
+  "snap": null
+ },
+ "alpha": "binary",
+ "engine": {
+  "sampling": "nearest",
+  "pixelArt": true,
+  "pivot": [
+   67,
+   200
+  ],
+  "cropped": [
+   25,
+   32,
+   162,
+   246
+  ]
+ },
+ "qa": {
+  "status": "needs-visual-review",
+  "method": "fx_pixelfx v1: pixelfx tools/render.mjs --sheet --no-actor --bg none (the effect alone on transparency), sliced by its Aseprite JSON, optional binary alpha and nearest-colour snap (luminance-weighted RGB), re-packed",
+  "notProven": [
+   "That the effect reads at the game's scale and against its backgrounds (look at preview.gif and in the game).",
+   "Timing against the character's action (pivot and hit frames are the effect's own; place it in the game).",
+   "That the license notice reaches the player-facing credits: CREDITS.txt must ship with the frames."
+  ],
+  "checks": [
+   {
+    "id": "frames",
+    "status": "pass",
+    "value": 76,
+    "threshold": 76
+   },
+   {
+    "id": "not-empty",
+    "status": "pass",
+    "value": 5786,
+    "threshold": 1
+   },
+   {
+    "id": "edge-contact",
+    "status": "pass",
+    "value": [],
+    "threshold": [],
+    "note": "frames with visible pixels on the canvas border (a cut glow shows as a box)"
+   },
+   {
+    "id": "colours",
+    "status": "skipped",
+    "value": 28552,
+    "threshold": null,
+    "note": "distinct colours over every frame (a measurement, not a gate)"
+   },
+   {
+    "id": "alpha-levels",
+    "status": "skipped",
+    "value": 2,
+    "threshold": null,
+    "note": "2 = binary alpha (the default); more = --alpha keep: soft, near-black glow edges"
+   }
+  ],
+  "inputs": [],
+  "outputs": [
+   {
+    "path": "frames/flame-pillar_000.png",
+    "sha256": "0d66fa5a30dbc2bf8fff76c52ce67ed72065050f2884f3e711a5437d9773e3c2",
+    "bytes": 263
+   },
+   {
+    "path": "frames/flame-pillar_001.png",
+    "sha256": "dba35ba2f4f58929bdebaac1fbc18ff7faed2c3d7b39d57e3b70f60c38ae0fec",
+    "bytes": 317
+   },
+   {
+    "path": "frames/flame-pillar_002.png",
+    "sha256": "e0241cbb6e26d4360d6a53df3a1618204ff7123f867401131718ecbe3d83712c",
+    "bytes": 501
+   },
+   {
+    "path": "frames/flame-pillar_003.png",
+    "sha256": "6177b99d4f500c5d2e220bca22c0263c7b0abadedc2bb39e4abdbfa1b5ff64b1",
+    "bytes": 806
+   },
+   {
+    "path": "frames/flame-pillar_004.png",
+    "sha256": "2b47fb67fd0fd851b920f9ffdd8684ed03b4c63264a29fe269f7d850e69a1e6a",
+    "bytes": 1144
+   },
+   {
+    "path": "frames/flame-pillar_005.png",
+    "sha256": "00e695a060f346a0487f664230e93be6efe9fc95bf6f961aada6e290328fc0b4",
+    "bytes": 1381
+   },
+   {
+    "path": "frames/flame-pillar_006.png",
+    "sha256": "932db4f77cd852aa32732e53f6b6f330d08101feb356b7ffd3dc60a710c01d91",
+    "bytes": 1663
+   },
+   {
+    "path": "frames/flame-pillar_007.png",
+    "sha256": "bda768bd5a76d080cf16f3eef4f6744ef66e1842fe1a55aec6cb8ab08209714b",
+    "bytes": 1962
+   },
+   {
+    "path": "frames/flame-pillar_008.png",
+    "sha256": "75a36bdebf48d39b47f9604f8ec79aefc712714b5ef89af3651d248fe57642dc",
+    "bytes": 2185
+   },
+   {
+    "path": "frames/flame-pillar_009.png",
+    "sha256": "e5211cca7f08830cd473bf49d625e7017eb2c08fb090706100279457c839361c",
+    "bytes": 10397
+   },
+   {
+    "path": "frames/flame-pillar_010.png",
+    "sha256": "08fa1da229969956409cbafecd46fa3d71d209bb1401eaec1b461d8649a180f1",
+    "bytes": 11808
+   },
+   {
+    "path": "frames/flame-pillar_011.png",
+    "sha256": "43369d7de4efb8b6f386f2622d17a8dc1d111cb19b3eff51b86eac1430ad2ccd",
+    "bytes": 12468
+   },
+   {
+    "path": "frames/flame-pillar_012.png",
+    "sha256": "e006e490b47ede32f84f75d0de39e4c90ad07fe944ba949f461bdc64e862aee1",
+    "bytes": 13076
+   },
+   {
+    "path": "frames/flame-pillar_013.png",
+    "sha256": "84fecbe7d7c7c57c680bc31d6e1b8782d9bedf92e42c0024c863f1aa85207a09",
+    "bytes": 13239
+   },
+   {
+    "path": "frames/flame-pillar_014.png",
+    "sha256": "15abe9a5f4b550ec3fab72d69b6a25a417d599d85887addbf4f81d91945bce2a",
+    "bytes": 13204
+   },
+   {
+    "path": "frames/flame-pillar_015.png",
+    "sha256": "a027785c073bdfeb5389c7ecdcb0ec96dccdde2f74e497aedcf67572a06a13c3",
+    "bytes": 13207
+   },
+   {
+    "path": "frames/flame-pillar_016.png",
+    "sha256": "b56493632e1c55a37e084333accca55ad0f5e60ce5eb7efe1c82f97cd82fb020",
+    "bytes": 12938
+   },
+   {
+    "path": "frames/flame-pillar_017.png",
+    "sha256": "36d2a91307abe25b49e2738786b0208c381b2c7bb61a861afc8979ef58b362e8",
+    "bytes": 12586
+   },
+   {
+    "path": "frames/flame-pillar_018.png",
+    "sha256": "1fc350bad0e6d248a7ecabd1e362e171e918502896cf1c1fea80924ae803a057",
+    "bytes": 12312
+   },
+   {
+    "path": "frames/flame-pillar_019.png",
+    "sha256": "af240613f577cbd0d5dbbbe3bf3e5bf0f02ed725964c93ffdb22f48f19dbe79f",
+    "bytes": 12306
+   },
+   {
+    "path": "frames/flame-pillar_020.png",
+    "sha256": "cc3e8ecd30a7773e99a826fab6df97f3189e1aced670854bc1469f41a696d29b",
+    "bytes": 12090
+   },
+   {
+    "path": "frames/flame-pillar_021.png",
+    "sha256": "49878ce366bba5efccf84e4bb0c5ebc4f90e1d42985b1fd8374cd36b9d4591ad",
+    "bytes": 12429
+   },
+   {
+    "path": "frames/flame-pillar_022.png",
+    "sha256": "f65f3f78e7fe35ec6d56f68cde340a129b7560e551169d5a6e0a676db7db5aa8",
+    "bytes": 12409
+   },
+   {
+    "path": "frames/flame-pillar_023.png",
+    "sha256": "7b042cc2a5cdeb4bbbc66316de6983a95d60576d3b84ca580fb9d4221e8b165f",
+    "bytes": 12417
+   },
+   {
+    "path": "frames/flame-pillar_024.png",
+    "sha256": "086e6fc39276194f762a9466fe8f68e7517ddcb75f73c9435d35ea6fb2f7aced",
+    "bytes": 11913
+   },
+   {
+    "path": "frames/flame-pillar_025.png",
+    "sha256": "c07c0ac96f52f09beab6e82d245b041b3838c9c7412e06b75fb2908b0ee84c5c",
+    "bytes": 11878
+   },
+   {
+    "path": "frames/flame-pillar_026.png",
+    "sha256": "3a022e643e87f99832b2125612a4b0018570cbc8170b7a9003b420ff9de3b19d",
+    "bytes": 11839
+   },
+   {
+    "path": "frames/flame-pillar_027.png",
+    "sha256": "82cb0016cf641b9022c26bbb0d5323aff5586be314e8397738a2ab9cc2ade936",
+    "bytes": 11754
+   },
+   {
+    "path": "frames/flame-pillar_028.png",
+    "sha256": "b6c5caf454401c123ce979baeeb9c72aac1834982f1d53f0e391d01b27c85e4a",
+    "bytes": 11669
+   },
+   {
+    "path": "frames/flame-pillar_029.png",
+    "sha256": "7156bfb55acdcf56899adc19b57f48712d648e86403e2f1eebef3b075eac9e19",
+    "bytes": 11645
+   },
+   {
+    "path": "frames/flame-pillar_030.png",
+    "sha256": "d9180e318ac03a199c742285e51cb0896e1cf249dea53f704c57563508a1e952",
+    "bytes": 12788
+   },
+   {
+    "path": "frames/flame-pillar_031.png",
+    "sha256": "a35ef8550467aa7e1e7d89f6a4b096ca9216cd42889646221f54cff5d8d30739",
+    "bytes": 12281
+   },
+   {
+    "path": "frames/flame-pillar_032.png",
+    "sha256": "8a19d8a19f8e3833c4fad2a8a207a762735fcfe57fcdffa21a1a4562ca534dac",
+    "bytes": 11720
+   },
+   {
+    "path": "frames/flame-pillar_033.png",
+    "sha256": "256be85128d4b2620054cf992f221d44a645ea93a3b2c8fb44ee0252845e1e26",
+    "bytes": 11286
+   },
+   {
+    "path": "frames/flame-pillar_034.png",
+    "sha256": "a38010bc0db4fc4a86513d9ae0187f719d96a9efbc19ec81cb953a854bfeddff",
+    "bytes": 10726
+   },
+   {
+    "path": "frames/flame-pillar_035.png",
+    "sha256": "bae05d36ed675c914764f428a9bb659639d2390011868effa0a9b5c4497b1059",
+    "bytes": 9855
+   },
+   {
+    "path": "frames/flame-pillar_036.png",
+    "sha256": "191d30663f67399bfaf017af8379e85513ac9ac6f1d3355173edfa849f45261e",
+    "bytes": 9348
+   },
+   {
+    "path": "frames/flame-pillar_037.png",
+    "sha256": "a3c948f66c2c0606b03fffd14007b52bb4483403c8586d1cce0db5257ed976df",
+    "bytes": 8467
+   },
+   {
+    "path": "frames/flame-pillar_038.png",
+    "sha256": "cb1658d561f51887a31851b4c6a98e5419bbad551e069af4a580e58d205af36c",
+    "bytes": 7502
+   },
+   {
+    "path": "frames/flame-pillar_039.png",
+    "sha256": "70ecc3d1b2df83d259e32c841b8cd4011cda15bfd7c02986bbbb5e566cb815b1",
+    "bytes": 6978
+   },
+   {
+    "path": "frames/flame-pillar_040.png",
+    "sha256": "1960a404b5f7377770592a85bd87b47187d57719f525203aa03f13a646131189",
+    "bytes": 6371
+   },
+   {
+    "path": "frames/flame-pillar_041.png",
+    "sha256": "337ce60f50bee7c510e857407db26d9bf6cbf24f127b02d1bbcef4f8d9a6fa8b",
+    "bytes": 5776
+   },
+   {
+    "path": "frames/flame-pillar_042.png",
+    "sha256": "c1dd876a3b969528405719aa79a7331a669bcadbd6cfa67cb3db99731d0a7588",
+    "bytes": 5253
+   },
+   {
+    "path": "frames/flame-pillar_043.png",
+    "sha256": "5f4bbbe667b1bc0590e0af2080bba0d69bc19f32e6a3b57554b0bf18358244a9",
+    "bytes": 4981
+   },
+   {
+    "path": "frames/flame-pillar_044.png",
+    "sha256": "ef301d09c5da4b84acee49855d130530c4b3e3fc5015a7588520d519d4dadc79",
+    "bytes": 4981
+   },
+   {
+    "path": "frames/flame-pillar_045.png",
+    "sha256": "c74fdabbf5305e1db1c81a12c9c133bb8d2d9a0700d3aec5f753d0745c5a05e2",
+    "bytes": 5186
+   },
+   {
+    "path": "frames/flame-pillar_046.png",
+    "sha256": "68d7ec36cecf2dcceb81f59038b3263194d6d930a6350d16ae24024b1696f0ae",
+    "bytes": 5107
+   },
+   {
+    "path": "frames/flame-pillar_047.png",
+    "sha256": "877642f4eafc48ce35719bf4c1c22ff1bd3d6bbcf50c367cec3457e5a2bbf0a4",
+    "bytes": 4995
+   },
+   {
+    "path": "frames/flame-pillar_048.png",
+    "sha256": "f836214c5bb265661e2639f08e2665264072dcc924429d1b20158805d2854db1",
+    "bytes": 4826
+   },
+   {
+    "path": "frames/flame-pillar_049.png",
+    "sha256": "3648ecb78c1cf6a02530412350f5da490da030a645880e7bc450cbe9f402b38c",
+    "bytes": 4638
+   },
+   {
+    "path": "frames/flame-pillar_050.png",
+    "sha256": "94bca951f6bcb9034f2ce60bdc4f26886fa48d538068b91a677c89ce994e1f1b",
+    "bytes": 4507
+   },
+   {
+    "path": "frames/flame-pillar_051.png",
+    "sha256": "52e1b6308e8351994be83c087d30b538df3be5af9aca472395c334faeda76824",
+    "bytes": 4324
+   },
+   {
+    "path": "frames/flame-pillar_052.png",
+    "sha256": "4f9ea5c2e3100c1e2cbae248a519cf9be9fcfa4574614ff987099ccc5d284507",
+    "bytes": 3841
+   },
+   {
+    "path": "frames/flame-pillar_053.png",
+    "sha256": "83ec004a601e00a29b169cea7956e75082cad7ec1305889d1b99711fb37d3bf1",
+    "bytes": 3475
+   },
+   {
+    "path": "frames/flame-pillar_054.png",
+    "sha256": "f4a44efa943735679eb86473d626349a53f64a7f48e5eb18434e8716c5fdb373",
+    "bytes": 2976
+   },
+   {
+    "path": "frames/flame-pillar_055.png",
+    "sha256": "affa1515ad1dec6e479e5501371dbff5cd94844e026d3101c226c06da6566684",
+    "bytes": 2441
+   },
+   {
+    "path": "frames/flame-pillar_056.png",
+    "sha256": "a10b24c78b2d1e70f001fc801c896afbcf5b7ef7564a45e1cfe9bb7675718872",
+    "bytes": 2082
+   },
+   {
+    "path": "frames/flame-pillar_057.png",
+    "sha256": "4223ccd2d65d7d2fb9fec1a9f344fbe28b70906b4fa3cfa0c443b73f6fb5a1af",
+    "bytes": 1926
+   },
+   {
+    "path": "frames/flame-pillar_058.png",
+    "sha256": "b8312defbd1a106422ef453083fb90601f581c6b22d0f803e6998a1ec6a8bd6e",
+    "bytes": 1513
+   },
+   {
+    "path": "frames/flame-pillar_059.png",
+    "sha256": "70240ffb317917a02ceb0d65cfa061682dffd22ecefb60dd9c14b3c49c0ace7b",
+    "bytes": 1304
+   },
+   {
+    "path": "frames/flame-pillar_060.png",
+    "sha256": "54c98002d1d81b8027057bac827abb4f0c113849360b2431113a7af01e8cab07",
+    "bytes": 941
+   },
+   {
+    "path": "frames/flame-pillar_061.png",
+    "sha256": "72fce4d0d38284d17d787a8baa31349a98503391c42075782633b0e761758e70",
+    "bytes": 580
+   },
+   {
+    "path": "frames/flame-pillar_062.png",
+    "sha256": "c93d5e9546990b42958a6ebbbb4e41cc0452b3b54558d8a2767279469c1ec053",
+    "bytes": 576
+   },
+   {
+    "path": "frames/flame-pillar_063.png",
+    "sha256": "9d5619f333c0a2598f8bf73526d084d033aff2aa42c6a49dc3369786fc364d82",
+    "bytes": 564
+   },
+   {
+    "path": "frames/flame-pillar_064.png",
+    "sha256": "d4132e1025d2aa761c31bd0c6e356b827cca29b2e10093ab878a8c29149235a0",
+    "bytes": 562
+   },
+   {
+    "path": "frames/flame-pillar_065.png",
+    "sha256": "38e48e632469d3f8f933bd3ccbfae3969e8b9919578a9a52af70dd8ff7eac662",
+    "bytes": 568
+   },
+   {
+    "path": "frames/flame-pillar_066.png",
+    "sha256": "0d66fa5a30dbc2bf8fff76c52ce67ed72065050f2884f3e711a5437d9773e3c2",
+    "bytes": 263
+   },
+   {
+    "path": "frames/flame-pillar_067.png",
+    "sha256": "0d66fa5a30dbc2bf8fff76c52ce67ed72065050f2884f3e711a5437d9773e3c2",
+    "bytes": 263
+   },
+   {
+    "path": "frames/flame-pillar_068.png",
+    "sha256": "0d66fa5a30dbc2bf8fff76c52ce67ed72065050f2884f3e711a5437d9773e3c2",
+    "bytes": 263
+   },
+   {
+    "path": "frames/flame-pillar_069.png",
+    "sha256": "0d66fa5a30dbc2bf8fff76c52ce67ed72065050f2884f3e711a5437d9773e3c2",
+    "bytes": 263
+   },
+   {
+    "path": "frames/flame-pillar_070.png",
+    "sha256": "0d66fa5a30dbc2bf8fff76c52ce67ed72065050f2884f3e711a5437d9773e3c2",
+    "bytes": 263
+   },
+   {
+    "path": "frames/flame-pillar_071.png",
+    "sha256": "0d66fa5a30dbc2bf8fff76c52ce67ed72065050f2884f3e711a5437d9773e3c2",
+    "bytes": 263
+   },
+   {
+    "path": "frames/flame-pillar_072.png",
+    "sha256": "0d66fa5a30dbc2bf8fff76c52ce67ed72065050f2884f3e711a5437d9773e3c2",
+    "bytes": 263
+   },
+   {
+    "path": "frames/flame-pillar_073.png",
+    "sha256": "0d66fa5a30dbc2bf8fff76c52ce67ed72065050f2884f3e711a5437d9773e3c2",
+    "bytes": 263
+   },
+   {
+    "path": "frames/flame-pillar_074.png",
+    "sha256": "0d66fa5a30dbc2bf8fff76c52ce67ed72065050f2884f3e711a5437d9773e3c2",
+    "bytes": 263
+   },
+   {
+    "path": "frames/flame-pillar_075.png",
+    "sha256": "0d66fa5a30dbc2bf8fff76c52ce67ed72065050f2884f3e711a5437d9773e3c2",
+    "bytes": 263
+   },
+   {
+    "path": "sheet.png",
+    "sha256": "111ce981f71cd80996b0c62c53c3cba9797a573b57dedcea15649702cad292f3",
+    "bytes": 419501
+   },
+   {
+    "path": "sheet.json",
+    "sha256": "8e671a488a5b91342ad4084f5ee8855c79c011196c0c6bf36f2ddd38f6713889",
+    "bytes": 30037
+   },
+   {
+    "path": "preview.gif",
+    "sha256": "dd0009c95d164eb54583a81ba6c7cd333bf911f58bfbf05b1e489347c2bf97c9",
+    "bytes": 845220
+   },
+   {
+    "path": "CREDITS.txt",
+    "sha256": "26977d9debaec5fedc6bf7ffc46f50e183ecf7f4b83779e36ade25437332b03d",
+    "bytes": 2275
+   }
+  ],
+  "tool": {
+   "name": "fx_pixelfx",
+   "version": "0.7.0"
+  }
+ }
+}

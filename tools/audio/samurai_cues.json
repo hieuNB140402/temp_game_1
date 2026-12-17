@@ -1,0 +1,683 @@
+{
+ "_doc": "Sound cues of the Hellfire Samurai: one file per id (id.wav / .m4a / .mp3 ...); tools/audio/wire_cues.py <folder> converts what is there and wires data/audio.json (tools/audio/synth_cues.py makes placeholder wavs for every cue). delays = ms from the start of the action (skills) or from the event (hero events); one file may play at several delays. priority 1 = core, 2 = optional.",
+ "hero": "hero_hellfire_samurai",
+ "cues": [
+  {
+   "id": "chain_wind",
+   "skill": "sk_karma_chain",
+   "event": "start",
+   "delays": [
+    0
+   ],
+   "priority": 2,
+   "moment": "Nhân vật lấy đà, kiếm bốc lửa",
+   "length": "0.3 s",
+   "feel": "gió rít ngắn lẫn lửa bén vào lưỡi",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.03
+  },
+  {
+   "id": "chain_cut1",
+   "skill": "sk_karma_chain",
+   "event": "start",
+   "delays": [
+    390,
+    500
+   ],
+   "priority": 1,
+   "moment": "Nhát chém thứ nhất và thứ hai (cùng một file, phát 2 lần)",
+   "length": "0.25 s",
+   "feel": "vút gọn, lửa xẹt, nhẹ hơn nhát cuối",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.06
+  },
+  {
+   "id": "chain_cut3",
+   "skill": "sk_karma_chain",
+   "event": "start",
+   "delays": [
+    630
+   ],
+   "priority": 1,
+   "moment": "Nhát chém thứ ba, ngang và nặng nhất",
+   "length": "0.5 s",
+   "feel": "vút dài + dư âm lửa ù, có độ nặng",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.03
+  },
+  {
+   "id": "wave_charge",
+   "skill": "sk_karma_wave",
+   "event": "start",
+   "delays": [
+    0
+   ],
+   "priority": 2,
+   "moment": "Rút kiếm ra sau thấp, dồn lực",
+   "length": "0.25 s",
+   "feel": "hơi thở nén, lửa dồn lại",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.03
+  },
+  {
+   "id": "wave_sweep",
+   "skill": "sk_karma_wave",
+   "event": "start",
+   "delays": [
+    170
+   ],
+   "priority": 1,
+   "moment": "Quét ngang rất nhanh, đao khí rời lưỡi",
+   "length": "0.35 s",
+   "feel": "vút rất nhanh, đỏ thẫm, tiếng rít sắc",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.03
+  },
+  {
+   "id": "wave_fly",
+   "skill": "sk_karma_wave",
+   "event": "start",
+   "delays": [
+    250
+   ],
+   "priority": 2,
+   "moment": "Làn sóng lửa đen bay tới địch",
+   "length": "0.3 s",
+   "feel": "ù ù lửa lao đi, nhỏ dần",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.03
+  },
+  {
+   "id": "wave_hit",
+   "skill": "sk_karma_wave",
+   "event": "start",
+   "delays": [
+    340
+   ],
+   "priority": 1,
+   "moment": "Đao khí chém chữ X vào địch",
+   "length": "0.4 s",
+   "feel": "chém xé + lửa nổ, hai nhát chéo",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.03
+  },
+  {
+   "id": "rush_draw",
+   "skill": "sk_karma_rush",
+   "event": "start",
+   "delays": [
+    0
+   ],
+   "priority": 2,
+   "moment": "Cúi người, rút kiếm về sau",
+   "length": "0.25 s",
+   "feel": "kim loại rút khỏi vỏ nhẹ + lửa",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.03
+  },
+  {
+   "id": "rush_dash",
+   "skill": "sk_karma_rush",
+   "event": "start",
+   "delays": [
+    290
+   ],
+   "priority": 1,
+   "moment": "Lao thẳng qua địch",
+   "length": "0.2 s",
+   "feel": "vụt cực nhanh, áp suất gió",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.03
+  },
+  {
+   "id": "rush_pierce",
+   "skill": "sk_karma_rush",
+   "event": "start",
+   "delays": [
+    340
+   ],
+   "priority": 1,
+   "moment": "Chém xuyên giáp, giáp nứt vỡ",
+   "length": "0.5 s",
+   "feel": "kim loại vỡ rạn, mảnh giáp văng, lửa xẹt",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.03
+  },
+  {
+   "id": "pyre_plant",
+   "skill": "sk_karma_pyre",
+   "event": "start",
+   "delays": [
+    310
+   ],
+   "priority": 1,
+   "moment": "Cắm kiếm xuống đất",
+   "length": "0.4 s",
+   "feel": "cắm nặng xuống nền đá, bụi, rung trầm",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.03
+  },
+  {
+   "id": "pyre_pillar",
+   "skill": "sk_karma_pyre",
+   "event": "start",
+   "delays": [
+    340,
+    470,
+    600,
+    730,
+    860
+   ],
+   "priority": 1,
+   "moment": "Năm cột lửa mọc dưới địch, mỗi cột một lần (cùng một file, phát 5 lần)",
+   "length": "0.5 s",
+   "feel": "lửa phụt lên ào, nổ lửa trầm, mỗi lần cao dần",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.08
+  },
+  {
+   "id": "guard_raise",
+   "skill": "sk_karma_guard",
+   "event": "start",
+   "delays": [
+    0
+   ],
+   "priority": 2,
+   "moment": "Nâng kiếm ngang ngực, mũi kiếm quay lại",
+   "length": "0.4 s",
+   "feel": "xoay kiếm nhẹ, kim loại, hơi lạnh",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.03
+  },
+  {
+   "id": "guard_stroke",
+   "skill": "sk_karma_guard",
+   "event": "start",
+   "delays": [
+    420
+   ],
+   "priority": 1,
+   "moment": "Tay vuốt dọc lưỡi, lửa lạnh chạy theo tay",
+   "length": "0.65 s",
+   "feel": "lửa lạnh trườn dọc lưỡi, ma sát kim loại + băng, tăng dần cao độ",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.03
+  },
+  {
+   "id": "guard_flick",
+   "skill": "sk_karma_guard",
+   "event": "start",
+   "delays": [
+    1080
+   ],
+   "priority": 1,
+   "moment": "Tay nhấc khỏi mũi kiếm và hất",
+   "length": "0.4 s",
+   "feel": "tia lửa lạnh bắn ra đầu mũi, chớp sáng sắc, dư âm trong",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.03
+  },
+  {
+   "id": "absorb_orb",
+   "skill": "sk_karma_absorb",
+   "event": "start",
+   "delays": [
+    100
+   ],
+   "priority": 1,
+   "moment": "Quả cầu vàng nạp năng lượng trước ngực",
+   "length": "1.0 s",
+   "feel": "hum ấm tăng dần, lấp lánh, đầy năng lượng",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.03
+  },
+  {
+   "id": "absorb_threads",
+   "skill": "sk_karma_absorb",
+   "event": "start",
+   "delays": [
+    120
+   ],
+   "priority": 2,
+   "moment": "Các sợi lửa từ địch bị hút về",
+   "length": "0.6 s",
+   "feel": "lửa bị kéo đi, ào ào, nhẹ",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.03
+  },
+  {
+   "id": "absorb_heal",
+   "skill": "sk_karma_absorb",
+   "event": "start",
+   "delays": [
+    520
+   ],
+   "priority": 1,
+   "moment": "Hồi máu, quả cầu tan vào người",
+   "length": "0.5 s",
+   "feel": "chuông ấm nhẹ, tan êm",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.03
+  },
+  {
+   "id": "riposte_sink",
+   "skill": "sk_karma_riposte",
+   "event": "start",
+   "delays": [
+    0
+   ],
+   "priority": 2,
+   "moment": "Hạ thấp người, gồng",
+   "length": "0.3 s",
+   "feel": "nặng, nén, tiếng giáp động",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.03
+  },
+  {
+   "id": "riposte_cut",
+   "skill": "sk_karma_riposte",
+   "event": "start",
+   "delays": [
+    300
+   ],
+   "priority": 1,
+   "moment": "Chém ngược từ dưới lên",
+   "length": "0.35 s",
+   "feel": "vút từ thấp lên cao, lửa phụt, rất dứt khoát",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.03
+  },
+  {
+   "id": "riposte_burst",
+   "skill": "sk_karma_riposte",
+   "event": "start",
+   "delays": [
+    340
+   ],
+   "priority": 1,
+   "moment": "Ngôi sao bùng nổ trên mặt địch",
+   "length": "0.5 s",
+   "feel": "nổ lửa lớn, tia lửa, nặng và gọn (đòn mạnh nhất)",
+   "volumeDb": 2.0,
+   "pitchVariance": 0.03
+  },
+  {
+   "id": "body_plant",
+   "skill": "sk_karma_body",
+   "event": "start",
+   "delays": [
+    300
+   ],
+   "priority": 2,
+   "moment": "Cắm kiếm trước mặt",
+   "length": "0.3 s",
+   "feel": "cắm xuống nền, trầm",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.03
+  },
+  {
+   "id": "body_roar",
+   "skill": "sk_karma_body",
+   "event": "start",
+   "delays": [
+    450
+   ],
+   "priority": 1,
+   "moment": "Ngả người gầm, lửa bùng quanh",
+   "length": "1.0 s",
+   "feel": "gầm trầm (nhân vật/quỷ), lửa bùng, rung",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.03
+  },
+  {
+   "id": "body_ignite",
+   "skill": "sk_karma_body",
+   "event": "start",
+   "delays": [
+    520
+   ],
+   "priority": 1,
+   "moment": "Cột lửa đỏ thẫm dựng sau lưng",
+   "length": "0.8 s",
+   "feel": "lửa cháy ào lên, lặng dần thành cháy nền",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.03
+  },
+  {
+   "id": "mark_signal",
+   "skill": "sk_karma_mark",
+   "event": "start",
+   "delays": [
+    0
+   ],
+   "priority": 2,
+   "moment": "Tay phụ đưa lên, làm dấu ấn",
+   "length": "0.3 s",
+   "feel": "nhẹ, kim loại và hơi thở",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.03
+  },
+  {
+   "id": "mark_thrust",
+   "skill": "sk_karma_mark",
+   "event": "start",
+   "delays": [
+    250
+   ],
+   "priority": 1,
+   "moment": "Bước dài, đâm thẳng ra",
+   "length": "0.3 s",
+   "feel": "vút thẳng, sắc, ngắn",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.03
+  },
+  {
+   "id": "mark_flare",
+   "skill": "sk_karma_mark",
+   "event": "start",
+   "delays": [
+    280
+   ],
+   "priority": 1,
+   "moment": "Pháo hiệu vọt lên trên đầu địch",
+   "length": "0.7 s",
+   "feel": "xì xì lửa bay lên, vút cao",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.03
+  },
+  {
+   "id": "mark_stamp",
+   "skill": "sk_karma_mark",
+   "event": "start",
+   "delays": [
+    700
+   ],
+   "priority": 1,
+   "moment": "Ngôi sao treo, dấu ấn đóng xuống",
+   "length": "0.5 s",
+   "feel": "chuông trầm đóng dấu, lửa nhỏ, dư âm",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.03
+  },
+  {
+   "id": "step_vanish",
+   "skill": "sk_karma_step",
+   "event": "start",
+   "delays": [
+    0
+   ],
+   "priority": 1,
+   "moment": "Nhân vật tan thành khói đen",
+   "length": "0.4 s",
+   "feel": "gió ngược, khói xì, biến mất êm",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.03
+  },
+  {
+   "id": "step_stab",
+   "skill": "sk_karma_step",
+   "event": "start",
+   "delays": [
+    340
+   ],
+   "priority": 1,
+   "moment": "Đâm từ sau lưng",
+   "length": "0.3 s",
+   "feel": "đâm sắc, im lặng trước đó rồi cú gọn",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.03
+  },
+  {
+   "id": "step_burst",
+   "skill": "sk_karma_step",
+   "event": "start",
+   "delays": [
+    360
+   ],
+   "priority": 1,
+   "moment": "Nghiệp Hỏa phun ra từ vết thương",
+   "length": "0.8 s",
+   "feel": "lửa trào lên, phun từng đợt, dư âm cháy",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.03
+  },
+  {
+   "id": "sever_draw",
+   "skill": "sk_karma_sever",
+   "event": "start",
+   "delays": [
+    0
+   ],
+   "priority": 2,
+   "moment": "Kiếm dựng trước mặt, khoảng lặng",
+   "length": "0.3 s",
+   "feel": "hơi nín, kim loại rất nhẹ",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.03
+  },
+  {
+   "id": "sever_dash",
+   "skill": "sk_karma_sever",
+   "event": "start",
+   "delays": [
+    280
+   ],
+   "priority": 2,
+   "moment": "Lướt qua địch",
+   "length": "0.2 s",
+   "feel": "vụt, gió",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.03
+  },
+  {
+   "id": "sever_cut",
+   "skill": "sk_karma_sever",
+   "event": "start",
+   "delays": [
+    400
+   ],
+   "priority": 1,
+   "moment": "Nhát bổ xuyên người, tia sáng trắng",
+   "length": "0.5 s",
+   "feel": "một nhát cắt thật sạch, cao, kèm tiếng 'ting' sáng, rồi im",
+   "volumeDb": 1.0,
+   "pitchVariance": 0.03
+  },
+  {
+   "id": "sever_souls",
+   "skill": "sk_karma_sever",
+   "event": "start",
+   "delays": [
+    520
+   ],
+   "priority": 2,
+   "moment": "Linh hồn bay lên, khói tím dưới sàn",
+   "length": "1.0 s",
+   "feel": "thì thầm, gió nhẹ, hơi ma mị",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.03
+  },
+  {
+   "id": "realm_crouch",
+   "skill": "sk_karma_realm",
+   "event": "start",
+   "delays": [
+    0
+   ],
+   "priority": 2,
+   "moment": "Nhún người, gồng",
+   "length": "0.3 s",
+   "feel": "trầm, lực dồn, giáp động",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.03
+  },
+  {
+   "id": "realm_leap",
+   "skill": "sk_karma_realm",
+   "event": "start",
+   "delays": [
+    180
+   ],
+   "priority": 2,
+   "moment": "Bật nhảy lên",
+   "length": "0.3 s",
+   "feel": "bật mạnh, gió",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.03
+  },
+  {
+   "id": "realm_slam",
+   "skill": "sk_karma_realm",
+   "event": "start",
+   "delays": [
+    340
+   ],
+   "priority": 1,
+   "moment": "Cầm kiếm ngược hai tay đập xuống đất",
+   "length": "0.7 s",
+   "feel": "nặng, đập xuống nền đá, rung sâu, màn hình tối lại",
+   "volumeDb": 3.0,
+   "pitchVariance": 0.03
+  },
+  {
+   "id": "realm_rift",
+   "skill": "sk_karma_realm",
+   "event": "start",
+   "delays": [
+    360
+   ],
+   "priority": 1,
+   "moment": "Vết nứt lửa tím chạy dọc mặt đất",
+   "length": "0.6 s",
+   "feel": "đất nứt rền, lửa tím phun theo thứ tự",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.03
+  },
+  {
+   "id": "realm_pillar",
+   "skill": "sk_karma_realm",
+   "event": "start",
+   "delays": [
+    420
+   ],
+   "priority": 1,
+   "moment": "Cột lửa tím vọt lên xuyên địch",
+   "length": "0.9 s",
+   "feel": "cột lửa gầm, huyền ảo, tím, vang xa",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.03
+  },
+  {
+   "id": "stance_ash",
+   "skill": "",
+   "event": "stanceAsh",
+   "delays": [
+    0
+   ],
+   "priority": 1,
+   "moment": "Chuyển sang Thế Tàn Tro",
+   "length": "0.5 s",
+   "feel": "tro tàn, hơi lạnh, lặng, tối",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.03
+  },
+  {
+   "id": "stance_inferno",
+   "skill": "",
+   "event": "stanceInferno",
+   "delays": [
+    0
+   ],
+   "priority": 1,
+   "moment": "Chuyển sang Thế Hỏa Ngục",
+   "length": "0.5 s",
+   "feel": "lửa bùng, nóng, hung hãn",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.03
+  },
+  {
+   "id": "stance_purgatory",
+   "skill": "",
+   "event": "stancePurgatory",
+   "delays": [
+    0
+   ],
+   "priority": 1,
+   "moment": "Chuyển sang Thế Luyện Ngục",
+   "length": "0.5 s",
+   "feel": "lạnh, băng, vững như thép",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.03
+  },
+  {
+   "id": "stance_realm",
+   "skill": "",
+   "event": "stanceRealm",
+   "delays": [
+    0
+   ],
+   "priority": 1,
+   "moment": "Mở A Tu La Giới (cả hai Thế)",
+   "length": "0.8 s",
+   "feel": "vừa nóng vừa lạnh, huyền ảo, dữ dội",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.03
+  },
+  {
+   "id": "karma_burn",
+   "skill": "",
+   "event": "karmaBurn",
+   "delays": [
+    0
+   ],
+   "priority": 1,
+   "moment": "Nghiệp Hỏa thiêu địch đầu lượt",
+   "length": "0.4 s",
+   "feel": "lửa cháy xèo, ngắn, không che đòn đánh",
+   "volumeDb": -3.0,
+   "pitchVariance": 0.1
+  },
+  {
+   "id": "shield_block",
+   "skill": "",
+   "event": "shieldBlock",
+   "delays": [
+    0
+   ],
+   "priority": 1,
+   "moment": "Khiên lửa lạnh chặn một đòn",
+   "length": "0.4 s",
+   "feel": "va chạm lạnh, băng và lửa, dứt",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.03
+  },
+  {
+   "id": "shield_break",
+   "skill": "",
+   "event": "shieldBreak",
+   "delays": [
+    0
+   ],
+   "priority": 2,
+   "moment": "Khiên lửa lạnh vỡ hoặc tan",
+   "length": "0.5 s",
+   "feel": "vỡ vụn băng, tản ra",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.03
+  },
+  {
+   "id": "body_reflect",
+   "skill": "",
+   "event": "bodyReflect",
+   "delays": [
+    0
+   ],
+   "priority": 1,
+   "moment": "Đỡ đòn, kiếm nổ lửa vào kẻ tấn công",
+   "length": "0.5 s",
+   "feel": "nổ lửa mạnh, dứt khoát, đòn phản",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.03
+  }
+ ]
+}

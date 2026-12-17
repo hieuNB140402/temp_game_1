@@ -1,0 +1,294 @@
+extends Node
+## Encrypted offline persistence, SHA-256 integrity verification, and anti-time-cheat.
+
+const DEFAULT_SAVE_PATH: String = "user://save_data.dat"
+const SCHEMA_VERSION: int = 1
+const MAX_AFK_SECONDS: int = 43200
+const SECONDS_PER_DAY: int = 86400
+const _SALT_KEY: String = "BP_DF_2026_AES_KEY_V1_9f8e7d"
+
+var save_path: String = DEFAULT_SAVE_PATH
+var data: Dictionary = {}
+var _is_loaded: bool = false
+var _last_tamper_detected: bool = false
+
+
+func _ready() -> void:
+	_ensure_loaded()
+
+
+func _ensure_loaded() -> void:
+	if not _is_loaded:
+		load_game()
+
+
+func get_now_unix(override_ts: int = -1) -> int:
+	if override_ts >= 0:
+		return override_ts
+	return int(Time.get_unix_time_from_system())
+
+
+func create_default_save(now_ts: int = -1) -> Dictionary:
+	var now: int = get_now_unix(now_ts)
+	return {
+		"schemaVersion": SCHEMA_VERSION,
+		"antiCheat": {
+			"maxTimestampEverSeen": now,
+			"lastServerSyncedTimestamp": 0,
+			"clockTampered": false,
+		},
+		"currencies": {
+			"gold": 250,
+			"gems": 60,
+			"upgradeStones": 5,
+			"standardKeys": 1,
+			"goldenKeys": 0,
+			"hellEmber": 0,
+		},
+		"skillTree": {},
+		"progression": {
+			"highestChapter": 1,
+			"highestStage": 1,
+			"selectedChapter": 1,
+			"selectedStage": 1,
+			"clearedStages": {},
+		},
+		"roster": {
+			"selectedHeroId": "hero_ronin",
+			"unlockedHeroes": ["hero_ronin", "hero_eclipse_knight", "hero_hellfire_samurai"],
+			"heroTrial": {
+				"heroId": "",
+				"expiresAt": 0,
+			},
+			"equipped": {
+				"hero_ronin": {
+					"WEAPON": "",
+					"ARMOR": "",
+					"RING": "",
+					"TALISMAN": "",
+				},
+			},
+		},
+		"inventory": [],
+		"pityCounters": {
+			"box_standard": 0,
+			"box_golden": 0,
+		},
+		"afkRewards": {
+			"lastClaimTimestamp": now,
+			"fastForwardUsedToday": 0,
+			"lastFastForwardDayKey": "",
+		},
+		"dailyLogin": {
+			"currentDay": 1,
+			"lastClaimDayKey": "",
+			"lastClaimTimestamp": 0,
+		},
+		"adMilestones": {
+			"dailyDayKey": "", "dailyShopClaims": {},
+			"weeklyAdsWatched": 0, "weeklyResetTimestamp": now,
+			"claimedWeeklyTiers": [], "boxAdHistory": {},
+			"upgradeReliefDayKey": "", "upgradeReliefUsedToday": 0,
+		},
+		"settings": {"musicVolume": 1.0, "sfxVolume": 1.0},
+		"monetization": {
+			"hasNoAds": false,
+			"hasVipSkipAds": false,
+			"purchasedProducts": [],
+			"interstitialLastShownTimestamp": 0,
+		},
+	}
+
+
+func load_game(now_ts: int = -1) -> bool:
+	_is_loaded = true
+	if not FileAccess.file_exists(save_path):
+		data = create_default_save(now_ts)
+		save_game(now_ts)
+		return true
+
+	var file: FileAccess = FileAccess.open_encrypted_with_pass(save_path, FileAccess.READ, _get_passphrase())
+	if file == null:
+		push_warning("SaveManager: failed to open encrypted save (%s); resetting default." % error_string(FileAccess.get_open_error()))
+		data = create_default_save(now_ts)
+		save_game(now_ts)
+		return false
+
+	var raw_text: String = file.get_as_text()
+	file.close()
+
+	var outer_json: JSON = JSON.new()
+	if outer_json.parse(raw_text) != OK or typeof(outer_json.data) != TYPE_DICTIONARY:
+		push_warning("SaveManager: corrupted envelope JSON; resetting default.")
+		data = create_default_save(now_ts)
+		return false
+
+	var envelope: Dictionary = outer_json.data
+	var payload_str: String = str(envelope.get("payload_json", ""))
+	var stored_hash: String = str(envelope.get("sha256", ""))
+	if payload_str.is_empty() or payload_str.sha256_text() != stored_hash:
+		push_warning("SaveManager: SHA-256 checksum mismatch; resetting default.")
+		data = create_default_save(now_ts)
+		return false
+
+	var inner_json: JSON = JSON.new()
+	if inner_json.parse(payload_str) != OK or typeof(inner_json.data) != TYPE_DICTIONARY:
+		push_warning("SaveManager: inner payload invalid; resetting default.")
+		data = create_default_save(now_ts)
+		return false
+
+	data = _merge_defaults(inner_json.data, create_default_save(now_ts))
+	_sync_free_heroes()
+	evaluate_clock_integrity(now_ts)
+	return true
+
+
+func _sync_free_heroes() -> void:
+	var dm: Node = get_tree().root.get_node_or_null("DataManager") if get_tree() != null else null
+	if dm == null:
+		return
+	var roster: Dictionary = data.get("roster", {})
+	var unlocked: Array = roster.get("unlockedHeroes", ["hero_ronin"])
+	for h: Dictionary in dm.call("get_all_heroes"):
+		var hid: String = str(h.get("id", ""))
+		if str(h.get("unlockType", "")) == "FREE" and not unlocked.has(hid):
+			unlocked.append(hid)
+	roster["unlockedHeroes"] = unlocked
+	data["roster"] = roster
+
+
+func save_game(now_ts: int = -1) -> bool:
+	_ensure_loaded()
+	evaluate_clock_integrity(now_ts)
+	var payload_str: String = JSON.stringify(data, "", true)
+	var envelope: Dictionary = {
+		"payload_json": payload_str,
+		"sha256": payload_str.sha256_text(),
+	}
+	var file: FileAccess = FileAccess.open_encrypted_with_pass(save_path, FileAccess.WRITE, _get_passphrase())
+	if file == null:
+		push_error("SaveManager: unable to write encrypted save (%s)" % error_string(FileAccess.get_open_error()))
+		return false
+	file.store_string(JSON.stringify(envelope))
+	file.close()
+	return true
+
+
+func reset_save(now_ts: int = -1) -> void:
+	data = create_default_save(now_ts)
+	_is_loaded = true
+	_last_tamper_detected = false
+	save_game(now_ts)
+	EventBus.currencies_updated.emit(get_currencies())
+
+
+func evaluate_clock_integrity(now_ts: int = -1) -> bool:
+	_ensure_loaded()
+	var now: int = get_now_unix(now_ts)
+	var anti_cheat: Dictionary = data.get("antiCheat", {})
+	var max_seen: int = int(anti_cheat.get("maxTimestampEverSeen", 0))
+	if now < max_seen:
+		anti_cheat["clockTampered"] = true
+		data["antiCheat"] = anti_cheat
+		_last_tamper_detected = true
+		return false
+	anti_cheat["maxTimestampEverSeen"] = now
+	anti_cheat["clockTampered"] = false
+	data["antiCheat"] = anti_cheat
+	_last_tamper_detected = false
+	return true
+
+
+func is_clock_tampered(now_ts: int = -1) -> bool:
+	return not evaluate_clock_integrity(now_ts)
+
+
+func get_afk_elapsed_seconds(now_ts: int = -1) -> int:
+	_ensure_loaded()
+	if not evaluate_clock_integrity(now_ts):
+		return 0
+	var now: int = get_now_unix(now_ts)
+	var afk: Dictionary = data.get("afkRewards", {})
+	var last_claim: int = int(afk.get("lastClaimTimestamp", now))
+	var elapsed: int = maxi(0, now - last_claim)
+	return mini(elapsed, MAX_AFK_SECONDS)
+
+
+func can_advance_daily_login(now_ts: int = -1) -> bool:
+	_ensure_loaded()
+	if not evaluate_clock_integrity(now_ts):
+		return false
+	var now: int = get_now_unix(now_ts)
+	var day_key: String = get_day_key(now)
+	var daily: Dictionary = data.get("dailyLogin", {})
+	return str(daily.get("lastClaimDayKey", "")) != day_key
+
+
+func get_day_key(unix_ts: int) -> String:
+	var dt: Dictionary = Time.get_date_dict_from_unix_time(unix_ts)
+	return "%04d-%02d-%02d" % [int(dt.get("year", 1970)), int(dt.get("month", 1)), int(dt.get("day", 1))]
+
+
+func get_currencies() -> Dictionary:
+	_ensure_loaded()
+	return data.get("currencies", {}).duplicate(true)
+
+
+func get_currency(key: String) -> int:
+	_ensure_loaded()
+	return int(data.get("currencies", {}).get(key, 0))
+
+
+func add_currency(key: String, amount: int, auto_save: bool = true) -> void:
+	_ensure_loaded()
+	if amount <= 0:
+		return
+	var currencies: Dictionary = data.get("currencies", {})
+	currencies[key] = int(currencies.get(key, 0)) + amount
+	data["currencies"] = currencies
+	EventBus.currencies_updated.emit(get_currencies())
+	if auto_save:
+		save_game()
+
+
+func spend_currency(key: String, amount: int, auto_save: bool = true) -> bool:
+	_ensure_loaded()
+	if amount < 0:
+		return false
+	var currencies: Dictionary = data.get("currencies", {})
+	var current: int = int(currencies.get(key, 0))
+	if current < amount:
+		return false
+	currencies[key] = current - amount
+	data["currencies"] = currencies
+	EventBus.currencies_updated.emit(get_currencies())
+	if auto_save:
+		save_game()
+	return true
+
+
+func sync_server_timestamp(server_ts: int) -> void:
+	_ensure_loaded()
+	if server_ts <= 0:
+		return
+	var anti_cheat: Dictionary = data.get("antiCheat", {})
+	anti_cheat["lastServerSyncedTimestamp"] = server_ts
+	var max_seen: int = int(anti_cheat.get("maxTimestampEverSeen", 0))
+	if server_ts > max_seen:
+		anti_cheat["maxTimestampEverSeen"] = server_ts
+	data["antiCheat"] = anti_cheat
+
+
+func _get_passphrase() -> String:
+	return _SALT_KEY + "_" + OS.get_unique_id()
+
+
+func _merge_defaults(loaded: Dictionary, defaults: Dictionary) -> Dictionary:
+	var merged: Dictionary = defaults.duplicate(true)
+	for key: Variant in loaded.keys():
+		var val: Variant = loaded[key]
+		if merged.has(key) and typeof(merged[key]) == TYPE_DICTIONARY and typeof(val) == TYPE_DICTIONARY:
+			merged[key] = _merge_defaults(val, merged[key])
+		else:
+			merged[key] = val
+	return merged

@@ -1,0 +1,564 @@
+{
+  "skills": [
+    {
+      "id": "sk_ronin_basic",
+      "name": "Ash Slash",
+      "type": "BASIC",
+      "apCost": 0,
+      "apGain": 1,
+      "damageMultiplier": 1.05,
+      "breakDamage": 18,
+      "ignoreDefRatio": 0.0,
+      "statusEffects": []
+    },
+    {
+      "id": "sk_ronin_counter",
+      "name": "Ember Riposte",
+      "type": "COUNTER",
+      "apCost": 0,
+      "apGain": 1,
+      "damageMultiplier": 1.95,
+      "breakDamage": 48,
+      "ignoreDefRatio": 0.15,
+      "statusEffects": []
+    },
+    {
+      "id": "sk_ronin_iaido",
+      "name": "Crimson Iaido",
+      "type": "SKILL",
+      "apCost": 2,
+      "apGain": 0,
+      "damageMultiplier": 1.85,
+      "breakDamage": 36,
+      "ignoreDefRatio": 0.1,
+      "statusEffects": [
+        {
+          "type": "BLEED",
+          "damagePerTurn": 18,
+          "duration": 2
+        }
+      ]
+    },
+    {
+      "id": "sk_ronin_cinder_cleave",
+      "name": "Cinder Sever",
+      "type": "SKILL",
+      "apCost": 4,
+      "apGain": 0,
+      "damageMultiplier": 2.85,
+      "breakDamage": 58,
+      "ignoreDefRatio": 0.2,
+      "statusEffects": [
+        {
+          "type": "BURN",
+          "damagePerTurn": 24,
+          "duration": 2
+        }
+      ]
+    },
+    {
+      "id": "sk_kunoichi_basic",
+      "name": "Veil Kunai",
+      "type": "BASIC",
+      "apCost": 0,
+      "apGain": 1,
+      "damageMultiplier": 1.05,
+      "breakDamage": 15,
+      "ignoreDefRatio": 0.05,
+      "statusEffects": []
+    },
+    {
+      "id": "sk_kunoichi_counter",
+      "name": "Moonlit Sever",
+      "type": "COUNTER",
+      "apCost": 0,
+      "apGain": 1,
+      "damageMultiplier": 2.05,
+      "breakDamage": 42,
+      "ignoreDefRatio": 0.2,
+      "statusEffects": [
+        {
+          "type": "BLEED",
+          "damagePerTurn": 16,
+          "duration": 2
+        }
+      ]
+    },
+    {
+      "id": "sk_kunoichi_lacerate",
+      "name": "Vein Lacerate",
+      "type": "SKILL",
+      "apCost": 2,
+      "apGain": 0,
+      "damageMultiplier": 1.65,
+      "breakDamage": 30,
+      "ignoreDefRatio": 0.15,
+      "statusEffects": [
+        {
+          "type": "BLEED",
+          "damagePerTurn": 26,
+          "duration": 3
+        }
+      ]
+    },
+    {
+      "id": "sk_kunoichi_phantom_flurry",
+      "name": "Eclipse Flurry",
+      "type": "SKILL",
+      "apCost": 4,
+      "apGain": 0,
+      "damageMultiplier": 2.95,
+      "breakDamage": 48,
+      "ignoreDefRatio": 0.25,
+      "statusEffects": []
+    },
+    {
+      "id": "sk_vanguard_basic",
+      "name": "Tomb Cleaver",
+      "type": "BASIC",
+      "apCost": 0,
+      "apGain": 1,
+      "damageMultiplier": 1.1,
+      "breakDamage": 26,
+      "ignoreDefRatio": 0.0,
+      "statusEffects": []
+    },
+    {
+      "id": "sk_vanguard_counter",
+      "name": "Aegis Judgment",
+      "type": "COUNTER",
+      "apCost": 0,
+      "apGain": 1,
+      "damageMultiplier": 1.85,
+      "breakDamage": 62,
+      "ignoreDefRatio": 0.1,
+      "statusEffects": []
+    },
+    {
+      "id": "sk_vanguard_shield_bash",
+      "name": "Bastion Crush",
+      "type": "SKILL",
+      "apCost": 2,
+      "apGain": 0,
+      "damageMultiplier": 1.6,
+      "breakDamage": 60,
+      "ignoreDefRatio": 0.1,
+      "statusEffects": []
+    },
+    {
+      "id": "sk_vanguard_oathbreaker",
+      "name": "Oathbreaker Slam",
+      "type": "SKILL",
+      "apCost": 4,
+      "apGain": 0,
+      "damageMultiplier": 2.65,
+      "breakDamage": 88,
+      "ignoreDefRatio": 0.2,
+      "statusEffects": []
+    },
+    {
+      "id": "sk_eclipse_basic",
+      "name": "Azure Cleave",
+      "type": "BASIC",
+      "apCost": 0,
+      "apGain": 1,
+      "damageMultiplier": 1.08,
+      "breakDamage": 20,
+      "ignoreDefRatio": 0.05,
+      "statusEffects": []
+    },
+    {
+      "id": "sk_eclipse_counter",
+      "name": "Crescent Counter",
+      "type": "COUNTER",
+      "apCost": 0,
+      "apGain": 1,
+      "damageMultiplier": 2.0,
+      "breakDamage": 54,
+      "ignoreDefRatio": 0.15,
+      "statusEffects": [
+        {
+          "type": "BURN",
+          "damagePerTurn": 18,
+          "duration": 2
+        }
+      ]
+    },
+    {
+      "id": "sk_eclipse_crescent_arc",
+      "name": "Moonfall Arc",
+      "type": "SKILL",
+      "apCost": 2,
+      "apGain": 0,
+      "damageMultiplier": 1.8,
+      "breakDamage": 42,
+      "ignoreDefRatio": 0.15,
+      "statusEffects": []
+    },
+    {
+      "id": "sk_eclipse_azure_inferno",
+      "name": "Soul Eclipse",
+      "type": "SKILL",
+      "apCost": 4,
+      "apGain": 0,
+      "damageMultiplier": 2.45,
+      "breakDamage": 64,
+      "ignoreDefRatio": 0.2,
+      "lifestealRatio": 0.45,
+      "anim": "skill_drain",
+      "vfxId": "vfx_soul_drain",
+      "statusEffects": []
+    },
+    {
+      "id": "sk_hellfire_basic",
+      "name": "Song Trảm Vô Vỏ",
+      "type": "BASIC",
+      "apCost": 0,
+      "apGain": 1,
+      "damageMultiplier": 0.6,
+      "breakDamage": 18,
+      "ignoreDefRatio": 0.05,
+      "statusEffects": [],
+      "hits": 2,
+      "karma": {
+        "engrave": 1,
+        "apGainIn": {
+          "ASH": 1
+        }
+      },
+      "info": "2 nhát | +1 NH"
+    },
+    {
+      "id": "sk_hellfire_counter",
+      "name": "Phản Kích Địa Ngục",
+      "type": "COUNTER",
+      "apCost": 0,
+      "apGain": 1,
+      "damageMultiplier": 2.05,
+      "breakDamage": 52,
+      "ignoreDefRatio": 0.15,
+      "statusEffects": [],
+      "karma": {},
+      "info": "Phản kích"
+    },
+    {
+      "id": "sk_karma_chain",
+      "name": "Xích Hỏa Liên Trảm",
+      "type": "SKILL",
+      "apCost": 2,
+      "apGain": 0,
+      "damageMultiplier": 0.5,
+      "hits": 3,
+      "breakDamage": 34,
+      "ignoreDefRatio": 0.0,
+      "statusEffects": [],
+      "karma": {
+        "stanceTo": "INFERNO",
+        "engrave": 2,
+        "bonus": [
+          {
+            "when": {
+              "stance": "ASH"
+            },
+            "mult": 0.25,
+            "engrave": 1
+          }
+        ]
+      },
+      "info": "3 nhát | +2 NH | Hỏa Ngục",
+      "anim": "skill_chain",
+      "vfxId": "vfx_karma_chain"
+    },
+    {
+      "id": "sk_karma_wave",
+      "name": "Huyết Hỏa Đao Khí",
+      "type": "SKILL",
+      "apCost": 3,
+      "apGain": 0,
+      "damageMultiplier": 1.5,
+      "breakDamage": 40,
+      "ignoreDefRatio": 0.0,
+      "statusEffects": [],
+      "karma": {
+        "stanceTo": "ASH",
+        "engrave": 2,
+        "bonus": [
+          {
+            "when": {
+              "karmaMin": 3
+            },
+            "engrave": 1
+          }
+        ]
+      },
+      "info": "+2 NH | Tàn Tro"
+    },
+    {
+      "id": "sk_karma_rush",
+      "name": "Địa Ngục Xung Kích",
+      "type": "SKILL",
+      "apCost": 4,
+      "apGain": 0,
+      "damageMultiplier": 1.6,
+      "breakDamage": 45,
+      "ignoreDefRatio": 0.3,
+      "statusEffects": [],
+      "karma": {
+        "perStackMult": 0.1,
+        "bonus": [
+          {
+            "when": {
+              "karmaMin": 5
+            },
+            "refundAp": 2,
+            "ignoreDef": 0.5
+          }
+        ]
+      },
+      "info": "Xuyên giáp | +10%/NH",
+      "anim": "skill_rush",
+      "motion": "pierce",
+      "vfxId": "vfx_karma_rush"
+    },
+    {
+      "id": "sk_karma_pyre",
+      "name": "Thiên Hỏa Phần Thành",
+      "type": "SKILL",
+      "apCost": 7,
+      "apGain": 0,
+      "damageMultiplier": 0.6,
+      "hits": 5,
+      "breakDamage": 80,
+      "ignoreDefRatio": 0.1,
+      "statusEffects": [],
+      "karma": {
+        "stanceTo": "INFERNO",
+        "engrave": 5,
+        "bonus": [
+          {
+            "when": {
+              "stance": "INFERNO"
+            },
+            "brittle": 2
+          }
+        ]
+      },
+      "info": "5 đợt | +5 NH | Hỏa Ngục"
+    },
+    {
+      "id": "sk_karma_guard",
+      "name": "Thế Thủ Luyện Ngục",
+      "type": "SKILL",
+      "apCost": 2,
+      "apGain": 0,
+      "selfOnly": true,
+      "damageMultiplier": 0.0,
+      "breakDamage": 0,
+      "ignoreDefRatio": 0.0,
+      "statusEffects": [],
+      "anim": "parry_dodge",
+      "selfBuff": {
+        "parryWindowMs": 45,
+        "turns": 1
+      },
+      "karma": {
+        "stanceTo": "PURGATORY",
+        "shield": 1,
+        "bonus": [
+          {
+            "when": {
+              "any": [
+                {
+                  "hpBelowPct": 60
+                },
+                {
+                  "hasDebuff": true
+                }
+              ]
+            },
+            "apGain": 1,
+            "shield": 1
+          }
+        ]
+      },
+      "info": "Khiên | Luyện Ngục",
+      "windupAnim": "skill_guard",
+      "windupMs": 1250,
+      "vfxId": "vfx_karma_guard"
+    },
+    {
+      "id": "sk_karma_absorb",
+      "name": "Tàn Tro Hấp Thụ",
+      "type": "SKILL",
+      "apCost": 3,
+      "apGain": 0,
+      "noDamage": true,
+      "damageMultiplier": 0.0,
+      "breakDamage": 0,
+      "ignoreDefRatio": 0.0,
+      "statusEffects": [],
+      "karma": {
+        "stanceTo": "ASH",
+        "absorb": 3,
+        "healPctPerAbsorb": 0.0833,
+        "bonus": [
+          {
+            "when": {
+              "stance": "INFERNO"
+            },
+            "costTo": 0,
+            "cleanse": true
+          }
+        ]
+      },
+      "info": "Hút NH, hồi HP | Tàn Tro"
+    },
+    {
+      "id": "sk_karma_riposte",
+      "name": "Nghịch Lân Phản Trảm",
+      "type": "SKILL",
+      "apCost": 4,
+      "apGain": 0,
+      "damageMultiplier": 3.2,
+      "breakDamage": 60,
+      "ignoreDefRatio": 0.1,
+      "statusEffects": [],
+      "karma": {
+        "stanceTo": "INFERNO",
+        "engrave": 3,
+        "bonus": [
+          {
+            "when": {
+              "counterLast": true
+            },
+            "costTo": 1,
+            "forceCrit": true
+          }
+        ]
+      },
+      "info": "+3 NH | Hỏa Ngục"
+    },
+    {
+      "id": "sk_karma_body",
+      "name": "Bất Diệt Hỏa Thân",
+      "type": "SKILL",
+      "apCost": 6,
+      "apGain": 0,
+      "selfOnly": true,
+      "damageMultiplier": 0.0,
+      "breakDamage": 0,
+      "ignoreDefRatio": 0.0,
+      "statusEffects": [],
+      "anim": "telegraph",
+      "karma": {
+        "stanceTo": "PURGATORY",
+        "body": 2
+      },
+      "info": "Phản nổ 2 lượt | Luyện Ngục"
+    },
+    {
+      "id": "sk_karma_mark",
+      "name": "Hỏa Ngục Dấu Ấn",
+      "type": "SKILL",
+      "apCost": 2,
+      "apGain": 0,
+      "noDamage": true,
+      "damageMultiplier": 0.0,
+      "breakDamage": 0,
+      "ignoreDefRatio": 0.0,
+      "statusEffects": [],
+      "karma": {
+        "mark": 2,
+        "bonus": [
+          {
+            "when": {
+              "karmaZero": true
+            },
+            "extraAction": true
+          }
+        ]
+      },
+      "info": "Dấu Ấn 2 lượt"
+    },
+    {
+      "id": "sk_karma_step",
+      "name": "U Minh Bộ",
+      "type": "SKILL",
+      "apCost": 4,
+      "apGain": 0,
+      "noDamage": true,
+      "damageMultiplier": 0.0,
+      "breakDamage": 25,
+      "ignoreDefRatio": 0.0,
+      "statusEffects": [],
+      "karma": {
+        "stanceTo": "ASH",
+        "blast": true,
+        "bonus": [
+          {
+            "when": {
+              "any": [
+                {
+                  "karmaMin": 6
+                },
+                {
+                  "killed": true
+                }
+              ]
+            },
+            "refundAp": 3,
+            "autoMark": 2
+          }
+        ]
+      },
+      "info": "Nổ NH | Tàn Tro",
+      "anim": "skill_step",
+      "motion": "shadow_step",
+      "vfxId": "vfx_karma_step"
+    },
+    {
+      "id": "sk_karma_sever",
+      "name": "Đoạn Hồn Trảm",
+      "type": "SKILL",
+      "apCost": 6,
+      "apGain": 0,
+      "damageMultiplier": 3.0,
+      "breakDamage": 70,
+      "ignoreDefRatio": 0.1,
+      "statusEffects": [],
+      "karma": {
+        "stanceTo": "ASH",
+        "lostHpMult": 1.5,
+        "stackMult": 0.12,
+        "bonus": [
+          {
+            "when": {
+              "stance": "INFERNO",
+              "karmaMin": 7
+            },
+            "ignoreDef": 1.0,
+            "ignoreShield": true
+          }
+        ]
+      },
+      "info": "Theo HP mất & NH | Tàn Tro"
+    },
+    {
+      "id": "sk_karma_realm",
+      "name": "Khai Mở: A Tu La Giới",
+      "type": "SKILL",
+      "apCost": 9,
+      "apGain": 0,
+      "damageMultiplier": 3.5,
+      "breakDamage": 90,
+      "ignoreDefRatio": 0.15,
+      "statusEffects": [],
+      "karma": {
+        "stanceTo": "REALM",
+        "engrave": 4,
+        "realm": 3
+      },
+      "info": "+4 NH | A Tu La 3 lượt"
+    }
+  ]
+}

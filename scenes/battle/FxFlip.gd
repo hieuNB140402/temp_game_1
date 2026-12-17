@@ -1,0 +1,93 @@
+class_name FxFlip
+extends RefCounted
+## Plays a pixel-art effect that was rendered to frames (pixelfx, see tools/fx/render_karma_fx.py): `assets/sprites/vfx/karma/<id>/sheet.png` + `sheet.json` (Aseprite-style, as pixelfx's
+## render writes it). The frames are authored at low resolution, so they are drawn at `px` screen pixels per art pixel (4, like the characters) with nearest filtering. Frames are cached.
+## `available(id)` is false until the effect has been rendered, so callers keep their procedural effect as the fallback.
+
+const ROOT: String = "res://assets/sprites/vfx/karma/"
+static var _cache: Dictionary = {}
+static var _pivot: Dictionary = {}
+
+
+static func available(id: String) -> bool:
+	return FileAccess.file_exists(ROOT + id + "/sheet.json")
+
+
+## Builds (once) the SpriteFrames of an effect; null when it has not been rendered. The effect's pivot (meta.pivot, in frame px) is kept for play().
+static func frames(id: String) -> SpriteFrames:
+	if _cache.has(id):
+		return _cache[id] as SpriteFrames
+	if not available(id):
+		return null
+	var meta: Variant = JSON.parse_string(FileAccess.get_file_as_string(ROOT + id + "/sheet.json"))
+	var tex: Texture2D = load(ROOT + id + "/sheet.png") as Texture2D
+	if meta == null or tex == null:
+		return null
+	var list: Array = []
+	var fr: Variant = (meta as Dictionary).get("frames", [])
+	if fr is Dictionary:
+		for k: Variant in (fr as Dictionary).keys():
+			list.append((fr as Dictionary)[k])
+	else:
+		list = fr as Array
+	var info: Dictionary = (meta as Dictionary).get("meta", {}) as Dictionary
+	var sf := SpriteFrames.new()
+	sf.set_animation_loop("default", bool(info.get("loop", false)))
+	for f: Variant in list:
+		var r: Dictionary = (f as Dictionary)["frame"] as Dictionary
+		var at := AtlasTexture.new()
+		at.atlas = tex
+		at.region = Rect2(float(r["x"]), float(r["y"]), float(r["w"]), float(r["h"]))
+		sf.add_frame("default", at, maxf(1.0, float((f as Dictionary).get("duration", 100))) / 100.0)   # a frame of d ms lasts d / 100 units at 10 fps = d ms
+	sf.set_animation_speed("default", 10.0)
+	var first: Rect2 = Rect2(float(((list[0] as Dictionary)["frame"] as Dictionary)["x"]), 0.0, float(((list[0] as Dictionary)["frame"] as Dictionary)["w"]), float(((list[0] as Dictionary)["frame"] as Dictionary)["h"]))
+	var pv: Array = info.get("pivot", []) as Array
+	_pivot[id] = Vector2(float(pv[0]), float(pv[1])) if pv.size() == 2 else first.size * 0.5
+	_cache[id] = sf
+	return sf
+
+
+## Plays `id` with its pivot on `pos` (scene coordinates). opts: px (art pixel size, default 4), flip_x, rot (degrees), z, delay (s), additive, speed, to (Vector2) + travel (s) to carry it along a path,
+## loop (keep it playing until the caller frees the returned sprite), abs_z (z_index is absolute), life (a looping effect is freed after that many seconds), behind (a sibling node of host: the effect is drawn just before it).
+static func play(host: Node, id: String, pos: Vector2, opts: Dictionary = {}) -> AnimatedSprite2D:
+	var sf: SpriteFrames = frames(id)
+	if sf == null or not is_instance_valid(host):
+		return null
+	var spr := AnimatedSprite2D.new()
+	spr.sprite_frames = sf
+	spr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	spr.z_index = int(opts.get("z", 34))
+	spr.z_as_relative = not bool(opts.get("abs_z", false))   # abs_z: the z is the scene's, not relative to the host (to sit behind the hero)
+	var px: float = float(opts.get("px", 4.0))
+	spr.scale = Vector2(-px if bool(opts.get("flip_x", false)) else px, px)
+	spr.rotation_degrees = float(opts.get("rot", 0.0))
+	spr.speed_scale = float(opts.get("speed", 1.0))
+	if bool(opts.get("additive", false)):
+		spr.material = VfxKit.additive()
+	var tex: Texture2D = sf.get_frame_texture("default", 0)
+	spr.offset = Vector2(tex.get_width() * 0.5, tex.get_height() * 0.5) - (_pivot[id] as Vector2)   # puts the pivot on the node
+	var looping: bool = bool(opts.get("loop", false))
+	if looping:
+		sf.set_animation_loop("default", true)
+	host.add_child(spr)
+	if opts.has("behind") and (opts["behind"] as Node).get_parent() == host:   # drawn just before that sibling (everything in the arena shares z 0, the tree order decides)
+		host.move_child(spr, (opts["behind"] as Node).get_index())
+	spr.global_position = pos
+	spr.visible = false
+	var go: Callable = func() -> void:
+		if not is_instance_valid(spr):
+			return
+		spr.visible = true
+		spr.play("default")
+		if opts.has("to"):
+			spr.create_tween().tween_property(spr, "global_position", opts["to"] as Vector2, float(opts.get("travel", 0.2)))
+	var delay: float = float(opts.get("delay", 0.0))
+	if delay > 0.0:
+		VfxKit.later(host, delay, go)
+	else:
+		go.call()
+	if not looping:
+		spr.animation_finished.connect(spr.queue_free)
+	elif opts.has("life"):   # a loop that should only last a while (the fire breath of the wave)
+		VfxKit.later(host, delay + float(opts["life"]), func() -> void: if is_instance_valid(spr): spr.queue_free())
+	return spr

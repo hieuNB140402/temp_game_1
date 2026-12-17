@@ -21,7 +21,10 @@
       "gimmick": "Counter-Edge: Parrying all combo hits triggers Ember Riposte with heavy Break damage.",
       "basicAttackId": "sk_ronin_basic",
       "counterAttackId": "sk_ronin_counter",
-      "skillIds": ["sk_ronin_iaido", "sk_ronin_cinder_cleave"]
+      "skillIds": [
+        "sk_ronin_iaido",
+        "sk_ronin_cinder_cleave"
+      ]
     },
     {
       "id": "hero_kunoichi",
@@ -44,7 +47,10 @@
       "gimmick": "Shadow Step: Extended dodge window and deadly bleed strikes.",
       "basicAttackId": "sk_kunoichi_basic",
       "counterAttackId": "sk_kunoichi_counter",
-      "skillIds": ["sk_kunoichi_lacerate", "sk_kunoichi_phantom_flurry"]
+      "skillIds": [
+        "sk_kunoichi_lacerate",
+        "sk_kunoichi_phantom_flurry"
+      ]
     },
     {
       "id": "hero_vanguard",
@@ -57,7 +63,7 @@
         "maxHp": 560,
         "attack": 44,
         "defense": 36,
-        "critRate": 0.10,
+        "critRate": 0.1,
         "critDamage": 1.55,
         "startAp": 3,
         "maxAp": 9,
@@ -67,7 +73,10 @@
       "gimmick": "Iron Bulwark: Generous Parry window and crushing Break Gauge slams.",
       "basicAttackId": "sk_vanguard_basic",
       "counterAttackId": "sk_vanguard_counter",
-      "skillIds": ["sk_vanguard_shield_bash", "sk_vanguard_oathbreaker"]
+      "skillIds": [
+        "sk_vanguard_shield_bash",
+        "sk_vanguard_oathbreaker"
+      ]
     },
     {
       "id": "hero_eclipse_knight",
@@ -81,7 +90,7 @@
         "attack": 50,
         "defense": 28,
         "critRate": 0.16,
-        "critDamage": 1.70,
+        "critDamage": 1.7,
         "startAp": 3,
         "maxAp": 9,
         "parryWindowMs": 130,
@@ -90,12 +99,15 @@
       "gimmick": "Soul Eclipse: Single azure-flame greatsword sentinel that drains foe vitality via Soul Eclipse.",
       "basicAttackId": "sk_eclipse_basic",
       "counterAttackId": "sk_eclipse_counter",
-      "skillIds": ["sk_eclipse_crescent_arc", "sk_eclipse_azure_inferno"]
+      "skillIds": [
+        "sk_eclipse_crescent_arc",
+        "sk_eclipse_azure_inferno"
+      ]
     },
     {
       "id": "hero_hellfire_samurai",
       "name": "Hellfire Samurai",
-      "archetype": "Infernal Executioner",
+      "archetype": "Vô Vỏ Kiếm Khách",
       "unlockType": "FREE",
       "unlockCost": 0,
       "iapProductId": "",
@@ -103,17 +115,50 @@
         "maxHp": 450,
         "attack": 54,
         "defense": 24,
-        "critRate": 0.20,
-        "critDamage": 1.80,
-        "startAp": 3,
+        "critRate": 0.2,
+        "critDamage": 1.8,
+        "startAp": 4,
         "maxAp": 9,
         "parryWindowMs": 125,
         "dodgeWindowMs": 205
       },
-      "gimmick": "Magma Crucible: Ignites foes with stacking Burn and detonates all active Burn stacks via Hellfire Eruption.",
+      "gimmick": "Vô Vỏ Chi Kiếm: three stances (Tàn Tro / Hỏa Ngục / Luyện Ngục) and stacking Nghiệp Hỏa that burns the foe every turn and is blasted by U Minh Bộ.",
       "basicAttackId": "sk_hellfire_basic",
       "counterAttackId": "sk_hellfire_counter",
-      "skillIds": ["sk_hellfire_sear", "sk_hellfire_eruption"]
+      "skillIds": [
+        "sk_karma_chain"
+      ],
+      "mechanic": "karma",
+      "mechanicConfig": {
+        "maxStacks": 9,
+        "burnPctAtk": 0.15,
+        "shieldRefreshCutPerStack": 0.1,
+        "markDealt": 1.5,
+        "brittleTaken": 1.25,
+        "blastTrueDmgPerStackAtk": 0.5,
+        "reflectMult": 0.8,
+        "stances": {
+          "ASH": {
+            "parryApBonus": 1
+          },
+          "INFERNO": {
+            "dealt": 1.35,
+            "taken": 1.2,
+            "engrave": 1
+          },
+          "PURGATORY": {
+            "taken": 0.7,
+            "counterDouble": true
+          },
+          "REALM": {
+            "dealt": 1.35,
+            "taken": 0.84,
+            "engrave": 1,
+            "counterDouble": true,
+            "counterBlast": true
+          }
+        }
+      }
     }
   ]
 }
