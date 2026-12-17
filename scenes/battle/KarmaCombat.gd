@@ -43,10 +43,11 @@ func max_stacks() -> int:
 	return int(cfg.get("maxStacks", 9))
 
 
-## A new enemy: its stacks, the mark and Vỡ Giáp are gone; the stance and shield go back to the start of a fight too.
+## A new enemy: what sat on the old one (Nghiệp Hỏa, the mark, Vỡ Giáp) is gone. What is on the hero (stance, fire shield,
+## A Tu La turns, Bất Diệt Hỏa Thân) stays; across expedition nodes RunCarry puts it back on the new fight.
 func reset_for_enemy() -> void:
-	stacks = 0; mark_turns = 0; brittle_turns = 0; shield = 0; shield_turns = 0; realm_turns = 0; body_turns = 0
-	stance = Stance.ASH; counter_last = false; _counter_now = false; extra_ready = false; _extra_used = false
+	stacks = 0; mark_turns = 0; brittle_turns = 0
+	counter_last = false; _counter_now = false; extra_ready = false; _extra_used = false
 	notify(true)
 
 

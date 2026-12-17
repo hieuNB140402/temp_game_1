@@ -259,7 +259,7 @@ func _initialize() -> void:
 	chk("Nghiệp Hỏa thins the phase-2 shield (3 layers, 5 stacks -> 2)", fsm.karma.shield_refresh(3) == 2 and fsm.karma.shield_refresh(0) == 0)
 	fsm.karma.stance = KarmaCombat.Stance.INFERNO
 	fsm._spawn_wave(0)
-	chk("a new enemy resets stacks and stance", fsm.karma.stacks == 0 and fsm.karma.stance == KarmaCombat.Stance.ASH)
+	chk("a new enemy resets the stacks on it; the stance stays on the hero", fsm.karma.stacks == 0 and fsm.karma.stance == KarmaCombat.Stance.INFERNO)
 	fresh()
 	fsm.player_ap = 8
 	chk("a 9 AP skill cannot be cast with 8", not fsm.submit_player_action("sk_karma_realm"))

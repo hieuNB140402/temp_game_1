@@ -39,6 +39,7 @@ var enemy_shield: int = 0
 var enemy_max_shield: int = 0
 var enemy_phase: int = 1
 var stage_mutator: String = "NONE"
+var run_fx: RunEffects = RunEffects.new()   # Blessings, contract and mutator of this fight (stat bonuses and event triggers)
 var enemy_atk_scale: float = 1.0
 var is_player_turn: bool = true
 var hit_index: int = 0
@@ -62,20 +63,21 @@ func change_state(next_state: State) -> void:
 
 func start_battle(hero_id: String, chapter: int, stage: int) -> void:
 	var st_data: Dictionary = _autoload("DataManager").call("get_stage", chapter, stage)
-	_init_combat(hero_id, st_data, st_data.get("waves", []), str(st_data.get("mutator", "NONE")), -1, -1, {}, 1.0, false)
+	_init_combat(hero_id, st_data, st_data.get("waves", []), RunEffects.build([], {}, str(st_data.get("mutator", "NONE"))), {}, 1.0, false)
 
-func start_expedition_node(hero_id: String, st_data: Dictionary, node_cfg: Dictionary, mut: String, carry_hp: int, carry_ap: int, bl_mods: Dictionary, contract_atk_mult: float = 1.0, used_revive: bool = false) -> void:
-	_init_combat(hero_id, st_data, [node_cfg], mut, carry_hp, carry_ap, bl_mods, float(node_cfg.get("statScale", 1.0)) * maxf(0.1, contract_atk_mult), used_revive)
+## One expedition node. `carry` is RunCarry.capture of the last node (empty on the first): HP, AP, statuses, buffs, stance...
+func start_expedition_node(hero_id: String, st_data: Dictionary, node_cfg: Dictionary, fx: RunEffects, carry: Dictionary = {}, used_revive: bool = false) -> void:
+	_init_combat(hero_id, st_data, [node_cfg], fx, carry, float(node_cfg.get("statScale", 1.0)) * maxf(0.1, fx.enemy_atk_mult()), used_revive)
 
-func _init_combat(hero_id: String, st_data: Dictionary, wave_list: Array, mut: String, carry_hp: int, carry_ap: int, bl_mods: Dictionary, atk_sc: float, used_revive: bool) -> void:
+func _init_combat(hero_id: String, st_data: Dictionary, wave_list: Array, fx: RunEffects, carry: Dictionary, atk_sc: float, used_revive: bool) -> void:
 	change_state(State.BATTLE_INIT)
 	var loaded: Dictionary = CombatFormula.load_hero_combat_stats(_autoload("DataManager"), _autoload("InventoryManager"), hero_id)
-	hero_data = SkillEffects.hero_with_loadout(loaded["hero"], hero_id); player_stats = CombatFormula.apply_blessing_modifiers(loaded["stats"], bl_mods)
-	stage_data = st_data; stage_mutator = mut; enemy_atk_scale = atk_sc
-	player_max_hp = int(player_stats["maxHp"]); player_hp = player_max_hp if carry_hp < 0 else clampi(carry_hp, 1, player_max_hp)
-	player_max_ap = int(player_stats["maxAp"]); player_ap = int(player_stats["startAp"]) if carry_ap < 0 else clampi(carry_ap, 0, player_max_ap)
+	hero_data = SkillEffects.hero_with_loadout(loaded["hero"], hero_id); player_stats = CombatFormula.apply_blessing_modifiers(loaded["stats"], fx.mods())
+	stage_data = st_data; run_fx = fx; stage_mutator = fx.mutator; enemy_atk_scale = atk_sc
+	player_max_hp = int(player_stats["maxHp"]); player_hp = player_max_hp if int(carry.get("hp", -1)) < 0 else clampi(int(carry["hp"]), 1, player_max_hp)
+	player_max_ap = int(player_stats["maxAp"]); player_ap = int(player_stats["startAp"]) if int(carry.get("ap", -1)) < 0 else clampi(int(carry["ap"]), 0, player_max_ap)
 	_stunned = {"player": false, "enemy": false}; _statuses = {"player": [], "enemy": []}; _buffs = []; karma = KarmaCombat.create(hero_data)
-	revive_used = used_revive; _flags["committed"] = false; waves = wave_list; wave_index = 0; _spawn_wave(0)
+	revive_used = used_revive; _flags["committed"] = false; waves = wave_list; wave_index = 0; _spawn_wave(0); RunCarry.restore(self, carry)
 	_autoload("EventBus").emit_signal("unit_hp_changed", true, player_hp, player_max_hp)
 	_autoload("EventBus").emit_signal("player_ap_changed", player_ap, player_max_ap)
 	is_player_turn = true; _enter_turn_start()
@@ -157,9 +159,7 @@ func _enter_turn_start() -> void:
 	change_state(State.TURN_START); _tick_active_statuses()
 	if karma != null: karma.on_turn_start(is_player_turn)
 	if is_player_turn: SkillEffects.tick_buffs(player_stats, _buffs)
-	if is_player_turn and stage_mutator == "POISON_MIASMA" and player_hp > 1 and not bool(_flags.get("reviveGrace", false)):
-		player_hp = maxi(1, player_hp - maxi(1, roundi(float(player_max_hp) * 0.05)))
-		_autoload("EventBus").emit_signal("unit_hp_changed", true, player_hp, player_max_hp)
+	if not bool(_flags.get("reviveGrace", false)): run_fx.fire("turn_start", self, {"player": is_player_turn})   # the turn right after a revive is spared
 	_flags["reviveGrace"] = false
 	if player_hp <= 0 or enemy_hp <= 0: _enter_post_action_check(); return
 	var key: String = "player" if is_player_turn else "enemy"

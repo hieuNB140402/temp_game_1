@@ -144,7 +144,7 @@ func _battle(tag: String, vp: Vector2, safe: Rect2, expedition: bool) -> void:
 		pause.close()
 		await _wait(10)
 		hud.get("_exp_overlay").call("_open_blessing_picker", "NORMAL", false)
-		await _wait(15)
+		await _wait(45)   # the cards slide up (about 0.4 s)
 		_check(hud.get("_exp_overlay") as Node, safe, "%s battle/blessing" % tag)
 	else:
 		for st: int in [BattleFSM.State.BATTLE_VICTORY, BattleFSM.State.BATTLE_DEFEAT]:

@@ -16,13 +16,10 @@ static func on_parry(fsm: BattleFSM, outcome: String) -> void:
 	var refl: Dictionary = SkillEffects.parry_reflect(fsm._buffs)
 	if not refl.is_empty(): (fsm._statuses["enemy"] as Array).append(refl)
 	var k: KarmaCombat = fsm.karma
-	fsm._set_player_ap(fsm.player_ap + (2 if is_perf else 1) + int(fsm.player_stats.get("parryBonusAp", 0)) + (k.parry_ap_bonus() if k != null else 0))
+	fsm._set_player_ap(fsm.player_ap + (2 if is_perf else 1) + (k.parry_ap_bonus() if k != null else 0))
 	fsm._damage_enemy_break(BattleFSM.PERFECT_PARRY_BREAK_DAMAGE if is_perf else BattleFSM.PARRY_BREAK_DAMAGE)
-	if is_perf:
-		fsm._strip_enemy_shield(1)
-		if fsm.stage_mutator == "POISON_MIASMA": (fsm._statuses["player"] as Array).clear()
-	var heal_pct: float = float(fsm.player_stats.get("parryHealPct", 0.0)) + (0.05 if (is_perf and fsm.stage_mutator == "POISON_MIASMA") else 0.0)
-	if heal_pct > 0.0: fsm._heal_player(maxi(1, roundi(float(fsm.player_max_hp) * heal_pct)))
+	if is_perf: fsm._strip_enemy_shield(1)
+	fsm.run_fx.fire("parry", fsm, {"perfect": is_perf})   # Blessings (heal, AP) and mutators (Poison Miasma: a perfect parry cleanses and heals)
 	if k != null:
 		var reflected: int = k.on_parry(fsm)
 		if reflected > 0:

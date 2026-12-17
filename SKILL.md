@@ -21,7 +21,7 @@
 - `res://autoload/` -> `DataManager.gd`, `SaveManager.gd`, `RetentionSystem.gd`, `InventoryManager.gd`, `EventBus.gd`, `SafeArea.gd`, `MonetizationManager.gd`, `AudioManager.gd`, `ExpeditionManager.gd`, `SkillTreeManager.gd`
 - `res://data/` -> `heroes.json`, `skills.json`, `enemies.json`, `equipment.json`, `lootboxes.json`, `stages.json`, `quests.json`, `expedition.json`
 - `res://scenes/home/` -> Main hub, Daily Login, AFK Chest, Shop/Lootbox, Hero/Gear, Modes (Greed Dungeon)
-- `res://scenes/battle/` -> `BattleScene.tscn`, `BattleFSM.gd`, `TimingController.gd`, `CombatFormula.gd`, `UnitActor.tscn`, `BattleJuiceController.gd`, `BattleHUD.gd`, `ExpeditionOverlay.gd`
+- `res://scenes/battle/` -> `BattleScene.tscn`, `BattleFSM.gd`, `TimingController.gd`, `CombatFormula.gd`, `UnitActor.tscn`, `BattleJuiceController.gd`, `BattleHUD.gd`, `ExpeditionOverlay.gd`, `RunEffects.gd`, `RunCarry.gd`, `RewardSheet.gd`, `LootFly.gd`
 - `res://scenes/ui/` -> Reusable UI components (`FloatingText`, `ItemSlot`)
 - `res://assets/` -> `sprites/` (Pixel Art PNGs), `shaders/`, `audio/`
 
@@ -32,4 +32,5 @@ Before modifying or creating any feature, ALWAYS read the corresponding spec fil
 - JSON schemas, Save Data fields, EventBus signals -> `docs/ai_specs/03_data_and_signals.md`
 - Pixel Art character poses, Tweens, Shaders, Hit-stop, Audio cues -> `docs/ai_specs/04_ai_asset_and_juice.md`
 - Android release readiness (build, signing, Play policy, performance budgets) -> `docs/release_checklist_android.md`
+- Expedition run effects (Blessings, contract, mutators; later Relics, Curses), the hero's state carried between nodes, the reward step after a node -> `docs/ai_specs/06_run_effects.md`
 - What is still not done (overhaul phases, open questions, performance, stubs) -> `docs/TODO.md`

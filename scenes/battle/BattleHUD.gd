@@ -255,7 +255,7 @@ func _update_victory_modal() -> void:
 	var cleared: Dictionary = get_tree().root.get_node("SaveManager").get("data").get("progression", {}).get("clearedStages", {})
 	var em: Node = get_tree().root.get_node_or_null("ExpeditionManager")
 	var bonus: Dictionary = em.get("bonus_loot") if (em != null and bool(em.get("active_run"))) else {}
-	loot_summary_lbl.text = ThemeHelper.format_victory_summary(fsm.stage_data, cleared, _double_loot_claimed, bonus)
+	loot_summary_lbl.text = ThemeHelper.format_victory_summary(fsm.stage_data, cleared, _double_loot_claimed, bonus, ExpeditionOverlay.run_line(em))
 	double_loot_btn.text = "x2 LOOT + BONUS GEAR [WATCH AD]" if _is_online() else "x2 LOOT (OFFLINE)"
 	double_loot_btn.disabled = _double_loot_claimed or not _is_online()
 func _trigger_rewarded_ad(purpose: String) -> void:

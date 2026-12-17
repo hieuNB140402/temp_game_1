@@ -168,6 +168,15 @@ func get_expedition_contracts() -> Array:
 	return _expedition_raw.get("contracts", [])
 
 
+## A stage mutator's run effect (bonuses and triggers, see RunEffects), or {} for NONE or an unknown id.
+func get_mutator(id: String) -> Dictionary:
+	_ensure_loaded()
+	for m: Variant in _expedition_raw.get("mutators", []):
+		if typeof(m) == TYPE_DICTIONARY and str((m as Dictionary).get("id", "")) == id:
+			return m as Dictionary
+	return {}
+
+
 func _load_indexed(
 	file_name: String,
 	root_key: String,

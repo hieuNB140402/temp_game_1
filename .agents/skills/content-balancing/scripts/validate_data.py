@@ -20,6 +20,11 @@ MANDATORY_SFX = (
 VALID_SLOTS = {"WEAPON", "ARMOR", "RING", "TALISMAN"}
 VALID_RARITIES = {"COMMON", "RARE", "EPIC"}
 VALID_MUTATORS = {"NONE", "POISON_MIASMA", "BLIND_FOG"}
+# RunEffects (scenes/battle/RunEffects.gd): the events a trigger can listen to, and the actions it can take.
+EFFECT_EVENTS = {"turn_start", "parry"}
+EFFECT_ACTIONS = {"loseMaxHpPct", "healMaxHpPct", "gainAp", "cleanse"}
+EFFECT_FILTERS = {"on", "side", "perfect"}
+EFFECT_BONUS_KEYS = {"atkPct", "defPct", "maxHpPct", "critRate", "critDamage", "parryWindowMs", "breakMult", "lifestealRatio"}
 VALID_NODE_TYPES = {"BATTLE", "EVENT", "REST"}
 
 
@@ -151,6 +156,15 @@ def validate(data_dir: Path, assets_dir: Path | None) -> List[str]:
         check_keys(bl, ["id", "name", "rarity", "desc", "bonuses"], bctx, errors)
         if bl.get("rarity") not in VALID_RARITIES:
             errors.append(f"[{bctx}] invalid rarity '{bl.get('rarity')}'")
+        validate_effect(bl, bctx, errors)
+    mut_ids = set()
+    for mu in exp_doc.get("mutators", []):
+        mctx = f"expedition.mutator:{mu.get('id', '?')}"
+        check_keys(mu, ["id", "name", "desc", "bonuses", "triggers"], mctx, errors)
+        mut_ids.add(mu.get("id"))
+        validate_effect(mu, mctx, errors)
+    for mid in sorted(VALID_MUTATORS - {"NONE"} - mut_ids):
+        errors.append(f"[expedition.mutators] mutator '{mid}' has no entry")
     for ct in exp_doc.get("contracts", []):
         cctx = f"expedition.contract:{ct.get('id', '?')}"
         check_keys(ct, ["id", "name", "desc"], cctx, errors)
@@ -170,6 +184,25 @@ def validate(data_dir: Path, assets_dir: Path | None) -> List[str]:
     validate_audio(data_dir, hero_ids, skill_ids, errors)
     validate_karma(heroes_doc, skills_doc, errors)
     return errors
+
+
+def validate_effect(eff, ctx, errors):
+    """A run effect (blessing, mutator): known stat bonus keys and well-formed triggers."""
+    for k in (eff.get("bonuses") or {}):
+        if k not in EFFECT_BONUS_KEYS:
+            errors.append(f"[{ctx}] unknown bonus '{k}'")
+    for i, tr in enumerate(eff.get("triggers", [])):
+        tctx = f"{ctx}.trigger[{i}]"
+        if tr.get("on") not in EFFECT_EVENTS:
+            errors.append(f"[{tctx}] unknown event '{tr.get('on')}'")
+        acts = [k for k in tr if k not in EFFECT_FILTERS]
+        if not acts:
+            errors.append(f"[{tctx}] trigger does nothing")
+        for k in acts:
+            if k not in EFFECT_ACTIONS:
+                errors.append(f"[{tctx}] unknown action '{k}'")
+        if "side" in tr and tr["side"] not in ("player", "enemy"):
+            errors.append(f"[{tctx}] side must be player or enemy")
 
 
 KARMA_STANCES = {"ASH", "INFERNO", "PURGATORY", "REALM"}

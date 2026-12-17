@@ -6,6 +6,8 @@ const GREED_ENEMIES: Array[String] = [
 	"enemy_iron_flagellant", "enemy_obsidian_arbalest", "enemy_choir_inquisitor", "enemy_cathedral_warden",
 ]
 
+const ELITE_STONES: int = 4
+
 var active_run: bool = false
 var mode: String = "STAGE" # "STAGE" | "GREED"
 var chapter: int = 1
@@ -16,6 +18,8 @@ var nodes: Array = []
 var node_index: int = 0
 var persistent_hp: int = -1
 var persistent_ap: int = -1
+var hero_carry: Dictionary = {}   # RunCarry.capture of the last cleared node (statuses, buffs, stance...); HP and AP live in persistent_hp / persistent_ap
+var battles_cleared: int = 0
 var second_wind_used: bool = false
 var elite_take_two_used: bool = false
 var contract_prompted_for_node: int = -1
@@ -64,6 +68,8 @@ func start_greed_dungeon() -> void:
 func _reset_common_run_state() -> void:
 	persistent_hp = -1
 	persistent_ap = -1
+	hero_carry = {}
+	battles_cleared = 0
 	second_wind_used = false
 	elite_take_two_used = false
 	contract_prompted_for_node = -1
@@ -96,11 +102,17 @@ func is_final_node() -> bool:
 	return mode == "STAGE" and node_index >= nodes.size() - 1
 
 
-func record_battle_clear(saved_hp: int, saved_ap: int) -> Dictionary:
+## A battle node is won. `carry` is RunCarry.capture of the fight; it goes into the next node. Elite loot (Hell Ember, +4 Upgrade Stones)
+## goes into the bag (bonus_loot), paid with the stage at the end of the run and lost with it on a defeat.
+func record_battle_clear(saved_hp: int, saved_ap: int, carry: Dictionary = {}) -> Dictionary:
 	persistent_hp = maxi(1, saved_hp)
 	persistent_ap = maxi(0, saved_ap)
+	hero_carry = carry.duplicate(true)
+	hero_carry.erase("hp"); hero_carry.erase("ap")
+	battles_cleared += 1
 	if mode == "STAGE" and str(get_current_node().get("role", "")) == "ELITE":
 		bonus_loot["hellEmber"] = int(bonus_loot.get("hellEmber", 0)) + int((DataManager.get_ember_drops() as Dictionary).get("eliteNode", 0))
+		bonus_loot["upgradeStones"] = int(bonus_loot["upgradeStones"]) + ELITE_STONES
 	var contract_epic: bool = false
 	if not active_contract.is_empty():
 		var base_r: Dictionary = stage_data.get("rewards", {})
@@ -181,21 +193,42 @@ func set_active_contract(contract_id: String) -> void:
 			return
 
 
+## Blessings, the contract and the mutator of this run as one effect list (stat bonuses and battle triggers).
+func run_effects() -> RunEffects:
+	return RunEffects.build(active_blessings, active_contract, mutator)
+
+
 func compute_blessing_modifiers() -> Dictionary:
-	var mods: Dictionary = {
-		"atkPct": 0.0, "defPct": 0.0, "maxHpPct": 0.0, "critRate": 0.0, "critDamage": 0.0,
-		"parryWindowMs": -int(active_contract.get("parryPenaltyMs", 0)),
-		"breakMult": 0.0, "lifestealRatio": 0.0, "parryBonusAp": 0, "parryHealPct": 0.0,
+	return run_effects().mods()
+
+
+## HP, AP and the rest of the hero's state for the next node ({} on the first).
+func carry_for_next_node() -> Dictionary:
+	var c: Dictionary = hero_carry.duplicate(true)
+	if persistent_hp >= 0: c["hp"] = persistent_hp
+	if persistent_ap >= 0: c["ap"] = persistent_ap
+	return c
+
+
+## What the bag shows: the stage reward shared over its battle nodes (the cleared share) plus the run's bonus loot; in Greed, the pot.
+func bag_totals() -> Dictionary:
+	if mode == "GREED":
+		return {"gold": int(greed_pot["gold"]), "upgradeStones": int(greed_pot["upgradeStones"]), "gems": int(greed_pot["gems"])}
+	var r: Dictionary = stage_data.get("rewards", {}) as Dictionary
+	var n: int = maxi(1, battle_node_count())
+	var share: float = float(mini(battles_cleared, n)) / float(n)
+	return {
+		"gold": roundi(float(r.get("gold", 0)) * share) + int(bonus_loot.get("gold", 0)),
+		"upgradeStones": roundi(float(r.get("upgradeStones", 0)) * share) + int(bonus_loot.get("upgradeStones", 0)),
+		"gems": 0,
 	}
-	for bl: Dictionary in active_blessings:
-		var b: Dictionary = bl.get("bonuses", {})
-		for k: Variant in b.keys():
-			var ks: String = str(k)
-			if ks in ["parryWindowMs", "parryBonusAp"]:
-				mods[ks] = int(mods.get(ks, 0)) + int(b[k])
-			else:
-				mods[ks] = float(mods.get(ks, 0.0)) + float(b[k])
-	return mods
+
+
+func battle_node_count() -> int:
+	var n: int = 0
+	for nd: Variant in nodes:
+		if str((nd as Dictionary).get("type", "BATTLE")) == "BATTLE": n += 1
+	return n
 
 
 func apply_campfire(max_hp: int, max_ap: int, overcharge: bool) -> Dictionary:

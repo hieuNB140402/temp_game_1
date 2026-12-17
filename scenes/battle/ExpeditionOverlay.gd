@@ -1,14 +1,20 @@
 class_name ExpeditionOverlay
 extends Control
 ## Roguelite 5-7 Node Expedition & Greed Dungeon UI coordinator (Blessings, Events, Blood Contracts, Greed Pot & Ads).
+## A won node is one quick step: the loot flies into the bag on the strip (LootFly), the Blessing cards slide up (RewardSheet), a tap
+## goes on to the next node, where the hero arrives with everything it carried (RunCarry). The run summary is the HUD's victory card.
 
 const Builder = preload("res://scenes/battle/ExpeditionModalBuilder.gd")
+const ThemeHelper = preload("res://scenes/battle/BattleThemeHelper.gd")
 
 var _hud: CanvasLayer
 var _fsm: BattleFSM
 var _hero_id: String = "hero_ronin"
 var _strip_panel: PanelContainer
 var _strip_lbl: Label
+var _bag: Dictionary = {}
+var _sheet: RewardSheet
+var _entered: bool = false   # a node was fought this run: the next enemy walks in
 var _backdrop: ColorRect
 var _title_lbl: Label
 var _sub_lbl: Label
@@ -26,8 +32,11 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var shell: Dictionary = Builder.build_shell(self)
-	_strip_panel = shell["stripPanel"]; _strip_lbl = shell["stripLbl"]; _backdrop = shell["backdrop"]
+	_strip_panel = shell["stripPanel"]; _strip_lbl = shell["stripLbl"]; _bag = shell["bag"]; _backdrop = shell["backdrop"]
 	_title_lbl = shell["title"]; _sub_lbl = shell["sub"]; _btn_box = shell["btnBox"]
+	_strip_panel.z_index = 10   # the bag stays bright above the sheet's dim
+	_sheet = RewardSheet.new(); _sheet.name = "RewardSheet"; add_child(_sheet)
+	_sheet.picked.connect(_on_pick_blessing); _sheet.ad_requested.connect(_request_ad)
 	var bus: Node = get_tree().root.get_node_or_null("EventBus")
 	if bus != null:
 		bus.connect("ad_reward_granted", _on_ad_reward_granted)
@@ -38,13 +47,14 @@ func setup(hud: CanvasLayer, fsm: BattleFSM) -> void:
 	_hud = hud; _fsm = fsm
 
 func begin_or_resume_expedition(hero_id: String) -> void:
-	_hero_id = hero_id; refresh_strip(); _enter_current_node()
+	_hero_id = hero_id; _entered = false; refresh_strip(); _enter_current_node()
 
 func refresh_strip() -> void:
 	var em: Node = _em()
 	if em == null or not bool(em.get("active_run")): _strip_panel.visible = false; return
 	_strip_panel.visible = true
 	_strip_lbl.text = Builder.format_strip_text(em)
+	Builder.refresh_bag(_bag, em)
 
 func _enter_current_node() -> void:
 	var em: Node = _em()
@@ -62,29 +72,61 @@ func _enter_current_node() -> void:
 		else: _launch_battle_node(node)
 
 func _launch_battle_node(node: Dictionary) -> void:
-	_backdrop.visible = false
+	_backdrop.visible = false; _sheet.dismiss()
 	var em: Node = _em()
-	var atk_mult: float = float((em.get("active_contract") as Dictionary).get("enemyAtkMult", 1.0))
-	_fsm.start_expedition_node(
-		_hero_id, em.get("stage_data"), node, str(em.get("mutator")),
-		int(em.get("persistent_hp")), int(em.get("persistent_ap")),
-		em.call("compute_blessing_modifiers"), atk_mult, bool(em.get("second_wind_used"))
-	)
+	_fsm.start_expedition_node(_hero_id, em.get("stage_data"), node, em.call("run_effects"), em.call("carry_for_next_node"), bool(em.get("second_wind_used")))
 	if _hud != null and _hud.has_method("sync_combat_actors"): _hud.call("sync_combat_actors")
 	refresh_strip()
+	if _entered: _enemy_walks_in()
+	_entered = true
+
+## The next enemy comes in from the right instead of popping up where the last one fell.
+func _enemy_walks_in() -> void:
+	var ea: Node2D = _hud.get("enemy_actor") as Node2D if _hud != null else null
+	if ea == null: return
+	var vr: CanvasItem = ea.get("visual_root") as CanvasItem
+	if vr != null: vr.modulate.a = 1.0   # the fallen enemy's fade is not the new one's
+	var home: Vector2 = ea.position
+	ea.position = home + Vector2(420.0, 0.0); ea.modulate.a = 0.0
+	var tw: Tween = ea.create_tween().set_parallel()
+	tw.tween_property(ea, "position", home, 0.42).set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
+	tw.tween_property(ea, "modulate:a", 1.0, 0.2)
 
 func handle_battle_victory() -> bool:
 	var em: Node = _em()
 	if em == null or not bool(em.get("active_run")): return false
-	var rec: Dictionary = em.call("record_battle_clear", _fsm.player_hp, _fsm.player_ap)
+	var before: Dictionary = em.call("bag_totals"); var ember0: int = int((em.get("bonus_loot") as Dictionary).get("hellEmber", 0))
+	var rec: Dictionary = em.call("record_battle_clear", _fsm.player_hp, _fsm.player_ap, RunCarry.capture(_fsm))
 	var role: String = str((em.call("get_current_node") as Dictionary).get("role", "NORMAL"))
-	if str(em.get("mode")) == "STAGE" and role == "ELITE":
-		get_tree().root.get_node("SaveManager").call("add_currency", "upgradeStones", 4, true)
+	var epic: bool = bool(rec.get("guaranteedEpic", false))
 	refresh_strip()
-	if str(em.get("mode")) == "GREED": _show_greed_clear_modal(bool(rec.get("guaranteedEpic", false))); return true
-	if bool(em.call("is_final_node")): return false
-	_open_blessing_picker(role, bool(rec.get("guaranteedEpic", false)))
+	if str(em.get("mode")) == "STAGE" and bool(em.call("is_final_node")): return false   # the HUD's victory card is the run summary
+	var ember: int = int((em.get("bonus_loot") as Dictionary).get("hellEmber", 0)) - ember0
+	if _hud != null: ThemeHelper.set_banner(_hud.get("state_banner_bg"), _hud.get("state_banner"), "NODE CLEARED", Color(1.0, 0.88, 0.5), Color(0.78, 0.58, 0.24), true)
+	_fly_loot(before, em.call("bag_totals"), ember)
+	if str(em.get("mode")) == "GREED": get_tree().create_timer(0.6).timeout.connect(func() -> void: _show_greed_clear_modal(epic)); return true
+	get_tree().create_timer(0.35).timeout.connect(func() -> void: _open_blessing_picker(role, epic))   # the cards come up while the loot is still flying
 	return true
+
+func _fly_loot(before: Dictionary, after: Dictionary, ember: int) -> void:
+	var items: Array[Dictionary] = []
+	for it: Array in [["gold", "coin", "GOLD"], ["upgradeStones", "stone", "STONES"], ["gems", "gem", "GEMS"]]:
+		items.append({"icon": it[1], "label": it[2], "amount": int(after.get(it[0], 0)) - int(before.get(it[0], 0))})
+	items.append({"icon": "", "label": "HELL EMBER", "amount": ember})
+	for k: String in ["gold", "upgradeStones", "gems"]: (_bag[k] as Label).text = str(int(before.get(k, 0)))
+	var ea: Node2D = _hud.get("enemy_actor") as Node2D if _hud != null else null
+	var inv: Transform2D = get_global_transform_with_canvas().affine_inverse()
+	var from: Vector2 = inv * (ea.get_global_transform_with_canvas().origin + Vector2(0, -140)) if ea != null else size * 0.5
+	var bag_icon: Control = _bag["bagIcon"] as Control
+	var to: Vector2 = inv * (bag_icon.get_global_transform_with_canvas() * (bag_icon.size * 0.5))
+	var landed: Array[int] = [0]
+	var total: int = 0
+	for it: Dictionary in items: total += 0 if str(it["icon"]).is_empty() or int(it["amount"]) <= 0 else clampi(ceili(float(it["amount"]) / 10.0), 2, LootFly.PER_ITEM_MAX)
+	LootFly.play(self, from, to, items, func() -> void:
+		landed[0] += 1; LootFly.jolt(bag_icon)
+		var f: float = float(landed[0]) / float(maxi(1, total))
+		for k: String in ["gold", "upgradeStones", "gems"]: (_bag[k] as Label).text = str(roundi(lerpf(float(before.get(k, 0)), float(after.get(k, 0)), f))),
+		func() -> void: refresh_strip())
 
 func handle_battle_defeat() -> bool:
 	var em: Node = _em()
@@ -99,13 +141,11 @@ func _open_blessing_picker(role: String, force_epic: bool) -> void:
 	_blessing_choices = _em().call("roll_blessing_choices", 3, _blessing_min_rarity)
 	_render_blessing_modal()
 
-func _render_blessing_modal() -> void:
-	_clear_buttons(); _backdrop.visible = true
-	var bonus_txt: String = " (+4 Upgrade Stones looted!)" if (_blessing_role == "ELITE" and str(_em().get("mode")) == "STAGE") else ""
-	_title_lbl.text = "CHOOSE A BLESSING (%d LEFT)" % _picks_remaining
-	_sub_lbl.text = "Node cleared%s! Temporary buff lasts for this expedition." % bonus_txt
+func _render_blessing_modal(fresh: bool = true) -> void:
+	_backdrop.visible = false
 	var can_take2: bool = _blessing_role == "ELITE" and not bool(_em().get("elite_take_two_used")) and _picks_remaining == 1 and _picked_ids.is_empty()
-	Builder.populate_blessings(_btn_box, _blessing_choices, _picked_ids, not _reroll_used_this_popup, can_take2, _is_online(), _on_pick_blessing, _request_ad)
+	var title: String = "CHOOSE A BLESSING" if _picks_remaining <= 1 and _picked_ids.is_empty() else (("CHOOSE %d BLESSINGS" if _picked_ids.is_empty() else "CHOOSE %d MORE") % _picks_remaining)
+	_sheet.open(title, _blessing_choices, _picked_ids, not _reroll_used_this_popup, can_take2, _is_online(), fresh)
 
 func _on_pick_blessing(blessing_id: String) -> void:
 	var em: Node = _em()
@@ -114,7 +154,8 @@ func _on_pick_blessing(blessing_id: String) -> void:
 	if hp_pct > 0.0 and int(em.get("persistent_hp")) > 0:
 		em.set("persistent_hp", int(em.get("persistent_hp")) + maxi(1, roundi(float(int(em.get("persistent_hp"))) * hp_pct)))
 	_picked_ids.append(blessing_id); _picks_remaining -= 1
-	if _picks_remaining > 0: _render_blessing_modal(); return
+	refresh_strip(); LootFly.jolt(_bag["starIcon"] as Control)
+	if _picks_remaining > 0: _render_blessing_modal(false); return
 	_step_to_next_node()
 
 func _show_event_modal(is_rest_only: bool) -> void:
@@ -168,10 +209,12 @@ func _show_greed_defeat_modal() -> void:
 	Builder.add_choice_btn(_btn_box, "ACCEPT LOSS — Leave with 50% Pot", Color(0.75, 0.38, 0.42), 98.0, false, func() -> void: em.call("claim_greed_pot", false); _hud.call("_return_home_or_restart"))
 
 func _step_to_next_node() -> void:
-	_backdrop.visible = false; _em().call("advance_to_next_node"); _enter_current_node()
+	if _pending_ad.begins_with("blessing_"): _pending_ad = ""   # a late reroll / take-two reward must not reopen the cards on the next node
+	_backdrop.visible = false; _sheet.dismiss(); _em().call("advance_to_next_node"); _enter_current_node()
 
 func _request_ad(placement: String) -> void:
 	_pending_ad = placement
+	if placement.begins_with("blessing_"): _sheet.hold(true)   # no pick while the ad plays (the mock ad on PC leaves the cards tappable)
 	var mon: Node = get_tree().root.get_node_or_null("MonetizationManager")
 	if mon != null: mon.call("show_rewarded_ad", placement)
 	else: _on_ad_reward_granted(placement)
@@ -179,15 +222,15 @@ func _request_ad(placement: String) -> void:
 func _on_ad_reward_granted(placement_id: String) -> void:
 	if placement_id != _pending_ad: return
 	_pending_ad = ""
-	if placement_id == "blessing_reroll": _reroll_used_this_popup = true; _blessing_choices = _em().call("roll_blessing_choices", 3, _blessing_min_rarity); _render_blessing_modal()
-	elif placement_id == "blessing_take_two": _em().set("elite_take_two_used", true); _picks_remaining = 2; _render_blessing_modal()
+	if placement_id == "blessing_reroll": _reroll_used_this_popup = true; _blessing_choices = _em().call("roll_blessing_choices", 3, _blessing_min_rarity); _render_blessing_modal(false)
+	elif placement_id == "blessing_take_two": _em().set("elite_take_two_used", true); _picks_remaining = 2; _render_blessing_modal(false)
 	elif placement_id == "campfire_overcharge":
 		var st: Dictionary = _current_hero_stats()
 		_em().call("apply_campfire", int(st["maxHp"]), int(st["maxAp"]), true); _step_to_next_node()
 	elif placement_id == "greed_insurance": _em().call("claim_greed_pot", true); _hud.call("_return_home_or_restart")
 
 func _on_ad_failed_or_closed(placement_id: String) -> void:
-	if placement_id == _pending_ad: _pending_ad = ""
+	if placement_id == _pending_ad: _pending_ad = ""; _sheet.hold(false)
 
 func _current_hero_stats() -> Dictionary:
 	var loaded: Dictionary = CombatFormula.load_hero_combat_stats(get_tree().root.get_node("DataManager"), get_tree().root.get_node("InventoryManager"), _hero_id)
@@ -199,6 +242,11 @@ func _clear_buttons() -> void:
 func _is_online() -> bool:
 	var mon: Node = get_tree().root.get_node_or_null("MonetizationManager")
 	return true if mon == null else bool(mon.call("is_online"))
+
+## The run part of the victory card (the one summary of an expedition): nodes cleared and Blessings gathered.
+static func run_line(em: Node) -> String:
+	if em == null or not bool(em.get("active_run")) or str(em.get("mode")) != "STAGE": return ""
+	return "\n\nRun: %d nodes  •  %d Blessings" % [(em.get("nodes") as Array).size(), (em.get("active_blessings") as Array).size()]
 
 func _em() -> Node:
 	return get_tree().root.get_node_or_null("ExpeditionManager")

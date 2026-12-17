@@ -18,13 +18,35 @@ static func build_shell(host: Control) -> Dictionary:
 	strip_panel.offset_top = 356.0; strip_panel.offset_bottom = 396.0
 	strip_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	strip_panel.visible = false
-	strip_panel.add_theme_stylebox_override("panel", PixelKinds.tinted(Color(0.06, 0.06, 0.09, 0.92), Color(0.54, 0.44, 0.28), 2))
+	var strip_box: PixelBox = PixelKinds.tinted(Color(0.06, 0.06, 0.09, 0.92), Color(0.54, 0.44, 0.28), 2); PixelKinds.margins(strip_box, 16, 0)
+	strip_panel.add_theme_stylebox_override("panel", strip_box)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	strip_panel.add_child(row)
 	var strip_lbl := Label.new()
-	strip_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	strip_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	strip_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	strip_lbl.clip_text = true
 	strip_lbl.add_theme_font_size_override("font_size", 19)
 	strip_lbl.add_theme_color_override("font_color", Color(0.95, 0.88, 0.70))
-	strip_panel.add_child(strip_lbl)
+	row.add_child(strip_lbl)
+	var bag: Dictionary = {}   # the run's bag: blessings held, and the loot the kills sent flying into it
+	for part: Array in [["star", "blessings", Color(1.0, 0.86, 0.5)], ["bag", "", Color.WHITE], ["coin", "gold", UiTokens.GOLD_LIGHT], ["stone", "upgradeStones", Color(0.72, 0.86, 1.0)], ["gem", "gems", Color(0.62, 0.95, 1.0)]]:
+		var ic: TextureRect = UiKit.icon_rect(str(part[0]), 48 if str(part[0]) == "bag" else 24)
+		ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		ic.pivot_offset = ic.custom_minimum_size * 0.5
+		row.add_child(ic)
+		bag[str(part[0]) + "Icon"] = ic
+		if str(part[1]).is_empty():
+			continue
+		var n := Label.new()
+		n.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		UiTokens.style(n, "number", part[2] as Color)
+		n.add_theme_font_size_override("font_size", 30)
+		n.custom_minimum_size = Vector2(0, 40)
+		row.add_child(n)
+		bag[str(part[1])] = n
 	host.add_child(strip_panel)
 
 	var backdrop := ColorRect.new()
@@ -64,44 +86,28 @@ static func build_shell(host: Control) -> Dictionary:
 	btn_box.alignment = BoxContainer.ALIGNMENT_CENTER
 	btn_box.add_theme_constant_override("separation", 14)
 	root_vbox.add_child(btn_box)
-	return {"stripPanel": strip_panel, "stripLbl": strip_lbl, "backdrop": backdrop, "title": title_lbl, "sub": sub_lbl, "btnBox": btn_box}
+	return {"stripPanel": strip_panel, "stripLbl": strip_lbl, "bag": bag, "backdrop": backdrop, "title": title_lbl, "sub": sub_lbl, "btnBox": btn_box}
 
 
 static func format_strip_text(em: Node) -> String:
-	var bl_cnt: int = (em.get("active_blessings") as Array).size()
 	if str(em.get("mode")) == "GREED":
-		var pot: Dictionary = em.get("greed_pot")
-		return "GREED FLOOR %d (x%.1f)  •  Pot: %dG / %dS  •  Blessings: %d" % [
-			int(em.get("greed_floor")), float(em.get("greed_mult")), int(pot.get("gold", 0)), int(pot.get("upgradeStones", 0)), bl_cnt
-		]
+		return "GREED FLOOR %d  (x%.1f)" % [int(em.get("greed_floor")), float(em.get("greed_mult"))]
 	var cur: Dictionary = em.call("get_current_node")
 	var tag: String = str(cur.get("role", cur.get("type", "NODE")))
 	var mut: String = str(em.get("mutator"))
 	var mut_txt: String = "" if mut == "NONE" else ("  •  [%s]" % mut.replace("_", " "))
 	var ct_txt: String = "" if (em.get("active_contract") as Dictionary).is_empty() else "  •  [PACT]"
-	return "NODE %d/%d [%s]  •  Blessings: %d%s%s" % [
-		int(em.get("node_index")) + 1, maxi(1, (em.get("nodes") as Array).size()), tag, bl_cnt, mut_txt, ct_txt
-	]
+	return "NODE %d/%d [%s]%s%s" % [int(em.get("node_index")) + 1, maxi(1, (em.get("nodes") as Array).size()), tag, mut_txt, ct_txt]
 
 
-static func populate_blessings(box: VBoxContainer, choices: Array[Dictionary], picked_ids: Array[String], can_reroll: bool, can_take2: bool, online: bool, on_pick: Callable, on_ad: Callable) -> void:
-	for bl: Dictionary in choices:
-		var bid: String = str(bl.get("id", ""))
-		var rar: String = str(bl.get("rarity", "COMMON"))
-		var col: Color = RARITY_COLORS.get(rar, Color.WHITE)
-		var b: Button = ThemeHelper.make_modal_button("[%s] %s\n%s" % [rar, str(bl.get("name", "")), str(bl.get("desc", ""))], col, 112.0, 23)
-		b.disabled = picked_ids.has(bid)
-		b.pressed.connect(func() -> void: on_pick.call(bid))
-		box.add_child(b)
-	var reroll_btn: Button = ThemeHelper.make_modal_button("REROLL 3 BLESSINGS [WATCH AD]" if online else "REROLL (OFFLINE)", Color(0.45, 0.88, 1.0), 96.0, 22)
-	reroll_btn.disabled = not can_reroll or not online
-	reroll_btn.pressed.connect(func() -> void: on_ad.call("blessing_reroll"))
-	box.add_child(reroll_btn)
-	if can_take2:
-		var take2: Button = ThemeHelper.make_modal_button("ELITE BONUS: TAKE 2 BLESSINGS [WATCH AD]" if online else "TAKE 2 (OFFLINE)", Color(1.0, 0.82, 0.30), 96.0, 22)
-		take2.disabled = not online
-		take2.pressed.connect(func() -> void: on_ad.call("blessing_take_two"))
-		box.add_child(take2)
+## The bag's numbers: blessings held and ExpeditionManager.bag_totals (gems only in Greed).
+static func refresh_bag(bag: Dictionary, em: Node) -> void:
+	var t: Dictionary = em.call("bag_totals")
+	(bag["blessings"] as Label).text = str((em.get("active_blessings") as Array).size())
+	for k: String in ["gold", "upgradeStones", "gems"]:
+		(bag[k] as Label).text = str(int(t.get(k, 0)))
+	var greed: bool = str(em.get("mode")) == "GREED"
+	(bag["gems"] as Label).visible = greed; (bag["gemIcon"] as Control).visible = greed
 
 
 static func add_choice_btn(box: VBoxContainer, txt: String, col: Color, min_h: float, disabled: bool, cb: Callable) -> void:

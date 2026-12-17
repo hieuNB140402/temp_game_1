@@ -179,12 +179,12 @@ static func play_windup_strike(actor: UnitActor, enemy_x: float, skill: Dictiona
 	VfxKit.later(actor, float(SkillEffects.windup_ms(skill)) / 1000.0, func() -> void: actor.play_attack_dash(enemy_x, false, str(skill.get("anim", "strike"))), false)
 
 
-static func format_victory_summary(stage_data: Dictionary, cleared: Dictionary, double_loot: bool, bonus: Dictionary) -> String:
+static func format_victory_summary(stage_data: Dictionary, cleared: Dictionary, double_loot: bool, bonus: Dictionary, run_line: String = "") -> String:
 	var rew: Dictionary = CombatFormula.compute_victory_rewards(stage_data, cleared, double_loot, bonus)
 	var key_line: String = ("\nKeys: +%d" % int(rew["standardKeys"])) if int(rew.get("standardKeys", 0)) > 0 else ""
 	var gear_line: String = "\nBonus Gear Chest: +1!" if double_loot else ""
 	var ember_line: String = ("\nHell Ember: +%d" % int(rew["hellEmber"])) if int(rew.get("hellEmber", 0)) > 0 else ""
-	return "Gold: +%d\nStones: +%d\nGems: +%d%s%s%s" % [int(rew["gold"]), int(rew["upgradeStones"]), int(rew["gems"]), ember_line, key_line, gear_line]
+	return "Gold: +%d\nStones: +%d\nGems: +%d%s%s%s%s" % [int(rew["gold"]), int(rew["upgradeStones"]), int(rew["gems"]), ember_line, key_line, gear_line, run_line]
 
 
 static func build_ap_orbs(container: HBoxContainer, max_ap: int) -> Array[Panel]:

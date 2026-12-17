@@ -1,0 +1,63 @@
+# 06 — Run effects, the hero's carried state and the reward step
+
+Phase 3 of the UI/UX overhaul (Task 15.7). Owner decisions of 2026-12-17: one quick reward step after every won node; everything
+on the hero carries from node to node; a node change counts as a turn; elite loot goes into the bag.
+
+## 1. Run effects (`scenes/battle/RunEffects.gd`)
+
+Everything that changes a fight from outside the hero is one list of effects. Today the sources are the expedition's Blessings
+(`BLESSING`), the Blood Contract (`CONTRACT`) and the stage mutator (`MUTATOR`). Relics, Curses and new mutators plug in by adding
+an entry with their own `source`; BattleFSM and PlayerActionResolver only call `run_fx.fire(...)`.
+
+- Built by `RunEffects.build(blessings, contract, mutator_id)`. `ExpeditionManager.run_effects()` builds the run's list;
+  `BattleFSM.start_battle` builds one with the stage mutator only. `ExpeditionManager.compute_blessing_modifiers()` is now `run_effects().mods()`.
+- **`bonuses`**: stat changes, summed by `mods()` and applied by `CombatFormula.apply_blessing_modifiers`. Keys: `atkPct`, `defPct`,
+  `maxHpPct`, `critRate`, `critDamage`, `parryWindowMs` (int), `breakMult`, `lifestealRatio`. The contract adds `parryWindowMs = -parryPenaltyMs`.
+- **`enemyAtkMult`**: multiplied over all effects (`enemy_atk_mult()`), with the node's `statScale`.
+- **`triggers`**: `[{"on": <event>, <filters>, <actions>}]`. Matching triggers are summed and applied once (two heals show as one number).
+  - Events: `turn_start` (info `player: bool`; filter `side: "player" | "enemy"`), `parry` (info `perfect: bool`; filter `perfect: true`).
+  - Actions: `loseMaxHpPct` (never below 1 HP), `healMaxHpPct`, `gainAp`, `cleanse` (the hero's statuses).
+  - FSM call sites: `_enter_turn_start` fires `turn_start` (not on the turn right after a revive), `PlayerActionResolver.on_parry` fires `parry`.
+- Data (`data/expedition.json`): the parry Blessings use triggers (`bl_ember_parry`, `bl_surging_spirit`, `bl_infernal_aegis`);
+  `mutators[]` holds `POISON_MIASMA` (turn-start drain 5%, a perfect parry cleanses and heals 5%) and `BLIND_FOG` (no battle effect yet).
+  `DataManager.get_mutator(id)`. The old stat keys `parryBonusAp` / `parryHealPct` are gone.
+- `validate_data.py` checks bonus keys, trigger events, filters and actions, and that every stage mutator has an entry.
+- To add an event: fire it from the FSM / resolver at the right moment, add it to `RunEffects.EVENTS` and `EFFECT_EVENTS` in the validator.
+  To add an action: sum and apply it in `fire` / `_apply`, add it to `EFFECT_ACTIONS`.
+
+## 2. The hero's carried state (`scenes/battle/RunCarry.gd`)
+
+- `RunCarry.capture(fsm)` at a node win: HP, AP, the hero's statuses (burn, bleed... with `duration`), self buffs (with `turns`,
+  `atkDelta`, `parryDelta`), a stun, and for a karma hero the stance, fire shield (`shield`, `shield_turns`), `realm_turns`, `body_turns`.
+- `ExpeditionManager.record_battle_clear(hp, ap, carry)` keeps it in `hero_carry` (HP / AP stay in `persistent_hp` / `persistent_ap`,
+  which campfire, altar and merchant change). `carry_for_next_node()` merges them; `_reset_common_run_state` (new run, retry) drops it.
+- `BattleFSM.start_expedition_node(hero, stage, node, fx: RunEffects, carry, used_revive)` → `_init_combat` builds fresh stats from
+  gear + `fx.mods()`, spawns the enemy, then `RunCarry.restore` puts the state back (a buff's stat change is re-applied once) before the first turn.
+- **A node change is the hero's next turn:** the first turn of the new node ticks as any turn does (a bleed bites, buffs and the shield
+  count down by one; a shield with 1 turn left ends). Nobody gains or loses a turn by changing node.
+- What sits on the enemy (Nghiệp Hỏa stacks, Dấu Ấn, Vỡ Giáp, enemy statuses) dies with that enemy. `KarmaCombat.reset_for_enemy`
+  only clears that side now, so the stance and shield also stay across the waves of a single battle.
+
+## 3. The reward step (`ExpeditionOverlay`, `LootFly`, `RewardSheet`)
+
+- A won node shows no victory dialog. `handle_battle_victory` records the clear, sets the banner to NODE CLEARED, and:
+  - **Loot** (`LootFly.play`): coins / stones / gems burst from the enemy and fly into the bag icon on the expedition strip; the bag
+    jolts and its numbers tick per landing; a `+N GOLD +N STONES (+N HELL EMBER)` text rises. Square pixel icons only.
+  - **Cards** (`RewardSheet`, 0.35 s later): 3 Blessing cards slide up over a light dim (the field stays in view). A tap pops the card
+    and the next node starts at once (the next enemy walks in from the right). Reroll and the elite TAKE 2 stay (rewarded ads); while
+    an ad plays the cards take no tap, and a reward that comes back after the run moved on is dropped.
+  - GREED: the loot flies, then the Retreat / Push Deeper choice; pushing deeper opens the cards.
+  - The last STAGE node goes straight to the HUD's victory card, which is the run's one summary (with `Run: N nodes • N Blessings`).
+- **The bag** (`ExpeditionManager.bag_totals`): the stage reward shared over its battle nodes (the cleared share) plus `bonus_loot`;
+  in Greed, the pot. What is paid at the end does not change: the full stage reward + `bonus_loot`, all of it lost on a defeat.
+  The elite's +4 Upgrade Stones now go into `bonus_loot` (with its Hell Ember) instead of straight into the save.
+- The strip (`ExpeditionModalBuilder.build_shell`, 56 tall, drawn above the dim): `NODE i/n [ROLE] • [MUTATOR] • [PACT]`, then
+  Blessings held, the bag, gold, stones (and gems in Greed).
+
+## 4. Tests
+
+`tests/test_run.gd` (40 checks): effect bonuses and tags, the mutator and Blessing triggers through the real parry path, the carry
+across nodes (one tick, the buff applied once, the enemy side cleared, a new run drops everything), the bag share and elite loot,
+and the reward step in the real battle scene (no dialog, loot flies, 3 cards, the pick starts the next node with the HP carried,
+no pick during an ad, a late reward ignored, the final summary). `tests/test_layout.gd` checks the sheet at every aspect ratio.
+The autoplay bot plays the cards like any dialog (the dim is a blocker; the cards are Buttons).

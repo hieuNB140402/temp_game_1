@@ -47,14 +47,16 @@
       "name": "Sanctified Guard",
       "rarity": "RARE",
       "desc": "Every Parry restores 4% Max HP.",
-      "bonuses": {"parryHealPct": 0.04}
+      "bonuses": {},
+      "triggers": [{"on": "parry", "healMaxHpPct": 0.04}]
     },
     {
       "id": "bl_surging_spirit",
       "name": "Pulse Conduit",
       "rarity": "RARE",
       "desc": "Every Parry grants +1 extra AP.",
-      "bonuses": {"parryBonusAp": 1}
+      "bonuses": {},
+      "triggers": [{"on": "parry", "gainAp": 1}]
     },
     {
       "id": "bl_eclipse_sovereign",
@@ -82,7 +84,8 @@
       "name": "Aegis of Cinders",
       "rarity": "EPIC",
       "desc": "Parry heals 8% Max HP & grants +1 extra AP.",
-      "bonuses": {"parryHealPct": 0.08, "parryBonusAp": 1}
+      "bonuses": {},
+      "triggers": [{"on": "parry", "healMaxHpPct": 0.08, "gainAp": 1}]
     }
   ],
   "events": [
@@ -120,6 +123,25 @@
       "stoneMult": 1.5,
       "bonusKeys": 0,
       "guaranteedEpicBlessing": true
+    }
+  ],
+  "mutators": [
+    {
+      "id": "POISON_MIASMA",
+      "name": "Poison Miasma",
+      "desc": "Lose 5% Max HP at the start of each of your turns (never below 1). A Perfect Parry clears your statuses and heals 5% Max HP.",
+      "bonuses": {},
+      "triggers": [
+        {"on": "turn_start", "side": "player", "loseMaxHpPct": 0.05},
+        {"on": "parry", "perfect": true, "cleanse": true, "healMaxHpPct": 0.05}
+      ]
+    },
+    {
+      "id": "BLIND_FOG",
+      "name": "Blind Fog",
+      "desc": "Thick fog over the field. (No battle effect yet.)",
+      "bonuses": {},
+      "triggers": []
     }
   ]
 }

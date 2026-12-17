@@ -52,7 +52,7 @@ its effects: `mult`, `engrave`, `costTo`, `apGain`, `refundAp`, `ignoreDef`, `ig
 
 ## Code map
 - `BattleFSM.karma` (null for other heroes), `skill_cost(skill)` (dynamic AP), hooks: cast cost / AP, parry (`PlayerActionResolver.on_parry`), skill landing (`resolve`), incoming hit (`modify_incoming`: shield, stance), turn start (`on_turn_start`, Nghiệp Hỏa burn),
-  counter trigger, new enemy (`reset_for_enemy`), extra action in `_enter_post_action_check`. `EventBus.karma_changed(state)` drives the HUD (stance + buffs under the AP row, pips and marks on the enemy card, dynamic AP on skill buttons).
+  counter trigger, new enemy (`reset_for_enemy`: clears only what sits on the enemy, stacks / mark / Vỡ Giáp; the stance, shield, realm and Bất Diệt stay on the hero, and `RunCarry` takes them to the next expedition node), extra action in `_enter_post_action_check`. `EventBus.karma_changed(state)` drives the HUD (stance + buffs under the AP row, pips and marks on the enemy card, dynamic AP on skill buttons).
 - `BattleFSM.gd` stays under 300 lines (270): the skill and parry resolution moved to `PlayerActionResolver`.
 
 ## Balance (karma_sim: real FSM, bots, parry tap offset N(0, sigma) ms)

@@ -9,7 +9,8 @@ Preserve exact field names when generating or parsing JSON:
 - **`lootboxes.json`**: `lootboxes[]` -> `id`, `cost`, `fallbackCost`, `dailyAdFreeLimit`, `adCooldownSeconds`, `dropWeights`, `pityConfig`.
 - **`stages.json`**: `stages[]` -> `chapter`, `stage`, `name`, `isBoss`, `recommendedPower`, optional `mutator` (`NONE`|`POISON_MIASMA`|`BLIND_FOG`), `waves[]` (legacy fallback), optional `nodes[]` (`type`: `BATTLE`|`EVENT`|`REST`, `role`: `NORMAL`|`ELITE`|`BOSS`, `enemyId`, `statScale`, `shieldLayers`), `rewards`.
 - **`expedition.json`**:
-  - `blessings[]` -> `id`, `name`, `rarity` (`COMMON`|`RARE`|`EPIC`), `desc`, `bonuses` (`atkPct`, `defPct`, `maxHpPct`, `critRate`, `critDamage`, `parryWindowMs`, `breakMult`, `lifestealRatio`, `parryBonusAp`, `parryHealPct`).
+  - `blessings[]` -> `id`, `name`, `rarity` (`COMMON`|`RARE`|`EPIC`), `desc`, `bonuses` (`atkPct`, `defPct`, `maxHpPct`, `critRate`, `critDamage`, `parryWindowMs`, `breakMult`, `lifestealRatio`), optional `triggers[]` (`on`: `turn_start`|`parry`, filters `side` / `perfect`, actions `loseMaxHpPct`, `healMaxHpPct`, `gainAp`, `cleanse`; see `06_run_effects.md`).
+  - `mutators[]` -> `id` (every stage `mutator` but `NONE`), `name`, `desc`, `bonuses`, `triggers[]` (same format as a Blessing's).
   - `events[]` -> `id`, `name`, `desc`, `choices[]`.
   - `contracts[]` -> `id`, `name`, `desc`, `enemyAtkMult`, `parryPenaltyMs`, `goldMult`, `stoneMult`, `bonusKeys`, `guaranteedEpicBlessing`.
 - **`save_data.json`**: Root keys: `schemaVersion`, `antiCheat`, `currencies`, `progression`, `roster`, `inventory[]`, `pityCounters`, `afkRewards`, `dailyLogin`, `adMilestones`, `monetization`, `settings` (`musicVolume`, `sfxVolume`, 0..1; written by the pause dialog, merged into old saves by `_merge_defaults`).

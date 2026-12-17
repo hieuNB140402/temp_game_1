@@ -73,8 +73,6 @@ static func aggregate_hero_stats(hero_data: Dictionary, gear_bonuses: Array[Dict
 		"dodgeWindowMs": maxi(10, dodge_window_ms),
 		"breakDamageMult": maxf(0.1, 1.0 + break_bonus),
 		"lifestealBonus": 0.0,
-		"parryBonusAp": 0,
-		"parryHealPct": 0.0,
 	}
 
 
@@ -90,8 +88,6 @@ static func apply_blessing_modifiers(stats: Dictionary, mods: Dictionary) -> Dic
 	out["parryWindowMs"] = maxi(25, int(stats["parryWindowMs"]) + int(mods.get("parryWindowMs", 0)))
 	out["breakDamageMult"] = maxf(0.1, float(stats["breakDamageMult"]) + float(mods.get("breakMult", 0.0)))
 	out["lifestealBonus"] = maxf(0.0, float(mods.get("lifestealRatio", 0.0)))
-	out["parryBonusAp"] = int(mods.get("parryBonusAp", 0))
-	out["parryHealPct"] = maxf(0.0, float(mods.get("parryHealPct", 0.0)))
 	return out
 
 

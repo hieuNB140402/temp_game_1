@@ -8,7 +8,7 @@ const MARGIN: float = 24.0
 const PAUSE_SIZE: float = 96.0
 const GAP: float = 120.0       # the pause button and 12 units either side
 const CARD_H: float = 252.0
-const STRIP_H: float = 40.0    # the expedition strip (node, role, blessings) between the cards and the banner
+const STRIP_H: float = 56.0    # the expedition strip (node, role, blessings) between the cards and the banner
 
 
 ## The content column: symmetric about the centre line, clear of a side cutout on either side, at most MAX_W wide.

@@ -15,10 +15,10 @@ Each stage is a **3–5 minute Mini-Expedition of 5 to 7 Nodes** where **Hero HP
 
 ## 2. Finite State Machine (`BattleFSM.gd`)
 All transitions go through `change_state(next_state: State)`. Combat pacing is **deliberate and readable** (no QTE tapping during player attacks).
-- `BATTLE_INIT`: Aggregate Hero base + Equipped Gear + active **Expedition Blessings**. Restore persistent `player_hp` & `player_ap` from `ExpeditionManager` (or `maxHp`/`startAp` on Node 1). Apply stage `mutator` and node `role`/`statScale`/`Blood Contract` modifiers. Initialize enemy `shield_layers` if configured.
+- `BATTLE_INIT`: Aggregate Hero base + Equipped Gear + the run's effects (`RunEffects`: Blessings, contract, mutator; `06_run_effects.md`). Restore the hero's carried state (`RunCarry`: HP, AP, statuses, buffs, stance, shield...) from `ExpeditionManager` (or `maxHp`/`startAp` on Node 1). Apply stage `mutator` and node `role`/`statScale`/`Blood Contract` modifiers. Initialize enemy `shield_layers` if configured.
 - `TURN_START`:
   - Tick status effects (`BLEED`, `BURN`).
-  - **Stage Mutator (`POISON_MIASMA`):** On Player turn start, drain `5% Max HP` (clamped so HP never drops below `1`).
+  - Run effects fire `turn_start` (data, `RunEffects`): **`POISON_MIASMA`** drains `5% Max HP` on the Player's turn start (never below `1` HP). Not on the turn right after a revive.
   - If active unit is Stunned: clear stun, reset Break Gauge to `0`, swap turn.
   - Player turn -> `PLAYER_DECISION` (the enemy intent tag is gone from the HUD, so `BLIND_FOG` has no in-battle effect for now: only its `FOG` tag on the stage card remains). Enemy turn -> `ENEMY_TELEGRAPH`.
 - `PLAYER_DECISION` -> `PLAYER_ACTION`: Execute Basic Attack (`0 AP`, `+1 AP`) or Skill (`2..5 AP`), applying Damage (reduced by Mechanic Shield if active), Break Damage, Lifesteal, Status Effects, and Status Detonations.
@@ -37,7 +37,7 @@ All transitions go through `change_state(next_state: State)`. Combat pacing is *
 Let `delta_ms = abs(tap_time_ms - impact_time_ms)`.
 - **Anti-Spam Lockout:** Any failed or premature tap outside valid windows triggers **`INPUT_LOCKOUT_MS = 250`** where subsequent taps are ignored.
 - **`PERFECT_PARRY` (`canParry == true`, `delta_ms <= 60ms`):**
-  - `0` damage taken, **`+2 AP`**, `1.5x` Parry Break damage, strips **`1` Mechanic Shield layer**, and under **`POISON_MIASMA`** cleanses poison & heals **`5% Max HP`**.
+  - `0` damage taken, **`+2 AP`**, `1.5x` Parry Break damage, strips **`1` Mechanic Shield layer**, and under **`POISON_MIASMA`** cleanses poison & heals **`5% Max HP`** (the mutator's `parry` trigger with `perfect: true`; parry Blessings heal / give AP through `parry` triggers too).
 - **`PARRY` (`canParry == true`, `60ms < delta_ms <= hero.parryWindowMs + bonus`):**
   - `0` damage taken, **`+1 AP`**, standard Parry Break damage.
 - **`DODGE` / `PERFECT_DODGE` (`canDodge == true`, `delta_ms <= hero.dodgeWindowMs`):**
