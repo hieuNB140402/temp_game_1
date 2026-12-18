@@ -1,14 +1,19 @@
 class_name UiKit
 extends RefCounted
-## Shared pixel-UI toolkit: icon atlas (pixel-art-mcp), 9-slice frames scaled for the 1080-wide layout, generated dots and chevrons.
+## Shared pixel-UI toolkit: HD icon atlas (cut from art_src/icons_hd/icon_sheet.png), frames for the 1080-wide layout, dot and chevron icons.
 
 const ICON_SHEET: String = "res://assets/sprites/ui/home_icons.png"
 const ICON_NAMES: Array[String] = ["coin", "gem", "key", "gear", "gift", "scroll", "ad", "bag", "chest", "shop", "helmet", "torii", "swords", "star", "skull", "sword", "drop", "fog",
 	"heart", "shield", "lock", "armor", "ring", "talisman", "chest_gold", "bolt", "close", "check", "stone", "music", "sound", "hourglass"]
 const ICON_COLUMNS: int = 6
 const ICON_ORIGIN: int = 2
-const ICON_STEP: int = 26
-const ICON_SIZE: int = 24
+const ICON_STEP: int = 100
+const ICON_SIZE: int = 96
+## The HD icons are filtered smoothly (mipmapped), unlike the rest of the pixel UI.
+const ICON_FILTER: CanvasItem.TextureFilter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+const DOT_PATH: String = "res://assets/sprites/ui/icon_dot.png"
+const CHEVRON_PATH: String = "res://assets/sprites/ui/icon_chevron.png"
+const PAUSE_PATH: String = "res://assets/sprites/ui/icon_pause.png"
 const FRAME_PATH: String = "res://assets/sprites/ui/ui_%s.png"
 const TOP_H: float = 124.0
 const NAV_H: float = 204.0
@@ -38,11 +43,11 @@ static func icon(icon_name: String) -> AtlasTexture:
 	return tex
 
 
-## A crisp pixel icon: `px` should be a multiple of 24 (48, 72, 96) so every source pixel stays square.
+## An icon at `px` x `px` (the 96 px source is mipmapped, so any size stays clean).
 static func icon_rect(icon_name: String, px: int) -> TextureRect:
 	var r := TextureRect.new()
 	r.texture = icon(icon_name)
-	r.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	r.texture_filter = ICON_FILTER
 	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	r.custom_minimum_size = Vector2(float(px), float(px))
@@ -79,43 +84,22 @@ static func frame_box(frame_name: String, _scale: int = 3, _margin: int = 8) -> 
 	return PixelBox.make(kind)
 
 
-static func dot_texture() -> ImageTexture:
-	if _textures.has("dot"):
-		return _textures["dot"] as ImageTexture
-	var img: Image = Image.create(9, 9, false, Image.FORMAT_RGBA8)
-	for y: int in range(9):
-		for x: int in range(9):
-			var d: float = Vector2(float(x) - 4.0, float(y) - 4.0).length()
-			if d <= 4.3:
-				img.set_pixel(x, y, INK if d > 3.2 else (Color(1.0, 0.45, 0.4) if (x < 4 and y < 4 and d < 2.5) else Color(0.9, 0.12, 0.18)))
-	var tex: ImageTexture = ImageTexture.create_from_image(img)
-	_textures["dot"] = tex
-	return tex
+static func dot_texture() -> Texture2D:
+	return load(DOT_PATH) as Texture2D
 
 
-## Pixel chevron: dir = -1 points left, +1 points right.
-static func chevron(dir: int) -> ImageTexture:
-	var key: String = "chev%d" % dir
-	if _textures.has(key):
-		return _textures[key] as ImageTexture
-	var img: Image = Image.create(10, 14, false, Image.FORMAT_RGBA8)
-	for y: int in range(14):
-		var d: int = int(absf(float(y) - 6.5))
-		for t: int in range(3):
-			var x: int = (d + t) if dir < 0 else (9 - d - t)
-			if x >= 0 and x < 10:
-				img.set_pixel(x, y, CREAM)
-	for y: int in range(14):
-		for x: int in range(10):
-			if img.get_pixel(x, y).a == 0.0:
-				for n: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
-					var nx: int = x + n.x
-					var ny: int = y + n.y
-					if nx >= 0 and nx < 10 and ny >= 0 and ny < 14 and img.get_pixel(nx, ny) == CREAM:
-						img.set_pixel(x, y, INK)
-						break
+## Chevron icon: dir = -1 points left, +1 points right (the source points right).
+static func chevron(dir: int) -> Texture2D:
+	var src: Texture2D = load(CHEVRON_PATH) as Texture2D
+	if dir > 0 or src == null:
+		return src
+	if _textures.has("chev_left"):
+		return _textures["chev_left"] as Texture2D
+	var img: Image = src.get_image()
+	img.flip_x()
+	img.generate_mipmaps()
 	var tex: ImageTexture = ImageTexture.create_from_image(img)
-	_textures[key] = tex
+	_textures["chev_left"] = tex
 	return tex
 
 

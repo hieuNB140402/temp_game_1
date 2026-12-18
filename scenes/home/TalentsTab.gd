@@ -44,7 +44,7 @@ func refresh() -> void:
 	var sm: Node = get_tree().root.get_node("SaveManager")
 	var stm: Node = get_tree().root.get_node("SkillTreeManager")
 	var dm: Node = get_tree().root.get_node("DataManager")
-	var hero_id: String = str(sm.get("data").get("roster", {}).get("selectedHeroId", "hero_ronin"))
+	var hero_id: String = str(sm.get("data").get("roster", {}).get("selectedHeroId", "hero_hellfire_samurai"))
 	var hero_name: String = str(dm.call("get_hero", hero_id).get("name", "Hero"))
 	if bool(stm.call("has_tree", hero_id)):
 		var total: int = (stm.call("get_tree_def", hero_id).get("nodes", []) as Array).size()

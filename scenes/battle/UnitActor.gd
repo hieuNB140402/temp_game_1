@@ -4,14 +4,6 @@ extends Node2D
 
 const CLASH_LEAD_SEC: float = 0.085  # how long the hero's parry raise takes before the blades meet (see ClashFx)
 const POSES: Array[String] = ["idle", "telegraph", "strike", "parry_dodge", "hurt", "defeated"]
-const POSE_COLORS: Dictionary = {
-	"idle": Color(0.84, 0.86, 0.90), "telegraph": Color(1.0, 0.85, 0.42), "strike": Color(1.0, 0.48, 0.28),
-	"parry_dodge": Color(0.35, 0.88, 0.96), "hurt": Color(0.95, 0.25, 0.30), "defeated": Color(0.32, 0.30, 0.36, 0.75),
-}
-const PLACEHOLDER_TRANSFORMS: Dictionary = {
-	"telegraph": [-0.14, -0.75, 0.0], "strike": [0.18, 1.05, 0.0],
-	"parry_dodge": [-0.08, 0.45, 0.0], "hurt": [-0.22, 0.0, 0.0], "defeated": [-0.85, 0.0, 75.0],
-}
 
 @onready var visual_root: Node2D = $VisualRoot
 @onready var sprite: Sprite2D = $VisualRoot/Sprite
@@ -92,12 +84,16 @@ func setup_unit(new_unit_id: String, is_player_unit: bool, is_boss: bool = false
 	if _rig != null: _rig.queue_free()
 	_rig = RigView.attach(visual_root, base_dir + "rig/rig.json")
 	if _rig != null: _rig.view.material = anim_sprite.material
+	if _rig != null and not _using_textures:   # a rig-only unit (its own skeleton, no sprites); "display" sizes a rig cut 1:1 from its art
+		placeholder_body.visible = false
+		_using_textures = true
+		visual_root.scale = Vector2.ONE * tex_scale * float(_rig.rig.meta.get("display", 1.0))
 	set_pose("idle")
 	start_idle_breathing()
 
 func set_pose(pose_name: String) -> void:
 	if _rig != null and _rig.rig.has_anim(pose_name):
-		current_pose = pose_name; _rig.view.visible = true; anim_sprite.visible = false; _rig.rig.play(pose_name); return
+		current_pose = pose_name; _rig.view.visible = true; anim_sprite.visible = false; _rig.rig.play(pose_name); _clip_started(pose_name, 1.0); return
 	if _using_sprite_frames and anim_sprite.sprite_frames != null:
 		var anim_name: StringName = StringName(pose_name)
 		if anim_sprite.sprite_frames.has_animation(anim_name):
@@ -110,12 +106,25 @@ func set_pose(pose_name: String) -> void:
 		sprite.texture = tex
 		sprite.offset = Vector2(0.0, -float(tex.get_height()) * 0.5 + 24.0)
 	else:
-		_apply_placeholder_pose(current_pose)
+		UnitPlaceholder.apply(placeholder_body, torso_poly, weapon_poly, _base_tint, current_pose)
+
+func play_clip(clip: String, speed: float = 1.0) -> bool:   # an enemy attack clip with its own windup and strike (CutoutRig.play_held)
+	if _rig == null or clip.is_empty() or not _rig.rig.has_anim(clip):
+		return false
+	current_pose = clip
+	_rig.view.visible = true
+	anim_sprite.visible = false
+	_rig.rig.play_held(clip, speed)
+	_clip_started(clip, speed)
+	return true
+
+func _clip_started(clip: String, speed: float) -> void:   # an enemy's rig clip: EnemySfx plays its sounds (data/audio.json "enemies")
+	if not is_player and is_inside_tree(): get_tree().root.get_node("EventBus").emit_signal("enemy_clip_started", unit_id, clip, speed)
 
 func start_idle_breathing() -> void:
 	if _breath_tween != null and _breath_tween.is_valid():
 		_breath_tween.kill()
-	if current_pose == "defeated" or _using_sprite_frames:
+	if current_pose == "defeated" or _using_sprite_frames or (_rig != null and sprite.texture == null):   # a rig breathes in its own idle clip
 		visual_root.scale.y = absf(visual_root.scale.x)
 		return
 	var base_y: float = absf(visual_root.scale.y)
@@ -148,7 +157,8 @@ func play_telegraph_approach(target_x: float, approach_sec: float) -> void:
 	set_pose("telegraph")
 	var dir: float = 1.0 if is_player else -1.0
 	_action_tween = create_tween()
-	_action_tween.tween_property(self, "position:x", target_x - dir * 145.0, clampf(approach_sec, 0.08, 1.2)).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+	var reach: float = float(_rig.rig.meta.get("reach", 145.0)) if _rig != null else 145.0   # a big rig stops further off
+	_action_tween.tween_property(self, "position:x", target_x - dir * reach, clampf(approach_sec, 0.08, 1.2)).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
 
 func play_strike_lunge() -> void:
 	_kill_action_tween()
@@ -180,6 +190,7 @@ func return_to_home(duration_sec: float = 0.28, reset_pose: bool = true) -> void
 		if reset_pose: set_pose("idle")
 		return
 	_action_tween = create_tween()
+	if _rig != null and _rig.rig.efx != null: _action_tween.tween_interval(maxf(0.01, _rig.rig.efx.blow_left()))   # a held blow lands where it was aimed first
 	_action_tween.tween_property(self, "position:x", _home_pos.x, clampf(duration_sec, 0.08, 0.6)).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
 	if reset_pose: _action_tween.tween_callback(set_pose.bind("idle"))
 
@@ -198,29 +209,9 @@ func play_parry_dodge(is_parry: bool, is_perfect_dodge: bool = false) -> void:
 	_action_tween.tween_property(self, "position:x", _home_pos.x, 0.20).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
 	_action_tween.tween_callback(set_pose.bind("idle"))
 
-func spawn_afterimage_trail(count: int, interval_sec: float, tint: Color) -> void:
-	if not _using_textures or get_parent() == null:
-		return
-	for i: int in range(count):
-		if i > 0:
-			if not is_inside_tree(): return
-			await get_tree().create_timer(interval_sec).timeout
-		var snap: Dictionary = _current_frame_snapshot() if is_inside_tree() else {}
-		var tex: Texture2D = snap.get("tex") as Texture2D
-		if tex == null: return
-		var ghost := Sprite2D.new()
-		ghost.texture = tex
-		ghost.centered = bool(snap.get("centered", true))
-		ghost.offset = snap.get("offset", Vector2.ZERO)
-		ghost.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		ghost.global_position = snap.get("pos", global_position)
-		ghost.scale = visual_root.scale * (snap.get("scale", Vector2.ONE) as Vector2)
-		ghost.modulate = tint
-		ghost.z_index = z_index - 1
-		get_parent().add_child(ghost)
-		var tw: Tween = ghost.create_tween()
-		tw.tween_property(ghost, "modulate:a", 0.0, 0.24).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-		tw.tween_callback(ghost.queue_free)
+func spawn_afterimage_trail(count: int, interval_sec: float, tint: Color) -> void: UnitGhost.trail(self, count, interval_sec, tint)
+
+func rig_view() -> RigView: return _rig   # the cut-out rig, or null (EnemyMoveDirector times the enemy's attack clips from it)
 
 func _set_rim_tint(enabled: bool, col: Color) -> void:
 	var mat: ShaderMaterial = _get_active_shader_material()
@@ -244,8 +235,9 @@ func play_defeated() -> void:
 		_breath_tween.kill()
 	set_pose("defeated")
 	set_telegraph_glow(false, true)
-	_action_tween = create_tween()
-	_action_tween.tween_property(visual_root, "modulate:a", 0.55, 0.25)
+	if _rig == null or not _rig.rig.has_fx("defeated", "fade"):   # a rig that burns away to ash keeps full alpha
+		_action_tween = create_tween()
+		_action_tween.tween_property(visual_root, "modulate:a", 0.55, 0.25)
 
 func trigger_hit_flash() -> void:
 	var mat: ShaderMaterial = _get_active_shader_material()
@@ -257,10 +249,10 @@ func trigger_hit_flash() -> void:
 	_flash_tween = create_tween()
 	_flash_tween.tween_method(func(val: float) -> void: mat.set_shader_parameter("flash_amount", val), 1.0, 0.0, 0.08)
 
-func set_telegraph_glow(enabled: bool, can_parry: bool) -> void:
+func set_telegraph_glow(enabled: bool, can_parry: bool, fog: bool = false) -> void:   # fog: one pale glow for every hit (Blind Fog hides the kind)
 	var mat: ShaderMaterial = _get_active_shader_material()
 	if mat != null:
-		mat.set_shader_parameter("outline_color", Color(1.0, 0.91, 0.54, 1.0) if can_parry else Color(1.0, 0.16, 0.23, 1.0))
+		mat.set_shader_parameter("outline_color", Color(0.80, 0.84, 0.92, 1.0) if fog else (Color(1.0, 0.91, 0.54, 1.0) if can_parry else Color(1.0, 0.16, 0.23, 1.0)))
 		mat.set_shader_parameter("outline_width", 5.0 if enabled else 0.0)
 	elif not _using_textures:
 		torso_poly.color = (Color(1.0, 0.91, 0.54) if can_parry else Color(1.0, 0.16, 0.23)) if enabled else _base_tint
@@ -275,7 +267,7 @@ func set_active_material(mat: ShaderMaterial) -> void:
 func _get_active_shader_material() -> ShaderMaterial:
 	return (anim_sprite if _using_sprite_frames else (sprite if _using_textures else torso_poly)).material as ShaderMaterial
 
-func _current_frame_snapshot() -> Dictionary:
+func frame_snapshot() -> Dictionary:   # the frame on screen as one texture (afterimages, UnitGhost)
 	if _rig != null and _rig.view.visible: return _rig.snapshot()
 	if _using_sprite_frames and anim_sprite.sprite_frames != null:
 		var anim_name: StringName = anim_sprite.animation
@@ -283,14 +275,6 @@ func _current_frame_snapshot() -> Dictionary:
 			var idx: int = clampi(anim_sprite.frame, 0, maxi(0, anim_sprite.sprite_frames.get_frame_count(anim_name) - 1))
 			return {"tex": anim_sprite.sprite_frames.get_frame_texture(anim_name, idx), "centered": anim_sprite.centered, "offset": anim_sprite.offset, "pos": anim_sprite.global_position}
 	return {"tex": sprite.texture, "centered": sprite.centered, "offset": sprite.offset, "pos": sprite.global_position}
-
-func _apply_placeholder_pose(pose_name: String) -> void:
-	var pose_tint: Color = POSE_COLORS.get(pose_name, Color.WHITE)
-	torso_poly.color = _base_tint.lerp(pose_tint, 0.35)
-	var xf: Array = PLACEHOLDER_TRANSFORMS.get(pose_name, [0.0, 0.0, 0.0])
-	placeholder_body.rotation = float(xf[0])
-	weapon_poly.rotation = float(xf[1])
-	placeholder_body.position = Vector2(0.0, float(xf[2]))
 
 func adopt_action_tween(tw: Tween) -> void: _kill_action_tween(); _action_tween = tw   # an outside sequencer (ThemeHelper) owns the action tween, so the usual cancel rules apply
 

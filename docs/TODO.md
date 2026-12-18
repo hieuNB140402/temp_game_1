@@ -1,6 +1,6 @@
 # Việc chưa làm: Blade Pulse
 
-Cập nhật: 2026-12-17. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đến 15.7). Việc phát hành chi tiết nằm ở
+Cập nhật: 2026-12-18. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đến 15.7, 16.1, 16.2 đang làm). Việc phát hành chi tiết nằm ở
 `docs/release_checklist_android.md`. Ở đây chỉ gom những việc còn dở, theo thứ tự nên làm.
 
 ## 1. Kế hoạch nâng cấp 5 giai đoạn
@@ -10,7 +10,7 @@ Cập nhật: 2026-12-17. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đ�
 | 1. Bộ UI pixel gothic | Xong (Task 15.1, 15.4) |
 | 2. Responsive, vùng an toàn | Xong (Task 15.6) |
 | 3. Luồng chơi và giữ trạng thái giữa các node | Xong (Task 15.7): bước nhận thưởng gộp, giữ trạng thái hero, nền hệ hiệu ứng chung |
-| 4. Cân bằng và AI kẻ địch | Chưa làm |
+| 4. Cân bằng và AI kẻ địch | Đang làm (Task 16.2): Malvok đủ 7 chiêu và AI đã vào game |
 | 5. Đề xuất mở rộng, hiệu năng | Chưa làm |
 
 Chủ dự án đã chốt 4 câu cho Giai đoạn 3 và 4 (2026-12-17); câu 1 và 2 đã làm xong ở Task 15.7, kèm 2 quyết định khi duyệt demo: sang node mới tính là một lượt của hero (độc chảy máu cắn, buff và khiên giảm 1 lượt), và 4 Upgrade Stones của node Elite vào túi như Hell Ember (trả cuối chuyến, mất nếu thua):
@@ -19,7 +19,15 @@ Chủ dự án đã chốt 4 câu cho Giai đoạn 3 và 4 (2026-12-17); câu 1 
 3. **Kinh tế phòng thủ** (AP khi đỡ/né, phản kích, cửa sổ đỡ): được chỉnh khi cân bằng, nhưng phải mô phỏng bằng bot và báo số cho chủ dự án duyệt trước khi áp.
 4. **Icon cảnh báo đòn nặng:** không thêm. Người chơi đọc đòn bằng động tác và màu cảnh báo (vàng: đỡ được, xanh: chỉ né được).
 
-Thứ tự đề xuất cho kế hoạch mở rộng (`De_xuat_mo_rong_gameplay_va_tien_trinh.md` của chủ dự án): cơ chế lõi trước (đã xong: luồng thưởng, giữ trạng thái, nền hệ hiệu ứng chung `RunEffects` mà Relic, Curse, Mutator sẽ gắn vào; còn lại: Break → Stagger → Execution, tương tác trạng thái, Perfect Chain nhẹ, cho BLIND_FOG tác dụng thật), rồi kẻ địch (move set dạng dữ liệu, AI, cân bằng), rồi chế độ (Boss Rush, Relic + Endless Abyss), nhân vật sau cùng.
+Thứ tự đề xuất cho kế hoạch mở rộng (`De_xuat_mo_rong_gameplay_va_tien_trinh.md` của chủ dự án): cơ chế lõi trước, rồi kẻ địch (move set dạng dữ liệu, AI, cân bằng), rồi chế độ (Boss Rush, Relic + Endless Abyss), nhân vật sau cùng. Chủ dự án chốt lại thứ tự này ngày 2026-12-17.
+
+**Cơ chế đợt 1: xong (Task 16.1, `docs/ai_specs/07_combat_mechanics.md`).** Stagger kéo dài hết lượt kế của hero, nút EXECUTE (Diêm La Trảm, 0 AP) giết luôn địch dưới 35/25/15% máu (thường/elite/boss) và thưởng 15% vàng màn; Perfect Chain (mốc 3: đòn kế +20%, mốc 6: +1 AP, mốc 9: +40 Break rồi về 0); BLIND_FOG có tác dụng thật; luật Bloodfire nằm sẵn trong engine. Chỉ còn Hellfire Samurai.
+
+**Đang làm: Giai đoạn 4, kẻ địch (Task 16.2).** Mỗi kẻ địch có khung xương riêng, dựng từ asset chủ dự án gửi (ảnh đủ dáng, sheet bộ phận, mô tả). Kẻ địch cũ giữ nguyên đến khi có asset.
+- **Malvok, Vệ Binh Xương Rỉ (Elite):** đã vào game: rig riêng, dáng đứng đúng ảnh gốc, đủ 7 chiêu (Trọng Trảm, Cào Nhanh, Liên Kích, Lao Đâm và đòn nhử, Húc Sừng & Dậm, Quất Đuôi đáp trả U Minh Bộ, Tiếng Hú mở Cuồng Nộ), AI theo giai đoạn, 2 nội tại (Lưỡi Răng Cưa Gỉ Sét: tầng Xuất huyết, nổ thành Rỉ Sét giảm hồi máu; Vỏ Gai Hầm Mộ: sau đòn nặng, đòn nhảy chém -30%), bị đánh, chết. Thay Iron Flagellant ở mọi node Elite.
+- **Âm thanh Malvok:** đã có âm tạm bằng code (29 âm: các chiêu, bị đánh, chết, choáng, 2 nội tại). Bảng từng âm ở `docs/audio_cues_malvok.md`; khi có file thật, chạy `python3 tools/audio/wire_enemy_cues.py wire <thư mục>` để thay. Kênh âm thanh chính có bộ giới hạn (limiter, trần -1 dB, chỉnh ở `data/audio.json` `master`), nên nhiều âm trùng nhau không còn bị rè.
+- **6 kẻ địch còn lại** (kể cả 2 boss): chờ asset. Cân bằng chung (bot hiện thắng 100% mọi màn) làm khi đủ move set.
+Sau đó Boss Rush (cần thêm boss: hiện mới có 2), rồi Relic + Endless Abyss.
 
 ## 2. Hiệu năng (ngân sách đã duyệt, đo trên Pixel 3)
 
@@ -53,10 +61,11 @@ Không nới ngân sách để báo cáo đạt; muốn đổi thì hỏi chủ 
 
 - **Temper Blade** (tab Talents) chỉ trừ 200 Gold và hiện dòng chữ, chưa tăng chỉ số nào.
 - **Daily Boss** chỉ là chơi lại màn 1-10: chưa giới hạn mỗi ngày, chưa có phần thưởng riêng.
-- **Mutator BLIND_FOG** (chương 3) không có tác dụng trong trận, chỉ hiện ở Home. Cả hai mutator giờ là dữ liệu trong `data/expedition.json` (`mutators`); POISON_MIASMA chạy qua `RunEffects`, BLIND_FOG chưa có trigger nào.
-- **Cây kỹ năng** mới có cho Hellfire Samurai. Bốn hero còn lại mỗi người có 2 chiêu.
+- **BLIND_FOG** (chương 3) đã có tác dụng (cảnh báo muộn 40%, không lộ loại đòn, chỉ âm thanh phân biệt), nhưng bot mô phỏng bấm theo thời điểm trúng nên không đo được độ khó: cần chủ dự án chơi thử.
+- **Bloodfire** (Bleed + Burn) có trong engine nhưng Samurai chưa có nguồn Bleed; theo quyết định của chủ dự án, Bleed sẽ đến từ Relic.
+- **Chỉ còn Hellfire Samurai.** Các tướng khác sẽ làm lại bằng khung xương; thiết kế cũ còn trong commit 2cf0236. Bản lưu cũ được chuyển sang Samurai, hoàn 1200 Gems cho Kunoichi.
 - **Expedition** mới có 1 loại sự kiện (Forsaken Crossroads) và 2 khế ước.
-- Nội dung: 7 kẻ địch (2 boss), 3 chương, 20 màn. Tab Shop, Modes, Talents còn trống nhiều chỗ.
+- Nội dung: 7 kẻ địch (2 boss, vẫn là sprite cũ, chờ làm lại bằng rig), 3 chương, 20 màn. Tab Shop, Modes, Talents còn trống nhiều chỗ.
 
 ## 6. Hình ảnh và âm thanh
 

@@ -263,12 +263,7 @@ func _initialize() -> void:
 	fresh()
 	fsm.player_ap = 8
 	chk("a 9 AP skill cannot be cast with 8", not fsm.submit_player_action("sk_karma_realm"))
-	var other: BattleFSM = BattleFSM.new()
-	other.auto_process = false
-	root.add_child(other)
-	other.start_battle("hero_ronin", 1, 1)
-	chk("other heroes have no mechanic and keep their AP", other.karma == null and other.player_ap == 3)
-	other.queue_free()
+	chk("a hero without the mechanic gets none", KarmaCombat.create({"id": "hero_x"}) == null)
 
 	# ---------------------------------------------------------------- skill-tree migration
 	sm.reset_save()

@@ -54,14 +54,14 @@ func create_default_save(now_ts: int = -1) -> Dictionary:
 			"clearedStages": {},
 		},
 		"roster": {
-			"selectedHeroId": "hero_ronin",
-			"unlockedHeroes": ["hero_ronin", "hero_eclipse_knight", "hero_hellfire_samurai"],
+			"selectedHeroId": "hero_hellfire_samurai",
+			"unlockedHeroes": ["hero_hellfire_samurai"],
 			"heroTrial": {
 				"heroId": "",
 				"expiresAt": 0,
 			},
 			"equipped": {
-				"hero_ronin": {
+				"hero_hellfire_samurai": {
 					"WEAPON": "",
 					"ARMOR": "",
 					"RING": "",
@@ -147,14 +147,7 @@ func _sync_free_heroes() -> void:
 	var dm: Node = get_tree().root.get_node_or_null("DataManager") if get_tree() != null else null
 	if dm == null:
 		return
-	var roster: Dictionary = data.get("roster", {})
-	var unlocked: Array = roster.get("unlockedHeroes", ["hero_ronin"])
-	for h: Dictionary in dm.call("get_all_heroes"):
-		var hid: String = str(h.get("id", ""))
-		if str(h.get("unlockType", "")) == "FREE" and not unlocked.has(hid):
-			unlocked.append(hid)
-	roster["unlockedHeroes"] = unlocked
-	data["roster"] = roster
+	SaveMigration.sync_roster(data, dm)
 
 
 func save_game(now_ts: int = -1) -> bool:

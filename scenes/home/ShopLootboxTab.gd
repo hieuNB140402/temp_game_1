@@ -39,7 +39,7 @@ func _build_chrome() -> void:
 	_result_icon.custom_minimum_size = Vector2(96.0, 96.0)
 	_result_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_result_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_result_icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_result_icon.texture_filter = UiKit.ICON_FILTER
 	_result_icon.texture = UiKit.icon("chest")
 	hb.add_child(_result_icon)
 	result_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL

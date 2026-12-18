@@ -1,0 +1,20 @@
+{
+  "stagger": {
+    "desc": "A full Break gauge staggers the enemy: it loses what is left of its combo or its next turn, takes CombatFormula.STUNNED_DAMAGE_MULTIPLIER damage, and stays down through the hero's next turn, when EXECUTE is offered. The gauge empties when that turn ends."
+  },
+  "execution": {
+    "killThresholdByRole": {"NORMAL": 0.35, "ELITE": 0.25, "BOSS": 0.15},
+    "killBonusGoldPct": 0.15
+  },
+  "perfectChain": {
+    "desc": "A Perfect Parry or Perfect Dodge adds one; a plain parry or dodge keeps it; a hit taken or a tap that locks out sets it back to 0. It carries across turns and expedition nodes.",
+    "milestones": [
+      {"at": 3, "nextHitDamagePct": 0.2},
+      {"at": 6, "gainAp": 1},
+      {"at": 9, "breakDamage": 40, "wrap": true}
+    ]
+  },
+  "statusInteractions": [
+    {"id": "BLOODFIRE", "on": "BLEED", "with": "BURN", "karmaStacksCountAsBurn": true, "damagePerBurn": 4}
+  ]
+}

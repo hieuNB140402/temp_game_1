@@ -9,7 +9,7 @@ const ThemeHelper = preload("res://scenes/battle/BattleThemeHelper.gd")
 
 var _hud: CanvasLayer
 var _fsm: BattleFSM
-var _hero_id: String = "hero_ronin"
+var _hero_id: String = "hero_hellfire_samurai"
 var _strip_panel: PanelContainer
 var _strip_lbl: Label
 var _bag: Dictionary = {}
@@ -96,7 +96,7 @@ func handle_battle_victory() -> bool:
 	var em: Node = _em()
 	if em == null or not bool(em.get("active_run")): return false
 	var before: Dictionary = em.call("bag_totals"); var ember0: int = int((em.get("bonus_loot") as Dictionary).get("hellEmber", 0))
-	var rec: Dictionary = em.call("record_battle_clear", _fsm.player_hp, _fsm.player_ap, RunCarry.capture(_fsm))
+	var rec: Dictionary = em.call("record_battle_clear", _fsm.player_hp, _fsm.player_ap, RunCarry.capture(_fsm), _fsm.mech.execution_kills)
 	var role: String = str((em.call("get_current_node") as Dictionary).get("role", "NORMAL"))
 	var epic: bool = bool(rec.get("guaranteedEpic", false))
 	refresh_strip()

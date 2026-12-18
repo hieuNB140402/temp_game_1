@@ -2,7 +2,7 @@
 name: content-balancing
 description: >-
   Author and validate data-driven JSON configs for Blade Pulse (heroes.json,
-  skills.json, enemies.json, equipment.json, lootboxes.json, stages.json, expedition.json)
+  skills.json, enemies.json, equipment.json, lootboxes.json, stages.json, expedition.json, mechanics.json)
   according to docs/ai_specs/03_data_and_signals.md, ensuring valid cross-ID
   references, combat timing sanity, roguelite expedition nodes, and Dark Fantasy thematic naming.
   Use when adding or balancing heroes, skills, enemies, gear, chests, stages, blessings, or contracts.

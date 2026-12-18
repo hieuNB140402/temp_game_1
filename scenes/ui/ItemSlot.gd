@@ -32,7 +32,7 @@ func set_item(item_data: Dictionary, template_data: Dictionary, equipped_tag: bo
 		instance_id = ""
 		ir.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		ir.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		ir.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		ir.texture_filter = UiKit.ICON_FILTER
 		ir.texture = UiKit.icon(str(SLOT_ICONS[slot_hint])) if SLOT_ICONS.has(slot_hint) else null
 		ir.visible = ir.texture != null
 		ir.modulate = Color(1.0, 1.0, 1.0, 0.30)
@@ -49,7 +49,7 @@ func set_item(item_data: Dictionary, template_data: Dictionary, equipped_tag: bo
 	var level: int = int(item_data.get("level", 1))
 	var icon_path: String = "res://assets/sprites/items/%s.png" % tmpl_id
 	if ResourceLoader.exists(icon_path):
-		ir.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		ir.texture_filter = UiKit.ICON_FILTER
 		ir.texture = load(icon_path)
 		ir.visible = true
 	else:

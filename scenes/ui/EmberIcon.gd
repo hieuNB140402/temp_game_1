@@ -1,12 +1,14 @@
 class_name EmberIcon
 extends TextureRect
-## Animated Hell Ember currency icon: 4-frame flicker cut from the pixel-art-mcp sheet (frames 32x32, 2 px padding, 34 px step).
+## Animated Hell Ember currency icon: 4 flame frames (64x64, 2 px padding, 68 px step) played back and forth.
 
 const SHEET_PATH: String = "res://assets/sprites/items/icon_hell_ember_idle.png"
 const FRAME_COUNT: int = 4
 const FRAME_ORIGIN: int = 2
-const FRAME_STEP: int = 34
-const FRAME_SIZE: int = 32
+const FRAME_STEP: int = 68
+const FRAME_SIZE: int = 64
+## Ping-pong order, so the flame grows and settles instead of snapping back.
+const ORDER: Array[int] = [0, 1, 2, 3, 2, 1]
 const FRAME_SEC: float = 0.11
 
 var _frames: Array[AtlasTexture] = []
@@ -14,7 +16,7 @@ var _clock: float = 0.0
 
 
 func _init() -> void:
-	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	custom_minimum_size = Vector2(64.0, 64.0)
@@ -34,4 +36,4 @@ func _process(delta: float) -> void:
 	if _frames.is_empty():
 		return
 	_clock += delta
-	texture = _frames[int(_clock / FRAME_SEC) % FRAME_COUNT]
+	texture = _frames[ORDER[int(_clock / FRAME_SEC) % ORDER.size()]]

@@ -2,6 +2,7 @@ extends RefCounted
 ## The autoplay bot's choice on its turn: sometimes pause, sometimes hold a skill to read its details (the release
 ## must cast nothing), sometimes SKIP TURN, otherwise a skill: at random, or (a "hoarding" fight) basics until the
 ## dearest skill is affordable. Unaffordable skills are now tappable (they only pulse), so they get a small weight.
+## EXECUTE (a staggered enemy, CombatMechHud) is usually taken.
 
 
 static func cost(b: Button) -> int:
@@ -34,7 +35,7 @@ static func decide(bot: RefCounted, hud: Node) -> void:
 	var btns: Array[Button] = bot.call("_buttons", hud.get("decision_box"), null)
 	if btns.is_empty():
 		return
-	var skills: Array[Button] = btns.filter(func(b: Button) -> bool: return b.name != &"SkipTurnBtn")
+	var skills: Array[Button] = btns.filter(func(b: Button) -> bool: return b.name != &"SkipTurnBtn" and b.name != &"ExecuteBtn")   # EXECUTE has no hold-to-read
 	if rng.randf() < 0.05 and not skills.is_empty():
 		var h: Button = skills[rng.randi() % skills.size()]
 		h.button_down.emit()
@@ -51,4 +52,6 @@ static func decide(bot: RefCounted, hud: Node) -> void:
 	bot.call("press", bot.call("_weighted", btns, func(b: Button) -> float:
 		if b.name == &"SkipTurnBtn":
 			return 0.2
+		if b.name == &"ExecuteBtn":
+			return 6.0   # usually taken when the enemy is staggered, sometimes passed over for a normal skill
 		return 2.0 if bool(b.get_meta(&"affordable", true)) else 0.1), "skill")

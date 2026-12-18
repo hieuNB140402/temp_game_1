@@ -15,6 +15,7 @@ static func capture(fsm: BattleFSM) -> Dictionary:
 		"statuses": (fsm._statuses["player"] as Array).duplicate(true),
 		"buffs": fsm._buffs.duplicate(true),
 		"stunned": bool(fsm._stunned["player"]),
+		"chain": fsm.mech.chain,
 	}
 	if fsm.karma != null:
 		var kc: Dictionary = {"stance": int(fsm.karma.stance)}
@@ -36,6 +37,7 @@ static func restore(fsm: BattleFSM, carry: Dictionary) -> void:
 		fsm.player_stats["parryWindowMs"] = int(fsm.player_stats["parryWindowMs"]) + int(buff.get("parryDelta", 0))
 		fsm._buffs.append(buff)
 	fsm._stunned["player"] = bool(carry.get("stunned", false))
+	fsm.mech.chain = int(carry.get("chain", 0))
 	var kc: Dictionary = carry.get("karma", {}) as Dictionary
 	if fsm.karma != null and not kc.is_empty():
 		fsm.karma.stance = clampi(int(kc.get("stance", 0)), 0, KarmaCombat.NAMES.size() - 1) as KarmaCombat.Stance

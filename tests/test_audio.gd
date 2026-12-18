@@ -36,7 +36,7 @@ func _initialize() -> void:
 	chk("none and empty are silent", SfxBank.is_silent("none") and SfxBank.is_silent("") and not SfxBank.is_silent("sfx_hit_light"))
 	chk("entry lookup", (SfxBank.entry(map, "a") as Dictionary).get("file") == "x" and SfxBank.entry(map, "sfx_hit_light").is_empty())
 	# --- data
-	chk("skill name -> id", dm.get_skill_id_by_name("Song Trảm Vô Vỏ") == "sk_hellfire_basic" and dm.get_skill_id_by_name("Ash Slash") == "sk_ronin_basic" and dm.get_skill_id_by_name("nope") == "")
+	chk("skill name -> id", dm.get_skill_id_by_name("Song Trảm Vô Vỏ") == "sk_hellfire_basic" and dm.get_skill_id_by_name("Xích Hỏa Liên Trảm") == "sk_karma_chain" and dm.get_skill_id_by_name("nope") == "")
 	var real: Dictionary = dm.get_audio_map()
 	chk("audio.json loaded", (real.get("heroes", {}) as Dictionary).has("hero_hellfire_samurai") and (real.get("sounds", {}) as Dictionary).has("samurai_basic_attack"))
 	# --- AudioManager with the real map
@@ -61,10 +61,10 @@ func _initialize() -> void:
 	chk("dodge whoosh", _playing(am._sfx_streams["sfx_dodge_whoosh"]))
 	_stop_all(); bus.emit_signal("counterattack_triggered")
 	chk("counter slash", _playing(am._sfx_streams["sfx_counter_slash"]))
-	sm.data["roster"]["selectedHeroId"] = "hero_ronin"
-	_stop_all(); bus.emit_signal("player_action_started", "Ash Slash", false)
-	chk("another hero's basic attack has no start sound", not _any_playing())
-	_stop_all(); bus.emit_signal("player_action_impact", "Ash Slash", 100, false)
+	sm.data["roster"]["selectedHeroId"] = "hero_no_sounds"   # a hero with no entry in audio.json
+	_stop_all(); bus.emit_signal("player_action_started", "Song Trảm Vô Vỏ", false)
+	chk("a hero with no sounds of its own has no start sound", not _any_playing())
+	_stop_all(); bus.emit_signal("player_action_impact", "Song Trảm Vô Vỏ", 100, false)
 	chk("... and plays the default hit", _playing(light))
 	# --- mute, delay, volume
 	sm.data["roster"]["selectedHeroId"] = "hero_hellfire_samurai"
@@ -133,6 +133,14 @@ func _initialize() -> void:
 	skills_map["sk_karma_chain"] = saved_chain
 	for ev: String in hero_events:
 		hero_map[ev] = saved_events[ev]
+	# --- the Master bus limiter (data/audio.json "master")
+	var lims: Array = []
+	for i: int in range(AudioServer.get_bus_effect_count(0)):
+		if AudioServer.get_bus_effect(0, i) is AudioEffectHardLimiter: lims.append(AudioServer.get_bus_effect(0, i))
+	var mcfg: Dictionary = real.get("master", {}) as Dictionary
+	chk("one hard limiter on the Master bus, set from the data", lims.size() == 1 and is_equal_approx((lims[0] as AudioEffectHardLimiter).ceiling_db, float(mcfg["limiterCeilingDb"])) and is_equal_approx((lims[0] as AudioEffectHardLimiter).release, float(mcfg["limiterReleaseSec"])))
+	am.call("_setup_master")
+	chk("setting it up again adds no second limiter", AudioServer.get_bus_effect_count(0) == lims.size() and AudioServer.is_bus_effect_enabled(0, 0))
 	print("AUDIOTEST pass=%d fail=%d" % [ok, bad])
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://test_save_tmp.dat"))
 	quit()

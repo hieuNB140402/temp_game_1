@@ -1,0 +1,72 @@
+# 07 — Combat mechanics: Stagger and Execution, Perfect Chain, Blind Fog, status interactions
+
+Batch 1 of the gameplay expansion (Task 16.1, approved after a demo round on 2026-12-17). Order agreed with the owner: mechanics,
+then the enemies (rebuilt with rigs, data move sets, AI, balance), then the modes (Boss Rush, then Relics + Endless Abyss).
+The numbers live in `data/mechanics.json`; the rules in `scenes/battle/CombatMech.gd` (`BattleFSM.mech`, rebuilt every fight);
+the battle screen's side in `scenes/battle/CombatMechHud.gd` and `HudCues.gd`. Tests: `tests/test_mechanics.gd`.
+
+## 1. Stagger
+
+- A full Break gauge staggers the enemy, once, whether the break came from the hero's action or from a parry in the enemy's combo
+  (`CombatMech.stagger`, from `BattleFSM._damage_enemy_break` and `_enter_post_action_check`). It sets `_stunned["enemy"]`, shatters
+  every shield layer and emits `enemy_staggered(true)`.
+- A break during the enemy's combo cuts the combo: no further hit starts (`_advance_enemy_hit_or_finish`). A counter that was earned still fires.
+- The staggered enemy loses its next turn. The stagger lasts through the hero's next turn (`stagger_turn`), with `+30%` damage taken
+  (`STUNNED_DAMAGE_MULTIPLIER`), and ends when that turn ends (`on_turn_end`): the gauge empties, `enemy_staggered(false)`.
+  An extra action inside the turn (Dấu Ấn) keeps it.
+- Screen: the enemy gets a cold tint and small cross glints over its head, a pulsing STAGGERED call above it (never a ring).
+
+## 2. Execution
+
+- On the stagger turn the skill area shows **EXECUTE** (`ExecuteBtn`, at the top, under the header): the hero's `executionId`
+  skill, for the Hellfire Samurai `sk_hellfire_execute` **Diêm La Trảm** (`type: EXECUTION`, `execution: true`, 0 AP, x3.2,
+  30% armour pierce, clip `skill_execute`: crouch, leap, a cut straight down, `motion: execute`). Once per stagger, no timing
+  window; a normal skill can be used instead.
+- After its blow (`PlayerActionResolver` -> `finish_execution`) an enemy at or below `killThresholdByRole[role]` of its max HP
+  dies outright: `NORMAL 0.35`, `ELITE 0.25`, `BOSS 0.15`. `execution_landed(killed)`.
+- A kill by Execution pays `killBonusGoldPct` (0.15) of the stage's gold per kill: a single fight adds it in `victory_loot`
+  (split across the waves), an expedition adds it node by node in `ExpeditionManager.record_battle_clear(..., execution_kills)`
+  (STAGE: `stage gold x pct x kills / battle nodes`, into `bonus_loot`; GREED: `140 x greed mult x pct x kills` into the pot).
+- Screen: `ExecutionVfx` (a crimson gather, a glint on the blade, the cut drawn whole so it holds through the hit-stop, flares,
+  a dark beat, shake, floor cracks, embers; ash on a kill). Banner `EXECUTED · BONUS GOLD`, or `EXECUTION` when the enemy stands.
+
+## 3. Perfect Chain
+
+- `PERFECT_PARRY` / `PERFECT_DODGE` add 1; `PARRY` / `DODGE` keep it; `HIT` or a lock-out (`MISS_WINDOW`) reset it to 0.
+  It carries across turns and expedition nodes (`RunCarry` `chain`), like everything on the hero.
+- Milestones (`perfectChain.milestones`): at 3 the next damaging action hits `+20%` (once, `boost`), at 6 `+1 AP`, at 9 `+40`
+  break damage and the chain wraps to 0. `perfect_chain_changed(count, milestone)`.
+- Screen: under the turn banner, `PERFECT xN` and nine pips (the milestones wider and gold); a call with what the milestone gave.
+- Sim (12 fights per stage, every stage, tap spread 70 / 40 ms): milestone 3 about once a fight, 6 about 0.1-0.6, 9 under 0.25.
+
+## 4. Blind Fog (chapter 3 mutator)
+
+- `data/expedition.json` `mutators[BLIND_FOG].timing`: `cueLeadMult 0.6` (each hit's warning comes 40% later: `telegraphCueMs =
+  impact - (impact - cue) x 0.6`, `CombatMech.cue_hits`, cached per attack) and `hideCueType true`. `RunEffects.timing()` folds
+  every effect's `timing` (product / or); the validator checks `cueLeadMult` in 0.2..1 and `hideCueType` a bool.
+- With `hideCueType` the glow is one pale colour for every hit, the banner says `IN THE FOG: LISTEN` then `NOW!`, both buttons
+  flash, the enemy closes in at the same pace either way. Only the cue sounds tell them apart (`sfx_cue_parryable` a short high
+  ping, `sfx_cue_unblockable` a deep low boom). The windows and the parry / dodge rules are unchanged.
+- Screen: a pixel fog (fbm banks, 4 px cells, stepped alpha) drawn into a quarter-size SubViewport at z 20 over the arena,
+  thinning out above the skill panel (`assets/shaders/fog.gdshader`).
+- The balance bot taps relative to the impact, not the cue, so it cannot measure the fog's difficulty: play-test it.
+
+## 5. Status interactions
+
+- `statusInteractions[]`: `BLOODFIRE` — at the enemy's turn start, if it carries `BLEED` and at least one `BURN` (Nghiệp Hỏa stacks
+  count as burns, `karmaStacksCountAsBurn`), it takes `damagePerBurn (4) x burns`. `status_detonated("BLOODFIRE", dmg)`.
+- The rule is in the engine only: the Hellfire Samurai has no Bleed source. Owner decision: Bleed comes later with the Relics.
+
+## 6. One hero
+
+- Only the Hellfire Samurai is in the game (owner decision 2026-12-17; the other heroes come back rebuilt with rigs, like the enemies).
+  The old designs are in git history (commit 2cf0236).
+- `heroes.json` `retiredHeroes[]` (`id`, optional `refund`): `autoload/SaveMigration.sync_roster` (on every load) drops a retired
+  hero from the roster, unequips its gear (the items stay in the bag), pays its refund once (Eclipse Kunoichi: 1200 Gems,
+  `migrations.retiredHeroesRefunded`) and falls back to the Samurai as the selected hero.
+- Home hides the hero arrows and the Hero tab its hero list while there is a single hero.
+
+## 7. Signals (EventBus)
+
+`enemy_staggered(on: bool)`, `execution_landed(killed: bool)`, `perfect_chain_changed(count: int, milestone: int)`;
+`status_detonated` also carries `BLOODFIRE`.

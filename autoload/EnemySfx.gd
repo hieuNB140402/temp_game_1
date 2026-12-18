@@ -1,0 +1,72 @@
+class_name EnemySfx
+extends Node
+## An enemy's own sounds (data/audio.json "enemies", read by SfxBank.enemy_layers), a child of AudioManager that plays them through its play_key:
+## - a rig clip's timeline as the clip starts (EventBus.enemy_clip_started). Delays are clip time: divided by the clip's speed (Frenzy), and the
+##   timers follow the game's time scale (hit-stop) and stop while the game is paused, so the sounds stay on the clip's frames;
+## - the enemy's battle events: its passives (EnemyPassives: bleed, rust, rustHeal, carapaceOn, carapaceHit) and a stagger (staggered).
+## A clip heard again within REPEAT_SEC stays quiet (a combo's quick hits each set the hurt pose). The death clip drops the layers still
+## waiting (a combo cut short); so do a new fight and the hero's fall.
+
+const REPEAT_SEC: float = 0.35
+const PASSIVE_EVENTS: Dictionary = {"bleed": "bleed", "rust": "rust", "rust_heal": "rustHeal", "carapace_hit": "carapaceHit"}
+
+var play: Callable   # AudioManager.play_key(key, extra_delay, extra_db)
+var enemy_id: String = ""   # the enemy whose clips were heard last: its events are looked up under it
+var _serial: int = 0
+var _last: Dictionary = {}   # clip -> Time.get_ticks_msec() of its last start
+
+
+static func make(player: Callable) -> EnemySfx:
+	var es := EnemySfx.new()
+	es.name = "EnemySfx"
+	es.play = player
+	return es
+
+
+func _ready() -> void:
+	var bus: Node = get_tree().root.get_node_or_null("EventBus")
+	if bus == null: return
+	bus.connect("enemy_clip_started", _on_clip)
+	bus.connect("enemy_passive", _on_passive)
+	bus.connect("enemy_staggered", func(on: bool) -> void: if on: _event("staggered"))
+	bus.connect("battle_state_changed", _on_state)
+
+
+func _on_clip(enemy: String, clip: String, speed: float) -> void:
+	enemy_id = enemy
+	var layers: Array = SfxBank.enemy_layers(DataManager.get_audio_map(), enemy, "clips", clip)
+	if layers.is_empty(): return
+	var now: int = Time.get_ticks_msec()
+	if now - int(_last.get(clip, -100000)) < int(REPEAT_SEC * 1000.0): return
+	_last[clip] = now
+	if clip == "defeated": _serial += 1
+	_schedule(layers, maxf(speed, 0.05))
+
+
+func _on_passive(kind: String, value: int) -> void:
+	if kind == "carapace":
+		if value > 0: _event("carapaceOn")
+	elif PASSIVE_EVENTS.has(kind):
+		_event(str(PASSIVE_EVENTS[kind]))
+
+
+func _on_state(state: int) -> void:
+	if state == BattleFSM.State.BATTLE_INIT or state == BattleFSM.State.BATTLE_DEFEAT:
+		_serial += 1
+		_last.clear()
+
+
+func _event(event: String) -> void:
+	if not enemy_id.is_empty(): _schedule(SfxBank.enemy_layers(DataManager.get_audio_map(), enemy_id, "events", event), 1.0)
+
+
+func _schedule(layers: Array, speed: float) -> void:
+	for layer: Variant in layers:
+		var l: Dictionary = layer as Dictionary
+		var delay: float = float(l["delayMs"]) / 1000.0 / speed
+		if delay <= 0.0: play.call(str(l["key"]), 0.0, float(l["volumeDb"]))
+		else: get_tree().create_timer(delay, false).timeout.connect(_fire.bind(_serial, str(l["key"]), float(l["volumeDb"])))
+
+
+func _fire(serial: int, key: String, db: float) -> void:
+	if serial == _serial: play.call(key, 0.0, db)

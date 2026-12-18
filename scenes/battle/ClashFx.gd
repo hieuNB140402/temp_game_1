@@ -163,8 +163,9 @@ func _chop_impact(host: Node, p: Vector2) -> void:
 	if juice != null:
 		juice._spawn_ground_cracks(feet)
 	var tw: Tween = enemy_actor.visual_root.create_tween().set_ignore_time_scale(true)
-	tw.tween_property(enemy_actor.visual_root, "scale", Vector2(1.16, 0.82), 0.05).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
-	tw.tween_property(enemy_actor.visual_root, "scale", Vector2.ONE, 0.45).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+	var base: Vector2 = enemy_actor.visual_root.scale   # squash relative to the unit's own size (a boss is 1.16x, a rig may carry a "display" size)
+	tw.tween_property(enemy_actor.visual_root, "scale", base * Vector2(1.16, 0.82), 0.05).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+	tw.tween_property(enemy_actor.visual_root, "scale", base, 0.45).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
 
 
 ## Freeze frame (real seconds, near-zero time scale) then a slow-motion tail that eases back to normal speed.

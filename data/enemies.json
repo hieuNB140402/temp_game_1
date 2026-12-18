@@ -230,6 +230,123 @@
           ]
         }
       ]
+    },
+    {
+      "id": "enemy_malvok",
+      "name": "Malvok",
+      "title": "Rustbone Warden",
+      "tier": "NORMAL",
+      "baseStats": {"maxHp": 340, "attack": 44, "defense": 19, "maxBreakGauge": 140},
+      "phase2ThresholdHpRatio": 0.5,
+      "frenzy": {"phase": 2, "speed": 1.25},
+      "passives": {
+        "serratedRust": {"bleedAtk": 0.14, "bleedTurns": 3, "burstAt": 3, "burstAtk": 0.6, "rustTurns": 2, "healMult": 0.5},
+        "spinedCarapace": {"reduction": 0.3}
+      },
+      "attacks": [
+        {
+          "id": "atk_malvok_cleave",
+          "heavy": true,
+          "intentIcon": "UNBLOCKABLE",
+          "phase": 1,
+          "weight": 22,
+          "hits": [
+            {"telegraphCueMs": 620, "impactTimeMs": 1400, "damageMultiplier": 1.4, "canParry": false, "canDodge": true, "statusEffect": null, "clip": "atk_cleave", "rend": true}
+          ]
+        },
+        {
+          "id": "atk_malvok_claw",
+          "intentIcon": "SLASH",
+          "phase": 1,
+          "weight": 20,
+          "reach": 190,
+          "hits": [
+            {"telegraphCueMs": 380, "impactTimeMs": 820, "damageMultiplier": 0.8, "canParry": true, "canDodge": true, "statusEffect": null, "clip": "atk_claw"}
+          ]
+        },
+        {
+          "id": "atk_malvok_ripper",
+          "intentIcon": "COMBO_3",
+          "phase": 1,
+          "weight": 22,
+          "reach": 190,
+          "hits": [
+            {"telegraphCueMs": 520, "impactTimeMs": 1100, "damageMultiplier": 0.6, "canParry": true, "canDodge": true, "statusEffect": null, "clip": "atk_ripper_1"},
+            {"telegraphCueMs": 1480, "impactTimeMs": 2060, "damageMultiplier": 0.7, "canParry": true, "canDodge": true, "statusEffect": null, "clip": "atk_ripper_2", "rend": true},
+            {"telegraphCueMs": 2400, "impactTimeMs": 3080, "damageMultiplier": 0.95, "canParry": false, "canDodge": true, "statusEffect": null, "clip": "atk_ripper_3"}
+          ]
+        },
+        {
+          "id": "atk_malvok_dash",
+          "heavy": true,
+          "intentIcon": "HEAVY",
+          "phase": 1,
+          "maxPhase": 1,
+          "weight": 14,
+          "approach": "dash",
+          "hits": [
+            {"telegraphCueMs": 700, "impactTimeMs": 1600, "damageMultiplier": 1.15, "canParry": true, "canDodge": true, "statusEffect": null, "clip": "atk_dash", "rend": true}
+          ]
+        },
+        {
+          "id": "atk_malvok_dash_feint",
+          "heavy": true,
+          "intentIcon": "HEAVY",
+          "phase": 1,
+          "maxPhase": 1,
+          "weight": 10,
+          "approach": "dash",
+          "hits": [
+            {"telegraphCueMs": 520, "impactTimeMs": 1900, "damageMultiplier": 1.15, "canParry": true, "canDodge": true, "statusEffect": null, "clip": "atk_dash_feint", "rend": true, "feintOffsetMs": 600}
+          ]
+        },
+        {
+          "id": "atk_malvok_dash_cleave",
+          "heavy": true,
+          "intentIcon": "COMBO_2",
+          "phase": 2,
+          "weight": 24,
+          "approach": "dash",
+          "hits": [
+            {"telegraphCueMs": 700, "impactTimeMs": 1600, "damageMultiplier": 1.15, "canParry": true, "canDodge": true, "statusEffect": null, "clip": "atk_dash", "rend": true},
+            {"telegraphCueMs": 2250, "impactTimeMs": 3000, "damageMultiplier": 1.4, "canParry": false, "canDodge": true, "statusEffect": null, "clip": "atk_cleave_chain", "rend": true}
+          ]
+        },
+        {
+          "id": "atk_malvok_horn",
+          "heavy": true,
+          "intentIcon": "COMBO_2",
+          "phase": 1,
+          "weight": 12,
+          "reach": 190,
+          "hits": [
+            {"telegraphCueMs": 480, "impactTimeMs": 1060, "damageMultiplier": 0.7, "canParry": true, "canDodge": true, "statusEffect": null, "clip": "atk_horn"},
+            {"telegraphCueMs": 1380, "impactTimeMs": 1980, "damageMultiplier": 0.9, "canParry": false, "canDodge": true, "statusEffect": null, "clip": "atk_stomp"}
+          ]
+        },
+        {
+          "id": "atk_malvok_tailwhip",
+          "intentIcon": "UNBLOCKABLE",
+          "phase": 1,
+          "reactTo": ["sk_karma_step"],
+          "holdMs": 150,
+          "approach": "none",
+          "hits": [
+            {"telegraphCueMs": 120, "impactTimeMs": 560, "damageMultiplier": 0.8, "canParry": false, "canDodge": true, "statusEffect": null, "clip": "atk_tailwhip"}
+          ]
+        },
+        {
+          "id": "atk_malvok_roar",
+          "intentIcon": "UNBLOCKABLE",
+          "phase": 2,
+          "opener": 2,
+          "approach": "none",
+          "push": 70,
+          "hits": [
+            {"telegraphCueMs": 650, "impactTimeMs": 1450, "damageMultiplier": 0.5, "canParry": false, "canDodge": true, "statusEffect": null, "clip": "atk_roar", "waveMs": 260}
+          ]
+        }
+      ]
     }
   ]
 }

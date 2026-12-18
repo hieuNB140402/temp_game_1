@@ -74,6 +74,8 @@ func _ready() -> void:
 	_next_hero = _chevron_button(1, "NextHeroBtn")
 	_prev_hero.pressed.connect(func() -> void: hero_step.emit(-1))
 	_next_hero.pressed.connect(func() -> void: hero_step.emit(1))
+	var many: bool = (get_tree().root.get_node("DataManager").call("get_all_heroes") as Array).size() > 1   # one hero in the game: nothing to step through
+	_prev_hero.visible = many; _next_hero.visible = many
 	_build_plate()
 	_build_banner()
 	_build_play()
@@ -116,7 +118,7 @@ func _chevron_button(dir: int, node_name: String) -> Button:
 	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	var t := TextureRect.new()
 	t.texture = UiKit.chevron(dir)
-	t.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	t.texture_filter = UiKit.ICON_FILTER
 	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	t.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)

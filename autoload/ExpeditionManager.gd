@@ -104,7 +104,7 @@ func is_final_node() -> bool:
 
 ## A battle node is won. `carry` is RunCarry.capture of the fight; it goes into the next node. Elite loot (Hell Ember, +4 Upgrade Stones)
 ## goes into the bag (bonus_loot), paid with the stage at the end of the run and lost with it on a defeat.
-func record_battle_clear(saved_hp: int, saved_ap: int, carry: Dictionary = {}) -> Dictionary:
+func record_battle_clear(saved_hp: int, saved_ap: int, carry: Dictionary = {}, execution_kills: int = 0) -> Dictionary:
 	persistent_hp = maxi(1, saved_hp)
 	persistent_ap = maxi(0, saved_ap)
 	hero_carry = carry.duplicate(true)
@@ -113,6 +113,9 @@ func record_battle_clear(saved_hp: int, saved_ap: int, carry: Dictionary = {}) -
 	if mode == "STAGE" and str(get_current_node().get("role", "")) == "ELITE":
 		bonus_loot["hellEmber"] = int(bonus_loot.get("hellEmber", 0)) + int((DataManager.get_ember_drops() as Dictionary).get("eliteNode", 0))
 		bonus_loot["upgradeStones"] = int(bonus_loot["upgradeStones"]) + ELITE_STONES
+	var exec_pct: float = float(CombatMech.cfg().get("execution", {}).get("killBonusGoldPct", 0.0)) * float(execution_kills)   # kills by EXECUTE: extra gold
+	if mode == "STAGE": bonus_loot["gold"] = int(bonus_loot["gold"]) + roundi(float((stage_data.get("rewards", {}) as Dictionary).get("gold", 0)) * exec_pct / float(maxi(1, battle_node_count())))
+	elif mode == "GREED": greed_pot["gold"] = int(greed_pot["gold"]) + roundi(140.0 * greed_mult * exec_pct)
 	var contract_epic: bool = false
 	if not active_contract.is_empty():
 		var base_r: Dictionary = stage_data.get("rewards", {})

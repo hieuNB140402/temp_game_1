@@ -19,8 +19,8 @@ All transitions go through `change_state(next_state: State)`. Combat pacing is *
 - `TURN_START`:
   - Tick status effects (`BLEED`, `BURN`).
   - Run effects fire `turn_start` (data, `RunEffects`): **`POISON_MIASMA`** drains `5% Max HP` on the Player's turn start (never below `1` HP). Not on the turn right after a revive.
-  - If active unit is Stunned: clear stun, reset Break Gauge to `0`, swap turn.
-  - Player turn -> `PLAYER_DECISION` (the enemy intent tag is gone from the HUD, so `BLIND_FOG` has no in-battle effect for now: only its `FOG` tag on the stage card remains). Enemy turn -> `ENEMY_TELEGRAPH`.
+  - A staggered enemy loses its turn; the stagger lasts through the hero's next turn (EXECUTE offered) and ends when that turn ends: gauge back to `0` (`CombatMech`, `07_combat_mechanics.md`). A stunned hero loses its turn as before.
+  - Player turn -> `PLAYER_DECISION`. Enemy turn -> `ENEMY_TELEGRAPH` (under `BLIND_FOG` each cue comes 40% later and does not show the hit's kind: `07_combat_mechanics.md` 4).
 - `PLAYER_DECISION` -> `PLAYER_ACTION`: Execute Basic Attack (`0 AP`, `+1 AP`) or Skill (`2..5 AP`), applying Damage (reduced by Mechanic Shield if active), Break Damage, Lifesteal, Status Effects, and Status Detonations.
 - `ENEMY_TELEGRAPH` -> `ENEMY_HIT_RESOLVE`:
   - Emit `enemy_telegraph_cue` at `telegraphCueMs`.
@@ -29,7 +29,7 @@ All transitions go through `change_state(next_state: State)`. Combat pacing is *
   - **Mixed Combo Counter Rule:** `all_hits_parried` starts `true`. For parryable yellow hits (`canParry == true`), `PARRY` / `PERFECT_PARRY` keeps `all_hits_parried = true` while `DODGE` or `HIT` sets it `false`. For unblockable red hits (`canParry == false`), a clean **`DODGE` or `PERFECT_DODGE` preserves `all_hits_parried`**! Completing the entire combo with `all_hits_parried == true` triggers `PLAYER_COUNTERATTACK`.
 - `PLAYER_COUNTERATTACK`: Automatic high-damage riposte + strips **1 Mechanic Shield layer**.
 - `POST_ACTION_CHECK`:
-  - Guard Break (`enemy_break >= enemy_max_break`) stuns enemy for 1 turn (`+30%` damage taken) and shatters **all remaining Mechanic Shield layers**.
+  - Guard Break (`enemy_break >= enemy_max_break`) staggers the enemy (`+30%` damage taken, it loses its turn, the hero gets EXECUTE on the next turn) and shatters **all remaining Mechanic Shield layers**. A break by a parry mid-combo cuts the combo. Perfect Chain and Execution: `07_combat_mechanics.md`.
   - On Enemy HP `<= 0`: advance to next wave/expedition node (showing Blessing / Event / Greed Retreat overlay) or `BATTLE_VICTORY` on final node.
   - On Player HP `<= 0`: offer `REVIVE_PROMPT` (`expedition_second_wind`: restores **`60% Max HP`**, clears debuffs, preserves all Blessings; `1` per run), else `BATTLE_DEFEAT` (in Greed Dungeon, offers `greed_insurance` Ad to keep `100%` of the loot pot instead of losing `50%`).
 

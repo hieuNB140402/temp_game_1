@@ -48,7 +48,7 @@ func _ready() -> void:
 	vb.add_child(sub_label)
 	dot = TextureRect.new()
 	dot.texture = UiKit.dot_texture()
-	dot.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	dot.texture_filter = UiKit.ICON_FILTER
 	dot.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	dot.custom_minimum_size = Vector2(36.0, 36.0)
 	dot.set_anchors_preset(Control.PRESET_TOP_RIGHT)

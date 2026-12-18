@@ -1,16 +1,19 @@
 extends SceneTree
 ## Balance simulation: bots fight the real BattleFSM (no scene, no art) on every stage and report win rate / turns / HP left per policy.
-##   godot --headless --path . -s tools/sim/karma_sim.gd -- <fights per cell> <parry sigma ms> [stage filter like 1:5,2:1]
-## Policies: basic (samurai basic only), build1 (Đảo Thế Kích Nổ), build2 (Kiếm Thánh Phản Kích), ronin (the free hero, basic + his two skills) as a reference.
+##   godot --headless --path . -s tools/sim/karma_sim.gd -- <fights per cell> <parry sigma ms> [stage filter like 1:5,2:1 | malvok] [passives]
+## "malvok" fights each expedition node where Malvok stands instead (the ELITE nodes), from full HP; [passives] replaces that enemy's "passives" for the run:
+## "none", or a JSON object like {"serratedRust": {...}, "spinedCarapace": {...}} (EnemyPassives), to compare numbers before they go in the data.
+## Policies: basic (samurai basic only), build1 (Đảo Thế Kích Nổ), build2 (Kiếm Thánh Phản Kích).
 ## Parry model: every enemy hit is answered with a tap offset from its impact by N(0, sigma) ms (Dodge for unblockable hits); the FSM's timing controller decides the outcome.
 
 var usage: Dictionary = {}   # policy -> {skill id: casts}
+var mech: Dictionary = {}    # policy -> counts of the combat mechanics (data/mechanics.json): perfects, chain milestones, Executions, kills by Execution
+var cur_policy: String = ""
 
 const POLICIES: Dictionary = {
 	"basic": ["hero_hellfire_samurai", []],
 	"build1": ["hero_hellfire_samurai", ["sk_karma_chain", "sk_karma_wave", "sk_karma_mark", "sk_karma_rush", "sk_karma_step", "sk_karma_sever"]],
 	"build2": ["hero_hellfire_samurai", ["sk_karma_guard", "sk_karma_riposte", "sk_karma_body", "sk_karma_absorb", "sk_karma_step", "sk_karma_realm"]],
-	"ronin": ["hero_ronin", ["sk_ronin_iaido", "sk_ronin_cinder_cleave"]],
 }
 
 
@@ -26,15 +29,6 @@ func _choose(policy: String, fsm: BattleFSM, dm: Node) -> String:
 	var basic: String = str(fsm.hero_data.get("basicAttackId", ""))
 	if policy == "basic":
 		return basic
-	if policy == "ronin":
-		var best: String = basic
-		var best_mult: float = 0.0
-		for id: Variant in loadout:
-			var sk: Dictionary = dm.get_skill(str(id))
-			if ap >= int(sk.get("apCost", 0)) and float(sk.get("damageMultiplier", 0.0)) * maxf(1.0, float(sk.get("hits", 1))) > best_mult:
-				best = str(id)
-				best_mult = float(sk.get("damageMultiplier", 0.0)) * maxf(1.0, float(sk.get("hits", 1)))
-		return best
 	var hp_ratio: float = float(fsm.player_hp) / float(fsm.player_max_hp)
 	if policy == "build1":
 		if can.call("sk_karma_step") and (k.stacks >= 6 or fsm.enemy_hp <= k.stacks * 40):
@@ -68,12 +62,18 @@ func _choose(policy: String, fsm: BattleFSM, dm: Node) -> String:
 	return basic
 
 
-func _fight(policy: String, chapter: int, stage: int, sigma: float, dm: Node) -> Dictionary:
+func _fight(policy: String, chapter: int, stage: int, sigma: float, dm: Node, node: Dictionary = {}) -> Dictionary:
 	var cfg: Array = POLICIES[policy]
+	cur_policy = policy
+	_count("fights")
 	var fsm := BattleFSM.new()
 	fsm.auto_process = false
 	root.add_child(fsm)
-	fsm.start_battle(str(cfg[0]), chapter, stage)
+	if node.is_empty():
+		fsm.start_battle(str(cfg[0]), chapter, stage)
+	else:
+		var st: Dictionary = dm.get_stage(chapter, stage)
+		fsm.start_expedition_node(str(cfg[0]), st, node, RunEffects.build([], {}, str(st.get("mutator", "NONE"))))
 	if not (cfg[1] as Array).is_empty():
 		fsm.hero_data["skillIds"] = (cfg[1] as Array).duplicate()
 	else:
@@ -89,7 +89,10 @@ func _fight(policy: String, chapter: int, stage: int, sigma: float, dm: Node) ->
 		var s: int = fsm.current_state
 		if s == BattleFSM.State.BATTLE_VICTORY or s == BattleFSM.State.BATTLE_DEFEAT or s == BattleFSM.State.REVIVE_PROMPT:
 			break
-		if s == BattleFSM.State.PLAYER_DECISION:
+		if s == BattleFSM.State.PLAYER_DECISION and fsm.mech.can_execute(fsm):   # every bot takes the Execution when it is offered
+			fsm.mech.try_execute(fsm)
+			_count("exec")
+		elif s == BattleFSM.State.PLAYER_DECISION:
 			var pick: String = _choose(policy, fsm, dm)
 			if fsm.submit_player_action(pick):
 				var u: Dictionary = usage.get(policy, {}) as Dictionary
@@ -118,22 +121,46 @@ func _fight(policy: String, chapter: int, stage: int, sigma: float, dm: Node) ->
 	return out
 
 
+func _count(key: String, n: int = 1) -> void:
+	var m: Dictionary = mech.get(cur_policy, {}) as Dictionary
+	m[key] = int(m.get(key, 0)) + n
+	mech[cur_policy] = m
+
+
 func _initialize() -> void:
 	await process_frame
 	await process_frame
+	var bus: Node = root.get_node("EventBus")
+	bus.connect("defense_resolved", func(r: String, _d: int) -> void: if r.begins_with("PERFECT"): _count("perfect"))
+	bus.connect("perfect_chain_changed", func(_c: int, m: int) -> void: if m > 0: _count("chain%d" % m))
+	bus.connect("execution_landed", func(k: bool) -> void: if k: _count("execKill"))
+	bus.connect("enemy_passive", func(k: String, v: int) -> void:
+		if k == "bleed" or k == "carapace_hit": _count(k)
+		elif k == "rust": _count("rust"); _count("rustDmg", v)
+		elif k == "rust_heal": _count("healLost", v))
 	var args: PackedStringArray = OS.get_cmdline_user_args()
 	var fights: int = int(args[0]) if args.size() > 0 else 10
 	var sigma: float = float(args[1]) if args.size() > 1 else 70.0
 	var only: PackedStringArray = args[2].split(",") if args.size() > 2 else PackedStringArray()
+	var elite: bool = only.has("malvok")
+	if args.size() > 3:
+		var pv: Variant = {} if args[3] == "none" else JSON.parse_string(args[3])
+		(root.get_node("DataManager").get_enemy("enemy_malvok") as Dictionary)["passives"] = pv
+		print("passives ", JSON.stringify(pv))
 	var sm: Node = root.get_node("SaveManager")
-	sm.save_path = "user://sim_save_tmp.dat"
+	sm.save_path = "user://sim_save_tmp_mech.dat"
 	sm.reset_save()
 	seed(7)
 	var dm: Node = root.get_node("DataManager")
 	print("stage      | ", " | ".join(POLICIES.keys()))
 	for st: Dictionary in dm.get_all_stages():
 		var key: String = "%d:%d" % [int(st["chapter"]), int(st["stage"])]
-		if not only.is_empty() and not only.has(key):
+		if not only.is_empty() and not only.has(key) and not elite:
+			continue
+		var node: Dictionary = {}
+		for n: Variant in st.get("nodes", []):
+			if elite and str((n as Dictionary).get("enemyId", "")) == "enemy_malvok": node = n as Dictionary
+		if elite and node.is_empty():
 			continue
 		var row: Array[String] = []
 		for policy: String in POLICIES:
@@ -141,14 +168,16 @@ func _initialize() -> void:
 			var turns: int = 0
 			var hp: float = 0.0
 			for _i: int in range(fights):
-				var r: Dictionary = _fight(policy, int(st["chapter"]), int(st["stage"]), sigma, dm)
+				var r: Dictionary = _fight(policy, int(st["chapter"]), int(st["stage"]), sigma, dm, node)
 				wins += 1 if bool(r["won"]) else 0
 				turns += int(r["turns"])
 				hp += float(r["hp"])
 			row.append("%3d%% %4.1ft %3d%%hp" % [roundi(100.0 * float(wins) / float(fights)), float(turns) / float(fights), roundi(100.0 * hp / float(fights))])
 		print("%-10s | %s" % [key + (" B" if bool(st.get("isBoss", false)) else ""), " | ".join(row)])
-	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://sim_save_tmp.dat"))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://sim_save_tmp_mech.dat"))
 	for policy: String in usage:
 		print("casts %-7s %s" % [policy, JSON.stringify(usage[policy])])
+	for policy: String in mech:
+		print("mech  %-7s %s" % [policy, JSON.stringify(mech[policy])])
 	print("SIMDONE")
 	quit()

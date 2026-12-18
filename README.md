@@ -35,11 +35,11 @@ Preset **Android** dùng Gradle (để sau này gắn plugin AdMob / Billing). T
 
 ## Kiểm tra dữ liệu & cấu trúc
 
-- `tests/` — headless Godot tests (`godot --headless --path . -s tests/test_karma.gd`, `fuzz_karma.gd`, `test_audio.gd`, `test_battle_hud.gd`); `tests/autoplay/` — a bot that plays the real game (Home, every popup and tab, expeditions for every hero, timed / missed defence taps, pause, victory / defeat / revive) and reports engine errors, broken invariants and stuck states: `godot --headless --fixed-fps 60 --path . -s tests/autoplay/autoplay.gd -- <seed> <game seconds>`; on a phone `tools/android/autoplay.sh` (separate test app); `tools/sim/karma_sim.gd` balance simulation
+- `tests/` — headless Godot tests (`godot --headless --path . -s tests/test_karma.gd`, `fuzz_karma.gd`, `test_audio.gd`, `test_battle_hud.gd`, `test_mechanics.gd`, `test_run.gd`, `test_layout.gd`); `tests/autoplay/` — a bot that plays the real game (Home, every popup and tab, expeditions, timed / missed defence taps, pause, victory / defeat / revive) and reports engine errors, broken invariants and stuck states: `godot --headless --fixed-fps 60 --path . -s tests/autoplay/autoplay.gd -- <seed> <game seconds>`; on a phone `tools/android/autoplay.sh` (separate test app); `tools/sim/karma_sim.gd` balance simulation
 - `autoload/` — `EventBus`, `DataManager`, `SaveManager`, `InventoryManager`, `RetentionSystem`, `MonetizationManager`, `AudioManager` (+ `SfxBank`: per-hero / per-skill sound lookup from `data/audio.json`), `ExpeditionManager`, `SkillTreeManager`
 - `scenes/home/` — `MainHome`, Hero & Gear (with Upgrade Relief Ad), Shop & Lootbox, Daily Login, Quests, AFK Chest, Greed Dungeon Mode
 - `scenes/battle/` — `BattleFSM`, `TimingController`, `CombatFormula`, `UnitActor`, `BattleHUD` (+ `HudLayout`, `HudFx`, `PauseMenu`: symmetric HUD, bar / AP motion, pause dialog), `BattleJuiceController`, `ExpeditionOverlay`
-- `data/` — JSON data-driven configs (`heroes.json`, `skills.json`, `skill_tree.json`, `enemies.json`, `equipment.json`, `lootboxes.json`, `quests.json`, `stages.json`, `expedition.json`)
+- `data/` — JSON data-driven configs (`heroes.json`, `skills.json`, `skill_tree.json`, `enemies.json`, `equipment.json`, `lootboxes.json`, `quests.json`, `stages.json`, `expedition.json`, `mechanics.json`)
 - `assets/` — Dark Fantasy Pixel Art sprites, backgrounds, shaders & local `.wav` BGM/SFX
 
 ## Credits

@@ -158,7 +158,7 @@ func _refresh_hero_and_stage() -> void:
 	var sm_data: Dictionary = _root_node("SaveManager").get("data")
 	var dm: Node = _root_node("DataManager")
 	var roster: Dictionary = sm_data.get("roster", {})
-	var hero_id: String = str(roster.get("selectedHeroId", "hero_ronin"))
+	var hero_id: String = str(roster.get("selectedHeroId", "hero_hellfire_samurai"))
 	var hero: Dictionary = dm.call("get_hero", hero_id)
 	home_view.hero_name_lbl.text = str(hero.get("name", "Hero")).to_upper()
 	home_view.hero_role_lbl.text = str(hero.get("archetype", ""))
@@ -182,7 +182,7 @@ func _refresh_badges() -> void:
 
 
 func _open_skill_tree() -> void:
-	var hero_id: String = str(_root_node("SaveManager").get("data").get("roster", {}).get("selectedHeroId", "hero_ronin"))
+	var hero_id: String = str(_root_node("SaveManager").get("data").get("roster", {}).get("selectedHeroId", "hero_hellfire_samurai"))
 	if not bool(_root_node("SkillTreeManager").call("has_tree", hero_id)):
 		return
 	var popup := SkillTreePopup.new()
@@ -193,10 +193,10 @@ func _open_skill_tree() -> void:
 func _cycle_unlocked_hero(dir: int = 1) -> void:
 	var sm: Node = _root_node("SaveManager")
 	var roster: Dictionary = sm.get("data").get("roster", {})
-	var unlocked: Array = roster.get("unlockedHeroes", ["hero_ronin"])
+	var unlocked: Array = roster.get("unlockedHeroes", ["hero_hellfire_samurai"])
 	if unlocked.size() <= 1:
 		return
-	var cur: String = str(roster.get("selectedHeroId", "hero_ronin"))
+	var cur: String = str(roster.get("selectedHeroId", "hero_hellfire_samurai"))
 	var idx: int = unlocked.find(cur)
 	roster["selectedHeroId"] = str(unlocked[posmod(idx + dir, unlocked.size())])
 	sm.get("data")["roster"] = roster

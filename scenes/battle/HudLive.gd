@@ -50,8 +50,9 @@ static func head_crop(actor: UnitActor) -> Texture2D:
 		tex = sf.get_frame_texture(&"idle", 0)
 	elif actor.sprite != null:
 		tex = actor.sprite.texture
-	if tex == null:
-		return null
+	if tex == null:   # a rig-only unit ships its own head-and-shoulders picture
+		var pp: String = "res://assets/sprites/units/%s/rig/portrait.png" % actor.unit_id
+		return load(pp) as Texture2D if ResourceLoader.exists(pp) else null
 	var at := AtlasTexture.new()
 	var base := Rect2(Vector2.ZERO, tex.get_size())
 	if tex is AtlasTexture:

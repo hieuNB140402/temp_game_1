@@ -8,13 +8,14 @@ const IMPACT_SEC: float = 0.34
 const SMOKE: Color = Color(0.20, 0.05, 0.07)
 
 
-static func play(actor: UnitActor, enemy: UnitActor, skill: Dictionary) -> void:
+static func play(actor: UnitActor, enemy: UnitActor, skill: Dictionary, stay_behind: bool = false) -> void:
 	KarmaVfxEx.start(actor, enemy, skill)   # the second half of the kit is timed from here (no-op for other skills)
 	match str(skill.get("motion", "")):
 		"stay": _stay(actor, str(skill.get("anim", "strike")))
 		"lunge": _lunge(actor, enemy, str(skill.get("anim", "strike")))
 		"pierce": _pierce(actor, enemy, str(skill.get("anim", "strike")))
-		"shadow_step": _shadow_step(actor, enemy, str(skill.get("anim", "strike")))
+		"shadow_step": _shadow_step(actor, enemy, str(skill.get("anim", "strike")), stay_behind)
+		"execute": _execute(actor, enemy, str(skill.get("anim", "strike")))
 		_: actor.play_attack_dash(enemy.position.x, false, str(skill.get("anim", "strike")))
 
 
@@ -39,6 +40,19 @@ static func _lunge(actor: UnitActor, enemy: UnitActor, clip: String) -> void:
 	tw.tween_callback(actor.return_to_home.bind(0.3))
 
 
+## Diêm La Trảm: the clip crouches and leaps; he flies at the staggered enemy and the falling chop lands in front of it (ExecutionVfx draws the cut); held, then home.
+static func _execute(actor: UnitActor, enemy: UnitActor, clip: String) -> void:
+	actor.set_pose(clip)
+	ExecutionVfx.start(actor, enemy)
+	var tw: Tween = actor.create_tween()
+	actor.adopt_action_tween(tw)
+	tw.tween_interval(0.07)
+	tw.tween_callback(actor.spawn_afterimage_trail.bind(5, 0.03, Color(0.95, 0.16, 0.20, 0.7)))
+	tw.tween_property(actor, "position:x", enemy.position.x - 190.0, IMPACT_SEC - 0.07).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tw.tween_interval(0.34)
+	tw.tween_callback(actor.return_to_home.bind(0.3))
+
+
 ## Crouch with the katana drawn back (the clip), then burst through the enemy and stop behind it; slide back home afterwards.
 static func _pierce(actor: UnitActor, enemy: UnitActor, clip: String) -> void:
 	actor.set_pose(clip)
@@ -52,7 +66,8 @@ static func _pierce(actor: UnitActor, enemy: UnitActor, clip: String) -> void:
 
 
 ## Crouch, vanish in dark smoke, reappear behind the enemy facing it (the sprite is flipped), stab; vanish again and come back home.
-static func _shadow_step(actor: UnitActor, enemy: UnitActor, clip: String) -> void:
+## stay_behind: the enemy answers at once (EnemyMoves reaction), so he stays there; shadow_home takes him back when it is over.
+static func _shadow_step(actor: UnitActor, enemy: UnitActor, clip: String, stay_behind: bool = false) -> void:
 	actor.set_pose(clip)
 	var home_x: float = actor.position.x
 	var face: float = absf(actor.visual_root.scale.x)
@@ -68,11 +83,33 @@ static func _shadow_step(actor: UnitActor, enemy: UnitActor, clip: String) -> vo
 	tw.tween_callback(_smoke.bind(actor))
 	tw.tween_property(actor.visual_root, "modulate:a", 1.0, 0.04)
 	tw.tween_interval(IMPACT_SEC - 0.29 + 0.22)
+	if stay_behind:
+		tw.tween_callback(actor.set_pose.bind("idle"))
+		actor.set_meta("shadow_home", [home_x, face])
+		return
 	tw.tween_property(actor.visual_root, "modulate:a", 0.0, 0.06)
 	tw.tween_callback(func() -> void:
 		actor.position.x = home_x
 		actor.visual_root.scale.x = face
 		actor.set_pose("idle"))
+	tw.tween_property(actor.visual_root, "modulate:a", 1.0, 0.1)
+
+
+## Back from behind the enemy after a reaction: vanish in smoke, reappear at home facing it again.
+static func shadow_home(actor: UnitActor) -> void:
+	if not actor.has_meta("shadow_home"):
+		return
+	var back: Array = actor.get_meta("shadow_home") as Array
+	actor.remove_meta("shadow_home")
+	var tw: Tween = actor.create_tween()
+	actor.adopt_action_tween(tw)
+	tw.tween_callback(_smoke.bind(actor))
+	tw.tween_property(actor.visual_root, "modulate:a", 0.0, 0.06)
+	tw.tween_callback(func() -> void:
+		actor.position.x = float(back[0])
+		actor.visual_root.scale.x = float(back[1])
+		actor.set_pose("idle"))
+	tw.tween_callback(_smoke.bind(actor))
 	tw.tween_property(actor.visual_root, "modulate:a", 1.0, 0.1)
 
 

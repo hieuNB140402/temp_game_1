@@ -32,6 +32,7 @@ const BGM_BASE_DB: float = -6.0
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS   # the music goes on, and the volume sliders are heard, while the battle is paused
 	load_volumes()
+	_setup_master()
 	_setup_players()
 	_preload_audio()
 	_connect_bus()
@@ -47,6 +48,16 @@ func _setup_players() -> void:
 		var p := AudioStreamPlayer.new()
 		add_child(p)
 		_sfx_pool.append(p)
+
+
+## A hard limiter on the Master bus (data/audio.json "master"): when several sounds land together the mix stays under the ceiling instead of clipping.
+func _setup_master() -> void:
+	for i: int in range(AudioServer.get_bus_effect_count(0)):
+		if AudioServer.get_bus_effect(0, i) is AudioEffectHardLimiter: return
+	var cfg: Dictionary = DataManager.get_audio_map().get("master", {}) as Dictionary
+	var lim := AudioEffectHardLimiter.new()
+	lim.ceiling_db = float(cfg.get("limiterCeilingDb", -1.0)); lim.release = float(cfg.get("limiterReleaseSec", 0.1))
+	AudioServer.add_bus_effect(0, lim)
 
 
 func _preload_audio() -> void:
@@ -116,6 +127,7 @@ func _connect_bus() -> void:
 	bus.connect("player_action_started", _on_player_action_started)
 	bus.connect("player_action_impact", _on_player_action_impact)
 	bus.connect("battle_state_changed", _on_battle_state_changed)
+	add_child(EnemySfx.make(play_key))   # the enemy's own sounds: its rig clips, passives and stagger (data/audio.json "enemies")
 
 
 func play_sfx(sfx_name: String, volume_db: float = 0.0) -> void:

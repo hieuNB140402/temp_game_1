@@ -168,6 +168,12 @@ func get_expedition_contracts() -> Array:
 	return _expedition_raw.get("contracts", [])
 
 
+## Heroes taken out of the game (heroes.json `retiredHeroes`): `id`, optional `refund` {currency: amount}.
+func get_retired_heroes() -> Array:
+	_ensure_loaded()
+	return (_read_json_dict(DATA_DIR + "heroes.json").get("retiredHeroes", []) as Array)
+
+
 ## A stage mutator's run effect (bonuses and triggers, see RunEffects), or {} for NONE or an unknown id.
 func get_mutator(id: String) -> Dictionary:
 	_ensure_loaded()

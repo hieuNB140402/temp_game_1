@@ -46,7 +46,9 @@ func setup_save() -> void:
 	sm.call("reset_save")
 	var d: Dictionary = sm.get("data")
 	d["currencies"] = {"gold": 400000, "gems": 60000, "upgradeStones": 6000, "standardKeys": 60, "goldenKeys": 25, "hellEmber": 3000}
-	d["roster"]["unlockedHeroes"] = ["hero_ronin", "hero_kunoichi", "hero_vanguard", "hero_eclipse_knight", "hero_hellfire_samurai"]
+	var all_heroes: Array = []
+	for h: Dictionary in (_n("DataManager").call("get_all_heroes") as Array): all_heroes.append(str(h["id"]))
+	d["roster"]["unlockedHeroes"] = all_heroes
 	d["progression"]["highestChapter"] = 3
 	d["progression"]["highestStage"] = 5
 	var im: Node = _n("InventoryManager")

@@ -139,9 +139,10 @@
     {
       "id": "BLIND_FOG",
       "name": "Blind Fog",
-      "desc": "Thick fog over the field. (No battle effect yet.)",
+      "desc": "Thick fog: each strike's warning comes 40% later and its glow no longer shows whether it can be parried. Listen: a sharp high ping = parry, a deep low boom = dodge.",
       "bonuses": {},
-      "triggers": []
+      "triggers": [],
+      "timing": {"cueLeadMult": 0.6, "hideCueType": true}
     }
   ]
 }

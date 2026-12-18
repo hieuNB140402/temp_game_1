@@ -40,14 +40,16 @@ static func resolve(fsm: BattleFSM, skill_in: Dictionary, extra_ap: int) -> void
 	var skill: Dictionary = SkillEffects.prepare(skill_in, fsm.player_hp, fsm.player_max_hp, fsm.enemy_hp, fsm.enemy_max_hp)
 	var damaging: bool = not bool(skill_in.get("noDamage", false))
 	if k != null: skill = k.shape_skill(skill, plan, c)
+	if damaging: skill = fsm.passives.guard(fsm, fsm.mech.boost(skill))   # a Perfect Chain milestone: this hit is stronger; Spined Carapace: a leap is not
 	var res: Dictionary = {"damage": 0, "isCrit": false, "hp": fsm.enemy_hp, "phase": fsm.enemy_phase, "phaseChanged": false}
 	if damaging:
 		var shield_layers: int = 0 if bool(plan.get("ignoreShield", false)) else fsm.enemy_shield
 		res = CombatFormula.resolve_skill_hit(fsm.player_stats, skill, fsm.enemy_data, fsm.enemy_hp, fsm.enemy_max_hp, fsm.enemy_phase, bool(fsm._stunned["enemy"]), 1 if bool(plan.get("forceCrit", false)) else fsm.force_crit_override, shield_layers, fsm._enemy_p2_ratio)
 	fsm.enemy_hp = int(res["hp"]); fsm.enemy_phase = int(res["phase"])
+	if bool(skill_in.get("execution", false)): fsm.mech.finish_execution(fsm)   # EXECUTE: an enemy left low dies outright
 	if is_counter: fsm._strip_enemy_shield(1)
 	if bool(res["phaseChanged"]):
-		fsm.active_attack = CombatFormula.roll_weighted_attack(fsm.enemy_data.get("attacks", []), fsm.enemy_phase)
+		fsm.moves.on_phase_change(fsm)   # a phase opener (Malvok's Roar) or a new roll
 		if fsm.enemy_phase == 2 and fsm.enemy_max_shield > 0:
 			fsm.enemy_shield = k.shield_refresh(fsm.enemy_max_shield) if k != null else fsm.enemy_max_shield; bus.emit_signal("enemy_shield_changed", fsm.enemy_shield, fsm.enemy_max_shield)
 	if extra_ap > 0: fsm._set_player_ap(fsm.player_ap + extra_ap)

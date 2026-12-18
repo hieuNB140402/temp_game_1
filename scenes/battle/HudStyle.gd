@@ -72,8 +72,21 @@ static func _portraits(hud: Node) -> void:
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	col.alignment = BoxContainer.ALIGNMENT_CENTER
 	head.add_child(col)
+	var line := HBoxContainer.new()   # the epithet ("Rustbone Warden") in the free space left of the name; it trims itself before the name does
+	line.add_theme_constant_override("separation", 10)
+	col.add_child(line)
+	var title := Label.new()
+	title.name = "EnemyTitle"
+	title.visible = false
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	title.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+	UiTokens.style(title, "caption", UiTokens.TEXT_MUTED)
+	title.add_theme_font_size_override("font_size", UiTokens.FS_CAPTION - 4)   # "Rustbone Warden" fits beside the name on a narrow card
+	line.add_child(title)
 	var en: Label = hud.get("enemy_name_lbl") as Label
-	en.reparent(col)
+	en.reparent(line)
 	en.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	var sub := HBoxContainer.new()
 	sub.alignment = BoxContainer.ALIGNMENT_END
@@ -89,6 +102,13 @@ static func _portraits(hud: Node) -> void:
 	ep.fsm = hud.get("fsm") as BattleFSM
 	ep.badge = badge
 	head.add_child(ep)
+
+
+static func enemy_title(hud: Node, text: String) -> void:
+	var lbl: Label = (hud.get("enemy_name_lbl") as Label).get_parent().get_node_or_null("EnemyTitle") as Label
+	if lbl != null:
+		lbl.text = text
+		lbl.visible = not text.is_empty()
 
 
 ## A pixel icon beside a bar (left of the hero's, right of the enemy's), in a row that takes the bar's place.

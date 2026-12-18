@@ -159,7 +159,8 @@ static func roll_weighted_attack(attacks: Array, max_phase: int) -> Dictionary:
 	var pool: Array[Dictionary] = []
 	var total_w: float = 0.0
 	for atk: Variant in attacks:
-		if typeof(atk) == TYPE_DICTIONARY and int(atk.get("phase", 1)) <= max_phase:
+		if typeof(atk) == TYPE_DICTIONARY and int(atk.get("phase", 1)) <= max_phase and int(atk.get("maxPhase", 99)) >= max_phase \
+				and not atk.has("opener") and not atk.has("reactTo"):   # an opener or a reaction is never rolled (EnemyMoves)
 			pool.append(atk)
 			total_w += maxf(1.0, float(atk.get("weight", 1)))
 	if pool.is_empty():

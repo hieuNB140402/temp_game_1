@@ -872,6 +872,23 @@ ANIMS = {
         "flame": [[0, 0.2], [0.2, 1.0], [0.34, 1.8], [0.7, 1.3], [0.85, 0.3]],
         "sparks": [[0, 0], [0.32, 0], [0.35, 3.0], [0.6, 0.8], [0.8, 0]],
     }, "fire"),
+    # Diêm La Trảm (EXECUTE, a staggered enemy): a deep crouch with the katana drawn back over the shoulder, a leap high and forward (a hang beat at the top, the blade
+    # far behind the head), then one falling chop that carries the whole body down into a lunge: impact at 0.34 s (BattleFSM PLAYER_IMPACT_MS), held on the floor, recover.
+    "skill_execute": anim(0.85, [
+        dict(t=0),
+        dict(t=0.07, torso=(-12, 22, -10), head=-8, fh=(246, 300), bw=-140, bh=(232, 312), ff=(0, 0), bf=(-6, 0), bfr=-10, ease="o"),
+        dict(t=0.17, root=(20, -76), torso=(-8, -6, -18), head=-16, fh=(250, 214), bw=-160, bh=(236, 236), ff=(26, -70), bf=(10, -60), ease="o"),
+        dict(t=0.27, root=(28, -80), torso=(-10, -6, -20), head=-18, fh=(248, 210), bw=-164, bh=(234, 232), ff=(34, -74), bf=(18, -64)),
+        dict(t=0.31, root=(40, -30), torso=(14, 8, 0), head=0, fh=(300, 270), bw=-72, bh=(252, 286), ff=(58, -26), bf=(28, -22), ease="i"),
+        dict(t=0.34, root=(48, 0), torso=(36, 32, 14), head=12, fh=(338, 366), bw=56, bh=(268, 352), ff=(74, 0), bf=(12, 0), bfr=38, ease="l"),
+        dict(t=0.38, root=(50, 0), torso=(40, 34, 17), head=14, fh=(342, 374), bw=62, bh=(272, 358), ff=(76, 0), bf=(14, 0), bfr=40, ease="o"),
+        dict(t=0.64, root=(50, 0), torso=(40, 34, 17), head=16, fh=(342, 374), bw=62, bh=(272, 358), ff=(76, 0), bf=(14, 0), bfr=40),
+        dict(t=0.85),
+    ], {
+        "flame": [[0, 0.6], [0.17, 1.6], [0.30, 2.4], [0.40, 1.6], [0.64, 0.8], [0.85, 0.2]],
+        "sparks": [[0, 0.2], [0.17, 1.0], [0.33, 0.6], [0.34, 3.0], [0.5, 0.8], [0.7, 0]],
+        "trail": [[0, 0], [0.28, 0], [0.29, 3.6], [0.36, 3.6], [0.38, 0]],
+    }, "blood"),
     # Defeated: recoil, the knees give way, he sinks onto one knee with the katana on the ground, head bowed; the blade cools to steel from the tip back.
     "defeated": anim(0.95, [
         dict(t=0),

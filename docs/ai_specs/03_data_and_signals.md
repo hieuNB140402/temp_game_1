@@ -2,7 +2,8 @@
 
 ## 1. JSON File Contracts (`res://data/`)
 Preserve exact field names when generating or parsing JSON:
-- **`heroes.json`**: `heroes[]` -> `id`, `name`, `archetype`, `unlockType`, `unlockCost`, `iapProductId`, `baseStats` (`maxHp`, `attack`, `defense`, `critRate`, `critDamage`, `startAp`, `maxAp`, `parryWindowMs`, `dodgeWindowMs`), `gimmick`, `basicAttackId`, `counterAttackId`, `skillIds[]`.
+- **`heroes.json`**: `heroes[]` -> `id`, `name`, `archetype`, `unlockType`, `unlockCost`, `iapProductId`, `baseStats` (`maxHp`, `attack`, `defense`, `critRate`, `critDamage`, `startAp`, `maxAp`, `parryWindowMs`, `dodgeWindowMs`), `gimmick`, `basicAttackId`, `counterAttackId`, optional `executionId` (an `EXECUTION` skill with `execution: true`, 0 AP), `skillIds[]`; top-level `retiredHeroes[]` (`id`, optional `refund`) for `SaveMigration`.
+- **`mechanics.json`**: `execution` (`killThresholdByRole`, `killBonusGoldPct`), `perfectChain.milestones[]` (`at`, `nextHitDamagePct` | `gainAp` | `breakDamage`, `wrap`), `statusInteractions[]` (`id`, `on`, `with`, `karmaStacksCountAsBurn`, `damagePerBurn`). See `07_combat_mechanics.md`.
 - **`skills.json`**: `skills[]` -> `id`, `name`, `type` (`BASIC`|`SKILL`|`COUNTER`), `apCost`, `apGain`, `damageMultiplier`, `breakDamage`, `ignoreDefRatio`, `statusEffects[]`, optional `lifestealRatio`, `detonateStatus`, `detonateMult`, `anim`, `vfxId`, `hits`, `selfOnly`, `noDamage`, `info` and a hero-mechanic `karma` block (see `05_karma_stances.md`). `heroes.json` may declare `mechanic` + `mechanicConfig`. Signals: `karma_changed(state: Dictionary)` (state includes `last_blast`), `karma_burn(stacks: int, damage: int)`, `karma_reflect(damage: int)` (a parry under Bất Diệt Hỏa Thân). `data/karma_fx.json`: `layers` (skill `vfxId` -> pixelfx effects with anchor, time, size) and `drop` (procedural parts a skill's layers replace), see `FxLayers.gd`. Skill fields for effects: `motion` (`pierce` | `shadow_step`), `windupAnim` / `windupMs` (self-only skills: the clip is the whole action).
 - **`enemies.json`**: `enemies[]` -> `id`, `name`, `tier`, `baseStats` (`maxHp`, `attack`, `defense`, `maxBreakGauge`), `phase2ThresholdHpRatio`, optional `shieldLayers`, `shieldDamageReduction`, `attacks[]` (`id`, `intentIcon`, `phase`, `weight`, `hits[]` -> `telegraphCueMs`, `impactTimeMs`, `damageMultiplier`, `canParry`, `canDodge`, `statusEffect`, optional `feintOffsetMs`).
 - **`equipment.json`**: `equipmentTemplates[]` -> `id`, `name`, `slot`, `baseRarity`, `baseStats`, `statGrowthPerLevel`, `passivesByRarity`.
@@ -31,7 +32,10 @@ signal player_turn_skipped()   # SKIP TURN: no action, no AP
 signal player_action_started(skill_name: String, is_counter: bool)
 signal player_action_impact(skill_name: String, damage_dealt: int, is_crit: bool)
 signal skill_vfx_requested(vfx_id: String, from_player: bool)
-signal status_detonated(status_type: String, burst_damage: int)
+signal status_detonated(status_type: String, burst_damage: int)   # also BLOODFIRE (CombatMech)
+signal enemy_staggered(on: bool)
+signal execution_landed(killed: bool)
+signal perfect_chain_changed(count: int, milestone: int)
 signal enemy_telegraph_cue(can_parry: bool, time_to_impact_ms: int)
 signal enemy_feint_cue(time_to_impact_ms: int)
 signal enemy_strike_frame_started(can_parry: bool, active_window_ms: int)

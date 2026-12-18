@@ -57,6 +57,24 @@ func rig_world(p: Vector2) -> Vector2:
 	return view.to_global(p / float(rig.meta.get("scale", 1)))
 
 
+## A named rig point (rig.json "fx_points": {name: [joint, [x, y]]}) where it is now, in world coordinates; the unit's feet when unknown.
+func point_world(point: String) -> Vector2:
+	var p: Array = (rig.meta.get("fx_points", {}) as Dictionary).get(point, []) as Array
+	var j: Node2D = rig.joint(str(p[0])) if p.size() == 2 else null
+	if j == null: return view.global_position
+	return view.to_global(j.to_global(Vector2(float(p[1][0]), float(p[1][1]))) + view.offset)
+
+
+## When a clip's blow lands (s into the clip): its "hit" (rig.json), else its last rising "impact" fx key, else 0.
+func hit_time(clip: String) -> float:
+	var a: Dictionary = (rig.meta.get("anims", {}) as Dictionary).get(clip, {}) as Dictionary
+	if a.has("hit"): return float(a["hit"])
+	var t_hit: float = 0.0
+	for k: Variant in ((a.get("fx", {}) as Dictionary).get("impact", []) as Array):
+		if float((k as Array)[1]) > 0.0 and t_hit <= 0.0: t_hit = float((k as Array)[0])
+	return t_hit
+
+
 func snapshot() -> Dictionary:
 	if DisplayServer.get_name() == "headless":
 		return {}   # no frames are drawn without a renderer

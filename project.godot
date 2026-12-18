@@ -13,7 +13,7 @@ config_version=5
 config/name="Blade Pulse"
 run/main_scene="res://scenes/home/MainHome.tscn"
 config/features=PackedStringArray("4.7", "Mobile")
-config/icon="res://assets/sprites/items/eq_crimson_reaper.png"
+config/icon="res://assets/sprites/app_icon.png"
 
 [autoload]
 

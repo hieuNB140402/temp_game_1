@@ -34,8 +34,8 @@ func _ready() -> void:
 	for state: String in ["normal", "hover", "pressed", "disabled"]:
 		button.add_theme_stylebox_override(state, UiKit.frame_box("btn_press" if state in ["pressed", "disabled"] else "btn"))
 	var icon: TextureRect = TextureRect.new()
-	icon.texture = _pause_texture()
-	icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	icon.texture = load(UiKit.PAUSE_PATH) as Texture2D
+	icon.texture_filter = UiKit.ICON_FILTER
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	icon.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -213,14 +213,3 @@ func _slider_row(parent: Control, caption: String, start: float, apply: Callable
 	row.add_child(slider)
 	parent.add_child(row)
 	return slider
-
-
-static func _pause_texture() -> ImageTexture:
-	var img: Image = Image.create(12, 14, false, Image.FORMAT_RGBA8)
-	for y: int in range(14):
-		for x: int in range(12):
-			var bar: bool = (x >= 1 and x <= 4) or (x >= 7 and x <= 10)
-			if bar:
-				var edge: bool = x in [1, 4, 7, 10] or y in [0, 13]
-				img.set_pixel(x, y, UiKit.INK if edge else UiKit.CREAM)
-	return ImageTexture.create_from_image(img)

@@ -16,7 +16,7 @@ const SLOTS: Array[String] = ["WEAPON", "ARMOR", "RING", "TALISMAN"]
 @onready var upgrade_btn: Button = $VBox/ActionBar/VBox/Btns/UpgradeBtn
 @onready var merge_btn: Button = $VBox/ActionBar/VBox/Btns/MergeBtn
 
-var _viewed_hero_id: String = "hero_ronin"
+var _viewed_hero_id: String = "hero_hellfire_samurai"
 var _selected_iid: String = ""
 var _pending_trial_hero: String = ""
 var _pending_relief_iid: String = ""
@@ -52,7 +52,7 @@ func _ready() -> void:
 	bus.connect("iap_purchase_succeeded", func(_p: String) -> void: refresh())
 	visibility_changed.connect(func() -> void: if visible: refresh())
 	inv_grid.resized.connect(_update_grid_columns)
-	_viewed_hero_id = str(_root("SaveManager").get("data").get("roster", {}).get("selectedHeroId", "hero_ronin"))
+	_viewed_hero_id = str(_root("SaveManager").get("data").get("roster", {}).get("selectedHeroId", "hero_hellfire_samurai"))
 	_update_grid_columns(); refresh()
 
 func _build_showcase_and_headings() -> void:
@@ -86,6 +86,7 @@ func refresh() -> void:
 
 func _rebuild_hero_tabs() -> void:
 	for c: Node in hero_tabs.get_children(): c.queue_free()
+	hero_tabs.visible = (_root("DataManager").call("get_all_heroes") as Array).size() > 1   # one hero: no hero row
 	for h: Dictionary in _root("DataManager").call("get_all_heroes"):
 		var hid: String = str(h["id"])
 		var roster_unlocked: Array = _root("SaveManager").get("data").get("roster", {}).get("unlockedHeroes", [])

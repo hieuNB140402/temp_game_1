@@ -19,7 +19,7 @@ an entry with their own `source`; BattleFSM and PlayerActionResolver only call `
   - Actions: `loseMaxHpPct` (never below 1 HP), `healMaxHpPct`, `gainAp`, `cleanse` (the hero's statuses).
   - FSM call sites: `_enter_turn_start` fires `turn_start` (not on the turn right after a revive), `PlayerActionResolver.on_parry` fires `parry`.
 - Data (`data/expedition.json`): the parry Blessings use triggers (`bl_ember_parry`, `bl_surging_spirit`, `bl_infernal_aegis`);
-  `mutators[]` holds `POISON_MIASMA` (turn-start drain 5%, a perfect parry cleanses and heals 5%) and `BLIND_FOG` (no battle effect yet).
+  `mutators[]` holds `POISON_MIASMA` (turn-start drain 5%, a perfect parry cleanses and heals 5%) and `BLIND_FOG` (`timing`: `cueLeadMult 0.6`, `hideCueType true`; `RunEffects.timing()` folds every effect's `timing`, see `07_combat_mechanics.md` 4).
   `DataManager.get_mutator(id)`. The old stat keys `parryBonusAp` / `parryHealPct` are gone.
 - `validate_data.py` checks bonus keys, trigger events, filters and actions, and that every stage mutator has an entry.
 - To add an event: fire it from the FSM / resolver at the right moment, add it to `RunEffects.EVENTS` and `EFFECT_EVENTS` in the validator.

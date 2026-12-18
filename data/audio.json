@@ -1,6 +1,11 @@
 {
   "version": 1,
   "_doc": "Per-hero / per-skill sound map. Resolution for an event: heroes.<hero>.skills.<skill>.<event>, then heroes.<hero>.<event>, then defaults.<event>. A value is a sound key (an entry of `sounds`, or a built-in SFX such as sfx_hit_light), a list of keys (one picked at random), or \"none\" for silence. Skill events: start (action begins), impact (the hit lands), impactCrit. Hero events: counter, parry, perfectParry, dodge, hurt. Convert new files with tools/audio/to_wav.sh.",
+  "master": {
+    "_doc": "The Master bus: a hard limiter keeps the mix under limiterCeilingDb when several sounds land together (AudioManager._setup_master).",
+    "limiterCeilingDb": -1.0,
+    "limiterReleaseSec": 0.1
+  },
   "sounds": {
     "samurai_basic_attack": {
       "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/basic_attack.wav",
@@ -295,6 +300,180 @@
       "volumeDb": 0.0,
       "delayMs": 0,
       "pitchVariance": 0.03
+    },
+    "malvok_cleave_heft": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/cleave_heft.wav",
+      "volumeDb": -5.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "malvok_cleave_wind": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/cleave_wind.wav",
+      "volumeDb": -2.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "malvok_cleave_slam": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/cleave_slam.wav",
+      "volumeDb": -7.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "malvok_cleave_wrench": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/cleave_wrench.wav",
+      "volumeDb": -6.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "malvok_claw_snarl": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/claw_snarl.wav",
+      "volumeDb": -7.0,
+      "delayMs": 0,
+      "pitchVariance": 0.08
+    },
+    "malvok_claw_rake": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/claw_rake.wav",
+      "volumeDb": -8.0,
+      "delayMs": 0,
+      "pitchVariance": 0.06
+    },
+    "malvok_ripper_scrape": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/ripper_scrape.wav",
+      "volumeDb": -5.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "malvok_ripper_rip": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/ripper_rip.wav",
+      "volumeDb": -8.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "malvok_tail_swish": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/tail_swish.wav",
+      "volumeDb": -2.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "malvok_tail_crack": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/tail_crack.wav",
+      "volumeDb": -10.0,
+      "delayMs": 0,
+      "pitchVariance": 0.06
+    },
+    "malvok_dash_crouch": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/dash_crouch.wav",
+      "volumeDb": -6.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "malvok_dash_feint": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/dash_feint.wav",
+      "volumeDb": -4.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "malvok_dash_rush": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/dash_rush.wav",
+      "volumeDb": -2.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "malvok_dash_thrust": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/dash_thrust.wav",
+      "volumeDb": -9.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "malvok_horn_snort": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/horn_snort.wav",
+      "volumeDb": -5.0,
+      "delayMs": 0,
+      "pitchVariance": 0.06
+    },
+    "malvok_horn_gore": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/horn_gore.wav",
+      "volumeDb": -8.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "malvok_stomp_quake": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/stomp_quake.wav",
+      "volumeDb": -7.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "malvok_roar_howl": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/roar_howl.wav",
+      "volumeDb": -1.0,
+      "delayMs": 0,
+      "pitchVariance": 0.02
+    },
+    "malvok_roar_wave": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/roar_wave.wav",
+      "volumeDb": -4.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "malvok_hurt_grunt": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/hurt_grunt.wav",
+      "volumeDb": -9.0,
+      "delayMs": 0,
+      "pitchVariance": 0.08
+    },
+    "malvok_death_groan": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/death_groan.wav",
+      "volumeDb": -5.0,
+      "delayMs": 0,
+      "pitchVariance": 0.0
+    },
+    "malvok_death_knee": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/death_knee.wav",
+      "volumeDb": -5.0,
+      "delayMs": 0,
+      "pitchVariance": 0.0
+    },
+    "malvok_death_ash": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/death_ash.wav",
+      "volumeDb": -5.0,
+      "delayMs": 0,
+      "pitchVariance": 0.0
+    },
+    "malvok_stagger_groan": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/stagger_groan.wav",
+      "volumeDb": -4.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "malvok_rust_bleed": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/rust_bleed.wav",
+      "volumeDb": -5.0,
+      "delayMs": 0,
+      "pitchVariance": 0.06
+    },
+    "malvok_rust_burst": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/rust_burst.wav",
+      "volumeDb": -5.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "malvok_rust_heal_choke": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/rust_heal_choke.wav",
+      "volumeDb": -6.0,
+      "delayMs": 0,
+      "pitchVariance": 0.0
+    },
+    "malvok_carapace_ignite": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/carapace_ignite.wav",
+      "volumeDb": -5.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "malvok_carapace_glance": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/carapace_glance.wav",
+      "volumeDb": -7.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
     }
   },
   "defaults": {
@@ -308,18 +487,6 @@
     "hurt": "sfx_hit_light"
   },
   "heroes": {
-    "hero_ronin": {
-      "skills": {}
-    },
-    "hero_kunoichi": {
-      "skills": {}
-    },
-    "hero_vanguard": {
-      "skills": {}
-    },
-    "hero_eclipse_knight": {
-      "skills": {}
-    },
     "hero_hellfire_samurai": {
       "skills": {
         "sk_hellfire_basic": {
@@ -642,6 +809,242 @@
             "delayMs": 0
           }
         ]
+      }
+    }
+  },
+  "enemies": {
+    "enemy_malvok": {
+      "clips": {
+        "atk_cleave": {
+          "layers": [
+            {
+              "key": "malvok_cleave_heft",
+              "delayMs": 120
+            },
+            {
+              "key": "malvok_cleave_wind",
+              "delayMs": 1500
+            },
+            {
+              "key": "malvok_cleave_slam",
+              "delayMs": 1850
+            },
+            {
+              "key": "malvok_cleave_wrench",
+              "delayMs": 2240
+            }
+          ]
+        },
+        "atk_cleave_chain": {
+          "layers": [
+            {
+              "key": "malvok_cleave_wind",
+              "delayMs": 650
+            },
+            {
+              "key": "malvok_cleave_slam",
+              "delayMs": 1000
+            }
+          ]
+        },
+        "atk_claw": {
+          "layers": [
+            {
+              "key": "malvok_claw_snarl",
+              "delayMs": 40
+            },
+            {
+              "key": "malvok_claw_rake",
+              "delayMs": 400
+            }
+          ]
+        },
+        "atk_ripper_1": {
+          "layers": [
+            {
+              "key": "malvok_claw_rake",
+              "delayMs": 450
+            }
+          ]
+        },
+        "atk_ripper_2": {
+          "layers": [
+            {
+              "key": "malvok_ripper_scrape",
+              "delayMs": 300
+            },
+            {
+              "key": "malvok_ripper_rip",
+              "delayMs": 540
+            }
+          ]
+        },
+        "atk_ripper_3": {
+          "layers": [
+            {
+              "key": "malvok_tail_swish",
+              "delayMs": 560
+            },
+            {
+              "key": "malvok_tail_crack",
+              "delayMs": 750
+            }
+          ]
+        },
+        "atk_tailwhip": {
+          "layers": [
+            {
+              "key": "malvok_tail_swish",
+              "delayMs": 220
+            },
+            {
+              "key": "malvok_tail_crack",
+              "delayMs": 400
+            }
+          ]
+        },
+        "atk_dash": {
+          "layers": [
+            {
+              "key": "malvok_dash_crouch",
+              "delayMs": 200
+            },
+            {
+              "key": "malvok_dash_rush",
+              "delayMs": 760
+            },
+            {
+              "key": "malvok_dash_thrust",
+              "delayMs": 1100
+            }
+          ]
+        },
+        "atk_dash_feint": {
+          "layers": [
+            {
+              "key": "malvok_dash_crouch",
+              "delayMs": 200
+            },
+            {
+              "key": "malvok_dash_feint",
+              "delayMs": 880
+            },
+            {
+              "key": "malvok_dash_rush",
+              "delayMs": 1160
+            },
+            {
+              "key": "malvok_dash_thrust",
+              "delayMs": 1500
+            }
+          ]
+        },
+        "atk_horn": {
+          "layers": [
+            {
+              "key": "malvok_horn_snort",
+              "delayMs": 160
+            },
+            {
+              "key": "malvok_horn_gore",
+              "delayMs": 500
+            }
+          ]
+        },
+        "atk_stomp": {
+          "layers": [
+            {
+              "key": "malvok_stomp_quake",
+              "delayMs": 600
+            }
+          ]
+        },
+        "atk_roar": {
+          "layers": [
+            {
+              "key": "malvok_roar_howl",
+              "delayMs": 380
+            },
+            {
+              "key": "malvok_roar_wave",
+              "delayMs": 980
+            }
+          ]
+        },
+        "hurt": {
+          "layers": [
+            {
+              "key": "malvok_hurt_grunt",
+              "delayMs": 0
+            }
+          ]
+        },
+        "defeated": {
+          "layers": [
+            {
+              "key": "malvok_death_groan",
+              "delayMs": 0
+            },
+            {
+              "key": "malvok_death_knee",
+              "delayMs": 620
+            },
+            {
+              "key": "malvok_death_ash",
+              "delayMs": 1850
+            }
+          ]
+        }
+      },
+      "events": {
+        "staggered": {
+          "layers": [
+            {
+              "key": "malvok_stagger_groan",
+              "delayMs": 0
+            }
+          ]
+        },
+        "bleed": {
+          "layers": [
+            {
+              "key": "malvok_rust_bleed",
+              "delayMs": 0
+            }
+          ]
+        },
+        "rust": {
+          "layers": [
+            {
+              "key": "malvok_rust_burst",
+              "delayMs": 0
+            }
+          ]
+        },
+        "rustHeal": {
+          "layers": [
+            {
+              "key": "malvok_rust_heal_choke",
+              "delayMs": 0
+            }
+          ]
+        },
+        "carapaceOn": {
+          "layers": [
+            {
+              "key": "malvok_carapace_ignite",
+              "delayMs": 0
+            }
+          ]
+        },
+        "carapaceHit": {
+          "layers": [
+            {
+              "key": "malvok_carapace_glance",
+              "delayMs": 0
+            }
+          ]
+        }
       }
     }
   }

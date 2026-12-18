@@ -1,0 +1,104 @@
+class_name EnemyMoves
+extends RefCounted
+## How an enemy picks and shapes its attacks, out of BattleFSM (one instance per fight, reset per wave). From data/enemies.json:
+##   enemy  "frenzy": {"phase": 2, "speed": 1.25}   from that phase on every hit comes sooner and the clips play faster
+##   attack "phase" / "maxPhase"   the phases it is rolled in (weighted by "weight")
+##          "opener": <phase>      not rolled: used once, as the next attack after the enemy enters that phase (Malvok's Roar)
+##          "reactTo": [skill ids] not rolled: an EXTRA attack right after the hero uses one of these skills, before the turn
+##                                 passes (Malvok's Tail Whip after U Minh Bộ); the enemy's own turn still follows
+##          "holdMs"               the telegraph hold before its hits (default BattleFSM.ENEMY_TELEGRAPH_HOLD_MS)
+## The HUD side (clips, approach, the hero kept behind) is EnemyMoveDirector.
+
+var pending: Dictionary = {}    # a phase opener waiting for the enemy's next turn
+var reaction: Dictionary = {}   # the reaction the hero's current skill will draw
+var reacting: bool = false
+var _saved: Dictionary = {}     # the attack the enemy had lined up before the reaction
+
+
+## The attack the enemy lines up for its next turn: a waiting opener first, else a weighted roll.
+func next(fsm: BattleFSM) -> Dictionary:
+	if not pending.is_empty():
+		var p: Dictionary = pending
+		pending = {}
+		return p
+	return shaped(fsm, CombatFormula.roll_weighted_attack(fsm.enemy_data.get("attacks", []), fsm.enemy_phase))
+
+
+func on_phase_change(fsm: BattleFSM) -> void:
+	pending = {}
+	for atk: Variant in fsm.enemy_data.get("attacks", []):
+		if typeof(atk) == TYPE_DICTIONARY and int((atk as Dictionary).get("opener", 0)) == fsm.enemy_phase:
+			pending = (atk as Dictionary).duplicate(true)
+	fsm.active_attack = pending if not pending.is_empty() else next(fsm)
+	fsm._autoload("EventBus").emit_signal("enemy_phase_changed", fsm.enemy_phase)
+
+
+## The enemy's turn begins with its lined-up attack: an opener in it is used up.
+func on_enemy_turn(fsm: BattleFSM) -> void:
+	if not pending.is_empty() and str(pending.get("id", "")) == str(fsm.active_attack.get("id", "")):
+		pending = {}
+
+
+## Frenzy: every cue, feint and impact time divided by the speed; "speed" tells the HUD how fast to play the clips. An opener is never hurried.
+func shaped(fsm: BattleFSM, atk: Dictionary) -> Dictionary:
+	var fr: Dictionary = fsm.enemy_data.get("frenzy", {}) as Dictionary
+	if atk.is_empty() or fr.is_empty() or fsm.enemy_phase < int(fr.get("phase", 2)) or atk.has("opener"):
+		return atk
+	var spd: float = maxf(0.1, float(fr.get("speed", 1.0)))
+	var out: Dictionary = atk.duplicate(true)
+	out["speed"] = spd
+	for hit: Variant in out.get("hits", []):
+		for key: String in ["telegraphCueMs", "impactTimeMs", "feintOffsetMs"]:
+			if (hit as Dictionary).has(key): (hit as Dictionary)[key] = roundi(float((hit as Dictionary)[key]) / spd)
+	if out.has("holdMs"): out["holdMs"] = roundi(float(out["holdMs"]) / spd)
+	return out
+
+
+func hold_ms(fsm: BattleFSM) -> int:
+	var atk: Dictionary = fsm.active_attack
+	if atk.has("holdMs"): return int(atk["holdMs"])
+	return roundi(float(BattleFSM.ENEMY_TELEGRAPH_HOLD_MS) / maxf(0.1, float(atk.get("speed", 1.0))))
+
+
+## Called when the hero commits a skill: remembers the reaction it draws (the HUD keeps U Minh Bộ's hero behind the enemy for it).
+func on_hero_skill(fsm: BattleFSM, skill: Dictionary) -> void:
+	reaction = {}
+	var sid: String = str(skill.get("id", ""))
+	for atk: Variant in fsm.enemy_data.get("attacks", []):
+		if typeof(atk) == TYPE_DICTIONARY and ((atk as Dictionary).get("reactTo", []) as Array).has(sid):
+			reaction = shaped(fsm, (atk as Dictionary).duplicate(true))
+
+
+## At the end of the hero's action: start the reaction (true: the FSM is now in ENEMY_TELEGRAPH for it). Not on a dead or staggered enemy.
+func react(fsm: BattleFSM) -> bool:
+	if reaction.is_empty() or not fsm.is_player_turn:
+		reaction = {}
+		return false
+	var atk: Dictionary = reaction
+	reaction = {}
+	if fsm.enemy_hp <= 0 or fsm.player_hp <= 0 or bool(fsm._stunned["enemy"]):
+		_end(fsm, str(atk.get("id", "")))
+		return false
+	_saved = fsm.active_attack
+	fsm.active_attack = atk
+	reacting = true
+	fsm.hit_index = 0
+	fsm.all_hits_parried = true
+	for key: String in ["anyParry", "hitCue", "feintCue", "strikeCue"]: fsm._flags[key] = false
+	fsm._autoload("EventBus").emit_signal("enemy_reaction", true, str(atk.get("id", "")))
+	fsm.change_state(BattleFSM.State.ENEMY_TELEGRAPH)
+	return true
+
+
+## Back from the reaction's hits (first thing in the post-action check): the lined-up attack is restored and the hero's turn goes on.
+func finish(fsm: BattleFSM) -> void:
+	if not reacting: return
+	reacting = false
+	var rid: String = str(fsm.active_attack.get("id", ""))
+	fsm.active_attack = _saved
+	_saved = {}
+	_end(fsm, rid)
+
+
+func _end(fsm: BattleFSM, attack_id: String) -> void:
+	fsm._autoload("EventBus").emit_signal("enemy_reaction", false, attack_id)

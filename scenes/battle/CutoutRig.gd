@@ -18,6 +18,10 @@ var time: float = 0.0
 var playing: bool = false
 var meta: Dictionary = {}
 var fx: RigFx = null
+var efx: EnemyRigFx = null   # enemy rigs (meta "weapon"): trail, impact, eyes, smoke, dissolve
+var hold: String = ""   # a held clip (an enemy attack) plays through: telegraph / strike / idle requests wait for it to end (see play_held)
+var speed: float = 1.0
+var _queued: String = ""
 var _look: String = ""    # buff look kept while a self-buff lasts (see BuffLook)
 var _z_rest: Dictionary = {}   # part -> draw order from rig.json (a clip may override some, see _apply_z)
 var _carry: String = ""   # look carried from a skill clip into the telegraph / strike that follow it
@@ -74,6 +78,10 @@ func load_rig(json_path: String) -> bool:
 		fx = RigFx.new()
 		add_child(fx)
 		fx.setup(self)
+	elif meta.has("weapon"):
+		efx = EnemyRigFx.new()
+		add_child(efx)
+		efx.setup(self)
 	return true
 
 
@@ -104,6 +112,11 @@ func blade_point(frac: float) -> Vector2:
 
 
 func play(anim_name: String, blend: float = 0.1) -> void:
+	if hold != "" and current == hold and playing and anim_name in ["telegraph", "strike", "idle"]:
+		return   # the held clip has its own windup and strike; it goes to idle by itself
+	hold = ""
+	speed = 1.0
+	_queued = ""
 	blend = float((_anims.get(anim_name, {}) as Dictionary).get("blend", blend))   # a clip may ask for a hard cut (a parry must snap, not fade in)
 	var prev: Dictionary = _anims.get(current, {}) as Dictionary
 	if prev.has("carry"):
@@ -118,6 +131,18 @@ func play(anim_name: String, blend: float = 0.1) -> void:
 	playing = true
 	_apply_z(anim_name)
 	evaluate(0.0)
+
+
+## An attack clip that runs through the telegraph and the strike at `spd` (Frenzy), then returns to idle.
+func play_held(anim_name: String, spd: float = 1.0) -> void:
+	play(anim_name)
+	hold = anim_name
+	speed = spd
+	_queued = "idle"
+
+
+func has_fx(anim_name: String, param: String) -> bool:
+	return ((_anims.get(anim_name, {}) as Dictionary).get("fx", {}) as Dictionary).has(param)
 
 
 ## Jump to a time without advancing (previews, tests).
@@ -142,13 +167,18 @@ func _process(delta: float) -> void:
 		return
 	var a: Dictionary = _anims[current] as Dictionary
 	var dur: float = float(a.get("duration", 1.0))
-	time += delta
-	_blend_t += delta
+	time += delta * speed
+	_blend_t += delta * speed
 	if time >= dur and not bool(a.get("loop", false)):
 		time = dur
 		playing = false
 		evaluate(time)
 		animation_finished.emit(current)
+		if _queued != "" and hold == current:
+			var q: String = _queued
+			_queued = ""
+			hold = ""
+			play(q, 0.25)
 		return
 	evaluate(fposmod(time, dur) if bool(a.get("loop", false)) else time)
 
@@ -190,6 +220,12 @@ func evaluate(t: float) -> void:
 		j.position = (_rest[part] as Vector2) + Vector2(float(v[0]), float(v[1]))
 		j.rotation = deg_to_rad(float(v[2]))
 		j.scale = Vector2(float(v[3]), float(v[4]))
+	if efx != null:
+		var ep: Dictionary = {}
+		var et: Dictionary = a.get("fx", {}) as Dictionary
+		for k: Variant in et.keys():
+			ep[k] = float(_sample(et[k] as Array, t, dur, looped, [])[0])
+		efx.apply(ep)
 	if fx != null:
 		var tracks: Dictionary = a.get("fx", {}) as Dictionary
 		var look: String = _carry if _carry != "" else _look

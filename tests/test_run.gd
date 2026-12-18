@@ -54,7 +54,7 @@ func _initialize() -> void:
 	chk("no blessing carries the old parry stat keys", dm.get_all_blessings().all(func(b: Dictionary) -> bool: return not (b["bonuses"] as Dictionary).has("parryHealPct") and not (b["bonuses"] as Dictionary).has("parryBonusAp")))
 
 	# ---------------------------------------------------------------- run effects: triggers (mutator)
-	var f: BattleFSM = _bare_fsm("hero_ronin", 2, 1)   # a Poison Miasma stage
+	var f: BattleFSM = _bare_fsm("hero_hellfire_samurai", 2, 1)   # a Poison Miasma stage
 	chk("a single battle picks up the stage mutator", f.run_fx.mutator == "POISON_MIASMA" and f.run_fx.effects.size() == 1)
 	f.player_hp = f.player_max_hp
 	var hp0: int = f.player_hp
@@ -76,14 +76,14 @@ func _initialize() -> void:
 	f.queue_free()
 
 	# ---------------------------------------------------------------- run effects: triggers (blessings)
-	f = _bare_fsm("hero_ronin", 1, 1)
+	f = _bare_fsm("hero_hellfire_samurai", 1, 1)
 	var bl_fx: RunEffects = RunEffects.build([dm.get_blessing("bl_infernal_aegis")], {}, "NONE")
 	f.run_fx = bl_fx
 	f.player_hp = 50
 	f.player_ap = 2
 	PlayerActionResolver.on_parry(f, "PARRY")
 	chk("Infernal Aegis: parry heals 8% Max HP", f.player_hp == mini(f.player_max_hp, 50 + maxi(1, roundi(float(f.player_max_hp) * 0.08))))
-	chk("Infernal Aegis: parry +1 base AP +1 blessing AP", f.player_ap == 4)
+	chk("Infernal Aegis: parry +1 base AP, the stance's bonus, +1 blessing AP", f.player_ap == 2 + 1 + f.karma.parry_ap_bonus() + 1)
 	f.queue_free()
 
 	# ---------------------------------------------------------------- carry across nodes
@@ -165,7 +165,9 @@ func _initialize() -> void:
 	cards[0].pressed.emit()
 	await _wait(0.6)
 	chk("a tap picks the Blessing", (em.get("active_blessings") as Array).size() == before_bl + 1)
-	chk("... and the next node starts at once with the HP carried", int(em.get("node_index")) == 1 and fsm.current_state == BattleFSM.State.PLAYER_DECISION and fsm.player_hp == 77)
+	var hp_pct: float = float(((em.get("active_blessings") as Array).back() as Dictionary).get("bonuses", {}).get("maxHpPct", 0.0))
+	var carried: int = 77 + (maxi(1, roundi(77.0 * hp_pct)) if hp_pct > 0.0 else 0)   # a Max HP Blessing (Crypt Ward) adds its share of the HP (ExpeditionOverlay)
+	chk("... and the next node starts at once with the HP carried (%d / %d, expected %d)" % [fsm.player_hp, fsm.player_max_hp, carried], int(em.get("node_index")) == 1 and fsm.current_state == BattleFSM.State.PLAYER_DECISION and fsm.player_hp == carried)
 	chk("the sheet is gone", not sheet.visible)
 
 	# an ad for the cards: no pick while it plays, and a late reward does not reopen the cards on the next node

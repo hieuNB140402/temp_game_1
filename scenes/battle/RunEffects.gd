@@ -51,6 +51,17 @@ func mods() -> Dictionary:
 	return out
 
 
+## Strike-cue timing (fog): `cueLeadMult` multiplies the warning before each hit (1 = the data's own), `hideCueType` = the cue
+## no longer shows whether the hit can be parried (a sound tells it instead). Folded over every effect's `timing`.
+func timing() -> Dictionary:
+	var out: Dictionary = {"cueLeadMult": 1.0, "hideCueType": false}
+	for e: Dictionary in effects:
+		var t: Dictionary = e.get("timing", {}) as Dictionary
+		out["cueLeadMult"] = float(out["cueLeadMult"]) * float(t.get("cueLeadMult", 1.0))
+		out["hideCueType"] = bool(out["hideCueType"]) or bool(t.get("hideCueType", false))
+	return out
+
+
 func enemy_atk_mult() -> float:
 	var m: float = 1.0
 	for e: Dictionary in effects:

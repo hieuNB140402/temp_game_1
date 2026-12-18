@@ -35,6 +35,8 @@ with tempfile.TemporaryDirectory() as tmp:
     root = Path(tmp) / "root"; files = Path(tmp) / "files"; files.mkdir()
     shutil.copytree(PROJECT / "data", root / "data")
     shutil.copytree(PROJECT / "assets" / "audio" / "sfx", root / "assets" / "audio" / "sfx", ignore=shutil.ignore_patterns("*.import"))
+    RIG = "assets/sprites/units/enemy_malvok/rig/rig.json"   # the validator checks an enemy's sound clips against its rig
+    (root / RIG).parent.mkdir(parents=True); shutil.copy(PROJECT / RIG, root / RIG)
     manifest = json.loads((PROJECT / "tools/audio/samurai_cues.json").read_text(encoding="utf-8"))
     scratch_audio = json.loads((root / "data" / "audio.json").read_text(encoding="utf-8"))   # start from the state before any cue was wired
     scratch_hero = scratch_audio["heroes"][manifest["hero"]]
@@ -68,5 +70,32 @@ with tempfile.TemporaryDirectory() as tmp:
     chk("a cue without a sound is removed again", "sk_karma_chain" not in gone["skills"])
     st = run("status")
     chk("status lists the cues still missing", st.returncode == 0 and "2/48" in st.stdout)
+    # --- an enemy's cues (wire_enemy_cues.py, Malvok's manifest)
+    emv = json.loads((PROJECT / "tools/audio/malvok_cues.json").read_text(encoding="utf-8"))
+    a2 = json.loads((root / "data" / "audio.json").read_text(encoding="utf-8"))
+    a2.get("enemies", {}).pop("enemy_malvok", None)
+    for cue in emv["cues"]:
+        a2["sounds"].pop("malvok_" + cue["id"], None)
+    (root / "data" / "audio.json").write_text(json.dumps(a2), encoding="utf-8")
+    shutil.rmtree(root / "assets/audio/sfx/enemies/enemy_malvok", ignore_errors=True)
+    efiles = Path(tmp) / "efiles"; efiles.mkdir()
+    for name in ("cleave_slam.wav", "claw_rake.ogg.wav", "rust_bleed.wav", "claw_rake.wav"):
+        tone(efiles / name)
+    erun = lambda *a: subprocess.run([sys.executable, "-I", str(PROJECT / "tools/audio/wire_enemy_cues.py"), *a, "--root", str(root)], capture_output=True, text=True)
+    r = erun("wire", str(efiles))
+    chk("enemy wire succeeds and reports 3 files", r.returncode == 0 and "converted 3 file(s)" in r.stdout)
+    mv = json.loads((root / "data" / "audio.json").read_text(encoding="utf-8"))["enemies"]["enemy_malvok"]
+    chk("a cue on two clips lands on both, in clip time", mv["clips"]["atk_cleave"]["layers"] == [{"key": "malvok_cleave_slam", "delayMs": 1850}]
+        and mv["clips"]["atk_cleave_chain"]["layers"] == [{"key": "malvok_cleave_slam", "delayMs": 1000}])
+    chk("the rake on Claw and the first Ripper hit", mv["clips"]["atk_claw"]["layers"][0]["delayMs"] == 400 and mv["clips"]["atk_ripper_1"]["layers"][0]["delayMs"] == 450)
+    chk("an event cue lands in events", mv["events"] == {"bleed": {"layers": [{"key": "malvok_rust_bleed", "delayMs": 0}]}})
+    chk("only clips with a sound are listed", set(mv["clips"]) == {"atk_cleave", "atk_cleave_chain", "atk_claw", "atk_ripper_1"})
+    v = subprocess.run([sys.executable, str(PROJECT / ".agents/skills/content-balancing/scripts/validate_data.py"), "--data-dir", str(root / "data")], capture_output=True, text=True)
+    chk("the wired enemy entry validates", "PASSED with 0 errors" in v.stdout)
+    (root / "assets/audio/sfx/enemies/enemy_malvok/cleave_slam.wav").unlink(); (efiles / "cleave_slam.wav").unlink()
+    erun("wire", str(efiles))
+    mv = json.loads((root / "data" / "audio.json").read_text(encoding="utf-8"))["enemies"]["enemy_malvok"]
+    chk("an enemy cue without a sound is removed again", "atk_cleave" not in mv["clips"] and "atk_claw" in mv["clips"])
+    chk("enemy status counts the cues with a sound", "2/29" in erun("status").stdout)
 print("WIRETEST pass=%d fail=%d" % (ok, bad))
 sys.exit(1 if bad else 0)
