@@ -23,6 +23,7 @@ var _pending_relief_iid: String = ""
 var _relief_ad_btn: Button
 var _showcase: HeroShowcase
 var _skill_tree_btn: Button
+var _relic_row: RelicRow
 
 func _ready() -> void:
 	select_hero_btn.pressed.connect(_on_select_or_unlock_hero)
@@ -63,6 +64,8 @@ func _build_showcase_and_headings() -> void:
 	hero_info_lbl.visible = false
 	vbox.add_child(_heading("EQUIPPED", "armor"))
 	vbox.move_child(vbox.get_child(vbox.get_child_count() - 1), equipped_grid.get_index())
+	_relic_row = RelicRow.new(); _relic_row.changed.connect(refresh)   # the 3 Relic slots under the gear
+	for n: Control in [_heading("RELICS", "star"), _relic_row]: vbox.add_child(n); vbox.move_child(n, $VBox/InvScroll.get_index())
 	vbox.add_child(_heading("INVENTORY", "bag"))
 	vbox.move_child(vbox.get_child(vbox.get_child_count() - 1), $VBox/InvScroll.get_index())
 
@@ -81,7 +84,7 @@ func _update_grid_columns() -> void:
 	if inv_grid.size.x > 0.0: inv_grid.columns = clampi(int(inv_grid.size.x / 240.0), 4, 6)
 
 func refresh() -> void:
-	_rebuild_hero_tabs(); _refresh_hero_panel(); _refresh_equipped_slots()
+	_rebuild_hero_tabs(); _refresh_hero_panel(); _refresh_equipped_slots(); _relic_row.refresh(_viewed_hero_id)
 	_refresh_inventory_grid(); _refresh_selected_item_bar()
 
 func _rebuild_hero_tabs() -> void:
@@ -105,7 +108,8 @@ func _refresh_hero_panel() -> void:
 	var unlocked: Array = roster.get("unlockedHeroes", [])
 	var is_unlocked: bool = unlocked.has(_viewed_hero_id) or str(hero.get("unlockType", "")) == "FREE"
 	var is_selected: bool = str(roster.get("selectedHeroId", "")) == _viewed_hero_id
-	var stats: Dictionary = (CombatFormula.load_hero_combat_stats(dm, im, _viewed_hero_id))["stats"]
+	var relic_fx := RunEffects.new(); RelicEffects.attach(_viewed_hero_id, relic_fx)   # the stats with the Relics' bonuses (Cursed Crown)
+	var stats: Dictionary = CombatFormula.apply_blessing_modifiers((CombatFormula.load_hero_combat_stats(dm, im, _viewed_hero_id))["stats"], relic_fx.mods())
 	_showcase.set_hero(hero, stats, not is_unlocked)
 	if is_selected: select_hero_btn.text = "ACTIVE HERO"; select_hero_btn.disabled = true
 	elif is_unlocked: select_hero_btn.text = "SET ACTIVE"; select_hero_btn.disabled = false
@@ -255,6 +259,8 @@ func _on_merge_pressed() -> void:
 	if trio.is_empty(): return
 	var res: Dictionary = _root("InventoryManager").call("merge_items", trio)
 	if bool(res.get("merged", false)): _selected_iid = str(res["item"]["instanceId"]); refresh()
+
+func open_relic_slot(i: int) -> void: _relic_row.open_slot(i)
 
 func _root(node_name: String) -> Node:
 	return get_tree().root.get_node_or_null(node_name)

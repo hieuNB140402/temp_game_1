@@ -20,7 +20,9 @@ var _hud: Node = null
 var _scene_id: int = 0
 var _sigma: float = 120.0
 var _hoard: bool = false          # this fight: build AP with basics, then cast the dearest skill
-var _planned: Dictionary = {}   # "attack#hit" -> {"at": ms, "act": "PARRY"/"DODGE"/""}
+var _planned: Dictionary = {}   # "action#hit" -> {"at": ms, "act": "PARRY"/"DODGE"/""}
+var _act_n: int = 0     # enemy actions seen: one plan per hit of each (a move used again is planned again)
+var _last_st: int = -1
 var cover: Dictionary = {}      # coverage counters
 var hp_log: Array[String] = []  # last player HP signals (time:hp)
 
@@ -51,6 +53,9 @@ func setup_save() -> void:
 	d["roster"]["unlockedHeroes"] = all_heroes
 	d["progression"]["highestChapter"] = 3
 	d["progression"]["highestStage"] = 5
+	for i: int in range(1, 11): d["progression"]["clearedStages"]["1:%d" % i] = true   # chapter 1 cleared: the Abyss open, CURSED on its stages
+	for c: int in [2, 3]:
+		for i: int in range(1, 6): d["progression"]["clearedStages"]["%d:%d" % [c, i]] = true   # and chapters 2-3: Boss Rush and Survival open
 	var im: Node = _n("InventoryManager")
 	var tmpls: Array = (_n("DataManager").call("get_all_equipment") as Array)
 	for i: int in range(14):
@@ -176,7 +181,7 @@ func _weighted(btns: Array[Button], weight: Callable) -> Button:
 
 func _modal_weight(b: Button) -> float:
 	var s: String = label_of(b).to_upper()
-	for k: String in ["EXIT", "LEAVE", "HOME", "GIVE UP", "ACCEPT DEFEAT", "CLOSE", "BANK"]:
+	for k: String in ["EXIT", "LEAVE", "HOME", "GIVE UP", "ACCEPT DEFEAT", "CLOSE", "BANK", "RETREAT"]:
 		if s.contains(k):
 			return 0.8
 	return 2.5
@@ -193,21 +198,27 @@ func _home(sc: Node) -> void:
 		if not mb.is_empty():
 			press(_weighted(mb, _modal_weight), "home-modal")
 		return
-	var starters: Array[Button] = [sc.get("home_view").get("_play") as Button]
+	var cursed: Button = sc.get("home_view").get("_cursed") as Button   # CURSED beside PLAY: a mode start from Home
+	var starters: Array[Button] = [sc.get("home_view").get("_play") as Button, cursed]
 	for card: Node in sc.get("modes_view").find_children("*", "InfoCard", true, false):
-		starters.append((card as InfoCard).button)
+		if _only_card.is_empty() or (card as InfoCard).title_label.text.contains(_only_card): starters.append((card as InfoCard).button)
 	var btns: Array[Button] = _buttons(sc, null).filter(func(b: Button) -> bool: return not starters.has(b))
 	_home_actions += 1
 	if _home_actions > 30 and rng.randf() < 0.12:
 		_prepare_run()
-		var s: Button = starters[0] if rng.randf() < 0.75 else starters[1 + rng.randi() % (starters.size() - 1)]
+		sc.call("_refresh_hero_and_stage")   # the banner and CURSED follow the stage just picked
+		var s: Button = starters[0] if rng.randf() < 1.0 - _mode_share else starters[1 + rng.randi() % (starters.size() - 1)]
 		_home_actions = 0
-		if s.is_visible_in_tree() or s == starters[0]:
-			sc.call("switch_tab", "HOME" if s == starters[0] else "MODES")
+		sc.call("switch_tab", "HOME" if s == starters[0] or s == cursed else "MODES")   # the tab first: a mode card is hidden until MODES shows
+		if s.is_visible_in_tree() and not s.disabled:
 			press(s, "home-start")
 		return
 	if not btns.is_empty():
 		press(btns[rng.randi() % btns.size()], "home")
+
+
+var _only_card: String = OS.get_environment("AUTOPLAY_CARD").to_upper()   # e.g. SURVIVAL: the Modes runs start from that card only
+var _mode_share: float = clampf(float(OS.get_environment("AUTOPLAY_MODES")) if OS.has_environment("AUTOPLAY_MODES") else 0.25, 0.0, 1.0)   # how often a run starts from a Modes card
 
 
 ## A random hero, stage and (for the samurai) loadout before PLAY.
@@ -246,6 +257,9 @@ func _battle(sc: Node) -> void:
 			if not mb.is_empty():
 				press(_weighted(mb, _modal_weight), "battle-modal")
 		return
+	if _fsm.current_state != _last_st:
+		_last_st = _fsm.current_state
+		if _last_st == BattleFSM.State.ENEMY_TELEGRAPH: _act_n += 1
 	match _fsm.current_state:
 		BattleFSM.State.PLAYER_DECISION:
 			BotBattle.decide(self, _hud)
@@ -258,7 +272,7 @@ func _defend() -> void:
 	var hi: int = _fsm.hit_index
 	if hi >= hits.size():
 		return
-	var key: String = "%s#%d#%d" % [str(_fsm.active_attack.get("id", "")), hi, _fsm.get_instance_id()]
+	var key: String = "%d#%s#%d" % [_act_n, str(_fsm.active_attack.get("id", "")), hi]
 	if not _planned.has(key):
 		var hit: Dictionary = hits[hi]
 		var impact: float = float(hit.get("impactTimeMs", 600))

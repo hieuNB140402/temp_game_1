@@ -12,6 +12,7 @@ signal hero_step(dir: int)
 signal skills_pressed
 signal stage_step(dir: int)
 signal play_pressed
+signal cursed_pressed
 
 const ACTOR_SCENE: PackedScene = preload("res://scenes/battle/UnitActor.tscn")
 const SIDE_W: float = 184.0
@@ -36,6 +37,7 @@ var _skills_btn: HomeIconButton
 var _banner: PanelContainer
 var _tags: HBoxContainer
 var _play: Button
+var _cursed: CursedButton   # beside PLAY on a cleared stage (Cursed Expedition)
 var _podium: Vector2 = Vector2(540.0, 600.0)
 var _clock: float = 0.0
 
@@ -122,10 +124,7 @@ func _chevron_button(dir: int, node_name: String) -> Button:
 	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	t.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	t.offset_left = 18.0
-	t.offset_right = -18.0
-	t.offset_top = 16.0
-	t.offset_bottom = -16.0
+	t.offset_left = 18.0; t.offset_right = -18.0; t.offset_top = 16.0; t.offset_bottom = -16.0
 	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(t)
 	add_child(b)
@@ -215,9 +214,14 @@ func _build_play() -> void:
 	hb.add_child(lbl)
 	_play.pressed.connect(func() -> void: play_pressed.emit())
 	add_child(_play)
+	_cursed = CursedButton.new()
+	_cursed.visible = false
+	_cursed.pressed.connect(func() -> void: cursed_pressed.emit())
+	add_child(_cursed)
 
 
-func set_stage(title: String, boss: bool, mutator: String) -> void:
+## The stage banner; `curse_mark` (best Curse count, 0-3) adds violet skulls; `cursed` shows the CURSED button beside PLAY.
+func set_stage(title: String, boss: bool, mutator: String, curse_mark: int = 0, cursed: bool = false) -> void:
 	stage_lbl.text = title
 	for c: Node in _tags.get_children():
 		c.queue_free()
@@ -227,7 +231,9 @@ func set_stage(title: String, boss: bool, mutator: String) -> void:
 		_add_tag("drop", "POISON", Color(0.5, 0.95, 0.55))
 	elif mutator == "BLIND_FOG":
 		_add_tag("fog", "FOG", UiKit.CYAN)
+	CursedButton.add_marks(_tags, curse_mark)
 	_tags.visible = _tags.get_child_count() > 0
+	if _cursed.visible != cursed: _cursed.visible = cursed; _relayout()
 
 
 func _add_tag(icon: String, text: String, col: Color) -> void:
@@ -268,8 +274,11 @@ func _relayout() -> void:
 	_skills_btn.size = Vector2(120.0, 112.0)
 	_banner.position = Vector2(cx - 450.0, banner_top)
 	_banner.size = Vector2(900.0, 120.0)
+	var cw: float = (CursedButton.SIZE + 16.0) if _cursed.visible else 0.0   # PLAY gives up its right end to CURSED
 	_play.position = Vector2(cx - 400.0, play_top)
-	_play.size = Vector2(800.0, play_h)
+	_play.size = Vector2(800.0 - cw, play_h)
+	_cursed.position = Vector2(cx + 400.0 - CursedButton.SIZE, play_top)
+	_cursed.size = Vector2(CursedButton.SIZE, play_h)
 	queue_redraw()
 
 

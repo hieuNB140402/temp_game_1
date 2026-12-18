@@ -31,6 +31,8 @@ func _initialize() -> void:
 			await _home("%s %s" % [asp, ins], vp, safe)
 			await _battle("%s %s" % [asp, ins], vp, safe, true)
 			await _battle("%s %s" % [asp, ins], vp, safe, false)
+			await _treasure_map("%s %s" % [asp, ins], vp, safe)
+			await _survival_field("%s %s" % [asp, ins], vp, safe)
 	sa.call("clear_simulation")
 	sm.set("save_path", "user://save.dat")
 	var uniq: Dictionary = {}
@@ -102,6 +104,39 @@ func _home(tag: String, vp: Vector2, safe: Rect2) -> void:
 	await _wait(15)
 	var host: Node = sc.get("popup_host")
 	_check(host.get_child(host.get_child_count() - 1), safe, "%s skill tree" % tag)
+	host.get_child(host.get_child_count() - 1).queue_free()   # the skill tree closes before Home is checked again
+	var prog: Dictionary = root.get_node("SaveManager").get("data")["progression"]   # a cleared stage: CURSED beside PLAY, the skulls, the Curse sheet
+	for i: int in range(1, 11): prog["clearedStages"]["1:%d" % i] = true
+	prog["selectedChapter"] = 1; prog["selectedStage"] = 9
+	CursedRun.record("1:9", 3)
+	sc.call("_refresh_hero_and_stage")
+	await _wait(6)
+	_check(sc, safe, "%s home/CURSED" % tag)
+	sc.call("_open_cursed_picker")
+	await _wait(15)
+	_check(host.get_child(host.get_child_count() - 1), safe, "%s cursed sheet" % tag)
+	host.get_child(host.get_child_count() - 1).queue_free()
+	sc.call("switch_tab", "MODES")   # Treasure Hunt's vault sheet (1-10 cleared: two tiers open, one locked)
+	await _wait(8)
+	var modes: ModesTab = sc.find_children("*", "ModesTab", true, false)[0] as ModesTab
+	modes.call("_on_treasure")
+	await _wait(15)
+	var sheets: Array[Node] = sc.find_children("*", "TreasureSheet", true, false)
+	if sheets.is_empty(): fails.append("%s treasure sheet did not open" % tag)
+	else: _check(sheets[0], safe, "%s treasure sheet" % tag); sheets[0].queue_free()
+	modes.call("open_bounty")   # Bounty Hunt's board (three posters)
+	await _wait(15)
+	var boards: Array[Node] = sc.find_children("*", "BountySheet", true, false)
+	if boards.is_empty(): fails.append("%s bounty board did not open" % tag)
+	else: _check(boards[0], safe, "%s bounty board" % tag); boards[0].queue_free()
+	for i: int in range(1, 6): prog["clearedStages"]["2:%d" % i] = true   # Boss Rush's board: 2-5 cleared, three variants still locked
+	modes.refresh()
+	modes.call("open_bossrush")
+	await _wait(15)
+	var rushes: Array[Node] = sc.find_children("*", "BossRushSheet", true, false)
+	if rushes.is_empty(): fails.append("%s boss rush board did not open" % tag)
+	else: _check(rushes[0], safe, "%s boss rush board" % tag); rushes[0].queue_free()
+	prog["clearedStages"] = {}; prog["selectedStage"] = 1; CursedRun.store()["marks"] = {}
 	sv.queue_free()
 	await _wait(2)
 
@@ -144,12 +179,74 @@ func _battle(tag: String, vp: Vector2, safe: Rect2, expedition: bool) -> void:
 		pause.close()
 		await _wait(10)
 		hud.get("_exp_overlay").call("_open_blessing_picker", "NORMAL", false)
-		await _wait(45)   # the cards slide up (about 0.4 s)
+		await create_timer(0.8).timeout   # the cards slide up (0.34 s): by time, as fast frames finish 45 of them sooner
+		await _wait(2)
 		_check(hud.get("_exp_overlay") as Node, safe, "%s battle/blessing" % tag)
 	else:
 		for st: int in [BattleFSM.State.BATTLE_VICTORY, BattleFSM.State.BATTLE_DEFEAT]:
 			fsm.change_state(st)
 			await _wait(40)
 			_check(hud.get_node("ModalOverlay"), safe, "%s battle/%s" % [tag, BattleFSM.State.keys()[st]])
+	sv.queue_free()
+	await _wait(2)
+
+
+## Treasure Hunt's map, laid over the battle screen below the expedition strip.
+func _treasure_map(tag: String, vp: Vector2, safe: Rect2) -> void:
+	var prog: Dictionary = root.get_node("SaveManager").get("data")["progression"]
+	for i: int in range(1, 11): prog["clearedStages"]["1:%d" % i] = true
+	root.get_node("ExpeditionManager").call("start_treasure", 2, 7)
+	var sv: SubViewport = _host(vp)
+	var bs: Node = load("res://scenes/battle/BattleScene.tscn").instantiate()
+	sv.add_child(bs)
+	await _wait(40)
+	var maps: Array[Node] = bs.find_children("*", "TreasureMap", true, false)
+	if maps.is_empty() or not (maps[0] as Control).visible:
+		fails.append("%s treasure map did not show" % tag)
+	else:
+		var m: TreasureMap = maps[0] as TreasureMap
+		_check(m, safe, "%s battle/treasure map" % tag)
+		var strip: Control = bs.find_child("ExpeditionStrip", true, false) as Control
+		if strip != null and strip.visible and strip.get_global_rect().intersects(Rect2(m.get_global_transform() * m._box.position, m._box.size).grow(10.0)):
+			fails.append("%s treasure map under the expedition strip" % tag)
+	root.get_node("ExpeditionManager").set("active_run", false)
+	TreasureRun.store()["run"] = {}; TreasureRun.store()["used"] = 0; TreasureRun.store()["maps"] = 0
+	prog["clearedStages"] = {}
+	sv.queue_free()
+	await _wait(2)
+
+
+## Survival Arena's enemy card with three affix icons (the most a wave has): the card keeps its height, the icons sit inside it, the hold
+## card opens inside the safe area.
+func _survival_field(tag: String, vp: Vector2, safe: Rect2) -> void:
+	var prog: Dictionary = root.get_node("SaveManager").get("data")["progression"]
+	for v: Variant in root.get_node("DataManager").call("get_all_stages") as Array:
+		var st: Dictionary = v as Dictionary
+		prog["clearedStages"]["%d:%d" % [int(st["chapter"]), int(st["stage"])]] = true
+	root.get_node("ExpeditionManager").call("start_survival", 5)
+	var sv: SubViewport = _host(vp)
+	var bs: Node = load("res://scenes/battle/BattleScene.tscn").instantiate()
+	sv.add_child(bs)
+	await _wait(60)
+	var hud: BattleHUD = bs.get_node("HUD") as BattleHUD
+	var ah: AffixHud = hud.get_node_or_null("AffixHud") as AffixHud
+	if ah == null or ah.icons.is_empty(): fails.append("%s survival affixes did not show" % tag)
+	else:
+		var card_h: float = hud.enemy_card.size.y
+		ah.fsm.affixes = EnemyAffixes.new((SurvivalRun.cfg()["affixes"] as Array).slice(0, 3))
+		AffixHud.attach(hud, ah.fsm)
+		await _wait(3)
+		_check(hud, safe, "%s battle/survival" % tag)
+		var cr: Rect2 = hud.enemy_card.get_global_rect()
+		if absf(hud.enemy_card.size.y - card_h) > 0.5: fails.append("%s survival: the enemy card grew with three affixes (%.0f -> %.0f)" % [tag, card_h, hud.enemy_card.size.y])
+		for id: String in ah.icons:
+			if not cr.encloses((ah.icons[id] as Control).get_global_rect()): fails.append("%s survival: affix %s outside the enemy card" % [tag, id])
+		if ah.row.get_global_rect().intersects(hud.wave_lbl.get_global_rect()): fails.append("%s survival: the affix icons cover the wave label" % tag)
+		ah.open()
+		await _wait(3)
+		if not safe.encloses(ah.card.get_global_rect()): fails.append("%s survival: the affix card outside the safe area" % tag)
+		ah._close()
+	root.get_node("ExpeditionManager").set("active_run", false)
+	prog["clearedStages"] = {}
 	sv.queue_free()
 	await _wait(2)

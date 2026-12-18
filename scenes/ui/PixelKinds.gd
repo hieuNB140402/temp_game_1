@@ -51,6 +51,9 @@ static func make(kind: String) -> PixelBox:
 				"danger":
 					button(b, UiTokens.BLOOD_LIGHT.darkened(0.2), UiTokens.BLOOD, UiTokens.BLOOD_DARK, kind)
 					b.engrave = Color(UiTokens.BLOOD_DARK, 0.6)
+				"cursed":   # the Cursed Expedition button: deep violet, faint flecks
+					button(b, Color("9a5ad6"), Color("4a2275"), Color("1e0b33"), kind)
+					b.inner_light = Color(0.92, 0.78, 1.0, 0.42); b.flecks = 0.5; b.engrave = Color(Color("1e0b33"), 0.6)
 				_:
 					button(b, Color("5a5164"), Color("2f2a36"), UiTokens.STONE_950, kind)
 					b.stone = 0.55; b.engrave = Color(UiTokens.INK, 0.45)

@@ -1,6 +1,6 @@
 class_name ExpeditionOverlay
 extends Control
-## Roguelite 5-7 Node Expedition & Greed Dungeon UI coordinator (Blessings, Events, Blood Contracts, Greed Pot & Ads).
+## Roguelite 5-7 Node Expedition & Endless Abyss UI coordinator (Blessings, Events, Blood Contracts, Ads; the Abyss's own screens: AbyssOverlay).
 ## A won node is one quick step: the loot flies into the bag on the strip (LootFly), the Blessing cards slide up (RewardSheet), a tap
 ## goes on to the next node, where the hero arrives with everything it carried (RunCarry). The run summary is the HUD's victory card.
 
@@ -12,6 +12,7 @@ var _fsm: BattleFSM
 var _hero_id: String = "hero_hellfire_samurai"
 var _strip_panel: PanelContainer
 var _strip_lbl: Label
+var _floor_lbl: Label
 var _bag: Dictionary = {}
 var _sheet: RewardSheet
 var _entered: bool = false   # a node was fought this run: the next enemy walks in
@@ -32,7 +33,7 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var shell: Dictionary = Builder.build_shell(self)
-	_strip_panel = shell["stripPanel"]; _strip_lbl = shell["stripLbl"]; _bag = shell["bag"]; _backdrop = shell["backdrop"]
+	_strip_panel = shell["stripPanel"]; _strip_lbl = shell["stripLbl"]; _floor_lbl = shell["floorLbl"]; _bag = shell["bag"]; _backdrop = shell["backdrop"]
 	_title_lbl = shell["title"]; _sub_lbl = shell["sub"]; _btn_box = shell["btnBox"]
 	_strip_panel.z_index = 10   # the bag stays bright above the sheet's dim
 	_sheet = RewardSheet.new(); _sheet.name = "RewardSheet"; add_child(_sheet)
@@ -42,18 +43,27 @@ func _ready() -> void:
 		bus.connect("ad_reward_granted", _on_ad_reward_granted)
 		bus.connect("ad_failed_or_closed", _on_ad_failed_or_closed)
 		bus.connect("expedition_node_changed", func(_i: int, _t: int, _tp: String) -> void: refresh_strip())
+		bus.connect("defense_resolved", _on_defense_resolved)   # a method: it goes with the scene
+
+func _on_defense_resolved(result: String, _damage: int) -> void: TreasureOverlay.on_defense(self, result); BossRushOverlay.on_defense(self, result); SurvivalOverlay.on_defense(self, result)
 
 func setup(hud: CanvasLayer, fsm: BattleFSM) -> void:
 	_hud = hud; _fsm = fsm
 
 func begin_or_resume_expedition(hero_id: String) -> void:
-	_hero_id = hero_id; _entered = false; refresh_strip(); _enter_current_node()
+	_hero_id = hero_id; _entered = false; refresh_strip()
+	if not TreasureOverlay.begin(self): _enter_current_node()   # a Treasure map opens on the map
+	CursedOverlay.announce(self); TrialOverlay.announce(self); BountyOverlay.announce(self); BossRushOverlay.announce(self); SurvivalOverlay.announce(self)
 
 func refresh_strip() -> void:
 	var em: Node = _em()
 	if em == null or not bool(em.get("active_run")): _strip_panel.visible = false; return
 	_strip_panel.visible = true
 	_strip_lbl.text = Builder.format_strip_text(em)
+	var fl: String = Builder.format_floor(em)
+	_strip_lbl.add_theme_font_size_override("font_size", 21 if not fl.is_empty() else 19)
+	if not fl.is_empty() and fl != _floor_lbl.text and _floor_lbl.visible: AbyssOverlay.punch(_floor_lbl)   # a new floor: the number kicks
+	_floor_lbl.visible = not fl.is_empty(); _floor_lbl.text = fl
 	Builder.refresh_bag(_bag, em)
 
 func _enter_current_node() -> void:
@@ -95,21 +105,28 @@ func _enemy_walks_in() -> void:
 func handle_battle_victory() -> bool:
 	var em: Node = _em()
 	if em == null or not bool(em.get("active_run")): return false
+	if str(em.get("mode")) == "BOUNTY": return BountyOverlay.on_victory(self)   # the kill may still break a condition
 	var before: Dictionary = em.call("bag_totals"); var ember0: int = int((em.get("bonus_loot") as Dictionary).get("hellEmber", 0))
+	var relic0: int = ((em.get("bonus_loot") as Dictionary).get("relics", []) as Array).size()
 	var rec: Dictionary = em.call("record_battle_clear", _fsm.player_hp, _fsm.player_ap, RunCarry.capture(_fsm), _fsm.mech.execution_kills)
 	var role: String = str((em.call("get_current_node") as Dictionary).get("role", "NORMAL"))
 	var epic: bool = bool(rec.get("guaranteedEpic", false))
 	refresh_strip()
+	if str(em.get("mode")) == "ABYSS": AbyssOverlay.on_floor_won(self, before); return true
+	if str(em.get("mode")) == "TRIAL": TrialOverlay.on_won(self, before); return true
+	if str(em.get("mode")) == "TREASURE": TreasureOverlay.on_won(self, before); return true
+	if str(em.get("mode")) == "BOSSRUSH": BossRushOverlay.on_won(self, before); return true
+	if str(em.get("mode")) == "SURVIVAL": SurvivalOverlay.on_won(self, before); return true
 	if str(em.get("mode")) == "STAGE" and bool(em.call("is_final_node")): return false   # the HUD's victory card is the run summary
 	var ember: int = int((em.get("bonus_loot") as Dictionary).get("hellEmber", 0)) - ember0
 	if _hud != null: ThemeHelper.set_banner(_hud.get("state_banner_bg"), _hud.get("state_banner"), "NODE CLEARED", Color(1.0, 0.88, 0.5), Color(0.78, 0.58, 0.24), true)
-	_fly_loot(before, em.call("bag_totals"), ember)
-	if str(em.get("mode")) == "GREED": get_tree().create_timer(0.6).timeout.connect(func() -> void: _show_greed_clear_modal(epic)); return true
+	_fly_loot(before, em.call("bag_totals"), ember, ((em.get("bonus_loot") as Dictionary).get("relics", []) as Array).slice(relic0))
 	get_tree().create_timer(0.35).timeout.connect(func() -> void: _open_blessing_picker(role, epic))   # the cards come up while the loot is still flying
 	return true
 
-func _fly_loot(before: Dictionary, after: Dictionary, ember: int) -> void:
+func _fly_loot(before: Dictionary, after: Dictionary, ember: int, relics: Array = []) -> void:
 	var items: Array[Dictionary] = []
+	for rid: Variant in relics: items.append({"icon": str(RelicVault.def(str(rid)).get("icon", "star")), "label": str(RelicVault.def(str(rid)).get("name", "")).to_upper(), "amount": 1})   # a Relic won here
 	for it: Array in [["gold", "coin", "GOLD"], ["upgradeStones", "stone", "STONES"], ["gems", "gem", "GEMS"]]:
 		items.append({"icon": it[1], "label": it[2], "amount": int(after.get(it[0], 0)) - int(before.get(it[0], 0))})
 	items.append({"icon": "", "label": "HELL EMBER", "amount": ember})
@@ -130,13 +147,18 @@ func _fly_loot(before: Dictionary, after: Dictionary, ember: int) -> void:
 
 func handle_battle_defeat() -> bool:
 	var em: Node = _em()
-	if em == null or not bool(em.get("active_run")) or str(em.get("mode")) != "GREED": return false
-	_show_greed_defeat_modal()
+	if em == null or not bool(em.get("active_run")) or not str(em.get("mode")) in ["ABYSS", "TRIAL", "TREASURE", "BOUNTY", "BOSSRUSH", "SURVIVAL"]: return false
+	if str(em.get("mode")) == "TREASURE": TreasureOverlay.on_fall(self)
+	elif str(em.get("mode")) == "BOSSRUSH": BossRushOverlay.on_fall(self)
+	elif str(em.get("mode")) == "SURVIVAL": SurvivalOverlay.on_fall(self)
+	elif str(em.get("mode")) == "BOUNTY": BountyOverlay.on_fall(self)
+	elif str(em.get("mode")) == "TRIAL": TrialOverlay.on_fall(self)
+	else: AbyssOverlay.on_fall(self)
 	return true
 
-func _open_blessing_picker(role: String, force_epic: bool) -> void:
+func _open_blessing_picker(role: String, force_epic: bool, min_rarity: String = "") -> void:
 	_blessing_role = role
-	_blessing_min_rarity = "EPIC" if force_epic else ("RARE" if role == "ELITE" else "COMMON")
+	_blessing_min_rarity = min_rarity if not min_rarity.is_empty() else ("EPIC" if force_epic else ("RARE" if role == "ELITE" else "COMMON"))
 	_reroll_used_this_popup = false; _picks_remaining = 1; _picked_ids.clear()
 	_blessing_choices = _em().call("roll_blessing_choices", 3, _blessing_min_rarity)
 	_render_blessing_modal()
@@ -148,6 +170,9 @@ func _render_blessing_modal(fresh: bool = true) -> void:
 	_sheet.open(title, _blessing_choices, _picked_ids, not _reroll_used_this_popup, can_take2, _is_online(), fresh)
 
 func _on_pick_blessing(blessing_id: String) -> void:
+	if blessing_id.begins_with("cu_"): AbyssOverlay.on_curse_picked(self, blessing_id); return   # a Curse card at an Abyss milestone
+	if blessing_id.begins_with("br_"): BossRushOverlay.on_pick(self, blessing_id); return   # Boss Rush: rest or spoils
+	if blessing_id.begins_with("sv_"): SurvivalOverlay.on_pick(self, blessing_id); return   # Survival Arena: rest or spoils
 	var em: Node = _em()
 	var added: Dictionary = em.call("add_blessing", blessing_id)
 	var hp_pct: float = float(added.get("bonuses", {}).get("maxHpPct", 0.0))
@@ -155,6 +180,7 @@ func _on_pick_blessing(blessing_id: String) -> void:
 		em.set("persistent_hp", int(em.get("persistent_hp")) + maxi(1, roundi(float(int(em.get("persistent_hp"))) * hp_pct)))
 	_picked_ids.append(blessing_id); _picks_remaining -= 1
 	refresh_strip(); LootFly.jolt(_bag["starIcon"] as Control)
+	for f: Variant in em.get("last_faded") as Array: BossRushOverlay._float(self, "%s FADES" % str((f as Dictionary).get("name", "")).to_upper(), Color(0.7, 0.66, 0.8))   # past the Abyss / Arena cap
 	if _picks_remaining > 0: _render_blessing_modal(false); return
 	_step_to_next_node()
 
@@ -192,25 +218,11 @@ func _show_contract_modal(role: String) -> void:
 		Builder.add_choice_btn(_btn_box, "%s\n%s" % [str(cd.get("name", "")), str(cd.get("desc", ""))], Color(0.98, 0.36, 0.36), 112.0, false, func() -> void: _em().call("set_active_contract", cid); _launch_battle_node(_em().call("get_current_node")))
 	Builder.add_choice_btn(_btn_box, "DECLINE CONTRACT — Fight Normally", Color(0.62, 0.64, 0.70), 96.0, false, func() -> void: _em().call("set_active_contract", ""); _launch_battle_node(_em().call("get_current_node")))
 
-func _show_greed_clear_modal(force_epic: bool) -> void:
-	_clear_buttons(); _backdrop.visible = true
-	var em: Node = _em(); var pot: Dictionary = em.get("greed_pot"); var fl: int = int(em.get("greed_floor"))
-	_title_lbl.text = "GREED FLOOR %d CLEARED!" % fl
-	_sub_lbl.text = "Banked Pot: +%d Gold, +%d Stones, +%d Gems\nDefeat deeper loses 50%% of your Pot!" % [int(pot.get("gold", 0)), int(pot.get("upgradeStones", 0)), int(pot.get("gems", 0))]
-	Builder.add_choice_btn(_btn_box, "RETREAT SAFELY — Claim 100% Banked Pot", Color(0.36, 0.92, 0.58), 108.0, false, func() -> void: em.call("claim_greed_pot", true); _hud.call("_return_home_or_restart"))
-	Builder.add_choice_btn(_btn_box, "PUSH DEEPER -> FLOOR %d (x%.1f Loot + Pick Blessing)" % [fl + 1, 1.0 + float(fl) * 0.5], Color(1.0, 0.78, 0.28), 112.0, false, func() -> void: _open_blessing_picker("ELITE" if fl % 2 == 0 else "NORMAL", force_epic))
-
-func _show_greed_defeat_modal() -> void:
-	_clear_buttons(); _backdrop.visible = true
-	var em: Node = _em(); var pot: Dictionary = em.get("greed_pot"); var online: bool = _is_online()
-	_title_lbl.text = "FALLEN IN GREED DUNGEON"
-	_sub_lbl.text = "Full Pot: %dG / %dS / %d Gems\nWithout Insurance, 50%% is lost to the abyss." % [int(pot.get("gold", 0)), int(pot.get("upgradeStones", 0)), int(pot.get("gems", 0))]
-	Builder.add_choice_btn(_btn_box, "GREED INSURANCE [WATCH AD] — Keep 100% Pot!" if online else "INSURANCE (OFFLINE)", Color(1.0, 0.84, 0.30), 112.0, not online, func() -> void: _request_ad("greed_insurance"))
-	Builder.add_choice_btn(_btn_box, "ACCEPT LOSS — Leave with 50% Pot", Color(0.75, 0.38, 0.42), 98.0, false, func() -> void: em.call("claim_greed_pot", false); _hud.call("_return_home_or_restart"))
-
 func _step_to_next_node() -> void:
 	if _pending_ad.begins_with("blessing_"): _pending_ad = ""   # a late reroll / take-two reward must not reopen the cards on the next node
 	_backdrop.visible = false; _sheet.dismiss(); _em().call("advance_to_next_node"); _enter_current_node()
+	if str(_em().get("mode")) == "ABYSS": AbyssOverlay.announce(self)
+	BossRushOverlay.announce(self); SurvivalOverlay.announce(self)
 
 func _request_ad(placement: String) -> void:
 	_pending_ad = placement
@@ -227,7 +239,8 @@ func _on_ad_reward_granted(placement_id: String) -> void:
 	elif placement_id == "campfire_overcharge":
 		var st: Dictionary = _current_hero_stats()
 		_em().call("apply_campfire", int(st["maxHp"]), int(st["maxAp"]), true); _step_to_next_node()
-	elif placement_id == "greed_insurance": _em().call("claim_greed_pot", true); _hud.call("_return_home_or_restart")
+	elif placement_id == "abyss_insurance": AbyssOverlay.finish(self, true, true)
+	elif placement_id == "trial_retry": TrialRun.add_ad_retry(); TrialOverlay.on_fall(self)
 
 func _on_ad_failed_or_closed(placement_id: String) -> void:
 	if placement_id == _pending_ad: _pending_ad = ""; _sheet.hold(false)

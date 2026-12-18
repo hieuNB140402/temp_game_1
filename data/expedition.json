@@ -143,6 +143,41 @@
       "bonuses": {},
       "triggers": [],
       "timing": {"cueLeadMult": 0.6, "hideCueType": true}
+    },
+    {
+      "id": "INFERNAL_GROUND",
+      "name": "Infernal Ground",
+      "desc": "Every 3rd enemy turn the ground erupts under you after the enemy's strikes: the cracks glow, then flames burst up. It cannot be parried: dodge it.",
+      "bonuses": {},
+      "triggers": [],
+      "hazard": {"everyTurns": 3, "gapMs": 450, "leadMs": 950, "damageMultiplier": 0.9}
+    },
+    {
+      "id": "BLOOD_SACRIFICE",
+      "name": "Blood Sacrifice",
+      "desc": "Skills that cost AP also cost 4% of your Max HP (never below 1 HP) and deal 30% more damage.",
+      "bonuses": {},
+      "triggers": [],
+      "skillHpCostPct": 0.04,
+      "skillDmgPct": 0.3
+    },
+    {
+      "id": "FROZEN_SOUL",
+      "name": "Frozen Soul",
+      "desc": "Skills and parries give 1 AP less. A Perfect Parry gives 1 AP more.",
+      "bonuses": {},
+      "triggers": [],
+      "apGainDelta": -1,
+      "parryApDelta": -1,
+      "perfectParryApDelta": 1
+    },
+    {
+      "id": "VOID_CURSE",
+      "name": "Void Curse",
+      "desc": "Some attacks change: a fake start before one hit, or the last hit comes once more. Each change has its own warning.",
+      "bonuses": {},
+      "triggers": [],
+      "variants": {"feintChance": 0.3, "echoChance": 0.3}
     }
   ]
 }

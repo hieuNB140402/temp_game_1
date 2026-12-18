@@ -89,9 +89,9 @@ func _connect_ui() -> void:
 	home_view.skills_pressed.connect(_open_skill_tree)
 	home_view.stage_step.connect(_shift_stage)
 	home_view.play_pressed.connect(_on_play_pressed)
+	home_view.cursed_pressed.connect(_open_cursed_picker)
 
-	modes_view.greed_pressed.connect(_launch_greed_dungeon)
-	modes_view.daily_boss_pressed.connect(_launch_special_mode.bind(10))
+	modes_view.abyss_pressed.connect(_launch_abyss)
 	talents_view.train_pressed.connect(_train_talent_atk)
 	talents_view.skill_tree_pressed.connect(_open_skill_tree)
 
@@ -118,6 +118,7 @@ func switch_tab(tab_name: String) -> void:
 	shop_tab_host.visible = tab_name == "SHOP"
 	hero_tab_host.visible = tab_name == "HERO"
 	modes_view.visible = tab_name == "MODES"
+	if tab_name == "MODES": modes_view.refresh()   # the Abyss record and lock
 	talents_view.visible = tab_name == "TALENTS"
 	_mount_optional_tabs()
 	_refresh_all()
@@ -170,7 +171,8 @@ func _refresh_hero_and_stage() -> void:
 	var stage_info: Dictionary = dm.call("get_stage", ch, st)
 	var n_cnt: int = (stage_info.get("nodes", []) as Array).size()
 	var n_tag: String = (" (%d nodes)" % n_cnt) if n_cnt > 0 else ""
-	home_view.set_stage("%d-%d  %s%s" % [ch, st, str(stage_info.get("name", "")), n_tag], bool(stage_info.get("isBoss", false)), str(stage_info.get("mutator", "NONE")))
+	home_view.set_stage("%d-%d  %s%s" % [ch, st, str(stage_info.get("name", "")), n_tag], bool(stage_info.get("isBoss", false)), str(stage_info.get("mutator", "NONE")),
+		CursedRun.mark(ch, st), CursedRun.available(ch, st))
 
 
 func _refresh_badges() -> void:
@@ -227,27 +229,28 @@ func _shift_stage(delta: int) -> void:
 func _on_play_pressed() -> void:
 	var prog: Dictionary = _root_node("SaveManager").get("data").get("progression", {})
 	var em: Node = _root_node("ExpeditionManager")
-	if em != null:
-		em.call("start_stage_expedition", int(prog.get("selectedChapter", 1)), int(prog.get("selectedStage", 1)))
+	if em != null: em.call("start_stage_expedition", int(prog.get("selectedChapter", 1)), int(prog.get("selectedStage", 1)))
 	_root_node("UiRouter").call("go", BATTLE_SCENE_PATH)
 
 
-func _launch_greed_dungeon() -> void:
-	var em: Node = _root_node("ExpeditionManager")
-	if em != null:
-		em.call("start_greed_dungeon")
-	_root_node("UiRouter").call("go", BATTLE_SCENE_PATH)
+## Cursed Expedition: the Curse sheet for the selected (cleared) stage; START plays it under the picked Curses.
+func _open_cursed_picker() -> void:
+	var prog: Dictionary = _root_node("SaveManager").get("data").get("progression", {})
+	var ch: int = int(prog.get("selectedChapter", 1)); var st: int = int(prog.get("selectedStage", 1))
+	if not CursedRun.available(ch, st): return
+	var pick := CursedPicker.new()
+	popup_host.add_child(pick)
+	pick.open_for(ch, st)
+	pick.started.connect(func(ids: Array) -> void:
+		CursedRun.remember(ids); _root_node("SaveManager").call("save_game")
+		_root_node("ExpeditionManager").call("start_stage_expedition", ch, st, ids)
+		_root_node("UiRouter").call("go", BATTLE_SCENE_PATH))
 
 
-func _launch_special_mode(stage_num: int) -> void:
-	var sm: Node = _root_node("SaveManager")
-	var prog: Dictionary = sm.get("data").get("progression", {})
-	prog["selectedChapter"] = 1; prog["selectedStage"] = stage_num
-	sm.get("data")["progression"] = prog
-	sm.call("save_game")
+func _launch_abyss() -> void:
+	if not ModeCatalog.is_open("ABYSS"): return
 	var em: Node = _root_node("ExpeditionManager")
-	if em != null:
-		em.call("start_stage_expedition", 1, stage_num)
+	if em != null: em.call("start_abyss")
 	_root_node("UiRouter").call("go", BATTLE_SCENE_PATH)
 
 

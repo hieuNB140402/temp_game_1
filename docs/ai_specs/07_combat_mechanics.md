@@ -26,7 +26,7 @@ the battle screen's side in `scenes/battle/CombatMechHud.gd` and `HudCues.gd`. T
   dies outright: `NORMAL 0.35`, `ELITE 0.25`, `BOSS 0.15`. `execution_landed(killed)`.
 - A kill by Execution pays `killBonusGoldPct` (0.15) of the stage's gold per kill: a single fight adds it in `victory_loot`
   (split across the waves), an expedition adds it node by node in `ExpeditionManager.record_battle_clear(..., execution_kills)`
-  (STAGE: `stage gold x pct x kills / battle nodes`, into `bonus_loot`; GREED: `140 x greed mult x pct x kills` into the pot).
+  (STAGE: `stage gold x pct x kills / battle nodes`, into `bonus_loot`; ABYSS: the floor's gold x pct x kills, into the stretch).
 - Screen: `ExecutionVfx` (a crimson gather, a glint on the blade, the cut drawn whole so it holds through the hit-stop, flares,
   a dark beat, shake, floor cracks, embers; ash on a kill). Banner `EXECUTED · BONUS GOLD`, or `EXECUTION` when the enemy stands.
 

@@ -99,6 +99,19 @@ Những gì số đo cho thấy (đầu vào cho giai đoạn hiệu năng):
   có thật ở thao tác đó.
 
 Lượt trước (seed 90498, chưa tách chuyển màn): p95 19,6 ms, draw call đỉnh 717, bộ nhớ đồ họa đỉnh 299 MB, PSS đỉnh 411 MB.
+Lượt 2026-12-18 sau khi thêm Relic và Endless Abyss (Pixel 3, 15 phút, 1 lượt Abyss): 0 lỗi; p95 30,6 ms, giật ngoài chuyển màn 16 lần/phút (chủ yếu ở Home và popup), draw call p95 664 / đỉnh 808, bộ nhớ đồ họa đỉnh 373 MB, PSS đỉnh 472 MB. Vẫn OVER như trước; khác seed nên không so trực tiếp được.
+
+Lượt 2026-12-18 sau khi thêm Cursed Expedition (Pixel 3, 15 phút, 1 lượt Cursed +55%, 1 lượt Abyss): 0 lỗi, 0 vi phạm; p95 29,0 ms, giật ngoài chuyển màn 13,8 lần/phút, draw call p95 684 / đỉnh 836, bộ nhớ đồ họa đỉnh 344 MB, PSS đỉnh 442 MB (lần này dưới 450). Vẫn OVER thời gian khung, giật, draw call và bộ nhớ đồ họa; chưa xử lý (giai đoạn hiệu năng).
+
+Lượt 2026-12-18 sau khi thêm Trial Tower (Pixel 3, 20 phút; bot mở bảng tháp 2 lần, chưa vào trận tầng nào trên máy, các trận Trial đã chơi trên máy tính): 0 lỗi, 0 vi phạm, 0 node mồ côi; p95 26,0 ms, giật ngoài chuyển màn 12,5 lần/phút, draw call p95 668 / đỉnh 810, bộ nhớ đồ họa đỉnh 365 MB, PSS đỉnh 462 MB (ở 40-70 giây đầu, Home), sau đó về khoảng 320-380 MB. Vẫn OVER thời gian khung, giật, draw call, bộ nhớ đồ họa và PSS; dành cho giai đoạn hiệu năng.
+
+Lượt 2026-12-18 sau khi thêm Treasure Hunt (Pixel 3, 20 phút; bot trên máy chưa mở Treasure Hunt, các bản đồ đã chơi trên máy tính: 3 lượt x 50 phút, 0 lỗi): 0 lỗi, 0 vi phạm, 0 node mồ côi; p95 24,3 ms, giật ngoài chuyển màn 10,3 lần/phút, khung dài nhất lúc chuyển màn 1.562 ms (ngân sách 1.500), draw call p95 396 / đỉnh 814, bộ nhớ đồ họa đỉnh 348 MB, PSS đỉnh 457 MB (ở 40-70 giây đầu, Home), sau đó về khoảng 290-350 MB. Vẫn OVER thời gian khung, giật, chuyển màn, draw call, bộ nhớ đồ họa và PSS; dành cho giai đoạn hiệu năng.
+
+Lượt 2026-12-18 sau khi thêm Bounty Hunt (Pixel 3, 15 phút; bot mở bảng truy nã 1 lần và thử lại lệnh Medium 3 lần; trên máy tính 3 lượt x 40 phút, 0 lỗi, một lượt thử lại 22 lần): 0 lỗi, 0 vi phạm, 0 node mồ côi; p95 25,5 ms, giật ngoài chuyển màn 11,7 lần/phút, khung dài nhất lúc chuyển màn 1.468 ms (trong ngân sách 1.500), draw call p95 672 / đỉnh 812 (p95 thay đổi theo lượt: Trial 668, Treasure 396), bộ nhớ đồ họa đỉnh 335 MB, PSS đỉnh 467 MB (40-160 giây đầu), sau đó về khoảng 300 MB. Mở bảng truy nã lần đầu mất một khung 1.084 ms, ngang các bảng khác (mở Treasure 1.938 ms): thêm vào danh sách giật ở Home cho giai đoạn hiệu năng. Vẫn OVER thời gian khung, giật, draw call, bộ nhớ đồ họa và PSS.
+
+Lượt 2026-12-18 sau khi thêm Boss Rush (Pixel 3, 15 phút; bot trên máy không chọn Boss Rush, các lượt Boss Rush đã chơi trên máy tính: 5 lượt x 10-15 phút, 0 lỗi, một lượt thua rồi chơi lại 6 lần): 0 lỗi, 0 vi phạm, 0 node mồ côi; p95 30,6 ms, giật ngoài chuyển màn 17,6 lần/phút (các lượt trước 10,3-12,5; tăng chủ yếu sau thao tác ở Home: 124 lần, lượt Bounty 62; bot bấm ở Home nhiều hơn: 190 lần so với 153), khung dài nhất 2.736 ms khi mở bảng CURSED lần đầu, khung dài nhất lúc chuyển màn 1.620 ms (ngân sách 1.500), draw call p95 652 / đỉnh 808, bộ nhớ đồ họa đỉnh 335 MB, PSS đỉnh 455 MB. Tab Modes giờ có thanh cuộn và 5 thẻ: cần đo riêng ở giai đoạn hiệu năng xem có góp vào giật ở Home không. Vẫn OVER thời gian khung, giật, chuyển màn, draw call, bộ nhớ đồ họa và PSS.
+
+Lượt 2026-12-19 sau khi thêm Survival Arena (Pixel 3, 15 phút; bot trên máy chơi chiến dịch, chưa vào Survival; trên máy tính bot vào Survival 3 lần, qua mốc đợt 5, 0 lỗi): 0 lỗi, 0 vi phạm, 0 node mồ côi; p95 27,8 ms, giật ngoài chuyển màn 12,3 lần/phút, khung dài nhất lúc chuyển màn 1.333 ms (trong ngân sách 1.500), draw call p95 756 / đỉnh 844, bộ nhớ đồ họa đỉnh 337 MB, PSS đỉnh 449 MB (WARNING, sát ngân sách 450). Vẫn OVER thời gian khung, giật, draw call và bộ nhớ đồ họa như các lượt trước; chưa xử lý (giai đoạn hiệu năng).
 
 ## 7. Sau khi ra mắt
 

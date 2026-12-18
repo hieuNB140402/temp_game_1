@@ -70,8 +70,15 @@ class _Smear extends Node2D:   # quads between successive outer / inner samples,
 			var a1: float = float(i + 1) / float(n - 1) * 0.75
 			var c := PackedColorArray([Color(outer, a0), Color(outer, a1), Color(inner, 0.0), Color(inner, 0.0)])
 			var q := PackedVector2Array([tips[i], tips[i + 1], mids[i + 1], mids[i]])
-			draw_polygon(PackedVector2Array([q[0], q[1], q[2]]), PackedColorArray([c[0], c[1], c[2]]))
-			draw_polygon(PackedVector2Array([q[0], q[2], q[3]]), PackedColorArray([c[0], c[2], c[3]]))
+			_tri(q[0], q[1], q[2], c[0], c[1], c[2])
+			_tri(q[0], q[2], q[3], c[0], c[2], c[3])
+
+	## A blade held still leaves points on top of each other: such a flat triangle draws nothing and the renderer
+	## logs "triangulation failed", so it is skipped.
+	func _tri(p0: Vector2, p1: Vector2, p2: Vector2, c0: Color, c1: Color, c2: Color) -> void:
+		if absf((p1 - p0).cross(p2 - p0)) < 0.5:
+			return
+		draw_polygon(PackedVector2Array([p0, p1, p2]), PackedColorArray([c0, c1, c2]))
 
 
 class _Eyes extends Node2D:

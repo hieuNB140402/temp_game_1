@@ -1,0 +1,84 @@
+{
+  "_doc": "Relics (Thánh Vật): permanent pieces beside the 4 gear slots, up to 3 per hero, effects as RunEffects entries (source RELIC) plus the hooks of scenes/battle/RelicEffects.gd. A value given as a list is per level (level 1 first, maxLevel entries). `desc` names its values: {key} prints the value, {key%} prints it as a percentage. RelicVault (autoload/RelicVault.gd) keeps the save side: owned Relics and levels, the equipped ones, the opened slots, drops, upgrades, a duplicate turned into Hell Ember.",
+  "maxLevel": 5,
+  "slots": [
+    {"unlock": "stage", "stageKey": "1:10", "label": "CLEAR 1-10"},
+    {"unlock": "abyssFloor", "floor": 10, "label": "ABYSS FLOOR 10"},
+    {"unlock": "abyssFloor", "floor": 25, "label": "ABYSS FLOOR 25"}
+  ],
+  "upgradeCost": {
+    "COMMON": [{"upgradeStones": 3, "gold": 150}, {"upgradeStones": 5, "gold": 300}, {"upgradeStones": 8, "gold": 500}, {"upgradeStones": 12, "gold": 800}],
+    "RARE": [{"upgradeStones": 5, "gold": 250}, {"upgradeStones": 8, "gold": 450}, {"upgradeStones": 12, "gold": 750}, {"upgradeStones": 18, "gold": 1200}],
+    "EPIC": [{"upgradeStones": 6, "gold": 300}, {"upgradeStones": 10, "gold": 600}, {"upgradeStones": 16, "gold": 1000}, {"upgradeStones": 24, "gold": 1600}]
+  },
+  "duplicateEmber": {"COMMON": 1, "RARE": 2, "EPIC": 4},
+  "_dropsDoc": "Chance per node won in a stage expedition, by the node's role (CHAPTER_BOSS = the Boss node of a chapter's boss stage, 1-10, 2-5, 3-5). The Relic goes into the run's bag: paid when the stage is won, lost on a defeat. Drops start once slot 1 is open (1-10 cleared); `firstRelic` is the Relic the 1-10 Boss always gives a player who owns none.",
+  "drops": {
+    "ELITE": {"chance": 0.05, "weights": {"COMMON": 70, "RARE": 25, "EPIC": 5}},
+    "BOSS": {"chance": 0.1, "weights": {"COMMON": 55, "RARE": 35, "EPIC": 10}},
+    "CHAPTER_BOSS": {"chance": 0.35, "weights": {"COMMON": 40, "RARE": 42, "EPIC": 18}}
+  },
+  "firstRelic": {"stageKey": "1:10", "id": "rl_serrated_tsuba"},
+  "relics": [
+    {
+      "id": "rl_broken_bell", "name": "Broken Bell", "rarity": "COMMON", "icon": "sound", "tint": "#d9b45a",
+      "desc": "A Perfect Parry deals {break} more Break.",
+      "effect": {"perfectParryBreak": {"break": [8, 10, 12, 14, 16]}}
+    },
+    {
+      "id": "rl_flaying_hook", "name": "Flaying Hook", "rarity": "COMMON", "icon": "swords", "tint": "#c8504a",
+      "desc": "Each time your Bleed bites, the enemy loses {break} Break.",
+      "effect": {"bleedBreak": {"break": [3, 4, 5, 6, 8]}}
+    },
+    {
+      "id": "rl_oathkeeper_guard", "name": "Oathkeeper's Guard", "rarity": "COMMON", "icon": "armor", "tint": "#d9b45a",
+      "desc": "Your Counterattack deals {dmg%} more damage and {break} more Break.",
+      "effect": {"counter": {"dmg": [0.15, 0.2, 0.25, 0.3, 0.4], "break": [5, 6, 8, 10, 12]}}
+    },
+    {
+      "id": "rl_infernal_mask", "name": "Infernal Mask", "rarity": "COMMON", "icon": "helmet", "tint": "#ff7a2b",
+      "desc": "In Hỏa Ngục or A Tu La Giới, your skills deal {dmg%} more damage.",
+      "effect": {"stanceDealt": {"stances": ["INFERNO", "REALM"], "dmg": [0.1, 0.12, 0.14, 0.17, 0.2]}}
+    },
+    {
+      "id": "rl_serrated_tsuba", "name": "Serrated Tsuba", "rarity": "RARE", "icon": "sword", "tint": "#d8323c",
+      "desc": "Your basic attack makes the enemy Bleed: {atk%} of your ATK each turn for {turns} turns. With Nghiệp Hỏa on it, the Bleed sets off Bloodfire.",
+      "effect": {"basicBleed": {"atk": [0.1, 0.12, 0.14, 0.17, 0.2], "turns": 2}}
+    },
+    {
+      "id": "rl_crimson_chalice", "name": "Crimson Chalice", "rarity": "RARE", "icon": "drop", "tint": "#d8323c",
+      "desc": "Each time your Bleed bites, heal {heal%} of your Max HP.",
+      "effect": {"bleedHeal": {"heal": [0.01, 0.015, 0.02, 0.025, 0.03]}}
+    },
+    {
+      "id": "rl_ashen_heart", "name": "Ashen Heart", "rarity": "RARE", "icon": "heart", "tint": "#ff7a2b",
+      "desc": "Nghiệp Hỏa burns {karmaBurnPct%} hotter.",
+      "effect": {"bonuses": {"karmaBurnPct": [0.2, 0.25, 0.3, 0.35, 0.45]}}
+    },
+    {
+      "id": "rl_phantom_feather", "name": "Phantom Feather", "rarity": "RARE", "icon": "bolt", "tint": "#7fd6e8",
+      "desc": "A Perfect Dodge gives {ap} AP (once per enemy turn) and your next skill deals {dmg%} more damage.",
+      "effect": {"perfectDodge": {"ap": 1, "dmg": [0.1, 0.15, 0.2, 0.25, 0.3]}}
+    },
+    {
+      "id": "rl_headsman_seal", "name": "Headsman's Seal", "rarity": "RARE", "icon": "skull", "tint": "#d9b45a",
+      "desc": "EXECUTE kills under {executeThreshold%} more HP, and each kill by EXECUTE pays {executeGoldPct%} more gold.",
+      "effect": {"bonuses": {"executeThreshold": [0.04, 0.05, 0.06, 0.07, 0.08], "executeGoldPct": [0.1, 0.15, 0.2, 0.25, 0.3]}}
+    },
+    {
+      "id": "rl_soul_mirror", "name": "Soul Mirror", "rarity": "EPIC", "icon": "shield", "tint": "#b08cff",
+      "desc": "When a hit gets through, {pct%} of its damage goes back to the attacker.",
+      "effect": {"reflect": {"pct": [0.6, 0.7, 0.8, 0.9, 1.0]}}
+    },
+    {
+      "id": "rl_cursed_crown", "name": "Cursed Crown", "rarity": "EPIC", "icon": "star", "tint": "#b08cff",
+      "desc": "{atkPct%} ATK, but {maxHpPct%} Max HP.",
+      "effect": {"bonuses": {"atkPct": [0.18, 0.21, 0.24, 0.27, 0.3], "maxHpPct": -0.15}}
+    },
+    {
+      "id": "rl_branding_iron", "name": "Branding Iron", "rarity": "EPIC", "icon": "talisman", "tint": "#ff7a2b",
+      "desc": "A Perfect Parry brands the attacker: it strikes back at once for {atk%} of your ATK and engraves {engrave} Nghiệp Hỏa (once per enemy turn).",
+      "effect": {"perfectParryStrike": {"atk": [0.5, 0.55, 0.6, 0.7, 0.8], "engrave": 1}}
+    }
+  ]
+}

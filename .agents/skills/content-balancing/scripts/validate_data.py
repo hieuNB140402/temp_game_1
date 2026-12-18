@@ -9,6 +9,10 @@ import sys
 from pathlib import Path
 from typing import Any, Dict, List, Set
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from validate_relics import validate_relics  # noqa: E402
+from validate_modes import validate_modes, validate_rules  # noqa: E402
+
 REQUIRED_POSES = ("idle", "telegraph", "strike", "parry_dodge", "hurt", "defeated")
 MANDATORY_SFX = (
     "sfx_cue_parryable.wav",
@@ -19,7 +23,7 @@ MANDATORY_SFX = (
 )
 VALID_SLOTS = {"WEAPON", "ARMOR", "RING", "TALISMAN"}
 VALID_RARITIES = {"COMMON", "RARE", "EPIC"}
-VALID_MUTATORS = {"NONE", "POISON_MIASMA", "BLIND_FOG"}
+VALID_MUTATORS = {"NONE", "POISON_MIASMA", "BLIND_FOG", "INFERNAL_GROUND", "BLOOD_SACRIFICE", "FROZEN_SOUL", "VOID_CURSE"}
 # RunEffects (scenes/battle/RunEffects.gd): the events a trigger can listen to, and the actions it can take.
 EFFECT_EVENTS = {"turn_start", "parry"}
 EFFECT_ACTIONS = {"loseMaxHpPct", "healMaxHpPct", "gainAp", "cleanse"}
@@ -203,6 +207,7 @@ def validate(data_dir: Path, assets_dir: Path | None) -> List[str]:
         check_keys(mu, ["id", "name", "desc", "bonuses", "triggers"], mctx, errors)
         mut_ids.add(mu.get("id"))
         validate_effect(mu, mctx, errors)
+        validate_rules(mu, mctx, errors)
     for mid in sorted(VALID_MUTATORS - {"NONE"} - mut_ids):
         errors.append(f"[expedition.mutators] mutator '{mid}' has no entry")
     for ct in exp_doc.get("contracts", []):
@@ -224,6 +229,12 @@ def validate(data_dir: Path, assets_dir: Path | None) -> List[str]:
     validate_audio(data_dir, hero_ids, skill_ids, errors)
     validate_karma(heroes_doc, skills_doc, errors)
     validate_mechanics(data_dir, errors)
+    stage_keys = {f"{s.get('chapter')}:{s.get('stage')}" for s in json.loads((data_dir / "stages.json").read_text(encoding="utf-8")).get("stages", [])}
+    taken = {str(b.get("name", "")) for b in json.loads((data_dir / "expedition.json").read_text(encoding="utf-8")).get("blessings", [])}
+    taken |= {str(e.get("name", "")) for e in json.loads((data_dir / "equipment.json").read_text(encoding="utf-8")).get("equipmentTemplates", [])}
+    validate_relics(data_dir, stage_keys, taken, errors)
+    relic_roles = set((json.loads((data_dir / "relics.json").read_text(encoding="utf-8")).get("drops") or {}).keys())
+    validate_modes(data_dir.parent, data_dir, enemy_ids, stage_keys, mut_ids, relic_roles, errors)
     return errors
 
 

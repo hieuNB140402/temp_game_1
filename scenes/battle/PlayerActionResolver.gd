@@ -16,9 +16,10 @@ static func on_parry(fsm: BattleFSM, outcome: String) -> void:
 	var refl: Dictionary = SkillEffects.parry_reflect(fsm._buffs)
 	if not refl.is_empty(): (fsm._statuses["enemy"] as Array).append(refl)
 	var k: KarmaCombat = fsm.karma
-	fsm._set_player_ap(fsm.player_ap + (2 if is_perf else 1) + (k.parry_ap_bonus() if k != null else 0))
+	fsm._set_player_ap(fsm.player_ap + RunRules.parry_ap(fsm, is_perf) + (k.parry_ap_bonus() if k != null else 0))   # Frozen Soul changes it
 	fsm._damage_enemy_break(BattleFSM.PERFECT_PARRY_BREAK_DAMAGE if is_perf else BattleFSM.PARRY_BREAK_DAMAGE)
 	if is_perf: fsm._strip_enemy_shield(1)
+	fsm.relics.on_parry(fsm, is_perf)   # Broken Bell, Branding Iron
 	fsm.run_fx.fire("parry", fsm, {"perfect": is_perf})   # Blessings (heal, AP) and mutators (Poison Miasma: a perfect parry cleanses and heals)
 	if k != null:
 		var reflected: int = k.on_parry(fsm)
@@ -40,7 +41,7 @@ static func resolve(fsm: BattleFSM, skill_in: Dictionary, extra_ap: int) -> void
 	var skill: Dictionary = SkillEffects.prepare(skill_in, fsm.player_hp, fsm.player_max_hp, fsm.enemy_hp, fsm.enemy_max_hp)
 	var damaging: bool = not bool(skill_in.get("noDamage", false))
 	if k != null: skill = k.shape_skill(skill, plan, c)
-	if damaging: skill = fsm.passives.guard(fsm, fsm.mech.boost(skill))   # a Perfect Chain milestone: this hit is stronger; Spined Carapace: a leap is not
+	if damaging: skill = RunRules.shape_skill(fsm, fsm.affixes.guard(fsm, fsm.passives.guard(fsm, fsm.mech.boost(fsm.relics.shape(fsm, skill, is_counter)))), fsm.skill_cost(skill_in))   # Survival's Guarded; Blood Sacrifice   # a Perfect Chain milestone: this hit is stronger; Spined Carapace: a leap is not
 	var res: Dictionary = {"damage": 0, "isCrit": false, "hp": fsm.enemy_hp, "phase": fsm.enemy_phase, "phaseChanged": false}
 	if damaging:
 		var shield_layers: int = 0 if bool(plan.get("ignoreShield", false)) else fsm.enemy_shield
@@ -56,6 +57,7 @@ static func resolve(fsm: BattleFSM, skill_in: Dictionary, extra_ap: int) -> void
 	fsm._damage_enemy_break(int(skill.get("breakDamage", 0)))
 	for st: Variant in skill.get("statusEffects", []):
 		if typeof(st) == TYPE_DICTIONARY: (fsm._statuses["enemy"] as Array).append(st.duplicate())
+	if damaging: fsm.relics.on_hit(fsm, skill_in)   # Serrated Tsuba: the basic attack makes the enemy Bleed
 	var extra: int = _after(fsm, k, skill_in, plan, c, is_counter, damaging) if k != null else 0
 	bus.emit_signal("player_action_impact", str(skill.get("name", "")), int(res["damage"]) + extra, bool(res["isCrit"]))
 	var steal_ratio: float = float(skill.get("lifestealRatio", 0.0)) + float(fsm.player_stats.get("lifestealBonus", 0.0))

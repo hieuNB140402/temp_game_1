@@ -12,7 +12,7 @@ static func build() -> Theme:
 	t.default_font = UiTokens.body_font()
 	t.default_font_size = UiTokens.FS_BODY
 	_button_type(t, "Button", "btn", UiTokens.TEXT, UiTokens.INK, 3)
-	for v: Array in [["BtnPrimary", "primary", UiTokens.TEXT, UiTokens.EMBER_DARK.darkened(0.4), 4], ["BtnGold", "gold", UiTokens.INK, Color(0, 0, 0, 0), 0], ["BtnDanger", "danger", UiTokens.TEXT, UiTokens.INK, 3]]:
+	for v: Array in [["BtnPrimary", "primary", UiTokens.TEXT, UiTokens.EMBER_DARK.darkened(0.4), 4], ["BtnGold", "gold", UiTokens.INK, Color(0, 0, 0, 0), 0], ["BtnDanger", "danger", UiTokens.TEXT, UiTokens.INK, 3], ["BtnCursed", "cursed", UiTokens.TEXT, Color("1e0b33"), 4]]:
 		t.set_type_variation(str(v[0]), "Button")
 		_button_type(t, str(v[0]), str(v[1]), v[2] as Color, v[3] as Color, int(v[4]))
 	t.set_color("font_color", "Label", UiTokens.TEXT)

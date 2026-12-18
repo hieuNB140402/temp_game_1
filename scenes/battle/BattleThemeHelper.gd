@@ -184,7 +184,10 @@ static func format_victory_summary(stage_data: Dictionary, cleared: Dictionary, 
 	var key_line: String = ("\nKeys: +%d" % int(rew["standardKeys"])) if int(rew.get("standardKeys", 0)) > 0 else ""
 	var gear_line: String = "\nBonus Gear Chest: +1!" if double_loot else ""
 	var ember_line: String = ("\nHell Ember: +%d" % int(rew["hellEmber"])) if int(rew.get("hellEmber", 0)) > 0 else ""
-	return "Gold: +%d\nStones: +%d\nGems: +%d%s%s%s%s" % [int(rew["gold"]), int(rew["upgradeStones"]), int(rew["gems"]), ember_line, key_line, gear_line, run_line]
+	for rid: Variant in bonus.get("relics", []):   # Relics from the run's bag: NEW, or a duplicate paid as Hell Ember
+		var dup: bool = RelicVault.level(str(rid)) > 0
+		ember_line += "\nRelic: %s %s" % [str(RelicVault.def(str(rid)).get("name", "")), ("(owned: +%d Hell Ember)" % int((RelicVault.cfg().get("duplicateEmber", {}) as Dictionary).get(str(RelicVault.def(str(rid)).get("rarity", "")), 1))) if dup else "(NEW!)"]
+	return "Gold: +%d\nStones: +%d\nGems: +%d%s%s%s%s%s" % [int(rew["gold"]), int(rew["upgradeStones"]), int(rew["gems"]), ember_line, key_line, gear_line, CursedOverlay.victory_lines(bonus), run_line]
 
 
 static func build_ap_orbs(container: HBoxContainer, max_ap: int) -> Array[Panel]:

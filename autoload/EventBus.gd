@@ -19,6 +19,7 @@ signal skill_vfx_requested(vfx_id: String, from_player: bool)
 signal status_detonated(status_type: String, burst_damage: int)
 signal enemy_clip_started(enemy_id: String, clip: String, speed: float)   # a rig clip of the enemy began (UnitActor): EnemySfx plays its sounds
 signal enemy_passive(kind: String, value: int)   # EnemyPassives: "bleed" (stacks), "rust" (burst), "rust_heal" (heal lost), "carapace" (1 on, 0 off), "carapace_hit" (% cut)
+signal enemy_affix(kind: String, value: int)   # Survival Arena (EnemyAffixes): "REGEN" healed, "GUARD" cut %, "GUARD_BROKEN", "HEX" AP drained
 signal enemy_telegraph_cue(can_parry: bool, time_to_impact_ms: int)
 signal enemy_feint_cue(time_to_impact_ms: int)
 signal enemy_strike_frame_started(can_parry: bool, active_window_ms: int)
@@ -32,6 +33,8 @@ signal perfect_chain_changed(count: int, milestone: int)   # Perfect Chain count
 signal player_turn_skipped   # the player gave up the turn (no action, no AP)
 signal karma_burn(stacks: int, damage: int)   # Nghiệp Hỏa burned the enemy at the start of its turn
 signal karma_reflect(damage: int)   # Bất Diệt Hỏa Thân: a parry set the blade off against the attacker
+signal relic_triggered(relic_id: String, text: String, on_enemy: bool)   # an equipped Relic acted in battle (RelicEffects); the HUD shows its name and what it did
+signal relics_changed   # a Relic was won, equipped, moved or upgraded (RelicVault)
 signal karma_changed(state: Dictionary)   # Vô Vỏ Chi Kiếm: {stance, stance_name, stacks, mark_turns, shield, realm_turns, brittle_turns, body_turns, counter_last}
 signal hit_stop_requested(duration_sec: float, time_scale: float)
 signal camera_shake_requested(intensity: float, duration_sec: float)

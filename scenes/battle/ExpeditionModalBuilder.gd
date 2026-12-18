@@ -1,6 +1,6 @@
 class_name ExpeditionModalBuilder
 extends RefCounted
-## Pure UI construction helper for ExpeditionOverlay strip, Blessing cards, Events, Contracts, and Greed modals.
+## Pure UI construction helper for the ExpeditionOverlay strip (the Abyss's big floor number included), the modal shell and its choice buttons.
 
 const ThemeHelper = preload("res://scenes/battle/BattleThemeHelper.gd")
 const RARITY_COLORS: Dictionary = {
@@ -24,6 +24,12 @@ static func build_shell(host: Control) -> Dictionary:
 	row.add_theme_constant_override("separation", 8)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	strip_panel.add_child(row)
+	var floor_lbl := Label.new()   # the Abyss's floor, big at the head of the strip (hidden in a stage run)
+	floor_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	UiTokens.style(floor_lbl, "number", UiTokens.GOLD_LIGHT)
+	floor_lbl.add_theme_font_size_override("font_size", 44)
+	floor_lbl.visible = false
+	row.add_child(floor_lbl)
 	var strip_lbl := Label.new()
 	strip_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	strip_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -86,28 +92,47 @@ static func build_shell(host: Control) -> Dictionary:
 	btn_box.alignment = BoxContainer.ALIGNMENT_CENTER
 	btn_box.add_theme_constant_override("separation", 14)
 	root_vbox.add_child(btn_box)
-	return {"stripPanel": strip_panel, "stripLbl": strip_lbl, "bag": bag, "backdrop": backdrop, "title": title_lbl, "sub": sub_lbl, "btnBox": btn_box}
+	return {"stripPanel": strip_panel, "stripLbl": strip_lbl, "floorLbl": floor_lbl, "bag": bag, "backdrop": backdrop, "title": title_lbl, "sub": sub_lbl, "btnBox": btn_box}
 
 
 static func format_strip_text(em: Node) -> String:
-	if str(em.get("mode")) == "GREED":
-		return "GREED FLOOR %d  (x%.1f)" % [int(em.get("greed_floor")), float(em.get("greed_mult"))]
+	if str(em.get("mode")) == "ABYSS":
+		var ab: AbyssRun = em.get("abyss") as AbyssRun
+		var every: int = maxi(1, int(AbyssRun.cfg().get("milestoneEvery", 5)))
+		var curse_txt: String = "" if ab.curses.is_empty() else "  •  +%d%%" % roundi(ab.reward_pct() * 100.0)   # the Curses' extra loot
+		var next_ms: int = ceili(float(ab.floor_num) / float(every)) * every
+		return "%s%s" % ["MILESTONE HERE" if next_ms == ab.floor_num else "MILESTONE AT %d" % next_ms, curse_txt]   # beside the big floor number (format_floor)
+	if str(em.get("mode")) == "TRIAL": return TrialOverlay.strip_text(em)
+	if str(em.get("mode")) == "TREASURE": return TreasureOverlay.strip_text(em)
+	if str(em.get("mode")) == "BOUNTY": return BountyOverlay.strip_text(em)
+	if str(em.get("mode")) == "BOSSRUSH": return BossRushOverlay.strip_text(em)
+	if str(em.get("mode")) == "SURVIVAL": return SurvivalOverlay.strip_text(em)
 	var cur: Dictionary = em.call("get_current_node")
 	var tag: String = str(cur.get("role", cur.get("type", "NODE")))
 	var mut: String = str(em.get("mutator"))
 	var mut_txt: String = "" if mut == "NONE" else ("  •  [%s]" % mut.replace("_", " "))
 	var ct_txt: String = "" if (em.get("active_contract") as Dictionary).is_empty() else "  •  [PACT]"
-	return "NODE %d/%d [%s]%s%s" % [int(em.get("node_index")) + 1, maxi(1, (em.get("nodes") as Array).size()), tag, mut_txt, ct_txt]
+	return "NODE %d/%d [%s]%s%s%s" % [int(em.get("node_index")) + 1, maxi(1, (em.get("nodes") as Array).size()), tag, mut_txt, ct_txt, CursedOverlay.strip_tag(em)]
 
 
-## The bag's numbers: blessings held and ExpeditionManager.bag_totals (gems only in Greed).
+## The Abyss's or the Trial Tower's floor, or the Treasure map's row, for the strip's big number; empty in a stage run.
+static func format_floor(em: Node) -> String:
+	if str(em.get("mode")) == "TRIAL": return "FLOOR %d" % int(em.get("stage"))
+	if str(em.get("mode")) == "TREASURE": return TreasureOverlay.floor_text(em)
+	if str(em.get("mode")) == "BOUNTY": return BountyOverlay.floor_text(em)
+	if str(em.get("mode")) == "BOSSRUSH": return BossRushOverlay.floor_text(em)
+	if str(em.get("mode")) == "SURVIVAL": return SurvivalOverlay.floor_text(em)
+	return "FLOOR %d" % (em.get("abyss") as AbyssRun).floor_num if str(em.get("mode")) == "ABYSS" and em.get("abyss") != null else ""
+
+
+## The bag's numbers: blessings held and ExpeditionManager.bag_totals (gems only in the Abyss).
 static func refresh_bag(bag: Dictionary, em: Node) -> void:
 	var t: Dictionary = em.call("bag_totals")
 	(bag["blessings"] as Label).text = str((em.get("active_blessings") as Array).size())
 	for k: String in ["gold", "upgradeStones", "gems"]:
 		(bag[k] as Label).text = str(int(t.get(k, 0)))
-	var greed: bool = str(em.get("mode")) == "GREED"
-	(bag["gems"] as Label).visible = greed; (bag["gemIcon"] as Control).visible = greed
+	var abyss: bool = str(em.get("mode")) in ["ABYSS", "TRIAL", "TREASURE", "BOUNTY", "BOSSRUSH", "SURVIVAL"]
+	(bag["gems"] as Label).visible = abyss; (bag["gemIcon"] as Control).visible = abyss
 
 
 static func add_choice_btn(box: VBoxContainer, txt: String, col: Color, min_h: float, disabled: bool, cb: Callable) -> void:

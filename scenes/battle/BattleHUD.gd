@@ -124,7 +124,7 @@ func sync_combat_actors() -> void:
 	_sync_enemy_header(); _refresh_enemy_hp_text()
 	_skill_btn_map = SkillDeck.rebuild(decision_box, skill_buttons_box, get_tree().root.get_node("DataManager"), fsm.hero_data, fsm.player_stats, func(sid: String) -> void: fsm.submit_player_action(sid), fsm.skip_turn)
 	_refresh_skill_buttons(fsm.player_ap); KarmaHud.attach(self, fsm, hero_card.get_node("VBox") as Control, enemy_card.get_node("VBox") as Control)
-	CombatMechHud.attach(self, fsm); PassiveHud.attach(self, fsm)   # EXECUTE, STAGGERED, the Perfect Chain, fog; the enemy's passives (Bleed, Rust, Carapace)
+	CombatMechHud.attach(self, fsm); PassiveHud.attach(self, fsm); RelicHud.attach(self, fsm); AffixHud.attach(self, fsm)   # EXECUTE, STAGGERED, Perfect Chain, fog; enemy passives; the hero's Relics; a Survival enemy's affixes
 
 func _sync_enemy_header() -> void:
 	if _last_wave_idx == fsm.wave_index: return
@@ -134,7 +134,8 @@ func _sync_enemy_header() -> void:
 	HudStyle.enemy_title(self, str(fsm.enemy_data.get("title", "")))
 	var em: Node = get_tree().root.get_node_or_null("ExpeditionManager")
 	if em != null and bool(em.get("active_run")):
-		wave_lbl.text = ("Floor %d" % int(em.get("greed_floor"))) if str(em.get("mode")) == "GREED" else ("Node %d/%d" % [int(em.get("node_index")) + 1, maxi(1, (em.get("nodes") as Array).size())])
+		var fl: String = ExpeditionModalBuilder.format_floor(em)   # the Abyss / Trial floor
+		wave_lbl.text = fl.capitalize() if not fl.is_empty() else ("Node %d/%d" % [int(em.get("node_index")) + 1, maxi(1, (em.get("nodes") as Array).size())])
 	else: wave_lbl.text = "Wave %d/%d" % [fsm.wave_index + 1, maxi(1, fsm.waves.size())]
 	enemy_actor.set_home_position(enemy_actor.position)
 	enemy_actor.setup_unit(str(fsm.enemy_data.get("id", "enemy_hollow_footman")), false, tier == "BOSS")
@@ -220,6 +221,7 @@ func _submit_defense(action: String) -> void:
 	var outcome: String = str(res.get("result", ""))
 	if outcome == "MISS_WINDOW": _spawn_floating_text("TOO EARLY!", hero_actor.position + Vector2(0, -255), Color(0.85, 0.62, 0.35), 28)
 	elif outcome == "LOCKED_OUT": _spawn_floating_text("LOCKED (250ms)!", hero_actor.position + Vector2(0, -255), Color(0.70, 0.40, 0.45), 26)
+	elif outcome == "IMPERFECT": _spawn_floating_text("NOT PERFECT!", hero_actor.position + Vector2(-20, -380), Color(1.0, 0.42, 0.40), 40)   # Boss Rush, Perfect
 	elif not bool(res.get("accepted", false)) and fsm.current_state == BattleFSM.State.ENEMY_TELEGRAPH:
 		_spawn_floating_text("WAIT FOR STRIKE!", hero_actor.position + Vector2(0, -255), Color(0.85, 0.75, 0.50), 26)
 

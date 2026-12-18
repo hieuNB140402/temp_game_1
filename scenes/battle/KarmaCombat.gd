@@ -124,7 +124,7 @@ func dealt_mult(attack: bool) -> float:
 
 ## The Nghiệp Hỏa burn at the start of the enemy's turn (the FSM takes the damage off); announced for the effects.
 func burn(stats: Dictionary) -> int:
-	var dmg: int = stacks * maxi(1, roundi(float(cfg.get("burnPctAtk", 0.18)) * float(stats.get("attack", 0))))
+	var dmg: int = stacks * maxi(1, roundi(float(cfg.get("burnPctAtk", 0.18)) * float(stats.get("attack", 0)) * (1.0 + float(stats.get("karmaBurnPct", 0.0)))))   # Ashen Heart
 	if dmg > 0:
 		var bus: Node = (Engine.get_main_loop() as SceneTree).root.get_node_or_null("EventBus")
 		if bus != null:

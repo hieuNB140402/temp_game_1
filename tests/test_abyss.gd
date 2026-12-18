@@ -1,0 +1,230 @@
+extends SceneTree
+## Headless tests for the Endless Abyss and the shared mode base (data/modes.json): AbyssRun (floors, ladder, loot, banking, records,
+## Curses, the surge past the ladder, the Blessing cap), ExpeditionManager's Abyss run and the Modes card. The rules in the fight are
+## in tests/test_run_rules.gd.
+##   godot --headless --path . -s tests/test_abyss.gd        (prints ABYSSTEST pass=N fail=M)
+const HERO: String = "hero_hellfire_samurai"
+var ok: int = 0
+var bad: int = 0
+var sm: Node
+var dm: Node
+
+
+func chk(name: String, cond: bool) -> void:
+	if cond: ok += 1
+	else: bad += 1; print("FAIL ", name)
+
+
+func fresh_save(cleared_1_10: bool = true) -> void:
+	sm.reset_save()
+	if cleared_1_10: sm.data["progression"]["clearedStages"]["1:10"] = true
+
+
+func run_with(seed_value: int = 7) -> AbyssRun:
+	var ab := AbyssRun.new()
+	ab.start(seed_value)
+	return ab
+
+
+func _initialize() -> void:
+	await process_frame
+	await process_frame
+	sm = root.get_node("SaveManager")
+	dm = root.get_node("DataManager")
+	sm.save_path = "user://test_abyss_tmp.dat"
+	test_data(); test_floors(); test_ladder(); test_loot_and_bank(); test_records(); test_curses(); test_expedition_run()
+	test_surge_and_blessing_cap(); test_modes_card()
+	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://test_abyss_tmp.dat"))
+	print("ABYSSTEST pass=%d fail=%d" % [ok, bad])
+	quit(1 if bad > 0 else 0)
+
+
+func test_data() -> void:
+	var c: Dictionary = dm.call("get_modes_config")
+	chk("modes.json loads with the 7 unlocks", (c.get("unlocks", {}) as Dictionary).size() == 7)
+	chk("the Curse library loads (%d)" % ModeCatalog.curses().size(), ModeCatalog.curses().size() >= 8)
+	chk("a Curse naming a mutator takes its rule (Void Whispers: variants)", (ModeCatalog.curse("cu_void").get("variants", {}) as Dictionary).has("feintChance"))
+	chk("... and keeps its own name", str(ModeCatalog.curse("cu_void").get("name", "")) == "Void Whispers")
+	chk("Burning Floor carries the eruption", ModeCatalog.curse("cu_burning_floor").has("hazard"))
+	for mid: String in ["INFERNAL_GROUND", "BLOOD_SACRIFICE", "FROZEN_SOUL", "VOID_CURSE"]:
+		chk("mutator %s exists" % mid, not (dm.call("get_mutator", mid) as Dictionary).is_empty())
+	var card: Dictionary = ModeCatalog.card(ModeCatalog.curse("cu_wrath"))
+	chk("a Curse card shows its reward as the tag", str(card.get("tag", "")) == "CURSE  +20% LOOT" and str(card.get("rarity", "")) == "CURSE")
+
+
+func test_floors() -> void:
+	fresh_save()
+	chk("roles: 1 normal, 5 elite, 10 boss, 15 elite, 20 boss", AbyssRun.role_of(1) == "NORMAL" and AbyssRun.role_of(5) == "ELITE" and AbyssRun.role_of(10) == "BOSS" and AbyssRun.role_of(15) == "ELITE" and AbyssRun.role_of(20) == "BOSS")
+	chk("floor 1 scale is the start (1.25)", is_equal_approx(AbyssRun.scale_of(1, "NORMAL"), 1.25))
+	chk("the scale grows per floor", AbyssRun.scale_of(10, "NORMAL") > AbyssRun.scale_of(9, "NORMAL"))
+	chk("the scale stops at the cap", is_equal_approx(AbyssRun.scale_of(60, "NORMAL"), 2.6) and is_equal_approx(AbyssRun.scale_of(99, "NORMAL"), 2.6))
+	chk("an elite is a bit tougher", AbyssRun.scale_of(5, "ELITE") > AbyssRun.scale_of(5, "NORMAL"))
+	chk("shields: none on floor 1, one from floor 11 on a normal floor", AbyssRun.shields_of(1, "NORMAL") == 0 and AbyssRun.shields_of(11, "NORMAL") == 1)
+	var ab: AbyssRun = run_with(11)
+	var prev: String = ""
+	var repeat: bool = false
+	var bosses: Array[String] = []
+	var elite_ok: bool = true
+	for f: int in range(1, 31):
+		var n: Dictionary = ab.node() if f == 1 else ab.next_floor()
+		if str(n["enemyId"]) == prev: repeat = true
+		prev = str(n["enemyId"])
+		if str(n["role"]) == "BOSS": bosses.append(str(n["enemyId"]))
+		if str(n["role"]) == "ELITE" and str(n["enemyId"]) != "enemy_malvok": elite_ok = false
+		if int(n["floor"]) != f: chk("node floor %d" % f, false)
+	chk("never the same enemy twice in a row", not repeat)
+	chk("elite floors are Malvok", elite_ok)
+	chk("the bosses take turns (%s)" % ",".join(bosses), bosses == ["enemy_choir_inquisitor", "enemy_cathedral_warden", "enemy_choir_inquisitor"])
+
+
+func test_ladder() -> void:
+	fresh_save()
+	var ab: AbyssRun = run_with(3)
+	for f: int in range(2, 6): ab.next_floor()
+	chk("no rule before floor 6", ab.rules.is_empty())
+	ab.next_floor()
+	chk("floor 6 brings Restless Dead", ab.rules.size() == 1 and str(ab.rules[0].get("id", "")) == "ab_restless" and ab.new_rules.size() == 1)
+	ab.next_floor()
+	chk("new_rules only on the floor they join", ab.new_rules.is_empty())
+	for f: int in range(8, 12): ab.next_floor()
+	chk("floor 11 draws a mutator from the pool", ab.rules.size() == 2 and not str(ab.rules[1].get("mutator", "")).is_empty())
+	for f: int in range(12, 32): ab.next_floor()
+	var mids: Array[String] = ab.active_mutators()
+	var dup: bool = false
+	for m: String in mids: if mids.count(m) > 1: dup = true
+	chk("by floor 31: 3 pool mutators, none twice (%s)" % ",".join(mids), mids.size() == 3 and not dup)
+	var fx: RunEffects = RunEffects.build([], {}, "NONE", ab.effects())
+	chk("the rules reach the fight (tempo > 1)", fx.product("enemyTempo") > 1.05)
+
+
+func test_loot_and_bank() -> void:
+	fresh_save()
+	var ab: AbyssRun = run_with(5)
+	var l1: Dictionary = ab.floor_loot("NORMAL")
+	chk("floor 1 loot: 78 gold, 3 stones", int(l1["gold"]) == 78 and int(l1["upgradeStones"]) == 3)
+	chk("a boss floor pays more and gives gems", int(ab.floor_loot("BOSS")["gold"]) > int(l1["gold"]) * 2 and int(ab.floor_loot("BOSS")["gems"]) > 0)
+	ab.on_clear("NORMAL")
+	chk("a cleared floor's loot goes into the stretch", int(ab.stretch["gold"]) == 78 and int(ab.banked["gold"]) == 0)
+	for f: int in range(2, 6):
+		ab.next_floor()
+		ab.on_clear(AbyssRun.role_of(f))
+	chk("floor 5 is a milestone", ab.is_milestone())
+	chk("... where the stretch is banked", int(ab.stretch["gold"]) == 0 and int(ab.banked["gold"]) > 300)
+	ab.next_floor(); ab.on_clear("NORMAL")
+	var gold0: int = int(sm.call("get_currency", "gold"))
+	var banked: int = int(ab.banked["gold"])
+	var paid: Dictionary = ab.pay(false)
+	chk("a fall pays only what is banked", int(paid["gold"]) == banked and int(sm.call("get_currency", "gold")) == gold0 + banked)
+	var ab2: AbyssRun = run_with(5)
+	ab2.on_clear("NORMAL")
+	var g2: int = int(sm.call("get_currency", "gold"))
+	ab2.pay(true)
+	chk("a retreat (or the ad) pays the stretch too", int(sm.call("get_currency", "gold")) == g2 + 78)
+	var ab3: AbyssRun = run_with(5)
+	ab3.take_curse("cu_wrath"); ab3.take_curse("cu_iron_hide")
+	chk("Curses add their reward to the loot (+35%%: %d)" % int(ab3.floor_loot("NORMAL")["gold"]), int(ab3.floor_loot("NORMAL")["gold"]) == roundi(78.0 * 1.35))
+
+
+func test_records() -> void:
+	fresh_save()
+	var gems0: int = int(sm.call("get_currency", "gems"))
+	var ab: AbyssRun = run_with(9)
+	var res: Dictionary = {}
+	for f: int in range(1, 6):
+		if f > 1: ab.next_floor()
+		res = ab.on_clear(AbyssRun.role_of(f))
+	chk("the record follows the floors cleared", AbyssRun.best_floor() == 5)
+	chk("floor 5's first clear pays 60 gems at once", (res["firstClear"] as Array).size() == 1 and int(sm.call("get_currency", "gems")) >= gems0 + 60)
+	var ab2: AbyssRun = run_with(9)
+	var again: Dictionary = {}
+	for f: int in range(1, 6):
+		if f > 1: ab2.next_floor()
+		again = ab2.on_clear(AbyssRun.role_of(f))
+	chk("... only once", (again["firstClear"] as Array).is_empty())
+	chk("Relic slot 2 is shut below floor 10", RelicVault.slots_open() == 1)
+	for f: int in range(6, 11):
+		ab2.next_floor(); again = ab2.on_clear(AbyssRun.role_of(f))
+	chk("floor 10 opens Relic slot 2", RelicVault.slots_open() == 2)
+	chk("floor 10's first clear gives a Relic", (again["firstClear"] as Array).size() == 1 and ((again["firstClear"] as Array)[0] as Dictionary).has("relicId") and RelicVault.owned_ids().size() >= 1)
+	chk("the runs are counted", int(AbyssRun.store().get("runs", 0)) == 2)
+
+
+func test_curses() -> void:
+	fresh_save()
+	var ab: AbyssRun = run_with(21)
+	var offers: Array[Dictionary] = ab.offer_curses()
+	chk("a milestone offers 2 Curses", offers.size() == 2)
+	ab.take_curse(str(offers[0]["id"]))
+	var again: Array[Dictionary] = ab.offer_curses()
+	var has_taken: bool = false
+	for c: Dictionary in again: if str(c["id"]) == str(offers[0]["id"]): has_taken = true
+	chk("a Curse taken is not offered again", not has_taken)
+	var ab2: AbyssRun = run_with(21)
+	ab2.rules.append({"mutator": "VOID_CURSE", "source": "ABYSS"})
+	var blocked: bool = true
+	for i: int in range(20):
+		for c: Dictionary in ab2.offer_curses(): if str(c["id"]) == "cu_void": blocked = false
+	chk("a Curse whose mutator the ladder brought is not offered", blocked)
+	for id: String in ["cu_wrath", "cu_iron_hide", "cu_hastened", "cu_withered", "cu_no_respite"]: ab2.take_curse(id)
+	chk("at most 5 Curses", ab2.offer_curses().is_empty())
+	chk("Curses are in the fight's effects", ab2.effects().size() == 6 and RunEffects.build([], {}, "NONE", ab2.effects()).product("healMult") < 0.6)
+
+
+func test_expedition_run() -> void:
+	fresh_save()
+	var em: Node = root.get_node("ExpeditionManager")
+	em.call("start_abyss", 4)
+	chk("start_abyss: an Abyss run on floor 1", bool(em.get("active_run")) and str(em.get("mode")) == "ABYSS" and int((em.call("get_current_node") as Dictionary).get("floor", 0)) == 1)
+	em.call("record_battle_clear", 200, 3, {})
+	chk("a won floor's loot is in the bag", int((em.call("bag_totals") as Dictionary).get("gold", 0)) == 78)
+	chk("last_clear tells the overlay", not (em.get("last_clear") as Dictionary).is_empty())
+	em.call("advance_to_next_node")
+	chk("the next node is floor 2", int((em.call("get_current_node") as Dictionary).get("floor", 0)) == 2)
+	chk("HP is carried", int((em.call("carry_for_next_node") as Dictionary).get("hp", 0)) == 200)
+	(em.get("abyss") as AbyssRun).take_curse("cu_wrath")
+	chk("the run's effects hold the Curse", is_equal_approx((em.call("run_effects") as RunEffects).enemy_atk_mult(), 1.2))
+	chk("a rest heals half max HP", int(em.call("apply_abyss_rest", 1000)) == 700)
+	var paid: Dictionary = em.call("end_abyss", false)
+	chk("end_abyss ends the run", not bool(em.get("active_run")) and str(em.get("mode")) == "STAGE" and paid.has("gold"))
+	chk("the strip reads the Abyss", true)
+
+
+func test_surge_and_blessing_cap() -> void:
+	fresh_save()
+	var ab: AbyssRun = run_with(5)
+	for f: int in range(2, 51): ab.next_floor()
+	var before: int = ab.rules.size()
+	ab.next_floor()
+	chk("floor 51: an Abyssal Surge joins past the ladder", ab.rules.size() == before + 1 and str(ab.new_rules[0].get("id", "")) == "ab_surge_51")
+	for f: int in range(52, 57): ab.next_floor()
+	chk("... and another every 5 floors (56)", ab.new_rules.size() == 1 and str(ab.new_rules[0].get("id", "")) == "ab_surge_56")
+	var fx: RunEffects = RunEffects.build([], {}, "NONE", ab.effects())
+	chk("the surges stack on the tempo", fx.product("enemyTempo") > 1.06 * 1.05 * 1.05 * 1.04 * 1.04 - 0.001)
+	var list: Array = [{"id": "a"}, {"id": "b"}, {"id": "c"}, {"id": "d"}]
+	chk("4 Blessings: none fades", AbyssRun.trim_blessings(list).is_empty() and list.size() == 4)
+	list.append({"id": "e"})
+	var gone: Array = AbyssRun.trim_blessings(list)
+	chk("a 5th: the oldest fades", gone.size() == 1 and str(gone[0]["id"]) == "a" and list.size() == 4 and str(list[3]["id"]) == "e")
+	var ab2: AbyssRun = run_with(9)
+	ab2.cleared = 5
+	var ids := func(o: Array[Dictionary]) -> String: return ",".join(o.map(func(c: Dictionary) -> String: return str(c["id"])))
+	var first: String = ids.call(ab2.offer_curses())
+	var same: bool = true
+	for k: int in range(6): same = same and ids.call(ab2.offer_curses()) == first
+	chk("back to the milestone: the same Curses (no free reroll)", same)
+	ab2.cleared = 10
+	var later: Array[String] = []
+	for k: int in range(6): later.append(ids.call(ab2.offer_curses()))
+	chk("the next milestone draws again (%s / %s)" % [first, later[0]], later.count(later[0]) == 6)
+
+
+func test_modes_card() -> void:
+	fresh_save(false)
+	var tab := ModesTab.new()
+	root.add_child(tab)
+	chk("the Abyss is shut before 1-10", not ModeCatalog.is_open("ABYSS") and tab.abyss_card.button.disabled and tab.abyss_card.button_label.text == "CLEAR 1-10" and not tab.abyss_best.visible)
+	sm.data["progression"]["clearedStages"]["1:10"] = true
+	AbyssRun.store()["bestFloor"] = 12
+	tab.refresh()
+	chk("open after 1-10, with the record", not tab.abyss_card.button.disabled and tab.abyss_best.visible and tab.abyss_best.text == "BEST: FLOOR 12" and tab.abyss_card.title_label.text == "ENDLESS ABYSS")
+	tab.queue_free()

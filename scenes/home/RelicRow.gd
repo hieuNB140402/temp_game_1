@@ -1,0 +1,69 @@
+class_name RelicRow
+extends HBoxContainer
+## The Hero tab's three Relic slots under the gear (RelicVault): an equipped Relic shows its icon, name and level; an open slot is empty;
+## a closed one shows a lock and what opens it. Tapping an open slot opens RelicPopup for it.
+
+signal changed
+
+const RARITY_TINT: Dictionary = {"COMMON": Color(1.0, 1.0, 1.0), "RARE": Color(0.62, 0.80, 1.0), "EPIC": Color(0.88, 0.62, 1.0)}
+const RARITY_COL: Dictionary = {"COMMON": Color(0.86, 0.84, 0.78), "RARE": Color(0.45, 0.72, 1.0), "EPIC": Color(0.82, 0.55, 1.0)}
+
+var hero_id: String = ""
+
+
+func refresh(new_hero_id: String) -> void:
+	hero_id = new_hero_id
+	add_theme_constant_override("separation", 12)
+	for c: Node in get_children(): c.queue_free()
+	var open: int = RelicVault.slots_open()
+	var eq: Array[String] = RelicVault.equipped(hero_id)
+	for i: int in range(eq.size()):
+		add_child(_slot(i, eq[i], i < open))
+
+
+func _slot(i: int, id: String, open: bool) -> Button:
+	var b := Button.new()
+	b.custom_minimum_size = Vector2(0, 150)
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.focus_mode = Control.FOCUS_NONE
+	var vb := VBoxContainer.new()
+	vb.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 8)
+	vb.alignment = BoxContainer.ALIGNMENT_CENTER
+	vb.add_theme_constant_override("separation", 2)
+	vb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(vb)
+	var d: Dictionary = RelicVault.def(id)
+	var ic: TextureRect = UiKit.icon_rect("lock" if not open else str(d.get("icon", "star")) if not id.is_empty() else "star", 56)
+	ic.modulate = Color(1, 1, 1, 1.0 if not id.is_empty() else (0.55 if not open else 0.25))
+	if not id.is_empty(): ic.self_modulate = Color.WHITE.lerp(Color(str(d.get("tint", "#ffffff"))), 0.35)
+	vb.add_child(ic)
+	var top := Label.new()
+	var bottom := Label.new()
+	for l: Label in [top, bottom]:
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		l.clip_text = true
+		vb.add_child(l)
+	if not open:
+		top.text = "LOCKED"; bottom.text = RelicVault.slot_label(i)
+		UiTokens.style(top, "caption", UiTokens.TEXT_DIM); UiTokens.style(bottom, "caption", UiTokens.TEXT_MUTED)
+		b.disabled = true
+	elif id.is_empty():
+		top.text = "RELIC %d" % (i + 1); bottom.text = "empty"
+		UiTokens.style(top, "caption", UiTokens.TEXT_MUTED); UiTokens.style(bottom, "caption", UiTokens.TEXT_DIM)
+		b.self_modulate = Color(0.75, 0.75, 0.8)
+	else:
+		var rarity: String = str(d.get("rarity", "COMMON"))
+		top.text = str(d.get("name", "")); bottom.text = "%s  Lv.%d" % [rarity, RelicVault.level(id)]
+		UiTokens.style(top, "caption", UiTokens.TEXT); UiTokens.style(bottom, "caption", RARITY_COL.get(rarity, UiTokens.TEXT) as Color)
+		b.self_modulate = RARITY_TINT.get(rarity, Color.WHITE) as Color
+	b.pressed.connect(func() -> void: open_slot(i))
+	return b
+
+
+func open_slot(i: int) -> void:
+	if i >= RelicVault.slots_open(): return
+	var popup := RelicPopup.new()
+	get_tree().current_scene.add_child(popup)
+	popup.open_for(hero_id, i)
+	popup.closed.connect(func() -> void: refresh(hero_id); changed.emit())

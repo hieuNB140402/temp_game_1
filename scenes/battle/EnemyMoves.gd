@@ -13,6 +13,7 @@ var pending: Dictionary = {}    # a phase opener waiting for the enemy's next tu
 var reaction: Dictionary = {}   # the reaction the hero's current skill will draw
 var reacting: bool = false
 var _saved: Dictionary = {}     # the attack the enemy had lined up before the reaction
+var turns: int = 0              # the enemy's own turns so far against this hero (RunRules: an eruption every N)
 
 
 ## The attack the enemy lines up for its next turn: a waiting opener first, else a weighted roll.
@@ -21,7 +22,7 @@ func next(fsm: BattleFSM) -> Dictionary:
 		var p: Dictionary = pending
 		pending = {}
 		return p
-	return shaped(fsm, CombatFormula.roll_weighted_attack(fsm.enemy_data.get("attacks", []), fsm.enemy_phase))
+	return RunRules.vary(fsm, shaped(fsm, CombatFormula.roll_weighted_attack(fsm.enemy_data.get("attacks", []), fsm.enemy_phase)), turns + 1)
 
 
 func on_phase_change(fsm: BattleFSM) -> void:
@@ -35,16 +36,21 @@ func on_phase_change(fsm: BattleFSM) -> void:
 
 ## The enemy's turn begins with its lined-up attack: an opener in it is used up.
 func on_enemy_turn(fsm: BattleFSM) -> void:
+	turns += 1
 	if not pending.is_empty() and str(pending.get("id", "")) == str(fsm.active_attack.get("id", "")):
 		pending = {}
 
 
-## Frenzy: every cue, feint and impact time divided by the speed; "speed" tells the HUD how fast to play the clips. An opener is never hurried.
+## Frenzy and a run's tempo (RunRules): every cue, feint and impact time divided by the speed; "speed" tells the HUD how fast to play
+## the clips. An opener is never hurried.
 func shaped(fsm: BattleFSM, atk: Dictionary) -> Dictionary:
-	var fr: Dictionary = fsm.enemy_data.get("frenzy", {}) as Dictionary
-	if atk.is_empty() or fr.is_empty() or fsm.enemy_phase < int(fr.get("phase", 2)) or atk.has("opener"):
+	if atk.is_empty() or atk.has("opener"):
 		return atk
-	var spd: float = maxf(0.1, float(fr.get("speed", 1.0)))
+	var fr: Dictionary = fsm.enemy_data.get("frenzy", {}) as Dictionary
+	var spd: float = RunRules.tempo(fsm)
+	if not fr.is_empty() and fsm.enemy_phase >= int(fr.get("phase", 2)): spd *= maxf(0.1, float(fr.get("speed", 1.0)))
+	if is_equal_approx(spd, 1.0):
+		return atk
 	var out: Dictionary = atk.duplicate(true)
 	out["speed"] = spd
 	for hit: Variant in out.get("hits", []):
@@ -91,7 +97,9 @@ func react(fsm: BattleFSM) -> bool:
 
 
 ## Back from the reaction's hits (first thing in the post-action check): the lined-up attack is restored and the hero's turn goes on.
+## A trap gauntlet (Treasure Hunt) ends here too: once its traps are past with the hero standing, it is beaten.
 func finish(fsm: BattleFSM) -> void:
+	if bool(fsm.enemy_data.get("trap", false)) and not fsm.is_player_turn and fsm.player_hp > 0: fsm.enemy_hp = 0   # the gauntlet is past: the node is won
 	if not reacting: return
 	reacting = false
 	var rid: String = str(fsm.active_attack.get("id", ""))

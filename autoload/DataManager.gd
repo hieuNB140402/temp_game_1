@@ -13,6 +13,10 @@ var _stages: Dictionary = {}
 var _blessings: Dictionary = {}
 var _expedition_raw: Dictionary = {}
 var _audio_raw: Dictionary = {}
+var _relics_raw: Dictionary = {}
+var _relics: Dictionary = {}
+var _relic_order: Array[String] = []
+var _modes_raw: Dictionary = {}
 var _skill_id_by_name: Dictionary = {}
 
 var _hero_order: Array[String] = []
@@ -42,6 +46,9 @@ func reload_all() -> void:
 	_expedition_raw = _read_json_dict(DATA_DIR + "expedition.json")
 	_skill_tree_raw = _read_json_dict(DATA_DIR + "skill_tree.json")
 	_audio_raw = _read_json_dict(DATA_DIR + "audio.json")
+	_relics_raw = _read_json_dict(DATA_DIR + "relics.json")
+	_load_indexed("relics.json", "relics", _relics, _relic_order)
+	_modes_raw = _read_json_dict(DATA_DIR + "modes.json")
 	_skill_id_by_name.clear()
 	for sid: String in _skills:
 		_skill_id_by_name[str((_skills[sid] as Dictionary).get("name", ""))] = sid
@@ -62,6 +69,12 @@ func get_skill(id: String) -> Dictionary:
 func get_enemy(id: String) -> Dictionary:
 	_ensure_loaded()
 	return _enemies.get(id, {})
+
+
+## A stand-in enemy made at run time (Treasure Hunt's trap gauntlet), not in enemies.json.
+func put_enemy(id: String, def: Dictionary) -> void:
+	_ensure_loaded()
+	_enemies[id] = def
 
 
 func get_equipment(id: String) -> Dictionary:
@@ -172,6 +185,31 @@ func get_expedition_contracts() -> Array:
 func get_retired_heroes() -> Array:
 	_ensure_loaded()
 	return (_read_json_dict(DATA_DIR + "heroes.json").get("retiredHeroes", []) as Array)
+
+
+## Relics (data/relics.json): the whole file (slots, costs, drops) and one Relic by id, or all of them in file order.
+func get_relic_config() -> Dictionary:
+	_ensure_loaded()
+	return _relics_raw
+
+
+func get_relic(id: String) -> Dictionary:
+	_ensure_loaded()
+	return _relics.get(id, {})
+
+
+func get_all_relics() -> Array[Dictionary]:
+	_ensure_loaded()
+	var res: Array[Dictionary] = []
+	for id: String in _relic_order:
+		res.append(_relics[id])
+	return res
+
+
+## Game modes (data/modes.json): unlocks, the Curse library, and each mode's own block (abyss...).
+func get_modes_config() -> Dictionary:
+	_ensure_loaded()
+	return _modes_raw
 
 
 ## A stage mutator's run effect (bonuses and triggers, see RunEffects), or {} for NONE or an unknown id.

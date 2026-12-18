@@ -61,13 +61,14 @@ static func refresh(btn_map: Dictionary, fsm: BattleFSM, current_ap: int) -> voi
 		var cost: int = fsm.skill_cost(entry["skill"] as Dictionary)
 		var btn: Button = entry["btn"] as Button
 		var was: bool = bool(btn.get_meta(&"affordable", true))
-		btn.set_meta(&"affordable", current_ap >= cost)
-		btn.modulate = Color.WHITE if current_ap >= cost else Color(0.62, 0.6, 0.66, 0.85)
-		if current_ap >= cost and not was:
+		var ok: bool = current_ap >= cost and not RunRules.skill_locked(fsm, entry["skill"] as Dictionary)   # No Skills seals it
+		btn.set_meta(&"affordable", ok)
+		btn.modulate = Color.WHITE if ok else (Color(0.42, 0.4, 0.46, 0.7) if current_ap >= cost else Color(0.62, 0.6, 0.66, 0.85))
+		if ok and not was:
 			UiMotion.pulse(btn, 0.07)   # just became affordable
 		if cost != int(entry["cost"]):
 			entry["cost"] = cost
-		_set_cost(btn, entry["skill"] as Dictionary, cost, current_ap >= cost)
+		_set_cost(btn, entry["skill"] as Dictionary, cost, ok)
 
 
 static func _header(decision_box: VBoxContainer, on_skip: Callable) -> void:

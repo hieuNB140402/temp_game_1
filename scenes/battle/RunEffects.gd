@@ -12,7 +12,8 @@ var effects: Array[Dictionary] = []   # each: the source data plus "source" = BL
 var mutator: String = "NONE"
 
 
-static func build(blessings: Array, contract: Dictionary, mutator_id: String) -> RunEffects:
+## `extra`: more effects from the mode (Endless Abyss: its ladder of rules and the Curses taken), each a def with its own "source".
+static func build(blessings: Array, contract: Dictionary, mutator_id: String, extra: Array = []) -> RunEffects:
 	var fx := RunEffects.new()
 	fx.mutator = mutator_id
 	for bl: Variant in blessings:
@@ -28,6 +29,8 @@ static func build(blessings: Array, contract: Dictionary, mutator_id: String) ->
 	var def: Dictionary = dm.call("get_mutator", mutator_id) if dm != null else {}
 	if not def.is_empty():
 		fx.add("MUTATOR", def)
+	for ex: Variant in extra:
+		if typeof(ex) == TYPE_DICTIONARY: fx.add(str((ex as Dictionary).get("source", "RULE")), ex as Dictionary)
 	return fx
 
 
@@ -63,10 +66,34 @@ func timing() -> Dictionary:
 
 
 func enemy_atk_mult() -> float:
+	return product("enemyAtkMult")
+
+
+## Rules folded over every effect (data/modes.json `curses`, expedition.json `mutators`): `product` for multipliers (enemyTempo,
+## enemyHpMult, healMult), `total` for amounts (skillHpCostPct, skillDmgPct, apGainDelta, parryApDelta, perfectParryApDelta),
+## `total_in` for a nested amount (variants.feintChance / echoChance), `first` for a block (hazard: Infernal Ground).
+func product(key: String) -> float:
 	var m: float = 1.0
-	for e: Dictionary in effects:
-		m *= float(e.get("enemyAtkMult", 1.0))
+	for e: Dictionary in effects: m *= float(e.get(key, 1.0))
 	return m
+
+
+func total(key: String) -> float:
+	var t: float = 0.0
+	for e: Dictionary in effects: t += float(e.get(key, 0.0))
+	return t
+
+
+func total_in(block: String, key: String) -> float:
+	var t: float = 0.0
+	for e: Dictionary in effects: t += float((e.get(block, {}) as Dictionary).get(key, 0.0))
+	return t
+
+
+func first(block: String) -> Dictionary:
+	for e: Dictionary in effects:
+		if e.has(block): return e[block] as Dictionary
+	return {}
 
 
 ## Runs every trigger listening to `event`. Info: turn_start {"player": bool}; parry {"perfect": bool}.

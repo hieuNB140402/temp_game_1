@@ -1,0 +1,209 @@
+{
+  "unlocks": {
+    "ABYSS": {"stage": "1:10", "label": "CLEAR 1-10"},
+    "CURSED": {"stage": "1:10", "label": "CLEAR 1-10"},
+    "TRIAL": {"stage": "1:10", "label": "CLEAR 1-10"},
+    "TREASURE": {"stage": "1:5", "label": "CLEAR 1-5"},
+    "BOUNTY": {"stage": "1:5", "label": "CLEAR 1-5"},
+    "BOSS_RUSH": {"stage": "2:5", "label": "CLEAR 2-5"},
+    "SURVIVAL": {"stage": "3:5", "label": "CLEAR 3-5"}
+  },
+  "curses": [
+    {"id": "cu_wrath", "name": "Wrath of the Deep", "kind": "FOE", "icon": "skull", "rewardPct": 0.2, "desc": "Enemies hit 20% harder.", "enemyAtkMult": 1.2},
+    {"id": "cu_iron_hide", "name": "Iron Hide", "kind": "FOE", "icon": "armor", "rewardPct": 0.15, "desc": "Enemies have 25% more HP.", "enemyHpMult": 1.25},
+    {"id": "cu_hastened", "name": "Hastened Dead", "kind": "FOE", "icon": "hourglass", "rewardPct": 0.25, "desc": "Enemies attack 12% faster: every warning comes sooner.", "enemyTempo": 1.12},
+    {"id": "cu_void", "name": "Void Whispers", "kind": "FOE", "icon": "fog", "rewardPct": 0.25, "desc": "Void Curse: some attacks gain a fake start, or their last hit comes once more.", "mutator": "VOID_CURSE"},
+    {"id": "cu_burning_floor", "name": "Burning Floor", "kind": "FOE", "icon": "bolt", "rewardPct": 0.25, "desc": "Infernal Ground: every 3rd enemy turn the ground erupts under you. Dodge it.", "mutator": "INFERNAL_GROUND"},
+    {"id": "cu_brittle_guard", "name": "Brittle Guard", "kind": "SELF", "icon": "shield", "rewardPct": 0.25, "desc": "Your parry window is 25 ms shorter.", "bonuses": {"parryWindowMs": -25}},
+    {"id": "cu_withered", "name": "Withered Flesh", "kind": "SELF", "icon": "heart", "rewardPct": 0.15, "desc": "-15% Max HP.", "bonuses": {"maxHpPct": -0.15}},
+    {"id": "cu_no_respite", "name": "No Respite", "kind": "SELF", "icon": "drop", "rewardPct": 0.15, "desc": "All your healing is halved.", "healMult": 0.5},
+    {"id": "cu_frozen_soul", "name": "Frozen Soul", "kind": "SELF", "icon": "gem", "rewardPct": 0.2, "desc": "Skills and parries give 1 AP less. A Perfect Parry gives 1 AP more.", "mutator": "FROZEN_SOUL"}
+  ],
+  "cursed": {"maxCurses": 3, "fullMark": 3, "fullMarkGemsMult": 1.0},
+  "trial": {
+    "floors": 10, "lossesPerWeek": 5, "adRetriesPerWeek": 10, "replayGoldPct": 0.2,
+    "slots": [[1], [1], [1], [2], [2], [2], [2], [3, 1], [3, 2], [3, 2]],
+    "roles": {"5": "ELITE", "10": "BOSS"},
+    "pools": {"NORMAL": ["enemy_hollow_footman", "enemy_crypt_hound", "enemy_plague_acolyte", "enemy_iron_flagellant", "enemy_obsidian_arbalest"], "ELITE": ["enemy_malvok"], "BOSS": ["enemy_choir_inquisitor", "enemy_cathedral_warden"]},
+    "statScale": [2.1, 2.35, 2.6, 2.85, 2.6, 3.1, 3.35, 3.6, 3.85, 2.3],
+    "shields": {"NORMAL": [[1, 0], [6, 1]], "ELITE": [[1, 2]], "BOSS": [[1, 3]]},
+    "rules": [
+      {"curse": "cu_wrath", "tier": 1},
+      {"curse": "cu_iron_hide", "tier": 1},
+      {"curse": "cu_withered", "tier": 1, "excludes": ["tr_glass_cannon"]},
+      {"curse": "cu_no_respite", "tier": 1},
+      {"curse": "cu_hastened", "tier": 2},
+      {"curse": "cu_brittle_guard", "tier": 2, "excludes": ["tr_dodge_only"]},
+      {"curse": "cu_frozen_soul", "tier": 2},
+      {"mutator": "POISON_MIASMA", "tier": 2, "icon": "drop"},
+      {"mutator": "BLOOD_SACRIFICE", "tier": 2, "icon": "heart", "excludes": ["tr_no_skills"]},
+      {"id": "tr_glass_cannon", "tier": 2, "name": "Glass Cannon", "desc": "You have half your Max HP but deal 50% more damage.", "icon": "heart", "bonuses": {"maxHpPct": -0.5, "atkPct": 0.5}},
+      {"curse": "cu_void", "tier": 3},
+      {"curse": "cu_burning_floor", "tier": 3, "excludes": ["tr_parry_only"]},
+      {"mutator": "BLIND_FOG", "tier": 3, "icon": "fog"},
+      {"id": "tr_no_skills", "tier": 3, "name": "No Skills", "desc": "Skills that cost AP are sealed: only your basic attack (and EXECUTE).", "icon": "lock", "skillsLocked": 1},
+      {"id": "tr_dodge_only", "tier": 3, "name": "Dodge Only", "desc": "PARRY is sealed: dodge every strike.", "icon": "bolt", "defenseOnly": "DODGE"},
+      {"id": "tr_parry_only", "tier": 3, "name": "Parry Only", "desc": "DODGE is sealed: parry what you can, take what you cannot.", "icon": "shield", "defenseOnly": "PARRY"}
+    ],
+    "rewards": {
+      "gold": [300, 360, 420, 480, 540, 600, 660, 720, 780, 1000],
+      "upgradeStones": [12, 15, 18, 21, 24, 27, 30, 33, 36, 50],
+      "gems": {"5": 40, "10": 100},
+      "goldenKeys": {"10": 1},
+      "relicRoll": [10]
+    }
+  },
+  "abyss": {
+    "milestoneEvery": 5,
+    "eliteEvery": 5,
+    "bossEvery": 10,
+    "pools": {
+      "NORMAL": ["enemy_hollow_footman", "enemy_crypt_hound", "enemy_plague_acolyte", "enemy_iron_flagellant", "enemy_obsidian_arbalest"],
+      "ELITE": ["enemy_malvok"],
+      "BOSS": ["enemy_choir_inquisitor", "enemy_cathedral_warden"]
+    },
+    "scale": {"start": 1.25, "perFloor": 0.05, "cap": 2.6, "roleMult": {"NORMAL": 1.0, "ELITE": 1.12, "BOSS": 1.0}},
+    "shields": {"NORMAL": [[1, 0], [11, 1], [26, 2]], "ELITE": [[1, 2], [21, 3]], "BOSS": [[1, 3]]},
+    "ladder": [
+      {"floor": 6, "id": "ab_restless", "name": "Restless Dead", "desc": "Enemies attack 6% faster.", "enemyTempo": 1.06},
+      {"floor": 11, "id": "ab_rule_1", "fromPool": true},
+      {"floor": 16, "id": "ab_whispers", "name": "Whispers Below", "desc": "Some attacks gain a fake start before one hit.", "variants": {"feintChance": 0.25}},
+      {"floor": 21, "id": "ab_rule_2", "fromPool": true},
+      {"floor": 26, "id": "ab_echoes", "name": "Echoing Halls", "desc": "Some attacks strike once more after their last hit. Enemies attack 5% faster.", "variants": {"echoChance": 0.25}, "enemyTempo": 1.05},
+      {"floor": 31, "id": "ab_rule_3", "fromPool": true},
+      {"floor": 36, "id": "ab_hunger", "name": "Hunger of the Abyss", "desc": "Enemies hit 10% harder and attack 5% faster.", "enemyAtkMult": 1.1, "enemyTempo": 1.05},
+      {"floor": 41, "id": "ab_rule_4", "fromPool": true},
+      {"floor": 46, "id": "ab_lightless", "name": "Lightless Depths", "desc": "Enemies hit 10% harder; more attacks feint or echo.", "enemyAtkMult": 1.1, "variants": {"feintChance": 0.15, "echoChance": 0.15}}
+    ],
+    "surge": {"from": 51, "every": 5, "id": "ab_surge", "name": "Abyssal Surge", "desc": "Enemies attack 4% faster, again.", "enemyTempo": 1.04},
+    "pool": ["POISON_MIASMA", "BLIND_FOG", "INFERNAL_GROUND", "FROZEN_SOUL", "VOID_CURSE", "BLOOD_SACRIFICE"],
+    "rewards": {
+      "gold": [70, 8],
+      "upgradeStones": [3, 0.25],
+      "roleMult": {"NORMAL": 1.0, "ELITE": 1.6, "BOSS": 2.5},
+      "gems": {"ELITE": 5, "BOSS": 15},
+      "hellEmber": {"ELITE": 1, "BOSS": 2},
+      "relicRoll": {"ELITE": "ELITE", "BOSS": "BOSS"}
+    },
+    "milestone": {"healPct": 0.5, "curseOffers": 2, "maxCurses": 5, "maxBlessings": 4, "blessingRarity": [[5, "COMMON"], [15, "RARE"], [30, "EPIC"]]},
+    "firstClear": [
+      {"floor": 5, "gems": 60},
+      {"floor": 10, "gems": 120, "relic": true},
+      {"floor": 15, "gems": 120, "goldenKeys": 1},
+      {"floor": 20, "gems": 180, "relic": true},
+      {"floor": 25, "gems": 180, "relic": true},
+      {"floor": 30, "gems": 240, "relic": true},
+      {"floor": 40, "gems": 300, "relic": true},
+      {"floor": 50, "gems": 400, "relic": true}
+    ]
+  },
+  "treasure": {
+    "mapsPerDay": 1, "adMapsPerDay": 1, "fallKeepPct": 0.5,
+    "rows": [
+      {"type": "START"},
+      {"n": [2, 3], "weights": {"BATTLE": 1}},
+      {"n": [2, 3], "weights": {"BATTLE": 4, "TRAP": 2, "CHEST": 2, "ALTAR": 1}},
+      {"n": [2, 3], "weights": {"BATTLE": 3, "TRAP": 2, "CHEST": 2, "MERCHANT": 1, "ALTAR": 1}},
+      {"n": [3, 3], "weights": {"CHEST": 3, "MERCHANT": 2, "TRAP": 1, "ALTAR": 1}},
+      {"n": [2, 3], "weights": {"BATTLE": 3, "ELITE": 2, "TRAP": 2, "CHEST": 1}},
+      {"n": [2, 3], "weights": {"BATTLE": 2, "ELITE": 2, "TRAP": 2, "CHEST": 2, "ALTAR": 1}},
+      {"n": [2, 3], "weights": {"MERCHANT": 2, "CHEST": 2, "ALTAR": 1}},
+      {"type": "BOSS"}
+    ],
+    "maxSameInRow": 2, "linkReach": 0.4, "extraLinkChance": 0.35,
+    "tiers": [
+      {"id": 1, "name": "Ashen Crypts", "stage": "1:5", "label": "CLEAR 1-5", "loot": 1.0, "trapLeadMult": 1.0, "relicChance": 0.0,
+       "statScale": {"NORMAL": 1.2, "ELITE": 1.4, "BOSS": 1.1}, "shields": {"NORMAL": 0, "ELITE": 1, "BOSS": 2},
+       "pools": {"NORMAL": ["enemy_hollow_footman", "enemy_crypt_hound", "enemy_plague_acolyte"], "ELITE": ["enemy_malvok"], "BOSS": ["enemy_choir_inquisitor"]},
+       "gear": ["eq_oathbreaker_blade", "eq_crypt_plate"]},
+      {"id": 2, "name": "Drowned Cathedral", "stage": "1:10", "label": "CLEAR 1-10", "loot": 1.6, "trapLeadMult": 0.92, "relicChance": 0.04,
+       "statScale": {"NORMAL": 1.6, "ELITE": 1.85, "BOSS": 1.25}, "shields": {"NORMAL": 0, "ELITE": 1, "BOSS": 2},
+       "pools": {"NORMAL": ["enemy_hollow_footman", "enemy_plague_acolyte", "enemy_iron_flagellant", "enemy_obsidian_arbalest"], "ELITE": ["enemy_malvok"], "BOSS": ["enemy_cathedral_warden"]},
+       "gear": ["eq_crimson_reaper", "eq_sovereign_mail", "eq_eclipse_band", "eq_warden_seal"]},
+      {"id": 3, "name": "Hellfire Vaults", "stage": "2:5", "label": "CLEAR 2-5", "loot": 2.3, "trapLeadMult": 0.85, "relicChance": 0.08,
+       "statScale": {"NORMAL": 1.8, "ELITE": 2.05, "BOSS": 1.9}, "shields": {"NORMAL": 1, "ELITE": 2, "BOSS": 3},
+       "pools": {"NORMAL": ["enemy_crypt_hound", "enemy_plague_acolyte", "enemy_iron_flagellant", "enemy_obsidian_arbalest"], "ELITE": ["enemy_malvok"], "BOSS": ["enemy_choir_inquisitor", "enemy_cathedral_warden"]},
+       "gear": ["eq_crimson_reaper", "eq_sovereign_mail", "eq_eclipse_band", "eq_warden_seal"]}
+    ],
+    "loot": {
+      "BATTLE": {"gold": [70, 100], "upgradeStones": [3, 5]},
+      "ELITE": {"gold": [140, 180], "upgradeStones": [7, 10], "gems": [6, 10]},
+      "BOSS": {"gold": [400, 500], "upgradeStones": [20, 26], "gems": [20, 30], "standardKeys": [1, 1], "gearChance": 1.0, "relicMult": 3.0},
+      "CHEST": {"gold": [120, 180], "upgradeStones": [5, 8], "gems": [6, 12], "gemsChance": 0.4, "standardKeys": [1, 1], "keyChance": 0.25, "gearChance": 0.15, "relicMult": 1.0},
+      "TRAP_PERFECT": {"gold": [80, 120]}
+    },
+    "chest": {"cursedChance": 0.25, "cursedMult": 2.0},
+    "traps": {"count": [3, 5], "maxHpPct": 0.12, "firstCueMs": 1400, "gapMs": 1500, "kinds": {"fire": {"leadMs": 760}, "blade": {"leadMs": 680}}},
+    "merchant": [
+      {"id": "heal", "name": "Healing Draught", "desc": "Recover 40% Max HP.", "icon": "heart", "healPct": 0.4, "price": 120},
+      {"id": "blessing", "name": "Votive Candle", "desc": "Gain 1 random RARE Blessing.", "icon": "star", "rarity": "RARE", "price": 160},
+      {"id": "key", "name": "Iron Key", "desc": "+1 Standard Key, yours to keep.", "icon": "key", "standardKeys": 1, "price": 140},
+      {"id": "relic", "name": "Sealed Reliquary", "desc": "A random Relic.", "icon": "chest_gold", "relic": true, "price": 900, "minTier": 3}
+    ],
+    "altar": {"bloodPct": 0.25, "blessingRarity": "RARE"}
+  },
+  "bounty": {
+    "targets": ["enemy_malvok", "enemy_choir_inquisitor", "enemy_cathedral_warden"],
+    "tiers": [
+      {"id": "EASY", "name": "Easy", "statScale": 0.8, "conditions": 1, "rewardMult": 1.0, "color": "#8fd48a"},
+      {"id": "MEDIUM", "name": "Medium", "statScale": 0.9, "conditions": 1, "rewardMult": 1.5, "color": "#f2c14e"},
+      {"id": "HARD", "name": "Hard", "statScale": 1.0, "conditions": 2, "rewardMult": 2.0, "gems": 25, "color": "#e8606a"}
+    ],
+    "traits": [
+      {"id": "bt_swift", "epithet": "the Swift", "curse": "cu_hastened", "tint": "#ffd870"},
+      {"id": "bt_wrathful", "epithet": "the Wrathful", "curse": "cu_wrath", "tint": "#ff9282"},
+      {"id": "bt_unyielding", "epithet": "the Unyielding", "curse": "cu_iron_hide", "tint": "#a8bcdc"},
+      {"id": "bt_echoing", "epithet": "of Echoes", "curse": "cu_void", "tint": "#c49cff"},
+      {"id": "bt_cinderborn", "epithet": "the Cinderborn", "curse": "cu_burning_floor", "tint": "#ffa45c"},
+      {"id": "bt_warded", "epithet": "the Warded", "name": "Warded", "desc": "Two more shield layers to break.", "icon": "shield", "shieldBonus": 2, "tint": "#8cd0ff"}
+    ],
+    "conditions": [
+      {"id": "turns", "name": "Swift Hunt", "desc": "Win within %d of your turns.", "icon": "hourglass", "n": {"EASY": 10, "MEDIUM": 8, "HARD": 8}},
+      {"id": "hits", "name": "Untouched", "desc": "Take at most %d hits.", "icon": "heart", "n": {"EASY": 6, "MEDIUM": 4, "HARD": 3}},
+      {"id": "perfects", "name": "Flawless Form", "desc": "Land %d Perfect parries or dodges before the kill.", "short": "Land %d Perfect parries or dodges.", "icon": "star", "n": {"EASY": 2, "MEDIUM": 3, "HARD": 3}},
+      {"id": "execution", "name": "Headsman", "desc": "The killing blow must be EXECUTE.", "icon": "skull", "tiers": ["MEDIUM", "HARD"]},
+      {"id": "no_skills", "rule": "tr_no_skills", "tiers": ["MEDIUM", "HARD"], "excludes": ["turns"]},
+      {"id": "dodge_only", "rule": "tr_dodge_only", "tiers": ["MEDIUM", "HARD"], "excludes": ["parry_only"]},
+      {"id": "parry_only", "rule": "tr_parry_only", "tiers": ["MEDIUM", "HARD"], "excludes": ["hits", "dodge_only"]},
+      {"id": "glass_cannon", "rule": "tr_glass_cannon", "tiers": ["EASY", "MEDIUM", "HARD"]}
+    ],
+    "allClear": {"goldenKeys": 1, "gems": 40}
+  },
+  "bossrush": {
+    "bosses": ["enemy_choir_inquisitor", "enemy_cathedral_warden"],
+    "finale": {"enemyId": "enemy_malvok", "title": "Rustbone Warlord", "shieldBonus": 1, "tint": "#ff7a6a",
+      "enemy": {"baseStats": {"maxHp": 520, "attack": 46, "defense": 20, "maxBreakGauge": 160}, "phase2ThresholdHpRatio": 0.6, "frenzy": {"phase": 2, "speed": 1.3}}},
+    "maxBosses": 5,
+    "statScale": 0.9,
+    "pick": {"blessingRarity": "RARE", "healPct": 0.35, "spoilsPct": 0.5},
+    "variants": [
+      {"id": "NORMAL", "name": "Boss Rush", "icon": "swords", "color": "#e8c27a", "desc": "The bosses back to back, your HP carried between them.", "rewardMult": 2.0, "gems": 40, "firstClear": {"relic": true}},
+      {"id": "BRUTAL", "name": "Brutal", "icon": "bolt", "color": "#ff8a5c", "desc": "Bosses are 25% stronger and strike 15% sooner.", "statScale": 1.25, "enemyTempo": 1.15, "rewardMult": 3.0, "gems": 80, "firstClear": {"goldenKeys": 1}, "needs": "NORMAL"},
+      {"id": "PERFECT", "name": "Perfect", "icon": "star", "color": "#7fe0ff", "desc": "A plain parry or dodge counts as a hit: only a Perfect is safe.", "perfectOnly": true, "rewardMult": 3.0, "gems": 80, "firstClear": {"relic": true}, "needs": "NORMAL"},
+      {"id": "CURSED", "name": "Cursed", "icon": "skull", "color": "#c48cff", "desc": "Three random Curses on the whole run, drawn anew each run.", "curses": 3, "rewardMult": 3.0, "gems": 80, "firstClear": {"goldenKeys": 1}, "needs": "NORMAL"}
+    ]
+  },
+  "survival": {
+    "main": "enemy_malvok",
+    "bosses": ["enemy_choir_inquisitor", "enemy_cathedral_warden"],
+    "bossEvery": 5,
+    "statScale": 0.55,
+    "growth": {"perWave": 0.05, "cap": 0},
+    "rules": {"from": 11, "every": 5},
+    "affixCount": [{"from": 1, "count": 1}, {"from": 5, "count": 2}, {"from": 10, "count": 3}],
+    "affixes": [
+      {"id": "REGEN", "name": "Regenerating", "desc": "Once a wave, at the start of its turn below 50% HP, it heals 30% of its Max HP.", "icon": "heart", "color": "#6fd38a", "below": 0.5, "healPct": 0.3},
+      {"id": "GUARD", "name": "Guarded", "desc": "Your hits deal 60% less until its first Break.", "icon": "shield", "color": "#7fb0ff", "cut": 0.6},
+      {"id": "FURY", "name": "Furious", "desc": "Its hits deal 40% more.", "icon": "swords", "color": "#ff8a5c", "atkMult": 1.4},
+      {"id": "HEX", "name": "Hexing", "desc": "The first hit of each attack that lands makes you Bleed and drains 1 AP.", "icon": "drop", "color": "#c48cff", "apDrain": 1, "bleedAtk": 0.12, "bleedTurns": 2},
+      {"id": "SWIFT", "name": "Swift", "desc": "Its attacks come 20% faster.", "icon": "bolt", "color": "#e8e2a0", "tempo": 1.2}
+    ],
+    "between": {"healPct": 0.2, "pickEvery": 5, "maxBlessings": 4, "pick": {"blessingRarity": "RARE", "healPct": 0.35, "spoilsPct": 0.5}},
+    "milestones": [
+      {"wave": 5, "rewardMult": 1.0, "gems": 20, "first": {"gems": 50}},
+      {"wave": 10, "rewardMult": 1.5, "gems": 40, "first": {"relic": true}},
+      {"wave": 15, "rewardMult": 2.0, "gems": 60, "first": {"gems": 100}},
+      {"wave": 20, "rewardMult": 2.5, "gems": 80, "goldenKeys": 1, "first": {"goldenKeys": 1}}
+    ]
+  }
+}

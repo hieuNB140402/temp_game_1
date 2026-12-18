@@ -70,6 +70,11 @@ func create_default_save(now_ts: int = -1) -> Dictionary:
 			},
 		},
 		"inventory": [],
+		"relics": {"owned": {}, "equipped": {}},   # RelicVault: {id: level} and {hero_id: [id per slot]}
+		"abyss": {"bestFloor": 0, "claimed": [], "runs": 0},   # Endless Abyss (AbyssRun): highest floor cleared, first-clear rewards taken
+		"cursed": {"marks": {}, "last": []},   # Cursed Expedition (CursedRun): best Curse count per stage "ch:st", the last pick
+		"trial": {"week": -100000, "cleared": [], "claimed": [], "losses": 0, "ads": 0, "earned": {}, "best": 0},   # Trial Tower (TrialRun): this week's record
+		"treasure": {"day": "", "used": 0, "ads": 0, "maps": 0, "cleared": 0, "run": {}},   # Treasure Hunt (TreasureRun): today's maps, the map in progress
 		"pityCounters": {
 			"box_standard": 0,
 			"box_golden": 0,
@@ -217,9 +222,8 @@ func can_advance_daily_login(now_ts: int = -1) -> bool:
 	return str(daily.get("lastClaimDayKey", "")) != day_key
 
 
-func get_day_key(unix_ts: int) -> String:
-	var dt: Dictionary = Time.get_date_dict_from_unix_time(unix_ts)
-	return "%04d-%02d-%02d" % [int(dt.get("year", 1970)), int(dt.get("month", 1)), int(dt.get("day", 1))]
+## The day `unix_ts` falls on, in device time (GameClock: 00:00 local, never going back).
+func get_day_key(unix_ts: int) -> String: return GameClock.day_key(unix_ts, data)
 
 
 func get_currencies() -> Dictionary:

@@ -55,6 +55,8 @@ var karma: KarmaCombat = null   # hero mechanic (Vô Vỏ Chi Kiếm) when the h
 var mech: CombatMech = CombatMech.new()   # Stagger and Execution, Perfect Chain, fog cues, status interactions (data/mechanics.json)
 var moves: EnemyMoves = EnemyMoves.new()   # the enemy's attack choice, phase openers, Frenzy and reactions (data/enemies.json)
 var passives: EnemyPassives = EnemyPassives.new()   # the enemy's passives: Serrated Rust, Spined Carapace (data/enemies.json)
+var affixes: EnemyAffixes = EnemyAffixes.new()   # Survival Arena: the enemy's affixes (none elsewhere)
+var relics: RelicEffects = RelicEffects.new()   # the hero's equipped Relics: stat bonuses through run_fx, battle hooks (data/relics.json)
 var _buffs: Array = []
 var _flags: Dictionary = {"impactDone": false, "hitCue": false, "feintCue": false, "strikeCue": false, "anyParry": false, "reviveGrace": false, "committed": false}
 
@@ -75,6 +77,7 @@ func start_expedition_node(hero_id: String, st_data: Dictionary, node_cfg: Dicti
 func _init_combat(hero_id: String, st_data: Dictionary, wave_list: Array, fx: RunEffects, carry: Dictionary, atk_sc: float, used_revive: bool) -> void:
 	change_state(State.BATTLE_INIT)
 	var loaded: Dictionary = CombatFormula.load_hero_combat_stats(_autoload("DataManager"), _autoload("InventoryManager"), hero_id)
+	relics = RelicEffects.attach(hero_id, fx)   # before fx.mods(): the Relics' bonuses count in the stats
 	hero_data = SkillEffects.hero_with_loadout(loaded["hero"], hero_id); player_stats = CombatFormula.apply_blessing_modifiers(loaded["stats"], fx.mods())
 	stage_data = st_data; run_fx = fx; stage_mutator = fx.mutator; enemy_atk_scale = atk_sc
 	player_max_hp = int(player_stats["maxHp"]); player_hp = player_max_hp if int(carry.get("hp", -1)) < 0 else clampi(int(carry["hp"]), 1, player_max_hp)
@@ -83,15 +86,17 @@ func _init_combat(hero_id: String, st_data: Dictionary, wave_list: Array, fx: Ru
 	revive_used = used_revive; _flags["committed"] = false; waves = wave_list; wave_index = 0; _spawn_wave(0); RunCarry.restore(self, carry)
 	_autoload("EventBus").emit_signal("unit_hp_changed", true, player_hp, player_max_hp)
 	_autoload("EventBus").emit_signal("player_ap_changed", player_ap, player_max_ap)
-	is_player_turn = true; _enter_turn_start()
+	is_player_turn = not bool(enemy_data.get("trap", false)); _enter_turn_start()   # a trap gauntlet (Treasure Hunt) springs first
 
 func submit_player_action(skill_id: String) -> bool:
 	if current_state != State.PLAYER_DECISION: return false
 	if skill_id != str(hero_data.get("basicAttackId", "")) and not hero_data.get("skillIds", []).has(skill_id): return false
 	var skill: Dictionary = _autoload("DataManager").call("get_skill", skill_id)
 	var ap_cost: int = skill_cost(skill)
-	if skill.is_empty() or player_ap < ap_cost: return false
-	_set_player_ap(player_ap - ap_cost + int(skill.get("apGain", 0)) + (karma.ap_gain_bonus(skill) if karma != null else 0))
+	if skill.is_empty() or player_ap < ap_cost or RunRules.skill_locked(self, skill): return false
+	_set_player_ap(player_ap - ap_cost + RunRules.skill_ap_gain(self, int(skill.get("apGain", 0))) + (karma.ap_gain_bonus(skill) if karma != null else 0))
+	var blood: int = RunRules.skill_hp_cost(self, ap_cost)   # Blood Sacrifice
+	if blood > 0: player_hp -= blood; _autoload("EventBus").emit_signal("unit_hp_changed", true, player_hp, player_max_hp)
 	_apply_cast_effects(skill); _active_skill = skill; _flags["impactDone"] = false; moves.on_hero_skill(self, skill); change_state(State.PLAYER_ACTION)
 	_autoload("EventBus").emit_signal("player_action_started", str(skill.get("name", "")), false)
 	return true
@@ -117,17 +122,17 @@ func get_active_skill_anim() -> String: return str(_active_skill.get("anim", "st
 
 func submit_defense_tap(action: String) -> Dictionary:
 	var hits: Array = active_attack.get("hits", [])
-	if current_state != State.ENEMY_HIT_RESOLVE or hit_index >= hits.size(): return {"accepted": false}
+	if current_state != State.ENEMY_HIT_RESOLVE or hit_index >= hits.size() or not RunRules.defense_allowed(self, action): return {"accepted": false}
 	var hit: Dictionary = hits[hit_index]
 	var res: Dictionary = timing.submit_defense_tap(action, hit, _state_elapsed_ms)
-	var outcome: String = str(res.get("result", "")); mech.on_defense(self, outcome)   # the Perfect Chain
+	var outcome: String = RunRules.strict(self, res); mech.on_defense(self, outcome)   # the Perfect Chain; Boss Rush's Perfect makes a plain parry or dodge a hit
 	if not bool(res.get("accepted", false)) or outcome == "MISS_WINDOW": return res
 	var bus: Node = _autoload("EventBus")
 	if outcome == "PERFECT_PARRY" or outcome == "PARRY":
 		PlayerActionResolver.on_parry(self, outcome)
 	elif outcome == "PERFECT_DODGE" or outcome == "DODGE":
 		if bool(hit.get("canParry", true)): all_hits_parried = false
-		if outcome == "PERFECT_DODGE": _set_player_ap(player_ap + 1)
+		if outcome == "PERFECT_DODGE": _set_player_ap(player_ap + 1); relics.on_dodge(self)
 		bus.emit_signal("defense_resolved", outcome, 0)
 	else: _apply_enemy_hit_to_player(hit)
 	_advance_enemy_hit_or_finish()
@@ -161,6 +166,7 @@ func step_combat(delta_ms: int) -> void:
 func _enter_turn_start() -> void:
 	change_state(State.TURN_START); _tick_active_statuses()
 	if karma != null: karma.on_turn_start(is_player_turn)
+	relics.on_turn_start(is_player_turn)
 	if is_player_turn: SkillEffects.tick_buffs(player_stats, _buffs); mech.on_player_turn(self)
 	if not bool(_flags.get("reviveGrace", false)): run_fx.fire("turn_start", self, {"player": is_player_turn})   # the turn right after a revive is spared
 	_flags["reviveGrace"] = false
@@ -175,7 +181,7 @@ func _enter_turn_start() -> void:
 		_autoload("EventBus").emit_signal("enemy_intent_updated", str(active_attack.get("intentIcon", "SLASH")), active_attack.get("hits", []).size()); return
 	hit_index = 0; all_hits_parried = true; _flags["anyParry"] = false
 	_flags["hitCue"] = false; _flags["feintCue"] = false; _flags["strikeCue"] = false
-	moves.on_enemy_turn(self); change_state(State.ENEMY_TELEGRAPH)
+	affixes.on_enemy_turn(self); moves.on_enemy_turn(self); change_state(State.ENEMY_TELEGRAPH)   # Regenerating mends as its turn starts
 
 func _begin_enemy_hit_resolve() -> void:
 	timing.begin_enemy_combo(int(player_stats["parryWindowMs"]), int(player_stats["dodgeWindowMs"]), 0); change_state(State.ENEMY_HIT_RESOLVE)
@@ -227,11 +233,11 @@ func _resolve_skill_against_enemy(skill_in: Dictionary, extra_ap: int) -> void: 
 
 func _apply_enemy_hit_to_player(hit: Dictionary) -> void:
 	all_hits_parried = false; mech.on_defense(self, "HIT")
-	var res: Dictionary = CombatFormula.resolve_enemy_hit(enemy_data, hit, player_stats, player_hp, enemy_atk_scale)
+	var res: Dictionary = CombatFormula.resolve_enemy_hit(enemy_data, hit, player_stats, player_hp, enemy_atk_scale * affixes.atk_mult)
 	if karma != null: res = karma.modify_incoming(res, player_hp)
 	player_hp = int(res["hp"])
 	if not (res["status"] as Dictionary).is_empty(): (_statuses["player"] as Array).append(res["status"])
-	passives.on_hit_landed(self, hit, int(res["damage"]))   # Serrated Rust: a rend hit that got through leaves a Bleed stack
+	passives.on_hit_landed(self, hit, int(res["damage"])); relics.on_hit_taken(self, int(res["damage"])); affixes.on_hit_landed(self, int(res["damage"]))   # Serrated Rust leaves a Bleed stack; Soul Mirror sends some back; Hexing
 	var bus: Node = _autoload("EventBus")
 	bus.emit_signal("unit_hp_changed", true, player_hp, player_max_hp)
 	bus.emit_signal("defense_resolved", "HIT", int(res["damage"])); bus.emit_signal("camera_shake_requested", 6.0, 0.12)
@@ -240,14 +246,16 @@ func _spawn_wave(idx: int) -> void:
 	var rw: Variant = waves[idx] if idx < waves.size() else ""
 	var is_dict: bool = (typeof(rw) == TYPE_DICTIONARY)
 	enemy_data = _autoload("DataManager").call("get_enemy", str((rw as Dictionary).get("enemyId", "")) if is_dict else str(rw))
+	if is_dict: enemy_data = RunRules.dress(enemy_data, rw as Dictionary)   # a bounty's target, the Boss Rush finale
 	var scale: float = float((rw as Dictionary).get("statScale", 1.0)) if is_dict else 1.0
 	var ov_sh: int = int((rw as Dictionary).get("shieldLayers", -1)) if is_dict else -1
 	var is_boss: bool = (str((rw as Dictionary).get("role", "")) == "BOSS") if is_dict else (str(enemy_data.get("tier", "")) == "BOSS")
-	var w: Dictionary = CombatFormula.build_enemy_wave(enemy_data, scale, ov_sh, is_boss)
+	var w: Dictionary = CombatFormula.build_enemy_wave(enemy_data, scale * RunRules.enemy_hp_mult(self), ov_sh, is_boss)
 	enemy_max_hp = int(w["maxHp"]); enemy_hp = int(w["hp"]); enemy_max_break = int(w["maxBreak"])
 	enemy_max_shield = int(w["shieldLayers"]); enemy_shield = enemy_max_shield; _enemy_p2_ratio = float(w["p2Ratio"])
 	enemy_break = 0; enemy_phase = 1; _stunned["enemy"] = false; moves = EnemyMoves.new(); passives = EnemyPassives.new(enemy_data)
-	(_statuses["enemy"] as Array).clear(); active_attack = w["attack"]
+	affixes = EnemyAffixes.new(((rw as Dictionary).get("affixes", []) as Array) if is_dict else [])
+	(_statuses["enemy"] as Array).clear(); active_attack = RunRules.vary(self, moves.shaped(self, w["attack"]), 1)
 	if karma != null: karma.reset_for_enemy()
 	mech.on_enemy(self, str((rw as Dictionary).get("role", "NORMAL")) if is_dict else str(enemy_data.get("tier", "NORMAL")))
 	var bus: Node = _autoload("EventBus")
@@ -261,11 +269,11 @@ func _tick_active_statuses() -> void:
 	var tick: Dictionary = CombatFormula.tick_status_list(list)
 	_statuses[key] = tick["remaining"]
 	if is_player_turn: player_hp = maxi(0, player_hp - int(tick["dot"]))
-	else: enemy_hp = maxi(0, enemy_hp - int(tick["dot"]) - (karma.burn(player_stats) if karma != null else 0) - mech.interactions(self, list))
+	else: enemy_hp = maxi(0, enemy_hp - int(tick["dot"]) - (karma.burn(player_stats) if karma != null else 0) - mech.interactions(self, list)); relics.on_enemy_tick(self, list)
 	_autoload("EventBus").emit_signal("unit_hp_changed", is_player_turn, player_hp if is_player_turn else enemy_hp, player_max_hp if is_player_turn else enemy_max_hp)
 
 func _heal_player(amount_in: int) -> void:
-	var amount: int = EnemyPassives.heal_amount(self, amount_in) if player_hp > 0 else 0   # Rust cuts every heal
+	var amount: int = RunRules.heal(self, EnemyPassives.heal_amount(self, amount_in)) if player_hp > 0 else 0   # Rust and a run's rule (No Respite) cut every heal
 	if amount <= 0 or player_hp <= 0: return
 	player_hp = mini(player_max_hp, player_hp + amount); var bus: Node = _autoload("EventBus")
 	bus.emit_signal("unit_hp_changed", true, player_hp, player_max_hp); bus.emit_signal("unit_healed", true, amount)

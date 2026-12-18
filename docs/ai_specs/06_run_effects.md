@@ -46,13 +46,13 @@ an entry with their own `source`; BattleFSM and PlayerActionResolver only call `
   - **Cards** (`RewardSheet`, 0.35 s later): 3 Blessing cards slide up over a light dim (the field stays in view). A tap pops the card
     and the next node starts at once (the next enemy walks in from the right). Reroll and the elite TAKE 2 stay (rewarded ads); while
     an ad plays the cards take no tap, and a reward that comes back after the run moved on is dropped.
-  - GREED: the loot flies, then the Retreat / Push Deeper choice; pushing deeper opens the cards.
+  - ABYSS: the loot flies, then the next floor; every 5 floors the milestone choice (Blessing, rest, Curse, retreat) (`09_modes.md`).
   - The last STAGE node goes straight to the HUD's victory card, which is the run's one summary (with `Run: N nodes • N Blessings`).
 - **The bag** (`ExpeditionManager.bag_totals`): the stage reward shared over its battle nodes (the cleared share) plus `bonus_loot`;
-  in Greed, the pot. What is paid at the end does not change: the full stage reward + `bonus_loot`, all of it lost on a defeat.
+  in the Abyss, its banked loot plus the stretch since the last milestone. What is paid at the end does not change: the full stage reward + `bonus_loot`, all of it lost on a defeat.
   The elite's +4 Upgrade Stones now go into `bonus_loot` (with its Hell Ember) instead of straight into the save.
 - The strip (`ExpeditionModalBuilder.build_shell`, 56 tall, drawn above the dim): `NODE i/n [ROLE] • [MUTATOR] • [PACT]`, then
-  Blessings held, the bag, gold, stones (and gems in Greed).
+  Blessings held, the bag, gold, stones (and gems in the Abyss, where a big `FLOOR N` and `MILESTONE AT M` replace the node text).
 
 ## 4. Tests
 

@@ -1,15 +1,11 @@
 extends Node
-## Roguelite 5-7 Node Mini-Expedition & Greed Dungeon state coordinator.
-
-const GREED_ENEMIES: Array[String] = [
-	"enemy_hollow_footman", "enemy_crypt_hound", "enemy_plague_acolyte",
-	"enemy_iron_flagellant", "enemy_obsidian_arbalest", "enemy_choir_inquisitor", "enemy_cathedral_warden",
-]
+## Roguelite 5-7 Node Mini-Expedition & Endless Abyss state coordinator. The Abyss's own rules (floors, ladder, Curses, banking,
+## records) are AbyssRun's; this keeps what every run shares (HP / AP / state carried between nodes, Blessings, the bag).
 
 const ELITE_STONES: int = 4
 
 var active_run: bool = false
-var mode: String = "STAGE" # "STAGE" | "GREED"
+var mode: String = "STAGE" # "STAGE" | "ABYSS" | "TRIAL" (a Trial Tower floor: `stage` is the floor) | "TREASURE" (a Treasure Hunt map) | "BOUNTY" (`stage`: the bounty) | "BOSSRUSH" | "SURVIVAL"
 var chapter: int = 1
 var stage: int = 1
 var mutator: String = "NONE"
@@ -28,12 +24,17 @@ var active_blessings: Array[Dictionary] = []
 var active_contract: Dictionary = {}
 var bonus_loot: Dictionary = {"gold": 0, "upgradeStones": 0, "standardKeys": 0}
 
-var greed_floor: int = 1
-var greed_mult: float = 1.0
-var greed_pot: Dictionary = {"gold": 0, "upgradeStones": 0, "gems": 0}
+var abyss: AbyssRun = null
+var treasure: TreasureRun = null   # Treasure Hunt: the map being walked (TreasureOverlay picks each node)
+var rush: BossRushRun = null   # Boss Rush: the bosses in order, the hits, the pot
+var survival: SurvivalRun = null   # Survival Arena: the waves, the rules joined, what the milestones paid
+var last_faded: Array = []   # Blessings that faded at the last pick (the Abyss and the Arena hold only so many)
+var curses: Array[Dictionary] = []   # Cursed Expedition: the Curses this stage run is played under (CursedRun.picks)
+var last_clear: Dictionary = {}   # AbyssRun.on_clear of the floor just won (first-clear rewards, milestone)
 
 
-func start_stage_expedition(ch: int, st: int) -> void:
+## A campaign stage; `curse_ids` (a cleared stage, CURSED) plays it under those Curses for more loot (CursedRun).
+func start_stage_expedition(ch: int, st: int, curse_ids: Array = []) -> void:
 	var dm: Node = get_tree().root.get_node("DataManager")
 	stage_data = dm.call("get_stage", ch, st)
 	active_run = true
@@ -47,55 +48,78 @@ func start_stage_expedition(ch: int, st: int) -> void:
 			nodes.append({"type": "BATTLE", "role": "NORMAL", "enemyId": str(w), "statScale": 1.0, "shieldLayers": 0})
 	node_index = 0
 	_reset_common_run_state()
+	if not curse_ids.is_empty() and CursedRun.available(ch, st):
+		curses = CursedRun.picks(curse_ids)
+		bonus_loot["cursePct"] = CursedRun.reward_pct(curses)   # CombatFormula.compute_victory_rewards multiplies gold, stones, Hell Ember
+		bonus_loot["curseCount"] = curses.size()
+		bonus_loot["markGems"] = CursedRun.mark_gems(stage_data, curses.size())
 	_emit_node_changed()
 
 
-func start_greed_dungeon() -> void:
-	active_run = true
-	mode = "GREED"
-	chapter = 1
-	stage = 1
-	mutator = "NONE"
-	greed_floor = 1
-	greed_mult = 1.0
-	greed_pot = {"gold": 0, "upgradeStones": 0, "gems": 0}
-	nodes = [_build_greed_node(1)]
-	node_index = 0
+## Endless Abyss from floor 1 (`seed_value` 0: a random descent). The stage data is a stand-in: an Abyss floor pays through AbyssRun.
+func start_abyss(seed_value: int = 0) -> void:
+	_begin_mode("ABYSS", "Endless Abyss")
+	abyss = AbyssRun.new(); abyss.start(seed_value)
+	nodes = [abyss.node()]; node_index = 0
+	_emit_node_changed()
+
+
+## Trial Tower floor `f` (TrialRun): one battle under that floor's rules, full HP, no Second Wind; the try is taken now.
+func start_trial(f: int) -> void:
+	_start_duel("TRIAL", f, "Trial Tower", TrialRun.node(f))
+	TrialRun.begin(f)
+
+
+## Bounty Hunt: bounty `i` of today (BountyRun), one duel.
+func start_bounty(i: int) -> void: _start_duel("BOUNTY", i, "Bounty Hunt", BountyRun.node(i))
+
+
+## One fight at full HP, no Blessings, no Second Wind (a Trial floor, a bounty); `stage` holds `n`.
+func _start_duel(m: String, n: int, title: String, node: Dictionary) -> void:
+	_begin_mode(m, title); stage = n; stage_data["stage"] = n
+	nodes = [node]; node_index = 0; second_wind_used = true
+	_emit_node_changed()
+
+
+## Boss Rush, variant `variant` (BossRushRun): the bosses back to back, HP carried, one Second Wind.
+func start_bossrush(variant: String, seed_value: int = 0) -> void:
+	_begin_mode("BOSSRUSH", "Boss Rush")
+	rush = BossRushRun.new(variant, seed_value)
+	nodes = rush.bosses.duplicate(true); node_index = 0
+	_emit_node_changed()
+
+
+## Treasure Hunt: a new map at tier `tier` (TreasureRun.begin), or with 0 the map left in the save, where it was.
+func start_treasure(tier: int = 0, seed_value: int = 0) -> void:
+	_begin_mode("TREASURE", "Treasure Hunt")
+	treasure = TreasureRun.begin(tier, seed_value) if tier > 0 else TreasureRun.resume()
+	treasure.apply(self)
+	nodes = [{"type": "MAP"}]; node_index = 0
+	_emit_node_changed()
+
+
+## Survival Arena (SurvivalRun): wave 1 walks in; HP carried from wave to wave, one Second Wind.
+func start_survival(seed_value: int = 0) -> void:
+	_begin_mode("SURVIVAL", "Survival Arena")
+	survival = SurvivalRun.new(seed_value)
+	nodes = [survival.node()]; node_index = 0
+	_emit_node_changed()
+
+
+func _begin_mode(m: String, title: String) -> void:
+	active_run = true; mode = m; chapter = 0; stage = 0; mutator = "NONE"; last_clear = {}
+	stage_data = {"chapter": 0, "stage": 0, "name": title, "mutator": "NONE", "rewards": {}}
 	_reset_common_run_state()
-	_emit_node_changed()
 
 
 func _reset_common_run_state() -> void:
-	persistent_hp = -1
-	persistent_ap = -1
-	hero_carry = {}
-	battles_cleared = 0
-	second_wind_used = false
-	elite_take_two_used = false
-	contract_prompted_for_node = -1
-	active_blessings.clear()
-	active_contract.clear()
+	persistent_hp = -1; persistent_ap = -1; hero_carry = {}; battles_cleared = 0
+	second_wind_used = false; elite_take_two_used = false; contract_prompted_for_node = -1
+	active_blessings.clear(); active_contract.clear(); curses.clear()
 	bonus_loot = {"gold": 0, "upgradeStones": 0, "standardKeys": 0}
 
 
-func _build_greed_node(floor_num: int) -> Dictionary:
-	var is_boss: bool = (floor_num % 3 == 0)
-	var eid: String = GREED_ENEMIES[mini(GREED_ENEMIES.size() - 1, (floor_num - 1) % GREED_ENEMIES.size())]
-	if is_boss:
-		eid = "enemy_cathedral_warden" if floor_num >= 6 else "enemy_choir_inquisitor"
-	return {
-		"type": "BATTLE",
-		"role": "BOSS" if is_boss else ("ELITE" if floor_num % 2 == 0 else "NORMAL"),
-		"enemyId": eid,
-		"statScale": 0.90 + float(floor_num - 1) * 0.22,
-		"shieldLayers": 3 if is_boss else (2 if floor_num % 2 == 0 else 0),
-	}
-
-
-func get_current_node() -> Dictionary:
-	if node_index >= 0 and node_index < nodes.size():
-		return nodes[node_index]
-	return {"type": "COMPLETE"}
+func get_current_node() -> Dictionary: return (nodes[node_index] as Dictionary) if node_index >= 0 and node_index < nodes.size() else {"type": "COMPLETE"}
 
 
 func is_final_node() -> bool:
@@ -113,9 +137,17 @@ func record_battle_clear(saved_hp: int, saved_ap: int, carry: Dictionary = {}, e
 	if mode == "STAGE" and str(get_current_node().get("role", "")) == "ELITE":
 		bonus_loot["hellEmber"] = int(bonus_loot.get("hellEmber", 0)) + int((DataManager.get_ember_drops() as Dictionary).get("eliteNode", 0))
 		bonus_loot["upgradeStones"] = int(bonus_loot["upgradeStones"]) + ELITE_STONES
-	var exec_pct: float = float(CombatMech.cfg().get("execution", {}).get("killBonusGoldPct", 0.0)) * float(execution_kills)   # kills by EXECUTE: extra gold
+	var relic: String = RelicVault.roll_for_node(str(get_current_node().get("role", "")), stage_data) if mode == "STAGE" else ""
+	if not relic.is_empty(): bonus_loot["relics"] = (bonus_loot.get("relics", []) as Array) + [relic]   # into the bag, like the Elite's stones
+	var hero: String = str(get_tree().root.get_node("SaveManager").get("data").get("roster", {}).get("selectedHeroId", ""))
+	var exec_pct: float = (float(CombatMech.cfg().get("execution", {}).get("killBonusGoldPct", 0.0)) + RelicVault.bonus(hero, "executeGoldPct")) * float(execution_kills)   # kills by EXECUTE: extra gold (Headsman's Seal adds)
 	if mode == "STAGE": bonus_loot["gold"] = int(bonus_loot["gold"]) + roundi(float((stage_data.get("rewards", {}) as Dictionary).get("gold", 0)) * exec_pct / float(maxi(1, battle_node_count())))
-	elif mode == "GREED": greed_pot["gold"] = int(greed_pot["gold"]) + roundi(140.0 * greed_mult * exec_pct)
+	elif mode == "ABYSS": last_clear = abyss.on_clear(str(get_current_node().get("role", "NORMAL")), execution_kills)
+	elif mode == "TRIAL": last_clear = TrialRun.on_clear(stage)
+	elif mode == "BOUNTY": last_clear = BountyRun.on_clear(stage)
+	elif mode == "TREASURE": last_clear = treasure.on_clear(self)
+	elif mode == "BOSSRUSH": last_clear = rush.on_clear(node_index)
+	elif mode == "SURVIVAL": last_clear = survival.on_clear()
 	var contract_epic: bool = false
 	if not active_contract.is_empty():
 		var base_r: Dictionary = stage_data.get("rewards", {})
@@ -126,39 +158,31 @@ func record_battle_clear(saved_hp: int, saved_ap: int, carry: Dictionary = {}, e
 		bonus_loot["standardKeys"] = int(bonus_loot["standardKeys"]) + int(active_contract.get("bonusKeys", 0))
 		contract_epic = bool(active_contract.get("guaranteedEpicBlessing", false))
 		active_contract.clear()
-	if mode == "GREED":
-		greed_pot["gold"] = int(greed_pot["gold"]) + roundi(140.0 * greed_mult)
-		greed_pot["upgradeStones"] = int(greed_pot["upgradeStones"]) + roundi(6.0 * greed_mult)
-		if greed_floor % 2 == 0:
-			greed_pot["gems"] = int(greed_pot["gems"]) + 10
 	return {"guaranteedEpic": contract_epic}
 
 
 func advance_to_next_node() -> Dictionary:
-	if mode == "GREED":
-		greed_floor += 1
-		greed_mult = 1.0 + float(greed_floor - 1) * 0.5
-		nodes.append(_build_greed_node(greed_floor))
+	if mode == "ABYSS": nodes.append(abyss.next_floor())
+	elif mode == "SURVIVAL": nodes.append(survival.next_node())
 	node_index += 1
 	_emit_node_changed()
 	return get_current_node()
 
 
-func claim_greed_pot(keep_all: bool) -> Dictionary:
-	var factor: float = 1.0 if keep_all else 0.5
-	var claimed: Dictionary = {
-		"gold": roundi(float(greed_pot["gold"]) * factor),
-		"upgradeStones": roundi(float(greed_pot["upgradeStones"]) * factor),
-		"gems": roundi(float(greed_pot["gems"]) * factor),
-	}
-	var sm: Node = get_tree().root.get_node("SaveManager")
-	for k: String in ["gold", "upgradeStones", "gems"]:
-		if int(claimed[k]) > 0:
-			sm.call("add_currency", k, int(claimed[k]), false)
-	sm.call("save_game")
+## The Abyss run ends: what is banked is paid, plus the stretch on a retreat (or the insurance ad after a fall).
+func end_abyss(keep_stretch: bool) -> Dictionary:
+	var paid: Dictionary = abyss.pay(keep_stretch) if abyss != null else {}
 	active_run = false
 	mode = "STAGE"
-	return claimed
+	return paid
+
+
+## A milestone rest (the Abyss's share, or `pct`: Boss Rush): heals a share of max HP and clears the hero's statuses.
+func apply_abyss_rest(max_hp: int, pct: float = -1.0) -> int:
+	var cur: int = max_hp if persistent_hp < 0 else persistent_hp
+	persistent_hp = mini(max_hp, cur + maxi(1, roundi(float(max_hp) * (pct if pct >= 0.0 else abyss.heal_pct()))))
+	hero_carry.erase("statuses")
+	return persistent_hp
 
 
 func roll_blessing_choices(count: int = 3, min_rarity: String = "COMMON") -> Array[Dictionary]:
@@ -184,6 +208,7 @@ func add_blessing(blessing_id: String) -> Dictionary:
 	var bl: Dictionary = dm.call("get_blessing", blessing_id)
 	if not bl.is_empty():
 		active_blessings.append(bl)
+	last_faded = AbyssRun.trim_blessings(active_blessings) if mode == "ABYSS" else (SurvivalRun.trim_blessings(active_blessings) if mode == "SURVIVAL" else [])   # the oldest fades past the cap
 	return bl
 
 
@@ -198,7 +223,8 @@ func set_active_contract(contract_id: String) -> void:
 
 ## Blessings, the contract and the mutator of this run as one effect list (stat bonuses and battle triggers).
 func run_effects() -> RunEffects:
-	return RunEffects.build(active_blessings, active_contract, mutator)
+	var extra: Array = TrialRun.effects(stage) if mode == "TRIAL" else (BountyRun.effects(stage) if mode == "BOUNTY" else (abyss.effects() if mode == "ABYSS" and abyss != null else (rush.effects() if mode == "BOSSRUSH" else (survival.effects() if mode == "SURVIVAL" else curses))))   # Treasure: its Curses
+	return RunEffects.build(active_blessings, active_contract, mutator, extra)
 
 
 func compute_blessing_modifiers() -> Dictionary:
@@ -213,16 +239,23 @@ func carry_for_next_node() -> Dictionary:
 	return c
 
 
-## What the bag shows: the stage reward shared over its battle nodes (the cleared share) plus the run's bonus loot; in Greed, the pot.
+## What the bag shows: the stage reward shared over its battle nodes (the cleared share) plus the run's bonus loot (times the Curses' extra in a
+## Cursed run); in the Abyss, its pot (banked + stretch).
 func bag_totals() -> Dictionary:
-	if mode == "GREED":
-		return {"gold": int(greed_pot["gold"]), "upgradeStones": int(greed_pot["upgradeStones"]), "gems": int(greed_pot["gems"])}
+	if mode == "ABYSS":
+		return abyss.pot()
+	if mode == "TRIAL": return TrialRun.earned()   # what the tower paid this week
+	if mode == "BOUNTY": return BountyRun.earned()   # what the bounties paid today
+	if mode == "TREASURE": return treasure.bag()
+	if mode == "BOSSRUSH": return rush.bag()   # what a clear would pay so far
+	if mode == "SURVIVAL": return survival.bag()   # what the milestones paid this run
 	var r: Dictionary = stage_data.get("rewards", {}) as Dictionary
 	var n: int = maxi(1, battle_node_count())
 	var share: float = float(mini(battles_cleared, n)) / float(n)
+	var cp: float = 1.0 + float(bonus_loot.get("cursePct", 0.0))   # a Cursed run: its Curses' extra loot grows with the bag
 	return {
-		"gold": roundi(float(r.get("gold", 0)) * share) + int(bonus_loot.get("gold", 0)),
-		"upgradeStones": roundi(float(r.get("upgradeStones", 0)) * share) + int(bonus_loot.get("upgradeStones", 0)),
+		"gold": roundi((float(r.get("gold", 0)) * share + float(bonus_loot.get("gold", 0))) * cp),
+		"upgradeStones": roundi((float(r.get("upgradeStones", 0)) * share + float(bonus_loot.get("upgradeStones", 0))) * cp),
 		"gems": 0,
 	}
 
@@ -237,12 +270,8 @@ func battle_node_count() -> int:
 func apply_campfire(max_hp: int, max_ap: int, overcharge: bool) -> Dictionary:
 	var cur_hp: int = max_hp if persistent_hp < 0 else persistent_hp
 	var cur_ap: int = 3 if persistent_ap < 0 else persistent_ap
-	if overcharge:
-		persistent_hp = max_hp
-		persistent_ap = mini(max_ap, cur_ap + 5)
-	else:
-		persistent_hp = mini(max_hp, cur_hp + maxi(1, roundi(float(max_hp) * 0.40)))
-		persistent_ap = cur_ap
+	if overcharge: persistent_hp = max_hp; persistent_ap = mini(max_ap, cur_ap + 5)
+	else: persistent_hp = mini(max_hp, cur_hp + maxi(1, roundi(float(max_hp) * 0.40))); persistent_ap = cur_ap
 	return {"hp": persistent_hp, "ap": persistent_ap}
 
 

@@ -50,6 +50,7 @@ func stagger(fsm: BattleFSM) -> void:
 	stagger_turn = false
 	execute_used = false
 	fsm._strip_enemy_shield(fsm.enemy_shield)
+	fsm.affixes.on_break(fsm)   # a Survival enemy's Guard breaks with it
 	_bus().emit_signal("enemy_staggered", true)
 
 
@@ -98,7 +99,7 @@ func kill_threshold() -> float:
 
 ## After the Execution's blow: an enemy left at or below the threshold dies outright.
 func finish_execution(fsm: BattleFSM) -> void:
-	if fsm.enemy_hp > 0 and float(fsm.enemy_hp) <= float(fsm.enemy_max_hp) * kill_threshold():
+	if fsm.enemy_hp > 0 and float(fsm.enemy_hp) <= float(fsm.enemy_max_hp) * (kill_threshold() + float(fsm.player_stats.get("executeThreshold", 0.0))):   # Headsman's Seal
 		fsm.enemy_hp = 0
 	var killed: bool = fsm.enemy_hp <= 0
 	if killed:
@@ -107,8 +108,8 @@ func finish_execution(fsm: BattleFSM) -> void:
 
 
 ## Gold for kills by Execution: killBonusGoldPct of the stage's gold, times `share` (an expedition node's part of the stage).
-func kill_bonus(stage: Dictionary, share: float = 1.0) -> Dictionary:
-	var pct: float = float(cfg().get("execution", {}).get("killBonusGoldPct", 0.0))
+func kill_bonus(stage: Dictionary, share: float = 1.0, extra_pct: float = 0.0) -> Dictionary:
+	var pct: float = float(cfg().get("execution", {}).get("killBonusGoldPct", 0.0)) + extra_pct   # extra: Headsman's Seal
 	var gold: int = roundi(float((stage.get("rewards", {}) as Dictionary).get("gold", 0)) * pct * share * float(execution_kills))
 	return {"gold": gold} if gold > 0 else {}
 
@@ -119,7 +120,7 @@ func victory_loot(fsm: BattleFSM, bonus_loot: Dictionary) -> Dictionary:
 	if em != null and bool(em.get("active_run")):
 		return bonus_loot
 	var out: Dictionary = bonus_loot.duplicate()
-	var add: Dictionary = kill_bonus(fsm.stage_data, 1.0 / maxf(1.0, float(fsm.waves.size())))
+	var add: Dictionary = kill_bonus(fsm.stage_data, 1.0 / maxf(1.0, float(fsm.waves.size())), float(fsm.player_stats.get("executeGoldPct", 0.0)))
 	for k: Variant in add:
 		out[k] = int(out.get(k, 0)) + int(add[k])
 	return out

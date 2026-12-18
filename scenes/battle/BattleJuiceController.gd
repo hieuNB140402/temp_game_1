@@ -115,7 +115,7 @@ func _on_player_action_impact(_skill_name: String, _dmg: int, is_crit: bool) -> 
 
 func _on_enemy_telegraph_cue(can_parry: bool, _time_to_impact_ms: int) -> void:
 	_last_telegraph_can_parry = can_parry
-	if enemy_actor != null: enemy_actor.set_pose("telegraph"); enemy_actor.set_telegraph_glow(true, can_parry, _fog())
+	if enemy_actor != null and not _hazard(): enemy_actor.set_pose("telegraph"); enemy_actor.set_telegraph_glow(true, can_parry, _fog())
 
 func _on_enemy_feint_cue(_time_to_impact_ms: int) -> void:
 	var pos: Vector2 = (enemy_actor.global_position if enemy_actor != null else _fallback_pos(false)) + Vector2(-24, -145)
@@ -128,9 +128,10 @@ func _on_enemy_feint_cue(_time_to_impact_ms: int) -> void:
 
 func _on_enemy_strike_frame_started(can_parry: bool, _active_window_ms: int) -> void:
 	_last_telegraph_can_parry = can_parry
-	if enemy_actor != null: enemy_actor.set_telegraph_glow(true, can_parry, _fog()); enemy_actor.trigger_hit_flash()
+	if enemy_actor != null and not _hazard(): enemy_actor.set_telegraph_glow(true, can_parry, _fog()); enemy_actor.trigger_hit_flash()
 
 func _fog() -> bool: var f: BattleFSM = get_parent().get_node_or_null("BattleFSM") as BattleFSM; return f != null and f.mech.hides_cue_type()
+func _hazard() -> bool: var f: BattleFSM = get_parent().get_node_or_null("BattleFSM") as BattleFSM; return f != null and HazardFx.is_hazard(f)   # the ground erupts: the enemy is not the one striking
 
 func _on_defense_resolved(result: String, _damage_taken: int) -> void:
 	if enemy_actor != null: enemy_actor.set_telegraph_glow(false, true)

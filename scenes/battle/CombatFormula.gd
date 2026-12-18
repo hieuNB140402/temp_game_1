@@ -88,6 +88,7 @@ static func apply_blessing_modifiers(stats: Dictionary, mods: Dictionary) -> Dic
 	out["parryWindowMs"] = maxi(25, int(stats["parryWindowMs"]) + int(mods.get("parryWindowMs", 0)))
 	out["breakDamageMult"] = maxf(0.1, float(stats["breakDamageMult"]) + float(mods.get("breakMult", 0.0)))
 	out["lifestealBonus"] = maxf(0.0, float(mods.get("lifestealRatio", 0.0)))
+	for k: String in ["karmaBurnPct", "executeThreshold", "executeGoldPct"]: out[k] = float(mods.get(k, 0.0))   # Relics (data/relics.json)
 	return out
 
 
@@ -181,12 +182,13 @@ static func compute_victory_rewards(stage_data: Dictionary, cleared: Dictionary,
 	var st: int = int(stage_data.get("stage", 1))
 	var key: String = "%d:%d" % [ch, st]
 	var first_gems: int = int(r.get("firstClearGems", 0)) if not cleared.has(key) else 0
+	var cp: float = 1.0 + float(bonus_loot.get("cursePct", 0.0))   # Cursed Expedition: the Curses' extra on gold, stones and Hell Ember
 	return {
-		"gold": (int(r.get("gold", 0)) + int(bonus_loot.get("gold", 0))) * mult,
-		"upgradeStones": (int(r.get("upgradeStones", 0)) + int(bonus_loot.get("upgradeStones", 0))) * mult,
-		"gems": int(r.get("gems", 0)) * mult + first_gems,
+		"gold": roundi(float(int(r.get("gold", 0)) + int(bonus_loot.get("gold", 0))) * cp) * mult,
+		"upgradeStones": roundi(float(int(r.get("upgradeStones", 0)) + int(bonus_loot.get("upgradeStones", 0))) * cp) * mult,
+		"gems": int(r.get("gems", 0)) * mult + first_gems + int(bonus_loot.get("markGems", 0)),   # markGems: the first clear with 3 Curses
 		"standardKeys": int(bonus_loot.get("standardKeys", 0)),
-		"hellEmber": (ember_drop(stage_data) + int(bonus_loot.get("hellEmber", 0))) * mult,
+		"hellEmber": roundi(float(ember_drop(stage_data) + int(bonus_loot.get("hellEmber", 0))) * cp) * mult,
 		"stageKey": key, "chapter": ch, "stage": st,
 	}
 
@@ -204,6 +206,7 @@ static func commit_victory_to_save(sm: Node, stage_data: Dictionary, double_loot
 	var rew: Dictionary = compute_victory_rewards(stage_data, cleared, double_loot, bonus_loot)
 	cleared[rew["stageKey"]] = true
 	prog["clearedStages"] = cleared
+	if int(bonus_loot.get("curseCount", 0)) > 0: rew["newCurseMark"] = CursedRun.record(str(rew["stageKey"]), int(bonus_loot["curseCount"]))
 	var ch: int = int(rew["chapter"]); var st: int = int(rew["stage"])
 	var dm: Node = sm.get_tree().root.get_node_or_null("DataManager") if sm.is_inside_tree() else null
 	if ch > int(prog.get("highestChapter", 1)) or (ch == int(prog.get("highestChapter", 1)) and st >= int(prog.get("highestStage", 1))):
@@ -226,6 +229,9 @@ static func commit_victory_to_save(sm: Node, stage_data: Dictionary, double_loot
 			im.call("add_equipment_instance", tid, "", 1, false)
 			dropped.append(tid)
 	rew["droppedItems"] = dropped
+	var won: Array = []   # Relics from the run's bag: new ones, or Hell Ember for a duplicate
+	for rid: Variant in bonus_loot.get("relics", []): won.append(RelicVault.grant(str(rid), false))
+	rew["relics"] = won
 	sm.call("save_game")
 	return rew
 
@@ -264,6 +270,7 @@ static func resolve_skill_hit(
 
 static func resolve_enemy_hit(enemy_data: Dictionary, hit: Dictionary, player_stats: Dictionary, player_hp: int, atk_scale: float = 1.0) -> Dictionary:
 	var dmg: int = calculate_damage(float(enemy_data.get("baseStats", {}).get("attack", 20)) * maxf(0.1, atk_scale), float(hit.get("damageMultiplier", 1.0)), float(player_stats["defense"]))
+	if hit.has("maxHpPct"): dmg = maxi(1, ceili(float(player_stats.get("maxHp", 100)) * float(hit["maxHpPct"])))   # a trap: a share of Max HP, armour or not
 	var eff: Variant = hit.get("statusEffect", null)
 	return {"damage": dmg, "hp": maxi(0, player_hp - dmg), "status": (eff as Dictionary).duplicate() if typeof(eff) == TYPE_DICTIONARY else {}}
 
