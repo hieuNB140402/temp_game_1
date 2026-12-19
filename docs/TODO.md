@@ -1,6 +1,6 @@
 # Việc chưa làm: Blade Pulse
 
-Cập nhật: 2026-12-18. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đến 15.7, 16.1, 16.2 đang làm). Việc phát hành chi tiết nằm ở
+Cập nhật: 2026-12-19. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đến 15.7, 16.1, 16.2 đang làm). Việc phát hành chi tiết nằm ở
 `docs/release_checklist_android.md`. Ở đây chỉ gom những việc còn dở, theo thứ tự nên làm.
 
 ## 1. Kế hoạch nâng cấp 5 giai đoạn
@@ -47,6 +47,8 @@ Thứ tự đề xuất cho kế hoạch mở rộng (`De_xuat_mo_rong_gameplay_
 
 ## 2. Hiệu năng (ngân sách đã duyệt, đo trên Pixel 3)
 
+**Giới hạn FPS (Task 18.1, xong 2026-12-19):** Settings ở Home có lựa chọn 30 / 60 FPS, mặc định 30 (cả bản lưu cũ). Bot trên điện thoại luôn chạy 60 FPS vì ngân sách được duyệt ở 60 FPS, nên số đo vẫn so được với các lần trước.
+
 Lần đo gần nhất (15 phút bot) vượt 5 trên 8 ngân sách trong `tests/autoplay/perf_budget.json`:
 - Khựng ≥ 100 ms ngoài lúc chuyển màn: khoảng 19 lần mỗi phút (ngân sách 0,5). Phần lớn xảy ra ngay sau khi bấm ở Home hoặc mở popup. Mở tab SHOP lần đầu đứng hình hơn 3 giây.
 - Thời gian khung p95 22,8 ms (ngân sách 18).
@@ -68,6 +70,7 @@ Không nới ngân sách để báo cáo đạt; muốn đổi thì hỏi chủ 
 
 ## 4. Chưa thử được
 
+- **Giới hạn FPS trên Pixel 3 (Task 18.1, để sau):** cài bản mới (`SERIAL=89TX0FZ09 tools/android/deploy.sh`), đo FPS thật ở 30 và ở 60 (ví dụ `adb shell dumpsys SurfaceFlinger --latency <layer>`), cho bot chạy 15 phút (`tools/android/autoplay.sh`, bot khóa 60 FPS) và kiểm Parry/Dodge ở 30 FPS có còn dễ căn không. Lần thử 2026-12-19 chưa làm được: máy hiện trên USB (`18d1:4eea`) nhưng adb không thấy, cần bật lại Gỡ lỗi USB trên máy.
 - Máy có tai thỏ thật và máy Android 15 trở lên (tràn viền). Pixel 3 không có tai thỏ.
 - Nút Back ở Home và các popup.
 - Android tắt app khi đang ở nền giữa một chuyến expedition: tiến trình có được lưu không.
@@ -84,6 +87,7 @@ Không nới ngân sách để báo cáo đạt; muốn đổi thì hỏi chủ 
 
 ## 6. Hình ảnh và âm thanh
 
+- **Samurai làm lại bằng rig 2D như Malvok (2026-12-19):** hướng 3D bằng Blender đã dừng. Đang chờ chủ dự án gửi ảnh đứng `full.png`, tấm bộ phận `parts.png` (tạo bằng AI) và mô tả động tác, theo `art_src/hero_hellfire_samurai/rig2d/request/asset_request.md`. Sau đó: pilot 6 động tác trong bản sao, demo, duyệt rồi mới làm phần còn lại. Hiệu ứng kỹ năng: chủ dự án có thể gửi mô tả hoặc ảnh do AI tạo; làm thử một chiêu lớn trước để duyệt mức độ.
 - Lớp pixel hóa cho VFX (đã demo, chủ dự án chọn "để sau").
 - Âm thanh thật thay cho 48 âm tạm của samurai (`data/audio.json`, chuyển file bằng `tools/audio/to_wav.sh`).
 - Chữ trong UI đang viết thẳng trong code, chưa sẵn sàng dịch.

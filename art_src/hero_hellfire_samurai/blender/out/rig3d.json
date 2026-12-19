@@ -1,0 +1,129 @@
+{
+ "fps": 60,
+ "blade_bone": "katana",
+ "clips": {
+  "idle": {
+   "duration": 2.4,
+   "loop": true,
+   "hits": [],
+   "trail": []
+  },
+  "telegraph": {
+   "duration": 0.4,
+   "loop": false,
+   "hits": [],
+   "trail": []
+  },
+  "strike": {
+   "duration": 0.52,
+   "loop": false,
+   "hits": [
+    0.045,
+    0.17
+   ],
+   "trail": [
+    [
+     0.02,
+     0.1
+    ],
+    [
+     0.13,
+     0.22
+    ]
+   ],
+   "fx": [
+    "fx_trail_strike",
+    "fx_ember_strike"
+   ]
+  },
+  "skill_chain": {
+   "duration": 0.66,
+   "loop": false,
+   "hits": [
+    0.045,
+    0.15,
+    0.29
+   ],
+   "trail": [
+    [
+     0.02,
+     0.09
+    ],
+    [
+     0.115,
+     0.2
+    ],
+    [
+     0.25,
+     0.36
+    ]
+   ],
+   "fx": [
+    "fx_trail_skill_chain",
+    "fx_ember_skill_chain"
+   ],
+   "flame": [
+    [
+     0.0,
+     0.5
+    ],
+    [
+     0.24,
+     1.2
+    ],
+    [
+     0.36,
+     1.0
+    ],
+    [
+     0.66,
+     0.2
+    ]
+   ]
+  },
+  "parry": {
+   "duration": 0.62,
+   "loop": false,
+   "hits": [
+    0.05
+   ],
+   "trail": [],
+   "blend": 0.0,
+   "fx": [
+    "fx_ember_parry"
+   ],
+   "flame": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.1,
+     0.0
+    ],
+    [
+     0.3,
+     0.8
+    ],
+    [
+     0.62,
+     0.9
+    ]
+   ]
+  },
+  "parry_dodge": {
+   "duration": 0.4,
+   "loop": false,
+   "hits": [],
+   "trail": [],
+   "blend": 0.05
+  },
+  "hurt": {
+   "duration": 0.42,
+   "loop": false,
+   "hits": [],
+   "trail": [],
+   "blend": 0.03
+  }
+ }
+}

@@ -31,3 +31,7 @@ __pycache__/
 Thumbs.db
 .vscode/
 .idea/
+
+# Blender trial of the Hellfire Samurai (on hold): test renders and Blender's .blend1 backups
+art_src/hero_hellfire_samurai/blender/out/*/
+*.blend1

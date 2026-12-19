@@ -1,0 +1,96 @@
+# Danh sách icon của project
+
+Tổng cộng khoảng **54 icon**, chia làm 5 nhóm.
+
+Toàn bộ icon được cắt từ sheet `art_src/icons_hd/icon_sheet.png` bằng `art_src/icons_hd/run.sh`. Script bỏ khung đá và nền, chỉ giữ lại hình icon trên nền trong suốt. Icon là ảnh HD, hiển thị với filter `UiKit.ICON_FILTER` (linear + mipmap), không dùng nearest như phần UI pixel còn lại.
+
+## 1. Atlas icon UI — `assets/sprites/ui/home_icons.png` (32 icon, 96×96)
+
+Code lấy icon theo tên qua `UiKit.icon()` / `UiKit.icon_rect()` (`scenes/ui/UiKit.gd`, hằng `ICON_NAMES`). Atlas 602×602 px, 6 cột, padding 2 px, mỗi ô cách nhau 100 px (`ICON_SIZE` 96, `ICON_STEP` 100).
+
+| # | Tên | Mục đích |
+|---|---|---|
+| 1 | `coin` | Tiền Gold: chip trên top bar, giá Temper Blade, phần thưởng cuối expedition, hiệu ứng loot bay |
+| 2 | `gem` | Tiền Gems; ô AP trong HUD Karma; thẻ thưởng "gainAp" |
+| 3 | `key` | Chìa Standard/Golden (Golden được tô vàng); chip trên top bar, giá mở rương |
+| 4 | `gear` | Nút Settings trên top bar |
+| 5 | `gift` | Nút DAILY (phần thưởng đăng nhập) ở Home |
+| 6 | `scroll` | Nút QUESTS; nhiệm vụ chưa hoàn thành trong popup Quests |
+| 7 | `ad` | Nút FREE ADS, popup thưởng xem quảng cáo, mục quảng cáo trong Shop |
+| 8 | `bag` | Nút PACKS (IAP); tiêu đề INVENTORY; túi loot trong expedition |
+| 9 | `chest` | Nút AFK; rương thường trong Shop; kết quả mở rương |
+| 10 | `shop` | Tab SHOP ở thanh nav dưới; tiêu đề RELIQUARY |
+| 11 | `helmet` | Tab HERO; hero đã mở khoá trong Hero/Gear |
+| 12 | `torii` | Tab HOME (tab nổi ở giữa) |
+| 13 | `swords` | Tab MODES; tiêu đề TRIAL MODES; chỉ số PARRY; skill đánh nhiều hit |
+| 14 | `star` | Tab TALENTS; nút/thẻ Skill Tree; chỉ số CRIT; số blessing; icon mặc định của thẻ thưởng |
+| 15 | `skull` | Tag BOSS; thẻ DAILY BOSS; cạnh thanh HP của địch; skill phá giáp nặng |
+| 16 | `sword` | Slot WEAPON; chỉ số ATK; thẻ TEMPER BLADE; skill chém thường; nút mặc định của InfoCard |
+| 17 | `drop` | Tag POISON; skill hút máu hoặc tốn HP; thẻ thưởng lifesteal |
+| 18 | `fog` | Tag FOG (màn có sương) ở Home |
+| 19 | `heart` | Cạnh thanh HP của hero (đập theo nhịp khi máu thấp); chỉ số HP; thẻ thưởng máu/hồi máu |
+| 20 | `shield` | Chỉ số DEF; cạnh thanh Break của địch; skill buff/không gây sát thương |
+| 21 | `lock` | Hero chưa mở khoá |
+| 22 | `armor` | Slot ARMOR; tiêu đề EQUIPPED |
+| 23 | `ring` | Slot RING |
+| 24 | `talisman` | Slot TALISMAN |
+| 25 | `chest_gold` | Rương vàng trong Shop; popup rương AFK; thẻ ENDLESS ABYSS |
+| 26 | `bolt` | Chỉ số DODGE; skill xuyên giáp; thẻ thưởng breakMult |
+| 27 | `close` | Có trong atlas nhưng **chưa được dùng ở đâu** |
+| 28 | `check` | Ngày đã nhận trong Daily Login; nhiệm vụ đã xong |
+| 29 | `stone` | Tiền Upgrade Stones (phần thưởng expedition) |
+| 30 | `music` | Thanh trượt âm lượng nhạc trong Settings |
+| 31 | `sound` | Thanh trượt âm lượng hiệu ứng trong Settings |
+| 32 | `hourglass` | Bộ đếm lượt trong SkillDeck; thẻ thưởng tăng thời gian parry |
+
+Thứ tự icon trong atlas theo `UiKit.ICON_NAMES`. Riêng `chest_gold` không cắt từ sheet mà được tạo bằng cách tô vàng các đai sắt của `chest` (`gold.py`), vì quầng sáng vàng trong ô gốc không tách sạch được. Bộ icon pixel 24 px cũ vẫn còn nguồn trong `art_src/pixel-art-mcp/`, nhưng game không dùng nữa.
+
+## 2. Icon tiền tệ Hell Ember — `assets/sprites/items/`
+
+| Tên | Mục đích |
+|---|---|
+| `icon_hell_ember.png` (64×64) | Icon tĩnh của Hell Ember |
+| `icon_hell_ember_idle.png` (4 frame 64×64, bước 68 px, phát xuôi rồi ngược) | Icon động có lửa lập loè (`scenes/ui/EmberIcon.gd`): top bar, ví trong Skill Tree, `UiKit.currency_icon("hellEmber")` |
+
+## 3. Icon trang bị — `assets/sprites/items/eq_*.png` (16 icon, 128×128)
+
+Hiển thị trong ô đồ (`scenes/ui/ItemSlot.gd`) và kết quả mở rương ở Shop (`scenes/home/ShopLootboxTab.gd`). Tên file lấy theo `templateId` trong `data/equipment.json`.
+
+| File | Tên trong game | Slot | Độ hiếm |
+|---|---|---|---|
+| `eq_iron_katana` | Worn Iron Katana | WEAPON | Common |
+| `eq_grave_cleaver` | Grave-Iron Cleaver | WEAPON | Common |
+| `eq_oathbreaker_blade` | Oathbreaker's Edge | WEAPON | Rare |
+| `eq_crimson_reaper` | Crimson Eclipse Odachi | WEAPON | Epic |
+| `eq_tattered_haori` | Ashen Haori | ARMOR | Common |
+| `eq_penitent_shroud` | Penitent Shroud | ARMOR | Common |
+| `eq_crypt_plate` | Cryptwarden Brigandine | ARMOR | Rare |
+| `eq_sovereign_mail` | Cathedral Sovereign Mail | ARMOR | Epic |
+| `eq_bone_signet` | Bone Signet | RING | Common |
+| `eq_iron_band` | Rusted Duelist Band | RING | Common |
+| `eq_blood_loop` | Sanguine Loop | RING | Rare |
+| `eq_eclipse_band` | Eclipse Reflex Ring | RING | Epic |
+| `eq_ember_charm` | Ember Talisman | TALISMAN | Common |
+| `eq_ashen_rosary` | Ashen Rosary | TALISMAN | Common |
+| `eq_void_bell` | Bell of the Hollow | TALISMAN | Rare |
+| `eq_warden_seal` | Warden's Eclipse Seal | TALISMAN | Epic |
+
+## 4. Icon pause / dot / chevron — `assets/sprites/ui/` (64×64)
+
+Trước đây ba icon này được vẽ bằng code, giờ là file ảnh.
+
+| File | Ở đâu | Mục đích |
+|---|---|---|
+| `icon_pause.png` | `PauseMenu` (`UiKit.PAUSE_PATH`) | Nút tạm dừng trong trận |
+| `icon_dot.png` | `UiKit.dot_texture()` | Chấm thông báo trên `HomeIconButton` |
+| `icon_chevron.png` (hướng phải) | `UiKit.chevron(dir)`, hướng trái lật ảnh | Mũi tên trái/phải |
+
+## 5. Icon app
+
+- `assets/sprites/app_icon.png` (512×512) là icon app trong `project.godot` (`config/icon`).
+- `assets/sprites/app_icon_192.png` là `launcher_icons/main_192x192` của cả 3 preset Android. Các ô adaptive icon (foreground/background/monochrome) vẫn để trống.
+
+## Không tính vào danh sách
+
+- Frame 9-slice `ui_btn`, `ui_btn_hot`, `ui_btn_press`, `ui_chip`, `ui_nav_active`, `ui_panel` (khung nút/panel, không phải icon).
+- Các bản copy trong `art_src/vfx_demo/` (bản demo).
