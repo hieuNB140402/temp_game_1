@@ -1,7 +1,7 @@
 class_name HomeModals
 extends RefCounted
 ## Behaviour shared by the Home hub's dialogs: a dim backdrop that closes on tap, pop-in / pop-out motion,
-## the Settings content (music / effects sliders; the QA offline toggle only in builds with the "qa" feature)
+## the Settings content (music / effects sliders, the 30 / 60 fps choice; the QA offline toggle only in builds with the "qa" feature)
 ## and styling of the Settings / Packs dialogs.
 
 
@@ -32,9 +32,18 @@ static func setup(main: Control, settings: PanelContainer, iap: PanelContainer) 
 	vb.move_child(music, 1)
 	vb.add_child(sfx)
 	vb.move_child(sfx, 2)
+	var sm: Node = main.get_tree().root.get_node("SaveManager")
+	var opts: Array[String] = []
+	for f: int in FrameRate.CHOICES:
+		opts.append("%d FPS" % f)
+	var fps: Control = UiKit.choice_row("Frame rate", "bolt", opts, FrameRate.CHOICES.find(FrameRate.saved(sm.get("data") as Dictionary)),
+			"60 FPS is smoother but uses more battery.", func(i: int) -> void: FrameRate.choose(sm, FrameRate.CHOICES[i]))
+	fps.name = "FrameRateRow"
+	vb.add_child(fps)
+	vb.move_child(fps, 3)
 	var sep := HSeparator.new()
 	vb.add_child(sep)
-	vb.move_child(sep, 3)
+	vb.move_child(sep, 4)
 	(settings.get_node("VBox/OfflineToggle") as Control).visible = OS.has_feature("qa")
 	(settings.get_node("VBox/RestoreBtn") as Button).text = "Restore purchases"
 	for b: Button in [iap.get_node("VBox/StarterPackBtn"), iap.get_node("VBox/NoAdsBtn"), iap.get_node("VBox/VipSkipBtn"), iap.get_node("VBox/ChapterPassBtn")]:

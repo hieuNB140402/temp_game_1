@@ -220,7 +220,10 @@ func set_sfx_volume(value: float) -> void: sfx_volume = clampf(value, 0.0, 1.0)
 
 
 func save_volumes() -> void:
-	SaveManager.data["settings"] = {"musicVolume": snappedf(music_volume, 0.01), "sfxVolume": snappedf(sfx_volume, 0.01)}
+	var st: Dictionary = SaveManager.data.get("settings", {}) as Dictionary if SaveManager.data.get("settings", {}) is Dictionary else {}
+	st["musicVolume"] = snappedf(music_volume, 0.01)   # merged: the other settings (fps) stay
+	st["sfxVolume"] = snappedf(sfx_volume, 0.01)
+	SaveManager.data["settings"] = st
 	SaveManager.save_game()
 
 

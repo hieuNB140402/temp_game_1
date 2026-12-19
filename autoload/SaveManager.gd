@@ -15,6 +15,7 @@ var _last_tamper_detected: bool = false
 
 func _ready() -> void:
 	_ensure_loaded()
+	FrameRate.apply(data)   # the player's 30 / 60 fps cap (settings.fps)
 
 
 func _ensure_loaded() -> void:
@@ -95,7 +96,7 @@ func create_default_save(now_ts: int = -1) -> Dictionary:
 			"claimedWeeklyTiers": [], "boxAdHistory": {},
 			"upgradeReliefDayKey": "", "upgradeReliefUsedToday": 0,
 		},
-		"settings": {"musicVolume": 1.0, "sfxVolume": 1.0},
+		"settings": {"musicVolume": 1.0, "sfxVolume": 1.0, "fps": FrameRate.DEFAULT},
 		"monetization": {
 			"hasNoAds": false,
 			"hasVipSkipAds": false,

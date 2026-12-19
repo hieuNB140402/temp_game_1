@@ -138,6 +138,48 @@ static func slider_row(caption: String, icon_name: String, start: float, apply: 
 	return row
 
 
+## A labelled row of choice buttons with an icon (the picked one gold) and an optional note under it;
+## `apply(index)` runs when the player picks another one.
+static func choice_row(caption: String, icon_name: String, options: Array[String], picked: int, note: String, apply: Callable) -> Control:
+	var row := VBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", 14)
+	head.add_child(icon_rect(icon_name, 48))
+	var name_lbl := Label.new()
+	name_lbl.text = caption
+	name_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	UiTokens.style(name_lbl, "body")
+	head.add_child(name_lbl)
+	var buttons: Array[Button] = []
+	for i: int in options.size():
+		var b := Button.new()
+		b.text = options[i]
+		b.custom_minimum_size = Vector2(150.0, 96.0)   # the project's minimum touch size
+		b.focus_mode = Control.FOCUS_NONE
+		b.add_theme_font_size_override("font_size", 26)
+		buttons.append(b)
+		head.add_child(b)
+	var mark := func(sel: int) -> void:
+		for j: int in buttons.size():
+			buttons[j].theme_type_variation = "BtnGold" if j == sel else ""
+	mark.call(picked)
+	for i: int in buttons.size():
+		buttons[i].pressed.connect(func() -> void:
+			if buttons[i].theme_type_variation == "BtnGold":
+				return
+			mark.call(i)
+			apply.call(i))
+	row.add_child(head)
+	if note != "":
+		var note_lbl := Label.new()
+		note_lbl.text = note
+		note_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		UiTokens.style(note_lbl, "small", UiTokens.TEXT_MUTED)
+		row.add_child(note_lbl)
+	return row
+
+
 ## Old helper kept for the existing screens: sizes >= 44 get the gothic title face, the rest the body face.
 static func style_label(lbl: Label, size: int, col: Color, outline: int = 6) -> void:
 	lbl.add_theme_font_override("font", UiTokens.title_font() if size >= 44 else UiTokens.bold_font())

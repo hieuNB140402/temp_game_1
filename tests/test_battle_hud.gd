@@ -153,6 +153,20 @@ func _initialize() -> void:
 	chk("volumes are clamped to 0..1", am.sfx_volume == 1.0 and am.music_volume == 0.0)
 	am.set_music_volume(1.0); am.save_volumes()
 
+	# --- the frame-rate cap (settings.fps): 30 or 60, 30 by default; headless runs are never capped
+	chk("a fresh save runs at 30 fps", int((sm.data["settings"] as Dictionary).get("fps", 0)) == 30 and FrameRate.saved(sm.data) == 30)
+	chk("an old save gets 30 fps", FrameRate.saved(merged) == 30 and int((merged["settings"] as Dictionary).get("fps", 0)) == 30)
+	chk("only 30 or 60 are kept", FrameRate.sanitize(45) == 30 and FrameRate.sanitize("60") == 30 and FrameRate.sanitize(60.0) == 60 and FrameRate.saved({"settings": 3}) == 30)
+	FrameRate.choose(sm, 60)
+	chk("the choice is stored in the save", FrameRate.saved(sm.data) == 60)
+	am.save_volumes()
+	chk("saving the volumes keeps the frame rate", FrameRate.saved(sm.data) == 60 and (sm.data["settings"] as Dictionary).has("musicVolume"))
+	FrameRate.choose(sm, 30)
+	FrameRate.locked = 60
+	chk("the bot's lock wins over the player's rate", FrameRate.target(sm.data) == 60)
+	FrameRate.locked = 0
+	chk("headless runs are not capped", Engine.max_fps == 0 and FrameRate.target(sm.data) == 30)
+
 	# --- the clash zoom punch brings the camera back to where the layout put it (18:9 phones: 1080x2160)
 	var cam: Camera2D = sc.get_node("Camera2D") as Camera2D
 	cam.set_meta(&"home", Vector2(540.0, 1080.0)); cam.position = Vector2(540.0, 1080.0)

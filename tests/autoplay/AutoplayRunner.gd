@@ -28,6 +28,7 @@ func _ready() -> void:
 	await get_tree().process_frame
 	_bot = Bot.new(get_tree(), _seed)
 	_bot.setup_save()
+	FrameRate.lock(60, get_node("/root/SaveManager").get("data") as Dictionary)   # the budgets were set at 60 fps
 	_perf = PerfProbe.new()
 	_log.context = func() -> String: return " | ".join(_bot.recent)
 	get_tree().change_scene_to_file("res://scenes/home/MainHome.tscn")
