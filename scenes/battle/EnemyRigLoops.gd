@@ -1,11 +1,12 @@
 class_name EnemyRigLoops
 extends Node2D
-## Looping pixel sheets drawn on an enemy rig while a clip's fx param is up (rig.json meta "loops": [{"param", "sheet", "at"}]): Vaelor's
-## soul wisps circling his horns while he is stunned. `sheet` is an FxFlip effect (a full res:// folder), `at` a point of "fx_points"
+## Pixel sheets drawn on an enemy rig from a clip's fx param (rig.json meta "loops": [{"param", "sheet", "at", "loop"}]): with "loop"
+## (the default) the sheet loops while the param is up (Vaelor's soul wisps, the Gargoyle's stun stars); with "loop": false it plays once
+## each time the param rises and hides when done (the Gargoyle's hit spark and death dust). `sheet` is an FxFlip effect (a full res:// folder), `at` a point of "fx_points"
 ## (the sprite follows that joint). Inside the rig's SubViewport, so a sheet pixel is one art pixel (rig.json "grid" rig px), the same
 ## pixel as the body. A child of EnemyRigFx; drawn over the parts.
 
-var _loops: Array = []   # [param, AnimatedSprite2D]
+var _loops: Array = []   # [param, AnimatedSprite2D, loops, was up]
 
 
 func setup(rig: CutoutRig) -> void:
@@ -28,15 +29,24 @@ func setup(rig: CutoutRig) -> void:
 		spr.position = Vector2(float(p[1][0]), float(p[1][1]))
 		spr.z_index = 40
 		spr.visible = false
-		sf.set_animation_loop("default", true)
+		var looping: bool = bool(d.get("loop", true))
+		sf.set_animation_loop("default", looping)
+		if not looping: spr.animation_finished.connect(spr.hide)
 		joint.add_child(spr)
-		_loops.append([str(d.get("param", "")), spr])
+		_loops.append([str(d.get("param", "")), spr, looping, false])
 
 
 func apply(p: Dictionary) -> void:
 	for l: Array in _loops:
 		var spr: AnimatedSprite2D = l[1] as AnimatedSprite2D
 		var on: bool = float(p.get(str(l[0]), 0.0)) > 0.5
+		if not bool(l[2]):   # once on each rise
+			if on and not bool(l[3]):
+				spr.visible = true
+				spr.frame = 0
+				spr.play("default")
+			l[3] = on
+			continue
 		if on == spr.visible: continue
 		spr.visible = on
 		if on: spr.play("default")

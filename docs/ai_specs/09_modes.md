@@ -74,7 +74,8 @@ Opens after 1-10; free, unlimited runs; each run starts at floor 1. The Modes ta
 the deepest floor cleared) and `DESCEND`. Greed Dungeon was merged in (its Retreat is a milestone choice) and its card removed.
 
 - **Floors** (`AbyssRun`, `abyss` block): one fight per floor, hero state carried (as in expeditions). Every 5th floor is ELITE
-  (pool: Malvok, Vaelor), every 10th a BOSS (Choir Inquisitor, Cathedral Warden and Veyrath in turn); never the same enemy twice in a row. Stats:
+  (pool: Malvok, Vaelor), every 10th a BOSS (Choir Inquisitor, Cathedral Warden and Veyrath in turn), the others NORMAL (`pools.NORMAL`,
+  the Gargoyle among them since 2026-12-20); never the same enemy twice in a row. Stats:
   `statScale` = 1.25 + 0.05 per floor, capped at 2.6 (floor 28 on), ELITE x1.12; Mechanic Shields by floor and role.
   New rigged enemies join the pools by data.
 - **Ladder** (the difficulty grows by rules, not by stats): floor 6 Restless Dead (tempo 1.06), 11 a mutator from the pool,

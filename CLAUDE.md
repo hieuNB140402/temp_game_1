@@ -7,7 +7,7 @@ Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
   encryption, safe area). It also says which spec in `docs/ai_specs/` to read for each feature.
 - `.claude/rules/scene-files.md`: before hand-editing `.tscn`, `.tres`, `.uid`, `project.godot` or `export_presets.cfg`.
-- `PLAN.md`: every task done so far, with its DoD (the latest is Task 18.4).
+- `PLAN.md`: every task done so far, with its DoD (the latest is Task 18.5).
 - `docs/TODO.md`: what is still open, in Vietnamese.
 
 ## Working with the owner
@@ -90,8 +90,10 @@ Read before coding:
   built with `VEYRATH_EXTRA`; agent brief `art_src/enemy_veyrath/AGENT_BRIEF.md`).
   Vaelor (`art_src/enemy_vaelor/`): the kit's 19 cropped parts and skeleton_atlas.json; states in `vaelor_states.py`, skills in
   `rig/tools/wip/`, built with `VAELOR_EXTRA`; agent brief `art_src/enemy_vaelor/AGENT_BRIEF.md`.
+  The Gargoyle (`art_src/enemy_gargoyle/`): a 64 grid kit at G 6 (the hero's pixel); the kit's own clips converted by
+  `gargoyle_anims.py`, the attacks in `rig/tools/wip/attacks.py` (`GARGOYLE_EXTRA`).
 
-## State on 2026-12-20 (Vaelor committed in 0633ae3)
+## State on 2026-12-20 (Vaelor committed in 0633ae3; Gargoyle ported, not committed)
 
 **Done:**
 - The 64 x 64 samurai with all 12 skills, every one approved on its demo (PLAN Task 18.2).
@@ -100,6 +102,8 @@ Read before coding:
   (1-10, 2-5, 3-5; Warden +20%) and in the modes' boss lists.
 - Vaelor, Malvok's equal: from 1-6 on each elite node draws Malvok or Vaelor (`enemyPool`), the modes' elite pools; rig, 4 skills,
   temporary sounds (PLAN Task 18.4).
+- The Gargoyle, a normal enemy (the owner's 64x64 kit at the hero's x1.5): every normal node draws its old enemy or him 50/50,
+  and the modes' normal pools; 2 attacks, temporary sounds (PLAN Task 18.5).
 - Relics and all 7 endgame modes.
 - The 30 / 60 fps setting.
 - All suites pass, and the desktop bot is clean.

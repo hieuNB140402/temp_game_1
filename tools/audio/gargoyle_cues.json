@@ -1,0 +1,93 @@
+{
+ "_doc": "Sound cues of the Gargoyle (Crypt Sentinel): one file per id (id.wav / .m4a / .mp3 ...). tools/audio/wire_enemy_cues.py wire <folder> --manifest tools/audio/gargoyle_cues.json converts what is there and wires data/audio.json \"enemies\" (tools/audio/synth_gargoyle.py makes placeholder wavs for every cue). clips: rig clip -> ms from the clip's start (the blow is the clip's `hit`). event: a battle event of the enemy. priority 1 = core, 2 = optional.",
+ "enemy": "enemy_gargoyle",
+ "cues": [
+  {
+   "id": "garg_draw",
+   "clips": {
+    "atk_gthrust_1": [
+     120
+    ],
+    "atk_gcombo_1": [
+     120
+    ]
+   },
+   "priority": 2,
+   "moment": "Đâm, combo: rút dao, gồng người (0.12 s)",
+   "length": "0.5 s",
+   "feel": "đá cọ đá, cánh sột soạt, gầm gừ khẽ",
+   "volumeDb": -9.0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "garg_stab",
+   "clips": {
+    "atk_gthrust_1": [
+     660
+    ],
+    "atk_gcombo_1": [
+     620
+    ]
+   },
+   "priority": 1,
+   "moment": "Nhát đâm, rít ngắn trúng ngay lúc chạm",
+   "length": "0.3 s",
+   "feel": "vút nhanh, thép rít, cộc",
+   "volumeDb": -6.0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "garg_slash",
+   "clips": {
+    "atk_gcombo_2": [
+     577
+    ]
+   },
+   "priority": 1,
+   "moment": "Combo: quẹt chéo (0.56 s)",
+   "length": "0.35 s",
+   "feel": "vút chéo rộng, thép rít",
+   "volumeDb": -6.0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "garg_growl",
+   "event": "staggered",
+   "priority": 2,
+   "moment": "Bị choáng",
+   "length": "0.6 s",
+   "feel": "gầm khàn như đá nghiến",
+   "volumeDb": -8.0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "garg_shriek",
+   "clips": {
+    "defeated": [
+     40
+    ]
+   },
+   "priority": 2,
+   "moment": "Chết: thét khàn",
+   "length": "0.6 s",
+   "feel": "rít khàn, gãy",
+   "volumeDb": -7.0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "garg_crumble",
+   "clips": {
+    "defeated": [
+     1150,
+     1650
+    ]
+   },
+   "priority": 1,
+   "moment": "Ngã xuống đá rồi vỡ vụn thành bụi",
+   "length": "0.8 s",
+   "feel": "đá đổ, sỏi lăn, bụi",
+   "volumeDb": -6.0,
+   "pitchVariance": 0.04
+  }
+ ]
+}

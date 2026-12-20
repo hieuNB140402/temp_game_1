@@ -1038,6 +1038,42 @@
       "volumeDb": -7.0,
       "delayMs": 0,
       "pitchVariance": 0.03
+    },
+    "gargoyle_garg_draw": {
+      "file": "res://assets/audio/sfx/enemies/enemy_gargoyle/garg_draw.wav",
+      "volumeDb": -9.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "gargoyle_garg_stab": {
+      "file": "res://assets/audio/sfx/enemies/enemy_gargoyle/garg_stab.wav",
+      "volumeDb": -6.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "gargoyle_garg_slash": {
+      "file": "res://assets/audio/sfx/enemies/enemy_gargoyle/garg_slash.wav",
+      "volumeDb": -6.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "gargoyle_garg_growl": {
+      "file": "res://assets/audio/sfx/enemies/enemy_gargoyle/garg_growl.wav",
+      "volumeDb": -8.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "gargoyle_garg_shriek": {
+      "file": "res://assets/audio/sfx/enemies/enemy_gargoyle/garg_shriek.wav",
+      "volumeDb": -7.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "gargoyle_garg_crumble": {
+      "file": "res://assets/audio/sfx/enemies/enemy_gargoyle/garg_crumble.wav",
+      "volumeDb": -6.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
     }
   },
   "defaults": {
@@ -2265,6 +2301,68 @@
           "layers": [
             {
               "key": "vaelor_roar_daze",
+              "delayMs": 0
+            }
+          ]
+        }
+      }
+    },
+    "enemy_gargoyle": {
+      "clips": {
+        "atk_gthrust_1": {
+          "layers": [
+            {
+              "key": "gargoyle_garg_draw",
+              "delayMs": 120
+            },
+            {
+              "key": "gargoyle_garg_stab",
+              "delayMs": 660
+            }
+          ]
+        },
+        "atk_gcombo_1": {
+          "layers": [
+            {
+              "key": "gargoyle_garg_draw",
+              "delayMs": 120
+            },
+            {
+              "key": "gargoyle_garg_stab",
+              "delayMs": 620
+            }
+          ]
+        },
+        "atk_gcombo_2": {
+          "layers": [
+            {
+              "key": "gargoyle_garg_slash",
+              "delayMs": 577
+            }
+          ]
+        },
+        "defeated": {
+          "layers": [
+            {
+              "key": "gargoyle_garg_shriek",
+              "delayMs": 40
+            },
+            {
+              "key": "gargoyle_garg_crumble",
+              "delayMs": 1150
+            },
+            {
+              "key": "gargoyle_garg_crumble",
+              "delayMs": 1650
+            }
+          ]
+        }
+      },
+      "events": {
+        "staggered": {
+          "layers": [
+            {
+              "key": "gargoyle_garg_growl",
               "delayMs": 0
             }
           ]
