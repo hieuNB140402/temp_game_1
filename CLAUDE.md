@@ -91,7 +91,7 @@ Read before coding:
   Vaelor (`art_src/enemy_vaelor/`): the kit's 19 cropped parts and skeleton_atlas.json; states in `vaelor_states.py`, skills in
   `rig/tools/wip/`, built with `VAELOR_EXTRA`; agent brief `art_src/enemy_vaelor/AGENT_BRIEF.md`.
 
-## State on 2026-12-20 (Veyrath committed in dd7df36; Vaelor ported, not committed)
+## State on 2026-12-20 (Vaelor committed in 0633ae3)
 
 **Done:**
 - The 64 x 64 samurai with all 12 skills, every one approved on its demo (PLAN Task 18.2).
