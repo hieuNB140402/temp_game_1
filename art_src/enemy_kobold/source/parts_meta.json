@@ -1,0 +1,317 @@
+{
+  "tail": {
+    "z": 0,
+    "crop_box": [
+      39,
+      42,
+      60,
+      56
+    ],
+    "size": [
+      21,
+      14
+    ],
+    "pivot_canvas": [
+      46.0,
+      52.0
+    ],
+    "pivot_local": [
+      7.0,
+      10.0
+    ]
+  },
+  "foot_back": {
+    "z": 1,
+    "crop_box": [
+      19,
+      52,
+      29,
+      60
+    ],
+    "size": [
+      10,
+      8
+    ],
+    "pivot_canvas": [
+      25.0,
+      56.0
+    ],
+    "pivot_local": [
+      6.0,
+      4.0
+    ]
+  },
+  "foot_front": {
+    "z": 2,
+    "crop_box": [
+      38,
+      52,
+      48,
+      62
+    ],
+    "size": [
+      10,
+      10
+    ],
+    "pivot_canvas": [
+      43.0,
+      56.0
+    ],
+    "pivot_local": [
+      5.0,
+      4.0
+    ]
+  },
+  "robe_lower": {
+    "z": 3,
+    "crop_box": [
+      22,
+      36,
+      48,
+      58
+    ],
+    "size": [
+      26,
+      22
+    ],
+    "pivot_canvas": [
+      33.0,
+      38.0
+    ],
+    "pivot_local": [
+      11.0,
+      2.0
+    ]
+  },
+  "tabard": {
+    "z": 4,
+    "crop_box": [
+      27,
+      37,
+      36,
+      54
+    ],
+    "size": [
+      9,
+      17
+    ],
+    "pivot_canvas": [
+      31.0,
+      39.0
+    ],
+    "pivot_local": [
+      4.0,
+      2.0
+    ]
+  },
+  "arm_back": {
+    "z": 5,
+    "crop_box": [
+      14,
+      26,
+      30,
+      43
+    ],
+    "size": [
+      16,
+      17
+    ],
+    "pivot_canvas": [
+      26.0,
+      30.0
+    ],
+    "pivot_local": [
+      12.0,
+      4.0
+    ]
+  },
+  "staff": {
+    "z": 6,
+    "crop_box": [
+      5,
+      9,
+      18,
+      59
+    ],
+    "size": [
+      13,
+      50
+    ],
+    "pivot_canvas": [
+      12.5,
+      32.5
+    ],
+    "pivot_local": [
+      7.5,
+      23.5
+    ]
+  },
+  "staff_flame": {
+    "z": 7,
+    "crop_box": [
+      5,
+      1,
+      15,
+      17
+    ],
+    "size": [
+      10,
+      16
+    ],
+    "pivot_canvas": [
+      10.0,
+      14.0
+    ],
+    "pivot_local": [
+      5.0,
+      13.0
+    ]
+  },
+  "hand_back_fingers": {
+    "z": 8,
+    "crop_box": [
+      9,
+      30,
+      16,
+      37
+    ],
+    "size": [
+      7,
+      7
+    ],
+    "pivot_canvas": [
+      13.0,
+      32.5
+    ],
+    "pivot_local": [
+      4.0,
+      2.5
+    ]
+  },
+  "torso": {
+    "z": 9,
+    "crop_box": [
+      23,
+      24,
+      41,
+      39
+    ],
+    "size": [
+      18,
+      15
+    ],
+    "pivot_canvas": [
+      33.0,
+      37.0
+    ],
+    "pivot_local": [
+      10.0,
+      13.0
+    ]
+  },
+  "hand_front": {
+    "z": 10,
+    "crop_box": [
+      43,
+      37,
+      52,
+      46
+    ],
+    "size": [
+      9,
+      9
+    ],
+    "pivot_canvas": [
+      45.5,
+      39.0
+    ],
+    "pivot_local": [
+      2.5,
+      2.0
+    ]
+  },
+  "arm_front": {
+    "z": 11,
+    "crop_box": [
+      37,
+      22,
+      52,
+      39
+    ],
+    "size": [
+      15,
+      17
+    ],
+    "pivot_canvas": [
+      41.0,
+      26.0
+    ],
+    "pivot_local": [
+      4.0,
+      4.0
+    ]
+  },
+  "head_crest": {
+    "z": 12,
+    "crop_box": [
+      30,
+      2,
+      45,
+      16
+    ],
+    "size": [
+      15,
+      14
+    ],
+    "pivot_canvas": [
+      35.0,
+      10.0
+    ],
+    "pivot_local": [
+      5.0,
+      8.0
+    ]
+  },
+  "head": {
+    "z": 13,
+    "crop_box": [
+      21,
+      4,
+      43,
+      25
+    ],
+    "size": [
+      22,
+      21
+    ],
+    "pivot_canvas": [
+      32.0,
+      21.0
+    ],
+    "pivot_local": [
+      11.0,
+      17.0
+    ]
+  },
+  "hood_collar": {
+    "z": 14,
+    "crop_box": [
+      23,
+      20,
+      47,
+      30
+    ],
+    "size": [
+      24,
+      10
+    ],
+    "pivot_canvas": [
+      33.0,
+      24.0
+    ],
+    "pivot_local": [
+      10.0,
+      4.0
+    ]
+  }
+}

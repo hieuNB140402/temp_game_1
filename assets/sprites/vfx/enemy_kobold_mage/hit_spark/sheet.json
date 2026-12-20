@@ -1,0 +1,46 @@
+{
+ "frames": [
+  {
+   "filename": "hit_spark 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 20,
+    "h": 20
+   },
+   "duration": 62
+  },
+  {
+   "filename": "hit_spark 1",
+   "frame": {
+    "x": 20,
+    "y": 0,
+    "w": 20,
+    "h": 20
+   },
+   "duration": 62
+  },
+  {
+   "filename": "hit_spark 2",
+   "frame": {
+    "x": 40,
+    "y": 0,
+    "w": 20,
+    "h": 20
+   },
+   "duration": 62
+  }
+ ],
+ "meta": {
+  "image": "sheet.png",
+  "size": {
+   "w": 60,
+   "h": 20
+  },
+  "loop": false,
+  "pivot": [
+   9.5,
+   9.5
+  ]
+ }
+}

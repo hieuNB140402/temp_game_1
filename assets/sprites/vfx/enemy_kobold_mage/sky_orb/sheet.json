@@ -1,0 +1,56 @@
+{
+ "frames": [
+  {
+   "filename": "sky_orb 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 32,
+    "h": 32
+   },
+   "duration": 83
+  },
+  {
+   "filename": "sky_orb 1",
+   "frame": {
+    "x": 32,
+    "y": 0,
+    "w": 32,
+    "h": 32
+   },
+   "duration": 83
+  },
+  {
+   "filename": "sky_orb 2",
+   "frame": {
+    "x": 64,
+    "y": 0,
+    "w": 32,
+    "h": 32
+   },
+   "duration": 83
+  },
+  {
+   "filename": "sky_orb 3",
+   "frame": {
+    "x": 96,
+    "y": 0,
+    "w": 32,
+    "h": 32
+   },
+   "duration": 83
+  }
+ ],
+ "meta": {
+  "image": "sheet.png",
+  "size": {
+   "w": 128,
+   "h": 32
+  },
+  "loop": true,
+  "pivot": [
+   15.5,
+   15.5
+  ]
+ }
+}

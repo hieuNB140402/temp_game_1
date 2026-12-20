@@ -203,8 +203,8 @@
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_obsidian_arbalest",
-          "enemyPool": ["enemy_obsidian_arbalest", "enemy_gargoyle"],
+          "enemyId": "enemy_kobold_mage",
+          "enemyPool": ["enemy_kobold_mage", "enemy_gargoyle"],
           "statScale": 1.17,
           "shieldLayers": 0
         },
@@ -257,8 +257,8 @@
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_obsidian_arbalest",
-          "enemyPool": ["enemy_obsidian_arbalest", "enemy_gargoyle"],
+          "enemyId": "enemy_kobold_mage",
+          "enemyPool": ["enemy_kobold_mage", "enemy_gargoyle"],
           "statScale": 1.25,
           "shieldLayers": 0
         },
@@ -309,7 +309,7 @@
       "recommendedPower": 340,
       "waves": [
         "enemy_hollow_footman",
-        "enemy_obsidian_arbalest"
+        "enemy_kobold_mage"
       ],
       "rewards": {
         "gold": 320,
@@ -372,7 +372,7 @@
       "recommendedPower": 390,
       "waves": [
         "enemy_iron_flagellant",
-        "enemy_obsidian_arbalest"
+        "enemy_kobold_mage"
       ],
       "rewards": {
         "gold": 370,
@@ -498,7 +498,7 @@
       "isBoss": false,
       "recommendedPower": 500,
       "waves": [
-        "enemy_obsidian_arbalest",
+        "enemy_kobold_mage",
         "enemy_iron_flagellant",
         "enemy_plague_acolyte"
       ],
@@ -526,8 +526,8 @@
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_obsidian_arbalest",
-          "enemyPool": ["enemy_obsidian_arbalest", "enemy_gargoyle"],
+          "enemyId": "enemy_kobold_mage",
+          "enemyPool": ["enemy_kobold_mage", "enemy_gargoyle"],
           "statScale": 1.57,
           "shieldLayers": 0
         },
@@ -563,7 +563,7 @@
       "recommendedPower": 580,
       "waves": [
         "enemy_iron_flagellant",
-        "enemy_obsidian_arbalest",
+        "enemy_kobold_mage",
         "enemy_cathedral_warden"
       ],
       "rewards": {
@@ -584,8 +584,8 @@
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_obsidian_arbalest",
-          "enemyPool": ["enemy_obsidian_arbalest", "enemy_gargoyle"],
+          "enemyId": "enemy_kobold_mage",
+          "enemyPool": ["enemy_kobold_mage", "enemy_gargoyle"],
           "statScale": 1.65,
           "shieldLayers": 0
         },
@@ -652,8 +652,8 @@
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_obsidian_arbalest",
-          "enemyPool": ["enemy_obsidian_arbalest", "enemy_gargoyle"],
+          "enemyId": "enemy_kobold_mage",
+          "enemyPool": ["enemy_kobold_mage", "enemy_gargoyle"],
           "statScale": 1.38,
           "shieldLayers": 0
         },
@@ -702,15 +702,15 @@
       "mutator": "POISON_MIASMA",
       "recommendedPower": 700,
       "waves": [
-        "enemy_obsidian_arbalest",
+        "enemy_kobold_mage",
         "enemy_choir_inquisitor"
       ],
       "nodes": [
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_obsidian_arbalest",
-          "enemyPool": ["enemy_obsidian_arbalest", "enemy_gargoyle"],
+          "enemyId": "enemy_kobold_mage",
+          "enemyPool": ["enemy_kobold_mage", "enemy_gargoyle"],
           "statScale": 1.46,
           "shieldLayers": 0
         },
@@ -729,7 +729,8 @@
         {
           "type": "BATTLE",
           "role": "ELITE",
-          "enemyId": "enemy_obsidian_arbalest",
+          "enemyId": "enemy_malvok",
+          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
           "statScale": 1.68,
           "shieldLayers": 3
         },
@@ -858,7 +859,8 @@
         {
           "type": "BATTLE",
           "role": "ELITE",
-          "enemyId": "enemy_obsidian_arbalest",
+          "enemyId": "enemy_malvok",
+          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
           "statScale": 1.86,
           "shieldLayers": 3
         },
@@ -968,15 +970,15 @@
       "mutator": "BLIND_FOG",
       "recommendedPower": 900,
       "waves": [
-        "enemy_obsidian_arbalest",
+        "enemy_kobold_mage",
         "enemy_cathedral_warden"
       ],
       "nodes": [
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_obsidian_arbalest",
-          "enemyPool": ["enemy_obsidian_arbalest", "enemy_gargoyle"],
+          "enemyId": "enemy_kobold_mage",
+          "enemyPool": ["enemy_kobold_mage", "enemy_gargoyle"],
           "statScale": 1.73,
           "shieldLayers": 0
         },
@@ -1060,7 +1062,8 @@
         {
           "type": "BATTLE",
           "role": "ELITE",
-          "enemyId": "enemy_obsidian_arbalest",
+          "enemyId": "enemy_malvok",
+          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
           "statScale": 2.08,
           "shieldLayers": 3
         },
@@ -1189,7 +1192,8 @@
         {
           "type": "BATTLE",
           "role": "ELITE",
-          "enemyId": "enemy_obsidian_arbalest",
+          "enemyId": "enemy_malvok",
+          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
           "statScale": 2.27,
           "shieldLayers": 3
         },
@@ -1241,8 +1245,8 @@
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_obsidian_arbalest",
-          "enemyPool": ["enemy_obsidian_arbalest", "enemy_gargoyle"],
+          "enemyId": "enemy_kobold_mage",
+          "enemyPool": ["enemy_kobold_mage", "enemy_gargoyle"],
           "statScale": 2.05,
           "shieldLayers": 0
         },

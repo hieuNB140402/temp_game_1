@@ -1,0 +1,46 @@
+{
+ "frames": [
+  {
+   "filename": "dust_puff 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 18,
+    "h": 12
+   },
+   "duration": 100
+  },
+  {
+   "filename": "dust_puff 1",
+   "frame": {
+    "x": 18,
+    "y": 0,
+    "w": 18,
+    "h": 12
+   },
+   "duration": 100
+  },
+  {
+   "filename": "dust_puff 2",
+   "frame": {
+    "x": 36,
+    "y": 0,
+    "w": 18,
+    "h": 12
+   },
+   "duration": 100
+  }
+ ],
+ "meta": {
+  "image": "sheet.png",
+  "size": {
+   "w": 54,
+   "h": 12
+  },
+  "loop": false,
+  "pivot": [
+   8.5,
+   10.0
+  ]
+ }
+}

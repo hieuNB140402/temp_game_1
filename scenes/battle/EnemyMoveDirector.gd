@@ -14,7 +14,8 @@ extends Node
 ## hit "fx": [{"id", "at", "t", "dx", "dy", "rot", "flip", "px", "additive", "speed"}]: pixel sheets (FxFlip; an enemy's own are full res:// folders)
 ## played `t` s from the hit's impact (negative: before it) whatever the defence, at "hero_chest" (default), "hero_ground" or a rig point.
 ## An entry with "flare": colour (and "size") is a cross glint there instead (VfxKit.flare: a blade catching the light); "shake": [px, s] shakes the screen
-## (with "stop": s, a hit-stop as well: Vaelor's Trảm Trọng Lực).
+## (with "stop": s, a hit-stop as well: Vaelor's Trảm Trọng Lực). A projectile (the Kobold Mage's fireballs): "to" (a place as "at") + "travel" (s)
+## carries the sheet there, "aim" turns it along its flight (the sheet drawn flying left), "loop" + "life" (s) keep a looping sheet that long.
 
 const DASH_SEC: float = 0.16
 const HOME_AFTER_SEC: float = 0.45   # the hero's hop clear of the reaction (_on_defense) plays out before he steps home through the shadows
@@ -47,12 +48,13 @@ func begin() -> bool:
 	for i: int in range(hits.size()):
 		var hit: Dictionary = hits[i] as Dictionary
 		var clip: String = str(hit.get("clip", atk.get("clip", "") if i == 0 else ""))
-		if clip.is_empty() or not rv.rig.has_anim(clip): continue
-		any = true
-		var at: float = (hold + float(hit.get("impactTimeMs", 0))) / 1000.0 - rv.hit_time(clip) / spd
-		if at <= 0.005: hud.enemy_actor.play_clip(clip, spd)
-		else: get_tree().create_timer(at).timeout.connect(_start.bind(_serial, i, clip, spd))
-		for fx: Variant in hit.get("fx", []):
+		if not clip.is_empty() and rv.rig.has_anim(clip):
+			any = true
+			var at: float = (hold + float(hit.get("impactTimeMs", 0))) / 1000.0 - rv.hit_time(clip) / spd
+			if at <= 0.005: hud.enemy_actor.play_clip(clip, spd)
+			else: get_tree().create_timer(at).timeout.connect(_start.bind(_serial, i, clip, spd))
+		elif i == 0: continue   # no clip for the attack: the generic telegraph pose, no rig effects
+		for fx: Variant in hit.get("fx", []):   # a later hit inside one long clip (the Kobold Mage's volley) still has its own effects
 			var t_fx: float = (hold + float(hit.get("impactTimeMs", 0))) / 1000.0 + float((fx as Dictionary).get("t", 0.0)) / spd
 			get_tree().create_timer(maxf(0.01, t_fx)).timeout.connect(_fx.bind(_serial, i, fx as Dictionary))
 		var wave: float = float(hit.get("waveMs", 0)) / 1000.0 / spd
@@ -80,8 +82,23 @@ func _fx(serial: int, idx: int, d: Dictionary) -> void:
 	pos += Vector2(float(d.get("dx", 0.0)), float(d.get("dy", 0.0)))
 	if d.has("shake"): EnemyFxKit.shake(hud, float((d["shake"] as Array)[0]), float((d["shake"] as Array)[1]), float(d.get("stop", 0.0)))   # "stop": a hit-stop (s)
 	if d.has("flare"): VfxKit.flare(hud.enemy_actor.get_parent(), pos, HudCues.FOG if hud.fsm.mech.blind < 1.0 else Color(str(d["flare"])), float(d.get("size", 80.0)), 0.35, deg_to_rad(float(d.get("rot", 20.0))))
-	if d.has("id"): FxFlip.play(hud.enemy_actor.get_parent(), str(d["id"]), pos,
-			{"px": float(d.get("px", 3.3)), "rot": float(d.get("rot", 0.0)), "flip_x": bool(d.get("flip", false)), "additive": bool(d.get("additive", false)), "z": 34, "speed": float(d.get("speed", 1.0))})
+	if not d.has("id"): return
+	var opts: Dictionary = {"px": float(d.get("px", 3.3)), "rot": float(d.get("rot", 0.0)), "flip_x": bool(d.get("flip", false)), "additive": bool(d.get("additive", false)), "z": 34, "speed": float(d.get("speed", 1.0))}
+	if d.has("to"):   # a projectile: from `at` to `to` in `travel` s
+		var to: Vector2 = _place(str(d["to"])) + Vector2(float(d.get("to_dx", 0.0)), float(d.get("to_dy", 0.0)))
+		opts["to"] = to
+		opts["travel"] = float(d.get("travel", 0.3))
+		if bool(d.get("aim", false)): opts["rot"] = rad_to_deg((to - pos).angle()) - 180.0
+	if bool(d.get("loop", false)):
+		opts["loop"] = true
+		opts["life"] = float(d.get("life", 0.5))
+	FxFlip.play(hud.enemy_actor.get_parent(), str(d["id"]), pos, opts)
+
+
+func _place(at: String) -> Vector2:
+	var hero: UnitActor = hud.hero_actor
+	if at.begins_with("hero"): return hero.global_position + (Vector2(0.0, -190.0) if at == "hero_chest" else Vector2.ZERO)
+	return hud.enemy_actor.rig_view().point_world(at)
 
 
 func _start(serial: int, idx: int, clip: String, spd: float) -> void:

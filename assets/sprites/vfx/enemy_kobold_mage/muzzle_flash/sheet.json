@@ -1,0 +1,46 @@
+{
+ "frames": [
+  {
+   "filename": "muzzle_flash 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 22,
+    "h": 22
+   },
+   "duration": 62
+  },
+  {
+   "filename": "muzzle_flash 1",
+   "frame": {
+    "x": 22,
+    "y": 0,
+    "w": 22,
+    "h": 22
+   },
+   "duration": 62
+  },
+  {
+   "filename": "muzzle_flash 2",
+   "frame": {
+    "x": 44,
+    "y": 0,
+    "w": 22,
+    "h": 22
+   },
+   "duration": 62
+  }
+ ],
+ "meta": {
+  "image": "sheet.png",
+  "size": {
+   "w": 66,
+   "h": 22
+  },
+  "loop": false,
+  "pivot": [
+   10.5,
+   10.5
+  ]
+ }
+}

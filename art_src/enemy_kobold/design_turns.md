@@ -1,0 +1,32 @@
+# Kobold Mage: hồ sơ theo lượt
+
+Bộ dữ liệu của chủ dự án: `~/Downloads/kobold_mage_rig/` (chép dữ liệu, không chép script, vào `source/`): 64x64, 15 bộ phận đã vẽ bù
+(`parts_aligned_64x64/`), 4 biểu cảm mắt (`overlays/`), khung xương 17 xương / 16 slot với 6 clip (`data/kobold_mage_skeleton.json`,
+khoá x / y / rot theo thời gian, quay mặt sang trái), 45 khung hiệu ứng (`vfx/`, tâm trong `vfx_meta.json`).
+
+## Quyết định của chủ dự án (2026-12-20)
+
+- Quái thường đánh từ xa (không phải boss), cỡ 64x64 phóng x1.5 như hero (G 6, hiển thị 0.8271: 4.96 pt một ô).
+- Thay Obsidian Arbalest (quái bắn nỏ cũ, vẽ tạm): 8 nút thường của nó thành Kobold Mage hoặc Gargoyle (50/50); 4 nút Elite của nó
+  (2-2, 2-4, 3-2, 3-4) bốc Malvok hoặc Vaelor; trong các chế độ Kobold thay chỗ nó. Arbalest bị xóa khỏi dữ liệu và asset.
+- Câu "đưa tổng số quái thường lên 4": chủ dự án bảo bỏ qua.
+- Chỉ số tạm "pháp sư mỏng": 220 máu, 42 công, 10 thủ, Break 100. Đứng tại chỗ bắn, không lao tới.
+  - Cầu lửa đơn (attack_1hit của gói): 1.0x, đỡ và né được.
+  - Mưa cầu lửa (attack_3hit: gọi cầu lửa lên trời rồi bắn 3 phát): 0.6x, 0.6x (đỡ và né được), 1.0x phát lớn cuối chỉ né.
+- Duyệt 2 đợt: đợt 1 rig, đứng thở, trúng đòn, choáng, chết; đợt 2 hai đòn bắn.
+
+## Đợt 1 (duyệt 2026-12-20)
+
+Rig `rig/tools/build_kobold.py` (19 phần: 15 bộ phận + khớp mắt + 4 biểu cảm mắt ẩn sẵn; khớp ảnh gốc 0 px), `kobold_anims.py` (clip của gói
+kéo chậm: đứng thở x1.5, trúng đòn x1.05, choáng x1.7, chết x1.6 rồi cháy thành tro; thân nâng khỏi sàn, đuôi gập, gậy rơi tự nâng; mắt
+đổi bằng scale track), ngọn lửa gậy là sheet của gói lặp ở đầu gậy (EnemyRigLoops "flame", tắt khi chết), hiệu ứng `export_vfx.py`
+(13 chuỗi của gói). Demo `build/demo/kobold_dot1/`.
+
+## Đợt 2 (duyệt 2026-12-20)
+
+`rig/tools/wip/attacks.py` (KOBOLD_EXTRA): `atk_kfire_1` (attack_1hit của gói: tụ lửa, khựng 0.12 s, đâm gậy phóng ở 0.62 s, trúng 0.95 s)
+và `atk_kvolley_1` (attack_3hit: cầu lửa lên trời 0.55 s, quả cầu treo từ 0.85 s ở điểm "sky", 3 phát trúng 1.5 / 1.95 / 2.45 s); lửa gậy
+đổi sang lửa tụ (`charge`) lúc tụ. Dữ liệu `atk_kobold_fireball` (1 nhát 1.0x, đỡ và né) và `atk_kobold_volley` (0.6x, 0.6x đỡ và né, 1.0x
+chỉ né), "approach": "none". EnemyMoveDirector: hiệu ứng của nhát có `to` + `travel` bay như đạn (`aim` xoay theo đường bay, `loop` +
+`life`), và nhát sau trong cùng một clip dài vẫn phát hiệu ứng của nó. Âm tạm `tools/audio/kobold_cues.json` + `synth_kobold.py` (8 âm).
+Demo `build/demo/kobold_dot2/`.

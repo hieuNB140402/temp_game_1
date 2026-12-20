@@ -93,7 +93,8 @@ Read before coding:
   `rig/tools/wip/`, built with `VAELOR_EXTRA`; agent brief `art_src/enemy_vaelor/AGENT_BRIEF.md`.
   The Gargoyle (`art_src/enemy_gargoyle/`): a 64 grid kit at G 6 (the hero's pixel); the kit's own clips converted by
   `gargoyle_anims.py`, the attacks in `rig/tools/wip/attacks.py` (`GARGOYLE_EXTRA`). The Gargoyle Spearman
-  (`art_src/enemy_spearman/`) is built the same way (`spearman_anims.py`, `SPEARMAN_EXTRA`). New 64 grid normals gradually replace
+  (`art_src/enemy_spearman/`) is built the same way (`spearman_anims.py`, `SPEARMAN_EXTRA`), and the Kobold Mage (`art_src/enemy_kobold/`:
+  `kobold_anims.py`, `KOBOLD_EXTRA`; a caster that stays put, its fireballs are hit effects with `to` / `travel`). New 64 grid normals gradually replace
   the old rough pixel enemies: each takes over an old one's nodes.
 
 ## State on 2026-12-20 (Aldric Veyr committed in 71769c6)
@@ -112,6 +113,9 @@ Read before coding:
 - Aldric Veyr, the Eclipse Bastion, a second playable hero (the owner's 64x64 kit at x1.5), picked on the Hero tab, free for
   now: the Bastion mechanic (NL = AP; Armor Break, Bleed, Weak, Shield, Atk Up, Counter), 12 skills on a 4-branch tree, the
   ultimate Phán Quyết Thành Lũy, temporary sounds; temp stats, nothing simmed yet (PLAN Task 18.7, `art_src/hero_aldric/`).
+- The Kobold Mage, a ranged normal enemy (the owner's 64x64 kit at x1.5) that fires from where it stands: it took the Obsidian
+  Arbalest's place (8 normal nodes drawing it or the Gargoyle; the Arbalest removed, its 4 elite nodes draw Malvok or Vaelor);
+  2 attacks, temporary sounds (PLAN Task 18.8).
 - Relics and all 7 endgame modes.
 - The 30 / 60 fps setting.
 - All suites pass, and the desktop bot is clean.

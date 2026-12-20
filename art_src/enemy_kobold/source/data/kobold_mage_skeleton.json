@@ -1,0 +1,3814 @@
+{
+  "format": "godot_2d_skeleton_rig_v1",
+  "meta": {
+    "name": "kobold_mage",
+    "atlas_json": "../atlas/kobold_mage_atlas.json",
+    "atlas_texture": "../atlas/kobold_mage_atlas.png",
+    "facing": "left",
+    "coordinate_system": "godot_2d_y_down_deg_cw",
+    "pixels_per_unit": 1,
+    "recommended_scale": 1.0,
+    "ground_origin_canvas": {
+      "x": 32.0,
+      "y": 60.0
+    },
+    "hitbox": {
+      "x": -14,
+      "y": -56,
+      "w": 30,
+      "h": 56
+    },
+    "target_preview_offset": {
+      "x": -118,
+      "y": -32
+    }
+  },
+  "bones": [
+    {
+      "name": "root",
+      "parent": null,
+      "rest": {
+        "x": 0.0,
+        "y": 0.0,
+        "rot": 0.0,
+        "sx": 1.0,
+        "sy": 1.0
+      }
+    },
+    {
+      "name": "foot_back",
+      "parent": "root",
+      "rest": {
+        "x": -7.0,
+        "y": -4.0,
+        "rot": 0.0,
+        "sx": 1.0,
+        "sy": 1.0
+      }
+    },
+    {
+      "name": "foot_front",
+      "parent": "root",
+      "rest": {
+        "x": 11.0,
+        "y": -4.0,
+        "rot": 0.0,
+        "sx": 1.0,
+        "sy": 1.0
+      }
+    },
+    {
+      "name": "hip",
+      "parent": "root",
+      "rest": {
+        "x": 1.0,
+        "y": -22.0,
+        "rot": 0.0,
+        "sx": 1.0,
+        "sy": 1.0
+      }
+    },
+    {
+      "name": "tail",
+      "parent": "hip",
+      "rest": {
+        "x": 13.0,
+        "y": 14.0,
+        "rot": 0.0,
+        "sx": 1.0,
+        "sy": 1.0
+      }
+    },
+    {
+      "name": "tabard",
+      "parent": "hip",
+      "rest": {
+        "x": -2.0,
+        "y": 1.0,
+        "rot": 0.0,
+        "sx": 1.0,
+        "sy": 1.0
+      }
+    },
+    {
+      "name": "torso",
+      "parent": "hip",
+      "rest": {
+        "x": 0.0,
+        "y": -1.0,
+        "rot": 0.0,
+        "sx": 1.0,
+        "sy": 1.0
+      }
+    },
+    {
+      "name": "hood_collar",
+      "parent": "torso",
+      "rest": {
+        "x": 0.0,
+        "y": -13.0,
+        "rot": 0.0,
+        "sx": 1.0,
+        "sy": 1.0
+      }
+    },
+    {
+      "name": "head",
+      "parent": "torso",
+      "rest": {
+        "x": -1.0,
+        "y": -16.0,
+        "rot": 0.0,
+        "sx": 1.0,
+        "sy": 1.0
+      }
+    },
+    {
+      "name": "head_crest",
+      "parent": "head",
+      "rest": {
+        "x": 3.0,
+        "y": -11.0,
+        "rot": 0.0,
+        "sx": 1.0,
+        "sy": 1.0
+      }
+    },
+    {
+      "name": "eye_overlay",
+      "parent": "head",
+      "rest": {
+        "x": -3.0,
+        "y": -8.0,
+        "rot": 0.0,
+        "sx": 1.0,
+        "sy": 1.0
+      }
+    },
+    {
+      "name": "arm_front",
+      "parent": "torso",
+      "rest": {
+        "x": 8.0,
+        "y": -11.0,
+        "rot": 0.0,
+        "sx": 1.0,
+        "sy": 1.0
+      }
+    },
+    {
+      "name": "hand_front",
+      "parent": "arm_front",
+      "rest": {
+        "x": 4.5,
+        "y": 13.0,
+        "rot": 0.0,
+        "sx": 1.0,
+        "sy": 1.0
+      }
+    },
+    {
+      "name": "arm_back",
+      "parent": "torso",
+      "rest": {
+        "x": -7.0,
+        "y": -7.0,
+        "rot": 0.0,
+        "sx": 1.0,
+        "sy": 1.0
+      }
+    },
+    {
+      "name": "staff_grip",
+      "parent": "arm_back",
+      "rest": {
+        "x": -13.5,
+        "y": 2.5,
+        "rot": 0.0,
+        "sx": 1.0,
+        "sy": 1.0
+      }
+    },
+    {
+      "name": "staff",
+      "parent": "staff_grip",
+      "rest": {
+        "x": 0.0,
+        "y": 0.0,
+        "rot": 0.0,
+        "sx": 1.0,
+        "sy": 1.0
+      }
+    },
+    {
+      "name": "staff_tip",
+      "parent": "staff",
+      "rest": {
+        "x": -2.5,
+        "y": -18.5,
+        "rot": 0.0,
+        "sx": 1.0,
+        "sy": 1.0
+      }
+    }
+  ],
+  "slots": [
+    {
+      "name": "tail",
+      "bone": "tail",
+      "z": 0,
+      "attachment": "part/tail"
+    },
+    {
+      "name": "foot_back",
+      "bone": "foot_back",
+      "z": 1,
+      "attachment": "part/foot_back"
+    },
+    {
+      "name": "foot_front",
+      "bone": "foot_front",
+      "z": 2,
+      "attachment": "part/foot_front"
+    },
+    {
+      "name": "robe_lower",
+      "bone": "hip",
+      "z": 3,
+      "attachment": "part/robe_lower"
+    },
+    {
+      "name": "tabard",
+      "bone": "tabard",
+      "z": 4,
+      "attachment": "part/tabard"
+    },
+    {
+      "name": "arm_back",
+      "bone": "arm_back",
+      "z": 5,
+      "attachment": "part/arm_back"
+    },
+    {
+      "name": "staff",
+      "bone": "staff",
+      "z": 6,
+      "attachment": "part/staff"
+    },
+    {
+      "name": "staff_flame",
+      "bone": "staff_tip",
+      "z": 7,
+      "attachment": "vfx/staff_flame_0"
+    },
+    {
+      "name": "hand_back_fingers",
+      "bone": "staff_grip",
+      "z": 8,
+      "attachment": "part/hand_back_fingers"
+    },
+    {
+      "name": "torso",
+      "bone": "torso",
+      "z": 9,
+      "attachment": "part/torso"
+    },
+    {
+      "name": "hand_front",
+      "bone": "hand_front",
+      "z": 10,
+      "attachment": "part/hand_front"
+    },
+    {
+      "name": "arm_front",
+      "bone": "arm_front",
+      "z": 11,
+      "attachment": "part/arm_front"
+    },
+    {
+      "name": "head_crest",
+      "bone": "head_crest",
+      "z": 12,
+      "attachment": "part/head_crest"
+    },
+    {
+      "name": "head",
+      "bone": "head",
+      "z": 13,
+      "attachment": "part/head"
+    },
+    {
+      "name": "eye_overlay",
+      "bone": "eye_overlay",
+      "z": 14,
+      "attachment": null
+    },
+    {
+      "name": "hood_collar",
+      "bone": "hood_collar",
+      "z": 15,
+      "attachment": "part/hood_collar"
+    }
+  ],
+  "vfx_sequences": {
+    "staff_flame": {
+      "frames": [
+        "vfx/staff_flame_0",
+        "vfx/staff_flame_1",
+        "vfx/staff_flame_2",
+        "vfx/staff_flame_3"
+      ],
+      "fps": 10,
+      "loop": true
+    },
+    "staff_flame_charge": {
+      "frames": [
+        "vfx/staff_flame_charge_0",
+        "vfx/staff_flame_charge_1",
+        "vfx/staff_flame_charge_2"
+      ],
+      "fps": 14,
+      "loop": true
+    },
+    "staff_smoke": {
+      "frames": [
+        "vfx/staff_smoke_0",
+        "vfx/staff_smoke_1",
+        "vfx/staff_smoke_2"
+      ],
+      "fps": 6,
+      "loop": false
+    },
+    "charge_aura": {
+      "frames": [
+        "vfx/charge_aura_0",
+        "vfx/charge_aura_1",
+        "vfx/charge_aura_2",
+        "vfx/charge_aura_3"
+      ],
+      "fps": 14,
+      "loop": false
+    },
+    "muzzle_flash": {
+      "frames": [
+        "vfx/muzzle_flash_0",
+        "vfx/muzzle_flash_1",
+        "vfx/muzzle_flash_2"
+      ],
+      "fps": 16,
+      "loop": false
+    },
+    "fireball": {
+      "frames": [
+        "vfx/fireball_0",
+        "vfx/fireball_1",
+        "vfx/fireball_2",
+        "vfx/fireball_3"
+      ],
+      "fps": 16,
+      "loop": true
+    },
+    "fireball_small": {
+      "frames": [
+        "vfx/fireball_small_0",
+        "vfx/fireball_small_1",
+        "vfx/fireball_small_2"
+      ],
+      "fps": 18,
+      "loop": true
+    },
+    "sky_orb": {
+      "frames": [
+        "vfx/sky_orb_0",
+        "vfx/sky_orb_1",
+        "vfx/sky_orb_2",
+        "vfx/sky_orb_3"
+      ],
+      "fps": 12,
+      "loop": true
+    },
+    "sky_orb_ring": {
+      "frames": [
+        "vfx/sky_orb_ring_0",
+        "vfx/sky_orb_ring_1",
+        "vfx/sky_orb_ring_2"
+      ],
+      "fps": 12,
+      "loop": false
+    },
+    "impact_burst": {
+      "frames": [
+        "vfx/impact_burst_0",
+        "vfx/impact_burst_1",
+        "vfx/impact_burst_2",
+        "vfx/impact_burst_3",
+        "vfx/impact_burst_4"
+      ],
+      "fps": 16,
+      "loop": false
+    },
+    "stun_star": {
+      "frames": [
+        "vfx/stun_star_0",
+        "vfx/stun_star_1",
+        "vfx/stun_star_2"
+      ],
+      "fps": 10,
+      "loop": true
+    },
+    "hit_spark": {
+      "frames": [
+        "vfx/hit_spark_0",
+        "vfx/hit_spark_1",
+        "vfx/hit_spark_2"
+      ],
+      "fps": 16,
+      "loop": false
+    },
+    "dust_puff": {
+      "frames": [
+        "vfx/dust_puff_0",
+        "vfx/dust_puff_1",
+        "vfx/dust_puff_2"
+      ],
+      "fps": 10,
+      "loop": false
+    }
+  },
+  "animations": {
+    "idle": {
+      "duration": 1.6,
+      "loop": true,
+      "fps": 30,
+      "description": "Idle breathing, lazy tail/tabard/crest sway, flickering staff flame, natural blink.",
+      "bones": {
+        "hip": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "y": 0.0
+          },
+          {
+            "t": 0.4,
+            "ease": "smooth",
+            "y": 0.6
+          },
+          {
+            "t": 0.8,
+            "ease": "smooth",
+            "y": 1.1
+          },
+          {
+            "t": 1.2,
+            "ease": "smooth",
+            "y": 0.5
+          },
+          {
+            "t": 1.6,
+            "ease": "smooth",
+            "y": 0.0
+          }
+        ],
+        "torso": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "rot": 0.0,
+            "sy": 1.0,
+            "sx": 1.0
+          },
+          {
+            "t": 0.4,
+            "ease": "smooth",
+            "rot": -1.2,
+            "sy": 1.022,
+            "sx": 0.988
+          },
+          {
+            "t": 0.8,
+            "ease": "smooth",
+            "rot": -0.5,
+            "sy": 1.035,
+            "sx": 0.982
+          },
+          {
+            "t": 1.2,
+            "ease": "smooth",
+            "rot": 1.0,
+            "sy": 1.015,
+            "sx": 0.992
+          },
+          {
+            "t": 1.6,
+            "ease": "smooth",
+            "rot": 0.0,
+            "sy": 1.0,
+            "sx": 1.0
+          }
+        ],
+        "hood_collar": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "y": 0.0,
+            "rot": 0.0
+          },
+          {
+            "t": 0.45,
+            "ease": "smooth",
+            "y": 0.4,
+            "rot": 1.0
+          },
+          {
+            "t": 0.85,
+            "ease": "smooth",
+            "y": -0.3,
+            "rot": -1.2
+          },
+          {
+            "t": 1.25,
+            "ease": "smooth",
+            "y": 0.3,
+            "rot": 0.8
+          },
+          {
+            "t": 1.6,
+            "ease": "smooth",
+            "y": 0.0,
+            "rot": 0.0
+          }
+        ],
+        "head": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "y": 0.0,
+            "rot": 0.0
+          },
+          {
+            "t": 0.4,
+            "ease": "smooth",
+            "y": 0.3,
+            "rot": -1.8
+          },
+          {
+            "t": 0.85,
+            "ease": "smooth",
+            "y": 0.6,
+            "rot": 1.8
+          },
+          {
+            "t": 1.25,
+            "ease": "smooth",
+            "y": 0.2,
+            "rot": 0.6
+          },
+          {
+            "t": 1.6,
+            "ease": "smooth",
+            "y": 0.0,
+            "rot": 0.0
+          }
+        ],
+        "head_crest": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "rot": 0.0
+          },
+          {
+            "t": 0.5,
+            "ease": "smooth",
+            "rot": 3.5
+          },
+          {
+            "t": 1.0,
+            "ease": "smooth",
+            "rot": -2.8
+          },
+          {
+            "t": 1.6,
+            "ease": "smooth",
+            "rot": 0.0
+          }
+        ],
+        "tail": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "rot": 0.0
+          },
+          {
+            "t": 0.4,
+            "ease": "smooth",
+            "rot": -6.5
+          },
+          {
+            "t": 0.8,
+            "ease": "smooth",
+            "rot": 2.0
+          },
+          {
+            "t": 1.2,
+            "ease": "smooth",
+            "rot": 8.0
+          },
+          {
+            "t": 1.6,
+            "ease": "smooth",
+            "rot": 0.0
+          }
+        ],
+        "tabard": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "rot": 0.0
+          },
+          {
+            "t": 0.45,
+            "ease": "smooth",
+            "rot": -2.5
+          },
+          {
+            "t": 0.95,
+            "ease": "smooth",
+            "rot": 3.0
+          },
+          {
+            "t": 1.6,
+            "ease": "smooth",
+            "rot": 0.0
+          }
+        ],
+        "arm_back": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "rot": 0.0
+          },
+          {
+            "t": 0.45,
+            "ease": "smooth",
+            "rot": 2.6
+          },
+          {
+            "t": 0.95,
+            "ease": "smooth",
+            "rot": -1.8
+          },
+          {
+            "t": 1.6,
+            "ease": "smooth",
+            "rot": 0.0
+          }
+        ],
+        "staff": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "rot": 0.0
+          },
+          {
+            "t": 0.45,
+            "ease": "smooth",
+            "rot": -2.0
+          },
+          {
+            "t": 0.95,
+            "ease": "smooth",
+            "rot": 1.5
+          },
+          {
+            "t": 1.6,
+            "ease": "smooth",
+            "rot": 0.0
+          }
+        ],
+        "arm_front": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "rot": 0.0
+          },
+          {
+            "t": 0.5,
+            "ease": "smooth",
+            "rot": 3.8
+          },
+          {
+            "t": 1.05,
+            "ease": "smooth",
+            "rot": -2.5
+          },
+          {
+            "t": 1.6,
+            "ease": "smooth",
+            "rot": 0.0
+          }
+        ],
+        "hand_front": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "rot": 0.0
+          },
+          {
+            "t": 0.55,
+            "ease": "smooth",
+            "rot": 4.5
+          },
+          {
+            "t": 1.1,
+            "ease": "smooth",
+            "rot": -4.0
+          },
+          {
+            "t": 1.6,
+            "ease": "smooth",
+            "rot": 0.0
+          }
+        ]
+      },
+      "slots": {
+        "staff_flame": [
+          {
+            "t": 0.0,
+            "attachment": "vfx/staff_flame_0"
+          },
+          {
+            "t": 0.1,
+            "attachment": "vfx/staff_flame_1"
+          },
+          {
+            "t": 0.2,
+            "attachment": "vfx/staff_flame_2"
+          },
+          {
+            "t": 0.3,
+            "attachment": "vfx/staff_flame_3"
+          },
+          {
+            "t": 0.4,
+            "attachment": "vfx/staff_flame_0"
+          },
+          {
+            "t": 0.5,
+            "attachment": "vfx/staff_flame_1"
+          },
+          {
+            "t": 0.6,
+            "attachment": "vfx/staff_flame_2"
+          },
+          {
+            "t": 0.7,
+            "attachment": "vfx/staff_flame_3"
+          },
+          {
+            "t": 0.8,
+            "attachment": "vfx/staff_flame_0"
+          },
+          {
+            "t": 0.9,
+            "attachment": "vfx/staff_flame_1"
+          },
+          {
+            "t": 1.0,
+            "attachment": "vfx/staff_flame_2"
+          },
+          {
+            "t": 1.1,
+            "attachment": "vfx/staff_flame_3"
+          },
+          {
+            "t": 1.2,
+            "attachment": "vfx/staff_flame_0"
+          },
+          {
+            "t": 1.3,
+            "attachment": "vfx/staff_flame_1"
+          },
+          {
+            "t": 1.4,
+            "attachment": "vfx/staff_flame_2"
+          },
+          {
+            "t": 1.5,
+            "attachment": "vfx/staff_flame_3"
+          }
+        ],
+        "eye_overlay": [
+          {
+            "t": 0.0,
+            "attachment": null
+          },
+          {
+            "t": 1.22,
+            "attachment": "overlay/eye_blink"
+          },
+          {
+            "t": 1.36,
+            "attachment": null
+          }
+        ]
+      },
+      "tint": [],
+      "events": [],
+      "vfx": []
+    },
+    "hit": {
+      "duration": 0.48,
+      "loop": false,
+      "fps": 30,
+      "description": "Impact recoil knockback, hurt eye wince, flash tint, hit spark & ground dust puff.",
+      "bones": {
+        "hip": [
+          {
+            "t": 0.0,
+            "ease": "step",
+            "x": 0.0,
+            "y": 0.0,
+            "rot": 0.0
+          },
+          {
+            "t": 0.06,
+            "ease": "smooth",
+            "x": 5.5,
+            "y": 1.5,
+            "rot": 7.0
+          },
+          {
+            "t": 0.18,
+            "ease": "smooth",
+            "x": 4.0,
+            "y": 2.2,
+            "rot": 5.0
+          },
+          {
+            "t": 0.32,
+            "ease": "smooth",
+            "x": -0.8,
+            "y": 0.5,
+            "rot": -2.0
+          },
+          {
+            "t": 0.48,
+            "ease": "smooth",
+            "x": 0.0,
+            "y": 0.0,
+            "rot": 0.0
+          }
+        ],
+        "foot_back": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "x": 0.0,
+            "y": 0.0,
+            "rot": 0.0
+          },
+          {
+            "t": 0.07,
+            "ease": "smooth",
+            "x": 2.0,
+            "y": -1.8,
+            "rot": -14.0
+          },
+          {
+            "t": 0.24,
+            "ease": "smooth",
+            "x": 1.0,
+            "y": -0.4,
+            "rot": -5.0
+          },
+          {
+            "t": 0.48,
+            "ease": "smooth",
+            "x": 0.0,
+            "y": 0.0,
+            "rot": 0.0
+          }
+        ],
+        "foot_front": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "x": 0.0
+          },
+          {
+            "t": 0.08,
+            "ease": "smooth",
+            "x": 1.8
+          },
+          {
+            "t": 0.3,
+            "ease": "smooth",
+            "x": 0.4
+          },
+          {
+            "t": 0.48,
+            "ease": "smooth",
+            "x": 0.0
+          }
+        ],
+        "torso": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "rot": 0.0,
+            "sx": 1.0,
+            "sy": 1.0
+          },
+          {
+            "t": 0.06,
+            "ease": "smooth",
+            "rot": 12.0,
+            "sx": 1.06,
+            "sy": 0.92
+          },
+          {
+            "t": 0.19,
+            "ease": "smooth",
+            "rot": 8.0,
+            "sx": 1.02,
+            "sy": 0.97
+          },
+          {
+            "t": 0.33,
+            "ease": "smooth",
+            "rot": -3.5,
+            "sx": 0.98,
+            "sy": 1.02
+          },
+          {
+            "t": 0.48,
+            "ease": "smooth",
+            "rot": 0.0,
+            "sx": 1.0,
+            "sy": 1.0
+          }
+        ],
+        "hood_collar": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "y": 0.0,
+            "rot": 0.0
+          },
+          {
+            "t": 0.08,
+            "ease": "smooth",
+            "y": -1.0,
+            "rot": 5.0
+          },
+          {
+            "t": 0.26,
+            "ease": "smooth",
+            "y": 0.6,
+            "rot": -3.0
+          },
+          {
+            "t": 0.48,
+            "ease": "smooth",
+            "y": 0.0,
+            "rot": 0.0
+          }
+        ],
+        "head": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "rot": 0.0
+          },
+          {
+            "t": 0.06,
+            "ease": "smooth",
+            "rot": 17.0
+          },
+          {
+            "t": 0.2,
+            "ease": "smooth",
+            "rot": 11.0
+          },
+          {
+            "t": 0.34,
+            "ease": "smooth",
+            "rot": -4.0
+          },
+          {
+            "t": 0.48,
+            "ease": "smooth",
+            "rot": 0.0
+          }
+        ],
+        "head_crest": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "rot": 0.0
+          },
+          {
+            "t": 0.08,
+            "ease": "smooth",
+            "rot": 15.0
+          },
+          {
+            "t": 0.24,
+            "ease": "smooth",
+            "rot": -6.0
+          },
+          {
+            "t": 0.48,
+            "ease": "smooth",
+            "rot": 0.0
+          }
+        ],
+        "tail": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "rot": 0.0
+          },
+          {
+            "t": 0.07,
+            "ease": "smooth",
+            "rot": -20.0
+          },
+          {
+            "t": 0.22,
+            "ease": "smooth",
+            "rot": 12.0
+          },
+          {
+            "t": 0.36,
+            "ease": "smooth",
+            "rot": -4.0
+          },
+          {
+            "t": 0.48,
+            "ease": "smooth",
+            "rot": 0.0
+          }
+        ],
+        "tabard": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "rot": 0.0
+          },
+          {
+            "t": 0.08,
+            "ease": "smooth",
+            "rot": 16.0
+          },
+          {
+            "t": 0.26,
+            "ease": "smooth",
+            "rot": -8.0
+          },
+          {
+            "t": 0.48,
+            "ease": "smooth",
+            "rot": 0.0
+          }
+        ],
+        "arm_back": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "rot": 0.0
+          },
+          {
+            "t": 0.07,
+            "ease": "smooth",
+            "rot": 22.0
+          },
+          {
+            "t": 0.22,
+            "ease": "smooth",
+            "rot": -8.0
+          },
+          {
+            "t": 0.48,
+            "ease": "smooth",
+            "rot": 0.0
+          }
+        ],
+        "staff": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "rot": 0.0
+          },
+          {
+            "t": 0.08,
+            "ease": "smooth",
+            "rot": 18.0
+          },
+          {
+            "t": 0.24,
+            "ease": "smooth",
+            "rot": -10.0
+          },
+          {
+            "t": 0.48,
+            "ease": "smooth",
+            "rot": 0.0
+          }
+        ],
+        "arm_front": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "rot": 0.0
+          },
+          {
+            "t": 0.07,
+            "ease": "smooth",
+            "rot": -28.0
+          },
+          {
+            "t": 0.24,
+            "ease": "smooth",
+            "rot": 10.0
+          },
+          {
+            "t": 0.48,
+            "ease": "smooth",
+            "rot": 0.0
+          }
+        ],
+        "hand_front": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "rot": 0.0
+          },
+          {
+            "t": 0.08,
+            "ease": "smooth",
+            "rot": -20.0
+          },
+          {
+            "t": 0.25,
+            "ease": "smooth",
+            "rot": 12.0
+          },
+          {
+            "t": 0.48,
+            "ease": "smooth",
+            "rot": 0.0
+          }
+        ]
+      },
+      "slots": {
+        "staff_flame": [
+          {
+            "t": 0.0,
+            "attachment": "vfx/staff_flame_0"
+          },
+          {
+            "t": 0.08,
+            "attachment": "vfx/staff_flame_1"
+          },
+          {
+            "t": 0.16,
+            "attachment": "vfx/staff_flame_2"
+          },
+          {
+            "t": 0.24,
+            "attachment": "vfx/staff_flame_3"
+          },
+          {
+            "t": 0.32,
+            "attachment": "vfx/staff_flame_0"
+          },
+          {
+            "t": 0.4,
+            "attachment": "vfx/staff_flame_1"
+          }
+        ],
+        "eye_overlay": [
+          {
+            "t": 0.0,
+            "attachment": "overlay/eye_hurt"
+          },
+          {
+            "t": 0.34,
+            "attachment": null
+          }
+        ]
+      },
+      "tint": [
+        {
+          "t": 0.0,
+          "color": "#fff5e0",
+          "intensity": 0.62
+        },
+        {
+          "t": 0.06,
+          "color": "#ff9070",
+          "intensity": 0.42
+        },
+        {
+          "t": 0.14,
+          "color": "#ffffff",
+          "intensity": 0.0
+        }
+      ],
+      "events": [
+        {
+          "t": 0.0,
+          "name": "hurt_impact"
+        }
+      ],
+      "vfx": [
+        {
+          "t": 0.0,
+          "duration": 0.22,
+          "sequence": "hit_spark",
+          "space": "world",
+          "x": -6.0,
+          "y": -30.0,
+          "scale": 1.15,
+          "layer": "front"
+        },
+        {
+          "t": 0.02,
+          "duration": 0.28,
+          "sequence": "dust_puff",
+          "space": "world",
+          "x": 4.0,
+          "y": -1.0,
+          "scale": 0.95,
+          "layer": "back"
+        }
+      ]
+    },
+    "stun": {
+      "duration": 1.2,
+      "loop": true,
+      "fps": 30,
+      "description": "Woozy crouched sway, dizzy spiral eye, slack staff & arms, 3 orbiting gold stun stars.",
+      "bones": {
+        "hip": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "x": -2.2,
+            "y": 3.6,
+            "rot": -3.0
+          },
+          {
+            "t": 0.3,
+            "ease": "smooth",
+            "x": 0.0,
+            "y": 4.4,
+            "rot": 0.0
+          },
+          {
+            "t": 0.6,
+            "ease": "smooth",
+            "x": 2.2,
+            "y": 3.6,
+            "rot": 3.5
+          },
+          {
+            "t": 0.9,
+            "ease": "smooth",
+            "x": 0.0,
+            "y": 4.4,
+            "rot": 0.0
+          },
+          {
+            "t": 1.2,
+            "ease": "smooth",
+            "x": -2.2,
+            "y": 3.6,
+            "rot": -3.0
+          }
+        ],
+        "torso": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "rot": -13.0,
+            "sy": 0.96,
+            "sx": 1.02
+          },
+          {
+            "t": 0.3,
+            "ease": "smooth",
+            "rot": -8.0,
+            "sy": 0.94,
+            "sx": 1.03
+          },
+          {
+            "t": 0.6,
+            "ease": "smooth",
+            "rot": -4.0,
+            "sy": 0.96,
+            "sx": 1.02
+          },
+          {
+            "t": 0.9,
+            "ease": "smooth",
+            "rot": -9.0,
+            "sy": 0.94,
+            "sx": 1.03
+          },
+          {
+            "t": 1.2,
+            "ease": "smooth",
+            "rot": -13.0,
+            "sy": 0.96,
+            "sx": 1.02
+          }
+        ],
+        "hood_collar": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "y": 0.8,
+            "rot": -4.0
+          },
+          {
+            "t": 0.6,
+            "ease": "smooth",
+            "y": 1.1,
+            "rot": 4.0
+          },
+          {
+            "t": 1.2,
+            "ease": "smooth",
+            "y": 0.8,
+            "rot": -4.0
+          }
+        ],
+        "head": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "y": 0.8,
+            "rot": -18.0
+          },
+          {
+            "t": 0.3,
+            "ease": "smooth",
+            "y": 1.4,
+            "rot": -10.0
+          },
+          {
+            "t": 0.6,
+            "ease": "smooth",
+            "y": 0.8,
+            "rot": -2.0
+          },
+          {
+            "t": 0.9,
+            "ease": "smooth",
+            "y": 1.4,
+            "rot": -12.0
+          },
+          {
+            "t": 1.2,
+            "ease": "smooth",
+            "y": 0.8,
+            "rot": -18.0
+          }
+        ],
+        "head_crest": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "rot": 9.0
+          },
+          {
+            "t": 0.6,
+            "ease": "smooth",
+            "rot": 3.0
+          },
+          {
+            "t": 1.2,
+            "ease": "smooth",
+            "rot": 9.0
+          }
+        ],
+        "tail": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "rot": 14.0
+          },
+          {
+            "t": 0.6,
+            "ease": "smooth",
+            "rot": 20.0
+          },
+          {
+            "t": 1.2,
+            "ease": "smooth",
+            "rot": 14.0
+          }
+        ],
+        "tabard": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "rot": 7.0
+          },
+          {
+            "t": 0.6,
+            "ease": "smooth",
+            "rot": -6.0
+          },
+          {
+            "t": 1.2,
+            "ease": "smooth",
+            "rot": 7.0
+          }
+        ],
+        "arm_back": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "rot": -10.0
+          },
+          {
+            "t": 0.3,
+            "ease": "smooth",
+            "rot": -4.0
+          },
+          {
+            "t": 0.6,
+            "ease": "smooth",
+            "rot": -14.0
+          },
+          {
+            "t": 0.9,
+            "ease": "smooth",
+            "rot": -6.0
+          },
+          {
+            "t": 1.2,
+            "ease": "smooth",
+            "rot": -10.0
+          }
+        ],
+        "staff": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "rot": -14.0
+          },
+          {
+            "t": 0.3,
+            "ease": "smooth",
+            "rot": -4.0
+          },
+          {
+            "t": 0.6,
+            "ease": "smooth",
+            "rot": -22.0
+          },
+          {
+            "t": 0.9,
+            "ease": "smooth",
+            "rot": -6.0
+          },
+          {
+            "t": 1.2,
+            "ease": "smooth",
+            "rot": -14.0
+          }
+        ],
+        "staff_tip": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "sx": 0.78,
+            "sy": 0.78
+          },
+          {
+            "t": 0.6,
+            "ease": "smooth",
+            "sx": 0.68,
+            "sy": 0.68
+          },
+          {
+            "t": 1.2,
+            "ease": "smooth",
+            "sx": 0.78,
+            "sy": 0.78
+          }
+        ],
+        "arm_front": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "rot": 12.0
+          },
+          {
+            "t": 0.6,
+            "ease": "smooth",
+            "rot": -8.0
+          },
+          {
+            "t": 1.2,
+            "ease": "smooth",
+            "rot": 12.0
+          }
+        ],
+        "hand_front": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "rot": 16.0
+          },
+          {
+            "t": 0.6,
+            "ease": "smooth",
+            "rot": -14.0
+          },
+          {
+            "t": 1.2,
+            "ease": "smooth",
+            "rot": 16.0
+          }
+        ]
+      },
+      "slots": {
+        "staff_flame": [
+          {
+            "t": 0.0,
+            "attachment": "vfx/staff_flame_0"
+          },
+          {
+            "t": 0.12,
+            "attachment": "vfx/staff_flame_1"
+          },
+          {
+            "t": 0.24,
+            "attachment": "vfx/staff_flame_2"
+          },
+          {
+            "t": 0.36,
+            "attachment": "vfx/staff_flame_3"
+          },
+          {
+            "t": 0.48,
+            "attachment": "vfx/staff_flame_0"
+          },
+          {
+            "t": 0.6,
+            "attachment": "vfx/staff_flame_1"
+          },
+          {
+            "t": 0.72,
+            "attachment": "vfx/staff_flame_2"
+          },
+          {
+            "t": 0.84,
+            "attachment": "vfx/staff_flame_3"
+          },
+          {
+            "t": 0.96,
+            "attachment": "vfx/staff_flame_0"
+          },
+          {
+            "t": 1.08,
+            "attachment": "vfx/staff_flame_1"
+          }
+        ],
+        "eye_overlay": [
+          {
+            "t": 0.0,
+            "attachment": "overlay/eye_stun"
+          }
+        ]
+      },
+      "tint": [],
+      "events": [],
+      "vfx": [
+        {
+          "t": 0.0,
+          "duration": 1.2,
+          "sequence": "stun_star",
+          "space": "bone",
+          "bone": "head",
+          "type": "orbit",
+          "center_x": -2.0,
+          "center_y": -23.0,
+          "radius_x": 14.0,
+          "radius_y": 4.2,
+          "count": 3,
+          "speed": 1.0,
+          "scale": 0.85,
+          "layer": "auto_depth"
+        }
+      ]
+    },
+    "die": {
+      "duration": 1.25,
+      "loop": false,
+      "fps": 30,
+      "description": "Staggers back, drops staff (flame extinguishes into curling smoke), collapses flat on back with dust puffs.",
+      "bones": {
+        "hip": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "x": 0.0,
+            "y": 0.0,
+            "rot": 0.0
+          },
+          {
+            "t": 0.16,
+            "ease": "smooth",
+            "x": 4.0,
+            "y": 1.0,
+            "rot": 12.0
+          },
+          {
+            "t": 0.36,
+            "ease": "smooth",
+            "x": 5.5,
+            "y": 4.5,
+            "rot": 32.0
+          },
+          {
+            "t": 0.58,
+            "ease": "smooth",
+            "x": 7.0,
+            "y": 11.5,
+            "rot": 80.0
+          },
+          {
+            "t": 0.68,
+            "ease": "smooth",
+            "x": 7.2,
+            "y": 9.5,
+            "rot": 75.0
+          },
+          {
+            "t": 0.8,
+            "ease": "smooth",
+            "x": 7.5,
+            "y": 12.0,
+            "rot": 82.0
+          },
+          {
+            "t": 1.25,
+            "ease": "smooth",
+            "x": 7.5,
+            "y": 12.0,
+            "rot": 82.0
+          }
+        ],
+        "foot_back": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "x": 0.0,
+            "y": 0.0,
+            "rot": 0.0
+          },
+          {
+            "t": 0.16,
+            "ease": "smooth",
+            "x": 0.5,
+            "y": -0.5,
+            "rot": -6.0
+          },
+          {
+            "t": 0.36,
+            "ease": "smooth",
+            "x": -4.0,
+            "y": -1.5,
+            "rot": 24.0
+          },
+          {
+            "t": 0.58,
+            "ease": "smooth",
+            "x": -6.0,
+            "y": -13.0,
+            "rot": 76.0
+          },
+          {
+            "t": 0.68,
+            "ease": "smooth",
+            "x": -5.5,
+            "y": -14.0,
+            "rot": 70.0
+          },
+          {
+            "t": 0.8,
+            "ease": "smooth",
+            "x": -5.5,
+            "y": -13.5,
+            "rot": 80.0
+          },
+          {
+            "t": 1.25,
+            "ease": "smooth",
+            "x": -5.5,
+            "y": -13.5,
+            "rot": 80.0
+          }
+        ],
+        "foot_front": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "x": 0.0,
+            "y": 0.0,
+            "rot": 0.0
+          },
+          {
+            "t": 0.16,
+            "ease": "smooth",
+            "x": 1.0,
+            "y": 0.0,
+            "rot": 4.0
+          },
+          {
+            "t": 0.36,
+            "ease": "smooth",
+            "x": -6.5,
+            "y": 1.0,
+            "rot": 28.0
+          },
+          {
+            "t": 0.58,
+            "ease": "smooth",
+            "x": -24.0,
+            "y": 1.0,
+            "rot": 78.0
+          },
+          {
+            "t": 0.68,
+            "ease": "smooth",
+            "x": -23.5,
+            "y": -0.5,
+            "rot": 72.0
+          },
+          {
+            "t": 0.8,
+            "ease": "smooth",
+            "x": -23.5,
+            "y": 1.5,
+            "rot": 82.0
+          },
+          {
+            "t": 1.25,
+            "ease": "smooth",
+            "x": -23.5,
+            "y": 1.5,
+            "rot": 82.0
+          }
+        ],
+        "torso": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "rot": 0.0
+          },
+          {
+            "t": 0.16,
+            "ease": "smooth",
+            "rot": 11.0
+          },
+          {
+            "t": 0.4,
+            "ease": "smooth",
+            "rot": 8.0
+          },
+          {
+            "t": 0.58,
+            "ease": "smooth",
+            "rot": 4.0
+          },
+          {
+            "t": 0.8,
+            "ease": "smooth",
+            "rot": 2.0
+          },
+          {
+            "t": 1.25,
+            "ease": "smooth",
+            "rot": 2.0
+          }
+        ],
+        "head": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "rot": 0.0
+          },
+          {
+            "t": 0.16,
+            "ease": "smooth",
+            "rot": 20.0
+          },
+          {
+            "t": 0.42,
+            "ease": "smooth",
+            "rot": -10.0
+          },
+          {
+            "t": 0.6,
+            "ease": "smooth",
+            "rot": 12.0
+          },
+          {
+            "t": 0.8,
+            "ease": "smooth",
+            "rot": 6.0
+          },
+          {
+            "t": 1.25,
+            "ease": "smooth",
+            "rot": 6.0
+          }
+        ],
+        "head_crest": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "rot": 0.0
+          },
+          {
+            "t": 0.18,
+            "ease": "smooth",
+            "rot": 14.0
+          },
+          {
+            "t": 0.65,
+            "ease": "smooth",
+            "rot": 18.0
+          },
+          {
+            "t": 1.25,
+            "ease": "smooth",
+            "rot": 18.0
+          }
+        ],
+        "tail": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "rot": 0.0
+          },
+          {
+            "t": 0.2,
+            "ease": "smooth",
+            "rot": -18.0
+          },
+          {
+            "t": 0.6,
+            "ease": "smooth",
+            "rot": -26.0
+          },
+          {
+            "t": 0.8,
+            "ease": "smooth",
+            "rot": -32.0
+          },
+          {
+            "t": 1.25,
+            "ease": "smooth",
+            "rot": -32.0
+          }
+        ],
+        "tabard": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "rot": 0.0
+          },
+          {
+            "t": 0.2,
+            "ease": "smooth",
+            "rot": 14.0
+          },
+          {
+            "t": 0.6,
+            "ease": "smooth",
+            "rot": -4.0
+          },
+          {
+            "t": 0.8,
+            "ease": "smooth",
+            "rot": -6.0
+          },
+          {
+            "t": 1.25,
+            "ease": "smooth",
+            "rot": -6.0
+          }
+        ],
+        "arm_back": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "rot": 0.0
+          },
+          {
+            "t": 0.16,
+            "ease": "smooth",
+            "rot": 24.0
+          },
+          {
+            "t": 0.42,
+            "ease": "smooth",
+            "rot": -8.0
+          },
+          {
+            "t": 0.65,
+            "ease": "smooth",
+            "rot": -18.0
+          },
+          {
+            "t": 1.25,
+            "ease": "smooth",
+            "rot": -18.0
+          }
+        ],
+        "staff": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "x": 0.0,
+            "y": 0.0,
+            "rot": 0.0
+          },
+          {
+            "t": 0.16,
+            "ease": "smooth",
+            "x": 0.0,
+            "y": 0.0,
+            "rot": 12.0
+          },
+          {
+            "t": 0.38,
+            "ease": "smooth",
+            "x": -1.328,
+            "y": 15.374,
+            "rot": -83.216
+          },
+          {
+            "t": 0.58,
+            "ease": "smooth",
+            "x": 12.752,
+            "y": 39.432,
+            "rot": -156.215
+          },
+          {
+            "t": 0.68,
+            "ease": "smooth",
+            "x": 7.277,
+            "y": 39.564,
+            "rot": -142.136
+          },
+          {
+            "t": 0.8,
+            "ease": "smooth",
+            "x": 10.081,
+            "y": 41.646,
+            "rot": -156.0
+          },
+          {
+            "t": 1.25,
+            "ease": "smooth",
+            "x": 10.081,
+            "y": 41.646,
+            "rot": -156.0
+          }
+        ],
+        "arm_front": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "rot": 0.0
+          },
+          {
+            "t": 0.16,
+            "ease": "smooth",
+            "rot": -30.0
+          },
+          {
+            "t": 0.58,
+            "ease": "smooth",
+            "rot": -52.0
+          },
+          {
+            "t": 0.8,
+            "ease": "smooth",
+            "rot": -46.0
+          },
+          {
+            "t": 1.25,
+            "ease": "smooth",
+            "rot": -46.0
+          }
+        ],
+        "hand_front": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "rot": 0.0
+          },
+          {
+            "t": 0.58,
+            "ease": "smooth",
+            "rot": -22.0
+          },
+          {
+            "t": 1.25,
+            "ease": "smooth",
+            "rot": -22.0
+          }
+        ]
+      },
+      "slots": {
+        "staff_flame": [
+          {
+            "t": 0.0,
+            "attachment": "vfx/staff_flame_0"
+          },
+          {
+            "t": 0.1,
+            "attachment": "vfx/staff_flame_2"
+          },
+          {
+            "t": 0.22,
+            "attachment": "vfx/staff_flame_3"
+          },
+          {
+            "t": 0.34,
+            "attachment": "vfx/staff_flame_0"
+          },
+          {
+            "t": 0.46,
+            "attachment": null
+          }
+        ],
+        "eye_overlay": [
+          {
+            "t": 0.0,
+            "attachment": "overlay/eye_hurt"
+          },
+          {
+            "t": 0.32,
+            "attachment": "overlay/eye_dead"
+          }
+        ]
+      },
+      "tint": [
+        {
+          "t": 0.0,
+          "color": "#fff0e0",
+          "intensity": 0.62
+        },
+        {
+          "t": 0.08,
+          "color": "#ff6858",
+          "intensity": 0.45
+        },
+        {
+          "t": 0.2,
+          "color": "#ffffff",
+          "intensity": 0.0
+        },
+        {
+          "t": 0.65,
+          "color": "#9c8278",
+          "intensity": 0.25
+        },
+        {
+          "t": 1.25,
+          "color": "#786662",
+          "intensity": 0.35
+        }
+      ],
+      "events": [
+        {
+          "t": 0.0,
+          "name": "death_start"
+        },
+        {
+          "t": 0.46,
+          "name": "staff_extinguish"
+        },
+        {
+          "t": 0.58,
+          "name": "body_impact"
+        }
+      ],
+      "vfx": [
+        {
+          "t": 0.0,
+          "duration": 0.22,
+          "sequence": "hit_spark",
+          "space": "world",
+          "x": -4.0,
+          "y": -30.0,
+          "scale": 1.15,
+          "layer": "front"
+        },
+        {
+          "t": 0.46,
+          "duration": 0.68,
+          "sequence": "staff_smoke",
+          "space": "bone",
+          "bone": "staff_tip",
+          "x": 0.0,
+          "y": -2.0,
+          "scale": 1.0,
+          "layer": "front",
+          "upright": true
+        },
+        {
+          "t": 0.56,
+          "duration": 0.34,
+          "sequence": "dust_puff",
+          "space": "world",
+          "x": 14.0,
+          "y": -1.0,
+          "scale": 1.35,
+          "layer": "front"
+        },
+        {
+          "t": 0.58,
+          "duration": 0.3,
+          "sequence": "dust_puff",
+          "space": "world",
+          "x": -26.0,
+          "y": -2.0,
+          "scale": 1.0,
+          "layer": "front"
+        }
+      ]
+    },
+    "attack_1hit": {
+      "duration": 1.05,
+      "loop": false,
+      "fps": 30,
+      "description": "Raises staff, charges swirling fire aura, thrusts forward and fires 1 blazing fireball straight ahead with muzzle flash & impact burst.",
+      "bones": {
+        "hip": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "x": 0.0,
+            "y": 0.0,
+            "rot": 0.0
+          },
+          {
+            "t": 0.18,
+            "ease": "smooth",
+            "x": 2.6,
+            "y": 1.8,
+            "rot": 2.0
+          },
+          {
+            "t": 0.32,
+            "ease": "smooth",
+            "x": 3.2,
+            "y": 2.2,
+            "rot": 2.5
+          },
+          {
+            "t": 0.39,
+            "ease": "smooth",
+            "x": -4.0,
+            "y": 0.5,
+            "rot": -4.0
+          },
+          {
+            "t": 0.56,
+            "ease": "smooth",
+            "x": -2.8,
+            "y": 0.8,
+            "rot": -2.5
+          },
+          {
+            "t": 0.84,
+            "ease": "smooth",
+            "x": 0.0,
+            "y": 0.0,
+            "rot": 0.0
+          },
+          {
+            "t": 1.05,
+            "ease": "smooth",
+            "x": 0.0,
+            "y": 0.0,
+            "rot": 0.0
+          }
+        ],
+        "foot_back": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "x": 0.0
+          },
+          {
+            "t": 0.32,
+            "ease": "smooth",
+            "x": 1.5
+          },
+          {
+            "t": 0.39,
+            "ease": "smooth",
+            "x": -2.0
+          },
+          {
+            "t": 0.84,
+            "ease": "smooth",
+            "x": 0.0
+          },
+          {
+            "t": 1.05,
+            "ease": "smooth",
+            "x": 0.0
+          }
+        ],
+        "torso": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "rot": 0.0,
+            "sx": 1.0,
+            "sy": 1.0
+          },
+          {
+            "t": 0.2,
+            "ease": "smooth",
+            "rot": 8.0,
+            "sx": 1.03,
+            "sy": 0.97
+          },
+          {
+            "t": 0.33,
+            "ease": "smooth",
+            "rot": 10.0,
+            "sx": 1.05,
+            "sy": 0.95
+          },
+          {
+            "t": 0.39,
+            "ease": "smooth",
+            "rot": -12.0,
+            "sx": 0.96,
+            "sy": 1.06
+          },
+          {
+            "t": 0.56,
+            "ease": "smooth",
+            "rot": -7.0,
+            "sx": 0.99,
+            "sy": 1.02
+          },
+          {
+            "t": 0.86,
+            "ease": "smooth",
+            "rot": 0.0,
+            "sx": 1.0,
+            "sy": 1.0
+          },
+          {
+            "t": 1.05,
+            "ease": "smooth",
+            "rot": 0.0,
+            "sx": 1.0,
+            "sy": 1.0
+          }
+        ],
+        "hood_collar": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "y": 0.0,
+            "rot": 0.0
+          },
+          {
+            "t": 0.28,
+            "ease": "smooth",
+            "y": -0.6,
+            "rot": 4.0
+          },
+          {
+            "t": 0.4,
+            "ease": "smooth",
+            "y": 0.5,
+            "rot": -5.0
+          },
+          {
+            "t": 0.84,
+            "ease": "smooth",
+            "y": 0.0,
+            "rot": 0.0
+          },
+          {
+            "t": 1.05,
+            "ease": "smooth",
+            "y": 0.0,
+            "rot": 0.0
+          }
+        ],
+        "head": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "rot": 0.0
+          },
+          {
+            "t": 0.22,
+            "ease": "smooth",
+            "rot": 6.0
+          },
+          {
+            "t": 0.33,
+            "ease": "smooth",
+            "rot": 8.0
+          },
+          {
+            "t": 0.39,
+            "ease": "smooth",
+            "rot": -8.0
+          },
+          {
+            "t": 0.58,
+            "ease": "smooth",
+            "rot": -4.0
+          },
+          {
+            "t": 0.86,
+            "ease": "smooth",
+            "rot": 0.0
+          },
+          {
+            "t": 1.05,
+            "ease": "smooth",
+            "rot": 0.0
+          }
+        ],
+        "head_crest": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "rot": 0.0
+          },
+          {
+            "t": 0.25,
+            "ease": "smooth",
+            "rot": -10.0
+          },
+          {
+            "t": 0.4,
+            "ease": "smooth",
+            "rot": -14.0
+          },
+          {
+            "t": 0.6,
+            "ease": "smooth",
+            "rot": 4.0
+          },
+          {
+            "t": 0.88,
+            "ease": "smooth",
+            "rot": 0.0
+          },
+          {
+            "t": 1.05,
+            "ease": "smooth",
+            "rot": 0.0
+          }
+        ],
+        "tail": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "rot": 0.0
+          },
+          {
+            "t": 0.22,
+            "ease": "smooth",
+            "rot": -12.0
+          },
+          {
+            "t": 0.39,
+            "ease": "smooth",
+            "rot": 14.0
+          },
+          {
+            "t": 0.62,
+            "ease": "smooth",
+            "rot": -6.0
+          },
+          {
+            "t": 0.9,
+            "ease": "smooth",
+            "rot": 0.0
+          },
+          {
+            "t": 1.05,
+            "ease": "smooth",
+            "rot": 0.0
+          }
+        ],
+        "tabard": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "rot": 0.0
+          },
+          {
+            "t": 0.24,
+            "ease": "smooth",
+            "rot": -8.0
+          },
+          {
+            "t": 0.41,
+            "ease": "smooth",
+            "rot": 18.0
+          },
+          {
+            "t": 0.66,
+            "ease": "smooth",
+            "rot": -4.0
+          },
+          {
+            "t": 0.92,
+            "ease": "smooth",
+            "rot": 0.0
+          },
+          {
+            "t": 1.05,
+            "ease": "smooth",
+            "rot": 0.0
+          }
+        ],
+        "arm_back": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "rot": 0.0
+          },
+          {
+            "t": 0.22,
+            "ease": "smooth",
+            "rot": 36.0
+          },
+          {
+            "t": 0.33,
+            "ease": "smooth",
+            "rot": 44.0
+          },
+          {
+            "t": 0.39,
+            "ease": "smooth",
+            "rot": 24.0
+          },
+          {
+            "t": 0.56,
+            "ease": "smooth",
+            "rot": 20.0
+          },
+          {
+            "t": 0.86,
+            "ease": "smooth",
+            "rot": 0.0
+          },
+          {
+            "t": 1.05,
+            "ease": "smooth",
+            "rot": 0.0
+          }
+        ],
+        "staff": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "rot": 0.0
+          },
+          {
+            "t": 0.22,
+            "ease": "smooth",
+            "rot": -26.0
+          },
+          {
+            "t": 0.33,
+            "ease": "smooth",
+            "rot": -32.0
+          },
+          {
+            "t": 0.39,
+            "ease": "smooth",
+            "rot": -96.0
+          },
+          {
+            "t": 0.56,
+            "ease": "smooth",
+            "rot": -86.0
+          },
+          {
+            "t": 0.86,
+            "ease": "smooth",
+            "rot": 0.0
+          },
+          {
+            "t": 1.05,
+            "ease": "smooth",
+            "rot": 0.0
+          }
+        ],
+        "arm_front": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "rot": 0.0
+          },
+          {
+            "t": 0.22,
+            "ease": "smooth",
+            "rot": 18.0
+          },
+          {
+            "t": 0.33,
+            "ease": "smooth",
+            "rot": 24.0
+          },
+          {
+            "t": 0.39,
+            "ease": "smooth",
+            "rot": 44.0
+          },
+          {
+            "t": 0.56,
+            "ease": "smooth",
+            "rot": 30.0
+          },
+          {
+            "t": 0.86,
+            "ease": "smooth",
+            "rot": 0.0
+          },
+          {
+            "t": 1.05,
+            "ease": "smooth",
+            "rot": 0.0
+          }
+        ],
+        "hand_front": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "rot": 0.0
+          },
+          {
+            "t": 0.28,
+            "ease": "smooth",
+            "rot": 10.0
+          },
+          {
+            "t": 0.39,
+            "ease": "smooth",
+            "rot": 22.0
+          },
+          {
+            "t": 0.84,
+            "ease": "smooth",
+            "rot": 0.0
+          },
+          {
+            "t": 1.05,
+            "ease": "smooth",
+            "rot": 0.0
+          }
+        ]
+      },
+      "slots": {
+        "staff_flame": [
+          {
+            "t": 0.0,
+            "attachment": "vfx/staff_flame_0"
+          },
+          {
+            "t": 0.08,
+            "attachment": "vfx/staff_flame_2"
+          },
+          {
+            "t": 0.14,
+            "attachment": "vfx/staff_flame_charge_0"
+          },
+          {
+            "t": 0.21,
+            "attachment": "vfx/staff_flame_charge_1"
+          },
+          {
+            "t": 0.28,
+            "attachment": "vfx/staff_flame_charge_2"
+          },
+          {
+            "t": 0.35,
+            "attachment": "vfx/staff_flame_charge_1"
+          },
+          {
+            "t": 0.42,
+            "attachment": "vfx/staff_flame_charge_0"
+          },
+          {
+            "t": 0.52,
+            "attachment": "vfx/staff_flame_1"
+          },
+          {
+            "t": 0.62,
+            "attachment": "vfx/staff_flame_2"
+          },
+          {
+            "t": 0.72,
+            "attachment": "vfx/staff_flame_3"
+          },
+          {
+            "t": 0.82,
+            "attachment": "vfx/staff_flame_0"
+          },
+          {
+            "t": 0.92,
+            "attachment": "vfx/staff_flame_1"
+          }
+        ],
+        "eye_overlay": []
+      },
+      "tint": [
+        {
+          "t": 0.14,
+          "color": "#ffd490",
+          "intensity": 0.0
+        },
+        {
+          "t": 0.34,
+          "color": "#ffb860",
+          "intensity": 0.16
+        },
+        {
+          "t": 0.39,
+          "color": "#ffe8b8",
+          "intensity": 0.3
+        },
+        {
+          "t": 0.52,
+          "color": "#ffffff",
+          "intensity": 0.0
+        }
+      ],
+      "events": [
+        {
+          "t": 0.12,
+          "name": "cast_charge"
+        },
+        {
+          "t": 0.39,
+          "name": "fire_projectile",
+          "projectile": "fireball",
+          "hit_index": 1,
+          "damage_mult": 1.0
+        },
+        {
+          "t": 0.67,
+          "name": "projectile_impact",
+          "hit_index": 1
+        }
+      ],
+      "vfx": [
+        {
+          "t": 0.12,
+          "duration": 0.28,
+          "sequence": "charge_aura",
+          "space": "bone",
+          "bone": "staff_tip",
+          "x": 0.0,
+          "y": 0.0,
+          "scale": 1.0,
+          "layer": "front",
+          "upright": true
+        },
+        {
+          "t": 0.39,
+          "duration": 0.22,
+          "sequence": "muzzle_flash",
+          "space": "world",
+          "x": -43.0,
+          "y": -26.0,
+          "scale": 1.05,
+          "layer": "front"
+        },
+        {
+          "t": 0.39,
+          "duration": 0.28,
+          "sequence": "fireball",
+          "space": "projectile",
+          "from_x": -43.0,
+          "from_y": -26.0,
+          "to_x": -118.0,
+          "to_y": -32.0,
+          "arc_y": 0.0,
+          "rotate_to_vel": true,
+          "scale": 1.0,
+          "layer": "front"
+        },
+        {
+          "t": 0.67,
+          "duration": 0.34,
+          "sequence": "impact_burst",
+          "space": "world",
+          "x": -118.0,
+          "y": -32.0,
+          "scale": 1.05,
+          "layer": "front"
+        }
+      ]
+    },
+    "attack_3hit": {
+      "duration": 2.35,
+      "loop": false,
+      "fps": 30,
+      "description": "Raises staff skyward, launches 1 giant fireball straight up into a hovering sky orb, then fires 3 consecutive volley fireballs toward the target with telegraph rings & impacts!",
+      "bones": {
+        "hip": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "x": 0.0,
+            "y": 0.0,
+            "rot": 0.0
+          },
+          {
+            "t": 0.22,
+            "ease": "smooth",
+            "x": 2.0,
+            "y": 3.0,
+            "rot": 1.0
+          },
+          {
+            "t": 0.39,
+            "ease": "smooth",
+            "x": 0.5,
+            "y": -2.5,
+            "rot": -1.5
+          },
+          {
+            "t": 0.56,
+            "ease": "smooth",
+            "x": 0.0,
+            "y": 0.5,
+            "rot": 0.0
+          },
+          {
+            "t": 0.92,
+            "ease": "smooth",
+            "x": 1.0,
+            "y": 1.0,
+            "rot": 1.0
+          },
+          {
+            "t": 0.98,
+            "ease": "smooth",
+            "x": -2.2,
+            "y": 1.4,
+            "rot": -2.5
+          },
+          {
+            "t": 1.18,
+            "ease": "smooth",
+            "x": 0.6,
+            "y": 1.0,
+            "rot": 0.5
+          },
+          {
+            "t": 1.26,
+            "ease": "smooth",
+            "x": -2.5,
+            "y": 1.5,
+            "rot": -3.0
+          },
+          {
+            "t": 1.46,
+            "ease": "smooth",
+            "x": 1.2,
+            "y": 1.6,
+            "rot": 1.5
+          },
+          {
+            "t": 1.54,
+            "ease": "smooth",
+            "x": -4.0,
+            "y": 2.0,
+            "rot": -4.5
+          },
+          {
+            "t": 1.8,
+            "ease": "smooth",
+            "x": -1.5,
+            "y": 0.8,
+            "rot": -1.5
+          },
+          {
+            "t": 2.16,
+            "ease": "smooth",
+            "x": 0.0,
+            "y": 0.0,
+            "rot": 0.0
+          },
+          {
+            "t": 2.35,
+            "ease": "smooth",
+            "x": 0.0,
+            "y": 0.0,
+            "rot": 0.0
+          }
+        ],
+        "torso": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "rot": 0.0,
+            "sx": 1.0,
+            "sy": 1.0
+          },
+          {
+            "t": 0.24,
+            "ease": "smooth",
+            "rot": 4.0,
+            "sx": 1.05,
+            "sy": 0.94
+          },
+          {
+            "t": 0.4,
+            "ease": "smooth",
+            "rot": -3.0,
+            "sx": 0.94,
+            "sy": 1.08
+          },
+          {
+            "t": 0.62,
+            "ease": "smooth",
+            "rot": 2.0,
+            "sx": 1.0,
+            "sy": 1.0
+          },
+          {
+            "t": 0.96,
+            "ease": "smooth",
+            "rot": -7.0,
+            "sx": 0.98,
+            "sy": 1.03
+          },
+          {
+            "t": 1.18,
+            "ease": "smooth",
+            "rot": 2.0,
+            "sx": 1.01,
+            "sy": 0.99
+          },
+          {
+            "t": 1.24,
+            "ease": "smooth",
+            "rot": -8.0,
+            "sx": 0.97,
+            "sy": 1.04
+          },
+          {
+            "t": 1.46,
+            "ease": "smooth",
+            "rot": 3.0,
+            "sx": 1.02,
+            "sy": 0.98
+          },
+          {
+            "t": 1.52,
+            "ease": "smooth",
+            "rot": -12.0,
+            "sx": 0.95,
+            "sy": 1.06
+          },
+          {
+            "t": 1.8,
+            "ease": "smooth",
+            "rot": -4.0,
+            "sx": 1.0,
+            "sy": 1.0
+          },
+          {
+            "t": 2.16,
+            "ease": "smooth",
+            "rot": 0.0,
+            "sx": 1.0,
+            "sy": 1.0
+          },
+          {
+            "t": 2.35,
+            "ease": "smooth",
+            "rot": 0.0,
+            "sx": 1.0,
+            "sy": 1.0
+          }
+        ],
+        "hood_collar": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "y": 0.0,
+            "rot": 0.0
+          },
+          {
+            "t": 0.4,
+            "ease": "smooth",
+            "y": -1.0,
+            "rot": 3.0
+          },
+          {
+            "t": 0.98,
+            "ease": "smooth",
+            "y": 0.5,
+            "rot": -4.0
+          },
+          {
+            "t": 1.26,
+            "ease": "smooth",
+            "y": 0.5,
+            "rot": -4.0
+          },
+          {
+            "t": 1.54,
+            "ease": "smooth",
+            "y": 0.8,
+            "rot": -6.0
+          },
+          {
+            "t": 2.16,
+            "ease": "smooth",
+            "y": 0.0,
+            "rot": 0.0
+          },
+          {
+            "t": 2.35,
+            "ease": "smooth",
+            "y": 0.0,
+            "rot": 0.0
+          }
+        ],
+        "head": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "rot": 0.0
+          },
+          {
+            "t": 0.28,
+            "ease": "smooth",
+            "rot": 18.0
+          },
+          {
+            "t": 0.45,
+            "ease": "smooth",
+            "rot": 24.0
+          },
+          {
+            "t": 0.76,
+            "ease": "smooth",
+            "rot": 20.0
+          },
+          {
+            "t": 0.98,
+            "ease": "smooth",
+            "rot": 4.0
+          },
+          {
+            "t": 1.18,
+            "ease": "smooth",
+            "rot": 14.0
+          },
+          {
+            "t": 1.26,
+            "ease": "smooth",
+            "rot": 2.0
+          },
+          {
+            "t": 1.46,
+            "ease": "smooth",
+            "rot": 16.0
+          },
+          {
+            "t": 1.54,
+            "ease": "smooth",
+            "rot": -4.0
+          },
+          {
+            "t": 1.84,
+            "ease": "smooth",
+            "rot": 4.0
+          },
+          {
+            "t": 2.16,
+            "ease": "smooth",
+            "rot": 0.0
+          },
+          {
+            "t": 2.35,
+            "ease": "smooth",
+            "rot": 0.0
+          }
+        ],
+        "head_crest": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "rot": 0.0
+          },
+          {
+            "t": 0.28,
+            "ease": "smooth",
+            "rot": -12.0
+          },
+          {
+            "t": 0.44,
+            "ease": "smooth",
+            "rot": -16.0
+          },
+          {
+            "t": 0.96,
+            "ease": "smooth",
+            "rot": -10.0
+          },
+          {
+            "t": 1.24,
+            "ease": "smooth",
+            "rot": -12.0
+          },
+          {
+            "t": 1.52,
+            "ease": "smooth",
+            "rot": -18.0
+          },
+          {
+            "t": 2.16,
+            "ease": "smooth",
+            "rot": 0.0
+          },
+          {
+            "t": 2.35,
+            "ease": "smooth",
+            "rot": 0.0
+          }
+        ],
+        "tail": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "rot": 0.0
+          },
+          {
+            "t": 0.28,
+            "ease": "smooth",
+            "rot": 12.0
+          },
+          {
+            "t": 0.42,
+            "ease": "smooth",
+            "rot": -14.0
+          },
+          {
+            "t": 0.96,
+            "ease": "smooth",
+            "rot": 10.0
+          },
+          {
+            "t": 1.24,
+            "ease": "smooth",
+            "rot": -8.0
+          },
+          {
+            "t": 1.52,
+            "ease": "smooth",
+            "rot": 15.0
+          },
+          {
+            "t": 2.16,
+            "ease": "smooth",
+            "rot": 0.0
+          },
+          {
+            "t": 2.35,
+            "ease": "smooth",
+            "rot": 0.0
+          }
+        ],
+        "tabard": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "rot": 0.0
+          },
+          {
+            "t": 0.4,
+            "ease": "smooth",
+            "rot": -6.0
+          },
+          {
+            "t": 0.98,
+            "ease": "smooth",
+            "rot": 14.0
+          },
+          {
+            "t": 1.26,
+            "ease": "smooth",
+            "rot": 16.0
+          },
+          {
+            "t": 1.54,
+            "ease": "smooth",
+            "rot": 22.0
+          },
+          {
+            "t": 2.16,
+            "ease": "smooth",
+            "rot": 0.0
+          },
+          {
+            "t": 2.35,
+            "ease": "smooth",
+            "rot": 0.0
+          }
+        ],
+        "arm_back": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "rot": 0.0
+          },
+          {
+            "t": 0.26,
+            "ease": "smooth",
+            "rot": 66.0
+          },
+          {
+            "t": 0.4,
+            "ease": "smooth",
+            "rot": 78.0
+          },
+          {
+            "t": 0.84,
+            "ease": "smooth",
+            "rot": 68.0
+          },
+          {
+            "t": 0.98,
+            "ease": "smooth",
+            "rot": 46.0
+          },
+          {
+            "t": 1.18,
+            "ease": "smooth",
+            "rot": 64.0
+          },
+          {
+            "t": 1.26,
+            "ease": "smooth",
+            "rot": 44.0
+          },
+          {
+            "t": 1.46,
+            "ease": "smooth",
+            "rot": 66.0
+          },
+          {
+            "t": 1.54,
+            "ease": "smooth",
+            "rot": 36.0
+          },
+          {
+            "t": 1.86,
+            "ease": "smooth",
+            "rot": 18.0
+          },
+          {
+            "t": 2.16,
+            "ease": "smooth",
+            "rot": 0.0
+          },
+          {
+            "t": 2.35,
+            "ease": "smooth",
+            "rot": 0.0
+          }
+        ],
+        "staff": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "rot": 0.0
+          },
+          {
+            "t": 0.26,
+            "ease": "smooth",
+            "rot": -60.0
+          },
+          {
+            "t": 0.4,
+            "ease": "smooth",
+            "rot": -74.0
+          },
+          {
+            "t": 0.84,
+            "ease": "smooth",
+            "rot": -66.0
+          },
+          {
+            "t": 0.98,
+            "ease": "smooth",
+            "rot": -82.0
+          },
+          {
+            "t": 1.18,
+            "ease": "smooth",
+            "rot": -64.0
+          },
+          {
+            "t": 1.26,
+            "ease": "smooth",
+            "rot": -84.0
+          },
+          {
+            "t": 1.46,
+            "ease": "smooth",
+            "rot": -66.0
+          },
+          {
+            "t": 1.54,
+            "ease": "smooth",
+            "rot": -90.0
+          },
+          {
+            "t": 1.86,
+            "ease": "smooth",
+            "rot": -24.0
+          },
+          {
+            "t": 2.16,
+            "ease": "smooth",
+            "rot": 0.0
+          },
+          {
+            "t": 2.35,
+            "ease": "smooth",
+            "rot": 0.0
+          }
+        ],
+        "arm_front": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "rot": 0.0
+          },
+          {
+            "t": 0.28,
+            "ease": "smooth",
+            "rot": 68.0
+          },
+          {
+            "t": 0.4,
+            "ease": "smooth",
+            "rot": 92.0
+          },
+          {
+            "t": 0.84,
+            "ease": "smooth",
+            "rot": 82.0
+          },
+          {
+            "t": 0.96,
+            "ease": "smooth",
+            "rot": 40.0
+          },
+          {
+            "t": 1.16,
+            "ease": "smooth",
+            "rot": 74.0
+          },
+          {
+            "t": 1.24,
+            "ease": "smooth",
+            "rot": 38.0
+          },
+          {
+            "t": 1.44,
+            "ease": "smooth",
+            "rot": 78.0
+          },
+          {
+            "t": 1.52,
+            "ease": "smooth",
+            "rot": 30.0
+          },
+          {
+            "t": 1.86,
+            "ease": "smooth",
+            "rot": 14.0
+          },
+          {
+            "t": 2.16,
+            "ease": "smooth",
+            "rot": 0.0
+          },
+          {
+            "t": 2.35,
+            "ease": "smooth",
+            "rot": 0.0
+          }
+        ],
+        "hand_front": [
+          {
+            "t": 0.0,
+            "ease": "smooth",
+            "rot": 0.0
+          },
+          {
+            "t": 0.4,
+            "ease": "smooth",
+            "rot": 20.0
+          },
+          {
+            "t": 0.96,
+            "ease": "smooth",
+            "rot": 12.0
+          },
+          {
+            "t": 1.24,
+            "ease": "smooth",
+            "rot": 14.0
+          },
+          {
+            "t": 1.52,
+            "ease": "smooth",
+            "rot": 18.0
+          },
+          {
+            "t": 2.16,
+            "ease": "smooth",
+            "rot": 0.0
+          },
+          {
+            "t": 2.35,
+            "ease": "smooth",
+            "rot": 0.0
+          }
+        ]
+      },
+      "slots": {
+        "staff_flame": [
+          {
+            "t": 0.0,
+            "attachment": "vfx/staff_flame_0"
+          },
+          {
+            "t": 0.07,
+            "attachment": "vfx/staff_flame_1"
+          },
+          {
+            "t": 0.14,
+            "attachment": "vfx/staff_flame_charge_0"
+          },
+          {
+            "t": 0.22,
+            "attachment": "vfx/staff_flame_charge_1"
+          },
+          {
+            "t": 0.3,
+            "attachment": "vfx/staff_flame_charge_2"
+          },
+          {
+            "t": 0.38,
+            "attachment": "vfx/staff_flame_charge_0"
+          },
+          {
+            "t": 0.46,
+            "attachment": "vfx/staff_flame_charge_1"
+          },
+          {
+            "t": 0.54,
+            "attachment": "vfx/staff_flame_charge_2"
+          },
+          {
+            "t": 0.62,
+            "attachment": "vfx/staff_flame_charge_0"
+          },
+          {
+            "t": 0.7,
+            "attachment": "vfx/staff_flame_charge_1"
+          },
+          {
+            "t": 0.78,
+            "attachment": "vfx/staff_flame_charge_2"
+          },
+          {
+            "t": 0.86,
+            "attachment": "vfx/staff_flame_charge_0"
+          },
+          {
+            "t": 0.94,
+            "attachment": "vfx/staff_flame_charge_1"
+          },
+          {
+            "t": 1.02,
+            "attachment": "vfx/staff_flame_charge_2"
+          },
+          {
+            "t": 1.1,
+            "attachment": "vfx/staff_flame_charge_0"
+          },
+          {
+            "t": 1.18,
+            "attachment": "vfx/staff_flame_charge_1"
+          },
+          {
+            "t": 1.26,
+            "attachment": "vfx/staff_flame_charge_2"
+          },
+          {
+            "t": 1.34,
+            "attachment": "vfx/staff_flame_charge_0"
+          },
+          {
+            "t": 1.42,
+            "attachment": "vfx/staff_flame_charge_1"
+          },
+          {
+            "t": 1.5,
+            "attachment": "vfx/staff_flame_charge_2"
+          },
+          {
+            "t": 1.58,
+            "attachment": "vfx/staff_flame_charge_0"
+          },
+          {
+            "t": 1.66,
+            "attachment": "vfx/staff_flame_charge_1"
+          },
+          {
+            "t": 1.74,
+            "attachment": "vfx/staff_flame_charge_2"
+          },
+          {
+            "t": 1.84,
+            "attachment": "vfx/staff_flame_0"
+          },
+          {
+            "t": 1.94,
+            "attachment": "vfx/staff_flame_1"
+          },
+          {
+            "t": 2.04,
+            "attachment": "vfx/staff_flame_2"
+          },
+          {
+            "t": 2.14,
+            "attachment": "vfx/staff_flame_3"
+          },
+          {
+            "t": 2.24,
+            "attachment": "vfx/staff_flame_0"
+          },
+          {
+            "t": 2.34,
+            "attachment": "vfx/staff_flame_1"
+          }
+        ],
+        "eye_overlay": []
+      },
+      "tint": [
+        {
+          "t": 0.14,
+          "color": "#ffd080",
+          "intensity": 0.0
+        },
+        {
+          "t": 0.39,
+          "color": "#ffdc94",
+          "intensity": 0.45
+        },
+        {
+          "t": 0.58,
+          "color": "#ffe4b0",
+          "intensity": 0.15
+        },
+        {
+          "t": 0.96,
+          "color": "#ffe4b0",
+          "intensity": 0.3
+        },
+        {
+          "t": 1.24,
+          "color": "#ffe4b0",
+          "intensity": 0.32
+        },
+        {
+          "t": 1.52,
+          "color": "#ffd070",
+          "intensity": 0.5
+        },
+        {
+          "t": 1.78,
+          "color": "#ffffff",
+          "intensity": 0.0
+        }
+      ],
+      "events": [
+        {
+          "t": 0.12,
+          "name": "cast_charge_sky"
+        },
+        {
+          "t": 0.4,
+          "name": "launch_sky_orb"
+        },
+        {
+          "t": 0.68,
+          "name": "sky_orb_ready"
+        },
+        {
+          "t": 0.96,
+          "name": "fire_projectile",
+          "projectile": "fireball_small",
+          "hit_index": 1,
+          "damage_mult": 0.6
+        },
+        {
+          "t": 1.22,
+          "name": "projectile_impact",
+          "hit_index": 1
+        },
+        {
+          "t": 1.24,
+          "name": "fire_projectile",
+          "projectile": "fireball_small",
+          "hit_index": 2,
+          "damage_mult": 0.6
+        },
+        {
+          "t": 1.5,
+          "name": "projectile_impact",
+          "hit_index": 2
+        },
+        {
+          "t": 1.52,
+          "name": "fire_projectile",
+          "projectile": "fireball",
+          "hit_index": 3,
+          "damage_mult": 1.0
+        },
+        {
+          "t": 1.78,
+          "name": "projectile_impact",
+          "hit_index": 3
+        }
+      ],
+      "vfx": [
+        {
+          "t": 0.12,
+          "duration": 0.3,
+          "sequence": "charge_aura",
+          "space": "bone",
+          "bone": "staff_tip",
+          "x": 0.0,
+          "y": 0.0,
+          "scale": 1.15,
+          "layer": "front",
+          "upright": true
+        },
+        {
+          "t": 0.4,
+          "duration": 0.22,
+          "sequence": "muzzle_flash",
+          "space": "world",
+          "x": -14.4,
+          "y": -65.7,
+          "scale": 1.15,
+          "layer": "front"
+        },
+        {
+          "t": 0.4,
+          "duration": 0.28,
+          "sequence": "fireball",
+          "space": "projectile",
+          "from_x": -14.4,
+          "from_y": -65.7,
+          "to_x": -14.4,
+          "to_y": -106.0,
+          "arc_y": 0.0,
+          "rotate_to_vel": true,
+          "scale": 1.0,
+          "layer": "front"
+        },
+        {
+          "t": 0.68,
+          "duration": 1.16,
+          "sequence": "sky_orb",
+          "space": "world",
+          "x": -14.0,
+          "y": -106.0,
+          "scale": 1.0,
+          "scale_pulse": [
+            {
+              "t": 0.0,
+              "s": 0.5
+            },
+            {
+              "t": 0.1,
+              "s": 1.2
+            },
+            {
+              "t": 0.24,
+              "s": 1.0
+            },
+            {
+              "t": 0.28,
+              "s": 1.18
+            },
+            {
+              "t": 0.56,
+              "s": 1.18
+            },
+            {
+              "t": 0.84,
+              "s": 1.32
+            },
+            {
+              "t": 1.02,
+              "s": 1.0
+            },
+            {
+              "t": 1.16,
+              "s": 0.0
+            }
+          ],
+          "layer": "front"
+        },
+        {
+          "t": 0.68,
+          "duration": 0.26,
+          "sequence": "sky_orb_ring",
+          "space": "world",
+          "x": -14.0,
+          "y": -106.0,
+          "scale": 1.1,
+          "layer": "back"
+        },
+        {
+          "t": 0.9,
+          "duration": 0.24,
+          "sequence": "sky_orb_ring",
+          "space": "world",
+          "x": -14.0,
+          "y": -106.0,
+          "scale": 0.95,
+          "layer": "back"
+        },
+        {
+          "t": 1.18,
+          "duration": 0.24,
+          "sequence": "sky_orb_ring",
+          "space": "world",
+          "x": -14.0,
+          "y": -106.0,
+          "scale": 1.0,
+          "layer": "back"
+        },
+        {
+          "t": 1.46,
+          "duration": 0.26,
+          "sequence": "sky_orb_ring",
+          "space": "world",
+          "x": -14.0,
+          "y": -106.0,
+          "scale": 1.25,
+          "layer": "back"
+        },
+        {
+          "t": 0.96,
+          "duration": 0.18,
+          "sequence": "muzzle_flash",
+          "space": "world",
+          "x": -14.0,
+          "y": -106.0,
+          "scale": 0.9,
+          "layer": "front"
+        },
+        {
+          "t": 0.96,
+          "duration": 0.26,
+          "sequence": "fireball_small",
+          "space": "projectile",
+          "from_x": -14.0,
+          "from_y": -106.0,
+          "to_x": -118.0,
+          "to_y": -32.0,
+          "arc_y": -10.0,
+          "rotate_to_vel": true,
+          "scale": 1.05,
+          "layer": "front"
+        },
+        {
+          "t": 1.22,
+          "duration": 0.3,
+          "sequence": "impact_burst",
+          "space": "world",
+          "x": -118.0,
+          "y": -32.0,
+          "scale": 0.9,
+          "layer": "front"
+        },
+        {
+          "t": 1.24,
+          "duration": 0.18,
+          "sequence": "muzzle_flash",
+          "space": "world",
+          "x": -14.0,
+          "y": -106.0,
+          "scale": 0.95,
+          "layer": "front"
+        },
+        {
+          "t": 1.24,
+          "duration": 0.26,
+          "sequence": "fireball_small",
+          "space": "projectile",
+          "from_x": -14.0,
+          "from_y": -106.0,
+          "to_x": -110.0,
+          "to_y": -42.0,
+          "arc_y": -6.0,
+          "rotate_to_vel": true,
+          "scale": 1.1,
+          "layer": "front"
+        },
+        {
+          "t": 1.5,
+          "duration": 0.3,
+          "sequence": "impact_burst",
+          "space": "world",
+          "x": -110.0,
+          "y": -42.0,
+          "scale": 0.95,
+          "layer": "front"
+        },
+        {
+          "t": 1.52,
+          "duration": 0.2,
+          "sequence": "muzzle_flash",
+          "space": "world",
+          "x": -14.0,
+          "y": -106.0,
+          "scale": 1.25,
+          "layer": "front"
+        },
+        {
+          "t": 1.52,
+          "duration": 0.26,
+          "sequence": "fireball",
+          "space": "projectile",
+          "from_x": -14.0,
+          "from_y": -106.0,
+          "to_x": -122.0,
+          "to_y": -26.0,
+          "arc_y": -12.0,
+          "rotate_to_vel": true,
+          "scale": 1.05,
+          "layer": "front"
+        },
+        {
+          "t": 1.78,
+          "duration": 0.36,
+          "sequence": "impact_burst",
+          "space": "world",
+          "x": -122.0,
+          "y": -26.0,
+          "scale": 1.3,
+          "layer": "front"
+        },
+        {
+          "t": 1.72,
+          "duration": 0.28,
+          "sequence": "impact_burst",
+          "space": "world",
+          "x": -14.0,
+          "y": -106.0,
+          "scale": 0.65,
+          "layer": "front"
+        }
+      ]
+    }
+  }
+}

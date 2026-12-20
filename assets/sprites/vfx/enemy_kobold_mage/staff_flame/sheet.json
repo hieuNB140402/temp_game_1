@@ -1,0 +1,56 @@
+{
+ "frames": [
+  {
+   "filename": "staff_flame 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 12,
+    "h": 18
+   },
+   "duration": 100
+  },
+  {
+   "filename": "staff_flame 1",
+   "frame": {
+    "x": 12,
+    "y": 0,
+    "w": 12,
+    "h": 18
+   },
+   "duration": 100
+  },
+  {
+   "filename": "staff_flame 2",
+   "frame": {
+    "x": 24,
+    "y": 0,
+    "w": 12,
+    "h": 18
+   },
+   "duration": 100
+  },
+  {
+   "filename": "staff_flame 3",
+   "frame": {
+    "x": 36,
+    "y": 0,
+    "w": 12,
+    "h": 18
+   },
+   "duration": 100
+  }
+ ],
+ "meta": {
+  "image": "sheet.png",
+  "size": {
+   "w": 48,
+   "h": 18
+  },
+  "loop": true,
+  "pivot": [
+   6.0,
+   15.0
+  ]
+ }
+}

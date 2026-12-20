@@ -1278,6 +1278,54 @@
       "volumeDb": 0.0,
       "delayMs": 0,
       "pitchVariance": 0.04
+    },
+    "kobold_mage_kob_charge": {
+      "file": "res://assets/audio/sfx/enemies/enemy_kobold_mage/kob_charge.wav",
+      "volumeDb": -9.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "kobold_mage_kob_cast": {
+      "file": "res://assets/audio/sfx/enemies/enemy_kobold_mage/kob_cast.wav",
+      "volumeDb": -6.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "kobold_mage_kob_burst": {
+      "file": "res://assets/audio/sfx/enemies/enemy_kobold_mage/kob_burst.wav",
+      "volumeDb": -6.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "kobold_mage_kob_orb": {
+      "file": "res://assets/audio/sfx/enemies/enemy_kobold_mage/kob_orb.wav",
+      "volumeDb": -10.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "kobold_mage_kob_hiss": {
+      "file": "res://assets/audio/sfx/enemies/enemy_kobold_mage/kob_hiss.wav",
+      "volumeDb": -8.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "kobold_mage_kob_shriek": {
+      "file": "res://assets/audio/sfx/enemies/enemy_kobold_mage/kob_shriek.wav",
+      "volumeDb": -7.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "kobold_mage_kob_douse": {
+      "file": "res://assets/audio/sfx/enemies/enemy_kobold_mage/kob_douse.wav",
+      "volumeDb": -8.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "kobold_mage_kob_ash": {
+      "file": "res://assets/audio/sfx/enemies/enemy_kobold_mage/kob_ash.wav",
+      "volumeDb": -7.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
     }
   },
   "defaults": {
@@ -2896,6 +2944,92 @@
           "layers": [
             {
               "key": "spearman_spear_growl",
+              "delayMs": 0
+            }
+          ]
+        }
+      }
+    },
+    "enemy_kobold_mage": {
+      "clips": {
+        "atk_kfire_1": {
+          "layers": [
+            {
+              "key": "kobold_mage_kob_charge",
+              "delayMs": 120
+            },
+            {
+              "key": "kobold_mage_kob_cast",
+              "delayMs": 600
+            },
+            {
+              "key": "kobold_mage_kob_burst",
+              "delayMs": 950
+            }
+          ]
+        },
+        "atk_kvolley_1": {
+          "layers": [
+            {
+              "key": "kobold_mage_kob_charge",
+              "delayMs": 120
+            },
+            {
+              "key": "kobold_mage_kob_cast",
+              "delayMs": 540
+            },
+            {
+              "key": "kobold_mage_kob_orb",
+              "delayMs": 850
+            },
+            {
+              "key": "kobold_mage_kob_cast",
+              "delayMs": 1180
+            },
+            {
+              "key": "kobold_mage_kob_burst",
+              "delayMs": 1500
+            },
+            {
+              "key": "kobold_mage_kob_cast",
+              "delayMs": 1630
+            },
+            {
+              "key": "kobold_mage_kob_burst",
+              "delayMs": 1950
+            },
+            {
+              "key": "kobold_mage_kob_cast",
+              "delayMs": 2080
+            },
+            {
+              "key": "kobold_mage_kob_burst",
+              "delayMs": 2450
+            }
+          ]
+        },
+        "defeated": {
+          "layers": [
+            {
+              "key": "kobold_mage_kob_shriek",
+              "delayMs": 40
+            },
+            {
+              "key": "kobold_mage_kob_douse",
+              "delayMs": 730
+            },
+            {
+              "key": "kobold_mage_kob_ash",
+              "delayMs": 1850
+            }
+          ]
+        }
+      },
+      "events": {
+        "staggered": {
+          "layers": [
+            {
+              "key": "kobold_mage_kob_hiss",
               "delayMs": 0
             }
           ]

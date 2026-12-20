@@ -1,0 +1,2135 @@
+{
+  "meta": {
+    "name": "kobold_mage",
+    "image": "kobold_mage_atlas.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 256,
+      "h": 256
+    },
+    "padding": 2,
+    "filter": "nearest",
+    "frame_count": 64,
+    "character_canvas": {
+      "w": 64,
+      "h": 64
+    },
+    "ground_origin_canvas": {
+      "x": 32.0,
+      "y": 60.0
+    },
+    "facing": "left",
+    "coordinate_system": "godot_2d_y_down_deg_cw"
+  },
+  "frames": {
+    "part/tail": {
+      "category": "part",
+      "name": "tail",
+      "rect": {
+        "x": 154,
+        "y": 139,
+        "w": 21,
+        "h": 14
+      },
+      "uv": {
+        "u0": 0.601562,
+        "v0": 0.542969,
+        "u1": 0.683594,
+        "v1": 0.597656
+      },
+      "pivot": {
+        "x": 7.0,
+        "y": 10.0
+      },
+      "source_size": {
+        "w": 21,
+        "h": 14
+      },
+      "original_crop_box": [
+        39,
+        42,
+        60,
+        56
+      ],
+      "source_path": "parts/tail.png"
+    },
+    "part/foot_back": {
+      "category": "part",
+      "name": "foot_back",
+      "rect": {
+        "x": 174,
+        "y": 157,
+        "w": 10,
+        "h": 8
+      },
+      "uv": {
+        "u0": 0.679688,
+        "v0": 0.613281,
+        "u1": 0.71875,
+        "v1": 0.644531
+      },
+      "pivot": {
+        "x": 6.0,
+        "y": 4.0
+      },
+      "source_size": {
+        "w": 10,
+        "h": 8
+      },
+      "original_crop_box": [
+        19,
+        52,
+        29,
+        60
+      ],
+      "source_path": "parts/foot_back.png"
+    },
+    "part/foot_front": {
+      "category": "part",
+      "name": "foot_front",
+      "rect": {
+        "x": 151,
+        "y": 157,
+        "w": 10,
+        "h": 10
+      },
+      "uv": {
+        "u0": 0.589844,
+        "v0": 0.613281,
+        "u1": 0.628906,
+        "v1": 0.652344
+      },
+      "pivot": {
+        "x": 5.0,
+        "y": 4.0
+      },
+      "source_size": {
+        "w": 10,
+        "h": 10
+      },
+      "original_crop_box": [
+        38,
+        52,
+        48,
+        62
+      ],
+      "source_path": "parts/foot_front.png"
+    },
+    "part/robe_lower": {
+      "category": "part",
+      "name": "robe_lower",
+      "rect": {
+        "x": 86,
+        "y": 88,
+        "w": 26,
+        "h": 22
+      },
+      "uv": {
+        "u0": 0.335938,
+        "v0": 0.34375,
+        "u1": 0.4375,
+        "v1": 0.429688
+      },
+      "pivot": {
+        "x": 11.0,
+        "y": 2.0
+      },
+      "source_size": {
+        "w": 26,
+        "h": 22
+      },
+      "original_crop_box": [
+        22,
+        36,
+        48,
+        58
+      ],
+      "source_path": "parts/robe_lower.png"
+    },
+    "part/tabard": {
+      "category": "part",
+      "name": "tabard",
+      "rect": {
+        "x": 231,
+        "y": 116,
+        "w": 9,
+        "h": 17
+      },
+      "uv": {
+        "u0": 0.902344,
+        "v0": 0.453125,
+        "u1": 0.9375,
+        "v1": 0.519531
+      },
+      "pivot": {
+        "x": 4.0,
+        "y": 2.0
+      },
+      "source_size": {
+        "w": 9,
+        "h": 17
+      },
+      "original_crop_box": [
+        27,
+        37,
+        36,
+        54
+      ],
+      "source_path": "parts/tabard.png"
+    },
+    "part/arm_back": {
+      "category": "part",
+      "name": "arm_back",
+      "rect": {
+        "x": 196,
+        "y": 116,
+        "w": 16,
+        "h": 17
+      },
+      "uv": {
+        "u0": 0.765625,
+        "v0": 0.453125,
+        "u1": 0.828125,
+        "v1": 0.519531
+      },
+      "pivot": {
+        "x": 12.0,
+        "y": 4.0
+      },
+      "source_size": {
+        "w": 16,
+        "h": 17
+      },
+      "original_crop_box": [
+        14,
+        26,
+        30,
+        43
+      ],
+      "source_path": "parts/arm_back.png"
+    },
+    "part/staff": {
+      "category": "part",
+      "name": "staff",
+      "rect": {
+        "x": 2,
+        "y": 2,
+        "w": 13,
+        "h": 50
+      },
+      "uv": {
+        "u0": 0.007812,
+        "v0": 0.007812,
+        "u1": 0.058594,
+        "v1": 0.203125
+      },
+      "pivot": {
+        "x": 7.5,
+        "y": 23.5
+      },
+      "source_size": {
+        "w": 13,
+        "h": 50
+      },
+      "original_crop_box": [
+        5,
+        9,
+        18,
+        59
+      ],
+      "source_path": "parts/staff.png"
+    },
+    "part/staff_flame": {
+      "category": "part",
+      "name": "staff_flame",
+      "rect": {
+        "x": 122,
+        "y": 139,
+        "w": 10,
+        "h": 16
+      },
+      "uv": {
+        "u0": 0.476562,
+        "v0": 0.542969,
+        "u1": 0.515625,
+        "v1": 0.605469
+      },
+      "pivot": {
+        "x": 5.0,
+        "y": 13.0
+      },
+      "source_size": {
+        "w": 10,
+        "h": 16
+      },
+      "original_crop_box": [
+        5,
+        1,
+        15,
+        17
+      ],
+      "source_path": "parts/staff_flame.png"
+    },
+    "part/hand_back_fingers": {
+      "category": "part",
+      "name": "hand_back_fingers",
+      "rect": {
+        "x": 186,
+        "y": 157,
+        "w": 7,
+        "h": 7
+      },
+      "uv": {
+        "u0": 0.726562,
+        "v0": 0.613281,
+        "u1": 0.753906,
+        "v1": 0.640625
+      },
+      "pivot": {
+        "x": 4.0,
+        "y": 2.5
+      },
+      "source_size": {
+        "w": 7,
+        "h": 7
+      },
+      "original_crop_box": [
+        9,
+        30,
+        16,
+        37
+      ],
+      "source_path": "parts/hand_back_fingers.png"
+    },
+    "part/torso": {
+      "category": "part",
+      "name": "torso",
+      "rect": {
+        "x": 134,
+        "y": 139,
+        "w": 18,
+        "h": 15
+      },
+      "uv": {
+        "u0": 0.523438,
+        "v0": 0.542969,
+        "u1": 0.59375,
+        "v1": 0.601562
+      },
+      "pivot": {
+        "x": 10.0,
+        "y": 13.0
+      },
+      "source_size": {
+        "w": 18,
+        "h": 15
+      },
+      "original_crop_box": [
+        23,
+        24,
+        41,
+        39
+      ],
+      "source_path": "parts/torso.png"
+    },
+    "part/hand_front": {
+      "category": "part",
+      "name": "hand_front",
+      "rect": {
+        "x": 163,
+        "y": 157,
+        "w": 9,
+        "h": 9
+      },
+      "uv": {
+        "u0": 0.636719,
+        "v0": 0.613281,
+        "u1": 0.671875,
+        "v1": 0.648438
+      },
+      "pivot": {
+        "x": 2.5,
+        "y": 2.0
+      },
+      "source_size": {
+        "w": 9,
+        "h": 9
+      },
+      "original_crop_box": [
+        43,
+        37,
+        52,
+        46
+      ],
+      "source_path": "parts/hand_front.png"
+    },
+    "part/arm_front": {
+      "category": "part",
+      "name": "arm_front",
+      "rect": {
+        "x": 214,
+        "y": 116,
+        "w": 15,
+        "h": 17
+      },
+      "uv": {
+        "u0": 0.835938,
+        "v0": 0.453125,
+        "u1": 0.894531,
+        "v1": 0.519531
+      },
+      "pivot": {
+        "x": 4.0,
+        "y": 4.0
+      },
+      "source_size": {
+        "w": 15,
+        "h": 17
+      },
+      "original_crop_box": [
+        37,
+        22,
+        52,
+        39
+      ],
+      "source_path": "parts/arm_front.png"
+    },
+    "part/head_crest": {
+      "category": "part",
+      "name": "head_crest",
+      "rect": {
+        "x": 177,
+        "y": 139,
+        "w": 15,
+        "h": 14
+      },
+      "uv": {
+        "u0": 0.691406,
+        "v0": 0.542969,
+        "u1": 0.75,
+        "v1": 0.597656
+      },
+      "pivot": {
+        "x": 5.0,
+        "y": 8.0
+      },
+      "source_size": {
+        "w": 15,
+        "h": 14
+      },
+      "original_crop_box": [
+        30,
+        2,
+        45,
+        16
+      ],
+      "source_path": "parts/head_crest.png"
+    },
+    "part/head": {
+      "category": "part",
+      "name": "head",
+      "rect": {
+        "x": 2,
+        "y": 116,
+        "w": 22,
+        "h": 21
+      },
+      "uv": {
+        "u0": 0.007812,
+        "v0": 0.453125,
+        "u1": 0.09375,
+        "v1": 0.535156
+      },
+      "pivot": {
+        "x": 11.0,
+        "y": 17.0
+      },
+      "source_size": {
+        "w": 22,
+        "h": 21
+      },
+      "original_crop_box": [
+        21,
+        4,
+        43,
+        25
+      ],
+      "source_path": "parts/head.png"
+    },
+    "part/hood_collar": {
+      "category": "part",
+      "name": "hood_collar",
+      "rect": {
+        "x": 125,
+        "y": 157,
+        "w": 24,
+        "h": 10
+      },
+      "uv": {
+        "u0": 0.488281,
+        "v0": 0.613281,
+        "u1": 0.582031,
+        "v1": 0.652344
+      },
+      "pivot": {
+        "x": 10.0,
+        "y": 4.0
+      },
+      "source_size": {
+        "w": 24,
+        "h": 10
+      },
+      "original_crop_box": [
+        23,
+        20,
+        47,
+        30
+      ],
+      "source_path": "parts/hood_collar.png"
+    },
+    "overlay/eye_blink": {
+      "category": "overlay",
+      "name": "eye_blink",
+      "rect": {
+        "x": 212,
+        "y": 157,
+        "w": 4,
+        "h": 2
+      },
+      "uv": {
+        "u0": 0.828125,
+        "v0": 0.613281,
+        "u1": 0.84375,
+        "v1": 0.621094
+      },
+      "pivot": {
+        "x": 2.0,
+        "y": 1.0
+      },
+      "source_size": {
+        "w": 4,
+        "h": 2
+      },
+      "original_crop_box": [
+        27,
+        12,
+        31,
+        14
+      ],
+      "source_path": "overlays/eye_blink.png"
+    },
+    "overlay/eye_hurt": {
+      "category": "overlay",
+      "name": "eye_hurt",
+      "rect": {
+        "x": 201,
+        "y": 157,
+        "w": 4,
+        "h": 3
+      },
+      "uv": {
+        "u0": 0.785156,
+        "v0": 0.613281,
+        "u1": 0.800781,
+        "v1": 0.625
+      },
+      "pivot": {
+        "x": 2.0,
+        "y": 1.0
+      },
+      "source_size": {
+        "w": 4,
+        "h": 3
+      },
+      "original_crop_box": [
+        27,
+        12,
+        31,
+        15
+      ],
+      "source_path": "overlays/eye_hurt.png"
+    },
+    "overlay/eye_stun": {
+      "category": "overlay",
+      "name": "eye_stun",
+      "rect": {
+        "x": 207,
+        "y": 157,
+        "w": 3,
+        "h": 3
+      },
+      "uv": {
+        "u0": 0.808594,
+        "v0": 0.613281,
+        "u1": 0.820312,
+        "v1": 0.625
+      },
+      "pivot": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "source_size": {
+        "w": 3,
+        "h": 3
+      },
+      "original_crop_box": [
+        28,
+        12,
+        31,
+        15
+      ],
+      "source_path": "overlays/eye_stun.png"
+    },
+    "overlay/eye_dead": {
+      "category": "overlay",
+      "name": "eye_dead",
+      "rect": {
+        "x": 195,
+        "y": 157,
+        "w": 4,
+        "h": 3
+      },
+      "uv": {
+        "u0": 0.761719,
+        "v0": 0.613281,
+        "u1": 0.777344,
+        "v1": 0.625
+      },
+      "pivot": {
+        "x": 2.0,
+        "y": 1.0
+      },
+      "source_size": {
+        "w": 4,
+        "h": 3
+      },
+      "original_crop_box": [
+        27,
+        12,
+        31,
+        15
+      ],
+      "source_path": "overlays/eye_dead.png"
+    },
+    "vfx/staff_flame_0": {
+      "category": "vfx",
+      "name": "staff_flame_0",
+      "rect": {
+        "x": 140,
+        "y": 116,
+        "w": 12,
+        "h": 18
+      },
+      "uv": {
+        "u0": 0.546875,
+        "v0": 0.453125,
+        "u1": 0.59375,
+        "v1": 0.523438
+      },
+      "pivot": {
+        "x": 6.0,
+        "y": 15.0
+      },
+      "source_size": {
+        "w": 12,
+        "h": 18
+      },
+      "original_crop_box": [
+        0,
+        0,
+        12,
+        18
+      ],
+      "source_path": "vfx/staff_flame_0.png"
+    },
+    "vfx/staff_flame_1": {
+      "category": "vfx",
+      "name": "staff_flame_1",
+      "rect": {
+        "x": 154,
+        "y": 116,
+        "w": 12,
+        "h": 18
+      },
+      "uv": {
+        "u0": 0.601562,
+        "v0": 0.453125,
+        "u1": 0.648438,
+        "v1": 0.523438
+      },
+      "pivot": {
+        "x": 6.0,
+        "y": 15.0
+      },
+      "source_size": {
+        "w": 12,
+        "h": 18
+      },
+      "original_crop_box": [
+        0,
+        0,
+        12,
+        18
+      ],
+      "source_path": "vfx/staff_flame_1.png"
+    },
+    "vfx/staff_flame_2": {
+      "category": "vfx",
+      "name": "staff_flame_2",
+      "rect": {
+        "x": 168,
+        "y": 116,
+        "w": 12,
+        "h": 18
+      },
+      "uv": {
+        "u0": 0.65625,
+        "v0": 0.453125,
+        "u1": 0.703125,
+        "v1": 0.523438
+      },
+      "pivot": {
+        "x": 6.0,
+        "y": 15.0
+      },
+      "source_size": {
+        "w": 12,
+        "h": 18
+      },
+      "original_crop_box": [
+        0,
+        0,
+        12,
+        18
+      ],
+      "source_path": "vfx/staff_flame_2.png"
+    },
+    "vfx/staff_flame_3": {
+      "category": "vfx",
+      "name": "staff_flame_3",
+      "rect": {
+        "x": 182,
+        "y": 116,
+        "w": 12,
+        "h": 18
+      },
+      "uv": {
+        "u0": 0.710938,
+        "v0": 0.453125,
+        "u1": 0.757812,
+        "v1": 0.523438
+      },
+      "pivot": {
+        "x": 6.0,
+        "y": 15.0
+      },
+      "source_size": {
+        "w": 12,
+        "h": 18
+      },
+      "original_crop_box": [
+        0,
+        0,
+        12,
+        18
+      ],
+      "source_path": "vfx/staff_flame_3.png"
+    },
+    "vfx/staff_flame_charge_0": {
+      "category": "vfx",
+      "name": "staff_flame_charge_0",
+      "rect": {
+        "x": 186,
+        "y": 88,
+        "w": 18,
+        "h": 22
+      },
+      "uv": {
+        "u0": 0.726562,
+        "v0": 0.34375,
+        "u1": 0.796875,
+        "v1": 0.429688
+      },
+      "pivot": {
+        "x": 8.5,
+        "y": 18.0
+      },
+      "source_size": {
+        "w": 18,
+        "h": 22
+      },
+      "original_crop_box": [
+        0,
+        0,
+        18,
+        22
+      ],
+      "source_path": "vfx/staff_flame_charge_0.png"
+    },
+    "vfx/staff_flame_charge_1": {
+      "category": "vfx",
+      "name": "staff_flame_charge_1",
+      "rect": {
+        "x": 206,
+        "y": 88,
+        "w": 18,
+        "h": 22
+      },
+      "uv": {
+        "u0": 0.804688,
+        "v0": 0.34375,
+        "u1": 0.875,
+        "v1": 0.429688
+      },
+      "pivot": {
+        "x": 8.5,
+        "y": 18.0
+      },
+      "source_size": {
+        "w": 18,
+        "h": 22
+      },
+      "original_crop_box": [
+        0,
+        0,
+        18,
+        22
+      ],
+      "source_path": "vfx/staff_flame_charge_1.png"
+    },
+    "vfx/staff_flame_charge_2": {
+      "category": "vfx",
+      "name": "staff_flame_charge_2",
+      "rect": {
+        "x": 226,
+        "y": 88,
+        "w": 18,
+        "h": 22
+      },
+      "uv": {
+        "u0": 0.882812,
+        "v0": 0.34375,
+        "u1": 0.953125,
+        "v1": 0.429688
+      },
+      "pivot": {
+        "x": 8.5,
+        "y": 18.0
+      },
+      "source_size": {
+        "w": 18,
+        "h": 22
+      },
+      "original_crop_box": [
+        0,
+        0,
+        18,
+        22
+      ],
+      "source_path": "vfx/staff_flame_charge_2.png"
+    },
+    "vfx/staff_smoke_0": {
+      "category": "vfx",
+      "name": "staff_smoke_0",
+      "rect": {
+        "x": 92,
+        "y": 116,
+        "w": 14,
+        "h": 18
+      },
+      "uv": {
+        "u0": 0.359375,
+        "v0": 0.453125,
+        "u1": 0.414062,
+        "v1": 0.523438
+      },
+      "pivot": {
+        "x": 7.0,
+        "y": 16.0
+      },
+      "source_size": {
+        "w": 14,
+        "h": 18
+      },
+      "original_crop_box": [
+        0,
+        0,
+        14,
+        18
+      ],
+      "source_path": "vfx/staff_smoke_0.png"
+    },
+    "vfx/staff_smoke_1": {
+      "category": "vfx",
+      "name": "staff_smoke_1",
+      "rect": {
+        "x": 108,
+        "y": 116,
+        "w": 14,
+        "h": 18
+      },
+      "uv": {
+        "u0": 0.421875,
+        "v0": 0.453125,
+        "u1": 0.476562,
+        "v1": 0.523438
+      },
+      "pivot": {
+        "x": 7.0,
+        "y": 16.0
+      },
+      "source_size": {
+        "w": 14,
+        "h": 18
+      },
+      "original_crop_box": [
+        0,
+        0,
+        14,
+        18
+      ],
+      "source_path": "vfx/staff_smoke_1.png"
+    },
+    "vfx/staff_smoke_2": {
+      "category": "vfx",
+      "name": "staff_smoke_2",
+      "rect": {
+        "x": 124,
+        "y": 116,
+        "w": 14,
+        "h": 18
+      },
+      "uv": {
+        "u0": 0.484375,
+        "v0": 0.453125,
+        "u1": 0.539062,
+        "v1": 0.523438
+      },
+      "pivot": {
+        "x": 7.0,
+        "y": 16.0
+      },
+      "source_size": {
+        "w": 14,
+        "h": 18
+      },
+      "original_crop_box": [
+        0,
+        0,
+        14,
+        18
+      ],
+      "source_path": "vfx/staff_smoke_2.png"
+    },
+    "vfx/charge_aura_0": {
+      "category": "vfx",
+      "name": "charge_aura_0",
+      "rect": {
+        "x": 206,
+        "y": 54,
+        "w": 26,
+        "h": 26
+      },
+      "uv": {
+        "u0": 0.804688,
+        "v0": 0.210938,
+        "u1": 0.90625,
+        "v1": 0.3125
+      },
+      "pivot": {
+        "x": 12.5,
+        "y": 12.5
+      },
+      "source_size": {
+        "w": 26,
+        "h": 26
+      },
+      "original_crop_box": [
+        0,
+        0,
+        26,
+        26
+      ],
+      "source_path": "vfx/charge_aura_0.png"
+    },
+    "vfx/charge_aura_1": {
+      "category": "vfx",
+      "name": "charge_aura_1",
+      "rect": {
+        "x": 2,
+        "y": 88,
+        "w": 26,
+        "h": 26
+      },
+      "uv": {
+        "u0": 0.007812,
+        "v0": 0.34375,
+        "u1": 0.109375,
+        "v1": 0.445312
+      },
+      "pivot": {
+        "x": 12.5,
+        "y": 12.5
+      },
+      "source_size": {
+        "w": 26,
+        "h": 26
+      },
+      "original_crop_box": [
+        0,
+        0,
+        26,
+        26
+      ],
+      "source_path": "vfx/charge_aura_1.png"
+    },
+    "vfx/charge_aura_2": {
+      "category": "vfx",
+      "name": "charge_aura_2",
+      "rect": {
+        "x": 30,
+        "y": 88,
+        "w": 26,
+        "h": 26
+      },
+      "uv": {
+        "u0": 0.117188,
+        "v0": 0.34375,
+        "u1": 0.21875,
+        "v1": 0.445312
+      },
+      "pivot": {
+        "x": 12.5,
+        "y": 12.5
+      },
+      "source_size": {
+        "w": 26,
+        "h": 26
+      },
+      "original_crop_box": [
+        0,
+        0,
+        26,
+        26
+      ],
+      "source_path": "vfx/charge_aura_2.png"
+    },
+    "vfx/charge_aura_3": {
+      "category": "vfx",
+      "name": "charge_aura_3",
+      "rect": {
+        "x": 58,
+        "y": 88,
+        "w": 26,
+        "h": 26
+      },
+      "uv": {
+        "u0": 0.226562,
+        "v0": 0.34375,
+        "u1": 0.328125,
+        "v1": 0.445312
+      },
+      "pivot": {
+        "x": 12.5,
+        "y": 12.5
+      },
+      "source_size": {
+        "w": 26,
+        "h": 26
+      },
+      "original_crop_box": [
+        0,
+        0,
+        26,
+        26
+      ],
+      "source_path": "vfx/charge_aura_3.png"
+    },
+    "vfx/muzzle_flash_0": {
+      "category": "vfx",
+      "name": "muzzle_flash_0",
+      "rect": {
+        "x": 114,
+        "y": 88,
+        "w": 22,
+        "h": 22
+      },
+      "uv": {
+        "u0": 0.445312,
+        "v0": 0.34375,
+        "u1": 0.53125,
+        "v1": 0.429688
+      },
+      "pivot": {
+        "x": 10.5,
+        "y": 10.5
+      },
+      "source_size": {
+        "w": 22,
+        "h": 22
+      },
+      "original_crop_box": [
+        0,
+        0,
+        22,
+        22
+      ],
+      "source_path": "vfx/muzzle_flash_0.png"
+    },
+    "vfx/muzzle_flash_1": {
+      "category": "vfx",
+      "name": "muzzle_flash_1",
+      "rect": {
+        "x": 138,
+        "y": 88,
+        "w": 22,
+        "h": 22
+      },
+      "uv": {
+        "u0": 0.539062,
+        "v0": 0.34375,
+        "u1": 0.625,
+        "v1": 0.429688
+      },
+      "pivot": {
+        "x": 10.5,
+        "y": 10.5
+      },
+      "source_size": {
+        "w": 22,
+        "h": 22
+      },
+      "original_crop_box": [
+        0,
+        0,
+        22,
+        22
+      ],
+      "source_path": "vfx/muzzle_flash_1.png"
+    },
+    "vfx/muzzle_flash_2": {
+      "category": "vfx",
+      "name": "muzzle_flash_2",
+      "rect": {
+        "x": 162,
+        "y": 88,
+        "w": 22,
+        "h": 22
+      },
+      "uv": {
+        "u0": 0.632812,
+        "v0": 0.34375,
+        "u1": 0.71875,
+        "v1": 0.429688
+      },
+      "pivot": {
+        "x": 10.5,
+        "y": 10.5
+      },
+      "source_size": {
+        "w": 22,
+        "h": 22
+      },
+      "original_crop_box": [
+        0,
+        0,
+        22,
+        22
+      ],
+      "source_path": "vfx/muzzle_flash_2.png"
+    },
+    "vfx/fireball_0": {
+      "category": "vfx",
+      "name": "fireball_0",
+      "rect": {
+        "x": 2,
+        "y": 139,
+        "w": 28,
+        "h": 16
+      },
+      "uv": {
+        "u0": 0.007812,
+        "v0": 0.542969,
+        "u1": 0.117188,
+        "v1": 0.605469
+      },
+      "pivot": {
+        "x": 7.5,
+        "y": 7.5
+      },
+      "source_size": {
+        "w": 28,
+        "h": 16
+      },
+      "original_crop_box": [
+        0,
+        0,
+        28,
+        16
+      ],
+      "source_path": "vfx/fireball_0.png"
+    },
+    "vfx/fireball_1": {
+      "category": "vfx",
+      "name": "fireball_1",
+      "rect": {
+        "x": 32,
+        "y": 139,
+        "w": 28,
+        "h": 16
+      },
+      "uv": {
+        "u0": 0.125,
+        "v0": 0.542969,
+        "u1": 0.234375,
+        "v1": 0.605469
+      },
+      "pivot": {
+        "x": 7.5,
+        "y": 7.5
+      },
+      "source_size": {
+        "w": 28,
+        "h": 16
+      },
+      "original_crop_box": [
+        0,
+        0,
+        28,
+        16
+      ],
+      "source_path": "vfx/fireball_1.png"
+    },
+    "vfx/fireball_2": {
+      "category": "vfx",
+      "name": "fireball_2",
+      "rect": {
+        "x": 62,
+        "y": 139,
+        "w": 28,
+        "h": 16
+      },
+      "uv": {
+        "u0": 0.242188,
+        "v0": 0.542969,
+        "u1": 0.351562,
+        "v1": 0.605469
+      },
+      "pivot": {
+        "x": 7.5,
+        "y": 7.5
+      },
+      "source_size": {
+        "w": 28,
+        "h": 16
+      },
+      "original_crop_box": [
+        0,
+        0,
+        28,
+        16
+      ],
+      "source_path": "vfx/fireball_2.png"
+    },
+    "vfx/fireball_3": {
+      "category": "vfx",
+      "name": "fireball_3",
+      "rect": {
+        "x": 92,
+        "y": 139,
+        "w": 28,
+        "h": 16
+      },
+      "uv": {
+        "u0": 0.359375,
+        "v0": 0.542969,
+        "u1": 0.46875,
+        "v1": 0.605469
+      },
+      "pivot": {
+        "x": 7.5,
+        "y": 7.5
+      },
+      "source_size": {
+        "w": 28,
+        "h": 16
+      },
+      "original_crop_box": [
+        0,
+        0,
+        28,
+        16
+      ],
+      "source_path": "vfx/fireball_3.png"
+    },
+    "vfx/fireball_small_0": {
+      "category": "vfx",
+      "name": "fireball_small_0",
+      "rect": {
+        "x": 194,
+        "y": 139,
+        "w": 22,
+        "h": 12
+      },
+      "uv": {
+        "u0": 0.757812,
+        "v0": 0.542969,
+        "u1": 0.84375,
+        "v1": 0.589844
+      },
+      "pivot": {
+        "x": 5.5,
+        "y": 5.5
+      },
+      "source_size": {
+        "w": 22,
+        "h": 12
+      },
+      "original_crop_box": [
+        0,
+        0,
+        22,
+        12
+      ],
+      "source_path": "vfx/fireball_small_0.png"
+    },
+    "vfx/fireball_small_1": {
+      "category": "vfx",
+      "name": "fireball_small_1",
+      "rect": {
+        "x": 218,
+        "y": 139,
+        "w": 22,
+        "h": 12
+      },
+      "uv": {
+        "u0": 0.851562,
+        "v0": 0.542969,
+        "u1": 0.9375,
+        "v1": 0.589844
+      },
+      "pivot": {
+        "x": 5.5,
+        "y": 5.5
+      },
+      "source_size": {
+        "w": 22,
+        "h": 12
+      },
+      "original_crop_box": [
+        0,
+        0,
+        22,
+        12
+      ],
+      "source_path": "vfx/fireball_small_1.png"
+    },
+    "vfx/fireball_small_2": {
+      "category": "vfx",
+      "name": "fireball_small_2",
+      "rect": {
+        "x": 2,
+        "y": 157,
+        "w": 22,
+        "h": 12
+      },
+      "uv": {
+        "u0": 0.007812,
+        "v0": 0.613281,
+        "u1": 0.09375,
+        "v1": 0.660156
+      },
+      "pivot": {
+        "x": 5.5,
+        "y": 5.5
+      },
+      "source_size": {
+        "w": 22,
+        "h": 12
+      },
+      "original_crop_box": [
+        0,
+        0,
+        22,
+        12
+      ],
+      "source_path": "vfx/fireball_small_2.png"
+    },
+    "vfx/sky_orb_0": {
+      "category": "vfx",
+      "name": "sky_orb_0",
+      "rect": {
+        "x": 70,
+        "y": 54,
+        "w": 32,
+        "h": 32
+      },
+      "uv": {
+        "u0": 0.273438,
+        "v0": 0.210938,
+        "u1": 0.398438,
+        "v1": 0.335938
+      },
+      "pivot": {
+        "x": 15.5,
+        "y": 15.5
+      },
+      "source_size": {
+        "w": 32,
+        "h": 32
+      },
+      "original_crop_box": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "source_path": "vfx/sky_orb_0.png"
+    },
+    "vfx/sky_orb_1": {
+      "category": "vfx",
+      "name": "sky_orb_1",
+      "rect": {
+        "x": 104,
+        "y": 54,
+        "w": 32,
+        "h": 32
+      },
+      "uv": {
+        "u0": 0.40625,
+        "v0": 0.210938,
+        "u1": 0.53125,
+        "v1": 0.335938
+      },
+      "pivot": {
+        "x": 15.5,
+        "y": 15.5
+      },
+      "source_size": {
+        "w": 32,
+        "h": 32
+      },
+      "original_crop_box": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "source_path": "vfx/sky_orb_1.png"
+    },
+    "vfx/sky_orb_2": {
+      "category": "vfx",
+      "name": "sky_orb_2",
+      "rect": {
+        "x": 138,
+        "y": 54,
+        "w": 32,
+        "h": 32
+      },
+      "uv": {
+        "u0": 0.539062,
+        "v0": 0.210938,
+        "u1": 0.664062,
+        "v1": 0.335938
+      },
+      "pivot": {
+        "x": 15.5,
+        "y": 15.5
+      },
+      "source_size": {
+        "w": 32,
+        "h": 32
+      },
+      "original_crop_box": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "source_path": "vfx/sky_orb_2.png"
+    },
+    "vfx/sky_orb_3": {
+      "category": "vfx",
+      "name": "sky_orb_3",
+      "rect": {
+        "x": 172,
+        "y": 54,
+        "w": 32,
+        "h": 32
+      },
+      "uv": {
+        "u0": 0.671875,
+        "v0": 0.210938,
+        "u1": 0.796875,
+        "v1": 0.335938
+      },
+      "pivot": {
+        "x": 15.5,
+        "y": 15.5
+      },
+      "source_size": {
+        "w": 32,
+        "h": 32
+      },
+      "original_crop_box": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "source_path": "vfx/sky_orb_3.png"
+    },
+    "vfx/sky_orb_ring_0": {
+      "category": "vfx",
+      "name": "sky_orb_ring_0",
+      "rect": {
+        "x": 17,
+        "y": 2,
+        "w": 40,
+        "h": 40
+      },
+      "uv": {
+        "u0": 0.066406,
+        "v0": 0.007812,
+        "u1": 0.222656,
+        "v1": 0.164062
+      },
+      "pivot": {
+        "x": 19.5,
+        "y": 19.5
+      },
+      "source_size": {
+        "w": 40,
+        "h": 40
+      },
+      "original_crop_box": [
+        0,
+        0,
+        40,
+        40
+      ],
+      "source_path": "vfx/sky_orb_ring_0.png"
+    },
+    "vfx/sky_orb_ring_1": {
+      "category": "vfx",
+      "name": "sky_orb_ring_1",
+      "rect": {
+        "x": 59,
+        "y": 2,
+        "w": 40,
+        "h": 40
+      },
+      "uv": {
+        "u0": 0.230469,
+        "v0": 0.007812,
+        "u1": 0.386719,
+        "v1": 0.164062
+      },
+      "pivot": {
+        "x": 19.5,
+        "y": 19.5
+      },
+      "source_size": {
+        "w": 40,
+        "h": 40
+      },
+      "original_crop_box": [
+        0,
+        0,
+        40,
+        40
+      ],
+      "source_path": "vfx/sky_orb_ring_1.png"
+    },
+    "vfx/sky_orb_ring_2": {
+      "category": "vfx",
+      "name": "sky_orb_ring_2",
+      "rect": {
+        "x": 101,
+        "y": 2,
+        "w": 40,
+        "h": 40
+      },
+      "uv": {
+        "u0": 0.394531,
+        "v0": 0.007812,
+        "u1": 0.550781,
+        "v1": 0.164062
+      },
+      "pivot": {
+        "x": 19.5,
+        "y": 19.5
+      },
+      "source_size": {
+        "w": 40,
+        "h": 40
+      },
+      "original_crop_box": [
+        0,
+        0,
+        40,
+        40
+      ],
+      "source_path": "vfx/sky_orb_ring_2.png"
+    },
+    "vfx/impact_burst_0": {
+      "category": "vfx",
+      "name": "impact_burst_0",
+      "rect": {
+        "x": 143,
+        "y": 2,
+        "w": 32,
+        "h": 32
+      },
+      "uv": {
+        "u0": 0.558594,
+        "v0": 0.007812,
+        "u1": 0.683594,
+        "v1": 0.132812
+      },
+      "pivot": {
+        "x": 15.5,
+        "y": 15.5
+      },
+      "source_size": {
+        "w": 32,
+        "h": 32
+      },
+      "original_crop_box": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "source_path": "vfx/impact_burst_0.png"
+    },
+    "vfx/impact_burst_1": {
+      "category": "vfx",
+      "name": "impact_burst_1",
+      "rect": {
+        "x": 177,
+        "y": 2,
+        "w": 32,
+        "h": 32
+      },
+      "uv": {
+        "u0": 0.691406,
+        "v0": 0.007812,
+        "u1": 0.816406,
+        "v1": 0.132812
+      },
+      "pivot": {
+        "x": 15.5,
+        "y": 15.5
+      },
+      "source_size": {
+        "w": 32,
+        "h": 32
+      },
+      "original_crop_box": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "source_path": "vfx/impact_burst_1.png"
+    },
+    "vfx/impact_burst_2": {
+      "category": "vfx",
+      "name": "impact_burst_2",
+      "rect": {
+        "x": 211,
+        "y": 2,
+        "w": 32,
+        "h": 32
+      },
+      "uv": {
+        "u0": 0.824219,
+        "v0": 0.007812,
+        "u1": 0.949219,
+        "v1": 0.132812
+      },
+      "pivot": {
+        "x": 15.5,
+        "y": 15.5
+      },
+      "source_size": {
+        "w": 32,
+        "h": 32
+      },
+      "original_crop_box": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "source_path": "vfx/impact_burst_2.png"
+    },
+    "vfx/impact_burst_3": {
+      "category": "vfx",
+      "name": "impact_burst_3",
+      "rect": {
+        "x": 2,
+        "y": 54,
+        "w": 32,
+        "h": 32
+      },
+      "uv": {
+        "u0": 0.007812,
+        "v0": 0.210938,
+        "u1": 0.132812,
+        "v1": 0.335938
+      },
+      "pivot": {
+        "x": 15.5,
+        "y": 15.5
+      },
+      "source_size": {
+        "w": 32,
+        "h": 32
+      },
+      "original_crop_box": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "source_path": "vfx/impact_burst_3.png"
+    },
+    "vfx/impact_burst_4": {
+      "category": "vfx",
+      "name": "impact_burst_4",
+      "rect": {
+        "x": 36,
+        "y": 54,
+        "w": 32,
+        "h": 32
+      },
+      "uv": {
+        "u0": 0.140625,
+        "v0": 0.210938,
+        "u1": 0.265625,
+        "v1": 0.335938
+      },
+      "pivot": {
+        "x": 15.5,
+        "y": 15.5
+      },
+      "source_size": {
+        "w": 32,
+        "h": 32
+      },
+      "original_crop_box": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "source_path": "vfx/impact_burst_4.png"
+    },
+    "vfx/stun_star_0": {
+      "category": "vfx",
+      "name": "stun_star_0",
+      "rect": {
+        "x": 86,
+        "y": 157,
+        "w": 11,
+        "h": 11
+      },
+      "uv": {
+        "u0": 0.335938,
+        "v0": 0.613281,
+        "u1": 0.378906,
+        "v1": 0.65625
+      },
+      "pivot": {
+        "x": 5.0,
+        "y": 5.0
+      },
+      "source_size": {
+        "w": 11,
+        "h": 11
+      },
+      "original_crop_box": [
+        0,
+        0,
+        11,
+        11
+      ],
+      "source_path": "vfx/stun_star_0.png"
+    },
+    "vfx/stun_star_1": {
+      "category": "vfx",
+      "name": "stun_star_1",
+      "rect": {
+        "x": 99,
+        "y": 157,
+        "w": 11,
+        "h": 11
+      },
+      "uv": {
+        "u0": 0.386719,
+        "v0": 0.613281,
+        "u1": 0.429688,
+        "v1": 0.65625
+      },
+      "pivot": {
+        "x": 5.0,
+        "y": 5.0
+      },
+      "source_size": {
+        "w": 11,
+        "h": 11
+      },
+      "original_crop_box": [
+        0,
+        0,
+        11,
+        11
+      ],
+      "source_path": "vfx/stun_star_1.png"
+    },
+    "vfx/stun_star_2": {
+      "category": "vfx",
+      "name": "stun_star_2",
+      "rect": {
+        "x": 112,
+        "y": 157,
+        "w": 11,
+        "h": 11
+      },
+      "uv": {
+        "u0": 0.4375,
+        "v0": 0.613281,
+        "u1": 0.480469,
+        "v1": 0.65625
+      },
+      "pivot": {
+        "x": 5.0,
+        "y": 5.0
+      },
+      "source_size": {
+        "w": 11,
+        "h": 11
+      },
+      "original_crop_box": [
+        0,
+        0,
+        11,
+        11
+      ],
+      "source_path": "vfx/stun_star_2.png"
+    },
+    "vfx/hit_spark_0": {
+      "category": "vfx",
+      "name": "hit_spark_0",
+      "rect": {
+        "x": 26,
+        "y": 116,
+        "w": 20,
+        "h": 20
+      },
+      "uv": {
+        "u0": 0.101562,
+        "v0": 0.453125,
+        "u1": 0.179688,
+        "v1": 0.53125
+      },
+      "pivot": {
+        "x": 9.5,
+        "y": 9.5
+      },
+      "source_size": {
+        "w": 20,
+        "h": 20
+      },
+      "original_crop_box": [
+        0,
+        0,
+        20,
+        20
+      ],
+      "source_path": "vfx/hit_spark_0.png"
+    },
+    "vfx/hit_spark_1": {
+      "category": "vfx",
+      "name": "hit_spark_1",
+      "rect": {
+        "x": 48,
+        "y": 116,
+        "w": 20,
+        "h": 20
+      },
+      "uv": {
+        "u0": 0.1875,
+        "v0": 0.453125,
+        "u1": 0.265625,
+        "v1": 0.53125
+      },
+      "pivot": {
+        "x": 9.5,
+        "y": 9.5
+      },
+      "source_size": {
+        "w": 20,
+        "h": 20
+      },
+      "original_crop_box": [
+        0,
+        0,
+        20,
+        20
+      ],
+      "source_path": "vfx/hit_spark_1.png"
+    },
+    "vfx/hit_spark_2": {
+      "category": "vfx",
+      "name": "hit_spark_2",
+      "rect": {
+        "x": 70,
+        "y": 116,
+        "w": 20,
+        "h": 20
+      },
+      "uv": {
+        "u0": 0.273438,
+        "v0": 0.453125,
+        "u1": 0.351562,
+        "v1": 0.53125
+      },
+      "pivot": {
+        "x": 9.5,
+        "y": 9.5
+      },
+      "source_size": {
+        "w": 20,
+        "h": 20
+      },
+      "original_crop_box": [
+        0,
+        0,
+        20,
+        20
+      ],
+      "source_path": "vfx/hit_spark_2.png"
+    },
+    "vfx/dust_puff_0": {
+      "category": "vfx",
+      "name": "dust_puff_0",
+      "rect": {
+        "x": 26,
+        "y": 157,
+        "w": 18,
+        "h": 12
+      },
+      "uv": {
+        "u0": 0.101562,
+        "v0": 0.613281,
+        "u1": 0.171875,
+        "v1": 0.660156
+      },
+      "pivot": {
+        "x": 8.5,
+        "y": 10.0
+      },
+      "source_size": {
+        "w": 18,
+        "h": 12
+      },
+      "original_crop_box": [
+        0,
+        0,
+        18,
+        12
+      ],
+      "source_path": "vfx/dust_puff_0.png"
+    },
+    "vfx/dust_puff_1": {
+      "category": "vfx",
+      "name": "dust_puff_1",
+      "rect": {
+        "x": 46,
+        "y": 157,
+        "w": 18,
+        "h": 12
+      },
+      "uv": {
+        "u0": 0.179688,
+        "v0": 0.613281,
+        "u1": 0.25,
+        "v1": 0.660156
+      },
+      "pivot": {
+        "x": 8.5,
+        "y": 10.0
+      },
+      "source_size": {
+        "w": 18,
+        "h": 12
+      },
+      "original_crop_box": [
+        0,
+        0,
+        18,
+        12
+      ],
+      "source_path": "vfx/dust_puff_1.png"
+    },
+    "vfx/dust_puff_2": {
+      "category": "vfx",
+      "name": "dust_puff_2",
+      "rect": {
+        "x": 66,
+        "y": 157,
+        "w": 18,
+        "h": 12
+      },
+      "uv": {
+        "u0": 0.257812,
+        "v0": 0.613281,
+        "u1": 0.328125,
+        "v1": 0.660156
+      },
+      "pivot": {
+        "x": 8.5,
+        "y": 10.0
+      },
+      "source_size": {
+        "w": 18,
+        "h": 12
+      },
+      "original_crop_box": [
+        0,
+        0,
+        18,
+        12
+      ],
+      "source_path": "vfx/dust_puff_2.png"
+    }
+  },
+  "vfx_sequences": {
+    "staff_flame": {
+      "frames": [
+        "vfx/staff_flame_0",
+        "vfx/staff_flame_1",
+        "vfx/staff_flame_2",
+        "vfx/staff_flame_3"
+      ],
+      "fps": 10,
+      "loop": true
+    },
+    "staff_flame_charge": {
+      "frames": [
+        "vfx/staff_flame_charge_0",
+        "vfx/staff_flame_charge_1",
+        "vfx/staff_flame_charge_2"
+      ],
+      "fps": 14,
+      "loop": true
+    },
+    "staff_smoke": {
+      "frames": [
+        "vfx/staff_smoke_0",
+        "vfx/staff_smoke_1",
+        "vfx/staff_smoke_2"
+      ],
+      "fps": 6,
+      "loop": false
+    },
+    "charge_aura": {
+      "frames": [
+        "vfx/charge_aura_0",
+        "vfx/charge_aura_1",
+        "vfx/charge_aura_2",
+        "vfx/charge_aura_3"
+      ],
+      "fps": 14,
+      "loop": false
+    },
+    "muzzle_flash": {
+      "frames": [
+        "vfx/muzzle_flash_0",
+        "vfx/muzzle_flash_1",
+        "vfx/muzzle_flash_2"
+      ],
+      "fps": 16,
+      "loop": false
+    },
+    "fireball": {
+      "frames": [
+        "vfx/fireball_0",
+        "vfx/fireball_1",
+        "vfx/fireball_2",
+        "vfx/fireball_3"
+      ],
+      "fps": 16,
+      "loop": true
+    },
+    "fireball_small": {
+      "frames": [
+        "vfx/fireball_small_0",
+        "vfx/fireball_small_1",
+        "vfx/fireball_small_2"
+      ],
+      "fps": 18,
+      "loop": true
+    },
+    "sky_orb": {
+      "frames": [
+        "vfx/sky_orb_0",
+        "vfx/sky_orb_1",
+        "vfx/sky_orb_2",
+        "vfx/sky_orb_3"
+      ],
+      "fps": 12,
+      "loop": true
+    },
+    "sky_orb_ring": {
+      "frames": [
+        "vfx/sky_orb_ring_0",
+        "vfx/sky_orb_ring_1",
+        "vfx/sky_orb_ring_2"
+      ],
+      "fps": 12,
+      "loop": false
+    },
+    "impact_burst": {
+      "frames": [
+        "vfx/impact_burst_0",
+        "vfx/impact_burst_1",
+        "vfx/impact_burst_2",
+        "vfx/impact_burst_3",
+        "vfx/impact_burst_4"
+      ],
+      "fps": 16,
+      "loop": false
+    },
+    "stun_star": {
+      "frames": [
+        "vfx/stun_star_0",
+        "vfx/stun_star_1",
+        "vfx/stun_star_2"
+      ],
+      "fps": 10,
+      "loop": true
+    },
+    "hit_spark": {
+      "frames": [
+        "vfx/hit_spark_0",
+        "vfx/hit_spark_1",
+        "vfx/hit_spark_2"
+      ],
+      "fps": 16,
+      "loop": false
+    },
+    "dust_puff": {
+      "frames": [
+        "vfx/dust_puff_0",
+        "vfx/dust_puff_1",
+        "vfx/dust_puff_2"
+      ],
+      "fps": 10,
+      "loop": false
+    }
+  }
+}

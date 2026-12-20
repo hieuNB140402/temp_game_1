@@ -1,0 +1,128 @@
+{
+ "_doc": "Sound cues of the Kobold Mage: one file per id (id.wav / .m4a / .mp3 ...). tools/audio/wire_enemy_cues.py wire <folder> --manifest tools/audio/kobold_cues.json converts what is there and wires data/audio.json \"enemies\" (tools/audio/synth_kobold.py makes placeholder wavs for every cue). clips: rig clip -> ms from the clip's start (the blow is the clip's `hit`). event: a battle event of the enemy. priority 1 = core, 2 = optional.",
+ "enemy": "enemy_kobold_mage",
+ "cues": [
+  {
+   "id": "kob_charge",
+   "clips": {
+    "atk_kfire_1": [
+     120
+    ],
+    "atk_kvolley_1": [
+     120
+    ]
+   },
+   "priority": 2,
+   "moment": "Tụ lửa ở đầu gậy",
+   "length": "0.5 s",
+   "feel": "lửa bùng, tí tách, hơi rít",
+   "volumeDb": -9.0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "kob_cast",
+   "clips": {
+    "atk_kfire_1": [
+     600
+    ],
+    "atk_kvolley_1": [
+     540,
+     1180,
+     1630,
+     2080
+    ]
+   },
+   "priority": 1,
+   "moment": "Phóng cầu lửa",
+   "length": "0.35 s",
+   "feel": "phụt lửa, gió vút",
+   "volumeDb": -6.0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "kob_burst",
+   "clips": {
+    "atk_kfire_1": [
+     950
+    ],
+    "atk_kvolley_1": [
+     1500,
+     1950,
+     2450
+    ]
+   },
+   "priority": 1,
+   "moment": "Cầu lửa nổ trúng hero",
+   "length": "0.45 s",
+   "feel": "nổ lửa giòn, lách tách",
+   "volumeDb": -6.0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "kob_orb",
+   "clips": {
+    "atk_kvolley_1": [
+     850
+    ]
+   },
+   "priority": 2,
+   "moment": "Quả cầu lửa treo trên trời",
+   "length": "1.2 s",
+   "feel": "lửa cháy rền, ngân trầm",
+   "volumeDb": -10.0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "kob_hiss",
+   "event": "staggered",
+   "priority": 2,
+   "moment": "Bị Break, choáng",
+   "length": "0.5 s",
+   "feel": "tiếng rít khàn của bò sát",
+   "volumeDb": -8.0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "kob_shriek",
+   "clips": {
+    "defeated": [
+     40
+    ]
+   },
+   "priority": 2,
+   "moment": "Chết: kêu thét",
+   "length": "0.5 s",
+   "feel": "thét chói, nghẹn",
+   "volumeDb": -7.0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "kob_douse",
+   "clips": {
+    "defeated": [
+     730
+    ]
+   },
+   "priority": 2,
+   "moment": "Gậy rơi, lửa tắt",
+   "length": "0.6 s",
+   "feel": "gậy gỗ lăn cộc, lửa xèo tắt",
+   "volumeDb": -8.0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "kob_ash",
+   "clips": {
+    "defeated": [
+     1850
+    ]
+   },
+   "priority": 1,
+   "moment": "Cháy thành tro",
+   "length": "0.9 s",
+   "feel": "than nổ lách tách, gió thổi tro",
+   "volumeDb": -7.0,
+   "pitchVariance": 0.05
+  }
+ ]
+}

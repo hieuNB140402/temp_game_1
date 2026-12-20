@@ -1,0 +1,46 @@
+{
+ "frames": [
+  {
+   "filename": "stun_star 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 11,
+    "h": 11
+   },
+   "duration": 100
+  },
+  {
+   "filename": "stun_star 1",
+   "frame": {
+    "x": 11,
+    "y": 0,
+    "w": 11,
+    "h": 11
+   },
+   "duration": 100
+  },
+  {
+   "filename": "stun_star 2",
+   "frame": {
+    "x": 22,
+    "y": 0,
+    "w": 11,
+    "h": 11
+   },
+   "duration": 100
+  }
+ ],
+ "meta": {
+  "image": "sheet.png",
+  "size": {
+   "w": 33,
+   "h": 11
+  },
+  "loop": true,
+  "pivot": [
+   5.0,
+   5.0
+  ]
+ }
+}

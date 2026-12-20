@@ -1,0 +1,46 @@
+{
+ "frames": [
+  {
+   "filename": "staff_smoke 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 14,
+    "h": 18
+   },
+   "duration": 167
+  },
+  {
+   "filename": "staff_smoke 1",
+   "frame": {
+    "x": 14,
+    "y": 0,
+    "w": 14,
+    "h": 18
+   },
+   "duration": 167
+  },
+  {
+   "filename": "staff_smoke 2",
+   "frame": {
+    "x": 28,
+    "y": 0,
+    "w": 14,
+    "h": 18
+   },
+   "duration": 167
+  }
+ ],
+ "meta": {
+  "image": "sheet.png",
+  "size": {
+   "w": 42,
+   "h": 18
+  },
+  "loop": false,
+  "pivot": [
+   7.0,
+   16.0
+  ]
+ }
+}

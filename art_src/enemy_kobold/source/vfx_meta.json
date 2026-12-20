@@ -1,0 +1,497 @@
+{
+  "staff_flame_0": {
+    "size": [
+      12,
+      18
+    ],
+    "pivot": [
+      6.0,
+      15.0
+    ],
+    "path": "vfx/staff_flame_0.png"
+  },
+  "staff_flame_1": {
+    "size": [
+      12,
+      18
+    ],
+    "pivot": [
+      6.0,
+      15.0
+    ],
+    "path": "vfx/staff_flame_1.png"
+  },
+  "staff_flame_2": {
+    "size": [
+      12,
+      18
+    ],
+    "pivot": [
+      6.0,
+      15.0
+    ],
+    "path": "vfx/staff_flame_2.png"
+  },
+  "staff_flame_3": {
+    "size": [
+      12,
+      18
+    ],
+    "pivot": [
+      6.0,
+      15.0
+    ],
+    "path": "vfx/staff_flame_3.png"
+  },
+  "staff_flame_charge_0": {
+    "size": [
+      18,
+      22
+    ],
+    "pivot": [
+      8.5,
+      18.0
+    ],
+    "path": "vfx/staff_flame_charge_0.png"
+  },
+  "staff_flame_charge_1": {
+    "size": [
+      18,
+      22
+    ],
+    "pivot": [
+      8.5,
+      18.0
+    ],
+    "path": "vfx/staff_flame_charge_1.png"
+  },
+  "staff_flame_charge_2": {
+    "size": [
+      18,
+      22
+    ],
+    "pivot": [
+      8.5,
+      18.0
+    ],
+    "path": "vfx/staff_flame_charge_2.png"
+  },
+  "staff_smoke_0": {
+    "size": [
+      14,
+      18
+    ],
+    "pivot": [
+      7.0,
+      16.0
+    ],
+    "path": "vfx/staff_smoke_0.png"
+  },
+  "staff_smoke_1": {
+    "size": [
+      14,
+      18
+    ],
+    "pivot": [
+      7.0,
+      16.0
+    ],
+    "path": "vfx/staff_smoke_1.png"
+  },
+  "staff_smoke_2": {
+    "size": [
+      14,
+      18
+    ],
+    "pivot": [
+      7.0,
+      16.0
+    ],
+    "path": "vfx/staff_smoke_2.png"
+  },
+  "charge_aura_0": {
+    "size": [
+      26,
+      26
+    ],
+    "pivot": [
+      12.5,
+      12.5
+    ],
+    "path": "vfx/charge_aura_0.png"
+  },
+  "charge_aura_1": {
+    "size": [
+      26,
+      26
+    ],
+    "pivot": [
+      12.5,
+      12.5
+    ],
+    "path": "vfx/charge_aura_1.png"
+  },
+  "charge_aura_2": {
+    "size": [
+      26,
+      26
+    ],
+    "pivot": [
+      12.5,
+      12.5
+    ],
+    "path": "vfx/charge_aura_2.png"
+  },
+  "charge_aura_3": {
+    "size": [
+      26,
+      26
+    ],
+    "pivot": [
+      12.5,
+      12.5
+    ],
+    "path": "vfx/charge_aura_3.png"
+  },
+  "muzzle_flash_0": {
+    "size": [
+      22,
+      22
+    ],
+    "pivot": [
+      10.5,
+      10.5
+    ],
+    "path": "vfx/muzzle_flash_0.png"
+  },
+  "muzzle_flash_1": {
+    "size": [
+      22,
+      22
+    ],
+    "pivot": [
+      10.5,
+      10.5
+    ],
+    "path": "vfx/muzzle_flash_1.png"
+  },
+  "muzzle_flash_2": {
+    "size": [
+      22,
+      22
+    ],
+    "pivot": [
+      10.5,
+      10.5
+    ],
+    "path": "vfx/muzzle_flash_2.png"
+  },
+  "fireball_0": {
+    "size": [
+      28,
+      16
+    ],
+    "pivot": [
+      7.5,
+      7.5
+    ],
+    "path": "vfx/fireball_0.png"
+  },
+  "fireball_1": {
+    "size": [
+      28,
+      16
+    ],
+    "pivot": [
+      7.5,
+      7.5
+    ],
+    "path": "vfx/fireball_1.png"
+  },
+  "fireball_2": {
+    "size": [
+      28,
+      16
+    ],
+    "pivot": [
+      7.5,
+      7.5
+    ],
+    "path": "vfx/fireball_2.png"
+  },
+  "fireball_3": {
+    "size": [
+      28,
+      16
+    ],
+    "pivot": [
+      7.5,
+      7.5
+    ],
+    "path": "vfx/fireball_3.png"
+  },
+  "fireball_small_0": {
+    "size": [
+      22,
+      12
+    ],
+    "pivot": [
+      5.5,
+      5.5
+    ],
+    "path": "vfx/fireball_small_0.png"
+  },
+  "fireball_small_1": {
+    "size": [
+      22,
+      12
+    ],
+    "pivot": [
+      5.5,
+      5.5
+    ],
+    "path": "vfx/fireball_small_1.png"
+  },
+  "fireball_small_2": {
+    "size": [
+      22,
+      12
+    ],
+    "pivot": [
+      5.5,
+      5.5
+    ],
+    "path": "vfx/fireball_small_2.png"
+  },
+  "sky_orb_0": {
+    "size": [
+      32,
+      32
+    ],
+    "pivot": [
+      15.5,
+      15.5
+    ],
+    "path": "vfx/sky_orb_0.png"
+  },
+  "sky_orb_1": {
+    "size": [
+      32,
+      32
+    ],
+    "pivot": [
+      15.5,
+      15.5
+    ],
+    "path": "vfx/sky_orb_1.png"
+  },
+  "sky_orb_2": {
+    "size": [
+      32,
+      32
+    ],
+    "pivot": [
+      15.5,
+      15.5
+    ],
+    "path": "vfx/sky_orb_2.png"
+  },
+  "sky_orb_3": {
+    "size": [
+      32,
+      32
+    ],
+    "pivot": [
+      15.5,
+      15.5
+    ],
+    "path": "vfx/sky_orb_3.png"
+  },
+  "sky_orb_ring_0": {
+    "size": [
+      40,
+      40
+    ],
+    "pivot": [
+      19.5,
+      19.5
+    ],
+    "path": "vfx/sky_orb_ring_0.png"
+  },
+  "sky_orb_ring_1": {
+    "size": [
+      40,
+      40
+    ],
+    "pivot": [
+      19.5,
+      19.5
+    ],
+    "path": "vfx/sky_orb_ring_1.png"
+  },
+  "sky_orb_ring_2": {
+    "size": [
+      40,
+      40
+    ],
+    "pivot": [
+      19.5,
+      19.5
+    ],
+    "path": "vfx/sky_orb_ring_2.png"
+  },
+  "impact_burst_0": {
+    "size": [
+      32,
+      32
+    ],
+    "pivot": [
+      15.5,
+      15.5
+    ],
+    "path": "vfx/impact_burst_0.png"
+  },
+  "impact_burst_1": {
+    "size": [
+      32,
+      32
+    ],
+    "pivot": [
+      15.5,
+      15.5
+    ],
+    "path": "vfx/impact_burst_1.png"
+  },
+  "impact_burst_2": {
+    "size": [
+      32,
+      32
+    ],
+    "pivot": [
+      15.5,
+      15.5
+    ],
+    "path": "vfx/impact_burst_2.png"
+  },
+  "impact_burst_3": {
+    "size": [
+      32,
+      32
+    ],
+    "pivot": [
+      15.5,
+      15.5
+    ],
+    "path": "vfx/impact_burst_3.png"
+  },
+  "impact_burst_4": {
+    "size": [
+      32,
+      32
+    ],
+    "pivot": [
+      15.5,
+      15.5
+    ],
+    "path": "vfx/impact_burst_4.png"
+  },
+  "stun_star_0": {
+    "size": [
+      11,
+      11
+    ],
+    "pivot": [
+      5.0,
+      5.0
+    ],
+    "path": "vfx/stun_star_0.png"
+  },
+  "stun_star_1": {
+    "size": [
+      11,
+      11
+    ],
+    "pivot": [
+      5.0,
+      5.0
+    ],
+    "path": "vfx/stun_star_1.png"
+  },
+  "stun_star_2": {
+    "size": [
+      11,
+      11
+    ],
+    "pivot": [
+      5.0,
+      5.0
+    ],
+    "path": "vfx/stun_star_2.png"
+  },
+  "hit_spark_0": {
+    "size": [
+      20,
+      20
+    ],
+    "pivot": [
+      9.5,
+      9.5
+    ],
+    "path": "vfx/hit_spark_0.png"
+  },
+  "hit_spark_1": {
+    "size": [
+      20,
+      20
+    ],
+    "pivot": [
+      9.5,
+      9.5
+    ],
+    "path": "vfx/hit_spark_1.png"
+  },
+  "hit_spark_2": {
+    "size": [
+      20,
+      20
+    ],
+    "pivot": [
+      9.5,
+      9.5
+    ],
+    "path": "vfx/hit_spark_2.png"
+  },
+  "dust_puff_0": {
+    "size": [
+      18,
+      12
+    ],
+    "pivot": [
+      8.5,
+      10.0
+    ],
+    "path": "vfx/dust_puff_0.png"
+  },
+  "dust_puff_1": {
+    "size": [
+      18,
+      12
+    ],
+    "pivot": [
+      8.5,
+      10.0
+    ],
+    "path": "vfx/dust_puff_1.png"
+  },
+  "dust_puff_2": {
+    "size": [
+      18,
+      12
+    ],
+    "pivot": [
+      8.5,
+      10.0
+    ],
+    "path": "vfx/dust_puff_2.png"
+  }
+}

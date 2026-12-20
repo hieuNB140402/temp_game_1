@@ -113,33 +113,6 @@
       ]
     },
     {
-      "id": "enemy_obsidian_arbalest",
-      "name": "Obsidian Arbalest",
-      "tier": "NORMAL",
-      "baseStats": {"maxHp": 290, "attack": 46, "defense": 15, "maxBreakGauge": 115},
-      "phase2ThresholdHpRatio": 0.0,
-      "attacks": [
-        {
-          "id": "atk_arbalest_bolt",
-          "intentIcon": "SNIPE",
-          "phase": 1,
-          "weight": 50,
-          "hits": [
-            {"telegraphCueMs": 660, "impactTimeMs": 1380, "damageMultiplier": 1.18, "canParry": true, "canDodge": true, "statusEffect": null}
-          ]
-        },
-        {
-          "id": "atk_arbalest_piercer",
-          "intentIcon": "UNBLOCKABLE",
-          "phase": 1,
-          "weight": 50,
-          "hits": [
-            {"telegraphCueMs": 680, "impactTimeMs": 1420, "damageMultiplier": 1.42, "canParry": false, "canDodge": true, "statusEffect": {"type": "BURN", "damagePerTurn": 15, "duration": 2}}
-          ]
-        }
-      ]
-    },
-    {
       "id": "enemy_choir_inquisitor",
       "name": "Choir Inquisitor",
       "tier": "BOSS",
@@ -2268,6 +2241,283 @@
                   "shake": [
                     6,
                     0.14
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enemy_kobold_mage",
+      "name": "Kobold Mage",
+      "tier": "NORMAL",
+      "baseStats": {
+        "maxHp": 220,
+        "attack": 42,
+        "defense": 10,
+        "maxBreakGauge": 100
+      },
+      "phase2ThresholdHpRatio": 0.0,
+      "attacks": [
+        {
+          "id": "atk_kobold_fireball",
+          "intentIcon": "SNIPE",
+          "phase": 1,
+          "weight": 20,
+          "approach": "none",
+          "hits": [
+            {
+              "telegraphCueMs": 450,
+              "impactTimeMs": 1150,
+              "damageMultiplier": 1.0,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_kfire_1",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/charge_aura",
+                  "at": "staff_tip",
+                  "t": -0.83,
+                  "px": 4.96,
+                  "speed": 0.8
+                },
+                {
+                  "flare": "ffb060",
+                  "at": "staff_tip",
+                  "t": -0.42,
+                  "size": 60
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/muzzle_flash",
+                  "at": "staff_tip",
+                  "t": -0.33,
+                  "px": 4.96
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/fireball",
+                  "at": "staff_tip",
+                  "t": -0.33,
+                  "px": 4.96,
+                  "to": "hero_chest",
+                  "travel": 0.33,
+                  "aim": true,
+                  "loop": true,
+                  "life": 0.33
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/impact_burst",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96
+                },
+                {
+                  "shake": [
+                    5,
+                    0.12
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "atk_kobold_volley",
+          "intentIcon": "COMBO_3",
+          "phase": 1,
+          "weight": 20,
+          "approach": "none",
+          "hits": [
+            {
+              "telegraphCueMs": 900,
+              "impactTimeMs": 1500,
+              "damageMultiplier": 0.6,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_kvolley_1",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/charge_aura",
+                  "at": "staff_tip",
+                  "t": -1.38,
+                  "px": 5.7,
+                  "speed": 0.8
+                },
+                {
+                  "flare": "ffb060",
+                  "at": "staff_tip",
+                  "t": -1.0,
+                  "size": 64
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/muzzle_flash",
+                  "at": "staff_tip",
+                  "t": -0.95,
+                  "px": 5.7
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/fireball",
+                  "at": "staff_tip",
+                  "t": -0.95,
+                  "px": 4.96,
+                  "to": "sky",
+                  "travel": 0.3,
+                  "aim": true,
+                  "loop": true,
+                  "life": 0.3
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/sky_orb",
+                  "at": "sky",
+                  "t": -0.65,
+                  "px": 4.96,
+                  "loop": true,
+                  "life": 1.4
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/sky_orb_ring",
+                  "at": "sky",
+                  "t": -0.65,
+                  "px": 5.46
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/sky_orb_ring",
+                  "at": "sky",
+                  "t": -0.38,
+                  "px": 4.71
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/muzzle_flash",
+                  "at": "sky",
+                  "t": -0.3,
+                  "px": 4.46
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/fireball_small",
+                  "at": "sky",
+                  "t": -0.3,
+                  "px": 5.21,
+                  "to": "hero_chest",
+                  "travel": 0.3,
+                  "aim": true,
+                  "loop": true,
+                  "life": 0.3
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/impact_burst",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.46
+                },
+                {
+                  "shake": [
+                    4,
+                    0.1
+                  ]
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 1550,
+              "impactTimeMs": 1950,
+              "damageMultiplier": 0.6,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/sky_orb_ring",
+                  "at": "sky",
+                  "t": -0.38,
+                  "px": 4.96
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/muzzle_flash",
+                  "at": "sky",
+                  "t": -0.3,
+                  "px": 4.71
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/fireball_small",
+                  "at": "sky",
+                  "t": -0.3,
+                  "px": 5.46,
+                  "to": "hero_chest",
+                  "travel": 0.3,
+                  "aim": true,
+                  "loop": true,
+                  "life": 0.3
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/impact_burst",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.71
+                },
+                {
+                  "shake": [
+                    4,
+                    0.1
+                  ]
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 2000,
+              "impactTimeMs": 2450,
+              "damageMultiplier": 1.0,
+              "canParry": false,
+              "canDodge": true,
+              "statusEffect": null,
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/sky_orb_ring",
+                  "at": "sky",
+                  "t": -0.42,
+                  "px": 6.2
+                },
+                {
+                  "flare": "ffd27a",
+                  "at": "sky",
+                  "t": -0.42,
+                  "size": 70
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/muzzle_flash",
+                  "at": "sky",
+                  "t": -0.3,
+                  "px": 6.2
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/fireball",
+                  "at": "sky",
+                  "t": -0.3,
+                  "px": 5.21,
+                  "to": "hero_chest",
+                  "travel": 0.3,
+                  "aim": true,
+                  "loop": true,
+                  "life": 0.3
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/impact_burst",
+                  "at": "sky",
+                  "t": -0.25,
+                  "px": 3.22
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/impact_burst",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 6.45
+                },
+                {
+                  "shake": [
+                    7,
+                    0.16
                   ]
                 }
               ]
