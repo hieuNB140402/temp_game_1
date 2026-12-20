@@ -14,15 +14,24 @@ static func body(host: Node, h: Vector2) -> void:
 	VfxKit.shake(host, 8.0, 0.16)
 
 
-# ---------------------------------------------------------------- Hỏa Ngục Dấu Ấn: a thread of fire from the katana tip, then the sigil is drawn on him stroke by stroke and rises to his head
+# ---------------------------------------------------------------- Hỏa Ngục Dấu Ấn: the brand flicked off the katana's point sears into his chest and its fire climbs over his head,
+# where the mark ignites as the tsuba clicks home (pixel sheets mark64_*, data/karma_fx.json; the lasting mark is KarmaAura's). Here only the layers' "shakes"
+# ([[t, strength], ...]) and "stop" ([t, secs], a hit-stop); the old thread and drawn sigil come back when "drop" no longer lists them.
 
 static func mark(host: Node, h: Vector2, e: Vector2) -> void:
-	if not FxLayers.dropped("vfx_karma_mark", "thread"):   # the pixelfx thrust replaces the thread
+	if not FxLayers.dropped("vfx_karma_mark", "thread"):
 		VfxKit.later(host, 0.14, _thread_mark.bind(host, h, e))
-	if not FxLayers.dropped("vfx_karma_mark", "sigil"):   # the pixelfx stamp replaces the drawn sigil (the diamond over his head stays: KarmaAura)
+	if not FxLayers.dropped("vfx_karma_mark", "sigil"):
 		VfxKit.later(host, 0.24, _sigil.bind(host, e))
-	else:
-		VfxKit.later(host, 0.46, func() -> void: VfxKit.shake(host, 6.0, 0.12))
+	for l: Variant in FxLayers.layers("vfx_karma_mark"):
+		var d: Dictionary = l as Dictionary
+		if not FxFlip.available(str(d.get("fx", ""))):
+			continue
+		for s: Variant in d.get("shakes", []):
+			VfxKit.later(host, float((s as Array)[0]), VfxKit.shake.bind(host, float((s as Array)[1]), 0.12))
+		var stop: Array = d.get("stop", []) as Array
+		if stop.size() == 2:
+			VfxKit.later(host, float(stop[0]), VfxKit.hit_stop.bind(host, float(stop[1]), 0.05))
 
 
 static func _thread_mark(host: Node, h: Vector2, e: Vector2) -> void:
@@ -65,8 +74,12 @@ static func _sigil(host: Node, e: Vector2) -> void:
 
 # ---------------------------------------------------------------- Đoạn Hồn Trảm: one clean cut, a hard stop, the line holds; the souls leave him upward, a spurt of fire per Nghiệp Hỏa along the cut
 
-static func sever(host: Node, e: Vector2, stacks: int) -> void:
+static func sever(host: Node, e: Vector2, stacks: int, cfg: Dictionary = {}, big: bool = false) -> void:
 	if not is_instance_valid(host):
+		return
+	if FxLayers.dropped("vfx_karma_sever", "bursts"):   # the pixel cut (data/karma_fx.json) opens now: here only the hard stop, once it is full, and the shake
+		VfxKit.later(host, float(cfg.get("stopAt", 0.06)), VfxKit.hit_stop.bind(host, float(cfg.get("stop", 0.13)), 0.02))
+		VfxKit.shake(host, float(cfg.get("shakeBig" if big else "shake", 12.0)), 0.2)
 		return
 	var at: Vector2 = e + Vector2(-20.0, -130.0)
 	var fx: Node2D = VfxKit.root(host, at, 1.4, 33)

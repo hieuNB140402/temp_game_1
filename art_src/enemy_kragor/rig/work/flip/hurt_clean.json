@@ -1,0 +1,78 @@
+{
+ "_": "The hurt GIF (Gemini_Generated_Gif_c817d08eb9c959ae): what clean_gif.py erases, GIF px. The clip uses frames 8-23 (the recoil and back); the hit's flash and blood are the game's",
+ "fill": {
+  "8": [
+   [
+    328,
+    98,
+    405,
+    190,
+    "cream"
+   ],
+   [
+    372,
+    120,
+    500,
+    200,
+    "blood"
+   ]
+  ],
+  "9": [
+   [
+    350,
+    96,
+    412,
+    195,
+    "cream"
+   ],
+   [
+    370,
+    122,
+    458,
+    200,
+    "blood"
+   ]
+  ],
+  "10": [
+   [
+    340,
+    88,
+    365,
+    118,
+    "cream"
+   ],
+   [
+    365,
+    98,
+    462,
+    168,
+    "blood"
+   ]
+  ],
+  "11": [
+   [
+    336,
+    86,
+    350,
+    98,
+    "cream"
+   ],
+   [
+    440,
+    120,
+    500,
+    172,
+    "blood"
+   ]
+  ],
+  "12": [
+   [
+    440,
+    115,
+    490,
+    150,
+    "blood"
+   ]
+  ]
+ }
+}

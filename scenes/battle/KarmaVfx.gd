@@ -140,6 +140,11 @@ static func _stroke(host: Node, fx: Node2D, e: Vector2, a: Vector2, b: Vector2, 
 # ---------------------------------------------------------------- Địa Ngục Xung Kích: the pierce, one long level cut through the armour
 
 static func _rush(host: Node, e: Vector2) -> void:
+	if FxLayers.dropped("vfx_karma_rush", "slash"):   # the pixel cut and burning ground (data/karma_fx.json layers) replace the drawn slash
+		ClashVfx.streaks(host, e, 26, 80.0, 240.0, 400.0, GOLD, 0.34, 0.0, 1.2)
+		VfxKit.shake(host, 14.0, 0.18)
+		VfxKit.hit_stop(host, 0.07, 0.04)
+		return
 	var fx: Node2D = VfxKit.root(host, e, 1.2)
 	VfxKit.slash(fx, Vector2(-560, -4), Vector2(300, -4), FIRE, 46.0, 0.24)
 	VfxKit.slash(fx, Vector2(-520, -4), Vector2(280, -4), WHITE_HOT, 14.0, 0.22)
@@ -169,17 +174,24 @@ static func _shards(fx: Node2D) -> void:
 		tw.chain().tween_callback(shard.queue_free)
 
 
-# ---------------------------------------------------------------- Thế Thủ Luyện Ngục: a wall of cold fire rises in front of him (the persistent wall is KarmaAura's)
+# ---------------------------------------------------------------- Thế Thủ Luyện Ngục: the cold fire is set on the katana (nothing round him or in front of him: the layers are the HUD badge's)
 
 ## [time into the clip, how far along the blade the cold fire has run]: it leads the free hand and reaches the tip as the hand lifts off (see skill_guard's heat track).
 const GUARD_FRONT: Array = [[0.42, 0.4], [0.5, 0.58], [0.6, 0.68], [0.7, 0.8], [0.8, 0.88], [0.9, 0.96], [1.0, 1.0]]
 
 
-## Thế Thủ's effects, timed from the START of its action (KarmaVfxEx.start_self; play() runs 0.58 s into a self-only action).
-static func guard_start(host: Node) -> void:
-	for k: Array in GUARD_FRONT:
-		VfxKit.later(host, float(k[0]), _guard_spark.bind(host, float(k[1])))
-	VfxKit.later(host, 1.08, _guard_tip.bind(host))   # the clip strokes the blade first; the fire flicks off the tip when the hand lifts off
+## Thế Thủ's effects, timed from the START of its action (KarmaVfxEx.start_self). The pixel sheets (data/karma_fx.json layers) replace the soft sparks and the tip burst;
+## their camera kicks are the layers' "shake" / "shakeT".
+static func guard_start(host: Node, shield: int = 1) -> void:
+	if not FxLayers.dropped("vfx_karma_guard", "sparks"):
+		for k: Array in GUARD_FRONT:
+			VfxKit.later(host, float(k[0]), _guard_spark.bind(host, float(k[1])))
+	if not FxLayers.dropped("vfx_karma_guard", "tip"):
+		VfxKit.later(host, 1.08, _guard_tip.bind(host))   # the clip strokes the blade first; the fire flicks off the tip when the hand lifts off
+	for l: Variant in FxLayers.layers("vfx_karma_guard"):
+		var d: Dictionary = l as Dictionary
+		if d.has("shake") and FxFlip.available(str(d.get("fx", ""))) and shield >= int(d.get("minShield", 0)):
+			VfxKit.later(host, float(d.get("shakeT", d.get("t", 0.0))), VfxKit.shake.bind(host, float(d["shake"]), 0.12))
 
 
 ## A point of the hero's katana (0 hilt .. 1 tip) in scene space, Vector2.ZERO without a rig.
@@ -213,9 +225,13 @@ static func _guard_tip(host: Node) -> void:
 	VfxKit.shake(host, 6.0, 0.14)
 
 
-# ---------------------------------------------------------------- U Minh Bộ: the stab from behind sets every Nghiệp Hỏa off, one column of fire per stack
+# ---------------------------------------------------------------- U Minh Bộ: the stab from behind sets every Nghiệp Hỏa off, one eruption per stack (StepFx; this burst without its sheets)
 
 static func _step(host: Node, e: Vector2, e_ground: Vector2, stacks: int) -> void:
+	if FxLayers.dropped("vfx_karma_step", "burst") and StepFx.blast(host, e_ground, stacks):   # the pixel thrust (a data layer) and one eruption per stack
+		VfxKit.shake(host, 10.0, 0.14)
+		VfxKit.hit_stop(host, 0.07, 0.04)
+		return
 	var n: int = clampi(stacks, 1, 9)
 	var fx: Node2D = VfxKit.root(host, e_ground, 1.5)
 	VfxKit.slash(fx, Vector2(150, -140), Vector2(-90, -138), WHITE_HOT, 20.0, 0.22)   # the stab, from behind

@@ -1,0 +1,217 @@
+{
+ "frames": [
+  {
+   "filename": "execute64_ash 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 90
+   },
+   "duration": 55
+  },
+  {
+   "filename": "execute64_ash 1",
+   "frame": {
+    "x": 132,
+    "y": 0,
+    "w": 132,
+    "h": 90
+   },
+   "duration": 55
+  },
+  {
+   "filename": "execute64_ash 2",
+   "frame": {
+    "x": 264,
+    "y": 0,
+    "w": 132,
+    "h": 90
+   },
+   "duration": 55
+  },
+  {
+   "filename": "execute64_ash 3",
+   "frame": {
+    "x": 396,
+    "y": 0,
+    "w": 132,
+    "h": 90
+   },
+   "duration": 55
+  },
+  {
+   "filename": "execute64_ash 4",
+   "frame": {
+    "x": 528,
+    "y": 0,
+    "w": 132,
+    "h": 90
+   },
+   "duration": 55
+  },
+  {
+   "filename": "execute64_ash 5",
+   "frame": {
+    "x": 660,
+    "y": 0,
+    "w": 132,
+    "h": 90
+   },
+   "duration": 55
+  },
+  {
+   "filename": "execute64_ash 6",
+   "frame": {
+    "x": 792,
+    "y": 0,
+    "w": 132,
+    "h": 90
+   },
+   "duration": 65
+  },
+  {
+   "filename": "execute64_ash 7",
+   "frame": {
+    "x": 924,
+    "y": 0,
+    "w": 132,
+    "h": 90
+   },
+   "duration": 65
+  },
+  {
+   "filename": "execute64_ash 8",
+   "frame": {
+    "x": 1056,
+    "y": 0,
+    "w": 132,
+    "h": 90
+   },
+   "duration": 65
+  },
+  {
+   "filename": "execute64_ash 9",
+   "frame": {
+    "x": 1188,
+    "y": 0,
+    "w": 132,
+    "h": 90
+   },
+   "duration": 65
+  },
+  {
+   "filename": "execute64_ash 10",
+   "frame": {
+    "x": 1320,
+    "y": 0,
+    "w": 132,
+    "h": 90
+   },
+   "duration": 65
+  },
+  {
+   "filename": "execute64_ash 11",
+   "frame": {
+    "x": 1452,
+    "y": 0,
+    "w": 132,
+    "h": 90
+   },
+   "duration": 65
+  },
+  {
+   "filename": "execute64_ash 12",
+   "frame": {
+    "x": 1584,
+    "y": 0,
+    "w": 132,
+    "h": 90
+   },
+   "duration": 75
+  },
+  {
+   "filename": "execute64_ash 13",
+   "frame": {
+    "x": 1716,
+    "y": 0,
+    "w": 132,
+    "h": 90
+   },
+   "duration": 75
+  },
+  {
+   "filename": "execute64_ash 14",
+   "frame": {
+    "x": 1848,
+    "y": 0,
+    "w": 132,
+    "h": 90
+   },
+   "duration": 75
+  },
+  {
+   "filename": "execute64_ash 15",
+   "frame": {
+    "x": 1980,
+    "y": 0,
+    "w": 132,
+    "h": 90
+   },
+   "duration": 75
+  },
+  {
+   "filename": "execute64_ash 16",
+   "frame": {
+    "x": 2112,
+    "y": 0,
+    "w": 132,
+    "h": 90
+   },
+   "duration": 75
+  },
+  {
+   "filename": "execute64_ash 17",
+   "frame": {
+    "x": 2244,
+    "y": 0,
+    "w": 132,
+    "h": 90
+   },
+   "duration": 75
+  },
+  {
+   "filename": "execute64_ash 18",
+   "frame": {
+    "x": 2376,
+    "y": 0,
+    "w": 132,
+    "h": 90
+   },
+   "duration": 75
+  },
+  {
+   "filename": "execute64_ash 19",
+   "frame": {
+    "x": 2508,
+    "y": 0,
+    "w": 132,
+    "h": 90
+   },
+   "duration": 75
+  }
+ ],
+ "meta": {
+  "app": "art_src/hero_samurai64/fx",
+  "image": "sheet.png",
+  "size": {
+   "w": 2640,
+   "h": 90
+  },
+  "pivot": [
+   60,
+   65
+  ],
+  "loop": false
+ }
+}

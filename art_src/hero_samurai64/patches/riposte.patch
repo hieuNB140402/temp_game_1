@@ -1,0 +1,159 @@
+diff -ruN -x '*.import' demo_shogun/scenes/battle/KarmaVfxEx.gd ag_riposte/game/scenes/battle/KarmaVfxEx.gd
+--- demo_shogun/scenes/battle/KarmaVfxEx.gd	2026-12-19 21:09:46.919231126 +0700
++++ ag_riposte/game/scenes/battle/KarmaVfxEx.gd	2026-12-19 22:05:36.473157122 +0700
+@@ -36,7 +36,7 @@
+ 		"vfx_karma_wave": VfxKit.later(host, float(skill.get("impactMs", 340)) / 1000.0 - 0.17, _wave.bind(host, h, e, int(skill.get("hits", 1))))
+ 		"vfx_karma_pyre": _pyre(host, e)
+ 		"vfx_karma_absorb": _absorb(host, h, e, stacks)
+-		"vfx_karma_riposte": VfxKit.later(host, 0.30, _riposte.bind(host, e))
++		"vfx_karma_riposte": VfxKit.later(host, float(skill.get("impactMs", 340)) / 1000.0, _riposte.bind(host, e))   # on the blow
+ 		"vfx_karma_mark": KarmaVfxB.mark(host, h, e)
+ 		"vfx_karma_sever": VfxKit.later(host, 0.38, KarmaVfxB.sever.bind(host, e, stacks))
+ 		"vfx_karma_realm": VfxKit.later(host, IMPACT, KarmaVfxB.realm.bind(host, h, e))
+@@ -206,6 +206,7 @@
+ 			KarmaVfx.scar(fx, Vector2(-120.0 + o, 90.0), Vector2(110.0 + o, -190.0), 0.9)
+ 		VfxKit.embers(fx, Vector2.ZERO, 14, KarmaVfx.GOLD, KarmaVfx.FIRE, Vector2(80.0, 280.0), 100.0, (b - a).normalized(), 90.0, 0.8, Vector2(1.5, 3.4))
+ 		VfxKit.flare(fx, Vector2.ZERO, KarmaVfx.WHITE_HOT, 340.0, 0.3)
+-	ClashVfx.streaks(host, at, 14, 60.0, 180.0, 260.0, KarmaVfx.GOLD, 0.32, (b - a).angle(), 0.9)
++	if not FxLayers.dropped("vfx_karma_riposte", "streaks"):   # the pixel sparks of the cut replace them
++		ClashVfx.streaks(host, at, 14, 60.0, 180.0, 260.0, KarmaVfx.GOLD, 0.32, (b - a).angle(), 0.9)
+ 	VfxKit.shake(host, 16.0, 0.2)
+ 	VfxKit.hit_stop(host, 0.1, 0.04)
+diff -ruN -x '*.import' demo_shogun/scenes/battle/SkillMotion.gd ag_riposte/game/scenes/battle/SkillMotion.gd
+--- demo_shogun/scenes/battle/SkillMotion.gd	2026-12-19 21:39:42.444300569 +0700
++++ ag_riposte/game/scenes/battle/SkillMotion.gd	2026-12-19 22:16:16.529366559 +0700
+@@ -12,7 +12,7 @@
+ 	KarmaVfxEx.start(actor, enemy, skill)   # the second half of the kit is timed from here (no-op for other skills)
+ 	match str(skill.get("motion", "")):
+ 		"stay": _stay(actor, str(skill.get("anim", "strike")), float(skill.get("stayMs", 850)) / 1000.0)
+-		"lunge": _lunge(actor, enemy, str(skill.get("anim", "strike")))
++		"lunge": _lunge(actor, enemy, skill)
+ 		"pierce": _pierce(actor, enemy, skill)
+ 		"shadow_step": _shadow_step(actor, enemy, str(skill.get("anim", "strike")), stay_behind)
+ 		"execute": _execute(actor, enemy, str(skill.get("anim", "strike")))
+@@ -29,14 +29,25 @@
+ 
+ 
+ ## Sink low with the katana drawn down behind him (the clip), spring to the enemy and stop in front of him as the cut rises (Nghịch Lân Phản Trảm); slide home afterwards.
+-static func _lunge(actor: UnitActor, enemy: UnitActor, clip: String) -> void:
+-	actor.set_pose(clip)
++## From the skill: "coilMs" (how long he stays coiled, default 160), "impactMs" (he lands 40 ms before the blow), "finishMs" (the held finish, default 260),
++## "dashGhost" (the pixel rigs: flat afterimages dropped along the spring, DashTrail) and "stopPx" (how far in front of the enemy he stops, default 130).
++static func _lunge(actor: UnitActor, enemy: UnitActor, skill: Dictionary) -> void:
++	actor.set_pose(str(skill.get("anim", "strike")))
++	var coil: float = float(skill.get("coilMs", 160)) / 1000.0
++	var travel: float = maxf(0.06, float(skill.get("impactMs", 340)) / 1000.0 - 0.04 - coil)
++	var to_x: float = enemy.position.x - float(skill.get("stopPx", 130))
+ 	var tw: Tween = actor.create_tween()
+ 	actor.adopt_action_tween(tw)
+-	tw.tween_interval(0.16)
+-	tw.tween_callback(actor.spawn_afterimage_trail.bind(4, 0.022, Color(1.0, 0.42, 0.12, 0.6)))
+-	tw.tween_property(actor, "position:x", enemy.position.x - 130.0, IMPACT_SEC - 0.20).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
+-	tw.tween_interval(0.26)
++	tw.tween_interval(coil)
++	if skill.has("dashGhost"):
++		tw.tween_callback(actor.set.bind("z_index", 1))   # drawn in front of the enemy while the blade is across it
++		var trail := DashTrail.new(actor, skill, enemy, to_x)
++		tw.tween_method(trail.move, actor.position.x, to_x, travel).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
++	else:
++		tw.tween_callback(actor.spawn_afterimage_trail.bind(4, 0.022, Color(1.0, 0.42, 0.12, 0.6)))
++		tw.tween_property(actor, "position:x", to_x, travel).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
++	tw.tween_interval(float(skill.get("finishMs", 260)) / 1000.0)
++	tw.tween_callback(actor.set.bind("z_index", 0))
+ 	tw.tween_callback(actor.return_to_home.bind(0.3))
+ 
+ 
+diff -ruN -x '*.import' demo_shogun/data/audio.json ag_riposte/game/data/audio.json
+--- demo_shogun/data/audio.json	2026-12-18 09:18:59.945933955 +0700
++++ ag_riposte/game/data/audio.json	2026-12-19 22:16:43.371204810 +0700
+@@ -630,11 +630,11 @@
+               },
+               {
+                 "key": "hs_riposte_cut",
+-                "delayMs": 300
++                "delayMs": 385
+               },
+               {
+                 "key": "hs_riposte_burst",
+-                "delayMs": 340
++                "delayMs": 440
+               }
+             ]
+           }
+diff -ruN -x '*.import' demo_shogun/data/karma_fx.json ag_riposte/game/data/karma_fx.json
+--- demo_shogun/data/karma_fx.json	2026-12-19 21:39:06.320063064 +0700
++++ ag_riposte/game/data/karma_fx.json	2026-12-19 22:15:34.606994885 +0700
+@@ -50,13 +50,22 @@
+   ],
+   "vfx_karma_riposte": [
+    {
+-    "fx": "riposte_upper",
++    "fx": "riposte64_kick",
++    "anchor": "hero_ground",
++    "dx": -80,
++    "dy": 2,
++    "t": 0.15,
++    "px": 4.963,
++    "z": 33
++   },
++   {
++    "fx": "riposte64_cut",
+     "anchor": "enemy_ground",
+-    "dx": -60,
+-    "dy": 0,
+-    "t": 0.18,
+-    "px": 5,
+-    "z": 34
++    "dx": 75,
++    "dy": -215,
++    "t": 0.415,
++    "px": 4.963,
++    "z": 35
+    }
+   ],
+   "vfx_karma_realm": [
+@@ -185,7 +194,8 @@
+    "pillars"
+   ],
+   "vfx_karma_riposte": [
+-   "slash"
++   "slash",
++   "streaks"
+   ],
+   "vfx_karma_realm": [
+    "rift"
+diff -ruN -x '*.import' demo_shogun/data/skills.json ag_riposte/game/data/skills.json
+--- demo_shogun/data/skills.json	2026-12-19 21:46:59.099291692 +0700
++++ ag_riposte/game/data/skills.json	2026-12-19 22:16:16.528094961 +0700
+@@ -263,6 +263,10 @@
+       "info": "+3 NH | Hỏa Ngục",
+       "anim": "skill_riposte",
+       "motion": "lunge",
++      "impactMs": 440,
++      "coilMs": 300,
++      "finishMs": 260,
++      "dashGhost": {"every": 110, "body": [0.48, 0.05, 0.09, 0.3], "rim": [0.96, 0.38, 0.15, 0.75], "life": [0.05, 0.22]},
+       "vfxId": "vfx_karma_riposte"
+     },
+     {
+diff -ruN -x '*.import' demo_shogun/tools/audio/samurai_cues.json ag_riposte/game/tools/audio/samurai_cues.json
+--- demo_shogun/tools/audio/samurai_cues.json	2026-12-16 19:12:43.537946150 +0700
++++ ag_riposte/game/tools/audio/samurai_cues.json	2026-12-19 22:16:43.371399683 +0700
+@@ -278,7 +278,7 @@
+    "skill": "sk_karma_riposte",
+    "event": "start",
+    "delays": [
+-    300
++    385
+    ],
+    "priority": 1,
+    "moment": "Chém ngược từ dưới lên",
+@@ -292,7 +292,7 @@
+    "skill": "sk_karma_riposte",
+    "event": "start",
+    "delays": [
+-    340
++    440
+    ],
+    "priority": 1,
+    "moment": "Ngôi sao bùng nổ trên mặt địch",

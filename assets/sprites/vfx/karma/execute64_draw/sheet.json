@@ -1,0 +1,27 @@
+{
+ "frames": [
+  {
+   "filename": "execute64_draw 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 45,
+    "h": 21
+   },
+   "duration": 33
+  }
+ ],
+ "meta": {
+  "app": "art_src/hero_samurai64/fx",
+  "image": "sheet.png",
+  "size": {
+   "w": 45,
+   "h": 21
+  },
+  "pivot": [
+   17,
+   11
+  ],
+  "loop": false
+ }
+}

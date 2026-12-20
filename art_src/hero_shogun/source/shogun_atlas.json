@@ -1,0 +1,568 @@
+{
+  "meta": {
+    "image": "shogun_atlas.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 256,
+      "h": 128
+    },
+    "padding": 3,
+    "source_canvas": {
+      "w": 128,
+      "h": 128
+    },
+    "filter": "Nearest"
+  },
+  "frames": {
+    "hair_ribbon_back": {
+      "frame": {
+        "x": 3,
+        "y": 67,
+        "w": 18,
+        "h": 13
+      },
+      "spriteSourceSize": {
+        "x": 47,
+        "y": 22,
+        "w": 18,
+        "h": 13
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 128
+      },
+      "pivot_px": {
+        "x": 61.0,
+        "y": 24.0
+      },
+      "bone": "ribbon",
+      "z_index": 1,
+      "default_visible": true
+    },
+    "ponytail": {
+      "frame": {
+        "x": 83,
+        "y": 42,
+        "w": 34,
+        "h": 18
+      },
+      "spriteSourceSize": {
+        "x": 39,
+        "y": 12,
+        "w": 34,
+        "h": 18
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 128
+      },
+      "pivot_px": {
+        "x": 65.0,
+        "y": 20.0
+      },
+      "bone": "ponytail",
+      "z_index": 2,
+      "default_visible": true
+    },
+    "sode_back": {
+      "frame": {
+        "x": 203,
+        "y": 42,
+        "w": 15,
+        "h": 14
+      },
+      "spriteSourceSize": {
+        "x": 79,
+        "y": 33,
+        "w": 15,
+        "h": 14
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 128
+      },
+      "pivot_px": {
+        "x": 81.0,
+        "y": 38.0
+      },
+      "bone": "sode_back",
+      "z_index": 3,
+      "default_visible": true
+    },
+    "leg_back_thigh": {
+      "frame": {
+        "x": 3,
+        "y": 42,
+        "w": 33,
+        "h": 22
+      },
+      "spriteSourceSize": {
+        "x": 69,
+        "y": 79,
+        "w": 33,
+        "h": 22
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 128
+      },
+      "pivot_px": {
+        "x": 80.0,
+        "y": 86.0
+      },
+      "bone": "thigh_back",
+      "z_index": 4,
+      "default_visible": true
+    },
+    "leg_back_shin": {
+      "frame": {
+        "x": 35,
+        "y": 3,
+        "w": 21,
+        "h": 31
+      },
+      "spriteSourceSize": {
+        "x": 84,
+        "y": 94,
+        "w": 21,
+        "h": 31
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 128
+      },
+      "pivot_px": {
+        "x": 92.0,
+        "y": 98.0
+      },
+      "bone": "shin_back",
+      "z_index": 5,
+      "default_visible": true
+    },
+    "leg_front_thigh": {
+      "frame": {
+        "x": 215,
+        "y": 3,
+        "w": 32,
+        "h": 23
+      },
+      "spriteSourceSize": {
+        "x": 37,
+        "y": 79,
+        "w": 32,
+        "h": 23
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 128
+      },
+      "pivot_px": {
+        "x": 58.0,
+        "y": 86.0
+      },
+      "bone": "thigh_front",
+      "z_index": 6,
+      "default_visible": true
+    },
+    "leg_front_shin": {
+      "frame": {
+        "x": 107,
+        "y": 3,
+        "w": 33,
+        "h": 30
+      },
+      "spriteSourceSize": {
+        "x": 22,
+        "y": 96,
+        "w": 33,
+        "h": 30
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 128
+      },
+      "pivot_px": {
+        "x": 41.0,
+        "y": 99.0
+      },
+      "bone": "shin_front",
+      "z_index": 7,
+      "default_visible": true
+    },
+    "kusazuri_back": {
+      "frame": {
+        "x": 120,
+        "y": 42,
+        "w": 15,
+        "h": 18
+      },
+      "spriteSourceSize": {
+        "x": 79,
+        "y": 68,
+        "w": 15,
+        "h": 18
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 128
+      },
+      "pivot_px": {
+        "x": 80.0,
+        "y": 70.0
+      },
+      "bone": "kusazuri_back",
+      "z_index": 8,
+      "default_visible": true
+    },
+    "torso": {
+      "frame": {
+        "x": 3,
+        "y": 3,
+        "w": 29,
+        "h": 36
+      },
+      "spriteSourceSize": {
+        "x": 52,
+        "y": 33,
+        "w": 29,
+        "h": 36
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 128
+      },
+      "pivot_px": {
+        "x": 68.0,
+        "y": 68.0
+      },
+      "bone": "torso",
+      "z_index": 9,
+      "default_visible": true
+    },
+    "kusazuri_front": {
+      "frame": {
+        "x": 39,
+        "y": 42,
+        "w": 21,
+        "h": 22
+      },
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 68,
+        "w": 21,
+        "h": 22
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 128
+      },
+      "pivot_px": {
+        "x": 58.0,
+        "y": 70.0
+      },
+      "bone": "kusazuri_front",
+      "z_index": 10,
+      "default_visible": true
+    },
+    "kusazuri_center": {
+      "frame": {
+        "x": 63,
+        "y": 42,
+        "w": 17,
+        "h": 21
+      },
+      "spriteSourceSize": {
+        "x": 63,
+        "y": 68,
+        "w": 17,
+        "h": 21
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 128
+      },
+      "pivot_px": {
+        "x": 70.0,
+        "y": 69.0
+      },
+      "bone": "kusazuri_center",
+      "z_index": 11,
+      "default_visible": true
+    },
+    "blade": {
+      "frame": {
+        "x": 143,
+        "y": 3,
+        "w": 46,
+        "h": 28
+      },
+      "spriteSourceSize": {
+        "x": 18,
+        "y": 61,
+        "w": 46,
+        "h": 28
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 128
+      },
+      "pivot_px": {
+        "x": 63.0,
+        "y": 62.0
+      },
+      "bone": "blade",
+      "z_index": 12,
+      "default_visible": false
+    },
+    "scabbard": {
+      "frame": {
+        "x": 59,
+        "y": 3,
+        "w": 45,
+        "h": 31
+      },
+      "spriteSourceSize": {
+        "x": 18,
+        "y": 60,
+        "w": 45,
+        "h": 31
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 128
+      },
+      "pivot_px": {
+        "x": 61.0,
+        "y": 63.0
+      },
+      "bone": "scabbard",
+      "z_index": 13,
+      "default_visible": true
+    },
+    "hilt_tsuba": {
+      "frame": {
+        "x": 24,
+        "y": 67,
+        "w": 27,
+        "h": 13
+      },
+      "spriteSourceSize": {
+        "x": 62,
+        "y": 53,
+        "w": 27,
+        "h": 13
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 128
+      },
+      "pivot_px": {
+        "x": 64.0,
+        "y": 62.0
+      },
+      "bone": "hilt",
+      "z_index": 14,
+      "default_visible": true
+    },
+    "arm_back": {
+      "frame": {
+        "x": 138,
+        "y": 42,
+        "w": 21,
+        "h": 16
+      },
+      "spriteSourceSize": {
+        "x": 75,
+        "y": 45,
+        "w": 21,
+        "h": 16
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 128
+      },
+      "pivot_px": {
+        "x": 81.0,
+        "y": 46.0
+      },
+      "bone": "arm_back",
+      "z_index": 15,
+      "default_visible": true
+    },
+    "hand_hilt": {
+      "frame": {
+        "x": 66,
+        "y": 67,
+        "w": 10,
+        "h": 9
+      },
+      "spriteSourceSize": {
+        "x": 68,
+        "y": 58,
+        "w": 10,
+        "h": 9
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 128
+      },
+      "pivot_px": {
+        "x": 76.0,
+        "y": 59.0
+      },
+      "bone": "hand_hilt",
+      "z_index": 16,
+      "default_visible": true
+    },
+    "head": {
+      "frame": {
+        "x": 192,
+        "y": 3,
+        "w": 20,
+        "h": 25
+      },
+      "spriteSourceSize": {
+        "x": 63,
+        "y": 17,
+        "w": 20,
+        "h": 25
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 128
+      },
+      "pivot_px": {
+        "x": 70.0,
+        "y": 37.0
+      },
+      "bone": "head",
+      "z_index": 17,
+      "default_visible": true
+    },
+    "eye_closed": {
+      "frame": {
+        "x": 79,
+        "y": 67,
+        "w": 8,
+        "h": 2
+      },
+      "spriteSourceSize": {
+        "x": 71,
+        "y": 29,
+        "w": 8,
+        "h": 2
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 128
+      },
+      "pivot_px": {
+        "x": 70.0,
+        "y": 37.0
+      },
+      "bone": "head",
+      "z_index": 18,
+      "default_visible": false
+    },
+    "arm_front_upper": {
+      "frame": {
+        "x": 185,
+        "y": 42,
+        "w": 15,
+        "h": 15
+      },
+      "spriteSourceSize": {
+        "x": 39,
+        "y": 44,
+        "w": 15,
+        "h": 15
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 128
+      },
+      "pivot_px": {
+        "x": 49.0,
+        "y": 47.0
+      },
+      "bone": "arm_front_upper",
+      "z_index": 19,
+      "default_visible": true
+    },
+    "arm_front_lower": {
+      "frame": {
+        "x": 221,
+        "y": 42,
+        "w": 16,
+        "h": 14
+      },
+      "spriteSourceSize": {
+        "x": 40,
+        "y": 56,
+        "w": 16,
+        "h": 14
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 128
+      },
+      "pivot_px": {
+        "x": 46.0,
+        "y": 55.0
+      },
+      "bone": "arm_front_lower",
+      "z_index": 20,
+      "default_visible": true
+    },
+    "hand_scabbard": {
+      "frame": {
+        "x": 54,
+        "y": 67,
+        "w": 9,
+        "h": 10
+      },
+      "spriteSourceSize": {
+        "x": 53,
+        "y": 61,
+        "w": 9,
+        "h": 10
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 128
+      },
+      "pivot_px": {
+        "x": 55.0,
+        "y": 64.0
+      },
+      "bone": "hand_scabbard",
+      "z_index": 21,
+      "default_visible": true
+    },
+    "sode_front": {
+      "frame": {
+        "x": 162,
+        "y": 42,
+        "w": 20,
+        "h": 16
+      },
+      "spriteSourceSize": {
+        "x": 39,
+        "y": 33,
+        "w": 20,
+        "h": 16
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 128
+      },
+      "pivot_px": {
+        "x": 53.0,
+        "y": 39.0
+      },
+      "bone": "sode_front",
+      "z_index": 22,
+      "default_visible": true
+    }
+  }
+}

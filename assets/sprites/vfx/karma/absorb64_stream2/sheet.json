@@ -1,0 +1,187 @@
+{
+ "frames": [
+  {
+   "filename": "absorb64_stream2 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 151,
+    "h": 100
+   },
+   "duration": 33
+  },
+  {
+   "filename": "absorb64_stream2 1",
+   "frame": {
+    "x": 151,
+    "y": 0,
+    "w": 151,
+    "h": 100
+   },
+   "duration": 33
+  },
+  {
+   "filename": "absorb64_stream2 2",
+   "frame": {
+    "x": 302,
+    "y": 0,
+    "w": 151,
+    "h": 100
+   },
+   "duration": 33
+  },
+  {
+   "filename": "absorb64_stream2 3",
+   "frame": {
+    "x": 453,
+    "y": 0,
+    "w": 151,
+    "h": 100
+   },
+   "duration": 33
+  },
+  {
+   "filename": "absorb64_stream2 4",
+   "frame": {
+    "x": 604,
+    "y": 0,
+    "w": 151,
+    "h": 100
+   },
+   "duration": 33
+  },
+  {
+   "filename": "absorb64_stream2 5",
+   "frame": {
+    "x": 755,
+    "y": 0,
+    "w": 151,
+    "h": 100
+   },
+   "duration": 33
+  },
+  {
+   "filename": "absorb64_stream2 6",
+   "frame": {
+    "x": 906,
+    "y": 0,
+    "w": 151,
+    "h": 100
+   },
+   "duration": 33
+  },
+  {
+   "filename": "absorb64_stream2 7",
+   "frame": {
+    "x": 1057,
+    "y": 0,
+    "w": 151,
+    "h": 100
+   },
+   "duration": 33
+  },
+  {
+   "filename": "absorb64_stream2 8",
+   "frame": {
+    "x": 1208,
+    "y": 0,
+    "w": 151,
+    "h": 100
+   },
+   "duration": 33
+  },
+  {
+   "filename": "absorb64_stream2 9",
+   "frame": {
+    "x": 1359,
+    "y": 0,
+    "w": 151,
+    "h": 100
+   },
+   "duration": 33
+  },
+  {
+   "filename": "absorb64_stream2 10",
+   "frame": {
+    "x": 1510,
+    "y": 0,
+    "w": 151,
+    "h": 100
+   },
+   "duration": 33
+  },
+  {
+   "filename": "absorb64_stream2 11",
+   "frame": {
+    "x": 1661,
+    "y": 0,
+    "w": 151,
+    "h": 100
+   },
+   "duration": 33
+  },
+  {
+   "filename": "absorb64_stream2 12",
+   "frame": {
+    "x": 1812,
+    "y": 0,
+    "w": 151,
+    "h": 100
+   },
+   "duration": 33
+  },
+  {
+   "filename": "absorb64_stream2 13",
+   "frame": {
+    "x": 1963,
+    "y": 0,
+    "w": 151,
+    "h": 100
+   },
+   "duration": 33
+  },
+  {
+   "filename": "absorb64_stream2 14",
+   "frame": {
+    "x": 2114,
+    "y": 0,
+    "w": 151,
+    "h": 100
+   },
+   "duration": 33
+  },
+  {
+   "filename": "absorb64_stream2 15",
+   "frame": {
+    "x": 2265,
+    "y": 0,
+    "w": 151,
+    "h": 100
+   },
+   "duration": 33
+  },
+  {
+   "filename": "absorb64_stream2 16",
+   "frame": {
+    "x": 2416,
+    "y": 0,
+    "w": 151,
+    "h": 100
+   },
+   "duration": 33
+  }
+ ],
+ "meta": {
+  "app": "art_src/hero_samurai64/fx",
+  "image": "sheet.png",
+  "size": {
+   "w": 2567,
+   "h": 100
+  },
+  "pivot": [
+   8,
+   92
+  ],
+  "loop": false
+ }
+}

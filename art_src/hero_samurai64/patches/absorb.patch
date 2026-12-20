@@ -1,0 +1,318 @@
+diff -ruN -x '*.import' base/scenes/battle/BattleJuiceController.gd game/scenes/battle/BattleJuiceController.gd
+--- base/scenes/battle/BattleJuiceController.gd	2026-12-19 22:24:27.343482923 +0700
++++ game/scenes/battle/BattleJuiceController.gd	2026-12-19 22:47:34.553650780 +0700
+@@ -204,8 +204,11 @@
+ func _on_unit_healed(is_player: bool, _heal_amount: int) -> void:
+ 	var actor: UnitActor = hero_actor if is_player else enemy_actor
+ 	var pos: Vector2 = (actor.global_position if actor != null else _fallback_pos(is_player)) + Vector2(0, -135)
+-	var motes: Node2D = VfxKit.root(self, pos, 1.0, 31)   # a heal is soft green motes rising, not a ring
+-	VfxKit.embers(motes, Vector2.ZERO, 16, Color(0.75, 1.0, 0.88), Color(0.2, 0.8, 0.5), Vector2(25.0, 90.0), 55.0, Vector2(0, -1), -40.0, 0.8, Vector2(1.2, 2.4))
++	var own: bool = is_player and KarmaVfxEx.own_heal   # the skill draws its own heal (Tàn Tro Hấp Thụ's gold fire): no motes over it
++	KarmaVfxEx.own_heal = false
++	if not own:
++		var motes: Node2D = VfxKit.root(self, pos, 1.0, 31)   # a heal is soft green motes rising, not a ring
++		VfxKit.embers(motes, Vector2.ZERO, 16, Color(0.75, 1.0, 0.88), Color(0.2, 0.8, 0.5), Vector2(25.0, 90.0), 55.0, Vector2(0, -1), -40.0, 0.8, Vector2(1.2, 2.4))
+ 	if actor != null:
+ 		var tw: Tween = actor.visual_root.create_tween()
+ 		tw.tween_property(actor.visual_root, "modulate", Color(0.70, 1.35, 1.15), 0.10)
+diff -ruN -x '*.import' base/scenes/battle/FxLayers.gd game/scenes/battle/FxLayers.gd
+--- base/scenes/battle/FxLayers.gd	2026-12-19 22:24:27.343831396 +0700
++++ game/scenes/battle/FxLayers.gd	2026-12-19 22:41:05.167338264 +0700
+@@ -4,6 +4,8 @@
+ ## A layer is played through FxFlip when its effect has been rendered (tools/fx/render_karma_fx.py); otherwise it is skipped and the procedural effect of the skill stands alone.
+ ## anchor: enemy_chest | enemy_ground | hero_chest | hero_ground | blade_hand | blade_tip; dx / dy offset it; t = seconds from the start of the action; px, rot, flip, additive, z, speed as FxFlip.play;
+ ## to / to_dx / to_dy / travel carry the effect along a path. "drop": {vfx_id: [parts]} names the procedural parts of that skill (see KarmaVfxEx / KarmaVfxB) that the layers replace.
++## minStacks / maxStacks: the layer plays only when ctx "stacks" (the enemy's Nghiệp Hỏa at the start of the action) is in that range; behind "hero": drawn just behind
++## ctx "hero_node" (z 0, in the arena) instead of over everything.
+ 
+ const PATH: String = "res://data/karma_fx.json"
+ static var _data: Dictionary = {}
+@@ -33,12 +35,19 @@
+ 	return false
+ 
+ 
+-## ctx: {"hero": Vector2 (ground), "enemy": Vector2 (ground), "tip": Vector2 (katana tip, or ZERO)}
++## True when layer d plays for this many stacks (minStacks / maxStacks; layers without them always play).
++static func wanted(d: Dictionary, stacks: int) -> bool:
++	return stacks >= int(d.get("minStacks", 0)) and stacks <= int(d.get("maxStacks", 999))
++
++
++## ctx: {"hero": Vector2 (ground), "enemy": Vector2 (ground), "tip": Vector2 (katana tip, or ZERO), "stacks": int, "hero_node": Node2D}
+ static func play(host: Node, vfx_id: String, ctx: Dictionary) -> void:
+ 	for l: Variant in layers(vfx_id):
+ 		var d: Dictionary = l as Dictionary
+ 		if bool(d.get("persistent", false)) or not FxFlip.available(str(d.get("fx", ""))):   # persistent layers are kept by KarmaAura (the body fire)
+ 			continue
++		if not wanted(d, int(ctx.get("stacks", 0))):
++			continue
+ 		var at: Vector2 = _anchor(str(d.get("anchor", "enemy_chest")), ctx) + Vector2(float(d.get("dx", 0.0)), float(d.get("dy", 0.0)))
+ 		var opts: Dictionary = {"px": d.get("px", 4.0), "rot": d.get("rot", 0.0), "flip_x": d.get("flip", false), "additive": d.get("additive", false), "z": d.get("z", 34), "delay": d.get("t", 0.0), "speed": d.get("speed", 1.0), "loop": d.get("loop", false)}
+ 		if d.has("life"):
+@@ -46,7 +55,13 @@
+ 		if d.has("to"):   # carried along a path: to = anchor (dx / dy as for the start), travel = seconds
+ 			opts["to"] = _anchor(str(d["to"]), ctx) + Vector2(float(d.get("to_dx", 0.0)), float(d.get("to_dy", 0.0)))
+ 			opts["travel"] = d.get("travel", 0.2)
+-		FxFlip.play(host, str(d["fx"]), at, opts)
++		var into: Node = host
++		var hero_node: Variant = ctx.get("hero_node", null)
++		if str(d.get("behind", "")) == "hero" and hero_node is Node2D and is_instance_valid(hero_node):   # in the arena, just behind the hero
++			into = (hero_node as Node2D).get_parent()
++			opts["behind"] = hero_node
++			opts["z"] = 0
++		FxFlip.play(into, str(d["fx"]), at, opts)
+ 
+ 
+ static func _anchor(name: String, ctx: Dictionary) -> Vector2:
+diff -ruN -x '*.import' base/scenes/battle/KarmaVfxEx.gd game/scenes/battle/KarmaVfxEx.gd
+--- base/scenes/battle/KarmaVfxEx.gd	2026-12-19 22:24:27.344400202 +0700
++++ game/scenes/battle/KarmaVfxEx.gd	2026-12-19 22:55:18.389850435 +0700
+@@ -12,6 +12,7 @@
+ const BLOOD: Color = Color(0.72, 0.08, 0.10)
+ const GAIN: float = 1.35   # this half of the kit is drawn bigger and clearer: particle counts and sizes go through burst() below
+ const FIRE_RAMP: Array[Color] = [Color(1.0, 0.97, 0.82), Color(1.0, 0.82, 0.34), Color(1.0, 0.46, 0.10), Color(0.45, 0.06, 0.10), Color(0.2, 0.02, 0.04, 0.0)]
++static var own_heal: bool = false   # set while Tàn Tro Hấp Thụ's pixel heal plays: BattleJuiceController then skips its generic heal motes
+ 
+ 
+ static func burst(parent: Node, pos: Vector2, count: int, speed: Vector2, life: float, size: Vector2, cols: Array[Color], dir: Vector2 = Vector2.UP, spread: float = 180.0, gravity: Vector2 = Vector2(0.0, -40.0), extents: Vector2 = Vector2.ZERO, explosive: float = 0.92) -> void:
+@@ -31,7 +32,7 @@
+ 	var stacks: int = int(aura.call("stacks")) if aura != null else 0
+ 	var h: Vector2 = actor.global_position
+ 	var e: Vector2 = enemy.global_position
+-	FxLayers.play(host, str(skill.get("vfxId", "")), {"hero": h, "enemy": e, "tip": KarmaVfx.blade_point(host, 1.0), "hand": KarmaVfx.blade_point(host, 0.12)})   # pixelfx layers, when rendered
++	FxLayers.play(host, str(skill.get("vfxId", "")), {"hero": h, "enemy": e, "tip": KarmaVfx.blade_point(host, 1.0), "hand": KarmaVfx.blade_point(host, 0.12), "stacks": stacks, "hero_node": actor})   # pixelfx layers, when rendered
+ 	match str(skill.get("vfxId", "")):
+ 		"vfx_karma_wave": VfxKit.later(host, float(skill.get("impactMs", 340)) / 1000.0 - 0.17, _wave.bind(host, h, e, int(skill.get("hits", 1))))
+ 		"vfx_karma_pyre": _pyre(host)
+@@ -143,14 +144,27 @@
+ 	VfxKit.shake(host, 7.0, 0.12)
+ 
+ 
+-# ---------------------------------------------------------------- Tàn Tro Hấp Thụ: the Nghiệp Hỏa is pulled out of him in threads of ember and drunk into the hand; ash and gold rise where it lands
++# ---------------------------------------------------------------- Tàn Tro Hấp Thụ: the Nghiệp Hỏa is torn out of him in one stream of fire per stack, runs in along the held-out
++# katana, stands on the upright blade, is drunk into the chest and flares up his body as the heal (pixel sheets, data/karma_fx.json, played by FxLayers with the stack count);
++# here only the shakes of those layers. The old threads and gold flare come back when "drop" no longer lists them.
+ 
+ static func _absorb(host: Node, h: Vector2, e: Vector2, stacks: int) -> void:
++	var heal_drawn: bool = false
++	for l: Variant in FxLayers.layers("vfx_karma_absorb"):
++		var d: Dictionary = l as Dictionary
++		if not FxLayers.wanted(d, stacks) or not FxFlip.available(str(d.get("fx", ""))):
++			continue
++		heal_drawn = heal_drawn or d.has("behind")
++		if d.has("shake"):
++			VfxKit.later(host, float(d.get("shakeT", d.get("t", 0.0))), VfxKit.shake.bind(host, float(d["shake"]), 0.12))
++	if heal_drawn and FxLayers.dropped("vfx_karma_absorb", "heal_motes"):   # the generic green motes only when the gold heal really plays
++		own_heal = true
++		VfxKit.later(host, 1.6, func() -> void: KarmaVfxEx.own_heal = false)
+ 	var n: int = clampi(stacks, 1, 3)
+-	if not FxLayers.dropped("vfx_karma_absorb", "threads"):   # the pixelfx orbs replace the threads
++	if not FxLayers.dropped("vfx_karma_absorb", "threads"):
+ 		for k: int in range(n * 2):
+ 			VfxKit.later(host, 0.12 + 0.07 * float(k), _thread.bind(host, h, e))
+-	if not FxLayers.dropped("vfx_karma_absorb", "drink"):   # the pixelfx orb at his hand replaces the gold flare
++	if not FxLayers.dropped("vfx_karma_absorb", "drink"):
+ 		VfxKit.later(host, 0.12 + 0.07 * float(n * 2) + 0.4, _drink.bind(host, h, n))
+ 
+ 
+diff -ruN -x '*.import' base/data/karma_fx.json game/data/karma_fx.json
+--- base/data/karma_fx.json	2026-12-19 22:24:27.343203651 +0700
++++ game/data/karma_fx.json	2026-12-19 22:52:07.937614128 +0700
+@@ -181,15 +181,124 @@
+   ],
+   "vfx_karma_absorb": [
+    {
+-    "fx": "absorb_charge",
++    "fx": "absorb64_stream1",
+     "anchor": "hero_ground",
+-    "dx": 0,
+-    "dy": -37,
+-    "t": 0.1,
+-    "px": 4,
+-    "loop": true,
+-    "life": 1.0,
+-    "z": 34
++    "t": 0.183,
++    "px": 4.963,
++    "z": 34,
++    "minStacks": 1,
++    "shake": 3.0,
++    "shakeT": 0.27
++   },
++   {
++    "fx": "absorb64_stream2",
++    "anchor": "hero_ground",
++    "t": 0.183,
++    "px": 4.963,
++    "z": 35,
++    "minStacks": 2,
++    "shake": 4.0,
++    "shakeT": 0.32
++   },
++   {
++    "fx": "absorb64_stream3",
++    "anchor": "hero_ground",
++    "t": 0.183,
++    "px": 4.963,
++    "z": 36,
++    "minStacks": 3,
++    "shake": 5.0,
++    "shakeT": 0.37
++   },
++   {
++    "fx": "absorb64_blade1",
++    "anchor": "hero_ground",
++    "t": 0.317,
++    "px": 4.963,
++    "z": 37,
++    "minStacks": 1,
++    "maxStacks": 1,
++    "shake": 5.0,
++    "shakeT": 0.605
++   },
++   {
++    "fx": "absorb64_heal1",
++    "anchor": "hero_ground",
++    "t": 0.85,
++    "px": 4.963,
++    "behind": "hero",
++    "minStacks": 1,
++    "maxStacks": 1,
++    "shake": 5.0,
++    "shakeT": 0.88
++   },
++   {
++    "fx": "absorb64_lift1",
++    "anchor": "hero_ground",
++    "t": 0.817,
++    "px": 4.963,
++    "z": 38,
++    "minStacks": 1,
++    "maxStacks": 1
++   },
++   {
++    "fx": "absorb64_blade2",
++    "anchor": "hero_ground",
++    "t": 0.317,
++    "px": 4.963,
++    "z": 37,
++    "minStacks": 2,
++    "maxStacks": 2,
++    "shake": 5.0,
++    "shakeT": 0.605
++   },
++   {
++    "fx": "absorb64_heal2",
++    "anchor": "hero_ground",
++    "t": 0.85,
++    "px": 4.963,
++    "behind": "hero",
++    "minStacks": 2,
++    "maxStacks": 2,
++    "shake": 6.0,
++    "shakeT": 0.88
++   },
++   {
++    "fx": "absorb64_lift2",
++    "anchor": "hero_ground",
++    "t": 0.817,
++    "px": 4.963,
++    "z": 38,
++    "minStacks": 2,
++    "maxStacks": 2
++   },
++   {
++    "fx": "absorb64_blade3",
++    "anchor": "hero_ground",
++    "t": 0.317,
++    "px": 4.963,
++    "z": 37,
++    "minStacks": 3,
++    "shake": 5.0,
++    "shakeT": 0.605
++   },
++   {
++    "fx": "absorb64_heal3",
++    "anchor": "hero_ground",
++    "t": 0.85,
++    "px": 4.963,
++    "behind": "hero",
++    "minStacks": 3,
++    "shake": 7.0,
++    "shakeT": 0.88
++   },
++   {
++    "fx": "absorb64_lift3",
++    "anchor": "hero_ground",
++    "t": 0.817,
++    "px": 4.963,
++    "z": 38,
++    "minStacks": 3
+    }
+   ],
+   "vfx_karma_sever": [
+@@ -233,7 +342,9 @@
+    "sigil"
+   ],
+   "vfx_karma_absorb": [
+-   "drink"
++   "threads",
++   "drink",
++   "heal_motes"
+   ],
+   "vfx_karma_sever": [
+    "line"
+diff -ruN -x '*.import' base/data/skills.json game/data/skills.json
+--- base/data/skills.json	2026-12-19 22:24:27.343210744 +0700
++++ game/data/skills.json	2026-12-19 22:41:05.183307458 +0700
+@@ -237,7 +237,9 @@
+       "info": "Hút NH, hồi HP | Tàn Tro",
+       "anim": "skill_absorb",
+       "motion": "stay",
+-      "vfxId": "vfx_karma_absorb"
++      "vfxId": "vfx_karma_absorb",
++      "impactMs": 880,
++      "stayMs": 1220
+     },
+     {
+       "id": "sk_karma_riposte",
+diff -ruN -x '*.import' base/tools/rig/absorb_shot.gd game/tools/rig/absorb_shot.gd
+--- base/tools/rig/absorb_shot.gd	1970-01-01 07:00:00.000000000 +0700
++++ game/tools/rig/absorb_shot.gd	2026-12-19 22:41:16.055113264 +0700
+@@ -0,0 +1,32 @@
++extends "res://tools/rig/shogun_shot.gd"
++## shogun_shot.gd's skill mode for Tàn Tro Hấp Thụ: the same command line, with Nghiệp Hỏa already on the enemy and the hero hurt, so the
++## absorb and the heal show. Environment: ABSORB_STACKS (default 3) = stacks put on the enemy before the cast, ABSORB_HP (default 0.5) = the
++## hero's HP share, ABSORB_STANCE (ASH, INFERNO, PURGATORY) = his stance before the cast, ABSORB_FRAMES (default 60) = frames recorded.
++
++
++func _heal() -> void:
++	var share: float = float(OS.get_environment("ABSORB_HP")) if OS.has_environment("ABSORB_HP") else 0.5
++	_fsm.player_hp = maxi(1, roundi(float(_fsm.player_max_hp) * share))
++	root.get_node("EventBus").emit_signal("unit_hp_changed", true, _fsm.player_hp, _fsm.player_max_hp)
++	_fsm.enemy_hp = _fsm.enemy_max_hp
++	root.get_node("EventBus").emit_signal("unit_hp_changed", false, _fsm.enemy_hp, _fsm.enemy_max_hp)
++
++
++func _skill(out: String, id: String, frames: int) -> void:
++	_heal()
++	for i: int in range(50): await process_frame   # the HP set above floats its own number: let it go before the cast
++	var k: KarmaCombat = _fsm.karma
++	if k != null:
++		k.stacks = clampi(int(OS.get_environment("ABSORB_STACKS")) if OS.has_environment("ABSORB_STACKS") else 3, 0, k.max_stacks())
++		var st: String = OS.get_environment("ABSORB_STANCE")
++		if st != "" and KarmaCombat.NAMES.has(st):
++			k.stance = KarmaCombat.NAMES.find(st) as KarmaCombat.Stance
++		k.notify()
++		print("stacks on the enemy ", k.stacks, " stance ", k.stance)
++	var ha: Node2D = _hud.get("hero_actor") as Node2D
++	var ea: Node2D = _hud.get("enemy_actor") as Node2D
++	print("hero at ", ha.global_position, " enemy at ", ea.global_position)
++	var n: int = int(OS.get_environment("ABSORB_FRAMES")) if OS.has_environment("ABSORB_FRAMES") else frames
++	await super(out, id, n)
++	if k != null:
++		print("absorbed: stacks left ", k.stacks, " hp ", _fsm.player_hp, "/", _fsm.player_max_hp, " ap ", _fsm.player_ap, " stance ", k.stance)
+diff -ruN -x '*.import' base/tools/rig/absorb_shot.gd.uid game/tools/rig/absorb_shot.gd.uid
+--- base/tools/rig/absorb_shot.gd.uid	1970-01-01 07:00:00.000000000 +0700
++++ game/tools/rig/absorb_shot.gd.uid	2026-12-19 22:29:36.141613635 +0700
+@@ -0,0 +1 @@
++uid://c6k3kpl3gku7b

@@ -1,0 +1,107 @@
+{
+ "frames": [
+  {
+   "filename": "rush64_cut 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 150,
+    "h": 120
+   },
+   "duration": 25
+  },
+  {
+   "filename": "rush64_cut 1",
+   "frame": {
+    "x": 150,
+    "y": 0,
+    "w": 150,
+    "h": 120
+   },
+   "duration": 25
+  },
+  {
+   "filename": "rush64_cut 2",
+   "frame": {
+    "x": 300,
+    "y": 0,
+    "w": 150,
+    "h": 120
+   },
+   "duration": 40
+  },
+  {
+   "filename": "rush64_cut 3",
+   "frame": {
+    "x": 450,
+    "y": 0,
+    "w": 150,
+    "h": 120
+   },
+   "duration": 50
+  },
+  {
+   "filename": "rush64_cut 4",
+   "frame": {
+    "x": 600,
+    "y": 0,
+    "w": 150,
+    "h": 120
+   },
+   "duration": 60
+  },
+  {
+   "filename": "rush64_cut 5",
+   "frame": {
+    "x": 750,
+    "y": 0,
+    "w": 150,
+    "h": 120
+   },
+   "duration": 70
+  },
+  {
+   "filename": "rush64_cut 6",
+   "frame": {
+    "x": 900,
+    "y": 0,
+    "w": 150,
+    "h": 120
+   },
+   "duration": 80
+  },
+  {
+   "filename": "rush64_cut 7",
+   "frame": {
+    "x": 1050,
+    "y": 0,
+    "w": 150,
+    "h": 120
+   },
+   "duration": 90
+  },
+  {
+   "filename": "rush64_cut 8",
+   "frame": {
+    "x": 1200,
+    "y": 0,
+    "w": 150,
+    "h": 120
+   },
+   "duration": 100
+  }
+ ],
+ "meta": {
+  "app": "art_src/hero_samurai64/fx",
+  "image": "sheet.png",
+  "size": {
+   "w": 1350,
+   "h": 120
+  },
+  "pivot": [
+   75,
+   60
+  ],
+  "loop": false
+ }
+}

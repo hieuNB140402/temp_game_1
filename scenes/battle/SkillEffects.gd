@@ -18,9 +18,10 @@ static func windup_ms(skill: Dictionary) -> int:
 
 
 ## Extra ms the FSM adds to the action timeline. Self-only skills have no dash and strike, so their clip replaces most of the default action.
+## "impactMs" moves a skill's blow later than the usual 340 ms (Huyết Hỏa Đao Khí: the X lands at 720 ms); the whole action grows with it.
 static func timeline_extra_ms(skill: Dictionary) -> int:
 	var clip: int = windup_ms(skill)
-	return maxi(0, clip - 600) if bool(skill.get("selfOnly", false)) else clip
+	return maxi(0, clip - 600) if bool(skill.get("selfOnly", false)) else clip + maxi(0, int(skill.get("impactMs", 340)) - 340)
 
 
 static func hp_cost(skill: Dictionary, hp: int) -> int:

@@ -1,0 +1,454 @@
+diff -ruN -x '*.import' base/scenes/battle/BodyFire.gd game/scenes/battle/BodyFire.gd
+--- base/scenes/battle/BodyFire.gd	1970-01-01 07:00:00.000000000 +0700
++++ game/scenes/battle/BodyFire.gd	2026-12-19 23:22:04.610321648 +0700
+@@ -0,0 +1,140 @@
++class_name BodyFire
++extends Node
++## Bất Diệt Hỏa Thân in the world while it lasts (KarmaAura owns it): a few small pixel tongues burning on the hero's shoulders and back, children of
++## the hero kept on their rig joints every frame, so the fire stays on him through the idle, the parry, the dodge, the counter dash and the hurt
++## clips; and the burn a parry sets off (EventBus.karma_reflect): the tongues on him flare, a lash of fire leaves the blade and goes off in the
++## attacker's face. Nothing round the body or in front of him: the tongues stand on the armour. Data: data/karma_fx.json layers of
++## vfx_karma_body with "persistent": true and "role": "burn" (joint, jx / jy in rig px of that joint, over = drawn over him, else behind him,
++## flare = the sheet of its flare) or "reflect" (the lash: from "blade" at frac to the enemy + dx / dy, leaving t s after the parry, travel s;
++## the burst: the enemy + dx / dy, t s after the parry, follow = it rides on him as he is thrown back, shake). The t of the reflect layers is real
++## time (the parry freezes the game for a moment).
++
++const VFX: String = "vfx_karma_body"
++const FLARE_SEC: float = 0.33
++
++var _burn: Array[Dictionary] = []     # {spr, joint, local, d}: the lasting tongues
++var _flares: Array[Dictionary] = []   # {spr, joint, local}: one-shot flares, kept on their joints until they end
++
++
++static func layers_of(role: String) -> Array[Dictionary]:
++	var out: Array[Dictionary] = []
++	for l: Variant in FxLayers.layers(VFX):
++		var d: Dictionary = l as Dictionary
++		if str(d.get("role", "")) == role and FxFlip.available(str(d.get("fx", ""))):
++			out.append(d)
++	return out
++
++
++## True when the lasting pixel fire has been rendered (else KarmaAura keeps its particle embers).
++static func available() -> bool:
++	return not layers_of("burn").is_empty()
++
++
++func _aura() -> KarmaAura:
++	return get_parent() as KarmaAura
++
++
++func burning() -> bool:
++	return not _burn.is_empty()
++
++
++func set_burning(on: bool) -> void:
++	if on and _burn.is_empty():
++		_start()
++	elif not on and not _burn.is_empty():
++		for b: Dictionary in _burn:
++			if is_instance_valid(b["spr"]):
++				(b["spr"] as Node).queue_free()
++		_burn.clear()
++
++
++func _start() -> void:
++	var hero: UnitActor = _aura().hero
++	if hero == null or not hero.is_inside_tree():
++		return
++	for d: Dictionary in layers_of("burn"):
++		var local := Vector2(float(d.get("jx", 0.0)), float(d.get("jy", 0.0)))
++		var at: Vector2 = _joint_world(hero, str(d.get("joint", "")), local)
++		var spr: AnimatedSprite2D = _on(hero, str(d["fx"]), at, bool(d.get("over", false)), {"px": d.get("px", 4.963), "loop": true})
++		if spr != null:
++			_burn.append({"spr": spr, "joint": str(d.get("joint", "")), "local": local, "d": d})
++
++
++## A sheet riding on a unit (a child of the actor, so it moves with every dash and shove): over its body, or just behind it.
++func _on(unit: UnitActor, id: String, at: Vector2, over: bool, opts: Dictionary) -> AnimatedSprite2D:
++	var o: Dictionary = opts.duplicate()
++	o["z"] = int(o.get("z", 0))
++	var spr: AnimatedSprite2D = FxFlip.play(unit.get_parent(), id, at, o)
++	if spr == null:
++		return null
++	spr.reparent(unit)
++	if not over:
++		unit.move_child(spr, 0)   # before the VisualRoot: behind him
++	return spr
++
++
++## A point on a rig joint (local = rig px in the joint's space) in world coordinates; the hero's chest when he has no rig.
++func _joint_world(hero: UnitActor, joint: String, local: Vector2) -> Vector2:
++	var rv: Variant = hero.get("_rig")
++	if rv != null and (rv as RigView).rig.joint(joint) != null:
++		var view: Sprite2D = (rv as RigView).view
++		return view.to_global((rv as RigView).rig.joint(joint).to_global(local) + view.offset)
++	return hero.global_position + Vector2(0.0, -150.0)
++
++
++func _process(_delta: float) -> void:
++	var hero: UnitActor = _aura().hero if get_parent() != null else null
++	if hero == null:
++		return
++	for b: Dictionary in _burn:
++		if is_instance_valid(b["spr"]):
++			(b["spr"] as Node2D).global_position = _joint_world(hero, str(b["joint"]), b["local"] as Vector2)
++	var i: int = 0
++	while i < _flares.size():
++		var f: Dictionary = _flares[i]
++		if not is_instance_valid(f["spr"]):
++			_flares.remove_at(i)
++			continue
++		(f["spr"] as Node2D).global_position = _joint_world(hero, str(f["joint"]), f["local"] as Vector2)
++		i += 1
++
++
++## A parry burned the attacker: the tongues on him flare, a lash of fire leaves the blade and goes off in his face.
++func reflect() -> void:
++	var aura: KarmaAura = _aura()
++	var hero: UnitActor = aura.hero
++	var enemy: UnitActor = aura.enemy
++	if hero == null or enemy == null or not hero.is_inside_tree():
++		return
++	for b: Dictionary in _burn:
++		var d: Dictionary = b["d"] as Dictionary
++		if not FxFlip.available(str(d.get("flare", ""))):
++			continue
++		var at: Vector2 = _joint_world(hero, str(b["joint"]), b["local"] as Vector2)
++		var fl: AnimatedSprite2D = _on(hero, str(d["flare"]), at, bool(d.get("over", false)), {"px": d.get("px", 4.963)})
++		if fl == null:
++			continue
++		_flares.append({"spr": fl, "joint": b["joint"], "local": b["local"]})
++		var loop: AnimatedSprite2D = b["spr"] as AnimatedSprite2D
++		if is_instance_valid(loop):   # the flare stands in for the tongue while it lasts
++			loop.visible = false
++			VfxKit.later(self, FLARE_SEC, func() -> void: if is_instance_valid(loop): loop.visible = true)
++	for d: Dictionary in layers_of("reflect"):
++		var off := Vector2(float(d.get("dx", 0.0)), float(d.get("dy", 0.0)))
++		var opts: Dictionary = {"px": d.get("px", 4.963), "z": d.get("z", 35), "delay": d.get("t", 0.0)}
++		if str(d.get("from", "")) == "blade":   # the lash: flies from the blade to his face in real time, so the parry's slow motion does not hold it
++			var from: Vector2 = aura.blade_world(float(d.get("frac", 0.6)))
++			if from == Vector2.ZERO:
++				from = hero.global_position + Vector2(90.0, -150.0)
++			opts["rot"] = rad_to_deg((enemy.global_position + off - from).angle())
++			var spr: AnimatedSprite2D = FxFlip.play(hero.get_parent(), str(d["fx"]), from, opts)
++			if spr != null:
++				VfxKit.later(self, float(d.get("t", 0.0)), func() -> void:
++					if is_instance_valid(spr) and is_instance_valid(enemy):
++						spr.create_tween().set_ignore_time_scale(true).tween_property(spr, "global_position", enemy.global_position + off, float(d.get("travel", 0.07))))
++		elif bool(d.get("follow", false)):
++			_on(enemy, str(d["fx"]), enemy.global_position + off, true, opts)
++		else:
++			FxFlip.play(hero.get_parent(), str(d["fx"]), enemy.global_position + off, opts)
++		if d.has("shake"):
++			VfxKit.later(self, float(d.get("t", 0.0)), VfxKit.shake.bind(self, float(d["shake"]), 0.14))
+diff -ruN -x '*.import' base/scenes/battle/BodyFire.gd.uid game/scenes/battle/BodyFire.gd.uid
+--- base/scenes/battle/BodyFire.gd.uid	1970-01-01 07:00:00.000000000 +0700
++++ game/scenes/battle/BodyFire.gd.uid	2026-12-19 23:16:29.808063247 +0700
+@@ -0,0 +1 @@
++uid://dk1ou86ot6pb8
+diff -ruN -x '*.import' base/scenes/battle/FxLayers.gd game/scenes/battle/FxLayers.gd
+--- base/scenes/battle/FxLayers.gd	2026-12-19 22:56:22.396063959 +0700
++++ game/scenes/battle/FxLayers.gd	2026-12-19 23:15:19.542241465 +0700
+@@ -4,6 +4,7 @@
+ ## A layer is played through FxFlip when its effect has been rendered (tools/fx/render_karma_fx.py); otherwise it is skipped and the procedural effect of the skill stands alone.
+ ## anchor: enemy_chest | enemy_ground | hero_chest | hero_ground | blade_hand | blade_tip; dx / dy offset it; t = seconds from the start of the action; px, rot, flip, additive, z, speed as FxFlip.play;
+ ## to / to_dx / to_dy / travel carry the effect along a path. "drop": {vfx_id: [parts]} names the procedural parts of that skill (see KarmaVfxEx / KarmaVfxB) that the layers replace.
++## behind "hero": drawn just behind ctx "hero_node" (z 0, in the arena) instead of over everything.
+ 
+ const PATH: String = "res://data/karma_fx.json"
+ static var _data: Dictionary = {}
+@@ -33,7 +34,7 @@
+ 	return false
+ 
+ 
+-## ctx: {"hero": Vector2 (ground), "enemy": Vector2 (ground), "tip": Vector2 (katana tip, or ZERO)}
++## ctx: {"hero": Vector2 (ground), "enemy": Vector2 (ground), "tip": Vector2 (katana tip, or ZERO), "hero_node": Node2D}
+ static func play(host: Node, vfx_id: String, ctx: Dictionary) -> void:
+ 	for l: Variant in layers(vfx_id):
+ 		var d: Dictionary = l as Dictionary
+@@ -46,7 +47,13 @@
+ 		if d.has("to"):   # carried along a path: to = anchor (dx / dy as for the start), travel = seconds
+ 			opts["to"] = _anchor(str(d["to"]), ctx) + Vector2(float(d.get("to_dx", 0.0)), float(d.get("to_dy", 0.0)))
+ 			opts["travel"] = d.get("travel", 0.2)
+-		FxFlip.play(host, str(d["fx"]), at, opts)
++		var into: Node = host
++		var hero_node: Variant = ctx.get("hero_node", null)
++		if str(d.get("behind", "")) == "hero" and hero_node is Node2D and is_instance_valid(hero_node):   # in the arena, just behind the hero
++			into = (hero_node as Node2D).get_parent()
++			opts["behind"] = hero_node
++			opts["z"] = 0
++		FxFlip.play(into, str(d["fx"]), at, opts)
+ 
+ 
+ static func _anchor(name: String, ctx: Dictionary) -> Vector2:
+diff -ruN -x '*.import' base/scenes/battle/KarmaAura.gd game/scenes/battle/KarmaAura.gd
+--- base/scenes/battle/KarmaAura.gd	2026-12-19 22:56:22.396154492 +0700
++++ game/scenes/battle/KarmaAura.gd	2026-12-19 23:16:05.790630575 +0700
+@@ -2,7 +2,7 @@
+ extends Node2D
+ ## What "Vô Vỏ Chi Kiếm" looks like in the world, besides each skill's own VFX (no circles or rings): the katana's colour follows the stance (rig look), a burst and a floating name when the
+ ## stance changes, flames licking the enemy that grow with its Nghiệp Hỏa (and flare when they burn it), diamond / crack glyphs over its head for Dấu Ấn and Vỡ Giáp, and a wall of cold fire
+-## in front of the hero for each fire-shield layer. Driven by EventBus.karma_changed / karma_burn; heroes without the mechanic never create it.
++## in front of the hero for each fire-shield layer, and Bất Diệt Hỏa Thân's fire on him (BodyFire). Driven by EventBus.karma_changed / karma_burn / karma_reflect; heroes without the mechanic never create it.
+ 
+ const LOOK: Array[String] = ["karma_ash", "karma_inferno", "karma_purgatory", "karma_realm"]
+ const NAME: Array[String] = ["THẾ TÀN TRO", "THẾ HỎA NGỤC", "THẾ LUYỆN NGỤC", "A TU LA GIỚI"]
+@@ -16,8 +16,8 @@
+ var _fire: CPUParticles2D
+ var _mark: Node2D
+ var _brittle: Node2D
+-var _body_fire: CPUParticles2D   # embers rising off the hero while Bất Diệt Hỏa Thân lasts (when the pixelfx tornado is not rendered)
+-var _tornado: AnimatedSprite2D   # the pixelfx column of fire round him while it lasts
++var _body_fire: CPUParticles2D   # embers rising off the hero while Bất Diệt Hỏa Thân lasts (when its pixel fire is not rendered)
++var _body: BodyFire              # Bất Diệt Hỏa Thân's pixel fire on his shoulders and back while it lasts, and the burn a parry sets off
+ var _t: float = 0.0
+ 
+ 
+@@ -54,8 +54,6 @@
+ 		return
+ 	_fire.global_position = enemy.global_position + Vector2(-22.0, -92.0)
+ 	_body_fire.global_position = hero.global_position + Vector2(0.0, -100.0)
+-	if _tornado != null:
+-		_tornado.global_position = hero.global_position + Vector2(-10.0, 12.0)
+ 	_mark.global_position = enemy.global_position + Vector2(-22.0, -292.0 + 7.0 * sin(_t * 3.0))
+ 	_brittle.global_position = enemy.global_position + Vector2(52.0, -292.0 + 6.0 * sin(_t * 3.4 + 1.0))
+ 
+@@ -92,6 +90,8 @@
+ 	_body_fire.scale_amount_max = 1.6
+ 	_body_fire.color_ramp = _ramp([Color(1.0, 0.9, 0.5, 1.0), Color(1.0, 0.5, 0.12, 0.9), Color(0.5, 0.08, 0.05, 0.0)])
+ 	add_child(_body_fire)
++	_body = BodyFire.new()
++	add_child(_body)
+ 	_mark = _glyph(Color(1.0, 0.84, 0.36), true)
+ 	_brittle = _glyph(Color(1.0, 0.34, 0.30), false)
+ 	add_child(_mark)
+@@ -154,13 +154,9 @@
+ 	_fire.scale_amount_max = 1.5 + 0.18 * float(stacks)
+ 	_fire.lifetime = 0.55 + 0.05 * float(stacks)
+ 	var burning: bool = int(s["body_turns"]) > 0
+-	var flames: bool = FxLayers.dropped("vfx_karma_body", "embers") and FxFlip.available("body_aura")
+-	_body_fire.emitting = burning and not flames
+-	if burning and flames and _tornado == null:
+-		_tornado = FxFlip.play(hero.get_parent(), "body_aura", hero.global_position + Vector2(-10.0, 12.0), {"px": 2.6, "loop": true, "z": 0, "behind": hero})   # behind him: the fire wreathes the armour instead of hiding it
+-	elif not burning and _tornado != null:
+-		_tornado.queue_free()
+-		_tornado = null
++	var pix: bool = FxLayers.dropped("vfx_karma_body", "embers") and BodyFire.available()
++	_body_fire.emitting = burning and not pix
++	_body.set_burning(burning and pix)
+ 	_mark.visible = int(s["mark_turns"]) > 0
+ 	_brittle.visible = int(s["brittle_turns"]) > 0
+ 	_shield_hit(not _prev.is_empty() and int(s["shield"]) < int(_prev.get("shield", 0)))
+@@ -171,6 +167,9 @@
+ func _on_reflect(_damage: int) -> void:
+ 	if enemy == null or hero == null:
+ 		return
++	if _body != null and _body.burning() and FxLayers.dropped("vfx_karma_body", "reflect"):   # the pixel lash and burst (BodyFire)
++		_body.reflect()
++		return
+ 	var fx: Node2D = VfxKit.root(self, enemy.global_position + Vector2(-30, -130), 0.8, 33)
+ 	KarmaVfx.burst(fx, Vector2.ZERO, 26, Vector2(120.0, 360.0), 0.5, Vector2(4.0, 8.0), KarmaVfxEx.FIRE_RAMP, Vector2.LEFT, 150.0, Vector2.ZERO, Vector2(10.0, 24.0), 0.95)
+ 	VfxKit.flare(fx, Vector2.ZERO, KarmaVfx.WHITE_HOT, 150.0, 0.22)
+diff -ruN -x '*.import' base/scenes/battle/KarmaVfxEx.gd game/scenes/battle/KarmaVfxEx.gd
+--- base/scenes/battle/KarmaVfxEx.gd	2026-12-19 22:56:22.396591751 +0700
++++ game/scenes/battle/KarmaVfxEx.gd	2026-12-19 23:15:19.542323655 +0700
+@@ -3,7 +3,7 @@
+ ## Effects of the second half of the "Vô Vỏ Chi Kiếm" kit (the first four skills are in KarmaVfx): Huyết Hỏa Đao Khí, Thiên Hỏa Phần Thành, Tàn Tro Hấp Thụ, Nghịch Lân Phản Trảm,
+ ## Bất Diệt Hỏa Thân, Hỏa Ngục Dấu Ấn, Đoạn Hồn Trảm and Khai Mở: A Tu La Giới. Never circles or rings; each effect says what its skill does.
+ ## The attack skills are timed from the START of their action (SkillMotion.play calls start(); the FSM's impact is at 0.34 s and the rig clips are built around it); the self-only
+-## Bất Diệt Hỏa Thân comes through KarmaVfx.play like Thế Thủ.
++## Bất Diệt Hỏa Thân starts from start_self (its lasting fire and the burn a parry sets off are BodyFire's, through KarmaAura).
+ 
+ const IDS: Array[String] = ["vfx_karma_wave", "vfx_karma_pyre", "vfx_karma_absorb", "vfx_karma_riposte", "vfx_karma_body", "vfx_karma_mark", "vfx_karma_sever", "vfx_karma_realm"]
+ const IMPACT: float = 0.34
+@@ -47,12 +47,23 @@
+ 	var host: Node = actor.get_parent().get_node_or_null("BattleJuiceController")
+ 	if host == null:
+ 		return
+-	FxLayers.play(host, str(skill.get("vfxId", "")), {"hero": actor.global_position, "tip": KarmaVfx.blade_point(host, 1.0)})
++	FxLayers.play(host, str(skill.get("vfxId", "")), {"hero": actor.global_position, "tip": KarmaVfx.blade_point(host, 1.0), "hero_node": actor})
+ 	match str(skill.get("vfxId", "")):
+ 		"vfx_karma_guard": KarmaVfx.guard_start(host)
+-		"vfx_karma_body":
+-			VfxKit.later(host, 0.34, _plant_dust.bind(host, Vector2.ZERO))
+-			VfxKit.later(host, 0.52, KarmaVfxB.body.bind(host, actor.global_position))
++		"vfx_karma_body":   # the pixel sheets (data/karma_fx.json) draw the plant, the climb and the blaze; here only their shakes
++			layer_shakes(host, "vfx_karma_body")
++			if not FxLayers.dropped("vfx_karma_body", "plant"):
++				VfxKit.later(host, 0.34, _plant_dust.bind(host, Vector2.ZERO))
++			if not FxLayers.dropped("vfx_karma_body", "blaze"):
++				VfxKit.later(host, 0.52, KarmaVfxB.body.bind(host, actor.global_position))
++
++
++## The camera beats of a skill's pixel layers: a layer's "shake" at its "shakeT" (s from the action start, else with the layer); persistent layers are not part of the cast.
++static func layer_shakes(host: Node, vfx_id: String) -> void:
++	for l: Variant in FxLayers.layers(vfx_id):
++		var d: Dictionary = l as Dictionary
++		if d.has("shake") and not bool(d.get("persistent", false)) and FxFlip.available(str(d.get("fx", ""))):
++			VfxKit.later(host, float(d.get("shakeT", d.get("t", 0.0))), VfxKit.shake.bind(host, float(d["shake"]), 0.12))
+ 
+ 
+ static func tip(host: Node, frac: float, fallback: Vector2) -> Vector2:
+diff -ruN -x '*.import' base/data/karma_fx.json game/data/karma_fx.json
+--- base/data/karma_fx.json	2026-12-19 22:56:22.395463865 +0700
++++ game/data/karma_fx.json	2026-12-19 23:20:25.414125448 +0700
+@@ -115,8 +115,97 @@
+   ],
+   "vfx_karma_body": [
+    {
+-    "fx": "body_aura",
+-    "persistent": true
++    "fx": "body64_plant",
++    "anchor": "hero_ground",
++    "dx": 0,
++    "dy": 0,
++    "t": 0.43,
++    "px": 4.963,
++    "z": 34,
++    "shake": 7.0,
++    "shakeT": 0.43
++   },
++   {
++    "fx": "body64_blaze",
++    "anchor": "hero_ground",
++    "dx": 0,
++    "dy": 0,
++    "t": 0.62,
++    "px": 4.963,
++    "behind": "hero",
++    "shake": 10.0,
++    "shakeT": 0.89
++   },
++   {
++    "fx": "body64_take",
++    "anchor": "hero_ground",
++    "dx": 0,
++    "dy": 0,
++    "t": 0.57,
++    "px": 4.963,
++    "z": 34,
++    "shake": 4.0,
++    "shakeT": 0.62
++   },
++   {
++    "fx": "body64_burn_a",
++    "persistent": true,
++    "role": "burn",
++    "joint": "sode_r",
++    "jx": -33.0,
++    "jy": 15.0,
++    "px": 4.963,
++    "flare": "body64_flare_a",
++    "over": true
++   },
++   {
++    "fx": "body64_burn_b",
++    "persistent": true,
++    "role": "burn",
++    "joint": "sode_l",
++    "jx": 27.0,
++    "jy": 15.0,
++    "px": 4.963,
++    "flare": "body64_flare_b",
++    "over": true
++   },
++   {
++    "fx": "body64_burn_c",
++    "persistent": true,
++    "role": "burn",
++    "joint": "torso",
++    "jx": -90.0,
++    "jy": -6.0,
++    "px": 4.963,
++    "flare": "body64_flare_c",
++    "over": false
++   },
++   {
++    "fx": "body64_lash",
++    "persistent": true,
++    "role": "reflect",
++    "from": "blade",
++    "frac": 0.6,
++    "anchor": "enemy_ground",
++    "dx": -50.0,
++    "dy": -225.0,
++    "t": 0.2,
++    "travel": 0.07,
++    "px": 4.963,
++    "z": 35
++   },
++   {
++    "fx": "body64_backfire",
++    "persistent": true,
++    "role": "reflect",
++    "anchor": "enemy_ground",
++    "dx": -50.0,
++    "dy": -225.0,
++    "t": 0.27,
++    "px": 4.963,
++    "z": 35,
++    "follow": true,
++    "shake": 8.0
+    }
+   ],
+   "vfx_karma_wave": [
+@@ -222,7 +311,10 @@
+    "rift"
+   ],
+   "vfx_karma_body": [
+-   "embers"
++   "embers",
++   "plant",
++   "blaze",
++   "reflect"
+   ],
+   "vfx_karma_wave": [
+    "kite",
+diff -ruN -x '*.import' base/data/skills.json game/data/skills.json
+--- base/data/skills.json	2026-12-19 22:56:22.395471360 +0700
++++ game/data/skills.json	2026-12-19 23:06:08.708094609 +0700
+@@ -285,7 +285,7 @@
+       },
+       "info": "Phản nổ 2 lượt | Luyện Ngục",
+       "windupAnim": "skill_body",
+-      "windupMs": 850,
++      "windupMs": 1150,
+       "vfxId": "vfx_karma_body"
+     },
+     {
+diff -ruN -x '*.import' base/tools/rig/body_shot.gd game/tools/rig/body_shot.gd
+--- base/tools/rig/body_shot.gd	1970-01-01 07:00:00.000000000 +0700
++++ game/tools/rig/body_shot.gd	2026-12-19 23:05:58.457971662 +0700
+@@ -0,0 +1,26 @@
++extends "res://tools/rig/shogun_shot.gd"
++## shogun_shot.gd's skill mode for Bất Diệt Hỏa Thân: the same command line; the cast and then the enemy's whole turn are recorded frame by frame
++## (one numbering, <id>_000 ...), the hero parrying the hits, so the lasting fire and the burn a parry sets off (EventBus.karma_reflect) show.
++## Environment: BODY_ATTACK (default atk_malvok_claw) = the enemy's next attack, BODY_PLAN (default "parry", comma separated per hit: parry,
++## perfect, dodge, or empty = taken).
++
++var _frame: int = 0
++
++
++func _skill(out: String, id: String, _frames: int) -> void:
++	if not (_fsm.hero_data.get("skillIds", []) as Array).has(id):
++		(_fsm.hero_data["skillIds"] as Array).append(id)
++	_heal()
++	_fsm._set_player_ap(9)
++	for i: int in range(6): await process_frame
++	var atk: String = OS.get_environment("BODY_ATTACK") if OS.has_environment("BODY_ATTACK") else "atk_malvok_claw"
++	_force(atk)
++	var plan: Array = (OS.get_environment("BODY_PLAN") if OS.has_environment("BODY_PLAN") else "parry").split(",")
++	var bus: Node = root.get_node("EventBus")
++	bus.connect("karma_reflect", func(dmg: int) -> void:
++		var ha: Node2D = _hud.get("hero_actor") as Node2D
++		var ea: Node2D = _hud.get("enemy_actor") as Node2D
++		print("REFLECT ", dmg, " hero ", ha.global_position, " enemy ", ea.global_position, " tip ", KarmaVfx.blade_point(ha.get_parent().get_node("BattleJuiceController"), 1.0)))
++	bus.connect("karma_changed", func(s: Dictionary) -> void: print("KARMA stance ", s.get("stance"), " body ", s.get("body_turns"), " stacks ", s.get("stacks")))
++	print(id, " attack ", atk, " plan ", plan)
++	await _turn(out, id, plan, 600, id)
+diff -ruN -x '*.import' base/tools/rig/body_shot.gd.uid game/tools/rig/body_shot.gd.uid
+--- base/tools/rig/body_shot.gd.uid	1970-01-01 07:00:00.000000000 +0700
++++ game/tools/rig/body_shot.gd.uid	2026-12-19 23:06:17.327471484 +0700
+@@ -0,0 +1 @@
++uid://cr23tk6ry76iu

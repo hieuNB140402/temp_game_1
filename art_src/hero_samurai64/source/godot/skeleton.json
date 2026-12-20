@@ -1,0 +1,1128 @@
+{
+  "schema": "godot_skeleton2d_cutout_v1",
+  "character": "samurai_chibi_64",
+  "source_resolution": {
+    "w": 64,
+    "h": 64
+  },
+  "root_origin_px": {
+    "x": 35.5,
+    "y": 61.5
+  },
+  "coordinate_convention": {
+    "axes": "+X right, +Y down (Godot 2D native)",
+    "facing": "3/4 right",
+    "naming": "_r = character's right (viewer's left / front-side); _l = character's left (viewer's right / far-side)",
+    "origin": "Ground center between feet at (35.5, 61.5)",
+    "texture_filter": "NEAREST (pixel art)"
+  },
+  "atlas": {
+    "image": "atlas.png",
+    "metadata": "atlas.json",
+    "size": {
+      "w": 128,
+      "h": 64
+    }
+  },
+  "draw_order": [
+    "ponytail",
+    "shin_r",
+    "shin_l",
+    "thigh_r",
+    "thigh_l",
+    "foot_r",
+    "foot_l",
+    "pelvis",
+    "upper_arm_r",
+    "upper_arm_l",
+    "torso",
+    "katana",
+    "scabbard",
+    "tasset_r",
+    "tasset_l",
+    "tasset_c",
+    "forearm_r",
+    "sode_r",
+    "sode_l",
+    "forearm_l",
+    "head"
+  ],
+  "bones": [
+    {
+      "name": "root",
+      "parent": null,
+      "side": "center",
+      "local_position": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "global_position": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "sprite_pivot_px": {
+        "x": 35.5,
+        "y": 61.5
+      },
+      "rest_rotation_deg": 0.0,
+      "length": 0.0,
+      "bone_angle_deg": 0.0,
+      "note": "Ground anchor between feet"
+    },
+    {
+      "name": "pelvis",
+      "parent": "root",
+      "side": "center",
+      "local_position": {
+        "x": 1.0,
+        "y": -19.0
+      },
+      "global_position": {
+        "x": 1.0,
+        "y": -19.0
+      },
+      "sprite_pivot_px": {
+        "x": 36.5,
+        "y": 42.5
+      },
+      "rest_rotation_deg": 0.0,
+      "length": 4.5,
+      "bone_angle_deg": -90.0,
+      "note": "Hakama hips & waist base",
+      "attachment": {
+        "part": "pelvis",
+        "file": "parts/pelvis.png",
+        "trimmed_file": "parts_trimmed/pelvis.png",
+        "atlas_frame": "pelvis.png",
+        "atlas_region": {
+          "x": 44,
+          "y": 26,
+          "w": 24,
+          "h": 10
+        },
+        "sprite_source_size": {
+          "x": 25,
+          "y": 38,
+          "w": 24,
+          "h": 10
+        },
+        "source_size": {
+          "w": 64,
+          "h": 64
+        },
+        "godot_sprite_offset": {
+          "x": -11.5,
+          "y": -4.5
+        },
+        "z_index": 5,
+        "z_as_relative": false,
+        "inpainted_pixels": 140
+      }
+    },
+    {
+      "name": "torso",
+      "parent": "pelvis",
+      "side": "center",
+      "local_position": {
+        "x": 0.0,
+        "y": -4.5
+      },
+      "global_position": {
+        "x": 1.0,
+        "y": -23.5
+      },
+      "sprite_pivot_px": {
+        "x": 36.5,
+        "y": 38.0
+      },
+      "rest_rotation_deg": 0.0,
+      "length": 16.5,
+      "bone_angle_deg": -85.0,
+      "note": "Do breastplate, obi sash, and nodowa neck guard",
+      "attachment": {
+        "part": "torso",
+        "file": "parts/torso.png",
+        "trimmed_file": "parts_trimmed/torso.png",
+        "atlas_frame": "torso.png",
+        "atlas_region": {
+          "x": 2,
+          "y": 2,
+          "w": 18,
+          "h": 22
+        },
+        "sprite_source_size": {
+          "x": 28,
+          "y": 19,
+          "w": 18,
+          "h": 22
+        },
+        "source_size": {
+          "w": 64,
+          "h": 64
+        },
+        "godot_sprite_offset": {
+          "x": -8.5,
+          "y": -19.0
+        },
+        "z_index": 8,
+        "z_as_relative": false,
+        "inpainted_pixels": 97
+      }
+    },
+    {
+      "name": "head",
+      "parent": "torso",
+      "side": "center",
+      "local_position": {
+        "x": 2.0,
+        "y": -16.5
+      },
+      "global_position": {
+        "x": 3.0,
+        "y": -40.0
+      },
+      "sprite_pivot_px": {
+        "x": 38.5,
+        "y": 21.5
+      },
+      "rest_rotation_deg": 0.0,
+      "length": 12.0,
+      "bone_angle_deg": -90.0,
+      "note": "Face, bangs, kabuto helmet, kuwagata horns, and shikoro",
+      "attachment": {
+        "part": "head",
+        "file": "parts/head.png",
+        "trimmed_file": "parts_trimmed/head.png",
+        "atlas_frame": "head.png",
+        "atlas_region": {
+          "x": 22,
+          "y": 2,
+          "w": 23,
+          "h": 20
+        },
+        "sprite_source_size": {
+          "x": 25,
+          "y": 2,
+          "w": 23,
+          "h": 20
+        },
+        "source_size": {
+          "w": 64,
+          "h": 64
+        },
+        "godot_sprite_offset": {
+          "x": -13.5,
+          "y": -19.5
+        },
+        "z_index": 20,
+        "z_as_relative": false,
+        "inpainted_pixels": 0
+      }
+    },
+    {
+      "name": "ponytail",
+      "parent": "head",
+      "side": "center",
+      "local_position": {
+        "x": -7.0,
+        "y": -11.0
+      },
+      "global_position": {
+        "x": -4.0,
+        "y": -51.0
+      },
+      "sprite_pivot_px": {
+        "x": 31.5,
+        "y": 10.5
+      },
+      "rest_rotation_deg": 0.0,
+      "length": 11.0,
+      "bone_angle_deg": 145.0,
+      "note": "High hair ponytail behind kabuto",
+      "attachment": {
+        "part": "ponytail",
+        "file": "parts/ponytail.png",
+        "trimmed_file": "parts_trimmed/ponytail.png",
+        "atlas_frame": "ponytail.png",
+        "atlas_region": {
+          "x": 47,
+          "y": 2,
+          "w": 16,
+          "h": 15
+        },
+        "sprite_source_size": {
+          "x": 19,
+          "y": 5,
+          "w": 16,
+          "h": 15
+        },
+        "source_size": {
+          "w": 64,
+          "h": 64
+        },
+        "godot_sprite_offset": {
+          "x": -12.5,
+          "y": -5.5
+        },
+        "z_index": -20,
+        "z_as_relative": false,
+        "inpainted_pixels": 14
+      }
+    },
+    {
+      "name": "sode_r",
+      "parent": "torso",
+      "side": "right",
+      "local_position": {
+        "x": -7.0,
+        "y": -16.0
+      },
+      "global_position": {
+        "x": -6.0,
+        "y": -39.5
+      },
+      "sprite_pivot_px": {
+        "x": 29.5,
+        "y": 22.0
+      },
+      "rest_rotation_deg": 0.0,
+      "length": 8.0,
+      "bone_angle_deg": 130.0,
+      "note": "Character's right shoulder armor (viewer left)",
+      "attachment": {
+        "part": "sode_r",
+        "file": "parts/sode_r.png",
+        "trimmed_file": "parts_trimmed/sode_r.png",
+        "atlas_frame": "sode_r.png",
+        "atlas_region": {
+          "x": 109,
+          "y": 26,
+          "w": 11,
+          "h": 9
+        },
+        "sprite_source_size": {
+          "x": 21,
+          "y": 21,
+          "w": 11,
+          "h": 9
+        },
+        "source_size": {
+          "w": 64,
+          "h": 64
+        },
+        "godot_sprite_offset": {
+          "x": -8.5,
+          "y": -1.0
+        },
+        "z_index": 16,
+        "z_as_relative": false,
+        "inpainted_pixels": 2
+      }
+    },
+    {
+      "name": "upper_arm_r",
+      "parent": "torso",
+      "side": "right",
+      "local_position": {
+        "x": -9.0,
+        "y": -11.5
+      },
+      "global_position": {
+        "x": -8.0,
+        "y": -35.0
+      },
+      "sprite_pivot_px": {
+        "x": 27.5,
+        "y": 26.5
+      },
+      "rest_rotation_deg": 0.0,
+      "length": 6.5,
+      "bone_angle_deg": 128.0,
+      "note": "Character's right dark upper sleeve (viewer left)",
+      "attachment": {
+        "part": "upper_arm_r",
+        "file": "parts/upper_arm_r.png",
+        "trimmed_file": "parts_trimmed/upper_arm_r.png",
+        "atlas_frame": "upper_arm_r.png",
+        "atlas_region": {
+          "x": 81,
+          "y": 26,
+          "w": 9,
+          "h": 10
+        },
+        "sprite_source_size": {
+          "x": 21,
+          "y": 25,
+          "w": 9,
+          "h": 10
+        },
+        "source_size": {
+          "w": 64,
+          "h": 64
+        },
+        "godot_sprite_offset": {
+          "x": -6.5,
+          "y": -1.5
+        },
+        "z_index": 7,
+        "z_as_relative": false,
+        "inpainted_pixels": 39
+      }
+    },
+    {
+      "name": "forearm_r",
+      "parent": "upper_arm_r",
+      "side": "right",
+      "local_position": {
+        "x": -4.0,
+        "y": 5.0
+      },
+      "global_position": {
+        "x": -12.0,
+        "y": -30.0
+      },
+      "sprite_pivot_px": {
+        "x": 23.5,
+        "y": 31.5
+      },
+      "rest_rotation_deg": 0.0,
+      "length": 9.5,
+      "bone_angle_deg": 38.0,
+      "note": "Character's right kote gauntlet + hand (viewer left)",
+      "attachment": {
+        "part": "forearm_r",
+        "file": "parts/forearm_r.png",
+        "trimmed_file": "parts_trimmed/forearm_r.png",
+        "atlas_frame": "forearm_r.png",
+        "atlas_region": {
+          "x": 31,
+          "y": 26,
+          "w": 11,
+          "h": 11
+        },
+        "sprite_source_size": {
+          "x": 22,
+          "y": 29,
+          "w": 11,
+          "h": 11
+        },
+        "source_size": {
+          "w": 64,
+          "h": 64
+        },
+        "godot_sprite_offset": {
+          "x": -1.5,
+          "y": -2.5
+        },
+        "z_index": 15,
+        "z_as_relative": false,
+        "inpainted_pixels": 2
+      }
+    },
+    {
+      "name": "sode_l",
+      "parent": "torso",
+      "side": "left",
+      "local_position": {
+        "x": 7.5,
+        "y": -15.0
+      },
+      "global_position": {
+        "x": 8.5,
+        "y": -38.5
+      },
+      "sprite_pivot_px": {
+        "x": 44.0,
+        "y": 23.0
+      },
+      "rest_rotation_deg": 0.0,
+      "length": 7.5,
+      "bone_angle_deg": 48.0,
+      "note": "Character's left shoulder armor (viewer right)",
+      "attachment": {
+        "part": "sode_l",
+        "file": "parts/sode_l.png",
+        "trimmed_file": "parts_trimmed/sode_l.png",
+        "atlas_frame": "sode_l.png",
+        "atlas_region": {
+          "x": 37,
+          "y": 40,
+          "w": 7,
+          "h": 7
+        },
+        "sprite_source_size": {
+          "x": 44,
+          "y": 22,
+          "w": 7,
+          "h": 7
+        },
+        "source_size": {
+          "w": 64,
+          "h": 64
+        },
+        "godot_sprite_offset": {
+          "x": 0.0,
+          "y": -1.0
+        },
+        "z_index": 16,
+        "z_as_relative": false,
+        "inpainted_pixels": 0
+      }
+    },
+    {
+      "name": "upper_arm_l",
+      "parent": "torso",
+      "side": "left",
+      "local_position": {
+        "x": 8.5,
+        "y": -11.0
+      },
+      "global_position": {
+        "x": 9.5,
+        "y": -34.5
+      },
+      "sprite_pivot_px": {
+        "x": 45.0,
+        "y": 27.0
+      },
+      "rest_rotation_deg": 0.0,
+      "length": 5.5,
+      "bone_angle_deg": 58.0,
+      "note": "Character's left dark upper sleeve (viewer right)",
+      "attachment": {
+        "part": "upper_arm_l",
+        "file": "parts/upper_arm_l.png",
+        "trimmed_file": "parts_trimmed/upper_arm_l.png",
+        "atlas_frame": "upper_arm_l.png",
+        "atlas_region": {
+          "x": 101,
+          "y": 26,
+          "w": 6,
+          "h": 10
+        },
+        "sprite_source_size": {
+          "x": 44,
+          "y": 23,
+          "w": 6,
+          "h": 10
+        },
+        "source_size": {
+          "w": 64,
+          "h": 64
+        },
+        "godot_sprite_offset": {
+          "x": -1.0,
+          "y": -4.0
+        },
+        "z_index": 7,
+        "z_as_relative": false,
+        "inpainted_pixels": 28
+      }
+    },
+    {
+      "name": "forearm_l",
+      "parent": "upper_arm_l",
+      "side": "left",
+      "local_position": {
+        "x": 3.0,
+        "y": 4.5
+      },
+      "global_position": {
+        "x": 12.5,
+        "y": -30.0
+      },
+      "sprite_pivot_px": {
+        "x": 48.0,
+        "y": 31.5
+      },
+      "rest_rotation_deg": 0.0,
+      "length": 9.5,
+      "bone_angle_deg": 158.0,
+      "note": "Character's left kote gauntlet + hand gripping hilt (viewer right)",
+      "attachment": {
+        "part": "forearm_l",
+        "file": "parts/forearm_l.png",
+        "trimmed_file": "parts_trimmed/forearm_l.png",
+        "atlas_frame": "forearm_l.png",
+        "atlas_region": {
+          "x": 12,
+          "y": 40,
+          "w": 13,
+          "h": 7
+        },
+        "sprite_source_size": {
+          "x": 38,
+          "y": 30,
+          "w": 13,
+          "h": 7
+        },
+        "source_size": {
+          "w": 64,
+          "h": 64
+        },
+        "godot_sprite_offset": {
+          "x": -10.0,
+          "y": -1.5
+        },
+        "z_index": 18,
+        "z_as_relative": false,
+        "inpainted_pixels": 0
+      }
+    },
+    {
+      "name": "tasset_r",
+      "parent": "pelvis",
+      "side": "right",
+      "local_position": {
+        "x": -8.0,
+        "y": -2.5
+      },
+      "global_position": {
+        "x": -7.0,
+        "y": -21.5
+      },
+      "sprite_pivot_px": {
+        "x": 28.5,
+        "y": 40.0
+      },
+      "rest_rotation_deg": 0.0,
+      "length": 6.5,
+      "bone_angle_deg": 120.0,
+      "note": "Character's right kusazuri skirt plate (viewer left)",
+      "attachment": {
+        "part": "tasset_r",
+        "file": "parts/tasset_r.png",
+        "trimmed_file": "parts_trimmed/tasset_r.png",
+        "atlas_frame": "tasset_r.png",
+        "atlas_region": {
+          "x": 2,
+          "y": 40,
+          "w": 8,
+          "h": 8
+        },
+        "sprite_source_size": {
+          "x": 24,
+          "y": 39,
+          "w": 8,
+          "h": 8
+        },
+        "source_size": {
+          "w": 64,
+          "h": 64
+        },
+        "godot_sprite_offset": {
+          "x": -4.5,
+          "y": -1.0
+        },
+        "z_index": 13,
+        "z_as_relative": false,
+        "inpainted_pixels": 3
+      }
+    },
+    {
+      "name": "tasset_c",
+      "parent": "pelvis",
+      "side": "center",
+      "local_position": {
+        "x": 2.0,
+        "y": -2.5
+      },
+      "global_position": {
+        "x": 3.0,
+        "y": -21.5
+      },
+      "sprite_pivot_px": {
+        "x": 38.5,
+        "y": 40.0
+      },
+      "rest_rotation_deg": 0.0,
+      "length": 7.0,
+      "bone_angle_deg": 90.0,
+      "note": "Center front kusazuri skirt plate",
+      "attachment": {
+        "part": "tasset_c",
+        "file": "parts/tasset_c.png",
+        "trimmed_file": "parts_trimmed/tasset_c.png",
+        "atlas_frame": "tasset_c.png",
+        "atlas_region": {
+          "x": 27,
+          "y": 40,
+          "w": 8,
+          "h": 7
+        },
+        "sprite_source_size": {
+          "x": 35,
+          "y": 40,
+          "w": 8,
+          "h": 7
+        },
+        "source_size": {
+          "w": 64,
+          "h": 64
+        },
+        "godot_sprite_offset": {
+          "x": -3.5,
+          "y": 0.0
+        },
+        "z_index": 14,
+        "z_as_relative": false,
+        "inpainted_pixels": 0
+      }
+    },
+    {
+      "name": "tasset_l",
+      "parent": "pelvis",
+      "side": "left",
+      "local_position": {
+        "x": 7.5,
+        "y": -2.5
+      },
+      "global_position": {
+        "x": 8.5,
+        "y": -21.5
+      },
+      "sprite_pivot_px": {
+        "x": 44.0,
+        "y": 40.0
+      },
+      "rest_rotation_deg": 0.0,
+      "length": 6.5,
+      "bone_angle_deg": 62.0,
+      "note": "Character's left kusazuri skirt plate (viewer right)",
+      "attachment": {
+        "part": "tasset_l",
+        "file": "parts/tasset_l.png",
+        "trimmed_file": "parts_trimmed/tasset_l.png",
+        "atlas_frame": "tasset_l.png",
+        "atlas_region": {
+          "x": 46,
+          "y": 40,
+          "w": 8,
+          "h": 6
+        },
+        "sprite_source_size": {
+          "x": 43,
+          "y": 40,
+          "w": 8,
+          "h": 6
+        },
+        "source_size": {
+          "w": 64,
+          "h": 64
+        },
+        "godot_sprite_offset": {
+          "x": -1.0,
+          "y": 0.0
+        },
+        "z_index": 13,
+        "z_as_relative": false,
+        "inpainted_pixels": 0
+      }
+    },
+    {
+      "name": "scabbard",
+      "parent": "pelvis",
+      "side": "center",
+      "local_position": {
+        "x": -5.0,
+        "y": -5.0
+      },
+      "global_position": {
+        "x": -4.0,
+        "y": -24.0
+      },
+      "sprite_pivot_px": {
+        "x": 31.5,
+        "y": 37.5
+      },
+      "rest_rotation_deg": 0.0,
+      "length": 22.0,
+      "bone_angle_deg": 156.5,
+      "note": "Black lacquered saya scabbard with gold kojiri tip",
+      "attachment": {
+        "part": "scabbard",
+        "file": "parts/scabbard.png",
+        "trimmed_file": "parts_trimmed/scabbard.png",
+        "atlas_frame": "scabbard.png",
+        "atlas_region": {
+          "x": 98,
+          "y": 2,
+          "w": 23,
+          "h": 12
+        },
+        "sprite_source_size": {
+          "x": 10,
+          "y": 36,
+          "w": 23,
+          "h": 12
+        },
+        "source_size": {
+          "w": 64,
+          "h": 64
+        },
+        "godot_sprite_offset": {
+          "x": -21.5,
+          "y": -1.5
+        },
+        "z_index": 12,
+        "z_as_relative": false,
+        "inpainted_pixels": 30
+      }
+    },
+    {
+      "name": "katana",
+      "parent": "scabbard",
+      "side": "center",
+      "local_position": {
+        "x": 2.0,
+        "y": -1.3
+      },
+      "global_position": {
+        "x": -2.0,
+        "y": -25.3
+      },
+      "sprite_pivot_px": {
+        "x": 33.5,
+        "y": 36.2
+      },
+      "rest_rotation_deg": 0.0,
+      "length": 10.0,
+      "bone_angle_deg": -22.0,
+      "note": "Gold tsuba, silver blade (tucked inside scabbard), and tsuka hilt; raise z_index to 17 when drawn",
+      "attachment": {
+        "part": "katana",
+        "file": "parts/katana.png",
+        "trimmed_file": "parts_trimmed/katana.png",
+        "atlas_frame": "katana.png",
+        "atlas_region": {
+          "x": 65,
+          "y": 2,
+          "w": 31,
+          "h": 14
+        },
+        "sprite_source_size": {
+          "x": 14,
+          "y": 32,
+          "w": 31,
+          "h": 14
+        },
+        "source_size": {
+          "w": 64,
+          "h": 64
+        },
+        "godot_sprite_offset": {
+          "x": -19.5,
+          "y": -4.2
+        },
+        "z_index": 11,
+        "z_as_relative": false,
+        "inpainted_pixels": 56,
+        "drawn_z_index": 17
+      }
+    },
+    {
+      "name": "thigh_r",
+      "parent": "pelvis",
+      "side": "right",
+      "local_position": {
+        "x": -7.0,
+        "y": 1.5
+      },
+      "global_position": {
+        "x": -6.0,
+        "y": -17.5
+      },
+      "sprite_pivot_px": {
+        "x": 29.5,
+        "y": 44.0
+      },
+      "rest_rotation_deg": 0.0,
+      "length": 7.5,
+      "bone_angle_deg": 118.0,
+      "note": "Character's right hakama thigh + knee pad (viewer left)",
+      "attachment": {
+        "part": "thigh_r",
+        "file": "parts/thigh_r.png",
+        "trimmed_file": "parts_trimmed/thigh_r.png",
+        "atlas_frame": "thigh_r.png",
+        "atlas_region": {
+          "x": 2,
+          "y": 26,
+          "w": 13,
+          "h": 12
+        },
+        "sprite_source_size": {
+          "x": 22,
+          "y": 40,
+          "w": 13,
+          "h": 12
+        },
+        "source_size": {
+          "w": 64,
+          "h": 64
+        },
+        "godot_sprite_offset": {
+          "x": -7.5,
+          "y": -4.0
+        },
+        "z_index": 3,
+        "z_as_relative": false,
+        "inpainted_pixels": 61
+      }
+    },
+    {
+      "name": "shin_r",
+      "parent": "thigh_r",
+      "side": "right",
+      "local_position": {
+        "x": -3.5,
+        "y": 6.5
+      },
+      "global_position": {
+        "x": -9.5,
+        "y": -11.0
+      },
+      "sprite_pivot_px": {
+        "x": 26.0,
+        "y": 50.5
+      },
+      "rest_rotation_deg": 0.0,
+      "length": 7.5,
+      "bone_angle_deg": 116.0,
+      "note": "Character's right suneate greave (viewer left)",
+      "attachment": {
+        "part": "shin_r",
+        "file": "parts/shin_r.png",
+        "trimmed_file": "parts_trimmed/shin_r.png",
+        "atlas_frame": "shin_r.png",
+        "atlas_region": {
+          "x": 70,
+          "y": 26,
+          "w": 9,
+          "h": 10
+        },
+        "sprite_source_size": {
+          "x": 21,
+          "y": 49,
+          "w": 9,
+          "h": 10
+        },
+        "source_size": {
+          "w": 64,
+          "h": 64
+        },
+        "godot_sprite_offset": {
+          "x": -5.0,
+          "y": -1.5
+        },
+        "z_index": 2,
+        "z_as_relative": false,
+        "inpainted_pixels": 22
+      }
+    },
+    {
+      "name": "foot_r",
+      "parent": "shin_r",
+      "side": "right",
+      "local_position": {
+        "x": -3.0,
+        "y": 7.0
+      },
+      "global_position": {
+        "x": -12.5,
+        "y": -4.0
+      },
+      "sprite_pivot_px": {
+        "x": 23.0,
+        "y": 57.5
+      },
+      "rest_rotation_deg": 0.0,
+      "length": 4.5,
+      "bone_angle_deg": 150.0,
+      "note": "Character's right tabi boot/sandal (viewer left)",
+      "attachment": {
+        "part": "foot_r",
+        "file": "parts/foot_r.png",
+        "trimmed_file": "parts_trimmed/foot_r.png",
+        "atlas_frame": "foot_r.png",
+        "atlas_region": {
+          "x": 56,
+          "y": 40,
+          "w": 7,
+          "h": 5
+        },
+        "sprite_source_size": {
+          "x": 19,
+          "y": 57,
+          "w": 7,
+          "h": 5
+        },
+        "source_size": {
+          "w": 64,
+          "h": 64
+        },
+        "godot_sprite_offset": {
+          "x": -4.0,
+          "y": -0.5
+        },
+        "z_index": 4,
+        "z_as_relative": false,
+        "inpainted_pixels": 0
+      }
+    },
+    {
+      "name": "thigh_l",
+      "parent": "pelvis",
+      "side": "left",
+      "local_position": {
+        "x": 7.0,
+        "y": 1.5
+      },
+      "global_position": {
+        "x": 8.0,
+        "y": -17.5
+      },
+      "sprite_pivot_px": {
+        "x": 43.5,
+        "y": 44.0
+      },
+      "rest_rotation_deg": 0.0,
+      "length": 7.5,
+      "bone_angle_deg": 62.0,
+      "note": "Character's left hakama thigh + knee pad (viewer right)",
+      "attachment": {
+        "part": "thigh_l",
+        "file": "parts/thigh_l.png",
+        "trimmed_file": "parts_trimmed/thigh_l.png",
+        "atlas_frame": "thigh_l.png",
+        "atlas_region": {
+          "x": 17,
+          "y": 26,
+          "w": 12,
+          "h": 11
+        },
+        "sprite_source_size": {
+          "x": 40,
+          "y": 40,
+          "w": 12,
+          "h": 11
+        },
+        "source_size": {
+          "w": 64,
+          "h": 64
+        },
+        "godot_sprite_offset": {
+          "x": -3.5,
+          "y": -4.0
+        },
+        "z_index": 3,
+        "z_as_relative": false,
+        "inpainted_pixels": 52
+      }
+    },
+    {
+      "name": "shin_l",
+      "parent": "thigh_l",
+      "side": "left",
+      "local_position": {
+        "x": 3.0,
+        "y": 6.5
+      },
+      "global_position": {
+        "x": 11.0,
+        "y": -11.0
+      },
+      "sprite_pivot_px": {
+        "x": 46.5,
+        "y": 50.5
+      },
+      "rest_rotation_deg": 0.0,
+      "length": 7.0,
+      "bone_angle_deg": 90.0,
+      "note": "Character's left suneate greave (viewer right)",
+      "attachment": {
+        "part": "shin_l",
+        "file": "parts/shin_l.png",
+        "trimmed_file": "parts_trimmed/shin_l.png",
+        "atlas_frame": "shin_l.png",
+        "atlas_region": {
+          "x": 92,
+          "y": 26,
+          "w": 7,
+          "h": 10
+        },
+        "sprite_source_size": {
+          "x": 43,
+          "y": 49,
+          "w": 7,
+          "h": 10
+        },
+        "source_size": {
+          "w": 64,
+          "h": 64
+        },
+        "godot_sprite_offset": {
+          "x": -3.5,
+          "y": -1.5
+        },
+        "z_index": 2,
+        "z_as_relative": false,
+        "inpainted_pixels": 17
+      }
+    },
+    {
+      "name": "foot_l",
+      "parent": "shin_l",
+      "side": "left",
+      "local_position": {
+        "x": 0.0,
+        "y": 6.5
+      },
+      "global_position": {
+        "x": 11.0,
+        "y": -4.5
+      },
+      "sprite_pivot_px": {
+        "x": 46.5,
+        "y": 57.0
+      },
+      "rest_rotation_deg": 0.0,
+      "length": 5.5,
+      "bone_angle_deg": 28.0,
+      "note": "Character's left tabi boot/sandal (viewer right)",
+      "attachment": {
+        "part": "foot_l",
+        "file": "parts/foot_l.png",
+        "trimmed_file": "parts_trimmed/foot_l.png",
+        "atlas_frame": "foot_l.png",
+        "atlas_region": {
+          "x": 65,
+          "y": 40,
+          "w": 10,
+          "h": 4
+        },
+        "sprite_source_size": {
+          "x": 43,
+          "y": 57,
+          "w": 10,
+          "h": 4
+        },
+        "source_size": {
+          "w": 64,
+          "h": 64
+        },
+        "godot_sprite_offset": {
+          "x": -3.5,
+          "y": 0.0
+        },
+        "z_index": 4,
+        "z_as_relative": false,
+        "inpainted_pixels": 0
+      }
+    }
+  ],
+  "weapon_mechanics": {
+    "rest_state": "katana (z=11) is parented to scabbard (z=12); blade is tucked completely inside scabbard while tsuba/habaki/hilt remain visible.",
+    "draw_animation_tip": "Slide katana bone along local vector (+0.918, -0.397) to unsheathe the blade, then set Sprite_katana.z_index = 17 (or reparent to forearm_l/forearm_r) to slash in front of torso."
+  }
+}

@@ -1,0 +1,527 @@
+diff -ruN -x '*.import' base/scenes/battle/CombatMechHud.gd game/scenes/battle/CombatMechHud.gd
+--- base/scenes/battle/CombatMechHud.gd	2026-12-19 23:24:59.286477627 +0700
++++ game/scenes/battle/CombatMechHud.gd	2026-12-19 23:42:45.655483050 +0700
+@@ -118,11 +118,11 @@
+ 
+ func _on_execution(killed: bool) -> void:
+ 	var e: UnitActor = hud.enemy_actor
++	ExecutionVfx.landed(hud.get_parent().get_node_or_null("BattleJuiceController"), e, killed, fsm.mech.execution_skill(fsm))   # cut in two and burnt to ash, or a burning scar
+ 	if not killed:   # it stood the blow (a boss): the call goes on the banner, clear of STAGGERED and the damage number
+ 		BattleThemeHelper.set_banner(hud.state_banner_bg, hud.state_banner, "EXECUTION", UiTokens.BLOOD_LIGHT, UiTokens.BLOOD, true)
+ 		return
+ 	_on_staggered(false)
+-	ExecutionVfx.kill(hud.get_parent().get_node_or_null("BattleJuiceController"), e.global_position)
+ 	BattleThemeHelper.set_banner(hud.state_banner_bg, hud.state_banner, "EXECUTED  ·  BONUS GOLD", UiTokens.GOLD_LIGHT, UiTokens.BLOOD, true)
+ 
+ 
+diff -ruN -x '*.import' base/scenes/battle/ExecutionAsh.gd game/scenes/battle/ExecutionAsh.gd
+--- base/scenes/battle/ExecutionAsh.gd	1970-01-01 07:00:00.000000000 +0700
++++ game/scenes/battle/ExecutionAsh.gd	2026-12-20 00:59:34.085627832 +0700
+@@ -0,0 +1,104 @@
++class_name ExecutionAsh
++extends RefCounted
++## A kill by Diêm La Trảm (ExecutionVfx.landed): the enemy's rig view is cut in two along the crescent's curve (a circle), the lips of the cut
++## white-hot, the inner half (towards the circle's centre: the upper one) lifted off the outer one and thrown along `slide_dir` (the way
++## the crescent went), then the body burns away from the cut outwards, cell by
++## cell on the enemy's own art grid: each cell turns white, ember, red, ash and goes out (binary alpha, in steps, nothing soft). The view keeps
++## this material: the enemy is gone (a new fight builds a new view).
++## Numbers: data/skills.json "executeFx" "ash" (s from the blow, art px of the enemy): lipT, freezeT (the enemy's rig stops there: it stays
++## in its recoil while it burns; its death clip, which starts with the victory, is not seen), split [[t, apart, slide]...], burnT, burnSecs, reachPx.
++
++const CODE: String = """shader_type canvas_item;
++uniform vec2 center;
++uniform float radius = 400.0;
++uniform vec2 slide_dir = vec2(-0.57, 0.82);
++uniform float split = 0.0;
++uniform float slide = 0.0;
++uniform float burn = -1.0;
++uniform float reach = 160.0;
++uniform float grid = 4.0;
++uniform float lip = 0.0;
++uniform vec4 c_hot : source_color = vec4(1.0, 0.94, 0.77, 1.0);
++uniform vec4 c_ember : source_color = vec4(1.0, 0.70, 0.29, 1.0);
++uniform vec4 c_red : source_color = vec4(0.77, 0.12, 0.10, 1.0);
++uniform vec4 c_dark : source_color = vec4(0.25, 0.03, 0.07, 1.0);
++uniform vec4 c_ash : source_color = vec4(0.20, 0.17, 0.17, 1.0);
++varying vec4 tint;
++float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
++void vertex() { tint = COLOR; }
++void fragment() {
++	vec2 size = 1.0 / TEXTURE_PIXEL_SIZE;
++	vec2 p = UV * size;
++	vec2 v = p - center;
++	vec2 nrm = v / max(length(v), 0.001);
++	float side = length(v) >= radius ? 1.0 : -1.0;
++	// the outer half stays; the inner one (towards the centre) is lifted in by split and slides along the cut by slide
++	vec2 src = side > 0.0 ? p : p + nrm * split - slide_dir * slide;
++	float sd = length(src - center) - radius;
++	float keep = side > 0.0 ? step(0.0, sd) : step(sd, 0.0);
++	vec4 col = texture(TEXTURE, src / size);
++	float a = step(0.5, col.a) * keep;
++	vec2 cell = floor(src / grid);
++	float dist = abs(length((cell + 0.5) * grid - center) - radius);
++	vec3 rgb = col.rgb;
++	if (lip > 0.5 && dist < grid * 1.2) rgb = c_hot.rgb;
++	else if (lip > 0.5 && dist < grid * 2.2) rgb = c_ember.rgb;
++	else if (lip > 0.5 && dist < grid * 3.2) rgb = c_red.rgb;
++	float wob = 0.06 * sin(cell.y * 0.21 + side * 1.3) + 0.04 * sin(cell.x * 0.47 + 2.0 + side) + 0.03 * sin(cell.y * 1.13 + side * 4.0) + 0.04 * hash(floor(cell * 0.5));   // a ragged front, like burning paper
++	float k = burn - (dist / reach * 0.9 + wob);
++	if (k > 0.0) {
++		if (k < 0.06) rgb = c_hot.rgb;
++		else if (k < 0.12) rgb = c_ember.rgb;
++		else if (k < 0.18) rgb = c_red.rgb;
++		else if (k < 0.24) rgb = c_dark.rgb;
++		else if (k < 0.32) rgb = c_ash.rgb;
++		else a = 0.0;
++	}
++	COLOR = vec4(rgb * tint.rgb, a * tint.a);
++}"""
++static var _shader: Shader = null
++
++
++## Cuts the enemy along the circle round `center` of `radius` (world; `at` = a point of the cut on the body) and burns it away; `down` (world)
++## is the way the inner (upper) half slides along the cut.
++static func burn(enemy: UnitActor, at: Vector2, center: Vector2, radius: float, down: Vector2, cfg: Dictionary) -> void:
++	var rv: RigView = enemy.rig_view()
++	if rv == null or not is_instance_valid(rv.view):
++		return   # a sprite enemy: the ash sheet alone
++	if _shader == null:
++		_shader = Shader.new()
++		_shader.code = CODE
++	var view: Sprite2D = rv.view
++	var grid: float = float(rv.rig.meta.get("grid", 1))
++	var c: Vector2 = view.to_local(center) - view.offset
++	var r: float = (view.to_local(center + Vector2(radius, 0.0)) - view.to_local(center)).length()
++	var d: Vector2 = ((view.to_local(at + down * 100.0) - view.offset) - (view.to_local(at) - view.offset)).normalized()
++	var mat := ShaderMaterial.new()
++	mat.shader = _shader
++	mat.set_shader_parameter("center", c)
++	mat.set_shader_parameter("radius", r)
++	mat.set_shader_parameter("slide_dir", d)
++	mat.set_shader_parameter("grid", grid)
++	mat.set_shader_parameter("reach", float(cfg.get("reachPx", 44.0)) * grid)
++	view.material = mat
++	var tw: Tween = view.create_tween()   # in game time: a hit-stop holds it too
++	var now: float = 0.0
++	var ev: Array = [[float(cfg.get("lipT", 0.04)), func() -> void: mat.set_shader_parameter("lip", 1.0)],
++		[float(cfg.get("freezeT", 0.1)), func() -> void: if is_instance_valid(rv.rig): rv.rig.process_mode = Node.PROCESS_MODE_DISABLED]]
++	for s: Variant in cfg.get("split", [[0.3, 1, 0], [0.4, 2, 2]]) as Array:
++		var e: Array = s as Array
++		var apart: float = float(e[1]) * grid
++		var along: float = float(e[2]) * grid if e.size() > 2 else 0.0
++		ev.append([float(e[0]), func() -> void:
++			mat.set_shader_parameter("split", apart)
++			mat.set_shader_parameter("slide", along)])
++	ev.sort_custom(func(x: Array, y: Array) -> bool: return float(x[0]) < float(y[0]))
++	for e: Array in ev:
++		if float(e[0]) > now:
++			tw.tween_interval(float(e[0]) - now)
++			now = float(e[0])
++		tw.tween_callback(e[1] as Callable)
++	var at_t: float = float(cfg.get("burnT", 0.55))
++	if at_t > now:
++		tw.tween_interval(at_t - now)
++	tw.tween_method(func(x: float) -> void: mat.set_shader_parameter("burn", x), 0.0, 1.45, float(cfg.get("burnSecs", 0.6)))
+diff -ruN -x '*.import' base/scenes/battle/ExecutionAsh.gd.uid game/scenes/battle/ExecutionAsh.gd.uid
+--- base/scenes/battle/ExecutionAsh.gd.uid	1970-01-01 07:00:00.000000000 +0700
++++ game/scenes/battle/ExecutionAsh.gd.uid	2026-12-19 23:43:25.254735520 +0700
+@@ -0,0 +1 @@
++uid://bsbtcp0dusqao
+diff -ruN -x '*.import' base/scenes/battle/ExecutionVfx.gd game/scenes/battle/ExecutionVfx.gd
+--- base/scenes/battle/ExecutionVfx.gd	2026-12-19 23:24:59.286623234 +0700
++++ game/scenes/battle/ExecutionVfx.gd	2026-12-20 02:36:10.181131060 +0700
+@@ -1,9 +1,16 @@
+ class_name ExecutionVfx
+ extends RefCounted
+-## Diêm La Trảm (EXECUTE on a staggered enemy), timed from the start of the action like the rig clip (`skill_execute`: crouch, leap, hang, falling chop, impact at 0.34 s).
+-## Never circles or rings: a crimson gather at his feet, a glint on the raised blade at the top of the leap, then one near-vertical cut through the enemy with a cross flare,
+-## the screen going dark for a beat, a long hit-stop, cracks running along the floor and blood-red embers. A kill by Execution adds `kill()` (ash leaving the body, the
+-## "EXECUTED" card is CombatMechHud's).
++## Diêm La Trảm (EXECUTE on a staggered enemy), timed from the start of the action like the rig clip (`skill_execute`); he stays home.
++## Pixel (data/karma_fx.json "vfx_execute" plays the sheets of art_src/hero_samurai64/fx/make_execute_fx.py; the numbers here are data/skills.json
++## "executeFx", the geometry in pt, from make_execute_fx.py): deep in his stance he bows his head and the power gathers (the gather layer)
++## while the world dims a little to red-black in steps; the head comes up with 2/10 of the steel out: a small glint at the mouth and the eyes
++## burn (EyeFire, on the eye pixels only); the draw is one level sweep round him (the draw layer: its trace, the owner's crescent) and one huge
++## crescent of hellfire in that shape leaves it (`qi`): it flies through the enemy belly first, reaching it on the blow (impactMs), and on off the screen;
++## on the blow a short flash (white-gold to crimson; the dim goes), a hit-stop, a shake and shards; then `landed()`: the cut burns across the
++## enemy along the crescent's curve (`cut`: a circle near enough that curve), a kill splits it into an upper and a lower half there, the
++## upper one lifted off it and thrown on the crescent's way, and burns it to ash (ExecutionAsh), else a burning scar stays on the curve.
++## The crescent is the owner's half-moon: no other round shape.
++## Without the sheets: the old effect (a crimson gather, a glint, the cut drawn whole, flares, a dark beat, cracks, embers; ash on a kill).
+ 
+ const IMPACT: float = 0.34
+ const RAMP: Array[Color] = [Color(1.0, 0.95, 0.88), Color(1.0, 0.55, 0.40), Color(0.92, 0.12, 0.16), Color(0.40, 0.02, 0.06), Color(0.15, 0.0, 0.02, 0.0)]
+@@ -14,10 +21,13 @@
+ 	return actor.get_parent().get_node_or_null("BattleJuiceController") if actor != null and actor.get_parent() != null else null
+ 
+ 
+-static func start(actor: UnitActor, enemy: UnitActor) -> void:
++static func start(actor: UnitActor, enemy: UnitActor, skill: Dictionary = {}) -> void:
+ 	var host: Node = _host(actor)
+ 	if host == null:
+ 		return
++	if FxLayers.dropped("vfx_execute", "cut"):
++		_pixel(host, actor, enemy, skill)
++		return
+ 	var h: Vector2 = actor.global_position
+ 	var e: Vector2 = enemy.global_position
+ 	var fx: Node2D = VfxKit.root(host, h, 0.9, 31)
+@@ -26,7 +36,141 @@
+ 	VfxKit.later(host, IMPACT, _cut.bind(host, e))
+ 
+ 
+-## The top of the leap: a hard white glint on the katana, raised far behind his head.
++# ---------------------------------------------------------------- pixel
++
++static func _pixel(host: Node, actor: UnitActor, enemy: UnitActor, skill: Dictionary) -> void:
++	var fx: Dictionary = skill.get("executeFx", {}) as Dictionary
++	var hit_t: float = float(skill.get("impactMs", 340)) / 1000.0
++	_shade(host, actor, fx.get("dim", []) as Array, _col(fx.get("shade", [0.24, 0.02, 0.05])), 1)
++	VfxKit.later(host, float(fx.get("glintT", 1.5)), _glint_px.bind(host, actor, fx))
++	var eyes: Dictionary = fx.get("eyes", {}) as Dictionary
++	if not eyes.is_empty():
++		VfxKit.later(host, float(eyes.get("t", 1.5)), func() -> void: if is_instance_valid(actor): EyeFire.light(actor, eyes))
++	var qi: Dictionary = fx.get("qi", {}) as Dictionary
++	VfxKit.later(host, float(qi.get("launchT", 1.93)), _qi.bind(host, actor, enemy, fx, hit_t - float(qi.get("launchT", 1.93))))
++	var hit: Array = fx.get("hitStop", [0.14, 0.02]) as Array
++	var shake: Array = fx.get("shake", [14.0, 0.25]) as Array
++	VfxKit.later(host, hit_t, func() -> void:
++		VfxKit.hit_stop(host, float(hit[0]), float(hit[1]))
++		VfxKit.shake(host, float(shake[0]), float(shake[1]))
++		_shade(host, actor, fx.get("flash", []) as Array, Color(1.0, 0.92, 0.66), int(fx.get("flashZ", 34)))
++		if is_instance_valid(enemy):
++			FxFlip.play(host, "execute64_shards", _cut_at(enemy, fx), {"px": fx.get("px", 4.963), "z": 35}))
++
++
++## A flat colour over the arena, set at each [t, alpha] or [t, alpha, [r, g, b]] of `steps` (s from now, real time; without a colour the last
++## one stays, `col` at first), freed after the last. z 1: the dim, just after BattleAtmosphere (under the units and the effects); else over
++## the arena at that z (the flash: under the crescent and the shards).
++static func _shade(host: Node, actor: UnitActor, steps: Array, col: Color, z: int) -> void:
++	var arena: Node = actor.get_parent()
++	if arena == null or steps.is_empty():
++		return
++	var shade := Polygon2D.new()
++	shade.polygon = PackedVector2Array([Vector2(-800, -800), Vector2(1900, -800), Vector2(1900, 2800), Vector2(-800, 2800)])
++	shade.color = Color(col.r, col.g, col.b, 0.0)
++	arena.add_child(shade)
++	if z <= 1:
++		var after: Node = arena.get_node_or_null("BattleAtmosphere")
++		arena.move_child(shade, after.get_index() + 1 if after != null else actor.get_index())
++	else:
++		shade.z_index = z
++	var c: Color = col
++	for s: Variant in steps:
++		var e: Array = s as Array
++		if e.size() > 2:
++			c = _col(e[2])
++		var to: Color = Color(c.r, c.g, c.b, float(e[1]))
++		VfxKit.later(host, float(e[0]), func() -> void: if is_instance_valid(shade): shade.color = to)
++	VfxKit.later(host, float((steps.back() as Array)[0]) + 0.02, func() -> void: if is_instance_valid(shade): shade.queue_free())
++
++
++## The koiguchi: a small hard glint on the 2/10 of steel out of the mouth, where it is now.
++static func _glint_px(host: Node, actor: UnitActor, fx: Dictionary) -> void:
++	if not is_instance_valid(host) or not is_instance_valid(actor):
++		return
++	var rv: RigView = actor.rig_view()
++	var tip: Vector2 = rv.blade_world(float(fx.get("glintAt", 0.9))) if rv != null else KarmaVfx.blade_point(host, float(fx.get("glintAt", 0.9)))
++	if tip != Vector2.ZERO:
++		FxFlip.play(host, "execute64_glint", tip, {"px": fx.get("px", 4.963), "z": 37})
++
++
++## Where the crescent's belly meets the enemy on the blow (P, world): the cut on the enemy is the circle round P + cut.center.
++static func _cut_at(enemy: UnitActor, fx: Dictionary) -> Vector2:
++	var c: Dictionary = fx.get("cut", {}) as Dictionary
++	return enemy.global_position + Vector2(float(c.get("dx", -25.0)), float(c.get("dy", -141.4)))
++
++
++## The crescent leaves the draw (its pivot, the belly, at qi.from from the hero's feet), flies belly first and reaches the enemy in `secs`
++## (the belly at P + qi.to),
++## stays there qi.hold s (the blow's hit-stop starts on the next frame and holds it there), then keeps that speed off the screen for qi.after s.
++## It lies flat (the cut's level plane seen a little from above): its far half (execute64_qi_far) is drawn behind the hero and the enemy,
++## its near half in front, so it goes round them. In game time.
++static func _qi(host: Node, actor: UnitActor, enemy: UnitActor, fx: Dictionary, secs: float) -> void:
++	if not is_instance_valid(host) or not is_instance_valid(actor) or not is_instance_valid(enemy):
++		return
++	var qi: Dictionary = fx.get("qi", {}) as Dictionary
++	var c: Dictionary = fx.get("cut", {}) as Dictionary
++	var fr: Array = qi.get("from", [227.3, -173.6]) as Array
++	var a: Vector2 = actor.global_position + Vector2(float(fr[0]), float(fr[1]))
++	var cc: Array = qi.get("to", c.get("center", [39.7, 0.0])) as Array
++	var b: Vector2 = _cut_at(enemy, fx) + Vector2(float(cc[0]), float(cc[1]))
++	var spr: AnimatedSprite2D = FxFlip.play(host, "execute64_qi", a, {"px": fx.get("px", 4.963), "z": int(qi.get("z", 36))})
++	if spr == null:
++		return
++	var sprs: Array[AnimatedSprite2D] = [spr]
++	var arena: Node = actor.get_parent()
++	if FxFlip.available("execute64_qi_far") and enemy.get_parent() == arena:   # z 0 in the arena, before both of them in the tree
++		var first: Node = actor if actor.get_index() < enemy.get_index() else enemy
++		var far: AnimatedSprite2D = FxFlip.play(arena, "execute64_qi_far", a, {"px": fx.get("px", 4.963), "z": 0, "behind": first})
++		if far != null:
++			sprs.append(far)
++			var fl: Array = fx.get("flash", []) as Array
++			if not fl.is_empty():   # over the flash with its near half while the flash is up (under it, it would wash out), then behind again
++				VfxKit.later(host, secs, func() -> void: if is_instance_valid(far): far.z_index = int(qi.get("z", 36)))
++				VfxKit.later(host, secs + float((fl.back() as Array)[0]), func() -> void: if is_instance_valid(far): far.z_index = 0)
++	secs = maxf(0.01, secs)
++	var after: float = float(qi.get("after", 0.25))
++	for s: AnimatedSprite2D in sprs:
++		var tw: Tween = s.create_tween()
++		tw.tween_property(s, "global_position", b, secs)
++		tw.tween_interval(float(qi.get("hold", 0.05)))
++		tw.tween_property(s, "global_position", b + (b - a) / secs * after, after)
++
++
++## The blow has landed (CombatMechHud, on execution_landed): the cut burns across the enemy along the crescent's curve; a kill splits it into
++## an upper and a lower half along that curve, the upper one lifted off and thrown on the crescent's way (`cut.slide`), and burns it away
++## to ash and embers (ExecutionAsh, the ash sheet); when it stands, a burning scar stays on the curve.
++## `skill` = the execution skill.
++static func landed(host: Node, enemy: UnitActor, killed: bool, skill: Dictionary = {}) -> void:
++	if host == null or not host.is_inside_tree() or enemy == null:
++		return
++	if not FxLayers.dropped("vfx_execute", "ash"):
++		if killed:
++			kill(host, enemy.global_position)
++		return
++	var fx: Dictionary = skill.get("executeFx", {}) as Dictionary
++	var at: Vector2 = _cut_at(enemy, fx)
++	var px: float = float(fx.get("px", 4.963))
++	FxFlip.play(enemy, "execute64_slash", at, {"px": px, "z": 2})
++	if killed:
++		var c: Dictionary = fx.get("cut", {}) as Dictionary
++		var cc: Array = c.get("center", [-47.8, -425.8]) as Array
++		var tg: Array = c.get("slide", [0.8, -0.6]) as Array
++		var ash: Dictionary = fx.get("ash", {}) as Dictionary
++		ExecutionAsh.burn(enemy, at, at + Vector2(float(cc[0]), float(cc[1])), float(c.get("radius", 428.5)), Vector2(float(tg[0]), float(tg[1])), ash)
++		FxFlip.play(host, "execute64_ash", at, {"px": px, "z": 35, "delay": float(ash.get("flakesT", 0.6))})
++	else:
++		FxFlip.play(enemy, "execute64_scar", at, {"px": px, "z": 2, "delay": float(fx.get("scarT", 0.3))})
++
++
++static func _col(a: Variant) -> Color:
++	var v: Array = a as Array
++	return Color(float(v[0]), float(v[1]), float(v[2]), float(v[3]) if v.size() > 3 else 1.0)
++
++
++# ---------------------------------------------------------------- the old effect (no sheets)
++
++## The old glint: a hard white glint on the katana.
+ static func _glint(host: Node) -> void:
+ 	if not is_instance_valid(host):
+ 		return
+diff -ruN -x '*.import' base/scenes/battle/EyeFire.gd game/scenes/battle/EyeFire.gd
+--- base/scenes/battle/EyeFire.gd	1970-01-01 07:00:00.000000000 +0700
++++ game/scenes/battle/EyeFire.gd	2026-12-20 00:19:46.120960667 +0700
+@@ -0,0 +1,44 @@
++class_name EyeFire
++extends Node2D
++## Diêm La Trảm: the hero's eyes burn. Drawn on the rig's head sprite (inside the rig's SubViewport, so it turns with the head and shares the
++## rig's look), only on the eye pixels: `cells` = [[x, y, heat]...] in art px of the head's texture (heat 2 = the white-hot core, 1, 0 = the
++## edge), each flickering through the fire ramp; nothing outside the eyes. data/skills.json "executeFx" "eyes": {t, secs, part, cells}.
++
++const HOT: Array[Color] = [Color8(255, 240, 196), Color8(255, 178, 74), Color8(246, 98, 38), Color8(196, 30, 26)]   # white-hot -> red
++var cells: Array = []
++var grid: float = 6.0
++var _k: int = 0
++var _t: float = 0.0
++
++
++## Lights the eyes of `actor`'s rig for cfg.secs (game time).
++static func light(actor: UnitActor, cfg: Dictionary) -> void:
++	var rv: RigView = actor.rig_view()
++	if rv == null or rv.rig == null:
++		return
++	var head: Sprite2D = rv.rig.sprite(str(cfg.get("part", "head")))
++	if head == null:
++		return
++	var e := EyeFire.new()
++	e.cells = cfg.get("cells", []) as Array
++	e.grid = float(rv.rig.meta.get("grid", 6))
++	e.position = head.offset
++	head.add_child(e)
++	actor.get_tree().create_timer(float(cfg.get("secs", 1.0))).timeout.connect(func() -> void: if is_instance_valid(e): e.queue_free())
++
++
++func _process(delta: float) -> void:
++	_t += delta
++	if _t >= 0.06:
++		_t = 0.0
++		_k += 1
++		queue_redraw()
++
++
++func _draw() -> void:
++	for i: int in range(cells.size()):
++		var c: Array = cells[i] as Array
++		var heat: int = int(c[2])
++		var f: int = (_k + i * 2) % 3
++		var col: Color = HOT[[0, 0, 1][f]] if heat >= 2 else HOT[[1, 0, 1][f]] if heat == 1 else HOT[[2, 1, 3][f]]
++		draw_rect(Rect2(Vector2(float(c[0]), float(c[1])) * grid, Vector2(grid, grid)), col)
+diff -ruN -x '*.import' base/scenes/battle/EyeFire.gd.uid game/scenes/battle/EyeFire.gd.uid
+--- base/scenes/battle/EyeFire.gd.uid	1970-01-01 07:00:00.000000000 +0700
++++ game/scenes/battle/EyeFire.gd.uid	2026-12-20 00:20:14.697378102 +0700
+@@ -0,0 +1 @@
++uid://didpi5he4i851
+diff -ruN -x '*.import' base/scenes/battle/SkillMotion.gd game/scenes/battle/SkillMotion.gd
+--- base/scenes/battle/SkillMotion.gd	2026-12-19 23:24:59.287243924 +0700
++++ game/scenes/battle/SkillMotion.gd	2026-12-20 00:19:46.129822326 +0700
+@@ -15,7 +15,7 @@
+ 		"lunge": _lunge(actor, enemy, skill)
+ 		"pierce": _pierce(actor, enemy, skill)
+ 		"shadow_step": _shadow_step(actor, enemy, skill, stay_behind)
+-		"execute": _execute(actor, enemy, str(skill.get("anim", "strike")))
++		"execute": _execute(actor, enemy, skill)
+ 		_: actor.play_attack_dash(enemy.position.x, false, str(skill.get("anim", "strike")))
+ 
+ 
+@@ -51,17 +51,15 @@
+ 	tw.tween_callback(actor.return_to_home.bind(0.3))
+ 
+ 
+-## Diêm La Trảm: the clip crouches and leaps; he flies at the staggered enemy and the falling chop lands in front of it (ExecutionVfx draws the cut); held, then home.
+-static func _execute(actor: UnitActor, enemy: UnitActor, clip: String) -> void:
+-	actor.set_pose(clip)
+-	ExecutionVfx.start(actor, enemy)
++## Diêm La Trảm (motion "execute"): he stays home for the whole skill; the clip (the gather, the head up and 2/10 out, the half-moon draw, the
++## sheathe) plays on the spot for the skill's "executeStayMs" and ExecutionVfx times the effects from here; then the idle pose.
++static func _execute(actor: UnitActor, enemy: UnitActor, skill: Dictionary) -> void:
++	actor.set_pose(str(skill.get("anim", "strike")))
++	ExecutionVfx.start(actor, enemy, skill)
+ 	var tw: Tween = actor.create_tween()
+ 	actor.adopt_action_tween(tw)
+-	tw.tween_interval(0.07)
+-	tw.tween_callback(actor.spawn_afterimage_trail.bind(5, 0.03, Color(0.95, 0.16, 0.20, 0.7)))
+-	tw.tween_property(actor, "position:x", enemy.position.x - 190.0, IMPACT_SEC - 0.07).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+-	tw.tween_interval(0.34)
+-	tw.tween_callback(actor.return_to_home.bind(0.3))
++	tw.tween_interval(float(skill.get("executeStayMs", 2720)) / 1000.0)
++	tw.tween_callback(actor.return_to_home.bind(0.05))
+ 
+ 
+ ## Crouch with the katana drawn back (the clip), then burst through the enemy and stop behind it; slide back home afterwards.
+diff -ruN -x '*.import' base/data/karma_fx.json game/data/karma_fx.json
+--- base/data/karma_fx.json	2026-12-19 23:24:59.286086911 +0700
++++ game/data/karma_fx.json	2026-12-20 02:46:34.469835591 +0700
+@@ -366,6 +366,37 @@
+     "shake": 5.0,
+     "shakeT": 1.105
+    }
++  ],
++  "vfx_execute": [
++   {
++    "fx": "execute64_gather",
++    "anchor": "hero_ground",
++    "dx": 0,
++    "dy": 2,
++    "t": 0.1,
++    "px": 4.963,
++    "z": 0,
++    "behind": "hero"
++   },
++   {
++    "fx": "execute64_draw_far",
++    "anchor": "hero_ground",
++    "dx": 104.3,
++    "dy": -159.9,
++    "t": 1.9,
++    "px": 4.963,
++    "z": 0,
++    "behind": "hero"
++   },
++   {
++    "fx": "execute64_draw",
++    "anchor": "hero_ground",
++    "dx": 104.3,
++    "dy": -159.9,
++    "t": 1.9,
++    "px": 4.963,
++    "z": 36
++   }
+   ]
+  },
+  "drop": {
+@@ -405,6 +436,13 @@
+   "vfx_karma_guard": [
+    "sparks",
+    "tip"
++  ],
++  "vfx_execute": [
++   "gather",
++   "glint",
++   "cut",
++   "cracks",
++   "ash"
+   ]
+  }
+ }
+\ No newline at end of file
+diff -ruN -x '*.import' base/data/skills.json game/data/skills.json
+--- base/data/skills.json	2026-12-19 23:24:59.286095117 +0700
++++ game/data/skills.json	2026-12-20 02:36:10.180866091 +0700
+@@ -48,7 +48,19 @@
+       "anim": "skill_execute",
+       "motion": "execute",
+       "leap": true,
+-      "vfxId": "vfx_execute"
++      "vfxId": "vfx_execute",
++      "impactMs": 1980,
++      "executeStayMs": 2720,
++      "executeFx": {"px": 4.963, "glintT": 1.50, "glintAt": 0.9, "shade": [0.24, 0.02, 0.05],
++                    "dim": [[0.05, 0.06], [0.30, 0.10], [0.70, 0.15], [1.10, 0.19], [1.45, 0.24], [1.98, 0.0]],
++                    "eyes": {"t": 1.50, "secs": 0.98, "part": "head", "cells": [[11, 14, 1], [11, 15, 2], [12, 15, 1], [16, 15, 1], [16, 14, 0]]},
++                    "qi": {"launchT": 1.933, "from": [227.3, -173.6], "to": [119.1, 0.0], "hold": 0.05, "after": 0.25, "z": 36},
++                    "cut": {"dx": -25, "dy": -141.4, "center": [-47.8, -425.8], "radius": 428.5, "slide": [0.8, -0.6]},
++                    "hitStop": [0.14, 0.02], "shake": [14.0, 0.25], "flashZ": 34,
++                    "flash": [[0.0, 0.85, [1.0, 0.92, 0.66]], [0.035, 0.7, [1.0, 0.74, 0.36]], [0.07, 0.5, [0.96, 0.44, 0.16]],
++                              [0.105, 0.32, [0.8, 0.14, 0.06]], [0.14, 0.14, [0.6, 0.05, 0.04]], [0.175, 0.0]], "scarT": 0.30,
++                    "ash": {"lipT": 0.04, "freezeT": 0.10, "split": [[0.30, 1, 0], [0.36, 2, 2], [0.42, 3, 5], [0.48, 3, 8], [0.54, 4, 12]], "burnT": 0.55, "burnSecs": 0.6,
++                            "reachPx": 44, "flakesT": 0.6}}
+     },
+     {
+       "id": "sk_karma_chain",
+diff -ruN -x '*.import' base/tools/rig/execute_shot.gd game/tools/rig/execute_shot.gd
+--- base/tools/rig/execute_shot.gd	1970-01-01 07:00:00.000000000 +0700
++++ game/tools/rig/execute_shot.gd	2026-12-20 00:44:24.682860701 +0700
+@@ -0,0 +1,37 @@
++extends "res://tools/rig/shogun_shot.gd"
++## shogun_shot.gd's skill mode for Diêm La Trảm (EXECUTE): the same command line with the skill id sk_hellfire_execute. Before the cast the enemy's
++## Break gauge is filled (Guard Break: it is staggered, STAGGERED shows), its HP set, and the action goes through CombatMech.try_execute like the
++## EXECUTE button. Environment: EXEC_HP (default 1.0) = the enemy's HP share before the blow (0.3 on Malvok, an elite at a 25 % threshold, dies to
++## it; 1.0 stands), EXEC_FRAMES (default 60) = frames recorded, EXEC_FX (optional) = JSON keys laid over the skill's "executeFx" for this run
++## (the colour options of the flash and the dim).
++
++
++func _skill(out: String, id: String, frames: int) -> void:
++	var bus: Node = root.get_node("EventBus")
++	_fsm.player_hp = _fsm.player_max_hp
++	bus.emit_signal("unit_hp_changed", true, _fsm.player_hp, _fsm.player_max_hp)
++	var share: float = float(OS.get_environment("EXEC_HP")) if OS.has_environment("EXEC_HP") else 1.0
++	_fsm.enemy_hp = maxi(1, roundi(float(_fsm.enemy_max_hp) * share))
++	bus.emit_signal("unit_hp_changed", false, _fsm.enemy_hp, _fsm.enemy_max_hp)
++	_fsm.enemy_break = _fsm.enemy_max_break
++	bus.emit_signal("enemy_break_changed", _fsm.enemy_break, _fsm.enemy_max_break)
++	_fsm.mech.stagger(_fsm)   # Guard Break: staggered through this turn
++	_fsm.mech.on_player_turn(_fsm)
++	for i: int in range(50): await process_frame   # GUARD BREAK and the HP numbers float off before the cast
++	var ha: Node2D = _hud.get("hero_actor") as Node2D
++	var ea: Node2D = _hud.get("enemy_actor") as Node2D
++	print("hero at ", ha.global_position, " enemy at ", ea.global_position, " enemy hp ", _fsm.enemy_hp, "/", _fsm.enemy_max_hp, " can execute ", _fsm.mech.can_execute(_fsm))
++	bus.connect("execution_landed", func(killed: bool) -> void: print("execution landed killed ", killed, " hp ", _fsm.enemy_hp))
++	if OS.has_environment("EXEC_FX"):
++		var over: Variant = JSON.parse_string(OS.get_environment("EXEC_FX"))
++		var efx: Dictionary = _fsm.mech.execution_skill(_fsm).get("executeFx", {}) as Dictionary
++		if over is Dictionary:
++			efx.merge(over as Dictionary, true)
++			print("executeFx over ", (over as Dictionary).keys())
++	var n: int = int(OS.get_environment("EXEC_FRAMES")) if OS.has_environment("EXEC_FRAMES") else frames
++	print(id, " cast ", _fsm.mech.try_execute(_fsm))
++	for f: int in range(n):
++		await process_frame
++		_snap(out, "%s_%03d" % [id, f])
++		if f < 40: print("POS ", f, " ", ha.position, " ", ea.position.x, " st ", _fsm.current_state)
++	print("END hp ", _fsm.enemy_hp, " state ", _fsm.current_state)
+diff -ruN -x '*.import' base/tools/rig/execute_shot.gd.uid game/tools/rig/execute_shot.gd.uid
+--- base/tools/rig/execute_shot.gd.uid	1970-01-01 07:00:00.000000000 +0700
++++ game/tools/rig/execute_shot.gd.uid	2026-12-19 23:29:38.327691871 +0700
+@@ -0,0 +1 @@
++uid://jsd2c7lf110r

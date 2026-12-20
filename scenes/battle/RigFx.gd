@@ -42,6 +42,7 @@ var _trail: Line2D
 var _trail_pts: Array[Vector2] = []
 var _ramp: String = ""
 var _pix: ImageTexture
+var _pixfire: RigPixFire = null     # rigs on an art-pixel grid (meta "grid") burn with pixel fire instead of the soft flames and sparks
 
 
 class _Seal extends Node2D:
@@ -140,6 +141,11 @@ func setup(owner_rig: CutoutRig) -> void:
 	_trail.z_index = 6
 	_trail.begin_cap_mode = Line2D.LINE_CAP_ROUND
 	add_child(_trail)
+	if rig.meta.has("grid"):
+		_pixfire = RigPixFire.new()
+		add_child(_pixfire)
+		_pixfire.setup(blade_joint, _tip, float(rig.meta["grid"]))
+		_glow.visible = false   # no soft glow round a pixel blade
 	_set_ramp("fire")
 
 
@@ -152,6 +158,11 @@ func apply(params: Dictionary, ramp: String, active: bool) -> void:
 	var heat: float = float(params.get("heat", 0.0))
 	_blade_mat.set_shader_parameter("heat", heat)
 	_glow.modulate.a = clampf(heat * float(params.get("glow", 0.55)), 0.0, 1.0)
+	if _pixfire != null:
+		_pixfire.flame = float(params.get("flame", 0.0))
+		_pixfire.embers = float(params.get("sparks", 0.0))
+		params = params.duplicate()
+		params.erase("flame"); params.erase("sparks")
 	_drive(_flames, float(params.get("flame", 0.0)), 80.0, 160.0, 9.0, 15.0, true)
 	_drive(_sparks, float(params.get("sparks", 0.0)), 70.0, 180.0, 3.0, 5.0, true)
 	_drive(_aura, float(params.get("aura", 0.0)), 25.0, 70.0, 5.0, 9.0, false)
@@ -210,6 +221,8 @@ func _set_ramp(ramp: String) -> void:
 	grad.colors = PackedColorArray([cols[5], cols[4], cols[3], cols[1], Color(cols[0], 0.0)])
 	for e: CPUParticles2D in [_flames, _sparks, _aura]:
 		e.color_ramp = grad
+	if _pixfire != null:
+		_pixfire.cols = cols
 	var cage := Gradient.new()   # a wall of fire: bright yellow at the root, orange body, dark red tips
 	cage.offsets = PackedFloat32Array([0.0, 0.25, 0.55, 0.85, 1.0])
 	cage.colors = PackedColorArray([cols[4], cols[3], cols[2], cols[1], Color(cols[0], 0.0)])

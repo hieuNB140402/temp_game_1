@@ -1,0 +1,187 @@
+{
+ "frames": [
+  {
+   "filename": "realm64_cleft 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 93,
+    "h": 123
+   },
+   "duration": 33
+  },
+  {
+   "filename": "realm64_cleft 1",
+   "frame": {
+    "x": 93,
+    "y": 0,
+    "w": 93,
+    "h": 123
+   },
+   "duration": 33
+  },
+  {
+   "filename": "realm64_cleft 2",
+   "frame": {
+    "x": 186,
+    "y": 0,
+    "w": 93,
+    "h": 123
+   },
+   "duration": 33
+  },
+  {
+   "filename": "realm64_cleft 3",
+   "frame": {
+    "x": 279,
+    "y": 0,
+    "w": 93,
+    "h": 123
+   },
+   "duration": 33
+  },
+  {
+   "filename": "realm64_cleft 4",
+   "frame": {
+    "x": 372,
+    "y": 0,
+    "w": 93,
+    "h": 123
+   },
+   "duration": 33
+  },
+  {
+   "filename": "realm64_cleft 5",
+   "frame": {
+    "x": 465,
+    "y": 0,
+    "w": 93,
+    "h": 123
+   },
+   "duration": 33
+  },
+  {
+   "filename": "realm64_cleft 6",
+   "frame": {
+    "x": 558,
+    "y": 0,
+    "w": 93,
+    "h": 123
+   },
+   "duration": 33
+  },
+  {
+   "filename": "realm64_cleft 7",
+   "frame": {
+    "x": 651,
+    "y": 0,
+    "w": 93,
+    "h": 123
+   },
+   "duration": 33
+  },
+  {
+   "filename": "realm64_cleft 8",
+   "frame": {
+    "x": 744,
+    "y": 0,
+    "w": 93,
+    "h": 123
+   },
+   "duration": 33
+  },
+  {
+   "filename": "realm64_cleft 9",
+   "frame": {
+    "x": 837,
+    "y": 0,
+    "w": 93,
+    "h": 123
+   },
+   "duration": 33
+  },
+  {
+   "filename": "realm64_cleft 10",
+   "frame": {
+    "x": 930,
+    "y": 0,
+    "w": 93,
+    "h": 123
+   },
+   "duration": 33
+  },
+  {
+   "filename": "realm64_cleft 11",
+   "frame": {
+    "x": 1023,
+    "y": 0,
+    "w": 93,
+    "h": 123
+   },
+   "duration": 33
+  },
+  {
+   "filename": "realm64_cleft 12",
+   "frame": {
+    "x": 1116,
+    "y": 0,
+    "w": 93,
+    "h": 123
+   },
+   "duration": 33
+  },
+  {
+   "filename": "realm64_cleft 13",
+   "frame": {
+    "x": 1209,
+    "y": 0,
+    "w": 93,
+    "h": 123
+   },
+   "duration": 33
+  },
+  {
+   "filename": "realm64_cleft 14",
+   "frame": {
+    "x": 1302,
+    "y": 0,
+    "w": 93,
+    "h": 123
+   },
+   "duration": 33
+  },
+  {
+   "filename": "realm64_cleft 15",
+   "frame": {
+    "x": 1395,
+    "y": 0,
+    "w": 93,
+    "h": 123
+   },
+   "duration": 33
+  },
+  {
+   "filename": "realm64_cleft 16",
+   "frame": {
+    "x": 1488,
+    "y": 0,
+    "w": 93,
+    "h": 123
+   },
+   "duration": 33
+  }
+ ],
+ "meta": {
+  "app": "art_src/hero_samurai64/fx",
+  "image": "sheet.png",
+  "size": {
+   "w": 1581,
+   "h": 123
+  },
+  "pivot": [
+   79,
+   117
+  ],
+  "loop": false
+ }
+}

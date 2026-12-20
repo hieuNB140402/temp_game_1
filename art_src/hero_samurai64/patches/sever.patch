@@ -1,0 +1,365 @@
+diff -ruN -x '*.import' base/scenes/battle/FxLayers.gd game/scenes/battle/FxLayers.gd
+--- base/scenes/battle/FxLayers.gd	2026-12-19 23:02:25.648630541 +0700
++++ game/scenes/battle/FxLayers.gd	2026-12-19 23:22:15.682299932 +0700
+@@ -5,7 +5,8 @@
+ ## anchor: enemy_chest | enemy_ground | hero_chest | hero_ground | blade_hand | blade_tip; dx / dy offset it; t = seconds from the start of the action; px, rot, flip, additive, z, speed as FxFlip.play;
+ ## to / to_dx / to_dy / travel carry the effect along a path. "drop": {vfx_id: [parts]} names the procedural parts of that skill (see KarmaVfxEx / KarmaVfxB) that the layers replace.
+ ## minStacks / maxStacks: the layer plays only when ctx "stacks" (the enemy's Nghiệp Hỏa at the start of the action) is in that range; behind "hero": drawn just behind
+-## ctx "hero_node" (z 0, in the arena) instead of over everything.
++## ctx "hero_node" (z 0, in the arena; "behindZ" sets another z, 1 = over the enemy but under a hero that stands in front of it) instead of over everything.
++## big: true / false = the layer plays only when ctx "big" is / is not set (Đoạn Hồn Trảm on a hurt enemy or with its Hỏa Ngục bonus).
+ 
+ const PATH: String = "res://data/karma_fx.json"
+ static var _data: Dictionary = {}
+@@ -46,7 +47,7 @@
+ 		var d: Dictionary = l as Dictionary
+ 		if bool(d.get("persistent", false)) or not FxFlip.available(str(d.get("fx", ""))):   # persistent layers are kept by KarmaAura (the body fire)
+ 			continue
+-		if not wanted(d, int(ctx.get("stacks", 0))):
++		if not wanted(d, int(ctx.get("stacks", 0))) or (d.has("big") and bool(d["big"]) != bool(ctx.get("big", false))):
+ 			continue
+ 		var at: Vector2 = _anchor(str(d.get("anchor", "enemy_chest")), ctx) + Vector2(float(d.get("dx", 0.0)), float(d.get("dy", 0.0)))
+ 		var opts: Dictionary = {"px": d.get("px", 4.0), "rot": d.get("rot", 0.0), "flip_x": d.get("flip", false), "additive": d.get("additive", false), "z": d.get("z", 34), "delay": d.get("t", 0.0), "speed": d.get("speed", 1.0), "loop": d.get("loop", false)}
+@@ -60,7 +61,7 @@
+ 		if str(d.get("behind", "")) == "hero" and hero_node is Node2D and is_instance_valid(hero_node):   # in the arena, just behind the hero
+ 			into = (hero_node as Node2D).get_parent()
+ 			opts["behind"] = hero_node
+-			opts["z"] = 0
++			opts["z"] = int(d.get("behindZ", 0))
+ 		FxFlip.play(into, str(d["fx"]), at, opts)
+ 
+ 
+diff -ruN -x '*.import' base/scenes/battle/KarmaVfxB.gd game/scenes/battle/KarmaVfxB.gd
+--- base/scenes/battle/KarmaVfxB.gd	2026-12-19 23:02:25.648247894 +0700
++++ game/scenes/battle/KarmaVfxB.gd	2026-12-19 23:22:32.926903998 +0700
+@@ -65,9 +65,13 @@
+ 
+ # ---------------------------------------------------------------- Đoạn Hồn Trảm: one clean cut, a hard stop, the line holds; the souls leave him upward, a spurt of fire per Nghiệp Hỏa along the cut
+ 
+-static func sever(host: Node, e: Vector2, stacks: int) -> void:
++static func sever(host: Node, e: Vector2, stacks: int, cfg: Dictionary = {}, big: bool = false) -> void:
+ 	if not is_instance_valid(host):
+ 		return
++	if FxLayers.dropped("vfx_karma_sever", "bursts"):   # the pixel cut (data/karma_fx.json) opens now: here only the hard stop, once it is full, and the shake
++		VfxKit.later(host, float(cfg.get("stopAt", 0.06)), VfxKit.hit_stop.bind(host, float(cfg.get("stop", 0.13)), 0.02))
++		VfxKit.shake(host, float(cfg.get("shakeBig" if big else "shake", 12.0)), 0.2)
++		return
+ 	var at: Vector2 = e + Vector2(-20.0, -130.0)
+ 	var fx: Node2D = VfxKit.root(host, at, 1.4, 33)
+ 	if not FxLayers.dropped("vfx_karma_sever", "line"):   # the pixelfx streak across him replaces the line
+diff -ruN -x '*.import' base/scenes/battle/KarmaVfxEx.gd game/scenes/battle/KarmaVfxEx.gd
+--- base/scenes/battle/KarmaVfxEx.gd	2026-12-19 23:02:25.648661126 +0700
++++ game/scenes/battle/KarmaVfxEx.gd	2026-12-19 23:22:32.926838826 +0700
+@@ -32,17 +32,29 @@
+ 	var stacks: int = int(aura.call("stacks")) if aura != null else 0
+ 	var h: Vector2 = actor.global_position
+ 	var e: Vector2 = enemy.global_position
+-	FxLayers.play(host, str(skill.get("vfxId", "")), {"hero": h, "enemy": e, "tip": KarmaVfx.blade_point(host, 1.0), "hand": KarmaVfx.blade_point(host, 0.12), "stacks": stacks, "hero_node": actor})   # pixelfx layers, when rendered
++	var big: bool = _big(aura, skill)
++	FxLayers.play(host, str(skill.get("vfxId", "")), {"hero": h, "enemy": e, "tip": KarmaVfx.blade_point(host, 1.0), "hand": KarmaVfx.blade_point(host, 0.12), "stacks": stacks, "hero_node": actor, "big": big})   # pixelfx layers, when rendered
+ 	match str(skill.get("vfxId", "")):
+ 		"vfx_karma_wave": VfxKit.later(host, float(skill.get("impactMs", 340)) / 1000.0 - 0.17, _wave.bind(host, h, e, int(skill.get("hits", 1))))
+ 		"vfx_karma_pyre": _pyre(host)
+ 		"vfx_karma_absorb": _absorb(host, h, e, stacks)
+ 		"vfx_karma_riposte": VfxKit.later(host, float(skill.get("impactMs", 340)) / 1000.0, _riposte.bind(host, e))   # on the blow
+ 		"vfx_karma_mark": KarmaVfxB.mark(host, h, e)
+-		"vfx_karma_sever": VfxKit.later(host, 0.38, KarmaVfxB.sever.bind(host, e, stacks))
++		"vfx_karma_sever": VfxKit.later(host, float(skill.get("impactMs", 380)) / 1000.0, KarmaVfxB.sever.bind(host, e, stacks, skill.get("severFx", {}) as Dictionary, big))   # the cut opens on the blow
+ 		"vfx_karma_realm": VfxKit.later(host, IMPACT, KarmaVfxB.realm.bind(host, h, e))
+ 
+ 
++## Đoạn Hồn Trảm's cut is drawn bigger (its "_big" layers) on an enemy that has lost at least severFx.bigLost of its HP, or when a bonus makes it
++## ignore the shield (Hỏa Ngục with 7+ stacks). False for every other skill.
++static func _big(aura: Node, skill: Dictionary) -> bool:
++	var lost: float = float((skill.get("severFx", {}) as Dictionary).get("bigLost", 0.0))
++	var fsm: BattleFSM = aura.get("fsm") as BattleFSM if aura != null else null
++	if lost <= 0.0 or fsm == null:
++		return false
++	var ctx: Dictionary = PlayerActionResolver.ctx(fsm)
++	return 1.0 - float(ctx["enemy_ratio"]) >= lost or (fsm.karma != null and bool(fsm.karma.plan(skill, ctx).get("ignoreShield", false)))
++
++
+ ## Self-only skills: BattleThemeHelper.play_self_cast calls this at the start of the action (KarmaVfx.play would run 0.58 s late).
+ static func start_self(actor: UnitActor, skill: Dictionary) -> void:
+ 	var host: Node = actor.get_parent().get_node_or_null("BattleJuiceController")
+diff -ruN -x '*.import' base/scenes/battle/SkillMotion.gd game/scenes/battle/SkillMotion.gd
+--- base/scenes/battle/SkillMotion.gd	2026-12-19 23:02:25.648670704 +0700
++++ game/scenes/battle/SkillMotion.gd	2026-12-19 23:09:49.751003438 +0700
+@@ -65,20 +65,29 @@
+ 
+ 
+ ## Crouch with the katana drawn back (the clip), then burst through the enemy and stop behind it; slide back home afterwards.
++## The skill's "pierce" block retimes it (s): at (he leaves, default 0.14), travel (default: arrives at the impact), hold (behind it, default 0.22),
++## vanish (Đoạn Hồn Trảm: he is hidden for the pass, too fast to see, and shown again behind the enemy).
+ static func _pierce(actor: UnitActor, enemy: UnitActor, skill: Dictionary) -> void:
+ 	actor.set_pose(str(skill.get("anim", "strike")))
+ 	var to_x: float = enemy.position.x + float(skill.get("behindPx", 150))
++	var pc: Dictionary = skill.get("pierce", {}) as Dictionary
++	var at: float = float(pc.get("at", 0.14))
++	var travel: float = float(pc.get("travel", IMPACT_SEC - at))
+ 	var tw: Tween = actor.create_tween()
+ 	actor.adopt_action_tween(tw)
+-	tw.tween_interval(0.14)
++	tw.tween_interval(at)
+ 	tw.tween_callback(actor.set.bind("z_index", 1))   # drawn in front of the enemy while he cuts through it
+-	if skill.has("dashGhost") or skill.has("dashFire"):   # the pixel rigs: afterimages and burning ground dropped along the way (DashTrail)
++	if bool(pc.get("vanish", false)):
++		tw.tween_callback(actor.visual_root.set_indexed.bind("modulate:a", 0.0))
++		tw.tween_property(actor, "position:x", to_x, travel)
++		tw.tween_callback(actor.visual_root.set_indexed.bind("modulate:a", 1.0))
++	elif skill.has("dashGhost") or skill.has("dashFire"):   # the pixel rigs: afterimages and burning ground dropped along the way (DashTrail)
+ 		var trail := DashTrail.new(actor, skill, enemy, to_x)
+-		tw.tween_method(trail.move, actor.position.x, to_x, IMPACT_SEC - 0.14).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
++		tw.tween_method(trail.move, actor.position.x, to_x, travel).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
+ 	else:
+ 		tw.tween_callback(actor.spawn_afterimage_trail.bind(5, 0.022, Color(1.0, 0.42, 0.12, 0.72)))
+-		tw.tween_property(actor, "position:x", to_x, IMPACT_SEC - 0.14).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
+-	tw.tween_interval(0.22)
++		tw.tween_property(actor, "position:x", to_x, travel).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
++	tw.tween_interval(float(pc.get("hold", 0.22)))
+ 	tw.tween_callback(actor.set.bind("z_index", 0))
+ 	tw.tween_callback(actor.return_to_home.bind(0.3))
+ 
+diff -ruN -x '*.import' base/data/audio.json game/data/audio.json
+--- base/data/audio.json	2026-12-19 23:02:25.647401624 +0700
++++ game/data/audio.json	2026-12-19 23:31:23.957237829 +0700
+@@ -702,19 +702,19 @@
+             "layers": [
+               {
+                 "key": "hs_sever_draw",
+-                "delayMs": 0
++                "delayMs": 180
+               },
+               {
+                 "key": "hs_sever_dash",
+-                "delayMs": 280
++                "delayMs": 340
+               },
+               {
+                 "key": "hs_sever_cut",
+-                "delayMs": 400
++                "delayMs": 785
+               },
+               {
+                 "key": "hs_sever_souls",
+-                "delayMs": 520
++                "delayMs": 830
+               }
+             ]
+           }
+diff -ruN -x '*.import' base/data/karma_fx.json game/data/karma_fx.json
+--- base/data/karma_fx.json	2026-12-19 23:02:25.647414961 +0700
++++ game/data/karma_fx.json	2026-12-19 23:28:59.430118021 +0700
+@@ -312,12 +312,83 @@
+   ],
+   "vfx_karma_sever": [
+    {
+-    "fx": "sever_cleave",
++    "fx": "sever64_glint",
++    "anchor": "hero_ground",
++    "dx": 5,
++    "dy": -114,
++    "t": 0.22,
++    "px": 4.963,
++    "z": 36
++   },
++   {
++    "fx": "sever64_pass",
++    "anchor": "hero_ground",
++    "dx": 34,
++    "dy": -100,
++    "t": 0.34,
++    "px": 4.963,
++    "z": 35
++   },
++   {
++    "fx": "sever64_hair",
++    "t": 0.39,
++    "anchor": "enemy_chest",
++    "dx": -1,
++    "dy": -26,
++    "px": 4.963,
++    "behind": "hero",
++    "behindZ": 1
++   },
++   {
++    "fx": "sever64_glint",
+     "anchor": "enemy_ground",
+-    "dx": -10,
+-    "t": 0.04,
+-    "px": 3.5,
+-    "z": 34
++    "dx": 105,
++    "dy": -112,
++    "t": 0.785,
++    "px": 4.963,
++    "z": 36
++   },
++   {
++    "fx": "sever64_cut",
++    "t": 0.8,
++    "big": false,
++    "anchor": "enemy_chest",
++    "dx": -1,
++    "dy": -26,
++    "px": 4.963,
++    "behind": "hero",
++    "behindZ": 1
++   },
++   {
++    "fx": "sever64_cut_big",
++    "t": 0.8,
++    "big": true,
++    "anchor": "enemy_chest",
++    "dx": -1,
++    "dy": -26,
++    "px": 4.963,
++    "behind": "hero",
++    "behindZ": 1
++   },
++   {
++    "fx": "sever64_soul",
++    "t": 0.83,
++    "big": false,
++    "z": 35,
++    "anchor": "enemy_chest",
++    "dx": -1,
++    "dy": -26,
++    "px": 4.963
++   },
++   {
++    "fx": "sever64_soul_big",
++    "t": 0.83,
++    "big": true,
++    "z": 35,
++    "anchor": "enemy_chest",
++    "dx": -1,
++    "dy": -26,
++    "px": 4.963
+    }
+   ],
+   "vfx_karma_rush": [
+@@ -368,7 +439,9 @@
+    "heal_motes"
+   ],
+   "vfx_karma_sever": [
+-   "line"
++   "line",
++   "bursts",
++   "flare"
+   ],
+   "vfx_karma_rush": [
+    "slash"
+diff -ruN -x '*.import' base/data/skills.json game/data/skills.json
+--- base/data/skills.json	2026-12-19 23:02:25.647424395 +0700
++++ game/data/skills.json	2026-12-19 23:22:32.926976496 +0700
+@@ -389,6 +389,10 @@
+       "info": "Theo HP mất & NH | Tàn Tro",
+       "anim": "skill_sever",
+       "motion": "pierce",
++      "impactMs": 800,
++      "behindPx": 110,
++      "pierce": {"at": 0.34, "travel": 0.05, "hold": 0.62, "vanish": true},
++      "severFx": {"bigLost": 0.5, "stopAt": 0.065, "stop": 0.13, "shake": 12.0, "shakeBig": 18.0},
+       "vfxId": "vfx_karma_sever"
+     },
+     {
+diff -ruN -x '*.import' base/tools/audio/samurai_cues.json game/tools/audio/samurai_cues.json
+--- base/tools/audio/samurai_cues.json	2026-12-19 23:02:25.650307660 +0700
++++ game/tools/audio/samurai_cues.json	2026-12-19 23:31:23.957483225 +0700
+@@ -446,10 +446,10 @@
+    "skill": "sk_karma_sever",
+    "event": "start",
+    "delays": [
+-    0
++    180
+    ],
+    "priority": 2,
+-   "moment": "Kiếm dựng trước mặt, khoảng lặng",
++   "moment": "Thế iai tĩnh lặng, rút kiếm chậm theo đường vỏ, ánh lạnh trên thép",
+    "length": "0.3 s",
+    "feel": "hơi nín, kim loại rất nhẹ",
+    "volumeDb": 0.0,
+@@ -460,10 +460,10 @@
+    "skill": "sk_karma_sever",
+    "event": "start",
+    "delays": [
+-    280
++    340
+    ],
+    "priority": 2,
+-   "moment": "Lướt qua địch",
++   "moment": "Biến mất, lướt xuyên qua địch (chỉ một vệt thẳng)",
+    "length": "0.2 s",
+    "feel": "vụt, gió",
+    "volumeDb": 0.0,
+@@ -474,10 +474,10 @@
+    "skill": "sk_karma_sever",
+    "event": "start",
+    "delays": [
+-    400
++    785
+    ],
+    "priority": 1,
+-   "moment": "Nhát bổ xuyên người, tia sáng trắng",
++   "moment": "Cạch: kiếm vào vỏ, vết chém trắng xanh mở trên người địch",
+    "length": "0.5 s",
+    "feel": "một nhát cắt thật sạch, cao, kèm tiếng 'ting' sáng, rồi im",
+    "volumeDb": 1.0,
+@@ -488,10 +488,10 @@
+    "skill": "sk_karma_sever",
+    "event": "start",
+    "delays": [
+-    520
++    830
+    ],
+    "priority": 2,
+-   "moment": "Linh hồn bay lên, khói tím dưới sàn",
++   "moment": "Hồn lửa lạnh bị xé ra khỏi vết chém, bay lên",
+    "length": "1.0 s",
+    "feel": "thì thầm, gió nhẹ, hơi ma mị",
+    "volumeDb": 0.0,
+diff -ruN -x '*.import' base/tools/rig/sever_shot.gd game/tools/rig/sever_shot.gd
+--- base/tools/rig/sever_shot.gd	1970-01-01 07:00:00.000000000 +0700
++++ game/tools/rig/sever_shot.gd	2026-12-19 23:25:06.986452341 +0700
+@@ -0,0 +1,35 @@
++extends "res://tools/rig/shogun_shot.gd"
++## shogun_shot.gd's skill mode for Đoạn Hồn Trảm: the same command line, with the enemy hurt and Nghiệp Hỏa on it, so the cut that grows
++## with the HP it has lost shows. Environment: SEVER_HP (default 1.0) = the enemy's HP share before the cast, SEVER_STACKS (default 3) =
++## stacks put on the enemy, SEVER_STANCE (ASH, INFERNO, PURGATORY) = his stance before the cast, SEVER_FRAMES (default 60) = frames recorded,
++## SEVER_MAXHP (default 1) = the enemy's max HP multiplied, so a hurt enemy lives through the cut in the demo.
++
++
++func _heal() -> void:
++	_fsm.player_hp = _fsm.player_max_hp
++	root.get_node("EventBus").emit_signal("unit_hp_changed", true, _fsm.player_hp, _fsm.player_max_hp)
++	var share: float = float(OS.get_environment("SEVER_HP")) if OS.has_environment("SEVER_HP") else 1.0
++	if OS.has_environment("SEVER_MAXHP") and not has_meta("maxed"):
++		set_meta("maxed", true)
++		_fsm.enemy_max_hp = roundi(float(_fsm.enemy_max_hp) * float(OS.get_environment("SEVER_MAXHP")))
++	_fsm.enemy_hp = maxi(1, roundi(float(_fsm.enemy_max_hp) * share))
++	root.get_node("EventBus").emit_signal("unit_hp_changed", false, _fsm.enemy_hp, _fsm.enemy_max_hp)
++
++
++func _skill(out: String, id: String, frames: int) -> void:
++	_heal()
++	for i: int in range(50): await process_frame   # the HP set above floats its own number: let it go before the cast
++	var k: KarmaCombat = _fsm.karma
++	if k != null:
++		k.stacks = clampi(int(OS.get_environment("SEVER_STACKS")) if OS.has_environment("SEVER_STACKS") else 3, 0, k.max_stacks())
++		var st: String = OS.get_environment("SEVER_STANCE")
++		if st != "" and KarmaCombat.NAMES.has(st):
++			k.stance = KarmaCombat.NAMES.find(st) as KarmaCombat.Stance
++		k.notify()
++		print("stacks on the enemy ", k.stacks, " stance ", k.stance, " enemy hp ", _fsm.enemy_hp, "/", _fsm.enemy_max_hp)
++	var ha: Node2D = _hud.get("hero_actor") as Node2D
++	var ea: Node2D = _hud.get("enemy_actor") as Node2D
++	print("hero at ", ha.global_position, " enemy at ", ea.global_position)
++	var n: int = int(OS.get_environment("SEVER_FRAMES")) if OS.has_environment("SEVER_FRAMES") else frames
++	await super(out, id, n)
++	print("after: enemy hp ", _fsm.enemy_hp, "/", _fsm.enemy_max_hp, " stance ", k.stance if k != null else -1)
+diff -ruN -x '*.import' base/tools/rig/sever_shot.gd.uid game/tools/rig/sever_shot.gd.uid
+--- base/tools/rig/sever_shot.gd.uid	1970-01-01 07:00:00.000000000 +0700
++++ game/tools/rig/sever_shot.gd.uid	2026-12-19 23:10:35.213102432 +0700
+@@ -0,0 +1 @@
++uid://cud3klxiaqfnp

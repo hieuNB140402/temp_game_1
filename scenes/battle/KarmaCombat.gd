@@ -265,7 +265,7 @@ func consume_extra_action() -> bool:
 
 
 func snapshot() -> Dictionary:
-	return {"stance": int(stance), "stance_name": stance_name(), "stacks": stacks, "mark_turns": mark_turns, "shield": shield, "realm_turns": realm_turns, "brittle_turns": brittle_turns, "body_turns": body_turns, "counter_last": counter_last, "last_blast": last_blast}
+	return {"stance": int(stance), "stance_name": stance_name(), "stacks": stacks, "mark_turns": mark_turns, "shield": shield, "realm_turns": realm_turns, "brittle_turns": brittle_turns, "body_turns": body_turns, "counter_last": counter_last, "last_blast": last_blast, "extra_ready": extra_ready}
 
 
 func notify(is_reset: bool = false) -> void:   # `reset` marks a new enemy: listeners (sounds) must not treat the stance / shield going back as a change

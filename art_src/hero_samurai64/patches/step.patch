@@ -1,0 +1,447 @@
+diff -ruN -x '*.import' demo_shogun/scenes/battle/KarmaVfx.gd ag_step/game/scenes/battle/KarmaVfx.gd
+--- demo_shogun/scenes/battle/KarmaVfx.gd	2026-12-19 21:24:57.665845223 +0700
++++ ag_step/game/scenes/battle/KarmaVfx.gd	2026-12-19 22:07:22.532774368 +0700
+@@ -218,9 +218,13 @@
+ 	VfxKit.shake(host, 6.0, 0.14)
+ 
+ 
+-# ---------------------------------------------------------------- U Minh Bộ: the stab from behind sets every Nghiệp Hỏa off, one column of fire per stack
++# ---------------------------------------------------------------- U Minh Bộ: the stab from behind sets every Nghiệp Hỏa off, one eruption per stack (StepFx; this burst without its sheets)
+ 
+ static func _step(host: Node, e: Vector2, e_ground: Vector2, stacks: int) -> void:
++	if FxLayers.dropped("vfx_karma_step", "burst") and StepFx.blast(host, e_ground, stacks):   # the pixel thrust (a data layer) and one eruption per stack
++		VfxKit.shake(host, 10.0, 0.14)
++		VfxKit.hit_stop(host, 0.07, 0.04)
++		return
+ 	var n: int = clampi(stacks, 1, 9)
+ 	var fx: Node2D = VfxKit.root(host, e_ground, 1.5)
+ 	VfxKit.slash(fx, Vector2(150, -140), Vector2(-90, -138), WHITE_HOT, 20.0, 0.22)   # the stab, from behind
+diff -ruN -x '*.import' demo_shogun/scenes/battle/SkillMotion.gd ag_step/game/scenes/battle/SkillMotion.gd
+--- demo_shogun/scenes/battle/SkillMotion.gd	2026-12-19 21:39:42.444300569 +0700
++++ ag_step/game/scenes/battle/SkillMotion.gd	2026-12-19 22:14:03.587459673 +0700
+@@ -14,7 +14,7 @@
+ 		"stay": _stay(actor, str(skill.get("anim", "strike")), float(skill.get("stayMs", 850)) / 1000.0)
+ 		"lunge": _lunge(actor, enemy, str(skill.get("anim", "strike")))
+ 		"pierce": _pierce(actor, enemy, skill)
+-		"shadow_step": _shadow_step(actor, enemy, str(skill.get("anim", "strike")), stay_behind)
++		"shadow_step": _shadow_step(actor, enemy, skill, stay_behind)
+ 		"execute": _execute(actor, enemy, str(skill.get("anim", "strike")))
+ 		_: actor.play_attack_dash(enemy.position.x, false, str(skill.get("anim", "strike")))
+ 
+@@ -72,59 +72,101 @@
+ 	tw.tween_callback(actor.return_to_home.bind(0.3))
+ 
+ 
+-## Crouch, vanish in dark smoke, reappear behind the enemy facing it (the sprite is flipped), stab; vanish again and come back home.
+-## stay_behind: the enemy answers at once (EnemyMoves reaction), so he stays there; shadow_home takes him back when it is over.
+-static func _shadow_step(actor: UnitActor, enemy: UnitActor, clip: String, stay_behind: bool = false) -> void:
+-	actor.set_pose(clip)
++## Crouch, sink into the shadow, climb out of it behind the enemy facing it (the sprite is flipped), stab; back into the shadow and out of it at home.
++## Times from the skill's "shadowStep" (s from the action start: vanish, appear, leave, home; secs = one dissolve, lead = the shadow opens that long
++## before he goes into it or comes out of it) and "behindPx"; StepFx draws the shadow and the dissolve (the old smoke when its sheets are not there).
++## stay_behind: the enemy answers at once (EnemyMoves reaction), so he stays there and sheathes; shadow_home takes him back when it is over.
++static func _shadow_step(actor: UnitActor, enemy: UnitActor, skill: Dictionary, stay_behind: bool = false) -> void:
++	actor.set_pose(str(skill.get("anim", "strike")))
++	var st: Dictionary = skill.get("shadowStep", {}) as Dictionary
++	var secs: float = float(st.get("secs", 0.07))
++	var lead: float = float(st.get("lead", 0.0))
+ 	var home_x: float = actor.position.x
+ 	var face: float = absf(actor.visual_root.scale.x)
+-	var tw: Tween = actor.create_tween()
+-	actor.adopt_action_tween(tw)
+-	tw.tween_interval(0.12)
+-	tw.tween_callback(_smoke.bind(actor))
+-	tw.tween_property(actor.visual_root, "modulate:a", 0.0, 0.07)
+-	tw.tween_callback(func() -> void:
+-		actor.position.x = enemy.position.x + 150.0
+-		actor.visual_root.scale.x = -face)
+-	tw.tween_interval(0.06)
+-	tw.tween_callback(_smoke.bind(actor))
+-	tw.tween_property(actor.visual_root, "modulate:a", 1.0, 0.04)
+-	tw.tween_interval(IMPACT_SEC - 0.29 + 0.22)
++	var to_x: float = enemy.position.x + float(skill.get("behindPx", 150))
++	var off: float = actor.global_position.x - actor.position.x
++	var y: float = actor.global_position.y
++	var ev: Array = [
++		[float(st.get("vanish", 0.12)) - lead, _shadow_at.bind(actor, Vector2(home_x + off, y), st)],
++		[float(st.get("vanish", 0.12)), _go.bind(actor, true, secs, st)],
++		[float(st.get("vanish", 0.12)) + secs, func() -> void:
++			actor.visual_root.modulate.a = 0.0
++			actor.position.x = to_x
++			actor.visual_root.scale.x = -face
++			actor.z_index = 1],   # drawn over the enemy while he stabs it
++		[float(st.get("appear", 0.25)) - lead, _shadow_at.bind(actor, Vector2(to_x + off, y), st)],
++		[float(st.get("appear", 0.25)), _go.bind(actor, false, secs, st)]]
+ 	if stay_behind:
+-		tw.tween_callback(actor.set_pose.bind("idle"))
+ 		actor.set_meta("shadow_home", [home_x, face])
+-		return
+-	tw.tween_property(actor.visual_root, "modulate:a", 0.0, 0.06)
+-	tw.tween_callback(func() -> void:
+-		actor.position.x = home_x
+-		actor.visual_root.scale.x = face
+-		actor.set_pose("idle"))
+-	tw.tween_property(actor.visual_root, "modulate:a", 1.0, 0.1)
++		ev.append([float(st.get("sheathed", 0.9)), actor.set_pose.bind("idle")])
++	else:
++		var leave: float = float(st.get("leave", 0.56))
++		ev.append([leave, _shadow_at.bind(actor, Vector2(to_x + off, y), st)])
++		ev.append([leave, _go.bind(actor, true, secs, st)])
++		ev.append([leave + secs, _arrive.bind(actor, home_x, face)])
++		ev.append([float(st.get("home", 0.66)) - lead, _shadow_at.bind(actor, Vector2(home_x + off, y), st)])
++		ev.append([float(st.get("home", 0.66)), _go.bind(actor, false, secs, st)])
++	ev.sort_custom(func(a: Array, b: Array) -> bool: return float(a[0]) < float(b[0]))
++	var tw: Tween = actor.create_tween()
++	actor.adopt_action_tween(tw)
++	var now: float = 0.0
++	for e: Array in ev:
++		if float(e[0]) > now:
++			tw.tween_interval(float(e[0]) - now)
++			now = float(e[0])
++		tw.tween_callback(e[1] as Callable)
+ 
+ 
+-## Back from behind the enemy after a reaction: vanish in smoke, reappear at home facing it again.
++## Back from behind the enemy after a reaction: into the shadow, out of it at home facing it again.
+ static func shadow_home(actor: UnitActor) -> void:
+ 	if not actor.has_meta("shadow_home"):
+ 		return
+ 	var back: Array = actor.get_meta("shadow_home") as Array
+ 	actor.remove_meta("shadow_home")
++	var st: Dictionary = StepFx.cfg("shadowStep")
++	var secs: float = float(st.get("secs", 0.06))
++	var gap: float = maxf(secs, float(st.get("home", 0.66)) - float(st.get("leave", 0.56)))
++	var off: float = actor.global_position.x - actor.position.x
+ 	var tw: Tween = actor.create_tween()
+ 	actor.adopt_action_tween(tw)
+-	tw.tween_callback(_smoke.bind(actor))
+-	tw.tween_property(actor.visual_root, "modulate:a", 0.0, 0.06)
+-	tw.tween_callback(func() -> void:
+-		actor.position.x = float(back[0])
+-		actor.visual_root.scale.x = float(back[1])
+-		actor.set_pose("idle"))
+-	tw.tween_callback(_smoke.bind(actor))
+-	tw.tween_property(actor.visual_root, "modulate:a", 1.0, 0.1)
++	tw.tween_callback(_shadow_at.bind(actor, actor.global_position, st))
++	tw.tween_callback(_go.bind(actor, true, secs, st))
++	tw.tween_interval(secs)
++	tw.tween_callback(_arrive.bind(actor, float(back[0]), float(back[1])))
++	tw.tween_callback(_shadow_at.bind(actor, Vector2(float(back[0]) + off, actor.global_position.y), st))
++	tw.tween_interval(gap - secs)
++	tw.tween_callback(_go.bind(actor, false, secs, st))
++
+ 
++static func _arrive(actor: UnitActor, x: float, face: float) -> void:
++	actor.visual_root.modulate.a = 0.0
++	actor.position.x = x
++	actor.visual_root.scale.x = face
++	actor.z_index = 0
++	actor.set_pose("idle")
+ 
+-## He comes apart into dark smoke and red embers where he vanishes, and gathers out of the same where he appears.
+-static func _smoke(actor: UnitActor) -> void:
++
++static func _shadow_at(actor: UnitActor, ground: Vector2, st: Dictionary) -> void:
+ 	if not is_instance_valid(actor):
+ 		return
+-	var fx: Node2D = VfxKit.root(actor.get_parent(), actor.global_position, 0.9, 31)
++	if StepFx.pixel():
++		StepFx.shadow(actor, ground, st)
++	else:
++		_smoke(actor, ground)
++
++
++static func _go(actor: UnitActor, out: bool, secs: float, st: Dictionary) -> void:
++	if not is_instance_valid(actor):
++		return
++	if StepFx.pixel():
++		StepFx.dissolve(actor, out, secs, st)
++	else:
++		actor.create_tween().tween_property(actor.visual_root, "modulate:a", 0.0 if out else 1.0, secs)
++
++
++## Without the pixel sheets: dark smoke and red embers where he vanishes, and where he appears.
++static func _smoke(actor: UnitActor, at: Vector2) -> void:
++	var fx: Node2D = VfxKit.root(actor.get_parent(), at, 0.9, 31)
+ 	KarmaVfx.burst(fx, Vector2(0, -90), 28, Vector2(40.0, 190.0), 0.8, Vector2(5.0, 10.0), [Color(0.62, 0.1, 0.1), Color(0.3, 0.05, 0.07), Color(0.08, 0.02, 0.03, 0.0)], Vector2.UP, 150.0, Vector2(0.0, -30.0), Vector2(24.0, 70.0), 0.85)
+ 	KarmaVfx.burst(fx, Vector2(0, -90), 12, Vector2(80.0, 260.0), 0.7, Vector2(3.0, 5.0), [Color(1.0, 0.7, 0.3), Color(1.0, 0.3, 0.1), Color(0.3, 0.03, 0.03, 0.0)], Vector2.UP, 150.0, Vector2(0.0, 40.0), Vector2(20.0, 60.0), 0.9)
+ 	VfxKit.flare(fx, Vector2(0, -90), Color(0.9, 0.25, 0.2), 120.0, 0.24)
+diff -ruN -x '*.import' demo_shogun/scenes/battle/StepFx.gd ag_step/game/scenes/battle/StepFx.gd
+--- demo_shogun/scenes/battle/StepFx.gd	1970-01-01 07:00:00.000000000 +0700
++++ ag_step/game/scenes/battle/StepFx.gd	2026-12-19 22:19:24.931455620 +0700
+@@ -0,0 +1,137 @@
++class_name StepFx
++extends RefCounted
++## U Minh Bộ's own pixel effects (sheets from art_src/hero_samurai64/fx/make_step_fx.py, numbers in data/skills.json sk_karma_step):
++## "shadowStep": the hero comes apart into a pool of netherworld shadow and climbs out of another (SkillMotion._shadow_step times it); his rig view
++## goes to a flat shadow with a red rim and drops out art-pixel cell by cell from the feet up, in steps (binary alpha, no fade).
++## "stepBlast": the Nghiệp Hỏa he sets off (KarmaVfx._step at the impact): a karma flame lights on the enemy for every stack, then they go off one
++## after another, each a crack torn open with fire bursting out of it; from 6 stacks (the bonus) the last one blows the biggest.
++
++const SKILL: String = "sk_karma_step"
++const DISSOLVE_CODE: String = """shader_type canvas_item;
++uniform float fade = 0.0;
++uniform float dark = 0.0;
++uniform vec4 shade : source_color = vec4(0.09, 0.03, 0.08, 1.0);
++uniform vec4 rim : source_color = vec4(0.66, 0.10, 0.09, 1.0);
++uniform float grid = 6.0;
++uniform float top = 0.30;
++uniform float bottom = 0.71;
++float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
++float keep(sampler2D tex, vec2 uv, vec2 cells) {
++	vec2 cp = floor(uv * cells);
++	float yn = clamp((bottom - (cp.y + 0.5) / cells.y) / max(0.01, bottom - top), 0.0, 1.0);
++	return step(0.5, texture(tex, uv).a) * step(fade * 1.1 - 0.05, yn * 0.6 + hash(cp) * 0.4);
++}
++void fragment() {
++	vec2 d = TEXTURE_PIXEL_SIZE * grid;
++	vec2 cells = 1.0 / d;
++	float k = keep(TEXTURE, UV, cells);
++	float inner = keep(TEXTURE, UV + vec2(d.x, 0.0), cells) * keep(TEXTURE, UV - vec2(d.x, 0.0), cells) * keep(TEXTURE, UV + vec2(0.0, d.y), cells) * keep(TEXTURE, UV - vec2(0.0, d.y), cells);
++	vec3 col = mix(COLOR.rgb, shade.rgb, dark);
++	if (dark > 0.5 && inner < 0.5) col = rim.rgb;
++	COLOR = vec4(col, k * COLOR.a);
++}"""
++const OUT_STEPS: Array = [[0.45, 0.0], [1.0, 0.0], [1.0, 0.3], [1.0, 0.58], [1.0, 0.84]]   # [dark, fade] in turn: shadow first, then the cells go
++const IN_STEPS: Array = [[1.0, 0.84], [1.0, 0.58], [1.0, 0.3], [1.0, 0.0], [0.45, 0.0]]
++static var _shader: Shader = null
++
++
++## The skill's block of numbers (data/skills.json).
++static func cfg(key: String) -> Dictionary:
++	var dm: Node = (Engine.get_main_loop() as SceneTree).root.get_node_or_null("DataManager")
++	var s: Dictionary = dm.call("get_skill", SKILL) as Dictionary if dm != null else {}
++	return s.get(key, {}) as Dictionary
++
++
++## True when the pixel sheets are there (data/karma_fx.json drops the procedural smoke for them).
++static func pixel() -> bool:
++	return FxLayers.dropped("vfx_karma_step", "smoke") and FxFlip.available(str(cfg("shadowStep").get("fx", "")))
++
++
++## The pool of shadow and its smoke at `ground` (world): where he sinks in, or where he is about to climb out. Drawn just behind him, so the
++## wisps rise round him without hiding him.
++static func shadow(actor: UnitActor, ground: Vector2, st: Dictionary) -> void:
++	if actor.get_parent() != null:
++		FxFlip.play(actor.get_parent(), str(st.get("fx", "")), ground + Vector2(0.0, float(st.get("dy", 4.0))),
++			{"px": st.get("px", 4.963), "z": st.get("z", 0), "behind": actor, "flip_x": randf() < 0.5})
++
++
++## Steps him into the shadow (out) or out of it over `secs`. Without a rig he is faded instead.
++static func dissolve(actor: UnitActor, out: bool, secs: float, st: Dictionary) -> void:
++	var rv: RigView = actor.rig_view()
++	if rv == null:
++		var fw: Tween = actor.create_tween()
++		fw.tween_property(actor.visual_root, "modulate:a", 0.0 if out else 1.0, secs)
++		return
++	if _shader == null:
++		_shader = Shader.new()
++		_shader.code = DISSOLVE_CODE
++	if rv.view.has_meta("step_tw"):
++		var old: Tween = rv.view.get_meta("step_tw") as Tween
++		if old != null and old.is_valid():
++			old.kill()
++	if not rv.view.has_meta("step_mat"):
++		rv.view.set_meta("step_mat", rv.view.material)
++	var mat := ShaderMaterial.new()
++	mat.shader = _shader
++	mat.set_shader_parameter("grid", float(rv.rig.meta.get("grid", 6)))
++	mat.set_shader_parameter("shade", _col(st.get("shade", [0.09, 0.03, 0.08])))
++	mat.set_shader_parameter("rim", _col(st.get("rim", [0.66, 0.10, 0.09])))
++	rv.view.material = mat
++	actor.visual_root.modulate.a = 1.0
++	var steps: Array = OUT_STEPS if out else IN_STEPS
++	_step_to(0.0, mat, steps)
++	var tw: Tween = rv.create_tween().set_ignore_time_scale(true)   # a hit-stop must not hold him half in the shadow
++	rv.view.set_meta("step_tw", tw)
++	tw.tween_method(_step_to.bind(mat, steps), 0.0, 0.999, secs)   # by time, so a slow frame skips a step instead of stretching the dissolve
++	tw.tween_callback(_done.bind(actor, rv, out))
++
++
++static func _step_to(p: float, mat: ShaderMaterial, steps: Array) -> void:
++	var s: Array = steps[clampi(int(p * float(steps.size())), 0, steps.size() - 1)] as Array
++	mat.set_shader_parameter("dark", float(s[0]))
++	mat.set_shader_parameter("fade", float(s[1]))
++
++
++static func _done(actor: UnitActor, rv: RigView, out: bool) -> void:
++	if not is_instance_valid(rv):
++		return
++	if out and is_instance_valid(actor):
++		actor.visual_root.modulate.a = 0.0
++	rv.view.material = rv.view.get_meta("step_mat") as Material
++	rv.view.remove_meta("step_mat")
++	rv.view.remove_meta("step_tw")
++
++
++## The blast at the impact: `stacks` karma flames, then one eruption per stack along stepBlast.points (offsets from the enemy's feet); from
++## bigFrom stacks the last one is the big one on the body's middle. Returns false when the sheets are not there (KarmaVfx draws its own burst then).
++static func blast(host: Node, e_ground: Vector2, stacks: int) -> bool:
++	var b: Dictionary = cfg("stepBlast")
++	var fx: Array = b.get("fx", []) as Array
++	if fx.is_empty() or not FxFlip.available(str(fx[0])):
++		return false
++	var n: int = clampi(stacks, 0, 9)
++	var pts: Array = b.get("points", [[-30, -175]]) as Array
++	var px: float = float(b.get("px", 4.963))
++	var first: float = float(b.get("first", 0.1))
++	var every: float = minf(float(b.get("every", 0.065)), float(b.get("span", 0.45)) / maxf(1.0, float(n - 1)))
++	for i: int in range(n):
++		var last: bool = i == n - 1 and n >= int(b.get("bigFrom", 6))   # the big one tells the bonus (from 6 stacks: AP back and a mark)
++		var at: Vector2 = e_ground + (_v2(b.get("center", [-30, -175])) if last else _v2(pts[i % pts.size()]))
++		var t: float = first + every * float(i)
++		var lit: float = float(b.get("light", 0.016)) * float(i)   # the karma flames light one after another, quickly: the count reads first
++		FxFlip.play(host, str(b.get("brand", "")), at + Vector2(0.0, -4.0), {"px": px, "z": 35, "loop": true, "delay": lit, "life": t - lit})
++		FxFlip.play(host, str(b.get("big", fx[0])) if last else str(fx[i % fx.size()]), at, {"px": px, "z": 36, "delay": t, "flip_x": i % 2 == 1})
++		VfxKit.later(host, t, VfxKit.shake.bind(host, 18.0 if last else 5.0 + 1.2 * float(i), 0.16 if last else 0.08))
++		if last:
++			VfxKit.later(host, t, VfxKit.hit_stop.bind(host, 0.06, 0.05))
++	return true
++
++
++static func _v2(a: Variant) -> Vector2:
++	var v: Array = a as Array
++	return Vector2(float(v[0]), float(v[1]))
++
++
++static func _col(a: Variant) -> Color:
++	var v: Array = a as Array
++	return Color(float(v[0]), float(v[1]), float(v[2]), float(v[3]) if v.size() > 3 else 1.0)
+diff -ruN -x '*.import' demo_shogun/scenes/battle/StepFx.gd.uid ag_step/game/scenes/battle/StepFx.gd.uid
+--- demo_shogun/scenes/battle/StepFx.gd.uid	1970-01-01 07:00:00.000000000 +0700
++++ ag_step/game/scenes/battle/StepFx.gd.uid	2026-12-19 22:08:32.910419192 +0700
+@@ -0,0 +1 @@
++uid://dsqq3bee6pi0t
+diff -ruN -x '*.import' demo_shogun/data/audio.json ag_step/game/data/audio.json
+--- demo_shogun/data/audio.json	2026-12-18 09:18:59.945933955 +0700
++++ ag_step/game/data/audio.json	2026-12-19 22:28:07.615707523 +0700
+@@ -684,15 +684,15 @@
+             "layers": [
+               {
+                 "key": "hs_step_vanish",
+-                "delayMs": 0
++                "delayMs": 90
+               },
+               {
+                 "key": "hs_step_stab",
+-                "delayMs": 340
++                "delayMs": 430
+               },
+               {
+                 "key": "hs_step_burst",
+-                "delayMs": 360
++                "delayMs": 510
+               }
+             ]
+           }
+diff -ruN -x '*.import' demo_shogun/data/karma_fx.json ag_step/game/data/karma_fx.json
+--- demo_shogun/data/karma_fx.json	2026-12-19 21:39:06.320063064 +0700
++++ ag_step/game/data/karma_fx.json	2026-12-19 22:52:41.618621633 +0700
+@@ -178,6 +178,17 @@
+     "px": 4.963,
+     "z": 35
+    }
++  ],
++  "vfx_karma_step": [
++   {
++    "fx": "step64_stab",
++    "anchor": "enemy_ground",
++    "dx": -49.5,
++    "dy": -146.9,
++    "t": 0.425,
++    "px": 4.963,
++    "z": 35
++   }
+   ]
+  },
+  "drop": {
+@@ -209,6 +220,10 @@
+   ],
+   "vfx_karma_rush": [
+    "slash"
++  ],
++  "vfx_karma_step": [
++   "smoke",
++   "burst"
+   ]
+  }
+ }
+\ No newline at end of file
+diff -ruN -x '*.import' demo_shogun/data/skills.json ag_step/game/data/skills.json
+--- demo_shogun/data/skills.json	2026-12-19 21:46:59.099291692 +0700
++++ ag_step/game/data/skills.json	2026-12-19 22:52:41.618375257 +0700
+@@ -347,7 +347,11 @@
+       "info": "Nổ NH | Tàn Tro",
+       "anim": "skill_step",
+       "motion": "shadow_step",
+-      "vfxId": "vfx_karma_step"
++      "vfxId": "vfx_karma_step",
++      "impactMs": 450,
++      "behindPx": 150,
++      "shadowStep": {"vanish": 0.14, "appear": 0.25, "leave": 0.69, "home": 0.81, "secs": 0.07, "lead": 0.07, "sheathed": 0.93, "fx": "step64_shadow", "px": 4.963, "dy": 4, "z": 0, "shade": [0.09, 0.03, 0.08], "rim": [0.66, 0.1, 0.09]},
++      "stepBlast": {"brand": "step64_brand", "fx": ["step64_burst_a", "step64_burst_b", "step64_burst_c"], "big": "step64_burst_big", "bigFrom": 6, "px": 4.963, "first": 0.08, "every": 0.065, "span": 0.42, "light": 0.016, "center": [-35, -185], "points": [[-75, -160], [10, -230], [-70, -265], [-20, -95], [40, -150], [-100, -205], [-30, -305], [-50, -45]]}
+     },
+     {
+       "id": "sk_karma_sever",
+Binary files demo_shogun/tools/audio/__pycache__/wire_cues.cpython-314.pyc and ag_step/game/tools/audio/__pycache__/wire_cues.cpython-314.pyc differ
+diff -ruN -x '*.import' demo_shogun/tools/audio/samurai_cues.json ag_step/game/tools/audio/samurai_cues.json
+--- demo_shogun/tools/audio/samurai_cues.json	2026-12-16 19:12:43.537946150 +0700
++++ ag_step/game/tools/audio/samurai_cues.json	2026-12-19 22:28:07.615837528 +0700
+@@ -404,7 +404,7 @@
+    "skill": "sk_karma_step",
+    "event": "start",
+    "delays": [
+-    0
++    90
+    ],
+    "priority": 1,
+    "moment": "Nhân vật tan thành khói đen",
+@@ -418,7 +418,7 @@
+    "skill": "sk_karma_step",
+    "event": "start",
+    "delays": [
+-    340
++    430
+    ],
+    "priority": 1,
+    "moment": "Đâm từ sau lưng",
+@@ -432,7 +432,7 @@
+    "skill": "sk_karma_step",
+    "event": "start",
+    "delays": [
+-    360
++    510
+    ],
+    "priority": 1,
+    "moment": "Nghiệp Hỏa phun ra từ vết thương",
+diff -ruN -x '*.import' demo_shogun/tools/rig/step_shot.gd ag_step/game/tools/rig/step_shot.gd
+--- demo_shogun/tools/rig/step_shot.gd	1970-01-01 07:00:00.000000000 +0700
++++ ag_step/game/tools/rig/step_shot.gd	2026-12-19 22:02:42.489570465 +0700
+@@ -0,0 +1,22 @@
++extends "res://tools/rig/shogun_shot.gd"
++## shogun_shot.gd's skill mode with Nghiệp Hỏa already on the enemy (U Minh Bộ blasts them): the same command line, plus the environment
++## STEP_STACKS (default 6) = the stacks put on the enemy before the cast, STEP_FRAMES (default 60) = frames recorded,
++## STEP_NO_REACT=1 = the enemy does not answer at once (Malvok's tail reacts to U Minh Bộ), so he steps home through the shadow.
++
++
++func _skill(out: String, id: String, frames: int) -> void:
++	var k: KarmaCombat = _fsm.karma
++	if k != null:
++		k.stacks = clampi(int(OS.get_environment("STEP_STACKS")) if OS.has_environment("STEP_STACKS") else 6, 0, k.max_stacks())
++		k.notify()
++		print("stacks on the enemy ", k.stacks)
++	if OS.get_environment("STEP_NO_REACT") == "1":
++		for atk: Variant in _fsm.enemy_data.get("attacks", []):
++			(atk as Dictionary).erase("reactTo")
++	var ha: Node2D = _hud.get("hero_actor") as Node2D
++	var ea: Node2D = _hud.get("enemy_actor") as Node2D
++	print("hero at ", ha.global_position, " enemy at ", ea.global_position)
++	var n: int = int(OS.get_environment("STEP_FRAMES")) if OS.has_environment("STEP_FRAMES") else frames
++	await super(out, id, n)
++	if k != null:
++		print("blasted ", k.last_blast, " left ", k.stacks, " mark ", k.mark_turns, " ap ", _fsm.player_ap)
+diff -ruN -x '*.import' demo_shogun/tools/rig/step_shot.gd.uid ag_step/game/tools/rig/step_shot.gd.uid
+--- demo_shogun/tools/rig/step_shot.gd.uid	1970-01-01 07:00:00.000000000 +0700
++++ ag_step/game/tools/rig/step_shot.gd.uid	2026-12-19 22:08:33.049506664 +0700
+@@ -0,0 +1 @@
++uid://cfkohtnhtyq6v

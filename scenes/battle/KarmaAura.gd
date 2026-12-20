@@ -2,22 +2,28 @@ class_name KarmaAura
 extends Node2D
 ## What "Vô Vỏ Chi Kiếm" looks like in the world, besides each skill's own VFX (no circles or rings): the katana's colour follows the stance (rig look), a burst and a floating name when the
 ## stance changes, flames licking the enemy that grow with its Nghiệp Hỏa (and flare when they burn it), diamond / crack glyphs over its head for Dấu Ấn and Vỡ Giáp, and a wall of cold fire
-## in front of the hero for each fire-shield layer. Driven by EventBus.karma_changed / karma_burn; heroes without the mechanic never create it.
+## in front of the hero for each fire-shield layer, and Bất Diệt Hỏa Thân's fire on him (BodyFire). Driven by EventBus.karma_changed / karma_burn / karma_reflect; heroes without the mechanic never create it.
+## Dấu Ấn is the samurai's pixel brand (FxFlip "mark64_glyph", looping, on his 4.963 pt grid) when rendered, else the line glyph; an extra action (Dấu Ấn on a clean
+## target) sends the brand's fire back to him in gold and floats EXTRA TURN.
 
 const LOOK: Array[String] = ["karma_ash", "karma_inferno", "karma_purgatory", "karma_realm"]
 const NAME: Array[String] = ["THẾ TÀN TRO", "THẾ HỎA NGỤC", "THẾ LUYỆN NGỤC", "A TU LA GIỚI"]
 const COLOR: Array[Color] = [Color(0.86, 0.78, 0.64), Color(1.0, 0.36, 0.12), Color(0.44, 0.72, 1.0), Color(0.85, 0.45, 1.0)]
+const PX: float = 4.963                         # the samurai's art pixel (pt): the pixel brand and its bob step on it
+const MARK_AT: Vector2 = Vector2(-22.0, -397.0)   # the brand over the enemy, from its feet (clear of Malvok horns; make_mark_fx.py MARK)
+const HILT_AT: Vector2 = Vector2(44.7, -144.0)    # the samurai's hilt at rest, from his feet (the stolen fire lands there)
 
 var fsm: BattleFSM
 var hero: UnitActor
 var enemy: UnitActor
+var _realm: RealmFloor           # the A Tu La realm's crevasse on the floor while it lasts
 var _prev: Dictionary = {}
 var _last: Dictionary = {}
 var _fire: CPUParticles2D
 var _mark: Node2D
 var _brittle: Node2D
-var _body_fire: CPUParticles2D   # embers rising off the hero while Bất Diệt Hỏa Thân lasts (when the pixelfx tornado is not rendered)
-var _tornado: AnimatedSprite2D   # the pixelfx column of fire round him while it lasts
+var _body_fire: CPUParticles2D   # embers rising off the hero while Bất Diệt Hỏa Thân lasts (when its pixel fire is not rendered)
+var _body: BodyFire              # Bất Diệt Hỏa Thân's pixel fire on his shoulders and back while it lasts, and the burn a parry sets off
 var _t: float = 0.0
 
 
@@ -54,9 +60,7 @@ func _process(delta: float) -> void:
 		return
 	_fire.global_position = enemy.global_position + Vector2(-22.0, -92.0)
 	_body_fire.global_position = hero.global_position + Vector2(0.0, -100.0)
-	if _tornado != null:
-		_tornado.global_position = hero.global_position + Vector2(-10.0, 12.0)
-	_mark.global_position = enemy.global_position + Vector2(-22.0, -292.0 + 7.0 * sin(_t * 3.0))
+	_mark.global_position = enemy.global_position + MARK_AT + Vector2(0.0, PX * roundf(1.2 * sin(_t * 3.0)))   # bobs a whole pixel at a time
 	_brittle.global_position = enemy.global_position + Vector2(52.0, -292.0 + 6.0 * sin(_t * 3.4 + 1.0))
 
 
@@ -92,12 +96,17 @@ func _build() -> void:
 	_body_fire.scale_amount_max = 1.6
 	_body_fire.color_ramp = _ramp([Color(1.0, 0.9, 0.5, 1.0), Color(1.0, 0.5, 0.12, 0.9), Color(0.5, 0.08, 0.05, 0.0)])
 	add_child(_body_fire)
-	_mark = _glyph(Color(1.0, 0.84, 0.36), true)
+	_body = BodyFire.new()
+	add_child(_body)
+	_mark = _glyph(Color(1.0, 0.84, 0.36), true) if not FxFlip.available("mark64_glyph") else Node2D.new()
 	_brittle = _glyph(Color(1.0, 0.34, 0.30), false)
 	add_child(_mark)
+	FxFlip.play(_mark, "mark64_glyph", _mark.global_position, {"px": PX, "loop": true, "z": 0})
 	add_child(_brittle)
 	_mark.visible = false
 	_brittle.visible = false
+	_realm = RealmFloor.new()
+	add_child(_realm)
 
 
 func _ramp(cols: Array[Color]) -> Gradient:
@@ -154,22 +163,38 @@ func _on_changed(s: Dictionary) -> void:
 	_fire.scale_amount_max = 1.5 + 0.18 * float(stacks)
 	_fire.lifetime = 0.55 + 0.05 * float(stacks)
 	var burning: bool = int(s["body_turns"]) > 0
-	var flames: bool = FxLayers.dropped("vfx_karma_body", "embers") and FxFlip.available("body_aura")
-	_body_fire.emitting = burning and not flames
-	if burning and flames and _tornado == null:
-		_tornado = FxFlip.play(hero.get_parent(), "body_aura", hero.global_position + Vector2(-10.0, 12.0), {"px": 2.6, "loop": true, "z": 0, "behind": hero})   # behind him: the fire wreathes the armour instead of hiding it
-	elif not burning and _tornado != null:
-		_tornado.queue_free()
-		_tornado = null
+	var pix: bool = FxLayers.dropped("vfx_karma_body", "embers") and BodyFire.available()
+	_body_fire.emitting = burning and not pix
+	_body.set_burning(burning and pix)
 	_mark.visible = int(s["mark_turns"]) > 0
+	if bool(s.get("extra_ready", false)) and not bool(_prev.get("extra_ready", false)):
+		_extra_turn()
 	_brittle.visible = int(s["brittle_turns"]) > 0
 	_shield_hit(not _prev.is_empty() and int(s["shield"]) < int(_prev.get("shield", 0)))
+	_realm.set_turns(int(s["realm_turns"]), hero, enemy, not _prev.is_empty())
 	_prev = s.duplicate()
+
+
+## Hỏa Ngục Dấu Ấn on a clean target: a gold comet leaps from the brand back to the samurai's hilt, gold fire runs up his back (behind him) and EXTRA TURN floats over him.
+func _extra_turn() -> void:
+	var from: Vector2 = enemy.global_position + MARK_AT
+	var hilt: Vector2 = hero.global_position + HILT_AT
+	FxFlip.play(self, "mark64_steal", from, {"px": PX, "z": 7, "delay": 0.06, "to": hilt, "travel": 0.12})
+	FxFlip.play(self, "mark64_catch", hilt, {"px": PX, "z": 7, "delay": 0.18})
+	FxFlip.play(hero.get_parent(), "mark64_surge", hero.global_position, {"px": PX, "z": 0, "delay": 0.17, "behind": hero})
+	VfxKit.later(self, 0.2, func() -> void:
+		var hud: Node = get_parent().get_node_or_null("HUD") if is_inside_tree() else null
+		if hud != null and hud.has_method("_spawn_floating_text") and hero != null:
+			hud.call("_spawn_floating_text", "EXTRA TURN!", hero.position + Vector2(-20.0, -330.0), Color(1.0, 0.84, 0.36), 44)
+		VfxKit.shake(self, 4.0, 0.1))
 
 
 ## A parry set the blade off against the attacker (Bất Diệt Hỏa Thân): the katana's fire goes off in his face.
 func _on_reflect(_damage: int) -> void:
 	if enemy == null or hero == null:
+		return
+	if _body != null and _body.burning() and FxLayers.dropped("vfx_karma_body", "reflect"):   # the pixel lash and burst (BodyFire)
+		_body.reflect()
 		return
 	var fx: Node2D = VfxKit.root(self, enemy.global_position + Vector2(-30, -130), 0.8, 33)
 	KarmaVfx.burst(fx, Vector2.ZERO, 26, Vector2(120.0, 360.0), 0.5, Vector2(4.0, 8.0), KarmaVfxEx.FIRE_RAMP, Vector2.LEFT, 150.0, Vector2.ZERO, Vector2(10.0, 24.0), 0.95)

@@ -78,7 +78,7 @@ def validate_bossrush(doc: Dict[str, Any], icons: set, enemy_ids: set, errors: L
         for k in ("name", "desc"):
             if not str(v.get(k, "")).strip():
                 errors.append(f"{vc} needs '{k}'")
-        if v.get("icon") not in icons:
+        if icons and v.get("icon") not in icons:   # empty outside the project (the check is skipped, as the other modes do)
             errors.append(f"{vc} icon '{v.get('icon')}' is not a UI icon")
         if not HEX.match(str(v.get("color", ""))):
             errors.append(f"{vc} color must be #rrggbb")

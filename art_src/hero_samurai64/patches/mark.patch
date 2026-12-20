@@ -1,0 +1,285 @@
+diff -ruN -x '*.import' base/scenes/battle/KarmaAura.gd game/scenes/battle/KarmaAura.gd
+--- base/scenes/battle/KarmaAura.gd	2026-12-19 22:56:22.467962401 +0700
++++ game/scenes/battle/KarmaAura.gd	2026-12-19 23:17:51.735777805 +0700
+@@ -3,10 +3,15 @@
+ ## What "Vô Vỏ Chi Kiếm" looks like in the world, besides each skill's own VFX (no circles or rings): the katana's colour follows the stance (rig look), a burst and a floating name when the
+ ## stance changes, flames licking the enemy that grow with its Nghiệp Hỏa (and flare when they burn it), diamond / crack glyphs over its head for Dấu Ấn and Vỡ Giáp, and a wall of cold fire
+ ## in front of the hero for each fire-shield layer. Driven by EventBus.karma_changed / karma_burn; heroes without the mechanic never create it.
++## Dấu Ấn is the samurai's pixel brand (FxFlip "mark64_glyph", looping, on his 4.963 pt grid) when rendered, else the line glyph; an extra action (Dấu Ấn on a clean
++## target) sends the brand's fire back to him in gold and floats EXTRA TURN.
+ 
+ const LOOK: Array[String] = ["karma_ash", "karma_inferno", "karma_purgatory", "karma_realm"]
+ const NAME: Array[String] = ["THẾ TÀN TRO", "THẾ HỎA NGỤC", "THẾ LUYỆN NGỤC", "A TU LA GIỚI"]
+ const COLOR: Array[Color] = [Color(0.86, 0.78, 0.64), Color(1.0, 0.36, 0.12), Color(0.44, 0.72, 1.0), Color(0.85, 0.45, 1.0)]
++const PX: float = 4.963                         # the samurai's art pixel (pt): the pixel brand and its bob step on it
++const MARK_AT: Vector2 = Vector2(-22.0, -397.0)   # the brand over the enemy, from its feet (clear of Malvok horns; make_mark_fx.py MARK)
++const HILT_AT: Vector2 = Vector2(44.7, -144.0)    # the samurai's hilt at rest, from his feet (the stolen fire lands there)
+ 
+ var fsm: BattleFSM
+ var hero: UnitActor
+@@ -56,7 +61,7 @@
+ 	_body_fire.global_position = hero.global_position + Vector2(0.0, -100.0)
+ 	if _tornado != null:
+ 		_tornado.global_position = hero.global_position + Vector2(-10.0, 12.0)
+-	_mark.global_position = enemy.global_position + Vector2(-22.0, -292.0 + 7.0 * sin(_t * 3.0))
++	_mark.global_position = enemy.global_position + MARK_AT + Vector2(0.0, PX * roundf(1.2 * sin(_t * 3.0)))   # bobs a whole pixel at a time
+ 	_brittle.global_position = enemy.global_position + Vector2(52.0, -292.0 + 6.0 * sin(_t * 3.4 + 1.0))
+ 
+ 
+@@ -92,9 +97,10 @@
+ 	_body_fire.scale_amount_max = 1.6
+ 	_body_fire.color_ramp = _ramp([Color(1.0, 0.9, 0.5, 1.0), Color(1.0, 0.5, 0.12, 0.9), Color(0.5, 0.08, 0.05, 0.0)])
+ 	add_child(_body_fire)
+-	_mark = _glyph(Color(1.0, 0.84, 0.36), true)
++	_mark = _glyph(Color(1.0, 0.84, 0.36), true) if not FxFlip.available("mark64_glyph") else Node2D.new()
+ 	_brittle = _glyph(Color(1.0, 0.34, 0.30), false)
+ 	add_child(_mark)
++	FxFlip.play(_mark, "mark64_glyph", _mark.global_position, {"px": PX, "loop": true, "z": 0})
+ 	add_child(_brittle)
+ 	_mark.visible = false
+ 	_brittle.visible = false
+@@ -162,11 +168,27 @@
+ 		_tornado.queue_free()
+ 		_tornado = null
+ 	_mark.visible = int(s["mark_turns"]) > 0
++	if bool(s.get("extra_ready", false)) and not bool(_prev.get("extra_ready", false)):
++		_extra_turn()
+ 	_brittle.visible = int(s["brittle_turns"]) > 0
+ 	_shield_hit(not _prev.is_empty() and int(s["shield"]) < int(_prev.get("shield", 0)))
+ 	_prev = s.duplicate()
+ 
+ 
++## Hỏa Ngục Dấu Ấn on a clean target: a gold comet leaps from the brand back to the samurai's hilt, gold fire runs up his back (behind him) and EXTRA TURN floats over him.
++func _extra_turn() -> void:
++	var from: Vector2 = enemy.global_position + MARK_AT
++	var hilt: Vector2 = hero.global_position + HILT_AT
++	FxFlip.play(self, "mark64_steal", from, {"px": PX, "z": 7, "delay": 0.06, "to": hilt, "travel": 0.12})
++	FxFlip.play(self, "mark64_catch", hilt, {"px": PX, "z": 7, "delay": 0.18})
++	FxFlip.play(hero.get_parent(), "mark64_surge", hero.global_position, {"px": PX, "z": 0, "delay": 0.17, "behind": hero})
++	VfxKit.later(self, 0.2, func() -> void:
++		var hud: Node = get_parent().get_node_or_null("HUD") if is_inside_tree() else null
++		if hud != null and hud.has_method("_spawn_floating_text") and hero != null:
++			hud.call("_spawn_floating_text", "EXTRA TURN!", hero.position + Vector2(-20.0, -330.0), Color(1.0, 0.84, 0.36), 44)
++		VfxKit.shake(self, 4.0, 0.1))
++
++
+ ## A parry set the blade off against the attacker (Bất Diệt Hỏa Thân): the katana's fire goes off in his face.
+ func _on_reflect(_damage: int) -> void:
+ 	if enemy == null or hero == null:
+diff -ruN -x '*.import' base/scenes/battle/KarmaCombat.gd game/scenes/battle/KarmaCombat.gd
+--- base/scenes/battle/KarmaCombat.gd	2026-12-19 22:56:22.467976347 +0700
++++ game/scenes/battle/KarmaCombat.gd	2026-12-19 23:14:10.945188191 +0700
+@@ -265,7 +265,7 @@
+ 
+ 
+ func snapshot() -> Dictionary:
+-	return {"stance": int(stance), "stance_name": stance_name(), "stacks": stacks, "mark_turns": mark_turns, "shield": shield, "realm_turns": realm_turns, "brittle_turns": brittle_turns, "body_turns": body_turns, "counter_last": counter_last, "last_blast": last_blast}
++	return {"stance": int(stance), "stance_name": stance_name(), "stacks": stacks, "mark_turns": mark_turns, "shield": shield, "realm_turns": realm_turns, "brittle_turns": brittle_turns, "body_turns": body_turns, "counter_last": counter_last, "last_blast": last_blast, "extra_ready": extra_ready}
+ 
+ 
+ func notify(is_reset: bool = false) -> void:   # `reset` marks a new enemy: listeners (sounds) must not treat the stance / shield going back as a change
+diff -ruN -x '*.import' base/scenes/battle/KarmaVfxB.gd game/scenes/battle/KarmaVfxB.gd
+--- base/scenes/battle/KarmaVfxB.gd	2026-12-19 22:56:22.468018119 +0700
++++ game/scenes/battle/KarmaVfxB.gd	2026-12-19 23:14:02.226648408 +0700
+@@ -14,15 +14,24 @@
+ 	VfxKit.shake(host, 8.0, 0.16)
+ 
+ 
+-# ---------------------------------------------------------------- Hỏa Ngục Dấu Ấn: a thread of fire from the katana tip, then the sigil is drawn on him stroke by stroke and rises to his head
++# ---------------------------------------------------------------- Hỏa Ngục Dấu Ấn: the brand flicked off the katana's point sears into his chest and its fire climbs over his head,
++# where the mark ignites as the tsuba clicks home (pixel sheets mark64_*, data/karma_fx.json; the lasting mark is KarmaAura's). Here only the layers' "shakes"
++# ([[t, strength], ...]) and "stop" ([t, secs], a hit-stop); the old thread and drawn sigil come back when "drop" no longer lists them.
+ 
+ static func mark(host: Node, h: Vector2, e: Vector2) -> void:
+-	if not FxLayers.dropped("vfx_karma_mark", "thread"):   # the pixelfx thrust replaces the thread
++	if not FxLayers.dropped("vfx_karma_mark", "thread"):
+ 		VfxKit.later(host, 0.14, _thread_mark.bind(host, h, e))
+-	if not FxLayers.dropped("vfx_karma_mark", "sigil"):   # the pixelfx stamp replaces the drawn sigil (the diamond over his head stays: KarmaAura)
++	if not FxLayers.dropped("vfx_karma_mark", "sigil"):
+ 		VfxKit.later(host, 0.24, _sigil.bind(host, e))
+-	else:
+-		VfxKit.later(host, 0.46, func() -> void: VfxKit.shake(host, 6.0, 0.12))
++	for l: Variant in FxLayers.layers("vfx_karma_mark"):
++		var d: Dictionary = l as Dictionary
++		if not FxFlip.available(str(d.get("fx", ""))):
++			continue
++		for s: Variant in d.get("shakes", []):
++			VfxKit.later(host, float((s as Array)[0]), VfxKit.shake.bind(host, float((s as Array)[1]), 0.12))
++		var stop: Array = d.get("stop", []) as Array
++		if stop.size() == 2:
++			VfxKit.later(host, float(stop[0]), VfxKit.hit_stop.bind(host, float(stop[1]), 0.05))
+ 
+ 
+ static func _thread_mark(host: Node, h: Vector2, e: Vector2) -> void:
+diff -ruN -x '*.import' base/data/audio.json game/data/audio.json
+--- base/data/audio.json	2026-12-19 22:56:22.467138149 +0700
++++ game/data/audio.json	2026-12-19 23:22:05.281646634 +0700
+@@ -666,15 +666,15 @@
+               },
+               {
+                 "key": "hs_mark_thrust",
+-                "delayMs": 250
++                "delayMs": 150
+               },
+               {
+                 "key": "hs_mark_flare",
+-                "delayMs": 280
++                "delayMs": 190
+               },
+               {
+                 "key": "hs_mark_stamp",
+-                "delayMs": 700
++                "delayMs": 480
+               }
+             ]
+           }
+diff -ruN -x '*.import' base/data/karma_fx.json game/data/karma_fx.json
+--- base/data/karma_fx.json	2026-12-19 22:56:22.467253904 +0700
++++ game/data/karma_fx.json	2026-12-19 23:22:12.526588787 +0700
+@@ -170,13 +170,49 @@
+   ],
+   "vfx_karma_mark": [
+    {
+-    "fx": "mark_flare",
++    "fx": "mark64_throw",
++    "anchor": "hero_ground",
++    "dx": 268.0,
++    "dy": -213.4,
++    "t": 0.19,
++    "px": 4.963,
++    "z": 35
++   },
++   {
++    "fx": "mark64_fly",
++    "anchor": "hero_ground",
++    "dx": 268.0,
++    "dy": -213.4,
++    "t": 0.19,
++    "px": 4.963,
++    "z": 35,
++    "to": "enemy_ground",
++    "to_dx": -21.8,
++    "to_dy": -188.6,
++    "travel": 0.1
++   },
++   {
++    "fx": "mark64_sear",
+     "anchor": "enemy_ground",
+-    "dx": -20,
+-    "t": 0.28,
+-    "px": 2.4,
+-    "speed": 1.3,
+-    "z": 34
++    "dx": -21.8,
++    "dy": 0,
++    "t": 0.29,
++    "px": 4.963,
++    "z": 35,
++    "shakes": [
++     [
++      0.29,
++      6.0
++     ],
++     [
++      0.48,
++      4.0
++     ]
++    ],
++    "stop": [
++     0.29,
++     0.04
++    ]
+    }
+   ],
+   "vfx_karma_absorb": [
+diff -ruN -x '*.import' base/data/skills.json game/data/skills.json
+--- base/data/skills.json	2026-12-19 22:56:22.467261577 +0700
++++ game/data/skills.json	2026-12-19 23:13:51.310024121 +0700
+@@ -313,7 +313,9 @@
+       "info": "Dấu Ấn 2 lượt",
+       "anim": "skill_mark",
+       "motion": "stay",
+-      "vfxId": "vfx_karma_mark"
++      "vfxId": "vfx_karma_mark",
++      "impactMs": 480,
++      "stayMs": 720
+     },
+     {
+       "id": "sk_karma_step",
+diff -ruN -x '*.import' base/tools/audio/samurai_cues.json game/tools/audio/samurai_cues.json
+--- base/tools/audio/samurai_cues.json	2026-12-19 22:56:22.469910781 +0700
++++ game/tools/audio/samurai_cues.json	2026-12-19 23:22:05.281953862 +0700
+@@ -351,7 +351,7 @@
+     0
+    ],
+    "priority": 2,
+-   "moment": "Tay phụ đưa lên, làm dấu ấn",
++   "moment": "Gồng người, tay nắm chuôi kiếm, vỏ kiếm xoay ngang",
+    "length": "0.3 s",
+    "feel": "nhẹ, kim loại và hơi thở",
+    "volumeDb": 0.0,
+@@ -362,10 +362,10 @@
+    "skill": "sk_karma_mark",
+    "event": "start",
+    "delays": [
+-    250
++    150
+    ],
+    "priority": 1,
+-   "moment": "Bước dài, đâm thẳng ra",
++   "moment": "Rút kiếm ngang theo vỏ, hất mũi kiếm ném dấu ấn",
+    "length": "0.3 s",
+    "feel": "vút thẳng, sắc, ngắn",
+    "volumeDb": 0.0,
+@@ -376,10 +376,10 @@
+    "skill": "sk_karma_mark",
+    "event": "start",
+    "delays": [
+-    280
++    190
+    ],
+    "priority": 1,
+-   "moment": "Pháo hiệu vọt lên trên đầu địch",
++   "moment": "Dấu ấn lửa bay tới, đóng vào ngực địch, lửa leo lên đầu",
+    "length": "0.7 s",
+    "feel": "xì xì lửa bay lên, vút cao",
+    "volumeDb": 0.0,
+@@ -390,10 +390,10 @@
+    "skill": "sk_karma_mark",
+    "event": "start",
+    "delays": [
+-    700
++    480
+    ],
+    "priority": 1,
+-   "moment": "Ngôi sao treo, dấu ấn đóng xuống",
++   "moment": "Chuôi kiếm chạm vỏ (cạch), dấu ấn bùng cháy trên đầu địch",
+    "length": "0.5 s",
+    "feel": "chuông trầm đóng dấu, lửa nhỏ, dư âm",
+    "volumeDb": 0.0,
+diff -ruN -x '*.import' base/tools/rig/mark_shot.gd game/tools/rig/mark_shot.gd
+--- base/tools/rig/mark_shot.gd	1970-01-01 07:00:00.000000000 +0700
++++ game/tools/rig/mark_shot.gd	2026-12-19 23:14:53.575614097 +0700
+@@ -0,0 +1,17 @@
++extends "res://tools/rig/shogun_shot.gd"
++## shogun_shot.gd's skill mode for Hỏa Ngục Dấu Ấn: the same command line. Environment: MARK_STACKS (default 0) = Nghiệp Hỏa put on the enemy
++## before the cast (0 = a clean target: the extra action), MARK_FRAMES (default 75) = frames recorded.
++
++
++func _skill(out: String, id: String, frames: int) -> void:
++	_heal()
++	for i: int in range(20): await process_frame
++	var k: KarmaCombat = _fsm.karma
++	if k != null:
++		k.stacks = clampi(int(OS.get_environment("MARK_STACKS")) if OS.has_environment("MARK_STACKS") else 0, 0, k.max_stacks())
++		k.notify()
++		print("stacks on the enemy ", k.stacks)
++	var n: int = int(OS.get_environment("MARK_FRAMES")) if OS.has_environment("MARK_FRAMES") else 75
++	await super(out, id, n)
++	if k != null:
++		print("marked: mark_turns ", k.mark_turns, " extra_ready ", k.extra_ready, " state ", _fsm.current_state, " player turn ", _fsm.is_player_turn, " ap ", _fsm.player_ap)
+diff -ruN -x '*.import' base/tools/rig/mark_shot.gd.uid game/tools/rig/mark_shot.gd.uid
+--- base/tools/rig/mark_shot.gd.uid	1970-01-01 07:00:00.000000000 +0700
++++ game/tools/rig/mark_shot.gd.uid	2026-12-19 23:14:55.938747397 +0700
+@@ -0,0 +1 @@
++uid://g0higcvnpcww

@@ -1,0 +1,302 @@
+diff -ruN -x '*.import' base/scenes/battle/FxLayers.gd game/scenes/battle/FxLayers.gd
+--- base/scenes/battle/FxLayers.gd	2026-12-19 22:31:38.955471925 +0700
++++ game/scenes/battle/FxLayers.gd	2026-12-19 22:56:02.765265628 +0700
+@@ -3,7 +3,8 @@
+ ## Data-driven pixelfx layers of a skill (data/karma_fx.json): {"layers": {"vfx_karma_wave": [{"fx": "wave_fire", "anchor": "enemy_chest", "t": 0.2, "px": 5.0, ...}]}}.
+ ## A layer is played through FxFlip when its effect has been rendered (tools/fx/render_karma_fx.py); otherwise it is skipped and the procedural effect of the skill stands alone.
+ ## anchor: enemy_chest | enemy_ground | hero_chest | hero_ground | blade_hand | blade_tip; dx / dy offset it; t = seconds from the start of the action; px, rot, flip, additive, z, speed as FxFlip.play;
+-## to / to_dx / to_dy / travel carry the effect along a path. "drop": {vfx_id: [parts]} names the procedural parts of that skill (see KarmaVfxEx / KarmaVfxB) that the layers replace.
++## to / to_dx / to_dy / travel carry the effect along a path; minShield: played only when the action gives at least that many fire-shield layers (ctx "shield").
++## "drop": {vfx_id: [parts]} names the procedural parts of that skill (see KarmaVfxEx / KarmaVfxB) that the layers replace.
+ 
+ const PATH: String = "res://data/karma_fx.json"
+ static var _data: Dictionary = {}
+@@ -33,12 +34,14 @@
+ 	return false
+ 
+ 
+-## ctx: {"hero": Vector2 (ground), "enemy": Vector2 (ground), "tip": Vector2 (katana tip, or ZERO)}
++## ctx: {"hero": Vector2 (ground), "enemy": Vector2 (ground), "tip": Vector2 (katana tip, or ZERO), "shield": int (layers the action gives)}
+ static func play(host: Node, vfx_id: String, ctx: Dictionary) -> void:
+ 	for l: Variant in layers(vfx_id):
+ 		var d: Dictionary = l as Dictionary
+ 		if bool(d.get("persistent", false)) or not FxFlip.available(str(d.get("fx", ""))):   # persistent layers are kept by KarmaAura (the body fire)
+ 			continue
++		if int(ctx.get("shield", 0)) < int(d.get("minShield", 0)):   # Thế Thủ's second layer
++			continue
+ 		var at: Vector2 = _anchor(str(d.get("anchor", "enemy_chest")), ctx) + Vector2(float(d.get("dx", 0.0)), float(d.get("dy", 0.0)))
+ 		var opts: Dictionary = {"px": d.get("px", 4.0), "rot": d.get("rot", 0.0), "flip_x": d.get("flip", false), "additive": d.get("additive", false), "z": d.get("z", 34), "delay": d.get("t", 0.0), "speed": d.get("speed", 1.0), "loop": d.get("loop", false)}
+ 		if d.has("life"):
+diff -ruN -x '*.import' base/scenes/battle/KarmaVfxEx.gd game/scenes/battle/KarmaVfxEx.gd
+--- base/scenes/battle/KarmaVfxEx.gd	2026-12-19 22:31:38.956001641 +0700
++++ game/scenes/battle/KarmaVfxEx.gd	2026-12-19 22:56:11.216070035 +0700
+@@ -47,14 +47,24 @@
+ 	var host: Node = actor.get_parent().get_node_or_null("BattleJuiceController")
+ 	if host == null:
+ 		return
+-	FxLayers.play(host, str(skill.get("vfxId", "")), {"hero": actor.global_position, "tip": KarmaVfx.blade_point(host, 1.0)})
++	var shield: int = _shield_layers(actor, skill)
++	FxLayers.play(host, str(skill.get("vfxId", "")), {"hero": actor.global_position, "tip": KarmaVfx.blade_point(host, 1.0), "shield": shield})
+ 	match str(skill.get("vfxId", "")):
+-		"vfx_karma_guard": KarmaVfx.guard_start(host)
++		"vfx_karma_guard": KarmaVfx.guard_start(host, shield)
+ 		"vfx_karma_body":
+ 			VfxKit.later(host, 0.34, _plant_dust.bind(host, Vector2.ZERO))
+ 			VfxKit.later(host, 0.52, KarmaVfxB.body.bind(host, actor.global_position))
+ 
+ 
++## How many fire-shield layers this action will give (its karma plan against the state before it): Thế Thủ shows one seal per layer.
++static func _shield_layers(actor: UnitActor, skill: Dictionary) -> int:
++	var aura: Node = actor.get_parent().get_node_or_null("KarmaAura")
++	var fsm: BattleFSM = aura.get("fsm") as BattleFSM if aura != null else null
++	if fsm == null or fsm.karma == null:
++		return 0
++	return int(fsm.karma.plan(skill, PlayerActionResolver.ctx(fsm)).get("shield", 0))
++
++
+ static func tip(host: Node, frac: float, fallback: Vector2) -> Vector2:
+ 	var p: Vector2 = KarmaVfx.blade_point(host, frac)
+ 	return p if p != Vector2.ZERO else fallback
+diff -ruN -x '*.import' base/scenes/battle/KarmaVfx.gd game/scenes/battle/KarmaVfx.gd
+--- base/scenes/battle/KarmaVfx.gd	2026-12-19 22:31:38.955606419 +0700
++++ game/scenes/battle/KarmaVfx.gd	2026-12-19 22:56:11.216012507 +0700
+@@ -174,17 +174,24 @@
+ 		tw.chain().tween_callback(shard.queue_free)
+ 
+ 
+-# ---------------------------------------------------------------- Thế Thủ Luyện Ngục: a wall of cold fire rises in front of him (the persistent wall is KarmaAura's)
++# ---------------------------------------------------------------- Thế Thủ Luyện Ngục: the cold fire is set on the katana (nothing round him or in front of him: the layers are the HUD badge's)
+ 
+ ## [time into the clip, how far along the blade the cold fire has run]: it leads the free hand and reaches the tip as the hand lifts off (see skill_guard's heat track).
+ const GUARD_FRONT: Array = [[0.42, 0.4], [0.5, 0.58], [0.6, 0.68], [0.7, 0.8], [0.8, 0.88], [0.9, 0.96], [1.0, 1.0]]
+ 
+ 
+-## Thế Thủ's effects, timed from the START of its action (KarmaVfxEx.start_self; play() runs 0.58 s into a self-only action).
+-static func guard_start(host: Node) -> void:
+-	for k: Array in GUARD_FRONT:
+-		VfxKit.later(host, float(k[0]), _guard_spark.bind(host, float(k[1])))
+-	VfxKit.later(host, 1.08, _guard_tip.bind(host))   # the clip strokes the blade first; the fire flicks off the tip when the hand lifts off
++## Thế Thủ's effects, timed from the START of its action (KarmaVfxEx.start_self). The pixel sheets (data/karma_fx.json layers) replace the soft sparks and the tip burst;
++## their camera kicks are the layers' "shake" / "shakeT".
++static func guard_start(host: Node, shield: int = 1) -> void:
++	if not FxLayers.dropped("vfx_karma_guard", "sparks"):
++		for k: Array in GUARD_FRONT:
++			VfxKit.later(host, float(k[0]), _guard_spark.bind(host, float(k[1])))
++	if not FxLayers.dropped("vfx_karma_guard", "tip"):
++		VfxKit.later(host, 1.08, _guard_tip.bind(host))   # the clip strokes the blade first; the fire flicks off the tip when the hand lifts off
++	for l: Variant in FxLayers.layers("vfx_karma_guard"):
++		var d: Dictionary = l as Dictionary
++		if d.has("shake") and FxFlip.available(str(d.get("fx", ""))) and shield >= int(d.get("minShield", 0)):
++			VfxKit.later(host, float(d.get("shakeT", d.get("t", 0.0))), VfxKit.shake.bind(host, float(d["shake"]), 0.12))
+ 
+ 
+ ## A point of the hero's katana (0 hilt .. 1 tip) in scene space, Vector2.ZERO without a rig.
+diff -ruN -x '*.import' base/data/audio.json game/data/audio.json
+--- base/data/audio.json	2026-12-19 22:31:38.954676658 +0700
++++ game/data/audio.json	2026-12-19 23:13:54.836603882 +0700
+@@ -590,15 +590,15 @@
+             "layers": [
+               {
+                 "key": "hs_guard_raise",
+-                "delayMs": 0
++                "delayMs": 140
+               },
+               {
+                 "key": "hs_guard_stroke",
+-                "delayMs": 420
++                "delayMs": 330
+               },
+               {
+                 "key": "hs_guard_flick",
+-                "delayMs": 1080
++                "delayMs": 745
+               }
+             ]
+           }
+diff -ruN -x '*.import' base/data/karma_fx.json game/data/karma_fx.json
+--- base/data/karma_fx.json	2026-12-19 22:31:38.954785259 +0700
++++ game/data/karma_fx.json	2026-12-19 23:13:54.836238518 +0700
+@@ -212,6 +212,31 @@
+     "px": 4.963,
+     "z": 35
+    }
++  ],
++  "vfx_karma_guard": [
++   {
++    "fx": "guard64_blade",
++    "anchor": "hero_ground",
++    "dx": 0,
++    "dy": 0,
++    "t": 0.14,
++    "px": 4.963,
++    "z": 34,
++    "shake": 4.0,
++    "shakeT": 0.745
++   },
++   {
++    "fx": "guard64_seal2",
++    "anchor": "hero_ground",
++    "dx": 0,
++    "dy": 0,
++    "t": 1.025,
++    "px": 4.963,
++    "z": 35,
++    "minShield": 2,
++    "shake": 5.0,
++    "shakeT": 1.105
++   }
+   ]
+  },
+  "drop": {
+@@ -240,6 +265,10 @@
+   ],
+   "vfx_karma_rush": [
+    "slash"
++  ],
++  "vfx_karma_guard": [
++   "sparks",
++   "tip"
+   ]
+  }
+ }
+\ No newline at end of file
+diff -ruN -x '*.import' base/data/skills.json game/data/skills.json
+--- base/data/skills.json	2026-12-19 22:31:38.954792992 +0700
++++ game/data/skills.json	2026-12-19 23:13:54.836297196 +0700
+@@ -206,7 +206,7 @@
+       },
+       "info": "Khiên | Luyện Ngục",
+       "windupAnim": "skill_guard",
+-      "windupMs": 1250,
++      "windupMs": 1400,
+       "vfxId": "vfx_karma_guard"
+     },
+     {
+diff -ruN -x '*.import' base/tools/audio/samurai_cues.json game/tools/audio/samurai_cues.json
+--- base/tools/audio/samurai_cues.json	2026-12-19 22:31:38.957529940 +0700
++++ game/tools/audio/samurai_cues.json	2026-12-19 23:13:54.836904151 +0700
+@@ -180,7 +180,7 @@
+    "skill": "sk_karma_guard",
+    "event": "start",
+    "delays": [
+-    0
++    140
+    ],
+    "priority": 2,
+    "moment": "Nâng kiếm ngang ngực, mũi kiếm quay lại",
+@@ -194,7 +194,7 @@
+    "skill": "sk_karma_guard",
+    "event": "start",
+    "delays": [
+-    420
++    330
+    ],
+    "priority": 1,
+    "moment": "Tay vuốt dọc lưỡi, lửa lạnh chạy theo tay",
+@@ -208,7 +208,7 @@
+    "skill": "sk_karma_guard",
+    "event": "start",
+    "delays": [
+-    1080
++    745
+    ],
+    "priority": 1,
+    "moment": "Tay nhấc khỏi mũi kiếm và hất",
+diff -ruN -x '*.import' base/tools/rig/guard_shot.gd game/tools/rig/guard_shot.gd
+--- base/tools/rig/guard_shot.gd	1970-01-01 07:00:00.000000000 +0700
++++ game/tools/rig/guard_shot.gd	2026-12-19 22:43:23.567127450 +0700
+@@ -0,0 +1,89 @@
++extends SceneTree
++## Thế Thủ Luyện Ngục in a battle: godot --path <proj> --resolution 540x960 --fixed-fps 30 -s guard_shot.gd -- <out dir> sk_karma_guard[@low]
++## Casts the skill with full AP and records 60 frames; "@low" first takes the hero to 50% HP (the 2-layer case). A copy of shogun_shot.gd's skill mode.
++
++var _hud: Node
++var _fsm: BattleFSM
++
++
++func _snap(out: String, name: String) -> void:
++	root.get_viewport().get_texture().get_image().save_png(out + "/" + name + ".png")
++
++
++func _wait_state(st: int, limit: int = 900) -> void:
++	var g: int = 0
++	while _fsm.current_state != st and g < limit:
++		await process_frame
++		g += 1
++
++
++func _heal() -> void:
++	_fsm.player_hp = _fsm.player_max_hp
++	root.get_node("EventBus").emit_signal("unit_hp_changed", true, _fsm.player_hp, _fsm.player_max_hp)
++	_fsm.enemy_hp = _fsm.enemy_max_hp   # the demo's counters would otherwise end the fight before the last turn
++	root.get_node("EventBus").emit_signal("unit_hp_changed", false, _fsm.enemy_hp, _fsm.enemy_max_hp)
++
++
++## Line up one of the enemy's attacks by id (the demo shows a set of defences, not a random roll).
++func _force(id: String) -> void:
++	for atk: Variant in _fsm.enemy_data.get("attacks", []):
++		if str((atk as Dictionary).get("id", "")) == id:
++			_fsm.active_attack = _fsm.moves.shaped(_fsm, (atk as Dictionary).duplicate(true))
++
++
++## One skill on its own (args after the out dir): cast it with full AP, record `frames` frames, then let the enemy turn pass unrecorded.
++func _skill(out: String, id_arg: String, frames: int) -> void:
++	var id: String = id_arg.get_slice("@", 0)
++	if not (_fsm.hero_data.get("skillIds", []) as Array).has(id):
++		(_fsm.hero_data["skillIds"] as Array).append(id)
++	_heal()
++	_fsm._set_player_ap(9)
++	if id_arg.ends_with("@low"):
++		_fsm.player_hp = int(float(_fsm.player_max_hp) * 0.5)
++		root.get_node("EventBus").emit_signal("unit_hp_changed", true, _fsm.player_hp, _fsm.player_max_hp)
++	for i: int in range(6): await process_frame
++	print("HP ", _fsm.player_hp, "/", _fsm.player_max_hp, " shield before ", _fsm.karma.shield if _fsm.karma != null else -1)
++	print(id, " cast ", _fsm.submit_player_action(id))
++	for f: int in range(frames):
++		await process_frame
++		_snap(out, "%s_%03d" % [id, f])
++		if f == 40 and _fsm.karma != null: print("SHIELD ", _fsm.karma.shield, " ap ", _fsm.player_ap, " stance ", _fsm.karma.stance_name())
++		var ha: Node2D = _hud.get("hero_actor") as Node2D
++		var ea: Node2D = _hud.get("enemy_actor") as Node2D
++		if ha != null and ea != null and f < 16: print("POS ", f, " ", ha.position.x, " ", ea.position.x, " st ", _fsm.current_state)
++	await _wait_state(BattleFSM.State.PLAYER_DECISION)
++	for i: int in range(10): await process_frame
++
++
++func _initialize() -> void:
++	var args: PackedStringArray = OS.get_cmdline_user_args()
++	var out: String = args[0]
++	DirAccess.make_dir_recursive_absolute(out)
++	await process_frame
++	await process_frame
++	var sm: Node = root.get_node("SaveManager")
++	sm.save_path = "user://shogun_demo_tmp.dat"; sm.reset_save()
++	sm.data["roster"]["selectedHeroId"] = "hero_hellfire_samurai"
++	sm.data["progression"]["selectedChapter"] = 1; sm.data["progression"]["selectedStage"] = 1
++	var em: Node = root.get_node("ExpeditionManager")   # chapter 1-1's ELITE node (node 3): Malvok, no shields
++	em.call("start_stage_expedition", 1, 1)
++	var nodes: Array = em.get("nodes")
++	(nodes[2] as Dictionary)["shieldLayers"] = 0
++	em.set("node_index", 2); em.set("contract_prompted_for_node", 2); em.set("battles_cleared", 2)
++	var sc: Node = load("res://scenes/battle/BattleScene.tscn").instantiate()
++	root.add_child(sc); current_scene = sc
++	for i: int in range(45): await process_frame
++	for n: Node in sc.find_children("*", "BattleFSM", true, false): _fsm = n as BattleFSM
++	for n: Node in sc.find_children("*", "BattleHUD", true, false): _hud = n
++	await _wait_state(BattleFSM.State.PLAYER_DECISION)
++	for i: int in range(20): await process_frame
++	print("ENEMY ", _fsm.enemy_data.get("id"), " hp ", _fsm.enemy_hp, " attack ", _fsm.active_attack.get("id"))
++	var bus: Node = root.get_node("EventBus")
++	bus.connect("defense_resolved", func(o: String, d: int) -> void: print("  resolved ", o, " ", d, " ap ", _fsm.player_ap))
++	if args.size() > 1:   # skill mode
++		for id: String in args.slice(1):
++			await _skill(out, id, 60)
++		print("END state ", _fsm.current_state)
++		quit()
++		return
++	quit()
+diff -ruN -x '*.import' base/tools/rig/guard_shot.gd.uid game/tools/rig/guard_shot.gd.uid
+--- base/tools/rig/guard_shot.gd.uid	1970-01-01 07:00:00.000000000 +0700
++++ game/tools/rig/guard_shot.gd.uid	2026-12-19 22:44:01.734612702 +0700
+@@ -0,0 +1 @@
++uid://cdeup75imeuv7

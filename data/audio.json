@@ -590,15 +590,15 @@
             "layers": [
               {
                 "key": "hs_guard_raise",
-                "delayMs": 0
+                "delayMs": 140
               },
               {
                 "key": "hs_guard_stroke",
-                "delayMs": 420
+                "delayMs": 330
               },
               {
                 "key": "hs_guard_flick",
-                "delayMs": 1080
+                "delayMs": 745
               }
             ]
           }
@@ -630,11 +630,11 @@
               },
               {
                 "key": "hs_riposte_cut",
-                "delayMs": 300
+                "delayMs": 385
               },
               {
                 "key": "hs_riposte_burst",
-                "delayMs": 340
+                "delayMs": 440
               }
             ]
           }
@@ -666,15 +666,15 @@
               },
               {
                 "key": "hs_mark_thrust",
-                "delayMs": 250
+                "delayMs": 150
               },
               {
                 "key": "hs_mark_flare",
-                "delayMs": 280
+                "delayMs": 190
               },
               {
                 "key": "hs_mark_stamp",
-                "delayMs": 700
+                "delayMs": 480
               }
             ]
           }
@@ -684,15 +684,15 @@
             "layers": [
               {
                 "key": "hs_step_vanish",
-                "delayMs": 0
+                "delayMs": 90
               },
               {
                 "key": "hs_step_stab",
-                "delayMs": 340
+                "delayMs": 430
               },
               {
                 "key": "hs_step_burst",
-                "delayMs": 360
+                "delayMs": 510
               }
             ]
           }
@@ -702,19 +702,19 @@
             "layers": [
               {
                 "key": "hs_sever_draw",
-                "delayMs": 0
+                "delayMs": 180
               },
               {
                 "key": "hs_sever_dash",
-                "delayMs": 280
+                "delayMs": 340
               },
               {
                 "key": "hs_sever_cut",
-                "delayMs": 400
+                "delayMs": 785
               },
               {
                 "key": "hs_sever_souls",
-                "delayMs": 520
+                "delayMs": 830
               }
             ]
           }
@@ -728,19 +728,19 @@
               },
               {
                 "key": "hs_realm_leap",
-                "delayMs": 180
+                "delayMs": 380
               },
               {
                 "key": "hs_realm_slam",
-                "delayMs": 340
+                "delayMs": 1040
               },
               {
                 "key": "hs_realm_rift",
-                "delayMs": 360
+                "delayMs": 1250
               },
               {
                 "key": "hs_realm_pillar",
-                "delayMs": 420
+                "delayMs": 1150
               }
             ]
           }

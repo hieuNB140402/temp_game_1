@@ -1,0 +1,177 @@
+{
+ "frames": [
+  {
+   "filename": "body64_burn_b 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 12,
+    "h": 20
+   },
+   "duration": 50
+  },
+  {
+   "filename": "body64_burn_b 1",
+   "frame": {
+    "x": 12,
+    "y": 0,
+    "w": 12,
+    "h": 20
+   },
+   "duration": 50
+  },
+  {
+   "filename": "body64_burn_b 2",
+   "frame": {
+    "x": 24,
+    "y": 0,
+    "w": 12,
+    "h": 20
+   },
+   "duration": 50
+  },
+  {
+   "filename": "body64_burn_b 3",
+   "frame": {
+    "x": 36,
+    "y": 0,
+    "w": 12,
+    "h": 20
+   },
+   "duration": 50
+  },
+  {
+   "filename": "body64_burn_b 4",
+   "frame": {
+    "x": 48,
+    "y": 0,
+    "w": 12,
+    "h": 20
+   },
+   "duration": 50
+  },
+  {
+   "filename": "body64_burn_b 5",
+   "frame": {
+    "x": 60,
+    "y": 0,
+    "w": 12,
+    "h": 20
+   },
+   "duration": 50
+  },
+  {
+   "filename": "body64_burn_b 6",
+   "frame": {
+    "x": 72,
+    "y": 0,
+    "w": 12,
+    "h": 20
+   },
+   "duration": 50
+  },
+  {
+   "filename": "body64_burn_b 7",
+   "frame": {
+    "x": 84,
+    "y": 0,
+    "w": 12,
+    "h": 20
+   },
+   "duration": 50
+  },
+  {
+   "filename": "body64_burn_b 8",
+   "frame": {
+    "x": 96,
+    "y": 0,
+    "w": 12,
+    "h": 20
+   },
+   "duration": 50
+  },
+  {
+   "filename": "body64_burn_b 9",
+   "frame": {
+    "x": 108,
+    "y": 0,
+    "w": 12,
+    "h": 20
+   },
+   "duration": 50
+  },
+  {
+   "filename": "body64_burn_b 10",
+   "frame": {
+    "x": 120,
+    "y": 0,
+    "w": 12,
+    "h": 20
+   },
+   "duration": 50
+  },
+  {
+   "filename": "body64_burn_b 11",
+   "frame": {
+    "x": 132,
+    "y": 0,
+    "w": 12,
+    "h": 20
+   },
+   "duration": 50
+  },
+  {
+   "filename": "body64_burn_b 12",
+   "frame": {
+    "x": 144,
+    "y": 0,
+    "w": 12,
+    "h": 20
+   },
+   "duration": 50
+  },
+  {
+   "filename": "body64_burn_b 13",
+   "frame": {
+    "x": 156,
+    "y": 0,
+    "w": 12,
+    "h": 20
+   },
+   "duration": 50
+  },
+  {
+   "filename": "body64_burn_b 14",
+   "frame": {
+    "x": 168,
+    "y": 0,
+    "w": 12,
+    "h": 20
+   },
+   "duration": 50
+  },
+  {
+   "filename": "body64_burn_b 15",
+   "frame": {
+    "x": 180,
+    "y": 0,
+    "w": 12,
+    "h": 20
+   },
+   "duration": 50
+  }
+ ],
+ "meta": {
+  "app": "art_src/hero_samurai64/fx",
+  "image": "sheet.png",
+  "size": {
+   "w": 192,
+   "h": 20
+  },
+  "pivot": [
+   6.0,
+   17
+  ],
+  "loop": true
+ }
+}

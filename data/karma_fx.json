@@ -3,158 +3,697 @@
  "layers": {
   "vfx_karma_pyre": [
    {
-    "fx": "pyre_pillar",
-    "anchor": "enemy_ground",
-    "dx": -110,
-    "t": 0.12,
-    "px": 2.6,
-    "speed": 1.7,
-    "z": 30
+    "fx": "pyre64_torch",
+    "anchor": "hero_ground",
+    "dx": 64.0,
+    "dy": -275.4,
+    "t": 0.21,
+    "px": 4.963,
+    "z": 34,
+    "to": "hero_ground",
+    "to_dx": 64.0,
+    "to_dy": -282.9,
+    "travel": 0.12
    },
    {
-    "fx": "pyre_pillar",
-    "anchor": "enemy_ground",
-    "dx": 50,
-    "t": 0.27,
-    "px": 2.6,
-    "speed": 1.7,
-    "z": 30
+    "fx": "pyre64_vein",
+    "anchor": "hero_ground",
+    "dx": 121.6,
+    "dy": -2.5,
+    "t": 0.37,
+    "px": 4.963,
+    "z": 34,
+    "shake": 6.0,
+    "shakeT": 0.37
    },
    {
-    "fx": "pyre_pillar",
+    "fx": "pyre64_erupt1",
     "anchor": "enemy_ground",
-    "dx": -55,
-    "t": 0.42,
-    "px": 2.6,
-    "speed": 1.7,
-    "z": 30
+    "dx": -148.9,
+    "dy": 0,
+    "t": 0.507,
+    "px": 4.963,
+    "z": 35,
+    "shake": 4.0,
+    "shakeT": 0.54
    },
    {
-    "fx": "pyre_pillar",
+    "fx": "pyre64_erupt2",
     "anchor": "enemy_ground",
-    "dx": 110,
-    "t": 0.57,
-    "px": 2.6,
-    "speed": 1.7,
-    "z": 30
+    "dx": 89.3,
+    "dy": 0,
+    "t": 0.627,
+    "px": 4.963,
+    "z": 35,
+    "shake": 5.0,
+    "shakeT": 0.66
    },
    {
-    "fx": "pyre_pillar",
+    "fx": "pyre64_erupt3",
     "anchor": "enemy_ground",
-    "dx": -10,
-    "t": 0.72,
-    "px": 2.6,
-    "speed": 1.7,
-    "z": 30
+    "dx": -59.6,
+    "dy": 0,
+    "t": 0.747,
+    "px": 4.963,
+    "z": 35,
+    "shake": 6.0,
+    "shakeT": 0.78
+   },
+   {
+    "fx": "pyre64_erupt4",
+    "anchor": "enemy_ground",
+    "dx": 148.9,
+    "dy": 0,
+    "t": 0.867,
+    "px": 4.963,
+    "z": 35,
+    "shake": 7.0,
+    "shakeT": 0.9
+   },
+   {
+    "fx": "pyre64_erupt5",
+    "anchor": "enemy_ground",
+    "dx": -9.9,
+    "dy": 0,
+    "t": 1.047,
+    "px": 4.963,
+    "z": 36,
+    "shake": 13.0,
+    "shakeT": 1.08
    }
   ],
   "vfx_karma_riposte": [
    {
-    "fx": "riposte_upper",
+    "fx": "riposte64_kick",
+    "anchor": "hero_ground",
+    "dx": -80,
+    "dy": 2,
+    "t": 0.15,
+    "px": 4.963,
+    "z": 33
+   },
+   {
+    "fx": "riposte64_cut",
     "anchor": "enemy_ground",
-    "dx": -60,
-    "dy": 0,
-    "t": 0.18,
-    "px": 5,
-    "z": 34
+    "dx": 75,
+    "dy": -215,
+    "t": 0.415,
+    "px": 4.963,
+    "z": 35
    }
   ],
   "vfx_karma_realm": [
    {
-    "fx": "realm_quake",
+    "fx": "realm64_gather",
     "anchor": "hero_ground",
-    "dx": 420,
-    "dy": 6,
-    "t": 0.1,
-    "px": 4,
-    "z": 29
+    "dx": 0,
+    "dy": 0,
+    "t": 0.0,
+    "px": 4.963,
+    "z": 0,
+    "behind": "hero",
+    "shake": 5.0,
+    "shakeT": 0.38,
+    "shakeSecs": 0.12
    },
    {
-    "fx": "realm_pillar",
+    "fx": "realm64_rise",
+    "anchor": "hero_ground",
+    "dx": 0,
+    "dy": 0,
+    "t": 0.407,
+    "px": 4.963,
+    "z": 35
+   },
+   {
+    "fx": "realm64_chop",
     "anchor": "enemy_ground",
-    "dx": -30,
-    "t": 0.3,
-    "px": 3.2,
-    "speed": 1.6,
-    "z": 30
+    "dx": 0,
+    "dy": 0,
+    "t": 0.902,
+    "px": 4.963,
+    "z": 36
+   },
+   {
+    "fx": "realm64_impact",
+    "anchor": "enemy_ground",
+    "dx": 0,
+    "dy": 0,
+    "t": 1.007,
+    "px": 4.963,
+    "z": 35,
+    "shake": 20.0,
+    "shakeT": 1.04,
+    "shakeSecs": 0.32,
+    "hitStop": [
+     0.1,
+     0.04
+    ],
+    "hitStopT": 1.05
+   },
+   {
+    "fx": "realm64_split",
+    "anchor": "enemy_ground",
+    "dx": 0,
+    "dy": 0,
+    "t": 1.007,
+    "px": 4.963,
+    "z": 0,
+    "behind": "hero",
+    "shake": 8.0,
+    "shakeT": 1.596,
+    "shakeSecs": 0.16
+   },
+   {
+    "fx": "realm64_cleft",
+    "anchor": "enemy_ground",
+    "dx": 0,
+    "dy": 0,
+    "t": 1.04,
+    "px": 4.963,
+    "z": 0,
+    "behind": "hero",
+    "shake": 7.0,
+    "shakeT": 1.296,
+    "shakeSecs": 0.14
+   },
+   {
+    "fx": "realm64_cleft_low",
+    "anchor": "enemy_ground",
+    "dx": 0,
+    "dy": 0,
+    "t": 1.04,
+    "px": 4.963,
+    "z": 0,
+    "between": true
+   },
+   {
+    "fx": "realm64_floor",
+    "anchor": "enemy_ground",
+    "dx": 0,
+    "dy": 0,
+    "px": 4.963,
+    "persistent": true,
+    "role": "floor",
+    "after": 1.12
+   },
+   {
+    "fx": "realm64_close",
+    "anchor": "enemy_ground",
+    "dx": 0,
+    "dy": 0,
+    "px": 4.963,
+    "persistent": true,
+    "role": "close"
    }
   ],
   "vfx_karma_body": [
    {
-    "fx": "body_aura",
-    "persistent": true
+    "fx": "body64_plant",
+    "anchor": "hero_ground",
+    "dx": 0,
+    "dy": 0,
+    "t": 0.43,
+    "px": 4.963,
+    "z": 34,
+    "shake": 7.0,
+    "shakeT": 0.43
+   },
+   {
+    "fx": "body64_blaze",
+    "anchor": "hero_ground",
+    "dx": 0,
+    "dy": 0,
+    "t": 0.62,
+    "px": 4.963,
+    "behind": "hero",
+    "shake": 10.0,
+    "shakeT": 0.89
+   },
+   {
+    "fx": "body64_take",
+    "anchor": "hero_ground",
+    "dx": 0,
+    "dy": 0,
+    "t": 0.57,
+    "px": 4.963,
+    "z": 34,
+    "shake": 4.0,
+    "shakeT": 0.62
+   },
+   {
+    "fx": "body64_burn_a",
+    "persistent": true,
+    "role": "burn",
+    "joint": "sode_r",
+    "jx": -33.0,
+    "jy": 15.0,
+    "px": 4.963,
+    "flare": "body64_flare_a",
+    "over": true
+   },
+   {
+    "fx": "body64_burn_b",
+    "persistent": true,
+    "role": "burn",
+    "joint": "sode_l",
+    "jx": 27.0,
+    "jy": 15.0,
+    "px": 4.963,
+    "flare": "body64_flare_b",
+    "over": true
+   },
+   {
+    "fx": "body64_burn_c",
+    "persistent": true,
+    "role": "burn",
+    "joint": "torso",
+    "jx": -90.0,
+    "jy": -6.0,
+    "px": 4.963,
+    "flare": "body64_flare_c",
+    "over": false
+   },
+   {
+    "fx": "body64_lash",
+    "persistent": true,
+    "role": "reflect",
+    "from": "blade",
+    "frac": 0.6,
+    "anchor": "enemy_ground",
+    "dx": -50.0,
+    "dy": -225.0,
+    "t": 0.2,
+    "travel": 0.07,
+    "px": 4.963,
+    "z": 35
+   },
+   {
+    "fx": "body64_backfire",
+    "persistent": true,
+    "role": "reflect",
+    "anchor": "enemy_ground",
+    "dx": -50.0,
+    "dy": -225.0,
+    "t": 0.27,
+    "px": 4.963,
+    "z": 35,
+    "follow": true,
+    "shake": 8.0
    }
   ],
   "vfx_karma_wave": [
    {
-    "fx": "wave_crescent",
-    "anchor": "hero_chest",
-    "dx": 90,
-    "dy": -20,
-    "to": "enemy_chest",
-    "to_dx": -60,
-    "travel": 0.2,
-    "t": 0.12,
-    "px": 6,
+    "fx": "qi64_rise",
+    "anchor": "hero_ground",
+    "dx": 240.7,
+    "dy": -166.2,
+    "t": 0.28,
+    "px": 4.963,
     "z": 34
    },
    {
-    "fx": "wave_cross",
-    "anchor": "enemy_chest",
-    "dx": -30,
-    "dy": 20,
-    "t": 0.28,
-    "px": 5,
+    "fx": "qi64_fall",
+    "anchor": "hero_ground",
+    "dx": 240.7,
+    "dy": -166.2,
+    "t": 0.475,
+    "px": 4.963,
     "z": 34
+   },
+   {
+    "fx": "qi64_x",
+    "anchor": "hero_ground",
+    "dx": 240.7,
+    "dy": -166.2,
+    "t": 0.53,
+    "px": 4.963,
+    "z": 35
+   },
+   {
+    "fx": "qi64_fly",
+    "anchor": "hero_ground",
+    "dx": 240.7,
+    "dy": -166.2,
+    "t": 0.6,
+    "px": 4.963,
+    "z": 35,
+    "to": "enemy_chest",
+    "to_dx": 0,
+    "to_dy": 0,
+    "travel": 0.12
+   },
+   {
+    "fx": "qi64_hit",
+    "anchor": "enemy_chest",
+    "t": 0.715,
+    "px": 4.963,
+    "z": 35
    }
   ],
   "vfx_karma_mark": [
    {
-    "fx": "mark_flare",
+    "fx": "mark64_throw",
+    "anchor": "hero_ground",
+    "dx": 268.0,
+    "dy": -213.4,
+    "t": 0.19,
+    "px": 4.963,
+    "z": 35
+   },
+   {
+    "fx": "mark64_fly",
+    "anchor": "hero_ground",
+    "dx": 268.0,
+    "dy": -213.4,
+    "t": 0.19,
+    "px": 4.963,
+    "z": 35,
+    "to": "enemy_ground",
+    "to_dx": -21.8,
+    "to_dy": -188.6,
+    "travel": 0.1
+   },
+   {
+    "fx": "mark64_sear",
     "anchor": "enemy_ground",
-    "dx": -20,
-    "t": 0.28,
-    "px": 2.4,
-    "speed": 1.3,
-    "z": 34
+    "dx": -21.8,
+    "dy": 0,
+    "t": 0.29,
+    "px": 4.963,
+    "z": 35,
+    "shakes": [
+     [
+      0.29,
+      6.0
+     ],
+     [
+      0.48,
+      4.0
+     ]
+    ],
+    "stop": [
+     0.29,
+     0.04
+    ]
    }
   ],
   "vfx_karma_absorb": [
    {
-    "fx": "absorb_charge",
+    "fx": "absorb64_stream1",
     "anchor": "hero_ground",
-    "dx": 0,
-    "dy": -37,
-    "t": 0.1,
-    "px": 4,
-    "loop": true,
-    "life": 1.0,
-    "z": 34
+    "t": 0.183,
+    "px": 4.963,
+    "z": 34,
+    "minStacks": 1,
+    "shake": 3.0,
+    "shakeT": 0.27
+   },
+   {
+    "fx": "absorb64_stream2",
+    "anchor": "hero_ground",
+    "t": 0.183,
+    "px": 4.963,
+    "z": 35,
+    "minStacks": 2,
+    "shake": 4.0,
+    "shakeT": 0.32
+   },
+   {
+    "fx": "absorb64_stream3",
+    "anchor": "hero_ground",
+    "t": 0.183,
+    "px": 4.963,
+    "z": 36,
+    "minStacks": 3,
+    "shake": 5.0,
+    "shakeT": 0.37
+   },
+   {
+    "fx": "absorb64_blade1",
+    "anchor": "hero_ground",
+    "t": 0.317,
+    "px": 4.963,
+    "z": 37,
+    "minStacks": 1,
+    "maxStacks": 1,
+    "shake": 5.0,
+    "shakeT": 0.605
+   },
+   {
+    "fx": "absorb64_heal1",
+    "anchor": "hero_ground",
+    "t": 0.85,
+    "px": 4.963,
+    "behind": "hero",
+    "minStacks": 1,
+    "maxStacks": 1,
+    "shake": 5.0,
+    "shakeT": 0.88
+   },
+   {
+    "fx": "absorb64_lift1",
+    "anchor": "hero_ground",
+    "t": 0.817,
+    "px": 4.963,
+    "z": 38,
+    "minStacks": 1,
+    "maxStacks": 1
+   },
+   {
+    "fx": "absorb64_blade2",
+    "anchor": "hero_ground",
+    "t": 0.317,
+    "px": 4.963,
+    "z": 37,
+    "minStacks": 2,
+    "maxStacks": 2,
+    "shake": 5.0,
+    "shakeT": 0.605
+   },
+   {
+    "fx": "absorb64_heal2",
+    "anchor": "hero_ground",
+    "t": 0.85,
+    "px": 4.963,
+    "behind": "hero",
+    "minStacks": 2,
+    "maxStacks": 2,
+    "shake": 6.0,
+    "shakeT": 0.88
+   },
+   {
+    "fx": "absorb64_lift2",
+    "anchor": "hero_ground",
+    "t": 0.817,
+    "px": 4.963,
+    "z": 38,
+    "minStacks": 2,
+    "maxStacks": 2
+   },
+   {
+    "fx": "absorb64_blade3",
+    "anchor": "hero_ground",
+    "t": 0.317,
+    "px": 4.963,
+    "z": 37,
+    "minStacks": 3,
+    "shake": 5.0,
+    "shakeT": 0.605
+   },
+   {
+    "fx": "absorb64_heal3",
+    "anchor": "hero_ground",
+    "t": 0.85,
+    "px": 4.963,
+    "behind": "hero",
+    "minStacks": 3,
+    "shake": 7.0,
+    "shakeT": 0.88
+   },
+   {
+    "fx": "absorb64_lift3",
+    "anchor": "hero_ground",
+    "t": 0.817,
+    "px": 4.963,
+    "z": 38,
+    "minStacks": 3
    }
   ],
   "vfx_karma_sever": [
    {
-    "fx": "sever_cleave",
+    "fx": "sever64_glint",
+    "anchor": "hero_ground",
+    "dx": 5,
+    "dy": -114,
+    "t": 0.22,
+    "px": 4.963,
+    "z": 36
+   },
+   {
+    "fx": "sever64_pass",
+    "anchor": "hero_ground",
+    "dx": 34,
+    "dy": -100,
+    "t": 0.34,
+    "px": 4.963,
+    "z": 35
+   },
+   {
+    "fx": "sever64_hair",
+    "t": 0.39,
+    "anchor": "enemy_chest",
+    "dx": -1,
+    "dy": -26,
+    "px": 4.963,
+    "behind": "hero",
+    "behindZ": 1
+   },
+   {
+    "fx": "sever64_glint",
     "anchor": "enemy_ground",
+    "dx": 105,
+    "dy": -112,
+    "t": 0.785,
+    "px": 4.963,
+    "z": 36
+   },
+   {
+    "fx": "sever64_cut",
+    "t": 0.8,
+    "big": false,
+    "anchor": "enemy_chest",
+    "dx": -1,
+    "dy": -26,
+    "px": 4.963,
+    "behind": "hero",
+    "behindZ": 1
+   },
+   {
+    "fx": "sever64_cut_big",
+    "t": 0.8,
+    "big": true,
+    "anchor": "enemy_chest",
+    "dx": -1,
+    "dy": -26,
+    "px": 4.963,
+    "behind": "hero",
+    "behindZ": 1
+   },
+   {
+    "fx": "sever64_soul",
+    "t": 0.83,
+    "big": false,
+    "z": 35,
+    "anchor": "enemy_chest",
+    "dx": -1,
+    "dy": -26,
+    "px": 4.963
+   },
+   {
+    "fx": "sever64_soul_big",
+    "t": 0.83,
+    "big": true,
+    "z": 35,
+    "anchor": "enemy_chest",
+    "dx": -1,
+    "dy": -26,
+    "px": 4.963
+   }
+  ],
+  "vfx_karma_rush": [
+   {
+    "fx": "rush64_cut",
+    "anchor": "enemy_chest",
     "dx": -10,
-    "t": 0.04,
-    "px": 3.5,
-    "z": 34
+    "dy": 10,
+    "t": 0.33,
+    "px": 4.963,
+    "z": 35
+   }
+  ],
+  "vfx_karma_step": [
+   {
+    "fx": "step64_stab",
+    "anchor": "enemy_ground",
+    "dx": -49.5,
+    "dy": -146.9,
+    "t": 0.425,
+    "px": 4.963,
+    "z": 35
+   }
+  ],
+  "vfx_karma_guard": [
+   {
+    "fx": "guard64_blade",
+    "anchor": "hero_ground",
+    "dx": 0,
+    "dy": 0,
+    "t": 0.14,
+    "px": 4.963,
+    "z": 34,
+    "shake": 4.0,
+    "shakeT": 0.745
+   },
+   {
+    "fx": "guard64_seal2",
+    "anchor": "hero_ground",
+    "dx": 0,
+    "dy": 0,
+    "t": 1.025,
+    "px": 4.963,
+    "z": 35,
+    "minShield": 2,
+    "shake": 5.0,
+    "shakeT": 1.105
+   }
+  ],
+  "vfx_execute": [
+   {
+    "fx": "execute64_gather",
+    "anchor": "hero_ground",
+    "dx": 0,
+    "dy": 2,
+    "t": 0.1,
+    "px": 4.963,
+    "z": 0,
+    "behind": "hero"
+   },
+   {
+    "fx": "execute64_draw_far",
+    "anchor": "hero_ground",
+    "dx": 104.3,
+    "dy": -159.9,
+    "t": 1.9,
+    "px": 4.963,
+    "z": 0,
+    "behind": "hero"
+   },
+   {
+    "fx": "execute64_draw",
+    "anchor": "hero_ground",
+    "dx": 104.3,
+    "dy": -159.9,
+    "t": 1.9,
+    "px": 4.963,
+    "z": 36
    }
   ]
  },
  "drop": {
-  "vfx_karma_pyre": [
-   "pillars"
-  ],
   "vfx_karma_riposte": [
-   "slash"
+   "slash",
+   "streaks"
   ],
   "vfx_karma_realm": [
-   "rift"
+   "rift",
+   "flash"
   ],
   "vfx_karma_body": [
-   "embers"
+   "embers",
+   "plant",
+   "blaze",
+   "reflect"
   ],
   "vfx_karma_wave": [
    "kite",
@@ -165,10 +704,32 @@
    "sigil"
   ],
   "vfx_karma_absorb": [
-   "drink"
+   "threads",
+   "drink",
+   "heal_motes"
   ],
   "vfx_karma_sever": [
-   "line"
+   "line",
+   "bursts",
+   "flare"
+  ],
+  "vfx_karma_rush": [
+   "slash"
+  ],
+  "vfx_karma_step": [
+   "smoke",
+   "burst"
+  ],
+  "vfx_karma_guard": [
+   "sparks",
+   "tip"
+  ],
+  "vfx_execute": [
+   "gather",
+   "glint",
+   "cut",
+   "cracks",
+   "ash"
   ]
  }
 }

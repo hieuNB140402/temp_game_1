@@ -142,15 +142,17 @@ func play_attack_dash(target_x: float, is_counter: bool = false, strike_pose: St
 	var ghost_col: Color = Color(0.95, 0.24, 0.36, 0.75) if is_drain else (Color(1.0, 0.38, 0.08, 0.80) if is_erupt else (Color(1.0, 0.32, 0.18, 0.78) if is_counter else Color(1.0, 0.72, 0.28, 0.48)))
 	var rim_col: Color = Color(0.95, 0.25, 0.45, 1.0) if is_drain else Color(1.0, 0.42, 0.14, 1.0)
 	_set_rim_tint(is_counter or is_sig, rim_col)
+	z_index = 1   # the attacker is drawn in front while its blade is across the other one
 	_action_tween = create_tween()
 	_action_tween.tween_interval(0.06 if is_counter else 0.14)
 	_action_tween.tween_callback(spawn_afterimage_trail.bind(3 if (is_counter or is_sig) else 2, 0.035, ghost_col))
-	_action_tween.tween_property(self, "position:x", target_x - dir * 135.0, 0.13 if is_counter else 0.20).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+	_action_tween.tween_property(self, "position:x", target_x - dir * (float(_rig.rig.meta.get("strike_reach", 135.0)) if _rig != null else 135.0), 0.13 if is_counter else 0.20).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
 	_action_tween.tween_callback(set_pose.bind(strike_pose))
 	_action_tween.tween_interval(0.36 if is_sig else 0.24)
 	_action_tween.tween_callback(_set_rim_tint.bind(false, Color.WHITE))
 	_action_tween.tween_property(self, "position:x", _home_pos.x, 0.22 if is_counter else 0.28).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
 	_action_tween.tween_callback(set_pose.bind("idle"))
+	_action_tween.tween_callback(set.bind("z_index", 0))
 
 func play_telegraph_approach(target_x: float, approach_sec: float) -> void:
 	_kill_action_tween()

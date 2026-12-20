@@ -302,28 +302,38 @@ func _initialize() -> void:
 	var guard_clip: Dictionary = rig["skill_guard"] as Dictionary
 	var guard_ms: int = int((dm.call("get_skill", "sk_karma_guard") as Dictionary)["windupMs"])
 	chk("Thế Thủ's clip is as long as its action (850 ms + windupMs - 600)", absf(float(guard_clip["duration"]) * 1000.0 - float(guard_ms + 250)) < 1.0)
-	var mirrored: bool = false
+	var sheathed: bool = false
+	var drawn: bool = false
 	for tr: Variant in guard_clip["tracks"]:
-		if str((tr as Dictionary)["part"]) == "hand_front":
+		if str((tr as Dictionary)["part"]) == "blade":
 			for key: Variant in (tr as Dictionary)["keys"]:
-				mirrored = mirrored or float((key as Array)[4]) < 0.0
-	chk("Thế Thủ turns the katana back (fist, hilt and blade mirrored) with the free hand drawn over the blade", mirrored and (guard_clip["z"] as Dictionary).has("fore_back"))
+				sheathed = sheathed or float((key as Array)[4]) <= 0.0
+				drawn = drawn or float((key as Array)[4]) >= 1.0
+	chk("Thế Thủ draws the katana from the scabbard and puts it back (the blade grows from nothing), drawn over the body while the fingers wipe it", sheathed and drawn and (guard_clip["z"] as Dictionary).has("blade"))
 
 	# ---------------------------------------------------------------- the second half of the kit: clips, effects, pixelfx layers, reflect signal (docs/ai_specs/04, 05)
 	var rig2: Dictionary = (JSON.parse_string(FileAccess.get_file_as_string("res://assets/sprites/units/hero_hellfire_samurai/rig/rig.json")) as Dictionary)["anims"] as Dictionary
 	for sid2: String in ["sk_karma_pyre", "sk_karma_riposte", "sk_karma_realm", "sk_karma_wave", "sk_karma_mark", "sk_karma_absorb", "sk_karma_sever"]:
 		var sk2: Dictionary = dm.call("get_skill", sid2) as Dictionary
 		var clip2: String = str(sk2.get("anim", ""))
-		chk("%s has its own rig clip (%s) and effect, and its motion is known" % [sid2, clip2], rig2.has(clip2) and KarmaVfx.has_vfx(str(sk2.get("vfxId", ""))) and ["", "stay", "lunge", "pierce", "shadow_step"].has(str(sk2.get("motion", ""))))
-		chk("%s: an attack clip is one action long (0.85 s) or less (Đoạn Hồn Trảm may run 70 ms over into the blend back to idle)" % sid2, float((rig2[clip2] as Dictionary)["duration"]) <= (0.93 if sid2 == "sk_karma_sever" else 0.86))
+		var motion2: String = str(sk2.get("motion", ""))
+		chk("%s has its own rig clip (%s) and effect, and its motion is known" % [sid2, clip2], rig2.has(clip2) and KarmaVfx.has_vfx(str(sk2.get("vfxId", ""))) and ["", "stay", "lunge", "pierce", "shadow_step", "leap"].has(motion2))
+		# the action is 0.85 s plus how much later than 340 ms the blow lands (SkillEffects.timeline_extra_ms); a clip on the spot or a leap lasts its stayMs
+		var dur2: float = float((rig2[clip2] as Dictionary)["duration"])
+		var act2: float = 0.85 + maxf(0.0, float(int(sk2.get("impactMs", 340)) - 340)) / 1000.0
+		var fits2: bool = dur2 <= float(sk2.get("stayMs", 850)) / 1000.0 + 0.005 if ["stay", "leap"].has(motion2) else dur2 <= act2 + 0.005
+		chk("%s: its clip fits its action (0.85 s + the blow's delay, or its stayMs on the spot)" % sid2, fits2)
 	var body2: Dictionary = dm.call("get_skill", "sk_karma_body") as Dictionary
 	chk("Bất Diệt Hỏa Thân: its clip is as long as its action (850 ms + windupMs - 600)", absf(float((rig2["skill_body"] as Dictionary)["duration"]) * 1000.0 - float(int(body2["windupMs"]) + 250)) < 1.0 and KarmaVfx.has_vfx(str(body2["vfxId"])))
+	var exe: Dictionary = dm.call("get_skill", "sk_hellfire_execute") as Dictionary
+	var exe_clip: float = float((rig2[str(exe["anim"])] as Dictionary)["duration"]) * 1000.0
+	chk("Diêm La Trảm: its own clip lasts executeStayMs and the blow lands inside it", str(exe["anim"]) == "skill_execute" and str(exe.get("motion", "")) == "execute" and absf(exe_clip - float(exe["executeStayMs"])) < 1.0 and int(exe["impactMs"]) < int(exe["executeStayMs"]))
 	var layer_fx: Array[String] = []
-	for vid: String in ["vfx_karma_pyre", "vfx_karma_riposte", "vfx_karma_body", "vfx_karma_realm", "vfx_karma_wave", "vfx_karma_mark", "vfx_karma_absorb", "vfx_karma_sever"]:
+	for vid: String in ["vfx_karma_wave", "vfx_karma_rush", "vfx_karma_pyre", "vfx_karma_riposte", "vfx_karma_step", "vfx_karma_absorb", "vfx_karma_guard", "vfx_karma_body", "vfx_karma_mark", "vfx_karma_sever", "vfx_karma_realm", "vfx_execute"]:
 		for l: Variant in FxLayers.layers(vid):
 			layer_fx.append(str((l as Dictionary)["fx"]))
-	chk("every pixelfx layer of the shipped skills has its rendered frames (and a pivot)", layer_fx.size() >= 11 and layer_fx.all(func(f: String) -> bool: return FxFlip.available(f) and FxFlip.frames(f) != null and FxFlip.frames(f).get_frame_count("default") > 2))
-	chk("the pixelfx layers replace the procedural parts they list, others stay", FxLayers.dropped("vfx_karma_pyre", "pillars") and FxLayers.dropped("vfx_karma_realm", "rift") and FxLayers.dropped("vfx_karma_wave", "kite") and FxLayers.dropped("vfx_karma_mark", "sigil") and FxLayers.dropped("vfx_karma_absorb", "drink") and FxLayers.dropped("vfx_karma_sever", "line") and not FxLayers.dropped("vfx_karma_absorb", "threads") and not FxLayers.dropped("vfx_karma_pyre", "nothing"))
+	chk("every pixelfx layer of the twelve skills has its rendered frames (and a pivot)", layer_fx.size() >= 60 and layer_fx.all(func(f: String) -> bool: return FxFlip.available(f) and FxFlip.frames(f) != null and FxFlip.frames(f).get_frame_count("default") >= 1))
+	chk("the pixelfx layers replace the procedural parts they list, others stay", FxLayers.dropped("vfx_karma_realm", "rift") and FxLayers.dropped("vfx_karma_wave", "kite") and FxLayers.dropped("vfx_karma_mark", "sigil") and FxLayers.dropped("vfx_karma_absorb", "drink") and FxLayers.dropped("vfx_karma_sever", "line") and FxLayers.dropped("vfx_karma_step", "smoke") and FxLayers.dropped("vfx_karma_guard", "sparks") and FxLayers.dropped("vfx_karma_body", "embers") and FxLayers.dropped("vfx_execute", "cut") and not FxLayers.dropped("vfx_karma_sever", "nothing") and not FxLayers.dropped("vfx_karma_pyre", "pillars"))
 	chk("a missing effect is not available (the procedural effect would stay)", not FxFlip.available("no_such_effect") and FxFlip.frames("no_such_effect") == null)
 	var reflects: Array = []
 	bus.connect("karma_reflect", func(dmg: int) -> void: reflects.append(dmg))

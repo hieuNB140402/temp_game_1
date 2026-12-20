@@ -1,0 +1,117 @@
+{
+ "frames": [
+  {
+   "filename": "step64_stab 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 132,
+    "h": 62
+   },
+   "duration": 20
+  },
+  {
+   "filename": "step64_stab 1",
+   "frame": {
+    "x": 132,
+    "y": 0,
+    "w": 132,
+    "h": 62
+   },
+   "duration": 30
+  },
+  {
+   "filename": "step64_stab 2",
+   "frame": {
+    "x": 264,
+    "y": 0,
+    "w": 132,
+    "h": 62
+   },
+   "duration": 40
+  },
+  {
+   "filename": "step64_stab 3",
+   "frame": {
+    "x": 396,
+    "y": 0,
+    "w": 132,
+    "h": 62
+   },
+   "duration": 50
+  },
+  {
+   "filename": "step64_stab 4",
+   "frame": {
+    "x": 528,
+    "y": 0,
+    "w": 132,
+    "h": 62
+   },
+   "duration": 50
+  },
+  {
+   "filename": "step64_stab 5",
+   "frame": {
+    "x": 660,
+    "y": 0,
+    "w": 132,
+    "h": 62
+   },
+   "duration": 45
+  },
+  {
+   "filename": "step64_stab 6",
+   "frame": {
+    "x": 792,
+    "y": 0,
+    "w": 132,
+    "h": 62
+   },
+   "duration": 45
+  },
+  {
+   "filename": "step64_stab 7",
+   "frame": {
+    "x": 924,
+    "y": 0,
+    "w": 132,
+    "h": 62
+   },
+   "duration": 50
+  },
+  {
+   "filename": "step64_stab 8",
+   "frame": {
+    "x": 1056,
+    "y": 0,
+    "w": 132,
+    "h": 62
+   },
+   "duration": 55
+  },
+  {
+   "filename": "step64_stab 9",
+   "frame": {
+    "x": 1188,
+    "y": 0,
+    "w": 132,
+    "h": 62
+   },
+   "duration": 60
+  }
+ ],
+ "meta": {
+  "app": "art_src/hero_samurai64/fx",
+  "image": "sheet.png",
+  "size": {
+   "w": 1320,
+   "h": 62
+  },
+  "pivot": [
+   124,
+   44
+  ],
+  "loop": false
+ }
+}

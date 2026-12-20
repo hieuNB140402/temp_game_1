@@ -87,7 +87,8 @@ Không nới ngân sách để báo cáo đạt; muốn đổi thì hỏi chủ 
 
 ## 6. Hình ảnh và âm thanh
 
-- **Samurai làm lại bằng rig 2D như Malvok (2026-12-19):** hướng 3D bằng Blender đã dừng. Đang chờ chủ dự án gửi ảnh đứng `full.png`, tấm bộ phận `parts.png` (tạo bằng AI) và mô tả động tác, theo `art_src/hero_hellfire_samurai/rig2d/request/asset_request.md`. Sau đó: pilot 6 động tác trong bản sao, demo, duyệt rồi mới làm phần còn lại. Hiệu ứng kỹ năng: chủ dự án có thể gửi mô tả hoặc ảnh do AI tạo; làm thử một chiêu lớn trước để duyệt mức độ.
+- **Kẻ địch Kragor – Huyết Trảo Gỉ Sét (2026-12-19):** Elite của chương 2 và 3 (Malvok giữ chương 1). Hình đã duyệt: ép về ô 16 điểm như Malvok, mặt vẽ tay, vải quấn cẳng tay vẽ lại (`art_src/enemy_kragor/rig/work/grid/full_clean_128.png`, cách làm trong README cùng thư mục). Hồ sơ theo lượt đã duyệt (`art_src/enemy_kragor/design_turns.md`). Làm từng chiêu một theo GIF chủ dự án gửi: đứng thở (rig) và Hàm Xé Rung Trời (hình + cơ chế) đã duyệt, đang nằm trong bản sao demo; còn Tam Trảo, Bổ Trực, Huyết Tế, Liên Trảm, trúng đòn, choáng, chết, âm thanh, rồi mới đưa cả Kragor vào game.
+- **Samurai 64×64 (chibi, x1.5) đã vào game (2026-12-20):** khung xương 2D từ bộ asset `samurai_godot_rig` của chủ dự án (`art_src/hero_samurai64/`), cả 12 chiêu có clip và hiệu ứng pixel riêng, từng chiêu được duyệt qua demo (xem PLAN Task 18.2). Còn lại: âm thanh riêng cho Diêm La Trảm (chưa có, đang dùng âm chung), kiểm FPS và cảm giác chạm trên Pixel 3.
 - Lớp pixel hóa cho VFX (đã demo, chủ dự án chọn "để sau").
 - Âm thanh thật thay cho 48 âm tạm của samurai (`data/audio.json`, chuyển file bằng `tools/audio/to_wav.sh`).
 - Chữ trong UI đang viết thẳng trong code, chưa sẵn sàng dịch.

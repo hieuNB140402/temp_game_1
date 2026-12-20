@@ -1,0 +1,47 @@
+{
+ "frames": [
+  {
+   "filename": "qi64_fly 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 160,
+    "h": 160
+   },
+   "duration": 40
+  },
+  {
+   "filename": "qi64_fly 1",
+   "frame": {
+    "x": 160,
+    "y": 0,
+    "w": 160,
+    "h": 160
+   },
+   "duration": 40
+  },
+  {
+   "filename": "qi64_fly 2",
+   "frame": {
+    "x": 320,
+    "y": 0,
+    "w": 160,
+    "h": 160
+   },
+   "duration": 40
+  }
+ ],
+ "meta": {
+  "app": "art_src/hero_samurai64/fx/make_qi_fx.py",
+  "image": "sheet.png",
+  "size": {
+   "w": 480,
+   "h": 160
+  },
+  "pivot": [
+   80,
+   80
+  ],
+  "loop": false
+ }
+}

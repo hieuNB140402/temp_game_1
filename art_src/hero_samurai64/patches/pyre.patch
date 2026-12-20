@@ -1,0 +1,200 @@
+diff -ruN -x '*.import' demo_shogun/scenes/battle/KarmaVfxEx.gd ag_pyre/game/scenes/battle/KarmaVfxEx.gd
+--- demo_shogun/scenes/battle/KarmaVfxEx.gd	2026-12-19 21:09:46.919231126 +0700
++++ ag_pyre/game/scenes/battle/KarmaVfxEx.gd	2026-12-19 22:13:09.333843377 +0700
+@@ -34,7 +34,7 @@
+ 	FxLayers.play(host, str(skill.get("vfxId", "")), {"hero": h, "enemy": e, "tip": KarmaVfx.blade_point(host, 1.0), "hand": KarmaVfx.blade_point(host, 0.12)})   # pixelfx layers, when rendered
+ 	match str(skill.get("vfxId", "")):
+ 		"vfx_karma_wave": VfxKit.later(host, float(skill.get("impactMs", 340)) / 1000.0 - 0.17, _wave.bind(host, h, e, int(skill.get("hits", 1))))
+-		"vfx_karma_pyre": _pyre(host, e)
++		"vfx_karma_pyre": _pyre(host)
+ 		"vfx_karma_absorb": _absorb(host, h, e, stacks)
+ 		"vfx_karma_riposte": VfxKit.later(host, 0.30, _riposte.bind(host, e))
+ 		"vfx_karma_mark": KarmaVfxB.mark(host, h, e)
+@@ -119,15 +119,17 @@
+ 	VfxKit.hit_stop(host, 0.05, 0.06)
+ 
+ 
+-# ---------------------------------------------------------------- Thiên Hỏa Phần Thành: the katana is planted, five pillars of hell-fire rise under the enemy one after another
++# ---------------------------------------------------------------- Thiên Hỏa Phần Thành: the katana is driven into the stones, a burning crack runs to the enemy and five eruptions
++# of fire rise under it, each bigger than the last (pixel sheets, data/karma_fx.json); here only the floor shakes with the strike and with each eruption (the layers' "shake")
+ 
+-static func _pyre(host: Node, e: Vector2) -> void:
+-	VfxKit.later(host, 0.31, _plant_dust.bind(host, Vector2.ZERO))
+-	var offsets: Array[float] = [-34.0, 26.0, -8.0, 36.0, 0.0]
+-	for i: int in range(5):
+-		VfxKit.later(host, IMPACT + 0.13 * float(i), _pillar.bind(host, e + Vector2(offsets[i] - 20.0, 0.0), i))
++static func _pyre(host: Node) -> void:
++	for l: Variant in FxLayers.layers("vfx_karma_pyre"):
++		var d: Dictionary = l as Dictionary
++		if d.has("shake"):   # shakeT: when (s from the action start), else with the layer
++			VfxKit.later(host, float(d.get("shakeT", d.get("t", 0.0))), VfxKit.shake.bind(host, float(d["shake"]), 0.12))
+ 
+ 
++## The katana planted (Bất Diệt Hỏa Thân): sparks and dust at the point.
+ static func _plant_dust(host: Node, fallback: Vector2) -> void:
+ 	if not is_instance_valid(host):
+ 		return
+@@ -141,22 +143,6 @@
+ 	VfxKit.shake(host, 7.0, 0.12)
+ 
+ 
+-static func _pillar(host: Node, at: Vector2, i: int) -> void:
+-	if not is_instance_valid(host):
+-		return
+-	var fx: Node2D = VfxKit.root(host, at, 1.0, 30)
+-	var last: bool = i == 4
+-	if not FxLayers.dropped("vfx_karma_pyre", "pillars"):   # the pixelfx pillars replace these
+-		KarmaVfx.cracks(fx, Vector2(0, -2), 5 + i, 50.0 + 8.0 * float(i))
+-		burst(fx, Vector2(0, -2), 44 + 12 * i, Vector2(420.0, 860.0), 0.7, Vector2(4.0, 9.0), FIRE_RAMP, Vector2.UP, 4.0, Vector2(0.0, -220.0), Vector2(12.0 + 3.0 * float(i), 3.0), 0.8)
+-		VfxKit.flare(fx, Vector2(0, -8), KarmaVfx.GOLD, 120.0 + 20.0 * float(i), 0.2)
+-	VfxKit.shake(host, 4.0 + 2.0 * float(i), 0.1)
+-	if last:   # the last pillar breaks his armour (Vỡ Giáp): plates fly off
+-		var plate: Array[Color] = [Color(0.85, 0.82, 0.78), Color(0.5, 0.45, 0.42), Color(0.2, 0.18, 0.18, 0.0)]
+-		burst(fx, Vector2(0, -90), 18, Vector2(160.0, 420.0), 0.7, Vector2(5.0, 9.0), plate, Vector2.UP, 160.0, Vector2(0.0, 360.0), Vector2(26.0, 60.0), 0.95)
+-		VfxKit.hit_stop(host, 0.1, 0.04)
+-
+-
+ # ---------------------------------------------------------------- Tàn Tro Hấp Thụ: the Nghiệp Hỏa is pulled out of him in threads of ember and drunk into the hand; ash and gold rise where it lands
+ 
+ static func _absorb(host: Node, h: Vector2, e: Vector2, stacks: int) -> void:
+diff -ruN -x '*.import' demo_shogun/data/karma_fx.json ag_pyre/game/data/karma_fx.json
+--- demo_shogun/data/karma_fx.json	2026-12-19 21:39:06.320063064 +0700
++++ ag_pyre/game/data/karma_fx.json	2026-12-19 22:19:31.539681835 +0700
+@@ -3,49 +3,83 @@
+  "layers": {
+   "vfx_karma_pyre": [
+    {
+-    "fx": "pyre_pillar",
++    "fx": "pyre64_torch",
++    "anchor": "hero_ground",
++    "dx": 64.0,
++    "dy": -275.4,
++    "t": 0.21,
++    "px": 4.963,
++    "z": 34,
++    "to": "hero_ground",
++    "to_dx": 64.0,
++    "to_dy": -282.9,
++    "travel": 0.12
++   },
++   {
++    "fx": "pyre64_vein",
++    "anchor": "hero_ground",
++    "dx": 121.6,
++    "dy": -2.5,
++    "t": 0.37,
++    "px": 4.963,
++    "z": 34,
++    "shake": 6.0,
++    "shakeT": 0.37
++   },
++   {
++    "fx": "pyre64_erupt1",
+     "anchor": "enemy_ground",
+-    "dx": -110,
+-    "t": 0.12,
+-    "px": 2.6,
+-    "speed": 1.7,
+-    "z": 30
++    "dx": -148.9,
++    "dy": 0,
++    "t": 0.507,
++    "px": 4.963,
++    "z": 35,
++    "shake": 4.0,
++    "shakeT": 0.54
+    },
+    {
+-    "fx": "pyre_pillar",
++    "fx": "pyre64_erupt2",
+     "anchor": "enemy_ground",
+-    "dx": 50,
+-    "t": 0.27,
+-    "px": 2.6,
+-    "speed": 1.7,
+-    "z": 30
++    "dx": 89.3,
++    "dy": 0,
++    "t": 0.627,
++    "px": 4.963,
++    "z": 35,
++    "shake": 5.0,
++    "shakeT": 0.66
+    },
+    {
+-    "fx": "pyre_pillar",
++    "fx": "pyre64_erupt3",
+     "anchor": "enemy_ground",
+-    "dx": -55,
+-    "t": 0.42,
+-    "px": 2.6,
+-    "speed": 1.7,
+-    "z": 30
++    "dx": -59.6,
++    "dy": 0,
++    "t": 0.747,
++    "px": 4.963,
++    "z": 35,
++    "shake": 6.0,
++    "shakeT": 0.78
+    },
+    {
+-    "fx": "pyre_pillar",
++    "fx": "pyre64_erupt4",
+     "anchor": "enemy_ground",
+-    "dx": 110,
+-    "t": 0.57,
+-    "px": 2.6,
+-    "speed": 1.7,
+-    "z": 30
++    "dx": 148.9,
++    "dy": 0,
++    "t": 0.867,
++    "px": 4.963,
++    "z": 35,
++    "shake": 7.0,
++    "shakeT": 0.9
+    },
+    {
+-    "fx": "pyre_pillar",
++    "fx": "pyre64_erupt5",
+     "anchor": "enemy_ground",
+-    "dx": -10,
+-    "t": 0.72,
+-    "px": 2.6,
+-    "speed": 1.7,
+-    "z": 30
++    "dx": -9.9,
++    "dy": 0,
++    "t": 1.047,
++    "px": 4.963,
++    "z": 36,
++    "shake": 13.0,
++    "shakeT": 1.08
+    }
+   ],
+   "vfx_karma_riposte": [
+@@ -181,9 +215,6 @@
+   ]
+  },
+  "drop": {
+-  "vfx_karma_pyre": [
+-   "pillars"
+-  ],
+   "vfx_karma_riposte": [
+    "slash"
+   ],
+diff -ruN -x '*.import' demo_shogun/data/skills.json ag_pyre/game/data/skills.json
+--- demo_shogun/data/skills.json	2026-12-19 21:46:59.099291692 +0700
++++ ag_pyre/game/data/skills.json	2026-12-19 22:13:16.569940008 +0700
+@@ -164,7 +164,9 @@
+       "info": "5 đợt | +5 NH | Hỏa Ngục",
+       "anim": "skill_pyre",
+       "motion": "stay",
+-      "vfxId": "vfx_karma_pyre"
++      "vfxId": "vfx_karma_pyre",
++      "impactMs": 1080,
++      "stayMs": 1560
+     },
+     {
+       "id": "sk_karma_guard",

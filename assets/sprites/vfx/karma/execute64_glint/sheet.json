@@ -1,0 +1,67 @@
+{
+ "frames": [
+  {
+   "filename": "execute64_glint 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 21,
+    "h": 21
+   },
+   "duration": 30
+  },
+  {
+   "filename": "execute64_glint 1",
+   "frame": {
+    "x": 21,
+    "y": 0,
+    "w": 21,
+    "h": 21
+   },
+   "duration": 35
+  },
+  {
+   "filename": "execute64_glint 2",
+   "frame": {
+    "x": 42,
+    "y": 0,
+    "w": 21,
+    "h": 21
+   },
+   "duration": 45
+  },
+  {
+   "filename": "execute64_glint 3",
+   "frame": {
+    "x": 63,
+    "y": 0,
+    "w": 21,
+    "h": 21
+   },
+   "duration": 40
+  },
+  {
+   "filename": "execute64_glint 4",
+   "frame": {
+    "x": 84,
+    "y": 0,
+    "w": 21,
+    "h": 21
+   },
+   "duration": 35
+  }
+ ],
+ "meta": {
+  "app": "art_src/hero_samurai64/fx",
+  "image": "sheet.png",
+  "size": {
+   "w": 105,
+   "h": 21
+  },
+  "pivot": [
+   10,
+   10
+  ],
+  "loop": false
+ }
+}

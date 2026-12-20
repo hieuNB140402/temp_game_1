@@ -1,0 +1,107 @@
+{
+ "frames": [
+  {
+   "filename": "qi64_hit 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 160,
+    "h": 160
+   },
+   "duration": 33
+  },
+  {
+   "filename": "qi64_hit 1",
+   "frame": {
+    "x": 160,
+    "y": 0,
+    "w": 160,
+    "h": 160
+   },
+   "duration": 33
+  },
+  {
+   "filename": "qi64_hit 2",
+   "frame": {
+    "x": 320,
+    "y": 0,
+    "w": 160,
+    "h": 160
+   },
+   "duration": 40
+  },
+  {
+   "filename": "qi64_hit 3",
+   "frame": {
+    "x": 480,
+    "y": 0,
+    "w": 160,
+    "h": 160
+   },
+   "duration": 50
+  },
+  {
+   "filename": "qi64_hit 4",
+   "frame": {
+    "x": 640,
+    "y": 0,
+    "w": 160,
+    "h": 160
+   },
+   "duration": 60
+  },
+  {
+   "filename": "qi64_hit 5",
+   "frame": {
+    "x": 800,
+    "y": 0,
+    "w": 160,
+    "h": 160
+   },
+   "duration": 70
+  },
+  {
+   "filename": "qi64_hit 6",
+   "frame": {
+    "x": 960,
+    "y": 0,
+    "w": 160,
+    "h": 160
+   },
+   "duration": 80
+  },
+  {
+   "filename": "qi64_hit 7",
+   "frame": {
+    "x": 1120,
+    "y": 0,
+    "w": 160,
+    "h": 160
+   },
+   "duration": 90
+  },
+  {
+   "filename": "qi64_hit 8",
+   "frame": {
+    "x": 1280,
+    "y": 0,
+    "w": 160,
+    "h": 160
+   },
+   "duration": 100
+  }
+ ],
+ "meta": {
+  "app": "art_src/hero_samurai64/fx/make_qi_fx.py",
+  "image": "sheet.png",
+  "size": {
+   "w": 1440,
+   "h": 160
+  },
+  "pivot": [
+   80,
+   80
+  ],
+  "loop": false
+ }
+}

@@ -1,0 +1,588 @@
+diff -ruN -x '*.import' base/scenes/battle/FxLayers.gd game/scenes/battle/FxLayers.gd
+--- base/scenes/battle/FxLayers.gd	2026-12-19 23:22:58.278037404 +0700
++++ game/scenes/battle/FxLayers.gd	2026-12-20 00:16:13.017355856 +0700
+@@ -5,7 +5,8 @@
+ ## anchor: enemy_chest | enemy_ground | hero_chest | hero_ground | blade_hand | blade_tip; dx / dy offset it; t = seconds from the start of the action; px, rot, flip, additive, z, speed as FxFlip.play;
+ ## to / to_dx / to_dy / travel carry the effect along a path. "drop": {vfx_id: [parts]} names the procedural parts of that skill (see KarmaVfxEx / KarmaVfxB) that the layers replace.
+ ## minStacks / maxStacks: the layer plays only when ctx "stacks" (the enemy's Nghiệp Hỏa at the start of the action) is in that range; behind "hero": drawn just behind
+-## ctx "hero_node" (z 0, in the arena) instead of over everything.
++## ctx "hero_node" (z 0, in the arena) instead of over everything; "between": true: in the arena after the fighters (z 0), so over the enemy but
++## under the hero while he is drawn in front of it (Khai Mở: A Tu La Giới, the cleft down the enemy's front).
+ ## minShield: played only when the action gives at least that many fire-shield layers (ctx "shield", Thế Thủ's second seal).
+ 
+ const PATH: String = "res://data/karma_fx.json"
+@@ -64,6 +65,9 @@
+ 			into = (hero_node as Node2D).get_parent()
+ 			opts["behind"] = hero_node
+ 			opts["z"] = 0
++		elif bool(d.get("between", false)) and hero_node is Node2D and is_instance_valid(hero_node):   # in the arena after the fighters: over the enemy, under the hero while he is in front of it (z_index 1)
++			into = (hero_node as Node2D).get_parent()
++			opts["z"] = 0
+ 		FxFlip.play(into, str(d["fx"]), at, opts)
+ 
+ 
+diff -ruN -x '*.import' base/scenes/battle/KarmaAura.gd game/scenes/battle/KarmaAura.gd
+--- base/scenes/battle/KarmaAura.gd	2026-12-19 23:22:58.277562348 +0700
++++ game/scenes/battle/KarmaAura.gd	2026-12-19 23:46:43.165652579 +0700
+@@ -11,6 +11,7 @@
+ var fsm: BattleFSM
+ var hero: UnitActor
+ var enemy: UnitActor
++var _realm: RealmFloor           # the A Tu La realm's crevasse on the floor while it lasts
+ var _prev: Dictionary = {}
+ var _last: Dictionary = {}
+ var _fire: CPUParticles2D
+@@ -98,6 +99,8 @@
+ 	add_child(_brittle)
+ 	_mark.visible = false
+ 	_brittle.visible = false
++	_realm = RealmFloor.new()
++	add_child(_realm)
+ 
+ 
+ func _ramp(cols: Array[Color]) -> Gradient:
+@@ -164,6 +167,7 @@
+ 	_mark.visible = int(s["mark_turns"]) > 0
+ 	_brittle.visible = int(s["brittle_turns"]) > 0
+ 	_shield_hit(not _prev.is_empty() and int(s["shield"]) < int(_prev.get("shield", 0)))
++	_realm.set_turns(int(s["realm_turns"]), hero, enemy, not _prev.is_empty())
+ 	_prev = s.duplicate()
+ 
+ 
+diff -ruN -x '*.import' base/scenes/battle/KarmaVfxEx.gd game/scenes/battle/KarmaVfxEx.gd
+--- base/scenes/battle/KarmaVfxEx.gd	2026-12-19 23:22:58.278076152 +0700
++++ game/scenes/battle/KarmaVfxEx.gd	2026-12-19 23:45:50.546935022 +0700
+@@ -40,7 +40,7 @@
+ 		"vfx_karma_riposte": VfxKit.later(host, float(skill.get("impactMs", 340)) / 1000.0, _riposte.bind(host, e))   # on the blow
+ 		"vfx_karma_mark": KarmaVfxB.mark(host, h, e)
+ 		"vfx_karma_sever": VfxKit.later(host, 0.38, KarmaVfxB.sever.bind(host, e, stacks))
+-		"vfx_karma_realm": VfxKit.later(host, IMPACT, KarmaVfxB.realm.bind(host, h, e))
++		"vfx_karma_realm": _realm(host, h, e)
+ 
+ 
+ ## Self-only skills: BattleThemeHelper.play_self_cast calls this at the start of the action (KarmaVfx.play would run 0.58 s late).
+@@ -220,3 +220,22 @@
+ 		ClashVfx.streaks(host, at, 14, 60.0, 180.0, 260.0, KarmaVfx.GOLD, 0.32, (b - a).angle(), 0.9)
+ 	VfxKit.shake(host, 16.0, 0.2)
+ 	VfxKit.hit_stop(host, 0.1, 0.04)
++
++
++# ---------------------------------------------------------------- Khai Mở: A Tu La Giới: the gather, the leap's slashes, the tear in the air, the impact and the floor split across the
++# arena are pixel sheets (data/karma_fx.json, make_realm_fx.py; the realm's floor while it lasts is RealmFloor's); here only their camera beats: a layer's
++# "shake" at "shakeT" for "shakeSecs", and "hitStop" [secs, time scale] at "hitStopT" (s from the action start). The old violet rift stays without the sheets.
++
++static func _realm(host: Node, h: Vector2, e: Vector2) -> void:
++	if not FxLayers.dropped("vfx_karma_realm", "rift"):
++		VfxKit.later(host, IMPACT, KarmaVfxB.realm.bind(host, h, e))
++		return
++	for l: Variant in FxLayers.layers("vfx_karma_realm"):
++		var d: Dictionary = l as Dictionary
++		if bool(d.get("persistent", false)) or not FxFlip.available(str(d.get("fx", ""))):
++			continue
++		if d.has("shake"):
++			VfxKit.later(host, float(d.get("shakeT", d.get("t", 0.0))), VfxKit.shake.bind(host, float(d["shake"]), float(d.get("shakeSecs", 0.12))))
++		if d.has("hitStop"):
++			var hs: Array = d["hitStop"] as Array
++			VfxKit.later(host, float(d.get("hitStopT", d.get("t", 0.0))), VfxKit.hit_stop.bind(host, float(hs[0]), float(hs[1])))
+diff -ruN -x '*.import' base/scenes/battle/RealmFloor.gd game/scenes/battle/RealmFloor.gd
+--- base/scenes/battle/RealmFloor.gd	1970-01-01 07:00:00.000000000 +0700
++++ game/scenes/battle/RealmFloor.gd	2026-12-19 23:46:27.491508513 +0700
+@@ -0,0 +1,55 @@
++class_name RealmFloor
++extends Node
++## Khai Mở: A Tu La Giới while it lasts: the crevasse the skill split across the floor stays open, a dark line between dim crimson lips with a pulse
++## running out along it and a few embers rising (the "persistent" layers of vfx_karma_realm in data/karma_fx.json: role "floor" loops on the floor
++## behind the fighters, role "close" plays once when the realm ends: it flares and seals). Nothing over the fighters or the HUD. KarmaAura feeds it
++## the realm's turns on every karma change.
++
++const VFX: String = "vfx_karma_realm"
++var _loop: AnimatedSprite2D
++var _open: bool = false
++var _token: int = 0
++var _at: Vector2 = Vector2.ZERO   # the enemy's feet when the realm opened: the crevasse is laid out from the point he struck in front of them
++
++
++## The persistent layer of that role, or {} when it is not rendered.
++static func layer(role: String) -> Dictionary:
++	for l: Variant in FxLayers.layers(VFX):
++		var d: Dictionary = l as Dictionary
++		if bool(d.get("persistent", false)) and str(d.get("role", "")) == role and FxFlip.available(str(d.get("fx", ""))):
++			return d
++	return {}
++
++
++## turns = the realm's turns left; cast = it opens now under the skill (its own split plays first, the loop takes over "after" s later), else it was
++## already open (carried in from the last fight) and shows at once.
++func set_turns(turns: int, hero: Node2D, enemy: Node2D, cast: bool) -> void:
++	if turns > 0 and not _open:
++		_open = true
++		var d: Dictionary = layer("floor")
++		if d.is_empty() or hero == null or enemy == null:
++			return
++		_token += 1
++		var my: int = _token
++		_at = enemy.global_position   # now: by the time the loop takes over the enemy may be on its way to attack
++		var go: Callable = func() -> void:
++			if my == _token and _open and is_instance_valid(hero):
++				_loop = _play(d, hero, _at, true)
++		if cast:
++			VfxKit.later(self, float(d.get("after", 0.0)), go)
++		else:
++			go.call()
++	elif turns <= 0 and _open:
++		_open = false
++		_token += 1
++		if _loop != null and is_instance_valid(_loop):
++			_loop.queue_free()
++			var c: Dictionary = layer("close")
++			if not c.is_empty() and hero != null:
++				_play(c, hero, _at, false)
++		_loop = null
++
++
++func _play(d: Dictionary, hero: Node2D, feet: Vector2, loop: bool) -> AnimatedSprite2D:
++	var at: Vector2 = feet + Vector2(float(d.get("dx", 0.0)), float(d.get("dy", 0.0)))
++	return FxFlip.play(hero.get_parent(), str(d["fx"]), at, {"px": d.get("px", 4.963), "loop": loop, "z": 0, "behind": hero})   # on the floor, behind the fighters
+diff -ruN -x '*.import' base/scenes/battle/RealmFloor.gd.uid game/scenes/battle/RealmFloor.gd.uid
+--- base/scenes/battle/RealmFloor.gd.uid	1970-01-01 07:00:00.000000000 +0700
++++ game/scenes/battle/RealmFloor.gd.uid	2026-12-19 23:48:05.264253011 +0700
+@@ -0,0 +1 @@
++uid://tmccdrbhr4kn
+diff -ruN -x '*.import' base/scenes/battle/SkillMotion.gd game/scenes/battle/SkillMotion.gd
+--- base/scenes/battle/SkillMotion.gd	2026-12-19 23:22:58.278062902 +0700
++++ game/scenes/battle/SkillMotion.gd	2026-12-19 23:49:39.112896957 +0700
+@@ -1,7 +1,7 @@
+ class_name SkillMotion
+ extends RefCounted
+-## How the hero's body moves for skills that are not "dash to the enemy and strike": a pierce through the enemy (`motion: "pierce"`, Địa Ngục Xung Kích) and a shadow step to the
+-## enemy's back (`motion: "shadow_step"`, U Minh Bộ). Anything else (including no `motion`) is the usual dash and strike. One tween owned by the actor (adopt_action_tween), the pose comes
++## How the hero's body moves for skills that are not "dash to the enemy and strike": a pierce through the enemy (`motion: "pierce"`, Địa Ngục Xung Kích), a shadow step to the
++## enemy's back (`motion: "shadow_step"`, U Minh Bộ) and a leap onto it (`motion: "leap"`, Khai Mở: A Tu La Giới). Anything else (including no `motion`) is the usual dash and strike. One tween owned by the actor (adopt_action_tween), the pose comes
+ ## from the skill's rig clip (`anim`). The FSM's impact lands 0.34 s into the action; both sequences put the blow there.
+ 
+ const IMPACT_SEC: float = 0.34
+@@ -16,9 +16,71 @@
+ 		"pierce": _pierce(actor, enemy, skill)
+ 		"shadow_step": _shadow_step(actor, enemy, skill, stay_behind)
+ 		"execute": _execute(actor, enemy, str(skill.get("anim", "strike")))
++		"leap": _leap(actor, enemy, skill)
+ 		_: actor.play_attack_dash(enemy.position.x, false, str(skill.get("anim", "strike")))
+ 
+ 
++## Khai Mở: A Tu La Giới: he crouches at home (the clip), leaps high towards the enemy, hangs at the top, drops on it and strikes the floor in front of it,
++## holds, then slides home under the clip's hop and sheathes there. The skill's "leapArc" (s from the action start, pt): lift, apex, hang, land, leave,
++## home; height (the top of the leap), float (how much higher he drifts while he hangs), drift (and forward), apexPx (the top this far before the
++## landing), stopPx (he lands this far in front of the enemy). The sheets of make_realm_fx.py follow the same path (leap_at).
++static func _leap(actor: UnitActor, enemy: UnitActor, skill: Dictionary) -> void:
++	actor.set_pose(str(skill.get("anim", "strike")))
++	var a: Dictionary = skill.get("leapArc", {}) as Dictionary
++	var home: Vector2 = actor.position
++	var land := Vector2(enemy.position.x - float(a.get("stopPx", 170)), home.y)
++	var t0: float = float(a.get("lift", 0.38))
++	var t1: float = float(a.get("home", 1.6))
++	var sh: Node2D = actor.get_node_or_null("VisualRoot/Shadow") as Node2D   # his shadow stays on the floor, smaller the higher he is
++	var sh_at: Vector2 = sh.position if sh != null else Vector2.ZERO
++	var sh_sc: Vector2 = sh.scale if sh != null else Vector2.ONE
++	var tw: Tween = actor.create_tween()
++	actor.adopt_action_tween(tw)
++	tw.tween_interval(t0)
++	tw.tween_callback(actor.set.bind("z_index", 1))   # in front of the enemy while he is on it
++	var at: Callable = func(t: float) -> void:
++		actor.position = leap_at(t, a, home, land)
++		if sh != null:
++			var up: float = home.y - actor.position.y
++			sh.position = sh_at + Vector2(0.0, up / maxf(0.01, actor.visual_root.scale.y))
++			sh.scale = sh_sc * (1.0 - 0.45 * clampf(up / float(a.get("height", 190)), 0.0, 1.0))
++	tw.tween_method(at, t0, t1, t1 - t0)
++	tw.tween_callback(func() -> void:
++		actor.position = home
++		actor.z_index = 0
++		if sh != null:
++			sh.position = sh_at
++			sh.scale = sh_sc)
++	tw.tween_interval(maxf(0.01, float(skill.get("stayMs", 1860)) / 1000.0 - t1))
++	tw.tween_callback(actor.return_to_home.bind(0.05))
++
++
++## Where the leap has him at t (s from the action start): up and forward easing into the top, a slow drift while he hangs, the drop falling
++## faster to the landing, held, then the slide home on the ground.
++static func leap_at(t: float, a: Dictionary, home: Vector2, land: Vector2) -> Vector2:
++	var t0: float = float(a.get("lift", 0.38))
++	var t1: float = float(a.get("apex", 0.64))
++	var t2: float = float(a.get("hang", 0.9))
++	var t3: float = float(a.get("land", 1.04))
++	var t4: float = float(a.get("leave", 1.42))
++	var t5: float = float(a.get("home", 1.6))
++	var top := Vector2(land.x - float(a.get("apexPx", 80)), home.y - float(a.get("height", 190)))
++	var hung: Vector2 = top + Vector2(float(a.get("drift", 16)), -float(a.get("float", 12)))
++	if t < t0 or t >= t5:
++		return home
++	if t < t1:
++		var u: float = (t - t0) / (t1 - t0)
++		return Vector2(lerpf(home.x, top.x, 1.0 - pow(1.0 - u, 1.6)), lerpf(home.y, top.y, 1.0 - (1.0 - u) * (1.0 - u)))
++	if t < t2:
++		return top.lerp(hung, smoothstep(0.0, 1.0, (t - t1) / (t2 - t1)))
++	if t < t3:
++		var d: float = (t - t2) / (t3 - t2)
++		return hung.lerp(land, d * d)
++	if t < t4:
++		return land
++	return Vector2(lerpf(land.x, home.x, smoothstep(0.0, 1.0, (t - t4) / (t5 - t4))), home.y)
++
++
+ ## Plays the skill's clip on the spot (wave, pyre, absorb, mark, realm): no dash, the clip is the whole action (0.85 s, or the skill's "stayMs") and ends back at the idle pose.
+ static func _stay(actor: UnitActor, clip: String, secs: float = 0.85) -> void:
+ 	actor.set_pose(clip)
+diff -ruN -x '*.import' base/data/audio.json game/data/audio.json
+--- base/data/audio.json	2026-12-19 23:22:58.276717734 +0700
++++ game/data/audio.json	2026-12-20 00:17:07.637049363 +0700
+@@ -728,19 +728,19 @@
+               },
+               {
+                 "key": "hs_realm_leap",
+-                "delayMs": 180
++                "delayMs": 380
+               },
+               {
+                 "key": "hs_realm_slam",
+-                "delayMs": 340
++                "delayMs": 1040
+               },
+               {
+                 "key": "hs_realm_rift",
+-                "delayMs": 360
++                "delayMs": 1250
+               },
+               {
+                 "key": "hs_realm_pillar",
+-                "delayMs": 420
++                "delayMs": 1150
+               }
+             ]
+           }
+diff -ruN -x '*.import' base/data/karma_fx.json game/data/karma_fx.json
+--- base/data/karma_fx.json	2026-12-19 23:22:58.276734027 +0700
++++ game/data/karma_fx.json	2026-12-20 00:17:07.636655565 +0700
+@@ -104,22 +104,107 @@
+   ],
+   "vfx_karma_realm": [
+    {
+-    "fx": "realm_quake",
++    "fx": "realm64_gather",
+     "anchor": "hero_ground",
+-    "dx": 420,
+-    "dy": 6,
+-    "t": 0.1,
+-    "px": 4,
+-    "z": 29
++    "dx": 0,
++    "dy": 0,
++    "t": 0.0,
++    "px": 4.963,
++    "z": 0,
++    "behind": "hero",
++    "shake": 5.0,
++    "shakeT": 0.38,
++    "shakeSecs": 0.12
++   },
++   {
++    "fx": "realm64_rise",
++    "anchor": "hero_ground",
++    "dx": 0,
++    "dy": 0,
++    "t": 0.407,
++    "px": 4.963,
++    "z": 35
++   },
++   {
++    "fx": "realm64_chop",
++    "anchor": "enemy_ground",
++    "dx": 0,
++    "dy": 0,
++    "t": 0.902,
++    "px": 4.963,
++    "z": 36
++   },
++   {
++    "fx": "realm64_impact",
++    "anchor": "enemy_ground",
++    "dx": 0,
++    "dy": 0,
++    "t": 1.007,
++    "px": 4.963,
++    "z": 35,
++    "shake": 20.0,
++    "shakeT": 1.04,
++    "shakeSecs": 0.32,
++    "hitStop": [
++     0.1,
++     0.04
++    ],
++    "hitStopT": 1.05
+    },
+    {
+-    "fx": "realm_pillar",
++    "fx": "realm64_split",
+     "anchor": "enemy_ground",
+-    "dx": -30,
+-    "t": 0.3,
+-    "px": 3.2,
+-    "speed": 1.6,
+-    "z": 30
++    "dx": 0,
++    "dy": 0,
++    "t": 1.007,
++    "px": 4.963,
++    "z": 0,
++    "behind": "hero",
++    "shake": 8.0,
++    "shakeT": 1.596,
++    "shakeSecs": 0.16
++   },
++   {
++    "fx": "realm64_cleft",
++    "anchor": "enemy_ground",
++    "dx": 0,
++    "dy": 0,
++    "t": 1.04,
++    "px": 4.963,
++    "z": 0,
++    "behind": "hero",
++    "shake": 7.0,
++    "shakeT": 1.296,
++    "shakeSecs": 0.14
++   },
++   {
++    "fx": "realm64_cleft_low",
++    "anchor": "enemy_ground",
++    "dx": 0,
++    "dy": 0,
++    "t": 1.04,
++    "px": 4.963,
++    "z": 0,
++    "between": true
++   },
++   {
++    "fx": "realm64_floor",
++    "anchor": "enemy_ground",
++    "dx": 0,
++    "dy": 0,
++    "px": 4.963,
++    "persistent": true,
++    "role": "floor",
++    "after": 1.12
++   },
++   {
++    "fx": "realm64_close",
++    "anchor": "enemy_ground",
++    "dx": 0,
++    "dy": 0,
++    "px": 4.963,
++    "persistent": true,
++    "role": "close"
+    }
+   ],
+   "vfx_karma_body": [
+@@ -374,7 +459,8 @@
+    "streaks"
+   ],
+   "vfx_karma_realm": [
+-   "rift"
++   "rift",
++   "flash"
+   ],
+   "vfx_karma_body": [
+    "embers"
+diff -ruN -x '*.import' base/data/skills.json game/data/skills.json
+--- base/data/skills.json	2026-12-19 23:22:58.276742975 +0700
++++ game/data/skills.json	2026-12-19 23:50:34.628640224 +0700
+@@ -408,9 +408,24 @@
+       },
+       "info": "+4 NH | A Tu La 3 lượt",
+       "anim": "skill_realm",
+-      "motion": "stay",
++      "motion": "leap",
+       "leap": true,
+-      "vfxId": "vfx_karma_realm"
++      "vfxId": "vfx_karma_realm",
++      "impactMs": 1040,
++      "stayMs": 1860,
++      "leapArc": {
++        "lift": 0.38,
++        "apex": 0.64,
++        "hang": 0.9,
++        "land": 1.04,
++        "leave": 1.42,
++        "home": 1.6,
++        "height": 190,
++        "float": 12,
++        "drift": 16,
++        "apexPx": 80,
++        "stopPx": 200
++      }
+     }
+   ]
+ }
+diff -ruN -x '*.import' base/tools/audio/samurai_cues.json game/tools/audio/samurai_cues.json
+--- base/tools/audio/samurai_cues.json	2026-12-19 23:22:58.279752646 +0700
++++ game/tools/audio/samurai_cues.json	2026-12-20 00:17:07.637314292 +0700
+@@ -516,10 +516,10 @@
+    "skill": "sk_karma_realm",
+    "event": "start",
+    "delays": [
+-    180
++    380
+    ],
+    "priority": 2,
+-   "moment": "Bật nhảy lên",
++   "moment": "Bật nhảy lên, rút kiếm theo đường vỏ",
+    "length": "0.3 s",
+    "feel": "bật mạnh, gió",
+    "volumeDb": 0.0,
+@@ -530,10 +530,10 @@
+    "skill": "sk_karma_realm",
+    "event": "start",
+    "delays": [
+-    340
++    1040
+    ],
+    "priority": 1,
+-   "moment": "Cầm kiếm ngược hai tay đập xuống đất",
++   "moment": "Lao xuống chém dọc, mũi kiếm đập xuống nền đá",
+    "length": "0.7 s",
+    "feel": "nặng, đập xuống nền đá, rung sâu, màn hình tối lại",
+    "volumeDb": 3.0,
+@@ -544,10 +544,10 @@
+    "skill": "sk_karma_realm",
+    "event": "start",
+    "delays": [
+-    360
++    1250
+    ],
+    "priority": 1,
+-   "moment": "Vết nứt lửa tím chạy dọc mặt đất",
++   "moment": "Nền đá nứt toác ngang cả đấu trường, ánh đỏ đen trào lên, khe nứt lún vào nền",
+    "length": "0.6 s",
+    "feel": "đất nứt rền, lửa tím phun theo thứ tự",
+    "volumeDb": 0.0,
+@@ -558,10 +558,10 @@
+    "skill": "sk_karma_realm",
+    "event": "start",
+    "delays": [
+-    420
++    1150
+    ],
+    "priority": 1,
+-   "moment": "Cột lửa tím vọt lên xuyên địch",
++   "moment": "Ngay sau nhát chém, không gian nứt toác theo quỹ đạo lưỡi kiếm thành khe A Tu La",
+    "length": "0.9 s",
+    "feel": "cột lửa gầm, huyền ảo, tím, vang xa",
+    "volumeDb": 0.0,
+diff -ruN -x '*.import' base/tools/rig/realm_shot.gd game/tools/rig/realm_shot.gd
+--- base/tools/rig/realm_shot.gd	1970-01-01 07:00:00.000000000 +0700
++++ game/tools/rig/realm_shot.gd	2026-12-19 23:47:33.271296779 +0700
+@@ -0,0 +1,99 @@
++extends SceneTree
++## Khai Mở: A Tu La Giới in a battle: godot --path <proj> --resolution 540x960 --fixed-fps 30 -s realm_shot.gd -- <out dir> [frames] [turns]
++## Casts the realm with full AP and records `frames` frames (sk_karma_realm_NNN); with turns, then plays the turns it lasts with basic attacks (the
++## enemy's turns taken), recording every 3rd frame while it lasts (realm_turn_NNN) and every frame from the turn it ends (realm_end_NNN).
++## A copy of shogun_shot.gd's skill mode.
++
++var _hud: Node
++var _fsm: BattleFSM
++
++
++func _snap(out: String, name: String) -> void:
++	root.get_viewport().get_texture().get_image().save_png(out + "/" + name + ".png")
++
++
++func _wait_state(st: int, limit: int = 900) -> void:
++	var g: int = 0
++	while _fsm.current_state != st and g < limit:
++		await process_frame
++		g += 1
++
++
++func _heal() -> void:
++	_fsm.player_hp = _fsm.player_max_hp
++	root.get_node("EventBus").emit_signal("unit_hp_changed", true, _fsm.player_hp, _fsm.player_max_hp)
++	_fsm.enemy_hp = _fsm.enemy_max_hp
++	root.get_node("EventBus").emit_signal("unit_hp_changed", false, _fsm.enemy_hp, _fsm.enemy_max_hp)
++
++
++func _cast(out: String, frames: int) -> void:
++	var id: String = "sk_karma_realm"
++	if not (_fsm.hero_data.get("skillIds", []) as Array).has(id):
++		(_fsm.hero_data["skillIds"] as Array).append(id)
++	_heal()
++	_fsm._set_player_ap(9)
++	for i: int in range(6): await process_frame
++	print(id, " cast ", _fsm.submit_player_action(id))
++	var ha: Node2D = _hud.get("hero_actor") as Node2D
++	for f: int in range(frames):
++		await process_frame
++		_snap(out, "%s_%03d" % [id, f])
++		if ha != null and f % 3 == 0: print("POS ", f, " ", snappedf(ha.position.x, 0.1), " ", snappedf(ha.position.y, 0.1), " st ", _fsm.current_state, " realm ", _fsm.karma.realm_turns, " ts ", Engine.time_scale)
++
++
++func _turns(out: String) -> void:
++	var n: int = 0
++	var e: int = 0
++	var ended: int = -1
++	var g: int = 0
++	while g < 6000:
++		g += 1
++		await process_frame
++		if _fsm.current_state == BattleFSM.State.PLAYER_DECISION and _fsm.karma.realm_turns > 0 and ended < 0:
++			_heal()
++			for i: int in range(4): await process_frame
++			print("turn, realm ", _fsm.karma.realm_turns, " basic ", _fsm.submit_player_action(str(_fsm.hero_data.get("basicAttackId", ""))))
++		if _fsm.karma.realm_turns <= 0 and ended < 0:
++			ended = 0
++			print("realm ended, stance ", _fsm.karma.stance_name())
++		if ended >= 0:
++			_snap(out, "realm_end_%03d" % e)
++			e += 1
++			ended += 1
++			if ended > 45:
++				break
++		elif g % 3 == 0:
++			_snap(out, "realm_turn_%03d" % n)
++			n += 1
++	print("turn frames ", n, " end frames ", e)
++
++
++func _initialize() -> void:
++	var args: PackedStringArray = OS.get_cmdline_user_args()
++	var out: String = args[0]
++	var frames: int = int(args[1]) if args.size() > 1 else 90
++	DirAccess.make_dir_recursive_absolute(out)
++	await process_frame
++	await process_frame
++	var sm: Node = root.get_node("SaveManager")
++	sm.save_path = "user://shogun_demo_tmp.dat"; sm.reset_save()
++	sm.data["roster"]["selectedHeroId"] = "hero_hellfire_samurai"
++	sm.data["progression"]["selectedChapter"] = 1; sm.data["progression"]["selectedStage"] = 1
++	var em: Node = root.get_node("ExpeditionManager")   # chapter 1-1's ELITE node (node 3): Malvok, no shields
++	em.call("start_stage_expedition", 1, 1)
++	var nodes: Array = em.get("nodes")
++	(nodes[2] as Dictionary)["shieldLayers"] = 0
++	em.set("node_index", 2); em.set("contract_prompted_for_node", 2); em.set("battles_cleared", 2)
++	var sc: Node = load("res://scenes/battle/BattleScene.tscn").instantiate()
++	root.add_child(sc); current_scene = sc
++	for i: int in range(45): await process_frame
++	for n: Node in sc.find_children("*", "BattleFSM", true, false): _fsm = n as BattleFSM
++	for n: Node in sc.find_children("*", "BattleHUD", true, false): _hud = n
++	await _wait_state(BattleFSM.State.PLAYER_DECISION)
++	for i: int in range(20): await process_frame
++	print("ENEMY ", _fsm.enemy_data.get("id"), " hp ", _fsm.enemy_hp)
++	await _cast(out, frames)
++	if args.size() > 2:
++		await _turns(out)
++	print("END state ", _fsm.current_state)
++	quit()
+diff -ruN -x '*.import' base/tools/rig/realm_shot.gd.uid game/tools/rig/realm_shot.gd.uid
+--- base/tools/rig/realm_shot.gd.uid	1970-01-01 07:00:00.000000000 +0700
++++ game/tools/rig/realm_shot.gd.uid	2026-12-19 23:48:05.414140615 +0700
+@@ -0,0 +1 @@
++uid://b10ggc1nl7syj

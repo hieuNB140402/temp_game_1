@@ -1,0 +1,207 @@
+{
+ "frames": [
+  {
+   "filename": "body64_blaze 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 90,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "body64_blaze 1",
+   "frame": {
+    "x": 90,
+    "y": 0,
+    "w": 90,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "body64_blaze 2",
+   "frame": {
+    "x": 180,
+    "y": 0,
+    "w": 90,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "body64_blaze 3",
+   "frame": {
+    "x": 270,
+    "y": 0,
+    "w": 90,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "body64_blaze 4",
+   "frame": {
+    "x": 360,
+    "y": 0,
+    "w": 90,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "body64_blaze 5",
+   "frame": {
+    "x": 450,
+    "y": 0,
+    "w": 90,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "body64_blaze 6",
+   "frame": {
+    "x": 540,
+    "y": 0,
+    "w": 90,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "body64_blaze 7",
+   "frame": {
+    "x": 630,
+    "y": 0,
+    "w": 90,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "body64_blaze 8",
+   "frame": {
+    "x": 720,
+    "y": 0,
+    "w": 90,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "body64_blaze 9",
+   "frame": {
+    "x": 810,
+    "y": 0,
+    "w": 90,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "body64_blaze 10",
+   "frame": {
+    "x": 900,
+    "y": 0,
+    "w": 90,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "body64_blaze 11",
+   "frame": {
+    "x": 990,
+    "y": 0,
+    "w": 90,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "body64_blaze 12",
+   "frame": {
+    "x": 1080,
+    "y": 0,
+    "w": 90,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "body64_blaze 13",
+   "frame": {
+    "x": 1170,
+    "y": 0,
+    "w": 90,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "body64_blaze 14",
+   "frame": {
+    "x": 1260,
+    "y": 0,
+    "w": 90,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "body64_blaze 15",
+   "frame": {
+    "x": 1350,
+    "y": 0,
+    "w": 90,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "body64_blaze 16",
+   "frame": {
+    "x": 1440,
+    "y": 0,
+    "w": 90,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "body64_blaze 17",
+   "frame": {
+    "x": 1530,
+    "y": 0,
+    "w": 90,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "body64_blaze 18",
+   "frame": {
+    "x": 1620,
+    "y": 0,
+    "w": 90,
+    "h": 116
+   },
+   "duration": 33
+  }
+ ],
+ "meta": {
+  "app": "art_src/hero_samurai64/fx",
+  "image": "sheet.png",
+  "size": {
+   "w": 1710,
+   "h": 116
+  },
+  "pivot": [
+   55.5,
+   111.5
+  ],
+  "loop": false
+ }
+}

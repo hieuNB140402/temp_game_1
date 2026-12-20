@@ -88,6 +88,15 @@ Rig skill clips: an animation may declare `ramp` (`fire` | `blood`) and `fx` tra
 
 All Hellfire Samurai animations, including `skill_eruption` and `defeated`, are rig clips; `defeated` holds its last pose and fades via the actor's modulate tween as before. For a rig clip that replaces a dash-and-strike pose (`skill_eruption`), the damage event fires when `set_pose` is called, so put the slash at the start of the clip.
 
+### Pixel character size (enemy rigs, decided 2026-12-19)
+Every pixel character is drawn on one 128 x 128 art grid (a 2048 x 2048 source, 16 px blocks; wide poses 3072 x 2048 with the same blocks) and checked with
+`art_src/asset_prompt/check_asset.py`. Size comes from how many rows the character fills, the on-screen scale only fine-tunes it (rig.json `display`, times
+`UnitActor` 1.16 for bosses): normal enemies 90-100 rows at 0.83 (one art pixel = 3.3 pt), elites 108-113 rows at 0.83 (Malvok, Kragor), bosses 113-120 rows at
+0.96-1.1 total (3.8-4.4 pt). Never above 1.1 (pixels would look coarser than the hero's and the 4 pt VFX grid) or below about 0.7 (claws and eyes vanish); a boss
+about twice the hero's height gets its own 256 grid instead of scaling a 128 picture. A pixel hero, if ever, uses the same grid at about 85 rows. Exception chosen by the owner (2026-12-19): the 64 x 64 chibi samurai is drawn at x1.5,
+one art pixel = 6 rig px at display 0.8271 = 4.96 pt (60 rows, about 300 pt), built by `art_src/hero_samurai64/rig/tools/build_rig64.py <src> <out> 6`.
+Prompts for the owner's image AI: `art_src/asset_prompt/PROMPT.md`.
+
 ### Scene wiring rule
 A Node-typed `@export` (for example `@export var hero_actor: UnitActor`) assigned in a `.tscn` as `hero_actor = NodePath("../HeroActor")` is only resolved if the node header lists it: `[node name="X" type="Node" parent="." node_paths=PackedStringArray("hero_actor")]`. Without it the property stays null with no error. `BattleJuiceController` (camera shake, hit flash, telegraph outline, VFX anchors) and `BuffLook` rely on this; `BattleHUD` uses `NodePath` exports and `get_node` instead.
 

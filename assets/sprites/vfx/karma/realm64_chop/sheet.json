@@ -1,0 +1,87 @@
+{
+ "frames": [
+  {
+   "filename": "realm64_chop 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 122
+   },
+   "duration": 33
+  },
+  {
+   "filename": "realm64_chop 1",
+   "frame": {
+    "x": 85,
+    "y": 0,
+    "w": 85,
+    "h": 122
+   },
+   "duration": 33
+  },
+  {
+   "filename": "realm64_chop 2",
+   "frame": {
+    "x": 170,
+    "y": 0,
+    "w": 85,
+    "h": 122
+   },
+   "duration": 33
+  },
+  {
+   "filename": "realm64_chop 3",
+   "frame": {
+    "x": 255,
+    "y": 0,
+    "w": 85,
+    "h": 122
+   },
+   "duration": 33
+  },
+  {
+   "filename": "realm64_chop 4",
+   "frame": {
+    "x": 340,
+    "y": 0,
+    "w": 85,
+    "h": 122
+   },
+   "duration": 33
+  },
+  {
+   "filename": "realm64_chop 5",
+   "frame": {
+    "x": 425,
+    "y": 0,
+    "w": 85,
+    "h": 122
+   },
+   "duration": 33
+  },
+  {
+   "filename": "realm64_chop 6",
+   "frame": {
+    "x": 510,
+    "y": 0,
+    "w": 85,
+    "h": 122
+   },
+   "duration": 33
+  }
+ ],
+ "meta": {
+  "app": "art_src/hero_samurai64/fx",
+  "image": "sheet.png",
+  "size": {
+   "w": 595,
+   "h": 122
+  },
+  "pivot": [
+   76,
+   114
+  ],
+  "loop": false
+ }
+}

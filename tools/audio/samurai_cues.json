@@ -180,7 +180,7 @@
    "skill": "sk_karma_guard",
    "event": "start",
    "delays": [
-    0
+    140
    ],
    "priority": 2,
    "moment": "Nâng kiếm ngang ngực, mũi kiếm quay lại",
@@ -194,7 +194,7 @@
    "skill": "sk_karma_guard",
    "event": "start",
    "delays": [
-    420
+    330
    ],
    "priority": 1,
    "moment": "Tay vuốt dọc lưỡi, lửa lạnh chạy theo tay",
@@ -208,7 +208,7 @@
    "skill": "sk_karma_guard",
    "event": "start",
    "delays": [
-    1080
+    745
    ],
    "priority": 1,
    "moment": "Tay nhấc khỏi mũi kiếm và hất",
@@ -278,7 +278,7 @@
    "skill": "sk_karma_riposte",
    "event": "start",
    "delays": [
-    300
+    385
    ],
    "priority": 1,
    "moment": "Chém ngược từ dưới lên",
@@ -292,7 +292,7 @@
    "skill": "sk_karma_riposte",
    "event": "start",
    "delays": [
-    340
+    440
    ],
    "priority": 1,
    "moment": "Ngôi sao bùng nổ trên mặt địch",
@@ -351,7 +351,7 @@
     0
    ],
    "priority": 2,
-   "moment": "Tay phụ đưa lên, làm dấu ấn",
+   "moment": "Gồng người, tay nắm chuôi kiếm, vỏ kiếm xoay ngang",
    "length": "0.3 s",
    "feel": "nhẹ, kim loại và hơi thở",
    "volumeDb": 0.0,
@@ -362,10 +362,10 @@
    "skill": "sk_karma_mark",
    "event": "start",
    "delays": [
-    250
+    150
    ],
    "priority": 1,
-   "moment": "Bước dài, đâm thẳng ra",
+   "moment": "Rút kiếm ngang theo vỏ, hất mũi kiếm ném dấu ấn",
    "length": "0.3 s",
    "feel": "vút thẳng, sắc, ngắn",
    "volumeDb": 0.0,
@@ -376,10 +376,10 @@
    "skill": "sk_karma_mark",
    "event": "start",
    "delays": [
-    280
+    190
    ],
    "priority": 1,
-   "moment": "Pháo hiệu vọt lên trên đầu địch",
+   "moment": "Dấu ấn lửa bay tới, đóng vào ngực địch, lửa leo lên đầu",
    "length": "0.7 s",
    "feel": "xì xì lửa bay lên, vút cao",
    "volumeDb": 0.0,
@@ -390,10 +390,10 @@
    "skill": "sk_karma_mark",
    "event": "start",
    "delays": [
-    700
+    480
    ],
    "priority": 1,
-   "moment": "Ngôi sao treo, dấu ấn đóng xuống",
+   "moment": "Chuôi kiếm chạm vỏ (cạch), dấu ấn bùng cháy trên đầu địch",
    "length": "0.5 s",
    "feel": "chuông trầm đóng dấu, lửa nhỏ, dư âm",
    "volumeDb": 0.0,
@@ -404,7 +404,7 @@
    "skill": "sk_karma_step",
    "event": "start",
    "delays": [
-    0
+    90
    ],
    "priority": 1,
    "moment": "Nhân vật tan thành khói đen",
@@ -418,7 +418,7 @@
    "skill": "sk_karma_step",
    "event": "start",
    "delays": [
-    340
+    430
    ],
    "priority": 1,
    "moment": "Đâm từ sau lưng",
@@ -432,7 +432,7 @@
    "skill": "sk_karma_step",
    "event": "start",
    "delays": [
-    360
+    510
    ],
    "priority": 1,
    "moment": "Nghiệp Hỏa phun ra từ vết thương",
@@ -446,10 +446,10 @@
    "skill": "sk_karma_sever",
    "event": "start",
    "delays": [
-    0
+    180
    ],
    "priority": 2,
-   "moment": "Kiếm dựng trước mặt, khoảng lặng",
+   "moment": "Thế iai tĩnh lặng, rút kiếm chậm theo đường vỏ, ánh lạnh trên thép",
    "length": "0.3 s",
    "feel": "hơi nín, kim loại rất nhẹ",
    "volumeDb": 0.0,
@@ -460,10 +460,10 @@
    "skill": "sk_karma_sever",
    "event": "start",
    "delays": [
-    280
+    340
    ],
    "priority": 2,
-   "moment": "Lướt qua địch",
+   "moment": "Biến mất, lướt xuyên qua địch (chỉ một vệt thẳng)",
    "length": "0.2 s",
    "feel": "vụt, gió",
    "volumeDb": 0.0,
@@ -474,10 +474,10 @@
    "skill": "sk_karma_sever",
    "event": "start",
    "delays": [
-    400
+    785
    ],
    "priority": 1,
-   "moment": "Nhát bổ xuyên người, tia sáng trắng",
+   "moment": "Cạch: kiếm vào vỏ, vết chém trắng xanh mở trên người địch",
    "length": "0.5 s",
    "feel": "một nhát cắt thật sạch, cao, kèm tiếng 'ting' sáng, rồi im",
    "volumeDb": 1.0,
@@ -488,10 +488,10 @@
    "skill": "sk_karma_sever",
    "event": "start",
    "delays": [
-    520
+    830
    ],
    "priority": 2,
-   "moment": "Linh hồn bay lên, khói tím dưới sàn",
+   "moment": "Hồn lửa lạnh bị xé ra khỏi vết chém, bay lên",
    "length": "1.0 s",
    "feel": "thì thầm, gió nhẹ, hơi ma mị",
    "volumeDb": 0.0,
@@ -516,10 +516,10 @@
    "skill": "sk_karma_realm",
    "event": "start",
    "delays": [
-    180
+    380
    ],
    "priority": 2,
-   "moment": "Bật nhảy lên",
+   "moment": "Bật nhảy lên, rút kiếm theo đường vỏ",
    "length": "0.3 s",
    "feel": "bật mạnh, gió",
    "volumeDb": 0.0,
@@ -530,10 +530,10 @@
    "skill": "sk_karma_realm",
    "event": "start",
    "delays": [
-    340
+    1040
    ],
    "priority": 1,
-   "moment": "Cầm kiếm ngược hai tay đập xuống đất",
+   "moment": "Lao xuống chém dọc, mũi kiếm đập xuống nền đá",
    "length": "0.7 s",
    "feel": "nặng, đập xuống nền đá, rung sâu, màn hình tối lại",
    "volumeDb": 3.0,
@@ -544,10 +544,10 @@
    "skill": "sk_karma_realm",
    "event": "start",
    "delays": [
-    360
+    1250
    ],
    "priority": 1,
-   "moment": "Vết nứt lửa tím chạy dọc mặt đất",
+   "moment": "Nền đá nứt toác ngang cả đấu trường, ánh đỏ đen trào lên, khe nứt lún vào nền",
    "length": "0.6 s",
    "feel": "đất nứt rền, lửa tím phun theo thứ tự",
    "volumeDb": 0.0,
@@ -558,10 +558,10 @@
    "skill": "sk_karma_realm",
    "event": "start",
    "delays": [
-    420
+    1150
    ],
    "priority": 1,
-   "moment": "Cột lửa tím vọt lên xuyên địch",
+   "moment": "Ngay sau nhát chém, không gian nứt toác theo quỹ đạo lưỡi kiếm thành khe A Tu La",
    "length": "0.9 s",
    "feel": "cột lửa gầm, huyền ảo, tím, vang xa",
    "volumeDb": 0.0,

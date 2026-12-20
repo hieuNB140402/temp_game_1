@@ -118,11 +118,11 @@ func _refresh_execute() -> void:
 
 func _on_execution(killed: bool) -> void:
 	var e: UnitActor = hud.enemy_actor
+	ExecutionVfx.landed(hud.get_parent().get_node_or_null("BattleJuiceController"), e, killed, fsm.mech.execution_skill(fsm))   # cut in two and burnt to ash, or a burning scar
 	if not killed:   # it stood the blow (a boss): the call goes on the banner, clear of STAGGERED and the damage number
 		BattleThemeHelper.set_banner(hud.state_banner_bg, hud.state_banner, "EXECUTION", UiTokens.BLOOD_LIGHT, UiTokens.BLOOD, true)
 		return
 	_on_staggered(false)
-	ExecutionVfx.kill(hud.get_parent().get_node_or_null("BattleJuiceController"), e.global_position)
 	BattleThemeHelper.set_banner(hud.state_banner_bg, hud.state_banner, "EXECUTED  ·  BONUS GOLD", UiTokens.GOLD_LIGHT, UiTokens.BLOOD, true)
 
 

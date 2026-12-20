@@ -48,7 +48,19 @@
       "anim": "skill_execute",
       "motion": "execute",
       "leap": true,
-      "vfxId": "vfx_execute"
+      "vfxId": "vfx_execute",
+      "impactMs": 1980,
+      "executeStayMs": 2720,
+      "executeFx": {"px": 4.963, "glintT": 1.50, "glintAt": 0.9, "shade": [0.24, 0.02, 0.05],
+                    "dim": [[0.05, 0.06], [0.30, 0.10], [0.70, 0.15], [1.10, 0.19], [1.45, 0.24], [1.98, 0.0]],
+                    "eyes": {"t": 1.50, "secs": 0.98, "part": "head", "cells": [[11, 14, 1], [11, 15, 2], [12, 15, 1], [16, 15, 1], [16, 14, 0]]},
+                    "qi": {"launchT": 1.933, "from": [227.3, -173.6], "to": [119.1, 0.0], "hold": 0.05, "after": 0.25, "z": 36},
+                    "cut": {"dx": -25, "dy": -141.4, "center": [-47.8, -425.8], "radius": 428.5, "slide": [0.8, -0.6]},
+                    "hitStop": [0.14, 0.02], "shake": [14.0, 0.25], "flashZ": 34,
+                    "flash": [[0.0, 0.85, [1.0, 0.92, 0.66]], [0.035, 0.7, [1.0, 0.74, 0.36]], [0.07, 0.5, [0.96, 0.44, 0.16]],
+                              [0.105, 0.32, [0.8, 0.14, 0.06]], [0.14, 0.14, [0.6, 0.05, 0.04]], [0.175, 0.0]], "scarT": 0.30,
+                    "ash": {"lipT": 0.04, "freezeT": 0.10, "split": [[0.30, 1, 0], [0.36, 2, 2], [0.42, 3, 5], [0.48, 3, 8], [0.54, 4, 12]], "burnT": 0.55, "burnSecs": 0.6,
+                            "reachPx": 44, "flakesT": 0.6}}
     },
     {
       "id": "sk_karma_chain",
@@ -84,7 +96,7 @@
       "type": "SKILL",
       "apCost": 3,
       "apGain": 0,
-      "damageMultiplier": 1.5,
+      "damageMultiplier": 0.75,
       "breakDamage": 40,
       "ignoreDefRatio": 0.0,
       "statusEffects": [],
@@ -100,10 +112,13 @@
           }
         ]
       },
-      "info": "+2 NH | Tàn Tro",
+      "info": "2 nhát | +2 NH | Tàn Tro",
       "anim": "skill_wave",
       "motion": "stay",
-      "vfxId": "vfx_karma_wave"
+      "vfxId": "vfx_karma_wave",
+      "hits": 2,
+      "impactMs": 720,
+      "stayMs": 1100
     },
     {
       "id": "sk_karma_rush",
@@ -128,6 +143,9 @@
         ]
       },
       "info": "Xuyên giáp | +10%/NH",
+      "behindPx": 100,
+      "dashGhost": {"every": 125, "body": [0.48, 0.05, 0.09, 0.3], "rim": [0.96, 0.38, 0.15, 0.75], "life": [0.05, 0.26]},
+      "dashFire": {"fx": ["rush64_ground_a", "rush64_ground_b", "rush64_ground_c"], "every": 92, "dy": 6, "px": 4.963, "z": 33},
       "anim": "skill_rush",
       "motion": "pierce",
       "vfxId": "vfx_karma_rush"
@@ -158,7 +176,9 @@
       "info": "5 đợt | +5 NH | Hỏa Ngục",
       "anim": "skill_pyre",
       "motion": "stay",
-      "vfxId": "vfx_karma_pyre"
+      "vfxId": "vfx_karma_pyre",
+      "impactMs": 1080,
+      "stayMs": 1560
     },
     {
       "id": "sk_karma_guard",
@@ -198,7 +218,7 @@
       },
       "info": "Khiên | Luyện Ngục",
       "windupAnim": "skill_guard",
-      "windupMs": 1250,
+      "windupMs": 1400,
       "vfxId": "vfx_karma_guard"
     },
     {
@@ -229,7 +249,9 @@
       "info": "Hút NH, hồi HP | Tàn Tro",
       "anim": "skill_absorb",
       "motion": "stay",
-      "vfxId": "vfx_karma_absorb"
+      "vfxId": "vfx_karma_absorb",
+      "impactMs": 880,
+      "stayMs": 1220
     },
     {
       "id": "sk_karma_riposte",
@@ -257,6 +279,10 @@
       "info": "+3 NH | Hỏa Ngục",
       "anim": "skill_riposte",
       "motion": "lunge",
+      "impactMs": 440,
+      "coilMs": 300,
+      "finishMs": 260,
+      "dashGhost": {"every": 110, "body": [0.48, 0.05, 0.09, 0.3], "rim": [0.96, 0.38, 0.15, 0.75], "life": [0.05, 0.22]},
       "vfxId": "vfx_karma_riposte"
     },
     {
@@ -277,7 +303,7 @@
       },
       "info": "Phản nổ 2 lượt | Luyện Ngục",
       "windupAnim": "skill_body",
-      "windupMs": 850,
+      "windupMs": 1150,
       "vfxId": "vfx_karma_body"
     },
     {
@@ -305,7 +331,9 @@
       "info": "Dấu Ấn 2 lượt",
       "anim": "skill_mark",
       "motion": "stay",
-      "vfxId": "vfx_karma_mark"
+      "vfxId": "vfx_karma_mark",
+      "impactMs": 480,
+      "stayMs": 720
     },
     {
       "id": "sk_karma_step",
@@ -341,7 +369,11 @@
       "info": "Nổ NH | Tàn Tro",
       "anim": "skill_step",
       "motion": "shadow_step",
-      "vfxId": "vfx_karma_step"
+      "vfxId": "vfx_karma_step",
+      "impactMs": 450,
+      "behindPx": 150,
+      "shadowStep": {"vanish": 0.14, "appear": 0.25, "leave": 0.69, "home": 0.81, "secs": 0.07, "lead": 0.07, "sheathed": 0.93, "fx": "step64_shadow", "px": 4.963, "dy": 4, "z": 0, "shade": [0.09, 0.03, 0.08], "rim": [0.66, 0.1, 0.09]},
+      "stepBlast": {"brand": "step64_brand", "fx": ["step64_burst_a", "step64_burst_b", "step64_burst_c"], "big": "step64_burst_big", "bigFrom": 6, "px": 4.963, "first": 0.08, "every": 0.065, "span": 0.42, "light": 0.016, "center": [-35, -185], "points": [[-75, -160], [10, -230], [-70, -265], [-20, -95], [40, -150], [-100, -205], [-30, -305], [-50, -45]]}
     },
     {
       "id": "sk_karma_sever",
@@ -371,6 +403,10 @@
       "info": "Theo HP mất & NH | Tàn Tro",
       "anim": "skill_sever",
       "motion": "pierce",
+      "impactMs": 800,
+      "behindPx": 110,
+      "pierce": {"at": 0.34, "travel": 0.05, "hold": 0.62, "vanish": true},
+      "severFx": {"bigLost": 0.5, "stopAt": 0.065, "stop": 0.13, "shake": 12.0, "shakeBig": 18.0},
       "vfxId": "vfx_karma_sever"
     },
     {
@@ -390,9 +426,24 @@
       },
       "info": "+4 NH | A Tu La 3 lượt",
       "anim": "skill_realm",
-      "motion": "stay",
+      "motion": "leap",
       "leap": true,
-      "vfxId": "vfx_karma_realm"
+      "vfxId": "vfx_karma_realm",
+      "impactMs": 1040,
+      "stayMs": 1860,
+      "leapArc": {
+        "lift": 0.38,
+        "apex": 0.64,
+        "hang": 0.9,
+        "land": 1.04,
+        "leave": 1.42,
+        "home": 1.6,
+        "height": 190,
+        "float": 12,
+        "drift": 16,
+        "apexPx": 80,
+        "stopPx": 200
+      }
     }
   ]
 }

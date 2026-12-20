@@ -1,0 +1,97 @@
+{
+ "frames": [
+  {
+   "filename": "execute64_qi 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 101,
+    "h": 41
+   },
+   "duration": 33
+  },
+  {
+   "filename": "execute64_qi 1",
+   "frame": {
+    "x": 101,
+    "y": 0,
+    "w": 101,
+    "h": 41
+   },
+   "duration": 33
+  },
+  {
+   "filename": "execute64_qi 2",
+   "frame": {
+    "x": 202,
+    "y": 0,
+    "w": 101,
+    "h": 41
+   },
+   "duration": 33
+  },
+  {
+   "filename": "execute64_qi 3",
+   "frame": {
+    "x": 303,
+    "y": 0,
+    "w": 101,
+    "h": 41
+   },
+   "duration": 33
+  },
+  {
+   "filename": "execute64_qi 4",
+   "frame": {
+    "x": 404,
+    "y": 0,
+    "w": 101,
+    "h": 41
+   },
+   "duration": 34
+  },
+  {
+   "filename": "execute64_qi 5",
+   "frame": {
+    "x": 505,
+    "y": 0,
+    "w": 101,
+    "h": 41
+   },
+   "duration": 40
+  },
+  {
+   "filename": "execute64_qi 6",
+   "frame": {
+    "x": 606,
+    "y": 0,
+    "w": 101,
+    "h": 41
+   },
+   "duration": 50
+  },
+  {
+   "filename": "execute64_qi 7",
+   "frame": {
+    "x": 707,
+    "y": 0,
+    "w": 101,
+    "h": 41
+   },
+   "duration": 60
+  }
+ ],
+ "meta": {
+  "app": "art_src/hero_samurai64/fx",
+  "image": "sheet.png",
+  "size": {
+   "w": 808,
+   "h": 41
+  },
+  "pivot": [
+   97,
+   14
+  ],
+  "loop": false
+ }
+}

@@ -1,0 +1,167 @@
+{
+ "frames": [
+  {
+   "filename": "pyre64_erupt5 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 80,
+    "h": 184
+   },
+   "duration": 33
+  },
+  {
+   "filename": "pyre64_erupt5 1",
+   "frame": {
+    "x": 80,
+    "y": 0,
+    "w": 80,
+    "h": 184
+   },
+   "duration": 33
+  },
+  {
+   "filename": "pyre64_erupt5 2",
+   "frame": {
+    "x": 160,
+    "y": 0,
+    "w": 80,
+    "h": 184
+   },
+   "duration": 33
+  },
+  {
+   "filename": "pyre64_erupt5 3",
+   "frame": {
+    "x": 240,
+    "y": 0,
+    "w": 80,
+    "h": 184
+   },
+   "duration": 33
+  },
+  {
+   "filename": "pyre64_erupt5 4",
+   "frame": {
+    "x": 320,
+    "y": 0,
+    "w": 80,
+    "h": 184
+   },
+   "duration": 33
+  },
+  {
+   "filename": "pyre64_erupt5 5",
+   "frame": {
+    "x": 400,
+    "y": 0,
+    "w": 80,
+    "h": 184
+   },
+   "duration": 33
+  },
+  {
+   "filename": "pyre64_erupt5 6",
+   "frame": {
+    "x": 480,
+    "y": 0,
+    "w": 80,
+    "h": 184
+   },
+   "duration": 33
+  },
+  {
+   "filename": "pyre64_erupt5 7",
+   "frame": {
+    "x": 560,
+    "y": 0,
+    "w": 80,
+    "h": 184
+   },
+   "duration": 33
+  },
+  {
+   "filename": "pyre64_erupt5 8",
+   "frame": {
+    "x": 640,
+    "y": 0,
+    "w": 80,
+    "h": 184
+   },
+   "duration": 33
+  },
+  {
+   "filename": "pyre64_erupt5 9",
+   "frame": {
+    "x": 720,
+    "y": 0,
+    "w": 80,
+    "h": 184
+   },
+   "duration": 33
+  },
+  {
+   "filename": "pyre64_erupt5 10",
+   "frame": {
+    "x": 800,
+    "y": 0,
+    "w": 80,
+    "h": 184
+   },
+   "duration": 33
+  },
+  {
+   "filename": "pyre64_erupt5 11",
+   "frame": {
+    "x": 880,
+    "y": 0,
+    "w": 80,
+    "h": 184
+   },
+   "duration": 33
+  },
+  {
+   "filename": "pyre64_erupt5 12",
+   "frame": {
+    "x": 960,
+    "y": 0,
+    "w": 80,
+    "h": 184
+   },
+   "duration": 33
+  },
+  {
+   "filename": "pyre64_erupt5 13",
+   "frame": {
+    "x": 1040,
+    "y": 0,
+    "w": 80,
+    "h": 184
+   },
+   "duration": 33
+  },
+  {
+   "filename": "pyre64_erupt5 14",
+   "frame": {
+    "x": 1120,
+    "y": 0,
+    "w": 80,
+    "h": 184
+   },
+   "duration": 33
+  }
+ ],
+ "meta": {
+  "app": "art_src/hero_samurai64/fx",
+  "image": "sheet.png",
+  "size": {
+   "w": 1200,
+   "h": 184
+  },
+  "pivot": [
+   40,
+   176
+  ],
+  "loop": false
+ }
+}

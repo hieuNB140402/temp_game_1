@@ -1,0 +1,117 @@
+{
+ "frames": [
+  {
+   "filename": "step64_shadow 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 52,
+    "h": 72
+   },
+   "duration": 30
+  },
+  {
+   "filename": "step64_shadow 1",
+   "frame": {
+    "x": 52,
+    "y": 0,
+    "w": 52,
+    "h": 72
+   },
+   "duration": 30
+  },
+  {
+   "filename": "step64_shadow 2",
+   "frame": {
+    "x": 104,
+    "y": 0,
+    "w": 52,
+    "h": 72
+   },
+   "duration": 30
+  },
+  {
+   "filename": "step64_shadow 3",
+   "frame": {
+    "x": 156,
+    "y": 0,
+    "w": 52,
+    "h": 72
+   },
+   "duration": 30
+  },
+  {
+   "filename": "step64_shadow 4",
+   "frame": {
+    "x": 208,
+    "y": 0,
+    "w": 52,
+    "h": 72
+   },
+   "duration": 35
+  },
+  {
+   "filename": "step64_shadow 5",
+   "frame": {
+    "x": 260,
+    "y": 0,
+    "w": 52,
+    "h": 72
+   },
+   "duration": 35
+  },
+  {
+   "filename": "step64_shadow 6",
+   "frame": {
+    "x": 312,
+    "y": 0,
+    "w": 52,
+    "h": 72
+   },
+   "duration": 35
+  },
+  {
+   "filename": "step64_shadow 7",
+   "frame": {
+    "x": 364,
+    "y": 0,
+    "w": 52,
+    "h": 72
+   },
+   "duration": 40
+  },
+  {
+   "filename": "step64_shadow 8",
+   "frame": {
+    "x": 416,
+    "y": 0,
+    "w": 52,
+    "h": 72
+   },
+   "duration": 40
+  },
+  {
+   "filename": "step64_shadow 9",
+   "frame": {
+    "x": 468,
+    "y": 0,
+    "w": 52,
+    "h": 72
+   },
+   "duration": 40
+  }
+ ],
+ "meta": {
+  "app": "art_src/hero_samurai64/fx",
+  "image": "sheet.png",
+  "size": {
+   "w": 520,
+   "h": 72
+  },
+  "pivot": [
+   26,
+   68
+  ],
+  "loop": false
+ }
+}

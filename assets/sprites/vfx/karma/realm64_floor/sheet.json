@@ -1,0 +1,257 @@
+{
+ "frames": [
+  {
+   "filename": "realm64_floor 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 232,
+    "h": 56
+   },
+   "duration": 67
+  },
+  {
+   "filename": "realm64_floor 1",
+   "frame": {
+    "x": 232,
+    "y": 0,
+    "w": 232,
+    "h": 56
+   },
+   "duration": 67
+  },
+  {
+   "filename": "realm64_floor 2",
+   "frame": {
+    "x": 464,
+    "y": 0,
+    "w": 232,
+    "h": 56
+   },
+   "duration": 67
+  },
+  {
+   "filename": "realm64_floor 3",
+   "frame": {
+    "x": 696,
+    "y": 0,
+    "w": 232,
+    "h": 56
+   },
+   "duration": 67
+  },
+  {
+   "filename": "realm64_floor 4",
+   "frame": {
+    "x": 928,
+    "y": 0,
+    "w": 232,
+    "h": 56
+   },
+   "duration": 67
+  },
+  {
+   "filename": "realm64_floor 5",
+   "frame": {
+    "x": 1160,
+    "y": 0,
+    "w": 232,
+    "h": 56
+   },
+   "duration": 67
+  },
+  {
+   "filename": "realm64_floor 6",
+   "frame": {
+    "x": 1392,
+    "y": 0,
+    "w": 232,
+    "h": 56
+   },
+   "duration": 67
+  },
+  {
+   "filename": "realm64_floor 7",
+   "frame": {
+    "x": 1624,
+    "y": 0,
+    "w": 232,
+    "h": 56
+   },
+   "duration": 67
+  },
+  {
+   "filename": "realm64_floor 8",
+   "frame": {
+    "x": 1856,
+    "y": 0,
+    "w": 232,
+    "h": 56
+   },
+   "duration": 67
+  },
+  {
+   "filename": "realm64_floor 9",
+   "frame": {
+    "x": 2088,
+    "y": 0,
+    "w": 232,
+    "h": 56
+   },
+   "duration": 67
+  },
+  {
+   "filename": "realm64_floor 10",
+   "frame": {
+    "x": 2320,
+    "y": 0,
+    "w": 232,
+    "h": 56
+   },
+   "duration": 67
+  },
+  {
+   "filename": "realm64_floor 11",
+   "frame": {
+    "x": 2552,
+    "y": 0,
+    "w": 232,
+    "h": 56
+   },
+   "duration": 67
+  },
+  {
+   "filename": "realm64_floor 12",
+   "frame": {
+    "x": 2784,
+    "y": 0,
+    "w": 232,
+    "h": 56
+   },
+   "duration": 67
+  },
+  {
+   "filename": "realm64_floor 13",
+   "frame": {
+    "x": 3016,
+    "y": 0,
+    "w": 232,
+    "h": 56
+   },
+   "duration": 67
+  },
+  {
+   "filename": "realm64_floor 14",
+   "frame": {
+    "x": 3248,
+    "y": 0,
+    "w": 232,
+    "h": 56
+   },
+   "duration": 67
+  },
+  {
+   "filename": "realm64_floor 15",
+   "frame": {
+    "x": 3480,
+    "y": 0,
+    "w": 232,
+    "h": 56
+   },
+   "duration": 67
+  },
+  {
+   "filename": "realm64_floor 16",
+   "frame": {
+    "x": 3712,
+    "y": 0,
+    "w": 232,
+    "h": 56
+   },
+   "duration": 67
+  },
+  {
+   "filename": "realm64_floor 17",
+   "frame": {
+    "x": 0,
+    "y": 56,
+    "w": 232,
+    "h": 56
+   },
+   "duration": 67
+  },
+  {
+   "filename": "realm64_floor 18",
+   "frame": {
+    "x": 232,
+    "y": 56,
+    "w": 232,
+    "h": 56
+   },
+   "duration": 67
+  },
+  {
+   "filename": "realm64_floor 19",
+   "frame": {
+    "x": 464,
+    "y": 56,
+    "w": 232,
+    "h": 56
+   },
+   "duration": 67
+  },
+  {
+   "filename": "realm64_floor 20",
+   "frame": {
+    "x": 696,
+    "y": 56,
+    "w": 232,
+    "h": 56
+   },
+   "duration": 67
+  },
+  {
+   "filename": "realm64_floor 21",
+   "frame": {
+    "x": 928,
+    "y": 56,
+    "w": 232,
+    "h": 56
+   },
+   "duration": 67
+  },
+  {
+   "filename": "realm64_floor 22",
+   "frame": {
+    "x": 1160,
+    "y": 56,
+    "w": 232,
+    "h": 56
+   },
+   "duration": 67
+  },
+  {
+   "filename": "realm64_floor 23",
+   "frame": {
+    "x": 1392,
+    "y": 56,
+    "w": 232,
+    "h": 56
+   },
+   "duration": 67
+  }
+ ],
+ "meta": {
+  "app": "art_src/hero_samurai64/fx",
+  "image": "sheet.png",
+  "size": {
+   "w": 3944,
+   "h": 112
+  },
+  "pivot": [
+   173,
+   34
+  ],
+  "loop": true
+ }
+}
