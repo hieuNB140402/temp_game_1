@@ -33,7 +33,16 @@ static func poly(flat: Array) -> PackedVector2Array:
 
 
 static func expire(host: Node, node: Node, life: float) -> void:
-	later(host, life, func() -> void: if is_instance_valid(node): node.queue_free())
+	free_later(host, life, node)
+
+
+## Frees `node` after `secs` (on a Timer under `host`) if it still exists. The lambda holds only a WeakRef: a lambda that captures the
+## node itself prints "Lambda capture at index 0 was freed" when the node is gone first (a burst that freed itself, a parent freed).
+static func free_later(host: Node, secs: float, node: Node) -> void:
+	var wr: WeakRef = weakref(node)
+	later(host, secs, func() -> void:
+		var n: Node = wr.get_ref() as Node
+		if n != null: n.queue_free())
 
 
 ## Runs `action` after `secs` on a Timer that is a child of `host`, so it dies with the host (a SceneTree timer would

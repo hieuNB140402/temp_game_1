@@ -22,6 +22,7 @@ var rig: CutoutRig
 var bursts: EnemyRigBursts
 var glow: EnemyRigGlow = null
 var rim: EnemyRigRim = null
+var loops: EnemyRigLoops = null   # rig.json "loops": looping sheets at a point while a param is up (Vaelor's stun wisps)
 var frenzy: bool = false:
 	set(v):
 		frenzy = v
@@ -129,6 +130,10 @@ func setup(owner_rig: CutoutRig) -> void:
 		rim = EnemyRigRim.new()
 		add_child(rim)
 		rim.setup(rig)
+	if rig.meta.has("loops"):
+		loops = EnemyRigLoops.new()
+		add_child(loops)
+		loops.setup(rig)
 	var torso: Node2D = rig.joint("torso")
 	var px: ImageTexture = K.pixel()
 	_smoke = K.emitter(torso, px, 80, 1.35, Vector2(0, -80), Vector2.UP, 40.0, 10.0, 45.0, cell * 1.5, cell * 2.5,
@@ -204,6 +209,7 @@ func apply(p: Dictionary) -> void:
 		s.step(float(p.get(s.param, 0.0)) > 0.5)
 	bursts.apply(p)
 	if rim != null: rim.apply(p)
+	if loops != null: loops.apply(p)
 	var eyes: float = maxf(float(p.get("eyes", 0.0)), 0.6 if frenzy else 0.0)
 	if not is_equal_approx(eyes, _eyes.amount):
 		_eyes.amount = eyes

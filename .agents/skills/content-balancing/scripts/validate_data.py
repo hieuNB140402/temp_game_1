@@ -365,7 +365,8 @@ AUDIO_SKILL_EVENTS = {"start", "impact", "impactCrit"}
 AUDIO_ENEMY_EVENTS = {"staggered", "bleed", "rust", "rustHeal", "carapaceOn", "carapaceHit",   # EnemySfx
                       "miasma", "daze", "bleedBurst", "armorBreak", "blind", "buffTorn",   # Veyrath
                       "souleyeBind", "souleyeBreak", "souleyeDrain", "souleyeHealBlock", "souleyeWeaken",
-                      "frenzyShield", "frenzyAbsorb", "frenzyBreak", "frenzyRend", "graveBuffs", "nightfallDrain", "nightfallFear"}
+                      "frenzyShield", "frenzyAbsorb", "frenzyBreak", "frenzyRend", "graveBuffs", "nightfallDrain", "nightfallFear",
+                      "roarRing"}   # Vaelor
 AUDIO_HERO_EVENTS = {"counter", "parry", "perfectParry", "dodge", "hurt",
                      "stanceAsh", "stanceInferno", "stancePurgatory", "stanceRealm", "karmaBurn", "shieldBlock", "shieldBreak", "bodyReflect"}
 

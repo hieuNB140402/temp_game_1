@@ -15,7 +15,8 @@ const PASSIVE_EVENTS: Dictionary = {"bleed": "bleed", "rust": "rust", "rust_heal
 	"souleye_weaken": "souleyeWeaken",   # VeyrathSoulEye
 	"frenzy_shield": "frenzyShield", "frenzy_absorb": "frenzyAbsorb", "frenzy_break": "frenzyBreak", "frenzy_rend": "frenzyRend",   # VeyrathFrenzy
 	"grave_buffs": "graveBuffs",   # VeyrathGrave
-	"nightfall_drain": "nightfallDrain", "nightfall_fear": "nightfallFear"}   # VeyrathNightfall
+	"nightfall_drain": "nightfallDrain", "nightfall_fear": "nightfallFear",   # VeyrathNightfall
+	"roar_ring": "roarRing"}   # Vaelor: VaelorRoar (a sonic ring landed)
 
 var play: Callable   # AudioManager.play_key(key, extra_delay, extra_db)
 var enemy_id: String = ""   # the enemy whose clips were heard last: its events are looked up under it

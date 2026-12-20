@@ -1,0 +1,137 @@
+{
+ "frames": [
+  {
+   "filename": "abyssal_fissure 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 118,
+    "h": 28
+   },
+   "duration": 83
+  },
+  {
+   "filename": "abyssal_fissure 1",
+   "frame": {
+    "x": 118,
+    "y": 0,
+    "w": 118,
+    "h": 28
+   },
+   "duration": 83
+  },
+  {
+   "filename": "abyssal_fissure 2",
+   "frame": {
+    "x": 236,
+    "y": 0,
+    "w": 118,
+    "h": 28
+   },
+   "duration": 83
+  },
+  {
+   "filename": "abyssal_fissure 3",
+   "frame": {
+    "x": 354,
+    "y": 0,
+    "w": 118,
+    "h": 28
+   },
+   "duration": 83
+  },
+  {
+   "filename": "abyssal_fissure 4",
+   "frame": {
+    "x": 472,
+    "y": 0,
+    "w": 118,
+    "h": 28
+   },
+   "duration": 83
+  },
+  {
+   "filename": "abyssal_fissure 5",
+   "frame": {
+    "x": 590,
+    "y": 0,
+    "w": 118,
+    "h": 28
+   },
+   "duration": 83
+  },
+  {
+   "filename": "abyssal_fissure 6",
+   "frame": {
+    "x": 708,
+    "y": 0,
+    "w": 118,
+    "h": 28
+   },
+   "duration": 83
+  },
+  {
+   "filename": "abyssal_fissure 7",
+   "frame": {
+    "x": 826,
+    "y": 0,
+    "w": 118,
+    "h": 28
+   },
+   "duration": 83
+  },
+  {
+   "filename": "abyssal_fissure 8",
+   "frame": {
+    "x": 944,
+    "y": 0,
+    "w": 118,
+    "h": 28
+   },
+   "duration": 83
+  },
+  {
+   "filename": "abyssal_fissure 9",
+   "frame": {
+    "x": 1062,
+    "y": 0,
+    "w": 118,
+    "h": 28
+   },
+   "duration": 83
+  },
+  {
+   "filename": "abyssal_fissure 10",
+   "frame": {
+    "x": 1180,
+    "y": 0,
+    "w": 118,
+    "h": 28
+   },
+   "duration": 83
+  },
+  {
+   "filename": "abyssal_fissure 11",
+   "frame": {
+    "x": 1298,
+    "y": 0,
+    "w": 118,
+    "h": 28
+   },
+   "duration": 83
+  }
+ ],
+ "meta": {
+  "image": "sheet.png",
+  "size": {
+   "w": 1416,
+   "h": 28
+  },
+  "loop": false,
+  "pivot": [
+   112.1,
+   20.2
+  ],
+  "additive": false
+ }
+}

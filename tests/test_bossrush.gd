@@ -39,15 +39,15 @@ func _initialize() -> void:
 
 func test_roster() -> void:
 	fresh_save()
-	chk("the bosses in order, Malvok last", ",".join(BossRushRun.roster()) == "enemy_choir_inquisitor,enemy_cathedral_warden,enemy_malvok")
+	chk("the bosses in order, Malvok last", ",".join(BossRushRun.roster()) == "enemy_choir_inquisitor,enemy_cathedral_warden,enemy_veyrath,enemy_malvok")
 	var lv: Dictionary = BountyRun.level()
 	var ns: Array[Dictionary] = BossRushRun.boss_nodes("NORMAL", lv)
-	chk("three boss nodes", ns.size() == 3 and ns.all(func(n: Dictionary) -> bool: return str(n["role"]) == "BOSS" and str(n["type"]) == "BATTLE"))
+	chk("four boss nodes", ns.size() == 4 and ns.all(func(n: Dictionary) -> bool: return str(n["role"]) == "BOSS" and str(n["type"]) == "BATTLE"))
 	var ok_scale: bool = true
 	var k: float = float(BossRushRun.cfg().get("statScale", 1.0))
 	for n: Dictionary in ns: if not is_equal_approx(float(n["statScale"]), snappedf(float(BountyRun.target_node(str(n["enemyId"]), lv)["statScale"]) * k, 0.01)): ok_scale = false
 	chk("each as strong as it has been up to 2-5 (times the rush's scale)", ok_scale)
-	var fin: Dictionary = ns[2]
+	var fin: Dictionary = ns[ns.size() - 1]
 	chk("the finale: Malvok, Rustbone Warlord, one more shield", bool(fin["finale"]) and str(fin["name"]) == "Malvok" and str(fin["title"]) == "Rustbone Warlord" and int(fin["shieldLayers"]) == int(BountyRun.target_node("enemy_malvok", lv)["shieldLayers"]) + 1)
 	chk("... with boss stats and its Frenzy sooner", int(((fin["enemy"] as Dictionary)["baseStats"] as Dictionary)["maxHp"]) == 520 and is_equal_approx(float((fin["enemy"] as Dictionary)["phase2ThresholdHpRatio"]), 0.6))
 	var br: Array[Dictionary] = BossRushRun.boss_nodes("BRUTAL", lv)
@@ -90,10 +90,10 @@ func test_pot() -> void:
 	chk("a boss down: its share in the pot", int(r.pot["gold"]) == int(r.share(0)["gold"]) and not bool(lc["last"]))
 	var sp: int = r.take_spoils(0)
 	chk("spoils: half that share more", sp == roundi(float(int(r.share(0)["gold"])) * 0.5) and int(r.pot["gold"]) == int(r.share(0)["gold"]) + sp)
-	r.on_clear(1)
+	for i: int in range(1, r.bosses.size() - 1): r.on_clear(i)   # the bosses before the finale (Veyrath joined on 2026-12-20)
 	r.hits = 0
 	var gems0: int = int(sm.call("get_currency", "gems")); var gold0: int = int(sm.call("get_currency", "gold"))
-	lc = r.on_clear(2)
+	lc = r.on_clear(r.bosses.size() - 1)
 	var paid: Dictionary = lc["paid"] as Dictionary
 	chk("the last boss ends the run, a clear", bool(lc["last"]) and bool(lc["won"]))
 	chk("it pays the pot and the gems", int(sm.call("get_currency", "gold")) - gold0 == int(rew["gold"]) + sp and int(sm.call("get_currency", "gems")) - gems0 == 40)
@@ -134,9 +134,9 @@ func test_rules() -> void:
 	chk("without the rule a dodge is a dodge", RunRules.strict(fsm, res) == "DODGE")
 	fsm.queue_free()
 	em.call("start_bossrush", "NORMAL")
-	chk("a rush: its mode, three nodes, a Second Wind", str(em.get("mode")) == "BOSSRUSH" and (em.get("nodes") as Array).size() == 3 and not bool(em.get("second_wind_used")))
-	chk("the big label and the strip", ExpeditionModalBuilder.format_floor(em) == "BOSS 1/3" and ExpeditionModalBuilder.format_strip_text(em) == "BOSS RUSH  •  0 HITS")
-	var fin: Dictionary = (em.get("nodes") as Array)[2] as Dictionary
+	chk("a rush: its mode, four nodes, a Second Wind", str(em.get("mode")) == "BOSSRUSH" and (em.get("nodes") as Array).size() == 4 and not bool(em.get("second_wind_used")))
+	chk("the big label and the strip", ExpeditionModalBuilder.format_floor(em) == "BOSS 1/4" and ExpeditionModalBuilder.format_strip_text(em) == "BOSS RUSH  •  0 HITS")
+	var fin: Dictionary = (em.get("nodes") as Array)[3] as Dictionary
 	var f2 := BattleFSM.new(); f2.auto_process = false; root.add_child(f2)
 	f2.start_expedition_node("hero_hellfire_samurai", em.get("stage_data"), fin, em.call("run_effects"), {}, false)
 	chk("the finale in the fight: name, title, boss HP", str(f2.enemy_data["name"]) == "Malvok" and str(f2.enemy_data["title"]) == "Rustbone Warlord" and f2.enemy_max_hp == roundi(520.0 * float(fin["statScale"])))
@@ -207,7 +207,7 @@ func test_fight() -> void:
 	var ov: ExpeditionOverlay = bs.find_children("*", "ExpeditionOverlay", true, false)[0] as ExpeditionOverlay
 	var fsm: BattleFSM = ov._fsm
 	var r: BossRushRun = em.get("rush") as BossRushRun
-	chk("the first boss walks in", str(fsm.enemy_data["id"]) == "enemy_choir_inquisitor" and ov._floor_lbl.text == "BOSS 1/3")
+	chk("the first boss walks in", str(fsm.enemy_data["id"]) == "enemy_choir_inquisitor" and ov._floor_lbl.text == "BOSS 1/4")
 	root.get_node("EventBus").emit_signal("defense_resolved", "HIT", 10)
 	chk("a hit is counted on the strip", r.hits == 1 and ov._strip_lbl.text.ends_with("1 HIT"))
 	_kill(fsm)
@@ -223,7 +223,12 @@ func test_fight() -> void:
 	await create_timer(1.2).timeout
 	ov._on_pick_blessing("br_rest")
 	await create_timer(1.3).timeout
-	chk("rest: healed, the finale walks in", int(em.get("persistent_hp")) > 50 and str(fsm.enemy_data["title"]) == "Rustbone Warlord" and ov._floor_lbl.text == "BOSS 3/3")
+	chk("rest: healed, Veyrath walks in", int(em.get("persistent_hp")) > 50 and str(fsm.enemy_data["id"]) == "enemy_veyrath" and ov._floor_lbl.text == "BOSS 3/4")
+	_kill(fsm)
+	await create_timer(1.2).timeout
+	ov._on_pick_blessing("br_rest")
+	await create_timer(1.3).timeout
+	chk("... then the finale", str(fsm.enemy_data["title"]) == "Rustbone Warlord" and ov._floor_lbl.text == "BOSS 4/4")
 	_kill(fsm)
 	await create_timer(1.8).timeout
 	chk("the clear: its card, the week claimed", ov._title_lbl.text.begins_with("BOSS RUSH CLEARED") and BossRushRun.is_claimed("NORMAL") and _texts(ov._btn_box).contains("AGAIN: BOSS RUSH"))
@@ -245,7 +250,7 @@ func test_fall() -> void:
 	ov._fsm.player_hp = 0
 	ov._fsm.change_state(BattleFSM.State.BATTLE_DEFEAT)
 	await create_timer(0.6).timeout
-	chk("a fall: its card, nothing paid", ov._title_lbl.text == "FALLEN AT BOSS 1/3" and int(sm.call("get_currency", "gold")) == gold0 and not BossRushRun.is_claimed("NORMAL"))
+	chk("a fall: its card, nothing paid", ov._title_lbl.text == "FALLEN AT BOSS 1/4" and int(sm.call("get_currency", "gold")) == gold0 and not BossRushRun.is_claimed("NORMAL"))
 	(ov._btn_box.get_child(0) as Button).pressed.emit()
 	for i: int in 4: await process_frame
 	chk("TRY AGAIN: a new run from the first boss", int(em.get("node_index")) == 0 and (em.get("rush") as BossRushRun).hits == 0 and not ov._backdrop.visible)

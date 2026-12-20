@@ -94,5 +94,5 @@ static func play(host: Node, id: String, pos: Vector2, opts: Dictionary = {}) ->
 	if not looping:
 		spr.animation_finished.connect(spr.queue_free)
 	elif opts.has("life"):   # a loop that should only last a while (the fire breath of the wave)
-		VfxKit.later(host, delay + float(opts["life"]), func() -> void: if is_instance_valid(spr): spr.queue_free())
+		VfxKit.free_later(host, delay + float(opts["life"]), spr)
 	return spr

@@ -74,7 +74,7 @@ Opens after 1-10; free, unlimited runs; each run starts at floor 1. The Modes ta
 the deepest floor cleared) and `DESCEND`. Greed Dungeon was merged in (its Retreat is a milestone choice) and its card removed.
 
 - **Floors** (`AbyssRun`, `abyss` block): one fight per floor, hero state carried (as in expeditions). Every 5th floor is ELITE
-  (pool: Malvok, Veyrath), every 10th a BOSS (Choir Inquisitor and Cathedral Warden in turn); never the same enemy twice in a row. Stats:
+  (pool: Malvok, Vaelor), every 10th a BOSS (Choir Inquisitor, Cathedral Warden and Veyrath in turn); never the same enemy twice in a row. Stats:
   `statScale` = 1.25 + 0.05 per floor, capped at 2.6 (floor 28 on), ELITE x1.12; Mechanic Shields by floor and role.
   New rigged enemies join the pools by data.
 - **Ladder** (the difficulty grows by rules, not by stats): floor 6 Restless Dead (tempo 1.06), 11 a mutator from the pool,
@@ -144,7 +144,7 @@ stage's first-clear gems (approved by the owner).
   inline rule with an `id` starting `tr_`), each with a `tier` 1-3 and optional `excludes`. `slots` gives each floor's tiers
   (floors 1-3 tier 1, 4-7 tier 2, 8 tiers 3+1, 9-10 tiers 3+2): no rule twice in a week and no excluded pair on one floor (the
   pick backtracks). Inline rules: Glass Cannon (`maxHpPct` -0.5, `atkPct` +0.5), No Skills, Dodge Only, Parry Only.
-- **Floors:** one battle each, full HP, the hero's gear and Relics, no Blessings, no Second Wind. Floor 5 is an ELITE (Malvok or Veyrath),
+- **Floors:** one battle each, full HP, the hero's gear and Relics, no Blessings, no Second Wind. Floor 5 is an ELITE (Malvok or Vaelor),
   floor 10 a BOSS (the two bosses take turns by week), the rest normal enemies from `pools.NORMAL` (shuffled, none twice in a
   row). Enemy stats: `statScale[floor]`; shields from `shields` by role.
 - **Tries:** a fight takes a try when it starts and gives it back on a win, so a loss (or leaving) costs one. `lossesPerWeek` 5;
@@ -236,7 +236,7 @@ the boss. A trap node costs a strong player 0-1% HP, an average one 2-8%, a weak
   claimed) and the all-three bonus. Holding a poster opens its card (`BountyCard`: the tier and how strong the target is, the
   trait and each condition in full, the reward); release closes it, a scroll cancels the hold.
 - **The day** (`GameClock`): the board is drawn from the day key (`hash("bounty:<day>")`), so it is the same all day; it changes
-  at 00:00 device time. Targets (`targets`: Malvok, Veyrath, Choir Inquisitor, Cathedral Warden; a new rigged boss joins the list) are
+  at 00:00 device time. Targets (`targets`: Malvok, Vaelor, Choir Inquisitor, Cathedral Warden, Veyrath; a new rigged boss joins the list) are
   shuffled so none comes twice in a day. Each bounty takes one trait (`traits[]`, shuffled): the Swift (Hastened Dead), the
   Wrathful (Wrath of the Deep), the Unyielding (Iron Hide), of Echoes (Void Whispers), the Cinderborn (Burning Floor), each a
   Curse's rule, or the Warded (`shieldBonus` 2 more shield layers). The trait gives the target an epithet and a `tint`.
@@ -288,7 +288,7 @@ game's largest gem source (the owner accepted it).
   they are (as at stage X) and the time to the new week. Holding a row opens its card (`BossRushCard`: the rules, each boss with
   its strength and shields, the week's reward, the first clear, the record); release closes it.
 - **The run** (`ExpeditionManager.start_bossrush`, mode BOSSRUSH): the bosses back to back (`bosses`: Choir Inquisitor, Cathedral
-  Warden), then the finale (`finale`): Malvok as a boss, `Rustbone Warlord` (role BOSS, its BOSS badge; boss stats, one more shield,
+  Warden, Veyrath since 2026-12-20), then the finale (`finale`): Malvok as a boss, `Rustbone Warlord` (role BOSS, its BOSS badge; boss stats, one more shield,
   Frenzy at 60% HP and 30% faster, a red tint; its 7 moves and both passives). New rigged bosses go before the finale, up to
   `maxBosses` 5. Each is as strong as it has been as an Elite or Boss up to the highest stage cleared (`BountyRun.target_node`),
   times `statScale` and the variant's. HP, statuses and Blessings carry between bosses. Each boss is announced
@@ -324,8 +324,8 @@ gems. First clears: Normal and Perfect a Relic, Brutal and Cursed a Golden Key.
 
 - **Where:** a SURVIVAL ARENA card at the end of the Modes tab (open after 3-5). It shows `n/4 MILESTONES THIS WEEK • NEW WEEK IN
   1D 23H` and the best wave; ENTER starts a run at once (no board).
-- **The waves** (`SurvivalRun.node()`, mode SURVIVAL): one enemy a wave. Malvok or Veyrath as an Elite (`mains`, drawn per wave from the run's seed); every `bossEvery` 5th wave a
-  boss (`bosses`: Choir Inquisitor, Cathedral Warden in turn; new rigged bosses join the list). Strength: the highest stage cleared
+- **The waves** (`SurvivalRun.node()`, mode SURVIVAL): one enemy a wave. Malvok or Vaelor as an Elite (`mains`, drawn per wave from the run's seed); every `bossEvery` 5th wave a
+  boss (`bosses`: Choir Inquisitor, Cathedral Warden, Veyrath in turn; new rigged bosses join the list). Strength: the highest stage cleared
   (`BountyRun.target_node`, as Bounty Hunt and Boss Rush) times `statScale`, times `1 + growth.perWave` per wave past the first
   (`cap` 0: no ceiling). From wave `rules.from` 11 a rule of the Abyss's ladder joins every `rules.every` 5 waves (source SURVIVAL).
   HP, statuses and Blessings carry between waves; after each wave `between.healPct` 20% of Max HP comes back.

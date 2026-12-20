@@ -1,5 +1,5 @@
 extends SceneTree
-## Headless tests for Veyrath's Loạn Trảm Oan Hồn (VeyrathFrenzy, data/enemies.json "atk_veyrath_frenzy") on the chapter 1-6 ELITE node:
+## Headless tests for Veyrath's Loạn Trảm Oan Hồn (VeyrathFrenzy, data/enemies.json "atk_veyrath_frenzy") on the chapter 1-10 BOSS node (he is the chapter-final boss since 2026-12-20):
 ## the five hits' data, Xé Giáp (the last hit ignores 35% of the hero's defence from 2 Tử Khí), Lá Chắn Hồn Cốt (4% of his max HP per landed
 ## hit, rebuilt by each cast, gone when his 2nd turn after it begins), the shield taking the hero's hit before HP.
 ##   godot --headless --path . -s tests/test_frenzy.gd        (prints FRENZYTEST pass=N fail=M)
@@ -22,7 +22,7 @@ func fresh() -> void:
 	fsm = BattleFSM.new()
 	fsm.auto_process = false
 	root.add_child(fsm)
-	var st: Dictionary = root.get_node("DataManager").call("get_stage", 1, 6)
+	var st: Dictionary = root.get_node("DataManager").call("get_stage", 1, 10)
 	var cfg: Dictionary = {}
 	for n: Variant in st.get("nodes", []):
 		if str((n as Dictionary).get("enemyId", "")) == "enemy_veyrath": cfg = n as Dictionary

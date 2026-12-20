@@ -1,0 +1,43 @@
+class_name EnemyRigLoops
+extends Node2D
+## Looping pixel sheets drawn on an enemy rig while a clip's fx param is up (rig.json meta "loops": [{"param", "sheet", "at"}]): Vaelor's
+## soul wisps circling his horns while he is stunned. `sheet` is an FxFlip effect (a full res:// folder), `at` a point of "fx_points"
+## (the sprite follows that joint). Inside the rig's SubViewport, so a sheet pixel is one art pixel (rig.json "grid" rig px), the same
+## pixel as the body. A child of EnemyRigFx; drawn over the parts.
+
+var _loops: Array = []   # [param, AnimatedSprite2D]
+
+
+func setup(rig: CutoutRig) -> void:
+	var pts: Dictionary = rig.meta.get("fx_points", {}) as Dictionary
+	var cell: float = float(rig.meta.get("grid", 4))
+	for v: Variant in rig.meta.get("loops", []):
+		var d: Dictionary = v as Dictionary
+		var id: String = str(d.get("sheet", ""))
+		var sf: SpriteFrames = FxFlip.frames(id)
+		var p: Array = pts.get(str(d.get("at", "")), []) as Array
+		if sf == null or p.size() != 2: continue
+		var joint: Node2D = rig.joint(str(p[0]))
+		if joint == null: continue
+		var spr := AnimatedSprite2D.new()
+		spr.sprite_frames = sf
+		spr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		spr.scale = Vector2(cell, cell)
+		var tex: Texture2D = sf.get_frame_texture("default", 0)
+		spr.offset = Vector2(tex.get_width() * 0.5, tex.get_height() * 0.5) - (FxFlip._pivot[id] as Vector2)
+		spr.position = Vector2(float(p[1][0]), float(p[1][1]))
+		spr.z_index = 40
+		spr.visible = false
+		sf.set_animation_loop("default", true)
+		joint.add_child(spr)
+		_loops.append([str(d.get("param", "")), spr])
+
+
+func apply(p: Dictionary) -> void:
+	for l: Array in _loops:
+		var spr: AnimatedSprite2D = l[1] as AnimatedSprite2D
+		var on: bool = float(p.get(str(l[0]), 0.0)) > 0.5
+		if on == spr.visible: continue
+		spr.visible = on
+		if on: spr.play("default")
+		else: spr.stop()

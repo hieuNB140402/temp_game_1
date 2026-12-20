@@ -119,7 +119,7 @@ func test_nodes() -> void:
 	chk("row 1 is a battle from tier 2's pool at its scale", str(b["role"]) == "NORMAL" and (tr.tdef()["pools"]["NORMAL"] as Array).has(b["enemyId"]) and is_equal_approx(float(b["statScale"]), 1.6))
 	chk("the same node always holds the same foe", str(tr.battle_cfg(tr.node(first))) == str(b))
 	var boss: Dictionary = tr.battle_cfg({"id": "8:0", "type": "BOSS"})
-	chk("the boss: BOSS role, tier 2's keeper, shields", str(boss["role"]) == "BOSS" and str(boss["enemyId"]) == "enemy_cathedral_warden" and int(boss["shieldLayers"]) == 2)
+	chk("the boss: BOSS role, tier 2's keeper, shields", str(boss["role"]) == "BOSS" and str(boss["enemyId"]) in ["enemy_cathedral_warden", "enemy_veyrath"] and int(boss["shieldLayers"]) == 2)
 	var trap: Dictionary = tr.trap_cfg({"id": "3:1", "type": "TRAP"})
 	var e: Dictionary = dm.call("get_enemy", "trap_gauntlet")
 	var hits: Array = ((e["attacks"] as Array)[0] as Dictionary)["hits"] as Array

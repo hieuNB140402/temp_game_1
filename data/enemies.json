@@ -352,12 +352,12 @@
       "id": "enemy_veyrath",
       "name": "Veyrath",
       "title": "Abyssal Reaper",
-      "tier": "NORMAL",
+      "tier": "BOSS",
       "baseStats": {
-        "maxHp": 340,
-        "attack": 44,
-        "defense": 19,
-        "maxBreakGauge": 140
+        "maxHp": 816,
+        "attack": 52,
+        "defense": 24,
+        "maxBreakGauge": 200
       },
       "phase2ThresholdHpRatio": 0.5,
       "attacks": [
@@ -1477,6 +1477,517 @@
           "turns": 4
         }
       }
+    },
+    {
+      "id": "enemy_vaelor",
+      "name": "Vaelor",
+      "title": "Keeper of the Rift",
+      "tier": "NORMAL",
+      "baseStats": {
+        "maxHp": 340,
+        "attack": 44,
+        "defense": 19,
+        "maxBreakGauge": 140
+      },
+      "phase2ThresholdHpRatio": 0.5,
+      "attacks": [
+        {
+          "id": "atk_vaelor_cleave",
+          "intentIcon": "UNBLOCKABLE",
+          "phase": 1,
+          "weight": 22,
+          "reach": 240,
+          "heavy": true,
+          "hits": [
+            {
+              "telegraphCueMs": 60,
+              "impactTimeMs": 1180,
+              "damageMultiplier": 1.4,
+              "canParry": false,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_cleave_1",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_vaelor/ground_drag_sparks",
+                  "at": "cleave_edge",
+                  "t": -0.96,
+                  "px": 5.0
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_vaelor/ground_drag_sparks",
+                  "at": "cleave_edge",
+                  "t": -0.72,
+                  "px": 5.0
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_vaelor/ground_drag_sparks",
+                  "at": "cleave_edge",
+                  "t": -0.48,
+                  "px": 5.0
+                },
+                {
+                  "flare": "ff6a2a",
+                  "at": "sword_mid",
+                  "t": -0.24,
+                  "size": 100
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_vaelor/ground_drag_sparks",
+                  "at": "cleave_edge",
+                  "t": -0.1,
+                  "px": 5.6
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_vaelor/heavy_cleave_arc",
+                  "t": -0.08,
+                  "px": 4.6,
+                  "dx": 190,
+                  "dy": 0,
+                  "speed": 2.0
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_vaelor/lava_impact_burst",
+                  "t": 0.0,
+                  "px": 4.6,
+                  "additive": true
+                },
+                {
+                  "shake": [
+                    16,
+                    0.32
+                  ],
+                  "stop": 0.09,
+                  "t": 0.0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "atk_vaelor_flurry",
+          "intentIcon": "COMBO_3",
+          "phase": 1,
+          "weight": 25,
+          "reach": 240,
+          "hits": [
+            {
+              "telegraphCueMs": 300,
+              "impactTimeMs": 1000,
+              "damageMultiplier": 0.45,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_flurry_1",
+              "fx": [
+                {
+                  "flare": "ff8a5a",
+                  "at": "sword_tip",
+                  "t": -0.16,
+                  "size": 72
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_vaelor/crimson_slash_line",
+                  "t": 0.0,
+                  "dy": -8,
+                  "px": 4.4
+                },
+                {
+                  "shake": [
+                    8,
+                    0.14
+                  ],
+                  "t": 0.0
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 1220,
+              "impactTimeMs": 1540,
+              "damageMultiplier": 0.45,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_flurry_2",
+              "fx": [
+                {
+                  "flare": "ff8a5a",
+                  "at": "sword_tip",
+                  "t": -0.12,
+                  "size": 64
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_vaelor/crimson_slash_line",
+                  "t": 0.0,
+                  "dy": 66,
+                  "px": 4.4,
+                  "flip": true
+                },
+                {
+                  "shake": [
+                    8,
+                    0.14
+                  ],
+                  "t": 0.0
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_vaelor/ground_drag_sparks",
+                  "at": "sword_tip",
+                  "t": 0.09,
+                  "px": 4.2,
+                  "flip": true
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 1760,
+              "impactTimeMs": 2220,
+              "damageMultiplier": 0.5,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_flurry_3",
+              "fx": [
+                {
+                  "flare": "d46bff",
+                  "at": "hand_front_claw",
+                  "t": -0.14,
+                  "size": 70
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_vaelor/claw_rake_violet",
+                  "t": -0.02,
+                  "dx": 10,
+                  "dy": -6,
+                  "px": 4.4
+                },
+                {
+                  "shake": [
+                    8,
+                    0.14
+                  ],
+                  "t": 0.0
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 2440,
+              "impactTimeMs": 3060,
+              "damageMultiplier": 0.7,
+              "canParry": false,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_flurry_4",
+              "bleed": {
+                "atk": 0.14,
+                "turns": 2
+              },
+              "bleedFx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_vaelor/bleed_droplets",
+                  "dy": 30,
+                  "px": 4.4
+                }
+              ],
+              "fx": [
+                {
+                  "flare": "ff6a2a",
+                  "at": "sword_tip",
+                  "t": -0.3,
+                  "size": 70
+                },
+                {
+                  "flare": "fff0d0",
+                  "at": "sword_tip",
+                  "t": -0.15,
+                  "size": 96
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_vaelor/thrust_shockwave_cone",
+                  "t": 0.0,
+                  "dx": -120,
+                  "dy": 0,
+                  "px": 4.4,
+                  "flip": true
+                },
+                {
+                  "flare": "ffffff",
+                  "t": 0.0,
+                  "size": 120
+                },
+                {
+                  "shake": [
+                    13,
+                    0.22
+                  ],
+                  "t": 0.0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "atk_vaelor_rift",
+          "intentIcon": "UNBLOCKABLE",
+          "phase": 1,
+          "weight": 20,
+          "approach": "none",
+          "hits": [
+            {
+              "telegraphCueMs": 480,
+              "impactTimeMs": 1500,
+              "damageMultiplier": 0.6,
+              "canParry": false,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_rift_1",
+              "graveDodge": "leap",
+              "fx": [
+                {
+                  "flare": "ffd27a",
+                  "at": "sword_tip",
+                  "t": -1.03,
+                  "size": 110
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_vaelor/lava_impact_burst",
+                  "at": "sword_tip",
+                  "t": -0.84,
+                  "px": 4.2,
+                  "dy": -18,
+                  "additive": true
+                },
+                {
+                  "rift": "crack",
+                  "t": -0.82,
+                  "travel": 0.38
+                },
+                {
+                  "rift": "tell",
+                  "t": -0.44,
+                  "life": 0.44
+                },
+                {
+                  "rift": "spike",
+                  "t": -0.08,
+                  "px": 4.8,
+                  "dx": 40
+                },
+                {
+                  "rift": "burst",
+                  "t": 0.0,
+                  "dx": 40
+                },
+                {
+                  "shake": [
+                    9,
+                    0.2
+                  ],
+                  "t": 0.0
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 1900,
+              "impactTimeMs": 2750,
+              "damageMultiplier": 0.8,
+              "canParry": false,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_rift_2",
+              "graveDodge": "leap",
+              "fx": [
+                {
+                  "flare": "ff6a2a",
+                  "at": "sword_tip",
+                  "t": -0.77,
+                  "size": 90
+                },
+                {
+                  "rift": "crack",
+                  "t": -0.75,
+                  "travel": 0.3
+                },
+                {
+                  "rift": "tell",
+                  "t": -0.45,
+                  "life": 0.45,
+                  "big": true
+                },
+                {
+                  "rift": "spike",
+                  "t": -0.08,
+                  "px": 5.2,
+                  "dx": 20,
+                  "big": true
+                },
+                {
+                  "rift": "burst",
+                  "t": 0.0,
+                  "big": true
+                },
+                {
+                  "shake": [
+                    14,
+                    0.26
+                  ],
+                  "t": 0.0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "atk_vaelor_roar",
+          "intentIcon": "CURSE",
+          "phase": 1,
+          "weight": 20,
+          "approach": "none",
+          "roarDaze": {
+            "rings": 3,
+            "ap": 1,
+            "turns": 1
+          },
+          "roarRune": {
+            "from": -0.92,
+            "to": 0.25
+          },
+          "hits": [
+            {
+              "telegraphCueMs": 590,
+              "impactTimeMs": 1150,
+              "damageMultiplier": 0.35,
+              "canParry": false,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_roar_1",
+              "ring": {
+                "from": "roar_mouth",
+                "born": -0.52,
+                "grow": 0.12,
+                "px": 4.2,
+                "past": 90
+              },
+              "fx": [
+                {
+                  "flare": "ffb040",
+                  "at": "mouth",
+                  "t": -0.66,
+                  "size": 70
+                },
+                {
+                  "flare": "ff3b2a",
+                  "at": "chest_rune",
+                  "t": -0.62,
+                  "size": 60
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_vaelor/ash_ember_burst",
+                  "at": "mouth",
+                  "t": -0.5,
+                  "dx": -30,
+                  "px": 4.2
+                },
+                {
+                  "shake": [
+                    7,
+                    0.22
+                  ],
+                  "t": -0.52
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 1470,
+              "impactTimeMs": 2030,
+              "damageMultiplier": 0.35,
+              "canParry": false,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_roar_2",
+              "ring": {
+                "from": "roar_mouth",
+                "born": -0.52,
+                "grow": 0.12,
+                "px": 4.2,
+                "past": 90
+              },
+              "fx": [
+                {
+                  "flare": "ffb040",
+                  "at": "mouth",
+                  "t": -0.62,
+                  "size": 70
+                },
+                {
+                  "flare": "ff3b2a",
+                  "at": "chest_rune",
+                  "t": -0.58,
+                  "size": 60
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_vaelor/ash_ember_burst",
+                  "at": "mouth",
+                  "t": -0.5,
+                  "dx": -30,
+                  "px": 4.2
+                },
+                {
+                  "shake": [
+                    6,
+                    0.2
+                  ],
+                  "t": -0.52
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 2390,
+              "impactTimeMs": 2950,
+              "damageMultiplier": 0.35,
+              "canParry": false,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_roar_3",
+              "ring": {
+                "from": "roar_mouth",
+                "born": -0.52,
+                "grow": 0.12,
+                "px": 4.8,
+                "past": 90
+              },
+              "fx": [
+                {
+                  "flare": "ffb040",
+                  "at": "mouth",
+                  "t": -0.64,
+                  "size": 90
+                },
+                {
+                  "flare": "ff3b2a",
+                  "at": "chest_rune",
+                  "t": -0.6,
+                  "size": 80
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_vaelor/ash_ember_burst",
+                  "at": "mouth",
+                  "t": -0.5,
+                  "dx": -30,
+                  "px": 4.2
+                },
+                {
+                  "shake": [
+                    10,
+                    0.28
+                  ],
+                  "t": -0.52
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -98,6 +98,7 @@ func on_hit_landed(fsm: BattleFSM, hit: Dictionary, damage: int) -> void:
 	VeyrathSoulEye.on_hit_landed(fsm, hit, damage)   # Nhãn Hồn Phệ Mệnh: Cấm Hồi Phục, Suy Yếu, the soul chain's bind, Hút Hồn
 	VeyrathFrenzy.on_hit_landed(fsm, hit, damage)   # Loạn Trảm Oan Hồn counts its landed hits for Lá Chắn Hồn Cốt
 	VeyrathGrave.on_hit_landed(fsm, hit, damage)   # every hero buff loses a turn (Mưa Khí Mộ Địa)
+	VaelorRoar.on_hit_landed(fsm, hit, damage)   # Vaelor's Gầm Thét Long Tộc counts its landed rings: all three Daze the hero
 	if rust.is_empty() or damage <= 0 or not bool(hit.get("rend", false)):
 		return
 	var atk: float = float(fsm.enemy_data.get("baseStats", {}).get("attack", 20)) * maxf(0.1, fsm.enemy_atk_scale)

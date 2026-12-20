@@ -24,7 +24,7 @@
     "floors": 10, "lossesPerWeek": 5, "adRetriesPerWeek": 10, "replayGoldPct": 0.2,
     "slots": [[1], [1], [1], [2], [2], [2], [2], [3, 1], [3, 2], [3, 2]],
     "roles": {"5": "ELITE", "10": "BOSS"},
-    "pools": {"NORMAL": ["enemy_hollow_footman", "enemy_crypt_hound", "enemy_plague_acolyte", "enemy_iron_flagellant", "enemy_obsidian_arbalest"], "ELITE": ["enemy_malvok", "enemy_veyrath"], "BOSS": ["enemy_choir_inquisitor", "enemy_cathedral_warden"]},
+    "pools": {"NORMAL": ["enemy_hollow_footman", "enemy_crypt_hound", "enemy_plague_acolyte", "enemy_iron_flagellant", "enemy_obsidian_arbalest"], "ELITE": ["enemy_malvok", "enemy_vaelor"], "BOSS": ["enemy_choir_inquisitor", "enemy_cathedral_warden", "enemy_veyrath"]},
     "statScale": [2.1, 2.35, 2.6, 2.85, 2.6, 3.1, 3.35, 3.6, 3.85, 2.3],
     "shields": {"NORMAL": [[1, 0], [6, 1]], "ELITE": [[1, 2]], "BOSS": [[1, 3]]},
     "rules": [
@@ -59,8 +59,8 @@
     "bossEvery": 10,
     "pools": {
       "NORMAL": ["enemy_hollow_footman", "enemy_crypt_hound", "enemy_plague_acolyte", "enemy_iron_flagellant", "enemy_obsidian_arbalest"],
-      "ELITE": ["enemy_malvok", "enemy_veyrath"],
-      "BOSS": ["enemy_choir_inquisitor", "enemy_cathedral_warden"]
+      "ELITE": ["enemy_malvok", "enemy_vaelor"],
+      "BOSS": ["enemy_choir_inquisitor", "enemy_cathedral_warden", "enemy_veyrath"]
     },
     "scale": {"start": 1.25, "perFloor": 0.05, "cap": 2.6, "roleMult": {"NORMAL": 1.0, "ELITE": 1.12, "BOSS": 1.0}},
     "shields": {"NORMAL": [[1, 0], [11, 1], [26, 2]], "ELITE": [[1, 2], [21, 3]], "BOSS": [[1, 3]]},
@@ -114,15 +114,15 @@
     "tiers": [
       {"id": 1, "name": "Ashen Crypts", "stage": "1:5", "label": "CLEAR 1-5", "loot": 1.0, "trapLeadMult": 1.0, "relicChance": 0.0,
        "statScale": {"NORMAL": 1.2, "ELITE": 1.4, "BOSS": 1.1}, "shields": {"NORMAL": 0, "ELITE": 1, "BOSS": 2},
-       "pools": {"NORMAL": ["enemy_hollow_footman", "enemy_crypt_hound", "enemy_plague_acolyte"], "ELITE": ["enemy_malvok", "enemy_veyrath"], "BOSS": ["enemy_choir_inquisitor"]},
+       "pools": {"NORMAL": ["enemy_hollow_footman", "enemy_crypt_hound", "enemy_plague_acolyte"], "ELITE": ["enemy_malvok", "enemy_vaelor"], "BOSS": ["enemy_choir_inquisitor"]},
        "gear": ["eq_oathbreaker_blade", "eq_crypt_plate"]},
       {"id": 2, "name": "Drowned Cathedral", "stage": "1:10", "label": "CLEAR 1-10", "loot": 1.6, "trapLeadMult": 0.92, "relicChance": 0.04,
        "statScale": {"NORMAL": 1.6, "ELITE": 1.85, "BOSS": 1.25}, "shields": {"NORMAL": 0, "ELITE": 1, "BOSS": 2},
-       "pools": {"NORMAL": ["enemy_hollow_footman", "enemy_plague_acolyte", "enemy_iron_flagellant", "enemy_obsidian_arbalest"], "ELITE": ["enemy_malvok", "enemy_veyrath"], "BOSS": ["enemy_cathedral_warden"]},
+       "pools": {"NORMAL": ["enemy_hollow_footman", "enemy_plague_acolyte", "enemy_iron_flagellant", "enemy_obsidian_arbalest"], "ELITE": ["enemy_malvok", "enemy_vaelor"], "BOSS": ["enemy_cathedral_warden", "enemy_veyrath"]},
        "gear": ["eq_crimson_reaper", "eq_sovereign_mail", "eq_eclipse_band", "eq_warden_seal"]},
       {"id": 3, "name": "Hellfire Vaults", "stage": "2:5", "label": "CLEAR 2-5", "loot": 2.3, "trapLeadMult": 0.85, "relicChance": 0.08,
        "statScale": {"NORMAL": 1.8, "ELITE": 2.05, "BOSS": 1.9}, "shields": {"NORMAL": 1, "ELITE": 2, "BOSS": 3},
-       "pools": {"NORMAL": ["enemy_crypt_hound", "enemy_plague_acolyte", "enemy_iron_flagellant", "enemy_obsidian_arbalest"], "ELITE": ["enemy_malvok", "enemy_veyrath"], "BOSS": ["enemy_choir_inquisitor", "enemy_cathedral_warden"]},
+       "pools": {"NORMAL": ["enemy_crypt_hound", "enemy_plague_acolyte", "enemy_iron_flagellant", "enemy_obsidian_arbalest"], "ELITE": ["enemy_malvok", "enemy_vaelor"], "BOSS": ["enemy_choir_inquisitor", "enemy_cathedral_warden", "enemy_veyrath"]},
        "gear": ["eq_crimson_reaper", "eq_sovereign_mail", "eq_eclipse_band", "eq_warden_seal"]}
     ],
     "loot": {
@@ -143,7 +143,7 @@
     "altar": {"bloodPct": 0.25, "blessingRarity": "RARE"}
   },
   "bounty": {
-    "targets": ["enemy_malvok", "enemy_veyrath", "enemy_choir_inquisitor", "enemy_cathedral_warden"],
+    "targets": ["enemy_malvok", "enemy_vaelor", "enemy_choir_inquisitor", "enemy_cathedral_warden", "enemy_veyrath"],
     "tiers": [
       {"id": "EASY", "name": "Easy", "statScale": 0.8, "conditions": 1, "rewardMult": 1.0, "color": "#8fd48a"},
       {"id": "MEDIUM", "name": "Medium", "statScale": 0.9, "conditions": 1, "rewardMult": 1.5, "color": "#f2c14e"},
@@ -170,7 +170,7 @@
     "allClear": {"goldenKeys": 1, "gems": 40}
   },
   "bossrush": {
-    "bosses": ["enemy_choir_inquisitor", "enemy_cathedral_warden"],
+    "bosses": ["enemy_choir_inquisitor", "enemy_cathedral_warden", "enemy_veyrath"],
     "finale": {"enemyId": "enemy_malvok", "title": "Rustbone Warlord", "shieldBonus": 1, "tint": "#ff7a6a",
       "enemy": {"baseStats": {"maxHp": 520, "attack": 46, "defense": 20, "maxBreakGauge": 160}, "phase2ThresholdHpRatio": 0.6, "frenzy": {"phase": 2, "speed": 1.3}}},
     "maxBosses": 5,
@@ -184,8 +184,8 @@
     ]
   },
   "survival": {
-    "mains": ["enemy_malvok", "enemy_veyrath"],
-    "bosses": ["enemy_choir_inquisitor", "enemy_cathedral_warden"],
+    "mains": ["enemy_malvok", "enemy_vaelor"],
+    "bosses": ["enemy_choir_inquisitor", "enemy_cathedral_warden", "enemy_veyrath"],
     "bossEvery": 5,
     "statScale": 0.55,
     "growth": {"perWave": 0.05, "cap": 0},

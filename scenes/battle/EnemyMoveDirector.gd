@@ -11,9 +11,10 @@ extends Node
 ## a claw or the horns need less). "push" (px): the hero is thrown back by the hit, or slides back on a dodge; negative pulls him in on a hit.
 ## A hit's own "approach" / "reach" / "push" override the attack's (Veyrath's gusts stay put, his dive dashes in).
 ## Frenzy (enemy "frenzy": {phase}): from that phase on, the rig's smears burn blood red (EnemyRigFx.frenzy).
-## hit "fx": [{"id", "at", "t", "dx", "dy", "rot", "flip", "px", "additive"}]: pixel sheets (FxFlip; an enemy's own are full res:// folders)
+## hit "fx": [{"id", "at", "t", "dx", "dy", "rot", "flip", "px", "additive", "speed"}]: pixel sheets (FxFlip; an enemy's own are full res:// folders)
 ## played `t` s from the hit's impact (negative: before it) whatever the defence, at "hero_chest" (default), "hero_ground" or a rig point.
-## An entry with "flare": colour (and "size") is a cross glint there instead (VfxKit.flare: a blade catching the light); "shake": [px, s] shakes the screen.
+## An entry with "flare": colour (and "size") is a cross glint there instead (VfxKit.flare: a blade catching the light); "shake": [px, s] shakes the screen
+## (with "stop": s, a hit-stop as well: Vaelor's Trảm Trọng Lực).
 
 const DASH_SEC: float = 0.16
 const HOME_AFTER_SEC: float = 0.45   # the hero's hop clear of the reaction (_on_defense) plays out before he steps home through the shadows
@@ -77,10 +78,10 @@ func _fx(serial: int, idx: int, d: Dictionary) -> void:
 	if not at.begins_with("hero"):
 		pos = hud.enemy_actor.rig_view().point_world(at)
 	pos += Vector2(float(d.get("dx", 0.0)), float(d.get("dy", 0.0)))
-	if d.has("shake"): EnemyFxKit.shake(hud, float((d["shake"] as Array)[0]), float((d["shake"] as Array)[1]))
+	if d.has("shake"): EnemyFxKit.shake(hud, float((d["shake"] as Array)[0]), float((d["shake"] as Array)[1]), float(d.get("stop", 0.0)))   # "stop": a hit-stop (s)
 	if d.has("flare"): VfxKit.flare(hud.enemy_actor.get_parent(), pos, HudCues.FOG if hud.fsm.mech.blind < 1.0 else Color(str(d["flare"])), float(d.get("size", 80.0)), 0.35, deg_to_rad(float(d.get("rot", 20.0))))
 	if d.has("id"): FxFlip.play(hud.enemy_actor.get_parent(), str(d["id"]), pos,
-			{"px": float(d.get("px", 3.3)), "rot": float(d.get("rot", 0.0)), "flip_x": bool(d.get("flip", false)), "additive": bool(d.get("additive", false)), "z": 34})
+			{"px": float(d.get("px", 3.3)), "rot": float(d.get("rot", 0.0)), "flip_x": bool(d.get("flip", false)), "additive": bool(d.get("additive", false)), "z": 34, "speed": float(d.get("speed", 1.0))})
 
 
 func _start(serial: int, idx: int, clip: String, spd: float) -> void:

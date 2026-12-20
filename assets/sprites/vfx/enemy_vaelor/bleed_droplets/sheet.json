@@ -1,0 +1,117 @@
+{
+ "frames": [
+  {
+   "filename": "bleed_droplets 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 40,
+    "h": 44
+   },
+   "duration": 83
+  },
+  {
+   "filename": "bleed_droplets 1",
+   "frame": {
+    "x": 40,
+    "y": 0,
+    "w": 40,
+    "h": 44
+   },
+   "duration": 83
+  },
+  {
+   "filename": "bleed_droplets 2",
+   "frame": {
+    "x": 80,
+    "y": 0,
+    "w": 40,
+    "h": 44
+   },
+   "duration": 83
+  },
+  {
+   "filename": "bleed_droplets 3",
+   "frame": {
+    "x": 120,
+    "y": 0,
+    "w": 40,
+    "h": 44
+   },
+   "duration": 83
+  },
+  {
+   "filename": "bleed_droplets 4",
+   "frame": {
+    "x": 160,
+    "y": 0,
+    "w": 40,
+    "h": 44
+   },
+   "duration": 83
+  },
+  {
+   "filename": "bleed_droplets 5",
+   "frame": {
+    "x": 200,
+    "y": 0,
+    "w": 40,
+    "h": 44
+   },
+   "duration": 83
+  },
+  {
+   "filename": "bleed_droplets 6",
+   "frame": {
+    "x": 240,
+    "y": 0,
+    "w": 40,
+    "h": 44
+   },
+   "duration": 83
+  },
+  {
+   "filename": "bleed_droplets 7",
+   "frame": {
+    "x": 280,
+    "y": 0,
+    "w": 40,
+    "h": 44
+   },
+   "duration": 83
+  },
+  {
+   "filename": "bleed_droplets 8",
+   "frame": {
+    "x": 320,
+    "y": 0,
+    "w": 40,
+    "h": 44
+   },
+   "duration": 83
+  },
+  {
+   "filename": "bleed_droplets 9",
+   "frame": {
+    "x": 360,
+    "y": 0,
+    "w": 40,
+    "h": 44
+   },
+   "duration": 83
+  }
+ ],
+ "meta": {
+  "image": "sheet.png",
+  "size": {
+   "w": 400,
+   "h": 44
+  },
+  "loop": false,
+  "pivot": [
+   20.0,
+   22.0
+  ],
+  "additive": false
+ }
+}

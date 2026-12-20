@@ -7,7 +7,7 @@ Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
   encryption, safe area). It also says which spec in `docs/ai_specs/` to read for each feature.
 - `.claude/rules/scene-files.md`: before hand-editing `.tscn`, `.tres`, `.uid`, `project.godot` or `export_presets.cfg`.
-- `PLAN.md`: every task done so far, with its DoD (the latest is Task 18.3).
+- `PLAN.md`: every task done so far, with its DoD (the latest is Task 18.4).
 - `docs/TODO.md`: what is still open, in Vietnamese.
 
 ## Working with the owner
@@ -88,14 +88,18 @@ Read before coding:
 - **Enemy rigs:** each enemy is built on its own skeleton from the owner's full pose, parts sheet and design doc, like Malvok
   (`art_src/enemy_malvok/`) and Veyrath (`art_src/enemy_veyrath/`: the kit is native 128 grid; skills in `rig/tools/wip/`,
   built with `VEYRATH_EXTRA`; agent brief `art_src/enemy_veyrath/AGENT_BRIEF.md`).
+  Vaelor (`art_src/enemy_vaelor/`): the kit's 19 cropped parts and skeleton_atlas.json; states in `vaelor_states.py`, skills in
+  `rig/tools/wip/`, built with `VAELOR_EXTRA`; agent brief `art_src/enemy_vaelor/AGENT_BRIEF.md`.
 
-## State on 2026-12-20 (Veyrath committed in dd7df36)
+## State on 2026-12-20 (Veyrath committed in dd7df36; Vaelor ported, not committed)
 
 **Done:**
 - The 64 x 64 samurai with all 12 skills, every one approved on its demo (PLAN Task 18.2).
 - Malvok, the elite: rig, 7 moves, AI, 2 passives, temporary sounds.
-- Veyrath, Malvok's equal: from 1-6 on each elite node draws Malvok or Veyrath (`enemyPool`), and he is in the modes' elite pools; rig,
-  7 skills, Tử Khí and his statuses, temporary sounds (PLAN Task 18.3).
+- Veyrath: rig, 7 skills, Tử Khí and his statuses, temporary sounds (PLAN Task 18.3); since 2026-12-20 the chapter-final boss
+  (1-10, 2-5, 3-5; Warden +20%) and in the modes' boss lists.
+- Vaelor, Malvok's equal: from 1-6 on each elite node draws Malvok or Vaelor (`enemyPool`), the modes' elite pools; rig, 4 skills,
+  temporary sounds (PLAN Task 18.4).
 - Relics and all 7 endgame modes.
 - The 30 / 60 fps setting.
 - All suites pass, and the desktop bot is clean.

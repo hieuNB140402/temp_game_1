@@ -78,6 +78,9 @@ static func attach(h: BattleHUD, f: BattleFSM) -> PassiveHud:
 	VeyrathFrenzyHud.attach(h, f)   # Veyrath's Loạn Trảm Oan Hồn: Lá Chắn Hồn Cốt on him, Xé Giáp on the hero
 	VeyrathGraveHud.attach(h, f)   # Mưa Khí Mộ Địa's mist, ground tells, phantom scythe, "BUFFS -1 TURN" (nothing for other enemies)
 	VeyrathNightfallHud.attach(h, f)   # Veyrath's Đêm Tàn Cánh Rách: the dark sky, the spikes, Fear (nothing for other attacks)
+	VaelorFlurryHud.attach(h, f)   # a hit's "bleedFx" as its Bleed takes hold (Vaelor's Mưa Lưỡi Kiếm Đỏ; nothing for other hits)
+	VaelorRiftHud.attach(h, f)   # Vaelor's Sóng Hư Không: the fissure, the ground tells, the stone columns (nothing for other attacks)
+	VaelorRoarHud.attach(h, f)   # Vaelor's Gầm Thét Long Tộc: the sonic rings, the hero's glitch, ROAR n/3 (nothing for other attacks)
 	var old: PassiveHud = h.get_node_or_null("PassiveHud") as PassiveHud
 	if old != null:
 		old.fsm = f

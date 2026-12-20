@@ -82,7 +82,10 @@ static func swirl(host: Node, feet: Vector2, x_home: float, life: float) -> void
 	s.emission_rect_extents = Vector2(110.0, 12.0)
 	s.position = feet - Vector2(0.0, 18.0)
 	s.emitting = true
-	VfxKit.later(host, life, func() -> void: if is_instance_valid(s): s.emitting = false)
+	var wr: WeakRef = weakref(s)   # a WeakRef, not the emitter itself (see VfxKit.free_later)
+	VfxKit.later(host, life, func() -> void:
+		var e: CPUParticles2D = wr.get_ref() as CPUParticles2D
+		if e != null: e.emitting = false)
 	VfxKit.expire(host, s, life + 1.0)
 
 

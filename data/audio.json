@@ -870,6 +870,174 @@
       "volumeDb": -5.0,
       "delayMs": 0,
       "pitchVariance": 0.04
+    },
+    "vaelor_cleave_lower": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/cleave_lower.wav",
+      "volumeDb": -6.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "vaelor_cleave_plough": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/cleave_plough.wav",
+      "volumeDb": -5.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "vaelor_cleave_glint": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/cleave_glint.wav",
+      "volumeDb": -7.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "vaelor_cleave_swing": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/cleave_swing.wav",
+      "volumeDb": -2.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "vaelor_cleave_impact": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/cleave_impact.wav",
+      "volumeDb": -1.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "vaelor_flurry_raise": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/flurry_raise.wav",
+      "volumeDb": -6.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "vaelor_flurry_cut1": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/flurry_cut1.wav",
+      "volumeDb": -2.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "vaelor_flurry_cut2": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/flurry_cut2.wav",
+      "volumeDb": -2.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "vaelor_flurry_coil": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/flurry_coil.wav",
+      "volumeDb": -7.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "vaelor_flurry_claw": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/flurry_claw.wav",
+      "volumeDb": -2.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "vaelor_flurry_draw": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/flurry_draw.wav",
+      "volumeDb": -6.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "vaelor_flurry_thrust": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/flurry_thrust.wav",
+      "volumeDb": -1.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "vaelor_flurry_bleed": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/flurry_bleed.wav",
+      "volumeDb": -6.0,
+      "delayMs": 0,
+      "pitchVariance": 0.06
+    },
+    "vaelor_rift_raise": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/rift_raise.wav",
+      "volumeDb": -5.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "vaelor_rift_charge": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/rift_charge.wav",
+      "volumeDb": -6.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "vaelor_rift_slam": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/rift_slam.wav",
+      "volumeDb": -1.5,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "vaelor_rift_crack": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/rift_crack.wav",
+      "volumeDb": -4.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "vaelor_rift_spike": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/rift_spike.wav",
+      "volumeDb": -2.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "vaelor_rift_drive": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/rift_drive.wav",
+      "volumeDb": -4.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "vaelor_rift_spike_big": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/rift_spike_big.wav",
+      "volumeDb": -1.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "vaelor_rift_wrench": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/rift_wrench.wav",
+      "volumeDb": -6.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "vaelor_roar_breath": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/roar_breath.wav",
+      "volumeDb": -6.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "vaelor_roar_roar": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/roar_roar.wav",
+      "volumeDb": -2.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "vaelor_roar_bark": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/roar_bark.wav",
+      "volumeDb": -3.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "vaelor_roar_ring": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/roar_ring.wav",
+      "volumeDb": -4.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "vaelor_roar_glitch": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/roar_glitch.wav",
+      "volumeDb": -5.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "vaelor_roar_daze": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/roar_daze.wav",
+      "volumeDb": -6.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "vaelor_roar_settle": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/roar_settle.wav",
+      "volumeDb": -7.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
     }
   },
   "defaults": {
@@ -1911,6 +2079,192 @@
           "layers": [
             {
               "key": "veyrath_nightfall_fear",
+              "delayMs": 0
+            }
+          ]
+        }
+      }
+    },
+    "enemy_vaelor": {
+      "clips": {
+        "atk_cleave_1": {
+          "layers": [
+            {
+              "key": "vaelor_cleave_lower",
+              "delayMs": 300
+            },
+            {
+              "key": "vaelor_cleave_plough",
+              "delayMs": 420
+            },
+            {
+              "key": "vaelor_cleave_glint",
+              "delayMs": 1270
+            },
+            {
+              "key": "vaelor_cleave_swing",
+              "delayMs": 1440
+            },
+            {
+              "key": "vaelor_cleave_impact",
+              "delayMs": 1560
+            }
+          ]
+        },
+        "atk_flurry_1": {
+          "layers": [
+            {
+              "key": "vaelor_flurry_raise",
+              "delayMs": 80
+            },
+            {
+              "key": "vaelor_flurry_cut1",
+              "delayMs": 500
+            }
+          ]
+        },
+        "atk_flurry_2": {
+          "layers": [
+            {
+              "key": "vaelor_flurry_cut2",
+              "delayMs": 210
+            }
+          ]
+        },
+        "atk_flurry_3": {
+          "layers": [
+            {
+              "key": "vaelor_flurry_coil",
+              "delayMs": 30
+            },
+            {
+              "key": "vaelor_flurry_claw",
+              "delayMs": 360
+            }
+          ]
+        },
+        "atk_flurry_4": {
+          "layers": [
+            {
+              "key": "vaelor_flurry_draw",
+              "delayMs": 60
+            },
+            {
+              "key": "vaelor_flurry_thrust",
+              "delayMs": 480
+            }
+          ]
+        },
+        "atk_rift_1": {
+          "layers": [
+            {
+              "key": "vaelor_rift_raise",
+              "delayMs": 60
+            },
+            {
+              "key": "vaelor_rift_charge",
+              "delayMs": 380
+            },
+            {
+              "key": "vaelor_rift_slam",
+              "delayMs": 690
+            },
+            {
+              "key": "vaelor_rift_crack",
+              "delayMs": 770
+            },
+            {
+              "key": "vaelor_rift_spike",
+              "delayMs": 1510
+            }
+          ]
+        },
+        "atk_rift_2": {
+          "layers": [
+            {
+              "key": "vaelor_rift_drive",
+              "delayMs": 300
+            },
+            {
+              "key": "vaelor_rift_crack",
+              "delayMs": 340
+            },
+            {
+              "key": "vaelor_rift_spike_big",
+              "delayMs": 1010
+            },
+            {
+              "key": "vaelor_rift_wrench",
+              "delayMs": 1380
+            }
+          ]
+        },
+        "atk_roar_1": {
+          "layers": [
+            {
+              "key": "vaelor_roar_breath",
+              "delayMs": 20
+            },
+            {
+              "key": "vaelor_roar_roar",
+              "delayMs": 700
+            },
+            {
+              "key": "vaelor_roar_ring",
+              "delayMs": 700
+            }
+          ]
+        },
+        "atk_roar_2": {
+          "layers": [
+            {
+              "key": "vaelor_roar_bark",
+              "delayMs": 280
+            },
+            {
+              "key": "vaelor_roar_ring",
+              "delayMs": 280
+            }
+          ]
+        },
+        "atk_roar_3": {
+          "layers": [
+            {
+              "key": "vaelor_roar_bark",
+              "delayMs": 320
+            },
+            {
+              "key": "vaelor_roar_ring",
+              "delayMs": 320
+            },
+            {
+              "key": "vaelor_roar_settle",
+              "delayMs": 1000
+            }
+          ]
+        }
+      },
+      "events": {
+        "bleed": {
+          "layers": [
+            {
+              "key": "vaelor_flurry_bleed",
+              "delayMs": 0
+            }
+          ]
+        },
+        "roarRing": {
+          "layers": [
+            {
+              "key": "vaelor_roar_glitch",
+              "delayMs": 0
+            }
+          ]
+        },
+        "daze": {
+          "layers": [
+            {
+              "key": "vaelor_roar_daze",
               "delayMs": 0
             }
           ]

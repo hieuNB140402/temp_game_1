@@ -1,5 +1,5 @@
 extends SceneTree
-## Headless tests for Veyrath's Đêm Tàn Cánh Rách (VeyrathNightfall, data/enemies.json atk_veyrath_nightfall), on chapter 1-6's ELITE node:
+## Headless tests for Veyrath's Đêm Tàn Cánh Rách (VeyrathNightfall, data/enemies.json atk_veyrath_nightfall), on chapter 1-10's BOSS node (the chapter-final boss since 2026-12-20):
 ## the Phase 2 opener, Hút Hồn on every landed hit (none on a parry or a dodge), the finisher eating Tử Khí (+25% a stack in place of +8%),
 ## Fear (+15% from him for his next 2 turns, -1 AP as the hero's turn comes), the low-HP pierce (defence ignored under 30%).
 ##   godot --headless --path . -s tests/test_nightfall.gd        (prints PASSTEST pass=N fail=M)
@@ -23,7 +23,7 @@ func fresh() -> void:
 	fsm = BattleFSM.new()
 	fsm.auto_process = false
 	root.add_child(fsm)
-	var st: Dictionary = root.get_node("DataManager").call("get_stage", 1, 6)
+	var st: Dictionary = root.get_node("DataManager").call("get_stage", 1, 10)
 	var cfg: Dictionary = {}
 	for n: Variant in st.get("nodes", []):
 		if str((n as Dictionary).get("enemyId", "")) == "enemy_veyrath": cfg = n as Dictionary
@@ -65,7 +65,7 @@ func _initialize() -> void:
 
 func test_opener() -> void:
 	fresh()
-	chk("Veyrath is the ELITE node's enemy", str(fsm.enemy_data.get("id", "")) == "enemy_veyrath")
+	chk("Veyrath is the 1-10 BOSS node's enemy", str(fsm.enemy_data.get("id", "")) == "enemy_veyrath")
 	chk("six hits", hits().size() == 6)
 	var rolled: int = 0
 	for i: int in range(200):
