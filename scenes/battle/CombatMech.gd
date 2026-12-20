@@ -22,6 +22,7 @@ var _fog_hits: Dictionary = {}   # attack id -> its hits with the fog's late cue
 var _cue_mult: float = 1.0   # fog: share of each strike's warning that is left (RunEffects.timing)
 var _hide_type: bool = false
 var blind: float = 1.0   # < 1 through an enemy turn under Veyrath's Mù Mờ (VeyrathGale): its cues come late (this share of the warning) and colourless
+var hero: BastionCombat = null   # Aldric Veyr's statuses (heroes.json mechanic "bastion"), made with the first enemy
 
 
 static func cfg() -> Dictionary:
@@ -33,6 +34,8 @@ static func cfg() -> Dictionary:
 
 func on_enemy(fsm: BattleFSM, new_role: String) -> void:
 	role = new_role
+	if hero == null: hero = BastionCombat.create(fsm.hero_data)
+	if hero != null: hero.reset_for_enemy()
 	var t: Dictionary = fsm.run_fx.timing()
 	_cue_mult = float(t["cueLeadMult"]); _hide_type = bool(t["hideCueType"])
 	stagger_turn = false
@@ -58,10 +61,12 @@ func stagger(fsm: BattleFSM) -> void:
 func on_player_turn(fsm: BattleFSM) -> void:
 	if bool(fsm._stunned["enemy"]):
 		stagger_turn = true
+	if hero != null: hero.on_player_turn(fsm)
 
 
 ## A turn passes to the other side. When the hero's turn inside a Stagger ends, the enemy gets up and its gauge empties.
 func on_turn_end(fsm: BattleFSM, from_player: bool) -> void:
+	if hero != null: hero.on_turn_end(from_player)
 	if from_player and stagger_turn and bool(fsm._stunned["enemy"]):
 		fsm._stunned["enemy"] = false
 		stagger_turn = false
@@ -130,6 +135,7 @@ func victory_loot(fsm: BattleFSM, bonus_loot: Dictionary) -> Dictionary:
 # ------------------------------------------------------------------ Perfect Chain
 
 func on_defense(fsm: BattleFSM, outcome: String) -> void:
+	if hero != null: hero.on_defense(fsm, outcome)   # Aldric's Counter slashes back
 	if outcome == "PERFECT_PARRY" or outcome == "PERFECT_DODGE":
 		chain += 1
 		var hit: int = 0
@@ -164,14 +170,25 @@ static func milestone_text(at: int) -> String:
 	return " ".join(parts)
 
 
-## The next damaging action after a chain milestone hits harder (once).
+## The next damaging action after a chain milestone hits harder (once); Aldric's Armor Break and Atk Up on top.
 func boost(skill: Dictionary) -> Dictionary:
+	if hero != null: skill = hero.boost(skill)
 	if hit_bonus <= 0.0:
 		return skill
 	var s: Dictionary = skill.duplicate()
 	s["damageMultiplier"] = float(s.get("damageMultiplier", 1.0)) * (1.0 + hit_bonus)
 	hit_bonus = 0.0
 	return s
+
+
+## After a skill lands (PlayerActionResolver): Aldric's statuses from its "bastion" block.
+func after_skill(fsm: BattleFSM, skill: Dictionary) -> void:
+	if hero != null: hero.after_skill(fsm, skill)
+
+
+## The enemy's hit on the hero after the formula (BattleFSM): Aldric's Weak and Shield.
+func incoming(res: Dictionary, hp_before: int) -> Dictionary:
+	return hero.incoming(res, hp_before) if hero != null else res
 
 
 # ------------------------------------------------------------------ Fog (late, colourless cues)

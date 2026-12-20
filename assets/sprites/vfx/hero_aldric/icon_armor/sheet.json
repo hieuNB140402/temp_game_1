@@ -1,0 +1,66 @@
+{
+ "frames": [
+  {
+   "filename": "icon_armor 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 18,
+    "h": 20
+   },
+   "duration": 60
+  },
+  {
+   "filename": "icon_armor 1",
+   "frame": {
+    "x": 18,
+    "y": 0,
+    "w": 18,
+    "h": 20
+   },
+   "duration": 70
+  },
+  {
+   "filename": "icon_armor 2",
+   "frame": {
+    "x": 36,
+    "y": 0,
+    "w": 18,
+    "h": 20
+   },
+   "duration": 380
+  },
+  {
+   "filename": "icon_armor 3",
+   "frame": {
+    "x": 54,
+    "y": 0,
+    "w": 18,
+    "h": 20
+   },
+   "duration": 120
+  },
+  {
+   "filename": "icon_armor 4",
+   "frame": {
+    "x": 72,
+    "y": 0,
+    "w": 18,
+    "h": 20
+   },
+   "duration": 120
+  }
+ ],
+ "meta": {
+  "image": "sheet.png",
+  "size": {
+   "w": 90,
+   "h": 20
+  },
+  "loop": false,
+  "pivot": [
+   9.0,
+   10.0
+  ]
+ }
+}

@@ -1,7 +1,7 @@
 # Blade Pulse: working notes for Claude
 
 Portrait mobile RPG (Godot 4.7.2, Mobile renderer, strict-typed GDScript, 1080 x 1920). Dark-fantasy pixel art. Turn-based duels
-with real-time Parry / Dodge. One hero, the Hellfire Samurai. Offline-first, Android first.
+with real-time Parry / Dodge. Two heroes: the Hellfire Samurai and Aldric Veyr (free for now). Offline-first, Android first.
 
 Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
@@ -70,6 +70,7 @@ Read before coding:
 | Sims | `tools/sim/<mode>_sim.gd` (karma, abyss, cursed, trial, treasure, bounty, bossrush, survival) |
 | Phone | `tools/android/deploy.sh` (preset "Android Debug", no Gradle; `--no-build` reinstalls `build/blade_pulse_debug.apk`, `--log` follows logcat) |
 | Samurai rig | `<venv python> -I art_src/hero_samurai64/rig/tools/build_rig64.py art_src/hero_samurai64/source <out> 6` (needs numpy and Pillow; it prints "parts 42 anims 26"). Then copy into `assets/sprites/units/hero_hellfire_samurai/rig/` and delete `qi.json` |
+| Aldric rig | `<venv python> -I build_aldric.py ../../source <out>` from `art_src/hero_aldric/rig/tools/` ("parts 23 anims 21"); copy into `assets/sprites/units/hero_aldric_veyr/rig/` without `_rest_art.png`. Effects: `<venv python> -I art_src/hero_aldric/fx/make_fx.py assets/sprites/vfx/hero_aldric`. Shots: `tools/rig/aldric_shot.gd` (one scene per skill), `aldric_tree_shot.gd` |
 
 ## Art rules
 
@@ -77,8 +78,8 @@ Read before coding:
   comes from the rows filled; the display scale only fine-tunes it. Details are in spec 04, under "Pixel character size".
   - Check new assets with `art_src/asset_prompt/check_asset.py`.
   - Prompts for the owner's image AI are in `art_src/asset_prompt/PROMPT.md`.
-- **Exception:** the hero is the owner's 64 x 64 chibi samurai at x1.5. One art pixel is 6 rig px at display 0.8271, which is
-  4.96 pt.
+- **Exception:** the heroes are the owner's 64 x 64 kits at x1.5 (the chibi samurai, Aldric Veyr). One art pixel is 6 rig px at
+  display 0.8271, which is 4.96 pt.
 - **Skill effects:**
   - The layers are data in `data/karma_fx.json`, drawn by `scenes/battle/FxLayers.gd`. The sheets are in
     `assets/sprites/vfx/karma/*64_*`, the effect art sources in `art_src/hero_samurai64/fx/`, and each skill's clip in
@@ -95,7 +96,7 @@ Read before coding:
   (`art_src/enemy_spearman/`) is built the same way (`spearman_anims.py`, `SPEARMAN_EXTRA`). New 64 grid normals gradually replace
   the old rough pixel enemies: each takes over an old one's nodes.
 
-## State on 2026-12-20 (Gargoyle Spearman committed in 71ea950)
+## State on 2026-12-20 (Aldric Veyr ported, not committed yet)
 
 **Done:**
 - The 64 x 64 samurai with all 12 skills, every one approved on its demo (PLAN Task 18.2).
@@ -108,6 +109,9 @@ Read before coding:
   and the modes' normal pools; 2 attacks, temporary sounds (PLAN Task 18.5).
 - The Gargoyle Spearman, the Gargoyle's equal with a spear (reach 320): Hollow Footman's 8 normal nodes and pool places are his,
   each node drawing him or the Gargoyle; 2 attacks, temporary sounds (PLAN Task 18.6).
+- Aldric Veyr, the Eclipse Bastion, a second playable hero (the owner's 64x64 kit at x1.5), picked on the Hero tab, free for
+  now: the Bastion mechanic (NL = AP; Armor Break, Bleed, Weak, Shield, Atk Up, Counter), 12 skills on a 4-branch tree, the
+  ultimate Phán Quyết Thành Lũy, temporary sounds; temp stats, nothing simmed yet (PLAN Task 18.7, `art_src/hero_aldric/`).
 - Relics and all 7 endgame modes.
 - The 30 / 60 fps setting.
 - All suites pass, and the desktop bot is clean.
@@ -116,8 +120,10 @@ Read before coding:
 **Open, in the owner's order:**
 1. **Pixel 3:** install the build and run the bot on it (the phone was not plugged in), and check 30 / 60 fps on the device.
 2. **A sound of its own for Diêm La Trảm:** it uses the hero's default for now. The other sounds are code-synth placeholders,
-   swapped in with `tools/audio/wire_cues.py` / `wire_enemy_cues.py` when the owner sends real files.
-3. **The other enemies,** 2 bosses among them: they wait for the owner's assets.
-4. **The performance phase,** against the approved budgets. The first leads are Home hitches and video memory.
+   swapped in with `tools/audio/wire_cues.py` (`--manifest tools/audio/aldric_cues.json` for Aldric) / `wire_enemy_cues.py`
+   when the owner sends real files.
+3. **Aldric:** his unlock price, and a balance sim of his numbers (all temporary).
+4. **The other enemies,** 2 bosses among them: they wait for the owner's assets.
+5. **The performance phase,** against the approved budgets. The first leads are Home hitches and video memory.
 
 `docs/TODO.md` has the full list.

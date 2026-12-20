@@ -1,0 +1,1024 @@
+{
+  "meta": {
+    "character": "Aldric Veyr - Bức Tường Nhật Thực",
+    "version": "3.0",
+    "style_constraint": "Pure physical pixel-art VFX ONLY (NO purple magic, NO glowing aura, NO ranged beams)",
+    "hitstop_unit": "frames at 60 FPS"
+  },
+  "animations": {
+    "idle": [
+      {
+        "frame": 0,
+        "time": 0.0,
+        "type": "ambient_dust",
+        "description": "Minimal ground dust specks near bronze boots"
+      },
+      {
+        "frame": 0,
+        "time": 0.0,
+        "type": "sfx_cue",
+        "name": "armor_breath_low"
+      }
+    ],
+    "hit": [
+      {
+        "frame": 1,
+        "time": 0.0833,
+        "type": "damage_flash",
+        "color": "#FFD6CE",
+        "duration_sec": 0.08
+      },
+      {
+        "frame": 1,
+        "time": 0.0833,
+        "type": "sparks_fan",
+        "count": 8,
+        "colors": [
+          "#FAF5F5",
+          "#FAD876"
+        ]
+      },
+      {
+        "frame": 1,
+        "time": 0.0833,
+        "type": "dust_cluster",
+        "position": "boots_left"
+      },
+      {
+        "frame": 1,
+        "time": 0.0833,
+        "type": "hitstop",
+        "frames_60fps": 4,
+        "camera_shake": "light_horizontal"
+      },
+      {
+        "frame": 1,
+        "time": 0.0833,
+        "type": "sfx_cue",
+        "name": "heavy_armor_hit_grunt"
+      }
+    ],
+    "dodge": [
+      {
+        "frame": 3,
+        "time": 0.25,
+        "type": "dust_wedge",
+        "description": "Long low wedge dust from takeoff to landing"
+      },
+      {
+        "frame": 4,
+        "time": 0.3333,
+        "type": "afterimages",
+        "count": 3,
+        "tint": "#768096"
+      },
+      {
+        "frame": 4,
+        "time": 0.3333,
+        "type": "wind_streak",
+        "position": "shield_front"
+      },
+      {
+        "frame": 4,
+        "time": 0.3333,
+        "type": "sfx_cue",
+        "name": "whoosh_metal_skid"
+      },
+      {
+        "frame": 8,
+        "time": 0.6667,
+        "type": "dust_cluster",
+        "position": "landing_boots"
+      }
+    ],
+    "parry": [
+      {
+        "frame": 5,
+        "time": 0.4545,
+        "type": "impact_frame",
+        "mode": "dark_bw",
+        "frames_60fps": 1
+      },
+      {
+        "frame": 5,
+        "time": 0.4545,
+        "type": "star_flare",
+        "size": 10,
+        "position": "shield_front"
+      },
+      {
+        "frame": 5,
+        "time": 0.4545,
+        "type": "shockwave_ring",
+        "color": "#EEE4CC",
+        "direction": "right"
+      },
+      {
+        "frame": 5,
+        "time": 0.4545,
+        "type": "sparks_fan",
+        "count": 18,
+        "colors": [
+          "#FAF5F5",
+          "#FAD876",
+          "#E88E44"
+        ]
+      },
+      {
+        "frame": 5,
+        "time": 0.4545,
+        "type": "ground_cracks",
+        "position": "back_boot"
+      },
+      {
+        "frame": 5,
+        "time": 0.4545,
+        "type": "hitstop",
+        "frames_60fps": 8,
+        "camera_shake": "sharp_horizontal"
+      },
+      {
+        "frame": 5,
+        "time": 0.4545,
+        "type": "sfx_cue",
+        "name": "parry_bell_clang"
+      }
+    ],
+    "die": [
+      {
+        "frame": 5,
+        "time": 0.5,
+        "type": "hitstop",
+        "frames_60fps": 5,
+        "camera_shake": "heavy_thud"
+      },
+      {
+        "frame": 5,
+        "time": 0.5,
+        "type": "dust_cluster",
+        "position": "both_knees"
+      },
+      {
+        "frame": 5,
+        "time": 0.5,
+        "type": "sparks_fan",
+        "count": 5,
+        "position": "sword_tip_floor"
+      },
+      {
+        "frame": 5,
+        "time": 0.5,
+        "type": "sfx_cue",
+        "name": "armor_kneel_stone"
+      },
+      {
+        "frame": 12,
+        "time": 1.2,
+        "type": "dust_cluster",
+        "position": "collapse_both_sides",
+        "scale": 2
+      },
+      {
+        "frame": 12,
+        "time": 1.2,
+        "type": "sfx_cue",
+        "name": "armor_clatter_thud"
+      }
+    ],
+    "attack": [
+      {
+        "frame": 4,
+        "time": 0.3333,
+        "type": "slash_arc",
+        "colors": [
+          "#FAF5F5",
+          "#C8D4D8",
+          "#7C828C"
+        ]
+      },
+      {
+        "frame": 4,
+        "time": 0.3333,
+        "type": "sparks_fan",
+        "count": 7,
+        "angle_deg": 12
+      },
+      {
+        "frame": 4,
+        "time": 0.3333,
+        "type": "dust_cluster",
+        "position": "front_boot"
+      },
+      {
+        "frame": 4,
+        "time": 0.3333,
+        "type": "hitstop",
+        "frames_60fps": 3,
+        "camera_shake": "light"
+      },
+      {
+        "frame": 4,
+        "time": 0.3333,
+        "type": "sfx_cue",
+        "name": "sword_swish_clang"
+      }
+    ],
+    "skill_01_luoi_cat_rach_giap": [
+      {
+        "frame": 4,
+        "time": 0.3333,
+        "type": "slash_arc",
+        "direction": "rising_diagonal",
+        "warm_rim": true
+      },
+      {
+        "frame": 4,
+        "time": 0.3333,
+        "type": "sparks_fan",
+        "count": 12,
+        "angle_deg": -35
+      },
+      {
+        "frame": 4,
+        "time": 0.3333,
+        "type": "iron_chips",
+        "count": 4
+      },
+      {
+        "frame": 4,
+        "time": 0.3333,
+        "type": "status_icon",
+        "icon": "armor_break_cracked_shield"
+      },
+      {
+        "frame": 4,
+        "time": 0.3333,
+        "type": "hitstop",
+        "frames_60fps": 4,
+        "camera_shake": "light_up_right"
+      },
+      {
+        "frame": 4,
+        "time": 0.3333,
+        "type": "sfx_cue",
+        "name": "metal_screech_slash"
+      }
+    ],
+    "skill_02_mui_kiem_xe_thit": [
+      {
+        "frame": 4,
+        "time": 0.3333,
+        "type": "thrust_cone",
+        "hit_index": 1
+      },
+      {
+        "frame": 4,
+        "time": 0.3333,
+        "type": "hitstop",
+        "frames_60fps": 3,
+        "camera_shake": "horizontal"
+      },
+      {
+        "frame": 4,
+        "time": 0.3333,
+        "type": "sfx_cue",
+        "name": "pierce_thud"
+      },
+      {
+        "frame": 8,
+        "time": 0.6667,
+        "type": "horizontal_smear",
+        "hit_index": 2
+      },
+      {
+        "frame": 8,
+        "time": 0.6667,
+        "type": "bleed_droplets",
+        "color": "#D83838"
+      },
+      {
+        "frame": 8,
+        "time": 0.6667,
+        "type": "hitstop",
+        "frames_60fps": 5,
+        "camera_shake": "sharp_horizontal"
+      },
+      {
+        "frame": 8,
+        "time": 0.6667,
+        "type": "sfx_cue",
+        "name": "rip_scrape"
+      }
+    ],
+    "skill_03_dap_canh_khien": [
+      {
+        "frame": 4,
+        "time": 0.3333,
+        "type": "shockwave_ring",
+        "hit_index": 1,
+        "position": "shield_bottom_edge"
+      },
+      {
+        "frame": 4,
+        "time": 0.3333,
+        "type": "sparks_fan",
+        "count": 10
+      },
+      {
+        "frame": 4,
+        "time": 0.3333,
+        "type": "hitstop",
+        "frames_60fps": 5,
+        "camera_shake": "medium"
+      },
+      {
+        "frame": 4,
+        "time": 0.3333,
+        "type": "sfx_cue",
+        "name": "shield_boom_clang"
+      },
+      {
+        "frame": 8,
+        "time": 0.6667,
+        "type": "x_impact",
+        "hit_index": 2
+      },
+      {
+        "frame": 8,
+        "time": 0.6667,
+        "type": "ground_cracks",
+        "span": 8
+      },
+      {
+        "frame": 8,
+        "time": 0.6667,
+        "type": "hitstop",
+        "frames_60fps": 6,
+        "camera_shake": "heavy_down"
+      },
+      {
+        "frame": 8,
+        "time": 0.6667,
+        "type": "sfx_cue",
+        "name": "flat_blade_thud"
+      }
+    ],
+    "skill_04_huc_thuan_doat_nhip": [
+      {
+        "frame": 4,
+        "time": 0.3333,
+        "type": "afterimages",
+        "count": 2,
+        "tint": "#6E7484"
+      },
+      {
+        "frame": 4,
+        "time": 0.3333,
+        "type": "shockwave_ring",
+        "size": "large",
+        "color": "#EEE4CC"
+      },
+      {
+        "frame": 4,
+        "time": 0.3333,
+        "type": "sparks_fan",
+        "count": 14
+      },
+      {
+        "frame": 4,
+        "time": 0.3333,
+        "type": "stone_chunks",
+        "count": 5
+      },
+      {
+        "frame": 4,
+        "time": 0.3333,
+        "type": "dust_wedge"
+      },
+      {
+        "frame": 4,
+        "time": 0.3333,
+        "type": "hitstop",
+        "frames_60fps": 6,
+        "camera_shake": "heavy_horizontal"
+      },
+      {
+        "frame": 4,
+        "time": 0.3333,
+        "type": "sfx_cue",
+        "name": "shield_ram_clack_chime"
+      }
+    ],
+    "skill_05_lien_kich_can_mui": [
+      {
+        "frame": 2,
+        "time": 0.1667,
+        "type": "shockwave_ring",
+        "hit_index": 1,
+        "size": "small",
+        "part": "crossguard"
+      },
+      {
+        "frame": 2,
+        "time": 0.1667,
+        "type": "hitstop",
+        "frames_60fps": 3
+      },
+      {
+        "frame": 5,
+        "time": 0.4167,
+        "type": "slash_arc",
+        "hit_index": 2,
+        "part": "shield_edge"
+      },
+      {
+        "frame": 5,
+        "time": 0.4167,
+        "type": "hitstop",
+        "frames_60fps": 3
+      },
+      {
+        "frame": 8,
+        "time": 0.6667,
+        "type": "impact_frame",
+        "mode": "dark_bw",
+        "frames_60fps": 1,
+        "hit_index": 3
+      },
+      {
+        "frame": 8,
+        "time": 0.6667,
+        "type": "thrust_cone",
+        "size": "long"
+      },
+      {
+        "frame": 8,
+        "time": 0.6667,
+        "type": "shockwave_ring",
+        "size": "cone"
+      },
+      {
+        "frame": 8,
+        "time": 0.6667,
+        "type": "hitstop",
+        "frames_60fps": 6,
+        "camera_shake": "escalating_heavy"
+      },
+      {
+        "frame": 8,
+        "time": 0.6667,
+        "type": "sfx_cue",
+        "name": "three_beat_pierce"
+      }
+    ],
+    "skill_06_chan_dia_pha_son": [
+      {
+        "frame": 4,
+        "time": 0.3333,
+        "type": "shockwave_ring",
+        "hit_index": 1,
+        "position": "ground"
+      },
+      {
+        "frame": 4,
+        "time": 0.3333,
+        "type": "stone_chunks",
+        "count": 11
+      },
+      {
+        "frame": 4,
+        "time": 0.3333,
+        "type": "ground_cracks",
+        "span": 11
+      },
+      {
+        "frame": 4,
+        "time": 0.3333,
+        "type": "hitstop",
+        "frames_60fps": 5,
+        "camera_shake": "heavy_down"
+      },
+      {
+        "frame": 9,
+        "time": 0.75,
+        "type": "impact_frame",
+        "mode": "bright_bw",
+        "frames_60fps": 1,
+        "hit_index": 2
+      },
+      {
+        "frame": 9,
+        "time": 0.75,
+        "type": "slash_arc",
+        "direction": "vertical_crush",
+        "warm_rim": true
+      },
+      {
+        "frame": 9,
+        "time": 0.75,
+        "type": "stone_chunks",
+        "count": 12
+      },
+      {
+        "frame": 9,
+        "time": 0.75,
+        "type": "ground_cracks",
+        "span": 14
+      },
+      {
+        "frame": 9,
+        "time": 0.75,
+        "type": "hitstop",
+        "frames_60fps": 8,
+        "camera_shake": "quake_down"
+      },
+      {
+        "frame": 9,
+        "time": 0.75,
+        "type": "sfx_cue",
+        "name": "earth_shatter_cleave"
+      }
+    ],
+    "skill_07_lap_tran_thanh_luy": [
+      {
+        "frame": 2,
+        "time": 0.1667,
+        "type": "shockwave_ring",
+        "size": "small",
+        "part": "shield_front"
+      },
+      {
+        "frame": 2,
+        "time": 0.1667,
+        "type": "hitstop",
+        "frames_60fps": 3
+      },
+      {
+        "frame": 5,
+        "time": 0.4167,
+        "type": "shockwave_ring",
+        "position": "ground_dust"
+      },
+      {
+        "frame": 5,
+        "time": 0.4167,
+        "type": "shield_rim_glint",
+        "description": "Pure physical metallic glint representing Giáp ảo"
+      },
+      {
+        "frame": 5,
+        "time": 0.4167,
+        "type": "sfx_cue",
+        "name": "shield_thump_lock"
+      }
+    ],
+    "skill_08_giap_sat_phan_don": [
+      {
+        "frame": 2,
+        "time": 0.1667,
+        "type": "sparks_fan",
+        "count": 12,
+        "part": "shield_edge"
+      },
+      {
+        "frame": 2,
+        "time": 0.1667,
+        "type": "hitstop",
+        "frames_60fps": 4,
+        "camera_shake": "sharp_horizontal"
+      },
+      {
+        "frame": 2,
+        "time": 0.1667,
+        "type": "sfx_cue",
+        "name": "metal_shing"
+      },
+      {
+        "frame": 6,
+        "time": 0.5,
+        "type": "blade_glint",
+        "description": "Cold white glint star traveling along poised blade (Counter ready)"
+      }
+    ],
+    "skill_09_khi_the_chien_truong": [
+      {
+        "frame": 2,
+        "time": 0.1667,
+        "type": "star_flare",
+        "position": "sword_taps_shield"
+      },
+      {
+        "frame": 2,
+        "time": 0.1667,
+        "type": "sfx_cue",
+        "name": "war_bell_boong"
+      },
+      {
+        "frame": 5,
+        "time": 0.4167,
+        "type": "shockwave_ring",
+        "hit_index": 1,
+        "size": "large"
+      },
+      {
+        "frame": 5,
+        "time": 0.4167,
+        "type": "hitstop",
+        "frames_60fps": 4
+      },
+      {
+        "frame": 8,
+        "time": 0.6667,
+        "type": "slash_arc",
+        "hit_index": 2,
+        "warm_rim": true
+      },
+      {
+        "frame": 8,
+        "time": 0.6667,
+        "type": "sparks_fan",
+        "count": 14
+      },
+      {
+        "frame": 8,
+        "time": 0.6667,
+        "type": "hitstop",
+        "frames_60fps": 6,
+        "camera_shake": "heavy_diagonal"
+      }
+    ],
+    "skill_10_song_tram_do_sap": [
+      {
+        "frame": 1,
+        "time": 0.0833,
+        "type": "eclipse_dim",
+        "ratio": 0.2,
+        "until_frame": 14
+      },
+      {
+        "frame": 4,
+        "time": 0.3333,
+        "type": "shockwave_ring",
+        "count": 2,
+        "hit_index": 1
+      },
+      {
+        "frame": 4,
+        "time": 0.3333,
+        "type": "sparks_fan",
+        "count": 16
+      },
+      {
+        "frame": 4,
+        "time": 0.3333,
+        "type": "hitstop",
+        "frames_60fps": 6,
+        "camera_shake": "heavy_horizontal"
+      },
+      {
+        "frame": 9,
+        "time": 0.75,
+        "type": "impact_frame",
+        "mode": "bright_bw",
+        "frames_60fps": 2,
+        "hit_index": 2
+      },
+      {
+        "frame": 9,
+        "time": 0.75,
+        "type": "slash_arc",
+        "size": "ultra_wide"
+      },
+      {
+        "frame": 9,
+        "time": 0.75,
+        "type": "stone_chunks",
+        "count": 14
+      },
+      {
+        "frame": 9,
+        "time": 0.75,
+        "type": "ground_cracks",
+        "span": 16
+      },
+      {
+        "frame": 9,
+        "time": 0.75,
+        "type": "hitstop",
+        "frames_60fps": 10,
+        "camera_shake": "all_axis_heavy"
+      },
+      {
+        "frame": 9,
+        "time": 0.75,
+        "type": "sfx_cue",
+        "name": "collapse_slam_rubble"
+      }
+    ],
+    "skill_11_pha_thiet_tam_lien": [
+      {
+        "frame": 1,
+        "time": 0.0833,
+        "type": "eclipse_dim",
+        "ratio": 0.3,
+        "until_frame": 16
+      },
+      {
+        "frame": 2,
+        "time": 0.1667,
+        "type": "afterimages",
+        "count": 2
+      },
+      {
+        "frame": 2,
+        "time": 0.1667,
+        "type": "thrust_cone",
+        "size": "double_length",
+        "hit_index": 1
+      },
+      {
+        "frame": 2,
+        "time": 0.1667,
+        "type": "hitstop",
+        "frames_60fps": 4
+      },
+      {
+        "frame": 6,
+        "time": 0.5,
+        "type": "uppercut_shield_blast",
+        "hit_index": 2
+      },
+      {
+        "frame": 6,
+        "time": 0.5,
+        "type": "hitstop",
+        "frames_60fps": 5
+      },
+      {
+        "frame": 11,
+        "time": 0.9167,
+        "type": "impact_frame",
+        "mode": "bright_bw",
+        "frames_60fps": 2,
+        "hit_index": 3
+      },
+      {
+        "frame": 11,
+        "time": 0.9167,
+        "type": "shockwave_ring",
+        "count": 2,
+        "position": "ground"
+      },
+      {
+        "frame": 11,
+        "time": 0.9167,
+        "type": "stone_chunks",
+        "count": 14
+      },
+      {
+        "frame": 11,
+        "time": 0.9167,
+        "type": "hitstop",
+        "frames_60fps": 11,
+        "camera_shake": "extreme_down"
+      },
+      {
+        "frame": 11,
+        "time": 0.9167,
+        "type": "sfx_cue",
+        "name": "pierce_boom_doang"
+      }
+    ],
+    "skill_12_thien_tru_thiet_tram": [
+      {
+        "frame": 1,
+        "time": 0.0833,
+        "type": "eclipse_dim",
+        "ratio": 0.5,
+        "until_frame": 17,
+        "sun_corona": true
+      },
+      {
+        "frame": 4,
+        "time": 0.3333,
+        "type": "afterimages",
+        "count": 3
+      },
+      {
+        "frame": 4,
+        "time": 0.3333,
+        "type": "impact_frame",
+        "mode": "dark_bw",
+        "frames_60fps": 1,
+        "hit_index": 1
+      },
+      {
+        "frame": 4,
+        "time": 0.3333,
+        "type": "stone_chunks",
+        "count": 10
+      },
+      {
+        "frame": 4,
+        "time": 0.3333,
+        "type": "hitstop",
+        "frames_60fps": 6
+      },
+      {
+        "frame": 7,
+        "time": 0.5833,
+        "type": "slash_arc",
+        "warm_rim": true,
+        "size": "giant",
+        "hit_index": 2
+      },
+      {
+        "frame": 7,
+        "time": 0.5833,
+        "type": "hitstop",
+        "frames_60fps": 7
+      },
+      {
+        "frame": 12,
+        "time": 1.0,
+        "type": "impact_frame",
+        "mode": "bright_bw",
+        "frames_60fps": 3,
+        "hit_index": 3
+      },
+      {
+        "frame": 12,
+        "time": 1.0,
+        "type": "shockwave_ring",
+        "count": 3,
+        "concentric": true
+      },
+      {
+        "frame": 12,
+        "time": 1.0,
+        "type": "stone_chunks",
+        "count": 14
+      },
+      {
+        "frame": 12,
+        "time": 1.0,
+        "type": "ground_cracks",
+        "span": 18
+      },
+      {
+        "frame": 12,
+        "time": 1.0,
+        "type": "hitstop",
+        "frames_60fps": 14,
+        "camera_shake": "seismic_decay"
+      },
+      {
+        "frame": 12,
+        "time": 1.0,
+        "type": "sfx_cue",
+        "name": "thunder_steel_boom"
+      }
+    ],
+    "ultimate_phan_quyet_thanh_luy": [
+      {
+        "frame": 1,
+        "time": 0.0833,
+        "type": "eclipse_dim",
+        "ratio": 0.65,
+        "until_frame": 24,
+        "sun_corona": true
+      },
+      {
+        "frame": 2,
+        "time": 0.1667,
+        "type": "steel_glint",
+        "position": "horns_and_blade"
+      },
+      {
+        "frame": 2,
+        "time": 0.1667,
+        "type": "sfx_cue",
+        "name": "eclipse_silence_hum"
+      },
+      {
+        "frame": 5,
+        "time": 0.4167,
+        "type": "afterimages",
+        "count": 4
+      },
+      {
+        "frame": 5,
+        "time": 0.4167,
+        "type": "impact_frame",
+        "mode": "dark_bw",
+        "frames_60fps": 1,
+        "hit_index": 1
+      },
+      {
+        "frame": 5,
+        "time": 0.4167,
+        "type": "shockwave_ring",
+        "size": "half_screen"
+      },
+      {
+        "frame": 5,
+        "time": 0.4167,
+        "type": "hitstop",
+        "frames_60fps": 5
+      },
+      {
+        "frame": 9,
+        "time": 0.75,
+        "type": "impact_frame",
+        "mode": "dark_bw",
+        "frames_60fps": 2,
+        "hit_index": 2
+      },
+      {
+        "frame": 9,
+        "time": 0.75,
+        "type": "horizontal_smear",
+        "size": "full_frame",
+        "warm_rim": true
+      },
+      {
+        "frame": 9,
+        "time": 0.75,
+        "type": "hitstop",
+        "frames_60fps": 6
+      },
+      {
+        "frame": 13,
+        "time": 1.0833,
+        "type": "stone_chunks",
+        "count": 14,
+        "hit_index": 3
+      },
+      {
+        "frame": 15,
+        "time": 1.25,
+        "type": "slash_arc",
+        "direction": "rising_through_rocks"
+      },
+      {
+        "frame": 13,
+        "time": 1.0833,
+        "type": "hitstop",
+        "frames_60fps": 7
+      },
+      {
+        "frame": 20,
+        "time": 1.6667,
+        "type": "impact_frame",
+        "mode": "bright_bw",
+        "frames_60fps": 4,
+        "hit_index": 4
+      },
+      {
+        "frame": 20,
+        "time": 1.6667,
+        "type": "shockwave_ring",
+        "count": 3,
+        "concentric": true,
+        "size": "arena_wide"
+      },
+      {
+        "frame": 20,
+        "time": 1.6667,
+        "type": "star_flare",
+        "size": 18
+      },
+      {
+        "frame": 20,
+        "time": 1.6667,
+        "type": "stone_chunks",
+        "count": 18
+      },
+      {
+        "frame": 20,
+        "time": 1.6667,
+        "type": "ground_cracks",
+        "span": 24
+      },
+      {
+        "frame": 22,
+        "time": 1.8333,
+        "type": "spark_rain",
+        "description": "Slow falling orange-gold sparks while eclipse brightens"
+      },
+      {
+        "frame": 20,
+        "time": 1.6667,
+        "type": "hitstop",
+        "frames_60fps": 16,
+        "camera_shake": "ultimate_vertical_quake"
+      },
+      {
+        "frame": 20,
+        "time": 1.6667,
+        "type": "sfx_cue",
+        "name": "judgment_boom_keng_pebbles"
+      }
+    ]
+  }
+}

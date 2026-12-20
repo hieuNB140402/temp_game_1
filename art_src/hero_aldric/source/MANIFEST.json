@@ -1,0 +1,397 @@
+{
+  "package": "aldric_veyr_eclipse_bastion_godot4_pack",
+  "character": "Aldric Veyr - Bức Tường Nhật Thực (The Eclipse Bastion)",
+  "version": "3.0",
+  "total_files": 76,
+  "total_bytes": 5683838,
+  "counts": {
+    "parts_png": 22,
+    "gifs_total": 38,
+    "animations": 19,
+    "skills": 12,
+    "ultimate": 1,
+    "docs_md": 4
+  },
+  "files": [
+    {
+      "path": "AGENT_BRIEF.md",
+      "size_bytes": 8265,
+      "sha256": "c634a4a5e8a023481dab3c1b53a0a33464f7fbba3db4c558688880f33faf46e2"
+    },
+    {
+      "path": "atlas/aldric_veyr_atlas.json",
+      "size_bytes": 11373,
+      "sha256": "f13922efd2dd489fdd78190e289c215f953890981a7bca3463b48647227ebbd1"
+    },
+    {
+      "path": "atlas/aldric_veyr_atlas.png",
+      "size_bytes": 7246,
+      "sha256": "f35101000d57ae73f8cbbe21dd45f697eddc7cd4f8133dfedb7d499568d89940"
+    },
+    {
+      "path": "docs/aldric_veyr_b_c_t_ng_nh_t_th_c.md",
+      "size_bytes": 41654,
+      "sha256": "6fc306efaf78a59331cc3ac0eaf7441b82fdbe92c50a4c98c92f9102de21a646"
+    },
+    {
+      "path": "docs/aldric_veyr_showcase.md",
+      "size_bytes": 2864,
+      "sha256": "8040ad7d491f93d561ea9209271be3db4f033a2f7ce5ec59ef60e56c4fc33a2b"
+    },
+    {
+      "path": "docs/comparison_rest.png",
+      "size_bytes": 19031,
+      "sha256": "cc8795ba89ef7068e7f6e19e5628bb101b0212134249821f96b955c79ed730c1"
+    },
+    {
+      "path": "gifs/attack.gif",
+      "size_bytes": 148476,
+      "sha256": "5393e9516818b36e6409bbea6a93b9a28bfebf0fd1bee0c3ec09200fd5d15a7e"
+    },
+    {
+      "path": "gifs/attack_transparent_1x.gif",
+      "size_bytes": 33323,
+      "sha256": "d800ec64ce26378d61da550f51a36884b1263b7856115059e5d924ad19ce3768"
+    },
+    {
+      "path": "gifs/die.gif",
+      "size_bytes": 177007,
+      "sha256": "ac5ab42306ca1fa60677633fa7143a011ed3d3e34e1f1ae1503894de3e88692c"
+    },
+    {
+      "path": "gifs/die_transparent_1x.gif",
+      "size_bytes": 42005,
+      "sha256": "be1460f78451f6d93a75957515dab68b07c399208452b5a880b4fdf5596b043e"
+    },
+    {
+      "path": "gifs/dodge.gif",
+      "size_bytes": 178884,
+      "sha256": "64083e7f58190a16bf7b7e2e2253f7e88a4eefb29eda9b6ca8177c466ed557fc"
+    },
+    {
+      "path": "gifs/dodge_transparent_1x.gif",
+      "size_bytes": 40078,
+      "sha256": "634fc5701bc1e3b19e75be98fbfbf88cc140cef1b281891b26dbcc9daa412b37"
+    },
+    {
+      "path": "gifs/hit.gif",
+      "size_bytes": 174608,
+      "sha256": "7f1cb9a6555922a87d91ebecc07793bb5a84ac9402ff11987f7d1612bcf6375a"
+    },
+    {
+      "path": "gifs/hit_transparent_1x.gif",
+      "size_bytes": 30730,
+      "sha256": "704c2a910cbad8b08cec0ba1810d06e63bb84895ca635bd32eccfc206e89577e"
+    },
+    {
+      "path": "gifs/idle.gif",
+      "size_bytes": 185497,
+      "sha256": "11aa8336bcd1715951d94a69c2528a7028f7bf59aaeb3431682edf45346f1c64"
+    },
+    {
+      "path": "gifs/idle_transparent_1x.gif",
+      "size_bytes": 32971,
+      "sha256": "6d28247794ab5e6043f30ffff82fd2b1078909ba51178d29652120c22d28ce07"
+    },
+    {
+      "path": "gifs/parry.gif",
+      "size_bytes": 200016,
+      "sha256": "b198814605b7b8f189a68080a16e7ad26e0df0d6b89d02f19ab3a6dd6e4af81e"
+    },
+    {
+      "path": "gifs/parry_transparent_1x.gif",
+      "size_bytes": 36291,
+      "sha256": "2fc5c8b99871ae2d658e4ff712bc68e88984534cd730c0e54ebcf0b3533288b0"
+    },
+    {
+      "path": "gifs/skill_01_luoi_cat_rach_giap.gif",
+      "size_bytes": 149630,
+      "sha256": "68a18901332b4411e3bcb645da240625854f3fe7dd27041699e5a5ba60ca5b46"
+    },
+    {
+      "path": "gifs/skill_01_luoi_cat_rach_giap_transparent_1x.gif",
+      "size_bytes": 33376,
+      "sha256": "6c25488d06974c4312bd241206f59555c80f4521cb264ddff85ffc2e5857e5c4"
+    },
+    {
+      "path": "gifs/skill_02_mui_kiem_xe_thit.gif",
+      "size_bytes": 161087,
+      "sha256": "4158fd5557b4596027b1c1394961bd865acf6b4692dcdba5d15ffea5140bbb52"
+    },
+    {
+      "path": "gifs/skill_02_mui_kiem_xe_thit_transparent_1x.gif",
+      "size_bytes": 36259,
+      "sha256": "95fec7ae560e88ddfcff205527e1846ba85a979f3506551af0ea02bc3f86e351"
+    },
+    {
+      "path": "gifs/skill_03_dap_canh_khien.gif",
+      "size_bytes": 171889,
+      "sha256": "e9eb183878c6bf3a915d3839a0dbeb5322cbf9164f7ffa167cb01f8d985af344"
+    },
+    {
+      "path": "gifs/skill_03_dap_canh_khien_transparent_1x.gif",
+      "size_bytes": 38441,
+      "sha256": "9d9c90ab5c6bfbb16a0afdff4732dee4478bab96002e1b5b60cbaf8d003b563f"
+    },
+    {
+      "path": "gifs/skill_04_huc_thuan_doat_nhip.gif",
+      "size_bytes": 158576,
+      "sha256": "6fa1230fdcf38131898bca6067d9e2de96446065058c143d9aebffb43f540216"
+    },
+    {
+      "path": "gifs/skill_04_huc_thuan_doat_nhip_transparent_1x.gif",
+      "size_bytes": 35794,
+      "sha256": "94238aca08448196815e248af98df6fb0f42f3caedcf1ff7d9a1f1d2238a4711"
+    },
+    {
+      "path": "gifs/skill_05_lien_kich_can_mui.gif",
+      "size_bytes": 169277,
+      "sha256": "058fa6706efb5663eb39fd3a16e66a2b615642cd1b13ba1ee94ebe8a97f47fa5"
+    },
+    {
+      "path": "gifs/skill_05_lien_kich_can_mui_transparent_1x.gif",
+      "size_bytes": 38106,
+      "sha256": "b944c52f6650b8b61f453bdeac204cbc0f0c584b0c504d0d8eb4edcc4b7e1d83"
+    },
+    {
+      "path": "gifs/skill_06_chan_dia_pha_son.gif",
+      "size_bytes": 177297,
+      "sha256": "d1c26fc7effbfd4c8209a3973f74d92ec7e8d688d996d0490e15a11054a38388"
+    },
+    {
+      "path": "gifs/skill_06_chan_dia_pha_son_transparent_1x.gif",
+      "size_bytes": 39473,
+      "sha256": "e95e154c47db00545c786aaf2dc48b3c7137f9dc8701e62474149eb6bda94e3a"
+    },
+    {
+      "path": "gifs/skill_07_lap_tran_thanh_luy.gif",
+      "size_bytes": 176834,
+      "sha256": "335993b8bed3fc192628d275e2f965b580438eea1d0cdf2da683b09f6c8870ff"
+    },
+    {
+      "path": "gifs/skill_07_lap_tran_thanh_luy_transparent_1x.gif",
+      "size_bytes": 31712,
+      "sha256": "35fee80808c77598510340983234871ec649919017d7a3f7a4ffda49b051afe2"
+    },
+    {
+      "path": "gifs/skill_08_giap_sat_phan_don.gif",
+      "size_bytes": 176642,
+      "sha256": "200683acb70cbefaaccbc425da218c48423aa27d21b07edf10fa0d870b4aa567"
+    },
+    {
+      "path": "gifs/skill_08_giap_sat_phan_don_transparent_1x.gif",
+      "size_bytes": 31776,
+      "sha256": "fb7399e30ff146f1014e868ef4c260c4bdacf560555c2aff359f17e97bdd3293"
+    },
+    {
+      "path": "gifs/skill_09_khi_the_chien_truong.gif",
+      "size_bytes": 180638,
+      "sha256": "b186201ede7bad6237a54bd2e904494a000c2a1f5f5695b7e6470d4a76a77e09"
+    },
+    {
+      "path": "gifs/skill_09_khi_the_chien_truong_transparent_1x.gif",
+      "size_bytes": 40653,
+      "sha256": "4993228de7f74c27ca187aa1d5646ec006536719d442c852d8467bbfb19df5fd"
+    },
+    {
+      "path": "gifs/skill_10_song_tram_do_sap.gif",
+      "size_bytes": 203490,
+      "sha256": "f54e7db05ccf538f3cae0ac47dbac13a36d3752626a1bbc4b567bc6cc1b486ca"
+    },
+    {
+      "path": "gifs/skill_10_song_tram_do_sap_transparent_1x.gif",
+      "size_bytes": 45194,
+      "sha256": "2464bad0972566c5764d89f05f7efbc9bfe3d7a4e829d01c3faaa2a3e426dca8"
+    },
+    {
+      "path": "gifs/skill_11_pha_thiet_tam_lien.gif",
+      "size_bytes": 235161,
+      "sha256": "cfb291c6b53ac4093770fbc5cd79e4b17763fb5cd33820c8775fcfc1261ca2f2"
+    },
+    {
+      "path": "gifs/skill_11_pha_thiet_tam_lien_transparent_1x.gif",
+      "size_bytes": 51688,
+      "sha256": "ea735e29317e4f331653f29d72de29580ad46179ba8c561172107c26b40c2e8d"
+    },
+    {
+      "path": "gifs/skill_12_thien_tru_thiet_tram.gif",
+      "size_bytes": 300112,
+      "sha256": "00be60e710dcb4fbd64e60fbb75f67b3fd32fef567baaf8f185334f6632c3adf"
+    },
+    {
+      "path": "gifs/skill_12_thien_tru_thiet_tram_transparent_1x.gif",
+      "size_bytes": 62857,
+      "sha256": "84461a2b55fa0175708c916e7fd87a6119cbbf28ec0a6223ede92019de8766a3"
+    },
+    {
+      "path": "gifs/ultimate_phan_quyet_thanh_luy.gif",
+      "size_bytes": 368764,
+      "sha256": "a9c52f38193a84a2cb93aa6b77acc2196a8ed33d43619d3597cfe3705b68bf5e"
+    },
+    {
+      "path": "gifs/ultimate_phan_quyet_thanh_luy_transparent_1x.gif",
+      "size_bytes": 75076,
+      "sha256": "ab8f31081bc662daf4fa0eb1bde03c98dd3f34716dfbbe8bd2b387a387a6b0a4"
+    },
+    {
+      "path": "godot/aldric_veyr_rig.json",
+      "size_bytes": 595361,
+      "sha256": "cc27a2501fc16cb7c239ff49af305cc3b9c5541eecb924243386506b2386cc29"
+    },
+    {
+      "path": "godot/aldric_veyr_vfx_events.json",
+      "size_bytes": 22169,
+      "sha256": "b000473c363eb7ad0c9522c18625b00d2b805fe40dd9acb76a55db015c7813cb"
+    },
+    {
+      "path": "godot/AldricVeyr.tscn",
+      "size_bytes": 281747,
+      "sha256": "97381a857344b573e62ae2a5576e20529355c35cc33d2866e292cb4a4c4bd382"
+    },
+    {
+      "path": "godot/import_aldric_veyr_godot4.gd",
+      "size_bytes": 5702,
+      "sha256": "83354931a7b16cde0f58314308a1e8fe3f6d0c58fc169d756b23965289bae1a8"
+    },
+    {
+      "path": "original_64x64.png",
+      "size_bytes": 5061,
+      "sha256": "3b8d22e498c3234c65873226f839fb9222c4d6a33922b70655fc325164e719a6"
+    },
+    {
+      "path": "parts/foot_l.png",
+      "size_bytes": 243,
+      "sha256": "0129e7ef1c62d1fd4be24eb9c909f043121482d933816644de44181baa50996f"
+    },
+    {
+      "path": "parts/foot_r.png",
+      "size_bytes": 260,
+      "sha256": "42ae3c11ca16c09a308211f693869a38b4a17ebe597ebd99187166bb800f5843"
+    },
+    {
+      "path": "parts/forearm_l.png",
+      "size_bytes": 281,
+      "sha256": "33fa5eaffd8628842e32e626cf1a610113b9ef15a4c1675664506b97149e1d58"
+    },
+    {
+      "path": "parts/forearm_r.png",
+      "size_bytes": 345,
+      "sha256": "a69e7c9e5c2eb82ba518c4fe18227520373343b4ba0c2ec0713c5563ec31818d"
+    },
+    {
+      "path": "parts/head.png",
+      "size_bytes": 794,
+      "sha256": "e655449a113d98f94aa709242e2262936801e9efb5d5c9b47761c25df7c8384c"
+    },
+    {
+      "path": "parts/pauldron_l.png",
+      "size_bytes": 228,
+      "sha256": "2471470dd3f5a3a6cce07c729da9a1a856d30aa27f4603d4755208ca872eca4c"
+    },
+    {
+      "path": "parts/pauldron_r.png",
+      "size_bytes": 413,
+      "sha256": "df79d68ee5018e43316c1d88e7db957eb635edb5d1cc4b47e9314fbc023bbbe3"
+    },
+    {
+      "path": "parts/shield_back.png",
+      "size_bytes": 945,
+      "sha256": "7005ff4a02aefc64285e237fa6549b7138953f84de7db270733d6fd05d792591"
+    },
+    {
+      "path": "parts/shield_front.png",
+      "size_bytes": 547,
+      "sha256": "2b084a1433873f5abbab95cdace24bdcaa275c81bb0c6c1c1d642f0f10eb64f4"
+    },
+    {
+      "path": "parts/shield_front_angled.png",
+      "size_bytes": 553,
+      "sha256": "12b4ab1b7d3823cbfac17cd62c2b8074d835364a5c8a674198cf00c78e0a5e95"
+    },
+    {
+      "path": "parts/shin_l.png",
+      "size_bytes": 186,
+      "sha256": "fc4c7d43c11b366dff373384aa8df1dc0ac6f16a9772e9de5c8f3219b9731425"
+    },
+    {
+      "path": "parts/shin_r.png",
+      "size_bytes": 265,
+      "sha256": "69887c819c271439d1840796d7bf9db442ad448434912bcfbd8e08e6cfbb4dbb"
+    },
+    {
+      "path": "parts/sword.png",
+      "size_bytes": 1017,
+      "sha256": "1fb58f6257ae3dd521a8f23da17a88e11ca7f6f6d21f0bdce5f135a12efac60d"
+    },
+    {
+      "path": "parts/sword_vertical.png",
+      "size_bytes": 367,
+      "sha256": "bb28f9cf9f06750e793136a0b33d323b5d6baf1859cd35ae0e9b1c54fed80aef"
+    },
+    {
+      "path": "parts/tabard_lower.png",
+      "size_bytes": 554,
+      "sha256": "2b8d7dbcaca7722b2d9bc5b78b08fc60787ffeafda0e7250a4d132661dc48ae9"
+    },
+    {
+      "path": "parts/tasset_l.png",
+      "size_bytes": 203,
+      "sha256": "0108f84dc3a2f9cb0b132de70f8efb8e795bf34899823c0105825b8822ad7919"
+    },
+    {
+      "path": "parts/tasset_r.png",
+      "size_bytes": 174,
+      "sha256": "289fd03ec4efcce480cf98c470eb92c4431111945243311c1824f37df646abc0"
+    },
+    {
+      "path": "parts/thigh_l.png",
+      "size_bytes": 203,
+      "sha256": "085cdfd54ea3b5d3bdbfe5a7eb1251efa7c84ef18c4a98b14c139e6da2ef1ef3"
+    },
+    {
+      "path": "parts/thigh_r.png",
+      "size_bytes": 289,
+      "sha256": "ffd6ff6925e2acab34a2078c0a02c92e9fc42e3c934f621cf82f14e9eae7cf32"
+    },
+    {
+      "path": "parts/torso.png",
+      "size_bytes": 886,
+      "sha256": "b52d133fa5118476b16e1cdc79a21a2f6303ff5db4296b98ebeca09fb8c4370b"
+    },
+    {
+      "path": "parts/upper_arm_l.png",
+      "size_bytes": 218,
+      "sha256": "6db6e33e13f0ec60fbb288bf461c9bf421300a9e9ae9f50b2db9740a85092668"
+    },
+    {
+      "path": "parts/upper_arm_r.png",
+      "size_bytes": 419,
+      "sha256": "4d3f194e727de913b489e406021c4298edd0da0172945ecbedc27f2a4e3c9a51"
+    },
+    {
+      "path": "parts_preview_sheet.png",
+      "size_bytes": 30644,
+      "sha256": "fdb3dd4dd8abfe122e38209e3c333928cfaef87b99ac256cc0e480b6878fb7f4"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 4868,
+      "sha256": "90a809767fd0f437d055c3d4bc27a25c7c1953b59a5253746547f51c2b2d447f"
+    },
+    {
+      "path": "scripts/build_animations_and_godot.py",
+      "size_bytes": 73708,
+      "sha256": "a398c6b940a5b2c4b5f2f6a2d46fcdda67e7291e6cc1a29bf0120d2a4e3a7a1a"
+    },
+    {
+      "path": "scripts/build_parts_and_rig.py",
+      "size_bytes": 52782,
+      "sha256": "28e89ca34616640bdde38adac4d90db97f2c993b966077c8329ba45a4a2dc4e6"
+    },
+    {
+      "path": "scripts/skills_defs.py",
+      "size_bytes": 42285,
+      "sha256": "c47814cf8beb9b57b40f1e9a3d779e7777d40da9f5f1c213dbc831c5f2d1f71e"
+    }
+  ]
+}

@@ -222,6 +222,7 @@ func evaluate(t: float) -> void:
 		j.position = (_rest[part] as Vector2) + Vector2(float(v[0]), float(v[1]))
 		j.rotation = deg_to_rad(float(v[2]))
 		j.scale = Vector2(float(v[3]), float(v[4]))
+	RigZ.apply(self, a, t)   # timed draw order ("zt") and default-hidden parts (rig.json "hidden")
 	if efx != null:
 		var ep: Dictionary = {}
 		var et: Dictionary = a.get("fx", {}) as Dictionary

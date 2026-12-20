@@ -1,0 +1,46 @@
+{
+ "frames": [
+  {
+   "filename": "slash_rend 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 76,
+    "h": 76
+   },
+   "duration": 40
+  },
+  {
+   "filename": "slash_rend 1",
+   "frame": {
+    "x": 76,
+    "y": 0,
+    "w": 76,
+    "h": 76
+   },
+   "duration": 55
+  },
+  {
+   "filename": "slash_rend 2",
+   "frame": {
+    "x": 152,
+    "y": 0,
+    "w": 76,
+    "h": 76
+   },
+   "duration": 65
+  }
+ ],
+ "meta": {
+  "image": "sheet.png",
+  "size": {
+   "w": 228,
+   "h": 76
+  },
+  "loop": false,
+  "pivot": [
+   38.0,
+   38.0
+  ]
+ }
+}

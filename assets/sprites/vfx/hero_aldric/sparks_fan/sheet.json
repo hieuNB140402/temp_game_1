@@ -1,0 +1,56 @@
+{
+ "frames": [
+  {
+   "filename": "sparks_fan 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 40,
+    "h": 40
+   },
+   "duration": 35
+  },
+  {
+   "filename": "sparks_fan 1",
+   "frame": {
+    "x": 40,
+    "y": 0,
+    "w": 40,
+    "h": 40
+   },
+   "duration": 40
+  },
+  {
+   "filename": "sparks_fan 2",
+   "frame": {
+    "x": 80,
+    "y": 0,
+    "w": 40,
+    "h": 40
+   },
+   "duration": 45
+  },
+  {
+   "filename": "sparks_fan 3",
+   "frame": {
+    "x": 120,
+    "y": 0,
+    "w": 40,
+    "h": 40
+   },
+   "duration": 55
+  }
+ ],
+ "meta": {
+  "image": "sheet.png",
+  "size": {
+   "w": 160,
+   "h": 40
+  },
+  "loop": false,
+  "pivot": [
+   20.0,
+   20.0
+  ]
+ }
+}

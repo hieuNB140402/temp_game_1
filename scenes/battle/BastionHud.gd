@@ -1,0 +1,99 @@
+class_name BastionHud
+extends Node
+## The battle screen's side of BastionCombat (Aldric Veyr's statuses), polled every frame from fsm.mech.hero:
+##   under the enemy's feet: ARMOR BREAK n | BLEED xn | WEAK n (enemy turns left, stacks)
+##   under Aldric's feet (HeroRows "bastion"): SHIELD hp | ATK +p% n | COUNTER n
+##   calls as a status goes on ("ARMOR BROKEN +20%", "SHIELD +156" ...), "COUNTER -n" and a quick steel slash on the enemy when Counter
+##   slashes back, "BLOCKED -n" when the Shield eats a hit.
+## Attached by PassiveHud; shows nothing for a hero without the mechanic. A second attach only rebinds the FSM.
+
+const STEEL: Color = Color("d8e2ea")
+const GOLD: Color = Color("fad876")
+const BLOOD: Color = Color("d8323c")
+const DIM: Color = Color("b6a4d8")
+const SLASH: String = "res://assets/sprites/vfx/hero_aldric/slash_basic"   # the Counter's quick slash on the enemy
+const COLS: Dictionary = {"ARMOR_BREAK": Color("fa9a4a"), "BLEED": Color("e0444c"), "WEAK": Color("b6a4d8"), "SHIELD": Color("a8d4ff"),
+	"ATK_UP": Color("ffd36b"), "COUNTER": Color("e8eeff")}
+
+var hud: BattleHUD
+var fsm: BattleFSM
+var _enemy_row: VeyrathRendHud._Row
+var _hero_row: VeyrathRendHud._Row
+var _counters: int = 0
+var _shield: int = 0
+
+
+static func attach(h: BattleHUD, f: BattleFSM) -> BastionHud:
+	var old: BastionHud = h.get_node_or_null("BastionHud") as BastionHud
+	if old != null:
+		old.fsm = f
+		return old
+	var v := BastionHud.new()
+	v.name = "BastionHud"
+	v.hud = h
+	v.fsm = f
+	h.add_child(v)
+	v._build()
+	return v
+
+
+func _build() -> void:
+	for i: int in range(2):
+		var r := VeyrathRendHud._Row.new()
+		r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		hud.floating_layer.add_child(r)
+		if i == 0: _enemy_row = r
+		else: _hero_row = r
+
+
+func _process(_delta: float) -> void:
+	var b: BastionCombat = fsm.mech.hero if fsm != null and fsm.mech != null else null
+	if b == null:
+		_enemy_row.items = []; _hero_row.items = []; _enemy_row.queue_redraw(); _hero_row.queue_redraw()
+		HeroRows.y(hud, "bastion", false)
+		return
+	_enemy_row.items = b.enemy_chips(fsm).map(func(c: Variant) -> Array: return [(c as Array)[0], COLS[(c as Array)[1]]])
+	_hero_row.items = b.hero_chips().map(func(c: Variant) -> Array: return [(c as Array)[0], COLS[(c as Array)[1]]])
+	_enemy_row.position = hud.enemy_actor.position + Vector2(0.0, 52.0)
+	_enemy_row.position.x = _on_screen(_enemy_row)
+	_hero_row.position = hud.hero_actor.position + Vector2(0.0, 40.0 + HeroRows.y(hud, "bastion", not _hero_row.items.is_empty()))   # a line below the enemy's row: they meet when he dashes in
+	_enemy_row.queue_redraw(); _hero_row.queue_redraw()
+	for kind: String in b.applied: _call(kind, b)
+	if fsm.current_state == BattleFSM.State.ENEMY_HIT_RESOLVE and b.weak_cut > 0:
+		hud._spawn_floating_text("WEAK -%d" % b.weak_cut, hud.hero_actor.position + Vector2(60.0, -300.0), COLS["WEAK"], 28)
+	b.weak_cut = 0
+	b.applied.clear()
+	if b.counters != _counters:
+		_counters = b.counters
+		var p: Vector2 = hud.enemy_actor.position + Vector2(0.0, -200.0)
+		hud._spawn_floating_text("COUNTER -%d" % b.last_counter, p + Vector2(150.0, 40.0), STEEL, 36)   # off to the side: the parry's call sits above
+		FxFlip.play(hud.enemy_actor.get_parent(), SLASH, hud.enemy_actor.global_position + Vector2(-40.0, -190.0), {"px": 3.6, "z": 36, "flip_x": true})
+	if b.shield < _shield and b.shield >= 0 and fsm.current_state == BattleFSM.State.ENEMY_HIT_RESOLVE:
+		hud._spawn_floating_text("BLOCKED -%d" % (_shield - b.shield), hud.hero_actor.position + Vector2(0.0, -330.0), COLS["SHIELD"], 32)
+	_shield = b.shield
+
+
+func _call(kind: String, b: BastionCombat) -> void:
+	var e: Vector2 = hud.enemy_actor.position + Vector2(0.0, -300.0)
+	var h: Vector2 = hud.hero_actor.position + Vector2(0.0, -360.0)
+	match kind:
+		"ARMOR_BREAK": hud._spawn_floating_text("ARMOR BROKEN +%d%%" % roundi(100.0 * float(b.cfg.get("armorBreakTaken", 0.2))), e + Vector2(-60.0, 0.0), COLS[kind], 30)
+		"WEAK": hud._spawn_floating_text("WEAKENED -%d%%" % roundi(100.0 * float(b.cfg.get("weakDealt", 0.25))), e + Vector2(-60.0, -40.0), COLS[kind], 30)
+		"BLEED": hud._spawn_floating_text("BLEEDING", e + Vector2(-60.0, -80.0), COLS[kind], 30)
+		"BLEED_REFRESH": hud._spawn_floating_text("BLEED RENEWED", e + Vector2(-60.0, -120.0), COLS["BLEED"], 28)
+		"SHIELD": hud._spawn_floating_text("SHIELD +%d" % b.shield, h, COLS[kind], 32)
+		"ATK_UP": hud._spawn_floating_text("ATK +%d%%" % roundi(b.atk_up * 100.0), h + Vector2(0.0, -40.0), COLS[kind], 32)
+		"COUNTER": hud._spawn_floating_text("COUNTER READY", h + Vector2(0.0, -80.0), COLS[kind], 32)
+		"AP": hud._spawn_floating_text("+%d AP" % b.ap_back, h + Vector2(0.0, -120.0), COLS["ATK_UP"], 34)
+		"BREAK_UP": hud._spawn_floating_text("BREAK +25%", e + Vector2(-60.0, -160.0), Color("8ee6ff"), 30)
+		"BLEED_BURST": hud._spawn_floating_text("BLEED BURST -%d" % b.last_burst, e + Vector2(-60.0, -200.0), COLS["BLEED"], 34)
+		"SHIELD_SPENT": hud._spawn_floating_text("SHIELD SPENT -%d" % b.last_burst, e + Vector2(-60.0, -200.0), COLS["SHIELD"], 34)
+
+
+## The row's x kept so that its whole width stays on the screen (three chips under an enemy by the right edge would run off it).
+func _on_screen(row: VeyrathRendHud._Row) -> float:
+	var f: Font = UiTokens.bold_font()
+	var w: float = -26.0
+	for it: Variant in row.items: w += f.get_string_size(str((it as Array)[0]), HORIZONTAL_ALIGNMENT_LEFT, -1, VeyrathRendHud._Row.FS).x + 26.0
+	var view_w: float = hud.floating_layer.size.x if hud.floating_layer.size.x > 0.0 else 1080.0
+	return clampf(row.position.x, w * 0.5 + 16.0, maxf(w * 0.5 + 16.0, view_w - w * 0.5 - 16.0))

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Wires sound files into the Hellfire Samurai's data/audio.json from the cue manifest (tools/audio/samurai_cues.json).
+"""Wires a hero's sound files into data/audio.json "heroes" from its cue manifest (default tools/audio/samurai_cues.json, the Hellfire Samurai).
 
   tools/audio/wire_cues.py wire <folder>   convert every <cue id>.<ext> found in the folder to wav (to_wav.sh) and (re)build the layers in data/audio.json
   tools/audio/wire_cues.py sheet           write docs/audio_cues_hellfire_samurai.md (the list of sounds to make: moment, time, length, feel)
   tools/audio/wire_cues.py status          which cues have a sound and which do not
   tools/audio/wire_cues.py preview <out>   mix each skill's layers on their timeline into <out>/<skill>.wav (+ all.wav, every skill in turn) to listen outside the game
 
---root <dir> works on another project root (tests). Layers are rebuilt from every cue that has a sound, so wiring is repeatable; entries that are not cues (the basic attack) are left alone.
+--manifest <json> picks another hero (tools/audio/aldric_cues.json); --root <dir> works on another project root (tests). Layers are rebuilt from every cue that has a sound, so wiring is repeatable; entries that are not cues (the basic attack) are left alone.
 """
 import argparse
 import array
@@ -20,8 +20,11 @@ HERE = Path(__file__).resolve().parent
 EXTS = (".wav", ".m4a", ".mp3", ".ogg", ".flac", ".aac", ".opus")
 
 
+MANIFEST = [HERE / "samurai_cues.json"]   # --manifest
+
+
 def load(root: Path):
-    manifest = json.loads((HERE / "samurai_cues.json").read_text(encoding="utf-8"))
+    manifest = json.loads(MANIFEST[0].read_text(encoding="utf-8"))
     audio = json.loads((root / "data" / "audio.json").read_text(encoding="utf-8"))
     return manifest, audio
 
@@ -30,8 +33,14 @@ def sound_dir(manifest) -> str:
     return f"assets/audio/sfx/heroes/{manifest['hero']}"
 
 
-def sound_key(cue) -> str:
-    return "hs_" + cue["id"]
+def sound_key(cue, manifest=None) -> str:
+    """The samurai's keys are hs_<id>; another hero's ids carry their own prefix (manifest "prefix") and are used as they are."""
+    return cue["id"] if manifest is not None and manifest.get("prefix") else "hs_" + cue["id"]
+
+
+def uses(cue) -> list:
+    """(skill, event, delays) of every place the cue's file plays: its own, plus "also" (the same file in other skills)."""
+    return [(cue["skill"], cue["event"], cue["delays"])] + [(u["skill"], u["event"], u["delays"]) for u in cue.get("also", [])]
 
 
 def find_source(folder: Path, cue_id: str):
@@ -48,15 +57,18 @@ def rebuild(manifest, audio, root: Path) -> int:
     layers = {}
     for cue in manifest["cues"]:
         rel = f"{sound_dir(manifest)}/{cue['id']}.wav"
+        key = sound_key(cue, manifest)
         if not (root / rel).exists():
-            sounds.pop(sound_key(cue), None)
+            sounds.pop(key, None)
             continue
-        sounds[sound_key(cue)] = {"file": f"res://{rel}", "volumeDb": cue["volumeDb"], "delayMs": 0, "pitchVariance": cue["pitchVariance"]}
-        for delay in cue["delays"]:
-            layers.setdefault((cue["skill"], cue["event"]), []).append({"key": sound_key(cue), "delayMs": int(delay)})
+        sounds[key] = {"file": f"res://{rel}", "volumeDb": cue["volumeDb"], "delayMs": 0, "pitchVariance": cue["pitchVariance"]}
+        for skill, event, delays in uses(cue):
+            for delay in delays:
+                layers.setdefault((skill, event), []).append({"key": key, "delayMs": int(delay)})
     for cue in manifest["cues"]:   # clear events the manifest owns, then write the rebuilt ones
-        target = hero.setdefault("skills", {}).setdefault(cue["skill"], {}) if cue["skill"] else hero
-        target.pop(cue["event"], None)
+        for skill, event, _ in uses(cue):
+            target = hero.setdefault("skills", {}).setdefault(skill, {}) if skill else hero
+            target.pop(event, None)
     for (skill, event), items in layers.items():
         target = hero.setdefault("skills", {}).setdefault(skill, {}) if skill else hero
         target[event] = {"layers": sorted(items, key=lambda l: l["delayMs"])}
@@ -132,8 +144,9 @@ def cmd_preview(args, root: Path) -> None:
         path = wavs / f"{cue['id']}.wav"
         if path.exists():
             gain = 10 ** (cue["volumeDb"] / 20)
-            groups.setdefault(cue["skill"] or cue["event"], []).extend((path, d / 1000.0, gain) for d in cue["delays"])
-    order = list(dict.fromkeys(c["skill"] or c["event"] for c in manifest["cues"]))
+            for skill, event, delays in uses(cue):
+                groups.setdefault(skill or event, []).extend((path, d / 1000.0, gain) for d in delays)
+    order = list(dict.fromkeys(skill or event for c in manifest["cues"] for skill, event, _ in uses(c)))
     combined, marks, t = [], [], 0.0
     for name in order:
         if name not in groups:
@@ -159,8 +172,10 @@ def cmd_sheet(root: Path) -> None:
     manifest, _ = load(root)
     names = json.loads((root / "data" / "skills.json").read_text(encoding="utf-8"))["skills"]
     skill_name = {s["id"]: s["name"] for s in names}
-    lines = ["# Âm thanh Hellfire Samurai: danh sách cần làm", "",
-             "Mỗi dòng là một file. Đặt tên file đúng **id** (đuôi tuỳ ý: wav, m4a, mp3, ogg, flac), bỏ vào một thư mục, rồi chạy `tools/audio/wire_cues.py wire <thư mục>`. Không cần đủ hết: thiếu file nào thì chiêu đó im lặng ở chỗ đó.", "",
+    title = manifest.get("title", "Hellfire Samurai")
+    flag = "" if MANIFEST[0].name == "samurai_cues.json" else f" --manifest tools/audio/{MANIFEST[0].name}"
+    lines = [f"# Âm thanh {title}: danh sách cần làm", "",
+             f"Mỗi dòng là một file. Đặt tên file đúng **id** (đuôi tuỳ ý: wav, m4a, mp3, ogg, flac), bỏ vào một thư mục, rồi chạy `tools/audio/wire_cues.py wire <thư mục>{flag}`. Không cần đủ hết: thiếu file nào thì chiêu đó im lặng ở chỗ đó.", "",
              "- **★** = quan trọng nhất (làm trước). Còn lại là tuỳ chọn.",
              "- **Thời điểm** tính bằng ms từ lúc chiêu bắt đầu (sự kiện của hero tính từ lúc sự kiện xảy ra). Một file có thể phát nhiều lần (ví dụ 5 cột lửa).",
              "- Âm đòn trúng chung của game (hit nhẹ/nặng) vẫn phát như cũ; nếu muốn tắt cho chiêu nào thì báo.",
@@ -172,9 +187,10 @@ def cmd_sheet(root: Path) -> None:
         lines += [f"## {skill_name.get(sid, 'Sự kiện cơ chế (Thế, Nghiệp Hỏa, khiên, phản nổ)')}" + (f" (`{sid}`)" if sid else ""), "",
                   "| | id | Thời điểm (ms) | Khoảnh khắc | Dài | Cảm giác |", "|---|---|---|---|---|---|"]
         for c in cues:
-            lines.append(f"| {'★' if c['priority'] == 1 else ''} | `{c['id']}` | {', '.join(str(d) for d in c['delays'])} | {c['moment']} | {c['length']} | {c['feel']} |")
+            more = "".join(f"; {skill_name.get(u['skill'], u['skill'])}: {', '.join(str(d) for d in u['delays'])}" for u in c.get("also", []))
+            lines.append(f"| {'★' if c['priority'] == 1 else ''} | `{c['id']}` | {', '.join(str(d) for d in c['delays'])}{more} | {c['moment']} | {c['length']} | {c['feel']} |")
         lines.append("")
-    out = root / "docs" / "audio_cues_hellfire_samurai.md"
+    out = root / "docs" / f"audio_cues_{manifest['hero'].replace('hero_', '')}.md"
     out.write_text("\n".join(lines), encoding="utf-8")
     print(f"wrote {out.relative_to(root)} ({len(manifest['cues'])} cues)")
 
@@ -184,7 +200,9 @@ def main() -> int:
     ap.add_argument("command", choices=["wire", "sheet", "status", "preview"])
     ap.add_argument("folder", nargs="?")
     ap.add_argument("--root", default=str(HERE.parent.parent))
+    ap.add_argument("--manifest", default=str(HERE / "samurai_cues.json"))
     args = ap.parse_args()
+    MANIFEST[0] = Path(args.manifest)
     root = Path(args.root)
     if args.command == "wire":
         if not args.folder:

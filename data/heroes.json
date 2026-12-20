@@ -56,6 +56,54 @@
           }
         }
       }
+    },
+    {
+      "id": "hero_aldric_veyr",
+      "name": "Aldric Veyr",
+      "archetype": "Bức Tường Nhật Thực",
+      "unlockType": "FREE",
+      "unlockCost": 0,
+      "iapProductId": "",
+      "baseStats": {
+        "maxHp": 520,
+        "attack": 48,
+        "defense": 30,
+        "critRate": 0.12,
+        "critDamage": 1.6,
+        "startAp": 4,
+        "maxAp": 9,
+        "parryWindowMs": 140,
+        "dodgeWindowMs": 185
+      },
+      "gimmick": "The Eclipse Bastion: a heavy sword and a great shield. Parry to build energy, break armour, bleed and weaken the foe, then land 6 to 9 energy blows; Phán Quyết Thành Lũy ends a stunned foe.",
+      "basicAttackId": "sk_aldric_basic",
+      "counterAttackId": "sk_aldric_counter",
+      "executionId": "sk_aldric_execute",
+      "skillIds": [
+        "sk_aldric_rend",
+        "sk_aldric_pierce",
+        "sk_aldric_shieldslam",
+        "sk_aldric_ram",
+        "sk_aldric_combo",
+        "sk_aldric_quake",
+        "sk_aldric_bulwark",
+        "sk_aldric_ironwall",
+        "sk_aldric_warcry",
+        "sk_aldric_collapse",
+        "sk_aldric_triple",
+        "sk_aldric_heaven"
+      ],
+      "mechanic": "bastion",
+      "mechanicConfig": {
+        "armorBreakTaken": 0.2,
+        "weakDealt": 0.25,
+        "counterMult": 0.7,
+        "counterBreak": 12,
+        "bleedMax": 5,
+        "bleedPctAtk": 0.08,
+        "bleedTurns": 3
+      },
+      "showcaseScale": 0.82
     }
   ],
   "retiredHeroes": [

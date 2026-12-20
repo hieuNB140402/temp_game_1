@@ -1,0 +1,218 @@
+extends SceneTree
+## Headless tests for Aldric Veyr, the Eclipse Bastion (data/heroes.json "hero_aldric_veyr", approved 2026-12-20): his data (free,
+## mechanic "bastion", every skill's clip in his rig, every effect layer's sheet, the 4-branch tree at 3 Hell Ember + 110 Gold per AP,
+## his placeholder sounds wired), and the Bastion mechanic through real actions: Armor Break (+20% taken), Bleed (stacks, max 5, ticks
+## for 8% ATK), Weak (-25% dealt), the AP refunds, the Shield, the Counter, and the ultimate Phán Quyết Thành Lũy on a Break (+15% per
+## kind of debuff, Armor Break and a 15% Shield after it).
+##   godot --headless --path . -s tests/test_aldric.gd        (prints ALDRICTEST pass=N fail=M)
+var ok: int = 0
+var bad: int = 0
+var fsm: BattleFSM
+const HERO: String = "hero_aldric_veyr"
+
+
+func chk(name: String, cond: bool) -> void:
+	if cond: ok += 1
+	else:
+		bad += 1
+		print("FAIL ", name)
+
+
+func dm() -> Node:
+	return root.get_node("DataManager")
+
+
+func fresh(hp: int = 5000) -> BastionCombat:
+	if fsm != null: fsm.queue_free()
+	fsm = BattleFSM.new()
+	fsm.auto_process = false
+	root.add_child(fsm)
+	var st: Dictionary = dm().call("get_stage", 1, 1)
+	fsm.start_expedition_node(HERO, st, {"enemyId": "enemy_gargoyle", "role": "NORMAL"}, RunEffects.build([], {}, "NONE"))
+	fsm.force_crit_override = 0
+	fsm.hero_data["skillIds"] = (dm().call("get_hero", HERO).get("skillIds", []) as Array).duplicate()   # the whole kit, not a loadout
+	fsm.enemy_max_hp = hp
+	fsm.enemy_hp = hp
+	to_decision()
+	return fsm.mech.hero as BastionCombat
+
+
+func to_decision() -> void:
+	var guard: int = 0
+	while fsm.current_state != BattleFSM.State.PLAYER_DECISION and guard < 800:
+		fsm.step_combat(20)
+		guard += 1
+
+
+## Uses skill `sid` with full AP (after the enemy's turn, if one is due) and runs the action to its end, stopping before the enemy acts.
+## Returns the damage it dealt (the enemy's HP lost).
+func use(sid: String) -> int:
+	to_decision()
+	fsm._set_player_ap(fsm.player_max_ap)
+	var before: int = fsm.enemy_hp
+	chk("%s accepted" % sid, fsm.submit_player_action(sid))
+	var guard: int = 0
+	while fsm.current_state == BattleFSM.State.PLAYER_ACTION and guard < 400:
+		fsm.step_combat(20)
+		guard += 1
+	return before - fsm.enemy_hp
+
+
+func _initialize() -> void:
+	await process_frame
+	await process_frame
+	root.get_node("SaveManager").set("save_path", "user://aldric_test_tmp.dat")
+	root.get_node("SaveManager").call("reset_save")
+	test_data()
+	test_tree_and_sound()
+	test_debuffs()
+	test_tempo_and_guard()
+	test_ultimate()
+	if fsm != null: fsm.queue_free()
+	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://aldric_test_tmp.dat"))
+	print("ALDRICTEST pass=%d fail=%d" % [ok, bad])
+	quit(1 if bad > 0 else 0)
+
+
+func test_data() -> void:
+	var h: Dictionary = dm().call("get_hero", HERO)
+	chk("hero exists", not h.is_empty())
+	chk("free for now", str(h.get("unlockType", "")) == "FREE")
+	chk("mechanic bastion", str(h.get("mechanic", "")) == "bastion")
+	chk("gimmick has no apostrophe (UI rule)", not str(h.get("gimmick", "")).contains("'"))
+	var rig: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/sprites/units/hero_aldric_veyr/rig/rig.json"))
+	var anims: Dictionary = rig.get("anims", {}) as Dictionary
+	for clip: String in ["idle", "telegraph", "strike", "hurt", "parry_dodge", "parry", "counter", "defeated"]:
+		chk("rig clip %s" % clip, anims.has(clip))
+	chk("battle portrait", ResourceLoader.exists("res://assets/sprites/units/hero_aldric_veyr/rig/portrait.png"))
+	var ids: Array = (h.get("skillIds", []) as Array).duplicate()
+	chk("12 skills", ids.size() == 12)
+	ids.append_array([h["basicAttackId"], h["counterAttackId"], h["executionId"]])
+	var layers: Dictionary = (JSON.parse_string(FileAccess.get_file_as_string("res://data/karma_fx.json")) as Dictionary).get("layers", {})
+	for sid: Variant in ids:
+		var sk: Dictionary = dm().call("get_skill", str(sid))
+		chk("%s exists" % sid, not sk.is_empty())
+		if sk.has("anim"): chk("%s clip %s in the rig" % [sid, sk["anim"]], anims.has(str(sk["anim"])))
+		var vid: String = str(sk.get("vfxId", ""))
+		if vid.is_empty(): continue
+		chk("%s layers %s" % [sid, vid], layers.has(vid))
+		for l: Variant in layers.get(vid, []):
+			var fx: String = str((l as Dictionary).get("fx", ""))
+			if not fx.is_empty(): chk("%s sheet %s" % [vid, fx.get_file()], FileAccess.file_exists(fx + "/sheet.json"))
+	var ex: Dictionary = dm().call("get_skill", str(h["executionId"]))
+	chk("ultimate 680% (1.7 x 4)", is_equal_approx(float(ex["damageMultiplier"]) * float(ex["hits"]), 6.8))
+	chk("ultimate is an execution at 0 AP", bool(ex.get("execution", false)) and int(ex.get("apCost", 1)) == 0)
+
+
+func test_tree_and_sound() -> void:
+	var tree: Dictionary = dm().call("get_skill_tree", HERO)
+	chk("4 branches", (tree.get("branches", []) as Array).size() == 4)
+	var nodes: Array = tree.get("nodes", [])
+	chk("12 nodes", nodes.size() == 12)
+	var ids: Array = dm().call("get_hero", HERO).get("skillIds", [])
+	for n: Variant in nodes:
+		var nd: Dictionary = n
+		var sk: Dictionary = dm().call("get_skill", str(nd["skillId"]))
+		var ap: int = int(sk.get("apCost", 0))
+		var cost: Dictionary = nd["cost"]
+		chk("%s is one of his skills" % nd["id"], ids.has(nd["skillId"]))
+		if str(nd["id"]) == "n_rend":
+			chk("Lưỡi Cắt Rách Giáp free", int(cost["hellEmber"]) == 0 and int(cost["gold"]) == 0 and (nd["requires"] as Array).is_empty())
+		else:
+			chk("%s costs 3 Ember + 110 Gold per AP" % nd["id"], int(cost["hellEmber"]) == 3 * ap and int(cost["gold"]) == 110 * ap)
+		chk("%s top-down in its branch" % nd["id"], (nd["requires"] as Array).size() == (0 if int(nd["tier"]) == 1 else 1))
+	var stm: Node = root.get_node("SkillTreeManager")
+	chk("the free node is unlocked", bool(stm.call("is_unlocked", HERO, "n_rend")))
+	chk("a branch end is not", not bool(stm.call("is_unlocked", HERO, "n_heaven")))
+	var audio: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/audio.json"))
+	var hs: Dictionary = (audio.get("heroes", {}) as Dictionary).get(HERO, {}).get("skills", {})
+	for sid: Variant in ids + ["sk_aldric_basic", "sk_aldric_counter", "sk_aldric_execute"]:
+		chk("%s has sounds" % sid, (hs.get(sid, {}) as Dictionary).has("start"))
+	var sounds: Dictionary = audio.get("sounds", {})
+	for k: Variant in sounds:
+		if str(k).begins_with("al_"):
+			chk("sound %s file" % k, FileAccess.file_exists(str((sounds[k] as Dictionary)["file"])))
+
+
+func test_debuffs() -> void:
+	var b: BastionCombat = fresh()
+	var plain: int = use("sk_aldric_basic")
+	b = fresh()
+	use("sk_aldric_rend")
+	chk("Lưỡi Cắt Rách Giáp: Armor Break for 2 enemy turns", int(b.debuffs.get("ARMOR_BREAK", 0)) == 2)
+	var broken: int = use("sk_aldric_basic")
+	chk("Armor Break: about +20%% taken (%d vs %d)" % [broken, plain], broken > plain and absf(float(broken) / float(plain) - 1.2) < 0.08)
+	b = fresh()
+	use("sk_aldric_rend")
+	use("sk_aldric_pierce")
+	chk("Mũi Kiếm Xẻ Thịt on Armor Break: 3 Bleed stacks (%d)" % b.bleed_stacks(fsm), b.bleed_stacks(fsm) == 3)
+	use("sk_aldric_pierce")
+	chk("Bleed caps at 5 (%d)" % b.bleed_stacks(fsm), b.bleed_stacks(fsm) == 5)
+	to_decision()
+	var hp: int = fsm.enemy_hp
+	fsm.skip_turn()
+	to_decision()
+	var per: int = maxi(1, roundi(float(fsm.player_stats.get("attack", 0)) * 0.08))
+	var lost: int = hp - fsm.enemy_hp
+	chk("Bleed ticks 8%% ATK (%d) per stack (%d lost)" % [per, lost], lost >= per and lost <= per * 5 and lost % per == 0)
+	use("sk_aldric_shieldslam")
+	chk("Đập Cạnh Khiên Đè Thế: Weak for 2 enemy turns", int(b.debuffs.get("WEAK", 0)) == 2)
+	var res: Dictionary = b.incoming({"damage": 100, "blocked": false}, fsm.player_hp)
+	chk("Weak: the enemy's hit -25%% (%d)" % int(res.get("damage", 0)), int(res.get("damage", 0)) == 75)
+
+
+func test_tempo_and_guard() -> void:
+	var b: BastionCombat = fresh()
+	use("sk_aldric_rend")
+	to_decision()
+	fsm._set_player_ap(5)
+	var before: int = fsm.player_ap
+	chk("ram accepted", fsm.submit_player_action("sk_aldric_ram"))
+	var guard: int = 0
+	while fsm.current_state == BattleFSM.State.PLAYER_ACTION and guard < 400:
+		fsm.step_combat(20)
+		guard += 1
+	chk("Húc Thuẫn Đoạt Nhịp on a debuffed foe: 1 AP spent, 2 back (%d -> %d)" % [before, fsm.player_ap], fsm.player_ap == before + 1)
+	b = fresh()
+	use("sk_aldric_bulwark")
+	chk("Lập Trận Thành Lũy: Shield 30%% max HP (%d)" % b.shield, b.shield == int(round(float(fsm.player_max_hp) * 0.3)))
+	chk("Lập Trận Thành Lũy: Atk Up 20%", is_equal_approx(b.atk_up, 0.2))
+	var res: Dictionary = b.incoming({"damage": 40, "blocked": false}, fsm.player_hp)
+	chk("the Shield takes the blow", int(res.get("damage", 1)) == 0 and b.shield == int(round(float(fsm.player_max_hp) * 0.3)) - 40)
+	b = fresh()
+	use("sk_aldric_ironwall")
+	chk("Giáp Sắt Phản Đòn: Counter for 2 turns", b.counter_turns == 2)
+
+
+func test_ultimate() -> void:
+	var b: BastionCombat = fresh(20000)
+	chk("no EXECUTE before a Break", not fsm.mech.can_execute(fsm))
+	fsm.enemy_break = fsm.enemy_max_break - 1
+	use("sk_aldric_quake")
+	to_decision()
+	chk("the Break staggers the foe: EXECUTE ready", fsm.mech.can_execute(fsm))
+	var hp: int = fsm.enemy_hp
+	chk("EXECUTE accepted", fsm.mech.try_execute(fsm))
+	var guard: int = 0
+	while fsm.current_state == BattleFSM.State.PLAYER_ACTION and guard < 600:
+		fsm.step_combat(20)
+		guard += 1
+	var bare: int = hp - fsm.enemy_hp
+	chk("after the ultimate: Armor Break", b.has("ARMOR_BREAK"))
+	chk("after the ultimate: a 15%% Shield (%d)" % b.shield, b.shield == int(round(float(fsm.player_max_hp) * 0.15)))
+	b = fresh(20000)   # the demo's order: Bleed, Armor Break, then the Break by the skill that leaves Weak
+	use("sk_aldric_pierce")
+	use("sk_aldric_rend")
+	to_decision()
+	fsm.enemy_break = fsm.enemy_max_break - 1
+	use("sk_aldric_shieldslam")
+	to_decision()
+	chk("three kinds of debuff at the EXECUTE", b.has("ARMOR_BREAK") and b.has("WEAK") and b.bleed_stacks(fsm) > 0)
+	hp = fsm.enemy_hp
+	fsm.mech.try_execute(fsm)
+	guard = 0
+	while fsm.current_state == BattleFSM.State.PLAYER_ACTION and guard < 600:
+		fsm.step_combat(20)
+		guard += 1
+	var full: int = hp - fsm.enemy_hp
+	chk("three kinds of debuff: the ultimate hits harder, +45%% and Armor Break (%d vs %d)" % [full, bare], full > int(float(bare) * 1.5))

@@ -59,6 +59,7 @@ static func resolve(fsm: BattleFSM, skill_in: Dictionary, extra_ap: int) -> void
 	for st: Variant in skill.get("statusEffects", []):
 		if typeof(st) == TYPE_DICTIONARY: (fsm._statuses["enemy"] as Array).append(st.duplicate())
 	if damaging: fsm.relics.on_hit(fsm, skill_in)   # Serrated Tsuba: the basic attack makes the enemy Bleed
+	fsm.mech.after_skill(fsm, skill_in)   # Aldric: what the skill's "bastion" block puts on
 	var extra: int = _after(fsm, k, skill_in, plan, c, is_counter, damaging) if k != null else 0
 	bus.emit_signal("player_action_impact", str(skill.get("name", "")), int(res["damage"]) + extra, bool(res["isCrit"]))
 	var steal_ratio: float = float(skill.get("lifestealRatio", 0.0)) + float(fsm.player_stats.get("lifestealBonus", 0.0))

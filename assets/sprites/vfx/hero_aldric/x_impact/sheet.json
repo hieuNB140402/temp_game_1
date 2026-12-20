@@ -1,0 +1,56 @@
+{
+ "frames": [
+  {
+   "filename": "x_impact 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 40,
+    "h": 40
+   },
+   "duration": 35
+  },
+  {
+   "filename": "x_impact 1",
+   "frame": {
+    "x": 40,
+    "y": 0,
+    "w": 40,
+    "h": 40
+   },
+   "duration": 45
+  },
+  {
+   "filename": "x_impact 2",
+   "frame": {
+    "x": 80,
+    "y": 0,
+    "w": 40,
+    "h": 40
+   },
+   "duration": 55
+  },
+  {
+   "filename": "x_impact 3",
+   "frame": {
+    "x": 120,
+    "y": 0,
+    "w": 40,
+    "h": 40
+   },
+   "duration": 70
+  }
+ ],
+ "meta": {
+  "image": "sheet.png",
+  "size": {
+   "w": 160,
+   "h": 40
+  },
+  "loop": false,
+  "pivot": [
+   20.0,
+   20.0
+  ]
+ }
+}

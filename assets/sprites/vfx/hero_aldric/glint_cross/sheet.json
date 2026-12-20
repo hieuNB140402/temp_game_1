@@ -1,0 +1,66 @@
+{
+ "frames": [
+  {
+   "filename": "glint_cross 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 24
+   },
+   "duration": 40
+  },
+  {
+   "filename": "glint_cross 1",
+   "frame": {
+    "x": 24,
+    "y": 0,
+    "w": 24,
+    "h": 24
+   },
+   "duration": 50
+  },
+  {
+   "filename": "glint_cross 2",
+   "frame": {
+    "x": 48,
+    "y": 0,
+    "w": 24,
+    "h": 24
+   },
+   "duration": 70
+  },
+  {
+   "filename": "glint_cross 3",
+   "frame": {
+    "x": 72,
+    "y": 0,
+    "w": 24,
+    "h": 24
+   },
+   "duration": 60
+  },
+  {
+   "filename": "glint_cross 4",
+   "frame": {
+    "x": 96,
+    "y": 0,
+    "w": 24,
+    "h": 24
+   },
+   "duration": 60
+  }
+ ],
+ "meta": {
+  "image": "sheet.png",
+  "size": {
+   "w": 120,
+   "h": 24
+  },
+  "loop": false,
+  "pivot": [
+   12.0,
+   12.0
+  ]
+ }
+}

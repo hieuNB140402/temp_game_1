@@ -118,7 +118,10 @@ func reflect() -> void:
 		var loop: AnimatedSprite2D = b["spr"] as AnimatedSprite2D
 		if is_instance_valid(loop):   # the flare stands in for the tongue while it lasts
 			loop.visible = false
-			VfxKit.later(self, FLARE_SEC, func() -> void: if is_instance_valid(loop): loop.visible = true)
+			var wl: WeakRef = weakref(loop)   # a weak hold: the tongue may be freed before the flare ends (a lambda capture of it would error)
+			VfxKit.later(self, FLARE_SEC, func() -> void:
+				var l: AnimatedSprite2D = wl.get_ref() as AnimatedSprite2D
+				if l != null: l.visible = true)
 	for d: Dictionary in layers_of("reflect"):
 		var off := Vector2(float(d.get("dx", 0.0)), float(d.get("dy", 0.0)))
 		var opts: Dictionary = {"px": d.get("px", 4.963), "z": d.get("z", 35), "delay": d.get("t", 0.0)}
@@ -129,9 +132,14 @@ func reflect() -> void:
 			opts["rot"] = rad_to_deg((enemy.global_position + off - from).angle())
 			var spr: AnimatedSprite2D = FxFlip.play(hero.get_parent(), str(d["fx"]), from, opts)
 			if spr != null:
+				var ws: WeakRef = weakref(spr)   # weak holds: the lash or the enemy may be gone when the call comes
+				var we: WeakRef = weakref(enemy)
+				var travel: float = float(d.get("travel", 0.07))
 				VfxKit.later(self, float(d.get("t", 0.0)), func() -> void:
-					if is_instance_valid(spr) and is_instance_valid(enemy):
-						spr.create_tween().set_ignore_time_scale(true).tween_property(spr, "global_position", enemy.global_position + off, float(d.get("travel", 0.07))))
+					var s2: AnimatedSprite2D = ws.get_ref() as AnimatedSprite2D
+					var e2: Node2D = we.get_ref() as Node2D
+					if s2 != null and e2 != null:
+						s2.create_tween().set_ignore_time_scale(true).tween_property(s2, "global_position", e2.global_position + off, travel))
 		elif bool(d.get("follow", false)):
 			_on(enemy, str(d["fx"]), enemy.global_position + off, true, opts)
 		else:

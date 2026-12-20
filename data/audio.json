@@ -1116,6 +1116,168 @@
       "volumeDb": -6.0,
       "delayMs": 0,
       "pitchVariance": 0.04
+    },
+    "al_basic_swing": {
+      "file": "res://assets/audio/sfx/heroes/hero_aldric_veyr/al_basic_swing.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "al_basic_hit": {
+      "file": "res://assets/audio/sfx/heroes/hero_aldric_veyr/al_basic_hit.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "al_counter_cut": {
+      "file": "res://assets/audio/sfx/heroes/hero_aldric_veyr/al_counter_cut.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "al_drag": {
+      "file": "res://assets/audio/sfx/heroes/hero_aldric_veyr/al_drag.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "al_upcut": {
+      "file": "res://assets/audio/sfx/heroes/hero_aldric_veyr/al_upcut.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "al_thrust": {
+      "file": "res://assets/audio/sfx/heroes/hero_aldric_veyr/al_thrust.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "al_rip": {
+      "file": "res://assets/audio/sfx/heroes/hero_aldric_veyr/al_rip.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "al_shield_bash": {
+      "file": "res://assets/audio/sfx/heroes/hero_aldric_veyr/al_shield_bash.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "al_flat_slam": {
+      "file": "res://assets/audio/sfx/heroes/hero_aldric_veyr/al_flat_slam.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "al_ram_dash": {
+      "file": "res://assets/audio/sfx/heroes/hero_aldric_veyr/al_ram_dash.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "al_hilt_jab": {
+      "file": "res://assets/audio/sfx/heroes/hero_aldric_veyr/al_hilt_jab.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "al_edge_sweep": {
+      "file": "res://assets/audio/sfx/heroes/hero_aldric_veyr/al_edge_sweep.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "al_ground_slam": {
+      "file": "res://assets/audio/sfx/heroes/hero_aldric_veyr/al_ground_slam.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "al_heavy_chop": {
+      "file": "res://assets/audio/sfx/heroes/hero_aldric_veyr/al_heavy_chop.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "al_shield_plant": {
+      "file": "res://assets/audio/sfx/heroes/hero_aldric_veyr/al_shield_plant.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "al_ward_up": {
+      "file": "res://assets/audio/sfx/heroes/hero_aldric_veyr/al_ward_up.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "al_steel_glint": {
+      "file": "res://assets/audio/sfx/heroes/hero_aldric_veyr/al_steel_glint.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "al_knock": {
+      "file": "res://assets/audio/sfx/heroes/hero_aldric_veyr/al_knock.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "al_hammer_swing": {
+      "file": "res://assets/audio/sfx/heroes/hero_aldric_veyr/al_hammer_swing.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "al_collapse": {
+      "file": "res://assets/audio/sfx/heroes/hero_aldric_veyr/al_collapse.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "al_uppercut": {
+      "file": "res://assets/audio/sfx/heroes/hero_aldric_veyr/al_uppercut.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "al_pin_chop": {
+      "file": "res://assets/audio/sfx/heroes/hero_aldric_veyr/al_pin_chop.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "al_rise_cut": {
+      "file": "res://assets/audio/sfx/heroes/hero_aldric_veyr/al_rise_cut.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "al_heaven_chop": {
+      "file": "res://assets/audio/sfx/heroes/hero_aldric_veyr/al_heaven_chop.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "al_ult_dim": {
+      "file": "res://assets/audio/sfx/heroes/hero_aldric_veyr/al_ult_dim.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "al_giant_fall": {
+      "file": "res://assets/audio/sfx/heroes/hero_aldric_veyr/al_giant_fall.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "al_ult_impact": {
+      "file": "res://assets/audio/sfx/heroes/hero_aldric_veyr/al_ult_impact.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
     }
   },
   "defaults": {
@@ -1451,6 +1613,265 @@
             "delayMs": 0
           }
         ]
+      }
+    },
+    "hero_aldric_veyr": {
+      "skills": {
+        "sk_aldric_basic": {
+          "start": {
+            "layers": [
+              {
+                "key": "al_basic_swing",
+                "delayMs": 170
+              },
+              {
+                "key": "al_basic_hit",
+                "delayMs": 340
+              }
+            ]
+          },
+          "impact": "none"
+        },
+        "sk_aldric_counter": {
+          "start": {
+            "layers": [
+              {
+                "key": "al_counter_cut",
+                "delayMs": 180
+              }
+            ]
+          }
+        },
+        "sk_aldric_rend": {
+          "start": {
+            "layers": [
+              {
+                "key": "al_drag",
+                "delayMs": 80
+              },
+              {
+                "key": "al_upcut",
+                "delayMs": 400
+              }
+            ]
+          }
+        },
+        "sk_aldric_pierce": {
+          "start": {
+            "layers": [
+              {
+                "key": "al_thrust",
+                "delayMs": 400
+              },
+              {
+                "key": "al_rip",
+                "delayMs": 700
+              }
+            ]
+          }
+        },
+        "sk_aldric_combo": {
+          "start": {
+            "layers": [
+              {
+                "key": "al_hilt_jab",
+                "delayMs": 420
+              },
+              {
+                "key": "al_edge_sweep",
+                "delayMs": 640
+              },
+              {
+                "key": "al_thrust",
+                "delayMs": 870
+              }
+            ]
+          }
+        },
+        "sk_aldric_triple": {
+          "start": {
+            "layers": [
+              {
+                "key": "al_thrust",
+                "delayMs": 400
+              },
+              {
+                "key": "al_uppercut",
+                "delayMs": 680
+              },
+              {
+                "key": "al_pin_chop",
+                "delayMs": 1040
+              }
+            ]
+          }
+        },
+        "sk_aldric_shieldslam": {
+          "start": {
+            "layers": [
+              {
+                "key": "al_shield_bash",
+                "delayMs": 440
+              },
+              {
+                "key": "al_flat_slam",
+                "delayMs": 730
+              }
+            ]
+          }
+        },
+        "sk_aldric_ram": {
+          "start": {
+            "layers": [
+              {
+                "key": "al_ram_dash",
+                "delayMs": 220
+              },
+              {
+                "key": "al_shield_bash",
+                "delayMs": 440
+              }
+            ]
+          }
+        },
+        "sk_aldric_bulwark": {
+          "start": {
+            "layers": [
+              {
+                "key": "al_shield_bash",
+                "delayMs": 440
+              },
+              {
+                "key": "al_shield_plant",
+                "delayMs": 700
+              },
+              {
+                "key": "al_ward_up",
+                "delayMs": 760
+              }
+            ]
+          }
+        },
+        "sk_aldric_warcry": {
+          "start": {
+            "layers": [
+              {
+                "key": "al_knock",
+                "delayMs": 200
+              },
+              {
+                "key": "al_shield_bash",
+                "delayMs": 440
+              },
+              {
+                "key": "al_heavy_chop",
+                "delayMs": 690
+              }
+            ]
+          }
+        },
+        "sk_aldric_execute": {
+          "start": {
+            "layers": [
+              {
+                "key": "al_ult_dim",
+                "delayMs": 0
+              },
+              {
+                "key": "al_steel_glint",
+                "delayMs": 280
+              },
+              {
+                "key": "al_shield_bash",
+                "delayMs": 550
+              },
+              {
+                "key": "al_edge_sweep",
+                "delayMs": 930
+              },
+              {
+                "key": "al_ground_slam",
+                "delayMs": 1300
+              },
+              {
+                "key": "al_rise_cut",
+                "delayMs": 1460
+              },
+              {
+                "key": "al_giant_fall",
+                "delayMs": 1700
+              },
+              {
+                "key": "al_ult_impact",
+                "delayMs": 1900
+              }
+            ]
+          }
+        },
+        "sk_aldric_ironwall": {
+          "start": {
+            "layers": [
+              {
+                "key": "al_edge_sweep",
+                "delayMs": 420
+              },
+              {
+                "key": "al_ward_up",
+                "delayMs": 700
+              },
+              {
+                "key": "al_steel_glint",
+                "delayMs": 750
+              }
+            ]
+          }
+        },
+        "sk_aldric_quake": {
+          "start": {
+            "layers": [
+              {
+                "key": "al_ground_slam",
+                "delayMs": 440
+              },
+              {
+                "key": "al_heavy_chop",
+                "delayMs": 800
+              }
+            ]
+          }
+        },
+        "sk_aldric_heaven": {
+          "start": {
+            "layers": [
+              {
+                "key": "al_ground_slam",
+                "delayMs": 440
+              },
+              {
+                "key": "al_rise_cut",
+                "delayMs": 660
+              },
+              {
+                "key": "al_heaven_chop",
+                "delayMs": 1040
+              }
+            ]
+          }
+        },
+        "sk_aldric_collapse": {
+          "start": {
+            "layers": [
+              {
+                "key": "al_hammer_swing",
+                "delayMs": 420
+              },
+              {
+                "key": "al_collapse",
+                "delayMs": 830
+              }
+            ]
+          }
+        }
       }
     }
   },

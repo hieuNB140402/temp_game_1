@@ -1,0 +1,56 @@
+{
+ "frames": [
+  {
+   "filename": "slash_vertical 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 28,
+    "h": 72
+   },
+   "duration": 30
+  },
+  {
+   "filename": "slash_vertical 1",
+   "frame": {
+    "x": 28,
+    "y": 0,
+    "w": 28,
+    "h": 72
+   },
+   "duration": 40
+  },
+  {
+   "filename": "slash_vertical 2",
+   "frame": {
+    "x": 56,
+    "y": 0,
+    "w": 28,
+    "h": 72
+   },
+   "duration": 55
+  },
+  {
+   "filename": "slash_vertical 3",
+   "frame": {
+    "x": 84,
+    "y": 0,
+    "w": 28,
+    "h": 72
+   },
+   "duration": 70
+  }
+ ],
+ "meta": {
+  "image": "sheet.png",
+  "size": {
+   "w": 112,
+   "h": 72
+  },
+  "loop": false,
+  "pivot": [
+   14.0,
+   36.0
+  ]
+ }
+}

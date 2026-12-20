@@ -234,7 +234,7 @@ func _resolve_skill_against_enemy(skill_in: Dictionary, extra_ap: int) -> void: 
 func _apply_enemy_hit_to_player(hit: Dictionary) -> void:
 	all_hits_parried = false; mech.on_defense(self, "HIT")
 	var res: Dictionary = CombatFormula.resolve_enemy_hit(enemy_data, passives.shape_hit(self, hit), player_stats, player_hp, enemy_atk_scale * affixes.atk_mult)
-	if karma != null: res = karma.modify_incoming(res, player_hp)
+	res = mech.incoming(karma.modify_incoming(res, player_hp) if karma != null else res, player_hp)   # Aldric's Weak and Shield
 	player_hp = int(res["hp"])
 	if not (res["status"] as Dictionary).is_empty(): (_statuses["player"] as Array).append(res["status"])
 	passives.on_hit_landed(self, hit, int(res["damage"])); relics.on_hit_taken(self, int(res["damage"])); affixes.on_hit_landed(self, int(res["damage"]))   # Serrated Rust leaves a Bleed stack; Soul Mirror sends some back; Hexing

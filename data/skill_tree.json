@@ -266,6 +266,242 @@
           "gold": 1800
         }
       }
+    },
+    "hero_aldric_veyr": {
+      "maxLoadout": 6,
+      "version": 1,
+      "branches": [
+        {
+          "id": "PHAGIAP",
+          "name": "Mở Thế & Phá Giáp",
+          "color": "#E0A15A"
+        },
+        {
+          "id": "DOATNHIP",
+          "name": "Tích Năng & Phá Choáng",
+          "color": "#7FB2E0"
+        },
+        {
+          "id": "THANHLUY",
+          "name": "Thủ Thế & Phản Kích",
+          "color": "#C9C2B0"
+        },
+        {
+          "id": "KETLIEU",
+          "name": "Kết Liễu Trọng Lực",
+          "color": "#B8463A"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "n_rend",
+          "skillId": "sk_aldric_rend",
+          "branch": "PHAGIAP",
+          "tier": 1,
+          "requires": [],
+          "cost": {
+            "hellEmber": 0,
+            "gold": 0
+          },
+          "pos": [
+            0,
+            0
+          ],
+          "desc": "Hất chéo xé giáp: Giảm giáp 2 lượt (địch nhận thêm 20% sát thương)."
+        },
+        {
+          "id": "n_pierce",
+          "skillId": "sk_aldric_pierce",
+          "branch": "PHAGIAP",
+          "tier": 2,
+          "requires": [
+            "n_rend"
+          ],
+          "cost": {
+            "hellEmber": 6,
+            "gold": 220
+          },
+          "pos": [
+            0,
+            1
+          ],
+          "desc": "Đâm xuyên rồi rạch ngược: Chảy máu 2 tầng 3 lượt; địch đang Giảm giáp: thêm 1 tầng (tối đa 5)."
+        },
+        {
+          "id": "n_shieldslam",
+          "skillId": "sk_aldric_shieldslam",
+          "branch": "PHAGIAP",
+          "tier": 3,
+          "requires": [
+            "n_pierce"
+          ],
+          "cost": {
+            "hellEmber": 9,
+            "gold": 330
+          },
+          "pos": [
+            0,
+            2
+          ],
+          "desc": "Húc cạnh khiên rồi giáng bản kiếm: Yếu ớt 2 lượt (địch gây ít hơn 25%); địch Chảy máu: làm mới, +10 Break."
+        },
+        {
+          "id": "n_ram",
+          "skillId": "sk_aldric_ram",
+          "branch": "DOATNHIP",
+          "tier": 1,
+          "requires": [],
+          "cost": {
+            "hellEmber": 3,
+            "gold": 110
+          },
+          "pos": [
+            1,
+            0
+          ],
+          "desc": "Húc khiên lấy nhịp: trúng hoàn 1 AP; địch Giảm giáp hoặc Yếu ớt: hoàn 2 AP."
+        },
+        {
+          "id": "n_combo",
+          "skillId": "sk_aldric_combo",
+          "branch": "DOATNHIP",
+          "tier": 2,
+          "requires": [
+            "n_ram"
+          ],
+          "cost": {
+            "hellEmber": 9,
+            "gold": 330
+          },
+          "pos": [
+            1,
+            1
+          ],
+          "desc": "Thúc đốc, quẹt khiên, đâm sâu: 3 nhát, 34 Break; địch Yếu ớt: +12 Break, hoàn 1 AP."
+        },
+        {
+          "id": "n_quake",
+          "skillId": "sk_aldric_quake",
+          "branch": "DOATNHIP",
+          "tier": 3,
+          "requires": [
+            "n_combo"
+          ],
+          "cost": {
+            "hellEmber": 12,
+            "gold": 440
+          },
+          "pos": [
+            1,
+            2
+          ],
+          "desc": "Dộng khiên rồi bổ dọc: 48 Break; địch có từ 2 debuff: +25% Break; tự làm vỡ Break: hoàn 1 AP."
+        },
+        {
+          "id": "n_bulwark",
+          "skillId": "sk_aldric_bulwark",
+          "branch": "THANHLUY",
+          "tier": 1,
+          "requires": [],
+          "cost": {
+            "hellEmber": 6,
+            "gold": 220
+          },
+          "pos": [
+            2,
+            0
+          ],
+          "desc": "Đẩy khiên rồi ghim xuống: Giáp ảo 30% máu tối đa 2 lượt (+15% nếu vừa đỡ), Tăng công 20% lượt sau."
+        },
+        {
+          "id": "n_ironwall",
+          "skillId": "sk_aldric_ironwall",
+          "branch": "THANHLUY",
+          "tier": 2,
+          "requires": [
+            "n_bulwark"
+          ],
+          "cost": {
+            "hellEmber": 9,
+            "gold": 330
+          },
+          "pos": [
+            2,
+            1
+          ],
+          "desc": "Quẹt khiên về thế thủ: Phản đòn 2 lượt (bị trúng hoặc đỡ: chém trả 70% ATK, 12 Break), Giáp ảo 15%."
+        },
+        {
+          "id": "n_warcry",
+          "skillId": "sk_aldric_warcry",
+          "branch": "THANHLUY",
+          "tier": 3,
+          "requires": [
+            "n_ironwall"
+          ],
+          "cost": {
+            "hellEmber": 12,
+            "gold": 440
+          },
+          "pos": [
+            2,
+            2
+          ],
+          "desc": "Gõ kiếm lên khiên rồi bổ: Tăng công 30% 2 lượt; +1 AP mỗi Giáp ảo hoặc Phản đòn đang có; còn Giáp ảo: Yếu ớt 1 lượt."
+        },
+        {
+          "id": "n_collapse",
+          "skillId": "sk_aldric_collapse",
+          "branch": "KETLIEU",
+          "tier": 1,
+          "requires": [],
+          "cost": {
+            "hellEmber": 18,
+            "gold": 660
+          },
+          "pos": [
+            3,
+            0
+          ],
+          "desc": "Vung khiên rồi bổ sập: 2 nhát lớn; địch Giảm giáp: +35% sát thương; địch Chảy máu: kích nổ 1 tầng."
+        },
+        {
+          "id": "n_triple",
+          "skillId": "sk_aldric_triple",
+          "branch": "KETLIEU",
+          "tier": 2,
+          "requires": [
+            "n_collapse"
+          ],
+          "cost": {
+            "hellEmber": 21,
+            "gold": 770
+          },
+          "pos": [
+            3,
+            1
+          ],
+          "desc": "Đâm, móc, bổ ghim sàn: Tăng công tính gấp rưỡi; tiêu hết Giáp ảo, 15% thành sát thương."
+        },
+        {
+          "id": "n_heaven",
+          "skillId": "sk_aldric_heaven",
+          "branch": "KETLIEU",
+          "tier": 3,
+          "requires": [
+            "n_triple"
+          ],
+          "cost": {
+            "hellEmber": 27,
+            "gold": 990
+          },
+          "pos": [
+            3,
+            2
+          ],
+          "desc": "3 nhát cộng hưởng cả 4 nhánh: Giảm giáp bỏ qua thêm 20% thủ, Chảy máu +40% nhát cuối, Yếu ớt +20 Break, Tăng công +20%."
+        }
+      ]
     }
   },
   "emberDrops": {

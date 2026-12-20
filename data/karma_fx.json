@@ -678,6 +678,1339 @@
     "px": 4.963,
     "z": 36
    }
+  ],
+  "vfx_aldric_basic": [
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/slash_basic",
+    "anchor": "enemy_chest",
+    "dx": -150,
+    "dy": -10,
+    "t": 0.28,
+    "px": 4.963,
+    "z": 35
+   }
+  ],
+  "vfx_aldric_rend": [
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/slash_rend",
+    "anchor": "enemy_chest",
+    "dx": -175,
+    "dy": 10,
+    "t": 0.39,
+    "px": 4.963,
+    "z": 35
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/sparks_fan",
+    "anchor": "enemy_chest",
+    "dx": -40,
+    "dy": 20,
+    "t": 0.44,
+    "px": 4.963,
+    "z": 36
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/chips_iron",
+    "anchor": "enemy_chest",
+    "dx": -30,
+    "dy": 10,
+    "t": 0.44,
+    "px": 4.963,
+    "z": 36
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/icon_armor",
+    "anchor": "enemy_chest",
+    "dx": 0,
+    "dy": -190,
+    "t": 0.5,
+    "px": 4.963,
+    "z": 37
+   }
+  ],
+  "vfx_aldric_pierce": [
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/thrust_cone",
+    "anchor": "enemy_chest",
+    "dx": -120,
+    "dy": 0,
+    "t": 0.4,
+    "px": 4.963,
+    "z": 36
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/sparks_fan",
+    "anchor": "enemy_chest",
+    "dx": -20,
+    "dy": 0,
+    "t": 0.44,
+    "px": 4.963,
+    "z": 36,
+    "rot": 35
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/tear_blood",
+    "anchor": "enemy_chest",
+    "dx": -40,
+    "dy": 30,
+    "t": 0.7,
+    "px": 4.963,
+    "z": 36,
+    "flip": true
+   }
+  ],
+  "vfx_aldric_shieldslam": [
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/ring_flat",
+    "anchor": "enemy_chest",
+    "dx": -60,
+    "dy": 20,
+    "t": 0.43,
+    "px": 4.963,
+    "z": 36
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/sparks_fan",
+    "anchor": "enemy_chest",
+    "dx": -50,
+    "dy": 30,
+    "t": 0.44,
+    "px": 4.963,
+    "z": 36
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/x_impact",
+    "anchor": "enemy_chest",
+    "dx": -10,
+    "dy": -60,
+    "t": 0.73,
+    "px": 4.963,
+    "z": 36
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/ground_crack",
+    "anchor": "enemy_ground",
+    "dx": 0,
+    "dy": 0,
+    "t": 0.74,
+    "px": 4.963,
+    "z": 2
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/chips_iron",
+    "anchor": "enemy_chest",
+    "dx": -10,
+    "dy": -40,
+    "t": 0.74,
+    "px": 4.963,
+    "z": 36
+   }
+  ],
+  "vfx_aldric_ram": [
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/ring_flat",
+    "anchor": "enemy_chest",
+    "dx": -70,
+    "dy": 10,
+    "t": 0.43,
+    "px": 8.0,
+    "z": 36
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/sparks_fan",
+    "anchor": "enemy_chest",
+    "dx": -60,
+    "dy": 0,
+    "t": 0.44,
+    "px": 4.963,
+    "z": 36,
+    "rot": -60
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/sparks_fan",
+    "anchor": "enemy_chest",
+    "dx": -60,
+    "dy": 20,
+    "t": 0.45,
+    "px": 4.963,
+    "z": 36,
+    "rot": 40
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/ground_crack",
+    "anchor": "hero_ground",
+    "dx": 230,
+    "dy": 0,
+    "t": 0.44,
+    "px": 4.963,
+    "z": 2
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/chips_iron",
+    "anchor": "enemy_ground",
+    "dx": -120,
+    "dy": -20,
+    "t": 0.44,
+    "px": 4.963,
+    "z": 36
+   }
+  ],
+  "vfx_aldric_combo": [
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/ring_flat",
+    "anchor": "enemy_chest",
+    "dx": -50,
+    "dy": 30,
+    "t": 0.43,
+    "px": 3.5,
+    "z": 36
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/sparks_fan",
+    "anchor": "enemy_chest",
+    "dx": -50,
+    "dy": 30,
+    "t": 0.44,
+    "px": 3.5,
+    "z": 36
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/slash_basic",
+    "anchor": "enemy_chest",
+    "dx": -60,
+    "dy": 0,
+    "t": 0.62,
+    "px": 3.0,
+    "z": 36,
+    "flip": true
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/sparks_fan",
+    "anchor": "enemy_chest",
+    "dx": -30,
+    "dy": -10,
+    "t": 0.66,
+    "px": 4.963,
+    "z": 36,
+    "rot": 20
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/thrust_cone",
+    "anchor": "enemy_chest",
+    "dx": -110,
+    "dy": 0,
+    "t": 0.86,
+    "px": 6.0,
+    "z": 36
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/ring_flat",
+    "anchor": "enemy_chest",
+    "dx": 60,
+    "dy": 0,
+    "t": 0.9,
+    "px": 6.0,
+    "z": 36
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/x_impact",
+    "anchor": "enemy_chest",
+    "dx": 0,
+    "dy": 0,
+    "t": 0.9,
+    "px": 4.963,
+    "z": 37
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/ground_crack",
+    "anchor": "enemy_ground",
+    "dx": -40,
+    "dy": 0,
+    "t": 0.9,
+    "px": 4.963,
+    "z": 2
+   }
+  ],
+  "vfx_aldric_quake": [
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/stone_chunks",
+    "anchor": "enemy_ground",
+    "dx": -60,
+    "dy": -80,
+    "t": 0.44,
+    "px": 5.5,
+    "z": 36
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/ring_flat",
+    "anchor": "enemy_ground",
+    "dx": -60,
+    "dy": -20,
+    "t": 0.44,
+    "px": 5.0,
+    "z": 3,
+    "rot": 90
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/ground_crack",
+    "anchor": "enemy_ground",
+    "dx": -40,
+    "dy": 0,
+    "t": 0.44,
+    "px": 4.963,
+    "z": 2
+   },
+   {
+    "shake": [
+     8,
+     0.14
+    ],
+    "t": 0.44
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/slash_vertical",
+    "anchor": "enemy_chest",
+    "dx": -20,
+    "dy": -40,
+    "t": 0.79,
+    "px": 5.0,
+    "z": 37
+   },
+   {
+    "flash": [
+     1,
+     1,
+     1,
+     0.55,
+     0.06
+    ],
+    "t": 0.82
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/crack_star",
+    "anchor": "enemy_ground",
+    "dx": -10,
+    "dy": 0,
+    "t": 0.82,
+    "px": 4.963,
+    "z": 2
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/stone_chunks",
+    "anchor": "enemy_ground",
+    "dx": -10,
+    "dy": -80,
+    "t": 0.83,
+    "px": 4.963,
+    "z": 36
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/sparks_fan",
+    "anchor": "enemy_chest",
+    "dx": -10,
+    "dy": -40,
+    "t": 0.82,
+    "px": 6.0,
+    "z": 37,
+    "rot": -55
+   },
+   {
+    "shake": [
+     14,
+     0.2
+    ],
+    "t": 0.82
+   }
+  ],
+  "vfx_aldric_bulwark": [
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/ring_flat",
+    "anchor": "enemy_chest",
+    "dx": -60,
+    "dy": 10,
+    "t": 0.43,
+    "px": 3.5,
+    "z": 36
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/sparks_fan",
+    "anchor": "enemy_chest",
+    "dx": -60,
+    "dy": 10,
+    "t": 0.44,
+    "px": 3.5,
+    "z": 36
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/ring_flat",
+    "anchor": "enemy_ground",
+    "dx": -270,
+    "dy": -10,
+    "t": 0.7,
+    "px": 7.0,
+    "z": 3,
+    "rot": 90
+   },
+   {
+    "shake": [
+     5,
+     0.1
+    ],
+    "t": 0.7
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/glint_cross",
+    "anchor": "enemy_chest",
+    "dx": -225,
+    "dy": -60,
+    "t": 0.72,
+    "px": 5.0,
+    "z": 37
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/glint_cross",
+    "anchor": "enemy_chest",
+    "dx": -215,
+    "dy": 40,
+    "t": 0.8,
+    "px": 4.0,
+    "z": 37
+   }
+  ],
+  "vfx_aldric_ironwall": [
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/slash_basic",
+    "anchor": "enemy_chest",
+    "dx": -70,
+    "dy": 0,
+    "t": 0.42,
+    "px": 3.2,
+    "z": 36,
+    "flip": true
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/sparks_fan",
+    "anchor": "enemy_chest",
+    "dx": -50,
+    "dy": -10,
+    "t": 0.44,
+    "px": 5.5,
+    "z": 36,
+    "rot": -20
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/sparks_fan",
+    "anchor": "enemy_chest",
+    "dx": -50,
+    "dy": 10,
+    "t": 0.45,
+    "px": 4.5,
+    "z": 36,
+    "rot": 25
+   },
+   {
+    "shake": [
+     6,
+     0.1
+    ],
+    "t": 0.44
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/glint_cross",
+    "anchor": "enemy_chest",
+    "dx": -150,
+    "dy": 40,
+    "t": 0.74,
+    "px": 5.5,
+    "z": 37
+   }
+  ],
+  "vfx_aldric_warcry": [
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/glint_cross",
+    "anchor": "hero_chest",
+    "dx": 45,
+    "dy": -10,
+    "t": 0.19,
+    "px": 6.0,
+    "z": 37
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/sparks_fan",
+    "anchor": "hero_chest",
+    "dx": 45,
+    "dy": -10,
+    "t": 0.2,
+    "px": 4.5,
+    "z": 37,
+    "rot": -90
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/ring_flat",
+    "anchor": "enemy_chest",
+    "dx": -70,
+    "dy": 10,
+    "t": 0.43,
+    "px": 8.0,
+    "z": 36
+   },
+   {
+    "shake": [
+     7,
+     0.12
+    ],
+    "t": 0.44
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/slash_heavy",
+    "anchor": "enemy_chest",
+    "dx": -150,
+    "dy": -10,
+    "t": 0.64,
+    "px": 4.963,
+    "z": 37
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/sparks_fan",
+    "anchor": "enemy_chest",
+    "dx": -20,
+    "dy": 10,
+    "t": 0.7,
+    "px": 6.0,
+    "z": 37,
+    "rot": 15
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/ring_flat",
+    "anchor": "enemy_ground",
+    "dx": -290,
+    "dy": -10,
+    "t": 0.7,
+    "px": 5.0,
+    "z": 3,
+    "rot": 90
+   },
+   {
+    "shake": [
+     11,
+     0.16
+    ],
+    "t": 0.7
+   }
+  ],
+  "vfx_aldric_collapse": [
+   {
+    "dim": [
+     0.2,
+     0.15,
+     0.95,
+     0.35
+    ],
+    "t": 0.02
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/ring_flat",
+    "anchor": "enemy_chest",
+    "dx": -70,
+    "dy": 10,
+    "t": 0.43,
+    "px": 6.0,
+    "z": 36
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/ring_flat",
+    "anchor": "enemy_chest",
+    "dx": -70,
+    "dy": 10,
+    "t": 0.49,
+    "px": 9.0,
+    "z": 36
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/sparks_fan",
+    "anchor": "enemy_chest",
+    "dx": -60,
+    "dy": 0,
+    "t": 0.44,
+    "px": 6.0,
+    "z": 37,
+    "rot": -40
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/sparks_fan",
+    "anchor": "enemy_chest",
+    "dx": -60,
+    "dy": 20,
+    "t": 0.45,
+    "px": 6.0,
+    "z": 37,
+    "rot": 40
+   },
+   {
+    "shake": [
+     9,
+     0.14
+    ],
+    "t": 0.44
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/slash_heavy",
+    "anchor": "enemy_chest",
+    "dx": -170,
+    "dy": 0,
+    "t": 0.78,
+    "px": 7.0,
+    "z": 37
+   },
+   {
+    "flash": [
+     1,
+     1,
+     1,
+     0.6,
+     0.05
+    ],
+    "t": 0.84
+   },
+   {
+    "flash": [
+     0,
+     0,
+     0,
+     0.5,
+     0.05
+    ],
+    "t": 0.9
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/stone_chunks",
+    "anchor": "enemy_ground",
+    "dx": -20,
+    "dy": -110,
+    "t": 0.84,
+    "px": 7.5,
+    "z": 36
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/crack_star",
+    "anchor": "enemy_ground",
+    "dx": -10,
+    "dy": 0,
+    "t": 0.84,
+    "px": 6.0,
+    "z": 2
+   },
+   {
+    "shake": [
+     16,
+     0.24
+    ],
+    "t": 0.84
+   }
+  ],
+  "vfx_aldric_triple": [
+   {
+    "dim": [
+     0.3,
+     0.15,
+     1.2,
+     0.35
+    ],
+    "t": 0.02
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/thrust_cone",
+    "anchor": "enemy_chest",
+    "dx": -150,
+    "dy": 0,
+    "t": 0.39,
+    "px": 9.0,
+    "z": 36
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/sparks_fan",
+    "anchor": "enemy_chest",
+    "dx": 60,
+    "dy": 0,
+    "t": 0.44,
+    "px": 6.0,
+    "z": 37,
+    "rot": 0
+   },
+   {
+    "shake": [
+     7,
+     0.1
+    ],
+    "t": 0.44
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/slash_vertical",
+    "anchor": "enemy_chest",
+    "dx": -40,
+    "dy": -60,
+    "t": 0.68,
+    "px": 5.0,
+    "z": 37,
+    "rot": 180
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/sparks_fan",
+    "anchor": "enemy_chest",
+    "dx": -40,
+    "dy": 0,
+    "t": 0.7,
+    "px": 6.0,
+    "z": 37,
+    "rot": -90
+   },
+   {
+    "shake": [
+     9,
+     0.12
+    ],
+    "t": 0.7
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/slash_vertical",
+    "anchor": "enemy_chest",
+    "dx": -10,
+    "dy": -90,
+    "t": 1.02,
+    "px": 9.0,
+    "z": 37
+   },
+   {
+    "flash": [
+     1,
+     1,
+     1,
+     0.65,
+     0.05
+    ],
+    "t": 1.06
+   },
+   {
+    "flash": [
+     0,
+     0,
+     0,
+     0.55,
+     0.05
+    ],
+    "t": 1.12
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/ring_flat",
+    "anchor": "enemy_ground",
+    "dx": 0,
+    "dy": -10,
+    "t": 1.06,
+    "px": 7.0,
+    "z": 3,
+    "rot": 90
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/ring_flat",
+    "anchor": "enemy_ground",
+    "dx": 0,
+    "dy": -10,
+    "t": 1.13,
+    "px": 11.0,
+    "z": 3,
+    "rot": 90
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/stone_chunks",
+    "anchor": "enemy_ground",
+    "dx": -20,
+    "dy": -110,
+    "t": 1.06,
+    "px": 7.5,
+    "z": 36
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/crack_star",
+    "anchor": "enemy_ground",
+    "dx": 0,
+    "dy": 0,
+    "t": 1.06,
+    "px": 6.5,
+    "z": 2
+   },
+   {
+    "shake": [
+     18,
+     0.26
+    ],
+    "t": 1.06
+   }
+  ],
+  "vfx_aldric_heaven": [
+   {
+    "dim": [
+     0.5,
+     0.2,
+     1.3,
+     0.4
+    ],
+    "t": 0.02
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/ring_flat",
+    "anchor": "enemy_ground",
+    "dx": -40,
+    "dy": -10,
+    "t": 0.44,
+    "px": 12.0,
+    "z": 3,
+    "rot": 90
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/stone_chunks",
+    "anchor": "enemy_ground",
+    "dx": -50,
+    "dy": -100,
+    "t": 0.44,
+    "px": 7.0,
+    "z": 36
+   },
+   {
+    "flash": [
+     1,
+     1,
+     1,
+     0.5,
+     0.05
+    ],
+    "t": 0.44
+   },
+   {
+    "shake": [
+     10,
+     0.14
+    ],
+    "t": 0.44
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/slash_rend",
+    "anchor": "enemy_chest",
+    "dx": -190,
+    "dy": -30,
+    "t": 0.62,
+    "px": 10.0,
+    "z": 37
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/sparks_fan",
+    "anchor": "enemy_chest",
+    "dx": -10,
+    "dy": -60,
+    "t": 0.68,
+    "px": 7.0,
+    "z": 37,
+    "rot": -60
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/chips_iron",
+    "anchor": "enemy_chest",
+    "dx": -10,
+    "dy": -40,
+    "t": 0.68,
+    "px": 7.0,
+    "z": 37
+   },
+   {
+    "shake": [
+     9,
+     0.12
+    ],
+    "t": 0.68
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/slash_vertical",
+    "anchor": "enemy_chest",
+    "dx": -10,
+    "dy": -110,
+    "t": 1.0,
+    "px": 11.0,
+    "z": 37
+   },
+   {
+    "flash": [
+     1,
+     1,
+     1,
+     0.7,
+     0.05
+    ],
+    "t": 1.06
+   },
+   {
+    "flash": [
+     0,
+     0,
+     0,
+     0.6,
+     0.05
+    ],
+    "t": 1.11
+   },
+   {
+    "flash": [
+     1,
+     1,
+     1,
+     0.5,
+     0.05
+    ],
+    "t": 1.16
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/ring_flat",
+    "anchor": "enemy_ground",
+    "dx": 0,
+    "dy": -10,
+    "t": 1.06,
+    "px": 8.0,
+    "z": 3,
+    "rot": 90
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/ring_flat",
+    "anchor": "enemy_ground",
+    "dx": 0,
+    "dy": -10,
+    "t": 1.13,
+    "px": 13.0,
+    "z": 3,
+    "rot": 90
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/ring_flat",
+    "anchor": "enemy_ground",
+    "dx": 0,
+    "dy": -10,
+    "t": 1.2,
+    "px": 18.0,
+    "z": 3,
+    "rot": 90
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/stone_chunks",
+    "anchor": "enemy_ground",
+    "dx": -30,
+    "dy": -120,
+    "t": 1.06,
+    "px": 9.0,
+    "z": 36
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/stone_chunks",
+    "anchor": "enemy_ground",
+    "dx": 40,
+    "dy": -110,
+    "t": 1.1,
+    "px": 8.0,
+    "z": 36
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/crack_star",
+    "anchor": "enemy_ground",
+    "dx": 0,
+    "dy": 0,
+    "t": 1.06,
+    "px": 8.0,
+    "z": 2
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/glint_cross",
+    "anchor": "enemy_ground",
+    "dx": 0,
+    "dy": -20,
+    "t": 1.07,
+    "px": 9.0,
+    "z": 38
+   },
+   {
+    "shake": [
+     22,
+     0.34
+    ],
+    "t": 1.06
+   }
+  ],
+  "vfx_aldric_ultimate": [
+   {
+    "dim": [
+     0.65,
+     0.25,
+     2.1,
+     0.45
+    ],
+    "t": 0.02
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/eclipse_sun",
+    "anchor": "hero_ground",
+    "dx": 220,
+    "dy": -440,
+    "t": 0.15,
+    "px": 4.0,
+    "z": 0
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/glint_cross",
+    "anchor": "hero_chest",
+    "dx": -10,
+    "dy": -150,
+    "t": 0.28,
+    "px": 5.0,
+    "z": 38
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/glint_cross",
+    "anchor": "hero_chest",
+    "dx": -110,
+    "dy": 70,
+    "t": 0.34,
+    "px": 6.0,
+    "z": 38
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/ring_flat",
+    "anchor": "enemy_chest",
+    "dx": -80,
+    "dy": 10,
+    "t": 0.54,
+    "px": 12.0,
+    "z": 36
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/sparks_fan",
+    "anchor": "enemy_chest",
+    "dx": -60,
+    "dy": 0,
+    "t": 0.55,
+    "px": 7.0,
+    "z": 37,
+    "rot": -30
+   },
+   {
+    "flash": [
+     1,
+     1,
+     1,
+     0.5,
+     0.05
+    ],
+    "t": 0.55
+   },
+   {
+    "shake": [
+     10,
+     0.14
+    ],
+    "t": 0.55
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/sparks_fan",
+    "anchor": "enemy_chest",
+    "dx": -60,
+    "dy": 20,
+    "t": 0.56,
+    "px": 7.0,
+    "z": 37,
+    "rot": 30
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/smear_flat",
+    "anchor": "enemy_chest",
+    "dx": -150,
+    "dy": 10,
+    "t": 0.92,
+    "px": 8.0,
+    "z": 37
+   },
+   {
+    "flash": [
+     1,
+     1,
+     1,
+     0.55,
+     0.04
+    ],
+    "t": 0.95
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/sparks_fan",
+    "anchor": "enemy_chest",
+    "dx": 40,
+    "dy": 0,
+    "t": 0.95,
+    "px": 7.0,
+    "z": 37,
+    "rot": 0
+   },
+   {
+    "shake": [
+     11,
+     0.14
+    ],
+    "t": 0.95
+   },
+   {
+    "flash": [
+     0,
+     0,
+     0,
+     0.5,
+     0.04
+    ],
+    "t": 0.99
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/stone_chunks",
+    "anchor": "enemy_ground",
+    "dx": -60,
+    "dy": -110,
+    "t": 1.3,
+    "px": 8.0,
+    "z": 36
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/ground_crack",
+    "anchor": "enemy_ground",
+    "dx": -50,
+    "dy": 0,
+    "t": 1.3,
+    "px": 6.0,
+    "z": 2
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/slash_rend",
+    "anchor": "enemy_chest",
+    "dx": -190,
+    "dy": -20,
+    "t": 1.42,
+    "px": 9.0,
+    "z": 37
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/sparks_fan",
+    "anchor": "enemy_chest",
+    "dx": -20,
+    "dy": -40,
+    "t": 1.48,
+    "px": 6.0,
+    "z": 37,
+    "rot": -70
+   },
+   {
+    "shake": [
+     12,
+     0.16
+    ],
+    "t": 1.48
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/giant_sword",
+    "anchor": "enemy_ground",
+    "dx": 30.0,
+    "dy": -1500,
+    "to": "enemy_ground",
+    "to_dx": 30.0,
+    "to_dy": 6,
+    "travel": 0.16,
+    "t": 1.74,
+    "px": 8.5,
+    "behind": "enemy",
+    "behindZ": 0
+   },
+   {
+    "flash": [
+     1,
+     1,
+     1,
+     0.75,
+     0.05
+    ],
+    "t": 1.9
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/glint_cross",
+    "anchor": "enemy_ground",
+    "dx": 30.0,
+    "dy": -30,
+    "t": 1.9,
+    "px": 11.0,
+    "z": 38
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/ring_flat",
+    "anchor": "enemy_ground",
+    "dx": 30.0,
+    "dy": -10,
+    "t": 1.9,
+    "px": 9.0,
+    "z": 3,
+    "rot": 90
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/stone_chunks",
+    "anchor": "enemy_ground",
+    "dx": 0.0,
+    "dy": -130,
+    "t": 1.9,
+    "px": 10.0,
+    "z": 36
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/crack_star",
+    "anchor": "enemy_ground",
+    "dx": 30.0,
+    "dy": 0,
+    "t": 1.9,
+    "px": 9.0,
+    "z": 2
+   },
+   {
+    "shake": [
+     26,
+     0.4
+    ],
+    "t": 1.9
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/glint_cross",
+    "anchor": "enemy_ground",
+    "dx": 30.0,
+    "dy": -500.0,
+    "t": 1.9,
+    "px": 7.0,
+    "z": 38
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/ground_crack",
+    "anchor": "enemy_ground",
+    "dx": -165.0,
+    "dy": 0,
+    "t": 1.9,
+    "px": 5.0,
+    "z": 2
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/chips_iron",
+    "anchor": "enemy_ground",
+    "dx": -165.0,
+    "dy": -20,
+    "t": 1.9,
+    "px": 5.0,
+    "z": 37
+   },
+   {
+    "flash": [
+     0,
+     0,
+     0,
+     0.65,
+     0.05
+    ],
+    "t": 1.95
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/stone_chunks",
+    "anchor": "enemy_ground",
+    "dx": 80.0,
+    "dy": -120,
+    "t": 1.95,
+    "px": 9.0,
+    "z": 36
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/ring_flat",
+    "anchor": "enemy_ground",
+    "dx": 30.0,
+    "dy": -10,
+    "t": 1.97,
+    "px": 14.0,
+    "z": 3,
+    "rot": 90
+   },
+   {
+    "flash": [
+     1,
+     1,
+     1,
+     0.6,
+     0.05
+    ],
+    "t": 2.0
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/ring_flat",
+    "anchor": "enemy_ground",
+    "dx": 30.0,
+    "dy": -10,
+    "t": 2.04,
+    "px": 19.0,
+    "z": 3,
+    "rot": 90
+   },
+   {
+    "flash": [
+     0,
+     0,
+     0,
+     0.5,
+     0.05
+    ],
+    "t": 2.05
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/sparks_fan",
+    "anchor": "enemy_chest",
+    "dx": -260,
+    "dy": -320,
+    "t": 2.05,
+    "px": 5.0,
+    "z": 37,
+    "rot": 90,
+    "speed": 0.5
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/sparks_fan",
+    "anchor": "enemy_chest",
+    "dx": -120,
+    "dy": -320,
+    "t": 2.1199999999999997,
+    "px": 5.0,
+    "z": 37,
+    "rot": 90,
+    "speed": 0.5
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/sparks_fan",
+    "anchor": "enemy_chest",
+    "dx": 40,
+    "dy": -320,
+    "t": 2.19,
+    "px": 5.0,
+    "z": 37,
+    "rot": 90,
+    "speed": 0.5
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_aldric/sparks_fan",
+    "anchor": "enemy_chest",
+    "dx": 160,
+    "dy": -320,
+    "t": 2.26,
+    "px": 5.0,
+    "z": 37,
+    "rot": 90,
+    "speed": 0.5
+   }
   ]
  },
  "drop": {

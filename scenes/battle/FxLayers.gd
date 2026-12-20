@@ -3,9 +3,10 @@ extends RefCounted
 ## Data-driven pixelfx layers of a skill (data/karma_fx.json): {"layers": {"vfx_karma_wave": [{"fx": "wave_fire", "anchor": "enemy_chest", "t": 0.2, "px": 5.0, ...}]}}.
 ## A layer is played through FxFlip when its effect has been rendered (tools/fx/render_karma_fx.py); otherwise it is skipped and the procedural effect of the skill stands alone.
 ## anchor: enemy_chest | enemy_ground | hero_chest | hero_ground | blade_hand | blade_tip; dx / dy offset it; t = seconds from the start of the action; px, rot, flip, additive, z, speed as FxFlip.play;
+## a layer with "flash" / "shake" / "hitStop" instead of "fx" is a screen beat at its t (see _beat).
 ## to / to_dx / to_dy / travel carry the effect along a path. "drop": {vfx_id: [parts]} names the procedural parts of that skill (see KarmaVfxEx / KarmaVfxB) that the layers replace.
-## minStacks / maxStacks: the layer plays only when ctx "stacks" (the enemy's Nghiệp Hỏa at the start of the action) is in that range; behind "hero": drawn just behind
-## ctx "hero_node" (z 0, in the arena; "behindZ" sets another z, 1 = over the enemy but under a hero that stands in front of it) instead of over everything.
+## minStacks / maxStacks: the layer plays only when ctx "stacks" (the enemy's Nghiệp Hỏa at the start of the action) is in that range; behind "hero" / "enemy": drawn just behind
+## ctx "hero_node" / "enemy_node" (z 0, in the arena; "behindZ" sets another z, 1 = over the enemy but under a hero that stands in front of it) instead of over everything.
 ## "between": true: in the arena after the fighters (z 0), so over the enemy but under the hero while he is drawn in front of it (Khai Mở: A Tu La Giới, the cleft down the enemy's front).
 ## minShield: played only when the action gives at least that many fire-shield layers (ctx "shield", Thế Thủ's second seal).
 ## big: true / false = the layer plays only when ctx "big" is / is not set (Đoạn Hồn Trảm on a hurt enemy or with its Hỏa Ngục bonus).
@@ -47,6 +48,7 @@ static func wanted(d: Dictionary, stacks: int) -> bool:
 static func play(host: Node, vfx_id: String, ctx: Dictionary) -> void:
 	for l: Variant in layers(vfx_id):
 		var d: Dictionary = l as Dictionary
+		if _beat(host, d, ctx): continue   # a screen beat, not a sheet
 		if bool(d.get("persistent", false)) or not FxFlip.available(str(d.get("fx", ""))):   # persistent layers are kept by KarmaAura (the body fire)
 			continue
 		if not wanted(d, int(ctx.get("stacks", 0))) or (d.has("big") and bool(d["big"]) != bool(ctx.get("big", false))):
@@ -62,9 +64,11 @@ static func play(host: Node, vfx_id: String, ctx: Dictionary) -> void:
 			opts["travel"] = d.get("travel", 0.2)
 		var into: Node = host
 		var hero_node: Variant = ctx.get("hero_node", null)
-		if str(d.get("behind", "")) == "hero" and hero_node is Node2D and is_instance_valid(hero_node):   # in the arena, just behind the hero
-			into = (hero_node as Node2D).get_parent()
-			opts["behind"] = hero_node
+		var behind: String = str(d.get("behind", ""))
+		var fighter: Variant = ctx.get(behind + "_node", null) if behind in ["hero", "enemy"] else null
+		if fighter is Node2D and is_instance_valid(fighter):   # in the arena, just behind that fighter
+			into = (fighter as Node2D).get_parent()
+			opts["behind"] = fighter
 			opts["z"] = int(d.get("behindZ", 0))
 		elif bool(d.get("between", false)) and hero_node is Node2D and is_instance_valid(hero_node):   # in the arena after the fighters: over the enemy, under the hero while he is in front of it (z_index 1)
 			into = (hero_node as Node2D).get_parent()
@@ -86,3 +90,41 @@ static func _anchor(name: String, ctx: Dictionary) -> Vector2:
 			var t: Vector2 = ctx.get("tip", Vector2.ZERO) as Vector2
 			return t if t != Vector2.ZERO else h + Vector2(190.0, -115.0)
 	return e + Vector2(-20.0, -140.0)
+
+
+## A layer may be a screen beat instead of a sheet, at its "t": "flash" [r, g, b, a, secs] (an impact frame: a full-screen flash),
+## "shake" [intensity, secs], "hitStop" [secs, time scale], "dim" [alpha, in, hold, out] (the background darkens behind the fighters:
+## a black sheet in the arena under them, faded in, held, faded out). Returns true when the layer was one.
+static func _beat(host: Node, d: Dictionary, ctx: Dictionary = {}) -> bool:
+	if d.has("fx"): return false   # a sheet (the samurai's sheets carry their own "shake" / "hitStop" numbers, read elsewhere)
+	var t: float = float(d.get("t", 0.0))
+	if d.has("dim"):
+		var hn: Variant = ctx.get("hero_node", null)
+		if hn is Node2D and is_instance_valid(hn): VfxKit.later(host, t, _dim.bind((hn as Node2D).get_parent(), d["dim"] as Array))
+		return true
+	if d.has("flash"):
+		var f: Array = d["flash"] as Array
+		VfxKit.later(host, t, VfxKit.flash.bind(host, Color(float(f[0]), float(f[1]), float(f[2]), float(f[3])), float(f[4])))
+		return true
+	if d.has("shake"):
+		VfxKit.later(host, t, VfxKit.shake.bind(host, float((d["shake"] as Array)[0]), float((d["shake"] as Array)[1])))
+		return true
+	if d.has("hitStop"):
+		VfxKit.later(host, t, VfxKit.hit_stop.bind(host, float((d["hitStop"] as Array)[0]), float((d["hitStop"] as Array)[1])))
+		return true
+	return false
+
+
+static func _dim(arena: Node, a: Array) -> void:
+	if arena == null or not is_instance_valid(arena): return
+	var sheet := Polygon2D.new()
+	sheet.polygon = PackedVector2Array([Vector2(-800, -800), Vector2(1900, -800), Vector2(1900, 2800), Vector2(-800, 2800)])
+	sheet.color = Color(0.0, 0.0, 0.0, 0.0)
+	arena.add_child(sheet)
+	var after: Node = arena.get_node_or_null("BattleAtmosphere")   # as ExecutionVfx's dim: just after the stage's atmosphere, under the units
+	if after != null: arena.move_child(sheet, after.get_index() + 1)
+	var tw: Tween = sheet.create_tween()
+	tw.tween_property(sheet, "color:a", float(a[0]), float(a[1]))
+	tw.tween_interval(float(a[2]))
+	tw.tween_property(sheet, "color:a", 0.0, float(a[3]))
+	tw.tween_callback(sheet.queue_free)

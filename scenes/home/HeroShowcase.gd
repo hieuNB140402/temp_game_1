@@ -13,6 +13,7 @@ const STATS: Array[Dictionary] = [
 ]
 
 var preview: UnitActor
+var _hero_scale: float = 1.05
 var name_lbl: Label
 var role_lbl: Label
 var state_lbl: Label
@@ -81,6 +82,8 @@ func set_hero(hero: Dictionary, stats: Dictionary, locked: bool) -> void:
 	if hid != _hero_id:
 		_hero_id = hid
 		preview.setup_unit(hid, true, false)
+	_hero_scale = float(hero.get("showcaseScale", 1.05))   # heroes.json: a taller hero is drawn smaller so his head stays on the card
+	_place_hero()
 	preview.modulate = Color(0.35, 0.35, 0.42) if locked else Color.WHITE
 	name_lbl.text = str(hero.get("name", "")).to_upper()
 	role_lbl.text = str(hero.get("archetype", ""))
@@ -94,7 +97,7 @@ func set_hero(hero: Dictionary, stats: Dictionary, locked: bool) -> void:
 
 func _place_hero() -> void:
 	_anchor.position = Vector2(_stage.size.x * 0.5, _stage.size.y - 60.0)
-	_anchor.scale = Vector2(1.05, 1.05)
+	_anchor.scale = Vector2(_hero_scale, _hero_scale)
 
 
 func _draw_podium() -> void:

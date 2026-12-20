@@ -2,10 +2,10 @@ class_name HeroRows
 extends RefCounted
 ## The rows of hero statuses under the hero's feet, stacked in one fixed order so they never overlap: Bleed / Rust (PassiveHud), Tử Khí
 ## (MiasmaHud), then Veyrath's chips: Daze and Armor Break (VeyrathRendHud), Mù Mờ (VeyrathGaleHud), the soul-eye curses
-## (VeyrathSoulEyeHud), Fear (VeyrathNightfallHud). Each HUD says every frame whether its row shows and gets its y back
+## (VeyrathSoulEyeHud), Fear (VeyrathNightfallHud), then Aldric's own buffs (BastionHud). Each HUD says every frame whether its row shows and gets its y back
 ## (actor space); a row only moves down for the rows above it that show (as last reported, at most a frame old).
 
-const ORDER: Array[String] = ["bleed", "miasma", "rend", "blind", "souleye", "fear"]
+const ORDER: Array[String] = ["bleed", "miasma", "rend", "blind", "souleye", "fear", "bastion"]
 const TOP: float = 52.0
 const GAP: float = 50.0
 

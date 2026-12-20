@@ -9,11 +9,14 @@ const NODE_H: float = 132.0
 const COL_STEP: float = 330.0
 const ROW_STEP: float = 178.0
 const PAD: float = 20.0
+const AREA_W: float = PAD * 2.0 + COL_STEP * 2.0 + NODE_W   # three columns fill the width; a fourth branch narrows every column (Aldric)
 
 var hero_id: String = ""
 var _sel: String = ""
 var _node_btns: Dictionary = {}
 var _tree_area: Control
+var _node_w: float = NODE_W
+var _col_step: float = COL_STEP
 var _lines: Control
 var _loadout_row: HBoxContainer
 var _currency_lbl: Label
@@ -173,20 +176,25 @@ func _rebuild_nodes() -> void:
 	var max_col: int = 0
 	var max_row: int = 0
 	for n: Variant in tree.get("nodes", []):
+		max_col = maxi(max_col, int(((n as Dictionary).get("pos", [0, 0]) as Array)[0]))
+	var gap: float = COL_STEP - NODE_W
+	_node_w = minf(NODE_W, (AREA_W - PAD * 2.0 - gap * float(max_col)) / float(max_col + 1))
+	_col_step = _node_w + gap
+	for n: Variant in tree.get("nodes", []):
 		var nd: Dictionary = n
 		var pos: Array = nd.get("pos", [0, 0])
 		max_col = maxi(max_col, int(pos[0])); max_row = maxi(max_row, int(pos[1]))
 		var btn := Button.new()
-		btn.size = Vector2(NODE_W, NODE_H)
-		btn.position = Vector2(PAD + float(pos[0]) * COL_STEP, PAD + float(pos[1]) * ROW_STEP)
+		btn.size = Vector2(_node_w, NODE_H)
+		btn.position = Vector2(PAD + float(pos[0]) * _col_step, PAD + float(pos[1]) * ROW_STEP)
 		btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		btn.add_theme_font_size_override("font_size", 22)
+		btn.add_theme_font_size_override("font_size", 22 if _node_w >= NODE_W else 19)   # a narrower column (four branches): a smaller name
 		_style_node_button(btn, nd)
 		var nid: String = str(nd["id"])
 		btn.pressed.connect(func() -> void: _sel = nid; _refresh())
 		_tree_area.add_child(btn)
 		_node_btns[nid] = btn
-	_tree_area.custom_minimum_size = Vector2(PAD * 2.0 + float(max_col) * COL_STEP + NODE_W, PAD * 2.0 + float(max_row) * ROW_STEP + NODE_H)
+	_tree_area.custom_minimum_size = Vector2(PAD * 2.0 + float(max_col) * _col_step + _node_w, PAD * 2.0 + float(max_row) * ROW_STEP + NODE_H)
 
 
 func _style_node_button(btn: Button, nd: Dictionary) -> void:
@@ -226,7 +234,7 @@ func _draw_lines() -> void:
 			var from_btn: Button = _node_btns[str(req)]
 			var done: bool = bool(_stm().call("is_unlocked", hero_id, str(req)))
 			var col: Color = Color(1.0, 0.62, 0.25, 0.95) if done else Color(0.35, 0.33, 0.40, 0.8)
-			_lines.draw_line(from_btn.position + Vector2(NODE_W * 0.5, NODE_H), to_btn.position + Vector2(NODE_W * 0.5, 0.0), col, 4.0)
+			_lines.draw_line(from_btn.position + Vector2(_node_w * 0.5, NODE_H), to_btn.position + Vector2(_node_w * 0.5, 0.0), col, 4.0)
 
 
 func _update_detail() -> void:

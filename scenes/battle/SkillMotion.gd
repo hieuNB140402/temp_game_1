@@ -17,6 +17,7 @@ static func play(actor: UnitActor, enemy: UnitActor, skill: Dictionary, stay_beh
 		"shadow_step": _shadow_step(actor, enemy, skill, stay_behind)
 		"execute": _execute(actor, enemy, skill)
 		"leap": _leap(actor, enemy, skill)
+		"assault": _assault(actor, enemy, skill)
 		_: actor.play_attack_dash(enemy.position.x, false, str(skill.get("anim", "strike")))
 
 
@@ -111,6 +112,28 @@ static func _lunge(actor: UnitActor, enemy: UnitActor, skill: Dictionary) -> voi
 	tw.tween_interval(float(skill.get("finishMs", 260)) / 1000.0)
 	tw.tween_callback(actor.set.bind("z_index", 0))
 	tw.tween_callback(actor.return_to_home.bind(0.3))
+
+
+## A long combination on the spot (motion "assault", Aldric's Phán Quyết Thành Lũy): the clip plays from the start; at "assault".at (s)
+## he charges to stopPx in front of the enemy in "assault".travel (dropping "dashGhost" afterimages when the skill has them), stays
+## through the hits for "assault".hold, then goes home. The FSM's impact (impactMs) is the last hit, wherever it falls in the hold.
+static func _assault(actor: UnitActor, enemy: UnitActor, skill: Dictionary) -> void:
+	actor.set_pose(str(skill.get("anim", "strike")))
+	var a: Dictionary = skill.get("assault", {}) as Dictionary
+	var to_x: float = enemy.position.x - float(skill.get("stopPx", 300))
+	var travel: float = float(a.get("travel", 0.1))
+	var tw: Tween = actor.create_tween()
+	actor.adopt_action_tween(tw)
+	tw.tween_interval(maxf(0.0, float(a.get("at", 0.4)) - travel))
+	tw.tween_callback(actor.set.bind("z_index", 1))
+	if skill.has("dashGhost"):
+		var trail := DashTrail.new(actor, skill, enemy, to_x)
+		tw.tween_method(trail.move, actor.position.x, to_x, travel).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
+	else:
+		tw.tween_property(actor, "position:x", to_x, travel).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
+	tw.tween_interval(float(a.get("hold", 1.5)))
+	tw.tween_callback(actor.set.bind("z_index", 0))
+	tw.tween_callback(actor.return_to_home.bind(0.35))
 
 
 ## Diêm La Trảm (motion "execute"): he stays home for the whole skill; the clip (the gather, the head up and 2/10 out, the half-moon draw, the

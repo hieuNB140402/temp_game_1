@@ -1,0 +1,500 @@
+{
+ "_doc": "Sound cues of Aldric Veyr (the Eclipse Bastion): one file per id (id.wav / .m4a / .mp3 ...); tools/audio/wire_cues.py wire <folder> --manifest tools/audio/aldric_cues.json converts what is there and wires data/audio.json \"heroes\" (tools/audio/synth_aldric.py makes placeholder wavs for every cue). delays = ms from the start of the action; \"also\": the same file in other skills. priority 1 = core, 2 = optional.",
+ "hero": "hero_aldric_veyr",
+ "prefix": "al_",
+ "title": "Aldric Veyr",
+ "cues": [
+  {
+   "id": "al_basic_swing",
+   "skill": "sk_aldric_basic",
+   "event": "start",
+   "delays": [
+    170
+   ],
+   "priority": 1,
+   "moment": "Đánh thường: vung kiếm qua đầu",
+   "length": "0.3 s",
+   "feel": "gió nặng của trường kiếm",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "al_basic_hit",
+   "skill": "sk_aldric_basic",
+   "event": "start",
+   "delays": [
+    340
+   ],
+   "priority": 1,
+   "moment": "Đánh thường: nhát bổ trúng",
+   "length": "0.3 s",
+   "feel": "thép chém vào giáp, tiếng va đục",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "al_counter_cut",
+   "skill": "sk_aldric_counter",
+   "event": "start",
+   "delays": [
+    180
+   ],
+   "priority": 1,
+   "moment": "Phản kích sau khi đỡ",
+   "length": "0.35 s",
+   "feel": "vút nhanh rồi keng",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "al_drag",
+   "skill": "sk_aldric_rend",
+   "event": "start",
+   "delays": [
+    80
+   ],
+   "priority": 2,
+   "moment": "Lưỡi kiếm kéo sát đất lúc lao tới",
+   "length": "0.35 s",
+   "feel": "thép cào đá, tóe lửa",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "al_upcut",
+   "skill": "sk_aldric_rend",
+   "event": "start",
+   "delays": [
+    400
+   ],
+   "priority": 1,
+   "moment": "Nhát hất chéo lên xé giáp",
+   "length": "0.35 s",
+   "feel": "vút lên, giáp rách kêu rít",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "al_thrust",
+   "skill": "sk_aldric_pierce",
+   "event": "start",
+   "delays": [
+    400
+   ],
+   "priority": 1,
+   "moment": "Đâm xuyên",
+   "length": "0.25 s",
+   "feel": "vút thẳng, xuyên giáp khô",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.04,
+   "also": [
+    {
+     "skill": "sk_aldric_combo",
+     "event": "start",
+     "delays": [
+      870
+     ]
+    },
+    {
+     "skill": "sk_aldric_triple",
+     "event": "start",
+     "delays": [
+      400
+     ]
+    }
+   ]
+  },
+  {
+   "id": "al_rip",
+   "skill": "sk_aldric_pierce",
+   "event": "start",
+   "delays": [
+    700
+   ],
+   "priority": 1,
+   "moment": "Giật kéo rạch ngược",
+   "length": "0.35 s",
+   "feel": "xé thịt, máu bắn",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "al_shield_bash",
+   "skill": "sk_aldric_shieldslam",
+   "event": "start",
+   "delays": [
+    440
+   ],
+   "priority": 1,
+   "moment": "Khiên húc vào ngực",
+   "length": "0.35 s",
+   "feel": "khiên sắt dày đập đục, vang trầm",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.04,
+   "also": [
+    {
+     "skill": "sk_aldric_ram",
+     "event": "start",
+     "delays": [
+      440
+     ]
+    },
+    {
+     "skill": "sk_aldric_bulwark",
+     "event": "start",
+     "delays": [
+      440
+     ]
+    },
+    {
+     "skill": "sk_aldric_warcry",
+     "event": "start",
+     "delays": [
+      440
+     ]
+    },
+    {
+     "skill": "sk_aldric_execute",
+     "event": "start",
+     "delays": [
+      550
+     ]
+    }
+   ]
+  },
+  {
+   "id": "al_flat_slam",
+   "skill": "sk_aldric_shieldslam",
+   "event": "start",
+   "delays": [
+    730
+   ],
+   "priority": 1,
+   "moment": "Bản kiếm giáng xuống",
+   "length": "0.4 s",
+   "feel": "thép bẹt đập mạnh, keng dày",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "al_ram_dash",
+   "skill": "sk_aldric_ram",
+   "event": "start",
+   "delays": [
+    220
+   ],
+   "priority": 2,
+   "moment": "Lao tới sau khiên",
+   "length": "0.3 s",
+   "feel": "gió rít thấp, giáp lạch cạch",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "al_hilt_jab",
+   "skill": "sk_aldric_combo",
+   "event": "start",
+   "delays": [
+    420
+   ],
+   "priority": 1,
+   "moment": "Thúc đốc kiếm",
+   "length": "0.2 s",
+   "feel": "cộc gọn, kim loại ngắn",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "al_edge_sweep",
+   "skill": "sk_aldric_combo",
+   "event": "start",
+   "delays": [
+    640
+   ],
+   "priority": 1,
+   "moment": "Quẹt mép khiên / quét ngang",
+   "length": "0.35 s",
+   "feel": "thép miết qua giáp, tia lửa",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.04,
+   "also": [
+    {
+     "skill": "sk_aldric_ironwall",
+     "event": "start",
+     "delays": [
+      420
+     ]
+    },
+    {
+     "skill": "sk_aldric_execute",
+     "event": "start",
+     "delays": [
+      930
+     ]
+    }
+   ]
+  },
+  {
+   "id": "al_ground_slam",
+   "skill": "sk_aldric_quake",
+   "event": "start",
+   "delays": [
+    440
+   ],
+   "priority": 1,
+   "moment": "Dộng khiên xuống đá",
+   "length": "0.5 s",
+   "feel": "đá vỡ, chấn động trầm",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.04,
+   "also": [
+    {
+     "skill": "sk_aldric_heaven",
+     "event": "start",
+     "delays": [
+      440
+     ]
+    },
+    {
+     "skill": "sk_aldric_execute",
+     "event": "start",
+     "delays": [
+      1300
+     ]
+    }
+   ]
+  },
+  {
+   "id": "al_heavy_chop",
+   "skill": "sk_aldric_quake",
+   "event": "start",
+   "delays": [
+    800
+   ],
+   "priority": 1,
+   "moment": "Bổ dọc nặng qua đầu",
+   "length": "0.45 s",
+   "feel": "gió nặng rồi chém sâu, sàn rung",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.04,
+   "also": [
+    {
+     "skill": "sk_aldric_warcry",
+     "event": "start",
+     "delays": [
+      690
+     ]
+    }
+   ]
+  },
+  {
+   "id": "al_shield_plant",
+   "skill": "sk_aldric_bulwark",
+   "event": "start",
+   "delays": [
+    700
+   ],
+   "priority": 2,
+   "moment": "Ghim khiên xuống sàn",
+   "length": "0.3 s",
+   "feel": "khiên cắm đá, bụi rơi",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "al_ward_up",
+   "skill": "sk_aldric_bulwark",
+   "event": "start",
+   "delays": [
+    760
+   ],
+   "priority": 2,
+   "moment": "Có Giáp ảo / Phản đòn",
+   "length": "0.6 s",
+   "feel": "ánh kim ngân dài, ấm",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.04,
+   "also": [
+    {
+     "skill": "sk_aldric_ironwall",
+     "event": "start",
+     "delays": [
+      700
+     ]
+    }
+   ]
+  },
+  {
+   "id": "al_steel_glint",
+   "skill": "sk_aldric_ironwall",
+   "event": "start",
+   "delays": [
+    750
+   ],
+   "priority": 2,
+   "moment": "Lóe ánh thép",
+   "length": "0.4 s",
+   "feel": "ting cao, sáng",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.04,
+   "also": [
+    {
+     "skill": "sk_aldric_execute",
+     "event": "start",
+     "delays": [
+      280
+     ]
+    }
+   ]
+  },
+  {
+   "id": "al_knock",
+   "skill": "sk_aldric_warcry",
+   "event": "start",
+   "delays": [
+    200
+   ],
+   "priority": 1,
+   "moment": "Gõ bản kiếm lên khiên",
+   "length": "0.35 s",
+   "feel": "keng vang, khí thế",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "al_hammer_swing",
+   "skill": "sk_aldric_collapse",
+   "event": "start",
+   "delays": [
+    420
+   ],
+   "priority": 1,
+   "moment": "Vung khiên như búa",
+   "length": "0.45 s",
+   "feel": "gió rất trầm, va đục lớn",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "al_collapse",
+   "skill": "sk_aldric_collapse",
+   "event": "start",
+   "delays": [
+    830
+   ],
+   "priority": 1,
+   "moment": "Bổ sập xuống đá",
+   "length": "0.7 s",
+   "feel": "chém nặng, đá sập, rền",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "al_uppercut",
+   "skill": "sk_aldric_triple",
+   "event": "start",
+   "delays": [
+    680
+   ],
+   "priority": 1,
+   "moment": "Móc khiên hất lên",
+   "length": "0.35 s",
+   "feel": "va đục rồi vút lên",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "al_pin_chop",
+   "skill": "sk_aldric_triple",
+   "event": "start",
+   "delays": [
+    1040
+   ],
+   "priority": 1,
+   "moment": "Bổ ghim sàn",
+   "length": "0.6 s",
+   "feel": "thép cắm đá, chấn động",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "al_rise_cut",
+   "skill": "sk_aldric_heaven",
+   "event": "start",
+   "delays": [
+    660
+   ],
+   "priority": 1,
+   "moment": "Hất trảm ngược khổng lồ",
+   "length": "0.45 s",
+   "feel": "vút lên rộng, gió xé",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.04,
+   "also": [
+    {
+     "skill": "sk_aldric_execute",
+     "event": "start",
+     "delays": [
+      1460
+     ]
+    }
+   ]
+  },
+  {
+   "id": "al_heaven_chop",
+   "skill": "sk_aldric_heaven",
+   "event": "start",
+   "delays": [
+    1040
+   ],
+   "priority": 1,
+   "moment": "Nhảy bổ xuống",
+   "length": "0.8 s",
+   "feel": "rơi nặng, nổ đá, rền dài",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "al_ult_dim",
+   "skill": "sk_aldric_execute",
+   "event": "start",
+   "delays": [
+    0
+   ],
+   "priority": 1,
+   "moment": "Tuyệt kỹ: trời tối, mặt trời đen",
+   "length": "1.2 s",
+   "feel": "rền trầm dâng lên, gió lạnh",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "al_giant_fall",
+   "skill": "sk_aldric_execute",
+   "event": "start",
+   "delays": [
+    1700
+   ],
+   "priority": 1,
+   "moment": "Thanh kiếm khổng lồ rơi từ trời",
+   "length": "0.3 s",
+   "feel": "rít dài trượt xuống",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "al_ult_impact",
+   "skill": "sk_aldric_execute",
+   "event": "start",
+   "delays": [
+    1900
+   ],
+   "priority": 1,
+   "moment": "Cắm kiếm, thanh kiếm khổng lồ đâm xuống",
+   "length": "1.2 s",
+   "feel": "nổ lớn, thép ngân, đá vỡ, rền dài",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.04
+  }
+ ]
+}
