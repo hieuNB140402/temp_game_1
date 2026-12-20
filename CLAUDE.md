@@ -91,7 +91,9 @@ Read before coding:
   Vaelor (`art_src/enemy_vaelor/`): the kit's 19 cropped parts and skeleton_atlas.json; states in `vaelor_states.py`, skills in
   `rig/tools/wip/`, built with `VAELOR_EXTRA`; agent brief `art_src/enemy_vaelor/AGENT_BRIEF.md`.
   The Gargoyle (`art_src/enemy_gargoyle/`): a 64 grid kit at G 6 (the hero's pixel); the kit's own clips converted by
-  `gargoyle_anims.py`, the attacks in `rig/tools/wip/attacks.py` (`GARGOYLE_EXTRA`).
+  `gargoyle_anims.py`, the attacks in `rig/tools/wip/attacks.py` (`GARGOYLE_EXTRA`). The Gargoyle Spearman
+  (`art_src/enemy_spearman/`) is built the same way (`spearman_anims.py`, `SPEARMAN_EXTRA`). New 64 grid normals gradually replace
+  the old rough pixel enemies: each takes over an old one's nodes.
 
 ## State on 2026-12-20 (Gargoyle committed in c66aac4)
 
@@ -104,6 +106,8 @@ Read before coding:
   temporary sounds (PLAN Task 18.4).
 - The Gargoyle, a normal enemy (the owner's 64x64 kit at the hero's x1.5): every normal node draws its old enemy or him 50/50,
   and the modes' normal pools; 2 attacks, temporary sounds (PLAN Task 18.5).
+- The Gargoyle Spearman, the Gargoyle's equal with a spear (reach 320): Hollow Footman's 8 normal nodes and pool places are his,
+  each node drawing him or the Gargoyle; 2 attacks, temporary sounds (PLAN Task 18.6).
 - Relics and all 7 endgame modes.
 - The 30 / 60 fps setting.
 - All suites pass, and the desktop bot is clean.

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dyn41nwo8bysg"
-path="res://.godot/imported/hero.rig.svg-471de937853839f346b6912d1f09b1b2.ctex"
+path="res://.godot/imported/hero.rig.svg-3af4088c65e6a205b9bfc1f2d5b7d86c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://skills/codeart2d/examples/hero.rig.svg"
-dest_files=["res://.godot/imported/hero.rig.svg-471de937853839f346b6912d1f09b1b2.ctex"]
+source_file="res://data/skills/codeart2d/examples/hero.rig.svg"
+dest_files=["res://.godot/imported/hero.rig.svg-3af4088c65e6a205b9bfc1f2d5b7d86c.ctex"]
 
 [params]
 

@@ -1074,6 +1074,48 @@
       "volumeDb": -6.0,
       "delayMs": 0,
       "pitchVariance": 0.04
+    },
+    "spearman_spear_draw": {
+      "file": "res://assets/audio/sfx/enemies/enemy_spearman/spear_draw.wav",
+      "volumeDb": -9.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "spearman_spear_thrust": {
+      "file": "res://assets/audio/sfx/enemies/enemy_spearman/spear_thrust.wav",
+      "volumeDb": -6.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "spearman_spear_cut": {
+      "file": "res://assets/audio/sfx/enemies/enemy_spearman/spear_cut.wav",
+      "volumeDb": -6.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "spearman_spear_growl": {
+      "file": "res://assets/audio/sfx/enemies/enemy_spearman/spear_growl.wav",
+      "volumeDb": -8.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "spearman_spear_shriek": {
+      "file": "res://assets/audio/sfx/enemies/enemy_spearman/spear_shriek.wav",
+      "volumeDb": -7.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "spearman_spear_clatter": {
+      "file": "res://assets/audio/sfx/enemies/enemy_spearman/spear_clatter.wav",
+      "volumeDb": -8.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "spearman_spear_crumble": {
+      "file": "res://assets/audio/sfx/enemies/enemy_spearman/spear_crumble.wav",
+      "volumeDb": -6.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
     }
   },
   "defaults": {
@@ -2363,6 +2405,76 @@
           "layers": [
             {
               "key": "gargoyle_garg_growl",
+              "delayMs": 0
+            }
+          ]
+        }
+      }
+    },
+    "enemy_spearman": {
+      "clips": {
+        "atk_sthrust_1": {
+          "layers": [
+            {
+              "key": "spearman_spear_draw",
+              "delayMs": 120
+            },
+            {
+              "key": "spearman_spear_thrust",
+              "delayMs": 660
+            }
+          ]
+        },
+        "atk_scombo_1": {
+          "layers": [
+            {
+              "key": "spearman_spear_draw",
+              "delayMs": 120
+            },
+            {
+              "key": "spearman_spear_thrust",
+              "delayMs": 610
+            }
+          ]
+        },
+        "atk_scombo_2": {
+          "layers": [
+            {
+              "key": "spearman_spear_draw",
+              "delayMs": 100
+            },
+            {
+              "key": "spearman_spear_cut",
+              "delayMs": 600
+            }
+          ]
+        },
+        "defeated": {
+          "layers": [
+            {
+              "key": "spearman_spear_shriek",
+              "delayMs": 40
+            },
+            {
+              "key": "spearman_spear_clatter",
+              "delayMs": 950
+            },
+            {
+              "key": "spearman_spear_crumble",
+              "delayMs": 1150
+            },
+            {
+              "key": "spearman_spear_crumble",
+              "delayMs": 1850
+            }
+          ]
+        }
+      },
+      "events": {
+        "staggered": {
+          "layers": [
+            {
+              "key": "spearman_spear_growl",
               "delayMs": 0
             }
           ]

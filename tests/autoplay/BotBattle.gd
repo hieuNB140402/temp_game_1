@@ -11,11 +11,13 @@ static func cost(b: Button) -> int:
 
 static func decide(bot: RefCounted, hud: Node) -> void:
 	var rng: RandomNumberGenerator = bot.get("rng")
-	var held: Button = (bot.get_meta(&"held_btn") as Button) if bot.has_meta(&"held_btn") else null   # a null default counts as "no default"
-	if held != null:
-		if not is_instance_valid(held):
+	var hv: Variant = bot.get_meta(&"held_btn") if bot.has_meta(&"held_btn") else null   # a null default counts as "no default"
+	if hv != null:
+		if not is_instance_valid(hv):   # the skill bar was rebuilt during the hold: casting the freed button would error every tick
 			bot.remove_meta(&"held_btn")
-		elif float(bot.get("t")) >= float(bot.get_meta(&"held_until", 0.0)):
+			return
+		var held: Button = hv as Button
+		if float(bot.get("t")) >= float(bot.get_meta(&"held_until", 0.0)):
 			held.button_up.emit()
 			held.pressed.emit()   # the release after a hold must not cast
 			var fsm: BattleFSM = bot.get("_fsm") as BattleFSM

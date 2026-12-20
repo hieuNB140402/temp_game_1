@@ -2132,6 +2132,149 @@
           ]
         }
       ]
+    },
+    {
+      "id": "enemy_spearman",
+      "name": "Gargoyle Spearman",
+      "tier": "NORMAL",
+      "baseStats": {
+        "maxHp": 250,
+        "attack": 40,
+        "defense": 12,
+        "maxBreakGauge": 105
+      },
+      "phase2ThresholdHpRatio": 0.5,
+      "attacks": [
+        {
+          "id": "atk_spearman_thrust",
+          "intentIcon": "SLASH",
+          "phase": 1,
+          "weight": 20,
+          "reach": 320,
+          "hits": [
+            {
+              "telegraphCueMs": 400,
+              "impactTimeMs": 1150,
+              "damageMultiplier": 1.0,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_sthrust_1",
+              "fx": [
+                {
+                  "flare": "e8eeff",
+                  "at": "spear_tip",
+                  "t": -0.16,
+                  "size": 56
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_spearman/thrust",
+                  "at": "spear_tip",
+                  "t": -0.04,
+                  "px": 5.5,
+                  "dx": -40,
+                  "flip": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_spearman/hit_spark",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 5.5
+                },
+                {
+                  "shake": [
+                    5,
+                    0.12
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "atk_spearman_combo",
+          "intentIcon": "COMBO_2",
+          "phase": 1,
+          "weight": 20,
+          "reach": 320,
+          "hits": [
+            {
+              "telegraphCueMs": 400,
+              "impactTimeMs": 1100,
+              "damageMultiplier": 0.6,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_scombo_1",
+              "fx": [
+                {
+                  "flare": "e8eeff",
+                  "at": "spear_tip",
+                  "t": -0.16,
+                  "size": 50
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_spearman/thrust",
+                  "at": "spear_tip",
+                  "t": -0.04,
+                  "px": 5.5,
+                  "dx": -40,
+                  "flip": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_spearman/hit_spark",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 5.5
+                },
+                {
+                  "shake": [
+                    4,
+                    0.1
+                  ]
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 1500,
+              "impactTimeMs": 2060,
+              "damageMultiplier": 0.8,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_scombo_2",
+              "fx": [
+                {
+                  "flare": "ffd59a",
+                  "at": "spear_tip",
+                  "t": -0.2,
+                  "size": 60
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_spearman/slash",
+                  "at": "hero_chest",
+                  "t": -0.06,
+                  "px": 6.0,
+                  "dx": 10,
+                  "dy": -10
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_spearman/hit_spark",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 5.5
+                },
+                {
+                  "shake": [
+                    6,
+                    0.14
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,46 @@
+{
+ "frames": [
+  {
+   "filename": "thrust 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 48,
+    "h": 18
+   },
+   "duration": 60
+  },
+  {
+   "filename": "thrust 1",
+   "frame": {
+    "x": 48,
+    "y": 0,
+    "w": 48,
+    "h": 18
+   },
+   "duration": 60
+  },
+  {
+   "filename": "thrust 2",
+   "frame": {
+    "x": 96,
+    "y": 0,
+    "w": 48,
+    "h": 18
+   },
+   "duration": 60
+  }
+ ],
+ "meta": {
+  "image": "sheet.png",
+  "size": {
+   "w": 144,
+   "h": 18
+  },
+  "loop": false,
+  "pivot": [
+   24.0,
+   9.0
+  ]
+ }
+}

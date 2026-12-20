@@ -1,0 +1,26 @@
+{
+ "frames": [
+  {
+   "filename": "stun_ring 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 30,
+    "h": 12
+   },
+   "duration": 600
+  }
+ ],
+ "meta": {
+  "image": "sheet.png",
+  "size": {
+   "w": 30,
+   "h": 12
+  },
+  "loop": true,
+  "pivot": [
+   15.0,
+   6.0
+  ]
+ }
+}

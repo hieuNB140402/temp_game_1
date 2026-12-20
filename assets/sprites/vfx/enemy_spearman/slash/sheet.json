@@ -1,0 +1,46 @@
+{
+ "frames": [
+  {
+   "filename": "slash 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 56
+   },
+   "duration": 60
+  },
+  {
+   "filename": "slash 1",
+   "frame": {
+    "x": 56,
+    "y": 0,
+    "w": 56,
+    "h": 56
+   },
+   "duration": 60
+  },
+  {
+   "filename": "slash 2",
+   "frame": {
+    "x": 112,
+    "y": 0,
+    "w": 56,
+    "h": 56
+   },
+   "duration": 60
+  }
+ ],
+ "meta": {
+  "image": "sheet.png",
+  "size": {
+   "w": 168,
+   "h": 56
+  },
+  "loop": false,
+  "pivot": [
+   28.0,
+   28.0
+  ]
+ }
+}

@@ -25,8 +25,8 @@
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_hollow_footman",
-          "enemyPool": ["enemy_hollow_footman", "enemy_gargoyle"],
+          "enemyId": "enemy_spearman",
+          "enemyPool": ["enemy_spearman", "enemy_gargoyle"],
           "statScale": 0.93,
           "shieldLayers": 0
         },
@@ -265,8 +265,8 @@
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_hollow_footman",
-          "enemyPool": ["enemy_hollow_footman", "enemy_gargoyle"],
+          "enemyId": "enemy_spearman",
+          "enemyPool": ["enemy_spearman", "enemy_gargoyle"],
           "statScale": 1.25,
           "shieldLayers": 0
         },
@@ -327,8 +327,8 @@
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_hollow_footman",
-          "enemyPool": ["enemy_hollow_footman", "enemy_gargoyle"],
+          "enemyId": "enemy_spearman",
+          "enemyPool": ["enemy_spearman", "enemy_gargoyle"],
           "statScale": 1.33,
           "shieldLayers": 0
         },
@@ -592,8 +592,8 @@
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_hollow_footman",
-          "enemyPool": ["enemy_hollow_footman", "enemy_gargoyle"],
+          "enemyId": "enemy_spearman",
+          "enemyPool": ["enemy_spearman", "enemy_gargoyle"],
           "statScale": 1.65,
           "shieldLayers": 0
         },
@@ -717,8 +717,8 @@
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_hollow_footman",
-          "enemyPool": ["enemy_hollow_footman", "enemy_gargoyle"],
+          "enemyId": "enemy_spearman",
+          "enemyPool": ["enemy_spearman", "enemy_gargoyle"],
           "statScale": 1.46,
           "shieldLayers": 0
         },
@@ -773,8 +773,8 @@
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_hollow_footman",
-          "enemyPool": ["enemy_hollow_footman", "enemy_gargoyle"],
+          "enemyId": "enemy_spearman",
+          "enemyPool": ["enemy_spearman", "enemy_gargoyle"],
           "statScale": 1.54,
           "shieldLayers": 0
         },
@@ -983,8 +983,8 @@
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_hollow_footman",
-          "enemyPool": ["enemy_hollow_footman", "enemy_gargoyle"],
+          "enemyId": "enemy_spearman",
+          "enemyPool": ["enemy_spearman", "enemy_gargoyle"],
           "statScale": 1.73,
           "shieldLayers": 0
         },
@@ -1040,8 +1040,8 @@
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_hollow_footman",
-          "enemyPool": ["enemy_hollow_footman", "enemy_gargoyle"],
+          "enemyId": "enemy_spearman",
+          "enemyPool": ["enemy_spearman", "enemy_gargoyle"],
           "statScale": 1.81,
           "shieldLayers": 0
         },

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c2x1tkr8kgl4g"
-path="res://.godot/imported/potion-icons.svg-97430e552bd0b1796aacac38f134d60c.ctex"
+path="res://.godot/imported/potion-icons.svg-aff1cf42baca1df73e3be57e98698bf4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://skills/codeart2d/examples/potion-icons.svg"
-dest_files=["res://.godot/imported/potion-icons.svg-97430e552bd0b1796aacac38f134d60c.ctex"]
+source_file="res://data/skills/codeart2d/examples/potion-icons.svg"
+dest_files=["res://.godot/imported/potion-icons.svg-aff1cf42baca1df73e3be57e98698bf4.ctex"]
 
 [params]
 

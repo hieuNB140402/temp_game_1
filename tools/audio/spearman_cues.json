@@ -1,0 +1,110 @@
+{
+ "_doc": "Sound cues of the Gargoyle Spearman (Crypt Lancer): one file per id (id.wav / .m4a / .mp3 ...). tools/audio/wire_enemy_cues.py wire <folder> --manifest tools/audio/spearman_cues.json converts what is there and wires data/audio.json \"enemies\" (tools/audio/synth_spearman.py makes placeholder wavs for every cue). clips: rig clip -> ms from the clip's start (the blow is the clip's `hit`). event: a battle event of the enemy. priority 1 = core, 2 = optional.",
+ "enemy": "enemy_spearman",
+ "cues": [
+  {
+   "id": "spear_draw",
+   "clips": {
+    "atk_sthrust_1": [
+     120
+    ],
+    "atk_scombo_1": [
+     120
+    ],
+    "atk_scombo_2": [
+     100
+    ]
+   },
+   "priority": 2,
+   "moment": "Đâm, combo: kéo giáo về sau, gồng người; giơ giáo qua đầu (0.1 s)",
+   "length": "0.5 s",
+   "feel": "đá cọ đá, cán gỗ kẽo kẹt, gầm gừ khẽ",
+   "volumeDb": -9.0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "spear_thrust",
+   "clips": {
+    "atk_sthrust_1": [
+     660
+    ],
+    "atk_scombo_1": [
+     610
+    ]
+   },
+   "priority": 1,
+   "moment": "Nhát đâm giáo dài, rít trúng ngay lúc chạm",
+   "length": "0.35 s",
+   "feel": "vút dài, mũi thép rít, cộc gỗ",
+   "volumeDb": -6.0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "spear_cut",
+   "clips": {
+    "atk_scombo_2": [
+     600
+    ]
+   },
+   "priority": 1,
+   "moment": "Combo: bổ chéo từ trên xuống (0.6 s)",
+   "length": "0.4 s",
+   "feel": "vút rộng nặng, thép rít, gió",
+   "volumeDb": -6.0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "spear_growl",
+   "event": "staggered",
+   "priority": 2,
+   "moment": "Bị choáng",
+   "length": "0.6 s",
+   "feel": "gầm khàn như đá nghiến",
+   "volumeDb": -8.0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "spear_shriek",
+   "clips": {
+    "defeated": [
+     40
+    ]
+   },
+   "priority": 2,
+   "moment": "Chết: thét khàn",
+   "length": "0.6 s",
+   "feel": "rít khàn, gãy",
+   "volumeDb": -7.0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "spear_clatter",
+   "clips": {
+    "defeated": [
+     950
+    ]
+   },
+   "priority": 2,
+   "moment": "Chết: giáo tuột tay rơi xuống đá",
+   "length": "0.5 s",
+   "feel": "cán gỗ đập đá nảy hai lần, mũi thép leng keng",
+   "volumeDb": -8.0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "spear_crumble",
+   "clips": {
+    "defeated": [
+     1150,
+     1850
+    ]
+   },
+   "priority": 1,
+   "moment": "Ngã xuống đá rồi vỡ vụn thành bụi",
+   "length": "0.8 s",
+   "feel": "đá đổ, sỏi lăn, bụi",
+   "volumeDb": -6.0,
+   "pitchVariance": 0.04
+  }
+ ]
+}

@@ -75,13 +75,14 @@ static func _shade(host: Node, actor: UnitActor, steps: Array, col: Color, z: in
 	else:
 		shade.z_index = z
 	var c: Color = col
+	var ws: WeakRef = weakref(shade)   # the lambdas hold it weakly: a shade freed first (the battle left) must not be a freed capture
 	for s: Variant in steps:
 		var e: Array = s as Array
 		if e.size() > 2:
 			c = _col(e[2])
 		var to: Color = Color(c.r, c.g, c.b, float(e[1]))
-		VfxKit.later(host, float(e[0]), func() -> void: if is_instance_valid(shade): shade.color = to)
-	VfxKit.later(host, float((steps.back() as Array)[0]) + 0.02, func() -> void: if is_instance_valid(shade): shade.queue_free())
+		VfxKit.later(host, float(e[0]), func() -> void: _tint(ws, to))
+	VfxKit.later(host, float((steps.back() as Array)[0]) + 0.02, func() -> void: _drop(ws))
 
 
 ## The koiguchi: a small hard glint on the 2/10 of steel out of the mouth, where it is now.
@@ -126,8 +127,9 @@ static func _qi(host: Node, actor: UnitActor, enemy: UnitActor, fx: Dictionary, 
 			sprs.append(far)
 			var fl: Array = fx.get("flash", []) as Array
 			if not fl.is_empty():   # over the flash with its near half while the flash is up (under it, it would wash out), then behind again
-				VfxKit.later(host, secs, func() -> void: if is_instance_valid(far): far.z_index = int(qi.get("z", 36)))
-				VfxKit.later(host, secs + float((fl.back() as Array)[0]), func() -> void: if is_instance_valid(far): far.z_index = 0)
+				var wf: WeakRef = weakref(far)   # held weakly: the far half frees itself when its sheet ends, maybe before the second call
+				VfxKit.later(host, secs, func() -> void: _z(wf, int(qi.get("z", 36))))
+				VfxKit.later(host, secs + float((fl.back() as Array)[0]), func() -> void: _z(wf, 0))
 	secs = maxf(0.01, secs)
 	var after: float = float(qi.get("after", 0.25))
 	for s: AnimatedSprite2D in sprs:
@@ -242,3 +244,18 @@ static func kill(host: Node, e: Vector2) -> void:
 	var fx: Node2D = VfxKit.root(host, e + Vector2(-20.0, -120.0), 2.0, 33)
 	KarmaVfx.burst(fx, Vector2.ZERO, 46, Vector2(30.0, 110.0), 1.4, Vector2(3.0, 6.0), ASH, Vector2.UP, 35.0, Vector2(30.0, -50.0), Vector2(50.0, 110.0), 0.4)
 	KarmaVfx.burst(fx, Vector2.ZERO, 20, Vector2(40.0, 140.0), 1.0, Vector2(3.0, 5.0), RAMP, Vector2.UP, 40.0, Vector2(20.0, -40.0), Vector2(40.0, 100.0), 0.5)
+
+
+static func _tint(wr: WeakRef, to: Color) -> void:
+	var n: Polygon2D = wr.get_ref() as Polygon2D
+	if n != null: n.color = to
+
+
+static func _drop(wr: WeakRef) -> void:
+	var n: Node = wr.get_ref() as Node
+	if n != null: n.queue_free()
+
+
+static func _z(wr: WeakRef, z: int) -> void:
+	var n: CanvasItem = wr.get_ref() as CanvasItem
+	if n != null: n.z_index = z
