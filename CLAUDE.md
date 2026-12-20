@@ -97,7 +97,7 @@ Read before coding:
   `kobold_anims.py`, `KOBOLD_EXTRA`; a caster that stays put, its fireballs are hit effects with `to` / `travel`). New 64 grid normals gradually replace
   the old rough pixel enemies: each takes over an old one's nodes.
 
-## State on 2026-12-20 (Aldric Veyr committed in 71769c6)
+## State on 2026-12-20 (Kobold Mage committed in b50fa00)
 
 **Done:**
 - The 64 x 64 samurai with all 12 skills, every one approved on its demo (PLAN Task 18.2).
