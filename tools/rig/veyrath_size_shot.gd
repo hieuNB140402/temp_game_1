@@ -1,7 +1,7 @@
 extends SceneTree
 ## Size and style check (no game file changes): the real chapter 1-1 ELITE node with Malvok, one shot; then Malvok's rig is hidden and Veyrath's 128 grid
 ## image stands in his place (same feet line, same art pixel size), a second shot.
-## godot --path <proj> --resolution 1080x1920 --fixed-fps 30 -s <this> -- <out dir> <kragor grid128.png>
+## godot --path <proj> --resolution 1080x1920 --fixed-fps 30 -s <this> -- <out dir> <veyrath grid128.png>
 
 func _snap(out: String, name: String) -> void:
 	root.get_viewport().get_texture().get_image().save_png(out + "/" + name + ".png")
@@ -37,10 +37,10 @@ func _initialize() -> void:
 	var vp_img: Image = rv.view.texture.get_image()
 	var used: Rect2i = vp_img.get_used_rect()
 	print("MALVOK viewport bbox ", used, " view scale ", rv.view.scale, " offset ", rv.view.offset, " global scale ", rv.view.global_scale)
-	var kimg: Image = Image.load_from_file(args[1])
-	var kused: Rect2i = kimg.get_used_rect()
+	var vimg: Image = Image.load_from_file(args[1])
+	var kused: Rect2i = vimg.get_used_rect()
 	var k := Sprite2D.new()
-	k.texture = ImageTexture.create_from_image(kimg)
+	k.texture = ImageTexture.create_from_image(vimg)
 	k.centered = false
 	k.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	var art: float = 4.0   # rig px per art px (rig.json grid)

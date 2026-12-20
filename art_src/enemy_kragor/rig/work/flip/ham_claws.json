@@ -1,5 +1,0 @@
-{"_": "Frames where the GIF's blades are lost (drawn over the swipe's crescent): each blade base -> tip in GIF px, and the x where they leave the fist; frames between two given ones are interpolated",
- "13": {"knuckle": 128, "blades": [[130, 194, 60, 193], [133, 213, 62, 214], [130, 229, 66, 234]]},
- "15": {"knuckle": 130, "blades": [[135, 191, 62, 191], [135, 210, 65, 211], [130, 228, 70, 231]]},
- "17": {"knuckle": 128, "blades": [[130, 199, 68, 200], [130, 215, 70, 216], [128, 232, 72, 234]]},
- "19": {"knuckle": 140, "blades": [[145, 200, 82, 200], [140, 216, 86, 216], [140, 233, 86, 234]]}}

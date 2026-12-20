@@ -28,8 +28,8 @@ số chốt sau khi chạy mô phỏng bằng bot và được duyệt.
 
 **Đổi (2026-12-20, sau khi port):** ngang hàng Malvok. Từ chương 1 màn 6 trở đi, nút Elite nào là Malvok hoặc Veyrath sẽ bốc ngẫu nhiên một trong hai (`enemyPool`); trong các chế độ Veyrath đứng cạnh Malvok. Đoạn dưới là lựa chọn ban đầu.
 
-Elite ở các nút Elite chương 1 màn 6 đến 10 (hiện là Obsidian Arbalest; Arbalest vẫn ở nút thường). Malvok giữ chương 1 màn 1 đến 5,
-Kragor giữ chương 2 và 3. Thẻ tên: "VEYRATH", phụ đề "Abyssal Reaper".
+Elite ở các nút Elite chương 1 màn 6 đến 10 (hiện là Obsidian Arbalest; Arbalest vẫn ở nút thường). Malvok giữ chương 1 màn 1 đến 5.
+Thẻ tên: "VEYRATH", phụ đề "Abyssal Reaper".
 
 ## Nội tại
 
@@ -75,7 +75,7 @@ tương đối, kéo dài khoảng 2 đến 2.5 lần (Malvok: nhát đầu 0.8 
 | | 2 Gió xoáy hút ngược | 0.5x | chỉ né | Mù Mờ. Lốc xoáy (dark_wind_vortex) và tro xương. |
 | | 3 Bổ nhào lưỡi hái | 0.75x | đỡ, né | Xoá 1 bùa lợi |
 | 4 Nhãn Hồn Phệ Mệnh | 1, 2 Tia mắt | 0.3x, 0.32x | đỡ, né | Nhát 1 Cấm Hồi Phục, nhát 2 Suy Yếu. Đỡ: lưỡi kiếm gạt tia. |
-| | 3 Xích hồn | 0.38x | chỉ né | Né hoàn hảo thì xích trượt, nhát 4 bị huỷ (như Phá Chuỗi của Kragor). |
+| | 3 Xích hồn | 0.38x | chỉ né | Né hoàn hảo thì xích trượt, nhát 4 bị huỷ. |
 | | 4 Siết xích nổ | 0.65x | không né được nếu xích đã trói, chỉ đỡ | Hút Hồn 35% |
 | 5 Loạn Trảm Oan Hồn | 1 Đâm gai | 0.3x | đỡ, né | Nhịp nhanh |
 | | 2, 3, 4 Móc, xoay, tạt hông | 0.34x, 0.4x, 0.44x | đỡ, né | Hồ sơ có tỉ lệ chí mạng tăng dần; đề xuất bỏ, giữ sát thương tăng dần. |
@@ -109,7 +109,7 @@ tương đối, kéo dài khoảng 2 đến 2.5 lần (Malvok: nhát đầu 0.8 
 3. Đợt 3: trúng đòn, choáng, chết, rồi từng chiêu 1 đến 7, mỗi chiêu một demo có hiệu ứng, cơ chế và âm thanh tạm.
    **Trúng đòn đã duyệt (2026-12-20)**, demo `build/demo/veyrath_trung_don/` (bản sao).
    **Choáng đã duyệt (2026-12-20)**: stagger, stunned (lặp), hurt_stunned, recover; demo `build/demo/veyrath_choang/`. Cần mang
-   cơ chế rig choáng của bản demo Kragor sang game thật khi port (UnitActor rest_pose / set_staggered, CutoutRig "next", CombatMechHud).
+   cơ chế rig choáng (bản demo) sang game thật khi port (UnitActor rest_pose / set_staggered, CutoutRig "next", CombatMechHud).
    **Chết đã duyệt (2026-12-20)**: defeated 2.8 s (khuỵu, cắm hái, gục, tan thành bụi tím, mắt tím), demo
    `build/demo/veyrath_chet/`. Cần mang theo màu mắt và màu tro riêng cho rig (EnemyRigFx đọc `eye_colors`, `ash_colors`).
    **Chiêu 1 Lưỡi Hái Đôi Hắc Khí đã duyệt (2026-12-20, bản 2)**: 2 clip `atk_scythe_1` (trúng 0.64 s) và `atk_scythe_2` (trúng 0.36 s),

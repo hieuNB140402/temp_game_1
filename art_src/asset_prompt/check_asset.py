@@ -2,10 +2,10 @@
 
 python -I check_asset.py <image.png> [palette.json] [more images ...]
 
-Spec (measured from Malvok's full.png and Kragor's approved idle):
+Spec (measured from Malvok's full.png):
   - true pixel art: one art pixel = a 16x16 block (8x8 if the image is 1024 wide), on a grid from the top-left corner
   - transparent background
-  - Kragor: the 16 colours of palette_clean_contrast.json; standing height about 113 blocks, soles on block row 119
+  - a palette when one is given (palette.json): at most 16 colours; an Elite stands about 108 blocks tall, soles on block row 118
 Pass marks: at least 85% of opaque pixels equal their block (Malvok's full.png scores 86%), at least 90% of the blocks
 within a small distance of the palette. Anything lower still works, but it needs more clean-up (more rounds).
 """

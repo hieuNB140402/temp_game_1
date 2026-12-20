@@ -1,7 +1,7 @@
 # Bàn giao một nhân vật
 
 Quy trình để làm trọn một nhân vật (hình, trạng thái, chiêu, hiệu ứng, cơ chế, âm thanh) với ít vòng sửa nhất.
-Rút ra từ Malvok (nguồn sạch, ít vòng duyệt) và Kragor (nguồn khác lưới, dò từ GIF, nhiều vòng sửa).
+Rút ra từ Malvok và Veyrath (nguồn sạch, đúng lưới, ít vòng duyệt).
 
 ## 1. Thư mục
 
@@ -39,7 +39,7 @@ Chi tiết và câu lệnh cho AI tạo ảnh: `PROMPT.md`. Tóm tắt:
 - Không vẽ hiệu ứng trong ảnh nhân vật.
 
 Mình kiểm từng file bằng `check_asset.py` trước khi làm. File đạt dưới 85% "pixel nằm đúng ô" thì mình báo bạn tạo lại.
-Tạo lại một ảnh nhanh hơn nhiều so với làm sạch một ảnh lệch lưới (Kragor mất nhiều vòng vì `mẫu.png` chỉ đạt 39%).
+Tạo lại một ảnh nhanh hơn nhiều so với làm sạch một ảnh lệch lưới.
 
 ## 4. Tấm bộ phận
 
@@ -58,14 +58,14 @@ Tạo lại một ảnh nhanh hơn nhiều so với làm sạch một ảnh lệ
 
 ## 6. Mẫu chuyển động và hiệu ứng (`ref/`)
 
-- GIF hoặc video chỉ để mình lấy nhịp, cảm giác và tư thế. Mình không dò khung từ GIF nữa (lý do Kragor bị nhòe).
+- GIF hoặc video chỉ để mình lấy nhịp, cảm giác và tư thế. Mình không dò khung từ GIF (khung dò từ GIF bị nhòe).
 - Kèm một file chữ cùng tên ghi cần lấy gì từ mẫu, vd. `tam_trao.txt`: "lấy nhịp nhát 3 đến trễ; lấy tư thế giơ hai tay; không lấy màu lửa".
 - Hiệu ứng mô tả bằng chữ, kèm mã màu và ảnh mẫu nếu có. Game vẽ hiệu ứng bằng code trên lưới pixel 4 điểm, nên chỉnh rất nhanh. Vòng tròn và trăng khuyết được dùng (luật cũ đã bỏ ngày 2026-12-20).
 
 ## 7. Hồ sơ
 
 Viết theo `MO_TA_MAU.md`. Hồ sơ viết cho game này: trận theo lượt, mỗi nhát đánh có cửa sổ đỡ và né.
-Hồ sơ viết cho game màn ngang thời gian thực (như bản đầu của Kragor) phải đổi lại nhiều chỗ, và mỗi chỗ đổi là một câu hỏi.
+Hồ sơ viết cho game màn ngang thời gian thực phải đổi lại nhiều chỗ, và mỗi chỗ đổi là một câu hỏi.
 
 ## 8. Khi duyệt và góp ý
 

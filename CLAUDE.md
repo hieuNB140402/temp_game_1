@@ -103,19 +103,9 @@ Read before coding:
 
 **Open, in the owner's order:**
 1. **Pixel 3:** install the build and run the bot on it (the phone was not plugged in), and check 30 / 60 fps on the device.
-2. **Kragor, Huyết Trảo Gỉ Sét:** the elite for chapters 2 and 3; Malvok keeps chapter 1.
-   - Approved: the picture (`art_src/enemy_kragor/rig/work/grid/full_clean_128.png`), the turn-based design
-     (`art_src/enemy_kragor/design_turns.md`), the idle and Hàm Xé Rung Trời.
-   - Still to do: the hurt pose, to be redone from the owner's GIF. The owner was unhappy that moves lost detail while the idle
-     stayed sharp.
-   - Then Tam Trảo, Bổ Trực, Huyết Tế, Liên Trảm, stagger, death and sounds, one move at a time.
-   - The demo code is backed up in `art_src/enemy_kragor/demo/kragor_demo24.tgz`. It was made from dd320b2, so merge it three
-     ways (see the README beside it).
-   - Ask the owner for clean assets made to the Malvok spec (`art_src/asset_prompt/PROMPT.md`) rather than rescuing blurry
-     frames.
-3. **A sound of its own for Diêm La Trảm:** it uses the hero's default for now. The other sounds are code-synth placeholders,
+2. **A sound of its own for Diêm La Trảm:** it uses the hero's default for now. The other sounds are code-synth placeholders,
    swapped in with `tools/audio/wire_cues.py` / `wire_enemy_cues.py` when the owner sends real files.
-4. **The other 6 enemies,** including 2 bosses: they wait for the owner's assets.
-5. **The performance phase,** against the approved budgets. The first leads are Home hitches and video memory.
+3. **The other enemies,** 2 bosses among them: they wait for the owner's assets.
+4. **The performance phase,** against the approved budgets. The first leads are Home hitches and video memory.
 
 `docs/TODO.md` has the full list.
