@@ -89,7 +89,7 @@ Read before coding:
   (`art_src/enemy_malvok/`) and Veyrath (`art_src/enemy_veyrath/`: the kit is native 128 grid; skills in `rig/tools/wip/`,
   built with `VEYRATH_EXTRA`; agent brief `art_src/enemy_veyrath/AGENT_BRIEF.md`).
 
-## State on 2026-12-20 (last commit 8163bd8; Veyrath ported, not committed)
+## State on 2026-12-20 (Veyrath committed in dd7df36)
 
 **Done:**
 - The 64 x 64 samurai with all 12 skills, every one approved on its demo (PLAN Task 18.2).
