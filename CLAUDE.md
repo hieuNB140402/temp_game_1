@@ -93,7 +93,7 @@ Read before coding:
   The Gargoyle (`art_src/enemy_gargoyle/`): a 64 grid kit at G 6 (the hero's pixel); the kit's own clips converted by
   `gargoyle_anims.py`, the attacks in `rig/tools/wip/attacks.py` (`GARGOYLE_EXTRA`).
 
-## State on 2026-12-20 (Vaelor committed in 0633ae3; Gargoyle ported, not committed)
+## State on 2026-12-20 (Gargoyle committed in c66aac4)
 
 **Done:**
 - The 64 x 64 samurai with all 12 skills, every one approved on its demo (PLAN Task 18.2).
