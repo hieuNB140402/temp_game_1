@@ -1,0 +1,67 @@
+{
+ "frames": [
+  {
+   "filename": "slash_arc_pink 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 64,
+    "h": 64
+   },
+   "duration": 56
+  },
+  {
+   "filename": "slash_arc_pink 1",
+   "frame": {
+    "x": 64,
+    "y": 0,
+    "w": 64,
+    "h": 64
+   },
+   "duration": 56
+  },
+  {
+   "filename": "slash_arc_pink 2",
+   "frame": {
+    "x": 128,
+    "y": 0,
+    "w": 64,
+    "h": 64
+   },
+   "duration": 56
+  },
+  {
+   "filename": "slash_arc_pink 3",
+   "frame": {
+    "x": 192,
+    "y": 0,
+    "w": 64,
+    "h": 64
+   },
+   "duration": 56
+  },
+  {
+   "filename": "slash_arc_pink 4",
+   "frame": {
+    "x": 256,
+    "y": 0,
+    "w": 64,
+    "h": 64
+   },
+   "duration": 56
+  }
+ ],
+ "meta": {
+  "image": "sheet.png",
+  "size": {
+   "w": 320,
+   "h": 64
+  },
+  "loop": false,
+  "pivot": [
+   30.7,
+   32.0
+  ],
+  "additive": false
+ }
+}

@@ -52,13 +52,17 @@ func ids_of(list: Array) -> Array[String]:
 func test_waves() -> void:
 	fresh_save()
 	chk("boss waves every 5: Choir, Warden, Choir", SurvivalRun.is_boss_wave(5) and not SurvivalRun.is_boss_wave(4) and SurvivalRun.main_of(5) == "enemy_choir_inquisitor" and SurvivalRun.main_of(10) == "enemy_cathedral_warden" and SurvivalRun.main_of(15) == "enemy_choir_inquisitor")
-	chk("Malvok on the other waves", SurvivalRun.main_of(1) == "enemy_malvok" and SurvivalRun.main_of(7) == "enemy_malvok")
+	var picks: Dictionary = {}
+	for s: int in range(1, 40): picks[SurvivalRun.main_of(7, s)] = true
+	chk("Malvok or Veyrath on the other waves, the same for a run's seed", picks.keys().all(func(e: Variant) -> bool: return str(e) in ["enemy_malvok", "enemy_veyrath"])
+			and picks.size() == 2 and SurvivalRun.main_of(1, 123) == SurvivalRun.main_of(1, 123))
 	var g: Dictionary = SurvivalRun.cfg()["growth"] as Dictionary
 	chk("strength grows per wave", is_equal_approx(SurvivalRun.growth(1), 1.0) and is_equal_approx(SurvivalRun.growth(11), 1.0 + 10.0 * float(g["perWave"])))
 	chk("... with no ceiling at cap 0, up to one otherwise", SurvivalRun.growth(200) > SurvivalRun.growth(100) if float(g["cap"]) <= 0.0 else is_equal_approx(SurvivalRun.growth(200), float(g["cap"])))
 	var r := SurvivalRun.new(77)
 	var n: Dictionary = r.node()
-	chk("a wave: one enemy, Malvok as an Elite", str(n["enemyId"]) == "enemy_malvok" and str(n["role"]) == "ELITE" and not n.has("squad"))
+	chk("a wave: one enemy, Malvok or Veyrath as an Elite", str(n["enemyId"]) == SurvivalRun.main_of(1, r.seed_base) and str(n["enemyId"]) in ["enemy_malvok", "enemy_veyrath"]
+			and str(n["role"]) == "ELITE" and not n.has("squad"))
 	chk("affixes: one from wave 1, two from 5, three from 10", SurvivalRun.affix_count(1) == 1 and SurvivalRun.affix_count(4) == 1 and SurvivalRun.affix_count(5) == 2 and SurvivalRun.affix_count(9) == 2 and SurvivalRun.affix_count(10) == 3 and SurvivalRun.affix_count(60) == 3)
 	var a1: Array = n["affixes"] as Array
 	chk("wave 1: one affix, in full", a1.size() == 1 and not affix(ids_of(a1)[0]).is_empty() and (a1[0] as Dictionary).has("desc"))

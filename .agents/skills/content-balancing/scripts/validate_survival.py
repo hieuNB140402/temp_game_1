@@ -31,8 +31,9 @@ def validate_survival(doc: Dict[str, Any], icons: set, enemy_ids: set, data_dir:
         errors.append("[modes] missing the 'survival' block")
         return
     ctx = "[modes.survival]"
-    if sv.get("main") not in enemy_ids:
-        errors.append(f"{ctx} main '{sv.get('main')}' is not in enemies.json")
+    mains = sv.get("mains", [sv.get("main")])   # SurvivalRun.main_of draws one for each plain wave
+    if not isinstance(mains, list) or not mains or any(m not in enemy_ids for m in mains):
+        errors.append(f"{ctx} mains must list enemies of enemies.json")
     bosses = sv.get("bosses")
     if not isinstance(bosses, list) or not bosses or any(b not in enemy_ids for b in bosses):
         errors.append(f"{ctx} bosses must list enemies of enemies.json")

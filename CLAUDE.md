@@ -7,7 +7,7 @@ Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
   encryption, safe area). It also says which spec in `docs/ai_specs/` to read for each feature.
 - `.claude/rules/scene-files.md`: before hand-editing `.tscn`, `.tres`, `.uid`, `project.godot` or `export_presets.cfg`.
-- `PLAN.md`: every task done so far, with its DoD (the latest is Task 18.2).
+- `PLAN.md`: every task done so far, with its DoD (the latest is Task 18.3).
 - `docs/TODO.md`: what is still open, in Vietnamese.
 
 ## Working with the owner
@@ -23,8 +23,9 @@ Read before coding:
   - Several skills can run in parallel, one sub-agent per skill, each in its own game copy (brief:
     `art_src/hero_samurai64/AGENT_BRIEF.md`).
   - Merge each agent's patch three ways (`git merge-file -p <current> <base> <agent>`), never by copying files over.
-- **No circular VFX:** no rings, halos, domes, ground ellipses or round blooms. Use streaks, flares, slashes, flame tongues,
-  embers, cracks and shards. The owner's crescent for Diêm La Trảm is the one exception.
+- **Circles and crescents are allowed (2026-12-20):** the owner lifted the old "no circular VFX" rule. Rings, shockwaves,
+  halos and crescents may be used (Veyrath's kit has them). The effects redrawn without them under the old rule stay as approved;
+  change them only when asked.
 - **Numbers need approval:** any new balance number comes from a sim, and the owner sees it before it lands. Never loosen the
   perf budgets in `tests/autoplay/perf_budget.json`; they are targets.
 - **Git:**
@@ -41,6 +42,9 @@ Read before coding:
   - After changing real-project files, tell the owner to use "Reload from disk".
   - Run headless tests in a copy (`rsync -a --exclude .git --exclude .godot --exclude build --exclude art_src`) when the editor
     is open, so its `.godot/` cache is not touched.
+  - In that copy, change `config/name` in `project.godot` (for example "Blade Pulse Verify"): `user://` follows the project name,
+    so otherwise the copy's tests and bot share the real game's save folder and their logs push out the owner's game logs
+    (Godot keeps only 5).
 - **Every Godot run goes through a memory cap:** `timeout <s> systemd-run --user --scope -q -p MemoryMax=3G -p MemorySwapMax=0 <cmd>`.
   Sim loops must `await process_frame` once per fight, or memory piles up.
 - **Captures:** a windowed run hangs while the desktop is locked. Use Xvfb with software Vulkan:
@@ -82,13 +86,16 @@ Read before coding:
   - Timing is in `data/skills.json` (`impactMs`, `stayMs`, `executeStayMs`).
   - Spec 05 explains the fields.
 - **Enemy rigs:** each enemy is built on its own skeleton from the owner's full pose, parts sheet and design doc, like Malvok
-  (`art_src/enemy_malvok/`).
+  (`art_src/enemy_malvok/`) and Veyrath (`art_src/enemy_veyrath/`: the kit is native 128 grid; skills in `rig/tools/wip/`,
+  built with `VEYRATH_EXTRA`; agent brief `art_src/enemy_veyrath/AGENT_BRIEF.md`).
 
-## State on 2026-12-20 (last commit 1459331)
+## State on 2026-12-20 (last commit 8163bd8; Veyrath ported, not committed)
 
 **Done:**
 - The 64 x 64 samurai with all 12 skills, every one approved on its demo (PLAN Task 18.2).
 - Malvok, the elite: rig, 7 moves, AI, 2 passives, temporary sounds.
+- Veyrath, Malvok's equal: from 1-6 on each elite node draws Malvok or Veyrath (`enemyPool`), and he is in the modes' elite pools; rig,
+  7 skills, Tử Khí and his statuses, temporary sounds (PLAN Task 18.3).
 - Relics and all 7 endgame modes.
 - The 30 / 60 fps setting.
 - All suites pass, and the desktop bot is clean.

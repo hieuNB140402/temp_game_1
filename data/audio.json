@@ -474,6 +474,402 @@
       "volumeDb": -7.0,
       "delayMs": 0,
       "pitchVariance": 0.05
+    },
+    "veyrath_scythe_draw": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/scythe_draw.wav",
+      "volumeDb": -6.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "veyrath_scythe_cut": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/scythe_cut.wav",
+      "volumeDb": -2.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "veyrath_scythe_bite": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/scythe_bite.wav",
+      "volumeDb": -8.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_scythe_hook": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/scythe_hook.wav",
+      "volumeDb": -2.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "veyrath_miasma_mark": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/miasma_mark.wav",
+      "volumeDb": -6.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_stagger_groan": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/stagger_groan.wav",
+      "volumeDb": -4.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "veyrath_death_wail": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/death_wail.wav",
+      "volumeDb": -3.0,
+      "delayMs": 0,
+      "pitchVariance": 0.02
+    },
+    "veyrath_death_ash": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/death_ash.wav",
+      "volumeDb": -7.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "veyrath_rend_coil": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/rend_coil.wav",
+      "volumeDb": -6.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "veyrath_rend_claw": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/rend_claw.wav",
+      "volumeDb": -2.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_rend_spin": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/rend_spin.wav",
+      "volumeDb": -2.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "veyrath_rend_rise": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/rend_rise.wav",
+      "volumeDb": -6.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "veyrath_rend_slam": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/rend_slam.wav",
+      "volumeDb": -1.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "veyrath_rend_bleed": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/rend_bleed.wav",
+      "volumeDb": -6.0,
+      "delayMs": 0,
+      "pitchVariance": 0.06
+    },
+    "veyrath_rend_daze": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/rend_daze.wav",
+      "volumeDb": -6.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "veyrath_rend_burst": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/rend_burst.wav",
+      "volumeDb": -4.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "veyrath_rend_armor": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/rend_armor.wav",
+      "volumeDb": -5.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_gale_spread": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/gale_spread.wav",
+      "volumeDb": -6.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "veyrath_gale_gust": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/gale_gust.wav",
+      "volumeDb": -2.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "veyrath_gale_vortex": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/gale_vortex.wav",
+      "volumeDb": -3.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "veyrath_gale_takeoff": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/gale_takeoff.wav",
+      "volumeDb": -7.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "veyrath_gale_dive": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/gale_dive.wav",
+      "volumeDb": -2.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "veyrath_gale_impact": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/gale_impact.wav",
+      "volumeDb": -5.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_gale_blind": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/gale_blind.wav",
+      "volumeDb": -6.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_gale_torn": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/gale_torn.wav",
+      "volumeDb": -5.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "veyrath_souleye_charge": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/souleye_charge.wav",
+      "volumeDb": -5.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "veyrath_souleye_beam": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/souleye_beam.wav",
+      "volumeDb": -3.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "veyrath_souleye_gem": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/souleye_gem.wav",
+      "volumeDb": -7.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "veyrath_souleye_chain_throw": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/souleye_chain_throw.wav",
+      "volumeDb": -3.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "veyrath_souleye_burst": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/souleye_burst.wav",
+      "volumeDb": -2.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "veyrath_souleye_bind": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/souleye_bind.wav",
+      "volumeDb": -5.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "veyrath_souleye_break": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/souleye_break.wav",
+      "volumeDb": -4.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "veyrath_souleye_drain": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/souleye_drain.wav",
+      "volumeDb": -5.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "veyrath_souleye_heal_block": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/souleye_heal_block.wav",
+      "volumeDb": -7.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "veyrath_souleye_weaken": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/souleye_weaken.wav",
+      "volumeDb": -7.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "veyrath_frenzy_twirl": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/frenzy_twirl.wav",
+      "volumeDb": -5.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "veyrath_frenzy_thrust": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/frenzy_thrust.wav",
+      "volumeDb": -3.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "veyrath_frenzy_hook": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/frenzy_hook.wav",
+      "volumeDb": -3.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "veyrath_frenzy_spin": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/frenzy_spin.wav",
+      "volumeDb": -3.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "veyrath_frenzy_hip": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/frenzy_hip.wav",
+      "volumeDb": -3.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "veyrath_frenzy_leap": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/frenzy_leap.wav",
+      "volumeDb": -6.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "veyrath_frenzy_cleave": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/frenzy_cleave.wav",
+      "volumeDb": -1.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "veyrath_frenzy_shield": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/frenzy_shield.wav",
+      "volumeDb": -5.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "veyrath_frenzy_absorb": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/frenzy_absorb.wav",
+      "volumeDb": -6.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "veyrath_frenzy_break": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/frenzy_break.wav",
+      "volumeDb": -4.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "veyrath_frenzy_rend": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/frenzy_rend.wav",
+      "volumeDb": -6.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "veyrath_grave_rise": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/grave_rise.wav",
+      "volumeDb": -5.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "veyrath_grave_mist": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/grave_mist.wav",
+      "volumeDb": -3.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "veyrath_grave_tell": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/grave_tell.wav",
+      "volumeDb": -6.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_grave_spike": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/grave_spike.wav",
+      "volumeDb": -2.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "veyrath_grave_spikes_big": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/grave_spikes_big.wav",
+      "volumeDb": -1.5,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "veyrath_grave_buffs": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/grave_buffs.wav",
+      "volumeDb": -6.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "veyrath_grave_land": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/grave_land.wav",
+      "volumeDb": -6.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_grave_sweep": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/grave_sweep.wav",
+      "volumeDb": -2.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "veyrath_nightfall_roar": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/nightfall_roar.wav",
+      "volumeDb": -3.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "veyrath_nightfall_heart": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/nightfall_heart.wav",
+      "volumeDb": -4.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "veyrath_nightfall_gem": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/nightfall_gem.wav",
+      "volumeDb": -2.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "veyrath_nightfall_glide": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/nightfall_glide.wav",
+      "volumeDb": -7.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "veyrath_nightfall_cut": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/nightfall_cut.wav",
+      "volumeDb": -2.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "veyrath_nightfall_xcut": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/nightfall_xcut.wav",
+      "volumeDb": -2.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "veyrath_nightfall_wings": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/nightfall_wings.wav",
+      "volumeDb": -3.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "veyrath_nightfall_hook": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/nightfall_hook.wav",
+      "volumeDb": -2.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "veyrath_nightfall_rise": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/nightfall_rise.wav",
+      "volumeDb": -6.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "veyrath_nightfall_sky": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/nightfall_sky.wav",
+      "volumeDb": -1.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "veyrath_nightfall_drain": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/nightfall_drain.wav",
+      "volumeDb": -9.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "veyrath_nightfall_fear": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/nightfall_fear.wav",
+      "volumeDb": -5.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
     }
   },
   "defaults": {
@@ -1041,6 +1437,480 @@
           "layers": [
             {
               "key": "malvok_carapace_glance",
+              "delayMs": 0
+            }
+          ]
+        }
+      }
+    },
+    "enemy_veyrath": {
+      "clips": {
+        "atk_scythe_1": {
+          "layers": [
+            {
+              "key": "veyrath_scythe_draw",
+              "delayMs": 120
+            },
+            {
+              "key": "veyrath_scythe_cut",
+              "delayMs": 470
+            },
+            {
+              "key": "veyrath_scythe_bite",
+              "delayMs": 700
+            }
+          ]
+        },
+        "atk_scythe_2": {
+          "layers": [
+            {
+              "key": "veyrath_scythe_hook",
+              "delayMs": 0
+            }
+          ]
+        },
+        "defeated": {
+          "layers": [
+            {
+              "key": "veyrath_death_wail",
+              "delayMs": 80
+            },
+            {
+              "key": "veyrath_death_ash",
+              "delayMs": 1880
+            }
+          ]
+        },
+        "atk_rend_1": {
+          "layers": [
+            {
+              "key": "veyrath_rend_coil",
+              "delayMs": 60
+            },
+            {
+              "key": "veyrath_rend_claw",
+              "delayMs": 560
+            }
+          ]
+        },
+        "atk_rend_2": {
+          "layers": [
+            {
+              "key": "veyrath_rend_spin",
+              "delayMs": 300
+            }
+          ]
+        },
+        "atk_rend_3": {
+          "layers": [
+            {
+              "key": "veyrath_rend_rise",
+              "delayMs": 20
+            },
+            {
+              "key": "veyrath_rend_slam",
+              "delayMs": 490
+            }
+          ]
+        },
+        "atk_gale_1": {
+          "layers": [
+            {
+              "key": "veyrath_gale_spread",
+              "delayMs": 0
+            },
+            {
+              "key": "veyrath_gale_gust",
+              "delayMs": 640
+            }
+          ]
+        },
+        "atk_gale_2": {
+          "layers": [
+            {
+              "key": "veyrath_gale_vortex",
+              "delayMs": 240
+            },
+            {
+              "key": "veyrath_gale_takeoff",
+              "delayMs": 760
+            }
+          ]
+        },
+        "atk_gale_3": {
+          "layers": [
+            {
+              "key": "veyrath_gale_dive",
+              "delayMs": 420
+            },
+            {
+              "key": "veyrath_gale_impact",
+              "delayMs": 780
+            }
+          ]
+        },
+        "atk_souleye_1": {
+          "layers": [
+            {
+              "key": "veyrath_souleye_charge",
+              "delayMs": 80
+            },
+            {
+              "key": "veyrath_souleye_beam",
+              "delayMs": 610
+            }
+          ]
+        },
+        "atk_souleye_2": {
+          "layers": [
+            {
+              "key": "veyrath_souleye_beam",
+              "delayMs": 350
+            }
+          ]
+        },
+        "atk_souleye_3": {
+          "layers": [
+            {
+              "key": "veyrath_souleye_gem",
+              "delayMs": 260
+            },
+            {
+              "key": "veyrath_souleye_chain_throw",
+              "delayMs": 480
+            }
+          ]
+        },
+        "atk_souleye_4": {
+          "layers": [
+            {
+              "key": "veyrath_souleye_gem",
+              "delayMs": 300
+            },
+            {
+              "key": "veyrath_souleye_burst",
+              "delayMs": 540
+            }
+          ]
+        },
+        "atk_frenzy_1": {
+          "layers": [
+            {
+              "key": "veyrath_frenzy_twirl",
+              "delayMs": 80
+            },
+            {
+              "key": "veyrath_frenzy_thrust",
+              "delayMs": 590
+            }
+          ]
+        },
+        "atk_frenzy_2": {
+          "layers": [
+            {
+              "key": "veyrath_frenzy_hook",
+              "delayMs": 250
+            }
+          ]
+        },
+        "atk_frenzy_3": {
+          "layers": [
+            {
+              "key": "veyrath_frenzy_spin",
+              "delayMs": 300
+            }
+          ]
+        },
+        "atk_frenzy_4": {
+          "layers": [
+            {
+              "key": "veyrath_frenzy_hip",
+              "delayMs": 270
+            }
+          ]
+        },
+        "atk_frenzy_5": {
+          "layers": [
+            {
+              "key": "veyrath_frenzy_leap",
+              "delayMs": 330
+            },
+            {
+              "key": "veyrath_frenzy_cleave",
+              "delayMs": 720
+            }
+          ]
+        },
+        "atk_grave_1": {
+          "layers": [
+            {
+              "key": "veyrath_grave_rise",
+              "delayMs": 180
+            },
+            {
+              "key": "veyrath_grave_mist",
+              "delayMs": 720
+            }
+          ]
+        },
+        "atk_grave_2": {
+          "layers": [
+            {
+              "key": "veyrath_grave_tell",
+              "delayMs": 80
+            },
+            {
+              "key": "veyrath_grave_spike",
+              "delayMs": 600
+            }
+          ]
+        },
+        "atk_grave_3": {
+          "layers": [
+            {
+              "key": "veyrath_grave_tell",
+              "delayMs": 100
+            },
+            {
+              "key": "veyrath_grave_spikes_big",
+              "delayMs": 620
+            }
+          ]
+        },
+        "atk_grave_4": {
+          "layers": [
+            {
+              "key": "veyrath_grave_land",
+              "delayMs": 230
+            },
+            {
+              "key": "veyrath_grave_sweep",
+              "delayMs": 740
+            }
+          ]
+        },
+        "atk_nightfall_1": {
+          "layers": [
+            {
+              "key": "veyrath_nightfall_roar",
+              "delayMs": 280
+            },
+            {
+              "key": "veyrath_nightfall_heart",
+              "delayMs": 690
+            },
+            {
+              "key": "veyrath_nightfall_gem",
+              "delayMs": 1130
+            }
+          ]
+        },
+        "atk_nightfall_2": {
+          "layers": [
+            {
+              "key": "veyrath_nightfall_glide",
+              "delayMs": 40
+            },
+            {
+              "key": "veyrath_nightfall_cut",
+              "delayMs": 200
+            }
+          ]
+        },
+        "atk_nightfall_3": {
+          "layers": [
+            {
+              "key": "veyrath_nightfall_xcut",
+              "delayMs": 210
+            }
+          ]
+        },
+        "atk_nightfall_4": {
+          "layers": [
+            {
+              "key": "veyrath_nightfall_wings",
+              "delayMs": 0
+            }
+          ]
+        },
+        "atk_nightfall_5": {
+          "layers": [
+            {
+              "key": "veyrath_nightfall_hook",
+              "delayMs": 140
+            }
+          ]
+        },
+        "atk_nightfall_6": {
+          "layers": [
+            {
+              "key": "veyrath_nightfall_rise",
+              "delayMs": 0
+            },
+            {
+              "key": "veyrath_nightfall_sky",
+              "delayMs": 700
+            }
+          ]
+        }
+      },
+      "events": {
+        "miasma": {
+          "layers": [
+            {
+              "key": "veyrath_miasma_mark",
+              "delayMs": 0
+            }
+          ]
+        },
+        "staggered": {
+          "layers": [
+            {
+              "key": "veyrath_stagger_groan",
+              "delayMs": 0
+            }
+          ]
+        },
+        "bleed": {
+          "layers": [
+            {
+              "key": "veyrath_rend_bleed",
+              "delayMs": 0
+            }
+          ]
+        },
+        "daze": {
+          "layers": [
+            {
+              "key": "veyrath_rend_daze",
+              "delayMs": 0
+            }
+          ]
+        },
+        "bleedBurst": {
+          "layers": [
+            {
+              "key": "veyrath_rend_burst",
+              "delayMs": 0
+            }
+          ]
+        },
+        "armorBreak": {
+          "layers": [
+            {
+              "key": "veyrath_rend_armor",
+              "delayMs": 0
+            }
+          ]
+        },
+        "blind": {
+          "layers": [
+            {
+              "key": "veyrath_gale_blind",
+              "delayMs": 0
+            }
+          ]
+        },
+        "buffTorn": {
+          "layers": [
+            {
+              "key": "veyrath_gale_torn",
+              "delayMs": 0
+            }
+          ]
+        },
+        "souleyeBind": {
+          "layers": [
+            {
+              "key": "veyrath_souleye_bind",
+              "delayMs": 0
+            }
+          ]
+        },
+        "souleyeBreak": {
+          "layers": [
+            {
+              "key": "veyrath_souleye_break",
+              "delayMs": 0
+            }
+          ]
+        },
+        "souleyeDrain": {
+          "layers": [
+            {
+              "key": "veyrath_souleye_drain",
+              "delayMs": 0
+            }
+          ]
+        },
+        "souleyeHealBlock": {
+          "layers": [
+            {
+              "key": "veyrath_souleye_heal_block",
+              "delayMs": 0
+            }
+          ]
+        },
+        "souleyeWeaken": {
+          "layers": [
+            {
+              "key": "veyrath_souleye_weaken",
+              "delayMs": 0
+            }
+          ]
+        },
+        "frenzyShield": {
+          "layers": [
+            {
+              "key": "veyrath_frenzy_shield",
+              "delayMs": 0
+            }
+          ]
+        },
+        "frenzyAbsorb": {
+          "layers": [
+            {
+              "key": "veyrath_frenzy_absorb",
+              "delayMs": 0
+            }
+          ]
+        },
+        "frenzyBreak": {
+          "layers": [
+            {
+              "key": "veyrath_frenzy_break",
+              "delayMs": 0
+            }
+          ]
+        },
+        "frenzyRend": {
+          "layers": [
+            {
+              "key": "veyrath_frenzy_rend",
+              "delayMs": 0
+            }
+          ]
+        },
+        "graveBuffs": {
+          "layers": [
+            {
+              "key": "veyrath_grave_buffs",
+              "delayMs": 0
+            }
+          ]
+        },
+        "nightfallDrain": {
+          "layers": [
+            {
+              "key": "veyrath_nightfall_drain",
+              "delayMs": 0
+            }
+          ]
+        },
+        "nightfallFear": {
+          "layers": [
+            {
+              "key": "veyrath_nightfall_fear",
               "delayMs": 0
             }
           ]

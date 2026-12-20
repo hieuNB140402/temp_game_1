@@ -269,7 +269,7 @@ static func resolve_skill_hit(
 
 
 static func resolve_enemy_hit(enemy_data: Dictionary, hit: Dictionary, player_stats: Dictionary, player_hp: int, atk_scale: float = 1.0) -> Dictionary:
-	var dmg: int = calculate_damage(float(enemy_data.get("baseStats", {}).get("attack", 20)) * maxf(0.1, atk_scale), float(hit.get("damageMultiplier", 1.0)), float(player_stats["defense"]))
+	var dmg: int = calculate_damage(float(enemy_data.get("baseStats", {}).get("attack", 20)) * maxf(0.1, atk_scale), float(hit.get("damageMultiplier", 1.0)), float(player_stats["defense"]), float(hit.get("ignoreDefRatio", 0.0)))   # Veyrath: Đêm Tàn's finisher on a hero under 30%
 	if hit.has("maxHpPct"): dmg = maxi(1, ceili(float(player_stats.get("maxHp", 100)) * float(hit["maxHpPct"])))   # a trap: a share of Max HP, armour or not
 	var eff: Variant = hit.get("statusEffect", null)
 	return {"damage": dmg, "hp": maxi(0, player_hp - dmg), "status": (eff as Dictionary).duplicate() if typeof(eff) == TYPE_DICTIONARY else {}}

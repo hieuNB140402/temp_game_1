@@ -1,0 +1,67 @@
+{
+ "frames": [
+  {
+   "filename": "tail_whip_slam 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 64,
+    "h": 48
+   },
+   "duration": 71
+  },
+  {
+   "filename": "tail_whip_slam 1",
+   "frame": {
+    "x": 64,
+    "y": 0,
+    "w": 64,
+    "h": 48
+   },
+   "duration": 71
+  },
+  {
+   "filename": "tail_whip_slam 2",
+   "frame": {
+    "x": 128,
+    "y": 0,
+    "w": 64,
+    "h": 48
+   },
+   "duration": 71
+  },
+  {
+   "filename": "tail_whip_slam 3",
+   "frame": {
+    "x": 192,
+    "y": 0,
+    "w": 64,
+    "h": 48
+   },
+   "duration": 71
+  },
+  {
+   "filename": "tail_whip_slam 4",
+   "frame": {
+    "x": 256,
+    "y": 0,
+    "w": 64,
+    "h": 48
+   },
+   "duration": 71
+  }
+ ],
+ "meta": {
+  "image": "sheet.png",
+  "size": {
+   "w": 320,
+   "h": 48
+  },
+  "loop": false,
+  "pivot": [
+   32.0,
+   39.4
+  ],
+  "additive": true
+ }
+}

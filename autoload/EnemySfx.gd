@@ -3,12 +3,19 @@ extends Node
 ## An enemy's own sounds (data/audio.json "enemies", read by SfxBank.enemy_layers), a child of AudioManager that plays them through its play_key:
 ## - a rig clip's timeline as the clip starts (EventBus.enemy_clip_started). Delays are clip time: divided by the clip's speed (Frenzy), and the
 ##   timers follow the game's time scale (hit-stop) and stop while the game is paused, so the sounds stay on the clip's frames;
-## - the enemy's battle events: its passives (EnemyPassives: bleed, rust, rustHeal, carapaceOn, carapaceHit) and a stagger (staggered).
+## - the enemy's battle events: its passives (EnemyPassives: bleed, rust, rustHeal, carapaceOn, carapaceHit; Veyrath's miasma) and a stagger (staggered).
 ## A clip heard again within REPEAT_SEC stays quiet (a combo's quick hits each set the hurt pose). The death clip drops the layers still
 ## waiting (a combo cut short); so do a new fight and the hero's fall.
 
 const REPEAT_SEC: float = 0.35
-const PASSIVE_EVENTS: Dictionary = {"bleed": "bleed", "rust": "rust", "rust_heal": "rustHeal", "carapace_hit": "carapaceHit"}
+const PASSIVE_EVENTS: Dictionary = {"bleed": "bleed", "rust": "rust", "rust_heal": "rustHeal", "carapace_hit": "carapaceHit", "miasma": "miasma",
+	"rend_bleed": "bleed", "rend_daze": "daze", "rend_daze_drain": "daze", "rend_burst": "bleedBurst", "rend_armor": "armorBreak",   # Veyrath: VeyrathRend
+	"blind": "blind", "buff_torn": "buffTorn",   # VeyrathGale
+	"souleye_bind": "souleyeBind", "souleye_break": "souleyeBreak", "souleye_drain": "souleyeDrain", "souleye_heal_block": "souleyeHealBlock",
+	"souleye_weaken": "souleyeWeaken",   # VeyrathSoulEye
+	"frenzy_shield": "frenzyShield", "frenzy_absorb": "frenzyAbsorb", "frenzy_break": "frenzyBreak", "frenzy_rend": "frenzyRend",   # VeyrathFrenzy
+	"grave_buffs": "graveBuffs",   # VeyrathGrave
+	"nightfall_drain": "nightfallDrain", "nightfall_fear": "nightfallFear"}   # VeyrathNightfall
 
 var play: Callable   # AudioManager.play_key(key, extra_delay, extra_db)
 var enemy_id: String = ""   # the enemy whose clips were heard last: its events are looked up under it

@@ -10,7 +10,7 @@ of the game, record a demo, and report. Several agents work at the same time on 
 - **Big, flashy effects** ("hoành tráng"): they asked to double the size of the sword-qi X and of the opened cut. Err on big.
 - **Pixel art on the samurai's grid only**: every effect pixel is 4.963 pt (FxFlip / FxLayers `px` 4.963), binary alpha, hard edges.
   No soft glow, no blur, no additive soft particles, no smooth gradients. The owner hates anything blurred ("nhòe").
-- **No circular VFX**: no rings, halos, domes, circular shockwaves. Use flares, streaks, flame tongues, cracks, slashes, shards.
+- **Circles and crescents are allowed** since 2026-12-20 (the owner lifted the old rule). Keep the approved effects as they are.
 - Each effect must mean what the skill does (no decorative spikes or shapes).
 - Fire that looks real: tall tongues, wide white-hot root, wavering red tips that tear off and rise (see `ground()` in `fx/make_rush_fx.py`).
 - Motion: strong anticipation, a straight arm on draws, the blade never through the floor, the direction of the slash matches its effect

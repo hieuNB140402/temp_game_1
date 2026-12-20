@@ -132,7 +132,7 @@ func submit_defense_tap(action: String) -> Dictionary:
 		PlayerActionResolver.on_parry(self, outcome)
 	elif outcome == "PERFECT_DODGE" or outcome == "DODGE":
 		if bool(hit.get("canParry", true)): all_hits_parried = false
-		if outcome == "PERFECT_DODGE": _set_player_ap(player_ap + 1); relics.on_dodge(self)
+		if outcome == "PERFECT_DODGE": _set_player_ap(player_ap + 1); relics.on_dodge(self); VeyrathSoulEye.on_perfect_dodge(self, hit)   # the soul chain dodged: the combo ends
 		bus.emit_signal("defense_resolved", outcome, 0)
 	else: _apply_enemy_hit_to_player(hit)
 	_advance_enemy_hit_or_finish()
@@ -233,7 +233,7 @@ func _resolve_skill_against_enemy(skill_in: Dictionary, extra_ap: int) -> void: 
 
 func _apply_enemy_hit_to_player(hit: Dictionary) -> void:
 	all_hits_parried = false; mech.on_defense(self, "HIT")
-	var res: Dictionary = CombatFormula.resolve_enemy_hit(enemy_data, hit, player_stats, player_hp, enemy_atk_scale * affixes.atk_mult)
+	var res: Dictionary = CombatFormula.resolve_enemy_hit(enemy_data, passives.shape_hit(self, hit), player_stats, player_hp, enemy_atk_scale * affixes.atk_mult)
 	if karma != null: res = karma.modify_incoming(res, player_hp)
 	player_hp = int(res["hp"])
 	if not (res["status"] as Dictionary).is_empty(): (_statuses["player"] as Array).append(res["status"])

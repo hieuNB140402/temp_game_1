@@ -1,0 +1,655 @@
+{
+  "character": {
+    "id": "veyrath",
+    "name": "Veyrath — Sứ Giả Hắc Dực",
+    "title": "Người Gặt Của Vực Sâu (The Abyssal Reaper)",
+    "race": "Ác linh Cổ hài / Hắc Dực Quỷ (Skeletal Fiend)",
+    "role": "Tinh anh / Trùm giữa màn (Elite / Mid-Boss)",
+    "archetype": "Multi-hit rushdown, attrition, debuff stacking & lifesteal",
+    "lore_summary": "Từng là kẻ gác đài thiên văn cổ của vương quốc tro tàn. Khi vết nứt Hư Không nuốt chửng tháp canh, đôi cánh hộ vệ hóa thành màng da quỷ nát vụn, đôi mắt dõi tinh tú hóa thành hai đốm lửa tím lạnh lẽo. Veyrath tự rèn lưỡi hái đầy gai nạm viên ngọc đỏ giam giữ hơi thở cuối cùng của vị chỉ huy cũ để thu gom phần sinh khí sót lại tại biên giới tử địa.",
+    "visual_identity": {
+      "head_eyes": "Sọ xương sắc cạnh, sừng cong sẫm màu, răng nanh lởm chởm, hốc mắt rực tím",
+      "body_limbs": "Da xám tím nứt nẻ, tay vuốt xương, chân ác thú gập ngược, đuôi gai dài",
+      "wings": "Cánh dơi khổng lồ nâu tím rách tươm có lỗ thủng & xương nhọn hai bên",
+      "armor": "Giáp vai/cẳng tay/đùi/xà cạp tối màu rỉ sét đính gai đồng, khóa sọ & khố rách",
+      "weapon": "Lưỡi hái hắc thiết có gai ngược dọc cán, ngọc đỏ thẫm rỉ sương tím hồng"
+    },
+    "rig_grid": {
+      "w": 128,
+      "h": 128
+    },
+    "facing": "left"
+  },
+  "core_mechanic": {
+    "id": "tu_khi",
+    "name": "Tử Khí",
+    "max_stacks": 5,
+    "dark_res_shred_per_stack": 0.06,
+    "dark_dmg_taken_bonus_per_stack": 0.08,
+    "ultimate_detonate_bonus_per_stack": 0.25,
+    "description": "Ấn ký cộng dồn tối đa 5 tầng trên mục tiêu; giảm kháng Hắc Ám, tăng sát thương Hắc Ám nhận vào và được tiêu thụ để khuếch đại bùng nổ ở hit 6 tuyệt kỹ Đêm Tàn Cánh Rách."
+  },
+  "status_effects": {
+    "tu_khi": {
+      "name": "Tử Khí",
+      "type": "stack_debuff",
+      "max_stacks": 5,
+      "duration_turns": 4,
+      "desc": "Giảm kháng Hắc Ám; làm nhiên liệu nổ cho Tuyệt Kỹ."
+    },
+    "chay_mau": {
+      "name": "Chảy Máu",
+      "type": "dot",
+      "duration_turns": 2,
+      "desc": "Sát thương duy trì theo lượt/giây; có thể kích nổ ở Skill 2 Hit 3."
+    },
+    "lao_dao": {
+      "name": "Lao Đảo",
+      "type": "control",
+      "duration_turns": 1,
+      "desc": "Làm chậm nhịp hành động / giảm tốc độ."
+    },
+    "pha_giap": {
+      "name": "Phá Giáp",
+      "type": "debuff",
+      "duration_turns": 2,
+      "armor_reduction": 0.25,
+      "desc": "Giảm phòng thủ vật lý trong 2 lượt."
+    },
+    "mu_mo": {
+      "name": "Mù Mờ",
+      "type": "debuff",
+      "duration_turns": 1,
+      "accuracy_reduction": 0.2,
+      "desc": "Giảm nhẹ độ chính xác đòn kế tiếp."
+    },
+    "cam_hoi_phuc": {
+      "name": "Cấm Hồi Phục",
+      "type": "debuff",
+      "duration_turns": 2,
+      "heal_reduction": 0.85,
+      "desc": "Giảm mạnh hoặc chặn hiệu quả hồi máu."
+    },
+    "suy_yeu": {
+      "name": "Suy Yếu",
+      "type": "debuff",
+      "duration_turns": 2,
+      "atk_reduction": 0.2,
+      "desc": "Giảm sát thương đầu ra."
+    },
+    "te_liet": {
+      "name": "Tê Liệt / Chậm",
+      "type": "control",
+      "duration_turns": 1,
+      "desc": "Chậm hành động hoặc khựng nhịp ngắn."
+    },
+    "xe_giap": {
+      "name": "Xé Giáp",
+      "type": "hit_modifier",
+      "armor_ignore": 0.35,
+      "condition": "target.tu_khi >= 2",
+      "desc": "Bỏ qua một phần phòng ngự nếu mục tiêu có >= 2 tầng Tử Khí."
+    },
+    "an_mon": {
+      "name": "Ăn Mòn",
+      "type": "debuff",
+      "duration_turns": 2,
+      "dark_vuln_bonus": 0.2,
+      "desc": "Tăng sát thương Hắc Ám nhận vào."
+    },
+    "so_hai": {
+      "name": "Sợ Hãi",
+      "type": "debuff",
+      "duration_turns": 2,
+      "def_reduction": 0.2,
+      "energy_regen_reduction": 0.35,
+      "desc": "Giảm phòng thủ và khả năng hồi phục năng lượng."
+    },
+    "la_chan_hon_cot": {
+      "name": "Lá Chắn Hồn Cốt",
+      "type": "self_buff",
+      "duration_turns": 2,
+      "desc": "Lá chắn nhỏ dựa trên số hit đánh trúng ở Skill 5."
+    }
+  },
+  "skills": [
+    {
+      "index": 1,
+      "id": "skill_1_luoi_hai_doi",
+      "name": "Lưỡi Hái Đôi Hắc Khí",
+      "type": "basic_melee",
+      "targeting": "single",
+      "hit_count": 2,
+      "cooldown_turns": 0,
+      "duration_sec": 1.05,
+      "telegraph": {
+        "start_sec": 0.0,
+        "end_sec": 0.28,
+        "cue": "Tay phải kéo lưỡi hái ra sau lưng, đầu lưỡi lóe vệt sáng tím dọc cạnh cong.",
+        "anchor": "scythe_tip",
+        "color": "#c84bff"
+      },
+      "bonus_effect": "Nếu cả 2 hit đều trúng, rút ngắn nhẹ hồi chiêu kĩ năng kế tiếp.",
+      "hits": [
+        {
+          "hit_index": 1,
+          "time_sec": 0.38,
+          "damage_type": "physical_dark",
+          "mult": 0.55,
+          "effects": [
+            {
+              "id": "tu_khi",
+              "stacks": 1
+            }
+          ],
+          "vfx": "slash_diag_down_pink",
+          "note": "Chém xéo từ trên xuống kéo vệt khói hồng tím"
+        },
+        {
+          "hit_index": 2,
+          "time_sec": 0.68,
+          "damage_type": "physical_dark",
+          "mult": 0.65,
+          "effects": [
+            {
+              "id": "tu_khi",
+              "stacks": 1
+            }
+          ],
+          "vfx": "slash_hook_up_dark",
+          "note": "Giật ngược móc từ dưới lên hất tro đen"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "id": "skill_2_tu_trao_vi_gai",
+      "name": "Tử Trảo & Vĩ Gai",
+      "type": "melee_combo",
+      "targeting": "single",
+      "hit_count": 3,
+      "cooldown_turns": 2,
+      "duration_sec": 1.35,
+      "telegraph": {
+        "start_sec": 0.0,
+        "end_sec": 0.28,
+        "cue": "Thân trên gập thấp, phần đuôi phía sau cuộn cong lên ngang vai như lò xo.",
+        "anchor": "tail_tip_spike",
+        "color": "#e04a8c"
+      },
+      "hits": [
+        {
+          "hit_index": 1,
+          "time_sec": 0.36,
+          "damage_type": "physical",
+          "mult": 0.45,
+          "effects": [
+            {
+              "id": "chay_mau",
+              "duration_turns": 2
+            }
+          ],
+          "vfx": "claw_rake_left",
+          "note": "Quào chéo bằng bàn tay trái bọc giáp gai"
+        },
+        {
+          "hit_index": 2,
+          "time_sec": 0.64,
+          "damage_type": "physical",
+          "mult": 0.5,
+          "effects": [
+            {
+              "id": "lao_dao",
+              "duration_turns": 1
+            }
+          ],
+          "vfx": "tail_whip_mid",
+          "note": "Xoay hông quất đuôi gai ngang ngực"
+        },
+        {
+          "hit_index": 3,
+          "time_sec": 0.96,
+          "damage_type": "physical_dark",
+          "mult": 0.7,
+          "effects": [
+            {
+              "id": "detonate_chay_mau"
+            },
+            {
+              "id": "pha_giap",
+              "duration_turns": 2
+            }
+          ],
+          "vfx": "tail_slam_ground",
+          "note": "Đập mạnh đầu đuôi xuống đất kích nổ Chảy Máu + Phá Giáp"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "id": "skill_3_vu_duc_hac_phong",
+      "name": "Vũ Dực Hắc Phong",
+      "type": "aerial_rush",
+      "targeting": "single_or_line",
+      "hit_count": 3,
+      "cooldown_turns": 3,
+      "duration_sec": 1.5,
+      "telegraph": {
+        "start_sec": 0.0,
+        "end_sec": 0.34,
+        "cue": "Đôi cánh mở rộng tối đa che khuất phần thân, gió thổi ngược bụi từ mặt đất lên trên.",
+        "anchor": "wing_front_center",
+        "color": "#9450d8"
+      },
+      "hits": [
+        {
+          "hit_index": 1,
+          "time_sec": 0.44,
+          "damage_type": "dark",
+          "mult": 0.45,
+          "effects": [
+            {
+              "id": "mu_mo",
+              "duration_turns": 1
+            },
+            {
+              "id": "day_lui_luot",
+              "amount": 0.12
+            }
+          ],
+          "vfx": "wing_wind_blade",
+          "note": "Đập mạnh cánh rách tạo gió cắt ngang"
+        },
+        {
+          "hit_index": 2,
+          "time_sec": 0.76,
+          "damage_type": "dark",
+          "mult": 0.5,
+          "effects": [
+            {
+              "id": "mu_mo",
+              "duration_turns": 1
+            },
+            {
+              "id": "day_lui_luot",
+              "amount": 0.12
+            }
+          ],
+          "vfx": "dark_vortex",
+          "note": "Lốc xoáy hắc ám hút ngược tung tro xương"
+        },
+        {
+          "hit_index": 3,
+          "time_sec": 1.12,
+          "damage_type": "physical_dark",
+          "mult": 0.75,
+          "effects": [
+            {
+              "id": "xoa_buff",
+              "count": 1
+            }
+          ],
+          "vfx": "dive_scythe_plunge",
+          "note": "Bay vút lên bổ nhào chéo xóa 1 bùa lợi"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "id": "skill_4_nhan_hon_phe_menh",
+      "name": "Nhãn Hồn Phệ Mệnh",
+      "type": "ranged_curse",
+      "targeting": "single",
+      "hit_count": 4,
+      "cooldown_turns": 3,
+      "duration_sec": 1.75,
+      "telegraph": {
+        "start_sec": 0.0,
+        "end_sec": 0.32,
+        "cue": "Hàm mở rộng phát tiếng rít trầm, hai hốc mắt tím kéo vệt sáng dài trước khi phóng tia.",
+        "anchor": "eye_glow_near",
+        "color": "#d440ff"
+      },
+      "hits": [
+        {
+          "hit_index": 1,
+          "time_sec": 0.42,
+          "damage_type": "dark",
+          "mult": 0.3,
+          "effects": [
+            {
+              "id": "cam_hoi_phuc",
+              "duration_turns": 2
+            }
+          ],
+          "vfx": "eye_beam_twin",
+          "note": "Tia tử quang tím số 1 từ hai hốc mắt"
+        },
+        {
+          "hit_index": 2,
+          "time_sec": 0.64,
+          "damage_type": "dark",
+          "mult": 0.32,
+          "effects": [
+            {
+              "id": "suy_yeu",
+              "duration_turns": 2
+            }
+          ],
+          "vfx": "eye_beam_twin",
+          "note": "Tia tử quang tím số 2 liên tiếp"
+        },
+        {
+          "hit_index": 3,
+          "time_sec": 0.96,
+          "damage_type": "dark",
+          "mult": 0.38,
+          "effects": [
+            {
+              "id": "soul_chain_bind"
+            }
+          ],
+          "vfx": "gem_soul_chain",
+          "note": "Ngọc đỏ lóe sáng phóng xích khói hồng tím trói nạn nhân"
+        },
+        {
+          "hit_index": 4,
+          "time_sec": 1.34,
+          "damage_type": "dark",
+          "mult": 0.65,
+          "effects": [
+            {
+              "id": "hut_hon",
+              "lifesteal_ratio": 0.35
+            }
+          ],
+          "vfx": "soul_chain_explode",
+          "note": "Siết tay làm xích co rút phát nổ & hồi máu"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "id": "skill_5_loan_tram_oan_hon",
+      "name": "Loạn Trảm Oan Hồn",
+      "type": "rapid_combo",
+      "targeting": "single",
+      "hit_count": 5,
+      "cooldown_turns": 4,
+      "duration_sec": 1.85,
+      "telegraph": {
+        "start_sec": 0.0,
+        "end_sec": 0.3,
+        "cue": "Lưỡi hái xoay tròn một vòng ngắn bên hông kèm tiếng rít kim loại dồn dập.",
+        "anchor": "scythe_gem",
+        "color": "#ff4d9b"
+      },
+      "finisher_effect": {
+        "id": "la_chan_hon_cot",
+        "per_hit_shield_ratio": 0.04
+      },
+      "hits": [
+        {
+          "hit_index": 1,
+          "time_sec": 0.38,
+          "damage_type": "physical",
+          "mult": 0.3,
+          "crit_bonus": 0.0,
+          "effects": [],
+          "vfx": "spike_thrust",
+          "note": "Đâm thẳng mũi gai nhọn đỉnh đầu hái"
+        },
+        {
+          "hit_index": 2,
+          "time_sec": 0.58,
+          "damage_type": "physical_dark",
+          "mult": 0.34,
+          "crit_bonus": 0.08,
+          "effects": [
+            {
+              "id": "te_liet",
+              "chance": 0.45
+            }
+          ],
+          "vfx": "hook_pull",
+          "note": "Móc giật ngược lưỡi cong kéo nạn nhân"
+        },
+        {
+          "hit_index": 3,
+          "time_sec": 0.82,
+          "damage_type": "physical_dark",
+          "mult": 0.4,
+          "crit_bonus": 0.16,
+          "effects": [
+            {
+              "id": "te_liet",
+              "chance": 0.55
+            }
+          ],
+          "vfx": "crescent_spin",
+          "note": "Xoay người vung trăng khuyết hồng tím"
+        },
+        {
+          "hit_index": 4,
+          "time_sec": 1.06,
+          "damage_type": "physical_dark",
+          "mult": 0.44,
+          "crit_bonus": 0.24,
+          "effects": [
+            {
+              "id": "te_liet",
+              "chance": 0.55
+            }
+          ],
+          "vfx": "flank_dash_cut",
+          "note": "Lướt tạt hông chém ngược từ ngoài vào trong"
+        },
+        {
+          "hit_index": 5,
+          "time_sec": 1.44,
+          "damage_type": "physical_dark",
+          "mult": 0.72,
+          "crit_bonus": 0.32,
+          "effects": [
+            {
+              "id": "xe_giap",
+              "min_tu_khi": 2
+            },
+            {
+              "id": "la_chan_hon_cot"
+            }
+          ],
+          "vfx": "overhead_rift_cleave",
+          "note": "Nhảy bổ dọc tạo khe nứt khói tím + Xé Giáp + Lá Chắn"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "id": "skill_6_mua_khi_mo_dia",
+      "name": "Mưa Khí Mộ Địa",
+      "type": "aoe_control",
+      "targeting": "all_enemies",
+      "hit_count": 4,
+      "cooldown_turns": 4,
+      "duration_sec": 1.95,
+      "telegraph": {
+        "start_sec": 0.0,
+        "end_sec": 0.38,
+        "cue": "Veyrath lơ lửng trên cao, mặt đất dưới chân mục tiêu lần lượt hiện vòng khói tím bùng sáng.",
+        "anchor": "ground_front",
+        "color": "#b442e8"
+      },
+      "hits": [
+        {
+          "hit_index": 1,
+          "time_sec": 0.48,
+          "damage_type": "dark",
+          "mult": 0.35,
+          "effects": [
+            {
+              "id": "an_mon",
+              "duration_turns": 2
+            }
+          ],
+          "vfx": "mist_flood",
+          "note": "Vạch hái trên không rỉ sương hồng tím phủ kín sân"
+        },
+        {
+          "hit_index": 2,
+          "time_sec": 0.84,
+          "damage_type": "dark",
+          "mult": 0.4,
+          "effects": [
+            {
+              "id": "tu_khi",
+              "stacks": 1
+            }
+          ],
+          "vfx": "grave_spikes_1",
+          "note": "Sóng tử khí đợt 1 + mũi gai bóng tối trồi lên"
+        },
+        {
+          "hit_index": 3,
+          "time_sec": 1.16,
+          "damage_type": "dark",
+          "mult": 0.42,
+          "effects": [
+            {
+              "id": "rut_ngan_buff",
+              "turns": 1
+            }
+          ],
+          "vfx": "grave_spikes_2",
+          "note": "Sóng tử khí đợt 2 + tàn xương, rút ngắn 1 lượt buff"
+        },
+        {
+          "hit_index": 4,
+          "time_sec": 1.56,
+          "damage_type": "dark",
+          "mult": 0.68,
+          "effects": [
+            {
+              "id": "tu_khi",
+              "stacks": 1
+            }
+          ],
+          "vfx": "giant_spectral_scythe",
+          "note": "Ảo ảnh lưỡi hái tím khổng lồ quét ngang đội hình"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "id": "skill_7_dem_tan_canh_rach",
+      "name": "Đêm Tàn Cánh Rách",
+      "type": "phase_ultimate",
+      "targeting": "all_enemies_focus_primary",
+      "hit_count": 6,
+      "cooldown_turns": 6,
+      "duration_sec": 2.65,
+      "phase_trigger_hp_ratio": 0.5,
+      "telegraph": {
+        "start_sec": 0.0,
+        "end_sec": 0.48,
+        "cue": "Nền trời tối sầm lại, chỉ còn cặp mắt tím và viên ngọc đỏ rực sáng cùng tiếng nhịp tim nặng nề.",
+        "anchor": "scythe_gem",
+        "color": "#ff245b"
+      },
+      "hits": [
+        {
+          "hit_index": 1,
+          "time_sec": 0.58,
+          "damage_type": "dark",
+          "mult": 0.35,
+          "effects": [
+            {
+              "id": "hut_hon",
+              "lifesteal_ratio": 0.15
+            }
+          ],
+          "vfx": "gem_shockwave_ring",
+          "note": "Ngọc đỏ bùng cháy phát xung kích đen tím"
+        },
+        {
+          "hit_index": 2,
+          "time_sec": 0.88,
+          "damage_type": "physical_dark",
+          "mult": 0.45,
+          "effects": [
+            {
+              "id": "hut_hon",
+              "lifesteal_ratio": 0.15
+            }
+          ],
+          "vfx": "x_slash_1",
+          "note": "Lướt bóng tối chém chéo phải-trên xuống trái-dưới"
+        },
+        {
+          "hit_index": 3,
+          "time_sec": 1.14,
+          "damage_type": "physical_dark",
+          "mult": 0.45,
+          "effects": [
+            {
+              "id": "hut_hon",
+              "lifesteal_ratio": 0.15
+            }
+          ],
+          "vfx": "x_slash_2",
+          "note": "Lộn vòng chém chéo ngược tạo dấu thập tím"
+        },
+        {
+          "hit_index": 4,
+          "time_sec": 1.48,
+          "damage_type": "dark",
+          "mult": 0.5,
+          "effects": [
+            {
+              "id": "hut_hon",
+              "lifesteal_ratio": 0.15
+            }
+          ],
+          "vfx": "wing_spike_barrage",
+          "note": "Đôi cánh đập liên hồi bắn loạt gai năng lượng tím"
+        },
+        {
+          "hit_index": 5,
+          "time_sec": 1.84,
+          "damage_type": "physical_dark",
+          "mult": 0.55,
+          "effects": [
+            {
+              "id": "hut_hon",
+              "lifesteal_ratio": 0.15
+            }
+          ],
+          "vfx": "launch_hook_crimson",
+          "note": "Lao móc hất mục tiêu giữa luồng khói hồng đỏ"
+        },
+        {
+          "hit_index": 6,
+          "time_sec": 2.28,
+          "damage_type": "true_dark_burst",
+          "mult": 1.15,
+          "effects": [
+            {
+              "id": "consume_tu_khi_detonate",
+              "bonus_per_stack": 0.25
+            },
+            {
+              "id": "so_hai",
+              "duration_turns": 2
+            },
+            {
+              "id": "ignore_basic_dr_low_hp",
+              "hp_threshold": 0.3
+            }
+          ],
+          "vfx": "sky_split_explosion",
+          "note": "Đòn kết liễu bổ đôi trời đen, nổ tâm đỏ-tím kích nổ toàn bộ Tử Khí"
+        }
+      ]
+    }
+  ]
+}

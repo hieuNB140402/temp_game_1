@@ -1,0 +1,57 @@
+{
+ "frames": [
+  {
+   "filename": "claw_rake 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 48,
+    "h": 48
+   },
+   "duration": 56
+  },
+  {
+   "filename": "claw_rake 1",
+   "frame": {
+    "x": 48,
+    "y": 0,
+    "w": 48,
+    "h": 48
+   },
+   "duration": 56
+  },
+  {
+   "filename": "claw_rake 2",
+   "frame": {
+    "x": 96,
+    "y": 0,
+    "w": 48,
+    "h": 48
+   },
+   "duration": 56
+  },
+  {
+   "filename": "claw_rake 3",
+   "frame": {
+    "x": 144,
+    "y": 0,
+    "w": 48,
+    "h": 48
+   },
+   "duration": 56
+  }
+ ],
+ "meta": {
+  "image": "sheet.png",
+  "size": {
+   "w": 192,
+   "h": 48
+  },
+  "loop": false,
+  "pivot": [
+   24.0,
+   24.0
+  ],
+  "additive": true
+ }
+}

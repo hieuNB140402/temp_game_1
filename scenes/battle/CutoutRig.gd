@@ -179,6 +179,8 @@ func _process(delta: float) -> void:
 			_queued = ""
 			hold = ""
 			play(q, 0.25)
+		elif a.has("next"):   # a one-shot that hands over to its own follow-up (a stagger to its stunned loop, a recovery to idle)
+			play(str(a["next"]), 0.15)
 		return
 	evaluate(fposmod(time, dur) if bool(a.get("loop", false)) else time)
 

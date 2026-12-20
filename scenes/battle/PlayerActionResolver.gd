@@ -46,6 +46,7 @@ static func resolve(fsm: BattleFSM, skill_in: Dictionary, extra_ap: int) -> void
 	if damaging:
 		var shield_layers: int = 0 if bool(plan.get("ignoreShield", false)) else fsm.enemy_shield
 		res = CombatFormula.resolve_skill_hit(fsm.player_stats, skill, fsm.enemy_data, fsm.enemy_hp, fsm.enemy_max_hp, fsm.enemy_phase, bool(fsm._stunned["enemy"]), 1 if bool(plan.get("forceCrit", false)) else fsm.force_crit_override, shield_layers, fsm._enemy_p2_ratio)
+		res = VeyrathFrenzy.absorb(fsm, res)   # Lá Chắn Hồn Cốt takes the hit before HP
 	fsm.enemy_hp = int(res["hp"]); fsm.enemy_phase = int(res["phase"])
 	if bool(skill_in.get("execution", false)): fsm.mech.finish_execution(fsm)   # EXECUTE: an enemy left low dies outright
 	if is_counter: fsm._strip_enemy_shield(1)

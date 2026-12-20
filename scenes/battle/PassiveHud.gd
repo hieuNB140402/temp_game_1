@@ -71,6 +71,13 @@ class _Chips extends Control:
 
 
 static func attach(h: BattleHUD, f: BattleFSM) -> PassiveHud:
+	MiasmaHud.attach(h, f)   # Veyrath's Tử Khí row (shows nothing for other enemies)
+	VeyrathRendHud.attach(h, f)   # Veyrath's Daze and Armor Break (his Bleed shows in the row here)
+	VeyrathGaleHud.attach(h, f)   # Veyrath's Mù Mờ row, Vũ Dực Hắc Phong's gusts and the torn buff (nothing for other enemies)
+	VeyrathSoulEyeHud.attach(h, f)   # Veyrath's Nhãn Hồn Phệ Mệnh: eye beams, soul chain, the curse chips
+	VeyrathFrenzyHud.attach(h, f)   # Veyrath's Loạn Trảm Oan Hồn: Lá Chắn Hồn Cốt on him, Xé Giáp on the hero
+	VeyrathGraveHud.attach(h, f)   # Mưa Khí Mộ Địa's mist, ground tells, phantom scythe, "BUFFS -1 TURN" (nothing for other enemies)
+	VeyrathNightfallHud.attach(h, f)   # Veyrath's Đêm Tàn Cánh Rách: the dark sky, the spikes, Fear (nothing for other attacks)
 	var old: PassiveHud = h.get_node_or_null("PassiveHud") as PassiveHud
 	if old != null:
 		old.fsm = f
@@ -179,7 +186,7 @@ func _on_passive(kind: String, value: int) -> void:
 
 func _process(delta: float) -> void:
 	if hud == null or fsm == null or _drip == null: return
-	_chips.position = hud.hero_actor.position + Vector2(0.0, 52.0)
+	_chips.position = hud.hero_actor.position + Vector2(0.0, HeroRows.y(hud, "bleed", _chips.stacks > 0 or _chips.rust > 0))
 	_call.position = hud.enemy_actor.position + Vector2(-_call.size.x * 0.5, -455.0)
 	_call.pivot_offset = _call.size * 0.5
 	_drip.global_position = _chest()
@@ -187,7 +194,7 @@ func _process(delta: float) -> void:
 	_poll -= delta
 	if _poll > 0.0: return
 	_poll = 0.1
-	var n: int = EnemyPassives.stacks(fsm._statuses["player"] as Array)
+	var n: int = EnemyPassives.stacks(fsm._statuses["player"] as Array) + VeyrathRend.bleeds(fsm._statuses["player"] as Array)
 	var r: int = EnemyPassives.rust_turns(fsm)
 	var alive: bool = fsm.player_hp > 0
 	if n > 0 and n != _chips.stacks: _drip.amount = 6 + 5 * mini(n, 3)   # more stacks, a heavier drip
@@ -200,6 +207,6 @@ func _process(delta: float) -> void:
 	if n != _chips.stacks or r != _chips.rust:
 		_chips.stacks = n
 		_chips.rust = r
-		_chips.total = maxi(1, int(fsm.passives.rust.get("burstAt", 3)))
+		_chips.total = maxi(1, int(fsm.passives.rust.get("burstAt", 3))) if not fsm.passives.rust.is_empty() else maxi(1, n)   # no Rust passive: one drop a Bleed
 		_chips.queue_redraw()
 	if _call.visible != fsm.passives.braced: _set_braced(fsm.passives.braced)

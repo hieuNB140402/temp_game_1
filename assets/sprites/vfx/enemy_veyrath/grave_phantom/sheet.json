@@ -1,0 +1,87 @@
+{
+ "frames": [
+  {
+   "filename": "grave_phantom 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 66
+   },
+   "duration": 40
+  },
+  {
+   "filename": "grave_phantom 1",
+   "frame": {
+    "x": 120,
+    "y": 0,
+    "w": 120,
+    "h": 66
+   },
+   "duration": 40
+  },
+  {
+   "filename": "grave_phantom 2",
+   "frame": {
+    "x": 240,
+    "y": 0,
+    "w": 120,
+    "h": 66
+   },
+   "duration": 40
+  },
+  {
+   "filename": "grave_phantom 3",
+   "frame": {
+    "x": 360,
+    "y": 0,
+    "w": 120,
+    "h": 66
+   },
+   "duration": 45
+  },
+  {
+   "filename": "grave_phantom 4",
+   "frame": {
+    "x": 480,
+    "y": 0,
+    "w": 120,
+    "h": 66
+   },
+   "duration": 50
+  },
+  {
+   "filename": "grave_phantom 5",
+   "frame": {
+    "x": 600,
+    "y": 0,
+    "w": 120,
+    "h": 66
+   },
+   "duration": 60
+  },
+  {
+   "filename": "grave_phantom 6",
+   "frame": {
+    "x": 720,
+    "y": 0,
+    "w": 120,
+    "h": 66
+   },
+   "duration": 70
+  }
+ ],
+ "meta": {
+  "image": "sheet.png",
+  "size": {
+   "w": 840,
+   "h": 66
+  },
+  "loop": false,
+  "pivot": [
+   22.200000000000003,
+   18
+  ],
+  "additive": false
+ }
+}

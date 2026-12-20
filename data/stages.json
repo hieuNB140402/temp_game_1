@@ -336,7 +336,8 @@
         {
           "type": "BATTLE",
           "role": "ELITE",
-          "enemyId": "enemy_obsidian_arbalest",
+          "enemyId": "enemy_veyrath",
+          "enemyPool": ["enemy_malvok", "enemy_veyrath"],
           "statScale": 1.49,
           "shieldLayers": 2
         },
@@ -396,7 +397,8 @@
         {
           "type": "BATTLE",
           "role": "ELITE",
-          "enemyId": "enemy_obsidian_arbalest",
+          "enemyId": "enemy_veyrath",
+          "enemyPool": ["enemy_malvok", "enemy_veyrath"],
           "statScale": 1.58,
           "shieldLayers": 2
         },
@@ -457,7 +459,8 @@
         {
           "type": "BATTLE",
           "role": "ELITE",
-          "enemyId": "enemy_obsidian_arbalest",
+          "enemyId": "enemy_veyrath",
+          "enemyPool": ["enemy_malvok", "enemy_veyrath"],
           "statScale": 1.67,
           "shieldLayers": 2
         },
@@ -518,7 +521,8 @@
         {
           "type": "BATTLE",
           "role": "ELITE",
-          "enemyId": "enemy_obsidian_arbalest",
+          "enemyId": "enemy_veyrath",
+          "enemyPool": ["enemy_malvok", "enemy_veyrath"],
           "statScale": 1.76,
           "shieldLayers": 2
         },
@@ -581,7 +585,8 @@
         {
           "type": "BATTLE",
           "role": "ELITE",
-          "enemyId": "enemy_obsidian_arbalest",
+          "enemyId": "enemy_veyrath",
+          "enemyPool": ["enemy_malvok", "enemy_veyrath"],
           "statScale": 1.9,
           "shieldLayers": 3
         },
@@ -638,6 +643,7 @@
           "type": "BATTLE",
           "role": "ELITE",
           "enemyId": "enemy_malvok",
+          "enemyPool": ["enemy_malvok", "enemy_veyrath"],
           "statScale": 1.59,
           "shieldLayers": 3
         },
@@ -762,6 +768,7 @@
           "type": "BATTLE",
           "role": "ELITE",
           "enemyId": "enemy_malvok",
+          "enemyPool": ["enemy_malvok", "enemy_veyrath"],
           "statScale": 1.77,
           "shieldLayers": 3
         },
@@ -886,6 +893,7 @@
           "type": "BATTLE",
           "role": "ELITE",
           "enemyId": "enemy_malvok",
+          "enemyPool": ["enemy_malvok", "enemy_veyrath"],
           "statScale": 1.95,
           "shieldLayers": 3
         },
@@ -955,6 +963,7 @@
           "type": "BATTLE",
           "role": "ELITE",
           "enemyId": "enemy_malvok",
+          "enemyPool": ["enemy_malvok", "enemy_veyrath"],
           "statScale": 1.99,
           "shieldLayers": 3
         },
@@ -1079,6 +1088,7 @@
           "type": "BATTLE",
           "role": "ELITE",
           "enemyId": "enemy_malvok",
+          "enemyPool": ["enemy_malvok", "enemy_veyrath"],
           "statScale": 2.17,
           "shieldLayers": 3
         },
@@ -1203,6 +1213,7 @@
           "type": "BATTLE",
           "role": "ELITE",
           "enemyId": "enemy_malvok",
+          "enemyPool": ["enemy_malvok", "enemy_veyrath"],
           "statScale": 2.36,
           "shieldLayers": 3
         },

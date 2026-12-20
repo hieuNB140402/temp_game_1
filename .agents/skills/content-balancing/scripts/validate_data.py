@@ -194,6 +194,9 @@ def validate(data_dir: Path, assets_dir: Path | None) -> List[str]:
                     neid = nd.get("enemyId", "")
                     if neid not in enemy_ids:
                         errors.append(f"[{ctx}.node[{n_idx}]] enemyId '{neid}' not found in enemies.json")
+                    pool = nd.get("enemyPool")   # EnemyPool.gd: drawn at the start of the expedition; enemyId stays the default
+                    if pool is not None and (not isinstance(pool, list) or len(pool) < 2 or neid not in pool or any(e not in enemy_ids for e in pool)):
+                        errors.append(f"[{ctx}.node[{n_idx}]] enemyPool must list 2+ enemies of enemies.json, its enemyId among them")
 
     for bl in exp_doc.get("blessings", []):
         bctx = f"expedition.blessing:{bl.get('id', '?')}"
@@ -359,7 +362,10 @@ def validate_karma(heroes_doc: Dict[str, Any], skills_doc: Dict[str, Any], error
 
 
 AUDIO_SKILL_EVENTS = {"start", "impact", "impactCrit"}
-AUDIO_ENEMY_EVENTS = {"staggered", "bleed", "rust", "rustHeal", "carapaceOn", "carapaceHit"}   # EnemySfx
+AUDIO_ENEMY_EVENTS = {"staggered", "bleed", "rust", "rustHeal", "carapaceOn", "carapaceHit",   # EnemySfx
+                      "miasma", "daze", "bleedBurst", "armorBreak", "blind", "buffTorn",   # Veyrath
+                      "souleyeBind", "souleyeBreak", "souleyeDrain", "souleyeHealBlock", "souleyeWeaken",
+                      "frenzyShield", "frenzyAbsorb", "frenzyBreak", "frenzyRend", "graveBuffs", "nightfallDrain", "nightfallFear"}
 AUDIO_HERO_EVENTS = {"counter", "parry", "perfectParry", "dodge", "hurt",
                      "stanceAsh", "stanceInferno", "stancePurgatory", "stanceRealm", "karmaBurn", "shieldBlock", "shieldBreak", "bodyReflect"}
 
@@ -377,6 +383,7 @@ def _rig_anims(data_dir: Path, unit_id: str):
 PASSIVE_RANGES = {
     "serratedRust": {"bleedAtk": (0.01, 1.0), "bleedTurns": (1, 6), "burstAt": (2, 6), "burstAtk": (0.0, 3.0), "rustTurns": (1, 6), "healMult": (0.0, 1.0)},
     "spinedCarapace": {"reduction": (0.0, 0.95)},
+    "deathMiasma": {"perStack": (0.0, 0.5), "max": (1, 10), "turns": (1, 9)},   # Veyrath's Tử Khí
 }
 
 

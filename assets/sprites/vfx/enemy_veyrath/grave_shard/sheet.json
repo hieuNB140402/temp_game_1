@@ -1,0 +1,77 @@
+{
+ "frames": [
+  {
+   "filename": "grave_shard 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 64,
+    "h": 64
+   },
+   "duration": 40
+  },
+  {
+   "filename": "grave_shard 1",
+   "frame": {
+    "x": 64,
+    "y": 0,
+    "w": 64,
+    "h": 64
+   },
+   "duration": 50
+  },
+  {
+   "filename": "grave_shard 2",
+   "frame": {
+    "x": 128,
+    "y": 0,
+    "w": 64,
+    "h": 64
+   },
+   "duration": 60
+  },
+  {
+   "filename": "grave_shard 3",
+   "frame": {
+    "x": 192,
+    "y": 0,
+    "w": 64,
+    "h": 64
+   },
+   "duration": 70
+  },
+  {
+   "filename": "grave_shard 4",
+   "frame": {
+    "x": 256,
+    "y": 0,
+    "w": 64,
+    "h": 64
+   },
+   "duration": 80
+  },
+  {
+   "filename": "grave_shard 5",
+   "frame": {
+    "x": 320,
+    "y": 0,
+    "w": 64,
+    "h": 64
+   },
+   "duration": 90
+  }
+ ],
+ "meta": {
+  "image": "sheet.png",
+  "size": {
+   "w": 384,
+   "h": 64
+  },
+  "loop": false,
+  "pivot": [
+   32.0,
+   32.0
+  ],
+  "additive": false
+ }
+}

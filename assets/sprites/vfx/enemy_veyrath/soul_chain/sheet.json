@@ -1,0 +1,67 @@
+{
+ "frames": [
+  {
+   "filename": "soul_chain 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 80,
+    "h": 48
+   },
+   "duration": 71
+  },
+  {
+   "filename": "soul_chain 1",
+   "frame": {
+    "x": 80,
+    "y": 0,
+    "w": 80,
+    "h": 48
+   },
+   "duration": 71
+  },
+  {
+   "filename": "soul_chain 2",
+   "frame": {
+    "x": 160,
+    "y": 0,
+    "w": 80,
+    "h": 48
+   },
+   "duration": 71
+  },
+  {
+   "filename": "soul_chain 3",
+   "frame": {
+    "x": 240,
+    "y": 0,
+    "w": 80,
+    "h": 48
+   },
+   "duration": 71
+  },
+  {
+   "filename": "soul_chain 4",
+   "frame": {
+    "x": 320,
+    "y": 0,
+    "w": 80,
+    "h": 48
+   },
+   "duration": 71
+  }
+ ],
+ "meta": {
+  "image": "sheet.png",
+  "size": {
+   "w": 400,
+   "h": 48
+  },
+  "loop": false,
+  "pivot": [
+   73.6,
+   24.0
+  ],
+  "additive": true
+ }
+}

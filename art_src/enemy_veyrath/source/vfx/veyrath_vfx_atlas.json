@@ -1,0 +1,942 @@
+{
+  "meta": {
+    "app": "veyrath_vfx_builder",
+    "version": "1.0",
+    "image": "vfx/veyrath_vfx_atlas.png",
+    "size": {
+      "w": 512,
+      "h": 1024
+    },
+    "padding": 2,
+    "filter": "nearest",
+    "animation_count": 15,
+    "total_frames": 74
+  },
+  "animations": {
+    "slash_arc_pink": {
+      "sheet_png": "vfx/sheets/slash_arc_pink.png",
+      "frame_size": {
+        "w": 64,
+        "h": 64
+      },
+      "frame_count": 5,
+      "fps": 18,
+      "loop": false,
+      "additive_hint": false,
+      "pivot_norm": {
+        "x": 0.48,
+        "y": 0.5
+      },
+      "frames": [
+        {
+          "x": 134,
+          "y": 608,
+          "w": 64,
+          "h": 64
+        },
+        {
+          "x": 200,
+          "y": 608,
+          "w": 64,
+          "h": 64
+        },
+        {
+          "x": 266,
+          "y": 608,
+          "w": 64,
+          "h": 64
+        },
+        {
+          "x": 332,
+          "y": 608,
+          "w": 64,
+          "h": 64
+        },
+        {
+          "x": 398,
+          "y": 608,
+          "w": 64,
+          "h": 64
+        }
+      ]
+    },
+    "slash_arc_dark": {
+      "sheet_png": "vfx/sheets/slash_arc_dark.png",
+      "frame_size": {
+        "w": 64,
+        "h": 64
+      },
+      "frame_count": 5,
+      "fps": 18,
+      "loop": false,
+      "additive_hint": false,
+      "pivot_norm": {
+        "x": 0.48,
+        "y": 0.5
+      },
+      "frames": [
+        {
+          "x": 266,
+          "y": 542,
+          "w": 64,
+          "h": 64
+        },
+        {
+          "x": 332,
+          "y": 542,
+          "w": 64,
+          "h": 64
+        },
+        {
+          "x": 398,
+          "y": 542,
+          "w": 64,
+          "h": 64
+        },
+        {
+          "x": 2,
+          "y": 608,
+          "w": 64,
+          "h": 64
+        },
+        {
+          "x": 68,
+          "y": 608,
+          "w": 64,
+          "h": 64
+        }
+      ]
+    },
+    "claw_rake": {
+      "sheet_png": "vfx/sheets/claw_rake.png",
+      "frame_size": {
+        "w": 48,
+        "h": 48
+      },
+      "frame_count": 4,
+      "fps": 18,
+      "loop": false,
+      "additive_hint": true,
+      "pivot_norm": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "frames": [
+        {
+          "x": 266,
+          "y": 724,
+          "w": 48,
+          "h": 48
+        },
+        {
+          "x": 316,
+          "y": 724,
+          "w": 48,
+          "h": 48
+        },
+        {
+          "x": 366,
+          "y": 724,
+          "w": 48,
+          "h": 48
+        },
+        {
+          "x": 416,
+          "y": 724,
+          "w": 48,
+          "h": 48
+        }
+      ]
+    },
+    "tail_whip_slam": {
+      "sheet_png": "vfx/sheets/tail_whip_slam.png",
+      "frame_size": {
+        "w": 64,
+        "h": 48
+      },
+      "frame_count": 5,
+      "fps": 14,
+      "loop": false,
+      "additive_hint": true,
+      "pivot_norm": {
+        "x": 0.5,
+        "y": 0.82
+      },
+      "frames": [
+        {
+          "x": 412,
+          "y": 674,
+          "w": 64,
+          "h": 48
+        },
+        {
+          "x": 2,
+          "y": 724,
+          "w": 64,
+          "h": 48
+        },
+        {
+          "x": 68,
+          "y": 724,
+          "w": 64,
+          "h": 48
+        },
+        {
+          "x": 134,
+          "y": 724,
+          "w": 64,
+          "h": 48
+        },
+        {
+          "x": 200,
+          "y": 724,
+          "w": 64,
+          "h": 48
+        }
+      ]
+    },
+    "dark_wind_vortex": {
+      "sheet_png": "vfx/sheets/dark_wind_vortex.png",
+      "frame_size": {
+        "w": 64,
+        "h": 64
+      },
+      "frame_count": 6,
+      "fps": 14,
+      "loop": true,
+      "additive_hint": true,
+      "pivot_norm": {
+        "x": 0.5,
+        "y": 0.72
+      },
+      "frames": [
+        {
+          "x": 430,
+          "y": 394,
+          "w": 64,
+          "h": 64
+        },
+        {
+          "x": 2,
+          "y": 476,
+          "w": 64,
+          "h": 64
+        },
+        {
+          "x": 68,
+          "y": 476,
+          "w": 64,
+          "h": 64
+        },
+        {
+          "x": 134,
+          "y": 476,
+          "w": 64,
+          "h": 64
+        },
+        {
+          "x": 200,
+          "y": 476,
+          "w": 64,
+          "h": 64
+        },
+        {
+          "x": 266,
+          "y": 476,
+          "w": 64,
+          "h": 64
+        }
+      ]
+    },
+    "eye_beam_twin": {
+      "sheet_png": "vfx/sheets/eye_beam_twin.png",
+      "frame_size": {
+        "w": 96,
+        "h": 32
+      },
+      "frame_count": 4,
+      "fps": 16,
+      "loop": false,
+      "additive_hint": true,
+      "pivot_norm": {
+        "x": 0.92,
+        "y": 0.5
+      },
+      "frames": [
+        {
+          "x": 2,
+          "y": 774,
+          "w": 96,
+          "h": 32
+        },
+        {
+          "x": 100,
+          "y": 774,
+          "w": 96,
+          "h": 32
+        },
+        {
+          "x": 198,
+          "y": 774,
+          "w": 96,
+          "h": 32
+        },
+        {
+          "x": 296,
+          "y": 774,
+          "w": 96,
+          "h": 32
+        }
+      ]
+    },
+    "soul_chain": {
+      "sheet_png": "vfx/sheets/soul_chain.png",
+      "frame_size": {
+        "w": 80,
+        "h": 48
+      },
+      "frame_count": 5,
+      "fps": 14,
+      "loop": false,
+      "additive_hint": true,
+      "pivot_norm": {
+        "x": 0.92,
+        "y": 0.5
+      },
+      "frames": [
+        {
+          "x": 2,
+          "y": 674,
+          "w": 80,
+          "h": 48
+        },
+        {
+          "x": 84,
+          "y": 674,
+          "w": 80,
+          "h": 48
+        },
+        {
+          "x": 166,
+          "y": 674,
+          "w": 80,
+          "h": 48
+        },
+        {
+          "x": 248,
+          "y": 674,
+          "w": 80,
+          "h": 48
+        },
+        {
+          "x": 330,
+          "y": 674,
+          "w": 80,
+          "h": 48
+        }
+      ]
+    },
+    "grave_spikes": {
+      "sheet_png": "vfx/sheets/grave_spikes.png",
+      "frame_size": {
+        "w": 64,
+        "h": 64
+      },
+      "frame_count": 6,
+      "fps": 12,
+      "loop": false,
+      "additive_hint": false,
+      "pivot_norm": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "frames": [
+        {
+          "x": 332,
+          "y": 476,
+          "w": 64,
+          "h": 64
+        },
+        {
+          "x": 398,
+          "y": 476,
+          "w": 64,
+          "h": 64
+        },
+        {
+          "x": 2,
+          "y": 542,
+          "w": 64,
+          "h": 64
+        },
+        {
+          "x": 68,
+          "y": 542,
+          "w": 64,
+          "h": 64
+        },
+        {
+          "x": 134,
+          "y": 542,
+          "w": 64,
+          "h": 64
+        },
+        {
+          "x": 200,
+          "y": 542,
+          "w": 64,
+          "h": 64
+        }
+      ]
+    },
+    "spectral_scythe": {
+      "sheet_png": "vfx/sheets/spectral_scythe.png",
+      "frame_size": {
+        "w": 96,
+        "h": 96
+      },
+      "frame_count": 6,
+      "fps": 14,
+      "loop": false,
+      "additive_hint": true,
+      "pivot_norm": {
+        "x": 0.65,
+        "y": 0.5
+      },
+      "frames": [
+        {
+          "x": 100,
+          "y": 100,
+          "w": 96,
+          "h": 96
+        },
+        {
+          "x": 198,
+          "y": 100,
+          "w": 96,
+          "h": 96
+        },
+        {
+          "x": 296,
+          "y": 100,
+          "w": 96,
+          "h": 96
+        },
+        {
+          "x": 394,
+          "y": 100,
+          "w": 96,
+          "h": 96
+        },
+        {
+          "x": 2,
+          "y": 198,
+          "w": 96,
+          "h": 96
+        },
+        {
+          "x": 100,
+          "y": 198,
+          "w": 96,
+          "h": 96
+        }
+      ]
+    },
+    "gem_shockwave": {
+      "sheet_png": "vfx/sheets/gem_shockwave.png",
+      "frame_size": {
+        "w": 80,
+        "h": 80
+      },
+      "frame_count": 5,
+      "fps": 16,
+      "loop": false,
+      "additive_hint": true,
+      "pivot_norm": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "frames": [
+        {
+          "x": 198,
+          "y": 296,
+          "w": 80,
+          "h": 80
+        },
+        {
+          "x": 280,
+          "y": 296,
+          "w": 80,
+          "h": 80
+        },
+        {
+          "x": 362,
+          "y": 296,
+          "w": 80,
+          "h": 80
+        },
+        {
+          "x": 2,
+          "y": 394,
+          "w": 80,
+          "h": 80
+        },
+        {
+          "x": 84,
+          "y": 394,
+          "w": 80,
+          "h": 80
+        }
+      ]
+    },
+    "x_slash_cross": {
+      "sheet_png": "vfx/sheets/x_slash_cross.png",
+      "frame_size": {
+        "w": 96,
+        "h": 96
+      },
+      "frame_count": 5,
+      "fps": 16,
+      "loop": false,
+      "additive_hint": true,
+      "pivot_norm": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "frames": [
+        {
+          "x": 198,
+          "y": 198,
+          "w": 96,
+          "h": 96
+        },
+        {
+          "x": 296,
+          "y": 198,
+          "w": 96,
+          "h": 96
+        },
+        {
+          "x": 394,
+          "y": 198,
+          "w": 96,
+          "h": 96
+        },
+        {
+          "x": 2,
+          "y": 296,
+          "w": 96,
+          "h": 96
+        },
+        {
+          "x": 100,
+          "y": 296,
+          "w": 96,
+          "h": 96
+        }
+      ]
+    },
+    "wing_spike_barrage": {
+      "sheet_png": "vfx/sheets/wing_spike_barrage.png",
+      "frame_size": {
+        "w": 64,
+        "h": 32
+      },
+      "frame_count": 4,
+      "fps": 18,
+      "loop": true,
+      "additive_hint": true,
+      "pivot_norm": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "frames": [
+        {
+          "x": 394,
+          "y": 774,
+          "w": 64,
+          "h": 32
+        },
+        {
+          "x": 2,
+          "y": 808,
+          "w": 64,
+          "h": 32
+        },
+        {
+          "x": 68,
+          "y": 808,
+          "w": 64,
+          "h": 32
+        },
+        {
+          "x": 134,
+          "y": 808,
+          "w": 64,
+          "h": 32
+        }
+      ]
+    },
+    "abyss_explosion": {
+      "sheet_png": "vfx/sheets/abyss_explosion.png",
+      "frame_size": {
+        "w": 96,
+        "h": 96
+      },
+      "frame_count": 6,
+      "fps": 14,
+      "loop": false,
+      "additive_hint": true,
+      "pivot_norm": {
+        "x": 0.5,
+        "y": 0.62
+      },
+      "frames": [
+        {
+          "x": 2,
+          "y": 2,
+          "w": 96,
+          "h": 96
+        },
+        {
+          "x": 100,
+          "y": 2,
+          "w": 96,
+          "h": 96
+        },
+        {
+          "x": 198,
+          "y": 2,
+          "w": 96,
+          "h": 96
+        },
+        {
+          "x": 296,
+          "y": 2,
+          "w": 96,
+          "h": 96
+        },
+        {
+          "x": 394,
+          "y": 2,
+          "w": 96,
+          "h": 96
+        },
+        {
+          "x": 2,
+          "y": 100,
+          "w": 96,
+          "h": 96
+        }
+      ]
+    },
+    "soul_bone_shield": {
+      "sheet_png": "vfx/sheets/soul_bone_shield.png",
+      "frame_size": {
+        "w": 64,
+        "h": 80
+      },
+      "frame_count": 4,
+      "fps": 10,
+      "loop": true,
+      "additive_hint": true,
+      "pivot_norm": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "frames": [
+        {
+          "x": 166,
+          "y": 394,
+          "w": 64,
+          "h": 80
+        },
+        {
+          "x": 232,
+          "y": 394,
+          "w": 64,
+          "h": 80
+        },
+        {
+          "x": 298,
+          "y": 394,
+          "w": 64,
+          "h": 80
+        },
+        {
+          "x": 364,
+          "y": 394,
+          "w": 64,
+          "h": 80
+        }
+      ]
+    },
+    "tu_khi_mark": {
+      "sheet_png": "vfx/sheets/tu_khi_mark.png",
+      "frame_size": {
+        "w": 24,
+        "h": 24
+      },
+      "frame_count": 4,
+      "fps": 8,
+      "loop": true,
+      "additive_hint": false,
+      "pivot_norm": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "frames": [
+        {
+          "x": 200,
+          "y": 808,
+          "w": 24,
+          "h": 24
+        },
+        {
+          "x": 226,
+          "y": 808,
+          "w": 24,
+          "h": 24
+        },
+        {
+          "x": 252,
+          "y": 808,
+          "w": 24,
+          "h": 24
+        },
+        {
+          "x": 278,
+          "y": 808,
+          "w": 24,
+          "h": 24
+        }
+      ]
+    }
+  },
+  "skill_vfx_map": {
+    "slash_diag_down_pink": {
+      "anim": "slash_arc_pink",
+      "anchor": "target",
+      "offset": [
+        0,
+        0
+      ]
+    },
+    "slash_hook_up_dark": {
+      "anim": "slash_arc_dark",
+      "anchor": "target",
+      "offset": [
+        0,
+        -4
+      ]
+    },
+    "claw_rake_left": {
+      "anim": "claw_rake",
+      "anchor": "hand_front_claw",
+      "offset": [
+        -20,
+        -4
+      ]
+    },
+    "tail_whip_mid": {
+      "anim": "slash_arc_pink",
+      "anchor": "target",
+      "offset": [
+        0,
+        -2
+      ]
+    },
+    "tail_slam_ground": {
+      "anim": "tail_whip_slam",
+      "anchor": "ground_front",
+      "offset": [
+        -6,
+        0
+      ]
+    },
+    "wing_wind_blade": {
+      "anim": "dark_wind_vortex",
+      "anchor": "ground_front",
+      "offset": [
+        -10,
+        -10
+      ]
+    },
+    "dark_vortex": {
+      "anim": "dark_wind_vortex",
+      "anchor": "target",
+      "offset": [
+        0,
+        8
+      ]
+    },
+    "dive_scythe_plunge": {
+      "anim": "spectral_scythe",
+      "anchor": "target",
+      "offset": [
+        10,
+        -10
+      ]
+    },
+    "eye_beam_twin": {
+      "anim": "eye_beam_twin",
+      "anchor": "eye_glow_near",
+      "offset": [
+        0,
+        0
+      ]
+    },
+    "gem_soul_chain": {
+      "anim": "soul_chain",
+      "anchor": "scythe_gem",
+      "offset": [
+        0,
+        0
+      ]
+    },
+    "soul_chain_explode": {
+      "anim": "gem_shockwave",
+      "anchor": "target",
+      "offset": [
+        0,
+        0
+      ]
+    },
+    "spike_thrust": {
+      "anim": "slash_arc_pink",
+      "anchor": "scythe_top_spike",
+      "offset": [
+        -12,
+        0
+      ]
+    },
+    "hook_pull": {
+      "anim": "slash_arc_dark",
+      "anchor": "target",
+      "offset": [
+        0,
+        -2
+      ]
+    },
+    "crescent_spin": {
+      "anim": "slash_arc_pink",
+      "anchor": "target",
+      "offset": [
+        4,
+        -4
+      ]
+    },
+    "flank_dash_cut": {
+      "anim": "slash_arc_dark",
+      "anchor": "target",
+      "offset": [
+        -4,
+        -6
+      ]
+    },
+    "overhead_rift_cleave": {
+      "anim": "abyss_explosion",
+      "anchor": "ground_front",
+      "offset": [
+        -10,
+        -12
+      ]
+    },
+    "mist_flood": {
+      "anim": "grave_spikes",
+      "anchor": "ground_front",
+      "offset": [
+        -16,
+        0
+      ]
+    },
+    "grave_spikes_1": {
+      "anim": "grave_spikes",
+      "anchor": "ground_front",
+      "offset": [
+        -12,
+        0
+      ]
+    },
+    "grave_spikes_2": {
+      "anim": "grave_spikes",
+      "anchor": "ground_front",
+      "offset": [
+        -22,
+        0
+      ]
+    },
+    "giant_spectral_scythe": {
+      "anim": "spectral_scythe",
+      "anchor": "target",
+      "offset": [
+        12,
+        -16
+      ]
+    },
+    "gem_shockwave_ring": {
+      "anim": "gem_shockwave",
+      "anchor": "scythe_gem",
+      "offset": [
+        0,
+        0
+      ]
+    },
+    "x_slash_1": {
+      "anim": "x_slash_cross",
+      "anchor": "target",
+      "offset": [
+        0,
+        -4
+      ]
+    },
+    "x_slash_2": {
+      "anim": "x_slash_cross",
+      "anchor": "target",
+      "offset": [
+        0,
+        -4
+      ]
+    },
+    "wing_spike_barrage": {
+      "anim": "wing_spike_barrage",
+      "anchor": "wing_front_center",
+      "offset": [
+        -34,
+        16
+      ]
+    },
+    "launch_hook_crimson": {
+      "anim": "slash_arc_pink",
+      "anchor": "target",
+      "offset": [
+        0,
+        -12
+      ]
+    },
+    "sky_split_explosion": {
+      "anim": "abyss_explosion",
+      "anchor": "target",
+      "offset": [
+        0,
+        -6
+      ]
+    },
+    "self_shield": {
+      "anim": "soul_bone_shield",
+      "anchor": "torso",
+      "offset": [
+        0,
+        -2
+      ]
+    },
+    "tu_khi_stack": {
+      "anim": "tu_khi_mark",
+      "anchor": "target",
+      "offset": [
+        0,
+        -48
+      ]
+    }
+  }
+}

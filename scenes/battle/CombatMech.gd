@@ -21,6 +21,7 @@ var execution_kills: int = 0
 var _fog_hits: Dictionary = {}   # attack id -> its hits with the fog's late cues
 var _cue_mult: float = 1.0   # fog: share of each strike's warning that is left (RunEffects.timing)
 var _hide_type: bool = false
+var blind: float = 1.0   # < 1 through an enemy turn under Veyrath's Mù Mờ (VeyrathGale): its cues come late (this share of the warning) and colourless
 
 
 static func cfg() -> Dictionary:
@@ -178,10 +179,10 @@ func boost(skill: Dictionary) -> Dictionary:
 ## The hits the timing poll should use: under fog (a run effect's timing.cueLeadMult < 1) each cue comes later.
 func cue_hits(attack: Dictionary) -> Array:
 	var hits: Array = attack.get("hits", []) as Array
-	var mult: float = _cue_mult
+	var mult: float = minf(_cue_mult, blind)
 	if mult >= 1.0:
 		return hits
-	var key: String = str(attack.get("id", "")) + "#" + str(hits.size())
+	var key: String = str(attack.get("id", "")) + "#" + str(hits.size()) + "#" + str(mult)
 	if not _fog_hits.has(key):
 		var out: Array = []
 		for h: Variant in hits:
@@ -200,7 +201,7 @@ func fog_on() -> bool:
 
 ## Fog: the strike cue must not show whether the hit can be parried (BattleHUD, BattleJuiceController); the sound still does.
 func hides_cue_type() -> bool:
-	return _hide_type
+	return _hide_type or blind < 1.0
 
 
 # ------------------------------------------------------------------ Status interactions

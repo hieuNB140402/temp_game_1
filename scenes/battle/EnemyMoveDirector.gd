@@ -8,8 +8,12 @@ extends Node
 ## hit "waveMs": a shockwave (EnemyWave) leaves the rig point "waveFrom" (default "mouth") that long before the blow and reaches the hero with it.
 ## approach (attack): "walk" (default) slides in during the cue; "dash" holds still, then rushes in just before the strike (a feint
 ## jerks forward at the feint time first); "none" stays put. "reach" (px) overrides how close he comes (rig.json "reach": a cleaver's length;
-## a claw or the horns need less). "push" (px): the hero is thrown back by the hit, or slides back on a dodge.
+## a claw or the horns need less). "push" (px): the hero is thrown back by the hit, or slides back on a dodge; negative pulls him in on a hit.
+## A hit's own "approach" / "reach" / "push" override the attack's (Veyrath's gusts stay put, his dive dashes in).
 ## Frenzy (enemy "frenzy": {phase}): from that phase on, the rig's smears burn blood red (EnemyRigFx.frenzy).
+## hit "fx": [{"id", "at", "t", "dx", "dy", "rot", "flip", "px", "additive"}]: pixel sheets (FxFlip; an enemy's own are full res:// folders)
+## played `t` s from the hit's impact (negative: before it) whatever the defence, at "hero_chest" (default), "hero_ground" or a rig point.
+## An entry with "flare": colour (and "size") is a cross glint there instead (VfxKit.flare: a blade catching the light); "shake": [px, s] shakes the screen.
 
 const DASH_SEC: float = 0.16
 const HOME_AFTER_SEC: float = 0.45   # the hero's hop clear of the reaction (_on_defense) plays out before he steps home through the shadows
@@ -47,6 +51,9 @@ func begin() -> bool:
 		var at: float = (hold + float(hit.get("impactTimeMs", 0))) / 1000.0 - rv.hit_time(clip) / spd
 		if at <= 0.005: hud.enemy_actor.play_clip(clip, spd)
 		else: get_tree().create_timer(at).timeout.connect(_start.bind(_serial, i, clip, spd))
+		for fx: Variant in hit.get("fx", []):
+			var t_fx: float = (hold + float(hit.get("impactTimeMs", 0))) / 1000.0 + float((fx as Dictionary).get("t", 0.0)) / spd
+			get_tree().create_timer(maxf(0.01, t_fx)).timeout.connect(_fx.bind(_serial, i, fx as Dictionary))
 		var wave: float = float(hit.get("waveMs", 0)) / 1000.0 / spd
 		if wave > 0.0:   # a roar's shockwave leaves the mouth `waveMs` before the blow and reaches the hero as it lands
 			var t_imp: float = (hold + float(hit.get("impactTimeMs", 0))) / 1000.0
@@ -61,6 +68,21 @@ func _wave(serial: int, idx: int, from: String, sec: float) -> void:
 	EnemyWave.spawn(hud.enemy_actor.get_parent(), rv.point_world(from), hero.global_position.y, hero.global_position.x, sec)
 
 
+func _fx(serial: int, idx: int, d: Dictionary) -> void:
+	if serial != _serial or hud.fsm.hit_index > idx or not hud.fsm.current_state in [BattleFSM.State.ENEMY_TELEGRAPH, BattleFSM.State.ENEMY_HIT_RESOLVE]:
+		return
+	var at: String = str(d.get("at", "hero_chest"))
+	var hero: UnitActor = hud.hero_actor
+	var pos: Vector2 = hero.global_position + (Vector2(0.0, -190.0) if at == "hero_chest" else Vector2.ZERO)
+	if not at.begins_with("hero"):
+		pos = hud.enemy_actor.rig_view().point_world(at)
+	pos += Vector2(float(d.get("dx", 0.0)), float(d.get("dy", 0.0)))
+	if d.has("shake"): EnemyFxKit.shake(hud, float((d["shake"] as Array)[0]), float((d["shake"] as Array)[1]))
+	if d.has("flare"): VfxKit.flare(hud.enemy_actor.get_parent(), pos, HudCues.FOG if hud.fsm.mech.blind < 1.0 else Color(str(d["flare"])), float(d.get("size", 80.0)), 0.35, deg_to_rad(float(d.get("rot", 20.0))))
+	if d.has("id"): FxFlip.play(hud.enemy_actor.get_parent(), str(d["id"]), pos,
+			{"px": float(d.get("px", 3.3)), "rot": float(d.get("rot", 0.0)), "flip_x": bool(d.get("flip", false)), "additive": bool(d.get("additive", false)), "z": 34})
+
+
 func _start(serial: int, idx: int, clip: String, spd: float) -> void:
 	var fsm: BattleFSM = hud.fsm
 	if serial != _serial or fsm.hit_index > idx or not fsm.current_state in [BattleFSM.State.ENEMY_TELEGRAPH, BattleFSM.State.ENEMY_HIT_RESOLVE]:
@@ -72,19 +94,19 @@ func _start(serial: int, idx: int, clip: String, spd: float) -> void:
 func approach(sec: float, tti: float) -> void:
 	var actor: UnitActor = hud.enemy_actor
 	var atk: Dictionary = hud.fsm.active_attack
-	var mode: String = str(atk.get("approach", "walk"))
+	var hit: Dictionary = _hit(atk)
+	var mode: String = str(hit.get("approach", atk.get("approach", "walk")))
 	if mode == "none": return
 	if actor.rig_view() == null or (mode == "walk" and not _has_clips(atk)):
 		actor.play_telegraph_approach(hud.hero_actor.position.x, sec)
 		return
-	var reach: float = float(atk.get("reach", actor.rig_view().rig.meta.get("reach", 145.0)))
+	var reach: float = float(hit.get("reach", atk.get("reach", actor.rig_view().rig.meta.get("reach", 145.0))))
 	var target: float = hud.hero_actor.position.x + reach
 	var tw: Tween = actor.create_tween()
 	actor.adopt_action_tween(tw)
 	if mode == "walk":
 		tw.tween_property(actor, "position:x", target, clampf(sec, 0.08, 1.2)).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
 		return
-	var hit: Dictionary = (atk.get("hits", []) as Array)[hud.fsm.hit_index] as Dictionary
 	var feint: float = float(hit.get("feintOffsetMs", 0)) / 1000.0
 	var wait: float = maxf(0.0, sec - DASH_SEC)
 	if feint > 0.0 and tti - feint > 0.0 and tti - feint < wait:   # the fake start: a jerk forward and a stop
@@ -101,6 +123,11 @@ func strike() -> void:
 	var atk: Dictionary = hud.fsm.active_attack
 	if hud.enemy_actor.rig_view() != null and _has_clips(atk): return   # the clip carries the blow
 	if str(atk.get("approach", "walk")) == "walk": hud.enemy_actor.play_strike_lunge()
+
+
+func _hit(atk: Dictionary) -> Dictionary:
+	var hits: Array = atk.get("hits", []) as Array
+	return hits[hud.fsm.hit_index] as Dictionary if hud.fsm.hit_index < hits.size() else {}
 
 
 func _has_clips(atk: Dictionary) -> bool:
@@ -131,12 +158,12 @@ func _on_defense(result: String, _dmg: int) -> void:
 			tw.tween_property(hero, "position:y", y0, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 		tw.tween_callback(hero.set_pose.bind("idle"))
 		return
-	var push: float = float(atk.get("push", 0))
-	if push <= 0.0 or result in ["PARRY", "PERFECT_PARRY"]: return
+	var push: float = float(_hit(atk).get("push", atk.get("push", 0)))
+	var dist: float = push if result == "HIT" else maxf(0.0, push * 0.5)   # a dodged pull (negative) leaves him where he is
+	if is_zero_approx(dist) or result in ["PARRY", "PERFECT_PARRY"]: return
 	var home: float = hero.position.x
 	var tw2: Tween = hero.create_tween()
 	hero.adopt_action_tween(tw2)
-	var dist: float = push if result == "HIT" else push * 0.5
 	tw2.tween_property(hero, "position:x", home - dist, 0.16).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
 	tw2.tween_interval(0.22)
 	tw2.tween_property(hero, "position:x", home, 0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)

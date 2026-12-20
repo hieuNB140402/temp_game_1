@@ -42,7 +42,7 @@ func start_stage_expedition(ch: int, st: int, curse_ids: Array = []) -> void:
 	chapter = ch
 	stage = st
 	mutator = str(stage_data.get("mutator", "NONE"))
-	nodes = stage_data.get("nodes", []).duplicate(true)
+	nodes = EnemyPool.roll(stage_data.get("nodes", []))   # a node's "enemyPool" is drawn now (Malvok or Veyrath)
 	if nodes.is_empty():
 		for w: Variant in stage_data.get("waves", ["enemy_hollow_footman"]):
 			nodes.append({"type": "BATTLE", "role": "NORMAL", "enemyId": str(w), "statScale": 1.0, "shieldLayers": 0})

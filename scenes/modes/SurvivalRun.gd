@@ -88,13 +88,15 @@ static func growth(w: int) -> float:
 	return v if float(g.get("cap", 0.0)) <= 0.0 else minf(float(g["cap"]), v)   # cap 0: no ceiling
 
 
-## The main target of wave `w`: the bosses in turn on a boss wave, else the arena's main.
-static func main_of(w: int) -> String:
+## The main target of wave `w`: the bosses in turn on a boss wave, else one of the arena's "mains" (the elites of Malvok's rank),
+## drawn for that wave from the run's seed, so the wave call, the card and the fight agree.
+static func main_of(w: int, seed_v: int = 0) -> String:
 	var c: Dictionary = cfg()
 	var bosses: Array = c.get("bosses", []) as Array
 	if is_boss_wave(w) and not bosses.is_empty():
 		return str(bosses[(w / maxi(1, int(c.get("bossEvery", 5))) - 1) % bosses.size()])
-	return str(c.get("main", "enemy_malvok"))
+	var mains: Array = c.get("mains", [c.get("main", "enemy_malvok")]) as Array
+	return str(mains[absi(hash("%d|%d" % [seed_v, w])) % mains.size()])
 
 
 func _init(seed_value: int = 0) -> void:
@@ -108,7 +110,7 @@ func _init(seed_value: int = 0) -> void:
 ## Wave `w`'s battle node (the current one by default): its enemy, its strength and its affixes in full.
 func node(w: int = -1) -> Dictionary:
 	var ww: int = wave if w < 0 else w
-	var main_id: String = main_of(ww)
+	var main_id: String = main_of(ww, seed_base)
 	var tn: Dictionary = BountyRun.target_node(main_id, lv)
 	var sc: float = snappedf(float(tn["statScale"]) * float(cfg().get("statScale", 1.0)) * growth(ww), 0.01)
 	var role: String = "BOSS" if is_boss_wave(ww) else "ELITE"

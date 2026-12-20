@@ -131,6 +131,7 @@ func _on_execution(killed: bool) -> void:
 func _on_staggered(on: bool) -> void:
 	_staggered = on
 	_stagger_lbl.visible = on
+	hud.enemy_actor.set_staggered(on)
 	var vr: Node2D = hud.enemy_actor.visual_root
 	vr.modulate = Color(STAGGER_TINT.r, STAGGER_TINT.g, STAGGER_TINT.b, vr.modulate.a) if on else Color(1, 1, 1, vr.modulate.a)
 	if on:

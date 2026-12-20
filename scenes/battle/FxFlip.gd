@@ -3,6 +3,7 @@ extends RefCounted
 ## Plays a pixel-art effect that was rendered to frames (pixelfx, see tools/fx/render_karma_fx.py): `assets/sprites/vfx/karma/<id>/sheet.png` + `sheet.json` (Aseprite-style, as pixelfx's
 ## render writes it). The frames are authored at low resolution, so they are drawn at `px` screen pixels per art pixel (4, like the characters) with nearest filtering. Frames are cached.
 ## `available(id)` is false until the effect has been rendered, so callers keep their procedural effect as the fallback.
+## An id that is a full "res://" folder plays the sheet there (an enemy's own effects, e.g. res://assets/sprites/vfx/enemy_veyrath/slash_arc_pink).
 
 const ROOT: String = "res://assets/sprites/vfx/karma/"
 static var _cache: Dictionary = {}
@@ -10,7 +11,11 @@ static var _pivot: Dictionary = {}
 
 
 static func available(id: String) -> bool:
-	return FileAccess.file_exists(ROOT + id + "/sheet.json")
+	return FileAccess.file_exists(_dir(id) + "sheet.json")
+
+
+static func _dir(id: String) -> String:
+	return id + "/" if id.begins_with("res://") else ROOT + id + "/"
 
 
 ## Builds (once) the SpriteFrames of an effect; null when it has not been rendered. The effect's pivot (meta.pivot, in frame px) is kept for play().
@@ -19,8 +24,8 @@ static func frames(id: String) -> SpriteFrames:
 		return _cache[id] as SpriteFrames
 	if not available(id):
 		return null
-	var meta: Variant = JSON.parse_string(FileAccess.get_file_as_string(ROOT + id + "/sheet.json"))
-	var tex: Texture2D = load(ROOT + id + "/sheet.png") as Texture2D
+	var meta: Variant = JSON.parse_string(FileAccess.get_file_as_string(_dir(id) + "sheet.json"))
+	var tex: Texture2D = load(_dir(id) + "sheet.png") as Texture2D
 	if meta == null or tex == null:
 		return null
 	var list: Array = []

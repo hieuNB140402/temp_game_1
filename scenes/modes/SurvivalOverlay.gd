@@ -25,7 +25,7 @@ static func announce(ov: ExpeditionOverlay) -> void:
 	if not _on(ov): return
 	var r: SurvivalRun = _run(ov)
 	var n: Dictionary = ov._em().call("get_current_node") as Dictionary
-	var main_name: String = str((ModeCatalog._dm().call("get_enemy", SurvivalRun.main_of(r.wave)) as Dictionary).get("name", ""))
+	var main_name: String = str((ModeCatalog._dm().call("get_enemy", SurvivalRun.main_of(r.wave, r.seed_base)) as Dictionary).get("name", ""))
 	var head: String = ("WAVE %d: %s" % [r.wave, main_name] if SurvivalRun.is_boss_wave(r.wave) else "WAVE %d" % r.wave).to_upper()
 	var lines: Array[String] = []
 	var names: Array[String] = []

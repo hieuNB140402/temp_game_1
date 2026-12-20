@@ -28,7 +28,7 @@ static func telegraph(hud: BattleHUD, can_parry: bool, time_to_impact_ms: int) -
 	var lead_ms: int = int(stats.get("parryWindowMs", 120)) if (can_parry or fog) else int(stats.get("dodgeWindowMs", 200))
 	hud.moves.approach(float(maxi(100, time_to_impact_ms - lead_ms)) / 1000.0, float(time_to_impact_ms) / 1000.0)   # walk, dash or stay (EnemyMoveDirector)
 	if fog:
-		ThemeHelper.set_banner(hud.state_banner_bg, hud.state_banner, "IN THE FOG: LISTEN", FOG, FOG.darkened(0.35), false)
+		ThemeHelper.set_banner(hud.state_banner_bg, hud.state_banner, "BLINDED: LISTEN" if hud.fsm.mech.blind < 1.0 else "IN THE FOG: LISTEN", FOG, FOG.darkened(0.35), false)   # Mù Mờ (VeyrathGale)
 		return
 	var col: Color = Color(1.0, 0.86, 0.44) if can_parry else Color(1.0, 0.30, 0.36)
 	ThemeHelper.set_banner(hud.state_banner_bg, hud.state_banner, "TELEGRAPH: PREPARE PARRY" if can_parry else "UNBLOCKABLE: PREPARE DODGE", col, col.darkened(0.25), false)

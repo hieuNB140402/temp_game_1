@@ -15,6 +15,7 @@ const POSES: Array[String] = ["idle", "telegraph", "strike", "parry_dodge", "hur
 var unit_id: String = ""
 var is_player: bool = true
 var current_pose: String = "idle"
+var rest_pose: String = "idle"   # what "idle" plays: a staggered rig's "stunned" loop (set_staggered)
 
 var _home_pos: Vector2 = Vector2.ZERO
 var _pose_textures: Dictionary = {}
@@ -44,6 +45,7 @@ func update_home_position(pos: Vector2) -> void:
 
 func setup_unit(new_unit_id: String, is_player_unit: bool, is_boss: bool = false) -> void:
 	unit_id = new_unit_id
+	rest_pose = "idle"   # a new unit is on its feet (the last one may have died stunned)
 	is_player = is_player_unit
 	_pose_textures.clear()
 	_using_textures = false
@@ -92,6 +94,10 @@ func setup_unit(new_unit_id: String, is_player_unit: bool, is_boss: bool = false
 	start_idle_breathing()
 
 func set_pose(pose_name: String) -> void:
+	if rest_pose != "idle" and _rig != null and pose_name in ["idle", "telegraph", "hurt"]:   # staggered: the stagger clip plays out, then the stunned loop; a hit flinches it
+		if _rig.rig.current == "stagger" and _rig.rig.playing: return
+		if pose_name == "hurt" and _rig.rig.has_anim("hurt_stunned"): pose_name = "hurt_stunned"
+		elif pose_name != "hurt": pose_name = rest_pose
 	if _rig != null and _rig.rig.has_anim(pose_name):
 		current_pose = pose_name; _rig.view.visible = true; anim_sprite.visible = false; _rig.rig.play(pose_name); _clip_started(pose_name, 1.0); return
 	if _using_sprite_frames and anim_sprite.sprite_frames != null:
@@ -195,6 +201,11 @@ func return_to_home(duration_sec: float = 0.28, reset_pose: bool = true) -> void
 	if _rig != null and _rig.rig.efx != null: _action_tween.tween_interval(maxf(0.01, _rig.rig.efx.blow_left()))   # a held blow lands where it was aimed first
 	_action_tween.tween_property(self, "position:x", _home_pos.x, clampf(duration_sec, 0.08, 0.6)).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
 	if reset_pose: _action_tween.tween_callback(set_pose.bind("idle"))
+
+func set_staggered(on: bool) -> void:   # a rig with "stagger" / "stunned" / "recover" clips reels, sways dazed, then gets back up
+	if _rig == null or not _rig.rig.has_anim("stunned") or (rest_pose == "stunned") == on or current_pose == "defeated": return
+	rest_pose = "stunned" if on else "idle"
+	_kill_action_tween(); set_pose("stagger" if on else "recover")
 
 func play_parry_dodge(is_parry: bool, is_perfect_dodge: bool = false) -> void:
 	_kill_action_tween()

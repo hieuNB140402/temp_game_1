@@ -35,8 +35,9 @@ with tempfile.TemporaryDirectory() as tmp:
     root = Path(tmp) / "root"; files = Path(tmp) / "files"; files.mkdir()
     shutil.copytree(PROJECT / "data", root / "data")
     shutil.copytree(PROJECT / "assets" / "audio" / "sfx", root / "assets" / "audio" / "sfx", ignore=shutil.ignore_patterns("*.import"))
-    RIG = "assets/sprites/units/enemy_malvok/rig/rig.json"   # the validator checks an enemy's sound clips against its rig
-    (root / RIG).parent.mkdir(parents=True); shutil.copy(PROJECT / RIG, root / RIG)
+    for eid in json.loads((PROJECT / "data" / "audio.json").read_text(encoding="utf-8")).get("enemies", {}):   # the validator checks an enemy's
+        RIG = f"assets/sprites/units/{eid}/rig/rig.json"                                                     # sound clips against its rig
+        (root / RIG).parent.mkdir(parents=True); shutil.copy(PROJECT / RIG, root / RIG)
     manifest = json.loads((PROJECT / "tools/audio/samurai_cues.json").read_text(encoding="utf-8"))
     scratch_audio = json.loads((root / "data" / "audio.json").read_text(encoding="utf-8"))   # start from the state before any cue was wired
     scratch_hero = scratch_audio["heroes"][manifest["hero"]]

@@ -1,0 +1,1214 @@
+{
+  "meta": {
+    "character": "veyrath_abyssal_reaper",
+    "grid": {
+      "width": 128,
+      "height": 128
+    },
+    "coordinate_system": "top_left_origin_y_down_godot_2d",
+    "ground_origin_px": {
+      "x": 63.5,
+      "y": 114.0
+    },
+    "atlas_image": "atlas/demon_atlas.png",
+    "atlas_size": {
+      "w": 256,
+      "h": 128
+    },
+    "texture_filter": "NEAREST",
+    "display_name": "Veyrath — Sứ Giả Hắc Dực",
+    "skills_file": "atlas/veyrath_skills.json",
+    "animations_file": "atlas/veyrath_animations.json"
+  },
+  "bones": [
+    {
+      "name": "root",
+      "parent": null,
+      "world_pos": {
+        "x": 63.5,
+        "y": 114.0
+      },
+      "local_pos": {
+        "x": 63.5,
+        "y": 114.0
+      },
+      "rotation_deg": 0.0,
+      "length": 0.0,
+      "slot": null
+    },
+    {
+      "name": "pelvis",
+      "parent": "root",
+      "world_pos": {
+        "x": 63.5,
+        "y": 77.5
+      },
+      "local_pos": {
+        "x": 0.0,
+        "y": -36.5
+      },
+      "rotation_deg": 0.0,
+      "length": 36.5,
+      "z_index": 14,
+      "role": "core",
+      "slot": "pelvis"
+    },
+    {
+      "name": "tail_base",
+      "parent": "pelvis",
+      "world_pos": {
+        "x": 74.0,
+        "y": 86.0
+      },
+      "local_pos": {
+        "x": 10.5,
+        "y": 8.5
+      },
+      "rotation_deg": 0.0,
+      "length": 13.51,
+      "z_index": 1,
+      "role": "tail",
+      "slot": "tail_base"
+    },
+    {
+      "name": "leg_back_thigh",
+      "parent": "pelvis",
+      "world_pos": {
+        "x": 55.5,
+        "y": 78.5
+      },
+      "local_pos": {
+        "x": -8.0,
+        "y": 1.0
+      },
+      "rotation_deg": 0.0,
+      "length": 8.06,
+      "z_index": 8,
+      "role": "leg",
+      "slot": "leg_back_thigh"
+    },
+    {
+      "name": "torso",
+      "parent": "pelvis",
+      "world_pos": {
+        "x": 63.5,
+        "y": 71.5
+      },
+      "local_pos": {
+        "x": 0.0,
+        "y": -6.0
+      },
+      "rotation_deg": 0.0,
+      "length": 6.0,
+      "z_index": 9,
+      "role": "core",
+      "slot": "torso"
+    },
+    {
+      "name": "leg_front_thigh",
+      "parent": "pelvis",
+      "world_pos": {
+        "x": 73.0,
+        "y": 78.5
+      },
+      "local_pos": {
+        "x": 9.5,
+        "y": 1.0
+      },
+      "rotation_deg": 0.0,
+      "length": 9.55,
+      "z_index": 12,
+      "role": "leg",
+      "slot": "leg_front_thigh"
+    },
+    {
+      "name": "loincloth",
+      "parent": "pelvis",
+      "world_pos": {
+        "x": 63.0,
+        "y": 81.5
+      },
+      "local_pos": {
+        "x": -0.5,
+        "y": 4.0
+      },
+      "rotation_deg": 0.0,
+      "length": 4.03,
+      "z_index": 13,
+      "role": "cloth",
+      "slot": "loincloth"
+    },
+    {
+      "name": "tail_tip",
+      "parent": "tail_base",
+      "world_pos": {
+        "x": 101.0,
+        "y": 94.0
+      },
+      "local_pos": {
+        "x": 27.0,
+        "y": 8.0
+      },
+      "rotation_deg": 0.0,
+      "length": 28.16,
+      "z_index": 2,
+      "role": "tail",
+      "slot": "tail_tip"
+    },
+    {
+      "name": "leg_back_shin",
+      "parent": "leg_back_thigh",
+      "world_pos": {
+        "x": 46.0,
+        "y": 91.5
+      },
+      "local_pos": {
+        "x": -9.5,
+        "y": 13.0
+      },
+      "rotation_deg": 0.0,
+      "length": 16.1,
+      "z_index": 7,
+      "role": "leg",
+      "slot": "leg_back_shin"
+    },
+    {
+      "name": "wing_back",
+      "parent": "torso",
+      "world_pos": {
+        "x": 64.0,
+        "y": 42.0
+      },
+      "local_pos": {
+        "x": 0.5,
+        "y": -29.5
+      },
+      "rotation_deg": 0.0,
+      "length": 29.5,
+      "z_index": 0,
+      "role": "wing",
+      "slot": "wing_back"
+    },
+    {
+      "name": "wing_front_inner",
+      "parent": "torso",
+      "world_pos": {
+        "x": 75.5,
+        "y": 44.0
+      },
+      "local_pos": {
+        "x": 12.0,
+        "y": -27.5
+      },
+      "rotation_deg": 0.0,
+      "length": 30.0,
+      "z_index": 4,
+      "role": "wing",
+      "slot": "wing_front_inner"
+    },
+    {
+      "name": "arm_back_upper",
+      "parent": "torso",
+      "world_pos": {
+        "x": 52.5,
+        "y": 57.5
+      },
+      "local_pos": {
+        "x": -11.0,
+        "y": -14.0
+      },
+      "rotation_deg": 0.0,
+      "length": 17.8,
+      "z_index": 5,
+      "role": "arm",
+      "slot": "arm_back_upper"
+    },
+    {
+      "name": "head",
+      "parent": "torso",
+      "world_pos": {
+        "x": 56.5,
+        "y": 47.0
+      },
+      "local_pos": {
+        "x": -7.0,
+        "y": -24.5
+      },
+      "rotation_deg": 0.0,
+      "length": 25.48,
+      "z_index": 19,
+      "role": "head",
+      "slot": "head"
+    },
+    {
+      "name": "arm_front_upper",
+      "parent": "torso",
+      "world_pos": {
+        "x": 74.5,
+        "y": 51.0
+      },
+      "local_pos": {
+        "x": 11.0,
+        "y": -20.5
+      },
+      "rotation_deg": 0.0,
+      "length": 23.26,
+      "z_index": 21,
+      "role": "arm",
+      "slot": "arm_front_upper"
+    },
+    {
+      "name": "leg_front_shin",
+      "parent": "leg_front_thigh",
+      "world_pos": {
+        "x": 81.5,
+        "y": 94.0
+      },
+      "local_pos": {
+        "x": 8.5,
+        "y": 15.5
+      },
+      "rotation_deg": 0.0,
+      "length": 17.68,
+      "z_index": 11,
+      "role": "leg",
+      "slot": "leg_front_shin"
+    },
+    {
+      "name": "leg_back_foot",
+      "parent": "leg_back_shin",
+      "world_pos": {
+        "x": 48.0,
+        "y": 107.5
+      },
+      "local_pos": {
+        "x": 2.0,
+        "y": 16.0
+      },
+      "rotation_deg": 0.0,
+      "length": 16.12,
+      "z_index": 6,
+      "role": "leg",
+      "slot": "leg_back_foot"
+    },
+    {
+      "name": "wing_front_outer",
+      "parent": "wing_front_inner",
+      "world_pos": {
+        "x": 89.5,
+        "y": 26.0
+      },
+      "local_pos": {
+        "x": 14.0,
+        "y": -18.0
+      },
+      "rotation_deg": 0.0,
+      "length": 22.8,
+      "z_index": 3,
+      "role": "wing",
+      "slot": "wing_front_outer"
+    },
+    {
+      "name": "arm_back_forearm",
+      "parent": "arm_back_upper",
+      "world_pos": {
+        "x": 45.0,
+        "y": 65.5
+      },
+      "local_pos": {
+        "x": -7.5,
+        "y": 8.0
+      },
+      "rotation_deg": 0.0,
+      "length": 10.97,
+      "z_index": 15,
+      "role": "arm",
+      "slot": "arm_back_forearm"
+    },
+    {
+      "name": "jaw",
+      "parent": "head",
+      "world_pos": {
+        "x": 52.0,
+        "y": 50.5
+      },
+      "local_pos": {
+        "x": -4.5,
+        "y": 3.5
+      },
+      "rotation_deg": 0.0,
+      "length": 5.7,
+      "z_index": 20,
+      "role": "head",
+      "slot": "jaw"
+    },
+    {
+      "name": "pauldron_front",
+      "parent": "arm_front_upper",
+      "world_pos": {
+        "x": 70.5,
+        "y": 48.0
+      },
+      "local_pos": {
+        "x": -4.0,
+        "y": -3.0
+      },
+      "rotation_deg": 0.0,
+      "length": 5.0,
+      "z_index": 22,
+      "role": "armor",
+      "slot": "pauldron_front"
+    },
+    {
+      "name": "arm_front_forearm",
+      "parent": "arm_front_upper",
+      "world_pos": {
+        "x": 82.5,
+        "y": 60.0
+      },
+      "local_pos": {
+        "x": 8.0,
+        "y": 9.0
+      },
+      "rotation_deg": 0.0,
+      "length": 12.04,
+      "z_index": 24,
+      "role": "arm",
+      "slot": "arm_front_forearm"
+    },
+    {
+      "name": "leg_front_foot",
+      "parent": "leg_front_shin",
+      "world_pos": {
+        "x": 86.5,
+        "y": 110.5
+      },
+      "local_pos": {
+        "x": 5.0,
+        "y": 16.5
+      },
+      "rotation_deg": 0.0,
+      "length": 17.24,
+      "z_index": 10,
+      "role": "leg",
+      "slot": "leg_front_foot"
+    },
+    {
+      "name": "hand_back",
+      "parent": "arm_back_forearm",
+      "world_pos": {
+        "x": 38.0,
+        "y": 74.5
+      },
+      "local_pos": {
+        "x": -7.0,
+        "y": 9.0
+      },
+      "rotation_deg": 0.0,
+      "length": 11.4,
+      "z_index": 18,
+      "role": "arm",
+      "slot": "hand_back"
+    },
+    {
+      "name": "hand_front",
+      "parent": "arm_front_forearm",
+      "world_pos": {
+        "x": 87.0,
+        "y": 71.5
+      },
+      "local_pos": {
+        "x": 4.5,
+        "y": 11.5
+      },
+      "rotation_deg": 0.0,
+      "length": 12.35,
+      "z_index": 23,
+      "role": "arm",
+      "slot": "hand_front"
+    },
+    {
+      "name": "scythe",
+      "parent": "hand_back",
+      "world_pos": {
+        "x": 38.0,
+        "y": 75.5
+      },
+      "local_pos": {
+        "x": 0.0,
+        "y": 1.0
+      },
+      "rotation_deg": 0.0,
+      "length": 1.0,
+      "z_index": 16,
+      "role": "weapon",
+      "slot": "scythe"
+    },
+    {
+      "name": "scythe_fx",
+      "parent": "scythe",
+      "world_pos": {
+        "x": 38.0,
+        "y": 75.5
+      },
+      "local_pos": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "rotation_deg": 0.0,
+      "length": 0.0,
+      "z_index": 17,
+      "role": "fx",
+      "slot": "scythe_fx"
+    }
+  ],
+  "draw_order": [
+    "wing_back",
+    "tail_base",
+    "tail_tip",
+    "wing_front_outer",
+    "wing_front_inner",
+    "arm_back_upper",
+    "leg_back_foot",
+    "leg_back_shin",
+    "leg_back_thigh",
+    "torso",
+    "leg_front_foot",
+    "leg_front_shin",
+    "leg_front_thigh",
+    "loincloth",
+    "pelvis",
+    "arm_back_forearm",
+    "scythe",
+    "scythe_fx",
+    "hand_back",
+    "head",
+    "jaw",
+    "arm_front_upper",
+    "pauldron_front",
+    "hand_front",
+    "arm_front_forearm"
+  ],
+  "slots": {
+    "wing_back": {
+      "bone": "wing_back",
+      "z_index": 0,
+      "atlas_region": {
+        "x": 220,
+        "y": 2,
+        "w": 30,
+        "h": 32
+      },
+      "source_rect_128": {
+        "x": 44,
+        "y": 17,
+        "w": 30,
+        "h": 32
+      },
+      "sprite_offset": {
+        "x": -20.0,
+        "y": -25.0
+      },
+      "part_png": "parts/wing_back.png",
+      "full_canvas_png": "parts_128x128/wing_back.png"
+    },
+    "tail_base": {
+      "bone": "tail_base",
+      "z_index": 1,
+      "atlas_region": {
+        "x": 155,
+        "y": 56,
+        "w": 40,
+        "h": 19
+      },
+      "source_rect_128": {
+        "x": 69,
+        "y": 81,
+        "w": 40,
+        "h": 19
+      },
+      "sprite_offset": {
+        "x": -5.0,
+        "y": -5.0
+      },
+      "part_png": "parts/tail_base.png",
+      "full_canvas_png": "parts_128x128/tail_base.png"
+    },
+    "tail_tip": {
+      "bone": "tail_tip",
+      "z_index": 2,
+      "atlas_region": {
+        "x": 96,
+        "y": 84,
+        "w": 20,
+        "h": 10
+      },
+      "source_rect_128": {
+        "x": 101,
+        "y": 89,
+        "w": 20,
+        "h": 10
+      },
+      "sprite_offset": {
+        "x": 0.0,
+        "y": -5.0
+      },
+      "part_png": "parts/tail_tip.png",
+      "full_canvas_png": "parts_128x128/tail_tip.png"
+    },
+    "wing_front_outer": {
+      "bone": "wing_front_outer",
+      "z_index": 3,
+      "atlas_region": {
+        "x": 143,
+        "y": 2,
+        "w": 43,
+        "h": 39
+      },
+      "source_rect_128": {
+        "x": 82,
+        "y": 16,
+        "w": 43,
+        "h": 39
+      },
+      "sprite_offset": {
+        "x": -7.5,
+        "y": -10.0
+      },
+      "part_png": "parts/wing_front_outer.png",
+      "full_canvas_png": "parts_128x128/wing_front_outer.png"
+    },
+    "wing_front_inner": {
+      "bone": "wing_front_inner",
+      "z_index": 4,
+      "atlas_region": {
+        "x": 74,
+        "y": 2,
+        "w": 29,
+        "h": 41
+      },
+      "source_rect_128": {
+        "x": 67,
+        "y": 14,
+        "w": 29,
+        "h": 41
+      },
+      "sprite_offset": {
+        "x": -8.5,
+        "y": -30.0
+      },
+      "part_png": "parts/wing_front_inner.png",
+      "full_canvas_png": "parts_128x128/wing_front_inner.png"
+    },
+    "arm_back_upper": {
+      "bone": "arm_back_upper",
+      "z_index": 5,
+      "atlas_region": {
+        "x": 197,
+        "y": 56,
+        "w": 19,
+        "h": 19
+      },
+      "source_rect_128": {
+        "x": 40,
+        "y": 52,
+        "w": 19,
+        "h": 19
+      },
+      "sprite_offset": {
+        "x": -12.5,
+        "y": -5.5
+      },
+      "part_png": "parts/arm_back_upper.png",
+      "full_canvas_png": "parts_128x128/arm_back_upper.png"
+    },
+    "leg_back_foot": {
+      "bone": "leg_back_foot",
+      "z_index": 6,
+      "atlas_region": {
+        "x": 79,
+        "y": 84,
+        "w": 15,
+        "h": 11
+      },
+      "source_rect_128": {
+        "x": 38,
+        "y": 103,
+        "w": 15,
+        "h": 11
+      },
+      "sprite_offset": {
+        "x": -10.0,
+        "y": -4.5
+      },
+      "part_png": "parts/leg_back_foot.png",
+      "full_canvas_png": "parts_128x128/leg_back_foot.png"
+    },
+    "leg_back_shin": {
+      "bone": "leg_back_shin",
+      "z_index": 7,
+      "atlas_region": {
+        "x": 45,
+        "y": 56,
+        "w": 21,
+        "h": 24
+      },
+      "source_rect_128": {
+        "x": 38,
+        "y": 86,
+        "w": 21,
+        "h": 24
+      },
+      "sprite_offset": {
+        "x": -8.0,
+        "y": -5.5
+      },
+      "part_png": "parts/leg_back_shin.png",
+      "full_canvas_png": "parts_128x128/leg_back_shin.png"
+    },
+    "leg_back_thigh": {
+      "bone": "leg_back_thigh",
+      "z_index": 8,
+      "atlas_region": {
+        "x": 111,
+        "y": 56,
+        "w": 21,
+        "h": 21
+      },
+      "source_rect_128": {
+        "x": 42,
+        "y": 71,
+        "w": 21,
+        "h": 21
+      },
+      "sprite_offset": {
+        "x": -13.5,
+        "y": -7.5
+      },
+      "part_png": "parts/leg_back_thigh.png",
+      "full_canvas_png": "parts_128x128/leg_back_thigh.png"
+    },
+    "torso": {
+      "bone": "torso",
+      "z_index": 9,
+      "atlas_region": {
+        "x": 105,
+        "y": 2,
+        "w": 36,
+        "h": 40
+      },
+      "source_rect_128": {
+        "x": 46,
+        "y": 39,
+        "w": 36,
+        "h": 40
+      },
+      "sprite_offset": {
+        "x": -17.5,
+        "y": -32.5
+      },
+      "part_png": "parts/torso.png",
+      "full_canvas_png": "parts_128x128/torso.png"
+    },
+    "leg_front_foot": {
+      "bone": "leg_front_foot",
+      "z_index": 10,
+      "atlas_region": {
+        "x": 15,
+        "y": 84,
+        "w": 15,
+        "h": 14
+      },
+      "source_rect_128": {
+        "x": 82,
+        "y": 105,
+        "w": 15,
+        "h": 14
+      },
+      "sprite_offset": {
+        "x": -4.5,
+        "y": -5.5
+      },
+      "part_png": "parts/leg_front_foot.png",
+      "full_canvas_png": "parts_128x128/leg_front_foot.png"
+    },
+    "leg_front_shin": {
+      "bone": "leg_front_shin",
+      "z_index": 11,
+      "atlas_region": {
+        "x": 134,
+        "y": 56,
+        "w": 19,
+        "h": 21
+      },
+      "source_rect_128": {
+        "x": 74,
+        "y": 90,
+        "w": 19,
+        "h": 21
+      },
+      "sprite_offset": {
+        "x": -7.5,
+        "y": -4.0
+      },
+      "part_png": "parts/leg_front_shin.png",
+      "full_canvas_png": "parts_128x128/leg_front_shin.png"
+    },
+    "leg_front_thigh": {
+      "bone": "leg_front_thigh",
+      "z_index": 12,
+      "atlas_region": {
+        "x": 19,
+        "y": 56,
+        "w": 24,
+        "h": 25
+      },
+      "source_rect_128": {
+        "x": 66,
+        "y": 71,
+        "w": 24,
+        "h": 25
+      },
+      "sprite_offset": {
+        "x": -7.0,
+        "y": -7.5
+      },
+      "part_png": "parts/leg_front_thigh.png",
+      "full_canvas_png": "parts_128x128/leg_front_thigh.png"
+    },
+    "loincloth": {
+      "bone": "loincloth",
+      "z_index": 13,
+      "atlas_region": {
+        "x": 2,
+        "y": 56,
+        "w": 15,
+        "h": 26
+      },
+      "source_rect_128": {
+        "x": 56,
+        "y": 77,
+        "w": 15,
+        "h": 26
+      },
+      "sprite_offset": {
+        "x": -7.0,
+        "y": -4.5
+      },
+      "part_png": "parts/loincloth.png",
+      "full_canvas_png": "parts_128x128/loincloth.png"
+    },
+    "pelvis": {
+      "bone": "pelvis",
+      "z_index": 14,
+      "atlas_region": {
+        "x": 32,
+        "y": 84,
+        "w": 26,
+        "h": 13
+      },
+      "source_rect_128": {
+        "x": 51,
+        "y": 71,
+        "w": 26,
+        "h": 13
+      },
+      "sprite_offset": {
+        "x": -12.5,
+        "y": -6.5
+      },
+      "part_png": "parts/pelvis.png",
+      "full_canvas_png": "parts_128x128/pelvis.png"
+    },
+    "arm_back_forearm": {
+      "bone": "arm_back_forearm",
+      "z_index": 15,
+      "atlas_region": {
+        "x": 234,
+        "y": 56,
+        "w": 19,
+        "h": 17
+      },
+      "source_rect_128": {
+        "x": 33,
+        "y": 61,
+        "w": 19,
+        "h": 17
+      },
+      "sprite_offset": {
+        "x": -12.0,
+        "y": -4.5
+      },
+      "part_png": "parts/arm_back_forearm.png",
+      "full_canvas_png": "parts_128x128/arm_back_forearm.png"
+    },
+    "scythe": {
+      "bone": "scythe",
+      "z_index": 16,
+      "atlas_region": {
+        "x": 2,
+        "y": 2,
+        "w": 46,
+        "h": 52
+      },
+      "source_rect_128": {
+        "x": 4,
+        "y": 55,
+        "w": 46,
+        "h": 52
+      },
+      "sprite_offset": {
+        "x": -34.0,
+        "y": -20.5
+      },
+      "part_png": "parts/scythe.png",
+      "full_canvas_png": "parts_128x128/scythe.png"
+    },
+    "scythe_fx": {
+      "bone": "scythe_fx",
+      "z_index": 17,
+      "atlas_region": {
+        "x": 50,
+        "y": 2,
+        "w": 22,
+        "h": 46
+      },
+      "source_rect_128": {
+        "x": 4,
+        "y": 52,
+        "w": 22,
+        "h": 46
+      },
+      "sprite_offset": {
+        "x": -34.0,
+        "y": -23.5
+      },
+      "part_png": "parts/scythe_fx.png",
+      "full_canvas_png": "parts_128x128/scythe_fx.png"
+    },
+    "hand_back": {
+      "bone": "hand_back",
+      "z_index": 18,
+      "atlas_region": {
+        "x": 118,
+        "y": 84,
+        "w": 11,
+        "h": 9
+      },
+      "source_rect_128": {
+        "x": 31,
+        "y": 72,
+        "w": 11,
+        "h": 9
+      },
+      "sprite_offset": {
+        "x": -7.0,
+        "y": -2.5
+      },
+      "part_png": "parts/hand_back.png",
+      "full_canvas_png": "parts_128x128/hand_back.png"
+    },
+    "head": {
+      "bone": "head",
+      "z_index": 19,
+      "atlas_region": {
+        "x": 188,
+        "y": 2,
+        "w": 30,
+        "h": 34
+      },
+      "source_rect_128": {
+        "x": 39,
+        "y": 26,
+        "w": 30,
+        "h": 34
+      },
+      "sprite_offset": {
+        "x": -17.5,
+        "y": -21.0
+      },
+      "part_png": "parts/head.png",
+      "full_canvas_png": "parts_128x128/head.png"
+    },
+    "jaw": {
+      "bone": "jaw",
+      "z_index": 20,
+      "atlas_region": {
+        "x": 60,
+        "y": 84,
+        "w": 17,
+        "h": 11
+      },
+      "source_rect_128": {
+        "x": 39,
+        "y": 50,
+        "w": 17,
+        "h": 11
+      },
+      "sprite_offset": {
+        "x": -13.0,
+        "y": -0.5
+      },
+      "part_png": "parts/jaw.png",
+      "full_canvas_png": "parts_128x128/jaw.png"
+    },
+    "arm_front_upper": {
+      "bone": "arm_front_upper",
+      "z_index": 21,
+      "atlas_region": {
+        "x": 68,
+        "y": 56,
+        "w": 20,
+        "h": 22
+      },
+      "source_rect_128": {
+        "x": 67,
+        "y": 44,
+        "w": 20,
+        "h": 22
+      },
+      "sprite_offset": {
+        "x": -7.5,
+        "y": -7.0
+      },
+      "part_png": "parts/arm_front_upper.png",
+      "full_canvas_png": "parts_128x128/arm_front_upper.png"
+    },
+    "pauldron_front": {
+      "bone": "pauldron_front",
+      "z_index": 22,
+      "atlas_region": {
+        "x": 90,
+        "y": 56,
+        "w": 19,
+        "h": 22
+      },
+      "source_rect_128": {
+        "x": 62,
+        "y": 37,
+        "w": 19,
+        "h": 22
+      },
+      "sprite_offset": {
+        "x": -8.5,
+        "y": -11.0
+      },
+      "part_png": "parts/pauldron_front.png",
+      "full_canvas_png": "parts_128x128/pauldron_front.png"
+    },
+    "hand_front": {
+      "bone": "hand_front",
+      "z_index": 23,
+      "atlas_region": {
+        "x": 218,
+        "y": 56,
+        "w": 14,
+        "h": 18
+      },
+      "source_rect_128": {
+        "x": 80,
+        "y": 67,
+        "w": 14,
+        "h": 18
+      },
+      "sprite_offset": {
+        "x": -7.0,
+        "y": -4.5
+      },
+      "part_png": "parts/hand_front.png",
+      "full_canvas_png": "parts_128x128/hand_front.png"
+    },
+    "arm_front_forearm": {
+      "bone": "arm_front_forearm",
+      "z_index": 24,
+      "atlas_region": {
+        "x": 2,
+        "y": 84,
+        "w": 11,
+        "h": 17
+      },
+      "source_rect_128": {
+        "x": 82,
+        "y": 54,
+        "w": 11,
+        "h": 17
+      },
+      "sprite_offset": {
+        "x": -0.5,
+        "y": -6.0
+      },
+      "part_png": "parts/arm_front_forearm.png",
+      "full_canvas_png": "parts_128x128/arm_front_forearm.png"
+    }
+  },
+  "animations_hint": {
+    "idle": {
+      "duration": 1.6,
+      "loop": true,
+      "notes": "Subtle breathing on torso/head/jaw, wing flap, tail wave, loincloth sway, scythe poise"
+    },
+    "attack_scythe_slash": {
+      "duration": 0.75,
+      "loop": false,
+      "notes": "Raise arm_back_upper/forearm/scythe, roar jaw open, lunge forward and cleave"
+    }
+  },
+  "markers": [
+    {
+      "name": "eye_glow_near",
+      "bone": "head",
+      "world_pos": {
+        "x": 47.5,
+        "y": 43.5
+      },
+      "local_pos": {
+        "x": -9.0,
+        "y": -3.5
+      },
+      "purpose": "Eye beam origin (near violet eye)"
+    },
+    {
+      "name": "eye_glow_far",
+      "bone": "head",
+      "world_pos": {
+        "x": 41.5,
+        "y": 44.5
+      },
+      "local_pos": {
+        "x": -15.0,
+        "y": -2.5
+      },
+      "purpose": "Eye beam origin (far violet eye)"
+    },
+    {
+      "name": "mouth_center",
+      "bone": "head",
+      "world_pos": {
+        "x": 46.5,
+        "y": 51.5
+      },
+      "local_pos": {
+        "x": -10.0,
+        "y": 4.5
+      },
+      "purpose": "Roar / dark breath origin"
+    },
+    {
+      "name": "scythe_gem",
+      "bone": "scythe",
+      "world_pos": {
+        "x": 17.0,
+        "y": 67.5
+      },
+      "local_pos": {
+        "x": -21.0,
+        "y": -8.0
+      },
+      "purpose": "Crimson soul-gem flare & chain origin"
+    },
+    {
+      "name": "scythe_tip",
+      "bone": "scythe",
+      "world_pos": {
+        "x": 17.5,
+        "y": 106.0
+      },
+      "local_pos": {
+        "x": -20.5,
+        "y": 30.5
+      },
+      "purpose": "Curved blade slash trail anchor"
+    },
+    {
+      "name": "scythe_top_spike",
+      "bone": "scythe",
+      "world_pos": {
+        "x": 4.0,
+        "y": 62.0
+      },
+      "local_pos": {
+        "x": -34.0,
+        "y": -13.5
+      },
+      "purpose": "Forward piercing spike tip (Skill 5 Hit 1)"
+    },
+    {
+      "name": "scythe_upper_tip",
+      "bone": "scythe",
+      "world_pos": {
+        "x": 24.0,
+        "y": 55.0
+      },
+      "local_pos": {
+        "x": -14.0,
+        "y": -20.5
+      },
+      "purpose": "Upper crescent tip"
+    },
+    {
+      "name": "hand_front_claw",
+      "bone": "hand_front",
+      "world_pos": {
+        "x": 89.0,
+        "y": 82.0
+      },
+      "local_pos": {
+        "x": 2.0,
+        "y": 10.5
+      },
+      "purpose": "Left claw swipe VFX anchor (Skill 2 Hit 1)"
+    },
+    {
+      "name": "tail_tip_spike",
+      "bone": "tail_tip",
+      "world_pos": {
+        "x": 120.0,
+        "y": 98.0
+      },
+      "local_pos": {
+        "x": 19.0,
+        "y": 4.0
+      },
+      "purpose": "Barbed tail slam/whip trail anchor"
+    },
+    {
+      "name": "wing_front_center",
+      "bone": "wing_front_inner",
+      "world_pos": {
+        "x": 94.0,
+        "y": 34.0
+      },
+      "local_pos": {
+        "x": 18.5,
+        "y": -10.0
+      },
+      "purpose": "Wing wind gust / spike barrage origin"
+    },
+    {
+      "name": "wing_back_center",
+      "bone": "wing_back",
+      "world_pos": {
+        "x": 58.0,
+        "y": 28.0
+      },
+      "local_pos": {
+        "x": -6.0,
+        "y": -14.0
+      },
+      "purpose": "Secondary wing wind origin"
+    },
+    {
+      "name": "ground_front",
+      "bone": "root",
+      "world_pos": {
+        "x": 18.0,
+        "y": 114.0
+      },
+      "local_pos": {
+        "x": -45.5,
+        "y": 0.0
+      },
+      "purpose": "Front ground impact / spike wave origin"
+    }
+  ]
+}

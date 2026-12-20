@@ -347,6 +347,1136 @@
           ]
         }
       ]
+    },
+    {
+      "id": "enemy_veyrath",
+      "name": "Veyrath",
+      "title": "Abyssal Reaper",
+      "tier": "NORMAL",
+      "baseStats": {
+        "maxHp": 340,
+        "attack": 44,
+        "defense": 19,
+        "maxBreakGauge": 140
+      },
+      "phase2ThresholdHpRatio": 0.5,
+      "attacks": [
+        {
+          "id": "atk_veyrath_scythe",
+          "intentIcon": "COMBO_2",
+          "phase": 1,
+          "weight": 30,
+          "reach": 240,
+          "hits": [
+            {
+              "telegraphCueMs": 420,
+              "impactTimeMs": 950,
+              "damageMultiplier": 0.55,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_scythe_1",
+              "miasma": 1,
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_veyrath/slash_arc_pink",
+                  "t": -0.02,
+                  "rot": -45,
+                  "dx": 12,
+                  "dy": 10,
+                  "px": 4.2
+                },
+                {
+                  "flare": "d46bff",
+                  "at": "scythe_tip",
+                  "t": -0.17,
+                  "size": 70
+                },
+                {
+                  "shake": [
+                    9,
+                    0.16
+                  ],
+                  "t": 0.0
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 1310,
+              "impactTimeMs": 1820,
+              "damageMultiplier": 0.65,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_scythe_2",
+              "miasma": 1,
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_veyrath/slash_arc_dark",
+                  "t": -0.02,
+                  "rot": 45,
+                  "dx": 12,
+                  "dy": -10,
+                  "px": 4.2
+                },
+                {
+                  "flare": "d46bff",
+                  "at": "scythe_tip",
+                  "t": -0.12,
+                  "size": 60
+                },
+                {
+                  "shake": [
+                    9,
+                    0.16
+                  ],
+                  "t": 0.0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "atk_veyrath_rend",
+          "intentIcon": "COMBO_3",
+          "phase": 1,
+          "weight": 22,
+          "reach": 230,
+          "heavy": true,
+          "hits": [
+            {
+              "telegraphCueMs": 300,
+              "impactTimeMs": 1000,
+              "damageMultiplier": 0.45,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_rend_1",
+              "bleed": {
+                "atk": 0.14,
+                "turns": 2
+              },
+              "fx": [
+                {
+                  "flare": "ff245b",
+                  "at": "hand_front_claw",
+                  "t": -0.26,
+                  "size": 70
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_veyrath/claw_rake",
+                  "t": -0.02,
+                  "flip": true,
+                  "dx": 6,
+                  "dy": -6,
+                  "px": 4.2,
+                  "additive": true
+                },
+                {
+                  "shake": [
+                    8,
+                    0.14
+                  ],
+                  "t": 0.0
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 1400,
+              "impactTimeMs": 1880,
+              "damageMultiplier": 0.5,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_rend_2",
+              "daze": {
+                "ap": 1,
+                "turns": 1
+              },
+              "fx": [
+                {
+                  "flare": "ff4d9b",
+                  "at": "tail_tip_spike",
+                  "t": -0.23,
+                  "size": 90
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_veyrath/slash_arc_pink",
+                  "t": -0.02,
+                  "rot": 90,
+                  "dx": 0,
+                  "dy": 90,
+                  "px": 6.0
+                },
+                {
+                  "flare": "ffd6f4",
+                  "t": 0.0,
+                  "size": 130
+                },
+                {
+                  "shake": [
+                    11,
+                    0.18
+                  ],
+                  "t": 0.0
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 2400,
+              "impactTimeMs": 2950,
+              "damageMultiplier": 0.7,
+              "canParry": false,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_rend_3",
+              "detonate": "BLEED",
+              "armorBreak": {
+                "dmgTaken": 0.15,
+                "turns": 2
+              },
+              "fx": [
+                {
+                  "flare": "b45cff",
+                  "at": "tail_tip_spike",
+                  "t": -0.16,
+                  "size": 100
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_veyrath/tail_whip_slam",
+                  "at": "tail_tip_spike",
+                  "t": 0.02,
+                  "dy": 11,
+                  "px": 6.0,
+                  "additive": true
+                },
+                {
+                  "flare": "f0d8ff",
+                  "at": "tail_tip_spike",
+                  "t": 0.0,
+                  "size": 150
+                },
+                {
+                  "shake": [
+                    15,
+                    0.26
+                  ],
+                  "t": 0.0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "atk_veyrath_gale",
+          "intentIcon": "COMBO_3",
+          "phase": 1,
+          "weight": 20,
+          "reach": 240,
+          "approach": "none",
+          "hits": [
+            {
+              "telegraphCueMs": 420,
+              "impactTimeMs": 1000,
+              "damageMultiplier": 0.45,
+              "canParry": false,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_gale_1",
+              "blind": {
+                "cueLeadMult": 0.6,
+                "turns": 1
+              },
+              "push": 90,
+              "fx": [
+                {
+                  "flare": "c84bff",
+                  "at": "wing_front_center",
+                  "t": -0.34,
+                  "size": 100,
+                  "rot": 10
+                },
+                {
+                  "gust": "out",
+                  "t": -0.1,
+                  "travel": 0.1
+                },
+                {
+                  "shake": [
+                    7,
+                    0.14
+                  ],
+                  "t": 0.0
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 1490,
+              "impactTimeMs": 2000,
+              "damageMultiplier": 0.5,
+              "canParry": false,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_gale_2",
+              "blind": {
+                "cueLeadMult": 0.6,
+                "turns": 1
+              },
+              "push": -70,
+              "fx": [
+                {
+                  "flare": "c84bff",
+                  "at": "wing_front_center",
+                  "t": -0.16,
+                  "size": 80,
+                  "rot": 10
+                },
+                {
+                  "vortex": "res://assets/sprites/vfx/enemy_veyrath/dark_wind_vortex",
+                  "t": -0.26,
+                  "life": 0.9,
+                  "px": 4.2,
+                  "dy": -46
+                },
+                {
+                  "gust": "in",
+                  "t": -0.04,
+                  "travel": 0.28
+                },
+                {
+                  "shake": [
+                    6,
+                    0.2
+                  ],
+                  "t": 0.0
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 2590,
+              "impactTimeMs": 3160,
+              "damageMultiplier": 0.75,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_gale_3",
+              "approach": "dash",
+              "tearBuff": 1,
+              "push": 40,
+              "fx": [
+                {
+                  "flare": "d46bff",
+                  "at": "scythe_tip",
+                  "t": -0.36,
+                  "size": 80
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_veyrath/spectral_scythe",
+                  "t": -0.02,
+                  "rot": 0,
+                  "px": 4.2,
+                  "dx": 40,
+                  "dy": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "atk_veyrath_souleye",
+          "intentIcon": "CURSE",
+          "phase": 1,
+          "weight": 20,
+          "approach": "none",
+          "hits": [
+            {
+              "telegraphCueMs": 380,
+              "impactTimeMs": 900,
+              "damageMultiplier": 0.3,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_souleye_1",
+              "souleye": "beam",
+              "curse": {
+                "type": "HEAL_BLOCK",
+                "healMult": 0.15,
+                "turns": 2
+              },
+              "fx": [
+                {
+                  "flare": "d46bff",
+                  "at": "eye_glow_near",
+                  "t": -0.2,
+                  "size": 80
+                },
+                {
+                  "flare": "ff4d9b",
+                  "at": "scythe_gem",
+                  "t": -0.15,
+                  "size": 50
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 1150,
+              "impactTimeMs": 1590,
+              "damageMultiplier": 0.32,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_souleye_2",
+              "souleye": "beam",
+              "curse": {
+                "type": "WEAKEN",
+                "dmgMult": 0.8,
+                "turns": 2
+              },
+              "fx": [
+                {
+                  "flare": "d46bff",
+                  "at": "eye_glow_near",
+                  "t": -0.12,
+                  "size": 70
+                },
+                {
+                  "flare": "ff4d9b",
+                  "at": "scythe_gem",
+                  "t": -0.1,
+                  "size": 45
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 2040,
+              "impactTimeMs": 2560,
+              "damageMultiplier": 0.38,
+              "canParry": false,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_souleye_3",
+              "souleye": "chain",
+              "bind": true,
+              "breakOnPerfectDodge": true,
+              "fx": [
+                {
+                  "flare": "ff245b",
+                  "at": "scythe_gem",
+                  "t": -0.22,
+                  "size": 110
+                },
+                {
+                  "shake": [
+                    5,
+                    0.1
+                  ],
+                  "t": 0.0
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 3040,
+              "impactTimeMs": 3560,
+              "damageMultiplier": 0.65,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_souleye_4",
+              "souleye": "burst",
+              "drain": 0.35,
+              "fx": [
+                {
+                  "flare": "ff245b",
+                  "at": "scythe_gem",
+                  "t": -0.16,
+                  "size": 100
+                },
+                {
+                  "shake": [
+                    12,
+                    0.22
+                  ],
+                  "t": 0.0
+                }
+              ],
+              "drainEvent": "souleye_drain"
+            }
+          ]
+        },
+        {
+          "id": "atk_veyrath_frenzy",
+          "intentIcon": "COMBO_3",
+          "phase": 1,
+          "weight": 18,
+          "reach": 240,
+          "boneShield": {
+            "perHitMaxHp": 0.04,
+            "turns": 2
+          },
+          "hits": [
+            {
+              "telegraphCueMs": 250,
+              "impactTimeMs": 800,
+              "damageMultiplier": 0.3,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_frenzy_1",
+              "fx": [
+                {
+                  "flare": "ff4d9b",
+                  "at": "scythe_gem",
+                  "t": -0.6,
+                  "size": 70
+                },
+                {
+                  "flare": "ffd6ec",
+                  "at": "scythe_top_spike",
+                  "t": -0.14,
+                  "size": 70
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_veyrath/slash_arc_pink",
+                  "at": "scythe_top_spike",
+                  "t": -0.02,
+                  "dx": -24,
+                  "rot": 0,
+                  "px": 3.4
+                },
+                {
+                  "flare": "ffffff",
+                  "t": 0.0,
+                  "dx": 20,
+                  "size": 90
+                },
+                {
+                  "shake": [
+                    5,
+                    0.1
+                  ],
+                  "t": 0.0
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 1010,
+              "impactTimeMs": 1280,
+              "damageMultiplier": 0.34,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_frenzy_2",
+              "fx": [
+                {
+                  "flare": "c84bff",
+                  "at": "scythe_tip",
+                  "t": -0.13,
+                  "size": 64
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_veyrath/slash_arc_dark",
+                  "t": -0.02,
+                  "rot": 60,
+                  "dx": 6,
+                  "dy": 20,
+                  "px": 4.2
+                },
+                {
+                  "shake": [
+                    6,
+                    0.12
+                  ],
+                  "t": 0.0
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 1490,
+              "impactTimeMs": 1860,
+              "damageMultiplier": 0.4,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_frenzy_3",
+              "fx": [
+                {
+                  "flare": "ff4d9b",
+                  "at": "scythe_tip",
+                  "t": -0.16,
+                  "size": 72
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_veyrath/slash_arc_pink",
+                  "t": -0.03,
+                  "rot": -40,
+                  "dx": 10,
+                  "dy": 0,
+                  "px": 5.0
+                },
+                {
+                  "shake": [
+                    8,
+                    0.14
+                  ],
+                  "t": 0.0
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 2070,
+              "impactTimeMs": 2340,
+              "damageMultiplier": 0.44,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_frenzy_4",
+              "fx": [
+                {
+                  "flare": "d440ff",
+                  "at": "scythe_tip",
+                  "t": -0.15,
+                  "size": 64
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_veyrath/slash_arc_dark",
+                  "t": -0.02,
+                  "rot": 180,
+                  "flip": true,
+                  "dx": 0,
+                  "dy": 80,
+                  "px": 4.2
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_veyrath/x_slash_cross",
+                  "t": 0.02,
+                  "dx": 0,
+                  "dy": 20,
+                  "px": 4.2,
+                  "additive": true
+                },
+                {
+                  "shake": [
+                    8,
+                    0.14
+                  ],
+                  "t": 0.0
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 2550,
+              "impactTimeMs": 3320,
+              "damageMultiplier": 0.72,
+              "canParry": false,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_frenzy_5",
+              "rendDef": {
+                "minMiasma": 2,
+                "dmgBonus": 0.15
+              },
+              "fx": [
+                {
+                  "flare": "ff245b",
+                  "at": "scythe_tip",
+                  "t": -0.54,
+                  "size": 70
+                },
+                {
+                  "flare": "ff245b",
+                  "at": "scythe_tip",
+                  "t": -0.22,
+                  "size": 90
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_veyrath/abyss_explosion",
+                  "at": "scythe_tip",
+                  "t": 0.04,
+                  "dy": -36,
+                  "px": 3.6,
+                  "additive": true
+                },
+                {
+                  "shake": [
+                    14,
+                    0.24
+                  ],
+                  "t": 0.04
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "atk_veyrath_grave",
+          "intentIcon": "CURSE",
+          "phase": 1,
+          "weight": 20,
+          "approach": "none",
+          "hits": [
+            {
+              "telegraphCueMs": 480,
+              "impactTimeMs": 1000,
+              "damageMultiplier": 0.35,
+              "canParry": false,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_grave_1",
+              "miasma": 1,
+              "graveDodge": "hop",
+              "fx": [
+                {
+                  "flare": "d46bff",
+                  "at": "scythe_gem",
+                  "t": -0.4,
+                  "size": 80
+                },
+                {
+                  "mist": "roll",
+                  "t": -0.24,
+                  "travel": 0.24
+                },
+                {
+                  "shake": [
+                    5,
+                    0.14
+                  ],
+                  "t": 0.0
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 1380,
+              "impactTimeMs": 1920,
+              "damageMultiplier": 0.4,
+              "canParry": false,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_grave_2",
+              "miasma": 1,
+              "graveDodge": "leap",
+              "fx": [
+                {
+                  "tell": 1,
+                  "t": -0.54,
+                  "life": 0.56
+                },
+                {
+                  "flare": "d46bff",
+                  "at": "scythe_gem",
+                  "t": -0.3,
+                  "size": 80
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_veyrath/grave_spikes",
+                  "at": "hero_ground",
+                  "t": -0.03,
+                  "px": 5.0,
+                  "dy": 6
+                },
+                {
+                  "spikes": 1,
+                  "t": 0.0
+                },
+                {
+                  "shake": [
+                    11,
+                    0.2
+                  ],
+                  "t": 0.0
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 2350,
+              "impactTimeMs": 2890,
+              "damageMultiplier": 0.42,
+              "canParry": false,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_grave_3",
+              "shortenBuffs": 1,
+              "graveDodge": "leap",
+              "fx": [
+                {
+                  "tell": 2,
+                  "t": -0.54,
+                  "life": 0.56
+                },
+                {
+                  "flare": "d46bff",
+                  "at": "scythe_gem",
+                  "t": -0.32,
+                  "size": 80
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_veyrath/grave_spikes",
+                  "at": "hero_ground",
+                  "t": -0.15,
+                  "px": 3.8,
+                  "dx": 300,
+                  "dy": 8,
+                  "flip": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_veyrath/grave_spikes",
+                  "at": "hero_ground",
+                  "t": -0.09,
+                  "px": 4.6,
+                  "dx": 155,
+                  "dy": 7
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_veyrath/grave_spikes",
+                  "at": "hero_ground",
+                  "t": -0.03,
+                  "px": 5.8,
+                  "dy": 6
+                },
+                {
+                  "spikes": 2,
+                  "t": 0.0
+                },
+                {
+                  "shake": [
+                    13,
+                    0.22
+                  ],
+                  "t": 0.0
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 3630,
+              "impactTimeMs": 4150,
+              "damageMultiplier": 0.68,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_grave_4",
+              "miasma": 1,
+              "graveDodge": "hop",
+              "fx": [
+                {
+                  "flare": "d46bff",
+                  "at": "scythe_gem",
+                  "t": -0.26,
+                  "size": 90
+                },
+                {
+                  "phantom": 1,
+                  "t": -0.1,
+                  "travel": 0.1
+                },
+                {
+                  "shake": [
+                    9,
+                    0.16
+                  ],
+                  "t": 0.0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "atk_veyrath_nightfall",
+          "intentIcon": "HEAVY",
+          "phase": 2,
+          "opener": 2,
+          "reach": 285,
+          "approach": "none",
+          "darkSky": 0.4,
+          "hits": [
+            {
+              "telegraphCueMs": 700,
+              "impactTimeMs": 1350,
+              "damageMultiplier": 0.35,
+              "canParry": false,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_nightfall_1",
+              "drain": 0.15,
+              "heartbeat": [
+                -0.66,
+                -0.4
+              ],
+              "blaze": {
+                "at": "scythe_gem",
+                "from": -0.8,
+                "to": 0.0
+              },
+              "shots": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_veyrath/gem_shockwave",
+                  "from": [
+                    "scythe_gem"
+                  ],
+                  "arrive": 0.0,
+                  "travel": 0.2,
+                  "px": 3.5
+                }
+              ],
+              "fx": [
+                {
+                  "flare": "ff245b",
+                  "at": "scythe_gem",
+                  "t": -0.56,
+                  "size": 90
+                },
+                {
+                  "flare": "ff245b",
+                  "at": "scythe_gem",
+                  "t": -0.26,
+                  "size": 130
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_veyrath/gem_shockwave",
+                  "at": "scythe_gem",
+                  "t": -0.2,
+                  "px": 5.0
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_veyrath/gem_shockwave",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 5.5
+                },
+                {
+                  "shake": [
+                    14,
+                    0.3
+                  ],
+                  "t": 0.0
+                }
+              ],
+              "drainEvent": "nightfall_drain"
+            },
+            {
+              "telegraphCueMs": 1570,
+              "impactTimeMs": 2120,
+              "damageMultiplier": 0.45,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_nightfall_2",
+              "approach": "dash",
+              "reach": 285,
+              "drain": 0.15,
+              "fx": [
+                {
+                  "flare": "d46bff",
+                  "at": "scythe_tip",
+                  "t": -0.14,
+                  "size": 70
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_veyrath/x_slash_single",
+                  "at": "hero_chest",
+                  "t": -0.02,
+                  "px": 4.6
+                },
+                {
+                  "shake": [
+                    8,
+                    0.14
+                  ],
+                  "t": 0.0
+                }
+              ],
+              "drainEvent": "nightfall_drain"
+            },
+            {
+              "telegraphCueMs": 2400,
+              "impactTimeMs": 2850,
+              "damageMultiplier": 0.45,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_nightfall_3",
+              "approach": "walk",
+              "reach": 285,
+              "drain": 0.15,
+              "fx": [
+                {
+                  "flare": "c84bff",
+                  "at": "scythe_tip",
+                  "t": -0.16,
+                  "size": 80
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_veyrath/x_slash_cross",
+                  "at": "hero_chest",
+                  "t": -0.03,
+                  "px": 5.0
+                },
+                {
+                  "shake": [
+                    10,
+                    0.16
+                  ],
+                  "t": 0.0
+                }
+              ],
+              "drainEvent": "nightfall_drain"
+            },
+            {
+              "telegraphCueMs": 3100,
+              "impactTimeMs": 3700,
+              "damageMultiplier": 0.5,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_nightfall_4",
+              "approach": "walk",
+              "reach": 400,
+              "drain": 0.15,
+              "shots": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_veyrath/wing_spike_barrage",
+                  "from": [
+                    "wing_front_center",
+                    "wing_back_center"
+                  ],
+                  "arrive": 0.02,
+                  "travel": 0.24,
+                  "px": 5.0,
+                  "n": 6,
+                  "gap": 0.06,
+                  "spread": 70,
+                  "aim": true,
+                  "loop": true
+                }
+              ],
+              "fx": [
+                {
+                  "flare": "d440ff",
+                  "at": "wing_front_center",
+                  "t": -0.5,
+                  "size": 90
+                },
+                {
+                  "flare": "d440ff",
+                  "at": "wing_back_center",
+                  "t": -0.42,
+                  "size": 70
+                },
+                {
+                  "shake": [
+                    6,
+                    0.12
+                  ],
+                  "t": 0.0
+                }
+              ],
+              "drainEvent": "nightfall_drain"
+            },
+            {
+              "telegraphCueMs": 3950,
+              "impactTimeMs": 4550,
+              "damageMultiplier": 0.55,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_nightfall_5",
+              "approach": "dash",
+              "reach": 300,
+              "push": 60,
+              "toss": 130,
+              "drain": 0.15,
+              "fx": [
+                {
+                  "flare": "ff245b",
+                  "at": "scythe_tip",
+                  "t": -0.3,
+                  "size": 90
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_veyrath/slash_arc_pink",
+                  "at": "hero_chest",
+                  "t": -0.02,
+                  "px": 4.2,
+                  "rot": 70,
+                  "dx": 10,
+                  "dy": -40
+                },
+                {
+                  "shake": [
+                    9,
+                    0.16
+                  ],
+                  "t": 0.0
+                }
+              ],
+              "drainEvent": "nightfall_drain"
+            },
+            {
+              "telegraphCueMs": 4800,
+              "impactTimeMs": 5660,
+              "damageMultiplier": 1.15,
+              "canParry": false,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_nightfall_6",
+              "approach": "walk",
+              "reach": 300,
+              "drain": 0.15,
+              "consumeMiasma": 0.25,
+              "fear": {
+                "vuln": 0.15,
+                "turns": 2,
+                "ap": 1
+              },
+              "lowHpIgnoreDef": {
+                "below": 0.3,
+                "ratio": 1.0
+              },
+              "blaze": {
+                "at": "scythe_gem",
+                "from": -0.56,
+                "to": -0.08
+              },
+              "skySplit": -0.02,
+              "fx": [
+                {
+                  "flare": "ff245b",
+                  "at": "scythe_tip",
+                  "t": -0.42,
+                  "size": 130
+                },
+                {
+                  "flare": "ff245b",
+                  "at": "scythe_tip",
+                  "t": -0.2,
+                  "size": 100
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_veyrath/abyss_explosion",
+                  "at": "scythe_tip",
+                  "t": 0.12,
+                  "px": 5.5,
+                  "dy": 4
+                },
+                {
+                  "shake": [
+                    18,
+                    0.4
+                  ],
+                  "t": 0.08
+                }
+              ],
+              "drainEvent": "nightfall_drain"
+            }
+          ]
+        }
+      ],
+      "passives": {
+        "deathMiasma": {
+          "perStack": 0.08,
+          "max": 5,
+          "turns": 4
+        }
+      }
     }
   ]
 }

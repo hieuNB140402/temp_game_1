@@ -70,10 +70,10 @@ func test_floors() -> void:
 		if str(n["enemyId"]) == prev: repeat = true
 		prev = str(n["enemyId"])
 		if str(n["role"]) == "BOSS": bosses.append(str(n["enemyId"]))
-		if str(n["role"]) == "ELITE" and str(n["enemyId"]) != "enemy_malvok": elite_ok = false
+		if str(n["role"]) == "ELITE" and not str(n["enemyId"]) in ["enemy_malvok", "enemy_veyrath"]: elite_ok = false
 		if int(n["floor"]) != f: chk("node floor %d" % f, false)
 	chk("never the same enemy twice in a row", not repeat)
-	chk("elite floors are Malvok", elite_ok)
+	chk("elite floors are Malvok or Veyrath", elite_ok)
 	chk("the bosses take turns (%s)" % ",".join(bosses), bosses == ["enemy_choir_inquisitor", "enemy_cathedral_warden", "enemy_choir_inquisitor"])
 
 

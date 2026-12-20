@@ -60,7 +60,7 @@ Tạo lại một ảnh nhanh hơn nhiều so với làm sạch một ảnh lệ
 
 - GIF hoặc video chỉ để mình lấy nhịp, cảm giác và tư thế. Mình không dò khung từ GIF nữa (lý do Kragor bị nhòe).
 - Kèm một file chữ cùng tên ghi cần lấy gì từ mẫu, vd. `tam_trao.txt`: "lấy nhịp nhát 3 đến trễ; lấy tư thế giơ hai tay; không lấy màu lửa".
-- Hiệu ứng mô tả bằng chữ, kèm mã màu và ảnh mẫu nếu có. Game vẽ hiệu ứng bằng code trên lưới pixel 4 điểm, nên chỉnh rất nhanh. Không dùng vòng tròn.
+- Hiệu ứng mô tả bằng chữ, kèm mã màu và ảnh mẫu nếu có. Game vẽ hiệu ứng bằng code trên lưới pixel 4 điểm, nên chỉnh rất nhanh. Vòng tròn và trăng khuyết được dùng (luật cũ đã bỏ ngày 2026-12-20).
 
 ## 7. Hồ sơ
 
@@ -79,5 +79,5 @@ Hồ sơ viết cho game màn ngang thời gian thực (như bản đầu của 
 - Mọi file đầu vào qua `check_asset.py`.
 - Bộ phận ráp lại khớp hình tổng. Quét lỗ hở ở mọi động tác.
 - Tư thế đúng bảng màu, đúng cỡ, đặt cạnh hình tổng để so.
-- Hiệu ứng không có vòng tròn, không che thanh máu và chữ.
+- Hiệu ứng không che thanh máu và chữ.
 - Test, bộ kiểm dữ liệu, chụp màn ở nhiều tỉ lệ màn hình.

@@ -1,0 +1,57 @@
+{
+ "frames": [
+  {
+   "filename": "eye_beam_twin 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 96,
+    "h": 32
+   },
+   "duration": 62
+  },
+  {
+   "filename": "eye_beam_twin 1",
+   "frame": {
+    "x": 96,
+    "y": 0,
+    "w": 96,
+    "h": 32
+   },
+   "duration": 62
+  },
+  {
+   "filename": "eye_beam_twin 2",
+   "frame": {
+    "x": 192,
+    "y": 0,
+    "w": 96,
+    "h": 32
+   },
+   "duration": 62
+  },
+  {
+   "filename": "eye_beam_twin 3",
+   "frame": {
+    "x": 288,
+    "y": 0,
+    "w": 96,
+    "h": 32
+   },
+   "duration": 62
+  }
+ ],
+ "meta": {
+  "image": "sheet.png",
+  "size": {
+   "w": 384,
+   "h": 32
+  },
+  "loop": false,
+  "pivot": [
+   88.3,
+   16.0
+  ],
+  "additive": true
+ }
+}

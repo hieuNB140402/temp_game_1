@@ -1,0 +1,33 @@
+extends SceneTree
+## Demo capture (copy only): chapter 1-6 ELITE node with Veyrath at 1 HP; the hero's basic attack kills him: the defeated clip.
+## godot --path <copy> --resolution 1080x1920 --fixed-fps 30 -s <this> -- <out dir>
+
+func _initialize() -> void:
+	var out: String = OS.get_cmdline_user_args()[0]
+	DirAccess.make_dir_recursive_absolute(out)
+	await process_frame
+	await process_frame
+	var sm: Node = root.get_node("SaveManager")
+	sm.save_path = "user://veyrath_death_tmp.dat"; sm.reset_save()
+	sm.data["roster"]["selectedHeroId"] = "hero_hellfire_samurai"
+	var em: Node = root.get_node("ExpeditionManager")
+	em.call("start_stage_expedition", 1, 6)
+	em.set("node_index", 3); em.set("contract_prompted_for_node", 3); em.set("battles_cleared", 2)
+	var sc: Node = load("res://scenes/battle/BattleScene.tscn").instantiate()
+	root.add_child(sc); current_scene = sc
+	for i: int in range(45): await process_frame
+	var fsm: BattleFSM = null
+	for n: Node in sc.find_children("*", "BattleFSM", true, false): fsm = n as BattleFSM
+	var g: int = 0
+	while fsm.current_state != BattleFSM.State.PLAYER_DECISION and g < 900:
+		await process_frame
+		g += 1
+	for i: int in range(15): await process_frame
+	fsm.enemy_hp = 1
+	fsm.submit_player_action(str(fsm.hero_data.get("basicAttackId", "")))
+	for f: int in range(130):
+		await process_frame
+		root.get_viewport().get_texture().get_image().save_png(out + "/f_%03d.png" % f)
+	print("state ", fsm.current_state, " hp ", fsm.enemy_hp)
+	print("DONE")
+	quit()

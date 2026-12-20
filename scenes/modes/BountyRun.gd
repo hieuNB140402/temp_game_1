@@ -65,7 +65,7 @@ static func target_node(eid: String, lv: Dictionary) -> Dictionary:
 		var st: Dictionary = v as Dictionary
 		for nv: Variant in st.get("nodes", []) as Array:
 			var n: Dictionary = nv as Dictionary
-			if str(n.get("enemyId", "")) != eid or not str(n.get("role", "")) in ["ELITE", "BOSS"]: continue
+			if not EnemyPool.fields(n, eid) or not str(n.get("role", "")) in ["ELITE", "BOSS"]: continue
 			if first.is_empty(): first = n
 			if not passed and (best.is_empty() or float(n.get("statScale", 1.0)) > float(best.get("statScale", 1.0))): best = n
 		if int(st.get("chapter", 0)) == int(lv.get("chapter", -1)) and int(st.get("stage", 0)) == int(lv.get("stage", -1)): passed = true
