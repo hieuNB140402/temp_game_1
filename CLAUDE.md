@@ -95,7 +95,7 @@ Read before coding:
   (`art_src/enemy_spearman/`) is built the same way (`spearman_anims.py`, `SPEARMAN_EXTRA`). New 64 grid normals gradually replace
   the old rough pixel enemies: each takes over an old one's nodes.
 
-## State on 2026-12-20 (Gargoyle committed in c66aac4)
+## State on 2026-12-20 (Gargoyle Spearman committed in 71ea950)
 
 **Done:**
 - The 64 x 64 samurai with all 12 skills, every one approved on its demo (PLAN Task 18.2).
