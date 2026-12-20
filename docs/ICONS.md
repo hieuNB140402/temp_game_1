@@ -2,7 +2,7 @@
 
 Tổng cộng khoảng **54 icon**, chia làm 5 nhóm.
 
-Toàn bộ icon được cắt từ sheet `art_src/icons_hd/icon_sheet.png` bằng `art_src/icons_hd/run.sh`. Script bỏ khung đá và nền, chỉ giữ lại hình icon trên nền trong suốt. Icon là ảnh HD, hiển thị với filter `UiKit.ICON_FILTER` (linear + mipmap), không dùng nearest như phần UI pixel còn lại.
+Toàn bộ icon được cắt từ sheet pixel `art_src/icons_hd/icon_sheet.png` (bản v2, được duyệt ngày 2026-12-20) bằng `art_src/icons_hd/run.sh`. Script bỏ nền và chữ, chỉ giữ lại hình icon trên nền trong suốt. Mỗi icon được phóng to theo bội số nguyên (nearest), sau đó thu về kích thước ô, để khối pixel vẫn sắc. Khi hiển thị dùng filter `UiKit.ICON_FILTER` (linear + mipmap). Sheet v1 (ảnh HD có khung) và script của nó được lưu trong `art_src/icons_hd/v1/`.
 
 ## 1. Atlas icon UI — `assets/sprites/ui/home_icons.png` (32 icon, 96×96)
 
@@ -43,14 +43,14 @@ Code lấy icon theo tên qua `UiKit.icon()` / `UiKit.icon_rect()` (`scenes/ui/U
 | 31 | `sound` | Thanh trượt âm lượng hiệu ứng trong Settings |
 | 32 | `hourglass` | Bộ đếm lượt trong SkillDeck; thẻ thưởng tăng thời gian parry |
 
-Thứ tự icon trong atlas theo `UiKit.ICON_NAMES`. Riêng `chest_gold` không cắt từ sheet mà được tạo bằng cách tô vàng các đai sắt của `chest` (`gold.py`), vì quầng sáng vàng trong ô gốc không tách sạch được. Bộ icon pixel 24 px cũ vẫn còn nguồn trong `art_src/pixel-art-mcp/`, nhưng game không dùng nữa.
+Thứ tự icon trong atlas theo `UiKit.ICON_NAMES`. Lỗ giữa của icon `ring` và các nhẫn trang bị được làm trong suốt. Bộ icon pixel 24 px cũ vẫn còn nguồn trong `art_src/pixel-art-mcp/`, nhưng game không dùng nữa.
 
 ## 2. Icon tiền tệ Hell Ember — `assets/sprites/items/`
 
 | Tên | Mục đích |
 |---|---|
-| `icon_hell_ember.png` (64×64) | Icon tĩnh của Hell Ember |
-| `icon_hell_ember_idle.png` (4 frame 64×64, bước 68 px, phát xuôi rồi ngược) | Icon động có lửa lập loè (`scenes/ui/EmberIcon.gd`): top bar, ví trong Skill Tree, `UiKit.currency_icon("hellEmber")` |
+| `icon_hell_ember.png` (64×64) | Hòn than Hell Ember, bản tĩnh |
+| `icon_hell_ember_idle.png` (4 frame 64×64, bước 68 px, phát xuôi rồi ngược; sheet chỉ có 1 hình than đang cháy, 4 frame được tạo bằng cách tăng độ sáng và đẩy lửa lên 1–2 px) | Icon động có lửa lập loè (`scenes/ui/EmberIcon.gd`): top bar, ví trong Skill Tree, `UiKit.currency_icon("hellEmber")` |
 
 ## 3. Icon trang bị — `assets/sprites/items/eq_*.png` (16 icon, 128×128)
 

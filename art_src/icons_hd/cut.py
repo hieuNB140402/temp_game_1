@@ -1,69 +1,58 @@
-import sys, json, numpy as np
+import numpy as np
 from PIL import Image
-from collections import deque
+from scipy import ndimage as nd
 import os
-HERE=os.path.dirname(os.path.abspath(__file__))
-SRC=os.path.join(HERE,'icon_sheet.png')
-im=Image.open(SRC).convert('RGBA'); A=np.asarray(im).astype(int)
-
-def label(mask):
-    h,w=mask.shape; lab=np.zeros((h,w),int); n=0; sizes=[]
-    for y in range(h):
-        for x in range(w):
-            if mask[y,x] and not lab[y,x]:
-                n+=1; q=deque([(y,x)]); lab[y,x]=n; c=0; t=False
-                while q:
-                    cy,cx=q.popleft(); c+=1
-                    if cy in(0,h-1) or cx in(0,w-1): t=True
-                    for dy,dx in((1,0),(-1,0),(0,1),(0,-1)):
-                        ny,nx=cy+dy,cx+dx
-                        if 0<=ny<h and 0<=nx<w and mask[ny,nx] and not lab[ny,nx]:
-                            lab[ny,nx]=n; q.append((ny,nx))
-                sizes.append((c,t))
-    return lab,sizes
-
-def cut(box, tol=34, keep_min=60, drop_touch=0.15, holes=0):
-    x0,y0,x1,y1=box
-    c=A[y0:y1,x0:x1,:3]; h,w,_=c.shape
-    ring=np.concatenate([c[3:8,8:-8].reshape(-1,3),c[-8:-3,8:-8].reshape(-1,3),c[8:-8,3:8].reshape(-1,3),c[8:-8,-8:-3].reshape(-1,3)])
-    bg=np.median(ring,0)
-    d=np.sqrt(((c-bg)**2).sum(2))
-    near=d<tol
-    # flood from border through near-bg pixels
-    bgm=np.zeros((h,w),bool); q=deque()
-    for y in range(h):
-        for x in (0,w-1):
-            if near[y,x] and not bgm[y,x]: bgm[y,x]=True; q.append((y,x))
-    for x in range(w):
-        for y in (0,h-1):
-            if near[y,x] and not bgm[y,x]: bgm[y,x]=True; q.append((y,x))
-    while q:
-        cy,cx=q.popleft()
-        for dy,dx in((1,0),(-1,0),(0,1),(0,-1)):
-            ny,nx=cy+dy,cx+dx
-            if 0<=ny<h and 0<=nx<w and near[ny,nx] and not bgm[ny,nx]:
-                bgm[ny,nx]=True; q.append((ny,nx))
+A=np.asarray(Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'icon_sheet.png')).convert('RGBA')).astype(float)
+BG=np.array([21,20,25.])
+def cut(box,tol=16,min_area=6,holes=0,hole_tol=34):
+    x0,y0,x1,y1=box; c=A[y0:y1,x0:x1,:3]
+    d=np.sqrt(((c-BG)**2).sum(2)); near=d<tol
+    lab,n=nd.label(near)
+    border=set(np.unique(np.concatenate([lab[0],lab[-1],lab[:,0],lab[:,-1]])))-{0}
+    bgm=np.isin(lab,list(border))
     if holes:
-        hl,hs=label(near&~bgm)
-        for i,(sz,t) in enumerate(hs,1):
-            if sz>=holes: bgm|=hl==i
+        dark=(d<hole_tol)&~bgm
+        hl,hn=nd.label(dark)
+        for i in range(1,hn+1):
+            m=hl==i
+            if m.sum()>=holes: bgm|=m
     fg=~bgm
-    lab,sizes=label(fg)
-    keep=np.zeros_like(fg)
-    big=max(s for s,_ in sizes) if sizes else 0
-    for i,(s,t) in enumerate(sizes,1):
-        if s>=keep_min and not (t and s<big*drop_touch):
-            keep|=lab==i
-    alpha=np.where(keep,255,0).astype(np.uint8)
-    # soften: pixels close to bg at the edge get partial alpha
-    nb=np.zeros_like(bgm); nb[1:]|=bgm[:-1]; nb[:-1]|=bgm[1:]; nb[:,1:]|=bgm[:,:-1]; nb[:,:-1]|=bgm[:,1:]
-    edge=keep&nb&(d<tol*1.8)
-    alpha[edge]=np.clip((d[edge]-tol*0.6)/(tol*1.2)*255,60,255).astype(np.uint8)
-    out=np.dstack([c.astype(np.uint8),alpha])
-    o=Image.fromarray(out,'RGBA')
-    bb=o.getbbox(); return o.crop(bb) if bb else o, bg
-
-def fit(img,size,pad=0.04):
+    fl,fn=nd.label(fg,structure=np.ones((3,3)))
+    if fn:
+        sz=nd.sum(fg,fl,range(1,fn+1)); keep=np.isin(fl,[i+1 for i,s in enumerate(sz) if s>=min_area])
+    else: keep=fg
+    alpha=keep.astype(float)
+    edge=keep&nd.binary_dilation(~keep)&(d<tol*2.5)
+    alpha[edge]=np.clip((d[edge]-tol*0.5)/(tol*2),0.25,1)
+    o=Image.fromarray(np.dstack([c,alpha*255]).astype(np.uint8),'RGBA')
+    bb=o.getbbox(); return o.crop(bb) if bb else o
+def fit(img,size,pad=0.04,upscale=True):
     w,h=img.size; s=(size*(1-2*pad))/max(w,h)
-    r=img.resize((max(1,round(w*s)),max(1,round(h*s))),Image.LANCZOS)
+    if not upscale: s=min(s,1.0)
+    r=img.resize((max(1,round(w*s)),max(1,round(h*s))),Image.LANCZOS) if abs(s-1)>1e-3 else img
+    o=Image.new('RGBA',(size,size)); o.alpha_composite(r,((size-r.size[0])//2,(size-r.size[1])//2)); return o
+UI="coin gem key gear gift scroll ad bag chest shop helmet torii swords star skull sword drop fog heart shield lock armor ring talisman chest_gold bolt close check stone music sound hourglass".split()
+COLS=[90,272,455,630,800,975,1180]
+ROWS=[(38,124),(158,242),(272,353),(382,466),(492,566),(595,665)]
+def ui_boxes():
+    b={}
+    for i,n in enumerate(UI):
+        c,r=i%6,i//6; b[n]=(COLS[c],ROWS[r][0],COLS[c+1],ROWS[r][1])
+    return b
+EQ=[["eq_iron_katana","eq_grave_cleaver","eq_oathbreaker_blade","eq_crimson_reaper"],
+["eq_tattered_haori","eq_penitent_shroud","eq_crypt_plate","eq_sovereign_mail"],
+["eq_bone_signet","eq_iron_band","eq_blood_loop","eq_eclipse_band"],
+["eq_ember_charm","eq_ashen_rosary","eq_void_bell","eq_warden_seal"]]
+EQ_COLS=[440,610,800,1000,1210]; EQ_ROWS=[(722,783),(822,890),(924,978),(1009,1054)]
+def eq_boxes():
+    return {n:(EQ_COLS[c],EQ_ROWS[r][0],EQ_COLS[c+1],EQ_ROWS[r][1]) for r,row in enumerate(EQ) for c,n in enumerate(row)}
+MISC={"ember":(60,760,180,893),"ember_idle":(240,752,375,893),"pause":(108,1145,172,1212),"dot":(288,1160,338,1205),
+"chev_l":(420,1150,475,1212),"chev_r":(490,1150,540,1212),"app":(905,1132,1010,1216)}
+
+def fit_px(img,size,pad=0.04):
+    """Scale pixel art to fill the cell: integer nearest upscale first, then a smooth downscale (keeps blocks crisp)."""
+    w,h=img.size; target=size*(1-2*pad); k=max(1,int(np.ceil(target/max(w,h))))
+    big=img.resize((w*k,h*k),Image.NEAREST)
+    s=target/max(big.size)
+    r=big.resize((max(1,round(big.size[0]*s)),max(1,round(big.size[1]*s))),Image.LANCZOS)
     o=Image.new('RGBA',(size,size)); o.alpha_composite(r,((size-r.size[0])//2,(size-r.size[1])//2)); return o
