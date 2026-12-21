@@ -1,5 +1,5 @@
 extends SceneTree
-## Plays 300 random turns with the Hellfire Samurai (all 12 skills equipped, random parries) and checks the mechanic's invariants after every step: AP 0..9, Nghiệp Hỏa 0..9,
+## Plays 300 random turns with the Hellfire Samurai (all 12 skills equipped, random parries) and checks the mechanic's invariants after every step: AP 0..9, Karma Fire 0..9,
 ## non-negative shield / timers, a valid stance, HP in range, and that the fight never gets stuck.
 ##   godot --headless --path . -s tests/fuzz_karma.gd        (prints FUZZ turns=N bad=M)
 var bad: int = 0

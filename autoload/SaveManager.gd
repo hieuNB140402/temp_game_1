@@ -2,8 +2,8 @@ extends Node
 ## Encrypted offline persistence, SHA-256 integrity verification, and anti-time-cheat.
 
 const DEFAULT_SAVE_PATH: String = "user://save_data.dat"
-const SCHEMA_VERSION: int = 1
-const MAX_AFK_SECONDS: int = 43200
+## 2 = the redesign of 2026-12-21 (hero ranks, gear ranks, no IAP): an older save is not migrated, it is replaced by a fresh one.
+const SCHEMA_VERSION: int = 2
 const SECONDS_PER_DAY: int = 86400
 const _SALT_KEY: String = "BP_DF_2026_AES_KEY_V1_9f8e7d"
 
@@ -16,6 +16,7 @@ var _last_tamper_detected: bool = false
 func _ready() -> void:
 	_ensure_loaded()
 	FrameRate.apply(data)   # the player's 30 / 60 fps cap (settings.fps)
+	Loc.set_language(Loc.saved(data))   # settings.language ("en" or "vi"), before any screen is built
 
 
 func _ensure_loaded() -> void:
@@ -38,14 +39,7 @@ func create_default_save(now_ts: int = -1) -> Dictionary:
 			"lastServerSyncedTimestamp": 0,
 			"clockTampered": false,
 		},
-		"currencies": {
-			"gold": 250,
-			"gems": 60,
-			"upgradeStones": 5,
-			"standardKeys": 1,
-			"goldenKeys": 0,
-			"hellEmber": 0,
-		},
+		"currencies": Economy.start_wallet(),   # data/economy.json startWallet
 		"skillTree": {},
 		"progression": {
 			"highestChapter": 1,
@@ -55,14 +49,14 @@ func create_default_save(now_ts: int = -1) -> Dictionary:
 			"clearedStages": {},
 		},
 		"roster": {
-			"selectedHeroId": "hero_hellfire_samurai",
-			"unlockedHeroes": ["hero_hellfire_samurai"],
+			"selectedHeroId": "hero_aldric_veyr",
+			"unlockedHeroes": ["hero_aldric_veyr"],
 			"heroTrial": {
 				"heroId": "",
 				"expiresAt": 0,
 			},
 			"equipped": {
-				"hero_hellfire_samurai": {
+				"hero_aldric_veyr": {
 					"WEAPON": "",
 					"ARMOR": "",
 					"RING": "",
@@ -96,13 +90,7 @@ func create_default_save(now_ts: int = -1) -> Dictionary:
 			"claimedWeeklyTiers": [], "boxAdHistory": {},
 			"upgradeReliefDayKey": "", "upgradeReliefUsedToday": 0,
 		},
-		"settings": {"musicVolume": 1.0, "sfxVolume": 1.0, "fps": FrameRate.DEFAULT},
-		"monetization": {
-			"hasNoAds": false,
-			"hasVipSkipAds": false,
-			"purchasedProducts": [],
-			"interstitialLastShownTimestamp": 0,
-		},
+		"settings": {"musicVolume": 1.0, "sfxVolume": 1.0, "fps": FrameRate.DEFAULT, "language": "en"},
 	}
 
 
@@ -143,17 +131,31 @@ func load_game(now_ts: int = -1) -> bool:
 		data = create_default_save(now_ts)
 		return false
 
+	if int((inner_json.data as Dictionary).get("schemaVersion", 0)) != SCHEMA_VERSION:
+		push_warning("SaveManager: save schema %s is not %d; starting a fresh save (no migration)." % [str((inner_json.data as Dictionary).get("schemaVersion", 0)), SCHEMA_VERSION])
+		data = create_default_save(now_ts)
+		save_game(now_ts)
+		return false
 	data = _merge_defaults(inner_json.data, create_default_save(now_ts))
-	_sync_free_heroes()
+	_sync_free_heroes(now_ts)
 	evaluate_clock_integrity(now_ts)
 	return true
 
 
-func _sync_free_heroes() -> void:
+func _sync_free_heroes(now_ts: int = -1) -> void:
 	var dm: Node = get_tree().root.get_node_or_null("DataManager") if get_tree() != null else null
 	if dm == null:
 		return
-	SaveMigration.sync_roster(data, dm)
+	SaveMigration.sync_roster(data, dm, get_now_unix(now_ts))
+
+
+## Ends a hero trial whose time is up (the ad's free play of a locked hero): true when one ended. See SaveMigration.expire_trial.
+func expire_hero_trial(now_ts: int = -1) -> bool:
+	_ensure_loaded()
+	var ended: bool = SaveMigration.expire_trial(data, get_now_unix(now_ts))
+	if ended:
+		save_game(now_ts)
+	return ended
 
 
 func save_game(now_ts: int = -1) -> bool:
@@ -210,7 +212,7 @@ func get_afk_elapsed_seconds(now_ts: int = -1) -> int:
 	var afk: Dictionary = data.get("afkRewards", {})
 	var last_claim: int = int(afk.get("lastClaimTimestamp", now))
 	var elapsed: int = maxi(0, now - last_claim)
-	return mini(elapsed, MAX_AFK_SECONDS)
+	return mini(elapsed, Economy.afk_max_seconds())
 
 
 func can_advance_daily_login(now_ts: int = -1) -> bool:

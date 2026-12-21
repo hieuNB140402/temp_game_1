@@ -106,7 +106,7 @@ theme_override_colors/font_color = Color(0.95, 0.92, 0.85, 1)
 theme_override_colors/font_outline_color = Color(0.04, 0.04, 0.06, 1)
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 28
-text = "Ashen Ronin"
+text = "Hero"
 
 [node name="HeroHpBar" type="ProgressBar" parent="HUD/TopBars/HeroCard/VBox"]
 custom_minimum_size = Vector2(0, 28)
@@ -168,7 +168,7 @@ theme_override_colors/font_color = Color(0.96, 0.90, 0.88, 1)
 theme_override_colors/font_outline_color = Color(0.04, 0.04, 0.06, 1)
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 26
-text = "Cathedral Warden"
+text = "Veyrath"
 horizontal_alignment = 2
 
 [node name="EnemyHpBar" type="ProgressBar" parent="HUD/TopBars/EnemyCard/VBox"]
@@ -402,7 +402,7 @@ horizontal_alignment = 1
 [node name="Desc" type="Label" parent="HUD/ModalOverlay/ReviveCard/VBox"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
-text = "Watch an Ad or use VIP to Revive with 50% HP!"
+text = "SECOND WIND: Revive with 60% HP, cleanse debuffs & keep all Blessings!"
 horizontal_alignment = 1
 autowrap_mode = 2
 
@@ -410,7 +410,7 @@ autowrap_mode = 2
 custom_minimum_size = Vector2(0, 120)
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
-text = "REVIVE (AD / VIP)"
+text = "REVIVE [WATCH AD]"
 
 [node name="GiveUpBtn" type="Button" parent="HUD/ModalOverlay/ReviveCard/VBox"]
 custom_minimum_size = Vector2(0, 100)
@@ -448,14 +448,14 @@ horizontal_alignment = 1
 [node name="LootSummaryLabel" type="Label" parent="HUD/ModalOverlay/VictoryCard/VBox"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
-text = "Gold: +120"
+text = ""
 horizontal_alignment = 1
 
 [node name="DoubleLootBtn" type="Button" parent="HUD/ModalOverlay/VictoryCard/VBox"]
 custom_minimum_size = Vector2(0, 120)
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
-text = "x2 REWARDS (WATCH AD)"
+text = "x2 LOOT + BONUS GEAR [WATCH AD]"
 
 [node name="ContinueBtn" type="Button" parent="HUD/ModalOverlay/VictoryCard/VBox"]
 custom_minimum_size = Vector2(0, 110)

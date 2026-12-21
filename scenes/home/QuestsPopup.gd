@@ -1,19 +1,13 @@
 extends Control
 ## Progression & Daily Quests modal reading progress from SaveManager.
 
-const DEFAULT_QUESTS: Array[Dictionary] = [
-	{"id": "q_clear_1", "title": "First Blood (Clear Ch.1-1)", "type": "CLEAR_STAGE", "target": "1:1", "currency": "gold", "amount": 300},
-	{"id": "q_clear_5", "title": "Choir Slayer (Clear Ch.1-5)", "type": "CLEAR_STAGE", "target": "1:5", "currency": "gems", "amount": 80},
-	{"id": "q_gear_3", "title": "Armory Collector (Own 3+ Gear)", "type": "OWN_GEAR", "target": 3, "currency": "upgradeStones", "amount": 15},
-	{"id": "q_ads_3", "title": "Patron's Boon (Watch 3 Weekly Ads)", "type": "WATCH_ADS", "target": 3, "currency": "standardKeys", "amount": 2},
-]
-
 @onready var quest_list: VBoxContainer = $Card/VBox/QuestList
 
 
 func _ready() -> void:
 	UiKit.setup_popup($Card, $Card/VBox/Title as Label)
 	$Card/VBox/CloseBtn.pressed.connect(func() -> void: visible = false)
+	ButtonKit.assign($Card/VBox/CloseBtn as Button, "secondary")
 	refresh()
 
 
@@ -24,7 +18,7 @@ func refresh() -> void:
 	var sm: Node = get_tree().root.get_node("SaveManager")
 	var data: Dictionary = sm.get("data")
 	var claimed_map: Dictionary = data.get("claimedQuests", {})
-	var quests: Array = _load_quests_or_default()
+	var quests: Array = _load_quests()
 
 	for q: Dictionary in quests:
 		var qid: String = str(q.get("id", ""))
@@ -56,7 +50,7 @@ func refresh() -> void:
 		info.add_child(reward)
 		var btn := Button.new()
 		btn.custom_minimum_size = Vector2(200, UiTokens.TOUCH)
-		btn.theme_type_variation = "BtnGold" if done and not already else ""
+		ButtonKit.assign(btn, "reward")   # CLAIM; CLAIMED and LOCKED are the same button, locked
 		if done and not already:
 			UiLive.shine(btn)
 		btn.text = "CLAIMED" if already else ("CLAIM" if done else "LOCKED")
@@ -66,13 +60,14 @@ func refresh() -> void:
 		quest_list.add_child(row)
 
 
-func _load_quests_or_default() -> Array:
+## The quests of data/quests.json (all one-time); an empty list when the file is missing or unreadable.
+func _load_quests() -> Array:
 	if FileAccess.file_exists("res://data/quests.json"):
 		var txt: String = FileAccess.get_file_as_string("res://data/quests.json")
 		var j := JSON.new()
 		if j.parse(txt) == OK and typeof(j.data) == TYPE_DICTIONARY:
-			return j.data.get("quests", DEFAULT_QUESTS)
-	return DEFAULT_QUESTS
+			return j.data.get("quests", [])
+	return []
 
 
 func _is_quest_completed(q: Dictionary, data: Dictionary) -> bool:

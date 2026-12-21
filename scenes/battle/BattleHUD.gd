@@ -67,8 +67,7 @@ func _ready() -> void:
 		var floor_poly: Polygon2D = get_parent().get_node_or_null("ArenaFloor") as Polygon2D
 		if floor_poly != null: floor_poly.visible = false
 	ThemeHelper.apply_hud_theme(hero_card, enemy_card, stone_frame, hero_hp_bar, enemy_hp_bar, enemy_break_bar, dodge_btn, parry_btn); ThemeHelper.style_end_modals(self, dodge_btn, parry_btn); HudStyle.apply(self)
-	ThemeHelper.set_banner(state_banner_bg, state_banner, "YOUR TURN", Color(0.92, 0.90, 0.84), Color(0.45, 0.40, 0.32), false)
-	$ModalOverlay/ReviveCard/VBox/Desc.text = "SECOND WIND: Revive with 60% HP, cleanse debuffs & keep all Blessings!"
+	ThemeHelper.set_banner(state_banner_bg, state_banner, "", Color(0.92, 0.90, 0.84), Color(0.45, 0.40, 0.32), false)   # no banner on the hero's turn
 	_exp_overlay = ExpOverlayScript.new() as ExpeditionOverlay
 	add_child(_exp_overlay); _exp_overlay.setup(self, fsm)
 	_hero_fx = HudFx.attach(hero_hp_bar, false); _enemy_fx = HudFx.attach(enemy_hp_bar, true); _break_fx = HudFx.attach(enemy_break_bar, true)   # the enemy's bars fill from the right: the HUD mirrors
@@ -103,7 +102,7 @@ func _start_configured_battle() -> void:
 	_double_loot_claimed = false; _pending_ad_purpose = ""
 	var data: Dictionary = get_tree().root.get_node("SaveManager").get("data")
 	var prog: Dictionary = data.get("progression", {})
-	var hero_id: String = str(data.get("roster", {}).get("selectedHeroId", "hero_hellfire_samurai"))
+	var hero_id: String = str(data.get("roster", {}).get("selectedHeroId", SaveMigration.DEFAULT_HERO))
 	var em: Node = get_tree().root.get_node_or_null("ExpeditionManager")
 	if em != null and bool(em.get("active_run")):
 		_exp_overlay.begin_or_resume_expedition(hero_id)
@@ -114,16 +113,16 @@ func _start_configured_battle() -> void:
 func sync_combat_actors() -> void:
 	if fsm.hero_data.is_empty(): return
 	_prev_player_hp = fsm.player_hp; _prev_enemy_hp = fsm.enemy_hp; _prev_ap = fsm.player_ap; _prev_shield = fsm.enemy_shield; _last_wave_idx = -1
-	hero_name_lbl.text = str(fsm.hero_data.get("name", "Ashen Ronin"))
+	hero_name_lbl.text = str(fsm.hero_data.get("name", "Hero"))
 	hero_hp_bar.max_value = fsm.player_max_hp; _hero_fx.reset(fsm.player_hp); hero_hp_lbl.text = "%d / %d" % [fsm.player_hp, fsm.player_max_hp]
 	enemy_hp_bar.max_value = fsm.enemy_max_hp; _enemy_fx.reset(fsm.enemy_hp)
 	_ap_orbs = ThemeHelper.build_ap_orbs(ap_orbs_row, fsm.player_max_ap)
 	ThemeHelper.update_ap_orbs(_ap_orbs, fsm.player_ap, -1)
 	hero_actor.set_home_position(hero_actor.position)
-	hero_actor.setup_unit(str(fsm.hero_data.get("id", "hero_hellfire_samurai")), true, false)
+	hero_actor.setup_unit(str(fsm.hero_data.get("id", SaveMigration.DEFAULT_HERO)), true, false)
 	_sync_enemy_header(); _refresh_enemy_hp_text()
 	_skill_btn_map = SkillDeck.rebuild(decision_box, skill_buttons_box, get_tree().root.get_node("DataManager"), fsm.hero_data, fsm.player_stats, func(sid: String) -> void: fsm.submit_player_action(sid), fsm.skip_turn)
-	_refresh_skill_buttons(fsm.player_ap); KarmaHud.attach(self, fsm, hero_card.get_node("VBox") as Control, enemy_card.get_node("VBox") as Control)
+	_refresh_skill_buttons(fsm.player_ap); KarmaHud.attach(self, fsm, hero_card.get_node("VBox/StatusRow") as Control, enemy_card.get_node("VBox/StatusRow") as Control)
 	CombatMechHud.attach(self, fsm); PassiveHud.attach(self, fsm); RelicHud.attach(self, fsm); AffixHud.attach(self, fsm)   # EXECUTE, STAGGERED, Perfect Chain, fog; enemy passives; the hero's Relics; a Survival enemy's affixes
 
 func _sync_enemy_header() -> void:
@@ -131,14 +130,14 @@ func _sync_enemy_header() -> void:
 	_last_wave_idx = fsm.wave_index
 	var tier: String = str(fsm.enemy_data.get("tier", "NORMAL"))
 	enemy_name_lbl.text = str(fsm.enemy_data.get("name", "Enemy"))
-	HudStyle.enemy_title(self, str(fsm.enemy_data.get("title", "")))
+	HudStyle.enemy_title(self, str(fsm.enemy_data.get("title", ""))); HudStyle.enemy_rank(self, str(fsm.enemy_data.get("rank", "")))   # the rank badge: B blue, A orange, S gold
 	var em: Node = get_tree().root.get_node_or_null("ExpeditionManager")
 	if em != null and bool(em.get("active_run")):
 		var fl: String = ExpeditionModalBuilder.format_floor(em)   # the Abyss / Trial floor
-		wave_lbl.text = fl.capitalize() if not fl.is_empty() else ("Node %d/%d" % [int(em.get("node_index")) + 1, maxi(1, (em.get("nodes") as Array).size())])
-	else: wave_lbl.text = "Wave %d/%d" % [fsm.wave_index + 1, maxi(1, fsm.waves.size())]
+		wave_lbl.text = fl.capitalize() if not fl.is_empty() else (Loc.t("Node %d/%d") % [int(em.get("node_index")) + 1, maxi(1, (em.get("nodes") as Array).size())]); wave_lbl.visible = false   # the top band's run chip says it
+	else: wave_lbl.text = Loc.t("Wave %d/%d") % [fsm.wave_index + 1, maxi(1, fsm.waves.size())]; wave_lbl.visible = true
 	enemy_actor.set_home_position(enemy_actor.position)
-	enemy_actor.setup_unit(str(fsm.enemy_data.get("id", "enemy_hollow_footman")), false, tier == "BOSS")
+	enemy_actor.setup_unit(str(fsm.enemy_data.get("id", "enemy_gargoyle")), false, tier == "BOSS")
 
 func _refresh_skill_buttons(current_ap: int) -> void:
 	SkillDeck.refresh(_skill_btn_map, fsm, current_ap)
@@ -157,7 +156,7 @@ func _on_battle_state_changed(new_state: int) -> void:
 	elif new_state == BattleFSM.State.REVIVE_PROMPT: $ModalOverlay/ReviveCard/VBox/ReviveAdBtn.disabled = not _is_online()
 	elif new_state == BattleFSM.State.PLAYER_DECISION:
 		_sync_enemy_header(); enemy_actor.return_to_home(0.28)
-		ThemeHelper.set_banner(state_banner_bg, state_banner, "YOUR TURN", Color(0.94, 0.91, 0.84), Color(0.45, 0.40, 0.32), false)
+		ThemeHelper.set_banner(state_banner_bg, state_banner, "", Color(0.94, 0.91, 0.84), Color(0.45, 0.40, 0.32), false)
 	elif new_state == BattleFSM.State.ENEMY_TELEGRAPH:
 		if not moves.begin(): enemy_actor.set_pose("telegraph")   # a rig enemy's hits have their own clips
 		ThemeHelper.set_banner(state_banner_bg, state_banner, "INCOMING ATTACK", Color(1.0, 0.82, 0.44), Color(0.75, 0.56, 0.24), false)
@@ -168,8 +167,8 @@ func _on_battle_state_changed(new_state: int) -> void:
 	_pause.set_available(not modal_overlay.visible)
 
 func _on_player_action_started(skill_name: String, is_counter: bool) -> void:
-	action_hint_lbl.text = "%s!" % skill_name.to_upper()
-	var ban_txt: String = ("COUNTERATTACK! %s" % skill_name.to_upper()) if is_counter else skill_name.to_upper()
+	action_hint_lbl.text = "%s!" % Loc.up(skill_name)
+	var ban_txt: String = (Loc.t("COUNTERATTACK! %s") % Loc.up(skill_name)) if is_counter else Loc.up(skill_name)
 	ThemeHelper.set_banner(state_banner_bg, state_banner, ban_txt, Color(1.0, 0.86, 0.42), Color(0.95, 0.26, 0.28) if is_counter else Color(0.86, 0.62, 0.24), true)
 	if bool(fsm.get_active_skill().get("selfOnly", false)) and not is_counter: ThemeHelper.play_self_cast(hero_actor, fsm.get_active_skill())
 	elif SkillEffects.windup_ms(fsm.get_active_skill()) > 0 and not is_counter: ThemeHelper.play_windup_strike(hero_actor, enemy_actor.position.x, fsm.get_active_skill())
@@ -178,15 +177,15 @@ func _on_player_action_started(skill_name: String, is_counter: bool) -> void:
 func _on_unit_healed(is_player: bool, heal_amount: int) -> void:
 	_spawn_floating_text("+%d HP" % heal_amount, (hero_actor.position if is_player else enemy_actor.position) + Vector2(0, -295), Color(0.35, 1.0, 0.72), 40)
 func _on_status_detonated(status_type: String, burst_damage: int) -> void:
-	_spawn_floating_text("%s BURST! -%d" % [status_type, burst_damage], enemy_actor.position + Vector2(0, -335), Color(1.0, 0.48, 0.14), 40)
+	_spawn_floating_text(Loc.t("%s BURST! -%d") % [Loc.t(status_type), burst_damage], enemy_actor.position + Vector2(0, -335), Color(1.0, 0.48, 0.14), 40)
 func _on_player_action_impact(_skill_name: String, _dmg: int, is_crit: bool) -> void:
 	if is_crit: _spawn_floating_text("CRITICAL!", enemy_actor.position + Vector2(0, -315), Color(1.0, 0.78, 0.26), 36)
-func _enemy_hp_text(hp: int) -> String: return "%d / %d%s" % [hp, fsm.enemy_max_hp, ("  [SHIELD x%d]" % fsm.enemy_shield) if fsm.enemy_shield > 0 else ""]
-func _refresh_enemy_hp_text() -> void: enemy_hp_lbl.text = _enemy_hp_text(fsm.enemy_hp)
+func _enemy_hp_text(hp: int) -> String: return "%d / %d" % [hp, fsm.enemy_max_hp]   # the shield layers are an icon in the status row
+func _refresh_enemy_hp_text() -> void: enemy_hp_lbl.text = _enemy_hp_text(fsm.enemy_hp); HudStyle.shield(self, fsm.enemy_shield)
 func _on_enemy_shield_changed(cur: int, _max_s: int) -> void:
 	_refresh_enemy_hp_text()
 	if _prev_shield > cur and _prev_shield > 0:
-		_spawn_floating_text("SHIELD SHATTERED!" if cur <= 0 else ("SHIELD -1 (%d LEFT)" % cur), enemy_actor.position + Vector2(0, -330), Color(0.45, 0.96, 1.0), 36)
+		_spawn_floating_text("SHIELD SHATTERED!" if cur <= 0 else (Loc.t("SHIELD -1 (%d LEFT)") % cur), enemy_actor.position + Vector2(0, -330), Color(0.45, 0.96, 1.0), 36)
 	_prev_shield = cur
 func _on_enemy_break_changed(current_break: int, max_break: int) -> void:
 	HudFx.set_bar(_break_fx, current_break, max_break)
@@ -246,7 +245,7 @@ func _update_victory_modal() -> void:
 	var em: Node = get_tree().root.get_node_or_null("ExpeditionManager")
 	var bonus: Dictionary = em.get("bonus_loot") if (em != null and bool(em.get("active_run"))) else {}
 	loot_summary_lbl.text = ThemeHelper.format_victory_summary(fsm.stage_data, cleared, _double_loot_claimed, bonus, ExpeditionOverlay.run_line(em))
-	double_loot_btn.text = "x2 LOOT + BONUS GEAR [WATCH AD]" if _is_online() else "x2 LOOT (OFFLINE)"
+	double_loot_btn.text = Loc.t("x2 LOOT + BONUS GEAR [WATCH AD]") if _is_online() else Loc.t("x2 LOOT (OFFLINE)")
 	double_loot_btn.disabled = _double_loot_claimed or not _is_online()
 func _trigger_rewarded_ad(purpose: String) -> void:
 	_pending_ad_purpose = purpose
@@ -283,3 +282,6 @@ func _is_online() -> bool:
 func _spawn_floating_text(txt: String, pos: Vector2, col: Color, size: int) -> void:
 	var ft: FloatingText = FLOATING_TEXT_SCENE.instantiate() as FloatingText
 	ft.position = pos; floating_layer.add_child(ft); ft.popup(txt, col, size)
+	var half: float = maxf(180.0, ft.label.get_combined_minimum_size().x * 0.5)   # a longer text (Vietnamese) grows to both sides and stays on the screen (the pop scales it to 1.12)
+	ft.label.offset_left = -half; ft.label.offset_right = half
+	ft.position.x = clampf(pos.x, half * 1.14 + 8.0, maxf(half * 1.14 + 8.0, get_viewport().get_visible_rect().size.x - half * 1.14 - 8.0))

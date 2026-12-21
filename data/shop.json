@@ -1,0 +1,19 @@
+{
+  "_doc": "The Shop tab's key store (docs/ai_specs/10_redesign.md section 4). normalKey is the A chest's key (save currency standardKeys, paid in Gold), specialKey the S chest's key (goldenKeys, paid in Gems). `single` is the price of one key, each bundle {count, price} the price of that many keys at once: a bundle must cost less per key than a single, and the counts go up. The single prices equal the chests' fallbackCost in lootboxes.json (opening with a key bought alone costs the same as opening with the currency). Prices from the economy sim: a bundle of 5 is 10% and a bundle of 10 is 20% cheaper per key. Hero prices are heroes.json unlockCost; the free ad rewards are the daily ad offers of RetentionSystem.",
+  "normalKey": {
+    "currency": "gold",
+    "single": 1500,
+    "bundles": [
+      {"count": 5, "price": 6750},
+      {"count": 10, "price": 12000}
+    ]
+  },
+  "specialKey": {
+    "currency": "gems",
+    "single": 200,
+    "bundles": [
+      {"count": 5, "price": 900},
+      {"count": 10, "price": 1600}
+    ]
+  }
+}

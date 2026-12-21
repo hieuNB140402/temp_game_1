@@ -8,7 +8,7 @@ extends RefCounted
 
 const PX: float = 5.0
 const COL: Dictionary = {"REGEN": Color("6fd38a"), "GUARD": Color("7fb0ff"), "FURY": Color("ff8a5c"), "HEX": Color("c48cff"), "SWIFT": Color("e8e2a0")}
-const BODY_H: Dictionary = {"enemy_malvok": 352.0, "enemy_choir_inquisitor": 396.0, "enemy_cathedral_warden": 416.0}   # at scale 1, foot to crown
+const BODY_H: Dictionary = {"enemy_malvok": 352.0}   # at scale 1, foot to crown; any other enemy (Vaelor, Veyrath) takes the 360 default (AffixHud)
 const ECHO_SEC: float = 0.7
 const Z: int = 30
 

@@ -1,0 +1,61 @@
+{
+  "_doc": "Every economy number that is not already in stages.json, skill_tree.json, lootboxes.json, heroes.json, relics.json, modes.json or equipment.json (docs/ai_specs/03_data_and_signals.md, 02_economy_monetization.md). Read through DataManager.get_economy() and the typed helper Economy.gd; the Python sim tools/sim/economy_sim.py reads the same file. Plain numbers only (seconds, per-minute rates, counts). Currency keys: gold, gems, upgradeStones, standardKeys (a normal key), goldenKeys (a special key), hellEmber.",
+  "startWallet": {
+    "gold": 250,
+    "gems": 60,
+    "upgradeStones": 5,
+    "standardKeys": 1,
+    "goldenKeys": 0,
+    "hellEmber": 0
+  },
+  "afk": {
+    "_doc": "The AFK chest fills for at most maxSeconds. Rate per minute = base + perStage * (position - 1), position = the next stage to play in the campaign list (1-1 is 1, 1-10 is 10, 2-1 is 11, 3-5 is 20). The AFK screen Fast Forward button is the ad offer fastForwardOfferId: the same amount and the same daily limit as the Home plus chip and the free rewards.",
+    "maxSeconds": 43200,
+    "fastForwardOfferId": "ad_daily_gold",
+    "goldPerMinBase": 0.3,
+    "goldPerMinPerStage": 0.11,
+    "stonesPerMinBase": 0.01,
+    "stonesPerMinPerStage": 0.003
+  },
+  "dailyLogin": {
+    "_doc": "One claim a day, day 1 to 7 then back to day 1. The ad doubles the day's reward (amount x adMultiplier, any currency).",
+    "adMultiplier": 2,
+    "days": [
+      {"day": 1, "currency": "gold", "amount": 1500},
+      {"day": 2, "currency": "upgradeStones", "amount": 20},
+      {"day": 3, "currency": "gems", "amount": 60},
+      {"day": 4, "currency": "standardKeys", "amount": 2},
+      {"day": 5, "currency": "gold", "amount": 3000},
+      {"day": 6, "currency": "gems", "amount": 100},
+      {"day": 7, "currency": "goldenKeys", "amount": 1}
+    ]
+  },
+  "dailyAdOffers": [
+    {"id": "ad_daily_gold", "currency": "gold", "amount": 1000, "limitPerDay": 3},
+    {"id": "ad_daily_gems", "currency": "gems", "amount": 20, "limitPerDay": 3},
+    {"id": "ad_daily_key", "currency": "goldenKeys", "amount": 1, "limitPerDay": 1}
+  ],
+  "weeklyAdTiers": [
+    {"ads": 3, "currency": "gems", "amount": 60},
+    {"ads": 5, "currency": "standardKeys", "amount": 2},
+    {"ads": 10, "currency": "goldenKeys", "amount": 1}
+  ],
+  "weeklyAdWindowSeconds": 604800,
+  "upgrade": {
+    "_doc": "Gear upgrade from level L to L+1 costs goldPerLevel * L Gold and stonesBase + stonesPerLevel * L Upgrade Stones. maxLevel is the cap of every rank; an optional maxLevelByRank {rank: cap} overrides it for a rank. relief: the upgrade-relief ad pays the missing Gold and Stones when both are within the limits, perDay times a day.",
+    "goldPerLevel": 110,
+    "stonesBase": 2,
+    "stonesPerLevel": 1,
+    "maxLevel": 30,
+    "relief": {"perDay": 3, "maxMissingGold": 500, "maxMissingStones": 10}
+  },
+  "stageRun": {
+    "_doc": "A stage victory rolls the stage's rewards.equipmentDropChance for a gear piece (gearRollChance is the fallback for a stage without it); an isBoss stage rolls bossGearRolls times. The double-loot ad adds one sure roll. eliteStones: the Upgrade Stones an ELITE node adds to the run's bag. bloodPactFallback: the base Gold and Stones a Blood Pact bonus multiplies when a stage lists no rewards.",
+    "gearRollChance": 0.45,
+    "bossGearRolls": 1,
+    "eliteStones": 1,
+    "bloodPactFallback": {"gold": 150, "upgradeStones": 8}
+  },
+  "modeRewards": {"_doc": "What the seven endgame modes pay in Gold, Upgrade Stones and Gems is the mode table times these (keys, Hell Ember, Relics and gear are untouched); scenes/modes/ModePay.gd applies it where a mode builds the amount it shows and pays.", "goldMult": 0.5, "stonesMult": 0.1, "gemsMult": 0.4},
+  "heroTrialSeconds": 3600
+}

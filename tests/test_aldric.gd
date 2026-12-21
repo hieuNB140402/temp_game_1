@@ -2,7 +2,7 @@ extends SceneTree
 ## Headless tests for Aldric Veyr, the Eclipse Bastion (data/heroes.json "hero_aldric_veyr", approved 2026-12-20): his data (free,
 ## mechanic "bastion", every skill's clip in his rig, every effect layer's sheet, the 4-branch tree at 3 Hell Ember + 110 Gold per AP,
 ## his placeholder sounds wired), and the Bastion mechanic through real actions: Armor Break (+20% taken), Bleed (stacks, max 5, ticks
-## for 8% ATK), Weak (-25% dealt), the AP refunds, the Shield, the Counter, and the ultimate Phán Quyết Thành Lũy on a Break (+15% per
+## for 8% ATK), Weak (-25% dealt), the AP refunds, the Shield, the Counter, and the ultimate Bastion Verdict on a Break (+15% per
 ## kind of debuff, Armor Break and a 15% Shield after it).
 ##   godot --headless --path . -s tests/test_aldric.gd        (prints ALDRICTEST pass=N fail=M)
 var ok: int = 0
@@ -77,7 +77,7 @@ func _initialize() -> void:
 func test_data() -> void:
 	var h: Dictionary = dm().call("get_hero", HERO)
 	chk("hero exists", not h.is_empty())
-	chk("free for now", str(h.get("unlockType", "")) == "FREE")
+	chk("free, rank B: the default hero", str(h.get("unlockType", "")) == "FREE" and str(h.get("rank", "")) == "B")
 	chk("mechanic bastion", str(h.get("mechanic", "")) == "bastion")
 	chk("gimmick has no apostrophe (UI rule)", not str(h.get("gimmick", "")).contains("'"))
 	var rig: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/sprites/units/hero_aldric_veyr/rig/rig.json"))
@@ -117,9 +117,10 @@ func test_tree_and_sound() -> void:
 		var cost: Dictionary = nd["cost"]
 		chk("%s is one of his skills" % nd["id"], ids.has(nd["skillId"]))
 		if str(nd["id"]) == "n_rend":
-			chk("Lưỡi Cắt Rách Giáp free", int(cost["hellEmber"]) == 0 and int(cost["gold"]) == 0 and (nd["requires"] as Array).is_empty())
+			chk("Armor-Rending Edge free", int(cost["hellEmber"]) == 0 and int(cost["gold"]) == 0 and (nd["requires"] as Array).is_empty())
 		else:
-			chk("%s costs 3 Ember + 110 Gold per AP" % nd["id"], int(cost["hellEmber"]) == 3 * ap and int(cost["gold"]) == 110 * ap)
+			# 3 Ember + 110 Gold per AP as designed; the economy phase (12_economy.md) made Ember x5.5 (rounded to 5, at least 15) and Gold x3
+			chk("%s costs 3 Ember x5.5 + 110 Gold x3 per AP" % nd["id"], int(cost["hellEmber"]) == maxi(15, roundi(float(3 * ap) * 5.5 / 5.0) * 5) and int(cost["gold"]) == 330 * ap)
 		chk("%s top-down in its branch" % nd["id"], (nd["requires"] as Array).size() == (0 if int(nd["tier"]) == 1 else 1))
 	var stm: Node = root.get_node("SkillTreeManager")
 	chk("the free node is unlocked", bool(stm.call("is_unlocked", HERO, "n_rend")))
@@ -139,13 +140,13 @@ func test_debuffs() -> void:
 	var plain: int = use("sk_aldric_basic")
 	b = fresh()
 	use("sk_aldric_rend")
-	chk("Lưỡi Cắt Rách Giáp: Armor Break for 2 enemy turns", int(b.debuffs.get("ARMOR_BREAK", 0)) == 2)
+	chk("Armor-Rending Edge: Armor Break for 2 enemy turns", int(b.debuffs.get("ARMOR_BREAK", 0)) == 2)
 	var broken: int = use("sk_aldric_basic")
 	chk("Armor Break: about +20%% taken (%d vs %d)" % [broken, plain], broken > plain and absf(float(broken) / float(plain) - 1.2) < 0.08)
 	b = fresh()
 	use("sk_aldric_rend")
 	use("sk_aldric_pierce")
-	chk("Mũi Kiếm Xẻ Thịt on Armor Break: 3 Bleed stacks (%d)" % b.bleed_stacks(fsm), b.bleed_stacks(fsm) == 3)
+	chk("Flesh-Splitting Point on Armor Break: 3 Bleed stacks (%d)" % b.bleed_stacks(fsm), b.bleed_stacks(fsm) == 3)
 	use("sk_aldric_pierce")
 	chk("Bleed caps at 5 (%d)" % b.bleed_stacks(fsm), b.bleed_stacks(fsm) == 5)
 	to_decision()
@@ -156,7 +157,7 @@ func test_debuffs() -> void:
 	var lost: int = hp - fsm.enemy_hp
 	chk("Bleed ticks 8%% ATK (%d) per stack (%d lost)" % [per, lost], lost >= per and lost <= per * 5 and lost % per == 0)
 	use("sk_aldric_shieldslam")
-	chk("Đập Cạnh Khiên Đè Thế: Weak for 2 enemy turns", int(b.debuffs.get("WEAK", 0)) == 2)
+	chk("Shield Edge Slam: Weak for 2 enemy turns", int(b.debuffs.get("WEAK", 0)) == 2)
 	var res: Dictionary = b.incoming({"damage": 100, "blocked": false}, fsm.player_hp)
 	chk("Weak: the enemy's hit -25%% (%d)" % int(res.get("damage", 0)), int(res.get("damage", 0)) == 75)
 
@@ -172,16 +173,16 @@ func test_tempo_and_guard() -> void:
 	while fsm.current_state == BattleFSM.State.PLAYER_ACTION and guard < 400:
 		fsm.step_combat(20)
 		guard += 1
-	chk("Húc Thuẫn Đoạt Nhịp on a debuffed foe: 1 AP spent, 2 back (%d -> %d)" % [before, fsm.player_ap], fsm.player_ap == before + 1)
+	chk("Tempo Ram on a debuffed foe: 1 AP spent, 2 back (%d -> %d)" % [before, fsm.player_ap], fsm.player_ap == before + 1)
 	b = fresh()
 	use("sk_aldric_bulwark")
-	chk("Lập Trận Thành Lũy: Shield 30%% max HP (%d)" % b.shield, b.shield == int(round(float(fsm.player_max_hp) * 0.3)))
-	chk("Lập Trận Thành Lũy: Atk Up 20%", is_equal_approx(b.atk_up, 0.2))
+	chk("Raise the Bulwark: Shield 30%% max HP (%d)" % b.shield, b.shield == int(round(float(fsm.player_max_hp) * 0.3)))
+	chk("Raise the Bulwark: Atk Up 20%", is_equal_approx(b.atk_up, 0.2))
 	var res: Dictionary = b.incoming({"damage": 40, "blocked": false}, fsm.player_hp)
 	chk("the Shield takes the blow", int(res.get("damage", 1)) == 0 and b.shield == int(round(float(fsm.player_max_hp) * 0.3)) - 40)
 	b = fresh()
 	use("sk_aldric_ironwall")
-	chk("Giáp Sắt Phản Đòn: Counter for 2 turns", b.counter_turns == 2)
+	chk("Ironwall Counter: Counter for 2 turns", b.counter_turns == 2)
 
 
 func test_ultimate() -> void:

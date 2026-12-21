@@ -1,6 +1,6 @@
 extends "res://tools/sim/abyss_sim.gd"
 ## Cursed Expedition simulation: bots play whole campaign stages (every node, the hero's state carried, a random Blessing after
-## each won battle, the free 40% campfire at EVENT and REST nodes, no Second Wind) with no Curse, then with random sets of 1, 2
+## each won battle, the free Campfire (expedition.json `crossroads`, 10%) at EVENT and REST nodes, no Second Wind) with no Curse, then with random sets of 1, 2
 ## and 3 Curses (and the hardest 3 if asked), and report the run's win rate and its loot against a plain run:
 ## loot = win rate x (1 + the Curses' %). Uses abyss_sim's human model (faster enemies widen the taps, a feint fools the bot).
 ##   godot --headless --path . -s tools/sim/cursed_sim.gd -- <runs per cell> <parry sigma ms> [stages: 1:3,2:5 | all] [policies] [hard]
@@ -75,7 +75,7 @@ func _run(policy: String, st: Dictionary, sigma: float, dm: Node, cs: Array[Dict
 	for n: Variant in st.get("nodes", []) as Array:
 		var node: Dictionary = n as Dictionary
 		if str(node.get("type", "BATTLE")) != "BATTLE":
-			if max_hp > 0: carry["hp"] = mini(max_hp, int(carry.get("hp", max_hp)) + roundi(float(max_hp) * 0.40))   # the free campfire
+			if max_hp > 0: carry["hp"] = mini(max_hp, int(carry.get("hp", max_hp)) + roundi(float(max_hp) * float(dm.get_expedition_crossroads()["campfireHealPct"])))   # the free Campfire
 			continue
 		var r: Dictionary = _fight(policy, int(st["chapter"]), int(st["stage"]), sigma, dm, node, RunEffects.build(blessings, {}, str(st.get("mutator", "NONE")), cs), carry, st)
 		_count("fight_turns", int(r["turns"]))

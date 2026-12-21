@@ -1,5 +1,5 @@
 extends Control
-## 7-Day Daily Login modal with optional x2 Rewarded Ad multiplier.
+## Daily Login modal (the 7-day table and the ad multiplier are data/economy.json dailyLogin).
 
 @onready var day_list: VBoxContainer = $Card/VBox/DayList
 @onready var status_lbl: Label = $Card/VBox/StatusLbl
@@ -12,8 +12,9 @@ var _waiting_ad: bool = false
 func _ready() -> void:
 	UiKit.setup_popup($Card, $Card/VBox/Title as Label)
 	$Card/VBox/CloseBtn.pressed.connect(func() -> void: visible = false)
-	claim_btn.theme_type_variation = "BtnGold"
-	double_btn.theme_type_variation = "BtnPrimary"
+	ButtonKit.assign($Card/VBox/CloseBtn as Button, "secondary")
+	ButtonKit.assign(claim_btn, "primary")   # the owner (2026-12-21): CLAIM is the main button, the x2 ad is a reward
+	ButtonKit.assign(double_btn, "reward")
 	UiLive.shine(claim_btn)
 	claim_btn.pressed.connect(_on_claim.bind(false))
 	double_btn.pressed.connect(_on_claim.bind(true))
@@ -42,8 +43,9 @@ func refresh() -> void:
 	var is_online: bool = true if mon == null else bool(mon.call("is_online"))
 	claim_btn.disabled = not can_claim
 	double_btn.disabled = not can_claim or not is_online
-	double_btn.text = "x2 (OFFLINE)" if not is_online else "x2 REWARD (AD)"
-	status_lbl.text = "Ready to Claim Day %d!" % cur_day if can_claim else "Today's gift is claimed. Come back tomorrow!"
+	var mult: int = Economy.daily_login_multiplier()   # data/economy.json dailyLogin.adMultiplier
+	double_btn.text = Loc.t("x%d (OFFLINE)") % mult if not is_online else Loc.t("x%d REWARD (AD)") % mult
+	status_lbl.text = Loc.t("Ready to Claim Day %d!") % cur_day if can_claim else "Today's gift is claimed. Come back tomorrow!"
 
 
 func _day_tile(entry: Dictionary, cur_day: int, can_claim: bool) -> Control:
@@ -63,7 +65,7 @@ func _day_tile(entry: Dictionary, cur_day: int, can_claim: bool) -> Control:
 	vb.add_theme_constant_override("separation", 4)
 	tile.add_child(vb)
 	var day_lbl := Label.new()
-	day_lbl.text = "DAY %d" % d
+	day_lbl.text = Loc.t("DAY %d") % d
 	day_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	UiKit.style_label(day_lbl, 24, UiKit.GOLD if d == cur_day else UiKit.CREAM, 5)
 	vb.add_child(day_lbl)

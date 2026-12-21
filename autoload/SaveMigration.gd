@@ -4,12 +4,13 @@ extends RefCounted
 ## Keeps the save's roster in line with heroes.json after a load: a hero that is no longer in the game
 ## (heroes.json `retiredHeroes`) leaves the roster, its gear goes back to the bag (the items stay in the
 ## inventory, only the hero's equipped map is dropped), a refund it lists is paid once, and the selected hero
-## falls back to the first hero in the game. FREE heroes are added as before.
+## falls back to the first hero in the game. FREE heroes are added as before. A hero trial (the ad's free play of a locked hero,
+## roster.heroTrial {heroId, expiresAt}) ends when its time is up (`expire_trial`).
 
-const DEFAULT_HERO := "hero_hellfire_samurai"
+const DEFAULT_HERO := "hero_aldric_veyr"
 
 
-static func sync_roster(data: Dictionary, dm: Node) -> void:
+static func sync_roster(data: Dictionary, dm: Node, now: int = -1) -> void:
 	var known: Array[String] = []
 	for h: Dictionary in dm.call("get_all_heroes"):
 		known.append(str(h.get("id", "")))
@@ -39,6 +40,24 @@ static func sync_roster(data: Dictionary, dm: Node) -> void:
 	if not str(trial.get("heroId", "")).is_empty() and not known.has(str(trial.get("heroId", ""))):
 		trial["heroId"] = ""; trial["expiresAt"] = 0; roster["heroTrial"] = trial
 	data["roster"] = roster
+	expire_trial(data, now if now >= 0 else int(Time.get_unix_time_from_system()))
+
+
+## Ends a hero trial whose `expiresAt` has passed (time never goes back: the latest time the save has seen counts): the record is cleared
+## and, when the trial hero is still locked and still the selected one, the selection falls back to the default hero. True when a trial ended.
+static func expire_trial(data: Dictionary, now: int) -> bool:
+	var roster: Dictionary = data.get("roster", {})
+	var trial: Dictionary = roster.get("heroTrial", {})
+	var hid: String = str(trial.get("heroId", ""))
+	var seen: int = int((data.get("antiCheat", {}) as Dictionary).get("maxTimestampEverSeen", 0))
+	if hid.is_empty() or maxi(now, seen) < int(trial.get("expiresAt", 0)):
+		return false
+	roster["heroTrial"] = {"heroId": "", "expiresAt": 0}
+	var unlocked: Array = roster.get("unlockedHeroes", [])
+	if str(roster.get("selectedHeroId", "")) == hid and not unlocked.has(hid):
+		roster["selectedHeroId"] = DEFAULT_HERO if unlocked.has(DEFAULT_HERO) or unlocked.is_empty() else str(unlocked[0])
+	data["roster"] = roster
+	return true
 
 
 ## Pays a retired hero's refund (heroes.json `retiredHeroes[].refund`, e.g. the Gems it was bought with) once.

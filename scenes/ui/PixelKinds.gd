@@ -66,12 +66,12 @@ static func make(kind: String) -> PixelBox:
 
 ## A stone card tinted with the given fill and band colours, for places where the colour carries meaning
 ## (skill nodes by branch, HUD cards, the dodge / parry buttons). Content margins are left at 0 for the caller.
-static func tinted(bg: Color, border: Color, bw: int = 2) -> PixelBox:
+static func tinted(bg: Color, border: Color, bw: int = 2, pad_x: float = 0.0) -> PixelBox:
 	var b: PixelBox = make("card")
 	b.fill_top = bg.lightened(0.14); b.fill_bottom = bg.darkened(0.2)
 	b.band = border; b.band_light = border.lightened(0.3); b.band_dark = border.darkened(0.5)
 	b.band_px = clampi(bw - 1, 1, 3); b.cracks = 0; b.nicks = 2
-	margins(b, 0, 0)
+	margins(b, pad_x, 0)   # `pad_x`: room for text that runs to the edge (Vietnamese names)
 	return b
 
 

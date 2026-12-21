@@ -1,7 +1,7 @@
 extends SceneTree
 ## Headless tests for Veyrath's Mưa Khí Mộ Địa (VeyrathGrave, data/enemies.json "atk_veyrath_grave"): the four hits' Tử Khí (mist, first
-## spikes and the phantom scythe: +1 each, so a turn that all lands leaves 3), the second spikes taking a turn off every hero buff (Bất
-## Diệt Hỏa Thân, the A Tu La realm, the fire shield, a skill's self buff; one that reaches 0 ends, the realm back to Tàn Tro, a self
+## spikes and the phantom scythe: +1 each, so a turn that all lands leaves 3), the second spikes taking a turn off every hero buff (Undying
+## Flame Body, the Asura Realm, the fire shield, a skill's self buff; one that reaches 0 ends, the realm back to Ash, a self
 ## buff's stats come off), nothing when he has none or the hit is dodged, and the hits' defences (3 dodge only, the phantom parry or dodge).
 ## Real enemy turns through step_combat.
 ##   godot --headless --path . -s tests/test_grave.gd        (prints GRAVETEST pass=N fail=M)
@@ -70,14 +70,14 @@ func _initialize() -> void:
 			and not bool(hits[2]["canParry"]) and bool(hits[3]["canParry"]) and bool(hits[3]["canDodge"]))
 	chk("multipliers 0.35 / 0.4 / 0.42 / 0.68", is_equal_approx(float(hits[0]["damageMultiplier"]), 0.35) and is_equal_approx(float(hits[1]["damageMultiplier"]), 0.4)
 			and is_equal_approx(float(hits[2]["damageMultiplier"]), 0.42) and is_equal_approx(float(hits[3]["damageMultiplier"]), 0.68))
-	# a turn that all lands, with Bất Diệt Hỏa Thân up (2 turns)
+	# a turn that all lands, with Undying Flame Body up (2 turns)
 	fsm.karma.body_turns = 2
 	var res: Array = turn(["NONE", "NONE", "NONE", "NONE"])
 	chk("all four landed", res == ["HIT", "HIT", "HIT", "HIT"])
 	chk("Tử Khí 3 after the turn", EnemyPassives.miasma_stacks(fsm._statuses["player"]) == 3)
-	chk("the second spikes took a turn off Bất Diệt Hỏa Thân, the hero's turn start the other", fsm.karma.body_turns == 0)
+	chk("the second spikes took a turn off Undying Flame Body, the hero's turn start the other", fsm.karma.body_turns == 0)
 	chk("one grave_buffs event with one buff", events.count("grave_buffs:1") == 1)
-	chk("its entry: HỎA THÂN 2 > 1", VeyrathGrave.last.size() == 1 and int(VeyrathGrave.last[0]["before"]) == 2 and int(VeyrathGrave.last[0]["after"]) == 1)
+	chk("its entry: FLAME BODY 2 > 1", VeyrathGrave.last.size() == 1 and int(VeyrathGrave.last[0]["before"]) == 2 and int(VeyrathGrave.last[0]["after"]) == 1)
 	# every kind of buff at once
 	fresh()
 	fsm.karma.body_turns = 3
@@ -91,8 +91,8 @@ func _initialize() -> void:
 	SkillEffects.on_cast({"id": "test_long", "selfBuff": {"turns": 3, "atkPct": 0.1}}, fsm.player_stats, fsm._buffs, fsm._statuses["player"])
 	var n: int = VeyrathGrave.shorten(fsm, 1)
 	chk("five buffs shortened", n == 5 and VeyrathGrave.last.size() == 5)
-	chk("Hỏa Thân 3 -> 2", fsm.karma.body_turns == 2)
-	chk("the realm ran out: back to Tàn Tro", fsm.karma.realm_turns == 0 and fsm.karma.stance == KarmaCombat.Stance.ASH)
+	chk("Flame Body 3 -> 2", fsm.karma.body_turns == 2)
+	chk("the realm ran out: back to Ash", fsm.karma.realm_turns == 0 and fsm.karma.stance == KarmaCombat.Stance.ASH)
 	chk("the shield ran out: its layers are gone", fsm.karma.shield_turns == 0 and fsm.karma.shield == 0)
 	chk("the 1-turn self buff ended, its stats off; the 3-turn one is at 2", fsm._buffs.size() == 1 and int((fsm._buffs[0] as Dictionary)["turns"]) == 2
 			and int(fsm.player_stats["parryWindowMs"]) == par0 and int(fsm.player_stats["attack"]) == atk0 + int((fsm._buffs[0] as Dictionary)["atkDelta"]))

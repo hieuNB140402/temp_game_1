@@ -21,7 +21,7 @@ func fresh_save(cleared_1_10: bool = true) -> void:
 
 
 ## A fight on one Abyss-style node with these extra rules (RunEffects `extra`).
-func fight(extra: Array, enemy: String = "enemy_hollow_footman") -> void:
+func fight(extra: Array, enemy: String = "enemy_gargoyle") -> void:
 	if fsm != null: fsm.queue_free()
 	fsm = BattleFSM.new()
 	fsm.auto_process = false

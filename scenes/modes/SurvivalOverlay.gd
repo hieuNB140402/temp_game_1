@@ -26,13 +26,13 @@ static func announce(ov: ExpeditionOverlay) -> void:
 	var r: SurvivalRun = _run(ov)
 	var n: Dictionary = ov._em().call("get_current_node") as Dictionary
 	var main_name: String = str((ModeCatalog._dm().call("get_enemy", SurvivalRun.main_of(r.wave, r.seed_base)) as Dictionary).get("name", ""))
-	var head: String = ("WAVE %d: %s" % [r.wave, main_name] if SurvivalRun.is_boss_wave(r.wave) else "WAVE %d" % r.wave).to_upper()
+	var head: String = (Loc.t("WAVE %d: %s") % [r.wave, Loc.t(main_name)] if SurvivalRun.is_boss_wave(r.wave) else Loc.t("WAVE %d") % r.wave).to_upper()
 	var lines: Array[String] = []
 	var names: Array[String] = []
-	for a: Variant in n.get("affixes", []) as Array: names.append(str((a as Dictionary).get("name", "")).to_upper())
+	for a: Variant in n.get("affixes", []) as Array: names.append(Loc.up(str((a as Dictionary).get("name", ""))))
 	if not names.is_empty(): lines.append("  •  ".join(names))
-	for rule: Dictionary in r.new_rules: lines.append("%s: %s" % [str(rule.get("name", "")).to_upper(), str(rule.get("desc", ""))])
-	if r.wave == 1: lines.append("Hold its card to read what its affixes do.")
+	for rule: Dictionary in r.new_rules: lines.append("%s: %s" % [Loc.up(str(rule.get("name", ""))), Loc.t(str(rule.get("desc", "")))])
+	if r.wave == 1: lines.append(Loc.t("Hold its card to read what its affixes do."))
 	AbyssOverlay.toast(ov, head, "\n".join(lines), SAND if not SurvivalRun.is_boss_wave(r.wave) else Color("ff8a5c"))
 	ov.refresh_strip()
 
@@ -47,7 +47,7 @@ static func on_won(ov: ExpeditionOverlay, before: Dictionary) -> void:
 	var em: Node = ov._em(); var r: SurvivalRun = _run(ov)
 	var lc: Dictionary = em.get("last_clear") as Dictionary
 	var w: int = int(lc.get("wave", r.wave))
-	if ov._hud != null: ThemeHelper.set_banner(ov._hud.get("state_banner_bg"), ov._hud.get("state_banner"), "WAVE %d CLEARED" % w, Color(1.0, 0.88, 0.5), Color(0.78, 0.58, 0.24), true)
+	if ov._hud != null: ThemeHelper.set_banner(ov._hud.get("state_banner_bg"), ov._hud.get("state_banner"), Loc.t("WAVE %d CLEARED") % w, Color(1.0, 0.88, 0.5), Color(0.78, 0.58, 0.24), true)
 	var max_hp: int = int(ov._current_hero_stats()["maxHp"])
 	var hp: int = mini(max_hp, int(em.get("persistent_hp")))
 	var heal: int = mini(max_hp - hp, maxi(0, roundi(float(max_hp) * SurvivalRun.heal_pct())))
@@ -58,11 +58,11 @@ static func on_won(ov: ExpeditionOverlay, before: Dictionary) -> void:
 	if not weekly.is_empty() or not first.is_empty():
 		ov._fly_loot(before, em.call("bag_totals"), 0)
 		var lines: Array[String] = []
-		if not weekly.is_empty(): lines.append("This week: %s" % SurvivalRun.reward_text(weekly))
-		if not first.is_empty(): lines.append("First time ever: %s" % SurvivalRun.reward_text(first))
-		VfxKit.later(ov, 0.5, func() -> void: AbyssOverlay.toast(ov, "MILESTONE: WAVE %d" % w, "\n".join(lines), GOLD))
+		if not weekly.is_empty(): lines.append(Loc.t("This week: %s") % SurvivalRun.reward_text(weekly))
+		if not first.is_empty(): lines.append(Loc.t("First time ever: %s") % SurvivalRun.reward_text(first))
+		VfxKit.later(ov, 0.5, func() -> void: AbyssOverlay.toast(ov, Loc.t("MILESTONE: WAVE %d") % w, "\n".join(lines), GOLD))
 	elif bool(lc.get("record", false)) and w > 1:
-		VfxKit.later(ov, 0.4, func() -> void: AbyssOverlay.toast(ov, "NEW RECORD: WAVE %d" % w, "", GOLD))
+		VfxKit.later(ov, 0.4, func() -> void: AbyssOverlay.toast(ov, Loc.t("NEW RECORD: WAVE %d") % w, "", GOLD))
 	var delay: float = 1.6 if not weekly.is_empty() or not first.is_empty() else 1.0
 	if bool(lc.get("pick", false)): VfxKit.later(ov, delay, func() -> void: pick(ov, w))
 	else: VfxKit.later(ov, delay, func() -> void: ov._step_to_next_node())
@@ -81,12 +81,11 @@ static func pick(ov: ExpeditionOverlay, w: int) -> void:
 	var hp: int = mini(max_hp, int(em.get("persistent_hp")))
 	var heal: int = mini(max_hp - hp, maxi(1, roundi(float(max_hp) * float(p.get("healPct", 0.35)))))
 	cards.append({"id": "sv_rest", "name": "Rest", "rarity": "REST", "tag": "REST", "icon": "heart",
-		"desc": "Heal %d%% of Max HP (%d → %d) and shake off your ailments." % [roundi(float(p.get("healPct", 0.35)) * 100.0), hp, hp + heal]})
-	var sp: Dictionary = {"id": "sv_spoils", "name": "Spoils", "rarity": "SPOILS", "tag": "SPOILS", "icon": "coin", "desc": "+%d Gold, yours now." % r.spoils_ready}
+		"desc": Loc.t("Heal %d%% of Max HP (%d → %d) and shake off your ailments.") % [roundi(float(p.get("healPct", 0.35)) * 100.0), hp, hp + heal]})
+	var sp: Dictionary = {"id": "sv_spoils", "name": "Spoils", "rarity": "SPOILS", "tag": "SPOILS", "icon": "coin", "desc": Loc.t("+%d Gold, yours now.") % r.spoils_ready}
 	if r.spoils_ready <= 0: sp["locked"] = "This milestone was claimed this week: no spoils left to take."
 	cards.append(sp)
-	ov._picks_remaining = 1; ov._picked_ids.clear(); ov._blessing_role = "BOSS"
-	ov._sheet.open("WAVE %d CLEARED: CHOOSE ONE" % w, cards, [] as Array[String], false, false, ov._is_online(), true, "", Callable(), true)
+	ov._sheet.open(Loc.t("WAVE %d CLEARED: CHOOSE ONE") % w, cards, [] as Array[String], false, ov._is_online(), true, "", Callable(), true)
 
 
 static func on_pick(ov: ExpeditionOverlay, id: String) -> void:
@@ -101,7 +100,7 @@ static func on_pick(ov: ExpeditionOverlay, id: String) -> void:
 		var before: Dictionary = em.call("bag_totals")
 		var g: int = r.take_spoils()
 		ov._fly_loot(before, em.call("bag_totals"), 0)
-		BossRushOverlay._float(ov, "+%d GOLD" % g, GOLD)
+		BossRushOverlay._float(ov, Loc.t("+%d GOLD") % g, GOLD)
 	VfxKit.later(ov, 1.0, func() -> void: ov._step_to_next_node())
 
 
@@ -110,17 +109,17 @@ static func on_fall(ov: ExpeditionOverlay) -> void:
 	var r: SurvivalRun = _run(ov)
 	var res: Dictionary = r.finish()
 	ov._clear_buttons(); ov._backdrop.visible = true; ov._sheet.dismiss()
-	ov._title_lbl.text = "FALLEN AT WAVE %d" % r.wave
-	var lines: Array[String] = ["Waves cleared: %d  •  Best: %d%s" % [r.cleared, int(res["best"]), "  •  NEW RECORD" if bool(res["record"]) and r.cleared > 0 else ""]]
+	ov._title_lbl.text = Loc.t("FALLEN AT WAVE %d") % r.wave
+	var lines: Array[String] = [Loc.t("Waves cleared: %d  •  Best: %d%s") % [r.cleared, int(res["best"]), "  •  " + Loc.t("NEW RECORD") if bool(res["record"]) and r.cleared > 0 else ""]]
 	var paid: Dictionary = res.get("paid", {}) as Dictionary
 	var any: bool = false
 	for k: String in SurvivalRun.LOOT: any = any or int(paid.get(k, 0)) > 0
-	lines.append("Paid this run: %s" % SurvivalRun.reward_text(paid) if any else "No milestone paid this run.")
+	lines.append(Loc.t("Paid this run: %s") % SurvivalRun.reward_text(paid) if any else Loc.t("No milestone paid this run."))
 	var nm: int = SurvivalRun.next_milestone(r.cleared)
-	if nm > 0: lines.append("Next milestone: wave %d." % nm)
+	if nm > 0: lines.append(Loc.t("Next milestone: wave %d.") % nm)
 	ov._sub_lbl.text = "\n".join(lines)
-	Builder.add_choice_btn(ov._btn_box, "AGAIN: SURVIVAL ARENA", SAND, 104.0, false, func() -> void: start(ov))
-	Builder.add_choice_btn(ov._btn_box, "RETURN HOME", Color(0.75, 0.38, 0.42), 96.0, false, func() -> void: ov._hud.call("_on_home_pressed"))
+	Builder.add_choice_btn(ov._btn_box, "AGAIN: SURVIVAL ARENA", "primary", 104.0, false, func() -> void: start(ov))
+	Builder.add_choice_btn(ov._btn_box, "RETURN HOME", "secondary", 96.0, false, func() -> void: ov._hud.call("_on_home_pressed"))
 
 
 ## A new run starts in place (full HP, wave 1 walks in).
@@ -137,10 +136,10 @@ static func strip_text(em: Node) -> String:
 	var r: SurvivalRun = em.get("survival") as SurvivalRun
 	if r == null: return ""
 	var nm: int = SurvivalRun.next_milestone(r.wave - 1)
-	var ms: String = ("MILESTONE HERE" if nm == r.wave else "MILESTONE AT %d" % nm) if nm > 0 else "PAST THE MILESTONES"
-	return "%s  •  BEST %d" % [ms, SurvivalRun.best_wave()]
+	var ms: String = (Loc.tc("survival", "MILESTONE HERE") if nm == r.wave else Loc.tc("survival", "MILESTONE AT %d") % nm) if nm > 0 else Loc.t("PAST THE MILESTONES")   # the context keeps the strip short enough (S2's wording is longer)
+	return Loc.t("%s  •  BEST %d") % [ms, SurvivalRun.best_wave()]
 
 
 static func floor_text(em: Node) -> String:
 	var r: SurvivalRun = em.get("survival") as SurvivalRun
-	return "WAVE %d" % r.wave if r != null else ""
+	return Loc.t("WAVE %d") % r.wave if r != null else ""

@@ -1,31 +1,17 @@
 class_name KarmaHud
 extends Node
-## HUD for "Vô Vỏ Chi Kiếm" (see KarmaCombat): the stance and buffs under the hero's AP row, and the enemy's Nghiệp Hỏa pips and marks on its card.
+## HUD for "Vô Vỏ Chi Kiếm" (see KarmaCombat): the stance and buffs in the hero's status row, and in the enemy's its marks and
+## Nghiệp Hỏa (a flame with the stack count).
 ## Built in code and driven by EventBus.karma_changed; heroes without the mechanic never see it.
 
-const STANCE_TEXT: Array[String] = ["THẾ TÀN TRO", "THẾ HỎA NGỤC", "THẾ LUYỆN NGỤC", "A TU LA GIỚI"]
+const STANCE_TEXT: Array[String] = ["ASH STANCE", "INFERNO STANCE", "PURGATORY STANCE", "ASURA REALM"]   # English keys: shown through Loc.t
 const STANCE_COLOR: Array[String] = ["#cdbd9d", "#ff7a2b", "#6fb7ff", "#d97bff"]
 
 var fsm: BattleFSM
 var _hero_lbl: RichTextLabel
 var _enemy_lbl: RichTextLabel
-var _pips: _Pips
+var _fire: Control
 var _row: HBoxContainer
-
-
-## Nine small flame crystals: the lit ones are Nghiệp Hỏa stacks.
-class _Pips extends Control:
-	var filled: int = 0
-	var total: int = 9
-	var _lit: PixelBarBox = PixelBarBox.make("gem", UiTokens.EMBER_LIGHT, UiTokens.BLOOD)
-	var _off: PixelBarBox = PixelBarBox.make("gem", UiTokens.STONE_700, UiTokens.STONE_950)
-
-	func _init() -> void:
-		custom_minimum_size = Vector2(9.0 * 21.0, 27.0)
-
-	func _draw() -> void:
-		for i: int in range(total):
-			(_lit if i < filled else _off).draw(get_canvas_item(), Rect2(Vector2(float(i) * 21.0, 0.0), Vector2(18.0, 27.0)))
 
 
 static func attach(hud: Node, fsm_in: BattleFSM, hero_box: Control, enemy_box: Control) -> void:
@@ -47,10 +33,11 @@ func setup(fsm_in: BattleFSM, hero_box: Control, enemy_box: Control) -> void:
 		_row = HBoxContainer.new()
 		_row.add_theme_constant_override("separation", 10)
 		enemy_box.add_child(_row)
-		_pips = _Pips.new()
-		_row.add_child(_pips)
+		enemy_box.move_child(_row, 0)
 		_enemy_lbl = _label(_row)
-	for n: Control in [_hero_lbl, _row]:
+		_fire = HudChrome.status(EmberIcon.new(), 54.0, UiTokens.EMBER_LIGHT)
+		enemy_box.add_child(_fire)
+	for n: Control in [_hero_lbl, _row, _fire]:
 		n.visible = on
 	if on:
 		_on_changed(fsm.karma.snapshot())
@@ -77,21 +64,21 @@ func _on_changed(s: Dictionary) -> void:
 	if _hero_lbl == null or not is_instance_valid(_hero_lbl) or fsm == null or fsm.karma == null:
 		return
 	var st: int = int(s["stance"])
-	var hero: String = "[color=%s][b]%s[/b][/color]" % [STANCE_COLOR[st], STANCE_TEXT[st]]
+	var hero: String = "[color=%s][b]%s[/b][/color]" % [STANCE_COLOR[st], Loc.t(STANCE_TEXT[st])]
 	if int(s["realm_turns"]) > 0:
-		hero += "  [color=%s]%d lượt[/color]" % [STANCE_COLOR[3], int(s["realm_turns"])]
+		hero += "  [color=%s]%s[/color]" % [STANCE_COLOR[3], Loc.n("%d turn", "%d turns", int(s["realm_turns"]))]
 	if int(s["shield"]) > 0:
-		hero += "  [color=#9fd0ff]KHIÊN x%d[/color]" % int(s["shield"])
+		hero += "  [color=#9fd0ff]" + Loc.t("SHIELD x%d") % int(s["shield"]) + "[/color]"
 	if int(s["body_turns"]) > 0:
-		hero += "  [color=#ff9a55]HỎA THÂN %d[/color]" % int(s["body_turns"])
+		hero += "  [color=#ff9a55]" + Loc.t("FLAME BODY %d") % int(s["body_turns"]) + "[/color]"
 	if bool(s["counter_last"]):
-		hero += "  [color=#ffe27a]NGHỊCH LÂN![/color]"
+		hero += "  [color=#ffe27a]" + Loc.t("REVERSE SCALE!") + "[/color]"
 	_hero_lbl.text = hero
-	_pips.filled = int(s["stacks"])
-	_pips.queue_redraw()
-	var foe: String = "[color=#ff7a2b][b]NGHIỆP HỎA %d[/b][/color]" % int(s["stacks"])
+	(_fire.get_node("N") as Label).text = str(int(s["stacks"]))
+	_fire.modulate = Color(1, 1, 1, 1.0 if int(s["stacks"]) > 0 else 0.5)
+	var foe: String = ""
 	if int(s["mark_turns"]) > 0:
-		foe += "  [color=#ffe27a]DẤU ẤN %d[/color]" % int(s["mark_turns"])
+		foe += "[color=#ffe27a]" + Loc.t("MARK %d") % int(s["mark_turns"]) + "[/color]  "
 	if int(s["brittle_turns"]) > 0:
-		foe += "  [color=#ff6a6a]VỠ GIÁP %d[/color]" % int(s["brittle_turns"])
-	_enemy_lbl.text = foe
+		foe += "[color=#ff6a6a]" + Loc.tc("karma", "ARMOR BREAK %d") % int(s["brittle_turns"]) + "[/color]"
+	_enemy_lbl.text = foe.strip_edges()

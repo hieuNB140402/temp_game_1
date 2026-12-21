@@ -2,8 +2,6 @@ extends Node
 ## Roguelite 5-7 Node Mini-Expedition & Endless Abyss state coordinator. The Abyss's own rules (floors, ladder, Curses, banking,
 ## records) are AbyssRun's; this keeps what every run shares (HP / AP / state carried between nodes, Blessings, the bag).
 
-const ELITE_STONES: int = 4
-
 var active_run: bool = false
 var mode: String = "STAGE" # "STAGE" | "ABYSS" | "TRIAL" (a Trial Tower floor: `stage` is the floor) | "TREASURE" (a Treasure Hunt map) | "BOUNTY" (`stage`: the bounty) | "BOSSRUSH" | "SURVIVAL"
 var chapter: int = 1
@@ -17,7 +15,6 @@ var persistent_ap: int = -1
 var hero_carry: Dictionary = {}   # RunCarry.capture of the last cleared node (statuses, buffs, stance...); HP and AP live in persistent_hp / persistent_ap
 var battles_cleared: int = 0
 var second_wind_used: bool = false
-var elite_take_two_used: bool = false
 var contract_prompted_for_node: int = -1
 
 var active_blessings: Array[Dictionary] = []
@@ -42,9 +39,9 @@ func start_stage_expedition(ch: int, st: int, curse_ids: Array = []) -> void:
 	chapter = ch
 	stage = st
 	mutator = str(stage_data.get("mutator", "NONE"))
-	nodes = EnemyPool.roll(stage_data.get("nodes", []))   # a node's "enemyPool" is drawn now (Malvok or Veyrath)
+	nodes = EnemyPool.roll(stage_data.get("nodes", []))   # a node's "enemyPool" is drawn now (three B enemies, Malvok or Vaelor)
 	if nodes.is_empty():
-		for w: Variant in stage_data.get("waves", ["enemy_hollow_footman"]):
+		for w: Variant in stage_data.get("waves", ["enemy_gargoyle"]):
 			nodes.append({"type": "BATTLE", "role": "NORMAL", "enemyId": str(w), "statScale": 1.0, "shieldLayers": 0})
 	node_index = 0
 	_reset_common_run_state()
@@ -108,13 +105,13 @@ func start_survival(seed_value: int = 0) -> void:
 
 func _begin_mode(m: String, title: String) -> void:
 	active_run = true; mode = m; chapter = 0; stage = 0; mutator = "NONE"; last_clear = {}
-	stage_data = {"chapter": 0, "stage": 0, "name": title, "mutator": "NONE", "rewards": {}}
+	stage_data = {"chapter": 0, "stage": 0, "name": Loc.t(title), "mutator": "NONE", "rewards": {}}
 	_reset_common_run_state()
 
 
 func _reset_common_run_state() -> void:
 	persistent_hp = -1; persistent_ap = -1; hero_carry = {}; battles_cleared = 0
-	second_wind_used = false; elite_take_two_used = false; contract_prompted_for_node = -1
+	second_wind_used = false; contract_prompted_for_node = -1; SaveManager.expire_hero_trial()   # a hero trial that is over ends before the run
 	active_blessings.clear(); active_contract.clear(); curses.clear()
 	bonus_loot = {"gold": 0, "upgradeStones": 0, "standardKeys": 0}
 
@@ -136,12 +133,13 @@ func record_battle_clear(saved_hp: int, saved_ap: int, carry: Dictionary = {}, e
 	battles_cleared += 1
 	if mode == "STAGE" and str(get_current_node().get("role", "")) == "ELITE":
 		bonus_loot["hellEmber"] = int(bonus_loot.get("hellEmber", 0)) + int((DataManager.get_ember_drops() as Dictionary).get("eliteNode", 0))
-		bonus_loot["upgradeStones"] = int(bonus_loot["upgradeStones"]) + ELITE_STONES
+		bonus_loot["upgradeStones"] = int(bonus_loot["upgradeStones"]) + Economy.elite_stones()
 	var relic: String = RelicVault.roll_for_node(str(get_current_node().get("role", "")), stage_data) if mode == "STAGE" else ""
 	if not relic.is_empty(): bonus_loot["relics"] = (bonus_loot.get("relics", []) as Array) + [relic]   # into the bag, like the Elite's stones
 	var hero: String = str(get_tree().root.get_node("SaveManager").get("data").get("roster", {}).get("selectedHeroId", ""))
 	var exec_pct: float = (float(CombatMech.cfg().get("execution", {}).get("killBonusGoldPct", 0.0)) + RelicVault.bonus(hero, "executeGoldPct")) * float(execution_kills)   # kills by EXECUTE: extra gold (Headsman's Seal adds)
-	if mode == "STAGE": bonus_loot["gold"] = int(bonus_loot["gold"]) + roundi(float((stage_data.get("rewards", {}) as Dictionary).get("gold", 0)) * exec_pct / float(maxi(1, battle_node_count())))
+	var gold_pct: float = float(run_effects().mods().get("goldPct", 0.0)) if mode == "STAGE" else 0.0   # Gilded Hand: pays for the battles won after the pick
+	if mode == "STAGE": bonus_loot["gold"] = int(bonus_loot["gold"]) + roundi(float((stage_data.get("rewards", {}) as Dictionary).get("gold", 0)) * (exec_pct + gold_pct) / float(maxi(1, battle_node_count())))
 	elif mode == "ABYSS": last_clear = abyss.on_clear(str(get_current_node().get("role", "NORMAL")), execution_kills)
 	elif mode == "TRIAL": last_clear = TrialRun.on_clear(stage)
 	elif mode == "BOUNTY": last_clear = BountyRun.on_clear(stage)
@@ -151,8 +149,8 @@ func record_battle_clear(saved_hp: int, saved_ap: int, carry: Dictionary = {}, e
 	var contract_epic: bool = false
 	if not active_contract.is_empty():
 		var base_r: Dictionary = stage_data.get("rewards", {})
-		var g_add: int = roundi(float(base_r.get("gold", 150)) * maxf(0.0, float(active_contract.get("goldMult", 1.0)) - 1.0))
-		var s_add: int = roundi(float(base_r.get("upgradeStones", 8)) * maxf(0.0, float(active_contract.get("stoneMult", 1.0)) - 1.0))
+		var g_add: int = roundi(float(base_r.get("gold", Economy.blood_pact_fallback().get("gold", 0))) * maxf(0.0, float(active_contract.get("goldMult", 1.0)) - 1.0))
+		var s_add: int = roundi(float(base_r.get("upgradeStones", Economy.blood_pact_fallback().get("upgradeStones", 0))) * maxf(0.0, float(active_contract.get("stoneMult", 1.0)) - 1.0))
 		bonus_loot["gold"] = int(bonus_loot["gold"]) + g_add
 		bonus_loot["upgradeStones"] = int(bonus_loot["upgradeStones"]) + s_add
 		bonus_loot["standardKeys"] = int(bonus_loot["standardKeys"]) + int(active_contract.get("bonusKeys", 0))
@@ -192,7 +190,7 @@ func roll_blessing_choices(count: int = 3, min_rarity: String = "COMMON") -> Arr
 	var min_r: int = int(rank.get(min_rarity, 0))
 	var pool: Array[Dictionary] = []
 	for bl: Dictionary in all_list:
-		if int(rank.get(str(bl.get("rarity", "COMMON")), 0)) >= min_r:
+		if int(rank.get(str(bl.get("rarity", "COMMON")), 0)) >= min_r and (not bl.has("modes") or mode in (bl["modes"] as Array)):   # `modes`: a Blessing only where its effect pays (Gilded Hand: stage runs)
 			pool.append(bl)
 	if pool.is_empty():
 		pool = all_list.duplicate()
@@ -267,28 +265,29 @@ func battle_node_count() -> int:
 	return n
 
 
+## The Campfire and the Sacred Bonfire (`overcharge`, the ad): a small heal, the Bonfire's a little bigger plus AP. Numbers: expedition.json `crossroads`.
 func apply_campfire(max_hp: int, max_ap: int, overcharge: bool) -> Dictionary:
+	var cx: Dictionary = DataManager.get_expedition_crossroads(); var cur_ap: int = 3 if persistent_ap < 0 else persistent_ap
 	var cur_hp: int = max_hp if persistent_hp < 0 else persistent_hp
-	var cur_ap: int = 3 if persistent_ap < 0 else persistent_ap
-	if overcharge: persistent_hp = max_hp; persistent_ap = mini(max_ap, cur_ap + 5)
-	else: persistent_hp = mini(max_hp, cur_hp + maxi(1, roundi(float(max_hp) * 0.40))); persistent_ap = cur_ap
+	persistent_hp = mini(max_hp, cur_hp + maxi(1, roundi(float(max_hp) * float(cx["bonfireHealPct" if overcharge else "campfireHealPct"]))))
+	persistent_ap = mini(max_ap, cur_ap + int(cx["bonfireAp"])) if overcharge else cur_ap
 	return {"hp": persistent_hp, "ap": persistent_ap}
 
 
 func apply_cursed_altar(max_hp: int) -> Dictionary:
 	var cur_hp: int = max_hp if persistent_hp < 0 else persistent_hp
-	persistent_hp = maxi(1, roundi(float(cur_hp) * 0.70))
+	persistent_hp = maxi(1, roundi(float(cur_hp) * (1.0 - float(DataManager.get_expedition_crossroads()["altarHpCostPct"]))))
 	var picks: Array[Dictionary] = roll_blessing_choices(1, "EPIC")
 	var chosen: Dictionary = add_blessing(str(picks[0]["id"])) if not picks.is_empty() else {}
 	return {"hp": persistent_hp, "blessing": chosen}
 
 
 func apply_merchant(max_ap: int) -> Dictionary:
-	var sm: Node = get_tree().root.get_node("SaveManager")
-	if not bool(sm.call("spend_currency", "gold", 80)):
+	var sm: Node = get_tree().root.get_node("SaveManager"); var cx: Dictionary = DataManager.get_expedition_crossroads()
+	if not bool(sm.call("spend_currency", "gold", int(cx["merchantGold"]))):
 		return {"bought": false}
 	var cur_ap: int = 3 if persistent_ap < 0 else persistent_ap
-	persistent_ap = mini(max_ap, cur_ap + 2)
+	persistent_ap = mini(max_ap, cur_ap + int(cx["merchantAp"]))
 	var picks: Array[Dictionary] = roll_blessing_choices(1, "RARE")
 	var chosen: Dictionary = add_blessing(str(picks[0]["id"])) if not picks.is_empty() else {}
 	return {"bought": true, "ap": persistent_ap, "blessing": chosen}

@@ -16,6 +16,13 @@ func chk(name: String, cond: bool) -> void:
 	else: bad += 1; print("FAIL ", name)
 
 
+## A table amount as the Trial pays it (economy.json modeRewards: the modes' payout multiplier; read from the data, never a fixed number).
+func pay(key: String, n: float) -> int: return ModePay.amount(key, n)
+
+
+func tbl(key: String, f: int) -> float: return float((TrialRun.cfg()["rewards"][key] as Array)[f - 1])
+
+
 func fresh_save(open: bool = true) -> void:
 	sm.reset_save()
 	if open:
@@ -84,15 +91,42 @@ func test_tower() -> void:
 	chk("no clashing pair on one floor", no_clash)
 	chk("floor 5 Elite, floor 10 Boss", roles_ok)
 	chk("no enemy twice in a row", no_twice)
-	chk("the bosses take turns by week", str(TrialRun.tower(w)[9]["enemyId"]) != str(TrialRun.tower(w + 1)[9]["enemyId"]))
-	chk("each floor's stat scale comes from the data", float(a[0]["statScale"]) == float((TrialRun.cfg()["statScale"] as Array)[0]) and float(a[9]["statScale"]) == float((TrialRun.cfg()["statScale"] as Array)[9]))
-	chk("the normal floors grow", float(a[8]["statScale"]) > float(a[5]["statScale"]) and float(a[5]["statScale"]) > float(a[0]["statScale"]))
+	var foes_ok: bool = true; var elites: Dictionary = {}
+	for wk: int in range(w, w + 8):
+		var tw: Array[Dictionary] = TrialRun.tower(wk)
+		elites[str(tw[4]["enemyId"])] = true
+		if str(tw[9]["enemyId"]) != "enemy_veyrath": foes_ok = false
+		for d: Dictionary in tw: if str(d["role"]) == "NORMAL" and not str(d["enemyId"]) in ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman"]: foes_ok = false
+	chk("the 2026-12-21 pools: floor 10 is Veyrath alone every week, the normal floors the three B enemies", foes_ok)
+	chk("floor 5 takes Malvok or Vaelor, turn and turn about by week", elites.size() == 2 and elites.keys().all(func(e: Variant) -> bool: return str(e) in ["enemy_malvok", "enemy_vaelor"]) and str(TrialRun.tower(w)[4]["enemyId"]) != str(TrialRun.tower(w + 1)[4]["enemyId"]))
+	test_scales(a)
 	var fx: RunEffects = RunEffects.build([], {}, "NONE", TrialRun.effects(1, w))
 	chk("a floor's rules reach the fight (source TRIAL)", fx.effects.size() == 1 and str(fx.effects[0].get("source", "")) == "TRIAL")
 	var glass: Dictionary = {}
 	for r: Dictionary in TrialRun.library(): if str(r["id"]) == "tr_glass_cannon": glass = r
 	var gm: Dictionary = RunEffects.build([], {}, "NONE", [glass]).mods()
 	chk("Glass Cannon: half Max HP, +50% attack", is_equal_approx(float(gm["maxHpPct"]), -0.5) and is_equal_approx(float(gm["atkPct"]), 0.5))
+
+
+## Each floor's enemy is the campaign node of its role at the floor's reference stage (data `refStages`) times `scaleMult` (docs 11 "Modes").
+func test_scales(a: Array[Dictionary]) -> void:
+	var refs: Array = TrialRun.cfg()["refStages"] as Array
+	var mult: float = float(TrialRun.cfg()["scaleMult"])
+	chk("one reference stage a floor, 10 floors: 1-10, 2-1 ... 2-5, 3-1 ... 3-3, 3-5", refs.size() == 10 and str(refs[0]) == "1:10" and str(refs[5]) == "2:5" and str(refs[9]) == "3:5" and TrialRun.cfg().get("statScale") == null)
+	var all: Array = dm.call("get_all_stages") as Array
+	var good: bool = true; var snaps: bool = true; var mean_ok: bool = true
+	for f: int in range(1, 11):
+		var d: Dictionary = a[f - 1]
+		var st: Dictionary = all[ModeScale.stage_index(str(refs[f - 1]))] as Dictionary
+		var nd: Dictionary = ModeScale.role_node(st, str(d["role"]))
+		if not (is_equal_approx(float(d["hpScale"]), snappedf(float(nd["hpScale"]) * mult, 0.01)) and is_equal_approx(float(d["atkScale"]), snappedf(float(nd["atkScale"]) * mult, 0.01))): good = false
+		if absf(float(d["statScale"]) - sqrt(float(d["hpScale"]) * float(d["atkScale"]))) > 0.02 * float(d["statScale"]): mean_ok = false
+		if not (TrialRun.node(f).has("hpScale") and TrialRun.node(f).has("atkScale") and is_equal_approx(float(TrialRun.node(f)["hpScale"]), float(d["hpScale"]))): snaps = false
+	chk("every floor's HP and attack scale: its role's campaign node at the reference stage times scaleMult (0.9)", good and is_equal_approx(mult, 0.9))
+	chk("statScale is the mean of the two, and the floor's battle node carries both", mean_ok and snaps)
+	chk("floor 5 is an Elite node, floor 10 the 3-5 finale (Veyrath's)", str(a[4]["role"]) == "ELITE" and is_equal_approx(float(a[9]["hpScale"]), snappedf(float(ModeScale.role_node(all[19] as Dictionary, "BOSS")["hpScale"]) * mult, 0.01)))
+	chk("scale_of: the mean, for a screen", is_equal_approx(TrialRun.scale_of(1), float(a[0]["statScale"])) and is_equal_approx(TrialRun.scale_of(10, "BOSS"), float(a[9]["statScale"])))
+	chk("the normal floors grow with the stage (floors 1, 6, 9)", float(a[8]["hpScale"]) > float(a[5]["hpScale"]) and float(a[5]["hpScale"]) > float(a[0]["hpScale"]))
 
 
 func test_tries() -> void:
@@ -115,17 +149,20 @@ func test_rewards() -> void:
 	TrialRun.begin(1)
 	var c: Dictionary = TrialRun.on_clear(1)
 	chk("a win gives the try back", TrialRun.tries_left() == 5)
-	chk("first clear pays the floor's reward", bool(c["first"]) and int(sm.call("get_currency", "gold")) == g0 + 300 and int(sm.call("get_currency", "upgradeStones")) == s0 + 12)
+	chk("first clear pays the floor's reward (the table times the payout multiplier)", bool(c["first"]) and int(sm.call("get_currency", "gold")) == g0 + pay("gold", tbl("gold", 1)) and int(sm.call("get_currency", "upgradeStones")) == s0 + pay("upgradeStones", tbl("upgradeStones", 1)))
+	chk("... and the floor card's number is the one paid", JSON.stringify(c["reward"]) == JSON.stringify(TrialRun.reward(1)))
 	chk("floor 2 opens, floor 1 can be replayed", TrialRun.next_floor() == 2 and TrialRun.can_start(1) and TrialRun.can_start(2) and not TrialRun.can_start(3))
 	var g1: int = int(sm.call("get_currency", "gold"))
 	TrialRun.begin(1)
 	var r: Dictionary = TrialRun.on_clear(1)
-	chk("a replay pays 20% of the gold, nothing else", not bool(r["first"]) and int(sm.call("get_currency", "gold")) == g1 + 60 and int((r["reward"] as Dictionary).get("upgradeStones", 0)) == 0)
+	var rep: int = roundi(float(TrialRun.reward(1)["gold"]) * float(TrialRun.cfg()["replayGoldPct"]))
+	chk("a replay pays 20% of the floor's (scaled) gold, nothing else", not bool(r["first"]) and int(sm.call("get_currency", "gold")) == g1 + rep and int((r["reward"] as Dictionary).get("upgradeStones", 0)) == 0)
 	TrialRun.begin(1)
 	chk("a replay lost costs a try", TrialRun.tries_left() == 4)
-	chk("floor 5: gems", int(TrialRun.reward(5).get("gems", 0)) == 40)
+	var gem_tbl: Dictionary = (TrialRun.cfg()["rewards"] as Dictionary)["gems"] as Dictionary
+	chk("floor 5: gems", int(TrialRun.reward(5).get("gems", 0)) == pay("gems", float(gem_tbl["5"])))
 	var top: Dictionary = TrialRun.reward(10)
-	chk("floor 10: gems, a Golden Key, a Relic", int(top.get("gems", 0)) == 100 and int(top.get("goldenKeys", 0)) == 1 and bool(top.get("relic", false)))
+	chk("floor 10: gems, a Golden Key (not scaled), a Relic", int(top.get("gems", 0)) == pay("gems", float(gem_tbl["10"])) and int(top.get("goldenKeys", 0)) == 1 and bool(top.get("relic", false)))
 	for f: int in range(2, 10): TrialRun.begin(f); TrialRun.on_clear(f)
 	var k0: int = int(sm.call("get_currency", "goldenKeys"))
 	TrialRun.begin(10)
@@ -133,7 +170,7 @@ func test_rewards() -> void:
 	chk("the top floor pays its key and rolls a Relic", int(sm.call("get_currency", "goldenKeys")) == k0 + 1 and (t["reward"] as Dictionary).has("relicId"))
 	chk("the Relic is owned", RelicVault.level(str((t["reward"] as Dictionary)["relicId"])) >= 1)
 	chk("the tower is cleared; the best week counts it", TrialRun.next_floor() == 11 and int(TrialRun.store()["best"]) == 10)
-	chk("the week's earnings add up", int(TrialRun.earned()["gems"]) == 140)
+	chk("the week's earnings add up", int(TrialRun.earned()["gems"]) == pay("gems", float(gem_tbl["5"])) + pay("gems", float(gem_tbl["10"])))
 	chk("reward text", TrialRun.reward_text({"gold": 300, "upgradeStones": 12, "gems": 40}) == "+300 GOLD  •  +12 STONES  •  +40 GEMS")
 
 
@@ -186,7 +223,7 @@ func test_run() -> void:
 	em.call("record_battle_clear", 500, 3, {})
 	var lc: Dictionary = em.get("last_clear")
 	chk("a win: first clear, the try back", bool(lc.get("first", false)) and TrialRun.tries_left() == 5)
-	chk("the bag shows the week's earnings", int((em.call("bag_totals") as Dictionary).get("gold", 0)) == 300)
+	chk("the bag shows the week's earnings", int((em.call("bag_totals") as Dictionary).get("gold", 0)) == pay("gold", tbl("gold", 1)))
 	em.call("start_trial", 2)
 	chk("the next floor starts with full HP (no carry)", (em.call("carry_for_next_node") as Dictionary).is_empty())
 	em.set("active_run", false)

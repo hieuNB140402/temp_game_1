@@ -53,15 +53,15 @@ func _build_shell() -> void:
 	head.add_child(title)
 	var close_btn := Button.new()
 	close_btn.text = "X"; close_btn.custom_minimum_size = Vector2(96, 96)
-	close_btn.add_theme_font_size_override("font_size", 28); close_btn.theme_type_variation = "BtnDanger"; close_btn.focus_mode = Control.FOCUS_NONE
+	close_btn.add_theme_font_size_override("font_size", 28); ButtonKit.assign(close_btn, "danger"); close_btn.focus_mode = Control.FOCUS_NONE
 	close_btn.pressed.connect(_on_close)
 	head.add_child(close_btn)
 	var stage_d: Dictionary = get_tree().root.get_node("DataManager").call("get_stage", chapter, stage) as Dictionary
 	var info := Label.new()
 	var mark: int = CursedRun.mark(chapter, stage)
 	var gems: int = CursedRun.mark_gems(stage_d, CursedRun.full_mark())
-	info.text = "%d-%d  %s   ·   pick up to %d Curses\n%s%s" % [chapter, stage, str(stage_d.get("name", "")), CursedRun.max_curses(),
-		("Best here: CURSED x%d" % mark) if mark > 0 else "Not cleared with Curses yet", ("   ·   first clear with %d: +%d Gems" % [CursedRun.full_mark(), gems]) if gems > 0 else ""]
+	info.text = Loc.t("%d-%d  %s   ·   pick up to %d Curses\n%s%s") % [chapter, stage, Loc.t(str(stage_d.get("name", ""))), CursedRun.max_curses(),
+		(Loc.t("Best here: CURSED x%d") % mark) if mark > 0 else Loc.t("Not cleared with Curses yet"), (Loc.t("   ·   first clear with %d: +%d Gems") % [CursedRun.full_mark(), gems]) if gems > 0 else ""]
 	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	UiTokens.style(info, "small", UiTokens.TEXT)
 	vb.add_child(info)
@@ -74,13 +74,13 @@ func _build_shell() -> void:
 	_list.add_theme_constant_override("separation", 10)
 	scroll.add_child(_list)
 	_total = Label.new()
-	_total.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_total.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; _total.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	UiTokens.style(_total, "body", UiTokens.GOLD_LIGHT)
 	vb.add_child(_total)
 	_start = Button.new()
 	_start.name = "CursedStartBtn"
 	_start.custom_minimum_size = Vector2(0, 120)
-	_start.theme_type_variation = "BtnCursed"; _start.focus_mode = Control.FOCUS_NONE
+	ButtonKit.assign(_start, "special"); _start.focus_mode = Control.FOCUS_NONE
 	_start.add_theme_font_size_override("font_size", 34)
 	_start.pressed.connect(func() -> void: if not picked.is_empty(): started.emit(picked.duplicate()))
 	vb.add_child(_start)
@@ -90,8 +90,8 @@ func _refresh() -> void:
 	for c: Node in _list.get_children(): _list.remove_child(c); c.queue_free()   # out at once, so the new rows keep their names
 	for c: Dictionary in ModeCatalog.curses(): _list.add_child(_row(c))
 	var pct: int = roundi(CursedRun.reward_pct(CursedRun.picks(picked)) * 100.0)
-	_total.text = "CURSED x%d   ·   +%d%% GOLD, STONES, HELL EMBER" % [picked.size(), pct] if not picked.is_empty() else "Tap Curses to take them"
-	_start.text = "START  +%d%% LOOT" % pct if not picked.is_empty() else "PICK A CURSE"
+	_total.text = Loc.t("CURSED x%d   ·   +%d%% GOLD, STONES, HELL EMBER") % [picked.size(), pct] if not picked.is_empty() else Loc.t("Tap Curses to take them")
+	_start.text = Loc.t("START  +%d%% LOOT") % pct if not picked.is_empty() else Loc.t("PICK A CURSE")
 	_start.disabled = picked.is_empty()
 
 
@@ -101,6 +101,7 @@ func _row(c: Dictionary) -> Button:
 	var full: bool = picked.size() >= CursedRun.max_curses() and not on
 	var b := Button.new()
 	b.name = "Curse_" + id
+	ButtonKit.card(b, "a Curse row: picked = violet edge and a check, full = dimmed")
 	b.focus_mode = Control.FOCUS_NONE
 	b.custom_minimum_size = Vector2(0, 128)
 	b.disabled = full

@@ -1,5 +1,5 @@
 extends Control
-## Free Ad Rewards & Weekly Ad Milestone Chests (3 / 5 / 10 ads).
+## Free Ad Rewards & Weekly Ad Milestone Chests. The offers and the weekly tiers are data/economy.json (RetentionSystem.daily_ad_offers, Economy.weekly_ad_tiers).
 
 @onready var offers_box: VBoxContainer = $Card/VBox/OffersBox
 @onready var weekly_lbl: Label = $Card/VBox/WeeklyLbl
@@ -12,6 +12,7 @@ var _pending_offer: String = ""
 func _ready() -> void:
 	UiKit.setup_popup($Card, $Card/VBox/Title as Label)
 	$Card/VBox/CloseBtn.pressed.connect(func() -> void: visible = false)
+	ButtonKit.assign($Card/VBox/CloseBtn as Button, "secondary")
 	var bus: Node = get_tree().root.get_node("EventBus")
 	bus.connect("ad_reward_granted", _on_ad_rewarded)
 	bus.connect("ad_failed_or_closed", _on_ad_failed)
@@ -28,17 +29,12 @@ func refresh() -> void:
 	var mon: Node = get_tree().root.get_node_or_null("MonetizationManager")
 	var online: bool = true if mon == null else bool(mon.call("is_online"))
 
-	var offer_defs: Array = [
-		["ad_daily_gold", "350", "gold"],
-		["ad_daily_gems", "30", "gems"],
-		["ad_daily_stones", "8", "upgradeStones"],
-	]
-	for entry: Array in offer_defs:
-		var oid: String = str(entry[0])
-		var rem: int = int(rs.call("get_daily_ad_offer_remaining", oid))
+	for offer: Dictionary in rs.call("daily_ad_offers"):
+		var oid: String = str(offer["id"])
+		var rem: int = int(offer["left"])
 		var btn := Button.new()
 		btn.custom_minimum_size = Vector2(0, UiTokens.TOUCH)
-		btn.theme_type_variation = "BtnPrimary"
+		ButtonKit.assign(btn, "reward")
 		btn.disabled = rem <= 0 or not online
 		btn.pressed.connect(_request_offer_ad.bind(oid))
 		var h := HBoxContainer.new()
@@ -48,32 +44,34 @@ func refresh() -> void:
 		h.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		btn.add_child(h)
 		h.add_child(UiKit.icon_rect("ad", 48))
-		h.add_child(UiKit.currency_icon(str(entry[2]), 48))
+		h.add_child(UiKit.currency_icon(str(offer["currency"]), 48))
 		var l := Label.new()
-		l.text = ("+%s   OFFLINE" % str(entry[1])) if not online else ("+%s   %d left" % [str(entry[1]), rem])
+		var gain: String = UiKit.fmt_int(int(offer["amount"]))
+		l.text = (Loc.t("+%s   OFFLINE") % gain) if not online else (Loc.t("+%s   %d left") % [gain, rem])
 		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		UiKit.style_label(l, 30, UiKit.CREAM, 6)
 		h.add_child(l)
-		h.modulate = Color.WHITE if not btn.disabled else Color(1.0, 1.0, 1.0, 0.45)
 		offers_box.add_child(btn)
 
 	var milestones: Dictionary = get_tree().root.get_node("SaveManager").get("data").get("adMilestones", {})
 	var watched: int = int(milestones.get("weeklyAdsWatched", 0))
 	var claimed: Array = milestones.get("claimedWeeklyTiers", [])
-	weekly_lbl.text = "Weekly Ads Watched: %d / 10" % watched
-	weekly_bar.max_value = 10
-	weekly_bar.value = mini(10, watched)
+	var tiers: Array[Dictionary] = Economy.weekly_ad_tiers()
+	var top: int = int(tiers[tiers.size() - 1]["ads"]) if not tiers.is_empty() else 1   # the bar fills up to the last tier
+	weekly_lbl.text = Loc.t("Weekly Ads Watched: %d / %d") % [watched, top]
+	weekly_bar.max_value = top
+	weekly_bar.value = mini(top, watched)
 
-	for tier: int in [3, 5, 10]:
+	for row: Dictionary in tiers:
+		var tier: int = int(row["ads"])
 		var b := Button.new()
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.custom_minimum_size = Vector2(0, UiTokens.TOUCH)
 		b.add_theme_font_size_override("font_size", 22)
 		var is_claimed: bool = claimed.has(tier)
-		b.text = "%d ads\nclaimed" % tier if is_claimed else "%d ads\nclaim" % tier
-		if not is_claimed and watched >= tier:
-			b.theme_type_variation = "BtnGold"
+		b.text = Loc.t("%d ads\nclaimed") % tier if is_claimed else Loc.t("%d ads\nclaim") % tier
+		ButtonKit.assign(b, "reward")
 		b.disabled = is_claimed or watched < tier
 		b.pressed.connect(func() -> void:
 			rs.call("claim_weekly_ad_milestone", tier)

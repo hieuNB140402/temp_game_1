@@ -51,7 +51,8 @@ func ids_of(list: Array) -> Array[String]:
 
 func test_waves() -> void:
 	fresh_save()
-	chk("boss waves every 5: Choir, Warden, Veyrath, Choir", SurvivalRun.is_boss_wave(5) and not SurvivalRun.is_boss_wave(4) and SurvivalRun.main_of(5) == "enemy_choir_inquisitor" and SurvivalRun.main_of(10) == "enemy_cathedral_warden" and SurvivalRun.main_of(15) == "enemy_veyrath" and SurvivalRun.main_of(20) == "enemy_choir_inquisitor")
+	chk("boss waves every 5, and only Veyrath takes them (the 2026-12-21 redesign)", SurvivalRun.is_boss_wave(5) and not SurvivalRun.is_boss_wave(4) and [5, 10, 15, 20, 25].all(func(w: int) -> bool: return SurvivalRun.main_of(w) == "enemy_veyrath"))
+	chk("... the arena's boss list is Veyrath alone", (SurvivalRun.cfg()["bosses"] as Array) == ["enemy_veyrath"])
 	var picks: Dictionary = {}
 	for s: int in range(1, 40): picks[SurvivalRun.main_of(7, s)] = true
 	chk("Malvok or Vaelor on the other waves, the same for a run's seed", picks.keys().all(func(e: Variant) -> bool: return str(e) in ["enemy_malvok", "enemy_vaelor"])
@@ -76,7 +77,7 @@ func test_waves() -> void:
 	chk("as strong as at the highest stage, times the arena's scale", is_equal_approx(float(n["statScale"]), snappedf(float(BountyRun.target_node("enemy_malvok", lv)["statScale"]) * float(SurvivalRun.cfg()["statScale"]), 0.01)))
 	r.wave = 4
 	var n5: Dictionary = r.next_node()
-	chk("wave 5: the Choir Inquisitor as a boss, two affixes", int(n5["wave"]) == 5 and str(n5["role"]) == "BOSS" and str(n5["enemyId"]) == "enemy_choir_inquisitor" and (n5["affixes"] as Array).size() == 2)
+	chk("wave 5: Veyrath as a boss, two affixes", int(n5["wave"]) == 5 and str(n5["role"]) == "BOSS" and str(n5["enemyId"]) == "enemy_veyrath" and (n5["affixes"] as Array).size() == 2)
 	r.wave = 10; r.next_node()
 	chk("wave 11: a rule of the Abyss's ladder joins", r.rules.size() == 1 and r.new_rules.size() == 1 and str(r.rules[0]["source"]) == "SURVIVAL")
 	r.next_node()
@@ -194,7 +195,9 @@ func test_milestones() -> void:
 	r.wave = 5
 	var lc: Dictionary = r.on_clear()
 	chk("wave 5 the first time this week: its reward, paid at once", not (lc["weekly"] as Dictionary).is_empty() and int(sm.call("get_currency", "gold")) > gold0 and SurvivalRun.is_claimed(5))
-	chk("... and its first-ever extra", int((lc["first"] as Dictionary).get("gems", 0)) == 50 and SurvivalRun.first_done(5))
+	var m5: Dictionary = SurvivalRun.milestone_at(5)
+	chk("... and its first-ever extra (the table's 50 gems through the payout multiplier)", int((lc["first"] as Dictionary).get("gems", 0)) == ModePay.amount("gems", float((m5["first"] as Dictionary)["gems"])) and SurvivalRun.first_done(5))
+	chk("... the weekly reward is the one the table shows (gold and stones at the stage's rate, gems), as paid", (lc["weekly"] as Dictionary) == SurvivalRun.reward(m5, r.lv) and int(SurvivalRun.reward(m5, r.lv)["gems"]) == ModePay.amount("gems", float(m5["gems"])))
 	chk("... the spoils open, the pick comes up, the record", r.spoils_ready > 0 and bool(lc["pick"]) and bool(lc["record"]) and SurvivalRun.best_wave() == 5)
 	var g1: int = int(sm.call("get_currency", "gold"))
 	chk("spoils: gold now", r.take_spoils() > 0 and int(sm.call("get_currency", "gold")) > g1 and r.spoils_ready == 0)
@@ -283,6 +286,8 @@ func test_scene() -> void:
 	_win(f)
 	await create_timer(2.0).timeout
 	chk("wave 5: the pick (a Blessing, rest, spoils)", ov._sheet.find_child("Bless_sv_rest", true, false) != null and ov._sheet.find_child("Bless_sv_spoils", true, false) != null)
+	var bl_ids: Array = (ov._sheet.find_children("Bless_*", "Button", true, false) as Array).map(func(c: Node) -> String: return str(c.name).trim_prefix("Bless_")).filter(func(id: String) -> bool: return not id.begins_with("sv_"))
+	chk("... the Blessing card is one RARE Blessing that pays in the Arena (never Gilded Hand), one pick, no ad button", bl_ids.size() == 1 and str(dm.get_blessing(str(bl_ids[0])).get("rarity", "")) == "RARE" and str(bl_ids[0]) != "bl_gilded_hand" and (ov._sheet.get("_ads") as Node).get_child_count() == 0)
 	ov._on_pick_blessing("sv_rest")
 	await create_timer(1.3).timeout
 	chk("rest: on to wave 6", r.wave == 6)

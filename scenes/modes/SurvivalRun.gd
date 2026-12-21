@@ -69,14 +69,18 @@ static func next_milestone(w: int) -> int:
 	return 0
 
 
-## Milestone `m`'s weekly reward at stage `lv`: that stage's gold and stones times its multiplier, its gems and keys.
+## Milestone `m`'s weekly reward at stage `lv` as it is paid: that stage's gold and stones times its multiplier, its gems and keys.
 static func reward(m: Dictionary, lv: Dictionary = {}) -> Dictionary:
 	var l: Dictionary = lv if not lv.is_empty() else BountyRun.level()
 	var r: Dictionary = l.get("rewards", {}) as Dictionary
 	var k: float = float(m.get("rewardMult", 1.0))
 	var out: Dictionary = {"gold": roundi(float(r.get("gold", 0)) * k / 10.0) * 10, "upgradeStones": roundi(float(r.get("upgradeStones", 0)) * k), "gems": int(m.get("gems", 0))}
 	if int(m.get("goldenKeys", 0)) > 0: out["goldenKeys"] = int(m["goldenKeys"])
-	return out
+	return ModePay.scale(out)   # the modes' payout multiplier (economy.json modeRewards)
+
+
+## What the first time ever milestone `m` is cleared adds ({gems}, a Relic, a Golden Key; gems through the payout multiplier).
+static func first_reward(m: Dictionary) -> Dictionary: return ModePay.scale(m.get("first", {}) as Dictionary)
 
 
 # ------------------------------------------------------------------ The waves
@@ -112,9 +116,10 @@ func node(w: int = -1) -> Dictionary:
 	var ww: int = wave if w < 0 else w
 	var main_id: String = main_of(ww, seed_base)
 	var tn: Dictionary = BountyRun.target_node(main_id, lv)
-	var sc: float = snappedf(float(tn["statScale"]) * float(cfg().get("statScale", 1.0)) * growth(ww), 0.01)
+	var mult: float = float(cfg().get("statScale", 1.0)) * growth(ww)
+	var sc: float = snappedf(float(tn["statScale"]) * mult, 0.01)
 	var role: String = "BOSS" if is_boss_wave(ww) else "ELITE"
-	return {"type": "BATTLE", "role": role, "enemyId": main_id, "statScale": sc, "shieldLayers": int(tn["shieldLayers"]), "wave": ww, "affixes": affixes_of(ww)}
+	return {"type": "BATTLE", "role": role, "enemyId": main_id, "statScale": sc, "hpScale": snappedf(float(tn["hpScale"]) * mult, 0.01), "atkScale": snappedf(float(tn["atkScale"]) * mult, 0.01), "shieldLayers": int(tn["shieldLayers"]), "wave": ww, "affixes": affixes_of(ww)}
 
 
 ## How many affixes wave `w` has (the last `affixCount` step it has reached).
@@ -189,7 +194,7 @@ func on_clear() -> Dictionary:
 			(s["claimed"] as Array).append(wave); _pay(wk); out["weekly"] = wk
 			spoils_ready = roundi(float(int(wk.get("gold", 0))) * float(pick_cfg().get("spoilsPct", 0.5)))
 		if not first_done(wave):
-			var fr: Dictionary = (m.get("first", {}) as Dictionary).duplicate()
+			var fr: Dictionary = first_reward(m)
 			if bool(fr.get("relic", false)):
 				var rid: String = RelicVault.roll_drop("BOSS", null, true)
 				if not rid.is_empty(): fr["relicId"] = rid; fr["relicNew"] = bool(RelicVault.grant(rid, false).get("new", false))

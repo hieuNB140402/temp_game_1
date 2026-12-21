@@ -29,6 +29,13 @@ func _initialize() -> void:
 	var guard: int = 0
 	while fsm.current_state != BattleFSM.State.PLAYER_DECISION and guard < 900: await process_frame; guard += 1
 	chk("the player's decision state is reached", fsm.current_state == BattleFSM.State.PLAYER_DECISION)
+	var plate: Node = hud.get_node("TopBars/EnemyCard/VBox/HeaderRow")
+	var rank_badge: Node = plate.get_node_or_null("RankBadge")
+	var enemy_rank: String = str(fsm.enemy_data.get("rank", ""))
+	chk("the enemy's name plate shows its rank as a framed letter badge (B blue, A orange, S gold)", rank_badge != null and enemy_rank in ["B", "A", "S"] and (rank_badge.get_child(0) as Label).text == enemy_rank and ((rank_badge as PanelContainer).get_theme_stylebox("panel") as ChamferBox).rim == RankStyle.unit_color(enemy_rank))
+	HudStyle.enemy_rank(hud, "S")
+	chk("a new enemy replaces the badge, never stacks them", plate.find_children("RankBadge", "", true, false).size() == 1 and ((plate.get_node("RankBadge").get_child(0)) as Label).text == "S")
+	HudStyle.enemy_rank(hud, enemy_rank)
 
 	# --- no timing meter, no enemy intent tag; the defence buttons stay
 	chk("no strike meter", hud.get_node_or_null("StrikeMeter") == null)
@@ -53,9 +60,9 @@ func _initialize() -> void:
 			chk("cards mirror about the centre " + tag, absf(hero_card.offset_left + enemy_card.offset_right - vp.x) < 0.01 and absf(hero_card.offset_right + enemy_card.offset_left - vp.x) < 0.01)
 			chk("cards are on the screen " + tag, hero_card.offset_left >= 0.0 and enemy_card.offset_right <= vp.x + 0.01)
 			chk("cards have the same top and height " + tag, hero_card.offset_top == enemy_card.offset_top and hero_card.offset_bottom == enemy_card.offset_bottom)
-			var btn_c: float = pause.button.offset_left + (pause.button.offset_right - pause.button.offset_left) * 0.5
-			chk("the pause button is centred " + tag, absf(btn_c - vp.x * 0.5) < 0.01)
-			chk("the pause button sits between the cards " + tag, pause.button.offset_left > hero_card.offset_right and pause.button.offset_right < enemy_card.offset_left)
+			var band: Control = hud.get_node("TopBand") as Control
+			chk("the pause button sits in the top band's right corner, over the enemy's side " + tag, pause.button.offset_left > vp.x * 0.5 and pause.button.offset_right <= vp.x * 0.5 + HudLayout.content_width(vp, safe) * 0.5 and pause.button.offset_bottom <= band.offset_bottom and pause.button.offset_top >= float(safe["top"]))
+			chk("the cards sit under the top band " + tag, hero_card.offset_top >= band.offset_bottom)
 			chk("the banner is centred " + tag, absf(banner.offset_left + banner.offset_right) < 0.01)
 			chk("the pause overlay covers the viewport " + tag, pause.size.is_equal_approx(vp))
 			var stone: Control = hud.get_node("BottomPanel/StoneInnerFrame") as Control
@@ -63,30 +70,31 @@ func _initialize() -> void:
 	chk("a wide viewport keeps the HUD at 1080 units", HudLayout.content_width(Vector2(2560, 1440), {}) == 1080.0 and HudLayout.content_width(Vector2(1080, 1920), {}) == 1080.0 and HudLayout.content_width(Vector2(720, 1280), {}) == 720.0)
 	hud._apply_responsive_layout()
 
-	# --- skill deck: two-column grid of compact buttons, SKIP TURN on its own in the header, hold to inspect
-	var deck_grid: GridContainer = null
-	for c: Node in hud.skill_buttons_box.get_children():
-		if c is GridContainer: deck_grid = c as GridContainer
-	chk("skills sit in a two-column grid", deck_grid != null and deck_grid.columns == 2 and deck_grid.get_child_count() >= 2)
+	# --- skill deck: the basic attack across the width, the rest in a two-column grid, SKIP TURN on its own at the bottom, hold to inspect
+	var deck_grid: GridContainer = hud.skill_buttons_box.get_node_or_null("Grid") as GridContainer
+	var basic_btn: Button = hud.skill_buttons_box.get_child(0) as Button
+	chk("the basic attack spans the skill area", basic_btn != null and deck_grid != null and absf(basic_btn.size.x - deck_grid.size.x) < 1.0)
+	chk("the other skills sit in a two-column grid", deck_grid != null and deck_grid.columns == 2 and deck_grid.get_child_count() >= 1)
 	var skip_btn: Button = hud.decision_box.find_child("SkipTurnBtn", true, false) as Button
 	chk("SKIP TURN is its own button, outside the skill grid", skip_btn != null and not hud.skill_buttons_box.is_ancestor_of(skip_btn))
-	chk("the skip button says SKIP TURN", skip_btn != null and (skip_btn.find_child("*", true, false) != null) and str(skip_btn.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)).contains("SKIP TURN"))
-	var sk_btns: Array[Button] = []
+	chk("the skip button says SKIP TURN", skip_btn != null and (skip_btn.find_child("*", true, false) != null) and str(skip_btn.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)).to_upper().contains("SKIP TURN"))
+	chk("SKIP TURN sits at the bottom right of the skills", skip_btn != null and skip_btn.get_global_rect().position.y > deck_grid.get_global_rect().end.y and skip_btn.get_global_rect().end.x > deck_grid.get_global_rect().end.x - 2.0)
+	var sk_btns: Array[Button] = [basic_btn]
 	for c: Node in deck_grid.get_children(): sk_btns.append(c as Button)
 	var names_ok: bool = true
 	for b: Button in sk_btns:
 		var nl: Label = b.get_node_or_null("Row/Name") as Label
-		var cl: Label = b.get_node_or_null("Row/Cost/Val") as Label
-		if nl == null or cl == null or nl.text.contains("(") or not cl.text.contains("AP"): names_ok = false
-	chk("each skill shows only its name and an AP chip", names_ok)
-	chk("the basic attack shows its AP gain", (sk_btns[0].get_node("Row/Cost/Val") as Label).text.begins_with("+"))
+		var cl: Label = b.get_node_or_null("Row/Cost/Box/Val") as Label
+		if nl == null or cl == null or nl.text.contains("(") or not cl.text.is_valid_int() or b.get_node_or_null("Row/Cost/Box/Gem") == null: names_ok = false
+	chk("each skill shows only its name and an AP chip (the number and the AP diamond)", names_ok)
+	chk("the basic attack shows its AP gain", (sk_btns[0].get_node("Row/Cost/Box/Val") as Label).text.begins_with("+"))
 	var inspect: Button = sk_btns[1] if sk_btns.size() > 1 else sk_btns[0]
 	var st0: int = fsm.current_state
 	inspect.button_down.emit()
 	await _wait(SkillDeck.HOLD_SEC + 0.3)
 	var card: Control = hud.get_node_or_null("SkillDetail") as Control
 	chk("holding a skill opens its detail card", card != null and card.visible)
-	chk("the card names the skill", card != null and str(card.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)).contains(str(inspect.get_node("Row/Name").get("text"))))
+	chk("the card names the skill", card != null and str(card.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)).to_upper().contains(str(inspect.get_node("Row/Name").get("text")).to_upper()))
 	inspect.button_up.emit(); inspect.pressed.emit()
 	await _wait(0.4)
 	chk("releasing closes the card and casts nothing", not card.visible and fsm.current_state == st0)
@@ -101,7 +109,25 @@ func _initialize() -> void:
 	chk("tapping it casts nothing", fsm.current_state == st0)
 	fsm._set_player_ap(5)
 	await process_frame
-	# --- skip turn: no AP, the turn goes to the enemy, a bonus action from Dấu Ấn is given up with it
+	# --- EXECUTE on a staggered enemy: beside the AP crystals, nothing in the deck moves
+	var before_basic: Rect2 = basic_btn.get_global_rect()
+	var before_skip: Rect2 = skip_btn.get_global_rect()
+	fsm._stunned["enemy"] = true
+	var mh: CombatMechHud = hud.get_node("CombatMechHud") as CombatMechHud
+	mh._refresh_execute()
+	await _wait(0.4)
+	var ex: Button = hud.decision_box.find_child("ExecuteBtn", true, false) as Button
+	chk("EXECUTE shows on a staggered enemy", ex != null and ex.is_visible_in_tree())
+	chk("EXECUTE moves no skill button", basic_btn.get_global_rect().is_equal_approx(before_basic) and skip_btn.get_global_rect().is_equal_approx(before_skip))
+	var ex_r: Rect2 = ex.get_global_rect() if ex != null else Rect2()
+	var clear: bool = ex != null and not ex_r.intersects(hud.ap_orbs_row.get_child(hud.ap_orbs_row.get_child_count() - 2).get_global_rect())
+	for b: Button in sk_btns + [skip_btn]: clear = clear and not ex_r.intersects(b.get_global_rect())
+	chk("EXECUTE covers no AP crystal and no button", clear)
+	chk("EXECUTE sits level with the AP row, inside the panel", ex != null and absf(ex_r.get_center().y - hud.ap_orbs_row.get_global_rect().get_center().y) < 1.0 and hud.get_node("BottomPanel/StoneInnerFrame").get_global_rect().encloses(ex_r))
+	fsm._stunned["enemy"] = false
+	mh._refresh_execute()
+	chk("EXECUTE hides once the stagger ends", ex != null and not ex.visible)
+	# --- skip turn: no AP, the turn goes to the enemy, a bonus action from Mark is given up with it
 	var skips: Array[int] = [0]
 	bus.connect("player_turn_skipped", func() -> void: skips[0] += 1)
 	fsm.player_ap = 5
@@ -178,10 +204,10 @@ func _initialize() -> void:
 	chk("time scale is back to 1 after the clash beats", is_equal_approx(Engine.time_scale, 1.0))
 	hud._apply_responsive_layout()
 
-	# --- cards: portraits, gems
-	var portraits: Array = hud.find_children("*", "", true, false).filter(func(n: Node) -> bool: return n is HudLive.Portrait)
-	chk("both cards show a portrait of their unit", portraits.size() == 2 and portraits.all(func(n: Node) -> bool: return (n.get_child(0) as TextureRect).texture != null))
-	chk("AP crystals use the pixel gem style", hud._ap_orbs.size() > 0 and hud._ap_orbs[0].get_theme_stylebox("panel") is PixelBarBox)
+	# --- sides: name, bar, status row (no portraits in the 2026-12-21 layout); AP in the bottom panel
+	chk("each side has a status row under its bar", hud.hero_card.get_node_or_null("VBox/StatusRow") != null and hud.enemy_card.get_node_or_null("VBox/StatusRow") != null)
+	chk("AP crystals use the hexagon gem style", hud._ap_orbs.size() > 0 and (hud._ap_orbs[0].get_theme_stylebox("panel") as ChamferBox) != null and (hud._ap_orbs[0].get_theme_stylebox("panel") as ChamferBox).shape == "hex")
+	chk("the AP row sits at the top of the bottom panel", hud.ap_orbs_row.get_parent() == hud.get_node("BottomPanel") and hud.ap_orbs_row.get_child(0) == hud.ap_lbl)
 	# --- bar and AP motion
 	var hero_fx: HudFx.BarFx = hud._hero_fx
 	chk("the hero bar has its motion layer", hero_fx != null and hud._enemy_fx != null and hud._break_fx != null)
@@ -197,10 +223,10 @@ func _initialize() -> void:
 	chk("a heal reaches the new value", is_equal_approx(hud.hero_hp_bar.value, float(full - 30)))
 	bus.emit_signal("unit_hp_changed", true, int(full * 0.2), full)
 	await _wait(1.2)
-	chk("a low HP bar turns blood red", (hud.hero_hp_bar.get_theme_stylebox("fill") as PixelBarBox).top == UiTokens.BLOOD_LIGHT)
+	chk("a low HP bar turns blood red", (hud.hero_hp_bar.get_theme_stylebox("fill") as ChamferBox).fill_top == UiTokens.BLOOD_LIGHT)
 	bus.emit_signal("unit_hp_changed", true, full - 30, full)
 	await _wait(1.2)
-	chk("a healthy bar is jade again", (hud.hero_hp_bar.get_theme_stylebox("fill") as PixelBarBox).top == UiTokens.JADE_LIGHT)
+	chk("a healthy bar is jade again", (hud.hero_hp_bar.get_theme_stylebox("fill") as ChamferBox).fill_top == UiTokens.JADE_LIGHT)
 	chk("the HP text counts to the new value", hud.hero_hp_lbl.text.contains(str(full - 30)))
 	bus.emit_signal("unit_hp_changed", false, 10, hud.enemy_hp_bar.max_value)
 	chk("the enemy bar loses with the same trail, filling from the right", hud.enemy_hp_bar.fill_mode == ProgressBar.FILL_END_TO_BEGIN and hud._enemy_fx.trail >= 0.0)

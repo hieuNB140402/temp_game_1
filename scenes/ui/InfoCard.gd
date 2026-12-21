@@ -1,6 +1,7 @@
 class_name InfoCard
 extends PanelContainer
 ## Framed feature card: big pixel icon, title, description and an action button (icon + label). Used by the Modes and Talents tabs.
+## The button is a ButtonKit button of `role` (primary: OPEN, HUNT, START...; reward: a [WATCH AD] card); locked, the kit dims it.
 
 var title_label: Label
 var desc_label: Label
@@ -9,7 +10,7 @@ var button_label: Label
 var body: VBoxContainer
 
 
-func setup(icon_name: String, title: String, desc: String, button_text: String, button_icon: String = "sword") -> InfoCard:
+func setup(icon_name: String, title: String, desc: String, button_text: String, button_icon: String = "sword", role: String = "primary") -> InfoCard:
 	theme_type_variation = "Card"
 	var hb := HBoxContainer.new()
 	hb.add_theme_constant_override("separation", 22)
@@ -34,7 +35,7 @@ func setup(icon_name: String, title: String, desc: String, button_text: String, 
 	button.custom_minimum_size = Vector2(250.0, 104.0)
 	button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	button.focus_mode = Control.FOCUS_NONE
-	button.theme_type_variation = "BtnPrimary"
+	ButtonKit.assign(button, role)
 	var bh := HBoxContainer.new()
 	bh.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	bh.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -53,6 +54,18 @@ func setup(icon_name: String, title: String, desc: String, button_text: String, 
 	return self
 
 
+## A long caption (NEW MAP IN 4H 41M) is set smaller and without its icon, so it stays inside the button; a short one is left alone.
+func fit_label() -> void:
+	var icons: Array[Node] = button.find_children("*", "TextureRect", true, false)
+	for ic: Node in icons:
+		(ic as TextureRect).visible = true
+	button_label.add_theme_font_size_override("font_size", 28)
+	if button_label.get_minimum_size().x + 58.0 <= button.custom_minimum_size.x - 28.0:
+		return
+	button_label.add_theme_font_size_override("font_size", 22)
+	for ic: Node in icons:
+		(ic as TextureRect).visible = false
+
+
 func set_enabled(on: bool) -> void:
-	button.disabled = not on
-	button_label.modulate = Color.WHITE if on else Color(1.0, 1.0, 1.0, 0.45)
+	button.disabled = not on   # the kit's lock hook dims the button's content

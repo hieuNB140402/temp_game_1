@@ -59,7 +59,7 @@ func _ready() -> void:
 	trial_card.body.add_child(trial_info)
 	trial_card.body.move_child(trial_info, 1)
 	vb.add_child(trial_card)
-	bounty_card = InfoCard.new().setup("skull", "BOUNTY HUNT", "Three wanted targets a day, each with a trait and a condition to meet. Break it and the hunt fails: try again as often as you like. Each pays once a day; all three add a Golden Key.", "TRACK", "sword")
+	bounty_card = InfoCard.new().setup("skull", "BOUNTY HUNT", "Three wanted targets a day, each with a trait and a condition to meet. Break it and the hunt fails: try again as often as you like. Each pays once a day; all three add a Special Key.", "TRACK", "sword")
 	bounty_card.button.pressed.connect(open_bounty)
 	bounty_info = Label.new()
 	bounty_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -91,27 +91,28 @@ func refresh() -> void:
 	if abyss_card == null: return
 	var best: int = AbyssRun.best_floor()
 	_lock(abyss_card, "ABYSS", "DESCEND")
-	abyss_best.text = "BEST: FLOOR %d" % best if best > 0 else ""
+	abyss_best.text = Loc.t("BEST: FLOOR %d") % best if best > 0 else ""
 	abyss_best.visible = best > 0
 	var t_open: bool = _lock(trial_card, "TRIAL", "CLIMB")
 	var nf: int = TrialRun.next_floor()
-	trial_info.text = "%s  •  %d TRIES\nNEW TOWER IN %s" % ["CLEARED" if nf > TrialRun.floors() else "FLOOR %d/%d" % [nf, TrialRun.floors()], maxi(0, TrialRun.tries_left()), TrialRun.reset_text()]
+	trial_info.text = Loc.t("%s  •  %d TRIES\nNEW TOWER IN %s") % [Loc.t("CLEARED") if nf > TrialRun.floors() else Loc.t("FLOOR %d/%d") % [nf, TrialRun.floors()], maxi(0, TrialRun.tries_left()), TrialRun.reset_text()]
 	trial_info.visible = t_open
-	var h_open: bool = _lock(treasure_card, "TREASURE", "CONTINUE" if TreasureRun.in_progress() else ("HUNT" if TreasureRun.maps_left() > 0 else ("+1 MAP [AD]" if TreasureRun.ad_available() else "NEW MAP IN %s" % TreasureRun.new_day_text())))
+	var h_open: bool = _lock(treasure_card, "TREASURE", "CONTINUE" if TreasureRun.in_progress() else ("HUNT" if TreasureRun.maps_left() > 0 else ("+1 MAP [AD]" if TreasureRun.ad_available() else Loc.t("NEW MAP IN %s") % TreasureRun.new_day_text())))
 	if h_open and not TreasureRun.in_progress() and TreasureRun.maps_left() == 0 and not TreasureRun.ad_available(): treasure_card.set_enabled(false)
+	ButtonKit.assign(treasure_card.button, "reward" if h_open and not TreasureRun.in_progress() and TreasureRun.maps_left() == 0 and TreasureRun.ad_available() else "primary")   # +1 MAP [AD] is a watch-ad button
 	var left: int = TreasureRun.maps_left()
-	treasure_info.text = ("MAP IN PROGRESS  •  ROW %d/%d" % [TreasureRun.resume().row_of(TreasureRun.resume().pos()), TreasureRun.resume().rows().size() - 1]) if TreasureRun.in_progress() else ("%d MAP%s LEFT TODAY" % [left, "" if left == 1 else "S"] if left > 0 else "NEW MAPS IN %s" % TreasureRun.new_day_text())
+	treasure_info.text = (Loc.t("MAP IN PROGRESS  •  ROW %d/%d") % [TreasureRun.resume().row_of(TreasureRun.resume().pos()), TreasureRun.resume().rows().size() - 1]) if TreasureRun.in_progress() else (Loc.n("%d MAP LEFT TODAY", "%d MAPS LEFT TODAY", left) if left > 0 else Loc.t("NEW MAPS IN %s") % TreasureRun.new_day_text())
 	treasure_info.visible = h_open
 	var b_open: bool = _lock(bounty_card, "BOUNTY", "TRACK")
-	bounty_info.text = "%d/%d CLAIMED TODAY  •  NEW BOUNTIES IN %s" % [BountyRun.claimed_count(), BountyRun.count(), BountyRun.reset_text()] if b_open else ""
+	bounty_info.text = Loc.t("%d/%d CLAIMED TODAY  •  NEW BOUNTIES IN %s") % [BountyRun.claimed_count(), BountyRun.count(), BountyRun.reset_text()] if b_open else ""
 	bounty_info.visible = b_open
 	var r_open: bool = _lock(rush_card, "BOSS_RUSH", "CHALLENGE")
-	rush_info.text = "%d/%d CLAIMED THIS WEEK  •  NEW WEEK IN %s" % [BossRushRun.claimed_count(), BossRushRun.variants().size(), BossRushRun.reset_text()] if r_open else ""
+	rush_info.text = Loc.t("%d/%d CLAIMED THIS WEEK  •  NEW WEEK IN %s") % [BossRushRun.claimed_count(), BossRushRun.variants().size(), BossRushRun.reset_text()] if r_open else ""
 	rush_info.visible = r_open
 	var s_open: bool = _lock(surv_card, "SURVIVAL", "ENTER")
 	var n_ms: int = SurvivalRun.milestones().size()
 	var got: int = SurvivalRun.milestones().filter(func(m: Dictionary) -> bool: return SurvivalRun.is_claimed(int(m.get("wave", 0)))).size()
-	surv_info.text = "%s%d/%d MILESTONES THIS WEEK  •  NEW WEEK IN %s" % ["BEST: WAVE %d  •  " % SurvivalRun.best_wave() if SurvivalRun.best_wave() > 0 else "", got, n_ms, SurvivalRun.reset_text()] if s_open else ""
+	surv_info.text = ((Loc.t("BEST: WAVE %d") % SurvivalRun.best_wave() + "  •  " if SurvivalRun.best_wave() > 0 else "") + Loc.t("%d/%d MILESTONES THIS WEEK  •  NEW WEEK IN %s") % [got, n_ms, SurvivalRun.reset_text()]) if s_open else ""
 	surv_info.visible = s_open
 
 
@@ -120,9 +121,9 @@ func _lock(card: InfoCard, mode: String, label: String) -> bool:
 	var open: bool = ModeCatalog.is_open(mode)
 	card.set_enabled(open)
 	card.button_label.text = label if open else ModeCatalog.lock_label(mode)
-	card.button_label.modulate = Color.WHITE if open else Color(1.0, 1.0, 1.0, 0.85)   # the lock must read: what opens it
 	for ic: Node in card.button.find_children("*", "TextureRect", true, false):
 		(ic as TextureRect).texture = UiKit.icon("sword" if open else "lock")
+	card.fit_label()
 	return open
 
 

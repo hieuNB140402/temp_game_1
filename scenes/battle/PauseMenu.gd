@@ -31,8 +31,8 @@ func _ready() -> void:
 	button.name = "PauseBtn"
 	button.focus_mode = Control.FOCUS_NONE
 	button.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	for state: String in ["normal", "hover", "pressed", "disabled"]:
-		button.add_theme_stylebox_override(state, UiKit.frame_box("btn_press" if state in ["pressed", "disabled"] else "btn"))
+	HudChrome.states(button, "btn")   # a secondary ButtonKit button (HudLayout skips its own pass when the meta is set)
+	button.set_meta(&"chamfer", true)
 	var icon: TextureRect = TextureRect.new()
 	icon.texture = load(UiKit.PAUSE_PATH) as Texture2D
 	icon.texture_filter = UiKit.ICON_FILTER
@@ -134,10 +134,10 @@ func _build_dialog() -> void:
 	_music = _slider_row(_main, "MUSIC", float(_audio().get("music_volume")), func(v: float) -> void: _audio().call("set_music_volume", v))
 	_sfx = _slider_row(_main, "EFFECTS", float(_audio().get("sfx_volume")), func(v: float) -> void: _audio().call("set_sfx_volume", v))
 	_sfx.drag_ended.connect(func(_changed: bool) -> void: _audio().call("play_sfx", "sfx_ui_click"))
-	var resume: Button = ThemeHelper.make_modal_button("RESUME", Color(1.0, 0.84, 0.36), 96, 32)
+	var resume: Button = ThemeHelper.make_modal_button("RESUME", Color.WHITE, 96, 32, "primary")
 	resume.pressed.connect(close)
 	_main.add_child(resume)
-	var leave: Button = ThemeHelper.make_modal_button("EXIT TO HOME", Color(0.95, 0.36, 0.38), 96, 30)
+	var leave: Button = ThemeHelper.make_modal_button("EXIT TO HOME", Color.WHITE, 96, 30, "secondary")   # it only opens the confirmation
 	leave.pressed.connect(_show_confirm)
 	_main.add_child(leave)
 	_confirm = VBoxContainer.new()
@@ -150,12 +150,12 @@ func _build_dialog() -> void:
 	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	UiKit.style_label(note, 28, UiKit.CREAM, 4)
 	_confirm.add_child(note)
-	var yes: Button = ThemeHelper.make_modal_button("LEAVE", Color(0.95, 0.36, 0.38), 96, 32)
+	var yes: Button = ThemeHelper.make_modal_button("LEAVE", Color.WHITE, 96, 32, "danger")   # the give-up
 	yes.pressed.connect(func() -> void:
 		close()
 		exit_confirmed.emit())
 	_confirm.add_child(yes)
-	var no: Button = ThemeHelper.make_modal_button("KEEP FIGHTING", Color(1.0, 0.84, 0.36), 96, 30)
+	var no: Button = ThemeHelper.make_modal_button("KEEP FIGHTING", Color.WHITE, 96, 30, "primary")
 	no.pressed.connect(_show_main)
 	_confirm.add_child(no)
 

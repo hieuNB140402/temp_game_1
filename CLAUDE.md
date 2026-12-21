@@ -1,19 +1,19 @@
 # Blade Pulse: working notes for Claude
 
 Portrait mobile RPG (Godot 4.7.2, Mobile renderer, strict-typed GDScript, 1080 x 1920). Dark-fantasy pixel art. Turn-based duels
-with real-time Parry / Dodge. Two heroes: the Hellfire Samurai and Aldric Veyr (free for now). Offline-first, Android first.
+with real-time Parry / Dodge. Two heroes: Aldric Veyr (rank B, the free default hero) and the Hellfire Samurai (rank A, bought with Gems). Offline-first, Android first.
 
 Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
   encryption, safe area). It also says which spec in `docs/ai_specs/` to read for each feature.
 - `.claude/rules/scene-files.md`: before hand-editing `.tscn`, `.tres`, `.uid`, `project.godot` or `export_presets.cfg`.
-- `PLAN.md`: every task done so far, with its DoD (the latest is Task 18.5).
+- `PLAN.md`: every task done so far, with its DoD (the latest is Task 19.4b).
 - `docs/TODO.md`: what is still open, in Vietnamese.
 
 ## Working with the owner
 
-- **Language:** the owner writes Vietnamese. Answer in Vietnamese. UI strings are English with no apostrophes. Skill names stay
-  Vietnamese.
+- **Language:** the owner writes Vietnamese. Answer in Vietnamese. The game has two languages (since 2026-12-21, `docs/ai_specs/13_language.md`): the source text of every UI string and data text is
+  English with no apostrophes (the approved skill names keep theirs), the Vietnamese is a table entry in `data/i18n/vi_*.json`; a text the code builds goes through `Loc.t()` before the `%`. Skill names are English now in the data.
 - **Demo first:**
   - Build any animation, VFX or UI change in a copy of the project (scratchpad), never straight in the game.
   - Send a GIF plus labelled key frames, then ask with AskUserQuestion: approve or adjust, with options.
@@ -63,11 +63,11 @@ Read before coding:
 
 | What | How |
 |---|---|
-| Tests (18 suites) | `$G --headless --path . -s tests/<suite>.gd`: `test_karma`, `fuzz_karma`, `test_battle_hud`, `test_relics`, `test_bounty`, `test_trial`, `test_abyss`, `test_mechanics`, `test_treasure`, `test_bossrush`, `test_survival`, `test_cursed`, `test_audio`, `test_run`, `test_passives`, `test_enemy_audio`, `test_run_rules`, `test_layout` (after any UI change) |
+| Tests (35 suites) | `$G --headless --path . -s tests/<suite>.gd`: `test_karma`, `fuzz_karma`, `test_economy`, `test_shop`, `test_mode_pay`, `test_battle_hud`, `test_relics`, `test_bounty`, `test_trial`, `test_abyss`, `test_mechanics`, `test_treasure`, `test_bossrush`, `test_survival`, `test_cursed`, `test_audio`, `test_run`, `test_passives`, `test_enemy_audio`, `test_run_rules`, `test_home`, `test_hero`, `test_redesign`, `test_balance`, `test_layout` (after any UI change), and one per enemy or hero (`test_aldric`, `test_gargoyle`, `test_kobold`, `test_spearman`, `test_vaelor`, `test_frenzy`, `test_grave`, `test_nightfall`, `test_souleye`) |
 | Data | `python3 .agents/skills/content-balancing/scripts/validate_data.py` (must say "PASSED with 0 errors"); `python3 tests/test_wire_cues.py` |
 | 300-line rule | `find scenes autoload -name "*.gd" \| xargs wc -l \| sort -n \| tail` |
 | Bot | `$G --headless --fixed-fps 60 --path . -s tests/autoplay/autoplay.gd -- <seed> <game seconds>`. Read "errors", "violations", "orphan nodes". On the phone: `tools/android/autoplay.sh` |
-| Sims | `tools/sim/<mode>_sim.gd` (karma, abyss, cursed, trial, treasure, bounty, bossrush, survival) |
+| Sims | `tools/sim/<mode>_sim.gd` (karma, abyss, cursed, trial, treasure, bounty, bossrush, survival); `python3 tools/sim/economy_sim.py --scenario tools/sim/economy_final.json --minutes 90 --ads 0 [--report 1 --table 3]` (the one month economy: the day each part is done; it reads the game's JSON; `apply_economy.py` writes the numbers, `economy_sheet.py` / `economy_numbers.py` draw the sheets); `tools/sim/combat_sim.gd` (the campaign enemy numbers and Break: `-- measure\|solve\|refine <fights> <sigma> <aldric\|samurai> [stages\|all] [out json]`, env `SIMSEED`) |
 | Phone | `tools/android/deploy.sh` (preset "Android Debug", no Gradle; `--no-build` reinstalls `build/blade_pulse_debug.apk`, `--log` follows logcat) |
 | Samurai rig | `<venv python> -I art_src/hero_samurai64/rig/tools/build_rig64.py art_src/hero_samurai64/source <out> 6` (needs numpy and Pillow; it prints "parts 42 anims 26"). Then copy into `assets/sprites/units/hero_hellfire_samurai/rig/` and delete `qi.json` |
 | Aldric rig | `<venv python> -I build_aldric.py ../../source <out>` from `art_src/hero_aldric/rig/tools/` ("parts 23 anims 21"); copy into `assets/sprites/units/hero_aldric_veyr/rig/` without `_rest_art.png`. Effects: `<venv python> -I art_src/hero_aldric/fx/make_fx.py assets/sprites/vfx/hero_aldric`. Shots: `tools/rig/aldric_shot.gd` (one scene per skill), `aldric_tree_shot.gd` |
@@ -116,10 +116,51 @@ Read before coding:
 - The Kobold Mage, a ranged normal enemy (the owner's 64x64 kit at x1.5) that fires from where it stands: it took the Obsidian
   Arbalest's place (8 normal nodes drawing it or the Gargoyle; the Arbalest removed, its 4 elite nodes draw Malvok or Vaelor);
   2 attacks, temporary sounds (PLAN Task 18.8).
+- The battle screen laid out as the owner's mock-up (PLAN Task 18.9, 2026-12-21): top band with the run chip, bag chips and
+  pause; frameless sides with status rows; AP at the top of the bottom panel; chamfered buttons (`ChamferBox`, `HudChrome`).
+- The Home screen laid out as the owner's mock-up (PLAN Task 18.10, 2026-12-21): riveted top band (gold and gems with a "+"
+  that opens a watch-an-ad dialog, Hell Ember; no keys chip, the Shop shows keys), no logo, code-drawn dais, fires, torches
+  and moon (`HomeScenery`), hanging AFK and CURSED tabs, a narrow PLAY, FREE ADS in the Shop tab (`HomeChrome`).
+- The Hero tab laid out like Home (PLAN Task 18.11, 2026-12-21): avatar row (a tap makes a hero active; the owner still has to send the
+  avatar art, `assets/sprites/ui/avatars/<hero id>.png`), the hero on the dais between 4 gear slots, STATS and SKILLS on the plate, a
+  5-column filtered bag as the main area, an item dialog, and separate UPGRADE and MERGE screens (`HeroStage`, `GearBag`, `GearCell`, `ItemDialog`).
 - Relics and all 7 endgame modes.
 - The 30 / 60 fps setting.
 - All suites pass, and the desktop bot is clean.
 - The debug APK is in `build/`.
+
+**The redesign of 2026-12-21 is built (phases 1 foundation, 2 combat balance, 3 economy, 4 buttons and language):** read `docs/ai_specs/10_redesign.md` (and the
+memory `project_redesign_2026_12`) before touching ranks, gear, chests, the Shop, enemies, Break, blessings, language or button colours.
+It is done in 4 phases (foundation, combat balance, economy, buttons + language), each ending in the owner's "Duyệt". It lifts these
+old rules: skill names stay Vietnamese (now English in the data, Vietnamese in the table), and IAP is removed (done in phase 1).
+- **Phase 1 (PLAN Task 19.1, 2026-12-21):** ranks (heroes and enemies B / A / S: Aldric B, the only free hero, the samurai A bought with Gems; the
+  Gargoyle, Kobold Mage and Spearman B; Malvok and Vaelor A; Veyrath S; `RankStyle` colours, frames and letter badges); the six old enemies
+  (Hollow Footman, Plague Acolyte, Crypt Ash-Hound, Iron Flagellant, Choir Inquisitor, Cathedral Warden) are gone, stages and mode pools rebuilt
+  (an ordinary stage ends with a stronger Malvok or Vaelor, only 1-10, 2-5, 3-5 end with Veyrath); gear is 20 items, 1 per slot per rank (R, SR,
+  S, SS, SSS), the rank belongs to the item (no drop-time rarity), 3 identical items merge into the item's `mergesInto` at level 1; the A and S
+  chests with the approved odds and the 50-pull SSS pity; no IAP and no interstitials (rewarded ads only); save schema 2 (an old save is replaced).
+  Phase 3 set the prices, costs and rates; the gear stats and passives of the 20 items are the Phase 1 numbers (rank multipliers 1.0 / 1.25 / 1.6 / 2.0 / 2.5), stage drops are R and SR.
+  The "state" list below was written before the redesign and still names the removed enemies.
+- **Phase 2 (PLAN Task 19.2, `docs/ai_specs/11_combat_balance.md`):** enemy numbers come from a sim (`tools/sim/combat_sim.gd`, `measure` / `solve` / `refine`, then
+  `tools/sim/apply_combat_solution.py`) against the reference gear of each stage (`data/balance.json` `gearLevels`: a full R set at level 0 to 30 over the 20 stages; the
+  economy phase must hand out gear at about that pace). Every campaign battle node has `hpScale` and `atkScale` (`statScale` is their geometric mean, the modes read it).
+  Break: the gauge is its data x `mechanics.json` `stagger.gaugeMultByRank` (B 5.4, A 2.4, S 4.3), -20% after an enemy turn with no parry, 2 enemy turns of immunity after a
+  Stagger; the samurai builds less Break (`breakDamageBonus` 0.8). Blessings: 12 of about +5 / +8 / +12%, none heals, one pick a fight, Crossroads campfire 10%. Open: the samurai is squishier and quicker on elites; Malvok's mean hit is 8.7% (cap 8%).
+- **Phase 3 (PLAN Task 19.3, `docs/ai_specs/12_economy.md`):** every economy number is data (`data/economy.json`, `autoload/Economy.gd`; `shop.json`, `stages.json`, `skill_tree.json`, `relics.json`,
+  `lootboxes.json`, `heroes.json`, `quests.json`) and `tools/sim/economy_sim.py` runs a player of N minutes a day on it. "Everything" (both trees, the Samurai, one SSS set at level 30,
+  12 Relics at level 5) is about 46 play hours: 31 days at 90 minutes without ads, 29 with 5 ads a day (the owner approved this on 2026-12-21; the target holds with and without ads).
+  Prices: A chest 1,500 Gold, S chest 200 Gems, keys the same with bundles of 5 (-10%) and 10 (-20%), Samurai 2,400 Gems, upgrade `110 x L` Gold. AFK is about a quarter of play income
+  (12 h window); the AFK Fast Forward is the Gold ad offer; the modes pay Gold x0.5, Stones x0.1, Gems x0.4 (`economy.json modeRewards`, `ModePay`). The Shop tab is one scrolling page
+  (THE CHESTS, THE STORE: heroes, keys, free rewards, weekly bonus). Trial, Abyss and Treasure take their enemies from campaign nodes (`ModeScale`). Retune with the sim and show the owner the
+  sheet first. Open: the sim player is an optimizer; Temper Blade is a 200 Gold sink with no effect; Pixel 3 not run.
+- **Phase 4A, buttons (PLAN Task 19.4a, `10_redesign.md` section 7):** one `ButtonKit` (`scenes/ui/ButtonKit.gd`, `ButtonKitFaces.gd`): 5 roles (primary, reward, secondary, danger, special) x the states normal / hover / pressed /
+  locked plus one shared `selected` face; every old kit (`HomeChrome`, `HudChrome`, `ShopStyle`, `UiTheme` types, `make_modal_button`...) draws it; a locked button is clearly dead and dims its content. Every button carries `btn_role`
+  (or `btn_accent` / a card mark): the corner X is Danger, WATCH AD is Reward, CLAIM, EQUIP, OPEN, BUY, CONTINUE are Primary, at most one Primary per modal dialog (`tests/test_button_roles*.gd` audit 78 screens). Before / after
+  captures of every screen: `tools/rig/buttons_screens_a..f.gd` (`-- <out dir>`).
+- **Phase 4B, language (PLAN Task 19.4b, `docs/ai_specs/13_language.md`):** English is the source language and the English text is the key of `data/i18n/vi_*.json` (about 950 entries; `autoload/Loc.gd` installs them in Godot's TranslationServer).
+  A plain English literal shown as it is is translated by the engine; a text the code builds needs `Loc.t(template) % args`, `Loc.up`, `Loc.n` (plural), `Loc.tc` (context). Settings has a Language row (English / Tiếng Việt, saved in `settings.language`, reloads Home).
+  Skills, the tree, hero lines and 4 relics were Vietnamese: now English (30 approved names, e.g. "Twin Slash", "Yama's Slash") with the old Vietnamese in `vi_data_a.json`; character names stay, everything else is translated; numbers use a dot in Vietnamese (`UiKit.fmt_int`).
+  Tools: `tools/i18n/` (`extract_data.py`, `validate_i18n.py`, `scan_code.py`, `validate_code.py`, `LocAudit.gd`), `BLADE_LANG=vi` for tests and the capture scripts (`BLADE_LANG=vi tests/test_layout.gd` must stay at 0 failures). A new string needs its table entry; run `validate_code.py scenes autoload`.
 
 **Open, in the owner's order:**
 1. **Pixel 3:** install the build and run the bot on it (the phone was not plugged in), and check 30 / 60 fps on the device.

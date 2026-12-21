@@ -131,7 +131,9 @@ func test_drops() -> void:
 	setup({"rl_broken_bell": 1})
 	var misses: int = 0
 	for i: int in range(60): misses += 1 if RelicVault.roll_for_node("BOSS", {"chapter": 1, "stage": 10, "isBoss": true}, rng).is_empty() else 0
-	chk("... but not to a player who owns one: a 35%% roll (%d misses / 60)" % misses, misses > 25 and misses < 55)
+	var boss_p: float = float(((RelicVault.cfg().get("drops", {}) as Dictionary)["CHAPTER_BOSS"] as Dictionary)["chance"])   # the chapter boss chance is data
+	var exp_misses: float = 60.0 * (1.0 - boss_p)
+	chk("... but not to a player who owns one: a %d%% roll (%d misses / 60)" % [roundi(boss_p * 100.0), misses], float(misses) > exp_misses - 15.0 and float(misses) < exp_misses + 15.0 + 1.0 and misses <= 60)
 	var counts: Dictionary = {}
 	rng.seed = 11
 	for i: int in range(4000):
@@ -139,7 +141,8 @@ func test_drops() -> void:
 		if not id.is_empty(): counts[id] = int(counts.get(id, 0)) + 1
 	var total: int = 0
 	for k: Variant in counts: total += int(counts[k])
-	chk("an Elite drops about 5%% (%d / 4000)" % total, total > 140 and total < 270)
+	var elite_p: float = float(((RelicVault.cfg().get("drops", {}) as Dictionary)["ELITE"] as Dictionary)["chance"])
+	chk("an Elite drops about %.1f%% (%d / 4000)" % [elite_p * 100.0, total], float(total) > 4000.0 * elite_p * 0.6 and float(total) < 4000.0 * elite_p * 1.4)
 	chk("a Relic already owned is not rolled while others of its rarity are missing", not counts.has("rl_broken_bell"))
 	chk("NORMAL nodes drop nothing", RelicVault.roll_drop("NORMAL", rng) == "")
 
@@ -159,9 +162,10 @@ func test_parry_relics() -> void:
 	enemy_attack()
 	var b0: int = fsm.enemy_break; var hp0: int = fsm.enemy_hp; var st0: int = fsm.karma.stacks
 	chk("a perfect parry", tap_at_impact("PARRY") == "PERFECT_PARRY")
-	chk("Broken Bell: +8 Break over the perfect parry's 32", fsm.enemy_break - b0 == BattleFSM.PERFECT_PARRY_BREAK_DAMAGE + 8)
+	var bm: float = float(fsm.player_stats["breakDamageMult"])   # the samurai builds 1.8x Break (heroes.json breakDamageBonus)
+	chk("Broken Bell: +8 Break over the perfect parry's 32 (both times the hero's Break multiplier)", fsm.enemy_break - b0 == roundi(float(BattleFSM.PERFECT_PARRY_BREAK_DAMAGE) * bm) + roundi(8.0 * bm))
 	var dmg: int = hp0 - fsm.enemy_hp
-	chk("Branding Iron strikes (%d) and engraves 1 Nghiệp Hỏa" % dmg, dmg > 0 and fsm.karma.stacks == st0 + 1 and said.has("rl_branding_iron|BRAND -%d" % dmg))
+	chk("Branding Iron strikes (%d) and engraves 1 Karma Fire" % dmg, dmg > 0 and fsm.karma.stacks == st0 + 1 and said.has("rl_branding_iron|BRAND -%d" % dmg))
 	hp0 = fsm.enemy_hp
 	chk("a second perfect parry", tap_at_impact("PARRY") == "PERFECT_PARRY")
 	chk("Branding Iron only once per enemy turn", fsm.enemy_hp == hp0)
@@ -169,7 +173,7 @@ func test_parry_relics() -> void:
 	enemy_attack()
 	b0 = fsm.enemy_break
 	chk("a plain parry", tap_at_impact("PARRY", 100) == "PARRY")
-	chk("Broken Bell needs a perfect one", fsm.enemy_break - b0 == BattleFSM.PARRY_BREAK_DAMAGE)
+	chk("Broken Bell needs a perfect one", fsm.enemy_break - b0 == roundi(float(BattleFSM.PARRY_BREAK_DAMAGE) * float(fsm.player_stats["breakDamageMult"])))
 
 
 func test_dodge_relic() -> void:
@@ -189,7 +193,7 @@ func test_dodge_relic() -> void:
 func test_shape() -> void:
 	fresh({"rl_oathkeeper_guard": 1, "rl_infernal_mask": 5})
 	var c: Dictionary = fsm.relics.shape(fsm, {"damageMultiplier": 1.0, "breakDamage": 10}, true)
-	chk("Oathkeeper's Guard: counter x1.15, +5 Break (Thế Tàn Tro)", is_equal_approx(float(c["damageMultiplier"]), 1.15) and int(c["breakDamage"]) == 15)
+	chk("Oathkeeper's Guard: counter x1.15, +5 Break (Ash stance)", is_equal_approx(float(c["damageMultiplier"]), 1.15) and int(c["breakDamage"]) == 15)
 	chk("... not on a skill", is_equal_approx(float(fsm.relics.shape(fsm, {"damageMultiplier": 1.0}, false).get("damageMultiplier", 1.0)), 1.0))
 	for st: String in ["INFERNO", "REALM", "PURGATORY"]:
 		fsm.karma.stance = KarmaCombat.NAMES.find(st) as KarmaCombat.Stance
@@ -216,9 +220,9 @@ func test_bleed_relics() -> void:
 	fsm.karma.stacks = 3
 	var hp0: int = fsm.enemy_hp
 	fsm.relics.on_enemy_tick(fsm, fsm._statuses["enemy"])
-	chk("Flaying Hook: the tick takes 3 Break", fsm.enemy_break - b0 == 3)
+	chk("Flaying Hook: the tick takes 3 Break (times the hero's Break multiplier)", fsm.enemy_break - b0 == roundi(3.0 * float(fsm.player_stats["breakDamageMult"])))
 	chk("Crimson Chalice: the tick heals 1% Max HP", fsm.player_hp == 100 + 5)
-	chk("Bloodfire still counts Nghiệp Hỏa (12)", fsm.mech.interactions(fsm, fsm._statuses["enemy"]) == 12 and fsm.enemy_hp == hp0)
+	chk("Bloodfire still counts Karma Fire (12)", fsm.mech.interactions(fsm, fsm._statuses["enemy"]) == 12 and fsm.enemy_hp == hp0)
 
 
 func test_reflect_burn_execute() -> void:

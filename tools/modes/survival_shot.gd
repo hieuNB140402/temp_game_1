@@ -7,7 +7,7 @@ extends "res://tools/modes/abyss_shot.gd"
 ##   regen    Regenerating and Furious, just over half HP: a basic attack, its turn starts with REGENERATES, its fiery hits parried
 ##   hex      Hexing and Swift: its first hit lands (HEXED -1 AP, the Bleed), the rest parried
 ##   clear    it falls: WAVE 1 CLEARED, HP back, wave 2 walks in with its own affix
-##   boss     wave 10: the Cathedral Warden with three affixes, the card held; it falls: the milestone flies in, then the pick
+##   boss     wave 10: Veyrath with three affixes, the card held; it falls: the milestone flies in, then the pick
 ##   fall     the hero falls: the Second Wind declined, FALLEN AT WAVE n, again or Home
 
 const SURV_SCENES: PackedStringArray = ["modes", "field", "guard", "regen", "hex", "clear", "boss", "fall"]

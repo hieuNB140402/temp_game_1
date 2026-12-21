@@ -69,7 +69,11 @@ def validate_treasure(doc: Dict[str, Any], icons: set, enemy_ids: set, stage_key
         for k, lo, hi in (("loot", 0.5, 5.0), ("trapLeadMult", 0.5, 1.5), ("relicChance", 0.0, 0.5)):
             if not _num(t.get(k), lo, hi):
                 errors.append(f"{tc} {k} must be {lo}..{hi}")
-        for k, lo, hi in (("statScale", 0.5, 5.0), ("shields", 0, 5)):
+        if "statScale" in t:
+            errors.append(f"{tc} statScale is gone: the tier follows the campaign node of refStage (scaleMult by role)")
+        if "refStage" in t and t["refStage"] not in stage_keys:
+            errors.append(f"{tc} refStage '{t['refStage']}' is not a stage")
+        for k, lo, hi in (("scaleMult", 0.3, 3.0), ("shields", 0, 5)):
             m = t.get(k)
             if not isinstance(m, dict) or any(not _num(m.get(r), lo, hi) for r in ROLES):
                 errors.append(f"{tc} {k} needs NORMAL, ELITE and BOSS within {lo}..{hi}")

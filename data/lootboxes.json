@@ -1,49 +1,50 @@
 {
+  "_doc": "The two chests of the redesign (docs/ai_specs/10_redesign.md section 4). box_standard is the A chest (pale, a normal key or Gold), box_golden the S chest (purple, a special key = goldenKeys, or Gems). dropWeights are percents per gear rank (R, SR, S, SS, SSS); an S-chest pull number maxPulls is guaranteed to be guaranteedRank, and a luckier draw of that rank resets the count. The A chest has no pity. Prices (fallbackCost) come from the economy sim (docs/ai_specs/12_economy.md); a key bought alone in the Shop costs the same (data/shop.json).",
   "lootboxes": [
     {
       "id": "box_standard",
-      "name": "Ironbound Chest",
+      "name": "A Chest",
       "cost": {
         "currency": "standardKeys",
         "amount": 1
       },
       "fallbackCost": {
         "currency": "gold",
-        "amount": 500
+        "amount": 1500
       },
       "dailyAdFreeLimit": 2,
       "adCooldownSeconds": 14400,
       "dropWeights": {
-        "COMMON": 72,
-        "RARE": 25,
-        "EPIC": 3
+        "R": 80,
+        "SR": 19.2,
+        "S": 0.7,
+        "SS": 0.1
       },
-      "pityConfig": {
-        "guaranteedRarity": "RARE",
-        "maxPulls": 10
-      }
+      "pityConfig": {}
     },
     {
       "id": "box_golden",
-      "name": "Reliquary Golden Chest",
+      "name": "S Chest",
       "cost": {
         "currency": "goldenKeys",
         "amount": 1
       },
       "fallbackCost": {
         "currency": "gems",
-        "amount": 150
+        "amount": 200
       },
       "dailyAdFreeLimit": 0,
       "adCooldownSeconds": 0,
       "dropWeights": {
-        "COMMON": 25,
-        "RARE": 60,
-        "EPIC": 15
+        "SSS": 3,
+        "SS": 5,
+        "S": 8,
+        "SR": 54,
+        "R": 30
       },
       "pityConfig": {
-        "guaranteedRarity": "EPIC",
-        "maxPulls": 10
+        "guaranteedRank": "SSS",
+        "maxPulls": 50
       }
     }
   ]

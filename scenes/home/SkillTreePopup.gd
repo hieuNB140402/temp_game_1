@@ -65,14 +65,14 @@ func _build_shell() -> void:
 	var head := HBoxContainer.new()
 	vb.add_child(head)
 	var title := Label.new()
-	title.text = "SKILL TREE — %s" % str(_dm().call("get_hero", hero_id).get("name", hero_id))
+	title.text = Loc.t("SKILL TREE — %s") % Loc.t(str(_dm().call("get_hero", hero_id).get("name", hero_id)))
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	UiTokens.style(title, "heading", UiTokens.GOLD_LIGHT)
 	head.add_child(title)
 	var close_btn := Button.new()
 	close_btn.text = "X"
 	close_btn.custom_minimum_size = Vector2(96, 96)
-	close_btn.add_theme_font_size_override("font_size", 28); close_btn.theme_type_variation = "BtnDanger"
+	close_btn.add_theme_font_size_override("font_size", 28); ButtonKit.assign(close_btn, "danger")
 	close_btn.pressed.connect(_on_close)
 	head.add_child(close_btn)
 
@@ -120,16 +120,16 @@ func _build_shell() -> void:
 	var btns := HBoxContainer.new()
 	btns.add_theme_constant_override("separation", 12)
 	vb.add_child(btns)
-	_unlock_btn = _make_action_button(btns, _on_unlock)
-	_equip_btn = _make_action_button(btns, _on_equip)
+	_unlock_btn = _make_action_button(btns, _on_unlock, "primary")
+	_equip_btn = _make_action_button(btns, _on_equip, "primary")   # UNEQUIP turns it secondary (_update_detail)
 
 
-func _make_action_button(parent: Control, handler: Callable) -> Button:
+func _make_action_button(parent: Control, handler: Callable, role: String) -> Button:
 	var b := Button.new()
 	b.custom_minimum_size = Vector2(0, 96)
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	b.add_theme_font_size_override("font_size", 26)
-	BattleThemeHelper.style_skill_button(b)
+	ButtonKit.style(b, role)
 	b.pressed.connect(handler)
 	parent.add_child(b)
 	return b
@@ -137,11 +137,11 @@ func _make_action_button(parent: Control, handler: Callable) -> Button:
 
 func _refresh() -> void:
 	var sm: Node = get_tree().root.get_node("SaveManager")
-	_currency_lbl.text = "Hell Ember  x %d" % int(sm.call("get_currency", "hellEmber"))
-	_gold_lbl.text = "Gold  %d" % int(sm.call("get_currency", "gold"))
+	_currency_lbl.text = Loc.t("Hell Ember  x %d") % int(sm.call("get_currency", "hellEmber"))
+	_gold_lbl.text = Loc.t("Gold  %d") % int(sm.call("get_currency", "gold"))
 	var max_slots: int = int(_stm().call("get_max_loadout", hero_id))
 	var loadout: Array = _stm().call("get_loadout", hero_id)
-	_loadout_lbl.text = "LOADOUT %d / %d  (tap a slot to unequip)" % [loadout.size(), max_slots]
+	_loadout_lbl.text = Loc.t("LOADOUT %d / %d  (tap a slot to unequip)") % [loadout.size(), max_slots]
 	_rebuild_loadout(loadout, max_slots)
 	_rebuild_nodes()
 	_update_detail()
@@ -185,10 +185,11 @@ func _rebuild_nodes() -> void:
 		var pos: Array = nd.get("pos", [0, 0])
 		max_col = maxi(max_col, int(pos[0])); max_row = maxi(max_row, int(pos[1]))
 		var btn := Button.new()
+		ButtonKit.card(btn, "a skill-tree node: tinted by its branch, a gold border when picked")
 		btn.size = Vector2(_node_w, NODE_H)
 		btn.position = Vector2(PAD + float(pos[0]) * _col_step, PAD + float(pos[1]) * ROW_STEP)
 		btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		btn.add_theme_font_size_override("font_size", 22 if _node_w >= NODE_W else 19)   # a narrower column (four branches): a smaller name
+		btn.add_theme_font_size_override("font_size", (22 if _node_w >= NODE_W else 19) - (2 if Loc.is_vi() else 0))   # a narrower column (four branches): a smaller name; Vietnamese names are wider
 		_style_node_button(btn, nd)
 		var nid: String = str(nd["id"])
 		btn.pressed.connect(func() -> void: _sel = nid; _refresh())
@@ -204,13 +205,13 @@ func _style_node_button(btn: Button, nd: Dictionary) -> void:
 	var can: bool = bool(_stm().call("can_unlock", hero_id, nid)["ok"])
 	var equipped: bool = unlocked and bool(_stm().call("is_equipped", hero_id, str(nd.get("skillId", ""))))
 	var accent: Color = _branch_color(str(nd.get("branch", "")))
-	var state_txt: String = "EQUIPPED" if equipped else ("UNLOCKED" if unlocked else ("READY" if can else "LOCKED"))
-	btn.text = "%s\n%s" % [str(sk.get("name", nd.get("skillId", ""))).to_upper(), state_txt]
+	var state_txt: String = Loc.t("EQUIPPED" if equipped else ("UNLOCKED" if unlocked else ("READY" if can else "LOCKED")))
+	btn.text = "%s\n%s" % [Loc.up(str(sk.get("name", nd.get("skillId", "")))), state_txt]
 	var bg: Color = accent.darkened(0.55) if unlocked else Color(0.10, 0.09, 0.13, 0.96)
 	var border: Color = Color(1.0, 0.90, 0.45) if (equipped or nid == _sel) else (accent if (unlocked or can) else accent.darkened(0.6))
-	btn.add_theme_stylebox_override("normal", PixelKinds.tinted(bg, border, 4 if nid == _sel else 3))
-	btn.add_theme_stylebox_override("hover", PixelKinds.tinted(bg.lightened(0.1), border.lightened(0.2), 3))
-	btn.add_theme_stylebox_override("pressed", PixelKinds.tinted(bg.lightened(0.05), border, 4))
+	btn.add_theme_stylebox_override("normal", PixelKinds.tinted(bg, border, 4 if nid == _sel else 3, 10.0))
+	btn.add_theme_stylebox_override("hover", PixelKinds.tinted(bg.lightened(0.1), border.lightened(0.2), 3, 10.0))
+	btn.add_theme_stylebox_override("pressed", PixelKinds.tinted(bg.lightened(0.05), border, 4, 10.0))
 	btn.add_theme_color_override("font_color", Color(0.95, 0.90, 0.80) if (unlocked or can) else Color(0.55, 0.53, 0.58))
 
 
@@ -248,13 +249,14 @@ func _update_detail() -> void:
 	var sk: Dictionary = _dm().call("get_skill", sid)
 	var unlocked: bool = bool(_stm().call("is_unlocked", hero_id, _sel))
 	var cost: Dictionary = nd.get("cost", {})
-	_detail_lbl.text = "%s — %s\n%s\n%s" % [str(sk.get("name", sid)), _skill_stats(sk), str(nd.get("desc", "")), "" if unlocked else "Cost: %d Hell Ember + %d Gold" % [int(cost.get("hellEmber", 0)), int(cost.get("gold", 0))]]
+	_detail_lbl.text = "%s — %s\n%s\n%s" % [Loc.t(str(sk.get("name", sid))), _skill_stats(sk), Loc.t(str(nd.get("desc", ""))), "" if unlocked else Loc.t("Cost: %d Hell Ember + %d Gold") % [int(cost.get("hellEmber", 0)), int(cost.get("gold", 0))]]
 	if unlocked:
 		var equipped: bool = bool(_stm().call("is_equipped", hero_id, sid))
 		var full: bool = (_stm().call("get_loadout", hero_id) as Array).size() >= int(_stm().call("get_max_loadout", hero_id))
 		_equip_btn.visible = true
 		_equip_btn.text = "UNEQUIP" if equipped else ("LOADOUT FULL" if full else "EQUIP")
 		_equip_btn.disabled = (not equipped) and full
+		ButtonKit.style(_equip_btn, "secondary" if equipped or full else "primary")   # EQUIP is the primary, UNEQUIP and LOADOUT FULL are not
 	else:
 		var chk: Dictionary = _stm().call("can_unlock", hero_id, _sel)
 		_unlock_btn.visible = true
@@ -265,17 +267,17 @@ func _update_detail() -> void:
 func _skill_stats(sk: Dictionary) -> String:
 	var parts: Array[String] = ["%d AP" % int(sk.get("apCost", 0))]
 	if sk.has("info"):
-		parts.append(str(sk["info"]))   # hero mechanics describe themselves (Nghiệp Hỏa, stances)
+		parts.append(Loc.t(str(sk["info"])))   # hero mechanics describe themselves (Nghiệp Hỏa, stances)
 		if not bool(sk.get("selfOnly", false)) and not bool(sk.get("noDamage", false)):
-			parts.append("x%.2f dmg" % (float(sk.get("damageMultiplier", 1.0)) * float(maxi(1, int(sk.get("hits", 1))))))
+			parts.append(Loc.t("x%.2f dmg") % (float(sk.get("damageMultiplier", 1.0)) * float(maxi(1, int(sk.get("hits", 1))))))
 		return " | ".join(parts)
 	if bool(sk.get("selfOnly", false)):
-		parts.append("Buff")
+		parts.append(Loc.t("Buff"))
 	else:
-		parts.append("x%.2f dmg" % float(sk.get("damageMultiplier", 1.0)))
+		parts.append(Loc.t("x%.2f dmg") % float(sk.get("damageMultiplier", 1.0)))
 		parts.append("Break %d" % int(sk.get("breakDamage", 0)))
 	if int(sk.get("hits", 1)) > 1:
-		parts.append("%d hits" % int(sk.get("hits", 1)))
+		parts.append(Loc.t("%d hits") % int(sk.get("hits", 1)))
 	if float(sk.get("hpCostPct", 0.0)) > 0.0:
 		parts.append("-%d%% HP" % roundi(float(sk.get("hpCostPct", 0.0)) * 100.0))
 	return " | ".join(parts)

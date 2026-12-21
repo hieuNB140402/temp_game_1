@@ -77,7 +77,7 @@ func test_data() -> void:
 	chk("the cleaver hits are the rend hits", rend == ["atk_cleave", "atk_ripper_2", "atk_dash", "atk_dash_feint", "atk_dash", "atk_cleave_chain"])
 	var dm: Node = root.get_node("DataManager")
 	chk("the two leap skills", bool(dm.call("get_skill", "sk_hellfire_execute").get("leap", false)) and bool(dm.call("get_skill", "sk_karma_realm").get("leap", false)))
-	chk("U Minh Bộ is no leap", not bool(dm.call("get_skill", "sk_karma_step").get("leap", false)))
+	chk("Netherworld Step is no leap", not bool(dm.call("get_skill", "sk_karma_step").get("leap", false)))
 
 
 func test_stacks() -> void:
@@ -187,7 +187,7 @@ func test_carapace() -> void:
 		var hp: int = fsm.enemy_hp
 		fsm._resolve_skill_against_enemy(realm, 0)
 		hits.append(hp - fsm.enemy_hp)
-	chk("A Tu La Giới deals ~70% into the braced spines", absf(float(hits[1]) / float(maxi(1, hits[0])) - 0.7) < 0.03)
+	chk("Asura Realm deals ~70% into the braced spines", absf(float(hits[1]) / float(maxi(1, hits[0])) - 0.7) < 0.03)
 
 
 func test_execute_under_brace() -> void:

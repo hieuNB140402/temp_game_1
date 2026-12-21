@@ -1,8 +1,8 @@
 class_name BossRushRun
 extends RefCounted
-## Boss Rush (17.7, data/modes.json `bossrush`): the bosses back to back in a fixed order (Choir Inquisitor, Cathedral Warden, then the
-## finale: Malvok as a boss, "Rustbone Warlord", with boss stats, one more shield, a red tint and its Frenzy sooner and faster; a new
-## rigged boss joins before the finale, up to `maxBosses`). The hero's HP and state carry from boss to boss; after each boss but the
+## Boss Rush (17.7, data/modes.json `bossrush`): the bosses back to back in a fixed order (since the 2026-12-21 redesign: Malvok, Vaelor,
+## then the finale, Veyrath, "Abyssal Reaper"; the finale may carry a tint, extra shields and `enemy` overrides (stats, Frenzy) in the data,
+## Veyrath carries none; a new rigged boss joins before the finale, up to `maxBosses`). The hero's HP and state carry from boss to boss; after each boss but the
 ## last, one of three: a RARE Blessing, a rest (heal and shake off ailments) or spoils (more of that boss's gold). Free and unlimited.
 ## Four variants: Normal, then (after the first Normal clear) Brutal (stronger, faster), Perfect (a plain parry or dodge is a hit) and
 ## Cursed (random Curses on the whole run). Each variant pays once a week (Monday 00:00, like the Trial Tower): each boss beaten adds its
@@ -76,7 +76,7 @@ static func roster() -> Array[String]:
 	var c: Dictionary = cfg()
 	for v: Variant in c.get("bosses", []) as Array:
 		if out.size() < int(c.get("maxBosses", 5)) - 1: out.append(str(v))
-	out.append(str((c.get("finale", {}) as Dictionary).get("enemyId", "enemy_malvok")))
+	out.append(str((c.get("finale", {}) as Dictionary).get("enemyId", "enemy_veyrath")))
 	return out
 
 
@@ -91,6 +91,7 @@ static func boss_nodes(id: String, lv: Dictionary) -> Array[Dictionary]:
 	for i: int in ids.size():
 		var tn: Dictionary = BountyRun.target_node(ids[i], lv)
 		var n: Dictionary = {"type": "BATTLE", "role": "BOSS", "enemyId": ids[i], "statScale": snappedf(float(tn["statScale"]) * mult, 0.01),
+			"hpScale": snappedf(float(tn["hpScale"]) * mult, 0.01), "atkScale": snappedf(float(tn["atkScale"]) * mult, 0.01),
 			"shieldLayers": int(tn["shieldLayers"]), "rush": i}
 		if i == ids.size() - 1:
 			var f: Dictionary = c.get("finale", {}) as Dictionary
@@ -102,17 +103,17 @@ static func boss_nodes(id: String, lv: Dictionary) -> Array[Dictionary]:
 	return out
 
 
-## This week's reward of variant `id` at level `lv`: that stage's gold and stones times the variant's multiplier, and its gems.
+## This week's reward of variant `id` at level `lv` as it is paid: that stage's gold and stones times the variant's multiplier, and its gems.
 static func reward(id: String, lv: Dictionary = {}) -> Dictionary:
 	var l: Dictionary = lv if not lv.is_empty() else BountyRun.level()
 	var r: Dictionary = l.get("rewards", {}) as Dictionary
 	var v: Dictionary = variant_def(id)
 	var m: float = float(v.get("rewardMult", 1.0))
-	return {"gold": roundi(float(r.get("gold", 0)) * m / 10.0) * 10, "upgradeStones": roundi(float(r.get("upgradeStones", 0)) * m), "gems": int(v.get("gems", 0))}
+	return ModePay.scale({"gold": roundi(float(r.get("gold", 0)) * m / 10.0) * 10, "upgradeStones": roundi(float(r.get("upgradeStones", 0)) * m), "gems": int(v.get("gems", 0))})   # the modes' payout multiplier
 
 
-## What the first clear ever of variant `id` adds ({relic: true} or {goldenKeys: 1}).
-static func first_reward(id: String) -> Dictionary: return (variant_def(id).get("firstClear", {}) as Dictionary).duplicate()
+## What the first clear ever of variant `id` adds ({relic: true} or {goldenKeys: 1}; any gold, stones or gems through the payout multiplier).
+static func first_reward(id: String) -> Dictionary: return ModePay.scale(variant_def(id).get("firstClear", {}) as Dictionary)
 
 
 # ------------------------------------------------------------------ A run

@@ -169,7 +169,7 @@ static func _resolve(v: Variant, lvl: int) -> Variant:
 
 ## The description at a level, its {key} / {key%} filled from the resolved effect.
 static func describe(id: String, lvl: int) -> String:
-	var text: String = str(def(id).get("desc", ""))
+	var text: String = Loc.t(str(def(id).get("desc", "")))
 	var flat: Dictionary = {}
 	_flatten(resolved_effect(id, lvl), flat)
 	for k: String in flat:

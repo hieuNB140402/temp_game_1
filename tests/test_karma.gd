@@ -1,5 +1,5 @@
 extends SceneTree
-## Headless tests for the Hellfire Samurai's "Vô Vỏ Chi Kiếm" mechanic (stances, Nghiệp Hỏa, 12 skills, skill-tree migration).
+## Headless tests for the Hellfire Samurai's "Sheathless Blade" mechanic (stances, Karma Fire, 12 skills, skill-tree migration).
 ##   godot --headless --path . -s tests/test_karma.gd        (prints KARMATEST pass=N fail=M)
 var ok: int = 0
 var bad: int = 0
@@ -79,24 +79,24 @@ func _initialize() -> void:
 	# ---------------------------------------------------------------- start, AP, stances
 	fresh()
 	fsm.player_ap = int(fsm.player_stats["startAp"])
-	chk("starts in Tàn Tro with 4 AP and no Nghiệp Hỏa", fsm.karma != null and fsm.karma.stance == KarmaCombat.Stance.ASH and fsm.player_ap == 4 and fsm.karma.stacks == 0)
+	chk("starts in Ash with 4 AP and no Karma Fire", fsm.karma != null and fsm.karma.stance == KarmaCombat.Stance.ASH and fsm.player_ap == 4 and fsm.karma.stacks == 0)
 	var lost: int = act("sk_hellfire_basic")
 	chk("basic attack: 2 hits dealt damage", lost > 0)
-	chk("basic attack in Tàn Tro: +2 AP (4 -> 6), 1 Nghiệp Hỏa", fsm.player_ap == 6 and fsm.karma.stacks == 1)
+	chk("basic attack in Ash: +2 AP (4 -> 6), 1 Karma Fire", fsm.player_ap == 6 and fsm.karma.stacks == 1)
 	fsm.player_ap = 5
 	PlayerActionResolver.on_parry(fsm, "PARRY")
-	chk("parry in Tàn Tro: +1 +1 AP", fsm.player_ap == 7)
+	chk("parry in Ash: +1 +1 AP", fsm.player_ap == 7)
 	PlayerActionResolver.on_parry(fsm, "PERFECT_PARRY")
-	chk("perfect parry in Tàn Tro: +2 +1 AP", fsm.player_ap == 9)
+	chk("perfect parry in Ash: +2 +1 AP", fsm.player_ap == 9)
 	fresh()
 	fsm.karma.stance = KarmaCombat.Stance.INFERNO
 	fsm.player_ap = 3
 	var inferno_dmg: int = act("sk_hellfire_basic")
-	chk("Hỏa Ngục: basic gives +1 AP only and engraves 1+1", fsm.player_ap == 4 and fsm.karma.stacks == 2)
+	chk("Inferno: basic gives +1 AP only and engraves 1+1", fsm.player_ap == 4 and fsm.karma.stacks == 2)
 	fresh()
 	fsm.force_crit_override = 0
 	var ash_dmg: int = act("sk_hellfire_basic")
-	chk("Hỏa Ngục deals +35%% damage (%d vs %d)" % [inferno_dmg, ash_dmg], float(inferno_dmg) > float(ash_dmg) * 1.3 and float(inferno_dmg) < float(ash_dmg) * 1.4)
+	chk("Inferno deals +35%% damage (%d vs %d)" % [inferno_dmg, ash_dmg], float(inferno_dmg) > float(ash_dmg) * 1.3 and float(inferno_dmg) < float(ash_dmg) * 1.4)
 	fsm.karma.stance = KarmaCombat.Stance.INFERNO
 	var hp0: int = fsm.player_hp
 	hit_player()
@@ -109,30 +109,30 @@ func _initialize() -> void:
 	fsm.karma.stance = KarmaCombat.Stance.ASH
 	hit_player()
 	var taken_ash: int = hp0 - fsm.player_hp
-	chk("incoming: Hỏa Ngục +20%%, Luyện Ngục -30%% (%d / %d / %d)" % [taken_inferno, taken_ash, taken_purg], float(taken_inferno) > float(taken_ash) * 1.1 and float(taken_purg) < float(taken_ash) * 0.8)
+	chk("incoming: Inferno +20%%, Purgatory -30%% (%d / %d / %d)" % [taken_inferno, taken_ash, taken_purg], float(taken_inferno) > float(taken_ash) * 1.1 and float(taken_purg) < float(taken_ash) * 0.8)
 	fsm.player_hp = hp0
 
-	# ---------------------------------------------------------------- Build 1: Dấu Ấn -> Xích Hỏa -> Xung Kích -> U Minh Bộ
+	# ---------------------------------------------------------------- Build 1: Mark -> Crimson Chain Slash -> Hell Rush -> Netherworld Step
 	fresh()
 	fsm.player_ap = 4
-	chk("Dấu Ấn costs 2", fsm.skill_cost(dm.get_skill("sk_karma_mark")) == 2)
+	chk("Mark costs 2", fsm.skill_cost(dm.get_skill("sk_karma_mark")) == 2)
 	act("sk_karma_mark")
-	chk("Dấu Ấn on a clean target: still the player's decision (extra action), AP 2", fsm.current_state == BattleFSM.State.PLAYER_DECISION and fsm.player_ap == 2 and fsm.karma.mark_turns == 2)
+	chk("Mark on a clean target: still the player's decision (extra action), AP 2", fsm.current_state == BattleFSM.State.PLAYER_DECISION and fsm.player_ap == 2 and fsm.karma.mark_turns == 2)
 	var hp_pre_chain: int = fsm.enemy_hp
 	act("sk_karma_chain")
-	chk("Xích Hỏa from Tàn Tro with the mark: (2+1) x2 = 6 Nghiệp Hỏa, Thế Hỏa Ngục, 0 AP", fsm.karma.stacks == 6 and fsm.karma.stance == KarmaCombat.Stance.INFERNO and fsm.player_ap == 0)
+	chk("Crimson Chain Slash from Ash with the mark: (2+1) x2 = 6 Karma Fire, Inferno stance, 0 AP", fsm.karma.stacks == 6 and fsm.karma.stance == KarmaCombat.Stance.INFERNO and fsm.player_ap == 0)
 	chk("the mark is spent and the turn really ended (enemy turn)", fsm.karma.mark_turns == 0 and fsm.current_state != BattleFSM.State.PLAYER_DECISION)
 	var per_stack: int = maxi(1, roundi(float(fsm.karma.cfg["burnPctAtk"]) * float(fsm.player_stats["attack"])))
-	chk("Nghiệp Hỏa burned the enemy at the start of its turn (6 stacks x %d)" % per_stack, hp_pre_chain - fsm.enemy_hp - last_impact == 6 * per_stack)
+	chk("Karma Fire burned the enemy at the start of its turn (6 stacks x %d)" % per_stack, hp_pre_chain - fsm.enemy_hp - last_impact == 6 * per_stack)
 	player_turn()
 	fsm.player_ap = 4
 	var rush_dmg: int = act("sk_karma_rush")
-	chk("Xung Kích on 6 stacks refunds 2 AP (4 - 4 + 2)", fsm.player_ap == 2 and rush_dmg > 0)
+	chk("Hell Rush on 6 stacks refunds 2 AP (4 - 4 + 2)", fsm.player_ap == 2 and rush_dmg > 0)
 	player_turn()
 	fsm.player_ap = 4
 	fsm.karma.stacks = 6
 	act("sk_karma_step")
-	chk("U Minh Bộ on 6 stacks: +3 AP, stacks gone, marked again, back to Tàn Tro", fsm.player_ap == 3 and fsm.karma.stacks == 0 and fsm.karma.mark_turns == 2 and fsm.karma.stance == KarmaCombat.Stance.ASH)
+	chk("Netherworld Step on 6 stacks: +3 AP, stacks gone, marked again, back to Ash", fsm.player_ap == 3 and fsm.karma.stacks == 0 and fsm.karma.mark_turns == 2 and fsm.karma.stance == KarmaCombat.Stance.ASH)
 
 	# ---------------------------------------------------------------- the extra action does not chain
 	fresh()
@@ -141,12 +141,12 @@ func _initialize() -> void:
 	fsm.karma.mark_turns = 0
 	fsm.karma.stacks = 0
 	act("sk_karma_mark")
-	chk("a second Dấu Ấn on a clean target in the same turn ends the turn", fsm.current_state != BattleFSM.State.PLAYER_DECISION)
+	chk("a second Mark on a clean target in the same turn ends the turn", fsm.current_state != BattleFSM.State.PLAYER_DECISION)
 
 	# ---------------------------------------------------------------- stacks, bonuses, conditions
 	fresh()
 	act("sk_karma_wave")
-	chk("Huyết Hỏa Đao Khí on 0 stacks: 2 Nghiệp Hỏa, Tàn Tro", fsm.karma.stacks == 2 and fsm.karma.stance == KarmaCombat.Stance.ASH)
+	chk("Bloodfire Wave on 0 stacks: 2 Karma Fire, Ash", fsm.karma.stacks == 2 and fsm.karma.stance == KarmaCombat.Stance.ASH)
 	player_turn()
 	fsm.karma.stacks = 3
 	act("sk_karma_wave")
@@ -154,7 +154,7 @@ func _initialize() -> void:
 	fresh()
 	fsm.karma.stacks = 8
 	act("sk_karma_pyre")
-	chk("Thiên Hỏa Phần Thành: 5 stacks (capped at 9), Hỏa Ngục, 7 AP spent", fsm.karma.stacks == 9 and fsm.karma.stance == KarmaCombat.Stance.INFERNO and fsm.player_ap == 2 and fsm.karma.brittle_turns == 0)
+	chk("Heavenfire Pyre: 5 stacks (capped at 9), Inferno, 7 AP spent", fsm.karma.stacks == 9 and fsm.karma.stance == KarmaCombat.Stance.INFERNO and fsm.player_ap == 2 and fsm.karma.brittle_turns == 0)
 	player_turn()
 	fsm.player_ap = 9
 	var normal: int = act("sk_hellfire_basic")
@@ -162,7 +162,7 @@ func _initialize() -> void:
 	fsm.player_ap = 9
 	fsm.karma.stacks = 0
 	act("sk_karma_pyre")
-	chk("Thiên Hỏa in Hỏa Ngục: Vỡ Giáp for 2 turns", fsm.karma.brittle_turns == 2)
+	chk("Heavenfire Pyre in Inferno: Armor Break for 2 turns", fsm.karma.brittle_turns == 2)
 	fresh()
 	fsm.karma.stance = KarmaCombat.Stance.INFERNO
 	var plain: int = act("sk_hellfire_basic")
@@ -170,7 +170,7 @@ func _initialize() -> void:
 	fsm.karma.stance = KarmaCombat.Stance.INFERNO
 	fsm.karma.brittle_turns = 2
 	var brittle_dmg: int = act("sk_hellfire_basic")
-	chk("Vỡ Giáp is +25%% damage taken by the enemy (%d vs %d)" % [brittle_dmg, plain], float(brittle_dmg) > float(plain) * 1.2 and float(brittle_dmg) < float(plain) * 1.3 and normal > 0)
+	chk("Armor Break is +25%% damage taken by the enemy (%d vs %d)" % [brittle_dmg, plain], float(brittle_dmg) > float(plain) * 1.2 and float(brittle_dmg) < float(plain) * 1.3 and normal > 0)
 	fresh()
 	fsm.karma.stance = KarmaCombat.Stance.INFERNO
 	fsm.karma.stacks = 7
@@ -183,58 +183,58 @@ func _initialize() -> void:
 	fsm.enemy_shield = 3
 	fsm.enemy_max_shield = 3
 	var sever_shielded: int = act("sk_karma_sever")
-	chk("Đoạn Hồn Trảm in Hỏa Ngục with 7 stacks ignores the shield and armour (%d vs %d)" % [sever_open, sever_shielded], float(sever_open) > float(sever_shielded) * 2.5)
-	chk("... and does not consume the stacks, ends in Tàn Tro", fsm.karma.stacks >= 6 and fsm.karma.stance == KarmaCombat.Stance.ASH)
+	chk("Soulsever in Inferno with 7 stacks ignores the shield and armour (%d vs %d)" % [sever_open, sever_shielded], float(sever_open) > float(sever_shielded) * 2.5)
+	chk("... and does not consume the stacks, ends in Ash", fsm.karma.stacks >= 6 and fsm.karma.stance == KarmaCombat.Stance.ASH)
 
-	# ---------------------------------------------------------------- Luyện Ngục: shield, absorb, riposte, body
+	# ---------------------------------------------------------------- Purgatory: shield, absorb, riposte, body
 	fresh()
 	act("sk_karma_guard")
-	chk("Thế Thủ: Luyện Ngục, 1 shield layer, parry window widened", fsm.karma.stance == KarmaCombat.Stance.PURGATORY and fsm.karma.shield == 1 and int(fsm.player_stats["parryWindowMs"]) > 125)
+	chk("Purgatory Guard: Purgatory, 1 shield layer, parry window widened", fsm.karma.stance == KarmaCombat.Stance.PURGATORY and fsm.karma.shield == 1 and int(fsm.player_stats["parryWindowMs"]) > 125)
 	var php: int = fsm.player_hp
 	hit_player()
 	chk("the shield eats one hit", fsm.player_hp == php and fsm.karma.shield == 0)
 	hit_player()
-	chk("the next hit hurts (Luyện Ngục -30%)", fsm.player_hp < php)
+	chk("the next hit hurts (Purgatory -30%)", fsm.player_hp < php)
 	fresh()
 	fsm.player_hp = int(float(fsm.player_max_hp) * 0.4)
 	var ap_before: int = fsm.player_ap
 	act("sk_karma_guard")
-	chk("Thế Thủ below 60%% HP: +1 AP and a double shield", fsm.player_ap == ap_before - 2 + 1 and fsm.karma.shield == 2)
+	chk("Purgatory Guard below 60%% HP: +1 AP and a double shield", fsm.player_ap == ap_before - 2 + 1 and fsm.karma.shield == 2)
 	fresh()
 	fsm.karma.stacks = 5
 	fsm.player_hp = 100
 	act("sk_karma_absorb")
-	chk("Tàn Tro Hấp Thụ: 3 stacks absorbed, 25%% max HP healed", fsm.karma.stacks == 2 and fsm.player_hp == 100 + roundi(float(fsm.player_max_hp) * 0.0833 * 3.0))
+	chk("Ash Absorption: 3 stacks absorbed, 25%% max HP healed", fsm.karma.stacks == 2 and fsm.player_hp == 100 + roundi(float(fsm.player_max_hp) * 0.0833 * 3.0))
 	fresh()
 	fsm.karma.stance = KarmaCombat.Stance.INFERNO
 	fsm.karma.stacks = 4
 	(fsm._statuses["player"] as Array).append({"type": "POISON", "damagePerTurn": 5, "duration": 3})
 	var ap_abs: int = fsm.player_ap
 	act("sk_karma_absorb")
-	chk("... in Hỏa Ngục it costs 0 AP and cleanses", fsm.player_ap == ap_abs and (fsm._statuses["player"] as Array).is_empty() and fsm.karma.stacks == 1)
+	chk("... in Inferno it costs 0 AP and cleanses", fsm.player_ap == ap_abs and (fsm._statuses["player"] as Array).is_empty() and fsm.karma.stacks == 1)
 	fresh()
 	var riposte_cost_plain: int = fsm.skill_cost(dm.get_skill("sk_karma_riposte"))
 	fsm.karma._counter_now = true
 	fsm.karma.on_turn_start(true)
-	chk("Nghịch Lân after a Counterattack: 1 AP instead of 4 (%d)" % riposte_cost_plain, riposte_cost_plain == 4 and fsm.skill_cost(dm.get_skill("sk_karma_riposte")) == 1)
+	chk("Reverse Scale Riposte after a Counterattack: 1 AP instead of 4 (%d)" % riposte_cost_plain, riposte_cost_plain == 4 and fsm.skill_cost(dm.get_skill("sk_karma_riposte")) == 1)
 	act("sk_karma_riposte")
-	chk("... engraves 3 and goes to Hỏa Ngục", fsm.karma.stacks == 3 and fsm.karma.stance == KarmaCombat.Stance.INFERNO)
+	chk("... engraves 3 and goes to Inferno", fsm.karma.stacks == 3 and fsm.karma.stance == KarmaCombat.Stance.INFERNO)
 	fresh()
 	act("sk_karma_body")
 	var ehp: int = fsm.enemy_hp
 	PlayerActionResolver.on_parry(fsm, "PARRY")
-	chk("Bất Diệt Hỏa Thân: a parry burns the enemy back and engraves 1", fsm.enemy_hp < ehp and fsm.karma.stacks == 1 and fsm.karma.stance == KarmaCombat.Stance.PURGATORY)
+	chk("Undying Flame Body: a parry burns the enemy back and engraves 1", fsm.enemy_hp < ehp and fsm.karma.stacks == 1 and fsm.karma.stance == KarmaCombat.Stance.PURGATORY)
 
-	# ---------------------------------------------------------------- Counterattack in Luyện Ngục, realm
+	# ---------------------------------------------------------------- Counterattack in Purgatory, realm
 	fresh()
 	fsm.karma.stance = KarmaCombat.Stance.PURGATORY
 	fsm.karma.stacks = 3
 	fsm.current_state = BattleFSM.State.PLAYER_COUNTERATTACK
 	PlayerActionResolver.resolve(fsm, dm.get_skill("sk_hellfire_counter"), 1)
-	chk("Counterattack in Luyện Ngục doubles the stacks (3 -> 6)", fsm.karma.stacks == 6)
+	chk("Counterattack in Purgatory doubles the stacks (3 -> 6)", fsm.karma.stacks == 6)
 	fresh()
 	act("sk_karma_realm")
-	chk("A Tu La Giới: costs 9, both stances for 3 turns, 4 stacks", fsm.karma.stance == KarmaCombat.Stance.REALM and fsm.karma.realm_turns == 3 and fsm.karma.stacks == 4 and fsm.player_ap == 0)
+	chk("Asura Realm: costs 9, both stances for 3 turns, 4 stacks", fsm.karma.stance == KarmaCombat.Stance.REALM and fsm.karma.realm_turns == 3 and fsm.karma.stacks == 4 and fsm.player_ap == 0)
 	player_turn()
 	fsm.player_ap = 9
 	act("sk_karma_guard")
@@ -243,7 +243,7 @@ func _initialize() -> void:
 	fsm.player_ap = 9
 	fsm.karma.stacks = 6
 	act("sk_karma_step")
-	chk("inside the realm U Minh Bộ does not consume the stacks", fsm.karma.stacks >= 6)
+	chk("inside the realm Netherworld Step does not consume the stacks", fsm.karma.stacks >= 6)
 	fsm.current_state = BattleFSM.State.PLAYER_COUNTERATTACK
 	var hp_c: int = fsm.enemy_hp
 	PlayerActionResolver.resolve(fsm, dm.get_skill("sk_hellfire_counter"), 1)
@@ -251,12 +251,12 @@ func _initialize() -> void:
 	fsm.current_state = BattleFSM.State.PLAYER_DECISION
 	fsm.karma.on_turn_start(true)
 	fsm.karma.on_turn_start(true)
-	chk("the realm ends after its 3 turns: back to Tàn Tro", fsm.karma.stance == KarmaCombat.Stance.ASH and fsm.karma.realm_turns == 0)
+	chk("the realm ends after its 3 turns: back to Ash", fsm.karma.stance == KarmaCombat.Stance.ASH and fsm.karma.realm_turns == 0)
 
 	# ---------------------------------------------------------------- shield refresh, new wave, cost / AP gates
 	fresh()
 	fsm.karma.stacks = 5
-	chk("Nghiệp Hỏa thins the phase-2 shield (3 layers, 5 stacks -> 2)", fsm.karma.shield_refresh(3) == 2 and fsm.karma.shield_refresh(0) == 0)
+	chk("Karma Fire thins the phase-2 shield (3 layers, 5 stacks -> 2)", fsm.karma.shield_refresh(3) == 2 and fsm.karma.shield_refresh(0) == 0)
 	fsm.karma.stance = KarmaCombat.Stance.INFERNO
 	fsm._spawn_wave(0)
 	chk("a new enemy resets the stacks on it; the stance stays on the hero", fsm.karma.stacks == 0 and fsm.karma.stance == KarmaCombat.Stance.INFERNO)
@@ -273,11 +273,11 @@ func _initialize() -> void:
 	var stm: Node = root.get_node("SkillTreeManager")
 	var refunded: Dictionary = stm.migrate("hero_hellfire_samurai")
 	chk("old tree progress is refunded (5+15 Ember, 250+700 Gold)", int(refunded.get("hellEmber", -1)) == 20 and int(refunded.get("gold", -1)) == 950 and sm.get_currency("hellEmber") == e0 + 20 and sm.get_currency("gold") == g0 + 950)
-	chk("... and the new tree starts clean with Xích Hỏa as the only free skill", stm.get_unlocked_skill_ids("hero_hellfire_samurai") == ["sk_karma_chain"] and stm.get_loadout("hero_hellfire_samurai") == ["sk_karma_chain"])
+	chk("... and the new tree starts clean with Crimson Chain Slash as the only free skill", stm.get_unlocked_skill_ids("hero_hellfire_samurai") == ["sk_karma_chain"] and stm.get_loadout("hero_hellfire_samurai") == ["sk_karma_chain"])
 	chk("migration runs once", stm.migrate("hero_hellfire_samurai").is_empty())
 	sm.add_currency("hellEmber", 200, false)
 	sm.add_currency("gold", 9000, false)
-	chk("tree order: Địa Ngục Xung Kích needs Huyết Hỏa Đao Khí first", not bool(stm.can_unlock("hero_hellfire_samurai", "n_rush")["ok"]) and stm.unlock("hero_hellfire_samurai", "n_wave") and bool(stm.can_unlock("hero_hellfire_samurai", "n_rush")["ok"]))
+	chk("tree order: Hell Rush needs Bloodfire Wave first", not bool(stm.can_unlock("hero_hellfire_samurai", "n_rush")["ok"]) and stm.unlock("hero_hellfire_samurai", "n_wave") and bool(stm.can_unlock("hero_hellfire_samurai", "n_rush")["ok"]))
 
 	# ---------------------------------------------------------------- effects wiring: karma_burn / last_blast, and the pilot skills' clips (docs/ai_specs/04)
 	fresh()
@@ -286,14 +286,14 @@ func _initialize() -> void:
 	bus.connect("karma_burn", func(st: int, dmg: int) -> void: burns.append([st, dmg]))
 	fsm.karma.stacks = 0
 	fsm.karma.burn(fsm.player_stats)
-	chk("no Nghiệp Hỏa, no burn announced", burns.is_empty())
+	chk("no Karma Fire, no burn announced", burns.is_empty())
 	fsm.karma.stacks = 4
 	var burn_dmg: int = fsm.karma.burn(fsm.player_stats)
 	chk("the burn is announced with its stacks and damage", burns.size() == 1 and int(burns[0][0]) == 4 and int(burns[0][1]) == burn_dmg and burn_dmg > 0)
 	fresh()
 	fsm.karma.stacks = 6
 	act("sk_karma_step")
-	chk("U Minh Bộ records how many stacks it blasted (the effect needs it)", int(fsm.karma.snapshot()["last_blast"]) == 6 and fsm.karma.stacks == 0)
+	chk("Netherworld Step records how many stacks it blasted (the effect needs it)", int(fsm.karma.snapshot()["last_blast"]) == 6 and fsm.karma.stacks == 0)
 	var rig: Dictionary = (JSON.parse_string(FileAccess.get_file_as_string("res://assets/sprites/units/hero_hellfire_samurai/rig/rig.json")) as Dictionary)["anims"] as Dictionary
 	for sid: String in ["sk_karma_chain", "sk_karma_rush", "sk_karma_guard", "sk_karma_step"]:
 		var sk: Dictionary = dm.call("get_skill", sid) as Dictionary
@@ -301,7 +301,7 @@ func _initialize() -> void:
 		chk("%s plays an own rig clip (%s) and an own VFX" % [sid, clip], rig.has(clip) and clip.begins_with("skill_") and KarmaVfx.has_vfx(str(sk.get("vfxId", ""))))
 	var guard_clip: Dictionary = rig["skill_guard"] as Dictionary
 	var guard_ms: int = int((dm.call("get_skill", "sk_karma_guard") as Dictionary)["windupMs"])
-	chk("Thế Thủ's clip is as long as its action (850 ms + windupMs - 600)", absf(float(guard_clip["duration"]) * 1000.0 - float(guard_ms + 250)) < 1.0)
+	chk("Purgatory Guard's clip is as long as its action (850 ms + windupMs - 600)", absf(float(guard_clip["duration"]) * 1000.0 - float(guard_ms + 250)) < 1.0)
 	var sheathed: bool = false
 	var drawn: bool = false
 	for tr: Variant in guard_clip["tracks"]:
@@ -309,7 +309,7 @@ func _initialize() -> void:
 			for key: Variant in (tr as Dictionary)["keys"]:
 				sheathed = sheathed or float((key as Array)[4]) <= 0.0
 				drawn = drawn or float((key as Array)[4]) >= 1.0
-	chk("Thế Thủ draws the katana from the scabbard and puts it back (the blade grows from nothing), drawn over the body while the fingers wipe it", sheathed and drawn and (guard_clip["z"] as Dictionary).has("blade"))
+	chk("Purgatory Guard draws the katana from the scabbard and puts it back (the blade grows from nothing), drawn over the body while the fingers wipe it", sheathed and drawn and (guard_clip["z"] as Dictionary).has("blade"))
 
 	# ---------------------------------------------------------------- the second half of the kit: clips, effects, pixelfx layers, reflect signal (docs/ai_specs/04, 05)
 	var rig2: Dictionary = (JSON.parse_string(FileAccess.get_file_as_string("res://assets/sprites/units/hero_hellfire_samurai/rig/rig.json")) as Dictionary)["anims"] as Dictionary
@@ -324,10 +324,10 @@ func _initialize() -> void:
 		var fits2: bool = dur2 <= float(sk2.get("stayMs", 850)) / 1000.0 + 0.005 if ["stay", "leap"].has(motion2) else dur2 <= act2 + 0.005
 		chk("%s: its clip fits its action (0.85 s + the blow's delay, or its stayMs on the spot)" % sid2, fits2)
 	var body2: Dictionary = dm.call("get_skill", "sk_karma_body") as Dictionary
-	chk("Bất Diệt Hỏa Thân: its clip is as long as its action (850 ms + windupMs - 600)", absf(float((rig2["skill_body"] as Dictionary)["duration"]) * 1000.0 - float(int(body2["windupMs"]) + 250)) < 1.0 and KarmaVfx.has_vfx(str(body2["vfxId"])))
+	chk("Undying Flame Body: its clip is as long as its action (850 ms + windupMs - 600)", absf(float((rig2["skill_body"] as Dictionary)["duration"]) * 1000.0 - float(int(body2["windupMs"]) + 250)) < 1.0 and KarmaVfx.has_vfx(str(body2["vfxId"])))
 	var exe: Dictionary = dm.call("get_skill", "sk_hellfire_execute") as Dictionary
 	var exe_clip: float = float((rig2[str(exe["anim"])] as Dictionary)["duration"]) * 1000.0
-	chk("Diêm La Trảm: its own clip lasts executeStayMs and the blow lands inside it", str(exe["anim"]) == "skill_execute" and str(exe.get("motion", "")) == "execute" and absf(exe_clip - float(exe["executeStayMs"])) < 1.0 and int(exe["impactMs"]) < int(exe["executeStayMs"]))
+	chk("Yama's Slash: its own clip lasts executeStayMs and the blow lands inside it", str(exe["anim"]) == "skill_execute" and str(exe.get("motion", "")) == "execute" and absf(exe_clip - float(exe["executeStayMs"])) < 1.0 and int(exe["impactMs"]) < int(exe["executeStayMs"]))
 	var layer_fx: Array[String] = []
 	for vid: String in ["vfx_karma_wave", "vfx_karma_rush", "vfx_karma_pyre", "vfx_karma_riposte", "vfx_karma_step", "vfx_karma_absorb", "vfx_karma_guard", "vfx_karma_body", "vfx_karma_mark", "vfx_karma_sever", "vfx_karma_realm", "vfx_execute"]:
 		for l: Variant in FxLayers.layers(vid):
@@ -339,10 +339,10 @@ func _initialize() -> void:
 	bus.connect("karma_reflect", func(dmg: int) -> void: reflects.append(dmg))
 	fresh()
 	var none: int = fsm.karma.on_parry(fsm)
-	chk("a parry without Bất Diệt Hỏa Thân reflects nothing and announces nothing", none == 0 and reflects.is_empty())
+	chk("a parry without Undying Flame Body reflects nothing and announces nothing", none == 0 and reflects.is_empty())
 	fsm.karma.body_turns = 2
 	var refl: int = fsm.karma.on_parry(fsm)
-	chk("a parry under Bất Diệt Hỏa Thân reflects fire and announces it with the damage", refl > 0 and reflects.size() == 1 and int(reflects[0]) == refl)
+	chk("a parry under Undying Flame Body reflects fire and announces it with the damage", refl > 0 and reflects.size() == 1 and int(reflects[0]) == refl)
 
 	print("KARMATEST pass=%d fail=%d" % [ok, bad])
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://test_save_tmp.dat"))

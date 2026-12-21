@@ -37,7 +37,7 @@ class _FearRow extends Control:   # FEAR n and a small cracked shield, centred o
 	func _draw() -> void:
 		if turns <= 0: return
 		var f: Font = UiTokens.bold_font()
-		var txt: String = "FEAR %d" % turns
+		var txt: String = Loc.t("FEAR %d") % turns
 		var w: float = f.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, FS).x + 44.0
 		var x: float = -w * 0.5
 		for pass_i: int in range(2):
@@ -180,13 +180,13 @@ func _on_passive(kind: String, value: int) -> void:
 			var bonus: float = 0.0
 			var hits: Array = fsm.active_attack.get("hits", []) as Array
 			if fsm.hit_index < hits.size(): bonus = float((hits[fsm.hit_index] as Dictionary).get("consumeMiasma", 0.0))
-			hud._spawn_floating_text("MIASMA x%d CONSUMED +%d%%" % [value, roundi(bonus * float(value) * 100.0)], hero.position + Vector2(60.0, -410.0), VIOLET, 34)
+			hud._spawn_floating_text(Loc.t("MIASMA x%d CONSUMED +%d%%") % [value, roundi(bonus * float(value) * 100.0)], hero.position + Vector2(60.0, -410.0), VIOLET, 34)
 		"nightfall_fear":
 			var f: Dictionary = VeyrathNightfall.fear(fsm)
 			hud._spawn_floating_text("FEARED", hero.position + Vector2(-20.0, -350.0), PINK, 50)
-			hud._spawn_floating_text("DMG TAKEN +%d%%  -%d AP" % [roundi(float(f.get("vuln", 0.0)) * 100.0), int(f.get("ap", 1))], hero.position + Vector2(-20.0, -306.0), PINK, 28)
+			hud._spawn_floating_text(Loc.t("DMG TAKEN +%d%%  -%d AP") % [roundi(float(f.get("vuln", 0.0)) * 100.0), int(f.get("ap", 1))], hero.position + Vector2(-20.0, -306.0), PINK, 28)
 		"nightfall_fear_ap":
-			if value > 0: get_tree().create_timer(0.9).timeout.connect(func() -> void: hud._spawn_floating_text("FEAR: -%d AP" % value, hero.position + Vector2(0.0, -300.0), PINK, 36))
+			if value > 0: get_tree().create_timer(0.9).timeout.connect(func() -> void: hud._spawn_floating_text(Loc.t("FEAR: -%d AP") % value, hero.position + Vector2(0.0, -300.0), PINK, 36))
 		"nightfall_pierce":
 			hud._spawn_floating_text("ARMOR IGNORED", hero.position + Vector2(30.0, -470.0), RED, 34)
 

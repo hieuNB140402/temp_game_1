@@ -5,7 +5,7 @@ extends "res://tools/modes/abyss_shot.gd"
 ##   board    CHALLENGE: the four variants (three locked); after a Normal clear: all open, Brutal held (its card); CHALLENGE on Normal:
 ##            the first boss walks in with its call
 ##   pick     the first boss falls: BOSS 1/3 DOWN, its share flies into the pot, the three cards; the spoils taken; the second walks in
-##   finale   the finale: Malvok as Rustbone Warlord (its call, its red tint, BOSS 3/3), struck below 60%: its Frenzy
+##   finale   the finale: Veyrath, Abyssal Reaper (its call, BOSS 3/3), struck below 50%: his phase 2
 ##   perfect  Perfect: a plain parry is a hit (NOT PERFECT!), the hits on the strip
 ##   clear    the last boss falls: RUSH CLEARED, the pot flies in, the clear card (the week's reward, the first clear's Relic, FLAWLESS)
 ##   fall     the hero falls at the second boss: the Second Wind declined, FALLEN AT BOSS 2/3 (nothing paid), TRY AGAIN
@@ -135,7 +135,7 @@ func _rs_finale(dir: String) -> void:
 	var f: int = await _frames(dir, 36, 0)
 	_snap(dir + "/finale_call.png")
 	await _wait_state(BattleFSM.State.PLAYER_DECISION)
-	fsm.enemy_hp = roundi(float(fsm.enemy_max_hp) * 0.62)   # the next blow takes it under 60%: its Frenzy
+	fsm.enemy_hp = roundi(float(fsm.enemy_max_hp) * 0.52)   # the next blow takes it under 50%: Veyrath's phase 2
 	f = await _turn(dir, _plan(), f)
 	_snap(dir + "/frenzy.png")
 	f = await _turn(dir, _plan(), f)
@@ -147,7 +147,7 @@ func _rs_perfect(dir: String) -> void:
 	await _rush_battle("PERFECT", 0)
 	await _wait_state(BattleFSM.State.PLAYER_DECISION)
 	fsm.enemy_hp = fsm.enemy_max_hp
-	fsm.active_attack = fsm.moves.shaped(fsm, _first_attack())   # the censer combo: parried, no feint to muddle the look
+	fsm.active_attack = fsm.moves.shaped(fsm, _first_attack())   # the first boss's first attack: parried, no feint to muddle the look
 	var f: int = await _frames(dir, 6, 0)
 	f = await _late_turn(dir, f, 95)   # a plain parry: under Perfect it is a hit
 	_snap(dir + "/not_perfect.png")

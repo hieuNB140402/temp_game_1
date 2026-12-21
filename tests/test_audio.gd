@@ -23,6 +23,8 @@ func _initialize() -> void:
 	var am: Node = root.get_node("AudioManager")
 	var bus: Node = root.get_node("EventBus")
 	var sm: Node = root.get_node("SaveManager")
+	var n_basic: String = str((dm.call("get_skill", "sk_hellfire_basic") as Dictionary)["name"])   # skill names come from the data, not hard-coded text
+	var n_chain: String = str((dm.call("get_skill", "sk_karma_chain") as Dictionary)["name"])
 	sm.save_path = "user://test_save_tmp.dat"; sm.reset_save()
 	# --- SfxBank resolution
 	var map: Dictionary = {"sounds": {"a": {"file": "x"}}, "defaults": {"start": "none", "impact": "sfx_hit_light", "dodge": "sfx_dodge_whoosh"}, "heroes": {"h1": {"dodge": "hero_dodge", "skills": {"s1": {"start": "a", "impact": "none"}, "s2": {"impact": ["b"]}}}}}
@@ -36,7 +38,7 @@ func _initialize() -> void:
 	chk("none and empty are silent", SfxBank.is_silent("none") and SfxBank.is_silent("") and not SfxBank.is_silent("sfx_hit_light"))
 	chk("entry lookup", (SfxBank.entry(map, "a") as Dictionary).get("file") == "x" and SfxBank.entry(map, "sfx_hit_light").is_empty())
 	# --- data
-	chk("skill name -> id", dm.get_skill_id_by_name("Song Trảm Vô Vỏ") == "sk_hellfire_basic" and dm.get_skill_id_by_name("Xích Hỏa Liên Trảm") == "sk_karma_chain" and dm.get_skill_id_by_name("nope") == "")
+	chk("skill name -> id", dm.get_skill_id_by_name(n_basic) == "sk_hellfire_basic" and dm.get_skill_id_by_name(n_chain) == "sk_karma_chain" and dm.get_skill_id_by_name("nope") == "")
 	var real: Dictionary = dm.get_audio_map()
 	chk("audio.json loaded", (real.get("heroes", {}) as Dictionary).has("hero_hellfire_samurai") and (real.get("sounds", {}) as Dictionary).has("samurai_basic_attack"))
 	# --- AudioManager with the real map
@@ -45,15 +47,15 @@ func _initialize() -> void:
 	var light: AudioStream = am._sfx_streams["sfx_hit_light"]
 	var heavy: AudioStream = am._sfx_streams["sfx_hit_heavy"]
 	sm.data["roster"]["selectedHeroId"] = "hero_hellfire_samurai"
-	_stop_all(); bus.emit_signal("player_action_started", "Song Trảm Vô Vỏ", false)
+	_stop_all(); bus.emit_signal("player_action_started", n_basic, false)
 	chk("samurai basic attack plays its own sound at the start", _playing(snd))
-	_stop_all(); bus.emit_signal("player_action_impact", "Song Trảm Vô Vỏ", 100, false)
+	_stop_all(); bus.emit_signal("player_action_impact", n_basic, 100, false)
 	chk("... and no generic hit on the impact", not _any_playing())
-	_stop_all(); bus.emit_signal("player_action_impact", "Song Trảm Vô Vỏ", 200, true)
+	_stop_all(); bus.emit_signal("player_action_impact", n_basic, 200, true)
 	chk("... a crit still adds the heavy hit", _playing(heavy))
-	_stop_all(); bus.emit_signal("player_action_started", "Xích Hỏa Liên Trảm", false)
-	chk("a samurai skill with cues plays its first sound at the start (the placeholder wind-up of Xích Hỏa Liên Trảm)", _playing((am._custom["hs_chain_wind"] as Dictionary)["stream"] as AudioStream))
-	_stop_all(); bus.emit_signal("player_action_impact", "Xích Hỏa Liên Trảm", 100, false)
+	_stop_all(); bus.emit_signal("player_action_started", n_chain, false)
+	chk("a samurai skill with cues plays its first sound at the start (the placeholder wind-up of Crimson Chain Slash)", _playing((am._custom["hs_chain_wind"] as Dictionary)["stream"] as AudioStream))
+	_stop_all(); bus.emit_signal("player_action_impact", n_chain, 100, false)
 	chk("... and keeps the default hit", _playing(light))
 	_stop_all(); bus.emit_signal("defense_resolved", "PARRY", 0)
 	chk("samurai parry still clangs", _any_playing())
@@ -62,18 +64,18 @@ func _initialize() -> void:
 	_stop_all(); bus.emit_signal("counterattack_triggered")
 	chk("counter slash", _playing(am._sfx_streams["sfx_counter_slash"]))
 	sm.data["roster"]["selectedHeroId"] = "hero_no_sounds"   # a hero with no entry in audio.json
-	_stop_all(); bus.emit_signal("player_action_started", "Song Trảm Vô Vỏ", false)
+	_stop_all(); bus.emit_signal("player_action_started", n_basic, false)
 	chk("a hero with no sounds of its own has no start sound", not _any_playing())
-	_stop_all(); bus.emit_signal("player_action_impact", "Song Trảm Vô Vỏ", 100, false)
+	_stop_all(); bus.emit_signal("player_action_impact", n_basic, 100, false)
 	chk("... and plays the default hit", _playing(light))
 	# --- mute, delay, volume
 	sm.data["roster"]["selectedHeroId"] = "hero_hellfire_samurai"
-	am.set_muted(true); _stop_all(); bus.emit_signal("player_action_started", "Song Trảm Vô Vỏ", false)
+	am.set_muted(true); _stop_all(); bus.emit_signal("player_action_started", n_basic, false)
 	chk("muted: nothing plays", not _any_playing())
 	am.set_muted(false)
 	(am._custom["samurai_basic_attack"] as Dictionary)["delay"] = 0.2
 	(am._custom["samurai_basic_attack"] as Dictionary)["volume_db"] = -6.0
-	_stop_all(); bus.emit_signal("player_action_started", "Song Trảm Vô Vỏ", false)
+	_stop_all(); bus.emit_signal("player_action_started", n_basic, false)
 	await create_timer(0.08).timeout
 	chk("delayMs: not playing yet at 80 ms", not _playing(snd))
 	await create_timer(0.25).timeout
@@ -93,7 +95,7 @@ func _initialize() -> void:
 		if ckey.begins_with("hs_"): wired += 1
 	chk("every cue's placeholder sound is loaded (48)", wired == 48)
 	var pyre_layers: Array = SfxBank.layers(real, "hero_hellfire_samurai", "sk_karma_pyre", "start")
-	chk("Thiên Hỏa Phần Thành: the plant and five pillars on one timeline", pyre_layers.size() == 6 and int((pyre_layers[5] as Dictionary)["delayMs"]) == 860)
+	chk("Heavenfire Pyre: the plant and five pillars on one timeline", pyre_layers.size() == 6 and int((pyre_layers[5] as Dictionary)["delayMs"]) == 860)
 	var hero_map: Dictionary = (real["heroes"] as Dictionary)["hero_hellfire_samurai"] as Dictionary
 	var skills_map: Dictionary = hero_map["skills"] as Dictionary
 	var saved_chain: Variant = skills_map.get("sk_karma_chain")
@@ -103,7 +105,7 @@ func _initialize() -> void:
 	for ev: String in hero_events:
 		saved_events[ev] = hero_map.get(ev)
 		hero_map[ev] = hero_events[ev]
-	_stop_all(); bus.emit_signal("player_action_started", "Xích Hỏa Liên Trảm", false)
+	_stop_all(); bus.emit_signal("player_action_started", n_chain, false)
 	chk("layers: the first sound plays at the start", _playing(light))
 	await create_timer(0.1).timeout
 	chk("layers: the second is not there yet at 100 ms", not _playing(heavy))
@@ -129,7 +131,7 @@ func _initialize() -> void:
 	_stop_all(); bus.emit_signal("karma_burn", 4, 30)
 	chk("karma: the burn at the start of the enemy turn", _playing(am._sfx_streams["sfx_cue_parryable"]))
 	_stop_all(); bus.emit_signal("karma_reflect", 120)
-	chk("karma: the reflect of Bất Diệt Hỏa Thân", _playing(am._sfx_streams["sfx_qte_perfect"]))
+	chk("karma: the reflect of Undying Flame Body", _playing(am._sfx_streams["sfx_qte_perfect"]))
 	skills_map["sk_karma_chain"] = saved_chain
 	for ev: String in hero_events:
 		hero_map[ev] = saved_events[ev]

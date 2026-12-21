@@ -48,21 +48,21 @@ func open(row: Control, b: Dictionary) -> void:
 	for c: Node in _vb.get_children(): _vb.remove_child(c); c.queue_free()
 	var i: int = int(b["index"])
 	var tr: Dictionary = b["trait"] as Dictionary
-	_vb.add_child(_line("WANTED: %s" % str(b["name"]).to_upper(), "heading", (b["color"] as Color).lightened(0.15)))
+	_vb.add_child(_line(Loc.t("WANTED: %s") % str(b["name"]).to_upper(), "heading", (b["color"] as Color).lightened(0.15)))
 	var ts: float = float(b.get("tierScale", 1.0))
 	var strength: String = "" if is_equal_approx(ts, 1.0) else " (%+d%%)" % roundi((ts - 1.0) * 100.0)
-	_vb.add_child(_line("%s  •  %s, as strong as at stage %s%s" % [str(b["tierName"]).to_upper(), str(b["baseName"]), BountyRun.level_name(), strength], "small", UiTokens.TEXT_MUTED))
+	_vb.add_child(_line(Loc.t("%s  •  %s, as strong as at stage %s%s") % [Loc.up(str(b["tierName"])), Loc.t(str(b["baseName"])), BountyRun.level_name(), strength], "small", UiTokens.TEXT_MUTED))
 	_vb.add_child(HSeparator.new())
-	_entry(str(tr.get("icon", "skull")), "Trait: " + str(tr.get("name", "")), str(tr.get("desc", "")), UiTokens.EMBER_LIGHT)
+	_entry(str(tr.get("icon", "skull")), Loc.t("Trait: %s") % Loc.t(str(tr.get("name", ""))), str(tr.get("desc", "")), UiTokens.EMBER_LIGHT)
 	for v: Variant in b["conditions"] as Array:
 		var c: Dictionary = v as Dictionary
-		_entry(str(c.get("icon", "star")), "Condition: " + str(c.get("name", "")), str(c.get("desc", "")) + ("" if c.has("rule") else "\nBreak it and the hunt fails at once."), UiTokens.TEXT)
+		_entry(str(c.get("icon", "star")), Loc.t("Condition: %s") % Loc.t(str(c.get("name", ""))), str(c.get("desc", "")) + ("" if c.has("rule") else "\n" + Loc.t("Break it and the hunt fails at once.")), UiTokens.TEXT)
 	_vb.add_child(HSeparator.new())
 	if BountyRun.is_claimed(i): _vb.add_child(_line("CLAIMED TODAY", "small", UiTokens.GOLD))
 	else:
 		_vb.add_child(_line("REWARD (ONCE TODAY)", "small", UiTokens.GOLD))
 		_vb.add_child(_line(BountyRun.reward_text(b["reward"] as Dictionary), "body", UiTokens.GOLD_LIGHT))
-	_vb.add_child(_line("All three today: %s" % BountyRun.reward_text(BountyRun.cfg().get("allClear", {}) as Dictionary), "small", UiTokens.TEXT_MUTED))
+	_vb.add_child(_line(Loc.t("All three today: %s") % BountyRun.reward_text(BountyRun.all_clear()), "small", UiTokens.TEXT_MUTED))
 	var hint: Label = _line("Release to close", "caption", UiTokens.TEXT_DIM, false)
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_vb.add_child(hint)

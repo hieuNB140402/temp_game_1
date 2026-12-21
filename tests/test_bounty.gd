@@ -88,10 +88,17 @@ func test_strength() -> void:
 	fresh_save(1, 5)
 	chk("the level is the highest stage cleared", BountyRun.level_name() == "1-5")
 	var lv: Dictionary = BountyRun.level()
-	chk("Malvok at 1-5: his strongest Elite node so far", is_equal_approx(float(BountyRun.target_node("enemy_malvok", lv)["statScale"]), 1.44) and str(BountyRun.target_node("enemy_malvok", lv)["role"]) == "ELITE")
-	chk("the Warden not met by 1-5: his first appearance", is_equal_approx(float(BountyRun.target_node("enemy_cathedral_warden", lv)["statScale"]), 1.12))
+	var fin15: Dictionary = _finale(1, 5)
+	var tn15: Dictionary = BountyRun.target_node("enemy_malvok", lv)
+	chk("Malvok at 1-5: his strongest node so far, 1-5's stronger A finale (role BOSS) over its mid Elite, with its HP and attack scales", is_equal_approx(float(tn15["statScale"]), float(fin15["statScale"])) and is_equal_approx(float(tn15["hpScale"]), float(fin15["hpScale"])) and is_equal_approx(float(tn15["atkScale"]), float(fin15["atkScale"])) and str(tn15["role"]) == "BOSS" and float(fin15["statScale"]) > float(_elite(1, 5)["statScale"]))
+	chk("Vaelor is fielded by the same nodes, so he stands as strong", JSON.stringify(BountyRun.target_node("enemy_vaelor", lv)) == JSON.stringify(BountyRun.target_node("enemy_malvok", lv)))
+	chk("Veyrath not met by 1-5: his first appearance (1-10's finale)", is_equal_approx(float(BountyRun.target_node("enemy_veyrath", lv)["statScale"]), float(_finale(1, 10)["statScale"])) and str(BountyRun.target_node("enemy_veyrath", lv)["role"]) == "BOSS")
 	fresh_save(1, 10)
-	chk("the Warden at 1-10: the strongest so far, not the last", is_equal_approx(float(BountyRun.target_node("enemy_cathedral_warden", BountyRun.level())["statScale"]), 1.33))
+	chk("Malvok at 1-10: the strongest so far (1-9's finale), not 1-10's own Elite", float(_finale(1, 9)["statScale"]) > float(_elite(1, 10)["statScale"]) and is_equal_approx(float(BountyRun.target_node("enemy_malvok", BountyRun.level())["statScale"]), float(_finale(1, 9)["statScale"])))
+	fresh_save(2, 5)
+	chk("Veyrath at 2-5: the strongest so far, not 3-5's", float(_finale(3, 5)["statScale"]) > float(_finale(2, 5)["statScale"]) and is_equal_approx(float(BountyRun.target_node("enemy_veyrath", BountyRun.level())["statScale"]), float(_finale(2, 5)["statScale"])))
+	fresh_save(1, 10)
+	chk("the targets are the A and S enemies only", (BountyRun.cfg()["targets"] as Array) == ["enemy_malvok", "enemy_vaelor", "enemy_veyrath"])
 	var tiers: Array = BountyRun.cfg()["tiers"] as Array
 	var good: bool = true
 	for b: Dictionary in BountyRun.today():
@@ -99,8 +106,14 @@ func test_strength() -> void:
 		if not is_equal_approx(float(b["statScale"]), snappedf(base * float((tiers[int(b["index"])] as Dictionary)["statScale"]), 0.01)): good = false
 	chk("each bounty: the target's strength times its tier's", good)
 	var r: Array[Dictionary] = BountyRun.today()
-	chk("rewards follow 1-10 (750 gold, 35 stones): x1, x1.5, x2 + gems", JSON.stringify(r[0]["reward"]) == JSON.stringify({"gold": 750, "upgradeStones": 35})
-		and JSON.stringify(r[1]["reward"]) == JSON.stringify({"gold": 1130, "upgradeStones": 53}) and JSON.stringify(r[2]["reward"]) == JSON.stringify({"gold": 1500, "upgradeStones": 70, "gems": 25}))
+	var rw: Dictionary = BountyRun.level().get("rewards", {}) as Dictionary   # the stage 1-10's table, times the tier's multiplier, then the modes' payout multiplier
+	var rew_ok: bool = true
+	for i: int in 3:
+		var m: float = float((tiers[i] as Dictionary)["rewardMult"])
+		var got: Dictionary = r[i]["reward"] as Dictionary
+		if int(got["gold"]) != ModePay.amount("gold", float(roundi(float(rw["gold"]) * m / 10.0) * 10)) or int(got["upgradeStones"]) != ModePay.amount("upgradeStones", float(roundi(float(rw["upgradeStones"]) * m))): rew_ok = false
+		if (i == 2) != got.has("gems") or (i == 2 and int(got["gems"]) != ModePay.amount("gems", float((tiers[2] as Dictionary)["gems"]))): rew_ok = false
+	chk("rewards follow 1-10's table: x1, x1.5, x2 (+ gems on Hard), through the payout multiplier", rew_ok and int(r[2]["reward"]["gold"]) >= int(r[1]["reward"]["gold"]) and int(r[1]["reward"]["gold"]) >= int(r[0]["reward"]["gold"]))
 	var warded: Dictionary = {}
 	for t: Variant in BountyRun.cfg()["traits"] as Array: if str((t as Dictionary)["id"]) == "bt_warded": warded = t as Dictionary
 	chk("a trait as fought: the Curse's rule, its name and icon", BountyRun.trait_of(BountyRun.cfg()["traits"][0] as Dictionary).has("effect") and not BountyRun.trait_of(warded).has("effect") and str(BountyRun.trait_of(warded)["name"]) == "Warded")
@@ -109,16 +122,18 @@ func test_strength() -> void:
 func test_claims() -> void:
 	fresh_save()
 	var g0: int = int(sm.call("get_currency", "gold")); var k0: int = int(sm.call("get_currency", "goldenKeys")); var e0: int = int(sm.call("get_currency", "gems"))
+	var rw: Array = [BountyRun.bounty(0)["reward"], BountyRun.bounty(1)["reward"], BountyRun.bounty(2)["reward"]]   # what the posters show
 	chk("all three open", BountyRun.can_start(0) and BountyRun.can_start(1) and BountyRun.can_start(2) and BountyRun.claimed_count() == 0)
 	var c1: Dictionary = BountyRun.on_clear(1)
-	chk("a claim pays its reward at once", bool(c1["first"]) and int(sm.call("get_currency", "gold")) == g0 + 1130 and (c1["bonus"] as Dictionary).is_empty())
+	chk("a claim pays its reward at once", bool(c1["first"]) and int(sm.call("get_currency", "gold")) == g0 + int(rw[1]["gold"]) and (c1["reward"] as Dictionary) == (rw[1] as Dictionary) and (c1["bonus"] as Dictionary).is_empty())
 	chk("... and shuts that bounty for the day", not BountyRun.can_start(1) and BountyRun.is_claimed(1) and BountyRun.next_open(0) == 2 and BountyRun.next_open(2) == 0)
 	var again: Dictionary = BountyRun.on_clear(1)
-	chk("a bounty pays once a day", not bool(again["first"]) and (again["reward"] as Dictionary).is_empty() and int(sm.call("get_currency", "gold")) == g0 + 1130)
+	chk("a bounty pays once a day", not bool(again["first"]) and (again["reward"] as Dictionary).is_empty() and int(sm.call("get_currency", "gold")) == g0 + int(rw[1]["gold"]))
 	BountyRun.on_clear(0)
 	var c3: Dictionary = BountyRun.on_clear(2)
-	chk("the third claim pays the all-three bonus", int((c3["bonus"] as Dictionary).get("goldenKeys", 0)) == 1 and int(sm.call("get_currency", "goldenKeys")) == k0 + 1 and bool(BountyRun.store()["bonus"]))
-	chk("today's earnings add up", int(BountyRun.earned()["gold"]) == 750 + 1130 + 1500 and int(BountyRun.earned()["gems"]) == 25 + 40 and int(sm.call("get_currency", "gems")) == e0 + 65)
+	chk("the third claim pays the all-three bonus (its Golden Key as it is, its gems through the payout multiplier)", int((c3["bonus"] as Dictionary).get("goldenKeys", 0)) == 1 and int(sm.call("get_currency", "goldenKeys")) == k0 + 1 and bool(BountyRun.store()["bonus"]) and (c3["bonus"] as Dictionary) == BountyRun.all_clear() and int(BountyRun.all_clear()["gems"]) == ModePay.amount("gems", float((BountyRun.cfg()["allClear"] as Dictionary)["gems"])))
+	var gems_paid: int = int(rw[2]["gems"]) + int(BountyRun.all_clear()["gems"])
+	chk("today's earnings add up", int(BountyRun.earned()["gold"]) == int(rw[0]["gold"]) + int(rw[1]["gold"]) + int(rw[2]["gold"]) and int(BountyRun.earned()["gems"]) == gems_paid and int(sm.call("get_currency", "gems")) == e0 + gems_paid)
 	chk("all claimed: none open", BountyRun.next_open(0) == -1 and int(BountyRun.store()["total"]) == 3)
 	fresh_save(1, 4)
 	chk("shut before 1-5", not BountyRun.can_start(0))
@@ -192,7 +207,7 @@ func test_run() -> void:
 	fsm.queue_free()
 	em.call("record_battle_clear", 500, 3, {})
 	chk("a win claims it", bool((em.get("last_clear") as Dictionary).get("first", false)) and BountyRun.is_claimed(2))
-	chk("the bag shows today's earnings", int((em.call("bag_totals") as Dictionary).get("gold", 0)) == 1500)
+	chk("the bag shows today's earnings", int((em.call("bag_totals") as Dictionary).get("gold", 0)) == int(b["reward"]["gold"]))
 	em.set("active_run", false)
 
 
@@ -221,7 +236,7 @@ func test_sheet() -> void:
 	var hs: Array = []
 	for c: Node in sh._list.get_children(): hs.append((c as Control).size.y)
 	chk("every poster has the same height", hs.max() == hs.min() and float(hs[0]) >= BountySheet.ROW_H)
-	chk("the bonus line", sh._bonus.text == "ALL THREE TODAY: +40 GEMS  •  +1 GOLDEN KEY")
+	chk("the bonus line (the amounts as paid)", sh._bonus.text == "ALL THREE TODAY: " + BountyRun.reward_text(BountyRun.all_clear()) and sh._bonus.text.ends_with("+1 SPECIAL KEY"))
 	var row: Button = sh._list.get_node("Bounty_2") as Button
 	row.button_down.emit()
 	await create_timer(SkillDeck.HOLD_SEC + 0.15).timeout
@@ -289,3 +304,17 @@ func _texts(n: Node) -> String:
 	for l: Node in n.find_children("*", "Label", true, false): t += (l as Label).text + "\n"
 	for b: Node in n.find_children("*", "Button", true, false): t += (b as Button).text + "\n"
 	return t
+
+
+## The last battle node of campaign stage ch-st, and its (first) Elite node, straight from data/stages.json.
+func _finale(ch: int, st: int) -> Dictionary:
+	var out: Dictionary = {}
+	for n: Variant in (root.get_node("DataManager").call("get_stage", ch, st) as Dictionary)["nodes"] as Array:
+		if str((n as Dictionary).get("type", "")) == "BATTLE": out = n as Dictionary
+	return out
+
+
+func _elite(ch: int, st: int) -> Dictionary:
+	for n: Variant in (root.get_node("DataManager").call("get_stage", ch, st) as Dictionary)["nodes"] as Array:
+		if str((n as Dictionary).get("role", "")) == "ELITE": return n as Dictionary
+	return {}

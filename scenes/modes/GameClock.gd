@@ -37,6 +37,6 @@ static func day_key(unix_ts: int, save: Dictionary = {}) -> String:
 ## "3D 4H", "5H 12M", "9M".
 static func span_text(secs: int) -> String:
 	var s: int = maxi(0, secs)
-	if s >= DAY: return "%dD %dH" % [s / DAY, (s % DAY) / 3600]
-	if s >= 3600: return "%dH %dM" % [s / 3600, (s % 3600) / 60]
-	return "%dM" % maxi(1, s / 60)
+	if s >= DAY: return Loc.t("%dD %dH") % [s / DAY, (s % DAY) / 3600]
+	if s >= 3600: return Loc.t("%dH %dM") % [s / 3600, (s % 3600) / 60]
+	return Loc.t("%dM") % maxi(1, s / 60)

@@ -72,7 +72,7 @@ func start_battle(hero_id: String, chapter: int, stage: int) -> void:
 
 ## One expedition node. `carry` is RunCarry.capture of the last node (empty on the first): HP, AP, statuses, buffs, stance...
 func start_expedition_node(hero_id: String, st_data: Dictionary, node_cfg: Dictionary, fx: RunEffects, carry: Dictionary = {}, used_revive: bool = false) -> void:
-	_init_combat(hero_id, st_data, [node_cfg], fx, carry, float(node_cfg.get("statScale", 1.0)) * maxf(0.1, fx.enemy_atk_mult()), used_revive)
+	_init_combat(hero_id, st_data, [node_cfg], fx, carry, float(node_cfg.get("atkScale", node_cfg.get("statScale", 1.0))) * maxf(0.1, fx.enemy_atk_mult()), used_revive)
 
 func _init_combat(hero_id: String, st_data: Dictionary, wave_list: Array, fx: RunEffects, carry: Dictionary, atk_sc: float, used_revive: bool) -> void:
 	change_state(State.BATTLE_INIT)
@@ -247,7 +247,7 @@ func _spawn_wave(idx: int) -> void:
 	var is_dict: bool = (typeof(rw) == TYPE_DICTIONARY)
 	enemy_data = _autoload("DataManager").call("get_enemy", str((rw as Dictionary).get("enemyId", "")) if is_dict else str(rw))
 	if is_dict: enemy_data = RunRules.dress(enemy_data, rw as Dictionary)   # a bounty's target, the Boss Rush finale
-	var scale: float = float((rw as Dictionary).get("statScale", 1.0)) if is_dict else 1.0
+	var scale: float = float((rw as Dictionary).get("hpScale", (rw as Dictionary).get("statScale", 1.0))) if is_dict else 1.0   # a node scales HP by hpScale and attack by atkScale, each defaulting to statScale
 	var ov_sh: int = int((rw as Dictionary).get("shieldLayers", -1)) if is_dict else -1
 	var is_boss: bool = (str((rw as Dictionary).get("role", "")) == "BOSS") if is_dict else (str(enemy_data.get("tier", "")) == "BOSS")
 	var w: Dictionary = CombatFormula.build_enemy_wave(enemy_data, scale * RunRules.enemy_hp_mult(self), ov_sh, is_boss)
@@ -286,6 +286,7 @@ func _set_player_ap(val: int) -> void:
 	player_ap = clampi(val, 0, player_max_ap); _autoload("EventBus").emit_signal("player_ap_changed", player_ap, player_max_ap)
 
 func _damage_enemy_break(amount: int) -> void:
+	if mech.break_immune > 0: return   # just after a Stagger the gauge takes nothing (data/mechanics.json stagger.immuneTurns)
 	var res: Dictionary = CombatFormula.apply_break_damage(enemy_break, enemy_max_break, amount, float(player_stats["breakDamageMult"])); enemy_break = int(res["break"])
 	if bool(res["broken"]): mech.stagger(self)
 	_autoload("EventBus").emit_signal("enemy_break_changed", enemy_break, enemy_max_break)

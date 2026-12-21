@@ -77,15 +77,16 @@ static func _label_clipped(l: Label) -> String:
 		return ""
 	var font: Font = l.get_theme_font(&"font")
 	var fs: int = l.get_theme_font_size(&"font_size")
+	var shown: String = l.atr(l.text)   # what the label draws: a plain English key is translated by the engine in Vietnamese
 	var widest: float = 0.0
-	for line: String in l.text.split("\n"):
+	for line: String in shown.split("\n"):
 		widest = maxf(widest, font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x)
 	var room: float = l.size.x
 	var sb: StyleBox = l.get_theme_stylebox(&"normal")
 	if sb != null:
 		room -= sb.get_margin(SIDE_LEFT) + sb.get_margin(SIDE_RIGHT)
 	if widest > room + TOL:
-		return "text %.0f wide in %.0f: \"%s\"" % [widest, room, l.text.left(40)]
+		return "text %.0f wide in %.0f: \"%s\"" % [widest, room, shown.left(40)]
 	return ""
 
 

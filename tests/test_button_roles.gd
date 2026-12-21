@@ -1,0 +1,409 @@
+extends SceneTree
+## Phase 4A ROLE AUDIT, part 1 (docs/ai_specs/10_redesign.md section 7): the Home hub and its popups, the Shop, the Hero tab and its gear
+## screens, the skill tree, the Relics, the Modes and Talents tabs and the mode sheets. Every Button of every screen has a role, an accent
+## or a card mark; a corner X is danger; a modal dialog has at most one primary; WATCH AD is reward; a disabled button shows its locked
+## face. The battle side is tests/test_button_roles_battle.gd; the checks live in tests/button_audit.gd.
+##   godot --headless --fixed-fps 30 --path . -s tests/test_button_roles.gd        (prints BUTTONROLES1 pass=N fail=M)
+
+const Audit = preload("res://tests/button_audit.gd")
+
+var a: Audit
+
+
+func _initialize() -> void:
+	a = Audit.new(self)
+	await a.wait(2)
+	await t_self_check()
+	await t_home()
+	await t_popups()
+	await t_shop()
+	await t_hero()
+	await t_items()
+	await t_skills()
+	await t_modes()
+	await t_sheets()
+	a.finish()
+	print("BUTTONROLES1 pass=%d fail=%d" % [a.ok, a.bad])
+	quit(1 if a.bad > 0 else 0)
+
+
+## The audit must catch what it is for: a button with no role, a corner X that is not danger, a WATCH AD that is not reward, two primaries in
+## one dialog, and a disabled button that still wears its live face.
+func t_self_check() -> void:
+	var host := Control.new()
+	root.add_child(host)
+	var vb := VBoxContainer.new()
+	host.add_child(vb)
+	var good := Button.new(); ButtonKit.assign(good, "primary"); good.text = "OK"
+	vb.add_child(good)
+	a.quiet = true
+	a.screen("self", host)
+	var clean: int = a.last_problems.size()
+	var plain := Button.new(); plain.text = "NO ROLE"
+	var x := Button.new(); ButtonKit.assign(x, "secondary"); x.text = "X"
+	var ad := Button.new(); ButtonKit.assign(ad, "primary"); ad.text = "WATCH AD"
+	var live := Button.new(); ButtonKit.assign(live, "secondary"); live.text = "LIVE"
+	live.disabled = true
+	live.add_theme_stylebox_override("disabled", ButtonKit.box("secondary", "normal"))   # a locked button that kept its live face
+	for b: Button in [plain, x, ad, live]: vb.add_child(b)
+	await a.wait(3)
+	a.screen("self", host)
+	var found: String = str(a.last_problems)
+	a.quiet = false
+	a.chk("self-check: a clean dialog has no problem", clean == 0)
+	a.chk("self-check: it catches no role, a bad X, a bad WATCH AD, two primaries and a live-looking locked button  %s" % found, a.last_problems.size() == 6 and found.contains("NO ROLE"))
+	host.queue_free()
+	await a.wait(2)
+
+
+func _popup(home: MainHome, key: String, path: String) -> Control:
+	home.call("_open_popup", key, path)
+	await a.wait(24)
+	return (home.get("_popups") as Dictionary).get(key) as Control
+
+
+func t_home() -> void:
+	a.rich_save()
+	var home: MainHome = await a.make_home()
+	a.screen("Home hub", home.home_view, false)
+	a.screen("Home top bar", home.top_bar, false)
+	a.screen("Home bottom nav", home.bottom_nav, false)
+	var prim: int = 0
+	for b: Node in home.home_view.find_children("*", "Button", true, false):
+		if Audit.role_of(b as Button) == "primary": prim += 1
+	a.chk("Home: PLAY is the one primary of the hub (%d)" % prim, prim == 1 and Audit.role_of(a.find(home.home_view, "PLAY")) == "primary")
+	a.chk("Home: the gift waiting turns DAILY reward (gold), QUESTS stays secondary", Audit.role_of(home.home_view.daily_btn) == "reward" and Audit.role_of(a.find(home.home_view, "QUESTS")) == "secondary")
+	var prev: Button = home.home_view.find_child("PrevStageBtn", true, false) as Button
+	var nxt: Button = home.home_view.find_child("NextStageBtn", true, false) as Button
+	a.chk("Home: the stage arrows are open in the middle of the list (stage 1-5 of 12 open)", not prev.disabled and not nxt.disabled)
+	var prog: Dictionary = a.sm.data["progression"]
+	prog["selectedChapter"] = 1; prog["selectedStage"] = 1
+	home.call("_refresh_hero_and_stage")
+	await a.wait(4)
+	a.chk("Home: the first stage locks the left arrow only", prev.disabled and not nxt.disabled)
+	prog["selectedChapter"] = 2; prog["selectedStage"] = 2
+	home.call("_refresh_hero_and_stage")
+	await a.wait(4)
+	a.chk("Home: the newest stage locks the right arrow only", nxt.disabled and not prev.disabled)
+	a.screen("Home hub, arrows locked", home.home_view, false)
+	a.chk("Home: the green plus of a currency chip is a deliberate accent", home.top_bar.find_child("GoldPlusBtn", true, false).has_meta(&"btn_accent"))
+	HomeModals.open(home.settings_modal)
+	await a.wait(20)
+	a.screen("Settings", home.settings_modal)
+	a.expect("Settings", home.settings_modal, "CLOSE", "secondary")
+	var first: Button = a.find(home.settings_modal, "30 FPS")
+	var second: Button = a.find(home.settings_modal, "60 FPS")
+	var picked: Button = first if bool(first.get_meta(&"btn_selected")) else second
+	var other: Button = second if picked == first else first
+	a.chk("Settings: the FPS choice picked wears the selected face, not the reward gold", bool(picked.get_meta(&"btn_selected")) and picked.get_theme_stylebox("normal") == ButtonKit.box("secondary", "selected") and not bool(other.get_meta(&"btn_selected")) and other.get_theme_stylebox("normal") == ButtonKit.box("secondary", "normal"))
+	other.pressed.emit()
+	await a.wait(4)
+	a.chk("Settings: picking the other one moves the selected face", bool(other.get_meta(&"btn_selected")) and not bool(picked.get_meta(&"btn_selected")))
+	Engine.max_fps = 0
+	HomeModals.close(home.settings_modal)
+	await a.clean()
+
+
+func t_popups() -> void:
+	a.rich_save()
+	var home: MainHome = await a.make_home()
+	var pop: Control = await _popup(home, "daily", "res://scenes/home/DailyLoginPopup.tscn")
+	a.screen("Daily login", pop)
+	a.expect("Daily login", pop, "CLAIM", "primary")   # owner 2026-12-21: CLAIM is the main button, the x2 ad stays a reward
+	a.expect("Daily login", pop, "x2", "reward")
+	a.expect("Daily login", pop, "CLOSE", "secondary")
+	(a.sm.data["dailyLogin"] as Dictionary)["lastClaimDayKey"] = str(a.sm.call("get_day_key", int(a.sm.call("get_now_unix"))))
+	pop.call("refresh")
+	await a.wait(8)
+	a.screen("Daily login, claimed (CLAIM and x2 locked)", pop)
+	pop.visible = false
+	pop = await _popup(home, "quests", "res://scenes/home/QuestsPopup.tscn")
+	a.screen("Quests", pop, false)
+	a.expect("Quests", pop, "CLOSE", "secondary")
+	a.chk("Quests: every row button (CLAIM, CLAIMED, LOCKED) is reward", pop.find_children("*", "Button", true, false).filter(func(b: Node) -> bool: return (b as Button).text in ["CLAIM", "CLAIMED", "LOCKED"] and Audit.role_of(b as Button) != "reward").is_empty())
+	a.per_card("Quests", pop.find_children("*", "PanelContainer", true, false).filter(func(n: Node) -> bool: return (n as PanelContainer).theme_type_variation == "Card"))
+	pop.visible = false
+	pop = await _popup(home, "afk", "res://scenes/home/AFKChestPopup.tscn")
+	a.screen("AFK chest", pop)
+	a.expect("AFK chest", pop, "CLAIM", "primary")
+	a.expect("AFK chest", pop, "watch ad", "reward")
+	a.expect("AFK chest", pop, "CLOSE", "secondary")
+	(a.sm.data["afkRewards"] as Dictionary)["lastClaimTimestamp"] = int(a.sm.call("get_now_unix"))
+	pop.call("refresh")
+	await a.wait(8)
+	a.screen("AFK chest, empty (CLAIM locked)", pop)
+	pop.visible = false
+	home.call("_open_boost", "gold")
+	await a.wait(24)
+	var boost: Control = (home.get("_popups") as Dictionary).get("boost") as Control
+	a.screen("Ad boost (the plus dialog)", boost)
+	a.expect("Ad boost", boost, "WATCH AD", "reward")
+	a.expect("Ad boost", boost, "CLOSE", "secondary")
+	var claims: Dictionary = {}
+	for o: Dictionary in Economy.daily_ad_offers(): claims[str(o["id"])] = int(o["limitPerDay"])
+	var ms: Dictionary = a.sm.data["adMilestones"]
+	ms["dailyDayKey"] = str(a.sm.call("get_day_key", int(a.sm.call("get_now_unix")))); ms["dailyShopClaims"] = claims
+	boost.call("refresh")
+	await a.wait(8)
+	a.screen("Ad boost, no ads left (WATCH AD locked)", boost)
+	a.chk("Ad boost: its own hand dimming is gone, the kit dims the content once", ButtonKit.is_dimmed(a.find(boost, "NO ADS LEFT")))
+	boost.visible = false
+	var orphan: Control = (load("res://scenes/home/AdRewardsPopup.tscn") as PackedScene).instantiate() as Control
+	home.popup_host.add_child(orphan)
+	await a.wait(24)
+	a.screen("Ad rewards (the screen only tests open)", orphan)
+	await a.clean()
+
+
+func t_shop() -> void:
+	a.rich_save()
+	var home: MainHome = await a.make_home("SHOP")
+	var tab: ShopLootboxTab = home.shop_tab_host.get_child(0) as ShopLootboxTab
+	a.screen("Shop tab (rich)", tab, false)
+	a.per_card("Shop chest cards", tab.find_children("*", "ShopChestCard", true, false))
+	var key_btn: Button = tab.find_child("Pay_standardKeys", true, false) as Button
+	var cur_btn: Button = tab.find_child("Pay_gold", true, false) as Button
+	a.chk("Shop: the A chest key OPEN is primary, paying with Gold (the fallback) secondary", Audit.role_of(key_btn) == "primary" and Audit.role_of(cur_btn) == "secondary")
+	a.chk("Shop: the S chest buttons are special (violet) and its fallback secondary", Audit.role_of(tab.find_child("Pay_goldenKeys", true, false) as Button) == "special" and Audit.role_of(tab.find_child("Pay_gems", true, false) as Button) == "secondary")
+	a.chk("Shop: the chest FREE ad is reward", Audit.role_of(tab.find_child("ChestAdBtn", true, false) as Button) == "reward")
+	var buy: Button = tab.find_child("BuyBtn_hero_hellfire_samurai", true, false) as Button
+	a.chk("Shop: BUY is primary", buy != null and Audit.role_of(buy) == "primary")
+	a.chk("Shop: every weekly tier button is reward (locked or open)", tab.find_children("WeeklyBtn_*", "Button", true, false).filter(func(b: Node) -> bool: return Audit.role_of(b as Button) != "reward").is_empty())
+	a.chk("Shop: a locked weekly tier shows the locked reward face", a._locked_ok(tab.find_children("WeeklyBtn_*", "Button", true, false).filter(func(b: Node) -> bool: return (b as Button).disabled)[0] as Button))
+	home.queue_free()
+	await a.wait(4)
+	a.rich_save()
+	var cur: Dictionary = a.sm.data["currencies"]
+	cur["gold"] = 40; cur["gems"] = 5; cur["standardKeys"] = 0; cur["goldenKeys"] = 0
+	home = await a.make_home("SHOP")
+	tab = home.shop_tab_host.get_child(0) as ShopLootboxTab
+	a.screen("Shop tab (poor: every price locked)", tab, false)
+	a.mon.set("simulate_offline", true)
+	tab.refresh()
+	await a.wait(8)
+	a.screen("Shop tab (offline: every ad locked)", tab, false)
+	await a.clean()
+
+
+func t_hero() -> void:
+	a.rich_save()
+	var home: MainHome = await a.make_home("HERO")
+	var tab: HeroGearTab = home.hero_tab_host.get_child(0) as HeroGearTab
+	a.screen("Hero tab", tab, false)
+	a.expect("Hero tab", tab, "UPGRADE", "reward")
+	a.expect("Hero tab", tab, "MERGE", "primary")
+	a.chk("Hero tab: the chip picked is the selected face, a bag cell is a card", tab.find_child("Chip_ALL", true, false).get_theme_stylebox("normal") == ButtonKit.box("secondary", "selected"))
+	tab.call("_on_avatar", "hero_hellfire_samurai")
+	await a.wait(14)
+	a.screen("Hero tab, the locked Samurai on show (UNLOCK locked for lack of Gems)", tab, false)
+	a.expect("Hero tab", tab, "UNLOCK", "primary")
+	a.expect("Hero tab", tab, "FREE TRIAL", "reward")
+	a.chk("Hero tab: the avatar of the hero on show is the selected face even when locked", tab.find_child("Avatar_hero_hellfire_samurai", true, false).get_theme_stylebox("normal") == ButtonKit.box("secondary", "selected"))
+	a.sm.data["currencies"]["gems"] = 3000
+	a.bus.emit_signal("currencies_updated", a.sm.call("get_currencies"))
+	tab.refresh()
+	await a.wait(8)
+	a.mon.set("simulate_offline", true)
+	tab.refresh()
+	await a.wait(8)
+	a.screen("Hero tab, offline (the trial ad locked)", tab, false)
+	await a.clean()
+
+
+func _dialog(tab: HeroGearTab, cls: String) -> Node:
+	return a.last_of(GearInfo.popup_host(tab), cls)
+
+
+func t_items() -> void:
+	a.rich_save({"samurai_wears": true})
+	var home: MainHome = await a.make_home("HERO")
+	var tab: HeroGearTab = home.hero_tab_host.get_child(0) as HeroGearTab
+	for case: Array in [["haori_a", "EQUIP", "primary"], ["cleaver", "UNEQUIP", "secondary"], ["loop", "TAKE FROM", "primary"]]:
+		tab.call("_open_item", a.ids[str(case[0])])
+		await a.wait(22)
+		var d: Node = _dialog(tab, "ItemDialog")
+		a.screen("Item dialog (%s)" % str(case[1]), d)
+		a.expect("Item dialog", d, "UPGRADE", "reward")
+		a.expect("Item dialog", d, "CLOSE", "secondary")
+		if str(case[1]) == "TAKE FROM": a.expect("Item dialog", d, "TAKE FROM", str(case[2]))
+		else: a.expect_exact("Item dialog", d, str(case[1]), str(case[2]))
+		d.call("close")
+		await a.wait(6)
+	tab.call("_open_upgrade", a.ids["katana_c"])
+	await a.wait(22)
+	var up: Node = _dialog(tab, "UpgradeScreen")
+	a.screen("Upgrade screen", up)
+	a.chk("Upgrade screen: the corner X is danger", Audit.role_of(up.find_child("CloseBtn", true, false) as Button) == "danger")
+	a.expect("Upgrade screen", up, "UPGRADE", "reward")
+	up.call("_select", a.ids["haori_s"])
+	await a.wait(10)
+	a.screen("Upgrade screen, short of stones (UPGRADE locked, the relief ad up)", up)
+	a.expect("Upgrade screen", up, "Watch ad", "reward")
+	a.chk("Upgrade screen: UPGRADE is locked and shows the locked reward face", (up.find_child("UpgradeBtn", true, false) as Button).disabled and ButtonKit.is_dimmed(up.find_child("UpgradeBtn", true, false) as Button))
+	up.call("_select", a.ids["maxed"])
+	await a.wait(10)
+	a.screen("Upgrade screen, maxed", up)
+	up.call("close")
+	await a.wait(6)
+	tab.call("_open_merge")
+	await a.wait(22)
+	var mg: Node = _dialog(tab, "MergeScreen")
+	a.screen("Merge screen", mg)
+	a.chk("Merge screen: the corner X is danger", Audit.role_of(mg.find_child("CloseBtn", true, false) as Button) == "danger")
+	a.expect("Merge screen", mg, "MERGE", "primary")
+	mg.call("close")
+	await a.wait(6)
+	tab.call("_on_stats_pressed")
+	await a.wait(22)
+	var st: Node = _dialog(tab, "StatsDialog")
+	a.screen("Stats dialog", st)
+	a.expect("Stats dialog", st, "CLOSE", "secondary")
+	st.call("close")
+	await a.clean()
+
+
+func _tree(home: MainHome) -> Node:
+	home.call("_open_skill_tree")
+	await a.wait(18)
+	return a.last_of(home.popup_host, "SkillTreePopup")
+
+
+func _pick(pop: Node, node_id: String) -> void:
+	pop.set("_sel", node_id)
+	pop.call("_refresh")
+	await a.wait(8)
+
+
+func t_skills() -> void:
+	a.rich_save()
+	var home: MainHome = await a.make_home()
+	var pop: Node = await _tree(home)
+	a.screen("Skill tree (nothing picked)", pop)
+	a.chk("Skill tree: the corner X is danger", Audit.role_of(a.find_x(pop)) == "danger")
+	await _pick(pop, "n_pierce")
+	a.screen("Skill tree: a skill ready to unlock", pop)
+	a.expect_exact("Skill tree", pop, "UNLOCK", "primary")
+	await _pick(pop, "n_shieldslam")
+	a.screen("Skill tree: a skill locked (UNLOCK locked, it shows why)", pop)
+	await _pick(pop, "n_ram")
+	a.screen("Skill tree: an equipped skill", pop)
+	a.expect_exact("Skill tree", pop, "UNEQUIP", "secondary")
+	root.get_node("SkillTreeManager").call("toggle_equip", "hero_aldric_veyr", "sk_aldric_ram")
+	await _pick(pop, "n_ram")
+	a.screen("Skill tree: an unequipped skill", pop)
+	a.expect_exact("Skill tree", pop, "EQUIP", "primary")
+	pop.call("_on_close")
+	await a.wait(6)
+	a.rich_save()
+	home.queue_free()
+	await a.wait(4)
+	home = await a.make_home("HERO")
+	var tab: HeroGearTab = home.hero_tab_host.get_child(0) as HeroGearTab
+	tab.open_relic_slot(0)
+	await a.wait(22)
+	var rp: Node = _dialog(tab, "RelicPopup")
+	a.screen("Relic popup", rp, false)
+	a.chk("Relic popup: the corner X is danger", Audit.role_of(a.find_x(rp)) == "danger")
+	a.per_card("Relic popup", rp.find_children("*", "PanelContainer", true, false).filter(func(n: Node) -> bool: return (n as PanelContainer).theme_type_variation == "Card"))
+	a.expect("Relic popup", rp, "TAKE OUT", "secondary")
+	a.expect("Relic popup", rp, "MOVE HERE", "primary")
+	a.expect("Relic popup", rp, "UPGRADE", "reward")
+	rp.call("_on_close")
+	await a.clean()
+
+
+func t_modes() -> void:
+	a.rich_save({"all_cleared": true})
+	var home: MainHome = await a.make_home("MODES")
+	a.screen("Modes tab (every mode open)", home.modes_view, false)
+	a.per_card("Modes tab", home.modes_view.find_children("*", "InfoCard", true, false))
+	a.chk("Modes tab: every card button is primary when it can start", home.modes_view.find_children("*", "InfoCard", true, false).all(func(c: Node) -> bool: return Audit.role_of((c as InfoCard).button) in ["primary", "reward"]))
+	var tr: Dictionary = TreasureRun.store()
+	tr["ads"] = 0; tr["used"] = int(TreasureRun.cfg().get("mapsPerDay", 1))   # the day's maps are used, the ad map is not
+	home.modes_view.refresh()
+	await a.wait(6)
+	a.chk("Modes tab: +1 MAP [AD] on the Treasure card is reward", Audit.role_of(home.modes_view.treasure_card.button) == "reward")
+	a.screen("Modes tab (a Treasure map to win with an ad)", home.modes_view, false)
+	a.sm.reset_save()
+	home.queue_free()
+	await a.wait(4)
+	home = await a.make_home("MODES")
+	a.screen("Modes tab (all locked)", home.modes_view, false)
+	a.chk("Modes tab: a locked mode shows the locked primary face and dims its content", home.modes_view.abyss_card.button.disabled and ButtonKit.is_dimmed(home.modes_view.abyss_card.button) and home.modes_view.abyss_card.button.get_theme_stylebox("disabled") == ButtonKit.box("primary", "locked"))
+	home.queue_free()
+	await a.wait(4)
+	a.rich_save()
+	home = await a.make_home("TALENTS")
+	a.screen("Talents tab", home.talents_view, false)
+	a.chk("Talents tab: SKILL TREE OPEN and TEMPER BLADE are both primary (a spend, like BUY)", Audit.role_of(home.talents_view._tree_card.button) == "primary" and Audit.role_of(home.talents_view._temper_card.button) == "primary")
+	a.sm.data["currencies"]["gold"] = 100
+	home.talents_view.refresh()
+	await a.wait(8)
+	a.screen("Talents tab, poor (TEMPER BLADE locked)", home.talents_view, false)
+	await a.clean()
+
+
+func _sheet(home: MainHome, cls: String, opener: Callable) -> Node:
+	opener.call()
+	await a.wait(26)
+	return a.last_of(home.popup_host, cls)
+
+
+func t_sheets() -> void:
+	a.rich_save({"all_cleared": true})
+	var home: MainHome = await a.make_home("MODES")
+	var modes: ModesTab = home.modes_view
+	var sh: Node = await _sheet(home, "BountySheet", modes.open_bounty)
+	a.screen("Bounty sheet", sh, false)
+	a.chk("Bounty sheet: the corner X is danger", Audit.role_of(a.find_x(sh)) == "danger")
+	a.expect("Bounty sheet", sh, "FIGHT", "primary")
+	sh.call("_on_close")
+	await a.wait(6)
+	sh = await _sheet(home, "BossRushSheet", modes.open_bossrush)
+	a.screen("Boss Rush sheet", sh, false)
+	a.chk("Boss Rush sheet: the corner X is danger", Audit.role_of(a.find_x(sh)) == "danger")
+	a.expect("Boss Rush sheet", sh, "CHALLENGE", "primary")
+	var st: Dictionary = BossRushRun.store()
+	(st["first"] as Array).append("NORMAL"); (st["claimed"] as Array).append("NORMAL"); (st["best"] as Dictionary)["NORMAL"] = 4
+	sh.call("_on_close")
+	await a.wait(6)
+	modes.refresh()
+	sh = await _sheet(home, "BossRushSheet", modes.open_bossrush)
+	a.screen("Boss Rush sheet, a week claimed (that CHALLENGE is the plain secondary)", sh, false)
+	a.chk("Boss Rush sheet: a claimed week keeps a secondary CHALLENGE, an open one stays primary", Audit.role_of(sh.find_child("RushGo_NORMAL", true, false) as Button) == "secondary")
+	sh.call("_on_close")
+	await a.wait(6)
+	sh = await _sheet(home, "TrialSheet", modes.open_trial)
+	a.screen("Trial sheet", sh, false)
+	a.chk("Trial sheet: the corner X is danger", Audit.role_of(a.find_x(sh)) == "danger")
+	a.expect("Trial sheet", sh, "FIGHT", "primary")
+	sh.call("_on_close")
+	await a.wait(6)
+	var trial: Dictionary = TrialRun.store()
+	trial["losses"] = TrialRun.tries_left() + int(trial["losses"])   # no tries left: FIGHT locks and +1 TRY [WATCH AD] shows
+	modes.refresh()
+	sh = await _sheet(home, "TrialSheet", modes.open_trial)
+	a.screen("Trial sheet, no tries left", sh, false)
+	a.expect("Trial sheet", sh, "TRY", "reward")
+	sh.call("_on_close")
+	await a.wait(6)
+	modes.call("_on_treasure")
+	await a.wait(26)
+	sh = a.last_of(home.popup_host, "TreasureSheet")
+	a.screen("Treasure sheet", sh)
+	a.chk("Treasure sheet: the corner X is danger", Audit.role_of(a.find_x(sh)) == "danger")
+	a.expect("Treasure sheet", sh, "START HUNT", "primary")
+	sh.call("_on_close" if sh.has_method("_on_close") else "queue_free")
+	await a.wait(6)
+	home.queue_free()
+	await a.wait(4)
+	a.rich_save()
+	home = await a.make_home()
+	home.call("_open_cursed_picker")
+	await a.wait(24)
+	sh = a.last_of(home.popup_host, "CursedPicker")
+	a.screen("Cursed picker", sh)
+	a.chk("Cursed picker: the corner X is danger", Audit.role_of(a.find_x(sh)) == "danger")
+	a.expect("Cursed picker", sh, "PICK A CURSE", "special")
+	sh.call("_on_close")
+	await a.clean()

@@ -41,13 +41,13 @@ func _build_shell() -> void:
 	var head := HBoxContainer.new()
 	vb.add_child(head)
 	var title := Label.new()
-	title.text = "RELICS — SLOT %d" % (slot + 1)
+	title.text = Loc.t("RELICS — SLOT %d") % (slot + 1)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	UiTokens.style(title, "heading", UiTokens.GOLD_LIGHT)
 	head.add_child(title)
 	var close_btn := Button.new()
 	close_btn.text = "X"; close_btn.custom_minimum_size = Vector2(96, 96)
-	close_btn.add_theme_font_size_override("font_size", 28); close_btn.theme_type_variation = "BtnDanger"
+	close_btn.add_theme_font_size_override("font_size", 28); ButtonKit.assign(close_btn, "danger")
 	close_btn.pressed.connect(_on_close)
 	head.add_child(close_btn)
 	var wallet := HBoxContainer.new()
@@ -70,7 +70,7 @@ func _build_shell() -> void:
 
 func _refresh() -> void:
 	var sm: Node = get_tree().root.get_node("SaveManager")
-	_wallet.text = "%d stones   ·   %d gold" % [int(sm.call("get_currency", "upgradeStones")), int(sm.call("get_currency", "gold"))]
+	_wallet.text = Loc.t("%d stones   ·   %d gold") % [int(sm.call("get_currency", "upgradeStones")), int(sm.call("get_currency", "gold"))]
 	for c: Node in _list.get_children(): c.queue_free()
 	var owned: Array[Dictionary] = []
 	var missing: Array[Dictionary] = []
@@ -99,18 +99,18 @@ func _card(d: Dictionary) -> PanelContainer:
 	hb.add_child(body)
 	var rarity: String = str(d.get("rarity", "COMMON"))
 	var name_lbl := Label.new()
-	name_lbl.text = "%s   %s" % [str(d.get("name", "")), ("Lv.%d/%d" % [lvl, RelicVault.max_level()]) if lvl > 0 else "NOT FOUND"]
+	name_lbl.text = "%s   %s" % [Loc.t(str(d.get("name", ""))), ("Lv.%d/%d" % [lvl, RelicVault.max_level()]) if lvl > 0 else Loc.t("NOT FOUND")]
 	UiTokens.style(name_lbl, "body", RelicRow.RARITY_COL.get(rarity, UiTokens.TEXT) as Color)
 	body.add_child(name_lbl)
 	var where: String = ""
 	var at: int = eq.find(id)
-	if at >= 0: where = "  ·  IN SLOT %d" % (at + 1)
+	if at >= 0: where = Loc.t("  ·  IN SLOT %d") % (at + 1)
 	var sub := Label.new()
-	sub.text = rarity + where
+	sub.text = Loc.t(rarity) + where
 	UiTokens.style(sub, "caption", UiTokens.TEXT_MUTED)
 	body.add_child(sub)
 	var desc := Label.new()
-	desc.text = RelicVault.describe(id, maxi(1, lvl)) if lvl > 0 else RelicVault.describe(id, 1) + "\nFound on Elites, Bosses and in the Abyss."
+	desc.text = RelicVault.describe(id, maxi(1, lvl)) if lvl > 0 else RelicVault.describe(id, 1) + "\n" + Loc.t("Found on Elites, Bosses and in the Abyss.")
 	desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	UiTokens.style(desc, "small", UiTokens.TEXT)
 	body.add_child(desc)
@@ -126,24 +126,24 @@ func _card(d: Dictionary) -> PanelContainer:
 		btns.add_theme_constant_override("separation", 10)
 		body.add_child(btns)
 		var in_this: bool = at == slot
-		btns.add_child(_btn("TAKE OUT" if in_this else ("MOVE HERE" if at >= 0 else "EQUIP"), "BtnPrimary", false, func() -> void:
+		btns.add_child(_btn("TAKE OUT" if in_this else ("MOVE HERE" if at >= 0 else "EQUIP"), "secondary" if in_this else "primary", false, func() -> void:
 			if in_this: RelicVault.unequip(hero_id, slot)
 			else: RelicVault.equip(hero_id, id, slot)
 			_refresh()))
 		var sm: Node = get_tree().root.get_node("SaveManager")
 		var short: bool = int(sm.call("get_currency", "upgradeStones")) < int(cost["upgradeStones"]) or int(sm.call("get_currency", "gold")) < int(cost["gold"])
-		btns.add_child(_btn("MAXED" if bool(cost["maxed"]) else "UPGRADE  %d stones · %d gold" % [int(cost["upgradeStones"]), int(cost["gold"])], "BtnGold", bool(cost["maxed"]) or short, func() -> void:
+		btns.add_child(_btn("MAXED" if bool(cost["maxed"]) else Loc.t("UPGRADE  %d stones · %d gold") % [int(cost["upgradeStones"]), int(cost["gold"])], "reward", bool(cost["maxed"]) or short, func() -> void:
 			if bool(RelicVault.upgrade(id).get("upgraded", false)): _refresh()))
 	return card
 
 
-func _btn(text: String, kind: String, off: bool, on_press: Callable) -> Button:
+func _btn(text: String, role: String, off: bool, on_press: Callable) -> Button:
 	var b := Button.new()
 	b.text = text
-	b.custom_minimum_size = Vector2(0, 84)
+	b.custom_minimum_size = Vector2(0, 96)
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	b.add_theme_font_size_override("font_size", 22)
-	b.theme_type_variation = kind
+	ButtonKit.assign(b, role)
 	b.focus_mode = Control.FOCUS_NONE
 	b.disabled = off
 	b.pressed.connect(on_press)

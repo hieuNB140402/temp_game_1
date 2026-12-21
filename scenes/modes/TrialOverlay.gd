@@ -7,7 +7,6 @@ extends RefCounted
 const Builder = preload("res://scenes/battle/ExpeditionModalBuilder.gd")
 const ThemeHelper = preload("res://scenes/battle/BattleThemeHelper.gd")
 const STEEL := Color("7fd0e8")
-const GOLD := Color(1.0, 0.84, 0.32)
 
 
 static func _on(ov: ExpeditionOverlay) -> bool:
@@ -20,8 +19,8 @@ static func announce(ov: ExpeditionOverlay) -> void:
 	if not _on(ov): return
 	var f: int = int(ov._em().get("stage"))
 	var lines: Array[String] = []
-	for r: Dictionary in TrialRun.effects(f): lines.append("%s: %s" % [str(r.get("name", "")).to_upper(), str(r.get("desc", ""))])
-	AbyssOverlay.toast(ov, "TRIAL FLOOR %d" % f, "\n".join(lines), STEEL)
+	for r: Dictionary in TrialRun.effects(f): lines.append("%s: %s" % [Loc.up(str(r.get("name", ""))), Loc.t(str(r.get("desc", "")))])
+	AbyssOverlay.toast(ov, Loc.t("TRIAL FLOOR %d") % f, "\n".join(lines), STEEL)
 	seal(ov)
 
 
@@ -50,7 +49,7 @@ static func seal(ov: ExpeditionOverlay) -> void:
 
 ## "TRIAL: NO SKILLS + IRON HIDE" beside the big floor number (the tries are on the result and fall cards).
 static func strip_text(em: Node) -> String:
-	return "TRIAL: %s" % TrialRun.rule_names(int(em.get("stage"))).to_upper()
+	return Loc.t("TRIAL: %s") % TrialRun.rule_names(int(em.get("stage"))).to_upper()
 
 
 ## A floor is won (`before`: what the tower paid this week before it): the reward flies into the bag, then the result.
@@ -58,7 +57,7 @@ static func on_won(ov: ExpeditionOverlay, before: Dictionary) -> void:
 	var lc: Dictionary = ov._em().get("last_clear") as Dictionary
 	var f: int = int(lc.get("floor", ov._em().get("stage")))
 	var rew: Dictionary = lc.get("reward", {}) as Dictionary
-	if ov._hud != null: ThemeHelper.set_banner(ov._hud.get("state_banner_bg"), ov._hud.get("state_banner"), "FLOOR %d CLEARED" % f, Color(1.0, 0.88, 0.5), Color(0.78, 0.58, 0.24), true)
+	if ov._hud != null: ThemeHelper.set_banner(ov._hud.get("state_banner_bg"), ov._hud.get("state_banner"), Loc.t("FLOOR %d CLEARED") % f, Color(1.0, 0.88, 0.5), Color(0.78, 0.58, 0.24), true)
 	ov._fly_loot(before, ov._em().call("bag_totals"), 0, [rew["relicId"]] if rew.has("relicId") else [])
 	ov.get_tree().create_timer(1.2).timeout.connect(func() -> void: _result(ov, f, bool(lc.get("first", false)), rew))
 
@@ -66,12 +65,12 @@ static func on_won(ov: ExpeditionOverlay, before: Dictionary) -> void:
 static func _result(ov: ExpeditionOverlay, f: int, first: bool, rew: Dictionary) -> void:
 	ov._clear_buttons(); ov._backdrop.visible = true; ov._sheet.dismiss()
 	var top: bool = f >= TrialRun.floors()
-	ov._title_lbl.text = "TOWER CONQUERED!" if top and first else "TRIAL FLOOR %d CLEARED" % f
-	ov._sub_lbl.text = "%s\n%s\nTries left this week: %d" % ["First clear this week:" if first else "Replay:", TrialRun.reward_text(rew), TrialRun.tries_left()]
+	ov._title_lbl.text = "TOWER CONQUERED!" if top and first else Loc.t("TRIAL FLOOR %d CLEARED") % f
+	ov._sub_lbl.text = Loc.t("%s\n%s\nTries left this week: %d") % [Loc.t("First clear this week:") if first else Loc.t("Replay:"), TrialRun.reward_text(rew), TrialRun.tries_left()]
 	if not top:
 		var nf: int = f + 1
-		Builder.add_choice_btn(ov._btn_box, "NEXT: FLOOR %d\n%s" % [nf, TrialRun.rule_names(nf)], STEEL, 112.0, not TrialRun.can_start(nf), func() -> void: _start(ov, nf))
-	Builder.add_choice_btn(ov._btn_box, "RETURN HOME", GOLD, 96.0, false, func() -> void: ov._hud.call("_on_home_pressed"))
+		Builder.add_choice_btn(ov._btn_box, Loc.t("NEXT: FLOOR %d\n%s") % [nf, TrialRun.rule_names(nf)], "primary", 112.0, not TrialRun.can_start(nf), func() -> void: _start(ov, nf))
+	Builder.add_choice_btn(ov._btn_box, "RETURN HOME", "secondary", 96.0, false, func() -> void: ov._hud.call("_on_home_pressed"))
 
 
 ## A floor is lost (the try is gone): retry, one more try for an ad when none is left, or Home.
@@ -79,14 +78,14 @@ static func on_fall(ov: ExpeditionOverlay) -> void:
 	var f: int = int(ov._em().get("stage"))
 	var left: int = TrialRun.tries_left()
 	ov._clear_buttons(); ov._backdrop.visible = true; ov._sheet.dismiss()
-	ov._title_lbl.text = "FALLEN ON TRIAL FLOOR %d" % f
-	var more: String = "" if left > 0 else ("\nWatch an ad for one more try (%d left this week)." % TrialRun.ads_left() if TrialRun.ad_available() else "\nNo tries left: the tower resets in %s." % TrialRun.reset_text())
-	ov._sub_lbl.text = "%s\nTries left this week: %d%s" % [TrialRun.rule_names(f), maxi(0, left), more]
-	if left > 0: Builder.add_choice_btn(ov._btn_box, "RETRY FLOOR %d" % f, STEEL, 104.0, false, func() -> void: _start(ov, f))
+	ov._title_lbl.text = Loc.t("FALLEN ON TRIAL FLOOR %d") % f
+	var more: String = "" if left > 0 else ("\n" + Loc.t("Watch an ad for one more try (%d left this week).") % TrialRun.ads_left() if TrialRun.ad_available() else "\n" + Loc.t("No tries left: the tower resets in %s.") % TrialRun.reset_text())
+	ov._sub_lbl.text = Loc.t("%s\nTries left this week: %d%s") % [TrialRun.rule_names(f), maxi(0, left), more]
+	if left > 0: Builder.add_choice_btn(ov._btn_box, Loc.t("RETRY FLOOR %d") % f, "primary", 104.0, false, func() -> void: _start(ov, f))
 	elif TrialRun.ad_available():
 		var online: bool = ov._is_online()
-		Builder.add_choice_btn(ov._btn_box, "+1 TRY [WATCH AD]" if online else "+1 TRY (OFFLINE)", GOLD, 104.0, not online, func() -> void: ov._request_ad("trial_retry"))
-	Builder.add_choice_btn(ov._btn_box, "RETURN HOME", Color(0.75, 0.38, 0.42), 96.0, false, func() -> void: ov._hud.call("_on_home_pressed"))
+		Builder.add_choice_btn(ov._btn_box, "+1 TRY [WATCH AD]" if online else "+1 TRY (OFFLINE)", "reward", 104.0, not online, func() -> void: ov._request_ad("trial_retry"))
+	Builder.add_choice_btn(ov._btn_box, "RETURN HOME", "secondary", 96.0, false, func() -> void: ov._hud.call("_on_home_pressed"))
 
 
 ## Floor `f` starts in place (full HP, a new enemy walks in).

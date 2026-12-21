@@ -1,6 +1,6 @@
 extends SceneTree
 ## Headless tests for the Cursed Expedition (17.3): CursedRun (who may play it, picks, the extra loot, the stage marks and their
-## gems), ExpeditionManager's Cursed stage run, the victory rewards and their commit, the battle lines, the Home button and the
+## gems), ExpeditionManager's Cursed stage run, the victory rewards and their commit, the battle lines, the Home tab and the
 ## Curse sheet.
 ##   godot --headless --path . -s tests/test_cursed.gd        (prints CURSEDTEST pass=N fail=M)
 var ok: int = 0
@@ -53,7 +53,8 @@ func test_marks() -> void:
 	var s13: Dictionary = dm.call("get_stage", 1, 3)
 	chk("no mark yet", CursedRun.mark(1, 3) == 0)
 	chk("fewer than 3 Curses pay no mark gems", CursedRun.mark_gems(s13, 2) == 0)
-	chk("3 Curses pay the stage's first-clear gems (35)", CursedRun.mark_gems(s13, 3) == 35)
+	var fc13: float = float((s13["rewards"] as Dictionary)["firstClearGems"]) * float(CursedRun.cfg()["fullMarkGemsMult"])
+	chk("3 Curses pay the stage's first-clear gems (x fullMarkGemsMult), through the modes' payout multiplier", CursedRun.mark_gems(s13, 3) == ModePay.amount("gems", fc13) and CursedRun.mark_gems(s13, 3) > 0)
 	chk("record: a new best", CursedRun.record("1:3", 2) and CursedRun.mark(1, 3) == 2)
 	chk("record: a lower count changes nothing", not CursedRun.record("1:3", 1) and CursedRun.mark(1, 3) == 2)
 	chk("record: 3 is the full mark", CursedRun.record("1:3", 3) and CursedRun.mark(1, 3) == 3)
@@ -65,7 +66,7 @@ func test_run() -> void:
 	em.call("start_stage_expedition", 1, 3, ["cu_wrath", "cu_iron_hide", "cu_hastened"])
 	var bl: Dictionary = em.get("bonus_loot")
 	chk("a Cursed stage run holds its 3 Curses", (em.get("curses") as Array).size() == 3 and str(em.get("mode")) == "STAGE")
-	chk("the bag knows the extra, the count and the mark gems", is_equal_approx(float(bl.get("cursePct", 0)), 0.6) and int(bl.get("curseCount", 0)) == 3 and int(bl.get("markGems", 0)) == 35)
+	chk("the bag knows the extra, the count and the mark gems", is_equal_approx(float(bl.get("cursePct", 0)), 0.6) and int(bl.get("curseCount", 0)) == 3 and int(bl.get("markGems", 0)) == CursedRun.mark_gems(dm.call("get_stage", 1, 3), 3))
 	var fx: RunEffects = em.call("run_effects")
 	chk("the fight gets the Curses (ATK x1.2)", is_equal_approx(fx.enemy_atk_mult(), 1.2))
 	chk("... and the HP rule (x1.25)", is_equal_approx(fx.product("enemyHpMult"), 1.25))
@@ -89,12 +90,14 @@ func test_rewards() -> void:
 	var plain: Dictionary = CombatFormula.compute_victory_rewards(s13, cleared, false, {})
 	var bonus: Dictionary = {"gold": 40, "upgradeStones": 4, "cursePct": 0.6, "curseCount": 3, "markGems": 35}
 	var cur: Dictionary = CombatFormula.compute_victory_rewards(s13, cleared, false, bonus)
-	chk("gold: (210 + 40) x 1.6 = 400", int(cur["gold"]) == 400)
-	chk("stones: (9 + 4) x 1.6 = 21", int(cur["upgradeStones"]) == 21)
+	var g13: int = int((s13["rewards"] as Dictionary)["gold"])   # the stage gold is data (the economy sim retunes it)
+	var st13: int = int((s13["rewards"] as Dictionary)["upgradeStones"])
+	chk("gold: (stage gold + 40) x 1.6", int(cur["gold"]) == roundi(float(g13 + 40) * 1.6))
+	chk("stones: (stage stones + 4) x 1.6", int(cur["upgradeStones"]) == roundi(float(st13 + 4) * 1.6))
 	chk("Hell Ember grows too", int(cur["hellEmber"]) == roundi(float(plain["hellEmber"]) * 1.6))
 	chk("gems: the mark gems join (stage gems 0)", int(cur["gems"]) == int(plain["gems"]) + 35)
 	var dbl: Dictionary = CombatFormula.compute_victory_rewards(s13, cleared, true, bonus)
-	chk("x2 loot doubles the cursed gold, not the mark gems", int(dbl["gold"]) == 800 and int(dbl["gems"]) == int(plain["gems"]) * 2 + 35)
+	chk("x2 loot doubles the cursed gold, not the mark gems", int(dbl["gold"]) == roundi(float(g13 + 40) * 1.6) * 2 and int(dbl["gems"]) == int(plain["gems"]) * 2 + 35)
 	var gems0: int = int(sm.call("get_currency", "gems"))
 	var rew: Dictionary = CombatFormula.commit_victory_to_save(sm, s13, false, bonus)
 	chk("commit pays the mark gems", int(sm.call("get_currency", "gems")) == gems0 + int(rew["gems"]) and int(rew["gems"]) >= 35)
@@ -123,10 +126,14 @@ func test_home() -> void:
 	await process_frame
 	var play: Button = hv.get_node("PlayBtn")
 	var cursed: Button = hv.get_node("CursedBtn")
+	var banner: Control = hv.get("_banner")
 	hv.set_stage("1-11 Nowhere", false, "NONE", 0, false)
-	chk("no CURSED button on a stage not cleared; PLAY full width", not cursed.visible and is_equal_approx(play.size.x, 800.0))
+	var play_at: Rect2 = play.get_rect()
+	chk("no CURSED tab on a stage not cleared", not cursed.visible)
 	hv.set_stage("1-3 Bone Yard", false, "NONE", CursedRun.mark(1, 3), CursedRun.available(1, 3))
-	chk("CURSED beside PLAY on a cleared stage", cursed.visible and play.size.x < 800.0 and cursed.position.x >= play.position.x + play.size.x)
+	chk("the CURSED tab shows on a cleared stage and moves nothing", cursed.visible and play.get_rect() == play_at)
+	chk("... it hangs under the banner, above PLAY, centred", cursed.position.y < banner.position.y + banner.size.y and cursed.position.y + cursed.size.y <= play.position.y
+		and is_equal_approx(cursed.get_rect().get_center().x, banner.get_rect().get_center().x))
 	var tags: HBoxContainer = hv.get("_tags")
 	var txt: String = ""
 	for c: Node in tags.get_children(): if c is Label: txt += (c as Label).text

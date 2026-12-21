@@ -1,8 +1,8 @@
 extends SceneTree
 ## Headless tests for the Gargoyle, Crypt Sentinel (data/enemies.json "enemy_gargoyle", approved 2026-12-20): a normal enemy from the
 ## owner's 64x64 kit at the hero's x1.5. His data (stats, two attacks, multipliers, every hit parryable and dodgeable, each hit's clip in
-## his rig with a hit time, the kit's states), his place (every NORMAL node of the campaign draws its old enemy or him, the modes'
-## NORMAL pools list him, a 1-1 expedition meets him about half the time) and real enemy turns (the thrust lands, the combo's two hits
+## his rig with a hit time, the kit's states), his place (since the 2026-12-21 redesign every NORMAL node of the campaign draws one of the
+## three B enemies, him, the Kobold Mage or the Spearman; the modes' NORMAL pools list the same three; a 1-1 expedition meets him about a third of the time) and real enemy turns (the thrust lands, the combo's two hits
 ## land, a parry and a dodge each take a hit away).
 ##   godot --headless --path . -s tests/test_gargoyle.gd        (prints GARGTEST pass=N fail=M)
 var ok: int = 0
@@ -108,19 +108,19 @@ func test_placement() -> void:
 			if str(nd.get("role", "")) != "NORMAL": continue
 			normal += 1
 			var pool: Array = nd.get("enemyPool", []) as Array
-			if pool.size() == 2 and str(pool[0]) == str(nd.get("enemyId", "")) and str(pool[1]) == "enemy_gargoyle": pooled += 1
-	chk("every normal node draws its own enemy or the Gargoyle (%d of %d)" % [pooled, normal], normal > 0 and pooled == normal)
+			if pool == ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman"] and pool.has(str(nd.get("enemyId", ""))): pooled += 1
+	chk("every normal node draws one of the three B enemies, the Gargoyle among them (%d of %d)" % [pooled, normal], normal > 0 and pooled == normal)
 	var modes: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/modes.json")) as Dictionary
 	var lists: Array = [modes["trial"]["pools"]["NORMAL"], modes["abyss"]["pools"]["NORMAL"]]
 	for t: Variant in modes["treasure"]["tiers"]: lists.append((t as Dictionary)["pools"]["NORMAL"])
-	chk("the modes' normal pools list him", lists.all(func(l: Variant) -> bool: return (l as Array).has("enemy_gargoyle")))
+	chk("the modes' normal pools list him (the three B enemies)", lists.all(func(l: Variant) -> bool: return (l as Array) == ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman"]))
 	var em: Node = root.get_node("ExpeditionManager")
 	var seen: int = 0
 	for i: int in range(60):
 		em.call("start_stage_expedition", 1, 1)
 		if str(((em.get("nodes") as Array)[0] as Dictionary).get("enemyId", "")) == "enemy_gargoyle": seen += 1
 	em.set("active_run", false)
-	chk("1-1's first node meets him about half the time (%d / 60)" % seen, seen >= 15 and seen <= 45)
+	chk("1-1's first node meets him about a third of the time (%d / 60)" % seen, seen >= 6 and seen <= 36)
 
 
 func test_turns() -> void:

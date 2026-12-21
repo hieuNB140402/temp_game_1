@@ -19,6 +19,7 @@ class BarFx extends Control:
 	var flash: float = 0.0         # 0..1 white pulse over the filled part
 	var gaining: bool = false      # a heal tween is moving bar.value
 	var ticks: int = 0             # tick marks every 1/ticks of the bar (0: none)
+	var inset: float = 2.0         # the bar's rim: the segments are drawn inside it
 	var _tw: Tween
 
 	func _ready() -> void:
@@ -30,6 +31,8 @@ class BarFx extends Control:
 	func _fit() -> void:
 		position = Vector2.ZERO
 		size = bar.size
+		var fs: ChamferBox = bar.get_theme_stylebox("fill") as ChamferBox
+		inset = fs.inset if fs != null else 2.0
 
 	func _process(_delta: float) -> void:
 		queue_redraw()
@@ -39,10 +42,10 @@ class BarFx extends Control:
 
 	## Ratios a..b as a rectangle inside the 2 px border (a mirrored bar fills from the right).
 	func _seg(a: float, b: float) -> Rect2:
-		var w: float = size.x - 4.0
+		var w: float = size.x - inset * 2.0
 		var lo: float = minf(a, b)
 		var hi: float = maxf(a, b)
-		return Rect2(2.0 + (w * (1.0 - hi) if mirror else w * lo), 2.0, w * (hi - lo), size.y - 4.0)
+		return Rect2(inset + (w * (1.0 - hi) if mirror else w * lo), inset, w * (hi - lo), size.y - inset * 2.0)
 
 	func _draw() -> void:
 		if bar == null or size.x < 8.0:

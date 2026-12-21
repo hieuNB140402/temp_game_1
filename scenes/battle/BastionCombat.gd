@@ -190,7 +190,7 @@ func incoming(res: Dictionary, hp_before: int) -> Dictionary:
 func on_defense(fsm: BattleFSM, outcome: String) -> void:
 	if outcome in ["PARRY", "PERFECT_PARRY"]: parried_last = true
 	if counter_turns <= 0 or fsm.enemy_hp <= 0 or not outcome in ["HIT", "PARRY", "PERFECT_PARRY"]: return
-	var sk: Dictionary = boost({"id": "bastion_counter", "name": "Phan Don", "damageMultiplier": float(cfg.get("counterMult", 0.7)), "hits": 1})
+	var sk: Dictionary = boost({"id": "bastion_counter", "name": "Bastion Counter", "damageMultiplier": float(cfg.get("counterMult", 0.7)), "hits": 1})
 	var res: Dictionary = CombatFormula.resolve_skill_hit(fsm.player_stats, sk, fsm.enemy_data, fsm.enemy_hp, fsm.enemy_max_hp, fsm.enemy_phase,
 		bool(fsm._stunned["enemy"]), fsm.force_crit_override, fsm.enemy_shield, fsm._enemy_p2_ratio)
 	fsm.enemy_hp = int(res["hp"])
@@ -225,16 +225,16 @@ func on_player_turn(fsm: BattleFSM) -> void:
 ## For the HUD: [[label, kind], ...] under the enemy and under Aldric.
 func enemy_chips(fsm: BattleFSM) -> Array:
 	var out: Array = []
-	if has("ARMOR_BREAK"): out.append(["ARMOR BREAK %d" % int(debuffs["ARMOR_BREAK"]), "ARMOR_BREAK"])
+	if has("ARMOR_BREAK"): out.append([Loc.t("ARMOR BREAK %d") % int(debuffs["ARMOR_BREAK"]), "ARMOR_BREAK"])
 	var bl: int = bleed_stacks(fsm)
-	if bl > 0: out.append(["BLEED x%d" % bl, "BLEED"])
-	if has("WEAK"): out.append(["WEAK %d" % int(debuffs["WEAK"]), "WEAK"])
+	if bl > 0: out.append([Loc.t("BLEED x%d") % bl, "BLEED"])
+	if has("WEAK"): out.append([Loc.t("WEAK %d") % int(debuffs["WEAK"]), "WEAK"])
 	return out
 
 
 func hero_chips() -> Array:
 	var out: Array = []
-	if shield > 0: out.append(["SHIELD %d" % shield, "SHIELD"])
+	if shield > 0: out.append([Loc.t("SHIELD %d") % shield, "SHIELD"])
 	if atk_turns > 0: out.append(["ATK +%d%% %d" % [roundi(atk_up * 100.0), atk_turns], "ATK_UP"])
-	if counter_turns > 0: out.append(["COUNTER %d" % counter_turns, "COUNTER"])
+	if counter_turns > 0: out.append([Loc.t("COUNTER %d") % counter_turns, "COUNTER"])
 	return out

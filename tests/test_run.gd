@@ -2,6 +2,8 @@ extends SceneTree
 ## Phase 3 (state and flow): run effects (Blessings, contract, mutators as data), the hero's state carried across expedition
 ## nodes, and the one-step reward after a won node (loot into the bag, Blessing cards, next node, one summary at the end).
 ##   godot --headless --path . -s tests/test_run.gd        (prints RUNTEST pass=N fail=M)
+## Phase 2 (2026-12-21): the 12 small Blessings (none heals, a Max HP one gives room not HP), one pick a fight (no TAKE 2), Gilded Hand's gold, and
+## the Ashen Crossroads numbers (Campfire 10%, Bonfire 20% + 3 AP, Altar 20%, Merchant 80 Gold + 2 AP).
 var ok: int = 0
 var bad: int = 0
 
@@ -33,6 +35,20 @@ func _bare_fsm(hero: String, ch: int, st: int) -> BattleFSM:
 	return f
 
 
+## One parry (`outcome`) in a fresh fight with the given blessings held: [AP gained, HP change].
+func _parry_gain(dm: Node, ids: Array, outcome: String) -> Array:
+	var f: BattleFSM = _bare_fsm("hero_hellfire_samurai", 1, 1)
+	var held: Array = []
+	for id: Variant in ids: held.append(dm.get_blessing(str(id)))
+	f.run_fx = RunEffects.build(held, {}, "NONE")
+	f.player_hp = 50
+	f.player_ap = 2
+	PlayerActionResolver.on_parry(f, outcome)
+	var out: Array = [f.player_ap - 2, f.player_hp - 50]
+	f.queue_free()
+	return out
+
+
 func _initialize() -> void:
 	await process_frame
 	await process_frame
@@ -46,12 +62,25 @@ func _initialize() -> void:
 	var fx: RunEffects = RunEffects.build([dm.get_blessing("bl_iron_resolve"), dm.get_blessing("bl_keen_reflex"), dm.get_blessing("bl_iron_resolve")],
 		{"id": "c", "parryPenaltyMs": 30, "enemyAtkMult": 1.4}, "NONE")
 	var m: Dictionary = fx.mods()
-	chk("bonuses sum: two Ashen Edge = +36% attack", is_equal_approx(float(m["atkPct"]), 0.36))
-	chk("parry window: +25 blessing - 30 contract = -5 (an int)", typeof(m["parryWindowMs"]) == TYPE_INT and int(m["parryWindowMs"]) == -5)
+	chk("bonuses sum: two Ashen Edge = +10% attack", is_equal_approx(float(m["atkPct"]), 0.10))
+	chk("parry window: +8 blessing - 30 contract = -22 (an int)", typeof(m["parryWindowMs"]) == TYPE_INT and int(m["parryWindowMs"]) == -22)
 	chk("the contract's enemy attack multiplier", is_equal_approx(fx.enemy_atk_mult(), 1.4))
 	chk("sources are tagged", fx.effects.size() == 4 and str(fx.effects[3]["source"]) == "CONTRACT")
 	chk("Poison Miasma is a data mutator", not (dm.get_mutator("POISON_MIASMA") as Dictionary).is_empty() and (dm.get_mutator("NONE") as Dictionary).is_empty())
 	chk("no blessing carries the old parry stat keys", dm.get_all_blessings().all(func(b: Dictionary) -> bool: return not (b["bonuses"] as Dictionary).has("parryHealPct") and not (b["bonuses"] as Dictionary).has("parryBonusAp")))
+
+	# ---------------------------------------------------------------- the 12 blessings: small, none heals
+	var bls: Array[Dictionary] = dm.get_all_blessings()
+	chk("12 blessings, 4 of each rarity", bls.size() == 12 and ["COMMON", "RARE", "EPIC"].all(func(r: String) -> bool: return bls.filter(func(b: Dictionary) -> bool: return str(b["rarity"]) == r).size() == 4))
+	chk("Blood Chalice, Sanctified Guard, Vampiric Covenant, Aegis of Cinders are gone", ["bl_crimson_thirst", "bl_ember_parry", "bl_undying_covenant", "bl_infernal_aegis"].all(func(id: String) -> bool: return (dm.get_blessing(id) as Dictionary).is_empty()))
+	chk("no blessing drains, heals or lifesteals (no lifestealRatio bonus, no healMaxHpPct trigger)", bls.all(func(b: Dictionary) -> bool: return not (b["bonuses"] as Dictionary).has("lifestealRatio") and (b.get("triggers", []) as Array).all(func(t: Dictionary) -> bool: return not t.has("healMaxHpPct") and not t.has("loseMaxHpPct"))))
+	var small: Dictionary = {"atkPct": 0.15, "defPct": 0.15, "maxHpPct": 0.15, "critRate": 0.15, "critDamage": 0.15, "goldPct": 0.15, "breakMult": 0.15, "parryWindowMs": 20}
+	chk("every bonus is small (at most 15%, 20 ms of Parry window)", bls.all(func(b: Dictionary) -> bool: return (b["bonuses"] as Dictionary).keys().all(func(k: String) -> bool: return small.has(k) and float((b["bonuses"] as Dictionary)[k]) <= float(small[k]) + 0.0001)))
+	chk("a rarity is a step up: the Attack blessings are +5% COMMON, +12% EPIC", is_equal_approx(float(dm.get_blessing("bl_iron_resolve")["bonuses"]["atkPct"]), 0.05) and is_equal_approx(float(dm.get_blessing("bl_eclipse_sovereign")["bonuses"]["atkPct"]), 0.12))
+	var st_mods: Dictionary = RunEffects.build([dm.get_blessing("bl_stone_heart"), dm.get_blessing("bl_gilded_hand")], {}, "NONE").mods()
+	chk("Stoneheart +8% Max HP and Gilded Hand +8% Gold are plain bonuses", is_equal_approx(float(st_mods["maxHpPct"]), 0.08) and is_equal_approx(float(st_mods["goldPct"]), 0.08))
+	var plain: Dictionary = {"maxHp": 1000, "attack": 100, "defense": 50, "critRate": 0.1, "critDamage": 1.5, "parryWindowMs": 200, "breakDamageMult": 1.0}
+	chk("Stoneheart gives the bar more room (1000 -> 1080)", int(CombatFormula.apply_blessing_modifiers(plain, st_mods)["maxHp"]) == 1080)
 
 	# ---------------------------------------------------------------- run effects: triggers (mutator)
 	var f: BattleFSM = _bare_fsm("hero_hellfire_samurai", 2, 1)   # a Poison Miasma stage
@@ -76,15 +105,14 @@ func _initialize() -> void:
 	f.queue_free()
 
 	# ---------------------------------------------------------------- run effects: triggers (blessings)
-	f = _bare_fsm("hero_hellfire_samurai", 1, 1)
-	var bl_fx: RunEffects = RunEffects.build([dm.get_blessing("bl_infernal_aegis")], {}, "NONE")
-	f.run_fx = bl_fx
-	f.player_hp = 50
-	f.player_ap = 2
-	PlayerActionResolver.on_parry(f, "PARRY")
-	chk("Infernal Aegis: parry heals 8% Max HP", f.player_hp == mini(f.player_max_hp, 50 + maxi(1, roundi(float(f.player_max_hp) * 0.08))))
-	chk("Infernal Aegis: parry +1 base AP, the stance's bonus, +1 blessing AP", f.player_ap == 2 + 1 + f.karma.parry_ap_bonus() + 1)
-	f.queue_free()
+	var base_plain: Array = _parry_gain(dm, [], "PARRY")   # [AP gained, HP change] of one parry with the blessings given (a fresh fight each)
+	var base_perfect: Array = _parry_gain(dm, [], "PERFECT_PARRY")
+	chk("Pulse Conduit: a plain parry gives no extra AP", int(_parry_gain(dm, ["bl_surging_spirit"], "PARRY")[0]) == int(base_plain[0]))
+	chk("Pulse Conduit: a PERFECT parry gives +1 AP", int(_parry_gain(dm, ["bl_surging_spirit"], "PERFECT_PARRY")[0]) == int(base_perfect[0]) + 1)
+	chk("Spirit Surge: every parry gives +1 AP (plain and perfect)", int(_parry_gain(dm, ["bl_spirit_surge"], "PARRY")[0]) == int(base_plain[0]) + 1 and int(_parry_gain(dm, ["bl_spirit_surge"], "PERFECT_PARRY")[0]) == int(base_perfect[0]) + 1)
+	chk("Spirit Surge + Pulse Conduit: a perfect parry gives +2 AP", int(_parry_gain(dm, ["bl_spirit_surge", "bl_surging_spirit"], "PERFECT_PARRY")[0]) == int(base_perfect[0]) + 2)
+	chk("Spirit Surge: +6 ms Parry window", int(RunEffects.build([dm.get_blessing("bl_spirit_surge")], {}, "NONE").mods()["parryWindowMs"]) == 6)
+	chk("no blessing heals on a parry (HP after a perfect parry is the HP before)", bls.all(func(b: Dictionary) -> bool: return int(_parry_gain(dm, [str(b["id"])], "PERFECT_PARRY")[1]) == int(base_perfect[1])))
 
 	# ---------------------------------------------------------------- carry across nodes
 	em.call("start_stage_expedition", 1, 3)   # N, N, E, ELITE, R, BOSS
@@ -94,7 +122,7 @@ func _initialize() -> void:
 	root.add_child(f)
 	f.start_expedition_node("hero_hellfire_samurai", em.get("stage_data"), em.call("get_current_node"), em.call("run_effects"), em.call("carry_for_next_node"), false)
 	var k: KarmaCombat = f.karma
-	chk("first node starts fresh (full HP, Tàn Tro)", f.player_hp == f.player_max_hp and k.stance == KarmaCombat.Stance.ASH)
+	chk("first node starts fresh (full HP, Ash)", f.player_hp == f.player_max_hp and k.stance == KarmaCombat.Stance.ASH)
 	var base_atk: int = int(f.player_stats["attack"])
 	SkillEffects.on_cast({"id": "test_buff", "selfBuff": {"turns": 3, "atkPct": 0.2}}, f.player_stats, f._buffs, f._statuses["player"])
 	var buffed_atk: int = int(f.player_stats["attack"])
@@ -110,11 +138,11 @@ func _initialize() -> void:
 	f.start_expedition_node("hero_hellfire_samurai", em.get("stage_data"), em.call("get_current_node"), em.call("run_effects"), em.call("carry_for_next_node"), false)
 	k = f.karma
 	# the next node opens with the hero's next turn, so everything counts down once, as in any turn: the bleed bites (-7),
-	# the buff 3 -> 2 turns, the shield 2 -> 1, the realm 2 -> 1, Bất Diệt 3 -> 2
+	# the buff 3 -> 2 turns, the shield 2 -> 1, the realm 2 -> 1, Undying Flame 3 -> 2
 	chk("HP and AP carry (the bleed ticks once at the turn start)", f.player_hp == 61 - 7 and f.player_ap == 7)
 	chk("the buff carries with its turns and its attack", f._buffs.size() == 1 and int((f._buffs[0] as Dictionary)["turns"]) == 2 and int(f.player_stats["attack"]) == buffed_atk and buffed_atk > base_atk)
 	chk("statuses on the hero carry with their turns", (f._statuses["player"] as Array).size() == 1 and int((f._statuses["player"][0] as Dictionary)["duration"]) == 1)
-	chk("stance, shield, realm and Bất Diệt carry", k.stance == KarmaCombat.Stance.PURGATORY and k.shield == 2 and k.shield_turns == 1 and k.realm_turns == 1 and k.body_turns == 2)
+	chk("stance, shield, realm and Undying Flame carry", k.stance == KarmaCombat.Stance.PURGATORY and k.shield == 2 and k.shield_turns == 1 and k.realm_turns == 1 and k.body_turns == 2)
 	chk("what was on the old enemy is gone", k.stacks == 0 and k.mark_turns == 0 and k.brittle_turns == 0 and (f._statuses["enemy"] as Array).is_empty())
 	# the buff is not counted twice: carrying again keeps the same attack
 	em.call("record_battle_clear", f.player_hp, f.player_ap, RunCarry.capture(f))
@@ -122,12 +150,66 @@ func _initialize() -> void:
 	em.call("advance_to_next_node")   # ELITE
 	f.start_expedition_node("hero_hellfire_samurai", em.get("stage_data"), em.call("get_current_node"), em.call("run_effects"), em.call("carry_for_next_node"), false)
 	chk("a carried buff is applied once, not stacked", int(f.player_stats["attack"]) == buffed_atk and f._buffs.size() == 1)
-	chk("the bag: 2 of 4 battles' share of the stage loot", (em.call("bag_totals") as Dictionary)["gold"] == roundi(210.0 * 0.5))
+	chk("the bag: 2 of 4 battles' share of the stage loot", (em.call("bag_totals") as Dictionary)["gold"] == roundi(float((em.get("stage_data")["rewards"] as Dictionary)["gold"]) * 0.5))
 	em.call("record_battle_clear", f.player_hp, f.player_ap, RunCarry.capture(f))
-	chk("an elite's +4 stones and Hell Ember go into the bag", int((em.get("bonus_loot") as Dictionary)["upgradeStones"]) == 4 and int((em.get("bonus_loot") as Dictionary).get("hellEmber", 0)) > 0)
+	chk("an elite's stones (data) and Hell Ember go into the bag", int((em.get("bonus_loot") as Dictionary)["upgradeStones"]) == Economy.elite_stones() and int((em.get("bonus_loot") as Dictionary).get("hellEmber", 0)) > 0)
 	em.call("start_stage_expedition", 1, 3)
 	chk("a new run drops the carry and the bag", (em.call("carry_for_next_node") as Dictionary).is_empty() and int((em.call("bag_totals") as Dictionary)["gold"]) == 0)
 	f.queue_free()
+
+	# ---------------------------------------------------------------- Gilded Hand: +8% Gold on the battles won after the pick (a stage run)
+	em.call("start_stage_expedition", 1, 3)
+	var stage_gold: float = float(((em.get("stage_data") as Dictionary)["rewards"] as Dictionary)["gold"])
+	var shares: float = float(em.call("battle_node_count"))
+	em.call("record_battle_clear", 100, 3, {})
+	chk("no Gilded Hand: a cleared battle adds nothing to the bag's bonus gold", int((em.get("bonus_loot") as Dictionary)["gold"]) == 0)
+	em.call("add_blessing", "bl_gilded_hand")
+	em.call("record_battle_clear", 100, 3, {})
+	chk("Gilded Hand: the next battle adds 8%% of its gold share (%d)" % int((em.get("bonus_loot") as Dictionary)["gold"]), int((em.get("bonus_loot") as Dictionary)["gold"]) == roundi(stage_gold * 0.08 / shares) and roundi(stage_gold * 0.08 / shares) > 0)
+	em.call("add_blessing", "bl_gilded_hand")
+	em.set("bonus_loot", {"gold": 0, "upgradeStones": 0, "standardKeys": 0})
+	em.call("record_battle_clear", 100, 3, {})
+	chk("two Gilded Hands: 16% of the share", int((em.get("bonus_loot") as Dictionary)["gold"]) == roundi(stage_gold * 0.16 / shares))
+	em.call("start_abyss", 1)
+	var seen: Dictionary = {}
+	for bl: Variant in em.call("roll_blessing_choices", 12, "COMMON"): seen[str((bl as Dictionary)["id"])] = true
+	chk("the Abyss (no gold bonus there) never offers Gilded Hand, the other 11 blessings stay", not seen.has("bl_gilded_hand") and seen.size() == 11)
+	em.call("start_stage_expedition", 1, 3)
+	var seen2: Dictionary = {}
+	for bl: Variant in em.call("roll_blessing_choices", 12, "COMMON"): seen2[str((bl as Dictionary)["id"])] = true
+	chk("a stage run offers all 12", seen2.size() == 12)
+
+	# ---------------------------------------------------------------- the Ashen Crossroads and the pre-boss sanctuary: no healing of note
+	var cx: Dictionary = dm.get_expedition_crossroads()
+	chk("the numbers are data: Campfire 10%, Bonfire 20% + 3 AP, Altar 20% of current HP, Merchant 80 Gold + 2 AP", is_equal_approx(float(cx["campfireHealPct"]), 0.10) and is_equal_approx(float(cx["bonfireHealPct"]), 0.20) and int(cx["bonfireAp"]) == 3 and is_equal_approx(float(cx["altarHpCostPct"]), 0.20) and int(cx["merchantGold"]) == 80 and int(cx["merchantAp"]) == 2)
+	var labels: Array = []
+	for ch: Variant in (dm.get_expedition_events()[0] as Dictionary)["choices"] as Array: labels.append(str((ch as Dictionary)["label"]))
+	chk("the event's labels say the same", labels == ["Campfire Rest (+10% Max HP)", "Sacred Bonfire [AD] (+20% HP, +3 AP)", "Cursed Altar (-20% HP -> EPIC Blessing)", "Merchant (80 Gold -> RARE Blessing + 2 AP)"])
+	em.set("persistent_hp", 100); em.set("persistent_ap", 2)
+	var camp: Dictionary = em.call("apply_campfire", 400, 10, false)
+	chk("Campfire: +10% Max HP (100 -> 140), no AP", int(camp["hp"]) == 140 and int(camp["ap"]) == 2 and int(em.get("persistent_hp")) == 140)
+	var fire: Dictionary = em.call("apply_campfire", 400, 10, true)
+	chk("Sacred Bonfire: +20% Max HP (140 -> 220) and +3 AP (2 -> 5), no full heal", int(fire["hp"]) == 220 and int(fire["ap"]) == 5)
+	em.set("persistent_hp", 390); em.set("persistent_ap", 9)
+	fire = em.call("apply_campfire", 400, 10, true)
+	chk("... never past Max HP or Max AP", int(fire["hp"]) == 400 and int(fire["ap"]) == 10)
+	em.set("persistent_hp", -1); em.set("persistent_ap", -1)
+	camp = em.call("apply_campfire", 400, 10, false)
+	chk("a run with no HP carried yet starts from full: the Campfire changes nothing", int(camp["hp"]) == 400)
+	em.set("persistent_hp", 300)
+	var n_bl: int = (em.get("active_blessings") as Array).size()
+	var alt: Dictionary = em.call("apply_cursed_altar", 400)
+	chk("Cursed Altar: -20% of current HP (300 -> 240) for an EPIC Blessing", int(alt["hp"]) == 240 and str((alt["blessing"] as Dictionary)["rarity"]) == "EPIC" and (em.get("active_blessings") as Array).size() == n_bl + 1)
+	em.set("persistent_hp", 1)
+	chk("... never below 1 HP", int((em.call("apply_cursed_altar", 400) as Dictionary)["hp"]) == 1)
+	var gold_now: int = int(sm.call("get_currency", "gold"))
+	if gold_now > 0: sm.call("spend_currency", "gold", gold_now)
+	em.set("persistent_ap", 2); n_bl = (em.get("active_blessings") as Array).size()
+	chk("Merchant: without 80 Gold nothing is sold", not bool((em.call("apply_merchant", 10) as Dictionary)["bought"]) and (em.get("active_blessings") as Array).size() == n_bl and int(em.get("persistent_ap")) == 2)
+	sm.call("add_currency", "gold", 100)
+	var mer: Dictionary = em.call("apply_merchant", 10)
+	chk("Merchant: 80 Gold buys a RARE (or better) Blessing and +2 AP", bool(mer["bought"]) and int(sm.call("get_currency", "gold")) == 20 and int(mer["ap"]) == 4 and str((mer["blessing"] as Dictionary)["rarity"]) in ["RARE", "EPIC"] and (em.get("active_blessings") as Array).size() == n_bl + 1)
+	em.call("start_stage_expedition", 1, 3)
 
 	# ---------------------------------------------------------------- the reward step in the real battle scene
 	sm.data["roster"]["selectedHeroId"] = "hero_hellfire_samurai"
@@ -158,37 +240,61 @@ func _initialize() -> void:
 	for n: Node in sheet.find_children("Bless_*", "Button", true, false):
 		cards.append(n as Button)
 	chk("three cards, each a big touch target", cards.size() == 3 and cards.all(func(b: Button) -> bool: return b.size.y >= 300.0))
+	chk("one pick a fight: the title asks for one", (sheet.get("_title") as Label).text == "CHOOSE A BLESSING")
 	await _wait(0.6)
 	var bag: Dictionary = ov.get("_bag")
 	chk("the bag shows the node's share once the loot lands", (bag["gold"] as Label).text == str(int((em.call("bag_totals") as Dictionary)["gold"])) and int((em.call("bag_totals") as Dictionary)["gold"]) > 0)
 	var before_bl: int = (em.get("active_blessings") as Array).size()
-	cards[0].pressed.emit()
+	var max_before: int = fsm.player_max_hp
+	var pool3: Array[Dictionary] = [dm.get_blessing("bl_stone_heart"), dm.get_blessing("bl_iron_resolve"), dm.get_blessing("bl_keen_reflex")]   # a Max HP Blessing on purpose: it must not heal
+	ov.set("_blessing_choices", pool3)
+	ov.call("_render_blessing_modal", false)
+	await _wait(0.4)
+	var stone_card: Button = sheet.find_child("Bless_bl_stone_heart", true, false) as Button
+	chk("the cards show the three we dealt", stone_card != null and sheet.find_child("Bless_bl_iron_resolve", true, false) != null)
+	stone_card.pressed.emit()
 	await _wait(0.6)
 	chk("a tap picks the Blessing", (em.get("active_blessings") as Array).size() == before_bl + 1)
-	var hp_pct: float = float(((em.get("active_blessings") as Array).back() as Dictionary).get("bonuses", {}).get("maxHpPct", 0.0))
-	var carried: int = 77 + (maxi(1, roundi(77.0 * hp_pct)) if hp_pct > 0.0 else 0)   # a Max HP Blessing (Crypt Ward) adds its share of the HP (ExpeditionOverlay)
-	chk("... and the next node starts at once with the HP carried (%d / %d, expected %d)" % [fsm.player_hp, fsm.player_max_hp, carried], int(em.get("node_index")) == 1 and fsm.current_state == BattleFSM.State.PLAYER_DECISION and fsm.player_hp == carried)
+	chk("... and the next node starts at once with the HP carried as it was (%d, expected 77): Stoneheart gives room, not HP (Max HP %d -> %d)" % [fsm.player_hp, max_before, fsm.player_max_hp], int(em.get("node_index")) == 1 and fsm.current_state == BattleFSM.State.PLAYER_DECISION and fsm.player_hp == 77 and fsm.player_max_hp > max_before)
 	chk("the sheet is gone", not sheet.visible)
 
-	# an ad for the cards: no pick while it plays, and a late reward does not reopen the cards on the next node
+	# an elite pick: one pick, no TAKE 2; a Blood Contract's guaranteed EPIC makes all three EPIC
 	var mon: Node = root.get_node("MonetizationManager")
 	ov.call("_open_blessing_picker", "ELITE", false)
 	await _wait(0.5)
 	cards.clear()
 	for n: Node in sheet.find_children("Bless_*", "Button", true, false): cards.append(n as Button)
+	var ad_btns: Array[Node] = (sheet.get("_ads") as Node).get_children()
+	chk("an elite pick: three cards, RARE or better, one pick (no TAKE 2 button, only the reroll)", cards.size() == 3 and (sheet.get("_title") as Label).text == "CHOOSE A BLESSING" and ad_btns.size() == 1 and (ad_btns[0] as Button).text.begins_with("REROLL"))
+	chk("... RARE or better", (ov.get("_blessing_choices") as Array).all(func(b: Dictionary) -> bool: return str(b["rarity"]) in ["RARE", "EPIC"]))
+	ov.call("_open_blessing_picker", "ELITE", true)
+	chk("a guaranteed EPIC: all three cards are EPIC", (ov.get("_blessing_choices") as Array).size() == 3 and (ov.get("_blessing_choices") as Array).all(func(b: Dictionary) -> bool: return str(b["rarity"]) == "EPIC"))
+	await _wait(0.5)
+	# the reroll ad: no pick while it plays, once a popup, and a late reward does not reopen the cards on the next node
+	cards.clear()
+	for n: Node in sheet.find_children("Bless_*", "Button", true, false): cards.append(n as Button)
 	var held_bl: int = (em.get("active_blessings") as Array).size()
-	ov.call("_request_ad", "blessing_take_two")
+	ov.call("_request_ad", "blessing_reroll")
 	cards[0].pressed.emit()
 	await _wait(0.1)
-	chk("no pick while the take-two ad plays", (em.get("active_blessings") as Array).size() == held_bl)
+	chk("no pick while the reroll ad plays", (em.get("active_blessings") as Array).size() == held_bl)
 	await _wait(float(mon.get("mock_ad_delay_sec")) + 0.3)
-	chk("take two: the title asks for two", (sheet.get("_title") as Label).text == "CHOOSE 2 BLESSINGS" and sheet.visible)
+	ad_btns = (sheet.get("_ads") as Node).get_children()
+	chk("reroll: three new cards, still one pick, and the reroll is spent for this popup", sheet.visible and (sheet.get("_title") as Label).text == "CHOOSE A BLESSING" and (ov.get("_blessing_choices") as Array).size() == 3 and ad_btns.size() == 1 and (ad_btns[0] as Button).disabled)
 	ov.set("_pending_ad", "blessing_reroll")
 	ov.call("_step_to_next_node")
 	await _wait(0.4)
 	root.get_node("EventBus").emit_signal("ad_reward_granted", "blessing_reroll")
 	await _wait(0.3)
 	chk("a late reroll reward does not reopen the cards", not sheet.visible)
+
+	# the step ended on node 2, the Crossroads: its buttons say the data's numbers; the pre-boss sanctuary offers the same rests and its RARE Blessing
+	var ev_texts: Array = (ov.get("_btn_box") as Node).get_children().filter(func(n: Node) -> bool: return not n.is_queued_for_deletion()).map(func(n: Node) -> String: return (n as Button).text)
+	chk("the Crossroads: Campfire +10%, Bonfire +20% and +3 AP, Altar 20%, Merchant 80 Gold and +2 AP", ev_texts.size() == 4 and str(ev_texts[0]).contains("+10% Max HP") and str(ev_texts[1]).contains("+20% Max HP") and str(ev_texts[1]).contains("+3 AP") and str(ev_texts[2]).contains("20% Current HP") and str(ev_texts[3]).contains("(80 Gold)") and str(ev_texts[3]).contains("+2 AP"))
+	ov.call("_show_event_modal", true)
+	await process_frame
+	ev_texts = (ov.get("_btn_box") as Node).get_children().filter(func(n: Node) -> bool: return not n.is_queued_for_deletion()).map(func(n: Node) -> String: return (n as Button).text)
+	chk("the pre-boss sanctuary: the same Campfire and Bonfire, then the Whetstone's RARE Blessing", ev_texts.size() == 3 and str(ev_texts[0]).contains("+10% Max HP") and str(ev_texts[1]).contains("+20% Max HP") and str(ev_texts[2]).contains("RARE Blessing"))
 
 	# the last node: the victory card is the run's one summary
 	em.set("node_index", (em.get("nodes") as Array).size() - 1)

@@ -1,7 +1,7 @@
 class_name RewardSheet
 extends Control
 ## The step after a won expedition node, in one quick beat: three Blessing cards slide up over the field (the battle stays
-## in view behind a light dim); a tap picks one and the run goes on. Reroll and the elite "take two" stay as rewarded ads.
+## in view behind a light dim); a tap picks one and the run goes on (one pick a fight). Reroll stays as a rewarded ad.
 ## ExpeditionOverlay owns it: `open` shows (or refreshes) the cards, `picked` fires after the tap's pop, `dismiss` slides it away.
 
 const ThemeHelper = preload("res://scenes/battle/BattleThemeHelper.gd")
@@ -16,7 +16,7 @@ const SIDE: float = 24.0
 const DIM_A: float = 0.45
 ## The icon a card shows, from the first stat bonus or trigger action it has.
 const ICONS: Dictionary = {"atkPct": "sword", "defPct": "shield", "maxHpPct": "heart", "parryWindowMs": "hourglass", "breakMult": "bolt",
-	"lifestealRatio": "drop", "critRate": "star", "critDamage": "star", "healMaxHpPct": "heart", "gainAp": "gem"}
+	"lifestealRatio": "drop", "critRate": "star", "critDamage": "star", "healMaxHpPct": "heart", "gainAp": "gem", "goldPct": "coin"}
 
 var _dim: ColorRect
 var _panel: VBoxContainer
@@ -57,10 +57,10 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_layout)
 
 
-## Shows the choices. `fresh` = the sheet comes up (slide + stagger); otherwise the cards just refresh in place (reroll, second pick).
+## Shows the choices. `fresh` = the sheet comes up (slide + stagger); otherwise the cards just refresh in place (reroll).
 ## `back`: a way out instead of the reroll (the Abyss's Curse cards), labelled `back_label`.
 ## `bare`: the cards alone, no reroll nor back button (Boss Rush's pick: its cards are not Blessings to reroll).
-func open(title: String, choices: Array[Dictionary], picked_ids: Array[String], can_reroll: bool, can_take2: bool, online: bool, fresh: bool, back_label: String = "", back: Callable = Callable(), bare: bool = false) -> void:
+func open(title: String, choices: Array[Dictionary], picked_ids: Array[String], can_reroll: bool, online: bool, fresh: bool, back_label: String = "", back: Callable = Callable(), bare: bool = false) -> void:
 	_busy = false
 	visible = true
 	_dim.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -73,22 +73,16 @@ func open(title: String, choices: Array[Dictionary], picked_ids: Array[String], 
 		_row.add_child(_card(bl, cw, picked_ids.has(str(bl.get("id", "")))))
 	if bare: pass
 	elif back.is_valid():
-		var bb: Button = ThemeHelper.make_modal_button(back_label, Color(0.75, 0.70, 0.62), 96.0, 22)
+		var bb: Button = ThemeHelper.make_modal_button(back_label, Color.WHITE, 96.0, 22, "secondary")
 		bb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		bb.pressed.connect(func() -> void: if not _busy: back.call())
 		_ads.add_child(bb)
 	else:
-		var reroll: Button = ThemeHelper.make_modal_button("REROLL [AD]" if online else "REROLL (OFFLINE)", Color(0.45, 0.88, 1.0), 96.0, 22)
+		var reroll: Button = ThemeHelper.make_modal_button("REROLL [AD]" if online else "REROLL (OFFLINE)", Color.WHITE, 96.0, 22, "reward")
 		reroll.disabled = not can_reroll or not online
 		reroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		reroll.pressed.connect(func() -> void: if not _busy: ad_requested.emit("blessing_reroll"))
 		_ads.add_child(reroll)
-	if can_take2:
-		var take2: Button = ThemeHelper.make_modal_button("TAKE 2 [AD]" if online else "TAKE 2 (OFFLINE)", Color(1.0, 0.82, 0.30), 96.0, 22)
-		take2.disabled = not online
-		take2.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		take2.pressed.connect(func() -> void: if not _busy: ad_requested.emit("blessing_take_two"))
-		_ads.add_child(take2)
 	_layout()
 	_animate_in(fresh)
 
@@ -105,7 +99,7 @@ func dismiss() -> void:
 	_tw.chain().tween_callback(func() -> void: visible = false)
 
 
-## While a reroll / take-two ad plays the cards do not take a tap.
+## While a reroll ad plays the cards do not take a tap.
 func hold(on: bool) -> void:
 	_busy = on
 
@@ -184,6 +178,7 @@ func _card(bl: Dictionary, w: float, taken: bool) -> Button:
 	var col: Color = RARITY_COLORS.get(rar, Color.WHITE)
 	var b := Button.new()
 	b.name = "Bless_" + str(bl.get("id", ""))
+	ButtonKit.card(b, "a Blessing / Curse card, tinted by its rarity")
 	b.custom_minimum_size = Vector2(w, CARD_H)
 	b.focus_mode = Control.FOCUS_NONE
 	var locked: String = str(bl.get("locked", ""))   # a card shown but not to be taken (Boss Rush's spoils once the week is claimed)

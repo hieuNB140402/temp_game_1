@@ -24,14 +24,14 @@ static func shorten(fsm: BattleFSM, turns: int) -> int:
 	var k: KarmaCombat = fsm.karma
 	if k != null:
 		if k.realm_turns > 0:
-			last.append(_entry("A TU LA GIỚI", k.realm_turns, maxi(0, k.realm_turns - turns), "d97bff"))
+			last.append(_entry("ASURA REALM", k.realm_turns, maxi(0, k.realm_turns - turns), "d97bff"))
 			k.realm_turns = maxi(0, k.realm_turns - turns)
 			if k.realm_turns == 0: k.stance = KarmaCombat.Stance.ASH
 		if k.body_turns > 0:
-			last.append(_entry("HỎA THÂN", k.body_turns, maxi(0, k.body_turns - turns), "ff9a55"))
+			last.append(_entry("FLAME BODY", k.body_turns, maxi(0, k.body_turns - turns), "ff9a55"))
 			k.body_turns = maxi(0, k.body_turns - turns)
 		if k.shield > 0 and k.shield_turns > 0:
-			last.append(_entry("KHIÊN", k.shield_turns, maxi(0, k.shield_turns - turns), "9fd0ff"))
+			last.append(_entry("SHIELD", k.shield_turns, maxi(0, k.shield_turns - turns), "9fd0ff"))
 			k.shield_turns = maxi(0, k.shield_turns - turns)
 			if k.shield_turns == 0: k.shield = 0
 	var gone: Array[String] = []
@@ -39,7 +39,7 @@ static func shorten(fsm: BattleFSM, turns: int) -> int:
 		var bd: Dictionary = b as Dictionary
 		var skill: Dictionary = fsm._autoload("DataManager").call("get_skill", str(bd.get("id", "")))
 		var after: int = maxi(0, int(bd.get("turns", 0)) - turns)
-		last.append(_entry(str(skill.get("name", "BUFF")).to_upper(), int(bd.get("turns", 0)), after, "cdbd9d"))
+		last.append(_entry(str(skill.get("name", "BUFF")), int(bd.get("turns", 0)), after, "cdbd9d"))
 		bd["turns"] = after
 		if after == 0: gone.append(str(bd.get("id", "")))
 	for id: String in gone: SkillEffects.remove_buff(id, fsm.player_stats, fsm._buffs)

@@ -3,7 +3,7 @@
 Task 17.2 onward: the seven modes the owner asked for on 2026-12-18, built in this order (each a demo first):
 Endless Abyss (17.2, builds the shared base) → Cursed Expedition (17.3) → Trial Tower (17.4) → Treasure Hunt (17.5) →
 Bounty Hunt (17.6) → Boss Rush (17.7) → Survival Arena (17.8). All are free; there are no tickets.
-Data: `data/modes.json`. Code: `scenes/modes/` (`ModeCatalog`, `GameClock`, `AbyssRun`, `AbyssOverlay`, `CursedRun`,
+Data: `data/modes.json`. Code: `scenes/modes/` (`ModeCatalog`, `ModeScale`, `ModePay`, `GameClock`, `AbyssRun`, `AbyssOverlay`, `CursedRun`,
 `CursedOverlay`, `TrialRun`, `TrialOverlay`, `TreasureRun`, `TreasureMapGen`, `TreasureMap`, `TreasureOverlay`, `TreasureEvents`,
 `TrapFx`, `BountyRun`, `BountyWatch`, `BountyOverlay`, `BossRushRun`, `BossRushOverlay`, `SurvivalRun`, `SurvivalOverlay`),
 `scenes/home/CursedButton.gd`,
@@ -18,6 +18,10 @@ Tests: `tests/test_abyss.gd`, `tests/test_cursed.gd`, `tests/test_trial.gd`, `te
 `tools/sim/cursed_sim.gd`, `tools/sim/trial_sim.gd`, `tools/sim/treasure_sim.gd`, `tools/sim/bounty_sim.gd`,
 `tools/sim/bossrush_sim.gd`, `tools/sim/survival_sim.gd`. Review captures: `tools/modes/abyss_shot.gd`, `tools/modes/cursed_shot.gd`, `tools/modes/trial_shot.gd`,
 `tools/modes/treasure_shot.gd`, `tools/modes/bounty_shot.gd`, `tools/modes/bossrush_shot.gd`, `tools/modes/survival_shot.gd`.
+
+**Payout multiplier (phase 3).** The Gold, Upgrade Stones and Gems every mode pays are the tables of `modes.json` (and the stage's rewards for Bounty, Boss Rush and Survival) times
+`data/economy.json` `modeRewards` {`goldMult`, `stonesMult`, `gemsMult`}, applied by `scenes/modes/ModePay.gd` where a mode builds the amount it shows and pays (the number on screen is the number
+paid; a missing key is 1.0). Keys, Hell Ember, Relics and gear are untouched. See `11_combat_balance.md` section 8.
 
 ## 1. Shared base
 
@@ -74,10 +78,11 @@ Opens after 1-10; free, unlimited runs; each run starts at floor 1. The Modes ta
 the deepest floor cleared) and `DESCEND`. Greed Dungeon was merged in (its Retreat is a milestone choice) and its card removed.
 
 - **Floors** (`AbyssRun`, `abyss` block): one fight per floor, hero state carried (as in expeditions). Every 5th floor is ELITE
-  (pool: Malvok, Vaelor), every 10th a BOSS (Choir Inquisitor, Cathedral Warden and Veyrath in turn), the others NORMAL (`pools.NORMAL`,
-  the Gargoyle among them since 2026-12-20, the Gargoyle Spearman in Hollow Footman's place); never the same enemy twice in a row. Stats:
-  `statScale` = 1.25 + 0.05 per floor, capped at 2.6 (floor 28 on), ELITE x1.12; Mechanic Shields by floor and role.
-  New rigged enemies join the pools by data.
+  (pool: Malvok, Vaelor), every 10th a BOSS (Veyrath), the others NORMAL (`pools.NORMAL`,
+  the three B enemies since the redesign of 2026-12-21: Gargoyle, Gargoyle Spearman, Kobold Mage); never the same enemy twice in a row. Stats:
+  the enemy's strength follows the campaign (phase 3, `ModeScale`, `11_combat_balance.md` section 8): floor n is the role's node of the stage at place `min(refEnd, refStart + floor((n - 1) x (refEnd - refStart) / (floorsToEnd - 1)))`
+  of stages.json (floor 1 = 1-10, floor 41 = 3-5) times `scale.scaleMult` 0.85, ELITE x1.12 (`scale.roleMult`); past floor 41 the 3-5 node grows `beyondPerFloor` 0.03 a floor up to `beyondCap` 2.2;
+  the node carries `hpScale` and `atkScale`; Mechanic Shields by floor and role (`shields`). New rigged enemies join the pools by data.
 - **Ladder** (the difficulty grows by rules, not by stats): floor 6 Restless Dead (tempo 1.06), 11 a mutator from the pool,
   16 Whispers Below (feints 0.25), 21 pool, 26 Echoing Halls (echoes 0.25, tempo 1.05), 31 pool, 36 Hunger of the Deep (ATK 1.1,
   tempo 1.05), 41 pool, 46 Lightless Depths (ATK 1.1, feints and echoes 0.15). Pool: Poison Miasma, Blind Fog, Infernal Ground,
@@ -108,8 +113,9 @@ Without the 4-Blessing cap and the Surge, strong builds passed floor 100 in over
 
 ## 4. Cursed Expedition (17.3)
 
-- **Where:** Home, on a stage already cleared, once the mode is open (after 1-10): a square violet **CURSED** button sits beside
-  PLAY (PLAY gives up its right end; a stage not cleared keeps PLAY full width). PLAY itself stays a plain run, one tap.
+- **Where:** Home, on a stage already cleared, once the mode is open (after 1-10): a violet **CURSED** tab hangs under the
+  stage banner, above PLAY (2026-12-21; it was a square button beside PLAY). It shows and hides without moving anything, and
+  a tap opens the sheet. PLAY itself stays a plain run, one tap.
 - **The sheet** (`CursedPicker`): every Curse of the library (§1) as a row (icon, name, effect, `+N%`); tap to take or drop one,
   at most `cursed.maxCurses` (3), the other rows shut at 3; the total and `START  +N% LOOT` at the bottom (`PICK A CURSE`,
   disabled, with none). It opens with the last pick (save `cursed.last`). START: `ExpeditionManager.start_stage_expedition(ch,
@@ -147,7 +153,8 @@ stage's first-clear gems (approved by the owner).
   pick backtracks). Inline rules: Glass Cannon (`maxHpPct` -0.5, `atkPct` +0.5), No Skills, Dodge Only, Parry Only.
 - **Floors:** one battle each, full HP, the hero's gear and Relics, no Blessings, no Second Wind. Floor 5 is an ELITE (Malvok or Vaelor),
   floor 10 a BOSS (the two bosses take turns by week), the rest normal enemies from `pools.NORMAL` (shuffled, none twice in a
-  row). Enemy stats: `statScale[floor]`; shields from `shields` by role.
+  row). Enemy stats (phase 3): the campaign node of the floor's role at `refStages[floor - 1]` (1-10, 2-1 ... 3-5; Veyrath on floor 10) times `scaleMult` 0.9,
+  with `hpScale` and `atkScale` (`ModeScale`, `11_combat_balance.md` section 8); shields from `shields` by role.
 - **Tries:** a fight takes a try when it starts and gives it back on a win, so a loss (or leaving) costs one. `lossesPerWeek` 5;
   with none left a rewarded ad (`trial_retry`) gives one more, at most `adRetriesPerWeek` 10 a week. A cleared floor may be
   replayed (a loss there still costs a try).
@@ -162,8 +169,8 @@ stage's first-clear gems (approved by the owner).
 
 ### Approved numbers (bot sims, `trial_sim.gd`, 20 weeks, 3 bot builds, 2026-12-18)
 
-Enemy stat scale per floor (level E, chosen by the owner): 2.1, 2.35, 2.6, 2.85, Elite 2.6, 3.1, 3.35, 3.6, 3.85, Boss 2.3
-(the campaign tops out at 2.46; a single fight at full HP needs more than an expedition node). Weeks in which the whole tower
+Enemy stat scale per floor (level E, chosen by the owner, until 2026-12-21): 2.1, 2.35, 2.6, 2.85, Elite 2.6, 3.1, 3.35, 3.6, 3.85, Boss 2.3
+(the campaign topped out at 2.46; a single fight at full HP needs more than an expedition node). Since phase 3 the floors follow the campaign nodes instead (see Enemy stats above); the sim numbers below were made for the old scale. Weeks in which the whole tower
 falls: strong (sigma 70) 95-100% on the 5 free tries; average (120) 55-100% free, 100% with ads (about 1 ad a week for a
 basic-attack player); weak (160) 15-75% free, 70-90% with ads (up to 6 ads a week). Floors 1-4 are a warm-up; floor 9 (two
 rules) and the boss are the walls. The hardest rules for the bots: No Skills, Parry Only, Dodge Only, Void Curse. Rewards
@@ -186,7 +193,7 @@ pays 750 gold and 35 stones). A replay pays 20% of the floor's gold.
   gives `adMapsPerDay` 1 more. A map counts when it starts. A map left half-way (RETURN HOME (MAP KEPT), or closing the game) is
   kept in the save and goes on at CONTINUE, even on a later day.
 - **Tiers** (`tiers[]`): 1 Ashen Crypts (after 1-5, loot x1.0), 2 Drowned Cathedral (after 1-10, x1.6), 3 Hellfire Vaults (after
-  2-5, x2.3). Each has enemy pools by role, `statScale` and `shields` by role, its gear list, a `relicChance` (0, 4%, 8%) and a
+  2-5, x2.3). Each has enemy pools by role, a `refStage` (the campaign stage its foes are as strong as: 1-5, 1-10, 2-5), a `scaleMult` and `shields` by role, its gear list, a `relicChance` (0, 4%, 8%) and a
   `trapLeadMult` (traps warn a little later at higher tiers).
 - **The map** (`TreasureMapGen`, seeded per map): 9 rows from `rows[]`, the entrance at the bottom and the boss at the top. Rows
   1-7 hold 2-3 nodes drawn by weight (row 1 battles only; at most `maxSameInRow` 2 of one type, at most one merchant a row).
@@ -205,7 +212,7 @@ pays 750 gold and 35 stones). A replay pays 20% of the floor's gold.
   (`chest.cursedChance`) is chained: BREAK THE CHAINS takes one of its Curse (until the map ends) for `cursedMult` x2 loot, or
   LEAVE IT SEALED. MERCHANT: wares bought with the bag's gold, each once (`merchant[]`: Healing Draught +40% Max HP, Votive
   Candle a RARE Blessing, Iron Key +1 Standard Key, and at tier 3 a Sealed Reliquary, a Relic); prices scale with the tier's
-  loot. ALTAR: OFFER BLOOD (25% of current HP for a RARE Blessing), ACCEPT A CURSE (+X% loot), or WALK ON. Battles give no
+  loot and with the modes' gold multiplier (`ModePay.price`, in fives: the bag's gold is scaled, so a ware stays as dear against it; the price shown is the price paid). ALTAR: OFFER BLOOD (25% of current HP for a RARE Blessing), ACCEPT A CURSE (+X% loot), or WALK ON. Battles give no
   Blessing pick here; Blessings come from the merchant and the altar.
 - **Loot** (`loot[kind]`, rolled per node from the map's seed): gold and stones (gems, keys and gear by chance), times the
   tier's loot and the Curses' extra (keys only by a cursed chest's mult). Gold, stones, gems and keys go into the bag; gear and
@@ -237,7 +244,7 @@ the boss. A trap node costs a strong player 0-1% HP, an average one 2-8%, a weak
   claimed) and the all-three bonus. Holding a poster opens its card (`BountyCard`: the tier and how strong the target is, the
   trait and each condition in full, the reward); release closes it, a scroll cancels the hold.
 - **The day** (`GameClock`): the board is drawn from the day key (`hash("bounty:<day>")`), so it is the same all day; it changes
-  at 00:00 device time. Targets (`targets`: Malvok, Vaelor, Choir Inquisitor, Cathedral Warden, Veyrath; a new rigged boss joins the list) are
+  at 00:00 device time. Targets (`targets`: Malvok, Vaelor, Veyrath; a new rigged boss joins the list) are
   shuffled so none comes twice in a day. Each bounty takes one trait (`traits[]`, shuffled): the Swift (Hastened Dead), the
   Wrathful (Wrath of the Deep), the Unyielding (Iron Hide), of Echoes (Void Whispers), the Cinderborn (Burning Floor), each a
   Curse's rule, or the Warded (`shieldBonus` 2 more shield layers). The trait gives the target an epithet and a `tint`.
@@ -288,12 +295,11 @@ game's largest gem source (the owner accepted it).
   variants are locked (lock and CLEAR BOSS RUSH FIRST) until the first Normal clear. Above the rows: the bosses in order, how strong
   they are (as at stage X) and the time to the new week. Holding a row opens its card (`BossRushCard`: the rules, each boss with
   its strength and shields, the week's reward, the first clear, the record); release closes it.
-- **The run** (`ExpeditionManager.start_bossrush`, mode BOSSRUSH): the bosses back to back (`bosses`: Choir Inquisitor, Cathedral
-  Warden, Veyrath since 2026-12-20), then the finale (`finale`): Malvok as a boss, `Rustbone Warlord` (role BOSS, its BOSS badge; boss stats, one more shield,
-  Frenzy at 60% HP and 30% faster, a red tint; its 7 moves and both passives). New rigged bosses go before the finale, up to
+- **The run** (`ExpeditionManager.start_bossrush`, mode BOSSRUSH): the bosses back to back (`bosses`: Malvok, Vaelor since the redesign of
+  2026-12-21), then the finale (`finale`): Veyrath (role BOSS, its BOSS badge, no stat or Frenzy override; the roster is Malvok, Vaelor, Veyrath). New rigged bosses go before the finale, up to
   `maxBosses` 5. Each is as strong as it has been as an Elite or Boss up to the highest stage cleared (`BountyRun.target_node`),
   times `statScale` and the variant's. HP, statuses and Blessings carry between bosses. Each boss is announced
-  (`BOSS 2/3: CATHEDRAL WARDEN`, `FINALE: MALVOK, RUSTBONE WARLORD`) with the variant's rules.
+  (`BOSS 2/3: VAELOR`, `FINALE: VEYRATH, ABYSSAL REAPER`) with the variant's rules.
 - **After each boss** (but the last) a pick of one of three cards: a RARE Blessing, REST (heal `healPct` 35% of Max HP and clear
   debuffs; `+N HP` floats by the hero) or SPOILS (`spoilsPct` +50% of that boss's share of gold, flown into the bag; disabled once
   the week's reward is claimed). No reroll.
@@ -326,7 +332,7 @@ gems. First clears: Normal and Perfect a Relic, Brutal and Cursed a Golden Key.
 - **Where:** a SURVIVAL ARENA card at the end of the Modes tab (open after 3-5). It shows `n/4 MILESTONES THIS WEEK • NEW WEEK IN
   1D 23H` and the best wave; ENTER starts a run at once (no board).
 - **The waves** (`SurvivalRun.node()`, mode SURVIVAL): one enemy a wave. Malvok or Vaelor as an Elite (`mains`, drawn per wave from the run's seed); every `bossEvery` 5th wave a
-  boss (`bosses`: Choir Inquisitor, Cathedral Warden, Veyrath in turn; new rigged bosses join the list). Strength: the highest stage cleared
+  boss (`bosses`: Veyrath; new rigged bosses join the list). Strength: the highest stage cleared
   (`BountyRun.target_node`, as Bounty Hunt and Boss Rush) times `statScale`, times `1 + growth.perWave` per wave past the first
   (`cap` 0: no ceiling). From wave `rules.from` 11 a rule of the Abyss's ladder joins every `rules.every` 5 waves (source SURVIVAL).
   HP, statuses and Blessings carry between waves; after each wave `between.healPct` 20% of Max HP comes back.
@@ -406,7 +412,7 @@ with a Second Wind) was strong 30/36/40, average 7/13/29, weak 3/5/9. Rewards as
 - **Sims and memory:** the sims end a frame after each fight (`await process_frame`) so the fight's queued free and deferred
   calls run, as in the game. Without it, fights piled up in memory (a 30,000-fight run reached 9.6 GB and the system killed it).
   To be safe, run long sims under a cap: `systemd-run --user --scope -p MemoryMax=2G <godot ...>` (a sim needs about 150 MB).
-- `tools/sim/trial_sim.gd -- <weeks> <sigma> [policies] [fooled=0.3] [scales=2.1,2.35,...]`: bots climb a week's tower (one
+- `tools/sim/trial_sim.gd -- <weeks> <sigma> [policies] [fooled=0.3] [scales=0.9,0.9,...]` (multipliers on the campaign nodes, one a floor): bots climb a week's tower (one
   fight a floor, the floor's rules); prints how high they get on the free tries and with every ad, each floor's win rate and the
   rules that beat them most. The bots respect the sealed skills and defences (karma_sim's `_choose` and taps).
 - `tools/sim/treasure_sim.gd -- <maps> <sigma> [policies] [tiers=1,2,3] [route=greedy|random] [fooled=0.3]`: bots walk a

@@ -1,6 +1,11 @@
 {
   "stagger": {
-    "desc": "A full Break gauge staggers the enemy: it loses what is left of its combo or its next turn, takes CombatFormula.STUNNED_DAMAGE_MULTIPLIER damage, and stays down through the hero's next turn, when EXECUTE is offered. The gauge empties when that turn ends."
+    "desc": "A full Break gauge staggers the enemy: it loses what is left of its combo or its next turn, takes CombatFormula.STUNNED_DAMAGE_MULTIPLIER damage, and stays down through the hero's next turn, when EXECUTE is offered. The gauge empties when that turn ends.",
+    "gaugeMult": 2.3,
+    "gaugeMultByRank": {"A": 2.4, "B": 5.4, "S": 4.3},
+    "decayPct": 0.2,
+    "immuneTurns": 2,
+    "gaugeNote": "TEMPORARY (redesign phase 2): gaugeMult scales every enemy's maxBreakGauge (parry, skill and counter amounts stay); decayPct is the share of the gauge lost after an enemy turn in which the hero parried nothing; immuneTurns is how many enemy turns the gauge takes nothing after a stagger ends."
   },
   "execution": {
     "killThresholdByRole": {"NORMAL": 0.35, "ELITE": 0.25, "BOSS": 0.15},

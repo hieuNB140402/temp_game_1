@@ -64,10 +64,10 @@ static func remember(ids: Array) -> void:
 	store()["last"] = keep
 
 
-## Gems the first clear with the full count pays: 0 when the count is short or the stage already holds the full mark.
+## Gems the first clear with the full count pays (times the modes' payout multiplier): 0 when the count is short or the stage already holds the full mark.
 static func mark_gems(stage_data: Dictionary, count: int) -> int:
 	if count < full_mark() or mark(int(stage_data.get("chapter", 1)), int(stage_data.get("stage", 1))) >= full_mark(): return 0
-	return roundi(float((stage_data.get("rewards", {}) as Dictionary).get("firstClearGems", 0)) * float(cfg().get("fullMarkGemsMult", 1.0)))
+	return ModePay.amount("gems", float((stage_data.get("rewards", {}) as Dictionary).get("firstClearGems", 0)) * float(cfg().get("fullMarkGemsMult", 1.0)))   # a mode's gems: the payout multiplier
 
 
 ## A won Cursed stage is committed: the best count moves up. Returns true for a new best.

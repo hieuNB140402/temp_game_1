@@ -32,7 +32,7 @@ class _Chip extends Control:
 	func _draw() -> void:
 		if amount <= 0: return
 		var f: Font = UiTokens.bold_font()
-		var txt: String = "BONE SHIELD %d" % amount
+		var txt: String = Loc.t("BONE SHIELD %d") % amount
 		var w: float = f.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, FS).x
 		var x: float = -w * 0.5
 		draw_string_outline(f, Vector2(x, 0.0), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, FS, 8, UiTokens.INK)
@@ -79,7 +79,7 @@ func _on_passive(kind: String, value: int) -> void:
 			hud._spawn_floating_text("SOUL BONE SHIELD 0", en + Vector2(-230.0, -300.0), Color(0.62, 0.64, 0.7), 38)
 			_stop_shell(true)
 		"frenzy_absorb":
-			hud._spawn_floating_text("ABSORBED %d" % value, en + Vector2(-190.0, -260.0), BONE, 40)
+			hud._spawn_floating_text(Loc.t("ABSORBED %d") % value, en + Vector2(-190.0, -260.0), BONE, 40)
 			VfxKit.flare(_world(), _body() + Vector2(-70.0, 0.0), BONE, 120.0, 0.3, 0.6)
 			if _shell != null and is_instance_valid(_shell):
 				_shell.modulate = Color(2.2, 2.2, 2.4, 1.0)
@@ -98,7 +98,7 @@ func _on_passive(kind: String, value: int) -> void:
 
 func _rise(amount: int) -> void:
 	if fsm == null or VeyrathFrenzy.shield(fsm) <= 0: return
-	hud._spawn_floating_text("SOUL BONE SHIELD %d" % amount, hud.enemy_actor.position + Vector2(-260.0, -330.0), BONE, 44)
+	hud._spawn_floating_text(Loc.t("SOUL BONE SHIELD %d") % amount, hud.enemy_actor.position + Vector2(-260.0, -330.0), BONE, 44)
 	VfxKit.flare(_world(), _body(), BONE, 200.0, 0.45, 0.3)
 	_shards(20, 0.9)
 	_stop_shell(true)

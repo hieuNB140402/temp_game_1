@@ -7,14 +7,14 @@
       "isBoss": false,
       "recommendedPower": 100,
       "waves": [
-        "enemy_hollow_footman"
+        "enemy_gargoyle"
       ],
       "rewards": {
-        "gold": 120,
-        "upgradeStones": 5,
+        "gold": 90,
+        "upgradeStones": 1,
         "gems": 0,
         "firstClearGems": 30,
-        "equipmentDropChance": 0.25,
+        "equipmentDropChance": 0.12,
         "dropPool": [
           "eq_iron_katana",
           "eq_tattered_haori"
@@ -25,10 +25,12 @@
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_spearman",
-          "enemyPool": ["enemy_spearman", "enemy_gargoyle"],
-          "statScale": 0.93,
-          "shieldLayers": 0
+          "enemyId": "enemy_gargoyle",
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman"],
+          "statScale": 2.75,
+          "shieldLayers": 0,
+          "hpScale": 4.71,
+          "atkScale": 1.6
         },
         {
           "type": "EVENT",
@@ -38,8 +40,11 @@
           "type": "BATTLE",
           "role": "ELITE",
           "enemyId": "enemy_malvok",
-          "statScale": 1.02,
-          "shieldLayers": 2
+          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
+          "statScale": 2.18,
+          "shieldLayers": 2,
+          "hpScale": 3.36,
+          "atkScale": 1.42
         },
         {
           "type": "REST"
@@ -47,9 +52,12 @@
         {
           "type": "BATTLE",
           "role": "BOSS",
-          "enemyId": "enemy_choir_inquisitor",
-          "statScale": 0.77,
-          "shieldLayers": 2
+          "enemyId": "enemy_malvok",
+          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
+          "statScale": 2.49,
+          "shieldLayers": 2,
+          "hpScale": 4.35,
+          "atkScale": 1.42
         }
       ]
     },
@@ -60,15 +68,14 @@
       "isBoss": false,
       "recommendedPower": 140,
       "waves": [
-        "enemy_hollow_footman",
-        "enemy_crypt_hound"
+        "enemy_kobold_mage"
       ],
       "rewards": {
-        "gold": 160,
-        "upgradeStones": 7,
+        "gold": 120,
+        "upgradeStones": 1,
         "gems": 0,
         "firstClearGems": 30,
-        "equipmentDropChance": 0.28,
+        "equipmentDropChance": 0.14,
         "dropPool": [
           "eq_iron_katana",
           "eq_bone_signet"
@@ -79,10 +86,12 @@
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_crypt_hound",
-          "enemyPool": ["enemy_crypt_hound", "enemy_gargoyle"],
-          "statScale": 1.01,
-          "shieldLayers": 0
+          "enemyId": "enemy_kobold_mage",
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman"],
+          "statScale": 3.8,
+          "shieldLayers": 0,
+          "hpScale": 6.68,
+          "atkScale": 2.16
         },
         {
           "type": "EVENT",
@@ -92,8 +101,11 @@
           "type": "BATTLE",
           "role": "ELITE",
           "enemyId": "enemy_malvok",
-          "statScale": 1.11,
-          "shieldLayers": 2
+          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
+          "statScale": 3.24,
+          "shieldLayers": 2,
+          "hpScale": 5.54,
+          "atkScale": 1.9
         },
         {
           "type": "REST"
@@ -101,9 +113,12 @@
         {
           "type": "BATTLE",
           "role": "BOSS",
-          "enemyId": "enemy_choir_inquisitor",
-          "statScale": 0.84,
-          "shieldLayers": 2
+          "enemyId": "enemy_malvok",
+          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
+          "statScale": 3.42,
+          "shieldLayers": 2,
+          "hpScale": 6.17,
+          "atkScale": 1.9
         }
       ]
     },
@@ -114,15 +129,15 @@
       "isBoss": false,
       "recommendedPower": 185,
       "waves": [
-        "enemy_crypt_hound",
-        "enemy_plague_acolyte"
+        "enemy_spearman",
+        "enemy_gargoyle"
       ],
       "rewards": {
-        "gold": 210,
-        "upgradeStones": 9,
+        "gold": 160,
+        "upgradeStones": 1,
         "gems": 0,
         "firstClearGems": 35,
-        "equipmentDropChance": 0.3,
+        "equipmentDropChance": 0.15,
         "dropPool": [
           "eq_tattered_haori",
           "eq_ember_charm"
@@ -133,18 +148,22 @@
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_plague_acolyte",
-          "enemyPool": ["enemy_plague_acolyte", "enemy_gargoyle"],
-          "statScale": 1.09,
-          "shieldLayers": 0
+          "enemyId": "enemy_spearman",
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman"],
+          "statScale": 4.03,
+          "shieldLayers": 0,
+          "hpScale": 7.19,
+          "atkScale": 2.26
         },
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_iron_flagellant",
-          "enemyPool": ["enemy_iron_flagellant", "enemy_gargoyle"],
-          "statScale": 1.09,
-          "shieldLayers": 0
+          "enemyId": "enemy_gargoyle",
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman"],
+          "statScale": 4.03,
+          "shieldLayers": 0,
+          "hpScale": 7.19,
+          "atkScale": 2.26
         },
         {
           "type": "EVENT",
@@ -154,8 +173,11 @@
           "type": "BATTLE",
           "role": "ELITE",
           "enemyId": "enemy_malvok",
-          "statScale": 1.22,
-          "shieldLayers": 2
+          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
+          "statScale": 3.37,
+          "shieldLayers": 2,
+          "hpScale": 5.67,
+          "atkScale": 2.0
         },
         {
           "type": "REST"
@@ -163,9 +185,12 @@
         {
           "type": "BATTLE",
           "role": "BOSS",
-          "enemyId": "enemy_choir_inquisitor",
-          "statScale": 0.91,
-          "shieldLayers": 3
+          "enemyId": "enemy_malvok",
+          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
+          "statScale": 3.5,
+          "shieldLayers": 3,
+          "hpScale": 6.12,
+          "atkScale": 2.0
         }
       ]
     },
@@ -176,15 +201,15 @@
       "isBoss": false,
       "recommendedPower": 230,
       "waves": [
-        "enemy_plague_acolyte",
-        "enemy_iron_flagellant"
+        "enemy_kobold_mage",
+        "enemy_spearman"
       ],
       "rewards": {
-        "gold": 260,
-        "upgradeStones": 11,
+        "gold": 200,
+        "upgradeStones": 1,
         "gems": 0,
         "firstClearGems": 40,
-        "equipmentDropChance": 0.35,
+        "equipmentDropChance": 0.17,
         "dropPool": [
           "eq_bone_signet",
           "eq_penitent_shroud"
@@ -195,18 +220,22 @@
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_iron_flagellant",
-          "enemyPool": ["enemy_iron_flagellant", "enemy_gargoyle"],
-          "statScale": 1.17,
-          "shieldLayers": 0
+          "enemyId": "enemy_kobold_mage",
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman"],
+          "statScale": 4.64,
+          "shieldLayers": 0,
+          "hpScale": 8.6,
+          "atkScale": 2.5
         },
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_kobold_mage",
-          "enemyPool": ["enemy_kobold_mage", "enemy_gargoyle"],
-          "statScale": 1.17,
-          "shieldLayers": 0
+          "enemyId": "enemy_spearman",
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman"],
+          "statScale": 4.64,
+          "shieldLayers": 0,
+          "hpScale": 8.6,
+          "atkScale": 2.5
         },
         {
           "type": "EVENT",
@@ -216,8 +245,11 @@
           "type": "BATTLE",
           "role": "ELITE",
           "enemyId": "enemy_malvok",
-          "statScale": 1.31,
-          "shieldLayers": 2
+          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
+          "statScale": 3.85,
+          "shieldLayers": 2,
+          "hpScale": 6.66,
+          "atkScale": 2.23
         },
         {
           "type": "REST"
@@ -225,9 +257,12 @@
         {
           "type": "BATTLE",
           "role": "BOSS",
-          "enemyId": "enemy_choir_inquisitor",
-          "statScale": 0.98,
-          "shieldLayers": 3
+          "enemyId": "enemy_malvok",
+          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
+          "statScale": 4.0,
+          "shieldLayers": 3,
+          "hpScale": 7.19,
+          "atkScale": 2.23
         }
       ]
     },
@@ -238,18 +273,19 @@
       "isBoss": true,
       "recommendedPower": 300,
       "waves": [
-        "enemy_plague_acolyte",
-        "enemy_choir_inquisitor"
+        "enemy_gargoyle",
+        "enemy_kobold_mage",
+        "enemy_spearman"
       ],
       "rewards": {
-        "gold": 420,
-        "upgradeStones": 18,
-        "gems": 15,
+        "gold": 320,
+        "upgradeStones": 2,
+        "gems": 0,
         "firstClearGems": 80,
-        "equipmentDropChance": 0.65,
+        "equipmentDropChance": 0.33,
         "dropPool": [
-          "eq_oathbreaker_blade",
-          "eq_crypt_plate"
+          "eq_grave_cleaver",
+          "eq_penitent_shroud"
         ]
       },
       "mutator": "NONE",
@@ -257,18 +293,22 @@
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_kobold_mage",
-          "enemyPool": ["enemy_kobold_mage", "enemy_gargoyle"],
-          "statScale": 1.25,
-          "shieldLayers": 0
+          "enemyId": "enemy_gargoyle",
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman"],
+          "statScale": 4.97,
+          "shieldLayers": 0,
+          "hpScale": 9.25,
+          "atkScale": 2.67
         },
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_spearman",
-          "enemyPool": ["enemy_spearman", "enemy_gargoyle"],
-          "statScale": 1.25,
-          "shieldLayers": 0
+          "enemyId": "enemy_kobold_mage",
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman"],
+          "statScale": 4.97,
+          "shieldLayers": 0,
+          "hpScale": 9.25,
+          "atkScale": 2.67
         },
         {
           "type": "EVENT",
@@ -278,16 +318,21 @@
           "type": "BATTLE",
           "role": "ELITE",
           "enemyId": "enemy_malvok",
-          "statScale": 1.44,
-          "shieldLayers": 3
+          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
+          "statScale": 3.82,
+          "shieldLayers": 3,
+          "hpScale": 6.26,
+          "atkScale": 2.33
         },
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_plague_acolyte",
-          "enemyPool": ["enemy_plague_acolyte", "enemy_gargoyle"],
-          "statScale": 1.31,
-          "shieldLayers": 0
+          "enemyId": "enemy_spearman",
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman"],
+          "statScale": 4.97,
+          "shieldLayers": 0,
+          "hpScale": 9.25,
+          "atkScale": 2.67
         },
         {
           "type": "REST"
@@ -295,9 +340,12 @@
         {
           "type": "BATTLE",
           "role": "BOSS",
-          "enemyId": "enemy_choir_inquisitor",
-          "statScale": 1.0,
-          "shieldLayers": 3
+          "enemyId": "enemy_malvok",
+          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
+          "statScale": 4.03,
+          "shieldLayers": 3,
+          "hpScale": 6.98,
+          "atkScale": 2.33
         }
       ]
     },
@@ -308,18 +356,18 @@
       "isBoss": false,
       "recommendedPower": 340,
       "waves": [
-        "enemy_hollow_footman",
+        "enemy_gargoyle",
         "enemy_kobold_mage"
       ],
       "rewards": {
-        "gold": 320,
-        "upgradeStones": 14,
+        "gold": 240,
+        "upgradeStones": 2,
         "gems": 0,
         "firstClearGems": 40,
-        "equipmentDropChance": 0.35,
+        "equipmentDropChance": 0.17,
         "dropPool": [
           "eq_grave_cleaver",
-          "eq_void_bell"
+          "eq_ashen_rosary"
         ]
       },
       "mutator": "NONE",
@@ -327,18 +375,22 @@
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_spearman",
-          "enemyPool": ["enemy_spearman", "enemy_gargoyle"],
-          "statScale": 1.33,
-          "shieldLayers": 0
+          "enemyId": "enemy_gargoyle",
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman"],
+          "statScale": 5.59,
+          "shieldLayers": 0,
+          "hpScale": 10.7,
+          "atkScale": 2.92
         },
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_crypt_hound",
-          "enemyPool": ["enemy_crypt_hound", "enemy_gargoyle"],
-          "statScale": 1.33,
-          "shieldLayers": 0
+          "enemyId": "enemy_kobold_mage",
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman"],
+          "statScale": 5.59,
+          "shieldLayers": 0,
+          "hpScale": 10.7,
+          "atkScale": 2.92
         },
         {
           "type": "EVENT",
@@ -347,10 +399,12 @@
         {
           "type": "BATTLE",
           "role": "ELITE",
-          "enemyId": "enemy_vaelor",
+          "enemyId": "enemy_malvok",
           "enemyPool": ["enemy_malvok", "enemy_vaelor"],
-          "statScale": 1.49,
-          "shieldLayers": 2
+          "statScale": 4.93,
+          "shieldLayers": 2,
+          "hpScale": 9.42,
+          "atkScale": 2.58
         },
         {
           "type": "REST"
@@ -358,9 +412,12 @@
         {
           "type": "BATTLE",
           "role": "BOSS",
-          "enemyId": "enemy_cathedral_warden",
-          "statScale": 1.12,
-          "shieldLayers": 3
+          "enemyId": "enemy_malvok",
+          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
+          "statScale": 5.13,
+          "shieldLayers": 3,
+          "hpScale": 10.2,
+          "atkScale": 2.58
         }
       ]
     },
@@ -371,18 +428,17 @@
       "isBoss": false,
       "recommendedPower": 390,
       "waves": [
-        "enemy_iron_flagellant",
-        "enemy_kobold_mage"
+        "enemy_spearman",
+        "enemy_gargoyle"
       ],
       "rewards": {
-        "gold": 370,
-        "upgradeStones": 16,
+        "gold": 280,
+        "upgradeStones": 2,
         "gems": 0,
         "firstClearGems": 45,
-        "equipmentDropChance": 0.38,
+        "equipmentDropChance": 0.19,
         "dropPool": [
-          "eq_ashen_rosary",
-          "eq_void_bell"
+          "eq_ashen_rosary"
         ]
       },
       "mutator": "NONE",
@@ -390,18 +446,22 @@
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_crypt_hound",
-          "enemyPool": ["enemy_crypt_hound", "enemy_gargoyle"],
-          "statScale": 1.41,
-          "shieldLayers": 0
+          "enemyId": "enemy_spearman",
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman"],
+          "statScale": 5.95,
+          "shieldLayers": 0,
+          "hpScale": 11.6,
+          "atkScale": 3.05
         },
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_plague_acolyte",
-          "enemyPool": ["enemy_plague_acolyte", "enemy_gargoyle"],
-          "statScale": 1.41,
-          "shieldLayers": 0
+          "enemyId": "enemy_gargoyle",
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman"],
+          "statScale": 5.95,
+          "shieldLayers": 0,
+          "hpScale": 11.6,
+          "atkScale": 3.05
         },
         {
           "type": "EVENT",
@@ -410,10 +470,12 @@
         {
           "type": "BATTLE",
           "role": "ELITE",
-          "enemyId": "enemy_vaelor",
+          "enemyId": "enemy_malvok",
           "enemyPool": ["enemy_malvok", "enemy_vaelor"],
-          "statScale": 1.58,
-          "shieldLayers": 2
+          "statScale": 5.03,
+          "shieldLayers": 2,
+          "hpScale": 9.31,
+          "atkScale": 2.72
         },
         {
           "type": "REST"
@@ -421,9 +483,12 @@
         {
           "type": "BATTLE",
           "role": "BOSS",
-          "enemyId": "enemy_cathedral_warden",
-          "statScale": 1.19,
-          "shieldLayers": 3
+          "enemyId": "enemy_malvok",
+          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
+          "statScale": 5.24,
+          "shieldLayers": 3,
+          "hpScale": 10.1,
+          "atkScale": 2.72
         }
       ]
     },
@@ -434,19 +499,18 @@
       "isBoss": false,
       "recommendedPower": 440,
       "waves": [
-        "enemy_crypt_hound",
-        "enemy_iron_flagellant",
-        "enemy_plague_acolyte"
+        "enemy_kobold_mage",
+        "enemy_spearman"
       ],
       "rewards": {
-        "gold": 430,
-        "upgradeStones": 18,
+        "gold": 320,
+        "upgradeStones": 2,
         "gems": 0,
         "firstClearGems": 50,
-        "equipmentDropChance": 0.42,
+        "equipmentDropChance": 0.21,
         "dropPool": [
-          "eq_blood_loop",
-          "eq_crypt_plate"
+          "eq_iron_band",
+          "eq_penitent_shroud"
         ]
       },
       "mutator": "NONE",
@@ -454,18 +518,22 @@
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_plague_acolyte",
-          "enemyPool": ["enemy_plague_acolyte", "enemy_gargoyle"],
-          "statScale": 1.49,
-          "shieldLayers": 0
+          "enemyId": "enemy_kobold_mage",
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman"],
+          "statScale": 6.53,
+          "shieldLayers": 0,
+          "hpScale": 12.8,
+          "atkScale": 3.33
         },
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_iron_flagellant",
-          "enemyPool": ["enemy_iron_flagellant", "enemy_gargoyle"],
-          "statScale": 1.49,
-          "shieldLayers": 0
+          "enemyId": "enemy_spearman",
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman"],
+          "statScale": 6.53,
+          "shieldLayers": 0,
+          "hpScale": 12.8,
+          "atkScale": 3.33
         },
         {
           "type": "EVENT",
@@ -474,10 +542,12 @@
         {
           "type": "BATTLE",
           "role": "ELITE",
-          "enemyId": "enemy_vaelor",
+          "enemyId": "enemy_malvok",
           "enemyPool": ["enemy_malvok", "enemy_vaelor"],
-          "statScale": 1.67,
-          "shieldLayers": 2
+          "statScale": 5.57,
+          "shieldLayers": 2,
+          "hpScale": 10.5,
+          "atkScale": 2.95
         },
         {
           "type": "REST"
@@ -485,9 +555,12 @@
         {
           "type": "BATTLE",
           "role": "BOSS",
-          "enemyId": "enemy_cathedral_warden",
-          "statScale": 1.26,
-          "shieldLayers": 3
+          "enemyId": "enemy_malvok",
+          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
+          "statScale": 5.77,
+          "shieldLayers": 3,
+          "hpScale": 11.3,
+          "atkScale": 2.95
         }
       ]
     },
@@ -498,19 +571,18 @@
       "isBoss": false,
       "recommendedPower": 500,
       "waves": [
-        "enemy_kobold_mage",
-        "enemy_iron_flagellant",
-        "enemy_plague_acolyte"
+        "enemy_gargoyle",
+        "enemy_kobold_mage"
       ],
       "rewards": {
-        "gold": 490,
-        "upgradeStones": 22,
+        "gold": 370,
+        "upgradeStones": 3,
         "gems": 0,
         "firstClearGems": 60,
-        "equipmentDropChance": 0.45,
+        "equipmentDropChance": 0.23,
         "dropPool": [
-          "eq_oathbreaker_blade",
-          "eq_blood_loop"
+          "eq_grave_cleaver",
+          "eq_iron_band"
         ]
       },
       "mutator": "NONE",
@@ -518,18 +590,22 @@
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_iron_flagellant",
-          "enemyPool": ["enemy_iron_flagellant", "enemy_gargoyle"],
-          "statScale": 1.57,
-          "shieldLayers": 0
+          "enemyId": "enemy_gargoyle",
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman"],
+          "statScale": 6.99,
+          "shieldLayers": 0,
+          "hpScale": 13.9,
+          "atkScale": 3.52
         },
         {
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_kobold_mage",
-          "enemyPool": ["enemy_kobold_mage", "enemy_gargoyle"],
-          "statScale": 1.57,
-          "shieldLayers": 0
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman"],
+          "statScale": 6.99,
+          "shieldLayers": 0,
+          "hpScale": 13.9,
+          "atkScale": 3.52
         },
         {
           "type": "EVENT",
@@ -538,10 +614,12 @@
         {
           "type": "BATTLE",
           "role": "ELITE",
-          "enemyId": "enemy_vaelor",
+          "enemyId": "enemy_malvok",
           "enemyPool": ["enemy_malvok", "enemy_vaelor"],
-          "statScale": 1.76,
-          "shieldLayers": 2
+          "statScale": 6.11,
+          "shieldLayers": 2,
+          "hpScale": 12.1,
+          "atkScale": 3.09
         },
         {
           "type": "REST"
@@ -549,9 +627,12 @@
         {
           "type": "BATTLE",
           "role": "BOSS",
-          "enemyId": "enemy_cathedral_warden",
-          "statScale": 1.33,
-          "shieldLayers": 3
+          "enemyId": "enemy_malvok",
+          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
+          "statScale": 6.36,
+          "shieldLayers": 3,
+          "hpScale": 13.1,
+          "atkScale": 3.09
         }
       ]
     },
@@ -562,21 +643,21 @@
       "isBoss": true,
       "recommendedPower": 580,
       "waves": [
-        "enemy_iron_flagellant",
-        "enemy_kobold_mage",
-        "enemy_cathedral_warden"
+        "enemy_spearman",
+        "enemy_gargoyle",
+        "enemy_kobold_mage"
       ],
       "rewards": {
-        "gold": 750,
-        "upgradeStones": 35,
-        "gems": 30,
+        "gold": 560,
+        "upgradeStones": 4,
+        "gems": 0,
         "firstClearGems": 150,
         "equipmentDropChance": 1.0,
         "dropPool": [
-          "eq_crimson_reaper",
-          "eq_sovereign_mail",
-          "eq_eclipse_band",
-          "eq_warden_seal"
+          "eq_grave_cleaver",
+          "eq_penitent_shroud",
+          "eq_iron_band",
+          "eq_ashen_rosary"
         ]
       },
       "mutator": "NONE",
@@ -584,18 +665,22 @@
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_kobold_mage",
-          "enemyPool": ["enemy_kobold_mage", "enemy_gargoyle"],
-          "statScale": 1.65,
-          "shieldLayers": 0
+          "enemyId": "enemy_spearman",
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman"],
+          "statScale": 7.6,
+          "shieldLayers": 0,
+          "hpScale": 15.4,
+          "atkScale": 3.75
         },
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_spearman",
-          "enemyPool": ["enemy_spearman", "enemy_gargoyle"],
-          "statScale": 1.65,
-          "shieldLayers": 0
+          "enemyId": "enemy_gargoyle",
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman"],
+          "statScale": 7.6,
+          "shieldLayers": 0,
+          "hpScale": 15.4,
+          "atkScale": 3.75
         },
         {
           "type": "EVENT",
@@ -604,18 +689,22 @@
         {
           "type": "BATTLE",
           "role": "ELITE",
-          "enemyId": "enemy_vaelor",
+          "enemyId": "enemy_malvok",
           "enemyPool": ["enemy_malvok", "enemy_vaelor"],
-          "statScale": 1.9,
-          "shieldLayers": 3
+          "statScale": 6.1,
+          "shieldLayers": 3,
+          "hpScale": 11.1,
+          "atkScale": 3.35
         },
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_plague_acolyte",
-          "enemyPool": ["enemy_plague_acolyte", "enemy_gargoyle"],
-          "statScale": 1.73,
-          "shieldLayers": 0
+          "enemyId": "enemy_kobold_mage",
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman"],
+          "statScale": 7.6,
+          "shieldLayers": 0,
+          "hpScale": 15.4,
+          "atkScale": 3.75
         },
         {
           "type": "REST"
@@ -624,8 +713,10 @@
           "type": "BATTLE",
           "role": "BOSS",
           "enemyId": "enemy_veyrath",
-          "statScale": 1.0,
-          "shieldLayers": 3
+          "statScale": 7.86,
+          "shieldLayers": 3,
+          "hpScale": 19.8,
+          "atkScale": 3.12
         }
       ]
     },
@@ -637,25 +728,29 @@
       "mutator": "POISON_MIASMA",
       "recommendedPower": 650,
       "waves": [
-        "enemy_iron_flagellant",
-        "enemy_choir_inquisitor"
+        "enemy_spearman",
+        "enemy_gargoyle"
       ],
       "nodes": [
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_iron_flagellant",
-          "enemyPool": ["enemy_iron_flagellant", "enemy_gargoyle"],
-          "statScale": 1.38,
-          "shieldLayers": 0
+          "enemyId": "enemy_spearman",
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman"],
+          "statScale": 8.44,
+          "shieldLayers": 0,
+          "hpScale": 17.1,
+          "atkScale": 4.17
         },
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_kobold_mage",
-          "enemyPool": ["enemy_kobold_mage", "enemy_gargoyle"],
-          "statScale": 1.38,
-          "shieldLayers": 0
+          "enemyId": "enemy_gargoyle",
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman"],
+          "statScale": 8.44,
+          "shieldLayers": 0,
+          "hpScale": 17.1,
+          "atkScale": 4.17
         },
         {
           "type": "EVENT",
@@ -666,8 +761,10 @@
           "role": "ELITE",
           "enemyId": "enemy_malvok",
           "enemyPool": ["enemy_malvok", "enemy_vaelor"],
-          "statScale": 1.59,
-          "shieldLayers": 3
+          "statScale": 6.32,
+          "shieldLayers": 3,
+          "hpScale": 11.0,
+          "atkScale": 3.63
         },
         {
           "type": "REST"
@@ -675,22 +772,25 @@
         {
           "type": "BATTLE",
           "role": "BOSS",
-          "enemyId": "enemy_choir_inquisitor",
-          "statScale": 1.45,
-          "shieldLayers": 3
+          "enemyId": "enemy_malvok",
+          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
+          "statScale": 7.08,
+          "shieldLayers": 3,
+          "hpScale": 13.8,
+          "atkScale": 3.63
         }
       ],
       "rewards": {
-        "gold": 720,
-        "upgradeStones": 32,
+        "gold": 540,
+        "upgradeStones": 4,
         "gems": 0,
         "firstClearGems": 65,
-        "equipmentDropChance": 0.55,
+        "equipmentDropChance": 0.28,
         "dropPool": [
-          "eq_crimson_reaper",
-          "eq_sovereign_mail",
-          "eq_eclipse_band",
-          "eq_warden_seal"
+          "eq_grave_cleaver",
+          "eq_penitent_shroud",
+          "eq_iron_band",
+          "eq_ashen_rosary"
         ]
       }
     },
@@ -703,24 +803,28 @@
       "recommendedPower": 700,
       "waves": [
         "enemy_kobold_mage",
-        "enemy_choir_inquisitor"
+        "enemy_spearman"
       ],
       "nodes": [
         {
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_kobold_mage",
-          "enemyPool": ["enemy_kobold_mage", "enemy_gargoyle"],
-          "statScale": 1.46,
-          "shieldLayers": 0
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman"],
+          "statScale": 8.65,
+          "shieldLayers": 0,
+          "hpScale": 17.5,
+          "atkScale": 4.28
         },
         {
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_spearman",
-          "enemyPool": ["enemy_spearman", "enemy_gargoyle"],
-          "statScale": 1.46,
-          "shieldLayers": 0
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman"],
+          "statScale": 8.65,
+          "shieldLayers": 0,
+          "hpScale": 17.5,
+          "atkScale": 4.28
         },
         {
           "type": "EVENT",
@@ -731,8 +835,10 @@
           "role": "ELITE",
           "enemyId": "enemy_malvok",
           "enemyPool": ["enemy_malvok", "enemy_vaelor"],
-          "statScale": 1.68,
-          "shieldLayers": 3
+          "statScale": 6.8,
+          "shieldLayers": 3,
+          "hpScale": 12.3,
+          "atkScale": 3.76
         },
         {
           "type": "REST"
@@ -740,22 +846,25 @@
         {
           "type": "BATTLE",
           "role": "BOSS",
-          "enemyId": "enemy_choir_inquisitor",
-          "statScale": 1.53,
-          "shieldLayers": 3
+          "enemyId": "enemy_malvok",
+          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
+          "statScale": 7.23,
+          "shieldLayers": 3,
+          "hpScale": 13.9,
+          "atkScale": 3.76
         }
       ],
       "rewards": {
-        "gold": 790,
-        "upgradeStones": 36,
+        "gold": 590,
+        "upgradeStones": 4,
         "gems": 0,
         "firstClearGems": 65,
-        "equipmentDropChance": 0.55,
+        "equipmentDropChance": 0.28,
         "dropPool": [
-          "eq_crimson_reaper",
-          "eq_sovereign_mail",
-          "eq_eclipse_band",
-          "eq_warden_seal"
+          "eq_grave_cleaver",
+          "eq_penitent_shroud",
+          "eq_iron_band",
+          "eq_ashen_rosary"
         ]
       }
     },
@@ -767,25 +876,29 @@
       "mutator": "POISON_MIASMA",
       "recommendedPower": 750,
       "waves": [
-        "enemy_hollow_footman",
-        "enemy_choir_inquisitor"
+        "enemy_gargoyle",
+        "enemy_kobold_mage"
       ],
       "nodes": [
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_spearman",
-          "enemyPool": ["enemy_spearman", "enemy_gargoyle"],
-          "statScale": 1.54,
-          "shieldLayers": 0
+          "enemyId": "enemy_gargoyle",
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman"],
+          "statScale": 9.4,
+          "shieldLayers": 0,
+          "hpScale": 19.3,
+          "atkScale": 4.58
         },
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_crypt_hound",
-          "enemyPool": ["enemy_crypt_hound", "enemy_gargoyle"],
-          "statScale": 1.54,
-          "shieldLayers": 0
+          "enemyId": "enemy_kobold_mage",
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman"],
+          "statScale": 9.4,
+          "shieldLayers": 0,
+          "hpScale": 19.3,
+          "atkScale": 4.58
         },
         {
           "type": "EVENT",
@@ -796,8 +909,10 @@
           "role": "ELITE",
           "enemyId": "enemy_malvok",
           "enemyPool": ["enemy_malvok", "enemy_vaelor"],
-          "statScale": 1.77,
-          "shieldLayers": 3
+          "statScale": 7.59,
+          "shieldLayers": 3,
+          "hpScale": 14.2,
+          "atkScale": 4.06
         },
         {
           "type": "REST"
@@ -805,22 +920,25 @@
         {
           "type": "BATTLE",
           "role": "BOSS",
-          "enemyId": "enemy_choir_inquisitor",
-          "statScale": 1.62,
-          "shieldLayers": 3
+          "enemyId": "enemy_malvok",
+          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
+          "statScale": 7.88,
+          "shieldLayers": 3,
+          "hpScale": 15.3,
+          "atkScale": 4.06
         }
       ],
       "rewards": {
-        "gold": 860,
-        "upgradeStones": 40,
+        "gold": 640,
+        "upgradeStones": 5,
         "gems": 0,
         "firstClearGems": 65,
-        "equipmentDropChance": 0.55,
+        "equipmentDropChance": 0.28,
         "dropPool": [
-          "eq_crimson_reaper",
-          "eq_sovereign_mail",
-          "eq_eclipse_band",
-          "eq_warden_seal"
+          "eq_grave_cleaver",
+          "eq_penitent_shroud",
+          "eq_iron_band",
+          "eq_ashen_rosary"
         ]
       }
     },
@@ -832,25 +950,29 @@
       "mutator": "POISON_MIASMA",
       "recommendedPower": 800,
       "waves": [
-        "enemy_crypt_hound",
-        "enemy_choir_inquisitor"
+        "enemy_spearman",
+        "enemy_gargoyle"
       ],
       "nodes": [
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_crypt_hound",
-          "enemyPool": ["enemy_crypt_hound", "enemy_gargoyle"],
-          "statScale": 1.62,
-          "shieldLayers": 0
+          "enemyId": "enemy_spearman",
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman"],
+          "statScale": 9.86,
+          "shieldLayers": 0,
+          "hpScale": 20.3,
+          "atkScale": 4.79
         },
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_plague_acolyte",
-          "enemyPool": ["enemy_plague_acolyte", "enemy_gargoyle"],
-          "statScale": 1.62,
-          "shieldLayers": 0
+          "enemyId": "enemy_gargoyle",
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman"],
+          "statScale": 9.86,
+          "shieldLayers": 0,
+          "hpScale": 20.3,
+          "atkScale": 4.79
         },
         {
           "type": "EVENT",
@@ -861,8 +983,10 @@
           "role": "ELITE",
           "enemyId": "enemy_malvok",
           "enemyPool": ["enemy_malvok", "enemy_vaelor"],
-          "statScale": 1.86,
-          "shieldLayers": 3
+          "statScale": 7.96,
+          "shieldLayers": 3,
+          "hpScale": 15.0,
+          "atkScale": 4.22
         },
         {
           "type": "REST"
@@ -870,22 +994,25 @@
         {
           "type": "BATTLE",
           "role": "BOSS",
-          "enemyId": "enemy_choir_inquisitor",
-          "statScale": 1.7,
-          "shieldLayers": 3
+          "enemyId": "enemy_malvok",
+          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
+          "statScale": 8.27,
+          "shieldLayers": 3,
+          "hpScale": 16.2,
+          "atkScale": 4.22
         }
       ],
       "rewards": {
-        "gold": 930,
-        "upgradeStones": 44,
+        "gold": 700,
+        "upgradeStones": 5,
         "gems": 0,
         "firstClearGems": 65,
-        "equipmentDropChance": 0.55,
+        "equipmentDropChance": 0.28,
         "dropPool": [
-          "eq_crimson_reaper",
-          "eq_sovereign_mail",
-          "eq_eclipse_band",
-          "eq_warden_seal"
+          "eq_grave_cleaver",
+          "eq_penitent_shroud",
+          "eq_iron_band",
+          "eq_ashen_rosary"
         ]
       }
     },
@@ -897,25 +1024,30 @@
       "mutator": "POISON_MIASMA",
       "recommendedPower": 850,
       "waves": [
-        "enemy_plague_acolyte",
-        "enemy_cathedral_warden"
+        "enemy_kobold_mage",
+        "enemy_spearman",
+        "enemy_gargoyle"
       ],
       "nodes": [
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_plague_acolyte",
-          "enemyPool": ["enemy_plague_acolyte", "enemy_gargoyle"],
-          "statScale": 1.7,
-          "shieldLayers": 0
+          "enemyId": "enemy_kobold_mage",
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman"],
+          "statScale": 10.54,
+          "shieldLayers": 0,
+          "hpScale": 21.5,
+          "atkScale": 5.17
         },
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_iron_flagellant",
-          "enemyPool": ["enemy_iron_flagellant", "enemy_gargoyle"],
-          "statScale": 1.7,
-          "shieldLayers": 0
+          "enemyId": "enemy_spearman",
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman"],
+          "statScale": 10.54,
+          "shieldLayers": 0,
+          "hpScale": 21.5,
+          "atkScale": 5.17
         },
         {
           "type": "EVENT",
@@ -926,16 +1058,20 @@
           "role": "ELITE",
           "enemyId": "enemy_malvok",
           "enemyPool": ["enemy_malvok", "enemy_vaelor"],
-          "statScale": 1.95,
-          "shieldLayers": 3
+          "statScale": 8.04,
+          "shieldLayers": 3,
+          "hpScale": 14.3,
+          "atkScale": 4.52
         },
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_plague_acolyte",
-          "enemyPool": ["enemy_plague_acolyte", "enemy_gargoyle"],
-          "statScale": 1.7,
-          "shieldLayers": 0
+          "enemyId": "enemy_gargoyle",
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman"],
+          "statScale": 10.54,
+          "shieldLayers": 0,
+          "hpScale": 21.5,
+          "atkScale": 5.17
         },
         {
           "type": "REST"
@@ -944,21 +1080,23 @@
           "type": "BATTLE",
           "role": "BOSS",
           "enemyId": "enemy_veyrath",
-          "statScale": 2.04,
-          "shieldLayers": 3
+          "statScale": 10.62,
+          "shieldLayers": 3,
+          "hpScale": 27.0,
+          "atkScale": 4.18
         }
       ],
       "rewards": {
-        "gold": 1000,
-        "upgradeStones": 48,
-        "gems": 35,
+        "gold": 750,
+        "upgradeStones": 6,
+        "gems": 0,
         "firstClearGems": 160,
         "equipmentDropChance": 1.0,
         "dropPool": [
-          "eq_crimson_reaper",
-          "eq_sovereign_mail",
-          "eq_eclipse_band",
-          "eq_warden_seal"
+          "eq_grave_cleaver",
+          "eq_penitent_shroud",
+          "eq_iron_band",
+          "eq_ashen_rosary"
         ]
       }
     },
@@ -971,24 +1109,28 @@
       "recommendedPower": 900,
       "waves": [
         "enemy_kobold_mage",
-        "enemy_cathedral_warden"
+        "enemy_spearman"
       ],
       "nodes": [
         {
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_kobold_mage",
-          "enemyPool": ["enemy_kobold_mage", "enemy_gargoyle"],
-          "statScale": 1.73,
-          "shieldLayers": 0
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman"],
+          "statScale": 10.99,
+          "shieldLayers": 0,
+          "hpScale": 22.7,
+          "atkScale": 5.32
         },
         {
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_spearman",
-          "enemyPool": ["enemy_spearman", "enemy_gargoyle"],
-          "statScale": 1.73,
-          "shieldLayers": 0
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman"],
+          "statScale": 10.99,
+          "shieldLayers": 0,
+          "hpScale": 22.7,
+          "atkScale": 5.32
         },
         {
           "type": "EVENT",
@@ -999,8 +1141,10 @@
           "role": "ELITE",
           "enemyId": "enemy_malvok",
           "enemyPool": ["enemy_malvok", "enemy_vaelor"],
-          "statScale": 1.99,
-          "shieldLayers": 3
+          "statScale": 8.85,
+          "shieldLayers": 3,
+          "hpScale": 16.8,
+          "atkScale": 4.66
         },
         {
           "type": "REST"
@@ -1008,22 +1152,25 @@
         {
           "type": "BATTLE",
           "role": "BOSS",
-          "enemyId": "enemy_cathedral_warden",
-          "statScale": 1.82,
-          "shieldLayers": 3
+          "enemyId": "enemy_malvok",
+          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
+          "statScale": 9.18,
+          "shieldLayers": 3,
+          "hpScale": 18.1,
+          "atkScale": 4.66
         }
       ],
       "rewards": {
-        "gold": 970,
-        "upgradeStones": 42,
+        "gold": 730,
+        "upgradeStones": 5,
         "gems": 0,
         "firstClearGems": 65,
-        "equipmentDropChance": 0.55,
+        "equipmentDropChance": 0.28,
         "dropPool": [
-          "eq_crimson_reaper",
-          "eq_sovereign_mail",
-          "eq_eclipse_band",
-          "eq_warden_seal"
+          "eq_grave_cleaver",
+          "eq_penitent_shroud",
+          "eq_iron_band",
+          "eq_ashen_rosary"
         ]
       }
     },
@@ -1035,25 +1182,29 @@
       "mutator": "BLIND_FOG",
       "recommendedPower": 950,
       "waves": [
-        "enemy_hollow_footman",
-        "enemy_cathedral_warden"
+        "enemy_gargoyle",
+        "enemy_kobold_mage"
       ],
       "nodes": [
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_spearman",
-          "enemyPool": ["enemy_spearman", "enemy_gargoyle"],
-          "statScale": 1.81,
-          "shieldLayers": 0
+          "enemyId": "enemy_gargoyle",
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman"],
+          "statScale": 11.56,
+          "shieldLayers": 0,
+          "hpScale": 23.7,
+          "atkScale": 5.64
         },
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_crypt_hound",
-          "enemyPool": ["enemy_crypt_hound", "enemy_gargoyle"],
-          "statScale": 1.81,
-          "shieldLayers": 0
+          "enemyId": "enemy_kobold_mage",
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman"],
+          "statScale": 11.56,
+          "shieldLayers": 0,
+          "hpScale": 23.7,
+          "atkScale": 5.64
         },
         {
           "type": "EVENT",
@@ -1064,8 +1215,10 @@
           "role": "ELITE",
           "enemyId": "enemy_malvok",
           "enemyPool": ["enemy_malvok", "enemy_vaelor"],
-          "statScale": 2.08,
-          "shieldLayers": 3
+          "statScale": 8.74,
+          "shieldLayers": 3,
+          "hpScale": 15.2,
+          "atkScale": 5.02
         },
         {
           "type": "REST"
@@ -1073,52 +1226,59 @@
         {
           "type": "BATTLE",
           "role": "BOSS",
-          "enemyId": "enemy_cathedral_warden",
-          "statScale": 1.9,
-          "shieldLayers": 3
+          "enemyId": "enemy_malvok",
+          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
+          "statScale": 10.19,
+          "shieldLayers": 3,
+          "hpScale": 20.7,
+          "atkScale": 5.02
         }
       ],
       "rewards": {
-        "gold": 1040,
-        "upgradeStones": 46,
+        "gold": 780,
+        "upgradeStones": 6,
         "gems": 0,
         "firstClearGems": 65,
-        "equipmentDropChance": 0.55,
+        "equipmentDropChance": 0.28,
         "dropPool": [
-          "eq_crimson_reaper",
-          "eq_sovereign_mail",
-          "eq_eclipse_band",
-          "eq_warden_seal"
+          "eq_grave_cleaver",
+          "eq_penitent_shroud",
+          "eq_iron_band",
+          "eq_ashen_rosary"
         ]
       }
     },
     {
       "chapter": 3,
       "stage": 3,
-      "name": "LanternGrave",
+      "name": "Lantern Grave",
       "isBoss": false,
       "mutator": "BLIND_FOG",
       "recommendedPower": 1000,
       "waves": [
-        "enemy_crypt_hound",
-        "enemy_cathedral_warden"
+        "enemy_spearman",
+        "enemy_gargoyle"
       ],
       "nodes": [
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_crypt_hound",
-          "enemyPool": ["enemy_crypt_hound", "enemy_gargoyle"],
-          "statScale": 1.89,
-          "shieldLayers": 0
+          "enemyId": "enemy_spearman",
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman"],
+          "statScale": 11.81,
+          "shieldLayers": 0,
+          "hpScale": 24.2,
+          "atkScale": 5.76
         },
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_plague_acolyte",
-          "enemyPool": ["enemy_plague_acolyte", "enemy_gargoyle"],
-          "statScale": 1.89,
-          "shieldLayers": 0
+          "enemyId": "enemy_gargoyle",
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman"],
+          "statScale": 11.81,
+          "shieldLayers": 0,
+          "hpScale": 24.2,
+          "atkScale": 5.76
         },
         {
           "type": "EVENT",
@@ -1129,8 +1289,10 @@
           "role": "ELITE",
           "enemyId": "enemy_malvok",
           "enemyPool": ["enemy_malvok", "enemy_vaelor"],
-          "statScale": 2.17,
-          "shieldLayers": 3
+          "statScale": 9.11,
+          "shieldLayers": 3,
+          "hpScale": 16.1,
+          "atkScale": 5.15
         },
         {
           "type": "REST"
@@ -1138,22 +1300,25 @@
         {
           "type": "BATTLE",
           "role": "BOSS",
-          "enemyId": "enemy_cathedral_warden",
-          "statScale": 1.98,
-          "shieldLayers": 3
+          "enemyId": "enemy_malvok",
+          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
+          "statScale": 10.25,
+          "shieldLayers": 3,
+          "hpScale": 20.4,
+          "atkScale": 5.15
         }
       ],
       "rewards": {
-        "gold": 1110,
-        "upgradeStones": 50,
+        "gold": 830,
+        "upgradeStones": 6,
         "gems": 0,
         "firstClearGems": 65,
-        "equipmentDropChance": 0.55,
+        "equipmentDropChance": 0.28,
         "dropPool": [
-          "eq_crimson_reaper",
-          "eq_sovereign_mail",
-          "eq_eclipse_band",
-          "eq_warden_seal"
+          "eq_grave_cleaver",
+          "eq_penitent_shroud",
+          "eq_iron_band",
+          "eq_ashen_rosary"
         ]
       }
     },
@@ -1165,25 +1330,29 @@
       "mutator": "BLIND_FOG",
       "recommendedPower": 1050,
       "waves": [
-        "enemy_plague_acolyte",
-        "enemy_cathedral_warden"
+        "enemy_kobold_mage",
+        "enemy_spearman"
       ],
       "nodes": [
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_plague_acolyte",
-          "enemyPool": ["enemy_plague_acolyte", "enemy_gargoyle"],
-          "statScale": 1.97,
-          "shieldLayers": 0
+          "enemyId": "enemy_kobold_mage",
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman"],
+          "statScale": 12.6,
+          "shieldLayers": 0,
+          "hpScale": 25.7,
+          "atkScale": 6.18
         },
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_iron_flagellant",
-          "enemyPool": ["enemy_iron_flagellant", "enemy_gargoyle"],
-          "statScale": 1.97,
-          "shieldLayers": 0
+          "enemyId": "enemy_spearman",
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman"],
+          "statScale": 12.6,
+          "shieldLayers": 0,
+          "hpScale": 25.7,
+          "atkScale": 6.18
         },
         {
           "type": "EVENT",
@@ -1194,8 +1363,10 @@
           "role": "ELITE",
           "enemyId": "enemy_malvok",
           "enemyPool": ["enemy_malvok", "enemy_vaelor"],
-          "statScale": 2.27,
-          "shieldLayers": 3
+          "statScale": 9.39,
+          "shieldLayers": 3,
+          "hpScale": 16.0,
+          "atkScale": 5.51
         },
         {
           "type": "REST"
@@ -1203,22 +1374,25 @@
         {
           "type": "BATTLE",
           "role": "BOSS",
-          "enemyId": "enemy_cathedral_warden",
-          "statScale": 2.07,
-          "shieldLayers": 3
+          "enemyId": "enemy_malvok",
+          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
+          "statScale": 10.81,
+          "shieldLayers": 3,
+          "hpScale": 21.2,
+          "atkScale": 5.51
         }
       ],
       "rewards": {
-        "gold": 1180,
-        "upgradeStones": 54,
+        "gold": 880,
+        "upgradeStones": 6,
         "gems": 0,
         "firstClearGems": 65,
-        "equipmentDropChance": 0.55,
+        "equipmentDropChance": 0.28,
         "dropPool": [
-          "eq_crimson_reaper",
-          "eq_sovereign_mail",
-          "eq_eclipse_band",
-          "eq_warden_seal"
+          "eq_grave_cleaver",
+          "eq_penitent_shroud",
+          "eq_iron_band",
+          "eq_ashen_rosary"
         ]
       }
     },
@@ -1230,25 +1404,30 @@
       "mutator": "BLIND_FOG",
       "recommendedPower": 1100,
       "waves": [
-        "enemy_iron_flagellant",
-        "enemy_cathedral_warden"
+        "enemy_gargoyle",
+        "enemy_kobold_mage",
+        "enemy_spearman"
       ],
       "nodes": [
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_iron_flagellant",
-          "enemyPool": ["enemy_iron_flagellant", "enemy_gargoyle"],
-          "statScale": 2.05,
-          "shieldLayers": 0
+          "enemyId": "enemy_gargoyle",
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman"],
+          "statScale": 13.24,
+          "shieldLayers": 0,
+          "hpScale": 26.5,
+          "atkScale": 6.62
         },
         {
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_kobold_mage",
-          "enemyPool": ["enemy_kobold_mage", "enemy_gargoyle"],
-          "statScale": 2.05,
-          "shieldLayers": 0
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman"],
+          "statScale": 13.24,
+          "shieldLayers": 0,
+          "hpScale": 26.5,
+          "atkScale": 6.62
         },
         {
           "type": "EVENT",
@@ -1259,16 +1438,20 @@
           "role": "ELITE",
           "enemyId": "enemy_malvok",
           "enemyPool": ["enemy_malvok", "enemy_vaelor"],
-          "statScale": 2.36,
-          "shieldLayers": 3
+          "statScale": 10.24,
+          "shieldLayers": 3,
+          "hpScale": 18.0,
+          "atkScale": 5.82
         },
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_plague_acolyte",
-          "enemyPool": ["enemy_plague_acolyte", "enemy_gargoyle"],
-          "statScale": 2.05,
-          "shieldLayers": 0
+          "enemyId": "enemy_spearman",
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman"],
+          "statScale": 13.24,
+          "shieldLayers": 0,
+          "hpScale": 26.5,
+          "atkScale": 6.62
         },
         {
           "type": "REST"
@@ -1277,21 +1460,23 @@
           "type": "BATTLE",
           "role": "BOSS",
           "enemyId": "enemy_veyrath",
-          "statScale": 2.46,
-          "shieldLayers": 3
+          "statScale": 13.88,
+          "shieldLayers": 3,
+          "hpScale": 35.5,
+          "atkScale": 5.43
         }
       ],
       "rewards": {
-        "gold": 1250,
-        "upgradeStones": 58,
-        "gems": 35,
+        "gold": 940,
+        "upgradeStones": 7,
+        "gems": 0,
         "firstClearGems": 160,
         "equipmentDropChance": 1.0,
         "dropPool": [
-          "eq_crimson_reaper",
-          "eq_sovereign_mail",
-          "eq_eclipse_band",
-          "eq_warden_seal"
+          "eq_grave_cleaver",
+          "eq_penitent_shroud",
+          "eq_iron_band",
+          "eq_ashen_rosary"
         ]
       }
     }

@@ -1,7 +1,7 @@
 class_name RelicRow
 extends HBoxContainer
-## The Hero tab's three Relic slots under the gear (RelicVault): an equipped Relic shows its icon, name and level; an open slot is empty;
-## a closed one shows a lock and what opens it. Tapping an open slot opens RelicPopup for it.
+## The Hero tab's three Relic slots under the name plate (RelicVault): an equipped Relic shows its icon, name and level; an open slot is
+## empty; a closed one shows a lock and what opens it. Tapping an open slot opens RelicPopup for it. Slate frames, as on Home.
 
 signal changed
 
@@ -23,17 +23,19 @@ func refresh(new_hero_id: String) -> void:
 
 func _slot(i: int, id: String, open: bool) -> Button:
 	var b := Button.new()
-	b.custom_minimum_size = Vector2(0, 150)
+	b.name = "RelicSlot%d" % (i + 1)
+	b.custom_minimum_size = Vector2(0, 120)
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	b.focus_mode = Control.FOCUS_NONE
+	HomeChrome.states(b, "slate")
 	var vb := VBoxContainer.new()
 	vb.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 8)
 	vb.alignment = BoxContainer.ALIGNMENT_CENTER
-	vb.add_theme_constant_override("separation", 2)
+	vb.add_theme_constant_override("separation", 0)
 	vb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(vb)
 	var d: Dictionary = RelicVault.def(id)
-	var ic: TextureRect = UiKit.icon_rect("lock" if not open else str(d.get("icon", "star")) if not id.is_empty() else "star", 56)
+	var ic: TextureRect = UiKit.icon_rect("lock" if not open else str(d.get("icon", "star")) if not id.is_empty() else "star", 44)
 	ic.modulate = Color(1, 1, 1, 1.0 if not id.is_empty() else (0.55 if not open else 0.25))
 	if not id.is_empty(): ic.self_modulate = Color.WHITE.lerp(Color(str(d.get("tint", "#ffffff"))), 0.35)
 	vb.add_child(ic)
@@ -49,12 +51,12 @@ func _slot(i: int, id: String, open: bool) -> Button:
 		UiTokens.style(top, "caption", UiTokens.TEXT_DIM); UiTokens.style(bottom, "caption", UiTokens.TEXT_MUTED)
 		b.disabled = true
 	elif id.is_empty():
-		top.text = "RELIC %d" % (i + 1); bottom.text = "empty"
+		top.text = Loc.t("RELIC %d") % (i + 1); bottom.text = "empty"
 		UiTokens.style(top, "caption", UiTokens.TEXT_MUTED); UiTokens.style(bottom, "caption", UiTokens.TEXT_DIM)
 		b.self_modulate = Color(0.75, 0.75, 0.8)
 	else:
 		var rarity: String = str(d.get("rarity", "COMMON"))
-		top.text = str(d.get("name", "")); bottom.text = "%s  Lv.%d" % [rarity, RelicVault.level(id)]
+		top.text = str(d.get("name", "")); bottom.text = "%s  Lv.%d" % [Loc.t(rarity), RelicVault.level(id)]
 		UiTokens.style(top, "caption", UiTokens.TEXT); UiTokens.style(bottom, "caption", RARITY_COL.get(rarity, UiTokens.TEXT) as Color)
 		b.self_modulate = RARITY_TINT.get(rarity, Color.WHITE) as Color
 	b.pressed.connect(func() -> void: open_slot(i))
@@ -64,6 +66,6 @@ func _slot(i: int, id: String, open: bool) -> Button:
 func open_slot(i: int) -> void:
 	if i >= RelicVault.slots_open(): return
 	var popup := RelicPopup.new()
-	get_tree().current_scene.add_child(popup)
+	GearInfo.popup_host(self).add_child(popup)
 	popup.open_for(hero_id, i)
 	popup.closed.connect(func() -> void: refresh(hero_id); changed.emit())

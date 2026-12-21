@@ -61,5 +61,5 @@ func _on_triggered(relic_id: String, text: String, on_enemy: bool) -> void:
 		tw.tween_property(ic, "modulate", Color.WHITE, 0.5)
 	var actor: Node2D = hud.enemy_actor if on_enemy else hud.hero_actor
 	var at: Vector2 = actor.position + Vector2(0.0 if on_enemy else 10.0, -480.0)   # above the combat words (PERFECT PARRY, STRIKE!, BLOODFIRE BURST) that rise from about -400
-	hud._spawn_floating_text(str(d.get("name", "")).to_upper(), at, RARITY_COL.get(str(d.get("rarity", "COMMON")), Color.WHITE) as Color, 24)
+	hud._spawn_floating_text(Loc.up(str(d.get("name", ""))), at, RARITY_COL.get(str(d.get("rarity", "COMMON")), Color.WHITE) as Color, 24)
 	if not text.is_empty(): hud._spawn_floating_text(text, at + Vector2(0.0, 34.0), Color(str(d.get("tint", "#ffd36a"))).lightened(0.25), 32)

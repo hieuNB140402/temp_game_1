@@ -3,22 +3,20 @@ extends RefCounted
 ## Pure static combat formulas, hero stat aggregation, defense mitigation, and Break Gauge math.
 
 const STUNNED_DAMAGE_MULTIPLIER: float = 1.30
-const RARITY_STAT_MULT: Dictionary = {"COMMON": 1.0, "RARE": 1.25, "EPIC": 1.60}
 
 
+## One piece of gear's stats at its level and its fixed passives. The rank belongs to the item (data/equipment.json); there is no
+## drop-time multiplier any more.
 static func compute_equipment_bonus(item_instance: Dictionary, template: Dictionary) -> Dictionary:
 	if template.is_empty():
 		return {"stats": {}, "passives": {}}
-	var rarity: String = str(item_instance.get("rarity", "COMMON"))
 	var level: int = maxi(1, int(item_instance.get("level", 1)))
-	var rarity_mult: float = float(RARITY_STAT_MULT.get(rarity, 1.0))
 	var base_stats: Dictionary = template.get("baseStats", {})
 	var growth: Dictionary = template.get("statGrowthPerLevel", {})
 	var stats: Dictionary = {}
 	for key: Variant in base_stats.keys():
-		stats[key] = (float(base_stats[key]) + float(growth.get(key, 0.0)) * float(level - 1)) * rarity_mult
-	var passives: Dictionary = template.get("passivesByRarity", {}).get(rarity, {})
-	return {"stats": stats, "passives": passives}
+		stats[key] = float(base_stats[key]) + float(growth.get(key, 0.0)) * float(level - 1)
+	return {"stats": stats, "passives": template.get("passives", {})}
 
 
 static func aggregate_hero_stats(hero_data: Dictionary, gear_bonuses: Array[Dictionary] = []) -> Dictionary:
@@ -36,7 +34,7 @@ static func aggregate_hero_stats(hero_data: Dictionary, gear_bonuses: Array[Dict
 	var hp_pct: float = 0.0
 	var atk_pct: float = 0.0
 	var def_pct: float = 0.0
-	var break_bonus: float = 0.0
+	var break_bonus: float = float(base.get("breakDamageBonus", 0.0))   # a hero whose kit builds less Break than the others (heroes.json baseStats, redesign phase 2)
 
 	for entry: Dictionary in gear_bonuses:
 		var resolved: Dictionary = entry
@@ -193,6 +191,17 @@ static func compute_victory_rewards(stage_data: Dictionary, cleared: Dictionary,
 	}
 
 
+## How many gear pieces a stage victory drops: the stage's rewards.equipmentDropChance (data/stages.json) rolled once, or stageRun.bossGearRolls
+## times on an isBoss stage (data/economy.json), plus one sure roll with the double-loot ad. Each roll is a uniform pick from the stage's dropPool.
+static func gear_roll_count(stage_data: Dictionary, double_loot: bool) -> int:
+	var chance: float = Economy.gear_roll_chance(stage_data)
+	var count: int = 1 if double_loot else 0
+	for _i: int in range(Economy.gear_rolls(stage_data)):
+		if randf() < chance:
+			count += 1
+	return count
+
+
 static func ember_drop(stage_data: Dictionary) -> int:
 	var dm: Node = (Engine.get_main_loop() as SceneTree).root.get_node_or_null("DataManager")
 	if dm == null:
@@ -223,10 +232,9 @@ static func commit_victory_to_save(sm: Node, stage_data: Dictionary, double_loot
 	var dropped: Array[String] = []
 	var pool: Array = stage_data.get("rewards", {}).get("dropPool", [])
 	if im != null and not pool.is_empty():
-		var rolls: int = (1 if (bool(stage_data.get("isBoss", false)) or randf() < 0.45) else 0) + (1 if double_loot else 0)
-		for _i: int in range(rolls):
+		for _i: int in range(gear_roll_count(stage_data, double_loot)):
 			var tid: String = str(pool[randi() % pool.size()])
-			im.call("add_equipment_instance", tid, "", 1, false)
+			im.call("add_equipment_instance", tid, 1, false)
 			dropped.append(tid)
 	rew["droppedItems"] = dropped
 	var won: Array = []   # Relics from the run's bag: new ones, or Hell Ember for a duplicate
@@ -239,7 +247,7 @@ static func commit_victory_to_save(sm: Node, stage_data: Dictionary, double_loot
 static func build_enemy_wave(enemy_data: Dictionary, stat_scale: float = 1.0, override_shields: int = -1, is_boss_role: bool = false) -> Dictionary:
 	var bs: Dictionary = enemy_data.get("baseStats", {})
 	var max_hp: int = maxi(1, roundi(float(bs.get("maxHp", 100)) * maxf(0.1, stat_scale)))
-	var max_break: int = maxi(1, int(bs.get("maxBreakGauge", 100)))
+	var max_break: int = maxi(1, roundi(float(bs.get("maxBreakGauge", 100)) * CombatMech.gauge_mult(str(enemy_data.get("rank", "")))))   # data/mechanics.json stagger.gaugeMult / gaugeMultByRank
 	var shields: int = override_shields if override_shields >= 0 else int(enemy_data.get("shieldLayers", 0))
 	var p2: float = float(enemy_data.get("phase2ThresholdHpRatio", 0.0))
 	if is_boss_role and p2 <= 0.0:

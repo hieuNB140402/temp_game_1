@@ -33,10 +33,10 @@ func open(row: Control, f: int) -> void:
 	for c: Node in _vb.get_children(): _vb.remove_child(c); c.queue_free()
 	var d: Dictionary = TrialRun.floor_def(f)
 	var role: String = str(d["role"])
-	_vb.add_child(_line("FLOOR %d%s" % [f, "" if role == "NORMAL" else "  •  " + role], "heading", TrialOverlay.STEEL.lightened(0.2)))
+	_vb.add_child(_line(Loc.t("FLOOR %d%s") % [f, "" if role == "NORMAL" else "  •  " + Loc.t(role)], "heading", TrialOverlay.STEEL.lightened(0.2)))
 	var dm: Node = get_tree().root.get_node_or_null("DataManager")
 	var foe: String = str((dm.call("get_enemy", str(d["enemyId"])) as Dictionary).get("name", "")) if dm != null else ""
-	if not foe.is_empty(): _vb.add_child(_line("Enemy: " + foe, "small", UiTokens.TEXT_MUTED))
+	if not foe.is_empty(): _vb.add_child(_line(Loc.t("Enemy: %s") % Loc.t(foe), "small", UiTokens.TEXT_MUTED))
 	_vb.add_child(HSeparator.new())
 	for rv: Variant in d["rules"] as Array:
 		var r: Dictionary = rv as Dictionary
@@ -47,7 +47,7 @@ func open(row: Control, f: int) -> void:
 		hb.add_child(ic)
 		var tx := VBoxContainer.new()
 		tx.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		tx.add_child(_line(str(r.get("name", "")).to_upper(), "body", UiTokens.TEXT))
+		tx.add_child(_line(Loc.up(str(r.get("name", ""))), "body", UiTokens.TEXT))
 		tx.add_child(_line(str(r.get("desc", "")), "small", UiTokens.TEXT_MUTED))
 		hb.add_child(tx)
 		_vb.add_child(hb)
@@ -55,7 +55,7 @@ func open(row: Control, f: int) -> void:
 	if TrialRun.is_claimed(f):
 		var rep: int = roundi(float(TrialRun.reward(f).get("gold", 0)) * float(TrialRun.cfg().get("replayGoldPct", 0.2)))
 		_vb.add_child(_line("CLEARED THIS WEEK", "small", UiTokens.GOLD))
-		_vb.add_child(_line("Replay: +%d GOLD (a loss still costs a try)" % rep, "body", UiTokens.GOLD_LIGHT))
+		_vb.add_child(_line(Loc.t("Replay: +%d GOLD (a loss still costs a try)") % rep, "body", UiTokens.GOLD_LIGHT))
 	else:
 		_vb.add_child(_line("FIRST CLEAR THIS WEEK", "small", UiTokens.GOLD))
 		_vb.add_child(_line(TrialRun.reward_text(TrialRun.reward(f)), "body", UiTokens.GOLD_LIGHT))

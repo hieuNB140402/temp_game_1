@@ -35,22 +35,22 @@ func open(row: Control, id: String) -> void:
 	var col: Color = Color(str(v.get("color", "#ffffff")))
 	_vb.add_child(_line(BossRushOverlay.title_of(id), "heading", col.lightened(0.15)))
 	_vb.add_child(_line(str(v.get("desc", "")), "body", UiTokens.TEXT))
-	if int(v.get("curses", 0)) > 0: _vb.add_child(_line("%d Curses out of %d, drawn when the run starts." % [int(v["curses"]), ModeCatalog.curses().size()], "small", UiTokens.TEXT_MUTED))
+	if int(v.get("curses", 0)) > 0: _vb.add_child(_line(Loc.t("%d Curses out of %d, drawn when the run starts.") % [int(v["curses"]), ModeCatalog.curses().size()], "small", UiTokens.TEXT_MUTED))
 	_vb.add_child(HSeparator.new())
 	var dm: Node = get_tree().root.get_node("DataManager")
 	var nodes: Array[Dictionary] = BossRushRun.boss_nodes(id, BountyRun.level())
 	for i: int in nodes.size():
 		var n: Dictionary = nodes[i]
-		var nm: String = str(n.get("name", (dm.call("get_enemy", str(n["enemyId"])) as Dictionary).get("name", "")))
-		var tag: String = "FINALE: %s, %s" % [nm, str(n.get("title", ""))] if bool(n.get("finale", false)) else "%d. %s" % [i + 1, nm]
-		_vb.add_child(_line("%s  •  strength x%.2f  •  %d shields" % [tag, float(n["statScale"]), int(n["shieldLayers"])], "small", UiTokens.TEXT))
+		var nm: String = Loc.t(str(n.get("name", (dm.call("get_enemy", str(n["enemyId"])) as Dictionary).get("name", ""))))
+		var tag: String = Loc.t("FINALE: %s, %s") % [nm, Loc.t(str(n.get("title", "")))] if bool(n.get("finale", false)) else "%d. %s" % [i + 1, nm]
+		_vb.add_child(_line(Loc.t("%s  •  strength x%.2f  •  %d shields") % [tag, float(n["statScale"]), int(n["shieldLayers"])], "small", UiTokens.TEXT))
 	_vb.add_child(_line("After each boss but the last: a RARE Blessing, a rest or the spoils.", "small", UiTokens.TEXT_MUTED))
 	_vb.add_child(HSeparator.new())
 	_vb.add_child(_line("CLAIMED THIS WEEK" if BossRushRun.is_claimed(id) else "THIS WEEK, ON A CLEAR", "small", UiTokens.GOLD))
 	_vb.add_child(_line(BossRushRun.reward_text(BossRushRun.reward(id)), "body", UiTokens.GOLD_LIGHT))
-	if not BossRushRun.first_done(id): _vb.add_child(_line("First clear ever: %s" % BossRushSheet._first_text(id), "small", UiTokens.GOLD_LIGHT))
+	if not BossRushRun.first_done(id): _vb.add_child(_line(Loc.t("First clear ever: %s") % BossRushSheet._first_text(id), "small", UiTokens.GOLD_LIGHT))
 	var best: int = BossRushRun.best_hits(id)
-	_vb.add_child(_line("Record: %s" % ("not cleared yet" if best < 0 else ("FLAWLESS (no hit taken)" if best == 0 else "%d hits taken" % best)), "small", UiTokens.TEXT_MUTED))
+	_vb.add_child(_line(Loc.t("Record: %s") % (Loc.t("not cleared yet") if best < 0 else (Loc.t("FLAWLESS (no hit taken)") if best == 0 else Loc.n("%d hit taken", "%d hits taken", best))), "small", UiTokens.TEXT_MUTED))
 	_vb.add_child(_line("A fall pays nothing (one Second Wind a run).", "small", UiTokens.TEXT_MUTED))
 	var hint: Label = _line("Release to close", "caption", UiTokens.TEXT_DIM, false)
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT

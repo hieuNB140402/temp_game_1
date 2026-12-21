@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any, Dict, List, Set
@@ -12,6 +13,8 @@ from typing import Any, Dict, List, Set
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from validate_relics import validate_relics  # noqa: E402
 from validate_modes import validate_modes, validate_rules  # noqa: E402
+from validate_economy import validate_economy  # noqa: E402
+from validate_shop import validate_shop  # noqa: E402
 
 REQUIRED_POSES = ("idle", "telegraph", "strike", "parry_dodge", "hurt", "defeated")
 MANDATORY_SFX = (
@@ -22,13 +25,22 @@ MANDATORY_SFX = (
     "sfx_guard_break.wav",
 )
 VALID_SLOTS = {"WEAPON", "ARMOR", "RING", "TALISMAN"}
-VALID_RARITIES = {"COMMON", "RARE", "EPIC"}
+VALID_RARITIES = {"COMMON", "RARE", "EPIC"}   # blessings and Relics
+UNIT_RANKS = {"B", "A", "S"}   # heroes and enemies (docs/ai_specs/10_redesign.md section 2)
+GEAR_RANKS = ["R", "SR", "S", "SS", "SSS"]   # gear: the rank belongs to the item
 VALID_MUTATORS = {"NONE", "POISON_MIASMA", "BLIND_FOG", "INFERNAL_GROUND", "BLOOD_SACRIFICE", "FROZEN_SOUL", "VOID_CURSE"}
 # RunEffects (scenes/battle/RunEffects.gd): the events a trigger can listen to, and the actions it can take.
 EFFECT_EVENTS = {"turn_start", "parry"}
 EFFECT_ACTIONS = {"loseMaxHpPct", "healMaxHpPct", "gainAp", "cleanse"}
 EFFECT_FILTERS = {"on", "side", "perfect"}
-EFFECT_BONUS_KEYS = {"atkPct", "defPct", "maxHpPct", "critRate", "critDamage", "parryWindowMs", "breakMult", "lifestealRatio"}
+EFFECT_BONUS_KEYS = {"atkPct", "defPct", "maxHpPct", "critRate", "critDamage", "parryWindowMs", "breakMult", "lifestealRatio", "goldPct"}
+# Blessings (docs/ai_specs/10_redesign.md section 5): small numbers, none heals. The engine still supports lifestealRatio / healMaxHpPct (skills, POISON_MIASMA).
+BLESSING_MAX_BONUS = {"atkPct": 0.15, "defPct": 0.15, "maxHpPct": 0.15, "critRate": 0.15, "critDamage": 0.15, "goldPct": 0.15, "breakMult": 0.15, "parryWindowMs": 20}
+BLESSING_PER_RARITY = 4
+BLESSING_MODES = {"STAGE", "ABYSS", "TRIAL", "TREASURE", "BOUNTY", "BOSSRUSH", "SURVIVAL"}
+# expedition.json `crossroads`: key -> (type, min, max). The Campfire and the Bonfire heal a little, the Altar costs a share of current HP.
+CROSSROADS_KEYS = {"campfireHealPct": (float, 0.0, 0.15), "bonfireHealPct": (float, 0.0, 0.25), "bonfireAp": (int, 0, 5),
+                   "altarHpCostPct": (float, 0.0, 0.5), "merchantGold": (int, 1, 500), "merchantAp": (int, 0, 5)}
 VALID_NODE_TYPES = {"BATTLE", "EVENT", "REST"}
 
 
@@ -76,10 +88,18 @@ def validate(data_dir: Path, assets_dir: Path | None) -> List[str]:
         ctx = f"heroes:{h.get('id', '?')}"
         check_keys(
             h,
-            ["id", "name", "archetype", "unlockType", "baseStats", "basicAttackId", "counterAttackId", "skillIds"],
+            ["id", "name", "archetype", "rank", "unlockType", "baseStats", "basicAttackId", "counterAttackId", "skillIds"],
             ctx,
             errors,
         )
+        if h.get("rank") not in UNIT_RANKS:
+            errors.append(f"[{ctx}] rank must be one of B, A, S, got {h.get('rank')!r}")
+        if h.get("unlockType") not in ("FREE", "GEMS"):
+            errors.append(f"[{ctx}] unlockType must be FREE or GEMS (there is no IAP), got {h.get('unlockType')!r}")
+        if h.get("unlockType") == "GEMS" and not (isinstance(h.get("unlockCost"), int) and h["unlockCost"] > 0):
+            errors.append(f"[{ctx}] a GEMS hero needs a positive integer unlockCost")
+        if "iapProductId" in h:
+            errors.append(f"[{ctx}] iapProductId must be removed: there is no IAP")
         if "id" in h:
             hero_ids.add(h["id"])
         bs = h.get("baseStats", {})
@@ -103,6 +123,11 @@ def validate(data_dir: Path, assets_dir: Path | None) -> List[str]:
 
     if not hero_ids:
         errors.append("[heroes] the game needs at least one hero")
+    if sum(1 for h in heroes_doc.get("heroes", []) if h.get("unlockType") == "FREE") != 1:
+        errors.append("[heroes] exactly one hero is free at the start (the default hero)")
+    for c in heroes_doc.get("comingSoon", []):
+        if c.get("rank") not in UNIT_RANKS or not c.get("id") or c.get("id") in hero_ids:
+            errors.append(f"[heroes.comingSoon:{c.get('id', '?')}] needs a new id and a rank B, A or S")
     for r in heroes_doc.get("retiredHeroes", []):
         rctx = f"heroes.retiredHeroes:{r.get('id', '?')}"
         if r.get("id") in hero_ids:
@@ -118,7 +143,9 @@ def validate(data_dir: Path, assets_dir: Path | None) -> List[str]:
     enemy_ids: Set[str] = set()
     for e in enemies_doc.get("enemies", []):
         ctx = f"enemies:{e.get('id', '?')}"
-        check_keys(e, ["id", "name", "tier", "baseStats", "attacks"], ctx, errors)
+        check_keys(e, ["id", "name", "tier", "rank", "baseStats", "attacks"], ctx, errors)
+        if e.get("rank") not in UNIT_RANKS:
+            errors.append(f"[{ctx}] rank must be one of B, A, S, got {e.get('rank')!r}")
         if "id" in e:
             enemy_ids.add(e["id"])
         check_keys(e.get("baseStats", {}), ["maxHp", "attack", "defense", "maxBreakGauge"], f"{ctx}.baseStats", errors)
@@ -160,17 +187,20 @@ def validate(data_dir: Path, assets_dir: Path | None) -> List[str]:
                     errors.append(f"[{hctx}] impactTimeMs ({imp}) must increase monotonically after {prev_impact}")
                 prev_impact = imp
 
-    for eq in equip_doc.get("equipmentTemplates", []):
-        ctx = f"equipment:{eq.get('id', '?')}"
-        check_keys(eq, ["id", "name", "slot", "baseRarity", "baseStats", "statGrowthPerLevel", "passivesByRarity"], ctx, errors)
-        if eq.get("slot") not in VALID_SLOTS:
-            errors.append(f"[{ctx}] invalid slot '{eq.get('slot')}'")
-        if eq.get("baseRarity") not in VALID_RARITIES:
-            errors.append(f"[{ctx}] invalid baseRarity '{eq.get('baseRarity')}'")
+    validate_gear(equip_doc, errors)
 
     for box in boxes_doc.get("lootboxes", []):
         ctx = f"lootboxes:{box.get('id', '?')}"
         check_keys(box, ["id", "cost", "dropWeights", "pityConfig"], ctx, errors)
+        weights = box.get("dropWeights", {})
+        for r in weights:
+            if r not in GEAR_RANKS:
+                errors.append(f"[{ctx}] dropWeights has an unknown rank '{r}'")
+        if abs(sum(float(v) for v in weights.values()) - 100.0) > 1e-6:
+            errors.append(f"[{ctx}] dropWeights are percents and must add up to 100, got {sum(float(v) for v in weights.values())}")
+        pity = box.get("pityConfig", {})
+        if pity and (pity.get("guaranteedRank") not in GEAR_RANKS or int(pity.get("maxPulls", 0)) < 1):
+            errors.append(f"[{ctx}] pityConfig needs a guaranteedRank (R..SSS) and maxPulls >= 1")
 
     for st in stages_doc.get("stages", []):
         ctx = f"stages:ch{st.get('chapter', '?')}_st{st.get('stage', '?')}"
@@ -204,6 +234,9 @@ def validate(data_dir: Path, assets_dir: Path | None) -> List[str]:
         if bl.get("rarity") not in VALID_RARITIES:
             errors.append(f"[{bctx}] invalid rarity '{bl.get('rarity')}'")
         validate_effect(bl, bctx, errors)
+        validate_blessing(bl, bctx, errors)
+    validate_blessing_set(exp_doc.get("blessings", []), errors)
+    validate_crossroads(exp_doc, errors)
     mut_ids = set()
     for mu in exp_doc.get("mutators", []):
         mctx = f"expedition.mutator:{mu.get('id', '?')}"
@@ -232,12 +265,15 @@ def validate(data_dir: Path, assets_dir: Path | None) -> List[str]:
     validate_audio(data_dir, hero_ids, skill_ids, errors)
     validate_karma(heroes_doc, skills_doc, errors)
     validate_mechanics(data_dir, errors)
+    validate_balance(data_dir, errors)
     stage_keys = {f"{s.get('chapter')}:{s.get('stage')}" for s in json.loads((data_dir / "stages.json").read_text(encoding="utf-8")).get("stages", [])}
     taken = {str(b.get("name", "")) for b in json.loads((data_dir / "expedition.json").read_text(encoding="utf-8")).get("blessings", [])}
     taken |= {str(e.get("name", "")) for e in json.loads((data_dir / "equipment.json").read_text(encoding="utf-8")).get("equipmentTemplates", [])}
     validate_relics(data_dir, stage_keys, taken, errors)
+    validate_shop(data_dir, boxes_doc, errors)
     relic_roles = set((json.loads((data_dir / "relics.json").read_text(encoding="utf-8")).get("drops") or {}).keys())
     validate_modes(data_dir.parent, data_dir, enemy_ids, stage_keys, mut_ids, relic_roles, errors)
+    validate_economy(data_dir, errors)
     return errors
 
 
@@ -273,12 +309,103 @@ def validate_mechanics(data_dir: Path, errors: List[str]) -> None:
             last = at
         if len([k for k in m if k not in ("at", "wrap")]) == 0:
             errors.append(f"{mctx} gives nothing")
+    sg = doc.get("stagger", {})
+    gm = sg.get("gaugeMultByRank", {})
+    for rank in ("B", "A", "S"):
+        if not isinstance(gm.get(rank), (int, float)) or not 1.0 <= gm.get(rank, 0) <= 12.0:
+            errors.append(f"[mechanics] stagger.gaugeMultByRank.{rank} must be a number 1..12 (the enemy Break gauge is its data times this)")
+    if not isinstance(sg.get("decayPct"), (int, float)) or not 0.0 <= sg.get("decayPct", -1) <= 0.5:
+        errors.append("[mechanics] stagger.decayPct must be 0..0.5")
+    if not isinstance(sg.get("immuneTurns"), int) or not 0 <= sg.get("immuneTurns", -1) <= 4:
+        errors.append("[mechanics] stagger.immuneTurns must be an int 0..4")
     for i, r in enumerate(doc.get("statusInteractions", [])):
         rctx = f"[mechanics] statusInteractions[{i}]"
         if r.get("on") not in STATUS_TYPES or r.get("with") not in STATUS_TYPES or r.get("on") == r.get("with"):
             errors.append(f"{rctx} 'on' and 'with' must be two different status types")
         if not isinstance(r.get("damagePerBurn"), int) or r["damagePerBurn"] <= 0:
             errors.append(f"{rctx} damagePerBurn must be a positive int")
+
+
+def validate_balance(data_dir: Path, errors: List[str]) -> None:
+    """data/balance.json (the owner's combat targets and the reference gear) and the hpScale / atkScale / statScale of every campaign battle node."""
+    path = data_dir / "balance.json"
+    if not path.exists():
+        errors.append("[balance] data/balance.json is missing")
+        return
+    bal = load_json(path, errors)
+    levels = bal.get("gearLevels", [])
+    stages = load_json(data_dir / "stages.json", errors).get("stages", [])
+    if len(levels) != len(stages) or any(not isinstance(v, int) or v < 0 or v > 30 for v in levels) or any(b < a for a, b in zip(levels, levels[1:])):
+        errors.append("[balance] gearLevels needs one int 0..30 per campaign stage, never going down")
+    for role in ("NORMAL", "ELITE", "FINAL", "BOSS"):
+        aim = bal.get("aims", {}).get(role, {})
+        if not isinstance(aim.get("actions"), (int, float)) or not isinstance(aim.get("hits"), (int, float)):
+            errors.append(f"[balance] aims.{role} needs actions and hits")
+    for st in stages:
+        ctx = f"stages:ch{st.get('chapter')}_st{st.get('stage')}"
+        for i, n in enumerate(st.get("nodes", [])):
+            if n.get("type") != "BATTLE":
+                continue
+            hp, atk, sc = n.get("hpScale"), n.get("atkScale"), n.get("statScale")
+            if not all(isinstance(v, (int, float)) and v > 0 for v in (hp, atk, sc)):
+                errors.append(f"[{ctx}] node {i}: hpScale, atkScale and statScale must all be positive numbers")
+            elif abs(sc - (hp * atk) ** 0.5) > 0.02 * max(1.0, sc):
+                errors.append(f"[{ctx}] node {i}: statScale {sc} must be the geometric mean of hpScale and atkScale ({(hp * atk) ** 0.5:.2f})")
+
+
+def validate_blessing(bl, ctx, errors):
+    """One Blessing: no lifesteal, no heal trigger, every bonus small, `modes` (where its effect pays) known."""
+    for k, v in (bl.get("bonuses") or {}).items():
+        if k == "lifestealRatio":
+            errors.append(f"[{ctx}] a Blessing never lifesteals (bonus 'lifestealRatio')")
+        elif k in BLESSING_MAX_BONUS and not (isinstance(v, (int, float)) and 0 < v <= BLESSING_MAX_BONUS[k]):
+            errors.append(f"[{ctx}] bonus {k} must be 0..{BLESSING_MAX_BONUS[k]} (small), got {v}")
+    for i, tr in enumerate(bl.get("triggers", [])):
+        for bad in ("healMaxHpPct", "loseMaxHpPct"):
+            if bad in tr:
+                errors.append(f"[{ctx}.trigger[{i}]] a Blessing never heals or drains HP (action '{bad}')")
+    modes = bl.get("modes")
+    if modes is not None and (not isinstance(modes, list) or not modes or any(m not in BLESSING_MODES for m in modes)):
+        errors.append(f"[{ctx}] modes must list known modes {sorted(BLESSING_MODES)}")
+
+
+def validate_blessing_set(blessings, errors):
+    """The set: unique ids and names, exactly BLESSING_PER_RARITY of each rarity."""
+    ids = [b.get("id") for b in blessings]
+    for dup in sorted({i for i in ids if ids.count(i) > 1}, key=str):
+        errors.append(f"[expedition.blessings] duplicate id '{dup}'")
+    for rar in sorted(VALID_RARITIES):
+        n = sum(1 for b in blessings if b.get("rarity") == rar)
+        if n != BLESSING_PER_RARITY:
+            errors.append(f"[expedition.blessings] needs exactly {BLESSING_PER_RARITY} {rar} Blessings, has {n}")
+
+
+def validate_crossroads(exp_doc, errors):
+    """expedition.json `crossroads` (the Ashen Crossroads, the pre-boss sanctuary): its keys, small ranges, and the event's labels say the same numbers."""
+    cx = exp_doc.get("crossroads")
+    if not isinstance(cx, dict):
+        errors.append("[expedition.crossroads] block is missing")
+        return
+    for k, (typ, lo, hi) in CROSSROADS_KEYS.items():
+        v = cx.get(k)
+        if k not in cx or isinstance(v, bool) or not isinstance(v, (int, float) if typ is float else int) or not lo <= v <= hi:
+            errors.append(f"[expedition.crossroads] {k} must be {typ.__name__} in {lo}..{hi}, got {v!r}")
+    for k in cx:
+        if k != "note" and k not in CROSSROADS_KEYS:
+            errors.append(f"[expedition.crossroads] unknown key '{k}'")
+    if any(k not in cx for k in CROSSROADS_KEYS):
+        return
+    labels = {}
+    for ev in exp_doc.get("events", []):
+        if ev.get("id") == "ev_crossroads":
+            labels = {c.get("id"): str(c.get("label", "")) for c in ev.get("choices", [])}
+    pct = lambda x: f"{round(x * 100)}%"
+    wants = {"CAMPFIRE": [f"+{pct(cx['campfireHealPct'])}"], "CAMPFIRE_AD": [f"+{pct(cx['bonfireHealPct'])}", f"+{cx['bonfireAp']} AP"],
+             "CURSED_ALTAR": [f"-{pct(cx['altarHpCostPct'])}"], "MERCHANT": [f"{cx['merchantGold']} Gold", f"+{cx['merchantAp']} AP"]}
+    for cid, parts in wants.items():
+        for part in parts:
+            if part not in re.sub(r"\+\s+", "+", labels.get(cid, "")):   # "Blessing + 2 AP" reads as "+2 AP"
+                errors.append(f"[expedition.events.ev_crossroads] choice {cid} label must show '{part}' (the crossroads numbers)")
 
 
 def validate_effect(eff, ctx, errors):
@@ -325,6 +452,35 @@ def _check_when(when: Dict[str, Any], ctx: str, errors: List[str]) -> None:
         if key == "any":
             for sub in val:
                 _check_when(sub, ctx, errors)
+
+
+def validate_gear(equip_doc: Dict[str, Any], errors: List[str]) -> None:
+    """20 items: 1 per slot per rank; mergesInto is the next rank of the same slot (SSS has none)."""
+    items = {e.get("id"): e for e in equip_doc.get("equipmentTemplates", [])}
+    seen: Dict[Any, str] = {}
+    for eq in equip_doc.get("equipmentTemplates", []):
+        ctx = f"equipment:{eq.get('id', '?')}"
+        check_keys(eq, ["id", "name", "slot", "rank", "baseStats", "statGrowthPerLevel", "passives"], ctx, errors)
+        if eq.get("slot") not in VALID_SLOTS:
+            errors.append(f"[{ctx}] invalid slot '{eq.get('slot')}'")
+        if eq.get("rank") not in GEAR_RANKS:
+            errors.append(f"[{ctx}] invalid rank '{eq.get('rank')}'")
+            continue
+        key = (eq.get("slot"), eq.get("rank"))
+        if key in seen:
+            errors.append(f"[{ctx}] a second {key[1]} {key[0]} (also {seen[key]}): one item per slot per rank")
+        seen[key] = str(eq.get("id"))
+        nxt = eq.get("mergesInto", "")
+        want = GEAR_RANKS.index(eq["rank"]) + 1
+        if want >= len(GEAR_RANKS):
+            if nxt:
+                errors.append(f"[{ctx}] an SSS item has no mergesInto")
+        elif nxt not in items or items[nxt].get("slot") != eq.get("slot") or items[nxt].get("rank") != GEAR_RANKS[want]:
+            errors.append(f"[{ctx}] mergesInto must be the {GEAR_RANKS[want]} item of the same slot, got {nxt!r}")
+    for slot in VALID_SLOTS:
+        for r in GEAR_RANKS:
+            if (slot, r) not in seen:
+                errors.append(f"[equipment] missing the {r} {slot}")
 
 
 def validate_karma(heroes_doc: Dict[str, Any], skills_doc: Dict[str, Any], errors: List[str]) -> None:

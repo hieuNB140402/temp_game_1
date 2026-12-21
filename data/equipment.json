@@ -1,200 +1,209 @@
 {
+  "_doc": "20 items: 1 per slot per rank (R white, SR blue, S orange, SS gold, SSS red). The rank belongs to the item. mergesInto is the fixed next item (3 identical items merge into it at level 1); SSS has none. TEMPORARY (Phase 1): every stat and passive is the slot base times the old rarity multipliers 1.0 / 1.25 / 1.6, extended with 2.0 / 2.5; Phase 3 (economy) sets the real numbers. iconPlaceholder: the picture is a tinted copy of the rank below until the owner sends the art.",
   "equipmentTemplates": [
     {
       "id": "eq_iron_katana",
       "name": "Worn Iron Katana",
       "slot": "WEAPON",
-      "baseRarity": "COMMON",
+      "rank": "R",
+      "mergesInto": "eq_grave_cleaver",
       "baseStats": {"attack": 12, "critRate": 0.03},
       "statGrowthPerLevel": {"attack": 3, "critRate": 0.004},
-      "passivesByRarity": {
-        "COMMON": {},
-        "RARE": {"ATK_PERCENT": 0.06},
-        "EPIC": {"ATK_PERCENT": 0.12, "CRIT_RATE_BONUS": 0.05}
-      }
+      "passives": {}
     },
     {
       "id": "eq_grave_cleaver",
       "name": "Grave-Iron Cleaver",
       "slot": "WEAPON",
-      "baseRarity": "COMMON",
-      "baseStats": {"attack": 14, "maxHp": 25},
-      "statGrowthPerLevel": {"attack": 3, "maxHp": 8},
-      "passivesByRarity": {
-        "COMMON": {},
-        "RARE": {"BREAK_DAMAGE_BONUS": 0.08},
-        "EPIC": {"BREAK_DAMAGE_BONUS": 0.16, "ATK_PERCENT": 0.08}
-      }
+      "rank": "SR",
+      "mergesInto": "eq_oathbreaker_blade",
+      "baseStats": {"attack": 15, "critRate": 0.0375},
+      "statGrowthPerLevel": {"attack": 3.75, "critRate": 0.005},
+      "passives": {"BREAK_DAMAGE_BONUS": 0.08}
     },
     {
       "id": "eq_oathbreaker_blade",
       "name": "Oathbreaker's Edge",
       "slot": "WEAPON",
-      "baseRarity": "RARE",
-      "baseStats": {"attack": 22, "critDamage": 0.15},
-      "statGrowthPerLevel": {"attack": 5, "critDamage": 0.02},
-      "passivesByRarity": {
-        "RARE": {"BREAK_DAMAGE_BONUS": 0.10},
-        "EPIC": {"BREAK_DAMAGE_BONUS": 0.22, "PARRY_WINDOW_BONUS_MS": 15}
-      }
+      "rank": "S",
+      "mergesInto": "eq_crimson_reaper",
+      "baseStats": {"attack": 19.2, "critRate": 0.048},
+      "statGrowthPerLevel": {"attack": 4.8, "critRate": 0.0064},
+      "passives": {"BREAK_DAMAGE_BONUS": 0.1, "ATK_PERCENT": 0.06}
     },
     {
       "id": "eq_crimson_reaper",
       "name": "Crimson Eclipse Odachi",
       "slot": "WEAPON",
-      "baseRarity": "EPIC",
-      "baseStats": {"attack": 30, "critRate": 0.06, "critDamage": 0.22},
-      "statGrowthPerLevel": {"attack": 6, "critDamage": 0.025},
-      "passivesByRarity": {
-        "EPIC": {"ATK_PERCENT": 0.16, "PARRY_WINDOW_BONUS_MS": 20}
-      }
+      "rank": "SS",
+      "mergesInto": "eq_eclipse_reaver",
+      "baseStats": {"attack": 24, "critRate": 0.06},
+      "statGrowthPerLevel": {"attack": 6, "critRate": 0.008},
+      "passives": {"ATK_PERCENT": 0.16, "PARRY_WINDOW_BONUS_MS": 20}
+    },
+    {
+      "id": "eq_eclipse_reaver",
+      "name": "Eclipse Reaver",
+      "slot": "WEAPON",
+      "rank": "SSS",
+      "mergesInto": "",
+      "iconPlaceholder": true,
+      "baseStats": {"attack": 30, "critRate": 0.075},
+      "statGrowthPerLevel": {"attack": 7.5, "critRate": 0.01},
+      "passives": {"ATK_PERCENT": 0.22, "CRIT_RATE_BONUS": 0.06, "PARRY_WINDOW_BONUS_MS": 25}
     },
     {
       "id": "eq_tattered_haori",
       "name": "Ashen Haori",
       "slot": "ARMOR",
-      "baseRarity": "COMMON",
+      "rank": "R",
+      "mergesInto": "eq_penitent_shroud",
       "baseStats": {"maxHp": 65, "defense": 6},
       "statGrowthPerLevel": {"maxHp": 16, "defense": 2},
-      "passivesByRarity": {
-        "COMMON": {},
-        "RARE": {"HP_PERCENT": 0.08},
-        "EPIC": {"HP_PERCENT": 0.15, "DEF_PERCENT": 0.10}
-      }
+      "passives": {}
     },
     {
       "id": "eq_penitent_shroud",
       "name": "Penitent Shroud",
       "slot": "ARMOR",
-      "baseRarity": "COMMON",
-      "baseStats": {"maxHp": 55, "defense": 8},
-      "statGrowthPerLevel": {"maxHp": 14, "defense": 2},
-      "passivesByRarity": {
-        "COMMON": {},
-        "RARE": {"DODGE_WINDOW_BONUS_MS": 15},
-        "EPIC": {"DODGE_WINDOW_BONUS_MS": 25, "HP_PERCENT": 0.12}
-      }
+      "rank": "SR",
+      "mergesInto": "eq_crypt_plate",
+      "baseStats": {"maxHp": 81.25, "defense": 7.5},
+      "statGrowthPerLevel": {"maxHp": 20, "defense": 2.5},
+      "passives": {"DODGE_WINDOW_BONUS_MS": 15}
     },
     {
       "id": "eq_crypt_plate",
       "name": "Cryptwarden Brigandine",
       "slot": "ARMOR",
-      "baseRarity": "RARE",
-      "baseStats": {"maxHp": 115, "defense": 12},
-      "statGrowthPerLevel": {"maxHp": 24, "defense": 3},
-      "passivesByRarity": {
-        "RARE": {"DEF_PERCENT": 0.10},
-        "EPIC": {"DEF_PERCENT": 0.18, "HP_PERCENT": 0.14}
-      }
+      "rank": "S",
+      "mergesInto": "eq_sovereign_mail",
+      "baseStats": {"maxHp": 104, "defense": 9.6},
+      "statGrowthPerLevel": {"maxHp": 25.6, "defense": 3.2},
+      "passives": {"DEF_PERCENT": 0.1, "HP_PERCENT": 0.06}
     },
     {
       "id": "eq_sovereign_mail",
       "name": "Cathedral Sovereign Mail",
       "slot": "ARMOR",
-      "baseRarity": "EPIC",
-      "baseStats": {"maxHp": 160, "defense": 18},
+      "rank": "SS",
+      "mergesInto": "eq_hellforged_plate",
+      "baseStats": {"maxHp": 130, "defense": 12},
       "statGrowthPerLevel": {"maxHp": 32, "defense": 4},
-      "passivesByRarity": {
-        "EPIC": {"HP_PERCENT": 0.20, "DEF_PERCENT": 0.15}
-      }
+      "passives": {"HP_PERCENT": 0.2, "DEF_PERCENT": 0.15}
+    },
+    {
+      "id": "eq_hellforged_plate",
+      "name": "Hellforged Plate",
+      "slot": "ARMOR",
+      "rank": "SSS",
+      "mergesInto": "",
+      "iconPlaceholder": true,
+      "baseStats": {"maxHp": 162.5, "defense": 15},
+      "statGrowthPerLevel": {"maxHp": 40, "defense": 5},
+      "passives": {"HP_PERCENT": 0.26, "DEF_PERCENT": 0.2, "DODGE_WINDOW_BONUS_MS": 20}
     },
     {
       "id": "eq_bone_signet",
       "name": "Bone Signet",
       "slot": "RING",
-      "baseRarity": "COMMON",
+      "rank": "R",
+      "mergesInto": "eq_iron_band",
       "baseStats": {"attack": 6, "critRate": 0.04},
       "statGrowthPerLevel": {"attack": 2, "critRate": 0.005},
-      "passivesByRarity": {
-        "COMMON": {},
-        "RARE": {"CRIT_RATE_BONUS": 0.05},
-        "EPIC": {"CRIT_RATE_BONUS": 0.10, "ATK_PERCENT": 0.08}
-      }
+      "passives": {}
     },
     {
       "id": "eq_iron_band",
       "name": "Rusted Duelist Band",
       "slot": "RING",
-      "baseRarity": "COMMON",
-      "baseStats": {"attack": 7, "defense": 3},
-      "statGrowthPerLevel": {"attack": 2, "defense": 1},
-      "passivesByRarity": {
-        "COMMON": {},
-        "RARE": {"PARRY_WINDOW_BONUS_MS": 10},
-        "EPIC": {"PARRY_WINDOW_BONUS_MS": 20, "CRIT_DAMAGE_BONUS": 0.15}
-      }
+      "rank": "SR",
+      "mergesInto": "eq_blood_loop",
+      "baseStats": {"attack": 7.5, "critRate": 0.05},
+      "statGrowthPerLevel": {"attack": 2.5, "critRate": 0.0063},
+      "passives": {"PARRY_WINDOW_BONUS_MS": 10}
     },
     {
       "id": "eq_blood_loop",
       "name": "Sanguine Loop",
       "slot": "RING",
-      "baseRarity": "RARE",
-      "baseStats": {"attack": 11, "critDamage": 0.14},
-      "statGrowthPerLevel": {"attack": 3, "critDamage": 0.02},
-      "passivesByRarity": {
-        "RARE": {"CRIT_DAMAGE_BONUS": 0.15},
-        "EPIC": {"CRIT_DAMAGE_BONUS": 0.30, "ATK_PERCENT": 0.10}
-      }
+      "rank": "S",
+      "mergesInto": "eq_eclipse_band",
+      "baseStats": {"attack": 9.6, "critRate": 0.064},
+      "statGrowthPerLevel": {"attack": 3.2, "critRate": 0.008},
+      "passives": {"CRIT_DAMAGE_BONUS": 0.15, "ATK_PERCENT": 0.05}
     },
     {
       "id": "eq_eclipse_band",
       "name": "Eclipse Reflex Ring",
       "slot": "RING",
-      "baseRarity": "EPIC",
-      "baseStats": {"attack": 14, "critRate": 0.08, "critDamage": 0.20},
-      "statGrowthPerLevel": {"attack": 4, "critRate": 0.008},
-      "passivesByRarity": {
-        "EPIC": {"PARRY_WINDOW_BONUS_MS": 25, "DODGE_WINDOW_BONUS_MS": 25}
-      }
+      "rank": "SS",
+      "mergesInto": "eq_dying_sun_band",
+      "baseStats": {"attack": 12, "critRate": 0.08},
+      "statGrowthPerLevel": {"attack": 4, "critRate": 0.01},
+      "passives": {"PARRY_WINDOW_BONUS_MS": 25, "DODGE_WINDOW_BONUS_MS": 25}
+    },
+    {
+      "id": "eq_dying_sun_band",
+      "name": "Dying Sun Band",
+      "slot": "RING",
+      "rank": "SSS",
+      "mergesInto": "",
+      "iconPlaceholder": true,
+      "baseStats": {"attack": 15, "critRate": 0.1},
+      "statGrowthPerLevel": {"attack": 5, "critRate": 0.0125},
+      "passives": {"CRIT_DAMAGE_BONUS": 0.3, "PARRY_WINDOW_BONUS_MS": 25, "DODGE_WINDOW_BONUS_MS": 25}
     },
     {
       "id": "eq_ember_charm",
       "name": "Ember Talisman",
       "slot": "TALISMAN",
-      "baseRarity": "COMMON",
+      "rank": "R",
+      "mergesInto": "eq_ashen_rosary",
       "baseStats": {"maxHp": 45, "attack": 5},
       "statGrowthPerLevel": {"maxHp": 12, "attack": 2},
-      "passivesByRarity": {
-        "COMMON": {},
-        "RARE": {"PARRY_WINDOW_BONUS_MS": 15},
-        "EPIC": {"PARRY_WINDOW_BONUS_MS": 25, "START_AP_BONUS": 1}
-      }
+      "passives": {}
     },
     {
       "id": "eq_ashen_rosary",
       "name": "Ashen Rosary",
       "slot": "TALISMAN",
-      "baseRarity": "COMMON",
-      "baseStats": {"maxHp": 50, "defense": 4},
-      "statGrowthPerLevel": {"maxHp": 12, "defense": 1},
-      "passivesByRarity": {
-        "COMMON": {},
-        "RARE": {"DODGE_WINDOW_BONUS_MS": 15},
-        "EPIC": {"DODGE_WINDOW_BONUS_MS": 25, "HP_PERCENT": 0.10}
-      }
+      "rank": "SR",
+      "mergesInto": "eq_void_bell",
+      "baseStats": {"maxHp": 56.25, "attack": 6.25},
+      "statGrowthPerLevel": {"maxHp": 15, "attack": 2.5},
+      "passives": {"DODGE_WINDOW_BONUS_MS": 15}
     },
     {
       "id": "eq_void_bell",
       "name": "Bell of the Hollow",
       "slot": "TALISMAN",
-      "baseRarity": "RARE",
-      "baseStats": {"maxHp": 85, "defense": 8},
-      "statGrowthPerLevel": {"maxHp": 18, "defense": 2},
-      "passivesByRarity": {
-        "RARE": {"START_AP_BONUS": 1},
-        "EPIC": {"START_AP_BONUS": 1, "BREAK_DAMAGE_BONUS": 0.18}
-      }
+      "rank": "S",
+      "mergesInto": "eq_warden_seal",
+      "baseStats": {"maxHp": 72, "attack": 8},
+      "statGrowthPerLevel": {"maxHp": 19.2, "attack": 3.2},
+      "passives": {"START_AP_BONUS": 1}
     },
     {
       "id": "eq_warden_seal",
       "name": "Warden's Eclipse Seal",
       "slot": "TALISMAN",
-      "baseRarity": "EPIC",
-      "baseStats": {"maxHp": 120, "attack": 12, "defense": 10},
-      "statGrowthPerLevel": {"maxHp": 22, "attack": 3},
-      "passivesByRarity": {
-        "EPIC": {"START_AP_BONUS": 2, "PARRY_WINDOW_BONUS_MS": 18}
-      }
+      "rank": "SS",
+      "mergesInto": "eq_black_sun_heart",
+      "baseStats": {"maxHp": 90, "attack": 10},
+      "statGrowthPerLevel": {"maxHp": 24, "attack": 4},
+      "passives": {"START_AP_BONUS": 2, "PARRY_WINDOW_BONUS_MS": 18}
+    },
+    {
+      "id": "eq_black_sun_heart",
+      "name": "Heart of the Black Sun",
+      "slot": "TALISMAN",
+      "rank": "SSS",
+      "mergesInto": "",
+      "iconPlaceholder": true,
+      "baseStats": {"maxHp": 112.5, "attack": 12.5},
+      "statGrowthPerLevel": {"maxHp": 30, "attack": 5},
+      "passives": {"START_AP_BONUS": 2, "PARRY_WINDOW_BONUS_MS": 25, "HP_PERCENT": 0.1}
     }
   ]
 }

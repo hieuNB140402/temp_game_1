@@ -1,0 +1,104 @@
+class_name GearCell
+extends Button
+## One piece of gear as a square cell (the hero's four slots, the bag, the upgrade and merge screens): the item's icon in a frame whose
+## rim is its rank colour (R white, SR blue, S orange, SS gold, SSS red) with the rank's letters in the top corner, its level in the corner, a mark when somebody wears it (E for the hero on show, the other hero's initial
+## otherwise). A free slot shows the slot's silhouette and name.
+
+var instance_id: String = ""
+var rank: String = "EMPTY"
+
+var _selected: bool = false
+var _icon: TextureRect
+var _level: Label
+var _caption: Label
+var _badge: PanelContainer
+var _mark: Label
+var _rank_lbl: Label
+
+
+func _init() -> void:
+	focus_mode = Control.FOCUS_NONE
+	ButtonKit.card(self, "a gear tile: its rim is the item rank")
+	_icon = TextureRect.new()
+	_icon.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_icon.offset_left = 18.0; _icon.offset_right = -18.0; _icon.offset_top = 14.0; _icon.offset_bottom = -28.0
+	_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_icon.texture_filter = UiKit.ICON_FILTER
+	_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_icon)
+	_level = _text(24, UiKit.CREAM, HORIZONTAL_ALIGNMENT_RIGHT)
+	_level.anchor_left = 1.0; _level.anchor_top = 1.0; _level.anchor_right = 1.0; _level.anchor_bottom = 1.0
+	_level.offset_left = -110.0; _level.offset_top = -38.0; _level.offset_right = -10.0; _level.offset_bottom = -4.0
+	add_child(_level)
+	_caption = _text(20, UiKit.CREAM, HORIZONTAL_ALIGNMENT_CENTER)
+	_caption.anchor_top = 1.0; _caption.anchor_right = 1.0; _caption.anchor_bottom = 1.0
+	_caption.offset_left = 4.0; _caption.offset_top = -34.0; _caption.offset_right = -4.0; _caption.offset_bottom = -4.0
+	add_child(_caption)
+	_badge = PanelContainer.new()
+	_badge.position = Vector2(8.0, 8.0)
+	_badge.custom_minimum_size = Vector2(34.0, 32.0)
+	_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_mark = _text(22, Color("fff3d0"), HORIZONTAL_ALIGNMENT_CENTER)
+	_badge.add_child(_mark)
+	add_child(_badge)
+	_rank_lbl = _text(20, UiKit.CREAM, HORIZONTAL_ALIGNMENT_RIGHT)
+	_rank_lbl.name = "RankLbl"
+	_rank_lbl.anchor_left = 1.0; _rank_lbl.anchor_right = 1.0
+	_rank_lbl.offset_left = -70.0; _rank_lbl.offset_top = 6.0; _rank_lbl.offset_right = -10.0; _rank_lbl.offset_bottom = 34.0
+	add_child(_rank_lbl)
+	set_empty("")
+
+
+func _text(size: int, col: Color, align: HorizontalAlignment) -> Label:
+	var l := Label.new()
+	l.horizontal_alignment = align
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UiKit.style_label(l, size, col, 5)
+	return l
+
+
+## `wearer` is the hero id wearing it ("" for nobody), `viewed` the hero on show.
+func set_item(item: Dictionary, wearer: String = "", viewed: String = "") -> void:
+	instance_id = str(item.get("instanceId", ""))
+	rank = GearInfo.rank(item)
+	_rank_lbl.text = rank
+	_rank_lbl.add_theme_color_override("font_color", RankStyle.gear_color(rank).lightened(0.25))
+	_rank_lbl.visible = true
+	var path: String = "res://assets/sprites/items/%s.png" % str(item.get("templateId", ""))
+	_icon.texture = load(path) as Texture2D if ResourceLoader.exists(path) else UiKit.icon(str(GearInfo.SLOT_ICONS.get(GearInfo.slot_of(item), "sword")))
+	_icon.modulate = Color.WHITE
+	_level.text = "Lv.%d" % int(item.get("level", 1))
+	_level.visible = true
+	_caption.visible = false
+	_badge.visible = not wearer.is_empty()
+	if _badge.visible:
+		var mine: bool = wearer == viewed
+		_mark.text = "E" if mine else GearInfo.hero_name(wearer).left(1)
+		_badge.add_theme_stylebox_override("panel", HomeChrome.make("badge" if mine else "badge_other"))
+	_apply()
+
+
+## A free slot: the silhouette of `slot` (WEAPON, ARMOR, RING, TALISMAN) and its name.
+func set_empty(slot: String) -> void:
+	instance_id = ""
+	rank = "EMPTY"
+	_rank_lbl.visible = false
+	var icon_name: String = str(GearInfo.SLOT_ICONS.get(slot, ""))
+	_icon.texture = UiKit.icon(icon_name) if not icon_name.is_empty() else null
+	_icon.modulate = Color(1.0, 1.0, 1.0, 0.3)
+	_level.visible = false
+	_caption.visible = not slot.is_empty()
+	_caption.text = slot
+	_badge.visible = false
+	_apply()
+
+
+func set_selected(on: bool) -> void:
+	_selected = on
+	_apply()
+
+
+func _apply() -> void:
+	HomeChrome.cell_states(self, rank, _selected)

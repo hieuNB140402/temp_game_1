@@ -1,6 +1,8 @@
 class_name HomeIconButton
 extends Button
-## Framed pixel button: an icon with an optional caption under it, an optional sub label (AFK gold) and a red notification dot.
+## Framed button: an icon with an optional caption under it, an optional sub label and a red notification dot. `frame_name` is a
+## ButtonKit family or role ("slate" is the Home hub's riveted frame): selected it is the ember nav tab, `set_ready` turns it gold;
+## disabled, it shows the locked face and its icon and caption dim.
 
 @export var icon_name: String = "gift"
 @export var caption: String = ""
@@ -11,6 +13,8 @@ extends Button
 var sub_label: Label
 var dot: TextureRect
 var _selected: bool = false
+var _ready_on: bool = false
+var _sparks: Node
 
 
 func _ready() -> void:
@@ -66,15 +70,25 @@ func set_selected(on: bool) -> void:
 	_apply_frames()
 
 
+## A reward waits behind this button: a gold frame with twinkles (slate frames only).
+func set_ready(on: bool) -> void:
+	if on == _ready_on:
+		return
+	_ready_on = on
+	_apply_frames()
+	if on:
+		_sparks = UiLive.Twinkle.new()
+		add_child(_sparks)
+	elif _sparks != null:
+		_sparks.queue_free()
+		_sparks = null
+		queue_redraw()
+
+
 func set_sub_text(txt: String) -> void:
 	sub_label.text = txt
 	sub_label.visible = not txt.is_empty()
 
 
 func _apply_frames() -> void:
-	var base: String = "nav_active" if _selected else frame_name
-	add_theme_stylebox_override("normal", UiKit.frame_box(base))
-	add_theme_stylebox_override("hover", UiKit.frame_box(base))
-	add_theme_stylebox_override("pressed", UiKit.frame_box("btn_press"))
-	add_theme_stylebox_override("disabled", UiKit.frame_box("btn_press"))
-	add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	ButtonKit.set_faces(self, "nav_active" if _selected else ("gold" if _ready_on else frame_name))

@@ -1,7 +1,7 @@
 class_name EnemyPool
 extends RefCounted
-## Battle nodes whose enemy is drawn at random from a pool: data/stages.json node "enemyPool": [enemy ids] (the elites of the same rank,
-## Malvok and Veyrath from chapter 1 stage 6 on). "enemyId" stays the node's default (what the data checks and the old saves read).
+## Battle nodes whose enemy is drawn at random from a pool: data/stages.json node "enemyPool": [enemy ids] (the same rank: the three B enemies for a normal node,
+## Malvok or Vaelor for an elite node and for the final node of an ordinary stage; the three Veyrath finales have no pool). "enemyId" stays the node's default (what the data checks and the old saves read).
 ## The draw happens once, when the expedition starts (ExpeditionManager), so the whole run sees the same enemy at that node.
 
 ## The stage's nodes with every pool drawn (a deep copy: the stage data is never changed).

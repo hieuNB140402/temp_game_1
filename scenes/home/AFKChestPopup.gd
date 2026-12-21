@@ -1,5 +1,5 @@
 extends Control
-## AFK Chest popup showing 12h cap progress, claim, and 2h Fast Forward Ad.
+## AFK Chest popup showing the cap progress (data/economy.json afk), claim, and the Fast Forward ad.
 
 @onready var info_lbl: Label = $Card/VBox/InfoLbl
 @onready var fill_bar: ProgressBar = $Card/VBox/FillBar
@@ -16,8 +16,9 @@ func _ready() -> void:
 	$Card/VBox.add_child(chest)
 	$Card/VBox.move_child(chest, 1)
 	$Card/VBox/CloseBtn.pressed.connect(func() -> void: visible = false)
-	claim_btn.theme_type_variation = "BtnGold"
-	ff_btn.theme_type_variation = "BtnPrimary"
+	ButtonKit.assign($Card/VBox/CloseBtn as Button, "secondary")
+	ButtonKit.assign(claim_btn, "primary")   # the owner (2026-12-21): CLAIM is the main button, the bonus ad is a reward
+	ButtonKit.assign(ff_btn, "reward")   # the bonus ad
 	UiLive.shine(claim_btn)
 	claim_btn.pressed.connect(_on_claim)
 	ff_btn.pressed.connect(_on_fast_forward)
@@ -32,16 +33,18 @@ func refresh() -> void:
 	var prev: Dictionary = rs.call("preview_afk_rewards")
 	var elapsed: int = int(prev["elapsedSeconds"])
 	var hrs: float = float(elapsed) / 3600.0
-	fill_bar.max_value = 43200
+	var cap: int = Economy.afk_max_seconds()
+	fill_bar.max_value = cap
 	fill_bar.value = elapsed
-	info_lbl.text = "Accumulated: %.1f / 12.0 hrs\nGold: +%d   |   Stones: +%d" % [hrs, int(prev["gold"]), int(prev["upgradeStones"])]
+	info_lbl.text = Loc.t("Accumulated: %.1f / %.1f hrs\nGold: +%d   |   Stones: +%d") % [hrs, float(cap) / 3600.0, int(prev["gold"]), int(prev["upgradeStones"])]
 	claim_btn.disabled = elapsed <= 0
 
 	var rem: int = int(rs.call("get_fast_forward_remaining"))
 	var mon: Node = get_tree().root.get_node_or_null("MonetizationManager")
 	var online: bool = true if mon == null else bool(mon.call("is_online"))
 	ff_btn.disabled = rem <= 0 or not online
-	ff_btn.text = "Fast forward 2h (offline)" if not online else "Fast forward +2h  ·  watch ad (%d left)" % rem
+	var ff_gold: int = int(Economy.daily_ad_offer(Economy.fast_forward_offer_id()).get("amount", 0))
+	ff_btn.text = "Bonus Gold (offline)" if not online else Loc.t("Bonus +%d Gold  ·  watch ad (%d left)") % [ff_gold, rem]
 
 
 func _on_claim() -> void:

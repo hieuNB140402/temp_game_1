@@ -61,7 +61,7 @@ func setup_save() -> void:
 	for i: int in range(14):
 		var tm: Dictionary = tmpls[rng.randi() % tmpls.size()]
 		for k: int in range(3 if i % 4 == 0 else 1):   # some triples so MERGE has work
-			im.call("add_equipment_instance", str(tm["id"]), "COMMON" if i % 4 == 0 else "", 1 + rng.randi() % 4, false)
+			im.call("add_equipment_instance", str(tm["id"]), 1 + rng.randi() % 4, false)
 	sm.call("save_game")
 	_n("AudioManager").call("load_volumes")
 	var ev: Node = _n("EventBus")

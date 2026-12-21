@@ -57,7 +57,7 @@ func _build_shell() -> void:
 	head.add_child(title)
 	var close_btn := Button.new()
 	close_btn.text = "X"; close_btn.custom_minimum_size = Vector2(96, 96)
-	close_btn.add_theme_font_size_override("font_size", 28); close_btn.theme_type_variation = "BtnDanger"; close_btn.focus_mode = Control.FOCUS_NONE
+	close_btn.add_theme_font_size_override("font_size", 28); ButtonKit.assign(close_btn, "danger"); close_btn.focus_mode = Control.FOCUS_NONE
 	close_btn.pressed.connect(_on_close)
 	head.add_child(close_btn)
 	_info = Label.new()
@@ -88,7 +88,7 @@ func _build_shell() -> void:
 	_scroll.resized.connect(func() -> void: _list.custom_minimum_size.y = _scroll.size.y)   # the posters share the height; a short screen scrolls
 	var foot := Label.new()
 	foot.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	foot.text = "Targets are as strong as at stage %s, your furthest. Hold a poster for details." % BountyRun.level_name()
+	foot.text = Loc.t("Targets are as strong as at stage %s, your furthest. Hold a poster for details.") % BountyRun.level_name()
 	UiTokens.style(foot, "caption", UiTokens.TEXT_MUTED)
 	vb.add_child(foot)
 	_card = BountyCard.new()
@@ -97,14 +97,14 @@ func _build_shell() -> void:
 
 func _refresh() -> void:
 	var s: Dictionary = BountyRun.store()
-	_info.text = "New bounties in %s  •  claimed today: %d/%d\nBreak a condition and the hunt fails at once. Tries are free." % [BountyRun.reset_text(), BountyRun.claimed_count(), BountyRun.count()]
+	_info.text = Loc.t("New bounties in %s  •  claimed today: %d/%d\nBreak a condition and the hunt fails at once. Tries are free.") % [BountyRun.reset_text(), BountyRun.claimed_count(), BountyRun.count()]
 	for c: Node in _pips.get_children(): _pips.remove_child(c); c.queue_free()
 	for i: int in BountyRun.count():
 		var ic: TextureRect = UiKit.icon_rect("check" if BountyRun.is_claimed(i) else "skull", 40)
 		ic.modulate = Color.WHITE if BountyRun.is_claimed(i) else Color(1, 1, 1, 0.35)
 		_pips.add_child(ic)
-	var ac: String = BountyRun.reward_text(BountyRun.cfg().get("allClear", {}) as Dictionary)
-	_bonus.text = ("ALL THREE CLAIMED: %s" if bool(s.get("bonus", false)) else "ALL THREE TODAY: %s") % ac
+	var ac: String = BountyRun.reward_text(BountyRun.all_clear())
+	_bonus.text = Loc.t("ALL THREE CLAIMED: %s" if bool(s.get("bonus", false)) else "ALL THREE TODAY: %s") % ac
 	for c: Node in _list.get_children(): _list.remove_child(c); c.queue_free()   # out at once, so the new rows keep their names
 	for b: Dictionary in BountyRun.today(): _list.add_child(_row(b))
 
@@ -118,6 +118,7 @@ func _row(b: Dictionary) -> Control:
 	var tr: Dictionary = b["trait"] as Dictionary
 	var p := Button.new()
 	p.name = "Bounty_%d" % i
+	ButtonKit.card(p, "a bounty poster (its FIGHT is the role button)")
 	p.custom_minimum_size = Vector2(0, ROW_H)
 	p.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	p.focus_mode = Control.FOCUS_NONE
@@ -135,7 +136,7 @@ func _row(b: Dictionary) -> Control:
 	left.alignment = BoxContainer.ALIGNMENT_CENTER
 	left.add_theme_constant_override("separation", 6)
 	hb.add_child(left)
-	left.add_child(_label(str(b["tierName"]).to_upper(), "heading", col, HORIZONTAL_ALIGNMENT_CENTER))
+	left.add_child(_label(Loc.up(str(b["tierName"])), "heading", col, HORIZONTAL_ALIGNMENT_CENTER))
 	var frame := PanelContainer.new()   # the target's portrait in a frame of the tier's colour
 	frame.custom_minimum_size = Vector2(FIG, FIG)
 	frame.add_theme_stylebox_override("panel", PixelKinds.tinted(Color(0.05, 0.03, 0.03), col.darkened(0.2), 2))
@@ -174,7 +175,7 @@ func _row(b: Dictionary) -> Control:
 		f.name = "BountyFight_%d" % i
 		f.text = "FIGHT"
 		f.custom_minimum_size = Vector2(160, 96); f.focus_mode = Control.FOCUS_NONE
-		f.theme_type_variation = "BtnPrimary"
+		ButtonKit.assign(f, "primary")
 		f.add_theme_font_size_override("font_size", 30)
 		f.disabled = not BountyRun.can_start(i)
 		f.pressed.connect(func() -> void: started.emit(i))
@@ -207,8 +208,8 @@ static func figure(eid: String) -> Texture2D:
 
 
 static func _reward_short(rew: Dictionary) -> String:
-	var parts: Array[String] = ["%d GOLD" % int(rew.get("gold", 0)), "%d STONES" % int(rew.get("upgradeStones", 0))]
-	if int(rew.get("gems", 0)) > 0: parts.append("%d GEMS" % int(rew["gems"]))
+	var parts: Array[String] = [Loc.t("%d GOLD") % int(rew.get("gold", 0)), Loc.t("%d STONES") % int(rew.get("upgradeStones", 0))]
+	if int(rew.get("gems", 0)) > 0: parts.append(Loc.t("%d GEMS") % int(rew["gems"]))
 	return "  •  ".join(parts)
 
 
@@ -231,6 +232,7 @@ func _label(text: String, role: String, col: Color, align: HorizontalAlignment =
 	l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS   # one line: every poster keeps its height
 	l.clip_text = true
 	UiTokens.style(l, role, col)
+	ModeCatalog.fit_line(l)
 	return l
 
 

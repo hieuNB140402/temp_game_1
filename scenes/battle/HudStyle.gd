@@ -1,48 +1,140 @@
 class_name HudStyle
 extends RefCounted
-## Battle cards in the pixel-gothic kit: the name as a heading (gold for the hero, blood for the enemy), a tall
-## bevelled HP bar with tick marks and the number on the bar, a thin break bar, AP as nine ember crystals with the count
-## beside them, and card bands coloured by side.
+## The battle HUD's sides as in the owner's mock-up (2026-12-21): no card frames, the name over a long bevelled HP bar with the
+## number on it (the hero on the left, the enemy on the right, mirrored), a thin break bar under the enemy's, and a status row
+## under each bar (the hero's stance and Relics; the enemy's affixes, marks, Nghiệp Hỏa and shield layers as icons with
+## counts). AP moves to the top of the bottom panel: "AP n/m" and nine ember crystals.
 
-const HP_H: float = 46.0
-const BREAK_H: float = 18.0
-const GEM: Vector2 = Vector2(27.0, 33.0)
+const HP_H: float = 52.0
+const BREAK_H: float = 12.0
+const STATUS_H: float = 54.0
+const GEM: Vector2 = Vector2(22.0, 40.0)
 
 
 static func apply(hud: Node) -> void:
 	var hero_card: PanelContainer = hud.get("hero_card")
 	var enemy_card: PanelContainer = hud.get("enemy_card")
-	hero_card.add_theme_stylebox_override("panel", _card(UiTokens.GOLD_DARK))
-	enemy_card.add_theme_stylebox_override("panel", _card(UiTokens.BLOOD))
-	UiTokens.style(hud.get("hero_name_lbl") as Label, "heading", UiTokens.GOLD_LIGHT)
-	UiTokens.style(hud.get("enemy_name_lbl") as Label, "heading", UiTokens.BLOOD_LIGHT)
-	(hud.get("enemy_name_lbl") as Label).add_theme_font_size_override("font_size", 32)
-	(hud.get("hero_name_lbl") as Label).add_theme_font_size_override("font_size", 32)
+	for card: PanelContainer in [hero_card, enemy_card]:
+		card.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
+		(card.get_node("VBox") as VBoxContainer).add_theme_constant_override("separation", 8)
+	var hn: Label = hud.get("hero_name_lbl") as Label
+	var en: Label = hud.get("enemy_name_lbl") as Label
+	UiTokens.style(hn, "heading", UiTokens.GOLD_LIGHT)
+	UiTokens.style(en, "heading", UiTokens.BLOOD_LIGHT)
+	for l: Label in [hn, en]:
+		l.add_theme_font_size_override("font_size", 38)
+		l.add_theme_constant_override("outline_size", 8)
+		l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	en.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	en.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	UiTokens.style(hud.get("wave_lbl") as Label, "caption", UiTokens.TEXT_MUTED)
-	_bar(hud.get("hero_hp_bar") as ProgressBar, hud.get("hero_hp_lbl") as Label, HP_H, UiTokens.JADE_LIGHT, UiTokens.JADE)
-	_bar(hud.get("enemy_hp_bar") as ProgressBar, hud.get("enemy_hp_lbl") as Label, HP_H, UiTokens.BLOOD_LIGHT, UiTokens.BLOOD)
-	_bar(hud.get("enemy_break_bar") as ProgressBar, null, BREAK_H, UiTokens.ICE_LIGHT, UiTokens.ICE)
-	_portraits(hud)
-	_icon_beside(hud.get("hero_hp_bar") as ProgressBar, "heart", true)
-	_icon_beside(hud.get("enemy_hp_bar") as ProgressBar, "skull", false)
-	_icon_beside(hud.get("enemy_break_bar") as ProgressBar, "shield", false)
+	_bar(hud.get("hero_hp_bar") as ProgressBar, hud.get("hero_hp_lbl") as Label, HP_H, "bar_hero", UiTokens.JADE_LIGHT, UiTokens.JADE)
+	_bar(hud.get("enemy_hp_bar") as ProgressBar, hud.get("enemy_hp_lbl") as Label, HP_H, "bar_enemy", UiTokens.BLOOD_LIGHT, UiTokens.BLOOD)
+	_bar(hud.get("enemy_break_bar") as ProgressBar, null, BREAK_H, "bar_break", UiTokens.ICE_LIGHT, UiTokens.ICE)
+	_rows(hud)
 	for side: Array in [[hud.get("hero_hp_bar"), hero_card], [hud.get("enemy_hp_bar"), enemy_card]]:
 		var lh := HudLive.LowHp.new()
 		lh.bar = side[0] as ProgressBar
 		lh.card = side[1] as Control
 		lh.hero = side[1] == hero_card
 		(side[1] as Node).add_child(lh)
+	_ap_row(hud)
+	(hud.get_node("BottomPanel") as ColorRect).color = Color("131110")
+	(hud.get_node("BottomPanel/StoneLedgeTop") as ColorRect).color = Color("1d1a17")
+	(hud.get_node("BottomPanel/BrassTrim") as ColorRect).color = Color("54462f")
+
+
+## Hero: name, bar, a spacer as tall as the enemy's break bar, the status row. Enemy: the same, mirrored, with the wave
+## label and the shield layers in its status row.
+static func _rows(hud: Node) -> void:
+	var hvb: VBoxContainer = (hud.get("hero_card") as Node).get_node("VBox") as VBoxContainer
+	if hvb.get_node_or_null("StatusRow") != null:
+		return
+	var hp_row: Control = (hud.get("hero_hp_lbl") as Label).get_parent() as Control
+	if hp_row is HBoxContainer:
+		hp_row.visible = false
+	var gap := Control.new()
+	gap.name = "BreakGap"
+	gap.custom_minimum_size = Vector2(0.0, BREAK_H)
+	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hvb.add_child(gap)
+	hvb.move_child(gap, (hud.get("hero_hp_bar") as Node).get_index() + 1)
+	_status_row(hvb, BoxContainer.ALIGNMENT_BEGIN)
+	var evb: VBoxContainer = (hud.get("enemy_card") as Node).get_node("VBox") as VBoxContainer
+	var row: HBoxContainer = _status_row(evb, BoxContainer.ALIGNMENT_END)
+	var wave: Label = hud.get("wave_lbl") as Label
+	wave.reparent(row)
+	wave.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	var title := Label.new()   # the epithet: kept for the code that sets it, not shown in this layout
+	title.name = "EnemyTitle"
+	title.visible = false
+	(hud.get("enemy_name_lbl") as Node).get_parent().add_child(title)
+	var sh: TextureRect = UiKit.icon_rect("shield", 52)
+	var chip: Control = HudChrome.status(sh, 52.0, UiTokens.ICE_LIGHT)
+	chip.name = "ShieldChip"
+	chip.visible = false
+	row.add_child(chip)
+
+
+static func _status_row(vb: VBoxContainer, align: BoxContainer.AlignmentMode) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.name = "StatusRow"
+	row.alignment = align
+	row.custom_minimum_size = Vector2(0.0, STATUS_H)
+	row.add_theme_constant_override("separation", 12)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.clip_contents = true
+	vb.add_child(row)
+	return row
+
+
+## The enemy's shield layers as a shield icon with the count (hidden without a shield).
+static func shield(hud: Node, n: int) -> void:
+	var chip: Control = (hud.get("enemy_card") as Node).get_node_or_null("VBox/StatusRow/ShieldChip") as Control
+	if chip == null:
+		return
+	chip.visible = n > 0
+	HudChrome.set_count(chip, n)
+
+
+## The enemy's rank (B, A, S) as a framed letter badge at the end of its name row; "" shows none.
+static func enemy_rank(hud: Node, rank: String) -> void:
+	var row: Node = (hud.get("enemy_name_lbl") as Label).get_parent()
+	var old: Node = row.get_node_or_null("RankBadge")
+	if old != null:
+		row.remove_child(old)
+		old.queue_free()
+	if rank.is_empty():
+		return
+	var badge: PanelContainer = RankStyle.badge(rank, false, 44.0)
+	badge.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(badge)
+
+
+static func enemy_title(hud: Node, text: String) -> void:
+	var lbl: Label = (hud.get("enemy_name_lbl") as Label).get_parent().get_node_or_null("EnemyTitle") as Label
+	if lbl != null:
+		lbl.text = text
+
+
+## "AP n/m" and the crystals, out of the hero's card into the bottom panel (HudLayout places the row).
+static func _ap_row(hud: Node) -> void:
 	var ap: Label = hud.get("ap_lbl") as Label
 	var row: HBoxContainer = hud.get("ap_orbs_row") as HBoxContainer
+	var panel: Control = hud.get_node("BottomPanel") as Control
+	if row.get_parent() != panel:
+		row.reparent(panel)
 	if ap.get_parent() != row:
-		var hp_row: Control = ap.get_parent() as Control
 		ap.reparent(row)
-		hp_row.visible = false
-	row.add_theme_constant_override("separation", 4)
-	ap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	ap.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	UiTokens.style(ap, "number", UiTokens.EMBER_LIGHT)
-	ap.add_theme_font_size_override("font_size", 36)
+	row.move_child(ap, 0)
+	row.name = "ApRow"
+	row.add_theme_constant_override("separation", 12)
+	row.alignment = BoxContainer.ALIGNMENT_BEGIN
+	ap.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	ap.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	ap.custom_minimum_size = Vector2(150.0, 0.0)
+	UiTokens.style(ap, "number", UiTokens.TEXT)
+	ap.add_theme_font_size_override("font_size", 52)
 	if row.get_node_or_null("Shimmer") == null:
 		var sh := HudLive.GemShimmer.new()
 		sh.name = "Shimmer"
@@ -50,105 +142,18 @@ static func apply(hud: Node) -> void:
 		row.add_child(sh)
 
 
-## Framed portraits on the outer side of each card (hero left of his name, enemy right of its name) and a badge.
-static func _portraits(hud: Node) -> void:
-	var name_lbl: Label = hud.get("hero_name_lbl") as Label
-	if name_lbl.get_parent().name == &"NameRow":
-		return
-	var vb: VBoxContainer = name_lbl.get_parent() as VBoxContainer
-	var row := HBoxContainer.new()
-	row.name = "NameRow"
-	row.add_theme_constant_override("separation", 12)
-	vb.add_child(row)
-	vb.move_child(row, name_lbl.get_index())
-	var hp := HudLive.Portrait.new()
-	hp.actor = hud.get("hero_actor") as UnitActor
-	row.add_child(hp)
-	name_lbl.reparent(row)
-	name_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	name_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	var head: HBoxContainer = (hud.get("enemy_name_lbl") as Label).get_parent() as HBoxContainer
-	var col := VBoxContainer.new()
-	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	col.alignment = BoxContainer.ALIGNMENT_CENTER
-	head.add_child(col)
-	var line := HBoxContainer.new()   # the epithet ("Rustbone Warden") in the free space left of the name; it trims itself before the name does
-	line.add_theme_constant_override("separation", 10)
-	col.add_child(line)
-	var title := Label.new()
-	title.name = "EnemyTitle"
-	title.visible = false
-	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	title.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
-	UiTokens.style(title, "caption", UiTokens.TEXT_MUTED)
-	title.add_theme_font_size_override("font_size", UiTokens.FS_CAPTION - 4)   # "Rustbone Warden" fits beside the name on a narrow card
-	line.add_child(title)
-	var en: Label = hud.get("enemy_name_lbl") as Label
-	en.reparent(line)
-	en.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	var sub := HBoxContainer.new()
-	sub.alignment = BoxContainer.ALIGNMENT_END
-	sub.add_theme_constant_override("separation", 10)
-	col.add_child(sub)
-	var badge := Label.new()
-	badge.visible = false
-	sub.add_child(badge)
-	(hud.get("wave_lbl") as Label).reparent(sub)
-	var ep := HudLive.Portrait.new()
-	ep.actor = hud.get("enemy_actor") as UnitActor
-	ep.hero = false
-	ep.fsm = hud.get("fsm") as BattleFSM
-	ep.badge = badge
-	head.add_child(ep)
-
-
-static func enemy_title(hud: Node, text: String) -> void:
-	var lbl: Label = (hud.get("enemy_name_lbl") as Label).get_parent().get_node_or_null("EnemyTitle") as Label
-	if lbl != null:
-		lbl.text = text
-		lbl.visible = not text.is_empty()
-
-
-## A pixel icon beside a bar (left of the hero's, right of the enemy's), in a row that takes the bar's place.
-static func _icon_beside(bar: ProgressBar, icon_name: String, left: bool) -> void:
-	if bar.get_parent().name.begins_with("BarRow"):
-		return
-	var parent: Node = bar.get_parent()
-	var row := HBoxContainer.new()
-	row.name = "BarRow" + str(bar.name)
-	row.add_theme_constant_override("separation", 6)
-	parent.add_child(row)
-	parent.move_child(row, bar.get_index())
-	bar.reparent(row)
-	bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var ic: TextureRect = UiKit.icon_rect(icon_name, 48 if bar.custom_minimum_size.y > 30.0 else 24)
-	ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	row.add_child(ic)
-	if left:
-		row.move_child(ic, 0)
-
-
-static func _card(band: Color) -> PixelBox:
-	var b: PixelBox = PixelKinds.tinted(Color(0.075, 0.072, 0.10, 0.94), band, 3)
-	b.corners = "bracket"
-	b.corner_col = band.lightened(0.25)
-	PixelKinds.margins(b, 18, 12)
-	return b
-
-
-## A tall pixel bar; its number (when given) moves onto the bar, centred, in pixel digits.
-static func _bar(bar: ProgressBar, num: Label, h: float, top: Color, bottom: Color) -> void:
+## A long bevelled bar; its number (when given) moves onto the bar, centred, in pixel digits.
+static func _bar(bar: ProgressBar, num: Label, h: float, back: String, top: Color, bottom: Color) -> void:
 	bar.custom_minimum_size.y = h
-	bar.add_theme_stylebox_override("background", PixelBarBox.make("back"))
-	bar.add_theme_stylebox_override("fill", PixelBarBox.make("fill", top, bottom))
-	var fx: Node = null
+	bar.add_theme_stylebox_override("background", HudChrome.make(back))
+	var fill: ChamferBox = HudChrome.bar_fill(top, bottom)
+	if h < 20.0:
+		fill.inset = 3.0
+	bar.add_theme_stylebox_override("fill", fill)
 	for c: Node in bar.get_children():
 		if c.has_method("reset"):
-			fx = c
-	if fx != null:
-		fx.set("ticks", 10)
+			c.set("ticks", 0)
+			c.set("inset", fill.inset)
 	if num != null and num.get_parent() != bar:
 		num.reparent(bar)
 		num.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -156,10 +161,10 @@ static func _bar(bar: ProgressBar, num: Label, h: float, top: Color, bottom: Col
 		num.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		num.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		UiTokens.style(num, "number", UiTokens.TEXT)
-		num.add_theme_font_size_override("font_size", 38)
+		num.add_theme_font_size_override("font_size", 40)
 		num.add_theme_constant_override("outline_size", 8)
 
 
 ## AP crystal styles (lit / empty) for ThemeHelper's orbs.
-static func gem(lit: bool) -> PixelBarBox:
-	return PixelBarBox.make("gem", UiTokens.GOLD_LIGHT, UiTokens.EMBER) if lit else PixelBarBox.make("gem", UiTokens.STONE_600, UiTokens.STONE_900)
+static func gem(lit: bool) -> StyleBox:
+	return HudChrome.make("gem_lit" if lit else "gem_off")

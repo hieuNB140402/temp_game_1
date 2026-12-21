@@ -3,7 +3,8 @@ extends RefCounted
 ## Trial Tower (17.4, data/modes.json `trial`): a tower of 10 floors that changes every Monday 00:00 (device time). Each week its rules
 ## are drawn from the library by the week's number (the same tower for everyone that week), light to heavy (`slots`: the rule tiers
 ## of each floor; floors 8-10 stack two). One battle a floor, full HP, the hero's gear and Relics, no Blessings, no Second Wind;
-## floor 5 is an Elite, floor 10 a Boss. A cleared floor stays cleared for the week. A try is counted when a fight starts and given
+## floor 5 is an Elite, floor 10 a Boss. Each floor's enemy is as strong as the campaign enemy of its role at the floor's reference stage
+## (`refStages`, ModeScale) times `scaleMult`. A cleared floor stays cleared for the week. A try is counted when a fight starts and given
 ## back on a win (leaving or losing costs it): `lossesPerWeek` a week, plus one per rewarded ad, at most `adRetriesPerWeek`.
 ## The first clear of a floor in a week pays its reward; a replay pays `replayGoldPct` of its gold.
 ## Save `trial` {week, cleared, claimed, losses, ads, earned, best}. Spec: docs/ai_specs/09_modes.md.
@@ -58,7 +59,7 @@ static func _clash(a: Dictionary, b: Dictionary) -> bool:
 	return (a.get("excludes", []) as Array).has(str(b.get("id", ""))) or (b.get("excludes", []) as Array).has(str(a.get("id", "")))
 
 
-## The tower of week `week` (default: this week): one entry a floor {floor, role, enemyId, statScale, shieldLayers, rules}.
+## The tower of week `week` (default: this week): one entry a floor {floor, role, enemyId, statScale, hpScale, atkScale, shieldLayers, rules}.
 static func tower(week: int = -100000) -> Array[Dictionary]:
 	var w: int = week if week > -100000 else week_index()
 	if w == _cache_week: return _cache
@@ -82,13 +83,14 @@ static func tower(week: int = -100000) -> Array[Dictionary]:
 		var tiers: Array = slots[f - 1] as Array if f - 1 < slots.size() else [1]
 		var picks: Array[Dictionary] = _pick(tiers, 0, by_tier, used, [])
 		for p: Dictionary in picks: used.append(str(p["id"]))
-		var role: String = str((c.get("roles", {}) as Dictionary).get(str(f), "NORMAL"))
+		var role: String = role_of(f)
 		var eid: String = ""
 		if role == "NORMAL": eid = str(normals[ni % normals.size()]); ni += 1
 		else:
 			var p: Array = pools.get(role, []) as Array
-			eid = str(p[posmod(w, p.size())]) if not p.is_empty() else "enemy_hollow_footman"   # the bosses take turns by week
-		out.append({"floor": f, "role": role, "enemyId": eid, "statScale": scale_of(f, role), "shieldLayers": _shields(f, role), "rules": picks})
+			eid = str(p[posmod(w, p.size())]) if not p.is_empty() else "enemy_gargoyle"   # the bosses take turns by week
+		var sc: Dictionary = scales(f, role, eid)
+		out.append({"floor": f, "role": role, "enemyId": eid, "statScale": sc["statScale"], "hpScale": sc["hpScale"], "atkScale": sc["atkScale"], "shieldLayers": _shields(f, role), "rules": picks})
 	_cache_week = w; _cache = out
 	return out
 
@@ -114,10 +116,33 @@ static func _shuffle(a: Array, rng: RandomNumberGenerator) -> void:
 		var tmp: Variant = a[i]; a[i] = a[j]; a[j] = tmp
 
 
-## The enemy's stat scale on floor `f` (data `statScale`, one a floor: the Elite and the Boss have their own, lower numbers).
-static func scale_of(f: int, _role: String = "") -> float:
-	var a: Array = cfg().get("statScale", []) as Array
-	return float(a[clampi(f, 1, a.size()) - 1]) if not a.is_empty() else 1.0
+## The role of floor `f` (data `roles`: floor 5 an Elite, floor 10 the Boss, the rest NORMAL).
+static func role_of(f: int) -> String: return str((cfg().get("roles", {}) as Dictionary).get(str(f), "NORMAL"))
+
+
+## The campaign stage floor `f` is as strong as ("chapter:stage", data `refStages`, one a floor).
+static func ref_stage(f: int) -> String:
+	var a: Array = cfg().get("refStages", []) as Array
+	return str(a[clampi(f, 1, a.size()) - 1]) if not a.is_empty() else ""
+
+
+## The multiplier on the campaign node at floor `f`: data `scaleMult`, one number for every floor or a list with one a floor.
+static func scale_mult(f: int) -> float:
+	var m: Variant = cfg().get("scaleMult", 1.0)
+	if typeof(m) == TYPE_ARRAY and not (m as Array).is_empty(): return float((m as Array)[clampi(f, 1, (m as Array).size()) - 1])
+	return float(m) if typeof(m) != TYPE_ARRAY else 1.0
+
+
+## The enemy's strength on floor `f`: {statScale, hpScale, atkScale}, the campaign node of its role (and enemy: Veyrath on the top floor)
+## at the floor's reference stage times `scaleMult`. An empty `eid` takes the first enemy of the role's pool.
+static func scales(f: int, role: String, eid: String = "") -> Dictionary:
+	var pool: Array = (cfg().get("pools", {}) as Dictionary).get(role, []) as Array
+	var e: String = eid if not eid.is_empty() else (str(pool[0]) if not pool.is_empty() else "")
+	return ModeScale.times(ModeScale.node_at(role, e, ModeScale.stage_index(ref_stage(f))), scale_mult(f))
+
+
+## The enemy's stat scale on floor `f` (the geometric mean of its HP and attack scales: what a screen may print).
+static func scale_of(f: int, role: String = "") -> float: return float(scales(f, role if not role.is_empty() else role_of(f))["statScale"])
 
 
 static func _shields(f: int, role: String) -> int:
@@ -135,7 +160,7 @@ static func floor_def(f: int, week: int = -100000) -> Dictionary:
 ## The battle node of floor `f` this week.
 static func node(f: int) -> Dictionary:
 	var d: Dictionary = floor_def(f)
-	return {"type": "BATTLE", "role": d["role"], "enemyId": d["enemyId"], "statScale": d["statScale"], "shieldLayers": d["shieldLayers"], "floor": f}
+	return {"type": "BATTLE", "role": d["role"], "enemyId": d["enemyId"], "statScale": d["statScale"], "hpScale": d["hpScale"], "atkScale": d["atkScale"], "shieldLayers": d["shieldLayers"], "floor": f}
 
 
 ## The rules of floor `f` as run effects (RunEffects.build's `extra`).
@@ -147,7 +172,7 @@ static func effects(f: int, week: int = -100000) -> Array[Dictionary]:
 
 static func rule_names(f: int) -> String:
 	var n: Array[String] = []
-	for r: Dictionary in effects(f): n.append(str(r.get("name", "")))
+	for r: Dictionary in effects(f): n.append(Loc.t(str(r.get("name", ""))))
 	return " + ".join(n)
 
 
@@ -180,7 +205,7 @@ static func add_ad_retry() -> void:
 	ModeCatalog._sm().call("save_game")
 
 
-## The first-clear reward of floor `f`: gold, stones, and gems / a Golden Key / a Relic where the data says so.
+## The first-clear reward of floor `f` as it is paid: gold, stones, and gems / a Golden Key / a Relic where the data says so.
 static func reward(f: int) -> Dictionary:
 	var rw: Dictionary = cfg().get("rewards", {}) as Dictionary
 	var out: Dictionary = {}
@@ -191,7 +216,7 @@ static func reward(f: int) -> Dictionary:
 		var n: int = int((rw.get(k, {}) as Dictionary).get(str(f), 0))
 		if n > 0: out[k] = n
 	if _has(rw.get("relicRoll", []), f): out["relic"] = true
-	return out
+	return ModePay.scale(out)   # the modes' payout multiplier (economy.json modeRewards); a replay's gold is a share of this, so it is scaled too
 
 
 ## A floor is won: the try comes back; the first clear this week pays its reward (a Relic rolled here), a replay its share of gold.
@@ -223,11 +248,11 @@ static func on_clear(f: int) -> Dictionary:
 static func earned() -> Dictionary: return (store()["earned"] as Dictionary).duplicate()
 
 
-## "+300 GOLD  •  +12 STONES  •  +40 GEMS  •  +1 GOLDEN KEY  •  RELIC"
+## "+300 GOLD  •  +12 STONES  •  +40 GEMS  •  +1 SPECIAL KEY  •  RELIC"
 static func reward_text(rew: Dictionary) -> String:
 	var parts: Array[String] = []
-	for it: Array in [["gold", "GOLD"], ["upgradeStones", "STONES"], ["gems", "GEMS"], ["goldenKeys", "GOLDEN KEY"]]:
-		if int(rew.get(it[0], 0)) > 0: parts.append("+%d %s" % [int(rew[it[0]]), it[1]])
-	if rew.has("relicId"): parts.append("RELIC: %s" % str(RelicVault.def(str(rew["relicId"])).get("name", "")).to_upper())
-	elif bool(rew.get("relic", false)): parts.append("A RELIC")
+	for it: Array in [["gold", "GOLD"], ["upgradeStones", "STONES"], ["gems", "GEMS"], ["goldenKeys", "SPECIAL KEY"]]:
+		if int(rew.get(it[0], 0)) > 0: parts.append("+%d %s" % [int(rew[it[0]]), Loc.t(str(it[1]))])
+	if rew.has("relicId"): parts.append(Loc.t("RELIC: %s") % Loc.up(str(RelicVault.def(str(rew["relicId"])).get("name", ""))))
+	elif bool(rew.get("relic", false)): parts.append(Loc.t("A RELIC"))
 	return "  •  ".join(parts)

@@ -3,7 +3,7 @@ extends "res://tools/sim/abyss_sim.gd"
 ## full HP, the floor's rules, no Blessings; a loss costs a try, a win keeps it. Over many weeks (each a different tower), reports how
 ## high each policy gets on the free tries alone and with every ad try, how many tries it spends, and each floor's win rate (with the
 ## rules that beat the bots most). Uses abyss_sim's human model (faster enemies widen the taps, a feint fools the bot).
-##   godot --headless --path . -s tools/sim/trial_sim.gd -- <weeks> <parry sigma ms> [policies: basic,build1,build2] [fooled=0.3] [scales=2,2.2,...]
+##   godot --headless --path . -s tools/sim/trial_sim.gd -- <weeks> <parry sigma ms> [policies: basic,build1,build2] [fooled=0.3] [scales=0.9,0.9,...]
 ## Run it under a memory cap (systemd-run --user --scope -p MemoryMax=2G); each fight ends its frame.
 
 
@@ -14,9 +14,9 @@ func _initialize() -> void:
 	var weeks: int = int(args[0]) if args.size() > 0 else 10
 	var sigma: float = float(args[1]) if args.size() > 1 else 70.0
 	var policies: PackedStringArray = args[2].split(",") if args.size() > 2 and not args[2].contains("=") else PackedStringArray(["basic", "build1", "build2"])
-	for a: String in args:   # scales=2,2.2,... tries other stat scales a floor (in memory only)
+	for a: String in args:   # scales=0.9,1.0,... tries other multipliers on the campaign nodes, one a floor (data `scaleMult`; in memory only)
 		if a.begins_with("fooled="): fooled = float(a.trim_prefix("fooled="))
-		elif a.begins_with("scales="): TrialRun.cfg()["statScale"] = Array(a.trim_prefix("scales=").split(",")).map(func(x: String) -> float: return float(x))
+		elif a.begins_with("scales="): TrialRun.cfg()["scaleMult"] = Array(a.trim_prefix("scales=").split(",")).map(func(x: String) -> float: return float(x))
 	TrialRun._cache_week = -100000
 	var sm: Node = root.get_node("SaveManager")
 	sm.save_path = "user://sim_save_tmp_trial_%d.dat" % OS.get_process_id()
@@ -25,7 +25,7 @@ func _initialize() -> void:
 	var all_tries: int = free_tries + int(TrialRun.cfg().get("adRetriesPerWeek", 10))
 	var n_floors: int = TrialRun.floors()
 	var week0: int = TrialRun.week_index()
-	print("trial sim: %d weeks, sigma %d, fooled %.2f, tries %d free / %d with ads, scales %s" % [weeks, roundi(sigma), fooled, free_tries, all_tries, JSON.stringify(TrialRun.cfg()["statScale"])])
+	print("trial sim: %d weeks, sigma %d, fooled %.2f, tries %d free / %d with ads, scales %s" % [weeks, roundi(sigma), fooled, free_tries, all_tries, JSON.stringify(TrialRun.cfg()["scaleMult"])])
 	var per_floor: Dictionary = {}   # floor -> [fights, wins]
 	var rule_loss: Dictionary = {}   # rule id -> [fights, losses]
 	for policy: String in policies:
@@ -45,7 +45,7 @@ func _initialize() -> void:
 				seed(7000 + w * 131 + f * 17 + tries * 7)
 				tries += 1
 				var d: Dictionary = TrialRun.floor_def(f, week)
-				var node: Dictionary = {"type": "BATTLE", "role": d["role"], "enemyId": d["enemyId"], "statScale": d["statScale"], "shieldLayers": d["shieldLayers"]}
+				var node: Dictionary = {"type": "BATTLE", "role": d["role"], "enemyId": d["enemyId"], "statScale": d["statScale"], "hpScale": d["hpScale"], "atkScale": d["atkScale"], "shieldLayers": d["shieldLayers"]}
 				var rules: Array[Dictionary] = TrialRun.effects(f, week)
 				var r: Dictionary = _fight(policy, 0, f, sigma, dm, node, RunEffects.build([], {}, "NONE", rules), {}, ST)
 				await process_frame   # end the frame: the fight's queued free and deferred calls run, as in the game (else memory piles up)

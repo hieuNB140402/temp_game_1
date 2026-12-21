@@ -1,214 +1,11 @@
 {
   "enemies": [
     {
-      "id": "enemy_hollow_footman",
-      "name": "Hollow Footman",
-      "tier": "NORMAL",
-      "baseStats": {"maxHp": 210, "attack": 32, "defense": 10, "maxBreakGauge": 100},
-      "phase2ThresholdHpRatio": 0.0,
-      "attacks": [
-        {
-          "id": "atk_footman_slash",
-          "intentIcon": "SLASH",
-          "phase": 1,
-          "weight": 60,
-          "hits": [
-            {"telegraphCueMs": 550, "impactTimeMs": 1250, "damageMultiplier": 1.0, "canParry": true, "canDodge": true, "statusEffect": null}
-          ]
-        },
-        {
-          "id": "atk_footman_double",
-          "intentIcon": "COMBO_2",
-          "phase": 1,
-          "weight": 40,
-          "hits": [
-            {"telegraphCueMs": 550, "impactTimeMs": 1200, "damageMultiplier": 0.65, "canParry": true, "canDodge": true, "statusEffect": null},
-            {"telegraphCueMs": 1550, "impactTimeMs": 2200, "damageMultiplier": 0.80, "canParry": true, "canDodge": true, "statusEffect": null}
-          ]
-        }
-      ]
-    },
-    {
-      "id": "enemy_plague_acolyte",
-      "name": "Plague Acolyte",
-      "tier": "NORMAL",
-      "baseStats": {"maxHp": 265, "attack": 38, "defense": 14, "maxBreakGauge": 110},
-      "phase2ThresholdHpRatio": 0.0,
-      "attacks": [
-        {
-          "id": "atk_acolyte_hex",
-          "intentIcon": "CURSE",
-          "phase": 1,
-          "weight": 55,
-          "hits": [
-            {"telegraphCueMs": 600, "impactTimeMs": 1300, "damageMultiplier": 1.05, "canParry": true, "canDodge": true, "statusEffect": {"type": "BLEED", "damagePerTurn": 12, "duration": 2}}
-          ]
-        },
-        {
-          "id": "atk_acolyte_unblockable_burst",
-          "intentIcon": "UNBLOCKABLE",
-          "phase": 1,
-          "weight": 45,
-          "hits": [
-            {"telegraphCueMs": 650, "impactTimeMs": 1400, "damageMultiplier": 1.35, "canParry": false, "canDodge": true, "statusEffect": {"type": "BURN", "damagePerTurn": 14, "duration": 2}}
-          ]
-        }
-      ]
-    },
-    {
-      "id": "enemy_crypt_hound",
-      "name": "Crypt Ash-Hound",
-      "tier": "NORMAL",
-      "baseStats": {"maxHp": 240, "attack": 40, "defense": 9, "maxBreakGauge": 95},
-      "phase2ThresholdHpRatio": 0.0,
-      "attacks": [
-        {
-          "id": "atk_hound_pounce",
-          "intentIcon": "COMBO_2",
-          "phase": 1,
-          "weight": 70,
-          "hits": [
-            {"telegraphCueMs": 520, "impactTimeMs": 1150, "damageMultiplier": 0.72, "canParry": true, "canDodge": true, "statusEffect": null},
-            {"telegraphCueMs": 1480, "impactTimeMs": 2120, "damageMultiplier": 0.90, "canParry": true, "canDodge": true, "statusEffect": {"type": "BLEED", "damagePerTurn": 10, "duration": 2}}
-          ]
-        },
-        {
-          "id": "atk_hound_savage_bite",
-          "intentIcon": "UNBLOCKABLE",
-          "phase": 1,
-          "weight": 30,
-          "hits": [
-            {"telegraphCueMs": 620, "impactTimeMs": 1320, "damageMultiplier": 1.30, "canParry": false, "canDodge": true, "statusEffect": null}
-          ]
-        }
-      ]
-    },
-    {
-      "id": "enemy_iron_flagellant",
-      "name": "Iron Flagellant",
-      "tier": "NORMAL",
-      "baseStats": {"maxHp": 320, "attack": 42, "defense": 18, "maxBreakGauge": 130},
-      "phase2ThresholdHpRatio": 0.0,
-      "attacks": [
-        {
-          "id": "atk_flagellant_flail",
-          "intentIcon": "HEAVY",
-          "phase": 1,
-          "weight": 55,
-          "hits": [
-            {"telegraphCueMs": 520, "impactTimeMs": 1720, "feintOffsetMs": 600, "damageMultiplier": 1.25, "canParry": true, "canDodge": true, "statusEffect": {"type": "BLEED", "damagePerTurn": 14, "duration": 2}}
-          ]
-        },
-        {
-          "id": "atk_flagellant_frenzy",
-          "intentIcon": "COMBO_3",
-          "phase": 1,
-          "weight": 45,
-          "hits": [
-            {"telegraphCueMs": 540, "impactTimeMs": 1160, "damageMultiplier": 0.60, "canParry": true, "canDodge": true, "statusEffect": null},
-            {"telegraphCueMs": 1480, "impactTimeMs": 2100, "damageMultiplier": 0.65, "canParry": true, "canDodge": true, "statusEffect": null},
-            {"telegraphCueMs": 2440, "impactTimeMs": 3120, "damageMultiplier": 0.90, "canParry": false, "canDodge": true, "statusEffect": null}
-          ]
-        }
-      ]
-    },
-    {
-      "id": "enemy_choir_inquisitor",
-      "name": "Choir Inquisitor",
-      "tier": "BOSS",
-      "baseStats": {"maxHp": 490, "attack": 44, "defense": 18, "maxBreakGauge": 145},
-      "phase2ThresholdHpRatio": 0.5,
-      "shieldLayers": 3,
-      "shieldDamageReduction": 0.80,
-      "attacks": [
-        {
-          "id": "atk_inq_censer_combo",
-          "intentIcon": "COMBO_2",
-          "phase": 1,
-          "weight": 65,
-          "hits": [
-            {"telegraphCueMs": 580, "impactTimeMs": 1250, "damageMultiplier": 0.80, "canParry": true, "canDodge": true, "statusEffect": null},
-            {"telegraphCueMs": 1580, "impactTimeMs": 2250, "damageMultiplier": 1.0, "canParry": true, "canDodge": true, "statusEffect": {"type": "BURN", "damagePerTurn": 14, "duration": 2}}
-          ]
-        },
-        {
-          "id": "atk_inq_edict_smash",
-          "intentIcon": "UNBLOCKABLE",
-          "phase": 1,
-          "weight": 35,
-          "hits": [
-            {"telegraphCueMs": 520, "impactTimeMs": 1720, "feintOffsetMs": 600, "damageMultiplier": 1.38, "canParry": false, "canDodge": true, "statusEffect": null}
-          ]
-        },
-        {
-          "id": "atk_inq_crimson_litany",
-          "intentIcon": "COMBO_3",
-          "phase": 2,
-          "weight": 70,
-          "hits": [
-            {"telegraphCueMs": 550, "impactTimeMs": 1180, "damageMultiplier": 0.72, "canParry": true, "canDodge": true, "statusEffect": null},
-            {"telegraphCueMs": 1500, "impactTimeMs": 2120, "damageMultiplier": 0.78, "canParry": true, "canDodge": true, "statusEffect": null},
-            {"telegraphCueMs": 2460, "impactTimeMs": 3140, "damageMultiplier": 1.20, "canParry": false, "canDodge": true, "statusEffect": {"type": "BURN", "damagePerTurn": 18, "duration": 2}}
-          ]
-        }
-      ]
-    },
-    {
-      "id": "enemy_cathedral_warden",
-      "name": "Cathedral Warden",
-      "tier": "BOSS",
-      "baseStats": {"maxHp": 680, "attack": 48, "defense": 22, "maxBreakGauge": 180},
-      "phase2ThresholdHpRatio": 0.5,
-      "shieldLayers": 3,
-      "shieldDamageReduction": 0.80,
-      "attacks": [
-        {
-          "id": "atk_warden_halberd_combo",
-          "intentIcon": "COMBO_2",
-          "phase": 1,
-          "weight": 60,
-          "hits": [
-            {"telegraphCueMs": 600, "impactTimeMs": 1280, "damageMultiplier": 0.80, "canParry": true, "canDodge": true, "statusEffect": null},
-            {"telegraphCueMs": 1620, "impactTimeMs": 2300, "damageMultiplier": 1.05, "canParry": true, "canDodge": true, "statusEffect": null}
-          ]
-        },
-        {
-          "id": "atk_warden_crushing_overhead",
-          "intentIcon": "UNBLOCKABLE",
-          "phase": 1,
-          "weight": 40,
-          "hits": [
-            {"telegraphCueMs": 560, "impactTimeMs": 1820, "feintOffsetMs": 600, "damageMultiplier": 1.45, "canParry": false, "canDodge": true, "statusEffect": null}
-          ]
-        },
-        {
-          "id": "atk_warden_eclipse_barrage",
-          "intentIcon": "COMBO_3",
-          "phase": 2,
-          "weight": 65,
-          "hits": [
-            {"telegraphCueMs": 560, "impactTimeMs": 1200, "damageMultiplier": 0.70, "canParry": true, "canDodge": true, "statusEffect": null},
-            {"telegraphCueMs": 1520, "impactTimeMs": 2160, "damageMultiplier": 0.75, "canParry": true, "canDodge": true, "statusEffect": null},
-            {"telegraphCueMs": 2480, "impactTimeMs": 3180, "damageMultiplier": 1.25, "canParry": false, "canDodge": true, "statusEffect": {"type": "BLEED", "damagePerTurn": 16, "duration": 2}}
-          ]
-        },
-        {
-          "id": "atk_warden_feint_purge",
-          "intentIcon": "UNBLOCKABLE",
-          "phase": 2,
-          "weight": 35,
-          "hits": [
-            {"telegraphCueMs": 500, "impactTimeMs": 1700, "feintOffsetMs": 600, "damageMultiplier": 0.80, "canParry": true, "canDodge": true, "statusEffect": null},
-            {"telegraphCueMs": 2100, "impactTimeMs": 2820, "damageMultiplier": 1.50, "canParry": false, "canDodge": true, "statusEffect": {"type": "BURN", "damagePerTurn": 18, "duration": 2}}
-          ]
-        }
-      ]
-    },
-    {
       "id": "enemy_malvok",
       "name": "Malvok",
       "title": "Rustbone Warden",
       "tier": "NORMAL",
+      "rank": "A",
       "baseStats": {"maxHp": 340, "attack": 44, "defense": 19, "maxBreakGauge": 140},
       "phase2ThresholdHpRatio": 0.5,
       "frenzy": {"phase": 2, "speed": 1.25},
@@ -326,6 +123,7 @@
       "name": "Veyrath",
       "title": "Abyssal Reaper",
       "tier": "BOSS",
+      "rank": "S",
       "baseStats": {
         "maxHp": 816,
         "attack": 52,
@@ -1456,6 +1254,7 @@
       "name": "Vaelor",
       "title": "Keeper of the Rift",
       "tier": "NORMAL",
+      "rank": "A",
       "baseStats": {
         "maxHp": 340,
         "attack": 44,
@@ -1967,6 +1766,7 @@
       "name": "Gargoyle",
       "title": "Crypt Sentinel",
       "tier": "NORMAL",
+      "rank": "B",
       "baseStats": {
         "maxHp": 250,
         "attack": 40,
@@ -2110,6 +1910,7 @@
       "id": "enemy_spearman",
       "name": "Gargoyle Spearman",
       "tier": "NORMAL",
+      "rank": "B",
       "baseStats": {
         "maxHp": 250,
         "attack": 40,
@@ -2253,6 +2054,7 @@
       "id": "enemy_kobold_mage",
       "name": "Kobold Mage",
       "tier": "NORMAL",
+      "rank": "B",
       "baseStats": {
         "maxHp": 220,
         "attack": 42,

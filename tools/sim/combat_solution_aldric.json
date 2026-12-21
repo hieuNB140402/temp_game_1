@@ -1,0 +1,1036 @@
+{
+ "1:1": {
+  "0": {
+   "actions": 6.2,
+   "atkScale": 1.6,
+   "hit": 0.077,
+   "hits": 7.8,
+   "hpLeft": 0.93,
+   "hpScale": 4.21,
+   "role": "NORMAL",
+   "stagger": 0.6,
+   "win": 1.0,
+   "worst": 0.1
+  },
+  "1": {
+   "actions": 8.4,
+   "atkScale": 1.42,
+   "hit": 0.071,
+   "hits": 6.9,
+   "hpLeft": 0.94,
+   "hpScale": 2.86,
+   "role": "ELITE",
+   "stagger": 0.94,
+   "win": 1.0,
+   "worst": 0.129
+  },
+  "2": {
+   "actions": 12.3,
+   "atkScale": 1.42,
+   "hit": 0.071,
+   "hits": 6.9,
+   "hpLeft": 0.91,
+   "hpScale": 3.97,
+   "role": "FINAL",
+   "stagger": 1.05,
+   "win": 1.0,
+   "worst": 0.129
+  }
+ },
+ "1:10": {
+  "0": {
+   "actions": 6.0,
+   "atkScale": 3.75,
+   "hit": 0.076,
+   "hits": 7.9,
+   "hpLeft": 0.93,
+   "hpScale": 15.31,
+   "role": "NORMAL",
+   "stagger": 0.46,
+   "win": 1.0,
+   "worst": 0.098
+  },
+  "1": {
+   "actions": 6.0,
+   "atkScale": 3.75,
+   "hit": 0.076,
+   "hits": 7.9,
+   "hpLeft": 0.93,
+   "hpScale": 15.31,
+   "role": "NORMAL",
+   "stagger": 0.46,
+   "win": 1.0,
+   "worst": 0.098
+  },
+  "2": {
+   "actions": 10.9,
+   "atkScale": 3.35,
+   "hit": 0.07,
+   "hits": 7.0,
+   "hpLeft": 0.93,
+   "hpScale": 11.4,
+   "role": "ELITE",
+   "stagger": 0.98,
+   "win": 1.0,
+   "worst": 0.128
+  },
+  "3": {
+   "actions": 6.0,
+   "atkScale": 3.75,
+   "hit": 0.076,
+   "hits": 7.9,
+   "hpLeft": 0.93,
+   "hpScale": 15.31,
+   "role": "NORMAL",
+   "stagger": 0.46,
+   "win": 1.0,
+   "worst": 0.098
+  },
+  "4": {
+   "actions": 21.3,
+   "atkScale": 3.12,
+   "hit": 0.049,
+   "hits": 6.0,
+   "hpLeft": 0.77,
+   "hpScale": 19.79,
+   "role": "BOSS",
+   "stagger": 2.08,
+   "win": 1.0,
+   "worst": 0.075
+  }
+ },
+ "1:2": {
+  "0": {
+   "actions": 6.1,
+   "atkScale": 2.16,
+   "hit": 0.078,
+   "hits": 7.7,
+   "hpLeft": 0.93,
+   "hpScale": 7.0,
+   "role": "NORMAL",
+   "stagger": 0.5,
+   "win": 1.0,
+   "worst": 0.1
+  },
+  "1": {
+   "actions": 9.9,
+   "atkScale": 1.9,
+   "hit": 0.071,
+   "hits": 7.0,
+   "hpLeft": 0.92,
+   "hpScale": 6.22,
+   "role": "ELITE",
+   "stagger": 0.98,
+   "win": 1.0,
+   "worst": 0.129
+  },
+  "2": {
+   "actions": 11.9,
+   "atkScale": 1.9,
+   "hit": 0.071,
+   "hits": 7.0,
+   "hpLeft": 0.92,
+   "hpScale": 6.76,
+   "role": "FINAL",
+   "stagger": 1.04,
+   "win": 1.0,
+   "worst": 0.129
+  }
+ },
+ "1:3": {
+  "0": {
+   "actions": 6.0,
+   "atkScale": 2.26,
+   "hit": 0.077,
+   "hits": 7.8,
+   "hpLeft": 0.93,
+   "hpScale": 7.4,
+   "role": "NORMAL",
+   "stagger": 0.48,
+   "win": 1.0,
+   "worst": 0.099
+  },
+  "1": {
+   "actions": 6.0,
+   "atkScale": 2.26,
+   "hit": 0.077,
+   "hits": 7.8,
+   "hpLeft": 0.93,
+   "hpScale": 7.4,
+   "role": "NORMAL",
+   "stagger": 0.48,
+   "win": 1.0,
+   "worst": 0.099
+  },
+  "2": {
+   "actions": 9.3,
+   "atkScale": 2.0,
+   "hit": 0.07,
+   "hits": 7.0,
+   "hpLeft": 0.92,
+   "hpScale": 5.86,
+   "role": "ELITE",
+   "stagger": 0.98,
+   "win": 1.0,
+   "worst": 0.128
+  },
+  "3": {
+   "actions": 10.4,
+   "atkScale": 2.0,
+   "hit": 0.07,
+   "hits": 7.0,
+   "hpLeft": 0.91,
+   "hpScale": 5.83,
+   "role": "FINAL",
+   "stagger": 1.0,
+   "win": 1.0,
+   "worst": 0.128
+  }
+ },
+ "1:4": {
+  "0": {
+   "actions": 5.9,
+   "atkScale": 2.5,
+   "hit": 0.076,
+   "hits": 7.8,
+   "hpLeft": 0.95,
+   "hpScale": 8.92,
+   "role": "NORMAL",
+   "stagger": 0.49,
+   "win": 1.0,
+   "worst": 0.098
+  },
+  "1": {
+   "actions": 5.9,
+   "atkScale": 2.5,
+   "hit": 0.076,
+   "hits": 7.8,
+   "hpLeft": 0.95,
+   "hpScale": 8.92,
+   "role": "NORMAL",
+   "stagger": 0.49,
+   "win": 1.0,
+   "worst": 0.098
+  },
+  "2": {
+   "actions": 8.8,
+   "atkScale": 2.23,
+   "hit": 0.071,
+   "hits": 7.0,
+   "hpLeft": 0.95,
+   "hpScale": 6.61,
+   "role": "ELITE",
+   "stagger": 0.98,
+   "win": 1.0,
+   "worst": 0.128
+  },
+  "3": {
+   "actions": 10.4,
+   "atkScale": 2.23,
+   "hit": 0.071,
+   "hits": 7.0,
+   "hpLeft": 0.92,
+   "hpScale": 7.06,
+   "role": "FINAL",
+   "stagger": 1.09,
+   "win": 1.0,
+   "worst": 0.128
+  }
+ },
+ "1:5": {
+  "0": {
+   "actions": 6.0,
+   "atkScale": 2.67,
+   "hit": 0.077,
+   "hits": 7.7,
+   "hpLeft": 0.93,
+   "hpScale": 9.5,
+   "role": "NORMAL",
+   "stagger": 0.5,
+   "win": 1.0,
+   "worst": 0.1
+  },
+  "1": {
+   "actions": 6.0,
+   "atkScale": 2.67,
+   "hit": 0.077,
+   "hits": 7.7,
+   "hpLeft": 0.93,
+   "hpScale": 9.5,
+   "role": "NORMAL",
+   "stagger": 0.5,
+   "win": 1.0,
+   "worst": 0.1
+  },
+  "2": {
+   "actions": 8.4,
+   "atkScale": 2.33,
+   "hit": 0.07,
+   "hits": 7.0,
+   "hpLeft": 0.93,
+   "hpScale": 6.62,
+   "role": "ELITE",
+   "stagger": 1.04,
+   "win": 1.0,
+   "worst": 0.127
+  },
+  "3": {
+   "actions": 6.0,
+   "atkScale": 2.67,
+   "hit": 0.077,
+   "hits": 7.7,
+   "hpLeft": 0.93,
+   "hpScale": 9.5,
+   "role": "NORMAL",
+   "stagger": 0.5,
+   "win": 1.0,
+   "worst": 0.1
+  },
+  "4": {
+   "actions": 10.1,
+   "atkScale": 2.33,
+   "hit": 0.07,
+   "hits": 7.0,
+   "hpLeft": 0.93,
+   "hpScale": 6.75,
+   "role": "FINAL",
+   "stagger": 0.99,
+   "win": 1.0,
+   "worst": 0.127
+  }
+ },
+ "1:6": {
+  "0": {
+   "actions": 6.1,
+   "atkScale": 2.92,
+   "hit": 0.077,
+   "hits": 7.8,
+   "hpLeft": 0.92,
+   "hpScale": 10.88,
+   "role": "NORMAL",
+   "stagger": 0.44,
+   "win": 1.0,
+   "worst": 0.099
+  },
+  "1": {
+   "actions": 6.1,
+   "atkScale": 2.92,
+   "hit": 0.077,
+   "hits": 7.8,
+   "hpLeft": 0.92,
+   "hpScale": 10.88,
+   "role": "NORMAL",
+   "stagger": 0.44,
+   "win": 1.0,
+   "worst": 0.099
+  },
+  "2": {
+   "actions": 10.6,
+   "atkScale": 2.58,
+   "hit": 0.07,
+   "hits": 7.0,
+   "hpLeft": 0.92,
+   "hpScale": 10.12,
+   "role": "ELITE",
+   "stagger": 1.06,
+   "win": 1.0,
+   "worst": 0.128
+  },
+  "3": {
+   "actions": 10.7,
+   "atkScale": 2.58,
+   "hit": 0.07,
+   "hits": 7.0,
+   "hpLeft": 0.9,
+   "hpScale": 8.37,
+   "role": "FINAL",
+   "stagger": 1.01,
+   "win": 1.0,
+   "worst": 0.128
+  }
+ },
+ "1:7": {
+  "0": {
+   "actions": 6.2,
+   "atkScale": 3.05,
+   "hit": 0.076,
+   "hits": 7.8,
+   "hpLeft": 0.92,
+   "hpScale": 11.98,
+   "role": "NORMAL",
+   "stagger": 0.6,
+   "win": 1.0,
+   "worst": 0.098
+  },
+  "1": {
+   "actions": 6.2,
+   "atkScale": 3.05,
+   "hit": 0.076,
+   "hits": 7.8,
+   "hpLeft": 0.92,
+   "hpScale": 11.98,
+   "role": "NORMAL",
+   "stagger": 0.6,
+   "win": 1.0,
+   "worst": 0.098
+  },
+  "2": {
+   "actions": 9.6,
+   "atkScale": 2.72,
+   "hit": 0.071,
+   "hits": 7.0,
+   "hpLeft": 0.93,
+   "hpScale": 9.11,
+   "role": "ELITE",
+   "stagger": 0.95,
+   "win": 1.0,
+   "worst": 0.129
+  },
+  "3": {
+   "actions": 12.4,
+   "atkScale": 2.72,
+   "hit": 0.071,
+   "hits": 7.0,
+   "hpLeft": 0.91,
+   "hpScale": 8.95,
+   "role": "FINAL",
+   "stagger": 1.05,
+   "win": 1.0,
+   "worst": 0.129
+  }
+ },
+ "1:8": {
+  "0": {
+   "actions": 5.8,
+   "atkScale": 3.33,
+   "hit": 0.076,
+   "hits": 7.8,
+   "hpLeft": 0.94,
+   "hpScale": 12.59,
+   "role": "NORMAL",
+   "stagger": 0.55,
+   "win": 1.0,
+   "worst": 0.099
+  },
+  "1": {
+   "actions": 5.8,
+   "atkScale": 3.33,
+   "hit": 0.076,
+   "hits": 7.8,
+   "hpLeft": 0.94,
+   "hpScale": 12.59,
+   "role": "NORMAL",
+   "stagger": 0.55,
+   "win": 1.0,
+   "worst": 0.099
+  },
+  "2": {
+   "actions": 9.1,
+   "atkScale": 2.95,
+   "hit": 0.07,
+   "hits": 7.0,
+   "hpLeft": 0.93,
+   "hpScale": 10.05,
+   "role": "ELITE",
+   "stagger": 0.95,
+   "win": 1.0,
+   "worst": 0.127
+  },
+  "3": {
+   "actions": 12.1,
+   "atkScale": 2.95,
+   "hit": 0.07,
+   "hits": 7.0,
+   "hpLeft": 0.92,
+   "hpScale": 10.68,
+   "role": "FINAL",
+   "stagger": 1.09,
+   "win": 1.0,
+   "worst": 0.127
+  }
+ },
+ "1:9": {
+  "0": {
+   "actions": 6.0,
+   "atkScale": 3.52,
+   "hit": 0.077,
+   "hits": 7.8,
+   "hpLeft": 0.93,
+   "hpScale": 14.02,
+   "role": "NORMAL",
+   "stagger": 0.54,
+   "win": 1.0,
+   "worst": 0.1
+  },
+  "1": {
+   "actions": 6.0,
+   "atkScale": 3.52,
+   "hit": 0.077,
+   "hits": 7.8,
+   "hpLeft": 0.93,
+   "hpScale": 14.02,
+   "role": "NORMAL",
+   "stagger": 0.54,
+   "win": 1.0,
+   "worst": 0.1
+  },
+  "2": {
+   "actions": 10.7,
+   "atkScale": 3.09,
+   "hit": 0.07,
+   "hits": 7.0,
+   "hpLeft": 0.91,
+   "hpScale": 12.31,
+   "role": "ELITE",
+   "stagger": 0.99,
+   "win": 1.0,
+   "worst": 0.128
+  },
+  "3": {
+   "actions": 11.2,
+   "atkScale": 3.09,
+   "hit": 0.07,
+   "hits": 7.0,
+   "hpLeft": 0.93,
+   "hpScale": 10.74,
+   "role": "FINAL",
+   "stagger": 1.08,
+   "win": 1.0,
+   "worst": 0.128
+  }
+ },
+ "2:1": {
+  "0": {
+   "actions": 6.2,
+   "atkScale": 4.17,
+   "hit": 0.078,
+   "hits": 7.7,
+   "hpLeft": 0.92,
+   "hpScale": 17.0,
+   "role": "NORMAL",
+   "stagger": 0.53,
+   "win": 1.0,
+   "worst": 0.101
+  },
+  "1": {
+   "actions": 6.2,
+   "atkScale": 4.17,
+   "hit": 0.078,
+   "hits": 7.7,
+   "hpLeft": 0.92,
+   "hpScale": 17.0,
+   "role": "NORMAL",
+   "stagger": 0.53,
+   "win": 1.0,
+   "worst": 0.101
+  },
+  "2": {
+   "actions": 8.9,
+   "atkScale": 3.63,
+   "hit": 0.07,
+   "hits": 7.0,
+   "hpLeft": 0.93,
+   "hpScale": 9.98,
+   "role": "ELITE",
+   "stagger": 0.99,
+   "win": 1.0,
+   "worst": 0.129
+  },
+  "3": {
+   "actions": 12.1,
+   "atkScale": 3.63,
+   "hit": 0.07,
+   "hits": 7.0,
+   "hpLeft": 0.91,
+   "hpScale": 14.26,
+   "role": "FINAL",
+   "stagger": 1.1,
+   "win": 1.0,
+   "worst": 0.129
+  }
+ },
+ "2:2": {
+  "0": {
+   "actions": 5.9,
+   "atkScale": 4.28,
+   "hit": 0.077,
+   "hits": 7.8,
+   "hpLeft": 0.93,
+   "hpScale": 17.01,
+   "role": "NORMAL",
+   "stagger": 0.43,
+   "win": 1.0,
+   "worst": 0.099
+  },
+  "1": {
+   "actions": 5.9,
+   "atkScale": 4.28,
+   "hit": 0.077,
+   "hits": 7.8,
+   "hpLeft": 0.93,
+   "hpScale": 17.01,
+   "role": "NORMAL",
+   "stagger": 0.43,
+   "win": 1.0,
+   "worst": 0.099
+  },
+  "2": {
+   "actions": 9.3,
+   "atkScale": 3.76,
+   "hit": 0.07,
+   "hits": 7.0,
+   "hpLeft": 0.93,
+   "hpScale": 11.92,
+   "role": "ELITE",
+   "stagger": 0.98,
+   "win": 1.0,
+   "worst": 0.128
+  },
+  "3": {
+   "actions": 11.7,
+   "atkScale": 3.76,
+   "hit": 0.07,
+   "hits": 7.0,
+   "hpLeft": 0.91,
+   "hpScale": 13.63,
+   "role": "FINAL",
+   "stagger": 1.04,
+   "win": 1.0,
+   "worst": 0.128
+  }
+ },
+ "2:3": {
+  "0": {
+   "actions": 6.0,
+   "atkScale": 4.58,
+   "hit": 0.076,
+   "hits": 7.8,
+   "hpLeft": 0.93,
+   "hpScale": 18.84,
+   "role": "NORMAL",
+   "stagger": 0.48,
+   "win": 1.0,
+   "worst": 0.099
+  },
+  "1": {
+   "actions": 6.0,
+   "atkScale": 4.58,
+   "hit": 0.076,
+   "hits": 7.8,
+   "hpLeft": 0.93,
+   "hpScale": 18.84,
+   "role": "NORMAL",
+   "stagger": 0.48,
+   "win": 1.0,
+   "worst": 0.099
+  },
+  "2": {
+   "actions": 9.6,
+   "atkScale": 4.06,
+   "hit": 0.07,
+   "hits": 7.0,
+   "hpLeft": 0.94,
+   "hpScale": 14.66,
+   "role": "ELITE",
+   "stagger": 1.05,
+   "win": 1.0,
+   "worst": 0.128
+  },
+  "3": {
+   "actions": 10.9,
+   "atkScale": 4.06,
+   "hit": 0.07,
+   "hits": 7.0,
+   "hpLeft": 0.9,
+   "hpScale": 14.01,
+   "role": "FINAL",
+   "stagger": 1.02,
+   "win": 1.0,
+   "worst": 0.128
+  }
+ },
+ "2:4": {
+  "0": {
+   "actions": 6.1,
+   "atkScale": 4.79,
+   "hit": 0.077,
+   "hits": 7.8,
+   "hpLeft": 0.92,
+   "hpScale": 20.02,
+   "role": "NORMAL",
+   "stagger": 0.57,
+   "win": 1.0,
+   "worst": 0.1
+  },
+  "1": {
+   "actions": 6.1,
+   "atkScale": 4.79,
+   "hit": 0.077,
+   "hits": 7.8,
+   "hpLeft": 0.92,
+   "hpScale": 20.02,
+   "role": "NORMAL",
+   "stagger": 0.57,
+   "win": 1.0,
+   "worst": 0.1
+  },
+  "2": {
+   "actions": 10.3,
+   "atkScale": 4.22,
+   "hit": 0.07,
+   "hits": 7.0,
+   "hpLeft": 0.92,
+   "hpScale": 15.79,
+   "role": "ELITE",
+   "stagger": 1.06,
+   "win": 1.0,
+   "worst": 0.128
+  },
+  "3": {
+   "actions": 10.9,
+   "atkScale": 4.22,
+   "hit": 0.07,
+   "hits": 7.0,
+   "hpLeft": 0.91,
+   "hpScale": 15.69,
+   "role": "FINAL",
+   "stagger": 1.06,
+   "win": 1.0,
+   "worst": 0.128
+  }
+ },
+ "2:5": {
+  "0": {
+   "actions": 6.0,
+   "atkScale": 5.17,
+   "hit": 0.078,
+   "hits": 7.7,
+   "hpLeft": 0.94,
+   "hpScale": 21.06,
+   "role": "NORMAL",
+   "stagger": 0.45,
+   "win": 1.0,
+   "worst": 0.1
+  },
+  "1": {
+   "actions": 6.0,
+   "atkScale": 5.17,
+   "hit": 0.078,
+   "hits": 7.7,
+   "hpLeft": 0.94,
+   "hpScale": 21.06,
+   "role": "NORMAL",
+   "stagger": 0.45,
+   "win": 1.0,
+   "worst": 0.1
+  },
+  "2": {
+   "actions": 8.9,
+   "atkScale": 4.52,
+   "hit": 0.07,
+   "hits": 7.0,
+   "hpLeft": 0.92,
+   "hpScale": 13.32,
+   "role": "ELITE",
+   "stagger": 0.98,
+   "win": 1.0,
+   "worst": 0.128
+  },
+  "3": {
+   "actions": 6.0,
+   "atkScale": 5.17,
+   "hit": 0.078,
+   "hits": 7.7,
+   "hpLeft": 0.94,
+   "hpScale": 21.06,
+   "role": "NORMAL",
+   "stagger": 0.45,
+   "win": 1.0,
+   "worst": 0.1
+  },
+  "4": {
+   "actions": 20.7,
+   "atkScale": 4.18,
+   "hit": 0.049,
+   "hits": 6.0,
+   "hpLeft": 0.76,
+   "hpScale": 26.98,
+   "role": "BOSS",
+   "stagger": 2.01,
+   "win": 1.0,
+   "worst": 0.076
+  }
+ },
+ "3:1": {
+  "0": {
+   "actions": 6.3,
+   "atkScale": 5.32,
+   "hit": 0.077,
+   "hits": 7.8,
+   "hpLeft": 0.92,
+   "hpScale": 22.81,
+   "role": "NORMAL",
+   "stagger": 0.55,
+   "win": 1.0,
+   "worst": 0.1
+  },
+  "1": {
+   "actions": 6.3,
+   "atkScale": 5.32,
+   "hit": 0.077,
+   "hits": 7.8,
+   "hpLeft": 0.92,
+   "hpScale": 22.81,
+   "role": "NORMAL",
+   "stagger": 0.55,
+   "win": 1.0,
+   "worst": 0.1
+  },
+  "2": {
+   "actions": 10.7,
+   "atkScale": 4.66,
+   "hit": 0.07,
+   "hits": 7.0,
+   "hpLeft": 0.92,
+   "hpScale": 18.15,
+   "role": "ELITE",
+   "stagger": 1.11,
+   "win": 1.0,
+   "worst": 0.128
+  },
+  "3": {
+   "actions": 10.3,
+   "atkScale": 4.66,
+   "hit": 0.07,
+   "hits": 7.0,
+   "hpLeft": 0.91,
+   "hpScale": 15.76,
+   "role": "FINAL",
+   "stagger": 1.04,
+   "win": 1.0,
+   "worst": 0.128
+  }
+ },
+ "3:2": {
+  "0": {
+   "actions": 5.9,
+   "atkScale": 5.64,
+   "hit": 0.077,
+   "hits": 7.8,
+   "hpLeft": 0.93,
+   "hpScale": 23.52,
+   "role": "NORMAL",
+   "stagger": 0.44,
+   "win": 1.0,
+   "worst": 0.099
+  },
+  "1": {
+   "actions": 5.9,
+   "atkScale": 5.64,
+   "hit": 0.077,
+   "hits": 7.8,
+   "hpLeft": 0.93,
+   "hpScale": 23.52,
+   "role": "NORMAL",
+   "stagger": 0.44,
+   "win": 1.0,
+   "worst": 0.099
+  },
+  "2": {
+   "actions": 9.0,
+   "atkScale": 5.02,
+   "hit": 0.071,
+   "hits": 7.0,
+   "hpLeft": 0.93,
+   "hpScale": 14.22,
+   "role": "ELITE",
+   "stagger": 1.0,
+   "win": 1.0,
+   "worst": 0.129
+  },
+  "3": {
+   "actions": 12.4,
+   "atkScale": 5.02,
+   "hit": 0.071,
+   "hits": 7.0,
+   "hpLeft": 0.9,
+   "hpScale": 22.12,
+   "role": "FINAL",
+   "stagger": 1.31,
+   "win": 1.0,
+   "worst": 0.129
+  }
+ },
+ "3:3": {
+  "0": {
+   "actions": 6.0,
+   "atkScale": 5.76,
+   "hit": 0.076,
+   "hits": 7.9,
+   "hpLeft": 0.94,
+   "hpScale": 23.99,
+   "role": "NORMAL",
+   "stagger": 0.43,
+   "win": 1.0,
+   "worst": 0.098
+  },
+  "1": {
+   "actions": 6.0,
+   "atkScale": 5.76,
+   "hit": 0.076,
+   "hits": 7.9,
+   "hpLeft": 0.94,
+   "hpScale": 23.99,
+   "role": "NORMAL",
+   "stagger": 0.43,
+   "win": 1.0,
+   "worst": 0.098
+  },
+  "2": {
+   "actions": 8.9,
+   "atkScale": 5.15,
+   "hit": 0.07,
+   "hits": 7.0,
+   "hpLeft": 0.94,
+   "hpScale": 15.85,
+   "role": "ELITE",
+   "stagger": 1.01,
+   "win": 1.0,
+   "worst": 0.129
+  },
+  "3": {
+   "actions": 11.4,
+   "atkScale": 5.15,
+   "hit": 0.07,
+   "hits": 7.0,
+   "hpLeft": 0.92,
+   "hpScale": 20.8,
+   "role": "FINAL",
+   "stagger": 1.13,
+   "win": 1.0,
+   "worst": 0.129
+  }
+ },
+ "3:4": {
+  "0": {
+   "actions": 6.1,
+   "atkScale": 6.18,
+   "hit": 0.076,
+   "hits": 7.8,
+   "hpLeft": 0.92,
+   "hpScale": 26.19,
+   "role": "NORMAL",
+   "stagger": 0.63,
+   "win": 1.0,
+   "worst": 0.099
+  },
+  "1": {
+   "actions": 6.1,
+   "atkScale": 6.18,
+   "hit": 0.076,
+   "hits": 7.8,
+   "hpLeft": 0.92,
+   "hpScale": 26.19,
+   "role": "NORMAL",
+   "stagger": 0.63,
+   "win": 1.0,
+   "worst": 0.099
+  },
+  "2": {
+   "actions": 8.3,
+   "atkScale": 5.51,
+   "hit": 0.071,
+   "hits": 7.0,
+   "hpLeft": 0.93,
+   "hpScale": 15.41,
+   "role": "ELITE",
+   "stagger": 0.98,
+   "win": 1.0,
+   "worst": 0.129
+  },
+  "3": {
+   "actions": 11.7,
+   "atkScale": 5.51,
+   "hit": 0.071,
+   "hits": 7.0,
+   "hpLeft": 0.9,
+   "hpScale": 21.3,
+   "role": "FINAL",
+   "stagger": 1.06,
+   "win": 1.0,
+   "worst": 0.129
+  }
+ },
+ "3:5": {
+  "0": {
+   "actions": 6.0,
+   "atkScale": 6.62,
+   "hit": 0.077,
+   "hits": 7.8,
+   "hpLeft": 0.93,
+   "hpScale": 27.26,
+   "role": "NORMAL",
+   "stagger": 0.43,
+   "win": 1.0,
+   "worst": 0.099
+  },
+  "1": {
+   "actions": 6.0,
+   "atkScale": 6.62,
+   "hit": 0.077,
+   "hits": 7.8,
+   "hpLeft": 0.93,
+   "hpScale": 27.26,
+   "role": "NORMAL",
+   "stagger": 0.43,
+   "win": 1.0,
+   "worst": 0.099
+  },
+  "2": {
+   "actions": 9.8,
+   "atkScale": 5.82,
+   "hit": 0.07,
+   "hits": 7.0,
+   "hpLeft": 0.93,
+   "hpScale": 19.46,
+   "role": "ELITE",
+   "stagger": 1.02,
+   "win": 1.0,
+   "worst": 0.128
+  },
+  "3": {
+   "actions": 6.0,
+   "atkScale": 6.62,
+   "hit": 0.077,
+   "hits": 7.8,
+   "hpLeft": 0.93,
+   "hpScale": 27.26,
+   "role": "NORMAL",
+   "stagger": 0.43,
+   "win": 1.0,
+   "worst": 0.099
+  },
+  "4": {
+   "actions": 21.5,
+   "atkScale": 5.43,
+   "hit": 0.049,
+   "hits": 6.0,
+   "hpLeft": 0.74,
+   "hpScale": 35.51,
+   "role": "BOSS",
+   "stagger": 2.0,
+   "win": 1.0,
+   "worst": 0.076
+  }
+ },
+ "_stagger": {
+  "A": 1.03,
+  "B": 0.5,
+  "S": 2.03
+ },
+ "_gauge": {
+  "A": 2.4,
+  "B": 5.4,
+  "S": 4.3
+ }
+}

@@ -151,12 +151,28 @@ func curse_offer(id: String, salt: String) -> Dictionary:
 	return pool[die(id, salt).randi_range(0, pool.size() - 1)]
 
 
+## The campaign stage tier `t` is as strong as ("chapter:stage", data `refStage`; the stage that opens the tier when there is none).
+static func ref_stage(t: int) -> String:
+	var d: Dictionary = tier_def(t)
+	return str(d.get("refStage", d.get("stage", "")))
+
+
+## An enemy of `role` and id `eid` in this tier: {statScale, hpScale, atkScale}, the campaign node of its role (Veyrath: the nearest
+## chapter-final stage at or before the reference) times the tier's `scaleMult` (for the role).
+static func scales(t: int, role: String, eid: String = "") -> Dictionary:
+	var mm: Variant = tier_def(t).get("scaleMult", 1.0)   # a number for every role, or one a role
+	var m: float = float((mm as Dictionary).get(role, 1.0)) if typeof(mm) == TYPE_DICTIONARY else float(mm)
+	return ModeScale.times(ModeScale.node_at(role, eid, ModeScale.stage_index(ref_stage(t))), m)
+
+
 ## What BattleFSM fights on a battle node: an enemy from the tier's pool for its role, the tier's scale and shields.
 func battle_cfg(nd: Dictionary) -> Dictionary:
 	var role: String = str(ROLE.get(str(nd["type"]), "NORMAL"))
-	var pool: Array = (tdef().get("pools", {}) as Dictionary).get(role, ["enemy_hollow_footman"]) as Array
-	return {"type": "BATTLE", "role": role, "enemyId": str(pool[die(str(nd["id"]), "enemy").randi_range(0, pool.size() - 1)]),
-		"statScale": float((tdef().get("statScale", {}) as Dictionary).get(role, 1.0)), "shieldLayers": int((tdef().get("shields", {}) as Dictionary).get(role, 0)), "treasureId": str(nd["id"])}
+	var pool: Array = (tdef().get("pools", {}) as Dictionary).get(role, ["enemy_gargoyle"]) as Array
+	var eid: String = str(pool[die(str(nd["id"]), "enemy").randi_range(0, pool.size() - 1)])
+	var sc: Dictionary = scales(tier(), role, eid)
+	return {"type": "BATTLE", "role": role, "enemyId": eid, "statScale": sc["statScale"], "hpScale": sc["hpScale"], "atkScale": sc["atkScale"],
+		"shieldLayers": int((tdef().get("shields", {}) as Dictionary).get(role, 0)), "treasureId": str(nd["id"])}
 
 
 ## A trap node: a stand-in enemy (put in DataManager) whose one attack is 3-5 traps, each a hazard hit (dodge only) for a share of
@@ -180,7 +196,8 @@ func trap_cfg(nd: Dictionary) -> Dictionary:
 	return {"type": "BATTLE", "role": "TRAP", "enemyId": "trap_gauntlet", "statScale": 1.0, "shieldLayers": 0, "treasureId": str(nd["id"]), "traps": hits.size()}
 
 
-## A roll of `kind` (data `loot`) for node `id`: times the tier's loot, the Curses' extra and `mult` (a cursed chest).
+## A roll of `kind` (data `loot`) for node `id`: times the tier's loot, the Curses' extra and `mult` (a cursed chest), then the modes' payout
+## multiplier (ModePay): this is the one place the bag's gold, stones and gems are made, so the bag and the end-of-map payout are not scaled again.
 func roll_loot(kind: String, id: String, mult: float = 1.0) -> Dictionary:
 	var l: Dictionary = (cfg().get("loot", {}) as Dictionary).get(kind, {}) as Dictionary
 	var r: RandomNumberGenerator = die(id, "loot:" + kind)
@@ -190,7 +207,7 @@ func roll_loot(kind: String, id: String, mult: float = 1.0) -> Dictionary:
 		if not l.has(k) or (CHANCE.has(k) and l.has(CHANCE[k]) and r.randf() >= float(l[CHANCE[k]])): continue
 		var span: Array = l[k] as Array
 		var n: float = float(r.randi_range(int(span[0]), int(span[1])))
-		out[k] = roundi(n * mult) if k == "standardKeys" else roundi(n * f)
+		out[k] = roundi(n * mult) if k == "standardKeys" else ModePay.amount(k, n * f)
 	if r.randf() < float(l.get("gearChance", 0.0)):
 		var gear: Array = tdef().get("gear", []) as Array
 		if not gear.is_empty(): out["gear"] = str(gear[r.randi_range(0, gear.size() - 1)])
@@ -206,7 +223,7 @@ func take(loot: Dictionary) -> Dictionary:
 	for k: String in LOOT: b[k] = int(b.get(k, 0)) + int(loot.get(k, 0))
 	run["bag"] = b
 	if loot.has("gear"):
-		_root().get_node("InventoryManager").call("add_equipment_instance", str(loot["gear"]), "", 1, false)
+		_root().get_node("InventoryManager").call("add_equipment_instance", str(loot["gear"]), 1, false)
 		(run["found"] as Array).append(str(loot["gear"]))
 	if loot.has("relic"):
 		RelicVault.grant(str(loot["relic"]), false)

@@ -1,0 +1,8 @@
+{
+ "gate": 1.0,
+ "afk_claims": 2,
+ "chest_gold_mult": 0.8,
+ "chest_gem_mult": 0.8,
+ "bounty_golden": 1.0,
+ "_doc": "every number is read from data/*.json; chest_*_mult is the bundle of 10 (-20%) the player buys with; the policy knobs of economy_sim.py stay at their defaults"
+}

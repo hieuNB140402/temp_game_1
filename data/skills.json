@@ -2,7 +2,7 @@
   "skills": [
     {
       "id": "sk_hellfire_basic",
-      "name": "Song Trảm Vô Vỏ",
+      "name": "Twin Slash",
       "type": "BASIC",
       "apCost": 0,
       "apGain": 1,
@@ -17,11 +17,11 @@
           "ASH": 1
         }
       },
-      "info": "2 nhát | +1 NH"
+      "info": "2 hits | +1 Karma Fire"
     },
     {
       "id": "sk_hellfire_counter",
-      "name": "Phản Kích Địa Ngục",
+      "name": "Hellfire Counter",
       "type": "COUNTER",
       "apCost": 0,
       "apGain": 1,
@@ -30,11 +30,11 @@
       "ignoreDefRatio": 0.15,
       "statusEffects": [],
       "karma": {},
-      "info": "Phản kích"
+      "info": "Counter"
     },
     {
       "id": "sk_hellfire_execute",
-      "name": "Diêm La Trảm",
+      "name": "Yama's Slash",
       "type": "EXECUTION",
       "apCost": 0,
       "apGain": 0,
@@ -44,7 +44,7 @@
       "statusEffects": [],
       "execution": true,
       "karma": {},
-      "info": "Kết liễu",
+      "info": "Finisher",
       "anim": "skill_execute",
       "motion": "execute",
       "leap": true,
@@ -64,7 +64,7 @@
     },
     {
       "id": "sk_karma_chain",
-      "name": "Xích Hỏa Liên Trảm",
+      "name": "Crimson Chain Slash",
       "type": "SKILL",
       "apCost": 2,
       "apGain": 0,
@@ -86,13 +86,13 @@
           }
         ]
       },
-      "info": "3 nhát | +2 NH | Hỏa Ngục",
+      "info": "3 hits | +2 KF | Inferno",
       "anim": "skill_chain",
       "vfxId": "vfx_karma_chain"
     },
     {
       "id": "sk_karma_wave",
-      "name": "Huyết Hỏa Đao Khí",
+      "name": "Bloodfire Wave",
       "type": "SKILL",
       "apCost": 3,
       "apGain": 0,
@@ -112,7 +112,7 @@
           }
         ]
       },
-      "info": "2 nhát | +2 NH | Tàn Tro",
+      "info": "2 hits | +2 KF | Ash",
       "anim": "skill_wave",
       "motion": "stay",
       "vfxId": "vfx_karma_wave",
@@ -122,7 +122,7 @@
     },
     {
       "id": "sk_karma_rush",
-      "name": "Địa Ngục Xung Kích",
+      "name": "Hell Rush",
       "type": "SKILL",
       "apCost": 4,
       "apGain": 0,
@@ -142,7 +142,7 @@
           }
         ]
       },
-      "info": "Xuyên giáp | +10%/NH",
+      "info": "Armor pierce | +10% per KF",
       "behindPx": 100,
       "dashGhost": {"every": 125, "body": [0.48, 0.05, 0.09, 0.3], "rim": [0.96, 0.38, 0.15, 0.75], "life": [0.05, 0.26]},
       "dashFire": {"fx": ["rush64_ground_a", "rush64_ground_b", "rush64_ground_c"], "every": 92, "dy": 6, "px": 4.963, "z": 33},
@@ -152,7 +152,7 @@
     },
     {
       "id": "sk_karma_pyre",
-      "name": "Thiên Hỏa Phần Thành",
+      "name": "Heavenfire Pyre",
       "type": "SKILL",
       "apCost": 7,
       "apGain": 0,
@@ -173,7 +173,7 @@
           }
         ]
       },
-      "info": "5 đợt | +5 NH | Hỏa Ngục",
+      "info": "5 waves | +5 KF | Inferno",
       "anim": "skill_pyre",
       "motion": "stay",
       "vfxId": "vfx_karma_pyre",
@@ -182,7 +182,7 @@
     },
     {
       "id": "sk_karma_guard",
-      "name": "Thế Thủ Luyện Ngục",
+      "name": "Purgatory Guard",
       "type": "SKILL",
       "apCost": 2,
       "apGain": 0,
@@ -216,14 +216,14 @@
           }
         ]
       },
-      "info": "Khiên | Luyện Ngục",
+      "info": "Shield | Purgatory",
       "windupAnim": "skill_guard",
       "windupMs": 1400,
       "vfxId": "vfx_karma_guard"
     },
     {
       "id": "sk_karma_absorb",
-      "name": "Tàn Tro Hấp Thụ",
+      "name": "Ash Absorption",
       "type": "SKILL",
       "apCost": 3,
       "apGain": 0,
@@ -246,7 +246,7 @@
           }
         ]
       },
-      "info": "Hút NH, hồi HP | Tàn Tro",
+      "info": "Drain KF, heal | Ash",
       "anim": "skill_absorb",
       "motion": "stay",
       "vfxId": "vfx_karma_absorb",
@@ -255,7 +255,7 @@
     },
     {
       "id": "sk_karma_riposte",
-      "name": "Nghịch Lân Phản Trảm",
+      "name": "Reverse Scale Riposte",
       "type": "SKILL",
       "apCost": 4,
       "apGain": 0,
@@ -276,7 +276,7 @@
           }
         ]
       },
-      "info": "+3 NH | Hỏa Ngục",
+      "info": "+3 KF | Inferno",
       "anim": "skill_riposte",
       "motion": "lunge",
       "impactMs": 440,
@@ -287,7 +287,7 @@
     },
     {
       "id": "sk_karma_body",
-      "name": "Bất Diệt Hỏa Thân",
+      "name": "Undying Flame Body",
       "type": "SKILL",
       "apCost": 6,
       "apGain": 0,
@@ -301,14 +301,14 @@
         "stanceTo": "PURGATORY",
         "body": 2
       },
-      "info": "Phản nổ 2 lượt | Luyện Ngục",
+      "info": "Counter-blast 2 turns | Purgatory",
       "windupAnim": "skill_body",
       "windupMs": 1150,
       "vfxId": "vfx_karma_body"
     },
     {
       "id": "sk_karma_mark",
-      "name": "Hỏa Ngục Dấu Ấn",
+      "name": "Hellfire Mark",
       "type": "SKILL",
       "apCost": 2,
       "apGain": 0,
@@ -328,7 +328,7 @@
           }
         ]
       },
-      "info": "Dấu Ấn 2 lượt",
+      "info": "Mark 2 turns",
       "anim": "skill_mark",
       "motion": "stay",
       "vfxId": "vfx_karma_mark",
@@ -337,7 +337,7 @@
     },
     {
       "id": "sk_karma_step",
-      "name": "U Minh Bộ",
+      "name": "Netherworld Step",
       "type": "SKILL",
       "apCost": 4,
       "apGain": 0,
@@ -366,7 +366,7 @@
           }
         ]
       },
-      "info": "Nổ NH | Tàn Tro",
+      "info": "Detonate KF | Ash",
       "anim": "skill_step",
       "motion": "shadow_step",
       "vfxId": "vfx_karma_step",
@@ -377,7 +377,7 @@
     },
     {
       "id": "sk_karma_sever",
-      "name": "Đoạn Hồn Trảm",
+      "name": "Soulsever",
       "type": "SKILL",
       "apCost": 6,
       "apGain": 0,
@@ -400,7 +400,7 @@
           }
         ]
       },
-      "info": "Theo HP mất & NH | Tàn Tro",
+      "info": "Scales with HP lost and KF | Ash",
       "anim": "skill_sever",
       "motion": "pierce",
       "impactMs": 800,
@@ -411,7 +411,7 @@
     },
     {
       "id": "sk_karma_realm",
-      "name": "Khai Mở: A Tu La Giới",
+      "name": "Unseal: Asura Realm",
       "type": "SKILL",
       "apCost": 9,
       "apGain": 0,
@@ -424,7 +424,7 @@
         "engrave": 4,
         "realm": 3
       },
-      "info": "+4 NH | A Tu La 3 lượt",
+      "info": "+4 KF | Asura 3 turns",
       "anim": "skill_realm",
       "motion": "leap",
       "leap": true,
@@ -447,7 +447,7 @@
     },
     {
       "id": "sk_aldric_basic",
-      "name": "Trảm Thiết Căn Bản",
+      "name": "Iron Cut",
       "type": "BASIC",
       "apCost": 0,
       "apGain": 1,
@@ -456,12 +456,12 @@
       "ignoreDefRatio": 0.0,
       "statusEffects": [],
       "hits": 1,
-      "info": "1 nhát | +1 AP",
+      "info": "1 hit | +1 AP",
       "vfxId": "vfx_aldric_basic"
     },
     {
       "id": "sk_aldric_counter",
-      "name": "Phản Đòn Thành Lũy",
+      "name": "Bastion Counter",
       "type": "COUNTER",
       "apCost": 0,
       "apGain": 1,
@@ -469,11 +469,11 @@
       "breakDamage": 52,
       "ignoreDefRatio": 0.15,
       "statusEffects": [],
-      "info": "Phản kích"
+      "info": "Counter"
     },
     {
       "id": "sk_aldric_execute",
-      "name": "Phán Quyết Thành Lũy",
+      "name": "Bastion Verdict",
       "type": "EXECUTION",
       "apCost": 0,
       "apGain": 0,
@@ -482,7 +482,7 @@
       "ignoreDefRatio": 0.3,
       "statusEffects": [],
       "execution": true,
-      "info": "4 nhát | Kết liễu",
+      "info": "4 hits | Finisher",
       "hits": 4,
       "anim": "skill_ultimate",
       "motion": "assault",
@@ -525,7 +525,7 @@
     },
     {
       "id": "sk_aldric_rend",
-      "name": "Lưỡi Cắt Rách Giáp",
+      "name": "Armor-Rending Edge",
       "type": "SKILL",
       "apCost": 1,
       "apGain": 0,
@@ -544,11 +544,11 @@
       "bastion": {
         "armorBreak": 2
       },
-      "info": "1 nhát | Giảm giáp 2 lượt"
+      "info": "1 hit | Armor Break 2 turns"
     },
     {
       "id": "sk_aldric_pierce",
-      "name": "Mũi Kiếm Xẻ Thịt",
+      "name": "Flesh-Splitting Point",
       "type": "SKILL",
       "apCost": 2,
       "apGain": 0,
@@ -568,11 +568,11 @@
         "bleed": 2,
         "bleedIfArmorBreak": 1
       },
-      "info": "2 nhát | Chảy máu 2 (3 nếu Giảm giáp)"
+      "info": "2 hits | Bleed 2 (3 if Armor Break)"
     },
     {
       "id": "sk_aldric_shieldslam",
-      "name": "Đập Cạnh Khiên Đè Thế",
+      "name": "Shield Edge Slam",
       "type": "SKILL",
       "apCost": 3,
       "apGain": 0,
@@ -593,11 +593,11 @@
         "refreshBleed": true,
         "breakIfBleed": 10
       },
-      "info": "2 nhát | Yếu ớt 2 lượt | làm mới Chảy máu"
+      "info": "2 hits | Weak 2 turns | refreshes Bleed"
     },
     {
       "id": "sk_aldric_ram",
-      "name": "Húc Thuẫn Đoạt Nhịp",
+      "name": "Tempo Ram",
       "type": "SKILL",
       "apCost": 1,
       "apGain": 0,
@@ -636,11 +636,11 @@
         "apOnHit": 1,
         "apIfDebuffed": 2
       },
-      "info": "1 nhát | +1 AP (+2 nếu địch Giảm giáp/Yếu ớt)"
+      "info": "1 hit | +1 AP (+2 if Armor Break / Weak)"
     },
     {
       "id": "sk_aldric_combo",
-      "name": "Liên Kích Cán & Mũi",
+      "name": "Hilt and Point",
       "type": "SKILL",
       "apCost": 3,
       "apGain": 0,
@@ -660,11 +660,11 @@
         "breakIfWeak": 12,
         "apIfWeak": 1
       },
-      "info": "3 nhát | Yếu ớt: +12 Break, +1 AP"
+      "info": "3 hits | Weak: +12 Break, +1 AP"
     },
     {
       "id": "sk_aldric_quake",
-      "name": "Chấn Địa Phá Sơn",
+      "name": "Mountain-Breaking Quake",
       "type": "SKILL",
       "apCost": 4,
       "apGain": 0,
@@ -687,11 +687,11 @@
         ],
         "apOnBreak": 1
       },
-      "info": "2 nhát | 2+ debuff: +25% Break | gây vỡ Break: +1 AP"
+      "info": "2 hits | 2+ debuffs: +25% Break | on Break: +1 AP"
     },
     {
       "id": "sk_aldric_bulwark",
-      "name": "Lập Trận Thành Lũy",
+      "name": "Raise the Bulwark",
       "type": "SKILL",
       "apCost": 2,
       "apGain": 0,
@@ -716,11 +716,11 @@
           1
         ]
       },
-      "info": "1 nhát | Giáp ảo 30% (2 lượt) | Tăng công 20%"
+      "info": "1 hit | Shield 30% (2 turns) | Atk Up 20%"
     },
     {
       "id": "sk_aldric_ironwall",
-      "name": "Giáp Sắt Phản Đòn",
+      "name": "Ironwall Counter",
       "type": "SKILL",
       "apCost": 3,
       "apGain": 0,
@@ -741,11 +741,11 @@
         "shieldPct": 0.15,
         "shieldTurns": 2
       },
-      "info": "1 nhát | Phản đòn 2 lượt | Giáp ảo 15%"
+      "info": "1 hit | Counter 2 turns | Shield 15%"
     },
     {
       "id": "sk_aldric_warcry",
-      "name": "Khí Thế Chiến Trường",
+      "name": "Battlefield Warcry",
       "type": "SKILL",
       "apCost": 4,
       "apGain": 0,
@@ -769,11 +769,11 @@
         "apPerDefBuff": 2,
         "weakIfShield": 1
       },
-      "info": "2 nhát | Tăng công 30% (2 lượt) | +1 AP mỗi Giáp ảo/Phản đòn"
+      "info": "2 hits | Atk Up 30% (2 turns) | +1 AP per Shield / Counter"
     },
     {
       "id": "sk_aldric_collapse",
-      "name": "Song Trảm Đổ Sập",
+      "name": "Twin Collapse",
       "type": "SKILL",
       "apCost": 6,
       "apGain": 0,
@@ -793,11 +793,11 @@
         "dmgIfArmorBreak": 0.35,
         "detonateBleed": 1
       },
-      "info": "2 nhát | Giảm giáp: +35% | kích nổ 1 tầng Chảy máu"
+      "info": "2 hits | Armor Break: +35% | detonates 1 Bleed"
     },
     {
       "id": "sk_aldric_triple",
-      "name": "Phá Thiết Tam Liên",
+      "name": "Triple Ironbreaker",
       "type": "SKILL",
       "apCost": 7,
       "apGain": 0,
@@ -836,11 +836,11 @@
         "atkUpMult": 1.5,
         "shieldToDamage": 0.15
       },
-      "info": "3 nhát | Tăng công x1.5 | Giáp ảo thành sát thương"
+      "info": "3 hits | Atk Up x1.5 | Shield becomes damage"
     },
     {
       "id": "sk_aldric_heaven",
-      "name": "Thiên Tru Thiết Trảm",
+      "name": "Heaven's Iron Judgment",
       "type": "SKILL",
       "apCost": 9,
       "apGain": 0,
@@ -881,7 +881,7 @@
         "breakIfWeak": 20,
         "dmgIfAtkUp": 0.2
       },
-      "info": "3 nhát | cộng hưởng Giảm giáp, Chảy máu, Yếu ớt, Tăng công"
+      "info": "3 hits | resonates with Armor Break, Bleed, Weak, Atk Up"
     }
   ]
 }

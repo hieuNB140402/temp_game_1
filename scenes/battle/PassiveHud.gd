@@ -37,13 +37,14 @@ class _Chips extends Control:
 
 	func _draw() -> void:
 		var f: Font = UiTokens.bold_font()
-		var bleed_w: float = f.get_string_size("BLEED", HORIZONTAL_ALIGNMENT_LEFT, -1, FS).x + 12.0 + float(total) * 6.0 * PX
-		var rust_txt: String = "RUST %d" % rust
+		var bleed_txt: String = Loc.t("BLEED")
+		var bleed_w: float = f.get_string_size(bleed_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, FS).x + 12.0 + float(total) * 6.0 * PX
+		var rust_txt: String = Loc.t("RUST %d") % rust
 		var w: float = (bleed_w if stacks > 0 else 0.0) + (20.0 if stacks > 0 and rust > 0 else 0.0) + (f.get_string_size(rust_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, FS).x if rust > 0 else 0.0)
 		var x: float = -w * 0.5
 		if stacks > 0:
-			_text(f, Vector2(x, 0.0), "BLEED", RED)
-			x += f.get_string_size("BLEED", HORIZONTAL_ALIGNMENT_LEFT, -1, FS).x + 12.0
+			_text(f, Vector2(x, 0.0), bleed_txt, RED)
+			x += f.get_string_size(bleed_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, FS).x + 12.0
 			for i: int in range(total):
 				_drop(Vector2(x, -7.0 * PX + 2.0), i < stacks)
 				x += 6.0 * PX
@@ -169,13 +170,13 @@ func _on_passive(kind: String, value: int) -> void:
 	match kind:
 		"bleed":
 			if _spurt != null: EnemyFxKit.fire(_spurt, _chest())
-			hud._spawn_floating_text("BLEED %d/%d" % [value, int(fsm.passives.rust.get("burstAt", 3))], at, BLEED_COL, 34)
+			hud._spawn_floating_text(Loc.t("BLEED %d/%d") % [value, int(fsm.passives.rust.get("burstAt", 3))], at, BLEED_COL, 34)
 		"rust":
 			if _spray != null: EnemyFxKit.fire(_spray, _chest())
 			var host: Node = hud.get_parent().get_node_or_null("BattleJuiceController")
 			if host != null:
 				VfxKit.flare(host, _chest(), RUST_COL, 150.0, 0.5, 0.35)
-			hud._spawn_floating_text("RUSTED: HEALING -%d%%" % roundi(100.0 * (1.0 - float(fsm.passives.rust.get("healMult", 0.5)))), at + Vector2(0, -40), RUST_COL, 36)
+			hud._spawn_floating_text(Loc.t("RUSTED: HEALING -%d%%") % roundi(100.0 * (1.0 - float(fsm.passives.rust.get("healMult", 0.5)))), at + Vector2(0, -40), RUST_COL, 36)
 			hud.get_tree().root.get_node("EventBus").emit_signal("camera_shake_requested", 8.0, 0.16)
 		"rust_heal":
 			hud._spawn_floating_text("HEAL HALVED", hud.hero_actor.position + Vector2(0.0, -340.0), RUST_COL, 30)
@@ -184,7 +185,7 @@ func _on_passive(kind: String, value: int) -> void:
 		"carapace_hit":
 			var g: EnemyRigGlow = _glow()
 			if g != null: g.glance()
-			hud._spawn_floating_text("RESISTED -%d%%" % value, hud.enemy_actor.position + Vector2(0.0, -190.0), UiTokens.EMBER_LIGHT, 34)   # mid-body: under the damage number and the call
+			hud._spawn_floating_text(Loc.t("RESISTED -%d%%") % value, hud.enemy_actor.position + Vector2(0.0, -190.0), UiTokens.EMBER_LIGHT, 34)   # mid-body: under the damage number and the call
 	_poll = 0.0
 
 

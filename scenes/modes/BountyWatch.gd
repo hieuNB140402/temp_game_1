@@ -52,7 +52,7 @@ func _on_state(state: int) -> void:
 	if state == BattleFSM.State.TURN_START and _fsm.is_player_turn and _fsm.enemy_hp > 0 and _fsm.player_hp > 0:
 		turns += 1; changed.emit("turns")
 	elif state == BattleFSM.State.PLAYER_DECISION and uses("turns") and turns > limit("turns"):   # the turn past the limit was about to begin
-		_break("Out of time: %d turns were allowed." % limit("turns"))
+		_break(Loc.t("Out of time: %d turns were allowed.") % limit("turns"))
 	if failed.is_empty() and state in [BattleFSM.State.PLAYER_DECISION, BattleFSM.State.ENEMY_TELEGRAPH]: phase.emit(state)
 
 
@@ -60,7 +60,7 @@ func _on_defense(result: String, _damage: int) -> void:
 	if not failed.is_empty(): return
 	if result == "HIT":
 		hits += 1; changed.emit("hits")
-		if uses("hits") and hits > limit("hits"): _break("Hit %d times: only %d hits were allowed." % [hits, limit("hits")])
+		if uses("hits") and hits > limit("hits"): _break(Loc.t("Hit %d times: only %d hits were allowed.") % [hits, limit("hits")])
 	elif result in ["PERFECT_PARRY", "PERFECT_DODGE"]:
 		perfects += 1; changed.emit("perfects")
 
@@ -73,8 +73,8 @@ func _break(reason: String) -> void:
 ## The target is down: why the bounty still fails ("" when it is won). `execution_kills` is the fight's (CombatMech).
 func kill_failure(execution_kills: int) -> String:
 	if not failed.is_empty(): return failed
-	if uses("execution") and execution_kills <= 0: failed = "The target fell, but not to EXECUTE."
-	elif uses("perfects") and perfects < limit("perfects"): failed = "Only %d of %d Perfects before the kill." % [perfects, limit("perfects")]
+	if uses("execution") and execution_kills <= 0: failed = Loc.t("The target fell, but not to EXECUTE.")
+	elif uses("perfects") and perfects < limit("perfects"): failed = Loc.t("Only %d of %d Perfects before the kill.") % [perfects, limit("perfects")]
 	return failed
 
 
@@ -93,9 +93,9 @@ func status_text() -> String:
 	var parts: Array[String] = []
 	for c: Dictionary in conds:
 		match str(c.get("id", "")):
-			"turns": parts.append("TURN %d/%d" % [mini(turns, limit("turns")), limit("turns")])
-			"hits": parts.append("HITS %d/%d" % [hits, limit("hits")])
-			"perfects": parts.append("PERFECT %d/%d" % [mini(perfects, limit("perfects")), limit("perfects")])
-			"execution": parts.append("FINISH: EXECUTE")
-			_: parts.append(str(c.get("name", "")).to_upper())
+			"turns": parts.append(Loc.t("TURN %d/%d") % [mini(turns, limit("turns")), limit("turns")])
+			"hits": parts.append(Loc.t("HITS %d/%d") % [hits, limit("hits")])
+			"perfects": parts.append(Loc.t("PERFECT %d/%d") % [mini(perfects, limit("perfects")), limit("perfects")])
+			"execution": parts.append(Loc.t("FINISH: EXECUTE"))
+			_: parts.append(Loc.up(str(c.get("name", ""))))
 	return "  •  ".join(parts)

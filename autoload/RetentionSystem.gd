@@ -1,45 +1,12 @@
 extends Node
-## Retention economy loops: AFK Rewards, 7-day Daily Login, and Daily/Weekly Ad Milestones.
-
-const MAX_AFK_SECONDS: int = 43200
-const FAST_FORWARD_SECONDS: int = 7200
-const FAST_FORWARD_DAILY_LIMIT: int = 3
-const WEEKLY_RESET_SECONDS: int = 604800
-
-const DAILY_LOGIN_TABLE: Array[Dictionary] = [
-	{"day": 1, "currency": "gold", "amount": 300, "label": "300 Gold"},
-	{"day": 2, "currency": "upgradeStones", "amount": 10, "label": "10 Stones"},
-	{"day": 3, "currency": "gems", "amount": 50, "label": "50 Gems"},
-	{"day": 4, "currency": "standardKeys", "amount": 2, "label": "2 Iron Keys"},
-	{"day": 5, "currency": "gold", "amount": 600, "label": "600 Gold"},
-	{"day": 6, "currency": "gems", "amount": 100, "label": "100 Gems"},
-	{"day": 7, "currency": "goldenKeys", "amount": 1, "label": "1 Golden Key"},
-]
-
-const DAILY_AD_SHOP_OFFERS: Dictionary = {
-	"ad_daily_gold": {"currency": "gold", "amount": 350, "dailyLimit": 2},
-	"ad_daily_gems": {"currency": "gems", "amount": 30, "dailyLimit": 2},
-	"ad_daily_stones": {"currency": "upgradeStones", "amount": 8, "dailyLimit": 2},
-}
-
-const WEEKLY_AD_MILESTONES: Dictionary = {
-	3: {"currency": "gems", "amount": 60},
-	5: {"currency": "standardKeys", "amount": 2},
-	10: {"currency": "goldenKeys", "amount": 1},
-}
+## Retention economy loops: AFK Rewards, 7-day Daily Login, and Daily/Weekly Ad Milestones. Every number is data/economy.json, read
+## through Economy.gd: the AFK rate and cap, the Daily Login table, the ad offers and tiers, the relief limits.
 
 
+## The AFK rate for the next stage to play, by its place in the campaign list (1..20), not by chapter x 10 + stage.
 func get_afk_rates_per_minute() -> Dictionary:
 	var prog: Dictionary = SaveManager.data.get("progression", {})
-	var ch: int = maxi(1, int(prog.get("highestChapter", 1)))
-	var st: int = maxi(1, int(prog.get("highestStage", 1)))
-	var stage_index: int = (ch - 1) * 10 + st
-	var gold_per_min: float = 4.0 + float(stage_index - 1) * 1.5
-	var stones_per_min: float = 0.25 + float(stage_index - 1) * 0.08
-	return {
-		"goldPerMin": gold_per_min,
-		"stonesPerMin": stones_per_min,
-	}
+	return Economy.afk_rates(Economy.stage_position(maxi(1, int(prog.get("highestChapter", 1))), maxi(1, int(prog.get("highestStage", 1)))))
 
 
 func preview_afk_rewards(now_ts: int = -1) -> Dictionary:
@@ -48,7 +15,7 @@ func preview_afk_rewards(now_ts: int = -1) -> Dictionary:
 	var minutes: float = float(elapsed) / 60.0
 	return {
 		"elapsedSeconds": elapsed,
-		"capped": elapsed >= MAX_AFK_SECONDS,
+		"capped": elapsed >= Economy.afk_max_seconds(),
 		"gold": int(floor(minutes * float(rates["goldPerMin"]))),
 		"upgradeStones": int(floor(minutes * float(rates["stonesPerMin"]))),
 	}
@@ -71,48 +38,28 @@ func claim_afk_rewards(now_ts: int = -1) -> Dictionary:
 	return {"claimed": true, "gold": gold, "upgradeStones": stones}
 
 
+## The AFK Fast Forward ad is the Gold ad offer of data/economy.json (`afk.fastForwardOfferId`): the same amount and the same daily limit as
+## the "+" chip on Home and the Shop's free rewards.
 func get_fast_forward_remaining(now_ts: int = -1) -> int:
-	if not SaveManager.evaluate_clock_integrity(now_ts):
-		return 0
-	var now: int = SaveManager.get_now_unix(now_ts)
-	var day_key: String = SaveManager.get_day_key(now)
-	var afk: Dictionary = SaveManager.data.get("afkRewards", {})
-	if str(afk.get("lastFastForwardDayKey", "")) != day_key:
-		return FAST_FORWARD_DAILY_LIMIT
-	var used: int = int(afk.get("fastForwardUsedToday", 0))
-	return maxi(0, FAST_FORWARD_DAILY_LIMIT - used)
+	return get_daily_ad_offer_remaining(Economy.fast_forward_offer_id(), now_ts)
 
 
 func claim_afk_fast_forward(now_ts: int = -1) -> Dictionary:
-	if get_fast_forward_remaining(now_ts) <= 0:
+	var res: Dictionary = claim_daily_ad_offer(Economy.fast_forward_offer_id(), now_ts)
+	if not bool(res.get("claimed", false)):
 		return {"claimed": false, "gold": 0, "upgradeStones": 0}
-
-	var now: int = SaveManager.get_now_unix(now_ts)
-	var day_key: String = SaveManager.get_day_key(now)
-	var afk: Dictionary = SaveManager.data.get("afkRewards", {})
-	if str(afk.get("lastFastForwardDayKey", "")) != day_key:
-		afk["lastFastForwardDayKey"] = day_key
-		afk["fastForwardUsedToday"] = 0
-	afk["fastForwardUsedToday"] = int(afk.get("fastForwardUsedToday", 0)) + 1
-	SaveManager.data["afkRewards"] = afk
-
-	var rates: Dictionary = get_afk_rates_per_minute()
-	var minutes: float = float(FAST_FORWARD_SECONDS) / 60.0
-	var gold: int = int(round(minutes * float(rates["goldPerMin"])))
-	var stones: int = int(round(minutes * float(rates["stonesPerMin"])))
-	_grant_currencies({"gold": gold, "upgradeStones": stones}, now_ts)
-	record_ad_watched(now_ts)
-	return {"claimed": true, "gold": gold, "upgradeStones": stones}
+	return {"claimed": true, "gold": int(res["amount"]) if str(res["currency"]) == "gold" else 0, "upgradeStones": 0}
 
 
 func get_daily_login_status(now_ts: int = -1) -> Dictionary:
 	var daily: Dictionary = SaveManager.data.get("dailyLogin", {})
-	var current_day: int = clampi(int(daily.get("currentDay", 1)), 1, 7)
+	var table: Array[Dictionary] = Economy.daily_login_days()
+	var current_day: int = clampi(int(daily.get("currentDay", 1)), 1, maxi(1, table.size()))
 	var can_claim: bool = SaveManager.can_advance_daily_login(now_ts)
 	return {
 		"currentDay": current_day,
 		"canClaim": can_claim,
-		"table": DAILY_LOGIN_TABLE,
+		"table": table,
 	}
 
 
@@ -122,15 +69,18 @@ func claim_daily_login(double_reward: bool = false, now_ts: int = -1) -> Diction
 
 	var now: int = SaveManager.get_now_unix(now_ts)
 	var daily: Dictionary = SaveManager.data.get("dailyLogin", {})
-	var current_day: int = clampi(int(daily.get("currentDay", 1)), 1, 7)
-	var entry: Dictionary = DAILY_LOGIN_TABLE[current_day - 1]
-	var mult: int = 2 if double_reward else 1
+	var table: Array[Dictionary] = Economy.daily_login_days()
+	if table.is_empty():
+		return {"claimed": false}
+	var current_day: int = clampi(int(daily.get("currentDay", 1)), 1, table.size())
+	var entry: Dictionary = table[current_day - 1]
+	var mult: int = Economy.daily_login_multiplier() if double_reward else 1
 	var currency: String = str(entry["currency"])
 	var amount: int = int(entry["amount"]) * mult
 
 	daily["lastClaimDayKey"] = SaveManager.get_day_key(now)
 	daily["lastClaimTimestamp"] = now
-	daily["currentDay"] = 1 if current_day >= 7 else current_day + 1
+	daily["currentDay"] = 1 if current_day >= table.size() else current_day + 1
 	SaveManager.data["dailyLogin"] = daily
 
 	_grant_currencies({currency: amount}, now_ts)
@@ -145,21 +95,33 @@ func claim_daily_login(double_reward: bool = false, now_ts: int = -1) -> Diction
 	}
 
 
-func get_daily_ad_offer_remaining(offer_id: String, now_ts: int = -1) -> int:
-	if not DAILY_AD_SHOP_OFFERS.has(offer_id):
-		return 0
-	if not SaveManager.evaluate_clock_integrity(now_ts):
-		return 0
-	_refresh_ad_milestone_periods(now_ts)
+## The free-reward ad offers (data/economy.json dailyAdOffers) with today's use: {id, currency, amount, limit, used, left}.
+func daily_ad_offers(now_ts: int = -1) -> Array[Dictionary]:
+	var clock_ok: bool = SaveManager.evaluate_clock_integrity(now_ts)
+	if clock_ok:
+		_refresh_ad_milestone_periods(now_ts)
 	var claims: Dictionary = SaveManager.data.get("adMilestones", {}).get("dailyShopClaims", {})
-	var limit: int = int(DAILY_AD_SHOP_OFFERS[offer_id]["dailyLimit"])
-	return maxi(0, limit - int(claims.get(offer_id, 0)))
+	var out: Array[Dictionary] = []
+	for offer: Dictionary in Economy.daily_ad_offers():
+		var oid: String = str(offer.get("id", ""))
+		var limit: int = int(offer.get("limitPerDay", 0))
+		var used: int = int(claims.get(oid, 0)) if clock_ok else limit
+		out.append({"id": oid, "currency": str(offer.get("currency", "")), "amount": int(offer.get("amount", 0)), "limit": limit, "used": used, "left": maxi(0, limit - used)})
+	return out
 
 
+func get_daily_ad_offer_remaining(offer_id: String, now_ts: int = -1) -> int:
+	for offer: Dictionary in daily_ad_offers(now_ts):
+		if str(offer["id"]) == offer_id:
+			return int(offer["left"])
+	return 0
+
+
+## Pays one use of an offer, in any currency of the data (a golden key offer works like a Gold one).
 func claim_daily_ad_offer(offer_id: String, now_ts: int = -1) -> Dictionary:
 	if get_daily_ad_offer_remaining(offer_id, now_ts) <= 0:
 		return {"claimed": false}
-	var offer: Dictionary = DAILY_AD_SHOP_OFFERS[offer_id]
+	var offer: Dictionary = Economy.daily_ad_offer(offer_id)
 	var milestones: Dictionary = SaveManager.data.get("adMilestones", {})
 	var claims: Dictionary = milestones.get("dailyShopClaims", {})
 	claims[offer_id] = int(claims.get(offer_id, 0)) + 1
@@ -184,7 +146,8 @@ func record_ad_watched(now_ts: int = -1) -> void:
 
 
 func claim_weekly_ad_milestone(tier: int, now_ts: int = -1) -> Dictionary:
-	if not WEEKLY_AD_MILESTONES.has(tier) or not SaveManager.evaluate_clock_integrity(now_ts):
+	var reward: Dictionary = Economy.weekly_ad_tier(tier)
+	if reward.is_empty() or not SaveManager.evaluate_clock_integrity(now_ts):
 		return {"claimed": false}
 	_refresh_ad_milestone_periods(now_ts)
 	var milestones: Dictionary = SaveManager.data.get("adMilestones", {})
@@ -197,7 +160,6 @@ func claim_weekly_ad_milestone(tier: int, now_ts: int = -1) -> Dictionary:
 	milestones["claimedWeeklyTiers"] = claimed_tiers
 	SaveManager.data["adMilestones"] = milestones
 
-	var reward: Dictionary = WEEKLY_AD_MILESTONES[tier]
 	var currency: String = str(reward["currency"])
 	var amount: int = int(reward["amount"])
 	_grant_currencies({currency: amount}, now_ts)
@@ -215,7 +177,7 @@ func _refresh_ad_milestone_periods(now_ts: int = -1) -> void:
 		milestones["upgradeReliefDayKey"] = day_key
 		milestones["upgradeReliefUsedToday"] = 0
 	var weekly_reset: int = int(milestones.get("weeklyResetTimestamp", 0))
-	if weekly_reset <= 0 or (now - weekly_reset) >= WEEKLY_RESET_SECONDS:
+	if weekly_reset <= 0 or (now - weekly_reset) >= Economy.weekly_window_seconds():
 		milestones["weeklyResetTimestamp"] = now
 		milestones["weeklyAdsWatched"] = 0
 		milestones["claimedWeeklyTiers"] = []
@@ -232,7 +194,8 @@ func evaluate_upgrade_relief(instance_id: String, now_ts: int = -1) -> Dictionar
 	if clock_ok:
 		_refresh_ad_milestone_periods(now_ts)
 	var used: int = int(SaveManager.data.get("adMilestones", {}).get("upgradeReliefUsedToday", 0))
-	var ok: bool = clock_ok and used < 3 and (mg > 0 or ms > 0) and mg <= 200 and ms <= 10
+	var lim: Dictionary = Economy.relief()
+	var ok: bool = clock_ok and used < int(lim.get("perDay", 0)) and (mg > 0 or ms > 0) and mg <= int(lim.get("maxMissingGold", 0)) and ms <= int(lim.get("maxMissingStones", 0))
 	return {"eligible": ok, "missingGold": mg, "missingStones": ms, "used": used}
 
 

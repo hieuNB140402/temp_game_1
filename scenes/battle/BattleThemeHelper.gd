@@ -15,7 +15,8 @@ static func style_end_modals(hud: CanvasLayer, dodge: Button, parry: Button) -> 
 	overlay.color = UiTokens.DIM
 	overlay.visibility_changed.connect(func() -> void:
 		if overlay.visible: UiMotion.fade_in(overlay))
-	var roles: Dictionary = {"ReviveAdBtn": "BtnGold", "GiveUpBtn": "", "DoubleLootBtn": "BtnPrimary", "ContinueBtn": "BtnGold", "RetryBtn": "BtnPrimary", "HomeBtn": ""}
+	## The ButtonKit role of each end-dialog button: the primary is the one to press (CONTINUE, RETRY); an ad is a reward; leaving is secondary.
+	var roles: Dictionary = {"ReviveAdBtn": "reward", "GiveUpBtn": "secondary", "DoubleLootBtn": "reward", "ContinueBtn": "primary", "RetryBtn": "primary", "HomeBtn": "secondary"}
 	var titles: Dictionary = {"ReviveCard": UiTokens.BLOOD_LIGHT, "VictoryCard": UiTokens.GOLD_LIGHT, "DefeatCard": UiTokens.BLOOD_LIGHT}
 	for card_name: String in titles:
 		var card: PanelContainer = overlay.get_node(card_name) as PanelContainer
@@ -32,13 +33,16 @@ static func style_end_modals(hud: CanvasLayer, dodge: Button, parry: Button) -> 
 		for ch: Node in vb.get_children():
 			var b: Button = ch as Button
 			if b != null:
-				b.theme_type_variation = str(roles.get(str(b.name), ""))
+				ButtonKit.assign(b, str(roles.get(str(b.name), "secondary")))
 				b.remove_theme_font_size_override("font_size")
 				b.custom_minimum_size.y = maxf(b.custom_minimum_size.y, UiTokens.TOUCH)
-				if b.theme_type_variation == "BtnGold":
+				if str(b.get_meta(&"btn_role")) == "reward" or b.name == &"ContinueBtn":
 					UiLive.shine(b)
 			elif ch is Label and ch.name != &"Title":
 				UiTokens.style(ch as Label, "body", UiTokens.TEXT)
+
+
+const BANNER_FS: int = 32   # the turn banner's font (BattleScene.tscn)
 
 
 static func make_box(bg: Color, border: Color, bw: int = 2, radius: int = 4) -> StyleBoxFlat:
@@ -61,7 +65,7 @@ static func apply_hud_theme(hero_card: PanelContainer, enemy_card: PanelContaine
 	var card_style: StyleBox = PixelKinds.tinted(Color(0.075, 0.072, 0.10, 0.92), Color(0.42, 0.37, 0.30), 2)
 	hero_card.add_theme_stylebox_override("panel", card_style)
 	enemy_card.add_theme_stylebox_override("panel", card_style)
-	var stone_style: PixelBox = PixelBox.make("panel"); PixelKinds.margins(stone_style, 0, 0); stone_frame.add_theme_stylebox_override("panel", stone_style)
+	stone_frame.add_theme_stylebox_override("panel", HudChrome.make("panel"))
 	style_progress_bar(hero_hp_bar, Color(0.24, 0.78, 0.44), Color(0.10, 0.10, 0.14), Color(0.45, 0.42, 0.34))
 	style_progress_bar(enemy_hp_bar, Color(0.84, 0.22, 0.28), Color(0.11, 0.08, 0.11), Color(0.48, 0.38, 0.34))
 	style_progress_bar(enemy_break_bar, Color(0.32, 0.92, 1.0), Color(0.08, 0.12, 0.16), Color(0.26, 0.56, 0.66))
@@ -76,40 +80,33 @@ static func style_progress_bar(bar: ProgressBar, fill_col: Color, bg_col: Color,
 	bar.add_theme_stylebox_override("fill", make_box(fill_col, border_col.lightened(0.15), 1, 1))
 
 
+## DODGE and PARRY: a face of their own colour (the accent), not a role; locked, ButtonKit's locked look of that face (grey, no glow).
 static func style_thumb_button(btn: Button, accent: Color, bg: Color) -> void:
 	if btn == null:
 		return
-	var normal: PixelBox = PixelKinds.tinted(bg, accent, 4)
-	normal.corners = "bracket"; normal.corner_col = accent.lightened(0.3)
-	var hover: PixelBox = PixelKinds.tinted(bg.lightened(0.08), accent.lightened(0.18), 4)
-	var pressed: PixelBox = PixelKinds.tinted(bg.darkened(0.18), accent.lightened(0.30), 4)
-	var disabled: PixelBox = PixelKinds.tinted(Color(0.10, 0.10, 0.12, 0.85), Color(0.26, 0.26, 0.30), 3)
+	var normal: ChamferBox = HudChrome.accent(bg, accent, 0.4)
+	var hover: ChamferBox = HudChrome.accent(bg.lightened(0.08), accent.lightened(0.18), 0.5)
 	btn.add_theme_stylebox_override("normal", normal)
 	btn.add_theme_stylebox_override("hover", hover)
-	btn.add_theme_stylebox_override("pressed", pressed)
+	btn.add_theme_stylebox_override("pressed", HudChrome.accent(bg.darkened(0.18), accent.lightened(0.30), 0.7))
 	btn.add_theme_stylebox_override("focus", hover)
-	btn.add_theme_stylebox_override("disabled", disabled)
+	btn.add_theme_stylebox_override("disabled", ButtonKit.locked_of(normal))
+	btn.set_meta(&"btn_accent", accent)   # a colour, not a role: it has no `btn_role`
+	ButtonKit.attach_lock_dim(btn)
 
 
+## A plain text button of the skill tree (UNLOCK, EQUIP, loadout slots): a secondary ButtonKit button.
 static func style_skill_button(btn: Button) -> void:
 	if btn == null:
 		return
-	var normal: PixelBox = PixelBox.make("btn")
-	var hover: PixelBox = PixelBox.make("btn_hover")
-	var pressed: PixelBox = PixelBox.make("btn_press")
-	var disabled: PixelBox = PixelBox.make("btn_disabled")
-	btn.add_theme_stylebox_override("normal", normal)
-	btn.add_theme_stylebox_override("hover", hover)
-	btn.add_theme_stylebox_override("pressed", pressed)
-	btn.add_theme_stylebox_override("focus", hover)
-	btn.add_theme_stylebox_override("disabled", disabled)
-	btn.add_theme_color_override("font_color", Color(0.95, 0.90, 0.78))
-	btn.add_theme_color_override("font_hover_color", Color(1.0, 0.95, 0.62))
-	btn.add_theme_color_override("font_disabled_color", Color(0.45, 0.44, 0.48))
+	ButtonKit.style(btn, "secondary")
 
 
+## The turn banner; an empty text hides it (the hero's own turn has none, as in the 2026-12-21 layout).
 static func set_banner(bg: PanelContainer, lbl: Label, txt: String, text_col: Color, border_col: Color, pop: bool) -> void:
 	lbl.text = txt
+	bg.visible = not txt.is_empty()
+	_fit_banner(bg, lbl, txt)
 	lbl.add_theme_color_override("font_color", text_col)
 	var plaque: PixelBox = PixelBox.make("plaque"); plaque.fill_top = border_col.darkened(0.35); plaque.fill_bottom = border_col.darkened(0.75); plaque.trim = border_col.lightened(0.35)
 	PixelKinds.margins(plaque, 40, 0); bg.add_theme_stylebox_override("panel", plaque)
@@ -119,17 +116,45 @@ static func set_banner(bg: PanelContainer, lbl: Label, txt: String, text_col: Co
 		tw.tween_property(bg, "scale", Vector2.ONE, 0.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
-static func make_modal_button(txt: String, accent: Color, min_h: float = 96.0, font_sz: int = 24) -> Button:
+## A longer text (Vietnamese is 20 to 30 percent longer) shrinks the font so the line stays inside the plaque, never below 20.
+static func _fit_banner(bg: PanelContainer, lbl: Label, txt: String) -> void:
+	var fs: int = BANNER_FS
+	var room: float = maxf(300.0, bg.offset_right - bg.offset_left - 96.0)
+	var f: Font = lbl.get_theme_font("font")
+	var w: float = f.get_string_size(lbl.tr(txt), HORIZONTAL_ALIGNMENT_LEFT, -1, BANNER_FS).x if f != null and not txt.is_empty() else 0.0
+	if w > room:
+		fs = maxi(20, floori(float(BANNER_FS) * room / w))
+	lbl.add_theme_font_size_override("font_size", fs)
+
+
+## A title that stays inside `max_w` px: the font shrinks (never below `min_fs`) when the translated text is longer than the room.
+static func fit_title(lbl: Label, txt: String, max_w: float, min_fs: int = 26) -> void:
+	lbl.text = txt
+	if not lbl.has_meta(&"base_fs"):
+		lbl.set_meta(&"base_fs", lbl.get_theme_font_size("font_size"))
+	var base: int = int(lbl.get_meta(&"base_fs"))
+	var f: Font = lbl.get_theme_font("font")
+	var w: float = f.get_string_size(lbl.tr(txt), HORIZONTAL_ALIGNMENT_LEFT, -1, base).x if f != null else 0.0
+	lbl.add_theme_font_size_override("font_size", base if w <= max_w else maxi(min_fs, floori(float(base) * max_w / w)))
+
+
+## A modal button: `role` (a ButtonKit role) wins when given; otherwise `accent` tints the rim of a secondary face (the old free
+## colour per call site). Locked, it shows the kit's locked face either way.
+static func make_modal_button(txt: String, accent: Color, min_h: float = 96.0, font_sz: int = 24, role: String = "") -> Button:
 	var btn := Button.new()
 	btn.text = txt
 	btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	btn.custom_minimum_size = Vector2(0, min_h)
 	btn.add_theme_font_size_override("font_size", font_sz)
-	style_skill_button(btn)
-	for st: Array in [["normal", "btn", accent], ["hover", "btn_hover", accent.lightened(0.22)]]:
-		var box: PixelBox = PixelBox.make(str(st[1]))
-		box.band = st[2] as Color; box.band_light = (st[2] as Color).lightened(0.3)
-		btn.add_theme_stylebox_override(str(st[0]), box)
+	ButtonKit.style(btn, role if not role.is_empty() else "secondary")
+	if role.is_empty():
+		btn.add_theme_stylebox_override("normal", ButtonKit.accent_box(accent, "normal"))
+		btn.add_theme_stylebox_override("hover", ButtonKit.accent_box(accent, "hover"))
+		btn.add_theme_stylebox_override("pressed", ButtonKit.accent_box(accent, "pressed"))
+		btn.add_theme_stylebox_override("hover_pressed", ButtonKit.accent_box(accent, "pressed"))
+		btn.add_theme_stylebox_override("disabled", ButtonKit.accent_box(accent, "locked"))
+		btn.remove_meta(&"btn_role")   # a free colour, not a role yet
+		btn.set_meta(&"btn_accent", accent)
 	return btn
 
 
@@ -181,13 +206,13 @@ static func play_windup_strike(actor: UnitActor, enemy_x: float, skill: Dictiona
 
 static func format_victory_summary(stage_data: Dictionary, cleared: Dictionary, double_loot: bool, bonus: Dictionary, run_line: String = "") -> String:
 	var rew: Dictionary = CombatFormula.compute_victory_rewards(stage_data, cleared, double_loot, bonus)
-	var key_line: String = ("\nKeys: +%d" % int(rew["standardKeys"])) if int(rew.get("standardKeys", 0)) > 0 else ""
-	var gear_line: String = "\nBonus Gear Chest: +1!" if double_loot else ""
-	var ember_line: String = ("\nHell Ember: +%d" % int(rew["hellEmber"])) if int(rew.get("hellEmber", 0)) > 0 else ""
+	var key_line: String = ("\n" + Loc.t("Keys: +%d") % int(rew["standardKeys"])) if int(rew.get("standardKeys", 0)) > 0 else ""
+	var gear_line: String = ("\n" + Loc.t("Bonus Gear Chest: +1!")) if double_loot else ""
+	var ember_line: String = ("\n" + Loc.t("Hell Ember: +%d") % int(rew["hellEmber"])) if int(rew.get("hellEmber", 0)) > 0 else ""
 	for rid: Variant in bonus.get("relics", []):   # Relics from the run's bag: NEW, or a duplicate paid as Hell Ember
 		var dup: bool = RelicVault.level(str(rid)) > 0
-		ember_line += "\nRelic: %s %s" % [str(RelicVault.def(str(rid)).get("name", "")), ("(owned: +%d Hell Ember)" % int((RelicVault.cfg().get("duplicateEmber", {}) as Dictionary).get(str(RelicVault.def(str(rid)).get("rarity", "")), 1))) if dup else "(NEW!)"]
-	return "Gold: +%d\nStones: +%d\nGems: +%d%s%s%s%s%s" % [int(rew["gold"]), int(rew["upgradeStones"]), int(rew["gems"]), ember_line, key_line, gear_line, CursedOverlay.victory_lines(bonus), run_line]
+		ember_line += "\n" + Loc.t("Relic: %s %s") % [Loc.t(str(RelicVault.def(str(rid)).get("name", ""))), (Loc.t("(owned: +%d Hell Ember)") % int((RelicVault.cfg().get("duplicateEmber", {}) as Dictionary).get(str(RelicVault.def(str(rid)).get("rarity", "")), 1))) if dup else Loc.t("(NEW!)")]
+	return "%s\n%s\n%s%s%s%s%s%s" % [Loc.t("Gold: +%d") % int(rew["gold"]), Loc.t("Stones: +%d") % int(rew["upgradeStones"]), Loc.t("Gems: +%d") % int(rew["gems"]), ember_line, key_line, gear_line, CursedOverlay.victory_lines(bonus), run_line]
 
 
 static func build_ap_orbs(container: HBoxContainer, max_ap: int) -> Array[Panel]:
@@ -203,6 +228,9 @@ static func build_ap_orbs(container: HBoxContainer, max_ap: int) -> Array[Panel]
 		container.add_child(orb)
 		container.move_child(orb, i)
 		orbs.append(orb)
+	for child: Node in container.get_children():
+		if child is Label:   # "AP n/m" leads the row
+			container.move_child(child, 0)
 	return orbs
 
 

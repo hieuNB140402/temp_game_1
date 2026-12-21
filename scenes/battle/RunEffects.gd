@@ -40,9 +40,10 @@ func add(source: String, def: Dictionary) -> void:
 	effects.append(e)
 
 
-## The stat changes of every effect, summed (the keys CombatFormula.apply_blessing_modifiers reads).
+## The stat changes of every effect, summed (the keys CombatFormula.apply_blessing_modifiers reads). `goldPct` (Gilded Hand) is no stat:
+## ExpeditionManager.record_battle_clear reads it for the gold a stage run's battle adds to the bag.
 func mods() -> Dictionary:
-	var out: Dictionary = {"atkPct": 0.0, "defPct": 0.0, "maxHpPct": 0.0, "critRate": 0.0, "critDamage": 0.0, "parryWindowMs": 0, "breakMult": 0.0, "lifestealRatio": 0.0}
+	var out: Dictionary = {"atkPct": 0.0, "defPct": 0.0, "maxHpPct": 0.0, "critRate": 0.0, "critDamage": 0.0, "parryWindowMs": 0, "breakMult": 0.0, "lifestealRatio": 0.0, "goldPct": 0.0}
 	for e: Dictionary in effects:
 		var b: Dictionary = e.get("bonuses", {}) as Dictionary
 		for k: Variant in b:

@@ -6,10 +6,11 @@ extends Control
 
 const Builder = preload("res://scenes/battle/ExpeditionModalBuilder.gd")
 const ThemeHelper = preload("res://scenes/battle/BattleThemeHelper.gd")
+const TITLE_W: float = 690.0   # the room a modal title has inside its plaque (the card is 880 wide)
 
 var _hud: CanvasLayer
 var _fsm: BattleFSM
-var _hero_id: String = "hero_hellfire_samurai"
+var _hero_id: String = SaveMigration.DEFAULT_HERO
 var _strip_panel: PanelContainer
 var _strip_lbl: Label
 var _floor_lbl: Label
@@ -23,10 +24,7 @@ var _btn_box: VBoxContainer
 
 var _blessing_choices: Array[Dictionary] = []
 var _blessing_min_rarity: String = "COMMON"
-var _blessing_role: String = "NORMAL"
-var _reroll_used_this_popup: bool = false
-var _picks_remaining: int = 1
-var _picked_ids: Array[String] = []
+var _reroll_used_this_popup: bool = false   # one pick a fight; the reroll ad once a popup
 var _pending_ad: String = ""
 
 func _ready() -> void:
@@ -61,10 +59,10 @@ func refresh_strip() -> void:
 	_strip_panel.visible = true
 	_strip_lbl.text = Builder.format_strip_text(em)
 	var fl: String = Builder.format_floor(em)
-	_strip_lbl.add_theme_font_size_override("font_size", 21 if not fl.is_empty() else 19)
+	_strip_lbl.add_theme_font_size_override("font_size", 26 if not fl.is_empty() else 28)
 	if not fl.is_empty() and fl != _floor_lbl.text and _floor_lbl.visible: AbyssOverlay.punch(_floor_lbl)   # a new floor: the number kicks
 	_floor_lbl.visible = not fl.is_empty(); _floor_lbl.text = fl
-	Builder.refresh_bag(_bag, em)
+	Builder.refresh_bag(_bag, em); HudLayout.fit_run_chip(_strip_panel)
 
 func _enter_current_node() -> void:
 	var em: Node = _em()
@@ -126,10 +124,10 @@ func handle_battle_victory() -> bool:
 
 func _fly_loot(before: Dictionary, after: Dictionary, ember: int, relics: Array = []) -> void:
 	var items: Array[Dictionary] = []
-	for rid: Variant in relics: items.append({"icon": str(RelicVault.def(str(rid)).get("icon", "star")), "label": str(RelicVault.def(str(rid)).get("name", "")).to_upper(), "amount": 1})   # a Relic won here
+	for rid: Variant in relics: items.append({"icon": str(RelicVault.def(str(rid)).get("icon", "star")), "label": Loc.up(str(RelicVault.def(str(rid)).get("name", ""))), "amount": 1})   # a Relic won here
 	for it: Array in [["gold", "coin", "GOLD"], ["upgradeStones", "stone", "STONES"], ["gems", "gem", "GEMS"]]:
-		items.append({"icon": it[1], "label": it[2], "amount": int(after.get(it[0], 0)) - int(before.get(it[0], 0))})
-	items.append({"icon": "", "label": "HELL EMBER", "amount": ember})
+		items.append({"icon": it[1], "label": Loc.t(str(it[2])), "amount": int(after.get(it[0], 0)) - int(before.get(it[0], 0))})
+	items.append({"icon": "", "label": Loc.t("HELL EMBER"), "amount": ember})
 	for k: String in ["gold", "upgradeStones", "gems"]: (_bag[k] as Label).text = str(int(before.get(k, 0)))
 	var ea: Node2D = _hud.get("enemy_actor") as Node2D if _hud != null else null
 	var inv: Transform2D = get_global_transform_with_canvas().affine_inverse()
@@ -157,31 +155,23 @@ func handle_battle_defeat() -> bool:
 	return true
 
 func _open_blessing_picker(role: String, force_epic: bool, min_rarity: String = "") -> void:
-	_blessing_role = role
 	_blessing_min_rarity = min_rarity if not min_rarity.is_empty() else ("EPIC" if force_epic else ("RARE" if role == "ELITE" else "COMMON"))
-	_reroll_used_this_popup = false; _picks_remaining = 1; _picked_ids.clear()
+	_reroll_used_this_popup = false
 	_blessing_choices = _em().call("roll_blessing_choices", 3, _blessing_min_rarity)
 	_render_blessing_modal()
 
 func _render_blessing_modal(fresh: bool = true) -> void:
 	_backdrop.visible = false
-	var can_take2: bool = _blessing_role == "ELITE" and not bool(_em().get("elite_take_two_used")) and _picks_remaining == 1 and _picked_ids.is_empty()
-	var title: String = "CHOOSE A BLESSING" if _picks_remaining <= 1 and _picked_ids.is_empty() else (("CHOOSE %d BLESSINGS" if _picked_ids.is_empty() else "CHOOSE %d MORE") % _picks_remaining)
-	_sheet.open(title, _blessing_choices, _picked_ids, not _reroll_used_this_popup, can_take2, _is_online(), fresh)
+	_sheet.open("CHOOSE A BLESSING", _blessing_choices, [] as Array[String], not _reroll_used_this_popup, _is_online(), fresh)
 
 func _on_pick_blessing(blessing_id: String) -> void:
 	if blessing_id.begins_with("cu_"): AbyssOverlay.on_curse_picked(self, blessing_id); return   # a Curse card at an Abyss milestone
 	if blessing_id.begins_with("br_"): BossRushOverlay.on_pick(self, blessing_id); return   # Boss Rush: rest or spoils
 	if blessing_id.begins_with("sv_"): SurvivalOverlay.on_pick(self, blessing_id); return   # Survival Arena: rest or spoils
 	var em: Node = _em()
-	var added: Dictionary = em.call("add_blessing", blessing_id)
-	var hp_pct: float = float(added.get("bonuses", {}).get("maxHpPct", 0.0))
-	if hp_pct > 0.0 and int(em.get("persistent_hp")) > 0:
-		em.set("persistent_hp", int(em.get("persistent_hp")) + maxi(1, roundi(float(int(em.get("persistent_hp"))) * hp_pct)))
-	_picked_ids.append(blessing_id); _picks_remaining -= 1
+	em.call("add_blessing", blessing_id)   # a Max HP Blessing gives the bar more room, not HP: the carried HP stays as it is
 	refresh_strip(); LootFly.jolt(_bag["starIcon"] as Control)
-	for f: Variant in em.get("last_faded") as Array: BossRushOverlay._float(self, "%s FADES" % str((f as Dictionary).get("name", "")).to_upper(), Color(0.7, 0.66, 0.8))   # past the Abyss / Arena cap
-	if _picks_remaining > 0: _render_blessing_modal(false); return
+	for f: Variant in em.get("last_faded") as Array: BossRushOverlay._float(self, Loc.t("%s FADES") % Loc.up(str((f as Dictionary).get("name", ""))), Color(0.7, 0.66, 0.8))   # past the Abyss / Arena cap
 	_step_to_next_node()
 
 func _show_event_modal(is_rest_only: bool) -> void:
@@ -192,34 +182,36 @@ func _show_event_modal(is_rest_only: bool) -> void:
 	var cur_ap: int = int(st["startAp"]) if int(em.get("persistent_ap")) < 0 else int(em.get("persistent_ap"))
 	var gold: int = int(get_tree().root.get_node("SaveManager").call("get_currency", "gold"))
 	var online: bool = _is_online()
-	_title_lbl.text = "PRE-BOSS SANCTUARY" if is_rest_only else "ASHEN CROSSROADS"
-	_sub_lbl.text = "HP: %d / %d   •   AP: %d / %d   •   Gold: %d" % [cur_hp, max_hp, cur_ap, max_ap, gold]
-	Builder.add_choice_btn(_btn_box, "CAMPFIRE REST (FREE) — Recover +40% Max HP", Color(0.36, 0.90, 0.56), 100.0, false, func() -> void: em.call("apply_campfire", max_hp, max_ap, false); _step_to_next_node())
-	Builder.add_choice_btn(_btn_box, "SACRED BONFIRE [WATCH AD] — 100% Full HP + +5 AP!" if online else "SACRED BONFIRE (OFFLINE)", Color(1.0, 0.84, 0.32), 104.0, not online, func() -> void: _request_ad("campfire_overcharge"))
+	var cx: Dictionary = get_tree().root.get_node("DataManager").call("get_expedition_crossroads")   # the numbers: data/expedition.json `crossroads`
+	var camp_pct: int = roundi(float(cx["campfireHealPct"]) * 100.0); var fire_pct: int = roundi(float(cx["bonfireHealPct"]) * 100.0); var fire_ap: int = int(cx["bonfireAp"])
+	ThemeHelper.fit_title(_title_lbl, Loc.t("PRE-BOSS SANCTUARY") if is_rest_only else Loc.t("ASHEN CROSSROADS"), TITLE_W)
+	_sub_lbl.text = Loc.t("HP: %d / %d   •   AP: %d / %d   •   Gold: %d") % [cur_hp, max_hp, cur_ap, max_ap, gold]
+	Builder.add_choice_btn(_btn_box, Loc.t("CAMPFIRE REST (FREE) — Recover +%d%% Max HP") % camp_pct, "primary", 100.0, false, func() -> void: em.call("apply_campfire", max_hp, max_ap, false); _step_to_next_node())
+	Builder.add_choice_btn(_btn_box, Loc.t("SACRED BONFIRE [WATCH AD] — Recover +%d%% Max HP & +%d AP") % [fire_pct, fire_ap] if online else Loc.t("SACRED BONFIRE (OFFLINE)"), "reward", 104.0, not online, func() -> void: _request_ad("campfire_overcharge"))
 	if is_rest_only:
-		Builder.add_choice_btn(_btn_box, "WHETSTONE MEDITATION — Gain 1 Random RARE Blessing", Color(0.42, 0.80, 1.0), 98.0, false, func() -> void:
+		Builder.add_choice_btn(_btn_box, "WHETSTONE MEDITATION — Gain 1 Random RARE Blessing", "secondary", 98.0, false, func() -> void:
 			var r: Array[Dictionary] = em.call("roll_blessing_choices", 1, "RARE")
 			if not r.is_empty(): em.call("add_blessing", str(r[0]["id"]))
 			_step_to_next_node()
 		)
 	else:
-		Builder.add_choice_btn(_btn_box, "CURSED ALTAR — Sacrifice 30% Current HP for 1 EPIC Blessing", Color(0.96, 0.32, 0.42), 100.0, false, func() -> void: em.call("apply_cursed_altar", max_hp); _step_to_next_node())
-		Builder.add_choice_btn(_btn_box, "WANDERING MERCHANT (80 Gold) — Buy 1 RARE Blessing + +2 AP", Color(0.45, 0.82, 1.0), 100.0, gold < 80, func() -> void:
+		Builder.add_choice_btn(_btn_box, Loc.t("CURSED ALTAR — Sacrifice %d%% Current HP for 1 EPIC Blessing") % roundi(float(cx["altarHpCostPct"]) * 100.0), "special", 100.0, false, func() -> void: em.call("apply_cursed_altar", max_hp); _step_to_next_node())
+		Builder.add_choice_btn(_btn_box, Loc.t("WANDERING MERCHANT (%d Gold) — Buy 1 RARE Blessing & +%d AP") % [int(cx["merchantGold"]), int(cx["merchantAp"])], "secondary", 100.0, gold < int(cx["merchantGold"]), func() -> void:
 			if bool((em.call("apply_merchant", max_ap) as Dictionary).get("bought", false)): _step_to_next_node()
 		)
 
 func _show_contract_modal(role: String) -> void:
 	_clear_buttons(); _backdrop.visible = true
-	_title_lbl.text = "BLOOD CONTRACT (%s AHEAD)" % role
+	ThemeHelper.fit_title(_title_lbl, Loc.t("BLOOD CONTRACT (%s AHEAD)") % Loc.t(role), TITLE_W)
 	_sub_lbl.text = "Optional Push-Your-Luck Pact: boost enemy power for bonus treasure?"
 	for c: Variant in get_tree().root.get_node("DataManager").call("get_expedition_contracts"):
 		if typeof(c) != TYPE_DICTIONARY: continue
 		var cd: Dictionary = c as Dictionary; var cid: String = str(cd.get("id", ""))
-		Builder.add_choice_btn(_btn_box, "%s\n%s" % [str(cd.get("name", "")), str(cd.get("desc", ""))], Color(0.98, 0.36, 0.36), 112.0, false, func() -> void: _em().call("set_active_contract", cid); _launch_battle_node(_em().call("get_current_node")))
-	Builder.add_choice_btn(_btn_box, "DECLINE CONTRACT — Fight Normally", Color(0.62, 0.64, 0.70), 96.0, false, func() -> void: _em().call("set_active_contract", ""); _launch_battle_node(_em().call("get_current_node")))
+		Builder.add_choice_btn(_btn_box, "%s\n%s" % [Loc.t(str(cd.get("name", ""))), Loc.t(str(cd.get("desc", "")))], "special", 112.0, false, func() -> void: _em().call("set_active_contract", cid); _launch_battle_node(_em().call("get_current_node")))
+	Builder.add_choice_btn(_btn_box, "DECLINE CONTRACT — Fight Normally", "secondary", 96.0, false, func() -> void: _em().call("set_active_contract", ""); _launch_battle_node(_em().call("get_current_node")))
 
 func _step_to_next_node() -> void:
-	if _pending_ad.begins_with("blessing_"): _pending_ad = ""   # a late reroll / take-two reward must not reopen the cards on the next node
+	if _pending_ad.begins_with("blessing_"): _pending_ad = ""   # a late reroll reward must not reopen the cards on the next node
 	_backdrop.visible = false; _sheet.dismiss(); _em().call("advance_to_next_node"); _enter_current_node()
 	if str(_em().get("mode")) == "ABYSS": AbyssOverlay.announce(self)
 	BossRushOverlay.announce(self); SurvivalOverlay.announce(self)
@@ -235,7 +227,6 @@ func _on_ad_reward_granted(placement_id: String) -> void:
 	if placement_id != _pending_ad: return
 	_pending_ad = ""
 	if placement_id == "blessing_reroll": _reroll_used_this_popup = true; _blessing_choices = _em().call("roll_blessing_choices", 3, _blessing_min_rarity); _render_blessing_modal(false)
-	elif placement_id == "blessing_take_two": _em().set("elite_take_two_used", true); _picks_remaining = 2; _render_blessing_modal(false)
 	elif placement_id == "campfire_overcharge":
 		var st: Dictionary = _current_hero_stats()
 		_em().call("apply_campfire", int(st["maxHp"]), int(st["maxAp"]), true); _step_to_next_node()
@@ -259,7 +250,7 @@ func _is_online() -> bool:
 ## The run part of the victory card (the one summary of an expedition): nodes cleared and Blessings gathered.
 static func run_line(em: Node) -> String:
 	if em == null or not bool(em.get("active_run")) or str(em.get("mode")) != "STAGE": return ""
-	return "\n\nRun: %d nodes  •  %d Blessings" % [(em.get("nodes") as Array).size(), (em.get("active_blessings") as Array).size()]
+	return "\n\n" + Loc.t("Run: %d nodes  •  %d Blessings") % [(em.get("nodes") as Array).size(), (em.get("active_blessings") as Array).size()]
 
 func _em() -> Node:
 	return get_tree().root.get_node_or_null("ExpeditionManager")

@@ -16,7 +16,7 @@ const HAZE: Color = Color(0.36, 0.30, 0.46)
 const HEAD: Vector2 = Vector2(0.0, -250.0)
 const CHEST: Vector2 = Vector2(0.0, -190.0)
 const TORN_COL: Array[String] = ["d97bff", "ff9a55", "9fd0ff", "cdbd9d"]
-const TORN_NAME: Array[String] = ["A TU LA GIỚI", "HỎA THÂN", "KHIÊN", "THẾ THỦ"]
+const TORN_NAME: Array[String] = ["ASURA REALM", "FLAME BODY", "SHIELD", "GUARD"]   # English keys (the floating Label translates them)
 
 var hud: BattleHUD
 var fsm: BattleFSM
@@ -38,12 +38,13 @@ class _Row extends Control:
 	func _draw() -> void:
 		if not on: return
 		var f: Font = UiTokens.bold_font()
-		var tw: float = f.get_string_size("BLINDED", HORIZONTAL_ALIGNMENT_LEFT, -1, FS).x
+		var word: String = Loc.t("BLINDED")
+		var tw: float = f.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, FS).x
 		var w: float = tw + 12.0 + 9.0 * PX
 		var x: float = -w * 0.5
 		var col: Color = Color.WHITE.lerp(COL, 0.35) if live else COL
-		draw_string_outline(f, Vector2(x, 0.0), "BLINDED", HORIZONTAL_ALIGNMENT_LEFT, -1, FS, 8, UiTokens.INK)
-		draw_string(f, Vector2(x, 0.0), "BLINDED", HORIZONTAL_ALIGNMENT_LEFT, -1, FS, col)
+		draw_string_outline(f, Vector2(x, 0.0), word, HORIZONTAL_ALIGNMENT_LEFT, -1, FS, 8, UiTokens.INK)
+		draw_string(f, Vector2(x, 0.0), word, HORIZONTAL_ALIGNMENT_LEFT, -1, FS, col)
 		x += tw + 12.0
 		for pass_i: int in range(2):   # ink outline, then the eye with a slash across it
 			for y: int in range(EYE.size()):

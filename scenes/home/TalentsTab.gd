@@ -23,8 +23,7 @@ func _ready() -> void:
 	_tree_card = InfoCard.new().setup("star", "SKILL TREE", "", "OPEN", "star")
 	_tree_card.button.pressed.connect(func() -> void: skill_tree_pressed.emit())
 	vb.add_child(_tree_card)
-	_temper_card = InfoCard.new().setup("sword", "TEMPER BLADE", "Channel Gold into permanent Parry & Reflex focus.", "200", "coin")
-	_temper_card.button.theme_type_variation = "BtnGold"
+	_temper_card = InfoCard.new().setup("sword", "TEMPER BLADE", "Channel Gold into permanent Parry & Reflex focus.", "200", "coin", "primary")   # a spend, like BUY
 	_temper_card.button.pressed.connect(func() -> void: train_pressed.emit())
 	vb.add_child(_temper_card)
 	_status = Label.new()
@@ -44,14 +43,14 @@ func refresh() -> void:
 	var sm: Node = get_tree().root.get_node("SaveManager")
 	var stm: Node = get_tree().root.get_node("SkillTreeManager")
 	var dm: Node = get_tree().root.get_node("DataManager")
-	var hero_id: String = str(sm.get("data").get("roster", {}).get("selectedHeroId", "hero_hellfire_samurai"))
-	var hero_name: String = str(dm.call("get_hero", hero_id).get("name", "Hero"))
+	var hero_id: String = str(sm.get("data").get("roster", {}).get("selectedHeroId", SaveMigration.DEFAULT_HERO))
+	var hero_name: String = Loc.t(str(dm.call("get_hero", hero_id).get("name", "Hero")))
 	if bool(stm.call("has_tree", hero_id)):
 		var total: int = (stm.call("get_tree_def", hero_id).get("nodes", []) as Array).size()
 		var got: int = (stm.call("get_unlocked_skill_ids", hero_id) as Array).size()
-		_tree_card.desc_label.text = "%s: %d / %d skills unlocked. Farm Hell Ember in expeditions, Elites and Bosses to unlock the rest." % [hero_name, got, total]
+		_tree_card.desc_label.text = Loc.t("%s: %d / %d skills unlocked. Farm Hell Ember in expeditions, Elites and Bosses to unlock the rest.") % [hero_name, got, total]
 		_tree_card.set_enabled(true)
 	else:
-		_tree_card.desc_label.text = "%s has no skill tree yet." % hero_name
+		_tree_card.desc_label.text = Loc.t("%s has no skill tree yet.") % hero_name
 		_tree_card.set_enabled(false)
 	_temper_card.set_enabled(int(sm.call("get_currency", "gold")) >= 200)

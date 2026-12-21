@@ -55,7 +55,7 @@ func _build_shell() -> void:
 	head.add_child(title)
 	var close_btn := Button.new()
 	close_btn.text = "X"; close_btn.custom_minimum_size = Vector2(96, 96)
-	close_btn.add_theme_font_size_override("font_size", 28); close_btn.theme_type_variation = "BtnDanger"; close_btn.focus_mode = Control.FOCUS_NONE
+	close_btn.add_theme_font_size_override("font_size", 28); ButtonKit.assign(close_btn, "danger"); close_btn.focus_mode = Control.FOCUS_NONE
 	close_btn.pressed.connect(_on_close)
 	head.add_child(close_btn)
 	_info = Label.new()
@@ -64,7 +64,7 @@ func _build_shell() -> void:
 	vb.add_child(_info)
 	_ad = Button.new()
 	_ad.name = "TrialAdBtn"
-	_ad.custom_minimum_size = Vector2(0, 96); _ad.theme_type_variation = "BtnGold"; _ad.focus_mode = Control.FOCUS_NONE
+	_ad.custom_minimum_size = Vector2(0, 96); ButtonKit.assign(_ad, "reward"); _ad.focus_mode = Control.FOCUS_NONE
 	_ad.add_theme_font_size_override("font_size", 28)
 	_ad.pressed.connect(func() -> void:
 		var mon: Node = get_tree().root.get_node_or_null("MonetizationManager")
@@ -87,11 +87,11 @@ func _build_shell() -> void:
 func _refresh() -> void:
 	var s: Dictionary = TrialRun.store()
 	var per: int = int(TrialRun.cfg().get("lossesPerWeek", 5))
-	_info.text = "A new tower in %s  •  best: %d/%d floors\nTries left: %d (%d a week)  •  a win gives the try back" % [
+	_info.text = Loc.t("A new tower in %s  •  best: %d/%d floors\nTries left: %d (%d a week)  •  a win gives the try back") % [
 		TrialRun.reset_text(), int(s.get("best", 0)), TrialRun.floors(), maxi(0, TrialRun.tries_left()), per]
 	_ad.visible = TrialRun.tries_left() <= 0
 	_ad.disabled = not TrialRun.ad_available()
-	_ad.text = "+1 TRY [WATCH AD]  (%d left this week)" % TrialRun.ads_left() if TrialRun.ad_available() else "No tries left: new tower in %s" % TrialRun.reset_text()
+	_ad.text = Loc.t("+1 TRY [WATCH AD]  (%d left this week)") % TrialRun.ads_left() if TrialRun.ad_available() else Loc.t("No tries left: new tower in %s") % TrialRun.reset_text()
 	for c: Node in _list.get_children(): _list.remove_child(c); c.queue_free()   # out at once, so the new rows keep their names
 	var target: Control = null
 	for f: int in range(TrialRun.floors(), 0, -1):
@@ -113,6 +113,7 @@ func _row(f: int) -> Control:
 	var nxt: bool = f == TrialRun.next_floor()
 	var p := Button.new()
 	p.name = "Floor_%d" % f
+	ButtonKit.card(p, "a Trial floor row (its FIGHT / REPLAY is the role button)")
 	p.custom_minimum_size = Vector2(0, ROW_H)
 	p.focus_mode = Control.FOCUS_NONE
 	p.mouse_filter = Control.MOUSE_FILTER_PASS   # a drag on a row still scrolls the list
@@ -147,8 +148,8 @@ func _row(f: int) -> Control:
 		line.add_child(nl)
 		body.add_child(line)
 	var rew: Dictionary = TrialRun.reward(f)
-	var extra: String = ("  •  +%d GEMS" % int(rew["gems"]) if rew.has("gems") else "") + ("  •  RELIC" if rew.has("relic") else "")
-	body.add_child(_label("CLEARED  •  hold for details" if TrialRun.is_claimed(f) else "%d GOLD  •  %d STONES%s" % [int(rew.get("gold", 0)), int(rew.get("upgradeStones", 0)), extra], "small", UiTokens.GOLD if cleared else UiTokens.GOLD_LIGHT))
+	var extra: String = ("  •  " + Loc.t("+%d GEMS") % int(rew["gems"]) if rew.has("gems") else "") + ("  •  " + Loc.t("RELIC") if rew.has("relic") else "")
+	body.add_child(_label("CLEARED  •  hold for details" if TrialRun.is_claimed(f) else Loc.t("%d GOLD  •  %d STONES%s") % [int(rew.get("gold", 0)), int(rew.get("upgradeStones", 0)), extra], "small", UiTokens.GOLD if cleared else UiTokens.GOLD_LIGHT))
 	var side := VBoxContainer.new()
 	side.custom_minimum_size = Vector2(180, 0); side.alignment = BoxContainer.ALIGNMENT_CENTER
 	hb.add_child(side)
@@ -158,7 +159,7 @@ func _row(f: int) -> Control:
 		b.name = ("TrialFight_%d" if nxt else "TrialReplay_%d") % f
 		b.text = "FIGHT" if nxt else "REPLAY"
 		b.custom_minimum_size = Vector2(180, 96); b.focus_mode = Control.FOCUS_NONE
-		if nxt: b.theme_type_variation = "BtnPrimary"   # REPLAY keeps the plain stone button
+		ButtonKit.assign(b, "primary" if nxt else "secondary")   # REPLAY is the plain slate button
 		b.add_theme_font_size_override("font_size", 30 if nxt else 26)
 		b.disabled = not TrialRun.can_start(f)
 		b.pressed.connect(func() -> void: started.emit(f))
@@ -182,6 +183,7 @@ func _label(text: String, role: String, col: Color, align: HorizontalAlignment =
 	l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS   # one line: every row keeps its height
 	l.clip_text = true
 	UiTokens.style(l, role, col)
+	ModeCatalog.fit_line(l)
 	return l
 
 

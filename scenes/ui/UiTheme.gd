@@ -1,7 +1,8 @@
 class_name UiTheme
 extends RefCounted
-## The project-wide pixel-gothic Theme: fonts, every button state and variation (BtnPrimary, BtnGold, BtnDanger),
-## panels (PanelContainer, Card, Slot, Chip), labels (LabelTitle, LabelMuted, LabelNumber), bars, sliders, toggles and scrollbars.
+## The project-wide pixel-gothic Theme: fonts, every button state and variation (the ButtonKit roles: Button and BtnSecondary =
+## secondary, BtnPrimary, BtnGold = reward, BtnDanger, BtnCursed = special), panels (PanelContainer, Card, Slot, Chip), labels
+## (LabelTitle, LabelMuted, LabelNumber), bars, sliders, toggles and scrollbars.
 
 static var _tex: Dictionary = {}
 
@@ -11,10 +12,11 @@ static func build() -> Theme:
 	var t := Theme.new()
 	t.default_font = UiTokens.body_font()
 	t.default_font_size = UiTokens.FS_BODY
-	_button_type(t, "Button", "btn", UiTokens.TEXT, UiTokens.INK, 3)
-	for v: Array in [["BtnPrimary", "primary", UiTokens.TEXT, UiTokens.EMBER_DARK.darkened(0.4), 4], ["BtnGold", "gold", UiTokens.INK, Color(0, 0, 0, 0), 0], ["BtnDanger", "danger", UiTokens.TEXT, UiTokens.INK, 3], ["BtnCursed", "cursed", UiTokens.TEXT, Color("1e0b33"), 4]]:
+	_button_type(t, "Button", "secondary", UiTokens.INK)
+	for v: Array in [["BtnSecondary", "secondary", UiTokens.INK], ["BtnPrimary", "primary", UiTokens.EMBER_DARK.darkened(0.4)], ["BtnGold", "reward", Color("2e1a04")],
+			["BtnDanger", "danger", Color("2a070c")], ["BtnCursed", "special", Color("1e0b33")]]:
 		t.set_type_variation(str(v[0]), "Button")
-		_button_type(t, str(v[0]), str(v[1]), v[2] as Color, v[3] as Color, int(v[4]))
+		_button_type(t, str(v[0]), str(v[1]), v[2] as Color)
 	t.set_color("font_color", "Label", UiTokens.TEXT)
 	t.set_color("font_outline_color", "Label", UiTokens.INK)
 	t.set_constant("outline_size", "Label", 3)
@@ -99,23 +101,20 @@ static func build() -> Theme:
 	return t
 
 
-static func _button_type(t: Theme, type_name: String, kind: String, font_col: Color, outline_col: Color, outline: int) -> void:
-	t.set_stylebox("normal", type_name, PixelBox.make(kind))
-	t.set_stylebox("hover", type_name, PixelBox.make(kind + "_hover"))
-	t.set_stylebox("pressed", type_name, PixelBox.make(kind + "_press"))
-	t.set_stylebox("hover_pressed", type_name, PixelBox.make(kind + "_press"))
-	t.set_stylebox("disabled", type_name, PixelBox.make(kind + "_disabled"))
-	t.set_stylebox("focus", type_name, StyleBoxEmpty.new())
+## One button type of the theme: ButtonKit's five faces for `role`, cream text (muted when locked) with an outline in `outline_col`.
+static func _button_type(t: Theme, type_name: String, role: String, outline_col: Color) -> void:
+	ButtonKit.theme_faces(t, type_name, role)
+	var font_col: Color = ButtonKit.TEXT
 	t.set_font("font", type_name, UiTokens.bold_font())
 	t.set_font_size("font_size", type_name, 28)
 	t.set_color("font_color", type_name, font_col)
-	t.set_color("font_hover_color", type_name, font_col.lightened(0.1))
+	t.set_color("font_hover_color", type_name, font_col.lightened(0.12))
 	t.set_color("font_pressed_color", type_name, font_col.darkened(0.08))
 	t.set_color("font_hover_pressed_color", type_name, font_col.darkened(0.08))
 	t.set_color("font_focus_color", type_name, font_col)
-	t.set_color("font_disabled_color", type_name, UiTokens.TEXT_DIM)
+	t.set_color("font_disabled_color", type_name, ButtonKit.TEXT_LOCKED)
 	t.set_color("font_outline_color", type_name, outline_col)
-	t.set_constant("outline_size", type_name, outline)
+	t.set_constant("outline_size", type_name, 4)
 	t.set_constant("h_separation", type_name, 14)
 
 

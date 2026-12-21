@@ -55,22 +55,9 @@ static func level_name(lv: Dictionary = {}) -> String:
 	return "%d-%d" % [int(l.get("chapter", 1)), int(l.get("stage", 1))]
 
 
-## The target as it stands at stage `lv`: the strongest it has been as an Elite or a Boss up to that stage (its role, stat scale and
-## shields there); a target not met yet takes its first appearance.
-static func target_node(eid: String, lv: Dictionary) -> Dictionary:
-	var best: Dictionary = {}
-	var first: Dictionary = {}
-	var passed: bool = false
-	for v: Variant in ModeCatalog._dm().call("get_all_stages") as Array:
-		var st: Dictionary = v as Dictionary
-		for nv: Variant in st.get("nodes", []) as Array:
-			var n: Dictionary = nv as Dictionary
-			if not EnemyPool.fields(n, eid) or not str(n.get("role", "")) in ["ELITE", "BOSS"]: continue
-			if first.is_empty(): first = n
-			if not passed and (best.is_empty() or float(n.get("statScale", 1.0)) > float(best.get("statScale", 1.0))): best = n
-		if int(st.get("chapter", 0)) == int(lv.get("chapter", -1)) and int(st.get("stage", 0)) == int(lv.get("stage", -1)): passed = true
-	var n2: Dictionary = best if not best.is_empty() else first
-	return {"role": str(n2.get("role", "BOSS")), "statScale": float(n2.get("statScale", 1.0)), "shieldLayers": int(n2.get("shieldLayers", 2))}
+## The target as it stands at stage `lv`: the strongest it has been as an Elite or a Boss up to that stage (its role, stat scales and
+## shields there); a target not met yet takes its first appearance. The search is ModeScale's: Boss Rush and Survival share it.
+static func target_node(eid: String, lv: Dictionary) -> Dictionary: return ModeScale.best_node(eid, lv)
 
 
 # ------------------------------------------------------------------ Today's three bounties
@@ -107,7 +94,7 @@ static func _pool(tier: String) -> Array[Dictionary]:
 			c["effect"] = r
 			for k: String in ["name", "desc", "icon"]: c[k] = r.get(k, "")
 		c["n"] = int((c.get("n", {}) as Dictionary).get(tier, 0))
-		for k: String in ["desc", "short"]: if str(c.get(k, "")).contains("%d"): c[k] = str(c[k]) % int(c["n"])   # "short": the poster's line, when the desc is too long for it
+		for k: String in ["desc", "short"]: if c.has(k): c[k] = Loc.t(str(c[k])) % int(c["n"]) if str(c[k]).contains("%d") else Loc.t(str(c[k]))   # "short": the poster's line; the text is built in the player's language
 		out.append(c)
 	return out
 
@@ -121,7 +108,7 @@ static func _clash(a: Dictionary, b: Dictionary) -> bool:
 static func today(now: int = -1) -> Array[Dictionary]:
 	var lv: Dictionary = level()
 	var day: String = day_key(now)
-	var key: String = "%s|%s" % [day, level_name(lv)]
+	var key: String = "%s|%s|%s" % [day, level_name(lv), Loc.lang()]
 	if key != _cache_key: _cache = board(day, lv); _cache_key = key
 	return _cache
 
@@ -149,8 +136,9 @@ static func board(day: String, lv: Dictionary) -> Array[Dictionary]:
 		var tn: Dictionary = target_node(eid, lv)
 		var base: String = str((dm.call("get_enemy", eid) as Dictionary).get("name", eid))
 		out.append({"index": i, "tier": str(tier["id"]), "tierName": str(tier.get("name", "")), "color": Color(str(tier.get("color", "#ffffff"))),
-			"enemyId": eid, "baseName": base, "name": "%s %s" % [base, str(tr.get("epithet", ""))], "trait": tr, "conditions": conds,
+			"enemyId": eid, "baseName": base, "name": "%s %s" % [Loc.t(base), Loc.t(str(tr.get("epithet", "")))], "trait": tr, "conditions": conds,
 			"role": str(tn["role"]), "tierScale": float(tier.get("statScale", 1.0)), "statScale": snappedf(float(tn["statScale"]) * float(tier.get("statScale", 1.0)), 0.01),
+			"hpScale": snappedf(float(tn["hpScale"]) * float(tier.get("statScale", 1.0)), 0.01), "atkScale": snappedf(float(tn["atkScale"]) * float(tier.get("statScale", 1.0)), 0.01),
 			"shieldLayers": int(tn["shieldLayers"]) + int(tr.get("shieldBonus", 0)), "reward": _reward(tier, lv)})
 	return out
 
@@ -166,7 +154,7 @@ static func node(i: int) -> Dictionary: return node_of(bounty(i))
 
 
 static func node_of(b: Dictionary) -> Dictionary:
-	return {"type": "BATTLE", "role": b["role"], "enemyId": b["enemyId"], "statScale": b["statScale"], "shieldLayers": b["shieldLayers"],
+	return {"type": "BATTLE", "role": b["role"], "enemyId": b["enemyId"], "statScale": b["statScale"], "hpScale": b["hpScale"], "atkScale": b["atkScale"], "shieldLayers": b["shieldLayers"],
 		"name": b["baseName"], "title": str((b["trait"] as Dictionary).get("epithet", "")), "bounty": int(b["index"])}
 
 
@@ -191,7 +179,11 @@ static func _reward(tier: Dictionary, lv: Dictionary) -> Dictionary:
 	var m: float = float(tier.get("rewardMult", 1.0))
 	var out: Dictionary = {"gold": roundi(float(r.get("gold", 0)) * m / 10.0) * 10, "upgradeStones": roundi(float(r.get("upgradeStones", 0)) * m)}
 	if int(tier.get("gems", 0)) > 0: out["gems"] = int(tier["gems"])
-	return out
+	return ModePay.scale(out)   # the modes' payout multiplier (economy.json modeRewards): what the poster shows is what is paid
+
+
+## The bonus for all three bounties of a day (data `allClear`), as it is paid.
+static func all_clear() -> Dictionary: return ModePay.scale((cfg().get("allClear", {}) as Dictionary).duplicate())
 
 
 static func is_claimed(i: int) -> bool: return (store()["claimed"] as Array).any(func(x: Variant) -> bool: return int(x) == i)   # JSON gives floats
@@ -218,7 +210,7 @@ static func on_clear(i: int) -> Dictionary:
 		(s["claimed"] as Array).append(i)
 		s["total"] = int(s["total"]) + 1
 		if claimed_count() >= count() and not bool(s["bonus"]):
-			s["bonus"] = true; bonus = (cfg().get("allClear", {}) as Dictionary).duplicate()
+			s["bonus"] = true; bonus = all_clear()
 	var sm: Node = ModeCatalog._sm()
 	var earned: Dictionary = s["earned"] as Dictionary
 	for d: Dictionary in [rew, bonus]:
@@ -235,7 +227,7 @@ static func on_clear(i: int) -> Dictionary:
 static func earned() -> Dictionary: return (store()["earned"] as Dictionary).duplicate()
 
 
-## "+750 GOLD  •  +35 STONES  •  +25 GEMS  •  +1 GOLDEN KEY"
+## "+750 GOLD  •  +35 STONES  •  +25 GEMS  •  +1 SPECIAL KEY"
 static func reward_text(rew: Dictionary) -> String: return TrialRun.reward_text(rew)
 
 
@@ -244,5 +236,5 @@ static func condition_names(b: Dictionary) -> String:
 	var n: Array[String] = []
 	for v: Variant in b.get("conditions", []) as Array:
 		var c: Dictionary = v as Dictionary
-		n.append(str(c.get("desc", "")) if not c.has("rule") else str(c.get("name", "")))
+		n.append(str(c.get("desc", "")) if not c.has("rule") else Loc.t(str(c.get("name", ""))))
 	return "  +  ".join(n)

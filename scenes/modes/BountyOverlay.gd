@@ -40,11 +40,11 @@ static func announce(ov: ExpeditionOverlay) -> void:
 	ov.set_meta("bounty_watch", w)
 	ov._em().set_meta("bounty_watch", weakref(w))   # the strip reads it; a weak ref, so the watch goes with the scene
 	var tr: Dictionary = b["trait"] as Dictionary
-	var lines: Array[String] = ["%s: %s" % [str(tr.get("name", "")).to_upper(), str(tr.get("desc", ""))]]
+	var lines: Array[String] = ["%s: %s" % [Loc.up(str(tr.get("name", ""))), Loc.t(str(tr.get("desc", "")))]]
 	for v: Variant in b["conditions"] as Array:
 		var c: Dictionary = v as Dictionary
-		lines.append(("%s: %s" % [str(c.get("name", "")).to_upper(), str(c.get("desc", ""))]) if c.has("rule") else str(c.get("desc", "")))
-	AbyssOverlay.toast(ov, "WANTED: %s" % str(b["name"]).to_upper(), "\n".join(lines), b["color"] as Color)
+		lines.append(("%s: %s" % [Loc.up(str(c.get("name", ""))), str(c.get("desc", ""))]) if c.has("rule") else str(c.get("desc", "")))
+	AbyssOverlay.toast(ov, Loc.t("WANTED: %s") % str(b["name"]).to_upper(), "\n".join(lines), b["color"] as Color)
 	TrialOverlay.seal(ov)
 	_tint(ov, Color(str(tr.get("tint", "#ffffff"))))
 	ov.refresh_strip()
@@ -116,9 +116,9 @@ static func _failed(ov: ExpeditionOverlay, reason: String) -> void:
 	var b: Dictionary = BountyRun.bounty(i)
 	ov._clear_buttons(); ov._backdrop.visible = true; ov._sheet.dismiss()
 	ov._title_lbl.text = "BOUNTY FAILED"
-	ov._sub_lbl.text = "%s\n%s escapes.\nTries are free: hunt again as often as you like." % [reason, str(b["name"])]
-	Builder.add_choice_btn(ov._btn_box, "RETRY: %s" % str(b["name"]).to_upper(), RED, 104.0, false, func() -> void: _start(ov, i))
-	Builder.add_choice_btn(ov._btn_box, "RETURN HOME", GOLD, 96.0, false, func() -> void: ov._hud.call("_on_home_pressed"))
+	ov._sub_lbl.text = Loc.t("%s\n%s escapes.\nTries are free: hunt again as often as you like.") % [reason, str(b["name"])]
+	Builder.add_choice_btn(ov._btn_box, Loc.t("RETRY: %s") % str(b["name"]).to_upper(), "primary", 104.0, false, func() -> void: _start(ov, i))
+	Builder.add_choice_btn(ov._btn_box, "RETURN HOME", "secondary", 96.0, false, func() -> void: ov._hud.call("_on_home_pressed"))
 
 
 ## The target is down: the bounty is claimed (its reward flies into the bag), unless the kill itself broke a condition.
@@ -145,13 +145,13 @@ static func _won(ov: ExpeditionOverlay, lc: Dictionary) -> void:
 	var bonus: Dictionary = lc.get("bonus", {}) as Dictionary
 	ov._clear_buttons(); ov._backdrop.visible = true; ov._sheet.dismiss()
 	ov._title_lbl.text = "BOUNTY CLAIMED"
-	ov._sub_lbl.text = "%s is down.\n%s%s\nBounties today: %d/%d" % [str(b["name"]), BountyRun.reward_text(lc.get("reward", {}) as Dictionary),
-		"" if bonus.is_empty() else "\nALL THREE TODAY: " + BountyRun.reward_text(bonus), BountyRun.claimed_count(), BountyRun.count()]
+	ov._sub_lbl.text = Loc.t("%s is down.\n%s%s\nBounties today: %d/%d") % [str(b["name"]), BountyRun.reward_text(lc.get("reward", {}) as Dictionary),
+		"" if bonus.is_empty() else "\n" + Loc.t("ALL THREE TODAY: %s") % BountyRun.reward_text(bonus), BountyRun.claimed_count(), BountyRun.count()]
 	var nx: int = BountyRun.next_open(i)
 	if nx >= 0:
 		var nb: Dictionary = BountyRun.bounty(nx)
-		Builder.add_choice_btn(ov._btn_box, "NEXT: %s\n%s  •  %s" % [str(nb["name"]).to_upper(), str(nb["tierName"]).to_upper(), BountyRun.condition_names(nb)], nb["color"] as Color, 112.0, false, func() -> void: _start(ov, nx))
-	Builder.add_choice_btn(ov._btn_box, "RETURN HOME", GOLD, 96.0, false, func() -> void: ov._hud.call("_on_home_pressed"))
+		Builder.add_choice_btn(ov._btn_box, Loc.t("NEXT: %s\n%s  •  %s") % [str(nb["name"]).to_upper(), Loc.up(str(nb["tierName"])), BountyRun.condition_names(nb)], "primary", 112.0, false, func() -> void: _start(ov, nx))
+	Builder.add_choice_btn(ov._btn_box, "RETURN HOME", "secondary", 96.0, false, func() -> void: ov._hud.call("_on_home_pressed"))
 
 
 ## The hero fell: the target is still out there; tries are free.
@@ -160,9 +160,9 @@ static func on_fall(ov: ExpeditionOverlay) -> void:
 	var b: Dictionary = BountyRun.bounty(i)
 	ov._clear_buttons(); ov._backdrop.visible = true; ov._sheet.dismiss()
 	ov._title_lbl.text = "FALLEN"
-	ov._sub_lbl.text = "%s still roams free.\nTries are free: hunt again as often as you like." % str(b["name"])
-	Builder.add_choice_btn(ov._btn_box, "RETRY: %s" % str(b["name"]).to_upper(), RED, 104.0, false, func() -> void: _start(ov, i))
-	Builder.add_choice_btn(ov._btn_box, "RETURN HOME", GOLD, 96.0, false, func() -> void: ov._hud.call("_on_home_pressed"))
+	ov._sub_lbl.text = Loc.t("%s still roams free.\nTries are free: hunt again as often as you like.") % str(b["name"])
+	Builder.add_choice_btn(ov._btn_box, Loc.t("RETRY: %s") % str(b["name"]).to_upper(), "primary", 104.0, false, func() -> void: _start(ov, i))
+	Builder.add_choice_btn(ov._btn_box, "RETURN HOME", "secondary", 96.0, false, func() -> void: ov._hud.call("_on_home_pressed"))
 
 
 ## Bounty `i` starts in place (full HP, the target walks in).
@@ -178,7 +178,7 @@ static func _start(ov: ExpeditionOverlay, i: int) -> void:
 static func strip_text(em: Node) -> String:
 	var wr: WeakRef = em.get_meta("bounty_watch") as WeakRef if em.has_meta("bounty_watch") else null
 	var w: BountyWatch = wr.get_ref() as BountyWatch if wr != null else null
-	return w.status_text() if w != null else "WANTED: %s" % str(BountyRun.bounty(int(em.get("stage")))["name"]).to_upper()
+	return w.status_text() if w != null else Loc.t("WANTED: %s") % str(BountyRun.bounty(int(em.get("stage")))["name"]).to_upper()
 
 
-static func floor_text(em: Node) -> String: return str(BountyRun.bounty(int(em.get("stage")))["tierName"]).to_upper()
+static func floor_text(em: Node) -> String: return Loc.up(str(BountyRun.bounty(int(em.get("stage")))["tierName"]))

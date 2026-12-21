@@ -177,7 +177,8 @@ func _on_passive(kind: String, value: int) -> void:
 	for e: Variant in VeyrathGrave.last:
 		var d: Dictionary = e as Dictionary
 		var col := Color(str(d["col"]))
-		var txt: String = "%s %d > %d" % [str(d["name"]), int(d["before"]), int(d["after"])] if int(d["after"]) > 0 else "%s ENDS" % str(d["name"])
+		var nm: String = Loc.up(str(d["name"]))   # a hero buff or a skill name, translated and upper-cased here
+		var txt: String = "%s %d > %d" % [nm, int(d["before"]), int(d["after"])] if int(d["after"]) > 0 else Loc.t("%s ENDS") % nm
 		hud._spawn_floating_text(txt, hero.position + Vector2(0.0, y), col, 30)
 		VeyrathGraveFx.drain(_world(), hero.global_position + CHEST, col)
 		y += 36.0

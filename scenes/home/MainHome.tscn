@@ -1,37 +1,13 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene format=3 uid="uid://dip4jojmbear0"]
 
-[ext_resource type="Script" path="res://scenes/home/MainHome.gd" id="1_home"]
-[ext_resource type="Script" path="res://scenes/home/HomeTopBar.gd" id="3_top"]
-[ext_resource type="Script" path="res://scenes/home/HomeStageView.gd" id="4_stage"]
-[ext_resource type="Script" path="res://scenes/home/HomeBottomNav.gd" id="5_nav"]
-[ext_resource type="Script" path="res://scenes/home/ModesTab.gd" id="6_modes"]
-[ext_resource type="Script" path="res://scenes/home/TalentsTab.gd" id="7_talents"]
+[ext_resource type="Script" uid="uid://cm33lrd8tlula" path="res://scenes/home/MainHome.gd" id="1_home"]
+[ext_resource type="Script" uid="uid://2fin10uwn8yu" path="res://scenes/home/HomeTopBar.gd" id="3_top"]
+[ext_resource type="Script" uid="uid://boosvj0mybcdv" path="res://scenes/home/HomeStageView.gd" id="4_stage"]
+[ext_resource type="Script" uid="uid://b8dlfnghk7ko4" path="res://scenes/home/HomeBottomNav.gd" id="5_nav"]
+[ext_resource type="Script" uid="uid://c7csvkaibm5gl" path="res://scenes/home/ModesTab.gd" id="6_modes"]
+[ext_resource type="Script" uid="uid://dsqrj4du6x0ly" path="res://scenes/home/TalentsTab.gd" id="7_talents"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
-bg_color = Color(0.11, 0.1, 0.16, 0.94)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.45, 0.36, 0.56, 0.9)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_play"]
-bg_color = Color(0.58, 0.14, 0.22, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(1, 0.85, 0.45, 1)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
-
-[node name="MainHome" type="Control"]
+[node name="MainHome" type="Control" unique_id=391764773]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -40,7 +16,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_home")
 
-[node name="BgColor" type="ColorRect" parent="."]
+[node name="BgColor" type="ColorRect" parent="." unique_id=912849918]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -49,7 +25,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.055, 0.05, 0.085, 1)
 
-[node name="BgTexture" type="TextureRect" parent="."]
+[node name="BgTexture" type="TextureRect" parent="." unique_id=51245537]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -60,7 +36,7 @@ grow_vertical = 2
 expand_mode = 1
 stretch_mode = 6
 
-[node name="TopBar" type="Control" parent="."]
+[node name="TopBar" type="Control" parent="." unique_id=268148515]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -68,7 +44,7 @@ offset_bottom = 124.0
 grow_horizontal = 2
 script = ExtResource("3_top")
 
-[node name="HomeView" type="Control" parent="."]
+[node name="HomeView" type="Control" parent="." unique_id=1599578277]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -79,7 +55,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("4_stage")
 
-[node name="TabContent" type="Control" parent="."]
+[node name="TabContent" type="Control" parent="." unique_id=1328905160]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -90,7 +66,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="ShopHost" type="Control" parent="TabContent"]
+[node name="ShopHost" type="Control" parent="TabContent" unique_id=301587253]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -99,7 +75,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="HeroGearHost" type="Control" parent="TabContent"]
+[node name="HeroGearHost" type="Control" parent="TabContent" unique_id=1330810724]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -108,7 +84,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="ModesView" type="Control" parent="TabContent"]
+[node name="ModesView" type="Control" parent="TabContent" unique_id=1276907874]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -118,7 +94,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("6_modes")
 
-[node name="TalentsView" type="Control" parent="TabContent"]
+[node name="TalentsView" type="Control" parent="TabContent" unique_id=938290619]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -128,7 +104,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("7_talents")
 
-[node name="BottomNav" type="Control" parent="."]
+[node name="BottomNav" type="Control" parent="." unique_id=1707349733]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -139,7 +115,7 @@ grow_horizontal = 2
 grow_vertical = 0
 script = ExtResource("5_nav")
 
-[node name="PopupHost" type="Control" parent="."]
+[node name="PopupHost" type="Control" parent="." unique_id=597517960]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -148,7 +124,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="SettingsModal" type="PanelContainer" parent="."]
+[node name="SettingsModal" type="PanelContainer" parent="." unique_id=857156710]
 visible = false
 layout_mode = 1
 anchors_preset = 8
@@ -163,84 +139,22 @@ offset_bottom = 370.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBox" type="VBoxContainer" parent="SettingsModal"]
+[node name="VBox" type="VBoxContainer" parent="SettingsModal" unique_id=1660364234]
 layout_mode = 2
 theme_override_constants/separation = 24
 
-[node name="Title" type="Label" parent="SettingsModal/VBox"]
+[node name="Title" type="Label" parent="SettingsModal/VBox" unique_id=805983588]
 layout_mode = 2
 theme_override_font_sizes/font_size = 38
 text = "SETTINGS"
 horizontal_alignment = 1
 
-[node name="OfflineToggle" type="CheckButton" parent="SettingsModal/VBox"]
+[node name="OfflineToggle" type="CheckButton" parent="SettingsModal/VBox" unique_id=880751978]
 layout_mode = 2
 theme_override_font_sizes/font_size = 26
 text = "Simulate Offline Mode (QA)"
 
-[node name="RestoreBtn" type="Button" parent="SettingsModal/VBox"]
-custom_minimum_size = Vector2(0, 96)
-layout_mode = 2
-theme_override_font_sizes/font_size = 28
-text = "RESTORE PURCHASES"
-
-[node name="CloseBtn" type="Button" parent="SettingsModal/VBox"]
-custom_minimum_size = Vector2(0, 96)
-layout_mode = 2
-theme_override_font_sizes/font_size = 28
-text = "CLOSE"
-
-[node name="IAPModal" type="PanelContainer" parent="."]
-visible = false
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -440.0
-offset_top = -480.0
-offset_right = 440.0
-offset_bottom = 480.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="VBox" type="VBoxContainer" parent="IAPModal"]
-layout_mode = 2
-theme_override_constants/separation = 20
-
-[node name="Title" type="Label" parent="IAPModal/VBox"]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.91, 0.54, 1)
-theme_override_font_sizes/font_size = 38
-text = "DARK RELIQUARY PACKS"
-horizontal_alignment = 1
-
-[node name="StarterPackBtn" type="Button" parent="IAPModal/VBox"]
-custom_minimum_size = Vector2(0, 100)
-layout_mode = 2
-theme_override_font_sizes/font_size = 26
-text = "Starter Pack ($1.99) - 500 Gems + Rare Sword"
-
-[node name="NoAdsBtn" type="Button" parent="IAPModal/VBox"]
-custom_minimum_size = Vector2(0, 100)
-layout_mode = 2
-theme_override_font_sizes/font_size = 26
-text = "Remove Interstitial Ads ($2.99)"
-
-[node name="VipSkipBtn" type="Button" parent="IAPModal/VBox"]
-custom_minimum_size = Vector2(0, 100)
-layout_mode = 2
-theme_override_font_sizes/font_size = 26
-text = "VIP Skip All Ads ($6.99)"
-
-[node name="ChapterPassBtn" type="Button" parent="IAPModal/VBox"]
-custom_minimum_size = Vector2(0, 100)
-layout_mode = 2
-theme_override_font_sizes/font_size = 26
-text = "Chapter 1 Pass ($4.99)"
-
-[node name="CloseBtn" type="Button" parent="IAPModal/VBox"]
+[node name="CloseBtn" type="Button" parent="SettingsModal/VBox" unique_id=60541650]
 custom_minimum_size = Vector2(0, 96)
 layout_mode = 2
 theme_override_font_sizes/font_size = 28

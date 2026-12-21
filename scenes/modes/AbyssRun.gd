@@ -1,8 +1,10 @@
 class_name AbyssRun
 extends RefCounted
 ## One descent of the Endless Abyss (data/modes.json `abyss`), held by ExpeditionManager while the run lasts.
-## Floors come one at a time: an Elite every `eliteEvery`, a Boss every `bossEvery`, the rest from the normal pool. Enemy stats grow a
-## little per floor up to a cap; past that the Abyss gets harder by its `ladder`: rules that join at set floors (faster enemies, feints,
+## Floors come one at a time: an Elite every `eliteEvery`, a Boss every `bossEvery`, the rest from the normal pool. Enemy stats follow the
+## campaign (ModeScale): floor 1 is as strong as stage `refStart` of stages.json, floor `floorsToEnd` as stage `refEnd` (the last), the
+## campaign node of the floor's role times `scaleMult`; past that they grow `beyondPerFloor` a floor up to `beyondCap` times the last
+## stage's, and the Abyss gets harder by its `ladder`: rules that join at set floors (faster enemies, feints,
 ## echoes, and mutators drawn from `pool`). Each floor's loot goes into the stretch; every `milestoneEvery` floors the stretch is banked
 ## and the player picks a Blessing, a rest, a Curse (more loot for the rest of the run), or retreats with everything. A fall keeps
 ## what is banked. Records (best floor, first-clear rewards) go to the save at once: data.abyss {bestFloor, claimed, runs}.
@@ -51,10 +53,38 @@ static func role_of(f: int) -> String:
 	return "NORMAL"
 
 
-static func scale_of(f: int, role: String) -> float:
+## The campaign stage floor `f` is as strong as, as a place in stages.json: `refStart` on floor 1, `refEnd` from floor `floorsToEnd` on.
+static func ref_index(f: int) -> int:
 	var s: Dictionary = cfg().get("scale", {}) as Dictionary
-	var base: float = minf(float(s.get("cap", 2.6)), float(s.get("start", 1.25)) + float(s.get("perFloor", 0.05)) * float(f - 1))
-	return snappedf(base * float((s.get("roleMult", {}) as Dictionary).get(role, 1.0)), 0.01)
+	var a: int = int(s.get("refStart", 0)); var b: int = int(s.get("refEnd", a))
+	var span: int = maxi(1, int(s.get("floorsToEnd", 2)) - 1)
+	return clampi(a + floori(float(maxi(0, f - 1)) * float(b - a) / float(span)), mini(a, b), maxi(a, b))
+
+
+## Past floor `floorsToEnd` the last stage's numbers grow by this factor: 1 + `beyondPerFloor` a floor, up to `beyondCap`.
+static func beyond_mult(f: int) -> float:
+	var s: Dictionary = cfg().get("scale", {}) as Dictionary
+	var past: int = f - int(s.get("floorsToEnd", f))
+	return 1.0 if past <= 0 else minf(float(s.get("beyondCap", 1.0)), 1.0 + float(s.get("beyondPerFloor", 0.0)) * float(past))
+
+
+## The enemy of a Boss floor (the bosses take turns).
+static func boss_enemy(f: int) -> String:
+	var pool: Array = (cfg().get("pools", {}) as Dictionary).get("BOSS", []) as Array
+	return str(pool[(floori(float(f) / float(maxi(1, int(cfg().get("bossEvery", 10))))) - 1) % pool.size()]) if not pool.is_empty() else ""
+
+
+## The enemy's strength on floor `f`: {statScale, hpScale, atkScale}, the campaign node of its role (and enemy: a Boss floor's Veyrath
+## stands as the nearest chapter-final stage at or before the reference) times `scaleMult`, the role's multiplier and the growth past the last stage.
+static func scales(f: int, role: String, eid: String = "") -> Dictionary:
+	var s: Dictionary = cfg().get("scale", {}) as Dictionary
+	var e: String = eid if not eid.is_empty() else (boss_enemy(f) if role == "BOSS" else "")
+	var m: float = float(s.get("scaleMult", 1.0)) * float((s.get("roleMult", {}) as Dictionary).get(role, 1.0)) * beyond_mult(f)
+	return ModeScale.times(ModeScale.node_at(role, e, ref_index(f)), m)
+
+
+## The enemy's stat scale on floor `f` (the geometric mean of its HP and attack scales: what a screen may print).
+static func scale_of(f: int, role: String) -> float: return float(scales(f, role)["statScale"])
 
 
 static func shields_of(f: int, role: String) -> int:
@@ -68,11 +98,12 @@ static func shields_of(f: int, role: String) -> int:
 func node() -> Dictionary:
 	var role: String = role_of(floor_num)
 	var pool: Array = ((cfg().get("pools", {}) as Dictionary).get(role, []) as Array).duplicate()
-	if role == "BOSS": pool = [pool[(floori(float(floor_num) / float(maxi(1, int(cfg().get("bossEvery", 10))))) - 1) % pool.size()]]   # the bosses take turns
+	if role == "BOSS": pool = [boss_enemy(floor_num)]
 	elif pool.size() > 1: pool.erase(_last_enemy)
 	var eid: String = str(pool[rng.randi() % pool.size()])
 	_last_enemy = eid
-	return {"type": "BATTLE", "role": role, "enemyId": eid, "statScale": scale_of(floor_num, role), "shieldLayers": shields_of(floor_num, role), "floor": floor_num}
+	var sc: Dictionary = scales(floor_num, role, eid)
+	return {"type": "BATTLE", "role": role, "enemyId": eid, "statScale": sc["statScale"], "hpScale": sc["hpScale"], "atkScale": sc["atkScale"], "shieldLayers": shields_of(floor_num, role), "floor": floor_num}
 
 
 ## Moves to the next floor; the ladder rules due there join (new_rules).
@@ -130,7 +161,7 @@ func reward_pct() -> float:
 	return t
 
 
-## The loot of clearing the current floor, Curses counted (Relics rolled apart).
+## The loot of clearing the current floor as it is paid, Curses counted and the modes' payout multiplier applied (Relics rolled apart).
 func floor_loot(role: String, execution_kills: int = 0) -> Dictionary:
 	var rw: Dictionary = cfg().get("rewards", {}) as Dictionary
 	var mult: float = float((rw.get("roleMult", {}) as Dictionary).get(role, 1.0)) * (1.0 + reward_pct())
@@ -138,8 +169,8 @@ func floor_loot(role: String, execution_kills: int = 0) -> Dictionary:
 	var s: Array = rw.get("upgradeStones", [3, 0.25]) as Array
 	var gold: float = (float(g[0]) + float(g[1]) * float(floor_num)) * mult
 	gold *= 1.0 + float(CombatMech.cfg().get("execution", {}).get("killBonusGoldPct", 0.0)) * float(execution_kills)   # a kill by EXECUTE pays more, as in a stage
-	return {"gold": roundi(gold), "upgradeStones": roundi((float(s[0]) + float(s[1]) * float(floor_num)) * mult),
-		"gems": roundi(float((rw.get("gems", {}) as Dictionary).get(role, 0)) * (1.0 + reward_pct())), "hellEmber": int((rw.get("hellEmber", {}) as Dictionary).get(role, 0))}
+	return {"gold": ModePay.amount("gold", gold), "upgradeStones": ModePay.amount("upgradeStones", (float(s[0]) + float(s[1]) * float(floor_num)) * mult),
+		"gems": ModePay.amount("gems", float((rw.get("gems", {}) as Dictionary).get(role, 0)) * (1.0 + reward_pct())), "hellEmber": int((rw.get("hellEmber", {}) as Dictionary).get(role, 0))}
 
 
 ## The current floor is won: its loot joins the stretch (a Relic may drop on an Elite or Boss floor), the record moves and any
@@ -170,9 +201,9 @@ func _record(f: int) -> Array[Dictionary]:
 		if int(fc.get("floor", 0)) != f or claimed.has(f): continue
 		claimed.append(f)
 		var sm: Node = ModeCatalog._sm()
+		var got: Dictionary = ModePay.scale(fc)   # the amounts as paid (the payout multiplier); the Relic and the key as they are
 		for k: String in ["gems", "goldenKeys", "gold", "upgradeStones"]:
-			if int(fc.get(k, 0)) > 0: sm.call("add_currency", k, int(fc[k]), false)
-		var got: Dictionary = fc.duplicate()
+			if int(got.get(k, 0)) > 0: sm.call("add_currency", k, int(got[k]), false)
 		if bool(fc.get("relic", false)):
 			var rid: String = RelicVault.roll_drop("CHAPTER_BOSS", null, true)
 			if not rid.is_empty(): got["relicId"] = rid; got["relicGrant"] = RelicVault.grant(rid, false)

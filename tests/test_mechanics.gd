@@ -61,6 +61,7 @@ func _initialize() -> void:
 	test_migration()
 	test_stagger_own_turn()
 	test_stagger_mid_combo()
+	test_break_rules()
 	test_execution_kill()
 	test_execution_gold()
 	test_chain()
@@ -83,8 +84,8 @@ func test_migration() -> void:
 	SaveMigration.sync_roster(data, dm)
 	var left: Array = data["roster"]["unlockedHeroes"]
 	chk("retired heroes leave the roster", not left.has("hero_ronin") and not left.has("hero_kunoichi") and left.has("hero_hellfire_samurai"))
-	chk("Aldric, free for now, joins the roster", left.has("hero_aldric_veyr"))
-	chk("the selected hero falls back to the samurai", str(data["roster"]["selectedHeroId"]) == "hero_hellfire_samurai")
+	chk("Aldric, the free B hero, joins the roster (the samurai is bought with Gems)", left.has("hero_aldric_veyr") and str(dm.call("get_hero", "hero_hellfire_samurai")["unlockType"]) == "GEMS")
+	chk("the selected hero falls back to Aldric, the default hero", str(data["roster"]["selectedHeroId"]) == "hero_aldric_veyr" and SaveMigration.DEFAULT_HERO == "hero_aldric_veyr")
 	chk("a retired hero's gear is unequipped", not (data["roster"]["equipped"] as Dictionary).has("hero_kunoichi"))
 	chk("the samurai keeps its gear", (data["roster"]["equipped"] as Dictionary).has("hero_hellfire_samurai"))
 	chk("the items stay in the bag", (data["inventory"] as Array).size() == 2)
@@ -130,6 +131,62 @@ func test_stagger_mid_combo() -> void:
 	fsm.submit_player_action(basic())   # the hero may use a normal skill instead
 	run_action()
 	chk("B: the stagger ends with the turn", not bool(fsm._stunned["enemy"]))
+
+
+## Redesign phase 2 (data/mechanics.json `stagger`): the gauge is larger by rank, loses `decayPct` after an enemy turn with no parry, and takes nothing for
+## `immuneTurns` enemy turns after a Stagger. The parry and counter amounts did not change.
+func test_break_rules() -> void:
+	var st: Dictionary = CombatMech.cfg()["stagger"] as Dictionary
+	var by_rank: Dictionary = st["gaugeMultByRank"] as Dictionary
+	chk("a gauge multiplier for B, A and S, all above 1", by_rank.has("B") and by_rank.has("A") and by_rank.has("S") and float(by_rank["B"]) > 1.0 and float(by_rank["A"]) > 1.0 and float(by_rank["S"]) > 1.0)
+	chk("the decay is 20% and the immunity 2 enemy turns", is_equal_approx(CombatMech.decay_pct(), 0.2) and CombatMech.immune_turns() == 2)
+	chk("an unknown rank takes the plain gaugeMult", is_equal_approx(CombatMech.gauge_mult("X"), float(st["gaugeMult"])) and is_equal_approx(CombatMech.gauge_mult("A"), float(by_rank["A"])))
+	var dm: Node = root.get_node("DataManager")
+	for id: String in ["enemy_gargoyle", "enemy_malvok", "enemy_veyrath"]:
+		var e: Dictionary = dm.call("get_enemy", id)
+		var w: Dictionary = CombatFormula.build_enemy_wave(e, 1.0)
+		chk("%s: the gauge is its data times the rank's multiplier" % id, int(w["maxBreak"]) == roundi(float((e["baseStats"] as Dictionary)["maxBreakGauge"]) * float(by_rank[str(e["rank"])])))
+	chk("parry, perfect parry and counter amounts stay (20, 32, 52)", BattleFSM.PARRY_BREAK_DAMAGE == 20 and BattleFSM.PERFECT_PARRY_BREAK_DAMAGE == 32 and int(dm.call("get_skill", "sk_hellfire_counter")["breakDamage"]) == 52)
+	# decay
+	fresh()
+	fsm.enemy_max_break = 1000; fsm.enemy_break = 500
+	fsm._flags["anyParry"] = false
+	fsm.mech.on_turn_end(fsm, false)
+	chk("an enemy turn with no parry: the gauge loses 20% of what it holds (500 > 400)", fsm.enemy_break == 400)
+	fsm._flags["anyParry"] = true
+	fsm.mech.on_turn_end(fsm, false)
+	chk("an enemy turn with a parry: it keeps it", fsm.enemy_break == 400)
+	fsm._flags["anyParry"] = false
+	fsm.mech.on_turn_end(fsm, true)
+	chk("the hero's turn ending does not decay it", fsm.enemy_break == 400)
+	fsm._stunned["enemy"] = true
+	fsm.mech.on_turn_end(fsm, false)
+	chk("a staggered enemy's gauge is left alone", fsm.enemy_break == 400)
+	fsm._stunned["enemy"] = false
+	fsm.enemy_break = 1
+	fsm.mech.on_turn_end(fsm, false)
+	chk("a gauge of 1 decays to 0 (floor)", fsm.enemy_break == 0)
+	# immunity after a stagger
+	fresh()
+	fsm.enemy_max_break = 1000; fsm.enemy_break = 1000
+	fsm.mech.stagger(fsm)
+	fsm.mech.on_player_turn(fsm)
+	chk("staggered, no immunity yet", bool(fsm._stunned["enemy"]) and fsm.mech.break_immune == 0)
+	events.clear()
+	fsm.mech.on_turn_end(fsm, true)
+	chk("the stagger turn ends: the enemy gets up with 2 enemy turns of immunity", not bool(fsm._stunned["enemy"]) and fsm.mech.break_immune == 2 and fsm.enemy_break == 0)
+	fsm._damage_enemy_break(500)
+	chk("immune: Break damage does nothing", fsm.enemy_break == 0)
+	fsm.mech.on_turn_end(fsm, false)
+	chk("one enemy turn later: still immune (1 left)", fsm.mech.break_immune == 1)
+	fsm._damage_enemy_break(500)
+	chk("still nothing", fsm.enemy_break == 0)
+	fsm.mech.on_turn_end(fsm, false)
+	chk("two enemy turns later: the immunity is over", fsm.mech.break_immune == 0)
+	fsm._damage_enemy_break(100)
+	chk("Break damage counts again", fsm.enemy_break > 0)
+	fresh()
+	chk("a new fight starts without immunity", fsm.mech.break_immune == 0)
 
 
 func test_execution_kill() -> void:
@@ -209,10 +266,10 @@ func test_bloodfire() -> void:
 	chk("burn alone: nothing", fsm.mech.interactions(fsm, [{"type": "BURN"}]) == 0)
 	chk("bleed + 2 burns", fsm.mech.interactions(fsm, [{"type": "BLEED"}, {"type": "BURN"}, {"type": "BURN"}]) == 2 * per)
 	fsm.karma.stacks = 3
-	chk("Nghiệp Hỏa stacks count as burn", fsm.mech.interactions(fsm, [{"type": "BLEED"}]) == 3 * per and events.has("det:BLOODFIRE:%d" % (3 * per)))
+	chk("Karma Fire stacks count as burn", fsm.mech.interactions(fsm, [{"type": "BLEED"}]) == 3 * per and events.has("det:BLOODFIRE:%d" % (3 * per)))
 
 
-## A parry under Bất Diệt Hỏa Thân whose reflected fire kills the enemy ends its attack there: no next blow of the combo, no counter on a corpse.
+## A parry under Undying Flame Body whose reflected fire kills the enemy ends its attack there: no next blow of the combo, no counter on a corpse.
 func test_reflect_kill() -> void:
 	for hits: int in [3, 1]:
 		fresh()

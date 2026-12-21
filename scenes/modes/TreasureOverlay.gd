@@ -24,7 +24,7 @@ static func begin(ov: ExpeditionOverlay) -> bool:
 	var tr: TreasureRun = _tr(ov)
 	_bars(ov, false)   # no fight yet: the HUD's cards would show the scene's placeholders
 	if ov._hud != null:   # the hero stands on the map from the start (a resumed map may open on a chest)
-		var hid: String = str(ov.get_tree().root.get_node("SaveManager").get("data")["roster"].get("selectedHeroId", "hero_hellfire_samurai"))
+		var hid: String = str(ov.get_tree().root.get_node("SaveManager").get("data")["roster"].get("selectedHeroId", SaveMigration.DEFAULT_HERO))
 		(ov._hud.get("hero_actor") as Node).call("setup_unit", hid, true, false)
 	if not tr.pending().is_empty(): enter(ov, tr.pending())
 	else: show_map(ov)
@@ -61,7 +61,7 @@ static func enter(ov: ExpeditionOverlay, id: String) -> void:
 	ov._launch_battle_node(node_cfg)
 	_enemy_shown(ov, t != "TRAP")
 	if t == "TRAP":
-		AbyssOverlay.toast(ov, "TRAP GAUNTLET", "%d traps ahead: dodge each one (a hit costs %d%% Max HP).\nDodge them all perfectly for bonus gold." % [tr.traps, roundi(float((TreasureRun.cfg().get("traps", {}) as Dictionary).get("maxHpPct", 0.12)) * 100.0)], AMBER)
+		AbyssOverlay.toast(ov, "TRAP GAUNTLET", Loc.t("%d traps ahead: dodge each one (a hit costs %d%% Max HP).\nDodge them all perfectly for bonus gold.") % [tr.traps, roundi(float((TreasureRun.cfg().get("traps", {}) as Dictionary).get("maxHpPct", 0.12)) * 100.0)], AMBER)
 	elif t in ["ELITE", "BOSS"]:
 		AbyssOverlay.toast(ov, "THE VAULT'S KEEPER" if t == "BOSS" else "ELITE GUARDIAN", "Its chest holds the richest loot." if t == "BOSS" else "Guards a heavier purse.", UiTokens.EMBER_LIGHT)
 
@@ -101,7 +101,7 @@ static func fly(ov: ExpeditionOverlay, before: Dictionary, loot: Dictionary) -> 
 	ov._fly_loot(before, _tr(ov).bag(), 0, [loot["relic"]] if loot.has("relic") else [])
 	if loot.has("gear"):
 		var g: Dictionary = ov.get_tree().root.get_node("DataManager").call("get_equipment", str(loot["gear"])) as Dictionary
-		AbyssOverlay.toast(ov, "GEAR FOUND", "%s is yours (in your inventory)." % str(g.get("name", loot["gear"])), GOLD)
+		AbyssOverlay.toast(ov, "GEAR FOUND", Loc.t("%s is yours (in your inventory).") % Loc.t(str(g.get("name", loot["gear"]))), GOLD)
 
 
 ## A fall: Second Wind was the last chance; half the bag is kept.
@@ -118,25 +118,25 @@ static func summary(ov: ExpeditionOverlay, won: bool) -> void:
 	var found: Array[String] = []
 	for id: Variant in res.get("found", []) as Array:
 		var d: Dictionary = RelicVault.def(str(id)) if str(id).begins_with("rl_") else ov.get_tree().root.get_node("DataManager").call("get_equipment", str(id)) as Dictionary
-		found.append(str(d.get("name", id)))
-	ov._sub_lbl.text = "%s\n%s\n%s%s" % [name.to_upper(), "The whole bag is yours:" if won else "You escape with half the bag:", loot_text(res.get("paid", {}) as Dictionary), "" if found.is_empty() else "\nFound: " + ", ".join(found)]
-	Builder.add_choice_btn(ov._btn_box, "RETURN HOME", GOLD, 104.0, false, func() -> void: ov._hud.call("_on_home_pressed"))
+		found.append(Loc.t(str(d.get("name", id))))
+	ov._sub_lbl.text = "%s\n%s\n%s%s" % [Loc.up(name), Loc.t("The whole bag is yours:") if won else Loc.t("You escape with half the bag:"), loot_text(res.get("paid", {}) as Dictionary), "" if found.is_empty() else "\n" + Loc.t("Found: %s") % ", ".join(found)]
+	Builder.add_choice_btn(ov._btn_box, "RETURN HOME", "secondary", 104.0, false, func() -> void: ov._hud.call("_on_home_pressed"))
 
 
 static func loot_text(d: Dictionary) -> String:
 	var parts: Array[String] = []
 	for it: Array in [["gold", "GOLD"], ["upgradeStones", "STONES"], ["gems", "GEMS"], ["standardKeys", "KEYS"]]:
-		if int(d.get(it[0], 0)) > 0: parts.append("+%d %s" % [int(d[it[0]]), it[1]])
-	return "  •  ".join(parts) if not parts.is_empty() else "nothing"
+		if int(d.get(it[0], 0)) > 0: parts.append("+%d %s" % [int(d[it[0]]), Loc.t(str(it[1]))])
+	return "  •  ".join(parts) if not parts.is_empty() else Loc.t("nothing")
 
 
 ## "TREASURE: ASHEN CRYPTS +20%" beside the big row number.
 static func strip_text(em: Node) -> String:
 	var tr: TreasureRun = em.get("treasure") as TreasureRun
 	var pct: int = roundi(tr.reward_pct() * 100.0)
-	return "TREASURE: %s%s" % [str(tr.tdef().get("name", "")).to_upper(), "" if pct == 0 else "  •  +%d%%" % pct]
+	return Loc.t("TREASURE: %s%s") % [Loc.up(str(tr.tdef().get("name", ""))), "" if pct == 0 else "  •  +%d%%" % pct]
 
 
 static func floor_text(em: Node) -> String:
 	var tr: TreasureRun = em.get("treasure") as TreasureRun
-	return "ROW %d/%d" % [tr.row_of(tr.pos()), tr.rows().size() - 1]
+	return Loc.t("ROW %d/%d") % [tr.row_of(tr.pos()), tr.rows().size() - 1]

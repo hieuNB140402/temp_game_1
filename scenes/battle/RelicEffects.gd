@@ -69,13 +69,13 @@ func on_parry(fsm: BattleFSM, perfect: bool) -> void:
 		if fsm.karma != null:
 			fsm.karma.engrave(roundi(val("perfectParryStrike", "engrave", 1.0)))
 			fsm._autoload("EventBus").emit_signal("karma_changed", fsm.karma.snapshot())
-		_say("perfectParryStrike", "BRAND -%d" % dmg, true)
+		_say("perfectParryStrike", Loc.t("BRAND -%d") % dmg, true)
 
 
 func on_dodge(fsm: BattleFSM) -> void:
 	if not has("perfectDodge"): return
 	_next_skill_pct = val("perfectDodge", "dmg")
-	var text: String = "NEXT SKILL +%d%%" % roundi(_next_skill_pct * 100.0)
+	var text: String = Loc.t("NEXT SKILL +%d%%") % roundi(_next_skill_pct * 100.0)
 	if not _dodge_ap_used:
 		_dodge_ap_used = true
 		fsm._set_player_ap(fsm.player_ap + roundi(val("perfectDodge", "ap", 1.0))); text = "+%d AP, %s" % [roundi(val("perfectDodge", "ap", 1.0)), text]
@@ -106,7 +106,7 @@ func on_hit(fsm: BattleFSM, skill: Dictionary) -> void:
 		if str((list[i] as Dictionary).get("src", "")) == BLEED_SRC: list.remove_at(i)
 	var per: int = maxi(1, roundi(float(fsm.player_stats.get("attack", 0)) * val("basicBleed", "atk")))
 	list.append({"type": "BLEED", "src": BLEED_SRC, "damagePerTurn": per, "duration": roundi(val("basicBleed", "turns", 2.0))})
-	_say("basicBleed", "BLEED %d" % per, true)
+	_say("basicBleed", Loc.t("BLEED %d") % per, true)
 
 
 ## The enemy's statuses ticked (`before` is the list as it was): each Bleed takes Break and heals the hero.
@@ -129,7 +129,7 @@ func on_hit_taken(fsm: BattleFSM, damage: int) -> void:
 	var back: int = maxi(1, roundi(float(damage) * val("reflect", "pct")))
 	fsm.enemy_hp = maxi(0, fsm.enemy_hp - back)
 	fsm._autoload("EventBus").emit_signal("unit_hp_changed", false, fsm.enemy_hp, fsm.enemy_max_hp)
-	_say("reflect", "REFLECT %d" % back, true)
+	_say("reflect", Loc.t("REFLECT %d") % back, true)
 
 
 ## A blow of `atk_mult` x ATK through the enemy's defence (crits do not apply).

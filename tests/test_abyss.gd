@@ -15,6 +15,21 @@ func chk(name: String, cond: bool) -> void:
 	else: bad += 1; print("FAIL ", name)
 
 
+## An amount from the Abyss's tables as it is paid (economy.json modeRewards: the modes' payout multiplier; read from the data, never a fixed number).
+func pay(key: String, n: float) -> int: return ModePay.amount(key, n)
+
+
+## The raw gold of a NORMAL floor `f` (data rewards.gold: base + per floor x f).
+func gold_at(f: int) -> float:
+	var g: Array = (AbyssRun.cfg()["rewards"] as Dictionary)["gold"] as Array
+	return float(g[0]) + float(g[1]) * float(f)
+
+
+func stones_at(f: int) -> float:
+	var s: Array = (AbyssRun.cfg()["rewards"] as Dictionary)["upgradeStones"] as Array
+	return float(s[0]) + float(s[1]) * float(f)
+
+
 func fresh_save(cleared_1_10: bool = true) -> void:
 	sm.reset_save()
 	if cleared_1_10: sm.data["progression"]["clearedStages"]["1:10"] = true
@@ -32,7 +47,7 @@ func _initialize() -> void:
 	sm = root.get_node("SaveManager")
 	dm = root.get_node("DataManager")
 	sm.save_path = "user://test_abyss_tmp.dat"
-	test_data(); test_floors(); test_ladder(); test_loot_and_bank(); test_records(); test_curses(); test_expedition_run()
+	test_data(); test_floors(); test_in_fight(); test_ladder(); test_loot_and_bank(); test_records(); test_curses(); test_expedition_run()
 	test_surge_and_blessing_cap(); test_modes_card()
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://test_abyss_tmp.dat"))
 	print("ABYSSTEST pass=%d fail=%d" % [ok, bad])
@@ -55,26 +70,75 @@ func test_data() -> void:
 func test_floors() -> void:
 	fresh_save()
 	chk("roles: 1 normal, 5 elite, 10 boss, 15 elite, 20 boss", AbyssRun.role_of(1) == "NORMAL" and AbyssRun.role_of(5) == "ELITE" and AbyssRun.role_of(10) == "BOSS" and AbyssRun.role_of(15) == "ELITE" and AbyssRun.role_of(20) == "BOSS")
-	chk("floor 1 scale is the start (1.25)", is_equal_approx(AbyssRun.scale_of(1, "NORMAL"), 1.25))
-	chk("the scale grows per floor", AbyssRun.scale_of(10, "NORMAL") > AbyssRun.scale_of(9, "NORMAL"))
-	chk("the scale stops at the cap", is_equal_approx(AbyssRun.scale_of(60, "NORMAL"), 2.6) and is_equal_approx(AbyssRun.scale_of(99, "NORMAL"), 2.6))
-	chk("an elite is a bit tougher", AbyssRun.scale_of(5, "ELITE") > AbyssRun.scale_of(5, "NORMAL"))
+	test_scales()
 	chk("shields: none on floor 1, one from floor 11 on a normal floor", AbyssRun.shields_of(1, "NORMAL") == 0 and AbyssRun.shields_of(11, "NORMAL") == 1)
 	var ab: AbyssRun = run_with(11)
 	var prev: String = ""
 	var repeat: bool = false
 	var bosses: Array[String] = []
 	var elite_ok: bool = true
+	var normal_ok: bool = true
 	for f: int in range(1, 31):
 		var n: Dictionary = ab.node() if f == 1 else ab.next_floor()
 		if str(n["enemyId"]) == prev: repeat = true
 		prev = str(n["enemyId"])
 		if str(n["role"]) == "BOSS": bosses.append(str(n["enemyId"]))
 		if str(n["role"]) == "ELITE" and not str(n["enemyId"]) in ["enemy_malvok", "enemy_vaelor"]: elite_ok = false
+		if str(n["role"]) == "NORMAL" and not str(n["enemyId"]) in ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman"]: normal_ok = false
 		if int(n["floor"]) != f: chk("node floor %d" % f, false)
 	chk("never the same enemy twice in a row", not repeat)
 	chk("elite floors are Malvok or Vaelor", elite_ok)
-	chk("the bosses take turns (%s)" % ",".join(bosses), bosses == ["enemy_choir_inquisitor", "enemy_cathedral_warden", "enemy_veyrath"])
+	chk("normal floors are the three B enemies (Gargoyle, Kobold Mage, Spearman)", normal_ok)
+	chk("the boss floors (10, 20, 30) are Veyrath alone (%s)" % ",".join(bosses), bosses == ["enemy_veyrath", "enemy_veyrath", "enemy_veyrath"])
+
+
+## The Abyss follows the campaign: floor n is the role's node of stage `refStart + (n - 1) x 10 / 40` (capped at 3-5), times scaleMult (0.85).
+func test_scales() -> void:
+	var all: Array = dm.call("get_all_stages") as Array
+	var sc: Dictionary = AbyssRun.cfg()["scale"] as Dictionary
+	chk("no old scale keys; refStart 9 (1-10), refEnd 19 (3-5), 41 floors, 0.85", not sc.has("start") and not sc.has("cap") and int(sc["refStart"]) == 9 and int(sc["refEnd"]) == 19 and int(sc["floorsToEnd"]) == 41 and is_equal_approx(float(sc["scaleMult"]), 0.85))
+	chk("reference stage by floor: 1 > 1-10, 5 > 2-1, 10 > 2-2, 20 > 2-4, 30 > 3-2, 40 > 3-4, 41 > 3-5, 99 > 3-5", [1, 5, 10, 20, 30, 40, 41, 99].map(func(f: int) -> int: return AbyssRun.ref_index(f)) == [9, 10, 11, 13, 16, 18, 19, 19])
+	var mult: float = float(sc["scaleMult"])
+	var n1: Dictionary = ModeScale.role_node(all[9] as Dictionary, "NORMAL")
+	var s1: Dictionary = AbyssRun.scales(1, "NORMAL")
+	chk("floor 1: stage 1-10's normal node times 0.85 (HP and attack)", is_equal_approx(float(s1["hpScale"]), snappedf(float(n1["hpScale"]) * mult, 0.01)) and is_equal_approx(float(s1["atkScale"]), snappedf(float(n1["atkScale"]) * mult, 0.01)))
+	chk("statScale is the mean of the two (what scale_of shows)", absf(float(s1["statScale"]) - sqrt(float(s1["hpScale"]) * float(s1["atkScale"]))) <= 0.02 * float(s1["statScale"]) and is_equal_approx(AbyssRun.scale_of(1, "NORMAL"), float(s1["statScale"])))
+	var e5: Dictionary = ModeScale.role_node(all[10] as Dictionary, "ELITE")
+	chk("floor 5: 2-1's Elite node times 0.85 times the Elite's 1.12", is_equal_approx(float(AbyssRun.scales(5, "ELITE")["hpScale"]), snappedf(float(e5["hpScale"]) * mult * 1.12, 0.01)))
+	var v110: Dictionary = ModeScale.role_node(all[9] as Dictionary, "BOSS")
+	var v25: Dictionary = ModeScale.role_node(all[14] as Dictionary, "BOSS")
+	var v35: Dictionary = ModeScale.role_node(all[19] as Dictionary, "BOSS")
+	chk("the Veyrath nodes are the three chapter finales", EnemyPool.fields(v110, "enemy_veyrath") and EnemyPool.fields(v25, "enemy_veyrath") and EnemyPool.fields(v35, "enemy_veyrath"))
+	chk("floors 10 and 20 (2-2, 2-4 have no Veyrath): the nearest before, 1-10's Veyrath", is_equal_approx(float(AbyssRun.scales(10, "BOSS")["hpScale"]), snappedf(float(v110["hpScale"]) * mult, 0.01)) and is_equal_approx(float(AbyssRun.scales(20, "BOSS")["atkScale"]), snappedf(float(v110["atkScale"]) * mult, 0.01)))
+	chk("floors 30 and 40: 2-5's Veyrath", is_equal_approx(float(AbyssRun.scales(30, "BOSS")["hpScale"]), snappedf(float(v25["hpScale"]) * mult, 0.01)) and is_equal_approx(float(AbyssRun.scales(40, "BOSS")["hpScale"]), snappedf(float(v25["hpScale"]) * mult, 0.01)))
+	chk("floor 41 (a normal floor): 3-5's normal node times 0.85, no growth yet", is_equal_approx(float(AbyssRun.scales(41, "NORMAL")["hpScale"]), snappedf(float(ModeScale.role_node(all[19] as Dictionary, "NORMAL")["hpScale"]) * mult, 0.01)))
+	chk("floor 50: 3-5's Veyrath times 0.85 and 1.27 (1 + 0.03 x 9)", is_equal_approx(float(AbyssRun.scales(50, "BOSS")["hpScale"]), snappedf(float(v35["hpScale"]) * mult * 1.27, 0.01)) and is_equal_approx(AbyssRun.beyond_mult(50), 1.27))
+	chk("past floor 41 the growth is 3% a floor, none before", is_equal_approx(AbyssRun.beyond_mult(41), 1.0) and is_equal_approx(AbyssRun.beyond_mult(42), 1.03) and is_equal_approx(AbyssRun.beyond_mult(10), 1.0))
+	chk("... and it stops at the cap, 2.2 (from floor 82)", is_equal_approx(AbyssRun.beyond_mult(80), 2.17) and is_equal_approx(AbyssRun.beyond_mult(82), 2.2) and is_equal_approx(AbyssRun.beyond_mult(999), 2.2))
+	var grows: bool = true; var last_hp: float = 0.0; var last_atk: float = 0.0
+	for f: int in range(1, 100):
+		if AbyssRun.role_of(f) != "NORMAL": continue
+		var sf: Dictionary = AbyssRun.scales(f, "NORMAL")
+		if float(sf["hpScale"]) < last_hp or float(sf["atkScale"]) < last_atk: grows = false
+		last_hp = float(sf["hpScale"]); last_atk = float(sf["atkScale"])
+	chk("the normal floors never get weaker with depth (floors 1 to 99, HP and attack)", grows)
+	var node: Dictionary = run_with(3).node()
+	chk("the floor's battle node carries hpScale and atkScale (the fight reads them)", is_equal_approx(float(node["hpScale"]), float(s1["hpScale"])) and is_equal_approx(float(node["atkScale"]), float(s1["atkScale"])) and not node.has("start"))
+
+
+## The fight reads the node's two scales: HP is the enemy's data times hpScale, the attack scale is atkScale.
+func test_in_fight() -> void:
+	fresh_save()
+	var ab: AbyssRun = run_with(8)
+	var stage: Dictionary = {"chapter": 0, "stage": 0, "name": "Endless Abyss", "mutator": "NONE", "rewards": {}}
+	for f: int in [1, 5, 10]:
+		while ab.floor_num < f: ab.next_floor()
+		var node: Dictionary = ab.node()
+		var fsm := BattleFSM.new(); fsm.auto_process = false; root.add_child(fsm)
+		fsm.start_expedition_node(HERO, stage, node, RunEffects.build([], {}, "NONE", []), {}, true)
+		var base_hp: int = int(((dm.call("get_enemy", str(node["enemyId"])) as Dictionary)["baseStats"] as Dictionary)["maxHp"])
+		chk("floor %d in the fight: %s has its data HP times hpScale, and its attack scale is atkScale" % [f, str(node["enemyId"])], fsm.enemy_max_hp == roundi(float(base_hp) * float(node["hpScale"])) and is_equal_approx(fsm.enemy_atk_scale, float(node["atkScale"])))
+		fsm.queue_free()
 
 
 func test_ladder() -> void:
@@ -101,15 +165,15 @@ func test_loot_and_bank() -> void:
 	fresh_save()
 	var ab: AbyssRun = run_with(5)
 	var l1: Dictionary = ab.floor_loot("NORMAL")
-	chk("floor 1 loot: 78 gold, 3 stones", int(l1["gold"]) == 78 and int(l1["upgradeStones"]) == 3)
+	chk("floor 1 loot: the table's gold and stones times the payout multiplier", int(l1["gold"]) == pay("gold", gold_at(1)) and int(l1["upgradeStones"]) == pay("upgradeStones", stones_at(1)))
 	chk("a boss floor pays more and gives gems", int(ab.floor_loot("BOSS")["gold"]) > int(l1["gold"]) * 2 and int(ab.floor_loot("BOSS")["gems"]) > 0)
 	ab.on_clear("NORMAL")
-	chk("a cleared floor's loot goes into the stretch", int(ab.stretch["gold"]) == 78 and int(ab.banked["gold"]) == 0)
+	chk("a cleared floor's loot goes into the stretch", int(ab.stretch["gold"]) == int(l1["gold"]) and int(ab.banked["gold"]) == 0)
 	for f: int in range(2, 6):
 		ab.next_floor()
 		ab.on_clear(AbyssRun.role_of(f))
 	chk("floor 5 is a milestone", ab.is_milestone())
-	chk("... where the stretch is banked", int(ab.stretch["gold"]) == 0 and int(ab.banked["gold"]) > 300)
+	chk("... where the stretch is banked", int(ab.stretch["gold"]) == 0 and int(ab.banked["gold"]) > int(l1["gold"]) * 4)
 	ab.next_floor(); ab.on_clear("NORMAL")
 	var gold0: int = int(sm.call("get_currency", "gold"))
 	var banked: int = int(ab.banked["gold"])
@@ -119,10 +183,10 @@ func test_loot_and_bank() -> void:
 	ab2.on_clear("NORMAL")
 	var g2: int = int(sm.call("get_currency", "gold"))
 	ab2.pay(true)
-	chk("a retreat (or the ad) pays the stretch too", int(sm.call("get_currency", "gold")) == g2 + 78)
+	chk("a retreat (or the ad) pays the stretch too, as shown (the bag is not scaled again)", int(sm.call("get_currency", "gold")) == g2 + int(l1["gold"]))
 	var ab3: AbyssRun = run_with(5)
 	ab3.take_curse("cu_wrath"); ab3.take_curse("cu_iron_hide")
-	chk("Curses add their reward to the loot (+35%%: %d)" % int(ab3.floor_loot("NORMAL")["gold"]), int(ab3.floor_loot("NORMAL")["gold"]) == roundi(78.0 * 1.35))
+	chk("Curses add their reward to the loot (+35%%: %d), under the payout multiplier" % int(ab3.floor_loot("NORMAL")["gold"]), int(ab3.floor_loot("NORMAL")["gold"]) == pay("gold", gold_at(1) * 1.35))
 
 
 func test_records() -> void:
@@ -134,7 +198,8 @@ func test_records() -> void:
 		if f > 1: ab.next_floor()
 		res = ab.on_clear(AbyssRun.role_of(f))
 	chk("the record follows the floors cleared", AbyssRun.best_floor() == 5)
-	chk("floor 5's first clear pays 60 gems at once", (res["firstClear"] as Array).size() == 1 and int(sm.call("get_currency", "gems")) >= gems0 + 60)
+	var fc5: int = pay("gems", float(((AbyssRun.cfg()["firstClear"] as Array)[0] as Dictionary)["gems"]))
+	chk("floor 5's first clear pays its gems (the table's 60 times the payout multiplier) at once, as announced", (res["firstClear"] as Array).size() == 1 and int(((res["firstClear"] as Array)[0] as Dictionary)["gems"]) == fc5 and int(sm.call("get_currency", "gems")) >= gems0 + fc5)
 	var ab2: AbyssRun = run_with(9)
 	var again: Dictionary = {}
 	for f: int in range(1, 6):
@@ -176,7 +241,7 @@ func test_expedition_run() -> void:
 	em.call("start_abyss", 4)
 	chk("start_abyss: an Abyss run on floor 1", bool(em.get("active_run")) and str(em.get("mode")) == "ABYSS" and int((em.call("get_current_node") as Dictionary).get("floor", 0)) == 1)
 	em.call("record_battle_clear", 200, 3, {})
-	chk("a won floor's loot is in the bag", int((em.call("bag_totals") as Dictionary).get("gold", 0)) == 78)
+	chk("a won floor's loot is in the bag", int((em.call("bag_totals") as Dictionary).get("gold", 0)) == pay("gold", gold_at(1)))
 	chk("last_clear tells the overlay", not (em.get("last_clear") as Dictionary).is_empty())
 	em.call("advance_to_next_node")
 	chk("the next node is floor 2", int((em.call("get_current_node") as Dictionary).get("floor", 0)) == 2)

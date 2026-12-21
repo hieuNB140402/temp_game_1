@@ -16,6 +16,7 @@ var chain: int = 0
 var hit_bonus: float = 0.0   # extra damage of the next damaging action (a chain milestone)
 var role: String = "NORMAL"   # NORMAL | ELITE | BOSS: picks the Execution's kill threshold
 var stagger_turn: bool = false   # the hero's turn inside the Stagger has begun
+var break_immune: int = 0   # enemy turns left in which the Break gauge takes nothing (the Stagger just ended)
 var execute_used: bool = false
 var execution_kills: int = 0
 var _fog_hits: Dictionary = {}   # attack id -> its hits with the fog's late cues
@@ -23,6 +24,21 @@ var _cue_mult: float = 1.0   # fog: share of each strike's warning that is left 
 var _hide_type: bool = false
 var blind: float = 1.0   # < 1 through an enemy turn under Veyrath's Mù Mờ (VeyrathGale): its cues come late (this share of the warning) and colourless
 var hero: BastionCombat = null   # Aldric Veyr's statuses (heroes.json mechanic "bastion"), made with the first enemy
+
+
+## data/mechanics.json `stagger`: gaugeMult (every enemy's Break gauge), decayPct (lost after an enemy turn with no parry), immuneTurns (after a Stagger).
+## `rank` is the enemy's rank (B normal, A elite, S boss): gaugeMultByRank[rank] when it has one, else gaugeMult.
+static func gauge_mult(rank: String = "") -> float:
+	var st: Dictionary = cfg().get("stagger", {}) as Dictionary
+	return maxf(0.1, float((st.get("gaugeMultByRank", {}) as Dictionary).get(rank, st.get("gaugeMult", 1.0))))
+
+
+static func decay_pct() -> float:
+	return clampf(float((cfg().get("stagger", {}) as Dictionary).get("decayPct", 0.0)), 0.0, 1.0)
+
+
+static func immune_turns() -> int:
+	return maxi(0, int((cfg().get("stagger", {}) as Dictionary).get("immuneTurns", 0)))
 
 
 static func cfg() -> Dictionary:
@@ -40,8 +56,10 @@ func on_enemy(fsm: BattleFSM, new_role: String) -> void:
 	_cue_mult = float(t["cueLeadMult"]); _hide_type = bool(t["hideCueType"])
 	stagger_turn = false
 	execute_used = false
+	break_immune = 0
 	_fog_hits.clear()
 	_bus().emit_signal("enemy_staggered", false)   # a new enemy is on its feet
+	_bus().emit_signal("enemy_break_immune_changed", 0)
 
 
 # ------------------------------------------------------------------ Stagger and Execution
@@ -74,6 +92,21 @@ func on_turn_end(fsm: BattleFSM, from_player: bool) -> void:
 		var bus: Node = _bus()
 		bus.emit_signal("enemy_break_changed", 0, fsm.enemy_max_break)
 		bus.emit_signal("enemy_staggered", false)
+		break_immune = immune_turns()   # it has just got up: its gauge takes nothing for the next enemy turns
+		bus.emit_signal("enemy_break_immune_changed", break_immune)
+	elif not from_player:
+		_enemy_turn_ended(fsm)
+
+
+## An enemy turn is over: the immunity counts down; otherwise a gauge the hero did not feed (no parry this turn) loses `decayPct` of what is in it.
+func _enemy_turn_ended(fsm: BattleFSM) -> void:
+	var bus: Node = _bus()
+	if break_immune > 0:
+		break_immune -= 1
+		bus.emit_signal("enemy_break_immune_changed", break_immune)
+	elif fsm.enemy_break > 0 and not bool(fsm._stunned["enemy"]) and not bool(fsm._flags["anyParry"]) and decay_pct() > 0.0:
+		fsm.enemy_break = maxi(0, int(floor(float(fsm.enemy_break) * (1.0 - decay_pct()))))
+		bus.emit_signal("enemy_break_changed", fsm.enemy_break, fsm.enemy_max_break)
 
 
 func execution_skill(fsm: BattleFSM) -> Dictionary:
@@ -164,7 +197,7 @@ static func milestone_text(at: int) -> String:
 		var md: Dictionary = m as Dictionary
 		if int(md.get("at", 0)) != at:
 			continue
-		if float(md.get("nextHitDamagePct", 0.0)) > 0.0: parts.append("NEXT HIT +%d%%" % roundi(float(md["nextHitDamagePct"]) * 100.0))
+		if float(md.get("nextHitDamagePct", 0.0)) > 0.0: parts.append(Loc.t("NEXT HIT +%d%%") % roundi(float(md["nextHitDamagePct"]) * 100.0))
 		if int(md.get("gainAp", 0)) > 0: parts.append("+%d AP" % int(md["gainAp"]))
 		if int(md.get("breakDamage", 0)) > 0: parts.append("BREAK +%d" % int(md["breakDamage"]))
 	return " ".join(parts)

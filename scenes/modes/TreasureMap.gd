@@ -46,7 +46,7 @@ func _ready() -> void:
 	_chart.draw.connect(_draw_chart); add_child(_chart)
 	_title = _label("title", UiTokens.GOLD_LIGHT); _sub = _label("caption", UiTokens.TEXT_MUTED); _hint = _label("small", UiTokens.TEXT_MUTED)
 	_home = Button.new(); _home.name = "TreasureHome"; _home.text = "RETURN HOME (MAP KEPT)"; _home.custom_minimum_size = Vector2(560, 104)
-	_home.pressed.connect(func() -> void: leave.emit()); add_child(_home)
+	ButtonKit.assign(_home, "secondary"); _home.pressed.connect(func() -> void: leave.emit()); add_child(_home)
 	resized.connect(_layout)
 
 
@@ -66,7 +66,7 @@ func show_run(tr: TreasureRun) -> void:
 	for row: Variant in tr.rows():
 		for nd: Variant in row as Array:
 			var id: String = str((nd as Dictionary)["id"])
-			var b := Button.new(); b.name = "MapNode_" + id.replace(":", "_"); b.flat = true; b.focus_mode = Control.FOCUS_NONE
+			var b := Button.new(); b.name = "MapNode_" + id.replace(":", "_"); b.flat = true; b.focus_mode = Control.FOCUS_NONE; ButtonKit.card(b, "a map node: no frame, its caption shows if it can be picked")
 			for st: String in ["normal", "hover", "pressed", "disabled", "focus"]: b.add_theme_stylebox_override(st, StyleBoxEmpty.new())
 			var cap := Label.new(); cap.text = str(NAMES.get(str((nd as Dictionary)["type"]), "?")); cap.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			cap.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; cap.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM); cap.grow_horizontal = Control.GROW_DIRECTION_BOTH
@@ -77,10 +77,10 @@ func show_run(tr: TreasureRun) -> void:
 			add_child(b); _btns[id] = b
 	move_child(_home, -1)
 	var td: Dictionary = tr.tdef()
-	_title.text = str(td.get("name", "TREASURE MAP")).to_upper()
+	_title.text = Loc.up(str(td.get("name", "TREASURE MAP")))
 	var last: int = tr.rows().size() - 1
 	var curse_n: int = (tr.run.get("curses", []) as Array).size()
-	_sub.text = "TIER %d  •  ROW %d/%d%s" % [tr.tier(), tr.row_of(tr.pos()), last, "" if curse_n == 0 else "  •  CURSED x%d +%d%% LOOT" % [curse_n, roundi(tr.reward_pct() * 100.0)]]
+	_sub.text = Loc.t("TIER %d  •  ROW %d/%d%s") % [tr.tier(), tr.row_of(tr.pos()), last, "" if curse_n == 0 else Loc.t("  •  CURSED x%d +%d%% LOOT") % [curse_n, roundi(tr.reward_pct() * 100.0)]]
 	_hint.text = "Tap a glowing node to move on." if not ch.is_empty() else ""
 	visible = true; modulate.a = 1.0
 	_layout()

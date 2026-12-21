@@ -84,6 +84,17 @@ static func frame_box(frame_name: String, _scale: int = 3, _margin: int = 8) -> 
 	return PixelBox.make(kind)
 
 
+## 50431 -> "50,431" in English, "50.431" in Vietnamese (owner, 2026-12-21).
+static func fmt_int(n: int) -> String:
+	var s: String = str(absi(n))
+	var out: String = ""
+	var sep: String = "." if Loc.is_vi() else ","
+	while s.length() > 3:
+		out = sep + s.right(3) + out
+		s = s.left(s.length() - 3)
+	return ("-" if n < 0 else "") + s + out
+
+
 static func dot_texture() -> Texture2D:
 	return load(DOT_PATH) as Texture2D
 
@@ -138,7 +149,7 @@ static func slider_row(caption: String, icon_name: String, start: float, apply: 
 	return row
 
 
-## A labelled row of choice buttons with an icon (the picked one gold) and an optional note under it;
+## A labelled row of choice buttons with an icon (the picked one wears ButtonKit's selected face) and an optional note under it;
 ## `apply(index)` runs when the player picks another one.
 static func choice_row(caption: String, icon_name: String, options: Array[String], picked: int, note: String, apply: Callable) -> Control:
 	var row := VBoxContainer.new()
@@ -162,11 +173,11 @@ static func choice_row(caption: String, icon_name: String, options: Array[String
 		head.add_child(b)
 	var mark := func(sel: int) -> void:
 		for j: int in buttons.size():
-			buttons[j].theme_type_variation = "BtnGold" if j == sel else ""
+			ButtonKit.style(buttons[j], "secondary", j == sel)
 	mark.call(picked)
 	for i: int in buttons.size():
 		buttons[i].pressed.connect(func() -> void:
-			if buttons[i].theme_type_variation == "BtnGold":
+			if bool(buttons[i].get_meta(&"btn_selected", false)):
 				return
 			mark.call(i)
 			apply.call(i))
@@ -178,6 +189,15 @@ static func choice_row(caption: String, icon_name: String, options: Array[String
 		UiTokens.style(note_lbl, "small", UiTokens.TEXT_MUTED)
 		row.add_child(note_lbl)
 	return row
+
+
+## Sets the font size of a one-line label so its text fits `room` px: the largest size from `max_size` down to `min_size` that does (a long Vietnamese name).
+static func fit_font(lbl: Label, room: float, max_size: int, min_size: int = 20) -> void:
+	var font: Font = lbl.get_theme_font(&"font")
+	var fs: int = max_size
+	while fs > min_size and font.get_string_size(lbl.atr(lbl.text), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > room:
+		fs -= 1
+	lbl.add_theme_font_size_override("font_size", fs)
 
 
 ## Old helper kept for the existing screens: sizes >= 44 get the gothic title face, the rest the body face.

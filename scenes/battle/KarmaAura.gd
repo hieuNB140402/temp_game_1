@@ -7,7 +7,7 @@ extends Node2D
 ## target) sends the brand's fire back to him in gold and floats EXTRA TURN.
 
 const LOOK: Array[String] = ["karma_ash", "karma_inferno", "karma_purgatory", "karma_realm"]
-const NAME: Array[String] = ["THẾ TÀN TRO", "THẾ HỎA NGỤC", "THẾ LUYỆN NGỤC", "A TU LA GIỚI"]
+const NAME: Array[String] = ["ASH STANCE", "INFERNO STANCE", "PURGATORY STANCE", "ASURA REALM"]   # English keys: the floating name is the Label text, translated by the engine
 const COLOR: Array[Color] = [Color(0.86, 0.78, 0.64), Color(1.0, 0.36, 0.12), Color(0.44, 0.72, 1.0), Color(0.85, 0.45, 1.0)]
 const PX: float = 4.963                         # the samurai's art pixel (pt): the pixel brand and its bob step on it
 const MARK_AT: Vector2 = Vector2(-22.0, -397.0)   # the brand over the enemy, from its feet (clear of Malvok horns; make_mark_fx.py MARK)

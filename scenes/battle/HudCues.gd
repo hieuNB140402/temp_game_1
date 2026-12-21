@@ -17,7 +17,7 @@ static func telegraph(hud: BattleHUD, can_parry: bool, time_to_impact_ms: int) -
 		var col: Color = Color(0.75, 0.88, 1.0) if k == "blade" else Color(1.0, 0.5, 0.2)
 		hud._spawn_floating_text(call, hud.hero_actor.position + Vector2(80, -330), col, 46)
 		VfxKit.later(hud, float(time_to_impact_ms) / 1000.0, func() -> void: HazardFx.erupt(hud, k))
-		ThemeHelper.set_banner(hud.state_banner_bg, hud.state_banner, "%s: PREPARE DODGE" % call.trim_suffix("!"), col, col.darkened(0.6), false)
+		ThemeHelper.set_banner(hud.state_banner_bg, hud.state_banner, Loc.t("%s: PREPARE DODGE") % Loc.t(call).trim_suffix("!"), col, col.darkened(0.6), false)
 		return
 	var hits: Array = hud.fsm.active_attack.get("hits", []) as Array
 	if hud.fsm.hit_index < hits.size() and bool((hits[hud.fsm.hit_index] as Dictionary).get("echo", false)):   # Void Curse: the last hit comes again

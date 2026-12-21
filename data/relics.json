@@ -14,9 +14,9 @@
   "duplicateEmber": {"COMMON": 1, "RARE": 2, "EPIC": 4},
   "_dropsDoc": "Chance per node won in a stage expedition, by the node's role (CHAPTER_BOSS = the Boss node of a chapter's boss stage, 1-10, 2-5, 3-5). The Relic goes into the run's bag: paid when the stage is won, lost on a defeat. Drops start once slot 1 is open (1-10 cleared); `firstRelic` is the Relic the 1-10 Boss always gives a player who owns none.",
   "drops": {
-    "ELITE": {"chance": 0.05, "weights": {"COMMON": 70, "RARE": 25, "EPIC": 5}},
-    "BOSS": {"chance": 0.1, "weights": {"COMMON": 55, "RARE": 35, "EPIC": 10}},
-    "CHAPTER_BOSS": {"chance": 0.35, "weights": {"COMMON": 40, "RARE": 42, "EPIC": 18}}
+    "ELITE": {"chance": 0.025, "weights": {"COMMON": 70, "RARE": 25, "EPIC": 5}},
+    "BOSS": {"chance": 0.05, "weights": {"COMMON": 55, "RARE": 35, "EPIC": 10}},
+    "CHAPTER_BOSS": {"chance": 0.175, "weights": {"COMMON": 40, "RARE": 42, "EPIC": 18}}
   },
   "firstRelic": {"stageKey": "1:10", "id": "rl_serrated_tsuba"},
   "relics": [
@@ -37,12 +37,12 @@
     },
     {
       "id": "rl_infernal_mask", "name": "Infernal Mask", "rarity": "COMMON", "icon": "helmet", "tint": "#ff7a2b",
-      "desc": "In Hỏa Ngục or A Tu La Giới, your skills deal {dmg%} more damage.",
+      "desc": "In Inferno stance or Asura Realm, your skills deal {dmg%} more damage.",
       "effect": {"stanceDealt": {"stances": ["INFERNO", "REALM"], "dmg": [0.1, 0.12, 0.14, 0.17, 0.2]}}
     },
     {
       "id": "rl_serrated_tsuba", "name": "Serrated Tsuba", "rarity": "RARE", "icon": "sword", "tint": "#d8323c",
-      "desc": "Your basic attack makes the enemy Bleed: {atk%} of your ATK each turn for {turns} turns. With Nghiệp Hỏa on it, the Bleed sets off Bloodfire.",
+      "desc": "Your basic attack makes the enemy Bleed: {atk%} of your ATK each turn for {turns} turns. With Karma Fire on it, the Bleed sets off Bloodfire.",
       "effect": {"basicBleed": {"atk": [0.1, 0.12, 0.14, 0.17, 0.2], "turns": 2}}
     },
     {
@@ -52,7 +52,7 @@
     },
     {
       "id": "rl_ashen_heart", "name": "Ashen Heart", "rarity": "RARE", "icon": "heart", "tint": "#ff7a2b",
-      "desc": "Nghiệp Hỏa burns {karmaBurnPct%} hotter.",
+      "desc": "Karma Fire burns {karmaBurnPct%} hotter.",
       "effect": {"bonuses": {"karmaBurnPct": [0.2, 0.25, 0.3, 0.35, 0.45]}}
     },
     {
@@ -77,7 +77,7 @@
     },
     {
       "id": "rl_branding_iron", "name": "Branding Iron", "rarity": "EPIC", "icon": "talisman", "tint": "#ff7a2b",
-      "desc": "A Perfect Parry brands the attacker: it strikes back at once for {atk%} of your ATK and engraves {engrave} Nghiệp Hỏa (once per enemy turn).",
+      "desc": "A Perfect Parry brands the attacker: it strikes back at once for {atk%} of your ATK and engraves {engrave} Karma Fire (once per enemy turn).",
       "effect": {"perfectParryStrike": {"atk": [0.5, 0.55, 0.6, 0.7, 0.8], "engrave": 1}}
     }
   ]

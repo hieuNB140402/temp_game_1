@@ -2,12 +2,12 @@ class_name HomeModals
 extends RefCounted
 ## Behaviour shared by the Home hub's dialogs: a dim backdrop that closes on tap, pop-in / pop-out motion,
 ## the Settings content (music / effects sliders, the 30 / 60 fps choice; the QA offline toggle only in builds with the "qa" feature)
-## and styling of the Settings / Packs dialogs.
+## and styling of the Settings dialog.
 
 
-## Builds the dim backdrops and the Settings / Packs content once.
-static func setup(main: Control, settings: PanelContainer, iap: PanelContainer) -> void:
-	for modal: PanelContainer in [settings, iap]:
+## Builds the dim backdrop and the Settings content once.
+static func setup(main: Control, settings: PanelContainer) -> void:
+	for modal: PanelContainer in [settings]:
 		var dim := ColorRect.new()
 		dim.name = modal.name + "Dim"
 		dim.color = UiTokens.DIM
@@ -23,6 +23,7 @@ static func setup(main: Control, settings: PanelContainer, iap: PanelContainer) 
 		UiLive.plaque(modal.get_node("VBox/Title") as Label)
 		UiLive.glints(modal)
 		(modal.get_node("VBox/CloseBtn") as Button).text = "CLOSE"
+		ButtonKit.assign(modal.get_node("VBox/CloseBtn") as Button, "secondary")
 	var vb: VBoxContainer = settings.get_node("VBox") as VBoxContainer
 	vb.add_theme_constant_override("separation", 28)
 	var am: Node = main.get_tree().root.get_node("AudioManager")
@@ -41,15 +42,24 @@ static func setup(main: Control, settings: PanelContainer, iap: PanelContainer) 
 	fps.name = "FrameRateRow"
 	vb.add_child(fps)
 	vb.move_child(fps, 3)
+	var langs: Array[String] = []
+	for code: String in Loc.LANGS:
+		langs.append(str(Loc.NAMES[code]))
+	var lang_row: Control = UiKit.choice_row("Language", "scroll", langs, Loc.LANGS.find(Loc.lang()), "The game restarts to the Home screen in the new language.",
+			func(i: int) -> void: _choose_language(main, sm, Loc.LANGS[i]))
+	lang_row.name = "LanguageRow"
+	vb.add_child(lang_row)
+	vb.move_child(lang_row, 4)
 	var sep := HSeparator.new()
 	vb.add_child(sep)
-	vb.move_child(sep, 4)
+	vb.move_child(sep, 5)
 	(settings.get_node("VBox/OfflineToggle") as Control).visible = OS.has_feature("qa")
-	(settings.get_node("VBox/RestoreBtn") as Button).text = "Restore purchases"
-	for b: Button in [iap.get_node("VBox/StarterPackBtn"), iap.get_node("VBox/NoAdsBtn"), iap.get_node("VBox/VipSkipBtn"), iap.get_node("VBox/ChapterPassBtn")]:
-		b.theme_type_variation = "BtnGold"
-		b.add_theme_font_size_override("font_size", 26)
-		UiLive.shine(b, 0.45 * float(b.get_index()))
+
+
+## The language choice: save it, apply it, and build Home again so every label is made in the new language (the choice only exists on Home, never mid-fight).
+static func _choose_language(main: Control, sm: Node, code: String) -> void:
+	Loc.choose(sm, code)
+	main.get_tree().root.get_node("UiRouter").call_deferred("go", main.scene_file_path)
 
 
 static func open(modal: Control) -> void:

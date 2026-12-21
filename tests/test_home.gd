@@ -1,0 +1,145 @@
+extends SceneTree
+## Headless tests for the Home hub laid out as the owner's mock-up (2026-12-21): the top bar (three chips, "+" on gold and gems
+## only, numbers with separators), the watch-an-ad dialog behind a "+" (it spends the Shop's daily ad offers), and the keys held on the Shop
+## tab, the AFK tab and gold AFK button, the hanging tabs and the fixed stack around PLAY.
+##   godot --headless --path . -s tests/test_home.gd        (prints HOMETEST pass=N fail=M)
+var ok: int = 0
+var bad: int = 0
+var sm: Node
+var rs: Node
+var mon: Node
+var home: MainHome
+
+
+func chk(name: String, cond: bool) -> void:
+	if cond: ok += 1
+	else: bad += 1; print("FAIL ", name)
+
+
+func _wait(n: int) -> void:
+	for i: int in range(n): await process_frame
+
+
+func _initialize() -> void:
+	await _wait(2)
+	sm = root.get_node("SaveManager"); rs = root.get_node("RetentionSystem"); mon = root.get_node("MonetizationManager")
+	sm.save_path = "user://test_home_tmp.dat"
+	sm.reset_save()
+	sm.data["roster"]["selectedHeroId"] = "hero_aldric_veyr"
+	sm.data["currencies"]["gold"] = 50431
+	mon.set("mock_ad_delay_sec", 0.01)
+	home = load("res://scenes/home/MainHome.tscn").instantiate() as MainHome
+	root.add_child(home)
+	await _wait(20)
+	test_top_bar(); await test_boost(); await test_shop_ads(); test_stage(); test_afk()
+	home.queue_free()
+	await _wait(3)
+	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://test_home_tmp.dat"))
+	print("HOMETEST pass=%d fail=%d" % [ok, bad])
+	quit(1 if bad > 0 else 0)
+
+
+func test_top_bar() -> void:
+	var bar: HomeTopBar = home.top_bar
+	chk("thousands separators (50,431)", UiKit.fmt_int(50431) == "50,431" and UiKit.fmt_int(999) == "999" and UiKit.fmt_int(1234567) == "1,234,567" and UiKit.fmt_int(0) == "0")
+	chk("the gold chip shows 50,431", bar.gold_chip.value_label.text == "50,431")
+	chk("three chips: gold, gems, Hell Ember (no keys chip)", bar.find_children("*", "CurrencyChip", true, false).size() == 3 and bar.ember_chip.is_visible_in_tree() and bar.get("keys_chip") == null)
+	chk("a + on gold and gems only", bar.gold_chip.plus_badge != null and bar.gems_chip.plus_badge != null and bar.ember_chip.plus_badge == null)
+	for pair: Array in [["GoldPlusBtn", bar.gold_chip], ["GemsPlusBtn", bar.gems_chip]]:
+		var tap: Button = bar.get_node(str(pair[0]))
+		var chip: Control = pair[1] as Control
+		chk("%s covers its whole chip and is a full touch target" % str(pair[0]), tap.size.y >= 96.0 and is_equal_approx(tap.size.x, chip.size.x)
+			and tap.get_global_rect().grow(1.0).encloses(chip.get_global_rect()))
+
+
+func test_boost() -> void:
+	var bar: HomeTopBar = home.top_bar
+	(bar.get_node("GoldPlusBtn") as Button).pressed.emit()
+	await _wait(6)
+	var pop: AdBoostPopup = (home.get("_popups") as Dictionary).get("boost") as AdBoostPopup
+	chk("+ on gold opens the dialog for gold", pop != null and pop.visible and pop.currency == "gold")
+	if pop == null: return
+	var watch: Button = pop.get_node("Card/VBox/WatchBtn")
+	var gain: Label = pop.get("_gain")
+	var left: Label = pop.get("_left")
+	var g_amt: int = int(Economy.daily_ad_offer("ad_daily_gold")["amount"])   # data/economy.json dailyAdOffers
+	var g_lim: int = int(Economy.daily_ad_offer("ad_daily_gold")["limitPerDay"])
+	chk("it offers FREE ADS' daily gold (%d, %d left)" % [g_amt, g_lim], gain.text == "+" + UiKit.fmt_int(g_amt) and left.text.contains("%d left" % g_lim) and not watch.disabled)
+	watch.pressed.emit()
+	await create_timer(0.2).timeout
+	chk("watching the ad pays its gold", int(sm.call("get_currency", "gold")) == 50431 + g_amt and home.top_bar.gold_chip.value_label.text == UiKit.fmt_int(50431 + g_amt))
+	chk("... and spends one of the day's two (shared with FREE ADS)", int(rs.call("get_daily_ad_offer_remaining", "ad_daily_gold")) == g_lim - 1 and left.text.contains("%d left" % (g_lim - 1)))
+	for _i: int in range(g_lim - 1):
+		watch.pressed.emit()
+		await create_timer(0.2).timeout
+	chk("the other ads pay again, then none is left", int(sm.call("get_currency", "gold")) == 50431 + g_lim * g_amt and watch.disabled and left.text.contains("tomorrow"))
+	watch.pressed.emit()
+	await create_timer(0.2).timeout
+	chk("a used-up offer pays nothing more", int(sm.call("get_currency", "gold")) == 50431 + g_lim * g_amt)
+	(pop.get_node("Card/VBox/CloseBtn") as Button).pressed.emit()
+	chk("CLOSE hides it", not pop.visible)
+	var gems0: int = int(sm.call("get_currency", "gems"))
+	(bar.get_node("GemsPlusBtn") as Button).pressed.emit()
+	await _wait(6)
+	var m_amt: int = int(Economy.daily_ad_offer("ad_daily_gems")["amount"])
+	chk("+ on gems opens the same dialog for gems (+%d)" % m_amt, pop.visible and pop.currency == "gems" and gain.text == "+" + UiKit.fmt_int(m_amt) and not watch.disabled)
+	mon.set("simulate_offline", true)
+	pop.refresh()
+	chk("offline: no ad to watch", watch.disabled)
+	mon.set("simulate_offline", false)
+	pop.refresh()
+	watch.pressed.emit()
+	await create_timer(0.2).timeout
+	chk("the gems ad pays its gems", int(sm.call("get_currency", "gems")) == gems0 + m_amt)
+	pop.visible = false
+
+
+func test_shop_ads() -> void:
+	chk("no FREE ADS button on the Home view", home.home_view.find_child("FreeAdsBtn", true, false) == null)
+	home.switch_tab("SHOP")
+	await _wait(4)
+	chk("the Shop has no FREE ADS card any more: its free rewards are rows of the page (tests/test_shop.gd)", home.shop_tab_host.find_child("FreeAdsBtn", true, false) == null and not (home.shop_tab_host.get_child(0) as ShopLootboxTab).has_signal("ads_pressed")
+		and not (home.get("_popups") as Dictionary).has("ads") and home.shop_tab_host.find_children("AdRow_*", "PanelContainer", true, false).size() == (rs.call("daily_ad_offers") as Array).size())
+	sm.data["currencies"]["standardKeys"] = 3; sm.data["currencies"]["goldenKeys"] = 0
+	(home.shop_tab_host.get_child(0) as ShopLootboxTab).refresh()
+	await _wait(3)
+	var std: ShopButton = home.shop_tab_host.find_child("Pay_standardKeys", true, false) as ShopButton
+	var gold_key: ShopButton = home.shop_tab_host.find_child("Pay_goldenKeys", true, false) as ShopButton
+	chk("the Shop shows the keys held on a key button: 3/1, open", std != null and std.label.text == "3/1" and not std.disabled)
+	chk("... and 0/1, shut, with no golden key", gold_key != null and gold_key.label.text == "0/1" and gold_key.disabled)
+	home.switch_tab("HOME")
+	await _wait(4)
+
+
+func test_stage() -> void:
+	var hv: HomeStageView = home.home_view
+	var play: Button = hv.get_node("PlayBtn")
+	var plate: Control = hv.get("_plate")
+	var banner: Control = hv.get("_banner")
+	var skills: Button = hv.get_node("SkillsBtn")
+	var afk_tab: Button = hv.get_node("AfkTabBtn")
+	chk("no logo on the Home view", hv.get("_logo") == null)
+	chk("the columns: DAILY, QUESTS | AFK (no PACKS: there is no IAP)", (hv.get("_left") as Control).get_child_count() == 2 and (hv.get("_right") as Control).get_child_count() == 1 and hv.find_child("IapBtn", true, false) == null)
+	chk("PLAY is as wide as the name plate, centred under it", is_equal_approx(play.size.x, plate.size.x) and is_equal_approx(play.position.x, plate.position.x))
+	chk("SKILLS sits on the plate's right end", absf(skills.position.x - (plate.position.x + plate.size.x)) <= 6.0 and absf(skills.position.y - plate.position.y) <= 6.0)
+	chk("top to bottom: plate, AFK tab, banner, PLAY", plate.position.y < afk_tab.position.y and afk_tab.position.y + afk_tab.size.y <= banner.position.y
+		and banner.position.y + banner.size.y < play.position.y)
+	chk("the AFK tab is a full touch target", afk_tab.size.y >= 96.0 and afk_tab.size.x >= 96.0)
+	var got: Array[String] = []
+	hv.afk_pressed.connect(func() -> void: got.append("afk"))
+	afk_tab.pressed.emit()
+	hv.afk_btn.pressed.emit()
+	chk("the AFK tab and the AFK button both open the AFK chest", got.size() == 2)
+
+
+func test_afk() -> void:
+	var hv: HomeStageView = home.home_view
+	var amount: Label = hv.get("_afk_amount")
+	hv.set_afk(0)
+	var plain: StyleBox = hv.afk_btn.get_theme_stylebox("normal")
+	chk("nothing waiting: +0, a slate AFK button", amount.text == "+0" and plain is ChamferBox and (plain as ChamferBox).glow.a == 0.0)
+	hv.set_afk(28800)
+	var gold: StyleBox = hv.afk_btn.get_theme_stylebox("normal")
+	chk("a reward waits: +28,800 on the tab, a glowing gold AFK button", amount.text == "+28,800" and (gold as ChamferBox).glow.a > 0.0)
+	hv.set_afk(0)
+	chk("claimed: back to slate", (hv.afk_btn.get_theme_stylebox("normal") as ChamferBox).glow.a == 0.0)

@@ -56,9 +56,9 @@ Các mục chặn phát hành:
 
 | Mục | Trạng thái | Ghi chú | Ai làm |
 |---|---|---|---|
-| Mua hàng (Google Play Billing) | CHƯA | Chưa cài plugin `GodotGooglePlayBilling`. Trên điện thoại không có plugin thì game coi là offline: mọi nút mua đều thất bại. Cần cài plugin (bản Gradle) hoặc ẩn shop trong bản đầu. | Bạn chọn |
-| Quảng cáo có thưởng (AdMob) | CHƯA | Chưa cài plugin `PoingAdMob`: nút xem quảng cáo luôn thất bại trên điện thoại. Cùng lựa chọn như trên. | Bạn chọn |
-| Khôi phục giao dịch | CHƯA | Có `restore_purchases()` nhưng chỉ chạy khi có plugin. | Claude |
+| Mua hàng (Google Play Billing) | BỎ | Từ 2026-12-21 game không có mua trong ứng dụng (IAP): không cần plugin `GodotGooglePlayBilling`, không có sản phẩm nào trên Play Console. | - |
+| Quảng cáo có thưởng (AdMob) | CHƯA | Chưa cài plugin `PoingAdMob`: nút xem quảng cáo luôn thất bại trên điện thoại. Đây là nguồn thu duy nhất của game, nên cần cài (bản Gradle) trước khi phát hành. | Bạn chọn |
+| Khôi phục giao dịch | BỎ | Game không còn mua trong ứng dụng (IAP) từ 2026-12-21: chỉ có quảng cáo có thưởng, nên không cần khôi phục giao dịch. | - |
 
 ## 5. Quyền và chính sách Play
 

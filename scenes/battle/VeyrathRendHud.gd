@@ -138,7 +138,7 @@ func _on_passive(kind: String, value: int) -> void:
 	match kind:
 		"rend_bleed":
 			if _spurt != null: EnemyFxKit.fire(_spurt, _chest())
-			hud._spawn_floating_text("BLEEDING -%d A TURN" % value, at + Vector2(0.0, -300.0), BLOOD, 34)
+			hud._spawn_floating_text(Loc.t("BLEEDING -%d A TURN") % value, at + Vector2(0.0, -300.0), BLOOD, 34)
 		"rend_daze":
 			if _stars != null: _stars.pop(1.4)
 			hud._spawn_floating_text("DAZED", at + Vector2(0.0, -380.0), DAZE_COL, 40)
@@ -147,18 +147,18 @@ func _on_passive(kind: String, value: int) -> void:
 		"rend_burst":
 			if _spray != null: EnemyFxKit.fire(_spray, _chest())
 			_flare(BLOOD, 170.0, 0.4)
-			hud._spawn_floating_text("BLEED BURST -%d" % value, at + Vector2(0.0, -300.0), BLOOD, 38)
+			hud._spawn_floating_text(Loc.t("BLEED BURST -%d") % value, at + Vector2(0.0, -300.0), BLOOD, 38)
 			hud.get_tree().root.get_node("EventBus").emit_signal("camera_shake_requested", 8.0, 0.16)
 		"rend_armor":
 			if _shards != null: EnemyFxKit.fire(_shards, _chest())
 			_flare(ARMOR_COL, 150.0, -0.3)
-			hud._spawn_floating_text("ARMOR BROKEN: DMG TAKEN +%d%%" % value, at + Vector2(0.0, -440.0), ARMOR_COL, 36)   # over the strike call
+			hud._spawn_floating_text(Loc.t("ARMOR BROKEN: DMG TAKEN +%d%%") % value, at + Vector2(0.0, -440.0), ARMOR_COL, 36)   # over the strike call
 	_poll = 0.0
 
 
 func _drain_call(value: int) -> void:
 	if _stars != null: _stars.pop(1.2)
-	hud._spawn_floating_text("DAZED: -%d AP" % value if value > 0 else "DAZED: NO AP", hud.hero_actor.position + Vector2(0.0, -360.0), DAZE_COL, 40)
+	hud._spawn_floating_text(Loc.t("DAZED: -%d AP") % value if value > 0 else Loc.t("DAZED: NO AP"), hud.hero_actor.position + Vector2(0.0, -360.0), DAZE_COL, 40)
 
 
 func _process(delta: float) -> void:
@@ -173,11 +173,11 @@ func _process(delta: float) -> void:
 	var daze: Dictionary = VeyrathRend.find(list, "DAZE")
 	if not daze.is_empty() and fsm.player_hp > 0 and (fsm.is_player_turn or not bool(daze.get("spent", false))):   # pending, or the turn it costs
 		var n: int = int(daze.get("drained", daze.get("apLoss", 1)))
-		items.append(["DAZED -%d AP" % n if n > 0 else "DAZED", DAZE_COL])
+		items.append([Loc.t("DAZED -%d AP") % n if n > 0 else Loc.t("DAZED"), DAZE_COL])
 	var armor: int = VeyrathRend.armor_turns(fsm)
 	if armor > 0 and fsm.player_hp > 0:
 		var pct: int = roundi(100.0 * VeyrathRend.taken(VeyrathRend.find(list, "ARMOR_BREAK")))
-		items.append(["ARMOR +%d%% %d" % [pct, armor], ARMOR_COL])
+		items.append([Loc.t("ARMOR +%d%% %d") % [pct, armor], ARMOR_COL])
 	if items != _row.items:
 		_row.items = items
 		_row.queue_redraw()

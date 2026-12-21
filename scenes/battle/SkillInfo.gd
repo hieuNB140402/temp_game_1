@@ -15,25 +15,25 @@ static func lines(sk: Dictionary, stats: Dictionary, desc: String) -> PackedStri
 	var out: PackedStringArray = []
 	var hits: int = maxi(1, int(sk.get("hits", 1)))
 	if not bool(sk.get("selfOnly", false)) and not bool(sk.get("noDamage", false)):
-		out.append("Damage ×%.2f%s" % [float(sk.get("damageMultiplier", 1.0)), ("  ·  %d hits" % hits) if hits > 1 else ""])
+		out.append(Loc.t("Damage ×%.2f") % float(sk.get("damageMultiplier", 1.0)) + (("  ·  " + Loc.t("%d hits") % hits) if hits > 1 else ""))
 	else:
 		out.append("Self: no damage")
 	var tags: PackedStringArray = []
 	if int(sk.get("breakDamage", 0)) > 0:
 		tags.append("Break %d" % int(sk.get("breakDamage", 0)))
 	if float(sk.get("ignoreDefRatio", 0.0)) > 0.0:
-		tags.append("Pierce %d%%" % roundi(float(sk.get("ignoreDefRatio", 0.0)) * 100.0))
+		tags.append(Loc.t("Pierce %d%%") % roundi(float(sk.get("ignoreDefRatio", 0.0)) * 100.0))
 	var drain: float = float(sk.get("lifestealRatio", 0.0)) + float(stats.get("lifestealBonus", 0.0))
 	if drain > 0.0:
-		tags.append("Drain %d%%" % roundi(drain * 100.0))
+		tags.append(Loc.t("Drain %d%%") % roundi(drain * 100.0))
 	if float(sk.get("hpCostPct", 0.0)) > 0.0:
-		tags.append("HP cost %d%%" % roundi(float(sk.get("hpCostPct", 0.0)) * 100.0))
+		tags.append(Loc.t("HP cost %d%%") % roundi(float(sk.get("hpCostPct", 0.0)) * 100.0))
 	if not tags.is_empty():
 		out.append("  ·  ".join(tags))
 	for st: Variant in (sk.get("statusEffects", []) as Array):
 		if st is Dictionary:
 			var d: Dictionary = st
-			out.append("%s  ·  %d turns" % [str(d.get("type", d.get("id", "STATUS"))).capitalize(), int(d.get("duration", d.get("turns", 1)))])
+			out.append("%s  ·  %s" % [Loc.t(str(d.get("type", d.get("id", "STATUS"))).capitalize()), Loc.n("%d turn", "%d turns", int(d.get("duration", d.get("turns", 1))))])
 	if sk.has("info"):
 		out.append(str(sk["info"]))
 	if not desc.is_empty():

@@ -47,7 +47,7 @@ Tests: `tests/test_relics.gd`. Data checks: `.agents/skills/content-balancing/sc
 
 ## 4. Screens
 
-- Hero tab: a RELICS row of 3 slots under EQUIPPED. A tap opens the Relic list for that slot: owned Relics first (level, rarity,
+- Hero tab: a row of 3 Relic slots under the name plate (slate frames; a closed slot shows its unlock text). A tap opens the Relic list for that slot: owned Relics first (level, rarity,
   slot, what it does, the next level in green, EQUIP / MOVE HERE / TAKE OUT, UPGRADE with its cost), then the ones not found yet, dimmed.
 - Battle: the equipped Relics' icons sit at the right of the stance line on the hero's card. When one acts, its icon pops and its
   name (rarity colour) and what it did rise above the hero or the enemy, above the combat words.

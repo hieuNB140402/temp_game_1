@@ -76,7 +76,7 @@ def validate_rules(eff: Dict[str, Any], ctx: str, errors: List[str]) -> None:
             errors.append(f"[{ctx}] unknown key '{k}'")
 
 
-def validate_trial(doc: Dict[str, Any], icons: set, enemy_ids: set, mutator_ids: set, errors: List[str]) -> None:
+def validate_trial(doc: Dict[str, Any], icons: set, enemy_ids: set, mutator_ids: set, stage_keys: set, errors: List[str]) -> None:
     """The Trial Tower (TrialRun.gd): its numbers, the weekly rule library and the slots it must fill, enemies and rewards."""
     tr = doc.get("trial")
     if not isinstance(tr, dict):
@@ -113,9 +113,14 @@ def validate_trial(doc: Dict[str, Any], icons: set, enemy_ids: set, mutator_ids:
             for e in pool:
                 if e not in enemy_ids:
                     errors.append(f"[modes.trial.pools.{role}] unknown enemy '{e}'")
-    sc = tr.get("statScale")
-    if not isinstance(sc, list) or len(sc) != n or any(not _num_in(x, 0.5, 5.0) for x in sc):
-        errors.append(f"[modes.trial.statScale] needs {n} numbers 0.5..5 (one a floor)")
+    if "statScale" in tr:
+        errors.append("[modes.trial] statScale is gone: the floors follow the campaign (refStages and scaleMult)")
+    refs = tr.get("refStages")
+    if not isinstance(refs, list) or len(refs) != n or any(r not in stage_keys for r in refs):
+        errors.append(f"[modes.trial.refStages] needs {n} stages of stages.json (\"chapter:stage\", one a floor)")
+    sm = tr.get("scaleMult")
+    if not (_num_in(sm, 0.3, 3.0) or (isinstance(sm, list) and len(sm) == n and all(_num_in(x, 0.3, 3.0) for x in sm))):
+        errors.append(f"[modes.trial.scaleMult] must be a number 0.3..3 (every floor) or {n} numbers 0.3..3 (one a floor)")
     curse_ids = {c.get("id") for c in doc.get("curses", [])}
     ids, have = [], {}
     for i, r in enumerate(tr.get("rules") or []):
@@ -219,7 +224,7 @@ def validate_modes(root: Path, data_dir: Path, enemy_ids: set, stage_keys: set, 
             errors.append("[modes.cursed] fullMark must be an integer 1..maxCurses")
         if not _num_in(cu.get("fullMarkGemsMult"), 0, 3):
             errors.append("[modes.cursed] fullMarkGemsMult must be 0..3")
-    validate_trial(doc, _icons(root), enemy_ids, mutator_ids, errors)
+    validate_trial(doc, _icons(root), enemy_ids, mutator_ids, stage_keys, errors)
     validate_treasure(doc, _icons(root), enemy_ids, stage_keys, equipment_ids(data_dir), errors)
     validate_bounty(doc, _icons(root), enemy_ids, errors)
     validate_bossrush(doc, _icons(root), enemy_ids, errors)
@@ -240,8 +245,20 @@ def validate_modes(root: Path, data_dir: Path, enemy_ids: set, stage_keys: set, 
             if eid not in enemy_ids:
                 errors.append(f"[modes.abyss.pools.{role}] enemyId '{eid}' not found in enemies.json")
     sc = ab.get("scale") or {}
-    if not (_num_in(sc.get("start"), 0.5, 3.0) and _num_in(sc.get("perFloor"), 0.0, 0.2) and _num_in(sc.get("cap"), sc.get("start", 0), 5.0)):
-        errors.append("[modes.abyss.scale] needs start 0.5..3, perFloor 0..0.2 and a cap >= start")
+    for old_key in ("start", "perFloor", "cap"):
+        if old_key in sc:
+            errors.append(f"[modes.abyss.scale] '{old_key}' is gone: the floors follow the campaign (refStart, refEnd, floorsToEnd, beyondPerFloor, beyondCap, scaleMult)")
+    n_stages = len(stage_keys)
+    rs, re_ = sc.get("refStart"), sc.get("refEnd")
+    if not (isinstance(rs, int) and isinstance(re_, int) and 0 <= rs <= re_ < n_stages):
+        errors.append(f"[modes.abyss.scale] refStart and refEnd must be places in stages.json (0..{n_stages - 1}), refStart <= refEnd")
+    if not isinstance(sc.get("floorsToEnd"), int) or not 2 <= sc["floorsToEnd"] <= 200:
+        errors.append("[modes.abyss.scale] floorsToEnd must be an integer 2..200 (the floor that reaches refEnd)")
+    if not (_num_in(sc.get("beyondPerFloor"), 0.0, 0.2) and _num_in(sc.get("beyondCap"), 1.0, 6.0) and _num_in(sc.get("scaleMult"), 0.3, 3.0)):
+        errors.append("[modes.abyss.scale] needs beyondPerFloor 0..0.2, beyondCap 1..6 and scaleMult 0.3..3")
+    rm = sc.get("roleMult") or {}
+    if any(not _num_in(rm.get(r), 0.5, 3.0) for r in ROLES):
+        errors.append("[modes.abyss.scale.roleMult] needs NORMAL, ELITE and BOSS within 0.5..3")
     for role, steps in (ab.get("shields") or {}).items():
         floors = [s[0] for s in steps]
         if role not in ROLES or floors != sorted(floors) or not floors or floors[0] != 1:

@@ -15,7 +15,6 @@ const Responsive = preload("res://scenes/ui/ResponsiveLayout.gd")
 @onready var talents_view: TalentsTab = $TabContent/TalentsView
 @onready var popup_host: Control = $PopupHost
 @onready var settings_modal: PanelContainer = $SettingsModal
-@onready var iap_modal: PanelContainer = $IAPModal
 @onready var offline_chk: CheckButton = $SettingsModal/VBox/OfflineToggle
 
 var _active_tab: String = "HOME"
@@ -23,7 +22,7 @@ var _popups: Dictionary = {}
 
 
 func _ready() -> void:
-	HomeModals.setup(self, settings_modal, iap_modal)
+	HomeModals.setup(self, settings_modal)
 	_load_home_background()
 	_apply_responsive_layout()
 	if get_viewport() != null:
@@ -34,7 +33,6 @@ func _ready() -> void:
 	_refresh_all()
 	var bus: Node = _root_node("EventBus")
 	bus.connect("currencies_updated", func(_c: Dictionary) -> void: _refresh_currencies())
-	bus.connect("iap_purchase_succeeded", func(_pid: String) -> void: _refresh_all())
 
 
 func _apply_responsive_layout() -> void:
@@ -50,10 +48,8 @@ func _apply_responsive_layout() -> void:
 		c.offset_left = float(cm["left"])
 		c.offset_right = -float(cm["right"])
 	Responsive.center_modal(settings_modal, vp, 0.82, 840.0, 0.42, 740.0)
-	Responsive.center_modal(iap_modal, vp, 0.85, 880.0, 0.55, 960.0)
-	for m: Control in [settings_modal, iap_modal]:
-		m.offset_top = -1.0
-		m.offset_bottom = 1.0
+	settings_modal.offset_top = -1.0
+	settings_modal.offset_bottom = 1.0
 
 
 func _load_home_background() -> void:
@@ -66,25 +62,13 @@ func _load_home_background() -> void:
 
 func _connect_ui() -> void:
 	top_bar.settings_pressed.connect(HomeModals.open.bind(settings_modal))
+	top_bar.plus_pressed.connect(_open_boost)
 	$SettingsModal/VBox/CloseBtn.pressed.connect(HomeModals.close.bind(settings_modal))
-	$SettingsModal/VBox/RestoreBtn.pressed.connect(_on_restore_purchases)
 	offline_chk.toggled.connect(_on_offline_toggled)
 
 	home_view.daily_pressed.connect(_open_popup.bind("daily", "res://scenes/home/DailyLoginPopup.tscn"))
 	home_view.quests_pressed.connect(_open_popup.bind("quests", "res://scenes/home/QuestsPopup.tscn"))
-	home_view.ads_pressed.connect(_open_popup.bind("ads", "res://scenes/home/AdRewardsPopup.tscn"))
 	home_view.afk_pressed.connect(_open_popup.bind("afk", "res://scenes/home/AFKChestPopup.tscn"))
-	home_view.packs_pressed.connect(HomeModals.open.bind(iap_modal))
-	$IAPModal/VBox/CloseBtn.pressed.connect(HomeModals.close.bind(iap_modal))
-
-	for entry: Array in [
-		[$IAPModal/VBox/StarterPackBtn, "starter_pack_v1"],
-		[$IAPModal/VBox/NoAdsBtn, "no_ads"],
-		[$IAPModal/VBox/VipSkipBtn, "vip_skip_ads"],
-		[$IAPModal/VBox/ChapterPassBtn, "chapter_pass_ch1"],
-	]:
-		(entry[0] as Button).pressed.connect(_buy_iap.bind(str(entry[1])))
-
 	home_view.hero_step.connect(_cycle_unlocked_hero)
 	home_view.skills_pressed.connect(_open_skill_tree)
 	home_view.stage_step.connect(_shift_stage)
@@ -108,7 +92,8 @@ func _mount_child_scene(scene_path: String, host: Control) -> void:
 		return
 	var packed: PackedScene = load(scene_path)
 	if packed != null:
-		host.add_child(packed.instantiate() as Control)
+		var tab: Control = packed.instantiate() as Control
+		host.add_child(tab)
 
 
 func switch_tab(tab_name: String) -> void:
@@ -159,9 +144,9 @@ func _refresh_hero_and_stage() -> void:
 	var sm_data: Dictionary = _root_node("SaveManager").get("data")
 	var dm: Node = _root_node("DataManager")
 	var roster: Dictionary = sm_data.get("roster", {})
-	var hero_id: String = str(roster.get("selectedHeroId", "hero_hellfire_samurai"))
+	var hero_id: String = str(roster.get("selectedHeroId", SaveMigration.DEFAULT_HERO))
 	var hero: Dictionary = dm.call("get_hero", hero_id)
-	home_view.hero_name_lbl.text = str(hero.get("name", "Hero")).to_upper()
+	home_view.hero_name_lbl.text = Loc.up(str(hero.get("name", "Hero")))
 	home_view.hero_role_lbl.text = str(hero.get("archetype", ""))
 	home_view.hero_preview.setup_unit(hero_id, true, false)
 
@@ -170,21 +155,32 @@ func _refresh_hero_and_stage() -> void:
 	var st: int = int(prog.get("selectedStage", 1))
 	var stage_info: Dictionary = dm.call("get_stage", ch, st)
 	var n_cnt: int = (stage_info.get("nodes", []) as Array).size()
-	var n_tag: String = (" (%d nodes)" % n_cnt) if n_cnt > 0 else ""
-	home_view.set_stage("%d-%d  %s%s" % [ch, st, str(stage_info.get("name", "")), n_tag], bool(stage_info.get("isBoss", false)), str(stage_info.get("mutator", "NONE")),
+	var n_tag: String = (Loc.t(" (%d nodes)") % n_cnt) if n_cnt > 0 else ""
+	home_view.set_stage("%d-%d  %s%s" % [ch, st, Loc.t(str(stage_info.get("name", ""))), n_tag], bool(stage_info.get("isBoss", false)), str(stage_info.get("mutator", "NONE")),
 		CursedRun.mark(ch, st), CursedRun.available(ch, st))
+	var at: Dictionary = _stage_pos()   # the arrows lock at the first and at the last open stage
+	(home_view.find_child("PrevStageBtn", true, false) as Button).disabled = int(at["idx"]) <= 0
+	(home_view.find_child("NextStageBtn", true, false) as Button).disabled = int(at["idx"]) >= (at["list"] as Array).size() - 1
 
 
 func _refresh_badges() -> void:
 	var rs: Node = _root_node("RetentionSystem")
 	var dl: Dictionary = rs.call("get_daily_login_status")
 	home_view.daily_btn.dot.visible = bool(dl.get("canClaim", false))
-	var afk: Dictionary = rs.call("preview_afk_rewards")
-	home_view.afk_btn.set_sub_text("+%d" % int(afk.get("gold", 0)))
+	home_view.daily_btn.set_ready(bool(dl.get("canClaim", false)))   # secondary; the reward gold while a gift waits (like AFK)
+	home_view.set_afk(int((rs.call("preview_afk_rewards") as Dictionary).get("gold", 0)))
+
+
+## A "+" on the top bar: the watch-an-ad dialog of that currency (one dialog, kept for the next time).
+func _open_boost(currency: String) -> void:
+	if not _popups.has("boost"):
+		_popups["boost"] = AdBoostPopup.new()
+		popup_host.add_child(_popups["boost"] as Control)
+	(_popups["boost"] as AdBoostPopup).open_for(currency)
 
 
 func _open_skill_tree() -> void:
-	var hero_id: String = str(_root_node("SaveManager").get("data").get("roster", {}).get("selectedHeroId", "hero_hellfire_samurai"))
+	var hero_id: String = str(_root_node("SaveManager").get("data").get("roster", {}).get("selectedHeroId", SaveMigration.DEFAULT_HERO))
 	if not bool(_root_node("SkillTreeManager").call("has_tree", hero_id)):
 		return
 	var popup := SkillTreePopup.new()
@@ -195,10 +191,10 @@ func _open_skill_tree() -> void:
 func _cycle_unlocked_hero(dir: int = 1) -> void:
 	var sm: Node = _root_node("SaveManager")
 	var roster: Dictionary = sm.get("data").get("roster", {})
-	var unlocked: Array = roster.get("unlockedHeroes", ["hero_hellfire_samurai"])
+	var unlocked: Array = roster.get("unlockedHeroes", [SaveMigration.DEFAULT_HERO])
 	if unlocked.size() <= 1:
 		return
-	var cur: String = str(roster.get("selectedHeroId", "hero_hellfire_samurai"))
+	var cur: String = str(roster.get("selectedHeroId", SaveMigration.DEFAULT_HERO))
 	var idx: int = unlocked.find(cur)
 	roster["selectedHeroId"] = str(unlocked[posmod(idx + dir, unlocked.size())])
 	sm.get("data")["roster"] = roster
@@ -206,20 +202,28 @@ func _cycle_unlocked_hero(dir: int = 1) -> void:
 	_refresh_hero_and_stage()
 
 
-func _shift_stage(delta: int) -> void:
-	var sm: Node = _root_node("SaveManager"); var dm: Node = _root_node("DataManager")
-	var prog: Dictionary = sm.get("data").get("progression", {})
+## The open stages in order ("list": [{"ch", "st"}]) and where the selected one stands ("idx").
+func _stage_pos() -> Dictionary:
+	var prog: Dictionary = _root_node("SaveManager").get("data").get("progression", {})
 	var hi_ch: int = int(prog.get("highestChapter", 1)); var hi_st: int = int(prog.get("highestStage", 1))
 	var unlocked: Array[Dictionary] = []
 	var cur_idx: int = 0
-	for s: Dictionary in dm.call("get_all_stages"):
+	for s: Dictionary in _root_node("DataManager").call("get_all_stages"):
 		var sch: int = int(s.get("chapter", 1)); var sst: int = int(s.get("stage", 1))
 		if sch < hi_ch or (sch == hi_ch and sst <= hi_st):
 			if sch == int(prog.get("selectedChapter", 1)) and sst == int(prog.get("selectedStage", 1)):
 				cur_idx = unlocked.size()
 			unlocked.append({"ch": sch, "st": sst})
+	return {"list": unlocked, "idx": cur_idx}
+
+
+func _shift_stage(delta: int) -> void:
+	var sm: Node = _root_node("SaveManager")
+	var prog: Dictionary = sm.get("data").get("progression", {})
+	var at: Dictionary = _stage_pos()
+	var unlocked: Array = at["list"] as Array
 	if unlocked.is_empty(): return
-	var pick: Dictionary = unlocked[clampi(cur_idx + delta, 0, unlocked.size() - 1)]
+	var pick: Dictionary = unlocked[clampi(int(at["idx"]) + delta, 0, unlocked.size() - 1)] as Dictionary
 	prog["selectedChapter"] = int(pick["ch"]); prog["selectedStage"] = int(pick["st"])
 	sm.get("data")["progression"] = prog
 	sm.call("save_game")
@@ -258,22 +262,8 @@ func _train_talent_atk() -> void:
 	var sm: Node = _root_node("SaveManager")
 	if sm.call("spend_currency", "gold", 200):
 		var gear_cnt: int = _root_node("InventoryManager").call("get_inventory").size()
-		talents_view.set_status("Sharpened Blade Mastery! (%d gear owned)" % gear_cnt)
+		talents_view.set_status(Loc.t("Sharpened Blade Mastery! (%d gear owned)") % gear_cnt)
 		talents_view.refresh()
-
-
-func _buy_iap(product_id: String) -> void:
-	var mon: Node = _root_node("MonetizationManager")
-	if mon != null:
-		mon.call("purchase_iap", product_id)
-	else:
-		_root_node("EventBus").emit_signal("iap_purchase_succeeded", product_id)
-
-
-func _on_restore_purchases() -> void:
-	var mon: Node = _root_node("MonetizationManager")
-	if mon != null:
-		mon.call("restore_purchases")
 
 
 func _on_offline_toggled(toggled: bool) -> void:

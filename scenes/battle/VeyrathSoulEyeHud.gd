@@ -153,11 +153,11 @@ func _on_passive(kind: String, value: int) -> void:
 	match kind:
 		"souleye_heal_block":
 			_call("HEAL BLOCKED", HEAL_COL, 40)
-			_call("HEALING -%d%% %d TURNS" % [roundi(100.0 * (1.0 - _mult("HEAL_BLOCK", "healMult"))), value], HEAL_COL, 26, false, 46.0)
+			_call(Loc.t("HEALING -%d%% %d TURNS") % [roundi(100.0 * (1.0 - _mult("HEAL_BLOCK", "healMult"))), value], HEAL_COL, 26, false, 46.0)
 			VfxKit.flare(fx.get_parent(), chest, HEAL_COL, 150.0, 0.3)
 		"souleye_weaken":
 			_call("WEAKENED", WEAK_COL, 40)
-			_call("DAMAGE -%d%% %d TURNS" % [roundi(100.0 * (1.0 - _mult("WEAKEN", "dmgMult"))), value], WEAK_COL, 26, false, 46.0)
+			_call(Loc.t("DAMAGE -%d%% %d TURNS") % [roundi(100.0 * (1.0 - _mult("WEAKEN", "dmgMult"))), value], WEAK_COL, 26, false, 46.0)
 			VfxKit.flare(fx.get_parent(), chest, WEAK_COL, 150.0, 0.3)
 		"souleye_bind":
 			_call("BOUND: PARRY ONLY", BIND_COL, 40)
@@ -170,9 +170,9 @@ func _on_passive(kind: String, value: int) -> void:
 			fx.drain()
 			_call("SOUL DRAIN", VeyrathSoulEyeFx.VIOLET, 36, true, 30.0)
 		"souleye_weak_hit":
-			hud._spawn_floating_text("WEAKENED -%d%%" % value, hud.enemy_actor.position + Vector2(0.0, -230.0), WEAK_COL, 30)
+			hud._spawn_floating_text(Loc.t("WEAKENED -%d%%") % value, hud.enemy_actor.position + Vector2(0.0, -230.0), WEAK_COL, 30)
 		"souleye_heal_cut":
-			_call("HEAL BLOCKED -%d" % value, HEAL_COL, 32, false, 80.0)
+			_call(Loc.t("HEAL BLOCKED -%d") % value, HEAL_COL, 32, false, 80.0)
 	_poll = 0.0
 
 
@@ -192,9 +192,9 @@ func _process(delta: float) -> void:
 	var chips: Array = []
 	var hb: int = VeyrathSoulEye.turns(fsm, VeyrathSoulEye.HEAL_BLOCK)
 	var wk: int = VeyrathSoulEye.turns(fsm, VeyrathSoulEye.WEAKEN)
-	if hb > 0: chips.append(["heal", "HEAL BLOCK %d" % hb, HEAL_COL])
-	if wk > 0: chips.append(["weak", "WEAK %d" % wk, WEAK_COL])
-	if VeyrathSoulEye.bound(fsm): chips.append(["bind", "BOUND", BIND_COL])
+	if hb > 0: chips.append(["heal", Loc.t("HEAL BLOCK %d") % hb, HEAL_COL])
+	if wk > 0: chips.append(["weak", Loc.t("WEAK %d") % wk, WEAK_COL])
+	if VeyrathSoulEye.bound(fsm): chips.append(["bind", Loc.t("BOUND"), BIND_COL])
 	if fsm.player_hp <= 0: chips = []
 	if str(chips) != str(_row.chips):
 		_row.chips = chips

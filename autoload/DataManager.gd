@@ -17,6 +17,7 @@ var _relics_raw: Dictionary = {}
 var _relics: Dictionary = {}
 var _relic_order: Array[String] = []
 var _modes_raw: Dictionary = {}
+var _economy_raw: Dictionary = {}
 var _skill_id_by_name: Dictionary = {}
 
 var _hero_order: Array[String] = []
@@ -49,6 +50,7 @@ func reload_all() -> void:
 	_relics_raw = _read_json_dict(DATA_DIR + "relics.json")
 	_load_indexed("relics.json", "relics", _relics, _relic_order)
 	_modes_raw = _read_json_dict(DATA_DIR + "modes.json")
+	_economy_raw = _read_json_dict(DATA_DIR + "economy.json")
 	_skill_id_by_name.clear()
 	for sid: String in _skills:
 		_skill_id_by_name[str((_skills[sid] as Dictionary).get("name", ""))] = sid
@@ -181,10 +183,22 @@ func get_expedition_contracts() -> Array:
 	return _expedition_raw.get("contracts", [])
 
 
+## The numbers of the Ashen Crossroads and the pre-boss sanctuary (expedition.json `crossroads`): heals, AP, the altar's cost, the merchant's price.
+func get_expedition_crossroads() -> Dictionary:
+	_ensure_loaded()
+	return _expedition_raw.get("crossroads", {})
+
+
 ## Heroes taken out of the game (heroes.json `retiredHeroes`): `id`, optional `refund` {currency: amount}.
 func get_retired_heroes() -> Array:
 	_ensure_loaded()
 	return (_read_json_dict(DATA_DIR + "heroes.json").get("retiredHeroes", []) as Array)
+
+
+## Heroes shown as locked placeholders in the hero lists (heroes.json `comingSoon`: id, rank, name); they are not playable.
+func get_coming_soon_heroes() -> Array:
+	_ensure_loaded()
+	return (_read_json_dict(DATA_DIR + "heroes.json").get("comingSoon", []) as Array)
 
 
 ## Relics (data/relics.json): the whole file (slots, costs, drops) and one Relic by id, or all of them in file order.
@@ -210,6 +224,10 @@ func get_all_relics() -> Array[Dictionary]:
 func get_modes_config() -> Dictionary:
 	_ensure_loaded()
 	return _modes_raw
+
+
+## The economy numbers (data/economy.json): start wallet, AFK, Daily Login, ad offers, upgrade cost, stage-run constants; read them through `Economy`.
+func get_economy() -> Dictionary: _ensure_loaded(); return _economy_raw
 
 
 ## A stage mutator's run effect (bonuses and triggers, see RunEffects), or {} for NONE or an unknown id.

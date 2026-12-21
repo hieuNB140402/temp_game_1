@@ -1,14 +1,22 @@
 class_name HudLayout
 extends RefCounted
-## Symmetric battle HUD for every portrait-ish aspect ratio. Everything is laid out about the viewport's vertical centre line: the hero card and the enemy card are the same size
-## on either side of the pause button, the banner is centred, and the bottom panel's content has equal margins. On a wide viewport (a tablet) the HUD keeps 1080 units of width instead of stretching.
+## The battle HUD as in the owner's mock-up (2026-12-21), for every portrait-ish aspect ratio: a dark band across the top with
+## the run's chip on the left, the bag's chips on the right and the pause button in the corner; under it the two sides (name,
+## HP bar, status row), the same size and mirrored about the vertical centre line; the turn banner under them. The bottom
+## panel: "AP n/m" and the crystals, a rule, then the skills (the basic attack across the width, the rest two by two) and
+## SKIP TURN at the bottom right. On a wide viewport (a tablet) the HUD keeps 1080 units of width instead of stretching.
 
 const MAX_W: float = 1080.0
-const MARGIN: float = 24.0
+const MARGIN: float = 36.0
+const TOP_H: float = 128.0     # the top band, under the safe-area inset
+const CHIP_H: float = 64.0
 const PAUSE_SIZE: float = 96.0
-const GAP: float = 120.0       # the pause button and 12 units either side
-const CARD_H: float = 252.0
-const STRIP_H: float = 56.0    # the expedition strip (node, role, blessings) between the cards and the banner
+const GAP: float = 34.0        # between the hero's side and the enemy's
+const CARD_H: float = 196.0
+const AP_TOP: float = 80.0     # the AP row, from the bottom panel's top
+const AP_H: float = 64.0
+const DECK_TOP: float = 184.0
+const DECK_BOTTOM: float = 40.0
 
 
 ## The content column: symmetric about the centre line, clear of a side cutout on either side, at most MAX_W wide.
@@ -19,7 +27,26 @@ static func content_width(vp: Vector2, safe: Dictionary) -> float:
 static func apply(hud: CanvasLayer, vp: Vector2, safe: Dictionary) -> void:
 	var cw: float = content_width(vp, safe)
 	var cx: float = vp.x * 0.5
-	var top: float = MARGIN + float(safe["top"])
+	var pad: float = (vp.x - cw) * 0.5
+	var band_top: float = float(safe["top"])
+	_band(hud, band_top + TOP_H)
+	var pause: PauseMenu = hud.get_node_or_null("PauseMenu") as PauseMenu
+	var pause_x: float = cx + cw * 0.5 - MARGIN - PAUSE_SIZE
+	if pause != null:
+		if not pause.button.has_meta(&"chamfer"):
+			pause.button.set_meta(&"chamfer", true)
+			HudChrome.states(pause.button, "btn")
+		pause.place(vp, Vector2(pause_x, band_top + (TOP_H - PAUSE_SIZE) * 0.5), PAUSE_SIZE)
+	var strip: Control = hud.find_child("ExpeditionStrip", true, false) as Control
+	if strip != null:
+		strip.anchor_left = 0.0
+		strip.anchor_right = 0.0
+		strip.offset_left = pad + MARGIN
+		strip.offset_right = pause_x - 14.0
+		strip.offset_top = band_top + (TOP_H - CHIP_H) * 0.5
+		strip.offset_bottom = strip.offset_top + CHIP_H
+		fit_run_chip(strip)
+	var top: float = band_top + TOP_H + 20.0
 	var card_w: float = (cw - 2.0 * MARGIN - GAP) * 0.5
 	var bars: Control = hud.get_node_or_null("TopBars") as Control
 	if bars != null:
@@ -29,36 +56,45 @@ static func apply(hud: CanvasLayer, vp: Vector2, safe: Dictionary) -> void:
 		bars.offset_bottom = top + CARD_H + 8.0
 		_card(bars.get_node_or_null("HeroCard") as Control, cx - GAP * 0.5 - card_w, card_w, top)
 		_card(bars.get_node_or_null("EnemyCard") as Control, cx + GAP * 0.5, card_w, top)
-	var pause: PauseMenu = hud.get_node_or_null("PauseMenu") as PauseMenu
-	if pause != null:
-		pause.place(vp, Vector2(cx - PAUSE_SIZE * 0.5, top + 14.0), PAUSE_SIZE)
-	var below: float = top + CARD_H + 10.0
-	var strip: Control = hud.find_child("ExpeditionStrip", true, false) as Control
-	if strip != null:
-		if not strip.has_meta(&"relayout"):   # the strip shows and hides with the run: move the banner with it
-			strip.set_meta(&"relayout", true)
-			strip.visibility_changed.connect(func() -> void: apply(hud, vp, safe))
-		var sw: float = minf(cw * 0.78, 820.0)
-		strip.anchor_left = 0.5
-		strip.anchor_right = 0.5
-		strip.offset_left = -sw * 0.5
-		strip.offset_right = sw * 0.5
-		strip.offset_top = below
-		strip.offset_bottom = below + STRIP_H
-		if strip.visible:
-			below += STRIP_H + 6.0
 	var banner: Control = hud.get_node_or_null("StateBannerBg") as Control
 	if banner != null:
 		var bw: float = minf(cw * 0.78, 820.0)
+		var below: float = top + CARD_H + 6.0
 		banner.offset_left = -bw * 0.5
 		banner.offset_right = bw * 0.5
-		banner.offset_top = below + 4.0
-		banner.offset_bottom = below + 66.0
+		banner.offset_top = below
+		banner.offset_bottom = below + 62.0
 		banner.pivot_offset = Vector2(bw * 0.5, 31.0)
-	var pad: float = (vp.x - cw) * 0.5
-	var bottom: float = float(safe["bottom"])
-	_inset(hud.get_node_or_null("BottomPanel/StoneInnerFrame") as Control, 24.0, -24.0 - bottom)   # full bleed; content stays in the column
-	_inset(hud.get_node_or_null("BottomPanel/PlayerDecisionBox") as Control, pad + 48.0, -44.0 - bottom)
+	_panel(hud, vp, pad, cw, float(safe["bottom"]))
+
+
+## The bottom panel: the frame full bleed, its content in the column.
+static func _panel(hud: CanvasLayer, vp: Vector2, pad: float, cw: float, bottom: float) -> void:
+	var frame: Control = hud.get_node_or_null("BottomPanel/StoneInnerFrame") as Control
+	if frame != null:
+		frame.offset_left = 24.0
+		frame.offset_right = -24.0
+		frame.offset_top = 20.0
+		frame.offset_bottom = -24.0 - bottom
+	var ap: Control = hud.get_node_or_null("BottomPanel/ApRow") as Control
+	if ap != null:
+		_span(ap, pad + 56.0, AP_TOP, AP_TOP + AP_H)
+	var panel: Control = hud.get_node_or_null("BottomPanel") as Control
+	var rule: Control = hud.get_node_or_null("BottomPanel/ApRule") as Control
+	if rule == null and panel != null:
+		rule = HudChrome.Rule.new()
+		rule.name = "ApRule"
+		panel.add_child(rule)
+		panel.move_child(rule, ap.get_index() + 1 if ap != null else 0)
+	if rule != null:
+		_span(rule, pad + 44.0, AP_TOP + AP_H + 16.0, AP_TOP + AP_H + 20.0)
+	var deck: Control = hud.get_node_or_null("BottomPanel/PlayerDecisionBox") as Control
+	if deck != null:
+		_span(deck, pad + 52.0, DECK_TOP, 0.0)
+		deck.anchor_bottom = 1.0
+		deck.offset_bottom = -DECK_BOTTOM - bottom
+		var panel_h: float = vp.y * 0.45
+		SkillDeck.fit(deck as VBoxContainer, panel_h - DECK_TOP - DECK_BOTTOM - bottom)
 	for path: String in ["BottomPanel/DefenseButtons", "BottomPanel/ActionHintLabel"]:
 		var c: Control = hud.get_node_or_null(path) as Control
 		if c != null:
@@ -66,6 +102,62 @@ static func apply(hud: CanvasLayer, vp: Vector2, safe: Dictionary) -> void:
 			c.anchor_right = 1.0
 			c.offset_left = pad + cw * 0.05
 			c.offset_right = -(pad + cw * 0.05)
+	var dfn: Control = hud.get_node_or_null("BottomPanel/DefenseButtons") as Control
+	if dfn != null:
+		dfn.anchor_top = 0.0
+		dfn.anchor_bottom = 1.0
+		dfn.offset_top = DECK_TOP + 14.0
+		dfn.offset_bottom = -110.0 - bottom
+
+
+## A control spanning the column (left / right `side` in from the edges), from `top` to `bot` below the parent's top.
+static func _span(c: Control, side: float, top: float, bot: float) -> void:
+	c.anchor_left = 0.0
+	c.anchor_right = 1.0
+	c.anchor_top = 0.0
+	c.anchor_bottom = 0.0
+	c.offset_left = side
+	c.offset_right = -side
+	c.offset_top = top
+	c.offset_bottom = bot
+
+
+static func _band(hud: CanvasLayer, h: float) -> void:
+	var band: Control = hud.get_node_or_null("TopBand") as Control
+	if band == null:
+		band = HudChrome.Band.new()
+		band.name = "TopBand"
+		hud.add_child(band)
+		hud.move_child(band, 0)
+	band.anchor_left = 0.0
+	band.anchor_right = 1.0
+	band.offset_left = 0.0
+	band.offset_right = 0.0
+	band.offset_top = 0.0
+	band.offset_bottom = h
+
+
+## The run chip as wide as its text, but never past the bag's chips (a long line, a mutator or a curse, ends in "...").
+static func fit_run_chip(strip: Control) -> void:
+	var lbl: Label = strip.find_child("RunText", true, false) as Label
+	var row: HBoxContainer = strip.get_node_or_null("Row") as HBoxContainer
+	if lbl == null or row == null:
+		return
+	var sep: float = float(row.get_theme_constant("separation"))
+	var others: float = 0.0
+	for c: Node in row.get_children():
+		var cc: Control = c as Control
+		if cc != null and cc.visible and cc.name != &"RunChip":
+			others += cc.get_combined_minimum_size().x + sep
+	var chip_rest: float = 36.0 + 40.0 + 10.0
+	var fl: Control = (lbl.get_parent() as Node).get_child(1) as Control
+	if fl != null and fl.visible:
+		chip_rest += fl.get_combined_minimum_size().x + 10.0
+	var room: float = (strip.offset_right - strip.offset_left) - others - chip_rest
+	var f: Font = lbl.get_theme_font("font")
+	var fs: int = lbl.get_theme_font_size("font_size")
+	var want: float = f.get_string_size(lbl.tr(lbl.text), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 4.0
+	lbl.custom_minimum_size.x = clampf(want, 24.0, maxf(24.0, room))
 
 
 static func _card(card: Control, left: float, width: float, top: float) -> void:
@@ -79,11 +171,3 @@ static func _card(card: Control, left: float, width: float, top: float) -> void:
 	card.offset_top = top
 	card.offset_bottom = top + CARD_H
 	card.custom_minimum_size = Vector2(0.0, CARD_H)
-
-
-static func _inset(c: Control, side: float, bottom: float) -> void:
-	if c == null:
-		return
-	c.offset_left = side
-	c.offset_right = -side
-	c.offset_bottom = bottom

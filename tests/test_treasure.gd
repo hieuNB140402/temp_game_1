@@ -16,6 +16,10 @@ func chk(name: String, cond: bool) -> void:
 	else: bad += 1; print("FAIL ", name)
 
 
+## A merchant's price at the tier's loot: the table's price times it times the modes' gold multiplier, in fives, never below 1.
+func shop_price(base: float, loot: float) -> int: return maxi(1, roundi(base * loot * ModePay.mult("gold") / 5.0) * 5)
+
+
 func fresh_save(cleared_to: int = 10) -> void:
 	sm.reset_save()
 	sm.data["roster"]["selectedHeroId"] = "hero_hellfire_samurai"
@@ -28,7 +32,7 @@ func _initialize() -> void:
 	sm = root.get_node("SaveManager"); dm = root.get_node("DataManager"); em = root.get_node("ExpeditionManager")
 	sm.save_path = "user://test_treasure_tmp.dat"
 	GameClock.tz_override = 420
-	test_clock(); test_map(); test_today(); test_nodes(); test_loot(); await test_trap_fsm(); test_run(); await test_events(); await test_screens()
+	test_clock(); test_map(); test_today(); test_nodes(); test_scales(); test_loot(); await test_trap_fsm(); test_run(); await test_events(); await test_screens()
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://test_treasure_tmp.dat"))
 	print("TREASURETEST pass=%d fail=%d" % [ok, bad])
 	quit(1 if bad > 0 else 0)
@@ -116,10 +120,23 @@ func test_nodes() -> void:
 	tr.goto(first)
 	chk("stepping on a node: it is pending, no way on until it is done", tr.pending() == first and tr.choices().is_empty() and tr.visited(first))
 	var b: Dictionary = tr.battle_cfg(tr.node(first))
-	chk("row 1 is a battle from tier 2's pool at its scale", str(b["role"]) == "NORMAL" and (tr.tdef()["pools"]["NORMAL"] as Array).has(b["enemyId"]) and is_equal_approx(float(b["statScale"]), 1.6))
+	var n110: Dictionary = ModeScale.role_node((dm.call("get_all_stages") as Array)[9] as Dictionary, "NORMAL")   # tier 2's reference stage is 1-10
+	chk("row 1 is a battle from tier 2's pool at its scale (1-10's normal node times 0.85, HP and attack)", str(b["role"]) == "NORMAL" and (tr.tdef()["pools"]["NORMAL"] as Array).has(b["enemyId"]) and is_equal_approx(float(b["hpScale"]), snappedf(float(n110["hpScale"]) * 0.85, 0.01)) and is_equal_approx(float(b["atkScale"]), snappedf(float(n110["atkScale"]) * 0.85, 0.01)))
 	chk("the same node always holds the same foe", str(tr.battle_cfg(tr.node(first))) == str(b))
 	var boss: Dictionary = tr.battle_cfg({"id": "8:0", "type": "BOSS"})
-	chk("the boss: BOSS role, tier 2's keeper, shields", str(boss["role"]) == "BOSS" and str(boss["enemyId"]) in ["enemy_cathedral_warden", "enemy_veyrath"] and int(boss["shieldLayers"]) == 2)
+	chk("the boss: BOSS role, tier 2's keeper (Veyrath), shields", str(boss["role"]) == "BOSS" and str(boss["enemyId"]) == "enemy_veyrath" and int(boss["shieldLayers"]) == 2)
+	var tiers: Array = (TreasureRun.cfg()["tiers"] as Array)
+	var kept: PackedStringArray = ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_malvok", "enemy_vaelor", "enemy_veyrath"]
+	var b_only: bool = true; var a_only: bool = true; var no_gone: bool = true; var gear_ok: bool = true
+	for t: Variant in tiers:
+		var pl: Dictionary = (t as Dictionary)["pools"] as Dictionary
+		b_only = b_only and (pl["NORMAL"] as Array) == ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman"]
+		a_only = a_only and (pl["ELITE"] as Array) == ["enemy_malvok", "enemy_vaelor"]
+		for role: String in pl: for eid: Variant in pl[role] as Array: no_gone = no_gone and kept.has(str(eid))
+		for g: Variant in (t as Dictionary)["gear"] as Array: gear_ok = gear_ok and str(g) in ["eq_oathbreaker_blade", "eq_crypt_plate", "eq_blood_loop", "eq_void_bell"]
+	chk("every tier's pools: the three B enemies, Malvok or Vaelor as Elite, no removed enemy", tiers.size() == 3 and b_only and a_only and no_gone)
+	chk("the tier bosses: Malvok or Vaelor at tier 1, Veyrath alone at tiers 2 and 3", ((tiers[0] as Dictionary)["pools"]["BOSS"] as Array) == ["enemy_malvok", "enemy_vaelor"] and ((tiers[1] as Dictionary)["pools"]["BOSS"] as Array) == ["enemy_veyrath"] and ((tiers[2] as Dictionary)["pools"]["BOSS"] as Array) == ["enemy_veyrath"])
+	chk("the tiers' gear is rank S at most (the S items, no repeat)", gear_ok)
 	var trap: Dictionary = tr.trap_cfg({"id": "3:1", "type": "TRAP"})
 	var e: Dictionary = dm.call("get_enemy", "trap_gauntlet")
 	var hits: Array = ((e["attacks"] as Array)[0] as Dictionary)["hits"] as Array
@@ -130,11 +147,40 @@ func test_nodes() -> void:
 	TreasureRun.store()["run"] = {}
 
 
+## A tier's foes are the campaign nodes of the tier's reference stage (data `refStage`: 1-5, 1-10, 2-5) times its `scaleMult` per role.
+func test_scales() -> void:
+	var all: Array = dm.call("get_all_stages") as Array
+	var tiers: Array = TreasureRun.cfg()["tiers"] as Array
+	var refs: Array[String] = ["1:5", "1:10", "2:5"]
+	var good: bool = true; var mean_ok: bool = true; var bosses: bool = true
+	chk("3 tiers with their reference stage and no old statScale", tiers.size() == 3 and tiers.all(func(t: Variant) -> bool: return not (t as Dictionary).has("statScale")) and refs == [str((tiers[0] as Dictionary)["refStage"]), str((tiers[1] as Dictionary)["refStage"]), str((tiers[2] as Dictionary)["refStage"])])
+	for t: int in range(1, tiers.size() + 1):
+		var st: Dictionary = all[ModeScale.stage_index(refs[t - 1])] as Dictionary
+		var mm: Dictionary = (tiers[t - 1] as Dictionary)["scaleMult"] as Dictionary
+		for role: String in ["NORMAL", "ELITE", "BOSS"]:
+			var nd: Dictionary = ModeScale.role_node(st, role)
+			var sc: Dictionary = TreasureRun.scales(t, role, "enemy_veyrath" if role == "BOSS" and t > 1 else ("enemy_malvok" if role != "NORMAL" else "enemy_gargoyle"))
+			if not (is_equal_approx(float(sc["hpScale"]), snappedf(float(nd["hpScale"]) * float(mm[role]), 0.01)) and is_equal_approx(float(sc["atkScale"]), snappedf(float(nd["atkScale"]) * float(mm[role]), 0.01))): good = false
+			if absf(float(sc["statScale"]) - sqrt(float(sc["hpScale"]) * float(sc["atkScale"]))) > 0.02 * float(sc["statScale"]): mean_ok = false
+		var boss_node: Dictionary = ModeScale.role_node(st, "BOSS")
+		bosses = bosses and EnemyPool.fields(boss_node, "enemy_veyrath" if t > 1 else "enemy_malvok")
+	chk("every tier and role: the campaign node at the tier's reference stage times scaleMult (HP and attack)", good)
+	chk("... statScale is the mean of the two", mean_ok)
+	chk("the tier bosses stand as 1-5's Malvok finale, 1-10's and 2-5's Veyrath", bosses)
+	chk("normal foes are lighter than their node (0.85), elites and bosses as they are", is_equal_approx(float(TreasureRun.scales(2, "NORMAL")["hpScale"]) / float(ModeScale.role_node(all[9] as Dictionary, "NORMAL")["hpScale"]), 0.85) and is_equal_approx(float(TreasureRun.scales(2, "ELITE", "enemy_malvok")["hpScale"]), float(ModeScale.role_node(all[9] as Dictionary, "ELITE")["hpScale"])))
+	var tr: TreasureRun = TreasureRun.begin(3, 41)
+	var bc: Dictionary = tr.battle_cfg({"id": "8:0", "type": "BOSS"})
+	var sc3: Dictionary = TreasureRun.scales(3, "BOSS", "enemy_veyrath")
+	chk("a tier 3 boss node carries hpScale and atkScale (the fight reads them)", is_equal_approx(float(bc["hpScale"]), float(sc3["hpScale"])) and is_equal_approx(float(bc["atkScale"]), float(sc3["atkScale"])) and is_equal_approx(float(bc["statScale"]), float(sc3["statScale"])))
+	TreasureRun.store()["run"] = {}
+
+
 func test_loot() -> void:
 	fresh_save(10)
 	var tr: TreasureRun = TreasureRun.begin(1, 31)
 	var a: Dictionary = tr.roll_loot("BATTLE", "1:0")
-	chk("the same node rolls the same loot", str(a) == str(tr.roll_loot("BATTLE", "1:0")) and int(a["gold"]) >= 70 and int(a["gold"]) <= 100)
+	var bt: Array = ((TreasureRun.cfg()["loot"] as Dictionary)["BATTLE"] as Dictionary)["gold"] as Array
+	chk("the same node rolls the same loot, the table's gold [70, 100] times the payout multiplier", str(a) == str(tr.roll_loot("BATTLE", "1:0")) and int(a["gold"]) >= ModePay.amount("gold", float(bt[0])) and int(a["gold"]) <= ModePay.amount("gold", float(bt[1])))
 	var dbl: Dictionary = tr.roll_loot("BATTLE", "1:0", 2.0)
 	chk("a cursed chest's mult doubles it", int(dbl["gold"]) == roundi(float(int(a["gold"]) * 2)) or absi(int(dbl["gold"]) - 2 * int(a["gold"])) <= 1)
 	tr.run["tier"] = 2
@@ -226,11 +272,28 @@ func test_events() -> void:
 	TreasureEvents.open_chest(ov, tr, cursed_id, c)
 	chk("broken chains: the Curse taken, double loot", (tr.run["curses"] as Array).has(c["id"]) and int(tr.bag()["gold"]) > int(plain["gold"]) * 2 - 2)
 	var stock: Array[Dictionary] = TreasureEvents.stock(tr)
-	chk("the merchant at tier 2: no Relic, prices by the tier", stock.size() == 3 and int(stock[0]["cost"]) == 190)
-	tr.bag()["gold"] = 200; em.set("persistent_hp", 100)
+	var loot2: float = float(tr.tdef()["loot"])
+	var wares: Array = TreasureRun.cfg()["merchant"] as Array
+	var prices_ok: bool = true
+	for k: int in range(stock.size()): if int(stock[k]["cost"]) != shop_price(float((wares[k] as Dictionary)["price"]), loot2): prices_ok = false
+	chk("the merchant at tier 2: no Relic, prices by the tier and by the modes' gold multiplier (in fives)", stock.size() == 3 and prices_ok)
+	var d0: int = int(stock[0]["cost"])
+	tr.bag()["gold"] = d0 + 10; em.set("persistent_hp", 100)
 	var mx: int = int(ov._current_hero_stats()["maxHp"])
-	chk("a draught bought: healed 40%, the gold spent, sold out", TreasureEvents.buy(ov, tr, "4:0", stock[0]) and int(em.get("persistent_hp")) == mini(mx, 100 + ceili(mx * 0.4)) and int(tr.bag()["gold"]) == 10 and (tr.run["done"] as Array).has("4:0|heal"))
+	chk("a draught bought: healed 40%, the gold spent (the price shown), sold out", TreasureEvents.buy(ov, tr, "4:0", stock[0]) and int(em.get("persistent_hp")) == mini(mx, 100 + ceili(mx * 0.4)) and int(tr.bag()["gold"]) == 10 and (tr.run["done"] as Array).has("4:0|heal"))
 	chk("not enough gold: nothing", not TreasureEvents.buy(ov, tr, "4:0", stock[1]))
+	var eco: Dictionary = dm.call("get_economy") as Dictionary
+	var had: bool = eco.has("modeRewards"); var kept: Dictionary = (eco["modeRewards"] as Dictionary).duplicate() if had else {}
+	var t1: TreasureRun = TreasureRun.begin(1, 93)   # tier 1: loot x1.0, so the price is the data price times the multiplier
+	var data_price: float = float((wares[0] as Dictionary)["price"])
+	eco["modeRewards"] = {"goldMult": 2.0, "stonesMult": 1.0, "gemsMult": 1.0}
+	var dear: int = int(TreasureEvents.stock(t1)[0]["cost"])
+	t1.bag()["gold"] = dear; var paid_x2: bool = TreasureEvents.buy(ov, t1, "4:2", TreasureEvents.stock(t1)[0]) and int(t1.bag()["gold"]) == 0
+	eco.erase("modeRewards")
+	var plain_price: int = int(TreasureEvents.stock(t1)[0]["cost"])
+	if had: eco["modeRewards"] = kept
+	chk("the merchant: x2 on gold doubles a price and that price is paid; no block is the data price", dear == int(data_price) * 2 and paid_x2 and plain_price == int(data_price))
+	TreasureRun.store()["run"] = tr.run
 	tr.run["tier"] = 3
 	chk("tier 3 sells a Relic", TreasureEvents.stock(tr).size() == 4)
 	tr.run["tier"] = 2

@@ -82,20 +82,20 @@ func is_skill_unlocked(hero_id: String, skill_id: String) -> bool:
 func can_unlock(hero_id: String, node_id: String) -> Dictionary:
 	var node: Dictionary = get_node_def(hero_id, node_id)
 	if node.is_empty():
-		return {"ok": false, "reason": "Unknown skill"}
+		return {"ok": false, "reason": Loc.t("Unknown skill")}
 	if is_unlocked(hero_id, node_id):
-		return {"ok": false, "reason": "Already unlocked"}
+		return {"ok": false, "reason": Loc.t("Already unlocked")}
 	for req: Variant in node.get("requires", []):
 		if not is_unlocked(hero_id, str(req)):
 			var rn: Dictionary = get_node_def(hero_id, str(req))
 			var sk: Dictionary = _dm().call("get_skill", str(rn.get("skillId", "")))
-			return {"ok": false, "reason": "Requires %s" % str(sk.get("name", req))}
+			return {"ok": false, "reason": Loc.t("Requires %s") % Loc.t(str(sk.get("name", req)))}
 	var cost: Dictionary = node.get("cost", {})
 	var sm: Node = _sm()
 	if int(sm.call("get_currency", EMBER_KEY)) < int(cost.get(EMBER_KEY, 0)):
-		return {"ok": false, "reason": "Not enough Hell Ember"}
+		return {"ok": false, "reason": Loc.t("Not enough Hell Ember")}
 	if int(sm.call("get_currency", "gold")) < int(cost.get("gold", 0)):
-		return {"ok": false, "reason": "Not enough Gold"}
+		return {"ok": false, "reason": Loc.t("Not enough Gold")}
 	return {"ok": true, "reason": ""}
 
 

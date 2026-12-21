@@ -111,4 +111,4 @@ func _on_passive(kind: String, value: int) -> void:
 	if kind != "roar_ring": return
 	var need: int = VaelorRoar.needed(fsm.active_attack)
 	if value < need:   # the third one says DAZED itself (VeyrathRendHud)
-		hud._spawn_floating_text("ROAR %d/%d" % [value, need], hud.hero_actor.position + Vector2(10.0, -330.0), CALL, 34)
+		hud._spawn_floating_text(Loc.t("ROAR %d/%d") % [value, need], hud.hero_actor.position + Vector2(10.0, -330.0), CALL, 34)

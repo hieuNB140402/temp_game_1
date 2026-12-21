@@ -1,21 +1,28 @@
 class_name SkillDeck
 extends RefCounted
-## The skill area of the battle screen: a header ("SELECT TECHNIQUE" and a separate SKIP TURN button) and a two-column
-## grid of compact skill buttons (name + AP cost chip). Tap casts; holding a skill for HOLD_SEC shows its details
-## instead (the card closes on release and that press casts nothing).
+## The skill area of the battle screen (the owner's mock-up, 2026-12-21): the basic attack across the width with its ember
+## edge, the other skills two by two (icon, name, a cost chip with the AP diamond), a rule and SKIP TURN at the bottom right.
+## Tap casts; holding a skill for HOLD_SEC shows its details instead (the card closes on release and that press casts nothing).
 
 const HOLD_SEC: float = 0.35
+const ROW_H: float = 104.0     # a skill row at 1920 high; shorter screens shrink it (fit), never under ROW_MIN
+const BASIC_H: float = 96.0
+const ROW_MIN: float = 96.0
+const V_GAP: float = 20.0
+const FOOTER_H: float = 130.0  # the rule and SKIP TURN under the skills
 
 
 static func rebuild(decision_box: VBoxContainer, box: VBoxContainer, dm: Node, hero_data: Dictionary, stats: Dictionary, on_pick: Callable, on_skip: Callable) -> Dictionary:
-	_header(decision_box, on_skip)
+	_footer(decision_box, on_skip)
 	for child: Node in box.get_children():
+		box.remove_child(child)   # now, so the new grid takes the name "Grid"
 		child.queue_free()
+	box.add_theme_constant_override("separation", int(V_GAP))
 	var grid := GridContainer.new()
+	grid.name = "Grid"
 	grid.columns = 2
-	grid.add_theme_constant_override("h_separation", 16)
-	grid.add_theme_constant_override("v_separation", 14)
-	box.add_child(grid)
+	grid.add_theme_constant_override("h_separation", 20)
+	grid.add_theme_constant_override("v_separation", int(V_GAP))
 	var ids: Array[String] = [str(hero_data.get("basicAttackId", ""))]
 	for sid: Variant in hero_data.get("skillIds", []):
 		ids.append(str(sid))
@@ -26,7 +33,8 @@ static func rebuild(decision_box: VBoxContainer, box: VBoxContainer, dm: Node, h
 		if sk.is_empty():
 			continue
 		var cost: int = int(sk.get("apCost", 0))
-		var btn: Button = _skill_button(sk, cost, ids.size() <= 4)
+		var basic: bool = sid == ids[0]
+		var btn: Button = _skill_button(sk, cost, basic)
 		btn.pressed.connect(func() -> void:
 			if bool(btn.get_meta(&"long", false)):
 				btn.set_meta(&"long", false)   # the hold showed the details: this release casts nothing
@@ -49,9 +57,32 @@ static func rebuild(decision_box: VBoxContainer, box: VBoxContainer, dm: Node, h
 			SkillDetail.hide_from(btn))
 		if str(sk.get("type", "")) != "BASIC":
 			UiLive.shine(btn, randf_range(0.0, 3.0))
-		grid.add_child(btn)
+		if basic:
+			box.add_child(btn)
+		else:
+			grid.add_child(btn)
 		btn_map[sid] = {"btn": btn, "cost": cost, "skill": sk, "stats": stats}
+	box.add_child(grid)
+	fit(decision_box, float(decision_box.get_meta(&"deck_h", 0.0)))
 	return btn_map
+
+
+## Row heights for the room the skill area has (`avail`, the decision box's height): the 1920-high sizes when they fit,
+## shorter rows on a short screen.
+static func fit(decision_box: VBoxContainer, avail: float) -> void:
+	decision_box.set_meta(&"deck_h", avail)
+	var box: VBoxContainer = decision_box.get_node_or_null("SkillButtons") as VBoxContainer
+	if box == null or avail <= 0.0:
+		return
+	var grid: GridContainer = box.get_node_or_null("Grid") as GridContainer
+	var rows: int = ceili(float(grid.get_child_count()) / 2.0) if grid != null else 0
+	var room: float = avail - FOOTER_H - float(rows) * V_GAP
+	var k: float = clampf(room / (BASIC_H + float(rows) * ROW_H), ROW_MIN / ROW_H, 1.0)
+	for c: Node in box.get_children():
+		if c is Button: (c as Button).custom_minimum_size.y = roundf(BASIC_H * k)
+	if grid != null:
+		for c: Node in grid.get_children():
+			(c as Control).custom_minimum_size.y = roundf(ROW_H * k)
 
 
 ## Dims what the current AP cannot pay (still holdable, so its details can be read) and re-prices skills a hero
@@ -71,84 +102,102 @@ static func refresh(btn_map: Dictionary, fsm: BattleFSM, current_ap: int) -> voi
 		_set_cost(btn, entry["skill"] as Dictionary, cost, ok)
 
 
-static func _header(decision_box: VBoxContainer, on_skip: Callable) -> void:
+## Under the skills: a rule and SKIP TURN at the bottom right (the "SELECT TECHNIQUE" title is hidden in this layout).
+static func _footer(decision_box: VBoxContainer, on_skip: Callable) -> void:
 	var title: Label = decision_box.get_node_or_null("Title") as Label
-	if decision_box.get_node_or_null("DeckHeader") != null or title == null:
+	if title != null:
+		title.visible = false
+	if decision_box.get_node_or_null("DeckFooter") != null:
 		return
-	var head := HBoxContainer.new()
-	head.name = "DeckHeader"
-	head.add_theme_constant_override("separation", 16)
-	decision_box.add_child(head)
-	decision_box.move_child(head, title.get_index())
-	title.reparent(head)
-	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-	UiTokens.style(title, "heading", UiTokens.GOLD_LIGHT)
+	var foot := VBoxContainer.new()
+	foot.name = "DeckFooter"
+	foot.add_theme_constant_override("separation", 16)
+	foot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	decision_box.add_child(foot)
+	foot.add_child(HudChrome.Rule.new())
+	var line := HBoxContainer.new()
+	line.alignment = BoxContainer.ALIGNMENT_END
+	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	foot.add_child(line)
 	var skip := Button.new()
 	skip.name = "SkipTurnBtn"
-	skip.custom_minimum_size = Vector2(250.0, 96.0)
+	skip.custom_minimum_size = Vector2(300.0, 96.0)
 	skip.focus_mode = Control.FOCUS_NONE
+	HudChrome.states(skip, "btn")
 	var hb := HBoxContainer.new()
 	hb.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	hb.alignment = BoxContainer.ALIGNMENT_CENTER
-	hb.add_theme_constant_override("separation", 10)
+	hb.add_theme_constant_override("separation", 12)
 	hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	skip.add_child(hb)
-	var glass: TextureRect = UiKit.icon_rect("hourglass", 48)
-	glass.pivot_offset = Vector2(24.0, 24.0)
+	var glass: TextureRect = UiKit.icon_rect("hourglass", 44)
+	glass.pivot_offset = Vector2(22.0, 22.0)
+	glass.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	hb.add_child(glass)
 	var tw: Tween = glass.create_tween().set_loops()   # the sand turns over now and then
 	tw.tween_interval(2.6)
 	tw.tween_property(glass, "rotation", PI, 0.45).as_relative().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT)
 	var l := Label.new()
-	l.text = "SKIP TURN"
+	l.text = "Skip Turn"
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	UiTokens.style(l, "small", UiTokens.TEXT)
+	UiTokens.style(l, "body", UiTokens.TEXT)
+	l.add_theme_font_override("font", UiTokens.bold_font())
 	hb.add_child(l)
 	skip.tooltip_text = "Pass the turn to the enemy (no AP)"
 	skip.pressed.connect(on_skip)
-	head.add_child(skip)
+	line.add_child(skip)
 
 
-static func _skill_button(sk: Dictionary, cost: int, roomy: bool) -> Button:
+static func _skill_button(sk: Dictionary, cost: int, basic: bool) -> Button:
 	var btn := Button.new()
-	btn.custom_minimum_size = Vector2(0.0, 118.0 if roomy else 104.0)
+	btn.custom_minimum_size = Vector2(0.0, BASIC_H if basic else ROW_H)
 	btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	btn.focus_mode = Control.FOCUS_NONE
 	btn.tooltip_text = str(sk.get("name", ""))
-	btn.theme_type_variation = "BtnPrimary" if str(sk.get("type", "")) == "BASIC" else ""
+	HudChrome.states(btn, "primary" if basic else "btn")
 	var hb := HBoxContainer.new()
 	hb.name = "Row"
 	hb.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	hb.offset_left = 30.0
-	hb.offset_right = -24.0
-	hb.offset_bottom = -9.0
-	hb.add_theme_constant_override("separation", 10)
+	hb.offset_left = 26.0
+	hb.offset_right = -20.0
+	hb.add_theme_constant_override("separation", 14)
 	hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	btn.add_child(hb)
-	var ic: TextureRect = UiKit.icon_rect(kind_icon(sk), 48)
+	var ic: TextureRect = UiKit.icon_rect(kind_icon(sk), 54)
 	ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	hb.add_child(ic)
 	var name_lbl := Label.new()
 	name_lbl.name = "Name"
-	name_lbl.text = str(sk.get("name", "")).to_upper()
+	name_lbl.text = str(sk.get("name", ""))
 	name_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	name_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	name_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	name_lbl.max_lines_visible = 2
 	name_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	UiTokens.style(name_lbl, "small", UiTokens.TEXT)
+	UiTokens.style(name_lbl, "body", UiTokens.TEXT)
 	name_lbl.add_theme_font_override("font", UiTokens.bold_font())
+	name_lbl.add_theme_font_size_override("font_size", 31 if basic else 29)
+	name_lbl.add_theme_constant_override("line_spacing", -4)
 	hb.add_child(name_lbl)
 	var chip := PanelContainer.new()
 	chip.name = "Cost"
-	chip.theme_type_variation = "Chip"
+	chip.add_theme_stylebox_override("panel", HudChrome.make("chip"))
 	chip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	chip.custom_minimum_size = Vector2(0.0, 56.0)
 	chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var cb := HBoxContainer.new()
+	cb.name = "Box"
+	cb.add_theme_constant_override("separation", 6)
+	cb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	chip.add_child(cb)
 	var cl := Label.new()
 	cl.name = "Val"
+	cl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	cl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	chip.add_child(cl)
+	cb.add_child(cl)
+	var gem := HudChrome.Diamond.new()
+	gem.name = "Gem"
+	cb.add_child(gem)
 	hb.add_child(chip)
 	_set_cost(btn, sk, cost, true)
 	return btn
@@ -156,13 +205,14 @@ static func _skill_button(sk: Dictionary, cost: int, roomy: bool) -> Button:
 
 static func _set_cost(btn: Button, sk: Dictionary, cost: int, affordable: bool) -> void:
 	btn.set_meta(&"ap_cost", cost)
-	var cl: Label = btn.get_node_or_null("Row/Cost/Val") as Label
+	var cl: Label = btn.get_node_or_null("Row/Cost/Box/Val") as Label
 	if cl == null:
 		return
 	var gain: bool = cost == 0 and int(sk.get("apGain", 0)) > 0
-	cl.text = SkillInfo.cost_text(sk, cost)
-	UiTokens.style(cl, "number", UiTokens.JADE_LIGHT if gain else (UiTokens.GOLD_LIGHT if affordable else UiTokens.BLOOD_LIGHT))
-	cl.add_theme_font_size_override("font_size", 34)
+	cl.text = SkillInfo.cost_text(sk, cost).trim_suffix(" AP")   # the diamond beside it says AP
+	UiTokens.style(cl, "number", UiTokens.TEXT if gain or affordable else UiTokens.BLOOD_LIGHT)
+	cl.add_theme_font_size_override("font_size", 40)
+	(btn.get_node("Row/Cost/Box/Gem") as HudChrome.Diamond).dear = not affordable and not gain
 
 
 ## An icon for what a skill mostly does: a buff, several hits, a drain, a pierce, a heavy break or a plain cut.

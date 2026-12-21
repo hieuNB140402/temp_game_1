@@ -1,0 +1,69 @@
+# 12 — Economy (redesign phase 3, 2026-12-21)
+
+Phase 3 of `10_redesign.md`. Every number below is data (`economy.json`, `stages.json`, `skill_tree.json`, `relics.json`, `lootboxes.json`, `heroes.json`, `quests.json`,
+`shop.json`); `tools/sim/economy_sim.py` reads the same files and `tools/sim/apply_economy.py` writes the numbers (idempotent, from a pristine copy). The owner approved the
+numbers on a sheet of the sim, not on a feel.
+
+## 1. The target (owner)
+
+"Everything" = both skill trees of both heroes, the Samurai bought, ONE set of four SSS gear pieces at level 30, all 12 Relics at level 5. It must take about one month at 1 to 2 hours
+a day (30 to 60 play hours), **with and without ads**; ads may only make parts of it come earlier. The sim's reference player plays 90 minutes a day (about 46 hours in all), follows the
+campaign as fast as his gear allows (the Phase 2 gear ladder, `balance.json` `gearLevels`), does the Bounty and Treasure maps daily and the weekly modes once a week, merges greedily,
+opens chests with keys first and spends spare Gold on A chests, claims the AFK chest twice a day.
+
+| Play a day | No ads | 5 ads a day | 10 ads a day |
+|---|---|---|---|
+| 60 min | 47 days | 46 | 46 |
+| 90 min | 31 days (29-33) | 29 | 29 |
+| 120 min | 27 days | 23 | 21 |
+
+By part (90 min, no ads, median): campaign cleared day 8, Samurai bought day 13, all 12 Relics found day 18, the gear set done day 31, both trees done day 30. With 5 ads a day the
+Samurai comes on day 8 and the gear on day 24; the trees (Hell Ember only, no ad pays it) stay near day 30, so "everything" lands at about 29 with ads. A player needs about 46 play
+hours whatever the pace.
+
+## 2. What the numbers are
+
+Income per play hour (90 min a day, no ads, one sample): Gold about 9,800 (campaign 49%, modes 26%, AFK 20%, login 5%), Stones about 110, Gems about 95, Hell Ember about 29.
+
+| Area | Number |
+|---|---|
+| Campaign gold per win | x0.75 of the Phase 1 table (90 at 1-1 to 940 at 3-5; 10,040 for the 20 stages) |
+| Campaign stones per win | 1 to 7, +1 per elite node (`stageRun.eliteStones`) |
+| Repeat gems of a boss stage | 0; first-clear gems unchanged (1,400 over the 20 stages) |
+| Gear drop chance per win | x0.5 below 1.0 (12% to 33%); the three chapter finales stay sure |
+| Hell Ember | 1 per win, 3 per boss win, 2 per elite node (`skill_tree.json emberDrops`) |
+| AFK | 12 h window; Gold 0.3 + 0.11 per stage position a minute, Stones 0.01 + 0.003 (one window at 3-5: 1,721 Gold, 48 Stones, about a quarter of what the same day's play pays) |
+| AFK Fast Forward | is the Gold ad offer (`afk.fastForwardOfferId`): same amount, same 3 a day as the Home "+" and the Shop's free rewards |
+| Modes | Gold x0.5, Stones x0.1, Gems x0.4 on every table (`economy.json modeRewards`, `scenes/modes/ModePay.gd`); keys, Ember, Relics and gear untouched |
+| Gear upgrade | `110 x L` Gold and `2 + L` Stones from level L to L+1, cap 30 (one item: 47,850 Gold and 493 Stones; the SSS set 191,400 Gold and 1,972 Stones) |
+| A chest | 1,500 Gold or a normal key |
+| S chest | 200 Gems or a special key |
+| Keys (Shop, `shop.json`) | a normal key is priced as the A chest (1,500 Gold), a special key as the S chest (200 Gems); a bundle of 5 is 10% cheaper per key, a bundle of 10 is 20% cheaper |
+| Samurai | 2,400 Gems |
+| Skill trees | Hell Ember x5.5 rounded to 5 (1,560 for both trees, 15 to 150 a node), Gold x3 (31,020) |
+| Relics | drop chances x0.5 (2.5% elite, 5% boss, 17.5% chapter boss); upgrade costs unchanged (30,750 Gold and 495 Stones for all 12 to level 5); drop-only, a duplicate is Hell Ember |
+| Daily login | day 1 1,500 Gold; 2 20 Stones; 3 60 Gems; 4 2 normal keys; 5 3,000 Gold; 6 100 Gems; 7 1 special key; the ad doubles it |
+| Free reward ads | Gold 1,000 x3, Gems 20 x3, one special key x1 a day; the A chest has 2 free ads a day (4 h apart); upgrade relief pays up to 500 missing Gold; weekly tiers (3 ads 60 Gems, 5 ads 2 keys, 10 ads 1 special key) stay |
+| Quests (6, one time) | 1,500 Gold, 15 Stones, 100 Gems, 2 special keys, 15 Stones, 2 keys |
+| Start wallet | unchanged: 250 Gold, 60 Gems, 5 Stones, 1 key |
+
+Gear stats are the Phase 1 numbers (rank multipliers 1.0 / 1.25 / 1.6 / 2.0 / 2.5 on base and growth per level; SSS level 30 is 2.5 times the R level 30 set, 3.5 times the power
+of the reference gear of 3-5). The sheet of the 20 items is `build/demo/redesign_phase3/econ_6_gear.png`.
+
+## 3. The gear ladder
+
+The reference gear of `balance.json` (a full R set at level 0 to 30 over the 20 stages) is met by the sim player at the pace of the table above (campaign cleared on day 8
+with 90 minutes a day). Chests and drops are what put him ahead of an all-R ladder; the upgrade cost is what holds him back.
+
+## 4. Modes
+
+Trial, Abyss and Treasure no longer have their own enemy numbers: their enemies are campaign nodes of a reference stage times a mode multiplier (like Bounty, Boss Rush and Survival
+already were; `scenes/modes/ModeScale.gd`, tables in `11_combat_balance.md` section "Modes"). Their payouts follow section 2.
+
+## 5. Open (owner, later)
+
+- The Pixel 3 has not run any of this; the bot's play is not a player's.
+- The sim assumes a player who uses every ad he is offered and spends Gold on A chests; a player who saves his Gold finishes the gear later.
+- `Temper Blade` (200 Gold, no effect) is still a sink with no effect.
+- The weekly ad tiers count placements (the A-chest ad, the login x2, relief and the free rewards); they are reached in two days at 5 ads a day.
+- Hero avatar art and the SSS icons are still placeholders.

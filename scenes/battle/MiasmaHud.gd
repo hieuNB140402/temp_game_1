@@ -28,12 +28,13 @@ class _Row extends Control:
 	func _draw() -> void:
 		if stacks <= 0 or tex == null: return
 		var f: Font = UiTokens.bold_font()
-		var tw: float = f.get_string_size("MIASMA", HORIZONTAL_ALIGNMENT_LEFT, -1, FS).x
+		var word: String = Loc.t("MIASMA")
+		var tw: float = f.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, FS).x
 		var cell: float = 24.0 * MARK_PX
 		var w: float = tw + 10.0 + float(total) * (cell - 4.0)
 		var x: float = -w * 0.5
-		draw_string_outline(f, Vector2(x, 0.0), "MIASMA", HORIZONTAL_ALIGNMENT_LEFT, -1, FS, 8, UiTokens.INK)
-		draw_string(f, Vector2(x, 0.0), "MIASMA", HORIZONTAL_ALIGNMENT_LEFT, -1, FS, COL)
+		draw_string_outline(f, Vector2(x, 0.0), word, HORIZONTAL_ALIGNMENT_LEFT, -1, FS, 8, UiTokens.INK)
+		draw_string(f, Vector2(x, 0.0), word, HORIZONTAL_ALIGNMENT_LEFT, -1, FS, COL)
 		x += tw + 10.0
 		for i: int in range(total):
 			var lit: bool = i < stacks
@@ -84,7 +85,7 @@ func _build_fx() -> void:
 func _on_passive(kind: String, value: int) -> void:
 	if kind != "miasma" or fsm == null or fsm.passives.miasma.is_empty(): return
 	FxFlip.play(hud.hero_actor.get_parent(), SHEET, hud.hero_actor.to_global(CHEST), {"px": 4.0, "z": 40, "loop": true, "life": 0.5})   # the mark lands on the chest (its sheet loops: two turns of it)
-	hud._spawn_floating_text("MIASMA %d/%d" % [value, int(fsm.passives.miasma.get("max", 5))], hud.hero_actor.position + Vector2(0.0, -380.0), COL, 34)
+	hud._spawn_floating_text(Loc.t("MIASMA %d/%d") % [value, int(fsm.passives.miasma.get("max", 5))], hud.hero_actor.position + Vector2(0.0, -380.0), COL, 34)
 	_poll = 0.0
 
 

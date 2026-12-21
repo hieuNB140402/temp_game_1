@@ -15,6 +15,12 @@ the battle screen's side in `scenes/battle/CombatMechHud.gd` and `HudCues.gd`. T
   (`STUNNED_DAMAGE_MULTIPLIER`), and ends when that turn ends (`on_turn_end`): the gauge empties, `enemy_staggered(false)`.
   An extra action inside the turn (Dấu Ấn) keeps it.
 - Screen: the enemy gets a cold tint and small cross glints over its head, a pulsing STAGGERED call above it (never a ring).
+- **Break gauge rules (redesign phase 2, `mechanics.json` `stagger`, numbers TEMPORARY, `11_combat_balance.md`):** every enemy's gauge is its data (`maxBreakGauge`)
+  times `gaugeMultByRank[rank]` (B, A, S; `CombatMech.gauge_mult`, applied in `CombatFormula.build_enemy_wave`); the amounts that fill it (parry 20, perfect parry 32,
+  counters, skills, chain milestones) are unchanged. After each enemy turn in which the hero parried nothing the gauge loses `decayPct` (20%) of what it holds
+  (`CombatMech._enemy_turn_ended`; a staggered enemy's gauge is left alone). When a Stagger ends the gauge takes nothing for `immuneTurns` (2) enemy turns
+  (`break_immune`; `BattleFSM._damage_enemy_break` returns early; signal `enemy_break_immune_changed`, the HUD dims the bar and shows BREAK PROOF n). A hero may build
+  less Break than the others: `heroes.json` baseStats `breakDamageBonus` (the samurai 0.8) is added to his `breakDamageMult`.
 
 ## 2. Execution
 
@@ -57,7 +63,7 @@ the battle screen's side in `scenes/battle/CombatMechHud.gd` and `HudCues.gd`. T
   count as burns, `karmaStacksCountAsBurn`), it takes `damagePerBurn (4) x burns`. `status_detonated("BLOODFIRE", dmg)`.
 - The rule is in the engine only: the Hellfire Samurai has no Bleed source. Owner decision: Bleed comes later with the Relics.
 
-## 6. One hero
+## 6. One hero (history: the roster is now Aldric Veyr and the Hellfire Samurai, `10_redesign.md`)
 
 - Only the Hellfire Samurai is in the game (owner decision 2026-12-17; the other heroes come back rebuilt with rigs, like the enemies).
   The old designs are in git history (commit 2cf0236).

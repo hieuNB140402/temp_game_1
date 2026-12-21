@@ -106,11 +106,11 @@ func _on_affix(kind: String, value: int) -> void:
 			var tw: Tween = e.visual_root.create_tween()   # the glow of a heal, as for the hero's
 			tw.tween_property(e.visual_root, "modulate", Color(0.70, 1.35, 1.15), 0.10)
 			tw.tween_property(e.visual_root, "modulate", Color.WHITE, 0.22)
-			hud._spawn_floating_text("REGENERATES +%d HP" % value, e.position + Vector2(0.0, -400.0), AffixFx.COL["REGEN"] as Color, 36)   # one line, clear of a damage tick under it
+			hud._spawn_floating_text(Loc.t("REGENERATES +%d HP") % value, e.position + Vector2(0.0, -400.0), AffixFx.COL["REGEN"] as Color, 36)   # one line, clear of a damage tick under it
 		"GUARD":
 			_pop("GUARD")
 			fx.fire("GLINT", mid, Vector2(90.0, 0.4 * h))
-			hud._spawn_floating_text("GUARDED -%d%%" % value, e.position + Vector2(60.0, -130.0), (AffixFx.COL["GUARD"] as Color).lightened(0.2), 30)   # low on its body: under the damage number
+			hud._spawn_floating_text(Loc.t("GUARDED -%d%%") % value, e.position + Vector2(60.0, -130.0), (AffixFx.COL["GUARD"] as Color).lightened(0.2), 30)   # low on its body: under the damage number
 		"GUARD_BROKEN":
 			_pop("GUARD")
 			fx.fire("GUARD", mid, Vector2(90.0, 0.4 * h))
@@ -118,7 +118,7 @@ func _on_affix(kind: String, value: int) -> void:
 		"HEX":
 			_pop("HEX")
 			fx.fire("HEX", hud.hero_actor.global_position + Vector2(0.0, -190.0), Vector2(30.0, 50.0))
-			hud._spawn_floating_text("HEXED" + (" -%d AP" % value if value > 0 else ""), hud.hero_actor.position + Vector2(-30.0, -410.0), AffixFx.COL["HEX"] as Color, 34)   # over the Bleed count
+			hud._spawn_floating_text(Loc.t("HEXED") + (" -%d AP" % value if value > 0 else ""), hud.hero_actor.position + Vector2(-30.0, -410.0), AffixFx.COL["HEX"] as Color, 34)   # over the Bleed count
 	_state()
 
 
@@ -159,7 +159,7 @@ func open() -> void:
 	vb.add_theme_constant_override("separation", 10)
 	vb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	card.add_child(vb)
-	vb.add_child(_line("%s: AFFIXES" % str(fsm.enemy_data.get("name", "")).to_upper(), "heading", UiTokens.TEXT))
+	vb.add_child(_line(Loc.t("%s: AFFIXES") % Loc.up(str(fsm.enemy_data.get("name", ""))), "heading", UiTokens.TEXT))
 	for id: String in fsm.affixes.ids:
 		var d: Dictionary = fsm.affixes.defs[id] as Dictionary
 		var col: Color = Color(str(d.get("color", "#ffffff")))
@@ -174,7 +174,7 @@ func open() -> void:
 		tx.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		tx.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		tx.add_theme_constant_override("separation", 2)
-		tx.add_child(_line(str(d.get("name", "")).to_upper() + _status(id), "body", col.lightened(0.2)))
+		tx.add_child(_line(Loc.up(str(d.get("name", ""))) + _status(id), "body", col.lightened(0.2)))
 		tx.add_child(_line(str(d.get("desc", "")), "small", UiTokens.TEXT))
 		hb.add_child(tx)
 		vb.add_child(hb)
@@ -198,8 +198,8 @@ func open() -> void:
 
 
 func _status(id: String) -> String:
-	if id == "REGEN" and fsm.affixes.regen_used: return "  (SPENT)"
-	if id == "GUARD" and not fsm.affixes.guard_up: return "  (BROKEN)"
+	if id == "REGEN" and fsm.affixes.regen_used: return "  " + Loc.t("(SPENT)")
+	if id == "GUARD" and not fsm.affixes.guard_up: return "  " + Loc.t("(BROKEN)")
 	return ""
 
 

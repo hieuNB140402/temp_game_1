@@ -2,15 +2,15 @@
 
 ## 1. Roguelite Mini-Expedition Loop (`ExpeditionManager.gd` + `BattleFSM.gd`)
 Each stage is a **3–5 minute Mini-Expedition of 5 to 7 Nodes** where **Hero HP and AP persist across nodes** (no free full heal between encounters):
-1. **Node 1 (`BATTLE / NORMAL`):** Warm-up fight -> On clear, pick **1 of 3 Blessings** for the current run.
+1. **Node 1 (`BATTLE / NORMAL`):** Warm-up fight -> On clear, pick **1 of 3 Blessings** for the current run (**one pick a fight**, always; a Blessing is a small buff of about +5% COMMON / +8% RARE / +12% EPIC and none heals: `06_run_effects.md` §5).
 2. **Node 2 (`BATTLE / NORMAL`):** Test the chosen Blessing -> Pick **1 of 3 Blessings** ( skipped in 5-node onboarding stages 1–2).
-3. **Node 3 (`EVENT`):** Non-combat choice:
-   - **Campfire:** Free `+40% Max HP` heal, OR Watch Ad (`campfire_overcharge`) for **`100% Max HP + +5 AP`**.
-   - **Cursed Altar:** Sacrifice `30% current HP` (min 1 HP) to gain a random **`EPIC` Blessing**.
-   - **Wandering Merchant:** Spend run/wallet Gold for an instant stat/shield buff.
-4. **Node 4 (`BATTLE / ELITE`):** Preceded by optional **Blood Contract** (Push-Your-Luck). Tougher enemy with Mechanic Shield / Feints -> Drops guaranteed Rare/Epic Blessing (Ad `blessing_take_two` lets player take 2 Blessings once per run) + bonus Upgrade Stones.
+3. **Node 3 (`EVENT`, the Ashen Crossroads):** Non-combat choice, no healing of note (numbers in `expedition.json` `crossroads`, TEMPORARY until the owner approves):
+   - **Campfire:** Free `+10% Max HP` heal, OR Watch Ad (`campfire_overcharge`, Sacred Bonfire) for **`+20% Max HP and +3 AP`** (no full heal).
+   - **Cursed Altar:** Sacrifice `20% current HP` (min 1 HP) to gain a random **`EPIC` Blessing**.
+   - **Wandering Merchant:** Spend `80 Gold` for a **`RARE`** (or better) Blessing and `+2 AP`.
+4. **Node 4 (`BATTLE / ELITE`):** Preceded by optional **Blood Contract** (Push-Your-Luck). Tougher enemy with Mechanic Shield / Feints -> Drops a Rare/Epic Blessing pick (one pick; the `REROLL [AD]` stays, once per popup; the Contract's guaranteed EPIC makes all three cards EPIC) + bonus Upgrade Stones.
 5. **Node 5 (`BATTLE / NORMAL` in 7-node Boss stages, omitted in 6-node stages):** Vanguard guard fight.
-6. **Pre-Boss Rest (`REST`):** Final Campfire / Blessing upgrade before the Boss (`40% HP` free or `100% HP + 5 AP` via Ad).
+6. **Pre-Boss Rest (`REST`):** Final Campfire / Blessing upgrade before the Boss (the Crossroads' Campfire `+10% Max HP` free or the Bonfire `+20% Max HP + 3 AP` via Ad, plus the `Whetstone Meditation` RARE Blessing).
 7. **Final Node (`BATTLE / BOSS` — 2 Phases):** Preceded by optional **Blood Contract**. Full test of Parry/Dodge mastery and assembled Blessing build.
 
 ## 2. Finite State Machine (`BattleFSM.gd`)

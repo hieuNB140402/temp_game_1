@@ -46,7 +46,21 @@ static func resolved(c: Dictionary) -> Dictionary:
 	return out
 
 
+## A one-line label that keeps its text whole: in Vietnamese (about a quarter longer than English) its font steps down, never below 20, until the text fits its width.
+static func fit_line(l: Label) -> void:
+	if Loc.is_vi(): l.resized.connect(_shrink.bind(l))
+
+
+static func _shrink(l: Label) -> void:
+	if not l.has_meta("fit_base"): l.set_meta("fit_base", l.get_theme_font_size("font_size"))   # the size the caller chose; it comes back when the width allows
+	var base: int = int(l.get_meta("fit_base"))
+	var fit: int = base
+	var f: Font = l.get_theme_font("font")
+	while l.size.x > 0.0 and fit > 20 and f.get_string_size(l.atr(l.text), HORIZONTAL_ALIGNMENT_LEFT, -1, fit).x > l.size.x: fit -= 1
+	if fit != l.get_theme_font_size("font_size") and l.size.x > 0.0: l.add_theme_font_size_override("font_size", fit)
+
+
 ## A Curse as a card for RewardSheet: the reward it adds is shown where a Blessing shows its rarity.
 static func card(c: Dictionary) -> Dictionary:
-	return {"id": str(c.get("id", "")), "name": str(c.get("name", "")), "rarity": "CURSE", "tag": "CURSE  +%d%% LOOT" % roundi(float(c.get("rewardPct", 0.0)) * 100.0),
+	return {"id": str(c.get("id", "")), "name": str(c.get("name", "")), "rarity": "CURSE", "tag": Loc.t("CURSE  +%d%% LOOT") % roundi(float(c.get("rewardPct", 0.0)) * 100.0),
 		"desc": str(c.get("desc", "")), "icon": str(c.get("icon", "skull"))}

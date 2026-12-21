@@ -6,17 +6,17 @@
       "branches": [
         {
           "id": "TRAM",
-          "name": "Hỏa Ngục Trảm",
+          "name": "Hellfire Slash",
           "color": "#FF7A2B"
         },
         {
           "id": "PHANKICH",
-          "name": "Vô Vỏ Phản Kích",
+          "name": "Sheathless Counter",
           "color": "#D9304A"
         },
         {
           "id": "ASURA",
-          "name": "A Tu La Kết Giới",
+          "name": "Asura Ward",
           "color": "#B08CFF"
         }
       ],
@@ -35,7 +35,7 @@
             0,
             0
           ],
-          "desc": "Chém 3 nhát, khắc 2 Nghiệp Hỏa, sang Thế Hỏa Ngục. Từ Thế Tàn Tro: nhát 3 mạnh thêm 50% và khắc thêm 1."
+          "desc": "Slashes 3 times and engraves 2 Karma Fire, then enters Inferno stance. From Ash stance: the 3rd slash hits 50% harder and engraves 1 more."
         },
         {
           "id": "n_wave",
@@ -46,14 +46,14 @@
             "n_chain"
           ],
           "cost": {
-            "hellEmber": 9,
-            "gold": 330
+            "hellEmber": 50,
+            "gold": 990
           },
           "pos": [
             0,
             1
           ],
-          "desc": "Làn sóng lửa đen, khắc 2 Nghiệp Hỏa, về Thế Tàn Tro. Đã có từ 3 Nghiệp Hỏa: khắc thêm 1."
+          "desc": "A wave of black fire engraves 2 Karma Fire and returns to Ash stance. With 3 or more Karma Fire already: engraves 1 more."
         },
         {
           "id": "n_rush",
@@ -64,14 +64,14 @@
             "n_wave"
           ],
           "cost": {
-            "hellEmber": 12,
-            "gold": 440
+            "hellEmber": 65,
+            "gold": 1320
           },
           "pos": [
             0,
             2
           ],
-          "desc": "Xung kích xuyên giáp, +10% sát thương mỗi Nghiệp Hỏa. Từ 5 Nghiệp Hỏa: hoàn 2 AP, bỏ qua 50% giáp."
+          "desc": "An armor-piercing charge: +10% damage per Karma Fire. At 5 or more Karma Fire: refunds 2 AP and ignores 50% of armor."
         },
         {
           "id": "n_pyre",
@@ -82,14 +82,14 @@
             "n_rush"
           ],
           "cost": {
-            "hellEmber": 21,
-            "gold": 770
+            "hellEmber": 115,
+            "gold": 2310
           },
           "pos": [
             0,
             3
           ],
-          "desc": "Cột lửa 5 đợt, mỗi đợt khắc 1 Nghiệp Hỏa. Đang ở Hỏa Ngục: Vỡ Giáp (+25% sát thương nhận 2 lượt)."
+          "desc": "A pillar of fire in 5 waves, each engraving 1 Karma Fire. In Inferno stance: Armor Break (the enemy takes +25% damage for 2 turns)."
         },
         {
           "id": "n_guard",
@@ -98,14 +98,14 @@
           "tier": 1,
           "requires": [],
           "cost": {
-            "hellEmber": 6,
-            "gold": 220
+            "hellEmber": 35,
+            "gold": 660
           },
           "pos": [
             1,
             0
           ],
-          "desc": "Khiên lửa chặn 1 đòn, nới khung Parry đến lượt địch kế, sang Thế Luyện Ngục. HP dưới 60% hoặc đang bị bất lợi: +1 AP và khiên dày gấp đôi."
+          "desc": "A fire shield blocks 1 hit and widens the Parry window until the next enemy turn, then enters Purgatory stance. Below 60% HP or while debuffed: +1 AP and the shield is twice as thick."
         },
         {
           "id": "n_absorb",
@@ -116,14 +116,14 @@
             "n_guard"
           ],
           "cost": {
-            "hellEmber": 9,
-            "gold": 330
+            "hellEmber": 50,
+            "gold": 990
           },
           "pos": [
             1,
             1
           ],
-          "desc": "Hút tối đa 3 Nghiệp Hỏa để hồi HP (25% nếu hút đủ 3), về Thế Tàn Tro. Đang ở Hỏa Ngục: 0 AP và giải trừ bất lợi."
+          "desc": "Drains up to 3 Karma Fire to heal HP (25% for a full 3) and returns to Ash stance. In Inferno stance: costs 0 AP and cleanses debuffs."
         },
         {
           "id": "n_riposte",
@@ -134,14 +134,14 @@
             "n_absorb"
           ],
           "cost": {
-            "hellEmber": 12,
-            "gold": 440
+            "hellEmber": 65,
+            "gold": 1320
           },
           "pos": [
             1,
             2
           ],
-          "desc": "Chém phản đòn cực nặng, khắc 3 Nghiệp Hỏa. Vừa Counterattack ở lượt địch trước: chỉ 1 AP và chắc chắn chí mạng."
+          "desc": "A crushing riposte that engraves 3 Karma Fire. After a Counterattack in the last enemy turn: costs only 1 AP and always crits."
         },
         {
           "id": "n_body",
@@ -152,14 +152,14 @@
             "n_riposte"
           ],
           "cost": {
-            "hellEmber": 18,
-            "gold": 660
+            "hellEmber": 100,
+            "gold": 1980
           },
           "pos": [
             1,
             3
           ],
-          "desc": "2 lượt: mỗi lần Parry thành công, lưỡi kiếm nổ lửa phản lại (0,8 ATK) và khắc 1 Nghiệp Hỏa. Sang Thế Luyện Ngục."
+          "desc": "For 2 turns, every successful Parry makes the blade burst into fire and strike back (0.8 ATK), engraving 1 Karma Fire. Enters Purgatory stance."
         },
         {
           "id": "n_mark",
@@ -168,14 +168,14 @@
           "tier": 1,
           "requires": [],
           "cost": {
-            "hellEmber": 6,
-            "gold": 220
+            "hellEmber": 35,
+            "gold": 660
           },
           "pos": [
             2,
             0
           ],
-          "desc": "Khắc Dấu Ấn 2 lượt: đòn tiếp theo +50% sát thương và nhân đôi Nghiệp Hỏa khắc ra. Địch chưa có Nghiệp Hỏa: được hành động thêm."
+          "desc": "Places a Mark on the enemy for 2 turns: your next hit deals +50% damage and doubles the Karma Fire it engraves. If the enemy has no Karma Fire: take an extra action."
         },
         {
           "id": "n_step",
@@ -186,14 +186,14 @@
             "n_mark"
           ],
           "cost": {
-            "hellEmber": 12,
-            "gold": 440
+            "hellEmber": 65,
+            "gold": 1320
           },
           "pos": [
             2,
             1
           ],
-          "desc": "Kích nổ toàn bộ Nghiệp Hỏa thành sát thương chuẩn. Từ 6 stack hoặc kết liễu: +3 AP và tự gắn Dấu Ấn. Về Thế Tàn Tro."
+          "desc": "Detonates all Karma Fire as true damage. At 6 or more stacks, or on a kill: +3 AP and a Mark is applied automatically. Returns to Ash stance."
         },
         {
           "id": "n_sever",
@@ -204,14 +204,14 @@
             "n_step"
           ],
           "cost": {
-            "hellEmber": 18,
-            "gold": 660
+            "hellEmber": 100,
+            "gold": 1980
           },
           "pos": [
             2,
             2
           ],
-          "desc": "Chém kết liễu: mạnh theo HP địch đã mất và số Nghiệp Hỏa (không tiêu). Hỏa Ngục + từ 7 stack: bỏ qua 100% giáp và khiên."
+          "desc": "A finishing cut that grows with the HP the enemy has lost and your Karma Fire (not consumed). In Inferno stance with 7 or more stacks: ignores 100% of armor and shields."
         },
         {
           "id": "n_realm",
@@ -222,14 +222,14 @@
             "n_sever"
           ],
           "cost": {
-            "hellEmber": 27,
-            "gold": 990
+            "hellEmber": 150,
+            "gold": 2970
           },
           "pos": [
             2,
             3
           ],
-          "desc": "9 AP: 3 lượt có cả Hỏa Ngục và Luyện Ngục; khắc 4 Nghiệp Hỏa. U Minh Bộ không tiêu stack, mỗi Counterattack tự nổ một đợt."
+          "desc": "9 AP: for 3 turns you have both Inferno and Purgatory stance; engraves 4 Karma Fire. Netherworld Step no longer consumes stacks, and every Counterattack sets off a blast on its own."
         }
       ],
       "legacyRefund": {
@@ -273,22 +273,22 @@
       "branches": [
         {
           "id": "PHAGIAP",
-          "name": "Mở Thế & Phá Giáp",
+          "name": "Opening & Armor Break",
           "color": "#E0A15A"
         },
         {
           "id": "DOATNHIP",
-          "name": "Tích Năng & Phá Choáng",
+          "name": "Charge & Stagger",
           "color": "#7FB2E0"
         },
         {
           "id": "THANHLUY",
-          "name": "Thủ Thế & Phản Kích",
+          "name": "Guard & Counter",
           "color": "#C9C2B0"
         },
         {
           "id": "KETLIEU",
-          "name": "Kết Liễu Trọng Lực",
+          "name": "Heavy Finisher",
           "color": "#B8463A"
         }
       ],
@@ -307,7 +307,7 @@
             0,
             0
           ],
-          "desc": "Hất chéo xé giáp: Giảm giáp 2 lượt (địch nhận thêm 20% sát thương)."
+          "desc": "A rising diagonal cut that tears armor: Armor Break for 2 turns (the enemy takes 20% more damage)."
         },
         {
           "id": "n_pierce",
@@ -318,14 +318,14 @@
             "n_rend"
           ],
           "cost": {
-            "hellEmber": 6,
-            "gold": 220
+            "hellEmber": 35,
+            "gold": 660
           },
           "pos": [
             0,
             1
           ],
-          "desc": "Đâm xuyên rồi rạch ngược: Chảy máu 2 tầng 3 lượt; địch đang Giảm giáp: thêm 1 tầng (tối đa 5)."
+          "desc": "A deep thrust, then a backward slash: Bleed 2 stacks for 3 turns; if the enemy has Armor Break: 1 more stack (max 5)."
         },
         {
           "id": "n_shieldslam",
@@ -336,14 +336,14 @@
             "n_pierce"
           ],
           "cost": {
-            "hellEmber": 9,
-            "gold": 330
+            "hellEmber": 50,
+            "gold": 990
           },
           "pos": [
             0,
             2
           ],
-          "desc": "Húc cạnh khiên rồi giáng bản kiếm: Yếu ớt 2 lượt (địch gây ít hơn 25%); địch Chảy máu: làm mới, +10 Break."
+          "desc": "Slams the shield edge, then brings the blade down: Weak for 2 turns (the enemy deals 25% less damage); if the enemy is Bleeding: refreshes the Bleed and +10 Break."
         },
         {
           "id": "n_ram",
@@ -352,14 +352,14 @@
           "tier": 1,
           "requires": [],
           "cost": {
-            "hellEmber": 3,
-            "gold": 110
+            "hellEmber": 15,
+            "gold": 330
           },
           "pos": [
             1,
             0
           ],
-          "desc": "Húc khiên lấy nhịp: trúng hoàn 1 AP; địch Giảm giáp hoặc Yếu ớt: hoàn 2 AP."
+          "desc": "A shield ram that steals the tempo: refunds 1 AP on hit; if the enemy has Armor Break or Weak: refunds 2 AP."
         },
         {
           "id": "n_combo",
@@ -370,14 +370,14 @@
             "n_ram"
           ],
           "cost": {
-            "hellEmber": 9,
-            "gold": 330
+            "hellEmber": 50,
+            "gold": 990
           },
           "pos": [
             1,
             1
           ],
-          "desc": "Thúc đốc, quẹt khiên, đâm sâu: 3 nhát, 34 Break; địch Yếu ớt: +12 Break, hoàn 1 AP."
+          "desc": "Hilt strike, shield swipe, deep thrust: 3 hits, 34 Break; if the enemy is Weak: +12 Break and refunds 1 AP."
         },
         {
           "id": "n_quake",
@@ -388,14 +388,14 @@
             "n_combo"
           ],
           "cost": {
-            "hellEmber": 12,
-            "gold": 440
+            "hellEmber": 65,
+            "gold": 1320
           },
           "pos": [
             1,
             2
           ],
-          "desc": "Dộng khiên rồi bổ dọc: 48 Break; địch có từ 2 debuff: +25% Break; tự làm vỡ Break: hoàn 1 AP."
+          "desc": "Pounds the shield down, then cleaves: 48 Break; if the enemy has 2 or more debuffs: +25% Break; if this skill breaks the gauge: refunds 1 AP."
         },
         {
           "id": "n_bulwark",
@@ -404,14 +404,14 @@
           "tier": 1,
           "requires": [],
           "cost": {
-            "hellEmber": 6,
-            "gold": 220
+            "hellEmber": 35,
+            "gold": 660
           },
           "pos": [
             2,
             0
           ],
-          "desc": "Đẩy khiên rồi ghim xuống: Giáp ảo 30% máu tối đa 2 lượt (+15% nếu vừa đỡ), Tăng công 20% lượt sau."
+          "desc": "Shoves with the shield, then pins down: Shield worth 30% of max HP for 2 turns (+15% if you just parried), Atk Up 20% next turn."
         },
         {
           "id": "n_ironwall",
@@ -422,14 +422,14 @@
             "n_bulwark"
           ],
           "cost": {
-            "hellEmber": 9,
-            "gold": 330
+            "hellEmber": 50,
+            "gold": 990
           },
           "pos": [
             2,
             1
           ],
-          "desc": "Quẹt khiên về thế thủ: Phản đòn 2 lượt (bị trúng hoặc đỡ: chém trả 70% ATK, 12 Break), Giáp ảo 15%."
+          "desc": "Swipes the shield into a guard: Counter for 2 turns (when you are hit or Parry: strikes back for 70% ATK and 12 Break), Shield 15%."
         },
         {
           "id": "n_warcry",
@@ -440,14 +440,14 @@
             "n_ironwall"
           ],
           "cost": {
-            "hellEmber": 12,
-            "gold": 440
+            "hellEmber": 65,
+            "gold": 1320
           },
           "pos": [
             2,
             2
           ],
-          "desc": "Gõ kiếm lên khiên rồi bổ: Tăng công 30% 2 lượt; +1 AP mỗi Giáp ảo hoặc Phản đòn đang có; còn Giáp ảo: Yếu ớt 1 lượt."
+          "desc": "Raps the sword on the shield, then cleaves: Atk Up 30% for 2 turns; +1 AP for each Shield or Counter you have; if a Shield is still up: Weak for 1 turn."
         },
         {
           "id": "n_collapse",
@@ -456,14 +456,14 @@
           "tier": 1,
           "requires": [],
           "cost": {
-            "hellEmber": 18,
-            "gold": 660
+            "hellEmber": 100,
+            "gold": 1980
           },
           "pos": [
             3,
             0
           ],
-          "desc": "Vung khiên rồi bổ sập: 2 nhát lớn; địch Giảm giáp: +35% sát thương; địch Chảy máu: kích nổ 1 tầng."
+          "desc": "Swings the shield, then smashes down: 2 heavy hits; if the enemy has Armor Break: +35% damage; if it is Bleeding: detonates 1 stack."
         },
         {
           "id": "n_triple",
@@ -474,14 +474,14 @@
             "n_collapse"
           ],
           "cost": {
-            "hellEmber": 21,
-            "gold": 770
+            "hellEmber": 115,
+            "gold": 2310
           },
           "pos": [
             3,
             1
           ],
-          "desc": "Đâm, móc, bổ ghim sàn: Tăng công tính gấp rưỡi; tiêu hết Giáp ảo, 15% thành sát thương."
+          "desc": "Thrust, hook, then a slam that pins the floor: Atk Up counts x1.5; consumes all Shield and turns 15% of it into damage."
         },
         {
           "id": "n_heaven",
@@ -492,21 +492,21 @@
             "n_triple"
           ],
           "cost": {
-            "hellEmber": 27,
-            "gold": 990
+            "hellEmber": 150,
+            "gold": 2970
           },
           "pos": [
             3,
             2
           ],
-          "desc": "3 nhát cộng hưởng cả 4 nhánh: Giảm giáp bỏ qua thêm 20% thủ, Chảy máu +40% nhát cuối, Yếu ớt +20 Break, Tăng công +20%."
+          "desc": "3 hits resonate with all 4 branches: Armor Break ignores 20% more DEF, Bleed +40% on the last hit, Weak +20 Break, Atk Up +20%."
         }
       ]
     }
   },
   "emberDrops": {
-    "stageClear": 2,
-    "bossClear": 6,
-    "eliteNode": 3
+    "stageClear": 1,
+    "bossClear": 3,
+    "eliteNode": 2
   }
 }

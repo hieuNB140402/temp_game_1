@@ -43,19 +43,19 @@ func open() -> void:
 	head.add_child(title)
 	var close_btn := Button.new()
 	close_btn.text = "X"; close_btn.custom_minimum_size = Vector2(96, 96); close_btn.add_theme_font_size_override("font_size", 28)
-	close_btn.theme_type_variation = "BtnDanger"; close_btn.focus_mode = Control.FOCUS_NONE
+	ButtonKit.assign(close_btn, "danger"); close_btn.focus_mode = Control.FOCUS_NONE
 	close_btn.pressed.connect(func() -> void: closed.emit(); queue_free())
 	head.add_child(close_btn)
 	_info = Label.new(); _info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	UiTokens.style(_info, "small", UiTokens.TEXT)
-	_info.text = "Choose a vault. Battles, traps, chests, a merchant and an altar lie between you and its keeper; his chest is the richest. A fall keeps half the bag.\nMaps left today: %d" % TreasureRun.maps_left()
+	_info.text = Loc.t("Choose a vault. Battles, traps, chests, a merchant and an altar lie between you and its keeper; his chest is the richest. A fall keeps half the bag.\nMaps left today: %d") % TreasureRun.maps_left()
 	vb.add_child(_info)
 	_rows = VBoxContainer.new(); _rows.add_theme_constant_override("separation", 10)
 	_rows.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	vb.add_child(_rows)
 	_start = Button.new()
 	_start.name = "TreasureStart"; _start.text = "START HUNT"; _start.custom_minimum_size = Vector2(0, 110)
-	_start.theme_type_variation = "BtnGold"; _start.focus_mode = Control.FOCUS_NONE; _start.add_theme_font_size_override("font_size", 32)
+	ButtonKit.assign(_start, "primary"); _start.focus_mode = Control.FOCUS_NONE; _start.add_theme_font_size_override("font_size", 32)
 	_start.pressed.connect(func() -> void:
 		if not TreasureRun.can_start(_tier): return
 		started.emit(_tier); queue_free())
@@ -77,6 +77,7 @@ func _row(d: Dictionary) -> Button:
 	var open_t: bool = TreasureRun.tier_open(t)
 	var picked: bool = t == _tier
 	var b := Button.new()
+	ButtonKit.card(b, "a vault tier row: picked = amber edge, locked = disabled")
 	b.name = "TreasureTier_%d" % t; b.custom_minimum_size = Vector2(0, ROW_H); b.focus_mode = Control.FOCUS_NONE
 	b.disabled = not open_t
 	var box: StyleBox = PixelKinds.tinted(Color("2a1c12") if picked else UiTokens.STONE_900, AMBER if picked else (UiTokens.GOLD_DARK if open_t else UiTokens.IRON), 3 if picked else 2)
@@ -92,12 +93,12 @@ func _row(d: Dictionary) -> Button:
 	var col := VBoxContainer.new(); col.size_flags_horizontal = Control.SIZE_EXPAND_FILL; col.alignment = BoxContainer.ALIGNMENT_CENTER
 	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hb.add_child(col)
-	var name_l := Label.new(); name_l.text = "TIER %d  •  %s" % [t, str(d.get("name", "")).to_upper()]
+	var name_l := Label.new(); name_l.text = Loc.t("TIER %d  •  %s") % [t, Loc.up(str(d.get("name", "")))]
 	UiTokens.style(name_l, "heading" if picked else "body", AMBER if picked else (UiTokens.TEXT if open_t else UiTokens.TEXT_DIM))
 	col.add_child(name_l)
 	var sub := Label.new()
-	var stage_txt: String = str(d.get("stage", "")).replace(":", "-")
-	sub.text = ("Foes as strong as stage %s  •  Loot x%.1f" % [stage_txt, float(d.get("loot", 1.0))]) if open_t else str(d.get("label", "LOCKED"))
+	var stage_txt: String = str(d.get("refStage", d.get("stage", ""))).replace(":", "-")   # the campaign stage its foes are as strong as
+	sub.text = (Loc.t("Foes as strong as stage %s  •  Loot x%.1f") % [stage_txt, float(d.get("loot", 1.0))]) if open_t else str(d.get("label", "LOCKED"))
 	UiTokens.style(sub, "small", UiTokens.TEXT_MUTED if open_t else UiTokens.BLOOD_LIGHT)
 	col.add_child(sub)
 	for l: Node in col.get_children(): (l as Label).mouse_filter = Control.MOUSE_FILTER_IGNORE; (l as Label).clip_text = true

@@ -20,11 +20,11 @@ static func on_floor_won(ov: ExpeditionOverlay, before: Dictionary) -> void:
 	var after: Dictionary = em.call("bag_totals")
 	var lc: Dictionary = em.get("last_clear") as Dictionary
 	var relics: Array = (after.get("relics", []) as Array).slice((before.get("relics", []) as Array).size())
-	if ov._hud != null: ThemeHelper.set_banner(ov._hud.get("state_banner_bg"), ov._hud.get("state_banner"), "FLOOR %d CLEARED" % _ab(ov).cleared, Color(1.0, 0.88, 0.5), Color(0.78, 0.58, 0.24), true)
+	if ov._hud != null: ThemeHelper.set_banner(ov._hud.get("state_banner_bg"), ov._hud.get("state_banner"), Loc.t("FLOOR %d CLEARED") % _ab(ov).cleared, Color(1.0, 0.88, 0.5), Color(0.78, 0.58, 0.24), true)
 	ov._fly_loot(before, after, int(after.get("hellEmber", 0)) - int(before.get("hellEmber", 0)), relics)
 	var delay: float = 0.0
 	for fc: Variant in lc.get("firstClear", []) as Array:
-		ov.get_tree().create_timer(0.5 + delay).timeout.connect(func() -> void: toast(ov, "FIRST TIME: FLOOR %d" % int((fc as Dictionary).get("floor", 0)), _first_clear_text(fc as Dictionary), GOLD))
+		ov.get_tree().create_timer(0.5 + delay).timeout.connect(func() -> void: toast(ov, Loc.t("FIRST TIME: FLOOR %d") % int((fc as Dictionary).get("floor", 0)), _first_clear_text(fc as Dictionary), GOLD))
 		delay += 1.6
 	if bool(lc.get("milestone", false)): ov.get_tree().create_timer(0.7 + delay).timeout.connect(func() -> void: milestone(ov))
 	else: ov.get_tree().create_timer(1.0 + delay).timeout.connect(func() -> void: ov._step_to_next_node())
@@ -32,9 +32,9 @@ static func on_floor_won(ov: ExpeditionOverlay, before: Dictionary) -> void:
 
 static func _first_clear_text(fc: Dictionary) -> String:
 	var parts: Array[String] = []
-	if int(fc.get("gems", 0)) > 0: parts.append("+%d GEMS" % int(fc["gems"]))
-	if int(fc.get("goldenKeys", 0)) > 0: parts.append("+%d GOLDEN KEY" % int(fc["goldenKeys"]))
-	if fc.has("relicId"): parts.append("RELIC: %s" % str(RelicVault.def(str(fc["relicId"])).get("name", "")).to_upper())
+	if int(fc.get("gems", 0)) > 0: parts.append(Loc.t("+%d GEMS") % int(fc["gems"]))
+	if int(fc.get("goldenKeys", 0)) > 0: parts.append(Loc.t("+%d SPECIAL KEY") % int(fc["goldenKeys"]))
+	if fc.has("relicId"): parts.append(Loc.t("RELIC: %s") % Loc.up(str(RelicVault.def(str(fc["relicId"])).get("name", ""))))
 	return "  •  ".join(parts)
 
 
@@ -45,30 +45,30 @@ static func milestone(ov: ExpeditionOverlay) -> void:
 	var st: Dictionary = ov._current_hero_stats(); var max_hp: int = int(st["maxHp"])
 	var hp: int = max_hp if int(em.get("persistent_hp")) < 0 else mini(max_hp, int(em.get("persistent_hp")))
 	var b: Dictionary = ab.banked
-	ov._title_lbl.text = "FLOOR %d  •  MILESTONE" % ab.cleared
-	ov._sub_lbl.text = "Banked, safe even if you fall: %d Gold  •  %d Stones  •  %d Gems%s\nHP %d / %d  •  Curses %d (+%d%% loot)" % [int(b.get("gold", 0)), int(b.get("upgradeStones", 0)),
-		int(b.get("gems", 0)), "" if (b.get("relics", []) as Array).is_empty() else "  •  %d Relic" % (b["relics"] as Array).size(), hp, max_hp, ab.curses.size(), roundi(ab.reward_pct() * 100.0)]
+	ov._title_lbl.text = Loc.t("FLOOR %d  •  MILESTONE") % ab.cleared
+	ov._sub_lbl.text = Loc.t("Banked, safe even if you fall: %d Gold  •  %d Stones  •  %d Gems%s\nHP %d / %d  •  Curses %d (+%d%% loot)") % [int(b.get("gold", 0)), int(b.get("upgradeStones", 0)),
+		int(b.get("gems", 0)), "" if (b.get("relics", []) as Array).is_empty() else Loc.t("  •  %d Relic") % (b["relics"] as Array).size(), hp, max_hp, ab.curses.size(), roundi(ab.reward_pct() * 100.0)]
 	var rar: String = ab.blessing_rarity()
-	Builder.add_choice_btn(ov._btn_box, "BLESSING — Choose 1 of 3 (%s or better)" % rar, Color(0.45, 0.82, 1.0), 100.0, false, func() -> void: ov._open_blessing_picker("NORMAL", false, rar))
-	Builder.add_choice_btn(ov._btn_box, "REST — Heal %d%% Max HP and shake off your ailments" % roundi(ab.heal_pct() * 100.0), Color(0.36, 0.90, 0.56), 100.0, false, func() -> void:
+	Builder.add_choice_btn(ov._btn_box, Loc.t("BLESSING — Choose 1 of 3 (%s or better)") % Loc.t(rar), "primary", 100.0, false, func() -> void: ov._open_blessing_picker("NORMAL", false, rar))
+	Builder.add_choice_btn(ov._btn_box, Loc.t("REST — Heal %d%% Max HP and shake off your ailments") % roundi(ab.heal_pct() * 100.0), "secondary", 100.0, false, func() -> void:
 		em.call("apply_abyss_rest", max_hp); ov._step_to_next_node())
 	var offers: Array[Dictionary] = ab.offer_curses()
-	Builder.add_choice_btn(ov._btn_box, "TAKE A CURSE — Harder floors, more loot for the rest of the run" if not offers.is_empty() else "NO CURSE LEFT TO TAKE", BLOOD, 100.0, offers.is_empty(), func() -> void: _open_curses(ov, offers))
-	Builder.add_choice_btn(ov._btn_box, "RETREAT — Leave the Abyss with everything banked", GOLD, 100.0, false, func() -> void: finish(ov, true, false))
+	Builder.add_choice_btn(ov._btn_box, "TAKE A CURSE — Harder floors, more loot for the rest of the run" if not offers.is_empty() else "NO CURSE LEFT TO TAKE", "special", 100.0, offers.is_empty(), func() -> void: _open_curses(ov, offers))
+	Builder.add_choice_btn(ov._btn_box, "RETREAT — Leave the Abyss with everything banked", "secondary", 100.0, false, func() -> void: finish(ov, true, false))
 
 
 static func _open_curses(ov: ExpeditionOverlay, offers: Array[Dictionary]) -> void:
 	ov._backdrop.visible = false
 	var cards: Array[Dictionary] = []
 	for c: Dictionary in offers: cards.append(ModeCatalog.card(c))
-	ov._sheet.open("TAKE A CURSE", cards, [] as Array[String], false, false, ov._is_online(), true, "BACK", func() -> void: ov._sheet.dismiss(); milestone(ov))
+	ov._sheet.open("TAKE A CURSE", cards, [] as Array[String], false, ov._is_online(), true, "BACK", func() -> void: ov._sheet.dismiss(); milestone(ov))
 
 
 ## A Curse card was tapped (RewardSheet sends every pick through ExpeditionOverlay).
 static func on_curse_picked(ov: ExpeditionOverlay, id: String) -> void:
 	var c: Dictionary = _ab(ov).take_curse(id)
 	ov.refresh_strip()
-	toast(ov, "CURSED: %s" % str(c.get("name", "")).to_upper(), "+%d%% loot for the rest of the run" % roundi(float(c.get("rewardPct", 0.0)) * 100.0), BLOOD)
+	toast(ov, Loc.t("CURSED: %s") % Loc.up(str(c.get("name", ""))), Loc.t("+%d%% loot for the rest of the run") % roundi(float(c.get("rewardPct", 0.0)) * 100.0), BLOOD)
 	ov._step_to_next_node()
 
 
@@ -77,12 +77,12 @@ static func on_fall(ov: ExpeditionOverlay) -> void:
 	var ab: AbyssRun = _ab(ov); var online: bool = ov._is_online()
 	ov._clear_buttons(); ov._backdrop.visible = true
 	var s: Dictionary = ab.stretch; var b: Dictionary = ab.banked
-	ov._title_lbl.text = "FALLEN ON FLOOR %d" % ab.floor_num
-	ov._sub_lbl.text = "Kept (banked): %d Gold  •  %d Stones  •  %d Gems\nLost since the last milestone: %d Gold  •  %d Stones  •  %d Gems" % [int(b.get("gold", 0)), int(b.get("upgradeStones", 0)), int(b.get("gems", 0)),
+	ov._title_lbl.text = Loc.t("FALLEN ON FLOOR %d") % ab.floor_num
+	ov._sub_lbl.text = Loc.t("Kept (banked): %d Gold  •  %d Stones  •  %d Gems\nLost since the last milestone: %d Gold  •  %d Stones  •  %d Gems") % [int(b.get("gold", 0)), int(b.get("upgradeStones", 0)), int(b.get("gems", 0)),
 		int(s.get("gold", 0)), int(s.get("upgradeStones", 0)), int(s.get("gems", 0))]
 	var has_stretch: bool = int(s.get("gold", 0)) + int(s.get("upgradeStones", 0)) + int(s.get("gems", 0)) > 0 or not (s.get("relics", []) as Array).is_empty()
-	if has_stretch: Builder.add_choice_btn(ov._btn_box, "KEEP IT ALL [WATCH AD]" if online else "KEEP IT ALL (OFFLINE)", GOLD, 104.0, not online, func() -> void: ov._request_ad("abyss_insurance"))
-	Builder.add_choice_btn(ov._btn_box, "LEAVE — Take the banked loot", Color(0.75, 0.38, 0.42), 98.0, false, func() -> void: finish(ov, false, true))
+	if has_stretch: Builder.add_choice_btn(ov._btn_box, "KEEP IT ALL [WATCH AD]" if online else "KEEP IT ALL (OFFLINE)", "reward", 104.0, not online, func() -> void: ov._request_ad("abyss_insurance"))
+	Builder.add_choice_btn(ov._btn_box, "LEAVE — Take the banked loot", "secondary", 98.0, false, func() -> void: finish(ov, false, true))
 
 
 ## The run ends (a retreat, a fall, or the insurance ad after one): pays and shows the summary.
@@ -91,11 +91,11 @@ static func finish(ov: ExpeditionOverlay, keep_stretch: bool, fell: bool) -> voi
 	var reached: int = ab.floor_num if fell else ab.cleared
 	var paid: Dictionary = em.call("end_abyss", keep_stretch)
 	ov._clear_buttons(); ov._backdrop.visible = true; ov._sheet.dismiss()
-	ov._title_lbl.text = ("FALLEN ON FLOOR %d" if fell else "RETREATED FROM FLOOR %d") % reached
-	var relic_txt: String = "" if (paid.get("relics", []) as Array).is_empty() else "\nRelics: %d" % (paid["relics"] as Array).size()
-	ov._sub_lbl.text = "Your best: floor %d cleared\nYou take home: %d Gold  •  %d Stones  •  %d Gems  •  %d Hell Ember%s" % [AbyssRun.best_floor(), int(paid.get("gold", 0)), int(paid.get("upgradeStones", 0)),
+	ov._title_lbl.text = Loc.t("FALLEN ON FLOOR %d" if fell else "RETREATED FROM FLOOR %d") % reached
+	var relic_txt: String = "" if (paid.get("relics", []) as Array).is_empty() else "\n" + Loc.t("Relics: %d") % (paid["relics"] as Array).size()
+	ov._sub_lbl.text = Loc.t("Your best: floor %d cleared\nYou take home: %d Gold  •  %d Stones  •  %d Gems  •  %d Hell Ember%s") % [AbyssRun.best_floor(), int(paid.get("gold", 0)), int(paid.get("upgradeStones", 0)),
 		int(paid.get("gems", 0)), int(paid.get("hellEmber", 0)), relic_txt]
-	Builder.add_choice_btn(ov._btn_box, "RETURN HOME", GOLD, 100.0, false, func() -> void: ov._hud.call("_return_home_or_restart"))
+	Builder.add_choice_btn(ov._btn_box, "RETURN HOME", "secondary", 100.0, false, func() -> void: ov._hud.call("_return_home_or_restart"))
 
 
 ## A new floor: its number and role, and any rule that joins here.
@@ -103,7 +103,7 @@ static func announce(ov: ExpeditionOverlay) -> void:
 	var ab: AbyssRun = _ab(ov)
 	if ab == null: return
 	for r: Dictionary in ab.new_rules:
-		toast(ov, "THE ABYSS DEEPENS: %s" % str(r.get("name", "")).to_upper(), str(r.get("desc", "")), BLOOD)
+		toast(ov, Loc.t("THE ABYSS DEEPENS: %s") % Loc.up(str(r.get("name", ""))), Loc.t(str(r.get("desc", ""))), BLOOD)
 
 
 ## A number that changed kicks: it swells and settles.

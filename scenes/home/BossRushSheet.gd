@@ -53,7 +53,7 @@ func _build_shell() -> void:
 	head.add_child(title)
 	var close_btn := Button.new()
 	close_btn.text = "X"; close_btn.custom_minimum_size = Vector2(96, 96)
-	close_btn.add_theme_font_size_override("font_size", 28); close_btn.theme_type_variation = "BtnDanger"; close_btn.focus_mode = Control.FOCUS_NONE
+	close_btn.add_theme_font_size_override("font_size", 28); ButtonKit.assign(close_btn, "danger"); close_btn.focus_mode = Control.FOCUS_NONE
 	close_btn.pressed.connect(_on_close)
 	head.add_child(close_btn)
 	_info = Label.new()
@@ -77,8 +77,8 @@ func _build_shell() -> void:
 func _refresh() -> void:
 	var dm: Node = get_tree().root.get_node("DataManager")
 	var names: Array[String] = []
-	for id: String in BossRushRun.roster(): names.append(str((dm.call("get_enemy", id) as Dictionary).get("name", id)))
-	_info.text = "%s (finale)\nAs strong as at stage %s  •  each variant pays once a week\nNew week in %s" % [
+	for id: String in BossRushRun.roster(): names.append(Loc.t(str((dm.call("get_enemy", id) as Dictionary).get("name", id))))
+	_info.text = Loc.t("%s (finale)\nAs strong as at stage %s  •  each variant pays once a week\nNew week in %s") % [
 		"  →  ".join(names), BountyRun.level_name(), BossRushRun.reset_text()]
 	for c: Node in _list.get_children(): _list.remove_child(c); c.queue_free()   # out at once, so the new rows keep their names
 	for v: Dictionary in BossRushRun.variants(): _list.add_child(_row(v))
@@ -93,6 +93,7 @@ func _row(v: Dictionary) -> Control:
 	var claimed: bool = BossRushRun.is_claimed(id)
 	var p := Button.new()
 	p.name = "Rush_%s" % id
+	ButtonKit.card(p, "a Boss Rush variant row (its CHALLENGE is the role button)")
 	p.custom_minimum_size = Vector2(0, ROW_MIN)
 	p.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	p.focus_mode = Control.FOCUS_NONE
@@ -120,9 +121,9 @@ func _row(v: Dictionary) -> Control:
 	body.add_child(_label(BossRushOverlay.title_of(id), "heading", col.lightened(0.15)))
 	body.add_child(_label(str(v.get("desc", "")), "small", UiTokens.TEXT, HORIZONTAL_ALIGNMENT_LEFT, true))
 	var rew: Dictionary = BossRushRun.reward(id)
-	body.add_child(_label("CLAIMED THIS WEEK  •  for the record" if claimed else "THIS WEEK: %d GOLD  •  %d STONES  •  %d GEMS" % [int(rew["gold"]), int(rew["upgradeStones"]), int(rew["gems"])], "small", UiTokens.GOLD if claimed else UiTokens.GOLD_LIGHT, HORIZONTAL_ALIGNMENT_LEFT, true))
+	body.add_child(_label(Loc.t("CLAIMED THIS WEEK  •  for the record") if claimed else Loc.t("THIS WEEK: %d GOLD  •  %d STONES  •  %d GEMS") % [int(rew["gold"]), int(rew["upgradeStones"]), int(rew["gems"])], "small", UiTokens.GOLD if claimed else UiTokens.GOLD_LIGHT, HORIZONTAL_ALIGNMENT_LEFT, true))
 	var best: int = BossRushRun.best_hits(id)
-	var rec: String = ("BEST: %d HIT%s" % [best, "" if best == 1 else "S"]) if best >= 0 else ("FIRST CLEAR: %s" % _first_text(id))
+	var rec: String = Loc.n("BEST: %d HIT", "BEST: %d HITS", best) if best >= 0 else (Loc.t("FIRST CLEAR: %s") % _first_text(id))
 	body.add_child(_label(rec, "small", UiTokens.TEXT_MUTED))
 	var side := VBoxContainer.new()
 	side.custom_minimum_size = Vector2(200, 0); side.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -133,7 +134,7 @@ func _row(v: Dictionary) -> Control:
 		b.name = "RushGo_%s" % id
 		b.text = "CHALLENGE"
 		b.custom_minimum_size = Vector2(200, 100); b.focus_mode = Control.FOCUS_NONE
-		if not claimed: b.theme_type_variation = "BtnPrimary"   # a claimed week keeps the plain stone button
+		ButtonKit.assign(b, "secondary" if claimed else "primary")   # a claimed week keeps the plain slate button
 		b.add_theme_font_size_override("font_size", 28)
 		b.disabled = not BossRushRun.can_start(id)
 		b.pressed.connect(func() -> void: started.emit(id))
@@ -154,7 +155,7 @@ func _row(v: Dictionary) -> Control:
 
 static func _first_text(id: String) -> String:
 	var fr: Dictionary = BossRushRun.first_reward(id)
-	return "A RELIC" if bool(fr.get("relic", false)) else BossRushRun.reward_text(fr)
+	return Loc.t("A RELIC") if bool(fr.get("relic", false)) else BossRushRun.reward_text(fr)
 
 
 func _label(text: String, role: String, col: Color, align: HorizontalAlignment = HORIZONTAL_ALIGNMENT_LEFT, wrap: bool = false) -> Label:
@@ -163,6 +164,7 @@ func _label(text: String, role: String, col: Color, align: HorizontalAlignment =
 	if wrap: l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	else: l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS; l.clip_text = true   # one line: every row keeps its height
 	UiTokens.style(l, role, col)
+	if not wrap: ModeCatalog.fit_line(l)
 	return l
 
 

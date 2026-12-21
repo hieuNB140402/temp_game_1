@@ -19,7 +19,8 @@ func _initialize() -> void:
 	var sm: Node = root.get_node("SaveManager")
 	sm.set("save_path", "user://test_layout_tmp.dat")
 	sm.call("reset_save")
-	(sm.get("data") as Dictionary)["roster"]["selectedHeroId"] = "hero_hellfire_samurai"
+	Loc.apply_env()   # BLADE_LANG=vi: the same 444 states with Vietnamese text (longer words)
+	(sm.get("data") as Dictionary)["roster"]["selectedHeroId"] = "hero_aldric_veyr"
 	await _self_check()
 	var sa: Node = root.get_node("SafeArea")
 	for ins: String in INSETS:
@@ -85,9 +86,11 @@ func _home(tag: String, vp: Vector2, safe: Rect2) -> void:
 		sc.call("switch_tab", t)
 		await _wait(12)
 		_check(sc, safe, "%s home/%s" % [tag, t])
+	await _shop_states(tag, sc, safe)
+	await _hero_states(tag, sc, safe)
 	sc.call("switch_tab", "HOME")
 	await _wait(6)
-	for m: String in ["SettingsModal", "IAPModal"]:
+	for m: String in ["SettingsModal"]:
 		var modal: Control = sc.get_node(m)
 		HomeModals.open(modal)
 		await _wait(15)
@@ -100,12 +103,18 @@ func _home(tag: String, vp: Vector2, safe: Rect2) -> void:
 		var pop: Control = (sc.get("_popups") as Dictionary)[k]
 		_check(pop, safe, "%s popup/%s" % [tag, k])
 		pop.visible = false
+	for cur: String in ["gold", "gems"]:   # the watch-an-ad dialog behind a "+" of the top bar
+		sc.call("_open_boost", cur)
+		await _wait(15)
+		var boost: Control = (sc.get("_popups") as Dictionary)["boost"]
+		_check(boost, safe, "%s boost/%s" % [tag, cur])
+		boost.visible = false
 	sc.call("_open_skill_tree")
 	await _wait(15)
 	var host: Node = sc.get("popup_host")
 	_check(host.get_child(host.get_child_count() - 1), safe, "%s skill tree" % tag)
 	host.get_child(host.get_child_count() - 1).queue_free()   # the skill tree closes before Home is checked again
-	var prog: Dictionary = root.get_node("SaveManager").get("data")["progression"]   # a cleared stage: CURSED beside PLAY, the skulls, the Curse sheet
+	var prog: Dictionary = root.get_node("SaveManager").get("data")["progression"]   # a cleared stage: the CURSED tab under the banner, the skulls, the Curse sheet
 	for i: int in range(1, 11): prog["clearedStages"]["1:%d" % i] = true
 	prog["selectedChapter"] = 1; prog["selectedStage"] = 9
 	CursedRun.record("1:9", 3)
@@ -139,6 +148,95 @@ func _home(tag: String, vp: Vector2, safe: Rect2) -> void:
 	prog["clearedStages"] = {}; prog["selectedStage"] = 1; CursedRun.store()["marks"] = {}
 	sv.queue_free()
 	await _wait(2)
+
+
+## The Shop's page (one scroll of two parts) at its top, middle and bottom, with a chest result in the strip, a hero for sale, the A chest's free ad
+## on its cooldown, the owner's ad offers and the weekly bonus half taken (Gold x3, Gems x3, one special key); short screens scroll, so each position is checked.
+func _shop_states(tag: String, sc: Node, safe: Rect2) -> void:
+	var sm: Node = root.get_node("SaveManager")
+	var eco: Dictionary = root.get_node("DataManager").call("get_economy") as Dictionary
+	var saved_offers: Variant = eco.get("dailyAdOffers")
+	var saved_wallet: Dictionary = (sm.data["currencies"] as Dictionary).duplicate()
+	eco["dailyAdOffers"] = [{"id": "ad_daily_gold", "currency": "gold", "amount": 350, "limitPerDay": 3}, {"id": "ad_daily_gems", "currency": "gems", "amount": 30, "limitPerDay": 3},
+			{"id": "ad_daily_key", "currency": "goldenKeys", "amount": 1, "limitPerDay": 1}]
+	for k: String in ["gold", "gems", "standardKeys", "goldenKeys"]:
+		(sm.data["currencies"] as Dictionary)[k] = {"gold": 12000, "gems": 900, "standardKeys": 3, "goldenKeys": 2}[k]
+	(sm.data["pityCounters"] as Dictionary)["box_golden"] = 17
+	var now: int = int(sm.call("get_now_unix"))
+	(sm.data["adMilestones"] as Dictionary)["boxAdHistory"] = {"box_standard": {"dayKey": str(sm.call("get_day_key", now)), "count": 1, "lastTs": now - 60}}
+	var tiers: Array[Dictionary] = Economy.weekly_ad_tiers()   # the weekly bonus: the first tier taken, the second open, the rest shut
+	(sm.data["adMilestones"] as Dictionary)["weeklyAdsWatched"] = int(tiers[1]["ads"]); (sm.data["adMilestones"] as Dictionary)["claimedWeeklyTiers"] = [int(tiers[0]["ads"])]
+	sc.call("switch_tab", "SHOP")
+	await _wait(8)
+	var tab: ShopLootboxTab = (sc.get("shop_tab_host") as Control).get_child(0) as ShopLootboxTab
+	tab.call("_open_box", "box_golden", "PRIMARY")   # the strip shows an item
+	await _wait(8)
+	var far: int = int(tab.scroll.get_v_scroll_bar().max_value)
+	if far < 100: fails.append("%s shop page does not scroll (%d)" % [tag, far])
+	for at: int in [0, far / 2, far]:
+		tab.scroll.scroll_vertical = at
+		await _wait(4)
+		_check(sc, safe, "%s shop/scrolled to %d" % [tag, at])
+	tab.scroll.scroll_vertical = 0
+	eco["dailyAdOffers"] = saved_offers
+	sm.data["currencies"] = saved_wallet
+	(sm.data["pityCounters"] as Dictionary)["box_golden"] = 0
+	(sm.data["adMilestones"] as Dictionary)["boxAdHistory"] = {}
+	(sm.data["adMilestones"] as Dictionary)["weeklyAdsWatched"] = 0; (sm.data["adMilestones"] as Dictionary)["claimedWeeklyTiers"] = []
+	sm.data["inventory"] = []
+	tab.refresh()
+	await _wait(3)
+
+
+## The Hero tab with a full bag (worn gear on both heroes, three merge-able copies, a Relic), its dialogs and screens, and a hero not yet unlocked.
+func _hero_states(tag: String, sc: Node, safe: Rect2) -> void:
+	var im: Node = root.get_node("InventoryManager")
+	var sm: Node = root.get_node("SaveManager")
+	var ids: Array[String] = []
+	(sm.data["roster"] as Dictionary)["unlockedHeroes"] = ["hero_aldric_veyr", "hero_hellfire_samurai"]   # a new save has only Aldric open
+	for t: Array in [["eq_iron_katana", 1], ["eq_iron_katana", 3], ["eq_iron_katana", 1], ["eq_crimson_reaper", 7], ["eq_crypt_plate", 4],
+			["eq_sovereign_mail", 2], ["eq_bone_signet", 1], ["eq_eclipse_band", 1], ["eq_void_bell", 3], ["eq_warden_seal", 6],
+			["eq_oathbreaker_blade", 9], ["eq_ember_charm", 1], ["eq_ashen_rosary", 1], ["eq_blood_loop", 5], ["eq_eclipse_reaver", 1], ["eq_black_sun_heart", 1]]:   # every rank, SSS (red) too
+		ids.append(str((im.call("add_equipment_instance", t[0], t[1], false) as Dictionary)["instanceId"]))
+	for k: int in [3, 4, 7, 9]:
+		im.call("equip_item", "hero_hellfire_samurai", ids[k])
+	im.call("equip_item", "hero_aldric_veyr", ids[10])
+	RelicVault.grant("rl_cursed_crown", false)
+	(sm.data["progression"] as Dictionary)["clearedStages"]["1:10"] = true   # the first Relic slot opens
+	sc.call("switch_tab", "HERO")
+	await _wait(12)
+	var tab: HeroGearTab = (sc.get("hero_tab_host") as Control).get_child(0) as HeroGearTab
+	tab.refresh()
+	await _wait(10)
+	_check(sc, safe, "%s hero/full bag" % tag)
+	var host: Node = sc.get("popup_host")
+	var opens: Dictionary = {"item dialog": func() -> void: tab.call("_open_item", ids[1]), "worn item dialog": func() -> void: tab.call("_open_item", ids[3]),
+			"stats dialog": func() -> void: tab.call("_on_stats_pressed"), "upgrade screen": func() -> void: tab.call("_open_upgrade", ids[3]),
+			"merge screen": func() -> void: tab.call("_open_merge"), "relic list": func() -> void: tab.call("open_relic_slot", 0)}
+	for k: String in opens:
+		(opens[k] as Callable).call()
+		await _wait(15)
+		if host.get_child_count() == 0:
+			fails.append("%s hero/%s did not open" % [tag, k])
+			continue
+		var top: Node = host.get_child(host.get_child_count() - 1)
+		_check(top, safe, "%s hero/%s" % [tag, k])
+		top.queue_free()
+		await _wait(3)
+	(sm.data["roster"] as Dictionary)["unlockedHeroes"] = ["hero_aldric_veyr"]
+	tab.refresh()
+	tab.call("_on_avatar", "hero_hellfire_samurai")   # a hero not yet unlocked (the samurai, A, bought with Gems): UNLOCK and FREE TRIAL under his plate
+	await _wait(12)
+	_check(sc, safe, "%s hero/locked hero" % tag)
+	(sm.data["roster"] as Dictionary)["unlockedHeroes"] = ["hero_aldric_veyr", "hero_hellfire_samurai"]
+	tab.call("_on_avatar", "hero_hellfire_samurai")
+	await _wait(6)
+	sm.data["inventory"] = []
+	sm.data["roster"]["equipped"] = {}
+	sm.data.erase("relics")
+	(sm.data["progression"] as Dictionary)["clearedStages"].erase("1:10")
+	tab.refresh()
+	await _wait(4)
 
 
 func _battle(tag: String, vp: Vector2, safe: Rect2, expedition: bool) -> void:
@@ -241,7 +339,7 @@ func _survival_field(tag: String, vp: Vector2, safe: Rect2) -> void:
 		if absf(hud.enemy_card.size.y - card_h) > 0.5: fails.append("%s survival: the enemy card grew with three affixes (%.0f -> %.0f)" % [tag, card_h, hud.enemy_card.size.y])
 		for id: String in ah.icons:
 			if not cr.encloses((ah.icons[id] as Control).get_global_rect()): fails.append("%s survival: affix %s outside the enemy card" % [tag, id])
-		if ah.row.get_global_rect().intersects(hud.wave_lbl.get_global_rect()): fails.append("%s survival: the affix icons cover the wave label" % tag)
+		if hud.wave_lbl.visible and ah.row.get_global_rect().intersects(hud.wave_lbl.get_global_rect()): fails.append("%s survival: the affix icons cover the wave label" % tag)
 		ah.open()
 		await _wait(3)
 		if not safe.encloses(ah.card.get_global_rect()): fails.append("%s survival: the affix card outside the safe area" % tag)
