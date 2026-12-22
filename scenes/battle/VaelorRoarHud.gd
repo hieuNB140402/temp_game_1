@@ -13,7 +13,6 @@ extends Node
 const CHEST: Vector2 = Vector2(0.0, -190.0)
 const ASH: String = "res://assets/sprites/vfx/enemy_vaelor/ash_ember_burst"
 const RING: String = "res://assets/sprites/vfx/enemy_vaelor/roar_shockwave_ring"
-const CALL: Color = Color("ff8a2a")
 const GLITCH_SEC: float = 0.22
 
 var hud: BattleHUD
@@ -36,7 +35,6 @@ static func attach(h: BattleHUD, f: BattleFSM) -> VaelorRoarHud:
 	var bus: Node = h.get_tree().root.get_node("EventBus")
 	bus.connect("battle_state_changed", m._on_state)
 	bus.connect("defense_resolved", m._on_defense)
-	bus.connect("enemy_passive", m._on_passive)
 	return m
 
 
@@ -105,10 +103,3 @@ func _on_defense(result: String, _dmg: int) -> void:
 	if ring != null: ring.burst()
 	VaelorRoarFx.glitch(hud, hud.hero_actor, GLITCH_SEC)
 	FxFlip.play(_world(), ASH, hud.hero_actor.to_global(CHEST) + Vector2(-40.0, 0.0), {"px": 5.5, "z": 40})
-
-
-func _on_passive(kind: String, value: int) -> void:
-	if kind != "roar_ring": return
-	var need: int = VaelorRoar.needed(fsm.active_attack)
-	if value < need:   # the third one says DAZED itself (VeyrathRendHud)
-		hud._spawn_floating_text(Loc.t("ROAR %d/%d") % [value, need], hud.hero_actor.position + Vector2(10.0, -330.0), CALL, 34)

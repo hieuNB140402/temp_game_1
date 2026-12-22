@@ -11,49 +11,17 @@ extends Node
 ## Attached by PassiveHud for every fight; it shows nothing unless the enemy's attacks use it. A second attach only rebinds the FSM.
 
 const FOG_SHADER: Shader = preload("res://assets/shaders/fog.gdshader")
-const COL: Color = Color("b9a6d6")
 const HAZE: Color = Color(0.36, 0.30, 0.46)
 const HEAD: Vector2 = Vector2(0.0, -250.0)
 const CHEST: Vector2 = Vector2(0.0, -190.0)
 const TORN_COL: Array[String] = ["d97bff", "ff9a55", "9fd0ff", "cdbd9d"]
-const TORN_NAME: Array[String] = ["ASURA REALM", "FLAME BODY", "SHIELD", "GUARD"]   # English keys (the floating Label translates them)
 
 var hud: BattleHUD
 var fsm: BattleFSM
-var _row: _Row
 var _motes: CPUParticles2D
 var _haze: Node2D
 var _serial: int = 0
 var _poll: float = 0.0
-
-
-## "BLINDED" and a shut eye, centred on the node's position (the text baseline).
-class _Row extends Control:
-	const EYE: Array[String] = ["..#####..", ".#.....#.", "#..###..#", ".#.....#.", "..#####.."]
-	const FS: int = 28
-	const PX: float = 5.0
-	var on: bool = false
-	var live: bool = false   # the blinded enemy turn is now
-
-	func _draw() -> void:
-		if not on: return
-		var f: Font = UiTokens.bold_font()
-		var word: String = Loc.t("BLINDED")
-		var tw: float = f.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, FS).x
-		var w: float = tw + 12.0 + 9.0 * PX
-		var x: float = -w * 0.5
-		var col: Color = Color.WHITE.lerp(COL, 0.35) if live else COL
-		draw_string_outline(f, Vector2(x, 0.0), word, HORIZONTAL_ALIGNMENT_LEFT, -1, FS, 8, UiTokens.INK)
-		draw_string(f, Vector2(x, 0.0), word, HORIZONTAL_ALIGNMENT_LEFT, -1, FS, col)
-		x += tw + 12.0
-		for pass_i: int in range(2):   # ink outline, then the eye with a slash across it
-			for y: int in range(EYE.size()):
-				for c: int in range(9):
-					if EYE[y][c] != "#": continue
-					var r := Rect2(Vector2(x + float(c) * PX, -6.0 * PX + float(y) * PX), Vector2(PX, PX))
-					draw_rect(r.grow(3.0) if pass_i == 0 else r, UiTokens.INK if pass_i == 0 else col)
-		for i: int in range(8):
-			draw_rect(Rect2(Vector2(x + float(i) * PX + 2.0, -6.5 * PX + float(7 - i) * PX * 0.7), Vector2(PX, PX)), Color("d8323c"))
 
 
 static func attach(h: BattleHUD, f: BattleFSM) -> VeyrathGaleHud:
@@ -72,9 +40,6 @@ static func attach(h: BattleHUD, f: BattleFSM) -> VeyrathGaleHud:
 
 
 func _build() -> void:
-	_row = _Row.new()
-	_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	hud.floating_layer.add_child(_row)
 	var bus: Node = get_tree().root.get_node("EventBus")
 	bus.connect("enemy_passive", _on_passive)
 	bus.connect("battle_state_changed", _on_state)
@@ -101,13 +66,10 @@ func _on_passive(kind: String, value: int) -> void:
 	if fsm == null: return
 	if kind == "blind":
 		VeyrathGaleFx.blind(_world(), hud.hero_actor.to_global(HEAD))
-		hud._spawn_floating_text("BLINDED", hud.hero_actor.position + Vector2(0.0, -360.0), COL, 40)
 		_poll = 0.0
 	elif kind == "buff_torn":
-		var i: int = clampi(value, 0, TORN_NAME.size() - 1)
+		var i: int = clampi(value, 0, TORN_COL.size() - 1)
 		VeyrathGaleFx.torn(_world(), hud.hero_actor.to_global(CHEST), Color(TORN_COL[i]))
-		hud._spawn_floating_text("BUFF TORN", hud.hero_actor.position + Vector2(0.0, -400.0), Color("d46bff"), 44)
-		hud._spawn_floating_text(TORN_NAME[i], hud.hero_actor.position + Vector2(0.0, -350.0), Color(TORN_COL[i]), 30)
 
 
 func _on_state(state: int) -> void:
@@ -198,16 +160,10 @@ func _set_haze(on: bool) -> void:
 
 
 func _process(delta: float) -> void:
-	if hud == null or fsm == null or _row == null: return
-	_row.position = hud.hero_actor.position + Vector2(0.0, HeroRows.y(hud, "blind", _row.on))
+	if hud == null or fsm == null: return
 	if _motes != null: _motes.global_position = hud.hero_actor.to_global(HEAD)
 	_poll -= delta
 	if _poll > 0.0: return
 	_poll = 0.1
 	var on: bool = not VeyrathGale.blind_status(fsm).is_empty() and fsm.player_hp > 0
-	var live: bool = fsm.mech.blind < 1.0
-	if on != _row.on or live != _row.live:
-		_row.on = on
-		_row.live = live
-		_row.queue_redraw()
 	if _motes != null and _motes.emitting != on: _motes.emitting = on

@@ -1,15 +1,12 @@
 class_name WardenHud
 extends Node
-## What Althea's statuses look like (WardenCombat), beside BastionHud, which draws the rows and floats the calls:
+## What Althea's statuses look like (WardenCombat), on the fighters:
 ##   on her:        a Moonwick ember for every stack at the kit's five orbit points round her hat and shoulders (rig.json "fx_points")
 ##   on the enemy:  a small Hexburn flame for every stack at its feet and shoulder, the Moonmark hanging on its chest
-## and the kit's own 16 x 16 icon, colour and call of each status.
+## Her statuses are icons in the status strips (StatusBook).
 
 const DIR: String = "res://assets/sprites/vfx/hero_althea/"
 const PX: float = 4.963
-const COLS: Dictionary = {"HEXBURN": Color("e68bff"), "MOONMARK": Color("fde898"), "ENFEEBLE": Color("ff92c0"), "FRACTURE": Color("f2c85c"),
-	"MOONWICK": Color("e68bff"), "WARD": Color("fde898"), "IRON_VEIL": Color("d8e2ea"), "ASTRAL_MIGHT": Color("f2c85c"),
-	"SPELLMIRROR": Color("fcd8ff")}
 const HEX_AT: Array[Vector2] = [Vector2(-70.0, -34.0), Vector2(52.0, -34.0), Vector2(-46.0, -214.0)]
 
 static var fx_ctx: Dictionary = {}   # what her layers ask about (FxLayers "minStacks", "needs"); empty for the other heroes
@@ -20,10 +17,6 @@ var _hexes: Array[AnimatedSprite2D] = []
 var _mark: AnimatedSprite2D
 var _mirror: AnimatedSprite2D
 var _t: float = 0.0
-
-
-static func icon(kind: String) -> Texture2D:
-	return load("res://assets/sprites/vfx/hero_althea/icons/%s.png" % kind.to_lower()) as Texture2D if COLS.has(kind) else null
 
 
 static func attach(h: BattleHUD) -> void:
@@ -75,23 +68,3 @@ static func answer(hud: BattleHUD) -> void:
 	VfxKit.later(host, 0.32, func() -> void:
 		if is_instance_valid(hud) and is_instance_valid(hud.hero_actor):
 			FxLayers.play(host, "vfx_althea_answer", {"hero": hud.hero_actor.global_position, "enemy": stand, "hero_node": hud.hero_actor, "enemy_node": hud.enemy_actor}))
-
-
-static func call_out(hud: BattleHUD, kind: String, b: WardenCombat) -> void:
-	var e: Vector2 = hud.enemy_actor.position + Vector2(-60.0, -300.0)
-	var h: Vector2 = hud.hero_actor.position + Vector2(0.0, -400.0)
-	match kind:
-		"HEXBURN": hud._spawn_floating_text("HEXBURN", e, COLS[kind], 30)
-		"HEX_REFRESH": hud._spawn_floating_text("HEXBURN RENEWED", e + Vector2(0.0, -120.0), COLS["HEXBURN"], 28)
-		"MOONMARK": hud._spawn_floating_text("MOONMARK", e + Vector2(0.0, -40.0), COLS[kind], 32)
-		"ENFEEBLE": hud._spawn_floating_text(Loc.t("ENFEEBLED -%d%%") % roundi(100.0 * float(b.cfg.get("enfeebleCut", 0.2))), e + Vector2(0.0, -40.0), COLS[kind], 30)
-		"FRACTURE": hud._spawn_floating_text(Loc.t("FRACTURED +%d%%") % roundi(100.0 * float(b.cfg.get("fractureTaken", 0.15))), e + Vector2(0.0, -80.0), COLS[kind], 30)
-		"MOONWICK": hud._spawn_floating_text("+1 MOONWICK", h + Vector2(0.0, -80.0), COLS[kind], 28)
-		"WARD": hud._spawn_floating_text(Loc.t("WARD +%d") % b.shield, h, COLS[kind], 32)
-		"MARK_BURST": hud._spawn_floating_text("MOONMARK SHATTERED", e + Vector2(0.0, -80.0), COLS["MOONMARK"], 34)
-		"HEX_BURST": hud._spawn_floating_text("HEXBURN DETONATED", e + Vector2(0.0, -120.0), COLS["HEXBURN"], 32)
-		"CURSES": hud._spawn_floating_text("CURSES RENEWED", e + Vector2(0.0, -40.0), COLS["ENFEEBLE"], 28)
-		"SPELLMIRROR": hud._spawn_floating_text("SPELLMIRROR", h, COLS[kind], 32)
-		"ASTRAL_MIGHT": hud._spawn_floating_text(Loc.t("ASTRAL MIGHT +%d%%") % roundi(b.atk_up * 100.0), h + Vector2(0.0, -40.0), COLS[kind], 32)
-		"AP": hud._spawn_floating_text("+%d AP" % b.ap_back, h + Vector2(0.0, -40.0), COLS["ASTRAL_MIGHT"], 34)
-		"IRON_VEIL": hud._spawn_floating_text("IRON VEIL", h + Vector2(0.0, -40.0), COLS[kind], 30)

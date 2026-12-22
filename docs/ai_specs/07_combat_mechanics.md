@@ -51,7 +51,7 @@ the battle screen's side in `scenes/battle/CombatMechHud.gd` and `HudCues.gd`. T
 - `data/expedition.json` `mutators[BLIND_FOG].timing`: `cueLeadMult 0.6` (each hit's warning comes 40% later: `telegraphCueMs =
   impact - (impact - cue) x 0.6`, `CombatMech.cue_hits`, cached per attack) and `hideCueType true`. `RunEffects.timing()` folds
   every effect's `timing` (product / or); the validator checks `cueLeadMult` in 0.2..1 and `hideCueType` a bool.
-- With `hideCueType` the glow is one pale colour for every hit, the banner says `IN THE FOG: LISTEN` then `NOW!`, both buttons
+- With `hideCueType` the glow is one pale colour for every hit, the banner only names the move, both buttons
   flash, the enemy closes in at the same pace either way. Only the cue sounds tell them apart (`sfx_cue_parryable` a short high
   ping, `sfx_cue_unblockable` a deep low boom). The windows and the parry / dodge rules are unchanged.
 - Screen: a pixel fog (fbm banks, 4 px cells, stepped alpha) drawn into a quarter-size SubViewport at z 20 over the arena,
@@ -77,3 +77,10 @@ the battle screen's side in `scenes/battle/CombatMechHud.gd` and `HudCues.gd`. T
 
 `enemy_staggered(on: bool)`, `execution_landed(killed: bool)`, `perfect_chain_changed(count: int, milestone: int)`;
 `status_detonated` also carries `BLOODFIRE`.
+
+## What the battle screen tells (2026-12-23)
+
+- **Cues** (`HudCues`): the banner names the enemy's move (`name` of the attack). Gold = parry, red = dodge: the banner's rim, the light on the enemy, and the button to press stays lit while the other dims. Under fog nothing tells them apart. A hazard names itself (THE GROUND BURNS!, FIRE TRAP!, BLADE TRAP!).
+- **Statuses**: `StatusBook.hero(fsm)` / `enemy(fsm)` read every status from the FSM as `{kind, good, n, name, desc}`; `StatusStrip` draws them under each HP bar and pops what is new or grown, or a Relic / affix that acts (`StatusStrip.pop`); `StatusSheet` explains them on a tap and closes when the hero's decision ends.
+- **The hold card** (`SkillDetail`) shows `SkillFacts.estimate`: the same steps as `PlayerActionResolver.resolve` without a critical hit and without side effects.
+- **Floating texts left**: damage, heals, PERFECT, NOT PERFECT (Boss Rush), REGENERATES, EXTRA TURN, what a shield took, STAGGERED.

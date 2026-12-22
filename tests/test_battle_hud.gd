@@ -70,6 +70,7 @@ func _initialize() -> void:
 	chk("a wide viewport keeps the HUD at 1080 units", HudLayout.content_width(Vector2(2560, 1440), {}) == 1080.0 and HudLayout.content_width(Vector2(1080, 1920), {}) == 1080.0 and HudLayout.content_width(Vector2(720, 1280), {}) == 720.0)
 	hud._apply_responsive_layout()
 
+	await _wait(TurnPlate.SECS + 0.3)   # "YOUR TURN" glides off first
 	# --- skill deck: the basic attack across the width, the rest in a two-column grid, SKIP TURN on its own at the bottom, hold to inspect
 	var deck_grid: GridContainer = hud.skill_buttons_box.get_node_or_null("Grid") as GridContainer
 	var basic_btn: Button = hud.skill_buttons_box.get_child(0) as Button

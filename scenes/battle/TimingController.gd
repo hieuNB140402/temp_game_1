@@ -1,8 +1,10 @@
 class_name TimingController
 extends RefCounted
-## Millisecond-accurate evaluation for Perfect Parry, Parry, Dodge, Delayed Feints, and 250ms anti-spam lockout.
+## Millisecond-accurate evaluation for Perfect Parry, Parry, Dodge, Delayed Feints, and the recovery after a defence that met nothing.
 
-const INPUT_LOCKOUT_MS: int = 250
+## A dodge or a parry is a whole move (like Clair Obscur: Expedition 33): pressed at the wrong moment it plays out and the hero must recover before the
+## next one. A press while recovering starts the recovery again, so mashing never defends (at 250 ms and no restart, blind tapping defended 80 to 100%).
+const RECOVERY_MS: int = 600
 const PERFECT_PARRY_WINDOW_MS: int = 60
 const PERFECT_DODGE_WINDOW_MS: int = 85
 
@@ -28,9 +30,15 @@ func is_locked_out(rel_time_ms: int) -> bool:
 	return _lockout_until_ms >= 0 and rel_time_ms < _lockout_until_ms
 
 
+## How much of the recovery is left at `rel_time_ms`: 1 just after the missed press, 0 when the hero can defend again.
+func recovery_left(rel_time_ms: int) -> float:
+	return clampf(float(_lockout_until_ms - rel_time_ms) / float(RECOVERY_MS), 0.0, 1.0) if _lockout_until_ms >= 0 else 0.0
+
+
 func submit_defense_tap(action: String, hit_data: Dictionary, rel_time_ms: int = -1) -> Dictionary:
 	var t_ms: int = get_elapsed_ms() if rel_time_ms < 0 else rel_time_ms
 	if is_locked_out(t_ms):
+		_lockout_until_ms = t_ms + RECOVERY_MS
 		return {
 			"accepted": false, "lockedOut": true, "result": "LOCKED_OUT",
 			"apGain": 0, "breakEnemy": false, "timeMs": t_ms,
@@ -43,7 +51,7 @@ func submit_defense_tap(action: String, hit_data: Dictionary, rel_time_ms: int =
 
 	if action == "PARRY":
 		if not can_parry:
-			_lockout_until_ms = t_ms + INPUT_LOCKOUT_MS
+			_lockout_until_ms = t_ms + RECOVERY_MS
 			return {
 				"accepted": true, "lockedOut": false, "result": "HIT",
 				"reason": "UNBLOCKABLE", "apGain": 0, "breakEnemy": false,
@@ -59,7 +67,7 @@ func submit_defense_tap(action: String, hit_data: Dictionary, rel_time_ms: int =
 				"accepted": true, "lockedOut": false, "result": "PARRY",
 				"apGain": 1, "breakEnemy": true, "deltaMs": delta_ms, "timeMs": t_ms,
 			}
-		_lockout_until_ms = t_ms + INPUT_LOCKOUT_MS
+		_lockout_until_ms = t_ms + RECOVERY_MS
 		return {
 			"accepted": true, "lockedOut": false, "result": "MISS_WINDOW",
 			"apGain": 0, "breakEnemy": false, "deltaMs": delta_ms, "timeMs": t_ms,
@@ -67,7 +75,7 @@ func submit_defense_tap(action: String, hit_data: Dictionary, rel_time_ms: int =
 
 	if action == "DODGE":
 		if not can_dodge:
-			_lockout_until_ms = t_ms + INPUT_LOCKOUT_MS
+			_lockout_until_ms = t_ms + RECOVERY_MS
 			return {
 				"accepted": true, "lockedOut": false, "result": "HIT",
 				"reason": "UNDODGEABLE", "apGain": 0, "breakEnemy": false,
@@ -83,7 +91,7 @@ func submit_defense_tap(action: String, hit_data: Dictionary, rel_time_ms: int =
 				"accepted": true, "lockedOut": false, "result": "DODGE",
 				"apGain": 0, "breakEnemy": false, "deltaMs": delta_ms, "timeMs": t_ms,
 			}
-		_lockout_until_ms = t_ms + INPUT_LOCKOUT_MS
+		_lockout_until_ms = t_ms + RECOVERY_MS
 		return {
 			"accepted": true, "lockedOut": false, "result": "MISS_WINDOW",
 			"apGain": 0, "breakEnemy": false, "deltaMs": delta_ms, "timeMs": t_ms,

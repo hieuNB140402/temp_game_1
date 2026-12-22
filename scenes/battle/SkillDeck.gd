@@ -1,7 +1,7 @@
 class_name SkillDeck
 extends RefCounted
 ## The skill area of the battle screen (the owner's mock-up, 2026-12-21): the basic attack across the width with its ember
-## edge, the other skills two by two (icon, name, a cost chip with the AP diamond), a rule and SKIP TURN at the bottom right.
+## edge, the other skills two by two (its picture with the icons of its effects, name, a cost chip with the AP diamond), a rule and SKIP TURN at the bottom right.
 ## Tap casts; holding a skill for HOLD_SEC shows its details instead (the card closes on release and that press casts nothing).
 
 const HOLD_SEC: float = 0.35
@@ -12,7 +12,7 @@ const V_GAP: float = 20.0
 const FOOTER_H: float = 130.0  # the rule and SKIP TURN under the skills
 
 
-static func rebuild(decision_box: VBoxContainer, box: VBoxContainer, dm: Node, hero_data: Dictionary, stats: Dictionary, on_pick: Callable, on_skip: Callable) -> Dictionary:
+static func rebuild(decision_box: VBoxContainer, box: VBoxContainer, dm: Node, hero_data: Dictionary, fsm: BattleFSM, on_pick: Callable, on_skip: Callable) -> Dictionary:
 	_footer(decision_box, on_skip)
 	for child: Node in box.get_children():
 		box.remove_child(child)   # now, so the new grid takes the name "Grid"
@@ -50,7 +50,7 @@ static func rebuild(decision_box: VBoxContainer, box: VBoxContainer, dm: Node, h
 			VfxKit.later(btn, HOLD_SEC, func() -> void:
 				if bool(btn.get_meta(&"held", false)):
 					btn.set_meta(&"long", true)
-					SkillDetail.show_for(btn, sk, int(btn.get_meta(&"ap_cost", cost)), stats, SkillInfo.tree_desc(hero_id, sid, btn.get_tree()))))   # real time: a slow-motion beat must not stretch the hold
+					SkillDetail.show_for(btn, sk, int(btn.get_meta(&"ap_cost", cost)), fsm, SkillInfo.tree_desc(hero_id, sid, btn.get_tree()))))   # real time: a slow-motion beat must not stretch the hold
 		btn.button_up.connect(func() -> void:
 			btn.set_meta(&"held", false)
 			_hold_strip(btn, false)
@@ -61,7 +61,7 @@ static func rebuild(decision_box: VBoxContainer, box: VBoxContainer, dm: Node, h
 			box.add_child(btn)
 		else:
 			grid.add_child(btn)
-		btn_map[sid] = {"btn": btn, "cost": cost, "skill": sk, "stats": stats}
+		btn_map[sid] = {"btn": btn, "cost": cost, "skill": sk}
 	box.add_child(grid)
 	fit(decision_box, float(decision_box.get_meta(&"deck_h", 0.0)))
 	return btn_map
@@ -158,14 +158,12 @@ static func _skill_button(sk: Dictionary, cost: int, basic: bool) -> Button:
 	var hb := HBoxContainer.new()
 	hb.name = "Row"
 	hb.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	hb.offset_left = 26.0
+	hb.offset_left = 8.0
 	hb.offset_right = -20.0
 	hb.add_theme_constant_override("separation", 14)
 	hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	btn.add_child(hb)
-	var ic: TextureRect = UiKit.icon_rect(kind_icon(sk), 54)
-	ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	hb.add_child(ic)
+	hb.add_child(_tile(sk, 84.0 if basic else 92.0))
 	var name_lbl := Label.new()
 	name_lbl.name = "Name"
 	name_lbl.text = str(sk.get("name", ""))
@@ -215,19 +213,37 @@ static func _set_cost(btn: Button, sk: Dictionary, cost: int, affordable: bool) 
 	(btn.get_node("Row/Cost/Box/Gem") as HudChrome.Diamond).dear = not affordable and not gain
 
 
-## An icon for what a skill mostly does: a buff, several hits, a drain, a pierce, a heavy break or a plain cut.
-static func kind_icon(sk: Dictionary) -> String:
-	if bool(sk.get("selfOnly", false)) or bool(sk.get("noDamage", false)):
-		return "shield"
-	if float(sk.get("lifestealRatio", 0.0)) > 0.0 or float(sk.get("hpCostPct", 0.0)) > 0.0:
-		return "drop"
-	if int(sk.get("hits", 1)) > 1:
-		return "swords"
-	if float(sk.get("ignoreDefRatio", 0.0)) >= 0.25:
-		return "bolt"
-	if int(sk.get("breakDamage", 0)) >= 50:
-		return "skull"
-	return "sword"
+## The skill's own picture (captured from the fight) in a thin frame, with up to two icons of what it brings in its lower corner.
+static func _tile(sk: Dictionary, h: float) -> Control:
+	var box := Control.new()
+	box.name = "Tile"
+	box.custom_minimum_size = Vector2(roundf(h * 1.32), h)
+	box.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.clip_contents = true
+	var back := ColorRect.new()
+	back.color = UiTokens.INK
+	back.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	back.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(back)
+	var tex: Texture2D = SkillTreeArt.picture(str(sk.get("id", "")), true)
+	if tex != null:
+		var t: TextureRect = SkillTreeArt.picture_rect(tex)
+		t.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 3)
+		box.add_child(t)
+	var x: float = 3.0
+	for kind: String in SkillFacts.badges(sk):
+		var plate := ColorRect.new()   # the pictures are busy: each icon sits on ink
+		plate.color = Color("17131aee")
+		plate.position = Vector2(x, h - 39.0); plate.size = Vector2(36.0, 37.0)
+		plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		box.add_child(plate)
+		var ic: TextureRect = SkillDetail._icon(kind, 32.0)
+		ic.position = Vector2(x + 2.0, h - 37.0)
+		ic.size = Vector2(32.0, 32.0)
+		box.add_child(ic)
+		x += 38.0
+	return box
 
 
 ## While a skill is held, an ember strip fills along its bottom edge over HOLD_SEC (then the details open).

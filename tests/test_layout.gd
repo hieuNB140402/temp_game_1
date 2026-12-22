@@ -328,7 +328,7 @@ func _survival_field(tag: String, vp: Vector2, safe: Rect2) -> void:
 	await _wait(60)
 	var hud: BattleHUD = bs.get_node("HUD") as BattleHUD
 	var ah: AffixHud = hud.get_node_or_null("AffixHud") as AffixHud
-	if ah == null or ah.icons.is_empty(): fails.append("%s survival affixes did not show" % tag)
+	if ah == null or ah.fsm.affixes.ids.is_empty(): fails.append("%s survival affixes did not show" % tag)
 	else:
 		var card_h: float = hud.enemy_card.size.y
 		ah.fsm.affixes = EnemyAffixes.new((SurvivalRun.cfg()["affixes"] as Array).slice(0, 3))
@@ -337,13 +337,12 @@ func _survival_field(tag: String, vp: Vector2, safe: Rect2) -> void:
 		_check(hud, safe, "%s battle/survival" % tag)
 		var cr: Rect2 = hud.enemy_card.get_global_rect()
 		if absf(hud.enemy_card.size.y - card_h) > 0.5: fails.append("%s survival: the enemy card grew with three affixes (%.0f -> %.0f)" % [tag, card_h, hud.enemy_card.size.y])
-		for id: String in ah.icons:
-			if not cr.encloses((ah.icons[id] as Control).get_global_rect()): fails.append("%s survival: affix %s outside the enemy card" % [tag, id])
-		if hud.wave_lbl.visible and ah.row.get_global_rect().intersects(hud.wave_lbl.get_global_rect()): fails.append("%s survival: the affix icons cover the wave label" % tag)
-		ah.open()
-		await _wait(3)
-		if not safe.encloses(ah.card.get_global_rect()): fails.append("%s survival: the affix card outside the safe area" % tag)
-		ah._close()
+		StatusSheet.open(hud, true)
+		await _wait(4)
+		var sheet: Node = hud.get_node_or_null("StatusSheet")
+		if sheet != null:
+			if not safe.encloses((sheet.get_child(0) as Control).get_global_rect()): fails.append("%s survival: the status sheet outside the safe area" % tag)
+			sheet.free()
 	root.get_node("ExpeditionManager").set("active_run", false)
 	prog["clearedStages"] = {}
 	sv.queue_free()

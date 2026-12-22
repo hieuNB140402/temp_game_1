@@ -7,7 +7,6 @@ extends Node2D
 ## target) sends the brand's fire back to him in gold and floats EXTRA TURN.
 
 const LOOK: Array[String] = ["karma_ash", "karma_inferno", "karma_purgatory", "karma_realm"]
-const NAME: Array[String] = ["ASH STANCE", "INFERNO STANCE", "PURGATORY STANCE", "ASURA REALM"]   # English keys: the floating name is the Label text, translated by the engine
 const COLOR: Array[Color] = [Color(0.86, 0.78, 0.64), Color(1.0, 0.36, 0.12), Color(0.44, 0.72, 1.0), Color(0.85, 0.45, 1.0)]
 const PX: float = 4.963                         # the samurai's art pixel (pt): the pixel brand and its bob step on it
 const MARK_AT: Vector2 = Vector2(-22.0, -397.0)   # the brand over the enemy, from its feet (clear of Malvok horns; make_mark_fx.py MARK)
@@ -231,18 +230,6 @@ func _stance_burst(stance: int) -> void:
 		VfxKit.flare(fx, tip - hero.global_position, col.lightened(0.5), 100.0, 0.24)
 	else:   # no rig: a small updraft in the stance's colour
 		KarmaVfx.burst(fx, Vector2(0, -90), 14, Vector2(90.0, 200.0), 0.6, Vector2(3.0, 5.0), ramp, Vector2.UP, 12.0, Vector2(0.0, -60.0), Vector2(30.0, 70.0), 0.5)
-	var lbl := Label.new()
-	lbl.text = NAME[stance]
-	lbl.add_theme_font_size_override("font_size", 26)
-	lbl.add_theme_color_override("font_color", col.lightened(0.25))
-	lbl.add_theme_color_override("font_outline_color", Color(0.05, 0.03, 0.04))
-	lbl.add_theme_constant_override("outline_size", 6)
-	lbl.position = Vector2(-90.0, -320.0)
-	lbl.z_index = 40
-	fx.add_child(lbl)
-	var tw: Tween = lbl.create_tween().set_ignore_time_scale(true).set_parallel(true)
-	tw.tween_property(lbl, "position:y", -360.0, 0.9).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	tw.tween_property(lbl, "modulate:a", 0.0, 0.4).set_delay(0.6)
 
 
 ## Where a point of the hero's katana is (0 hilt .. 1 tip) in scene space; Vector2.ZERO when the hero has no rig.

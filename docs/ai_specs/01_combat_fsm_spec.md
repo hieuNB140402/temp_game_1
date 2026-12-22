@@ -36,7 +36,8 @@ All transitions go through `change_state(next_state: State)`. Combat pacing is *
 
 ## 3. Timing Rules (`TimingController.gd`)
 Let `delta_ms = abs(tap_time_ms - impact_time_ms)`.
-- **Anti-Spam Lockout:** Any failed or premature tap outside valid windows triggers **`INPUT_LOCKOUT_MS = 250`** where subsequent taps are ignored.
+- **Recovery (anti-spam, 2026-12-23):** a dodge or a parry is a whole move, like in Clair Obscur: Expedition 33. A press outside the window plays the move and starts **`RECOVERY_MS = 600`** (`TimingController`), in which nothing can be defended; a press while recovering starts it again, so mashing never defends. DODGE and PARRY react to the touch (`ACTION_MODE_BUTTON_PRESS`) and show the recovery as a dark face the light climbs back over (`DefenseGuard`).
+- **Breather (2026-12-23):** after the enemy's turn (and as a fight begins) the "YOUR TURN" plate (`TurnPlate`, 1 s) glides over the skill area; the skills show, and can be pressed, only after it. No plate before an extra action. It is HUD only: the FSM is already in `PLAYER_DECISION`, so sims do not see it.
 - **`PERFECT_PARRY` (`canParry == true`, `delta_ms <= 60ms`):**
   - `0` damage taken, **`+2 AP`**, `1.5x` Parry Break damage, strips **`1` Mechanic Shield layer**, and under **`POISON_MIASMA`** cleanses poison & heals **`5% Max HP`** (the mutator's `parry` trigger with `perfect: true`; parry Blessings heal / give AP through `parry` triggers too).
 - **`PARRY` (`canParry == true`, `60ms < delta_ms <= hero.parryWindowMs + bonus`):**

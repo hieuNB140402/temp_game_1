@@ -3,6 +3,14 @@
 Cập nhật: 2026-12-22. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đến 15.7, 16.1, 16.2 đang làm). Việc phát hành chi tiết nằm ở
 `docs/release_checklist_android.md`. Ở đây chỉ gom những việc còn dở, theo thứ tự nên làm.
 
+**VIỆC CÒN PHẢI LÀM: đổi nền trận (Đợt 3 của màn chơi chính, ghi 2026-12-23).** Hiện cả 20 màn dùng chung một nền `bg_battle.png`.
+- [ ] Bạn gửi 6 ảnh, mỗi chương một nền thường và một nền boss: `bg_ch1.png`, `bg_ch1_boss.png` (nhà thờ đổ nát), `bg_ch2.png`, `bg_ch2_boss.png` (đầm lầy ám khí), `bg_ch3.png`, `bg_ch3_boss.png` (cõi sương mù). Mô tả cho AI vẽ: `art_src/asset_prompt/BACKGROUND_PROMPT.md`. Gửi từng ảnh một cũng được.
+- [ ] Chỉnh từng ảnh về lưới pixel và bảng màu của game, gửi bạn duyệt từng cái.
+- [ ] Gắn nền theo chương và trận boss; mỗi màn trong chương đổi nhẹ ánh sáng, thời tiết; các chế độ dùng lại nền hợp với kẻ địch.
+- [ ] Chạy test, xem bộ nhớ và FPS trên Pixel 3.
+
+**Màn chơi chính, sửa 8 vấn đề (Task 20.10 và 20.11, 2026-12-23): Đợt 1 và 2 đã vào game** (chống bấm loạn, bảng LƯỢT CỦA BẠN, chữ gọn, một hàng trạng thái, thẻ chi tiết, tranh trên nút chiêu). Còn mở: chưa chạy trên Pixel 3 (xem cỡ icon, huy hiệu và chữ trên máy thật).
+
 **Màn kỹ năng theo ảnh mẫu, cấp kỹ năng (Task 20.8), cuộn dọc và thanh cuộn góc cạnh cả game (Task 20.9), 2026-12-22: xong.** 5 cấp, trả bằng Vàng, mỗi cấp +8% hiệu quả chính. Còn mở: cài lên Pixel 3 để xem chữ, nút, vùng an toàn và độ khựng khi mở màn. Đổi hình một chiêu thì phải chụp lại tranh của chiêu đó.
 
 **Samurai đã chỉnh lại xong 20/20 mục (Task 20.4, 2026-12-22)**: động tác dựng lại từng mục, hiệu ứng giữ kiểu cũ, số liệu giữ nguyên; tuyệt kỹ Yama's Slash dùng tiếng thật bạn gửi. Đã cài lên Pixel 3 (mở được, log sạch). Còn mở: đo FPS trong trận trên máy. Tiếp theo: Althea theo cùng cách (xong, Task 20.5).

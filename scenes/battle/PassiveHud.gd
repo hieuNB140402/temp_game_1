@@ -15,60 +15,13 @@ const RUST_TINT: Color = Color(1.0, 0.84, 0.72)
 
 var hud: BattleHUD
 var fsm: BattleFSM
-var _chips: _Chips
-var _call: VBoxContainer
+var _stacks: int = 0   # Bleed on the hero
+var _rust: int = 0
 var _drip: CPUParticles2D
 var _flakes: CPUParticles2D
 var _spurt: CPUParticles2D
 var _spray: CPUParticles2D
 var _poll: float = 0.0
-
-
-## BLEED and its blood drops, then RUST n, drawn in place (the drops are no font glyphs) and centred on the node's position (the text baseline).
-class _Chips extends Control:
-	const DROP: Array[String] = ["..#..", "..#..", ".###.", ".###.", "#####", "#####", ".###."]
-	const RED: Color = Color("d8323c")
-	const RUST: Color = Color("d07a3a")
-	const FS: int = 28
-	const PX: float = 5.0
-	var stacks: int = 0
-	var total: int = 3
-	var rust: int = 0
-
-	func _draw() -> void:
-		var f: Font = UiTokens.bold_font()
-		var bleed_txt: String = Loc.t("BLEED")
-		var bleed_w: float = f.get_string_size(bleed_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, FS).x + 12.0 + float(total) * 6.0 * PX
-		var rust_txt: String = Loc.t("RUST %d") % rust
-		var w: float = (bleed_w if stacks > 0 else 0.0) + (20.0 if stacks > 0 and rust > 0 else 0.0) + (f.get_string_size(rust_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, FS).x if rust > 0 else 0.0)
-		var x: float = -w * 0.5
-		if stacks > 0:
-			_text(f, Vector2(x, 0.0), bleed_txt, RED)
-			x += f.get_string_size(bleed_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, FS).x + 12.0
-			for i: int in range(total):
-				_drop(Vector2(x, -7.0 * PX + 2.0), i < stacks)
-				x += 6.0 * PX
-			x += 20.0
-		if rust > 0:
-			_text(f, Vector2(x, 0.0), rust_txt, RUST)
-
-	func _text(f: Font, at: Vector2, s: String, col: Color) -> void:
-		draw_string_outline(f, at, s, HORIZONTAL_ALIGNMENT_LEFT, -1, FS, 8, UiTokens.INK)
-		draw_string(f, at, s, HORIZONTAL_ALIGNMENT_LEFT, -1, FS, col)
-
-	func _drop(at: Vector2, lit: bool) -> void:
-		for pass_i: int in range(2):   # an ink outline first, then the drop
-			for y: int in range(DROP.size()):
-				for x: int in range(5):
-					if DROP[y][x] != "#": continue
-					var r := Rect2(at + Vector2(float(x), float(y)) * PX, Vector2(PX, PX))
-					if pass_i == 0:
-						draw_rect(r.grow(3.0), UiTokens.INK)
-						continue
-					var c: Color = RED if lit else UiTokens.STONE_600
-					if lit and x == 1 and y == 4: c = Color("ff9aa0")   # a glint
-					elif lit and y == 6: c = UiTokens.BLOOD
-					draw_rect(r, c)
 
 
 static func attach(h: BattleHUD, f: BattleFSM) -> PassiveHud:
@@ -99,21 +52,6 @@ static func attach(h: BattleHUD, f: BattleFSM) -> PassiveHud:
 
 
 func _build() -> void:
-	_chips = _Chips.new()
-	_chips.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	hud.floating_layer.add_child(_chips)
-	_call = VBoxContainer.new()
-	_call.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_call.add_theme_constant_override("separation", -6)
-	for t: Array in [["SPINED CARAPACE", "heading", UiTokens.EMBER_LIGHT], ["LEAP SKILLS -30%", "caption", UiTokens.TEXT]]:
-		var l := Label.new()
-		l.text = str(t[0])
-		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		UiTokens.style(l, str(t[1]), t[2] as Color)
-		_call.add_child(l)
-	_call.visible = false
-	hud.floating_layer.add_child(_call)
 	get_tree().root.get_node("EventBus").connect("enemy_passive", _on_passive)
 	_build_fx.call_deferred()   # the battle world may still be adding its children when the HUD attaches
 
@@ -149,12 +87,8 @@ func _sync() -> void:
 
 
 func _set_braced(on: bool) -> void:
-	_call.visible = on
 	var g: EnemyRigGlow = _glow()
 	if g != null: g.on = on
-	if on:
-		_call.scale = Vector2(1.5, 1.5)
-		_call.create_tween().tween_property(_call, "scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
 func _glow() -> EnemyRigGlow:
@@ -171,30 +105,22 @@ func _on_passive(kind: String, value: int) -> void:
 	match kind:
 		"bleed":
 			if _spurt != null: EnemyFxKit.fire(_spurt, _chest())
-			hud._spawn_floating_text(Loc.t("BLEED %d/%d") % [value, int(fsm.passives.rust.get("burstAt", 3))], at, BLEED_COL, 34)
 		"rust":
 			if _spray != null: EnemyFxKit.fire(_spray, _chest())
 			var host: Node = hud.get_parent().get_node_or_null("BattleJuiceController")
 			if host != null:
 				VfxKit.flare(host, _chest(), RUST_COL, 150.0, 0.5, 0.35)
-			hud._spawn_floating_text(Loc.t("RUSTED: HEALING -%d%%") % roundi(100.0 * (1.0 - float(fsm.passives.rust.get("healMult", 0.5)))), at + Vector2(0, -40), RUST_COL, 36)
 			hud.get_tree().root.get_node("EventBus").emit_signal("camera_shake_requested", 8.0, 0.16)
-		"rust_heal":
-			hud._spawn_floating_text("HEAL HALVED", hud.hero_actor.position + Vector2(0.0, -340.0), RUST_COL, 30)
 		"carapace":
 			_set_braced(value > 0)
 		"carapace_hit":
 			var g: EnemyRigGlow = _glow()
 			if g != null: g.glance()
-			hud._spawn_floating_text(Loc.t("RESISTED -%d%%") % value, hud.enemy_actor.position + Vector2(0.0, -190.0), UiTokens.EMBER_LIGHT, 34)   # mid-body: under the damage number and the call
 	_poll = 0.0
 
 
 func _process(delta: float) -> void:
 	if hud == null or fsm == null or _drip == null: return
-	_chips.position = hud.hero_actor.position + Vector2(0.0, HeroRows.y(hud, "bleed", _chips.stacks > 0 or _chips.rust > 0))
-	_call.position = hud.enemy_actor.position + Vector2(-_call.size.x * 0.5, -455.0)
-	_call.pivot_offset = _call.size * 0.5
 	_drip.global_position = _chest()
 	_flakes.global_position = _chest() + Vector2(0.0, -40.0)
 	_poll -= delta
@@ -203,16 +129,15 @@ func _process(delta: float) -> void:
 	var n: int = EnemyPassives.stacks(fsm._statuses["player"] as Array) + VeyrathRend.bleeds(fsm._statuses["player"] as Array)
 	var r: int = EnemyPassives.rust_turns(fsm)
 	var alive: bool = fsm.player_hp > 0
-	if n > 0 and n != _chips.stacks: _drip.amount = 6 + 5 * mini(n, 3)   # more stacks, a heavier drip
+	if n > 0 and n != _stacks: _drip.amount = 6 + 5 * mini(n, 3)   # more stacks, a heavier drip
 	_drip.emitting = n > 0 and alive
 	_flakes.emitting = r > 0 and alive
-	if (r > 0) != (_chips.rust > 0):   # the body takes a rust tint while it lasts (only the alpha of visual_root is animated elsewhere)
+	if (r > 0) != (_rust > 0):   # the body takes a rust tint while it lasts (only the alpha of visual_root is animated elsewhere)
 		var vr: Node2D = hud.hero_actor.visual_root
 		var t: Color = RUST_TINT if r > 0 else Color.WHITE
 		vr.modulate = Color(t.r, t.g, t.b, vr.modulate.a)
-	if n != _chips.stacks or r != _chips.rust:
-		_chips.stacks = n
-		_chips.rust = r
-		_chips.total = maxi(1, int(fsm.passives.rust.get("burstAt", 3))) if not fsm.passives.rust.is_empty() else maxi(1, n)   # no Rust passive: one drop a Bleed
-		_chips.queue_redraw()
-	if _call.visible != fsm.passives.braced: _set_braced(fsm.passives.braced)
+	if n != _stacks or r != _rust:
+		_stacks = n
+		_rust = r
+	var g: EnemyRigGlow = _glow()
+	if g != null and g.on != fsm.passives.braced: g.on = fsm.passives.braced

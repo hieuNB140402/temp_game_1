@@ -15,9 +15,6 @@ extends Node
 
 const CHEST: Vector2 = Vector2(0.0, -190.0)
 const SKY_TINT: Color = Color(0.62, 0.5, 0.82)
-const RED: Color = Color("ff245b")
-const PINK: Color = Color("ff4d9b")
-const VIOLET: Color = Color("c84bff")
 const MARK: String = "res://assets/sprites/vfx/enemy_veyrath/tu_khi_mark"
 
 var hud: BattleHUD
@@ -26,28 +23,6 @@ var _serial: int = 0
 var _dark: bool = false
 var _tint: Color = Color.WHITE
 var _sky_tw: Tween
-var _row: _FearRow
-
-
-class _FearRow extends Control:   # FEAR n and a small cracked shield, centred on the node (the text baseline)
-	const FS: int = 28
-	const ICON: Array[String] = [".#####.", "##.####", "###.###", "####.##", ".##.##.", "..#.#..", "...#..."]
-	var turns: int = 0
-
-	func _draw() -> void:
-		if turns <= 0: return
-		var f: Font = UiTokens.bold_font()
-		var txt: String = Loc.t("FEAR %d") % turns
-		var w: float = f.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, FS).x + 44.0
-		var x: float = -w * 0.5
-		for pass_i: int in range(2):
-			for y: int in range(ICON.size()):
-				for c: int in range(7):
-					if ICON[y][c] != "#": continue
-					var r := Rect2(Vector2(x + float(c) * 5.0, -34.0 + float(y) * 5.0), Vector2(5.0, 5.0))
-					draw_rect(r.grow(3.0) if pass_i == 0 else r, UiTokens.INK if pass_i == 0 else VeyrathNightfallHud.PINK)
-		draw_string_outline(f, Vector2(x + 44.0, 0.0), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, FS, 8, UiTokens.INK)
-		draw_string(f, Vector2(x + 44.0, 0.0), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, FS, VeyrathNightfallHud.PINK)
 
 
 static func attach(h: BattleHUD, f: BattleFSM) -> VeyrathNightfallHud:
@@ -60,9 +35,6 @@ static func attach(h: BattleHUD, f: BattleFSM) -> VeyrathNightfallHud:
 	m.hud = h
 	m.fsm = f
 	h.add_child(m)
-	m._row = _FearRow.new()
-	m._row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	h.floating_layer.add_child(m._row)
 	var bus: Node = h.get_tree().root.get_node("EventBus")
 	bus.connect("battle_state_changed", m._on_state)
 	bus.connect("enemy_passive", m._on_passive)
@@ -177,18 +149,6 @@ func _on_passive(kind: String, value: int) -> void:
 		"nightfall_consume":
 			for i: int in range(value):
 				FxFlip.play(_world(), MARK, hero.to_global(CHEST) + Vector2((float(i) - float(value - 1) * 0.5) * 70.0, -40.0), {"px": 5.0, "z": 40, "loop": true, "life": 0.45})
-			var bonus: float = 0.0
-			var hits: Array = fsm.active_attack.get("hits", []) as Array
-			if fsm.hit_index < hits.size(): bonus = float((hits[fsm.hit_index] as Dictionary).get("consumeMiasma", 0.0))
-			hud._spawn_floating_text(Loc.t("MIASMA x%d CONSUMED +%d%%") % [value, roundi(bonus * float(value) * 100.0)], hero.position + Vector2(60.0, -410.0), VIOLET, 34)
-		"nightfall_fear":
-			var f: Dictionary = VeyrathNightfall.fear(fsm)
-			hud._spawn_floating_text("FEARED", hero.position + Vector2(-20.0, -350.0), PINK, 50)
-			hud._spawn_floating_text(Loc.t("DMG TAKEN +%d%%  -%d AP") % [roundi(float(f.get("vuln", 0.0)) * 100.0), int(f.get("ap", 1))], hero.position + Vector2(-20.0, -306.0), PINK, 28)
-		"nightfall_fear_ap":
-			if value > 0: get_tree().create_timer(0.9).timeout.connect(func() -> void: hud._spawn_floating_text(Loc.t("FEAR: -%d AP") % value, hero.position + Vector2(0.0, -300.0), PINK, 36))
-		"nightfall_pierce":
-			hud._spawn_floating_text("ARMOR IGNORED", hero.position + Vector2(30.0, -470.0), RED, 34)
 
 
 ## A landed hit with "toss" throws the hero up (the visual only; the push, if any, is EnemyMoveDirector's).
@@ -203,12 +163,3 @@ func _on_defense(result: String, _dmg: int) -> void:
 	tw.tween_property(vr, "position:y", 0.0, 0.22).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	tw.tween_property(vr, "position:y", -14.0, 0.06).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tw.tween_property(vr, "position:y", 0.0, 0.07).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-
-
-func _process(_delta: float) -> void:
-	if hud == null or fsm == null or _row == null: return
-	_row.position = hud.hero_actor.position + Vector2(0.0, HeroRows.y(hud, "fear", _row.turns > 0))
-	var n: int = VeyrathNightfall.fear_turns(fsm) if fsm.player_hp > 0 else 0
-	if n != _row.turns:
-		_row.turns = n
-		_row.queue_redraw()

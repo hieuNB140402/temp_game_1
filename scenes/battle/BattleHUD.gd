@@ -46,8 +46,7 @@ const ExpOverlayScript = preload("res://scenes/battle/ExpeditionOverlay.gd")
 var _prev_player_hp: int = -1
 var _prev_enemy_hp: int = -1
 var _prev_ap: int = -1
-var _prev_shield: int = 0
-var _prev_break: int = 0
+var _crit: bool = false
 var _last_wave_idx: int = -1
 var _double_loot_claimed: bool = false
 var _pending_ad_purpose: String = ""
@@ -56,6 +55,7 @@ var moves: EnemyMoveDirector   # the enemy's attack clips, approach, pushes and 
 var _ap_orbs: Array[Panel] = []
 var _exp_overlay: ExpeditionOverlay
 var _pause: PauseMenu
+var _turn_plate: TurnPlate   # "YOUR TURN" between the enemy's turn and the skills
 var _hero_fx: HudFx.BarFx
 var _enemy_fx: HudFx.BarFx
 var _break_fx: HudFx.BarFx
@@ -74,6 +74,8 @@ func _ready() -> void:
 	_pause = PauseMenu.attach(self); _pause.exit_confirmed.connect(_on_home_pressed)
 	_apply_responsive_layout()
 	if get_viewport() != null: get_viewport().size_changed.connect(_apply_responsive_layout); Responsive.on_safe_area_changed(self, _apply_responsive_layout)
+	_turn_plate = TurnPlate.attach(self); _turn_plate.done.connect(func() -> void: decision_box.visible = fsm.current_state == BattleFSM.State.PLAYER_DECISION; UiMotion.fade_in(decision_box, 0.12))
+	DefenseGuard.attach(dodge_btn, fsm, Color("5fe3ff")); DefenseGuard.attach(parry_btn, fsm, Color("ffd35a"))
 	_connect_signals(); moves = EnemyMoveDirector.new(); add_child(moves); moves.setup(self); _start_configured_battle()
 
 func _apply_responsive_layout() -> void:
@@ -85,7 +87,7 @@ func _connect_signals() -> void:
 		["battle_state_changed", _on_battle_state_changed], ["unit_hp_changed", _on_unit_hp_changed], ["unit_healed", _on_unit_healed],
 		["enemy_break_changed", _on_enemy_break_changed], ["enemy_shield_changed", _on_enemy_shield_changed], ["player_ap_changed", _on_player_ap_changed],
 		["player_action_started", _on_player_action_started],
-		["player_action_impact", _on_player_action_impact], ["status_detonated", _on_status_detonated], ["enemy_telegraph_cue", func(cp: bool, ms: int) -> void: HudCues.telegraph(self, cp, ms)],
+		["player_action_impact", _on_player_action_impact], ["enemy_telegraph_cue", func(cp: bool, ms: int) -> void: HudCues.telegraph(self, cp, ms)],
 		["enemy_feint_cue", func(_ms: int) -> void: HudCues.feint(self)], ["enemy_strike_frame_started", func(cp: bool, _w: int) -> void: HudCues.strike(self, cp)], ["defense_resolved", _on_defense_resolved],
 		["counterattack_triggered", _on_counterattack_triggered], ["karma_changed", func(_s: Dictionary) -> void: _refresh_skill_buttons(fsm.player_ap)], ["ad_reward_granted", _on_ad_reward_granted], ["ad_failed_or_closed", _on_ad_failed_or_closed],
 	]
@@ -112,7 +114,7 @@ func _start_configured_battle() -> void:
 
 func sync_combat_actors() -> void:
 	if fsm.hero_data.is_empty(): return
-	_prev_player_hp = fsm.player_hp; _prev_enemy_hp = fsm.enemy_hp; _prev_ap = fsm.player_ap; _prev_shield = fsm.enemy_shield; _last_wave_idx = -1
+	_prev_player_hp = fsm.player_hp; _prev_enemy_hp = fsm.enemy_hp; _prev_ap = fsm.player_ap; _last_wave_idx = -1
 	hero_name_lbl.text = str(fsm.hero_data.get("name", "Hero"))
 	hero_hp_bar.max_value = fsm.player_max_hp; _hero_fx.reset(fsm.player_hp); hero_hp_lbl.text = "%d / %d" % [fsm.player_hp, fsm.player_max_hp]
 	enemy_hp_bar.max_value = fsm.enemy_max_hp; _enemy_fx.reset(fsm.enemy_hp)
@@ -121,8 +123,8 @@ func sync_combat_actors() -> void:
 	hero_actor.set_home_position(hero_actor.position)
 	hero_actor.setup_unit(str(fsm.hero_data.get("id", SaveMigration.DEFAULT_HERO)), true, false); FxWarm.hero(fsm.hero_data)
 	_sync_enemy_header(); _refresh_enemy_hp_text()
-	_skill_btn_map = SkillDeck.rebuild(decision_box, skill_buttons_box, get_tree().root.get_node("DataManager"), fsm.hero_data, fsm.player_stats, func(sid: String) -> void: fsm.submit_player_action(sid), fsm.skip_turn)
-	_refresh_skill_buttons(fsm.player_ap); KarmaHud.attach(self, fsm, hero_card.get_node("VBox/StatusRow") as Control, enemy_card.get_node("VBox/StatusRow") as Control)
+	_skill_btn_map = SkillDeck.rebuild(decision_box, skill_buttons_box, get_tree().root.get_node("DataManager"), fsm.hero_data, fsm, func(sid: String) -> void: fsm.submit_player_action(sid), fsm.skip_turn)
+	_refresh_skill_buttons(fsm.player_ap); StatusStrip.attach(self); KarmaHud.attach(self, fsm)
 	CombatMechHud.attach(self, fsm); PassiveHud.attach(self, fsm); RelicHud.attach(self, fsm); AffixHud.attach(self, fsm)   # EXECUTE, STAGGERED, Perfect Chain, fog; enemy passives; the hero's Relics; a Survival enemy's affixes
 
 func _sync_enemy_header() -> void:
@@ -143,9 +145,9 @@ func _refresh_skill_buttons(current_ap: int) -> void:
 	SkillDeck.refresh(_skill_btn_map, fsm, current_ap)
 
 func _on_battle_state_changed(new_state: int) -> void:
-	decision_box.visible = new_state == BattleFSM.State.PLAYER_DECISION
+	var held: bool = _turn_plate.holds(new_state); decision_box.visible = new_state == BattleFSM.State.PLAYER_DECISION and not held
 	action_hint_lbl.visible = new_state in [BattleFSM.State.PLAYER_ACTION, BattleFSM.State.PLAYER_COUNTERATTACK]
-	defense_box.visible = new_state in [BattleFSM.State.ENEMY_TELEGRAPH, BattleFSM.State.ENEMY_HIT_RESOLVE]
+	defense_box.visible = new_state in [BattleFSM.State.ENEMY_TELEGRAPH, BattleFSM.State.ENEMY_HIT_RESOLVE]; HudCues.point(self, "")
 	if new_state == BattleFSM.State.BATTLE_VICTORY:
 		enemy_actor.play_defeated()
 		if _exp_overlay != null and _exp_overlay.handle_battle_victory(): modal_overlay.visible = false; _pause.set_available(false); return   # no pause over the expedition dialogs
@@ -159,7 +161,7 @@ func _on_battle_state_changed(new_state: int) -> void:
 		ThemeHelper.set_banner(state_banner_bg, state_banner, "", Color(0.94, 0.91, 0.84), Color(0.45, 0.40, 0.32), false)
 	elif new_state == BattleFSM.State.ENEMY_TELEGRAPH:
 		if not moves.begin(): enemy_actor.set_pose("telegraph")   # a rig enemy's hits have their own clips
-		ThemeHelper.set_banner(state_banner_bg, state_banner, "INCOMING ATTACK", Color(1.0, 0.82, 0.44), Color(0.75, 0.56, 0.24), false)
+		HudCues.name_attack(self)
 	modal_overlay.visible = new_state in [BattleFSM.State.REVIVE_PROMPT, BattleFSM.State.BATTLE_VICTORY, BattleFSM.State.BATTLE_DEFEAT]
 	revive_card.visible = new_state == BattleFSM.State.REVIVE_PROMPT
 	victory_card.visible = new_state == BattleFSM.State.BATTLE_VICTORY
@@ -171,29 +173,23 @@ func _on_battle_state_changed(new_state: int) -> void:
 
 func _on_player_action_started(skill_name: String, is_counter: bool) -> void:
 	action_hint_lbl.text = "%s!" % Loc.up(skill_name)
-	var ban_txt: String = (Loc.t("COUNTERATTACK! %s") % Loc.up(skill_name)) if is_counter else Loc.up(skill_name)
-	ThemeHelper.set_banner(state_banner_bg, state_banner, ban_txt, Color(1.0, 0.86, 0.42), Color(0.95, 0.26, 0.28) if is_counter else Color(0.86, 0.62, 0.24), true)
+	ThemeHelper.set_banner(state_banner_bg, state_banner, "", Color.WHITE, Color.WHITE, false)   # his own skill is named in the panel
 	if bool(fsm.get_active_skill().get("selfOnly", false)) and not is_counter: ThemeHelper.play_self_cast(hero_actor, fsm.get_active_skill())
 	elif SkillEffects.windup_ms(fsm.get_active_skill()) > 0 and not is_counter: ThemeHelper.play_windup_strike(hero_actor, enemy_actor.position.x, fsm.get_active_skill())
 	elif is_counter: ThemeHelper.play_counter_dash(hero_actor, enemy_actor, float(BattleFSM.COUNTER_LEAD_MS) / 1000.0)
 	else: SkillMotion.play(hero_actor, enemy_actor, fsm.get_active_skill(), moves.holds_hero_behind())
 func _on_unit_healed(is_player: bool, heal_amount: int) -> void:
 	_spawn_floating_text("+%d HP" % heal_amount, (hero_actor.position if is_player else enemy_actor.position) + Vector2(0, -295), Color(0.35, 1.0, 0.72), 40)
-func _on_status_detonated(status_type: String, burst_damage: int) -> void:
-	_spawn_floating_text(Loc.t("%s BURST! -%d") % [Loc.t(status_type), burst_damage], enemy_actor.position + Vector2(0, -335), Color(1.0, 0.48, 0.14), 40)
+func _on_status_detonated(_status_type: String, _burst_damage: int) -> void:
+	pass   # the damage number says it
 func _on_player_action_impact(_skill_name: String, _dmg: int, is_crit: bool) -> void:
-	if is_crit: _spawn_floating_text("CRITICAL!", enemy_actor.position + Vector2(0, -315), Color(1.0, 0.78, 0.26), 36)
-func _enemy_hp_text(hp: int) -> String: return "%d / %d" % [hp, fsm.enemy_max_hp]   # the shield layers are an icon in the status row
-func _refresh_enemy_hp_text() -> void: enemy_hp_lbl.text = _enemy_hp_text(fsm.enemy_hp); HudStyle.shield(self, fsm.enemy_shield)
+	_crit = is_crit   # its number is bigger and burns
+func _enemy_hp_text(hp: int) -> String: return "%d / %d" % [hp, fsm.enemy_max_hp]
+func _refresh_enemy_hp_text() -> void: enemy_hp_lbl.text = _enemy_hp_text(fsm.enemy_hp)
 func _on_enemy_shield_changed(cur: int, _max_s: int) -> void:
 	_refresh_enemy_hp_text()
-	if _prev_shield > cur and _prev_shield > 0:
-		_spawn_floating_text("SHIELD SHATTERED!" if cur <= 0 else (Loc.t("SHIELD -1 (%d LEFT)") % cur), enemy_actor.position + Vector2(0, -330), Color(0.45, 0.96, 1.0), 36)
-	_prev_shield = cur
 func _on_enemy_break_changed(current_break: int, max_break: int) -> void:
 	HudFx.set_bar(_break_fx, current_break, max_break)
-	if max_break > 0 and current_break >= max_break and _prev_break < max_break: _spawn_floating_text("GUARD BREAK!", enemy_actor.position + Vector2(0, -305), Color(0.42, 0.95, 1.0), 40)   # once per break (hits on a staggered enemy keep it full)
-	_prev_break = current_break
 func _on_player_ap_changed(current_ap: int, max_ap: int) -> void:
 	ap_lbl.text = "AP %d/%d" % [current_ap, max_ap]
 	if _ap_orbs.size() != max_ap: _ap_orbs = ThemeHelper.build_ap_orbs(ap_orbs_row, max_ap)
@@ -210,7 +206,7 @@ func _on_unit_hp_changed(is_player: bool, current_hp: int, max_hp: int) -> void:
 	else:
 		HudFx.set_bar(_enemy_fx, current_hp, max_hp); HudFx.count_label(enemy_hp_lbl, _prev_enemy_hp if _prev_enemy_hp >= 0 else current_hp, current_hp, _enemy_hp_text)
 		if _prev_enemy_hp > current_hp:
-			HudFx.shake(enemy_card, 7.0); enemy_actor.play_hurt(); _spawn_floating_text("-%d" % (_prev_enemy_hp - current_hp), enemy_actor.position + Vector2(0, -255), Color(1.0, 0.90, 0.42), 44)
+			HudFx.shake(enemy_card, 7.0); enemy_actor.play_hurt(); _spawn_floating_text(("-%d!" if _crit else "-%d") % (_prev_enemy_hp - current_hp), enemy_actor.position + Vector2(0, -255), Color(1.0, 0.56, 0.18) if _crit else Color(1.0, 0.90, 0.42), 64 if _crit else 44); _crit = false
 		_prev_enemy_hp = current_hp
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -221,27 +217,22 @@ func _unhandled_input(event: InputEvent) -> void:
 func _submit_defense(action: String) -> void:
 	var res: Dictionary = fsm.submit_defense_tap(action)
 	var outcome: String = str(res.get("result", ""))
-	if outcome == "MISS_WINDOW": _spawn_floating_text("TOO EARLY!", hero_actor.position + Vector2(0, -255), Color(0.85, 0.62, 0.35), 28)
-	elif outcome == "LOCKED_OUT": _spawn_floating_text("LOCKED (250ms)!", hero_actor.position + Vector2(0, -255), Color(0.70, 0.40, 0.45), 26)
+	if outcome == "MISS_WINDOW": hero_actor.play_parry_dodge(action == "PARRY")   # the move plays out all the same; the buttons go dark (DefenseGuard)
 	elif outcome == "IMPERFECT": _spawn_floating_text("NOT PERFECT!", hero_actor.position + Vector2(-20, -380), Color(1.0, 0.42, 0.40), 40)   # Boss Rush, Perfect
-	elif not bool(res.get("accepted", false)) and fsm.current_state == BattleFSM.State.ENEMY_TELEGRAPH:
-		_spawn_floating_text("WAIT FOR STRIKE!", hero_actor.position + Vector2(0, -255), Color(0.85, 0.75, 0.50), 26)
 
 func _on_defense_resolved(result: String, _damage_taken: int) -> void:
 	if result == "PERFECT_PARRY":
 		hero_actor.play_parry_dodge(true, true)   # the enemy recoils after the freeze (ClashFx)
-		_spawn_floating_text("PERFECT PARRY! +2 AP", hero_actor.position + Vector2(36, -290), Color(0.42, 1.0, 0.92), 42)
+		_spawn_floating_text("PERFECT", hero_actor.position + Vector2(36, -290), Color(0.42, 1.0, 0.92), 42)
 	elif result == "PARRY":
 		hero_actor.play_parry_dodge(true, false)
-		_spawn_floating_text("PARRY! +1 AP", hero_actor.position + Vector2(36, -280), Color(1.0, 0.91, 0.45), 40)
 	elif result == "PERFECT_DODGE":
-		hero_actor.play_parry_dodge(false, true); _spawn_floating_text("PERFECT DODGE!", hero_actor.position + Vector2(-18, -280), Color(0.40, 0.95, 1.0), 38)
+		hero_actor.play_parry_dodge(false, true); _spawn_floating_text("PERFECT", hero_actor.position + Vector2(-18, -280), Color(0.40, 0.95, 1.0), 38)
 	elif result == "DODGE":
-		hero_actor.play_parry_dodge(false, false); _spawn_floating_text("DODGE", hero_actor.position + Vector2(-18, -255), Color(0.75, 0.85, 0.95), 30)
+		hero_actor.play_parry_dodge(false, false)
 
 func _on_counterattack_triggered() -> void:
-	ThemeHelper.set_banner(state_banner_bg, state_banner, "COUNTERATTACK!", Color(1.0, 0.85, 0.35), Color(0.95, 0.28, 0.28), true)
-	VfxKit.later(self, float(BattleFSM.COUNTER_LEAD_MS) / 1000.0, func() -> void: _spawn_floating_text("COUNTER!", hero_actor.position + Vector2(90, -310), Color(1.0, 0.72, 0.28), 44), false)   # with the dash, after the parry beat
+	ThemeHelper.set_banner(state_banner_bg, state_banner, "", Color.WHITE, Color.WHITE, false)
 
 func _update_victory_modal() -> void:
 	var cleared: Dictionary = get_tree().root.get_node("SaveManager").get("data").get("progression", {}).get("clearedStages", {})

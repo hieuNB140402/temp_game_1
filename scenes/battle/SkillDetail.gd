@@ -1,14 +1,14 @@
 class_name SkillDetail
-extends PanelContainer
-## The hold-to-inspect card of a skill: its name on a plaque, the AP it costs, what it does (damage, hits, break,
-## pierce, statuses, the hero mechanic's tags) and the skill tree's description. One card per HUD layer, shown above
-## the skill area while a skill button is held and closed on release.
+extends Control
+## The hold-to-inspect card of a skill, built like the lower panel of the skill screen (SkillTreeDetail): its picture, its name and level, three big numbers
+## (the damage it would do to this enemy now, Break, AP), its effects one by one with their icons, and the coloured text. It is measured out of sight
+## first, then shown, always in the same place above the skills. One card per HUD layer; it closes on release.
 
-const MAX_W: float = 900.0
+const MAX_W: float = 1000.0
+const PIC: float = 268.0
 
-var _title: Label
-var _cost: Label
-var _body: VBoxContainer
+var _panel: PanelContainer
+var _serial: int = 0
 
 
 static func _card_for(btn: Control) -> SkillDetail:
@@ -19,83 +19,157 @@ static func _card_for(btn: Control) -> SkillDetail:
 		card = SkillDetail.new()
 		card.name = "SkillDetail"
 		card.visible = false
+		card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		card.z_index = 40
 		host.add_child(card)
 	return card
 
 
-static func show_for(btn: Control, sk: Dictionary, cost: int, stats: Dictionary, desc: String) -> void:
-	_card_for(btn).open(btn, sk, cost, stats, desc)
+static func show_for(btn: Control, sk: Dictionary, cost: int, fsm: BattleFSM, desc: String) -> void:
+	_card_for(btn).open(btn, sk, cost, fsm, desc)
 
 
 static func hide_from(btn: Control) -> void:
 	var layer: CanvasLayer = btn.get_canvas_layer_node()
 	var host: Node = layer if layer != null else btn.get_tree().current_scene
 	var card: SkillDetail = host.get_node_or_null("SkillDetail") as SkillDetail
-	if card != null and card.visible:
-		UiMotion.pop_out(card)
+	if card == null: return
+	card._serial += 1   # a card still being measured never shows
+	if card.visible: UiMotion.pop_out(card)
 
 
-func _ready() -> void:
-	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	z_index = 40
-	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 12)
-	vb.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(vb)
-	var head := HBoxContainer.new()
-	head.add_theme_constant_override("separation", 14)
-	vb.add_child(head)
-	_title = Label.new()
-	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(_title)
-	_cost = Label.new()
-	_cost.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	head.add_child(_cost)
-	vb.add_child(HSeparator.new())
-	_body = VBoxContainer.new()
-	_body.add_theme_constant_override("separation", 8)
-	vb.add_child(_body)
-	var hint := Label.new()
-	hint.text = "Release to close"
-	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	UiTokens.style(hint, "caption", UiTokens.TEXT_DIM)
-	vb.add_child(hint)
-
-
-func open(btn: Control, sk: Dictionary, cost: int, stats: Dictionary, desc: String) -> void:
-	_title.text = Loc.up(str(sk.get("name", ""))) + (("  " + Loc.t("Lv.%d") % int(sk["level"])) if sk.has("level") else "")
-	UiTokens.style(_title, "heading", UiTokens.GOLD_LIGHT)
-	_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_cost.text = SkillInfo.cost_text(sk, cost)
-	UiTokens.style(_cost, "number", UiTokens.JADE_LIGHT if cost == 0 else UiTokens.EMBER_LIGHT)
-	_cost.add_theme_font_size_override("font_size", 48)
-	for c: Node in _body.get_children():
-		c.queue_free()
-	var first: bool = true
-	for line: String in SkillInfo.lines(sk, stats, desc):
-		var l := Label.new()
-		l.text = line
-		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		UiTokens.style(l, "body" if first else "small", UiTokens.TEXT if first else UiTokens.TEXT_MUTED)
-		_body.add_child(l)
-		first = false
+func open(btn: Control, sk: Dictionary, cost: int, fsm: BattleFSM, desc: String) -> void:
+	_serial += 1
+	var mine: int = _serial
+	if _panel != null: _panel.queue_free()
 	var vp: Vector2 = btn.get_viewport().get_visible_rect().size
-	var w: float = minf(vp.x - 48.0, MAX_W)
-	custom_minimum_size = Vector2(w, 0.0)
-	size = Vector2(w, 0.0)
+	var w: float = minf(vp.x - 40.0, MAX_W)
+	_panel = PanelContainer.new()
+	var fr: StoneFrame = StoneFrame.make("panel").pad(30.0, 28.0, 28.0)
+	fr.crest = true
+	_panel.add_theme_stylebox_override("panel", fr)
+	_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_panel.custom_minimum_size = Vector2(w, 0.0)
+	_panel.modulate.a = 0.0
+	add_child(_panel)
 	visible = true
-	await get_tree().process_frame   # let the wrapped text take the card's width, then shrink the card to fit it
-	if not is_inside_tree():
-		return
-	reset_size()
-	await get_tree().process_frame
-	if not is_inside_tree():
-		return
-	var area_top: float = btn.get_global_rect().position.y   # above the whole skill area (its header included)
+	scale = Vector2.ONE; modulate.a = 1.0
+	_fill(sk, cost, fsm, desc)
+	for i: int in range(2): await get_tree().process_frame   # the wrapped texts take their width, then their height
+	if mine != _serial or not is_inside_tree(): return
+	_panel.reset_size()
+	var top: float = btn.get_global_rect().position.y
 	var n: Node = btn
-	while n != null and n.name != &"PlayerDecisionBox":
-		n = n.get_parent()
-	if n is Control:
-		area_top = (n as Control).get_global_rect().position.y
-	position = Vector2((vp.x - size.x) * 0.5, maxf(24.0, area_top - size.y - 28.0))
+	while n != null and n.name != &"PlayerDecisionBox": n = n.get_parent()
+	if n is Control: top = (n as Control).get_global_rect().position.y
+	size = _panel.size
+	position = Vector2((vp.x - size.x) * 0.5, maxf(24.0, top - size.y - 24.0)).round()
+	_panel.modulate.a = 1.0
 	UiMotion.pop_in(self)
+
+
+func _fill(sk: Dictionary, cost: int, fsm: BattleFSM, desc: String) -> void:
+	var hb := HBoxContainer.new()
+	hb.add_theme_constant_override("separation", 24)
+	hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_panel.add_child(hb)
+	hb.add_child(_picture(str(sk.get("id", ""))))
+	var vb := VBoxContainer.new()
+	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	vb.add_theme_constant_override("separation", 12)
+	hb.add_child(vb)
+	var head := HBoxContainer.new()
+	vb.add_child(head)
+	var nm: Label = _text(Loc.up(str(sk.get("name", ""))), 36, UiTokens.GOLD_LIGHT)
+	nm.name = "SkillName"
+	nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	UiKit.fit_font(nm, 500.0, 38, 22)
+	head.add_child(nm)
+	if sk.has("level"): head.add_child(_text(Loc.t("Lv.%d") % int(sk["level"]), 26, UiTokens.TEXT_MUTED))
+	vb.add_child(HudChrome.Rule.new())
+	var nums := HBoxContainer.new()
+	nums.add_theme_constant_override("separation", 18)
+	vb.add_child(nums)
+	_numbers(nums, sk, cost, fsm)
+	for e: Array in SkillFacts.effects(sk):
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 14)
+		vb.add_child(row)
+		row.add_child(_icon(str(e[0]), 48.0))
+		var t: RichTextLabel = SkillText.label(str(e[1]), 28)
+		t.add_theme_color_override("default_color", UiTokens.TEXT)
+		t.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(t)
+	if not desc.is_empty():
+		vb.add_child(HudChrome.Rule.new())
+		vb.add_child(SkillText.label(SkillLevels.text(Loc.t(desc), str(sk.get("id", "")), int(sk.get("level", 1))), 24))
+
+
+## Damage on this enemy (or what the skill does instead), Break, AP.
+func _numbers(row: HBoxContainer, sk: Dictionary, cost: int, fsm: BattleFSM) -> void:
+	var est: Dictionary = SkillFacts.estimate(fsm, sk)
+	if not est.is_empty():
+		var hits: int = int(est["hits"])
+		var sub: String = "%d%%" % int(est["percent"]) if int(est["percent"]) > 0 else ""
+		if hits > 1: sub = "%d x %d" % [hits, int(est["per_hit"])] + "  ·  " + sub
+		row.add_child(_number("Damage", str(int(est["total"])), sub, Color("ff8a70"), 1.5, "DamageValue"))
+	else:
+		var main: Array = SkillTreeDetail.main_number(sk, fsm.hero_data.get("mechanicConfig", {}) as Dictionary if fsm != null else {})
+		row.add_child(_number(str(main[0]), str(main[1]), "", UiTokens.JADE_LIGHT, 1.5, "MainValue"))
+	if int(sk.get("breakDamage", 0)) > 0: row.add_child(_number("Break", str(int(sk["breakDamage"])), "", Color("ffd24a"), 0.8, "BreakValue"))
+	var gain: bool = cost == 0 and int(sk.get("apGain", 0)) > 0
+	row.add_child(_number("AP", ("+%d" % int(sk["apGain"])) if gain else str(cost), "", UiTokens.ICE_LIGHT, 0.6, "ApValue"))
+
+
+func _number(caption: String, value: String, sub: String, col: Color, stretch: float, id: String) -> Control:
+	var v := VBoxContainer.new()
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	v.size_flags_stretch_ratio = stretch
+	v.add_theme_constant_override("separation", -8)
+	v.add_child(_text(Loc.t(caption), 22, UiTokens.TEXT_MUTED))
+	var line := HBoxContainer.new()
+	line.add_theme_constant_override("separation", 12)
+	v.add_child(line)
+	var big: Label = _text(value, 58, col)
+	big.name = id
+	line.add_child(big)
+	if not sub.is_empty():
+		var s: Label = _text(sub, 23, UiTokens.TEXT_MUTED)
+		s.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		line.add_child(s)
+	return v
+
+
+func _picture(sid: String) -> Control:
+	var p := Panel.new()
+	p.custom_minimum_size = Vector2(PIC, PIC)
+	p.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	p.add_theme_stylebox_override("panel", StoneFrame.make("card"))
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var tex: Texture2D = SkillTreeArt.picture(sid, false)
+	if tex != null:
+		var t: TextureRect = SkillTreeArt.picture_rect(tex)
+		t.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 8)
+		p.add_child(t)
+		p.add_child(SkillTreeArt.over("card"))
+	return p
+
+
+static func _icon(kind: String, px: float) -> TextureRect:
+	var t := TextureRect.new()
+	t.texture = StatusBook.icon(kind)
+	t.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	t.custom_minimum_size = Vector2(px, px)
+	t.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return t
+
+
+func _text(txt: String, fs: int, col: Color) -> Label:
+	var l := Label.new()
+	l.text = txt
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UiKit.style_label(l, fs, col, 4)
+	return l

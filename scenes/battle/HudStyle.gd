@@ -2,12 +2,11 @@ class_name HudStyle
 extends RefCounted
 ## The battle HUD's sides as in the owner's mock-up (2026-12-21): no card frames, the name over a long bevelled HP bar with the
 ## number on it (the hero on the left, the enemy on the right, mirrored), a thin break bar under the enemy's, and a status row
-## under each bar (the hero's stance and Relics; the enemy's affixes, marks, Nghiệp Hỏa and shield layers as icons with
-## counts). AP moves to the top of the bottom panel: "AP n/m" and nine ember crystals.
+## under each bar (every buff and debuff as icons with counts: StatusStrip; then the hero's Relics, the enemy's affixes). AP moves to the top of the bottom panel: "AP n/m" and nine ember crystals.
 
 const HP_H: float = 52.0
 const BREAK_H: float = 12.0
-const STATUS_H: float = 54.0
+const STATUS_H: float = 58.0
 const GEM: Vector2 = Vector2(22.0, 40.0)
 
 
@@ -50,9 +49,8 @@ static func _rows(hud: Node) -> void:
 	var hvb: VBoxContainer = (hud.get("hero_card") as Node).get_node("VBox") as VBoxContainer
 	if hvb.get_node_or_null("StatusRow") != null:
 		return
-	var hp_row: Control = (hud.get("hero_hp_lbl") as Label).get_parent() as Control
-	if hp_row is HBoxContainer:
-		hp_row.visible = false
+	var hp_row: Control = hvb.get_node_or_null("HpRow") as Control   # empty (the bar carries its numbers): it would push the status row down
+	if hp_row != null: hp_row.visible = false
 	var gap := Control.new()
 	gap.name = "BreakGap"
 	gap.custom_minimum_size = Vector2(0.0, BREAK_H)
@@ -69,11 +67,6 @@ static func _rows(hud: Node) -> void:
 	title.name = "EnemyTitle"
 	title.visible = false
 	(hud.get("enemy_name_lbl") as Node).get_parent().add_child(title)
-	var sh: TextureRect = UiKit.icon_rect("shield", 52)
-	var chip: Control = HudChrome.status(sh, 52.0, UiTokens.ICE_LIGHT)
-	chip.name = "ShieldChip"
-	chip.visible = false
-	row.add_child(chip)
 
 
 static func _status_row(vb: VBoxContainer, align: BoxContainer.AlignmentMode) -> HBoxContainer:
@@ -83,18 +76,8 @@ static func _status_row(vb: VBoxContainer, align: BoxContainer.AlignmentMode) ->
 	row.custom_minimum_size = Vector2(0.0, STATUS_H)
 	row.add_theme_constant_override("separation", 12)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	row.clip_contents = true
 	vb.add_child(row)
 	return row
-
-
-## The enemy's shield layers as a shield icon with the count (hidden without a shield).
-static func shield(hud: Node, n: int) -> void:
-	var chip: Control = (hud.get("enemy_card") as Node).get_node_or_null("VBox/StatusRow/ShieldChip") as Control
-	if chip == null:
-		return
-	chip.visible = n > 0
-	HudChrome.set_count(chip, n)
 
 
 ## The enemy's rank (B, A, S) as a framed letter badge at the end of its name row; "" shows none.

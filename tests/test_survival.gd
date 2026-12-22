@@ -265,15 +265,18 @@ func test_scene() -> void:
 	var hud: BattleHUD = bs.get_node("HUD") as BattleHUD
 	var ah: AffixHud = hud.get_node_or_null("AffixHud") as AffixHud
 	var a1: Array[String] = f.affixes.ids
-	chk("the field: Malvok alone, its one affix as an icon on its card", ah != null and a1.size() == 1 and ah.icons.size() == 1 and ah.icons.has(a1[0]) and ah.row.visible and hud.enemy_name_lbl.text == "Malvok")
-	chk("... the icons sit on the card's second line, inside the card", hud.enemy_card.get_global_rect().encloses(ah.row.get_global_rect()) and ah.hold.mouse_filter == Control.MOUSE_FILTER_STOP)
+	var strip: StatusStrip = hud.enemy_card.get_node("VBox/StatusRow/Strip") as StatusStrip
+	var on_card: Callable = func() -> Array: return strip.items.filter(func(it: Dictionary) -> bool: return str(it.get("kept", "")) == "affix").map(func(it: Dictionary) -> String: return str(it["kind"]))
+	chk("the field: Malvok alone, its one affix as an icon in its status strip", ah != null and a1.size() == 1 and on_card.call() == [a1[0]] and hud.enemy_name_lbl.text == "Malvok")
 	var nm: String = str((f.affixes.defs[a1[0]] as Dictionary)["name"]).to_upper()
 	chk("the call names it", _texts(bs).contains(nm))
 	chk("its aura runs", (ah.fx.auras[a1[0]] as CPUParticles2D).emitting)
-	ah.open()
+	f.change_state(BattleFSM.State.PLAYER_DECISION)
+	StatusSheet.open(hud, true)
 	await process_frame; await process_frame
-	chk("holding the card: what the affix does", ah.shown and ah.card.visible and _texts(ah.card).contains(nm) and _texts(ah.card).contains(str((f.affixes.defs[a1[0]] as Dictionary)["desc"])))
-	ah._close()
+	var sheet: Node = hud.get_node_or_null("StatusSheet")
+	chk("a tap on the strip: what the affix does", sheet != null and _texts(sheet).to_upper().contains(nm) and sheet.find_children("*", "RichTextLabel", true, false).any(func(r: RichTextLabel) -> bool: return r.get_parsed_text().contains(str((f.affixes.defs[a1[0]] as Dictionary)["desc"]))))
+	if sheet != null: sheet.free()
 	chk("the strip: WAVE 1", ov._floor_lbl.text == "WAVE 1" and ov._strip_lbl.text.begins_with("MILESTONE AT 5"))
 	var r: SurvivalRun = em.get("survival") as SurvivalRun
 	f.player_hp = f.player_max_hp / 2
@@ -281,7 +284,7 @@ func test_scene() -> void:
 	_win(f)
 	await create_timer(1.4).timeout
 	chk("wave 1 cleared: 20% of Max HP back, wave 2 walks in", int(em.get("persistent_hp")) == mini(f.player_max_hp, hp_half + roundi(float(f.player_max_hp) * 0.2)) and r.wave == 2 and ov._floor_lbl.text == "WAVE 2")
-	chk("... its enemy's affixes on the card", ah.icons.size() == f.affixes.ids.size() and f.affixes.ids.size() == 1)
+	chk("... its enemy's affixes on the card", (on_card.call() as Array).size() == 1 and f.affixes.ids.size() == 1)
 	r.wave = 5
 	_win(f)
 	await create_timer(2.0).timeout

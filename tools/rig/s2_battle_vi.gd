@@ -183,7 +183,7 @@ func g_veyrath() -> void:
 func g_cues() -> void:
 	var sc: Node = await _fight("hero_aldric_veyr", "enemy_gargoyle")
 	var hud: BattleHUD = battle_hud(sc)
-	for t: String in ["PERFECT PARRY! +2 AP", "UNBLOCKABLE: PREPARE DODGE", "WAIT FOR STRIKE!", "SHIELD -1 (%d LEFT)", "NOT PERFECT!", "THE GROUND BURNS!", "ECHO! AGAIN!", "FEINT! HOLD...", "ERUPTION! DODGE!", "TOO EARLY!", "CRITICAL!", "GUARD BREAK!"]:
+	for t: String in ["PERFECT PARRY! +2 AP", "UNBLOCKABLE: PREPARE DODGE", "SHIELD -1 (%d LEFT)", "NOT PERFECT!", "THE GROUND BURNS!", "ECHO! AGAIN!", "FEINT! HOLD...", "ERUPTION! DODGE!", "CRITICAL!", "GUARD BREAK!"]:
 		hud._spawn_floating_text(Loc.t(t) % 2 if t.contains("%d") else t, hud.hero_actor.position + Vector2(0, -300), Color.WHITE, 52)
 		await _wait(1)
 	await _wait(4)

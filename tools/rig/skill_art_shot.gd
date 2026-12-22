@@ -19,6 +19,8 @@ func _initialize() -> void:
 		for b: Dictionary in tree["branches"]:
 			if b["id"] == n["branch"]: tint = Color(str(b["color"]))
 		await _shoot(args[0] + "/" + str(n["skillId"]), hero, str(n["skillId"]), tint)
+	for i: int in range(2, args.size()):   # a skill outside the tree (the basic attack)
+		if not (tree["nodes"] as Array).any(func(n: Dictionary) -> bool: return str(n["skillId"]) == args[i]): await _shoot(args[0] + "/" + args[i], hero, args[i], Color(str((tree["branches"] as Array)[0]["color"])))
 	print("ALL DONE")
 	quit()
 
@@ -63,7 +65,7 @@ func _shoot(dir: String, hero: String, sid: String, tint: Color) -> void:
 	for n: Node in sc.find_children("*", "CanvasLayer", true, false): (n as CanvasLayer).visible = false
 	if fsm.karma != null:
 		fsm.karma.engrave(5); fsm.player_hp = int(fsm.player_max_hp * 0.5)
-	for i: int in range(40): await process_frame
+	for i: int in range(40): await process_frame   # past "YOUR TURN"
 	fsm._set_player_ap(fsm.player_max_ap)
 	var ha: Node2D = sc.get_node("HeroActor") as Node2D
 	var ea: Node2D = sc.get_node("EnemyActor") as Node2D

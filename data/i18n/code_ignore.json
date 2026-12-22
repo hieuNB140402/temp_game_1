@@ -151,6 +151,19 @@
   "CURSES",
   "(?: (?:tính )?%s(?! (?:AP|Break|damage|turn|lượt|stack|tầng|hit|đòn)))?",
   "(?:%s(?<!nhát )%s (?:more |less |max )?)?%s(?<word>%s)(?!\\\\p{L})%s|%s%s",
-  "(?:%s(?<!nhát )%s (?:more |less |max )?)?%s(?<word>%s)(?!\\p{L})%s|%s%s"
+  "(?:%s(?<!nhát )%s (?:more |less |max )?)?%s(?<word>%s)(?!\\p{L})%s|%s%s",
+  "DamageValue",
+  "MainValue",
+  "BreakValue",
+  "ApValue",
+  "Lifesteal",
+  "Astral",
+  "renews curses",
+  "Armor pierce",
+  "Mark",
+  "Inferno",
+  "Purgatory",
+  "Asura",
+  "Ash"
  ]
 }

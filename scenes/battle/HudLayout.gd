@@ -59,7 +59,7 @@ static func apply(hud: CanvasLayer, vp: Vector2, safe: Dictionary) -> void:
 	var banner: Control = hud.get_node_or_null("StateBannerBg") as Control
 	if banner != null:
 		var bw: float = minf(cw * 0.78, 820.0)
-		var below: float = top + CARD_H + 6.0
+		var below: float = top + CARD_H + 6.0 + StatusStrip.CHIP + StatusStrip.GAP   # clear of a second line of statuses
 		banner.offset_left = -bw * 0.5
 		banner.offset_right = bw * 0.5
 		banner.offset_top = below

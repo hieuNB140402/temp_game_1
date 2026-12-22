@@ -14,7 +14,6 @@ var hud: BattleHUD
 var fsm: BattleFSM
 var _exec_btn: Button
 var _stagger_lbl: Label
-var _immune_lbl: Label   # "BREAK PROOF n" in the enemy's status row while its gauge takes nothing (after a Stagger)
 var _chain_box: HBoxContainer
 var _chain_lbl: Label
 var _pips: Array[ColorRect] = []
@@ -48,16 +47,6 @@ func _build() -> void:
 	_stagger_lbl.visible = false
 	hud.floating_layer.add_child(_stagger_lbl)
 	_build_chain()
-	_immune_lbl = Label.new()
-	_immune_lbl.name = "BreakImmune"
-	_immune_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_immune_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	UiTokens.style(_immune_lbl, "caption", UiTokens.ICE_LIGHT.darkened(0.2))
-	_immune_lbl.visible = false
-	var row: Node = (hud.enemy_card as Node).get_node_or_null("VBox/StatusRow")
-	if row != null:
-		row.add_child(_immune_lbl)
-		row.move_child(_immune_lbl, 0)
 	var bus: Node = get_tree().root.get_node("EventBus")
 	bus.connect("enemy_break_immune_changed", _on_immune)
 	bus.connect("enemy_staggered", _on_staggered)
@@ -77,11 +66,8 @@ func _sync() -> void:
 	_refresh_execute()
 
 
-## After a Stagger the gauge takes nothing for a few enemy turns: the bar dims and the status row says how many are left.
+## After a Stagger the gauge takes nothing for a few enemy turns: the bar dims (the status strip says how many are left).
 func _on_immune(turns: int) -> void:
-	if _immune_lbl == null: return
-	_immune_lbl.visible = turns > 0
-	_immune_lbl.text = Loc.t("BREAK PROOF %d") % turns
 	hud.enemy_break_bar.modulate = Color(0.55, 0.62, 0.72, 0.6) if turns > 0 else Color.WHITE
 
 
@@ -237,7 +223,6 @@ func _on_chain(count: int, milestone: int) -> void:
 	if count > 0 or milestone > 0:
 		UiMotion.pulse(_chain_box, 0.12 if milestone > 0 else 0.05)
 	if milestone > 0:
-		hud._spawn_floating_text(Loc.t("CHAIN %d: %s") % [milestone, CombatMech.milestone_text(milestone)], hud.hero_actor.position + Vector2(40, -350), UiTokens.GOLD_LIGHT, 38)
 		VfxKit.later(self, 1.2, func() -> void: _on_chain(fsm.mech.chain, 0))   # the milestone stays up a beat, then the count as it is (0 after the last one wraps)
 
 

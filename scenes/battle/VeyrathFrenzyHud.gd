@@ -14,33 +14,12 @@ const REND: Color = Color("d440ff")
 const SHEET: String = "res://assets/sprites/vfx/enemy_veyrath/soul_bone_shield"
 const BODY: Vector2 = Vector2(10.0, -180.0)   # the shell's centre from Veyrath's feet
 const SHELL_PX: float = 5.2
-const ROW_Y: float = 60.0
 const RISE_DELAY: float = 0.3
 
 var hud: BattleHUD
 var fsm: BattleFSM
 var _shell: AnimatedSprite2D
-var _chip: _Chip
 var _poll: float = 0.0
-
-
-class _Chip extends Control:
-	const FS: int = 28
-	var amount: int = 0
-	var turns: int = 0
-
-	func _draw() -> void:
-		if amount <= 0: return
-		var f: Font = UiTokens.bold_font()
-		var txt: String = Loc.t("BONE SHIELD %d") % amount
-		var w: float = f.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, FS).x
-		var x: float = -w * 0.5
-		draw_string_outline(f, Vector2(x, 0.0), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, FS, 8, UiTokens.INK)
-		draw_string(f, Vector2(x, 0.0), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, FS, BONE)
-		for i: int in range(turns):   # one pip per enemy turn it still lasts into
-			var r := Rect2(Vector2(w * 0.5 + 10.0 + float(i) * 16.0, -20.0), Vector2(10.0, 14.0))
-			draw_rect(r.grow(3.0), UiTokens.INK)
-			draw_rect(r, BONE)
 
 
 static func attach(h: BattleHUD, f: BattleFSM) -> VeyrathFrenzyHud:
@@ -54,9 +33,6 @@ static func attach(h: BattleHUD, f: BattleFSM) -> VeyrathFrenzyHud:
 	m.hud = h
 	m.fsm = f
 	h.add_child(m)
-	m._chip = _Chip.new()
-	m._chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	h.floating_layer.add_child(m._chip)
 	h.get_tree().root.get_node("EventBus").connect("enemy_passive", m._on_passive)
 	return m
 
@@ -76,10 +52,9 @@ func _on_passive(kind: String, value: int) -> void:
 		"frenzy_shield":   # a beat after the last blow (its own calls read first): the shell snaps shut around him and loops
 			VfxKit.later(hud, RISE_DELAY, func() -> void: _rise(value))
 		"frenzy_denied":
-			hud._spawn_floating_text("SOUL BONE SHIELD 0", en + Vector2(-230.0, -300.0), Color(0.62, 0.64, 0.7), 38)
 			_stop_shell(true)
 		"frenzy_absorb":
-			hud._spawn_floating_text(Loc.t("ABSORBED %d") % value, en + Vector2(-190.0, -260.0), BONE, 40)
+			hud._spawn_floating_text("-%d" % value, en + Vector2(-190.0, -260.0), BONE, 40)
 			VfxKit.flare(_world(), _body() + Vector2(-70.0, 0.0), BONE, 120.0, 0.3, 0.6)
 			if _shell != null and is_instance_valid(_shell):
 				_shell.modulate = Color(2.2, 2.2, 2.4, 1.0)
@@ -87,18 +62,15 @@ func _on_passive(kind: String, value: int) -> void:
 				tw.tween_property(_shell, "modulate", Color(1, 1, 1, maxf(0.45, _alpha())), 0.3)
 			_shards(8, 0.5)
 		"frenzy_break":
-			hud._spawn_floating_text("BONE SHIELD BROKEN", en + Vector2(-230.0, -330.0), BONE, 42)
 			_shards(26, 1.1)
 			_stop_shell(false)
 		"frenzy_rend":
-			hud._spawn_floating_text("ARMOR TORN", hud.hero_actor.position + Vector2(-80.0, -350.0), REND, 40)
 			VfxKit.flare(hud.hero_actor.get_parent(), hud.hero_actor.global_position + Vector2(0.0, -190.0), REND, 150.0, 0.4, 0.4)
 	_poll = 0.0
 
 
 func _rise(amount: int) -> void:
 	if fsm == null or VeyrathFrenzy.shield(fsm) <= 0: return
-	hud._spawn_floating_text(Loc.t("SOUL BONE SHIELD %d") % amount, hud.enemy_actor.position + Vector2(-260.0, -330.0), BONE, 44)
 	VfxKit.flare(_world(), _body(), BONE, 200.0, 0.45, 0.3)
 	_shards(20, 0.9)
 	_stop_shell(true)
@@ -143,16 +115,11 @@ func _shards(n: int, speed: float) -> void:
 
 
 func _process(delta: float) -> void:
-	if hud == null or fsm == null or _chip == null: return
-	_chip.position = hud.enemy_actor.position + Vector2(0.0, ROW_Y)
+	if hud == null or fsm == null: return
 	if _shell != null and is_instance_valid(_shell): _shell.global_position = _body()
 	_poll -= delta
 	if _poll > 0.0: return
 	_poll = 0.1
 	var amt: int = VeyrathFrenzy.shield(fsm)
-	if amt != _chip.amount or VeyrathFrenzy.shield_turns(fsm) != _chip.turns:
-		_chip.amount = amt
-		_chip.turns = VeyrathFrenzy.shield_turns(fsm)
-		_chip.queue_redraw()
 	if amt <= 0 and _shell != null: _stop_shell(true)   # it wore off (ticked away on his turn)
 	elif amt > 0 and _shell != null and is_instance_valid(_shell) and _shell.modulate.r <= 1.01: _shell.modulate.a = _alpha()

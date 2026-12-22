@@ -60,9 +60,6 @@ func _sv_battle(w: int = 1, ids: Array = ["GUARD"]) -> void:
 	print("  wave ", w, " ", fsm.enemy_data.get("name"), " scale ", n["statScale"], " hp ", fsm.enemy_hp, " affixes ", ids)
 
 
-func _ah() -> AffixHud: return _overlay()._hud.get_node("AffixHud") as AffixHud
-
-
 ## The enemy's HP set by hand, and the card's bar with it.
 func _enemy_hp(v: int) -> void:
 	fsm.enemy_hp = v
@@ -98,10 +95,10 @@ func _sv_field(dir: String) -> void:
 	await _wait_state(BattleFSM.State.PLAYER_DECISION)
 	f = await _frames(dir, 30, f)
 	_snap(dir + "/field.png")
-	_ah().open()
+	StatusSheet.open(_overlay()._hud, true)
 	f = await _frames(dir, 30, f)
 	_snap(dir + "/hold.png")
-	_ah()._close()
+	(_overlay()._hud.get_node("StatusSheet") as Node).queue_free()
 	f = await _frames(dir, 10, f)
 
 
@@ -193,10 +190,10 @@ func _sv_boss(dir: String) -> void:
 	await _wait_state(BattleFSM.State.PLAYER_DECISION)
 	f = await _frames(dir, 16, f)
 	_snap(dir + "/boss_field.png")
-	_ah().open()
+	StatusSheet.open(_overlay()._hud, true)
 	f = await _frames(dir, 24, f)
 	_snap(dir + "/hold.png")
-	_ah()._close()
+	(_overlay()._hud.get_node("StatusSheet") as Node).queue_free()
 	_enemy_hp(1)
 	f = await _round(dir, f)
 	f = await _frames(dir, 30, f)

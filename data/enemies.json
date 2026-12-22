@@ -15,7 +15,7 @@
       },
       "attacks": [
         {
-          "id": "atk_malvok_cleave",
+          "id": "atk_malvok_cleave", "name": "Heavy Cleave",
           "heavy": true,
           "intentIcon": "UNBLOCKABLE",
           "phase": 1,
@@ -25,7 +25,7 @@
           ]
         },
         {
-          "id": "atk_malvok_claw",
+          "id": "atk_malvok_claw", "name": "Quick Claw",
           "intentIcon": "SLASH",
           "phase": 1,
           "weight": 20,
@@ -35,7 +35,7 @@
           ]
         },
         {
-          "id": "atk_malvok_ripper",
+          "id": "atk_malvok_ripper", "name": "Ripper Combo",
           "intentIcon": "COMBO_3",
           "phase": 1,
           "weight": 22,
@@ -47,7 +47,7 @@
           ]
         },
         {
-          "id": "atk_malvok_dash",
+          "id": "atk_malvok_dash", "name": "Lunge",
           "heavy": true,
           "intentIcon": "HEAVY",
           "phase": 1,
@@ -59,7 +59,7 @@
           ]
         },
         {
-          "id": "atk_malvok_dash_feint",
+          "id": "atk_malvok_dash_feint", "name": "Lunge",
           "heavy": true,
           "intentIcon": "HEAVY",
           "phase": 1,
@@ -71,7 +71,7 @@
           ]
         },
         {
-          "id": "atk_malvok_dash_cleave",
+          "id": "atk_malvok_dash_cleave", "name": "Lunge and Cleave",
           "heavy": true,
           "intentIcon": "COMBO_2",
           "phase": 2,
@@ -83,7 +83,7 @@
           ]
         },
         {
-          "id": "atk_malvok_horn",
+          "id": "atk_malvok_horn", "name": "Horn Charge",
           "heavy": true,
           "intentIcon": "COMBO_2",
           "phase": 1,
@@ -95,7 +95,7 @@
           ]
         },
         {
-          "id": "atk_malvok_tailwhip",
+          "id": "atk_malvok_tailwhip", "name": "Tail Whip",
           "intentIcon": "UNBLOCKABLE",
           "phase": 1,
           "reactTo": ["sk_karma_step"],
@@ -106,7 +106,7 @@
           ]
         },
         {
-          "id": "atk_malvok_roar",
+          "id": "atk_malvok_roar", "name": "Frenzied Howl",
           "intentIcon": "UNBLOCKABLE",
           "phase": 2,
           "opener": 2,
@@ -133,7 +133,7 @@
       "phase2ThresholdHpRatio": 0.5,
       "attacks": [
         {
-          "id": "atk_veyrath_scythe",
+          "id": "atk_veyrath_scythe", "name": "Twin Black Scythes",
           "intentIcon": "COMBO_2",
           "phase": 1,
           "weight": 30,
@@ -208,7 +208,7 @@
           ]
         },
         {
-          "id": "atk_veyrath_rend",
+          "id": "atk_veyrath_rend", "name": "Death Claw and Tail Spike",
           "intentIcon": "COMBO_3",
           "phase": 1,
           "weight": 22,
@@ -339,7 +339,7 @@
           ]
         },
         {
-          "id": "atk_veyrath_gale",
+          "id": "atk_veyrath_gale", "name": "Black Gale Wings",
           "intentIcon": "COMBO_3",
           "phase": 1,
           "weight": 20,
@@ -454,7 +454,7 @@
           ]
         },
         {
-          "id": "atk_veyrath_souleye",
+          "id": "atk_veyrath_souleye", "name": "Soul-Devouring Eye",
           "intentIcon": "CURSE",
           "phase": 1,
           "weight": 20,
@@ -575,7 +575,7 @@
           ]
         },
         {
-          "id": "atk_veyrath_frenzy",
+          "id": "atk_veyrath_frenzy", "name": "Vengeful Frenzy",
           "intentIcon": "COMBO_3",
           "phase": 1,
           "weight": 18,
@@ -779,7 +779,7 @@
           ]
         },
         {
-          "id": "atk_veyrath_grave",
+          "id": "atk_veyrath_grave", "name": "Graveyard Miasma Rain",
           "intentIcon": "CURSE",
           "phase": 1,
           "weight": 20,
@@ -951,7 +951,7 @@
           ]
         },
         {
-          "id": "atk_veyrath_nightfall",
+          "id": "atk_veyrath_nightfall", "name": "Torn-Wing Nightfall",
           "intentIcon": "HEAVY",
           "phase": 2,
           "opener": 2,
@@ -1264,7 +1264,7 @@
       "phase2ThresholdHpRatio": 0.5,
       "attacks": [
         {
-          "id": "atk_vaelor_cleave",
+          "id": "atk_vaelor_cleave", "name": "Gravity Cleave",
           "intentIcon": "UNBLOCKABLE",
           "phase": 1,
           "weight": 22,
@@ -1337,7 +1337,7 @@
           ]
         },
         {
-          "id": "atk_vaelor_flurry",
+          "id": "atk_vaelor_flurry", "name": "Red Blade Rain",
           "intentIcon": "COMBO_3",
           "phase": 1,
           "weight": 25,
@@ -1499,7 +1499,7 @@
           ]
         },
         {
-          "id": "atk_vaelor_rift",
+          "id": "atk_vaelor_rift", "name": "Void Wave",
           "intentIcon": "UNBLOCKABLE",
           "phase": 1,
           "weight": 20,
@@ -1610,7 +1610,7 @@
           ]
         },
         {
-          "id": "atk_vaelor_roar",
+          "id": "atk_vaelor_roar", "name": "Dragon Roar",
           "intentIcon": "CURSE",
           "phase": 1,
           "weight": 20,
@@ -1776,7 +1776,7 @@
       "phase2ThresholdHpRatio": 0.5,
       "attacks": [
         {
-          "id": "atk_gargoyle_thrust",
+          "id": "atk_gargoyle_thrust", "name": "Blade Thrust",
           "intentIcon": "SLASH",
           "phase": 1,
           "weight": 20,
@@ -1822,7 +1822,7 @@
           ]
         },
         {
-          "id": "atk_gargoyle_combo",
+          "id": "atk_gargoyle_combo", "name": "Twin Cut",
           "intentIcon": "COMBO_2",
           "phase": 1,
           "weight": 20,
@@ -1920,7 +1920,7 @@
       "phase2ThresholdHpRatio": 0.5,
       "attacks": [
         {
-          "id": "atk_spearman_thrust",
+          "id": "atk_spearman_thrust", "name": "Spear Thrust",
           "intentIcon": "SLASH",
           "phase": 1,
           "weight": 20,
@@ -1966,7 +1966,7 @@
           ]
         },
         {
-          "id": "atk_spearman_combo",
+          "id": "atk_spearman_combo", "name": "Twin Spear",
           "intentIcon": "COMBO_2",
           "phase": 1,
           "weight": 20,
@@ -2064,7 +2064,7 @@
       "phase2ThresholdHpRatio": 0.0,
       "attacks": [
         {
-          "id": "atk_kobold_fireball",
+          "id": "atk_kobold_fireball", "name": "Fireball",
           "intentIcon": "SNIPE",
           "phase": 1,
           "weight": 20,
@@ -2126,7 +2126,7 @@
           ]
         },
         {
-          "id": "atk_kobold_volley",
+          "id": "atk_kobold_volley", "name": "Fire Volley",
           "intentIcon": "COMBO_3",
           "phase": 1,
           "weight": 20,

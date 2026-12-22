@@ -20,7 +20,6 @@ const SHARD: String = "res://assets/sprites/vfx/enemy_veyrath/grave_shard"
 const CHEST: Vector2 = Vector2(0.0, -190.0)
 const SPOTS_1: Array[float] = [0.0]
 const SPOTS_2: Array[float] = [0.0, 155.0, 300.0]   # a fissure of spikes running from Veyrath's side to the big burst under the hero
-const CALL_COL: Color = Color("d46bff")
 const LEAD: float = 80.0   # the phantom's blade tip runs this far ahead of the point it is played at (grave_phantom's pivot, at px 5)
 
 var hud: BattleHUD
@@ -172,13 +171,7 @@ func _shatter(hero: UnitActor) -> void:
 func _on_passive(kind: String, value: int) -> void:
 	if fsm == null or kind != "grave_buffs" or value <= 0: return
 	var hero: UnitActor = hud.hero_actor
-	hud._spawn_floating_text("BUFFS -1 TURN", hero.position + Vector2(0.0, -430.0), CALL_COL, 44)
-	var y: float = -380.0
 	for e: Variant in VeyrathGrave.last:
 		var d: Dictionary = e as Dictionary
 		var col := Color(str(d["col"]))
-		var nm: String = Loc.up(str(d["name"]))   # a hero buff or a skill name, translated and upper-cased here
-		var txt: String = "%s %d > %d" % [nm, int(d["before"]), int(d["after"])] if int(d["after"]) > 0 else Loc.t("%s ENDS") % nm
-		hud._spawn_floating_text(txt, hero.position + Vector2(0.0, y), col, 30)
 		VeyrathGraveFx.drain(_world(), hero.global_position + CHEST, col)
-		y += 36.0
