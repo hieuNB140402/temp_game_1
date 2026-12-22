@@ -1,0 +1,151 @@
+{
+ "_doc": "Words that stand out in a skill's text, by meaning: a colour and its words in both languages (case matters: the hero's own shield is not the Shield status). scenes/ui/SkillText.gd reads it; a number next to a word takes its colour.",
+ "number": "ffe9a0",
+ "groups": [
+  {
+   "color": "ff8a3c",
+   "words": [
+    "Karma Fire",
+    "Nghiệp Hỏa",
+    "stacks",
+    "stack"
+   ]
+  },
+  {
+   "color": "ff7ad0",
+   "words": [
+    "Hexburn",
+    "Lửa Nguyền",
+    "burning enemy",
+    "địch đang cháy"
+   ]
+  },
+  {
+   "color": "c9a2ff",
+   "words": [
+    "Moonwick",
+    "Đốm Trăng"
+   ]
+  },
+  {
+   "color": "ffe08a",
+   "words": [
+    "Moonmark",
+    "Nguyệt Ấn",
+    "Mark",
+    "Dấu Ấn"
+   ]
+  },
+  {
+   "color": "ff6f5e",
+   "words": [
+    "true damage",
+    "sát thương chuẩn",
+    "damage",
+    "sát thương",
+    "crits",
+    "chí mạng",
+    "harder",
+    "mạnh thêm",
+    "ATK"
+   ]
+  },
+  {
+   "color": "ff8f9c",
+   "words": [
+    "Armor Break",
+    "Vỡ Giáp",
+    "Giảm giáp",
+    "Bleeding",
+    "Bleed",
+    "Chảy máu",
+    "Weak",
+    "Yếu ớt",
+    "Enfeeble",
+    "Suy Yếu",
+    "Fracture",
+    "Rạn Vỡ"
+   ]
+  },
+  {
+   "color": "7cc4ff",
+   "words": [
+    "fire shield",
+    "Khiên lửa",
+    "Shield",
+    "Giáp ảo",
+    "Ward",
+    "Màn Chắn",
+    "barrier",
+    "Iron Veil",
+    "Thiết Mạc",
+    "Counterattack",
+    "Counter",
+    "Phản đòn",
+    "Parry",
+    "parry"
+   ]
+  },
+  {
+   "color": "7be07a",
+   "words": [
+    "heal HP",
+    "heal more",
+    "Heals HP",
+    "heals",
+    "hồi HP",
+    "Hồi máu",
+    "hồi máu",
+    "hồi thêm",
+    "cleanses debuffs",
+    "giải trừ bất lợi"
+   ]
+  },
+  {
+   "color": "8fe6ff",
+   "words": [
+    "AP"
+   ]
+  },
+  {
+   "color": "ffd24a",
+   "words": [
+    "Break"
+   ]
+  },
+  {
+   "color": "ffb84a",
+   "words": [
+    "Atk Up",
+    "Tăng công",
+    "Astral Might",
+    "Tinh Lực"
+   ]
+  },
+  {
+   "color": "d8cfc4",
+   "words": [
+    "Ash stance",
+    "Thế Tàn Tro"
+   ]
+  },
+  {
+   "color": "ff7038",
+   "words": [
+    "Inferno stance",
+    "Inferno",
+    "Thế Hỏa Ngục",
+    "Hỏa Ngục"
+   ]
+  },
+  {
+   "color": "a59cff",
+   "words": [
+    "Purgatory stance",
+    "Purgatory",
+    "Thế Luyện Ngục",
+    "Luyện Ngục"
+   ]
+  }
+ ]
+}

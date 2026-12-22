@@ -56,6 +56,9 @@ Optional fields on a `skills.json` entry (all resolved by `SkillEffects`, never 
 - `selfBuff {atkPct, parryWindowMs, reflectBurn, turns}`: stat buff counted down at each player turn start; `reflectBurn` applies a status to the enemy on every successful Parry while active.
 - `scaleByLostHp` (adds `scale * lostHpRatio` to the damage multiplier), `executeThreshold` + `executeBonus` (bonus multiplier vs enemies at or below that HP ratio), `hits` (N-hit skill: multiplies damage and repeats `statusEffects` per hit), `selfStatus` (statuses applied to the player on cast).
 - Equipped skills come from `SkillTreeManager.get_loadout(heroId)` (max `maxLoadout`) for heroes that have a tree; other heroes use `heroes.json` `skillIds`.
+- **Skill levels (`SkillLevels.gd`, 2026-12-22):** `BattleFSM.submit_player_action` and `SkillDeck` read a skill through `SkillLevels.of(hero, skill)`, a copy grown to the hero's level: k = 1 + `effectPerLevel` x (level - 1), level 5 = x1.32. It grows the main effect only:
+  the damage (with the Samurai's `mult` bonuses, `lostHpMult`, `stackMult`), else the heal, Ward or Shield; for the Samurai's own kinds the blast per Karma Fire, the Mark's bonus and Undying Flame Body's counter-blast (`blastK`, `markK`, `bodyK` in `KarmaCombat`), and Purgatory Guard's wider Parry (its fire shield is whole layers).
+  Raise the Bulwark grows its Shield and its damage. AP, Break, turns and stacks never change; the basic attack, the counter and the ultimate have no level. `textNumbers` lists the numbers in a skill's own text that follow its level. Test: `tests/test_skill_levels.gd`.
 
 ### Self-only skills with a clip
 A `selfOnly` skill that declares `windupAnim` / `windupMs` plays that clip in place (no dash). The PLAYER_ACTION timeline is extended by `windupMs - 600` ms (never below 0); skills with a clip that dash and strike are extended by the full `windupMs`.

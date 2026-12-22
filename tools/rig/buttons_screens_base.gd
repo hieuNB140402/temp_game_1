@@ -66,7 +66,41 @@ func _wait(n: int) -> void:
 
 
 ## One PNG: <out>/<NN>_<name>.png at 1080 x 1920 (the window is that size; a smaller one is scaled up and the run says so).
+func _cut_audit(shot_name: String) -> void:
+	for l: Label in root.find_children("*", "Label", true, false):
+		if not l.is_visible_in_tree() or l.text.strip_edges().is_empty(): continue
+		var f: Font = l.get_theme_font("font")
+		var fs: int = l.get_theme_font_size("font_size")
+		var t: String = l.atr(l.text)
+		if l.uppercase: t = t.to_upper()
+		var why: String = ""
+		if l.autowrap_mode == TextServer.AUTOWRAP_OFF:
+			var w: float = f.get_multiline_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+			if w > l.size.x + 1.0: why = "width %d > %d" % [w, l.size.x]
+		else:
+			var n: int = l.get_line_count()
+			var h: float = n * f.get_height(fs) + (n - 1) * l.get_theme_constant("line_spacing")
+			if l.max_lines_visible > 0 and n > l.max_lines_visible: why = "%d lines, %d shown" % [n, l.max_lines_visible]
+			elif h > l.size.y + 2.0: why = "height %d > %d" % [h, l.size.y]
+		if not why.is_empty(): print("CUT ", l.get_parent().name, " | ", t.replace("\n", "/").left(60), " | ", why, " | ", shot_name)
+
+
+	for b: Button in root.find_children("*", "Button", true, false):   # the words of a button keep clear of its edge
+		if not b.is_visible_in_tree(): continue
+		var f: Font = b.get_theme_font("font")
+		var w: float = f.get_multiline_string_size(b.atr(b.text), HORIZONTAL_ALIGNMENT_LEFT, -1, b.get_theme_font_size("font_size")).x
+		if b.autowrap_mode == TextServer.AUTOWRAP_OFF and w > b.size.x - 16.0 and b.text.length() > 1: print("CUT button | ", b.atr(b.text).left(60), " | %d in %d" % [w, b.size.x], " | ", shot_name)
+		for l: Label in b.find_children("*", "Label", true, false):
+			var r: Rect2 = l.get_global_rect()
+			var e: Rect2 = b.get_global_rect()
+			if l.is_visible_in_tree() and not l.text.is_empty() and (r.end.x > e.end.x - 10.0 or r.position.x < e.position.x + 4.0) and l.autowrap_mode == TextServer.AUTOWRAP_OFF:
+				var tw: float = l.get_theme_font("font").get_multiline_string_size(l.atr(l.text), HORIZONTAL_ALIGNMENT_LEFT, -1, l.get_theme_font_size("font_size")).x
+				if l.horizontal_alignment != HORIZONTAL_ALIGNMENT_CENTER or tw > e.size.x - 16.0: print("CUT in button | ", l.atr(l.text).left(60), " | ends %d, button %d" % [r.end.x, e.end.x], " | ", shot_name)
+
+
 func snap(num: int, shot_name: String) -> void:
+	_cut_audit(shot_name)
+	if DisplayServer.get_name() == "headless": return
 	var img: Image = root.get_viewport().get_texture().get_image()
 	if img.get_width() != OUT_W or img.get_height() != OUT_H:
 		print("NOTE window is ", img.get_width(), "x", img.get_height(), ", scaled to ", OUT_W, "x", OUT_H)

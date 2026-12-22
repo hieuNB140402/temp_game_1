@@ -23,6 +23,10 @@ gear day 25, Althea day 34, trees day 40 (Hell Ember only, no ad pays it). The s
 **Correction (2026-12-22):** the table approved on 2026-12-21 (31 days at 90 minutes, 29 with 5 ads) was wrong: `check_done` counted the trees as done two nodes early. Counting every node, the first two
 heroes took 37 days (36 with ads). Every tree is 15% cheaper in Hell Ember since then, which puts the first two heroes at 33 days (31 with ads).
 
+**Skill levels (owner, 2026-12-22)** are on top of "everything", which does not get later: 5 levels, Gold only, `[100, 200, 350, 550]` x the skill's AP (1 AP: 1,200 Gold to level 5; 9 AP: 10,800; all 36 skills, 148 AP: 177,600). At 90 minutes without ads six skills reach level 3 on day 15,
+all of Aldric's tree level 5 on day 37, and all 36 skills on day 50 (41 with 5 ads a day; 67 at 60 minutes, 46 at 120). The gear set still ends on day 30 to 31. The sim buys the cheapest next level it can afford (`skill_levels`, settings `skill_gold`, `skill_patience`, `skill_first`).
+Power: +8% a level. Level 5 on all six skills ends fights about 10% sooner (Samurai 11, Aldric 10, Althea 9; 40 fights a node on 6 stages, `SKLV=5 SKPCT=0.08` with `combat_sim.gd`); no enemy number changed.
+
 ## 2. What the numbers are
 
 Income per play hour (90 min a day, no ads, one sample): Gold about 9,800 (campaign 49%, modes 26%, AFK 20%, login 5%), Stones about 110, Gems about 95, Hell Ember about 29.

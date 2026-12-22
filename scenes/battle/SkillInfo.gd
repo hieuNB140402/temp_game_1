@@ -35,9 +35,9 @@ static func lines(sk: Dictionary, stats: Dictionary, desc: String) -> PackedStri
 			var d: Dictionary = st
 			out.append("%s  ·  %s" % [Loc.t(str(d.get("type", d.get("id", "STATUS"))).capitalize()), Loc.n("%d turn", "%d turns", int(d.get("duration", d.get("turns", 1))))])
 	if sk.has("info"):
-		out.append(str(sk["info"]))
+		out.append(SkillLevels.text(Loc.t(str(sk["info"])), str(sk.get("id", "")), int(sk.get("level", 1))))
 	if not desc.is_empty():
-		out.append(desc)
+		out.append(SkillLevels.text(Loc.t(desc), str(sk.get("id", "")), int(sk.get("level", 1))))
 	return out
 
 

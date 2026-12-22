@@ -25,6 +25,7 @@ BOXES = {b['id']: b for b in load('lootboxes.json')['lootboxes']}
 HEROES = {h['id']: h for h in load('heroes.json')['heroes']}
 TREES = load('skill_tree.json')
 RELICS = load('relics.json')
+SKILLS = {s['id']: s for s in load('skills.json')['skills']}
 MODES = load('modes.json')
 QUESTS = load('quests.json')['quests']
 BAL = load('balance.json')
@@ -67,6 +68,7 @@ class Player:
         self.inv = []                  # [template id, level]
         self.worn = {s: None for s in SLOTS}
         self.nodes_bought = set()
+        self.skill_lv = {}             # skill id -> level (data/skill_tree.json `levels`)
         self.relics = {}               # id -> level
         self.pity = 0
         self.owned_heroes = 1
@@ -276,6 +278,35 @@ class Player:
                     if self.w['hellEmber'] >= e and self.w['gold'] - g >= self.S['reserve_gold'] * 0.5:
                         self.pay('hellEmber', e, 'skill_tree'); self.pay('gold', g, 'skill_tree'); self.nodes_bought.add(key); progress = True
 
+    def skill_next(self):
+        """The cheapest next level of an owned skill: (gold, skill id), or None. `skill_loadout_only`: only the six biggest skills of each hero."""
+        L = TREES.get('levels')
+        if not L: return None
+        best = None
+        for hid in self.heroes:
+            nodes = self.tree.get(hid, {}).get('nodes', [])
+            if self.S['skill_heroes'] == 1 and hid != 'hero_aldric_veyr': continue
+            for n in nodes:
+                if (hid, n['id']) not in self.nodes_bought: continue
+                lv = self.skill_lv.get(n['skillId'], 1)
+                if lv >= L['max']: continue
+                g = (self.S['skill_gold'] or L['goldPerAp'])[lv - 1] * max(1, SKILLS[n['skillId']]['apCost'])
+                if best is None or g < best[0]: best = (g, n['skillId'])
+        return best
+
+    def skill_levels(self):
+        S = self.S
+        while True:
+            nx = self.skill_next()
+            if nx is None: return
+            reserve = S['reserve_gold'] if self.gear_done() else S['reserve_gold'] + nx[0] * S['skill_patience']   # before the gear is done only what is cheap next to the purse
+            if self.w['gold'] - nx[0] < reserve: return
+            self.pay('gold', nx[0], 'skill_levels'); self.skill_lv[nx[1]] = self.skill_lv.get(nx[1], 1) + 1
+
+    def skills_done(self):
+        L = TREES.get('levels')
+        return not L or all(self.skill_lv.get(n['skillId'], 1) >= L['max'] for h in HEROES for n in self.tree.get(h, {}).get('nodes', []))
+
     def tree_total(self):
         n = 0
         for hid in HEROES:
@@ -393,8 +424,9 @@ class Player:
         self.top_rank_up()
         if final or blocked or self.w['gold'] > 3 * self.S['reserve_gold']:
             self.upgrade_pass(blocked)
+        if self.S['skill_first']: self.tree_buy(); self.skill_levels()
         self.shop()
-        self.tree_buy(); self.relic_upgrades()
+        self.tree_buy(); self.relic_upgrades(); self.skill_levels()
 
     def shop(self):
         S = self.S
@@ -432,13 +464,17 @@ class Player:
         if 'gear' not in d and self.gear_done(): d['gear'] = self.day
         if 'relics' not in d and len(self.relics) == len(RELICS['relics']) and all(v >= RELICS['maxLevel'] for v in self.relics.values()): d['relics'] = self.day
         if 'campaign' not in d and self.stage >= 20: d['campaign'] = self.day
+        if 'aldric_lv5' not in d and all(self.skill_lv.get(n['skillId'], 1) >= TREES.get('levels', {}).get('max', 1) for n in self.tree['hero_aldric_veyr']['nodes']): d['aldric_lv5'] = self.day
+        if 'lv3_all' not in d and sum(1 for v in self.skill_lv.values() if v >= 3) >= 6: d['lv3_all'] = self.day   # six skills at level 3: a loadout
+        if 'skills' not in d and self.skills_done(): d['skills'] = self.day
         if 'everything' not in d and all(k in d for k in ('trees', 'hero', 'gear', 'relics')): d['everything'] = self.day
+        if 'with_skills' not in d and 'everything' in d and 'skills' in d: d['with_skills'] = self.day
 
 
 DEFAULT_S = {'heroes_wanted': ['hero_hellfire_samurai', 'hero_althea_cineris'], 'save_for_third': True, 'relic_smart': False, 'drop_mult': 1.0, 'mode_stone_mult': 1.0, 'bounty_golden': 1.0, 'ember_drops': None, 'minutes': 90, 'ads': 0, 'afk_claims': 2, 'gate': 0.92, 'afk_mult': 1.0, 'stage_gold_mult': 1.0, 'stage_stone_mult': 1.0, 'stage_gems_mult': 1.0, 'first_clear_gems_mult': 1.0,
              'ember_mult': 1.0, 'tree_ember_mult': 1.0, 'tree_gold_mult': 1.0, 'upgrade_gold_mult': 1.0, 'upgrade_stone_mult': 1.0, 'relic_cost_mult': 1.0, 'relic_chance_mult': 1.0,
              'mode_mult': 1.0, 'mode_gems_mult': 1.0, 'offer_mult': 1.0, 'login_mult': 1.0, 'hero_price_mult': 1.0, 'chest_gold_mult': 1.0, 'chest_gem_mult': 1.0, 'reserve_gold': 1500,
-             'reserve_gems_hero': 0, 'max_gold_chests': 4, 'max_gem_chests': 4, 'buy_a_chests': True, 'treasure_rank': 'S', 'modes': True, 'ads_login': True, 'ads_chest': True}
+             'reserve_gems_hero': 0, 'max_gold_chests': 4, 'max_gem_chests': 4, 'buy_a_chests': True, 'treasure_rank': 'S', 'modes': True, 'skill_gold': None, 'skill_patience': 3.0, 'skill_first': True, 'skill_heroes': 3, 'ads_login': True, 'ads_chest': True}
 
 
 def simulate(S, seed, days):
@@ -448,7 +484,7 @@ def simulate(S, seed, days):
         p.play_day(); p.check_done()
         curve.append((p.day, p.stage, round(p.power()), round(p.ladder_power(min(p.stage, 19))), len(p.nodes_bought), len(p.relics), len(p.heroes), dict((k, round(v)) for k, v in p.w.items()),
                       {src: {c: round(v) for c, v in d.items()} for src, d in p.inc.items()}, {why: {c: round(v) for c, v in d.items()} for why, d in p.sink.items()}, sum(p.relics.values())))
-        if 'everything' in p.done_day and p.day > p.done_day['everything'] + 2: break
+        if 'with_skills' in p.done_day and p.day > p.done_day['with_skills'] + 2: break
     return p, curve
 
 
@@ -475,7 +511,7 @@ def main():
     last = None
     for i in range(a.runs):
         p, curve = simulate(S, 1000 + i, a.days)
-        for k in ('trees', 'samurai', 'hero', 'gear', 'relics', 'campaign', 'everything'): res.setdefault(k, []).append(p.done_day.get(k, a.days + 1))
+        for k in ('trees', 'samurai', 'hero', 'gear', 'relics', 'campaign', 'everything', 'lv3_all', 'aldric_lv5', 'skills', 'with_skills'): res.setdefault(k, []).append(p.done_day.get(k, a.days + 1))
         last = (p, curve)
     print('minutes %d  ads %d  runs %d  (day each part is done: p10 / median / p90; %d = not within %d days)' % (a.minutes, a.ads, a.runs, a.days + 1, a.days))
     for k, v in res.items():

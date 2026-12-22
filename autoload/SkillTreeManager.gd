@@ -157,6 +157,34 @@ func toggle_equip(hero_id: String, skill_id: String) -> bool:
 	return true
 
 
+func max_level() -> int:
+	return int((_dm().call("get_skill_levels") as Dictionary).get("max", 1))
+
+
+## 1 to max_level() for an unlocked skill, 0 for a locked one.
+func get_level(hero_id: String, skill_id: String) -> int:
+	if not is_skill_unlocked(hero_id, skill_id): return 0
+	return clampi(int((_state(hero_id)["levels"] as Dictionary).get(skill_id, 1)), 1, max_level())
+
+
+## The Gold the next level costs; 0 at the top level or while locked.
+func level_cost(hero_id: String, skill_id: String) -> int:
+	var lv: int = get_level(hero_id, skill_id)
+	if lv < 1 or lv >= max_level(): return 0
+	var steps: Array = (_dm().call("get_skill_levels") as Dictionary).get("goldPerAp", []) as Array
+	return int(steps[lv - 1]) * maxi(1, int((_dm().call("get_skill", skill_id) as Dictionary).get("apCost", 1)))
+
+
+func level_up(hero_id: String, skill_id: String) -> bool:
+	var cost: int = level_cost(hero_id, skill_id)
+	if cost <= 0 or int(_sm().call("get_currency", "gold")) < cost: return false
+	_sm().call("spend_currency", "gold", cost, false)
+	var st: Dictionary = _state(hero_id)
+	(st["levels"] as Dictionary)[skill_id] = get_level(hero_id, skill_id) + 1
+	_save_state(hero_id, st)
+	return true
+
+
 func _state(hero_id: String) -> Dictionary:
 	var all: Dictionary = _sm().get("data").get("skillTree", {})
 	var raw: Dictionary = all.get(hero_id, {})
@@ -164,6 +192,7 @@ func _state(hero_id: String) -> Dictionary:
 		"unlocked": (raw.get("unlocked", []) as Array).duplicate(),
 		"loadout": (raw.get("loadout", []) as Array).duplicate(),
 		"loadoutSet": raw.has("loadout"),
+		"levels": (raw.get("levels", {}) as Dictionary).duplicate(),
 	}
 
 
@@ -171,6 +200,8 @@ func _save_state(hero_id: String, st: Dictionary) -> void:
 	var sm: Node = _sm()
 	var all: Dictionary = sm.get("data").get("skillTree", {})
 	var entry: Dictionary = {"unlocked": st["unlocked"], "version": int(get_tree_def(hero_id).get("version", 1))}
+	if not (st["levels"] as Dictionary).is_empty():
+		entry["levels"] = st["levels"]
 	if bool(st["loadoutSet"]):
 		entry["loadout"] = st["loadout"]
 	all[hero_id] = entry

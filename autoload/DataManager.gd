@@ -163,6 +163,7 @@ func get_skill_tree_hero_ids() -> Array:
 	return (_skill_tree_raw.get("trees", {}) as Dictionary).keys()
 
 
+func get_skill_levels() -> Dictionary: return _skill_tree_raw.get("levels", {}) as Dictionary   # see SkillLevels
 func get_skill_tree(hero_id: String) -> Dictionary:
 	_ensure_loaded()
 	return _skill_tree_raw.get("trees", {}).get(hero_id, {})

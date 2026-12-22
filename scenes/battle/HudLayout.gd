@@ -149,15 +149,37 @@ static func fit_run_chip(strip: Control) -> void:
 		var cc: Control = c as Control
 		if cc != null and cc.visible and cc.name != &"RunChip":
 			others += cc.get_combined_minimum_size().x + sep
-	var chip_rest: float = 36.0 + 40.0 + 10.0
+	var icon: Control = (lbl.get_parent() as Node).get_child(0) as Control
 	var fl: Control = (lbl.get_parent() as Node).get_child(1) as Control
-	if fl != null and fl.visible:
-		chip_rest += fl.get_combined_minimum_size().x + 10.0
-	var room: float = (strip.offset_right - strip.offset_left) - others - chip_rest
+	var big: bool = fl != null and fl.visible
+	var room: float = (strip.offset_right - strip.offset_left) - others - 36.0 - 4.0 - ((fl.get_combined_minimum_size().x + 10.0) if big else 0.0)
+	icon.visible = room - 50.0 >= 170.0   # a full bag leaves little: the words come before the picture
+	if icon.visible: room -= 50.0
+	_fit_two(lbl, maxf(24.0, room), 26 if big else 28)
+
+
+## The whole text, never cut: one line while it is 22 or bigger, else the biggest size at which it takes two lines.
+static func _fit_two(lbl: Label, room: float, most: int) -> void:
 	var f: Font = lbl.get_theme_font("font")
-	var fs: int = lbl.get_theme_font_size("font_size")
-	var want: float = f.get_string_size(lbl.tr(lbl.text), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 4.0
-	lbl.custom_minimum_size.x = clampf(want, 24.0, maxf(24.0, room))
+	var txt: String = lbl.atr(lbl.text)
+	var w: float = 0.0
+	var fs: int = most
+	while fs > 22 and f.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > room: fs -= 1
+	w = f.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+	var two: bool = w > room
+	if two:
+		fs = 20
+		while fs > 15:
+			var words: bool = Array(txt.split(" ")).all(func(x: String) -> bool: return f.get_string_size(x, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x <= room)
+			var box: Vector2 = f.get_multiline_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, room, fs)
+			w = room
+			if words and box.y <= f.get_height(fs) * 2.0 + 1.0: break
+			fs -= 1
+	lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if two else TextServer.AUTOWRAP_OFF
+	lbl.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING   # a wrapped label that trims asks for no height
+	lbl.add_theme_constant_override("line_spacing", -3)
+	lbl.add_theme_font_size_override("font_size", fs)
+	lbl.custom_minimum_size.x = ceilf(w) + 4.0
 
 
 static func _card(card: Control, left: float, width: float, top: float) -> void:

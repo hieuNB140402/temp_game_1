@@ -69,6 +69,7 @@ def tree():
             c['gold'] = r10(c['gold'] * TREE_GOLD_MULT)
             if n['id'] in STARTERS: c['hellEmber'] = 0; c['gold'] = 0
     d['emberDrops'].update(EMBER_DROPS)
+    if 'levels' in rd(PROJ, 'skill_tree.json'): d['levels'] = rd(PROJ, 'skill_tree.json')['levels']   # skill levels came after BASE: kept as they are
     wr('skill_tree.json', d)
 
 

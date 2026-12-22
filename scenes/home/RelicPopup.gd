@@ -124,7 +124,10 @@ func _card(d: Dictionary) -> PanelContainer:
 			body.add_child(nxt)
 		var btns := HBoxContainer.new()
 		btns.add_theme_constant_override("separation", 10)
-		body.add_child(btns)
+		var lift := MarginContainer.new()   # clear of the text above: the buttons glow past their edge
+		lift.add_theme_constant_override("margin_top", 14)
+		lift.add_child(btns)
+		body.add_child(lift)
 		var in_this: bool = at == slot
 		btns.add_child(_btn("TAKE OUT" if in_this else ("MOVE HERE" if at >= 0 else "EQUIP"), "secondary" if in_this else "primary", false, func() -> void:
 			if in_this: RelicVault.unequip(hero_id, slot)

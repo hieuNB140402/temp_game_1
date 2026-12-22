@@ -63,7 +63,7 @@ func _ready() -> void:
 
 
 func open(btn: Control, sk: Dictionary, cost: int, stats: Dictionary, desc: String) -> void:
-	_title.text = Loc.up(str(sk.get("name", "")))
+	_title.text = Loc.up(str(sk.get("name", ""))) + (("  " + Loc.t("Lv.%d") % int(sk["level"])) if sk.has("level") else "")
 	UiTokens.style(_title, "heading", UiTokens.GOLD_LIGHT)
 	_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_cost.text = SkillInfo.cost_text(sk, cost)

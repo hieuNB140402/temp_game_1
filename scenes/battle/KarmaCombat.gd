@@ -15,6 +15,8 @@ var brittle_turns: int = 0
 var shield: int = 0
 var shield_turns: int = 0
 var realm_turns: int = 0
+var body_k: float = 1.0                       # the level of the skill that set each: Undying Flame Body, Hellfire Mark
+var mark_k: float = 1.0
 var body_turns: int = 0
 var counter_last: bool = false   # a Counterattack landed in the enemy turn just before this one
 var extra_ready: bool = false    # Dấu Ấn on a clean target: the next turn change is skipped once
@@ -116,7 +118,7 @@ func parry_ap_bonus() -> int:
 func dealt_mult(attack: bool) -> float:
 	var m: float = float(_stance_cfg().get("dealt", 1.0))
 	if attack and mark_turns > 0:
-		m *= float(cfg.get("markDealt", 1.5))
+		m *= 1.0 + (float(cfg.get("markDealt", 1.5)) - 1.0) * mark_k
 	if brittle_turns > 0:
 		m *= float(cfg.get("brittleTaken", 1.25))
 	return m
@@ -185,13 +187,14 @@ func finish(fsm: BattleFSM, skill: Dictionary, plan_dict: Dictionary, is_counter
 	var blasting: bool = bool(plan_dict.get("blast", false))
 	if blasting or (is_counter and bool(st_cfg.get("counterBlast", false))):
 		last_blast = stacks
-		out["extra_damage"] = roundi(float(stacks) * float(cfg.get("blastTrueDmgPerStackAtk", 0.6)) * float(stats["attack"]))
+		out["extra_damage"] = roundi(float(stacks) * float(cfg.get("blastTrueDmgPerStackAtk", 0.6)) * float(plan_dict.get("blastK", 1.0)) * float(stats["attack"]))
 		if blasting and stance != Stance.REALM:
 			stacks = 0
 	if plan_dict.has("shield"):
 		shield += int(plan_dict["shield"])
 		shield_turns = 1
 	brittle_turns = maxi(brittle_turns, int(plan_dict.get("brittle", 0)))
+	if plan_dict.has("body"): body_k = float(plan_dict.get("bodyK", 1.0))
 	body_turns = maxi(body_turns, int(plan_dict.get("body", 0)))
 	out["cleanse"] = bool(plan_dict.get("cleanse", false))
 	if bool(plan_dict.get("extraAction", false)) and not _extra_used and not is_counter:
@@ -207,6 +210,8 @@ func settle(fsm: BattleFSM, plan_dict: Dictionary) -> void:
 	var ap: int = int(plan_dict.get("apGain", 0)) + int(plan_dict.get("refundAp", 0))
 	if ap > 0:
 		fsm._set_player_ap(fsm.player_ap + ap)
+	if plan_dict.has("mark"): mark_k = float(plan_dict.get("markK", 1.0))
+	elif mark_turns <= 0: mark_k = 1.0
 	mark_turns = maxi(mark_turns, maxi(int(plan_dict.get("mark", 0)), int(plan_dict.get("autoMark", 0))))
 	notify()
 
@@ -224,7 +229,7 @@ func on_parry(fsm: BattleFSM) -> int:
 	if body_turns <= 0:
 		return 0
 	engrave(1)
-	var dmg: int = CombatFormula.calculate_damage(float(fsm.player_stats["attack"]), float(cfg.get("reflectMult", 0.8)), float(fsm.enemy_data.get("baseStats", {}).get("defense", 0)), 0.0, false, 1.0, false)
+	var dmg: int = CombatFormula.calculate_damage(float(fsm.player_stats["attack"]), float(cfg.get("reflectMult", 0.8)) * body_k, float(fsm.enemy_data.get("baseStats", {}).get("defense", 0)), 0.0, false, 1.0, false)
 	notify()
 	var bus: Node = (Engine.get_main_loop() as SceneTree).root.get_node_or_null("EventBus")
 	if bus != null:

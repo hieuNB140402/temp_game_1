@@ -208,6 +208,8 @@ func _initialize() -> void:
 	var gauge: Dictionary = (CombatMech.cfg()["stagger"] as Dictionary).get("gaugeMultByRank", {}).duplicate() if (CombatMech.cfg()["stagger"] as Dictionary).has("gaugeMultByRank") else {"B": CombatMech.gauge_mult(), "A": CombatMech.gauge_mult(), "S": CombatMech.gauge_mult()}
 	for part: String in gauge_arg.split(",", false): gauge[part.get_slice("=", 0)] = float(part.get_slice("=", 1))
 	_set_gauge(gauge)
+	SkillLevels.sim_level = int(OS.get_environment("SKLV"))   # every skill at this level; SKPCT: the growth a level
+	if OS.get_environment("SKPCT") != "": (dm.get_skill_levels() as Dictionary)["effectPerLevel"] = float(OS.get_environment("SKPCT"))
 	print("hero %s  fights %d  sigma %.0f ms  mode %s  gauge %s" % [hero_id, fights, sigma, mode, JSON.stringify(gauge)])
 	var result: Dictionary = {}
 	if mode == "solve":

@@ -29,7 +29,7 @@ static func rebuild(decision_box: VBoxContainer, box: VBoxContainer, dm: Node, h
 	var btn_map: Dictionary = {}
 	var hero_id: String = str(hero_data.get("id", ""))
 	for sid: String in ids:
-		var sk: Dictionary = dm.call("get_skill", sid)
+		var sk: Dictionary = SkillLevels.of(hero_id, sid)   # at its level
 		if sk.is_empty():
 			continue
 		var cost: int = int(sk.get("apCost", 0))

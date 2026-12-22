@@ -82,22 +82,10 @@ static func build() -> Theme:
 	t.set_stylebox("hover_pressed", "CheckButton", StyleBoxEmpty.new())
 	t.set_stylebox("focus", "CheckButton", StyleBoxEmpty.new())
 	t.set_color("font_color", "CheckButton", UiTokens.TEXT)
-	# scrollbars
-	var grab := StyleBoxFlat.new()
-	grab.bg_color = UiTokens.GOLD_DARK
-	grab.content_margin_left = 6.0
-	grab.content_margin_right = 6.0
-	var grab_hi := grab.duplicate() as StyleBoxFlat
-	grab_hi.bg_color = UiTokens.GOLD
-	var scroll_bg := StyleBoxFlat.new()
-	scroll_bg.bg_color = Color(UiTokens.STONE_950, 0.7)
-	scroll_bg.content_margin_left = 6.0
-	scroll_bg.content_margin_right = 6.0
-	for bar: String in ["VScrollBar", "HScrollBar"]:
-		t.set_stylebox("scroll", bar, scroll_bg)
-		t.set_stylebox("grabber", bar, grab)
-		t.set_stylebox("grabber_highlight", bar, grab_hi)
-		t.set_stylebox("grabber_pressed", bar, grab_hi)
+	# scrollbars: the angular blade of StoneScroll (every scroll of the game is vertical)
+	t.set_stylebox("scroll", "VScrollBar", StoneScroll.Face.new())
+	for f: Array in [["grabber", 0.0], ["grabber_highlight", 0.12], ["grabber_pressed", 0.28]]:
+		t.set_stylebox(str(f[0]), "VScrollBar", StoneScroll.Face.blade(float(f[1])))
 	return t
 
 

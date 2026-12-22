@@ -91,7 +91,7 @@ func _init_combat(hero_id: String, st_data: Dictionary, wave_list: Array, fx: Ru
 func submit_player_action(skill_id: String) -> bool:
 	if current_state != State.PLAYER_DECISION: return false
 	if skill_id != str(hero_data.get("basicAttackId", "")) and not hero_data.get("skillIds", []).has(skill_id): return false
-	var skill: Dictionary = _autoload("DataManager").call("get_skill", skill_id)
+	var skill: Dictionary = SkillLevels.of(str(hero_data.get("id", "")), skill_id)
 	var ap_cost: int = skill_cost(skill)
 	if skill.is_empty() or player_ap < ap_cost or RunRules.skill_locked(self, skill): return false
 	_set_player_ap(player_ap - ap_cost + RunRules.skill_ap_gain(self, int(skill.get("apGain", 0))) + (karma.ap_gain_bonus(skill) if karma != null else 0))

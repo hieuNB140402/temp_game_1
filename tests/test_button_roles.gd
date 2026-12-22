@@ -279,7 +279,7 @@ func t_skills() -> void:
 	var home: MainHome = await a.make_home()
 	var pop: Node = await _tree(home)
 	a.screen("Skill tree (nothing picked)", pop)
-	a.chk("Skill tree: the corner X is danger", Audit.role_of(a.find_x(pop)) == "danger")
+	a.chk("Skill tree: the back arrow has a role", Audit.role_of(pop.find_child("BackBtn", true, false) as Button) != "")
 	await _pick(pop, "n_pierce")
 	a.screen("Skill tree: a skill ready to unlock", pop)
 	a.expect_exact("Skill tree", pop, "UNLOCK", "primary")

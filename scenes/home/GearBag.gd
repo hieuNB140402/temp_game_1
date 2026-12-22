@@ -99,7 +99,7 @@ func _init(with_tools: bool = true, title: String = "INVENTORY") -> void:
 func _tool(node_name: String, text_: String, icon: String, sig: Signal, role: String) -> SlateButton:
 	var b: SlateButton = SlateButton.new().setup(text_, icon, role, 26)
 	b.name = node_name
-	b.custom_minimum_size = Vector2(212.0, 96.0)
+	b.custom_minimum_size = Vector2(238.0, 96.0)
 	b.pressed.connect(func() -> void: sig.emit())
 	return b
 

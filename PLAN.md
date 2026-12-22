@@ -602,3 +602,14 @@
   - Only `data/skill_tree.json` changed (6 nodes cost 0); `apply_economy.py` keeps them free. A save that already bought one of the 6 gets no refund, and an edited loadout is not touched.
   - DoD: all 41 runs of the suites pass in a copy, layout 444 states with 0 failures in both languages, data validation 0 errors, the bot 0 errors.
   - Sims: "everything" at 90 minutes without ads 47 > 46 days; Aldric on 1-1 to 1-3 with the 3 starters wins every fight, 6 to 14 actions (aims 6 to 11.5), so no enemy number changed.
+- [x] **Task 20.8: the skill screen from the owner's mock-up, and skill levels** DONE 2026-12-22
+  - The screen: rebuilt to the mock-up (spec 02), with pictures of the 36 skills captured from the game, ornate pixel frames, coloured skill texts, three equal currency chips. Three demo rounds, approved.
+  - Skill levels: 5 levels, Gold only, +8% of the main effect a level, `[100, 200, 350, 550]` Gold x AP; numbers from the sims, approved on a sheet (specs 01 and 12). The screen shows the next level's number.
+  - DoD: all 42 runs of the suites pass in a copy (`test_skill_levels` is new, 423 checks), layout 444 states with 0 failures in both languages, data and language checks 0 errors, the bot 0 errors, 0 violations, 0 orphan nodes.
+  - Open: not run on the Pixel 3.
+- [x] **Task 20.9: no cut text, vertical scrolls, the angular scroll bar** DONE 2026-12-22
+  - Skill screen: bigger cards (rows of 290, names on two lines clear of the frame), the tree, the skill text (26 pt) and the hero text (25 pt) scroll by touch, also when the drag starts on a card.
+  - One scroll bar for the whole game (`StoneScroll.Face` in `UiTheme`): a cut channel and a bevelled stone blade with a gold face and a red gem; it takes a 32 px strip, gap included.
+  - Every captured screen scanned for cut text in both languages (`buttons_screens_base.gd` prints CUT lines, also headless): the run header of the modes now fits on one or two lines (`HudLayout.fit_run_chip`), the Relic texts keep clear of the buttons, the bag's UPGRADE is wider.
+  - DoD: all 44 runs of the suites pass in a copy (`test_skill_screen` is new, run in both languages), layout 444 states with 0 failures in both, data and language checks 0 errors, the bot 0 errors.
+  - Open: not run on the Pixel 3.

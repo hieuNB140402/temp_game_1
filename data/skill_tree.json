@@ -1,4 +1,9 @@
 {
+  "levels": {
+    "_doc": "goldPerAp: the Gold for level 2, 3, 4, 5, times the AP the skill costs. effectPerLevel: what each level adds to the main effect (scenes/battle/SkillLevels.gd). textNumbers: the numbers in a skill's own texts that grow with it.",
+    "max": 5, "goldPerAp": [100, 200, 350, 550], "effectPerLevel": 0.08,
+    "textNumbers": {"sk_karma_absorb": ["25%"], "sk_karma_body": ["0.8", "0,8"], "sk_karma_mark": ["+50%"], "sk_aldric_bulwark": ["30%", "+15%"], "sk_althea_aegis": ["14%"], "sk_althea_mend": ["6%"]}
+  },
   "trees": {
     "hero_hellfire_samurai": {
       "maxLoadout": 6,

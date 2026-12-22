@@ -21,6 +21,7 @@ static func capture(fsm: BattleFSM) -> Dictionary:
 		var kc: Dictionary = {"stance": int(fsm.karma.stance)}
 		for key: String in KARMA_KEYS:
 			kc[key] = int(fsm.karma.get(key))
+		kc["body_k"] = fsm.karma.body_k
 		out["karma"] = kc
 	return out
 
@@ -43,4 +44,5 @@ static func restore(fsm: BattleFSM, carry: Dictionary) -> void:
 		fsm.karma.stance = clampi(int(kc.get("stance", 0)), 0, KarmaCombat.NAMES.size() - 1) as KarmaCombat.Stance
 		for key: String in KARMA_KEYS:
 			fsm.karma.set(key, int(kc.get(key, 0)))
+		fsm.karma.body_k = float(kc.get("body_k", 1.0))
 		fsm.karma.notify(true)   # `reset`: the HUD and aura show it, the stance sound does not replay

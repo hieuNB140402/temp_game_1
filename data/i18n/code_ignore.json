@@ -34,6 +34,9 @@
   "PartStore",
   "RewardsTitle",
   "a skill-tree node: tinted by its branch, a gold border when picked",
+  "a loadout slot: a tap takes the skill out, an empty one lights the skills that fit",
+  "a skill of the tree: its picture, level and name; gold when picked",
+  "BackBtn",
   "BtnPrimary",
   "BtnGold",
   "BtnDanger",
@@ -145,6 +148,9 @@
   "MOONWICK",
   "WARD",
   "BURN",
-  "CURSES"
+  "CURSES",
+  "(?: (?:tính )?%s(?! (?:AP|Break|damage|turn|lượt|stack|tầng|hit|đòn)))?",
+  "(?:%s(?<!nhát )%s (?:more |less |max )?)?%s(?<word>%s)(?!\\\\p{L})%s|%s%s",
+  "(?:%s(?<!nhát )%s (?:more |less |max )?)?%s(?<word>%s)(?!\\p{L})%s|%s%s"
  ]
 }

@@ -3,6 +3,8 @@
 Cập nhật: 2026-12-22. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đến 15.7, 16.1, 16.2 đang làm). Việc phát hành chi tiết nằm ở
 `docs/release_checklist_android.md`. Ở đây chỉ gom những việc còn dở, theo thứ tự nên làm.
 
+**Màn kỹ năng theo ảnh mẫu, cấp kỹ năng (Task 20.8), cuộn dọc và thanh cuộn góc cạnh cả game (Task 20.9), 2026-12-22: xong.** 5 cấp, trả bằng Vàng, mỗi cấp +8% hiệu quả chính. Còn mở: cài lên Pixel 3 để xem chữ, nút, vùng an toàn và độ khựng khi mở màn. Đổi hình một chiêu thì phải chụp lại tranh của chiêu đó.
+
 **Samurai đã chỉnh lại xong 20/20 mục (Task 20.4, 2026-12-22)**: động tác dựng lại từng mục, hiệu ứng giữ kiểu cũ, số liệu giữ nguyên; tuyệt kỹ Yama's Slash dùng tiếng thật bạn gửi. Đã cài lên Pixel 3 (mở được, log sạch). Còn mở: đo FPS trong trận trên máy. Tiếp theo: Althea theo cùng cách (xong, Task 20.5).
 
 **Althea đã chỉnh lại xong 20/20 mục (Task 20.5, 2026-12-22)**, đã vào game: 18 động tác dựng lại, nhiều hiệu ứng vẽ mới, số liệu giữ nguyên. Còn mở: cài lên Pixel 3 và đo FPS (nặng nhất: tuyệt kỹ, Sovereign Crescent, Eclipse Crucible); 20 tấm hiệu ứng cũ (0,9 MB) không còn dùng, chưa xoá, chờ bạn quyết.
