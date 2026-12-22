@@ -3,15 +3,17 @@ extends SceneTree
 ## reference gear of that stage (data/balance.json `gearLevels`: a full set of R items at that level), and reports against the owner's targets:
 ##   hero actions to win, the share of fights that stagger the enemy, win rate, HP left; and, from the enemy's attack table, how many undefended attacks
 ##   kill the hero and how big its hits are (a share of the hero's Max HP).
-##   godot --headless --path . -s tools/sim/combat_sim.gd -- <measure|solve> <fights per node> <parry sigma ms> <aldric|samurai> [stage filter 1:1,3:5] [out json for solve]
+##   godot --headless --path . -s tools/sim/combat_sim.gd -- <measure|solve> <fights per node> <parry sigma ms> <aldric|samurai|althea> [stage filter 1:1,3:5] [out json for solve]
 ## measure: the data as it is. solve: per node, atkScale from the hits-to-kill target (analytic), then hpScale by iterating the sim until the actions match
 ## the aim; writes {"ch:st": [{node index: {hpScale, atkScale}}]} to the out file (it never edits data/stages.json).
 ## Parry model: every enemy hit is answered with a tap offset from its impact by N(0, sigma) ms (Dodge for unblockable hits).
 
 const GEAR_ITEMS: Array[String] = ["eq_iron_katana", "eq_tattered_haori", "eq_bone_signet", "eq_ember_charm"]   # one R item a slot: no passives, so only the level moves the stats
-const HEROES: Dictionary = {"aldric": "hero_aldric_veyr", "samurai": "hero_hellfire_samurai"}
+const HEROES: Dictionary = {"aldric": "hero_aldric_veyr", "samurai": "hero_hellfire_samurai", "althea": "hero_althea_cineris"}
 const SAMURAI_BUILD: Array = ["sk_karma_chain", "sk_karma_wave", "sk_karma_mark", "sk_karma_rush", "sk_karma_step", "sk_karma_sever"]
 const ALDRIC_BUILD: Array = ["sk_aldric_rend", "sk_aldric_combo", "sk_aldric_collapse", "sk_aldric_heaven"]
+const ALTHEA_BUILD: Array = ["sk_althea_spark", "sk_althea_moonmark", "sk_althea_shackle", "sk_althea_mend", "sk_althea_rift", "sk_althea_judgement"]
+const ALTHEA_BURST: Array = ["sk_althea_spark", "sk_althea_moonmark", "sk_althea_lash", "sk_althea_renewal", "sk_althea_crucible", "sk_althea_sovereign"]   # env ALTHEA=burst
 
 var dm: Node
 var im: Node
@@ -41,6 +43,7 @@ func _choose(fsm: BattleFSM) -> String:
 		if ap >= 4 and _can(fsm, "sk_aldric_combo"): return "sk_aldric_combo"
 		if b != null and not b.debuffs.has("ARMOR_BREAK") and _can(fsm, "sk_aldric_rend"): return "sk_aldric_rend"
 		return basic
+	if hero_id == HEROES["althea"]: return _choose_althea(fsm, basic)
 	var k: KarmaCombat = fsm.karma
 	if _can(fsm, "sk_karma_step") and (k.stacks >= 6 or fsm.enemy_hp <= k.stacks * 40): return "sk_karma_step"
 	if _can(fsm, "sk_karma_sever") and k.stacks >= 7: return "sk_karma_sever"
@@ -51,13 +54,30 @@ func _choose(fsm: BattleFSM) -> String:
 	return basic
 
 
+## Her bot: heals when low, sets a Moonmark and a flame, then spends her AP on the biggest skill of the build she can pay.
+func _choose_althea(fsm: BattleFSM, basic: String) -> String:
+	var w: WardenCombat = fsm.mech.hero as WardenCombat
+	var hp: float = float(fsm.player_hp) / float(fsm.player_max_hp)
+	if hp < 0.55 and _can(fsm, "sk_althea_mend"): return "sk_althea_mend"
+	if w.has("MOONMARK") and _can(fsm, "sk_althea_rift"): return "sk_althea_rift"
+	if _can(fsm, "sk_althea_sovereign"): return "sk_althea_sovereign"
+	if _can(fsm, "sk_althea_judgement") and w.moonwick >= 2: return "sk_althea_judgement"
+	if w.atk_turns <= 0 and hp < 0.85 and _can(fsm, "sk_althea_renewal"): return "sk_althea_renewal"
+	if WardenCombat.hex_stacks(fsm) == 0 and _can(fsm, "sk_althea_spark"): return "sk_althea_spark"
+	if not w.has("MOONMARK") and _can(fsm, "sk_althea_moonmark"): return "sk_althea_moonmark"
+	if not w.has("FRACTURE") and _can(fsm, "sk_althea_shackle"): return "sk_althea_shackle"
+	if _can(fsm, "sk_althea_judgement"): return "sk_althea_judgement"
+	if fsm.player_ap >= 8 and _can(fsm, "sk_althea_crucible"): return "sk_althea_crucible"
+	return basic
+
+
 ## One fight on `node`; the hero wears `level` of the reference gear (set by the caller). Returns {won, actions, turns, hp, staggers}.
 func _fight(stage: Dictionary, node: Dictionary, sigma: float) -> Dictionary:
 	var fsm := BattleFSM.new()
 	fsm.auto_process = false
 	root.add_child(fsm)
 	fsm.start_expedition_node(hero_id, stage, node, RunEffects.build([], {}, "NONE"), {})
-	fsm.hero_data["skillIds"] = (ALDRIC_BUILD if hero_id == HEROES["aldric"] else SAMURAI_BUILD).duplicate()
+	fsm.hero_data["skillIds"] = ({"aldric": ALDRIC_BUILD, "samurai": SAMURAI_BUILD, "althea": ALTHEA_BURST if OS.get_environment("ALTHEA") == "burst" else ALTHEA_BUILD}[HEROES.find_key(hero_id)] as Array).duplicate()
 	staggers = 0
 	var actions: int = 0
 	var turns: int = 0

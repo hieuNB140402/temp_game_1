@@ -125,6 +125,7 @@ func play_clip(clip: String, speed: float = 1.0) -> bool:   # an enemy attack cl
 	return true
 
 func _clip_started(clip: String, speed: float) -> void:   # an enemy's rig clip: EnemySfx plays its sounds (data/audio.json "enemies")
+	if is_player and is_inside_tree(): HeroStateFx.clip(self, clip)
 	if not is_player and is_inside_tree(): get_tree().root.get_node("EventBus").emit_signal("enemy_clip_started", unit_id, clip, speed)
 
 func start_idle_breathing() -> void:
@@ -215,6 +216,7 @@ func play_parry_dodge(is_parry: bool, is_perfect_dodge: bool = false) -> void:
 	var shift_x: float = (26.0 if rig_parry else (24.0 if is_parry else -78.0)) * dir   # the rig parry steps into the enemy's weapon
 	if not is_parry:
 		var ghost_tint: Color = Color(0.38, 0.94, 1.0, 0.78) if is_perfect_dodge else Color(0.58, 0.86, 0.96, 0.50)
+		if _rig != null and _rig.rig.meta.has("ghost"): ghost_tint = Color(str(_rig.rig.meta["ghost"]))   # her own colour of afterimage
 		spawn_afterimage_trail(3 if is_perfect_dodge else 2, 0.03, ghost_tint)
 	_action_tween = create_tween()
 	_action_tween.tween_property(self, "position:x", _home_pos.x + shift_x, CLASH_LEAD_SEC if rig_parry else 0.11).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)

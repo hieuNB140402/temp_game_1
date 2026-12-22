@@ -1,7 +1,10 @@
 # Việc chưa làm: Blade Pulse
 
-Cập nhật: 2026-12-19. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đến 15.7, 16.1, 16.2 đang làm). Việc phát hành chi tiết nằm ở
+Cập nhật: 2026-12-22. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đến 15.7, 16.1, 16.2 đang làm). Việc phát hành chi tiết nằm ở
 `docs/release_checklist_android.md`. Ở đây chỉ gom những việc còn dở, theo thứ tự nên làm.
+
+**Althea Cineris, hero hạng S (Task 20.1, 2026-12-22): xong**, thay thẻ "COMING SOON". Hiệu ứng đã dựng lại ở 60 khung/giây (Task 20.2). Đã cài lên Pixel 3, còn mở: đo FPS trên máy khi tung ULT, S10, S12; âm thanh thật (hiện là âm tạm); quái thường ít khi choáng khi cô đánh (0,15 lần mỗi trận, đích 0,5).
+Bộ mô phỏng kinh tế cũ đếm thiếu 2 nút cây kỹ năng: 31 ngày đã duyệt thực ra là 37. Sau khi giảm 15% Tro Địa Ngục của mọi cây: 2 hero đầu 33 ngày, cả 3 hero 47 ngày (90 phút/ngày, không quảng cáo).
 
 **Màn chơi theo ảnh mẫu (Task 18.9, 2026-12-21): xong.** Còn mở: xem bố cục mới trên Pixel 3 (chữ, nút, vùng an toàn).
 
@@ -12,14 +15,14 @@ thẻ treo, vùng an toàn) và đo FPS ở Home (cảnh nền vẽ bằng code,
 
 **Cải tổ game (2026-12-21): Giai đoạn 1 (nền, Task 19.1), 2 (cân bằng chiến đấu, Task 19.2) và 3 (kinh tế, Task 19.3) đã làm xong, còn Giai đoạn 4.** Toàn bộ quyết định và 4 giai đoạn nằm ở `docs/ai_specs/10_redesign.md`:
 (1) nền: hạng B/A/S, 20 trang bị R tới SSS, xoá 6 kẻ địch, dựng lại stage, rương A và S, bỏ IAP, save mới: **xong**; (2) cân bằng chiến đấu (HP, sát thương, choáng, buff): **xong** (số liệu kẻ địch theo từng màn từ bộ mô phỏng `tools/sim/combat_sim.gd`, luật Break mới, 12 Blessing nhỏ, một lần chọn mỗi trận, Crossroads hồi ít);
-(3) kinh tế: **xong** (bộ mô phỏng `tools/sim/economy_sim.py`, `docs/ai_specs/12_economy.md`: mọi số kinh tế nằm trong dữ liệu, xong "mọi thứ" sau khoảng 46 giờ chơi, tức 31 ngày ở 90 phút mỗi ngày không quảng cáo và 29 ngày với 5 quảng cáo; tab Shop là một trang cuộn hai phần; Trial, Abyss, Treasure lấy kẻ địch từ node chiến dịch; các chế độ trả Vàng x0,5, Stones x0,1, Gems x0,4);
+(3) kinh tế: **xong** (bộ mô phỏng `tools/sim/economy_sim.py`, `docs/ai_specs/12_economy.md`: mọi số kinh tế nằm trong dữ liệu, xong "mọi thứ" sau khoảng 46 giờ chơi, tức 31 ngày ở 90 phút mỗi ngày không quảng cáo và 29 ngày với 5 quảng cáo (đã đính chính ở mục Althea phía trên); tab Shop là một trang cuộn hai phần; Trial, Abyss, Treasure lấy kẻ địch từ node chiến dịch; các chế độ trả Vàng x0,5, Stones x0,1, Gems x0,4);
 (4) đồng bộ nút bấm và ngôn ngữ Anh / Việt: nút bấm **xong** (Task 19.4a: một bộ nút `ButtonKit`, 5 vai trò, 5 trạng thái, mọi nút có vai trò, bài kiểm tra kiểm toán); ngôn ngữ **xong** (Task 19.4b: nguồn tiếng Anh, bảng tiếng Việt khoảng 950 chuỗi trong `data/i18n/`, hàng Language trong Settings, `docs/ai_specs/13_language.md`).
 **Cải tổ game 4 giai đoạn: đã làm hết.** Mọi con số do mô phỏng và bạn duyệt.
 Còn mở sau Giai đoạn 3: (a) người chơi trong sim là người tối ưu (xem hết quảng cáo, dồn vàng vào rương A); người thật sẽ chậm hơn; (b) **Temper Blade** (200 vàng, không có tác dụng) vẫn là một chỗ tiêu vô nghĩa: cho hiệu ứng hoặc bỏ;
 (c) Abyss: tầng boss 10 và 20 dùng cùng một Veyrath (30 và 40 cũng vậy), nếu muốn mượt hơn thì thêm mốc tham chiếu cho Veyrath; (d) Samurai mỏng hơn Aldric (450 máu, 24 giáp) và nhanh hơn ở elite, cần cân riêng;
 (e) đòn trung bình của Malvok 8,7% máu tối đa (trần 9% cho hạng A); (f) người chơi thường (sigma 130) chỉ thắng 49% trận Veyrath, và không đỡ đòn thì không thắng được trận nào; (g) các chỗ hồi máu của chế độ giữ nguyên;
 (h) Pixel 3 chưa chạy bản này (Shop mới, giá, độ khó chế độ); (i) tiếng Việt chưa xem trên Pixel 3; chuỗi mới thêm phải có mục trong bảng (`validate_code.py`).
-Còn mở: **icon 4 món SSS** (nhuộm đỏ tạm từ món SS; bạn gửi ảnh thật), ảnh avatar hero, thẻ hero hạng S (hiện "COMING SOON").
+Còn mở: **icon 4 món SSS** (nhuộm đỏ tạm từ món SS; bạn gửi ảnh thật), ảnh avatar của Aldric và Samurai.
 
 **Màn Hero theo khuôn Home (Task 18.11, 2026-12-21): xong.** Hàng avatar (chạm là đổi hero đang dùng), hero giữa bục với 4 ô trang bị hai bên,
 bảng tên có STATS (hộp thoại 6 chỉ số) và SKILLS, 3 relic, kho đồ 5 cột có lọc, hộp thoại món đồ (so sánh, mặc / bỏ mặc), màn NÂNG CẤP và

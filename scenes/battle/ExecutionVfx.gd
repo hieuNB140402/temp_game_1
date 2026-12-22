@@ -144,7 +144,7 @@ static func _qi(host: Node, actor: UnitActor, enemy: UnitActor, fx: Dictionary, 
 ## to ash and embers (ExecutionAsh, the ash sheet); when it stands, a burning scar stays on the curve.
 ## `skill` = the execution skill.
 static func landed(host: Node, enemy: UnitActor, killed: bool, skill: Dictionary = {}) -> void:
-	if host == null or not host.is_inside_tree() or enemy == null:
+	if host == null or not host.is_inside_tree() or enemy == null or str(skill.get("landedFx", "")) == "none":   # "none": the skill's own layers end it (Althea)
 		return
 	if not FxLayers.dropped("vfx_execute", "ash"):
 		if killed:

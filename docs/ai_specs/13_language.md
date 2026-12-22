@@ -43,5 +43,6 @@ Stale English fixed: "GOLDEN KEY" is "SPECIAL KEY" (the Shop's word; `tests/test
 Layout: `ModeCatalog.fit_line(label)` (Vietnamese only) steps the font of a one-line row label down to its width (never below 20) and back up when it widens: the Bounty, Boss Rush and Trial rows use it. `BLADE_LANG=vi tools/rig/loc_modes_shots.gd` captures what the button captures do not reach (the hold cards, the call at the start of each mode's fight, the altar).
 
 ## Owner decisions (2026-12-21)
+Althea (2026-12-22, `data/i18n/vi_althea.json`): her English names are the design doc's, the Vietnamese ones approved as proposed (Moonwick = Đốm Trăng, Hexburn = Lửa Nguyền, Moonmark = Nguyệt Ấn, Ward = Màn Chắn).
 The 30 English skill names and terms: approved as proposed. Character names stay; everything else is translated (Hell Ember = Tro Địa Ngục). A language change reloads Home. Numbers: English 12,000, Vietnamese 12.000 (`UiKit.fmt_int`). Two terms differ per hero on purpose, as the old texts had them:
 Armor Break is VỠ GIÁP (Hellfire Samurai) and GIẢM GIÁP (Aldric); Shield is KHIÊN (Samurai) and GIÁP ẢO (Aldric) (`Loc.tc("karma", ...)`).

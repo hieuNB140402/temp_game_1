@@ -65,8 +65,8 @@ func test_heroes() -> void:
 	chk("Aldric is rank B and free", str(ald["rank"]) == "B" and str(ald["unlockType"]) == "FREE")
 	chk("the samurai is rank A, bought with Gems (a TEMPORARY price)", str(hell["rank"]) == "A" and str(hell["unlockType"]) == "GEMS" and int(hell["unlockCost"]) > 0)
 	chk("Aldric comes first in the hero list", str((dm.call("get_all_heroes") as Array)[0]["id"]) == ALD)
-	var soon: Array = dm.call("get_coming_soon_heroes")
-	chk("one S hero is shown as coming soon and is not playable", soon.size() == 1 and str((soon[0] as Dictionary)["rank"]) == "S" and (dm.call("get_hero", str((soon[0] as Dictionary)["id"])) as Dictionary).is_empty())
+	var alt: Dictionary = dm.call("get_hero", "hero_althea_cineris")
+	chk("Althea is rank S, bought with more Gems than the samurai, and took the coming-soon place", str(alt["rank"]) == "S" and str(alt["unlockType"]) == "GEMS" and int(alt["unlockCost"]) > int(hell["unlockCost"]) and (dm.call("get_coming_soon_heroes") as Array).is_empty())
 	var data: Dictionary = sm.data
 	chk("a new save: Aldric is the only unlocked and the selected hero", str(data["roster"]["selectedHeroId"]) == ALD and (data["roster"]["unlockedHeroes"] as Array) == [ALD] and (data["roster"]["equipped"] as Dictionary).has(ALD) and not (data["roster"]["equipped"] as Dictionary).has(HELL))
 	chk("no hero sells for IAP any more", not ald.has("iapProductId") and not hell.has("iapProductId"))

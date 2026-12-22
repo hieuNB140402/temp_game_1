@@ -78,7 +78,7 @@ func test_migration() -> void:
 	var dm: Node = root.get_node("DataManager")
 	var ids: Array = (dm.call("get_all_heroes") as Array).map(func(h: Variant) -> String: return str((h as Dictionary).get("id", "")))
 	ids.sort()
-	chk("the samurai and Aldric are the game's heroes", ids == ["hero_aldric_veyr", "hero_hellfire_samurai"])
+	chk("Aldric, Althea and the samurai are the game's heroes", ids == ["hero_aldric_veyr", "hero_althea_cineris", "hero_hellfire_samurai"])
 	var data: Dictionary = {"roster": {"unlockedHeroes": ["hero_ronin", "hero_kunoichi", "hero_hellfire_samurai"], "selectedHeroId": "hero_kunoichi",
 		"equipped": {"hero_kunoichi": {"weapon": "it_1"}, "hero_hellfire_samurai": {"armor": "it_2"}}}, "currencies": {"gems": 10}, "inventory": [{"uid": "it_1"}, {"uid": "it_2"}]}
 	SaveMigration.sync_roster(data, dm)

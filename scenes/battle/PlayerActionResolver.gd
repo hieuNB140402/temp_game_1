@@ -37,6 +37,7 @@ static func resolve(fsm: BattleFSM, skill_in: Dictionary, extra_ap: int) -> void
 	var plan: Dictionary = k.plan(skill_in, c) if k != null else {}
 	if bool(skill_in.get("selfOnly", false)):
 		if k != null: _after(fsm, k, skill_in, plan, c, is_counter, false)
+		fsm.mech.after_skill(fsm, skill_in)   # Althea's own wards
 		bus.emit_signal("player_action_impact", str(skill_in.get("name", "")), 0, false); bus.emit_signal("skill_vfx_requested", str(skill_in.get("vfxId", "")), false); return
 	var skill: Dictionary = SkillEffects.prepare(skill_in, fsm.player_hp, fsm.player_max_hp, fsm.enemy_hp, fsm.enemy_max_hp)
 	var damaging: bool = not bool(skill_in.get("noDamage", false))

@@ -52,8 +52,8 @@ func _process(_delta: float) -> void:
 		_enemy_row.items = []; _hero_row.items = []; _enemy_row.queue_redraw(); _hero_row.queue_redraw()
 		HeroRows.y(hud, "bastion", false)
 		return
-	_enemy_row.items = b.enemy_chips(fsm).map(func(c: Variant) -> Array: return [(c as Array)[0], COLS[(c as Array)[1]]])
-	_hero_row.items = b.hero_chips().map(func(c: Variant) -> Array: return [(c as Array)[0], COLS[(c as Array)[1]]])
+	_enemy_row.items = b.enemy_chips(fsm).map(func(c: Variant) -> Array: return _chip(c as Array))
+	_hero_row.items = b.hero_chips().map(func(c: Variant) -> Array: return _chip(c as Array))
 	_enemy_row.position = hud.enemy_actor.position + Vector2(0.0, 52.0)
 	_enemy_row.position.x = _on_screen(_enemy_row)
 	_hero_row.position = hud.hero_actor.position + Vector2(0.0, 40.0 + HeroRows.y(hud, "bastion", not _hero_row.items.is_empty()))   # a line below the enemy's row: they meet when he dashes in
@@ -68,13 +68,24 @@ func _process(_delta: float) -> void:
 		_counters = b.counters
 		var p: Vector2 = hud.enemy_actor.position + Vector2(0.0, -200.0)
 		hud._spawn_floating_text(Loc.t("COUNTER -%d") % b.last_counter, p + Vector2(150.0, 40.0), STEEL, 36)   # off to the side: the parry's call sits above
-		FxFlip.play(hud.enemy_actor.get_parent(), SLASH, hud.enemy_actor.global_position + Vector2(-40.0, -190.0), {"px": 3.6, "z": 36, "flip_x": true})
+		if b is WardenCombat:   # the mirror's beam
+			WardenHud.answer(hud)
+		else: FxFlip.play(hud.enemy_actor.get_parent(), SLASH, hud.enemy_actor.global_position + Vector2(-40.0, -190.0), {"px": 3.6, "z": 36, "flip_x": true})
 	if b.shield < _shield and b.shield >= 0 and fsm.current_state == BattleFSM.State.ENEMY_HIT_RESOLVE:
 		hud._spawn_floating_text(Loc.t("BLOCKED -%d") % (_shield - b.shield), hud.hero_actor.position + Vector2(0.0, -330.0), COLS["SHIELD"], 32)
 	_shield = b.shield
 
 
+## [text, colour, icon]: Althea's statuses carry the kit's icons.
+func _chip(c: Array) -> Array:
+	var kind: String = str(c[1])
+	return [c[0], WardenHud.COLS[kind], WardenHud.icon(kind)] if fsm.mech.hero is WardenCombat else [c[0], COLS[kind]]
+
+
 func _call(kind: String, b: BastionCombat) -> void:
+	if b is WardenCombat:
+		WardenHud.call_out(hud, kind, b as WardenCombat)
+		return
 	var e: Vector2 = hud.enemy_actor.position + Vector2(0.0, -300.0)
 	var h: Vector2 = hud.hero_actor.position + Vector2(0.0, -360.0)
 	match kind:

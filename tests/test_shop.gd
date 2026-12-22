@@ -193,13 +193,13 @@ func test_heroes() -> void:
 	var grid: GridContainer = tab.find_child("HeroGrid", true, false) as GridContainer
 	var names: Array[String] = []
 	for c: Node in grid.get_children(): names.append(str(c.name))
-	chk("a card per hero in heroes.json order, then the coming-soon hero (%s)" % str(names), names == ["HeroCard_%s" % ALD, "HeroCard_%s" % HELL, "HeroCard_hero_coming_s"])
+	chk("a card per hero in heroes.json order (%s)" % str(names), names == ["HeroCard_%s" % ALD, "HeroCard_%s" % HELL, "HeroCard_hero_althea_cineris"])
 	chk("the free hero reads OWNED, with his rank badge B", tab.find_child("Status_%s" % ALD, true, false) != null and tab.find_child("BuyBtn_%s" % ALD, true, false) == null
 		and (tab.find_child("HeroCard_%s" % ALD, true, false).find_child("RankBadge", true, false).get_child(0) as Label).text == "B")
 	var buy: ShopButton = _btn("BuyBtn_%s" % HELL)
 	chk("the samurai (rank A) shows his Gem price on a BUY button, shut with one Gem too few", buy != null and buy.label.text == UiKit.fmt_int(cost) and buy.disabled and tab.find_child("HeroCard_%s" % HELL, true, false).find_child("RankBadge", true, false).get_child(0).text == "A")
-	var soon: Control = tab.find_child("HeroCard_hero_coming_s", true, false) as Control
-	chk("the coming-soon hero is a dimmed card with no button", soon.modulate.a < 1.0 and soon.find_children("*", "Button", true, false).is_empty() and tab.find_child("Status_hero_coming_s", true, false) != null)
+	var alt_buy: ShopButton = _btn("BuyBtn_hero_althea_cineris")
+	chk("Althea (rank S) has a BUY button with her own price", alt_buy != null and alt_buy.label.text == UiKit.fmt_int(int(root.get_node("DataManager").call("get_hero", "hero_althea_cineris")["unlockCost"])) and alt_buy.disabled)
 	buy.pressed.emit()
 	await _wait(3)
 	chk("a BUY with too few Gems changes nothing", _cur("gems") == cost - 1 and not (sm.data["roster"]["unlockedHeroes"] as Array).has(HELL))
@@ -212,7 +212,7 @@ func test_heroes() -> void:
 	chk("BUY spends the Gems, unlocks him and makes him the active hero", _cur("gems") == 5 and (sm.data["roster"]["unlockedHeroes"] as Array).has(HELL) and str(sm.data["roster"]["selectedHeroId"]) == HELL)
 	chk("... his card now reads OWNED and the BUY button is gone", tab.find_child("BuyBtn_%s" % HELL, true, false) == null and tab.find_child("Status_%s" % HELL, true, false) != null)
 	chk("buying him twice is refused (no second spend)", not HeroUnlock.unlock(HELL) and _cur("gems") == 5 and (sm.data["roster"]["unlockedHeroes"] as Array).count(HELL) == 1)
-	chk("a free hero and a coming-soon hero cannot be bought", not HeroUnlock.unlock(ALD) and not HeroUnlock.unlock("hero_coming_s") and not HeroUnlock.unlock("nobody") and _cur("gems") == 5)
+	chk("a free hero and an unknown hero cannot be bought", not HeroUnlock.unlock(ALD) and not HeroUnlock.unlock("hero_coming_s") and not HeroUnlock.unlock("nobody") and _cur("gems") == 5)
 	# the Hero tab's UNLOCK is the same purchase
 	_fresh(1000, cost + 100, 0, 0)
 	home.switch_tab("HERO")

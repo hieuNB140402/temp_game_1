@@ -4,6 +4,9 @@ extends RefCounted
 ## A layer is played through FxFlip when its effect has been rendered (tools/fx/render_karma_fx.py); otherwise it is skipped and the procedural effect of the skill stands alone.
 ## anchor: enemy_chest | enemy_ground | hero_chest | hero_ground | blade_hand | blade_tip; dx / dy offset it; t = seconds from the start of the action; px, rot, flip, additive, z, speed as FxFlip.play;
 ## a layer with "flash" / "shake" / "hitStop" instead of "fx" is a screen beat at its t (see _beat).
+## "needs": "hexburn" / "moonmark": played only when the enemy carries it as the action starts (WardenHud.fx_ctx); for Althea "stacks" are her Moonwick.
+## "span": art px from a beam sheet's pivot to its far end: the game stretches it from its anchor to "to".
+## anchor "point:<name>" is a named point of the hero's rig (rig.json "fx_points": the hand, the staff's orb), found at the layer's own t.
 ## to / to_dx / to_dy / travel carry the effect along a path. "drop": {vfx_id: [parts]} names the procedural parts of that skill (see KarmaVfxEx / KarmaVfxB) that the layers replace.
 ## minStacks / maxStacks: the layer plays only when ctx "stacks" (the enemy's Nghiệp Hỏa at the start of the action) is in that range; behind "hero" / "enemy": drawn just behind
 ## ctx "hero_node" / "enemy_node" (z 0, in the arena; "behindZ" sets another z, 1 = over the enemy but under a hero that stands in front of it) instead of over everything.
@@ -53,32 +56,56 @@ static func play(host: Node, vfx_id: String, ctx: Dictionary) -> void:
 			continue
 		if not wanted(d, int(ctx.get("stacks", 0))) or (d.has("big") and bool(d["big"]) != bool(ctx.get("big", false))):
 			continue
+		if d.has("needs") and not bool(ctx.get(str(d["needs"]), false)): continue
 		if int(ctx.get("shield", 0)) < int(d.get("minShield", 0)):
 			continue
-		var at: Vector2 = _anchor(str(d.get("anchor", "enemy_chest")), ctx) + Vector2(float(d.get("dx", 0.0)), float(d.get("dy", 0.0)))
-		var opts: Dictionary = {"px": d.get("px", 4.0), "rot": d.get("rot", 0.0), "flip_x": d.get("flip", false), "additive": d.get("additive", false), "z": d.get("z", 34), "delay": d.get("t", 0.0), "speed": d.get("speed", 1.0), "loop": d.get("loop", false)}
-		if d.has("life"):
-			opts["life"] = d["life"]
-		if d.has("to"):   # carried along a path: to = anchor (dx / dy as for the start), travel = seconds
-			opts["to"] = _anchor(str(d["to"]), ctx) + Vector2(float(d.get("to_dx", 0.0)), float(d.get("to_dy", 0.0)))
-			opts["travel"] = d.get("travel", 0.2)
-		var into: Node = host
-		var hero_node: Variant = ctx.get("hero_node", null)
-		var behind: String = str(d.get("behind", ""))
-		var fighter: Variant = ctx.get(behind + "_node", null) if behind in ["hero", "enemy"] else null
-		if fighter is Node2D and is_instance_valid(fighter):   # in the arena, just behind that fighter
-			into = (fighter as Node2D).get_parent()
-			opts["behind"] = fighter
-			opts["z"] = int(d.get("behindZ", 0))
-		elif bool(d.get("between", false)) and hero_node is Node2D and is_instance_valid(hero_node):   # in the arena after the fighters: over the enemy, under the hero while he is in front of it (z_index 1)
-			into = (hero_node as Node2D).get_parent()
-			opts["z"] = 0
-		FxFlip.play(into, str(d["fx"]), at, opts)
+		if str(d.get("anchor", "")).begins_with("point:") and not ctx.has("now"):   # a point of the hero's rig: found when the layer starts, not when the action does
+			VfxKit.later(host, float(d.get("t", 0.0)), _late.bind(host, d, ctx))
+			continue
+		_layer(host, d, ctx)
+
+
+static func _late(host: Node, d: Dictionary, ctx: Dictionary) -> void:
+	for k: String in ["hero_node", "enemy_node"]:
+		if ctx.has(k) and not is_instance_valid(ctx[k]): return
+	var c: Dictionary = ctx.duplicate()
+	c["now"] = true
+	_layer(host, d, c)
+
+
+static func _layer(host: Node, d: Dictionary, ctx: Dictionary) -> void:
+	var at: Vector2 = _anchor(str(d.get("anchor", "enemy_chest")), ctx) + Vector2(float(d.get("dx", 0.0)), float(d.get("dy", 0.0)))
+	var opts: Dictionary = {"px": d.get("px", 4.0), "rot": d.get("rot", 0.0), "flip_x": d.get("flip", false), "additive": d.get("additive", false), "z": d.get("z", 34), "delay": 0.0 if ctx.has("now") else d.get("t", 0.0), "speed": d.get("speed", 1.0), "loop": d.get("loop", false)}
+	if d.has("life"):
+		opts["life"] = d["life"]
+	if d.has("to"):   # carried along a path: to = anchor (dx / dy as for the start), travel = seconds
+		opts["to"] = _anchor(str(d["to"]), ctx) + Vector2(float(d.get("to_dx", 0.0)), float(d.get("to_dy", 0.0)))
+		opts["travel"] = d.get("travel", 0.2)
+		opts["arc"] = d.get("arc", 0.0)
+	if d.has("span"):   # a beam: its sheet is `span` art px long from its pivot, stretched and turned to end at "to"
+		var way: Vector2 = (opts["to"] as Vector2) - at
+		opts["stretch"] = way.length() / (float(d["span"]) * float(d.get("px", 4.0)))
+		opts["rot"] = rad_to_deg(way.angle())
+		opts.erase("to")
+	var into: Node = host
+	var hero_node: Variant = ctx.get("hero_node", null)
+	var behind: String = str(d.get("behind", ""))
+	var fighter: Variant = ctx.get(behind + "_node", null) if behind in ["hero", "enemy"] else null
+	if fighter is Node2D and is_instance_valid(fighter):   # in the arena, just behind that fighter
+		into = (fighter as Node2D).get_parent()
+		opts["behind"] = fighter
+		opts["z"] = int(d.get("behindZ", 0))
+	elif bool(d.get("between", false)) and hero_node is Node2D and is_instance_valid(hero_node):   # in the arena after the fighters: over the enemy, under the hero while he is in front of it (z_index 1)
+		into = (hero_node as Node2D).get_parent()
+		opts["z"] = 0
+	FxFlip.play(into, str(d["fx"]), at, opts)
 
 
 static func _anchor(name: String, ctx: Dictionary) -> Vector2:
 	var h: Vector2 = ctx.get("hero", Vector2.ZERO) as Vector2
 	var e: Vector2 = ctx.get("enemy", Vector2.ZERO) as Vector2
+	if name.begins_with("point:"):   # a named point of the hero's rig (rig.json "fx_points"), where it is now
+		return (ctx["hero_node"] as UnitActor).rig_view().point_world(name.trim_prefix("point:"))
 	match name:
 		"enemy_ground": return e
 		"hero_chest": return h + Vector2(60.0, -125.0)

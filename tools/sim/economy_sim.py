@@ -70,7 +70,7 @@ class Player:
         self.relics = {}               # id -> level
         self.pity = 0
         self.owned_heroes = 1
-        self.samurai = False
+        self.heroes = {'hero_aldric_veyr'}   # the free hero; the others are bought in the order of their price
         self.claimed_quests = set()
         self.login_day = 0
         self.ads_week = 0
@@ -264,7 +264,7 @@ class Player:
     # ---------------------------------------------------------------- skill tree
     def tree_buy(self):
         for hid in HEROES:
-            if hid == 'hero_hellfire_samurai' and not self.samurai: continue
+            if hid not in self.heroes: continue
             nodes = self.tree.get(hid, {}).get('nodes', [])
             progress = True
             while progress:
@@ -279,7 +279,7 @@ class Player:
     def tree_total(self):
         n = 0
         for hid in HEROES:
-            if hid == 'hero_hellfire_samurai' and not self.samurai: continue
+            if hid not in self.heroes: continue
             n += len(self.tree.get(hid, {}).get('nodes', []))
         return n
 
@@ -399,9 +399,9 @@ class Player:
     def shop(self):
         S = self.S
         # hero first when affordable (the owner's list wants every hero)
-        price = HEROES['hero_hellfire_samurai']['unlockCost'] * S['hero_price_mult']
-        if not self.samurai and self.w['gems'] >= price + S['reserve_gems_hero']:
-            self.pay('gems', price, 'hero'); self.samurai = True; self.owned_heroes = 2
+        nxt = self.next_hero()
+        if nxt and self.w['gems'] >= self.hero_price(nxt) + S['reserve_gems_hero']:
+            self.pay('gems', self.hero_price(nxt), 'hero'); self.heroes.add(nxt); self.owned_heroes = len(self.heroes)
         a, s = BOXES['box_standard'], BOXES['box_golden']
         while self.w['standardKeys'] >= 1: self.w['standardKeys'] -= 1; self.open_chest('box_standard')
         while self.w['goldenKeys'] >= 1: self.w['goldenKeys'] -= 1; self.open_chest('box_golden')
@@ -409,24 +409,33 @@ class Player:
         n = 0
         while self.w['gold'] - ga >= S['reserve_gold'] * 1.5 and n < S['max_gold_chests'] and S['buy_a_chests']: self.pay('gold', ga, 'chest_gold'); self.open_chest('box_standard'); n += 1
         gs = s['fallbackCost']['amount'] * S['chest_gem_mult']
-        keep = 0 if self.samurai else HEROES['hero_hellfire_samurai']['unlockCost'] * S['hero_price_mult']
+        nxt = self.next_hero()
+        keep = self.hero_price(nxt) if nxt and (len(self.heroes) < 2 or S['save_for_third']) else 0   # the first hero comes before S chests; the next ones share the Gems with them
         n = 0
         while self.w['gems'] - gs >= keep and n < S['max_gem_chests'] and not self.gear_done(): self.pay('gems', gs, 'chest_gems'); self.open_chest('box_golden'); n += 1
+
+    def hero_price(self, hid):
+        return HEROES[hid]['unlockCost'] * self.S['hero_price_mult']
+
+    def next_hero(self):
+        left = sorted((h for h in HEROES if h not in self.heroes and h in self.S['heroes_wanted']), key=lambda h: HEROES[h]['unlockCost'])
+        return left[0] if left else None
 
     def gear_done(self):
         return all(self.worn[s] and EQ[self.worn[s][0]]['rank'] == 'SSS' and self.worn[s][1] >= self.max_level(self.worn[s]) for s in SLOTS)
 
     def check_done(self):
         d = self.done_day
-        if 'trees' not in d and self.samurai and len([k for k in self.nodes_bought]) >= self.tree_total() - 2: d['trees'] = self.day   # the two starter nodes are free
-        if 'hero' not in d and self.samurai: d['hero'] = self.day
+        if 'trees' not in d and not self.next_hero() and len(self.nodes_bought) >= self.tree_total(): d['trees'] = self.day
+        if 'samurai' not in d and 'hero_hellfire_samurai' in self.heroes: d['samurai'] = self.day
+        if 'hero' not in d and not self.next_hero(): d['hero'] = self.day
         if 'gear' not in d and self.gear_done(): d['gear'] = self.day
         if 'relics' not in d and len(self.relics) == len(RELICS['relics']) and all(v >= RELICS['maxLevel'] for v in self.relics.values()): d['relics'] = self.day
         if 'campaign' not in d and self.stage >= 20: d['campaign'] = self.day
         if 'everything' not in d and all(k in d for k in ('trees', 'hero', 'gear', 'relics')): d['everything'] = self.day
 
 
-DEFAULT_S = {'relic_smart': False, 'drop_mult': 1.0, 'mode_stone_mult': 1.0, 'bounty_golden': 1.0, 'ember_drops': None, 'minutes': 90, 'ads': 0, 'afk_claims': 2, 'gate': 0.92, 'afk_mult': 1.0, 'stage_gold_mult': 1.0, 'stage_stone_mult': 1.0, 'stage_gems_mult': 1.0, 'first_clear_gems_mult': 1.0,
+DEFAULT_S = {'heroes_wanted': ['hero_hellfire_samurai', 'hero_althea_cineris'], 'save_for_third': True, 'relic_smart': False, 'drop_mult': 1.0, 'mode_stone_mult': 1.0, 'bounty_golden': 1.0, 'ember_drops': None, 'minutes': 90, 'ads': 0, 'afk_claims': 2, 'gate': 0.92, 'afk_mult': 1.0, 'stage_gold_mult': 1.0, 'stage_stone_mult': 1.0, 'stage_gems_mult': 1.0, 'first_clear_gems_mult': 1.0,
              'ember_mult': 1.0, 'tree_ember_mult': 1.0, 'tree_gold_mult': 1.0, 'upgrade_gold_mult': 1.0, 'upgrade_stone_mult': 1.0, 'relic_cost_mult': 1.0, 'relic_chance_mult': 1.0,
              'mode_mult': 1.0, 'mode_gems_mult': 1.0, 'offer_mult': 1.0, 'login_mult': 1.0, 'hero_price_mult': 1.0, 'chest_gold_mult': 1.0, 'chest_gem_mult': 1.0, 'reserve_gold': 1500,
              'reserve_gems_hero': 0, 'max_gold_chests': 4, 'max_gem_chests': 4, 'buy_a_chests': True, 'treasure_rank': 'S', 'modes': True, 'ads_login': True, 'ads_chest': True}
@@ -437,7 +446,7 @@ def simulate(S, seed, days):
     curve = []
     for _ in range(days):
         p.play_day(); p.check_done()
-        curve.append((p.day, p.stage, round(p.power()), round(p.ladder_power(min(p.stage, 19))), len(p.nodes_bought), len(p.relics), p.samurai, dict((k, round(v)) for k, v in p.w.items()),
+        curve.append((p.day, p.stage, round(p.power()), round(p.ladder_power(min(p.stage, 19))), len(p.nodes_bought), len(p.relics), len(p.heroes), dict((k, round(v)) for k, v in p.w.items()),
                       {src: {c: round(v) for c, v in d.items()} for src, d in p.inc.items()}, {why: {c: round(v) for c, v in d.items()} for why, d in p.sink.items()}, sum(p.relics.values())))
         if 'everything' in p.done_day and p.day > p.done_day['everything'] + 2: break
     return p, curve
@@ -466,7 +475,7 @@ def main():
     last = None
     for i in range(a.runs):
         p, curve = simulate(S, 1000 + i, a.days)
-        for k in ('trees', 'hero', 'gear', 'relics', 'campaign', 'everything'): res.setdefault(k, []).append(p.done_day.get(k, a.days + 1))
+        for k in ('trees', 'samurai', 'hero', 'gear', 'relics', 'campaign', 'everything'): res.setdefault(k, []).append(p.done_day.get(k, a.days + 1))
         last = (p, curve)
     print('minutes %d  ads %d  runs %d  (day each part is done: p10 / median / p90; %d = not within %d days)' % (a.minutes, a.ads, a.runs, a.days + 1, a.days))
     for k, v in res.items():
@@ -484,8 +493,8 @@ def main():
         print('  spent in total:')
         for why, d in sorted(p.sink.items()): print('    %-14s %s' % (why, '  '.join('%s %d' % (c, v) for c, v in d.items())))
     if a.table:
-        print('  day stage power/ladder  tree relics samurai  wallet')
-        for c in last[1][::a.table]: print('  %3d  %2d   %5d/%-5d  %3d  %2d  %s   %s' % (c[0], c[1], c[2], c[3], c[4], c[5], 'Y' if c[6] else '-', c[7]))
+        print('  day stage power/ladder  tree relics heroes  wallet')
+        for c in last[1][::a.table]: print('  %3d  %2d   %5d/%-5d  %3d  %2d  %s   %s' % (c[0], c[1], c[2], c[3], c[4], c[5], c[6], c[7]))
     if a.curve: json.dump(last[1], open(a.curve, 'w'))
 
 

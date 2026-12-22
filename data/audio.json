@@ -1326,6 +1326,138 @@
       "volumeDb": -7.0,
       "delayMs": 0,
       "pitchVariance": 0.05
+    },
+    "ac_flick": {
+      "file": "res://assets/audio/sfx/heroes/hero_althea_cineris/ac_flick.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "ac_pop": {
+      "file": "res://assets/audio/sfx/heroes/hero_althea_cineris/ac_pop.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "ac_burst": {
+      "file": "res://assets/audio/sfx/heroes/hero_althea_cineris/ac_burst.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "ac_ward": {
+      "file": "res://assets/audio/sfx/heroes/hero_althea_cineris/ac_ward.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "ac_bolt": {
+      "file": "res://assets/audio/sfx/heroes/hero_althea_cineris/ac_bolt.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "ac_mark": {
+      "file": "res://assets/audio/sfx/heroes/hero_althea_cineris/ac_mark.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "ac_whip": {
+      "file": "res://assets/audio/sfx/heroes/hero_althea_cineris/ac_whip.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "ac_chain": {
+      "file": "res://assets/audio/sfx/heroes/hero_althea_cineris/ac_chain.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "ac_snap": {
+      "file": "res://assets/audio/sfx/heroes/hero_althea_cineris/ac_snap.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "ac_mend": {
+      "file": "res://assets/audio/sfx/heroes/hero_althea_cineris/ac_mend.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "ac_mirror": {
+      "file": "res://assets/audio/sfx/heroes/hero_althea_cineris/ac_mirror.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "ac_beam": {
+      "file": "res://assets/audio/sfx/heroes/hero_althea_cineris/ac_beam.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "ac_rift": {
+      "file": "res://assets/audio/sfx/heroes/hero_althea_cineris/ac_rift.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "ac_cut": {
+      "file": "res://assets/audio/sfx/heroes/hero_althea_cineris/ac_cut.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "ac_shatter": {
+      "file": "res://assets/audio/sfx/heroes/hero_althea_cineris/ac_shatter.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "ac_drain": {
+      "file": "res://assets/audio/sfx/heroes/hero_althea_cineris/ac_drain.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "ac_meteor": {
+      "file": "res://assets/audio/sfx/heroes/hero_althea_cineris/ac_meteor.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "ac_meteor_big": {
+      "file": "res://assets/audio/sfx/heroes/hero_althea_cineris/ac_meteor_big.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "ac_eclipse": {
+      "file": "res://assets/audio/sfx/heroes/hero_althea_cineris/ac_eclipse.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "ac_crescent": {
+      "file": "res://assets/audio/sfx/heroes/hero_althea_cineris/ac_crescent.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "ac_pillar": {
+      "file": "res://assets/audio/sfx/heroes/hero_althea_cineris/ac_pillar.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "ac_requiem": {
+      "file": "res://assets/audio/sfx/heroes/hero_althea_cineris/ac_requiem.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
     }
   },
   "defaults": {
@@ -1916,6 +2048,324 @@
               {
                 "key": "al_collapse",
                 "delayMs": 830
+              }
+            ]
+          }
+        }
+      }
+    },
+    "hero_althea_cineris": {
+      "skills": {
+        "sk_althea_basic": {
+          "start": {
+            "layers": [
+              {
+                "key": "ac_flick",
+                "delayMs": 250
+              },
+              {
+                "key": "ac_pop",
+                "delayMs": 510
+              }
+            ]
+          }
+        },
+        "sk_althea_counter": {
+          "start": {
+            "layers": [
+              {
+                "key": "ac_flick",
+                "delayMs": 60
+              },
+              {
+                "key": "ac_pop",
+                "delayMs": 240
+              }
+            ]
+          }
+        },
+        "sk_althea_spark": {
+          "start": {
+            "layers": [
+              {
+                "key": "ac_flick",
+                "delayMs": 420
+              },
+              {
+                "key": "ac_burst",
+                "delayMs": 715
+              }
+            ]
+          }
+        },
+        "sk_althea_lash": {
+          "start": {
+            "layers": [
+              {
+                "key": "ac_whip",
+                "delayMs": 480
+              },
+              {
+                "key": "ac_whip",
+                "delayMs": 650
+              },
+              {
+                "key": "ac_burst",
+                "delayMs": 915
+              }
+            ]
+          }
+        },
+        "sk_althea_sovereign": {
+          "start": {
+            "layers": [
+              {
+                "key": "ac_eclipse",
+                "delayMs": 250
+              },
+              {
+                "key": "ac_cut",
+                "delayMs": 575
+              },
+              {
+                "key": "ac_cut",
+                "delayMs": 660
+              },
+              {
+                "key": "ac_cut",
+                "delayMs": 825
+              },
+              {
+                "key": "ac_burst",
+                "delayMs": 915
+              },
+              {
+                "key": "ac_shatter",
+                "delayMs": 1000
+              },
+              {
+                "key": "ac_beam",
+                "delayMs": 1083
+              },
+              {
+                "key": "ac_crescent",
+                "delayMs": 1150
+              }
+            ]
+          }
+        },
+        "sk_althea_aegis": {
+          "start": {
+            "layers": [
+              {
+                "key": "ac_ward",
+                "delayMs": 250
+              }
+            ]
+          }
+        },
+        "sk_althea_mend": {
+          "start": {
+            "layers": [
+              {
+                "key": "ac_mend",
+                "delayMs": 250
+              },
+              {
+                "key": "ac_ward",
+                "delayMs": 600
+              }
+            ]
+          }
+        },
+        "sk_althea_crucible": {
+          "start": {
+            "layers": [
+              {
+                "key": "ac_eclipse",
+                "delayMs": 150
+              },
+              {
+                "key": "ac_meteor",
+                "delayMs": 410
+              },
+              {
+                "key": "ac_meteor",
+                "delayMs": 660
+              },
+              {
+                "key": "ac_meteor",
+                "delayMs": 830
+              },
+              {
+                "key": "ac_meteor_big",
+                "delayMs": 1075
+              },
+              {
+                "key": "ac_ward",
+                "delayMs": 1370
+              }
+            ]
+          }
+        },
+        "sk_althea_execute": {
+          "start": {
+            "layers": [
+              {
+                "key": "ac_eclipse",
+                "delayMs": 60
+              },
+              {
+                "key": "ac_chain",
+                "delayMs": 560
+              },
+              {
+                "key": "ac_cut",
+                "delayMs": 730
+              },
+              {
+                "key": "ac_cut",
+                "delayMs": 860
+              },
+              {
+                "key": "ac_cut",
+                "delayMs": 990
+              },
+              {
+                "key": "ac_cut",
+                "delayMs": 1120
+              },
+              {
+                "key": "ac_pillar",
+                "delayMs": 1250
+              },
+              {
+                "key": "ac_requiem",
+                "delayMs": 1620
+              },
+              {
+                "key": "ac_ward",
+                "delayMs": 1950
+              }
+            ]
+          }
+        },
+        "sk_althea_moonmark": {
+          "start": {
+            "layers": [
+              {
+                "key": "ac_bolt",
+                "delayMs": 330
+              },
+              {
+                "key": "ac_bolt",
+                "delayMs": 415
+              },
+              {
+                "key": "ac_mark",
+                "delayMs": 585
+              }
+            ]
+          }
+        },
+        "sk_althea_judgement": {
+          "start": {
+            "layers": [
+              {
+                "key": "ac_rift",
+                "delayMs": 333
+              },
+              {
+                "key": "ac_meteor",
+                "delayMs": 560
+              },
+              {
+                "key": "ac_meteor",
+                "delayMs": 730
+              },
+              {
+                "key": "ac_meteor_big",
+                "delayMs": 985
+              },
+              {
+                "key": "ac_bolt",
+                "delayMs": 1083
+              },
+              {
+                "key": "ac_bolt",
+                "delayMs": 1213
+              },
+              {
+                "key": "ac_bolt",
+                "delayMs": 1343
+              }
+            ]
+          }
+        },
+        "sk_althea_shackle": {
+          "start": {
+            "layers": [
+              {
+                "key": "ac_chain",
+                "delayMs": 640
+              },
+              {
+                "key": "ac_snap",
+                "delayMs": 915
+              }
+            ]
+          }
+        },
+        "sk_althea_renewal": {
+          "start": {
+            "layers": [
+              {
+                "key": "ac_drain",
+                "delayMs": 415
+              },
+              {
+                "key": "ac_mend",
+                "delayMs": 900
+              }
+            ]
+          }
+        },
+        "sk_althea_mirror": {
+          "start": {
+            "layers": [
+              {
+                "key": "ac_mirror",
+                "delayMs": 250
+              },
+              {
+                "key": "ac_beam",
+                "delayMs": 415
+              }
+            ]
+          }
+        },
+        "sk_althea_rift": {
+          "start": {
+            "layers": [
+              {
+                "key": "ac_rift",
+                "delayMs": 330
+              },
+              {
+                "key": "ac_cut",
+                "delayMs": 575
+              },
+              {
+                "key": "ac_cut",
+                "delayMs": 660
+              },
+              {
+                "key": "ac_cut",
+                "delayMs": 825
+              },
+              {
+                "key": "ac_shatter",
+                "delayMs": 915
               }
             ]
           }

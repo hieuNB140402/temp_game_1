@@ -33,7 +33,9 @@ static func start(actor: UnitActor, enemy: UnitActor, skill: Dictionary) -> void
 	var h: Vector2 = actor.global_position
 	var e: Vector2 = enemy.global_position
 	var big: bool = _big(aura, skill)
-	FxLayers.play(host, str(skill.get("vfxId", "")), {"hero": h, "enemy": e, "tip": KarmaVfx.blade_point(host, 1.0), "hand": KarmaVfx.blade_point(host, 0.12), "stacks": stacks, "hero_node": actor, "enemy_node": enemy, "big": big})   # pixelfx layers, when rendered
+	var ctx: Dictionary = {"hero": h, "enemy": e, "tip": KarmaVfx.blade_point(host, 1.0), "hand": KarmaVfx.blade_point(host, 0.12), "stacks": stacks, "hero_node": actor, "enemy_node": enemy, "big": big}
+	ctx.merge(WardenHud.fx_ctx, true)
+	FxLayers.play(host, str(skill.get("vfxId", "")), ctx)   # pixelfx layers, when rendered
 	match str(skill.get("vfxId", "")):
 		"vfx_karma_wave": VfxKit.later(host, float(skill.get("impactMs", 340)) / 1000.0 - 0.17, _wave.bind(host, h, e, int(skill.get("hits", 1))))
 		"vfx_karma_pyre": _pyre(host)

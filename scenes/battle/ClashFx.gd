@@ -91,6 +91,7 @@ func _on_impact(_skill: String, _damage: int, _crit: bool) -> void:
 ## Where the blades meet: on the katana (40% up from the hilt, where it crosses the enemy's weapon), once the parry stroke has put it there.
 func _contact_point() -> Vector2:
 	var rig_view: Variant = hero_actor.get("_rig")
+	if rig_view != null and ((rig_view as RigView).rig.meta.get("fx_points", {}) as Dictionary).has("contact"): return (rig_view as RigView).point_world("contact")   # a staff has no blade
 	if rig_view != null and (rig_view as RigView).rig.current == "parry":
 		return (rig_view as RigView).blade_world(0.4)
 	return hero_actor.global_position + Vector2(110.0, -175.0)

@@ -69,6 +69,17 @@ The Hellfire Samurai in the same gear against the same enemies:
 | Stage finale (A) | 9 - 12 | 8.9 | 9.5 | 10.1 | 1.14 | 6.2 | 15.8% |
 | Veyrath (S) | 18 - 24 | 21.7 | 23.6 | 25.5 | 2.44 | 5.4 | 8.4% |
 
+Althea Cineris (450 HP, 56 ATK, 24 DEF; 2026-12-22, 60 fights on 7 stages, a control loadout / a burst loadout, `combat_sim.gd ... althea`, env `ALTHEA=burst`):
+
+| Enemy | Actions target | sigma 90 | Staggers / fight | Attacks to kill |
+|---|---|---|---|---|
+| Normal (B) | 5 - 7 | 5.2 / 5.1 | 0.15 - 0.17 (target 0.5: they fall first) | 7.0 |
+| Mid elite (A) | 9 - 12 | 10.4 / 10.1 (one tuning step earlier) | about 1 | 6.2 |
+| Stage finale (A) | 9 - 12 | 12.5 / 11.6 | about 1 | 6.2 |
+| Veyrath (S) | 18 - 24 | 24.3 / 18.9 | 2.23 / 1.99 | 5.4 |
+
+At sigma 130 she wins 66% / 69% of the Veyrath fights (Aldric 43% and the samurai 31% in the same run). Her healing is small on purpose: Crimson Mend 6% (+2% a Moonwick), Sanctum Renewal 10% lifesteal, the ultimate 3%.
+
 Per stage (HP, ATK, and the hero actions measured):
 
 | Stage | Gear L | Normal (Gargoyle) | Mid elite (Malvok) | Finale (Malvok) or Veyrath |

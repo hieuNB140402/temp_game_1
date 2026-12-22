@@ -43,6 +43,10 @@ static func frames(id: String) -> SpriteFrames:
 		var at := AtlasTexture.new()
 		at.atlas = tex
 		at.region = Rect2(float(r["x"]), float(r["y"]), float(r["w"]), float(r["h"]))
+		var trim: Dictionary = (f as Dictionary).get("spriteSourceSize", {}) as Dictionary
+		var full: Dictionary = (f as Dictionary).get("sourceSize", {}) as Dictionary
+		if not trim.is_empty() and not full.is_empty():   # stored without its empty border: the margin puts it back
+			at.margin = Rect2(float(trim["x"]), float(trim["y"]), float(full["w"]) - float(r["w"]), float(full["h"]) - float(r["h"]))
 		sf.add_frame("default", at, maxf(1.0, float((f as Dictionary).get("duration", 100))) / 100.0)   # a frame of d ms lasts d / 100 units at 10 fps = d ms
 	sf.set_animation_speed("default", 10.0)
 	var first: Rect2 = Rect2(float(((list[0] as Dictionary)["frame"] as Dictionary)["x"]), 0.0, float(((list[0] as Dictionary)["frame"] as Dictionary)["w"]), float(((list[0] as Dictionary)["frame"] as Dictionary)["h"]))
@@ -52,7 +56,7 @@ static func frames(id: String) -> SpriteFrames:
 	return sf
 
 
-## Plays `id` with its pivot on `pos` (scene coordinates). opts: px (art pixel size, default 4), flip_x, rot (degrees), z, delay (s), additive, speed, to (Vector2) + travel (s) to carry it along a path,
+## Plays `id` with its pivot on `pos` (scene coordinates). opts: px (art pixel size, default 4), flip_x, rot (degrees), z, delay (s), additive, speed, to (Vector2) + travel (s) to carry it along a path ("arc": bent up that far in the middle),
 ## loop (keep it playing until the caller frees the returned sprite), abs_z (z_index is absolute), life (a looping effect is freed after that many seconds), behind (a sibling node of host: the effect is drawn just before it).
 static func play(host: Node, id: String, pos: Vector2, opts: Dictionary = {}) -> AnimatedSprite2D:
 	var sf: SpriteFrames = frames(id)
@@ -65,6 +69,7 @@ static func play(host: Node, id: String, pos: Vector2, opts: Dictionary = {}) ->
 	spr.z_as_relative = not bool(opts.get("abs_z", false))   # abs_z: the z is the scene's, not relative to the host (to sit behind the hero)
 	var px: float = float(opts.get("px", 4.0))
 	spr.scale = Vector2(-px if bool(opts.get("flip_x", false)) else px, px)
+	spr.scale.x *= float(opts.get("stretch", 1.0))   # a beam as long as the way it has to go
 	spr.rotation_degrees = float(opts.get("rot", 0.0))
 	spr.speed_scale = float(opts.get("speed", 1.0))
 	if bool(opts.get("additive", false)):
@@ -85,7 +90,10 @@ static func play(host: Node, id: String, pos: Vector2, opts: Dictionary = {}) ->
 		spr.visible = true
 		spr.play("default")
 		if opts.has("to"):
-			spr.create_tween().tween_property(spr, "global_position", opts["to"] as Vector2, float(opts.get("travel", 0.2)))
+			var a: Vector2 = spr.global_position
+			var b: Vector2 = opts["to"] as Vector2
+			var lift: float = float(opts.get("arc", 0.0))   # the path bends this far up in its middle (down when negative)
+			spr.create_tween().tween_method(func(u: float) -> void: spr.global_position = a.lerp(b, u) - Vector2(0.0, lift * 4.0 * u * (1.0 - u)), 0.0, 1.0, float(opts.get("travel", 0.2)))
 	var delay: float = float(opts.get("delay", 0.0))
 	if delay > 0.0:
 		VfxKit.later(host, delay, go)

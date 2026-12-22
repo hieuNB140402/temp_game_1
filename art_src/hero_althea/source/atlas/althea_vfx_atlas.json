@@ -1,0 +1,547 @@
+{
+  "meta": {
+    "version": "v2_mesmerizing",
+    "default_fps": 12,
+    "palette_ramps": {
+      "amethyst": [
+        "#12061F",
+        "#2B0B4C",
+        "#54128A",
+        "#8B22EA",
+        "#BE43FF",
+        "#E68BFF",
+        "#FCD8FF",
+        "#FFFFFF"
+      ],
+      "crimson": [
+        "#240416",
+        "#580A2C",
+        "#961246",
+        "#D01F64",
+        "#F4488A",
+        "#FF92C0",
+        "#FFE2F0",
+        "#FFFFFF"
+      ],
+      "gold": [
+        "#301608",
+        "#6C3814",
+        "#AC6A24",
+        "#DA9C38",
+        "#F2C85C",
+        "#FDE898",
+        "#FFFAD8",
+        "#FFFFFF"
+      ],
+      "teal": [
+        "#0C262C",
+        "#185C5E",
+        "#36A896",
+        "#6CE8C8",
+        "#B2FCE8",
+        "#ECFFFA",
+        "#FFFFFF"
+      ],
+      "void": [
+        "#080410",
+        "#140A26",
+        "#2C124E",
+        "#5E1A8E",
+        "#AC269C",
+        "#F25CB2",
+        "#FFDCF6"
+      ]
+    },
+    "status_strip_region": {
+      "x": 2,
+      "y": 1716,
+      "w": 144,
+      "h": 16
+    },
+    "atlas_png": "althea_vfx_atlas.png",
+    "atlas_size": [
+      3172,
+      1736
+    ]
+  },
+  "clips": {
+    "parry_spark": {
+      "sheet": "parry_spark_8f.png",
+      "frames": 8,
+      "frame_size": [
+        64,
+        64
+      ],
+      "fps": 12,
+      "anchor": "staff_parry",
+      "blend": "add",
+      "hit_frames": [],
+      "atlas_region": {
+        "x": 2,
+        "y": 2,
+        "w": 512,
+        "h": 64
+      }
+    },
+    "dodge_dust": {
+      "sheet": "dodge_dust_6f.png",
+      "frames": 6,
+      "frame_size": [
+        40,
+        28
+      ],
+      "fps": 12,
+      "anchor": "feet_ground",
+      "blend": "normal",
+      "hit_frames": [],
+      "atlas_region": {
+        "x": 2,
+        "y": 68,
+        "w": 240,
+        "h": 28
+      }
+    },
+    "hurt_burst": {
+      "sheet": "hurt_burst_5f.png",
+      "frames": 5,
+      "frame_size": [
+        40,
+        40
+      ],
+      "fps": 12,
+      "anchor": "chest_center",
+      "blend": "add",
+      "hit_frames": [],
+      "atlas_region": {
+        "x": 2,
+        "y": 98,
+        "w": 200,
+        "h": 40
+      }
+    },
+    "die_ash": {
+      "sheet": "die_ash_12f.png",
+      "frames": 12,
+      "frame_size": [
+        72,
+        92
+      ],
+      "fps": 12,
+      "anchor": "self_center",
+      "blend": "add",
+      "hit_frames": [],
+      "atlas_region": {
+        "x": 2,
+        "y": 140,
+        "w": 864,
+        "h": 92
+      }
+    },
+    "ba_wick_flick": {
+      "sheet": "ba_wick_flick_8f.png",
+      "frames": 8,
+      "frame_size": [
+        128,
+        88
+      ],
+      "fps": 12,
+      "anchor": "cinderfire_origin",
+      "blend": "normal",
+      "hit_frames": [
+        4
+      ],
+      "atlas_region": {
+        "x": 2,
+        "y": 234,
+        "w": 1024,
+        "h": 88
+      }
+    },
+    "s01_wardens_spark": {
+      "sheet": "s01_wardens_spark_10f.png",
+      "frames": 10,
+      "frame_size": [
+        128,
+        88
+      ],
+      "fps": 12,
+      "anchor": "cinderfire_origin",
+      "blend": "normal",
+      "hit_frames": [
+        6
+      ],
+      "atlas_region": {
+        "x": 2,
+        "y": 324,
+        "w": 1280,
+        "h": 88
+      }
+    },
+    "s02_gilded_aegis": {
+      "sheet": "s02_gilded_aegis_10f.png",
+      "frames": 10,
+      "frame_size": [
+        96,
+        96
+      ],
+      "fps": 12,
+      "anchor": "self_center",
+      "blend": "normal",
+      "hit_frames": [],
+      "atlas_region": {
+        "x": 2,
+        "y": 414,
+        "w": 960,
+        "h": 96
+      }
+    },
+    "s03_moonmark_bolt": {
+      "sheet": "s03_moonmark_bolt_10f.png",
+      "frames": 10,
+      "frame_size": [
+        128,
+        88
+      ],
+      "fps": 12,
+      "anchor": "staff_orb",
+      "blend": "normal",
+      "hit_frames": [
+        3,
+        4
+      ],
+      "atlas_region": {
+        "x": 2,
+        "y": 512,
+        "w": 1280,
+        "h": 88
+      }
+    },
+    "s04_cinder_lash": {
+      "sheet": "s04_cinder_lash_12f.png",
+      "frames": 12,
+      "frame_size": [
+        128,
+        88
+      ],
+      "fps": 12,
+      "anchor": "cinderfire_origin",
+      "blend": "normal",
+      "hit_frames": [
+        2,
+        4,
+        7
+      ],
+      "atlas_region": {
+        "x": 2,
+        "y": 602,
+        "w": 1536,
+        "h": 88
+      }
+    },
+    "s05_searing_shackle": {
+      "sheet": "s05_searing_shackle_12f.png",
+      "frames": 12,
+      "frame_size": [
+        128,
+        88
+      ],
+      "fps": 12,
+      "anchor": "staff_orb",
+      "blend": "normal",
+      "hit_frames": [
+        5,
+        7
+      ],
+      "atlas_region": {
+        "x": 2,
+        "y": 692,
+        "w": 1536,
+        "h": 88
+      }
+    },
+    "s06_crimson_mend": {
+      "sheet": "s06_crimson_mend_10f.png",
+      "frames": 10,
+      "frame_size": [
+        96,
+        96
+      ],
+      "fps": 12,
+      "anchor": "self_center",
+      "blend": "normal",
+      "hit_frames": [],
+      "atlas_region": {
+        "x": 2,
+        "y": 782,
+        "w": 960,
+        "h": 96
+      }
+    },
+    "s07_mirror_vigil": {
+      "sheet": "s07_mirror_vigil_10f.png",
+      "frames": 10,
+      "frame_size": [
+        128,
+        88
+      ],
+      "fps": 12,
+      "anchor": "staff_orb",
+      "blend": "normal",
+      "hit_frames": [
+        3
+      ],
+      "atlas_region": {
+        "x": 2,
+        "y": 880,
+        "w": 1280,
+        "h": 88
+      }
+    },
+    "spellmirror_counter": {
+      "sheet": "spellmirror_counter_8f.png",
+      "frames": 8,
+      "frame_size": [
+        128,
+        88
+      ],
+      "fps": 14,
+      "anchor": "staff_orb",
+      "blend": "add",
+      "hit_frames": [
+        2
+      ],
+      "atlas_region": {
+        "x": 2,
+        "y": 970,
+        "w": 1024,
+        "h": 88
+      }
+    },
+    "s08_rift_execution": {
+      "sheet": "s08_rift_execution_12f.png",
+      "frames": 12,
+      "frame_size": [
+        144,
+        104
+      ],
+      "fps": 12,
+      "anchor": "staff_orb",
+      "blend": "normal",
+      "hit_frames": [
+        3,
+        4,
+        6,
+        7
+      ],
+      "atlas_region": {
+        "x": 2,
+        "y": 1060,
+        "w": 1728,
+        "h": 104
+      }
+    },
+    "s09_sanctum_renewal": {
+      "sheet": "s09_sanctum_renewal_12f.png",
+      "frames": 12,
+      "frame_size": [
+        144,
+        104
+      ],
+      "fps": 12,
+      "anchor": "staff_orb",
+      "blend": "normal",
+      "hit_frames": [
+        4
+      ],
+      "atlas_region": {
+        "x": 2,
+        "y": 1166,
+        "w": 1728,
+        "h": 104
+      }
+    },
+    "s10_astral_judgement": {
+      "sheet": "s10_astral_judgement_14f.png",
+      "frames": 14,
+      "frame_size": [
+        144,
+        104
+      ],
+      "fps": 12,
+      "anchor": "staff_orb",
+      "blend": "normal",
+      "hit_frames": [
+        3,
+        5,
+        8,
+        10,
+        11,
+        12
+      ],
+      "atlas_region": {
+        "x": 2,
+        "y": 1272,
+        "w": 2016,
+        "h": 104
+      }
+    },
+    "s11_eclipse_crucible": {
+      "sheet": "s11_eclipse_crucible_14f.png",
+      "frames": 14,
+      "frame_size": [
+        144,
+        104
+      ],
+      "fps": 12,
+      "anchor": "staff_orb",
+      "blend": "normal",
+      "hit_frames": [
+        2,
+        4,
+        6,
+        8,
+        9
+      ],
+      "atlas_region": {
+        "x": 2,
+        "y": 1378,
+        "w": 2016,
+        "h": 104
+      }
+    },
+    "s12_sovereign_crescent": {
+      "sheet": "s12_sovereign_crescent_16f.png",
+      "frames": 16,
+      "frame_size": [
+        176,
+        108
+      ],
+      "fps": 12,
+      "anchor": "self_center",
+      "blend": "normal",
+      "hit_frames": [
+        2,
+        3,
+        5,
+        6,
+        7,
+        9
+      ],
+      "atlas_region": {
+        "x": 2,
+        "y": 1484,
+        "w": 2816,
+        "h": 108
+      }
+    },
+    "ult_sanctum_waning_moon": {
+      "sheet": "ult_sanctum_waning_moon_18f.png",
+      "frames": 18,
+      "frame_size": [
+        176,
+        120
+      ],
+      "fps": 12,
+      "anchor": "self_center",
+      "blend": "normal",
+      "hit_frames": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        11
+      ],
+      "atlas_region": {
+        "x": 2,
+        "y": 1594,
+        "w": 3168,
+        "h": 120
+      }
+    }
+  },
+  "status_icons": {
+    "moonwick": {
+      "file": "status_moonwick.png",
+      "rect_in_strip": [
+        0,
+        0,
+        16,
+        16
+      ]
+    },
+    "hexburn": {
+      "file": "status_hexburn.png",
+      "rect_in_strip": [
+        16,
+        0,
+        16,
+        16
+      ]
+    },
+    "moonmark": {
+      "file": "status_moonmark.png",
+      "rect_in_strip": [
+        32,
+        0,
+        16,
+        16
+      ]
+    },
+    "ward": {
+      "file": "status_ward.png",
+      "rect_in_strip": [
+        48,
+        0,
+        16,
+        16
+      ]
+    },
+    "iron_veil": {
+      "file": "status_iron_veil.png",
+      "rect_in_strip": [
+        64,
+        0,
+        16,
+        16
+      ]
+    },
+    "astral_might": {
+      "file": "status_astral_might.png",
+      "rect_in_strip": [
+        80,
+        0,
+        16,
+        16
+      ]
+    },
+    "spellmirror": {
+      "file": "status_spellmirror.png",
+      "rect_in_strip": [
+        96,
+        0,
+        16,
+        16
+      ]
+    },
+    "enfeeble": {
+      "file": "status_enfeeble.png",
+      "rect_in_strip": [
+        112,
+        0,
+        16,
+        16
+      ]
+    },
+    "fracture": {
+      "file": "status_fracture.png",
+      "rect_in_strip": [
+        128,
+        0,
+        16,
+        16
+      ]
+    }
+  }
+}

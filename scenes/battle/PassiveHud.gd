@@ -82,6 +82,7 @@ static func attach(h: BattleHUD, f: BattleFSM) -> PassiveHud:
 	VaelorFlurryHud.attach(h, f)   # a hit's "bleedFx" as its Bleed takes hold (Vaelor's Mưa Lưỡi Kiếm Đỏ; nothing for other hits)
 	VaelorRiftHud.attach(h, f)   # Vaelor's Sóng Hư Không: the fissure, the ground tells, the stone columns (nothing for other attacks)
 	VaelorRoarHud.attach(h, f)   # Vaelor's Gầm Thét Long Tộc: the sonic rings, the hero's glitch, ROAR n/3 (nothing for other attacks)
+	WardenHud.attach(h)   # Althea's embers, flames and marks
 	BastionHud.attach(h, f)   # Aldric's statuses: the rows under the enemy and under him, the calls (nothing for other heroes)
 	var old: PassiveHud = h.get_node_or_null("PassiveHud") as PassiveHud
 	if old != null:

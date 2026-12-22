@@ -1,0 +1,982 @@
+{
+  "meta": {
+    "character": "Althea Cineris",
+    "title": "The Amethyst Warden",
+    "image": "althea_atlas.png",
+    "size": {
+      "w": 256,
+      "h": 128
+    },
+    "format": "RGBA8888",
+    "filter": "nearest",
+    "pixel_canvas": [
+      80,
+      80
+    ],
+    "note": "Native uploaded sprite is 80x80 pixels (bbox 54x73). Preserved 1:1 with zero loss for Godot 4."
+  },
+  "frames": {
+    "staff_astrolabe": {
+      "category": "base_part",
+      "region": {
+        "x": 2,
+        "y": 2,
+        "w": 21,
+        "h": 56
+      },
+      "source_canvas": [
+        80,
+        80
+      ],
+      "trim_offset": {
+        "x": 10,
+        "y": 10
+      },
+      "pivot_px": {
+        "x": 11,
+        "y": 24
+      },
+      "pivot_norm": {
+        "x": 0.5238,
+        "y": 0.4286
+      },
+      "bone": "staff"
+    },
+    "hair_back": {
+      "category": "base_part",
+      "region": {
+        "x": 25,
+        "y": 2,
+        "w": 31,
+        "h": 34
+      },
+      "source_canvas": [
+        80,
+        80
+      ],
+      "trim_offset": {
+        "x": 22,
+        "y": 11
+      },
+      "pivot_px": {
+        "x": 19,
+        "y": 13
+      },
+      "pivot_norm": {
+        "x": 0.6129,
+        "y": 0.3824
+      },
+      "bone": "hair_back"
+    },
+    "torso_dress": {
+      "category": "base_part",
+      "region": {
+        "x": 58,
+        "y": 2,
+        "w": 17,
+        "h": 20
+      },
+      "source_canvas": [
+        80,
+        80
+      ],
+      "trim_offset": {
+        "x": 32,
+        "y": 22
+      },
+      "pivot_px": {
+        "x": 9,
+        "y": 16
+      },
+      "pivot_norm": {
+        "x": 0.5294,
+        "y": 0.8
+      },
+      "bone": "torso"
+    },
+    "hat_crown_front": {
+      "category": "base_part",
+      "region": {
+        "x": 77,
+        "y": 2,
+        "w": 29,
+        "h": 19
+      },
+      "source_canvas": [
+        80,
+        80
+      ],
+      "trim_offset": {
+        "x": 25,
+        "y": 4
+      },
+      "pivot_px": {
+        "x": 16,
+        "y": 11
+      },
+      "pivot_norm": {
+        "x": 0.5517,
+        "y": 0.5789
+      },
+      "bone": "hat"
+    },
+    "leg_front_upper": {
+      "category": "base_part",
+      "region": {
+        "x": 108,
+        "y": 2,
+        "w": 10,
+        "h": 19
+      },
+      "source_canvas": [
+        80,
+        80
+      ],
+      "trim_offset": {
+        "x": 40,
+        "y": 43
+      },
+      "pivot_px": {
+        "x": 4,
+        "y": 4
+      },
+      "pivot_norm": {
+        "x": 0.4,
+        "y": 0.2105
+      },
+      "bone": "leg_front_upper"
+    },
+    "leg_back_upper": {
+      "category": "base_part",
+      "region": {
+        "x": 120,
+        "y": 2,
+        "w": 7,
+        "h": 19
+      },
+      "source_canvas": [
+        80,
+        80
+      ],
+      "trim_offset": {
+        "x": 32,
+        "y": 43
+      },
+      "pivot_px": {
+        "x": 4,
+        "y": 4
+      },
+      "pivot_norm": {
+        "x": 0.5714,
+        "y": 0.2105
+      },
+      "bone": "leg_back_upper"
+    },
+    "arm_r_sleeve": {
+      "category": "base_part",
+      "region": {
+        "x": 129,
+        "y": 2,
+        "w": 14,
+        "h": 17
+      },
+      "source_canvas": [
+        80,
+        80
+      ],
+      "trim_offset": {
+        "x": 22,
+        "y": 28
+      },
+      "pivot_px": {
+        "x": 11,
+        "y": 0
+      },
+      "pivot_norm": {
+        "x": 0.7857,
+        "y": 0.0
+      },
+      "bone": "arm_r_shoulder"
+    },
+    "head_face": {
+      "category": "base_part",
+      "region": {
+        "x": 145,
+        "y": 2,
+        "w": 12,
+        "h": 17
+      },
+      "source_canvas": [
+        80,
+        80
+      ],
+      "trim_offset": {
+        "x": 35,
+        "y": 8
+      },
+      "pivot_px": {
+        "x": 6,
+        "y": 16
+      },
+      "pivot_norm": {
+        "x": 0.5,
+        "y": 0.9412
+      },
+      "bone": "neck_head"
+    },
+    "head_face_blink": {
+      "category": "variant",
+      "region": {
+        "x": 159,
+        "y": 2,
+        "w": 12,
+        "h": 17
+      },
+      "source_canvas": [
+        80,
+        80
+      ],
+      "trim_offset": {
+        "x": 35,
+        "y": 8
+      },
+      "pivot_px": {
+        "x": 6,
+        "y": 16
+      },
+      "pivot_norm": {
+        "x": 0.5,
+        "y": 0.9412
+      },
+      "bone": "neck_head"
+    },
+    "head_face_die": {
+      "category": "variant",
+      "region": {
+        "x": 173,
+        "y": 2,
+        "w": 12,
+        "h": 17
+      },
+      "source_canvas": [
+        80,
+        80
+      ],
+      "trim_offset": {
+        "x": 35,
+        "y": 8
+      },
+      "pivot_px": {
+        "x": 6,
+        "y": 16
+      },
+      "pivot_norm": {
+        "x": 0.5,
+        "y": 0.9412
+      },
+      "bone": "neck_head"
+    },
+    "head_face_hurt": {
+      "category": "variant",
+      "region": {
+        "x": 187,
+        "y": 2,
+        "w": 12,
+        "h": 17
+      },
+      "source_canvas": [
+        80,
+        80
+      ],
+      "trim_offset": {
+        "x": 35,
+        "y": 8
+      },
+      "pivot_px": {
+        "x": 6,
+        "y": 16
+      },
+      "pivot_norm": {
+        "x": 0.5,
+        "y": 0.9412
+      },
+      "bone": "neck_head"
+    },
+    "head_face_no_hat": {
+      "category": "variant",
+      "region": {
+        "x": 201,
+        "y": 2,
+        "w": 12,
+        "h": 17
+      },
+      "source_canvas": [
+        80,
+        80
+      ],
+      "trim_offset": {
+        "x": 35,
+        "y": 8
+      },
+      "pivot_px": {
+        "x": 6,
+        "y": 16
+      },
+      "pivot_norm": {
+        "x": 0.5,
+        "y": 0.9412
+      },
+      "bone": "neck_head"
+    },
+    "leg_front_lower": {
+      "category": "base_part",
+      "region": {
+        "x": 215,
+        "y": 2,
+        "w": 8,
+        "h": 17
+      },
+      "source_canvas": [
+        80,
+        80
+      ],
+      "trim_offset": {
+        "x": 45,
+        "y": 60
+      },
+      "pivot_px": {
+        "x": 2,
+        "y": 0
+      },
+      "pivot_norm": {
+        "x": 0.25,
+        "y": 0.0
+      },
+      "bone": "leg_front_lower"
+    },
+    "cinderfire_idle_0": {
+      "category": "vfx_flame_frame",
+      "region": {
+        "x": 225,
+        "y": 2,
+        "w": 12,
+        "h": 16
+      },
+      "source_canvas": [
+        80,
+        80
+      ],
+      "trim_offset": {
+        "x": 54,
+        "y": 10
+      },
+      "pivot_px": {
+        "x": 5,
+        "y": 11
+      },
+      "pivot_norm": {
+        "x": 0.4167,
+        "y": 0.6875
+      },
+      "bone": "cinderfire"
+    },
+    "cinderfire_idle_1": {
+      "category": "vfx_flame_frame",
+      "region": {
+        "x": 239,
+        "y": 2,
+        "w": 12,
+        "h": 16
+      },
+      "source_canvas": [
+        80,
+        80
+      ],
+      "trim_offset": {
+        "x": 54,
+        "y": 10
+      },
+      "pivot_px": {
+        "x": 5,
+        "y": 11
+      },
+      "pivot_norm": {
+        "x": 0.4167,
+        "y": 0.6875
+      },
+      "bone": "cinderfire"
+    },
+    "cinderfire_idle_2": {
+      "category": "vfx_flame_frame",
+      "region": {
+        "x": 2,
+        "y": 60,
+        "w": 12,
+        "h": 16
+      },
+      "source_canvas": [
+        80,
+        80
+      ],
+      "trim_offset": {
+        "x": 54,
+        "y": 10
+      },
+      "pivot_px": {
+        "x": 5,
+        "y": 11
+      },
+      "pivot_norm": {
+        "x": 0.4167,
+        "y": 0.6875
+      },
+      "bone": "cinderfire"
+    },
+    "cinderfire_idle_3": {
+      "category": "vfx_flame_frame",
+      "region": {
+        "x": 16,
+        "y": 60,
+        "w": 12,
+        "h": 16
+      },
+      "source_canvas": [
+        80,
+        80
+      ],
+      "trim_offset": {
+        "x": 54,
+        "y": 10
+      },
+      "pivot_px": {
+        "x": 5,
+        "y": 11
+      },
+      "pivot_norm": {
+        "x": 0.4167,
+        "y": 0.6875
+      },
+      "bone": "cinderfire"
+    },
+    "cinderfire_idle_4": {
+      "category": "vfx_flame_frame",
+      "region": {
+        "x": 30,
+        "y": 60,
+        "w": 12,
+        "h": 16
+      },
+      "source_canvas": [
+        80,
+        80
+      ],
+      "trim_offset": {
+        "x": 54,
+        "y": 10
+      },
+      "pivot_px": {
+        "x": 5,
+        "y": 11
+      },
+      "pivot_norm": {
+        "x": 0.4167,
+        "y": 0.6875
+      },
+      "bone": "cinderfire"
+    },
+    "cinderfire_idle_5": {
+      "category": "vfx_flame_frame",
+      "region": {
+        "x": 44,
+        "y": 60,
+        "w": 12,
+        "h": 16
+      },
+      "source_canvas": [
+        80,
+        80
+      ],
+      "trim_offset": {
+        "x": 54,
+        "y": 10
+      },
+      "pivot_px": {
+        "x": 5,
+        "y": 11
+      },
+      "pivot_norm": {
+        "x": 0.4167,
+        "y": 0.6875
+      },
+      "bone": "cinderfire"
+    },
+    "leg_back_lower": {
+      "category": "base_part",
+      "region": {
+        "x": 58,
+        "y": 60,
+        "w": 9,
+        "h": 16
+      },
+      "source_canvas": [
+        80,
+        80
+      ],
+      "trim_offset": {
+        "x": 30,
+        "y": 60
+      },
+      "pivot_px": {
+        "x": 6,
+        "y": 0
+      },
+      "pivot_norm": {
+        "x": 0.6667,
+        "y": 0.0
+      },
+      "bone": "leg_back_lower"
+    },
+    "arm_l_sleeve": {
+      "category": "base_part",
+      "region": {
+        "x": 69,
+        "y": 60,
+        "w": 13,
+        "h": 12
+      },
+      "source_canvas": [
+        80,
+        80
+      ],
+      "trim_offset": {
+        "x": 46,
+        "y": 29
+      },
+      "pivot_px": {
+        "x": 1,
+        "y": 0
+      },
+      "pivot_norm": {
+        "x": 0.0769,
+        "y": 0.0
+      },
+      "bone": "arm_l_shoulder"
+    },
+    "hat_brim_back": {
+      "category": "base_part",
+      "region": {
+        "x": 84,
+        "y": 60,
+        "w": 24,
+        "h": 11
+      },
+      "source_canvas": [
+        80,
+        80
+      ],
+      "trim_offset": {
+        "x": 28,
+        "y": 12
+      },
+      "pivot_px": {
+        "x": 13,
+        "y": 3
+      },
+      "pivot_norm": {
+        "x": 0.5417,
+        "y": 0.2727
+      },
+      "bone": "hat"
+    },
+    "cinderfire": {
+      "category": "base_part",
+      "region": {
+        "x": 110,
+        "y": 60,
+        "w": 7,
+        "h": 11
+      },
+      "source_canvas": [
+        80,
+        80
+      ],
+      "trim_offset": {
+        "x": 56,
+        "y": 14
+      },
+      "pivot_px": {
+        "x": 3,
+        "y": 7
+      },
+      "pivot_norm": {
+        "x": 0.4286,
+        "y": 0.6364
+      },
+      "bone": "cinderfire"
+    },
+    "hair_front": {
+      "category": "base_part",
+      "region": {
+        "x": 119,
+        "y": 60,
+        "w": 14,
+        "h": 10
+      },
+      "source_canvas": [
+        80,
+        80
+      ],
+      "trim_offset": {
+        "x": 34,
+        "y": 14
+      },
+      "pivot_px": {
+        "x": 7,
+        "y": 2
+      },
+      "pivot_norm": {
+        "x": 0.5,
+        "y": 0.2
+      },
+      "bone": "hair_front"
+    },
+    "skirt_front": {
+      "category": "base_part",
+      "region": {
+        "x": 135,
+        "y": 60,
+        "w": 20,
+        "h": 9
+      },
+      "source_canvas": [
+        80,
+        80
+      ],
+      "trim_offset": {
+        "x": 30,
+        "y": 40
+      },
+      "pivot_px": {
+        "x": 11,
+        "y": 0
+      },
+      "pivot_norm": {
+        "x": 0.55,
+        "y": 0.0
+      },
+      "bone": "skirt_front"
+    },
+    "moonwick_wisp_0": {
+      "category": "vfx_moonwick_frame",
+      "region": {
+        "x": 157,
+        "y": 60,
+        "w": 8,
+        "h": 8
+      },
+      "source_canvas": [
+        80,
+        80
+      ],
+      "trim_offset": {
+        "x": 0,
+        "y": 0
+      },
+      "pivot_px": {
+        "x": 4.0,
+        "y": 4.0
+      },
+      "pivot_norm": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "bone": null
+    },
+    "moonwick_wisp_1": {
+      "category": "vfx_moonwick_frame",
+      "region": {
+        "x": 167,
+        "y": 60,
+        "w": 8,
+        "h": 8
+      },
+      "source_canvas": [
+        80,
+        80
+      ],
+      "trim_offset": {
+        "x": 0,
+        "y": 0
+      },
+      "pivot_px": {
+        "x": 4.0,
+        "y": 4.0
+      },
+      "pivot_norm": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "bone": null
+    },
+    "moonwick_wisp_2": {
+      "category": "vfx_moonwick_frame",
+      "region": {
+        "x": 177,
+        "y": 60,
+        "w": 8,
+        "h": 8
+      },
+      "source_canvas": [
+        80,
+        80
+      ],
+      "trim_offset": {
+        "x": 0,
+        "y": 0
+      },
+      "pivot_px": {
+        "x": 4.0,
+        "y": 4.0
+      },
+      "pivot_norm": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "bone": null
+    },
+    "moonwick_wisp_3": {
+      "category": "vfx_moonwick_frame",
+      "region": {
+        "x": 187,
+        "y": 60,
+        "w": 8,
+        "h": 8
+      },
+      "source_canvas": [
+        80,
+        80
+      ],
+      "trim_offset": {
+        "x": 0,
+        "y": 0
+      },
+      "pivot_px": {
+        "x": 4.0,
+        "y": 4.0
+      },
+      "pivot_norm": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "bone": null
+    },
+    "skirt_back": {
+      "category": "base_part",
+      "region": {
+        "x": 197,
+        "y": 60,
+        "w": 17,
+        "h": 7
+      },
+      "source_canvas": [
+        80,
+        80
+      ],
+      "trim_offset": {
+        "x": 31,
+        "y": 42
+      },
+      "pivot_px": {
+        "x": 10,
+        "y": 0
+      },
+      "pivot_norm": {
+        "x": 0.5882,
+        "y": 0.0
+      },
+      "bone": "skirt_back"
+    },
+    "arm_l_forearm_hand": {
+      "category": "base_part",
+      "region": {
+        "x": 216,
+        "y": 60,
+        "w": 11,
+        "h": 7
+      },
+      "source_canvas": [
+        80,
+        80
+      ],
+      "trim_offset": {
+        "x": 53,
+        "y": 25
+      },
+      "pivot_px": {
+        "x": 2,
+        "y": 5
+      },
+      "pivot_norm": {
+        "x": 0.1818,
+        "y": 0.7143
+      },
+      "bone": "arm_l_hand"
+    },
+    "arm_r_hand_back": {
+      "category": "base_part",
+      "region": {
+        "x": 229,
+        "y": 60,
+        "w": 6,
+        "h": 5
+      },
+      "source_canvas": [
+        80,
+        80
+      ],
+      "trim_offset": {
+        "x": 19,
+        "y": 32
+      },
+      "pivot_px": {
+        "x": 3,
+        "y": 2
+      },
+      "pivot_norm": {
+        "x": 0.5,
+        "y": 0.4
+      },
+      "bone": "arm_r_hand"
+    },
+    "arm_r_hand_front": {
+      "category": "base_part",
+      "region": {
+        "x": 237,
+        "y": 60,
+        "w": 6,
+        "h": 5
+      },
+      "source_canvas": [
+        80,
+        80
+      ],
+      "trim_offset": {
+        "x": 19,
+        "y": 32
+      },
+      "pivot_px": {
+        "x": 3,
+        "y": 2
+      },
+      "pivot_norm": {
+        "x": 0.5,
+        "y": 0.4
+      },
+      "bone": "arm_r_hand"
+    },
+    "staff_orb": {
+      "category": "base_part",
+      "region": {
+        "x": 245,
+        "y": 60,
+        "w": 5,
+        "h": 4
+      },
+      "source_canvas": [
+        80,
+        80
+      ],
+      "trim_offset": {
+        "x": 15,
+        "y": 15
+      },
+      "pivot_px": {
+        "x": 2,
+        "y": 2
+      },
+      "pivot_norm": {
+        "x": 0.4,
+        "y": 0.5
+      },
+      "bone": "staff_orb"
+    },
+    "staff_orb_bright": {
+      "category": "variant",
+      "region": {
+        "x": 2,
+        "y": 78,
+        "w": 5,
+        "h": 4
+      },
+      "source_canvas": [
+        80,
+        80
+      ],
+      "trim_offset": {
+        "x": 15,
+        "y": 15
+      },
+      "pivot_px": {
+        "x": 2,
+        "y": 2
+      },
+      "pivot_norm": {
+        "x": 0.4,
+        "y": 0.5
+      },
+      "bone": "staff_orb"
+    },
+    "staff_orb_dim": {
+      "category": "variant",
+      "region": {
+        "x": 9,
+        "y": 78,
+        "w": 5,
+        "h": 4
+      },
+      "source_canvas": [
+        80,
+        80
+      ],
+      "trim_offset": {
+        "x": 15,
+        "y": 15
+      },
+      "pivot_px": {
+        "x": 2,
+        "y": 2
+      },
+      "pivot_norm": {
+        "x": 0.4,
+        "y": 0.5
+      },
+      "bone": "staff_orb"
+    },
+    "hat_charm": {
+      "category": "base_part",
+      "region": {
+        "x": 16,
+        "y": 78,
+        "w": 3,
+        "h": 4
+      },
+      "source_canvas": [
+        80,
+        80
+      ],
+      "trim_offset": {
+        "x": 27,
+        "y": 12
+      },
+      "pivot_px": {
+        "x": 1,
+        "y": 0
+      },
+      "pivot_norm": {
+        "x": 0.3333,
+        "y": 0.0
+      },
+      "bone": "hat_charm"
+    }
+  }
+}

@@ -23,7 +23,7 @@ game is not released); there is no migration.
 |---|---|---|---|
 | B | blue | Aldric Veyr, **the default hero** (the only one unlocked at the start) | normal: `enemy_gargoyle`, `enemy_kobold_mage`, `enemy_spearman` |
 | A | orange | Hellfire Samurai (bought in the Shop) | elite: `enemy_malvok`, `enemy_vaelor` |
-| S | gold | a hero to come (the Shop shows him as coming soon) | boss: `enemy_veyrath` |
+| S | gold | Althea Cineris (bought in the Shop, 3,600 Gems; since 2026-12-22, she took the coming-soon place) | boss: `enemy_veyrath` |
 
 - A hero's rank is **rarity only** (frame colour, price, how late he can be bought); his stats and kit are balanced one by one so
   an A hero is a little stronger or harder than a B hero, and a B hero can finish the game. Heroes cost **Gems** (price TBD).

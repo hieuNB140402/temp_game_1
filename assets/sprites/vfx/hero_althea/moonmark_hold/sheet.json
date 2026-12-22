@@ -1,0 +1,1 @@
+{"frames": [{"frame": {"x": 0, "y": 0, "w": 32, "h": 32}, "spriteSourceSize": {"x": 3, "y": 2, "w": 32, "h": 32}, "sourceSize": {"w": 37, "h": 35}, "duration": 1000}], "meta": {"image": "sheet.png", "size": {"w": 32, "h": 32}, "loop": true, "pivot": [18.5, 17.5]}}

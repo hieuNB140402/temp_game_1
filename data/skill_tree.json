@@ -46,7 +46,7 @@
             "n_chain"
           ],
           "cost": {
-            "hellEmber": 50,
+            "hellEmber": 40,
             "gold": 990
           },
           "pos": [
@@ -64,7 +64,7 @@
             "n_wave"
           ],
           "cost": {
-            "hellEmber": 65,
+            "hellEmber": 55,
             "gold": 1320
           },
           "pos": [
@@ -82,7 +82,7 @@
             "n_rush"
           ],
           "cost": {
-            "hellEmber": 115,
+            "hellEmber": 100,
             "gold": 2310
           },
           "pos": [
@@ -98,7 +98,7 @@
           "tier": 1,
           "requires": [],
           "cost": {
-            "hellEmber": 35,
+            "hellEmber": 30,
             "gold": 660
           },
           "pos": [
@@ -116,7 +116,7 @@
             "n_guard"
           ],
           "cost": {
-            "hellEmber": 50,
+            "hellEmber": 40,
             "gold": 990
           },
           "pos": [
@@ -134,7 +134,7 @@
             "n_absorb"
           ],
           "cost": {
-            "hellEmber": 65,
+            "hellEmber": 55,
             "gold": 1320
           },
           "pos": [
@@ -152,7 +152,7 @@
             "n_riposte"
           ],
           "cost": {
-            "hellEmber": 100,
+            "hellEmber": 85,
             "gold": 1980
           },
           "pos": [
@@ -168,7 +168,7 @@
           "tier": 1,
           "requires": [],
           "cost": {
-            "hellEmber": 35,
+            "hellEmber": 30,
             "gold": 660
           },
           "pos": [
@@ -186,7 +186,7 @@
             "n_mark"
           ],
           "cost": {
-            "hellEmber": 65,
+            "hellEmber": 55,
             "gold": 1320
           },
           "pos": [
@@ -204,7 +204,7 @@
             "n_step"
           ],
           "cost": {
-            "hellEmber": 100,
+            "hellEmber": 85,
             "gold": 1980
           },
           "pos": [
@@ -222,7 +222,7 @@
             "n_sever"
           ],
           "cost": {
-            "hellEmber": 150,
+            "hellEmber": 125,
             "gold": 2970
           },
           "pos": [
@@ -318,7 +318,7 @@
             "n_rend"
           ],
           "cost": {
-            "hellEmber": 35,
+            "hellEmber": 30,
             "gold": 660
           },
           "pos": [
@@ -336,7 +336,7 @@
             "n_pierce"
           ],
           "cost": {
-            "hellEmber": 50,
+            "hellEmber": 40,
             "gold": 990
           },
           "pos": [
@@ -370,7 +370,7 @@
             "n_ram"
           ],
           "cost": {
-            "hellEmber": 50,
+            "hellEmber": 40,
             "gold": 990
           },
           "pos": [
@@ -388,7 +388,7 @@
             "n_combo"
           ],
           "cost": {
-            "hellEmber": 65,
+            "hellEmber": 55,
             "gold": 1320
           },
           "pos": [
@@ -404,7 +404,7 @@
           "tier": 1,
           "requires": [],
           "cost": {
-            "hellEmber": 35,
+            "hellEmber": 30,
             "gold": 660
           },
           "pos": [
@@ -422,7 +422,7 @@
             "n_bulwark"
           ],
           "cost": {
-            "hellEmber": 50,
+            "hellEmber": 40,
             "gold": 990
           },
           "pos": [
@@ -440,7 +440,7 @@
             "n_ironwall"
           ],
           "cost": {
-            "hellEmber": 65,
+            "hellEmber": 55,
             "gold": 1320
           },
           "pos": [
@@ -456,7 +456,7 @@
           "tier": 1,
           "requires": [],
           "cost": {
-            "hellEmber": 100,
+            "hellEmber": 85,
             "gold": 1980
           },
           "pos": [
@@ -474,7 +474,7 @@
             "n_collapse"
           ],
           "cost": {
-            "hellEmber": 115,
+            "hellEmber": 100,
             "gold": 2310
           },
           "pos": [
@@ -492,7 +492,7 @@
             "n_triple"
           ],
           "cost": {
-            "hellEmber": 150,
+            "hellEmber": 125,
             "gold": 2970
           },
           "pos": [
@@ -500,6 +500,242 @@
             2
           ],
           "desc": "3 hits resonate with all 4 branches: Armor Break ignores 20% more DEF, Bleed +40% on the last hit, Weak +20 Break, Atk Up +20%."
+        }
+      ]
+    },
+    "hero_althea_cineris": {
+      "maxLoadout": 6,
+      "version": 1,
+      "branches": [
+        {
+          "id": "HEXFIRE",
+          "name": "Hexfire",
+          "color": "#E68BFF"
+        },
+        {
+          "id": "MOONMARK",
+          "name": "Moonmark",
+          "color": "#FDE898"
+        },
+        {
+          "id": "VIGIL",
+          "name": "Vigil",
+          "color": "#7FD8E0"
+        },
+        {
+          "id": "ECLIPSE",
+          "name": "Eclipse",
+          "color": "#FF6FA8"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "n_ac_spark",
+          "skillId": "sk_althea_spark",
+          "branch": "HEXFIRE",
+          "tier": 1,
+          "requires": [],
+          "cost": {
+            "hellEmber": 0,
+            "gold": 0
+          },
+          "pos": [
+            0,
+            0
+          ],
+          "desc": "A spark of cinderfire: Hexburn for 2 turns (up to 3 flames, each burns the enemy every turn) and +1 Moonwick."
+        },
+        {
+          "id": "n_ac_lash",
+          "skillId": "sk_althea_lash",
+          "branch": "HEXFIRE",
+          "tier": 2,
+          "requires": [
+            "n_ac_spark"
+          ],
+          "cost": {
+            "hellEmber": 40,
+            "gold": 990
+          },
+          "pos": [
+            0,
+            1
+          ],
+          "desc": "Three lashes of flame: on a burning enemy +25% damage, and every Hexburn lasts its full time again."
+        },
+        {
+          "id": "n_ac_crucible",
+          "skillId": "sk_althea_crucible",
+          "branch": "HEXFIRE",
+          "tier": 3,
+          "requires": [
+            "n_ac_lash"
+          ],
+          "cost": {
+            "hellEmber": 100,
+            "gold": 2310
+          },
+          "pos": [
+            0,
+            2
+          ],
+          "desc": "A black sun boils over the enemy: 2 Hexburn, renews Enfeeble and Fracture, and a light Ward."
+        },
+        {
+          "id": "n_ac_moonmark",
+          "skillId": "sk_althea_moonmark",
+          "branch": "MOONMARK",
+          "tier": 1,
+          "requires": [],
+          "cost": {
+            "hellEmber": 30,
+            "gold": 660
+          },
+          "pos": [
+            1,
+            0
+          ],
+          "desc": "Two bolts of moonlight brand the enemy with a Moonmark for 3 turns, for a later skill to set off."
+        },
+        {
+          "id": "n_ac_rift",
+          "skillId": "sk_althea_rift",
+          "branch": "MOONMARK",
+          "tier": 2,
+          "requires": [
+            "n_ac_moonmark"
+          ],
+          "cost": {
+            "hellEmber": 55,
+            "gold": 1320
+          },
+          "pos": [
+            1,
+            1
+          ],
+          "desc": "Four rifts cut from every side: shatters a Moonmark for +60% damage, extra Break and +1 AP."
+        },
+        {
+          "id": "n_ac_sovereign",
+          "skillId": "sk_althea_sovereign",
+          "branch": "MOONMARK",
+          "tier": 3,
+          "requires": [
+            "n_ac_rift"
+          ],
+          "cost": {
+            "hellEmber": 125,
+            "gold": 2970
+          },
+          "pos": [
+            1,
+            2
+          ],
+          "desc": "The crescent leaves her side: spends every Moonwick, detonates Hexburn and Moonmark, then a Ward and Astral Might."
+        },
+        {
+          "id": "n_ac_aegis",
+          "skillId": "sk_althea_aegis",
+          "branch": "VIGIL",
+          "tier": 1,
+          "requires": [],
+          "cost": {
+            "hellEmber": 15,
+            "gold": 330
+          },
+          "pos": [
+            2,
+            0
+          ],
+          "desc": "A gilded ward: a barrier for 2 turns, Iron Veil (hits on her are 15% weaker) and +1 Moonwick."
+        },
+        {
+          "id": "n_ac_mend",
+          "skillId": "sk_althea_mend",
+          "branch": "VIGIL",
+          "tier": 2,
+          "requires": [
+            "n_ac_aegis"
+          ],
+          "cost": {
+            "hellEmber": 40,
+            "gold": 990
+          },
+          "pos": [
+            2,
+            1
+          ],
+          "desc": "Heals HP; spends up to 2 Moonwick to heal more, with a little Ward for each."
+        },
+        {
+          "id": "n_ac_renewal",
+          "skillId": "sk_althea_renewal",
+          "branch": "VIGIL",
+          "tier": 3,
+          "requires": [
+            "n_ac_mend"
+          ],
+          "cost": {
+            "hellEmber": 55,
+            "gold": 1320
+          },
+          "pos": [
+            2,
+            2
+          ],
+          "desc": "Drinks the strength of the enemy: heals from the damage dealt, Astral Might (+20% attack) for 3 turns, and Hexburn lasts its full time again."
+        },
+        {
+          "id": "n_ac_shackle",
+          "skillId": "sk_althea_shackle",
+          "branch": "ECLIPSE",
+          "tier": 1,
+          "requires": [],
+          "cost": {
+            "hellEmber": 30,
+            "gold": 660
+          },
+          "pos": [
+            3,
+            0
+          ],
+          "desc": "Burning chains: Enfeeble (the enemy deals 15% less) and Fracture (it takes 15% more) for 2 turns."
+        },
+        {
+          "id": "n_ac_mirror",
+          "skillId": "sk_althea_mirror",
+          "branch": "ECLIPSE",
+          "tier": 2,
+          "requires": [
+            "n_ac_shackle"
+          ],
+          "cost": {
+            "hellEmber": 40,
+            "gold": 990
+          },
+          "pos": [
+            3,
+            1
+          ],
+          "desc": "A moon mirror for 2 turns: up to 2 hits taken or parried are answered with a beam, the parry harder; +1 Moonwick."
+        },
+        {
+          "id": "n_ac_judgement",
+          "skillId": "sk_althea_judgement",
+          "branch": "ECLIPSE",
+          "tier": 3,
+          "requires": [
+            "n_ac_mirror"
+          ],
+          "cost": {
+            "hellEmber": 85,
+            "gold": 1980
+          },
+          "pos": [
+            3,
+            2
+          ],
+          "desc": "Three meteors fall and leave Fracture; up to 3 Moonwick are spent, each one more shard of the moon."
         }
       ]
     }

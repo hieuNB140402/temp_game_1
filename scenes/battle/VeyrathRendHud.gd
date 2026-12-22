@@ -30,16 +30,26 @@ var _poll: float = 0.0
 ## The chips, centred on the node's position (the text baseline): [[text, colour], ...].
 class _Row extends Control:
 	const FS: int = 28
+	const ICON: float = 48.0
 	var items: Array = []
+
+	func _init() -> void:
+		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+
+	func _icon_w(it: Array) -> float:
+		return ICON + 6.0 if it.size() > 2 and it[2] != null else 0.0
 
 	func _draw() -> void:
 		if items.is_empty(): return
 		var f: Font = UiTokens.bold_font()
 		var w: float = 0.0
-		for it: Variant in items: w += f.get_string_size(str((it as Array)[0]), HORIZONTAL_ALIGNMENT_LEFT, -1, FS).x + 26.0
+		for it: Variant in items: w += f.get_string_size(str((it as Array)[0]), HORIZONTAL_ALIGNMENT_LEFT, -1, FS).x + 26.0 + _icon_w(it as Array)
 		var x: float = -(w - 26.0) * 0.5
 		for it: Variant in items:
 			var s: String = str((it as Array)[0])
+			if _icon_w(it as Array) > 0.0:   # [text, colour, icon]: a 16 x 16 status icon at 3x before its number
+				draw_texture_rect((it as Array)[2] as Texture2D, Rect2(roundf(x), -45.0, ICON, ICON), false)
+				x += _icon_w(it as Array)
 			draw_string_outline(f, Vector2(x, 0.0), s, HORIZONTAL_ALIGNMENT_LEFT, -1, FS, 8, UiTokens.INK)
 			draw_string(f, Vector2(x, 0.0), s, HORIZONTAL_ALIGNMENT_LEFT, -1, FS, (it as Array)[1] as Color)
 			x += f.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, FS).x + 26.0

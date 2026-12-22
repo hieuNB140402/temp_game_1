@@ -119,8 +119,8 @@ func test_tree_and_sound() -> void:
 		if str(nd["id"]) == "n_rend":
 			chk("Armor-Rending Edge free", int(cost["hellEmber"]) == 0 and int(cost["gold"]) == 0 and (nd["requires"] as Array).is_empty())
 		else:
-			# 3 Ember + 110 Gold per AP as designed; the economy phase (12_economy.md) made Ember x5.5 (rounded to 5, at least 15) and Gold x3
-			chk("%s costs 3 Ember x5.5 + 110 Gold x3 per AP" % nd["id"], int(cost["hellEmber"]) == maxi(15, roundi(float(3 * ap) * 5.5 / 5.0) * 5) and int(cost["gold"]) == 330 * ap)
+			# 3 Ember + 110 Gold per AP as designed; the economy phase (12_economy.md) made Ember x5.5 and Gold x3; with the third hero every tree got 15% cheaper in Ember (rounded to 5, at least 15)
+			chk("%s costs 3 Ember x4.675 + 110 Gold x3 per AP" % nd["id"], int(cost["hellEmber"]) == maxi(15, roundi(float(3 * ap) * 4.675 / 5.0) * 5) and int(cost["gold"]) == 330 * ap)
 		chk("%s top-down in its branch" % nd["id"], (nd["requires"] as Array).size() == (0 if int(nd["tier"]) == 1 else 1))
 	var stm: Node = root.get_node("SkillTreeManager")
 	chk("the free node is unlocked", bool(stm.call("is_unlocked", HERO, "n_rend")))

@@ -106,15 +106,55 @@
           }
         }
       }
-    }
-  ],
-  "comingSoon": [
+    },
     {
-      "id": "hero_coming_s",
+      "id": "hero_althea_cineris",
+      "name": "Althea Cineris",
+      "archetype": "Amethyst Warden",
       "rank": "S",
-      "name": "Coming soon"
+      "unlockType": "GEMS",
+      "unlockCost": 3600,
+      "baseStats": {
+        "maxHp": 450,
+        "attack": 56,
+        "defense": 24,
+        "critRate": 0.15,
+        "critDamage": 1.7,
+        "startAp": 4,
+        "maxAp": 9,
+        "parryWindowMs": 130,
+        "dodgeWindowMs": 200
+      },
+      "gimmick": "The Amethyst Warden: burns and marks the foe from afar, gathers Moonwick and spends it on moonlight.",
+      "basicAttackId": "sk_althea_basic",
+      "counterAttackId": "sk_althea_counter",
+      "executionId": "sk_althea_execute",
+      "skillIds": ["sk_althea_spark"],
+      "mechanic": "warden",
+      "mechanicConfig": {
+        "moonwickMax": 5,
+        "moonwickDmg": 0.04,
+        "hexPctAtk": 0.12,
+        "hexTurns": 2,
+        "hexMax": 3,
+        "enfeebleCut": 0.15,
+        "fractureTaken": 0.15,
+        "veilCut": 0.15,
+        "mirrorTurns": 2,
+        "mirrorMax": 2,
+        "mirrorHit": [
+          0.6,
+          10
+        ],
+        "mirrorParry": [
+          0.9,
+          24
+        ]
+      },
+      "showcaseScale": 0.88
     }
   ],
+  "comingSoon": [],
   "retiredHeroes": [
     {
       "id": "hero_ronin"

@@ -1,0 +1,6366 @@
+{
+  "meta": {
+    "format": "godot4_skeleton2d_v1",
+    "character": "Althea Cineris",
+    "facing": "right",
+    "canvas_size": [
+      80,
+      80
+    ],
+    "root_origin_canvas_px": [
+      41,
+      76
+    ],
+    "default_fps": 12,
+    "atlas_json": "althea_atlas.json",
+    "atlas_png": "althea_atlas.png",
+    "vfx_atlas_json": "althea_vfx_atlas.json",
+    "palette": {
+      "night_purple": "#2A1744",
+      "amethyst": "#8F2BFF",
+      "crimson": "#C91F62",
+      "antique_gold": "#E6B84C",
+      "moonlight_white": "#F6EEFF"
+    },
+    "version": "v2_mesmerizing"
+  },
+  "bones": [
+    {
+      "name": "root",
+      "parent": null,
+      "rest_canvas_px": [
+        41,
+        76
+      ],
+      "rest_local_px": [
+        0,
+        0
+      ],
+      "rest_godot_pos": [
+        0,
+        0
+      ],
+      "rest_rotation_deg": 0.0
+    },
+    {
+      "name": "hips",
+      "parent": "root",
+      "rest_canvas_px": [
+        41,
+        45
+      ],
+      "rest_local_px": [
+        0,
+        -31
+      ],
+      "rest_godot_pos": [
+        0,
+        -31
+      ],
+      "rest_rotation_deg": 0.0
+    },
+    {
+      "name": "skirt_back",
+      "parent": "hips",
+      "rest_canvas_px": [
+        41,
+        42
+      ],
+      "rest_local_px": [
+        0,
+        -3
+      ],
+      "rest_godot_pos": [
+        0,
+        -3
+      ],
+      "rest_rotation_deg": 0.0
+    },
+    {
+      "name": "skirt_front",
+      "parent": "hips",
+      "rest_canvas_px": [
+        41,
+        40
+      ],
+      "rest_local_px": [
+        0,
+        -5
+      ],
+      "rest_godot_pos": [
+        0,
+        -5
+      ],
+      "rest_rotation_deg": 0.0
+    },
+    {
+      "name": "leg_back_upper",
+      "parent": "hips",
+      "rest_canvas_px": [
+        36,
+        47
+      ],
+      "rest_local_px": [
+        -5,
+        2
+      ],
+      "rest_godot_pos": [
+        -5,
+        2
+      ],
+      "rest_rotation_deg": 0.0
+    },
+    {
+      "name": "leg_back_lower",
+      "parent": "leg_back_upper",
+      "rest_canvas_px": [
+        36,
+        60
+      ],
+      "rest_local_px": [
+        0,
+        13
+      ],
+      "rest_godot_pos": [
+        0,
+        13
+      ],
+      "rest_rotation_deg": 0.0
+    },
+    {
+      "name": "leg_front_upper",
+      "parent": "hips",
+      "rest_canvas_px": [
+        44,
+        47
+      ],
+      "rest_local_px": [
+        3,
+        2
+      ],
+      "rest_godot_pos": [
+        3,
+        2
+      ],
+      "rest_rotation_deg": 0.0
+    },
+    {
+      "name": "leg_front_lower",
+      "parent": "leg_front_upper",
+      "rest_canvas_px": [
+        47,
+        60
+      ],
+      "rest_local_px": [
+        3,
+        13
+      ],
+      "rest_godot_pos": [
+        3,
+        13
+      ],
+      "rest_rotation_deg": 0.0
+    },
+    {
+      "name": "torso",
+      "parent": "hips",
+      "rest_canvas_px": [
+        41,
+        38
+      ],
+      "rest_local_px": [
+        0,
+        -7
+      ],
+      "rest_godot_pos": [
+        0,
+        -7
+      ],
+      "rest_rotation_deg": 0.0
+    },
+    {
+      "name": "hair_back",
+      "parent": "torso",
+      "rest_canvas_px": [
+        41,
+        24
+      ],
+      "rest_local_px": [
+        0,
+        -14
+      ],
+      "rest_godot_pos": [
+        0,
+        -14
+      ],
+      "rest_rotation_deg": 0.0
+    },
+    {
+      "name": "arm_r_shoulder",
+      "parent": "torso",
+      "rest_canvas_px": [
+        33,
+        28
+      ],
+      "rest_local_px": [
+        -8,
+        -10
+      ],
+      "rest_godot_pos": [
+        -8,
+        -10
+      ],
+      "rest_rotation_deg": 0.0
+    },
+    {
+      "name": "arm_r_hand",
+      "parent": "arm_r_shoulder",
+      "rest_canvas_px": [
+        22,
+        34
+      ],
+      "rest_local_px": [
+        -11,
+        6
+      ],
+      "rest_godot_pos": [
+        -11,
+        6
+      ],
+      "rest_rotation_deg": 0.0
+    },
+    {
+      "name": "staff",
+      "parent": "arm_r_hand",
+      "rest_canvas_px": [
+        21,
+        34
+      ],
+      "rest_local_px": [
+        -1,
+        0
+      ],
+      "rest_godot_pos": [
+        -1,
+        0
+      ],
+      "rest_rotation_deg": 0.0
+    },
+    {
+      "name": "staff_orb",
+      "parent": "staff",
+      "rest_canvas_px": [
+        17,
+        17
+      ],
+      "rest_local_px": [
+        -4,
+        -17
+      ],
+      "rest_godot_pos": [
+        -4,
+        -17
+      ],
+      "rest_rotation_deg": 0.0
+    },
+    {
+      "name": "neck_head",
+      "parent": "torso",
+      "rest_canvas_px": [
+        41,
+        24
+      ],
+      "rest_local_px": [
+        0,
+        -14
+      ],
+      "rest_godot_pos": [
+        0,
+        -14
+      ],
+      "rest_rotation_deg": 0.0
+    },
+    {
+      "name": "hair_front",
+      "parent": "neck_head",
+      "rest_canvas_px": [
+        41,
+        16
+      ],
+      "rest_local_px": [
+        0,
+        -8
+      ],
+      "rest_godot_pos": [
+        0,
+        -8
+      ],
+      "rest_rotation_deg": 0.0
+    },
+    {
+      "name": "hat",
+      "parent": "neck_head",
+      "rest_canvas_px": [
+        41,
+        15
+      ],
+      "rest_local_px": [
+        0,
+        -9
+      ],
+      "rest_godot_pos": [
+        0,
+        -9
+      ],
+      "rest_rotation_deg": 0.0
+    },
+    {
+      "name": "hat_charm",
+      "parent": "hat",
+      "rest_canvas_px": [
+        28,
+        12
+      ],
+      "rest_local_px": [
+        -13,
+        -3
+      ],
+      "rest_godot_pos": [
+        -13,
+        -3
+      ],
+      "rest_rotation_deg": 0.0
+    },
+    {
+      "name": "arm_l_shoulder",
+      "parent": "torso",
+      "rest_canvas_px": [
+        47,
+        29
+      ],
+      "rest_local_px": [
+        6,
+        -9
+      ],
+      "rest_godot_pos": [
+        6,
+        -9
+      ],
+      "rest_rotation_deg": 0.0
+    },
+    {
+      "name": "arm_l_hand",
+      "parent": "arm_l_shoulder",
+      "rest_canvas_px": [
+        55,
+        30
+      ],
+      "rest_local_px": [
+        8,
+        1
+      ],
+      "rest_godot_pos": [
+        8,
+        1
+      ],
+      "rest_rotation_deg": 0.0
+    },
+    {
+      "name": "cinderfire",
+      "parent": "arm_l_hand",
+      "rest_canvas_px": [
+        59,
+        21
+      ],
+      "rest_local_px": [
+        4,
+        -9
+      ],
+      "rest_godot_pos": [
+        4,
+        -9
+      ],
+      "rest_rotation_deg": 0.0
+    }
+  ],
+  "slots": [
+    {
+      "name": "hair_back",
+      "bone": "hair_back",
+      "atlas_key": "hair_back",
+      "z_index": 0,
+      "sprite_offset_from_bone_px": [
+        -19,
+        -13
+      ],
+      "center_offset_from_bone_px": [
+        -3.5,
+        4.0
+      ],
+      "alternates": []
+    },
+    {
+      "name": "hat_brim_back",
+      "bone": "hat",
+      "atlas_key": "hat_brim_back",
+      "z_index": 1,
+      "sprite_offset_from_bone_px": [
+        -13,
+        -3
+      ],
+      "center_offset_from_bone_px": [
+        -1.0,
+        2.5
+      ],
+      "alternates": []
+    },
+    {
+      "name": "skirt_back",
+      "bone": "skirt_back",
+      "atlas_key": "skirt_back",
+      "z_index": 2,
+      "sprite_offset_from_bone_px": [
+        -10,
+        0
+      ],
+      "center_offset_from_bone_px": [
+        -1.5,
+        3.5
+      ],
+      "alternates": []
+    },
+    {
+      "name": "leg_back_upper",
+      "bone": "leg_back_upper",
+      "atlas_key": "leg_back_upper",
+      "z_index": 3,
+      "sprite_offset_from_bone_px": [
+        -4,
+        -4
+      ],
+      "center_offset_from_bone_px": [
+        -0.5,
+        5.5
+      ],
+      "alternates": []
+    },
+    {
+      "name": "leg_back_lower",
+      "bone": "leg_back_lower",
+      "atlas_key": "leg_back_lower",
+      "z_index": 4,
+      "sprite_offset_from_bone_px": [
+        -6,
+        0
+      ],
+      "center_offset_from_bone_px": [
+        -1.5,
+        8.0
+      ],
+      "alternates": []
+    },
+    {
+      "name": "leg_front_upper",
+      "bone": "leg_front_upper",
+      "atlas_key": "leg_front_upper",
+      "z_index": 5,
+      "sprite_offset_from_bone_px": [
+        -4,
+        -4
+      ],
+      "center_offset_from_bone_px": [
+        1.0,
+        5.5
+      ],
+      "alternates": []
+    },
+    {
+      "name": "leg_front_lower",
+      "bone": "leg_front_lower",
+      "atlas_key": "leg_front_lower",
+      "z_index": 6,
+      "sprite_offset_from_bone_px": [
+        -2,
+        0
+      ],
+      "center_offset_from_bone_px": [
+        2.0,
+        8.5
+      ],
+      "alternates": []
+    },
+    {
+      "name": "arm_r_sleeve",
+      "bone": "arm_r_shoulder",
+      "atlas_key": "arm_r_sleeve",
+      "z_index": 7,
+      "sprite_offset_from_bone_px": [
+        -11,
+        0
+      ],
+      "center_offset_from_bone_px": [
+        -4.0,
+        8.5
+      ],
+      "alternates": []
+    },
+    {
+      "name": "arm_r_hand_back",
+      "bone": "arm_r_hand",
+      "atlas_key": "arm_r_hand_back",
+      "z_index": 8,
+      "sprite_offset_from_bone_px": [
+        -3,
+        -2
+      ],
+      "center_offset_from_bone_px": [
+        0.0,
+        0.5
+      ],
+      "alternates": []
+    },
+    {
+      "name": "staff_astrolabe",
+      "bone": "staff",
+      "atlas_key": "staff_astrolabe",
+      "z_index": 9,
+      "sprite_offset_from_bone_px": [
+        -11,
+        -24
+      ],
+      "center_offset_from_bone_px": [
+        -0.5,
+        4.0
+      ],
+      "alternates": []
+    },
+    {
+      "name": "staff_orb",
+      "bone": "staff_orb",
+      "atlas_key": "staff_orb",
+      "z_index": 10,
+      "sprite_offset_from_bone_px": [
+        -2,
+        -2
+      ],
+      "center_offset_from_bone_px": [
+        0.5,
+        0.0
+      ],
+      "alternates": [
+        "staff_orb_bright",
+        "staff_orb_dim"
+      ]
+    },
+    {
+      "name": "arm_r_hand_front",
+      "bone": "arm_r_hand",
+      "atlas_key": "arm_r_hand_front",
+      "z_index": 11,
+      "sprite_offset_from_bone_px": [
+        -3,
+        -2
+      ],
+      "center_offset_from_bone_px": [
+        0.0,
+        0.5
+      ],
+      "alternates": []
+    },
+    {
+      "name": "torso_dress",
+      "bone": "torso",
+      "atlas_key": "torso_dress",
+      "z_index": 12,
+      "sprite_offset_from_bone_px": [
+        -9,
+        -16
+      ],
+      "center_offset_from_bone_px": [
+        -0.5,
+        -6.0
+      ],
+      "alternates": []
+    },
+    {
+      "name": "skirt_front",
+      "bone": "skirt_front",
+      "atlas_key": "skirt_front",
+      "z_index": 13,
+      "sprite_offset_from_bone_px": [
+        -11,
+        0
+      ],
+      "center_offset_from_bone_px": [
+        -1.0,
+        4.5
+      ],
+      "alternates": []
+    },
+    {
+      "name": "head_face",
+      "bone": "neck_head",
+      "atlas_key": "head_face",
+      "z_index": 14,
+      "sprite_offset_from_bone_px": [
+        -6,
+        -16
+      ],
+      "center_offset_from_bone_px": [
+        0.0,
+        -7.5
+      ],
+      "alternates": [
+        "head_face_blink",
+        "head_face_hurt",
+        "head_face_die"
+      ]
+    },
+    {
+      "name": "hair_front",
+      "bone": "hair_front",
+      "atlas_key": "hair_front",
+      "z_index": 15,
+      "sprite_offset_from_bone_px": [
+        -7,
+        -2
+      ],
+      "center_offset_from_bone_px": [
+        0.0,
+        3.0
+      ],
+      "alternates": []
+    },
+    {
+      "name": "hat_crown_front",
+      "bone": "hat",
+      "atlas_key": "hat_crown_front",
+      "z_index": 16,
+      "sprite_offset_from_bone_px": [
+        -16,
+        -11
+      ],
+      "center_offset_from_bone_px": [
+        -1.5,
+        -1.5
+      ],
+      "alternates": []
+    },
+    {
+      "name": "hat_charm",
+      "bone": "hat_charm",
+      "atlas_key": "hat_charm",
+      "z_index": 17,
+      "sprite_offset_from_bone_px": [
+        -1,
+        0
+      ],
+      "center_offset_from_bone_px": [
+        0.5,
+        2.0
+      ],
+      "alternates": []
+    },
+    {
+      "name": "arm_l_sleeve",
+      "bone": "arm_l_shoulder",
+      "atlas_key": "arm_l_sleeve",
+      "z_index": 18,
+      "sprite_offset_from_bone_px": [
+        -1,
+        0
+      ],
+      "center_offset_from_bone_px": [
+        5.5,
+        6.0
+      ],
+      "alternates": []
+    },
+    {
+      "name": "arm_l_forearm_hand",
+      "bone": "arm_l_hand",
+      "atlas_key": "arm_l_forearm_hand",
+      "z_index": 19,
+      "sprite_offset_from_bone_px": [
+        -2,
+        -5
+      ],
+      "center_offset_from_bone_px": [
+        3.5,
+        -1.5
+      ],
+      "alternates": []
+    },
+    {
+      "name": "cinderfire",
+      "bone": "cinderfire",
+      "atlas_key": "cinderfire",
+      "z_index": 20,
+      "sprite_offset_from_bone_px": [
+        -3,
+        -7
+      ],
+      "center_offset_from_bone_px": [
+        0.5,
+        -1.5
+      ],
+      "alternates": [
+        "cinderfire_idle_0",
+        "cinderfire_idle_1",
+        "cinderfire_idle_2",
+        "cinderfire_idle_3",
+        "cinderfire_idle_4",
+        "cinderfire_idle_5"
+      ]
+    }
+  ],
+  "sockets": {
+    "feet_ground": {
+      "bone": "root",
+      "canvas_px": [
+        41,
+        76
+      ],
+      "local_px": [
+        0,
+        0
+      ]
+    },
+    "chest_center": {
+      "bone": "torso",
+      "canvas_px": [
+        41,
+        32
+      ],
+      "local_px": [
+        0,
+        -6
+      ]
+    },
+    "hat_brim_glow": {
+      "bone": "hat",
+      "canvas_px": [
+        41,
+        16
+      ],
+      "local_px": [
+        0,
+        1
+      ]
+    },
+    "staff_orb": {
+      "bone": "staff_orb",
+      "canvas_px": [
+        17,
+        17
+      ],
+      "local_px": [
+        0,
+        0
+      ]
+    },
+    "staff_parry": {
+      "bone": "staff",
+      "canvas_px": [
+        14,
+        14
+      ],
+      "local_px": [
+        -7,
+        -20
+      ]
+    },
+    "staff_butt": {
+      "bone": "staff",
+      "canvas_px": [
+        29,
+        64
+      ],
+      "local_px": [
+        8,
+        30
+      ]
+    },
+    "cinderfire_origin": {
+      "bone": "cinderfire",
+      "canvas_px": [
+        59,
+        21
+      ],
+      "local_px": [
+        0,
+        0
+      ]
+    },
+    "moonwick_orbit_0": {
+      "bone": "hat",
+      "canvas_px": [
+        24,
+        12
+      ],
+      "local_px": [
+        -17,
+        -3
+      ]
+    },
+    "moonwick_orbit_1": {
+      "bone": "hat",
+      "canvas_px": [
+        34,
+        4
+      ],
+      "local_px": [
+        -7,
+        -11
+      ]
+    },
+    "moonwick_orbit_2": {
+      "bone": "hat",
+      "canvas_px": [
+        50,
+        6
+      ],
+      "local_px": [
+        9,
+        -9
+      ]
+    },
+    "moonwick_orbit_3": {
+      "bone": "torso",
+      "canvas_px": [
+        28,
+        25
+      ],
+      "local_px": [
+        -13,
+        -13
+      ]
+    },
+    "moonwick_orbit_4": {
+      "bone": "torso",
+      "canvas_px": [
+        54,
+        24
+      ],
+      "local_px": [
+        13,
+        -14
+      ]
+    }
+  },
+  "animations": {
+    "idle": {
+      "fps": 12,
+      "frames": 8,
+      "loop": true,
+      "description": "Gentle breathing bob, flowing hair/skirt sway, pulsing orb & flickering Cinderfire.",
+      "tracks": {
+        "hips": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "f": 2,
+            "pos": [
+              0,
+              1
+            ]
+          },
+          {
+            "f": 4,
+            "pos": [
+              0,
+              1
+            ]
+          },
+          {
+            "f": 6,
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "f": 7,
+            "pos": [
+              0,
+              0
+            ]
+          }
+        ],
+        "torso": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 1
+          },
+          {
+            "f": 4,
+            "pos": [
+              0,
+              -1
+            ],
+            "rot": 0
+          },
+          {
+            "f": 6,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": -1
+          }
+        ],
+        "neck_head": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 3,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": -1
+          },
+          {
+            "f": 6,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 1
+          }
+        ],
+        "hat_charm": [
+          {
+            "f": 0,
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "rot": 10
+          },
+          {
+            "f": 4,
+            "rot": 4
+          },
+          {
+            "f": 6,
+            "rot": -9
+          }
+        ],
+        "hair_back": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "pos": [
+              -1,
+              0
+            ],
+            "rot": 2
+          },
+          {
+            "f": 4,
+            "pos": [
+              -1,
+              0
+            ],
+            "rot": 3
+          },
+          {
+            "f": 6,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 1
+          }
+        ],
+        "skirt_front": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 3,
+            "pos": [
+              -1,
+              0
+            ],
+            "rot": 2
+          },
+          {
+            "f": 6,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": -1
+          }
+        ],
+        "arm_l_shoulder": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 3,
+            "pos": [
+              0,
+              -1
+            ],
+            "rot": -3
+          },
+          {
+            "f": 6,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 2
+          }
+        ],
+        "arm_l_hand": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "pos": [
+              0,
+              -1
+            ],
+            "rot": -3
+          },
+          {
+            "f": 5,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 2
+          }
+        ],
+        "staff": [
+          {
+            "f": 0,
+            "rot": 0
+          },
+          {
+            "f": 4,
+            "rot": 1.5
+          },
+          {
+            "f": 7,
+            "rot": 0
+          }
+        ],
+        "staff_orb": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ]
+          },
+          {
+            "f": 3,
+            "pos": [
+              0,
+              -1
+            ],
+            "scale": [
+              1.08,
+              1.08
+            ]
+          },
+          {
+            "f": 6,
+            "pos": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      "swaps": {
+        "cinderfire": [
+          [
+            0,
+            "cinderfire_idle_0"
+          ],
+          [
+            1,
+            "cinderfire_idle_1"
+          ],
+          [
+            2,
+            "cinderfire_idle_2"
+          ],
+          [
+            3,
+            "cinderfire_idle_3"
+          ],
+          [
+            4,
+            "cinderfire_idle_4"
+          ],
+          [
+            5,
+            "cinderfire_idle_5"
+          ],
+          [
+            6,
+            "cinderfire_idle_0"
+          ],
+          [
+            7,
+            "cinderfire_idle_1"
+          ]
+        ],
+        "staff_orb": [
+          [
+            0,
+            "staff_orb"
+          ],
+          [
+            3,
+            "staff_orb_bright"
+          ],
+          [
+            5,
+            "staff_orb"
+          ]
+        ]
+      },
+      "vfx_events": []
+    },
+    "hurt": {
+      "fps": 12,
+      "frames": 4,
+      "loop": false,
+      "hitstop_ms": 45,
+      "screen_shake": [
+        3,
+        0
+      ],
+      "description": "Snap back -5px on X without turning, wince eyes, pull staff back, flame flickers out 1 beat.",
+      "tracks": {
+        "root": [
+          {
+            "f": 0,
+            "pos": [
+              -4,
+              0
+            ]
+          },
+          {
+            "f": 1,
+            "pos": [
+              -5,
+              0
+            ]
+          },
+          {
+            "f": 2,
+            "pos": [
+              -3,
+              0
+            ]
+          },
+          {
+            "f": 3,
+            "pos": [
+              0,
+              0
+            ]
+          }
+        ],
+        "torso": [
+          {
+            "f": 0,
+            "rot": -10
+          },
+          {
+            "f": 1,
+            "rot": -12
+          },
+          {
+            "f": 2,
+            "rot": -5
+          },
+          {
+            "f": 3,
+            "rot": 0
+          }
+        ],
+        "neck_head": [
+          {
+            "f": 0,
+            "rot": -8
+          },
+          {
+            "f": 1,
+            "rot": -10
+          },
+          {
+            "f": 2,
+            "rot": -3
+          },
+          {
+            "f": 3,
+            "rot": 0
+          }
+        ],
+        "hat_charm": [
+          {
+            "f": 0,
+            "rot": 28
+          },
+          {
+            "f": 1,
+            "rot": 35
+          },
+          {
+            "f": 2,
+            "rot": 10
+          },
+          {
+            "f": 3,
+            "rot": -8
+          }
+        ],
+        "arm_r_shoulder": [
+          {
+            "f": 0,
+            "pos": [
+              -1,
+              1
+            ],
+            "rot": -14
+          },
+          {
+            "f": 1,
+            "pos": [
+              -2,
+              1
+            ],
+            "rot": -16
+          },
+          {
+            "f": 2,
+            "pos": [
+              -1,
+              0
+            ],
+            "rot": -6
+          },
+          {
+            "f": 3,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ],
+        "arm_l_shoulder": [
+          {
+            "f": 0,
+            "pos": [
+              -2,
+              2
+            ],
+            "rot": 18
+          },
+          {
+            "f": 1,
+            "pos": [
+              -2,
+              2
+            ],
+            "rot": 20
+          },
+          {
+            "f": 2,
+            "pos": [
+              -1,
+              1
+            ],
+            "rot": 8
+          },
+          {
+            "f": 3,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ],
+        "cinderfire": [
+          {
+            "f": 0,
+            "scale": [
+              0.2,
+              0.2
+            ]
+          },
+          {
+            "f": 1,
+            "scale": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "f": 2,
+            "scale": [
+              0.6,
+              0.6
+            ]
+          },
+          {
+            "f": 3,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          }
+        ]
+      },
+      "swaps": {
+        "head_face": [
+          [
+            0,
+            "head_face_hurt"
+          ],
+          [
+            3,
+            "head_face"
+          ]
+        ],
+        "cinderfire": [
+          [
+            0,
+            "cinderfire_idle_2"
+          ],
+          [
+            2,
+            "cinderfire_idle_4"
+          ],
+          [
+            3,
+            "cinderfire_idle_0"
+          ]
+        ]
+      },
+      "vfx_events": [
+        {
+          "f": 0,
+          "vfx": "hurt_burst",
+          "anchor": "chest_center",
+          "flash_white": true
+        }
+      ]
+    },
+    "dodge": {
+      "fps": 12,
+      "frames": 6,
+      "loop": false,
+      "afterimages": [
+        1,
+        2
+      ],
+      "description": "Bend knees, tuck staff near hip, slide back -16px hovering 1-2px with afterimages & dust.",
+      "tracks": {
+        "root": [
+          {
+            "f": 0,
+            "pos": [
+              -3,
+              0
+            ]
+          },
+          {
+            "f": 1,
+            "pos": [
+              -10,
+              -2
+            ]
+          },
+          {
+            "f": 2,
+            "pos": [
+              -16,
+              -2
+            ]
+          },
+          {
+            "f": 3,
+            "pos": [
+              -14,
+              -1
+            ]
+          },
+          {
+            "f": 4,
+            "pos": [
+              -6,
+              0
+            ]
+          },
+          {
+            "f": 5,
+            "pos": [
+              0,
+              0
+            ]
+          }
+        ],
+        "hips": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              2
+            ]
+          },
+          {
+            "f": 1,
+            "pos": [
+              0,
+              3
+            ]
+          },
+          {
+            "f": 2,
+            "pos": [
+              0,
+              3
+            ]
+          },
+          {
+            "f": 3,
+            "pos": [
+              0,
+              2
+            ]
+          },
+          {
+            "f": 4,
+            "pos": [
+              0,
+              1
+            ]
+          },
+          {
+            "f": 5,
+            "pos": [
+              0,
+              0
+            ]
+          }
+        ],
+        "leg_back_upper": [
+          {
+            "f": 0,
+            "rot": -10
+          },
+          {
+            "f": 2,
+            "rot": -16
+          },
+          {
+            "f": 5,
+            "rot": 0
+          }
+        ],
+        "leg_back_lower": [
+          {
+            "f": 0,
+            "rot": 14
+          },
+          {
+            "f": 2,
+            "rot": 22
+          },
+          {
+            "f": 5,
+            "rot": 0
+          }
+        ],
+        "leg_front_upper": [
+          {
+            "f": 0,
+            "rot": -8
+          },
+          {
+            "f": 2,
+            "rot": -14
+          },
+          {
+            "f": 5,
+            "rot": 0
+          }
+        ],
+        "leg_front_lower": [
+          {
+            "f": 0,
+            "rot": 12
+          },
+          {
+            "f": 2,
+            "rot": 20
+          },
+          {
+            "f": 5,
+            "rot": 0
+          }
+        ],
+        "torso": [
+          {
+            "f": 0,
+            "rot": 6
+          },
+          {
+            "f": 2,
+            "rot": 10
+          },
+          {
+            "f": 4,
+            "rot": 4
+          },
+          {
+            "f": 5,
+            "rot": 0
+          }
+        ],
+        "neck_head": [
+          {
+            "f": 0,
+            "rot": 6
+          },
+          {
+            "f": 2,
+            "rot": 10
+          },
+          {
+            "f": 5,
+            "rot": 0
+          }
+        ],
+        "hat_charm": [
+          {
+            "f": 0,
+            "rot": -18
+          },
+          {
+            "f": 2,
+            "rot": -34
+          },
+          {
+            "f": 4,
+            "rot": 18
+          },
+          {
+            "f": 5,
+            "rot": 0
+          }
+        ],
+        "staff": [
+          {
+            "f": 0,
+            "rot": -12
+          },
+          {
+            "f": 2,
+            "rot": -20
+          },
+          {
+            "f": 5,
+            "rot": 0
+          }
+        ],
+        "hair_back": [
+          {
+            "f": 0,
+            "pos": [
+              2,
+              0
+            ],
+            "rot": -8
+          },
+          {
+            "f": 2,
+            "pos": [
+              4,
+              0
+            ],
+            "rot": -14
+          },
+          {
+            "f": 5,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ]
+      },
+      "swaps": {
+        "cinderfire": [
+          [
+            0,
+            "cinderfire_idle_0"
+          ],
+          [
+            1,
+            "cinderfire_idle_1"
+          ],
+          [
+            2,
+            "cinderfire_idle_2"
+          ],
+          [
+            3,
+            "cinderfire_idle_3"
+          ],
+          [
+            4,
+            "cinderfire_idle_4"
+          ],
+          [
+            5,
+            "cinderfire_idle_5"
+          ]
+        ]
+      },
+      "vfx_events": [
+        {
+          "f": 1,
+          "vfx": "dodge_dust",
+          "anchor": "feet_ground"
+        }
+      ]
+    },
+    "parry": {
+      "fps": 12,
+      "frames": 6,
+      "loop": false,
+      "parry_window": [
+        2,
+        3
+      ],
+      "hitstop_ms": 90,
+      "screen_shake": [
+        5,
+        2
+      ],
+      "description": "Pull Astrolabe Staff upright diagonally in front of chest; golden cross spark & wave on deflect.",
+      "z_overrides": [
+        {
+          "f_start": 1,
+          "f_end": 4,
+          "slots": {
+            "staff_astrolabe": 22,
+            "staff_orb": 23,
+            "arm_r_hand_front": 24
+          }
+        }
+      ],
+      "tracks": {
+        "hips": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              1
+            ]
+          },
+          {
+            "f": 2,
+            "pos": [
+              1,
+              2
+            ]
+          },
+          {
+            "f": 3,
+            "pos": [
+              -1,
+              2
+            ]
+          },
+          {
+            "f": 5,
+            "pos": [
+              0,
+              0
+            ]
+          }
+        ],
+        "torso": [
+          {
+            "f": 0,
+            "rot": 2
+          },
+          {
+            "f": 2,
+            "rot": 6
+          },
+          {
+            "f": 3,
+            "rot": -2
+          },
+          {
+            "f": 5,
+            "rot": 0
+          }
+        ],
+        "arm_r_shoulder": [
+          {
+            "f": 0,
+            "pos": [
+              2,
+              1
+            ],
+            "rot": -4
+          },
+          {
+            "f": 1,
+            "pos": [
+              8,
+              2
+            ],
+            "rot": -6
+          },
+          {
+            "f": 2,
+            "pos": [
+              12,
+              3
+            ],
+            "rot": -4
+          },
+          {
+            "f": 3,
+            "pos": [
+              10,
+              2
+            ],
+            "rot": -7
+          },
+          {
+            "f": 4,
+            "pos": [
+              5,
+              1
+            ],
+            "rot": -4
+          },
+          {
+            "f": 5,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ],
+        "staff": [
+          {
+            "f": 0,
+            "rot": 6
+          },
+          {
+            "f": 1,
+            "rot": 12
+          },
+          {
+            "f": 2,
+            "rot": 14
+          },
+          {
+            "f": 3,
+            "rot": 9
+          },
+          {
+            "f": 4,
+            "rot": 4
+          },
+          {
+            "f": 5,
+            "rot": 0
+          }
+        ],
+        "arm_l_shoulder": [
+          {
+            "f": 0,
+            "pos": [
+              -1,
+              1
+            ],
+            "rot": 10
+          },
+          {
+            "f": 2,
+            "pos": [
+              -4,
+              2
+            ],
+            "rot": 24
+          },
+          {
+            "f": 3,
+            "pos": [
+              -4,
+              2
+            ],
+            "rot": 24
+          },
+          {
+            "f": 5,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ],
+        "hat_charm": [
+          {
+            "f": 0,
+            "rot": -10
+          },
+          {
+            "f": 2,
+            "rot": 16
+          },
+          {
+            "f": 3,
+            "rot": -24
+          },
+          {
+            "f": 5,
+            "rot": 0
+          }
+        ]
+      },
+      "swaps": {
+        "staff_orb": [
+          [
+            0,
+            "staff_orb"
+          ],
+          [
+            2,
+            "staff_orb_bright"
+          ],
+          [
+            4,
+            "staff_orb"
+          ]
+        ],
+        "cinderfire": [
+          [
+            0,
+            "cinderfire_idle_0"
+          ],
+          [
+            1,
+            "cinderfire_idle_1"
+          ],
+          [
+            2,
+            "cinderfire_idle_2"
+          ],
+          [
+            3,
+            "cinderfire_idle_3"
+          ],
+          [
+            4,
+            "cinderfire_idle_4"
+          ],
+          [
+            5,
+            "cinderfire_idle_5"
+          ]
+        ]
+      },
+      "vfx_events": [
+        {
+          "f": 2,
+          "vfx": "parry_spark",
+          "anchor": "staff_parry",
+          "hitstop_ms": 90
+        }
+      ]
+    },
+    "die": {
+      "fps": 12,
+      "frames": 14,
+      "loop": false,
+      "hold_last": true,
+      "description": "Stand completely still in place, close eyes serenely, orb dims, Cinderfire extinguishes, dissolve into violet-crimson-gold glowing ash.",
+      "dissolve_effect": {
+        "mode": "bottom_up_edge_ember_dither",
+        "f_start": 3,
+        "f_end": 11,
+        "edge_colors": [
+          "#FDE89D",
+          "#D42168",
+          "#8B22EA"
+        ],
+        "fade_to_alpha": 0.0
+      },
+      "tracks": {
+        "cinderfire": [
+          {
+            "f": 0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          {
+            "f": 2,
+            "scale": [
+              0.7,
+              0.7
+            ]
+          },
+          {
+            "f": 4,
+            "scale": [
+              0.25,
+              0.25
+            ]
+          },
+          {
+            "f": 5,
+            "scale": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "f": 13,
+            "scale": [
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      "swaps": {
+        "head_face": [
+          [
+            0,
+            "head_face"
+          ],
+          [
+            1,
+            "head_face_blink"
+          ]
+        ],
+        "staff_orb": [
+          [
+            0,
+            "staff_orb"
+          ],
+          [
+            5,
+            "staff_orb_dim"
+          ]
+        ],
+        "cinderfire": [
+          [
+            0,
+            "cinderfire_idle_0"
+          ],
+          [
+            2,
+            "cinderfire_idle_2"
+          ],
+          [
+            4,
+            "cinderfire_idle_4"
+          ]
+        ]
+      },
+      "vfx_events": [
+        {
+          "f": 3,
+          "vfx": "die_ash",
+          "anchor": "self_center"
+        }
+      ]
+    },
+    "ba_wick_flick": {
+      "fps": 12,
+      "frames": 8,
+      "loop": false,
+      "hitstop_ms": 35,
+      "screen_shake": [
+        1,
+        0
+      ],
+      "description": "Basic attack (+1 EN): flick purple teardrop bolt.",
+      "tracks": {
+        "hips": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "f": 2,
+            "pos": [
+              -1,
+              0
+            ]
+          },
+          {
+            "f": 3,
+            "pos": [
+              1,
+              0
+            ]
+          },
+          {
+            "f": 7,
+            "pos": [
+              0,
+              0
+            ]
+          }
+        ],
+        "torso": [
+          {
+            "f": 0,
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "rot": -5
+          },
+          {
+            "f": 3,
+            "rot": 6
+          },
+          {
+            "f": 7,
+            "rot": 0
+          }
+        ],
+        "neck_head": [
+          {
+            "f": 0,
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "rot": -3
+          },
+          {
+            "f": 3,
+            "rot": 3
+          },
+          {
+            "f": 7,
+            "rot": 0
+          }
+        ],
+        "arm_l_shoulder": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "pos": [
+              -1,
+              -2
+            ],
+            "rot": -16
+          },
+          {
+            "f": 3,
+            "pos": [
+              3,
+              -1
+            ],
+            "rot": -8
+          },
+          {
+            "f": 7,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ],
+        "arm_l_hand": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "pos": [
+              0,
+              -2
+            ],
+            "rot": -10
+          },
+          {
+            "f": 3,
+            "pos": [
+              2,
+              0
+            ],
+            "rot": 10
+          },
+          {
+            "f": 7,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ],
+        "hat_charm": [
+          {
+            "f": 0,
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "rot": 22
+          },
+          {
+            "f": 3,
+            "rot": -26
+          },
+          {
+            "f": 7,
+            "rot": 0
+          }
+        ],
+        "hair_back": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "pos": [
+              -2,
+              0
+            ],
+            "rot": 6
+          },
+          {
+            "f": 3,
+            "pos": [
+              -1,
+              0
+            ],
+            "rot": 4
+          },
+          {
+            "f": 7,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ]
+      },
+      "swaps": {
+        "cinderfire": [
+          [
+            0,
+            "cinderfire_idle_0"
+          ],
+          [
+            1,
+            "cinderfire_idle_1"
+          ],
+          [
+            2,
+            "cinderfire_idle_2"
+          ],
+          [
+            3,
+            "cinderfire_idle_3"
+          ],
+          [
+            4,
+            "cinderfire_idle_4"
+          ],
+          [
+            5,
+            "cinderfire_idle_5"
+          ]
+        ]
+      },
+      "vfx_events": [
+        {
+          "f": 3,
+          "vfx": "ba_wick_flick",
+          "anchor": "cinderfire_origin"
+        }
+      ]
+    },
+    "s01_wardens_spark": {
+      "fps": 12,
+      "frames": 10,
+      "loop": false,
+      "hitstop_ms": 45,
+      "screen_shake": [
+        2,
+        0
+      ],
+      "description": "S01 (1 EN): lob hollow magenta orb -> Hexburn + 1 Moonwick.",
+      "tracks": {
+        "hips": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "f": 2,
+            "pos": [
+              -1,
+              0
+            ]
+          },
+          {
+            "f": 3,
+            "pos": [
+              1,
+              0
+            ]
+          },
+          {
+            "f": 9,
+            "pos": [
+              0,
+              0
+            ]
+          }
+        ],
+        "torso": [
+          {
+            "f": 0,
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "rot": -5
+          },
+          {
+            "f": 3,
+            "rot": 6
+          },
+          {
+            "f": 9,
+            "rot": 0
+          }
+        ],
+        "neck_head": [
+          {
+            "f": 0,
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "rot": -3
+          },
+          {
+            "f": 3,
+            "rot": 3
+          },
+          {
+            "f": 9,
+            "rot": 0
+          }
+        ],
+        "arm_l_shoulder": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "pos": [
+              -1,
+              -4
+            ],
+            "rot": -16
+          },
+          {
+            "f": 3,
+            "pos": [
+              4,
+              -3
+            ],
+            "rot": -8
+          },
+          {
+            "f": 9,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ],
+        "arm_l_hand": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "pos": [
+              0,
+              -2
+            ],
+            "rot": -10
+          },
+          {
+            "f": 3,
+            "pos": [
+              2,
+              0
+            ],
+            "rot": 10
+          },
+          {
+            "f": 9,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ],
+        "hat_charm": [
+          {
+            "f": 0,
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "rot": 22
+          },
+          {
+            "f": 3,
+            "rot": -26
+          },
+          {
+            "f": 9,
+            "rot": 0
+          }
+        ],
+        "hair_back": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "pos": [
+              -2,
+              0
+            ],
+            "rot": 6
+          },
+          {
+            "f": 3,
+            "pos": [
+              -1,
+              0
+            ],
+            "rot": 4
+          },
+          {
+            "f": 9,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ]
+      },
+      "swaps": {
+        "cinderfire": [
+          [
+            0,
+            "cinderfire_idle_0"
+          ],
+          [
+            1,
+            "cinderfire_idle_1"
+          ],
+          [
+            2,
+            "cinderfire_idle_2"
+          ],
+          [
+            3,
+            "cinderfire_idle_3"
+          ],
+          [
+            4,
+            "cinderfire_idle_4"
+          ],
+          [
+            5,
+            "cinderfire_idle_5"
+          ],
+          [
+            6,
+            "cinderfire_idle_0"
+          ],
+          [
+            7,
+            "cinderfire_idle_1"
+          ]
+        ]
+      },
+      "vfx_events": [
+        {
+          "f": 3,
+          "vfx": "s01_wardens_spark",
+          "anchor": "cinderfire_origin"
+        }
+      ]
+    },
+    "s02_gilded_aegis": {
+      "fps": 12,
+      "frames": 10,
+      "loop": false,
+      "hitstop_ms": 0,
+      "screen_shake": [
+        0,
+        0
+      ],
+      "description": "S02 (2 EN): tap staff butt, orbit 3 gold charms -> Ward + Iron Veil.",
+      "tracks": {
+        "hips": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "f": 2,
+            "pos": [
+              -1,
+              0
+            ]
+          },
+          {
+            "f": 3,
+            "pos": [
+              1,
+              0
+            ]
+          },
+          {
+            "f": 9,
+            "pos": [
+              0,
+              0
+            ]
+          }
+        ],
+        "torso": [
+          {
+            "f": 0,
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "rot": -5
+          },
+          {
+            "f": 3,
+            "rot": 6
+          },
+          {
+            "f": 9,
+            "rot": 0
+          }
+        ],
+        "neck_head": [
+          {
+            "f": 0,
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "rot": -3
+          },
+          {
+            "f": 3,
+            "rot": 3
+          },
+          {
+            "f": 9,
+            "rot": 0
+          }
+        ],
+        "arm_l_shoulder": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "pos": [
+              -1,
+              -1
+            ],
+            "rot": -16
+          },
+          {
+            "f": 3,
+            "pos": [
+              1,
+              0
+            ],
+            "rot": -8
+          },
+          {
+            "f": 9,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ],
+        "arm_l_hand": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "pos": [
+              0,
+              -2
+            ],
+            "rot": -10
+          },
+          {
+            "f": 3,
+            "pos": [
+              2,
+              0
+            ],
+            "rot": 10
+          },
+          {
+            "f": 9,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ],
+        "hat_charm": [
+          {
+            "f": 0,
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "rot": 22
+          },
+          {
+            "f": 3,
+            "rot": -26
+          },
+          {
+            "f": 9,
+            "rot": 0
+          }
+        ],
+        "hair_back": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "pos": [
+              -2,
+              0
+            ],
+            "rot": 6
+          },
+          {
+            "f": 3,
+            "pos": [
+              -1,
+              0
+            ],
+            "rot": 4
+          },
+          {
+            "f": 9,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ],
+        "arm_r_shoulder": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "pos": [
+              1,
+              -3
+            ],
+            "rot": -12
+          },
+          {
+            "f": 3,
+            "pos": [
+              3,
+              -2
+            ],
+            "rot": 6
+          },
+          {
+            "f": 9,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ],
+        "staff": [
+          {
+            "f": 0,
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "rot": -6
+          },
+          {
+            "f": 3,
+            "rot": 12
+          },
+          {
+            "f": 9,
+            "rot": 0
+          }
+        ]
+      },
+      "swaps": {
+        "cinderfire": [
+          [
+            0,
+            "cinderfire_idle_0"
+          ],
+          [
+            1,
+            "cinderfire_idle_1"
+          ],
+          [
+            2,
+            "cinderfire_idle_2"
+          ],
+          [
+            3,
+            "cinderfire_idle_3"
+          ],
+          [
+            4,
+            "cinderfire_idle_4"
+          ],
+          [
+            5,
+            "cinderfire_idle_5"
+          ],
+          [
+            6,
+            "cinderfire_idle_0"
+          ],
+          [
+            7,
+            "cinderfire_idle_1"
+          ]
+        ],
+        "staff_orb": [
+          [
+            0,
+            "staff_orb"
+          ],
+          [
+            2,
+            "staff_orb_bright"
+          ],
+          [
+            7,
+            "staff_orb"
+          ]
+        ]
+      },
+      "vfx_events": [
+        {
+          "f": 3,
+          "vfx": "s02_gilded_aegis",
+          "anchor": "staff_orb"
+        },
+        {
+          "f": 1,
+          "vfx": "dodge_dust",
+          "anchor": "staff_butt"
+        }
+      ]
+    },
+    "s03_moonmark_bolt": {
+      "fps": 12,
+      "frames": 10,
+      "loop": false,
+      "hitstop_ms": 50,
+      "screen_shake": [
+        2,
+        1
+      ],
+      "description": "S03 (2 EN): 2 purple diamond charms slash & merge into Moonmark.",
+      "tracks": {
+        "hips": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "f": 2,
+            "pos": [
+              -1,
+              0
+            ]
+          },
+          {
+            "f": 3,
+            "pos": [
+              1,
+              0
+            ]
+          },
+          {
+            "f": 9,
+            "pos": [
+              0,
+              0
+            ]
+          }
+        ],
+        "torso": [
+          {
+            "f": 0,
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "rot": -5
+          },
+          {
+            "f": 3,
+            "rot": 6
+          },
+          {
+            "f": 9,
+            "rot": 0
+          }
+        ],
+        "neck_head": [
+          {
+            "f": 0,
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "rot": -3
+          },
+          {
+            "f": 3,
+            "rot": 3
+          },
+          {
+            "f": 9,
+            "rot": 0
+          }
+        ],
+        "arm_l_shoulder": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "pos": [
+              -1,
+              -2
+            ],
+            "rot": -16
+          },
+          {
+            "f": 3,
+            "pos": [
+              2,
+              -1
+            ],
+            "rot": -8
+          },
+          {
+            "f": 9,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ],
+        "arm_l_hand": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "pos": [
+              0,
+              -2
+            ],
+            "rot": -10
+          },
+          {
+            "f": 3,
+            "pos": [
+              2,
+              0
+            ],
+            "rot": 10
+          },
+          {
+            "f": 9,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ],
+        "hat_charm": [
+          {
+            "f": 0,
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "rot": 22
+          },
+          {
+            "f": 3,
+            "rot": -26
+          },
+          {
+            "f": 9,
+            "rot": 0
+          }
+        ],
+        "hair_back": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "pos": [
+              -2,
+              0
+            ],
+            "rot": 6
+          },
+          {
+            "f": 3,
+            "pos": [
+              -1,
+              0
+            ],
+            "rot": 4
+          },
+          {
+            "f": 9,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ],
+        "arm_r_shoulder": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "pos": [
+              1,
+              -3
+            ],
+            "rot": -12
+          },
+          {
+            "f": 3,
+            "pos": [
+              3,
+              -2
+            ],
+            "rot": 6
+          },
+          {
+            "f": 9,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ],
+        "staff": [
+          {
+            "f": 0,
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "rot": -6
+          },
+          {
+            "f": 3,
+            "rot": 12
+          },
+          {
+            "f": 9,
+            "rot": 0
+          }
+        ]
+      },
+      "swaps": {
+        "cinderfire": [
+          [
+            0,
+            "cinderfire_idle_0"
+          ],
+          [
+            1,
+            "cinderfire_idle_1"
+          ],
+          [
+            2,
+            "cinderfire_idle_2"
+          ],
+          [
+            3,
+            "cinderfire_idle_3"
+          ],
+          [
+            4,
+            "cinderfire_idle_4"
+          ],
+          [
+            5,
+            "cinderfire_idle_5"
+          ],
+          [
+            6,
+            "cinderfire_idle_0"
+          ],
+          [
+            7,
+            "cinderfire_idle_1"
+          ]
+        ],
+        "staff_orb": [
+          [
+            0,
+            "staff_orb"
+          ],
+          [
+            2,
+            "staff_orb_bright"
+          ],
+          [
+            7,
+            "staff_orb"
+          ]
+        ]
+      },
+      "vfx_events": [
+        {
+          "f": 3,
+          "vfx": "s03_moonmark_bolt",
+          "anchor": "staff_orb"
+        }
+      ]
+    },
+    "s04_cinder_lash": {
+      "fps": 12,
+      "frames": 12,
+      "loop": false,
+      "hitstop_ms": 60,
+      "screen_shake": [
+        3,
+        1
+      ],
+      "description": "S04 (3 EN): 3 escalating flame whips; refreshes Hexburn.",
+      "tracks": {
+        "hips": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "f": 3,
+            "pos": [
+              -1,
+              0
+            ]
+          },
+          {
+            "f": 4,
+            "pos": [
+              1,
+              0
+            ]
+          },
+          {
+            "f": 11,
+            "pos": [
+              0,
+              0
+            ]
+          }
+        ],
+        "torso": [
+          {
+            "f": 0,
+            "rot": 0
+          },
+          {
+            "f": 3,
+            "rot": -5
+          },
+          {
+            "f": 4,
+            "rot": 6
+          },
+          {
+            "f": 11,
+            "rot": 0
+          }
+        ],
+        "neck_head": [
+          {
+            "f": 0,
+            "rot": 0
+          },
+          {
+            "f": 3,
+            "rot": -3
+          },
+          {
+            "f": 4,
+            "rot": 3
+          },
+          {
+            "f": 11,
+            "rot": 0
+          }
+        ],
+        "arm_l_shoulder": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 3,
+            "pos": [
+              -1,
+              -3
+            ],
+            "rot": -16
+          },
+          {
+            "f": 4,
+            "pos": [
+              5,
+              -2
+            ],
+            "rot": -8
+          },
+          {
+            "f": 11,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ],
+        "arm_l_hand": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 3,
+            "pos": [
+              0,
+              -2
+            ],
+            "rot": -10
+          },
+          {
+            "f": 4,
+            "pos": [
+              2,
+              0
+            ],
+            "rot": 10
+          },
+          {
+            "f": 11,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ],
+        "hat_charm": [
+          {
+            "f": 0,
+            "rot": 0
+          },
+          {
+            "f": 3,
+            "rot": 22
+          },
+          {
+            "f": 4,
+            "rot": -26
+          },
+          {
+            "f": 11,
+            "rot": 0
+          }
+        ],
+        "hair_back": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 3,
+            "pos": [
+              -2,
+              0
+            ],
+            "rot": 6
+          },
+          {
+            "f": 4,
+            "pos": [
+              -1,
+              0
+            ],
+            "rot": 4
+          },
+          {
+            "f": 11,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ]
+      },
+      "swaps": {
+        "cinderfire": [
+          [
+            0,
+            "cinderfire_idle_0"
+          ],
+          [
+            1,
+            "cinderfire_idle_1"
+          ],
+          [
+            2,
+            "cinderfire_idle_2"
+          ],
+          [
+            3,
+            "cinderfire_idle_3"
+          ],
+          [
+            4,
+            "cinderfire_idle_4"
+          ],
+          [
+            5,
+            "cinderfire_idle_5"
+          ],
+          [
+            6,
+            "cinderfire_idle_0"
+          ],
+          [
+            7,
+            "cinderfire_idle_1"
+          ],
+          [
+            8,
+            "cinderfire_idle_2"
+          ]
+        ]
+      },
+      "vfx_events": [
+        {
+          "f": 4,
+          "vfx": "s04_cinder_lash",
+          "anchor": "cinderfire_origin"
+        }
+      ]
+    },
+    "s05_searing_shackle": {
+      "fps": 12,
+      "frames": 12,
+      "loop": false,
+      "hitstop_ms": 70,
+      "screen_shake": [
+        3,
+        2
+      ],
+      "description": "S05 (3 EN): portal chains bind & shatter -> Enfeeble + Fracture.",
+      "tracks": {
+        "hips": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "f": 2,
+            "pos": [
+              -1,
+              0
+            ]
+          },
+          {
+            "f": 3,
+            "pos": [
+              1,
+              0
+            ]
+          },
+          {
+            "f": 11,
+            "pos": [
+              0,
+              0
+            ]
+          }
+        ],
+        "torso": [
+          {
+            "f": 0,
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "rot": -5
+          },
+          {
+            "f": 3,
+            "rot": 6
+          },
+          {
+            "f": 11,
+            "rot": 0
+          }
+        ],
+        "neck_head": [
+          {
+            "f": 0,
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "rot": -3
+          },
+          {
+            "f": 3,
+            "rot": 3
+          },
+          {
+            "f": 11,
+            "rot": 0
+          }
+        ],
+        "arm_l_shoulder": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "pos": [
+              -1,
+              -2
+            ],
+            "rot": -16
+          },
+          {
+            "f": 3,
+            "pos": [
+              3,
+              -1
+            ],
+            "rot": -8
+          },
+          {
+            "f": 11,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ],
+        "arm_l_hand": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "pos": [
+              0,
+              -2
+            ],
+            "rot": -10
+          },
+          {
+            "f": 3,
+            "pos": [
+              2,
+              0
+            ],
+            "rot": 10
+          },
+          {
+            "f": 11,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ],
+        "hat_charm": [
+          {
+            "f": 0,
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "rot": 22
+          },
+          {
+            "f": 3,
+            "rot": -26
+          },
+          {
+            "f": 11,
+            "rot": 0
+          }
+        ],
+        "hair_back": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "pos": [
+              -2,
+              0
+            ],
+            "rot": 6
+          },
+          {
+            "f": 3,
+            "pos": [
+              -1,
+              0
+            ],
+            "rot": 4
+          },
+          {
+            "f": 11,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ],
+        "arm_r_shoulder": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "pos": [
+              1,
+              -3
+            ],
+            "rot": -12
+          },
+          {
+            "f": 3,
+            "pos": [
+              3,
+              -2
+            ],
+            "rot": 6
+          },
+          {
+            "f": 11,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ],
+        "staff": [
+          {
+            "f": 0,
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "rot": -6
+          },
+          {
+            "f": 3,
+            "rot": 12
+          },
+          {
+            "f": 11,
+            "rot": 0
+          }
+        ]
+      },
+      "swaps": {
+        "cinderfire": [
+          [
+            0,
+            "cinderfire_idle_0"
+          ],
+          [
+            1,
+            "cinderfire_idle_1"
+          ],
+          [
+            2,
+            "cinderfire_idle_2"
+          ],
+          [
+            3,
+            "cinderfire_idle_3"
+          ],
+          [
+            4,
+            "cinderfire_idle_4"
+          ],
+          [
+            5,
+            "cinderfire_idle_5"
+          ],
+          [
+            6,
+            "cinderfire_idle_0"
+          ],
+          [
+            7,
+            "cinderfire_idle_1"
+          ]
+        ],
+        "staff_orb": [
+          [
+            0,
+            "staff_orb"
+          ],
+          [
+            2,
+            "staff_orb_bright"
+          ],
+          [
+            7,
+            "staff_orb"
+          ]
+        ]
+      },
+      "vfx_events": [
+        {
+          "f": 3,
+          "vfx": "s05_searing_shackle",
+          "anchor": "staff_orb"
+        }
+      ]
+    },
+    "s06_crimson_mend": {
+      "fps": 12,
+      "frames": 10,
+      "loop": false,
+      "hitstop_ms": 0,
+      "screen_shake": [
+        0,
+        0
+      ],
+      "description": "S06 (4 EN): serene eyes closed, crimson brim glow heals HP & consumes Moonwick.",
+      "tracks": {
+        "hips": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "f": 2,
+            "pos": [
+              -1,
+              0
+            ]
+          },
+          {
+            "f": 3,
+            "pos": [
+              1,
+              0
+            ]
+          },
+          {
+            "f": 9,
+            "pos": [
+              0,
+              0
+            ]
+          }
+        ],
+        "torso": [
+          {
+            "f": 0,
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "rot": -5
+          },
+          {
+            "f": 3,
+            "rot": 6
+          },
+          {
+            "f": 9,
+            "rot": 0
+          }
+        ],
+        "neck_head": [
+          {
+            "f": 0,
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "rot": -3
+          },
+          {
+            "f": 3,
+            "rot": 3
+          },
+          {
+            "f": 9,
+            "rot": 0
+          }
+        ],
+        "arm_l_shoulder": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "pos": [
+              -1,
+              -1
+            ],
+            "rot": -16
+          },
+          {
+            "f": 3,
+            "pos": [
+              -2,
+              0
+            ],
+            "rot": -8
+          },
+          {
+            "f": 9,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ],
+        "arm_l_hand": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "pos": [
+              0,
+              -2
+            ],
+            "rot": -10
+          },
+          {
+            "f": 3,
+            "pos": [
+              2,
+              0
+            ],
+            "rot": 10
+          },
+          {
+            "f": 9,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ],
+        "hat_charm": [
+          {
+            "f": 0,
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "rot": 22
+          },
+          {
+            "f": 3,
+            "rot": -26
+          },
+          {
+            "f": 9,
+            "rot": 0
+          }
+        ],
+        "hair_back": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "pos": [
+              -2,
+              0
+            ],
+            "rot": 6
+          },
+          {
+            "f": 3,
+            "pos": [
+              -1,
+              0
+            ],
+            "rot": 4
+          },
+          {
+            "f": 9,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ],
+        "arm_r_shoulder": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "pos": [
+              1,
+              -3
+            ],
+            "rot": -12
+          },
+          {
+            "f": 3,
+            "pos": [
+              3,
+              -2
+            ],
+            "rot": 6
+          },
+          {
+            "f": 9,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ],
+        "staff": [
+          {
+            "f": 0,
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "rot": -6
+          },
+          {
+            "f": 3,
+            "rot": 12
+          },
+          {
+            "f": 9,
+            "rot": 0
+          }
+        ]
+      },
+      "swaps": {
+        "cinderfire": [
+          [
+            0,
+            "cinderfire_idle_0"
+          ],
+          [
+            1,
+            "cinderfire_idle_1"
+          ],
+          [
+            2,
+            "cinderfire_idle_2"
+          ],
+          [
+            3,
+            "cinderfire_idle_3"
+          ],
+          [
+            4,
+            "cinderfire_idle_4"
+          ],
+          [
+            5,
+            "cinderfire_idle_5"
+          ],
+          [
+            6,
+            "cinderfire_idle_0"
+          ],
+          [
+            7,
+            "cinderfire_idle_1"
+          ]
+        ],
+        "staff_orb": [
+          [
+            0,
+            "staff_orb"
+          ],
+          [
+            2,
+            "staff_orb_bright"
+          ],
+          [
+            7,
+            "staff_orb"
+          ]
+        ],
+        "head_face": [
+          [
+            0,
+            "head_face"
+          ],
+          [
+            1,
+            "head_face_blink"
+          ],
+          [
+            6,
+            "head_face"
+          ]
+        ]
+      },
+      "vfx_events": [
+        {
+          "f": 3,
+          "vfx": "s06_crimson_mend",
+          "anchor": "staff_orb"
+        }
+      ]
+    },
+    "s07_mirror_vigil": {
+      "fps": 12,
+      "frames": 10,
+      "loop": false,
+      "hitstop_ms": 45,
+      "screen_shake": [
+        2,
+        0
+      ],
+      "description": "S07 (4 EN): diamond mirror laser + grants Spellmirror counter.",
+      "tracks": {
+        "hips": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "f": 2,
+            "pos": [
+              -1,
+              0
+            ]
+          },
+          {
+            "f": 3,
+            "pos": [
+              1,
+              0
+            ]
+          },
+          {
+            "f": 9,
+            "pos": [
+              0,
+              0
+            ]
+          }
+        ],
+        "torso": [
+          {
+            "f": 0,
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "rot": -5
+          },
+          {
+            "f": 3,
+            "rot": 6
+          },
+          {
+            "f": 9,
+            "rot": 0
+          }
+        ],
+        "neck_head": [
+          {
+            "f": 0,
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "rot": -3
+          },
+          {
+            "f": 3,
+            "rot": 3
+          },
+          {
+            "f": 9,
+            "rot": 0
+          }
+        ],
+        "arm_l_shoulder": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "pos": [
+              -1,
+              -1
+            ],
+            "rot": -16
+          },
+          {
+            "f": 3,
+            "pos": [
+              2,
+              0
+            ],
+            "rot": -8
+          },
+          {
+            "f": 9,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ],
+        "arm_l_hand": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "pos": [
+              0,
+              -2
+            ],
+            "rot": -10
+          },
+          {
+            "f": 3,
+            "pos": [
+              2,
+              0
+            ],
+            "rot": 10
+          },
+          {
+            "f": 9,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ],
+        "hat_charm": [
+          {
+            "f": 0,
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "rot": 22
+          },
+          {
+            "f": 3,
+            "rot": -26
+          },
+          {
+            "f": 9,
+            "rot": 0
+          }
+        ],
+        "hair_back": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "pos": [
+              -2,
+              0
+            ],
+            "rot": 6
+          },
+          {
+            "f": 3,
+            "pos": [
+              -1,
+              0
+            ],
+            "rot": 4
+          },
+          {
+            "f": 9,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ],
+        "arm_r_shoulder": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "pos": [
+              1,
+              -3
+            ],
+            "rot": -12
+          },
+          {
+            "f": 3,
+            "pos": [
+              3,
+              -2
+            ],
+            "rot": 6
+          },
+          {
+            "f": 9,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ],
+        "staff": [
+          {
+            "f": 0,
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "rot": -6
+          },
+          {
+            "f": 3,
+            "rot": 12
+          },
+          {
+            "f": 9,
+            "rot": 0
+          }
+        ]
+      },
+      "swaps": {
+        "cinderfire": [
+          [
+            0,
+            "cinderfire_idle_0"
+          ],
+          [
+            1,
+            "cinderfire_idle_1"
+          ],
+          [
+            2,
+            "cinderfire_idle_2"
+          ],
+          [
+            3,
+            "cinderfire_idle_3"
+          ],
+          [
+            4,
+            "cinderfire_idle_4"
+          ],
+          [
+            5,
+            "cinderfire_idle_5"
+          ],
+          [
+            6,
+            "cinderfire_idle_0"
+          ],
+          [
+            7,
+            "cinderfire_idle_1"
+          ]
+        ],
+        "staff_orb": [
+          [
+            0,
+            "staff_orb"
+          ],
+          [
+            2,
+            "staff_orb_bright"
+          ],
+          [
+            7,
+            "staff_orb"
+          ]
+        ]
+      },
+      "vfx_events": [
+        {
+          "f": 3,
+          "vfx": "s07_mirror_vigil",
+          "anchor": "staff_orb"
+        }
+      ]
+    },
+    "s08_rift_execution": {
+      "fps": 12,
+      "frames": 12,
+      "loop": false,
+      "hitstop_ms": 90,
+      "screen_shake": [
+        5,
+        2
+      ],
+      "description": "S08 (5 EN): levitate +2px, 4 vertical rifts slash & detonate Moonmark.",
+      "tracks": {
+        "hips": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "f": 3,
+            "pos": [
+              -1,
+              -2
+            ]
+          },
+          {
+            "f": 4,
+            "pos": [
+              1,
+              -2
+            ]
+          },
+          {
+            "f": 11,
+            "pos": [
+              0,
+              0
+            ]
+          }
+        ],
+        "torso": [
+          {
+            "f": 0,
+            "rot": 0
+          },
+          {
+            "f": 3,
+            "rot": -5
+          },
+          {
+            "f": 4,
+            "rot": 6
+          },
+          {
+            "f": 11,
+            "rot": 0
+          }
+        ],
+        "neck_head": [
+          {
+            "f": 0,
+            "rot": 0
+          },
+          {
+            "f": 3,
+            "rot": -3
+          },
+          {
+            "f": 4,
+            "rot": 3
+          },
+          {
+            "f": 11,
+            "rot": 0
+          }
+        ],
+        "arm_l_shoulder": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 3,
+            "pos": [
+              -1,
+              -4
+            ],
+            "rot": -16
+          },
+          {
+            "f": 4,
+            "pos": [
+              4,
+              -3
+            ],
+            "rot": -8
+          },
+          {
+            "f": 11,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ],
+        "arm_l_hand": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 3,
+            "pos": [
+              0,
+              -2
+            ],
+            "rot": -10
+          },
+          {
+            "f": 4,
+            "pos": [
+              2,
+              0
+            ],
+            "rot": 10
+          },
+          {
+            "f": 11,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ],
+        "hat_charm": [
+          {
+            "f": 0,
+            "rot": 0
+          },
+          {
+            "f": 3,
+            "rot": 22
+          },
+          {
+            "f": 4,
+            "rot": -26
+          },
+          {
+            "f": 11,
+            "rot": 0
+          }
+        ],
+        "hair_back": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 3,
+            "pos": [
+              -2,
+              0
+            ],
+            "rot": 6
+          },
+          {
+            "f": 4,
+            "pos": [
+              -1,
+              0
+            ],
+            "rot": 4
+          },
+          {
+            "f": 11,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ],
+        "arm_r_shoulder": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 3,
+            "pos": [
+              1,
+              -3
+            ],
+            "rot": -12
+          },
+          {
+            "f": 4,
+            "pos": [
+              3,
+              -2
+            ],
+            "rot": 6
+          },
+          {
+            "f": 11,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ],
+        "staff": [
+          {
+            "f": 0,
+            "rot": 0
+          },
+          {
+            "f": 3,
+            "rot": -6
+          },
+          {
+            "f": 4,
+            "rot": 12
+          },
+          {
+            "f": 11,
+            "rot": 0
+          }
+        ]
+      },
+      "swaps": {
+        "cinderfire": [
+          [
+            0,
+            "cinderfire_idle_0"
+          ],
+          [
+            1,
+            "cinderfire_idle_1"
+          ],
+          [
+            2,
+            "cinderfire_idle_2"
+          ],
+          [
+            3,
+            "cinderfire_idle_3"
+          ],
+          [
+            4,
+            "cinderfire_idle_4"
+          ],
+          [
+            5,
+            "cinderfire_idle_5"
+          ],
+          [
+            6,
+            "cinderfire_idle_0"
+          ],
+          [
+            7,
+            "cinderfire_idle_1"
+          ],
+          [
+            8,
+            "cinderfire_idle_2"
+          ],
+          [
+            9,
+            "cinderfire_idle_3"
+          ]
+        ],
+        "staff_orb": [
+          [
+            0,
+            "staff_orb"
+          ],
+          [
+            3,
+            "staff_orb_bright"
+          ],
+          [
+            9,
+            "staff_orb"
+          ]
+        ]
+      },
+      "vfx_events": [
+        {
+          "f": 4,
+          "vfx": "s08_rift_execution",
+          "anchor": "staff_orb"
+        }
+      ]
+    },
+    "s09_sanctum_renewal": {
+      "fps": 12,
+      "frames": 12,
+      "loop": false,
+      "hitstop_ms": 65,
+      "screen_shake": [
+        2,
+        1
+      ],
+      "description": "S09 (5 EN): magenta wave + golden siphon arcs (Lifesteal + Astral Might).",
+      "tracks": {
+        "hips": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "f": 2,
+            "pos": [
+              -1,
+              0
+            ]
+          },
+          {
+            "f": 3,
+            "pos": [
+              1,
+              0
+            ]
+          },
+          {
+            "f": 11,
+            "pos": [
+              0,
+              0
+            ]
+          }
+        ],
+        "torso": [
+          {
+            "f": 0,
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "rot": -5
+          },
+          {
+            "f": 3,
+            "rot": 6
+          },
+          {
+            "f": 11,
+            "rot": 0
+          }
+        ],
+        "neck_head": [
+          {
+            "f": 0,
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "rot": -3
+          },
+          {
+            "f": 3,
+            "rot": 3
+          },
+          {
+            "f": 11,
+            "rot": 0
+          }
+        ],
+        "arm_l_shoulder": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "pos": [
+              -1,
+              -2
+            ],
+            "rot": -16
+          },
+          {
+            "f": 3,
+            "pos": [
+              3,
+              -1
+            ],
+            "rot": -8
+          },
+          {
+            "f": 11,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ],
+        "arm_l_hand": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "pos": [
+              0,
+              -2
+            ],
+            "rot": -10
+          },
+          {
+            "f": 3,
+            "pos": [
+              2,
+              0
+            ],
+            "rot": 10
+          },
+          {
+            "f": 11,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ],
+        "hat_charm": [
+          {
+            "f": 0,
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "rot": 22
+          },
+          {
+            "f": 3,
+            "rot": -26
+          },
+          {
+            "f": 11,
+            "rot": 0
+          }
+        ],
+        "hair_back": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "pos": [
+              -2,
+              0
+            ],
+            "rot": 6
+          },
+          {
+            "f": 3,
+            "pos": [
+              -1,
+              0
+            ],
+            "rot": 4
+          },
+          {
+            "f": 11,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ],
+        "arm_r_shoulder": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "pos": [
+              1,
+              -3
+            ],
+            "rot": -12
+          },
+          {
+            "f": 3,
+            "pos": [
+              3,
+              -2
+            ],
+            "rot": 6
+          },
+          {
+            "f": 11,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ],
+        "staff": [
+          {
+            "f": 0,
+            "rot": 0
+          },
+          {
+            "f": 2,
+            "rot": -6
+          },
+          {
+            "f": 3,
+            "rot": 12
+          },
+          {
+            "f": 11,
+            "rot": 0
+          }
+        ]
+      },
+      "swaps": {
+        "cinderfire": [
+          [
+            0,
+            "cinderfire_idle_0"
+          ],
+          [
+            1,
+            "cinderfire_idle_1"
+          ],
+          [
+            2,
+            "cinderfire_idle_2"
+          ],
+          [
+            3,
+            "cinderfire_idle_3"
+          ],
+          [
+            4,
+            "cinderfire_idle_4"
+          ],
+          [
+            5,
+            "cinderfire_idle_5"
+          ],
+          [
+            6,
+            "cinderfire_idle_0"
+          ],
+          [
+            7,
+            "cinderfire_idle_1"
+          ]
+        ],
+        "staff_orb": [
+          [
+            0,
+            "staff_orb"
+          ],
+          [
+            2,
+            "staff_orb_bright"
+          ],
+          [
+            7,
+            "staff_orb"
+          ]
+        ]
+      },
+      "vfx_events": [
+        {
+          "f": 3,
+          "vfx": "s09_sanctum_renewal",
+          "anchor": "staff_orb"
+        }
+      ]
+    },
+    "s10_astral_judgement": {
+      "fps": 12,
+      "frames": 14,
+      "loop": false,
+      "hitstop_ms": 75,
+      "screen_shake": [
+        4,
+        5
+      ],
+      "description": "S10 (6 EN): levitate +4px, rain purple-gold meteors + Moonwick crescent shards.",
+      "tracks": {
+        "hips": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "f": 3,
+            "pos": [
+              -1,
+              -4
+            ]
+          },
+          {
+            "f": 4,
+            "pos": [
+              1,
+              -4
+            ]
+          },
+          {
+            "f": 13,
+            "pos": [
+              0,
+              0
+            ]
+          }
+        ],
+        "torso": [
+          {
+            "f": 0,
+            "rot": 0
+          },
+          {
+            "f": 3,
+            "rot": -5
+          },
+          {
+            "f": 4,
+            "rot": 6
+          },
+          {
+            "f": 13,
+            "rot": 0
+          }
+        ],
+        "neck_head": [
+          {
+            "f": 0,
+            "rot": 0
+          },
+          {
+            "f": 3,
+            "rot": -3
+          },
+          {
+            "f": 4,
+            "rot": 3
+          },
+          {
+            "f": 13,
+            "rot": 0
+          }
+        ],
+        "arm_l_shoulder": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 3,
+            "pos": [
+              -1,
+              -6
+            ],
+            "rot": -16
+          },
+          {
+            "f": 4,
+            "pos": [
+              2,
+              -5
+            ],
+            "rot": -8
+          },
+          {
+            "f": 13,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ],
+        "arm_l_hand": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 3,
+            "pos": [
+              0,
+              -2
+            ],
+            "rot": -10
+          },
+          {
+            "f": 4,
+            "pos": [
+              2,
+              0
+            ],
+            "rot": 10
+          },
+          {
+            "f": 13,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ],
+        "hat_charm": [
+          {
+            "f": 0,
+            "rot": 0
+          },
+          {
+            "f": 3,
+            "rot": 22
+          },
+          {
+            "f": 4,
+            "rot": -26
+          },
+          {
+            "f": 13,
+            "rot": 0
+          }
+        ],
+        "hair_back": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 3,
+            "pos": [
+              -2,
+              0
+            ],
+            "rot": 6
+          },
+          {
+            "f": 4,
+            "pos": [
+              -1,
+              0
+            ],
+            "rot": 4
+          },
+          {
+            "f": 13,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ],
+        "arm_r_shoulder": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 3,
+            "pos": [
+              1,
+              -3
+            ],
+            "rot": -12
+          },
+          {
+            "f": 4,
+            "pos": [
+              3,
+              -2
+            ],
+            "rot": 6
+          },
+          {
+            "f": 13,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ],
+        "staff": [
+          {
+            "f": 0,
+            "rot": 0
+          },
+          {
+            "f": 3,
+            "rot": -6
+          },
+          {
+            "f": 4,
+            "rot": 12
+          },
+          {
+            "f": 13,
+            "rot": 0
+          }
+        ]
+      },
+      "swaps": {
+        "cinderfire": [
+          [
+            0,
+            "cinderfire_idle_0"
+          ],
+          [
+            1,
+            "cinderfire_idle_1"
+          ],
+          [
+            2,
+            "cinderfire_idle_2"
+          ],
+          [
+            3,
+            "cinderfire_idle_3"
+          ],
+          [
+            4,
+            "cinderfire_idle_4"
+          ],
+          [
+            5,
+            "cinderfire_idle_5"
+          ],
+          [
+            6,
+            "cinderfire_idle_0"
+          ],
+          [
+            7,
+            "cinderfire_idle_1"
+          ],
+          [
+            8,
+            "cinderfire_idle_2"
+          ],
+          [
+            9,
+            "cinderfire_idle_3"
+          ]
+        ],
+        "staff_orb": [
+          [
+            0,
+            "staff_orb"
+          ],
+          [
+            3,
+            "staff_orb_bright"
+          ],
+          [
+            9,
+            "staff_orb"
+          ]
+        ]
+      },
+      "vfx_events": [
+        {
+          "f": 4,
+          "vfx": "s10_astral_judgement",
+          "anchor": "staff_orb"
+        }
+      ]
+    },
+    "s11_eclipse_crucible": {
+      "fps": 12,
+      "frames": 14,
+      "loop": false,
+      "hitstop_ms": 90,
+      "screen_shake": [
+        6,
+        4
+      ],
+      "description": "S11 (7 EN): eclipse darkens sky, chains + escalating flame pillar -> detonation.",
+      "tracks": {
+        "hips": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "f": 3,
+            "pos": [
+              -1,
+              0
+            ]
+          },
+          {
+            "f": 4,
+            "pos": [
+              1,
+              0
+            ]
+          },
+          {
+            "f": 13,
+            "pos": [
+              0,
+              0
+            ]
+          }
+        ],
+        "torso": [
+          {
+            "f": 0,
+            "rot": 0
+          },
+          {
+            "f": 3,
+            "rot": -5
+          },
+          {
+            "f": 4,
+            "rot": 6
+          },
+          {
+            "f": 13,
+            "rot": 0
+          }
+        ],
+        "neck_head": [
+          {
+            "f": 0,
+            "rot": 0
+          },
+          {
+            "f": 3,
+            "rot": -3
+          },
+          {
+            "f": 4,
+            "rot": 3
+          },
+          {
+            "f": 13,
+            "rot": 0
+          }
+        ],
+        "arm_l_shoulder": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 3,
+            "pos": [
+              -1,
+              -3
+            ],
+            "rot": -16
+          },
+          {
+            "f": 4,
+            "pos": [
+              3,
+              -2
+            ],
+            "rot": -8
+          },
+          {
+            "f": 13,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ],
+        "arm_l_hand": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 3,
+            "pos": [
+              0,
+              -2
+            ],
+            "rot": -10
+          },
+          {
+            "f": 4,
+            "pos": [
+              2,
+              0
+            ],
+            "rot": 10
+          },
+          {
+            "f": 13,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ],
+        "hat_charm": [
+          {
+            "f": 0,
+            "rot": 0
+          },
+          {
+            "f": 3,
+            "rot": 22
+          },
+          {
+            "f": 4,
+            "rot": -26
+          },
+          {
+            "f": 13,
+            "rot": 0
+          }
+        ],
+        "hair_back": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 3,
+            "pos": [
+              -2,
+              0
+            ],
+            "rot": 6
+          },
+          {
+            "f": 4,
+            "pos": [
+              -1,
+              0
+            ],
+            "rot": 4
+          },
+          {
+            "f": 13,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ],
+        "arm_r_shoulder": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 3,
+            "pos": [
+              1,
+              -3
+            ],
+            "rot": -12
+          },
+          {
+            "f": 4,
+            "pos": [
+              3,
+              -2
+            ],
+            "rot": 6
+          },
+          {
+            "f": 13,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ],
+        "staff": [
+          {
+            "f": 0,
+            "rot": 0
+          },
+          {
+            "f": 3,
+            "rot": -6
+          },
+          {
+            "f": 4,
+            "rot": 12
+          },
+          {
+            "f": 13,
+            "rot": 0
+          }
+        ]
+      },
+      "swaps": {
+        "cinderfire": [
+          [
+            0,
+            "cinderfire_idle_0"
+          ],
+          [
+            1,
+            "cinderfire_idle_1"
+          ],
+          [
+            2,
+            "cinderfire_idle_2"
+          ],
+          [
+            3,
+            "cinderfire_idle_3"
+          ],
+          [
+            4,
+            "cinderfire_idle_4"
+          ],
+          [
+            5,
+            "cinderfire_idle_5"
+          ],
+          [
+            6,
+            "cinderfire_idle_0"
+          ],
+          [
+            7,
+            "cinderfire_idle_1"
+          ],
+          [
+            8,
+            "cinderfire_idle_2"
+          ],
+          [
+            9,
+            "cinderfire_idle_3"
+          ]
+        ],
+        "staff_orb": [
+          [
+            0,
+            "staff_orb"
+          ],
+          [
+            3,
+            "staff_orb_bright"
+          ],
+          [
+            9,
+            "staff_orb"
+          ]
+        ]
+      },
+      "vfx_events": [
+        {
+          "f": 4,
+          "vfx": "s11_eclipse_crucible",
+          "anchor": "staff_orb"
+        }
+      ]
+    },
+    "s12_sovereign_crescent": {
+      "fps": 12,
+      "frames": 16,
+      "loop": false,
+      "hitstop_ms": 110,
+      "screen_shake": [
+        8,
+        5
+      ],
+      "description": "S12 (9 EN): levitate +5px, huge crescent moon slash detonates Hexburn+Moonmark.",
+      "tracks": {
+        "hips": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "f": 4,
+            "pos": [
+              -1,
+              -5
+            ]
+          },
+          {
+            "f": 5,
+            "pos": [
+              1,
+              -5
+            ]
+          },
+          {
+            "f": 15,
+            "pos": [
+              0,
+              0
+            ]
+          }
+        ],
+        "torso": [
+          {
+            "f": 0,
+            "rot": 0
+          },
+          {
+            "f": 4,
+            "rot": -5
+          },
+          {
+            "f": 5,
+            "rot": 6
+          },
+          {
+            "f": 15,
+            "rot": 0
+          }
+        ],
+        "neck_head": [
+          {
+            "f": 0,
+            "rot": 0
+          },
+          {
+            "f": 4,
+            "rot": -3
+          },
+          {
+            "f": 5,
+            "rot": 3
+          },
+          {
+            "f": 15,
+            "rot": 0
+          }
+        ],
+        "arm_l_shoulder": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 4,
+            "pos": [
+              -1,
+              -6
+            ],
+            "rot": -16
+          },
+          {
+            "f": 5,
+            "pos": [
+              5,
+              -5
+            ],
+            "rot": -8
+          },
+          {
+            "f": 15,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ],
+        "arm_l_hand": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 4,
+            "pos": [
+              0,
+              -2
+            ],
+            "rot": -10
+          },
+          {
+            "f": 5,
+            "pos": [
+              2,
+              0
+            ],
+            "rot": 10
+          },
+          {
+            "f": 15,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ],
+        "hat_charm": [
+          {
+            "f": 0,
+            "rot": 0
+          },
+          {
+            "f": 4,
+            "rot": 22
+          },
+          {
+            "f": 5,
+            "rot": -26
+          },
+          {
+            "f": 15,
+            "rot": 0
+          }
+        ],
+        "hair_back": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 4,
+            "pos": [
+              -2,
+              0
+            ],
+            "rot": 6
+          },
+          {
+            "f": 5,
+            "pos": [
+              -1,
+              0
+            ],
+            "rot": 4
+          },
+          {
+            "f": 15,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ],
+        "arm_r_shoulder": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 4,
+            "pos": [
+              1,
+              -3
+            ],
+            "rot": -12
+          },
+          {
+            "f": 5,
+            "pos": [
+              3,
+              -2
+            ],
+            "rot": 6
+          },
+          {
+            "f": 15,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ],
+        "staff": [
+          {
+            "f": 0,
+            "rot": 0
+          },
+          {
+            "f": 4,
+            "rot": -6
+          },
+          {
+            "f": 5,
+            "rot": 12
+          },
+          {
+            "f": 15,
+            "rot": 0
+          }
+        ]
+      },
+      "swaps": {
+        "cinderfire": [
+          [
+            0,
+            "cinderfire_idle_0"
+          ],
+          [
+            1,
+            "cinderfire_idle_1"
+          ],
+          [
+            2,
+            "cinderfire_idle_2"
+          ],
+          [
+            3,
+            "cinderfire_idle_3"
+          ],
+          [
+            4,
+            "cinderfire_idle_4"
+          ],
+          [
+            5,
+            "cinderfire_idle_5"
+          ],
+          [
+            6,
+            "cinderfire_idle_0"
+          ],
+          [
+            7,
+            "cinderfire_idle_1"
+          ],
+          [
+            8,
+            "cinderfire_idle_2"
+          ],
+          [
+            9,
+            "cinderfire_idle_3"
+          ],
+          [
+            10,
+            "cinderfire_idle_4"
+          ],
+          [
+            11,
+            "cinderfire_idle_5"
+          ]
+        ],
+        "staff_orb": [
+          [
+            0,
+            "staff_orb"
+          ],
+          [
+            4,
+            "staff_orb_bright"
+          ],
+          [
+            11,
+            "staff_orb"
+          ]
+        ]
+      },
+      "vfx_events": [
+        {
+          "f": 5,
+          "vfx": "s12_sovereign_crescent",
+          "anchor": "staff_orb"
+        }
+      ]
+    },
+    "ult_sanctum_waning_moon": {
+      "fps": 12,
+      "frames": 18,
+      "loop": false,
+      "hitstop_ms": 130,
+      "screen_shake": [
+        10,
+        6
+      ],
+      "description": "ULT (0 EN on Stunned): eclipse laser + giant golden crescent finisher (7 hits).",
+      "tracks": {
+        "hips": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "f": 4,
+            "pos": [
+              -1,
+              -4
+            ]
+          },
+          {
+            "f": 5,
+            "pos": [
+              1,
+              -4
+            ]
+          },
+          {
+            "f": 17,
+            "pos": [
+              0,
+              0
+            ]
+          }
+        ],
+        "torso": [
+          {
+            "f": 0,
+            "rot": 0
+          },
+          {
+            "f": 4,
+            "rot": -5
+          },
+          {
+            "f": 5,
+            "rot": 6
+          },
+          {
+            "f": 17,
+            "rot": 0
+          }
+        ],
+        "neck_head": [
+          {
+            "f": 0,
+            "rot": 0
+          },
+          {
+            "f": 4,
+            "rot": -3
+          },
+          {
+            "f": 5,
+            "rot": 3
+          },
+          {
+            "f": 17,
+            "rot": 0
+          }
+        ],
+        "arm_l_shoulder": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 4,
+            "pos": [
+              -1,
+              -6
+            ],
+            "rot": -16
+          },
+          {
+            "f": 5,
+            "pos": [
+              5,
+              -5
+            ],
+            "rot": -8
+          },
+          {
+            "f": 17,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ],
+        "arm_l_hand": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 4,
+            "pos": [
+              0,
+              -2
+            ],
+            "rot": -10
+          },
+          {
+            "f": 5,
+            "pos": [
+              2,
+              0
+            ],
+            "rot": 10
+          },
+          {
+            "f": 17,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ],
+        "hat_charm": [
+          {
+            "f": 0,
+            "rot": 0
+          },
+          {
+            "f": 4,
+            "rot": 22
+          },
+          {
+            "f": 5,
+            "rot": -26
+          },
+          {
+            "f": 17,
+            "rot": 0
+          }
+        ],
+        "hair_back": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 4,
+            "pos": [
+              -2,
+              0
+            ],
+            "rot": 6
+          },
+          {
+            "f": 5,
+            "pos": [
+              -1,
+              0
+            ],
+            "rot": 4
+          },
+          {
+            "f": 17,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ],
+        "arm_r_shoulder": [
+          {
+            "f": 0,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          },
+          {
+            "f": 4,
+            "pos": [
+              1,
+              -3
+            ],
+            "rot": -12
+          },
+          {
+            "f": 5,
+            "pos": [
+              3,
+              -2
+            ],
+            "rot": 6
+          },
+          {
+            "f": 17,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ],
+        "staff": [
+          {
+            "f": 0,
+            "rot": 0
+          },
+          {
+            "f": 4,
+            "rot": -6
+          },
+          {
+            "f": 5,
+            "rot": 12
+          },
+          {
+            "f": 17,
+            "rot": 0
+          }
+        ]
+      },
+      "swaps": {
+        "cinderfire": [
+          [
+            0,
+            "cinderfire_idle_0"
+          ],
+          [
+            1,
+            "cinderfire_idle_1"
+          ],
+          [
+            2,
+            "cinderfire_idle_2"
+          ],
+          [
+            3,
+            "cinderfire_idle_3"
+          ],
+          [
+            4,
+            "cinderfire_idle_4"
+          ],
+          [
+            5,
+            "cinderfire_idle_5"
+          ],
+          [
+            6,
+            "cinderfire_idle_0"
+          ],
+          [
+            7,
+            "cinderfire_idle_1"
+          ],
+          [
+            8,
+            "cinderfire_idle_2"
+          ],
+          [
+            9,
+            "cinderfire_idle_3"
+          ],
+          [
+            10,
+            "cinderfire_idle_4"
+          ],
+          [
+            11,
+            "cinderfire_idle_5"
+          ],
+          [
+            12,
+            "cinderfire_idle_0"
+          ],
+          [
+            13,
+            "cinderfire_idle_1"
+          ]
+        ],
+        "staff_orb": [
+          [
+            0,
+            "staff_orb"
+          ],
+          [
+            4,
+            "staff_orb_bright"
+          ],
+          [
+            13,
+            "staff_orb"
+          ]
+        ]
+      },
+      "vfx_events": [
+        {
+          "f": 5,
+          "vfx": "ult_sanctum_waning_moon",
+          "anchor": "staff_orb"
+        }
+      ]
+    },
+    "spellmirror_counter": {
+      "fps": 14,
+      "frames": 8,
+      "loop": false,
+      "hitstop_ms": 55,
+      "screen_shake": [
+        4,
+        1
+      ],
+      "description": "Spellmirror retaliation beam triggered automatically on Parry or Hit!",
+      "tracks": {
+        "arm_r_shoulder": [
+          {
+            "f": 0,
+            "pos": [
+              8,
+              2
+            ],
+            "rot": -6
+          },
+          {
+            "f": 2,
+            "pos": [
+              10,
+              1
+            ],
+            "rot": -2
+          },
+          {
+            "f": 7,
+            "pos": [
+              0,
+              0
+            ],
+            "rot": 0
+          }
+        ],
+        "staff": [
+          {
+            "f": 0,
+            "rot": 12
+          },
+          {
+            "f": 2,
+            "rot": 8
+          },
+          {
+            "f": 7,
+            "rot": 0
+          }
+        ],
+        "hat_charm": [
+          {
+            "f": 0,
+            "rot": -20
+          },
+          {
+            "f": 3,
+            "rot": 18
+          },
+          {
+            "f": 7,
+            "rot": 0
+          }
+        ]
+      },
+      "swaps": {
+        "staff_orb": [
+          [
+            0,
+            "staff_orb_bright"
+          ],
+          [
+            6,
+            "staff_orb"
+          ]
+        ],
+        "cinderfire": [
+          [
+            0,
+            "cinderfire_idle_0"
+          ],
+          [
+            1,
+            "cinderfire_idle_1"
+          ],
+          [
+            2,
+            "cinderfire_idle_2"
+          ],
+          [
+            3,
+            "cinderfire_idle_3"
+          ],
+          [
+            4,
+            "cinderfire_idle_4"
+          ],
+          [
+            5,
+            "cinderfire_idle_5"
+          ],
+          [
+            6,
+            "cinderfire_idle_0"
+          ],
+          [
+            7,
+            "cinderfire_idle_1"
+          ]
+        ]
+      },
+      "vfx_events": [
+        {
+          "f": 1,
+          "vfx": "spellmirror_counter",
+          "anchor": "staff_orb",
+          "hitstop_ms": 55
+        }
+      ]
+    }
+  }
+}

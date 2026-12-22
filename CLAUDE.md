@@ -1,13 +1,13 @@
 # Blade Pulse: working notes for Claude
 
 Portrait mobile RPG (Godot 4.7.2, Mobile renderer, strict-typed GDScript, 1080 x 1920). Dark-fantasy pixel art. Turn-based duels
-with real-time Parry / Dodge. Two heroes: Aldric Veyr (rank B, the free default hero) and the Hellfire Samurai (rank A, bought with Gems). Offline-first, Android first.
+with real-time Parry / Dodge. Three heroes: Aldric Veyr (rank B, the free default hero), the Hellfire Samurai (rank A) and Althea Cineris (rank S), both bought with Gems. Offline-first, Android first.
 
 Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
   encryption, safe area). It also says which spec in `docs/ai_specs/` to read for each feature.
 - `.claude/rules/scene-files.md`: before hand-editing `.tscn`, `.tres`, `.uid`, `project.godot` or `export_presets.cfg`.
-- `PLAN.md`: every task done so far, with its DoD (the latest is Task 19.4b).
+- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.2).
 - `docs/TODO.md`: what is still open, in Vietnamese.
 
 ## Working with the owner
@@ -63,13 +63,14 @@ Read before coding:
 
 | What | How |
 |---|---|
-| Tests (35 suites) | `$G --headless --path . -s tests/<suite>.gd`: `test_karma`, `fuzz_karma`, `test_economy`, `test_shop`, `test_mode_pay`, `test_battle_hud`, `test_relics`, `test_bounty`, `test_trial`, `test_abyss`, `test_mechanics`, `test_treasure`, `test_bossrush`, `test_survival`, `test_cursed`, `test_audio`, `test_run`, `test_passives`, `test_enemy_audio`, `test_run_rules`, `test_home`, `test_hero`, `test_redesign`, `test_balance`, `test_layout` (after any UI change), and one per enemy or hero (`test_aldric`, `test_gargoyle`, `test_kobold`, `test_spearman`, `test_vaelor`, `test_frenzy`, `test_grave`, `test_nightfall`, `test_souleye`) |
+| Tests (39 suites) | `$G --headless --path . -s tests/<suite>.gd`: `test_karma`, `fuzz_karma`, `test_economy`, `test_shop`, `test_mode_pay`, `test_battle_hud`, `test_relics`, `test_bounty`, `test_trial`, `test_abyss`, `test_mechanics`, `test_treasure`, `test_bossrush`, `test_survival`, `test_cursed`, `test_audio`, `test_run`, `test_passives`, `test_enemy_audio`, `test_run_rules`, `test_home`, `test_hero`, `test_redesign`, `test_balance`, `test_layout` (after any UI change), and one per enemy or hero (`test_aldric`, `test_althea`, `test_gargoyle`, `test_kobold`, `test_spearman`, `test_vaelor`, `test_frenzy`, `test_grave`, `test_nightfall`, `test_souleye`) |
 | Data | `python3 .agents/skills/content-balancing/scripts/validate_data.py` (must say "PASSED with 0 errors"); `python3 tests/test_wire_cues.py` |
 | 300-line rule | `find scenes autoload -name "*.gd" \| xargs wc -l \| sort -n \| tail` |
 | Bot | `$G --headless --fixed-fps 60 --path . -s tests/autoplay/autoplay.gd -- <seed> <game seconds>`. Read "errors", "violations", "orphan nodes". On the phone: `tools/android/autoplay.sh` |
 | Sims | `tools/sim/<mode>_sim.gd` (karma, abyss, cursed, trial, treasure, bounty, bossrush, survival); `python3 tools/sim/economy_sim.py --scenario tools/sim/economy_final.json --minutes 90 --ads 0 [--report 1 --table 3]` (the one month economy: the day each part is done; it reads the game's JSON; `apply_economy.py` writes the numbers, `economy_sheet.py` / `economy_numbers.py` draw the sheets); `tools/sim/combat_sim.gd` (the campaign enemy numbers and Break: `-- measure\|solve\|refine <fights> <sigma> <aldric\|samurai> [stages\|all] [out json]`, env `SIMSEED`) |
 | Phone | `tools/android/deploy.sh` (preset "Android Debug", no Gradle; `--no-build` reinstalls `build/blade_pulse_debug.apk`, `--log` follows logcat) |
 | Samurai rig | `<venv python> -I art_src/hero_samurai64/rig/tools/build_rig64.py art_src/hero_samurai64/source <out> 6` (needs numpy and Pillow; it prints "parts 42 anims 26"). Then copy into `assets/sprites/units/hero_hellfire_samurai/rig/` and delete `qi.json` |
+| Althea rig | `<venv python> -I art_src/hero_althea/rig/tools/build_althea.py art_src/hero_althea/source <out>` ("parts 38 anims 20"); copy into `assets/sprites/units/hero_althea_cineris/rig/`. Effects: `<venv python> -I art_src/hero_althea/fx/make_fx.py art_src/hero_althea/source/vfx <12 fps dir>`, then `<venv python> -I art_src/hero_althea/fx/smooth.py <12 fps dir> assets/sprites/vfx/hero_althea` (the 60 fps sheets the game uses; needs scipy). Shots: `tools/rig/althea_shot.gd`, `althea_ui_shot.gd` |
 | Aldric rig | `<venv python> -I build_aldric.py ../../source <out>` from `art_src/hero_aldric/rig/tools/` ("parts 23 anims 21"); copy into `assets/sprites/units/hero_aldric_veyr/rig/` without `_rest_art.png`. Effects: `<venv python> -I art_src/hero_aldric/fx/make_fx.py assets/sprites/vfx/hero_aldric`. Shots: `tools/rig/aldric_shot.gd` (one scene per skill), `aldric_tree_shot.gd` |
 
 ## Art rules
@@ -78,7 +79,7 @@ Read before coding:
   comes from the rows filled; the display scale only fine-tunes it. Details are in spec 04, under "Pixel character size".
   - Check new assets with `art_src/asset_prompt/check_asset.py`.
   - Prompts for the owner's image AI are in `art_src/asset_prompt/PROMPT.md`.
-- **Exception:** the heroes are the owner's 64 x 64 kits at x1.5 (the chibi samurai, Aldric Veyr). One art pixel is 6 rig px at
+- **Exception:** the heroes are the owner's 64 x 64 kits at x1.5 (the chibi samurai, Aldric Veyr) and Althea's 80 x 80 kit at the same pixel (about 20% taller, the hat). One art pixel is 6 rig px at
   display 0.8271, which is 4.96 pt.
 - **Skill effects:**
   - The layers are data in `data/karma_fx.json`, drawn by `scenes/battle/FxLayers.gd`. The sheets are in
@@ -148,7 +149,7 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
   Stagger; the samurai builds less Break (`breakDamageBonus` 0.8). Blessings: 12 of about +5 / +8 / +12%, none heals, one pick a fight, Crossroads campfire 10%. Open: the samurai is squishier and quicker on elites; Malvok's mean hit is 8.7% (cap 8%).
 - **Phase 3 (PLAN Task 19.3, `docs/ai_specs/12_economy.md`):** every economy number is data (`data/economy.json`, `autoload/Economy.gd`; `shop.json`, `stages.json`, `skill_tree.json`, `relics.json`,
   `lootboxes.json`, `heroes.json`, `quests.json`) and `tools/sim/economy_sim.py` runs a player of N minutes a day on it. "Everything" (both trees, the Samurai, one SSS set at level 30,
-  12 Relics at level 5) is about 46 play hours: 31 days at 90 minutes without ads, 29 with 5 ads a day (the owner approved this on 2026-12-21; the target holds with and without ads).
+  12 Relics at level 5) is about 46 play hours: 31 days at 90 minutes without ads, 29 with 5 ads a day (the owner approved this on 2026-12-21, but the sim stopped two tree nodes early: it was 37; see the Althea entry).
   Prices: A chest 1,500 Gold, S chest 200 Gems, keys the same with bundles of 5 (-10%) and 10 (-20%), Samurai 2,400 Gems, upgrade `110 x L` Gold. AFK is about a quarter of play income
   (12 h window); the AFK Fast Forward is the Gold ad offer; the modes pay Gold x0.5, Stones x0.1, Gems x0.4 (`economy.json modeRewards`, `ModePay`). The Shop tab is one scrolling page
   (THE CHESTS, THE STORE: heroes, keys, free rewards, weekly bonus). Trial, Abyss and Treasure take their enemies from campaign nodes (`ModeScale`). Retune with the sim and show the owner the
@@ -161,6 +162,10 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
   A plain English literal shown as it is is translated by the engine; a text the code builds needs `Loc.t(template) % args`, `Loc.up`, `Loc.n` (plural), `Loc.tc` (context). Settings has a Language row (English / Tiếng Việt, saved in `settings.language`, reloads Home).
   Skills, the tree, hero lines and 4 relics were Vietnamese: now English (30 approved names, e.g. "Twin Slash", "Yama's Slash") with the old Vietnamese in `vi_data_a.json`; character names stay, everything else is translated; numbers use a dot in Vietnamese (`UiKit.fmt_int`).
   Tools: `tools/i18n/` (`extract_data.py`, `validate_i18n.py`, `scan_code.py`, `validate_code.py`, `LocAudit.gd`), `BLADE_LANG=vi` for tests and the capture scripts (`BLADE_LANG=vi tests/test_layout.gd` must stay at 0 failures). A new string needs its table entry; run `validate_code.py scenes autoload`.
+
+**Althea Cineris (PLAN Task 20.1, 2026-12-22), the rank S hero:** the owner's 80x80 kit; mechanic `warden` (`WardenCombat`, `WardenHud`: Moonwick, Hexburn, Moonmark, Enfeeble, Fracture, Ward, Spellmirror), 12 skills on a 4-branch tree,
+  the ultimate on EXECUTE, 3,600 Gems; every hero's tree is 15% cheaper in Hell Ember. "Everything" at 90 minutes a day without ads is 33 days for the first two heroes, 47 for all three (the owner accepts more than a month). Vietnamese in `vi_althea.json`.
+  `test_button_roles*` must run with `--fixed-fps 30`.
 
 **Open, in the owner's order:**
 1. **Pixel 3:** install the build and run the bot on it (the phone was not plugged in), and check 30 / 60 fps on the device.

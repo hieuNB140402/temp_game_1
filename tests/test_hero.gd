@@ -85,9 +85,9 @@ func test_structure() -> void:
 	var stage: HeroStage = tab.get("_stage") as HeroStage
 	var avatars: HeroAvatarRow = tab.get("_avatars") as HeroAvatarRow
 	var bag: GearBag = tab.get("_bag") as GearBag
-	chk("two heroes and a hero to come: the avatar row shows three cards", avatars.visible and avatars.get_child_count() == 3)
-	var soon: Button = avatars.get_node_or_null("Avatar_hero_coming_s") as Button
-	chk("the hero to come is a dimmed rank S card that does nothing", soon != null and soon.disabled and soon.find_child("RankBadge", true, false) != null and ((soon.find_child("RankBadge", true, false) as Node).get_child(0) as Label).text == "S")
+	chk("three heroes: the avatar row shows three cards", avatars.visible and avatars.get_child_count() == 3)
+	var alt: Button = avatars.get_node_or_null("Avatar_hero_althea_cineris") as Button
+	chk("Althea shows her rank S and can be looked at before she is bought", alt != null and not alt.disabled and ((alt.find_child("RankBadge", true, false) as Node).get_child(0) as Label).text == "S")
 	for pair: Array in [[ALD, "B"], [HELL, "A"]]:
 		var badge: Node = (avatars.get_node("Avatar_%s" % str(pair[0])) as Button).find_child("RankBadge", true, false)
 		chk("%s shows his rank %s as a letter badge" % [str(pair[0]), str(pair[1])], badge != null and (badge.get_child(0) as Label).text == str(pair[1]))

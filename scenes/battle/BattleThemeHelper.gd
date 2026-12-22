@@ -175,6 +175,7 @@ static func play_counter_dash(actor: UnitActor, enemy: UnitActor, lead_sec: floa
 	VfxKit.later(actor, lead_sec, func() -> void:
 		if not is_instance_valid(enemy):
 			return
+		if HeroStateFx.counter(actor, enemy): return   # a hero who fights from her place
 		var rig: Variant = actor.get("_rig")
 		if rig != null and (rig as RigView).rig.has_anim("counter"):
 			_rig_counter(actor, enemy)

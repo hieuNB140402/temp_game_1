@@ -139,6 +139,12 @@
   "a Trial floor row (its FIGHT / REPLAY is the role button)",
   "a vault tier row: picked = amber edge, locked = disabled",
   "a Curse row: picked = violet edge and a check, full = dimmed",
-  " (%+d%%)"
+  " (%+d%%)",
+  "FRACTURE",
+  "ENFEEBLE",
+  "MOONWICK",
+  "WARD",
+  "BURN",
+  "CURSES"
  ]
 }
