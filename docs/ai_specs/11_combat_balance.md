@@ -5,6 +5,41 @@ the reference gear says what the enemy numbers were set for, not how fast a play
 `data/stages.json` (`hpScale`, `atkScale`, `statScale` on every battle node), `data/mechanics.json` (`stagger`), `data/heroes.json` (`breakDamageBonus`).
 Tools: `tools/sim/combat_sim.gd`, `tools/sim/apply_combat_solution.py`. Tests: `tests/test_balance.gd`, `tests/test_mechanics.gd`, `tests/test_mode_pay.gd`.
 
+## 0. The newcomer ramp (2026-12-23, replaces the numbers of stages 1-1 to 2-5 below)
+
+The owner found the first enemies far too thick. The cause: section 3's bot fights with a four-skill loadout at every stage, while a new hero owns only three free
+skills. Measured with those three, the gear a player really has, and a casual sigma of 130, stage 1-1 took 10 / 17 / 22 actions (normal / elite / finale) and
+Veyrath at 1-10 took 50.
+
+- **Chapter 1** is fitted for that newcomer: `BUILD=starter`, `GEAR` from `tools/sim/newcomer_gear.py` (R level 0, 1, 1, 1, 2, 4, 5, 6, 7, 8), sigma 130. The shield layers fall
+  too (elite 1, finale 1 then 2 from 1-6, Veyrath 3): with 2 or 3 layers the layers, not the HP, decided the length. The owner then asked for easier still: HP x0.75 at 1-1 to 1-5, x0.85 and x0.93 at 1-6 and 1-7,
+  so a normal there takes 4 to 5 actions, below section 1's 5 to 7 on purpose.
+- **Chapter 2** rises evenly to chapter 3, which is unchanged. A player who never grinds feels it at 2-4 and 2-5 (Veyrath 33 actions).
+- `gearLevels` is now 0, 1, 1, 1, 2, 4, 5, 6, 7, 8, 10, 12, 15, 18, 20, then as before; `atkScale` is solved for it (8 / 7 / 6 attacks to kill).
+- Result at sigma 130: normals 4 to 7 actions, elites 6 to 11, finales 9 to 13, Veyrath at 1-10 23. At sigma 90 about a quarter shorter. The bots won every measured fight with Aldric.
+- **Side effects:** the modes that read these stages are easier low down (Trial +2 to 3 floors for the test bots, Treasure tier 1 much easier). Break is rare for a newcomer in chapter 1: the fights are short.
+
+Rebuild: `python3 tools/sim/early_ramp.py` (writes both data files). Measure: `BUILD=starter GEAR=0,1,1,1,2,4,5,6,7,8 ... combat_sim.gd -- measure 48 130 aldric 1:1`; `PLUS=<skill ids>` adds unlocked skills.
+Do not run `apply_combat_solution.py` over the campaign without `early_ramp.py` after it: it would bring the old numbers back.
+
+| Stage | Normal hpScale / atkScale / layers | Elite | Finale |
+|---|---|---|---|
+| 1-1 | 1.42 / 1.52 / 0 | 0.56 / 1.42 / 1 | 0.83 / 1.42 / 1 |
+| 1-2 | 2.1 / 1.92 / 0 | 1.05 / 1.79 / 1 | 1.5 / 1.79 / 1 |
+| 1-3 | 2.55 / 1.92 / 0 | 1.27 / 1.79 / 1 | 1.65 / 1.79 / 1 |
+| 1-4 | 2.85 / 1.92 / 0 | 1.35 / 1.79 / 1 | 1.8 / 1.79 / 1 |
+| 1-5 | 3.22 / 2.05 / 0 | 1.5 / 1.9 / 1 | 2.03 / 1.9 / 1 |
+| 1-6 | 4.25 / 2.28 / 0 | 2.21 / 2.11 / 1 | 2.38 / 2.11 / 2 |
+| 1-7 | 5.21 / 2.39 / 0 | 2.51 / 2.23 / 1 | 2.74 / 2.23 / 2 |
+| 1-8 | 6.3 / 2.54 / 0 | 2.9 / 2.33 / 1 | 3.15 / 2.33 / 2 |
+| 1-9 | 7.0 / 2.66 / 0 | 3.1 / 2.46 / 1 | 3.5 / 2.46 / 2 |
+| 1-10 | 7.6 / 2.8 / 0 | 3.3 / 2.58 / 1 | 7.6 / 2.39 / 3 |
+| 2-1 | 9.1 / 3.05 / 0 | 4.5 / 2.83 / 2 | 5.4 / 2.83 / 2 |
+| 2-2 | 10.9 / 3.35 / 0 | 5.6 / 3.09 / 2 | 6.8 / 3.09 / 2 |
+| 2-3 | 13.1 / 3.75 / 0 | 7.2 / 3.51 / 2 | 8.8 / 3.51 / 2 |
+| 2-4 | 15.7 / 4.19 / 0 | 9.0 / 3.9 / 3 | 11.4 / 3.9 / 3 |
+| 2-5 | 18.9 / 4.58 / 0 | 11.5 / 4.22 / 3 | 17.0 / 3.94 / 3 |
+
 ## 1. The targets (owner, 2026-12-21)
 
 | Enemy rank | Hero actions to win | Attacks that bring a full-HP hero down (undefended) | Staggers per fight |
@@ -137,7 +172,7 @@ The Hellfire Samurai builds less Break (his basic attack and his skills give les
 ## 7. Known gaps
 
 - **Endless modes**: done in phase 3 (section 8): Trial Tower, Endless Abyss and Treasure Hunt now read the campaign nodes like Bounty, Boss Rush and Survival.
-- **The hero's skills**: the bot has the four-skill loadout above at every stage; the skill trees (and what a player has unlocked) move the real numbers.
+- **The hero's skills** (chapters 1 and 2 are fixed, section 0): the bot has the four-skill loadout above at every stage; the skill trees (and what a player has unlocked) move the real numbers.
 - **A casual player** (sigma 130) wins about half of the Veyrath fights (49%): the owner's S targets (hits to kill 6) leave little room.
 - **Without any defence** no fight is winnable: the damage comes largely from counters, and an undefended hero is down in 8 attacks while the fight lasts 13 actions.
 - **Gear stats** (rank x level) and the chests are TEMPORARY (`10_redesign.md`); the level grows ATK 3 times faster than a rank, so R level 30 equals S level 15.
@@ -162,7 +197,7 @@ fields him; with none (a reference before 1-10) it falls back to the stage's own
 
 Floors with Veyrath: Abyss boss floors 10 and 20 stand as 1-10's Veyrath (the reference 2-2 and 2-4 end with Malvok), floors 30 and 40 as 2-5's, floor 50 and on as 3-5's times the growth;
 Trial floor 10 is 3-5's; Treasure tier 2 and 3 bosses are 1-10's and 2-5's Veyrath, tier 1's boss is Malvok or Vaelor as 1-5's finale. The campaign numbers are the lead's to tune
-(`stages.json`): the modes follow them. The reference gear is the campaign's (`balance.json` `gearLevels`: R level 14 at 1-10, 22 at 2-5, 30 at 3-5); a player a month in wears about 3.5 times
+(`stages.json`): the modes follow them. The reference gear is the campaign's (`balance.json` `gearLevels`: R level 8 at 1-10, 20 at 2-5, 30 at 3-5); a player a month in wears about 3.5 times
 that, which is why the Abyss grows past 3-5 and why the other two are challenges rather than walls.
 
 Resulting numbers (`hpScale` / `atkScale`, statScale in brackets; the enemy of a floor is drawn by the week, the numbers do not depend on it, except Veyrath on the Boss floors; the campaign node is the one multiplied):

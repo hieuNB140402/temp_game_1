@@ -7,7 +7,7 @@ Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
   encryption, safe area). It also says which spec in `docs/ai_specs/` to read for each feature.
 - `.claude/rules/scene-files.md`: before hand-editing `.tscn`, `.tres`, `.uid`, `project.godot` or `export_presets.cfg`.
-- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.13).
+- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.14).
 - `docs/TODO.md`: what is still open, in Vietnamese.
 
 ## Working with the owner
@@ -192,6 +192,9 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
 
 **Music (PLAN Task 20.13, 2026-12-23):** two tracks from the owner, `theme` (Home) and `battle` (every fight, bosses too), data in `data/audio.json` `music`, played by `MusicPlayer` (`AudioManager.play_music(key)`; spec 04).
   A new or changed track goes through `<venv python> -I tools/audio/make_music.py <folder with the mp3s> <out>` (needs numpy, scipy and GStreamer; set `TMPDIR` to a disk folder); copy its `loopStartSec` into the data. The loop is set in code: leave the `.import` files alone. `test_music` checks the joint on the engine's own output.
+
+**The newcomer ramp (PLAN Task 20.14, 2026-12-23):** stages 1-1 to 2-5 are fitted for a real beginner (three free skills, real gear, casual reflexes), not the four-skill bot: HP, attack and shield layers down, chapter 3 unchanged
+  (spec 11 section 0; `tools/sim/early_ramp.py`, `newcomer_gear.py`, `BUILD=starter` in `combat_sim.gd`). The stage 1-1 to 2-5 numbers quoted for Phase 2 above are the old ones.
 
 **Open, in the owner's order:**
 1. **Pixel 3:** the bot ran clean there on 2026-12-22 at 60 fps; the 30 fps setting and a Samurai fight are not measured yet.

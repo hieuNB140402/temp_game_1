@@ -20,6 +20,8 @@ opens chests with keys first and spends spare Gold on A chests, claims the AFK c
 By part (90 min, no ads, median): Samurai bought day 13, all 12 Relics at level 5 day 19, the gear set done day 31, Althea bought day 45, the three trees done day 46. With 5 ads a day: Samurai day 8,
 gear day 25, Althea day 34, trees day 40 (Hell Ember only, no ad pays it). The sim player saves his Gems for Althea once he has the Samurai; one who shares them with S chests gets her later.
 
+**Since the newcomer ramp (2026-12-23, spec 11 section 0)** the early stages ask for less gear, so everything ends about 3 days sooner at 90 minutes without ads: all three heroes on day 43, all skills at level 5 on day 47. The table above is older.
+
 **Correction (2026-12-22):** the table approved on 2026-12-21 (31 days at 90 minutes, 29 with 5 ads) was wrong: `check_done` counted the trees as done two nodes early. Counting every node, the first two
 heroes took 37 days (36 with ads). Every tree is 15% cheaper in Hell Ember since then, which puts the first two heroes at 33 days (31 with ads).
 

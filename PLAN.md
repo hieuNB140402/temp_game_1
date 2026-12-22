@@ -638,3 +638,9 @@
   - Fixed on the way: the battle music used to go on playing on Home (`EventBus.home_entered`).
   - DoD: `test_music` is new (the engine's own output across both joints: no click, no silence, on time within 1 sample; crossfade, resume, pause, mute, volume); every suite passes in a copy, data validation 0 errors, the bot 0 errors, 0 violations, 0 orphan nodes.
   - Open: not run on the Pixel 3; the licence of the two files (they carry a Google content credential) is the owner's to check.
+- [x] **Task 20.14: easier first stages for a new player** DONE 2026-12-23
+  - Owner request: simulate and lower the enemies of the first stages (a beginner has three weak skills and the enemies were far too thick). Approved on a before / after table, "easier still" for 1-1 to 1-5, and chapter 2 bridged evenly to chapter 3.
+  - Cause: the Phase 2 numbers were solved with a four-skill bot. New: `BUILD=starter`, `GEAR`, `AIMS`, `SOLVEATK` in `combat_sim.gd`, `newcomer_gear.py` (the gear and skills a player really has at each stage), `early_ramp.py` (writes the ramp).
+  - Changed: `hpScale`, `atkScale`, `shieldLayers` of 1-1 to 2-5, `balance.json` `gearLevels`. A casual beginner: normals 10 > 4 to 7 actions in chapter 1, finales 20 to 30 > 9 to 13, Veyrath at 1-10 50 > 23 (spec 11 section 0).
+  - DoD: all 47 suite runs pass in a copy with the same data, the bot 0 errors, 0 violations, 0 orphan nodes; data validation 0 errors. Economy: everything about 3 days sooner (spec 12).
+  - Open: felt only by bots, not played on the Pixel 3 yet.

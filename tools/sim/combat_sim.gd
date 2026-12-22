@@ -7,6 +7,8 @@ extends SceneTree
 ## measure: the data as it is. solve: per node, atkScale from the hits-to-kill target (analytic), then hpScale by iterating the sim until the actions match
 ## the aim; writes {"ch:st": [{node index: {hpScale, atkScale}}]} to the out file (it never edits data/stages.json).
 ## Env SIMENEMY=<enemy id>: only the nodes that field it, against it alone.
+## Env BUILD=starter: the hero has only his free skills (skill_tree.json nodes that cost nothing), plus the ones in PLUS=<skill id,...>; GEAR=<level a stage, comma separated>
+## wears those levels instead of the reference gear (tools/sim/newcomer_gear.py gives what a new player really has); BYMOVE=1 prints the casts per fight.
 ## Parry model: every enemy hit is answered with a tap offset from its impact by N(0, sigma) ms (Dodge for unblockable hits).
 
 const GEAR_ITEMS: Array[String] = ["eq_iron_katana", "eq_tattered_haori", "eq_bone_signet", "eq_ember_charm"]   # one R item a slot: no passives, so only the level moves the stats
@@ -34,9 +36,41 @@ func _can(fsm: BattleFSM, id: String) -> bool:
 	return (fsm.hero_data.get("skillIds", []) as Array).has(id) and fsm.player_ap >= fsm.skill_cost(dm.get_skill(id)) and not RunRules.skill_locked(fsm, dm.get_skill(id))
 
 
+func _starter_build() -> Array:
+	var out: Array = []
+	for n: Variant in ((dm.get_skill_tree(hero_id) as Dictionary).get("nodes", []) as Array):
+		var c: Dictionary = (n as Dictionary).get("cost", {}) as Dictionary
+		if int(c.get("hellEmber", 0)) == 0 and int(c.get("gold", 0)) == 0: out.append(str((n as Dictionary)["skillId"]))
+	for id: String in OS.get_environment("PLUS").split(",", false):
+		if not out.has(id): out.append(id)
+	return out
+
+
+## A new player's hand: the free skills used sensibly, the basic attack for AP.
+func _choose_starter(fsm: BattleFSM, basic: String) -> String:
+	if hero_id == HEROES["aldric"]:
+		var b: BastionCombat = fsm.mech.hero
+		if fsm.player_ap >= 3 and b.atk_turns <= 0 and _can(fsm, "sk_aldric_bulwark"): return "sk_aldric_bulwark"
+		if not b.has("ARMOR_BREAK") and _can(fsm, "sk_aldric_rend"): return "sk_aldric_rend"
+		if _can(fsm, "sk_aldric_combo"): return "sk_aldric_combo"
+		if _can(fsm, "sk_aldric_pierce") and b.bleed_stacks(fsm) < 3: return "sk_aldric_pierce"
+		if b.has("ARMOR_BREAK") and _can(fsm, "sk_aldric_ram"): return "sk_aldric_ram"
+		return basic
+	if hero_id == HEROES["althea"]:
+		var w: WardenCombat = fsm.mech.hero as WardenCombat
+		if WardenCombat.hex_stacks(fsm) == 0 and _can(fsm, "sk_althea_spark"): return "sk_althea_spark"
+		if not w.has("MOONMARK") and _can(fsm, "sk_althea_moonmark"): return "sk_althea_moonmark"
+		if w.shield <= 0 and fsm.player_ap >= 3 and _can(fsm, "sk_althea_aegis"): return "sk_althea_aegis"
+		return "sk_althea_moonmark" if _can(fsm, "sk_althea_moonmark") else basic
+	var k: KarmaCombat = fsm.karma
+	if _can(fsm, "sk_karma_mark") and k.stacks == 0 and k.mark_turns == 0: return "sk_karma_mark"
+	return "sk_karma_chain" if _can(fsm, "sk_karma_chain") else basic
+
+
 func _choose(fsm: BattleFSM) -> String:
 	var basic: String = str(fsm.hero_data.get("basicAttackId", ""))
 	var ap: int = fsm.player_ap
+	if OS.get_environment("BUILD") == "starter": return _choose_starter(fsm, basic)
 	if hero_id == HEROES["aldric"]:
 		var b: BastionCombat = fsm.mech.hero
 		if ap >= 9 and _can(fsm, "sk_aldric_heaven"): return "sk_aldric_heaven"
@@ -79,6 +113,7 @@ func _fight(stage: Dictionary, node: Dictionary, sigma: float) -> Dictionary:
 	root.add_child(fsm)
 	fsm.start_expedition_node(hero_id, stage, node, RunEffects.build([], {}, "NONE"), {})
 	fsm.hero_data["skillIds"] = ({"aldric": ALDRIC_BUILD, "samurai": SAMURAI_BUILD, "althea": ALTHEA_BURST if OS.get_environment("ALTHEA") == "burst" else ALTHEA_BUILD}[HEROES.find_key(hero_id)] as Array).duplicate()
+	if OS.get_environment("BUILD") == "starter": fsm.hero_data["skillIds"] = _starter_build()
 	staggers = 0
 	var actions: int = 0
 	var turns: int = 0
@@ -202,6 +237,7 @@ func _initialize() -> void:
 		for part: String in args[7].split(",", false): hp_override[part.get_slice("=", 0)] = float(part.get_slice("=", 1))
 	dm = root.get_node("DataManager"); im = root.get_node("InventoryManager"); sm = root.get_node("SaveManager")
 	bal = JSON.parse_string(FileAccess.get_file_as_string("res://data/balance.json")) as Dictionary
+	if OS.get_environment("GEAR") != "": bal["gearLevels"] = Array(OS.get_environment("GEAR").split(",")).map(func(x: String) -> int: return int(x))
 	root.get_node("EventBus").connect("enemy_staggered", func(on: bool) -> void: if on: staggers += 1)
 	sm.save_path = "user://sim_combat_tmp.dat"
 	sm.reset_save()
@@ -285,18 +321,21 @@ func _pass(fights: int, sigma: float, only: PackedStringArray, mode: String, hp_
 				if not pool.has(alone): continue
 				pool = [alone]
 				node["enemyId"] = alone
-			var aim: Dictionary = aims[rk] as Dictionary
+			var aim: Dictionary = (aims[rk] as Dictionary).duplicate()
+			if OS.get_environment("AIMS") != "":   # actions a stage: "normal,elite,final,boss;..." one group for each stage of the campaign, the last one repeats
+				var per_stage: PackedStringArray = OS.get_environment("AIMS").split(";")
+				aim["actions"] = float(per_stage[mini(idx, per_stage.size() - 1)].split(",")[["NORMAL", "ELITE", "FINAL", "BOSS"].find(rk)])
 			if not rank_filter.is_empty() and str(dm.get_enemy(str(pool[0])).get("rank", "")) != rank_filter: continue
 			var hk: String = "%s|%s" % [key, rk]
 			var hs: float = float(hp_scale.get(hk, node.get("hpScale", node.get("statScale", 1.0))))
 			if hp_override.has(rk): hs = float(hp_override[rk])   # experiments: "NORMAL=6.6,ELITE=3.8" as the 8th argument
 			var atk_scale: float = float(node.get("atkScale", node.get("statScale", 1.0)))
 			var solving: bool = mode == "solve" or mode == "refine"
-			if mode == "solve" or mode == "fixed":
+			if mode == "solve" or mode == "fixed" or OS.get_environment("SOLVEATK") == "1":   # SOLVEATK=1: refine also fits atkScale to GEAR
 				var sc: Array[float] = []
 				for pid: Variant in pool: sc.append(_solve_atk(dm.get_enemy(str(pid)), hero, float(aim["hits"])))
 				atk_scale = snappedf(sc.reduce(func(a: float, b: float) -> float: return a + b, 0.0) / float(sc.size()), 0.01)
-			var rounds: int = 3 if mode == "refine" else ((2 if hp_scale.has(hk) else 6) if mode == "solve" else 1)
+			var rounds: int = maxi(3, int(OS.get_environment("ROUNDS"))) if mode == "refine" else ((2 if hp_scale.has(hk) else 6) if mode == "solve" else 1)
 			if mode == "fixed": hs = float(hp_scale.get(hk, hs))
 			var m: Dictionary = {}
 			var prev_hp: float = 0.0

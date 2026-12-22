@@ -3,6 +3,9 @@
 Cập nhật: 2026-12-23. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đến 15.7, 16.1, 16.2 đang làm). Việc phát hành chi tiết nằm ở
 `docs/release_checklist_android.md`. Ở đây chỉ gom những việc còn dở, theo thứ tự nên làm.
 
+**Độ khó các ải đầu (Task 20.14, 2026-12-23): đã vào game.** Máu, đòn đánh và lớp khiên của địch ở 1-1 đến 2-5 tính lại cho người mới chỉ có 3 chiêu. Việc còn lại:
+- [ ] Bạn chơi thử từ đầu trên Pixel 3 xem cảm giác đã ổn chưa (mới đo bằng bot).
+
 **VIỆC CÒN PHẢI LÀM: đổi nền trận (Đợt 3 của màn chơi chính, ghi 2026-12-23).** Hiện cả 20 màn dùng chung một nền `bg_battle.png`.
 - [ ] Bạn gửi 6 ảnh, mỗi chương một nền thường và một nền boss: `bg_ch1.png`, `bg_ch1_boss.png` (nhà thờ đổ nát), `bg_ch2.png`, `bg_ch2_boss.png` (đầm lầy ám khí), `bg_ch3.png`, `bg_ch3_boss.png` (cõi sương mù). Mô tả cho AI vẽ: `art_src/asset_prompt/BACKGROUND_PROMPT.md`. Gửi từng ảnh một cũng được.
 - [ ] Chỉnh từng ảnh về lưới pixel và bảng màu của game, gửi bạn duyệt từng cái.
