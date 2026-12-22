@@ -24,6 +24,7 @@ var _mark: Node2D
 var _brittle: Node2D
 var _body_fire: CPUParticles2D   # embers rising off the hero while Bất Diệt Hỏa Thân lasts (when its pixel fire is not rendered)
 var _body: BodyFire              # Bất Diệt Hỏa Thân's pixel fire on his shoulders and back while it lasts, and the burn a parry sets off
+var _head: OniHead               # the oni head he wears while it lasts
 var _t: float = 0.0
 
 
@@ -44,6 +45,11 @@ static func attach(scene: Node, fsm_in: BattleFSM) -> void:
 	node.visible = fsm_in.karma != null
 	if fsm_in.karma != null:
 		node._on_changed.call_deferred(fsm_in.karma.snapshot())
+
+
+## The cast has reached its roar: the head changes now, a moment before the buff is counted.
+func form_now() -> void:
+	if _head != null and hero != null: _head.set_on(hero, true, true)
 
 
 func last_blast() -> int:
@@ -96,6 +102,8 @@ func _build() -> void:
 	_body_fire.scale_amount_max = 1.6
 	_body_fire.color_ramp = _ramp([Color(1.0, 0.9, 0.5, 1.0), Color(1.0, 0.5, 0.12, 0.9), Color(0.5, 0.08, 0.05, 0.0)])
 	add_child(_body_fire)
+	_head = OniHead.new()
+	add_child(_head)
 	_body = BodyFire.new()
 	add_child(_body)
 	_mark = _glyph(Color(1.0, 0.84, 0.36), true) if not FxFlip.available("mark64_glyph") else Node2D.new()
@@ -166,6 +174,7 @@ func _on_changed(s: Dictionary) -> void:
 	var pix: bool = FxLayers.dropped("vfx_karma_body", "embers") and BodyFire.available()
 	_body_fire.emitting = burning and not pix
 	_body.set_burning(burning and pix)
+	_head.set_on(hero, burning, not _prev.is_empty())
 	_mark.visible = int(s["mark_turns"]) > 0
 	if bool(s.get("extra_ready", false)) and not bool(_prev.get("extra_ready", false)):
 		_extra_turn()

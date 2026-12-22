@@ -55,7 +55,7 @@ func _initialize() -> void:
 	await process_frame
 	sm = root.get_node("SaveManager")
 	sm.save_path = "user://althea_shot_%s.dat" % args[1]
-	for s: String in ["xult", "xkill", "s10", "s11", "s12", "s12b", "s06", "s07", "s08", "s09", "s01", "s02", "s03", "s04", "s05", "attack", "guard", "die", "select", "battle", "rend", "pierce", "slam", "ram", "combo", "quake", "bulwark", "ironwall", "warcry", "collapse", "triple", "heaven", "ult"]:
+	for s: String in ["idle", "hurt", "xult", "xkill", "s10", "s11", "s12", "s12b", "s06", "s07", "s08", "s09", "s01", "s02", "s03", "s04", "s05", "attack", "guard", "die", "select", "battle", "rend", "pierce", "slam", "ram", "combo", "quake", "bulwark", "ironwall", "warcry", "collapse", "triple", "heaven", "ult"]:
 		if not only.is_empty() and not only.has(s): continue
 		var dir: String = out + "/" + s
 		if out != "-": DirAccess.make_dir_recursive_absolute(dir)
@@ -98,6 +98,15 @@ func _sc_select(dir: String) -> void:
 	home.call("switch_tab", "HOME")
 	f = await _frames(dir, 50, f)
 	_snap(dir + "/home_aldric.png")
+
+
+func _sc_idle(dir: String) -> void:
+	await _fight(dir, [])
+	await _frames(dir, 80, 100)
+
+
+func _sc_hurt(dir: String) -> void:
+	await _fight(dir, [["SKIP", "atk_gargoyle_thrust", ["NONE"]]])
 
 
 func _sc_attack(dir: String) -> void:

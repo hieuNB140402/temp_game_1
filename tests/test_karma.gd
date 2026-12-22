@@ -298,7 +298,7 @@ func _initialize() -> void:
 	for sid: String in ["sk_karma_chain", "sk_karma_rush", "sk_karma_guard", "sk_karma_step"]:
 		var sk: Dictionary = dm.call("get_skill", sid) as Dictionary
 		var clip: String = str(sk.get("windupAnim", sk.get("anim", "")))
-		chk("%s plays an own rig clip (%s) and an own VFX" % [sid, clip], rig.has(clip) and clip.begins_with("skill_") and KarmaVfx.has_vfx(str(sk.get("vfxId", ""))))
+		chk("%s plays an own rig clip (%s) and an own VFX" % [sid, clip], rig.has(clip) and clip.begins_with("skill_") and (KarmaVfx.has_vfx(str(sk.get("vfxId", ""))) or not FxLayers.layers(str(sk.get("vfxId", ""))).is_empty()))
 	var guard_clip: Dictionary = rig["skill_guard"] as Dictionary
 	var guard_ms: int = int((dm.call("get_skill", "sk_karma_guard") as Dictionary)["windupMs"])
 	chk("Purgatory Guard's clip is as long as its action (850 ms + windupMs - 600)", absf(float(guard_clip["duration"]) * 1000.0 - float(guard_ms + 250)) < 1.0)
@@ -317,12 +317,15 @@ func _initialize() -> void:
 		var sk2: Dictionary = dm.call("get_skill", sid2) as Dictionary
 		var clip2: String = str(sk2.get("anim", ""))
 		var motion2: String = str(sk2.get("motion", ""))
-		chk("%s has its own rig clip (%s) and effect, and its motion is known" % [sid2, clip2], rig2.has(clip2) and KarmaVfx.has_vfx(str(sk2.get("vfxId", ""))) and ["", "stay", "lunge", "pierce", "shadow_step", "leap"].has(motion2))
+		chk("%s has its own rig clip (%s) and effect, and its motion is known" % [sid2, clip2], rig2.has(clip2) and (KarmaVfx.has_vfx(str(sk2.get("vfxId", ""))) or not FxLayers.layers(str(sk2.get("vfxId", ""))).is_empty()) and ["", "march", "stay", "pierce", "shadow_step", "leap"].has(motion2))
 		# the action is 0.85 s plus how much later than 340 ms the blow lands (SkillEffects.timeline_extra_ms); a clip on the spot or a leap lasts its stayMs
 		var dur2: float = float((rig2[clip2] as Dictionary)["duration"])
 		var act2: float = 0.85 + maxf(0.0, float(int(sk2.get("impactMs", 340)) - 340)) / 1000.0
 		var fits2: bool = dur2 <= float(sk2.get("stayMs", 850)) / 1000.0 + 0.005 if ["stay", "leap"].has(motion2) else dur2 <= act2 + 0.005
-		chk("%s: its clip fits its action (0.85 s + the blow's delay, or its stayMs on the spot)" % sid2, fits2)
+		if motion2 == "march":   # SkillMotion._march plays the whole road by itself: the clip is as long as the road, ends at home, and he is back before the enemy's wind-up (0.45 s after the action) is over
+			var road2: Array = sk2.get("march", []) as Array
+			fits2 = road2.size() > 1 and absf(float((road2[-1] as Array)[0]) - dur2) < 0.02 and is_zero_approx(float((road2[-1] as Array)[1])) and dur2 <= act2 + 0.45
+		chk("%s: its clip fits its action (0.85 s + the blow's delay, its stayMs on the spot, or its road)" % sid2, fits2)
 	var body2: Dictionary = dm.call("get_skill", "sk_karma_body") as Dictionary
 	chk("Undying Flame Body: its clip is as long as its action (850 ms + windupMs - 600)", absf(float((rig2["skill_body"] as Dictionary)["duration"]) * 1000.0 - float(int(body2["windupMs"]) + 250)) < 1.0 and KarmaVfx.has_vfx(str(body2["vfxId"])))
 	var exe: Dictionary = dm.call("get_skill", "sk_hellfire_execute") as Dictionary
@@ -331,7 +334,7 @@ func _initialize() -> void:
 	var layer_fx: Array[String] = []
 	for vid: String in ["vfx_karma_wave", "vfx_karma_rush", "vfx_karma_pyre", "vfx_karma_riposte", "vfx_karma_step", "vfx_karma_absorb", "vfx_karma_guard", "vfx_karma_body", "vfx_karma_mark", "vfx_karma_sever", "vfx_karma_realm", "vfx_execute"]:
 		for l: Variant in FxLayers.layers(vid):
-			layer_fx.append(str((l as Dictionary)["fx"]))
+			if (l as Dictionary).has("fx"): layer_fx.append(str((l as Dictionary)["fx"]))   # a beat (the oni head) has no sheet
 	chk("every pixelfx layer of the twelve skills has its rendered frames (and a pivot)", layer_fx.size() >= 60 and layer_fx.all(func(f: String) -> bool: return FxFlip.available(f) and FxFlip.frames(f) != null and FxFlip.frames(f).get_frame_count("default") >= 1))
 	chk("the pixelfx layers replace the procedural parts they list, others stay", FxLayers.dropped("vfx_karma_realm", "rift") and FxLayers.dropped("vfx_karma_wave", "kite") and FxLayers.dropped("vfx_karma_mark", "sigil") and FxLayers.dropped("vfx_karma_absorb", "drink") and FxLayers.dropped("vfx_karma_sever", "line") and FxLayers.dropped("vfx_karma_step", "smoke") and FxLayers.dropped("vfx_karma_guard", "sparks") and FxLayers.dropped("vfx_karma_body", "embers") and FxLayers.dropped("vfx_execute", "cut") and not FxLayers.dropped("vfx_karma_sever", "nothing") and not FxLayers.dropped("vfx_karma_pyre", "pillars"))
 	chk("a missing effect is not available (the procedural effect would stay)", not FxFlip.available("no_such_effect") and FxFlip.frames("no_such_effect") == null)
@@ -343,6 +346,30 @@ func _initialize() -> void:
 	fsm.karma.body_turns = 2
 	var refl: int = fsm.karma.on_parry(fsm)
 	chk("a parry under Undying Flame Body reflects fire and announces it with the damage", refl > 0 and reflects.size() == 1 and int(reflects[0]) == refl)
+
+	# --- the oni head of Undying Flame Body
+	var act: UnitActor = (load("res://scenes/battle/UnitActor.tscn") as PackedScene).instantiate() as UnitActor if ResourceLoader.exists("res://scenes/battle/UnitActor.tscn") else UnitActor.new()
+	root.add_child(act)
+	act.setup_unit("hero_hellfire_samurai", true)
+	var oni_rig: CutoutRig = act.rig_view().rig
+	var own: Texture2D = oni_rig.sprite("head").texture
+	var shade: String = "res://assets/sprites/vfx/hero_samurai/dodge_shade"
+	chk("the oni head is exactly the size of his own", (load(OniHead.PICTURE) as Texture2D).get_size() == own.get_size())
+	chk("its fire sheets are there", BodyFire.layers_of("head").size() == 1 and BodyFire.layers_of("head_in").size() == 1 and BodyFire.layers_of("head_out").size() == 1)
+	var oni := OniHead.new()
+	root.add_child(oni)
+	oni.set_on(act, false, false)
+	chk("without the buff he wears his own head", oni_rig.sprite("head").texture == own and oni_rig.sprite("ponytail").visible and OniHead.sheet(act, shade) == shade)
+	oni.set_on(act, true, false)
+	chk("under Undying Flame Body he wears the oni head, no ponytail, the fire on it", oni_rig.sprite("head").texture.resource_path == OniHead.PICTURE and not oni_rig.sprite("ponytail").visible and oni._fire.size() == 1)
+	act.set_pose("skill_chain")
+	await process_frame
+	chk("a skill keeps it, and the sheets of his picture have it too", oni_rig.sprite("head").texture.resource_path == OniHead.PICTURE and OniHead.sheet(act, shade) == shade + "_oni")
+	oni.set_on(act, false, false)
+	await process_frame
+	chk("when it ends his own head is back and the fire is gone", oni_rig.sprite("head").texture == own and oni_rig.sprite("ponytail").visible and OniHead.sheet(act, shade) == shade and oni_rig.joint("head").find_children("*", "AnimatedSprite2D", false, false).is_empty())
+	oni.queue_free(); act.queue_free()
+	await process_frame
 
 	print("KARMATEST pass=%d fail=%d" % [ok, bad])
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://test_save_tmp.dat"))

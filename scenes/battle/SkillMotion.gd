@@ -12,12 +12,12 @@ static func play(actor: UnitActor, enemy: UnitActor, skill: Dictionary, stay_beh
 	KarmaVfxEx.start(actor, enemy, skill)   # the second half of the kit is timed from here (no-op for other skills)
 	match str(skill.get("motion", "")):
 		"stay": _stay(actor, str(skill.get("anim", "strike")), float(skill.get("stayMs", 850)) / 1000.0)
-		"lunge": _lunge(actor, enemy, skill)
 		"pierce": _pierce(actor, enemy, skill)
 		"shadow_step": _shadow_step(actor, enemy, skill, stay_behind)
 		"execute": _execute(actor, enemy, skill)
 		"leap": _leap(actor, enemy, skill)
 		"assault": _assault(actor, enemy, skill)
+		"march": _march(actor, enemy, skill)
 		_: actor.play_attack_dash(enemy.position.x, false, str(skill.get("anim", "strike")))
 
 
@@ -57,7 +57,7 @@ static func _leap(actor: UnitActor, enemy: UnitActor, skill: Dictionary) -> void
 
 
 ## Where the leap has him at t (s from the action start): up and forward easing into the top, a slow drift while he hangs, the drop falling
-## faster to the landing, held, then the slide home on the ground.
+## faster to the landing, held, then home at an even pace (the clip leaps).
 static func leap_at(t: float, a: Dictionary, home: Vector2, land: Vector2) -> Vector2:
 	var t0: float = float(a.get("lift", 0.38))
 	var t1: float = float(a.get("apex", 0.64))
@@ -79,7 +79,7 @@ static func leap_at(t: float, a: Dictionary, home: Vector2, land: Vector2) -> Ve
 		return hung.lerp(land, d * d)
 	if t < t4:
 		return land
-	return Vector2(lerpf(land.x, home.x, smoothstep(0.0, 1.0, (t - t4) / (t5 - t4))), home.y)
+	return Vector2(lerpf(land.x, home.x, (t - t4) / (t5 - t4)), home.y)
 
 
 ## Plays the skill's clip on the spot (wave, pyre, absorb, mark, realm): no dash, the clip is the whole action (0.85 s, or the skill's "stayMs") and ends back at the idle pose.
@@ -89,29 +89,6 @@ static func _stay(actor: UnitActor, clip: String, secs: float = 0.85) -> void:
 	actor.adopt_action_tween(tw)
 	tw.tween_interval(secs)
 	tw.tween_callback(actor.return_to_home.bind(0.05))
-
-
-## Sink low with the katana drawn down behind him (the clip), spring to the enemy and stop in front of him as the cut rises (Nghịch Lân Phản Trảm); slide home afterwards.
-## From the skill: "coilMs" (how long he stays coiled, default 160), "impactMs" (he lands 40 ms before the blow), "finishMs" (the held finish, default 260),
-## "dashGhost" (the pixel rigs: flat afterimages dropped along the spring, DashTrail) and "stopPx" (how far in front of the enemy he stops, default 130).
-static func _lunge(actor: UnitActor, enemy: UnitActor, skill: Dictionary) -> void:
-	actor.set_pose(str(skill.get("anim", "strike")))
-	var coil: float = float(skill.get("coilMs", 160)) / 1000.0
-	var travel: float = maxf(0.06, float(skill.get("impactMs", 340)) / 1000.0 - 0.04 - coil)
-	var to_x: float = enemy.position.x - float(skill.get("stopPx", 130))
-	var tw: Tween = actor.create_tween()
-	actor.adopt_action_tween(tw)
-	tw.tween_interval(coil)
-	if skill.has("dashGhost"):
-		tw.tween_callback(actor.set.bind("z_index", 1))   # drawn in front of the enemy while the blade is across it
-		var trail := DashTrail.new(actor, skill, enemy, to_x)
-		tw.tween_method(trail.move, actor.position.x, to_x, travel).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
-	else:
-		tw.tween_callback(actor.spawn_afterimage_trail.bind(4, 0.022, Color(1.0, 0.42, 0.12, 0.6)))
-		tw.tween_property(actor, "position:x", to_x, travel).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
-	tw.tween_interval(float(skill.get("finishMs", 260)) / 1000.0)
-	tw.tween_callback(actor.set.bind("z_index", 0))
-	tw.tween_callback(actor.return_to_home.bind(0.3))
 
 
 ## A long combination on the spot (motion "assault", Aldric's Phán Quyết Thành Lũy): the clip plays from the start; at "assault".at (s)
@@ -171,13 +148,13 @@ static func _pierce(actor: UnitActor, enemy: UnitActor, skill: Dictionary) -> vo
 		tw.tween_callback(actor.spawn_afterimage_trail.bind(5, 0.022, Color(1.0, 0.42, 0.12, 0.72)))
 		tw.tween_property(actor, "position:x", to_x, travel).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
 	tw.tween_interval(float(pc.get("hold", 0.22)))
-	tw.tween_callback(actor.set.bind("z_index", 0))
-	tw.tween_callback(actor.return_to_home.bind(0.3))
+	if pc.has("blink"): HeroStateFx.blink_home(actor, tw, float(pc["blink"]), at + travel + float(pc.get("hold", 0.22))); return
+	tw.tween_callback(func() -> void: actor.z_index = 0; actor.return_to_home(0.3))
 
 
 ## Crouch, sink into the shadow, climb out of it behind the enemy facing it (the sprite is flipped), stab; back into the shadow and out of it at home.
 ## Times from the skill's "shadowStep" (s from the action start: vanish, appear, leave, home; secs = one dissolve, lead = the shadow opens that long
-## before he goes into it or comes out of it) and "behindPx"; StepFx draws the shadow and the dissolve (the old smoke when its sheets are not there).
+## before he goes into it or comes out of it; homeAnim, homeSecs = the clip he sheathes with at home) and "behindPx"; StepFx draws the shadow and the dissolve (the old smoke when its sheets are not there).
 ## stay_behind: the enemy answers at once (EnemyMoves reaction), so he stays there and sheathes; shadow_home takes him back when it is over.
 static func _shadow_step(actor: UnitActor, enemy: UnitActor, skill: Dictionary, stay_behind: bool = false) -> void:
 	actor.set_pose(str(skill.get("anim", "strike")))
@@ -206,7 +183,7 @@ static func _shadow_step(actor: UnitActor, enemy: UnitActor, skill: Dictionary, 
 		var leave: float = float(st.get("leave", 0.56))
 		ev.append([leave, _shadow_at.bind(actor, Vector2(to_x + off, y), st)])
 		ev.append([leave, _go.bind(actor, true, secs, st)])
-		ev.append([leave + secs, _arrive.bind(actor, home_x, face)])
+		ev.append([leave + secs, _arrive.bind(actor, home_x, face, str(st.get("homeAnim", "idle")))]); ev.append([leave + secs + float(st.get("homeSecs", 0.05)), actor.set_pose.bind("idle")])
 		ev.append([float(st.get("home", 0.66)) - lead, _shadow_at.bind(actor, Vector2(home_x + off, y), st)])
 		ev.append([float(st.get("home", 0.66)), _go.bind(actor, false, secs, st)])
 	ev.sort_custom(func(a: Array, b: Array) -> bool: return float(a[0]) < float(b[0]))
@@ -241,12 +218,12 @@ static func shadow_home(actor: UnitActor) -> void:
 	tw.tween_callback(_go.bind(actor, false, secs, st))
 
 
-static func _arrive(actor: UnitActor, x: float, face: float) -> void:
+static func _arrive(actor: UnitActor, x: float, face: float, pose: String = "idle") -> void:
 	actor.visual_root.modulate.a = 0.0
 	actor.position.x = x
 	actor.visual_root.scale.x = face
 	actor.z_index = 0
-	actor.set_pose("idle")
+	actor.set_pose(pose)
 
 
 static func _shadow_at(actor: UnitActor, ground: Vector2, st: Dictionary) -> void:
@@ -273,3 +250,27 @@ static func _smoke(actor: UnitActor, at: Vector2) -> void:
 	KarmaVfx.burst(fx, Vector2(0, -90), 28, Vector2(40.0, 190.0), 0.8, Vector2(5.0, 10.0), [Color(0.62, 0.1, 0.1), Color(0.3, 0.05, 0.07), Color(0.08, 0.02, 0.03, 0.0)], Vector2.UP, 150.0, Vector2(0.0, -30.0), Vector2(24.0, 70.0), 0.85)
 	KarmaVfx.burst(fx, Vector2(0, -90), 12, Vector2(80.0, 260.0), 0.7, Vector2(3.0, 5.0), [Color(1.0, 0.7, 0.3), Color(1.0, 0.3, 0.1), Color(0.3, 0.03, 0.03, 0.0)], Vector2.UP, 150.0, Vector2(0.0, 40.0), Vector2(20.0, 60.0), 0.9)
 	VfxKit.flare(fx, Vector2(0, -90), Color(0.9, 0.25, 0.2), 120.0, 0.24)
+
+
+## He walks there on his own feet (Aldric's Iron Cut): the clip plants the feet, "march" [[s, share of the way], ...] carries the body to
+## stopPx in front of the enemy and back home, so a planted foot stays where it is. No afterimages. "push" moves the enemy.
+static func _march(actor: UnitActor, enemy: UnitActor, skill: Dictionary) -> void:
+	var road: Array = skill.get("march", []) as Array
+	if road.is_empty(): return
+	actor.set_pose(str(skill.get("anim", "strike")))
+	actor.z_index = 1; HeroStateFx.push_enemy(enemy, skill)   # over the enemy while the blade is across it
+	var from: float = actor.position.x
+	var way: float = enemy.position.x - float(skill.get("stopPx", 200)) - from; var trail := DashTrail.new(actor, skill, enemy, from + way)   # "dashGhost": the samurai runs out of his own afterimages
+	var tw: Tween = actor.create_tween()
+	actor.adopt_action_tween(tw)
+	tw.tween_method(func(t: float) -> void: trail.move(from + way * _along(road, t)), 0.0, float((road[-1] as Array)[0]), float((road[-1] as Array)[0]))
+	tw.tween_callback(func() -> void: actor.set_pose("idle"); actor.z_index = 0)
+
+
+static func _along(road: Array, t: float) -> float:
+	for i: int in range(1, road.size()):
+		var b: Array = road[i] as Array
+		if t <= float(b[0]):
+			var a: Array = road[i - 1] as Array
+			return lerpf(float(a[1]), float(b[1]), clampf((t - float(a[0])) / maxf(0.0001, float(b[0]) - float(a[0])), 0.0, 1.0))
+	return float((road[-1] as Array)[1])

@@ -5,7 +5,7 @@
    "frame": {
     "x": 0,
     "y": 0,
-    "w": 93,
+    "w": 91,
     "h": 123
    },
    "duration": 33
@@ -13,9 +13,9 @@
   {
    "filename": "realm64_cleft_low 1",
    "frame": {
-    "x": 93,
+    "x": 91,
     "y": 0,
-    "w": 93,
+    "w": 91,
     "h": 123
    },
    "duration": 33
@@ -23,9 +23,9 @@
   {
    "filename": "realm64_cleft_low 2",
    "frame": {
-    "x": 186,
+    "x": 182,
     "y": 0,
-    "w": 93,
+    "w": 91,
     "h": 123
    },
    "duration": 33
@@ -33,9 +33,9 @@
   {
    "filename": "realm64_cleft_low 3",
    "frame": {
-    "x": 279,
+    "x": 273,
     "y": 0,
-    "w": 93,
+    "w": 91,
     "h": 123
    },
    "duration": 33
@@ -43,9 +43,9 @@
   {
    "filename": "realm64_cleft_low 4",
    "frame": {
-    "x": 372,
+    "x": 364,
     "y": 0,
-    "w": 93,
+    "w": 91,
     "h": 123
    },
    "duration": 33
@@ -53,9 +53,9 @@
   {
    "filename": "realm64_cleft_low 5",
    "frame": {
-    "x": 465,
+    "x": 455,
     "y": 0,
-    "w": 93,
+    "w": 91,
     "h": 123
    },
    "duration": 33
@@ -63,9 +63,9 @@
   {
    "filename": "realm64_cleft_low 6",
    "frame": {
-    "x": 558,
+    "x": 546,
     "y": 0,
-    "w": 93,
+    "w": 91,
     "h": 123
    },
    "duration": 33
@@ -73,9 +73,9 @@
   {
    "filename": "realm64_cleft_low 7",
    "frame": {
-    "x": 651,
+    "x": 637,
     "y": 0,
-    "w": 93,
+    "w": 91,
     "h": 123
    },
    "duration": 33
@@ -83,9 +83,9 @@
   {
    "filename": "realm64_cleft_low 8",
    "frame": {
-    "x": 744,
+    "x": 728,
     "y": 0,
-    "w": 93,
+    "w": 91,
     "h": 123
    },
    "duration": 33
@@ -93,9 +93,9 @@
   {
    "filename": "realm64_cleft_low 9",
    "frame": {
-    "x": 837,
+    "x": 819,
     "y": 0,
-    "w": 93,
+    "w": 91,
     "h": 123
    },
    "duration": 33
@@ -103,9 +103,9 @@
   {
    "filename": "realm64_cleft_low 10",
    "frame": {
-    "x": 930,
+    "x": 910,
     "y": 0,
-    "w": 93,
+    "w": 91,
     "h": 123
    },
    "duration": 33
@@ -113,9 +113,9 @@
   {
    "filename": "realm64_cleft_low 11",
    "frame": {
-    "x": 1023,
+    "x": 1001,
     "y": 0,
-    "w": 93,
+    "w": 91,
     "h": 123
    },
    "duration": 33
@@ -123,9 +123,9 @@
   {
    "filename": "realm64_cleft_low 12",
    "frame": {
-    "x": 1116,
+    "x": 1092,
     "y": 0,
-    "w": 93,
+    "w": 91,
     "h": 123
    },
    "duration": 33
@@ -133,9 +133,9 @@
   {
    "filename": "realm64_cleft_low 13",
    "frame": {
-    "x": 1209,
+    "x": 1183,
     "y": 0,
-    "w": 93,
+    "w": 91,
     "h": 123
    },
    "duration": 33
@@ -143,9 +143,9 @@
   {
    "filename": "realm64_cleft_low 14",
    "frame": {
-    "x": 1302,
+    "x": 1274,
     "y": 0,
-    "w": 93,
+    "w": 91,
     "h": 123
    },
    "duration": 33
@@ -153,9 +153,9 @@
   {
    "filename": "realm64_cleft_low 15",
    "frame": {
-    "x": 1395,
+    "x": 1365,
     "y": 0,
-    "w": 93,
+    "w": 91,
     "h": 123
    },
    "duration": 33
@@ -163,9 +163,9 @@
   {
    "filename": "realm64_cleft_low 16",
    "frame": {
-    "x": 1488,
+    "x": 1456,
     "y": 0,
-    "w": 93,
+    "w": 91,
     "h": 123
    },
    "duration": 33
@@ -175,11 +175,11 @@
   "app": "art_src/hero_samurai64/fx",
   "image": "sheet.png",
   "size": {
-   "w": 1581,
+   "w": 1547,
    "h": 123
   },
   "pivot": [
-   79,
+   78,
    117
   ],
   "loop": false

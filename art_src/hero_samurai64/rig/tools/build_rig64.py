@@ -14,7 +14,7 @@ Poses are in art px and degrees (y down, positive rotation clockwise, he faces r
   "feet": {"r": (dx, dy), "l": (dx, dy)} ankle offsets; the legs are solved with two-bone IK, the feet kept flat
   "root": (dx, dy) the whole body
 """
-import json
+import shutil, json
 import math
 import os
 import sys
@@ -142,6 +142,15 @@ def solve(pose, prev):
         chain(v, w, th, sh, ANKLE[side], tgt, prev)
         w = fk(v, root)
         v[ft][2] += -(wang(w, sh) - wang(W0, sh))
+        if side in pose.get("knee", {}):   # this leg gives way: (share, thigh, shin, foot), the two bones' world directions (90 down, 180 back) and the foot's turn
+            u, d1, d2, fr = pose["knee"][side]
+            w, dirs = fk(v, root), []
+            for a, b, d in ((PIV[th], PIV[sh], d1), (PIV[sh], ANKLE[side], d2)):
+                dirs.append(d - math.degrees(math.atan2(*(b - a)[::-1])))
+            t1, t2 = dirs[0] - wang(w, PAR[th]), dirs[1] - dirs[0]
+            v[th][2] += (near(t1, v[th][2]) - v[th][2]) * u
+            v[sh][2] += (near(t2, v[sh][2]) - v[sh][2]) * u
+            v[ft][2] += (near(fr - dirs[1], v[ft][2]) - v[ft][2]) * u
     w = fk(v, root)
     body = root + np.array(v["pelvis"][:2])
     if "kat" in pose:   # drawn: the grip at the hand target, the blade at its angle
@@ -222,6 +231,7 @@ def cut(pelvis, torso, hand, kat, hair=0.0, two=False, head=None, feet=None, roo
 def anims():
     A = {}
     A["idle"] = {"duration": 2.0, "loop": True, "tracks": [
+        {"part": "blade", "keys": [[0.0, 0, 0, 0, 0.0, 0.0, "l"], [2.0, 0, 0, 0, 0.0, 0.0, "l"]]},      # in the scabbard: it showed under it in mid breath
         {"part": "torso", "wave": {"dy": 0.5 * G, "rot": -0.8, "phase": 0.0}},
         {"part": "head", "wave": {"rot": 1.5, "dy": 0.25 * G, "phase": 0.08}},
         {"part": "ponytail", "wave": {"rot": 6.0, "phase": 0.18}},
@@ -335,7 +345,7 @@ def anims():
                           (0.95, {"pelvis": (-1, 7, 0), "torso": (0, 0, 22), "head": (0, 0, 18), "ponytail": (0, 0, 18), "upper_arm_r": (0, 0, 30),
                                   "forearm_r": (0, 0, 20)}, "s")], 0.95, ramp="fire",
                          fx={"heat": [[0, 1], [0.3, 0.9], [0.95, 0.0, "l"]], "flame": [[0, 0.5], [0.3, 0.3], [0.55, 0]]})
-    for n in ["skill_brand", "skill_grudge", "skill_oath", "skill_ward", "skill_eruption", "skill_guard", "skill_step", "skill_pyre",
+    for n in ["skill_guard", "skill_step", "skill_pyre",
               "skill_absorb", "skill_riposte", "skill_body", "skill_mark", "skill_sever", "skill_realm"]:
         A[n] = A["skill_chain"]
     A["skill_execute"] = A["counter"]
@@ -343,9 +353,74 @@ def anims():
     # RIG_EXTRA_CLIPS (paths joined by os.pathsep) adds work in progress, which replaces an approved file of the same name. Each file runs
     # with this module's helpers and anims()'s locals (A, clip, cut, merge, READY, HID, REST, BLADE_Z, crouch, wide, low, lunge...); it sets
     # A["skill_x"] and may append to SMEARS / QI.
+    for n in ("telegraph", "hurt", "parry_dodge", "defeated"):      # the katana stays in the scabbard: its blade must not show under it
+        if not any(t["part"] == "blade" for t in A[n]["tracks"]):
+            A[n]["tracks"].append({"part": "blade", "keys": [[0.0, 0, 0, 0, 0.0, 0.0, "l"], [A[n]["duration"], 0, 0, 0, 0.0, 0.0, "l"]]})
     for f in clip_files():
         exec(compile(f.read_text(encoding="utf-8"), str(f), "exec"), {**globals(), **locals()})
+    for n in ("skill_chain", "skill_wave", "skill_rush"):      # replaced by clips/chain.py, wave.py, rush.py (2026-12-22)
+        del A[n]
     return A
+
+
+TOL = (0.03, 0.03, 0.04, 0.002, 0.002)      # rig px, rig px, degrees, scales
+
+
+def thin(keys):
+    """Drop the keys of a baked track that a straight line between their neighbours gives back within TOL."""
+    if len(keys) < 3 or any(k[6:] != ["l"] for k in keys):
+        return keys
+    out, i = [keys[0]], 0
+    while i < len(keys) - 1:
+        j = i + 1
+        while j + 1 < len(keys):
+            a, b = keys[i], keys[j + 1]
+            span = b[0] - a[0]
+            if abs(b[3] - a[3]) > 90 or any(abs(a[c + 1] + (b[c + 1] - a[c + 1]) * (k[0] - a[0]) / span - k[c + 1]) > TOL[c] for k in keys[i + 1:j + 1] for c in range(5)):
+                break
+            j += 1
+        out.append(keys[j])
+        i = j
+    return out
+
+
+def smooth_at(keys, t):
+    """The value of a channel [(t, value), ...] at t, eased between its keys (the baked clips' channels)."""
+    for (a, va), (b, vb) in zip(keys, keys[1:]):
+        if t <= b:
+            u = max(0.0, (t - a) / (b - a))
+            return va + (vb - va) * u * u * (3 - 2 * u)
+    return keys[-1][1]
+
+
+def quick_at(keys, t, lin=False):
+    """Like smooth_at, but keys closer than 0.045 s (a cut) run straight."""
+    if t <= keys[0][0]:
+        return keys[0][1]
+    for (a, va), (b, vb) in zip(keys, keys[1:]):
+        if t <= b:
+            u = (t - a) / (b - a)
+            return va + (vb - va) * (u if lin or b - a < 0.045 else u * u * (3 - 2 * u))
+    return keys[-1][1]
+
+
+def road(cfg, t):
+    """(share of the way, the moment of the way there it shows): a march clip runs in with cfg["go"] and home between BACK0 and BACK1 on the same steps in reverse."""
+    f = t if t <= cfg["BACK0"] else max(0.0, cfg["GO1"] * (1 - (t - cfg["BACK0"]) / (cfg["BACK1"] - cfg["BACK0"])))
+    return quick_at(cfg["go"], f, True), f
+
+
+def road_foot(cfg, side, t):
+    """The ankle's place from its rest: planted on the stones by cfg["feet"][side] = [(from, to, x), ...], lifted between."""
+    w, f = road(cfg, t)
+    b, pl = w * cfg["WAY"] + ANKLE[side][0], cfg["feet"][side]
+    for i, (a, z, x) in enumerate(pl):
+        if a <= f <= z:
+            return x - b, 0.0
+        if i + 1 < len(pl) and z < f < pl[i + 1][0]:
+            u = (f - z) / (pl[i + 1][0] - z)
+            return x + (pl[i + 1][2] - x) * u * u * (3 - 2 * u) - b, -5.5 * math.sin(math.pi * u)
+    return pl[-1][2] - b, 0.0
 
 
 def clip_files():
@@ -355,9 +430,8 @@ def clip_files():
 
 
 # ---------------------------------------------------------------- baked smears (pixel slash streaks along the real blade path)
-SMEARS = [("strike", 0.035, 0.075), ("counter", 0.19, 0.26), ("skill_chain", 0.03, 0.07), ("skill_chain", 0.14, 0.21), ("skill_chain", 0.30, 0.37),
-          ("skill_wave", 0.26, 0.31, 115.0), ("skill_wave", 0.44, 0.51, 115.0)]
-QI = [("skill_wave", 0.26, 0.31, 115.0), ("skill_wave", 0.44, 0.51, 115.0)]   # cuts that leave a blade of fire in the air: their tip path goes to qi.json
+SMEARS = [("strike", 0.035, 0.075)]      # (clip, from, to[, sweep]); clips/*.py add their own
+QI = []   # cuts that leave a blade of fire in the air: their tip path goes to qi.json
 MAX_SWEEP = 100.0
 FIRE = [(74, 14, 10), (150, 28, 16), (226, 96, 30), (247, 183, 51), (255, 240, 176)]
 
@@ -445,7 +519,11 @@ def add_smears(rig, vals):
         full, fade, (x0, y0) = bake_smear(vals[name], t0, t1, sweep=sm[3] if len(sm) > 3 else None)
         for kind, im, a, b in (("a", full, t0 + 0.6 * (t1 - t0), t1 + 0.05), ("b", fade, t1 + 0.05, t1 + 0.11)):
             pn = f"smear{i}{kind}"
-            im.resize((im.width * G, im.height * G), Image.NEAREST).save(OUT / f"{pn}.png")
+            pinned = Path(__file__).resolve().parent / "clips" / "smears" / f"{name}_{kind}.png"      # an approved drawing the owner kept when its clip was redone
+            if pinned.exists():
+                shutil.copyfile(pinned, OUT / f"{pn}.png")
+            else:
+                im.resize((im.width * G, im.height * G), Image.NEAREST).save(OUT / f"{pn}.png")
             org = [float(G * x0 + OX), float(G * y0 + OY)]
             rig["parts"].append({"name": pn, "texture": f"{pn}.png", "z": 40, "parent": "", "pivot": org, "origin": org})
             shown.setdefault(name, []).append((pn, a, b))
@@ -538,7 +616,8 @@ def main():
     rig = {"size": SIZE, "scale": DISPLAY, "filter": "linear", "grid": G, "offset": [-ground[0] * DISPLAY, -ground[1] * DISPLAY],
            "ground": [ground[0] * DISPLAY, ground[1] * DISPLAY],
            "blade": {"tip": [float(c) for c in (TIP - TSUBA) * G * DISPLAY]}, "parts": parts, "anims": anims(),
-           "strike_reach": round(40 * G * DISPLAY)}
+           "strike_reach": round(40 * G * DISPLAY), "ghost": "#00000000", "parry_front": True, "death_shown": True, "counter_step": [0.09, 0.15, 196.0],
+           "counter_trail": {"dashGhost": {"every": 58, "body": [0.48, 0.05, 0.09, 0.3], "rim": [0.96, 0.38, 0.15, 0.75], "life": [0.06, 0.2]}}}      # ghost: no plain afterimages when he dodges, his own shade stands there (state_hero_hellfire_samurai_parry_dodge)
     vals = {n: a.pop("_vals") for n, a in rig["anims"].items() if "_vals" in a}
     for a in rig["anims"].values():
         a.pop("_vals", None)
@@ -550,6 +629,8 @@ def main():
         probe = [t0 + (t1 - t0) * k / 39 for k in range(40)]
         qi["cuts"].append({"clip": name, "t0": t0, "t1": t1, "sweep": sw, "tip": [[round(float(c), 2) for c in blade_at(sample(vals[name], t), 1.0)] for t in probe]})
     (OUT / "qi.json").write_text(json.dumps(qi))
+    marches = {n: a.pop("march") for n, a in rig["anims"].items() if "march" in a}      # the body's road of the "march" clips (data/skills.json)
+    (OUT / "march.json").write_text(json.dumps(marches))
     (OUT / "rig.json").write_text(json.dumps(rig, indent=1))
     print("parts", len(rig["parts"]), "anims", len(rig["anims"]), "G", G, "px", round(G * DISPLAY, 2), "pt, height", round(60 * G * DISPLAY), "pt")
 

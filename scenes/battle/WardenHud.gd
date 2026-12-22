@@ -63,7 +63,7 @@ func _process(delta: float) -> void:
 	fx_ctx = {"stacks": w.moonwick, "hexburn": hx > 0, "moonmark": w.has("MOONMARK")}
 	_mirror.visible = w.mirror_left > 0 and not dead
 	_mirror.modulate.a = 0.75 + 0.25 * sin(_t * 3.0)
-	_mirror.global_position = hud.hero_actor.global_position + Vector2(150.0, -223.0)
+	_mirror.global_position = hud.hero_actor.global_position + Vector2(205.0, -223.0)
 	_mark.visible = w.has("MOONMARK") and hud.fsm.enemy_hp > 0
 	_mark.global_position = hud.enemy_actor.global_position + Vector2(-10.0, -205.0)
 

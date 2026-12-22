@@ -3,6 +3,13 @@
 Cập nhật: 2026-12-22. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đến 15.7, 16.1, 16.2 đang làm). Việc phát hành chi tiết nằm ở
 `docs/release_checklist_android.md`. Ở đây chỉ gom những việc còn dở, theo thứ tự nên làm.
 
+**Samurai đã chỉnh lại xong 20/20 mục (Task 20.4, 2026-12-22)**: động tác dựng lại từng mục, hiệu ứng giữ kiểu cũ, số liệu giữ nguyên; tuyệt kỹ Yama's Slash dùng tiếng thật bạn gửi. Đã cài lên Pixel 3 (mở được, log sạch). Còn mở: đo FPS trong trận trên máy. Tiếp theo: Althea theo cùng cách (xong, Task 20.5).
+
+**Althea đã chỉnh lại xong 20/20 mục (Task 20.5, 2026-12-22)**, đã vào game: 18 động tác dựng lại, nhiều hiệu ứng vẽ mới, số liệu giữ nguyên. Còn mở: cài lên Pixel 3 và đo FPS (nặng nhất: tuyệt kỹ, Sovereign Crescent, Eclipse Crucible); 20 tấm hiệu ứng cũ (0,9 MB) không còn dùng, chưa xoá, chờ bạn quyết.
+
+**Chỉnh lại từng nhân vật, bắt đầu với Aldric (Task 20.3, 2026-12-22): Aldric xong 20/20 mục**, duyệt từng mục một: 17 động tác dựng lại, hiệu ứng 60 khung/giây, số liệu giữ nguyên.
+Đã cài lên Pixel 3 (mở được, log sạch). Còn mở: đo FPS trong trận trên máy (nặng nhất: Heaven's Iron Judgment, Bastion Verdict); tiếng gầm Battlefield Warcry đang mượn của Samurai (`al_roar`); 18 tấm hiệu ứng cũ của Aldric không còn dùng, chưa xoá.
+
 **Althea Cineris, hero hạng S (Task 20.1, 2026-12-22): xong**, thay thẻ "COMING SOON". Hiệu ứng đã dựng lại ở 60 khung/giây (Task 20.2). Đã cài lên Pixel 3, còn mở: đo FPS trên máy khi tung ULT, S10, S12; âm thanh thật (hiện là âm tạm); quái thường ít khi choáng khi cô đánh (0,15 lần mỗi trận, đích 0,5).
 Bộ mô phỏng kinh tế cũ đếm thiếu 2 nút cây kỹ năng: 31 ngày đã duyệt thực ra là 37. Sau khi giảm 15% Tro Địa Ngục của mọi cây: 2 hero đầu 33 ngày, cả 3 hero 47 ngày (90 phút/ngày, không quảng cáo).
 
@@ -87,7 +94,7 @@ Không nới ngân sách để báo cáo đạt; muốn đổi thì hỏi chủ 
 ## 3. Chặn phát hành (chi tiết trong checklist)
 
 - Chưa có mua hàng và quảng cáo thật (plugin Google Play Billing, AdMob chưa cài), nên shop và nút xem quảng cáo thất bại trên điện thoại.
-- App icon, splash và 48 âm thanh của samurai là đồ tạm (âm tổng hợp bằng code).
+- App icon, splash và 48 âm thanh của samurai (trừ tuyệt kỹ) là đồ tạm (âm tổng hợp bằng code).
 - Chưa có chính sách bảo mật, Data safety, phân loại nội dung, trang cửa hàng.
 - Chưa build bản release: preset còn xuất APK (Play cần AAB), chưa ký bằng keystore release, versionCode vẫn là 1.
 - Chưa xử lý app xuống nền giữa trận (không tự tạm dừng, không lưu; nhịp đỡ đòn tính theo đồng hồ thật).

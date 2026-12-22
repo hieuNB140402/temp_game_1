@@ -56,7 +56,7 @@ with tempfile.TemporaryDirectory() as tmp:
     chk("a cue with two delays becomes two layers of one sound", [l["delayMs"] for l in hero["skills"]["sk_karma_chain"]["start"]["layers"]] == [390, 500])
     chk("five pillars, one file", len(hero["skills"]["sk_karma_pyre"]["start"]["layers"]) == 5)
     chk("a hero-level cue lands on the hero", hero["stanceInferno"]["layers"][0]["key"] == "hs_stance_inferno")
-    chk("the basic attack entry is untouched", hero["skills"]["sk_hellfire_basic"] == {"start": "samurai_basic_attack", "impact": "none"})
+    chk("the basic attack entry is untouched", [l["key"] for l in hero["skills"]["sk_hellfire_basic"]["start"]["layers"]] == ["hs_hit_slash", "hs_hit_slash", "hs_sheathe"])
     chk("files that are not cues are ignored", not any("not_a_cue" in k for k in audio["sounds"]))
     chk("the wavs exist", all((root / "assets/audio/sfx/heroes/hero_hellfire_samurai" / f"{n}.wav").exists() for n in ("chain_cut1", "pyre_pillar", "stance_inferno")))
     v = subprocess.run([sys.executable, str(PROJECT / ".agents/skills/content-balancing/scripts/validate_data.py"), "--data-dir", str(root / "data")], capture_output=True, text=True)
@@ -68,7 +68,7 @@ with tempfile.TemporaryDirectory() as tmp:
     (root / "assets/audio/sfx/heroes/hero_hellfire_samurai/chain_cut1.wav").unlink()
     run("wire", str(files))
     gone = json.loads((root / "data" / "audio.json").read_text(encoding="utf-8"))["heroes"]["hero_hellfire_samurai"]
-    chk("a cue without a sound is removed again", "sk_karma_chain" not in gone["skills"])
+    chk("a cue without a sound is removed again", "start" not in gone["skills"].get("sk_karma_chain", {}))
     st = run("status")
     chk("status lists the cues still missing", st.returncode == 0 and "2/48" in st.stdout)
     # --- an enemy's cues (wire_enemy_cues.py, Malvok's manifest)

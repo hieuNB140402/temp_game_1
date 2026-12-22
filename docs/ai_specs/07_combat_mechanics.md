@@ -11,6 +11,7 @@ the battle screen's side in `scenes/battle/CombatMechHud.gd` and `HudCues.gd`. T
   (`CombatMech.stagger`, from `BattleFSM._damage_enemy_break` and `_enter_post_action_check`). It sets `_stunned["enemy"]`, shatters
   every shield layer and emits `enemy_staggered(true)`.
 - A break during the enemy's combo cuts the combo: no further hit starts (`_advance_enemy_hit_or_finish`). A counter that was earned still fires.
+- The Break has one sound for every enemy (`enemy_break` in `data/audio.json`) and a golden mirror shattering behind it (`enemy_break` in `data/karma_fx.json`).
 - The staggered enemy loses its next turn. The stagger lasts through the hero's next turn (`stagger_turn`), with `+30%` damage taken
   (`STUNNED_DAMAGE_MULTIPLIER`), and ends when that turn ends (`on_turn_end`): the gauge empties, `enemy_staggered(false)`.
   An extra action inside the turn (Dấu Ấn) keeps it.

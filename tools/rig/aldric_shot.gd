@@ -40,6 +40,7 @@ func _snap(path: String) -> void:
 
 
 func _frames(dir: String, n: int, start: int) -> int:
+	if OS.has_environment("SHOT60"): n *= 2
 	for k: int in range(n):
 		await process_frame
 		_snap("%s/f_%03d.png" % [dir, start + k])
@@ -53,8 +54,8 @@ func _initialize() -> void:
 	await process_frame
 	await process_frame
 	sm = root.get_node("SaveManager")
-	sm.save_path = "user://aldric_shot_tmp.dat"
-	for s: String in ["select", "battle", "rend", "pierce", "slam", "ram", "combo", "quake", "bulwark", "ironwall", "warcry", "collapse", "triple", "heaven", "ult"]:
+	sm.save_path = "user://aldric_shot_%s.dat" % args[1]
+	for s: String in ["select", "battle", "rend", "pierce", "slam", "ram", "combo", "quake", "bulwark", "ironwall", "warcry", "collapse", "triple", "heaven", "ult", "idle", "basic", "dodge", "counter", "defeat"]:
 		if not only.is_empty() and not only.has(s): continue
 		var dir: String = out + "/" + s
 		if out != "-": DirAccess.make_dir_recursive_absolute(dir)
@@ -97,6 +98,27 @@ func _sc_select(dir: String) -> void:
 	home.call("switch_tab", "HOME")
 	f = await _frames(dir, 50, f)
 	_snap(dir + "/home_aldric.png")
+
+
+func _sc_basic(dir: String) -> void:
+	await _fight(dir, [["BASIC", "atk_gargoyle_thrust", ["DODGE"]]])
+
+
+func _sc_dodge(dir: String) -> void:
+	await _fight(dir, [["SKIP", "atk_gargoyle_thrust", ["DODGE"]]])
+
+
+func _sc_counter(dir: String) -> void:
+	await _fight(dir, [["SKIP", "atk_gargoyle_combo", ["PARRY", "PARRY"]]])
+
+
+func _sc_defeat(dir: String) -> void:
+	await _fight(dir, [["DIE", "atk_gargoyle_thrust", ["NONE"]]])
+
+
+func _sc_idle(dir: String) -> void:
+	await _fight(dir, [])
+	await _frames(dir, 80, 100)
 
 
 func _sc_battle(dir: String) -> void:
@@ -176,7 +198,8 @@ func _fight(dir: String, plan: Array, enemy: String = "enemy_gargoyle", enemy_hp
 	sm.data["roster"]["selectedHeroId"] = "hero_aldric_veyr"
 	SaveMigration.sync_roster(sm.data, root.get_node("DataManager"))
 	var em: Node = root.get_node("ExpeditionManager")
-	em.call("start_stage_expedition", 1, 1)
+	if OS.has_environment("ABYSS"): em.call("start_abyss", 3)
+	else: em.call("start_stage_expedition", 1, 1)
 	em.set("node_index", 0); em.set("contract_prompted_for_node", 0); em.set("battles_cleared", 0)
 	(em.get("nodes") as Array)[0]["enemyId"] = enemy
 	var sc: Node = load("res://scenes/battle/BattleScene.tscn").instantiate()
@@ -184,10 +207,16 @@ func _fight(dir: String, plan: Array, enemy: String = "enemy_gargoyle", enemy_hp
 	for i: int in range(45): await process_frame
 	var fsm: BattleFSM = null
 	for n: Node in sc.find_children("*", "BattleFSM", true, false): fsm = n as BattleFSM
+	var every: Array = []
+	var raw: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/skills.json"))
+	var rows: Variant = (raw as Dictionary).get("skills", raw) if raw is Dictionary else raw
+	for n: Variant in ((rows as Dictionary).values() if rows is Dictionary else rows as Array):
+		if n is Dictionary and str((n as Dictionary).get("id", "")).begins_with("sk_aldric_"): every.append((n as Dictionary)["id"])
+	fsm.hero_data["skillIds"] = every
 	if enemy_hp > 0:   # a demo: a tougher enemy, so the sequence plays out before it falls
 		fsm.enemy_max_hp = enemy_hp; fsm.enemy_hp = enemy_hp
 		root.get_node("EventBus").emit_signal("unit_hp_changed", false, enemy_hp, enemy_hp)
-	print("hero ", fsm.hero_data.get("id"), " hp ", fsm.player_hp, " ap ", fsm.player_ap, " enemy ", fsm.enemy_data.get("id"), " ", fsm.enemy_hp)
+	print("homes ", sc.find_children("HeroActor", "", true, false)[0].position, " ", sc.find_children("EnemyActor", "", true, false)[0].position); print("hero ", fsm.hero_data.get("id"), " hp ", fsm.player_hp, " ap ", fsm.player_ap, " enemy ", fsm.enemy_data.get("id"), " ", fsm.enemy_hp)
 	var f: int = 0
 	for turn: int in range(plan.size()):
 		var step: Array = plan[turn]
@@ -201,7 +230,7 @@ func _fight(dir: String, plan: Array, enemy: String = "enemy_gargoyle", enemy_hp
 		if atk.is_empty(): atk = (fsm.enemy_data.get("attacks", []) as Array)[0] as Dictionary   # no id: the enemy's first attack
 		fsm.moves.pending = {}
 		fsm.active_attack = fsm.moves.shaped(fsm, atk)
-		if str(step[0]) == "DIE": fsm.player_hp = 1
+		if str(step[0]) == "DIE": fsm.player_hp = 1; fsm.revive_used = true
 		var act: String = str(step[0])
 		if act.begins_with("AP9:"):   # a demo: full AP before the action, so any skill can follow any other
 			act = act.substr(4); fsm._set_player_ap(fsm.player_max_ap)
@@ -223,6 +252,8 @@ func _fight(dir: String, plan: Array, enemy: String = "enemy_gargoyle", enemy_hp
 		while f < 1500:
 			await process_frame; _snap("%s/f_%03d.png" % [dir, f]); f += 1
 			var st: int = fsm.current_state
+			if OS.has_environment("NOCARD"): (sc.find_child("ModalOverlay", true, false) as Control).position.x = 5000.0
+			if st == BattleFSM.State.PLAYER_COUNTERATTACK and f % 3 == 0: print("  ctr f ", f, " ms ", fsm._state_elapsed_ms, " hero x ", snappedf((sc.find_children("HeroActor", "", true, false)[0] as Node2D).position.x, 0.1), " enemy x ", snappedf((sc.find_children("EnemyActor", "", true, false)[0] as Node2D).position.x, 0.1))
 			if st == BattleFSM.State.ENEMY_TELEGRAPH or (st != BattleFSM.State.PLAYER_DECISION and fsm._stunned["enemy"]): started = true   # a staggered enemy skips its turn
 			if started and st == BattleFSM.State.PLAYER_DECISION: break
 			if fsm.enemy_hp != e0 and st != BattleFSM.State.ENEMY_HIT_RESOLVE: print("  f ", f, " enemy hp ", e0, " -> ", fsm.enemy_hp, " (", e0 - fsm.enemy_hp, ")"); e0 = fsm.enemy_hp

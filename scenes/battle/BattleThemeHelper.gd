@@ -189,6 +189,17 @@ static func _rig_counter(actor: UnitActor, enemy: UnitActor) -> void:
 	var dir: float = 1.0 if actor.is_player else -1.0
 	var tw: Tween = actor.create_tween()
 	actor.adopt_action_tween(tw)
+	var step: Array = actor.rig_view().rig.meta.get("counter_step", []) as Array   # [start, secs, reach]: a hero who takes one planted step instead of the dash (Aldric)
+	if step.size() == 3:
+		HeroStateFx.counter_layers(actor, enemy)
+		tw.tween_interval(float(step[0]))
+		var to_x: float = enemy.position.x - dir * float(step[2])
+		var trail := DashTrail.new(actor, actor.rig_view().rig.meta.get("counter_trail", {}) as Dictionary, enemy, to_x)   # the samurai's afterimages; none for Aldric
+		if actor.rig_view().rig.meta.has("parry_front"): tw.tween_callback(actor.set.bind("z_index", 1))   # HeroStateFx puts it back at idle
+		tw.tween_method(trail.move, actor.position.x, to_x, float(step[1])).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+		tw.tween_interval(0.30)
+		tw.tween_callback(actor.return_to_home.bind(0.22))
+		return
 	tw.tween_interval(COUNTER_CHOP_SEC)
 	tw.tween_callback(actor.spawn_afterimage_trail.bind(4, 0.014, Color(1.0, 0.45, 0.16, 0.7)))
 	var tx: float = enemy.position.x - dir * COUNTER_REACH

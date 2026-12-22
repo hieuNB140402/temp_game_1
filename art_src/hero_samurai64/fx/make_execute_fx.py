@@ -91,7 +91,8 @@ T = (MOUTH[0] - edge(TH_UP, ST)[0], MOUTH[1] - edge(TH_UP, ST)[1])   # the trace
 CC = rot(0.0, -RC)                                               # the cut's circle's centre, from P
 # where the trace hangs (round 8: only placed, its sheets as round 7): round 4's swing (the clip) ends in front of him at shoulder height,
 # the point at TIP_END at 1.90; the trace's belly is put there (its centre TRACE_AT), and the crescent leaves from there
-TIP_END = (45.79, -34.98)
+STEP = 14.0                                                      # he steps this far into the cut (the clip's STEP, 2026-12-22)
+TIP_END = (45.79 + STEP, -34.98)
 TRACE_AT = (TIP_END[0] - edge(0.0, ST)[0], TIP_END[1] - edge(0.0, ST)[1])
 TBELLY = TIP_END                                                 # the trace's belly, from the hero's feet
 

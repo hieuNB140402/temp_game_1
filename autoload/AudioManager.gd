@@ -258,7 +258,7 @@ func _on_defense_resolved(result: String, _damage_taken: int) -> void:
 func _on_enemy_break_changed(current_break: int, max_break: int) -> void:
 	if max_break > 0 and current_break >= max_break and _break_sfx_armed:
 		_break_sfx_armed = false
-		play_sfx("sfx_guard_break")
+		play_key("enemy_break")   # the owner's sound (data/audio.json)
 	elif current_break < max_break:
 		_break_sfx_armed = true
 

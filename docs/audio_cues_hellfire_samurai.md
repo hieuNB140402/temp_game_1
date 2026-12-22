@@ -119,3 +119,13 @@ Mỗi dòng là một file. Đặt tên file đúng **id** (đuôi tuỳ ý: wav
 | ★ | `shield_block` | 0 | Khiên lửa lạnh chặn một đòn | 0.4 s | va chạm lạnh, băng và lửa, dứt |
 |  | `shield_break` | 0 | Khiên lửa lạnh vỡ hoặc tan | 0.5 s | vỡ vụn băng, tản ra |
 | ★ | `body_reflect` | 0 | Đỡ đòn, kiếm nổ lửa vào kẻ tấn công | 0.5 s | nổ lửa mạnh, dứt khoát, đòn phản |
+
+**Đã có tiếng thật:** `ultimate_slash` (tuyệt kỹ Yama's Slash, file chủ dự án gửi 2026-12-22), phát 1.770 ms sau khi bắt đầu, -4,5 dB; chiêu này không phát tiếng trúng đòn.
+
+**Tiếng từng hit (2026-12-22):** `hit_slash` là file `splash.m4a` chủ dự án gửi, tăng 8,9 dB rồi +1,5 dB trong dữ liệu; mỗi hit phát một lần, phần mạnh nhất rơi đúng lúc chạm (layer sớm hơn 120 ms). Phản đòn dùng `hit_slash_now` (cùng tiếng, cắt đầu) theo lúc trừ máu. `chain_cut1`, `chain_cut3`, `wave_sweep`, `rush_pierce`, `riposte_cut`, `step_stab`, `sever_cut` và `basic_attack` không còn được phát.
+
+**Tiếng đút kiếm (2026-12-22):** `sheathe` là file `dut_kiem.m4a` chủ dự án gửi, -3 dB, phát một lần ở 15 đòn có tra kiếm; tiếng cạch nằm ở 170 ms trong file, rơi đúng lúc lưỡi vào hết bao. Đổi nhịp clip nào thì phải dời layer `hs_sheathe` của đòn đó.
+
+**Tiếng rút 2/10 lưỡi kiếm ở Yama's Slash (2026-12-22):** `ultimate_draw` là file `rut_kiem_ultimate_.m4a` chủ dự án gửi (thêm đoạn tắt dần 30 ms ở cuối), phát ở 1.450 ms, trùng tia sáng ở miệng bao.
+
+**Lưu ý:** thời điểm đang dùng nằm trong `data/audio.json`. Bảng ở trên và `tools/audio/samurai_cues.json` là bản cũ: chạy `wire_cues.py wire` cho Samurai sẽ ghi đè tiếng từng hit và các nhịp đã chỉnh.

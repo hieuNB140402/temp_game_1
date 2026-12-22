@@ -26,7 +26,7 @@ Every enemy hit MUST sync SFX with `telegraphCueMs` and `impactTimeMs`:
 - `sfx_cue_unblockable.wav` (low warning horn/buzz)
 - `sfx_parry_clang.wav` (crisp sword clash on Parry)
 - `sfx_dodge_whoosh.wav` (fast air swoosh on Dodge)
-- `sfx_guard_break.wav` (glass/armor shatter on Break)
+- `sfx_guard_break.wav` (the fire shield breaking; the Break itself plays `enemy_break`, the owner's sound)
 
 ### Per-hero / per-skill sounds (`data/audio.json`)
 Character sounds are data, not code. `data/audio.json` has `sounds` (key -> `{file, volumeDb, delayMs, pitchVariance}`), `defaults` and `heroes.<hero_id>` (hero-level events plus `skills.<skill_id>`). `SfxBank.sound_key` resolves an event as: the skill's own entry, then the hero's, then `defaults`; the value is a sound key (a `sounds` entry or a built-in SFX such as `sfx_hit_light`), a list (one picked at random) or `"none"` (silence). `AudioManager` plays it with `play_key(key)` (a timeline of layers: `play_event(event, skill_name)`).

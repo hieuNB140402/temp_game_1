@@ -13,16 +13,17 @@ static func clip(actor: UnitActor, clip_name: String) -> void:
 		if sh != null:
 			sh.modulate.a = 1.0
 			if clip_name == "defeated": actor.create_tween().tween_property(sh, "modulate:a", 0.0, rv.rig.duration(clip_name))
+	if rv.rig.meta.has("parry_front") and clip_name in ["parry", "idle"]: actor.z_index = 1 if clip_name == "parry" else 0   # his blade is seen across the enemy's
 	var id: String = "state_%s_%s" % [actor.unit_id, clip_name]
 	var host: Node = actor.get_parent().get_node_or_null("BattleJuiceController") if actor.get_parent() != null else null
 	if host != null and not FxLayers.layers(id).is_empty():
 		FxLayers.play(host, id, {"hero": actor.global_position, "hero_node": actor})
 
 
-## How long the defeat card waits for a hero whose death is worth seeing (rig.json "ash"); 0 for the others.
+## How long the defeat card waits for a hero whose death is worth seeing (rig.json "ash" or "death_shown"); 0 for the others.
 static func death_secs(actor: UnitActor) -> float:
 	var rv: RigView = actor.rig_view()
-	return rv.rig.duration("defeated") + 0.1 if rv != null and rv.rig.meta.has("ash") else 0.0
+	return rv.rig.duration("defeated") + 0.1 if rv != null and (rv.rig.meta.has("ash") or rv.rig.meta.has("death_shown")) else 0.0
 
 
 ## The counter of a hero who stays where he is: the "counter" clip on the spot, its layers sent across to the enemy.
@@ -30,11 +31,55 @@ static func counter(actor: UnitActor, enemy: UnitActor) -> bool:
 	var rv: RigView = actor.rig_view()
 	if rv == null or not bool(rv.rig.meta.get("ranged", false)): return false
 	actor.set_pose("counter")
-	var host: Node = actor.get_parent().get_node_or_null("BattleJuiceController")
-	if host != null:
-		FxLayers.play(host, "counter_" + actor.unit_id, {"hero": actor.global_position, "enemy": enemy.global_position, "hero_node": actor, "enemy_node": enemy})
+	counter_layers(actor, enemy)
 	var tw: Tween = actor.create_tween()
 	actor.adopt_action_tween(tw)
 	tw.tween_interval(rv.rig.duration("counter"))
 	tw.tween_callback(actor.return_to_home.bind(0.1))
 	return true
+
+
+## The layers "counter_<unit id>" of a hero's counter, from where both stand as it starts.
+static func counter_layers(actor: UnitActor, enemy: UnitActor) -> void:
+	var host: Node = actor.get_parent().get_node_or_null("BattleJuiceController")
+	if host != null:
+		FxLayers.play(host, "counter_" + actor.unit_id, {"hero": actor.global_position, "enemy": enemy.global_position, "hero_node": actor, "enemy_node": enemy})
+
+
+## A blow that drives the enemy back over the stones and lets it step home (skills.json "push": [[s, screen px], ...], ending at 0 before its
+## turn); "sink": the same downwards, a blow that beats it into the floor.
+static func push_enemy(enemy: UnitActor, skill: Dictionary) -> void:
+	var road: Array = skill.get("push", []) as Array
+	if road.size() < 2: return
+	var home: float = enemy.position.x
+	var secs: float = float((road[-1] as Array)[0])
+	enemy.create_tween().tween_method(func(t: float) -> void: enemy.position.x = home + SkillMotion._along(road, t), 0.0, secs, secs)
+	var sink: Array = skill.get("sink", []) as Array
+	if sink.size() < 2: return
+	var floor_y: float = enemy.position.y
+	var last: float = float((sink[-1] as Array)[0])
+	enemy.create_tween().tween_method(func(t: float) -> void: enemy.position.y = floor_y + SkillMotion._along(sink, t), 0.0, last, last)
+
+
+## A sheet drawn on one of the rig's own pictures ("part": blade, shield_front, shield_back), on its art pixels: it turns and moves with that part.
+static func on_part(actor: UnitActor, part: String, id: String, delay: float = 0.0) -> void:
+	var rv: RigView = actor.rig_view() if is_instance_valid(actor) else null
+	var pic: Sprite2D = rv.rig.sprite(part) if rv != null else null
+	if pic == null or not FxFlip.available(id): return
+	var spr: AnimatedSprite2D = FxFlip.play(pic, id, Vector2.ZERO, {"px": 6.0, "z": 0, "delay": delay})
+	if spr != null: spr.position = pic.offset; spr.rotation = 0.0
+
+
+## Gone from there, back at home `secs` later (Hell Rush: the skill's "pierce" {"blink": secs}); the flare on both spots is in the skill's layers.
+static func blink_home(actor: UnitActor, tw: Tween, secs: float, gone_at: float) -> void:
+	tw.tween_callback(func() -> void:
+		actor.visual_root.modulate.a = 0.0
+		var seen: Tween = actor.create_tween()   # its own tween: whatever stops the action, he is seen again
+		seen.tween_interval(secs)
+		seen.tween_callback(actor.visual_root.set_indexed.bind("modulate:a", 1.0)))
+	tw.tween_interval(secs * 0.5)
+	tw.tween_callback(func() -> void:
+		actor.position.x = actor._home_pos.x
+		actor.z_index = 0)
+	tw.tween_interval(maxf(0.01, actor.rig_view().rig.duration(actor.current_pose) - gone_at - secs * 0.5))
+	tw.tween_callback(actor.set_pose.bind("idle"))

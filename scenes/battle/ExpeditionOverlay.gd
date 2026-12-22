@@ -152,6 +152,10 @@ func handle_battle_defeat() -> bool:
 	elif str(em.get("mode")) == "BOUNTY": BountyOverlay.on_fall(self)
 	elif str(em.get("mode")) == "TRIAL": TrialOverlay.on_fall(self)
 	else: AbyssOverlay.on_fall(self)
+	var secs: float = HeroStateFx.death_secs(_hud.get("hero_actor") as UnitActor)
+	if secs > 0.0:   # the run is settled now; its panel waits for the hero's fall
+		_backdrop.visible = false
+		VfxKit.later(self, secs, func() -> void: _backdrop.visible = _fsm.current_state == BattleFSM.State.BATTLE_DEFEAT)
 	return true
 
 func _open_blessing_picker(role: String, force_epic: bool, min_rarity: String = "") -> void:

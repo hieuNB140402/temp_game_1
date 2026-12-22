@@ -70,8 +70,9 @@ def ground(frame, variant="a"):
     return im
 
 
-W, H = 150, 120
-CX, CY = 75, 60
+W, H = 212, 120
+CX, CY = 122, 60            # the enemy; the cut runs from his home (X0) to where he brakes (X1)
+X0, X1 = -112, 28
 ANG = math.radians(-2.0)   # level: the cut he drew flat as he passed
 DIR = np.array([math.cos(ANG), math.sin(ANG)])
 NOR = np.array([-DIR[1], DIR[0]])
@@ -138,26 +139,34 @@ def sparks(im, frame):
             put(im, q[0], q[1], RAMP[6 - min(3, k + frame - 2)])
 
 
-def cut(frame):
+def line(frame):
+    """0 to 5: the thin cut drawn behind him as he goes through (60 a second, along the dash's own curve); 6 to 11: it hangs in the air, uncertain, until he sheathes."""
     im = canvas(W, H)
-    if frame == 0:
-        cut_line(im, -78, -20, 0.8)
-    elif frame == 1:
-        cut_line(im, -78, 24, 1.2)
-    elif frame == 2:
-        cut_line(im, -80, 26, 3.4); rim(im); sparks(im, frame); shards(im, frame)
+    if frame < 6:
+        u = min(1.0, (0.24 + (frame + 1) / 60.0 - 0.14) / 0.2)
+        cut_line(im, X0 - 2, X0 + (X1 - X0) * 2 ** (10 * (u - 1)), 0.8 + 0.1 * frame)
+    else:
+        cut_line(im, X0 - 2, X1, 1.2 if frame % 2 else 0.9, shift=-1 if frame in (7, 9) else 0)
+    return im
+
+
+def cut(frame):
+    """He has sheathed: the line flares, falls apart in two halves, burns and cools."""
+    im = canvas(W, H)
+    if frame == 2:
+        cut_line(im, X0 - 2, X1, 3.4); rim(im); sparks(im, frame); shards(im, frame)
     else:
         k = frame - 3   # opens, burns, cools
         S2 = 2.0   # the opened cut is twice the first size (the owner's ask)
-        cut_line(im, -80, 26, S2 * max(0.8, 2.8 - 0.35 * k), gap=S2 * min(2.5, 1.0 + 0.5 * k), shift=-min(4, k), tongues=S2 * max(0.0, 5.0 - 0.9 * k), frame=frame)
+        cut_line(im, X0 - 2, X1, S2 * max(0.8, 2.8 - 0.35 * k), gap=S2 * min(2.5, 1.0 + 0.5 * k), shift=-min(4, k), tongues=S2 * max(0.0, 5.0 - 0.9 * k), frame=frame)
         if k < 3:
             rim(im)
         if k < 2:
             sparks(im, frame)
         shards(im, frame)
         r = np.random.default_rng(70 + frame)
-        for _ in range(16 if k >= 1 else 0):
-            a = float(r.uniform(-70, 20))
+        for _ in range(24 if k >= 1 else 0):
+            a = float(r.uniform(X0 + 8, X1 - 6))
             p = np.array([CX, CY]) + DIR * a - NOR * float(8 + k * 4 + r.uniform(0, 10))
             put(im, p[0], p[1], RAMP[int(r.integers(3, 6))])
     return im
@@ -167,10 +176,12 @@ def main():
     built = {}
     for v in "abc":
         built["rush64_ground_" + v] = sheet(GAME, "rush64_ground_" + v, [(ground(f, v), ms) for f, ms in enumerate((35, 40, 45, 50, 50, 50, 55, 55, 60, 60, 60, 60))], (GW // 2, GH - 3))
-    built["rush64_cut"] = sheet(GAME, "rush64_cut", [(cut(f), ms) for f, ms in enumerate((25, 25, 40, 50, 60, 70, 80, 90, 100))], (CX, CY))
+    built["rush64_line"] = sheet(GAME, "rush64_line", [(line(f), 17 if f < 6 else 108) for f in range(12)], (CX, CY))
+    built["rush64_cut"] = sheet(GAME, "rush64_cut", [(cut(f), ms) for f, ms in zip(range(2, 9), (40, 50, 60, 70, 80, 90, 100))], (CX, CY))
     # the burning ground is dropped under his feet by the game as he dashes (DashTrail, data/skills.json "dashFire")
     layers = []
-    layers.append({"fx": "rush64_cut", "anchor": "enemy_chest", "dx": -10, "dy": 20, "t": 0.33, "px": round(PX, 3), "z": 35})
+    layers.append({"fx": "rush64_cut", "anchor": "enemy_chest", "dx": -10, "dy": 10, "t": 0.87, "px": round(PX, 3), "z": 35})
+    layers.append(dict(layers[0], fx="rush64_line", t=0.24))
     print(json.dumps(layers))
     if len(sys.argv) > 2:
         rows = list(built.values())

@@ -89,6 +89,7 @@ func _process(_delta: float) -> void:
 	for b: Dictionary in _burn:
 		if is_instance_valid(b["spr"]):
 			(b["spr"] as Node2D).global_position = _joint_world(hero, str(b["joint"]), b["local"] as Vector2)
+			(b["spr"] as Node2D).modulate.a = hero.visual_root.modulate.a   # gone with him when he blinks away
 	var i: int = 0
 	while i < _flares.size():
 		var f: Dictionary = _flares[i]

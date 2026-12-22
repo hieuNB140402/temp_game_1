@@ -3,7 +3,8 @@ extends Node
 ## An enemy's own sounds (data/audio.json "enemies", read by SfxBank.enemy_layers), a child of AudioManager that plays them through its play_key:
 ## - a rig clip's timeline as the clip starts (EventBus.enemy_clip_started). Delays are clip time: divided by the clip's speed (Frenzy), and the
 ##   timers follow the game's time scale (hit-stop) and stop while the game is paused, so the sounds stay on the clip's frames;
-## - the enemy's battle events: its passives (EnemyPassives: bleed, rust, rustHeal, carapaceOn, carapaceHit; Veyrath's miasma) and a stagger (staggered).
+## - the enemy's battle events: its passives (EnemyPassives: bleed, rust, rustHeal, carapaceOn, carapaceHit; Veyrath's miasma). A stagger has one sound
+##   for every enemy, AudioManager's "enemy_break" (the owner, 2026-12-22); the groans under "staggered" in the data are not played.
 ## A clip heard again within REPEAT_SEC stays quiet (a combo's quick hits each set the hurt pose). The death clip drops the layers still
 ## waiting (a combo cut short); so do a new fight and the hero's fall.
 
@@ -36,7 +37,6 @@ func _ready() -> void:
 	if bus == null: return
 	bus.connect("enemy_clip_started", _on_clip)
 	bus.connect("enemy_passive", _on_passive)
-	bus.connect("enemy_staggered", func(on: bool) -> void: if on: _event("staggered"))
 	bus.connect("battle_state_changed", _on_state)
 
 

@@ -235,6 +235,12 @@
       "delayMs": 0,
       "pitchVariance": 0.03
     },
+    "hs_ultimate_slash": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/ultimate_slash.wav",
+      "volumeDb": -4.5,
+      "delayMs": 0,
+      "pitchVariance": 0.0
+    },
     "hs_realm_slam": {
       "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/realm_slam.wav",
       "volumeDb": 3.0,
@@ -1219,6 +1225,12 @@
       "delayMs": 0,
       "pitchVariance": 0.04
     },
+    "al_roar": {
+      "file": "res://assets/audio/sfx/heroes/hero_aldric_veyr/al_roar.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
     "al_knock": {
       "file": "res://assets/audio/sfx/heroes/hero_aldric_veyr/al_knock.wav",
       "volumeDb": 0.0,
@@ -1458,6 +1470,36 @@
       "volumeDb": 0.0,
       "delayMs": 0,
       "pitchVariance": 0.04
+    },
+    "hs_hit_slash": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/hit_slash.wav",
+      "volumeDb": 1.5,
+      "delayMs": 0,
+      "pitchVariance": 0.0
+    },
+    "hs_hit_slash_now": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/hit_slash_now.wav",
+      "volumeDb": 1.5,
+      "delayMs": 0,
+      "pitchVariance": 0.0
+    },
+    "hs_sheathe": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/sheathe.wav",
+      "volumeDb": -3.0,
+      "delayMs": 0,
+      "pitchVariance": 0.0
+    },
+    "hs_ultimate_draw": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/ultimate_draw.wav",
+      "volumeDb": 1.5,
+      "delayMs": 0,
+      "pitchVariance": 0.0
+    },
+    "enemy_break": {
+      "file": "res://assets/audio/sfx/enemies/enemy_break.wav",
+      "volumeDb": 3.1,
+      "delayMs": 0,
+      "pitchVariance": 0.0
     }
   },
   "defaults": {
@@ -1473,9 +1515,45 @@
   "heroes": {
     "hero_hellfire_samurai": {
       "skills": {
+        "sk_hellfire_execute": {
+          "start": {
+            "layers": [
+              {
+                "key": "hs_ultimate_draw",
+                "delayMs": 1450
+              },
+              {
+                "key": "hs_ultimate_slash",
+                "delayMs": 1770
+              },
+              {
+                "key": "hs_sheathe",
+                "delayMs": 2613
+              }
+            ]
+          },
+          "impact": "none",
+          "impactCrit": "none"
+        },
         "sk_hellfire_basic": {
-          "start": "samurai_basic_attack",
-          "impact": "none"
+          "start": {
+            "layers": [
+              {
+                "key": "hs_hit_slash",
+                "delayMs": 280
+              },
+              {
+                "key": "hs_hit_slash",
+                "delayMs": 500
+              },
+              {
+                "key": "hs_sheathe",
+                "delayMs": 813
+              }
+            ]
+          },
+          "impact": "none",
+          "impactCrit": "none"
         },
         "sk_karma_chain": {
           "start": {
@@ -1485,19 +1563,25 @@
                 "delayMs": 0
               },
               {
-                "key": "hs_chain_cut1",
-                "delayMs": 390
+                "key": "hs_hit_slash",
+                "delayMs": 280
               },
               {
-                "key": "hs_chain_cut1",
-                "delayMs": 500
+                "key": "hs_hit_slash",
+                "delayMs": 460
               },
               {
-                "key": "hs_chain_cut3",
-                "delayMs": 630
+                "key": "hs_hit_slash",
+                "delayMs": 660
+              },
+              {
+                "key": "hs_sheathe",
+                "delayMs": 997
               }
             ]
-          }
+          },
+          "impact": "none",
+          "impactCrit": "none"
         },
         "sk_karma_wave": {
           "start": {
@@ -1507,19 +1591,31 @@
                 "delayMs": 0
               },
               {
-                "key": "hs_wave_sweep",
+                "key": "hs_hit_slash",
                 "delayMs": 170
               },
               {
+                "key": "hs_hit_slash",
+                "delayMs": 380
+              },
+              {
                 "key": "hs_wave_fly",
-                "delayMs": 250
+                "delayMs": 600,
+                "volumeDb": -6
               },
               {
                 "key": "hs_wave_hit",
-                "delayMs": 340
+                "delayMs": 686,
+                "volumeDb": -6
+              },
+              {
+                "key": "hs_sheathe",
+                "delayMs": 1013
               }
             ]
-          }
+          },
+          "impact": "none",
+          "impactCrit": "none"
         },
         "sk_karma_rush": {
           "start": {
@@ -1530,14 +1626,20 @@
               },
               {
                 "key": "hs_rush_dash",
-                "delayMs": 290
+                "delayMs": 180
               },
               {
-                "key": "hs_rush_pierce",
-                "delayMs": 340
+                "key": "hs_sheathe",
+                "delayMs": 630
+              },
+              {
+                "key": "hs_hit_slash",
+                "delayMs": 750
               }
             ]
-          }
+          },
+          "impact": "none",
+          "impactCrit": "none"
         },
         "sk_karma_pyre": {
           "start": {
@@ -1547,27 +1649,58 @@
                 "delayMs": 310
               },
               {
-                "key": "hs_pyre_pillar",
-                "delayMs": 340
+                "key": "hs_hit_slash",
+                "delayMs": 387
               },
               {
                 "key": "hs_pyre_pillar",
-                "delayMs": 470
+                "delayMs": 490,
+                "volumeDb": -9
+              },
+              {
+                "key": "hs_hit_slash",
+                "delayMs": 507
               },
               {
                 "key": "hs_pyre_pillar",
-                "delayMs": 600
+                "delayMs": 610,
+                "volumeDb": -9
+              },
+              {
+                "key": "hs_hit_slash",
+                "delayMs": 627
               },
               {
                 "key": "hs_pyre_pillar",
-                "delayMs": 730
+                "delayMs": 730,
+                "volumeDb": -9
+              },
+              {
+                "key": "hs_hit_slash",
+                "delayMs": 747
               },
               {
                 "key": "hs_pyre_pillar",
-                "delayMs": 860
+                "delayMs": 850,
+                "volumeDb": -9
+              },
+              {
+                "key": "hs_hit_slash",
+                "delayMs": 927
+              },
+              {
+                "key": "hs_pyre_pillar",
+                "delayMs": 1030,
+                "volumeDb": -9
+              },
+              {
+                "key": "hs_sheathe",
+                "delayMs": 1530
               }
             ]
-          }
+          },
+          "impact": "none",
+          "impactCrit": "none"
         },
         "sk_karma_guard": {
           "start": {
@@ -1583,6 +1716,10 @@
               {
                 "key": "hs_guard_flick",
                 "delayMs": 745
+              },
+              {
+                "key": "hs_sheathe",
+                "delayMs": 1163
               }
             ]
           }
@@ -1601,6 +1738,10 @@
               {
                 "key": "hs_absorb_heal",
                 "delayMs": 520
+              },
+              {
+                "key": "hs_sheathe",
+                "delayMs": 1113
               }
             ]
           }
@@ -1613,15 +1754,22 @@
                 "delayMs": 0
               },
               {
-                "key": "hs_riposte_cut",
-                "delayMs": 385
+                "key": "hs_hit_slash",
+                "delayMs": 320
               },
               {
                 "key": "hs_riposte_burst",
-                "delayMs": 440
+                "delayMs": 440,
+                "volumeDb": -8
+              },
+              {
+                "key": "hs_sheathe",
+                "delayMs": 1030
               }
             ]
-          }
+          },
+          "impact": "none",
+          "impactCrit": "none"
         },
         "sk_karma_body": {
           "start": {
@@ -1637,6 +1785,10 @@
               {
                 "key": "hs_body_ignite",
                 "delayMs": 520
+              },
+              {
+                "key": "hs_sheathe",
+                "delayMs": 1097
               }
             ]
           }
@@ -1650,15 +1802,19 @@
               },
               {
                 "key": "hs_mark_thrust",
-                "delayMs": 150
+                "delayMs": 255
               },
               {
                 "key": "hs_mark_flare",
-                "delayMs": 190
+                "delayMs": 300
+              },
+              {
+                "key": "hs_sheathe",
+                "delayMs": 597
               },
               {
                 "key": "hs_mark_stamp",
-                "delayMs": 480
+                "delayMs": 800
               }
             ]
           }
@@ -1671,37 +1827,51 @@
                 "delayMs": 90
               },
               {
-                "key": "hs_step_stab",
+                "key": "hs_hit_slash",
                 "delayMs": 430
               },
               {
                 "key": "hs_step_burst",
-                "delayMs": 510
+                "delayMs": 610,
+                "volumeDb": -6
+              },
+              {
+                "key": "hs_sheathe",
+                "delayMs": 1380
               }
             ]
-          }
+          },
+          "impact": "none",
+          "impactCrit": "none"
         },
         "sk_karma_sever": {
           "start": {
             "layers": [
               {
                 "key": "hs_sever_draw",
-                "delayMs": 180
+                "delayMs": 260
               },
               {
                 "key": "hs_sever_dash",
-                "delayMs": 340
+                "delayMs": 440
               },
               {
-                "key": "hs_sever_cut",
-                "delayMs": 785
+                "key": "hs_sheathe",
+                "delayMs": 797
+              },
+              {
+                "key": "hs_hit_slash",
+                "delayMs": 920
               },
               {
                 "key": "hs_sever_souls",
-                "delayMs": 830
+                "delayMs": 1070,
+                "volumeDb": -6
               }
             ]
-          }
+          },
+          "impact": "none",
+          "impactCrit": "none"
         },
         "sk_karma_realm": {
           "start": {
@@ -1715,16 +1885,54 @@
                 "delayMs": 380
               },
               {
+                "key": "hs_hit_slash",
+                "delayMs": 920
+              },
+              {
                 "key": "hs_realm_slam",
-                "delayMs": 1040
+                "delayMs": 1040,
+                "volumeDb": -9
+              },
+              {
+                "key": "hs_realm_pillar",
+                "delayMs": 1150
               },
               {
                 "key": "hs_realm_rift",
                 "delayMs": 1250
               },
               {
-                "key": "hs_realm_pillar",
-                "delayMs": 1150
+                "key": "hs_sheathe",
+                "delayMs": 2013
+              }
+            ]
+          },
+          "impact": "none",
+          "impactCrit": "none"
+        },
+        "sk_hellfire_counter": {
+          "start": "none",
+          "impact": {
+            "layers": [
+              {
+                "key": "hs_hit_slash_now",
+                "delayMs": 0
+              },
+              {
+                "key": "hs_sheathe",
+                "delayMs": 546
+              }
+            ]
+          },
+          "impactCrit": {
+            "layers": [
+              {
+                "key": "hs_hit_slash_now",
+                "delayMs": 0
+              },
+              {
+                "key": "hs_sheathe",
+                "delayMs": 546
               }
             ]
           }
@@ -1793,7 +2001,8 @@
             "delayMs": 0
           }
         ]
-      }
+      },
+      "counter": "none"
     },
     "hero_aldric_veyr": {
       "skills": {
@@ -1802,11 +2011,11 @@
             "layers": [
               {
                 "key": "al_basic_swing",
-                "delayMs": 170
+                "delayMs": 380
               },
               {
                 "key": "al_basic_hit",
-                "delayMs": 340
+                "delayMs": 520
               }
             ]
           },
@@ -1827,11 +2036,11 @@
             "layers": [
               {
                 "key": "al_drag",
-                "delayMs": 80
+                "delayMs": 160
               },
               {
                 "key": "al_upcut",
-                "delayMs": 400
+                "delayMs": 540
               }
             ]
           }
@@ -1841,11 +2050,11 @@
             "layers": [
               {
                 "key": "al_thrust",
-                "delayMs": 400
+                "delayMs": 520
               },
               {
                 "key": "al_rip",
-                "delayMs": 700
+                "delayMs": 780
               }
             ]
           }
@@ -1855,7 +2064,7 @@
             "layers": [
               {
                 "key": "al_hilt_jab",
-                "delayMs": 420
+                "delayMs": 500
               },
               {
                 "key": "al_edge_sweep",
@@ -1863,7 +2072,7 @@
               },
               {
                 "key": "al_thrust",
-                "delayMs": 870
+                "delayMs": 900
               }
             ]
           }
@@ -1873,15 +2082,15 @@
             "layers": [
               {
                 "key": "al_thrust",
-                "delayMs": 400
+                "delayMs": 500
               },
               {
                 "key": "al_uppercut",
-                "delayMs": 680
+                "delayMs": 770
               },
               {
                 "key": "al_pin_chop",
-                "delayMs": 1040
+                "delayMs": 1110
               }
             ]
           }
@@ -1891,11 +2100,11 @@
             "layers": [
               {
                 "key": "al_shield_bash",
-                "delayMs": 440
+                "delayMs": 540
               },
               {
                 "key": "al_flat_slam",
-                "delayMs": 730
+                "delayMs": 880
               }
             ]
           }
@@ -1905,11 +2114,11 @@
             "layers": [
               {
                 "key": "al_ram_dash",
-                "delayMs": 220
+                "delayMs": 120
               },
               {
                 "key": "al_shield_bash",
-                "delayMs": 440
+                "delayMs": 450
               }
             ]
           }
@@ -1919,15 +2128,15 @@
             "layers": [
               {
                 "key": "al_shield_bash",
-                "delayMs": 440
+                "delayMs": 540
               },
               {
                 "key": "al_shield_plant",
-                "delayMs": 700
+                "delayMs": 850
               },
               {
                 "key": "al_ward_up",
-                "delayMs": 760
+                "delayMs": 1000
               }
             ]
           }
@@ -1936,16 +2145,20 @@
           "start": {
             "layers": [
               {
+                "key": "al_roar",
+                "delayMs": 140
+              },
+              {
                 "key": "al_knock",
-                "delayMs": 200
+                "delayMs": 130
               },
               {
                 "key": "al_shield_bash",
-                "delayMs": 440
+                "delayMs": 890
               },
               {
                 "key": "al_heavy_chop",
-                "delayMs": 690
+                "delayMs": 1110
               }
             ]
           }
@@ -1959,31 +2172,31 @@
               },
               {
                 "key": "al_steel_glint",
-                "delayMs": 280
+                "delayMs": 140
               },
               {
                 "key": "al_shield_bash",
-                "delayMs": 550
+                "delayMs": 940
               },
               {
                 "key": "al_edge_sweep",
-                "delayMs": 930
+                "delayMs": 1180
               },
               {
                 "key": "al_ground_slam",
-                "delayMs": 1300
+                "delayMs": 1740
               },
               {
                 "key": "al_rise_cut",
-                "delayMs": 1460
+                "delayMs": 1490
               },
               {
                 "key": "al_giant_fall",
-                "delayMs": 1700
+                "delayMs": 2220
               },
               {
                 "key": "al_ult_impact",
-                "delayMs": 1900
+                "delayMs": 2340
               }
             ]
           }
@@ -1993,15 +2206,15 @@
             "layers": [
               {
                 "key": "al_edge_sweep",
-                "delayMs": 420
+                "delayMs": 510
               },
               {
                 "key": "al_ward_up",
-                "delayMs": 700
+                "delayMs": 900
               },
               {
                 "key": "al_steel_glint",
-                "delayMs": 750
+                "delayMs": 1000
               }
             ]
           }
@@ -2011,11 +2224,11 @@
             "layers": [
               {
                 "key": "al_ground_slam",
-                "delayMs": 440
+                "delayMs": 550
               },
               {
                 "key": "al_heavy_chop",
-                "delayMs": 800
+                "delayMs": 980
               }
             ]
           }
@@ -2025,15 +2238,15 @@
             "layers": [
               {
                 "key": "al_ground_slam",
-                "delayMs": 440
+                "delayMs": 540
               },
               {
                 "key": "al_rise_cut",
-                "delayMs": 660
+                "delayMs": 800
               },
               {
                 "key": "al_heaven_chop",
-                "delayMs": 1040
+                "delayMs": 1300
               }
             ]
           }
@@ -2043,11 +2256,11 @@
             "layers": [
               {
                 "key": "al_hammer_swing",
-                "delayMs": 420
+                "delayMs": 460
               },
               {
                 "key": "al_collapse",
-                "delayMs": 830
+                "delayMs": 1020
               }
             ]
           }

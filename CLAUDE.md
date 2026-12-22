@@ -7,7 +7,7 @@ Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
   encryption, safe area). It also says which spec in `docs/ai_specs/` to read for each feature.
 - `.claude/rules/scene-files.md`: before hand-editing `.tscn`, `.tres`, `.uid`, `project.godot` or `export_presets.cfg`.
-- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.2).
+- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.5).
 - `docs/TODO.md`: what is still open, in Vietnamese.
 
 ## Working with the owner
@@ -69,9 +69,9 @@ Read before coding:
 | Bot | `$G --headless --fixed-fps 60 --path . -s tests/autoplay/autoplay.gd -- <seed> <game seconds>`. Read "errors", "violations", "orphan nodes". On the phone: `tools/android/autoplay.sh` |
 | Sims | `tools/sim/<mode>_sim.gd` (karma, abyss, cursed, trial, treasure, bounty, bossrush, survival); `python3 tools/sim/economy_sim.py --scenario tools/sim/economy_final.json --minutes 90 --ads 0 [--report 1 --table 3]` (the one month economy: the day each part is done; it reads the game's JSON; `apply_economy.py` writes the numbers, `economy_sheet.py` / `economy_numbers.py` draw the sheets); `tools/sim/combat_sim.gd` (the campaign enemy numbers and Break: `-- measure\|solve\|refine <fights> <sigma> <aldric\|samurai> [stages\|all] [out json]`, env `SIMSEED`) |
 | Phone | `tools/android/deploy.sh` (preset "Android Debug", no Gradle; `--no-build` reinstalls `build/blade_pulse_debug.apk`, `--log` follows logcat) |
-| Samurai rig | `<venv python> -I art_src/hero_samurai64/rig/tools/build_rig64.py art_src/hero_samurai64/source <out> 6` (needs numpy and Pillow; it prints "parts 42 anims 26"). Then copy into `assets/sprites/units/hero_hellfire_samurai/rig/` and delete `qi.json` |
-| Althea rig | `<venv python> -I art_src/hero_althea/rig/tools/build_althea.py art_src/hero_althea/source <out>` ("parts 38 anims 20"); copy into `assets/sprites/units/hero_althea_cineris/rig/`. Effects: `<venv python> -I art_src/hero_althea/fx/make_fx.py art_src/hero_althea/source/vfx <12 fps dir>`, then `<venv python> -I art_src/hero_althea/fx/smooth.py <12 fps dir> assets/sprites/vfx/hero_althea` (the 60 fps sheets the game uses; needs scipy). Shots: `tools/rig/althea_shot.gd`, `althea_ui_shot.gd` |
-| Aldric rig | `<venv python> -I build_aldric.py ../../source <out>` from `art_src/hero_aldric/rig/tools/` ("parts 23 anims 21"); copy into `assets/sprites/units/hero_aldric_veyr/rig/` without `_rest_art.png`. Effects: `<venv python> -I art_src/hero_aldric/fx/make_fx.py assets/sprites/vfx/hero_aldric`. Shots: `tools/rig/aldric_shot.gd` (one scene per skill), `aldric_tree_shot.gd` |
+| Samurai rig | `<venv python> -I art_src/hero_samurai64/rig/tools/build_rig64.py art_src/hero_samurai64/source <out> 6` (needs numpy and Pillow; it prints "parts 30 anims 23"). Then copy `rig.json` and `smear*.png` together into `assets/sprites/units/hero_hellfire_samurai/rig/` (without `qi.json`, `march.json`). Shots: `tools/rig/samurai_shot.gd`; 60 fps sheets: `art_src/hero_samurai64/fx/smooth.py` |
+| Althea rig | `<venv python> -I art_src/hero_althea/rig/tools/build_althea.py art_src/hero_althea/source <out>` ("parts 47 anims 20"; her moves are pose tables in `althea_moves.py`, arms in `althea_arms.py`); copy into `assets/sprites/units/hero_althea_cineris/rig/`. Effects: `<venv python> -I art_src/hero_althea/fx/make_fx.py art_src/hero_althea/source/vfx <12 fps dir>`, then `<venv python> -I art_src/hero_althea/fx/smooth.py <12 fps dir> assets/sprites/vfx/hero_althea` (the 60 fps sheets the game uses; needs scipy). Shots: `tools/rig/althea_shot.gd`, `althea_ui_shot.gd` |
+| Aldric rig | `<venv python> -I build_aldric.py ../../source <out>` from `art_src/hero_aldric/rig/tools/` ("parts 23 anims 22"; each move is a module `aldric_<move>.py`); copy `rig.json` into `assets/sprites/units/hero_aldric_veyr/rig/` without `_rest_art.png`. Effects: `<venv python> -I art_src/hero_aldric/fx/make_fx.py assets/sprites/vfx/hero_aldric`, then `<venv python> -I art_src/hero_aldric/fx/smooth.py assets/sprites/vfx/hero_aldric [names]` (the 60 fps sheets the game uses). Shots: `tools/rig/aldric_shot.gd` (one scene per skill), `aldric_tree_shot.gd` |
 
 ## Art rules
 
@@ -167,9 +167,16 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
   the ultimate on EXECUTE, 3,600 Gems; every hero's tree is 15% cheaper in Hell Ember. "Everything" at 90 minutes a day without ads is 33 days for the first two heroes, 47 for all three (the owner accepts more than a month). Vietnamese in `vi_althea.json`.
   `test_button_roles*` must run with `--fixed-fps 30`.
 
+**Aldric's moves reworked one by one with the owner (PLAN Task 20.3, 2026-12-22):** idle, hurt and parry kept; the other 17 moves have new clips and 60 fps effects, no balance number changed. The owner reviews the heroes
+  one state or skill at a time (old | new GIF, ask, go on).
+**The Samurai's moves reworked the same way (PLAN Task 20.4, 2026-12-22):** new clips, the old effects' look kept (the owner's rule), damage numbers unchanged.
+**Althea's moves reworked the same way (PLAN Task 20.5, 2026-12-22):** 18 new clips, many effects redrawn as the owner chose per item. His rules for her: knees point to the left edge of the screen, legs always close together,
+  in the air one leg straight and one drawn up, the flame arm keeps its height and arm or staff is never rotated (whole-pixel slides), chains and threads hang and sway gently.
+  Effects of Sovereign Crescent, the ultimate and the basics: `art_src/hero_althea/fx/sovereign.py`, `waning.py`, `wick.py` (each header has its usage).
+
 **Open, in the owner's order:**
 1. **Pixel 3:** install the build and run the bot on it (the phone was not plugged in), and check 30 / 60 fps on the device.
-2. **A sound of its own for Diêm La Trảm:** it uses the hero's default for now. The other sounds are code-synth placeholders,
+2. **Real sounds:** Diêm La Trảm (Yama's Slash) has the owner's own sound since 2026-12-22. The others are code-synth placeholders,
    swapped in with `tools/audio/wire_cues.py` (`--manifest tools/audio/aldric_cues.json` for Aldric) / `wire_enemy_cues.py`
    when the owner sends real files.
 3. **Aldric:** his unlock price, and a balance sim of his numbers (all temporary).

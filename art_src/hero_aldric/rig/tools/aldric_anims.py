@@ -10,7 +10,7 @@
   parry_dodge   the kit's dodge in 0.5 s, its slide back cut to a third (the samurai's dodge goes back about 48 rig px)
   parry         the kit's parry from the shield coming round: the flat face square to the blow by 0.08 s, then the shove back (0.62 s)
   counter       from the parry's shield to the raised sword in 0.19 s, the cut lands 0.07 s later (BattleThemeHelper.COUNTER_CHOP_SEC)
-  defeated      the kit's die as it is (1.7 s): to both knees, the sword point in the stones, down on his side, the shield tipped over
+  defeated      aldric_defeat.py: to one knee, held up by the sword (the kit's die was the first version)
 
 A remap is [(kit t0, kit t1, new t0, new t1)] pieces in order: the kit's frames inside each piece, put on the new time line, joined
 linearly (the kit is keyed every frame). Shield faces switch on the frame (scale 1 / 0 keys a hair apart); the left arm's draw order
@@ -410,6 +410,40 @@ def build() -> dict:
     k, f, z, d = remap("die", [(0.0, 1.7, 0.0, 1.7)])
     anims["defeated"] = _clip(k, f, z, d)
     anims.update(skills())
+    import aldric_basic
+    anims["basic_cut"] = aldric_basic.build()   # Iron Cut: the level cut (2026-12-22)
+    import aldric_dodge
+    anims["parry_dodge"] = aldric_dodge.build()   # the dodge with planted feet
+    import aldric_counter
+    anims["counter"] = aldric_counter.build()   # shield knock, one long step, the slanting cut
+    import aldric_defeat
+    anims["defeated"] = aldric_defeat.build()   # to one knee, held up by the sword
+    import aldric_verdict
+    anims["skill_ultimate"] = aldric_verdict.build()   # the ultimate: salute, charge, sweep, rising cut, the walls, the leap
+    import aldric_judgment
+    anims["skill_judgment"] = aldric_judgment.build()   # shield down, the great rising cut, the sky called, the pillar
+    import aldric_triple
+    anims["skill_triple"] = aldric_triple.build()   # the thrust, the shield edge ripped up, the pin
+    import aldric_collapse
+    anims["skill_collapse"] = aldric_collapse.build()   # the shield swung like a maul, the sword with all his weight
+    import aldric_warcry
+    anims["skill_warcry"] = aldric_warcry.build()   # the roar, the charge, the burning chop
+    import aldric_ironwall
+    anims["skill_ironwall"] = aldric_ironwall.build()   # one slash, then the blade rung on the shield and laid on guard
+    import aldric_bulwark
+    anims["skill_bulwark"] = aldric_bulwark.build()   # the shove, then the shield planted for the wall
+    import aldric_quake
+    anims["skill_quake"] = aldric_quake.build()   # the shield planted, the ground split
+    import aldric_combo
+    anims["skill_combo"] = aldric_combo.build()   # pommel, sweep, thrust
+    import aldric_ram
+    anims["skill_ram"] = aldric_ram.build()   # a run behind the shield, the whole weight into it
+    import aldric_slam
+    anims["skill_shieldslam"] = aldric_slam.build()   # the face shoves, the edge chops
+    import aldric_pierce
+    anims["skill_pierce"] = aldric_pierce.build()   # couched, buried, wrenched out
+    import aldric_rend
+    anims["skill_rend"] = aldric_rend.build()   # the point ploughs the stones, then rips up
     return anims
 
 

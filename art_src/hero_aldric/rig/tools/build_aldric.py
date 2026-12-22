@@ -32,6 +32,29 @@ def to_rig(x: float, y: float) -> list:
     return [round(OX + x * G, 3), round(OY + y * G, 3)]
 
 
+TOL = (0.03, 0.03, 0.04, 0.002, 0.002)      # rig px, rig px, degrees, scales: far below one art pixel (6 rig px)
+
+
+def thin(keys: list) -> list:
+    """Drop the keys of a baked track that a straight line between their neighbours gives back within TOL (the moves are baked at 120 keys a second)."""
+    if len(keys) < 3 or any(k[6:] != ["l"] for k in keys):
+        return keys
+    out, i = [keys[0]], 0
+    while i < len(keys) - 1:
+        j = i + 1
+        while j + 1 < len(keys):
+            a, b = keys[i], keys[j + 1]
+            span = b[0] - a[0]
+            if span <= 0.003 or abs(b[3] - a[3]) > 90:
+                break
+            if any(abs(a[c + 1] + (b[c + 1] - a[c + 1]) * (k[0] - a[0]) / span - k[c + 1]) > TOL[c] for k in keys[i + 1:j + 1] for c in range(5)):
+                break
+            j += 1
+        out.append(keys[j])
+        i = j
+    return out
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     kit = json.loads((SRC / "godot" / "aldric_veyr_rig.json").read_text())
@@ -104,7 +127,7 @@ def main() -> None:
     g_rig = to_rig(float(bones["root"]["rest_world_pos"][0]), FLOOR_ART)
     ground = [round(c * DISPLAY, 4) for c in g_rig]   # a hero rig's "ground" / "offset" are in shown px (rig px x scale), as the samurai's
     rig = {"size": SIZE, "scale": DISPLAY, "filter": "linear", "grid": G, "offset": [-ground[0], -ground[1]], "ground": ground,
-           "blade": {"tip": tip}, "parts": parts, "strike_reach": 199,
+           "blade": {"tip": tip}, "parts": parts, "strike_reach": 199, "death_shown": True, "counter_step": [0.08, 0.16, 205.0],
            "hidden": [f for f in FACES if f != "shield_back"]}   # RigZ: the shield's front faces show only in a clip that keys them
     import aldric_pose
     for p in parts:   # opaque pixel centres from each pivot (rig px), for the floor checks of aldric_anims
@@ -113,7 +136,10 @@ def main() -> None:
         aldric_pose.PIXELS[p["name"]] = [(x + 0.5 + p["origin"][0] - p["pivot"][0], y + 0.5 + p["origin"][1] - p["pivot"][1]) for x, y in zip(xs[::2], ys[::2])]
     aldric_anims.setup(kit, {p["name"]: p for p in parts}, G, g_rig)
     rig["anims"] = aldric_anims.build()
-    (OUT / "rig.json").write_text(json.dumps(rig, indent=1, ensure_ascii=False))
+    for a in rig["anims"].values():
+        for t in a["tracks"]:
+            t["keys"] = thin(t["keys"])
+    (OUT / "rig.json").write_text(json.dumps(rig, ensure_ascii=False, separators=(",", ":")))
     print("parts", len(parts), "anims", len(rig["anims"]), "tip", tip, "ground", ground)
 
 

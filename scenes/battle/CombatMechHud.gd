@@ -61,6 +61,7 @@ func _build() -> void:
 	var bus: Node = get_tree().root.get_node("EventBus")
 	bus.connect("enemy_break_immune_changed", _on_immune)
 	bus.connect("enemy_staggered", _on_staggered)
+	bus.connect("enemy_staggered", _on_broken)
 	bus.connect("perfect_chain_changed", _on_chain)
 	bus.connect("execution_landed", _on_execution)
 	bus.connect("battle_state_changed", func(_s: int) -> void: _refresh_execute())
@@ -173,6 +174,12 @@ func _on_staggered(on: bool) -> void:
 	_refresh_execute()
 
 
+## The Break itself: a golden mirror shatters behind the enemy (data/karma_fx.json "enemy_break").
+func _on_broken(on: bool) -> void:
+	var host: Node = hud.get_parent().get_node_or_null("BattleJuiceController") if on else null
+	if host != null: FxLayers.play(host, "enemy_break", {"enemy": hud.enemy_actor.global_position, "enemy_node": hud.enemy_actor})
+
+
 func _process(delta: float) -> void:
 	if not _staggered or hud == null:
 		return
@@ -180,7 +187,7 @@ func _process(delta: float) -> void:
 	_stagger_lbl.size = Vector2(420.0, 70.0)
 	_stagger_lbl.pivot_offset = _stagger_lbl.size * 0.5
 	_stagger_lbl.position = e.position + Vector2(-230.0, -440.0)
-	_stagger_lbl.modulate.a = 0.75 + 0.25 * sin(float(Time.get_ticks_msec()) * 0.008)
+	_stagger_lbl.modulate.a = 0.0 if hud.hero_actor.current_pose == "skill_ultimate" else 0.75 + 0.25 * sin(float(Time.get_ticks_msec()) * 0.008)   # Aldric's ultimate hangs its eclipse there
 	_glint_left -= delta
 	if _glint_left <= 0.0:   # small cross glints wheel over its head: dazed
 		_glint_left = 0.32

@@ -31,7 +31,7 @@ Mỗi dòng là một file. Đặt tên file đúng **id** (đuôi tuỳ ý: wav
 | ★ | `death_groan` | `defeated` 0 | Chết: lảo đảo, rống hấp hối | 1.2 s | rống dài trầm dần, đứt hơi |
 | ★ | `death_knee` | `defeated` 620 | Quỳ một gối, đao cắm xuống đất | 0.5 s | giáp đập đất, đao ngân |
 |  | `death_ash` | `defeated` 1850 | Tan thành tro | 1.0 s | xèo xèo, vụn tro rơi |
-|  | `stagger_groan` | sự kiện `staggered` | Bị choáng (thanh Break đầy) | 0.6 s | rên choáng, giáp lạch cạch |
+|  | `stagger_groan` | sự kiện `staggered` | Bị choáng (thanh Break đầy); không còn phát từ 2026-12-22, thay bằng `enemy_break` | 0.6 s | rên choáng, giáp lạch cạch |
 | ★ | `rust_bleed` | sự kiện `bleed` | Gỉ Sét: hero dính một tầng Xuất huyết | 0.35 s | xé răng cưa ướt |
 | ★ | `rust_burst` | sự kiện `rust` | Gỉ Sét: tầng thứ 3 nổ, Rỉ Sét bám | 0.6 s | bung ướt, kim loại rỉ vỡ vụn |
 |  | `rust_heal_choke` | sự kiện `rustHeal` | Hồi máu bị Rỉ Sét cắt nửa | 0.4 s | tiếng hồi máu bị nghẹn, đục |

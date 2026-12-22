@@ -133,61 +133,75 @@ TD = np.array([math.cos(math.radians(TANG)), math.sin(math.radians(TANG))])
 TN = np.array([-TD[1], TD[0]])
 BLADE = 21.7                        # the blade's length (art px)
 STRIKE = 110.0                      # the strike's reach from the hand (art px): 546 pt, half the screen, five blades from the guard
-SMS = (20, 30, 40, 50, 50, 45, 45, 50, 55, 60)   # out in one frame: the hit stop at the impact holds it at full reach
+SFR = 1.0 / 60.0                    # one sheet frame per 60 fps frame
+S_HOLD, S_END = 0.24, 0.385         # s from the sheet's start: held while he leans on it, drawn back as he tears the steel out (clips/step.py 0.80 - 0.86)
 
 
-def spear(heat, s0, s1, hw, value=1.0, tipl=22.0, keep=None, lift=0.0, teeth=0.0, ph=0.0):
-    """The strike: a band along the thrust from s0 to s1 (art px from the hand): blade-thin along the blade, full width hw past its tip, then a
-    long point (tipl). teeth: flame swept back along both edges (that high, art px); keep(s) -> 0..1 cuts it into pointed slivers (the break-up);
-    lift raises the pieces (they rise as they burn out)."""
+def needle(im, s0, s1, hw, t, hot=1.0):
+    """The strike itself: a needle of white heat along the thrust from s0 to s1 (art px from the hand), hw half-thick past the blade, a long fine point."""
     for y in range(TH):
         for x in range(TW):
-            q = np.array([x + 0.5 - TP[0], y + 0.5 - TP[1] + lift])
-            s, n = float(q @ TD), float(q @ TN)
-            if not (s0 <= s <= s1):
+            q = np.array([x + 0.5 - TP[0], y + 0.5 - TP[1]])
+            a, n = float(q @ TD), float(q @ TN)
+            if not (s0 <= a <= s1):
                 continue
-            kf = 1.0 if keep is None else keep(s)
-            if kf <= 0.0:
-                continue
-            w = hw * kf * min(0.3 + 0.7 * min(1.0, max(0.0, s - BLADE + 4.0) / 22.0), (s1 - s) / tipl)
-            if abs(n) <= w:
-                heat[y, x] = max(heat[y, x], value * (1.0 - 0.62 * abs(n) / max(0.5, w)))
-            elif teeth > 0.0 and s > BLADE and s1 - s > 6.0:   # each tooth rises along the thrust and drops sharp: blown back by its speed
-                f = ((s + ph + (3.0 if n > 0 else 0.0)) % 7.0) / 7.0
-                if abs(n) - w <= teeth * f * min(1.0, (s - BLADE) / 12.0):
-                    heat[y, x] = max(heat[y, x], 0.42 * value)
+            w = hw * min(1.0, 0.45 + max(0.0, a - BLADE) / 30.0, 0.25 + (s1 - a) / 30.0) * (1.0 + 0.12 * math.sin(a * 0.55 - t * 70.0))
+            if abs(n) <= max(0.52, w):
+                r = abs(n) / max(0.52, w)
+                put(im, x, y, RAMP[(6 if r < 0.62 else 5) if hot > 0.6 else (5 if r < 0.5 else 4) if hot > 0.3 else 3])
 
 
-def stab(frame):
-    """One long piercing strike: it shoots out of the blade along the thrust (2 frames), holds its full reach, white-hot down the middle,
-    its edges torn back like flame (3 frames), then is withdrawn along its own line into the blade, thinning (5 frames). Only the stab:
-    no sparks, slivers or embers."""
+def stab(t):
+    """The thrust (the owner's call, 2026-12-22: "nét mảnh hơn, rực cháy"): a fine white-hot needle shoots out of the enemy's chest to its full reach in
+    two frames and burns there: tongues of fire stand up all along it, blown back by its speed, licking and tearing off; as the steel is torn out the
+    needle is drawn back along its own line and the fire it leaves lifts off and goes out."""
     im = canvas(TW, TH)
     heat = np.zeros((TH, TW))
-    k = frame
-    if k <= 2:   # out of the blade: 70 -> the full reach at once
-        s1, hw = [(70.0, 2.0), (STRIKE, 3.4), (STRIKE, 3.5)][k]
-        spear(heat, 6.0, s1, hw, tipl=16.0 + 5.0 * k, teeth=(0.8, 1.8, 2.2)[k], ph=4.0 * k)
-    elif k <= 4:   # held at full reach, the core flickering
-        spear(heat, 5.0 + k, STRIKE - (k - 3) * 1.5, 3.4 - 0.3 * (k - 3), value=1.0 - 0.04 * (k - 3), tipl=26.0, teeth=2.2, ph=4.0 * k)
-    else:   # withdrawn along its own line, the point drawn back towards the blade as it thins: a clean end, nothing thrown off
-        g = k - 5
-        spear(heat, 6.0, [90.0, 70.0, 52.0, 38.0, 28.0][g], [3.0, 2.7, 2.4, 2.0, 1.7][g], value=0.96 - 0.04 * g,
-              tipl=[24.0, 21.0, 17.0, 13.0, 10.0][g], teeth=[1.8, 1.4, 1.0, 0.0, 0.0][g], ph=4.0 * k)
-    heat_to(im, heat, shift=-max(0, frame - 7), lo=1)
-    if k in (1, 2):   # the point: thin white spikes along and across where it flies out ahead
-        c = np.array(TP) + TD * (STRIKE - 1.0)
-        k = 3 - k   # the flare is biggest as it arrives
-        for t in range(-(5 + 3 * k), 6 + 3 * k):
-            put(im, *(c + TN * t * 0.9), RAMP[6] if abs(t) < 3 + 2 * k else RAMP[5])
-        for t in range(-4, 7 + 5 * k):
-            put(im, *(c + TD * t), RAMP[6])
-    k = frame
-    if k <= 1:   # two speed lines beside it as it shoots out
-        for off, a0, a1 in ((-5.0, 14, 46), (5.5, 22, 52)):
-            for t in range(a0 + 20 * k, a1 + 40 * k):
-                put(im, *(np.array(TP) + TD * t + TN * off), RAMP[6] if t % 6 else RAMP[5])
+    reach = STRIKE * min(1.0, 0.62 + 0.38 * t / (2 * SFR))
+    back = max(0.0, min(1.0, (t - S_HOLD) / (S_END - S_HOLD - 0.05)))
+    s1 = reach if back <= 0 else BLADE + (STRIKE - BLADE) * (1.0 - back) ** 1.3
+    grow = min(1.0, max(0.0, t - SFR) / 0.09)
+    fr = t * 30.0
+    # the fire on it: x along the strike, height, root, phase; uneven, tallest past the middle
+    for k in range(17):
+        a = BLADE + 1.0 + k * 5.0 + 1.6 * math.sin(k * 2.4)
+        ph = k * 1.9
+        if a > reach - 9.0:
+            continue
+        env = 0.55 + 0.45 * math.sin(math.pi * min(1.0, (a - BLADE + 6.0) / (STRIKE - BLADE)))
+        gone = max(0.0, (a - s1) / 22.0) if back > 0 else 0.0           # the needle has left this stretch: its fire lifts and dies
+        live = max(0.0, 1.0 - gone) * (1.0 if t < S_HOLD + 0.06 else max(0.0, 1.0 - (t - S_HOLD - 0.06) / (S_END - S_HOLD - 0.06)))
+        if live <= 0.05:
+            continue
+        flick = 0.78 + 0.22 * math.sin(t * 46.0 + ph * 1.3)
+        base = np.array(TP) + TD * a + np.array([0.0, -3.0 * gone])
+        ln = (8.5 + 11.0 * ((k * 7) % 5) / 4.0) * env * grow * flick * (0.5 + 0.5 * live)
+        tongue(heat, base, -64.0 - 14.0 * math.sin(ph), ln, 1.6 + 0.4 * env, fr, ph, bend=0.5, value=0.95 * live, sway=1.5)
+        if k % 2 == 0:      # short ones under it, swept back
+            tongue(heat, base, 24.0 + 8.0 * math.sin(ph), ln * 0.42, 1.2, fr, ph + 1.0, bend=0.25, value=0.7 * live, sway=0.8)
+        if k % 3 == 1 and t > 0.05:     # torn off, rising
+            r = (t * 60.0 + ph * 3.0) % 12.0
+            if r < 8.0:
+                q = base + np.array([2.5 + r * 0.55, -ln * 0.8 - r])
+                tongue(heat, q, -80.0, 3.4 * (1.0 - r / 11.0), 1.0, fr, ph, value=0.5 * live, sway=0.4)
+    heat_to(im, heat, cuts=(0.66, 0.46, 0.3, 0.16))
     rim(im, RAMP[1])
+    if s1 > BLADE + 3:
+        needle(im, 6.0, s1, 1.35 if back <= 0 else 1.35 - 0.5 * back, t, 1.0 - 0.75 * back)
+    if t < 5 * SFR:     # the point flying out ahead: a white spike along the thrust and a short one across
+        c = np.array(TP) + TD * (reach - 2.0)
+        g = 1.0 - t / (5 * SFR)
+        for d in range(int(12 * g) + 1):
+            put(im, *(c + TD * d), RAMP[6])
+        for d in range(-int(5 * g), int(5 * g) + 1):
+            put(im, *(c + TN * d), RAMP[6] if abs(d) < 3 else RAMP[5])
+    r = np.random.default_rng(17)
+    for e in range(22):     # embers streaming back off it
+        a, born, v = float(r.uniform(BLADE + 6, STRIKE - 6)), float(r.uniform(0.02, S_HOLD)), float(r.uniform(30, 80))
+        u = t - born
+        if 0 <= u < 0.16:
+            q = np.array(TP) + TD * a + np.array([v * 0.5, -v]) * u + np.array([0.0, -2.0])
+            put(im, *q, RAMP[6 if u < 0.05 else 5 if u < 0.1 else 4])
     return im
 
 
@@ -282,15 +296,15 @@ def eruption(frame, var, K=1.0, W=EW, H=EH, P=EP):
 def main():
     built = {}
     built["step64_shadow"] = sheet(GAME, "step64_shadow", [(shadow(f), ms) for f, ms in enumerate((30, 30, 30, 30, 35, 35, 35, 40, 40, 40))], (SW // 2, SBASE))
-    built["step64_stab"] = sheet(GAME, "step64_stab", [(stab(f), ms) for f, ms in enumerate(SMS)], TP)
+    built["step64_stab"] = sheet(GAME, "step64_stab", [(stab(f * SFR), 17 if f % 3 else 16) for f in range(int(S_END / SFR) + 1)], TP)
     built["step64_brand"] = sheet(GAME, "step64_brand", [(brand(f), 60) for f in range(4)], (BRW // 2, BRH - 2), loop=True)
     for v in "abc":   # one per stack, a little smaller than his first draft so the enemy still shows between them
         built["step64_burst_" + v] = sheet(GAME, "step64_burst_" + v, [(eruption(f, v, 0.88), ms) for f, ms in enumerate(EMS)], EP)
     BW, BH, BP = 108, 120, (54, 78)   # the last stack blows the biggest
     built["step64_burst_big"] = sheet(GAME, "step64_burst_big", [(eruption(f, "c", 1.75, BW, BH, BP), ms + 8) for f, ms in enumerate(EMS)], BP)
-    # the thrust is a data layer: he stands behindPx behind the enemy facing it, the hand 40.2 art px in front of his feet and 29.6 up at 0.44 s;
-    # it starts a frame early (0.425) so it is at full reach when the impact (0.45) holds the screen
-    layers = [{"fx": "step64_stab", "anchor": "enemy_ground", "dx": round(150 - 40.2 * PX, 1), "dy": round(-29.6 * PX, 1), "t": 0.425, "px": round(PX, 3), "z": 35}]
+    # the thrust is a data layer: he stands behindPx behind the enemy facing it, the tsuba 39 art px in front of his feet and 25.5 up at 0.55 s (clips/step.py);
+    # it starts a frame early (0.525) so it is at full reach when the impact (0.55) holds the screen
+    layers = [{"fx": "step64_stab", "anchor": "enemy_ground", "dx": round(150 - 39.0 * PX, 1), "dy": round(-25.5 * PX, 1), "t": 0.525, "px": round(PX, 3), "z": 35}]
     print(json.dumps(layers))
     if len(sys.argv) > 2:
         rows = list(built.values())

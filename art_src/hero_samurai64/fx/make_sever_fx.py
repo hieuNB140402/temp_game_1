@@ -190,7 +190,7 @@ def hair(frame):
     return im
 
 
-HAIR_MS = (33, 33, 40, 40, 40, 40, 40, 40, 40, 44)   # 0.39 -> 0.80 s
+HAIR_MS = (45, 45, 55, 55, 55, 55, 55, 55, 60, 70)   # 0.49 -> 1.04 s
 
 
 # ---------------------------------------------------------------- the soul-flame torn up out of the seam
@@ -391,14 +391,16 @@ def main():
     chest = {"anchor": "enemy_chest", "dx": -1, "dy": -26, "px": px}
     behind = {"behind": "hero", "behindZ": 1}   # on the enemy, under him (he stands in front of it with his back to it)
     layers = [
-        {"fx": "sever64_glint", "anchor": "hero_ground", "dx": 5, "dy": -114, "t": 0.22, "px": px, "z": 36},
-        {"fx": "sever64_pass", "anchor": "hero_ground", "dx": 34, "dy": -100, "t": 0.34, "px": px, "z": 35},
-        dict(fx="sever64_hair", t=0.39, **chest, **behind),
-        {"fx": "sever64_glint", "anchor": "enemy_ground", "dx": 105, "dy": -112, "t": 0.785, "px": px, "z": 36},
-        dict(fx="sever64_cut", t=0.80, big=False, **chest, **behind),
-        dict(fx="sever64_cut_big", t=0.80, big=True, **chest, **behind),
-        dict(fx="sever64_soul", t=0.83, big=False, z=35, **chest),
-        dict(fx="sever64_soul_big", t=0.83, big=True, z=35, **chest),
+        {"fx": "sever64_glint", "anchor": "hero_ground", "dx": -18, "dy": -80, "t": 0.26, "px": px, "z": 36},
+        {"fx": "sever64_pass", "anchor": "hero_ground", "dx": 34, "dy": -100, "t": 0.44, "px": px, "z": 35},
+        dict(fx="sever64_hair", t=0.49, **chest, **behind),
+        {"fx": "sever64_glint", "anchor": "enemy_ground", "dx": 95, "dy": -112, "t": 1.02, "px": px, "z": 36},
+        dict(fx="sever64_cut", t=1.04, big=False, **chest, **behind),
+        dict(fx="sever64_cut_big", t=1.04, big=True, **chest, **behind),
+        dict(fx="sever64_soul", t=1.07, big=False, z=35, **chest),
+        dict(fx="sever64_soul_big", t=1.07, big=True, z=35, **chest),
+        {"fx": "res://assets/sprites/vfx/hero_samurai/blink_cold_out", "anchor": "enemy_ground", "dx": 100, "dy": 0, "t": 1.43, "px": px, "z": 36},   # fx/smooth.py; 0.15 s later than the skill's own times: the hard stop at the cut holds him
+        {"fx": "res://assets/sprites/vfx/hero_samurai/blink_cold_in", "anchor": "hero_ground", "dx": 0, "dy": 0, "t": 1.48, "px": px, "z": 36},
     ]
     print(json.dumps(layers))
     if len(sys.argv) > 2:

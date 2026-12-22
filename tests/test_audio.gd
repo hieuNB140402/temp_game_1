@@ -42,27 +42,42 @@ func _initialize() -> void:
 	var real: Dictionary = dm.get_audio_map()
 	chk("audio.json loaded", (real.get("heroes", {}) as Dictionary).has("hero_hellfire_samurai") and (real.get("sounds", {}) as Dictionary).has("samurai_basic_attack"))
 	# --- AudioManager with the real map
-	var snd: AudioStream = (am._custom.get("samurai_basic_attack", {}) as Dictionary).get("stream") as AudioStream
-	chk("samurai basic sound loaded (%s)" % str(snd), snd != null and absf(snd.get_length() - 0.883) < 0.03)
+	var hit: AudioStream = (am._custom.get("hs_hit_slash", {}) as Dictionary).get("stream") as AudioStream
+	chk("the samurai's hit sound loaded (%s)" % str(hit), hit != null and absf(hit.get_length() - 0.538) < 0.03)
+	# the owner's rule (2026-12-22): one hit sound a hit, as many as the skill's "hits"; the ultimate keeps its own sound
+	for sid: String in ["sk_hellfire_basic", "sk_karma_chain", "sk_karma_wave", "sk_karma_rush", "sk_karma_pyre", "sk_karma_riposte", "sk_karma_step", "sk_karma_sever", "sk_karma_realm"]:
+		var n_hits: int = 0
+		for l: Variant in SfxBank.layers(real, "hero_hellfire_samurai", sid, "start"):
+			if str((l as Dictionary)["key"]) == "hs_hit_slash": n_hits += 1
+		chk("%s: a hit sound for each of its hits, none added on the impact" % sid, n_hits == int(dm.get_skill(sid).get("hits", 1)) and SfxBank.sound_key(real, "hero_hellfire_samurai", sid, "impact") == "none" and SfxBank.sound_key(real, "hero_hellfire_samurai", sid, "impactCrit") == "none")
+	for sid: String in ["sk_hellfire_basic", "sk_hellfire_execute", "sk_hellfire_counter", "sk_karma_chain", "sk_karma_wave", "sk_karma_rush", "sk_karma_pyre", "sk_karma_guard", "sk_karma_absorb", "sk_karma_riposte", "sk_karma_body", "sk_karma_mark", "sk_karma_step", "sk_karma_sever", "sk_karma_realm"]:
+		var n_home: int = 0
+		for l: Variant in SfxBank.layers(real, "hero_hellfire_samurai", sid, "impact" if sid == "sk_hellfire_counter" else "start"):
+			if str((l as Dictionary)["key"]) == "hs_sheathe": n_home += 1
+		chk("%s: the katana goes home with its sound, once" % sid, n_home == 1)
+	var ult_keys: Array = SfxBank.layers(real, "hero_hellfire_samurai", "sk_hellfire_execute", "start").map(func(l: Dictionary) -> String: return str(l["key"]))
+	chk("Yama's Slash: the thumb's short draw, the slash, the sheathing", ult_keys == ["hs_ultimate_draw", "hs_ultimate_slash", "hs_sheathe"])
 	var light: AudioStream = am._sfx_streams["sfx_hit_light"]
 	var heavy: AudioStream = am._sfx_streams["sfx_hit_heavy"]
 	sm.data["roster"]["selectedHeroId"] = "hero_hellfire_samurai"
 	_stop_all(); bus.emit_signal("player_action_started", n_basic, false)
-	chk("samurai basic attack plays its own sound at the start", _playing(snd))
+	chk("samurai basic attack: its hit sounds wait for the blade", not _any_playing())
 	_stop_all(); bus.emit_signal("player_action_impact", n_basic, 100, false)
 	chk("... and no generic hit on the impact", not _any_playing())
 	_stop_all(); bus.emit_signal("player_action_impact", n_basic, 200, true)
-	chk("... a crit still adds the heavy hit", _playing(heavy))
+	chk("... nor on a crit", not _any_playing())
 	_stop_all(); bus.emit_signal("player_action_started", n_chain, false)
 	chk("a samurai skill with cues plays its first sound at the start (the placeholder wind-up of Crimson Chain Slash)", _playing((am._custom["hs_chain_wind"] as Dictionary)["stream"] as AudioStream))
 	_stop_all(); bus.emit_signal("player_action_impact", n_chain, 100, false)
-	chk("... and keeps the default hit", _playing(light))
+	chk("... and no generic hit", not _any_playing())
 	_stop_all(); bus.emit_signal("defense_resolved", "PARRY", 0)
 	chk("samurai parry still clangs", _any_playing())
 	_stop_all(); bus.emit_signal("defense_resolved", "PERFECT_DODGE", 0)
 	chk("dodge whoosh", _playing(am._sfx_streams["sfx_dodge_whoosh"]))
 	_stop_all(); bus.emit_signal("counterattack_triggered")
-	chk("counter slash", _playing(am._sfx_streams["sfx_counter_slash"]))
+	chk("samurai counter: silent until the blade lands", not _any_playing())
+	_stop_all(); bus.emit_signal("player_action_impact", str(dm.get_skill("sk_hellfire_counter")["name"]), 100, true)
+	chk("... then his hit sound, once", _playing((am._custom["hs_hit_slash_now"] as Dictionary)["stream"] as AudioStream) and not _playing(heavy))
 	sm.data["roster"]["selectedHeroId"] = "hero_no_sounds"   # a hero with no entry in audio.json
 	_stop_all(); bus.emit_signal("player_action_started", n_basic, false)
 	chk("a hero with no sounds of its own has no start sound", not _any_playing())
@@ -73,16 +88,16 @@ func _initialize() -> void:
 	am.set_muted(true); _stop_all(); bus.emit_signal("player_action_started", n_basic, false)
 	chk("muted: nothing plays", not _any_playing())
 	am.set_muted(false)
-	(am._custom["samurai_basic_attack"] as Dictionary)["delay"] = 0.2
-	(am._custom["samurai_basic_attack"] as Dictionary)["volume_db"] = -6.0
+	(am._custom["hs_hit_slash"] as Dictionary)["delay"] = 0.02
+	(am._custom["hs_hit_slash"] as Dictionary)["volume_db"] = -6.0
 	_stop_all(); bus.emit_signal("player_action_started", n_basic, false)
 	await create_timer(0.08).timeout
-	chk("delayMs: not playing yet at 80 ms", not _playing(snd))
+	chk("delayMs: not playing yet at 80 ms", not _playing(hit))
 	await create_timer(0.25).timeout
-	chk("delayMs: playing after 330 ms", _playing(snd))
+	chk("delayMs: playing after 330 ms", _playing(hit))
 	var vol_ok: bool = false
 	for p: AudioStreamPlayer in am._sfx_pool:
-		if p.playing and p.stream == snd: vol_ok = is_equal_approx(p.volume_db, -6.0)
+		if p.playing and p.stream == hit: vol_ok = is_equal_approx(p.volume_db, -6.0)
 	chk("volumeDb applied", vol_ok)
 	# --- layers: several sounds on one timeline (SfxBank.layers, AudioManager.play_event)
 	var lmap: Dictionary = {"defaults": {"impact": "sfx_hit_light"}, "heroes": {"h1": {"skills": {"s1": {"start": {"layers": [{"key": "sfx_hit_light", "delayMs": 0}, {"key": ["sfx_hit_heavy"], "delayMs": 300, "volumeDb": -4.0}, {"key": "none", "delayMs": 50}]}}}}}}
@@ -93,9 +108,9 @@ func _initialize() -> void:
 	var wired: int = 0
 	for ckey: String in am._custom:
 		if ckey.begins_with("hs_"): wired += 1
-	chk("every cue's placeholder sound is loaded (48)", wired == 48)
+	chk("every cue's sound is loaded (53, the owner's ultimate draw and slash, hit and sheathing sounds among them)", wired == 53)
 	var pyre_layers: Array = SfxBank.layers(real, "hero_hellfire_samurai", "sk_karma_pyre", "start")
-	chk("Heavenfire Pyre: the plant and five pillars on one timeline", pyre_layers.size() == 6 and int((pyre_layers[5] as Dictionary)["delayMs"]) == 860)
+	chk("Heavenfire Pyre: the plant, five pillars, five hits and the sheathing on one timeline", pyre_layers.size() == 12 and int((pyre_layers[11] as Dictionary)["delayMs"]) == 1530)
 	var hero_map: Dictionary = (real["heroes"] as Dictionary)["hero_hellfire_samurai"] as Dictionary
 	var skills_map: Dictionary = hero_map["skills"] as Dictionary
 	var saved_chain: Variant = skills_map.get("sk_karma_chain")

@@ -18,13 +18,13 @@ FR = 1.0 / 30.0                       # one sheet frame per game frame (33 ms)
 GOLDR = [(26, 4, 10), (72, 30, 10), (140, 72, 18), (204, 124, 32), (240, 176, 64), (255, 220, 120), (255, 248, 214)]   # the stolen turn: gold
 
 # timing, seconds from the start of the action (the clip skill_mark in rig/tools/wip/mark.py is built on the same numbers)
-T_THROW = 0.19                        # the flick throws the brand off the point
-T_HIT = 0.29                          # it sears into the enemy's chest
-T_CLIMB0, T_CLIMB1 = 0.31, 0.43       # its fire climbs over his head
-T_IGNITE = 0.48                       # the tsuba clicks home: the mark ignites over him (the impact, impactMs 480: KarmaAura shows the lasting mark)
-T_END = 0.88
+T_THROW = 0.30                        # the flick throws the brand off the point
+T_HIT = 0.40                          # it sears into the enemy's chest
+T_CLIMB0, T_CLIMB1 = 0.44, 0.66       # its fire climbs over his head
+T_IGNITE = 0.72                       # the tsuba clicks home: the mark ignites over him (the impact, impactMs 800; the hit-stop at T_HIT holds this sheet back by about 0.08 s: KarmaAura shows the lasting mark)
+T_END = 1.20
 # geometry, art px from the feet (y up is negative): the hero's at (0, 0), the enemy's 561.6 pt (113.2 px) in front of him
-TIP = (54.0, -43.0)                   # the katana's point at the throw (the clip at 0.19 s)
+TIP = (50.5, -39.6)                   # the katana's point at the throw (the clip at 0.30 s)
 ENEMY_DX = 561.6 / PX
 CHEST = (-4.4, -38.0)                 # where the brand sears in, from the enemy's feet
 MARK = (-4.4, -80.0)                  # the lasting mark's centre, from the enemy's feet (KarmaAura MARK_AT: -22, -397 pt)
@@ -265,7 +265,7 @@ SM = (SX0, SY0 + MARK[1])             # the lasting mark's centre
 K_SEAR = 2.6
 
 
-T_FUSE0, T_FUSE1 = 0.56, 0.84          # the seared brand burns out like a fuse, from its top round both sides to its point
+T_FUSE0, T_FUSE1 = 0.88, 1.16          # the seared brand burns out like a fuse, from its top round both sides to its point
 _SA = np.mgrid[0:SH, 0:SW] + 0.5
 FUSE = np.abs(np.arctan2(_SA[1] - SC[0], -(_SA[0] - SC[1]))) / math.pi   # 0 straight above the brand's centre .. 1 straight below
 

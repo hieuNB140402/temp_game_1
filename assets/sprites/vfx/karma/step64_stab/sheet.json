@@ -8,7 +8,7 @@
     "w": 132,
     "h": 62
    },
-   "duration": 20
+   "duration": 16
   },
   {
    "filename": "step64_stab 1",
@@ -18,7 +18,7 @@
     "w": 132,
     "h": 62
    },
-   "duration": 30
+   "duration": 17
   },
   {
    "filename": "step64_stab 2",
@@ -28,7 +28,7 @@
     "w": 132,
     "h": 62
    },
-   "duration": 40
+   "duration": 17
   },
   {
    "filename": "step64_stab 3",
@@ -38,7 +38,7 @@
     "w": 132,
     "h": 62
    },
-   "duration": 50
+   "duration": 16
   },
   {
    "filename": "step64_stab 4",
@@ -48,7 +48,7 @@
     "w": 132,
     "h": 62
    },
-   "duration": 50
+   "duration": 17
   },
   {
    "filename": "step64_stab 5",
@@ -58,7 +58,7 @@
     "w": 132,
     "h": 62
    },
-   "duration": 45
+   "duration": 17
   },
   {
    "filename": "step64_stab 6",
@@ -68,7 +68,7 @@
     "w": 132,
     "h": 62
    },
-   "duration": 45
+   "duration": 16
   },
   {
    "filename": "step64_stab 7",
@@ -78,7 +78,7 @@
     "w": 132,
     "h": 62
    },
-   "duration": 50
+   "duration": 17
   },
   {
    "filename": "step64_stab 8",
@@ -88,7 +88,7 @@
     "w": 132,
     "h": 62
    },
-   "duration": 55
+   "duration": 17
   },
   {
    "filename": "step64_stab 9",
@@ -98,14 +98,154 @@
     "w": 132,
     "h": 62
    },
-   "duration": 60
+   "duration": 16
+  },
+  {
+   "filename": "step64_stab 10",
+   "frame": {
+    "x": 1320,
+    "y": 0,
+    "w": 132,
+    "h": 62
+   },
+   "duration": 17
+  },
+  {
+   "filename": "step64_stab 11",
+   "frame": {
+    "x": 1452,
+    "y": 0,
+    "w": 132,
+    "h": 62
+   },
+   "duration": 17
+  },
+  {
+   "filename": "step64_stab 12",
+   "frame": {
+    "x": 1584,
+    "y": 0,
+    "w": 132,
+    "h": 62
+   },
+   "duration": 16
+  },
+  {
+   "filename": "step64_stab 13",
+   "frame": {
+    "x": 1716,
+    "y": 0,
+    "w": 132,
+    "h": 62
+   },
+   "duration": 17
+  },
+  {
+   "filename": "step64_stab 14",
+   "frame": {
+    "x": 1848,
+    "y": 0,
+    "w": 132,
+    "h": 62
+   },
+   "duration": 17
+  },
+  {
+   "filename": "step64_stab 15",
+   "frame": {
+    "x": 1980,
+    "y": 0,
+    "w": 132,
+    "h": 62
+   },
+   "duration": 16
+  },
+  {
+   "filename": "step64_stab 16",
+   "frame": {
+    "x": 2112,
+    "y": 0,
+    "w": 132,
+    "h": 62
+   },
+   "duration": 17
+  },
+  {
+   "filename": "step64_stab 17",
+   "frame": {
+    "x": 2244,
+    "y": 0,
+    "w": 132,
+    "h": 62
+   },
+   "duration": 17
+  },
+  {
+   "filename": "step64_stab 18",
+   "frame": {
+    "x": 2376,
+    "y": 0,
+    "w": 132,
+    "h": 62
+   },
+   "duration": 16
+  },
+  {
+   "filename": "step64_stab 19",
+   "frame": {
+    "x": 2508,
+    "y": 0,
+    "w": 132,
+    "h": 62
+   },
+   "duration": 17
+  },
+  {
+   "filename": "step64_stab 20",
+   "frame": {
+    "x": 2640,
+    "y": 0,
+    "w": 132,
+    "h": 62
+   },
+   "duration": 17
+  },
+  {
+   "filename": "step64_stab 21",
+   "frame": {
+    "x": 2772,
+    "y": 0,
+    "w": 132,
+    "h": 62
+   },
+   "duration": 16
+  },
+  {
+   "filename": "step64_stab 22",
+   "frame": {
+    "x": 2904,
+    "y": 0,
+    "w": 132,
+    "h": 62
+   },
+   "duration": 17
+  },
+  {
+   "filename": "step64_stab 23",
+   "frame": {
+    "x": 3036,
+    "y": 0,
+    "w": 132,
+    "h": 62
+   },
+   "duration": 17
   }
  ],
  "meta": {
   "app": "art_src/hero_samurai64/fx",
   "image": "sheet.png",
   "size": {
-   "w": 1320,
+   "w": 3168,
    "h": 62
   },
   "pivot": [

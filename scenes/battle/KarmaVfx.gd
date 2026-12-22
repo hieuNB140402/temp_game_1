@@ -3,7 +3,7 @@ extends RefCounted
 ## Skill VFX of "Vô Vỏ Chi Kiếm" (see KarmaCombat, docs/ai_specs/05): procedural slashes, flares, pixel flame bursts, scars, cracks, sparks and embers, never circles or rings (project rule).
 ## `play()` is called through SkillVfx.play for the ids in IDS, at the skill's impact; positions are world coordinates. Each effect is timed against its rig clip (rig_skills.py).
 
-const IDS: Array[String] = ["vfx_karma_chain", "vfx_karma_rush", "vfx_karma_guard", "vfx_karma_step"]
+const IDS: Array[String] = ["vfx_karma_rush", "vfx_karma_guard", "vfx_karma_step"]
 const FIRE: Color = Color(1.0, 0.46, 0.10)
 const GOLD: Color = Color(1.0, 0.82, 0.34)
 const WHITE_HOT: Color = Color(1.0, 0.97, 0.82)
@@ -97,7 +97,6 @@ static func has_vfx(vfx_id: String) -> bool:
 static func play(host: Node, vfx_id: String, e_ground: Vector2, _h_ground: Vector2) -> void:
 	var e: Vector2 = e_ground + Vector2(-20, -140)
 	match vfx_id:
-		"vfx_karma_chain": _chain(host, e)
 		"vfx_karma_rush": _rush(host, e)
 		"vfx_karma_step": _step(host, e, e_ground, _stacks_blasted(host))
 
@@ -106,35 +105,6 @@ static func play(host: Node, vfx_id: String, e_ground: Vector2, _h_ground: Vecto
 static func _stacks_blasted(host: Node) -> int:
 	var aura: Node = host.get_parent().get_node_or_null("KarmaAura") if host.get_parent() != null else null
 	return int(aura.call("last_blast")) if aura != null else 3
-
-
-# ---------------------------------------------------------------- Xích Hỏa Liên Trảm: three slashes, timed with the clip's hits (0.05 / 0.16 / 0.29 s after the impact moment)
-
-static func _chain(host: Node, e: Vector2) -> void:
-	var fx: Node2D = VfxKit.root(host, e, 1.3)
-	var strokes: Array = [
-		[0.05, Vector2(-150, -140), Vector2(150, 140), 34.0, false],
-		[0.16, Vector2(-140, 130), Vector2(150, -130), 30.0, false],
-		[0.29, Vector2(-190, -8), Vector2(210, 8), 46.0, true],
-	]
-	for s: Array in strokes:
-		VfxKit.later(host, float(s[0]), _stroke.bind(host, fx, e, s[1] as Vector2, s[2] as Vector2, float(s[3]), bool(s[4])))
-
-
-static func _stroke(host: Node, fx: Node2D, e: Vector2, a: Vector2, b: Vector2, width: float, last: bool) -> void:
-	if not is_instance_valid(fx):
-		return
-	VfxKit.slash(fx, a, b, FIRE, width, 0.34)
-	VfxKit.slash(fx, a * 0.9, b * 0.9, WHITE_HOT, width * 0.32, 0.30)
-	scar(fx, a * 0.8, b * 0.8, 0.9)
-	var aim: float = (b - a).angle()
-	ClashVfx.streaks(host, e, 12, 50.0, 150.0, 230.0, GOLD, 0.30, aim, 0.9)
-	ClashVfx.streaks(host, e, 8, 40.0, 110.0, 160.0, GOLD, 0.26, aim + PI, 0.9)
-	VfxKit.embers(fx, Vector2.ZERO, 10 if not last else 20, GOLD, FIRE, Vector2(60, 220), 90.0, Vector2.from_angle(aim), 160.0, 0.7, Vector2(1.5, 3.2))
-	VfxKit.shake(host, 6.0 if not last else 12.0, 0.12)
-	if last:
-		VfxKit.flare(fx, Vector2.ZERO, WHITE_HOT, 220.0, 0.28)
-		VfxKit.hit_stop(host, 0.06, 0.05)
 
 
 # ---------------------------------------------------------------- Địa Ngục Xung Kích: the pierce, one long level cut through the armour

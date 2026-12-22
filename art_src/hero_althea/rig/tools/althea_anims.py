@@ -10,6 +10,8 @@
 A remap is [(kit frame, new t), ...]; keys between are put on it linearly. The kit drops the hips without moving the legs, which would push
 the soles into the floor: where she stands (no knee bend) the thighs give that back, so the feet stay planted.
 """
+import althea_moves
+
 KIT, SLOT, G = {}, {}, [6]
 LEGS = ("leg_back_upper", "leg_front_upper")
 FLAME = ["s_cinderfire_idle_%d" % i for i in range(6)]
@@ -138,4 +140,5 @@ def build():
             out[name] = clip("fly_" + name, [(0, 0.0), (n - 4, (n - 4) * f), (n - 3, t), (n - 1, t + 2 * f)], round(t + 3 * f, 4))
             continue
         out[name] = clip(kit, [(0, 0.0), (n - 1, (n - 1) * f)], round(n * f, 4))
+    out.update(althea_moves.moves(G[0], FLAME))      # the moves redone with the owner
     return out

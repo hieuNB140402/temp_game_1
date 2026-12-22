@@ -9,10 +9,10 @@
    "skill": "sk_aldric_basic",
    "event": "start",
    "delays": [
-    170
+    380
    ],
    "priority": 1,
-   "moment": "Đánh thường: vung kiếm qua đầu",
+   "moment": "Đánh thường: quét kiếm ngang",
    "length": "0.3 s",
    "feel": "gió nặng của trường kiếm",
    "volumeDb": 0.0,
@@ -23,7 +23,7 @@
    "skill": "sk_aldric_basic",
    "event": "start",
    "delays": [
-    340
+    520
    ],
    "priority": 1,
    "moment": "Đánh thường: nhát bổ trúng",
@@ -51,7 +51,7 @@
    "skill": "sk_aldric_rend",
    "event": "start",
    "delays": [
-    80
+    160
    ],
    "priority": 2,
    "moment": "Lưỡi kiếm kéo sát đất lúc lao tới",
@@ -65,7 +65,7 @@
    "skill": "sk_aldric_rend",
    "event": "start",
    "delays": [
-    400
+    540
    ],
    "priority": 1,
    "moment": "Nhát hất chéo lên xé giáp",
@@ -79,7 +79,7 @@
    "skill": "sk_aldric_pierce",
    "event": "start",
    "delays": [
-    400
+    520
    ],
    "priority": 1,
    "moment": "Đâm xuyên",
@@ -92,14 +92,14 @@
      "skill": "sk_aldric_combo",
      "event": "start",
      "delays": [
-      870
+      900
      ]
     },
     {
      "skill": "sk_aldric_triple",
      "event": "start",
      "delays": [
-      400
+      500
      ]
     }
    ]
@@ -109,7 +109,7 @@
    "skill": "sk_aldric_pierce",
    "event": "start",
    "delays": [
-    700
+    780
    ],
    "priority": 1,
    "moment": "Giật kéo rạch ngược",
@@ -123,7 +123,7 @@
    "skill": "sk_aldric_shieldslam",
    "event": "start",
    "delays": [
-    440
+    540
    ],
    "priority": 1,
    "moment": "Khiên húc vào ngực",
@@ -136,28 +136,28 @@
      "skill": "sk_aldric_ram",
      "event": "start",
      "delays": [
-      440
+      450
      ]
     },
     {
      "skill": "sk_aldric_bulwark",
      "event": "start",
      "delays": [
-      440
+      540
      ]
     },
     {
      "skill": "sk_aldric_warcry",
      "event": "start",
      "delays": [
-      440
+      890
      ]
     },
     {
      "skill": "sk_aldric_execute",
      "event": "start",
      "delays": [
-      550
+      940
      ]
     }
    ]
@@ -167,7 +167,7 @@
    "skill": "sk_aldric_shieldslam",
    "event": "start",
    "delays": [
-    730
+    880
    ],
    "priority": 1,
    "moment": "Bản kiếm giáng xuống",
@@ -181,7 +181,7 @@
    "skill": "sk_aldric_ram",
    "event": "start",
    "delays": [
-    220
+    120
    ],
    "priority": 2,
    "moment": "Lao tới sau khiên",
@@ -195,7 +195,7 @@
    "skill": "sk_aldric_combo",
    "event": "start",
    "delays": [
-    420
+    500
    ],
    "priority": 1,
    "moment": "Thúc đốc kiếm",
@@ -219,17 +219,17 @@
    "pitchVariance": 0.04,
    "also": [
     {
-     "skill": "sk_aldric_ironwall",
-     "event": "start",
-     "delays": [
-      420
-     ]
-    },
-    {
      "skill": "sk_aldric_execute",
      "event": "start",
      "delays": [
-      930
+      1180
+     ]
+    },
+    {
+     "skill": "sk_aldric_ironwall",
+     "event": "start",
+     "delays": [
+      510
      ]
     }
    ]
@@ -239,7 +239,7 @@
    "skill": "sk_aldric_quake",
    "event": "start",
    "delays": [
-    440
+    550
    ],
    "priority": 1,
    "moment": "Dộng khiên xuống đá",
@@ -249,17 +249,17 @@
    "pitchVariance": 0.04,
    "also": [
     {
-     "skill": "sk_aldric_heaven",
-     "event": "start",
-     "delays": [
-      440
-     ]
-    },
-    {
      "skill": "sk_aldric_execute",
      "event": "start",
      "delays": [
-      1300
+      1740
+     ]
+    },
+    {
+     "skill": "sk_aldric_heaven",
+     "event": "start",
+     "delays": [
+      540
      ]
     }
    ]
@@ -269,7 +269,7 @@
    "skill": "sk_aldric_quake",
    "event": "start",
    "delays": [
-    800
+    980
    ],
    "priority": 1,
    "moment": "Bổ dọc nặng qua đầu",
@@ -282,7 +282,7 @@
      "skill": "sk_aldric_warcry",
      "event": "start",
      "delays": [
-      690
+      1110
      ]
     }
    ]
@@ -292,7 +292,7 @@
    "skill": "sk_aldric_bulwark",
    "event": "start",
    "delays": [
-    700
+    850
    ],
    "priority": 2,
    "moment": "Ghim khiên xuống sàn",
@@ -306,7 +306,7 @@
    "skill": "sk_aldric_bulwark",
    "event": "start",
    "delays": [
-    760
+    1000
    ],
    "priority": 2,
    "moment": "Có Giáp ảo / Phản đòn",
@@ -319,7 +319,7 @@
      "skill": "sk_aldric_ironwall",
      "event": "start",
      "delays": [
-      700
+      900
      ]
     }
    ]
@@ -329,7 +329,7 @@
    "skill": "sk_aldric_ironwall",
    "event": "start",
    "delays": [
-    750
+    1000
    ],
    "priority": 2,
    "moment": "Lóe ánh thép",
@@ -342,17 +342,31 @@
      "skill": "sk_aldric_execute",
      "event": "start",
      "delays": [
-      280
+      140
      ]
     }
    ]
+  },
+  {
+   "id": "al_roar",
+   "skill": "sk_aldric_warcry",
+   "event": "start",
+   "delays": [
+    140
+   ],
+   "priority": 1,
+   "moment": "Battlefield Warcry: giơ kiếm gầm lên",
+   "length": "0.8 s",
+   "feel": "tiếng gầm trầm của hiệp sĩ trong mũ sắt (đang dùng tạm tiếng của Samurai)",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.04
   },
   {
    "id": "al_knock",
    "skill": "sk_aldric_warcry",
    "event": "start",
    "delays": [
-    200
+    130
    ],
    "priority": 1,
    "moment": "Gõ bản kiếm lên khiên",
@@ -366,7 +380,7 @@
    "skill": "sk_aldric_collapse",
    "event": "start",
    "delays": [
-    420
+    460
    ],
    "priority": 1,
    "moment": "Vung khiên như búa",
@@ -380,7 +394,7 @@
    "skill": "sk_aldric_collapse",
    "event": "start",
    "delays": [
-    830
+    1020
    ],
    "priority": 1,
    "moment": "Bổ sập xuống đá",
@@ -394,7 +408,7 @@
    "skill": "sk_aldric_triple",
    "event": "start",
    "delays": [
-    680
+    770
    ],
    "priority": 1,
    "moment": "Móc khiên hất lên",
@@ -408,7 +422,7 @@
    "skill": "sk_aldric_triple",
    "event": "start",
    "delays": [
-    1040
+    1110
    ],
    "priority": 1,
    "moment": "Bổ ghim sàn",
@@ -422,7 +436,7 @@
    "skill": "sk_aldric_heaven",
    "event": "start",
    "delays": [
-    660
+    800
    ],
    "priority": 1,
    "moment": "Hất trảm ngược khổng lồ",
@@ -435,7 +449,7 @@
      "skill": "sk_aldric_execute",
      "event": "start",
      "delays": [
-      1460
+      1490
      ]
     }
    ]
@@ -445,7 +459,7 @@
    "skill": "sk_aldric_heaven",
    "event": "start",
    "delays": [
-    1040
+    1300
    ],
    "priority": 1,
    "moment": "Nhảy bổ xuống",
@@ -473,7 +487,7 @@
    "skill": "sk_aldric_execute",
    "event": "start",
    "delays": [
-    1700
+    2220
    ],
    "priority": 1,
    "moment": "Thanh kiếm khổng lồ rơi từ trời",
@@ -487,7 +501,7 @@
    "skill": "sk_aldric_execute",
    "event": "start",
    "delays": [
-    1900
+    2340
    ],
    "priority": 1,
    "moment": "Cắm kiếm, thanh kiếm khổng lồ đâm xuống",

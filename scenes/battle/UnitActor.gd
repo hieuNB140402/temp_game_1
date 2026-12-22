@@ -250,7 +250,7 @@ func play_defeated() -> void:
 		_breath_tween.kill()
 	set_pose("defeated")
 	set_telegraph_glow(false, true)
-	if _rig == null or not _rig.rig.has_fx("defeated", "fade"):   # a rig that burns away to ash keeps full alpha
+	if _rig == null or not (_rig.rig.has_fx("defeated", "fade") or _rig.rig.meta.has("death_shown")):   # a death worth seeing keeps full alpha
 		_action_tween = create_tween()
 		_action_tween.tween_property(visual_root, "modulate:a", 0.55, 0.25)
 

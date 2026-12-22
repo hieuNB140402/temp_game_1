@@ -1,9 +1,9 @@
 # Bất Diệt Hỏa Thân (selfOnly, windupAnim skill_body, windupMs 1150: the clip is 1.40 s, the action's length; he is home by 1.17 s).
 # He sinks with the thumb on the tsuba (the scabbard turns with the hilt, one line, fire leaking at the mouth) -> draws along the scabbard's line on a
 # straight arm and swings the katana up overhead into both hands, rising tall -> chops it down in front of him and drives the point into the stones
-# (0.42 s) -> straightens into the set pose: upright, wide, both hands stacked on the pommel of the planted sword, chest out, head up (the roar) while
-# the fire climbs out of the stones up the blade into his hands and takes his body (make_body_fx.py: the climb, the blaze off his back, at its peak at
-# the impact 0.89 s when the buff and the Luyện Ngục stance land) -> pulls the sword out, flicks, the scabbard comes back to the hilt's line and the
+# (0.42 s) -> the fire climbs the blade into his hands and takes his body; he folds over it, shaking (the owner's call, 2026-12-22: "Chịu lửa rồi gầm lên"),
+# then springs open, the free arm flung wide, head back, roaring (make_body_fx.py draws the fire on this clip: the climb, the blaze off his back, at its
+# peak at the impact 0.89 s when the buff and the Luyện Ngục stance land) -> pulls the sword out, flicks, the scabbard comes back to the hilt's line and the
 # steel slides in along it.
 _L_BLADE = 21.6   # tsuba -> tip (art px)
 _SCAB = -9.0      # the scabbard's turn from the draw to the sheathe
@@ -65,9 +65,19 @@ def _free_to(p, tgt):
     return merge(p, {"upper_arm_r": (0, 0, float(v["upper_arm_r"][2])), "forearm_r": (0, 0, float(v["forearm_r"][2]))})
 
 
-def _roar(pel, torso, head, hair, arm, sink=0.86):
+def _suffer():
+    """0.62 - 0.80: the fire runs up his arms into his chest; he folds over the hilt, shaking, lower with every beat."""
+    out = []
+    for i in range(10):
+        u, k = i / 9.0, 1.0 if i % 2 else -1.0
+        out.append((round(0.62 + 0.18 * u, 3), _stay(_planted((-1.5 + 0.7 * k, 7.0 + 3.0 * u, 0), 23 + 6 * u + 2.0 * k, 16 + 5 * u - 3 * k, -10 + 9 * k, sink=0.86)), "l"))
+    return out
+
+
+def _roar(pel, torso, head, hair, arm, sink=0.86, root=(0.0, 0.0)):
     """the set pose: the sword hand on the pommel of the planted katana, the free arm thrown wide to `arm` (world art px)."""
-    p = _planted(pel, torso, head, hair, sink=sink)
+    p = _planted(pel, torso, head, hair, sink=sink, root=root)
+    p.update(sode_l=(0, 0, -9), sode_r=(0, 0, 11))
     p.pop("two", None)
     return _free_to(p, arm)
 
@@ -77,7 +87,7 @@ _sink = merge(_coil, {"pelvis": (-2.0, 4.5, 0), "torso": (0, 0, 14), "head": (0,
 _deep = merge(_sink, {"pelvis": (-2.6, 5.6, 0), "torso": (0, 0, 18), "head": (0, 0, -11), "ponytail": (0, 0, 14)})
 _rise = merge(cut((2.0, 1.5, 0), 2, (0, 0), -30, hair=-10, head=-2, feet=_FEET), {"reach": -28})
 _over = merge(cut((0.0, 0.0, 0), -10, (2, -18), -120, hair=8, two=True, head=-8, feet={"l": (3, 0), "r": (-2, 0)}), {"root": (0, -2.0)})
-_top = merge(_over, {"kat": -128, "torso": (0, 0, -12), "head": (0, 0, -10), "root": (0, -2.5)})
+_top = merge(cut((1.0, -1.0, 0), -15, (5, -20), -98, hair=16, two=True, head=-13, feet={"l": (3, 0), "r": (-3, 0)}), {"root": (0, -5.0)})
 _flick = cut((2.0, 2.0, 0), 6, (10, -1), 52, hair=-3, feet=_FEET)
 _home = {"pelvis": (1, 1.5, 0), "torso": (0, 0, 3), "ponytail": (0, 0, -2)}
 
@@ -93,24 +103,30 @@ A["skill_body"] = clip([
     # up overhead into both hands, rising tall onto the toes
     (0.30, _stay(_over), "o"),
     (0.36, _stay(_top), "s"),
-    # the chop down in front of him and the point into the stones
-    (0.40, _stay(merge(_planted((2.5, 4.0, 0), 14, 6, -14, sink=1.0, kat=62, tip=(61.0, 52.0)), {"root": (0, 0)})), "i"),
-    (0.43, _stay(_planted((2.5, 5.0, 0), 18, 9, -12, sink=0.86)), "o"),
-    (0.50, _stay(_planted((2.0, 4.6, 0), 16, 8, -6, sink=0.86)), "s"),
-    # he straightens into the set pose: the sword hand stays on the pommel, the free arm is thrown wide and up, chest out, head back (the roar)
-    # as the fire takes him
-    (0.60, _stay(_roar((0.5, 2.8, 0), -4, -8, 10, (4.0, 30.0))), "o"),
-    (0.76, _stay(_roar((0.3, 2.5, 0), -7, -11, 16, (3.0, 32.0))), "s"),
-    (0.89, _stay(_roar((0.2, 2.3, 0), -8, -12, 20, (3.0, 33.0))), "s"),
-    (0.98, _stay(_roar((0.4, 2.6, 0), -5, -8, 14, (6.0, 37.0))), "s"),
-    # the sword pulled out of the stones, the flick
-    (1.03, _stay(merge(cut((1.5, 2.5, 0), 8, _hand_for((60.0, 57.0), 86, 1.0, (1.5, 2.5)), 86, hair=4, two=True, head=0, feet=_FEET), {"blade": (1.0, 1.0)})), "o"),
-    (1.07, _stay(_flick), "o"),
-    (1.10, _stay(merge(_flick, {"kat": 60})), "s"),
-    # the sheathe: the scabbard comes back to the hilt's line first, then the steel slides in along it
-    (1.135, _sheathed(_blend(_flick, _home, 0.74), 0.0, 5.5, out=True), "s"),
-    (1.16, _sheathed(_home, 0.0, 3.5, out=True), "s"),
-    (1.19, merge(REST, HID), "s"),
+    # the chop down in front of him, the whole weight behind it, and the point into the stones
+    (0.40, _stay(merge(_planted((4.0, 5.0, 0), 18, 4, -18, sink=1.0, kat=62, tip=(61.0, 52.0)), {"root": (0, 0)})), "i"),
+    (0.43, _stay(_planted((4.0, 8.5, 0), 28, 8, -20, sink=0.86)), "o"),
+    (0.50, _stay(_planted((3.0, 5.6, 0), 17, 2, 6, sink=0.86)), "s"),
+    # the fire is in his hands: he rears from it ...
+    (0.56, _stay(_planted((1.5, 3.6, 0), 4, -4, 14, sink=0.86)), "o"),
+] + _suffer() + [
+    # ... and throws it open: up off his heels, the free arm flung wide, chest out, head back, roaring as the blaze stands up behind him
+    (0.845, _stay(_planted((0.0, 7.0, 0), 18, 14, -10, sink=0.86)), "i"),
+    (0.86, _stay(_roar((2.7, 4.5, 0), 8, 2, -16, (12.0, 38.0), root=(0.0, -0.7))), "l"),
+    (0.875, _stay(_roar((2.9, 1.8, 0), -5, -8, -26, (8.0, 28.0), root=(0.0, -1.4))), "l"),
+    (0.89, _stay(_roar((3.0, -0.5, 0), -15, -16, -30, (7.0, 21.0), root=(0.0, -2.0))), "o"),
+    (0.925, _stay(_roar((2.6, 0.4, 0), -18, -20, 26, (5.0, 24.0), root=(0.0, -2.0))), "s"),
+    (0.955, _stay(_roar((3.0, 0.2, 0), -17, -19, 14, (6.0, 22.0), root=(0.0, -2.0))), "s"),
+    (0.99, _stay(_roar((2.6, 0.8, 0), -15, -16, 24, (6.0, 25.0), root=(0.0, -1.5))), "s"),
+    # the sword pulled out of the stones and flicked wide, the last fire thrown off it
+    (1.05, _stay(merge(cut((2.5, 3.0, 0), 6, _hand_for((60.0, 54.0), 80, 1.0, (2.5, 3.0)), 80, hair=-10, head=0, feet=_FEET), {"blade": (1.0, 1.0)})), "o"),
+    (1.09, _stay(cut((2.5, 2.6, 0), 0, (14, -4), -4, hair=-14, head=-4, feet=_FEET)), "o"),
+    (1.13, _stay(cut((2.5, 3.0, 0), 8, (11, 0), 56, hair=4, feet=_FEET)), "o"),
+    (1.17, _stay(cut((2.3, 2.8, 0), 8, (10, 0), 54, hair=2, feet=_FEET)), "s"),
+    # the sheathe: the blade turns under onto the scabbard's line and slides home, his eyes on it
+    (1.22, merge(cut((1.8, 2.4, 0), 6, (5, 0), 112, head=5, hair=0, feet=_FEET), {"blade": (0.95, 0.95), "scabbard": (0, 0, _SCAB * 0.5)}), "s"),
+    (1.29, merge(cut((1.2, 2.0, 0), 5, (0, 0), 152, head=9, hair=-2, feet=_FEET), {"blade": (0.12, 0.12)}), "s"),
+    (1.33, merge({"pelvis": (0.8, 2.0, 0), "torso": (0, 0, 4), "head": (0, 0, 7), "slide": 0.5, "ponytail": (0, 0, -2), "feet": _FEET}, HID), "s"),
     (1.40, merge(REST, HID), "s"),
 ], 1.40, ramp="fire", z=BLADE_Z,
     # the blade's own pixel fire (RigPixFire) burns through the draw and the chop, sinks while the fire sheet climbs the planted blade

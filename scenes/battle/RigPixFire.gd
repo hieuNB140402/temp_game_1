@@ -28,6 +28,7 @@ func setup(blade: Node2D, tip: Vector2, grid: float) -> void:
 
 func _process(delta: float) -> void:
 	_t += delta
+	var burning: bool = not _p.is_empty()
 	_acc += Vector2(flame * 110.0, embers * 30.0) * delta
 	while _acc.x >= 1.0:
 		_acc.x -= 1.0
@@ -48,7 +49,7 @@ func _process(delta: float) -> void:
 			q[2] += sin(_t * 9.0 + q[7]) * _g * 30.0 * delta
 		_p[i] = q
 		i += 1
-	if not _p.is_empty() or flame > 0.0:
+	if burning or not _p.is_empty() or flame > 0.0:   # burning: once more after the last one dies, or it would stay on the screen
 		queue_redraw()
 
 

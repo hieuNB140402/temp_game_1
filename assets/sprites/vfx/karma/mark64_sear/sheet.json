@@ -179,13 +179,73 @@
     "h": 132
    },
    "duration": 33
+  },
+  {
+   "filename": "mark64_sear 18",
+   "frame": {
+    "x": 1728,
+    "y": 0,
+    "w": 96,
+    "h": 132
+   },
+   "duration": 33
+  },
+  {
+   "filename": "mark64_sear 19",
+   "frame": {
+    "x": 1824,
+    "y": 0,
+    "w": 96,
+    "h": 132
+   },
+   "duration": 33
+  },
+  {
+   "filename": "mark64_sear 20",
+   "frame": {
+    "x": 1920,
+    "y": 0,
+    "w": 96,
+    "h": 132
+   },
+   "duration": 33
+  },
+  {
+   "filename": "mark64_sear 21",
+   "frame": {
+    "x": 2016,
+    "y": 0,
+    "w": 96,
+    "h": 132
+   },
+   "duration": 33
+  },
+  {
+   "filename": "mark64_sear 22",
+   "frame": {
+    "x": 2112,
+    "y": 0,
+    "w": 96,
+    "h": 132
+   },
+   "duration": 33
+  },
+  {
+   "filename": "mark64_sear 23",
+   "frame": {
+    "x": 2208,
+    "y": 0,
+    "w": 96,
+    "h": 132
+   },
+   "duration": 33
   }
  ],
  "meta": {
   "app": "art_src/hero_samurai64/fx",
   "image": "sheet.png",
   "size": {
-   "w": 1728,
+   "w": 2304,
    "h": 132
   },
   "pivot": [

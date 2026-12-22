@@ -31,7 +31,7 @@ static func start(actor: UnitActor, enemy: UnitActor, skill: Dictionary) -> void
 	var aura: Node = scene.get_node_or_null("KarmaAura")
 	var stacks: int = int(aura.call("stacks")) if aura != null else 0
 	var h: Vector2 = actor.global_position
-	var e: Vector2 = enemy.global_position
+	var e: Vector2 = enemy.global_position - enemy.position + enemy._home_pos   # its stand: it may still be on its way back there
 	var big: bool = _big(aura, skill)
 	var ctx: Dictionary = {"hero": h, "enemy": e, "tip": KarmaVfx.blade_point(host, 1.0), "hand": KarmaVfx.blade_point(host, 0.12), "stacks": stacks, "hero_node": actor, "enemy_node": enemy, "big": big}
 	ctx.merge(WardenHud.fx_ctx, true)

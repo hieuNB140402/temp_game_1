@@ -93,7 +93,7 @@ def leap_at(t):
     if t < t4:
         return land
     u = (t - t4) / (t5 - t4)
-    return np.array([land[0] * (1 - u * u * (3 - 2 * u)), 0.0])
+    return np.array([land[0] * (1 - u), 0.0])
 
 
 GROUND = np.array([35.5, 61.5])   # his feet in the rig's art frame

@@ -4,7 +4,7 @@ extends RefCounted
 ## A layer is played through FxFlip when its effect has been rendered (tools/fx/render_karma_fx.py); otherwise it is skipped and the procedural effect of the skill stands alone.
 ## anchor: enemy_chest | enemy_ground | hero_chest | hero_ground | blade_hand | blade_tip; dx / dy offset it; t = seconds from the start of the action; px, rot, flip, additive, z, speed as FxFlip.play;
 ## a layer with "flash" / "shake" / "hitStop" instead of "fx" is a screen beat at its t (see _beat).
-## "needs": "hexburn" / "moonmark": played only when the enemy carries it as the action starts (WardenHud.fx_ctx); for Althea "stacks" are her Moonwick.
+## "needs": "hexburn" / "moonmark" / "bleed" / "armorBreak" / "weak" / "shield" / "atkUp" (his own): played only when the enemy carries it as the action starts (WardenHud.fx_ctx); for Althea "stacks" are her Moonwick.
 ## "span": art px from a beam sheet's pivot to its far end: the game stretches it from its anchor to "to".
 ## anchor "point:<name>" is a named point of the hero's rig (rig.json "fx_points": the hand, the staff's orb), found at the layer's own t.
 ## to / to_dx / to_dy / travel carry the effect along a path. "drop": {vfx_id: [parts]} names the procedural parts of that skill (see KarmaVfxEx / KarmaVfxB) that the layers replace.
@@ -59,6 +59,9 @@ static func play(host: Node, vfx_id: String, ctx: Dictionary) -> void:
 		if d.has("needs") and not bool(ctx.get(str(d["needs"]), false)): continue
 		if int(ctx.get("shield", 0)) < int(d.get("minShield", 0)):
 			continue
+		if d.has("part"):   # drawn on a picture of the hero's rig (his blade, his shield)
+			HeroStateFx.on_part(ctx.get("hero_node") as UnitActor, str(d["part"]), str(d["fx"]), float(d.get("t", 0.0)))
+			continue
 		if str(d.get("anchor", "")).begins_with("point:") and not ctx.has("now"):   # a point of the hero's rig: found when the layer starts, not when the action does
 			VfxKit.later(host, float(d.get("t", 0.0)), _late.bind(host, d, ctx))
 			continue
@@ -98,7 +101,7 @@ static func _layer(host: Node, d: Dictionary, ctx: Dictionary) -> void:
 	elif bool(d.get("between", false)) and hero_node is Node2D and is_instance_valid(hero_node):   # in the arena after the fighters: over the enemy, under the hero while he is in front of it (z_index 1)
 		into = (hero_node as Node2D).get_parent()
 		opts["z"] = 0
-	FxFlip.play(into, str(d["fx"]), at, opts)
+	FxFlip.play(into, OniHead.sheet(hero_node, str(d["fx"])), at, opts)
 
 
 static func _anchor(name: String, ctx: Dictionary) -> Vector2:
@@ -128,6 +131,10 @@ static func _beat(host: Node, d: Dictionary, ctx: Dictionary = {}) -> bool:
 	if d.has("dim"):
 		var hn: Variant = ctx.get("hero_node", null)
 		if hn is Node2D and is_instance_valid(hn): VfxKit.later(host, t, _dim.bind((hn as Node2D).get_parent(), d["dim"] as Array))
+		return true
+	if d.has("form"):   # the samurai's oni head (OniHead), at the roar of its cast
+		var aura: Node = host.get_parent().get_node_or_null("KarmaAura")
+		if aura != null: VfxKit.later(host, t, aura.form_now)
 		return true
 	if d.has("flash"):
 		var f: Array = d["flash"] as Array

@@ -8,7 +8,7 @@ FxFlip sheets; prints the data/karma_fx.json layers for vfx_karma_body.
 
   python -I make_body_fx.py <game root> [preview.png]
 """
-import json, math, sys
+import importlib.util, json, math, sys
 from pathlib import Path
 import numpy as np
 from PIL import Image
@@ -34,10 +34,35 @@ T_END = 1.25
 POINT = (54.0, 61.5)                    # the point in the stones, the blade straight up from it
 HAND_Y = 36.4                           # the sword hand on the hilt
 POMMEL_Y = 31.0
-PATH = [(54.8, 35.6), (49.4, 29.0), (44.2, 28.0), (40.0, 31.0), (33.0, 31.2), (26.8, 29.6), (20.4, 29.8), (14.0, 30.3), (10.4, 30.8)]
-LICKS = [   # small tongues on him in the set pose: root (art px), root half-width, height, phase; the arm ones come as the pulse passes
-    ((51.5, 31.6), 1.3, 4.0, 0.3), ((45.0, 24.6), 1.6, 5.5, 1.1), ((41.6, 25.4), 1.2, 3.5, 2.2), ((28.6, 25.4), 1.6, 5.0, 2.9),
-    ((25.0, 26.4), 1.4, 4.5, 4.0), ((20.6, 29.0), 1.2, 4.0, 4.8), ((15.6, 29.4), 1.2, 3.5, 5.5), ((32.5, 9.0), 1.4, 4.0, 0.9)]
+# The points of the fire on him, each on a part of the rig (art px from its joint), so the fire goes with him while he folds over and springs open.
+PATH_ON = [('forearm_l', -7.72, 3.02), ('upper_arm_l', 3.46, 4.31), ('torso', 8.87, -11.5), ('torso', 4.33, -9.04), ('torso', -2.64, -9.69), ('torso', -8.6, -12.04),
+           ('upper_arm_r', -4.37, 4.23), ('forearm_r', 4.29, 4.31), ('forearm_r', 7.28, 6.37)]
+LICKS_ON = [   # small tongues on him: root, root half-width, height, phase; the arm ones come as the pulse passes
+    (('forearm_l', -2.81, 1.36), 1.3, 4.0, 0.3), (('upper_arm_l', 3.62, -1.91), 1.6, 5.5, 1.1), (('torso', 6.6, -14.4), 1.2, 3.5, 2.2), (('torso', -6.3, -15.99), 1.6, 5.0, 2.9),
+    (('torso', -9.99, -15.43), 1.4, 4.5, 4.0), (('upper_arm_r', -4.82, 3.54), 1.2, 4.0, 4.8), (('forearm_r', 2.5, 3.9), 1.2, 3.5, 5.5), (('head', 0.53, -15.47), 1.4, 4.0, 0.9)]
+BACK_ON, BACK_AT = ('torso', -5.21, -5.17), (31.0, 36.0)      # the blaze's roots go with his back (measured with his back at BACK_AT)
+LAG = 0.033        # rig time - layer time (as in make_guard_fx.py)
+
+
+def _rig():
+    here = Path(__file__).resolve().parent
+    argv, sys.argv = sys.argv, ["build_rig64.py", str(here.parent / "source"), "unused", "6"]
+    spec = importlib.util.spec_from_file_location("rig64", here.parent / "rig" / "tools" / "build_rig64.py")
+    b = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(b)
+    sys.argv = argv
+    b.W0 = b.fk({})
+    return b, b.anims()["skill_body"]["_vals"]
+
+
+B, VALS = _rig()
+
+
+def on_him_at(t, points):
+    """Where points [(part, x, y)] are at time t (art px of the rig)."""
+    v = B.sample(VALS, max(0.0, t + LAG))
+    w = B.fk(v, v["_root"][:2])
+    return [tuple(float(c) for c in (w[n] @ np.array([x, y, 1.0]))[:2]) for n, x, y in points]
 
 
 def heat_to_img(heat, im, cool=0):
@@ -229,9 +254,10 @@ GROUND = [(13.0, 2.6, 8.0, 0.3), (19.5, 1.6, 4.0, 1.7), (25.0, 2.2, 6.5, 2.9), (
           (49.0, 1.6, 3.5, 3.6), (58.5, 2.0, 5.5, 2.2)]   # x, half-width, height, phase: separate tongues across his stance, gaps between
 
 
-def _path_pts():
-    pts, acc = [np.array(PATH[0], float)], [0.0]
-    for a, b in zip(PATH, PATH[1:]):
+def _path_pts(t):
+    path = on_him_at(t, PATH_ON)
+    pts, acc = [np.array(path[0], float)], [0.0]
+    for a, b in zip(path, path[1:]):
         a, b = np.array(a, float), np.array(b, float)
         n = max(1, int(np.linalg.norm(b - a) * 2))
         for k in range(1, n + 1):
@@ -241,10 +267,11 @@ def _path_pts():
     return pts, acc
 
 
-PPTS, PACC = _path_pts()
 
 
 def take(t):
+    PPTS, PACC = _path_pts(t)
+    LICKS = [(q, w0, h0, ph) for q, (_, w0, h0, ph) in zip(on_him_at(t, [l[0] for l in LICKS_ON]), LICKS_ON)]
     im = canvas(TW, TH)
     heat = np.zeros((TH, TW))
     flare = pulse(t, T_PEAK, 0.14)
@@ -253,7 +280,7 @@ def take(t):
     head = (t - T_PULSE0) / (T_PULSE1 - T_PULSE0) * PACC[-1] if t >= T_PULSE0 else -1.0
     for (rx, ry), w0, h0, ph in LICKS:
         k = int(np.argmin([np.hypot(p[0] - rx, p[1] - ry) for p in PPTS]))
-        lit = PACC[k] <= head or t >= T_CATCH + 0.04 or ry < 12
+        lit = PACC[k] <= head or t >= T_CATCH + 0.04 or ph == 0.9
         if not lit or on_him <= 0 or t < T_CATCH - 0.03:
             continue
         g = min(1.0, (t - T_CATCH + 0.03) / 0.06)
@@ -309,7 +336,10 @@ def blaze(t):
     g = blaze_env(t)
     tb = t - T_PEAK
     kick = 1.0 + 0.25 * pulse(t, T_PEAK, 0.1)   # the impact: the blaze jumps
+    back = on_him_at(t, [BACK_ON])[0]
     for (rx, ry), w0, h0, lean, ph in BLAZE:
+        if ry < 45:   # off his back; the low ones stand on the stones
+            rx, ry = rx + back[0] - BACK_AT[0], ry + back[1] - BACK_AT[1]
         h = h0 * g * kick * (0.92 + 0.08 * math.sin(t * 19.0 + ph))
         tongue(heat, rx - BO[0], ry - BO[1], w0 * min(1.0, 0.5 + 0.6 * g), h, ph, t, 1.0, amp=0.09 * h, lean=lean * min(1.0, g + 0.25), fall=0.55 + 0.3 * (1.0 - g), wave=6.0)
         if h > 14 and t > T_CATCH + 0.05:
