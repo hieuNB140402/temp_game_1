@@ -82,12 +82,14 @@ Thứ tự đề xuất cho kế hoạch mở rộng (`De_xuat_mo_rong_gameplay_
 
 **Giới hạn FPS (Task 18.1, xong 2026-12-19):** Settings ở Home có lựa chọn 30 / 60 FPS, mặc định 30 (cả bản lưu cũ). Bot trên điện thoại luôn chạy 60 FPS vì ngân sách được duyệt ở 60 FPS, nên số đo vẫn so được với các lần trước.
 
-Lần đo gần nhất (15 phút bot) vượt 5 trên 8 ngân sách trong `tests/autoplay/perf_budget.json`:
-- Khựng ≥ 100 ms ngoài lúc chuyển màn: khoảng 19 lần mỗi phút (ngân sách 0,5). Phần lớn xảy ra ngay sau khi bấm ở Home hoặc mở popup. Mở tab SHOP lần đầu đứng hình hơn 3 giây.
-- Thời gian khung p95 22,8 ms (ngân sách 18).
-- Draw call đỉnh khoảng 800 (ngân sách 400).
-- Bộ nhớ đồ họa 329 đến 401 MB (ngân sách 256), tăng theo số hero đã xem.
-- PSS đỉnh 459 đến 490 MB (ngân sách 450).
+**Đợt tối ưu đầu (Task 20.6, xong 2026-12-22).** Lần đo gần nhất (15 phút bot, seed 777), trước và sau:
+- Khựng ≥ 100 ms ngoài lúc chuyển màn: 11,1 còn 2,0 lần mỗi phút (ngân sách 0,5), **còn vượt**. Còn lại: mở tab SHOP lần đầu (khoảng 370 ms), mở màn UPGRADE (khoảng 150 ms), RETRY BATTLE (100 đến 170 ms), đổi hero (khoảng 150 ms).
+- Thời gian khung p95: 33,4 còn 21,3 ms (ngân sách 18), **còn vượt**.
+- Draw call p95: 2.049 còn 304; đỉnh 426 (ngân sách 400), **đỉnh còn vượt nhẹ**.
+- Bộ nhớ đồ họa: 335 còn 169 MB (ngân sách 256), đạt.
+- PSS đỉnh: 556 còn 435 MB (ngân sách 450), đạt nhưng sát.
+- Chuyển màn: khung dài nhất 801 ms (ngân sách 1.500), đạt.
+- Chưa đo riêng trên máy: trận đấu của Samurai ở bản mới.
 
 Không nới ngân sách để báo cáo đạt; muốn đổi thì hỏi chủ dự án trước.
 

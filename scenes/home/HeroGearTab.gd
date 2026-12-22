@@ -16,6 +16,7 @@ const PAGE_MIN: float = 1190.0
 var _viewed_hero_id: String = SaveMigration.DEFAULT_HERO
 var _pending_trial_hero: String = ""
 var _locked: bool = false
+var _dirty: bool = false
 var _scroll: ScrollContainer
 var _page: Control
 var _avatars: HeroAvatarRow
@@ -69,14 +70,32 @@ func _ready() -> void:
 	_page.add_child(_bag)
 	var bus: Node = get_tree().root.get_node("EventBus")
 	bus.connect("ad_reward_granted", _on_ad_rewarded)
-	bus.connect("currencies_updated", func(_c: Dictionary) -> void: if is_visible_in_tree(): refresh())
-	visibility_changed.connect(func() -> void: if visible: refresh())
+	bus.connect("currencies_updated", func(_c: Dictionary) -> void: _queue_refresh())
+	visibility_changed.connect(func() -> void: if is_visible_in_tree() and _scroll.visible: refresh())
 	_page.resized.connect(_relayout)
 	_viewed_hero_id = str(_root("SaveManager").get("data").get("roster", {}).get("selectedHeroId", SaveMigration.DEFAULT_HERO))
 	refresh()
 
 
+## The wallet changed (one purchase sends it once per currency): refresh once, after all of it. Under a screen (UPGRADE, MERGE) nothing
+## shows; closing it refreshes.
+func _queue_refresh() -> void:
+	if _dirty or not _scroll.is_visible_in_tree():
+		return
+	_dirty = true
+	refresh.call_deferred()
+
+
+## A full screen over the tab: the tab stops drawing until the screen closes.
+func _cover(screen: GearSheet) -> void:
+	_scroll.visible = false
+	screen.closed.connect(func() -> void:
+		_scroll.visible = true
+		refresh())
+
+
 func refresh() -> void:
+	_dirty = false
 	var dm: Node = _root("DataManager")
 	_root("SaveManager").call("expire_hero_trial")   # a trial whose time is up ends: the selected hero goes back to the default hero
 	var roster: Dictionary = _root("SaveManager").get("data").get("roster", {})
@@ -233,14 +252,14 @@ func _open_upgrade(instance_id: String = "") -> void:
 	var screen := UpgradeScreen.new()
 	GearInfo.popup_host(self).add_child(screen)
 	screen.open_for(_viewed_hero_id, instance_id)
-	screen.closed.connect(refresh)
+	_cover(screen)
 
 
 func _open_merge() -> void:
 	var screen := MergeScreen.new()
 	GearInfo.popup_host(self).add_child(screen)
 	screen.open_for(_viewed_hero_id)
-	screen.closed.connect(refresh)
+	_cover(screen)
 
 
 func open_relic_slot(i: int) -> void:

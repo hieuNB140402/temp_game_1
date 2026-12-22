@@ -52,7 +52,8 @@ func setup_unit(new_unit_id: String, is_player_unit: bool, is_boss: bool = false
 	_using_sprite_frames = false
 	var base_dir: String = "res://assets/sprites/units/%s/" % unit_id
 	var tex_scale: float = 1.16 if is_boss else 1.0
-	var frames_path: String = UnitAssets.sprite_frames_path(base_dir, new_unit_id)
+	var rigged: bool = FileAccess.file_exists(base_dir + "rig/rig.json")   # its sheets would only be hidden: never load them beside a rig
+	var frames_path: String = "" if rigged else UnitAssets.sprite_frames_path(base_dir, new_unit_id)
 	var sf: SpriteFrames = (load(frames_path) as SpriteFrames) if not frames_path.is_empty() else null
 	anim_sprite.visible = sf != null
 	anim_sprite.sprite_frames = sf
@@ -69,7 +70,7 @@ func setup_unit(new_unit_id: String, is_player_unit: bool, is_boss: bool = false
 		var loaded_all: bool = true
 		for pose: String in POSES:
 			var path: String = base_dir + pose + ".png"
-			if ResourceLoader.exists(path):
+			if not rigged and ResourceLoader.exists(path):
 				_pose_textures[pose] = load(path)
 			else:
 				loaded_all = false

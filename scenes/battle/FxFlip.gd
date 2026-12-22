@@ -8,6 +8,7 @@ extends RefCounted
 const ROOT: String = "res://assets/sprites/vfx/karma/"
 static var _cache: Dictionary = {}
 static var _pivot: Dictionary = {}
+static var _coming: Dictionary = {}   # sheet path -> true: being read on a worker thread (warm)
 
 
 static func available(id: String) -> bool:
@@ -18,6 +19,27 @@ static func _dir(id: String) -> String:
 	return id + "/" if id.begins_with("res://") else ROOT + id + "/"
 
 
+## Starts reading these effects' sheets on a worker thread; frames() then picks them up.
+static func warm(ids: Array[String]) -> void:
+	if DisplayServer.get_name() == "headless": return   # its dummy texture storage is not made for two threads
+	for id: String in ids:
+		var path: String = _dir(id) + "sheet.png"
+		if id.is_empty() or _cache.has(id) or _coming.has(path) or not available(id): continue
+		if ResourceLoader.load_threaded_request(path) == OK: _coming[path] = true
+
+
+## Lets go of every sheet (Home shows none): what still plays keeps its own.
+static func release() -> void:
+	for path: String in _coming: ResourceLoader.load_threaded_get(path)
+	_coming.clear()
+	_cache.clear()
+	_pivot.clear()
+
+
+static func _sheet(path: String) -> Texture2D:
+	return (ResourceLoader.load_threaded_get(path) if _coming.erase(path) else load(path)) as Texture2D
+
+
 ## Builds (once) the SpriteFrames of an effect; null when it has not been rendered. The effect's pivot (meta.pivot, in frame px) is kept for play().
 static func frames(id: String) -> SpriteFrames:
 	if _cache.has(id):
@@ -25,7 +47,7 @@ static func frames(id: String) -> SpriteFrames:
 	if not available(id):
 		return null
 	var meta: Variant = JSON.parse_string(FileAccess.get_file_as_string(_dir(id) + "sheet.json"))
-	var tex: Texture2D = load(_dir(id) + "sheet.png") as Texture2D
+	var tex: Texture2D = _sheet(_dir(id) + "sheet.png")
 	if meta == null or tex == null:
 		return null
 	var list: Array = []

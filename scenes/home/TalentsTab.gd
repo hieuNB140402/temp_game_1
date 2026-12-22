@@ -31,7 +31,7 @@ func _ready() -> void:
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	UiKit.style_label(_status, 26, UiKit.CYAN, 5)
 	vb.add_child(_status)
-	visibility_changed.connect(func() -> void: if visible: refresh())
+	visibility_changed.connect(func() -> void: if is_visible_in_tree(): refresh())
 	refresh()
 
 

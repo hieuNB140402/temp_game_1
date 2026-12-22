@@ -36,12 +36,9 @@ var _blend_t: float = 0.0
 
 
 func load_rig(json_path: String) -> bool:
-	if not FileAccess.file_exists(json_path):
+	meta = RigFile.read(json_path)
+	if meta.is_empty():
 		return false
-	var raw: Variant = JSON.parse_string(FileAccess.get_file_as_string(json_path))
-	if typeof(raw) != TYPE_DICTIONARY:
-		return false
-	meta = raw as Dictionary
 	_anims = meta.get("anims", {}) as Dictionary
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR if str(meta.get("filter", "nearest")) == "linear" else CanvasItem.TEXTURE_FILTER_NEAREST
 	var parts: Array = meta.get("parts", [])

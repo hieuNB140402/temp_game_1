@@ -22,6 +22,7 @@ var _popups: Dictionary = {}
 
 
 func _ready() -> void:
+	FxFlip.release()   # the battle's effect sheets
 	HomeModals.setup(self, settings_modal)
 	_load_home_background()
 	_apply_responsive_layout()
@@ -148,7 +149,7 @@ func _refresh_hero_and_stage() -> void:
 	var hero: Dictionary = dm.call("get_hero", hero_id)
 	home_view.hero_name_lbl.text = Loc.up(str(hero.get("name", "Hero")))
 	home_view.hero_role_lbl.text = str(hero.get("archetype", ""))
-	home_view.hero_preview.setup_unit(hero_id, true, false)
+	if home_view.hero_preview.unit_id != hero_id: home_view.hero_preview.setup_unit(hero_id, true, false)   # a tab change keeps the hero that stands there
 
 	var prog: Dictionary = sm_data.get("progression", {})
 	var ch: int = int(prog.get("selectedChapter", 1))

@@ -12,6 +12,9 @@ const CARD: Vector2 = Vector2(250.0, 130.0)
 const ART_DIR: String = "res://assets/sprites/ui/avatars/%s.png"
 
 
+var _shows: int = 0   # what the row shows now (a hash): the same again costs nothing
+
+
 func _init() -> void:
 	alignment = BoxContainer.ALIGNMENT_CENTER
 	add_theme_constant_override("separation", 14)
@@ -19,6 +22,10 @@ func _init() -> void:
 
 ## `shown` is the hero on show, `active` the hero the next run uses; `open` lists the unlocked hero ids; `soon` the coming-soon heroes.
 func set_heroes(heroes: Array, shown: String, active: String, open: Array, soon: Array = []) -> void:
+	var key: int = [heroes, shown, active, open, soon].hash()
+	if key == _shows:
+		return
+	_shows = key
 	for c: Node in get_children():
 		remove_child(c)
 		c.queue_free()

@@ -9,14 +9,19 @@ const RARITY_TINT: Dictionary = {"COMMON": Color(1.0, 1.0, 1.0), "RARE": Color(0
 const RARITY_COL: Dictionary = {"COMMON": Color(0.86, 0.84, 0.78), "RARE": Color(0.45, 0.72, 1.0), "EPIC": Color(0.82, 0.55, 1.0)}
 
 var hero_id: String = ""
+var _shows: int = 0   # what the row shows now (a hash): the same again costs nothing
 
 
 func refresh(new_hero_id: String) -> void:
 	hero_id = new_hero_id
-	add_theme_constant_override("separation", 12)
-	for c: Node in get_children(): c.queue_free()
 	var open: int = RelicVault.slots_open()
 	var eq: Array[String] = RelicVault.equipped(hero_id)
+	var key: int = [hero_id, open, eq, eq.map(func(id: String) -> int: return RelicVault.level(id) if not id.is_empty() else 0)].hash()
+	if key == _shows:
+		return
+	_shows = key
+	add_theme_constant_override("separation", 12)
+	for c: Node in get_children(): c.queue_free()
 	for i: int in range(eq.size()):
 		add_child(_slot(i, eq[i], i < open))
 

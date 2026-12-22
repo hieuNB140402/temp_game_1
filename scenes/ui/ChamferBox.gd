@@ -40,54 +40,53 @@ func _draw(ci: RID, rect: Rect2) -> void:
 func _draw_oct(ci: RID, r: Rect2) -> void:
 	if minf(r.size.x, r.size.y) < 7.0 + 4.0 * rim_w:   # too small for the bevel: its polygons would fold over (a cell not yet laid out)
 		return
-	var rs := RenderingServer
+	var tb := TriBatch.new()   # the whole frame in one draw call
 	var c: float = minf(cut, minf(r.size.x, r.size.y) * 0.35)
 	if glow.a > 0.0 and glow_px > 0.0:
 		for i: int in range(5):   # stacked soft layers: brightest at the rim
 			var g: float = glow_px * (1.0 - float(i) / 5.0)
-			rs.canvas_item_add_polygon(ci, oct(r.grow(g), c + g * 0.6), PackedColorArray([Color(glow, glow.a * 0.2)]))
-	rs.canvas_item_add_polygon(ci, oct(r, c), PackedColorArray([outline]))
+			tb.poly(oct(r.grow(g), c + g * 0.6), PackedColorArray([Color(glow, glow.a * 0.2)]))
+	tb.poly(oct(r, c), PackedColorArray([outline]))
 	var band := r.grow(-1.0)
-	rs.canvas_item_add_polygon(ci, oct(band, c - 0.4), PackedColorArray([rim]))
+	tb.poly(oct(band, c - 0.4), PackedColorArray([rim]))
 	if rim_w > 0.0:
 		var mid: PackedVector2Array = oct(band.grow(-rim_w * 0.5), maxf(1.0, c - rim_w * 0.2))
-		rs.canvas_item_add_polyline(ci, PackedVector2Array([mid[6], mid[7], mid[0], mid[1]]), PackedColorArray([rim_light]), rim_w * 0.7, true)
-		rs.canvas_item_add_polyline(ci, PackedVector2Array([mid[2], mid[3], mid[4], mid[5]]), PackedColorArray([rim_dark]), rim_w * 0.7, true)
+		tb.polyline(PackedVector2Array([mid[6], mid[7], mid[0], mid[1]]), rim_light, rim_w * 0.7)
+		tb.polyline(PackedVector2Array([mid[2], mid[3], mid[4], mid[5]]), rim_dark, rim_w * 0.7)
 	var face := band.grow(-rim_w)
 	var fc: float = maxf(1.0, c - rim_w * 0.4)
 	var pts: PackedVector2Array = oct(face, fc)
 	var cols := PackedColorArray()
 	for p: Vector2 in pts:
 		cols.append(fill_top.lerp(fill_bottom, clampf((p.y - face.position.y) / maxf(1.0, face.size.y), 0.0, 1.0)))
-	rs.canvas_item_add_polygon(ci, pts, cols)
+	tb.poly(pts, cols)
 	if grain > 0.0 and face.size.x > fc * 2.0 + 4.0:
-		var tex: RID = PixelTex.speckle().get_rid()
 		var tint := Color(1, 1, 1, grain)
-		rs.canvas_item_add_texture_rect(ci, Rect2(face.position + Vector2(fc, 0.0), Vector2(face.size.x - fc * 2.0, face.size.y)), tex, true, tint)
+		tb.grain(Rect2(face.position + Vector2(fc, 0.0), Vector2(face.size.x - fc * 2.0, face.size.y)), tint)
 		for x: float in [face.position.x, face.end.x - fc]:
-			rs.canvas_item_add_texture_rect(ci, Rect2(Vector2(x, face.position.y + fc), Vector2(fc, face.size.y - fc * 2.0)), tex, true, tint)
+			tb.grain(Rect2(Vector2(x, face.position.y + fc), Vector2(fc, face.size.y - fc * 2.0)), tint)
 	if face_glow.a > 0.0:
 		for i: int in range(4):
 			var gl: PackedVector2Array = oct(face.grow(-1.5 - float(i) * 3.0), maxf(1.0, fc - float(i)))
 			gl.append(gl[0])
-			rs.canvas_item_add_polyline(ci, gl, PackedColorArray([Color(face_glow, face_glow.a * (1.0 - float(i) / 4.0))]), 3.0, true)
+			tb.polyline(gl, Color(face_glow, face_glow.a * (1.0 - float(i) / 4.0)), 3.0)
 	if inner.a > 0.0 and face.size.y > 20.0:
 		var il: PackedVector2Array = oct(face.grow(-4.0), maxf(1.0, fc - 2.0))
 		il.append(il[0])
-		rs.canvas_item_add_polyline(ci, il, PackedColorArray([inner]), 1.5, true)
+		tb.polyline(il, inner, 1.5)
 	if ornate:
-		_ornaments(ci, r, c)
+		_ornaments(tb, r, c)
 	if studs.a > 0.0 and face.size.x > 40.0 and face.size.y > 40.0:
 		var o: float = rim_w + 6.0
 		for at: Vector2 in [r.position + Vector2(o, o), Vector2(r.end.x - o - 6.0, r.position.y + o), Vector2(r.position.x + o, r.end.y - o - 6.0), r.end - Vector2(o + 6.0, o + 6.0)]:
-			rs.canvas_item_add_rect(ci, Rect2(at + Vector2(1.0, 1.0), Vector2(6.0, 6.0)), Color(outline, 0.85))
-			rs.canvas_item_add_rect(ci, Rect2(at, Vector2(5.0, 5.0)), studs)
-			rs.canvas_item_add_rect(ci, Rect2(at, Vector2(2.0, 2.0)), studs.lightened(0.45))
+			tb.rect(Rect2(at + Vector2(1.0, 1.0), Vector2(6.0, 6.0)), Color(outline, 0.85))
+			tb.rect(Rect2(at, Vector2(5.0, 5.0)), studs)
+			tb.rect(Rect2(at, Vector2(2.0, 2.0)), studs.lightened(0.45))
+	tb.flush(ci)
 
 
 ## Corner brackets and a small diamond notch at the top centre (the bottom panel's frame).
-func _ornaments(ci: RID, r: Rect2, c: float) -> void:
-	var rs := RenderingServer
+func _ornaments(tb: TriBatch, r: Rect2, c: float) -> void:
 	var arm: float = c + 22.0
 	var o: float = rim_w + 7.0
 	for sx: float in [1.0, -1.0]:
@@ -97,41 +96,43 @@ func _ornaments(ci: RID, r: Rect2, c: float) -> void:
 			var b := corner + Vector2(o * sx, (o + c * 0.5) * sy)
 			var d := corner + Vector2((o + c * 0.5) * sx, o * sy)
 			var e := corner + Vector2((o + arm) * sx, o * sy)
-			rs.canvas_item_add_polyline(ci, PackedVector2Array([a, b, d, e]), PackedColorArray([rim_light]), 2.0, true)
+			tb.polyline(PackedVector2Array([a, b, d, e]), rim_light, 2.0)
 			var k := corner + Vector2((o + 9.0) * sx, (o + 9.0) * sy)
-			rs.canvas_item_add_polygon(ci, diamond(k, 4.0, 4.0), PackedColorArray([rim_light]))
+			tb.poly(diamond(k, 4.0, 4.0), PackedColorArray([rim_light]))
 	var top := Vector2(r.position.x + r.size.x * 0.5, r.position.y + 1.0)
-	rs.canvas_item_add_polygon(ci, diamond(top, 12.0, 7.0), PackedColorArray([outline]))
-	rs.canvas_item_add_polygon(ci, diamond(top, 8.0, 4.5), PackedColorArray([rim_light]))
+	tb.poly(diamond(top, 12.0, 7.0), PackedColorArray([outline]))
+	tb.poly(diamond(top, 8.0, 4.5), PackedColorArray([rim_light]))
 
 
 ## An AP crystal: a tall hexagon, an ink edge, a darker rim, the body and (lit) a bright core with a soft glow around it.
 func _draw_hex(ci: RID, r: Rect2) -> void:
-	var rs := RenderingServer
+	var tb := TriBatch.new()
 	if glow.a > 0.0 and glow_px > 0.0:
 		for i: int in range(4):
 			var g: float = glow_px * (1.0 - float(i) / 4.0)
-			rs.canvas_item_add_polygon(ci, hexa(r.grow(g)), PackedColorArray([Color(glow, glow.a * 0.22)]))
-	rs.canvas_item_add_polygon(ci, hexa(r), PackedColorArray([outline]))
-	rs.canvas_item_add_polygon(ci, hexa(r.grow(-1.5)), PackedColorArray([fill_bottom]))
-	rs.canvas_item_add_polygon(ci, hexa(r.grow(-3.5)), PackedColorArray([fill_top]))
+			tb.poly(hexa(r.grow(g)), PackedColorArray([Color(glow, glow.a * 0.22)]))
+	tb.poly(hexa(r), PackedColorArray([outline]))
+	tb.poly(hexa(r.grow(-1.5)), PackedColorArray([fill_bottom]))
+	tb.poly(hexa(r.grow(-3.5)), PackedColorArray([fill_top]))
 	if inner.a > 0.0 and r.size.x > 14.0:
-		rs.canvas_item_add_polygon(ci, hexa(r.grow(-6.5)), PackedColorArray([inner]))
+		tb.poly(hexa(r.grow(-6.5)), PackedColorArray([inner]))
+	tb.flush(ci)
 
 
 ## The lit part of a bar: a gradient with a bright top line and a dark bottom line, its ends slightly cut.
 func _draw_fill(ci: RID, r: Rect2) -> void:
 	if r.size.x < 1.0 or r.size.y < 2.0:
 		return
-	var rs := RenderingServer
+	var tb := TriBatch.new()
 	var c: float = minf(cut, r.size.x * 0.5)
 	var pts: PackedVector2Array = oct(r, c)
 	var cols := PackedColorArray()
 	for p: Vector2 in pts:
 		cols.append(fill_top.lerp(fill_bottom, clampf((p.y - r.position.y) / r.size.y, 0.0, 1.0)))
-	rs.canvas_item_add_polygon(ci, pts, cols)
-	rs.canvas_item_add_rect(ci, Rect2(r.position + Vector2(c, 1.0), Vector2(maxf(0.0, r.size.x - c * 2.0), 2.0)), Color(fill_top.lightened(0.35), 0.55))
-	rs.canvas_item_add_rect(ci, Rect2(Vector2(r.position.x + c, r.end.y - 3.0), Vector2(maxf(0.0, r.size.x - c * 2.0), 2.0)), Color(fill_bottom.darkened(0.4), 0.6))
+	tb.poly(pts, cols)
+	tb.rect(Rect2(r.position + Vector2(c, 1.0), Vector2(maxf(0.0, r.size.x - c * 2.0), 2.0)), Color(fill_top.lightened(0.35), 0.55))
+	tb.rect(Rect2(Vector2(r.position.x + c, r.end.y - 3.0), Vector2(maxf(0.0, r.size.x - c * 2.0), 2.0)), Color(fill_bottom.darkened(0.4), 0.6))
+	tb.flush(ci)
 
 
 static func oct(r: Rect2, c: float) -> PackedVector2Array:

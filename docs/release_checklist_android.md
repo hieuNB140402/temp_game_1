@@ -76,7 +76,21 @@ Các mục chặn phát hành:
 Ngân sách: `tests/autoplay/perf_budget.json` (bạn duyệt ngày 2026-12-17, là mục tiêu cho giai đoạn hiệu năng, không phải hiện trạng). Bot đo mỗi lần chạy
 `tools/android/autoplay.sh` và ghi vào `build/autoplay/report.txt` (mục `== performance` và `== device memory`).
 
-Lượt đo gần nhất: 2026-12-17, 15 phút bot chơi (seed 91576: 10 trận, đủ 5 hero, 19 lần thắng), 0 lỗi.
+**Lượt đo gần nhất: 2026-12-22, sau đợt tối ưu đầu (Task 20.6)**, 15 phút bot, seed 777, 0 lỗi. Cùng seed nhưng hai lượt rẽ khác nhau sau vài trận đầu; Samurai không vào trận ở lượt sau.
+
+| Chỉ số | Ngân sách | Trước | Sau | Trạng thái |
+|---|---|---|---|---|
+| Thời gian khung, p95 | ≤ 18 ms | 33,4 ms | 21,3 ms | OVER |
+| Khung dài nhất lúc chuyển màn | ≤ 1500 ms | 1396 ms | 801 ms | OK |
+| Khựng ≥ 100 ms ngoài lúc chuyển màn | ≤ 0,5 lần/phút | 11,1 | 2,0 | OVER |
+| Draw call một khung | ≤ 400 | p95 2049 · đỉnh 2748 | p95 304 · đỉnh 426 | OVER (đỉnh) |
+| Bộ nhớ đồ họa (video) | ≤ 256 MB | 335 MB | 169 MB | OK |
+| Bộ nhớ app (PSS) | ≤ 450 MB | 556 MB | 435 MB | WARNING |
+| Số node | ≤ 3000 | 1355 | 1323 | OK |
+
+Các lượt cũ, để tham khảo:
+
+Lượt 2026-12-17, 15 phút bot chơi (seed 91576: 10 trận, đủ 5 hero, 19 lần thắng), 0 lỗi.
 
 | Chỉ số | Ngân sách | Đo được | Trạng thái |
 |---|---|---|---|

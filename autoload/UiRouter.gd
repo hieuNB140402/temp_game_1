@@ -75,11 +75,15 @@ func go(scene_path: String) -> void:
 		return
 	_busy = true
 	_fade.mouse_filter = Control.MOUSE_FILTER_STOP
+	var early: bool = DisplayServer.get_name() != "headless" and ResourceLoader.load_threaded_request(scene_path) == OK   # read behind the curtain while it falls
 	var tw: Tween = create_tween()
 	tw.tween_property(_fade, "modulate:a", 1.0, FADE_OUT_SEC).set_ease(Tween.EASE_IN)
 	await tw.finished
 	get_tree().paused = false
-	get_tree().change_scene_to_file(scene_path)
+	while early and ResourceLoader.load_threaded_get_status(scene_path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS: await get_tree().process_frame
+	var packed: PackedScene = ResourceLoader.load_threaded_get(scene_path) as PackedScene if early else null
+	if packed != null: get_tree().change_scene_to_packed(packed)
+	else: get_tree().change_scene_to_file(scene_path)
 	await get_tree().process_frame
 	await get_tree().process_frame
 	var tw2: Tween = create_tween()

@@ -7,7 +7,9 @@ extends Button
 var instance_id: String = ""
 var rank: String = "EMPTY"
 
+var inked: bool = false    # in a bag, GearInk writes the rank and the level
 var _selected: bool = false
+var _shows: String = "-"   # what the cell shows now: the same again costs nothing
 var _icon: TextureRect
 var _level: Label
 var _caption: Label
@@ -61,16 +63,20 @@ func _text(size: int, col: Color, align: HorizontalAlignment) -> Label:
 
 ## `wearer` is the hero id wearing it ("" for nobody), `viewed` the hero on show.
 func set_item(item: Dictionary, wearer: String = "", viewed: String = "") -> void:
+	var key: String = "%s|%s|%s|%s|%s" % [item.get("instanceId", ""), item.get("templateId", ""), item.get("level", 1), wearer, viewed]
+	if key == _shows:
+		return
+	_shows = key
 	instance_id = str(item.get("instanceId", ""))
 	rank = GearInfo.rank(item)
 	_rank_lbl.text = rank
-	_rank_lbl.add_theme_color_override("font_color", RankStyle.gear_color(rank).lightened(0.25))
-	_rank_lbl.visible = true
+	_rank_lbl.add_theme_color_override("font_color", rank_ink())
+	_rank_lbl.visible = not inked
 	var path: String = "res://assets/sprites/items/%s.png" % str(item.get("templateId", ""))
 	_icon.texture = load(path) as Texture2D if ResourceLoader.exists(path) else UiKit.icon(str(GearInfo.SLOT_ICONS.get(GearInfo.slot_of(item), "sword")))
 	_icon.modulate = Color.WHITE
 	_level.text = "Lv.%d" % int(item.get("level", 1))
-	_level.visible = true
+	_level.visible = not inked
 	_caption.visible = false
 	_badge.visible = not wearer.is_empty()
 	if _badge.visible:
@@ -82,6 +88,9 @@ func set_item(item: Dictionary, wearer: String = "", viewed: String = "") -> voi
 
 ## A free slot: the silhouette of `slot` (WEAPON, ARMOR, RING, TALISMAN) and its name.
 func set_empty(slot: String) -> void:
+	if _shows == "empty|" + slot:
+		return
+	_shows = "empty|" + slot
 	instance_id = ""
 	rank = "EMPTY"
 	_rank_lbl.visible = false
@@ -95,7 +104,17 @@ func set_empty(slot: String) -> void:
 	_apply()
 
 
+func level_text() -> String:
+	return _level.text
+
+
+func rank_ink() -> Color:
+	return RankStyle.gear_color(rank).lightened(0.25)
+
+
 func set_selected(on: bool) -> void:
+	if on == _selected:
+		return
 	_selected = on
 	_apply()
 

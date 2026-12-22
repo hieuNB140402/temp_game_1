@@ -7,7 +7,7 @@ Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
   encryption, safe area). It also says which spec in `docs/ai_specs/` to read for each feature.
 - `.claude/rules/scene-files.md`: before hand-editing `.tscn`, `.tres`, `.uid`, `project.godot` or `export_presets.cfg`.
-- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.5).
+- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.6).
 - `docs/TODO.md`: what is still open, in Vietnamese.
 
 ## Working with the owner
@@ -174,13 +174,16 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
   in the air one leg straight and one drawn up, the flame arm keeps its height and arm or staff is never rotated (whole-pixel slides), chains and threads hang and sway gently.
   Effects of Sovereign Crescent, the ultimate and the basics: `art_src/hero_althea/fx/sovereign.py`, `waning.py`, `wick.py` (each header has its usage).
 
+**Performance, first pass (PLAN Task 20.6, 2026-12-22):** draw calls p95 2049 > 304, video memory 335 > 169 MB, PSS 556 > 435 MB, hitches 11.1 > 2.0 a minute on the Pixel 3. Keep it that way: draw code-drawn shapes through `TriBatch` (one draw call a frame),
+  do not rebuild what did not change (cells and rows compare a key first), new effect sheets load through `FxWarm` / `FxFlip`, never read a `rig.json` outside `RigFile`, and no worker-thread loading when headless. Do not run `dumpsys meminfo` during a phone measurement: it freezes the game for half a second.
+
 **Open, in the owner's order:**
-1. **Pixel 3:** install the build and run the bot on it (the phone was not plugged in), and check 30 / 60 fps on the device.
+1. **Pixel 3:** the bot ran clean there on 2026-12-22 at 60 fps; the 30 fps setting and a Samurai fight are not measured yet.
 2. **Real sounds:** Diêm La Trảm (Yama's Slash) has the owner's own sound since 2026-12-22. The others are code-synth placeholders,
    swapped in with `tools/audio/wire_cues.py` (`--manifest tools/audio/aldric_cues.json` for Aldric) / `wire_enemy_cues.py`
    when the owner sends real files.
 3. **Aldric:** his unlock price, and a balance sim of his numbers (all temporary).
 4. **The other enemies,** 2 bosses among them: they wait for the owner's assets.
-5. **The performance phase,** against the approved budgets. The first leads are Home hitches and video memory.
+5. **Performance, what is left:** frame p95 21.3 ms (budget 18), hitches 2.0 a minute (0.5): the first SHOP tap, opening UPGRADE, RETRY BATTLE, changing hero.
 
 `docs/TODO.md` has the full list.
