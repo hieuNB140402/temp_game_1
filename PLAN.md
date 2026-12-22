@@ -595,3 +595,10 @@
   - Hitches: a tab change, a purchase or an upgrade no longer rebuilds the hero, the avatars, the Relics and the bag when nothing in them changed (cells are reused, a big bag fills over a few frames); a screen over the Hero tab stops the tab from drawing; `RigFile` keeps the last 3 rig files parsed; `FxWarm` reads the battle's effect sheets on a worker thread and `UiRouter` the next scene (not when headless: its dummy texture storage is not made for two threads).
   - Memory: a rigged unit no longer loads its old atlases (67 MB for the Samurai); `FxFlip.release()` lets go of the effect sheets at Home; `rendering_device/staging_buffer/max_size_mb` is 16 (default 128).
   - DoD: every suite passes in a fresh copy of the ported project, `test_layout` 444 states with 0 failures in both languages, data validation 0 errors, 0 untranslated, no `.gd` over 300 lines; the bot 0 errors, 0 violations, 0 orphan nodes (headless, windowed seeds 61, 62, 63, and the phone).
+
+- [x] **Task 20.7: every hero starts with 3 skills** DONE 2026-12-22
+  - Owner request: the real start of the game, not a test save: each hero has 3 skills open from the start, the first skill of each branch (of a 4-branch tree, the first 3 from the left).
+  - Aldric: Armor-Rending Edge, Tempo Ram, Raise the Bulwark. Samurai: Crimson Chain Slash, Purgatory Guard, Hellfire Mark. Althea: Warden's Spark, Moonmark Bolt, Gilded Aegis. Open and equipped on a new save and on a newly bought hero. The first skill of a 4th branch (Twin Collapse, Searing Shackle) keeps its price.
+  - Only `data/skill_tree.json` changed (6 nodes cost 0); `apply_economy.py` keeps them free. A save that already bought one of the 6 gets no refund, and an edited loadout is not touched.
+  - DoD: all 41 runs of the suites pass in a copy, layout 444 states with 0 failures in both languages, data validation 0 errors, the bot 0 errors.
+  - Sims: "everything" at 90 minutes without ads 47 > 46 days; Aldric on 1-1 to 1-3 with the 3 starters wins every fight, 6 to 14 actions (aims 6 to 11.5), so no enemy number changed.

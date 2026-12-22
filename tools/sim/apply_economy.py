@@ -57,6 +57,9 @@ def stages():
     wr('stages.json', d, 'emit')
 
 
+STARTERS = {'n_chain', 'n_guard', 'n_mark', 'n_rend', 'n_ram', 'n_bulwark', 'n_ac_spark', 'n_ac_moonmark', 'n_ac_aegis'}   # the first skill of the first 3 branches is free (owner, 2026-12-22)
+
+
 def tree():
     d = rd(BASE, 'skill_tree.json')
     for hid, tr in d['trees'].items():
@@ -64,6 +67,7 @@ def tree():
             c = n['cost']
             if c['hellEmber'] > 0: c['hellEmber'] = max(15, r5(c['hellEmber'] * TREE_EMBER_MULT))
             c['gold'] = r10(c['gold'] * TREE_GOLD_MULT)
+            if n['id'] in STARTERS: c['hellEmber'] = 0; c['gold'] = 0
     d['emberDrops'].update(EMBER_DROPS)
     wr('skill_tree.json', d)
 

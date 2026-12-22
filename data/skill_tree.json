@@ -98,8 +98,8 @@
           "tier": 1,
           "requires": [],
           "cost": {
-            "hellEmber": 30,
-            "gold": 660
+            "hellEmber": 0,
+            "gold": 0
           },
           "pos": [
             1,
@@ -168,8 +168,8 @@
           "tier": 1,
           "requires": [],
           "cost": {
-            "hellEmber": 30,
-            "gold": 660
+            "hellEmber": 0,
+            "gold": 0
           },
           "pos": [
             2,
@@ -352,8 +352,8 @@
           "tier": 1,
           "requires": [],
           "cost": {
-            "hellEmber": 15,
-            "gold": 330
+            "hellEmber": 0,
+            "gold": 0
           },
           "pos": [
             1,
@@ -404,8 +404,8 @@
           "tier": 1,
           "requires": [],
           "cost": {
-            "hellEmber": 30,
-            "gold": 660
+            "hellEmber": 0,
+            "gold": 0
           },
           "pos": [
             2,
@@ -588,8 +588,8 @@
           "tier": 1,
           "requires": [],
           "cost": {
-            "hellEmber": 30,
-            "gold": 660
+            "hellEmber": 0,
+            "gold": 0
           },
           "pos": [
             1,
@@ -640,8 +640,8 @@
           "tier": 1,
           "requires": [],
           "cost": {
-            "hellEmber": 15,
-            "gold": 330
+            "hellEmber": 0,
+            "gold": 0
           },
           "pos": [
             2,

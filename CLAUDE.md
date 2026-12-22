@@ -7,7 +7,7 @@ Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
   encryption, safe area). It also says which spec in `docs/ai_specs/` to read for each feature.
 - `.claude/rules/scene-files.md`: before hand-editing `.tscn`, `.tres`, `.uid`, `project.godot` or `export_presets.cfg`.
-- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.6).
+- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.7).
 - `docs/TODO.md`: what is still open, in Vietnamese.
 
 ## Working with the owner
@@ -164,7 +164,7 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
   Tools: `tools/i18n/` (`extract_data.py`, `validate_i18n.py`, `scan_code.py`, `validate_code.py`, `LocAudit.gd`), `BLADE_LANG=vi` for tests and the capture scripts (`BLADE_LANG=vi tests/test_layout.gd` must stay at 0 failures). A new string needs its table entry; run `validate_code.py scenes autoload`.
 
 **Althea Cineris (PLAN Task 20.1, 2026-12-22), the rank S hero:** the owner's 80x80 kit; mechanic `warden` (`WardenCombat`, `WardenHud`: Moonwick, Hexburn, Moonmark, Enfeeble, Fracture, Ward, Spellmirror), 12 skills on a 4-branch tree,
-  the ultimate on EXECUTE, 3,600 Gems; every hero's tree is 15% cheaper in Hell Ember. "Everything" at 90 minutes a day without ads is 33 days for the first two heroes, 47 for all three (the owner accepts more than a month). Vietnamese in `vi_althea.json`.
+  the ultimate on EXECUTE, 3,600 Gems; every hero's tree is 15% cheaper in Hell Ember. "Everything" at 90 minutes a day without ads is 33 days for the first two heroes, 46 for all three (the owner accepts more than a month). Vietnamese in `vi_althea.json`.
   `test_button_roles*` must run with `--fixed-fps 30`.
 
 **Aldric's moves reworked one by one with the owner (PLAN Task 20.3, 2026-12-22):** idle, hurt and parry kept; the other 17 moves have new clips and 60 fps effects, no balance number changed. The owner reviews the heroes
@@ -176,6 +176,8 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
 
 **Performance, first pass (PLAN Task 20.6, 2026-12-22):** draw calls p95 2049 > 304, video memory 335 > 169 MB, PSS 556 > 435 MB, hitches 11.1 > 2.0 a minute on the Pixel 3. Keep it that way: draw code-drawn shapes through `TriBatch` (one draw call a frame),
   do not rebuild what did not change (cells and rows compare a key first), new effect sheets load through `FxWarm` / `FxFlip`, never read a `rig.json` outside `RigFile`, and no worker-thread loading when headless. Do not run `dumpsys meminfo` during a phone measurement: it freezes the game for half a second.
+
+**The start of the game (PLAN Task 20.7, 2026-12-22):** every hero starts with 3 free skills, the first node of the first 3 branches (`skill_tree.json`, cost 0), open and equipped.
 
 **Open, in the owner's order:**
 1. **Pixel 3:** the bot ran clean there on 2026-12-22 at 60 fps; the 30 fps setting and a Samurai fight are not measured yet.

@@ -125,7 +125,7 @@ func rich_save(opts: Dictionary = {}) -> void:
 	(d["relics"] as Dictionary)["owned"] = {"rl_broken_bell": 1, "rl_serrated_tsuba": 3, "rl_soul_mirror": 5, "rl_flaying_hook": 2}
 	(d["relics"] as Dictionary)["equipped"] = {"hero_aldric_veyr": ["rl_serrated_tsuba", "rl_soul_mirror", ""]}   # slot 3 is still closed (Abyss floor 25)
 	var stm: Node = root.get_node("SkillTreeManager")
-	stm.call("unlock", "hero_aldric_veyr", "n_ram")   # a second skill unlocked and equipped; n_pierce and n_bulwark stay "ready"
+	stm.call("unlock", "hero_aldric_veyr", "n_ram")   # free now (n_rend, n_ram and n_bulwark are the starters); n_pierce stays "ready"
 	var now: int = int(sm.call("get_now_unix"))
 	(d["afkRewards"] as Dictionary)["lastClaimTimestamp"] = now - 5 * 3600
 	var tiers: Array[Dictionary] = Economy.weekly_ad_tiers()

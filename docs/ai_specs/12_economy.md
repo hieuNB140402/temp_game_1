@@ -13,12 +13,12 @@ opens chests with keys first and spends spare Gold on A chests, claims the AFK c
 
 | Play a day | No ads | 5 ads a day | 10 ads a day |
 |---|---|---|---|
-| 60 min | 71 days | 71 | 70 |
-| 90 min | 47 days (45-48) | 44 | 44 |
-| 120 min | 41 days | 32 | 32 |
+| 60 min | 65 days | 65 | 65 |
+| 90 min | 46 days (45-48) | 40 | 40 |
+| 120 min | 41 days | 32 | 30 |
 
-By part (90 min, no ads, median): Samurai bought day 13, all 12 Relics at level 5 day 19, the gear set done day 31, Althea bought day 45, the three trees done day 47. With 5 ads a day: Samurai day 8,
-gear day 25, Althea day 34, trees day 44 (Hell Ember only, no ad pays it). The sim player saves his Gems for Althea once he has the Samurai; one who shares them with S chests gets her later.
+By part (90 min, no ads, median): Samurai bought day 13, all 12 Relics at level 5 day 19, the gear set done day 31, Althea bought day 45, the three trees done day 46. With 5 ads a day: Samurai day 8,
+gear day 25, Althea day 34, trees day 40 (Hell Ember only, no ad pays it). The sim player saves his Gems for Althea once he has the Samurai; one who shares them with S chests gets her later.
 
 **Correction (2026-12-22):** the table approved on 2026-12-21 (31 days at 90 minutes, 29 with 5 ads) was wrong: `check_done` counted the trees as done two nodes early. Counting every node, the first two
 heroes took 37 days (36 with ads). Every tree is 15% cheaper in Hell Ember since then, which puts the first two heroes at 33 days (31 with ads).
@@ -43,7 +43,7 @@ Income per play hour (90 min a day, no ads, one sample): Gold about 9,800 (campa
 | Keys (Shop, `shop.json`) | a normal key is priced as the A chest (1,500 Gold), a special key as the S chest (200 Gems); a bundle of 5 is 10% cheaper per key, a bundle of 10 is 20% cheaper |
 | Samurai | 2,400 Gems |
 | Althea Cineris | 3,600 Gems |
-| Skill trees | Hell Ember x4.675 rounded to 5 (Samurai 700, Aldric 615, Althea 615; 15 to 125 a node), Gold x3 (45,540 for the three) |
+| Skill trees | Hell Ember x4.675 rounded to 5 (Samurai 640, Aldric 570, Althea 570; 30 to 125 a node), Gold x3 (42,240 for the three). The first skill of the first 3 branches of every hero is free (owner, 2026-12-22) |
 | Relics | drop chances x0.5 (2.5% elite, 5% boss, 17.5% chapter boss); upgrade costs unchanged (30,750 Gold and 495 Stones for all 12 to level 5); drop-only, a duplicate is Hell Ember |
 | Daily login | day 1 1,500 Gold; 2 20 Stones; 3 60 Gems; 4 2 normal keys; 5 3,000 Gold; 6 100 Gems; 7 1 special key; the ad doubles it |
 | Free reward ads | Gold 1,000 x3, Gems 20 x3, one special key x1 a day; the A chest has 2 free ads a day (4 h apart); upgrade relief pays up to 500 missing Gold; weekly tiers (3 ads 60 Gems, 5 ads 2 keys, 10 ads 1 special key) stay |

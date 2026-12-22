@@ -273,7 +273,7 @@ func _initialize() -> void:
 	var stm: Node = root.get_node("SkillTreeManager")
 	var refunded: Dictionary = stm.migrate("hero_hellfire_samurai")
 	chk("old tree progress is refunded (5+15 Ember, 250+700 Gold)", int(refunded.get("hellEmber", -1)) == 20 and int(refunded.get("gold", -1)) == 950 and sm.get_currency("hellEmber") == e0 + 20 and sm.get_currency("gold") == g0 + 950)
-	chk("... and the new tree starts clean with Crimson Chain Slash as the only free skill", stm.get_unlocked_skill_ids("hero_hellfire_samurai") == ["sk_karma_chain"] and stm.get_loadout("hero_hellfire_samurai") == ["sk_karma_chain"])
+	chk("... and the new tree starts clean with the first skill of each branch", stm.get_unlocked_skill_ids("hero_hellfire_samurai") == ["sk_karma_chain", "sk_karma_guard", "sk_karma_mark"] and stm.get_loadout("hero_hellfire_samurai") == ["sk_karma_chain", "sk_karma_guard", "sk_karma_mark"])
 	chk("migration runs once", stm.migrate("hero_hellfire_samurai").is_empty())
 	sm.add_currency("hellEmber", 200, false)
 	sm.add_currency("gold", 9000, false)

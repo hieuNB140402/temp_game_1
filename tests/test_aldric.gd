@@ -116,14 +116,15 @@ func test_tree_and_sound() -> void:
 		var ap: int = int(sk.get("apCost", 0))
 		var cost: Dictionary = nd["cost"]
 		chk("%s is one of his skills" % nd["id"], ids.has(nd["skillId"]))
-		if str(nd["id"]) == "n_rend":
-			chk("Armor-Rending Edge free", int(cost["hellEmber"]) == 0 and int(cost["gold"]) == 0 and (nd["requires"] as Array).is_empty())
+		if str(nd["id"]) in ["n_rend", "n_ram", "n_bulwark"]:   # the first skill of the first 3 branches (left to right)
+			chk("%s free" % nd["id"], int(cost["hellEmber"]) == 0 and int(cost["gold"]) == 0 and (nd["requires"] as Array).is_empty())
 		else:
 			# 3 Ember + 110 Gold per AP as designed; the economy phase (12_economy.md) made Ember x5.5 and Gold x3; with the third hero every tree got 15% cheaper in Ember (rounded to 5, at least 15)
 			chk("%s costs 3 Ember x4.675 + 110 Gold x3 per AP" % nd["id"], int(cost["hellEmber"]) == maxi(15, roundi(float(3 * ap) * 4.675 / 5.0) * 5) and int(cost["gold"]) == 330 * ap)
 		chk("%s top-down in its branch" % nd["id"], (nd["requires"] as Array).size() == (0 if int(nd["tier"]) == 1 else 1))
 	var stm: Node = root.get_node("SkillTreeManager")
 	chk("the free node is unlocked", bool(stm.call("is_unlocked", HERO, "n_rend")))
+	chk("the first skill of the 4th branch is not", not bool(stm.call("is_unlocked", HERO, "n_collapse")))
 	chk("a branch end is not", not bool(stm.call("is_unlocked", HERO, "n_heaven")))
 	var audio: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/audio.json"))
 	var hs: Dictionary = (audio.get("heroes", {}) as Dictionary).get(HERO, {}).get("skills", {})

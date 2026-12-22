@@ -69,6 +69,14 @@ func test_heroes() -> void:
 	chk("Althea is rank S, bought with more Gems than the samurai, and took the coming-soon place", str(alt["rank"]) == "S" and str(alt["unlockType"]) == "GEMS" and int(alt["unlockCost"]) > int(hell["unlockCost"]) and (dm.call("get_coming_soon_heroes") as Array).is_empty())
 	var data: Dictionary = sm.data
 	chk("a new save: Aldric is the only unlocked and the selected hero", str(data["roster"]["selectedHeroId"]) == ALD and (data["roster"]["unlockedHeroes"] as Array) == [ALD] and (data["roster"]["equipped"] as Dictionary).has(ALD) and not (data["roster"]["equipped"] as Dictionary).has(HELL))
+	var stm: Node = root.get_node("SkillTreeManager")
+	for hid: Variant in dm.call("get_skill_tree_hero_ids"):   # the start of the game: the first skill of the first 3 branches, left to right, open and equipped
+		var tree: Dictionary = dm.call("get_skill_tree", str(hid))
+		var want: Array[String] = []
+		for col: int in range(3):
+			for n: Variant in tree["nodes"]:
+				if int((n as Dictionary)["pos"][0]) == col and int((n as Dictionary)["pos"][1]) == 0: want.append(str((n as Dictionary)["skillId"]))
+		chk("a new save: %s starts with 3 skills, open and equipped" % hid, want.size() == 3 and stm.call("get_unlocked_skill_ids", hid) == want and stm.call("get_loadout", hid) == want)
 	chk("no hero sells for IAP any more", not ald.has("iapProductId") and not hell.has("iapProductId"))
 
 
