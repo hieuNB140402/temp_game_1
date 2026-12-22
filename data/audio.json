@@ -1500,6 +1500,78 @@
       "volumeDb": 3.1,
       "delayMs": 0,
       "pitchVariance": 0.0
+    },
+    "skullbeak_sk_rustle": {
+      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_rustle.wav",
+      "volumeDb": -10.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "skullbeak_sk_flick": {
+      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_flick.wav",
+      "volumeDb": -6.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "skullbeak_sk_quills": {
+      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_quills.wav",
+      "volumeDb": -6.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "skullbeak_sk_lift": {
+      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_lift.wav",
+      "volumeDb": -6.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "skullbeak_sk_wing": {
+      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_wing.wav",
+      "volumeDb": -10.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "skullbeak_sk_screech": {
+      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_screech.wav",
+      "volumeDb": -7.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "skullbeak_sk_plunge": {
+      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_plunge.wav",
+      "volumeDb": -6.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "skullbeak_sk_pierce": {
+      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_pierce.wav",
+      "volumeDb": -4.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "skullbeak_sk_croak": {
+      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_croak.wav",
+      "volumeDb": -8.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "skullbeak_sk_deathcry": {
+      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_deathcry.wav",
+      "volumeDb": -7.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "skullbeak_sk_fall": {
+      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_fall.wav",
+      "volumeDb": -7.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "skullbeak_sk_ash": {
+      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_ash.wav",
+      "volumeDb": -7.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
     }
   },
   "defaults": {
@@ -3693,6 +3765,120 @@
           "layers": [
             {
               "key": "kobold_mage_kob_hiss",
+              "delayMs": 0
+            }
+          ]
+        }
+      }
+    },
+    "enemy_skullbeak": {
+      "clips": {
+        "atk_fan_1": {
+          "layers": [
+            {
+              "key": "skullbeak_sk_rustle",
+              "delayMs": 160
+            },
+            {
+              "key": "skullbeak_sk_flick",
+              "delayMs": 660
+            },
+            {
+              "key": "skullbeak_sk_quills",
+              "delayMs": 920
+            }
+          ]
+        },
+        "atk_dive_1": {
+          "layers": [
+            {
+              "key": "skullbeak_sk_rustle",
+              "delayMs": 60
+            },
+            {
+              "key": "skullbeak_sk_lift",
+              "delayMs": 400
+            },
+            {
+              "key": "skullbeak_sk_wing",
+              "delayMs": 680
+            },
+            {
+              "key": "skullbeak_sk_flick",
+              "delayMs": 1100
+            },
+            {
+              "key": "skullbeak_sk_quills",
+              "delayMs": 1340
+            }
+          ]
+        },
+        "atk_fan_2": {
+          "layers": [
+            {
+              "key": "skullbeak_sk_flick",
+              "delayMs": 320
+            },
+            {
+              "key": "skullbeak_sk_quills",
+              "delayMs": 560
+            }
+          ]
+        },
+        "atk_dive_2": {
+          "layers": [
+            {
+              "key": "skullbeak_sk_flick",
+              "delayMs": 320
+            },
+            {
+              "key": "skullbeak_sk_quills",
+              "delayMs": 580
+            }
+          ]
+        },
+        "atk_dive_3": {
+          "layers": [
+            {
+              "key": "skullbeak_sk_wing",
+              "delayMs": 60
+            },
+            {
+              "key": "skullbeak_sk_screech",
+              "delayMs": 300
+            },
+            {
+              "key": "skullbeak_sk_plunge",
+              "delayMs": 600
+            },
+            {
+              "key": "skullbeak_sk_pierce",
+              "delayMs": 780
+            }
+          ]
+        },
+        "defeated": {
+          "layers": [
+            {
+              "key": "skullbeak_sk_deathcry",
+              "delayMs": 60
+            },
+            {
+              "key": "skullbeak_sk_fall",
+              "delayMs": 1040
+            },
+            {
+              "key": "skullbeak_sk_ash",
+              "delayMs": 1850
+            }
+          ]
+        }
+      },
+      "events": {
+        "staggered": {
+          "layers": [
+            {
+              "key": "skullbeak_sk_croak",
               "delayMs": 0
             }
           ]

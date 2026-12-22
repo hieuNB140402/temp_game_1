@@ -1,0 +1,166 @@
+{
+ "frames": [
+  {
+   "filename": "lift_gust 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 150,
+    "h": 60
+   },
+   "duration": 33
+  },
+  {
+   "filename": "lift_gust 1",
+   "frame": {
+    "x": 150,
+    "y": 0,
+    "w": 150,
+    "h": 60
+   },
+   "duration": 33
+  },
+  {
+   "filename": "lift_gust 2",
+   "frame": {
+    "x": 300,
+    "y": 0,
+    "w": 150,
+    "h": 60
+   },
+   "duration": 33
+  },
+  {
+   "filename": "lift_gust 3",
+   "frame": {
+    "x": 450,
+    "y": 0,
+    "w": 150,
+    "h": 60
+   },
+   "duration": 33
+  },
+  {
+   "filename": "lift_gust 4",
+   "frame": {
+    "x": 600,
+    "y": 0,
+    "w": 150,
+    "h": 60
+   },
+   "duration": 33
+  },
+  {
+   "filename": "lift_gust 5",
+   "frame": {
+    "x": 750,
+    "y": 0,
+    "w": 150,
+    "h": 60
+   },
+   "duration": 33
+  },
+  {
+   "filename": "lift_gust 6",
+   "frame": {
+    "x": 900,
+    "y": 0,
+    "w": 150,
+    "h": 60
+   },
+   "duration": 33
+  },
+  {
+   "filename": "lift_gust 7",
+   "frame": {
+    "x": 1050,
+    "y": 0,
+    "w": 150,
+    "h": 60
+   },
+   "duration": 33
+  },
+  {
+   "filename": "lift_gust 8",
+   "frame": {
+    "x": 1200,
+    "y": 0,
+    "w": 150,
+    "h": 60
+   },
+   "duration": 33
+  },
+  {
+   "filename": "lift_gust 9",
+   "frame": {
+    "x": 1350,
+    "y": 0,
+    "w": 150,
+    "h": 60
+   },
+   "duration": 33
+  },
+  {
+   "filename": "lift_gust 10",
+   "frame": {
+    "x": 1500,
+    "y": 0,
+    "w": 150,
+    "h": 60
+   },
+   "duration": 33
+  },
+  {
+   "filename": "lift_gust 11",
+   "frame": {
+    "x": 1650,
+    "y": 0,
+    "w": 150,
+    "h": 60
+   },
+   "duration": 33
+  },
+  {
+   "filename": "lift_gust 12",
+   "frame": {
+    "x": 1800,
+    "y": 0,
+    "w": 150,
+    "h": 60
+   },
+   "duration": 33
+  },
+  {
+   "filename": "lift_gust 13",
+   "frame": {
+    "x": 1950,
+    "y": 0,
+    "w": 150,
+    "h": 60
+   },
+   "duration": 33
+  },
+  {
+   "filename": "lift_gust 14",
+   "frame": {
+    "x": 2100,
+    "y": 0,
+    "w": 150,
+    "h": 60
+   },
+   "duration": 33
+  }
+ ],
+ "meta": {
+  "image": "sheet.png",
+  "size": {
+   "w": 2250,
+   "h": 60
+  },
+  "loop": false,
+  "pivot": [
+   75,
+   55
+  ]
+ }
+}

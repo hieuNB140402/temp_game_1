@@ -6,6 +6,7 @@ extends SceneTree
 ##   godot --headless --path . -s tools/sim/combat_sim.gd -- <measure|solve> <fights per node> <parry sigma ms> <aldric|samurai|althea> [stage filter 1:1,3:5] [out json for solve]
 ## measure: the data as it is. solve: per node, atkScale from the hits-to-kill target (analytic), then hpScale by iterating the sim until the actions match
 ## the aim; writes {"ch:st": [{node index: {hpScale, atkScale}}]} to the out file (it never edits data/stages.json).
+## Env SIMENEMY=<enemy id>: only the nodes that field it, against it alone.
 ## Parry model: every enemy hit is answered with a tap offset from its impact by N(0, sigma) ms (Dodge for unblockable hits).
 
 const GEAR_ITEMS: Array[String] = ["eq_iron_katana", "eq_tattered_haori", "eq_bone_signet", "eq_ember_charm"]   # one R item a slot: no passives, so only the level moves the stats
@@ -279,6 +280,11 @@ func _pass(fights: int, sigma: float, only: PackedStringArray, mode: String, hp_
 			var members: Array = groups[rk] as Array
 			var node: Dictionary = (battles[int(members[0])] as Dictionary).duplicate(true)
 			var pool: Array = node.get("enemyPool", [node["enemyId"]]) as Array
+			var alone: String = OS.get_environment("SIMENEMY")   # only the nodes that field this enemy, against it alone (to compare the enemies of one pool)
+			if alone != "":
+				if not pool.has(alone): continue
+				pool = [alone]
+				node["enemyId"] = alone
 			var aim: Dictionary = aims[rk] as Dictionary
 			if not rank_filter.is_empty() and str(dm.get_enemy(str(pool[0])).get("rank", "")) != rank_filter: continue
 			var hk: String = "%s|%s" % [key, rk]

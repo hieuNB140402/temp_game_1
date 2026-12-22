@@ -105,6 +105,16 @@ Per stage (HP, ATK, and the hero actions measured):
 | 3-4 | 28 | 6,425 HP, ATK 247 (5.8) | 5,440 HP, ATK 242 (8.4) | 7,208 HP, ATK 242 (11.7) |
 | 3-5 | 30 | 6,625 HP, ATK 265 (5.9) | 6,120 HP, ATK 256 (9.2) | 28,968 HP, ATK 282 (21.1) |
 
+The four B enemies one by one (2026-12-23, `SIMENEMY=<id>`, 40 fights on each of the 20 stages, sigma 90, Aldric / the Samurai): they share a node's scales, so their base stats make the difference.
+
+| Enemy | Actions (5 - 7) | Staggers / fight (0.5) | Attacks to kill (8) | Worst hit |
+|---|---|---|---|---|
+| Gargoyle | 6.3 / 5.5 | 0.63 / 0.55 | 8.8 / 7.9 | 9.4% / 10.6% |
+| Gargoyle Spearman | 6.2 / 5.4 | 0.58 / 0.54 | 8.8 / 7.9 | 9.4% / 10.6% |
+| Kobold Mage | 5.5 / 5.0 | 0.28 / 0.31 | 6.3 / 5.6 | 9.9% / 11.1% |
+| Skullbeak, first temporary stats (220 / 42 / 10 / 100), replaced | 5.2 / 4.9 | 0.76 / 0.82 | 5.6 / 5.0 | 9.9% / 11.1% |
+| Skullbeak, in the game (250 / 36 / 10 / 130, the owner approved it 2026-12-23) | 5.8 / 5.8 | 0.41 / 0.68 | 6.5 / 5.8 | 8.5% / 9.5% |
+
 ## 5. Break
 
 Rules (all in `mechanics.json` `stagger`, code in `CombatMech`, `07_combat_mechanics.md`): the gauge of every enemy is its data times `gaugeMultByRank`; a gauge that

@@ -21,7 +21,7 @@ game is not released); there is no migration.
 
 | Rank | Colour (frame) | Heroes | Enemies |
 |---|---|---|---|
-| B | blue | Aldric Veyr, **the default hero** (the only one unlocked at the start) | normal: `enemy_gargoyle`, `enemy_kobold_mage`, `enemy_spearman` |
+| B | blue | Aldric Veyr, **the default hero** (the only one unlocked at the start) | normal: `enemy_gargoyle`, `enemy_kobold_mage`, `enemy_spearman`, `enemy_skullbeak` (since 2026-12-23) |
 | A | orange | Hellfire Samurai (bought in the Shop) | elite: `enemy_malvok`, `enemy_vaelor` |
 | S | gold | Althea Cineris (bought in the Shop, 3,600 Gems; since 2026-12-22, she took the coming-soon place) | boss: `enemy_veyrath` |
 
@@ -29,7 +29,7 @@ game is not released); there is no migration.
   an A hero is a little stronger or harder than a B hero, and a B hero can finish the game. Heroes cost **Gems** (price TBD).
 - **Removed from the game** (data, nodes, pools, sprites, sounds): `enemy_hollow_footman`, `enemy_plague_acolyte`,
   `enemy_crypt_hound`, `enemy_iron_flagellant`, `enemy_choir_inquisitor`, `enemy_cathedral_warden`.
-- Stages (20 kept): normal nodes draw from the three B enemies, an elite node draws Malvok or Vaelor, an ordinary stage ends
+- Stages (20 kept): normal nodes draw from the four B enemies, an elite node draws Malvok or Vaelor, an ordinary stage ends
   with a stronger A elite (boss-sized numbers), and only a chapter's last stage (1-10, 2-5, 3-5) ends with Veyrath.
 - The 7 endgame modes stay; their pools are rebuilt from the six enemies (normal = B, elite = A, boss = Veyrath; Boss Rush
   becomes Malvok, Vaelor, Veyrath). They repeat enemies until more are drawn. More enemies and a fourth hero come later.

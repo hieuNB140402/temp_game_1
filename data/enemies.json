@@ -2327,6 +2327,578 @@
           ]
         }
       ]
+    },
+    {
+      "id": "enemy_skullbeak",
+      "name": "Skullbeak",
+      "tier": "NORMAL",
+      "rank": "B",
+      "baseStats": {
+        "maxHp": 250,
+        "attack": 36,
+        "defense": 10,
+        "maxBreakGauge": 130
+      },
+      "phase2ThresholdHpRatio": 0.0,
+      "attacks": [
+        {
+          "id": "atk_skullbeak_fan",
+          "name": "Feather Fan",
+          "intentIcon": "COMBO_2",
+          "phase": 1,
+          "weight": 20,
+          "approach": "none",
+          "hits": [
+            {
+              "telegraphCueMs": 450,
+              "impactTimeMs": 1150,
+              "damageMultiplier": 0.6,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_fan_1",
+              "fx": [
+                {
+                  "flare": "ff5a50",
+                  "at": "eye",
+                  "t": -0.46,
+                  "size": 64
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_skullbeak/wing_arc",
+                  "at": "wing_l_wrist",
+                  "t": -0.27,
+                  "px": 3.31,
+                  "dx": -10,
+                  "dy": -26
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_skullbeak/feather_dart",
+                  "at": "wing_l_mid",
+                  "t": -0.23,
+                  "px": 3.97,
+                  "dy": -30,
+                  "to": "hero_chest",
+                  "to_dy": -70,
+                  "travel": 0.2,
+                  "aim": true,
+                  "loop": true,
+                  "life": 0.2
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_skullbeak/feather_dart",
+                  "at": "wing_l_mid",
+                  "t": -0.208,
+                  "px": 3.97,
+                  "dy": 24,
+                  "to": "hero_chest",
+                  "to_dy": 34,
+                  "travel": 0.2,
+                  "aim": true,
+                  "loop": true,
+                  "life": 0.2
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_skullbeak/feather_dart",
+                  "at": "wing_l_mid",
+                  "t": -0.186,
+                  "px": 3.97,
+                  "dy": -6,
+                  "to": "hero_chest",
+                  "to_dy": -34,
+                  "travel": 0.2,
+                  "aim": true,
+                  "loop": true,
+                  "life": 0.2
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_skullbeak/feather_dart",
+                  "at": "wing_l_mid",
+                  "t": -0.164,
+                  "px": 3.97,
+                  "dy": 44,
+                  "to": "hero_chest",
+                  "to_dy": 66,
+                  "travel": 0.2,
+                  "aim": true,
+                  "loop": true,
+                  "life": 0.2
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_skullbeak/feather_dart",
+                  "at": "wing_l_mid",
+                  "t": -0.142,
+                  "px": 3.97,
+                  "dy": 8,
+                  "to": "hero_chest",
+                  "to_dy": 0,
+                  "travel": 0.2,
+                  "aim": true,
+                  "loop": true,
+                  "life": 0.2
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_skullbeak/feather_hit",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 3.97
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_skullbeak/feather_stuck",
+                  "at": "hero_ground",
+                  "t": 0.02,
+                  "px": 3.31,
+                  "dx": -30,
+                  "dy": 18
+                },
+                {
+                  "shake": [
+                    5,
+                    0.12
+                  ]
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 1430,
+              "impactTimeMs": 1910,
+              "damageMultiplier": 0.8,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_fan_2",
+              "fx": [
+                {
+                  "flare": "ff5a50",
+                  "at": "wing_r_wrist",
+                  "t": -0.34,
+                  "size": 70
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_skullbeak/wing_arc_down",
+                  "at": "wing_r_wrist",
+                  "t": -0.27,
+                  "px": 3.31,
+                  "dx": 0,
+                  "dy": 24
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_skullbeak/feather_dart",
+                  "at": "mouth",
+                  "t": -0.21,
+                  "px": 4.4,
+                  "dy": -60,
+                  "to": "hero_chest",
+                  "to_dy": -84,
+                  "travel": 0.19,
+                  "aim": true,
+                  "loop": true,
+                  "life": 0.19
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_skullbeak/feather_dart",
+                  "at": "mouth",
+                  "t": -0.192,
+                  "px": 4.4,
+                  "dy": 30,
+                  "to": "hero_chest",
+                  "to_dy": 40,
+                  "travel": 0.19,
+                  "aim": true,
+                  "loop": true,
+                  "life": 0.19
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_skullbeak/feather_dart",
+                  "at": "mouth",
+                  "t": -0.174,
+                  "px": 4.4,
+                  "dy": -34,
+                  "to": "hero_chest",
+                  "to_dy": -46,
+                  "travel": 0.19,
+                  "aim": true,
+                  "loop": true,
+                  "life": 0.19
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_skullbeak/feather_dart",
+                  "at": "mouth",
+                  "t": -0.156,
+                  "px": 4.4,
+                  "dy": 56,
+                  "to": "hero_chest",
+                  "to_dy": 78,
+                  "travel": 0.19,
+                  "aim": true,
+                  "loop": true,
+                  "life": 0.19
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_skullbeak/feather_dart",
+                  "at": "mouth",
+                  "t": -0.138,
+                  "px": 4.4,
+                  "dy": -6,
+                  "to": "hero_chest",
+                  "to_dy": -8,
+                  "travel": 0.19,
+                  "aim": true,
+                  "loop": true,
+                  "life": 0.19
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_skullbeak/feather_dart",
+                  "at": "mouth",
+                  "t": -0.12,
+                  "px": 4.4,
+                  "dy": 14,
+                  "to": "hero_chest",
+                  "to_dy": 16,
+                  "travel": 0.19,
+                  "aim": true,
+                  "loop": true,
+                  "life": 0.19
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_skullbeak/feather_dart",
+                  "at": "mouth",
+                  "t": -0.102,
+                  "px": 4.4,
+                  "dy": -90,
+                  "to": "hero_chest",
+                  "to_dy": -110,
+                  "travel": 0.19,
+                  "aim": true,
+                  "loop": true,
+                  "life": 0.19
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_skullbeak/feather_hit",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_skullbeak/feather_stuck",
+                  "at": "hero_ground",
+                  "t": 0.02,
+                  "px": 3.31,
+                  "dx": 40,
+                  "flip": true,
+                  "dy": 18
+                },
+                {
+                  "shake": [
+                    7,
+                    0.16
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "atk_skullbeak_dive",
+          "name": "Skyfall Dive",
+          "intentIcon": "COMBO_3",
+          "phase": 1,
+          "weight": 20,
+          "approach": "none",
+          "hits": [
+            {
+              "telegraphCueMs": 600,
+              "impactTimeMs": 1300,
+              "damageMultiplier": 0.6,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_dive_1",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_skullbeak/lift_gust",
+                  "at": "ground_mid",
+                  "t": -0.96,
+                  "px": 3.97
+                },
+                {
+                  "flare": "ff5a50",
+                  "at": "eye",
+                  "t": -0.4,
+                  "size": 64
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_skullbeak/wing_arc",
+                  "at": "wing_l_wrist",
+                  "t": -0.25,
+                  "px": 3.31,
+                  "dx": -10,
+                  "dy": -26
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_skullbeak/feather_dart",
+                  "at": "wing_l_mid",
+                  "t": -0.21,
+                  "px": 3.97,
+                  "dy": -26,
+                  "to": "hero_chest",
+                  "to_dy": -64,
+                  "travel": 0.19,
+                  "aim": true,
+                  "loop": true,
+                  "life": 0.19
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_skullbeak/feather_dart",
+                  "at": "wing_l_mid",
+                  "t": -0.19,
+                  "px": 3.97,
+                  "dy": 24,
+                  "to": "hero_chest",
+                  "to_dy": 38,
+                  "travel": 0.19,
+                  "aim": true,
+                  "loop": true,
+                  "life": 0.19
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_skullbeak/feather_dart",
+                  "at": "wing_l_mid",
+                  "t": -0.17,
+                  "px": 3.97,
+                  "dy": -4,
+                  "to": "hero_chest",
+                  "to_dy": -30,
+                  "travel": 0.19,
+                  "aim": true,
+                  "loop": true,
+                  "life": 0.19
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_skullbeak/feather_dart",
+                  "at": "wing_l_mid",
+                  "t": -0.15,
+                  "px": 3.97,
+                  "dy": 44,
+                  "to": "hero_chest",
+                  "to_dy": 70,
+                  "travel": 0.19,
+                  "aim": true,
+                  "loop": true,
+                  "life": 0.19
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_skullbeak/feather_dart",
+                  "at": "wing_l_mid",
+                  "t": -0.13,
+                  "px": 3.97,
+                  "dy": 8,
+                  "to": "hero_chest",
+                  "to_dy": 4,
+                  "travel": 0.19,
+                  "aim": true,
+                  "loop": true,
+                  "life": 0.19
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_skullbeak/feather_hit",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 3.97
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_skullbeak/feather_stuck",
+                  "at": "hero_ground",
+                  "t": 0.02,
+                  "px": 3.31,
+                  "dx": -30,
+                  "dy": 18,
+                  "flip": false
+                },
+                {
+                  "shake": [
+                    5,
+                    0.12
+                  ]
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 1560,
+              "impactTimeMs": 2040,
+              "damageMultiplier": 0.6,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_dive_2",
+              "fx": [
+                {
+                  "flare": "ff5a50",
+                  "at": "wing_r_wrist",
+                  "t": -0.36,
+                  "size": 70
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_skullbeak/wing_arc_down",
+                  "at": "wing_r_wrist",
+                  "t": -0.28,
+                  "px": 3.31,
+                  "dy": 24
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_skullbeak/feather_dart",
+                  "at": "mouth",
+                  "t": -0.23,
+                  "px": 3.97,
+                  "dy": -40,
+                  "to": "hero_chest",
+                  "to_dy": -76,
+                  "travel": 0.2,
+                  "aim": true,
+                  "loop": true,
+                  "life": 0.2
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_skullbeak/feather_dart",
+                  "at": "mouth",
+                  "t": -0.21,
+                  "px": 3.97,
+                  "dy": 30,
+                  "to": "hero_chest",
+                  "to_dy": 44,
+                  "travel": 0.2,
+                  "aim": true,
+                  "loop": true,
+                  "life": 0.2
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_skullbeak/feather_dart",
+                  "at": "mouth",
+                  "t": -0.19,
+                  "px": 3.97,
+                  "dy": -20,
+                  "to": "hero_chest",
+                  "to_dy": -40,
+                  "travel": 0.2,
+                  "aim": true,
+                  "loop": true,
+                  "life": 0.2
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_skullbeak/feather_dart",
+                  "at": "mouth",
+                  "t": -0.17,
+                  "px": 3.97,
+                  "dy": 50,
+                  "to": "hero_chest",
+                  "to_dy": 80,
+                  "travel": 0.2,
+                  "aim": true,
+                  "loop": true,
+                  "life": 0.2
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_skullbeak/feather_dart",
+                  "at": "mouth",
+                  "t": -0.15,
+                  "px": 3.97,
+                  "dy": -2,
+                  "to": "hero_chest",
+                  "to_dy": -8,
+                  "travel": 0.2,
+                  "aim": true,
+                  "loop": true,
+                  "life": 0.2
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_skullbeak/feather_dart",
+                  "at": "mouth",
+                  "t": -0.13,
+                  "px": 3.97,
+                  "dy": 14,
+                  "to": "hero_chest",
+                  "to_dy": 18,
+                  "travel": 0.2,
+                  "aim": true,
+                  "loop": true,
+                  "life": 0.2
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_skullbeak/feather_hit",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 3.97
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_skullbeak/feather_stuck",
+                  "at": "hero_ground",
+                  "t": 0.02,
+                  "px": 3.31,
+                  "dx": 40,
+                  "dy": 18,
+                  "flip": true
+                },
+                {
+                  "shake": [
+                    5,
+                    0.12
+                  ]
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 2500,
+              "impactTimeMs": 3100,
+              "damageMultiplier": 1.0,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_dive_3",
+              "approach": "dive",
+              "reach": 165,
+              "diveFrom": 289,
+              "diveMs": 180,
+              "fx": [
+                {
+                  "flare": "ff3a3a",
+                  "at": "beak",
+                  "t": -0.26,
+                  "size": 130
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_skullbeak/dive_streak",
+                  "at": "hero_chest",
+                  "t": -0.1,
+                  "px": 3.97,
+                  "dx": 10,
+                  "dy": 30
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_skullbeak/dive_impact",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 3.97,
+                  "dy": 30
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_skullbeak/ground_crack",
+                  "at": "hero_ground",
+                  "t": 0.02,
+                  "px": 3.97,
+                  "dy": 8
+                },
+                {
+                  "shake": [
+                    12,
+                    0.24
+                  ],
+                  "stop": 0.06
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

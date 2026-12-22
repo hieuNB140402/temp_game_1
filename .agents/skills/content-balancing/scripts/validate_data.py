@@ -162,8 +162,8 @@ def validate(data_dir: Path, assets_dir: Path | None) -> List[str]:
             for sid in atk.get("reactTo", []):
                 if sid not in skill_ids:
                     errors.append(f"[{actx}] reactTo names an unknown skill '{sid}'")
-            if atk.get("approach", "walk") not in ("walk", "dash", "none"):
-                errors.append(f"[{actx}] approach must be walk, dash or none")
+            if atk.get("approach", "walk") not in ("walk", "dash", "dive", "none"):
+                errors.append(f"[{actx}] approach must be walk, dash, dive or none")
             if int(atk.get("maxPhase", 99)) < int(atk.get("phase", 1)):
                 errors.append(f"[{actx}] maxPhase below phase")
             for hit in atk.get("hits", []):

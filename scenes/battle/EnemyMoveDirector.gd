@@ -9,6 +9,8 @@ extends Node
 ## approach (attack): "walk" (default) slides in during the cue; "dash" holds still, then rushes in just before the strike (a feint
 ## jerks forward at the feint time first); "none" stays put. "reach" (px) overrides how close he comes (rig.json "reach": a cleaver's length;
 ## a claw or the horns need less). "push" (px): the hero is thrown back by the hit, or slides back on a dodge; negative pulls him in on a hit.
+## "dive" (a flyer, the Skullbeak): it glides to "diveFrom" px from the hero, hangs there DIVE_HANG_SEC, then plunges to "reach" in the last "diveMs"
+## and arrives with the blow (the clip falls with the same quadratic ease over the same time, so the path is a straight line).
 ## A hit's own "approach" / "reach" / "push" override the attack's (Veyrath's gusts stay put, his dive dashes in).
 ## Frenzy (enemy "frenzy": {phase}): from that phase on, the rig's smears burn blood red (EnemyRigFx.frenzy).
 ## hit "fx": [{"id", "at", "t", "dx", "dy", "rot", "flip", "px", "additive", "speed"}]: pixel sheets (FxFlip; an enemy's own are full res:// folders)
@@ -18,6 +20,7 @@ extends Node
 ## carries the sheet there, "aim" turns it along its flight (the sheet drawn flying left), "loop" + "life" (s) keep a looping sheet that long.
 
 const DASH_SEC: float = 0.16
+const DIVE_HANG_SEC: float = 0.1
 const HOME_AFTER_SEC: float = 0.45   # the hero's hop clear of the reaction (_on_defense) plays out before he steps home through the shadows
 
 var hud: BattleHUD
@@ -124,6 +127,13 @@ func approach(sec: float, tti: float) -> void:
 	actor.adopt_action_tween(tw)
 	if mode == "walk":
 		tw.tween_property(actor, "position:x", target, clampf(sec, 0.08, 1.2)).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+		return
+	if mode == "dive":
+		var plunge: float = float(hit.get("diveMs", 180)) / 1000.0
+		tw.tween_property(actor, "position:x", hud.hero_actor.position.x + float(hit.get("diveFrom", 320.0)), maxf(0.05, tti - plunge - DIVE_HANG_SEC)).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		tw.tween_interval(DIVE_HANG_SEC)
+		tw.tween_callback(actor.spawn_afterimage_trail.bind(5, 0.03, Color(0.42, 0.16, 0.26, 0.6)))
+		tw.tween_property(actor, "position:x", target, plunge).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 		return
 	var feint: float = float(hit.get("feintOffsetMs", 0)) / 1000.0
 	var wait: float = maxf(0.0, sec - DASH_SEC)

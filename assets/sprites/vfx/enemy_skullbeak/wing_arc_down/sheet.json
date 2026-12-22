@@ -1,0 +1,126 @@
+{
+ "frames": [
+  {
+   "filename": "wing_arc_down 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "wing_arc_down 1",
+   "frame": {
+    "x": 136,
+    "y": 0,
+    "w": 136,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "wing_arc_down 2",
+   "frame": {
+    "x": 272,
+    "y": 0,
+    "w": 136,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "wing_arc_down 3",
+   "frame": {
+    "x": 408,
+    "y": 0,
+    "w": 136,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "wing_arc_down 4",
+   "frame": {
+    "x": 544,
+    "y": 0,
+    "w": 136,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "wing_arc_down 5",
+   "frame": {
+    "x": 680,
+    "y": 0,
+    "w": 136,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "wing_arc_down 6",
+   "frame": {
+    "x": 816,
+    "y": 0,
+    "w": 136,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "wing_arc_down 7",
+   "frame": {
+    "x": 952,
+    "y": 0,
+    "w": 136,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "wing_arc_down 8",
+   "frame": {
+    "x": 1088,
+    "y": 0,
+    "w": 136,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "wing_arc_down 9",
+   "frame": {
+    "x": 1224,
+    "y": 0,
+    "w": 136,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "wing_arc_down 10",
+   "frame": {
+    "x": 1360,
+    "y": 0,
+    "w": 136,
+    "h": 136
+   },
+   "duration": 33
+  }
+ ],
+ "meta": {
+  "image": "sheet.png",
+  "size": {
+   "w": 1496,
+   "h": 136
+  },
+  "loop": false,
+  "pivot": [
+   68.0,
+   68.0
+  ]
+ }
+}

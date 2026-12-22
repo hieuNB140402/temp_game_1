@@ -1,6 +1,6 @@
 # Việc chưa làm: Blade Pulse
 
-Cập nhật: 2026-12-22. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đến 15.7, 16.1, 16.2 đang làm). Việc phát hành chi tiết nằm ở
+Cập nhật: 2026-12-23. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đến 15.7, 16.1, 16.2 đang làm). Việc phát hành chi tiết nằm ở
 `docs/release_checklist_android.md`. Ở đây chỉ gom những việc còn dở, theo thứ tự nên làm.
 
 **VIỆC CÒN PHẢI LÀM: đổi nền trận (Đợt 3 của màn chơi chính, ghi 2026-12-23).** Hiện cả 20 màn dùng chung một nền `bg_battle.png`.
@@ -8,6 +8,10 @@ Cập nhật: 2026-12-22. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đ�
 - [ ] Chỉnh từng ảnh về lưới pixel và bảng màu của game, gửi bạn duyệt từng cái.
 - [ ] Gắn nền theo chương và trận boss; mỗi màn trong chương đổi nhẹ ánh sáng, thời tiết; các chế độ dùng lại nền hợp với kẻ địch.
 - [ ] Chạy test, xem bộ nhớ và FPS trên Pixel 3.
+
+**Quái thường Skullbeak, Quạ Mỏ Sọ (Task 20.12, 2026-12-23): đã vào game, chia đều chỗ với 3 quái thường kia** (42 nút thường, Trial, Abyss, Treasure). Rig 18 bộ phận, 7 trạng thái, 2 chiêu (Feather Fan, Skyfall Dive), đều đã duyệt. Việc còn lại:
+- [ ] Âm thanh thật (đang là 12 âm tạm, `tools/audio/skullbeak_cues.json`).
+- [ ] Chạy thử trên Pixel 3.
 
 **Màn chơi chính, sửa 8 vấn đề (Task 20.10 và 20.11, 2026-12-23): Đợt 1 và 2 đã vào game** (chống bấm loạn, bảng LƯỢT CỦA BẠN, chữ gọn, một hàng trạng thái, thẻ chi tiết, tranh trên nút chiêu). Còn mở: chưa chạy trên Pixel 3 (xem cỡ icon, huy hiệu và chữ trên máy thật).
 

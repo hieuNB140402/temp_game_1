@@ -1,0 +1,196 @@
+{
+ "frames": [
+  {
+   "filename": "feather_puff 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feather_puff 1",
+   "frame": {
+    "x": 84,
+    "y": 0,
+    "w": 84,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feather_puff 2",
+   "frame": {
+    "x": 168,
+    "y": 0,
+    "w": 84,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feather_puff 3",
+   "frame": {
+    "x": 252,
+    "y": 0,
+    "w": 84,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feather_puff 4",
+   "frame": {
+    "x": 336,
+    "y": 0,
+    "w": 84,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feather_puff 5",
+   "frame": {
+    "x": 420,
+    "y": 0,
+    "w": 84,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feather_puff 6",
+   "frame": {
+    "x": 504,
+    "y": 0,
+    "w": 84,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feather_puff 7",
+   "frame": {
+    "x": 588,
+    "y": 0,
+    "w": 84,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feather_puff 8",
+   "frame": {
+    "x": 672,
+    "y": 0,
+    "w": 84,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feather_puff 9",
+   "frame": {
+    "x": 756,
+    "y": 0,
+    "w": 84,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feather_puff 10",
+   "frame": {
+    "x": 840,
+    "y": 0,
+    "w": 84,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feather_puff 11",
+   "frame": {
+    "x": 924,
+    "y": 0,
+    "w": 84,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feather_puff 12",
+   "frame": {
+    "x": 1008,
+    "y": 0,
+    "w": 84,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feather_puff 13",
+   "frame": {
+    "x": 1092,
+    "y": 0,
+    "w": 84,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feather_puff 14",
+   "frame": {
+    "x": 1176,
+    "y": 0,
+    "w": 84,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feather_puff 15",
+   "frame": {
+    "x": 1260,
+    "y": 0,
+    "w": 84,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feather_puff 16",
+   "frame": {
+    "x": 1344,
+    "y": 0,
+    "w": 84,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feather_puff 17",
+   "frame": {
+    "x": 1428,
+    "y": 0,
+    "w": 84,
+    "h": 76
+   },
+   "duration": 33
+  }
+ ],
+ "meta": {
+  "image": "sheet.png",
+  "size": {
+   "w": 1512,
+   "h": 76
+  },
+  "loop": false,
+  "pivot": [
+   36,
+   38
+  ]
+ }
+}

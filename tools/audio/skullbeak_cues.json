@@ -1,0 +1,194 @@
+{
+ "_doc": "Sound cues of the Skullbeak: one file per id (id.wav / .m4a / .mp3 ...). tools/audio/wire_enemy_cues.py wire <folder> --manifest tools/audio/skullbeak_cues.json converts what is there and wires data/audio.json \"enemies\" (tools/audio/synth_skullbeak.py makes placeholder wavs for every cue). clips: rig clip -> ms from the clip's start (the blow is the clip's `hit`). event: a battle event of the enemy. priority 1 = core, 2 = optional.",
+ "enemy": "enemy_skullbeak",
+ "cues": [
+  {
+   "id": "sk_rustle",
+   "clips": {
+    "atk_fan_1": [
+     160
+    ],
+    "atk_dive_1": [
+     60
+    ]
+   },
+   "priority": 2,
+   "moment": "Cụp cánh lấy đà",
+   "length": "0.4 s",
+   "feel": "lông cánh cọ sột soạt",
+   "volumeDb": -10.0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "sk_flick",
+   "clips": {
+    "atk_fan_1": [
+     660
+    ],
+    "atk_fan_2": [
+     320
+    ],
+    "atk_dive_1": [
+     1100
+    ],
+    "atk_dive_2": [
+     320
+    ]
+   },
+   "priority": 1,
+   "moment": "Phẩy cánh bắn lông",
+   "length": "0.35 s",
+   "feel": "vút gió gắt, chùm lông rít đi",
+   "volumeDb": -6.0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "sk_quills",
+   "clips": {
+    "atk_fan_1": [
+     920
+    ],
+    "atk_fan_2": [
+     560
+    ],
+    "atk_dive_1": [
+     1340
+    ],
+    "atk_dive_2": [
+     580
+    ]
+   },
+   "priority": 1,
+   "moment": "Lông cắm trúng hero",
+   "length": "0.4 s",
+   "feel": "phập phập liên tiếp, sắc và khô",
+   "volumeDb": -6.0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "sk_lift",
+   "clips": {
+    "atk_dive_1": [
+     400
+    ]
+   },
+   "priority": 1,
+   "moment": "Đập cánh cất lên",
+   "length": "0.6 s",
+   "feel": "phành trầm nặng, gió dội xuống đất",
+   "volumeDb": -6.0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "sk_wing",
+   "clips": {
+    "atk_dive_1": [
+     680
+    ],
+    "atk_dive_3": [
+     60
+    ]
+   },
+   "priority": 2,
+   "moment": "Vỗ cánh giữ độ cao",
+   "length": "0.35 s",
+   "feel": "phạch cánh lớn",
+   "volumeDb": -10.0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "sk_screech",
+   "clips": {
+    "atk_dive_3": [
+     300
+    ]
+   },
+   "priority": 1,
+   "moment": "Rít báo cú lao",
+   "length": "0.5 s",
+   "feel": "tiếng quạ rít cao, khàn",
+   "volumeDb": -7.0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "sk_plunge",
+   "clips": {
+    "atk_dive_3": [
+     600
+    ]
+   },
+   "priority": 1,
+   "moment": "Lao xuống",
+   "length": "0.3 s",
+   "feel": "gió xé tăng dần rồi tắt",
+   "volumeDb": -6.0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "sk_pierce",
+   "clips": {
+    "atk_dive_3": [
+     780
+    ]
+   },
+   "priority": 1,
+   "moment": "Mỏ đâm trúng, đất nứt",
+   "length": "0.7 s",
+   "feel": "đâm phập nặng, đá vỡ",
+   "volumeDb": -4.0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "sk_croak",
+   "event": "staggered",
+   "priority": 2,
+   "moment": "Bị Break, choáng",
+   "length": "0.6 s",
+   "feel": "tiếng quạ khàn đục",
+   "volumeDb": -8.0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "sk_deathcry",
+   "clips": {
+    "defeated": [
+     60
+    ]
+   },
+   "priority": 2,
+   "moment": "Chết: kêu thét",
+   "length": "0.8 s",
+   "feel": "rít dài rồi nghẹn",
+   "volumeDb": -7.0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "sk_fall",
+   "clips": {
+    "defeated": [
+     1040
+    ]
+   },
+   "priority": 2,
+   "moment": "Đổ sấp xuống đá",
+   "length": "0.5 s",
+   "feel": "thân đổ nặng, cánh đập đất",
+   "volumeDb": -7.0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "sk_ash",
+   "clips": {
+    "defeated": [
+     1850
+    ]
+   },
+   "priority": 1,
+   "moment": "Cháy thành tro",
+   "length": "0.9 s",
+   "feel": "than lách tách, gió thổi tro",
+   "volumeDb": -7.0,
+   "pitchVariance": 0.05
+  }
+ ]
+}

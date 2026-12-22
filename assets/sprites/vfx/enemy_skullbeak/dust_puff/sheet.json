@@ -1,0 +1,156 @@
+{
+ "frames": [
+  {
+   "filename": "dust_puff 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 34
+   },
+   "duration": 33
+  },
+  {
+   "filename": "dust_puff 1",
+   "frame": {
+    "x": 120,
+    "y": 0,
+    "w": 120,
+    "h": 34
+   },
+   "duration": 33
+  },
+  {
+   "filename": "dust_puff 2",
+   "frame": {
+    "x": 240,
+    "y": 0,
+    "w": 120,
+    "h": 34
+   },
+   "duration": 33
+  },
+  {
+   "filename": "dust_puff 3",
+   "frame": {
+    "x": 360,
+    "y": 0,
+    "w": 120,
+    "h": 34
+   },
+   "duration": 33
+  },
+  {
+   "filename": "dust_puff 4",
+   "frame": {
+    "x": 480,
+    "y": 0,
+    "w": 120,
+    "h": 34
+   },
+   "duration": 33
+  },
+  {
+   "filename": "dust_puff 5",
+   "frame": {
+    "x": 600,
+    "y": 0,
+    "w": 120,
+    "h": 34
+   },
+   "duration": 33
+  },
+  {
+   "filename": "dust_puff 6",
+   "frame": {
+    "x": 720,
+    "y": 0,
+    "w": 120,
+    "h": 34
+   },
+   "duration": 33
+  },
+  {
+   "filename": "dust_puff 7",
+   "frame": {
+    "x": 840,
+    "y": 0,
+    "w": 120,
+    "h": 34
+   },
+   "duration": 33
+  },
+  {
+   "filename": "dust_puff 8",
+   "frame": {
+    "x": 960,
+    "y": 0,
+    "w": 120,
+    "h": 34
+   },
+   "duration": 33
+  },
+  {
+   "filename": "dust_puff 9",
+   "frame": {
+    "x": 1080,
+    "y": 0,
+    "w": 120,
+    "h": 34
+   },
+   "duration": 33
+  },
+  {
+   "filename": "dust_puff 10",
+   "frame": {
+    "x": 1200,
+    "y": 0,
+    "w": 120,
+    "h": 34
+   },
+   "duration": 33
+  },
+  {
+   "filename": "dust_puff 11",
+   "frame": {
+    "x": 1320,
+    "y": 0,
+    "w": 120,
+    "h": 34
+   },
+   "duration": 33
+  },
+  {
+   "filename": "dust_puff 12",
+   "frame": {
+    "x": 1440,
+    "y": 0,
+    "w": 120,
+    "h": 34
+   },
+   "duration": 33
+  },
+  {
+   "filename": "dust_puff 13",
+   "frame": {
+    "x": 1560,
+    "y": 0,
+    "w": 120,
+    "h": 34
+   },
+   "duration": 33
+  }
+ ],
+ "meta": {
+  "image": "sheet.png",
+  "size": {
+   "w": 1680,
+   "h": 34
+  },
+  "loop": false,
+  "pivot": [
+   60,
+   31
+  ]
+ }
+}

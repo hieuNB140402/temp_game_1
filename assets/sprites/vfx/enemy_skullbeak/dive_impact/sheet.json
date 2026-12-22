@@ -1,0 +1,196 @@
+{
+ "frames": [
+  {
+   "filename": "dive_impact 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 150,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "dive_impact 1",
+   "frame": {
+    "x": 150,
+    "y": 0,
+    "w": 150,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "dive_impact 2",
+   "frame": {
+    "x": 300,
+    "y": 0,
+    "w": 150,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "dive_impact 3",
+   "frame": {
+    "x": 450,
+    "y": 0,
+    "w": 150,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "dive_impact 4",
+   "frame": {
+    "x": 600,
+    "y": 0,
+    "w": 150,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "dive_impact 5",
+   "frame": {
+    "x": 750,
+    "y": 0,
+    "w": 150,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "dive_impact 6",
+   "frame": {
+    "x": 900,
+    "y": 0,
+    "w": 150,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "dive_impact 7",
+   "frame": {
+    "x": 1050,
+    "y": 0,
+    "w": 150,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "dive_impact 8",
+   "frame": {
+    "x": 1200,
+    "y": 0,
+    "w": 150,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "dive_impact 9",
+   "frame": {
+    "x": 1350,
+    "y": 0,
+    "w": 150,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "dive_impact 10",
+   "frame": {
+    "x": 1500,
+    "y": 0,
+    "w": 150,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "dive_impact 11",
+   "frame": {
+    "x": 1650,
+    "y": 0,
+    "w": 150,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "dive_impact 12",
+   "frame": {
+    "x": 1800,
+    "y": 0,
+    "w": 150,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "dive_impact 13",
+   "frame": {
+    "x": 1950,
+    "y": 0,
+    "w": 150,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "dive_impact 14",
+   "frame": {
+    "x": 2100,
+    "y": 0,
+    "w": 150,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "dive_impact 15",
+   "frame": {
+    "x": 2250,
+    "y": 0,
+    "w": 150,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "dive_impact 16",
+   "frame": {
+    "x": 2400,
+    "y": 0,
+    "w": 150,
+    "h": 130
+   },
+   "duration": 33
+  },
+  {
+   "filename": "dive_impact 17",
+   "frame": {
+    "x": 2550,
+    "y": 0,
+    "w": 150,
+    "h": 130
+   },
+   "duration": 33
+  }
+ ],
+ "meta": {
+  "image": "sheet.png",
+  "size": {
+   "w": 2700,
+   "h": 130
+  },
+  "loop": false,
+  "pivot": [
+   75,
+   62
+  ]
+ }
+}
