@@ -7,7 +7,7 @@ Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
   encryption, safe area). It also says which spec in `docs/ai_specs/` to read for each feature.
 - `.claude/rules/scene-files.md`: before hand-editing `.tscn`, `.tres`, `.uid`, `project.godot` or `export_presets.cfg`.
-- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.12).
+- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.13).
 - `docs/TODO.md`: what is still open, in Vietnamese.
 
 ## Working with the owner
@@ -63,7 +63,7 @@ Read before coding:
 
 | What | How |
 |---|---|
-| Tests (44 suites) | `$G --headless --path . -s tests/<suite>.gd`: `test_karma`, `fuzz_karma`, `test_economy`, `test_shop`, `test_mode_pay`, `test_battle_hud`, `test_relics`, `test_bounty`, `test_trial`, `test_abyss`, `test_mechanics`, `test_treasure`, `test_bossrush`, `test_survival`, `test_cursed`, `test_audio`, `test_run`, `test_passives`, `test_enemy_audio`, `test_run_rules`, `test_home`, `test_hero`, `test_redesign`, `test_balance`, `test_skill_levels`, `test_skill_screen`, `test_defense_rhythm`, `test_battle_read`, `test_layout` (after any UI change), and one per enemy or hero (`test_aldric`, `test_althea`, `test_gargoyle`, `test_kobold`, `test_spearman`, `test_vaelor`, `test_frenzy`, `test_grave`, `test_nightfall`, `test_souleye`, `test_skullbeak`) |
+| Tests (45 suites) | `$G --headless --path . -s tests/<suite>.gd`: `test_karma`, `fuzz_karma`, `test_economy`, `test_shop`, `test_mode_pay`, `test_battle_hud`, `test_relics`, `test_bounty`, `test_trial`, `test_abyss`, `test_mechanics`, `test_treasure`, `test_bossrush`, `test_survival`, `test_cursed`, `test_audio`, `test_music`, `test_run`, `test_passives`, `test_enemy_audio`, `test_run_rules`, `test_home`, `test_hero`, `test_redesign`, `test_balance`, `test_skill_levels`, `test_skill_screen`, `test_defense_rhythm`, `test_battle_read`, `test_layout` (after any UI change), and one per enemy or hero (`test_aldric`, `test_althea`, `test_gargoyle`, `test_kobold`, `test_spearman`, `test_vaelor`, `test_frenzy`, `test_grave`, `test_nightfall`, `test_souleye`, `test_skullbeak`) |
 | Data | `python3 .agents/skills/content-balancing/scripts/validate_data.py` (must say "PASSED with 0 errors"); `python3 tests/test_wire_cues.py` |
 | 300-line rule | `find scenes autoload -name "*.gd" \| xargs wc -l \| sort -n \| tail` |
 | Bot | `$G --headless --fixed-fps 60 --path . -s tests/autoplay/autoplay.gd -- <seed> <game seconds>`. Read "errors", "violations", "orphan nodes". On the phone: `tools/android/autoplay.sh` |
@@ -189,6 +189,9 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
 
 **The Skullbeak (PLAN Task 20.12, 2026-12-23):** a normal B enemy, a giant skull-headed crow (`art_src/enemy_skullbeak/`, read its `design_turns.md` for the build commands), cut into 18 parts from the owner's one flat picture on the 128 grid; Feather Fan and Skyfall Dive, all parryable.
   Placed 2026-12-23: every normal node and the modes' NORMAL pools draw one of the four B enemies; its stats 250 / 36 / 10 / Break 130 come from a sim and are approved (spec 11 section 4). A flyer's plunge is `EnemyMoveDirector` approach "dive".
+
+**Music (PLAN Task 20.13, 2026-12-23):** two tracks from the owner, `theme` (Home) and `battle` (every fight, bosses too), data in `data/audio.json` `music`, played by `MusicPlayer` (`AudioManager.play_music(key)`; spec 04).
+  A new or changed track goes through `<venv python> -I tools/audio/make_music.py <folder with the mp3s> <out>` (needs numpy, scipy and GStreamer; set `TMPDIR` to a disk folder); copy its `loopStartSec` into the data. The loop is set in code: leave the `.import` files alone. `test_music` checks the joint on the engine's own output.
 
 **Open, in the owner's order:**
 1. **Pixel 3:** the bot ran clean there on 2026-12-22 at 60 fps; the 30 fps setting and a Samurai fight are not measured yet.

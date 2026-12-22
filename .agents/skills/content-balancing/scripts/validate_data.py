@@ -603,6 +603,22 @@ def validate_audio(data_dir: Path, hero_ids: Set[str], skill_ids: Set[str], erro
             if float(layer.get("delayMs", 0)) < 0 or not -40.0 <= float(layer.get("volumeDb", 0)) <= 12.0:
                 errors.append(f"[{lctx}] delayMs must be >= 0 and volumeDb within -40..12")
 
+    music = doc.get("music", {})   # the background music (MusicPlayer)
+    for key in ("theme", "battle"):
+        if key not in music.get("tracks", {}):
+            errors.append(f"[audio.music] no track '{key}'")
+    for key, trk in music.get("tracks", {}).items():
+        file = str(trk.get("file", ""))
+        if not file.startswith("res://") or not file.endswith(".ogg") or not (root / file[len("res://"):]).exists():
+            errors.append(f"[audio.music:{key}] file '{file}' is not an existing .ogg")
+        if float(trk.get("loopStartSec", 0)) < 0 or not -40.0 <= float(trk.get("volumeDb", 0)) <= 0.0:
+            errors.append(f"[audio.music:{key}] loopStartSec must be >= 0 and volumeDb within -40..0")
+    for key in ("fadeInSec", "fadeOutSec", "duckSec"):
+        if not 0.0 <= float(music.get(key, 0)) <= 5.0:
+            errors.append(f"[audio.music] {key} must be within 0..5 s")
+    if not -40.0 <= float(music.get("resultDuckDb", 0)) <= 0.0:
+        errors.append("[audio.music] resultDuckDb must be within -40..0 dB")
+
     master = doc.get("master", {})   # the Master bus limiter
     for key in master:
         if key not in ("_doc", "limiterCeilingDb", "limiterReleaseSec"):

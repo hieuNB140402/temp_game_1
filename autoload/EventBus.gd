@@ -41,6 +41,7 @@ signal hit_stop_requested(duration_sec: float, time_scale: float)
 signal camera_shake_requested(intensity: float, duration_sec: float)
 
 # Expedition, Economy & Monetization
+signal home_entered   # the Home scene opened (the theme music comes back)
 signal expedition_node_changed(node_index: int, total_nodes: int, node_type: String)
 signal currencies_updated(currencies: Dictionary)
 signal ad_reward_granted(placement_id: String)

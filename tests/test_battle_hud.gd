@@ -168,7 +168,7 @@ func _initialize() -> void:
 	var merged: Dictionary = sm._merge_defaults(old_save, sm.create_default_save())
 	chk("an old save gets the settings", (merged.get("settings", {}) as Dictionary).get("musicVolume", -1.0) == 1.0)
 	am.set_music_volume(0.4); am.set_sfx_volume(0.0)
-	chk("the music volume is applied to the player", absf(am._bgm_player.volume_db - (am.BGM_BASE_DB + linear_to_db(0.4))) < 0.01)
+	chk("the music volume is applied to the player", absf(am.music.volume - 0.4) < 0.001 and am.music.deck().volume_db <= float(am.music.track(am.music.current)["volumeDb"]) + linear_to_db(0.4) + 0.01)
 	chk("a zero volume is silent", am._db(0.0) == -80.0 and am._db(0.0005) == -80.0 and absf(am._db(1.0)) < 0.001)
 	am.save_volumes()
 	var st: Dictionary = sm.data["settings"] as Dictionary

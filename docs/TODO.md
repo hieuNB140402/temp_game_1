@@ -13,6 +13,11 @@ Cập nhật: 2026-12-23. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đ�
 - [ ] Âm thanh thật (đang là 12 âm tạm, `tools/audio/skullbeak_cues.json`).
 - [ ] Chạy thử trên Pixel 3.
 
+**Nhạc theme và nhạc trận (Task 20.13, 2026-12-23): đã vào game**, lặp liền mạch, chuyển mờ dần. Việc còn lại:
+- [ ] Nghe thử trên Pixel 3 (độ to so với tiếng đánh, chuyển màn có khựng không).
+- [ ] Bạn kiểm tra quyền dùng thương mại của hai bản nhạc (file có dấu chứng thực nội dung của Google).
+- [ ] Nhạc riêng cho trận boss, nếu muốn (đang dùng chung nhạc trận).
+
 **Màn chơi chính, sửa 8 vấn đề (Task 20.10 và 20.11, 2026-12-23): Đợt 1 và 2 đã vào game** (chống bấm loạn, bảng LƯỢT CỦA BẠN, chữ gọn, một hàng trạng thái, thẻ chi tiết, tranh trên nút chiêu). Còn mở: chưa chạy trên Pixel 3 (xem cỡ icon, huy hiệu và chữ trên máy thật).
 
 **Màn kỹ năng theo ảnh mẫu, cấp kỹ năng (Task 20.8), cuộn dọc và thanh cuộn góc cạnh cả game (Task 20.9), 2026-12-22: xong.** 5 cấp, trả bằng Vàng, mỗi cấp +8% hiệu quả chính. Còn mở: cài lên Pixel 3 để xem chữ, nút, vùng an toàn và độ khựng khi mở màn. Đổi hình một chiêu thì phải chụp lại tranh của chiêu đó.

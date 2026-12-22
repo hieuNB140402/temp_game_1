@@ -1,5 +1,5 @@
 extends Node
-## Pooled Dark Fantasy SFX & seamless looping BGM manager driven by EventBus.
+## Pooled Dark Fantasy SFX, driven by EventBus; the background music is its MusicPlayer.
 
 const SFX_NAMES: Array[String] = [
 	"sfx_cue_parryable", "sfx_cue_unblockable", "sfx_parry_clang",
@@ -7,26 +7,23 @@ const SFX_NAMES: Array[String] = [
 	"sfx_hit_heavy", "sfx_counter_slash", "sfx_qte_perfect",
 	"sfx_ui_click", "sfx_victory", "sfx_defeat",
 ]
-const BGM_NAMES: Array[String] = ["bgm_home", "bgm_battle", "bgm_boss"]
 const PARRY_SFX_DIR: String = "res://assets/audio/sfx/parry/"
 const AUDIO_EXTS: Array[String] = [".wav", ".ogg", ".mp3"]
 const SFX_POOL_SIZE: int = 8   # a long character sound (up to ~1 s) must not be cut by the next effects
 
 var _sfx_streams: Dictionary = {}
 var _parry_streams: Array[AudioStream] = []
-var _bgm_streams: Dictionary = {}
 var _karma_prev: Dictionary = {}   # the last karma_changed state of this fight ({} at its start)
 var _custom: Dictionary = {}   # data/audio.json `sounds`: key -> {stream, volume_db, delay (s), pitch (variance)}
 var _sfx_pool: Array[AudioStreamPlayer] = []
-var _bgm_player: AudioStreamPlayer
+var music: MusicPlayer
+var _music_key: String = ""   # the track that should play, also while muted
 var _pool_idx: int = 0
 var _last_parry_idx: int = -1
-var _current_bgm: String = ""
 var _break_sfx_armed: bool = true
 var muted: bool = false
 var music_volume: float = 1.0   # 0..1, SaveManager settings.musicVolume (the theme / background music)
 var sfx_volume: float = 1.0     # 0..1, settings.sfxVolume (every sound effect)
-const BGM_BASE_DB: float = -6.0
 
 
 func _ready() -> void:
@@ -36,14 +33,13 @@ func _ready() -> void:
 	_setup_players()
 	_preload_audio()
 	_connect_bus()
-	play_bgm("bgm_home")
+	play_music("theme")
 
 
 func _setup_players() -> void:
-	_bgm_player = AudioStreamPlayer.new()
-	_bgm_player.volume_db = BGM_BASE_DB + _db(music_volume)
-	_bgm_player.finished.connect(_on_bgm_finished)
-	add_child(_bgm_player)
+	music = MusicPlayer.make(DataManager.get_audio_map().get("music", {}) as Dictionary)
+	add_child(music)
+	music.set_volume(music_volume)
 	for _i: int in range(SFX_POOL_SIZE):
 		var p := AudioStreamPlayer.new()
 		add_child(p)
@@ -67,14 +63,6 @@ func _preload_audio() -> void:
 			_sfx_streams[sname] = load(path)
 	_preload_parry_sfx()
 	_preload_custom()
-	for bname: String in BGM_NAMES:
-		var path: String = "res://assets/audio/bgm/%s.wav" % bname
-		if ResourceLoader.exists(path):
-			var stream: AudioStream = load(path)
-			if stream is AudioStreamWAV:
-				var wav: AudioStreamWAV = stream as AudioStreamWAV
-				wav.loop_mode = AudioStreamWAV.LOOP_FORWARD
-			_bgm_streams[bname] = stream
 
 
 ## Character / skill sounds declared in data/audio.json (see SfxBank): loaded once, played by key through play_key().
@@ -127,6 +115,7 @@ func _connect_bus() -> void:
 	bus.connect("player_action_started", _on_player_action_started)
 	bus.connect("player_action_impact", _on_player_action_impact)
 	bus.connect("battle_state_changed", _on_battle_state_changed)
+	bus.connect("home_entered", func() -> void: play_music("theme"))
 	add_child(EnemySfx.make(play_key))   # the enemy's own sounds: its rig clips, passives and stagger (data/audio.json "enemies")
 
 
@@ -190,14 +179,10 @@ func _play_stream(stream: AudioStream, volume_db: float = 0.0, pitch: float = 1.
 	player.play()
 
 
-func play_bgm(bgm_name: String) -> void:
-	if _current_bgm == bgm_name and _bgm_player.playing:
-		return
-	_current_bgm = bgm_name
-	if muted or not _bgm_streams.has(bgm_name):
-		return
-	_bgm_player.stream = _bgm_streams[bgm_name]
-	_bgm_player.play()
+## A track of data/audio.json `music`: crossfaded in; the one already playing goes on without a restart.
+func play_music(key: String) -> void:
+	_music_key = key
+	if not muted: music.play(key)
 
 
 static func _db(linear: float) -> float: return -80.0 if linear <= 0.001 else linear_to_db(linear)
@@ -208,12 +193,12 @@ func load_volumes() -> void:
 	var settings: Dictionary = SaveManager.data.get("settings", {}) as Dictionary
 	music_volume = clampf(float(settings.get("musicVolume", 1.0)), 0.0, 1.0)
 	sfx_volume = clampf(float(settings.get("sfxVolume", 1.0)), 0.0, 1.0)
-	if _bgm_player != null: _bgm_player.volume_db = BGM_BASE_DB + _db(music_volume)
+	if music != null: music.set_volume(music_volume)
 
 
 func set_music_volume(value: float) -> void:
 	music_volume = clampf(value, 0.0, 1.0)
-	if _bgm_player != null: _bgm_player.volume_db = BGM_BASE_DB + _db(music_volume)
+	if music != null: music.set_volume(music_volume)
 
 
 func set_sfx_volume(value: float) -> void: sfx_volume = clampf(value, 0.0, 1.0)
@@ -230,14 +215,9 @@ func save_volumes() -> void:
 func set_muted(value: bool) -> void:
 	muted = value
 	if muted:
-		_bgm_player.stop()
-	elif not _current_bgm.is_empty():
-		play_bgm(_current_bgm)
-
-
-func _on_bgm_finished() -> void:
-	if not muted and not _current_bgm.is_empty():
-		_bgm_player.play()
+		music.stop()
+	elif not _music_key.is_empty():
+		play_music(_music_key)
 
 
 func _on_telegraph_cue(can_parry: bool, _time_to_impact_ms: int) -> void:
@@ -289,11 +269,8 @@ func _on_karma_changed(state: Dictionary) -> void:
 func _on_battle_state_changed(new_state: int) -> void:
 	if new_state == BattleFSM.State.BATTLE_INIT:
 		_karma_prev = {}
-		var prog: Dictionary = SaveManager.data.get("progression", {})
-		var st: int = int(prog.get("selectedStage", 1))
-		var stage_info: Dictionary = DataManager.get_stage(int(prog.get("selectedChapter", 1)), st)
-		play_bgm("bgm_boss" if bool(stage_info.get("isBoss", false)) else "bgm_battle")
+		play_music("battle")
 	elif new_state == BattleFSM.State.BATTLE_VICTORY:
-		play_sfx("sfx_victory")
+		play_sfx("sfx_victory"); music.duck(true)
 	elif new_state == BattleFSM.State.BATTLE_DEFEAT:
-		play_sfx("sfx_defeat")
+		play_sfx("sfx_defeat"); music.duck(true)

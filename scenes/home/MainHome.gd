@@ -34,6 +34,7 @@ func _ready() -> void:
 	_refresh_all()
 	var bus: Node = _root_node("EventBus")
 	bus.connect("currencies_updated", func(_c: Dictionary) -> void: _refresh_currencies())
+	bus.emit_signal("home_entered")
 
 
 func _apply_responsive_layout() -> void:

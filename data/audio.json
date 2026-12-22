@@ -6,6 +6,27 @@
     "limiterCeilingDb": -1.0,
     "limiterReleaseSec": 0.1
   },
+  "music": {
+    "_doc": "Background music (MusicPlayer). Each track is an OGG made by tools/audio/make_music.py: an intro, then a body that repeats from loopStartSec to the end of the file. resume: coming back to the track goes on from where it was left. resultDuckDb: how much the music drops under the victory / defeat screen.",
+    "fadeInSec": 0.4,
+    "fadeOutSec": 1.0,
+    "duckSec": 0.4,
+    "resultDuckDb": -8.0,
+    "tracks": {
+      "theme": {
+        "file": "res://assets/audio/bgm/bgm_theme.ogg",
+        "loopStartSec": 44.07741496598639,
+        "volumeDb": -4.0,
+        "resume": true
+      },
+      "battle": {
+        "file": "res://assets/audio/bgm/bgm_battle.ogg",
+        "loopStartSec": 44.86077097505669,
+        "volumeDb": -6.0,
+        "resume": false
+      }
+    }
+  },
   "sounds": {
     "samurai_basic_attack": {
       "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/basic_attack.wav",
