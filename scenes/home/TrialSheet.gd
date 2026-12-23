@@ -8,7 +8,7 @@ signal started(floor_num: int)
 signal closed
 
 const STEEL: Color = TrialOverlay.STEEL
-const ROW_H: float = 150.0   # every floor's row
+const ROW_H: float = 164.0   # every floor's row
 
 var _list: VBoxContainer
 var _scroll: ScrollContainer
@@ -41,7 +41,7 @@ func _build_shell() -> void:
 	panel.add_theme_stylebox_override("panel", frame)
 	column.add_child(panel)
 	var margin := MarginContainer.new()
-	for side: String in ["left", "right", "top", "bottom"]: margin.add_theme_constant_override("margin_" + side, 18)
+	for side: String in ["left", "right", "top", "bottom"]: margin.add_theme_constant_override("margin_" + side, 56)
 	panel.add_child(margin)
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 12)
@@ -122,11 +122,11 @@ func _row(f: int) -> Control:
 	if not cleared and not nxt: p.modulate = Color(1, 1, 1, 0.62)
 	var hb := HBoxContainer.new()
 	hb.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	hb.offset_left = 10.0; hb.offset_right = -12.0; hb.offset_top = 8.0; hb.offset_bottom = -8.0
+	hb.offset_left = 18.0; hb.offset_right = -24.0; hb.offset_top = 8.0; hb.offset_bottom = -8.0
 	hb.add_theme_constant_override("separation", 14)
 	p.add_child(hb)
 	var num := VBoxContainer.new()
-	num.custom_minimum_size = Vector2(110, 0); num.alignment = BoxContainer.ALIGNMENT_CENTER
+	num.custom_minimum_size = Vector2(104, 0); num.alignment = BoxContainer.ALIGNMENT_CENTER
 	num.add_theme_constant_override("separation", 0)
 	hb.add_child(num)
 	for t: Array in [["FLOOR", "caption", UiTokens.TEXT_MUTED], [str(f), "number", STEEL if nxt else UiTokens.GOLD_LIGHT], [str(d["role"]) if str(d["role"]) != "NORMAL" else "", "caption", UiTokens.BLOOD_LIGHT]]:
@@ -149,16 +149,19 @@ func _row(f: int) -> Control:
 		body.add_child(line)
 	var rew: Dictionary = TrialRun.reward(f)
 	var extra: String = ("  •  " + Loc.t("+%d GEMS") % int(rew["gems"]) if rew.has("gems") else "") + ("  •  " + Loc.t("RELIC") if rew.has("relic") else "")
-	body.add_child(_label("CLEARED  •  hold for details" if TrialRun.is_claimed(f) else Loc.t("%d GOLD  •  %d STONES%s") % [int(rew.get("gold", 0)), int(rew.get("upgradeStones", 0)), extra], "small", UiTokens.GOLD if cleared else UiTokens.GOLD_LIGHT))
+	var pay: Label = _label("CLEARED  •  hold for details" if TrialRun.is_claimed(f) else Loc.t("%d GOLD  •  %d STONES%s") % [int(rew.get("gold", 0)), int(rew.get("upgradeStones", 0)), extra], "small", UiTokens.GOLD if cleared else UiTokens.GOLD_LIGHT)
+	pay.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # the boss floor names a Relic too
+	pay.clip_text = false; pay.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
+	body.add_child(pay)
 	var side := VBoxContainer.new()
-	side.custom_minimum_size = Vector2(180, 0); side.alignment = BoxContainer.ALIGNMENT_CENTER
+	side.custom_minimum_size = Vector2(150, 0); side.alignment = BoxContainer.ALIGNMENT_CENTER
 	hb.add_child(side)
 	_ignore(hb)
 	if cleared or nxt:
 		var b := Button.new()
 		b.name = ("TrialFight_%d" if nxt else "TrialReplay_%d") % f
 		b.text = "FIGHT" if nxt else "REPLAY"
-		b.custom_minimum_size = Vector2(180, 96); b.focus_mode = Control.FOCUS_NONE
+		b.custom_minimum_size = Vector2(150, 96); b.focus_mode = Control.FOCUS_NONE
 		ButtonKit.assign(b, "primary" if nxt else "secondary")   # REPLAY is the plain slate button
 		b.add_theme_font_size_override("font_size", 30 if nxt else 26)
 		b.disabled = not TrialRun.can_start(f)

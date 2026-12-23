@@ -87,13 +87,13 @@ static func build_shell(host: Control) -> Dictionary:
 
 	var card := PanelContainer.new()
 	card.anchor_left = 0.5; card.anchor_right = 0.5; card.anchor_top = 0.5; card.anchor_bottom = 0.5
-	card.offset_left = -440.0; card.offset_right = 440.0; card.offset_top = -510.0; card.offset_bottom = 510.0
+	card.offset_left = -480.0; card.offset_right = 480.0; card.offset_top = -510.0; card.offset_bottom = 510.0
 	var frame: PixelBox = PixelBox.make("panel"); PixelKinds.margins(frame, 0, 0); card.add_theme_stylebox_override("panel", frame); UiLive.glints(card)
 	backdrop.add_child(card)
 
 	var margin := MarginContainer.new()
 	for side: String in ["margin_left", "margin_right", "margin_top", "margin_bottom"]:
-		margin.add_theme_constant_override(side, 26)
+		margin.add_theme_constant_override(side, 58)
 	card.add_child(margin)
 	var root_vbox := VBoxContainer.new()
 	root_vbox.add_theme_constant_override("separation", 16)
@@ -170,7 +170,7 @@ static func refresh_bag(bag: Dictionary, em: Node) -> void:
 ## One choice of a modal: `role` is a ButtonKit role (primary: the main pick, only one per modal; reward: a [WATCH AD] pick; secondary: RETURN HOME,
 ## LEAVE, MOVE ON, a lesser pick; danger: abandon; special: a Curse).
 static func add_choice_btn(box: VBoxContainer, txt: String, role: String, min_h: float, disabled: bool, cb: Callable) -> void:
-	var b: Button = ThemeHelper.make_modal_button(txt, Color.WHITE, min_h, 23, role)
+	var b: Button = ThemeHelper.make_modal_button(txt, Color.WHITE, maxf(min_h, 132.0) if Loc.t(txt).length() > 96 else min_h, 23, role)
 	b.disabled = disabled
 	b.pressed.connect(cb)
 	box.add_child(b)

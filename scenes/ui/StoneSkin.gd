@@ -1,0 +1,96 @@
+class_name StoneSkin
+extends RefCounted
+## The stone interface kit (the owner's seven pieces, 2026-12-23): draws one patch of assets/sprites/ui/stone_kit.png at any size. The
+## corners keep their shape and the marked columns and rows repeat, whole art pixels at a time, so nothing is ever stretched or
+## smeared. A patch with a face layer takes a colour (a button's role, an item's rank). Everything is one draw call.
+## art_src/ui_stone/make_stone.py cuts the sheet and prints PATCH.
+
+const SHEET: String = "res://assets/sprites/ui/stone_kit.png"
+const PX: float = 2.0                          # one art pixel, in layout units
+const NEUTRAL: float = 0.62                    # the grey of a face that comes out as the colour asked for
+## name -> [place in the sheet, columns that repeat, rows that repeat, what lies outside the box (left, top, right, bottom), offset of the face layer or 0]
+const PATCH: Dictionary = {
+	"panel": [Rect2i(0, 0, 256, 146), [[66, 190]], [[62, 83]], Vector4(0, 0, 0, 0), 0],
+	"ribbon": [Rect2i(0, 148, 256, 57), [[64, 84], [171, 191]], [[26, 27]], Vector4(31, 11, 31, 15), 0],
+	"button": [Rect2i(0, 207, 112, 41), [[22, 90]], [[17, 18], [22, 23]], Vector4(0, 0, 0, 0), 114],
+	"small": [Rect2i(0, 250, 100, 30), [[16, 84]], [[12, 13]], Vector4(0, 0, 0, 0), 102],
+	"slot": [Rect2i(0, 282, 120, 118), [[29, 48], [72, 91]], [[29, 48], [71, 90]], Vector4(0, 0, 0, 0), 122],
+	"card": [Rect2i(0, 402, 100, 100), [[16, 84]], [[16, 84]], Vector4(0, 0, 0, 0), 102],
+	"frame": [Rect2i(0, 504, 100, 100), [[16, 84]], [[16, 84]], Vector4(0, 0, 0, 0), 102],
+	"bar": [Rect2i(0, 606, 128, 20), [[20, 32], [41, 54], [75, 88], [97, 108]], [[9, 10]], Vector4(14, 2, 14, 2), 0],
+}
+
+static var _tex: Texture2D = null
+
+
+## Draws `kind` over `r`. `top` / `bottom`: the face colour (alpha 0 keeps the stone of the sheet); `light` multiplies the frame;
+## `ring` is the line along the inside of the frame (an item's rank, a picked card).
+static func draw(ci: RID, kind: String, r: Rect2, top: Color = Color(0, 0, 0, 0), bottom: Color = Color(0, 0, 0, 0), light: float = 1.0, px: float = PX, ring: Color = Color(0, 0, 0, 0)) -> void:
+	if r.size.x < 4.0 or r.size.y < 4.0:
+		return
+	if _tex == null: _tex = load(SHEET) as Texture2D
+	var p: Array = PATCH[kind]
+	var src: Rect2i = p[0]
+	var o: Vector4 = p[3]
+	var gx: Array = p[1]
+	var gy: Array = p[2]
+	var body := Vector2(float(src.size.x) - o.x - o.z, float(src.size.y) - o.y - o.w)
+	var least := Vector2(body.x - _grow(gx), body.y - _grow(gy))
+	var k: float = minf(px, minf(r.size.x / least.x, r.size.y / least.y))   # a box smaller than the corners: the whole patch shrinks
+	var out := Rect2(r.position - Vector2(o.x, o.y) * k, r.size + Vector2(o.x + o.z, o.y + o.w) * k)
+	var xs: Array[Vector4] = _cells(src.size.x, gx, out.size.x, k)
+	var ys: Array[Vector4] = _cells(src.size.y, gy, out.size.y, k)
+	var pts := PackedVector2Array()
+	var uvs := PackedVector2Array()
+	var cols := PackedColorArray()
+	var idx := PackedInt32Array()
+	var frame := Color(light, light, light, 1.0)
+	var layers: Array = [[0.0, frame, frame]]
+	if int(p[4]) > 0 and top.a > 0.0:
+		layers.append([float(p[4]), Color(top.r / NEUTRAL, top.g / NEUTRAL, top.b / NEUTRAL, top.a), Color(bottom.r / NEUTRAL, bottom.g / NEUTRAL, bottom.b / NEUTRAL, bottom.a)])
+	if int(p[4]) > 0 and ring.a > 0.0:
+		layers.append([float(p[4]) * 2.0, ring, ring])
+	var sheet: Vector2 = _tex.get_size()
+	for l: Array in layers:
+		var from := Vector2(src.position) + Vector2(float(l[0]), 0.0)
+		for y: Vector4 in ys:
+			var ca: Color = (l[1] as Color).lerp(l[2] as Color, y.x / out.size.y)
+			var cb: Color = (l[1] as Color).lerp(l[2] as Color, y.y / out.size.y)
+			for x: Vector4 in xs:
+				var b: int = pts.size()
+				pts.append(out.position + Vector2(x.x, y.x)); pts.append(out.position + Vector2(x.y, y.x))
+				pts.append(out.position + Vector2(x.y, y.y)); pts.append(out.position + Vector2(x.x, y.y))
+				uvs.append((from + Vector2(x.z, y.z)) / sheet); uvs.append((from + Vector2(x.w, y.z)) / sheet)
+				uvs.append((from + Vector2(x.w, y.w)) / sheet); uvs.append((from + Vector2(x.z, y.w)) / sheet)
+				cols.append(ca); cols.append(ca); cols.append(cb); cols.append(cb)
+				for i: int in [0, 1, 2, 0, 2, 3]: idx.append(b + i)
+	RenderingServer.canvas_item_add_triangle_array(ci, idx, pts, cols, uvs, PackedInt32Array(), PackedFloat32Array(), _tex.get_rid())
+
+
+static func _grow(spans: Array) -> float:
+	var n: float = 0.0
+	for s: Array in spans: n += float(s[1]) - float(s[0])
+	return n
+
+
+## One axis cut into pieces: (from, to) on the screen and (from, to) in the patch. The spans share the free room; each repeats its art.
+static func _cells(length: int, spans: Array, want: float, k: float) -> Array[Vector4]:
+	var res: Array[Vector4] = []
+	var room: float = maxf(0.0, want - (float(length) - _grow(spans)) * k)
+	var at: float = 0.0
+	var src: float = 0.0
+	for i: int in spans.size() + 1:
+		var stop: float = float((spans[i] as Array)[0]) if i < spans.size() else float(length)
+		if stop > src:
+			res.append(Vector4(at, at + (stop - src) * k, src, stop))
+			at += (stop - src) * k
+		if i == spans.size():
+			break
+		src = float((spans[i] as Array)[1])
+		var left: float = roundf(room * float(i + 1) / float(spans.size()) / k) * k - roundf(room * float(i) / float(spans.size()) / k) * k
+		if i == spans.size() - 1: left = room - roundf(room * float(i) / float(spans.size()) / k) * k
+		while left > 0.01:
+			var w: float = minf(left, (src - stop) * k)
+			res.append(Vector4(at, at + w, stop, stop + w / k))
+			at += w; left -= w
+	return res

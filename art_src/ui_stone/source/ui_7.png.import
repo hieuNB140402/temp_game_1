@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d1dds3w6fr80r"
-path="res://.godot/imported/skill_frames.png-ff9cff4d55b15c33edd0fd751532d814.ctex"
+uid="uid://dk8my7w0jp3j1"
+path="res://.godot/imported/ui_7.png-2586c4850d68f4baa624de9488531d70.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/ui/skill_frames.png"
-dest_files=["res://.godot/imported/skill_frames.png-ff9cff4d55b15c33edd0fd751532d814.ctex"]
+source_file="res://art_src/ui_stone/source/ui_7.png"
+dest_files=["res://.godot/imported/ui_7.png-2586c4850d68f4baa624de9488531d70.ctex"]
 
 [params]
 

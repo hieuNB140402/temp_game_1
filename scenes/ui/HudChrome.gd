@@ -5,7 +5,7 @@ extends RefCounted
 ## its count in the corner (the enemy's shield layers, Nghiệp Hỏa stacks). The button families ("btn" skill buttons = secondary,
 ## "primary" the basic attack, "danger" EXECUTE, each with _hover, _press and _disabled) are ButtonKit's faces now.
 
-const BAR_INSET: float = 5.0
+const BAR_INSET: float = 6.0
 const BUTTON_FAMILIES: Array[String] = ["btn", "primary", "danger"]
 
 
@@ -20,16 +20,19 @@ static func make(kind: String) -> ChamferBox:
 			_margins(b, 14.0, 2.0)
 		"topchip":
 			_tone(b, 8.0, Color("221e1a"), Color("161310"), Color("5b4a33"), Color("8d7552"), Color("231c13"), 3.0)
+			b.skin = "card"; b.fill_top = Color("2b2f33"); b.fill_bottom = Color("1b1e21")
 			b.grain = 0.25
 			_margins(b, 18.0, 4.0)
 		"panel":
 			_tone(b, 16.0, Color("1c1a18"), Color("121110"), Color("3a3228"), Color("6e5d46"), Color("14110d"), 3.0)
+			b.skin = "card"; b.fill_top = Color("2b2f33"); b.fill_bottom = Color("1b1e21")
 			b.grain = 0.22; b.ornate = true; b.inner = Color(0.85, 0.7, 0.5, 0.07)
 			_margins(b, 0.0, 0.0)
 		"bar_hero", "bar_enemy", "bar_break":
 			var deep: Color = {"bar_hero": Color("0f1a14"), "bar_enemy": Color("1d0c0f"), "bar_break": Color("0c1218")}[kind]
 			_tone(b, 6.0, deep.lightened(0.04), deep, Color("4a453e"), Color("7a7368"), Color("151412"), 3.0)
 			b.inner = Color(0, 0, 0, 0)
+			if kind != "bar_break": b.skin = "bar"
 		"gem_lit":
 			b.shape = "hex"; b.fill_top = Color("f58a2c"); b.fill_bottom = Color("9c3c12"); b.outline = Color("2a0e04")
 			b.glow = Color("ff7a22", 0.5); b.glow_px = 6.0; b.inner = Color("ffd98a", 0.95)
@@ -43,6 +46,7 @@ static func make(kind: String) -> ChamferBox:
 static func accent(bg: Color, col: Color, glow_a: float) -> ChamferBox:
 	var b := ChamferBox.new()
 	_tone(b, 16.0, bg.lightened(0.1), bg.darkened(0.25), col.darkened(0.25), col.lightened(0.2), col.darkened(0.65), 5.0)
+	b.skin = "button"; b.fill_top = bg.lerp(col, 0.32); b.fill_bottom = bg.lerp(col, 0.13)
 	b.grain = 0.3; b.glow = Color(col, glow_a); b.glow_px = 10.0 if glow_a > 0.0 else 0.0; b.face_glow = Color(col, glow_a * 0.5)
 	return b
 
@@ -124,11 +128,11 @@ class Band extends Control:
 		var steps: int = 8
 		for i: int in range(steps):
 			var y: float = h * float(i) / float(steps)
-			draw_rect(Rect2(0.0, y, size.x, h / float(steps) + 1.0), Color("1f1c19").lerp(Color("15130f"), float(i) / float(steps - 1)))
+			draw_rect(Rect2(0.0, y, size.x, h / float(steps) + 1.0), Color("26292c").lerp(Color("17191b"), float(i) / float(steps - 1)))
 		draw_texture_rect(PixelTex.speckle(), Rect2(Vector2.ZERO, Vector2(size.x, h - 6.0)), true, Color(1, 1, 1, 0.22))
 		draw_rect(Rect2(0.0, h - 7.0, size.x, 2.0), Color("0a0908"))
-		draw_rect(Rect2(0.0, h - 5.0, size.x, 3.0), Color("6a5a44"))
-		draw_rect(Rect2(0.0, h - 2.0, size.x, 2.0), Color("2a2219"))
+		draw_rect(Rect2(0.0, h - 5.0, size.x, 3.0), Color("575655"))
+		draw_rect(Rect2(0.0, h - 2.0, size.x, 2.0), Color("242628"))
 		for i: int in range(5):
 			draw_rect(Rect2(0.0, h + float(i) * 3.0, size.x, 3.0), Color(0, 0, 0, 0.32 * (1.0 - float(i) / 5.0)))
 

@@ -39,7 +39,7 @@ func _build_shell() -> void:
 	panel.add_theme_stylebox_override("panel", frame)
 	column.add_child(panel)
 	var margin := MarginContainer.new()
-	for side: String in ["left", "right", "top", "bottom"]: margin.add_theme_constant_override("margin_" + side, 18)
+	for side: String in ["left", "right", "top", "bottom"]: margin.add_theme_constant_override("margin_" + side, 56)
 	panel.add_child(margin)
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 12)
@@ -103,7 +103,7 @@ func _row(c: Dictionary) -> Button:
 	b.name = "Curse_" + id
 	ButtonKit.card(b, "a Curse row: picked = violet edge and a check, full = dimmed")
 	b.focus_mode = Control.FOCUS_NONE
-	b.custom_minimum_size = Vector2(0, 128)
+	b.custom_minimum_size = Vector2(0, 152)
 	b.disabled = full
 	for st: String in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
 		b.add_theme_stylebox_override(st, PixelKinds.tinted(Color("2a1442") if on else UiTokens.STONE_900, VIOLET if on else UiTokens.IRON, 3 if on else 2))
@@ -114,7 +114,7 @@ func _row(c: Dictionary) -> Button:
 		_refresh())
 	var hb := HBoxContainer.new()
 	hb.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	hb.offset_left = 18.0; hb.offset_right = -18.0
+	hb.offset_left = 26.0; hb.offset_right = -28.0
 	hb.add_theme_constant_override("separation", 16)
 	hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(hb)

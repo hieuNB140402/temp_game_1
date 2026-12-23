@@ -25,16 +25,39 @@ extends StyleBox
 @export var studs: Color = Color(0, 0, 0, 0)
 ## A "fill" box is drawn this far inside its rect, so the bar's rim stays visible over the lit part.
 @export var inset: float = 0.0
+## The stone kit's patch this box is drawn with (StoneSkin: "button", "slot", "card", "panel", "bar"); "" draws the old chamfered frame.
+## The face takes fill_top / fill_bottom; `ring` is a line in `rim` along the face (an item's rank, a picked card).
+@export var skin: String = ""
+@export var light: float = 1.0
+@export var ring: bool = false
 
 
 func _draw(ci: RID, rect: Rect2) -> void:
 	var r := Rect2(rect.position.round(), rect.size.round())
 	if r.size.x < 4.0 or r.size.y < 4.0:
 		return
+	if not skin.is_empty():
+		_draw_stone(ci, r)
+		return
 	match shape:
 		"fill": _draw_fill(ci, r.grow(-inset))
 		"hex": _draw_hex(ci, r)
 		_: _draw_oct(ci, r)
+
+
+func _draw_stone(ci: RID, r: Rect2) -> void:
+	var kind: String = skin
+	if skin == "button":   # a low button keeps its room for the label: no outer frame. A tall or square one takes the slot's plates
+		if r.size.y < 78.0: kind = "small"
+		elif r.size.y > 128.0 and r.size.x < r.size.y * 2.2 or r.size.x < 110.0: kind = "slot"
+	var big: bool = kind == "button" and r.size.y >= 140.0
+	if glow.a > 0.0 and glow_px > 0.0:
+		var tb := TriBatch.new()
+		for i: int in range(5):
+			var g: float = glow_px * (1.0 - float(i) / 5.0)
+			tb.poly(oct(r.grow(g), 8.0 + g * 0.6), PackedColorArray([Color(glow, glow.a * 0.2)]))
+		tb.flush(ci)
+	StoneSkin.draw(ci, kind, r, fill_top, fill_bottom, light, 3.0 if big or skin == "ribbon" else StoneSkin.PX, rim if ring else Color(0, 0, 0, 0))
 
 
 func _draw_oct(ci: RID, r: Rect2) -> void:

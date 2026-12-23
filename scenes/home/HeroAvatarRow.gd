@@ -47,7 +47,7 @@ func _card(hero: Dictionary, shown: bool, active: bool, open: bool, soon: bool =
 	b.pressed.connect(func() -> void: picked.emit(hid))
 	var hb := HBoxContainer.new()
 	hb.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	hb.offset_left = 14.0; hb.offset_right = -10.0; hb.offset_top = 12.0; hb.offset_bottom = -12.0
+	hb.offset_left = 14.0; hb.offset_right = -28.0; hb.offset_top = 12.0; hb.offset_bottom = -12.0
 	hb.add_theme_constant_override("separation", 10)
 	hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(hb)
@@ -69,7 +69,7 @@ func _card(hero: Dictionary, shown: bool, active: bool, open: bool, soon: bool =
 	state.visible = not state.text.is_empty()
 	state.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	UiKit.style_label(state, 20, UiKit.GOLD if open else Color(0.75, 0.75, 0.82), 4)
-	UiKit.fit_font(state, 104.0, 20, 16)
+	UiKit.fit_font(state, 92.0, 20, 16)
 	vb.add_child(state)
 	return b
 

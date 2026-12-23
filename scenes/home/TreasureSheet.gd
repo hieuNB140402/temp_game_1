@@ -30,7 +30,7 @@ func open() -> void:
 	panel.add_theme_stylebox_override("panel", frame)
 	column.add_child(panel)
 	var margin := MarginContainer.new()
-	for side: String in ["left", "right", "top", "bottom"]: margin.add_theme_constant_override("margin_" + side, 18)
+	for side: String in ["left", "right", "top", "bottom"]: margin.add_theme_constant_override("margin_" + side, 56)
 	panel.add_child(margin)
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 14)
@@ -83,7 +83,7 @@ func _row(d: Dictionary) -> Button:
 	var box: StyleBox = PixelKinds.tinted(Color("2a1c12") if picked else UiTokens.STONE_900, AMBER if picked else (UiTokens.GOLD_DARK if open_t else UiTokens.IRON), 3 if picked else 2)
 	for st: String in ["normal", "hover", "pressed", "disabled", "focus"]: b.add_theme_stylebox_override(st, box)
 	b.pressed.connect(func() -> void: _tier = t; _refresh())
-	var hb := HBoxContainer.new(); hb.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); hb.offset_left = 20.0; hb.offset_right = -20.0
+	var hb := HBoxContainer.new(); hb.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); hb.offset_left = 28.0; hb.offset_right = -28.0
 	hb.add_theme_constant_override("separation", 18); hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(hb)
 	var ic: TextureRect = UiKit.icon_rect("chest_gold" if t >= 3 else "chest", 84)

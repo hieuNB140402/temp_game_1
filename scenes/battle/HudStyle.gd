@@ -38,9 +38,9 @@ static func apply(hud: Node) -> void:
 		lh.hero = side[1] == hero_card
 		(side[1] as Node).add_child(lh)
 	_ap_row(hud)
-	(hud.get_node("BottomPanel") as ColorRect).color = Color("131110")
-	(hud.get_node("BottomPanel/StoneLedgeTop") as ColorRect).color = Color("1d1a17")
-	(hud.get_node("BottomPanel/BrassTrim") as ColorRect).color = Color("54462f")
+	(hud.get_node("BottomPanel") as ColorRect).color = Color("141618")
+	(hud.get_node("BottomPanel/StoneLedgeTop") as ColorRect).color = Color("1e2123")
+	(hud.get_node("BottomPanel/BrassTrim") as ColorRect).color = Color("4a4a49")
 
 
 ## Hero: name, bar, a spacer as tall as the enemy's break bar, the status row. Enemy: the same, mirrored, with the wave

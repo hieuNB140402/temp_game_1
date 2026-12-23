@@ -48,7 +48,7 @@ Track `antiCheat.maxTimestampEverSeen`. If `now < maxTimestampEverSeen`, return 
 ## Skill Tree Economy (Hellfire Samurai)
 **The skill screen (owner's mock-up, PLAN Task 20.8, 2026-12-22):** `SkillTreePopup` (the logic), `SkillTreeHead` (three equal currency chips to the right edge, back arrow, title plaque, a band with the hero's avatar, rank and play style), the loadout row
 (a tap takes a skill out; a tap on "+" lights the skills that fit), one column a branch with vertical connectors only (`SkillCard`), and `SkillTreeDetail` (big picture, level, text, main number with the next level's in green, AP, a status row that is true: usable, or the price, or the skill needed first).
-Buttons: EQUIP / UNEQUIP and LEVEL UP with its price, or one UNLOCK. The frames are pixel nine patches (`scenes/ui/StoneFrame.gd`, atlas from `art_src/ui_skill_tree/make_frames.py`); the 36 pictures are captured from the game's own skills (`tools/rig/skill_art_shot.gd`, then `crop_pictures.py`: redo a picture when its skill's look changes).
+Buttons: EQUIP / UNEQUIP and LEVEL UP with its price, or one UNLOCK. The frames are the stone kit (`StoneFrame`, `StoneSkin`; spec 04).
 `scenes/ui/SkillText.gd` with `data/skill_terms.json` colours and bolds the words that matter, in both languages: a new status or mechanic word goes in that file.
 The tree, the skill text and the hero text scroll (`StoneScroll`); a row is at least 290 high, so a tree of 3 or 4 rows scrolls on a 1920 screen. `tests/test_skill_screen.gd` checks that no text is cut and that a drag scrolls (run it with `BLADE_LANG=vi` too).
 The numbers below are the first ones, before the economy of `12_economy.md`.

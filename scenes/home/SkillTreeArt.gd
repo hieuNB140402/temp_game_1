@@ -65,7 +65,7 @@ static func big_button(row: Control, handler: Callable, role: String, w: float) 
 	row.add_child(pl)
 	var b := Button.new()
 	b.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	b.offset_left = 72.0; b.offset_right = -72.0; b.offset_top = 14.0; b.offset_bottom = -14.0
+	b.offset_left = 10.0; b.offset_right = -10.0; b.offset_top = 4.0; b.offset_bottom = -4.0
 	b.focus_mode = Control.FOCUS_NONE
 	b.add_theme_font_size_override("font_size", 30)
 	ButtonKit.style(b, role)
@@ -135,8 +135,8 @@ class Plaque extends Control:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 	func _draw() -> void:
-		StoneFrame.make("plaque" if gem_on else "plate").draw(get_canvas_item(), Rect2(Vector2(30.0, 0.0), size - Vector2(60.0, 0.0)))
 		if not gem_on: return
+		StoneFrame.make("plaque").draw(get_canvas_item(), Rect2(Vector2(30.0, 0.0), size - Vector2(60.0, 0.0)))
 		var tb := TriBatch.new()
 		SkillTreeArt.gem(tb, Vector2(size.x * 0.5, 0.0), 17.0, 26.0)
 		tb.flush(get_canvas_item())

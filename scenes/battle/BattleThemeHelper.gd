@@ -108,7 +108,7 @@ static func set_banner(bg: PanelContainer, lbl: Label, txt: String, text_col: Co
 	bg.visible = not txt.is_empty()
 	_fit_banner(bg, lbl, txt)
 	lbl.add_theme_color_override("font_color", text_col)
-	var plaque: PixelBox = PixelBox.make("plaque"); plaque.fill_top = border_col.darkened(0.35); plaque.fill_bottom = border_col.darkened(0.75); plaque.trim = border_col.lightened(0.35)
+	var plaque: PixelBox = PixelBox.make("primary"); plaque.fill_top = border_col.darkened(0.35); plaque.fill_bottom = border_col.darkened(0.75); plaque.trim = border_col.lightened(0.35)
 	PixelKinds.margins(plaque, 40, 0); bg.add_theme_stylebox_override("panel", plaque)
 	if pop:
 		bg.scale = Vector2(1.12, 1.12)

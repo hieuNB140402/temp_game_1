@@ -46,7 +46,6 @@ func open(btn: Control, sk: Dictionary, cost: int, fsm: BattleFSM, desc: String)
 	var w: float = minf(vp.x - 40.0, MAX_W)
 	_panel = PanelContainer.new()
 	var fr: StoneFrame = StoneFrame.make("panel").pad(30.0, 28.0, 28.0)
-	fr.crest = true
 	_panel.add_theme_stylebox_override("panel", fr)
 	_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_panel.custom_minimum_size = Vector2(w, 0.0)

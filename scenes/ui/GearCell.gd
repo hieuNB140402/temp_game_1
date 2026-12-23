@@ -31,7 +31,7 @@ func _init() -> void:
 	add_child(_icon)
 	_level = _text(24, UiKit.CREAM, HORIZONTAL_ALIGNMENT_RIGHT)
 	_level.anchor_left = 1.0; _level.anchor_top = 1.0; _level.anchor_right = 1.0; _level.anchor_bottom = 1.0
-	_level.offset_left = -110.0; _level.offset_top = -38.0; _level.offset_right = -10.0; _level.offset_bottom = -4.0
+	_level.offset_left = -110.0; _level.offset_top = -46.0; _level.offset_right = -20.0; _level.offset_bottom = -12.0
 	add_child(_level)
 	_caption = _text(20, UiKit.CREAM, HORIZONTAL_ALIGNMENT_CENTER)
 	_caption.anchor_top = 1.0; _caption.anchor_right = 1.0; _caption.anchor_bottom = 1.0
@@ -47,7 +47,7 @@ func _init() -> void:
 	_rank_lbl = _text(20, UiKit.CREAM, HORIZONTAL_ALIGNMENT_RIGHT)
 	_rank_lbl.name = "RankLbl"
 	_rank_lbl.anchor_left = 1.0; _rank_lbl.anchor_right = 1.0
-	_rank_lbl.offset_left = -70.0; _rank_lbl.offset_top = 6.0; _rank_lbl.offset_right = -10.0; _rank_lbl.offset_bottom = 34.0
+	_rank_lbl.offset_left = -70.0; _rank_lbl.offset_top = 14.0; _rank_lbl.offset_right = -18.0; _rank_lbl.offset_bottom = 42.0
 	add_child(_rank_lbl)
 	set_empty("")
 

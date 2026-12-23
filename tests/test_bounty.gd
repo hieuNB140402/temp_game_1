@@ -235,7 +235,7 @@ func test_sheet() -> void:
 	chk("FIGHT on each", sh.find_child("BountyFight_0", true, false) != null and sh.find_child("BountyFight_2", true, false) != null)
 	var hs: Array = []
 	for c: Node in sh._list.get_children(): hs.append((c as Control).size.y)
-	chk("every poster has the same height", hs.max() == hs.min() and float(hs[0]) >= BountySheet.ROW_H)
+	chk("every poster has the same height (a pixel of rounding apart)  %s" % str(hs), hs.max() - hs.min() <= 1.0 and float(hs[0]) >= BountySheet.ROW_H)
 	chk("the bonus line (the amounts as paid)", sh._bonus.text == "ALL THREE TODAY: " + BountyRun.reward_text(BountyRun.all_clear()) and sh._bonus.text.ends_with("+1 SPECIAL KEY"))
 	var row: Button = sh._list.get_node("Bounty_2") as Button
 	row.button_down.emit()

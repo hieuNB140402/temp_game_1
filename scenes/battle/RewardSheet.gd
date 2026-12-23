@@ -192,8 +192,8 @@ func _card(bl: Dictionary, w: float, taken: bool) -> Button:
 	m.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	m.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for side: String in ["margin_left", "margin_right"]:
-		m.add_theme_constant_override(side, 16)
-	m.add_theme_constant_override("margin_top", 18)
+		m.add_theme_constant_override(side, 22)
+	m.add_theme_constant_override("margin_top", 26)
 	m.add_theme_constant_override("margin_bottom", 18)
 	b.add_child(m)
 	var v := VBoxContainer.new()

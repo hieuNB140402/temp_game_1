@@ -15,7 +15,6 @@ func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var back := Panel.new()
 	var fr: StoneFrame = StoneFrame.make("panel")
-	fr.crest = true
 	back.add_theme_stylebox_override("panel", fr)
 	back.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	back.mouse_filter = Control.MOUSE_FILTER_IGNORE

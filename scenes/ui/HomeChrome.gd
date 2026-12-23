@@ -16,24 +16,30 @@ static func make(kind: String) -> ChamferBox:
 	match kind:
 		"chip":
 			_tone(b, 9.0, Color("181b24"), Color("0f1118"), Color("454b5c"), Color("6c7386"), Color("0a0b10"), 3.0)
+			b.skin = "card"; b.fill_top = Color("1c1e21"); b.fill_bottom = Color("131416")
 			b.inner = Color(0, 0, 0, 0)
-			_margins(b, 14.0, 4.0)
+			_margins(b, 20.0, 8.0)
 		"band":
 			_tone(b, 14.0, Color("2c303d"), Color("1c1f28"), Color("596073"), Color("8a93a8"), Color("12141a"), 4.0)
+			b.skin = "card"; b.fill_top = Color("2b2f33"); b.fill_bottom = Color("1b1e21")
 			b.grain = 0.25; b.studs = STUD; b.inner = Color(0, 0, 0, 0)
 		"plate":
 			_tone(b, 14.0, Color("1e2030"), Color("13141f"), Color("b3832c"), Color("f1cf7a"), Color("5c3d0e"), 3.0)
+			b.skin = "card"; b.fill_top = Color("2b2f33"); b.fill_bottom = Color("1b1e21")
 			b.grain = 0.2; b.ornate = true; b.inner = Color(1.0, 0.85, 0.5, 0.1)
 			_margins(b, 30.0, 10.0)
 		"banner":
 			_tone(b, 12.0, Color("262a36"), Color("181a23"), Color("596073"), Color("8a93a8"), Color("12141a"), 4.0)
+			b.skin = "card"; b.fill_top = Color("2b2f33"); b.fill_bottom = Color("1b1e21")
 			b.grain = 0.25; b.studs = STUD
-			_margins(b, 16.0, 12.0)
+			_margins(b, 24.0, 18.0)
 		"tab":
 			_tone(b, 12.0, Color("2a2e3b"), Color("1c1f29"), Color("596073"), Color("8a93a8"), Color("12141a"), 4.0)
+			b.skin = "card"; b.fill_top = Color("2b2f33"); b.fill_bottom = Color("1b1e21")
 			b.grain = 0.22; b.inner = Color(0, 0, 0, 0)
 		"tab_cursed":
 			_tone(b, 12.0, Color("2d1d47"), Color("1a1030"), Color("7446b4"), Color("b78cf0"), Color("180b2c"), 4.0)
+			b.skin = "card"
 			b.grain = 0.22; b.inner = Color(0, 0, 0, 0); b.face_glow = Color("a060ff", 0.22)
 		"plus":
 			_tone(b, 6.0, Color("4fc143"), Color("237a26"), Color("2f8f2c"), Color("a8f58f"), Color("14501a"), 3.0)
@@ -47,18 +53,19 @@ static func make(kind: String) -> ChamferBox:
 			_margins(b, 6.0, 0.0)
 		"sheet":   # a dialog or a full screen of the Hero tab: a dark panel with a gold rim and rivets
 			_tone(b, 16.0, Color("222636"), Color("141722"), Color("b3832c"), Color("f1cf7a"), Color("5c3d0e"), 4.0)
+			b.skin = "panel"
 			b.grain = 0.22; b.studs = Color("f1cf7a"); b.inner = Color(1.0, 0.85, 0.5, 0.08)
-			_margins(b, 30.0, 26.0)
+			_margins(b, 60.0, 58.0)
 	return b
 
 
 const CELL_TONES: Dictionary = {   # gear rank -> [face top, face bottom, rim, rim light, rim dark]
-	"R": [Color("303544"), Color("1e222c"), Color("c3c9d8"), Color("f4f6fb"), Color("151720")],
+	"R": [Color("34383c"), Color("222427"), Color("c3c9d8"), Color("f4f6fb"), Color("151720")],
 	"SR": [Color("203860"), Color("111b32"), Color("3a82e0"), Color("9fcbff"), Color("0c1a33")],
 	"S": [Color("4a2a14"), Color("2a1608"), Color("ff8a2a"), Color("ffc58a"), Color("3a1a06")],
 	"SS": [Color("4a3a12"), Color("2a2008"), Color("f2c44a"), Color("fff0a8"), Color("4a3405")],
 	"SSS": [Color("4d1414"), Color("2a0a0a"), Color("ff3b30"), Color("ffb0a8"), Color("3a0806")],
-	"EMPTY": [Color("1a1d27"), Color("11131a"), Color("3a4050"), Color("565d70"), Color("0b0c11")],
+	"EMPTY": [Color("1c1e21"), Color("121315"), Color("3f4347"), Color("565d70"), Color("0b0c11")],
 }
 const CELL_GLOW: Dictionary = {"SR": [Color("4a9bff", 0.2), 5.0], "S": [Color("ff8a2a", 0.26), 6.0], "SS": [Color("f2c44a", 0.3), 7.0], "SSS": [Color("ff3b30", 0.4), 9.0]}
 
@@ -68,7 +75,7 @@ static func cell(rank: String, state: String = "", selected: bool = false) -> Ch
 	var t: Array = CELL_TONES.get(rank, CELL_TONES["R"])
 	var b := ChamferBox.new()
 	_tone(b, 10.0, t[0] as Color, t[1] as Color, t[2] as Color, t[3] as Color, t[4] as Color, 3.0)
-	b.grain = 0.2
+	b.grain = 0.2; b.skin = "slot"; b.ring = true
 	if CELL_GLOW.has(rank):
 		b.glow = (CELL_GLOW[rank] as Array)[0] as Color; b.glow_px = float((CELL_GLOW[rank] as Array)[1])
 	if selected:

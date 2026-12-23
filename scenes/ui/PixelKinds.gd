@@ -7,40 +7,36 @@ static func make(kind: String) -> PixelBox:
 	var b := PixelBox.new()
 	match kind:
 		"panel":
-			b.fill_top = UiTokens.STONE_700; b.fill_bottom = UiTokens.STONE_950; b.band_px = 3
-			b.trim = UiTokens.GOLD_DARK; b.corners = "bracket"; b.corner_col = UiTokens.GOLD
-			b.masonry = 0.55; b.stone = 0.6; b.cracks = 3; b.nicks = 6; b.chip = 2
-			margins(b, 36, 32)
+			b.skin = "panel"
+			margins(b, 60, 58)
 		"card":
-			b.fill_top = UiTokens.STONE_800; b.fill_bottom = UiTokens.STONE_900; b.band = UiTokens.STONE_600
-			b.band_light = UiTokens.STONE_500; b.band_dark = UiTokens.INK; b.band_px = 1; b.corners = "none"
-			b.inner_light = Color(1, 1, 1, 0.06); b.stone = 0.9; b.cracks = 1; b.nicks = 3; b.chip = 2
-			margins(b, 24, 20)
+			b.skin = "card"
+			margins(b, 28, 24)
 		"slot":
-			b.fill_top = UiTokens.STONE_950; b.fill_bottom = UiTokens.STONE_900; b.band = UiTokens.STONE_700
-			b.band_light = UiTokens.STONE_600; b.band_dark = UiTokens.INK; b.band_px = 1; b.corners = "none"; b.inset = true
-			b.stone = 0.6
-			margins(b, 16, 14)
+			b.skin = "card"; b.face_on = true; b.fill_top = Color("17191c"); b.fill_bottom = Color("111315")
+			margins(b, 22, 20)
 		"chip":
-			b.fill_top = UiTokens.STONE_800; b.fill_bottom = UiTokens.STONE_950; b.band = UiTokens.IRON_DARK
-			b.band_light = UiTokens.IRON; b.band_dark = UiTokens.INK; b.band_px = 1; b.corners = "none"; b.inset = true
-			b.stone = 0.5
-			margins(b, 18, 8)
+			b.skin = "card"; b.face_on = true; b.fill_top = Color("17191c"); b.fill_bottom = Color("111315")
+			margins(b, 22, 14)
 		"plaque":
-			b.shape = "plaque"; b.fill_top = UiTokens.BLOOD; b.fill_bottom = UiTokens.BLOOD_DARK; b.trim = UiTokens.GOLD
+			b.skin = "ribbon"; b.shape = "plaque"; b.fill_top = UiTokens.BLOOD; b.fill_bottom = UiTokens.BLOOD_DARK; b.trim = UiTokens.GOLD
 			b.stone = 0.5
-			margins(b, 66, 10)
+			margins(b, 74, 14)
+			b.content_margin_top += PixelBox.RIBBON_AIR.x; b.content_margin_bottom += PixelBox.RIBBON_AIR.y
 		"tab", "tab_press":
+			b.skin = "small"; b.face_on = true
 			b.fill_top = UiTokens.STONE_800; b.fill_bottom = UiTokens.STONE_950; b.band = UiTokens.IRON_DARK
 			b.band_light = UiTokens.IRON; b.band_dark = UiTokens.INK; b.band_px = 1; b.corners = "none"; b.stone = 0.5
 			margins(b, 12, 10)
 		"tab_active":
+			b.skin = "small"; b.face_on = true
 			b.fill_top = UiTokens.EMBER; b.fill_bottom = UiTokens.EMBER_DARK; b.band = UiTokens.GOLD_DARK
 			b.band_light = UiTokens.GOLD_LIGHT; b.band_dark = UiTokens.INK; b.band_px = 1; b.corners = "none"
 			b.inner_light = Color(1.0, 0.85, 0.55, 0.4); b.flecks = 0.6
 			margins(b, 12, 10)
 		_:
 			var fam: String = kind.split("_")[0]
+			b.skin = "button"; b.face_on = true
 			match fam:
 				"primary":
 					button(b, Color("ff8a3d"), Color("c2401a"), UiTokens.EMBER_DARK, kind)
@@ -71,6 +67,7 @@ static func tinted(bg: Color, border: Color, bw: int = 2, pad_x: float = 0.0) ->
 	b.fill_top = bg.lightened(0.14); b.fill_bottom = bg.darkened(0.2)
 	b.band = border; b.band_light = border.lightened(0.3); b.band_dark = border.darkened(0.5)
 	b.band_px = clampi(bw - 1, 1, 3); b.cracks = 0; b.nicks = 2
+	b.skin = "card"; b.face_on = true; b.ring = true
 	margins(b, pad_x, 0)   # `pad_x`: room for text that runs to the edge (Vietnamese names)
 	return b
 

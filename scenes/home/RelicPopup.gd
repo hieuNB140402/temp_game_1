@@ -33,7 +33,7 @@ func _build_shell() -> void:
 	var frame: PixelBox = PixelBox.make("panel"); PixelKinds.margins(frame, 0, 0); panel.add_theme_stylebox_override("panel", frame); UiLive.glints(panel)
 	column.add_child(panel)
 	var margin := MarginContainer.new()
-	for side: String in ["left", "right", "top", "bottom"]: margin.add_theme_constant_override("margin_" + side, 18)
+	for side: String in ["left", "right", "top", "bottom"]: margin.add_theme_constant_override("margin_" + side, 56)
 	panel.add_child(margin)
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 12)

@@ -43,7 +43,7 @@ func _build_shell() -> void:
 	panel.add_theme_stylebox_override("panel", frame)
 	column.add_child(panel)
 	var margin := MarginContainer.new()
-	for side: String in ["left", "right", "top", "bottom"]: margin.add_theme_constant_override("margin_" + side, 18)
+	for side: String in ["left", "right", "top", "bottom"]: margin.add_theme_constant_override("margin_" + side, 56)
 	panel.add_child(margin)
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 12)
@@ -128,8 +128,8 @@ func _row(b: Dictionary) -> Control:
 	if claimed: p.modulate = Color(1, 1, 1, 0.7)
 	var hb := HBoxContainer.new()
 	hb.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	hb.offset_left = 12.0; hb.offset_right = -12.0; hb.offset_top = 10.0; hb.offset_bottom = -10.0
-	hb.add_theme_constant_override("separation", 14)
+	hb.offset_left = 24.0; hb.offset_right = -22.0; hb.offset_top = 10.0; hb.offset_bottom = -10.0
+	hb.add_theme_constant_override("separation", 12)
 	p.add_child(hb)
 	var left := VBoxContainer.new()
 	left.custom_minimum_size = Vector2(FIG, 0)
@@ -162,7 +162,7 @@ func _row(b: Dictionary) -> Control:
 		body.add_child(_line(str(c.get("icon", "star")), str(c.get("name", "")) if c.has("rule") else str(c.get("short", c.get("desc", ""))), UiTokens.TEXT))
 	body.add_child(_label("CLAIMED TODAY" if claimed else _reward_short(b["reward"] as Dictionary), "small", UiTokens.GOLD if claimed else UiTokens.GOLD_LIGHT))
 	var side := VBoxContainer.new()
-	side.custom_minimum_size = Vector2(160, 0); side.alignment = BoxContainer.ALIGNMENT_CENTER
+	side.custom_minimum_size = Vector2(140, 0); side.alignment = BoxContainer.ALIGNMENT_CENTER
 	hb.add_child(side)
 	_ignore(hb)
 	if claimed:
@@ -174,7 +174,7 @@ func _row(b: Dictionary) -> Control:
 		var f := Button.new()
 		f.name = "BountyFight_%d" % i
 		f.text = "FIGHT"
-		f.custom_minimum_size = Vector2(160, 96); f.focus_mode = Control.FOCUS_NONE
+		f.custom_minimum_size = Vector2(140, 96); f.focus_mode = Control.FOCUS_NONE
 		ButtonKit.assign(f, "primary")
 		f.add_theme_font_size_override("font_size", 30)
 		f.disabled = not BountyRun.can_start(i)

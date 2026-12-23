@@ -104,7 +104,6 @@ func _slots() -> Control:
 func _tree_panel() -> Control:
 	var p := PanelContainer.new()
 	var b: StoneFrame = StoneFrame.make("panel").pad(22.0, 20.0, 20.0)
-	b.crest = true; b.clasps = true
 	p.add_theme_stylebox_override("panel", b)
 	p.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_tree_scroll = StoneScroll.make()

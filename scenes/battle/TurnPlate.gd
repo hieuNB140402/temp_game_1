@@ -33,7 +33,7 @@ func _ready() -> void:
 	_plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var face: ChamferBox = ButtonKit.box("secondary").duplicate() as ChamferBox   # dark stone and a gold rim: a sign, not a button
 	face.cut = 26.0; face.fill_top = Color("26221f"); face.fill_bottom = Color("131110"); face.rim_w = 5.0
-	face.rim = Color("a87a2c"); face.rim_light = Color("f0c766"); face.rim_dark = Color("5a3d14"); face.inner = Color(1.0, 0.8, 0.4, 0.22); face.grain = 0.5
+	face.rim = Color("a87a2c"); face.rim_light = Color("f0c766"); face.rim_dark = Color("5a3d14"); face.inner = Color(1.0, 0.8, 0.4, 0.22); face.grain = 0.5; face.skin = "ribbon"
 	_plate.add_theme_stylebox_override("panel", face)
 	add_child(_plate)
 	var l := Label.new()
@@ -65,7 +65,7 @@ func _run() -> void:
 	if _tw != null: _tw.kill()
 	_plate.visible = true
 	var w: float = maxf(size.x, 400.0)
-	_plate.size = Vector2(w * 0.86, PLATE_H)
+	_plate.size = Vector2(w * 0.76, PLATE_H)
 	var mid: float = roundf((w - _plate.size.x) * 0.5)
 	_plate.position = Vector2(-w, roundf((size.y - PLATE_H) * 0.42))
 	_tw = create_tween().set_ignore_time_scale(true)   # a slow-motion beat must not stretch the wait

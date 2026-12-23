@@ -6,7 +6,7 @@ extends RefCounted
 ## Never call this directly: ButtonKit.box caches what it returns, and a cached box is never changed.
 
 const STUD: Color = Color("8f97ab")
-const MARGIN_H: float = 14.0
+const MARGIN_H: float = 24.0
 const MARGIN_V: float = 10.0
 ## A locked face is the grey of the face it comes from (the same brightness, as seen by the eye), with LOCK_HUE of the colour left,
 ## then darkened to LOCK_VAL: a locked orange is a dull brown-grey, never an orange.
@@ -47,8 +47,9 @@ static func normal(role: String) -> ChamferBox:
 			_tone(b, 12.0, Color("cf5a1c"), Color("6e2008"), Color("e2a23a"), Color("ffe08a"), Color("7a4a0c"), 4.0)
 			b.grain = 0.25; b.studs = Color("ffe08a"); b.glow = Color("ff6a1e", 0.45); b.glow_px = 8.0; b.face_glow = Color("ff9d45", 0.35)
 		_:
-			_tone(b, 12.0, Color("3a4050"), Color("252935"), Color("596073"), Color("8a93a8"), Color("171a22"), 4.0)
+			_tone(b, 12.0, Color("3d4145"), Color("2a2d30"), Color("596073"), Color("8a93a8"), Color("171a22"), 4.0)
 			b.grain = 0.28; b.studs = STUD
+	b.skin = "button"
 	b.content_margin_left = MARGIN_H; b.content_margin_right = MARGIN_H
 	b.content_margin_top = MARGIN_V; b.content_margin_bottom = MARGIN_V
 	return b
@@ -60,17 +61,17 @@ static func derive(src: ChamferBox, state: String) -> ChamferBox:
 	match state:
 		"hover":
 			b.fill_top = src.fill_top.lightened(0.10); b.fill_bottom = src.fill_bottom.lightened(0.06)
-			b.rim = src.rim.lightened(0.08)
+			b.rim = src.rim.lightened(0.08); b.light = 1.14
 		"pressed":   # the face sinks (the gradient turns over, darker) and the bevel turns over: a lit bottom-right edge
 			b.fill_top = src.fill_bottom.darkened(0.16); b.fill_bottom = src.fill_bottom.lerp(src.fill_top, 0.25)
 			b.rim = src.rim.darkened(0.19); b.rim_light = src.rim_dark; b.rim_dark = src.rim_light.darkened(0.16)
 			b.glow = Color(src.glow, src.glow.a * 0.5); b.face_glow = Color(src.face_glow, src.face_glow.a * 0.5)
-			b.inner = Color(src.inner, src.inner.a * 0.5)
+			b.inner = Color(src.inner, src.inner.a * 0.5); b.light = 0.8
 		"locked":   # clearly out of use: grey, dark, flat; the rim stays a little lighter than the face so the shape still reads
 			b.fill_top = _dull(src.fill_top, 1.0); b.fill_bottom = _dull(src.fill_bottom, 1.0)
 			b.rim = _dull(src.rim, 0.8); b.rim_light = _dull(src.rim_light, 0.78); b.rim_dark = _dull(src.rim_dark, 0.9)
 			b.glow = Color(0, 0, 0, 0); b.glow_px = 0.0; b.face_glow = Color(0, 0, 0, 0)
-			b.studs = Color(0, 0, 0, 0); b.inner = Color(1, 1, 1, 0.04); b.grain = src.grain * 0.6
+			b.studs = Color(0, 0, 0, 0); b.inner = Color(1, 1, 1, 0.04); b.grain = src.grain * 0.6; b.light = 0.62
 	return b
 
 

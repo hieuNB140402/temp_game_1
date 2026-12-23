@@ -654,3 +654,8 @@
   - Fix: `UiRouter` turns `MOUSE_FILTER_STOP` into `PASS` for everything inside a `ScrollContainer` and sets its `scroll_deadzone` to 12 px, so a trembling tap still counts as a tap.
   - DoD: `test_scroll` is new (real touch events on every list: 30 of 30 swipes, no misclick, a 6 px tremble still taps; it fails on the old code); every suite and the bot pass in a copy.
   - Pixel 3 (2026-12-23): Shop and Modes scroll at 60 fps (p95 16.5 ms, one frame of 33 ms a swipe). Open: a full bag and the Relics there.
+- [x] **Task 20.17: the stone interface, from the owner's seven pieces** DONE 2026-12-23
+  - Owner request: redo the interface after his kit (`~/Downloads/Giao dien`), rebuilt so that it is responsive and fits the game. His choices: button faces tinted by role, the thick panel only for dialogs and big sheets, layouts kept, the emblem (UI #9) not used.
+  - `StoneSkin` draws a patch of `stone_kit.png` at any size in one draw call: corners keep their shape, marked columns and rows repeat by whole art pixels (2 layout units each, 3 for PLAY). `ChamferBox`, `PixelBox` and `StoneFrame` hand over to it, so every kit (`ButtonKit`, `HomeChrome`, `HudChrome`, `PixelKinds`, `UiTheme`) kept its interface. `skill_frames.png` is gone.
+  - Margins widened where the frame is thicker (mode sheets, expedition dialogs, rows, blessing cards, gear labels, hero chips, HP bars 64 apart).
+  - DoD: approved on before / after sheets (`build/demo/ui_kit2/`); 49 of 49 test runs in both languages, 6 aspect ratios x notch, the bot clean; no new cut text. Pixel 3 (2026-12-23): the four main tabs hold 60 fps (p95 16.5 ms), also while scrolling. Open: a fight on the phone.

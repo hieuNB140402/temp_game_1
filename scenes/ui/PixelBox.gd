@@ -8,6 +8,12 @@ extends StyleBox
 
 @export var px: float = UiTokens.PX
 @export var fill_top: Color = UiTokens.STONE_700
+## The stone kit's patch this box is drawn with (StoneSkin); `face_on` tints its face with the fill colours.
+@export var skin: String = ""
+## What a title ribbon keeps free above and below for its skull and its lace.
+const RIBBON_AIR: Vector2 = Vector2(10.0, 20.0)
+@export var face_on: bool = false
+@export var ring: bool = false
 @export var fill_bottom: Color = UiTokens.STONE_900
 @export var band: Color = UiTokens.IRON
 @export var band_light: Color = UiTokens.IRON_LIGHT
@@ -39,6 +45,11 @@ extends StyleBox
 
 
 func _draw(ci: RID, rect: Rect2) -> void:
+	if not skin.is_empty():
+		var r := Rect2(rect.position.round(), rect.size.round())
+		if skin == "ribbon": r = r.grow_individual(0.0, -RIBBON_AIR.x, 0.0, -RIBBON_AIR.y)
+		StoneSkin.draw(ci, skin, r, fill_top if face_on else Color(0, 0, 0, 0), fill_bottom, 1.0, StoneSkin.PX, band if ring else Color(0, 0, 0, 0))
+		return
 	var p: float = px
 	var r := Rect2(rect.position.snappedf(1.0), rect.size.snappedf(1.0))
 	if r.size.x < p * 10.0 or r.size.y < p * 6.0:

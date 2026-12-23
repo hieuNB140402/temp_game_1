@@ -39,7 +39,7 @@ func _build_shell() -> void:
 	panel.add_theme_stylebox_override("panel", frame)
 	column.add_child(panel)
 	var margin := MarginContainer.new()
-	for side: String in ["left", "right", "top", "bottom"]: margin.add_theme_constant_override("margin_" + side, 18)
+	for side: String in ["left", "right", "top", "bottom"]: margin.add_theme_constant_override("margin_" + side, 56)
 	panel.add_child(margin)
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 12)
@@ -103,7 +103,7 @@ func _row(v: Dictionary) -> Control:
 	if not open_v: p.modulate = Color(1, 1, 1, 0.62)
 	var hb := HBoxContainer.new()
 	hb.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	hb.offset_left = 14.0; hb.offset_right = -14.0; hb.offset_top = 10.0; hb.offset_bottom = -10.0
+	hb.offset_left = 26.0; hb.offset_right = -28.0; hb.offset_top = 10.0; hb.offset_bottom = -10.0
 	hb.add_theme_constant_override("separation", 16)
 	p.add_child(hb)
 	var ic_box := VBoxContainer.new()

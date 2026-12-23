@@ -39,12 +39,12 @@ func _build(st: Dictionary) -> void:
 		add_child(pic)
 	for f: Array in [[top, "_open"], [Rect2(0.0, size.y - name_h, size.x, name_h), ""]]:
 		var fr := Panel.new()
-		fr.add_theme_stylebox_override("panel", StoneFrame.make(kind + str(f[1])))
+		fr.add_theme_stylebox_override("panel", StoneFrame.make(kind + "_open" if f[1] == "_open" else "card"))
 		fr.position = (f[0] as Rect2).position; fr.size = (f[0] as Rect2).size
 		fr.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(fr)
 	if level > 0:
-		var lv: Label = _label(Loc.t("Lv.%d") % level, 24, UiTokens.TEXT, Rect2(art.end.x - 82.0, art.position.y, 80.0, 34.0), 6)
+		var lv: Label = _label(Loc.t("Lv.%d") % level, 24, UiTokens.TEXT, Rect2(art.end.x - 92.0, art.position.y + 6.0, 80.0, 34.0), 6)
 		lv.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	else:
 		var lock: TextureRect = UiKit.icon_rect("lock", 40)

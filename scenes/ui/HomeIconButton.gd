@@ -27,7 +27,7 @@ func _ready() -> void:
 	vb.offset_left = 8.0
 	vb.offset_right = -8.0
 	vb.offset_top = 8.0
-	vb.offset_bottom = -12.0
+	vb.offset_bottom = -20.0
 	vb.alignment = BoxContainer.ALIGNMENT_CENTER
 	vb.add_theme_constant_override("separation", 2)
 	vb.mouse_filter = Control.MOUSE_FILTER_IGNORE

@@ -63,6 +63,7 @@ func fit_label() -> void:
 	if button_label.get_minimum_size().x + 58.0 <= button.custom_minimum_size.x - 28.0:
 		return
 	button_label.add_theme_font_size_override("font_size", 22)
+	UiKit.fit_font(button_label, button.custom_minimum_size.x - 48.0, 22, 18)   # inside the stone frame
 	for ic: Node in icons:
 		(ic as TextureRect).visible = false
 

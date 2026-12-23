@@ -7,7 +7,7 @@ Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
   encryption, safe area). It also says which spec in `docs/ai_specs/` to read for each feature.
 - `.claude/rules/scene-files.md`: before hand-editing `.tscn`, `.tres`, `.uid`, `project.godot` or `export_presets.cfg`.
-- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.16).
+- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.17).
 - `docs/TODO.md`: what is still open, in Vietnamese.
 
 ## Working with the owner
@@ -198,6 +198,9 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
 
 **The stories (PLAN Task 20.15, 2026-12-23):** each hero has a `story` (title and five parts) in `heroes.json`, Vietnamese in `vi_story.json`, read from the scroll button beside the hero on the Hero tab (`StoryDialog`). The approved texts are in `docs/story/`; the Samurai is Kurokawa Homura in his story only,
   and "Sheathless" means that Homura's own body is the sheath of the fire. Valeria Veyr has story files from the owner but is not a hero yet.
+
+**The stone interface (PLAN Task 20.17, 2026-12-23):** every frame, button, title ribbon, gear cell and HP bar is a patch of `assets/sprites/ui/stone_kit.png` drawn by `StoneSkin` (spec 04, "The stone kit"), cut from the owner's pieces in `art_src/ui_stone/`.
+  A `ChamferBox` or `PixelBox` names its patch in `skin`; the role and rank colours tint the face. A dialog's content needs a margin of 56 or more inside `panel`.
 
 **Open, in the owner's order:**
 1. **Pixel 3:** the bot ran clean there on 2026-12-22 at 60 fps; the 30 fps setting and a Samurai fight are not measured yet.

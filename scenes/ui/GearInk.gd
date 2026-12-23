@@ -23,9 +23,9 @@ func _draw() -> void:
 			for cell: GearCell in cells:
 				var words: String = cell.rank if size_px == 20 else cell.level_text()
 				var wide: float = font.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1.0, size_px).x
-				var box: Vector2 = Vector2(6.0, 34.0) if size_px == 20 else Vector2(cell.size.y - 38.0, cell.size.y - 4.0)
+				var box: Vector2 = Vector2(14.0, 42.0) if size_px == 20 else Vector2(cell.size.y - 46.0, cell.size.y - 12.0)
 				var y: float = floorf((box.x + box.y - font.get_height(size_px)) * 0.5) + font.get_ascent(size_px)
-				var at: Vector2 = (grid.position - position + cell.position + Vector2(cell.size.x - 10.0 - ceilf(wide), y)).round()
+				var at: Vector2 = (grid.position - position + cell.position + Vector2(cell.size.x - 18.0 - ceilf(wide), y)).round()
 				match step:
 					0: draw_string(font, at + Vector2(1.0, 3.0), words, HORIZONTAL_ALIGNMENT_LEFT, -1.0, size_px, Color(0.0, 0.0, 0.0, 0.5))
 					1: draw_string_outline(font, at, words, HORIZONTAL_ALIGNMENT_LEFT, -1.0, size_px, OUTLINE, UiTokens.INK)
