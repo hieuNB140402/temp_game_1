@@ -7,7 +7,7 @@ Cập nhật: 2026-12-23. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đ�
 - [ ] Chơi thử trên Pixel 3, nhất là Veyrath (hiệu ứng nhiều, file khung xương 3,4 MB): đo khung hình, độ khựng lúc vào trận, bộ nhớ.
 - [ ] Bạn nghe lại tiếng đập cánh mới thêm ở đầu Twin Black Scythes, Death Claw and Tail Spike, Vengeful Frenzy.
 - [ ] Âm thanh thật cho cả dàn quái (đang là âm tạm, đã chỉnh nhịp theo động tác mới).
-- [ ] 16 tấm hiệu ứng cũ có vẻ không còn dùng, chưa xoá, chờ bạn quyết: Gargoyle (`die_dust`, `hit_spark`, `slash`, `thrust`), Spearman (`dust`, `hit_spark`, `slash`, `thrust`), Kobold Mage (`charge_aura`, `fireball`, `fireball_small`, `hit_spark`, `impact_burst`, `muzzle_flash`, `sky_orb`, `sky_orb_ring`).
+- [ ] Theo dõi: bot báo một lần "Viewport Texture must be set to use it" lúc chơi lại Survival Arena (1 trong 10 lượt, chạy lại cùng seed không gặp nữa); chưa rõ nguyên nhân.
 
 **Thanh đếm PERFECT và +1 năng lượng (Task 20.20, 2026-12-23): đã duyệt, đã vào game.** Việc còn lại:
 - [ ] Xem trên Pixel 3: dãy viên ngọc PERFECT có đủ to và rõ không.
