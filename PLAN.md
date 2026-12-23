@@ -668,3 +668,7 @@
   - Owner request: use his blue swirl (`Biểu tượng năng lượng phép thuật xoáy xanh neon.png`) for every icon that stands for energy, from the skill texts to the fight.
   - `EnergyIcon` (`art_src/ui_energy/make_energy.py`, `assets/sprites/ui/energy/`): the AP row, the cost chips, the hold card, Energy Cost on the skill screen, after every "AP" in a coloured text, and the badge of a skill that gives AP on a condition (Shield Ram wore the Armor Break icon). The orange crystals, the gold diamond and the blue crystal are gone; AP gained sparkles blue.
   - DoD: approved on before / after captures (`build/demo/energy_icon/`); every test suite and the bot clean in a copy with the same code. Open: not seen on the Pixel 3.
+- [x] **Task 20.20: the Perfect counter under the hero, and "+n" with the energy icon on a parry** DONE 2026-12-23
+  - Owner request: move the Perfect counter from over the hero to just above the skill panel (over the AP row), and show the parry's +1 AP as +1 and the energy icon; then make the counter less crude.
+  - `PerfectChainBar` (nine diamond stones on a fading band, one draw call); the PARRY button's hint and a floating `+n` over the hero wear the icon.
+  - DoD: approved on captures (`build/demo/perfect_ap/`, `tools/rig/parry_gain_shot.gd`); every test suite and the bot clean in a copy with the same code. Open: not seen on the Pixel 3.

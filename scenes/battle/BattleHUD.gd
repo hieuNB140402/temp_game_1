@@ -46,6 +46,7 @@ const ExpOverlayScript = preload("res://scenes/battle/ExpeditionOverlay.gd")
 var _prev_player_hp: int = -1
 var _prev_enemy_hp: int = -1
 var _prev_ap: int = -1
+var _ap_won: int = 0   # AP won by a defence, shown as one "+n" with the energy icon
 var _crit: bool = false
 var _last_wave_idx: int = -1
 var _double_loot_claimed: bool = false
@@ -195,7 +196,12 @@ func _on_player_ap_changed(current_ap: int, max_ap: int) -> void:
 	if _ap_orbs.size() != max_ap: _ap_orbs = ThemeHelper.build_ap_orbs(ap_orbs_row, max_ap)
 	ThemeHelper.update_ap_orbs(_ap_orbs, current_ap, _prev_ap)
 	HudFx.ap_changed(floating_layer, _ap_orbs, ap_lbl, _prev_ap, current_ap)   # orbs pop with sparks as they fill, flash as they are spent
+	if current_ap > _prev_ap and fsm.current_state == BattleFSM.State.ENEMY_HIT_RESOLVE:
+		if _ap_won == 0: _show_ap_won.call_deferred()
+		_ap_won += current_ap - _prev_ap
 	_prev_ap = current_ap; _refresh_skill_buttons(current_ap)
+func _show_ap_won() -> void:
+	_spawn_floating_text("+%d" % _ap_won, hero_actor.position + Vector2(20, -350), EnergyIcon.SPARK, 48).add_energy(); _ap_won = 0
 func _on_unit_hp_changed(is_player: bool, current_hp: int, max_hp: int) -> void:
 	if is_player:
 		HudFx.set_bar(_hero_fx, current_hp, max_hp); HudFx.count_label(hero_hp_lbl, _prev_player_hp if _prev_player_hp >= 0 else current_hp, current_hp, func(v: int) -> String: return "%d / %d" % [v, max_hp])
@@ -273,9 +279,10 @@ func _return_home_or_restart() -> void:
 func _is_online() -> bool:
 	var mon: Node = get_tree().root.get_node_or_null("MonetizationManager")
 	return true if mon == null else bool(mon.call("is_online"))
-func _spawn_floating_text(txt: String, pos: Vector2, col: Color, size: int) -> void:
+func _spawn_floating_text(txt: String, pos: Vector2, col: Color, size: int) -> FloatingText:
 	var ft: FloatingText = FLOATING_TEXT_SCENE.instantiate() as FloatingText
 	ft.position = pos; floating_layer.add_child(ft); ft.popup(txt, col, size)
 	var half: float = maxf(180.0, ft.label.get_combined_minimum_size().x * 0.5)   # a longer text (Vietnamese) grows to both sides and stays on the screen (the pop scales it to 1.12)
 	ft.label.offset_left = -half; ft.label.offset_right = half
 	ft.position.x = clampf(pos.x, half * 1.14 + 8.0, maxf(half * 1.14 + 8.0, get_viewport().get_visible_rect().size.x - half * 1.14 - 8.0))
+	return ft

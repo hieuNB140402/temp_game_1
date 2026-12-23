@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scenes/battle/BattleFSM.gd" id="1_fsm"]
 [ext_resource type="PackedScene" path="res://scenes/battle/UnitActor.tscn" id="2_actor"]
@@ -7,6 +7,7 @@
 [ext_resource type="Script" path="res://scenes/battle/BattleAtmosphere.gd" id="5_atmo"]
 [ext_resource type="Script" path="res://scenes/battle/BuffLook.gd" id="99_buff"]
 [ext_resource type="Script" path="res://scenes/battle/ClashFx.gd" id="98_clash"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/energy/small.png" id="97_energy"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
 bg_color = Color(0.09, 0.085, 0.12, 0.94)
@@ -348,20 +349,31 @@ theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 52
 text = "PARRY"
 
-[node name="SubHint" type="Label" parent="HUD/BottomPanel/DefenseButtons/ParryBtn"]
+[node name="SubHint" type="HBoxContainer" parent="HUD/BottomPanel/DefenseButtons/ParryBtn"]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_top = -92.0
-offset_bottom = -42.0
+offset_bottom = -64.0
 grow_horizontal = 2
 grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="Text" type="Label" parent="HUD/BottomPanel/DefenseButtons/ParryBtn/SubHint"]
+layout_mode = 2
 theme_override_colors/font_color = Color(1.0, 0.88, 0.56, 0.85)
 theme_override_font_sizes/font_size = 20
-text = "DEFLECT  •  +1 AP"
-horizontal_alignment = 1
+text = "DEFLECT  •  +1"
+
+[node name="Energy" type="TextureRect" parent="HUD/BottomPanel/DefenseButtons/ParryBtn/SubHint"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("97_energy")
 
 [node name="ModalOverlay" type="ColorRect" parent="HUD"]
 visible = false

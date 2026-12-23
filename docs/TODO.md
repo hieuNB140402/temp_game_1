@@ -3,6 +3,9 @@
 Cập nhật: 2026-12-23. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đến 15.7, 16.1, 16.2 đang làm). Việc phát hành chi tiết nằm ở
 `docs/release_checklist_android.md`. Ở đây chỉ gom những việc còn dở, theo thứ tự nên làm.
 
+**Thanh đếm PERFECT và +1 năng lượng (Task 20.20, 2026-12-23): đã duyệt, đã vào game.** Việc còn lại:
+- [ ] Xem trên Pixel 3: dãy viên ngọc PERFECT có đủ to và rõ không.
+
 **Icon năng lượng mới (Task 20.19, 2026-12-23): đã duyệt, đã vào game.** Việc còn lại:
 - [ ] Xem trên Pixel 3: hàng AP và icon nhỏ trong mô tả có đủ rõ không.
 

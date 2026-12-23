@@ -1,8 +1,7 @@
 class_name CombatMechHud
 extends Node
 ## The battle screen's side of CombatMech (data/mechanics.json): the EXECUTE button beside the AP crystals while the enemy is staggered, the STAGGERED call over
-## the enemy (a cold tint and small cross glints over its head, never a ring), the Perfect Chain counter under the turn banner (nine pips, the milestones in gold, a call
-## when one pays out), the EXECUTED card and the ash on a kill by Execution, and the fog over the field when a run effect hides the strike cues (Blind Fog).
+## the enemy (a cold tint and small cross glints over its head, never a ring), the Perfect Chain counter under the hero's feet, over the AP row (PerfectChainBar), the EXECUTED card and the ash on a kill by Execution, and the fog over the field when a run effect hides the strike cues (Blind Fog).
 ## BattleHUD attaches it once per fight (sync_combat_actors); a second attach only rebinds the FSM.
 
 const FOG_SHADER: Shader = preload("res://assets/shaders/fog.gdshader")
@@ -14,9 +13,7 @@ var hud: BattleHUD
 var fsm: BattleFSM
 var _exec_btn: Button
 var _stagger_lbl: Label
-var _chain_box: HBoxContainer
-var _chain_lbl: Label
-var _pips: Array[ColorRect] = []
+var _chain: PerfectChainBar
 var _fog: Node2D
 var _staggered: bool = false
 var _glint_left: float = 0.0
@@ -185,22 +182,17 @@ func _process(delta: float) -> void:
 # ------------------------------------------------------------------ Perfect Chain
 
 func _build_chain() -> void:
-	_chain_box = HBoxContainer.new()
-	_chain_box.name = "PerfectChain"
-	_chain_box.add_theme_constant_override("separation", 6)
-	_chain_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_chain_lbl = Label.new()
-	_chain_lbl.custom_minimum_size = Vector2(190.0, 0.0)
-	UiTokens.style(_chain_lbl, "small", UiTokens.ICE_LIGHT)
-	_chain_box.add_child(_chain_lbl)
-	var ms: Array[int] = _milestone_ats()
-	for i: int in range(PIPS):
-		var pip := ColorRect.new()
-		pip.custom_minimum_size = Vector2(18.0 if ms.has(i + 1) else 12.0, 28.0)
-		pip.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_chain_box.add_child(pip)
-		_pips.append(pip)
-	hud.floating_layer.add_child(_chain_box)
+	_chain = PerfectChainBar.new()
+	_chain.name = "PerfectChain"
+	_chain.pips = PIPS
+	_chain.milestones = _milestone_ats()
+	hud.floating_layer.add_child(_chain)
+	hud.ap_orbs_row.item_rect_changed.connect(_place_chain)
+
+
+## Under the hero's feet, on the top edge of the bottom panel, in line with the AP row.
+func _place_chain() -> void:
+	_chain.position = Vector2(hud.ap_orbs_row.get_global_rect().position.x - 12.0, (hud.get_node("BottomPanel") as Control).get_global_rect().position.y - PerfectChainBar.H - 6.0).round()
 
 
 func _milestone_ats() -> Array[int]:
@@ -211,17 +203,11 @@ func _milestone_ats() -> Array[int]:
 
 
 func _on_chain(count: int, milestone: int) -> void:
-	_chain_box.visible = count > 0 or milestone > 0
-	var shown: int = milestone if milestone > 0 else count
-	_chain_lbl.text = "PERFECT x%d" % shown
-	var ms: Array[int] = _milestone_ats()
-	for i: int in range(_pips.size()):
-		var lit: bool = i < shown
-		_pips[i].color = (UiTokens.GOLD_LIGHT if ms.has(i + 1) else UiTokens.ICE_LIGHT) if lit else Color(0.10, 0.09, 0.13, 0.85)
-	var banner: Control = hud.state_banner_bg
-	_chain_box.position = Vector2(hud.hero_card.position.x + 8.0, banner.position.y + banner.size.y + 12.0)
+	_chain.visible = count > 0 or milestone > 0
+	_chain.show_count(milestone if milestone > 0 else count, milestone > 0)
+	_place_chain()
 	if count > 0 or milestone > 0:
-		UiMotion.pulse(_chain_box, 0.12 if milestone > 0 else 0.05)
+		UiMotion.pulse(_chain, 0.12 if milestone > 0 else 0.05)
 	if milestone > 0:
 		VfxKit.later(self, 1.2, func() -> void: _on_chain(fsm.mech.chain, 0))   # the milestone stays up a beat, then the count as it is (0 after the last one wraps)
 
