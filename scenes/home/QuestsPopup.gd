@@ -29,7 +29,7 @@ func refresh() -> void:
 		var hb := HBoxContainer.new()
 		hb.add_theme_constant_override("separation", 16)
 		row.add_child(hb)
-		hb.add_child(UiKit.icon_rect("scroll" if not already else "check", 48))
+		hb.add_child(UiKit.icon_rect("quests" if not already else "check", 48))
 		var info := VBoxContainer.new()
 		info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		info.size_flags_vertical = Control.SIZE_SHRINK_CENTER

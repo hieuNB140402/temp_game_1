@@ -33,8 +33,8 @@ func _initialize() -> void:
 	sm.data["roster"]["selectedHeroId"] = HELL
 	sm.data["roster"]["unlockedHeroes"] = [ALD, HELL]   # a new save has only Aldric; the samurai is bought with Gems (test_avatars buys him)
 	sm.data["currencies"]["gold"] = 100000; sm.data["currencies"]["upgradeStones"] = 100; sm.data["currencies"]["gems"] = 100
-	for t: Array in [["eq_iron_katana", 1], ["eq_iron_katana", 3], ["eq_iron_katana", 2], ["eq_crimson_reaper", 7], ["eq_crypt_plate", 4],   # R x3, SS, S
-			["eq_bone_signet", 1], ["eq_eclipse_band", 1], ["eq_void_bell", 3], ["eq_oathbreaker_blade", 9]]:   # R, SS, S, S
+	for t: Array in [["eq_katana_r", 1], ["eq_katana_r", 3], ["eq_katana_r", 2], ["eq_sword_ss", 7], ["eq_plate_s", 4],   # R x3, SS, S
+			["eq_ruby_ring_r", 1], ["eq_bracelet_ss", 1], ["eq_soulstone_s", 3], ["eq_spear_s", 9]]:   # R, SS, S, S
 		ids.append(str((im.call("add_equipment_instance", t[0], t[1], false) as Dictionary)["instanceId"]))
 	im.call("equip_item", HELL, ids[3]); im.call("equip_item", HELL, ids[4]); im.call("equip_item", ALD, ids[8])
 	home = load("res://scenes/home/MainHome.tscn").instantiate() as MainHome
@@ -210,7 +210,7 @@ func test_upgrade() -> void:
 
 func test_merge() -> void:
 	var groups: Array[Dictionary] = GearInfo.merge_groups()
-	chk("one group can be merged: three worn iron katanas (R)", groups.size() == 1 and str(groups[0]["templateId"]) == "eq_iron_katana" and (groups[0]["items"] as Array).size() == 3)
+	chk("one group can be merged: the three R weapons", groups.size() == 1 and str(groups[0]["key"]) == "WEAPON|R" and (groups[0]["items"] as Array).size() == 3)
 	im.call("equip_item", HELL, ids[1])   # the level 3 katana is worn: it is spent last
 	groups = GearInfo.merge_groups()
 	chk("the copies are ordered not worn first, then the lowest level", str(((groups[0]["items"] as Array)[0] as Dictionary)["instanceId"]) == ids[0] and str(((groups[0]["items"] as Array)[2] as Dictionary)["instanceId"]) == ids[1])
@@ -219,14 +219,18 @@ func test_merge() -> void:
 	var screen: MergeScreen = _top("MergeScreen") as MergeScreen
 	chk("the merge screen offers the group and a MERGE button", screen != null and screen.merge_btn != null)
 	var before: int = (im.call("get_inventory") as Array).size()
+	screen._on_pick(ids[1], "WEAPON|R")
+	chk("an item taken out leaves two: MERGE is locked", screen.picked.size() == 2 and screen.merge_btn.disabled)
+	screen._on_pick(ids[1], "WEAPON|R")
+	chk("put back: MERGE is open", screen.picked.size() == 3 and not screen.merge_btn.disabled)
 	screen.merge_btn.pressed.emit()
 	await _wait(8)
 	var merged: Dictionary = {}
 	for it: Dictionary in im.call("get_inventory"):
-		if str(it["templateId"]) == "eq_grave_cleaver":
+		if str(it["templateId"]) == "eq_katana_sr":
 			merged = it
-	chk("three katanas became the fixed next item, the SR Grave-Iron Cleaver, at level 1", (im.call("get_inventory") as Array).size() == before - 2 and not merged.is_empty() and GearInfo.rank(merged) == "SR" and int(merged["level"]) == 1)
-	chk("no katana is left", im.call("get_inventory").filter(func(i: Dictionary) -> bool: return str(i["templateId"]) == "eq_iron_katana").is_empty())
+	chk("three R katanas became one SR katana at level 1", (im.call("get_inventory") as Array).size() == before - 2 and not merged.is_empty() and GearInfo.rank(merged) == "SR" and int(merged["level"]) == 1)
+	chk("no katana is left", im.call("get_inventory").filter(func(i: Dictionary) -> bool: return str(i["templateId"]) == "eq_katana_r").is_empty())
 	chk("the worn one came off", str((im.call("get_equipped_map", HELL) as Dictionary).get("WEAPON", "")).is_empty())
 	chk("nothing left to merge: the screen says so", screen.merge_btn == null and GearInfo.merge_groups().is_empty())
 	_close_all()

@@ -1,10 +1,11 @@
 class_name UiKit
 extends RefCounted
-## Shared pixel-UI toolkit: HD icon atlas (cut from art_src/icons_hd/icon_sheet.png), frames for the 1080-wide layout, dot and chevron icons.
+## Shared pixel-UI toolkit: HD icon atlas (art_src/icons_hd, and the owner's pack in art_src/ui_icons), frames for the 1080-wide layout, dot and chevron icons.
 
 const ICON_SHEET: String = "res://assets/sprites/ui/home_icons.png"
 const ICON_NAMES: Array[String] = ["coin", "gem", "key", "gear", "gift", "scroll", "ad", "bag", "chest", "shop", "helmet", "torii", "swords", "star", "skull", "sword", "drop", "fog",
-	"heart", "shield", "lock", "armor", "ring", "talisman", "chest_gold", "bolt", "close", "check", "stone", "music", "sound", "hourglass"]
+	"heart", "shield", "lock", "armor", "ring", "talisman", "chest_gold", "bolt", "close", "check", "stone", "music", "sound", "hourglass",
+	"key_gold", "nav_home", "nav_hero", "nav_shop", "nav_modes", "nav_talents", "story", "daily", "quests", "skills_up", "stats_up"]
 const ICON_COLUMNS: int = 6
 const ICON_ORIGIN: int = 2
 const ICON_STEP: int = 100
@@ -23,7 +24,7 @@ const EMBER: Color = Color(1.0, 0.55, 0.16)
 const CYAN: Color = Color(0.55, 0.88, 1.0)
 const INK: Color = Color(0.06, 0.07, 0.09)
 
-const CURRENCY_ICONS: Dictionary = {"gold": "coin", "gems": "gem", "upgradeStones": "stone", "standardKeys": "key", "goldenKeys": "key"}
+const CURRENCY_ICONS: Dictionary = {"gold": "coin", "gems": "gem", "upgradeStones": "stone", "standardKeys": "key", "goldenKeys": "key_gold"}
 
 static var _icons: Dictionary = {}
 static var _boxes: Dictionary = {}
@@ -43,10 +44,16 @@ static func icon(icon_name: String) -> AtlasTexture:
 	return tex
 
 
+## The icon for a big picture (100 px and up): its own 176 px file where there is one, else the atlas cell.
+static func big_icon(icon_name: String) -> Texture2D:
+	var path: String = "res://assets/sprites/ui/big/%s.png" % icon_name
+	return load(path) as Texture2D if ResourceLoader.exists(path) else icon(icon_name)
+
+
 ## An icon at `px` x `px` (the 96 px source is mipmapped, so any size stays clean).
 static func icon_rect(icon_name: String, px: int) -> TextureRect:
 	var r := TextureRect.new()
-	r.texture = icon(icon_name)
+	r.texture = icon(icon_name) if px <= 100 else big_icon(icon_name)
 	r.texture_filter = ICON_FILTER
 	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -61,10 +68,7 @@ static func currency_icon(currency: String, px: int) -> Control:
 		var e := EmberIcon.new()
 		e.custom_minimum_size = Vector2(float(px), float(px))
 		return e
-	var r: TextureRect = icon_rect(str(CURRENCY_ICONS.get(currency, "coin")), px)
-	if currency == "goldenKeys":
-		r.modulate = Color(1.0, 0.82, 0.35)
-	return r
+	return icon_rect(str(CURRENCY_ICONS.get(currency, "coin")), px)
 
 
 ## Popup card: shrinks to its content (centred) and gets a gothic gold title.

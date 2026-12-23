@@ -461,32 +461,34 @@ def _check_when(when: Dict[str, Any], ctx: str, errors: List[str]) -> None:
 
 
 def validate_gear(equip_doc: Dict[str, Any], errors: List[str]) -> None:
-    """20 items: 1 per slot per rank; mergesInto is the next rank of the same slot (SSS has none)."""
+    """16 kinds (4 a slot), each in the 5 ranks with one name; mergesInto is the same kind one rank up (SSS has none)."""
     items = {e.get("id"): e for e in equip_doc.get("equipmentTemplates", [])}
-    seen: Dict[Any, str] = {}
+    kinds: Dict[str, Any] = {}
     for eq in equip_doc.get("equipmentTemplates", []):
         ctx = f"equipment:{eq.get('id', '?')}"
-        check_keys(eq, ["id", "name", "slot", "rank", "baseStats", "statGrowthPerLevel", "passives"], ctx, errors)
+        check_keys(eq, ["id", "kind", "name", "slot", "rank", "baseStats", "statGrowthPerLevel", "passives"], ctx, errors)
         if eq.get("slot") not in VALID_SLOTS:
             errors.append(f"[{ctx}] invalid slot '{eq.get('slot')}'")
         if eq.get("rank") not in GEAR_RANKS:
             errors.append(f"[{ctx}] invalid rank '{eq.get('rank')}'")
             continue
-        key = (eq.get("slot"), eq.get("rank"))
-        if key in seen:
-            errors.append(f"[{ctx}] a second {key[1]} {key[0]} (also {seen[key]}): one item per slot per rank")
-        seen[key] = str(eq.get("id"))
-        nxt = eq.get("mergesInto", "")
+        if eq.get("id") != f"eq_{eq.get('kind')}_{eq['rank'].lower()}":
+            errors.append(f"[{ctx}] the id must be eq_<kind>_<rank>")
+        same = kinds.setdefault(eq.get("kind"), {"slot": eq.get("slot"), "name": eq.get("name"), "ranks": []})
+        if same["slot"] != eq.get("slot") or same["name"] != eq.get("name"):
+            errors.append(f"[{ctx}] every rank of a kind has the same slot and name")
+        same["ranks"].append(eq["rank"])
         want = GEAR_RANKS.index(eq["rank"]) + 1
-        if want >= len(GEAR_RANKS):
-            if nxt:
-                errors.append(f"[{ctx}] an SSS item has no mergesInto")
-        elif nxt not in items or items[nxt].get("slot") != eq.get("slot") or items[nxt].get("rank") != GEAR_RANKS[want]:
-            errors.append(f"[{ctx}] mergesInto must be the {GEAR_RANKS[want]} item of the same slot, got {nxt!r}")
+        nxt = f"eq_{eq.get('kind')}_{GEAR_RANKS[want].lower()}" if want < len(GEAR_RANKS) else ""
+        if eq.get("mergesInto", "") != nxt or (nxt and nxt not in items):
+            errors.append(f"[{ctx}] mergesInto must be {nxt!r}, got {eq.get('mergesInto')!r}")
+    for kind, k in kinds.items():
+        if sorted(k["ranks"]) != sorted(GEAR_RANKS):
+            errors.append(f"[equipment] {kind} needs each of the five ranks once, has {k['ranks']}")
     for slot in VALID_SLOTS:
-        for r in GEAR_RANKS:
-            if (slot, r) not in seen:
-                errors.append(f"[equipment] missing the {r} {slot}")
+        n = sum(1 for k in kinds.values() if k["slot"] == slot)
+        if n != 4:
+            errors.append(f"[equipment] {slot} has {n} kinds, not 4")
 
 
 def validate_karma(heroes_doc: Dict[str, Any], skills_doc: Dict[str, Any], errors: List[str]) -> None:

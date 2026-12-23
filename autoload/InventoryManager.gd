@@ -1,7 +1,7 @@
 extends Node
 ## Equipment inventory, 4-slot hero gear, level upgrades, the 3-to-1 merge chain and the chests' odds and pity.
 ## The rank (R, SR, S, SS, SSS) belongs to the item template (data/equipment.json), not to the drop: an instance is
-## {instanceId, templateId, level}. Merge: exactly 3 of the same item become the template's fixed `mergesInto` at level 1.
+## {instanceId, templateId, level}. Merge: any 3 items of one slot and rank become one a rank up at level 1; the kind of one of the three is kept.
 
 const VALID_SLOTS: Array[String] = ["WEAPON", "ARMOR", "RING", "TALISMAN"]
 const RANKS: Array[String] = ["R", "SR", "S", "SS", "SSS"]
@@ -148,36 +148,37 @@ func compute_item_stats(item_instance: Dictionary) -> Dictionary:
 	return CombatFormula.compute_equipment_bonus(item_instance, DataManager.get_equipment(str(item_instance.get("templateId", ""))))
 
 
-## The item three copies of `template_id` merge into ("" for the top rank or an unknown item).
+## `template_id` one rank up, the same kind of item ("" for the top rank or an unknown item).
 func merge_target(template_id: String) -> String:
 	var nxt: String = str(DataManager.get_equipment(template_id).get("mergesInto", ""))
 	return nxt if not DataManager.get_equipment(nxt).is_empty() else ""
 
 
+## Three different pieces of one slot and one rank below SSS.
 func can_merge_items(instance_ids: Array[String]) -> bool:
 	if instance_ids.size() != 3:
 		return false
 	var seen: Dictionary = {}
-	var ref_template: String = ""
+	var group: String = ""
 	for iid: String in instance_ids:
-		if seen.has(iid):
+		var item: Dictionary = get_item_instance(iid)
+		if seen.has(iid) or item.is_empty():
 			return false
 		seen[iid] = true
-		var item: Dictionary = get_item_instance(iid)
-		if item.is_empty():
+		var tmpl: Dictionary = DataManager.get_equipment(str(item.get("templateId", "")))
+		var key: String = "%s|%s" % [tmpl.get("slot", ""), tmpl.get("rank", "")]
+		if merge_target(str(tmpl.get("id", ""))).is_empty() or (not group.is_empty() and key != group):
 			return false
-		var tmpl_id: String = str(item.get("templateId", ""))
-		if ref_template.is_empty():
-			ref_template = tmpl_id
-		elif tmpl_id != ref_template:
-			return false
-	return not merge_target(ref_template).is_empty()
+		group = key
+	return true
 
 
-func merge_items(instance_ids: Array[String]) -> Dictionary:
+## `keep_id` is the one of the three whose kind the new item takes (the first when it is not given).
+func merge_items(instance_ids: Array[String], keep_id: String = "") -> Dictionary:
 	if not can_merge_items(instance_ids):
 		return {"merged": false}
-	var target: String = merge_target(str(get_item_instance(instance_ids[0])["templateId"]))
+	var kept: String = keep_id if instance_ids.has(keep_id) else instance_ids[0]
+	var target: String = merge_target(str(get_item_instance(kept)["templateId"]))
 	for iid: String in instance_ids:
 		_unequip_instance_everywhere(iid)
 	var filtered: Array = []
@@ -256,7 +257,7 @@ func roll_rank(weights: Dictionary, roll_unit: float = -1.0) -> String:
 	return RANKS[0]
 
 
-## A random item of `rank` (the four slots are equally likely: one item per slot per rank).
+## A random item of `rank` (all 16 kinds are equally likely, so the four slots are too).
 func _pick_template_for_rank(rank: String) -> String:
 	var matching: Array[String] = []
 	for tmpl: Dictionary in DataManager.get_all_equipment():

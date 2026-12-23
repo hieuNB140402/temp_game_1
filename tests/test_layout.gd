@@ -194,9 +194,9 @@ func _hero_states(tag: String, sc: Node, safe: Rect2) -> void:
 	var sm: Node = root.get_node("SaveManager")
 	var ids: Array[String] = []
 	(sm.data["roster"] as Dictionary)["unlockedHeroes"] = ["hero_aldric_veyr", "hero_hellfire_samurai"]   # a new save has only Aldric open
-	for t: Array in [["eq_iron_katana", 1], ["eq_iron_katana", 3], ["eq_iron_katana", 1], ["eq_crimson_reaper", 7], ["eq_crypt_plate", 4],
-			["eq_sovereign_mail", 2], ["eq_bone_signet", 1], ["eq_eclipse_band", 1], ["eq_void_bell", 3], ["eq_warden_seal", 6],
-			["eq_oathbreaker_blade", 9], ["eq_ember_charm", 1], ["eq_ashen_rosary", 1], ["eq_blood_loop", 5], ["eq_eclipse_reaver", 1], ["eq_black_sun_heart", 1]]:   # every rank, SSS (red) too
+	for t: Array in [["eq_katana_r", 1], ["eq_katana_r", 3], ["eq_katana_r", 1], ["eq_sword_ss", 7], ["eq_plate_s", 4],
+			["eq_plate_ss", 2], ["eq_ruby_ring_r", 1], ["eq_bracelet_ss", 1], ["eq_soulstone_s", 3], ["eq_soulstone_ss", 6],
+			["eq_spear_s", 9], ["eq_scroll_r", 1], ["eq_taiji_sr", 1], ["eq_pendant_s", 5], ["eq_katana_sss", 1], ["eq_soulstone_sss", 1]]:   # every rank, SSS (red) too
 		ids.append(str((im.call("add_equipment_instance", t[0], t[1], false) as Dictionary)["instanceId"]))
 	for k: int in [3, 4, 7, 9]:
 		im.call("equip_item", "hero_hellfire_samurai", ids[k])

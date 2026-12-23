@@ -117,7 +117,7 @@ func _full_bag() -> Array[String]:
 	for e: Dictionary in dm.call("get_all_equipment"):
 		ids.append(str((im.call("add_equipment_instance", str(e["id"]), 1 + ids.size() % 7, false) as Dictionary)["instanceId"]))
 	for k: int in range(3):
-		ids.append(str((im.call("add_equipment_instance", "eq_iron_katana", 1 + k, false) as Dictionary)["instanceId"]))
+		ids.append(str((im.call("add_equipment_instance", "eq_katana_r", 1 + k, false) as Dictionary)["instanceId"]))
 	return ids
 
 

@@ -38,11 +38,18 @@ game is not released); there is no migration.
 ## 3. Gear
 
 - Ranks, low to high: **R (white), SR (blue), S (orange), SS (gold), SSS (red)**. The rank belongs to the item, not to the drop.
-- **1 item per slot per rank = 20 items** (weapon, armor, ring, talisman). The 16 current icons are reused and 4 are added (the
-  owner sends them, or they are tinted from old ones meanwhile).
-- **Merge:** exactly 3 identical items (same item, same rank) become **one fixed next item** of the same slot one rank up (a chain
-  R to SR to S to SS to SSS). The new item is **level 1**; upgrade after merging (spend nothing on a piece that will be merged).
-  The merge screen shows which three are spent (not worn first, lowest level first) and what comes out.
+- **16 kinds, 4 a slot, each in all five ranks = 80 items** (PLAN Task 20.24, 2026-12-23; before that 20 items, one per slot per rank). One picture per kind
+  (`assets/sprites/items/eq_<kind>.png`), the rim shows the rank. Item id `eq_<kind>_<rank>`. The RING slot is called ACCESSORY on screen.
+  - WEAPON: Bloodcore Longsword (`sword`: balanced: ATK, parry), Crimson Moon Katana (`katana`: crit), Violet Flame Grimoire (`grimoire`: start AP, ATK), Thornspire Spear (`spear`: Break, ATK).
+  - RING: Blood Ruby Ring (`ruby_ring`: ATK), Azure Star Ring (`sapphire_ring`: parry window), Abyss Pendant (`pendant`: crit damage), Thornveil Bracelet (`bracelet`: dodge window, a little ATK).
+  - TALISMAN: Fury Seal (`seal`: ATK (more ATK, less HP)), Breaker Scroll (`scroll`: Break), Soulflame Stone (`soulstone`: start AP), Yin Yang Charm (`taiji`: parry and dodge windows).
+  - ARMOR: Bloodguard Plate (`plate`: balanced: HP, DEF), Nightveil Cloak (`cloak`: dodge window, HP), Sanctum Vestment (`vestment`: HP), Dreadspike Warplate (`warplate`: DEF, ATK).
+- **Numbers** (approved 2026-12-23): `tools/sim/gear_kinds.json` is the source, `tools/sim/build_gear.py` writes `data/equipment.json` from it (never edit that by hand), `tools/sim/gear_sim.gd`
+  measures a kind. Base stats x1 / 1.25 / 1.6 / 2 / 2.5 by rank; passives per rank, none at R. A parry or dodge window is worth far more than it looks (15 ms of dodge is about +20% power): keep it small.
+  An SSS set no longer makes the hero nearly immortal, as the old one did by stacking windows (accepted by the owner). The reference gear of the combat sim is sword, plate, ruby ring, scroll at R: the old R numbers.
+- **Merge:** any 3 items of one slot and one rank become one item a rank up; **the player keeps the kind of one of the three** (`InventoryManager.merge_items(ids, keep_id)`).
+  The new item is **level 1**; upgrade after merging. The merge screen offers the three not worn and lowest in level; a tap swaps items.
+- Chests and drops: every kind of the slot and rank is equally likely. An old save's items become new ones (`SaveMigration.OLD_GEAR`: same slot, rank, level, wearer).
 - Upgrading stays gold + stones per level; the costs and the level cap per rank are TBD. Stat multipliers per rank are TBD.
 
 ## 4. Chests, keys, shop, ads

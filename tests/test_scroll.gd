@@ -148,7 +148,7 @@ func _top(n: Node, p: Vector2) -> Control:
 
 func g_bag() -> void:
 	rich_save()
-	for i: int in 60: im.call("add_equipment_instance", "eq_iron_katana", 1 + i % 9, false)
+	for i: int in 60: im.call("add_equipment_instance", "eq_katana_r", 1 + i % 9, false)
 	await make_home("HERO"); await probe("bag")
 
 
@@ -161,7 +161,7 @@ func g_skills() -> void:
 func g_merge() -> void:
 	rich_save()
 	var home: MainHome = await make_home("HERO")
-	for t: String in ["eq_iron_band", "eq_bone_signet", "eq_ember_charm", "eq_penitent_shroud", "eq_grave_cleaver", "eq_crypt_plate", "eq_blood_loop", "eq_void_bell"]:
+	for t: String in ["eq_sapphire_ring_sr", "eq_ruby_ring_r", "eq_scroll_r", "eq_cloak_sr", "eq_spear_sr", "eq_plate_s", "eq_pendant_s", "eq_soulstone_s"]:
 		for i: int in 3: im.call("add_equipment_instance", t, 1, false)
 	hero_tab(home).call("_open_merge"); await _wait(24); await probe("merge")
 

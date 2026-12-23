@@ -111,7 +111,7 @@ class Player:
     def ladder_power(self, si):
         L = BAL['gearLevels'][si]
         if L not in self.ladder_cache:
-            items = [(next(t['id'] for t in EQ.values() if t['slot'] == s and t['rank'] == 'R'), L) for s in SLOTS] if L > 0 else []
+            items = [(i, L) for i in ('eq_sword_r', 'eq_plate_r', 'eq_ruby_ring_r', 'eq_scroll_r')] if L > 0 else []
             self.ladder_cache[L] = self.power_of(items)
         return self.ladder_cache[L]
 
@@ -166,26 +166,26 @@ class Player:
         else: rank = self.pick_rank(b['dropWeights'])
         if pc and RANKS.index(rank) >= RANKS.index(pc['guaranteedRank']): self.pity = 0
         slot = self.rng.choice(SLOTS)
-        tid = next(t['id'] for t in EQ.values() if t['slot'] == slot and t['rank'] == rank)
+        tid = self.rng.choice([t['id'] for t in EQ.values() if t['slot'] == slot and t['rank'] == rank])
         self.drop(tid)
         self.log['chests_s' if box_id == 'box_golden' else 'chests_a'] += 1
 
-    def spare(self, tid):   # copies of `tid` that are not the worn one, lowest level first
-        worn = self.worn.get(EQ[tid]['slot'])
-        out = [i for i in self.inv if i[0] == tid and i is not worn]
+    def spare(self, slot, rank):   # items of this slot and rank that are not the worn one, lowest level first
+        worn = self.worn.get(slot)
+        out = [i for i in self.inv if EQ[i[0]]['slot'] == slot and EQ[i[0]]['rank'] == rank and i is not worn]
         return sorted(out, key=lambda i: i[1])
 
-    def merge_all(self):
+    def merge_all(self):   # any three of one slot and rank; the player keeps the kind worth most to him
         changed = True
         while changed:
             changed = False
-            for tid, t in EQ.items():
-                if not t.get('mergesInto'): continue
-                sp = self.spare(tid)
-                while len(sp) >= 3:
-                    for it in sp[:3]: self.inv[:] = [x for x in self.inv if x is not it]
-                    self.drop(t['mergesInto']); self.log['merges'] += 1
-                    sp = self.spare(tid); changed = True
+            for slot in SLOTS:
+                for rank in RANKS[:-1]:
+                    sp = self.spare(slot, rank)
+                    while len(sp) >= 3:
+                        for it in sp[:3]: self.inv[:] = [x for x in self.inv if x is not it]
+                        self.drop(max((EQ[it[0]]['mergesInto'] for it in sp[:3]), key=lambda t: self.item_power((t, 1)))); self.log['merges'] += 1
+                        sp = self.spare(slot, rank); changed = True
             self.equip_best()
 
     def equip_best(self):

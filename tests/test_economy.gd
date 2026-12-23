@@ -271,7 +271,7 @@ func test_gear_roll() -> void:
 		all_one = all_one and CombatFormula.gear_roll_count(sure, false) == 1
 		all_two = all_two and CombatFormula.gear_roll_count(sure, true) == 2
 	chk("a chance of 1.0 is a sure roll, and the double-loot ad adds one more", all_one and all_two)
-	var bare: Dictionary = {"rewards": {"dropPool": ["eq_oathbreaker_blade"]}}
+	var bare: Dictionary = {"rewards": {"dropPool": ["eq_spear_s"]}}
 	var hits_bare: int = 0
 	for _i: int in range(n):
 		hits_bare += CombatFormula.gear_roll_count(bare, false)

@@ -9,7 +9,9 @@ signal upgrade_pressed
 signal merge_pressed
 
 const COLUMNS: int = 5
-const CELL_H: float = 190.0
+const CELL_H: float = 152.0
+const CELL_GAP: int = 32
+const SIDE_GAP: int = 28   # free space left and right of the grid
 const FILTERS: Array[String] = ["ALL", "WEAPON", "ARMOR", "RING", "TALISMAN"]
 const FIRST_CELLS: int = 25
 const NEXT_CELLS: int = 6
@@ -62,7 +64,7 @@ func _init(with_tools: bool = true, title: String = "INVENTORY") -> void:
 	chips.add_theme_constant_override("separation", 8)
 	add_child(chips)
 	for f: String in FILTERS:
-		var c: SlateButton = SlateButton.new().setup(f, "", "slate", 22)
+		var c: SlateButton = SlateButton.new().setup(GearInfo.slot_label(f), "", "slate", 22)
 		c.name = "Chip_%s" % f
 		c.custom_minimum_size = Vector2(0.0, 96.0)
 		c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -79,9 +81,11 @@ func _init(with_tools: bool = true, title: String = "INVENTORY") -> void:
 	_grid = GridContainer.new()
 	_grid.columns = COLUMNS
 	_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_grid.add_theme_constant_override("h_separation", 10)
-	_grid.add_theme_constant_override("v_separation", 10)
+	_grid.add_theme_constant_override("h_separation", CELL_GAP)
+	_grid.add_theme_constant_override("v_separation", CELL_GAP)
 	var page := MarginContainer.new()   # the grid and its words, one over the other
+	for side: String in ["margin_left", "margin_right"]: page.add_theme_constant_override(side, SIDE_GAP)
+	page.add_theme_constant_override("margin_top", 12)
 	stack.add_child(page)
 	page.add_child(_grid)
 	_ink = GearInk.new(_grid)
@@ -156,7 +160,7 @@ func _rebuild(to_top: bool = false) -> void:
 	_fill(FIRST_CELLS)
 	_count.text = "%d" % _items.size()
 	_empty.visible = _want.is_empty()
-	_empty.text = "Nothing here yet.\nOpen chests in the SHOP tab to find gear." if _items.is_empty() else Loc.t("No %s in the bag.") % Loc.t(filter).to_lower()
+	_empty.text = "Nothing here yet.\nOpen chests in the SHOP tab to find gear." if _items.is_empty() else Loc.t("No %s in the bag.") % Loc.t(GearInfo.slot_label(filter)).to_lower()
 	_scroll.set_deferred("scroll_vertical", 0 if to_top else keep)
 
 

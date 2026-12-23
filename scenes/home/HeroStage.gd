@@ -76,9 +76,9 @@ func _build_plate() -> void:
 	_role_lbl = _text("", 26, UiKit.CYAN)
 	vb.add_child(_role_lbl)
 	add_child(_plate)
-	stats_btn = _side_button("StatsBtn", "heart", "STATS", stats_pressed)
-	skills_btn = _side_button("SkillsBtn", "swords", "SKILLS", skills_pressed)
-	story_btn = _side_button("StoryBtn", "scroll", "", story_pressed)
+	stats_btn = _side_button("StatsBtn", "stats_up", "STATS", stats_pressed)
+	skills_btn = _side_button("SkillsBtn", "skills_up", "SKILLS", skills_pressed)
+	story_btn = _side_button("StoryBtn", "story", "", story_pressed)
 
 
 func _side_button(node_name: String, icon: String, caption: String, sig: Signal) -> HomeIconButton:

@@ -6,7 +6,7 @@ extends RefCounted
 static func make(icon_name: String, title: String) -> Control:
 	var hb := HBoxContainer.new()
 	hb.alignment = BoxContainer.ALIGNMENT_CENTER
-	hb.add_theme_constant_override("separation", 14)
+	hb.add_theme_constant_override("separation", 78)   # the ribbon reaches past its label: the icon stands clear of it
 	hb.add_child(UiKit.icon_rect(icon_name, 72))
 	var l := Label.new()
 	l.text = title

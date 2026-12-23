@@ -92,7 +92,7 @@ func _picture() -> Control:
 	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	pic.texture_filter = UiKit.ICON_FILTER
 	var icon_name: String = str(CHEST_ICONS.get(box_id, "chest_gold" if special else "chest"))
-	pic.texture = ShopStyle.violet_icon(icon_name) if special else UiKit.icon(icon_name)
+	pic.texture = UiKit.big_icon(icon_name)
 	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	holder.add_child(pic)
 	return holder

@@ -178,13 +178,13 @@ func rich_save(opts: Dictionary = {}) -> void:
 func _gear(opts: Dictionary) -> void:
 	ids.clear()
 	var plan: Array = [   # key, template, level
-		["katana_a", "eq_iron_katana", 3], ["katana_b", "eq_iron_katana", 5], ["katana_c", "eq_iron_katana", 8], ["katana_d", "eq_iron_katana", 12],
-		["cleaver", "eq_grave_cleaver", 10], ["odachi", "eq_crimson_reaper", 5], ["reaver", "eq_eclipse_reaver", 1],
-		["haori_a", "eq_tattered_haori", 4], ["haori_b", "eq_tattered_haori", 6], ["haori_c", "eq_tattered_haori", 9],
-		["shroud", "eq_penitent_shroud", 4], ["plate", "eq_crypt_plate", 7],
-		["signet", "eq_bone_signet", 5], ["band", "eq_iron_band", 2], ["loop", "eq_blood_loop", 6], ["sunband", "eq_dying_sun_band", 1],
-		["charm", "eq_ember_charm", 1], ["bell", "eq_void_bell", 3], ["heart", "eq_black_sun_heart", 1],
-		["haori_s", "eq_tattered_haori", 26], ["maxed", "eq_iron_katana", 30],
+		["katana_a", "eq_katana_r", 3], ["katana_b", "eq_sword_r", 5], ["katana_c", "eq_grimoire_r", 8], ["katana_d", "eq_katana_r", 12],
+		["cleaver", "eq_spear_sr", 10], ["odachi", "eq_sword_ss", 5], ["reaver", "eq_katana_sss", 1],
+		["haori_a", "eq_plate_r", 4], ["haori_b", "eq_vestment_r", 6], ["haori_c", "eq_warplate_r", 9],
+		["shroud", "eq_cloak_sr", 4], ["plate", "eq_plate_s", 7],
+		["signet", "eq_ruby_ring_r", 5], ["band", "eq_sapphire_ring_sr", 2], ["loop", "eq_pendant_s", 6], ["sunband", "eq_pendant_sss", 1],
+		["charm", "eq_scroll_r", 1], ["bell", "eq_soulstone_s", 3], ["heart", "eq_soulstone_sss", 1],
+		["haori_s", "eq_plate_r", 26], ["maxed", "eq_katana_r", 30],
 	]
 	for p: Array in plan:
 		var inst: Dictionary = im.call("add_equipment_instance", str(p[1]), int(p[2]), false) as Dictionary

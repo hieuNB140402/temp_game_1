@@ -10,7 +10,7 @@ for i,n in enumerate(UI):
 atlas.save(P+'ui/home_icons.png')
 eb=eq_boxes()
 RINGS={'eq_bone_signet','eq_iron_band','eq_blood_loop','eq_eclipse_band','eq_ashen_rosary'}
-for n,bx in eb.items(): fit_px(cut(bx,min_area=12,holes=40 if n in RINGS else 0),128,0.05).save(P+'items/%s.png'%n)
+# the 16 old gear pictures are gone (2026-12-23): the gear is cut by art_src/ui_icons/cut_gear.py
 # Hell Ember: static + 4-frame flicker built from the burning version
 fit_px(cut(MISC['ember']),64,0.04).save(P+'items/icon_hell_ember.png')
 idle=cut(MISC['ember_idle'])

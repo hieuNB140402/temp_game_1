@@ -1,6 +1,6 @@
 class_name HomeStageView
 extends Control
-## Home centre stage, laid out as the owner's mock-up (2026-12-21): side columns (Daily / Quests | AFK), the hero on a
+## Home centre stage, laid out as the owner's mock-up (2026-12-21): a side column (Daily, Quests), the hero on a
 ## runed dais between two torches (HomeScenery), the name plate with SKILLS on its end and the AFK tab hanging under it, the
 ## stage banner with boss / mutator tags and the CURSED tab under it, and PLAY. All positions derive from the view size.
 
@@ -28,10 +28,8 @@ var hero_name_lbl: Label
 var hero_role_lbl: Label
 var stage_lbl: Label
 var daily_btn: HomeIconButton
-var afk_btn: HomeIconButton
 
 var _left: VBoxContainer
-var _right: VBoxContainer
 var _back: HomeScenery
 var _front: HomeScenery
 var _hero_anchor: Node2D
@@ -60,10 +58,8 @@ func _ready() -> void:
 	_front.front = true
 	add_child(_front)
 	_left = _column()
-	daily_btn = _side_button(_left, "DailyBtn", "gift", "DAILY", daily_pressed)
-	_side_button(_left, "QuestsBtn", "scroll", "QUESTS", quests_pressed)
-	_right = _column()
-	afk_btn = _side_button(_right, "AfkBtn", "chest", "AFK", afk_pressed)
+	daily_btn = _side_button(_left, "DailyBtn", "daily", "DAILY", daily_pressed)
+	_side_button(_left, "QuestsBtn", "quests", "QUESTS", quests_pressed)
 	_tap = Button.new()
 	_tap.name = "HeroTapBtn"
 	_tap.flat = true
@@ -134,7 +130,7 @@ func _build_plate() -> void:
 	add_child(_plate)
 	_skills_btn = HomeIconButton.new()
 	_skills_btn.name = "SkillsBtn"
-	_skills_btn.icon_name = "swords"
+	_skills_btn.icon_name = "skills_up"
 	_skills_btn.caption = "SKILLS"
 	_skills_btn.icon_px = 64
 	_skills_btn.font_size = 24
@@ -236,10 +232,10 @@ func set_stage(title: String, boss: bool, mutator: String, curse_mark: int = 0, 
 	_cursed.visible = cursed
 
 
-## The AFK chest's waiting gold: the amount on the tab under the name plate, and a gold AFK button while there is any.
+## The AFK chest's waiting gold: the amount on the tab under the name plate, dimmed while there is none.
 func set_afk(gold: int) -> void:
 	_afk_amount.text = "+%s" % UiKit.fmt_int(gold)
-	afk_btn.set_ready(gold > 0)
+	_afk_amount.modulate = Color.WHITE if gold > 0 else Color(0.62, 0.62, 0.68)
 
 
 func _add_tag(icon: String, text: String, col: Color) -> void:
@@ -252,7 +248,6 @@ func _relayout() -> void:
 	var h: float = size.y
 	var cx: float = w * 0.5
 	_left.position = Vector2(18.0, 140.0)
-	_right.position = Vector2(w - 18.0 - SIDE.x, 140.0)
 	var play_top: float = h - PLAY_H - 18.0
 	var banner_top: float = play_top - 10.0 - CursedButton.SHOWN - BANNER.y
 	var plate_top: float = banner_top - 18.0 - AFK_SHOWN - PLATE.y

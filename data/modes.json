@@ -116,15 +116,28 @@
       {"id": 1, "name": "Ashen Crypts", "stage": "1:5", "refStage": "1:5", "label": "CLEAR 1-5", "loot": 1.0, "trapLeadMult": 1.0, "relicChance": 0.0,
        "scaleMult": {"NORMAL": 0.85, "ELITE": 1.0, "BOSS": 1.0}, "shields": {"NORMAL": 0, "ELITE": 1, "BOSS": 2},
        "pools": {"NORMAL": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock"], "ELITE": ["enemy_malvok", "enemy_vaelor"], "BOSS": ["enemy_malvok", "enemy_vaelor"]},
-       "gear": ["eq_oathbreaker_blade", "eq_crypt_plate"]},
+       "gear": [
+          "eq_sword_s", "eq_katana_s", "eq_grimoire_s", "eq_spear_s",
+          "eq_plate_s", "eq_cloak_s", "eq_vestment_s", "eq_warplate_s"
+        ]},
       {"id": 2, "name": "Drowned Cathedral", "stage": "1:10", "refStage": "1:10", "label": "CLEAR 1-10", "loot": 1.6, "trapLeadMult": 0.92, "relicChance": 0.04,
        "scaleMult": {"NORMAL": 0.85, "ELITE": 1.0, "BOSS": 1.0}, "shields": {"NORMAL": 0, "ELITE": 1, "BOSS": 2},
        "pools": {"NORMAL": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock"], "ELITE": ["enemy_malvok", "enemy_vaelor"], "BOSS": ["enemy_veyrath"]},
-       "gear": ["eq_oathbreaker_blade", "eq_crypt_plate", "eq_blood_loop", "eq_void_bell"]},
+       "gear": [
+          "eq_sword_s", "eq_katana_s", "eq_grimoire_s", "eq_spear_s",
+          "eq_plate_s", "eq_cloak_s", "eq_vestment_s", "eq_warplate_s",
+          "eq_ruby_ring_s", "eq_sapphire_ring_s", "eq_pendant_s", "eq_bracelet_s",
+          "eq_seal_s", "eq_scroll_s", "eq_soulstone_s", "eq_taiji_s"
+        ]},
       {"id": 3, "name": "Hellfire Vaults", "stage": "2:5", "refStage": "2:5", "label": "CLEAR 2-5", "loot": 2.3, "trapLeadMult": 0.85, "relicChance": 0.08,
        "scaleMult": {"NORMAL": 0.85, "ELITE": 1.0, "BOSS": 1.0}, "shields": {"NORMAL": 1, "ELITE": 2, "BOSS": 3},
        "pools": {"NORMAL": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock"], "ELITE": ["enemy_malvok", "enemy_vaelor"], "BOSS": ["enemy_veyrath"]},
-       "gear": ["eq_oathbreaker_blade", "eq_crypt_plate", "eq_blood_loop", "eq_void_bell"]}
+       "gear": [
+          "eq_sword_s", "eq_katana_s", "eq_grimoire_s", "eq_spear_s",
+          "eq_plate_s", "eq_cloak_s", "eq_vestment_s", "eq_warplate_s",
+          "eq_ruby_ring_s", "eq_sapphire_ring_s", "eq_pendant_s", "eq_bracelet_s",
+          "eq_seal_s", "eq_scroll_s", "eq_soulstone_s", "eq_taiji_s"
+        ]}
     ],
     "loot": {
       "BATTLE": {"gold": [70, 100], "upgradeStones": [3, 5]},

@@ -1,14 +1,11 @@
 class_name ShopStyle
 extends RefCounted
 ## The Shop page's look, on the Home hub's kit (HomeChrome): slate cards, the violet card of the S chest, the part and block titles,
-## the violet chest picture and the pity bar. Its buttons are ButtonKit's (the S chest's are the "special" role).
+## and the pity bar. Its buttons are ButtonKit's (the S chest's are the "special" role).
 
 const VIOLET: Color = Color("a060ff")
 const VIOLET_LIGHT: Color = Color("d9bcff")
-const VIOLET_HUE: float = 0.76
 const GREY: Color = Color(0.66, 0.66, 0.72)
-
-static var _violet_icons: Dictionary = {}
 
 
 ## The frame of a card of the page: "slate" (the A chest, the stores) or "violet" (the S chest, the special key).
@@ -81,23 +78,6 @@ static func _rule() -> Control:
 	c.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return c
-
-
-## An atlas icon turned violet (its hue only: the shading stays), for the S chest.
-static func violet_icon(icon_name: String) -> Texture2D:
-	if _violet_icons.has(icon_name):
-		return _violet_icons[icon_name] as Texture2D
-	var img: Image = UiKit.icon(icon_name).get_image()
-	img.convert(Image.FORMAT_RGBA8)
-	for y: int in range(img.get_height()):
-		for x: int in range(img.get_width()):
-			var c: Color = img.get_pixel(x, y)
-			if c.a > 0.0:
-				img.set_pixel(x, y, Color.from_hsv(VIOLET_HUE, clampf(maxf(c.s, 0.35) * 1.05, 0.0, 1.0), c.v, c.a))
-	img.generate_mipmaps()
-	var tex: ImageTexture = ImageTexture.create_from_image(img)
-	_violet_icons[icon_name] = tex
-	return tex
 
 
 ## The pity bar: a dark trough with a fill in the rank's colour.

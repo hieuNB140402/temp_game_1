@@ -136,7 +136,7 @@ func load_game(now_ts: int = -1) -> bool:
 		data = create_default_save(now_ts)
 		save_game(now_ts)
 		return false
-	data = _merge_defaults(inner_json.data, create_default_save(now_ts))
+	data = SaveMigration.rename_gear(_merge_defaults(inner_json.data, create_default_save(now_ts))) as Dictionary
 	_sync_free_heroes(now_ts)
 	evaluate_clock_integrity(now_ts)
 	return true

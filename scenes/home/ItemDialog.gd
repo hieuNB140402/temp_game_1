@@ -40,11 +40,11 @@ func open_for(new_instance_id: String, new_hero_id: String) -> void:
 	info.alignment = BoxContainer.ALIGNMENT_CENTER
 	info.add_theme_constant_override("separation", 4)
 	head.add_child(info)
-	info.add_child(_label("%s  ·  %s" % [rank, Loc.t(slot)], 32, GearInfo.RANK_COL.get(rank, UiKit.CREAM) as Color))
+	info.add_child(_label("%s  ·  %s" % [rank, Loc.t(GearInfo.slot_label(slot))], 32, GearInfo.RANK_COL.get(rank, UiKit.CREAM) as Color))
 	info.add_child(_label(Loc.t("Level %d of %d") % [int(item["level"]), GearInfo.max_level(item)], 28, UiKit.CREAM))
 	var up_to: String = GearInfo.merges_into(str(item["templateId"]))
 	if not up_to.is_empty():
-		info.add_child(_label(Loc.t("3 of these merge into %s") % Loc.t(str((get_tree().root.get_node("DataManager").call("get_equipment", up_to) as Dictionary).get("name", ""))), 22, UiTokens.TEXT_MUTED))
+		info.add_child(_label(Loc.t("Merge 3 of this slot and rank: %s") % str(GearInfo.template({"templateId": up_to}).get("rank", "")), 22, UiTokens.TEXT_MUTED))
 	if not wearer.is_empty():
 		info.add_child(_label(Loc.t("Worn by %s") % GearInfo.hero_name(wearer) if not worn_here else "Worn now", 26, UiKit.CYAN if not worn_here else UiKit.GOLD))
 	var other: Dictionary = {}   # what the hero on show wears in this slot, if it is another item

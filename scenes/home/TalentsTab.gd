@@ -19,8 +19,8 @@ func _ready() -> void:
 	vb.offset_bottom = -24.0
 	vb.add_theme_constant_override("separation", 20)
 	add_child(vb)
-	vb.add_child(TabHeader.make("star", "TALENTS"))
-	_tree_card = InfoCard.new().setup("star", "SKILL TREE", "", "OPEN", "star")
+	vb.add_child(TabHeader.make("nav_talents", "TALENTS"))
+	_tree_card = InfoCard.new().setup("skills_up", "SKILL TREE", "", "OPEN", "star")
 	_tree_card.button.pressed.connect(func() -> void: skill_tree_pressed.emit())
 	vb.add_child(_tree_card)
 	_temper_card = InfoCard.new().setup("sword", "TEMPER BLADE", "Channel Gold into permanent Parry & Reflex focus.", "200", "coin", "primary")   # a spend, like BUY

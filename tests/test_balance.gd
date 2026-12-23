@@ -4,7 +4,7 @@ extends SceneTree
 ## are weighed against his stats. How long a fight lasts (the actions targets) and how often it staggers come from tools/sim/combat_sim.gd, which plays the
 ## real FSM; this suite checks what needs no bot: hits to kill, the size of a hit, the node fields, the Break rules in the data.
 ##   godot --headless --path . -s tests/test_balance.gd        (prints BALANCETEST pass=N fail=M)
-const GEAR_ITEMS: Array[String] = ["eq_iron_katana", "eq_tattered_haori", "eq_bone_signet", "eq_ember_charm"]
+const GEAR_ITEMS: Array[String] = ["eq_sword_r", "eq_plate_r", "eq_ruby_ring_r", "eq_scroll_r"]
 
 var ok: int = 0
 var bad: int = 0

@@ -11,7 +11,7 @@ extends SceneTree
 ## wears those levels instead of the reference gear (tools/sim/newcomer_gear.py gives what a new player really has); BYMOVE=1 prints the casts per fight.
 ## Parry model: every enemy hit is answered with a tap offset from its impact by N(0, sigma) ms (Dodge for unblockable hits).
 
-const GEAR_ITEMS: Array[String] = ["eq_iron_katana", "eq_tattered_haori", "eq_bone_signet", "eq_ember_charm"]   # one R item a slot: no passives, so only the level moves the stats
+const GEAR_ITEMS: Array[String] = ["eq_sword_r", "eq_plate_r", "eq_ruby_ring_r", "eq_scroll_r"]   # one R item a slot: no passives, so only the level moves the stats
 const HEROES: Dictionary = {"aldric": "hero_aldric_veyr", "samurai": "hero_hellfire_samurai", "althea": "hero_althea_cineris"}
 const SAMURAI_BUILD: Array = ["sk_karma_chain", "sk_karma_wave", "sk_karma_mark", "sk_karma_rush", "sk_karma_step", "sk_karma_sever"]
 const ALDRIC_BUILD: Array = ["sk_aldric_rend", "sk_aldric_combo", "sk_aldric_collapse", "sk_aldric_heaven"]
@@ -25,6 +25,7 @@ var bal: Dictionary = {}
 var hero_id: String = ""
 var staggers: int = 0
 var max_turns: int = 120
+var dodge_only: bool = false   # gear_sim.gd: a player who dodges everything
 var hp_override: Dictionary = {}
 
 
@@ -140,7 +141,7 @@ func _fight(stage: Dictionary, node: Dictionary, sigma: float) -> Dictionary:
 				if tapped != fsm.hit_index:
 					tapped = fsm.hit_index
 					offset = _gauss(sigma)
-					act = "PARRY" if bool(hit.get("canParry", true)) else "DODGE"
+					act = "PARRY" if bool(hit.get("canParry", true)) and not dodge_only else "DODGE"
 				if float(fsm._state_elapsed_ms) >= float(hit.get("impactTimeMs", 0)) + offset and offset > -9999.0:
 					fsm.submit_defense_tap(act)
 					offset = -99999.0

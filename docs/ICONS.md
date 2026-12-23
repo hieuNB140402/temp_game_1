@@ -4,7 +4,7 @@ Tổng cộng khoảng **54 icon**, chia làm 5 nhóm.
 
 Toàn bộ icon được cắt từ sheet pixel `art_src/icons_hd/icon_sheet.png` (bản v2, được duyệt ngày 2026-12-20) bằng `art_src/icons_hd/run.sh`. Script bỏ nền và chữ, chỉ giữ lại hình icon trên nền trong suốt. Mỗi icon được phóng to theo bội số nguyên (nearest), sau đó thu về kích thước ô, để khối pixel vẫn sắc. Khi hiển thị dùng filter `UiKit.ICON_FILTER` (linear + mipmap). Sheet v1 (ảnh HD có khung) và script của nó được lưu trong `art_src/icons_hd/v1/`.
 
-## 1. Atlas icon UI — `assets/sprites/ui/home_icons.png` (32 icon, 96×96)
+## 1. Atlas icon UI — `assets/sprites/ui/home_icons.png` (43 icon, 96×96; 17 ô từ bộ icon của bạn, `art_src/ui_icons/`, 2026-12-23)
 
 Code lấy icon theo tên qua `UiKit.icon()` / `UiKit.icon_rect()` (`scenes/ui/UiKit.gd`, hằng `ICON_NAMES`). Atlas 602×602 px, 6 cột, padding 2 px, mỗi ô cách nhau 100 px (`ICON_SIZE` 96, `ICON_STEP` 100).
 
@@ -52,28 +52,28 @@ Thứ tự icon trong atlas theo `UiKit.ICON_NAMES`. Lỗ giữa của icon `rin
 | `icon_hell_ember.png` (64×64) | Hòn than Hell Ember, bản tĩnh |
 | `icon_hell_ember_idle.png` (4 frame 64×64, bước 68 px, phát xuôi rồi ngược; sheet chỉ có 1 hình than đang cháy, 4 frame được tạo bằng cách tăng độ sáng và đẩy lửa lên 1–2 px) | Icon động có lửa lập loè (`scenes/ui/EmberIcon.gd`): top bar, ví trong Skill Tree, `UiKit.currency_icon("hellEmber")` |
 
-## 3. Icon trang bị — `assets/sprites/items/eq_*.png` (16 icon, 128×128)
+## 3. Icon trang bị: `assets/sprites/items/eq_<kind>.png` (16 icon, 128×128)
 
-Hiển thị trong ô đồ (`scenes/ui/ItemSlot.gd`) và kết quả mở rương ở Shop (`scenes/home/ShopLootboxTab.gd`). Tên file lấy theo `templateId` trong `data/equipment.json`.
+Mỗi loại món một hình, dùng chung cho cả 5 hạng (viền ô theo màu hạng). Hiển thị trong `scenes/ui/GearCell.gd`. Cắt từ `trang_bi.png` của bạn bằng `art_src/ui_icons/cut_gear.py`.
 
-| File | Tên trong game | Slot | Độ hiếm |
+| File | Tên trong game | Tiếng Việt | Slot |
 |---|---|---|---|
-| `eq_iron_katana` | Worn Iron Katana | WEAPON | Common |
-| `eq_grave_cleaver` | Grave-Iron Cleaver | WEAPON | Common |
-| `eq_oathbreaker_blade` | Oathbreaker's Edge | WEAPON | Rare |
-| `eq_crimson_reaper` | Crimson Eclipse Odachi | WEAPON | Epic |
-| `eq_tattered_haori` | Ashen Haori | ARMOR | Common |
-| `eq_penitent_shroud` | Penitent Shroud | ARMOR | Common |
-| `eq_crypt_plate` | Cryptwarden Brigandine | ARMOR | Rare |
-| `eq_sovereign_mail` | Cathedral Sovereign Mail | ARMOR | Epic |
-| `eq_bone_signet` | Bone Signet | RING | Common |
-| `eq_iron_band` | Rusted Duelist Band | RING | Common |
-| `eq_blood_loop` | Sanguine Loop | RING | Rare |
-| `eq_eclipse_band` | Eclipse Reflex Ring | RING | Epic |
-| `eq_ember_charm` | Ember Talisman | TALISMAN | Common |
-| `eq_ashen_rosary` | Ashen Rosary | TALISMAN | Common |
-| `eq_void_bell` | Bell of the Hollow | TALISMAN | Rare |
-| `eq_warden_seal` | Warden's Eclipse Seal | TALISMAN | Epic |
+| `eq_sword` | Bloodcore Longsword | Trường Kiếm Huyết Tinh | WEAPON |
+| `eq_katana` | Crimson Moon Katana | Katana Huyết Nguyệt | WEAPON |
+| `eq_grimoire` | Violet Flame Grimoire | Ma Thư Tử Diễm | WEAPON |
+| `eq_spear` | Thornspire Spear | Thương Gai Huyết Kỳ | WEAPON |
+| `eq_ruby_ring` | Blood Ruby Ring | Nhẫn Huyết Ngọc | RING |
+| `eq_sapphire_ring` | Azure Star Ring | Nhẫn Lam Tinh | RING |
+| `eq_pendant` | Abyss Pendant | Dây Chuyền Vực Thẳm | RING |
+| `eq_bracelet` | Thornveil Bracelet | Vòng Tay Gai Tím | RING |
+| `eq_seal` | Fury Seal | Bùa Cuồng Nộ | TALISMAN |
+| `eq_scroll` | Breaker Scroll | Quyển Trục Phá Thế | TALISMAN |
+| `eq_soulstone` | Soulflame Stone | Đá Hồn Hỏa | TALISMAN |
+| `eq_taiji` | Yin Yang Charm | Ngọc Bội Thái Cực | TALISMAN |
+| `eq_plate` | Bloodguard Plate | Giáp Huyết Vệ | ARMOR |
+| `eq_cloak` | Nightveil Cloak | Áo Choàng Dạ Ảnh | ARMOR |
+| `eq_vestment` | Sanctum Vestment | Thánh Bào Hoàng Kim | ARMOR |
+| `eq_warplate` | Dreadspike Warplate | Chiến Giáp Gai Quỷ | ARMOR |
 
 ## 4. Icon pause / dot / chevron — `assets/sprites/ui/` (64×64)
 

@@ -226,9 +226,9 @@ func rich_save(opts: Dictionary = {}) -> void:
 func _gear(opts: Dictionary) -> void:
 	ids.clear()
 	var plan: Array = [
-		["katana_a", "eq_iron_katana", 3], ["katana_b", "eq_iron_katana", 5], ["katana_c", "eq_iron_katana", 8], ["cleaver", "eq_grave_cleaver", 10],
-		["haori_a", "eq_tattered_haori", 4], ["haori_b", "eq_tattered_haori", 6], ["haori_c", "eq_tattered_haori", 9], ["plate", "eq_crypt_plate", 7],
-		["signet", "eq_bone_signet", 5], ["loop", "eq_blood_loop", 6], ["charm", "eq_ember_charm", 1], ["haori_s", "eq_tattered_haori", 26], ["maxed", "eq_iron_katana", 30]]
+		["katana_a", "eq_katana_r", 3], ["katana_b", "eq_katana_r", 5], ["katana_c", "eq_katana_r", 8], ["cleaver", "eq_spear_sr", 10],
+		["haori_a", "eq_plate_r", 4], ["haori_b", "eq_plate_r", 6], ["haori_c", "eq_plate_r", 9], ["plate", "eq_plate_s", 7],
+		["signet", "eq_ruby_ring_r", 5], ["loop", "eq_pendant_s", 6], ["charm", "eq_scroll_r", 1], ["haori_s", "eq_plate_r", 26], ["maxed", "eq_katana_r", 30]]
 	for p: Array in plan:
 		var inst: Dictionary = im.call("add_equipment_instance", str(p[1]), int(p[2]), false) as Dictionary
 		ids[str(p[0])] = str(inst["instanceId"])

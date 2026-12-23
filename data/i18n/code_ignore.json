@@ -2,6 +2,7 @@
  "ignore": [
   "UpgradeBtn",
   "MergeBtn",
+  "RING",
   "DataManager",
   "InventoryManager",
   "SaveManager",

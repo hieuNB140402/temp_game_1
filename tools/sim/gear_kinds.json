@@ -1,0 +1,532 @@
+{
+ "mult": {
+  "R": 1.0,
+  "SR": 1.25,
+  "S": 1.6,
+  "SS": 2.0,
+  "SSS": 2.5
+ },
+ "pass": {
+  "R": 0,
+  "SR": 0.4,
+  "S": 0.65,
+  "SS": 1.0,
+  "SSS": 1.4
+ },
+ "slots": {
+  "WEAPON": {
+   "base": {
+    "attack": 12,
+    "critRate": 0.03
+   },
+   "grow": {
+    "attack": 3,
+    "critRate": 0.004
+   }
+  },
+  "ARMOR": {
+   "base": {
+    "maxHp": 65,
+    "defense": 6
+   },
+   "grow": {
+    "maxHp": 16,
+    "defense": 2
+   }
+  },
+  "RING": {
+   "base": {
+    "attack": 6,
+    "critRate": 0.04
+   },
+   "grow": {
+    "attack": 2,
+    "critRate": 0.005
+   }
+  },
+  "TALISMAN": {
+   "base": {
+    "maxHp": 45,
+    "attack": 5
+   },
+   "grow": {
+    "maxHp": 12,
+    "attack": 2
+   }
+  }
+ },
+ "kinds": {
+  "sword": {
+   "slot": "WEAPON",
+   "stat": {},
+   "pass": {
+    "ATK_PERCENT": 0.16,
+    "PARRY_WINDOW_BONUS_MS": 14.0
+   },
+   "byRank": {
+    "R": {},
+    "SR": {
+     "ATK_PERCENT": 0.06,
+     "PARRY_WINDOW_BONUS_MS": 6
+    },
+    "S": {
+     "ATK_PERCENT": 0.1,
+     "PARRY_WINDOW_BONUS_MS": 9
+    },
+    "SS": {
+     "ATK_PERCENT": 0.16,
+     "PARRY_WINDOW_BONUS_MS": 14
+    },
+    "SSS": {
+     "ATK_PERCENT": 0.22,
+     "PARRY_WINDOW_BONUS_MS": 20
+    }
+   },
+   "name": "Bloodcore Longsword",
+   "vi": "Trường Kiếm Huyết Tinh"
+  },
+  "katana": {
+   "slot": "WEAPON",
+   "stat": {
+    "attack": 0.95,
+    "critRate": 1.9
+   },
+   "pass": {
+    "CRIT_RATE_BONUS": 0.09,
+    "CRIT_DAMAGE_BONUS": 0.36
+   },
+   "byRank": {
+    "R": {},
+    "SR": {
+     "CRIT_RATE_BONUS": 0.04,
+     "CRIT_DAMAGE_BONUS": 0.14
+    },
+    "S": {
+     "CRIT_RATE_BONUS": 0.06,
+     "CRIT_DAMAGE_BONUS": 0.23
+    },
+    "SS": {
+     "CRIT_RATE_BONUS": 0.09,
+     "CRIT_DAMAGE_BONUS": 0.36
+    },
+    "SSS": {
+     "CRIT_RATE_BONUS": 0.13,
+     "CRIT_DAMAGE_BONUS": 0.5
+    }
+   },
+   "name": "Crimson Moon Katana",
+   "vi": "Katana Huyết Nguyệt"
+  },
+  "grimoire": {
+   "slot": "WEAPON",
+   "stat": {
+    "attack": 1.0,
+    "critRate": 0.8
+   },
+   "pass": {
+    "ATK_PERCENT": 0.17
+   },
+   "ap": {
+    "S": 1,
+    "SS": 1,
+    "SSS": 2
+   },
+   "byRank": {
+    "R": {},
+    "SR": {
+     "ATK_PERCENT": 0.07
+    },
+    "S": {
+     "ATK_PERCENT": 0.11,
+     "START_AP_BONUS": 1
+    },
+    "SS": {
+     "ATK_PERCENT": 0.17,
+     "START_AP_BONUS": 1
+    },
+    "SSS": {
+     "ATK_PERCENT": 0.24,
+     "START_AP_BONUS": 2
+    }
+   },
+   "name": "Violet Flame Grimoire",
+   "vi": "Ma Thư Tử Diễm"
+  },
+  "spear": {
+   "slot": "WEAPON",
+   "stat": {
+    "attack": 1.05,
+    "critRate": 0.4
+   },
+   "pass": {
+    "BREAK_DAMAGE_BONUS": 0.4,
+    "ATK_PERCENT": 0.18
+   },
+   "byRank": {
+    "R": {},
+    "SR": {
+     "BREAK_DAMAGE_BONUS": 0.16,
+     "ATK_PERCENT": 0.07
+    },
+    "S": {
+     "BREAK_DAMAGE_BONUS": 0.26,
+     "ATK_PERCENT": 0.12
+    },
+    "SS": {
+     "BREAK_DAMAGE_BONUS": 0.4,
+     "ATK_PERCENT": 0.18
+    },
+    "SSS": {
+     "BREAK_DAMAGE_BONUS": 0.56,
+     "ATK_PERCENT": 0.25
+    }
+   },
+   "name": "Thornspire Spear",
+   "vi": "Thương Gai Huyết Kỳ"
+  },
+  "ruby_ring": {
+   "slot": "RING",
+   "stat": {},
+   "pass": {
+    "ATK_PERCENT": 0.12
+   },
+   "byRank": {
+    "R": {},
+    "SR": {
+     "ATK_PERCENT": 0.05
+    },
+    "S": {
+     "ATK_PERCENT": 0.08
+    },
+    "SS": {
+     "ATK_PERCENT": 0.12
+    },
+    "SSS": {
+     "ATK_PERCENT": 0.17
+    }
+   },
+   "name": "Blood Ruby Ring",
+   "vi": "Nhẫn Huyết Ngọc"
+  },
+  "sapphire_ring": {
+   "slot": "RING",
+   "stat": {
+    "critRate": 0.7
+   },
+   "pass": {
+    "PARRY_WINDOW_BONUS_MS": 32.0
+   },
+   "byRank": {
+    "R": {},
+    "SR": {
+     "PARRY_WINDOW_BONUS_MS": 13
+    },
+    "S": {
+     "PARRY_WINDOW_BONUS_MS": 21
+    },
+    "SS": {
+     "PARRY_WINDOW_BONUS_MS": 32
+    },
+    "SSS": {
+     "PARRY_WINDOW_BONUS_MS": 45
+    }
+   },
+   "name": "Azure Star Ring",
+   "vi": "Nhẫn Lam Tinh"
+  },
+  "pendant": {
+   "slot": "RING",
+   "stat": {
+    "attack": 0.9,
+    "critRate": 1.3
+   },
+   "pass": {
+    "CRIT_DAMAGE_BONUS": 0.35
+   },
+   "byRank": {
+    "R": {},
+    "SR": {
+     "CRIT_DAMAGE_BONUS": 0.14
+    },
+    "S": {
+     "CRIT_DAMAGE_BONUS": 0.23
+    },
+    "SS": {
+     "CRIT_DAMAGE_BONUS": 0.35
+    },
+    "SSS": {
+     "CRIT_DAMAGE_BONUS": 0.49
+    }
+   },
+   "name": "Abyss Pendant",
+   "vi": "Dây Chuyền Vực Thẳm"
+  },
+  "bracelet": {
+   "slot": "RING",
+   "stat": {
+    "critRate": 0.7
+   },
+   "pass": {
+    "DODGE_WINDOW_BONUS_MS": 15.0,
+    "ATK_PERCENT": 0.04
+   },
+   "byRank": {
+    "R": {},
+    "SR": {
+     "DODGE_WINDOW_BONUS_MS": 5,
+     "ATK_PERCENT": 0.02
+    },
+    "S": {
+     "DODGE_WINDOW_BONUS_MS": 8,
+     "ATK_PERCENT": 0.03
+    },
+    "SS": {
+     "DODGE_WINDOW_BONUS_MS": 11,
+     "ATK_PERCENT": 0.04
+    },
+    "SSS": {
+     "DODGE_WINDOW_BONUS_MS": 15,
+     "ATK_PERCENT": 0.06
+    }
+   },
+   "name": "Thornveil Bracelet",
+   "vi": "Vòng Tay Gai Tím"
+  },
+  "seal": {
+   "slot": "TALISMAN",
+   "stat": {
+    "maxHp": 0.8,
+    "attack": 1.2
+   },
+   "pass": {
+    "ATK_PERCENT": 0.12
+   },
+   "byRank": {
+    "R": {},
+    "SR": {
+     "ATK_PERCENT": 0.05
+    },
+    "S": {
+     "ATK_PERCENT": 0.08
+    },
+    "SS": {
+     "ATK_PERCENT": 0.12
+    },
+    "SSS": {
+     "ATK_PERCENT": 0.17
+    }
+   },
+   "name": "Fury Seal",
+   "vi": "Bùa Cuồng Nộ"
+  },
+  "scroll": {
+   "slot": "TALISMAN",
+   "stat": {},
+   "pass": {
+    "BREAK_DAMAGE_BONUS": 0.3
+   },
+   "byRank": {
+    "R": {},
+    "SR": {
+     "BREAK_DAMAGE_BONUS": 0.12
+    },
+    "S": {
+     "BREAK_DAMAGE_BONUS": 0.2
+    },
+    "SS": {
+     "BREAK_DAMAGE_BONUS": 0.3
+    },
+    "SSS": {
+     "BREAK_DAMAGE_BONUS": 0.42
+    }
+   },
+   "name": "Breaker Scroll",
+   "vi": "Quyển Trục Phá Thế"
+  },
+  "soulstone": {
+   "slot": "TALISMAN",
+   "stat": {},
+   "pass": {
+    "ATK_PERCENT": 0.05
+   },
+   "ap": {
+    "SR": 0,
+    "S": 1,
+    "SS": 2,
+    "SSS": 2
+   },
+   "byRank": {
+    "R": {},
+    "SR": {
+     "ATK_PERCENT": 0.02
+    },
+    "S": {
+     "ATK_PERCENT": 0.03,
+     "START_AP_BONUS": 1
+    },
+    "SS": {
+     "ATK_PERCENT": 0.05,
+     "START_AP_BONUS": 2
+    },
+    "SSS": {
+     "ATK_PERCENT": 0.07,
+     "START_AP_BONUS": 2
+    }
+   },
+   "name": "Soulflame Stone",
+   "vi": "Đá Hồn Hỏa"
+  },
+  "taiji": {
+   "slot": "TALISMAN",
+   "stat": {
+    "maxHp": 1.1,
+    "attack": 0.85
+   },
+   "pass": {
+    "PARRY_WINDOW_BONUS_MS": 8.0,
+    "DODGE_WINDOW_BONUS_MS": 8.0
+   },
+   "byRank": {
+    "R": {},
+    "SR": {
+     "PARRY_WINDOW_BONUS_MS": 3,
+     "DODGE_WINDOW_BONUS_MS": 3
+    },
+    "S": {
+     "PARRY_WINDOW_BONUS_MS": 5,
+     "DODGE_WINDOW_BONUS_MS": 5
+    },
+    "SS": {
+     "PARRY_WINDOW_BONUS_MS": 8,
+     "DODGE_WINDOW_BONUS_MS": 8
+    },
+    "SSS": {
+     "PARRY_WINDOW_BONUS_MS": 11,
+     "DODGE_WINDOW_BONUS_MS": 11
+    }
+   },
+   "name": "Yin Yang Charm",
+   "vi": "Ngọc Bội Thái Cực"
+  },
+  "plate": {
+   "slot": "ARMOR",
+   "stat": {},
+   "pass": {
+    "HP_PERCENT": 0.2,
+    "DEF_PERCENT": 0.15
+   },
+   "byRank": {
+    "R": {},
+    "SR": {
+     "HP_PERCENT": 0.08,
+     "DEF_PERCENT": 0.06
+    },
+    "S": {
+     "HP_PERCENT": 0.13,
+     "DEF_PERCENT": 0.1
+    },
+    "SS": {
+     "HP_PERCENT": 0.2,
+     "DEF_PERCENT": 0.15
+    },
+    "SSS": {
+     "HP_PERCENT": 0.28,
+     "DEF_PERCENT": 0.21
+    }
+   },
+   "name": "Bloodguard Plate",
+   "vi": "Giáp Huyết Vệ"
+  },
+  "cloak": {
+   "slot": "ARMOR",
+   "stat": {
+    "maxHp": 0.92,
+    "defense": 0.9
+   },
+   "pass": {
+    "DODGE_WINDOW_BONUS_MS": 15.0,
+    "HP_PERCENT": 0.1
+   },
+   "byRank": {
+    "R": {},
+    "SR": {
+     "DODGE_WINDOW_BONUS_MS": 6,
+     "HP_PERCENT": 0.04
+    },
+    "S": {
+     "DODGE_WINDOW_BONUS_MS": 10,
+     "HP_PERCENT": 0.07
+    },
+    "SS": {
+     "DODGE_WINDOW_BONUS_MS": 15,
+     "HP_PERCENT": 0.1
+    },
+    "SSS": {
+     "DODGE_WINDOW_BONUS_MS": 21,
+     "HP_PERCENT": 0.14
+    }
+   },
+   "name": "Nightveil Cloak",
+   "vi": "Áo Choàng Dạ Ảnh"
+  },
+  "vestment": {
+   "slot": "ARMOR",
+   "stat": {
+    "maxHp": 1.2,
+    "defense": 0.7
+   },
+   "pass": {
+    "HP_PERCENT": 0.3
+   },
+   "byRank": {
+    "R": {},
+    "SR": {
+     "HP_PERCENT": 0.12
+    },
+    "S": {
+     "HP_PERCENT": 0.2
+    },
+    "SS": {
+     "HP_PERCENT": 0.3
+    },
+    "SSS": {
+     "HP_PERCENT": 0.42
+    }
+   },
+   "name": "Sanctum Vestment",
+   "vi": "Thánh Bào Hoàng Kim"
+  },
+  "warplate": {
+   "slot": "ARMOR",
+   "stat": {
+    "maxHp": 0.85,
+    "defense": 1.25
+   },
+   "pass": {
+    "DEF_PERCENT": 0.24,
+    "ATK_PERCENT": 0.1
+   },
+   "byRank": {
+    "R": {},
+    "SR": {
+     "DEF_PERCENT": 0.1,
+     "ATK_PERCENT": 0.04
+    },
+    "S": {
+     "DEF_PERCENT": 0.16,
+     "ATK_PERCENT": 0.07
+    },
+    "SS": {
+     "DEF_PERCENT": 0.24,
+     "ATK_PERCENT": 0.1
+    },
+    "SSS": {
+     "DEF_PERCENT": 0.34,
+     "ATK_PERCENT": 0.14
+    }
+   },
+   "name": "Dreadspike Warplate",
+   "vi": "Chiến Giáp Gai Quỷ"
+  }
+ }
+}

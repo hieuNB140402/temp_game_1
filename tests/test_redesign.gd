@@ -37,6 +37,7 @@ func _initialize() -> void:
 	test_stages()
 	test_gear_data()
 	test_merge()
+	test_old_gear()
 	test_chests()
 	test_pity()
 	test_save_reset()
@@ -143,71 +144,85 @@ func test_stages() -> void:
 
 func test_gear_data() -> void:
 	var all: Array[Dictionary] = dm.call("get_all_equipment")
-	chk("20 items", all.size() == 20)
+	chk("80 items", all.size() == 80)
 	var by_key: Dictionary = {}
+	var kinds: Dictionary = {}
+	var names: Dictionary = {}
 	for e: Dictionary in all:
-		by_key["%s|%s" % [e["slot"], e["rank"]]] = e
-	chk("one item per slot per rank", by_key.size() == 20)
-	var icons_ok: bool = true
-	var placeholders: int = 0
-	for e: Dictionary in all:
-		icons_ok = icons_ok and ResourceLoader.exists("res://assets/sprites/items/%s.png" % str(e["id"]))
-		if bool(e.get("iconPlaceholder", false)):
-			placeholders += 1
-			chk("a placeholder icon is an SSS item (%s)" % str(e["id"]), str(e["rank"]) == "SSS")
-	chk("every item has an icon (16 existing + 4 tinted placeholders)", icons_ok and placeholders == 4)
+		by_key["%s|%s" % [e["kind"], e["rank"]]] = e
+		kinds[str(e["kind"])] = str(e["slot"])
+		names[str(e["name"])] = true
+	chk("16 kinds, each in five ranks, each with its own name", kinds.size() == 16 and by_key.size() == 80 and names.size() == 16)
 	for slot: String in SLOTS:
-		var prev_atk: float = -1.0
+		chk("%s has four kinds" % slot, kinds.values().count(slot) == 4)
+	for kind: String in kinds:
+		chk("%s has its picture" % kind, ResourceLoader.exists("res://assets/sprites/items/eq_%s.png" % kind))
+		var prev: Dictionary = {}
 		for i: int in range(RANKS.size()):
-			var e: Dictionary = by_key["%s|%s" % [slot, RANKS[i]]] as Dictionary
-			var want: String = str((by_key["%s|%s" % [slot, RANKS[i + 1]]] as Dictionary)["id"]) if i + 1 < RANKS.size() else ""
-			chk("%s %s merges into %s" % [RANKS[i], slot, want if not want.is_empty() else "nothing"], str(e.get("mergesInto", "")) == want and im.call("merge_target", str(e["id"])) == want)
-			var power: float = 0.0
-			for k: Variant in (e["baseStats"] as Dictionary):
-				power += float((e["baseStats"] as Dictionary)[k]) / maxf(0.0001, float((by_key["%s|R" % slot] as Dictionary)["baseStats"].get(k, 1.0)))
-			chk("%s: each rank is stronger than the one below (temporary stats)" % slot, power > prev_atk)
-			prev_atk = power
-			chk("no rarity left on an item (%s)" % str(e["id"]), not e.has("baseRarity") and not e.has("passivesByRarity"))
-	var katana: Dictionary = im.call("add_equipment_instance", "eq_iron_katana", 1, false)
-	chk("an instance holds no drop-time rarity: {instanceId, templateId, level}", not katana.has("rarity") and katana["templateId"] == "eq_iron_katana" and int(katana["level"]) == 1 and im.call("rank_of", katana) == "R")
-	var reaper: Dictionary = im.call("add_equipment_instance", "eq_crimson_reaper", 1, false)
-	var sss: Dictionary = im.call("add_equipment_instance", "eq_eclipse_reaver", 1, false)
-	var s_r: float = float((im.call("compute_item_stats", katana) as Dictionary)["stats"]["attack"])
-	var s_ss: float = float((im.call("compute_item_stats", reaper) as Dictionary)["stats"]["attack"])
-	var s_sss: float = float((im.call("compute_item_stats", sss) as Dictionary)["stats"]["attack"])
-	chk("the old multipliers extended: SS is 2.0 x R and SSS 2.5 x R at level 1", is_equal_approx(s_ss, s_r * 2.0) and is_equal_approx(s_sss, s_r * 2.5))
-	chk("CombatFormula and InventoryManager agree on an item's stats", (CombatFormula.compute_equipment_bonus(reaper, dm.call("get_equipment", "eq_crimson_reaper")) as Dictionary) == im.call("compute_item_stats", reaper))
+			var e: Dictionary = by_key["%s|%s" % [kind, RANKS[i]]] as Dictionary
+			var want: String = str((by_key["%s|%s" % [kind, RANKS[i + 1]]] as Dictionary)["id"]) if i + 1 < RANKS.size() else ""
+			var grows: bool = (e["passives"] as Dictionary).is_empty() == (i == 0)
+			for k: String in (prev.get("baseStats", {}) as Dictionary): grows = grows and float(e["baseStats"][k]) > float(prev["baseStats"][k])
+			for k: String in (prev.get("passives", {}) as Dictionary): grows = grows and float((e["passives"] as Dictionary).get(k, 0.0)) >= float(prev["passives"][k])
+			chk("%s %s: becomes %s, and is stronger than the rank below" % [RANKS[i], kind, want if not want.is_empty() else "nothing"], str(e["mergesInto"]) == want and im.call("merge_target", str(e["id"])) == want and grows)
+			prev = e
+	var sword: Dictionary = im.call("add_equipment_instance", "eq_sword_r", 1, false)
+	chk("an instance is {instanceId, templateId, level}", sword.size() == 3 and sword["templateId"] == "eq_sword_r" and int(sword["level"]) == 1 and im.call("rank_of", sword) == "R")
+	var ss: Dictionary = im.call("add_equipment_instance", "eq_sword_ss", 1, false)
+	var sss: Dictionary = im.call("add_equipment_instance", "eq_sword_sss", 1, false)
+	var s_r: float = float((im.call("compute_item_stats", sword) as Dictionary)["stats"]["attack"])
+	chk("SS is 2.0 x R and SSS 2.5 x R at level 1", is_equal_approx(float((im.call("compute_item_stats", ss) as Dictionary)["stats"]["attack"]), s_r * 2.0) and is_equal_approx(float((im.call("compute_item_stats", sss) as Dictionary)["stats"]["attack"]), s_r * 2.5))
+	chk("CombatFormula and InventoryManager agree on an item's stats", (CombatFormula.compute_equipment_bonus(ss, dm.call("get_equipment", "eq_sword_ss")) as Dictionary) == im.call("compute_item_stats", ss))
+	var seen: Dictionary = {}
+	for _i: int in range(600): seen[str(im.call("_pick_template_for_rank", "SR"))] = true
+	chk("a chest's SR draw can be any of the 16 SR items", seen.size() == 16)
 	sm.data["inventory"] = []
+
+
+func _add(tid: String, level: int = 1) -> String:
+	return str((im.call("add_equipment_instance", tid, level, false) as Dictionary)["instanceId"])
 
 
 func test_merge() -> void:
 	sm.data["inventory"] = []
-	var a: String = str((im.call("add_equipment_instance", "eq_iron_katana", 5, false) as Dictionary)["instanceId"])
-	var b: String = str((im.call("add_equipment_instance", "eq_iron_katana", 1, false) as Dictionary)["instanceId"])
-	var c: String = str((im.call("add_equipment_instance", "eq_iron_katana", 2, false) as Dictionary)["instanceId"])
-	var other: String = str((im.call("add_equipment_instance", "eq_grave_cleaver", 1, false) as Dictionary)["instanceId"])
+	var a: String = _add("eq_sword_r", 5)
+	var b: String = _add("eq_katana_r", 1)
+	var c: String = _add("eq_katana_r", 2)
+	var up: String = _add("eq_sword_sr")
+	var ring: String = _add("eq_ruby_ring_r")
 	chk("two items cannot merge", not im.call("can_merge_items", [a, b] as Array[String]))
-	chk("three different items cannot merge", not im.call("can_merge_items", [a, b, other] as Array[String]))
+	chk("another rank or another slot cannot join", not im.call("can_merge_items", [a, b, up] as Array[String]) and not im.call("can_merge_items", [a, b, ring] as Array[String]))
 	chk("the same copy three times cannot merge", not im.call("can_merge_items", [a, a, a] as Array[String]))
-	chk("three identical items can merge", im.call("can_merge_items", [a, b, c] as Array[String]))
-	chk("one group of three is offered", GearInfo.merge_groups().size() == 1 and str(GearInfo.merge_groups()[0]["next"]) == "eq_grave_cleaver" and str(GearInfo.merge_groups()[0]["rank"]) == "R")
+	chk("three of one slot and rank can merge, whatever their kind", im.call("can_merge_items", [a, b, c] as Array[String]))
+	var groups: Array[Dictionary] = GearInfo.merge_groups()
+	chk("one group is offered: the R weapons", groups.size() == 1 and str(groups[0]["key"]) == "WEAPON|R" and (groups[0]["items"] as Array).size() == 3)
 	im.call("equip_item", ALD, a)
-	var res: Dictionary = im.call("merge_items", [a, b, c] as Array[String])
+	var res: Dictionary = im.call("merge_items", [b, a, c] as Array[String], a)
 	var item: Dictionary = res.get("item", {}) as Dictionary
-	chk("three katanas become the fixed next item, the SR Grave-Iron Cleaver, at level 1 (not the highest of the three)", bool(res.get("merged", false)) and str(item["templateId"]) == "eq_grave_cleaver" and int(item["level"]) == 1 and im.call("rank_of", item) == "SR")
-	chk("the three are spent and the worn one comes off", (im.call("get_inventory") as Array).size() == 2 and str((im.call("get_equipped_map", ALD) as Dictionary)["WEAPON"]).is_empty())
-	var top: Array[String] = []
-	for i: int in range(3):
-		top.append(str((im.call("add_equipment_instance", "eq_eclipse_reaver", 1, false) as Dictionary)["instanceId"]))
-	chk("an SSS item has nothing to merge into", im.call("merge_target", "eq_eclipse_reaver") == "" and not im.call("can_merge_items", top) and not bool((im.call("merge_items", top) as Dictionary).get("merged", false)))
-	chk("an SSS trio is not offered on the merge screen", GearInfo.merge_groups().is_empty())
-	var chain: String = "eq_iron_katana"
-	var walked: Array[String] = [chain]
-	while not str(im.call("merge_target", chain)).is_empty():
-		chain = str(im.call("merge_target", chain))
-		walked.append(chain)
-	chk("the weapon chain walks R > SR > S > SS > SSS", walked == ["eq_iron_katana", "eq_grave_cleaver", "eq_oathbreaker_blade", "eq_crimson_reaper", "eq_eclipse_reaver"])
+	chk("the sword is kept: one SR sword at level 1", bool(res.get("merged", false)) and str(item["templateId"]) == "eq_sword_sr" and int(item["level"]) == 1)
+	chk("the three are spent and the worn one comes off", (im.call("get_inventory") as Array).size() == 3 and str((im.call("get_equipped_map", ALD) as Dictionary)["WEAPON"]).is_empty())
+	var again: Array[String] = [_add("eq_cloak_s"), _add("eq_plate_s"), _add("eq_plate_s")]
+	chk("a kept item that is not among the three: the first one's kind", str((im.call("merge_items", again, ring) as Dictionary)["item"]["templateId"]) == "eq_cloak_ss")
+	var top: Array[String] = [_add("eq_sword_sss"), _add("eq_sword_sss"), _add("eq_katana_sss")]
+	chk("SSS has nothing to merge into", im.call("merge_target", "eq_sword_sss") == "" and not im.call("can_merge_items", top) and not bool((im.call("merge_items", top) as Dictionary).get("merged", false)) and GearInfo.merge_groups().is_empty())
 	sm.data["inventory"] = []
+
+
+## A save from before the 16 kinds: its items become new ones of the same slot and rank; level, instance and wearer stay.
+func test_old_gear() -> void:
+	var ranks: Dictionary = {"eq_iron_katana": "WEAPON|R", "eq_crimson_reaper": "WEAPON|SS", "eq_penitent_shroud": "ARMOR|SR", "eq_dying_sun_band": "RING|SSS", "eq_void_bell": "TALISMAN|S"}
+	chk("20 old items, each to an item that exists", SaveMigration.OLD_GEAR.size() == 20 and SaveMigration.OLD_GEAR.values().all(func(t: Variant) -> bool: return not (dm.call("get_equipment", str(t)) as Dictionary).is_empty()))
+	for old: String in ranks:
+		var t: Dictionary = dm.call("get_equipment", str(SaveMigration.OLD_GEAR[old]))
+		chk("%s keeps its slot and rank" % old, "%s|%s" % [t["slot"], t["rank"]] == ranks[old])
+	sm.reset_save()
+	sm.data["inventory"] = [{"instanceId": "old_1", "templateId": "eq_iron_katana", "level": 7}]
+	sm.data["roster"]["equipped"][ALD] = {"WEAPON": "old_1"}
+	sm.save_game()
+	sm.load_game()
+	var it: Dictionary = im.call("get_item_instance", "old_1")
+	chk("an old save loads with the new item at its level, still worn", str(it.get("templateId", "")) == "eq_katana_r" and int(it.get("level", 0)) == 7 and str((im.call("get_equipped_map", ALD) as Dictionary)["WEAPON"]) == "old_1")
+	sm.reset_save()
 
 
 func test_chests() -> void:

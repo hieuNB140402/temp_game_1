@@ -171,7 +171,7 @@ def main():
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     sc = os.path.join(E.ROOT, 'tools', 'sim', 'economy_final.json')
-    final_power = E.Player.power_of([(i, 30) for i in ('eq_eclipse_reaver', 'eq_hellforged_plate', 'eq_dying_sun_band', 'eq_black_sun_heart')])
+    final_power = E.Player.power_of([(i, 30) for i in ('eq_katana_sss', 'eq_plate_sss', 'eq_pendant_sss', 'eq_soulstone_sss')])
     S0 = scenario(90, 0, sc)
     res0, cur0 = run_many(S0, a.runs)
     S5 = scenario(90, 5, sc)

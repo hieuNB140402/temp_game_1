@@ -7,7 +7,7 @@ Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
   encryption, safe area). It also says which spec in `docs/ai_specs/` to read for each feature.
 - `.claude/rules/scene-files.md`: before hand-editing `.tscn`, `.tres`, `.uid`, `project.godot` or `export_presets.cfg`.
-- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.22).
+- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.24).
 - `docs/TODO.md`: what is still open, in Vietnamese.
 
 ## Working with the owner
@@ -206,6 +206,11 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
   Anything that moves the enemy starts from and returns to `_home_pos`, never from his current `position`.
 
 **The energy icon (PLAN Task 20.19, 2026-12-23):** AP is always shown with `EnergyIcon` (the owner's blue swirl, `assets/sprites/ui/energy/`, spec 04); `SkillText` puts it after every "AP" by itself. Draw no other symbol for AP.
+
+**The owner's icon pack (PLAN Task 20.23, 2026-12-23):** 18 icons of `home_icons.png` come from `art_src/ui_icons/` (`cut_masters.py`, `make_icons.py`; run the second after `art_src/icons_hd/build.py`, which draws the other cells). A picture shown at 100 px or more goes through `UiKit.big_icon`; a new file in `ui/big/` needs mipmaps on in its `.import`.
+
+**The gear, 16 items in five ranks (PLAN Task 20.24, 2026-12-23):** 4 kinds a slot, one picture each, 80 items (`eq_<kind>_<rank>`; spec 10 section 3). `data/equipment.json` is generated: edit `tools/sim/gear_kinds.json`, run `tools/sim/build_gear.py`, measure with `tools/sim/gear_sim.gd`.
+  Any 3 of one slot and rank merge and the player keeps one of the three kinds. This replaces the "20 items" and "3 identical items" of Phase 1 above. The RING slot reads ACCESSORY on screen.
 
 **The enemies reworked one by one (PLAN Task 20.21, 2026-12-23):** all but the Skullbeak have new states, attacks and effects (idles kept, no number changed); how to build and what each file does is in each enemy's `design_turns.md` (Malvok: `rig/README.md`).
   The owner's rules: the weapon arm is drawn under the body and behind the head; an empty hand rises from below in front of the face, over the head, and strikes straight down; never flip, squash or spin the whole picture; no gaps at the joints; a rock or blade touches the hero in the frame the hit is settled, and a dodge clears it.

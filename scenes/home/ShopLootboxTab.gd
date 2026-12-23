@@ -32,7 +32,7 @@ func _ready() -> void:
 	_page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_page.add_theme_constant_override("separation", 22)
 	scroll.add_child(_page)
-	_page.add_child(TabHeader.make("shop", "RELIQUARY"))
+	_page.add_child(TabHeader.make("nav_shop", "RELIQUARY"))
 	_page.add_child(ShopStyle.part_title("THE CHESTS", "PartChests"))
 	for box: Dictionary in (_root("DataManager").call("get_all_lootboxes") as Array):
 		var card: ShopChestCard = ShopChestCard.new().build(box)

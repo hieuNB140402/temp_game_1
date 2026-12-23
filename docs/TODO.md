@@ -3,6 +3,10 @@
 Cập nhật: 2026-12-23. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đến 15.7, 16.1, 16.2 đang làm). Việc phát hành chi tiết nằm ở
 `docs/release_checklist_android.md`. Ở đây chỉ gom những việc còn dở, theo thứ tự nên làm.
 
+**Bộ icon mới và 16 trang bị (Task 20.23 và 20.24, 2026-12-23): đã duyệt, đã vào game.** Việc còn lại:
+- [ ] Xem trên Pixel 3: icon tab, chìa khóa trên nút, ảnh trang bị có lề.
+- [ ] Trên Pixel 3: mở bản lưu cũ (đồ phải tự đổi sang món mới), thử màn Gộp.
+
 **Quái thường Lantern Warlock, Thầy Tà Lồng Đèn (Task 20.22, 2026-12-23): đã duyệt, đã vào game**, chia đều chỗ với 4 quái thường kia. Việc còn lại:
 - [ ] Chạy thử trên Pixel 3, nhất là Hellgate (cổng và quỷ lớn): khung hình, độ khựng.
 - [ ] Âm thanh thật (đang là 18 âm tạm, `tools/audio/warlock_cues.json`).
@@ -79,7 +83,7 @@ Còn mở sau Giai đoạn 3: (a) người chơi trong sim là người tối ư
 (c) Abyss: tầng boss 10 và 20 dùng cùng một Veyrath (30 và 40 cũng vậy), nếu muốn mượt hơn thì thêm mốc tham chiếu cho Veyrath; (d) Samurai mỏng hơn Aldric (450 máu, 24 giáp) và nhanh hơn ở elite, cần cân riêng;
 (e) đòn trung bình của Malvok 8,7% máu tối đa (trần 9% cho hạng A); (f) người chơi thường (sigma 130) chỉ thắng 49% trận Veyrath, và không đỡ đòn thì không thắng được trận nào; (g) các chỗ hồi máu của chế độ giữ nguyên;
 (h) Pixel 3 chưa chạy bản này (Shop mới, giá, độ khó chế độ); (i) tiếng Việt chưa xem trên Pixel 3; chuỗi mới thêm phải có mục trong bảng (`validate_code.py`).
-Còn mở: **icon 4 món SSS** (nhuộm đỏ tạm từ món SS; bạn gửi ảnh thật), ảnh avatar của Aldric và Samurai.
+Còn mở: ảnh avatar của Aldric và Samurai.
 
 **Màn Hero theo khuôn Home (Task 18.11, 2026-12-21): xong.** Hàng avatar (chạm là đổi hero đang dùng), hero giữa bục với 4 ô trang bị hai bên,
 bảng tên có STATS (hộp thoại 6 chỉ số) và SKILLS, 3 relic, kho đồ 5 cột có lọc, hộp thoại món đồ (so sánh, mặc / bỏ mặc), màn NÂNG CẤP và

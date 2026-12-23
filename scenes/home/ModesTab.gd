@@ -33,7 +33,7 @@ func _ready() -> void:
 	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	vb.add_theme_constant_override("separation", 20)
 	scroll.add_child(vb)
-	vb.add_child(TabHeader.make("swords", "TRIAL MODES"))
+	vb.add_child(TabHeader.make("nav_modes", "TRIAL MODES"))
 	treasure_card = InfoCard.new().setup("chest", "TREASURE HUNT", "Pick your path across a vault map: battles, traps, chests, a merchant, an altar and a keeper guarding the richest chest. One map a day, one more for an ad.", "HUNT", "sword")
 	treasure_card.button.pressed.connect(_on_treasure)
 	treasure_info = Label.new()

@@ -133,7 +133,7 @@ func test_nodes() -> void:
 		b_only = b_only and (pl["NORMAL"] as Array) == ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock"]
 		a_only = a_only and (pl["ELITE"] as Array) == ["enemy_malvok", "enemy_vaelor"]
 		for role: String in pl: for eid: Variant in pl[role] as Array: no_gone = no_gone and kept.has(str(eid))
-		for g: Variant in (t as Dictionary)["gear"] as Array: gear_ok = gear_ok and str(g) in ["eq_oathbreaker_blade", "eq_crypt_plate", "eq_blood_loop", "eq_void_bell"]
+		for g: Variant in (t as Dictionary)["gear"] as Array: gear_ok = gear_ok and str((dm.call("get_equipment", str(g)) as Dictionary).get("rank", "")) == "S"
 	chk("every tier's pools: the five B enemies, Malvok or Vaelor as Elite, no removed enemy", tiers.size() == 3 and b_only and a_only and no_gone)
 	chk("the tier bosses: Malvok or Vaelor at tier 1, Veyrath alone at tiers 2 and 3", ((tiers[0] as Dictionary)["pools"]["BOSS"] as Array) == ["enemy_malvok", "enemy_vaelor"] and ((tiers[1] as Dictionary)["pools"]["BOSS"] as Array) == ["enemy_veyrath"] and ((tiers[2] as Dictionary)["pools"]["BOSS"] as Array) == ["enemy_veyrath"])
 	chk("the tiers' gear is rank S at most (the S items, no repeat)", gear_ok)

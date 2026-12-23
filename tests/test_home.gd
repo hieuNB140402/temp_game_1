@@ -119,7 +119,7 @@ func test_stage() -> void:
 	var skills: Button = hv.get_node("SkillsBtn")
 	var afk_tab: Button = hv.get_node("AfkTabBtn")
 	chk("no logo on the Home view", hv.get("_logo") == null)
-	chk("the columns: DAILY, QUESTS | AFK (no PACKS: there is no IAP)", (hv.get("_left") as Control).get_child_count() == 2 and (hv.get("_right") as Control).get_child_count() == 1 and hv.find_child("IapBtn", true, false) == null)
+	chk("the side column: DAILY, QUESTS (AFK is the tab under the name plate; no PACKS: there is no IAP)", (hv.get("_left") as Control).get_child_count() == 2 and hv.find_child("AfkBtn", true, false) == null and hv.find_child("IapBtn", true, false) == null)
 	chk("PLAY is as wide as the name plate, centred under it", is_equal_approx(play.size.x, plate.size.x) and is_equal_approx(play.position.x, plate.position.x))
 	chk("SKILLS sits on the plate's right end", absf(skills.position.x - (plate.position.x + plate.size.x)) <= 6.0 and absf(skills.position.y - plate.position.y) <= 6.0)
 	chk("top to bottom: plate, AFK tab, banner, PLAY", plate.position.y < afk_tab.position.y and afk_tab.position.y + afk_tab.size.y <= banner.position.y
@@ -128,18 +128,15 @@ func test_stage() -> void:
 	var got: Array[String] = []
 	hv.afk_pressed.connect(func() -> void: got.append("afk"))
 	afk_tab.pressed.emit()
-	hv.afk_btn.pressed.emit()
-	chk("the AFK tab and the AFK button both open the AFK chest", got.size() == 2)
+	chk("the AFK tab opens the AFK chest", got.size() == 1)
 
 
 func test_afk() -> void:
 	var hv: HomeStageView = home.home_view
 	var amount: Label = hv.get("_afk_amount")
 	hv.set_afk(0)
-	var plain: StyleBox = hv.afk_btn.get_theme_stylebox("normal")
-	chk("nothing waiting: +0, a slate AFK button", amount.text == "+0" and plain is ChamferBox and (plain as ChamferBox).glow.a == 0.0)
+	chk("nothing waiting: a dim +0", amount.text == "+0" and amount.modulate != Color.WHITE)
 	hv.set_afk(28800)
-	var gold: StyleBox = hv.afk_btn.get_theme_stylebox("normal")
-	chk("a reward waits: +28,800 on the tab, a glowing gold AFK button", amount.text == "+28,800" and (gold as ChamferBox).glow.a > 0.0)
+	chk("a reward waits: a bright +28,800 on the tab", amount.text == "+28,800" and amount.modulate == Color.WHITE)
 	hv.set_afk(0)
-	chk("claimed: back to slate", (hv.afk_btn.get_theme_stylebox("normal") as ChamferBox).glow.a == 0.0)
+	chk("claimed: dim again", amount.modulate != Color.WHITE)

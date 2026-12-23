@@ -68,5 +68,5 @@ func _fit_label() -> void:
 func set_currency_icon(currency: String) -> void:
 	_icon.visible = true
 	_icon.texture = UiKit.icon(str(UiKit.CURRENCY_ICONS.get(currency, "coin")))
-	_icon.modulate = Color(1.0, 0.82, 0.35) if currency == "goldenKeys" else Color.WHITE
+	_icon.modulate = Color.WHITE
 	_fit_label()

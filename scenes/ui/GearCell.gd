@@ -4,6 +4,9 @@ extends Button
 ## rim is its rank colour (R white, SR blue, S orange, SS gold, SSS red) with the rank's letters in the top corner, its level in the corner, a mark when somebody wears it (E for the hero on show, the other hero's initial
 ## otherwise). A free slot shows the slot's silhouette and name.
 
+## The picture keeps this share of the cell free on all four sides, so it never touches the rank rim (owner, 2026-12-23).
+const ICON_PAD: float = 0.205
+
 var instance_id: String = ""
 var rank: String = "EMPTY"
 
@@ -23,7 +26,7 @@ func _init() -> void:
 	ButtonKit.card(self, "a gear tile: its rim is the item rank")
 	_icon = TextureRect.new()
 	_icon.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_icon.offset_left = 18.0; _icon.offset_right = -18.0; _icon.offset_top = 14.0; _icon.offset_bottom = -28.0
+	_icon.anchor_left = ICON_PAD; _icon.anchor_right = 1.0 - ICON_PAD; _icon.anchor_top = ICON_PAD; _icon.anchor_bottom = 1.0 - ICON_PAD
 	_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	_icon.texture_filter = UiKit.ICON_FILTER
@@ -72,7 +75,7 @@ func set_item(item: Dictionary, wearer: String = "", viewed: String = "") -> voi
 	_rank_lbl.text = rank
 	_rank_lbl.add_theme_color_override("font_color", rank_ink())
 	_rank_lbl.visible = not inked
-	var path: String = "res://assets/sprites/items/%s.png" % str(item.get("templateId", ""))
+	var path: String = GearInfo.icon_path(item)
 	_icon.texture = load(path) as Texture2D if ResourceLoader.exists(path) else UiKit.icon(str(GearInfo.SLOT_ICONS.get(GearInfo.slot_of(item), "sword")))
 	_icon.modulate = Color.WHITE
 	_level.text = "Lv.%d" % int(item.get("level", 1))
@@ -99,7 +102,7 @@ func set_empty(slot: String) -> void:
 	_icon.modulate = Color(1.0, 1.0, 1.0, 0.3)
 	_level.visible = false
 	_caption.visible = not slot.is_empty()
-	_caption.text = slot
+	_caption.text = GearInfo.slot_label(slot)
 	_badge.visible = false
 	_apply()
 

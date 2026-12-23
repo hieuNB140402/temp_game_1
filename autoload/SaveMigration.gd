@@ -5,9 +5,45 @@ extends RefCounted
 ## (heroes.json `retiredHeroes`) leaves the roster, its gear goes back to the bag (the items stay in the
 ## inventory, only the hero's equipped map is dropped), a refund it lists is paid once, and the selected hero
 ## falls back to the first hero in the game. FREE heroes are added as before. A hero trial (the ad's free play of a locked hero,
-## roster.heroTrial {heroId, expiresAt}) ends when its time is up (`expire_trial`).
+## roster.heroTrial {heroId, expiresAt}) ends when its time is up (`expire_trial`). `rename_gear` turns the old 20 items into the new ones.
 
 const DEFAULT_HERO := "hero_aldric_veyr"
+## The 20 items before 2026-12-23 and the new item each became: the same slot and rank, the nearest leaning.
+const OLD_GEAR: Dictionary = {
+	"eq_iron_katana": "eq_katana_r",
+	"eq_grave_cleaver": "eq_spear_sr",
+	"eq_oathbreaker_blade": "eq_spear_s",
+	"eq_crimson_reaper": "eq_sword_ss",
+	"eq_eclipse_reaver": "eq_katana_sss",
+	"eq_tattered_haori": "eq_plate_r",
+	"eq_penitent_shroud": "eq_cloak_sr",
+	"eq_crypt_plate": "eq_plate_s",
+	"eq_sovereign_mail": "eq_plate_ss",
+	"eq_hellforged_plate": "eq_plate_sss",
+	"eq_bone_signet": "eq_ruby_ring_r",
+	"eq_iron_band": "eq_sapphire_ring_sr",
+	"eq_blood_loop": "eq_pendant_s",
+	"eq_eclipse_band": "eq_bracelet_ss",
+	"eq_dying_sun_band": "eq_pendant_sss",
+	"eq_ember_charm": "eq_scroll_r",
+	"eq_ashen_rosary": "eq_taiji_sr",
+	"eq_void_bell": "eq_soulstone_s",
+	"eq_warden_seal": "eq_soulstone_ss",
+	"eq_black_sun_heart": "eq_soulstone_sss",
+}
+
+
+## Every old item id in the save (the bag, the gear found in an open run) becomes the new one; levels, instance ids and who wears what stay.
+static func rename_gear(v: Variant) -> Variant:
+	if v is Dictionary:
+		for k: Variant in (v as Dictionary).keys():
+			v[k] = rename_gear(v[k])
+	elif v is Array:
+		for i: int in range((v as Array).size()):
+			v[i] = rename_gear(v[i])
+	elif v is String and OLD_GEAR.has(v):
+		return OLD_GEAR[v]
+	return v
 
 
 static func sync_roster(data: Dictionary, dm: Node, now: int = -1) -> void:

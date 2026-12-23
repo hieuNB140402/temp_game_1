@@ -16,8 +16,8 @@
         "firstClearGems": 30,
         "equipmentDropChance": 0.12,
         "dropPool": [
-          "eq_iron_katana",
-          "eq_tattered_haori"
+          "eq_sword_r", "eq_katana_r", "eq_grimoire_r", "eq_spear_r",
+          "eq_plate_r", "eq_cloak_r", "eq_vestment_r", "eq_warplate_r"
         ]
       },
       "mutator": "NONE",
@@ -77,8 +77,8 @@
         "firstClearGems": 30,
         "equipmentDropChance": 0.14,
         "dropPool": [
-          "eq_iron_katana",
-          "eq_bone_signet"
+          "eq_sword_r", "eq_katana_r", "eq_grimoire_r", "eq_spear_r",
+          "eq_ruby_ring_r", "eq_sapphire_ring_r", "eq_pendant_r", "eq_bracelet_r"
         ]
       },
       "mutator": "NONE",
@@ -139,8 +139,8 @@
         "firstClearGems": 35,
         "equipmentDropChance": 0.15,
         "dropPool": [
-          "eq_tattered_haori",
-          "eq_ember_charm"
+          "eq_plate_r", "eq_cloak_r", "eq_vestment_r", "eq_warplate_r",
+          "eq_seal_r", "eq_scroll_r", "eq_soulstone_r", "eq_taiji_r"
         ]
       },
       "mutator": "NONE",
@@ -211,8 +211,8 @@
         "firstClearGems": 40,
         "equipmentDropChance": 0.17,
         "dropPool": [
-          "eq_bone_signet",
-          "eq_penitent_shroud"
+          "eq_ruby_ring_r", "eq_sapphire_ring_r", "eq_pendant_r", "eq_bracelet_r",
+          "eq_plate_sr", "eq_cloak_sr", "eq_vestment_sr", "eq_warplate_sr"
         ]
       },
       "mutator": "NONE",
@@ -284,8 +284,8 @@
         "firstClearGems": 80,
         "equipmentDropChance": 0.33,
         "dropPool": [
-          "eq_grave_cleaver",
-          "eq_penitent_shroud"
+          "eq_sword_sr", "eq_katana_sr", "eq_grimoire_sr", "eq_spear_sr",
+          "eq_plate_sr", "eq_cloak_sr", "eq_vestment_sr", "eq_warplate_sr"
         ]
       },
       "mutator": "NONE",
@@ -366,8 +366,8 @@
         "firstClearGems": 40,
         "equipmentDropChance": 0.17,
         "dropPool": [
-          "eq_grave_cleaver",
-          "eq_ashen_rosary"
+          "eq_sword_sr", "eq_katana_sr", "eq_grimoire_sr", "eq_spear_sr",
+          "eq_seal_sr", "eq_scroll_sr", "eq_soulstone_sr", "eq_taiji_sr"
         ]
       },
       "mutator": "NONE",
@@ -438,7 +438,7 @@
         "firstClearGems": 45,
         "equipmentDropChance": 0.19,
         "dropPool": [
-          "eq_ashen_rosary"
+          "eq_seal_sr", "eq_scroll_sr", "eq_soulstone_sr", "eq_taiji_sr"
         ]
       },
       "mutator": "NONE",
@@ -509,8 +509,8 @@
         "firstClearGems": 50,
         "equipmentDropChance": 0.21,
         "dropPool": [
-          "eq_iron_band",
-          "eq_penitent_shroud"
+          "eq_ruby_ring_sr", "eq_sapphire_ring_sr", "eq_pendant_sr", "eq_bracelet_sr",
+          "eq_plate_sr", "eq_cloak_sr", "eq_vestment_sr", "eq_warplate_sr"
         ]
       },
       "mutator": "NONE",
@@ -581,8 +581,8 @@
         "firstClearGems": 60,
         "equipmentDropChance": 0.23,
         "dropPool": [
-          "eq_grave_cleaver",
-          "eq_iron_band"
+          "eq_sword_sr", "eq_katana_sr", "eq_grimoire_sr", "eq_spear_sr",
+          "eq_ruby_ring_sr", "eq_sapphire_ring_sr", "eq_pendant_sr", "eq_bracelet_sr"
         ]
       },
       "mutator": "NONE",
@@ -654,10 +654,10 @@
         "firstClearGems": 150,
         "equipmentDropChance": 1.0,
         "dropPool": [
-          "eq_grave_cleaver",
-          "eq_penitent_shroud",
-          "eq_iron_band",
-          "eq_ashen_rosary"
+          "eq_sword_sr", "eq_katana_sr", "eq_grimoire_sr", "eq_spear_sr",
+          "eq_plate_sr", "eq_cloak_sr", "eq_vestment_sr", "eq_warplate_sr",
+          "eq_ruby_ring_sr", "eq_sapphire_ring_sr", "eq_pendant_sr", "eq_bracelet_sr",
+          "eq_seal_sr", "eq_scroll_sr", "eq_soulstone_sr", "eq_taiji_sr"
         ]
       },
       "mutator": "NONE",
@@ -787,10 +787,10 @@
         "firstClearGems": 65,
         "equipmentDropChance": 0.28,
         "dropPool": [
-          "eq_grave_cleaver",
-          "eq_penitent_shroud",
-          "eq_iron_band",
-          "eq_ashen_rosary"
+          "eq_sword_sr", "eq_katana_sr", "eq_grimoire_sr", "eq_spear_sr",
+          "eq_plate_sr", "eq_cloak_sr", "eq_vestment_sr", "eq_warplate_sr",
+          "eq_ruby_ring_sr", "eq_sapphire_ring_sr", "eq_pendant_sr", "eq_bracelet_sr",
+          "eq_seal_sr", "eq_scroll_sr", "eq_soulstone_sr", "eq_taiji_sr"
         ]
       }
     },
@@ -861,10 +861,10 @@
         "firstClearGems": 65,
         "equipmentDropChance": 0.28,
         "dropPool": [
-          "eq_grave_cleaver",
-          "eq_penitent_shroud",
-          "eq_iron_band",
-          "eq_ashen_rosary"
+          "eq_sword_sr", "eq_katana_sr", "eq_grimoire_sr", "eq_spear_sr",
+          "eq_plate_sr", "eq_cloak_sr", "eq_vestment_sr", "eq_warplate_sr",
+          "eq_ruby_ring_sr", "eq_sapphire_ring_sr", "eq_pendant_sr", "eq_bracelet_sr",
+          "eq_seal_sr", "eq_scroll_sr", "eq_soulstone_sr", "eq_taiji_sr"
         ]
       }
     },
@@ -935,10 +935,10 @@
         "firstClearGems": 65,
         "equipmentDropChance": 0.28,
         "dropPool": [
-          "eq_grave_cleaver",
-          "eq_penitent_shroud",
-          "eq_iron_band",
-          "eq_ashen_rosary"
+          "eq_sword_sr", "eq_katana_sr", "eq_grimoire_sr", "eq_spear_sr",
+          "eq_plate_sr", "eq_cloak_sr", "eq_vestment_sr", "eq_warplate_sr",
+          "eq_ruby_ring_sr", "eq_sapphire_ring_sr", "eq_pendant_sr", "eq_bracelet_sr",
+          "eq_seal_sr", "eq_scroll_sr", "eq_soulstone_sr", "eq_taiji_sr"
         ]
       }
     },
@@ -1009,10 +1009,10 @@
         "firstClearGems": 65,
         "equipmentDropChance": 0.28,
         "dropPool": [
-          "eq_grave_cleaver",
-          "eq_penitent_shroud",
-          "eq_iron_band",
-          "eq_ashen_rosary"
+          "eq_sword_sr", "eq_katana_sr", "eq_grimoire_sr", "eq_spear_sr",
+          "eq_plate_sr", "eq_cloak_sr", "eq_vestment_sr", "eq_warplate_sr",
+          "eq_ruby_ring_sr", "eq_sapphire_ring_sr", "eq_pendant_sr", "eq_bracelet_sr",
+          "eq_seal_sr", "eq_scroll_sr", "eq_soulstone_sr", "eq_taiji_sr"
         ]
       }
     },
@@ -1093,10 +1093,10 @@
         "firstClearGems": 160,
         "equipmentDropChance": 1.0,
         "dropPool": [
-          "eq_grave_cleaver",
-          "eq_penitent_shroud",
-          "eq_iron_band",
-          "eq_ashen_rosary"
+          "eq_sword_sr", "eq_katana_sr", "eq_grimoire_sr", "eq_spear_sr",
+          "eq_plate_sr", "eq_cloak_sr", "eq_vestment_sr", "eq_warplate_sr",
+          "eq_ruby_ring_sr", "eq_sapphire_ring_sr", "eq_pendant_sr", "eq_bracelet_sr",
+          "eq_seal_sr", "eq_scroll_sr", "eq_soulstone_sr", "eq_taiji_sr"
         ]
       }
     },
@@ -1167,10 +1167,10 @@
         "firstClearGems": 65,
         "equipmentDropChance": 0.28,
         "dropPool": [
-          "eq_grave_cleaver",
-          "eq_penitent_shroud",
-          "eq_iron_band",
-          "eq_ashen_rosary"
+          "eq_sword_sr", "eq_katana_sr", "eq_grimoire_sr", "eq_spear_sr",
+          "eq_plate_sr", "eq_cloak_sr", "eq_vestment_sr", "eq_warplate_sr",
+          "eq_ruby_ring_sr", "eq_sapphire_ring_sr", "eq_pendant_sr", "eq_bracelet_sr",
+          "eq_seal_sr", "eq_scroll_sr", "eq_soulstone_sr", "eq_taiji_sr"
         ]
       }
     },
@@ -1241,10 +1241,10 @@
         "firstClearGems": 65,
         "equipmentDropChance": 0.28,
         "dropPool": [
-          "eq_grave_cleaver",
-          "eq_penitent_shroud",
-          "eq_iron_band",
-          "eq_ashen_rosary"
+          "eq_sword_sr", "eq_katana_sr", "eq_grimoire_sr", "eq_spear_sr",
+          "eq_plate_sr", "eq_cloak_sr", "eq_vestment_sr", "eq_warplate_sr",
+          "eq_ruby_ring_sr", "eq_sapphire_ring_sr", "eq_pendant_sr", "eq_bracelet_sr",
+          "eq_seal_sr", "eq_scroll_sr", "eq_soulstone_sr", "eq_taiji_sr"
         ]
       }
     },
@@ -1315,10 +1315,10 @@
         "firstClearGems": 65,
         "equipmentDropChance": 0.28,
         "dropPool": [
-          "eq_grave_cleaver",
-          "eq_penitent_shroud",
-          "eq_iron_band",
-          "eq_ashen_rosary"
+          "eq_sword_sr", "eq_katana_sr", "eq_grimoire_sr", "eq_spear_sr",
+          "eq_plate_sr", "eq_cloak_sr", "eq_vestment_sr", "eq_warplate_sr",
+          "eq_ruby_ring_sr", "eq_sapphire_ring_sr", "eq_pendant_sr", "eq_bracelet_sr",
+          "eq_seal_sr", "eq_scroll_sr", "eq_soulstone_sr", "eq_taiji_sr"
         ]
       }
     },
@@ -1389,10 +1389,10 @@
         "firstClearGems": 65,
         "equipmentDropChance": 0.28,
         "dropPool": [
-          "eq_grave_cleaver",
-          "eq_penitent_shroud",
-          "eq_iron_band",
-          "eq_ashen_rosary"
+          "eq_sword_sr", "eq_katana_sr", "eq_grimoire_sr", "eq_spear_sr",
+          "eq_plate_sr", "eq_cloak_sr", "eq_vestment_sr", "eq_warplate_sr",
+          "eq_ruby_ring_sr", "eq_sapphire_ring_sr", "eq_pendant_sr", "eq_bracelet_sr",
+          "eq_seal_sr", "eq_scroll_sr", "eq_soulstone_sr", "eq_taiji_sr"
         ]
       }
     },
@@ -1473,10 +1473,10 @@
         "firstClearGems": 160,
         "equipmentDropChance": 1.0,
         "dropPool": [
-          "eq_grave_cleaver",
-          "eq_penitent_shroud",
-          "eq_iron_band",
-          "eq_ashen_rosary"
+          "eq_sword_sr", "eq_katana_sr", "eq_grimoire_sr", "eq_spear_sr",
+          "eq_plate_sr", "eq_cloak_sr", "eq_vestment_sr", "eq_warplate_sr",
+          "eq_ruby_ring_sr", "eq_sapphire_ring_sr", "eq_pendant_sr", "eq_bracelet_sr",
+          "eq_seal_sr", "eq_scroll_sr", "eq_soulstone_sr", "eq_taiji_sr"
         ]
       }
     }

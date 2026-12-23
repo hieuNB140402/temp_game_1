@@ -47,7 +47,7 @@ Các mục chặn phát hành:
 
 | Mục | Trạng thái | Ghi chú | Ai làm |
 |---|---|---|---|
-| Thay hết asset tạm | CHƯA | 48 âm thanh của samurai là âm tổng hợp tạm. App icon đang là sprite trang bị `eq_crimson_reaper.png`, các ô launcher icon trong preset để trống. Splash là logo Godot mặc định. | Bạn (âm thanh) / Claude |
+| Thay hết asset tạm | CHƯA | 48 âm thanh của samurai là âm tổng hợp tạm. App icon là `app_icon.png` (và bản 192), các ô launcher icon trong preset để trống. Splash là logo Godot mặc định. | Bạn (âm thanh) / Claude |
 | Credit trong game | CHƯA | Font (giấy phép OFL) và pixelfx (MIT) mới ghi trong README và `CREDITS.txt`; file `.txt` không được đóng vào APK. Cần một màn Credits trong game. | Claude |
 | Soát chữ hiển thị | CẦN KIỂM | UI tiếng Anh, tên chiêu tiếng Việt. Chuỗi đang viết thẳng trong code, chưa sẵn sàng để dịch. | Bạn / Claude |
 | Mix âm thanh | CHƯA | Chờ âm thanh thật. | Bạn |

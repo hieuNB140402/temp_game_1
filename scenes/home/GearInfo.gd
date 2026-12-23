@@ -5,6 +5,8 @@ extends RefCounted
 
 const SLOTS: Array[String] = ["WEAPON", "ARMOR", "RING", "TALISMAN"]
 const SLOT_ICONS: Dictionary = {"WEAPON": "sword", "ARMOR": "armor", "RING": "ring", "TALISMAN": "talisman"}
+## A slot's name on screen: the RING slot holds rings, necklaces and bracelets.
+const SLOT_LABELS: Dictionary = {"RING": "ACCESSORY"}
 ## The gear ranks R, SR, S, SS, SSS (white, blue, orange, gold, red): the rank belongs to the item (RankStyle holds the colours).
 const RANK_COL: Dictionary = RankStyle.GEAR
 const STAT_ORDER: Array[String] = ["attack", "maxHp", "defense", "critRate", "critDamage"]
@@ -33,6 +35,15 @@ static func slot_of(item: Dictionary) -> String:
 	return str(template(item).get("slot", ""))
 
 
+static func slot_label(slot: String) -> String:
+	return str(SLOT_LABELS.get(slot, slot))
+
+
+## An item's picture (one per kind, the same in every rank).
+static func icon_path(item: Dictionary) -> String:
+	return "res://assets/sprites/items/eq_%s.png" % str(template(item).get("kind", ""))
+
+
 static func hero_name(hero_id: String) -> String:
 	return Loc.t(str((_n("DataManager").call("get_hero", hero_id) as Dictionary).get("name", hero_id)))
 
@@ -52,7 +63,7 @@ static func rank_index(item: Dictionary) -> int:
 	return RankStyle.gear_index(rank(item))
 
 
-## The template id three copies of `template_id` merge into ("" for an SSS item).
+## The same kind of item one rank up ("" for an SSS item).
 static func merges_into(template_id: String) -> String:
 	return str(_n("InventoryManager").call("merge_target", template_id))
 
@@ -134,21 +145,22 @@ static func popup_host(from: Node) -> Node:
 	return scene if scene != null else from.get_tree().root
 
 
-## Groups of 3 or more copies of one item that can still be merged up: {key, templateId, rank, next (the template id it becomes),
-## items}, the copies of a group ordered as they are spent (not worn first, then the lowest level), the groups by rank down.
+## Groups of 3 or more items of one slot and rank that can still be merged up: {key "SLOT|RANK", slot, rank, items}, the items of a group
+## ordered as they are offered (not worn first, then the lowest level), the groups by rank down, then by slot.
 static func merge_groups() -> Array[Dictionary]:
 	var worn: Dictionary = worn_by()
-	var by_tmpl: Dictionary = {}
+	var by_key: Dictionary = {}
 	for item: Dictionary in _n("InventoryManager").call("get_inventory"):
-		var tid: String = str(item["templateId"])
-		if merges_into(tid).is_empty():
+		var t: Dictionary = template(item)
+		if str(t.get("mergesInto", "")).is_empty():
 			continue
-		if not by_tmpl.has(tid):
-			by_tmpl[tid] = []
-		(by_tmpl[tid] as Array).append(item)
+		var key: String = "%s|%s" % [t["slot"], t["rank"]]
+		if not by_key.has(key):
+			by_key[key] = []
+		(by_key[key] as Array).append(item)
 	var out: Array[Dictionary] = []
-	for tid: String in by_tmpl:
-		var list: Array = by_tmpl[tid]
+	for key: String in by_key:
+		var list: Array = by_key[key]
 		if list.size() < 3:
 			continue
 		list.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
@@ -159,11 +171,11 @@ static func merge_groups() -> Array[Dictionary]:
 			if int(a["level"]) != int(b["level"]):
 				return int(a["level"]) < int(b["level"])
 			return str(a["instanceId"]) < str(b["instanceId"]))
-		out.append({"key": tid, "templateId": tid, "rank": rank(list[0] as Dictionary), "next": merges_into(tid), "items": list})
+		out.append({"key": key, "slot": key.get_slice("|", 0), "rank": key.get_slice("|", 1), "items": list})
 	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
 		var ra: int = RankStyle.gear_index(str(a["rank"]))
 		var rb: int = RankStyle.gear_index(str(b["rank"]))
 		if ra != rb:
 			return ra > rb
-		return str(a["templateId"]) < str(b["templateId"]))
+		return SLOTS.find(str(a["slot"])) < SLOTS.find(str(b["slot"])))
 	return out

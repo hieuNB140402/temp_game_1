@@ -6,11 +6,11 @@ extends Control
 signal tab_pressed(tab_name: String)
 
 const TABS: Array[Dictionary] = [
-	{"id": "SHOP", "icon": "shop", "text": "SHOP"},
-	{"id": "HERO", "icon": "helmet", "text": "HERO"},
-	{"id": "HOME", "icon": "torii", "text": "HOME"},
-	{"id": "MODES", "icon": "swords", "text": "MODES"},
-	{"id": "TALENTS", "icon": "star", "text": "TALENTS"},
+	{"id": "SHOP", "icon": "nav_shop", "text": "SHOP"},
+	{"id": "HERO", "icon": "nav_hero", "text": "HERO"},
+	{"id": "HOME", "icon": "nav_home", "text": "HOME"},
+	{"id": "MODES", "icon": "nav_modes", "text": "MODES"},
+	{"id": "TALENTS", "icon": "nav_talents", "text": "TALENTS"},
 ]
 
 var _buttons: Dictionary = {}
@@ -33,8 +33,8 @@ func _ready() -> void:
 		b.name = "%sBtn" % str(tab["text"]).capitalize()
 		b.icon_name = str(tab["icon"])
 		b.caption = str(tab["text"])
-		b.icon_px = 84
-		b.font_size = 24
+		b.icon_px = 114
+		b.font_size = 20
 		b.frame_name = "slate"
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.size_flags_vertical = Control.SIZE_EXPAND_FILL
