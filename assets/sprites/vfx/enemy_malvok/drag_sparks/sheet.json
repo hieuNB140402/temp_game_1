@@ -1,0 +1,256 @@
+{
+ "frames": [
+  {
+   "filename": "drag_sparks 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 90,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "drag_sparks 1",
+   "frame": {
+    "x": 90,
+    "y": 0,
+    "w": 90,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "drag_sparks 2",
+   "frame": {
+    "x": 180,
+    "y": 0,
+    "w": 90,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "drag_sparks 3",
+   "frame": {
+    "x": 270,
+    "y": 0,
+    "w": 90,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "drag_sparks 4",
+   "frame": {
+    "x": 360,
+    "y": 0,
+    "w": 90,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "drag_sparks 5",
+   "frame": {
+    "x": 450,
+    "y": 0,
+    "w": 90,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "drag_sparks 6",
+   "frame": {
+    "x": 540,
+    "y": 0,
+    "w": 90,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "drag_sparks 7",
+   "frame": {
+    "x": 630,
+    "y": 0,
+    "w": 90,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "drag_sparks 8",
+   "frame": {
+    "x": 720,
+    "y": 0,
+    "w": 90,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "drag_sparks 9",
+   "frame": {
+    "x": 810,
+    "y": 0,
+    "w": 90,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "drag_sparks 10",
+   "frame": {
+    "x": 900,
+    "y": 0,
+    "w": 90,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "drag_sparks 11",
+   "frame": {
+    "x": 990,
+    "y": 0,
+    "w": 90,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "drag_sparks 12",
+   "frame": {
+    "x": 1080,
+    "y": 0,
+    "w": 90,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "drag_sparks 13",
+   "frame": {
+    "x": 1170,
+    "y": 0,
+    "w": 90,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "drag_sparks 14",
+   "frame": {
+    "x": 1260,
+    "y": 0,
+    "w": 90,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "drag_sparks 15",
+   "frame": {
+    "x": 1350,
+    "y": 0,
+    "w": 90,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "drag_sparks 16",
+   "frame": {
+    "x": 1440,
+    "y": 0,
+    "w": 90,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "drag_sparks 17",
+   "frame": {
+    "x": 1530,
+    "y": 0,
+    "w": 90,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "drag_sparks 18",
+   "frame": {
+    "x": 1620,
+    "y": 0,
+    "w": 90,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "drag_sparks 19",
+   "frame": {
+    "x": 1710,
+    "y": 0,
+    "w": 90,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "drag_sparks 20",
+   "frame": {
+    "x": 1800,
+    "y": 0,
+    "w": 90,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "drag_sparks 21",
+   "frame": {
+    "x": 1890,
+    "y": 0,
+    "w": 90,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "drag_sparks 22",
+   "frame": {
+    "x": 1980,
+    "y": 0,
+    "w": 90,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "drag_sparks 23",
+   "frame": {
+    "x": 2070,
+    "y": 0,
+    "w": 90,
+    "h": 50
+   },
+   "duration": 17
+  }
+ ],
+ "meta": {
+  "image": "sheet.png",
+  "size": {
+   "w": 2160,
+   "h": 50
+  },
+  "loop": true,
+  "pivot": [
+   12,
+   44
+  ]
+ }
+}

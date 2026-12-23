@@ -10,7 +10,7 @@
         ]
       },
       "priority": 2,
-      "moment": "Trọng Trảm: cúi gồng, vác đao ra sau đầu",
+      "moment": "Trọng Trảm: hạ người, bắt đầu kéo lê đao",
       "length": "0.9 s",
       "feel": "gầm gừ trầm trong họng, giáp xương kẽo kẹt",
       "volumeDb": -5.0,
@@ -24,6 +24,9 @@
         ],
         "atk_cleave_chain": [
           650
+        ],
+        "atk_ripper_3": [
+          400
         ]
       },
       "priority": 1,
@@ -41,10 +44,13 @@
         ],
         "atk_cleave_chain": [
           1000
+        ],
+        "atk_ripper_3": [
+          750
         ]
       },
       "priority": 1,
-      "moment": "Đao cắm xuống đất (trúng hay né đều có)",
+      "moment": "Đao cắm xuống đất (trúng hay né đều có), cả nhát 3 của Liên Kích",
       "length": "0.9 s",
       "feel": "nổ trầm, đá vỡ vụn, kim loại ngân",
       "volumeDb": -7.0,
@@ -68,11 +74,11 @@
       "id": "claw_snarl",
       "clips": {
         "atk_claw": [
-          40
+          700
         ]
       },
       "priority": 2,
-      "moment": "Cào Nhanh: nhe nanh trước khi vung",
+      "moment": "Cào Nhanh: nhe nanh khi giơ vuốt",
       "length": "0.35 s",
       "feel": "khịt gầm ngắn",
       "volumeDb": -7.0,
@@ -82,10 +88,10 @@
       "id": "claw_rake",
       "clips": {
         "atk_claw": [
-          400
+          1140
         ],
         "atk_ripper_1": [
-          450
+          1400
         ]
       },
       "priority": 1,
@@ -126,15 +132,12 @@
     {
       "id": "tail_swish",
       "clips": {
-        "atk_ripper_3": [
-          560
-        ],
         "atk_tailwhip": [
-          220
+          380
         ]
       },
       "priority": 1,
-      "moment": "Đuôi quét (Liên Kích nhát 3, Quất Đuôi)",
+      "moment": "Quất Đuôi: đuôi quét",
       "length": "0.35 s",
       "feel": "gió quét thấp, dày",
       "volumeDb": -2.0,
@@ -143,11 +146,8 @@
     {
       "id": "tail_crack",
       "clips": {
-        "atk_ripper_3": [
-          750
-        ],
         "atk_tailwhip": [
-          400
+          560
         ]
       },
       "priority": 1,
@@ -192,7 +192,7 @@
       "id": "dash_rush",
       "clips": {
         "atk_dash": [
-          760
+          860
         ],
         "atk_dash_feint": [
           1160
@@ -209,7 +209,7 @@
       "id": "dash_thrust",
       "clips": {
         "atk_dash": [
-          1100
+          1200
         ],
         "atk_dash_feint": [
           1500
@@ -230,7 +230,7 @@
         ]
       },
       "priority": 2,
-      "moment": "Húc Sừng: cúi đầu lấy đà",
+      "moment": "Húc Sừng: cúi đầu, cào chân lấy đà",
       "length": "0.35 s",
       "feel": "hừ mũi mạnh",
       "volumeDb": -5.0,
@@ -240,7 +240,7 @@
       "id": "horn_gore",
       "clips": {
         "atk_horn": [
-          500
+          1500
         ]
       },
       "priority": 1,
@@ -268,7 +268,7 @@
       "id": "roar_howl",
       "clips": {
         "atk_roar": [
-          380
+          1130
         ]
       },
       "priority": 1,
@@ -282,7 +282,7 @@
       "id": "roar_wave",
       "clips": {
         "atk_roar": [
-          980
+          1380
         ]
       },
       "priority": 2,
@@ -338,7 +338,7 @@
       "id": "death_ash",
       "clips": {
         "defeated": [
-          1850
+          2050
         ]
       },
       "priority": 2,

@@ -12,12 +12,13 @@ extends Node
 ## "dive" (a flyer, the Skullbeak): it glides to "diveFrom" px from the hero, hangs there DIVE_HANG_SEC, then plunges to "reach" in the last "diveMs"
 ## and arrives with the blow (the clip falls with the same quadratic ease over the same time, so the path is a straight line).
 ## "march": he runs in on his own feet (the Gargoyle): the clip plants the feet, "march" [[s from the impact (negative), share of the way], ...] carries the body.
+## With "early" (Malvok's heavy steps) the walk may begin as soon as the wind-up does, before the cue.
 ## A hit's own "approach" / "reach" / "push" override the attack's (Veyrath's gusts stay put, his dive dashes in).
 ## Frenzy (enemy "frenzy": {phase}): from that phase on, the rig's smears burn blood red (EnemyRigFx.frenzy).
 ## hit "fx": [{"id", "at", "t", "dx", "dy", "rot", "flip", "px", "additive", "speed"}]: pixel sheets (FxFlip; an enemy's own are full res:// folders)
 ## played `t` s from the hit's impact (negative: before it) whatever the defence, at "hero_chest" (default), "hero_ground" or a rig point.
 ## An entry with "flare": colour (and "size") is a cross glint there instead (VfxKit.flare: a blade catching the light); "shake": [px, s] shakes the screen
-## (with "stop": s, a hit-stop as well: Vaelor's Trảm Trọng Lực). A projectile (the Kobold Mage's fireballs): "to" (a place as "at") + "travel" (s)
+## (with "stop": s, a hit-stop as well: Vaelor's Trảm Trọng Lực); "ghosts": n leaves n dark after-images behind him. A projectile (the Kobold Mage's fireballs): "to" (a place as "at") + "travel" (s)
 ## carries the sheet there, "aim" turns it along its flight (the sheet drawn flying left), "loop" + "life" (s) keep a looping sheet that long.
 
 const DASH_SEC: float = 0.16
@@ -65,7 +66,22 @@ func begin() -> bool:
 		if wave > 0.0:   # a roar's shockwave leaves the mouth `waveMs` before the blow and reaches the hero as it lands
 			var t_imp: float = (hold + float(hit.get("impactTimeMs", 0))) / 1000.0
 			get_tree().create_timer(maxf(0.01, t_imp - wave)).timeout.connect(_wave.bind(_serial, i, str(hit.get("waveFrom", "mouth")), wave))
+	var first: Dictionary = hits[0] as Dictionary if not hits.is_empty() else {}
+	if any and bool(first.get("early", false)):   # the walk starts with the wind-up, not at the cue
+		var actor: UnitActor = hud.enemy_actor
+		var tw: Tween = actor.create_tween()
+		actor.adopt_action_tween(tw)
+		_march(tw, actor, first, hud.hero_actor.position.x + float(first.get("reach", atk.get("reach", rv.rig.meta.get("reach", 145.0)))), (hold + float(first.get("impactTimeMs", 0))) / 1000.0)
 	return any
+
+
+func _march(tw: Tween, actor: UnitActor, hit: Dictionary, target: float, tti: float) -> void:
+	var from: float = actor.position.x
+	var clock: float = -tti
+	for v: Variant in hit.get("march", []):
+		var at: float = float((v as Array)[0]) / float(hud.fsm.active_attack.get("speed", 1.0))
+		tw.tween_property(actor, "position:x", lerpf(from, target, float((v as Array)[1])), maxf(0.001, at - clock))
+		clock = maxf(clock, at)
 
 
 func _wave(serial: int, idx: int, from: String, sec: float) -> void:
@@ -86,6 +102,7 @@ func _fx(serial: int, idx: int, d: Dictionary) -> void:
 	pos += Vector2(float(d.get("dx", 0.0)), float(d.get("dy", 0.0)))
 	if d.has("shake"): EnemyFxKit.shake(hud, float((d["shake"] as Array)[0]), float((d["shake"] as Array)[1]), float(d.get("stop", 0.0)))   # "stop": a hit-stop (s)
 	if d.has("flare"): VfxKit.flare(hud.enemy_actor.get_parent(), pos, HudCues.FOG if hud.fsm.mech.blind < 1.0 else Color(str(d["flare"])), float(d.get("size", 80.0)), 0.35, deg_to_rad(float(d.get("rot", 20.0))))
+	if d.has("ghosts"): hud.enemy_actor.spawn_afterimage_trail(int(d["ghosts"]), 0.03, Color(0.55, 0.16, 0.14, 0.6))
 	if not d.has("id"): return
 	var opts: Dictionary = {"px": float(d.get("px", 3.3)), "rot": float(d.get("rot", 0.0)), "flip_x": bool(d.get("flip", false)), "additive": bool(d.get("additive", false)), "z": 34, "speed": float(d.get("speed", 1.0))}
 	if d.has("to"):   # a projectile: from `at` to `to` in `travel` s
@@ -118,7 +135,7 @@ func approach(sec: float, tti: float) -> void:
 	var atk: Dictionary = hud.fsm.active_attack
 	var hit: Dictionary = _hit(atk)
 	var mode: String = str(hit.get("approach", atk.get("approach", "walk")))
-	if mode == "none": return
+	if mode == "none" or bool(hit.get("early", false)): return
 	if actor.rig_view() == null or (mode == "walk" and not _has_clips(atk)):
 		actor.play_telegraph_approach(hud.hero_actor.position.x, sec)
 		return
@@ -130,12 +147,7 @@ func approach(sec: float, tti: float) -> void:
 		tw.tween_property(actor, "position:x", target, clampf(sec, 0.08, 1.2)).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
 		return
 	if mode == "march":
-		var from: float = actor.position.x
-		var clock: float = -tti
-		for v: Variant in hit.get("march", []):
-			var at: float = float((v as Array)[0]) / float(atk.get("speed", 1.0))
-			tw.tween_property(actor, "position:x", lerpf(from, target, float((v as Array)[1])), maxf(0.001, at - clock))
-			clock = maxf(clock, at)
+		_march(tw, actor, hit, target, tti)
 		return
 	if mode == "dive":
 		var plunge: float = float(hit.get("diveMs", 180)) / 1000.0

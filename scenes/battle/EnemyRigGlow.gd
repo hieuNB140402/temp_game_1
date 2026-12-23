@@ -10,11 +10,12 @@ const HOT_TINT: Color = Color(2.2, 1.05, 0.5)   # >1 brightens the bone and the 
 var on: bool = false:
 	set(v):
 		on = v
-		for e: CPUParticles2D in _streams:
-			e.emitting = v
-		if not v:
-			for s: Sprite2D in _sprites:
-				s.modulate = Color(1, 1, 1, s.modulate.a)
+		_refresh()
+var lit: bool = false:   # a clip lights them for a while (its fx "spines": the howl), braced or not
+	set(v):
+		if v == lit: return
+		lit = v
+		_refresh()
 var _sprites: Array[Sprite2D] = []
 var _tips: Array[Array] = []   # [joint, offset in joint space]
 var _streams: Array[CPUParticles2D] = []
@@ -52,11 +53,19 @@ func _tip(i: int) -> Vector2:
 func _process(delta: float) -> void:
 	for i: int in range(_tips.size()):
 		_streams[i].global_position = _tip(i)
-	if not on: return
+	if not (on or lit): return
 	_t += delta
 	var c: Color = Color.WHITE.lerp(HOT_TINT, 0.6 + 0.4 * sin(_t * 5.5))
 	for s: Sprite2D in _sprites:
 		s.modulate = Color(c.r, c.g, c.b, s.modulate.a)
+
+
+func _refresh() -> void:
+	for e: CPUParticles2D in _streams:
+		e.emitting = on or lit
+	if on or lit: return
+	for s: Sprite2D in _sprites:
+		s.modulate = Color(1, 1, 1, s.modulate.a)
 
 
 ## A leap skill landed on the braced spines: sparks spray off every tip and the glow flares white for a beat.

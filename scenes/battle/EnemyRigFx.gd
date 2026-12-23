@@ -210,6 +210,7 @@ func apply(p: Dictionary) -> void:
 	bursts.apply(p)
 	if rim != null: rim.apply(p)
 	if loops != null: loops.apply(p)
+	if glow != null: glow.lit = float(p.get("spines", 0.0)) > 0.5
 	var eyes: float = maxf(float(p.get("eyes", 0.0)), 0.6 if frenzy else 0.0)
 	if not is_equal_approx(eyes, _eyes.amount):
 		_eyes.amount = eyes

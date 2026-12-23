@@ -150,6 +150,7 @@ def solve_pose(rig: Rig, pose: dict, warn: str = "") -> dict:
         loc[part] = [0.0, 0.0, r]
     for part, r in zip(TAIL, pose.get("tail", (0, 0, 0))):
         loc[part] = [0.0, 0.0, r]
+    for h in ("tail_root", "gap_torso", "gap_pelvis"): loc[h] = [0.0, 0.0, 0.0, float(pose.get("troot" if h == "tail_root" else "gap", 0.0))]   # the full tail base of the kneel (malvok_clean.py)
     root = pose.get("root", (0, 0))
     # legs: ankles planted at rest + offset, feet keep their world angle (+ ffr / bfr); "bk" puts the back knee on a point instead
     # (a kneel: the thigh points at bk, the shin lies at world angle bka, the foot at bfr)
@@ -238,7 +239,7 @@ def clip(rig: Rig, name: str, keys, duration: float, loop=False, waves=None, ext
                 ground_check(rig, _lerp_loc(solved[-1][1], loc, u), f"{name}@{solved[-1][0]}~{t}")
         solved.append((t, loc, ease, pose.get("fx", {})))
     tracks = []
-    parts = [""] + list(rig.parts)
+    parts = [""] + list(rig.parts) + ["gap_torso", "gap_pelvis"]
     for part in parts:
         seq = []
         prev = None
@@ -248,7 +249,7 @@ def clip(rig: Rig, name: str, keys, duration: float, loop=False, waves=None, ext
             prev = r
             sx = v[3] if len(v) > 3 else 1
             seq.append([round(t, 3), round(v[0], 2), round(v[1], 2), round(r, 2), round(sx, 3), 1, ease])
-        if any(abs(s[1]) > 0.01 or abs(s[2]) > 0.01 or abs(s[3]) > 0.01 or abs(s[4] - 1) > 0.001 for s in seq):
+        if any(abs(s[1]) > 0.01 or abs(s[2]) > 0.01 or abs(s[3]) > 0.01 or abs(s[4] - 1) > 0.001 for s in seq) or (part in ("tail_root", "gap_torso", "gap_pelvis") and any(q[4] > 0 for q in seq)):
             tracks.append({"part": part, "keys": seq})
     for w in (waves or []):
         tracks.append(w)
@@ -346,18 +347,14 @@ def build(parts: dict, grid: int, tip=(0.0, 0.0), sizes=None, k: float = 1.0) ->
                                        (0.40, rest, "s")], 0.4)
     anims["parry_dodge"] = anims["hurt"]
 
-    # Death: reel back, drop to one knee (back knee to the ground), let the cleaver go so it sticks slanted in the ground, slump the head,
-    # the cape falls over the shoulders, then he crumbles into black smoke.
-    reel = {"pel": (12, -4, -6), "tor": -18, "head": -22, "jaw": -22, "fw": (12, -10), "bw": 20, "ab": (-20, -10, 0), "cape": 14, "tail": (-16, -8, -6),
-            "fx": {"eyes": 1.0}}
-    kneel = {"pel": (6, 60, 2), "tor": 8, "head": 10, "jaw": -12, "tip": (196, 606), "bw": -37, "ab": (12, 10, 4), "cape": 10, "loin": 28,
-             "ff": (-26, 0), "bk": (384, 584), "bka": -10, "bfr": -125, "tail": (-34, -14, -10), "fx": {"eyes": 0.8}}
-    slump = {"pel": (6, 64, 4), "tor": 18, "head": 34, "jaw": -4, "fw": (-2, -8), "bw": -30, "ab": (28, 20, 10), "cape": 22, "loin": 30,
-             "ff": (-26, 0), "bk": (384, 585), "bka": -10, "bfr": -126, "tail": (-30, -10, -6), "fx": {"eyes": 0.0}}
-    anims["defeated"] = death_clip(rig, reel, kneel, slump)
+    import malvok_states   # hurt, the Break states (stagger, stunned, hurt_stunned, recover) and the death
+    anims.update(malvok_states.states(rig, clip, death_clip))
     import malvok_moves   # the other attacks (claw, combo, dash, horn and stomp, tail whip, roar)
     anims.update(malvok_moves.moves(rig, clip, {"heave": heave, "high": high, "creep": creep, "dip": dip, "over": over, "hit": hit,
                                                 "sink": sink, "jerk": jerk, "yank": yank, "settle": settle}))
+    import malvok_attacks   # the reworked ones, over the old
+    anims.update(malvok_attacks.build(rig, {"heave": heave, "high": high, "creep": creep, "dip": dip, "over": over, "hit": hit, "sink": sink, "jerk": jerk,
+                                            "yank": yank, "settle": settle}))
     return anims
 
 
@@ -395,32 +392,35 @@ def sample_tracks(a: dict, t: float) -> dict:
     return out
 
 
-def death_clip(rig: Rig, reel: dict, kneel: dict, slump: dict) -> dict:
-    """The cleaver plants itself in the ground when he kneels; from then on its local transform counters the hand so it stays put."""
-    drop = dict(kneel, pel=(8, 36, -2), tor=-4, head=-6, bk=(392, 556), bka=-34, bfr=-50, loin=10, tip=None, fx={"eyes": 0.9})
-    drop.pop("tip"); drop["fw"] = (10, -4)
-    keys = [(0.0, {}), (0.18, reel, "o"), (0.30, dict(reel, bf=(14, -34)), "s"), (0.42, drop, "i"), (0.62, kneel, "i"), (0.74, dict(kneel, pel=(6, 56, 2)), "o"), (1.30, slump, "s"),
-            (1.90, dict(slump, fx={"smoke": 1.0, "fade": 0.0}), "s"), (2.60, dict(slump, fx={"smoke": 1.0, "fade": 1.0}), "l"),
-            (2.80, dict(slump, fx={"smoke": 0.0, "fade": 1.0}), "l")]
-    a = clip(rig, "defeated", keys, 2.8)
-    t_release = 0.74
+def death_clip(rig: Rig, reel: dict, totter: dict, drop: dict, sink: dict) -> dict:
+    """Down on the knee, one try to rise on the planted cleaver, then the arm gives. From the moment he lets go the cleaver's local
+    transform counters the hand, so it stays stuck in the floor."""
+    dur, t_release = 3.1, 1.42
+    kneel = dict(sink, pel=(9, 60, 1), tor=4, head=8, jaw=-14, fx={"eyes": 0.8})
+    strain = dict(kneel, pel=(7, 50, -2), tor=-6, head=-14, jaw=-34, cape=-8, sp=-8, ab=(-24, -14, -6), fx={"eyes": 1.0})
+    tremble = dict(strain, pel=(8, 48, -2), tor=-8, head=-17, jaw=-38)
+    fail = dict(kneel, pel=(9, 63, 3), tor=9, head=13, jaw=-6, ab=(30, 22, 12), cape=22, loin=30, fx={"eyes": 0.3})
+    slump = {"pel": (8, 65, 4), "tor": 11, "head": 20, "jaw": -10, "fw": (4, 6), "bw": -30, "ab": (34, 22, 12), "cape": 26, "loin": 30, "ff": (-26, 0),
+             "bk": (386, 568), "bka": -8, "bfr": -126, "tail": (-29, 2, 2), "troot": 1.0, "gap": 1.0, "sp": 10, "fx": {"eyes": 0.0}}
+    keys = [(0.0, {}), (0.09, reel, "o"), (0.24, dict(reel, pel=(26, -2, -10)), "l"), (0.42, totter, "s"), (0.54, drop, "i"), (0.62, sink, "l"),
+            (0.80, kneel, "s"), (1.02, strain, "s"), (1.10, tremble, "s"), (1.18, strain, "s"), (1.26, tremble, "s"), (t_release, fail, "i"),
+            (1.72, slump, "o"), (2.05, dict(slump, fx={"smoke": 1.0, "fade": 0.0}), "s"), (2.85, dict(slump, fx={"smoke": 1.0, "fade": 1.0}), "l"),
+            (dur, dict(slump, fx={"smoke": 0.0, "fade": 1.0}), "l")]
+    a = clip(rig, "defeated", keys, dur)
+
     def world_at(t):
         loc = sample_tracks(a, t)
-        root = tuple(loc.get("", [0, 0, 0])[:2])
-        return rig.fk(loc, root)
-    gpos, gang = world_at(t_release)["cleaver"]
+        return loc, rig.fk(loc, tuple(loc.get("", [0, 0, 0])[:2]))
+    gpos, gang = world_at(t_release)[1]["cleaver"]
     cl_keys = [[0.0, 0, 0, 0, 1, 1, "s"], [t_release, 0, 0, 0, 1, 1, "s"]]
     prev = 0.0
-    for i in range(1, int((2.8 - t_release) * 60) + 1):
+    for i in range(1, int((dur - t_release) * 60) + 1):
         t = round(t_release + i / 60.0, 4)
         loc = sample_tracks(a, t)
         loc["cleaver"] = [0.0, 0.0, 0.0]
-        ww = rig.fk(loc, tuple(loc.get("", [0, 0, 0])[:2]))
-        hp, ha = ww["claw_front"]
-        rel = _rot(_sub(gpos, hp), -ha)
-        off = _sub(rel, rig.off["cleaver"])
-        r = _unwrap(prev, gang - ha)
-        prev = r
-        cl_keys.append([t, round(off[0], 2), round(off[1], 2), round(r, 2), 1, 1, "l"])
+        hp, ha = rig.fk(loc, tuple(loc.get("", [0, 0, 0])[:2]))["claw_front"]
+        off = _sub(_rot(_sub(gpos, hp), -ha), rig.off["cleaver"])
+        prev = _unwrap(prev, gang - ha)
+        cl_keys.append([t, round(off[0], 2), round(off[1], 2), round(prev, 2), 1, 1, "l"])
     a["tracks"] = [tr for tr in a["tracks"] if tr["part"] != "cleaver"] + [{"part": "cleaver", "keys": cl_keys}]
     return a

@@ -1,0 +1,336 @@
+{
+ "frames": [
+  {
+   "filename": "rush_wake 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 150,
+    "h": 38
+   },
+   "duration": 17
+  },
+  {
+   "filename": "rush_wake 1",
+   "frame": {
+    "x": 150,
+    "y": 0,
+    "w": 150,
+    "h": 38
+   },
+   "duration": 17
+  },
+  {
+   "filename": "rush_wake 2",
+   "frame": {
+    "x": 300,
+    "y": 0,
+    "w": 150,
+    "h": 38
+   },
+   "duration": 17
+  },
+  {
+   "filename": "rush_wake 3",
+   "frame": {
+    "x": 450,
+    "y": 0,
+    "w": 150,
+    "h": 38
+   },
+   "duration": 17
+  },
+  {
+   "filename": "rush_wake 4",
+   "frame": {
+    "x": 600,
+    "y": 0,
+    "w": 150,
+    "h": 38
+   },
+   "duration": 17
+  },
+  {
+   "filename": "rush_wake 5",
+   "frame": {
+    "x": 750,
+    "y": 0,
+    "w": 150,
+    "h": 38
+   },
+   "duration": 17
+  },
+  {
+   "filename": "rush_wake 6",
+   "frame": {
+    "x": 900,
+    "y": 0,
+    "w": 150,
+    "h": 38
+   },
+   "duration": 17
+  },
+  {
+   "filename": "rush_wake 7",
+   "frame": {
+    "x": 1050,
+    "y": 0,
+    "w": 150,
+    "h": 38
+   },
+   "duration": 17
+  },
+  {
+   "filename": "rush_wake 8",
+   "frame": {
+    "x": 1200,
+    "y": 0,
+    "w": 150,
+    "h": 38
+   },
+   "duration": 17
+  },
+  {
+   "filename": "rush_wake 9",
+   "frame": {
+    "x": 1350,
+    "y": 0,
+    "w": 150,
+    "h": 38
+   },
+   "duration": 17
+  },
+  {
+   "filename": "rush_wake 10",
+   "frame": {
+    "x": 1500,
+    "y": 0,
+    "w": 150,
+    "h": 38
+   },
+   "duration": 17
+  },
+  {
+   "filename": "rush_wake 11",
+   "frame": {
+    "x": 1650,
+    "y": 0,
+    "w": 150,
+    "h": 38
+   },
+   "duration": 17
+  },
+  {
+   "filename": "rush_wake 12",
+   "frame": {
+    "x": 1800,
+    "y": 0,
+    "w": 150,
+    "h": 38
+   },
+   "duration": 17
+  },
+  {
+   "filename": "rush_wake 13",
+   "frame": {
+    "x": 1950,
+    "y": 0,
+    "w": 150,
+    "h": 38
+   },
+   "duration": 17
+  },
+  {
+   "filename": "rush_wake 14",
+   "frame": {
+    "x": 2100,
+    "y": 0,
+    "w": 150,
+    "h": 38
+   },
+   "duration": 17
+  },
+  {
+   "filename": "rush_wake 15",
+   "frame": {
+    "x": 2250,
+    "y": 0,
+    "w": 150,
+    "h": 38
+   },
+   "duration": 17
+  },
+  {
+   "filename": "rush_wake 16",
+   "frame": {
+    "x": 2400,
+    "y": 0,
+    "w": 150,
+    "h": 38
+   },
+   "duration": 17
+  },
+  {
+   "filename": "rush_wake 17",
+   "frame": {
+    "x": 2550,
+    "y": 0,
+    "w": 150,
+    "h": 38
+   },
+   "duration": 17
+  },
+  {
+   "filename": "rush_wake 18",
+   "frame": {
+    "x": 2700,
+    "y": 0,
+    "w": 150,
+    "h": 38
+   },
+   "duration": 17
+  },
+  {
+   "filename": "rush_wake 19",
+   "frame": {
+    "x": 2850,
+    "y": 0,
+    "w": 150,
+    "h": 38
+   },
+   "duration": 17
+  },
+  {
+   "filename": "rush_wake 20",
+   "frame": {
+    "x": 3000,
+    "y": 0,
+    "w": 150,
+    "h": 38
+   },
+   "duration": 17
+  },
+  {
+   "filename": "rush_wake 21",
+   "frame": {
+    "x": 3150,
+    "y": 0,
+    "w": 150,
+    "h": 38
+   },
+   "duration": 17
+  },
+  {
+   "filename": "rush_wake 22",
+   "frame": {
+    "x": 3300,
+    "y": 0,
+    "w": 150,
+    "h": 38
+   },
+   "duration": 17
+  },
+  {
+   "filename": "rush_wake 23",
+   "frame": {
+    "x": 3450,
+    "y": 0,
+    "w": 150,
+    "h": 38
+   },
+   "duration": 17
+  },
+  {
+   "filename": "rush_wake 24",
+   "frame": {
+    "x": 3600,
+    "y": 0,
+    "w": 150,
+    "h": 38
+   },
+   "duration": 17
+  },
+  {
+   "filename": "rush_wake 25",
+   "frame": {
+    "x": 3750,
+    "y": 0,
+    "w": 150,
+    "h": 38
+   },
+   "duration": 17
+  },
+  {
+   "filename": "rush_wake 26",
+   "frame": {
+    "x": 3900,
+    "y": 0,
+    "w": 150,
+    "h": 38
+   },
+   "duration": 17
+  },
+  {
+   "filename": "rush_wake 27",
+   "frame": {
+    "x": 4050,
+    "y": 0,
+    "w": 150,
+    "h": 38
+   },
+   "duration": 17
+  },
+  {
+   "filename": "rush_wake 28",
+   "frame": {
+    "x": 4200,
+    "y": 0,
+    "w": 150,
+    "h": 38
+   },
+   "duration": 17
+  },
+  {
+   "filename": "rush_wake 29",
+   "frame": {
+    "x": 4350,
+    "y": 0,
+    "w": 150,
+    "h": 38
+   },
+   "duration": 17
+  },
+  {
+   "filename": "rush_wake 30",
+   "frame": {
+    "x": 4500,
+    "y": 0,
+    "w": 150,
+    "h": 38
+   },
+   "duration": 17
+  },
+  {
+   "filename": "rush_wake 31",
+   "frame": {
+    "x": 4650,
+    "y": 0,
+    "w": 150,
+    "h": 38
+   },
+   "duration": 17
+  }
+ ],
+ "meta": {
+  "image": "sheet.png",
+  "size": {
+   "w": 4800,
+   "h": 38
+  },
+  "loop": false,
+  "pivot": [
+   30.0,
+   33.0
+  ]
+ }
+}

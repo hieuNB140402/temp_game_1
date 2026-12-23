@@ -175,6 +175,10 @@ def main() -> None:
         parent = NAMES.get(tr[name]["parent"], "") if tr[name]["parent"] else ""
         parts.append({"name": rn, "texture": f"{rn}.png", "z": tr[name]["z"], "parent": parent, "pivot": list(pivot), "origin": list(origin)})
         rest.alpha_composite(tex, origin)
+    import malvok_clean
+    parts = malvok_clean.clean(OUT, parts, G, SIZE)
+    Image.new("RGBA", (1, 1), (0, 0, 0, 0)).save(OUT / "_empty.png")
+    parts.append({"name": "ground", "texture": "_empty.png", "z": 0, "parent": "", "pivot": list(ANCHOR), "origin": list(ANCHOR)})   # never moves: ground effects sit on it
     rig = {"size": SIZE, "scale": 1, "display": round(DISPLAY, 4), "filter": "linear", "offset": [-ANCHOR[0], -ANCHOR[1]], "ground": [ANCHOR[0], ANCHOR[1]], "grid": G, "parts": parts}
     cl = sk.load_cleaver(W)
     tip = [round((cl["tip"][0] - cl["grip"][0]) * S_RIG, 2), round((cl["tip"][1] - cl["grip"][1]) * S_RIG, 2)]
@@ -184,6 +188,11 @@ def main() -> None:
         import malvok_anims
         rig["anims"] = malvok_anims.build({p["name"]: p for p in parts}, G, tip,
                                          {p["name"]: Image.open(OUT / p["texture"]).size for p in parts}, k=ANIM_K)
+        parts += malvok_clean.gaps(OUT, parts, rig["anims"], malvok_anims.Rig, malvok_anims.sample_tracks, G, SIZE)
+        parts += malvok_clean.lunge_gaps(OUT, [p for p in parts], rig["anims"], malvok_anims.Rig, malvok_anims.sample_tracks, G, SIZE)
+        import malvok_hand
+        parts += malvok_hand.add(OUT, parts, G)
+        malvok_clean.hide(rig["anims"])
     else:
         rig["anims"] = {"idle": {"duration": 2.0, "loop": True, "tracks": []}}
     rig["eyes"] = find_eyes(parts)
@@ -191,7 +200,10 @@ def main() -> None:
     # last curl and a point along the straight length before it, the front horn's tip, the mouth, the sole of the front foot
     rig["fx_points"] = {"claw": ["claw_back", [-41, 59]], "claw_mid": ["claw_back", [-22, 36]], "tail": ["tail_tip", [-8, 18]],
                         "tail_mid": ["tail_mid", [40, 18]], "horn": ["head", [-74, -120]], "mouth": ["jaw", [-50, 12]], "sole": ["foot_front", [-36, 24]],
-                        "spine0": ["spine_0", [57, -76]], "spine1": ["spine_1", [68, -39]], "spine2": ["spine_2", [40, -61]]}
+                        "spine0": ["spine_0", [57, -76]], "spine1": ["spine_1", [68, -39]], "spine2": ["spine_2", [40, -61]], "chest": ["torso", [-30, -60]], "crown": ["head", [-20, -118]], "knee": ["ground", [10, 2]], "sole_back": ["foot_back", [-30, 24]], "tip": ["cleaver", [-144.64, 75.56]]}
+    V = "res://assets/sprites/vfx/enemy_malvok/"   # effect sheets the clips' fx params start (EnemyRigLoops; art_src/enemy_malvok/fx/)
+    rig["loops"] = [{"param": "drag", "sheet": V + "drag_sparks", "at": "tip", "loop": True, "level": True}, {"param": "spark", "sheet": V + "blood_chips", "at": "chest", "loop": False}, {"param": "stars", "sheet": V + "stun_star", "at": "crown", "loop": True, "level": True},
+                    {"param": "dust", "sheet": V + "knee_dust", "at": "knee", "loop": False}]
     # Spined Carapace (EnemyPassives): while he is braced these parts glow and embers rise off their tips (PassiveHud)
     rig["glow"] = {"parts": ["spine_0", "spine_1", "spine_2"], "tips": ["spine0", "spine1", "spine2"]}
     # smears besides the cleaver's (EnemyRigFx): three rake streaks off the claw's fingertips (gap: across the fingers), the tail's lash
@@ -202,6 +214,9 @@ def main() -> None:
                      "scrape": {"kind": "scrape", "at": "tip"}, "dash": {"kind": "run", "at": "sole"}, "sweep": {"kind": "sweep", "at": "tail"},
                      "roar": {"kind": "roar", "at": "mouth"}}
     (OUT / "rig.json").write_text(json.dumps(rig, indent=1))
+    sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "tools/rig"))
+    import slim_rig
+    slim_rig.slim_file(OUT / "rig.json")
     rest.save(OUT / "_rest.png")
     hp = next(p for p in parts if p["name"] == "head")
     hw, hh = Image.open(OUT / "head.png").size

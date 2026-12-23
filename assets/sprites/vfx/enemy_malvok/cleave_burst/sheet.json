@@ -1,0 +1,586 @@
+{
+ "frames": [
+  {
+   "filename": "cleave_burst 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 190,
+    "h": 106
+   },
+   "duration": 17
+  },
+  {
+   "filename": "cleave_burst 1",
+   "frame": {
+    "x": 190,
+    "y": 0,
+    "w": 190,
+    "h": 106
+   },
+   "duration": 17
+  },
+  {
+   "filename": "cleave_burst 2",
+   "frame": {
+    "x": 380,
+    "y": 0,
+    "w": 190,
+    "h": 106
+   },
+   "duration": 17
+  },
+  {
+   "filename": "cleave_burst 3",
+   "frame": {
+    "x": 570,
+    "y": 0,
+    "w": 190,
+    "h": 106
+   },
+   "duration": 17
+  },
+  {
+   "filename": "cleave_burst 4",
+   "frame": {
+    "x": 760,
+    "y": 0,
+    "w": 190,
+    "h": 106
+   },
+   "duration": 17
+  },
+  {
+   "filename": "cleave_burst 5",
+   "frame": {
+    "x": 950,
+    "y": 0,
+    "w": 190,
+    "h": 106
+   },
+   "duration": 17
+  },
+  {
+   "filename": "cleave_burst 6",
+   "frame": {
+    "x": 1140,
+    "y": 0,
+    "w": 190,
+    "h": 106
+   },
+   "duration": 17
+  },
+  {
+   "filename": "cleave_burst 7",
+   "frame": {
+    "x": 1330,
+    "y": 0,
+    "w": 190,
+    "h": 106
+   },
+   "duration": 17
+  },
+  {
+   "filename": "cleave_burst 8",
+   "frame": {
+    "x": 1520,
+    "y": 0,
+    "w": 190,
+    "h": 106
+   },
+   "duration": 17
+  },
+  {
+   "filename": "cleave_burst 9",
+   "frame": {
+    "x": 1710,
+    "y": 0,
+    "w": 190,
+    "h": 106
+   },
+   "duration": 17
+  },
+  {
+   "filename": "cleave_burst 10",
+   "frame": {
+    "x": 1900,
+    "y": 0,
+    "w": 190,
+    "h": 106
+   },
+   "duration": 17
+  },
+  {
+   "filename": "cleave_burst 11",
+   "frame": {
+    "x": 2090,
+    "y": 0,
+    "w": 190,
+    "h": 106
+   },
+   "duration": 17
+  },
+  {
+   "filename": "cleave_burst 12",
+   "frame": {
+    "x": 2280,
+    "y": 0,
+    "w": 190,
+    "h": 106
+   },
+   "duration": 17
+  },
+  {
+   "filename": "cleave_burst 13",
+   "frame": {
+    "x": 2470,
+    "y": 0,
+    "w": 190,
+    "h": 106
+   },
+   "duration": 17
+  },
+  {
+   "filename": "cleave_burst 14",
+   "frame": {
+    "x": 2660,
+    "y": 0,
+    "w": 190,
+    "h": 106
+   },
+   "duration": 17
+  },
+  {
+   "filename": "cleave_burst 15",
+   "frame": {
+    "x": 2850,
+    "y": 0,
+    "w": 190,
+    "h": 106
+   },
+   "duration": 17
+  },
+  {
+   "filename": "cleave_burst 16",
+   "frame": {
+    "x": 3040,
+    "y": 0,
+    "w": 190,
+    "h": 106
+   },
+   "duration": 17
+  },
+  {
+   "filename": "cleave_burst 17",
+   "frame": {
+    "x": 3230,
+    "y": 0,
+    "w": 190,
+    "h": 106
+   },
+   "duration": 17
+  },
+  {
+   "filename": "cleave_burst 18",
+   "frame": {
+    "x": 3420,
+    "y": 0,
+    "w": 190,
+    "h": 106
+   },
+   "duration": 17
+  },
+  {
+   "filename": "cleave_burst 19",
+   "frame": {
+    "x": 3610,
+    "y": 0,
+    "w": 190,
+    "h": 106
+   },
+   "duration": 17
+  },
+  {
+   "filename": "cleave_burst 20",
+   "frame": {
+    "x": 3800,
+    "y": 0,
+    "w": 190,
+    "h": 106
+   },
+   "duration": 17
+  },
+  {
+   "filename": "cleave_burst 21",
+   "frame": {
+    "x": 3990,
+    "y": 0,
+    "w": 190,
+    "h": 106
+   },
+   "duration": 17
+  },
+  {
+   "filename": "cleave_burst 22",
+   "frame": {
+    "x": 4180,
+    "y": 0,
+    "w": 190,
+    "h": 106
+   },
+   "duration": 17
+  },
+  {
+   "filename": "cleave_burst 23",
+   "frame": {
+    "x": 4370,
+    "y": 0,
+    "w": 190,
+    "h": 106
+   },
+   "duration": 17
+  },
+  {
+   "filename": "cleave_burst 24",
+   "frame": {
+    "x": 4560,
+    "y": 0,
+    "w": 190,
+    "h": 106
+   },
+   "duration": 17
+  },
+  {
+   "filename": "cleave_burst 25",
+   "frame": {
+    "x": 4750,
+    "y": 0,
+    "w": 190,
+    "h": 106
+   },
+   "duration": 17
+  },
+  {
+   "filename": "cleave_burst 26",
+   "frame": {
+    "x": 4940,
+    "y": 0,
+    "w": 190,
+    "h": 106
+   },
+   "duration": 17
+  },
+  {
+   "filename": "cleave_burst 27",
+   "frame": {
+    "x": 5130,
+    "y": 0,
+    "w": 190,
+    "h": 106
+   },
+   "duration": 17
+  },
+  {
+   "filename": "cleave_burst 28",
+   "frame": {
+    "x": 5320,
+    "y": 0,
+    "w": 190,
+    "h": 106
+   },
+   "duration": 17
+  },
+  {
+   "filename": "cleave_burst 29",
+   "frame": {
+    "x": 5510,
+    "y": 0,
+    "w": 190,
+    "h": 106
+   },
+   "duration": 17
+  },
+  {
+   "filename": "cleave_burst 30",
+   "frame": {
+    "x": 5700,
+    "y": 0,
+    "w": 190,
+    "h": 106
+   },
+   "duration": 17
+  },
+  {
+   "filename": "cleave_burst 31",
+   "frame": {
+    "x": 5890,
+    "y": 0,
+    "w": 190,
+    "h": 106
+   },
+   "duration": 17
+  },
+  {
+   "filename": "cleave_burst 32",
+   "frame": {
+    "x": 6080,
+    "y": 0,
+    "w": 190,
+    "h": 106
+   },
+   "duration": 17
+  },
+  {
+   "filename": "cleave_burst 33",
+   "frame": {
+    "x": 6270,
+    "y": 0,
+    "w": 190,
+    "h": 106
+   },
+   "duration": 17
+  },
+  {
+   "filename": "cleave_burst 34",
+   "frame": {
+    "x": 6460,
+    "y": 0,
+    "w": 190,
+    "h": 106
+   },
+   "duration": 17
+  },
+  {
+   "filename": "cleave_burst 35",
+   "frame": {
+    "x": 6650,
+    "y": 0,
+    "w": 190,
+    "h": 106
+   },
+   "duration": 17
+  },
+  {
+   "filename": "cleave_burst 36",
+   "frame": {
+    "x": 6840,
+    "y": 0,
+    "w": 190,
+    "h": 106
+   },
+   "duration": 17
+  },
+  {
+   "filename": "cleave_burst 37",
+   "frame": {
+    "x": 7030,
+    "y": 0,
+    "w": 190,
+    "h": 106
+   },
+   "duration": 17
+  },
+  {
+   "filename": "cleave_burst 38",
+   "frame": {
+    "x": 7220,
+    "y": 0,
+    "w": 190,
+    "h": 106
+   },
+   "duration": 17
+  },
+  {
+   "filename": "cleave_burst 39",
+   "frame": {
+    "x": 7410,
+    "y": 0,
+    "w": 190,
+    "h": 106
+   },
+   "duration": 17
+  },
+  {
+   "filename": "cleave_burst 40",
+   "frame": {
+    "x": 7600,
+    "y": 0,
+    "w": 190,
+    "h": 106
+   },
+   "duration": 17
+  },
+  {
+   "filename": "cleave_burst 41",
+   "frame": {
+    "x": 7790,
+    "y": 0,
+    "w": 190,
+    "h": 106
+   },
+   "duration": 17
+  },
+  {
+   "filename": "cleave_burst 42",
+   "frame": {
+    "x": 7980,
+    "y": 0,
+    "w": 190,
+    "h": 106
+   },
+   "duration": 17
+  },
+  {
+   "filename": "cleave_burst 43",
+   "frame": {
+    "x": 8170,
+    "y": 0,
+    "w": 190,
+    "h": 106
+   },
+   "duration": 17
+  },
+  {
+   "filename": "cleave_burst 44",
+   "frame": {
+    "x": 8360,
+    "y": 0,
+    "w": 190,
+    "h": 106
+   },
+   "duration": 17
+  },
+  {
+   "filename": "cleave_burst 45",
+   "frame": {
+    "x": 8550,
+    "y": 0,
+    "w": 190,
+    "h": 106
+   },
+   "duration": 17
+  },
+  {
+   "filename": "cleave_burst 46",
+   "frame": {
+    "x": 8740,
+    "y": 0,
+    "w": 190,
+    "h": 106
+   },
+   "duration": 17
+  },
+  {
+   "filename": "cleave_burst 47",
+   "frame": {
+    "x": 8930,
+    "y": 0,
+    "w": 190,
+    "h": 106
+   },
+   "duration": 17
+  },
+  {
+   "filename": "cleave_burst 48",
+   "frame": {
+    "x": 9120,
+    "y": 0,
+    "w": 190,
+    "h": 106
+   },
+   "duration": 17
+  },
+  {
+   "filename": "cleave_burst 49",
+   "frame": {
+    "x": 9310,
+    "y": 0,
+    "w": 190,
+    "h": 106
+   },
+   "duration": 17
+  },
+  {
+   "filename": "cleave_burst 50",
+   "frame": {
+    "x": 9500,
+    "y": 0,
+    "w": 190,
+    "h": 106
+   },
+   "duration": 17
+  },
+  {
+   "filename": "cleave_burst 51",
+   "frame": {
+    "x": 9690,
+    "y": 0,
+    "w": 190,
+    "h": 106
+   },
+   "duration": 17
+  },
+  {
+   "filename": "cleave_burst 52",
+   "frame": {
+    "x": 9880,
+    "y": 0,
+    "w": 190,
+    "h": 106
+   },
+   "duration": 17
+  },
+  {
+   "filename": "cleave_burst 53",
+   "frame": {
+    "x": 10070,
+    "y": 0,
+    "w": 190,
+    "h": 106
+   },
+   "duration": 17
+  },
+  {
+   "filename": "cleave_burst 54",
+   "frame": {
+    "x": 10260,
+    "y": 0,
+    "w": 190,
+    "h": 106
+   },
+   "duration": 17
+  },
+  {
+   "filename": "cleave_burst 55",
+   "frame": {
+    "x": 10450,
+    "y": 0,
+    "w": 190,
+    "h": 106
+   },
+   "duration": 17
+  },
+  {
+   "filename": "cleave_burst 56",
+   "frame": {
+    "x": 10640,
+    "y": 0,
+    "w": 190,
+    "h": 106
+   },
+   "duration": 17
+  }
+ ],
+ "meta": {
+  "image": "sheet.png",
+  "size": {
+   "w": 10830,
+   "h": 106
+  },
+  "loop": false,
+  "pivot": [
+   90.0,
+   96.0
+  ]
+ }
+}

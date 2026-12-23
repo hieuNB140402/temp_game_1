@@ -1,0 +1,276 @@
+{
+ "frames": [
+  {
+   "filename": "lunge_pierce 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 150,
+    "h": 61
+   },
+   "duration": 17
+  },
+  {
+   "filename": "lunge_pierce 1",
+   "frame": {
+    "x": 150,
+    "y": 0,
+    "w": 150,
+    "h": 61
+   },
+   "duration": 17
+  },
+  {
+   "filename": "lunge_pierce 2",
+   "frame": {
+    "x": 300,
+    "y": 0,
+    "w": 150,
+    "h": 61
+   },
+   "duration": 17
+  },
+  {
+   "filename": "lunge_pierce 3",
+   "frame": {
+    "x": 450,
+    "y": 0,
+    "w": 150,
+    "h": 61
+   },
+   "duration": 17
+  },
+  {
+   "filename": "lunge_pierce 4",
+   "frame": {
+    "x": 600,
+    "y": 0,
+    "w": 150,
+    "h": 61
+   },
+   "duration": 17
+  },
+  {
+   "filename": "lunge_pierce 5",
+   "frame": {
+    "x": 750,
+    "y": 0,
+    "w": 150,
+    "h": 61
+   },
+   "duration": 17
+  },
+  {
+   "filename": "lunge_pierce 6",
+   "frame": {
+    "x": 900,
+    "y": 0,
+    "w": 150,
+    "h": 61
+   },
+   "duration": 17
+  },
+  {
+   "filename": "lunge_pierce 7",
+   "frame": {
+    "x": 1050,
+    "y": 0,
+    "w": 150,
+    "h": 61
+   },
+   "duration": 17
+  },
+  {
+   "filename": "lunge_pierce 8",
+   "frame": {
+    "x": 1200,
+    "y": 0,
+    "w": 150,
+    "h": 61
+   },
+   "duration": 17
+  },
+  {
+   "filename": "lunge_pierce 9",
+   "frame": {
+    "x": 1350,
+    "y": 0,
+    "w": 150,
+    "h": 61
+   },
+   "duration": 17
+  },
+  {
+   "filename": "lunge_pierce 10",
+   "frame": {
+    "x": 1500,
+    "y": 0,
+    "w": 150,
+    "h": 61
+   },
+   "duration": 17
+  },
+  {
+   "filename": "lunge_pierce 11",
+   "frame": {
+    "x": 1650,
+    "y": 0,
+    "w": 150,
+    "h": 61
+   },
+   "duration": 17
+  },
+  {
+   "filename": "lunge_pierce 12",
+   "frame": {
+    "x": 1800,
+    "y": 0,
+    "w": 150,
+    "h": 61
+   },
+   "duration": 17
+  },
+  {
+   "filename": "lunge_pierce 13",
+   "frame": {
+    "x": 1950,
+    "y": 0,
+    "w": 150,
+    "h": 61
+   },
+   "duration": 17
+  },
+  {
+   "filename": "lunge_pierce 14",
+   "frame": {
+    "x": 2100,
+    "y": 0,
+    "w": 150,
+    "h": 61
+   },
+   "duration": 17
+  },
+  {
+   "filename": "lunge_pierce 15",
+   "frame": {
+    "x": 2250,
+    "y": 0,
+    "w": 150,
+    "h": 61
+   },
+   "duration": 17
+  },
+  {
+   "filename": "lunge_pierce 16",
+   "frame": {
+    "x": 2400,
+    "y": 0,
+    "w": 150,
+    "h": 61
+   },
+   "duration": 17
+  },
+  {
+   "filename": "lunge_pierce 17",
+   "frame": {
+    "x": 2550,
+    "y": 0,
+    "w": 150,
+    "h": 61
+   },
+   "duration": 17
+  },
+  {
+   "filename": "lunge_pierce 18",
+   "frame": {
+    "x": 2700,
+    "y": 0,
+    "w": 150,
+    "h": 61
+   },
+   "duration": 17
+  },
+  {
+   "filename": "lunge_pierce 19",
+   "frame": {
+    "x": 2850,
+    "y": 0,
+    "w": 150,
+    "h": 61
+   },
+   "duration": 17
+  },
+  {
+   "filename": "lunge_pierce 20",
+   "frame": {
+    "x": 3000,
+    "y": 0,
+    "w": 150,
+    "h": 61
+   },
+   "duration": 17
+  },
+  {
+   "filename": "lunge_pierce 21",
+   "frame": {
+    "x": 3150,
+    "y": 0,
+    "w": 150,
+    "h": 61
+   },
+   "duration": 17
+  },
+  {
+   "filename": "lunge_pierce 22",
+   "frame": {
+    "x": 3300,
+    "y": 0,
+    "w": 150,
+    "h": 61
+   },
+   "duration": 17
+  },
+  {
+   "filename": "lunge_pierce 23",
+   "frame": {
+    "x": 3450,
+    "y": 0,
+    "w": 150,
+    "h": 61
+   },
+   "duration": 17
+  },
+  {
+   "filename": "lunge_pierce 24",
+   "frame": {
+    "x": 3600,
+    "y": 0,
+    "w": 150,
+    "h": 61
+   },
+   "duration": 17
+  },
+  {
+   "filename": "lunge_pierce 25",
+   "frame": {
+    "x": 3750,
+    "y": 0,
+    "w": 150,
+    "h": 61
+   },
+   "duration": 17
+  }
+ ],
+ "meta": {
+  "image": "sheet.png",
+  "size": {
+   "w": 3900,
+   "h": 61
+  },
+  "loop": false,
+  "pivot": [
+   34.0,
+   30.5
+  ]
+ }
+}

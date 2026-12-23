@@ -2718,11 +2718,11 @@
           "layers": [
             {
               "key": "malvok_claw_snarl",
-              "delayMs": 40
+              "delayMs": 700
             },
             {
               "key": "malvok_claw_rake",
-              "delayMs": 400
+              "delayMs": 1140
             }
           ]
         },
@@ -2730,7 +2730,7 @@
           "layers": [
             {
               "key": "malvok_claw_rake",
-              "delayMs": 450
+              "delayMs": 1400
             }
           ]
         },
@@ -2749,11 +2749,11 @@
         "atk_ripper_3": {
           "layers": [
             {
-              "key": "malvok_tail_swish",
-              "delayMs": 560
+              "key": "malvok_cleave_wind",
+              "delayMs": 400
             },
             {
-              "key": "malvok_tail_crack",
+              "key": "malvok_cleave_slam",
               "delayMs": 750
             }
           ]
@@ -2762,11 +2762,11 @@
           "layers": [
             {
               "key": "malvok_tail_swish",
-              "delayMs": 220
+              "delayMs": 380
             },
             {
               "key": "malvok_tail_crack",
-              "delayMs": 400
+              "delayMs": 560
             }
           ]
         },
@@ -2778,11 +2778,11 @@
             },
             {
               "key": "malvok_dash_rush",
-              "delayMs": 760
+              "delayMs": 860
             },
             {
               "key": "malvok_dash_thrust",
-              "delayMs": 1100
+              "delayMs": 1200
             }
           ]
         },
@@ -2814,7 +2814,7 @@
             },
             {
               "key": "malvok_horn_gore",
-              "delayMs": 500
+              "delayMs": 1500
             }
           ]
         },
@@ -2830,11 +2830,11 @@
           "layers": [
             {
               "key": "malvok_roar_howl",
-              "delayMs": 380
+              "delayMs": 1130
             },
             {
               "key": "malvok_roar_wave",
-              "delayMs": 980
+              "delayMs": 1380
             }
           ]
         },
@@ -2858,7 +2858,7 @@
             },
             {
               "key": "malvok_death_ash",
-              "delayMs": 1850
+              "delayMs": 2050
             }
           ]
         }

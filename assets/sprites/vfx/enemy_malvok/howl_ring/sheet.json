@@ -1,0 +1,316 @@
+{
+ "frames": [
+  {
+   "filename": "howl_ring 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 70,
+    "h": 130
+   },
+   "duration": 17
+  },
+  {
+   "filename": "howl_ring 1",
+   "frame": {
+    "x": 70,
+    "y": 0,
+    "w": 70,
+    "h": 130
+   },
+   "duration": 17
+  },
+  {
+   "filename": "howl_ring 2",
+   "frame": {
+    "x": 140,
+    "y": 0,
+    "w": 70,
+    "h": 130
+   },
+   "duration": 17
+  },
+  {
+   "filename": "howl_ring 3",
+   "frame": {
+    "x": 210,
+    "y": 0,
+    "w": 70,
+    "h": 130
+   },
+   "duration": 17
+  },
+  {
+   "filename": "howl_ring 4",
+   "frame": {
+    "x": 280,
+    "y": 0,
+    "w": 70,
+    "h": 130
+   },
+   "duration": 17
+  },
+  {
+   "filename": "howl_ring 5",
+   "frame": {
+    "x": 350,
+    "y": 0,
+    "w": 70,
+    "h": 130
+   },
+   "duration": 17
+  },
+  {
+   "filename": "howl_ring 6",
+   "frame": {
+    "x": 420,
+    "y": 0,
+    "w": 70,
+    "h": 130
+   },
+   "duration": 17
+  },
+  {
+   "filename": "howl_ring 7",
+   "frame": {
+    "x": 490,
+    "y": 0,
+    "w": 70,
+    "h": 130
+   },
+   "duration": 17
+  },
+  {
+   "filename": "howl_ring 8",
+   "frame": {
+    "x": 560,
+    "y": 0,
+    "w": 70,
+    "h": 130
+   },
+   "duration": 17
+  },
+  {
+   "filename": "howl_ring 9",
+   "frame": {
+    "x": 630,
+    "y": 0,
+    "w": 70,
+    "h": 130
+   },
+   "duration": 17
+  },
+  {
+   "filename": "howl_ring 10",
+   "frame": {
+    "x": 700,
+    "y": 0,
+    "w": 70,
+    "h": 130
+   },
+   "duration": 17
+  },
+  {
+   "filename": "howl_ring 11",
+   "frame": {
+    "x": 770,
+    "y": 0,
+    "w": 70,
+    "h": 130
+   },
+   "duration": 17
+  },
+  {
+   "filename": "howl_ring 12",
+   "frame": {
+    "x": 840,
+    "y": 0,
+    "w": 70,
+    "h": 130
+   },
+   "duration": 17
+  },
+  {
+   "filename": "howl_ring 13",
+   "frame": {
+    "x": 910,
+    "y": 0,
+    "w": 70,
+    "h": 130
+   },
+   "duration": 17
+  },
+  {
+   "filename": "howl_ring 14",
+   "frame": {
+    "x": 980,
+    "y": 0,
+    "w": 70,
+    "h": 130
+   },
+   "duration": 17
+  },
+  {
+   "filename": "howl_ring 15",
+   "frame": {
+    "x": 1050,
+    "y": 0,
+    "w": 70,
+    "h": 130
+   },
+   "duration": 17
+  },
+  {
+   "filename": "howl_ring 16",
+   "frame": {
+    "x": 1120,
+    "y": 0,
+    "w": 70,
+    "h": 130
+   },
+   "duration": 17
+  },
+  {
+   "filename": "howl_ring 17",
+   "frame": {
+    "x": 1190,
+    "y": 0,
+    "w": 70,
+    "h": 130
+   },
+   "duration": 17
+  },
+  {
+   "filename": "howl_ring 18",
+   "frame": {
+    "x": 1260,
+    "y": 0,
+    "w": 70,
+    "h": 130
+   },
+   "duration": 17
+  },
+  {
+   "filename": "howl_ring 19",
+   "frame": {
+    "x": 1330,
+    "y": 0,
+    "w": 70,
+    "h": 130
+   },
+   "duration": 17
+  },
+  {
+   "filename": "howl_ring 20",
+   "frame": {
+    "x": 1400,
+    "y": 0,
+    "w": 70,
+    "h": 130
+   },
+   "duration": 17
+  },
+  {
+   "filename": "howl_ring 21",
+   "frame": {
+    "x": 1470,
+    "y": 0,
+    "w": 70,
+    "h": 130
+   },
+   "duration": 17
+  },
+  {
+   "filename": "howl_ring 22",
+   "frame": {
+    "x": 1540,
+    "y": 0,
+    "w": 70,
+    "h": 130
+   },
+   "duration": 17
+  },
+  {
+   "filename": "howl_ring 23",
+   "frame": {
+    "x": 1610,
+    "y": 0,
+    "w": 70,
+    "h": 130
+   },
+   "duration": 17
+  },
+  {
+   "filename": "howl_ring 24",
+   "frame": {
+    "x": 1680,
+    "y": 0,
+    "w": 70,
+    "h": 130
+   },
+   "duration": 17
+  },
+  {
+   "filename": "howl_ring 25",
+   "frame": {
+    "x": 1750,
+    "y": 0,
+    "w": 70,
+    "h": 130
+   },
+   "duration": 17
+  },
+  {
+   "filename": "howl_ring 26",
+   "frame": {
+    "x": 1820,
+    "y": 0,
+    "w": 70,
+    "h": 130
+   },
+   "duration": 17
+  },
+  {
+   "filename": "howl_ring 27",
+   "frame": {
+    "x": 1890,
+    "y": 0,
+    "w": 70,
+    "h": 130
+   },
+   "duration": 17
+  },
+  {
+   "filename": "howl_ring 28",
+   "frame": {
+    "x": 1960,
+    "y": 0,
+    "w": 70,
+    "h": 130
+   },
+   "duration": 17
+  },
+  {
+   "filename": "howl_ring 29",
+   "frame": {
+    "x": 2030,
+    "y": 0,
+    "w": 70,
+    "h": 130
+   },
+   "duration": 17
+  }
+ ],
+ "meta": {
+  "image": "sheet.png",
+  "size": {
+   "w": 2100,
+   "h": 130
+  },
+  "loop": false,
+  "pivot": [
+   38.0,
+   65.0
+  ]
+ }
+}
