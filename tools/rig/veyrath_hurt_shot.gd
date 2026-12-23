@@ -17,6 +17,7 @@ func _initialize() -> void:
 	var em: Node = root.get_node("ExpeditionManager")
 	em.call("start_stage_expedition", 1, 6)
 	em.set("node_index", 3); em.set("contract_prompted_for_node", 3); em.set("battles_cleared", 2)
+	(em.get("nodes") as Array)[3]["enemyId"] = "enemy_veyrath"   # force Veyrath at the 1-6 elite node
 	var sc: Node = load("res://scenes/battle/BattleScene.tscn").instantiate()
 	root.add_child(sc); current_scene = sc
 	for i: int in range(45): await process_frame

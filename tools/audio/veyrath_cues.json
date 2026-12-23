@@ -6,11 +6,11 @@
    "id": "scythe_draw",
    "clips": {
     "atk_scythe_1": [
-     120
+     1000
     ]
    },
    "priority": 2,
-   "moment": "Lưỡi Hái Đôi: rút lưỡi hái lên sau vai, lưỡi lóe tím",
+   "moment": "Lưỡi Hái Đôi: hết đà lướt, ngửa người nhấc lưỡi hái qua đầu (1.16 s)",
    "length": "0.5 s",
    "feel": "gió trầm cuộn lên, lưỡi kim loại ngân rung, giáp xương kẽo kẹt",
    "volumeDb": -6.0,
@@ -20,11 +20,11 @@
    "id": "scythe_cut",
    "clips": {
     "atk_scythe_1": [
-     470
+     1190
     ]
    },
    "priority": 1,
-   "moment": "Nhát 1: chém xéo xuống (đỉnh tiếng đúng lúc trúng, 0.64 s)",
+   "moment": "Nhát 1: bổ xuống (trúng ở 1.36 s)",
    "length": "0.25 s",
    "feel": "vụt nhanh, sắc, kết bằng tiếng kim loại xé gió",
    "volumeDb": -2.0,
@@ -34,11 +34,11 @@
    "id": "scythe_bite",
    "clips": {
     "atk_scythe_1": [
-     700
+     1400
     ]
    },
    "priority": 2,
-   "moment": "Mũi hái chạm đất sau nhát chém",
+   "moment": "Mũi hái cắm nứt sàn sau nhát bổ",
    "length": "0.3 s",
    "feel": "đá vỡ nhẹ, kim loại cào đá ngắn",
    "volumeDb": -8.0,
@@ -52,7 +52,7 @@
     ]
    },
    "priority": 1,
-   "moment": "Nhát 2: kéo mũi hái trên đất rồi giật móc ngược lên (trúng ở 0.36 s)",
+   "moment": "Nhát 2: giật hái từ sàn xé ngược lên (trúng ở 0.36 s)",
    "length": "0.42 s",
    "feel": "cào đá ngắn rồi vụt vút lên cao, sắc",
    "volumeDb": -2.0,
@@ -96,11 +96,11 @@
    "id": "death_ash",
    "clips": {
     "defeated": [
-     1880
+     2080
     ]
    },
    "priority": 2,
-   "moment": "Chết: tan thành bụi tím",
+   "moment": "Chết: tan thành tro tím từ trên xuống",
    "length": "0.9 s",
    "feel": "tro lách tách, gió hút đi, thì thầm tắt",
    "volumeDb": -7.0,
@@ -110,11 +110,11 @@
    "id": "rend_coil",
    "clips": {
     "atk_rend_1": [
-     60
+     760
     ]
    },
    "priority": 2,
-   "moment": "Tử Trảo: cúi thấp, vuốt kéo ra sau hông, đuôi cuộn lên như lò xo",
+   "moment": "Tử Trảo: hết đà lướt, tay không giơ từ dưới lên trước mặt",
    "length": "0.55 s",
    "feel": "giáp xương kẽo kẹt, hơi thở gằn trầm",
    "volumeDb": -6.0,
@@ -124,11 +124,11 @@
    "id": "rend_claw",
    "clips": {
     "atk_rend_1": [
-     560
+     1260
     ]
    },
    "priority": 1,
-   "moment": "Nhát 1: vuốt quào ngược lên qua ngực hero (trúng 0.66 s)",
+   "moment": "Nhát 1: vuốt cào thẳng xuống (trúng ở 1.36 s)",
    "length": "0.35 s",
    "feel": "vụt sắc ngắn rồi tiếng xé thịt ướt",
    "volumeDb": -2.0,
@@ -142,7 +142,7 @@
     ]
    },
    "priority": 1,
-   "moment": "Nhát 2: xoay người, đuôi quất ngang ngực (trúng 0.48 s)",
+   "moment": "Nhát 2: đuôi phóng sát sàn rồi đâm lên (trúng ở 0.48 s)",
    "length": "0.5 s",
    "feel": "gió xoáy dâng lên rồi tiếng roi quất chát",
    "volumeDb": -2.0,
@@ -156,7 +156,7 @@
     ]
    },
    "priority": 2,
-   "moment": "Nhát 3: đuôi vươn cao sau lưng, gai rung",
+   "moment": "Nhát 3: đuôi vòng lên qua đầu như bọ cạp",
    "length": "0.45 s",
    "feel": "đốt đuôi lạch cạch, gai ngân rung lạnh",
    "volumeDb": -6.0,
@@ -170,7 +170,7 @@
     ]
    },
    "priority": 1,
-   "moment": "Nhát 3: đuôi vụt qua đầu, đập xuống đất (trúng 0.55 s)",
+   "moment": "Nhát 3: đuôi bổ xuống, khung xương sườn khép quanh hero (trúng ở 0.55 s)",
    "length": "0.8 s",
    "feel": "vụt nặng rồi tiếng nện đất trầm, đá vụn rơi",
    "volumeDb": -1.0,
@@ -220,11 +220,11 @@
    "id": "gale_spread",
    "clips": {
     "atk_gale_1": [
-     0
+     540
     ]
    },
    "priority": 2,
-   "moment": "Vũ Dực Hắc Phong: hai cánh dang hết cỡ, bụi bốc lên dưới chân",
+   "moment": "Vũ Dực Hắc Phong: ngửa người giương cánh, gió gom dưới chân",
    "length": "0.6 s",
    "feel": "cánh da bung phần phật, gió trầm cuộn lên",
    "volumeDb": -6.0,
@@ -234,11 +234,11 @@
    "id": "gale_gust",
    "clips": {
     "atk_gale_1": [
-     640
+     1180
     ]
    },
    "priority": 1,
-   "moment": "Đòn 1: vỗ cánh xuống, luồng gió quét tới hero (trúng ở 0.76 s)",
+   "moment": "Đòn 1: vỗ cánh, tường gió đen quét tới (trúng ở 1.30 s)",
    "length": "0.55 s",
    "feel": "một nhịp cánh nặng rồi gió ào qua, trầm và dày",
    "volumeDb": -2.0,
@@ -248,11 +248,11 @@
    "id": "gale_vortex",
    "clips": {
     "atk_gale_2": [
-     240
+     280
     ]
    },
    "priority": 1,
-   "moment": "Đòn 2: lốc xoáy ở hero, cánh giật ngược kéo gió về (trúng ở 0.56 s)",
+   "moment": "Đòn 2: vuốt túm gió, lốc xoáy dựng quanh hero (trúng ở 0.60 s)",
    "length": "0.8 s",
    "feel": "gió xoáy rít vòng vòng rồi bị hút ngược, tro xương lách tách",
    "volumeDb": -3.0,
@@ -262,11 +262,20 @@
    "id": "gale_takeoff",
    "clips": {
     "atk_gale_2": [
-     760
+     800
+    ],
+    "atk_scythe_1": [
+     300
+    ],
+    "atk_rend_1": [
+     300
+    ],
+    "atk_frenzy_1": [
+     300
     ]
    },
    "priority": 2,
-   "moment": "Bật lên không trung",
+   "moment": "Đập cánh rời đất: bật lên không sau lốc, và nhịp cánh mở đầu các chiêu lướt tới",
    "length": "0.45 s",
    "feel": "hai nhịp cánh dồn, gió đẩy lên",
    "volumeDb": -7.0,
@@ -276,11 +285,11 @@
    "id": "gale_dive",
    "clips": {
     "atk_gale_3": [
-     420
+     400
     ]
    },
    "priority": 1,
-   "moment": "Đòn 3: bổ nhào lưỡi hái xuống hero (trúng ở 0.72 s)",
+   "moment": "Đòn 3: lao xuống bổ hái (trúng ở 0.70 s)",
    "length": "0.45 s",
    "feel": "rít xé gió đổ xuống, kết bằng lưỡi kim loại vụt qua",
    "volumeDb": -2.0,
@@ -290,11 +299,11 @@
    "id": "gale_impact",
    "clips": {
     "atk_gale_3": [
-     780
+     760
     ]
    },
    "priority": 2,
-   "moment": "Mũi hái cắm xuống đất khi đáp",
+   "moment": "Mũi hái cắm nứt sàn, sóng gió tỏa ra",
    "length": "0.45 s",
    "feel": "đá vỡ, thịch trầm, kim loại cào đá",
    "volumeDb": -5.0,
@@ -324,11 +333,11 @@
    "id": "souleye_charge",
    "clips": {
     "atk_souleye_1": [
-     80
+     620
     ]
    },
    "priority": 1,
-   "moment": "Nhãn Hồn: ngửa đầu, há hàm, hai hốc mắt tụ sáng tím (trước tia 1, khựng ở 0.44 đến 0.58 s)",
+   "moment": "Nhãn Hồn: hồn tụ vào mắt trước tia 1",
    "length": "0.6 s",
    "feel": "tiếng rít trầm trong cổ họng, ngân điện tím dâng lên",
    "volumeDb": -5.0,
@@ -338,14 +347,14 @@
    "id": "souleye_beam",
    "clips": {
     "atk_souleye_1": [
-     610
+     1150
     ],
     "atk_souleye_2": [
-     350
+     360
     ]
    },
    "priority": 1,
-   "moment": "Tia mắt phóng ra (trúng ở 0.66 s và 0.40 s)",
+   "moment": "Tia mắt phóng ra (trúng ở 1.20 s và 0.41 s)",
    "length": "0.4 s",
    "feel": "tia điện tím xé gió, rè chói rồi ngân",
    "volumeDb": -3.0,
@@ -355,14 +364,14 @@
    "id": "souleye_gem",
    "clips": {
     "atk_souleye_3": [
-     260
+     210
     ],
     "atk_souleye_4": [
-     300
+     280
     ]
    },
    "priority": 2,
-   "moment": "Ngọc đỏ trên lưỡi hái lóe sáng (khựng trước khi phóng xích và trước khi siết)",
+   "moment": "Ngọc trên lưỡi hái lóe sáng (trước khi phóng xích và trước khi ghì)",
    "length": "0.45 s",
    "feel": "pha lê ngân cao, nhịp đập trầm",
    "volumeDb": -7.0,
@@ -372,11 +381,11 @@
    "id": "souleye_chain_throw",
    "clips": {
     "atk_souleye_3": [
-     480
+     430
     ]
    },
    "priority": 1,
-   "moment": "Xích hồn phóng ra từ ngọc (tới hero ở 0.62 s)",
+   "moment": "Đâm viên ngọc tới, xích hồn phóng ra (tới hero ở 0.57 s)",
    "length": "0.35 s",
    "feel": "xích kim loại rít qua không khí, lách cách nhanh",
    "volumeDb": -3.0,
@@ -386,11 +395,11 @@
    "id": "souleye_burst",
    "clips": {
     "atk_souleye_4": [
-     540
+     520
     ]
    },
    "priority": 1,
-   "moment": "Giật xích, xích căng rồi nổ (0.62 s)",
+   "moment": "Ghì xích cho căng rồi nổ (0.60 s)",
    "length": "0.8 s",
    "feel": "xích giật căng kêu rắc, nổ hồn trầm, ngân vỡ",
    "volumeDb": -2.0,
@@ -450,11 +459,11 @@
    "id": "frenzy_twirl",
    "clips": {
     "atk_frenzy_1": [
-     80
+     760
     ]
    },
    "priority": 1,
-   "moment": "Loạn Trảm: lưỡi hái xoay một vòng bên hông (báo đòn)",
+   "moment": "Loạn Trảm: cuối đà lướt, lưỡi hái vung ra sau",
    "length": "0.42 s",
    "feel": "tiếng rít kim loại dồn dập, gió xoáy ngắn",
    "volumeDb": -5.0,
@@ -464,11 +473,11 @@
    "id": "frenzy_thrust",
    "clips": {
     "atk_frenzy_1": [
-     590
+     1180
     ]
    },
    "priority": 1,
-   "moment": "Nhát 1: đâm mũi gai (trúng ở 0.66 s)",
+   "moment": "Nhát 1: quét hái từ dưới lên (trúng ở 1.25 s)",
    "length": "0.18 s",
    "feel": "vụt thẳng ngắn, kết bằng tiếng kim loại đâm",
    "volumeDb": -3.0,
@@ -478,11 +487,11 @@
    "id": "frenzy_hook",
    "clips": {
     "atk_frenzy_2": [
-     250
+     230
     ]
    },
    "priority": 1,
-   "moment": "Nhát 2: móc giật ngược (trúng ở 0.34 s)",
+   "moment": "Nhát 2: bổ xuống (trúng ở 0.32 s)",
    "length": "0.24 s",
    "feel": "vút xuống rồi giật ngược, sắc",
    "volumeDb": -3.0,
@@ -492,11 +501,11 @@
    "id": "frenzy_spin",
    "clips": {
     "atk_frenzy_3": [
-     300
+     260
     ]
    },
    "priority": 1,
-   "moment": "Nhát 3: xoay người vung trăng khuyết (trúng ở 0.42 s)",
+   "moment": "Nhát 3: đâm mũi nhọn (trúng ở 0.38 s)",
    "length": "0.3 s",
    "feel": "vụt vòng rộng, lưỡi ngân",
    "volumeDb": -3.0,
@@ -506,11 +515,11 @@
    "id": "frenzy_hip",
    "clips": {
     "atk_frenzy_4": [
-     270
+     230
     ]
    },
    "priority": 1,
-   "moment": "Nhát 4: tạt hông từ ngoài vào (trúng ở 0.36 s)",
+   "moment": "Nhát 4: giật hái xé ngược lên (trúng ở 0.32 s)",
    "length": "0.24 s",
    "feel": "vụt thấp, xé ngang",
    "volumeDb": -3.0,
@@ -520,11 +529,11 @@
    "id": "frenzy_leap",
    "clips": {
     "atk_frenzy_5": [
-     330
+     260
     ]
    },
    "priority": 2,
-   "moment": "Nhát 5: bật nhảy, cánh đập",
+   "moment": "Nhát 5: đập cánh bay lên, treo một nhịp",
    "length": "0.4 s",
    "feel": "vỗ cánh nặng, gió vút lên",
    "volumeDb": -6.0,
@@ -534,11 +543,11 @@
    "id": "frenzy_cleave",
    "clips": {
     "atk_frenzy_5": [
-     720
+     660
     ]
    },
    "priority": 1,
-   "moment": "Nhát 5: bổ dọc, mũi hái xẻ đất (trúng ở 0.80 s)",
+   "moment": "Nhát 5: bổ dọc nứt sàn (trúng ở 0.74 s)",
    "length": "0.7 s",
    "feel": "vụt rơi xuống rồi nổ đá trầm, khe nứt",
    "volumeDb": -1.0,
@@ -588,11 +597,11 @@
    "id": "grave_rise",
    "clips": {
     "atk_grave_1": [
-     180
+     340
     ]
    },
    "priority": 2,
-   "moment": "Mưa Khí Mộ Địa: vỗ cánh bay lên, giơ lưỡi hái",
+   "moment": "Mưa Khí Mộ Địa: đập cánh bay lên, giơ lưỡi hái",
    "length": "0.6 s",
    "feel": "một nhịp cánh nặng đập gió, gió trầm cuộn lên, lưỡi kim loại ngân",
    "volumeDb": -5.0,
@@ -602,11 +611,11 @@
    "id": "grave_mist",
    "clips": {
     "atk_grave_1": [
-     720
+     980
     ]
    },
    "priority": 1,
-   "moment": "Nhát 1: chém vào khoảng không, sương mộ đổ xuống và cuộn qua sân tới hero (trúng ở 1.00 s)",
+   "moment": "Nhát 1: chém rách không khí, sóng tử khí cuộn tới hero (trúng ở 1.40 s)",
    "length": "0.75 s",
    "feel": "vụt lưỡi hái rồi tiếng sương xì xào ào tới như sóng, trầm, có tiếng thì thầm",
    "volumeDb": -3.0,
@@ -616,14 +625,14 @@
    "id": "grave_tell",
    "clips": {
     "atk_grave_2": [
-     80
+     60
     ],
     "atk_grave_3": [
-     100
+     110
     ]
    },
    "priority": 1,
-   "moment": "Nhát 2, 3: đất dưới chân hero nứt và rực tím (báo đòn để né)",
+   "moment": "Nhát 2, 3: đất dưới chân hero nứt (báo đòn để né)",
    "length": "0.55 s",
    "feel": "đất rền dưới sâu, đá nứt lách tách tăng dần",
    "volumeDb": -6.0,
@@ -633,11 +642,11 @@
    "id": "grave_spike",
    "clips": {
     "atk_grave_2": [
-     600
+     580
     ]
    },
    "priority": 1,
-   "moment": "Nhát 2: gai mộ trồi lên dưới hero (trúng ở 0.62 s)",
+   "moment": "Nhát 2: gai xương mọc quanh hero (trúng ở 0.60 s)",
    "length": "0.5 s",
    "feel": "đá vỡ toác, gai xương đâm lên giòn và sắc, ù trầm",
    "volumeDb": -2.0,
@@ -647,11 +656,11 @@
    "id": "grave_spikes_big",
    "clips": {
     "atk_grave_3": [
-     620
+     630
     ]
    },
    "priority": 1,
-   "moment": "Nhát 3: ba cụm gai lớn hơn trồi lên (trúng ở 0.64 s)",
+   "moment": "Nhát 3: dãy gai chạy tới, bàn tay xương trồi lên (trúng ở 0.65 s)",
    "length": "0.65 s",
    "feel": "như nhát 2 nhưng dày và rộng hơn, xương vụn rơi lả tả",
    "volumeDb": -1.5,
@@ -689,7 +698,7 @@
     ]
    },
    "priority": 1,
-   "moment": "Nhát 4: quét ngang, lưỡi hái ảo ảnh bay ngang sân qua hero (trúng ở 0.90 s)",
+   "moment": "Nhát 4: vung hái, tử thần lao xuyên qua hero (trúng ở 0.90 s)",
    "length": "0.5 s",
    "feel": "vụt dài như gió rít, ngân ma quái, kết bằng tiếng xé",
    "volumeDb": -2.0,
@@ -703,7 +712,7 @@
     ]
    },
    "priority": 1,
-   "moment": "Đêm Tàn: gầm lên, cánh xé toạc mở rộng, ngọc giơ lên trời",
+   "moment": "Đêm Tàn: gầm lên, trời tối, mặt trời đen mở ra",
    "length": "1.1 s",
    "feel": "gầm khàn rền vang của quỷ, màng cánh rách phần phật",
    "volumeDb": -3.0,
@@ -713,11 +722,11 @@
    "id": "nightfall_heart",
    "clips": {
     "atk_nightfall_1": [
-     690
+     1040
     ]
    },
    "priority": 1,
-   "moment": "Đêm Tàn: hai nhịp tim nặng nề lúc ngọc đỏ rực (giữ thế)",
+   "moment": "Đêm Tàn: hai nhịp tim nặng nề lúc giữ thế",
    "length": "0.6 s",
    "feel": "thình thịch trầm, dội, lạnh",
    "volumeDb": -4.0,
@@ -727,11 +736,11 @@
    "id": "nightfall_gem",
    "clips": {
     "atk_nightfall_1": [
-     1130
+     1480
     ]
    },
    "priority": 1,
-   "moment": "Nhát 1: ngọc đỏ bùng thành xung kích (trúng ở 1.35 s)",
+   "moment": "Nhát 1: ném mặt trời nhỏ, nổ thành hai vòng lửa (trúng ở 1.70 s)",
    "length": "0.8 s",
    "feel": "pha lê vỡ chát chúa, nổ trầm, vòng rung ngân",
    "volumeDb": -2.0,
@@ -741,7 +750,7 @@
    "id": "nightfall_glide",
    "clips": {
     "atk_nightfall_2": [
-     40
+     190
     ]
    },
    "priority": 2,
@@ -755,11 +764,11 @@
    "id": "nightfall_cut",
    "clips": {
     "atk_nightfall_2": [
-     200
+     350
     ]
    },
    "priority": 1,
-   "moment": "Nhát 2: chém chéo xuống (trúng ở 0.37 s)",
+   "moment": "Nhát 2: chém chéo xuống (trúng ở 0.52 s)",
    "length": "0.26 s",
    "feel": "vụt sắc, kim loại xé gió",
    "volumeDb": -2.0,
@@ -769,11 +778,11 @@
    "id": "nightfall_xcut",
    "clips": {
     "atk_nightfall_3": [
-     210
+     310
     ]
    },
    "priority": 1,
-   "moment": "Nhát 3: giật ngược lên thành chữ X tím (trúng ở 0.40 s)",
+   "moment": "Nhát 3: giật ngược lên thành chữ X (trúng ở 0.50 s)",
    "length": "0.5 s",
    "feel": "vụt ngược lên, vang kim loại, tiếng ngân dấu thập",
    "volumeDb": -2.0,
@@ -783,11 +792,11 @@
    "id": "nightfall_wings",
    "clips": {
     "atk_nightfall_4": [
-     0
+     70
     ]
    },
    "priority": 1,
-   "moment": "Nhát 4: cánh đập ba lần, mưa gai bay tới (trúng ở 0.55 s)",
+   "moment": "Nhát 4: bay lùi đập cánh, lông cánh cắm đầy sàn (trúng ở 0.62 s)",
    "length": "0.85 s",
    "feel": "phần phật nặng, gai rít xé gió dồn dập",
    "volumeDb": -3.0,
@@ -797,11 +806,11 @@
    "id": "nightfall_hook",
    "clips": {
     "atk_nightfall_5": [
-     140
+     250
     ]
    },
    "priority": 1,
-   "moment": "Nhát 5: lao tới, móc hái hất lên (trúng ở 0.45 s)",
+   "moment": "Nhát 5: sà xuống, móc hero tung lên (trúng ở 0.56 s)",
    "length": "0.55 s",
    "feel": "lao vụt, cào đất, giật móc vút lên",
    "volumeDb": -2.0,
@@ -811,11 +820,11 @@
    "id": "nightfall_rise",
    "clips": {
     "atk_nightfall_6": [
-     0
+     180
     ]
    },
    "priority": 2,
-   "moment": "Nhát 6: bật lên cao, giữ hái trên đầu, trời tối hơn",
+   "moment": "Nhát 6: nhảy lên trước mặt trời đen, giữ hái trên đầu",
    "length": "0.75 s",
    "feel": "tiếng rít dâng cao, gió cuộn",
    "volumeDb": -6.0,
@@ -825,11 +834,11 @@
    "id": "nightfall_sky",
    "clips": {
     "atk_nightfall_6": [
-     700
+     800
     ]
    },
    "priority": 1,
-   "moment": "Nhát 6: bổ đôi trời đen, lưỡi hái cắm đất (trúng ở 0.76 s)",
+   "moment": "Nhát 6: bổ xuống, chẻ đôi mặt trời và rách bầu trời (trúng ở 0.86 s)",
    "length": "1.3 s",
    "feel": "sét xé trời, nổ rền, đá vỡ, vọng dài",
    "volumeDb": -1.0,

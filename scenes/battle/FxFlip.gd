@@ -5,9 +5,13 @@ extends RefCounted
 ## `available(id)` is false until the effect has been rendered, so callers keep their procedural effect as the fallback.
 ## An id that is a full "res://" folder plays the sheet there (an enemy's own effects, e.g. res://assets/sprites/vfx/enemy_veyrath/slash_arc_pink).
 
+## A sheet whose meta has a "palette" holds colour numbers, one byte a pixel (art_src/enemy_veyrath/fx/pack.py): ink() is the material that gives them their colours.
+
+const PALETTE: Shader = preload("res://assets/shaders/fx_palette.gdshader")
 const ROOT: String = "res://assets/sprites/vfx/karma/"
 static var _cache: Dictionary = {}
 static var _pivot: Dictionary = {}
+static var _ink: Dictionary = {}   # id -> the material of a sheet of colour numbers
 static var _coming: Dictionary = {}   # sheet path -> true: being read on a worker thread (warm)
 
 
@@ -34,6 +38,7 @@ static func release() -> void:
 	_coming.clear()
 	_cache.clear()
 	_pivot.clear()
+	_ink.clear()
 
 
 static func _sheet(path: String) -> Texture2D:
@@ -75,7 +80,18 @@ static func frames(id: String) -> SpriteFrames:
 	var pv: Array = info.get("pivot", []) as Array
 	_pivot[id] = Vector2(float(pv[0]), float(pv[1])) if pv.size() == 2 else first.size * 0.5
 	_cache[id] = sf
+	var pal: Array = info.get("palette", []) as Array
+	if not pal.is_empty():
+		var strip: Image = Image.create_empty(256, 1, false, Image.FORMAT_RGBA8)
+		for i: int in range(pal.size()): strip.set_pixel(i, 0, Color(str(pal[i])))
+		var mat := ShaderMaterial.new()
+		mat.shader = PALETTE
+		mat.set_shader_parameter("palette", ImageTexture.create_from_image(strip))
+		_ink[id] = mat
 	return sf
+
+
+static func ink(id: String) -> ShaderMaterial: return _ink.get(id) as ShaderMaterial
 
 
 ## Plays `id` with its pivot on `pos` (scene coordinates). opts: px (art pixel size, default 4), flip_x, rot (degrees), z, delay (s), additive, speed, to (Vector2) + travel (s) to carry it along a path ("arc": bent up that far in the middle),
@@ -94,7 +110,8 @@ static func play(host: Node, id: String, pos: Vector2, opts: Dictionary = {}) ->
 	spr.scale.x *= float(opts.get("stretch", 1.0))   # a beam as long as the way it has to go
 	spr.rotation_degrees = float(opts.get("rot", 0.0))
 	spr.speed_scale = float(opts.get("speed", 1.0))
-	if bool(opts.get("additive", false)):
+	spr.material = ink(id)
+	if bool(opts.get("additive", false)) and spr.material == null:
 		spr.material = VfxKit.additive()
 	var tex: Texture2D = sf.get_frame_texture("default", 0)
 	spr.offset = Vector2(tex.get_width() * 0.5, tex.get_height() * 0.5) - (_pivot[id] as Vector2)   # puts the pivot on the node

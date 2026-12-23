@@ -3,11 +3,12 @@ extends Node
 ## The battle screen's side of Veyrath's Đêm Tàn Cánh Rách (VeyrathNightfall; data/enemies.json atk_veyrath_nightfall). From the attack's data:
 ##   attack "darkSky": b      while it runs the sky goes dark: the arena's background and atmosphere dim to violet black (brightness b)
 ##   hit "heartbeat": [t...]  a red pulse of the dark sky t s from the hit's impact (the opener's heavy heartbeat)
-##   hit "blaze": {"at", "from", "to"}   a red star burns on that rig point (the scythe's gem) from..to s around the impact
+##                            and a black sun opens over the arena, behind the fighters; it closes when the attack is over
+##   hit "blaze": {"at", "from", "to"}   a star burns on that rig point (the scythe's gem) from..to s around the impact
 ##   hit "shots": [{"id", "from": [points], "arrive", "travel", "px", "n", "gap", "spread", "aim"}]   kit sheets flying from rig points to
-##                            the hero's chest, the last arriving `arrive` s from the impact: the gem's shockwave, the rain of wing
-##                            spikes (n volleys `gap` s apart, alternating the points; "aim": turned to fly head first)
-##   hit "skySplit": t        a crack of light splits the dark sky onto the hero t s from the impact, and the screen flashes
+##                            the hero's chest, the last arriving `arrive` s from the impact: the little sun the gem throws
+##                            (n volleys `gap` s apart, alternating the points; "aim": turned to fly head first)
+##   hit "skySplit": t        the black sun is cut in two t s from the impact, and the screen flashes
 ##   hit "toss": px           a landed hit throws the hero that high (the hook's toss; the hit's "push" throws him back)
 ## From VeyrathNightfall's events: soul motes stream from the hero into Veyrath on Hút Hồn (BattleHUD shows "+N HP"); the eaten Tử Khí
 ## ("MIASMA x3 CONSUMED"); "FEARED" and a FEAR n row under the hero's feet while it lasts, "-1 AP" as his turn comes; "ARMOR IGNORED".
@@ -15,6 +16,7 @@ extends Node
 
 const CHEST: Vector2 = Vector2(0.0, -190.0)
 const SKY_TINT: Color = Color(0.62, 0.5, 0.82)
+const SUN: Vector2 = Vector2(560.0, 610.0)
 const MARK: String = "res://assets/sprites/vfx/enemy_veyrath/tu_khi_mark"
 
 var hud: BattleHUD
@@ -23,6 +25,7 @@ var _serial: int = 0
 var _dark: bool = false
 var _tint: Color = Color.WHITE
 var _sky_tw: Tween
+var _sun: VeyrathNightfallFx.Sun
 
 
 static func attach(h: BattleHUD, f: BattleFSM) -> VeyrathNightfallHud:
@@ -51,6 +54,7 @@ func _on_state(st: int) -> void:
 	elif _dark and not st in [BattleFSM.State.ENEMY_TELEGRAPH, BattleFSM.State.ENEMY_HIT_RESOLVE]:
 		_dark = false
 		_sky(Color.WHITE, 0.6)
+		_end_sun(false)
 
 
 ## The attack starts: the sky darkens and every hit's effects are timed from its impact (as EnemyMoveDirector times the clips).
@@ -62,6 +66,8 @@ func _begin() -> void:
 	_tint = Color(SKY_TINT.r * b, SKY_TINT.g * b, SKY_TINT.b * b)
 	_dark = true
 	_sky(_tint, 0.45)
+	_end_sun(false)
+	get_tree().create_timer(0.3).timeout.connect(_raise_sun.bind(_serial))
 	var hold: float = float(fsm.moves.hold_ms(fsm)) / 1000.0
 	var spd: float = maxf(0.1, float(atk.get("speed", 1.0)))
 	var hits: Array = atk.get("hits", []) as Array
@@ -111,7 +117,7 @@ func _pulse(col: Color, up: float, down: float) -> void:
 
 
 func _beat() -> void:
-	_pulse(_tint.lerp(Color(0.9, 0.12, 0.25), 0.45), 0.05, 0.24)
+	_pulse(_tint.lerp(Color(0.62, 0.16, 0.5), 0.45), 0.05, 0.24)
 	EnemyFxKit.shake(hud, 4.0, 0.1)
 
 
@@ -135,10 +141,19 @@ func _shot(d: Dictionary, k: int, travel: float) -> void:
 
 
 func _split() -> void:
-	var foot: Vector2 = hud.hero_actor.global_position
-	VeyrathNightfallFx.split(_world(), Vector2(foot.x + 40.0, foot.y - 900.0), foot, 0.4)
-	_pulse(_tint.lerp(Color(1.0, 0.4, 0.55), 0.55), 0.04, 0.4)   # the sky lights up red as it splits
-	get_tree().create_timer(0.08).timeout.connect(func() -> void: VfxKit.flash(hud, Color(1.0, 0.36, 0.5, 0.28), 0.18))
+	_end_sun(true)
+	_pulse(_tint.lerp(Color(1.0, 0.6, 0.9), 0.5), 0.04, 0.4)   # the sky lights up as it splits
+	get_tree().create_timer(0.05).timeout.connect(func() -> void: VfxKit.flash(hud, Color(0.98, 0.8, 0.92, 0.3), 0.14))
+
+
+func _raise_sun(serial: int) -> void:
+	if serial == _serial and _dark and not is_instance_valid(_sun):
+		_sun = VeyrathNightfallFx.Sun.rise(_world(), SUN, _world().get_child(mini(hud.hero_actor.get_index(), hud.enemy_actor.get_index())))
+
+
+func _end_sun(cut: bool) -> void:
+	if is_instance_valid(_sun): _sun.go(cut)
+	_sun = null
 
 
 func _on_passive(kind: String, value: int) -> void:

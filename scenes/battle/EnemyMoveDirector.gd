@@ -19,7 +19,7 @@ extends Node
 ## played `t` s from the hit's impact (negative: before it) whatever the defence, at "hero_chest" (default), "hero_ground" or a rig point.
 ## An entry with "flare": colour (and "size") is a cross glint there instead (VfxKit.flare: a blade catching the light); "shake": [px, s] shakes the screen
 ## (with "stop": s, a hit-stop as well: Vaelor's Trảm Trọng Lực); "ghosts": n leaves n dark after-images behind him. A projectile (the Kobold Mage's fireballs): "to" (a place as "at") + "travel" (s)
-## carries the sheet there, "aim" turns it along its flight (the sheet drawn flying left), "loop" + "life" (s) keep a looping sheet that long.
+## carries the sheet there ("behind": true draws the sheet behind the hero, the far layer of an effect with depth), "stays": true lets it play although an early press has settled the hit, "aim" turns it along its flight (the sheet drawn flying left), "loop" + "life" (s) keep a looping sheet that long.
 
 const DASH_SEC: float = 0.16
 const DIVE_HANG_SEC: float = 0.1
@@ -27,6 +27,7 @@ const HOME_AFTER_SEC: float = 0.45   # the hero's hop clear of the reaction (_on
 
 var hud: BattleHUD
 var _serial: int = 0
+var _hits: Array = []   # the hits of the attack that began last (the FSM already holds the next one once the last is settled)
 var _behind: bool = false   # the hero stands behind the enemy (U Minh Bộ) until the reaction is over
 var _behind_x: float = 0.0
 
@@ -49,6 +50,7 @@ func begin() -> bool:
 	var spd: float = float(atk.get("speed", 1.0))
 	var hold: float = float(fsm.moves.hold_ms(fsm))
 	var hits: Array = atk.get("hits", [])
+	_hits = hits
 	var any: bool = false
 	for i: int in range(hits.size()):
 		var hit: Dictionary = hits[i] as Dictionary
@@ -59,7 +61,9 @@ func begin() -> bool:
 			if at <= 0.005: hud.enemy_actor.play_clip(clip, spd)
 			else: get_tree().create_timer(at).timeout.connect(_start.bind(_serial, i, clip, spd))
 		elif i == 0: continue   # no clip for the attack: the generic telegraph pose, no rig effects
-		for fx: Variant in hit.get("fx", []):   # a later hit inside one long clip (the Kobold Mage's volley) still has its own effects
+		for fx: Variant in hit.get("fx", []):
+			if (fx as Dictionary).has("on"): continue   # waits for the defence (_on_defense)
+			# a later hit inside one long clip (the Kobold Mage's volley) still has its own effects
 			var t_fx: float = (hold + float(hit.get("impactTimeMs", 0))) / 1000.0 + float((fx as Dictionary).get("t", 0.0)) / spd
 			get_tree().create_timer(maxf(0.01, t_fx)).timeout.connect(_fx.bind(_serial, i, fx as Dictionary))
 		var wave: float = float(hit.get("waveMs", 0)) / 1000.0 / spd
@@ -92,11 +96,13 @@ func _wave(serial: int, idx: int, from: String, sec: float) -> void:
 
 
 func _fx(serial: int, idx: int, d: Dictionary) -> void:
-	if serial != _serial or hud.fsm.hit_index > idx or not hud.fsm.current_state in [BattleFSM.State.ENEMY_TELEGRAPH, BattleFSM.State.ENEMY_HIT_RESOLVE]:
-		return
+	if serial != _serial: return
+	if hud.fsm.hit_index > idx or not hud.fsm.current_state in [BattleFSM.State.ENEMY_TELEGRAPH, BattleFSM.State.ENEMY_HIT_RESOLVE]:
+		if not (bool(d.get("stays", false)) and _still_swinging(idx)): return
 	var at: String = str(d.get("at", "hero_chest"))
 	var hero: UnitActor = hud.hero_actor
 	var pos: Vector2 = hero.global_position + (Vector2(0.0, -190.0) if at == "hero_chest" else Vector2.ZERO)
+	if at == "hero_home": pos += hero._home_pos - hero.position   # where he stands, though a blow is still driving him back
 	if not at.begins_with("hero"):
 		pos = hud.enemy_actor.rig_view().point_world(at)
 	pos += Vector2(float(d.get("dx", 0.0)), float(d.get("dy", 0.0)))
@@ -105,6 +111,9 @@ func _fx(serial: int, idx: int, d: Dictionary) -> void:
 	if d.has("ghosts"): hud.enemy_actor.spawn_afterimage_trail(int(d["ghosts"]), 0.03, Color(0.55, 0.16, 0.14, 0.6))
 	if not d.has("id"): return
 	var opts: Dictionary = {"px": float(d.get("px", 3.3)), "rot": float(d.get("rot", 0.0)), "flip_x": bool(d.get("flip", false)), "additive": bool(d.get("additive", false)), "z": 34, "speed": float(d.get("speed", 1.0))}
+	if bool(d.get("behind", false)):   # the far layer of an effect with depth: drawn behind the hero
+		opts["behind"] = hero
+		opts["z"] = 0
 	if d.has("to"):   # a projectile: from `at` to `to` in `travel` s
 		var to: Vector2 = _place(str(d["to"])) + Vector2(float(d.get("to_dx", 0.0)), float(d.get("to_dy", 0.0)))
 		opts["to"] = to
@@ -120,6 +129,12 @@ func _place(at: String) -> Vector2:
 	var hero: UnitActor = hud.hero_actor
 	if at.begins_with("hero"): return hero.global_position + (Vector2(0.0, -190.0) if at == "hero_chest" else Vector2.ZERO)
 	return hud.enemy_actor.rig_view().point_world(at)
+
+
+## An early press settles the hit before the blade arrives: an effect that "stays" still plays while the enemy's clip of that hit runs on.
+func _still_swinging(idx: int) -> bool:
+	var rig: CutoutRig = hud.enemy_actor.rig_view().rig
+	return idx < _hits.size() and rig.playing and rig.current == str((_hits[idx] as Dictionary).get("clip", ""))
 
 
 func _start(serial: int, idx: int, clip: String, spd: float) -> void:
@@ -191,6 +206,8 @@ func _has_clips(atk: Dictionary) -> bool:
 func _on_defense(result: String, _dmg: int) -> void:
 	var hero: UnitActor = hud.hero_actor
 	var atk: Dictionary = hud.fsm.active_attack
+	for fx: Variant in _hit(atk).get("fx", []):   # "on": "HIT": what bursts out of the blow only when it lands, as the HP goes
+		if str((fx as Dictionary).get("on", "")) == result: _fx(_serial, hud.fsm.hit_index, fx as Dictionary)
 	if _behind:
 		var tw: Tween = hero.create_tween()
 		hero.adopt_action_tween(tw)

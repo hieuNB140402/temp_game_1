@@ -57,9 +57,7 @@ func _on_state(state: int) -> void:
 		match str(hit.get("souleye", "")):
 			"beam": _at(t_imp - BEAM_LEAD / spd, i, fx.beam)
 			"chain": _at(t_imp - VeyrathSoulEyeFx.FLY_SEC / spd, i, func() -> void: fx.throw(str(_outcome.get(i, ""))))
-			"burst":
-				_at(t_imp - TAUT_LEAD / spd, i, func() -> void: fx.taut = true)
-				_at(t_imp, i, fx.burst)
+			"burst": _at(t_imp - TAUT_LEAD / spd, i, func() -> void: fx.taut = true)   # it bursts when the hit is settled (_on_defense)
 
 
 func _at(t: float, idx: int, action: Callable) -> void:
@@ -81,14 +79,18 @@ func _on_defense(result: String, _dmg: int) -> void:
 	var parried: bool = result in ["PARRY", "PERFECT_PARRY"]
 	match kind:
 		"beam":
-			if result == "HIT": fx.beam_hit()
-			elif parried: VfxKit.later(hud, UnitActor.CLASH_LEAD_SEC, func() -> void: fx.deflect(_contact()))
+			if parried: VfxKit.later(hud, UnitActor.CLASH_LEAD_SEC, func() -> void: fx.deflect(_contact()))
 		"chain":
-			if fx.state == "": _outcome[fsm.hit_index] = result   # met before it was thrown
+			if fx.state == "" and result == "PERFECT_DODGE": fx.throw(result)   # the attack ends here: the chain still flies, into the air he left
+			elif fx.state == "": _outcome[fsm.hit_index] = result   # met before it was thrown
 			else: fx.outcome(result)
 		"burst":
 			fx.taut = false
-			if parried: VfxKit.later(hud, UnitActor.CLASH_LEAD_SEC, func() -> void: fx.cut(_contact()))
+			if parried:
+				fx.cutting = true
+				VfxKit.later(hud, UnitActor.CLASH_LEAD_SEC, func() -> void: fx.cut(_contact()))
+			else: fx.burst()
+			if result == "HIT": fx.drain()   # Hút Hồn
 
 
 ## Where the katana meets what comes at it (as ClashFx: 40% up the blade once the parry stroke has put it there).
@@ -109,5 +111,3 @@ func _on_passive(kind: String, _value: int) -> void:
 		"souleye_break":
 			_serial += 1   # the attack ends here: nothing more of it plays
 			VfxKit.later(hud, 0.1, func() -> void: hud.enemy_actor.play_clip("atk_souleye_break"))
-		"souleye_drain":
-			fx.drain()

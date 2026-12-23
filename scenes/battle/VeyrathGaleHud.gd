@@ -5,9 +5,6 @@ extends Node
 ##   Bleed and Miasma rows when they show) and dark motes around his head; through the blinded enemy turn a violet haze over the field
 ##   (the Blind Fog shader, tinted), the glints and the cue go pale (EnemyMoveDirector, HudCues).
 ##   A torn buff: shards in its colour off his chest, a glint, "BUFF TORN" and the buff's name.
-##   The hits' own effects, from their "fx" entries (EnemyMoveDirector ignores these keys), timed like EnemyMoveDirector's (t s from the
-##   hit's impact): {"gust": "out" | "in", "t", "travel"} wind across the arena; {"vortex": sheet, "t", "life", "px", "dy", "additive"} the
-##   kit's looping vortex at the hero's feet for `life` s, with bone ash spun up in it.
 ## Attached by PassiveHud for every fight; it shows nothing unless the enemy's attacks use it. A second attach only rebinds the FSM.
 
 const FOG_SHADER: Shader = preload("res://assets/shaders/fog.gdshader")
@@ -20,7 +17,6 @@ var hud: BattleHUD
 var fsm: BattleFSM
 var _motes: CPUParticles2D
 var _haze: Node2D
-var _serial: int = 0
 var _poll: float = 0.0
 
 
@@ -76,44 +72,6 @@ func _on_state(state: int) -> void:
 	if fsm == null: return
 	var blinded: bool = fsm.mech.blind < 1.0 and not fsm.mech.fog_on() and state in [BattleFSM.State.ENEMY_TELEGRAPH, BattleFSM.State.ENEMY_HIT_RESOLVE]
 	_set_haze(blinded)
-	if state == BattleFSM.State.ENEMY_TELEGRAPH: _schedule()
-
-
-## The active attack's own effects, each at its hit's impact + t (the FSM's telegraph hold, then the hit's impactTimeMs).
-func _schedule() -> void:
-	_serial += 1
-	var atk: Dictionary = fsm.active_attack
-	var spd: float = float(atk.get("speed", 1.0))
-	var hold: float = float(fsm.moves.hold_ms(fsm))
-	var hits: Array = atk.get("hits", []) as Array
-	for i: int in range(hits.size()):
-		var hit: Dictionary = hits[i] as Dictionary
-		for fx: Variant in hit.get("fx", []):
-			var d: Dictionary = fx as Dictionary
-			if not (d.has("gust") or d.has("vortex")): continue
-			var at: float = (hold + float(hit.get("impactTimeMs", 0))) / 1000.0 + float(d.get("t", 0.0)) / spd
-			VfxKit.later(self, maxf(0.01, at), _fx.bind(_serial, i, d, spd), false)
-
-
-func _fx(serial: int, idx: int, d: Dictionary, spd: float) -> void:
-	if serial != _serial or fsm.hit_index > idx or not fsm.current_state in [BattleFSM.State.ENEMY_TELEGRAPH, BattleFSM.State.ENEMY_HIT_RESOLVE]:
-		return   # the attack ended (a stagger cut it short, the hero fell) or a new one began
-	var hero: UnitActor = hud.hero_actor
-	var foe: UnitActor = hud.enemy_actor
-	var gy: float = hero.global_position.y
-	if d.has("gust"):
-		var sec: float = float(d.get("travel", 0.1)) / spd
-		if str(d["gust"]) == "in":   # sucked back: from behind the hero to him
-			VeyrathGaleFx.gust(_world(), hero.global_position.x - 260.0, foe.global_position.x - 140.0, gy, sec, 7)
-		else:
-			VeyrathGaleFx.gust(_world(), foe.global_position.x - 150.0, hero.global_position.x, gy, sec)
-			VfxKit.later(self, sec, func() -> void: VeyrathGaleFx.puff(_world(), hero.to_global(CHEST), -1.0), false)
-	if d.has("vortex"):
-		var life: float = float(d.get("life", 0.8)) / spd
-		var at: Vector2 = hero.global_position + Vector2(float(d.get("dx", 0.0)), float(d.get("dy", 0.0)))
-		FxFlip.play(_world(), str(d["vortex"]), at, {"px": float(d.get("px", 4.2)), "loop": true, "life": life, "z": 34, "speed": spd,
-				"additive": bool(d.get("additive", false))})
-		VeyrathGaleFx.swirl(_world(), hero.global_position, foe.global_position.x, life * 0.9)
 
 
 ## Through the blinded enemy turn: the Blind Fog shader, tinted violet, fading in and out (drawn like CombatMechHud's fog).

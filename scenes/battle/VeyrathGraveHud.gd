@@ -4,24 +4,17 @@ extends Node
 ## (EnemyMoveDirector ignores these keys), timed like EnemyMoveDirector's (t s from the hit's impact, divided by the attack's speed):
 ##   {"mist": "roll", "t", "travel"}   mist pours off the blade and the grave mist (VeyrathGraveFx.Mist) rolls from under Veyrath to the
 ##       hero in `travel` s (it reaches him on the impact) and on across the floor; it stays until the attack is over, then dithers away.
-##   {"tell": 1 | 2, "t", "life"}   cracks and a glowing ring under the hero for `life` s: one burst (1), or three (2) in a line from
-##       Veyrath's side to under the hero (the kit's sheets burst along it in turn, the biggest under him).
-##   {"spikes": 1 | 2, "t"}   the debris of that burst (the kit's grave_spikes sheets themselves are plain "id" entries).
-##   {"phantom": 1, "t", "travel"}   the phantom scythe (grave_phantom + two afterimages) leaves the blade level at the hero's chest
-##       height and crosses him `travel` s later, on across the arena.
+##   {"phantom": 1, "t", "travel"}   the reaper (grave_reaper) leaves the blade level at the hero's chest
+##       height, its scythe's point crosses him `travel` s later, and it flies on across the arena.
 ## The defence: a hit's "graveDodge" says how the hero gets clear of it when he dodges: "hop" (straight up, the mist's billow and the
 ## level sweep pass under him), "leap" (up and back, out of the spikes) or "clear" (farther back, and he waits there until the rocks
-## crumble: Vaelor's Void Wave). A parried phantom shatters on his blade. A mist hit that lands
-## billows round him. "grave_buffs" (VeyrathGrave): "BUFFS -1 TURN", each buff's turns, and a ring of its colour closing on him.
+## crumble: Vaelor's Void Wave). A parried phantom bursts on his blade. "grave_buffs" (VeyrathGrave): "BUFFS -1 TURN", each buff's turns, and a ring of its colour closing on him.
 ## Attached by PassiveHud for every fight; it shows nothing unless the enemy's attacks use it. A second attach only rebinds the FSM.
 
-const PHANTOM: String = "res://assets/sprites/vfx/enemy_veyrath/grave_phantom"
-const GHOST: String = "res://assets/sprites/vfx/enemy_veyrath/grave_phantom_ghost"
-const SHARD: String = "res://assets/sprites/vfx/enemy_veyrath/grave_shard"
+const PHANTOM: String = "res://assets/sprites/vfx/enemy_veyrath/grave_reaper"
+const BREAK: String = "res://assets/sprites/vfx/enemy_veyrath/reaper_break"
+const PX: float = 4.96   # the hero's pixel
 const CHEST: Vector2 = Vector2(0.0, -190.0)
-const SPOTS_1: Array[float] = [0.0]
-const SPOTS_2: Array[float] = [0.0, 155.0, 300.0]   # a fissure of spikes running from Veyrath's side to the big burst under the hero
-const LEAD: float = 80.0   # the phantom's blade tip runs this far ahead of the point it is played at (grave_phantom's pivot, at px 5)
 
 var hud: BattleHUD
 var fsm: BattleFSM
@@ -75,7 +68,7 @@ func _schedule() -> void:
 		var hit: Dictionary = hits[i] as Dictionary
 		for fx: Variant in hit.get("fx", []):
 			var d: Dictionary = fx as Dictionary
-			if not (d.has("mist") or d.has("tell") or d.has("spikes") or d.has("phantom")): continue
+			if not (d.has("mist") or d.has("phantom")): continue
 			var at: float = (hold + float(hit.get("impactTimeMs", 0))) / 1000.0 + float(d.get("t", 0.0)) / spd
 			VfxKit.later(self, maxf(0.01, at), _fx.bind(_serial, i, d, spd), false)
 
@@ -93,12 +86,6 @@ func _fx(serial: int, idx: int, d: Dictionary, spd: float) -> void:
 			add_child(_mist)
 			_mist.setup(world, hero)
 		_mist.roll(hud.enemy_actor.global_position.x - 60.0, hero.global_position.x, float(d.get("travel", 0.24)) / spd)
-	if d.has("tell"):
-		var wide: bool = int(d["tell"]) >= 2
-		VeyrathGraveFx.tell(world, hero.global_position + Vector2(0.0, 4.0), SPOTS_2 if wide else SPOTS_1, 150.0 if not wide else 120.0,
-				float(d.get("life", 0.5)) / spd)
-	if d.has("spikes"):
-		VeyrathGraveFx.burst(world, hero.global_position, SPOTS_2 if int(d["spikes"]) >= 2 else SPOTS_1)
 	if d.has("phantom"):
 		_phantom(world, hero, rv, float(d.get("travel", 0.1)) / spd)
 
@@ -107,15 +94,11 @@ func _fx(serial: int, idx: int, d: Dictionary, spd: float) -> void:
 func _phantom(world: Node2D, hero: UnitActor, rv: RigView, sec: float) -> void:
 	var y: float = hero.global_position.y + CHEST.y
 	var x0: float = rv.point_world("scythe_tip").x if rv != null else hud.enemy_actor.global_position.x - 260.0
-	var x1: float = -260.0
-	var total: float = sec * (x0 - x1) / maxf(1.0, x0 - hero.global_position.x - LEAD)   # its blade's tip meets the hero on the impact
+	var x1: float = -260.0 - 150.0 * PX   # its shroud is long
+	var total: float = sec * (x0 - x1) / maxf(1.0, x0 - hero.global_position.x)   # its blade's tip meets the hero on the impact
 	_phantoms.clear()
-	var main: AnimatedSprite2D = FxFlip.play(world, PHANTOM, Vector2(x0, y), {"px": 5.0, "to": Vector2(x1, y), "travel": total, "z": 36})
-	for k: int in range(2):
-		var g: AnimatedSprite2D = FxFlip.play(world, GHOST, Vector2(x0, y), {"px": 5.0, "to": Vector2(x1, y), "travel": total, "z": 35,
-				"delay": 0.035 * float(k + 1)})
-		if g != null: _phantoms.append(g)
-	if main != null: _phantoms.insert(0, main)
+	var main: AnimatedSprite2D = FxFlip.play(world, PHANTOM, Vector2(x0, y), {"px": PX, "to": Vector2(x1, y), "travel": total, "z": 36, "loop": true, "life": total})
+	if main != null: _phantoms.append(main)
 	VfxKit.flare(world, Vector2(x0, y), Color("f4d6ff"), 90.0, 0.25, deg_to_rad(10.0))
 
 
@@ -131,16 +114,12 @@ func _on_defense(result: String, _dmg: int) -> void:
 	if hit.is_empty(): return
 	var hero: UnitActor = hud.hero_actor
 	var is_phantom: bool = false
-	var is_mist: bool = false
 	for fx: Variant in hit.get("fx", []):
 		is_phantom = is_phantom or (fx as Dictionary).has("phantom")
-		is_mist = is_mist or (fx as Dictionary).has("mist")
 	if result in ["PARRY", "PERFECT_PARRY"] and is_phantom:
 		_shatter(hero)
 	elif result in ["DODGE", "PERFECT_DODGE"] and hit.has("graveDodge"):
 		_hop(hero, str(hit["graveDodge"]))
-	elif result == "HIT" and is_mist:
-		VeyrathGraveFx.puff(_world(), hero.global_position + Vector2(0.0, -30.0))
 
 
 func _hop(hero: UnitActor, kind: String) -> void:
@@ -159,14 +138,13 @@ func _hop(hero: UnitActor, kind: String) -> void:
 	tw.chain().tween_callback(hero.set_pose.bind("idle"))
 
 
-## A parried phantom breaks on the hero's blade: it stops there in a spray of violet shards; its afterimages vanish.
+## A parried phantom breaks on the hero's blade: it is torn to rags of smoke there.
 func _shatter(hero: UnitActor) -> void:
 	var at: Vector2 = hero.global_position + CHEST + Vector2(70.0, 0.0)
 	for p: AnimatedSprite2D in _phantoms:
 		if is_instance_valid(p): p.queue_free()
 	_phantoms.clear()
-	FxFlip.play(_world(), SHARD, at, {"px": 5.0, "z": 37})
-	FxFlip.play(_world(), SHARD, at + Vector2(40.0, -20.0), {"px": 4.0, "z": 37, "delay": 0.05, "flip_x": true})
+	FxFlip.play(_world(), BREAK, at, {"px": PX, "z": 37})
 	VfxKit.flare(_world(), at, Color("f4d6ff"), 150.0, 0.3, deg_to_rad(18.0))
 
 

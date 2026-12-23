@@ -23,6 +23,7 @@ func setup(rig: CutoutRig) -> void:
 		if joint == null: continue
 		var spr := AnimatedSprite2D.new()
 		spr.sprite_frames = sf
+		spr.material = FxFlip.ink(id)
 		spr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		spr.scale = Vector2(cell, cell)
 		var tex: Texture2D = sf.get_frame_texture("default", 0)

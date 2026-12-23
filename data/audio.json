@@ -2919,16 +2919,20 @@
         "atk_scythe_1": {
           "layers": [
             {
+              "key": "veyrath_gale_takeoff",
+              "delayMs": 300
+            },
+            {
               "key": "veyrath_scythe_draw",
-              "delayMs": 120
+              "delayMs": 1000
             },
             {
               "key": "veyrath_scythe_cut",
-              "delayMs": 470
+              "delayMs": 1190
             },
             {
               "key": "veyrath_scythe_bite",
-              "delayMs": 700
+              "delayMs": 1400
             }
           ]
         },
@@ -2948,19 +2952,23 @@
             },
             {
               "key": "veyrath_death_ash",
-              "delayMs": 1880
+              "delayMs": 2080
             }
           ]
         },
         "atk_rend_1": {
           "layers": [
             {
+              "key": "veyrath_gale_takeoff",
+              "delayMs": 300
+            },
+            {
               "key": "veyrath_rend_coil",
-              "delayMs": 60
+              "delayMs": 760
             },
             {
               "key": "veyrath_rend_claw",
-              "delayMs": 560
+              "delayMs": 1260
             }
           ]
         },
@@ -2988,11 +2996,11 @@
           "layers": [
             {
               "key": "veyrath_gale_spread",
-              "delayMs": 0
+              "delayMs": 540
             },
             {
               "key": "veyrath_gale_gust",
-              "delayMs": 640
+              "delayMs": 1180
             }
           ]
         },
@@ -3000,11 +3008,11 @@
           "layers": [
             {
               "key": "veyrath_gale_vortex",
-              "delayMs": 240
+              "delayMs": 280
             },
             {
               "key": "veyrath_gale_takeoff",
-              "delayMs": 760
+              "delayMs": 800
             }
           ]
         },
@@ -3012,11 +3020,11 @@
           "layers": [
             {
               "key": "veyrath_gale_dive",
-              "delayMs": 420
+              "delayMs": 400
             },
             {
               "key": "veyrath_gale_impact",
-              "delayMs": 780
+              "delayMs": 760
             }
           ]
         },
@@ -3024,11 +3032,11 @@
           "layers": [
             {
               "key": "veyrath_souleye_charge",
-              "delayMs": 80
+              "delayMs": 620
             },
             {
               "key": "veyrath_souleye_beam",
-              "delayMs": 610
+              "delayMs": 1150
             }
           ]
         },
@@ -3036,7 +3044,7 @@
           "layers": [
             {
               "key": "veyrath_souleye_beam",
-              "delayMs": 350
+              "delayMs": 360
             }
           ]
         },
@@ -3044,11 +3052,11 @@
           "layers": [
             {
               "key": "veyrath_souleye_gem",
-              "delayMs": 260
+              "delayMs": 210
             },
             {
               "key": "veyrath_souleye_chain_throw",
-              "delayMs": 480
+              "delayMs": 430
             }
           ]
         },
@@ -3056,23 +3064,27 @@
           "layers": [
             {
               "key": "veyrath_souleye_gem",
-              "delayMs": 300
+              "delayMs": 280
             },
             {
               "key": "veyrath_souleye_burst",
-              "delayMs": 540
+              "delayMs": 520
             }
           ]
         },
         "atk_frenzy_1": {
           "layers": [
             {
+              "key": "veyrath_gale_takeoff",
+              "delayMs": 300
+            },
+            {
               "key": "veyrath_frenzy_twirl",
-              "delayMs": 80
+              "delayMs": 760
             },
             {
               "key": "veyrath_frenzy_thrust",
-              "delayMs": 590
+              "delayMs": 1180
             }
           ]
         },
@@ -3080,7 +3092,7 @@
           "layers": [
             {
               "key": "veyrath_frenzy_hook",
-              "delayMs": 250
+              "delayMs": 230
             }
           ]
         },
@@ -3088,7 +3100,7 @@
           "layers": [
             {
               "key": "veyrath_frenzy_spin",
-              "delayMs": 300
+              "delayMs": 260
             }
           ]
         },
@@ -3096,7 +3108,7 @@
           "layers": [
             {
               "key": "veyrath_frenzy_hip",
-              "delayMs": 270
+              "delayMs": 230
             }
           ]
         },
@@ -3104,11 +3116,11 @@
           "layers": [
             {
               "key": "veyrath_frenzy_leap",
-              "delayMs": 330
+              "delayMs": 260
             },
             {
               "key": "veyrath_frenzy_cleave",
-              "delayMs": 720
+              "delayMs": 660
             }
           ]
         },
@@ -3116,11 +3128,11 @@
           "layers": [
             {
               "key": "veyrath_grave_rise",
-              "delayMs": 180
+              "delayMs": 340
             },
             {
               "key": "veyrath_grave_mist",
-              "delayMs": 720
+              "delayMs": 980
             }
           ]
         },
@@ -3128,11 +3140,11 @@
           "layers": [
             {
               "key": "veyrath_grave_tell",
-              "delayMs": 80
+              "delayMs": 60
             },
             {
               "key": "veyrath_grave_spike",
-              "delayMs": 600
+              "delayMs": 580
             }
           ]
         },
@@ -3140,11 +3152,11 @@
           "layers": [
             {
               "key": "veyrath_grave_tell",
-              "delayMs": 100
+              "delayMs": 110
             },
             {
               "key": "veyrath_grave_spikes_big",
-              "delayMs": 620
+              "delayMs": 630
             }
           ]
         },
@@ -3168,11 +3180,11 @@
             },
             {
               "key": "veyrath_nightfall_heart",
-              "delayMs": 690
+              "delayMs": 1040
             },
             {
               "key": "veyrath_nightfall_gem",
-              "delayMs": 1130
+              "delayMs": 1480
             }
           ]
         },
@@ -3180,11 +3192,11 @@
           "layers": [
             {
               "key": "veyrath_nightfall_glide",
-              "delayMs": 40
+              "delayMs": 190
             },
             {
               "key": "veyrath_nightfall_cut",
-              "delayMs": 200
+              "delayMs": 350
             }
           ]
         },
@@ -3192,7 +3204,7 @@
           "layers": [
             {
               "key": "veyrath_nightfall_xcut",
-              "delayMs": 210
+              "delayMs": 310
             }
           ]
         },
@@ -3200,7 +3212,7 @@
           "layers": [
             {
               "key": "veyrath_nightfall_wings",
-              "delayMs": 0
+              "delayMs": 70
             }
           ]
         },
@@ -3208,7 +3220,7 @@
           "layers": [
             {
               "key": "veyrath_nightfall_hook",
-              "delayMs": 140
+              "delayMs": 250
             }
           ]
         },
@@ -3216,11 +3228,11 @@
           "layers": [
             {
               "key": "veyrath_nightfall_rise",
-              "delayMs": 0
+              "delayMs": 180
             },
             {
               "key": "veyrath_nightfall_sky",
-              "delayMs": 700
+              "delayMs": 800
             }
           ]
         }

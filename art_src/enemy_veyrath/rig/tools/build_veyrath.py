@@ -14,7 +14,10 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).parent))
 import veyrath_anims  # noqa: E402
+import veyrath_clean  # noqa: E402
+import veyrath_hand  # noqa: E402
 import veyrath_pose  # noqa: E402
+import veyrath_tail  # noqa: E402
 
 SRC = Path(sys.argv[1])
 OUT = Path(sys.argv[2])
@@ -37,10 +40,17 @@ def main() -> None:
     bones = {b["name"]: b for b in sk["bones"]}
     ref = np.asarray(Image.open(SRC / "demon_128.png").convert("RGBA"))
     parts, rest = [], np.zeros((128, 128, 4), np.uint8)
-    for z, name in enumerate(sk["draw_order"]):
+    cells = {}
+    for name in sk["draw_order"]:
         a = np.asarray(Image.open(SRC / "parts_128x128" / f"{name}.png").convert("RGBA")).copy()
         if name not in SOFT:
             a[..., 3] = np.where(a[..., 3] > 128, 255, 0)
+        cells[name] = a
+    veyrath_clean.fix(cells)
+    Image.new("RGBA", (4, 4), (0, 0, 0, 0)).save(OUT / "_empty.png")
+    parts.append({"name": "ground", "texture": "_empty.png", "z": 0, "parent": "", "pivot": list(ANCHOR), "origin": list(ANCHOR)})   # never moves: ground effects sit on it
+    for z, name in enumerate(sk["draw_order"]):
+        a = cells[name]
         ys, xs = np.nonzero(a[..., 3])
         y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
         crop = a[y0:y1, x0:x1]
@@ -51,6 +61,7 @@ def main() -> None:
                       "pivot": to_rig(b["world_pos"]["x"], b["world_pos"]["y"]), "origin": to_rig(x0, y0)})
         m = a[..., 3] > 128
         rest[m] = a[m]
+    parts += veyrath_hand.add(OUT, parts, G) + veyrath_tail.add(OUT, parts, G, ANCHOR)      # drawn parts, hidden unless a clip shows them
     om = ref[..., 3] > 128
     off = int(((rest[..., 3] > 0) != om).sum() + (om & (np.abs(rest[..., :3].astype(int) - ref[..., :3]).max(-1) > 0)).sum())
     print("rest pose vs demon_128.png: %d px off" % off)
@@ -88,7 +99,9 @@ def main() -> None:
         rig["smears"] += meta.get("smears", [])
         rig["bursts"].update(meta.get("bursts", {}))
         rig["fx_points"].update(meta.get("fx_points", {}))
+        rig.setdefault("loops", []).extend(meta.get("loops", []))
         if meta.get("rims"): rig.setdefault("rims", []).extend(meta["rims"])   # EnemyRigRim (skill 2's tail; its clips carry them too)
+    veyrath_hand.hide(rig["anims"]); veyrath_tail.hide(rig["anims"])
     (OUT / "rig.json").write_text(json.dumps(rig, indent=1, ensure_ascii=False))
     big = Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0))
     big.alpha_composite(Image.fromarray(rest, "RGBA").resize((128 * G, 128 * G), Image.NEAREST), tuple(int(v) for v in to_rig(0, 0)))

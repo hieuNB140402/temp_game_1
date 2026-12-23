@@ -1,21 +1,14 @@
 class_name VeyrathGraveFx
 extends RefCounted
-## The arena effects of Mưa Khí Mộ Địa (VeyrathGraveHud plays them), all on a 5 px pixel grid with hard edges and ordered dithering:
+## The arena effects of Mưa Khí Mộ Địa that are drawn in code (VeyrathGraveHud plays them); the graves, the rain, the wave, the bones, the hand
+## and the reaper are sheets (art_src/enemy_veyrath/fx/grave.py) played from the attack's "fx":
 ##   Mist   the grave mist: two banks of the grave_mist shader (behind the fighters, and a thin skin in front of their feet) that roll in
 ##          from Veyrath's side with a billow on the front, cover the floor through the attack and dither away after it.
-##   tell   where the spikes will burst: cracks run out from under the hero, a violet ring glows and pulses, motes rise; it flashes as they burst.
-##   burst  the spikes' debris: stone chips, bone flakes and violet sparks thrown up.   pour  mist falling off the blade.   puff  mist
-##          billowing round the hero when it engulfs him.   drain  a buff losing a turn: a ring of its colour closing on him, motes falling.
+##   pour   mist falling off the blade.   drain  a buff losing a turn: a ring of its colour closing on him, motes falling.
 
 const CELL: float = 5.0
-const VIOLET: Color = Color("b442e8")
-const PINK: Color = Color("ff4d9b")
 const PALE: Color = Color("f4d6ff")
-const INK: Color = Color("2a1038")
-const MIST: Array[Color] = [Color("8f7aa8"), Color("5c4a74"), Color("3a2c4a")]
-const BONE: Color = Color("e2cfa6")
-const STONE: Color = Color("59453b")
-const SAND: Color = Color("9e825e")
+const MIST: Array[Color] = [Color("683a8a"), Color("28123a"), Color("16081f")]
 const BAYER: Array[int] = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]
 
 
@@ -30,6 +23,7 @@ class Mist extends Node:
 	const Y0: float = 820.0
 	const W: float = 1160.0
 	const ROWS: int = 50
+	const DOT: float = 4.96   # the hero's pixel
 	var front_x: float = 9999.0
 	var crest: float = 1.0
 	var dens: float = 1.0
@@ -37,7 +31,7 @@ class Mist extends Node:
 	var _layers: Array[Node2D] = []
 
 	func setup(world: Node2D, hero: Node2D) -> void:
-		var cells := Vector2i(ceili(W / CELL), ROWS)
+		var cells := Vector2i(ceili(W / DOT), ROWS)
 		for layer: int in range(2):
 			var n := Node2D.new()
 			n.name = "GraveMist%d" % layer
@@ -52,7 +46,7 @@ class Mist extends Node:
 			var mat := ShaderMaterial.new()
 			mat.shader = SHADER
 			mat.set_shader_parameter("cells", Vector2(cells))
-			mat.set_shader_parameter("floor_row", (hero.global_position.y - Y0) / CELL)
+			mat.set_shader_parameter("floor_row", (hero.global_position.y - Y0) / DOT)
 			mat.set_shader_parameter("layer", float(layer))
 			rect.material = mat
 			vp.add_child(rect)
@@ -61,7 +55,7 @@ class Mist extends Node:
 			spr.texture = vp.get_texture()
 			spr.centered = false
 			spr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-			spr.scale = Vector2(CELL, CELL)
+			spr.scale = Vector2(DOT, DOT)
 			spr.position = Vector2(X0, Y0)
 			n.add_child(spr)
 			world.add_child(n)
@@ -94,79 +88,9 @@ class Mist extends Node:
 
 	func _push() -> void:
 		for m: ShaderMaterial in _mats:
-			m.set_shader_parameter("front", (front_x - X0) / CELL)
+			m.set_shader_parameter("front", (front_x - X0) / DOT)
 			m.set_shader_parameter("crest", crest)
 			m.set_shader_parameter("dens", dens)
-
-
-## Cracks and a glowing ring on the floor where the spikes will burst. spots: x offsets (px) of each burst from `pos`.
-class _Tell extends Node2D:
-	var life: float = 0.5
-	var spots: Array[float] = [0.0]
-	var rx: float = 130.0
-	var _t: float = 0.0
-	var _cracks: Array = []   # per spot: [[Vector2i cell, ...] per crack]
-
-	func build(seed_i: int) -> void:
-		var rng := RandomNumberGenerator.new()
-		rng.seed = seed_i
-		for s: float in spots:
-			var list: Array = []
-			for k: int in range(7):
-				var ang: float = TAU * float(k) / 7.0 + rng.randf_range(-0.3, 0.3)
-				var dir := Vector2(cos(ang), sin(ang) * 0.24)
-				var p := Vector2(s, 0.0)
-				var cells: Array[Vector2i] = []
-				var n: int = int(rx / CELL * rng.randf_range(0.7, 1.0))
-				for i: int in range(n):
-					p += dir * CELL + Vector2(rng.randf_range(-0.6, 0.6), rng.randf_range(-0.5, 0.5)) * CELL * 0.6
-					var c := Vector2i(roundi(p.x / CELL), roundi(p.y / CELL))
-					if cells.is_empty() or cells[cells.size() - 1] != c: cells.append(c)
-				list.append(cells)
-			_cracks.append(list)
-
-	func _process(delta: float) -> void:
-		_t += delta
-		if _t > life + 0.12:
-			queue_free()
-			return
-		queue_redraw()
-
-	func _draw() -> void:
-		var u: float = clampf(_t / life, 0.0, 1.0)
-		var flash: bool = _t >= life
-		var pulse: float = 0.5 + 0.5 * sin(_t * 26.0)
-		for si: int in range(spots.size()):
-			var sx: float = spots[si]
-			var r: float = rx * (0.45 + 0.55 * u)
-			var ry: float = r * 0.3
-			var keep: float = (0.2 + 0.5 * u + 0.15 * pulse) * (0.0 if flash else 1.0)
-			var gx: int = ceili(r / CELL)
-			var gy: int = ceili(ry / CELL)
-			for y: int in range(-gy, gy + 1):
-				for x: int in range(-gx, gx + 1):
-					var e: float = pow(float(x) * CELL / r, 2.0) + pow(float(y) * CELL / maxf(1.0, ry), 2.0)
-					if e > 1.0: continue
-					var cx: int = x + roundi(sx / CELL)
-					var rim: bool = e > 0.6
-					if rim and VeyrathGraveFx.dither(cx, y) < 0.35 + 0.65 * u: _cell(cx, y, Color(VIOLET.lerp(PINK, 0.4 + 0.6 * pulse * u), 1.0))
-					elif VeyrathGraveFx.dither(cx, y) < keep * (1.0 - e * 0.5): _cell(cx, y, Color(VIOLET, 0.85))
-			var shown: float = clampf(u * 1.4, 0.0, 1.0)
-			for crack: Variant in _cracks[si]:
-				var cells: Array = crack as Array
-				var n: int = int(float(cells.size()) * shown)
-				for i: int in range(n):
-					var c: Vector2i = cells[i]
-					var hot: bool = flash or (u > 0.75 and pulse > 0.5)
-					_cell(c.x, c.y - 0, PALE if hot else (PINK if i < n - 1 else VIOLET))
-					_cell(c.x, c.y + 1, INK)
-			for m: int in range(9):   # motes rising off the glow
-				var ph: float = fmod(_t * 1.6 + float(m) * 0.37 + float(si) * 0.21, 1.0)
-				var mx: int = roundi((sx + (float(m) - 4.0) * r * 0.2) / CELL)
-				if u > 0.15: _cell(mx, -roundi(ph * 26.0) - (m % 3), Color(PINK if m % 2 == 0 else PALE, 1.0 - ph * 0.8))
-
-	func _cell(x: int, y: int, col: Color) -> void:
-		draw_rect(Rect2(Vector2(float(x), float(y)) * CELL - Vector2(CELL, CELL) * 0.5, Vector2(CELL, CELL)), col)
 
 
 ## A ring of a buff's colour closing on the hero (a turn drained away).
@@ -192,46 +116,12 @@ class _Ring extends Node2D:
 			draw_rect(Rect2(Vector2(c) * CELL, Vector2(CELL, CELL)), col if i % 3 else PALE)
 
 
-static func tell(world: Node2D, pos: Vector2, spots: Array[float], radius: float, life: float) -> void:
-	var t := _Tell.new()
-	t.life = life
-	t.spots = spots
-	t.rx = radius
-	t.z_index = 12
-	t.build(int(pos.x) + spots.size() * 31)
-	world.add_child(t)
-	t.global_position = pos
-
-
-static func burst(world: Node2D, pos: Vector2, spots: Array[float]) -> void:
-	for s: float in spots:
-		var at: Vector2 = pos + Vector2(s, 0.0)
-		var stone := EnemyFxKit.emitter(world, EnemyFxKit.pixel(), 16, 0.7, Vector2(0, 1500), Vector2.UP, 40.0, 420.0, 820.0, 5.0, 10.0,
-				EnemyFxKit.steps([STONE, SAND, STONE]), true)
-		var bone := EnemyFxKit.emitter(world, EnemyFxKit.pixel(), 10, 0.8, Vector2(0, 1300), Vector2.UP, 55.0, 380.0, 760.0, 5.0, 8.0,
-				EnemyFxKit.steps([BONE, BONE, Color(BONE, 0.0)]))
-		var spark := EnemyFxKit.emitter(world, EnemyFxKit.pixel(), 14, 0.5, Vector2(0, 400), Vector2.UP, 70.0, 300.0, 700.0, 5.0, 5.0,
-				EnemyFxKit.steps([PALE, PINK, VIOLET, Color(VIOLET, 0.0)]))
-		for e: CPUParticles2D in [stone, bone, spark]:
-			EnemyFxKit.fire(e, at + Vector2(0.0, -10.0))
-			VfxKit.expire(world, e, 1.2)
-
-
 static func pour(world: Node2D, at: Vector2) -> void:
 	var e := EnemyFxKit.emitter(world, EnemyFxKit.pixel(), 36, 0.55, Vector2(0, 1100), Vector2.DOWN, 50.0, 60.0, 260.0, 5.0, 11.0,
 			EnemyFxKit.steps([MIST[0], MIST[1], MIST[2], Color(MIST[2], 0.0)]))
 	e.explosiveness = 0.35
 	e.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
 	e.emission_rect_extents = Vector2(40.0, 30.0)
-	EnemyFxKit.fire(e, at)
-	VfxKit.expire(world, e, 1.0)
-
-
-static func puff(world: Node2D, at: Vector2) -> void:
-	var e := EnemyFxKit.emitter(world, EnemyFxKit.pixel(), 30, 0.7, Vector2(0, -120), Vector2.UP, 80.0, 120.0, 330.0, 6.0, 12.0,
-			EnemyFxKit.steps([MIST[0], Color("c89be8"), MIST[1], Color(MIST[2], 0.0)]))
-	e.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
-	e.emission_rect_extents = Vector2(70.0, 20.0)
 	EnemyFxKit.fire(e, at)
 	VfxKit.expire(world, e, 1.0)
 

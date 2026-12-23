@@ -1,35 +1,35 @@
 class_name VeyrathSoulEyeFx
 extends Node2D
-## The arena side of Nhãn Hồn Phệ Mệnh (VeyrathSoulEye), owned by VeyrathSoulEyeHud:
-## - the twin eye beams: the kit's eye_beam_twin sheet, its pivot on each eye, sized to reach the front of the hero's chest; a parry
-##   glances one off the katana up into the sky, a hit flares on the chest;
-## - the soul chain, drawn here in pixels of the effects' size (PX) from the scythe's gem: it flies, latches on, binds the hero (two
-##   loops crossed over the body), slips off a dodge onto the floor, or snaps shut on air and drops short of a perfect dodge and crumbles; it is wrenched taut
-##   and bursts (the kit's gem_shockwave), and the stolen soul runs back along it into Veyrath. A parry cuts it on the katana.
+## The arena side of Nhãn Hồn Phệ Mệnh (VeyrathSoulEye), owned by VeyrathSoulEyeHud (the eye in the floor, the torn souls are the hits' "fx"):
+## - the gaze: the soul_beam sheet from his near eye to the hero's chest where he stands; a parry glances it off the katana into the sky;
+## - the soul chain, drawn here link by link (chain_parts) from the scythe's gem: its hook flies, latches on and winds round the hero (the
+##   far half of the coils is drawn behind him, _back), slips off a dodge onto the floor, or snaps shut on air and drops short of a perfect
+##   dodge and crumbles; it is wrenched taut, bursts as the hit is settled, and the stolen soul flies back into Veyrath. A parry cuts it.
 ## Drawn in arena space (top_level, z over the units, like the enemies' FxFlip sheets).
 
-const PX: float = 5.0   # the chain's pixel: the hero's own art pixel (4.96 pt)
-const BEAM: String = "res://assets/sprites/vfx/enemy_veyrath/eye_beam_twin"
-const RING: String = "res://assets/sprites/vfx/enemy_veyrath/gem_shockwave"
-const BEAM_LEN: float = 88.3   # the sheet's pivot to its far end, in sheet px
-const PINK: Color = Color("ff4d9b")
-const ROSE: Color = Color("b0306a")
+const PX: float = 3.31   # the hero's effects' pixel
+const DIR: String = "res://assets/sprites/vfx/enemy_veyrath/"
+const PARTS: Texture2D = preload("res://assets/sprites/vfx/enemy_veyrath/chain_parts/parts.png")
+const CELL: Vector2 = Vector2(24.0, 18.0)
+const PITCH: float = 6.4 * PX   # link to link
+const BEAM_LEN: float = 120.0   # soul_beam: its pivot to where it strikes, in sheet px
+const PINK: Color = Color("76428e")
+const SOOT: Array[Color] = [Color("140a1c"), Color("28123a"), Color("482662")]
 const VIOLET: Color = Color("c84bff")
 const PALE: Color = Color("f4d6ff")
-const INK: Color = Color("1c0a26")
-const SMOKE: Color = Color("9450d8")
-const HOT: Color = Color("ff8fc4")
-const CHEST: Vector2 = Vector2(28.0, -190.0)   # where the beams and the chain strike: the front of the hero's chest (hero space)
+const CHEST: Vector2 = Vector2(28.0, -190.0)   # where the gaze and the chain strike: the front of the hero's chest (hero space)
 const FLY_SEC: float = 0.10
+const COILS: Array[Vector3] = [Vector3(-222.0, 58.0, -0.22), Vector3(-160.0, 66.0, 0.2), Vector3(-100.0, 60.0, -0.18)]   # height, half width, tilt
 
 var hud: BattleHUD
 var state: String = ""   # "", fly, latched, bound, anchor, miss, cut, burst
 var taut: bool = false
+var cutting: bool = false   # a parry is on its way to the chain
 var _t: float = 0.0
 var _end: Vector2 = Vector2.ZERO
 var _from_end: Vector2 = Vector2.ZERO
-var _flow: float = -1.0
 var _clock: float = 0.0
+var _back: Node2D   # the far half of the coils, a sibling just before the hero
 var _pending: String = ""   # a defence that came before the chain left the gem: applied as it arrives
 
 
@@ -42,41 +42,37 @@ static func make(h: BattleHUD) -> VeyrathSoulEyeFx:
 	fx.z_index = 36
 	fx.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	h.enemy_actor.get_parent().add_child(fx)
+	fx._back = Node2D.new()
+	fx._back.name = "VeyrathSoulChainBack"
+	fx._back.top_level = true
+	fx._back.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	h.hero_actor.get_parent().add_child(fx._back)
+	fx._back.draw.connect(func() -> void: fx._coils(fx._back, false))
 	return fx
 
 
 func _world() -> Node: return hud.enemy_actor.get_parent()
 func _rv() -> RigView: return hud.enemy_actor.rig_view()
 func target() -> Vector2: return hud.hero_actor.to_global(CHEST)
+func ground() -> Vector2: return hud.hero_actor.global_position + hud.hero_actor._home_pos - hud.hero_actor.position   # where he stands, though he leaps
 func gem() -> Vector2: return _rv().point_world("scythe_gem") if _rv() != null else hud.enemy_actor.global_position + Vector2(-150, -200)
 
 
-# Beams ---------------------------------------------------------------------------------------------------------------------------------
+# The gaze ------------------------------------------------------------------------------------------------------------------------------
 func beam() -> void:
 	var rv: RigView = _rv()
 	if rv == null: return
-	var to: Vector2 = target()
-	for eye: String in ["eye_glow_far", "eye_glow_near"]:
-		var at: Vector2 = rv.point_world(eye)
-		var v: Vector2 = to - at
-		FxFlip.play(_world(), BEAM, at, {"px": clampf(v.length() / BEAM_LEN, 4.2, 7.5), "rot": rad_to_deg(atan2(-v.y, -v.x)), "additive": true, "z": 36})
-		VfxKit.flare(_world(), at, PALE, 90.0, 0.16)
-	EnemyFxKit.shake(hud, 5.0, 0.1)
+	var at: Vector2 = rv.point_world("eye_glow_near")
+	var v: Vector2 = ground() + CHEST - at
+	FxFlip.play(_world(), DIR + "soul_beam", at, {"px": clampf(v.length() / BEAM_LEN, 3.2, 5.0), "rot": rad_to_deg(atan2(-v.y, -v.x)), "z": 36})
+	EnemyFxKit.shake(hud, 6.0, 0.16)
 
 
-func beam_hit() -> void:
-	var p: Vector2 = target()
-	VfxKit.flare(_world(), p, VIOLET, 170.0, 0.24)
-	VfxKit.flare(_world(), p, PALE, 110.0, 0.2, deg_to_rad(45.0))
-	ClashVfx.embers(_world(), p, 20, VIOLET)
-
-
-## The katana bats the beam away: it glances off the blade at `at` and shoots up into the sky behind the hero's foe.
+## The katana bats the gaze away: it glances off the blade at `at` and shoots up into the sky.
 func deflect(at: Vector2) -> void:
 	var dir: Vector2 = Vector2(0.55, -0.84).normalized()
-	FxFlip.play(_world(), BEAM, at, {"px": 4.2, "rot": rad_to_deg(atan2(-dir.y, -dir.x)), "additive": true, "z": 37})
+	FxFlip.play(_world(), DIR + "soul_beam", at, {"px": PX, "rot": rad_to_deg(atan2(-dir.y, -dir.x)), "z": 37})
 	VfxKit.flare(_world(), at, PALE, 210.0, 0.24)
-	VfxKit.flare(_world(), at, VIOLET, 150.0, 0.2, deg_to_rad(45.0))
 	ClashVfx.streaks(_world(), at, 16, 50.0, 140.0, 230.0, VIOLET, 0.3, -PI * 0.3, PI * 0.8)
 
 
@@ -84,7 +80,6 @@ func deflect(at: Vector2) -> void:
 func throw(pending: String = "") -> void:
 	_to("fly")
 	taut = false
-	_flow = -1.0
 	_pending = pending
 	VfxKit.flare(_world(), gem(), PINK, 150.0, 0.2)
 
@@ -98,26 +93,32 @@ func outcome(result: String) -> void:
 	elif result == "DODGE": _to("anchor")
 
 
+## The hit is settled: the chain bursts round him (or on the floor, off a plain dodge).
 func burst() -> void:
 	if not state in ["bound", "anchor", "latched"]: return
 	var p: Vector2 = _tip()
-	FxFlip.play(_world(), RING, p, {"px": 5.2, "z": 37})
-	VfxKit.flare(_world(), p, PINK, 260.0, 0.28)
-	VfxKit.flare(_world(), p, PALE, 170.0, 0.22, deg_to_rad(45.0))
-	ClashVfx.streaks(_world(), p, 24, 60.0, 170.0, 300.0, PINK, 0.34)
-	_shards(1.0)
+	var at: Vector2 = ground() if state == "bound" else Vector2(p.x, ground().y)
+	FxFlip.play(_world(), DIR + "soul_burst_back", at, {"px": PX, "z": 0, "behind": hud.hero_actor})
+	FxFlip.play(_world(), DIR + "soul_burst_front", at, {"px": PX, "z": 34})
+	EnemyFxKit.shake(hud, 14.0, 0.28, 0.06)
 	_from_end = p
 	_to("burst")
 
 
-## The soul runs back along the chain into Veyrath (Hút Hồn landed).
+## The soul flies back into Veyrath (Hút Hồn landed).
 func drain() -> void:
-	_flow = 0.0
-	if state == "": _to("burst")
+	var a: Vector2 = target()
+	for k: int in range(3):
+		var to: Vector2 = _rv().point_world("eye_glow_near") + Vector2(20.0, 60.0) if _rv() != null else hud.enemy_actor.global_position
+		var spr: AnimatedSprite2D = FxFlip.play(_world(), DIR + "soul_wraith", a + Vector2(0.0, float(k - 1) * 44.0), {"px": PX * (1.15 if k == 1 else 0.85), "z": 37,
+				"to": to, "travel": 0.42, "arc": float(1 - k) * 60.0, "delay": 0.06 * float(k), "loop": true, "life": 0.42})
+		if spr != null: spr.speed_scale = 1.3
+	VfxKit.later(self, 0.46, _arrive, false)
 
 
 ## A parry cuts the chain on the katana before it bursts: the cut end whips back to the gem.
 func cut(at: Vector2) -> void:
+	cutting = false
 	if not state in ["bound", "anchor", "latched"]: return
 	VfxKit.flare(_world(), at, PALE, 200.0, 0.22)
 	ClashVfx.streaks(_world(), at, 14, 40.0, 120.0, 200.0, PINK, 0.3)
@@ -125,9 +126,12 @@ func cut(at: Vector2) -> void:
 	_to("cut")
 
 
+## The attack is over: a chain still whole goes; one already cut, burst or falling plays out.
 func clear() -> void:
+	if cutting or state in ["burst", "cut", "miss"]: return
 	_to("")
 	queue_redraw()
+	_back.queue_redraw()
 
 
 func _to(s: String) -> void:
@@ -138,9 +142,11 @@ func _to(s: String) -> void:
 func _tip() -> Vector2:
 	match state:
 		"fly":
-			return gem().lerp(target(), clampf(_t / FLY_SEC, 0.0, 1.0))
-		"latched", "bound":
-			return target()
+			return gem().lerp(ground() + CHEST, clampf(_t / FLY_SEC, 0.0, 1.0))
+		"latched":
+			return ground() + CHEST
+		"bound":
+			return target() + Vector2(24.0, 12.0)
 		"anchor":
 			return _from_end.lerp(hud.hero_actor.global_position + Vector2(70.0, -8.0), clampf(_t / 0.12, 0.0, 1.0))
 		"miss":   # it snaps shut on the air he left and drops short of him, slack
@@ -159,15 +165,12 @@ func _process(delta: float) -> void:
 		_to("latched")
 		if _pending != "": outcome(_pending)
 		_pending = ""
-	if _flow >= 0.0:
-		var was: float = _flow
-		_flow += delta / 0.5
-		if was < 0.66 and _flow >= 0.66: _arrive()
 	if state == "miss" and absf(_t - 0.3) < delta * 0.5 + 0.001: _shards(0.6)
 	if state == "miss" and _t > 0.75: _to("")
 	elif state == "cut" and _t > 0.3: _to("")
-	elif state == "burst" and _t > (0.5 if _flow < 0.0 else 0.6): _to("")
+	elif state == "burst" and _t > 0.3: _to("")
 	queue_redraw()
+	_back.queue_redraw()
 
 
 func _sag() -> float:
@@ -185,7 +188,7 @@ func _left() -> float:
 	match state:
 		"miss": return clampf(1.0 - (_t - 0.3) / 0.45, 0.0, 1.0)
 		"cut": return clampf(1.0 - _t / 0.3, 0.0, 1.0)
-		"burst": return 1.0 if _flow >= 0.0 and _flow < 1.0 else clampf(1.0 - _t / 0.5, 0.0, 1.0)
+		"burst": return clampf(1.0 - _t / 0.3, 0.0, 1.0)
 	return 1.0
 
 
@@ -193,74 +196,52 @@ func _draw() -> void:
 	if state == "": return
 	var a: Vector2 = gem()
 	var b: Vector2 = _tip()
-	var shake: Vector2 = Vector2(0.0, PX * (1.0 if int(_clock * 30.0) % 2 == 0 else -1.0)) if taut and state == "bound" else Vector2.ZERO
-	var cells: Array[Vector2] = _cells(a, b + shake, _sag(), _left())
-	_links(cells)
-	if state in ["fly", "miss"] and _left() >= 1.0 and not cells.is_empty(): _head(cells[-1], (b - a).normalized())
-	if state == "bound":
-		var h: UnitActor = hud.hero_actor
-		var pulse: bool = int(_clock * 6.0) % 2 == 0
-		for seg: Array in [[Vector2(-58, -270), Vector2(52, -112)], [Vector2(54, -262), Vector2(-50, -118)], [Vector2(-62, -150), Vector2(60, -158)]]:
-			var c2: Array[Vector2] = _cells(h.to_global(seg[0] as Vector2), h.to_global(seg[1] as Vector2), 0.0, 1.0)
-			_links(c2, pulse)
-	if _flow >= 0.0 and _flow < 1.0 and cells.size() > 4:   # the soul running back to Veyrath: bright beads from the hero to the gem
-		for k: int in range(6):
-			var u: float = clampf(_flow * 1.5 - float(k) * 0.1, 0.0, 1.0)
-			if u <= 0.0 or u >= 1.0: continue
-			var i: int = clampi(int((1.0 - u) * float(cells.size() - 1)), 0, cells.size() - 1)
-			_bead(cells[i], 2 if k % 2 == 0 else 1)
-
-
-## The cells (PX squares on the arena's PX grid) of a sagging line from a to b; `left` keeps that share of it from a.
-func _cells(a: Vector2, b: Vector2, sag: float, left: float) -> Array[Vector2]:
-	var out: Array[Vector2] = []
-	var n: int = maxi(1, int(a.distance_to(b) / PX))
-	var last: Vector2 = Vector2(INF, INF)
-	for i: int in range(int(float(n) * left) + 1):
+	var jolt: Vector2 = Vector2(0.0, PX * (1.0 if int(_clock * 30.0) % 2 == 0 else -1.0)) if taut else Vector2.ZERO
+	var n: int = maxi(1, int(a.distance_to(b) / PITCH))
+	var sag: float = _sag()
+	var pts: Array[Vector2] = []
+	for i: int in range(int(float(n) * _left()) + 1):
 		var u: float = float(i) / float(n)
-		var p: Vector2 = a.lerp(b, u) + Vector2(0.0, sag * 4.0 * u * (1.0 - u))
-		var c: Vector2 = (p / PX).round() * PX
-		if c != last: out.append(c)
-		last = c
-	return out
+		pts.append(a.lerp(b, u) + Vector2(0.0, (sag + sin(_clock * 9.0 - u * 6.0) * minf(sag, 5.0)) * 4.0 * u * (1.0 - u)) + jolt * (4.0 * u * (1.0 - u)))
+	_links(self, pts, false)
+	if state in ["fly", "latched", "miss", "anchor", "cut"] and _left() >= 0.6 and pts.size() > 1:
+		draw_set_transform(pts[-1], (pts[-1] - pts[-2]).angle(), Vector2(PX, PX) * 1.2)
+		draw_texture_rect_region(PARTS, Rect2(-CELL * 0.5, CELL), Rect2(CELL.x * 2.0, 0.0, CELL.x, CELL.y))
+	draw_set_transform(Vector2.ZERO)
+	_coils(self, true)
 
 
-## Chain links along the cells: rings seen face on (two sides) and edge on (a bar) by turns, an ink outline, smoke curling round it.
-func _links(cells: Array[Vector2], lit: bool = false) -> void:
-	if cells.size() < 2: return
-	var d: Vector2 = (cells[-1] - cells[0]).normalized() if cells[-1] != cells[0] else Vector2.LEFT
-	var nrm: Vector2 = (Vector2(-d.y, d.x) * PX).round()
-	if nrm.length() < PX * 0.5: nrm = Vector2(0.0, PX)
-	var px: Array[Vector2] = []
-	var col: Array[Color] = []
-	for i: int in range(cells.size()):
-		var ph: int = i % 8
-		var c: Vector2 = cells[i]
-		if ph < 4 and ph != 0:   # a ring face on: its two sides
-			px.append_array([c - nrm, c + nrm]); col.append_array([PALE if lit or ph == 2 else HOT, PINK])
-		else:   # the joint and the ring edge on: a bar
-			px.append(c); col.append(HOT if ph == 6 else PINK)
-	for p: Vector2 in px: draw_rect(Rect2(p - Vector2(PX, PX), Vector2(PX * 3.0, PX * 3.0)), INK)
-	for i: int in range(px.size()): draw_rect(Rect2(px[i] - Vector2(PX, PX) * 0.5, Vector2(PX, PX)), col[i])
-	for i: int in range(0, cells.size(), 3):   # smoke
-		var w: float = sin(_clock * 5.0 + float(i) * 0.7)
-		var off: Vector2 = nrm * (2.0 + roundf(w)) * (1.0 if i % 2 == 0 else -1.0)
-		draw_rect(Rect2(cells[i] + off - Vector2(PX, PX) * 0.5, Vector2(PX, PX)), Color(SMOKE if i % 2 == 0 else VIOLET, 0.7))
+## The coils round the bound hero: they close in as they latch, strain and tremble when the chain is taut. near: the half in front of him.
+func _coils(on: Node2D, near: bool) -> void:
+	if state != "bound": return
+	var tight: float = 1.0 + 1.1 * pow(1.0 - clampf(_t / 0.13, 0.0, 1.0), 2.0) - (0.1 if taut else 0.03 * sin(_clock * 7.0))
+	for k: int in range(COILS.size()):
+		var c: Vector3 = COILS[k]
+		var mid: Vector2 = hud.hero_actor.to_global(Vector2(0.0, c.x))
+		var n: int = int(PI * c.y * 1.12 / PITCH)
+		var pts: Array[Vector2] = []
+		for i: int in range(n + 1):
+			var q: float = PI * float(i) / float(n) + (0.0 if near else PI)
+			var off: Vector2 = Vector2(cos(q) * c.y * tight, sin(q) * c.y * 0.26)
+			pts.append(mid + off + Vector2(0.0, off.x * c.z))
+		_links(on, pts, not near)
 
 
-func _head(at: Vector2, d: Vector2) -> void:
-	var f: Vector2 = (d * PX).round()
-	var nrm: Vector2 = (Vector2(-d.y, d.x) * PX).round()
-	var cells: Array[Vector2] = [at + f * 2.0, at + f, at, at + nrm, at - nrm, at - f + nrm * 2.0, at - f - nrm * 2.0, at - f]
-	for c: Vector2 in cells: draw_rect(Rect2(c - Vector2(PX, PX) * 1.5, Vector2(PX * 3.0, PX * 3.0)), INK)
-	for i: int in range(cells.size()): draw_rect(Rect2(cells[i] - Vector2(PX, PX) * 0.5, Vector2(PX, PX)), PALE if i < 2 else PINK)
-
-
-func _bead(at: Vector2, r: int) -> void:
-	var s: float = PX * float(2 * r + 1)
-	draw_rect(Rect2(at - Vector2(s, s) * 0.5 - Vector2(PX, PX), Vector2(s, s) + Vector2(PX, PX) * 2.0), INK)
-	draw_rect(Rect2(at - Vector2(s, s) * 0.5, Vector2(s, s)), VIOLET)
-	draw_rect(Rect2(at - Vector2(PX, PX) * 0.5, Vector2(PX, PX)), PALE)
+## Links along the points, seen face on and edge on by turns (dark: in shadow, behind the hero).
+func _links(on: Node2D, pts: Array[Vector2], dark: bool) -> void:
+	for pass_i: int in range(2):   # the open links first, the edge ones thread through them
+		for i: int in range(pass_i, pts.size(), 2):
+			var d: Vector2 = pts[mini(i + 1, pts.size() - 1)] - pts[maxi(i - 1, 0)]
+			on.draw_set_transform(pts[i], d.angle(), Vector2(PX, PX))
+			on.draw_texture_rect_region(PARTS, Rect2(-CELL * 0.5, CELL), Rect2(CELL.x * float(pass_i + (3 if dark else 0)), 0.0, CELL.x, CELL.y))
+	on.draw_set_transform(Vector2.ZERO)
+	if dark: return
+	for i: int in range(0, pts.size(), 2):   # black smoke lifting off the iron
+		for k: int in range(3):
+			var u: float = fposmod(_clock * 1.5 + float(i) * 0.37 + float(k) * 0.33, 1.0)
+			var s: float = PX * roundf(3.0 * (1.0 - u) + 0.6)
+			var p: Vector2 = pts[i] + Vector2(sin(float(i) * 1.9 + u * 5.0) * 9.0, -8.0 - 34.0 * u)
+			on.draw_rect(Rect2((p / PX).round() * PX, Vector2(s, s)), Color(SOOT[(i / 2 + k) % 3], 0.85 - 0.5 * u))
 
 
 ## The stolen soul reaches him: a violet flare on the gem and his body flushed violet.

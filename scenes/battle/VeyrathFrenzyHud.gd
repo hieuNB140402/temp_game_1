@@ -1,24 +1,26 @@
 class_name VeyrathFrenzyHud
 extends Node
 ## The battle screen's side of Loạn Trảm Oan Hồn (VeyrathFrenzy): Lá Chắn Hồn Cốt and Xé Giáp.
-##   the shield rises   "SOUL BONE SHIELD n" over Veyrath, a pale flash and bone shards, then the kit's soul_bone_shield sheet loops on his
-##                      body while it holds (more transparent as it wears down) and a "BONE SHIELD n" chip under his feet
+##   the shield rises   "SOUL BONE SHIELD n" over Veyrath, a pale flash and bone shards, then ribs and skulls circle him in black smoke while it
+##                      holds (bone_ward_front, its far half _back behind him; fainter as it wears down) and a "BONE SHIELD n" chip under his feet
 ##   no hit landed      "SOUL BONE SHIELD 0" in grey (the hero's defence denied it)
 ##   a hero hit on it   the shell flares, "ABSORBED n"; emptied: "BONE SHIELD BROKEN", the shell bursts into shards and goes
 ##   Xé Giáp            "ARMOR TORN" over the hero, a violet flare on his chest
 ## Attached by PassiveHud; a second attach only rebinds the FSM. Shows nothing for an enemy whose attacks have no "boneShield".
 
-const BONE: Color = Color("bfe6ff")
-const BONE_DARK: Color = Color("3c5a78")
+const BONE: Color = Color("beaacc")
+const BONE_DARK: Color = Color("482662")
 const REND: Color = Color("d440ff")
-const SHEET: String = "res://assets/sprites/vfx/enemy_veyrath/soul_bone_shield"
+const SHEET: String = "res://assets/sprites/vfx/enemy_veyrath/bone_ward"
 const BODY: Vector2 = Vector2(10.0, -180.0)   # the shell's centre from Veyrath's feet
-const SHELL_PX: float = 5.2
+const SHELL_PX: float = 3.84   # his own pixel
 const RISE_DELAY: float = 0.3
 
 var hud: BattleHUD
 var fsm: BattleFSM
 var _shell: AnimatedSprite2D
+var _near: AnimatedSprite2D  # the last near half, also while it fades
+var _far: AnimatedSprite2D   # the half behind him: follows the near one in everything
 var _poll: float = 0.0
 
 
@@ -74,11 +76,14 @@ func _rise(amount: int) -> void:
 	VfxKit.flare(_world(), _body(), BONE, 200.0, 0.45, 0.3)
 	_shards(20, 0.9)
 	_stop_shell(true)
-	_shell = FxFlip.play(_world(), SHEET, _body(), {"px": SHELL_PX, "z": 36, "loop": true, "additive": true})
+	_shell = FxFlip.play(_world(), SHEET + "_front", _body(), {"px": SHELL_PX, "z": 36, "loop": true})
 	if _shell == null: return
+	_near = _shell
+	if _far != null and is_instance_valid(_far): _far.queue_free()
+	_far = FxFlip.play(_world(), SHEET + "_back", _body(), {"px": SHELL_PX, "z": 0, "loop": true, "behind": hud.enemy_actor})
 	var full: Vector2 = _shell.scale
 	_shell.scale = full * 1.5
-	_shell.modulate = Color(2.4, 2.4, 2.6, 1.0)
+	_shell.modulate = Color(1.8, 1.7, 2.0, 1.0)
 	var tw: Tween = _shell.create_tween().set_parallel(true)
 	tw.tween_property(_shell, "scale", full, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tw.tween_property(_shell, "modulate", Color.WHITE, 0.35)
@@ -117,9 +122,23 @@ func _shards(n: int, speed: float) -> void:
 func _process(delta: float) -> void:
 	if hud == null or fsm == null: return
 	if _shell != null and is_instance_valid(_shell): _shell.global_position = _body()
+	if _far != null and is_instance_valid(_far): _follow()
 	_poll -= delta
 	if _poll > 0.0: return
 	_poll = 0.1
 	var amt: int = VeyrathFrenzy.shield(fsm)
 	if amt <= 0 and _shell != null: _stop_shell(true)   # it wore off (ticked away on his turn)
 	elif amt > 0 and _shell != null and is_instance_valid(_shell) and _shell.modulate.r <= 1.01: _shell.modulate.a = _alpha()
+
+
+## The far half wears what the near one wears; it goes when that is gone.
+func _follow() -> void:
+	var n: AnimatedSprite2D = _near
+	if n == null or not is_instance_valid(n):
+		_far.queue_free()
+		_far = null
+		return
+	_far.global_position = _body()
+	_far.scale = n.scale
+	_far.modulate = n.modulate
+	_far.set_frame_and_progress(n.frame, n.frame_progress)
