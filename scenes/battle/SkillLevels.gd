@@ -39,6 +39,7 @@ static func at(sk: Dictionary, level: int) -> Dictionary:
 		if wd.has("heal"):
 			var hl: Array = wd["heal"] as Array
 			for i: int in [0, 1, 3]: hl[i] = float(hl[i]) * k
+		if bool((out.get("crimson", {}) as Dictionary).get("awaken", false)): (out["crimson"] as Dictionary)["awakenK"] = k   # the form's extra damage
 		if wd.has("ward"): (wd["ward"] as Array)[0] = float((wd["ward"] as Array)[0]) * k
 		if out.has("selfBuff"): (out["selfBuff"] as Dictionary)["parryWindowMs"] = roundi(float((out["selfBuff"] as Dictionary).get("parryWindowMs", 0)) * k)
 	if sk.get("id", "") == "sk_aldric_bulwark":   # a guard that also strikes: both grow

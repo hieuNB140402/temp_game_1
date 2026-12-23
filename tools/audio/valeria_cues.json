@@ -1,0 +1,556 @@
+{
+ "_doc": "Sound cues of Valeria Veyr (the Scarlet Executioner): one file per id; tools/audio/wire_cues.py wire <folder> --manifest tools/audio/valeria_cues.json converts what is there and wires data/audio.json \"heroes\" (tools/audio/synth_valeria.py makes placeholder wavs for every cue). delays = real ms from the start of the action, the hit-stops before it counted in (event \"impact\": from the moment the blow lands); \"also\": the same file in other skills.",
+ "hero": "hero_valeria_veyr",
+ "prefix": "vv_",
+ "title": "Valeria Veyr",
+ "cues": [
+  {
+   "id": "vv_slash",
+   "source": "owner",
+   "skill": "sk_valeria_basic",
+   "event": "start",
+   "delays": [
+    295
+   ],
+   "priority": 1,
+   "moment": "Mọi nhát chém của Valeria (file của chủ dự án: slpash_2.m4a)",
+   "length": "1 s",
+   "feel": "tiếng chém của chủ dự án",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.05,
+   "also": [
+    {
+     "skill": "sk_valeria_riposte",
+     "event": "start",
+     "delays": [
+      178
+     ]
+    },
+    {
+     "skill": "sk_valeria_wave",
+     "event": "start",
+     "delays": [
+      178
+     ]
+    },
+    {
+     "skill": "sk_valeria_tendon",
+     "event": "start",
+     "delays": [
+      178,
+      562
+     ]
+    },
+    {
+     "skill": "sk_valeria_fang",
+     "event": "start",
+     "delays": [
+      195,
+      578
+     ]
+    },
+    {
+     "skill": "sk_valeria_breaker",
+     "event": "start",
+     "delays": [
+      412
+     ]
+    },
+    {
+     "skill": "sk_valeria_barrage",
+     "event": "start",
+     "delays": [
+      153,
+      595,
+      1053
+     ]
+    },
+    {
+     "skill": "sk_valeria_harvest",
+     "event": "start",
+     "delays": [
+      312,
+      612
+     ]
+    },
+    {
+     "skill": "sk_valeria_guillotine",
+     "event": "start",
+     "delays": [
+      612
+     ]
+    },
+    {
+     "skill": "sk_valeria_storm",
+     "event": "start",
+     "delays": [
+      112,
+      328,
+      620,
+      1053
+     ]
+    },
+    {
+     "skill": "sk_valeria_judgment",
+     "event": "start",
+     "delays": [
+      312,
+      728
+     ]
+    },
+    {
+     "skill": "sk_valeria_execute",
+     "event": "start",
+     "delays": [
+      878,
+      1612,
+      3220,
+      4062
+     ]
+    },
+    {
+     "skill": "sk_valeria_awaken",
+     "event": "start",
+     "delays": [
+      1612
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vv_slash_hit",
+   "source": "owner",
+   "skill": "sk_valeria_counter",
+   "event": "impact",
+   "delays": [
+    0
+   ],
+   "priority": 1,
+   "moment": "Phản đòn: cùng tiếng chém đó, bỏ 0,07 giây đầu vì nó phát đúng lúc trúng",
+   "length": "0.93 s",
+   "feel": "tiếng chém của chủ dự án",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "vv_thrust",
+   "skill": "sk_valeria_nib",
+   "event": "start",
+   "delays": [
+    242
+   ],
+   "priority": 1,
+   "moment": "Crimson Nib: mũi giáo khí phóng đi",
+   "length": "0.35 s",
+   "feel": "đâm vút, gọn, có lực",
+   "volumeDb": -2.0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "vv_pierce",
+   "skill": "sk_valeria_nib",
+   "event": "start",
+   "delays": [
+    283
+   ],
+   "priority": 1,
+   "moment": "Crimson Nib: xuyên qua địch",
+   "length": "0.65 s",
+   "feel": "xuyên giáp nặng, khí nổ phụt ra sau",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.04,
+   "also": [
+    {
+     "skill": "sk_valeria_lance",
+     "event": "start",
+     "delays": [
+      467
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vv_scrape",
+   "skill": "sk_valeria_wave",
+   "event": "start",
+   "delays": [
+    242
+   ],
+   "priority": 1,
+   "moment": "Scarlet Wave: kiếm quét sát nền",
+   "length": "0.3 s",
+   "feel": "lưỡi kiếm miết qua sỏi, khô",
+   "volumeDb": -8.0,
+   "pitchVariance": 0.04,
+   "also": [
+    {
+     "skill": "sk_valeria_tendon",
+     "event": "start",
+     "delays": [
+      267
+     ]
+    },
+    {
+     "skill": "sk_valeria_storm",
+     "event": "start",
+     "delays": [
+      683
+     ]
+    },
+    {
+     "skill": "sk_valeria_execute",
+     "event": "start",
+     "delays": [
+      833
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vv_wave",
+   "skill": "sk_valeria_wave",
+   "event": "start",
+   "delays": [
+    317
+   ],
+   "priority": 1,
+   "moment": "Scarlet Wave: kiếm khí bay",
+   "length": "0.6 s",
+   "feel": "luồng khí trầm gầm lên",
+   "volumeDb": -2.0,
+   "pitchVariance": 0.04,
+   "also": [
+    {
+     "skill": "sk_valeria_barrage",
+     "event": "start",
+     "delays": [
+      1117
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vv_burst",
+   "skill": "sk_valeria_wave",
+   "event": "start",
+   "delays": [
+    533
+   ],
+   "priority": 1,
+   "moment": "Kiếm khí đập vào địch",
+   "length": "0.75 s",
+   "feel": "nổ trầm, bụi đá",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.04,
+   "also": [
+    {
+     "skill": "sk_valeria_barrage",
+     "event": "start",
+     "delays": [
+      1167
+     ]
+    },
+    {
+     "skill": "sk_valeria_storm",
+     "event": "start",
+     "delays": [
+      1167
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vv_heat",
+   "skill": "sk_valeria_guillotine",
+   "event": "start",
+   "delays": [
+    333
+   ],
+   "priority": 1,
+   "moment": "Iron Breaker: lưỡi kiếm nóng đỏ",
+   "length": "0.5 s",
+   "feel": "lửa trầm dâng lên",
+   "volumeDb": -3.0,
+   "pitchVariance": 0.04,
+   "also": [
+    {
+     "skill": "sk_valeria_lance",
+     "event": "start",
+     "delays": [
+      100
+     ]
+    },
+    {
+     "skill": "sk_valeria_judgment",
+     "event": "start",
+     "delays": [
+      100
+     ]
+    },
+    {
+     "skill": "sk_valeria_execute",
+     "event": "start",
+     "delays": [
+      117
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vv_breaker",
+   "skill": "sk_valeria_breaker",
+   "event": "start",
+   "delays": [
+    517
+   ],
+   "priority": 1,
+   "moment": "Iron Breaker: cả lưỡi kiếm đập xuống nền",
+   "length": "0.9 s",
+   "feel": "nổ đất rất nặng, hai nhịp",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "vv_lance",
+   "skill": "sk_valeria_lance",
+   "event": "start",
+   "delays": [
+    442
+   ],
+   "priority": 1,
+   "moment": "Crimson Lance: ngọn thương mọc ra",
+   "length": "0.6 s",
+   "feel": "khí nén bật ra, đập rất nặng",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.04,
+   "also": [
+    {
+     "skill": "sk_valeria_execute",
+     "event": "start",
+     "delays": [
+      433
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vv_implode",
+   "skill": "sk_valeria_lance",
+   "event": "start",
+   "delays": [
+    883
+   ],
+   "priority": 1,
+   "moment": "Crimson Lance: nổ sau lưng địch",
+   "length": "0.7 s",
+   "feel": "hút vào rồi nổ trầm",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "vv_motes",
+   "skill": "sk_valeria_harvest",
+   "event": "start",
+   "delays": [
+    833
+   ],
+   "priority": 1,
+   "moment": "Blood Harvest: thu máu về kiếm",
+   "length": "0.9 s",
+   "feel": "hơi thở trầm kéo về",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "vv_slam",
+   "skill": "sk_valeria_guillotine",
+   "event": "start",
+   "delays": [
+    717
+   ],
+   "priority": 1,
+   "moment": "Guillotine Edge: chém tới nền",
+   "length": "1 s",
+   "feel": "nổ đất cực nặng",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.04,
+   "also": [
+    {
+     "skill": "sk_valeria_execute",
+     "event": "start",
+     "delays": [
+      1708
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vv_bloom",
+   "skill": "sk_valeria_judgment",
+   "event": "start",
+   "delays": [
+    1492
+   ],
+   "priority": 1,
+   "moment": "Veyr's Judgment: hai vết chém nổ cùng lúc",
+   "length": "1 s",
+   "feel": "nổ kép bung rộng",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "vv_dim",
+   "skill": "sk_valeria_execute",
+   "event": "start",
+   "delays": [
+    17
+   ],
+   "priority": 1,
+   "moment": "Tuyệt kỹ: trời tối",
+   "length": "1 s",
+   "feel": "trầm, tối dần",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "vv_gather",
+   "skill": "sk_valeria_execute",
+   "event": "start",
+   "delays": [
+    2417
+   ],
+   "priority": 1,
+   "moment": "Tuyệt kỹ: kiếm khí khổng lồ tụ lại",
+   "length": "0.75 s",
+   "feel": "năng lượng trầm dồn lên",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "vv_crush",
+   "skill": "sk_valeria_execute",
+   "event": "start",
+   "delays": [
+    3267
+   ],
+   "priority": 1,
+   "moment": "Tuyệt kỹ: thanh kiếm khổng lồ giáng xuống",
+   "length": "1.2 s",
+   "feel": "long trời, nổ đất dài",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "vv_marks",
+   "skill": "sk_valeria_execute",
+   "event": "start",
+   "delays": [
+    3867
+   ],
+   "priority": 1,
+   "moment": "Tuyệt kỹ: Huyết Ấn sáng lên",
+   "length": "0.4 s",
+   "feel": "năm nhịp tim mạnh dần",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "vv_cross",
+   "skill": "sk_valeria_execute",
+   "event": "start",
+   "delays": [
+    4150
+   ],
+   "priority": 1,
+   "moment": "Tuyệt kỹ: chữ X nổ",
+   "length": "1.3 s",
+   "feel": "nổ kép cực lớn",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "vv_plant",
+   "skill": "sk_valeria_awaken",
+   "event": "start",
+   "delays": [
+    342
+   ],
+   "priority": 1,
+   "moment": "Ashen Awakening: cắm kiếm",
+   "length": "0.4 s",
+   "feel": "kiếm cắm đá, nổ gọn",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "vv_whisper",
+   "skill": "sk_valeria_awaken",
+   "event": "start",
+   "delays": [
+    433
+   ],
+   "priority": 1,
+   "moment": "Ashen Awakening: tà khí bò lên",
+   "length": "0.9 s",
+   "feel": "thì thầm, rợn, trầm",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "vv_pit",
+   "skill": "sk_valeria_awaken",
+   "event": "start",
+   "delays": [
+    1117
+   ],
+   "priority": 1,
+   "moment": "Ashen Awakening: cột lửa đen",
+   "length": "1.1 s",
+   "feel": "lửa đen gầm, nổ trầm",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "vv_crack",
+   "skill": "sk_valeria_tendon",
+   "event": "start",
+   "delays": [
+    675
+   ],
+   "priority": 1,
+   "moment": "Tendon Slice: nền đá nứt đỏ",
+   "length": "0.6 s",
+   "feel": "đá nứt, nổ trầm",
+   "volumeDb": -1.0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "vv_clash",
+   "skill": "sk_valeria_fang",
+   "event": "start",
+   "delays": [
+    692
+   ],
+   "priority": 1,
+   "moment": "Twin Fang: hai đường chém giao nhau",
+   "length": "0.4 s",
+   "feel": "nổ trầm nhỏ, gọn, nằm dưới tiếng chém",
+   "volumeDb": -7.0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "vv_charge",
+   "skill": "sk_valeria_breaker",
+   "event": "start",
+   "delays": [
+    17
+   ],
+   "priority": 1,
+   "moment": "Iron Breaker: lưỡi kiếm nóng đỏ dần",
+   "length": "0.45 s",
+   "feel": "lửa trầm dồn lên dày dần rồi ngắt ở nhát bổ",
+   "volumeDb": -2.5,
+   "pitchVariance": 0.04
+  }
+ ]
+}

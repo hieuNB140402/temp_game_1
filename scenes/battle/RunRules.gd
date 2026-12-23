@@ -127,6 +127,7 @@ static func parry_ap(fsm: BattleFSM, perfect: bool) -> int:
 
 ## No Skills: a skill that costs AP is sealed (the basic attack never is).
 static func skill_locked(fsm: BattleFSM, skill: Dictionary) -> bool:
+	if fsm.mech != null and fsm.mech.hero != null and fsm.mech.hero.locks(skill): return true   # Ashen Awakening once Valeria has changed
 	if fsm.run_fx == null or fsm.run_fx.total("skillsLocked") <= 0.0: return false
 	return str(skill.get("id", "")) != str(fsm.hero_data.get("basicAttackId", "")) and int(skill.get("apCost", 0)) > 0
 

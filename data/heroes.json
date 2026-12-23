@@ -182,6 +182,70 @@
         ]
       },
       "showcaseScale": 0.88
+    },
+    {
+      "id": "hero_valeria_veyr",
+      "name": "Valeria Veyr",
+      "archetype": "Scarlet Executioner",
+      "rank": "S",
+      "unlockType": "GEMS",
+      "unlockCost": 3600,
+      "baseStats": {
+        "maxHp": 440,
+        "attack": 56,
+        "defense": 22,
+        "critRate": 0.18,
+        "critDamage": 1.75,
+        "startAp": 4,
+        "maxAp": 9,
+        "parryWindowMs": 130,
+        "dodgeWindowMs": 195
+      },
+      "story": {
+        "title": "Valeria Veyr, the Scarlet Executioner",
+        "parts": [
+          {
+            "title": "The Knight of the Black Sword",
+            "text": "Valeria Veyr was among the finest knights of the Order of the Holy Black Sword. She prayed little and trained much. She believed a cut should be measured before it is made, and that a life hangs on nothing but a pulse and the edge of a blade."
+          },
+          {
+            "title": "The Rite She Refused",
+            "text": "One night the Order chose her own companions as the offering for a rite it would not name. Valeria was told to hold the blade. She laid it on the altar and said no. By morning the church had called her a traitor."
+          },
+          {
+            "title": "The Ashen Pit",
+            "text": "They threw her into the Ashen Pit, where nothing is buried and nothing rests. She fought there hundreds of times, for water, for sleep, for one more day. Her silver armor cracked, and her torn cloak turned red with the blood of whatever came for her."
+          },
+          {
+            "title": "Crimson Edge",
+            "text": "Out of those fights came Crimson Edge, a way of the sword that does not hurry to kill. It cuts tendon and vein, brings the enemy to its knees, and only then passes sentence. But the Pit had taught her something else as well. When her blood runs low, what lives down there answers through her hands."
+          },
+          {
+            "title": "The Road",
+            "text": "Valeria climbed out alone. She wants no glory from the arena. She is looking for the ones who stood behind the altar that night, and she means to reach them while the hand on the sword is still her own."
+          }
+        ]
+      },
+      "gimmick": "The Scarlet Executioner: every parry and cut leaves a Crimson Mark that never fades, for the heavy skills to spend. At half HP she falls into her corrupted form.",
+      "basicAttackId": "sk_valeria_basic",
+      "counterAttackId": "sk_valeria_counter",
+      "executionId": "sk_valeria_execute",
+      "skillIds": ["sk_valeria_nib"],
+      "mechanic": "crimson",
+      "mechanicConfig": {
+        "markMax": 5,
+        "markPctAtk": 0.05,
+        "parryMarks": 1,
+        "parryBreak": 6,
+        "weakDealt": 0.15,
+        "dark": {
+          "dealt": 0.2,
+          "taken": 0.25,
+          "steal": 0.015,
+          "atHp": 0.5
+        }
+      },
+      "showcaseScale": 1.0
     }
   ],
   "comingSoon": [],

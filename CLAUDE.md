@@ -1,13 +1,13 @@
 # Blade Pulse: working notes for Claude
 
 Portrait mobile RPG (Godot 4.7.2, Mobile renderer, strict-typed GDScript, 1080 x 1920). Dark-fantasy pixel art. Turn-based duels
-with real-time Parry / Dodge. Three heroes: Aldric Veyr (rank B, the free default hero), the Hellfire Samurai (rank A) and Althea Cineris (rank S), both bought with Gems. Offline-first, Android first.
+with real-time Parry / Dodge. Four heroes: Aldric Veyr (rank B, the free default hero), the Hellfire Samurai (rank A), Althea Cineris and Valeria Veyr (both rank S), the last three bought with Gems. Offline-first, Android first.
 
 Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
   encryption, safe area). It also says which spec in `docs/ai_specs/` to read for each feature.
 - `.claude/rules/scene-files.md`: before hand-editing `.tscn`, `.tres`, `.uid`, `project.godot` or `export_presets.cfg`.
-- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.24).
+- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.26).
 - `docs/TODO.md`: what is still open, in Vietnamese.
 
 ## Working with the owner
@@ -63,7 +63,7 @@ Read before coding:
 
 | What | How |
 |---|---|
-| Tests (46 suites) | `$G --headless --path . -s tests/<suite>.gd`: `test_karma`, `fuzz_karma`, `test_economy`, `test_shop`, `test_mode_pay`, `test_battle_hud`, `test_relics`, `test_bounty`, `test_trial`, `test_abyss`, `test_mechanics`, `test_treasure`, `test_bossrush`, `test_survival`, `test_cursed`, `test_audio`, `test_music`, `test_run`, `test_passives`, `test_enemy_audio`, `test_run_rules`, `test_home`, `test_hero`, `test_redesign`, `test_balance`, `test_skill_levels`, `test_skill_screen`, `test_defense_rhythm`, `test_stand_home` (`--fixed-fps 60`; split it with `STAND=<enemy id,...>`), `test_scroll`, `test_battle_read`, `test_layout` (after any UI change), and one per enemy or hero (`test_aldric`, `test_althea`, `test_gargoyle`, `test_kobold`, `test_spearman`, `test_vaelor`, `test_frenzy`, `test_grave`, `test_nightfall`, `test_souleye`, `test_skullbeak`, `test_warlock`) |
+| Tests (47 suites) | `$G --headless --path . -s tests/<suite>.gd`: `test_karma`, `fuzz_karma`, `test_economy`, `test_shop`, `test_mode_pay`, `test_battle_hud`, `test_relics`, `test_bounty`, `test_trial`, `test_abyss`, `test_mechanics`, `test_treasure`, `test_bossrush`, `test_survival`, `test_cursed`, `test_audio`, `test_music`, `test_run`, `test_passives`, `test_enemy_audio`, `test_run_rules`, `test_home`, `test_hero`, `test_redesign`, `test_balance`, `test_skill_levels`, `test_skill_screen`, `test_defense_rhythm`, `test_stand_home` (`--fixed-fps 60`; split it with `STAND=<enemy id,...>`), `test_scroll`, `test_battle_read`, `test_layout` (after any UI change), and one per enemy or hero (`test_aldric`, `test_althea`, `test_valeria`, `test_gargoyle`, `test_kobold`, `test_spearman`, `test_vaelor`, `test_frenzy`, `test_grave`, `test_nightfall`, `test_souleye`, `test_skullbeak`, `test_warlock`) |
 | Data | `python3 .agents/skills/content-balancing/scripts/validate_data.py` (must say "PASSED with 0 errors"); `python3 tests/test_wire_cues.py` |
 | 300-line rule | `find scenes autoload -name "*.gd" \| xargs wc -l \| sort -n \| tail` |
 | Bot | `$G --headless --fixed-fps 60 --path . -s tests/autoplay/autoplay.gd -- <seed> <game seconds>`. Read "errors", "violations", "orphan nodes". On the phone: `tools/android/autoplay.sh` |
@@ -197,7 +197,7 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
   (spec 11 section 0; `tools/sim/early_ramp.py`, `newcomer_gear.py`, `BUILD=starter` in `combat_sim.gd`). The stage 1-1 to 2-5 numbers quoted for Phase 2 above are the old ones.
 
 **The stories (PLAN Task 20.15, 2026-12-23):** each hero has a `story` (title and five parts) in `heroes.json`, Vietnamese in `vi_story.json`, read from the scroll button beside the hero on the Hero tab (`StoryDialog`). The approved texts are in `docs/story/`; the Samurai is Kurokawa Homura in his story only,
-  and "Sheathless" means that Homura's own body is the sheath of the fire. Valeria Veyr has story files from the owner but is not a hero yet.
+  and "Sheathless" means that Homura's own body is the sheath of the fire. Valeria Veyr (Task 20.26) has hers in `vi_valeria.json`.
 
 **The stone interface (PLAN Task 20.17, 2026-12-23):** every frame, button, title ribbon, gear cell and HP bar is a patch of `assets/sprites/ui/stone_kit.png` drawn by `StoneSkin` (spec 04, "The stone kit"), cut from the owner's pieces in `art_src/ui_stone/`.
   A `ChamferBox` or `PixelBox` names its patch in `skin`; the role and rank colours tint the face. A dialog's content needs a margin of 56 or more inside `panel`.
@@ -209,6 +209,8 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
 
 **The owner's icon pack (PLAN Task 20.23, 2026-12-23):** 18 icons of `home_icons.png` come from `art_src/ui_icons/` (`cut_masters.py`, `make_icons.py`; run the second after `art_src/icons_hd/build.py`, which draws the other cells). A picture shown at 100 px or more goes through `UiKit.big_icon`; a new file in `ui/big/` needs mipmaps on in its `.import`.
 
+**Icon buttons (PLAN Task 20.25, 2026-12-23):** an icon over a word is a `HomeIconButton`: the icon in the middle, a small caption (17 to 20 px) on the bottom edge. HOME is the main tab: larger, above the band, always lit; nothing else in the bar may outshine it.
+
 **The gear, 16 items in five ranks (PLAN Task 20.24, 2026-12-23):** 4 kinds a slot, one picture each, 80 items (`eq_<kind>_<rank>`; spec 10 section 3). `data/equipment.json` is generated: edit `tools/sim/gear_kinds.json`, run `tools/sim/build_gear.py`, measure with `tools/sim/gear_sim.gd`.
   Any 3 of one slot and rank merge and the player keeps one of the three kinds. This replaces the "20 items" and "3 identical items" of Phase 1 above. The RING slot reads ACCESSORY on screen.
 
@@ -218,6 +220,10 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
 
 **The Lantern Warlock (PLAN Task 20.22, 2026-12-23):** a normal B enemy who stays put and summons demons (`art_src/enemy_warlock/`, read its `design_turns.md`), cut from the owner's one 64x64 picture; Demon Grasp, Imp Rush, Hellgate.
   Every normal node and the modes' NORMAL pools now draw one of **five** B enemies. The owner's taste for summoned creatures: gaunt, faceted, layered plates and torn hide, sharp nails; never round, smooth or like joined tubes (`fx/sculpt.py`).
+
+**Valeria Veyr (PLAN Task 20.26, 2026-12-23), the second rank S hero, 3,600 Gems:** mechanic `crimson` (`CrimsonCombat`, spec 01: Crimson Marks that never fade, the Corrupted form at 50% HP or by Ashen Awakening), 13 skills, two sets of pictures on one rig (`RigForm`).
+  Read `art_src/hero_valeria/design_turns.md` first; everything is rebuilt with `<venv python> -I art_src/hero_valeria/build.py <work dir> <project> [rig|fx]`. The 80 x 80 pictures are kept cell by cell at the Samurai's height, so her pixel is 14% finer. Left and right are the character's own.
+  Sounds: every cut is the owner's recording `vv_slash`; the effects (`tools/audio/synth_valeria.py`) must be deep, bursting and dry: no ringing metal, no chimes, no echo.
 
 **Open, in the owner's order:**
 1. **Pixel 3:** the bot ran clean there on 2026-12-22 at 60 fps; the 30 fps setting and a Samurai fight are not measured yet.

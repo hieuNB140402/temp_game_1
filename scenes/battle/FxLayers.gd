@@ -4,7 +4,7 @@ extends RefCounted
 ## A layer is played through FxFlip when its effect has been rendered (tools/fx/render_karma_fx.py); otherwise it is skipped and the procedural effect of the skill stands alone.
 ## anchor: enemy_chest | enemy_ground | hero_chest | hero_ground | blade_hand | blade_tip; dx / dy offset it; t = seconds from the start of the action; px, rot, flip, additive, z, speed as FxFlip.play;
 ## a layer with "flash" / "shake" / "hitStop" instead of "fx" is a screen beat at its t (see _beat).
-## "needs": "hexburn" / "moonmark" / "bleed" / "armorBreak" / "weak" / "shield" / "atkUp" (his own): played only when the enemy carries it as the action starts (WardenHud.fx_ctx); for Althea "stacks" are her Moonwick.
+## "needs": "hexburn" / "moonmark" / "bleed" / "armorBreak" / "weak" / "shield" / "atkUp" / "parried" / "unparried" (his own): played only when the enemy carries it as the action starts (WardenHud.fx_ctx); for Althea "stacks" are her Moonwick.
 ## "span": art px from a beam sheet's pivot to its far end: the game stretches it from its anchor to "to".
 ## anchor "point:<name>" is a named point of the hero's rig (rig.json "fx_points": the hand, the staff's orb), found at the layer's own t.
 ## to / to_dx / to_dy / travel carry the effect along a path. "drop": {vfx_id: [parts]} names the procedural parts of that skill (see KarmaVfxEx / KarmaVfxB) that the layers replace.

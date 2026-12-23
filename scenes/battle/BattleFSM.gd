@@ -181,6 +181,7 @@ func _enter_turn_start() -> void:
 	if bool(_stunned[key]):
 		_stunned[key] = false; is_player_turn = not is_player_turn; _enter_turn_start(); return
 	if is_player_turn:
+		if mech.hero != null and mech.hero.turn_scene(self): return   # Valeria changes by herself, then acts
 		change_state(State.PLAYER_DECISION)
 		_autoload("EventBus").emit_signal("enemy_intent_updated", str(active_attack.get("intentIcon", "SLASH")), active_attack.get("hits", []).size()); return
 	hit_index = 0; all_hits_parried = true; _flags["anyParry"] = false
@@ -228,7 +229,7 @@ func _enter_post_action_check() -> void:
 		else: change_state(State.BATTLE_VICTORY)
 		return
 	if player_hp <= 0: change_state(State.REVIVE_PROMPT if not revive_used else State.BATTLE_DEFEAT); return
-	if karma != null and is_player_turn and karma.consume_extra_action():   # Hỏa Ngục Dấu Ấn on a clean target: act again, the enemy turn is skipped once
+	if is_player_turn and ((karma != null and karma.consume_extra_action()) or (mech.hero != null and mech.hero.consume_extra_action())):   # Hỏa Ngục Dấu Ấn on a clean target: act again, the enemy turn is skipped once
 		change_state(State.PLAYER_DECISION); _autoload("EventBus").emit_signal("enemy_intent_updated", str(active_attack.get("intentIcon", "SLASH")), active_attack.get("hits", []).size()); return
 	mech.on_turn_end(self, is_player_turn); passives.on_turn_end(self, is_player_turn); is_player_turn = not is_player_turn
 	if is_player_turn: active_attack = moves.next(self)

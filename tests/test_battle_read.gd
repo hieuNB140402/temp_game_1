@@ -3,7 +3,7 @@ extends SceneTree
 ## (every skill of the 3 heroes, bare and with statuses on both sides) and reading it changes nothing; every buff and debuff comes from StatusBook with an
 ## icon, a name and a text; every enemy attack has a name; every skill and basic attack has its picture, and its effects their icons.
 ##   godot --headless --path . -s tests/test_battle_read.gd        (prints READTEST pass=N fail=M)
-const HEROES: Array[String] = ["hero_aldric_veyr", "hero_hellfire_samurai", "hero_althea_cineris"]
+const HEROES: Array[String] = ["hero_aldric_veyr", "hero_hellfire_samurai", "hero_althea_cineris", "hero_valeria_veyr"]
 var ok: int = 0
 var bad: int = 0
 var fsm: BattleFSM
@@ -43,7 +43,9 @@ func dress() -> void:
 	if k != null:
 		k.stance = KarmaCombat.Stance.INFERNO; k.stacks = 5; k.mark_turns = 2; k.brittle_turns = 2
 	var b: BastionCombat = fsm.mech.hero
-	if b is WardenCombat:
+	if b is CrimsonCombat:
+		(b as CrimsonCombat).add_marks(fsm, 4); (b as CrimsonCombat).dark = true; (b as CrimsonCombat).dealt = 0.2
+	elif b is WardenCombat:
 		(b as WardenCombat).moonwick = 3; b.debuffs = {"MOONMARK": 2, "FRACTURE": 2}; b.atk_up = 0.2; b.atk_turns = 2
 	elif b != null:
 		b.debuffs = {"ARMOR_BREAK": 2, "WEAK": 2}; b.atk_up = 0.2; b.atk_turns = 2; b.shield = 50; b.shield_turns = 2
@@ -66,10 +68,12 @@ func _estimates() -> void:
 	for hero: String in HEROES:
 		var data: Dictionary = root.get_node("DataManager").call("get_hero", hero)
 		var ids: Array = [data["basicAttackId"]] + (data["skillIds"] as Array)
+		if hero == "hero_valeria_veyr": ids = [data["basicAttackId"]] + ((root.get_node("DataManager").call("get_skill_tree", hero) as Dictionary)["nodes"] as Array).map(func(n: Dictionary) -> String: return str(n["skillId"])).filter(func(x: String) -> bool: return x != "sk_valeria_awaken")
 		for dressed: bool in [false, true]:
 			for sid: String in ids:
 				fresh(hero, "enemy_gargoyle")
 				if dressed: dress()
+				if hero == "hero_valeria_veyr": fsm.hero_data["skillIds"] = ids
 				fsm._set_player_ap(fsm.player_max_ap)
 				var sk: Dictionary = SkillLevels.of(hero, sid)
 				var est: Dictionary = SkillFacts.estimate(fsm, sk)

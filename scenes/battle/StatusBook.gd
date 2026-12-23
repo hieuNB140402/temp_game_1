@@ -39,6 +39,8 @@ const TEXTS: Dictionary = {
 	"mark": ["Hellfire Mark", "The next skill hits much harder. Turns left: %s."],
 	"hexburn": ["Hexburn", "Loses HP at the start of each turn. Stacks: %s."],
 	"moonmark": ["Moonmark", "Rift Execution and Sovereign Crescent shatter it for more damage. Turns left: %s."],
+	"crimson_mark": ["Crimson Mark", "Loses HP at the start of each turn. It never fades: the heavy skills spend it. Stacks: %s."],
+	"corrupted": ["Corrupted form", "Deals %s more damage and heals with every attack, but takes more damage. Lasts to the end of the fight."],
 	"enfeeble": ["Enfeeble", "Deals 15% less damage. Turns left: %s."],
 	"fracture": ["Fracture", "Takes 15% more damage. Turns left: %s."],
 	"layers": ["Shield layers", "Each layer cuts most of a hit. Left: %s. A Perfect Parry breaks one."],
@@ -72,7 +74,7 @@ static func _row(out: Array[Dictionary], kind: String, good: bool, n: int = 0, s
 static func _count(statuses: Array, type: String) -> int:
 	var n: int = 0
 	for st: Variant in statuses:
-		if st is Dictionary and str((st as Dictionary).get("type", "")) == type and str((st as Dictionary).get("source", "")) != "warden": n += 1
+		if st is Dictionary and str((st as Dictionary).get("type", "")) == type and not str((st as Dictionary).get("source", "")) in ["warden", "crimson"]: n += 1
 	return n
 
 
@@ -105,6 +107,8 @@ static func _hero(fsm: BattleFSM) -> Array[Dictionary]:
 		if w.veil_turns > 0: _row(out, "iron_veil", true, w.veil_turns)
 		if w.mirror_left > 0: _row(out, "spellmirror", true, w.mirror_left)
 		if w.atk_turns > 0: _row(out, "astral_might", true, w.atk_turns, _pct(w.atk_up))
+	elif b is CrimsonCombat:
+		if (b as CrimsonCombat).dark: _row(out, "corrupted", true, 0, _pct((b as CrimsonCombat).dealt))
 	elif b != null:
 		if b.shield > 0: _row(out, "shield", true, b.shield)
 		if b.atk_turns > 0: _row(out, "atk_up", true, b.atk_turns, _pct(b.atk_up))
@@ -156,6 +160,7 @@ static func enemy(fsm: BattleFSM) -> Array[Dictionary]:
 		for d: String in ["MOONMARK", "ENFEEBLE", "FRACTURE"]:
 			if b.has(d): _row(out, d.to_lower(), false, int(b.debuffs[d]))
 	elif b != null:
+		if CrimsonCombat.mark_count(fsm) > 0: _row(out, "crimson_mark", false, CrimsonCombat.mark_count(fsm))
 		if b.has("ARMOR_BREAK"): _row(out, "armor_break", false, int(b.debuffs["ARMOR_BREAK"]), _pct(float(b.cfg.get("armorBreakTaken", 0.2))))
 		if b.has("WEAK"): _row(out, "weaken", false, int(b.debuffs["WEAK"]), _pct(float(b.cfg.get("weakDealt", 0.25))))
 	var list: Array = fsm._statuses["enemy"] as Array

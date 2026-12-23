@@ -4,10 +4,10 @@ extends RefCounted
 ## short pieces with an icon (effects), for the hold card (SkillDetail) and the badges on the skill buttons (SkillDeck).
 
 ## The first word found in a piece of a skill's "info" (English) gives its icon.
-const WORDS: Array = [["Lifesteal", "lifesteal"], ["Counter", "counter"], ["Break:", "break"], ["Armor Break", "armor_break"], ["Enfeeble", "enfeeble"], ["Fracture", "fracture"], ["Bleed", "bleed"], ["Weak", "weaken"],
+const WORDS: Array = [["Crimson Mark", "crimson_mark"], ["Corrupted form", "corrupted"], ["Lifesteal", "lifesteal"], ["Counter", "counter"], ["Break:", "break"], ["Armor Break", "armor_break"], ["Enfeeble", "enfeeble"], ["Fracture", "fracture"], ["Bleed", "bleed"], ["Weak", "weaken"],
 	["Shield", "shield"], ["Atk Up", "atk_up"], ["Hexburn", "hexburn"], ["Moonmark", "moonmark"], ["Moonwick", "moonwick"], ["Iron Veil", "iron_veil"], ["Ward", "ward"], ["Spellmirror", "spellmirror"],
 	["Astral", "astral_might"], ["renews curses", "enfeeble"], ["Heal", "heal"], ["heal", "heal"], ["debuffs", "break"], ["Armor pierce", "armor_break"], ["Mark", "mark"], ["KF", "karma_fire"], ["Inferno", "inferno"],
-	["Purgatory", "purgatory"], ["Asura", "realm"], ["Ash", "ash"]]
+	["Purgatory", "purgatory"], ["Asura", "realm"], ["Ash", "ash"], ["Break", "break"]]
 
 
 ## [[icon kind, text]] of the pieces of `sk`'s info line, without its hit count and its plain AP gain (the card shows those as numbers).

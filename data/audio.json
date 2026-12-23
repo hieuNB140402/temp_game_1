@@ -1701,6 +1701,156 @@
       "volumeDb": -7.0,
       "delayMs": 0,
       "pitchVariance": 0.05
+    },
+    "vv_slash": {
+      "file": "res://assets/audio/sfx/heroes/hero_valeria_veyr/vv_slash.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "vv_slash_hit": {
+      "file": "res://assets/audio/sfx/heroes/hero_valeria_veyr/vv_slash_hit.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "vv_thrust": {
+      "file": "res://assets/audio/sfx/heroes/hero_valeria_veyr/vv_thrust.wav",
+      "volumeDb": -2.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "vv_pierce": {
+      "file": "res://assets/audio/sfx/heroes/hero_valeria_veyr/vv_pierce.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "vv_scrape": {
+      "file": "res://assets/audio/sfx/heroes/hero_valeria_veyr/vv_scrape.wav",
+      "volumeDb": -8.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "vv_wave": {
+      "file": "res://assets/audio/sfx/heroes/hero_valeria_veyr/vv_wave.wav",
+      "volumeDb": -2.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "vv_burst": {
+      "file": "res://assets/audio/sfx/heroes/hero_valeria_veyr/vv_burst.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "vv_heat": {
+      "file": "res://assets/audio/sfx/heroes/hero_valeria_veyr/vv_heat.wav",
+      "volumeDb": -3.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "vv_breaker": {
+      "file": "res://assets/audio/sfx/heroes/hero_valeria_veyr/vv_breaker.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "vv_lance": {
+      "file": "res://assets/audio/sfx/heroes/hero_valeria_veyr/vv_lance.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "vv_implode": {
+      "file": "res://assets/audio/sfx/heroes/hero_valeria_veyr/vv_implode.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "vv_motes": {
+      "file": "res://assets/audio/sfx/heroes/hero_valeria_veyr/vv_motes.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "vv_slam": {
+      "file": "res://assets/audio/sfx/heroes/hero_valeria_veyr/vv_slam.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "vv_bloom": {
+      "file": "res://assets/audio/sfx/heroes/hero_valeria_veyr/vv_bloom.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "vv_dim": {
+      "file": "res://assets/audio/sfx/heroes/hero_valeria_veyr/vv_dim.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "vv_gather": {
+      "file": "res://assets/audio/sfx/heroes/hero_valeria_veyr/vv_gather.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "vv_crush": {
+      "file": "res://assets/audio/sfx/heroes/hero_valeria_veyr/vv_crush.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "vv_marks": {
+      "file": "res://assets/audio/sfx/heroes/hero_valeria_veyr/vv_marks.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "vv_cross": {
+      "file": "res://assets/audio/sfx/heroes/hero_valeria_veyr/vv_cross.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "vv_plant": {
+      "file": "res://assets/audio/sfx/heroes/hero_valeria_veyr/vv_plant.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "vv_whisper": {
+      "file": "res://assets/audio/sfx/heroes/hero_valeria_veyr/vv_whisper.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "vv_pit": {
+      "file": "res://assets/audio/sfx/heroes/hero_valeria_veyr/vv_pit.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "vv_crack": {
+      "file": "res://assets/audio/sfx/heroes/hero_valeria_veyr/vv_crack.wav",
+      "volumeDb": -1.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "vv_clash": {
+      "file": "res://assets/audio/sfx/heroes/hero_valeria_veyr/vv_clash.wav",
+      "volumeDb": -7.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "vv_charge": {
+      "file": "res://assets/audio/sfx/heroes/hero_valeria_veyr/vv_charge.wav",
+      "volumeDb": -2.5,
+      "delayMs": 0,
+      "pitchVariance": 0.04
     }
   },
   "defaults": {
@@ -2783,6 +2933,365 @@
               }
             ]
           }
+        }
+      }
+    },
+    "hero_valeria_veyr": {
+      "skills": {
+        "sk_valeria_basic": {
+          "start": {
+            "layers": [
+              {
+                "key": "vv_slash",
+                "delayMs": 295
+              }
+            ]
+          },
+          "impact": "none"
+        },
+        "sk_valeria_riposte": {
+          "start": {
+            "layers": [
+              {
+                "key": "vv_slash",
+                "delayMs": 178
+              }
+            ]
+          },
+          "impact": "none"
+        },
+        "sk_valeria_wave": {
+          "start": {
+            "layers": [
+              {
+                "key": "vv_slash",
+                "delayMs": 178
+              },
+              {
+                "key": "vv_scrape",
+                "delayMs": 242
+              },
+              {
+                "key": "vv_wave",
+                "delayMs": 317
+              },
+              {
+                "key": "vv_burst",
+                "delayMs": 533
+              }
+            ]
+          },
+          "impact": "none"
+        },
+        "sk_valeria_tendon": {
+          "start": {
+            "layers": [
+              {
+                "key": "vv_slash",
+                "delayMs": 178
+              },
+              {
+                "key": "vv_scrape",
+                "delayMs": 267
+              },
+              {
+                "key": "vv_slash",
+                "delayMs": 562
+              },
+              {
+                "key": "vv_crack",
+                "delayMs": 675
+              }
+            ]
+          },
+          "impact": "none"
+        },
+        "sk_valeria_fang": {
+          "start": {
+            "layers": [
+              {
+                "key": "vv_slash",
+                "delayMs": 195
+              },
+              {
+                "key": "vv_slash",
+                "delayMs": 578
+              },
+              {
+                "key": "vv_clash",
+                "delayMs": 692
+              }
+            ]
+          },
+          "impact": "none"
+        },
+        "sk_valeria_breaker": {
+          "start": {
+            "layers": [
+              {
+                "key": "vv_charge",
+                "delayMs": 17
+              },
+              {
+                "key": "vv_slash",
+                "delayMs": 412
+              },
+              {
+                "key": "vv_breaker",
+                "delayMs": 517
+              }
+            ]
+          },
+          "impact": "none"
+        },
+        "sk_valeria_barrage": {
+          "start": {
+            "layers": [
+              {
+                "key": "vv_slash",
+                "delayMs": 153
+              },
+              {
+                "key": "vv_slash",
+                "delayMs": 595
+              },
+              {
+                "key": "vv_slash",
+                "delayMs": 1053
+              },
+              {
+                "key": "vv_wave",
+                "delayMs": 1117
+              },
+              {
+                "key": "vv_burst",
+                "delayMs": 1167
+              }
+            ]
+          },
+          "impact": "none"
+        },
+        "sk_valeria_harvest": {
+          "start": {
+            "layers": [
+              {
+                "key": "vv_slash",
+                "delayMs": 312
+              },
+              {
+                "key": "vv_slash",
+                "delayMs": 612
+              },
+              {
+                "key": "vv_motes",
+                "delayMs": 833
+              }
+            ]
+          },
+          "impact": "none"
+        },
+        "sk_valeria_guillotine": {
+          "start": {
+            "layers": [
+              {
+                "key": "vv_heat",
+                "delayMs": 333
+              },
+              {
+                "key": "vv_slash",
+                "delayMs": 612
+              },
+              {
+                "key": "vv_slam",
+                "delayMs": 717
+              }
+            ]
+          },
+          "impact": "none"
+        },
+        "sk_valeria_storm": {
+          "start": {
+            "layers": [
+              {
+                "key": "vv_slash",
+                "delayMs": 112
+              },
+              {
+                "key": "vv_slash",
+                "delayMs": 328
+              },
+              {
+                "key": "vv_slash",
+                "delayMs": 620
+              },
+              {
+                "key": "vv_scrape",
+                "delayMs": 683
+              },
+              {
+                "key": "vv_slash",
+                "delayMs": 1053
+              },
+              {
+                "key": "vv_burst",
+                "delayMs": 1167
+              }
+            ]
+          },
+          "impact": "none"
+        },
+        "sk_valeria_judgment": {
+          "start": {
+            "layers": [
+              {
+                "key": "vv_heat",
+                "delayMs": 100
+              },
+              {
+                "key": "vv_slash",
+                "delayMs": 312
+              },
+              {
+                "key": "vv_slash",
+                "delayMs": 728
+              },
+              {
+                "key": "vv_bloom",
+                "delayMs": 1492
+              }
+            ]
+          },
+          "impact": "none"
+        },
+        "sk_valeria_execute": {
+          "start": {
+            "layers": [
+              {
+                "key": "vv_dim",
+                "delayMs": 17
+              },
+              {
+                "key": "vv_heat",
+                "delayMs": 117
+              },
+              {
+                "key": "vv_lance",
+                "delayMs": 433
+              },
+              {
+                "key": "vv_scrape",
+                "delayMs": 833
+              },
+              {
+                "key": "vv_slash",
+                "delayMs": 878
+              },
+              {
+                "key": "vv_slash",
+                "delayMs": 1612
+              },
+              {
+                "key": "vv_slam",
+                "delayMs": 1708
+              },
+              {
+                "key": "vv_gather",
+                "delayMs": 2417
+              },
+              {
+                "key": "vv_slash",
+                "delayMs": 3220
+              },
+              {
+                "key": "vv_crush",
+                "delayMs": 3267
+              },
+              {
+                "key": "vv_marks",
+                "delayMs": 3867
+              },
+              {
+                "key": "vv_slash",
+                "delayMs": 4062
+              },
+              {
+                "key": "vv_cross",
+                "delayMs": 4150
+              }
+            ]
+          },
+          "impact": "none"
+        },
+        "sk_valeria_awaken": {
+          "start": {
+            "layers": [
+              {
+                "key": "vv_plant",
+                "delayMs": 342
+              },
+              {
+                "key": "vv_whisper",
+                "delayMs": 433
+              },
+              {
+                "key": "vv_pit",
+                "delayMs": 1117
+              },
+              {
+                "key": "vv_slash",
+                "delayMs": 1612
+              }
+            ]
+          },
+          "impact": "none"
+        },
+        "sk_valeria_counter": {
+          "impact": {
+            "layers": [
+              {
+                "key": "vv_slash_hit",
+                "delayMs": 0
+              }
+            ]
+          }
+        },
+        "sk_valeria_nib": {
+          "start": {
+            "layers": [
+              {
+                "key": "vv_thrust",
+                "delayMs": 242
+              },
+              {
+                "key": "vv_pierce",
+                "delayMs": 283
+              }
+            ]
+          },
+          "impact": "none"
+        },
+        "sk_valeria_lance": {
+          "start": {
+            "layers": [
+              {
+                "key": "vv_heat",
+                "delayMs": 100
+              },
+              {
+                "key": "vv_lance",
+                "delayMs": 442
+              },
+              {
+                "key": "vv_pierce",
+                "delayMs": 467
+              },
+              {
+                "key": "vv_implode",
+                "delayMs": 883
+              }
+            ]
+          },
+          "impact": "none"
         }
       }
     }

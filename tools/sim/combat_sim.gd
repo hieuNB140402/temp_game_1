@@ -3,7 +3,7 @@ extends SceneTree
 ## reference gear of that stage (data/balance.json `gearLevels`: a full set of R items at that level), and reports against the owner's targets:
 ##   hero actions to win, the share of fights that stagger the enemy, win rate, HP left; and, from the enemy's attack table, how many undefended attacks
 ##   kill the hero and how big its hits are (a share of the hero's Max HP).
-##   godot --headless --path . -s tools/sim/combat_sim.gd -- <measure|solve> <fights per node> <parry sigma ms> <aldric|samurai|althea> [stage filter 1:1,3:5] [out json for solve]
+##   godot --headless --path . -s tools/sim/combat_sim.gd -- <measure|solve> <fights per node> <parry sigma ms> <aldric|samurai|althea|valeria> [stage filter 1:1,3:5] [out json for solve]
 ## measure: the data as it is. solve: per node, atkScale from the hits-to-kill target (analytic), then hpScale by iterating the sim until the actions match
 ## the aim; writes {"ch:st": [{node index: {hpScale, atkScale}}]} to the out file (it never edits data/stages.json).
 ## Env SIMENEMY=<enemy id>: only the nodes that field it, against it alone.
@@ -12,11 +12,13 @@ extends SceneTree
 ## Parry model: every enemy hit is answered with a tap offset from its impact by N(0, sigma) ms (Dodge for unblockable hits).
 
 const GEAR_ITEMS: Array[String] = ["eq_sword_r", "eq_plate_r", "eq_ruby_ring_r", "eq_scroll_r"]   # one R item a slot: no passives, so only the level moves the stats
-const HEROES: Dictionary = {"aldric": "hero_aldric_veyr", "samurai": "hero_hellfire_samurai", "althea": "hero_althea_cineris"}
+const HEROES: Dictionary = {"aldric": "hero_aldric_veyr", "samurai": "hero_hellfire_samurai", "althea": "hero_althea_cineris", "valeria": "hero_valeria_veyr"}
 const SAMURAI_BUILD: Array = ["sk_karma_chain", "sk_karma_wave", "sk_karma_mark", "sk_karma_rush", "sk_karma_step", "sk_karma_sever"]
 const ALDRIC_BUILD: Array = ["sk_aldric_rend", "sk_aldric_combo", "sk_aldric_collapse", "sk_aldric_heaven"]
 const ALTHEA_BUILD: Array = ["sk_althea_spark", "sk_althea_moonmark", "sk_althea_shackle", "sk_althea_mend", "sk_althea_rift", "sk_althea_judgement"]
 const ALTHEA_BURST: Array = ["sk_althea_spark", "sk_althea_moonmark", "sk_althea_lash", "sk_althea_renewal", "sk_althea_crucible", "sk_althea_sovereign"]   # env ALTHEA=burst
+const VALERIA_BUILD: Array = ["sk_valeria_nib", "sk_valeria_barrage", "sk_valeria_fang", "sk_valeria_harvest", "sk_valeria_judgment", "sk_valeria_awaken"]
+const VALERIA_STORM: Array = ["sk_valeria_nib", "sk_valeria_tendon", "sk_valeria_barrage", "sk_valeria_storm", "sk_valeria_guillotine", "sk_valeria_breaker"]   # env VALERIA=storm: keeps the Marks on
 
 var dm: Node
 var im: Node
@@ -63,6 +65,11 @@ func _choose_starter(fsm: BattleFSM, basic: String) -> String:
 		if not w.has("MOONMARK") and _can(fsm, "sk_althea_moonmark"): return "sk_althea_moonmark"
 		if w.shield <= 0 and fsm.player_ap >= 3 and _can(fsm, "sk_althea_aegis"): return "sk_althea_aegis"
 		return "sk_althea_moonmark" if _can(fsm, "sk_althea_moonmark") else basic
+	if hero_id == HEROES["valeria"]:
+		var c: CrimsonCombat = fsm.mech.hero as CrimsonCombat
+		if c.parried_last and _can(fsm, "sk_valeria_riposte"): return "sk_valeria_riposte"
+		if _can(fsm, "sk_valeria_wave"): return "sk_valeria_wave"
+		return "sk_valeria_nib" if c.marks < 5 and _can(fsm, "sk_valeria_nib") else basic
 	var k: KarmaCombat = fsm.karma
 	if _can(fsm, "sk_karma_mark") and k.stacks == 0 and k.mark_turns == 0: return "sk_karma_mark"
 	return "sk_karma_chain" if _can(fsm, "sk_karma_chain") else basic
@@ -80,6 +87,7 @@ func _choose(fsm: BattleFSM) -> String:
 		if b != null and not b.debuffs.has("ARMOR_BREAK") and _can(fsm, "sk_aldric_rend"): return "sk_aldric_rend"
 		return basic
 	if hero_id == HEROES["althea"]: return _choose_althea(fsm, basic)
+	if hero_id == HEROES["valeria"]: return _choose_valeria(fsm, basic)
 	var k: KarmaCombat = fsm.karma
 	if _can(fsm, "sk_karma_step") and (k.stacks >= 6 or fsm.enemy_hp <= k.stacks * 40): return "sk_karma_step"
 	if _can(fsm, "sk_karma_sever") and k.stacks >= 7: return "sk_karma_sever"
@@ -107,13 +115,28 @@ func _choose_althea(fsm: BattleFSM, basic: String) -> String:
 	return basic
 
 
+## Her bot: puts Marks on, then spends them (or, with the storm build, keeps five on and hits with what grows with them).
+func _choose_valeria(fsm: BattleFSM, basic: String) -> String:
+	var c: CrimsonCombat = fsm.mech.hero as CrimsonCombat
+	var hp: float = float(fsm.player_hp) / float(fsm.player_max_hp)
+	if OS.get_environment("AWAKEN") != "0" and hp > 0.6 and fsm.enemy_hp > fsm.enemy_max_hp / 2 and str(fsm.enemy_data.get("rank", "B")) != "B" and _can(fsm, "sk_valeria_awaken"): return "sk_valeria_awaken"
+	if c.marks >= 4 and _can(fsm, "sk_valeria_judgment"): return "sk_valeria_judgment"
+	if c.marks >= 3 and _can(fsm, "sk_valeria_storm"): return "sk_valeria_storm"
+	if c.marks >= 3 and _can(fsm, "sk_valeria_guillotine"): return "sk_valeria_guillotine"
+	if c.marks >= 3 and hp < 0.75 and _can(fsm, "sk_valeria_harvest"): return "sk_valeria_harvest"
+	if c.marks <= 3 and _can(fsm, "sk_valeria_barrage"): return "sk_valeria_barrage"
+	if c.marks == 0 and _can(fsm, "sk_valeria_nib"): return "sk_valeria_nib"
+	if c.marks >= 1 and c.marks < 4 and _can(fsm, "sk_valeria_fang"): return "sk_valeria_fang"
+	return basic
+
+
 ## One fight on `node`; the hero wears `level` of the reference gear (set by the caller). Returns {won, actions, turns, hp, staggers}.
 func _fight(stage: Dictionary, node: Dictionary, sigma: float) -> Dictionary:
 	var fsm := BattleFSM.new()
 	fsm.auto_process = false
 	root.add_child(fsm)
 	fsm.start_expedition_node(hero_id, stage, node, RunEffects.build([], {}, "NONE"), {})
-	fsm.hero_data["skillIds"] = ({"aldric": ALDRIC_BUILD, "samurai": SAMURAI_BUILD, "althea": ALTHEA_BURST if OS.get_environment("ALTHEA") == "burst" else ALTHEA_BUILD}[HEROES.find_key(hero_id)] as Array).duplicate()
+	fsm.hero_data["skillIds"] = ({"aldric": ALDRIC_BUILD, "samurai": SAMURAI_BUILD, "althea": ALTHEA_BURST if OS.get_environment("ALTHEA") == "burst" else ALTHEA_BUILD, "valeria": VALERIA_STORM if OS.get_environment("VALERIA") == "storm" else VALERIA_BUILD}[HEROES.find_key(hero_id)] as Array).duplicate()
 	if OS.get_environment("BUILD") == "starter": fsm.hero_data["skillIds"] = _starter_build()
 	staggers = 0
 	var actions: int = 0

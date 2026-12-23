@@ -22,6 +22,8 @@ gear day 25, Althea day 34, trees day 40 (Hell Ember only, no ad pays it). The s
 
 **Since the newcomer ramp (2026-12-23, spec 11 section 0)** the early stages ask for less gear, so everything ends about 3 days sooner at 90 minutes without ads: all three heroes on day 43, all skills at level 5 on day 47. The table above is older.
 
+**Since 2026-12-23 there is a fourth hero, Valeria Veyr.** With her as well, "everything" is day 77 at 90 minutes a day without ads and every skill at level 5 day 81 (`heroes_wanted` with her id in the scenario; the default stays the first three heroes: day 43).
+
 **Correction (2026-12-22):** the table approved on 2026-12-21 (31 days at 90 minutes, 29 with 5 ads) was wrong: `check_done` counted the trees as done two nodes early. Counting every node, the first two
 heroes took 37 days (36 with ads). Every tree is 15% cheaper in Hell Ember since then, which puts the first two heroes at 33 days (31 with ads).
 
@@ -49,6 +51,7 @@ Income per play hour (90 min a day, no ads, one sample): Gold about 9,800 (campa
 | Keys (Shop, `shop.json`) | a normal key is priced as the A chest (1,500 Gold), a special key as the S chest (200 Gems); a bundle of 5 is 10% cheaper per key, a bundle of 10 is 20% cheaper |
 | Samurai | 2,400 Gems |
 | Althea Cineris | 3,600 Gems |
+| Valeria Veyr | 3,600 Gems (owner, 2026-12-23); her tree 640 Hell Ember and 15,180 Gold |
 | Skill trees | Hell Ember x4.675 rounded to 5 (Samurai 640, Aldric 570, Althea 570; 30 to 125 a node), Gold x3 (42,240 for the three). The first skill of the first 3 branches of every hero is free (owner, 2026-12-22) |
 | Relics | drop chances x0.5 (2.5% elite, 5% boss, 17.5% chapter boss); upgrade costs unchanged (30,750 Gold and 495 Stones for all 12 to level 5); drop-only, a duplicate is Hell Ember |
 | Daily login | day 1 1,500 Gold; 2 20 Stones; 3 60 Gems; 4 2 normal keys; 5 3,000 Gold; 6 100 Gems; 7 1 special key; the ad doubles it |

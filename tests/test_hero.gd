@@ -86,7 +86,7 @@ func test_structure() -> void:
 	var stage: HeroStage = tab.get("_stage") as HeroStage
 	var avatars: HeroAvatarRow = tab.get("_avatars") as HeroAvatarRow
 	var bag: GearBag = tab.get("_bag") as GearBag
-	chk("three heroes: the avatar row shows three cards", avatars.visible and avatars.get_child_count() == 3)
+	chk("four heroes: the avatar row shows four cards", avatars.visible and avatars.get_child_count() == 4)
 	var alt: Button = avatars.get_node_or_null("Avatar_hero_althea_cineris") as Button
 	chk("Althea shows her rank S and can be looked at before she is bought", alt != null and not alt.disabled and ((alt.find_child("RankBadge", true, false) as Node).get_child(0) as Label).text == "S")
 	for pair: Array in [[ALD, "B"], [HELL, "A"]]:

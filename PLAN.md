@@ -698,3 +698,15 @@
   - Drops and chests: the four kinds of a slot and rank are equally likely, so the odds per slot and rank stay. The economy sim's pace is the same to within a day or so for almost every goal.
   - `MergeScreen` rebuilt (groups by slot and rank, a tap puts an item in or out, a tap on one of the three keeps its kind); `GearBag` cells smaller, 32 apart and 28 from the sides. Old saves: `SaveMigration.rename_gear`. The 20 old pictures are deleted.
   - DoD: number sheet and screens approved (`build/demo/gear16/`); 50 of 50 test runs and the bot clean in a copy with the same code (`test_stand_home` not run, nothing of it changed). Open: not seen on the Pixel 3.
+- [x] **Task 20.25: small captions, centred icons, and HOME as the main tab** DONE 2026-12-23
+  - Owner request: on buttons with an icon and a word, a smaller word and the icon as near the middle as possible; the HOME icon stands out from the other tabs.
+  - `HomeIconButton`: the icon sits in the middle and the caption along the bottom edge (17 to 20 px); DAILY, QUESTS, SKILLS, STATS and the five tabs. `lit` puts a warm light behind the icon.
+  - `HomeBottomNav`: HOME is 1.3 x as wide, stands 26 above the band (`UiKit.NAV_H` 230), its icon is 158 px against 114, always lit; the other icons are a little darker while their tab is closed.
+  - DoD: approved on a before / after sheet (`build/demo/nut_icon/`); 50 of 50 test runs and the bot clean in a copy with the same code (`test_stand_home` not run). Open: not seen on a phone.
+- [x] **Task 20.26: Valeria Veyr, the fourth hero (rank S), with two forms** DONE 2026-12-23
+  - Owner request: a new hero from his pictures (`~/Downloads/nhan_vat_moi`): rig, layers with the hidden parts drawn, effects; then the whole playable hero. 21 moves, the numbers, the price, the story and 16 sounds approved one by one.
+  - Art (`art_src/hero_valeria/`, `design_turns.md`, one command: `build.py`): 80 x 80 pictures kept cell by cell at the Samurai's height, 83 parts, 21 clips, 60 fps effect sheets (272 MB > 28 MB open).
+  - Mechanic `crimson` (`CrimsonCombat`, spec 01): Crimson Marks that never fade, 13 skills on 4 branches, the ultimate Sovereign Execution, and the Corrupted form (`RigForm`), entered by Ashen Awakening or at 50% HP.
+  - 440 HP / 56 ATK / 22 DEF, 3,600 Gems; Veyrath falls in 18 to 21 actions (spec 11). All four heroes and everything else: day 77 (spec 12).
+  - Sounds: every cut is the owner's recording (`vv_slash`), the effects are synthesised (`synth_valeria.py`): deep, bursting and dry.
+  - DoD: every test suite, both layout languages (456 states, 0 failures), data, sound and language checks and 2 bot runs clean in a copy with the same code (`test_valeria` is new, 213 checks). Open: not run on the Pixel 3 or heard on a phone.

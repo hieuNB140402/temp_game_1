@@ -39,7 +39,7 @@ func _process(delta: float) -> void:
 	if b == null: return
 	b.applied.clear()
 	b.weak_cut = 0
-	if not (b is WardenCombat): WardenHud.fx_ctx = {"bleed": b.bleed_stacks(fsm) > 0, "shield": b.shield, "armorBreak": b.has("ARMOR_BREAK"), "weak": b.has("WEAK"), "atkUp": b.atk_up > 0.0}   # what his layers ask about (FxLayers "needs")
+	if not (b is WardenCombat): WardenHud.fx_ctx = {"bleed": b.bleed_stacks(fsm) > 0, "shield": b.shield, "armorBreak": b.has("ARMOR_BREAK"), "weak": b.has("WEAK"), "atkUp": b.atk_up > 0.0, "parried": b.parried_last, "unparried": not b.parried_last}   # what his layers ask about (FxLayers "needs")
 	if b.counters != _counters:
 		_counters = b.counters
 		if b is WardenCombat: WardenHud.answer(hud)   # the mirror's beam
@@ -55,7 +55,7 @@ func _process(delta: float) -> void:
 ## While Aldric has a Shield a light runs once round the rim of his shield every RUN_EVERY s, while he has Atk Up a lick of fire down his blade:
 ## sheets on the rig's own pictures; with both they take turns.
 func _own_lights(b: BastionCombat, delta: float) -> void:
-	if b is WardenCombat: return
+	if b is WardenCombat or b is CrimsonCombat: return
 	_run_in = maxf(0.0, _run_in - delta) if b.shield > 0 else 0.75   # the first comes when the wall has gone into the shield
 	_fire_in = maxf(0.0, _fire_in - delta) if b.atk_up > 0.0 else 1.7
 	var hero: UnitActor = hud.hero_actor

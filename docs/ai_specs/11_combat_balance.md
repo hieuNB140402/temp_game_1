@@ -115,6 +115,17 @@ Althea Cineris (450 HP, 56 ATK, 24 DEF; 2026-12-22, 60 fights on 7 stages, a con
 
 At sigma 130 she wins 66% / 69% of the Veyrath fights (Aldric 43% and the samurai 31% in the same run). Her healing is small on purpose: Crimson Mend 6% (+2% a Moonwick), Sanctum Renewal 10% lifesteal, the ultimate 3%.
 
+Valeria Veyr (440 HP, 56 ATK, 22 DEF; 2026-12-23, 60 fights a node on 3-3 and 3-5, sigma 90; `combat_sim.gd ... valeria`, a Mark spending loadout with Ashen Awakening / the same without it (env `AWAKEN=0`) / a loadout that keeps the Marks on (env `VALERIA=storm`)):
+
+| Enemy | Actions target | sigma 90 | Staggers / fight |
+|---|---|---|---|
+| Normal (B) | 5 - 7 | 5.0 - 5.2 | 0.28 - 0.62 |
+| Mid elite (A) | 9 - 12 | 7.7 - 9.4 (a little quick, accepted by the owner) | 1.0 - 1.2 |
+| Stage finale (A) | 9 - 12 | 10.6 - 11.9 | 1.1 - 1.3 |
+| Veyrath (S) | 18 - 24 | 18.3 / 21.1 / 19.8 | 2.1 - 2.4 |
+
+At sigma 130 she wins 42 to 68% of the Veyrath fights of 3-5. The form heals by max HP, not by damage: healing by damage made her nearly immortal on the last stages. Measured again on the 16 item gear: the same numbers. Give the sim its sigma in ms (`90`, not `0.09`: that is a perfect player).
+
 Per stage (HP, ATK, and the hero actions measured):
 
 | Stage | Gear L | Normal (Gargoyle) | Mid elite (Malvok) | Finale (Malvok) or Veyrath |

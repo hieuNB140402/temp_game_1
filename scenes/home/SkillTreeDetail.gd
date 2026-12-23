@@ -67,6 +67,7 @@ static func main_number(sk: Dictionary, mech: Dictionary) -> Array:
 	var w: Dictionary = sk.get("warden", {}) as Dictionary
 	if str(sk.get("id", "")) == "sk_aldric_bulwark": return ["Shield", _pct(float((sk["bastion"] as Dictionary)["shieldPct"])), "helmet"]
 	if dmg > 0.0 and not bool(sk.get("noDamage", false)): return ["Damage", "%d%%" % roundi(dmg * 100.0), "sword"]
+	if (sk.get("crimson", {}) as Dictionary).has("awaken"): return ["Corrupted damage", "+" + _pct(float((mech.get("dark", {}) as Dictionary).get("dealt", 0.0)) * float((sk["crimson"] as Dictionary).get("awakenK", 1.0))), "sword"]
 	if w.has("heal"): return ["Heal", _pct(float((w["heal"] as Array)[0])), "drop"]
 	if w.has("ward"): return ["Ward", _pct(float((w["ward"] as Array)[0])), "helmet"]
 	if kf.has("healPctPerAbsorb"): return ["Heal", _pct(float(kf["healPctPerAbsorb"]) * float(kf.get("absorb", 1))), "drop"]

@@ -17,7 +17,7 @@ func _initialize() -> void:
 	sm.set("save_path", "user://test_skill_screen.dat")
 	root.size = Vector2i(1080, 1920)
 	Input.emulate_touch_from_mouse = true   # a mouse counts as a finger, as on the phone
-	for hid: String in ["hero_hellfire_samurai", "hero_aldric_veyr", "hero_althea_cineris"]:
+	for hid: String in ["hero_hellfire_samurai", "hero_aldric_veyr", "hero_althea_cineris", "hero_valeria_veyr"]:
 		sm.call("reset_save"); Loc.apply_env()
 		for open: bool in [false, true]:
 			var nodes: Array = (stm.call("get_tree_def", hid) as Dictionary)["nodes"]

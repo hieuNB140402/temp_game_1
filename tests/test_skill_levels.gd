@@ -52,7 +52,7 @@ func _buying() -> void:
 
 ## Every skill of the three trees grows its main number at every level, and nothing it must not.
 func _every_skill() -> void:
-	for hid: String in [ALDRIC, SAMURAI, "hero_althea_cineris"]:
+	for hid: String in [ALDRIC, SAMURAI, "hero_althea_cineris", "hero_valeria_veyr"]:
 		var mech: Dictionary = (dm.call("get_hero", hid) as Dictionary).get("mechanicConfig", {})
 		for n: Dictionary in (stm.call("get_tree_def", hid) as Dictionary)["nodes"]:
 			var sk: Dictionary = dm.call("get_skill", str(n["skillId"]))
@@ -71,7 +71,7 @@ func _texts() -> void:
 	var cfg: Dictionary = dm.call("get_skill_levels")
 	for sid: String in cfg["textNumbers"]:
 		var all: String = str((dm.call("get_skill", sid) as Dictionary).get("info", ""))
-		for hid: String in [ALDRIC, SAMURAI, "hero_althea_cineris"]: all += SkillInfo.tree_desc(hid, sid, self)
+		for hid: String in [ALDRIC, SAMURAI, "hero_althea_cineris", "hero_valeria_veyr"]: all += SkillInfo.tree_desc(hid, sid, self)
 		var first: String = str((cfg["textNumbers"][sid] as Array)[0])
 		chk("%s: its text has the number that grows" % sid, all.contains(first))
 		chk("%s: the text follows the level" % sid, SkillLevels.text(all, sid, 5) != all and SkillLevels.text(all, sid, 1) == all)

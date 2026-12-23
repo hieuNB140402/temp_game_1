@@ -222,6 +222,12 @@ func on_player_turn(fsm: BattleFSM) -> void:
 	if counter_turns > 0: counter_turns -= 1
 
 
+## A hero whose mechanic has more to say about the turn (Valeria Veyr): a skill of no use now, a scene that opens the turn, a turn that goes on after it.
+func locks(_skill: Dictionary) -> bool: return false
+func turn_scene(_fsm: BattleFSM) -> bool: return false
+func consume_extra_action() -> bool: return false
+
+
 ## For the HUD: [[label, kind], ...] under the enemy and under Aldric.
 func enemy_chips(fsm: BattleFSM) -> Array:
 	var out: Array = []

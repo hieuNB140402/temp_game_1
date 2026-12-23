@@ -2,7 +2,7 @@
   "levels": {
     "_doc": "goldPerAp: the Gold for level 2, 3, 4, 5, times the AP the skill costs. effectPerLevel: what each level adds to the main effect (scenes/battle/SkillLevels.gd). textNumbers: the numbers in a skill's own texts that grow with it.",
     "max": 5, "goldPerAp": [100, 200, 350, 550], "effectPerLevel": 0.08,
-    "textNumbers": {"sk_karma_absorb": ["25%"], "sk_karma_body": ["0.8", "0,8"], "sk_karma_mark": ["+50%"], "sk_aldric_bulwark": ["30%", "+15%"], "sk_althea_aegis": ["14%"], "sk_althea_mend": ["6%"]}
+    "textNumbers": {"sk_karma_absorb": ["25%"], "sk_karma_body": ["0.8", "0,8"], "sk_karma_mark": ["+50%"], "sk_aldric_bulwark": ["30%", "+15%"], "sk_althea_aegis": ["14%"], "sk_althea_mend": ["6%"], "sk_valeria_awaken": ["+20%"]}
   },
   "trees": {
     "hero_hellfire_samurai": {
@@ -741,6 +741,203 @@
             2
           ],
           "desc": "Three meteors fall and leave Fracture; up to 3 Moonwick are spent, each one more shard of the moon."
+        }
+      ]
+    },
+    "hero_valeria_veyr": {
+      "maxLoadout": 6,
+      "version": 1,
+      "branches": [
+        {
+          "id": "MARKS",
+          "name": "Bloodletting",
+          "color": "#FF6A5E"
+        },
+        {
+          "id": "DUEL",
+          "name": "Riposte",
+          "color": "#FFD36B"
+        },
+        {
+          "id": "BREAK",
+          "name": "Breaker",
+          "color": "#E8A25A"
+        },
+        {
+          "id": "REAPER",
+          "name": "Reaper",
+          "color": "#C86BFF"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "n_vv_nib",
+          "skillId": "sk_valeria_nib",
+          "branch": "MARKS",
+          "tier": 1,
+          "requires": [],
+          "cost": {
+            "hellEmber": 0,
+            "gold": 0
+          },
+          "pos": [0, 0],
+          "desc": "A thrust whose light pierces the enemy and leaves a Crimson Mark. Each Mark bleeds it every turn and never fades (up to 5)."
+        },
+        {
+          "id": "n_vv_tendon",
+          "skillId": "sk_valeria_tendon",
+          "branch": "MARKS",
+          "tier": 2,
+          "requires": ["n_vv_nib"],
+          "cost": {
+            "hellEmber": 30,
+            "gold": 660
+          },
+          "pos": [0, 1],
+          "desc": "Two cuts at the legs: a Crimson Mark, and Weak for 1 turn (the enemy deals 15% less damage)."
+        },
+        {
+          "id": "n_vv_barrage",
+          "skillId": "sk_valeria_barrage",
+          "branch": "MARKS",
+          "tier": 3,
+          "requires": ["n_vv_tendon"],
+          "cost": {
+            "hellEmber": 55,
+            "gold": 1320
+          },
+          "pos": [0, 2],
+          "desc": "A stab, a level cut and a chop, one after another, that leave 2 Crimson Marks."
+        },
+        {
+          "id": "n_vv_riposte",
+          "skillId": "sk_valeria_riposte",
+          "branch": "DUEL",
+          "tier": 1,
+          "requires": [],
+          "cost": {
+            "hellEmber": 0,
+            "gold": 0
+          },
+          "pos": [1, 0],
+          "desc": "A fast level cut. Used right after a parry it does double Break and leaves a Crimson Mark."
+        },
+        {
+          "id": "n_vv_fang",
+          "skillId": "sk_valeria_fang",
+          "branch": "DUEL",
+          "tier": 2,
+          "requires": ["n_vv_riposte"],
+          "cost": {
+            "hellEmber": 40,
+            "gold": 990
+          },
+          "pos": [1, 1],
+          "desc": "Down and up again in one breath. Gives 1 AP back if the enemy has a Crimson Mark."
+        },
+        {
+          "id": "n_vv_storm",
+          "skillId": "sk_valeria_storm",
+          "branch": "DUEL",
+          "tier": 3,
+          "requires": ["n_vv_fang"],
+          "cost": {
+            "hellEmber": 85,
+            "gold": 1980
+          },
+          "pos": [1, 2],
+          "desc": "Four cuts without a pause: +5% damage for each Crimson Mark, and none is spent."
+        },
+        {
+          "id": "n_vv_wave",
+          "skillId": "sk_valeria_wave",
+          "branch": "BREAK",
+          "tier": 1,
+          "requires": [],
+          "cost": {
+            "hellEmber": 0,
+            "gold": 0
+          },
+          "pos": [2, 0],
+          "desc": "A wave of the sword that crosses the field: +15% Break on an enemy with 2 or more Crimson Marks."
+        },
+        {
+          "id": "n_vv_breaker",
+          "skillId": "sk_valeria_breaker",
+          "branch": "BREAK",
+          "tier": 2,
+          "requires": ["n_vv_wave"],
+          "cost": {
+            "hellEmber": 40,
+            "gold": 990
+          },
+          "pos": [2, 1],
+          "desc": "One heavy blow with the blade glowing hot, made to break the guard: very high Break."
+        },
+        {
+          "id": "n_vv_guillotine",
+          "skillId": "sk_valeria_guillotine",
+          "branch": "BREAK",
+          "tier": 3,
+          "requires": ["n_vv_breaker"],
+          "cost": {
+            "hellEmber": 70,
+            "gold": 1650
+          },
+          "pos": [2, 2],
+          "desc": "She leaps and comes down with the sword: with 3 or more Crimson Marks on the enemy, 60 more Break."
+        },
+        {
+          "id": "n_vv_lance",
+          "skillId": "sk_valeria_lance",
+          "branch": "REAPER",
+          "tier": 1,
+          "requires": [],
+          "cost": {
+            "hellEmber": 40,
+            "gold": 990
+          },
+          "pos": [3, 0],
+          "desc": "A lance of light grows from the sword and bursts behind the enemy. Spends 1 Crimson Mark to ignore 50% of its armor and do 20 more Break."
+        },
+        {
+          "id": "n_vv_harvest",
+          "skillId": "sk_valeria_harvest",
+          "branch": "REAPER",
+          "tier": 2,
+          "requires": ["n_vv_lance"],
+          "cost": {
+            "hellEmber": 55,
+            "gold": 1320
+          },
+          "pos": [3, 1],
+          "desc": "She reaps what she has sown: spends up to 3 Crimson Marks, each for +12% damage and 2% of her HP healed."
+        },
+        {
+          "id": "n_vv_judgment",
+          "skillId": "sk_valeria_judgment",
+          "branch": "REAPER",
+          "tier": 3,
+          "requires": ["n_vv_harvest"],
+          "cost": {
+            "hellEmber": 100,
+            "gold": 2310
+          },
+          "pos": [3, 2],
+          "desc": "Two cuts hang in the air, then go off together with every Crimson Mark: +10% damage and 14 Break for each one spent."
+        },
+        {
+          "id": "n_vv_awaken",
+          "skillId": "sk_valeria_awaken",
+          "branch": "REAPER",
+          "tier": 4,
+          "requires": ["n_vv_judgment"],
+          "cost": {
+            "hellEmber": 125,
+            "gold": 2970
+          },
+          "pos": [3, 3],
+          "desc": "She lets the Ashen Pit in. To the end of the fight: +20% damage and 1.5% of her HP healed by every attack, but she takes 25% more damage. At half HP she changes by herself; once changed, this skill is locked."
         }
       ]
     }

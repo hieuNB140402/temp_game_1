@@ -69,7 +69,7 @@ func _shoot(dir: String, hero: String, sid: String, tint: Color) -> void:
 	fsm._set_player_ap(fsm.player_max_ap)
 	var ha: Node2D = sc.get_node("HeroActor") as Node2D
 	var ea: Node2D = sc.get_node("EnemyActor") as Node2D
-	if hero == "hero_althea_cineris" or sid in ["sk_karma_mark", "sk_karma_pyre", "sk_karma_wave"]:   # the far skills: the enemy stands nearer, so one picture holds both
+	if hero == "hero_althea_cineris" or sid in ["sk_valeria_nib", "sk_valeria_wave", "sk_valeria_lance", "sk_karma_mark", "sk_karma_pyre", "sk_karma_wave"]:   # the far skills: the enemy stands nearer, so one picture holds both
 		ea.position.x -= 200.0; ea.call("update_home_position", ea.position)
 	var ok: bool = fsm.submit_player_action(sid)
 	print(sid, " ", ok, " ", ha.global_position, " ", ea.global_position)

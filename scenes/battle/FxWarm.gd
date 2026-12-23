@@ -14,6 +14,8 @@ static func hero(hero_data: Dictionary) -> void:
 	if dm == null: return
 	for sid: Variant in [hero_data.get("basicAttackId", ""), hero_data.get("executionId", "")] + (hero_data.get("skillIds", []) as Array):
 		if not str(sid).is_empty(): keys.append(str((dm.call("get_skill", str(sid)) as Dictionary).get("vfxId", "")))
+	if str(hero_data.get("mechanic", "")) == "crimson": keys.append("vfx_valeria_awaken")   # she may change by herself
+	RigForm.hold("res://assets/sprites/units/%s/rig/rig.json" % id)
 	var ids: Array[String] = []
 	for k: String in keys:
 		for l: Variant in FxLayers.layers(k):

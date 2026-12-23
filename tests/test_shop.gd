@@ -193,7 +193,7 @@ func test_heroes() -> void:
 	var grid: GridContainer = tab.find_child("HeroGrid", true, false) as GridContainer
 	var names: Array[String] = []
 	for c: Node in grid.get_children(): names.append(str(c.name))
-	chk("a card per hero in heroes.json order (%s)" % str(names), names == ["HeroCard_%s" % ALD, "HeroCard_%s" % HELL, "HeroCard_hero_althea_cineris"])
+	chk("a card per hero in heroes.json order (%s)" % str(names), names == ["HeroCard_%s" % ALD, "HeroCard_%s" % HELL, "HeroCard_hero_althea_cineris", "HeroCard_hero_valeria_veyr"])
 	chk("the free hero reads OWNED, with his rank badge B", tab.find_child("Status_%s" % ALD, true, false) != null and tab.find_child("BuyBtn_%s" % ALD, true, false) == null
 		and (tab.find_child("HeroCard_%s" % ALD, true, false).find_child("RankBadge", true, false).get_child(0) as Label).text == "B")
 	var buy: ShopButton = _btn("BuyBtn_%s" % HELL)

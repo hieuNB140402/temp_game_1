@@ -3,8 +3,14 @@
 Cập nhật: 2026-12-23. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đến 15.7, 16.1, 16.2 đang làm). Việc phát hành chi tiết nằm ở
 `docs/release_checklist_android.md`. Ở đây chỉ gom những việc còn dở, theo thứ tự nên làm.
 
+**Hero Valeria Veyr (Task 20.26, 2026-12-23): đã duyệt, đã vào game.** Việc còn lại:
+- [ ] Chạy thử trên Pixel 3: khung hình và bộ nhớ khi tung tuyệt kỹ, độ khựng lúc Hắc Hóa.
+- [ ] Nghe lại tiếng chém và tiếng nổ trên loa điện thoại.
+
 **Bộ icon mới và 16 trang bị (Task 20.23 và 20.24, 2026-12-23): đã duyệt, đã vào game.** Việc còn lại:
 - [ ] Xem trên Pixel 3: icon tab, chìa khóa trên nút, ảnh trang bị có lề.
+- [ ] Trên điện thoại: nút icon chữ nhỏ và tab Home nổi (Task 20.25).
+- [ ] Tên chiêu "Armor-Rending Edge" bị ngắt giữa chữ trên nút chiêu trong trận (thấy trên realme).
 - [ ] Trên Pixel 3: mở bản lưu cũ (đồ phải tự đổi sang món mới), thử màn Gộp.
 
 **Quái thường Lantern Warlock, Thầy Tà Lồng Đèn (Task 20.22, 2026-12-23): đã duyệt, đã vào game**, chia đều chỗ với 4 quái thường kia. Việc còn lại:

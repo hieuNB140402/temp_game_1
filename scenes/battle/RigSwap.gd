@@ -10,6 +10,7 @@ const ASH: Shader = preload("res://assets/shaders/rig_ash.gdshader")
 
 
 static func apply(rig: CutoutRig, clip: Dictionary, t: float) -> void:
+	if clip.has("form"): RigForm.turn(rig, clip, t)
 	var swaps: Dictionary = rig.meta.get("swaps", {}) as Dictionary
 	var want: Dictionary = clip.get("swap", {}) as Dictionary
 	for slot: String in swaps:
@@ -27,7 +28,7 @@ static func _ash(rig: CutoutRig, clip: Dictionary, t: float) -> void:
 	var mat: ShaderMaterial = rig.get_meta("ash_mat") as ShaderMaterial if rig.has_meta("ash_mat") else null
 	if keys.is_empty() and mat == null: return
 	if mat == null:
-		var a: Dictionary = rig.meta["ash"] as Dictionary
+		var a: Dictionary = (((rig.meta.get("forms", {}) as Dictionary).get(RigForm.worn(rig), {}) as Dictionary).get("ash", rig.meta["ash"])) as Dictionary
 		mat = ShaderMaterial.new()
 		mat.shader = ASH
 		mat.set_shader_parameter("grid", float(rig.meta.get("grid", 6)))

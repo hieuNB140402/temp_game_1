@@ -23,7 +23,7 @@ var _fog_hits: Dictionary = {}   # attack id -> its hits with the fog's late cue
 var _cue_mult: float = 1.0   # fog: share of each strike's warning that is left (RunEffects.timing)
 var _hide_type: bool = false
 var blind: float = 1.0   # < 1 through an enemy turn under Veyrath's Mù Mờ (VeyrathGale): its cues come late (this share of the warning) and colourless
-var hero: BastionCombat = null   # Aldric Veyr's statuses (heroes.json mechanic "bastion") or Althea's (WardenCombat, "warden"), made with the first enemy
+var hero: BastionCombat = null   # Aldric Veyr's statuses (heroes.json mechanic "bastion") Althea's (WardenCombat, "warden") or Valeria's (CrimsonCombat, "crimson"), made with the first enemy
 
 
 ## data/mechanics.json `stagger`: gaugeMult (every enemy's Break gauge), decayPct (lost after an enemy turn with no parry), immuneTurns (after a Stagger).
@@ -50,7 +50,7 @@ static func cfg() -> Dictionary:
 
 func on_enemy(fsm: BattleFSM, new_role: String) -> void:
 	role = new_role
-	if hero == null: hero = WardenCombat.create(fsm.hero_data)
+	if hero == null: hero = CrimsonCombat.create(fsm.hero_data)
 	if hero != null: hero.reset_for_enemy()
 	var t: Dictionary = fsm.run_fx.timing()
 	_cue_mult = float(t["cueLeadMult"]); _hide_type = bool(t["hideCueType"])

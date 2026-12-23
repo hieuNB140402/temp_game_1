@@ -1,0 +1,159 @@
+extends SceneTree
+## Valeria Veyr (mechanic "crimson"): the rig and its corrupted form, Crimson Marks, the 13 skills, the ultimate, the form (by the skill, by herself at half HP, the lock).
+##   godot --headless --path . -s tests/test_valeria.gd      (prints VALERIATEST pass=N fail=M)
+const HERO: String = "hero_valeria_veyr"
+var ok: int = 0
+var bad: int = 0
+var fsm: BattleFSM
+
+
+func chk(n: String, c: bool) -> void:
+	if c: ok += 1
+	else: bad += 1; print("FAIL ", n)
+
+
+func sk(n: String) -> Dictionary: return root.get_node("DataManager").call("get_skill", "sk_valeria_" + n)
+
+
+func num(n: String, key: String, i: int = -1) -> float:
+	var v: Variant = (sk(n)["crimson"] as Dictionary)[key]
+	return float((v as Array)[i]) if i >= 0 else float(v)
+
+
+func fresh(marks: int = 0) -> CrimsonCombat:
+	if fsm != null: fsm.queue_free()
+	fsm = BattleFSM.new()
+	fsm.auto_process = false
+	root.add_child(fsm)
+	fsm.force_crit_override = 0
+	fsm.start_expedition_node(HERO, root.get_node("DataManager").call("get_stage", 1, 1), {"enemyId": "enemy_gargoyle", "role": "NORMAL"}, RunEffects.build([], {}, "NONE"))
+	fsm.enemy_max_hp = 100000; fsm.enemy_hp = 100000
+	fsm.enemy_max_break = 100000; fsm.enemy_break = 0
+	var c: CrimsonCombat = fsm.mech.hero as CrimsonCombat
+	if marks > 0: c.add_marks(fsm, marks)
+	return c
+
+
+func hit(n: String) -> int:
+	var before: int = fsm.enemy_hp
+	PlayerActionResolver.resolve(fsm, sk(n), 0)
+	return before - fsm.enemy_hp
+
+
+## [damage, Break] of a skill on a fresh enemy with this many Marks.
+func both(n: String, marks: int, parried: bool = false) -> Array:
+	var c: CrimsonCombat = fresh(marks)
+	c.parried_last = parried
+	var b: int = fsm.enemy_break
+	return [hit(n), absi(fsm.enemy_break - b)]
+
+
+func near(a: float, b: float, tol: float = 0.03) -> bool: return absf(a - b) <= tol
+
+
+func _initialize() -> void:
+	await process_frame
+	await process_frame
+	var rig := CutoutRig.new()
+	chk("the rig loads", rig.load_rig("res://assets/sprites/units/%s/rig/rig.json" % HERO))
+	var hero: Dictionary = root.get_node("DataManager").call("get_hero", HERO)
+	for clip: String in ["idle", "hurt", "parry_dodge", "parry", "defeated", "counter"]: chk("clip " + clip, rig.has_anim(clip))
+	var tree: Array = ((root.get_node("DataManager").call("get_skill_tree", HERO) as Dictionary)["nodes"] as Array)
+	chk("13 skills on the tree, 3 of them free", tree.size() == 13 and tree.filter(func(x: Dictionary) -> bool: return int(x["cost"]["hellEmber"]) == 0 and int(x["cost"]["gold"]) == 0).size() == 3)
+	var all: Array = tree.map(func(x: Dictionary) -> String: return str(x["skillId"])) + [hero["basicAttackId"], hero["executionId"]]
+	for sid: String in all:
+		var s: Dictionary = root.get_node("DataManager").call("get_skill", sid)
+		chk("%s has its clip" % sid, rig.has_anim(str(s.get("anim", ""))))
+		chk("%s has layers" % sid, FxLayers.layers(str(s["vfxId"])).size() > 0)
+	for vid: String in all.map(func(x: String) -> String: return x.replace("sk_", "vfx_")) + ["counter_" + HERO, "state_%s_hurt" % HERO, "state_%s_parry" % HERO, "state_%s_parry_dodge" % HERO, "state_%s_defeated" % HERO]:
+		for l: Variant in FxLayers.layers(vid):
+			if (l as Dictionary).has("fx"): chk("%s has %s" % [vid, str((l as Dictionary)["fx"]).get_file()], FxFlip.available(str((l as Dictionary)["fx"])))
+	rig.seek("ashen_awakening", 2.0)
+	chk("the awakening puts the corrupted form on", RigForm.worn(rig) == "dark")
+	rig.seek("idle", 0.0)
+	chk("and it stays on", RigForm.worn(rig) == "dark")
+	rig.free()
+
+	var c: CrimsonCombat = fresh()
+	chk("the mechanic is hers", c != null)
+	hit("nib")
+	chk("Crimson Nib: 1 Mark", CrimsonCombat.mark_count(fsm) == 1 and c.marks == 1)
+	for i: int in range(6): hit("nib")
+	chk("5 Marks at most", CrimsonCombat.mark_count(fsm) == 5)
+	var hp: int = fsm.enemy_hp
+	fsm.is_player_turn = false
+	for i: int in range(6): fsm._tick_active_statuses()
+	chk("each bleeds the enemy every turn", hp - fsm.enemy_hp == 6 * 5 * maxi(1, roundi(float(fsm.player_stats["attack"]) * float(c.cfg["markPctAtk"]))))
+	chk("and never fades", CrimsonCombat.mark_count(fsm) == 5)
+	c = fresh()
+	var b0: int = fsm.enemy_break
+	c.on_defense(fsm, "PARRY")
+	chk("a parry: 1 Mark and Break", CrimsonCombat.mark_count(fsm) == 1 and fsm.enemy_break != b0)
+	c.on_defense(fsm, "PERFECT_DODGE")
+	chk("a dodge gives none", CrimsonCombat.mark_count(fsm) == 1)
+
+	var a: Array = both("riposte", 0)
+	var p: Array = both("riposte", 0, true)
+	chk("Riposte Cut after a parry: double Break, 1 Mark", near(float(p[1]) / float(a[1]), 2.0, 0.1) and p[0] == a[0] and CrimsonCombat.mark_count(fsm) == 1)
+	a = both("wave", 1); p = both("wave", 2)
+	chk("Scarlet Wave: more Break from 2 Marks", near(float(p[1]) / float(a[1]), 1.0 + num("wave", "breakPctIfMarks", 1), 0.06))
+	c = fresh(); hit("tendon")
+	chk("Tendon Slice: 1 Mark, Weak", CrimsonCombat.mark_count(fsm) == 1 and c.has("WEAK"))
+	chk("Weak cuts the enemy's hit", int(c.incoming({"damage": 100, "hp": 300}, 400)["damage"]) == roundi(100.0 * (1.0 - float(c.cfg["weakDealt"]))))
+	c = fresh(); fsm._set_player_ap(3); hit("fang")
+	chk("Twin Fang: nothing back from a clean enemy", fsm.player_ap == 3)
+	c = fresh(1); fsm._set_player_ap(3); hit("fang")
+	chk("Twin Fang: 1 AP back from a marked one, once", fsm.player_ap == 4)
+	fresh(); hit("barrage")
+	chk("Bleeding Barrage: its Marks", CrimsonCombat.mark_count(fsm) == int(num("barrage", "mark")))
+	a = both("lance", 0); p = both("lance", 2)
+	chk("Crimson Lance spends 1 Mark: through the armor, more Break", p[0] > a[0] and p[1] > a[1] and CrimsonCombat.mark_count(fsm) == 1)
+	a = both("harvest", 0)
+	fresh(5); fsm.player_hp = 100
+	var d: int = hit("harvest")
+	chk("Blood Harvest spends 3 of 5", CrimsonCombat.mark_count(fsm) == 2)
+	chk("for damage and HP", near(float(d) / float(a[0]), 1.0 + 3.0 * num("harvest", "spendMarks", 1)) and fsm.player_hp == 100 + roundi(float(fsm.player_max_hp) * 3.0 * num("harvest", "spendMarks", 2)))
+	a = both("guillotine", 2); p = both("guillotine", 3)
+	chk("Guillotine Edge: more Break from 3 Marks, none spent", p[1] > a[1] and p[0] == a[0] and CrimsonCombat.mark_count(fsm) == 3)
+	a = both("storm", 0); p = both("storm", 5)
+	chk("Scarlet Storm grows with the Marks and spends none", near(float(p[0]) / float(a[0]), 1.0 + 5.0 * num("storm", "dmgPerMark")) and CrimsonCombat.mark_count(fsm) == 5)
+	a = both("judgment", 0); p = both("judgment", 5)
+	chk("Veyr's Judgment spends them all", near(float(p[0]) / float(a[0]), 1.0 + 5.0 * num("judgment", "spendAll", 0)) and p[1] > a[1] and CrimsonCombat.mark_count(fsm) == 0)
+	a = both("execute", 0); p = both("execute", 5)
+	chk("so does the ultimate", p[0] > a[0] and CrimsonCombat.mark_count(fsm) == 0)
+
+	# the corrupted form
+	var plain: int = both("nib", 0)[0]
+	c = fresh(); fsm.player_hp = 100
+	chk("Ashen Awakening is open", not RunRules.skill_locked(fsm, sk("awaken")))
+	chk("it does no damage", hit("awaken") == 0 and c.dark)
+	d = hit("nib")
+	chk("she hits harder", near(float(d) / float(plain), 1.0 + c.form("dealt")))
+	chk("and each attack heals her", fsm.player_hp == 100 + roundi(float(fsm.player_max_hp) * c.form("steal")))
+	chk("but takes more", int(c.incoming({"damage": 100, "hp": 300}, 400)["damage"]) == roundi(100.0 * (1.0 + c.form("taken"))))
+	chk("the skill is locked now", RunRules.skill_locked(fsm, sk("awaken")) and not RunRules.skill_locked(fsm, sk("nib")))
+	c.reset_for_enemy()
+	chk("the form lasts to the next enemy of the fight", c.dark and c.marks == 0)
+	c = fresh()
+	chk("a new fight starts without it", not c.dark)
+	fsm.player_hp = ceili(float(fsm.player_max_hp) * 0.5) + 1
+	chk("above half HP nothing happens", not c.turn_scene(fsm))
+	fsm.player_hp = int(float(fsm.player_max_hp) * 0.5)
+	var ap: int = fsm.player_ap
+	fsm.is_player_turn = true
+	fsm._enter_turn_start()
+	var seen: Array[int] = []
+	for i: int in range(400):
+		if seen.is_empty() or seen[-1] != fsm.current_state: seen.append(fsm.current_state)
+		if fsm.current_state == BattleFSM.State.PLAYER_DECISION and c.dark: break
+		fsm.step_combat(20)
+	chk("at half HP she changes by herself", c.dark)
+	chk("then it is still her turn (states %s)" % str(seen), fsm.current_state == BattleFSM.State.PLAYER_DECISION and fsm.is_player_turn and not BattleFSM.State.ENEMY_TELEGRAPH in seen)
+	chk("for free", fsm.player_ap >= ap)
+	chk("and only once", not c.turn_scene(fsm) and not c.consume_extra_action())
+	chk("the status row shows it", StatusBook.hero(fsm).any(func(x: Dictionary) -> bool: return str(x["kind"]) == "corrupted"))
+	c.add_marks(fsm, 3)
+	chk("and the Marks on the enemy", StatusBook.enemy(fsm).any(func(x: Dictionary) -> bool: return str(x["kind"]) == "crimson_mark") and not StatusBook.enemy(fsm).any(func(x: Dictionary) -> bool: return str(x["kind"]) == "bleed"))
+	fsm.queue_free()
+	print("VALERIATEST pass=%d fail=%d" % [ok, bad])
+	quit(0 if bad == 0 else 1)
