@@ -51,6 +51,7 @@ func _initialize() -> void:
 	await test_upgrade()
 	await test_merge()
 	await test_stats()
+	await test_story()
 	home.queue_free()
 	await _wait(3)
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://test_hero_tmp.dat"))
@@ -228,6 +229,36 @@ func test_merge() -> void:
 	chk("no katana is left", im.call("get_inventory").filter(func(i: Dictionary) -> bool: return str(i["templateId"]) == "eq_iron_katana").is_empty())
 	chk("the worn one came off", str((im.call("get_equipped_map", HELL) as Dictionary).get("WEAPON", "")).is_empty())
 	chk("nothing left to merge: the screen says so", screen.merge_btn == null and GearInfo.merge_groups().is_empty())
+	_close_all()
+	await _wait(3)
+
+
+## A hero with a story has the scroll button; it opens the whole story in one scroll.
+func test_story() -> void:
+	var stage: HeroStage = tab.get("_stage") as HeroStage
+	var bare: Dictionary = (dm.call("get_hero", "hero_aldric_veyr") as Dictionary).duplicate()
+	bare.erase("story")
+	stage.set_hero(bare, false)
+	chk("a hero with no story has no story button", not stage.story_btn.visible)
+	for h: Variant in dm.call("get_all_heroes") as Array:
+		var st: Dictionary = (h as Dictionary).get("story", {}) as Dictionary
+		chk("%s has a story of five parts" % str((h as Dictionary)["id"]), not str(st.get("title", "")).is_empty() and (st.get("parts", []) as Array).size() == 5)
+	var hero: Dictionary = dm.call("get_hero", HELL)
+	stage.set_hero(hero, false)
+	chk("the samurai has one", stage.story_btn.visible)
+	for slot: String in GearInfo.SLOTS:
+		chk("the story button is clear of the %s slot" % slot, not stage.story_btn.get_rect().intersects((stage.gear[slot] as Control).get_rect()))
+	tab.set("_viewed_hero_id", HELL)
+	stage.story_btn.pressed.emit()
+	await _wait(8)
+	var dlg: StoryDialog = _top("StoryDialog") as StoryDialog
+	var shown: Array = [] if dlg == null else dlg.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)
+	for v: Variant in (hero["story"] as Dictionary)["parts"] as Array:
+		chk("the dialog tells: %s" % str((v as Dictionary)["title"]), shown.has(str((v as Dictionary)["title"])) and shown.has(str((v as Dictionary)["text"])))
+	if dlg != null:
+		var s: ScrollContainer = dlg.find_children("*", "ScrollContainer", true, false)[0] as ScrollContainer
+		var card: Rect2 = (dlg.find_child("Card", true, false) as Control).get_global_rect()
+		chk("the story scrolls and the card stays on the screen (%s in %s, bar %s)" % [card, dlg.get_global_rect(), s.get_v_scroll_bar().visible], s.get_v_scroll_bar().visible and dlg.get_global_rect().encloses(card))
 	_close_all()
 	await _wait(3)
 

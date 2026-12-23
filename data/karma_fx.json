@@ -282,39 +282,6 @@
     "shakeT": 0.62
    },
    {
-    "fx": "body64_burn_a",
-    "persistent": true,
-    "role": "burn",
-    "joint": "sode_r",
-    "jx": -33.0,
-    "jy": 15.0,
-    "px": 4.963,
-    "flare": "body64_flare_a",
-    "over": true
-   },
-   {
-    "fx": "body64_burn_b",
-    "persistent": true,
-    "role": "burn",
-    "joint": "sode_l",
-    "jx": 27.0,
-    "jy": 15.0,
-    "px": 4.963,
-    "flare": "body64_flare_b",
-    "over": true
-   },
-   {
-    "fx": "body64_burn_c",
-    "persistent": true,
-    "role": "burn",
-    "joint": "torso",
-    "jx": -90.0,
-    "jy": -6.0,
-    "px": 4.963,
-    "flare": "body64_flare_c",
-    "over": false
-   },
-   {
     "fx": "body64_lash",
     "persistent": true,
     "role": "reflect",

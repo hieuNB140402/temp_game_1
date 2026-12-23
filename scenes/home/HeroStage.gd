@@ -2,11 +2,12 @@ class_name HeroStage
 extends Control
 ## The Hero tab's centre, laid out like Home (2026-12-21): the hero on the dais (HomeScenery, no torches or moon here) between his
 ## four gear slots (weapon and armor on the left, ring and talisman on the right), and under him the name plate with STATS on its
-## left end and SKILLS on its right end. A tap on a slot is `slot_pressed`; the tab decides what it means.
+## left end and SKILLS on its right end; a hero with a story has a small scroll button beside him. A tap on a slot is `slot_pressed`; the tab decides what it means.
 
 signal slot_pressed(slot: String)
 signal stats_pressed
 signal skills_pressed
+signal story_pressed
 
 const ACTOR_SCENE: PackedScene = preload("res://scenes/battle/UnitActor.tscn")
 const CELL: float = 156.0
@@ -14,6 +15,7 @@ const GAP: float = 22.0
 const EDGE: float = 18.0
 const PLATE: Vector2 = Vector2(560.0, 112.0)
 const SIDE_W: float = 136.0
+const STORY_BTN: float = 96.0
 const PLATE_ROW: float = 126.0   # the plate, its two buttons and the gap above them
 const LEFT: Array[String] = ["WEAPON", "ARMOR"]
 const RIGHT: Array[String] = ["RING", "TALISMAN"]
@@ -22,6 +24,7 @@ var preview: UnitActor
 var gear: Dictionary = {}   # slot -> GearCell
 var stats_btn: HomeIconButton
 var skills_btn: HomeIconButton
+var story_btn: HomeIconButton
 
 var _back: HomeScenery
 var _front: HomeScenery
@@ -75,6 +78,7 @@ func _build_plate() -> void:
 	add_child(_plate)
 	stats_btn = _side_button("StatsBtn", "heart", "STATS", stats_pressed)
 	skills_btn = _side_button("SkillsBtn", "swords", "SKILLS", skills_pressed)
+	story_btn = _side_button("StoryBtn", "scroll", "", story_pressed)
 
 
 func _side_button(node_name: String, icon: String, caption: String, sig: Signal) -> HomeIconButton:
@@ -110,6 +114,7 @@ func set_hero(hero: Dictionary, locked: bool) -> void:
 	preview.modulate = Color(0.35, 0.35, 0.42) if locked else Color.WHITE
 	_name_lbl.text = Loc.up(str(hero.get("name", "")))
 	_role_lbl.text = str(hero.get("archetype", ""))
+	story_btn.visible = hero.has("story")
 	_relayout()
 
 
@@ -156,3 +161,5 @@ func _relayout() -> void:
 	stats_btn.size = Vector2(SIDE_W, PLATE.y - 4.0)
 	skills_btn.position = Vector2(cx + PLATE.x * 0.5 - 4.0, stage_h + 10.0)
 	skills_btn.size = Vector2(SIDE_W, PLATE.y - 4.0)
+	story_btn.position = Vector2(w - EDGE - CELL - GAP - STORY_BTN, top)
+	story_btn.size = Vector2(STORY_BTN, STORY_BTN)

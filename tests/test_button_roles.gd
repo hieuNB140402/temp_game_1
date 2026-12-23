@@ -259,6 +259,12 @@ func t_items() -> void:
 	a.screen("Stats dialog", st)
 	a.expect("Stats dialog", st, "CLOSE", "secondary")
 	st.call("close")
+	tab.set("_viewed_hero_id", "hero_hellfire_samurai")
+	tab.call("_on_story_pressed")
+	await a.wait(22)
+	var story: Node = _dialog(tab, "StoryDialog")
+	a.screen("Story dialog", story)
+	a.expect("Story dialog", story, "CLOSE", "secondary")
 	await a.clean()
 
 

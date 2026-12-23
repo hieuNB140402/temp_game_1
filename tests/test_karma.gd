@@ -368,6 +368,13 @@ func _initialize() -> void:
 	oni.set_on(act, false, false)
 	await process_frame
 	chk("when it ends his own head is back and the fire is gone", oni_rig.sprite("head").texture == own and oni_rig.sprite("ponytail").visible and OniHead.sheet(act, shade) == shade and oni_rig.joint("head").find_children("*", "AnimatedSprite2D", false, false).is_empty())
+	# --- the fire on his whole body (BodyBlaze)
+	var blaze: BodyBlaze = BodyBlaze.light(act)
+	chk("the body fire burns over his own picture, on his art pixels", blaze != null and blaze.texture == act.rig_view().view.texture and is_equal_approx(float((blaze.material as ShaderMaterial).get_shader_parameter("cells")), 144.0))
+	blaze._process(0.5); blaze.flare(); blaze._feed()
+	chk("it catches, and a parry makes it flare", is_equal_approx(blaze._power, 1.0) and is_equal_approx(float((blaze.material as ShaderMaterial).get_shader_parameter("flare")), 1.0))
+	blaze.die(); blaze._process(0.6)
+	chk("when the buff ends it goes out", blaze.is_queued_for_deletion())
 	oni.queue_free(); act.queue_free()
 	await process_frame
 

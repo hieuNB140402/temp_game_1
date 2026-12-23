@@ -88,6 +88,20 @@ func g_items() -> void:
 	await _wait(22)
 	snap(33, "stats_dialog")
 	await _close(_dialog_of(tab, "StatsDialog"))
+	tab.set("_viewed_hero_id", "hero_hellfire_samurai")
+	tab.call("_on_story_pressed")
+	await _wait(22)
+	snap(40, "story_dialog")
+	(_dialog_of(tab, "StoryDialog").find_children("*", "ScrollContainer", true, false)[0] as ScrollContainer).scroll_vertical = 9999
+	await _wait(6)
+	snap(41, "story_dialog_end")
+	await _close(_dialog_of(tab, "StoryDialog"))
+	for i: int in range(2):
+		tab.set("_viewed_hero_id", ["hero_aldric_veyr", "hero_althea_cineris"][i])
+		tab.call("_on_story_pressed")
+		await _wait(22)
+		snap(42 + i, "story_dialog_%s" % ["aldric", "althea"][i])
+		await _close(_dialog_of(tab, "StoryDialog"))
 
 
 func _tree(home: MainHome) -> Node:

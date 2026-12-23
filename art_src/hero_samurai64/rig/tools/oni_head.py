@@ -29,8 +29,21 @@ def split():
     return head, fire
 
 
+def tone(rgb):
+    """The owner's colours brought down to the reds of his armour (5c1f25 .. a6393a) and the old gold of his helmet: less glare, a little towards crimson.
+    The eyes and the teeth (the yellows) keep more of their light, so the face still reads."""
+    c = rgb.astype(float)
+    grey = c @ np.array([0.30, 0.59, 0.11])
+    light = np.clip((c[..., 1] - 110) / 90, 0, 1)[..., None]                    # 0 the skin, 1 the yellow of the eyes
+    out = grey[..., None] + (c - grey[..., None]) * (0.74 - 0.10 * light)
+    out = out * (0.80 + 0.10 * light) + np.array([2, 2, 9]) * (1 - light)
+    return np.clip(0.5 * (c + out), 0, 255).astype(np.uint8)                    # half way: the owner found the full step too dull
+
+
 def picture():
-    return Image.fromarray(split()[0])
+    a = split()[0]
+    a[..., :3] = tone(a[..., :3])
+    return Image.fromarray(a)
 
 
 if __name__ == "__main__":

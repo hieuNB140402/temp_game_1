@@ -196,6 +196,9 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
 **The newcomer ramp (PLAN Task 20.14, 2026-12-23):** stages 1-1 to 2-5 are fitted for a real beginner (three free skills, real gear, casual reflexes), not the four-skill bot: HP, attack and shield layers down, chapter 3 unchanged
   (spec 11 section 0; `tools/sim/early_ramp.py`, `newcomer_gear.py`, `BUILD=starter` in `combat_sim.gd`). The stage 1-1 to 2-5 numbers quoted for Phase 2 above are the old ones.
 
+**The stories (PLAN Task 20.15, 2026-12-23):** each hero has a `story` (title and five parts) in `heroes.json`, Vietnamese in `vi_story.json`, read from the scroll button beside the hero on the Hero tab (`StoryDialog`). The approved texts are in `docs/story/`; the Samurai is Kurokawa Homura in his story only,
+  and "Sheathless" means that Homura's own body is the sheath of the fire. Valeria Veyr has story files from the owner but is not a hero yet.
+
 **Open, in the owner's order:**
 1. **Pixel 3:** the bot ran clean there on 2026-12-22 at 60 fps; the 30 fps setting and a Samurai fight are not measured yet.
 2. **Real sounds:** Diêm La Trảm (Yama's Slash) has the owner's own sound since 2026-12-22. The others are code-synth placeholders,

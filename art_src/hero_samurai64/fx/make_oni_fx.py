@@ -16,7 +16,8 @@ import smooth as base  # noqa: E402  (the sheet writer)
 sys.path.insert(0, str(Path(__file__).absolute().parents[1] / "rig" / "tools"))
 import oni_head  # noqa: E402
 
-BAND = [(132, 22, 20), (196, 40, 32), (232, 84, 30), (249, 138, 32), (252, 178, 48), (251, 214, 84), (255, 246, 200)]
+OWN = [(132, 22, 20), (196, 40, 32), (232, 84, 30), (249, 138, 32), (252, 178, 48), (251, 214, 84), (255, 246, 200)]       # the bands of the owner's picture
+BAND = [(108, 22, 25), (167, 37, 35), (204, 69, 36), (227, 114, 40), (237, 155, 57), (243, 194, 91), (251, 233, 184)]      # the same fire in the tones of his armour
 W, H, CX, CY = 84, 70, 54, 48
 YY, XX = np.mgrid[0:H, 0:W].astype(float)
 LOOP = 48
@@ -87,7 +88,7 @@ def mould():
     """The heat of the owner's own flames (0 none .. 6 white) on this canvas, carried in under the head so the fire has a root."""
     head, fire = oni_head.split()
     on, skin = fire[..., 3] > 0, head[..., 3] > 0
-    lv = np.argmin(((fire[..., None, :3].astype(int) - np.array(BAND)) ** 2).sum(-1), -1) + 1.0
+    lv = np.argmin(((fire[..., None, :3].astype(int) - np.array(OWN)) ** 2).sum(-1), -1) + 1.0
     t = np.where(on, lv, 0.0)
     known = on | ~skin
     while not known.all():                             # from the rim of the skin inwards

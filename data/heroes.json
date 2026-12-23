@@ -19,6 +19,16 @@
         "parryWindowMs": 140,
         "dodgeWindowMs": 185
       },
+      "story": {
+        "title": "Aldric Veyr, the last of the vanguard",
+        "parts": [
+          {"title": "The Captain of the Vanguard", "text": "Aldric Veyr led the vanguard of the Old Bastion Legion, the soldiers who stood where a wall had fallen. He knew no spells and trusted none. He trusted steel, the weight of a shield, and the comrades who stood shoulder to shoulder behind him."},
+          {"title": "The Night of the Black Eclipse", "text": "Then came the Black Eclipse. The sun went out, ash fell like snow, and the whole guard went down in the dark. When a bolt of black thunder struck at his comrades, Aldric stepped in front of it and took the full blow on his shield. It was not enough to save them."},
+          {"title": "The Mark in the Steel", "text": "He was one of the very few who walked out of the ruins, carried by an iron will and by armour that had never broken. The dark violet on his spiked shoulders and the face of his shield is not a power he can call upon. It is the ash of the curse, burned into the steel by the blow he took for others."},
+          {"title": "The Oath", "text": "People see a death knight and bar their doors. Aldric does not explain himself. He swore to protect the weak, and the oath did not die with those who heard it. He takes the blow first, on shield and shoulder, and only then does the heavy sword answer."},
+          {"title": "The Road", "text": "Now he walks back into the lands the eclipse left behind, alone where a whole legion once marched. He seeks what put out the sun that night. He does not dream of revenge. He only wants that wall to stand again, even if he is the last stone in it."}
+        ]
+      },
       "gimmick": "The Eclipse Bastion: a heavy sword and a great shield. Parry to build energy, break armour, bleed and weaken the foe, then land 6 to 9 energy blows; Bastion Verdict ends a stunned foe.",
       "basicAttackId": "sk_aldric_basic",
       "counterAttackId": "sk_aldric_counter",
@@ -67,6 +77,16 @@
         "parryWindowMs": 125,
         "dodgeWindowMs": 205,
         "breakDamageBonus": 0.8
+      },
+      "story": {
+        "title": "Kurokawa Homura, the last Seal Keeper",
+        "parts": [
+          {"title": "The Seal Keeper", "text": "Homura was the Seal Keeper of the Kurokawa clan: tending the incense ash, reading the binding sutras, watching over the Black Mask Sheath. It was the only scabbard able to hold the ancient katana that carries Karma Fire, a black-hearted flame that burns life away and never lets a wound close."},
+          {"title": "The Night of the Unsealing", "text": "The elders hungered for that power. In secret they hollowed out the seal lines of the Black Mask Sheath, meaning to draw off some of the Karma Fire as a weapon. On the night of the unsealing, black fire hissed through the cracks, then burst out and burned the whole estate alive."},
+          {"title": "Sewing the Seal", "text": "The sheath was about to shatter, and below the mountain a whole valley lay asleep. Homura forced the blade back in, bound the left hand to the Black Mask Sheath with blood and purifying talisman cord, and sewed the seal shut with their own body. All the fire that had spilled out was drawn into their veins. The valley was saved. The Kurokawa clan was not."},
+          {"title": "The Sheathless One", "text": "Since that night the Black Mask Sheath holds only the steel. What truly holds the Karma Fire is the flesh and blood of Homura. The sword has no sheath now: Homura is its sheath. Every draw opens the seal, and every return of the blade orders the fire home."},
+          {"title": "The Road", "text": "The fire within keeps growing. It cannot be put out, only poured out. Homura put on the war armour of the clan and walked into the rotting lands, to pour Karma Fire only on those who deserve to burn. When the flame wins, a demon face takes the place of the human one. Homura knows a day will come when their own face does not answer the call, and means to find a way to end the Karma Fire before that day."}
+        ]
       },
       "gimmick": "The Sheathless Blade: three stances (Ash / Inferno / Purgatory) and stacking Karma Fire that burns the foe every turn and is blasted by Netherworld Step.",
       "basicAttackId": "sk_hellfire_basic",
@@ -124,6 +144,16 @@
         "maxAp": 9,
         "parryWindowMs": 130,
         "dodgeWindowMs": 200
+      },
+      "story": {
+        "title": "Althea Cineris, the last mage of the Sanctum",
+        "parts": [
+          {"title": "The Scholar of the Sanctum", "text": "Althea Cineris was a scholar of ancient glyphs in the Sanctum of the Waning Moon. She spoke little and measured everything. To her a spell was a sentence, and a sentence with one wrong stroke was a danger to everyone in the room."},
+          {"title": "The Hollow Eclipse", "text": "Then the Hollow Eclipse swallowed the Sanctum. All the magic within its walls turned to wicked fire, a flame that burned away reason before it burned the flesh. Those who had sworn to guard the light began to raise their hands against each other."},
+          {"title": "The Forbidden Rite", "text": "Althea did not run. She performed the rite no one was allowed to finish: she swallowed the heart of the cursed flame, and sealed it in her left hand and in the jewel of her crescent staff. The fire obeyed, and it has not left her since."},
+          {"title": "Cinderfire", "text": "She looks like a cold witch of the night, but the violet flame in her palm is no longer the one that took the Sanctum. Through her it has become Cinderfire, a flame that burns only corruption and evil thoughts. Whatever is still clean passes through it unharmed."},
+          {"title": "The Road", "text": "Alone, she keeps the border of a fallen sanctuary. She turns aside each deadly blow with the calm of a rite read aloud, and step by step gives the light back to a broken sky. She does not ask what will happen to the flame when the last corruption is gone, or to the hand that holds it."}
+        ]
       },
       "gimmick": "The Amethyst Warden: burns and marks the foe from afar, gathers Moonwick and spends it on moonlight.",
       "basicAttackId": "sk_althea_basic",

@@ -44,6 +44,7 @@ func _ready() -> void:
 	_page.add_child(_avatars)
 	_stage = HeroStage.new()
 	_stage.stats_pressed.connect(_on_stats_pressed)
+	_stage.story_pressed.connect(_on_story_pressed)
 	_stage.skills_pressed.connect(_on_skill_tree_pressed)
 	_stage.slot_pressed.connect(_on_slot_pressed)
 	_page.add_child(_stage)
@@ -221,6 +222,12 @@ func _on_stats_pressed() -> void:
 	var dlg := StatsDialog.new()
 	GearInfo.popup_host(self).add_child(dlg)
 	dlg.open_for(hero, stats)
+
+
+func _on_story_pressed() -> void:
+	var dlg := StoryDialog.new()
+	GearInfo.popup_host(self).add_child(dlg)
+	dlg.open_for(_root("DataManager").call("get_hero", _viewed_hero_id))
 
 
 func _on_skill_tree_pressed() -> void:

@@ -21,8 +21,8 @@ var _last: Dictionary = {}
 var _fire: CPUParticles2D
 var _mark: Node2D
 var _brittle: Node2D
-var _body_fire: CPUParticles2D   # embers rising off the hero while Bất Diệt Hỏa Thân lasts (when its pixel fire is not rendered)
-var _body: BodyFire              # Bất Diệt Hỏa Thân's pixel fire on his shoulders and back while it lasts, and the burn a parry sets off
+var _body_fire: CPUParticles2D   # embers rising off the hero while Bất Diệt Hỏa Thân lasts
+var _body: BodyFire              # Bất Diệt Hỏa Thân's fire on his whole body (BodyBlaze) while it lasts, and the burn a parry sets off
 var _head: OniHead               # the oni head he wears while it lasts
 var _t: float = 0.0
 
@@ -171,7 +171,7 @@ func _on_changed(s: Dictionary) -> void:
 	_fire.lifetime = 0.55 + 0.05 * float(stacks)
 	var burning: bool = int(s["body_turns"]) > 0
 	var pix: bool = FxLayers.dropped("vfx_karma_body", "embers") and BodyFire.available()
-	_body_fire.emitting = burning and not pix
+	_body_fire.emitting = burning   # embers off the burning body
 	_body.set_burning(burning and pix)
 	_head.set_on(hero, burning, not _prev.is_empty())
 	_mark.visible = int(s["mark_turns"]) > 0

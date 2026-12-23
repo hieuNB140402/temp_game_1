@@ -211,7 +211,7 @@ func _hero_states(tag: String, sc: Node, safe: Rect2) -> void:
 	_check(sc, safe, "%s hero/full bag" % tag)
 	var host: Node = sc.get("popup_host")
 	var opens: Dictionary = {"item dialog": func() -> void: tab.call("_open_item", ids[1]), "worn item dialog": func() -> void: tab.call("_open_item", ids[3]),
-			"stats dialog": func() -> void: tab.call("_on_stats_pressed"), "upgrade screen": func() -> void: tab.call("_open_upgrade", ids[3]),
+			"stats dialog": func() -> void: tab.call("_on_stats_pressed"), "story dialog": func() -> void: tab.set("_viewed_hero_id", "hero_hellfire_samurai"); tab.call("_on_story_pressed"), "upgrade screen": func() -> void: tab.call("_open_upgrade", ids[3]),
 			"merge screen": func() -> void: tab.call("_open_merge"), "relic list": func() -> void: tab.call("open_relic_slot", 0)}
 	for k: String in opens:
 		(opens[k] as Callable).call()
