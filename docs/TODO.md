@@ -3,10 +3,15 @@
 Cập nhật: 2026-12-23. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đến 15.7, 16.1, 16.2 đang làm). Việc phát hành chi tiết nằm ở
 `docs/release_checklist_android.md`. Ở đây chỉ gom những việc còn dở, theo thứ tự nên làm.
 
+**Quái thường Lantern Warlock, Thầy Tà Lồng Đèn (Task 20.22, 2026-12-23): đã duyệt, đã vào game**, chia đều chỗ với 4 quái thường kia. Việc còn lại:
+- [ ] Chạy thử trên Pixel 3, nhất là Hellgate (cổng và quỷ lớn): khung hình, độ khựng.
+- [ ] Âm thanh thật (đang là 18 âm tạm, `tools/audio/warlock_cues.json`).
+
 **Làm lại toàn bộ dàn quái (Task 20.21, 2026-12-23): đã duyệt, đã vào game.** Gargoyle, Gargoyle Spearman, Kobold Mage, Malvok, Vaelor, Veyrath: mọi trạng thái, chiêu và hiệu ứng (giữ dáng đứng thở, không đổi số). Việc còn lại:
 - [ ] Chơi thử trên Pixel 3, nhất là Veyrath (hiệu ứng nhiều, file khung xương 3,4 MB): đo khung hình, độ khựng lúc vào trận, bộ nhớ.
 - [ ] Bạn nghe lại tiếng đập cánh mới thêm ở đầu Twin Black Scythes, Death Claw and Tail Spike, Vengeful Frenzy.
 - [ ] Âm thanh thật cho cả dàn quái (đang là âm tạm, đã chỉnh nhịp theo động tác mới).
+- [ ] Lỗi ghi trong log, chưa thấy ảnh hưởng khi chơi: "Lambda capture at index 0 was freed". `STAND=enemy_veyrath tests/test_stand_home.gd` lặp lại được (12 lần). Nghi ở `_after` của `VeyrathNightfallFx.gd` (hẹn giờ giữ mặt trời đen đã bị xoá); lần bot gặp lỗi này chưa rõ có cùng nguồn không.
 - [ ] Theo dõi: bot báo một lần "Viewport Texture must be set to use it" lúc chơi lại Survival Arena (1 trong 10 lượt, chạy lại cùng seed không gặp nữa); chưa rõ nguyên nhân.
 
 **Thanh đếm PERFECT và +1 năng lượng (Task 20.20, 2026-12-23): đã duyệt, đã vào game.** Việc còn lại:

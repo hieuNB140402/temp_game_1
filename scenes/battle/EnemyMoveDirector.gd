@@ -28,6 +28,7 @@ const HOME_AFTER_SEC: float = 0.45   # the hero's hop clear of the reaction (_on
 var hud: BattleHUD
 var _serial: int = 0
 var _hits: Array = []   # the hits of the attack that began last (the FSM already holds the next one once the last is settled)
+var _cut: Array = []   # [hit index, sprite]: effects with "until": "defence" (the Lantern Warlock's imps) go the moment their hit is settled, an "on" effect takes over
 var _behind: bool = false   # the hero stands behind the enemy (U Minh Bộ) until the reaction is over
 var _behind_x: float = 0.0
 
@@ -38,6 +39,7 @@ func setup(owner_hud: BattleHUD) -> void:
 	bus.connect("defense_resolved", _on_defense)
 	bus.connect("enemy_reaction", _on_reaction)
 	bus.connect("enemy_phase_changed", _on_phase)
+	bus.connect("enemy_staggered", func(on: bool) -> void: if on: _cut_until(99))
 
 
 ## On ENEMY_TELEGRAPH: schedules the hit clips; false when the attack has none (the HUD then shows the generic telegraph pose).
@@ -122,7 +124,14 @@ func _fx(serial: int, idx: int, d: Dictionary) -> void:
 	if bool(d.get("loop", false)):
 		opts["loop"] = true
 		opts["life"] = float(d.get("life", 0.5))
-	FxFlip.play(hud.enemy_actor.get_parent(), str(d["id"]), pos, opts)
+	var spr: AnimatedSprite2D = FxFlip.play(hud.enemy_actor.get_parent(), str(d["id"]), pos, opts)
+	if d.has("until") and spr != null: _cut.append([idx if str(d["until"]) == "defence" else 98, spr])   # "stagger": only a Break takes it away (the gate)
+
+
+func _cut_until(idx: int) -> void:
+	for c: Array in _cut:
+		if int(c[0]) <= idx and is_instance_valid(c[1]): (c[1] as Node).queue_free()
+	_cut = _cut.filter(func(c: Array) -> bool: return int(c[0]) > idx and is_instance_valid(c[1]))
 
 
 func _place(at: String) -> Vector2:
@@ -206,8 +215,9 @@ func _has_clips(atk: Dictionary) -> bool:
 func _on_defense(result: String, _dmg: int) -> void:
 	var hero: UnitActor = hud.hero_actor
 	var atk: Dictionary = hud.fsm.active_attack
-	for fx: Variant in _hit(atk).get("fx", []):   # "on": "HIT": what bursts out of the blow only when it lands, as the HP goes
-		if str((fx as Dictionary).get("on", "")) == result: _fx(_serial, hud.fsm.hit_index, fx as Dictionary)
+	_cut_until(hud.fsm.hit_index)
+	for fx: Variant in _hit(atk).get("fx", []):   # "on": "HIT" (or "PARRY" / "DODGE", perfect ones too): what bursts out of the blow only when it lands, as the HP goes
+		if (fx as Dictionary).has("on") and result.trim_prefix("PERFECT_") == str(fx["on"]): _fx(_serial, hud.fsm.hit_index, fx as Dictionary)
 	if _behind:
 		var tw: Tween = hero.create_tween()
 		hero.adopt_action_tween(tw)

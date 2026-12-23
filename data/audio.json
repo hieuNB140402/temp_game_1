@@ -1593,6 +1593,114 @@
       "volumeDb": -7.0,
       "delayMs": 0,
       "pitchVariance": 0.05
+    },
+    "lantern_warlock_wl_slam": {
+      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_slam.wav",
+      "volumeDb": -4.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "lantern_warlock_wl_soulfire": {
+      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_soulfire.wav",
+      "volumeDb": -9.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "lantern_warlock_wl_rise": {
+      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_rise.wav",
+      "volumeDb": -4.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "lantern_warlock_wl_crush": {
+      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_crush.wav",
+      "volumeDb": -2.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "lantern_warlock_wl_throw": {
+      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_throw.wav",
+      "volumeDb": -9.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "lantern_warlock_wl_imp": {
+      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_imp.wav",
+      "volumeDb": -8.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "lantern_warlock_wl_claw": {
+      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_claw.wav",
+      "volumeDb": -4.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "lantern_warlock_wl_gate": {
+      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_gate.wav",
+      "volumeDb": -3.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "lantern_warlock_wl_roar": {
+      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_roar.wav",
+      "volumeDb": -3.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "lantern_warlock_wl_swing": {
+      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_swing.wav",
+      "volumeDb": -7.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "lantern_warlock_wl_quake": {
+      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_quake.wav",
+      "volumeDb": -1.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "lantern_warlock_wl_inhale": {
+      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_inhale.wav",
+      "volumeDb": -9.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "lantern_warlock_wl_breath": {
+      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_breath.wav",
+      "volumeDb": -3.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "lantern_warlock_wl_shut": {
+      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_shut.wav",
+      "volumeDb": -7.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "lantern_warlock_wl_groan": {
+      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_groan.wav",
+      "volumeDb": -8.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "lantern_warlock_wl_deathcry": {
+      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_deathcry.wav",
+      "volumeDb": -7.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "lantern_warlock_wl_glass": {
+      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_glass.wav",
+      "volumeDb": -5.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "lantern_warlock_wl_drag": {
+      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_drag.wav",
+      "volumeDb": -7.0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
     }
   },
   "defaults": {
@@ -3928,6 +4036,136 @@
           "layers": [
             {
               "key": "skullbeak_sk_croak",
+              "delayMs": 0
+            }
+          ]
+        }
+      }
+    },
+    "enemy_lantern_warlock": {
+      "clips": {
+        "atk_wgrasp": {
+          "layers": [
+            {
+              "key": "lantern_warlock_wl_slam",
+              "delayMs": 420
+            },
+            {
+              "key": "lantern_warlock_wl_soulfire",
+              "delayMs": 460
+            },
+            {
+              "key": "lantern_warlock_wl_rise",
+              "delayMs": 760
+            },
+            {
+              "key": "lantern_warlock_wl_crush",
+              "delayMs": 1300
+            }
+          ]
+        },
+        "atk_wgate_1": {
+          "layers": [
+            {
+              "key": "lantern_warlock_wl_gate",
+              "delayMs": 210
+            },
+            {
+              "key": "lantern_warlock_wl_soulfire",
+              "delayMs": 330
+            },
+            {
+              "key": "lantern_warlock_wl_roar",
+              "delayMs": 880
+            },
+            {
+              "key": "lantern_warlock_wl_swing",
+              "delayMs": 1240
+            },
+            {
+              "key": "lantern_warlock_wl_quake",
+              "delayMs": 1430
+            }
+          ]
+        },
+        "atk_wimps_1": {
+          "layers": [
+            {
+              "key": "lantern_warlock_wl_throw",
+              "delayMs": 420
+            },
+            {
+              "key": "lantern_warlock_wl_imp",
+              "delayMs": 700
+            },
+            {
+              "key": "lantern_warlock_wl_claw",
+              "delayMs": 1240
+            }
+          ]
+        },
+        "atk_wimps_2": {
+          "layers": [
+            {
+              "key": "lantern_warlock_wl_imp",
+              "delayMs": 180
+            },
+            {
+              "key": "lantern_warlock_wl_claw",
+              "delayMs": 560
+            }
+          ]
+        },
+        "atk_wgate_2": {
+          "layers": [
+            {
+              "key": "lantern_warlock_wl_swing",
+              "delayMs": 410
+            },
+            {
+              "key": "lantern_warlock_wl_quake",
+              "delayMs": 600
+            }
+          ]
+        },
+        "atk_wgate_3": {
+          "layers": [
+            {
+              "key": "lantern_warlock_wl_inhale",
+              "delayMs": 260
+            },
+            {
+              "key": "lantern_warlock_wl_breath",
+              "delayMs": 680
+            },
+            {
+              "key": "lantern_warlock_wl_shut",
+              "delayMs": 1780
+            }
+          ]
+        },
+        "defeated": {
+          "layers": [
+            {
+              "key": "lantern_warlock_wl_deathcry",
+              "delayMs": 60
+            },
+            {
+              "key": "lantern_warlock_wl_glass",
+              "delayMs": 780
+            },
+            {
+              "key": "lantern_warlock_wl_drag",
+              "delayMs": 1080
+            }
+          ]
+        }
+      },
+      "events": {
+        "staggered": {
+          "layers": [
+            {
+              "key": "lantern_warlock_wl_groan",
               "delayMs": 0
             }
           ]

@@ -7,7 +7,7 @@ Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
   encryption, safe area). It also says which spec in `docs/ai_specs/` to read for each feature.
 - `.claude/rules/scene-files.md`: before hand-editing `.tscn`, `.tres`, `.uid`, `project.godot` or `export_presets.cfg`.
-- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.21).
+- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.22).
 - `docs/TODO.md`: what is still open, in Vietnamese.
 
 ## Working with the owner
@@ -63,7 +63,7 @@ Read before coding:
 
 | What | How |
 |---|---|
-| Tests (45 suites) | `$G --headless --path . -s tests/<suite>.gd`: `test_karma`, `fuzz_karma`, `test_economy`, `test_shop`, `test_mode_pay`, `test_battle_hud`, `test_relics`, `test_bounty`, `test_trial`, `test_abyss`, `test_mechanics`, `test_treasure`, `test_bossrush`, `test_survival`, `test_cursed`, `test_audio`, `test_music`, `test_run`, `test_passives`, `test_enemy_audio`, `test_run_rules`, `test_home`, `test_hero`, `test_redesign`, `test_balance`, `test_skill_levels`, `test_skill_screen`, `test_defense_rhythm`, `test_stand_home` (`--fixed-fps 60`; split it with `STAND=<enemy id,...>`), `test_scroll`, `test_battle_read`, `test_layout` (after any UI change), and one per enemy or hero (`test_aldric`, `test_althea`, `test_gargoyle`, `test_kobold`, `test_spearman`, `test_vaelor`, `test_frenzy`, `test_grave`, `test_nightfall`, `test_souleye`, `test_skullbeak`) |
+| Tests (46 suites) | `$G --headless --path . -s tests/<suite>.gd`: `test_karma`, `fuzz_karma`, `test_economy`, `test_shop`, `test_mode_pay`, `test_battle_hud`, `test_relics`, `test_bounty`, `test_trial`, `test_abyss`, `test_mechanics`, `test_treasure`, `test_bossrush`, `test_survival`, `test_cursed`, `test_audio`, `test_music`, `test_run`, `test_passives`, `test_enemy_audio`, `test_run_rules`, `test_home`, `test_hero`, `test_redesign`, `test_balance`, `test_skill_levels`, `test_skill_screen`, `test_defense_rhythm`, `test_stand_home` (`--fixed-fps 60`; split it with `STAND=<enemy id,...>`), `test_scroll`, `test_battle_read`, `test_layout` (after any UI change), and one per enemy or hero (`test_aldric`, `test_althea`, `test_gargoyle`, `test_kobold`, `test_spearman`, `test_vaelor`, `test_frenzy`, `test_grave`, `test_nightfall`, `test_souleye`, `test_skullbeak`, `test_warlock`) |
 | Data | `python3 .agents/skills/content-balancing/scripts/validate_data.py` (must say "PASSED with 0 errors"); `python3 tests/test_wire_cues.py` |
 | 300-line rule | `find scenes autoload -name "*.gd" \| xargs wc -l \| sort -n \| tail` |
 | Bot | `$G --headless --fixed-fps 60 --path . -s tests/autoplay/autoplay.gd -- <seed> <game seconds>`. Read "errors", "violations", "orphan nodes". On the phone: `tools/android/autoplay.sh` |
@@ -210,6 +210,9 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
 **The enemies reworked one by one (PLAN Task 20.21, 2026-12-23):** all but the Skullbeak have new states, attacks and effects (idles kept, no number changed); how to build and what each file does is in each enemy's `design_turns.md` (Malvok: `rig/README.md`).
   The owner's rules: the weapon arm is drawn under the body and behind the head; an empty hand rises from below in front of the face, over the head, and strikes straight down; never flip, squash or spin the whole picture; no gaps at the joints; a rock or blade touches the hero in the frame the hit is settled, and a dodge clears it.
   New effects use the hero's pixel (4.96 pt), 3 or 4 flat tones, no translucent copies. After changing a clip: run that enemy's `fx/trail.py` again and retime its cues (`tools/audio/<enemy>_cues.json` and `data/audio.json`). After drawing a Veyrath sheet: `fx/pack.py` (spec 04, "Enemy attack clips and effects").
+
+**The Lantern Warlock (PLAN Task 20.22, 2026-12-23):** a normal B enemy who stays put and summons demons (`art_src/enemy_warlock/`, read its `design_turns.md`), cut from the owner's one 64x64 picture; Demon Grasp, Imp Rush, Hellgate.
+  Every normal node and the modes' NORMAL pools now draw one of **five** B enemies. The owner's taste for summoned creatures: gaunt, faceted, layered plates and torn hide, sharp nails; never round, smooth or like joined tubes (`fx/sculpt.py`).
 
 **Open, in the owner's order:**
 1. **Pixel 3:** the bot ran clean there on 2026-12-22 at 60 fps; the 30 fps setting and a Samurai fight are not measured yet.

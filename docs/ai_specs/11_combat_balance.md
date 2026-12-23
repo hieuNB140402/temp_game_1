@@ -150,6 +150,18 @@ The four B enemies one by one (2026-12-23, `SIMENEMY=<id>`, 40 fights on each of
 | Skullbeak, first temporary stats (220 / 42 / 10 / 100), replaced | 5.2 / 4.9 | 0.76 / 0.82 | 5.6 / 5.0 | 9.9% / 11.1% |
 | Skullbeak, in the game (250 / 36 / 10 / 130, the owner approved it 2026-12-23) | 5.8 / 5.8 | 0.41 / 0.68 | 6.5 / 5.8 | 8.5% / 9.5% |
 
+The Lantern Warlock came later the same day (220 / 35 / 10 / 70, approved 2026-12-23), measured beside the other four in one run (Aldric / the Samurai; the actions of that run are lower for everyone, so compare only inside this table; 60 fights a stage for him, 40 for the others):
+
+| Enemy | Actions | Staggers / fight | Attacks to kill | Worst hit |
+|---|---|---|---|---|
+| Lantern Warlock | 4.8 / 4.1 | 0.31 / 0.40 | 8.2 / 7.2 | 9.5% / 10.8% |
+| Gargoyle | 4.7 / 4.2 | 0.21 / 0.20 | 9.2 / 8.1 | 9.1% / 10.3% |
+| Gargoyle Spearman | 4.8 / 4.3 | 0.20 / 0.20 | 9.2 / 8.1 | 9.1% / 10.3% |
+| Kobold Mage | 4.1 / 3.9 | 0.08 / 0.11 | 6.5 / 5.8 | 9.5% / 10.8% |
+| Skullbeak | 4.4 / 4.5 | 0.12 / 0.26 | 6.8 / 6.0 | 8.2% / 9.3% |
+
+His Break gauge is low (70) because two of his six hits can only be dodged, so there is less to parry.
+
 ## 5. Break
 
 Rules (all in `mechanics.json` `stagger`, code in `CombatMech`, `07_combat_mechanics.md`): the gauge of every enemy is its data times `gaugeMultByRank`; a gauge that

@@ -2,8 +2,8 @@ extends SceneTree
 ## Headless tests for the Kobold Mage (data/enemies.json "enemy_kobold_mage", approved 2026-12-20): a normal enemy that fires from where
 ## it stands, from the owner's 64x64 kit at the hero's x1.5. His data (stats, two attacks, multipliers, which hits can be parried, his
 ## clips with hit times, the fireballs flying as projectiles, the kit's states, the eye overlays and the staff's flame), his place (every
-## normal node draws one of the four B enemies, him, the Gargoyle, the Spearman or the Skullbeak; the Obsidian Arbalest is gone from the data, every
-## elite node draws Malvok or Vaelor, the modes list the same four) and real enemy turns (the fireball lands or is parried, the volley's
+## normal node draws one of the five B enemies, him, the Gargoyle, the Spearman the Skullbeak or the Lantern Warlock; the Obsidian Arbalest is gone from the data, every
+## elite node draws Malvok or Vaelor, the modes list the same five) and real enemy turns (the fireball lands or is parried, the volley's
 ## three shots land, the last one cannot be parried, all three can be dodged).
 ##   godot --headless --path . -s tests/test_kobold.gd        (prints KOBOLDTEST pass=N fail=M)
 var ok: int = 0
@@ -122,7 +122,7 @@ func test_data() -> void:
 func test_placement() -> void:
 	var dm: Node = root.get_node("DataManager")
 	chk("the Obsidian Arbalest is gone from the data", (dm.call("get_enemy", GONE) as Dictionary).is_empty())
-	var four: Array = ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak"]
+	var five: Array = ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock"]
 	var his: int = 0
 	var gone_refs: int = 0
 	var elite_pairs: int = 0
@@ -131,7 +131,7 @@ func test_placement() -> void:
 		if JSON.stringify(st).contains(GONE): gone_refs += 1
 		for n: Variant in st.get("nodes", []):
 			var nd: Dictionary = n as Dictionary
-			if str(nd.get("role", "")) == "NORMAL" and (nd.get("enemyPool", []) as Array).has(ID) and nd.get("enemyPool", []) == four: his += 1
+			if str(nd.get("role", "")) == "NORMAL" and (nd.get("enemyPool", []) as Array).has(ID) and nd.get("enemyPool", []) == five: his += 1
 			if str(nd.get("role", "")) == "ELITE" and nd.get("enemyPool", []) == ["enemy_malvok", "enemy_vaelor"]:
 				elite_pairs += 1
 	chk("all 42 normal nodes can draw him, with the Gargoyle and the Spearman (%d)" % his, his == 42)

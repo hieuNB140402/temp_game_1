@@ -680,3 +680,10 @@
   - Effects: 60 fps sheets drawn by code in each enemy's `fx/`, weapon trails painted from the rig; the big spells of Vaelor and Veyrath have a layer behind and a layer before the hero and strike in the frame the hit is settled. Veyrath's sheets are packed (518 MB > 38 MB open, same pictures). Sound cues retimed.
   - Commits 8ceeef1, ac8e747, 4234136, 094711d. DoD: every suite, both layout languages and 2 bot runs clean in a copy with the same code before each port.
   - Open: the Pixel 3 (Veyrath first: his effects, and a 3.4 MB `rig.json`); real sounds; the wing beat added to three Veyrath skills was not heard by the owner.
+- [x] **Task 20.22: the Lantern Warlock, a normal enemy who summons demons, from the owner's one 64x64 picture** DONE 2026-12-23
+  - Owner request: rig, layers, three skills of 1 to 3 hits leaning on summoned hell demons, effects; reviewed step by step. Named Lantern Warlock ("Thầy Tà Lồng Đèn"), rank B, stats 220 / 35 / 10 / Break 70 from a sim; all 42 normal nodes and the five NORMAL pools now draw one of five B enemies.
+  - Rig (`art_src/enemy_warlock/`, `design_turns.md`): the picture cut into parts by code, 6 rig px an art pixel (the hero's), 14 clips. He never leaves his place.
+  - Skills: Demon Grasp (1.2, dodge only), Imp Rush (0.6 + 0.8, parry or dodge), Hellgate (two slams 0.5 + 0.5, parry or dodge, then a breath of fire 1.0, dodge only). 60 fps sheets at the hero's pixel, packed (114 MB > 7 MB open).
+  - `EnemyMoveDirector`: effects can end with their hit's defence or with a Break (`until`) and `on` takes PARRY and DODGE too (spec 04).
+  - 18 placeholder sounds (`tools/audio/warlock_cues.json`), redone once for more weight.
+  - DoD: `test_warlock` is new (28 checks); every suite and both layout languages clean in a copy with the same code; 8 bot runs with the new enemy, one of them with the old "Lambda capture at index 0 was freed" log line (docs/TODO.md; it is there without this enemy too); data and language checks 0 problems. Demo in `build/demo/lantern_warlock/`. Open: the Pixel 3, real sounds.

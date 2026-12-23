@@ -1,7 +1,7 @@
 extends SceneTree
 ## Headless tests for the Skullbeak (data/enemies.json "enemy_skullbeak", approved 2026-12-23): a normal enemy, a giant crow with a skull for
 ## a head, cut from the owner's one flat picture. Its data (stats from a sim, approved 2026-12-23, two attacks, multipliers, every hit parried or dodged, the clips
-## with hit times, the plumes flying as projectiles, the plunge), its Vietnamese, its sounds, its place (one of the four B enemies every normal
+## with hit times, the plumes flying as projectiles, the plunge), its Vietnamese, its sounds, its place (one of the five B enemies every normal
 ## node and every mode's NORMAL pool draws from, since the owner's word of 2026-12-23) and real enemy turns, the "dive" approach of EnemyMoveDirector among them (a real battle scene).
 ##   godot --headless --path . -s tests/test_skullbeak.gd        (prints SKULLBEAKTEST pass=N fail=M)
 var ok: int = 0
@@ -129,7 +129,7 @@ func test_data() -> void:
 
 
 func test_pools() -> void:
-	var four: Array = ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", ID]
+	var five: Array = ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", ID, "enemy_lantern_warlock"]
 	var normals: int = 0
 	var off: int = 0
 	var others: int = 0
@@ -138,14 +138,14 @@ func test_pools() -> void:
 			var nd: Dictionary = n as Dictionary
 			if str(nd.get("role", "")) == "NORMAL":
 				normals += 1
-				if nd.get("enemyPool", []) != four: off += 1
+				if nd.get("enemyPool", []) != five: off += 1
 			elif EnemyPool.fields(nd, ID): others += 1
-	chk("it shares all 42 normal nodes with the other three B enemies (%d, %d off)" % [normals, off], normals == 42 and off == 0)
+	chk("it shares all 42 normal nodes with the other four B enemies (%d, %d off)" % [normals, off], normals == 42 and off == 0)
 	chk("no elite or boss node fields it", others == 0)
 	var modes: Dictionary = _json("res://data/modes.json")
 	var lists: Array = [modes["trial"]["pools"]["NORMAL"], modes["abyss"]["pools"]["NORMAL"]]
 	for t: Variant in modes["treasure"]["tiers"]: lists.append((t as Dictionary)["pools"]["NORMAL"])
-	chk("so do the modes' five normal pools", lists.size() == 5 and lists.all(func(l: Variant) -> bool: return (l as Array) == four))
+	chk("so do the modes' five normal pools", lists.size() == 5 and lists.all(func(l: Variant) -> bool: return (l as Array) == five))
 	var em: Node = root.get_node("ExpeditionManager")
 	var seen: int = 0
 	for i: int in range(80):

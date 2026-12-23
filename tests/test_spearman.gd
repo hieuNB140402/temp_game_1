@@ -2,7 +2,7 @@ extends SceneTree
 ## Headless tests for the Gargoyle Spearman, Crypt Lancer (data/enemies.json "enemy_spearman", approved 2026-12-20): a normal enemy from
 ## the owner's 64x64 kit at the hero's x1.5, the Gargoyle's equal with a longer reach. His data (stats, two attacks, multipliers, every hit
 ## parryable and dodgeable, each hit's clip in his rig with a hit time, the kit's states), his place (since the 2026-12-21 redesign every
-## normal node draws one of the four B enemies, him, the Gargoyle, the Kobold Mage or the Skullbeak; the modes' NORMAL pools list the same four; a 1-1
+## normal node draws one of the five B enemies, him, the Gargoyle, the Kobold Mage the Skullbeak or the Lantern Warlock; the modes' NORMAL pools list the same five; a 1-1
 ## expedition meets him about a quarter of the time) and real enemy turns (the thrust lands, the combo's two hits land, a parry and a dodge each take a hit away).
 ##   godot --headless --path . -s tests/test_spearman.gd        (prints SPEARTEST pass=N fail=M)
 var ok: int = 0
@@ -114,7 +114,7 @@ func test_data() -> void:
 
 func test_placement() -> void:
 	var dm: Node = root.get_node("DataManager")
-	var four: Array = ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak"]
+	var five: Array = ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock"]
 	var normals: int = 0
 	var his: int = 0
 	var bad_pool: int = 0
@@ -123,15 +123,15 @@ func test_placement() -> void:
 			var nd: Dictionary = n as Dictionary
 			if str(nd.get("role", "")) != "NORMAL": continue
 			normals += 1
-			if nd.get("enemyPool", []) != four or not four.has(str(nd.get("enemyId", ""))): bad_pool += 1
+			if nd.get("enemyPool", []) != five or not five.has(str(nd.get("enemyId", ""))): bad_pool += 1
 			if str(nd.get("enemyId", "")) == "enemy_spearman": his += 1
-	chk("every normal node draws one of the four B enemies, and he is the default of some (%d nodes, %d his, %d off)" % [normals, his, bad_pool], normals == 42 and bad_pool == 0 and his >= 10)
+	chk("every normal node draws one of the five B enemies, and he is the default of some (%d nodes, %d his, %d off)" % [normals, his, bad_pool], normals == 42 and bad_pool == 0 and his >= 10)
 	var modes: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/modes.json")) as Dictionary
 	var lists: Array = [modes["trial"]["pools"]["NORMAL"], modes["abyss"]["pools"]["NORMAL"]]
 	for t: Variant in modes["treasure"]["tiers"]: lists.append((t as Dictionary)["pools"]["NORMAL"])
 	var listed: int = lists.filter(func(l: Variant) -> bool: return (l as Array).has("enemy_spearman")).size()
-	var same: int = lists.filter(func(l: Variant) -> bool: return (l as Array) == four).size()
-	chk("the modes' normal pools (Trial, Abyss, three Treasure tiers) are the four B enemies, him among them (%d, %d lists)" % [listed, same], listed == 5 and same == 5)
+	var same: int = lists.filter(func(l: Variant) -> bool: return (l as Array) == five).size()
+	chk("the modes' normal pools (Trial, Abyss, three Treasure tiers) are the five B enemies, him among them (%d, %d lists)" % [listed, same], listed == 5 and same == 5)
 	var em: Node = root.get_node("ExpeditionManager")
 	var seen: int = 0
 	for i: int in range(60):

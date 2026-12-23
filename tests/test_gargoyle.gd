@@ -2,7 +2,7 @@ extends SceneTree
 ## Headless tests for the Gargoyle, Crypt Sentinel (data/enemies.json "enemy_gargoyle", approved 2026-12-20): a normal enemy from the
 ## owner's 64x64 kit at the hero's x1.5. His data (stats, two attacks, multipliers, every hit parryable and dodgeable, each hit's clip in
 ## his rig with a hit time, the kit's states), his place (since the 2026-12-21 redesign every NORMAL node of the campaign draws one of the
-## four B enemies, him, the Kobold Mage, the Spearman or the Skullbeak; the modes' NORMAL pools list the same four; a 1-1 expedition meets him about a quarter of the time) and real enemy turns (the thrust lands, the combo's two hits
+## five B enemies, him, the Kobold Mage, the Spearman the Skullbeak or the Lantern Warlock; the modes' NORMAL pools list the same five; a 1-1 expedition meets him about a quarter of the time) and real enemy turns (the thrust lands, the combo's two hits
 ## land, a parry and a dodge each take a hit away).
 ##   godot --headless --path . -s tests/test_gargoyle.gd        (prints GARGTEST pass=N fail=M)
 var ok: int = 0
@@ -120,12 +120,12 @@ func test_placement() -> void:
 			if str(nd.get("role", "")) != "NORMAL": continue
 			normal += 1
 			var pool: Array = nd.get("enemyPool", []) as Array
-			if pool == ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak"] and pool.has(str(nd.get("enemyId", ""))): pooled += 1
-	chk("every normal node draws one of the four B enemies, the Gargoyle among them (%d of %d)" % [pooled, normal], normal > 0 and pooled == normal)
+			if pool == ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock"] and pool.has(str(nd.get("enemyId", ""))): pooled += 1
+	chk("every normal node draws one of the five B enemies, the Gargoyle among them (%d of %d)" % [pooled, normal], normal > 0 and pooled == normal)
 	var modes: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/modes.json")) as Dictionary
 	var lists: Array = [modes["trial"]["pools"]["NORMAL"], modes["abyss"]["pools"]["NORMAL"]]
 	for t: Variant in modes["treasure"]["tiers"]: lists.append((t as Dictionary)["pools"]["NORMAL"])
-	chk("the modes' normal pools list him (the four B enemies)", lists.all(func(l: Variant) -> bool: return (l as Array) == ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak"]))
+	chk("the modes' normal pools list him (the five B enemies)", lists.all(func(l: Variant) -> bool: return (l as Array) == ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock"]))
 	var em: Node = root.get_node("ExpeditionManager")
 	var seen: int = 0
 	for i: int in range(60):

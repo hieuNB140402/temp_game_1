@@ -1589,6 +1589,503 @@
           ]
         }
       ]
+    },
+    {
+      "id": "enemy_lantern_warlock",
+      "name": "Lantern Warlock",
+      "tier": "NORMAL",
+      "rank": "B",
+      "baseStats": {
+        "maxHp": 220,
+        "attack": 35,
+        "defense": 10,
+        "maxBreakGauge": 70
+      },
+      "phase2ThresholdHpRatio": 0.0,
+      "attacks": [
+        {
+          "id": "atk_warlock_grasp",
+          "name": "Demon Grasp",
+          "intentIcon": "UNBLOCKABLE",
+          "phase": 1,
+          "weight": 20,
+          "approach": "none",
+          "hits": [
+            {
+              "telegraphCueMs": 480,
+              "impactTimeMs": 1500,
+              "damageMultiplier": 1.2,
+              "canParry": false,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_wgrasp",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_lantern_warlock/soul_spill",
+                  "at": "under_lamp",
+                  "t": -0.88,
+                  "px": 4.96
+                },
+                {
+                  "shake": [
+                    5,
+                    0.12
+                  ],
+                  "t": -0.88
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_lantern_warlock/soul_run",
+                  "at": "under_lamp",
+                  "t": -0.84,
+                  "px": 4.96,
+                  "to": "hero_ground",
+                  "travel": 0.34,
+                  "loop": true,
+                  "life": 0.34
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_lantern_warlock/hell_seal",
+                  "at": "hero_home",
+                  "t": -0.52,
+                  "px": 4.96,
+                  "behind": true,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_lantern_warlock/grasp_back",
+                  "at": "hero_home",
+                  "t": -0.44,
+                  "px": 4.96,
+                  "behind": true,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_lantern_warlock/grasp_front",
+                  "at": "hero_home",
+                  "t": -0.44,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    5,
+                    0.14
+                  ],
+                  "t": -0.28,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    11,
+                    0.22
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_lantern_warlock/grasp_crush",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT"
+                }
+              ],
+              "graveDodge": "clear"
+            }
+          ]
+        },
+        {
+          "id": "atk_warlock_imps",
+          "name": "Imp Rush",
+          "intentIcon": "COMBO_2",
+          "phase": 1,
+          "weight": 20,
+          "approach": "none",
+          "hits": [
+            {
+              "telegraphCueMs": 500,
+              "impactTimeMs": 1450,
+              "damageMultiplier": 0.6,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_wimps_1",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_lantern_warlock/imp_one",
+                  "at": "hero_home",
+                  "t": -0.8,
+                  "px": 4.96,
+                  "until": "defence"
+                },
+                {
+                  "shake": [
+                    4,
+                    0.1
+                  ],
+                  "t": 0.0
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_lantern_warlock/imp_rake",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_lantern_warlock/imp_cut",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "PARRY"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_lantern_warlock/imp_miss",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "DODGE"
+                }
+              ],
+              "graveDodge": "leap"
+            },
+            {
+              "telegraphCueMs": 1700,
+              "impactTimeMs": 2200,
+              "damageMultiplier": 0.8,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_wimps_2",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_lantern_warlock/imp_two",
+                  "at": "hero_home",
+                  "t": -1.55,
+                  "px": 4.96,
+                  "until": "defence"
+                },
+                {
+                  "shake": [
+                    6,
+                    0.14
+                  ],
+                  "t": 0.0
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_lantern_warlock/imp_rake",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_lantern_warlock/imp_cut",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "PARRY"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_lantern_warlock/imp_miss",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "DODGE"
+                }
+              ],
+              "graveDodge": "leap"
+            }
+          ]
+        },
+        {
+          "id": "atk_warlock_gate",
+          "name": "Hellgate",
+          "intentIcon": "COMBO_3",
+          "phase": 1,
+          "weight": 20,
+          "approach": "none",
+          "hits": [
+            {
+              "telegraphCueMs": 500,
+              "impactTimeMs": 1750,
+              "damageMultiplier": 0.5,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_wgate_1",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_lantern_warlock/hellgate",
+                  "at": "hero_home",
+                  "t": -1.3,
+                  "px": 4.96,
+                  "behind": true,
+                  "until": "stagger"
+                },
+                {
+                  "shake": [
+                    6,
+                    0.3
+                  ],
+                  "t": -1.12
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_lantern_warlock/gate_arm1_back",
+                  "at": "hero_home",
+                  "t": -0.5,
+                  "px": 4.96,
+                  "behind": true,
+                  "until": "defence"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_lantern_warlock/gate_arm1",
+                  "at": "hero_home",
+                  "t": -0.5,
+                  "px": 4.96,
+                  "until": "defence"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_lantern_warlock/gate_arm1_on_back",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "behind": true,
+                  "on": "HIT"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_lantern_warlock/gate_arm1_on",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_lantern_warlock/gate_crater",
+                  "at": "hero_home",
+                  "t": 0.12,
+                  "px": 4.96,
+                  "behind": true
+                },
+                {
+                  "shake": [
+                    14,
+                    0.28
+                  ],
+                  "t": 0.12
+                },
+                {
+                  "shake": [
+                    12,
+                    0.24
+                  ],
+                  "t": 0.0,
+                  "on": "DODGE"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_lantern_warlock/grasp_crush",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_lantern_warlock/gate_arm1_on_back",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "behind": true,
+                  "on": "DODGE"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_lantern_warlock/gate_arm1_on",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "DODGE"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_lantern_warlock/gate_crater",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "behind": true,
+                  "on": "DODGE"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_lantern_warlock/gate_arm1_off_back",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "behind": true,
+                  "on": "PARRY"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_lantern_warlock/gate_arm1_off",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "PARRY"
+                }
+              ],
+              "graveDodge": "clear"
+            },
+            {
+              "telegraphCueMs": 2050,
+              "impactTimeMs": 2450,
+              "damageMultiplier": 0.5,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_wgate_2",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_lantern_warlock/gate_arm2_back",
+                  "at": "hero_home",
+                  "t": -0.5,
+                  "px": 4.96,
+                  "behind": true,
+                  "until": "defence"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_lantern_warlock/gate_arm2",
+                  "at": "hero_home",
+                  "t": -0.5,
+                  "px": 4.96,
+                  "until": "defence"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_lantern_warlock/gate_arm2_on_back",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "behind": true,
+                  "on": "HIT"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_lantern_warlock/gate_arm2_on",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_lantern_warlock/gate_crater",
+                  "at": "hero_home",
+                  "t": 0.12,
+                  "px": 4.96,
+                  "behind": true
+                },
+                {
+                  "shake": [
+                    14,
+                    0.28
+                  ],
+                  "t": 0.12
+                },
+                {
+                  "shake": [
+                    12,
+                    0.24
+                  ],
+                  "t": 0.0,
+                  "on": "DODGE"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_lantern_warlock/grasp_crush",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_lantern_warlock/gate_arm2_on_back",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "behind": true,
+                  "on": "DODGE"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_lantern_warlock/gate_arm2_on",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "DODGE"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_lantern_warlock/gate_crater",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "behind": true,
+                  "on": "DODGE"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_lantern_warlock/gate_arm2_off_back",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "behind": true,
+                  "on": "PARRY"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_lantern_warlock/gate_arm2_off",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "PARRY"
+                }
+              ],
+              "graveDodge": "clear"
+            },
+            {
+              "telegraphCueMs": 2850,
+              "impactTimeMs": 3550,
+              "damageMultiplier": 1.0,
+              "canParry": false,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_wgate_3",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_lantern_warlock/hell_breath_far",
+                  "at": "hero_home",
+                  "t": -0.24,
+                  "px": 4.96,
+                  "behind": true,
+                  "stays": true,
+                  "until": "stagger"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_lantern_warlock/hell_breath",
+                  "at": "hero_home",
+                  "t": -0.24,
+                  "px": 4.96,
+                  "stays": true,
+                  "until": "stagger"
+                },
+                {
+                  "shake": [
+                    12,
+                    0.5
+                  ],
+                  "t": -0.02,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_lantern_warlock/grasp_crush",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT"
+                }
+              ],
+              "graveDodge": "clear"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

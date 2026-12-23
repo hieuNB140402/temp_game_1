@@ -79,7 +79,7 @@ the deepest floor cleared) and `DESCEND`. Greed Dungeon was merged in (its Retre
 
 - **Floors** (`AbyssRun`, `abyss` block): one fight per floor, hero state carried (as in expeditions). Every 5th floor is ELITE
   (pool: Malvok, Vaelor), every 10th a BOSS (Veyrath), the others NORMAL (`pools.NORMAL`,
-  the four B enemies: Gargoyle, Gargoyle Spearman, Kobold Mage and, since 2026-12-23, the Skullbeak); never the same enemy twice in a row. Stats:
+  the five B enemies: Gargoyle, Gargoyle Spearman, Kobold Mage and, since 2026-12-23, the Skullbeak and the Lantern Warlock); never the same enemy twice in a row. Stats:
   the enemy's strength follows the campaign (phase 3, `ModeScale`, `11_combat_balance.md` section 8): floor n is the role's node of the stage at place `min(refEnd, refStart + floor((n - 1) x (refEnd - refStart) / (floorsToEnd - 1)))`
   of stages.json (floor 1 = 1-10, floor 41 = 3-5) times `scale.scaleMult` 0.85, ELITE x1.12 (`scale.roleMult`); past floor 41 the 3-5 node grows `beyondPerFloor` 0.03 a floor up to `beyondCap` 2.2;
   the node carries `hpScale` and `atkScale`; Mechanic Shields by floor and role (`shields`). New rigged enemies join the pools by data.
