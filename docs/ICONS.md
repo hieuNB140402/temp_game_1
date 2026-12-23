@@ -1,8 +1,10 @@
 # Danh sách icon của project
 
-Tổng cộng khoảng **54 icon**, chia làm 5 nhóm.
+Từ 2026-12-23 toàn bộ icon trong game là bộ của bạn:
 
-Toàn bộ icon được cắt từ sheet pixel `art_src/icons_hd/icon_sheet.png` (bản v2, được duyệt ngày 2026-12-20) bằng `art_src/icons_hd/run.sh`. Script bỏ nền và chữ, chỉ giữ lại hình icon trên nền trong suốt. Mỗi icon được phóng to theo bội số nguyên (nearest), sau đó thu về kích thước ô, để khối pixel vẫn sắc. Khi hiển thị dùng filter `UiKit.ICON_FILTER` (linear + mipmap). Sheet v1 (ảnh HD có khung) và script của nó được lưu trong `art_src/icons_hd/v1/`.
+- `art_src/ui_icons/masters/` (`make_icons.py`): tiền, rương, chìa, 5 tab, các nút ở Home.
+- `art_src/ui_icons/source64/` (`make_small.py`, chạy sau cùng): 70 icon 64×64, gồm 25 icon giao diện, 41 icon trạng thái (`assets/sprites/ui/status/`), tạm dừng, mũi tên, chấm báo và icon app. Vài icon quá tối được nâng sáng nhẹ (`LIFT`).
+- Riêng ô `close` còn hình cũ vì game không dùng.
 
 ## 1. Atlas icon UI — `assets/sprites/ui/home_icons.png` (43 icon, 96×96; 17 ô từ bộ icon của bạn, `art_src/ui_icons/`, 2026-12-23)
 

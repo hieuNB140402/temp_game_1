@@ -21,7 +21,7 @@ Hero thứ 4, hạng S, hai dạng. Dữ liệu của chủ dự án (`source/`)
   tay của ảnh giơ kiếm, `valeria_pose.py` bộ giải tư thế, `valeria_anims.py` các clip, `preview.py` xem thử không cần game.
 - `fx/`: `states.py`, `cuts.py`, `rim.py` (60 khung/giây), `shades.py` nướng bóng né (chạy lại khi hình đổi).
 - Dạng Hắc Hóa: cùng khớp và clip, khác ảnh (`rig/dark/`, `forms` trong `rig.json`, `RigForm.gd`).
-- Ảnh chiêu: `tools/rig/skill_art_shot.gd` rồi `portraits/skill_tiles.py`. Icon trạng thái: `art_src/ui_status/make_icons.py`.
+- Ảnh chiêu: `tools/rig/skill_art_shot.gd` rồi `portraits/skill_tiles.py`. Icon trạng thái: `art_src/ui_icons/make_small.py`.
 - Âm thanh: `sound/owner_slash.py`, rồi `tools/audio/synth_valeria.py <out>`, rồi `tools/audio/wire_cues.py wire <out> --manifest tools/audio/valeria_cues.json`.
   Mốc trong `valeria_cues.json` là thời gian thật, đã cộng các nhịp khựng khung. Mỗi chiêu có `"impact": "none"` để tắt tiếng trúng chung.
 - Quay thử: `tools/rig/valeria_shot.gd` (ui, half, skill, hold, sound).

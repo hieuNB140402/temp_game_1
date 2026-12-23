@@ -7,6 +7,9 @@ Cập nhật: 2026-12-23. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đ�
 - [ ] Xem trên Pixel 3: tab mới, trang quái và nhân vật, một lượt Luyện tập có bật CHẬM.
 - [ ] Đo số lần Hoàn hảo mỗi trận của người chơi thật (mốc Thành tựu đang dựa trên số ước đoán).
 
+**70 icon nhỏ của bạn (Task 20.33, 2026-12-23): đã duyệt, đã vào game.** Việc còn lại:
+- [ ] Trên điện thoại: icon trạng thái dưới thanh máu có dễ phân biệt không, icon app ngoài màn hình chính.
+
 **Shop và thanh tiến trình (Task 20.31 và 20.32, 2026-12-23): đã duyệt, đã vào game.** Việc còn lại:
 - [ ] Trên điện thoại: nút ba chấm, mở 10 lần, thanh máu mới và số máu có dễ đọc không, FPS trong trận.
 

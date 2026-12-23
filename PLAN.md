@@ -740,3 +740,7 @@
   - Owner request: rebuild the progress bars after his picture, their height and colours as they were. `StoneBar` (frame and fill) on patches `bar` and `thin` of the stone kit, made by `art_src/ui_stone/make_bar.py` from `source/bar_grid.png`; the frame reaches 4 to 7 px outside the control.
   - Used by both HP bars, Break (its frame now shows while empty), the chest pity, the weekly bonus, the AFK chest, the drop rates and the achievements. The old bar patch and `ChamferBox`'s fill are gone.
   - DoD: approved on `build/demo/stone_bar/` (`tools/rig/bar_sheet.gd` draws every kind); all suites, both layout languages and the bot clean in a copy with the same code. Open: the look and the frame time on a phone.
+- [x] **Task 20.33: the owner's 70 small icons** DONE 2026-12-23
+  - Owner request: replace every icon that was not yet his (his folder `icons_64x64`): 25 interface cells of `home_icons.png`, 41 statuses, pause, chevron, dot and the app icon. The currencies, chests, keys, tabs, gear, energy and Home buttons stay.
+  - `art_src/ui_icons/make_small.py` writes them from `source64/`; about 20 dark ones are lifted (`LIFT`) because they sank into the stone frames. The statuses went from 16 to 64 px, so the strip, the sheet and the skill card draw them with `UiKit.ICON_FILTER` and mipmaps. The old generator `art_src/ui_status/` is gone.
+  - DoD: approved on `build/demo/icons64/`; all suites (without `test_stand_home`), both layout languages and the bot clean in a copy with the same code. Open: the look on a phone, the app icon on a launcher.

@@ -39,7 +39,7 @@ func _fill(hud: BattleHUD, on_enemy: bool) -> void:
 		hb.add_theme_constant_override("separation", 18)
 		vb.add_child(hb)
 		var ic := TextureRect.new()
-		ic.texture = StatusBook.picture(it); ic.self_modulate = it.get("tint", Color.WHITE) as Color; ic.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		ic.texture = StatusBook.picture(it); ic.self_modulate = it.get("tint", Color.WHITE) as Color; ic.texture_filter = UiKit.ICON_FILTER
 		ic.custom_minimum_size = Vector2(64.0, 64.0); ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		hb.add_child(ic)

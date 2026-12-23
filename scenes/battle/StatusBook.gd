@@ -2,7 +2,7 @@ class_name StatusBook
 extends RefCounted
 ## Every buff and debuff of the fight, read from the FSM in one place for the status strips under the HP bars (StatusStrip) and their
 ## explanation (StatusSheet): {kind, good, n (the corner number, 0 = none), name, desc}. The icons are assets/sprites/ui/status/<kind>.png
-## (art_src/ui_status/make_icons.py; Althea's come from her kit). `good` is good for the fighter who carries it.
+## (the owner's 64 x 64 pictures, art_src/ui_icons/make_small.py). `good` is good for the fighter who carries it.
 
 const DIR: String = "res://assets/sprites/ui/status/"
 ## kind -> [name, what it does] (English keys: read through Loc.t; "%s" is the number the row passes on)

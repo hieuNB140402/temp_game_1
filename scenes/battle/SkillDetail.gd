@@ -162,7 +162,7 @@ func _picture(sid: String) -> Control:
 static func _icon(kind: String, px: float) -> TextureRect:
 	var t := TextureRect.new()
 	t.texture = StatusBook.icon(kind)
-	t.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR if kind == "energy" else CanvasItem.TEXTURE_FILTER_NEAREST
+	t.texture_filter = UiKit.ICON_FILTER
 	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	t.custom_minimum_size = Vector2(px, px)
 	t.size_flags_vertical = Control.SIZE_SHRINK_CENTER

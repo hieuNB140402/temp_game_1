@@ -30,7 +30,7 @@ static func attach(h: BattleHUD) -> void:
 
 
 func _init() -> void:
-	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	texture_filter = UiKit.ICON_FILTER
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	custom_minimum_size = Vector2(0.0, CHIP)
 
