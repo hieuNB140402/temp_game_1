@@ -86,8 +86,8 @@ func _side_button(node_name: String, icon: String, caption: String, sig: Signal)
 	b.name = node_name
 	b.icon_name = icon
 	b.caption = caption
-	b.icon_px = 64
-	b.font_size = 24
+	b.icon_px = 80
+	b.font_size = 17
 	b.frame_name = "slate"
 	b.pressed.connect(func() -> void: sig.emit())
 	add_child(b)

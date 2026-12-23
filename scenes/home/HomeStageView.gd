@@ -93,8 +93,8 @@ func _side_button(parent: Control, node_name: String, icon: String, text: String
 	b.name = node_name
 	b.icon_name = icon
 	b.caption = text
-	b.icon_px = 84
-	b.font_size = 24
+	b.icon_px = 104
+	b.font_size = 18
 	b.frame_name = "slate"
 	b.custom_minimum_size = SIDE
 	b.pressed.connect(func() -> void: sig.emit())
@@ -132,8 +132,8 @@ func _build_plate() -> void:
 	_skills_btn.name = "SkillsBtn"
 	_skills_btn.icon_name = "skills_up"
 	_skills_btn.caption = "SKILLS"
-	_skills_btn.icon_px = 64
-	_skills_btn.font_size = 24
+	_skills_btn.icon_px = 80
+	_skills_btn.font_size = 17
 	_skills_btn.frame_name = "slate"
 	_skills_btn.pressed.connect(func() -> void: skills_pressed.emit())
 	add_child(_skills_btn)
