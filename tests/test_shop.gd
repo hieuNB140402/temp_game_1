@@ -45,6 +45,8 @@ func _initialize() -> void:
 	await test_weekly()
 	await test_chests()
 	await test_free_ad()
+	await test_rates()
+	await test_ten()
 	await test_layout()
 	home.queue_free()
 	await _wait(3)
@@ -122,9 +124,7 @@ func test_page() -> void:
 	chk("one page, two parts in order: the chests (A, S, the result strip), then the store (heroes, keys, free rewards)", in_order and ys[0] >= 0.0)
 	chk("the page is a ScrollContainer that scrolls on this screen", tab.scroll is ScrollContainer and (tab.scroll.get_child(0) as Control).size.y > tab.scroll.size.y + 100.0)
 	chk("the tab header stays", tab.find_child("PartChests", true, false) != null and tab.scroll.get_child(0).get_child(0) is HBoxContainer)
-	var odds: Array[String] = []
-	for l: Node in tab.find_children("Odds", "Label", true, false): odds.append((l as Label).text)
-	chk("both chest cards show the odds as text (%s)" % str(odds), odds.size() == 2 and odds.has("SS 0.1%   S 0.7%   SR 19.2%   R 80%") and odds.has("SSS 3%   SS 5%   S 8%   SR 54%   R 30%"))
+	chk("the title has no icon", tab.scroll.get_child(0).get_child(0).find_children("*", "TextureRect", true, false).is_empty())
 	var a: ShopChestCard = tab.find_child("ChestCard_box_standard", true, false) as ShopChestCard
 	var s: ShopChestCard = tab.find_child("ChestCard_box_golden", true, false) as ShopChestCard
 	chk("the pity bar is on the S chest only", a.find_child("PityRow", true, false) == null and s.find_child("PityRow", true, false) != null and tab.find_children("PityRow", "HBoxContainer", true, false).size() == 1)
@@ -351,6 +351,64 @@ func test_chests() -> void:
 	tab.call("_open_box", "box_standard", "PRIMARY")   # a chest forced shut by a press that gets through
 	await _wait(2)
 	chk("a chest the wallet cannot pay stays shut and the strip says why", strip.result_lbl.text.begins_with("Not enough") and not strip.find_child("ResultCell", true, false).visible)
+
+
+## The RATES button: a dialog with a row per rank, and the pity rule on the S chest only.
+func test_rates() -> void:
+	_fresh(0, 0, 0, 0)
+	await _show()
+	for box_id: String in ["box_standard", "box_golden"]:
+		(tab.find_child("ChestCard_" + box_id, true, false).find_child("RatesBtn", true, false) as Button).pressed.emit()
+		await _wait(4)
+		var dlg: Node = home.find_child("ChestRatesDialog", true, false)
+		var weights: Dictionary = (dm.call("get_lootbox", box_id) as Dictionary)["dropWeights"]
+		var right: bool = dlg != null and dlg.find_children("Rate_*", "HBoxContainer", true, false).size() == weights.size()
+		for r: String in weights:
+			right = right and (dlg.find_child("Rate_" + r, true, false).find_child("Percent", true, false) as Label).text == ChestRatesDialog.percent(float(weights[r]))
+		chk("%s: RATES shows every rank with its percent" % box_id, right)
+		chk("%s: the pity rule is told where there is one" % box_id, (dlg.find_child("PityNote", true, false) != null) == (box_id == "box_golden"))
+		if box_id == "box_golden":
+			var cells: Array = (dlg.find_child("RankItems", true, false) as Node).get_children()
+			(cells[3] as Button).pressed.emit()
+			chk("all 16 SSS items are listed and a tap names one", cells.size() == 16 and cells.all(func(c: Node) -> bool: return (c as GearCell).rank == "SSS") and (dlg.find_child("PickedName", true, false) as Label).text != "Tap an item to see its name.")
+		(dlg.find_child("CloseBtn", true, false) as Button).pressed.emit()
+		await _wait(4)
+		chk("%s: CLOSE shuts it" % box_id, home.find_child("ChestRatesDialog", true, false) == null)
+
+
+## Ten at once: ten keys or the price of the ten key bundle, ten items, the pity counted pull by pull, and nothing for a short wallet.
+func test_ten() -> void:
+	for t: Array in [["Ten_standardKeys", "standardKeys", 10], ["Ten_gold", "gold", ShopData.price("normalKey", 10)], ["Ten_goldenKeys", "goldenKeys", 10], ["Ten_gems", "gems", ShopData.price("specialKey", 10)]]:
+		_fresh(0, 0, 0, 0)
+		sm.data["currencies"][t[1]] = int(t[2]) - 1
+		await _show()
+		chk("%s is shut one short" % t[0], _btn(t[0]).disabled)
+		sm.data["currencies"][t[1]] = int(t[2]) + 1
+		sm.data["pityCounters"]["box_golden"] = 45
+		await _show()
+		var items0: int = (im.call("get_inventory") as Array).size()
+		_btn(t[0]).pressed.emit()
+		await _wait(6)
+		var dlg: Node = home.find_child("ChestTenDialog", true, false)
+		chk("%s costs %d and gives ten items" % [t[0], t[2]], _cur(t[1]) == 1 and (im.call("get_inventory") as Array).size() == items0 + 10)
+		chk("... shown as ten cells, the strip says best of 10", dlg != null and dlg.find_children("Cell*", "GearCell", true, false).size() + dlg.find_children("@*", "GearCell", true, false).size() == 10 and tab.strip.from_lbl.text.begins_with("BEST OF 10"))
+		if str(t[0]) in ["Ten_goldenKeys", "Ten_gems"]:
+			chk("... an SSS from 45/50, the count started again", tab.strip.result_lbl.text.begins_with("SSS ") and int(im.call("get_pity_count", "box_golden")) <= 9)
+		else:
+			chk("... the S chest's count is untouched", int(im.call("get_pity_count", "box_golden")) == 45)
+		(dlg.find_child("ContinueBtn", true, false) as Button).pressed.emit()
+		await _wait(4)
+	var got: Dictionary = {}   # the 50th pull: one of all 16 SSS items at random
+	var only_sss: bool = true
+	for i: int in 400:
+		sm.data["pityCounters"]["box_golden"] = 49
+		var res: Dictionary = im.call("pull_chest", dm.call("get_lootbox", "box_golden"), 0.1) as Dictionary
+		only_sss = only_sss and str(res["rank"]) == "SSS" and bool(res["wasPity"])
+		got[str((res["item"] as Dictionary)["templateId"])] = true
+	chk("the pity can give every one of the 16 SSS items (%d seen), and nothing else" % got.size(), only_sss and got.size() == 16)
+	_fresh(0, 0, 0, 0)
+	var n0: int = (im.call("get_inventory") as Array).size()
+	chk("a short wallet opens nothing", not bool(ChestTen.open("box_golden", "FALLBACK")["opened"]) and not bool(ChestTen.open("box_golden", "AD")["opened"]) and (im.call("get_inventory") as Array).size() == n0)
 
 
 func test_free_ad() -> void:

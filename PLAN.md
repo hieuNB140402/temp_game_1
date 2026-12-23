@@ -731,3 +731,12 @@
   - Chronicle (`archive.json` `chronicle`, `ArchiveChronicle`): a prologue and a passage for each of the 20 stages, open once the stage is cleared; the screen opens on the newest. Relics (`relics`, `ArchiveRelics`): the origin of each of the 12, a black shape until found. Reading only, no reward (the owner's choice). All eight cards are open.
   - The 33 texts are approved in both languages: `docs/story/chronicle.md`.
   - DoD: approved on `build/demo/archive/dot3_*`; `test_archive_more` checks a passage per stage and an origin per Relic; all suites, `test_stand_home` and the bot clean in a copy with the same code. Open: the Pixel 3.
+- [x] **Task 20.31: the Shop: drop rates in a dialog, ten openings at once** DONE 2026-12-23
+  - Owner request: no icon beside the Shop's title; the odds behind a small button on each chest; a button to open ten.
+  - A small three-dot tile on the chest card (48 px, its touch area stays 96) opens `ChestRatesDialog`: a bar per rank, and for the S chest all 16 SSS items (a tap names one) with the rule that the 50th opening without an SSS gives one of them at random (it always did; now it is told and tested).
+  - OPEN x10 (`ChestTen`, `ChestTenDialog`): ten keys, or the price of the Shop's bundle of ten keys (12,000 Gold, 1,600 Gems; chosen by the owner, so the economy is unchanged). Every pull counts for the pity (`InventoryManager.pull_chest`); the strip keeps the best of ten.
+  - DoD: approved on `build/demo/shop_ten/`; `test_shop` has the new cases; all suites and the bot clean in a copy with the same code. Open: the look on a phone.
+- [x] **Task 20.32: every progress bar in the owner's frame, with a molten fill** DONE 2026-12-23
+  - Owner request: rebuild the progress bars after his picture, their height and colours as they were. `StoneBar` (frame and fill) on patches `bar` and `thin` of the stone kit, made by `art_src/ui_stone/make_bar.py` from `source/bar_grid.png`; the frame reaches 4 to 7 px outside the control.
+  - Used by both HP bars, Break (its frame now shows while empty), the chest pity, the weekly bonus, the AFK chest, the drop rates and the achievements. The old bar patch and `ChamferBox`'s fill are gone.
+  - DoD: approved on `build/demo/stone_bar/` (`tools/rig/bar_sheet.gd` draws every kind); all suites, both layout languages and the bot clean in a copy with the same code. Open: the look and the frame time on a phone.

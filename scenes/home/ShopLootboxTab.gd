@@ -32,11 +32,13 @@ func _ready() -> void:
 	_page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_page.add_theme_constant_override("separation", 22)
 	scroll.add_child(_page)
-	_page.add_child(TabHeader.make("nav_shop", "RELIQUARY"))
+	_page.add_child(TabHeader.make("", "RELIQUARY"))
 	_page.add_child(ShopStyle.part_title("THE CHESTS", "PartChests"))
 	for box: Dictionary in (_root("DataManager").call("get_all_lootboxes") as Array):
 		var card: ShopChestCard = ShopChestCard.new().build(box)
 		card.open_requested.connect(_on_open_requested)
+		card.ten_requested.connect(_open_ten)
+		card.rates_requested.connect(_show_rates)
 		_cards[card.box_id] = card
 		_page.add_child(card)
 	strip = ShopResultStrip.new()
@@ -110,6 +112,29 @@ func _open_box(box_id: String, mode: String) -> void:
 	if bool(res.get("opened", false)):
 		scroll.ensure_control_visible.call_deferred(strip)
 	refresh()
+
+
+## Ten at once: a dialog shows all ten, the strip keeps the best.
+func _open_ten(box_id: String, mode: String) -> void:
+	var res: Dictionary = ChestTen.open(box_id, mode)
+	var box_name: String = str((_root("DataManager").call("get_lootbox", box_id) as Dictionary).get("name", ""))
+	if bool(res["opened"]):
+		var results: Array[Dictionary] = res["results"]
+		var top: Dictionary = ChestTen.best(results).duplicate()
+		top["opened"] = true
+		strip.show_result(top, box_name, results.size())
+		var dlg := ChestTenDialog.new()
+		GearInfo.popup_host(self).add_child(dlg)
+		dlg.open_for(results, box_name)
+	else:
+		strip.show_result(res, box_name)
+	refresh()
+
+
+func _show_rates(box_id: String) -> void:
+	var dlg := ChestRatesDialog.new()
+	GearInfo.popup_host(self).add_child(dlg)
+	dlg.open_for(_root("DataManager").call("get_lootbox", box_id) as Dictionary)
 
 
 func _on_buy_hero(hero_id: String) -> void:

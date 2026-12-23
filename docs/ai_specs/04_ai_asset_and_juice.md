@@ -122,6 +122,8 @@ The katana is a child of the rig's `hand_front` part (fist + hilt) and turns rig
 `PauseMenu.gd` (button, dialog, confirm view) and `HudLayout.gd` (the symmetric layout) are the other two pieces; autoloads are fetched by name there (`get_tree().root.get_node(...)`) so the scripts compile in the headless tests.
 
 ## The stone kit (2026-12-23, replaces the drawn frames below)
+
+**Progress bars** (`StoneBar`, Task 20.32): a bronze and steel frame with corner plates and studs, and a molten fill in the bar's own colour, dark at its start and white hot at its tip. The control keeps its height; the frame reaches 4 to 7 px outside it. Under 20 px high the thin frame is used. Art: `art_src/ui_stone/make_bar.py`.
 - The owner's pieces are in `art_src/ui_stone/source/`; `<venv python> -I art_src/ui_stone/make_stone.py art_src/ui_stone/source assets/sprites/ui/stone_kit.png` cuts the sheet and prints the `PATCH` table of `scenes/ui/StoneSkin.gd` (needs numpy and Pillow).
 - Patches: `panel` (dialogs, big sheets; content margin 56 or more), `card` and hollow `frame` (cards, chips, bands, skill pictures), `button` / `small` (a low one under 78 px), `slot` (gear cells, square and tall buttons), `ribbon` (titles, through `UiLive.plaque`), `bar` (HP bars; its ends lie outside the rect).
 - A box picks its patch with `skin` on `ChamferBox` or `PixelBox`; `fill_top` / `fill_bottom` colour the face, `ring` draws the rank or picked line in `rim` / `band`, `light` dims the frame (pressed, locked). A new frame should be one of these patches, never a stretched picture.

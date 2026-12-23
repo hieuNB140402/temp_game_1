@@ -80,7 +80,7 @@ static func _rule() -> Control:
 	return c
 
 
-## The pity bar: a dark trough with a fill in the rank's colour.
+## The pity bar: the framed bar (StoneBar) with a fill in the rank's colour.
 static func pity_bar(max_value: int, value: int, col: Color) -> ProgressBar:
 	var bar := ProgressBar.new()
 	bar.max_value = float(max_value)
@@ -89,15 +89,5 @@ static func pity_bar(max_value: int, value: int, col: Color) -> ProgressBar:
 	bar.custom_minimum_size = Vector2(0.0, 30.0)
 	bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	var bg := StyleBoxFlat.new()
-	bg.bg_color = UiTokens.STONE_950
-	bg.set_border_width_all(3)
-	bg.border_color = UiTokens.INK
-	var fill := StyleBoxFlat.new()
-	fill.bg_color = col
-	fill.border_width_top = 3
-	fill.border_width_bottom = 3
-	fill.border_color = col.darkened(0.55)
-	bar.add_theme_stylebox_override("background", bg)
-	bar.add_theme_stylebox_override("fill", fill)
+	StoneBar.dress(bar, col.lightened(0.12), col.darkened(0.18), 3.0)
 	return bar

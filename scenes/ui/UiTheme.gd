@@ -38,17 +38,8 @@ static func build() -> Theme:
 	for v: Array in [["Card", "card"], ["Slot", "slot"], ["Chip", "chip"]]:
 		t.set_type_variation(str(v[0]), "PanelContainer")
 		t.set_stylebox("panel", str(v[0]), PixelBox.make(str(v[1])))
-	var bar_bg := StyleBoxFlat.new()
-	bar_bg.bg_color = UiTokens.STONE_950
-	bar_bg.set_border_width_all(3)
-	bar_bg.border_color = UiTokens.INK
-	var bar_fill := StyleBoxFlat.new()
-	bar_fill.bg_color = UiTokens.EMBER_MID
-	bar_fill.border_width_top = 3
-	bar_fill.border_width_bottom = 3
-	bar_fill.border_color = UiTokens.EMBER_DARK
-	t.set_stylebox("background", "ProgressBar", bar_bg)
-	t.set_stylebox("fill", "ProgressBar", bar_fill)
+	t.set_stylebox("background", "ProgressBar", StoneBar.frame(3.0))
+	t.set_stylebox("fill", "ProgressBar", StoneBar.fill(UiTokens.EMBER_LIGHT, UiTokens.EMBER_MID, 3.0))
 	t.set_color("font_color", "ProgressBar", UiTokens.TEXT)
 	t.set_color("font_outline_color", "ProgressBar", UiTokens.INK)
 	t.set_constant("outline_size", "ProgressBar", 4)

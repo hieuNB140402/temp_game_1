@@ -179,6 +179,15 @@ func _shop_states(tag: String, sc: Node, safe: Rect2) -> void:
 		await _wait(4)
 		_check(sc, safe, "%s shop/scrolled to %d" % [tag, at])
 	tab.scroll.scroll_vertical = 0
+	tab.call("_show_rates", "box_golden")
+	await _wait(8)
+	_check(sc.find_child("ChestRatesDialog", true, false) as Control, safe, "%s shop/drop rates" % tag)
+	sc.find_child("ChestRatesDialog", true, false).free()
+	(sm.data["currencies"] as Dictionary)["goldenKeys"] = 10
+	tab.call("_open_ten", "box_golden", "PRIMARY")
+	await _wait(30)
+	_check(sc.find_child("ChestTenDialog", true, false) as Control, safe, "%s shop/ten openings" % tag)
+	sc.find_child("ChestTenDialog", true, false).free()
 	eco["dailyAdOffers"] = saved_offers
 	sm.data["currencies"] = saved_wallet
 	(sm.data["pityCounters"] as Dictionary)["box_golden"] = 0

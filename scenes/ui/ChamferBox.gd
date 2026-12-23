@@ -4,9 +4,8 @@ extends StyleBox
 ## The battle HUD's frames from the owner's mock-up (2026-12-21): a box with cut corners, an ink outline, a bevelled iron rim
 ## (lit along the top and left, dark along the bottom and right), a face with a vertical gradient and faint stone grain, an
 ## engraved inner line, and optionally an outer glow (the basic attack's ember edge) or an inner glow along the rim. "panel"
-## adds corner brackets and a notch at the top; shape "fill" is the lit part of a bar.
+## adds corner brackets and a notch at the top. (The progress bars are StoneBar.)
 
-@export var shape: String = "oct"
 @export var cut: float = 10.0
 @export var fill_top: Color = Color("2b2926")
 @export var fill_bottom: Color = Color("1a1918")
@@ -23,9 +22,7 @@ extends StyleBox
 @export var ornate: bool = false
 ## Corner studs (the Home hub's riveted frames): a small lit square inside each corner; alpha 0 leaves them out.
 @export var studs: Color = Color(0, 0, 0, 0)
-## A "fill" box is drawn this far inside its rect, so the bar's rim stays visible over the lit part.
-@export var inset: float = 0.0
-## The stone kit's patch this box is drawn with (StoneSkin: "button", "slot", "card", "panel", "bar"); "" draws the old chamfered frame.
+## The stone kit's patch this box is drawn with (StoneSkin: "button", "slot", "card", "panel"); "" draws the old chamfered frame.
 ## The face takes fill_top / fill_bottom; `ring` is a line in `rim` along the face (an item's rank, a picked card).
 @export var skin: String = ""
 @export var light: float = 1.0
@@ -39,9 +36,7 @@ func _draw(ci: RID, rect: Rect2) -> void:
 	if not skin.is_empty():
 		_draw_stone(ci, r)
 		return
-	match shape:
-		"fill": _draw_fill(ci, r.grow(-inset))
-		_: _draw_oct(ci, r)
+	_draw_oct(ci, r)
 
 
 func _draw_stone(ci: RID, r: Rect2) -> void:
@@ -124,22 +119,6 @@ func _ornaments(tb: TriBatch, r: Rect2, c: float) -> void:
 	var top := Vector2(r.position.x + r.size.x * 0.5, r.position.y + 1.0)
 	tb.poly(diamond(top, 12.0, 7.0), PackedColorArray([outline]))
 	tb.poly(diamond(top, 8.0, 4.5), PackedColorArray([rim_light]))
-
-
-## The lit part of a bar: a gradient with a bright top line and a dark bottom line, its ends slightly cut.
-func _draw_fill(ci: RID, r: Rect2) -> void:
-	if r.size.x < 1.0 or r.size.y < 2.0:
-		return
-	var tb := TriBatch.new()
-	var c: float = minf(cut, r.size.x * 0.5)
-	var pts: PackedVector2Array = oct(r, c)
-	var cols := PackedColorArray()
-	for p: Vector2 in pts:
-		cols.append(fill_top.lerp(fill_bottom, clampf((p.y - r.position.y) / r.size.y, 0.0, 1.0)))
-	tb.poly(pts, cols)
-	tb.rect(Rect2(r.position + Vector2(c, 1.0), Vector2(maxf(0.0, r.size.x - c * 2.0), 2.0)), Color(fill_top.lightened(0.35), 0.55))
-	tb.rect(Rect2(Vector2(r.position.x + c, r.end.y - 3.0), Vector2(maxf(0.0, r.size.x - c * 2.0), 2.0)), Color(fill_bottom.darkened(0.4), 0.6))
-	tb.flush(ci)
 
 
 static func oct(r: Rect2, c: float) -> PackedVector2Array:

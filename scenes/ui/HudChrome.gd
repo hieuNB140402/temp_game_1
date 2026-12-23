@@ -1,11 +1,10 @@
 class_name HudChrome
 extends RefCounted
 ## The battle HUD's kit from the owner's mock-up (2026-12-21): ChamferBox variants (chips, the top band's chips, the bottom panel,
-## HP bars, AP crystals), the coloured DODGE / PARRY face, the gold AP diamond of a cost chip, a divider rule, and a status icon with
+## AP crystals), the coloured DODGE / PARRY face, the gold AP diamond of a cost chip, a divider rule, and a status icon with
 ## its count in the corner (the enemy's shield layers, Nghiệp Hỏa stacks). The button families ("btn" skill buttons = secondary,
 ## "primary" the basic attack, "danger" EXECUTE, each with _hover, _press and _disabled) are ButtonKit's faces now.
 
-const BAR_INSET: float = 6.0
 const BUTTON_FAMILIES: Array[String] = ["btn", "primary", "danger"]
 
 
@@ -28,11 +27,6 @@ static func make(kind: String) -> ChamferBox:
 			b.skin = "card"; b.fill_top = Color("2b2f33"); b.fill_bottom = Color("1b1e21")
 			b.grain = 0.22; b.ornate = true; b.inner = Color(0.85, 0.7, 0.5, 0.07)
 			_margins(b, 0.0, 0.0)
-		"bar_hero", "bar_enemy", "bar_break":
-			var deep: Color = {"bar_hero": Color("0f1a14"), "bar_enemy": Color("1d0c0f"), "bar_break": Color("0c1218")}[kind]
-			_tone(b, 6.0, deep.lightened(0.04), deep, Color("4a453e"), Color("7a7368"), Color("151412"), 3.0)
-			b.inner = Color(0, 0, 0, 0)
-			if kind != "bar_break": b.skin = "bar"
 	return b
 
 
@@ -42,12 +36,6 @@ static func accent(bg: Color, col: Color, glow_a: float) -> ChamferBox:
 	_tone(b, 16.0, bg.lightened(0.1), bg.darkened(0.25), col.darkened(0.25), col.lightened(0.2), col.darkened(0.65), 5.0)
 	b.skin = "button"; b.fill_top = bg.lerp(col, 0.32); b.fill_bottom = bg.lerp(col, 0.13)
 	b.grain = 0.3; b.glow = Color(col, glow_a); b.glow_px = 10.0 if glow_a > 0.0 else 0.0; b.face_glow = Color(col, glow_a * 0.5)
-	return b
-
-
-static func bar_fill(top: Color, bottom: Color) -> ChamferBox:
-	var b := ChamferBox.new()
-	b.shape = "fill"; b.cut = 3.0; b.inset = BAR_INSET; b.fill_top = top; b.fill_bottom = bottom
 	return b
 
 

@@ -3,7 +3,7 @@ extends RefCounted
 ## The stone interface kit (the owner's seven pieces, 2026-12-23): draws one patch of assets/sprites/ui/stone_kit.png at any size. The
 ## corners keep their shape and the marked columns and rows repeat, whole art pixels at a time, so nothing is ever stretched or
 ## smeared. A patch with a face layer takes a colour (a button's role, an item's rank). Everything is one draw call.
-## art_src/ui_stone/make_stone.py cuts the sheet and prints PATCH.
+## art_src/ui_stone/make_stone.py cuts the sheet and prints PATCH; make_bar.py adds the progress bars.
 
 const SHEET: String = "res://assets/sprites/ui/stone_kit.png"
 const PX: float = 2.0                          # one art pixel, in layout units
@@ -17,7 +17,10 @@ const PATCH: Dictionary = {
 	"slot": [Rect2i(0, 282, 120, 118), [[29, 48], [72, 91]], [[29, 48], [71, 90]], Vector4(0, 0, 0, 0), 122],
 	"card": [Rect2i(0, 402, 100, 100), [[16, 84]], [[16, 84]], Vector4(0, 0, 0, 0), 102],
 	"frame": [Rect2i(0, 504, 100, 100), [[16, 84]], [[16, 84]], Vector4(0, 0, 0, 0), 102],
-	"bar": [Rect2i(0, 606, 128, 20), [[20, 32], [41, 54], [75, 88], [97, 108]], [[9, 10]], Vector4(14, 2, 14, 2), 0],
+	"bar": [Rect2i(0, 606, 76, 17), [[8, 24], [52, 68]], [[8, 9]], Vector4(1, 2, 1, 2), 0],   # the progress bars (StoneBar, make_bar.py)
+	"bar_r": [Rect2i(78, 606, 76, 17), [[8, 24], [52, 68]], [[8, 9]], Vector4(1, 2, 1, 2), 0],
+	"thin": [Rect2i(156, 606, 60, 9), [[4, 20], [40, 56]], [[4, 5]], Vector4(1, 1, 1, 1), 0],
+	"thin_r": [Rect2i(218, 606, 60, 9), [[4, 20], [40, 56]], [[4, 5]], Vector4(1, 1, 1, 1), 0],
 }
 
 static var _tex: Texture2D = null
@@ -28,7 +31,7 @@ static var _tex: Texture2D = null
 static func draw(ci: RID, kind: String, r: Rect2, top: Color = Color(0, 0, 0, 0), bottom: Color = Color(0, 0, 0, 0), light: float = 1.0, px: float = PX, ring: Color = Color(0, 0, 0, 0)) -> void:
 	if r.size.x < 4.0 or r.size.y < 4.0:
 		return
-	if _tex == null: _tex = load(SHEET) as Texture2D
+	sheet()
 	var p: Array = PATCH[kind]
 	var src: Rect2i = p[0]
 	var o: Vector4 = p[3]
@@ -50,7 +53,7 @@ static func draw(ci: RID, kind: String, r: Rect2, top: Color = Color(0, 0, 0, 0)
 		layers.append([float(p[4]), Color(top.r / NEUTRAL, top.g / NEUTRAL, top.b / NEUTRAL, top.a), Color(bottom.r / NEUTRAL, bottom.g / NEUTRAL, bottom.b / NEUTRAL, bottom.a)])
 	if int(p[4]) > 0 and ring.a > 0.0:
 		layers.append([float(p[4]) * 2.0, ring, ring])
-	var sheet: Vector2 = _tex.get_size()
+	var dims: Vector2 = _tex.get_size()
 	for l: Array in layers:
 		var from := Vector2(src.position) + Vector2(float(l[0]), 0.0)
 		for y: Vector4 in ys:
@@ -60,11 +63,16 @@ static func draw(ci: RID, kind: String, r: Rect2, top: Color = Color(0, 0, 0, 0)
 				var b: int = pts.size()
 				pts.append(out.position + Vector2(x.x, y.x)); pts.append(out.position + Vector2(x.y, y.x))
 				pts.append(out.position + Vector2(x.y, y.y)); pts.append(out.position + Vector2(x.x, y.y))
-				uvs.append((from + Vector2(x.z, y.z)) / sheet); uvs.append((from + Vector2(x.w, y.z)) / sheet)
-				uvs.append((from + Vector2(x.w, y.w)) / sheet); uvs.append((from + Vector2(x.z, y.w)) / sheet)
+				uvs.append((from + Vector2(x.z, y.z)) / dims); uvs.append((from + Vector2(x.w, y.z)) / dims)
+				uvs.append((from + Vector2(x.w, y.w)) / dims); uvs.append((from + Vector2(x.z, y.w)) / dims)
 				cols.append(ca); cols.append(ca); cols.append(cb); cols.append(cb)
 				for i: int in [0, 1, 2, 0, 2, 3]: idx.append(b + i)
 	RenderingServer.canvas_item_add_triangle_array(ci, idx, pts, cols, uvs, PackedInt32Array(), PackedFloat32Array(), _tex.get_rid())
+
+
+static func sheet() -> Texture2D:
+	if _tex == null: _tex = load(SHEET) as Texture2D
+	return _tex
 
 
 static func _grow(spans: Array) -> float:

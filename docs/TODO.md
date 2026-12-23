@@ -7,6 +7,9 @@ Cập nhật: 2026-12-23. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đ�
 - [ ] Xem trên Pixel 3: tab mới, trang quái và nhân vật, một lượt Luyện tập có bật CHẬM.
 - [ ] Đo số lần Hoàn hảo mỗi trận của người chơi thật (mốc Thành tựu đang dựa trên số ước đoán).
 
+**Shop và thanh tiến trình (Task 20.31 và 20.32, 2026-12-23): đã duyệt, đã vào game.** Việc còn lại:
+- [ ] Trên điện thoại: nút ba chấm, mở 10 lần, thanh máu mới và số máu có dễ đọc không, FPS trong trận.
+
 **Hero Valeria Veyr (Task 20.26, 2026-12-23): đã duyệt, đã vào game.** Việc còn lại:
 - [ ] Chạy thử trên Pixel 3: khung hình và bộ nhớ khi tung tuyệt kỹ, độ khựng lúc Hắc Hóa.
 - [ ] Nghe lại tiếng chém và tiếng nổ trên loa điện thoại.

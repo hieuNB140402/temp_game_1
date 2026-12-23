@@ -118,6 +118,18 @@ func g_shop() -> void:
 	var tab: ShopLootboxTab = await _shop(home)
 	await _scroll_shop(tab, "top")
 	snap(14, "shop_top")
+	tab.call("_show_rates", "box_golden")
+	await _wait(12)
+	snap(45, "shop_rates")
+	home.find_child("ChestRatesDialog", true, false).queue_free()
+	sm.data["currencies"]["goldenKeys"] = 12
+	sm.data["pityCounters"]["box_golden"] = 45
+	tab.call("_open_ten", "box_golden", "PRIMARY")
+	await _wait(40)
+	snap(46, "shop_ten")
+	home.find_child("ChestTenDialog", true, false).queue_free()
+	await _wait(12)
+	snap(47, "shop_after_ten")
 	await _scroll_shop(tab, "middle")
 	snap(15, "shop_middle")
 	await _scroll_shop(tab, "bottom")

@@ -1,11 +1,14 @@
 class_name ShopChestCard
 extends PanelContainer
-## One chest of the Shop: its picture, name, the odds per gear rank as text, the pity bar (only a chest with a pityConfig), and the ways to
+## One chest of the Shop: its picture, name, a small "more" button (the odds per gear rank in a dialog, ChestRatesDialog), the pity bar (only a chest with a pityConfig), and the ways to
 ## open it: with its key (the button reads held/cost, as the top bar has no keys chip), with the currency (the chest's fallbackCost),
 ## and, on a chest with a daily ad limit, a FREE ad button that shows its cooldown. A chest paid with the special key (goldenKeys) is
-## the S chest: a violet card, violet buttons, a violet picture. `open_requested(box_id, mode)` carries "PRIMARY", "FALLBACK" or "AD".
+## the S chest: a violet card, violet buttons, a violet picture. `open_requested(box_id, mode)` carries "PRIMARY", "FALLBACK" or "AD";
+## the second row opens ten at once (`ten_requested`, ChestTen) with ten keys or the currency.
 
 signal open_requested(box_id: String, mode: String)
+signal ten_requested(box_id: String, mode: String)
+signal rates_requested(box_id: String)
 
 const CHEST_ICONS: Dictionary = {"box_standard": "chest", "box_golden": "chest_gold"}
 
@@ -18,6 +21,7 @@ var _pity_lbl: Label
 var _key_btn: ShopButton
 var _cur_btn: ShopButton
 var _ad_btn: ShopButton
+var _ten: Dictionary = {}   # payment mode -> ShopButton
 
 
 ## `box` is one entry of lootboxes.json.
@@ -41,12 +45,11 @@ func build(box: Dictionary) -> ShopChestCard:
 	title.name = "ChestName"
 	title.text = Loc.up(str(box.get("name", box_id)))
 	UiKit.style_label(title, 44, ShopStyle.VIOLET_LIGHT if special else Color(0.9, 0.92, 0.97), 8)
-	vb.add_child(title)
-	var odds := Label.new()
-	odds.name = "Odds"
-	odds.text = odds_text(box.get("dropWeights", {}) as Dictionary)
-	UiKit.style_label(odds, 24, UiTokens.TEXT_MUTED, 4)
-	vb.add_child(odds)
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var head := HBoxContainer.new()
+	head.add_child(title)
+	head.add_child(_more_button())
+	vb.add_child(head)
 	var pity_cfg: Dictionary = box.get("pityConfig", {}) as Dictionary
 	if int(pity_cfg.get("maxPulls", 0)) > 0:
 		var row := HBoxContainer.new()
@@ -79,7 +82,55 @@ func build(box: Dictionary) -> ShopChestCard:
 		UiLive.shine(_ad_btn, 0.8)
 		buttons.add_child(_ad_btn)
 	vb.add_child(buttons)
+	var tens := HBoxContainer.new()
+	tens.name = "TenRow"
+	tens.add_theme_constant_override("separation", 14)
+	for mode: String in ["PRIMARY", "FALLBACK"]:
+		var c: Dictionary = ChestTen.cost(box, mode)
+		if c.is_empty(): continue
+		var b: ShopButton = ShopButton.new().setup("", "", "", "violet" if special and mode == "PRIMARY" else "slate")
+		b.name = "Ten_%s" % str(c["currency"])
+		b.set_currency_icon(str(c["currency"]))
+		b.caption.text = Loc.t("OPEN ×%d") % ChestTen.COUNT
+		b.caption.visible = true
+		b.pressed.connect(func() -> void: ten_requested.emit(box_id, mode))
+		tens.add_child(b)
+		_ten[mode] = b
+	vb.add_child(tens)
 	return self
+
+
+## The "more" button (the odds and the gear behind it): a small tile with three dots, in a touch area of the full size that reaches
+## over the card's top margin.
+func _more_button() -> Control:
+	var holder := Control.new()
+	holder.custom_minimum_size = Vector2(UiTokens.TOUCH, 60.0)
+	var b := Button.new()
+	b.name = "RatesBtn"
+	b.focus_mode = Control.FOCUS_NONE
+	b.size = Vector2(UiTokens.TOUCH, UiTokens.TOUCH)
+	b.position.y = holder.custom_minimum_size.y + 4.0 - UiTokens.TOUCH
+	ShopStyle.states(b, "slate")
+	for state: String in ["normal", "hover", "pressed", "hover_pressed"]:
+		var tile := MoreTile.new()
+		tile.face = b.get_theme_stylebox(state)
+		b.add_theme_stylebox_override(state, tile)
+	b.pressed.connect(func() -> void: rates_requested.emit(box_id))
+	holder.add_child(b)
+	return holder
+
+
+class MoreTile extends StyleBox:
+	const SIDE: float = 48.0
+	var face: StyleBox
+
+	func _draw(ci: RID, rect: Rect2) -> void:
+		var at := Rect2(rect.end.x - SIDE, rect.end.y - SIDE - 10.0, SIDE, SIDE)
+		face.draw(ci, at)
+		for i: int in [-1, 0, 1]:
+			var dot := Rect2(at.get_center() + Vector2(9.0 * i - 3.0, -3.0), Vector2(6.0, 6.0))
+			RenderingServer.canvas_item_add_rect(ci, dot.grow(1.0), UiTokens.INK)
+			RenderingServer.canvas_item_add_rect(ci, dot, UiKit.CREAM)
 
 
 func _picture() -> Control:
@@ -109,6 +160,11 @@ func refresh(online: bool) -> void:
 	var have_cur: int = int(sm.call("get_currency", str(fb.get("currency", ""))))
 	_cur_btn.label.text = UiKit.fmt_int(int(fb.get("amount", 0)))
 	_cur_btn.disabled = have_cur < int(fb.get("amount", 0))
+	for mode: String in _ten:
+		var c: Dictionary = ChestTen.cost(_box, mode)
+		var b: ShopButton = _ten[mode] as ShopButton
+		b.label.text = "%d/%d" % [have_key, int(c["amount"])] if mode == "PRIMARY" else UiKit.fmt_int(int(c["amount"]))
+		b.disabled = not ChestTen.can_pay(_box, mode)
 	if _pity_bar != null:
 		var pity: int = int(_im().call("get_pity_count", box_id))
 		var cfg: Dictionary = _box.get("pityConfig", {}) as Dictionary
@@ -136,16 +192,6 @@ func _refresh_ad(online: bool) -> void:
 ## True while the free ad waits on a cooldown (the page then ticks the countdown each second).
 func counting_down() -> bool:
 	return _ad_btn != null and ShopAds.free_ad_ready_in(box_id) > 0
-
-
-## "SSS 3%  SS 5%  S 8%  SR 54%  R 30%": a chest's odds per gear rank, best first (the odds are shown to the player).
-static func odds_text(weights: Dictionary) -> String:
-	var parts: Array[String] = []
-	for i: int in range(RankStyle.GEAR_ORDER.size() - 1, -1, -1):
-		var r: String = RankStyle.GEAR_ORDER[i]
-		if float(weights.get(r, 0.0)) > 0.0:
-			parts.append("%s %s%%" % [r, String.num(float(weights[r]), 1).trim_suffix(".0")])
-	return "   ".join(parts)
 
 
 func _sm() -> Node:

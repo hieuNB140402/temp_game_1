@@ -50,8 +50,9 @@ func _init() -> void:
 	vb.add_child(result_lbl)
 
 
-## What an opening gave: `res` is InventoryManager.open_lootbox's answer, `box_name` the chest that was opened.
-func show_result(res: Dictionary, box_name: String = "") -> void:
+## What an opening gave: `res` is InventoryManager.open_lootbox's answer, `box_name` the chest that was opened;
+## `of_count` above 1 says it is the best of that many.
+func show_result(res: Dictionary, box_name: String = "", of_count: int = 1) -> void:
 	if not bool(res.get("opened", false)):
 		show_message("Not enough keys or currency to open this chest." if str(res.get("reason", "")) == "PAYMENT_FAILED" else "The chest stays sealed. Try again.")
 		return
@@ -60,7 +61,7 @@ func show_result(res: Dictionary, box_name: String = "") -> void:
 	var rank: String = str(res["rank"])
 	result_lbl.text = "%s  %s%s" % [rank, Loc.t(str(tmpl.get("name", ""))), ("  " + Loc.t("PITY!")) if bool(res.get("wasPity", false)) else ""]
 	result_lbl.add_theme_color_override("font_color", RankStyle.gear_color(rank).lightened(0.2))
-	from_lbl.text = Loc.t("FROM THE %s") % Loc.up(box_name)
+	from_lbl.text = (Loc.t("BEST OF %d FROM THE %s") % [of_count, Loc.up(box_name)]) if of_count > 1 else (Loc.t("FROM THE %s") % Loc.up(box_name))
 	from_lbl.visible = not box_name.is_empty()
 	_hint_icon.visible = false
 	_cell.visible = true

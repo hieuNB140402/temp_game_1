@@ -31,7 +31,7 @@ class BarFx extends Control:
 	func _fit() -> void:
 		position = Vector2.ZERO
 		size = bar.size
-		var fs: ChamferBox = bar.get_theme_stylebox("fill") as ChamferBox
+		var fs: StoneBar = bar.get_theme_stylebox("fill") as StoneBar
 		inset = fs.inset if fs != null else 2.0
 
 	func _process(_delta: float) -> void:

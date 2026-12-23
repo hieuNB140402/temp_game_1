@@ -202,7 +202,14 @@ func open_lootbox(box_id: String, payment_mode: String = "PRIMARY", now_ts: int 
 		return {"opened": false, "reason": "UNKNOWN_BOX"}
 	if not _pay_lootbox_cost(box, payment_mode, now_ts):
 		return {"opened": false, "reason": "PAYMENT_FAILED"}
+	var res: Dictionary = pull_chest(box, roll_unit)
+	SaveManager.save_game(now_ts)
+	return res
 
+
+## One pull of a chest that is already paid for: the pity count, the rank and the new item. The caller saves (ChestTen pulls ten).
+func pull_chest(box: Dictionary, roll_unit: float = -1.0) -> Dictionary:
+	var box_id: String = str(box["id"])
 	var pity_map: Dictionary = SaveManager.data.get("pityCounters", {})
 	var pity_cfg: Dictionary = box.get("pityConfig", {})
 	var guaranteed: String = str(pity_cfg.get("guaranteedRank", ""))
@@ -215,7 +222,6 @@ func open_lootbox(box_id: String, payment_mode: String = "PRIMARY", now_ts: int 
 		SaveManager.data["pityCounters"] = pity_map
 
 	var new_item: Dictionary = add_equipment_instance(_pick_template_for_rank(rolled), 1, false)
-	SaveManager.save_game(now_ts)
 	return {"opened": true, "item": new_item, "rank": rolled, "pityAfter": int(pity_map.get(box_id, 0)), "wasPity": was_pity}
 
 

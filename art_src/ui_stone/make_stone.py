@@ -1,11 +1,11 @@
 """Cuts the owner's stone pieces (source/ui_N.png) into the patches the game stretches, on one sheet.
    python -I make_stone.py <source dir> <out png>
 Each patch is drawn at one art pixel per texel. A patch with a face has a second layer right of it: the face alone in grey, neutral
-at 0.62, which StoneSkin multiplies with the role or rank colour. The table printed at the end goes into scenes/ui/StoneSkin.gd."""
+at 0.62, which StoneSkin multiplies with the role or rank colour. Run make_bar.py after it: the progress bars go below these. The table printed at the end goes into scenes/ui/StoneSkin.gd."""
 import sys
 import numpy as np
 from PIL import Image
-S = {n: np.array(Image.open('%s/ui_%d.png' % (sys.argv[1], n)).convert('RGBA')) for n in (1, 2, 3, 4, 7, 8)}
+S = {n: np.array(Image.open('%s/ui_%d.png' % (sys.argv[1], n)).convert('RGBA')) for n in (1, 2, 3, 4, 7)}
 INK = (14, 12, 14, 255)
 
 def octo(h, w, box, cut):
@@ -70,11 +70,6 @@ def card(dark):
     lit = np.zeros_like(m); lit[8, 9:W - 9] = True; a[lit] = (74, 76, 78, 255)
     return a, m & ~ring
 
-def bar():
-    a = S[8][3:23].copy(); h, w = a.shape[:2]                          # the tips of the ornaments go: it has to sit close to its neighbours
-    a[5:14, 17:112] = (23, 20, 27, 255); a[5, 17:112] = (10, 9, 12, 255)
-    return a, None
-
 def hollow():
     a, m = card(0); a = a.copy(); a[m] = 0; return a, m
 
@@ -86,7 +81,6 @@ P = [  # name, art + mask, growing columns, growing rows, what lies outside the 
     ('slot', slot(), [(29, 48), (72, 91)], [(29, 48), (71, 90)], (0, 0, 0, 0)),
     ('card', card(0), [(16, 84)], [(16, 84)], (0, 0, 0, 0)),
     ('frame', hollow(), [(16, 84)], [(16, 84)], (0, 0, 0, 0)),
-    ('bar', bar(), [(20, 32), (41, 54), (75, 88), (97, 108)], [(9, 10)], (14, 2, 14, 2)),
 ]
 W = 380; y = 0; x = 0; row = 0; place = {}
 for n, (a, m), *_ in P:

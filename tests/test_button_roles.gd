@@ -166,6 +166,17 @@ func t_shop() -> void:
 	a.chk("Shop: the A chest key OPEN is primary, paying with Gold (the fallback) secondary", Audit.role_of(key_btn) == "primary" and Audit.role_of(cur_btn) == "secondary")
 	a.chk("Shop: the S chest buttons are special (violet) and its fallback secondary", Audit.role_of(tab.find_child("Pay_goldenKeys", true, false) as Button) == "special" and Audit.role_of(tab.find_child("Pay_gems", true, false) as Button) == "secondary")
 	a.chk("Shop: the chest FREE ad is reward", Audit.role_of(tab.find_child("ChestAdBtn", true, false) as Button) == "reward")
+	tab.call("_show_rates", "box_golden")
+	await a.wait(4)
+	var rates: Node = home.find_child("ChestRatesDialog", true, false)
+	a.screen("Shop drop rates", rates)
+	rates.free()
+	a.sm.data["currencies"]["goldenKeys"] = 10
+	tab.call("_open_ten", "box_golden", "PRIMARY")
+	await a.wait(4)
+	var ten: Node = home.find_child("ChestTenDialog", true, false)
+	a.screen("Shop ten openings", ten)
+	ten.free()
 	var buy: Button = tab.find_child("BuyBtn_hero_hellfire_samurai", true, false) as Button
 	a.chk("Shop: BUY is primary", buy != null and Audit.role_of(buy) == "primary")
 	a.chk("Shop: every weekly tier button is reward (locked or open)", tab.find_children("WeeklyBtn_*", "Button", true, false).filter(func(b: Node) -> bool: return Audit.role_of(b as Button) != "reward").is_empty())

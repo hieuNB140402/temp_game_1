@@ -12,7 +12,7 @@ class LowHp extends Node:
 	var hero: bool = true
 	var t: float = 0.0
 	var _tone: int = -1
-	var _fills: Array[ChamferBox] = [HudChrome.bar_fill(UiTokens.JADE_LIGHT, UiTokens.JADE), HudChrome.bar_fill(UiTokens.GOLD_LIGHT, UiTokens.GOLD_DARK), HudChrome.bar_fill(UiTokens.BLOOD_LIGHT, UiTokens.BLOOD)]
+	var _fills: Array[StoneBar] = [StoneBar.fill(UiTokens.JADE_LIGHT, UiTokens.JADE, 6.0), StoneBar.fill(UiTokens.GOLD_LIGHT, UiTokens.GOLD_DARK, 6.0), StoneBar.fill(UiTokens.BLOOD_LIGHT, UiTokens.BLOOD, 6.0)]
 
 	func _process(delta: float) -> void:
 		if bar == null or card == null or bar.max_value <= 0.0:

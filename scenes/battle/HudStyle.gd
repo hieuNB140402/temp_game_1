@@ -15,7 +15,7 @@ static func apply(hud: Node) -> void:
 	var enemy_card: PanelContainer = hud.get("enemy_card")
 	for card: PanelContainer in [hero_card, enemy_card]:
 		card.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
-		(card.get_node("VBox") as VBoxContainer).add_theme_constant_override("separation", 8)
+		(card.get_node("VBox") as VBoxContainer).add_theme_constant_override("separation", 12)
 	var hn: Label = hud.get("hero_name_lbl") as Label
 	var en: Label = hud.get("enemy_name_lbl") as Label
 	UiTokens.style(hn, "heading", UiTokens.GOLD_LIGHT)
@@ -27,9 +27,9 @@ static func apply(hud: Node) -> void:
 	en.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	en.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	UiTokens.style(hud.get("wave_lbl") as Label, "caption", UiTokens.TEXT_MUTED)
-	_bar(hud.get("hero_hp_bar") as ProgressBar, hud.get("hero_hp_lbl") as Label, HP_H, "bar_hero", UiTokens.JADE_LIGHT, UiTokens.JADE)
-	_bar(hud.get("enemy_hp_bar") as ProgressBar, hud.get("enemy_hp_lbl") as Label, HP_H, "bar_enemy", UiTokens.BLOOD_LIGHT, UiTokens.BLOOD)
-	_bar(hud.get("enemy_break_bar") as ProgressBar, null, BREAK_H, "bar_break", UiTokens.ICE_LIGHT, UiTokens.ICE)
+	_bar(hud.get("hero_hp_bar") as ProgressBar, hud.get("hero_hp_lbl") as Label, HP_H, 6.0, false, UiTokens.JADE_LIGHT, UiTokens.JADE)
+	_bar(hud.get("enemy_hp_bar") as ProgressBar, hud.get("enemy_hp_lbl") as Label, HP_H, 6.0, true, UiTokens.BLOOD_LIGHT, UiTokens.BLOOD)
+	_bar(hud.get("enemy_break_bar") as ProgressBar, null, BREAK_H, 2.0, true, UiTokens.ICE_LIGHT, UiTokens.ICE)
 	_rows(hud)
 	for side: Array in [[hud.get("hero_hp_bar"), hero_card], [hud.get("enemy_hp_bar"), enemy_card]]:
 		var lh := HudLive.LowHp.new()
@@ -125,18 +125,14 @@ static func _ap_row(hud: Node) -> void:
 		row.add_child(sh)
 
 
-## A long bevelled bar; its number (when given) moves onto the bar, centred, in pixel digits.
-static func _bar(bar: ProgressBar, num: Label, h: float, back: String, top: Color, bottom: Color) -> void:
+## A long framed bar (StoneBar), its fill `inset` inside it; its number (when given) moves onto the bar, centred, in pixel digits.
+static func _bar(bar: ProgressBar, num: Label, h: float, inset: float, mirror: bool, top: Color, bottom: Color) -> void:
 	bar.custom_minimum_size.y = h
-	bar.add_theme_stylebox_override("background", HudChrome.make(back))
-	var fill: ChamferBox = HudChrome.bar_fill(top, bottom)
-	if h < 20.0:
-		fill.inset = 3.0
-	bar.add_theme_stylebox_override("fill", fill)
+	StoneBar.dress(bar, top, bottom, inset, mirror)
 	for c: Node in bar.get_children():
 		if c.has_method("reset"):
 			c.set("ticks", 0)
-			c.set("inset", fill.inset)
+			c.set("inset", inset)
 	if num != null and num.get_parent() != bar:
 		num.reparent(bar)
 		num.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
