@@ -1,133 +1,100 @@
-"""Vaelor's state clips: hurt, the stagger set (stagger > stunned loop, hurt_stunned, recover) and defeated. Same language as
-vaelor_anims.py; modelled on Veyrath's approved states (art_src/enemy_veyrath/rig/tools/veyrath_anims.py), following the owner's GIFs
-(02_hit_hurt: he is knocked back to the right, the sword flung up, iron flakes and sparks; 03_stun: hunched, head hanging, the sword
-planted point-down in front of him, soul wisps circling the horns).
+"""Vaelor's state clips, reworked 2026-12-23 (specs solved per frame by vaelor_solve.py): hurt, the stagger set and defeated.
+FX params: eyes, chips (armour splinters off the chest), dust (his knee on the stones), wisps (soul flames circling the horns), crack (the point of the
+greatsword splits the floor), smoke, fade."""
+import math
 
-Directions: he faces left, +rot = clockwise. torso / head +rot lean back (away from the hero), -rot forward. The sword arm hangs down-left:
-+rot swings it forward and up. The cape hangs down-right from his back: -rot flares it out to the right, +rot draws it in.
-FX params: eyes, gore (iron flakes and sparks off the chest, EnemyRigBursts), wisps (the stun wisps loop, EnemyRigFx "loops"), smoke, fade.
-"""
+import vaelor_solve as vs
+from vaelor_solve import clip, pulse
 
-import vaelor_pose as vp
-from vaelor_anims import _add, _planted, _w
-from vaelor_moves import _keep_up, _tip_down
-
-HURT_SEC = 0.45
-STUNNED_SEC = 2.4
-DEATH_SEC = 2.8
+HURT_SEC, STUNNED_SEC, DEATH_SEC = 0.6, 2.4, 3.0
+# on one knee, hanging on the greatsword stuck upright in front of him
+STAB = (188.0, 602.0)
+KNEEL = {"pel": (10, 82, 2), "tor": -10, "head": -13, "tip": STAB, "bw": -55, "fa": (10, 16, 10), "cape": 12, "loin": -8, "lf": (-22, 0, 0), "rf": (34, 22, -70), "rb": 1.0}
 
 
-def hurt(rig: vp.Rig, warn: list) -> dict:
-    """Hit from the left: thrown back from the waist, the head jerks, the sword flies up, the free claw comes up to the chest,
-    the cape flares; the feet stay planted. The battle cuts to idle about 0.2 s in, so the peak is early."""
-    peak = {"pelvis": (9, 3, 4), "torso": (0, 0, 8), "head": (0, 0, 11),
-            "arm_back_upper": (0, 0, 22), "arm_back_forearm": (0, 0, 10), "sword": (0, 0, 14),
-            "arm_front_upper": (0, 0, 18), "arm_front_forearm": (0, 0, 28), "hand_front": (0, 0, 10),
-            "cape": (0, 0, -10), "loincloth": (0, 0, 10)}
-    back = {"pelvis": (4, 1, 2), "torso": (0, 0, 3), "head": (0, 0, 3),
-            "arm_back_upper": (0, 0, 8), "arm_back_forearm": (0, 0, 3), "sword": (0, 0, 5),
-            "arm_front_upper": (0, 0, 7), "arm_front_forearm": (0, 0, 10), "hand_front": (0, 0, 4),
-            "cape": (0, 0, 4), "loincloth": (0, 0, -4)}
-    keys = [(0.0, {}, "s"), (0.07, _keep_up(rig, _planted(rig, peak, warn), warn), "o"), (0.2, _planted(rig, back, warn), "s"), (HURT_SEC, {}, "s")]
-    fx = {"gore": [[0.0, 0.0, "s"], [0.02, 1.0, "l"], [0.12, 0.0, "l"], [HURT_SEC, 0.0, "l"]],
-          "eyes": [[0.0, 0.4, "s"], [0.07, 1.0, "o"], [HURT_SEC, 0.4, "s"]]}
-    return {"duration": HURT_SEC, "loop": False, "tracks": vp.tracks(keys, list(rig.parts)), "fx": fx}
+def hurt(rig) -> dict:
+    """The blow lands on the breastplate: he is driven back half a step, the greatsword jerks up; he catches himself and squares up again, growling."""
+    hit = {"pel": (22, 6, 6), "tor": 11, "head": 15, "hand": (26, -26), "bw": 26, "fa": (24, 34, 12), "cape": -16, "loin": 12, "lf": (14, -10, -8), "rf": (26, 0, 0), "pau": 5}
+    skid = {"pel": (26, 14, 3), "tor": 3, "head": 2, "hand": (26, -4), "bw": 6, "fa": (12, 14, 6), "cape": 5, "loin": -6, "lf": (20, 0, 0), "rf": (26, 0, 0)}
+    low = {"pel": (16, 16, -1), "tor": -8, "head": -7, "hand": (6, 6), "bw": -4, "fa": (4, 6, 14), "cape": 7, "loin": -4, "lf": (12, 0, 0), "rf": (16, 0, 0)}
+    keys = [(0.0, {}, "s"), (0.07, hit, "o"), (0.13, dict(hit, pel=(25, 8, 6)), "l"), (0.24, skid, "s"), (0.36, low, "s"), (HURT_SEC, {}, "s")]
+    return clip(rig, "hurt", keys, {"chips": pulse(HURT_SEC, (0.015, 0.08)), "eyes": [[0.0, 0.4, "s"], [0.07, 0.2, "o"], [0.34, 1.0, "s"], [HURT_SEC, 0.5, "s"]]})
 
 
-# Stunned: sunk on bent knees, hunched forward over the sword planted point-down in front, head hanging, the free arm limp, cape drooping
-STUNNED = {"pelvis": (6, 16, 3), "torso": (0, 0, -14), "head": (0, 0, -18),
-           "arm_back_upper": (0, 0, 85), "arm_back_forearm": (0, 0, -30), "sword": (0, 0, -90),   # the hilt at chest height, the blade upright
-           "arm_front_upper": (0, 0, 12), "arm_front_forearm": (0, 0, 10), "hand_front": (0, 0, 8),
-           "cape": (0, 0, 8), "loincloth": (0, 0, -6)}
+def stagger(rig) -> dict:
+    """His guard breaks: flung upright, a stumble back, the sword swings down and bites; the knee follows it to the floor."""
+    reel = {"pel": (24, 0, 9), "tor": 15, "head": 22, "hand": (34, -44), "bw": 48, "fa": (34, 44, 14), "cape": -22, "loin": 16, "lf": (10, -12, -10), "rf": (22, 0, 0), "pau": 8}
+    sway = {"pel": (32, 10, 4), "tor": 6, "head": 8, "hand": (30, -34), "bw": 22, "fa": (18, 20, 8), "cape": 6, "loin": -8, "lf": (24, 0, 0), "rf": (34, 0, 0)}
+    drop = {"pel": (18, 42, -3), "tor": -12, "head": -14, "tip": (STAB[0], STAB[1] - 6), "bw": -44, "fa": (8, 10, 6), "cape": -8, "loin": 6, "lf": (-4, 0, 0), "rf": (34, 6, -24), "rb": 1.0}
+    land = dict(KNEEL, pel=(8, 82, 1), tor=-15, head=-22, cape=4)
+    keys = [(0.0, {}, "s"), (0.09, reel, "o"), (0.2, dict(reel, pel=(28, 2, 9)), "l"), (0.4, sway, "s"), (0.54, drop, "i"), (0.64, land, "i"), (0.8, dict(KNEEL, pel=(10, 79, 2), tor=-8), "o"), (1.0, KNEEL, "s")]
+    fx = {"chips": pulse(1.0, (0.015, 0.08)), "crack": pulse(1.0, (0.55, 0.62)), "dust": pulse(1.0, (0.64, 0.7)), "wisps": pulse(1.0, (0.74, 1.0)),
+          "eyes": [[0.0, 0.4, "s"], [0.09, 1.0, "o"], [0.4, 0.6, "s"], [0.66, 0.0, "s"], [1.0, 0.0, "s"]]}
+    return clip(rig, "stagger", keys, fx, nxt="stunned")
 
 
-def _stunned(rig: vp.Rig, warn: list, extra: dict = None) -> dict:
-    return _tip_down(rig, _planted(rig, _add(STUNNED, extra or {}), warn), warn)
+def stunned(rig) -> dict:
+    """He hangs on the hilt: heavy breaths, the head rolling, the blade creaking a degree each way in the crack."""
+    def sway(t: float, s: dict) -> dict:
+        q = 2 * math.pi * t / STUNNED_SEC
+        s["pel"] = (10 + 3 * math.sin(q), 82 + 2.6 * math.sin(2 * q), 2)
+        s["tor"] = -10 + 1.8 * math.sin(2 * q + 0.4)
+        s["head"] = -13 + 6.5 * math.sin(q + 0.6)
+        s["bw"] = -55 + 1.3 * math.sin(q)
+        s["cape"] = 12 + 2.5 * math.sin(2 * q - 0.8)
+        s["fa"] = (10 + 2 * math.sin(q - 0.5), 16 + 3 * math.sin(q - 0.9), 10)
+        return s
+    fx = {"wisps": [[0.0, 1.0, "l"], [STUNNED_SEC, 1.0, "l"]], "eyes": [[0.0, 0.0, "s"], [1.2, 0.35, "s"], [STUNNED_SEC, 0.0, "s"]]}
+    return clip(rig, "stunned", [(0.0, KNEEL, "l"), (STUNNED_SEC, KNEEL, "l")], fx, loop=True, tweak=sway)
 
 
-def stagger(rig: vp.Rig, warn: list) -> dict:
-    """The Break gauge is full: knocked upright and back (a bigger hurt), a stumble forward, then he sinks onto his sword."""
-    reel = {"pelvis": (14, 2, 8), "torso": (0, 0, 13), "head": (0, 0, 18),
-            "arm_back_upper": (0, 0, 28), "arm_back_forearm": (0, 0, 14), "sword": (0, 0, 18),
-            "arm_front_upper": (0, 0, 22), "arm_front_forearm": (0, 0, 30), "hand_front": (0, 0, 12),
-            "cape": (0, 0, -14), "loincloth": (0, 0, 12)}
-    stumble = {"pelvis": (10, 9, -2), "torso": (0, 0, -7), "head": (0, 0, -9),
-               "arm_back_upper": (0, 0, 60), "arm_back_forearm": (0, 0, -16), "sword": (0, 0, -58),
-               "arm_front_upper": (0, 0, 8), "arm_front_forearm": (0, 0, 6), "hand_front": (0, 0, 4),
-               "cape": (0, 0, 6), "loincloth": (0, 0, -6)}
-    keys = [(0.0, {}, "s"), (0.1, _keep_up(rig, _planted(rig, reel, warn), warn), "o"),
-            (0.32, _keep_up(rig, _planted(rig, stumble, warn), warn), "s"),
-            (0.55, _stunned(rig, warn, {"pelvis": (0, 3, 0), "torso": (0, 0, -2), "head": (0, 0, -3)}), "o"),
-            (0.8, _stunned(rig, warn), "s")]
-    fx = {"eyes": [[0.0, 0.4, "s"], [0.1, 1.0, "o"], [0.8, 0.1, "s"]], "wisps": [[0.0, 0.0, "s"], [0.6, 0.0, "s"], [0.8, 1.0, "s"]]}
-    return {"duration": 0.8, "loop": False, "next": "stunned", "tracks": vp.tracks(keys, list(rig.parts)), "fx": fx}
+START = dict(KNEEL, tor=-10 + 1.8 * math.sin(0.4), head=-13 + 6.5 * math.sin(0.6))
 
 
-def stunned(rig: vp.Rig, warn: list) -> dict:
-    """Loop while staggered: the slump on the sword holds; the head lolls, the shoulders tremble, the cape stirs; wisps circle the horns."""
-    base = _stunned(rig, warn)
-    tracks = vp.tracks([(0.0, base, "l"), (STUNNED_SEC, base, "l")], list(rig.parts))
-    tracks += [_w("head", 0.0, rot=3.0), _w("torso", 0.05, dy=2.0, rot=1.0), _w("cape", 0.2, rot=2.5),
-               _w("arm_front_upper", 0.3, rot=1.5), _w("hand_front", 0.4, rot=2.0)]
-    fx = {"wisps": [[0.0, 1.0, "l"], [STUNNED_SEC, 1.0, "l"]], "eyes": [[0.0, 0.1, "s"], [1.2, 0.3, "s"], [STUNNED_SEC, 0.1, "s"]]}
-    return {"duration": STUNNED_SEC, "loop": True, "tracks": tracks, "fx": fx}
+def hurt_stunned(rig) -> dict:
+    jolt = dict(KNEEL, pel=(18, 74, 5), tor=2, head=8, bw=-51, fa=(20, 28, 12), cape=-6)
+    keys = [(0.0, START, "s"), (0.07, jolt, "o"), (0.14, dict(jolt, pel=(20, 76, 5)), "l"), (0.28, dict(KNEEL, pel=(8, 81, 1), tor=-13, head=-19), "s"), (0.42, START, "s")]
+    return clip(rig, "hurt_stunned", keys, {"chips": pulse(0.42, (0.015, 0.08)), "wisps": [[0.0, 1.0, "l"], [0.42, 1.0, "l"]], "eyes": [[0.0, 0.0, "s"], [0.07, 0.8, "o"], [0.42, 0.0, "s"]]}, nxt="stunned")
 
 
-def hurt_stunned(rig: vp.Rig, warn: list) -> dict:
-    """A hit while stunned (the +30% turn): a flinch inside the slump, then back to it (UnitActor plays stunned after)."""
-    base = _stunned(rig, warn)
-    flinch = _stunned(rig, warn, {"pelvis": (5, -2, 3), "torso": (0, 0, 6), "head": (0, 0, 10), "cape": (0, 0, -6)})
-    keys = [(0.0, base, "s"), (0.07, flinch, "o"), (0.4, base, "s")]
-    fx = {"gore": [[0.0, 0.0, "s"], [0.02, 1.0, "l"], [0.12, 0.0, "l"], [0.4, 0.0, "l"]], "wisps": [[0.0, 1.0, "l"], [0.4, 1.0, "l"]]}
-    return {"duration": 0.4, "loop": False, "next": "stunned", "tracks": vp.tracks(keys, list(rig.parts)), "fx": fx}
+def recover(rig) -> dict:
+    """The runes light again: he heaves himself up on the hilt, rips the blade out of the stone and levels it."""
+    brace = dict(KNEEL, pel=(2, 88, -3), tor=-17, head=-20, bw=-57, cape=16)
+    rise = {"pel": (6, 30, 0), "tor": -9, "head": -2, "tip": STAB, "bw": -48, "fa": (-6, 4, 6), "cape": -10, "loin": 8, "lf": (-22, 0, 0), "rf": (30, 6, -22), "rb": 1.0}
+    rip = {"pel": (10, 4, 3), "tor": 7, "head": 8, "hand": (6, -52), "bw": 26, "fa": (20, 30, 12), "cape": -20, "loin": 10, "lf": (-20, 0, 0), "rf": (12, 0, 0)}
+    set_ = {"pel": (2, 12, -1), "tor": -7, "head": -8, "hand": (-4, 2), "bw": 4, "fa": (2, 6, 14), "cape": 8, "loin": -5, "lf": (-8, 0, 0), "rf": (4, 0, 0)}
+    keys = [(0.0, START, "s"), (0.14, brace, "s"), (0.36, rise, "o"), (0.44, dict(rise, pel=(8, 26, 1)), "s"), (0.56, rip, "o"), (0.72, set_, "s"), (0.95, {}, "s")]
+    fx = {"wisps": pulse(0.95, (0.0, 0.16)), "crack": pulse(0.95, (0.45, 0.52)), "eyes": [[0.0, 0.0, "s"], [0.2, 0.2, "s"], [0.4, 1.0, "o"], [0.95, 0.5, "s"]]}
+    return clip(rig, "recover", keys, fx, nxt="idle")
 
 
-def recover(rig: vp.Rig, warn: list) -> dict:
-    """The stagger ends: he pulls the sword out of the floor and stands, the head comes up and shakes once, the cape snaps out."""
-    up = {"pelvis": (4, 4, -2), "torso": (0, 0, -4), "head": (0, 0, 6),
-          "arm_back_upper": (0, 0, 10), "arm_back_forearm": (0, 0, 4), "sword": (0, 0, 8),
-          "arm_front_upper": (0, 0, -6), "arm_front_forearm": (0, 0, -4), "cape": (0, 0, -10), "loincloth": (0, 0, 6)}
-    shake = {"pelvis": (1, 1, 0), "head": (0, 0, -6), "cape": (0, 0, -4), "sword": (0, 0, 2)}
-    lift = _keep_up(rig, _planted(rig, _add(STUNNED, {"pelvis": (0, -8, -1), "torso": (0, 0, 8), "head": (0, 0, 10),
-                                                      "arm_back_upper": (0, 0, -15), "arm_back_forearm": (0, 0, 10), "sword": (0, 0, 40)}), warn), warn)
-    keys = [(0.0, _stunned(rig, warn), "s"), (0.16, lift, "o"), (0.34, _keep_up(rig, _planted(rig, up, warn), warn), "s"),
-            (0.52, _planted(rig, shake, warn), "s"), (0.9, {}, "s")]
-    fx = {"wisps": [[0.0, 1.0, "s"], [0.15, 0.0, "s"], [0.9, 0.0, "s"]], "eyes": [[0.0, 0.1, "s"], [0.35, 0.9, "o"], [0.9, 0.35, "s"]]}
-    return {"duration": 0.9, "loop": False, "next": "idle", "tracks": vp.tracks(keys, list(rig.parts)), "fx": fx}
+def defeated(rig) -> dict:
+    """Thrown back, he falls on the sword he stabs into the floor, forces himself half up once more with the eyes blazing; the arm gives, the head sinks
+    onto the breastplate, and the lava that lived in him burns him to ash."""
+    reel = {"pel": (28, 0, 11), "tor": 17, "head": 25, "hand": (36, -46), "bw": 54, "fa": (38, 48, 14), "cape": -24, "loin": 18, "lf": (12, -14, -12), "rf": (26, 0, 0), "pau": 8}
+    drop = {"pel": (18, 44, -3), "tor": -13, "head": -15, "tip": (STAB[0], STAB[1] - 6), "bw": -44, "fa": (8, 10, 6), "cape": -8, "loin": 6, "lf": (-4, 0, 0), "rf": (34, 6, -24), "rb": 1.0}
+    land = dict(KNEEL, pel=(8, 82, 1), tor=-16, head=-24, cape=4)
+    heave = dict(KNEEL, pel=(4, 58, -2), tor=-4, head=6, bw=-51, fa=(-4, 6, 16), cape=-6, rf=(34, 16, -48))
+    fall = dict(KNEEL, pel=(6, 82, 2), tor=-20, head=-30, bw=-57, fa=(20, 18, 8), cape=16)
+    still = dict(fall, pel=(6, 83, 2), tor=-23, head=-34, fa=(24, 16, 6), cape=18)
+    keys = [(0.0, {}, "s"), (0.1, reel, "o"), (0.24, dict(reel, pel=(32, 3, 11)), "l"), (0.5, drop, "i"), (0.6, land, "i"), (0.78, KNEEL, "s"), (1.1, heave, "s"), (1.32, dict(heave, pel=(4, 56, -2), head=8), "s"),
+            (1.52, fall, "i"), (1.62, dict(fall, pel=(6, 79, 2), tor=-18), "o"), (1.95, still, "s"), (DEATH_SEC, still, "l")]
+    def shake(t: float, s: dict) -> dict:
+        if 0.9 < t < 1.34:   # the effort
+            q = math.sin(t * 95) * min(1.0, (t - 0.9) / 0.2)
+            s["tor"] += 0.9 * q; s["head"] += 1.6 * q
+        return s
+    fx = {"chips": pulse(DEATH_SEC, (0.015, 0.08)), "crack": pulse(DEATH_SEC, (0.5, 0.57)), "dust": pulse(DEATH_SEC, (0.6, 0.66), (1.52, 1.58)),
+          "eyes": [[0.0, 0.0, "s"], [0.1, 1.0, "o"], [0.6, 0.2, "s"], [1.0, 1.0, "s"], [1.34, 1.0, "s"], [1.56, 0.0, "s"], [DEATH_SEC, 0.0, "l"]],
+          "smoke": pulse(DEATH_SEC, (1.95, 2.75)), "fade": [[0.0, 0.0, "l"], [2.0, 0.0, "l"], [2.8, 1.0, "l"], [DEATH_SEC, 1.0, "l"]]}
+    return clip(rig, "defeated", keys, fx, tweak=shake)
 
 
-def defeated(rig: vp.Rig, warn: list) -> dict:
-    """The killing blow: thrown back once more (the eyes flare), a stumble, the sword comes down and bites into the floor, the knees give
-    and he slumps over the hilt; the eyes go out, black ash rises and he burns away to embers from the horns down."""
-    reel = {"pelvis": (16, 0, 10), "torso": (0, 0, 15), "head": (0, 0, 20),
-            "arm_back_upper": (0, 0, 32), "arm_back_forearm": (0, 0, 16), "sword": (0, 0, 20),
-            "arm_front_upper": (0, 0, 26), "arm_front_forearm": (0, 0, 32), "hand_front": (0, 0, 14),
-            "cape": (0, 0, -16), "loincloth": (0, 0, 14)}
-    stumble = {"pelvis": (8, 12, -4), "torso": (0, 0, -10), "head": (0, 0, -12),
-               "arm_back_upper": (0, 0, 60), "arm_back_forearm": (0, 0, -16), "sword": (0, 0, -58),
-               "arm_front_upper": (0, 0, 10), "arm_front_forearm": (0, 0, 8), "hand_front": (0, 0, 6),
-               "cape": (0, 0, 8), "loincloth": (0, 0, -8)}
-    kneel = {"pelvis": (6, 40, 4), "torso": (0, 0, -16), "head": (0, 0, -18),
-             "arm_back_upper": (0, 0, 85), "arm_back_forearm": (0, 0, -15), "sword": (0, 0, -90),
-             "arm_front_upper": (0, 0, 20), "arm_front_forearm": (0, 0, 14), "hand_front": (0, 0, 10),
-             "cape": (0, 0, 16), "loincloth": (0, 0, -6)}
-    slump = _add(kneel, {"pelvis": (0, 4, 2), "torso": (0, 0, -10), "head": (0, 0, -10), "arm_front_upper": (0, 0, 4), "cape": (0, 0, 4)})
-    k_kneel = _tip_down(rig, _planted(rig, kneel, warn), warn)
-    k_slump = _tip_down(rig, _planted(rig, slump, warn), warn)
-    keys = [(0.0, {}, "s"), (0.12, _keep_up(rig, _planted(rig, reel, warn), warn), "o"), (0.45, _keep_up(rig, _planted(rig, stumble, warn), warn), "s"),
-            (0.85, k_kneel, "i"), (1.2, k_slump, "o"), (DEATH_SEC, k_slump, "l")]
-    fx = {"eyes": [[0.0, 0.0, "s"], [0.12, 1.0, "o"], [0.5, 1.0, "s"], [0.85, 0.8, "i"], [1.3, 0.0, "s"], [DEATH_SEC, 0.0, "l"]],
-          "smoke": [[0.0, 0.0, "s"], [1.85, 0.0, "s"], [1.9, 1.0, "s"], [2.6, 1.0, "l"], [DEATH_SEC, 0.0, "l"]],
-          "fade": [[0.0, 0.0, "s"], [1.9, 0.0, "s"], [2.6, 1.0, "l"], [DEATH_SEC, 1.0, "l"]],
-          "bite": [[0.0, 0.0, "s"], [0.84, 0.0, "s"], [0.86, 1.0, "l"], [1.0, 0.0, "l"], [DEATH_SEC, 0.0, "l"]]}
-    return {"duration": DEATH_SEC, "loop": False, "tracks": vp.tracks(keys, list(rig.parts)), "fx": fx}
+def build(rig, warn: list) -> dict:
+    return {"hurt": hurt(rig), "stagger": stagger(rig), "stunned": stunned(rig), "hurt_stunned": hurt_stunned(rig), "recover": recover(rig), "defeated": defeated(rig)}
 
 
-def build(rig: vp.Rig, warn: list) -> dict:
-    return {"hurt": hurt(rig, warn), "stagger": stagger(rig, warn), "stunned": stunned(rig, warn),
-            "hurt_stunned": hurt_stunned(rig, warn), "recover": recover(rig, warn), "defeated": defeated(rig, warn)}
-
-
-META = {"bursts": {"gore": {"kind": "gore", "at": "chest_rune"}, "bite": {"kind": "slam", "at": "tip"}},
-        "loops": [{"param": "wisps", "sheet": "res://assets/sprites/vfx/enemy_vaelor/stun_wisps", "at": "horns"}],
-        "fx_points": {"horns": ["head", [8.0, -112.0]]}}
+V = "res://assets/sprites/vfx/enemy_vaelor/"
+META = {"loops": [{"param": "wisps", "sheet": V + "soul_flames", "at": "horns", "loop": True, "level": True}, {"param": "chips", "sheet": V + "armor_chips", "at": "chest_rune", "loop": False, "level": True},
+                  {"param": "dust", "sheet": V + "knee_dust", "at": "knee", "loop": False, "level": True}, {"param": "crack", "sheet": V + "stab_crack", "at": "stab", "loop": False, "level": True}],
+        "fx_points": {"horns": ["head", [2.0, -118.0]], "knee": ["ground", [22.0, 2.0]], "stab": ["ground", [STAB[0] - 340.0, 2.0]]}}

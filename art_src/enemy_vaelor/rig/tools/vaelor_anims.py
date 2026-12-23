@@ -78,6 +78,9 @@ def build(parts: dict, sizes: dict, grid: int) -> dict:
     anims.update(vaelor_states.build(rig, warn))
     EXTRA.append(vaelor_states)
     _extra(rig, warn, anims)
+    import vaelor_attacks   # the reworked attacks replace the first versions (wip/)
+    anims.update(vaelor_attacks.build(rig, warn))
+    EXTRA.append(vaelor_attacks)
     for w in warn:
         print("WARN", w)
     return anims

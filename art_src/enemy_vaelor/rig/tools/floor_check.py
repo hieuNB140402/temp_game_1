@@ -54,7 +54,7 @@ for c in clips:
         t = min(a["duration"], i / 30)
         pose = sample(a, t)
         for n in parts:
-            if n.startswith("leg_") and n.endswith("_foot"): continue
+            if len(pix[n]) == 0 or (n.startswith("leg_") and n.endswith("_foot")): continue
             x, y, ang = R.world(pose, n)
             cs, sn = math.cos(math.radians(ang)), math.sin(math.radians(ang))
             yy = y + pix[n][:, 0] * sn + pix[n][:, 1] * cs

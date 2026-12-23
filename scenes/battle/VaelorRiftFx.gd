@@ -1,20 +1,22 @@
 class_name VaelorRiftFx
 extends RefCounted
-## The arena effects of Sóng Hư Không (Vaelor's skill 3; VaelorRiftHud plays them), in the kit's palette, on a 4 px grid with hard
-## edges and ordered dithering:
-##   crack  the kit's abyssal_fissure sheet from the blade's bite on the floor toward the hero, drawn on the floor behind both fighters;
-##          its size and speed are set so its front reaches the hero's spot in `travel` s and runs on a little past him.
-##   tell   the floor under the hero's spot, where a stone column will burst: the crack's end splits into glowing seams, the floor
-##          glows dark red to white-hot, grit hops on the trembling floor, embers rise; a white flash as the column bursts.
-##   burst  the column's debris: black and grey stone chunks, red-hot shards, embers, dust rolling both ways along the floor.
-##   spike  the kit's abyssal_spike_small / _large sheet on the hero's spot.
+## The arena effects of Sóng Hư Không (Vaelor's skill 3; VaelorRiftHud plays them). Everything lies on the tilted floor, and what stands
+## where the hero stands comes in two sheets, one drawn behind him and one over him (art_src/enemy_vaelor/fx/rift.py):
+##   crack  abyssal_fissure: a chasm torn open from the blade's bite toward the hero, on the floor behind both fighters; its size and
+##          speed are set so its front reaches the hero's spot in `travel` s and runs on a little past him.
+##   tell   abyssal_swell_s / _l: the floor under him heaves up in blocks with light in the gaps, embers rise.
+##   rocks  abyssal_spike_s / _l: short rocks close round his feet on the impact; the tall ones run him through on strike(), with the
+##          debris (burst): black and grey stone chunks, red-hot shards, embers, dust rolling both ways along the floor.
 
 const CELL: float = 4.0
 const FISSURE: String = "res://assets/sprites/vfx/enemy_vaelor/abyssal_fissure"
-const SPIKE_SMALL: String = "res://assets/sprites/vfx/enemy_vaelor/abyssal_spike_small"
-const SPIKE_LARGE: String = "res://assets/sprites/vfx/enemy_vaelor/abyssal_spike_large"
-const FRONT: Array[float] = [15.0, 41.0, 60.0, 86.0, 107.0]   # abyssal_fissure: how far its crack runs left of its pivot, frame by frame (art px)
-const FRAME_SEC: float = 0.083                                # its frames (12 fps)
+const SWELL: String = "res://assets/sprites/vfx/enemy_vaelor/abyssal_swell_"
+const SPIKE: String = "res://assets/sprites/vfx/enemy_vaelor/abyssal_spike_"
+const PX: float = 3.31        # the fighters' art pixel on screen
+const SWELL_SEC: float = 0.45
+const STRIKE_FRAME: int = 15  # abyssal_spike: the tall rocks start here (rift.py STRIKE)
+const FRONT: Array[float] = [20.0, 55.0, 80.0, 115.0, 143.0]   # abyssal_fissure: how far its crack runs left of its pivot, frame by frame (art px)
+const FRAME_SEC: float = 0.083                                # the time between those marks (the sheet runs at 60 fps)
 const INK: Color = Color("0b070e")
 const SOOT: Color = Color("181318")
 const STONE: Array[Color] = [Color("2c2428"), Color("463a3a"), Color("685852")]
@@ -22,17 +24,12 @@ const RED: Array[Color] = [Color("360912"), Color("690e1a"), Color("a61822"), Co
 const ORANGE: Color = Color("ff8a2a")
 const GOLD: Color = Color("ffc64a")
 const WHITE: Color = Color("fff2c0")
-const BAYER: Array[int] = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]
-
-
-static func dither(x: int, y: int) -> float:
-	return (float(BAYER[(y & 3) * 4 + (x & 3)]) + 0.5) / 16.0
 
 
 ## The fissure from `bite` (on the floor) to past `to_x`, its front at to_x after `travel` s. Returns the sheet (null if missing).
 static func crack(world: Node2D, behind: Node, bite: Vector2, to_x: float, travel: float) -> AnimatedSprite2D:
 	var dist: float = maxf(40.0, bite.x - to_x)
-	var px: float = clampf(dist / 86.0, 3.3, 5.0)   # the hero's spot is about 4/5 of the way along it
+	var px: float = clampf(dist / 115.0, 3.0, 4.2)   # the hero's spot is about 4/5 of the way along it
 	var art: float = dist / px
 	var f: float = 4.0
 	for i: int in range(1, FRONT.size()):
@@ -43,25 +40,15 @@ static func crack(world: Node2D, behind: Node, bite: Vector2, to_x: float, trave
 	return FxFlip.play(world, FISSURE, bite, {"px": px, "speed": speed, "z": 0, "behind": behind})
 
 
-## The ground under the hero's spot glowing and cracking for `life` s (big: a wider patch for the large column).
-## Drawn twice with one seed: the far half of the patch behind the fighters, the near half (below his soles) in front of them.
+## The floor under the hero's spot heaving up in blocks, light in the gaps, for `life` s (big: a wider patch for the large rocks).
 static func tell(world: Node2D, behind: Node, at: Vector2, life: float, big: bool) -> void:
-	var t: _Tell = null
-	for near: bool in [false, true]:
-		t = _Tell.new()
-		t.life = life
-		t.near = near
-		t.rx = 165.0 if big else 120.0
-		t.build(int(at.x) * 7 + (3 if big else 1))
-		world.add_child(t)
-		if not near: world.move_child(t, behind.get_index())   # behind the fighters (the arena shares z 0, the tree order decides)
-		else: t.z_index = 2
-		t.global_position = at
+	_layers(world, behind, SWELL + ("l" if big else "s"), at, PX, SWELL_SEC / maxf(0.05, life))
+	var rx: float = 122.0 if big else 89.0
 	var e := EnemyFxKit.emitter(world, EnemyFxKit.pixel(), 26 if big else 16, 0.8, Vector2(0, -160), Vector2.UP, 25.0, 60.0, 190.0,
 			CELL, CELL * 1.5, EnemyFxKit.steps([WHITE, GOLD, ORANGE, RED[2], Color(RED[1], 0.0)]))
 	EnemyFxKit.stream(e)
 	e.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
-	e.emission_rect_extents = Vector2(t.rx * 0.7, 6.0)
+	e.emission_rect_extents = Vector2(rx * 0.7, 6.0)
 	e.z_index = 30
 	e.global_position = at + Vector2(0.0, -4.0)
 	e.emitting = true
@@ -96,80 +83,20 @@ static func burst(world: Node2D, at: Vector2, big: bool) -> void:
 		VfxKit.expire(world, d, 1.3)
 
 
-static func spike(world: Node2D, at: Vector2, big: bool, px: float) -> AnimatedSprite2D:
-	return FxFlip.play(world, SPIKE_LARGE if big else SPIKE_SMALL, at, {"px": px, "z": 34})
+## The rocks: the floor breaks and the short ones close round his feet; strike() then drives the tall ones up through that spot.
+## Returns the two sprites (behind him, over him) for strike().
+static func rocks(world: Node2D, behind: Node, at: Vector2, big: bool) -> Array[AnimatedSprite2D]:
+	return _layers(world, behind, SPIKE + ("l" if big else "s"), at, PX, 1.0)
 
 
-## Glowing seams and a dithered glow on the floor, growing over `life`, a white-hot flash at the end.
-class _Tell extends Node2D:
-	var life: float = 0.45
-	var rx: float = 110.0
-	var near: bool = false   # draws only the rows below the floor line (y > 0), else only the rest
-	var _t: float = 0.0
-	var _seams: Array = []   # [[Vector2i cell, ...] per seam]
-	var _grit: Array[Vector3] = []   # x cell, phase, colour index
+## The game has settled the hit: the tall rocks come now, not before (they would run on into it by themselves a little later).
+static func strike(world: Node2D, sprites: Array, at: Vector2, big: bool) -> void:
+	for v: Variant in sprites:
+		if is_instance_valid(v) and (v as AnimatedSprite2D).frame < STRIKE_FRAME: (v as AnimatedSprite2D).frame = STRIKE_FRAME
+	burst(world, at, big)
 
-	func build(seed_i: int) -> void:
-		var rng := RandomNumberGenerator.new()
-		rng.seed = seed_i
-		var main: Array[Vector2i] = []   # the crack arriving from Vaelor's side and running on under the hero
-		var y: float = 0.0
-		var x: int = roundi(rx * 1.15 / CELL)
-		while x > -roundi(rx * 0.8 / CELL):
-			y = clampf(y + rng.randf_range(-0.6, 0.6), -2.0, 2.0)
-			main.append(Vector2i(x, roundi(y)))
-			x -= 1
-		_seams.append(main)
-		for k: int in range(6):   # branches splitting off it under the hero
-			var ang: float = PI * (0.12 + 0.76 * float(k) / 5.0) * (1.0 if k % 2 == 0 else -1.0) + rng.randf_range(-0.2, 0.2)
-			var p := Vector2(rng.randf_range(-0.3, 0.3) * rx, 0.0)
-			var cells: Array[Vector2i] = []
-			for i: int in range(int(rx / CELL * rng.randf_range(0.45, 0.8))):
-				p += Vector2(cos(ang), sin(ang) * 0.22) * CELL + Vector2(rng.randf_range(-0.5, 0.5), rng.randf_range(-0.3, 0.3)) * CELL
-				var c := Vector2i(roundi(p.x / CELL), roundi(p.y / CELL))
-				if cells.is_empty() or cells[cells.size() - 1] != c: cells.append(c)
-			_seams.append(cells)
-		for g: int in range(12):
-			_grit.append(Vector3(float(roundi(rng.randf_range(-0.8, 0.8) * rx / CELL)), rng.randf() * TAU, float(g % 3)))
 
-	func _process(delta: float) -> void:
-		_t += delta
-		if _t > life + 0.1:
-			queue_free()
-			return
-		queue_redraw()
-
-	func _draw() -> void:
-		var u: float = clampf(_t / life, 0.0, 1.0)
-		var flash: bool = _t >= life
-		var pulse: float = 0.5 + 0.5 * sin(_t * (14.0 + 18.0 * u))
-		var r: float = rx * (0.5 + 0.5 * u)
-		var ry: float = r * 0.3
-		var gx: int = ceili(r / CELL)
-		var gy: int = ceili(ry / CELL)
-		for yy: int in range(-gy, gy + 1):
-			for xx: int in range(-gx, gx + 1):
-				var e: float = pow(float(xx) * CELL / r, 2.0) + pow(float(yy) * CELL / maxf(1.0, ry), 2.0)
-				if e > 1.0 or (yy > 0) != near: continue
-				var d: float = VaelorRiftFx.dither(xx, yy)
-				if flash:
-					if d < 1.0 - e * 0.6: _cell(xx, yy, WHITE if e < 0.45 else GOLD)
-					continue
-				var heat: float = clampf(0.25 + u * 1.2 + pulse * 0.25 * u - e * 0.7, 0.0, 1.0)
-				if d < 0.35 + 0.6 * u * (1.0 - e * 0.5):
-					_cell(xx, yy, RED[mini(3, int(heat * 3.99))] if heat < 0.92 else ORANGE)
-		var shown: float = clampf(u * 1.6, 0.0, 1.0)
-		for si: int in range(_seams.size()):
-			var cells: Array = _seams[si] as Array
-			var n: int = cells.size() if si == 0 else int(float(cells.size()) * clampf(shown - 0.15, 0.0, 1.0))
-			for i: int in range(n):
-				var c: Vector2i = cells[i]
-				var hot: bool = flash or (u > 0.6 and pulse > 0.45)
-				if (c.y > 0) == near: _cell(c.x, c.y, WHITE if hot else (GOLD if u > 0.35 else RED[3]))
-				if (c.y + 1 > 0) == near: _cell(c.x, c.y + 1, INK)
-		for g: Vector3 in _grit:   # the floor trembles: grit hops higher as the burst nears
-			var hop: int = roundi(absf(sin(_t * 23.0 + g.y)) * (0.5 + 3.0 * u))
-			if near: _cell(int(g.x), 2 - hop, STONE[int(g.z)])
-
-	func _cell(x: int, y: int, col: Color) -> void:
-		draw_rect(Rect2(Vector2(float(x), float(y)) * CELL - Vector2(CELL, CELL) * 0.5, Vector2(CELL, CELL)), col)
+## An effect in two sheets, <id>_back drawn just before `behind` in the arena and <id>_front over the fighters.
+static func _layers(world: Node2D, behind: Node, id: String, at: Vector2, px: float, speed: float) -> Array[AnimatedSprite2D]:
+	return [FxFlip.play(world, id + "_back", at, {"px": px, "speed": speed, "z": 0, "behind": behind}),
+			FxFlip.play(world, id + "_front", at, {"px": px, "speed": speed, "z": 34})]

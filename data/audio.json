@@ -3394,23 +3394,23 @@
           "layers": [
             {
               "key": "vaelor_cleave_lower",
-              "delayMs": 300
+              "delayMs": 100
             },
             {
               "key": "vaelor_cleave_plough",
-              "delayMs": 420
+              "delayMs": 280
             },
             {
               "key": "vaelor_cleave_glint",
-              "delayMs": 1270
+              "delayMs": 1090
             },
             {
               "key": "vaelor_cleave_swing",
-              "delayMs": 1440
+              "delayMs": 1450
             },
             {
               "key": "vaelor_cleave_impact",
-              "delayMs": 1560
+              "delayMs": 1580
             }
           ]
         },
@@ -3418,11 +3418,11 @@
           "layers": [
             {
               "key": "vaelor_flurry_raise",
-              "delayMs": 80
+              "delayMs": 900
             },
             {
               "key": "vaelor_flurry_cut1",
-              "delayMs": 500
+              "delayMs": 1290
             }
           ]
         },
@@ -3478,7 +3478,7 @@
             },
             {
               "key": "vaelor_rift_spike",
-              "delayMs": 1510
+              "delayMs": 1570
             }
           ]
         },
@@ -3494,7 +3494,7 @@
             },
             {
               "key": "vaelor_rift_spike_big",
-              "delayMs": 1010
+              "delayMs": 1070
             },
             {
               "key": "vaelor_rift_wrench",
@@ -3509,11 +3509,11 @@
               "delayMs": 20
             },
             {
-              "key": "vaelor_roar_roar",
+              "key": "vaelor_roar_ring",
               "delayMs": 700
             },
             {
-              "key": "vaelor_roar_ring",
+              "key": "vaelor_roar_roar",
               "delayMs": 700
             }
           ]

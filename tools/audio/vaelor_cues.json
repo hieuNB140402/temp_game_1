@@ -6,11 +6,11 @@
    "id": "cleave_lower",
    "clips": {
     "atk_cleave_1": [
-     300
+     100
     ]
    },
    "priority": 2,
-   "moment": "Trảm Trọng Lực: hạ kiếm, lưỡi cắn xuống đá (0.40 s)",
+   "moment": "Trảm Trọng Lực: hạ kiếm, mũi kiếm cắn xuống đá (0.10 s)",
    "length": "0.45 s",
    "feel": "sắt nặng chạm đá đục, sạn lạo xạo",
    "volumeDb": -6.0,
@@ -20,11 +20,11 @@
    "id": "cleave_plough",
    "clips": {
     "atk_cleave_1": [
-     420
+     280
     ]
    },
    "priority": 1,
-   "moment": "Cày kiếm trên đá khi áp sát, tóe lửa (0.42 s đến 1.35 s)",
+   "moment": "Mũi kiếm kéo sau, rạch đá theo hai bước đi (0.28 s đến 1.20 s)",
    "length": "0.95 s",
    "feel": "sắt cào đá dài, rít rè, tia lửa lách tách, nặng dần",
    "volumeDb": -5.0,
@@ -34,11 +34,11 @@
    "id": "cleave_glint",
    "clips": {
     "atk_cleave_1": [
-     1270
+     1090
     ]
    },
    "priority": 2,
-   "moment": "Khựng ở đỉnh, lưỡi kiếm lóe đỏ (1.32 s đến 1.46 s)",
+   "moment": "Ghìm người trước bước lao, lưỡi kiếm lóe sáng (1.10 s)",
    "length": "0.32 s",
    "feel": "kim loại ngân căng, gió trầm hút vào",
    "volumeDb": -7.0,
@@ -48,11 +48,11 @@
    "id": "cleave_swing",
    "clips": {
     "atk_cleave_1": [
-     1440
+     1450
     ]
    },
    "priority": 1,
-   "moment": "Giật kiếm khỏi đá, chém vòng lên (trúng ở 1.58 s)",
+   "moment": "Giật kiếm từ sàn, xé ngược lên (trúng ở 1.60 s)",
    "length": "0.36 s",
    "feel": "đá vỡ ngắn rồi vụt trầm rất nặng, đỉnh tiếng đúng lúc trúng",
    "volumeDb": -2.0,
@@ -62,11 +62,11 @@
    "id": "cleave_impact",
    "clips": {
     "atk_cleave_1": [
-     1560
+     1580
     ]
    },
    "priority": 1,
-   "moment": "Nhát trúng: khựng hình, nổ dung nham",
+   "moment": "Nhát trúng: khựng hình, đá vỡ và dung nham trào",
    "length": "0.8 s",
    "feel": "nổ trầm nặng, dung nham xèo xèo lách tách tan dần",
    "volumeDb": -1.0,
@@ -76,11 +76,11 @@
    "id": "flurry_raise",
    "clips": {
     "atk_flurry_1": [
-     80
+     900
     ]
    },
    "priority": 2,
-   "moment": "Mưa Lưỡi Kiếm Đỏ: nâng kiếm lớn lên quá đầu, lưỡi lóe đỏ",
+   "moment": "Mưa Lưỡi Kiếm Đỏ: ghìm người, kéo kiếm lấy đà, lưỡi lóe sáng",
    "length": "0.45 s",
    "feel": "gió trầm cuộn lên, giáp kẽo kẹt, lưỡi kiếm nóng ngân khẽ",
    "volumeDb": -6.0,
@@ -90,11 +90,11 @@
    "id": "flurry_cut1",
    "clips": {
     "atk_flurry_1": [
-     500
+     1290
     ]
    },
    "priority": 1,
-   "moment": "Nhát 1: chém ngang ngực (trúng 0.63 s)",
+   "moment": "Nhát 1: quét kiếm từ sàn lên qua ngực (trúng 1.42 s)",
    "length": "0.3 s",
    "feel": "kiếm nặng vụt xuống, xì sắt nóng khi cắt",
    "volumeDb": -2.0,
@@ -108,7 +108,7 @@
     ]
    },
    "priority": 1,
-   "moment": "Nhát 2: chém ngang hông rồi cắm xuống đất (trúng 0.33 s, chạm đất 0.42 s)",
+   "moment": "Nhát 2: bổ xuống cắm sàn (trúng 0.33 s)",
    "length": "0.5 s",
    "feel": "vụt nặng, sắt nện đá, đá vụn rơi",
    "volumeDb": -2.0,
@@ -122,7 +122,7 @@
     ]
    },
    "priority": 2,
-   "moment": "Nhát 3: rút vuốt tay phải ra sau vai, vuốt lóe tím",
+   "moment": "Nhát 3: giơ vuốt lên trước mặt, vuốt lóe tím",
    "length": "0.45 s",
    "feel": "găng giáp kẽo kẹt, gầm gừ trầm",
    "volumeDb": -7.0,
@@ -136,7 +136,7 @@
     ]
    },
    "priority": 1,
-   "moment": "Nhát 3: vuốt cào chéo qua ngực hero (trúng 0.46 s)",
+   "moment": "Nhát 3: vuốt cào thẳng xuống người hero (trúng 0.46 s)",
    "length": "0.32 s",
    "feel": "vụt sắc ngắn, ba vuốt xé, tiếng xé ướt",
    "volumeDb": -2.0,
@@ -150,7 +150,7 @@
     ]
    },
    "priority": 2,
-   "moment": "Nhát 4: nhấc kiếm khỏi đất, kéo lùi ra sau hông, mũi chĩa vào hero",
+   "moment": "Nhát 4: nhảy lùi, kéo kiếm về hông, mũi chĩa vào hero",
    "length": "0.5 s",
    "feel": "mũi kiếm cào đá, kiếm ngân lạnh",
    "volumeDb": -6.0,
@@ -188,7 +188,7 @@
     ]
    },
    "priority": 2,
-   "moment": "Sóng Hư Không: vung kiếm lớn lên cao qua đầu",
+   "moment": "Sóng Hư Không: co gối, giơ kiếm lên cao",
    "length": "0.5 s",
    "feel": "tiếng vụt trầm nặng của kiếm lớn, giáp sắt cọt kẹt",
    "volumeDb": -5.0,
@@ -216,7 +216,7 @@
     ]
    },
    "priority": 1,
-   "moment": "Đập kiếm xuống đất (chạm đất ở 0.75 s)",
+   "moment": "Dậm chân, cắm kiếm xuống sàn (0.75 s)",
    "length": "0.8 s",
    "feel": "vụt xuống rồi sắt nện đá cực nặng, ù trầm, đá vụn rơi",
    "volumeDb": -1.5,
@@ -243,11 +243,11 @@
    "id": "rift_spike",
    "clips": {
     "atk_rift_1": [
-     1510
+     1570
     ]
    },
    "priority": 1,
-   "moment": "Nhát 1: cột gai đá nhỏ trồi lên dưới hero (trúng ở 1.59 s)",
+   "moment": "Nhát 1: gai đá khép quanh chân rồi đâm lên (trúng ở 1.59 s)",
    "length": "0.6 s",
    "feel": "đá vỡ toác, gai đá đâm lên giòn, ù trầm, đá vụn rơi lả tả",
    "volumeDb": -2.0,
@@ -271,11 +271,11 @@
    "id": "rift_spike_big",
    "clips": {
     "atk_rift_2": [
-     1010
+     1070
     ]
    },
    "priority": 1,
-   "moment": "Nhát 2: cột gai đá lớn trồi lên dưới hero (trúng ở 1.09 s)",
+   "moment": "Nhát 2: cụm gai đá lớn đâm lên dưới hero (trúng ở 1.09 s)",
    "length": "0.85 s",
    "feel": "như nhát 1 nhưng to và dày hơn nhiều, nổ trầm, đá lớn rơi ầm",
    "volumeDb": -1.0,

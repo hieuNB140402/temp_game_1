@@ -16,6 +16,7 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).parent))
 import vaelor_anims  # noqa: E402
+import vaelor_hand  # noqa: E402
 import vaelor_pose  # noqa: E402
 
 SRC = Path(sys.argv[1])
@@ -58,6 +59,9 @@ def main() -> None:
         rest[y0:y0 + h, x0:x0 + w][m] = a[m]
     ys, xs = np.nonzero(rest[..., 3])
     print("rest pose: rows %d-%d (%d tall), cols %d-%d" % (ys.min(), ys.max(), ys.max() - ys.min() + 1, xs.min(), xs.max()))
+    Image.new("RGBA", (1, 1), (0, 0, 0, 0)).save(OUT / "_empty.png")
+    parts.append({"name": "ground", "texture": "_empty.png", "z": 0, "parent": "", "pivot": list(ANCHOR), "origin": list(ANCHOR)})   # never moves: ground effects sit on it
+    parts += vaelor_hand.add(OUT, parts, G)
     fx_points = {}
     for name, (bone, (cx, cy)) in FX_POINTS.items():
         bp = bones[bone]["world_position"]
@@ -83,7 +87,11 @@ def main() -> None:
         rig["fx_points"].update(meta.get("fx_points", {}))
         if meta.get("rims"): rig.setdefault("rims", []).extend(meta["rims"])
         if meta.get("loops"): rig.setdefault("loops", []).extend(meta["loops"])   # EnemyRigFx: a looping kit sheet at a point while a param is up
+    vaelor_hand.hide(rig["anims"])
     (OUT / "rig.json").write_text(json.dumps(rig, indent=1, ensure_ascii=False))
+    sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "tools" / "rig"))
+    import slim_rig
+    slim_rig.slim_file(OUT / "rig.json")
     big = Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0))
     big.alpha_composite(Image.fromarray(rest, "RGBA").resize((128 * G, 128 * G), Image.NEAREST), tuple(int(v) for v in to_rig(0, 0)))
     big.save(OUT / "_rest.png")

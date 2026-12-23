@@ -1,0 +1,556 @@
+{
+ "frames": [
+  {
+   "filename": "stab_crack 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 150,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stab_crack 1",
+   "frame": {
+    "x": 150,
+    "y": 0,
+    "w": 150,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stab_crack 2",
+   "frame": {
+    "x": 300,
+    "y": 0,
+    "w": 150,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stab_crack 3",
+   "frame": {
+    "x": 450,
+    "y": 0,
+    "w": 150,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stab_crack 4",
+   "frame": {
+    "x": 600,
+    "y": 0,
+    "w": 150,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stab_crack 5",
+   "frame": {
+    "x": 750,
+    "y": 0,
+    "w": 150,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stab_crack 6",
+   "frame": {
+    "x": 900,
+    "y": 0,
+    "w": 150,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stab_crack 7",
+   "frame": {
+    "x": 1050,
+    "y": 0,
+    "w": 150,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stab_crack 8",
+   "frame": {
+    "x": 1200,
+    "y": 0,
+    "w": 150,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stab_crack 9",
+   "frame": {
+    "x": 1350,
+    "y": 0,
+    "w": 150,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stab_crack 10",
+   "frame": {
+    "x": 1500,
+    "y": 0,
+    "w": 150,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stab_crack 11",
+   "frame": {
+    "x": 1650,
+    "y": 0,
+    "w": 150,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stab_crack 12",
+   "frame": {
+    "x": 1800,
+    "y": 0,
+    "w": 150,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stab_crack 13",
+   "frame": {
+    "x": 1950,
+    "y": 0,
+    "w": 150,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stab_crack 14",
+   "frame": {
+    "x": 2100,
+    "y": 0,
+    "w": 150,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stab_crack 15",
+   "frame": {
+    "x": 2250,
+    "y": 0,
+    "w": 150,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stab_crack 16",
+   "frame": {
+    "x": 2400,
+    "y": 0,
+    "w": 150,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stab_crack 17",
+   "frame": {
+    "x": 2550,
+    "y": 0,
+    "w": 150,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stab_crack 18",
+   "frame": {
+    "x": 2700,
+    "y": 0,
+    "w": 150,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stab_crack 19",
+   "frame": {
+    "x": 2850,
+    "y": 0,
+    "w": 150,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stab_crack 20",
+   "frame": {
+    "x": 3000,
+    "y": 0,
+    "w": 150,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stab_crack 21",
+   "frame": {
+    "x": 3150,
+    "y": 0,
+    "w": 150,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stab_crack 22",
+   "frame": {
+    "x": 3300,
+    "y": 0,
+    "w": 150,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stab_crack 23",
+   "frame": {
+    "x": 3450,
+    "y": 0,
+    "w": 150,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stab_crack 24",
+   "frame": {
+    "x": 3600,
+    "y": 0,
+    "w": 150,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stab_crack 25",
+   "frame": {
+    "x": 3750,
+    "y": 0,
+    "w": 150,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stab_crack 26",
+   "frame": {
+    "x": 3900,
+    "y": 0,
+    "w": 150,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stab_crack 27",
+   "frame": {
+    "x": 4050,
+    "y": 0,
+    "w": 150,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stab_crack 28",
+   "frame": {
+    "x": 4200,
+    "y": 0,
+    "w": 150,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stab_crack 29",
+   "frame": {
+    "x": 4350,
+    "y": 0,
+    "w": 150,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stab_crack 30",
+   "frame": {
+    "x": 4500,
+    "y": 0,
+    "w": 150,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stab_crack 31",
+   "frame": {
+    "x": 4650,
+    "y": 0,
+    "w": 150,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stab_crack 32",
+   "frame": {
+    "x": 4800,
+    "y": 0,
+    "w": 150,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stab_crack 33",
+   "frame": {
+    "x": 4950,
+    "y": 0,
+    "w": 150,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stab_crack 34",
+   "frame": {
+    "x": 5100,
+    "y": 0,
+    "w": 150,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stab_crack 35",
+   "frame": {
+    "x": 5250,
+    "y": 0,
+    "w": 150,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stab_crack 36",
+   "frame": {
+    "x": 5400,
+    "y": 0,
+    "w": 150,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stab_crack 37",
+   "frame": {
+    "x": 5550,
+    "y": 0,
+    "w": 150,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stab_crack 38",
+   "frame": {
+    "x": 5700,
+    "y": 0,
+    "w": 150,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stab_crack 39",
+   "frame": {
+    "x": 5850,
+    "y": 0,
+    "w": 150,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stab_crack 40",
+   "frame": {
+    "x": 6000,
+    "y": 0,
+    "w": 150,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stab_crack 41",
+   "frame": {
+    "x": 6150,
+    "y": 0,
+    "w": 150,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stab_crack 42",
+   "frame": {
+    "x": 6300,
+    "y": 0,
+    "w": 150,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stab_crack 43",
+   "frame": {
+    "x": 6450,
+    "y": 0,
+    "w": 150,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stab_crack 44",
+   "frame": {
+    "x": 6600,
+    "y": 0,
+    "w": 150,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stab_crack 45",
+   "frame": {
+    "x": 6750,
+    "y": 0,
+    "w": 150,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stab_crack 46",
+   "frame": {
+    "x": 6900,
+    "y": 0,
+    "w": 150,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stab_crack 47",
+   "frame": {
+    "x": 7050,
+    "y": 0,
+    "w": 150,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stab_crack 48",
+   "frame": {
+    "x": 7200,
+    "y": 0,
+    "w": 150,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stab_crack 49",
+   "frame": {
+    "x": 7350,
+    "y": 0,
+    "w": 150,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stab_crack 50",
+   "frame": {
+    "x": 7500,
+    "y": 0,
+    "w": 150,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stab_crack 51",
+   "frame": {
+    "x": 7650,
+    "y": 0,
+    "w": 150,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stab_crack 52",
+   "frame": {
+    "x": 7800,
+    "y": 0,
+    "w": 150,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stab_crack 53",
+   "frame": {
+    "x": 7950,
+    "y": 0,
+    "w": 150,
+    "h": 70
+   },
+   "duration": 17
+  }
+ ],
+ "meta": {
+  "image": "sheet.png",
+  "size": {
+   "w": 8100,
+   "h": 70
+  },
+  "loop": false,
+  "pivot": [
+   75.0,
+   58.0
+  ]
+ }
+}

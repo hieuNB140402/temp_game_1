@@ -1,9 +1,11 @@
 class_name VaelorRoarFx
 extends Node2D
 ## The pieces of Vaelor's Gầm Thét Long Tộc in the battle world (VaelorRoarHud places them). Pixel art, hard edges, no blur:
-##   ring(world, rig, sheet, hero chest, opts)   the kit's sonic ring (roar_shockwave_ring) is born on the mouth and swells there ("grow" s,
-##        frame 0 popping from half size: the launch), flies to the hero's chest over "travel" s (frames 1..4, it meets him at the hit).
-##        Then it waits on him, creeping on, for the defence: burst() (the ring landed) breaks it up on him (frames 5..7); miss() (dodged)
+##   ring(world, rig, sheet, hero chest, opts)   a thick tube of sound in two sheets, <sheet>_front (its near limb, over the hero) and
+##        <sheet>_back (its far limb, drawn behind the "behind" node: he stands inside the ring), with the furrow of dust it tears along the
+##        floor under it (roar_wake, on the height "floor"). art_src/enemy_vaelor/fx/roar.py. It is born on the mouth and swells there ("grow" s,
+##        stage 0 popping from half size: the launch), flies to the hero's chest over "travel" s (stages 1..4 of the sheet, it meets him at the hit).
+##        Then it waits on him, creeping on, for the defence: burst() (the ring landed) breaks it up on him (stages 5..7); miss() (dodged)
 ##        lets it run on "past" px through where he stood as it breaks up. Neither within WAIT s: it breaks up anyway.
 ##   rune(world, rig, point, sec)   the chest rune blazes: a pixel diamond of ember light on that rig point, flickering, swelling on pulse().
 ##   glitch(hero, sec)   a ring that lands: the hero's rig view is drawn through a band-shift shader for `sec`: rows of whole art pixels
@@ -15,6 +17,7 @@ const EMBER: Color = Color("ff6a2a")
 const RED: Color = Color("ff3b2a")
 const CORE: Color = Color("ffd0a0")
 const DEEP: Color = Color("6a1410")
+const WAKE: String = "res://assets/sprites/vfx/enemy_vaelor/roar_wake"
 const PX: float = 3.31   # Vaelor's art pixel on screen (4 rig px x display 0.8271)
 const WAIT: float = 0.34   # a ring waits this long on the hero for the defence (it resolves up to a dodge window after the impact)
 const CREEP: float = 26.0  # how far it creeps on while it waits (px)
@@ -53,8 +56,10 @@ var _t: float = 0.0
 var _rig: RigView
 var _point: String = "mouth"
 # ring
-var _spr: Sprite2D
-var _frames: Array[Texture2D] = []
+var _parts: Array[AnimatedSprite2D] = []   # its far limb and its near one
+var _wake: AnimatedSprite2D
+var _behind: Node
+var _floor: float = 0.0
 var _grow: float = 0.12
 var _travel: float = 0.4
 var _after: float = 0.24
@@ -70,8 +75,7 @@ var _swell: float = 0.0
 
 
 static func ring(world: Node, rig: RigView, sheet: String, chest: Vector2, opts: Dictionary) -> VaelorRoarFx:
-	var sf: SpriteFrames = FxFlip.frames(sheet)
-	if sf == null or rig == null: return null
+	if rig == null or not FxFlip.available(sheet + "_front"): return null
 	var n := _make(world, Kind.RING, 36)
 	n._rig = rig
 	n._point = str(opts.get("from", "mouth"))
@@ -81,13 +85,14 @@ static func ring(world: Node, rig: RigView, sheet: String, chest: Vector2, opts:
 	n._past = float(opts.get("past", 90.0))
 	n._to = chest
 	n.life = n._grow + n._travel + WAIT + n._after + 0.1
-	for i: int in range(sf.get_frame_count("default")): n._frames.append(sf.get_frame_texture("default", i))
-	n._spr = Sprite2D.new()
-	n._spr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	# centred: the kit's pivot is the frame's centre (anchor 0.5, 0.5)
-	n.add_child(n._spr)
+	n._behind = opts.get("behind") as Node
+	n._floor = float(opts.get("floor", chest.y + 190.0))
 	n._from = rig.point_world(n._point)
 	n.global_position = n._from
+	n._parts = [FxFlip.play(world, sheet + "_back", n._from, {"px": n._px, "z": 0, "behind": n._behind}),
+			FxFlip.play(world, sheet + "_front", n._from, {"px": n._px, "z": 36})]
+	for p: AnimatedSprite2D in n._parts: p.pause()   # its stage follows its way (_place), not the clock
+	n.tree_exiting.connect(n._drop)
 	n._place()
 	return n
 
@@ -136,6 +141,11 @@ static func _make(world: Node, k: Kind, z: int) -> VaelorRoarFx:
 	return n
 
 
+func _drop() -> void:
+	for p: Variant in _parts:
+		if is_instance_valid(p): (p as Node).queue_free()
+
+
 func pulse() -> void:
 	_swell = 1.0
 
@@ -171,8 +181,8 @@ func _process(delta: float) -> void:
 
 ## The ring: swelling on the mouth, flying, waiting on the hero, then breaking up (on him, or running on through).
 func _place() -> void:
-	if _frames.is_empty(): return
-	var fi: int = 0
+	if _parts.is_empty(): return
+	var fi: float = 0.0   # the stage of the sheet, 0..8 (8 stages, any number of frames in each)
 	var s: float = _px
 	var a: float = 1.0
 	var arrive: float = _grow + _travel
@@ -181,28 +191,34 @@ func _place() -> void:
 		if is_instance_valid(_rig): _from = _rig.point_world(_point)
 		global_position = _from
 		s = _px * (0.5 + 0.5 * _t / _grow)
+		fi = _t / _grow
 	elif _t < arrive:
 		var v: float = (_t - _grow) / _travel
 		global_position = _from.lerp(_to, v)
-		fi = 1 + mini(3, int(v * 4.0))
+		if _wake == null: _wake = FxFlip.play(get_parent(), WAKE, Vector2(global_position.x, _floor), {"px": PX, "z": 0, "behind": _behind})
+		fi = 1.0 + v * 3.6
 	elif _end < 0.0:
 		if _missed or _t >= arrive + WAIT:
 			_begin_end(_missed)
 		else:
 			global_position = _to + dir * CREEP * (_t - arrive) / WAIT
-			fi = 4
+			fi = 4.6 + 0.35 * sin((_t - arrive) * 30.0)   # it trembles on him
 	if _end >= 0.0:
 		var w: float = clampf((_t - _end) / _after, 0.0, 1.0)
 		var run: float = _past if _missed else CREEP * 0.6
 		global_position = _end_at + dir * run * (1.0 - (1.0 - w) * (1.0 - w))
-		fi = 5 + mini(2, int(w * 3.0))
+		fi = 5.0 + w * 3.0
 		a = 1.0 - maxf(0.0, w - 0.6) / 0.4
 		if w >= 1.0:
 			queue_free()
 			return
-	_spr.texture = _frames[mini(fi, _frames.size() - 1)]
-	_spr.scale = Vector2(s, s).snappedf(0.1)
-	_spr.modulate.a = a
+	for p: AnimatedSprite2D in _parts:
+		var count: int = p.sprite_frames.get_frame_count("default")
+		p.frame = clampi(int(fi * float(count) / 8.0), 0, count - 1)
+		p.global_position = global_position
+		p.scale = Vector2(s, s)
+		p.modulate.a = a
+	if is_instance_valid(_wake): _wake.global_position.x = global_position.x
 
 
 func _block(p: Vector2, s: float, c: Color) -> void:

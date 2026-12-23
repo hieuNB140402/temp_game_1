@@ -1,0 +1,466 @@
+{
+ "frames": [
+  {
+   "filename": "roar_wake 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 118,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "roar_wake 1",
+   "frame": {
+    "x": 118,
+    "y": 0,
+    "w": 118,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "roar_wake 2",
+   "frame": {
+    "x": 236,
+    "y": 0,
+    "w": 118,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "roar_wake 3",
+   "frame": {
+    "x": 354,
+    "y": 0,
+    "w": 118,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "roar_wake 4",
+   "frame": {
+    "x": 472,
+    "y": 0,
+    "w": 118,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "roar_wake 5",
+   "frame": {
+    "x": 590,
+    "y": 0,
+    "w": 118,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "roar_wake 6",
+   "frame": {
+    "x": 708,
+    "y": 0,
+    "w": 118,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "roar_wake 7",
+   "frame": {
+    "x": 826,
+    "y": 0,
+    "w": 118,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "roar_wake 8",
+   "frame": {
+    "x": 944,
+    "y": 0,
+    "w": 118,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "roar_wake 9",
+   "frame": {
+    "x": 1062,
+    "y": 0,
+    "w": 118,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "roar_wake 10",
+   "frame": {
+    "x": 1180,
+    "y": 0,
+    "w": 118,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "roar_wake 11",
+   "frame": {
+    "x": 1298,
+    "y": 0,
+    "w": 118,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "roar_wake 12",
+   "frame": {
+    "x": 1416,
+    "y": 0,
+    "w": 118,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "roar_wake 13",
+   "frame": {
+    "x": 1534,
+    "y": 0,
+    "w": 118,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "roar_wake 14",
+   "frame": {
+    "x": 1652,
+    "y": 0,
+    "w": 118,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "roar_wake 15",
+   "frame": {
+    "x": 1770,
+    "y": 0,
+    "w": 118,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "roar_wake 16",
+   "frame": {
+    "x": 1888,
+    "y": 0,
+    "w": 118,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "roar_wake 17",
+   "frame": {
+    "x": 2006,
+    "y": 0,
+    "w": 118,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "roar_wake 18",
+   "frame": {
+    "x": 2124,
+    "y": 0,
+    "w": 118,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "roar_wake 19",
+   "frame": {
+    "x": 2242,
+    "y": 0,
+    "w": 118,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "roar_wake 20",
+   "frame": {
+    "x": 2360,
+    "y": 0,
+    "w": 118,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "roar_wake 21",
+   "frame": {
+    "x": 2478,
+    "y": 0,
+    "w": 118,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "roar_wake 22",
+   "frame": {
+    "x": 2596,
+    "y": 0,
+    "w": 118,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "roar_wake 23",
+   "frame": {
+    "x": 2714,
+    "y": 0,
+    "w": 118,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "roar_wake 24",
+   "frame": {
+    "x": 2832,
+    "y": 0,
+    "w": 118,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "roar_wake 25",
+   "frame": {
+    "x": 2950,
+    "y": 0,
+    "w": 118,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "roar_wake 26",
+   "frame": {
+    "x": 3068,
+    "y": 0,
+    "w": 118,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "roar_wake 27",
+   "frame": {
+    "x": 3186,
+    "y": 0,
+    "w": 118,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "roar_wake 28",
+   "frame": {
+    "x": 3304,
+    "y": 0,
+    "w": 118,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "roar_wake 29",
+   "frame": {
+    "x": 3422,
+    "y": 0,
+    "w": 118,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "roar_wake 30",
+   "frame": {
+    "x": 3540,
+    "y": 0,
+    "w": 118,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "roar_wake 31",
+   "frame": {
+    "x": 3658,
+    "y": 0,
+    "w": 118,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "roar_wake 32",
+   "frame": {
+    "x": 3776,
+    "y": 0,
+    "w": 118,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "roar_wake 33",
+   "frame": {
+    "x": 3894,
+    "y": 0,
+    "w": 118,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "roar_wake 34",
+   "frame": {
+    "x": 4012,
+    "y": 0,
+    "w": 118,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "roar_wake 35",
+   "frame": {
+    "x": 4130,
+    "y": 0,
+    "w": 118,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "roar_wake 36",
+   "frame": {
+    "x": 4248,
+    "y": 0,
+    "w": 118,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "roar_wake 37",
+   "frame": {
+    "x": 4366,
+    "y": 0,
+    "w": 118,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "roar_wake 38",
+   "frame": {
+    "x": 4484,
+    "y": 0,
+    "w": 118,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "roar_wake 39",
+   "frame": {
+    "x": 4602,
+    "y": 0,
+    "w": 118,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "roar_wake 40",
+   "frame": {
+    "x": 4720,
+    "y": 0,
+    "w": 118,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "roar_wake 41",
+   "frame": {
+    "x": 4838,
+    "y": 0,
+    "w": 118,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "roar_wake 42",
+   "frame": {
+    "x": 4956,
+    "y": 0,
+    "w": 118,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "roar_wake 43",
+   "frame": {
+    "x": 5074,
+    "y": 0,
+    "w": 118,
+    "h": 50
+   },
+   "duration": 17
+  },
+  {
+   "filename": "roar_wake 44",
+   "frame": {
+    "x": 5192,
+    "y": 0,
+    "w": 118,
+    "h": 50
+   },
+   "duration": 17
+  }
+ ],
+ "meta": {
+  "image": "sheet.png",
+  "size": {
+   "w": 5310,
+   "h": 50
+  },
+  "loop": false,
+  "pivot": [
+   34.0,
+   38.0
+  ]
+ }
+}

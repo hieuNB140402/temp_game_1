@@ -1,7 +1,7 @@
 class_name VaelorRoarHud
 extends Node
 ## The battle screen's side of Vaelor's Gầm Thét Long Tộc (VaelorRoar; data/enemies.json atk_vaelor_roar). From the attack's data:
-##   hit "ring": {"id", "born", "grow", "px", "past"}   the kit's sonic ring is born on the mouth `born` s from the hit's impact (negative),
+##   hit "ring": {"id", "born", "grow", "px", "past"}   a ring of dust rolls out from his feet (the stamp), the sonic ring is born on the mouth `born` s from the hit's impact (negative),
 ##        swells there for `grow` s (the launch), then flies to the hero's chest and meets it at the impact, and runs on `past` px through
 ##        him as it breaks up (VaelorRoarFx.ring). Each birth makes the chest rune swell.
 ##   attack "roarRune": {"from", "to"}   the chest rune blazes from the first hit's impact + from to the last one's + to (VaelorRoarFx.rune).
@@ -12,7 +12,8 @@ extends Node
 
 const CHEST: Vector2 = Vector2(0.0, -190.0)
 const ASH: String = "res://assets/sprites/vfx/enemy_vaelor/ash_ember_burst"
-const RING: String = "res://assets/sprites/vfx/enemy_vaelor/roar_shockwave_ring"
+const RING: String = "res://assets/sprites/vfx/enemy_vaelor/roar_ring_m"
+const QUAKE: String = "res://assets/sprites/vfx/enemy_vaelor/roar_quake"
 const GLITCH_SEC: float = 0.22
 
 var hud: BattleHUD
@@ -86,7 +87,11 @@ func _blaze(sec: float) -> void:
 
 
 func _ring(idx: int, r: Dictionary, grow: float, travel: float) -> void:
-	var opts: Dictionary = {"grow": grow, "travel": travel, "px": float(r.get("px", 4.2)), "past": float(r.get("past", 90.0)), "from": str(r.get("from", "mouth"))}
+	var opts: Dictionary = {"grow": grow, "travel": travel, "px": float(r.get("px", 4.2)), "past": float(r.get("past", 90.0)), "from": str(r.get("from", "mouth")),
+			"behind": hud.hero_actor, "floor": hud.hero_actor.global_position.y + 4.0}
+	var feet: Vector2 = Vector2(hud.enemy_actor.rig_view().point_world("base").x, hud.enemy_actor.global_position.y + 2.0)
+	FxFlip.play(_world(), QUAKE + "_back", feet, {"px": 3.31, "z": 0, "behind": hud.hero_actor})
+	FxFlip.play(_world(), QUAKE + "_front", feet, {"px": 3.31, "z": 34})
 	_rings[idx] = VaelorRoarFx.ring(_world(), hud.enemy_actor.rig_view(), str(r.get("id", RING)), hud.hero_actor.to_global(CHEST), opts)
 	if is_instance_valid(_rune): _rune.pulse()
 
@@ -102,4 +107,4 @@ func _on_defense(result: String, _dmg: int) -> void:
 		return
 	if ring != null: ring.burst()
 	VaelorRoarFx.glitch(hud, hud.hero_actor, GLITCH_SEC)
-	FxFlip.play(_world(), ASH, hud.hero_actor.to_global(CHEST) + Vector2(-40.0, 0.0), {"px": 5.5, "z": 40})
+	FxFlip.play(_world(), ASH, hud.hero_actor.to_global(CHEST) + Vector2(-40.0, 0.0), {"px": 3.31, "z": 40})

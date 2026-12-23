@@ -10,7 +10,8 @@ extends Node
 ##   {"phantom": 1, "t", "travel"}   the phantom scythe (grave_phantom + two afterimages) leaves the blade level at the hero's chest
 ##       height and crosses him `travel` s later, on across the arena.
 ## The defence: a hit's "graveDodge" says how the hero gets clear of it when he dodges: "hop" (straight up, the mist's billow and the
-## level sweep pass under him) or "leap" (up and back, out of the spikes). A parried phantom shatters on his blade. A mist hit that lands
+## level sweep pass under him), "leap" (up and back, out of the spikes) or "clear" (farther back, and he waits there until the rocks
+## crumble: Vaelor's Void Wave). A parried phantom shatters on his blade. A mist hit that lands
 ## billows round him. "grave_buffs" (VeyrathGrave): "BUFFS -1 TURN", each buff's turns, and a ring of its colour closing on him.
 ## Attached by PassiveHud for every fight; it shows nothing unless the enemy's attacks use it. A second attach only rebinds the FSM.
 
@@ -144,15 +145,16 @@ func _on_defense(result: String, _dmg: int) -> void:
 
 func _hop(hero: UnitActor, kind: String) -> void:
 	var home: Vector2 = hero._home_pos
-	var leap: bool = kind == "leap"
+	var leap: bool = kind != "hop"
+	var clear: bool = kind == "clear"
 	var tw: Tween = hero.create_tween()
 	hero.adopt_action_tween(tw)
 	hero.position = home
 	tw.set_parallel(true)
 	tw.tween_property(hero, "position:y", home.y - (95.0 if leap else 125.0), 0.14).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	tw.tween_property(hero, "position:x", home.x - (130.0 if leap else 20.0), 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.tween_property(hero, "position:x", home.x - (168.0 if clear else (130.0 if leap else 20.0)), 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tw.chain().tween_property(hero, "position:y", home.y, 0.13).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	tw.chain().tween_interval(0.12)
+	tw.chain().tween_interval(0.36 if clear else 0.12)
 	tw.chain().tween_property(hero, "position:x", home.x, 0.24).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
 	tw.chain().tween_callback(hero.set_pose.bind("idle"))
 

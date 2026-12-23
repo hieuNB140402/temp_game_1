@@ -5,93 +5,352 @@
    "frame": {
     "x": 0,
     "y": 0,
-    "w": 60,
-    "h": 56
+    "w": 104,
+    "h": 96
    },
-   "duration": 71
+   "duration": 17
   },
   {
    "filename": "ash_ember_burst 1",
    "frame": {
-    "x": 60,
+    "x": 104,
     "y": 0,
-    "w": 60,
-    "h": 56
+    "w": 104,
+    "h": 96
    },
-   "duration": 71
+   "duration": 17
   },
   {
    "filename": "ash_ember_burst 2",
    "frame": {
-    "x": 120,
+    "x": 208,
     "y": 0,
-    "w": 60,
-    "h": 56
+    "w": 104,
+    "h": 96
    },
-   "duration": 71
+   "duration": 17
   },
   {
    "filename": "ash_ember_burst 3",
    "frame": {
-    "x": 180,
+    "x": 312,
     "y": 0,
-    "w": 60,
-    "h": 56
+    "w": 104,
+    "h": 96
    },
-   "duration": 71
+   "duration": 17
   },
   {
    "filename": "ash_ember_burst 4",
    "frame": {
-    "x": 240,
+    "x": 416,
     "y": 0,
-    "w": 60,
-    "h": 56
+    "w": 104,
+    "h": 96
    },
-   "duration": 71
+   "duration": 17
   },
   {
    "filename": "ash_ember_burst 5",
    "frame": {
-    "x": 300,
+    "x": 520,
     "y": 0,
-    "w": 60,
-    "h": 56
+    "w": 104,
+    "h": 96
    },
-   "duration": 71
+   "duration": 17
   },
   {
    "filename": "ash_ember_burst 6",
    "frame": {
-    "x": 360,
+    "x": 624,
     "y": 0,
-    "w": 60,
-    "h": 56
+    "w": 104,
+    "h": 96
    },
-   "duration": 71
+   "duration": 17
   },
   {
    "filename": "ash_ember_burst 7",
    "frame": {
-    "x": 420,
+    "x": 728,
     "y": 0,
-    "w": 60,
-    "h": 56
+    "w": 104,
+    "h": 96
    },
-   "duration": 71
+   "duration": 17
+  },
+  {
+   "filename": "ash_ember_burst 8",
+   "frame": {
+    "x": 832,
+    "y": 0,
+    "w": 104,
+    "h": 96
+   },
+   "duration": 17
+  },
+  {
+   "filename": "ash_ember_burst 9",
+   "frame": {
+    "x": 936,
+    "y": 0,
+    "w": 104,
+    "h": 96
+   },
+   "duration": 17
+  },
+  {
+   "filename": "ash_ember_burst 10",
+   "frame": {
+    "x": 1040,
+    "y": 0,
+    "w": 104,
+    "h": 96
+   },
+   "duration": 17
+  },
+  {
+   "filename": "ash_ember_burst 11",
+   "frame": {
+    "x": 1144,
+    "y": 0,
+    "w": 104,
+    "h": 96
+   },
+   "duration": 17
+  },
+  {
+   "filename": "ash_ember_burst 12",
+   "frame": {
+    "x": 1248,
+    "y": 0,
+    "w": 104,
+    "h": 96
+   },
+   "duration": 17
+  },
+  {
+   "filename": "ash_ember_burst 13",
+   "frame": {
+    "x": 1352,
+    "y": 0,
+    "w": 104,
+    "h": 96
+   },
+   "duration": 17
+  },
+  {
+   "filename": "ash_ember_burst 14",
+   "frame": {
+    "x": 1456,
+    "y": 0,
+    "w": 104,
+    "h": 96
+   },
+   "duration": 17
+  },
+  {
+   "filename": "ash_ember_burst 15",
+   "frame": {
+    "x": 1560,
+    "y": 0,
+    "w": 104,
+    "h": 96
+   },
+   "duration": 17
+  },
+  {
+   "filename": "ash_ember_burst 16",
+   "frame": {
+    "x": 1664,
+    "y": 0,
+    "w": 104,
+    "h": 96
+   },
+   "duration": 17
+  },
+  {
+   "filename": "ash_ember_burst 17",
+   "frame": {
+    "x": 1768,
+    "y": 0,
+    "w": 104,
+    "h": 96
+   },
+   "duration": 17
+  },
+  {
+   "filename": "ash_ember_burst 18",
+   "frame": {
+    "x": 1872,
+    "y": 0,
+    "w": 104,
+    "h": 96
+   },
+   "duration": 17
+  },
+  {
+   "filename": "ash_ember_burst 19",
+   "frame": {
+    "x": 1976,
+    "y": 0,
+    "w": 104,
+    "h": 96
+   },
+   "duration": 17
+  },
+  {
+   "filename": "ash_ember_burst 20",
+   "frame": {
+    "x": 2080,
+    "y": 0,
+    "w": 104,
+    "h": 96
+   },
+   "duration": 17
+  },
+  {
+   "filename": "ash_ember_burst 21",
+   "frame": {
+    "x": 2184,
+    "y": 0,
+    "w": 104,
+    "h": 96
+   },
+   "duration": 17
+  },
+  {
+   "filename": "ash_ember_burst 22",
+   "frame": {
+    "x": 2288,
+    "y": 0,
+    "w": 104,
+    "h": 96
+   },
+   "duration": 17
+  },
+  {
+   "filename": "ash_ember_burst 23",
+   "frame": {
+    "x": 2392,
+    "y": 0,
+    "w": 104,
+    "h": 96
+   },
+   "duration": 17
+  },
+  {
+   "filename": "ash_ember_burst 24",
+   "frame": {
+    "x": 2496,
+    "y": 0,
+    "w": 104,
+    "h": 96
+   },
+   "duration": 17
+  },
+  {
+   "filename": "ash_ember_burst 25",
+   "frame": {
+    "x": 2600,
+    "y": 0,
+    "w": 104,
+    "h": 96
+   },
+   "duration": 17
+  },
+  {
+   "filename": "ash_ember_burst 26",
+   "frame": {
+    "x": 2704,
+    "y": 0,
+    "w": 104,
+    "h": 96
+   },
+   "duration": 17
+  },
+  {
+   "filename": "ash_ember_burst 27",
+   "frame": {
+    "x": 2808,
+    "y": 0,
+    "w": 104,
+    "h": 96
+   },
+   "duration": 17
+  },
+  {
+   "filename": "ash_ember_burst 28",
+   "frame": {
+    "x": 2912,
+    "y": 0,
+    "w": 104,
+    "h": 96
+   },
+   "duration": 17
+  },
+  {
+   "filename": "ash_ember_burst 29",
+   "frame": {
+    "x": 3016,
+    "y": 0,
+    "w": 104,
+    "h": 96
+   },
+   "duration": 17
+  },
+  {
+   "filename": "ash_ember_burst 30",
+   "frame": {
+    "x": 3120,
+    "y": 0,
+    "w": 104,
+    "h": 96
+   },
+   "duration": 17
+  },
+  {
+   "filename": "ash_ember_burst 31",
+   "frame": {
+    "x": 3224,
+    "y": 0,
+    "w": 104,
+    "h": 96
+   },
+   "duration": 17
+  },
+  {
+   "filename": "ash_ember_burst 32",
+   "frame": {
+    "x": 3328,
+    "y": 0,
+    "w": 104,
+    "h": 96
+   },
+   "duration": 17
+  },
+  {
+   "filename": "ash_ember_burst 33",
+   "frame": {
+    "x": 3432,
+    "y": 0,
+    "w": 104,
+    "h": 96
+   },
+   "duration": 17
   }
  ],
  "meta": {
   "image": "sheet.png",
   "size": {
-   "w": 480,
-   "h": 56
+   "w": 3536,
+   "h": 96
   },
   "loop": false,
   "pivot": [
-   37.8,
-   28.0
-  ],
-  "additive": false
+   66.0,
+   48.0
+  ]
  }
 }
