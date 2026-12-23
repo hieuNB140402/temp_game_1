@@ -1,6 +1,7 @@
 class_name StoryDialog
 extends GearSheet
 ## The story of the hero on show (heroes.json `story`: a title and its parts), read in one scroll under his picture.
+## A part opens with its milestone of the ARCHIVE (ArchiveBook); a shut one says what opens it.
 
 const WIDTH: float = 940.0
 const READ_H: float = 980.0
@@ -14,13 +15,20 @@ func open_for(hero: Dictionary) -> void:
 	read.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	read.mouse_filter = Control.MOUSE_FILTER_PASS
 	read.add_theme_constant_override("separation", 10)
-	for v: Variant in story.get("parts", []) as Array:
-		var part: Dictionary = v as Dictionary
+	var id: String = str(hero.get("id", ""))
+	var goals: Array = ArchiveBook.goals("HEROES", id)
+	var parts: Array = story.get("parts", []) as Array
+	for i: int in range(parts.size()):
+		var part: Dictionary = parts[i] as Dictionary
 		if read.get_child_count() > 0:
 			var gap := Control.new()
 			gap.custom_minimum_size = Vector2(0.0, 12.0)
 			gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			read.add_child(gap)
+		var goal: Dictionary = goals[mini(i, goals.size() - 1)] as Dictionary
+		if not ArchiveBook.is_reached(id, goal):
+			read.add_child(ArchiveArt.locked(goal))
+			continue
 		read.add_child(_wrapped(str(part.get("title", "")), 34, UiKit.GOLD))
 		read.add_child(_wrapped(str(part.get("text", "")), 30, UiKit.CREAM))
 	var scroll: StoneScroll = StoneScroll.make(read)

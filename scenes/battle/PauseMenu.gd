@@ -9,6 +9,7 @@ const ThemeHelper = preload("res://scenes/battle/BattleThemeHelper.gd")
 
 var button: Button
 var available: bool = true
+var ask_first: bool = true   # leaving is a defeat: ask (not in practice)
 var _overlay: ColorRect
 var _card: PanelContainer
 var _main: VBoxContainer
@@ -138,7 +139,10 @@ func _build_dialog() -> void:
 	resume.pressed.connect(close)
 	_main.add_child(resume)
 	var leave: Button = ThemeHelper.make_modal_button("EXIT TO HOME", Color.WHITE, 96, 30, "secondary")   # it only opens the confirmation
-	leave.pressed.connect(_show_confirm)
+	leave.pressed.connect(func() -> void:
+		if ask_first: _show_confirm(); return
+		close()
+		exit_confirmed.emit())
 	_main.add_child(leave)
 	_confirm = VBoxContainer.new()
 	_confirm.add_theme_constant_override("separation", 26)

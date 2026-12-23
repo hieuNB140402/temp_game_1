@@ -1,6 +1,6 @@
 class_name InfoCard
 extends PanelContainer
-## Framed feature card: big pixel icon, title, description and an action button (icon + label). Used by the Modes and Talents tabs.
+## Framed feature card: big pixel icon, title, description and an action button (icon + label). Used by the Modes tab.
 ## The button is a ButtonKit button of `role` (primary: OPEN, HUNT, START...; reward: a [WATCH AD] card); locked, the kit dims it.
 
 var title_label: Label

@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://boosvj0mybcdv" path="res://scenes/home/HomeStageView.gd" id="4_stage"]
 [ext_resource type="Script" uid="uid://b8dlfnghk7ko4" path="res://scenes/home/HomeBottomNav.gd" id="5_nav"]
 [ext_resource type="Script" uid="uid://c7csvkaibm5gl" path="res://scenes/home/ModesTab.gd" id="6_modes"]
-[ext_resource type="Script" uid="uid://dsqrj4du6x0ly" path="res://scenes/home/TalentsTab.gd" id="7_talents"]
+[ext_resource type="Script" path="res://scenes/archive/ArchiveTab.gd" id="7_archive"]
 
 [node name="MainHome" type="Control" unique_id=391764773]
 layout_mode = 3
@@ -94,7 +94,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("6_modes")
 
-[node name="TalentsView" type="Control" parent="TabContent" unique_id=938290619]
+[node name="ArchiveView" type="Control" parent="TabContent" unique_id=938290619]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -102,7 +102,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("7_talents")
+script = ExtResource("7_archive")
 
 [node name="BottomNav" type="Control" parent="." unique_id=1707349733]
 layout_mode = 1

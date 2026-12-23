@@ -1,6 +1,6 @@
 class_name HomeBottomNav
 extends Control
-## Bottom navigation: Shop | Hero | Home | Modes | Talents, each an icon over a caption on a riveted slate tab; the open
+## Bottom navigation: Shop | Hero | Home | Modes | Archive, each an icon over a caption on a riveted slate tab; the open
 ## tab is ember with a gold rim. HOME is the main one: wider, taller than the band, a larger picture with a light behind it.
 
 signal tab_pressed(tab_name: String)
@@ -10,7 +10,7 @@ const TABS: Array[Dictionary] = [
 	{"id": "HERO", "icon": "nav_hero", "text": "HERO"},
 	{"id": "HOME", "icon": "nav_home", "text": "HOME"},
 	{"id": "MODES", "icon": "nav_modes", "text": "MODES"},
-	{"id": "TALENTS", "icon": "nav_talents", "text": "TALENTS"},
+	{"id": "ARCHIVE", "icon": "nav_talents", "text": "ARCHIVE"},
 ]
 
 const HEAD: float = 26.0        # how far HOME stands above the band
@@ -66,3 +66,8 @@ func set_active(tab_id: String) -> void:
 		var b: HomeIconButton = _buttons[id] as HomeIconButton
 		b.set_selected(str(id) == tab_id)
 		b.icon_view.modulate = Color.WHITE if b.lit or str(id) == tab_id else QUIET
+
+
+## A reward waits in that tab.
+func set_dot(tab_id: String, on: bool) -> void:
+	(_buttons[tab_id] as HomeIconButton).dot.visible = on

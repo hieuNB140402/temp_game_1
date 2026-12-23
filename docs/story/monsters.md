@@ -1,0 +1,115 @@
+# Truyện 8 quái vật (THƯ KHỐ, Đợt 1)
+
+Mỗi con ba đoạn: đoạn 1 mở khi gặp lần đầu, đoạn 2 và 3 mở theo số lần hạ.
+
+## Gargoyle
+
+**Tro trong vữa**
+
+Thợ đá của thánh điện có một bí quyết cũ. Đá không tự biết canh gác, nên họ trộn tro cốt người chết vào vữa. Họ tạc cánh, tạc vuốt, tạc lưỡi kiếm. Rồi họ đặt từng bức tượng lên mái, mặt quay về phía những nấm mồ, và báo với các gia đình rằng người thân của họ đã được yên nghỉ.
+
+**Đêm tỉnh giấc**
+
+Nhật Thực Đen đánh thức đá. Nó đánh thức cả tro. Bên trong mỗi bức tượng, có người mở mắt và nhận ra mình không có mí mắt, hít vào và nhận ra mình không có lồng ngực. Họ đập vào vách đá từ bên trong. Nhìn từ bên ngoài, chỉ thấy đôi cánh bắt đầu cử động.
+
+**Tiếng kêu duy nhất**
+
+Tượng không có cổ họng. Nó chỉ có cánh tay cầm kiếm. Mỗi nhát chém là một người bị xây kín trong bóng tối, xin được thả ra bằng cách duy nhất còn lại. Khi đá vỡ, có thể nghe thấy một tiếng thở dài. Tro lắng xuống, và đến sáng, gió lại đưa nó trở về mái nhà.
+
+## Lính Giáo Gargoyle
+
+**Lính gác cổng**
+
+Cùng một tay thợ tạc với những bức tượng trên mái, nhưng chúng được làm ra để đứng ở cổng. Giáo dài, lưng thẳng, mũi giáo quay ra ngoài để chặn kẻ trộm mộ. Suốt hai trăm năm không ai đến trộm gì cả, và vào ngày lễ các tu sĩ vẫn treo vòng hoa lên chúng.
+
+**Mệnh lệnh cuối**
+
+Đêm làm lễ, các giám mục là những người chạy trước. Ra đến cổng, người cuối cùng quay lại, nói với đá một câu rồi kéo cửa đóng sập sau lưng. Không cho ai ra. Đó là mệnh lệnh đầu tiên những lính giáo nhận được khi đã tỉnh, và chúng tự hào vì có một mệnh lệnh.
+
+**Vâng lời**
+
+Chúng đã làm rất tốt. Những bộ xương sau cổng nằm thành hàng ngay ngắn, bộ nào cũng có vết giáo giữa hai bả vai. Những người ấy không tấn công ai. Họ đang chạy về phía cửa. Đến giờ, mũi giáo vẫn quay về bất cứ ai trông như muốn rời đi.
+
+## Pháp Sư Kobold
+
+**Kẻ giữ lò**
+
+Dưới nền thánh điện có một lò lửa, và dưới lò lửa lúc nào cũng có kobold. Chúng cho lò ăn, quét tro, ngủ tựa vào vách gạch. Người ở trên không ai biết tên chúng. Lửa cháy tốt thì có một ổ bánh rơi xuống theo máng. Lửa cháy kém thì không có gì.
+
+**Thứ rơi xuống theo máng**
+
+Dần dần, Dòng Tu gửi xuống những thứ khác để đốt, bọc trong vải trắng. Kobold đem đốt. Có những bọc vẫn còn ấm. Một con già buột miệng nói ra điều đó, và tối hôm ấy không có bánh. Từ đó không ai nhắc đến những bọc còn ấm nữa, và lửa chưa bao giờ thiếu thứ để cháy.
+
+**Ngọn lửa đói**
+
+Giờ không còn ai gửi gì xuống nữa. Máng im lìm, lò lụi dần, và lũ kobold leo lên cầu thang để tìm thứ gì đó cháy được. Chúng mang lửa trong tay, vì đó là thứ duy nhất từng nuôi sống chúng. Chúng nhìn người lạ bằng ánh mắt trước kia chúng nhìn ổ bánh.
+
+## Quạ Mỏ Sọ
+
+**Bãi xác Quân Đoàn**
+
+Khi đội tiên phong của Quân Đoàn Thành Lũy Cổ ngã xuống, quạ từ ba thung lũng kéo về. Có đủ cho tất cả. Có đủ cho cả tháng trời. Con quạ nhỏ nhất không chen được vào những cái xác mà lũ kia đã chọn, nên nó đi tìm một người vẫn còn cử động.
+
+**Người đầu tiên**
+
+Đó là một người cầm cờ gãy cả hai chân. Anh nói chuyện với con chim để khỏi phải ở một mình, và kể cho nó nghe tên những người nằm quanh đó, lần lượt từng người. Anh mất hai ngày mới đọc hết danh sách. Con quạ đã không đợi lâu đến thế. Khi nó ngẩng đầu lên, chiếc sọ đi theo.
+
+**Điểm danh**
+
+Nó không bao giờ gỡ được chiếc sọ ra. Nó lớn lên bên trong, năm này qua năm khác, dưới bầu trời mưa tro. Thỉnh thoảng cái hàm mấp máy, và một danh sách tên người vang lên bằng giọng khô khốc, kiên nhẫn, đủ từng người trong đội tiên phong, đúng thứ tự. Danh sách dừng lại ngay trước tên người đội trưởng. Người đội trưởng đã bước đi được.
+
+## Thầy Tà Lồng Đèn
+
+**Người cầm đèn**
+
+Từng có một người cầm đèn đi trong sương để người chết khỏi lạc đường. Ông thuộc lối đi bằng số bước chân. Ông không bao giờ ngoái lại, vì người chết không thích bị đếm, và lúc nào ông cũng nghe thấy họ ở phía sau, lặng lẽ như một giáo đoàn.
+
+**Món vay**
+
+Đêm Nhật Thực Đen, ngọn đèn tắt. Trong bóng tối, những kẻ lặng lẽ bắt đầu gào thét và níu lấy áo choàng của ông. Có thứ gì đó trong sương ngỏ ý cho ông mượn lửa. Nó đòi rất ít. Mỗi đêm đèn cháy là một linh hồn, do bên cho vay tự chọn.
+
+**Đoàn người**
+
+Giờ ngọn đèn cháy màu xanh, và lũ quỷ ông gọi ra chỉ là những kẻ đến thu nợ. Người chết vẫn đi theo phía sau. Họ thấy ánh sáng ở đằng trước và tin rằng mình sắp đến nơi. Ông không còn đếm bước nữa. Ông sợ phải biết đoàn người đã dài đến đâu.
+
+## Malvok
+
+**Người giữ chìa**
+
+Thánh điện có một người giữ chìa tên Malvok. Người ta chọn hắn vì hắn không bao giờ hỏi. Hắn đếm người vào khu giam, đếm người ra, và ghi cả hai con số vào sổ. Trong bảy đêm trước nghi lễ, hai con số ấy không khớp nhau. Hắn vẫn ghi.
+
+**Đêm thứ bảy**
+
+Người cuối cùng trong khu giam là một nữ tu trẻ. Cô không khóc. Cô chỉ hỏi chùm chìa khóa có nặng không. Malvok trả lời là không, rồi giao cô cho những người đứng chờ. Một canh giờ sau, bầu trời nứt ra.
+
+**Sắt và gỉ**
+
+Lời thề không cho hắn rời cửa, và cũng không cho hắn chết. Hắn nung chảy chùm chìa khóa, đóng từng chiếc vào xương mình, để không ai bắt hắn mở cửa thêm lần nào nữa. Sắt gỉ. Xương mục. Câu hỏi thì vẫn còn. Mỗi khi có tiếng bước chân lại gần, hắn gầm lên thật to, để khỏi phải trả lời.
+
+## Vaelor
+
+**Đêm đầu tiên**
+
+Vaelor là một kỵ sĩ mang dòng máu rồng, và hắn đến trước Vết Nứt khi tro còn ấm. Mọi người khác đều đang chạy theo hướng ngược lại. Hắn cắm kiếm xuống nền gạch vỡ và đứng chắn trước khe hở. Hắn định giữ nó đến sáng. Từ đó đến giờ chưa có buổi sáng nào.
+
+**Hai gương mặt**
+
+Thứ đi ra đầu tiên mang gương mặt vợ hắn. Nó biết cả cái tên hắn chỉ gọi khi hai người ở riêng. Hắn chém nó. Thứ thứ hai mang gương mặt anh trai hắn, và nó không nói gì. Nó chỉ dang tay ra. Hắn chém nốt. Cả hai đều chảy máu.
+
+**Sức nặng**
+
+Sức hút của Vết Nứt đã ngấm vào lưỡi kiếm, mỗi lần vung lại nặng thêm. Hắn có thể bỏ đi. Nhưng nếu dừng lại, hắn sẽ phải nghĩ về hai người đã chảy máu, và tự hỏi có thật Vết Nứt đã tạo ra họ hay không. Vì thế hắn chém mọi thứ lại gần mà có gương mặt.
+
+## Veyrath
+
+**Kẻ đưa tiễn**
+
+Trước Nhật Thực Đen, hắn không mang cái tên nào để người đời nguyền rủa. Hắn đến bên mọi giường bệnh, mỗi linh hồn một nhát hái nhẹ, rồi rời đi trước khi nến tắt. Người hấp hối đôi khi cảm ơn hắn. Hắn không bao giờ đáp. Có cảm xúc với công việc này là điều không phải phép.
+
+**Một lần nếm**
+
+Rồi đến một đêm có nhiều người chết hơn số nhát hái của hắn. Họ nằm thành đống và gọi hắn. Hắn mệt, và hắn tò mò, nên hắn đưa một linh hồn vào miệng. Chỉ một. Từ đó không gì khác còn có vị. Rượu trên bàn thờ cũng không, tro cũng không, cả những người chết thanh thản cũng không.
+
+**Vụ gặt chậm**
+
+Hắn phát hiện nỗi sợ làm linh hồn sẫm hơn, đậm hơn, nên hắn không vội. Hắn giữ con mồi sống nhiều ngày liền. Hắn ngồi trên ghế của người canh giữ, đáp lại lời cầu nguyện bằng im lặng, và lắng nghe những ngôi làng quỳ xuống. Phía sau hắn, ở bờ bên kia Vết Nứt, có thứ gì đó đã bắt đầu để ý xem hắn ăn ngon đến thế nào.

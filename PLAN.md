@@ -710,7 +710,24 @@
   - 440 HP / 56 ATK / 22 DEF, 3,600 Gems; Veyrath falls in 18 to 21 actions (spec 11). All four heroes and everything else: day 77 (spec 12).
   - Sounds: every cut is the owner's recording (`vv_slash`), the effects are synthesised (`synth_valeria.py`): deep, bursting and dry.
   - DoD: every test suite, both layout languages (456 states, 0 failures), data, sound and language checks and 2 bot runs clean in a copy with the same code (`test_valeria` is new, 213 checks). Open: not run on the Pixel 3 or heard on a phone.
+- [x] **Task 20.27: the ARCHIVE tab (THƯ KHỐ), batch 1: the tab, the monsters, the characters** DONE 2026-12-23
+  - Owner request: replace TALENTS with a tab of small features. Eight sections on a grid of cards (monsters, characters, chronicle, relics, achievements, practice, effect dictionary, records) in three batches; sections not built yet say COMING SOON.
+  - `data/archive.json`, `ArchiveBook` (save key `archive`: met, kills, wins, claimed), `scenes/archive/` (`ArchiveTab`, `ArchiveShelf`, `ArchiveEntry`, `ArchiveArt`). A page has the unit on the dais, milestones that pay Gold and Gems once, a story part per milestone and an enemy's attacks (gold mark: parry or dodge, red: dodge only). Red dots up to the bottom bar.
+  - The eight monster stories (24 parts, both languages) and the canon behind them are approved: `docs/story/canon.md`, `docs/story/monsters.md`. The hero stories open with the same milestones, also in `StoryDialog`.
+  - Rewards from the sim, chosen by the owner: 725 Gems and 42,800 Gold with three heroes (840 and 50,800 with four); everything on day 41 instead of 47 (three heroes), 70 instead of 77 (four).
+  - TALENTS is gone: the skill tree opens from Home and the Hero tab; Temper Blade (200 Gold, no effect) is removed. Counting starts at zero for a save from before.
+  - DoD: approved on `build/demo/archive/`; `test_archive` is new (151 checks); 50 of 50 test runs, `test_stand_home` and the bot clean in a copy with the same code. Open: the Pixel 3; batch 2 (achievements, records, dictionary, practice); batch 3 (chronicle, relics).
 - [x] **Task 20.28: a colour for every tab of the bottom bar** DONE 2026-12-23
   - Owner request: the tab icons in different colours, not all violet. SHOP green, HERO blue, HOME gold, MODES red; the ARCHIVE keeps the violet, and so do the Skills and Stats buttons. The pictures are the same: only their violet moves.
   - `TINT` in `art_src/ui_icons/make_icons.py` (hue in the shadows and in the light, saturation, brightness); the masters stay as the owner drew them. Writes the atlas cells and `ui/big/nav_*.png`.
   - DoD: approved on `build/demo/tab_colors/`; `test_home`, `test_hero`, `test_shop` and `test_layout` clean in a copy with the same code. Open: the look on a phone.
+- [x] **Task 20.29: the ARCHIVE, batch 2: achievements, practice, the effect dictionary, records** DONE 2026-12-23
+  - Achievements: 10 kinds with 3 tiers each (`archive.json` `feats`), one CLAIM for all that wait. `BattleTally` counts a fight (Perfects, Staggers, Executions, fights without a scratch, the longest run of Perfects, the biggest hit) and writes once when it ends, in every mode.
+  - Records (`ArchiveRecords`): the same counts, the modes' bests, the collection. Dictionary (`lexicon`): 46 entries, every row of `StatusBook` and the basics.
+  - Practice: a met enemy, one attack or all (`ArchiveDrill`), then a fight in `ExpeditionManager` mode "PRACTICE" run by `PracticeCoach`: he attacks without end, the hero is healed after each hit, counters, SLOW (60%), nothing counted or paid; leaving goes back to the ARCHIVE.
+  - Rewards from the sim, chosen by the owner: 300 / 900 / 2,000 Gold and 5 / 10 / 15 Gems a tier (32,000 and 300 in all). With all four heroes and every skill at level 5: day 69 instead of 73. The Perfects per fight in the sim are a guess (`feat_skill`).
+  - DoD: approved on `build/demo/archive/dot2_*`; `test_archive_more` is new (147 checks: every enemy trained); all suites, `test_stand_home` and the bot clean in a copy with the same code. Open: the Pixel 3; batch 3 (chronicle, relics).
+- [x] **Task 20.30: the ARCHIVE, batch 3: the chronicle and the Relics** DONE 2026-12-23
+  - Chronicle (`archive.json` `chronicle`, `ArchiveChronicle`): a prologue and a passage for each of the 20 stages, open once the stage is cleared; the screen opens on the newest. Relics (`relics`, `ArchiveRelics`): the origin of each of the 12, a black shape until found. Reading only, no reward (the owner's choice). All eight cards are open.
+  - The 33 texts are approved in both languages: `docs/story/chronicle.md`.
+  - DoD: approved on `build/demo/archive/dot3_*`; `test_archive_more` checks a passage per stage and an origin per Relic; all suites, `test_stand_home` and the bot clean in a copy with the same code. Open: the Pixel 3.

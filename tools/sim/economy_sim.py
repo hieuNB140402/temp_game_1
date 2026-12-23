@@ -20,6 +20,8 @@ def load(name, default=None):
 
 
 STAGES = load('stages.json')['stages']
+ARCHIVE = load('archive.json')
+ENEMY_RANK = {e['id']: e.get('rank', 'B') for e in load('enemies.json')['enemies']}
 EQ = {e['id']: e for e in load('equipment.json')['equipmentTemplates']}
 BOXES = {b['id']: b for b in load('lootboxes.json')['lootboxes']}
 HEROES = {h['id']: h for h in load('heroes.json')['heroes']}
@@ -72,6 +74,7 @@ class Player:
         self.relics = {}               # id -> level
         self.pity = 0
         self.owned_heroes = 1
+        self.arch_rng = random.Random(rng.random()); self.arch_kills = {}; self.arch_wins = {}; self.arch_paid = {}
         self.heroes = {'hero_aldric_veyr'}   # the free hero; the others are bought in the order of their price
         self.claimed_quests = set()
         self.login_day = 0
@@ -337,6 +340,39 @@ class Player:
             self.relic_roll('CHAPTER_BOSS' if st.get('isBoss') else 'BOSS')
         if first: self.stage = si + 1
         self.log['runs'] += 1
+        self.archive_fights(st)
+
+    # ---------------------------------------------------------------- the ARCHIVE's milestones (data/archive.json); the modes' fights are left out, so the real player is a little faster
+    def archive_fights(self, st):
+        if ARCHIVE is None or not self.S['archive']: return
+        hero = next((h for h in HEROES if h in self.heroes and self.arch_wins.get(h, 0) < max(g['need'] for g in ARCHIVE['heroGoals'] if g['type'] == 'wins')), 'hero_aldric_veyr')   # he plays the hero that still has a goal
+        for n in st['nodes']:
+            if n.get('type') != 'BATTLE': continue
+            e = self.arch_rng.choice(n.get('enemyPool') or [n['enemyId']])
+            self.arch_kills[e] = self.arch_kills.get(e, 0) + 1
+            self.arch_wins[hero] = self.arch_wins.get(hero, 0) + 1
+        self.archive_claim()
+
+    def archive_claim(self):
+        rows = [(m['id'], ARCHIVE['monsterGoals'][ENEMY_RANK[m['id']]], self.arch_kills.get(m['id'], 0)) for m in ARCHIVE['monsters']]
+        rows += [(h, ARCHIVE['heroGoals'], None) for h in HEROES if h in self.heroes]
+        fights = sum(self.arch_wins.values())   # the achievements: an average player's count per fight (a guess; `feat_skill` scales it)
+        k = self.S['feat_skill']
+        run_len = 5 if fights * k >= 30 else 0
+        if fights * k >= 300: run_len = 12
+        if fights * k >= 1200: run_len = 25
+        stat = {'perfectParry': 1.5 * fights * k, 'perfectDodge': 0.7 * fights * k, 'bestChain': run_len, 'wins': fights, 'stagger': 0.35 * fights, 'execute': 0.25 * fights, 'flawless': 0.12 * fights * k,
+                'flawlessElite': 0.04 * fights * k, 'stages': self.stage, 'abyss': self.abyss_floor}
+        if self.S['feats']: rows += [(f['id'], f['goals'], stat[f['goals'][0]['type']]) for f in ARCHIVE.get('feats', [])]
+        src, self.src = self.src, 'archive'
+        for uid, goals, kills in rows:
+            for i, g in enumerate(goals):
+                if (uid, i) in self.arch_paid: continue
+                have = kills if kills is not None else {'open': 1, 'wins': self.arch_wins.get(uid, 0), 'skills': sum(1 for k in self.nodes_bought if k[0] == uid)}[g['type']]
+                if have < g['need']: continue
+                self.arch_paid[(uid, i)] = self.day
+                self.add('gold', g['gold']); self.add('gems', g['gems'])
+        self.src = src
 
     # ---------------------------------------------------------------- the day
     def play_day(self):
@@ -471,7 +507,7 @@ class Player:
         if 'with_skills' not in d and 'everything' in d and 'skills' in d: d['with_skills'] = self.day
 
 
-DEFAULT_S = {'heroes_wanted': ['hero_hellfire_samurai', 'hero_althea_cineris'], 'save_for_third': True, 'relic_smart': False, 'drop_mult': 1.0, 'mode_stone_mult': 1.0, 'bounty_golden': 1.0, 'ember_drops': None, 'minutes': 90, 'ads': 0, 'afk_claims': 2, 'gate': 0.92, 'afk_mult': 1.0, 'stage_gold_mult': 1.0, 'stage_stone_mult': 1.0, 'stage_gems_mult': 1.0, 'first_clear_gems_mult': 1.0,
+DEFAULT_S = {'archive': 1, 'feats': 1, 'feat_skill': 1.0, 'heroes_wanted': ['hero_hellfire_samurai', 'hero_althea_cineris'], 'save_for_third': True, 'relic_smart': False, 'drop_mult': 1.0, 'mode_stone_mult': 1.0, 'bounty_golden': 1.0, 'ember_drops': None, 'minutes': 90, 'ads': 0, 'afk_claims': 2, 'gate': 0.92, 'afk_mult': 1.0, 'stage_gold_mult': 1.0, 'stage_stone_mult': 1.0, 'stage_gems_mult': 1.0, 'first_clear_gems_mult': 1.0,
              'ember_mult': 1.0, 'tree_ember_mult': 1.0, 'tree_gold_mult': 1.0, 'upgrade_gold_mult': 1.0, 'upgrade_stone_mult': 1.0, 'relic_cost_mult': 1.0, 'relic_chance_mult': 1.0,
              'mode_mult': 1.0, 'mode_gems_mult': 1.0, 'offer_mult': 1.0, 'login_mult': 1.0, 'hero_price_mult': 1.0, 'chest_gold_mult': 1.0, 'chest_gem_mult': 1.0, 'reserve_gold': 1500,
              'reserve_gems_hero': 0, 'max_gold_chests': 4, 'max_gem_chests': 4, 'buy_a_chests': True, 'treasure_rank': 'S', 'modes': True, 'skill_gold': None, 'skill_patience': 3.0, 'skill_first': True, 'skill_heroes': 3, 'ads_login': True, 'ads_chest': True}
@@ -517,6 +553,7 @@ def main():
     for k, v in res.items():
         v = sorted(v); print('  %-10s %3d / %3d / %3d' % (k, v[len(v) // 10], v[len(v) // 2], v[(9 * len(v)) // 10]))
     p = last[0]
+    if p.arch_paid: print('  archive milestones paid %d (gold %d, gems %d), days: %s' % (len(p.arch_paid), p.inc['archive']['gold'], p.inc['archive']['gems'], ' '.join('%s.%d:%d' % (k[0].split('_', 1)[1], k[1] + 1, d) for k, d in sorted(p.arch_paid.items(), key=lambda kv: kv[1]))))
     print('  last run: runs %d, A chests %d, S chests %d, merges %d, ads %d, upgrade gold %d, wallet %s' % (p.log['runs'], p.log['chests_a'], p.log['chests_s'], p.log['merges'], p.log['ads'], p.log['upgrade_gold'], {k: round(v) for k, v in p.w.items()}))
     if a.report:
         print('  income per day (average of the first %d days of the last run), by source:' % a.report)

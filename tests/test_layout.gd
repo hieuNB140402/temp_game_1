@@ -82,12 +82,13 @@ func _home(tag: String, vp: Vector2, safe: Rect2) -> void:
 	var sc: Node = load("res://scenes/home/MainHome.tscn").instantiate()
 	sv.add_child(sc)
 	await _wait(30)
-	for t: String in ["HOME", "SHOP", "HERO", "MODES", "TALENTS"]:
+	for t: String in ["HOME", "SHOP", "HERO", "MODES", "ARCHIVE"]:
 		sc.call("switch_tab", t)
 		await _wait(12)
 		_check(sc, safe, "%s home/%s" % [tag, t])
 	await _shop_states(tag, sc, safe)
 	await _hero_states(tag, sc, safe)
+	await _archive_states(tag, sc, safe)
 	sc.call("switch_tab", "HOME")
 	await _wait(6)
 	for m: String in ["SettingsModal"]:
@@ -347,3 +348,31 @@ func _survival_field(tag: String, vp: Vector2, safe: Rect2) -> void:
 	prog["clearedStages"] = {}
 	sv.queue_free()
 	await _wait(2)
+
+
+## The shelves of the ARCHIVE and the page of an enemy and a hero.
+func _archive_states(tag: String, sc: Node, safe: Rect2) -> void:
+	ArchiveBook.note_met("enemy_malvok")
+	for row: Array in [["MONSTERS", "enemy_malvok"], ["HEROES", "hero_aldric_veyr"]]:
+		sc.call("_open_archive", row[0])
+		await _wait(8)
+		var host: Node = (sc as MainHome).popup_host
+		var shelf: ArchiveShelf = host.get_child(host.get_child_count() - 1) as ArchiveShelf
+		_check(shelf, safe, "%s archive/%s" % [tag, row[0]])
+		shelf.read(str(row[1]))
+		await _wait(8)
+		_check(shelf.get_child(shelf.get_child_count() - 1), safe, "%s archive/%s" % [tag, row[1]])
+		shelf.queue_free()
+		await _wait(2)
+	for section: String in ["FEATS", "RECORDS", "LEXICON", "CHRONICLE", "RELICS", "PRACTICE"]:
+		sc.call("_open_archive", section)
+		await _wait(8)
+		var screens: Node = (sc as MainHome).popup_host
+		var screen: GearSheet = screens.get_child(screens.get_child_count() - 1) as GearSheet
+		_check(screen, safe, "%s archive/%s" % [tag, section])
+		if section == "PRACTICE":
+			(screen as ArchiveShelf).read("enemy_malvok")
+			await _wait(8)
+			_check(screen.get_child(screen.get_child_count() - 1), safe, "%s archive/drill" % tag)
+		screen.queue_free()
+		await _wait(2)

@@ -4,8 +4,8 @@ The English text of a field is the translation KEY (data/i18n/vi_*.json maps it 
 Loc.t() looks it up for a text the code builds)."""
 import json, os, sys
 
-FILES = ['skills', 'skill_tree', 'heroes', 'enemies', 'equipment', 'lootboxes', 'stages', 'quests', 'relics', 'expedition', 'modes']
-TEXT_KEYS = ('name', 'title', 'desc', 'info', 'label', 'short', 'epithet', 'archetype')
+FILES = ['skills', 'skill_tree', 'heroes', 'enemies', 'equipment', 'lootboxes', 'stages', 'quests', 'relics', 'expedition', 'modes', 'archive']
+TEXT_KEYS = ('name', 'title', 'desc', 'info', 'label', 'short', 'epithet', 'archetype', 'text')
 SKIP_KEYS = ('_doc', 'gimmick')
 
 

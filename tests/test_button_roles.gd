@@ -339,13 +339,31 @@ func t_modes() -> void:
 	home.queue_free()
 	await a.wait(4)
 	a.rich_save()
-	home = await a.make_home("TALENTS")
-	a.screen("Talents tab", home.talents_view, false)
-	a.chk("Talents tab: SKILL TREE OPEN and TEMPER BLADE are both primary (a spend, like BUY)", Audit.role_of(home.talents_view._tree_card.button) == "primary" and Audit.role_of(home.talents_view._temper_card.button) == "primary")
-	a.sm.data["currencies"]["gold"] = 100
-	home.talents_view.refresh()
+	home = await a.make_home("ARCHIVE")
+	a.screen("Archive tab", home.archive_view, false)
+	ArchiveBook.note_met("enemy_malvok")
+	home._open_archive("MONSTERS")
 	await a.wait(8)
-	a.screen("Talents tab, poor (TEMPER BLADE locked)", home.talents_view, false)
+	var shelf: ArchiveShelf = home.popup_host.get_child(home.popup_host.get_child_count() - 1) as ArchiveShelf
+	a.screen("Archive: the monsters", shelf, true)
+	shelf.read("enemy_malvok")
+	await a.wait(8)
+	var page: ArchiveEntry = shelf.get_child(shelf.get_child_count() - 1) as ArchiveEntry
+	a.chk("Archive page: CLAIM is primary", Audit.role_of(page.claim_btn) == "primary")
+	a.screen("Archive: the page of an enemy", page, true)
+	shelf.queue_free()
+	await a.wait(4)
+	for section: String in ["FEATS", "RECORDS", "LEXICON", "CHRONICLE", "RELICS", "PRACTICE"]:
+		home._open_archive(section)
+		await a.wait(8)
+		var top: GearSheet = home.popup_host.get_child(home.popup_host.get_child_count() - 1) as GearSheet
+		a.screen("Archive: %s" % section, top, true)
+		if section == "PRACTICE":
+			(top as ArchiveShelf).read("enemy_malvok")
+			await a.wait(8)
+			a.screen("Archive: the attacks to train", top.get_child(top.get_child_count() - 1), true)
+		top.queue_free()
+		await a.wait(4)
 	await a.clean()
 
 

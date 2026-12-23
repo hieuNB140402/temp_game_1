@@ -65,6 +65,7 @@ func create_default_save(now_ts: int = -1) -> Dictionary:
 			},
 		},
 		"inventory": [],
+		"archive": {"met": [], "kills": {}, "wins": {}, "claimed": {}, "stats": {}},   # ArchiveBook: enemies met and beaten, fights won per hero, milestones paid, lifetime counts
 		"relics": {"owned": {}, "equipped": {}},   # RelicVault: {id: level} and {hero_id: [id per slot]}
 		"abyss": {"bestFloor": 0, "claimed": [], "runs": 0},   # Endless Abyss (AbyssRun): highest floor cleared, first-clear rewards taken
 		"cursed": {"marks": {}, "last": []},   # Cursed Expedition (CursedRun): best Curse count per stage "ch:st", the last pick

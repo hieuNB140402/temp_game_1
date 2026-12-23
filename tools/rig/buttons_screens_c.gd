@@ -1,9 +1,9 @@
 extends "res://tools/rig/buttons_screens_base.gd"
-## Phase 4A captures, part C: the Modes and Talents tabs and the mode sheets opened from them (43..61).
-##   godot --path <copy> --resolution 1080x1920 --fixed-fps 30 -s tools/rig/buttons_screens_c.gd -- <out dir> [modes talents sheets]
+## Phase 4A captures, part C: the Modes and Archive tabs and the mode sheets opened from them (43..61).
+##   godot --path <copy> --resolution 1080x1920 --fixed-fps 30 -s tools/rig/buttons_screens_c.gd -- <out dir> [modes archive sheets]
 ##   43 modes_top, 44 adrewards_orphan (no button opens it, only tests do), 45 modes_bottom (Boss Rush and Survival still shut: their cards show the lock), 46 modes_bottom_open (all open),
 ##   47 modes_all_locked (a new save: every card shut), 48 modes_spent (no Treasure map left today, no Trial tries left),
-##   49 talents, 50 talents_poor (TEMPER BLADE with too little Gold),
+##   49 archive, 50 archive_monsters, 62..65 and 68 the pages of enemies, 66 archive_heroes, 67 the page of a hero,
 ##   51 bounty_sheet, 52 bounty_claimed (one poster claimed), 53 bossrush_sheet, 54 bossrush_claimed (the Normal rush claimed, the others open),
 ##   55 trial_sheet, 56 trial_no_tries (FIGHT shut, +1 TRY ad), 57 treasure_sheet, 58 treasure_tier1 (another vault picked, tier 3 locked),
 ##   59 cursed_picker (START shut), 60 cursed_picked (one Curse, START open), 61 cursed_full (three taken, the rest greyed)
@@ -12,7 +12,7 @@ extends "res://tools/rig/buttons_screens_base.gd"
 func _tag() -> String: return "c"
 
 
-func _groups() -> Array[String]: return ["modes", "talents", "sheets", "orphans"]
+func _groups() -> Array[String]: return ["modes", "archive", "sheets", "orphans"]
 
 
 func _modes_scroll(home: MainHome, y: int) -> void:
@@ -56,14 +56,82 @@ func g_modes() -> void:
 	snap(48, "modes_spent")
 
 
-func g_talents() -> void:
+## The save the ARCHIVE shots use: six of the eight enemies met, some milestones reached, some claimed.
+func archive_save() -> void:
 	rich_save()
-	var home: MainHome = await make_home("TALENTS")
-	snap(49, "talents")
-	sm.data["currencies"]["gold"] = 100
-	home.talents_view.refresh()
-	await _wait(8)
-	snap(50, "talents_poor")
+	sm.data["archive"] = {"met": ["enemy_gargoyle", "enemy_spearman", "enemy_kobold_mage", "enemy_lantern_warlock", "enemy_malvok", "enemy_veyrath"],
+		"kills": {"enemy_gargoyle": 27, "enemy_spearman": 6, "enemy_kobold_mage": 3, "enemy_malvok": 14, "enemy_veyrath": 1},
+		"wins": {"hero_aldric_veyr": 34}, "claimed": {"enemy_gargoyle": [0, 1], "enemy_kobold_mage": [0], "enemy_malvok": [0], "hero_aldric_veyr": [0], "feat_wins": [0], "feat_perfectParry": [0]},
+		"stats": {"parry": 212, "perfectParry": 88, "dodge": 131, "perfectDodge": 34, "hits": 97, "stagger": 23, "execute": 14, "flawless": 6, "flawlessElite": 1, "bestChain": 9, "bestHit": 1264, "losses": 7}}
+
+
+func _page(home: MainHome, section: String, id: String, num: int, shot: String, scroll: int = 0) -> void:
+	home._open_archive(section)
+	await _wait(10)
+	var shelf: ArchiveShelf = home.popup_host.get_child(home.popup_host.get_child_count() - 1) as ArchiveShelf
+	if id.is_empty(): snap(num, shot)
+	else:
+		shelf.read(id)
+		await _wait(20)
+		var page: ArchiveEntry = shelf.get_child(shelf.get_child_count() - 1) as ArchiveEntry
+		page._scroll.scroll_vertical = scroll
+		await _wait(6)
+		snap(num, shot)
+	shelf.queue_free()
+	await _wait(4)
+
+
+func g_archive() -> void:
+	archive_save()
+	var home: MainHome = await make_home("ARCHIVE")
+	await _wait(10)
+	snap(49, "archive")
+	await _page(home, "MONSTERS", "", 50, "archive_monsters")
+	await _page(home, "MONSTERS", "enemy_malvok", 62, "archive_malvok")
+	await _page(home, "MONSTERS", "enemy_malvok", 63, "archive_malvok_low", 100000)
+	await _page(home, "MONSTERS", "enemy_gargoyle", 64, "archive_gargoyle")
+	await _page(home, "MONSTERS", "enemy_veyrath", 65, "archive_veyrath")
+	await _page(home, "HEROES", "", 66, "archive_heroes")
+	await _page(home, "HEROES", "hero_aldric_veyr", 67, "archive_aldric")
+	await _page(home, "MONSTERS", "enemy_lantern_warlock", 68, "archive_warlock")
+	var n: int = 69
+	for sec: String in ["FEATS", "RECORDS", "LEXICON", "PRACTICE"]:
+		home._open_archive(sec)
+		await _wait(10)
+		snap(n, "archive_" + sec.to_lower())
+		var top: Node = home.popup_host.get_child(home.popup_host.get_child_count() - 1)
+		if sec == "PRACTICE":
+			(top as ArchiveShelf).read("enemy_malvok")
+			await _wait(12)
+			snap(73, "archive_drill")
+		top.queue_free()
+		n += 1
+		await _wait(4)
+	for sec: String in ["CHRONICLE", "RELICS"]:
+		home._open_archive(sec)
+		await _wait(10)
+		var tale: GearSheet = home.popup_host.get_child(home.popup_host.get_child_count() - 1) as GearSheet
+		var bar: ScrollContainer = tale.find_children("*", "ScrollContainer", true, false)[0] as ScrollContainer
+		snap(n + 10, "archive_" + sec.to_lower())
+		bar.scroll_vertical = 0
+		await _wait(6)
+		snap(n + 11, "archive_" + sec.to_lower() + "_top")
+		tale.queue_free()
+		n += 2
+		await _wait(4)
+	home.queue_free()
+	await _wait(4)
+	em.call("start_practice", PracticeCoach.node("enemy_malvok", "Ripper Combo"))
+	var fight: Node = keep((load("res://scenes/battle/BattleScene.tscn") as PackedScene).instantiate())
+	root.add_child(fight)
+	var fsm: BattleFSM = (fight.find_child("PracticeCoach", true, false) as PracticeCoach).fsm if fight.find_child("PracticeCoach", true, false) != null else null
+	for shot: int in range(3):
+		for f: int in range(400):
+			await process_frame
+			if fsm != null and fsm.current_state == BattleFSM.State.ENEMY_HIT_RESOLVE: break
+		await _wait(8 + shot * 6)
+		snap(74 + shot, "practice_%d" % shot)
+		await _wait(50)
 
 
 func _modes_home() -> MainHome:

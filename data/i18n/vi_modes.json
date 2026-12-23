@@ -1,5 +1,5 @@
 {
- "_doc": "Vietnamese table of the modes code (worker S3): the Modes tab cards and sheets (Bounty Hunt, Boss Rush, Trial Tower, Treasure Hunt, Cursed Expedition), the Talents tab and the battle overlays of the seven endgame modes (scenes/modes). English text (as the code writes it, %d / %s placeholders kept in order) -> Vietnamese. Time spans: NG = ngay (day), H = gio (hour), P = phut (minute). A key another table already has is not repeated here.",
+ "_doc": "Vietnamese table of the modes code (worker S3): the Modes tab cards and sheets (Bounty Hunt, Boss Rush, Trial Tower, Treasure Hunt, Cursed Expedition) and the battle overlays of the seven endgame modes (scenes/modes). English text (as the code writes it, %d / %s placeholders kept in order) -> Vietnamese. Time spans: NG = ngay (day), H = gio (hour), P = phut (minute). A key another table already has is not repeated here.",
  "TRIAL MODES": "CHẾ ĐỘ THỬ THÁCH",
  "Pick your path across a vault map: battles, traps, chests, a merchant, an altar and a keeper guarding the richest chest. One map a day, one more for an ad.": "Chọn đường đi trên bản đồ hầm báu: trận chiến, bẫy, rương, thương nhân, tế đàn và người giữ kho canh chiếc rương giàu nhất. Mỗi ngày một bản đồ, xem AD để được thêm một.",
  "HUNT": "SĂN",

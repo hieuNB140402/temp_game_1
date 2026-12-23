@@ -1,0 +1,907 @@
+{
+ "_doc": "The ARCHIVE tab (autoload/ArchiveBook.gd, scenes/archive/). sections: the cards of the tab, `open` false = COMING SOON. monsterGoals (by the enemy's rank) and heroGoals: the milestones, each pays Gold and Gems once and opens the story part of the same place; type met / kills (battles won against it) / open (the hero is unlocked) / wins (battles won with the hero) / skills (skills open on the hero's tree). monsters: the order, the size on the dais and the three story parts (the hero stories are in heroes.json).",
+ "sections": [
+  {
+   "id": "MONSTERS",
+   "title": "MONSTERS",
+   "icon": "enemy_veyrath",
+   "open": true
+  },
+  {
+   "id": "HEROES",
+   "title": "CHARACTERS",
+   "icon": "nav_hero",
+   "open": true
+  },
+  {
+   "id": "CHRONICLE",
+   "title": "CHRONICLE",
+   "icon": "story",
+   "open": true
+  },
+  {
+   "id": "RELICS",
+   "title": "RELICS",
+   "icon": "talisman",
+   "open": true
+  },
+  {
+   "id": "FEATS",
+   "title": "ACHIEVEMENTS",
+   "icon": "quests",
+   "open": true
+  },
+  {
+   "id": "PRACTICE",
+   "title": "PRACTICE",
+   "icon": "nav_modes",
+   "open": true
+  },
+  {
+   "id": "LEXICON",
+   "title": "EFFECT DICTIONARY",
+   "icon": "skills_up",
+   "open": true
+  },
+  {
+   "id": "RECORDS",
+   "title": "RECORDS",
+   "icon": "stats_up",
+   "open": true
+  }
+ ],
+ "monsterGoals": {
+  "B": [
+   {
+    "type": "met",
+    "need": 1,
+    "gold": 200,
+    "gems": 5
+   },
+   {
+    "type": "kills",
+    "need": 10,
+    "gold": 500,
+    "gems": 10
+   },
+   {
+    "type": "kills",
+    "need": 50,
+    "gold": 1000,
+    "gems": 20
+   }
+  ],
+  "A": [
+   {
+    "type": "met",
+    "need": 1,
+    "gold": 300,
+    "gems": 10
+   },
+   {
+    "type": "kills",
+    "need": 10,
+    "gold": 800,
+    "gems": 15
+   },
+   {
+    "type": "kills",
+    "need": 60,
+    "gold": 1500,
+    "gems": 30
+   }
+  ],
+  "S": [
+   {
+    "type": "met",
+    "need": 1,
+    "gold": 600,
+    "gems": 15
+   },
+   {
+    "type": "kills",
+    "need": 5,
+    "gold": 1500,
+    "gems": 30
+   },
+   {
+    "type": "kills",
+    "need": 25,
+    "gold": 3000,
+    "gems": 50
+   }
+  ]
+ },
+ "heroGoals": [
+  {
+   "type": "open",
+   "need": 1,
+   "gold": 500,
+   "gems": 10
+  },
+  {
+   "type": "wins",
+   "need": 20,
+   "gold": 800,
+   "gems": 15
+  },
+  {
+   "type": "skills",
+   "need": 6,
+   "gold": 1200,
+   "gems": 20
+  },
+  {
+   "type": "wins",
+   "need": 100,
+   "gold": 2000,
+   "gems": 30
+  },
+  {
+   "type": "skills",
+   "need": 12,
+   "gold": 3500,
+   "gems": 40
+  }
+ ],
+ "monsters": [
+  {
+   "id": "enemy_gargoyle",
+   "show": 1.0,
+   "parts": [
+    {
+     "title": "Ash in the Mortar",
+     "text": "The masons of the cathedral had an old secret. Stone alone does not keep watch, so they stirred the ashes of the dead into the mortar. They carved the wings, the claws, the blade. Then they set each statue on the roof with its face to the graves, and told the families that their dead had been laid to rest."
+    },
+    {
+     "title": "The Waking",
+     "text": "The Black Eclipse woke the stone. It woke the ashes too. Inside every statue somebody opened their eyes and found no eyelids, drew a breath and found no chest. They beat against the walls from within. From the outside it looked as if the wings were beginning to move."
+    },
+    {
+     "title": "The Only Voice",
+     "text": "A statue has no throat. It has a sword arm. Every blow is somebody walled up in the dark, asking to be let out in the one way left to them. When the stone breaks you may hear a sigh. The ash settles, and by morning the wind has carried it back up to the roof."
+    }
+   ]
+  },
+  {
+   "id": "enemy_spearman",
+   "show": 1.0,
+   "parts": [
+    {
+     "title": "The Gate Watch",
+     "text": "They were carved by the same hands as the statues on the roof, but these were meant for the gate. A long spear, a straight back, the point turned outward against grave robbers. For two hundred years nobody came to rob anything, and the priests hung wreaths on them on feast days."
+    },
+    {
+     "title": "The Last Order",
+     "text": "On the night of the rite the bishops ran first. At the gate the last of them turned, spoke one sentence to the stone, and pulled the doors shut behind him. Let no one out. It was the first order the lancers were ever given awake, and they were proud to have one."
+    },
+    {
+     "title": "Obedience",
+     "text": "They have kept it well. The bones behind the gate lie in a neat line, and every one of them carries the mark of a spear between the shoulder blades. Those people were not attacking. They were running for the door. The lancers still turn the point toward anyone who looks as if they would like to leave."
+    }
+   ]
+  },
+  {
+   "id": "enemy_kobold_mage",
+   "show": 1.0,
+   "parts": [
+    {
+     "title": "Keepers of the Furnace",
+     "text": "Under the cathedral floor there is a furnace, and under the furnace there have always been kobolds. They fed it, swept it and slept against its bricks. Nobody upstairs learned their names. When the fire burned well, a loaf of bread came down the chute. When it burned badly, nothing did."
+    },
+    {
+     "title": "What Came Down the Chute",
+     "text": "In time the Order sent down other things to burn, wrapped in white cloth. The kobolds burned them. Some of the bundles were still warm. One of the old ones said so aloud, and that evening no bread came. After that nobody spoke about warm bundles, and the fire was never short of fuel."
+    },
+    {
+     "title": "Hungry Fire",
+     "text": "Nobody sends anything down now. The chute is silent, the furnace is sinking, and the kobolds have come up the stairs to look for something that will burn. They carry the fire in their hands, because it is the only thing that ever fed them. They look at you the way they used to look at bread."
+    }
+   ]
+  },
+  {
+   "id": "enemy_skullbeak",
+   "show": 1.0,
+   "parts": [
+    {
+     "title": "The Field of the Legion",
+     "text": "When the vanguard of the Old Bulwark Legion fell, the crows came from three valleys. There was enough for all of them. There was enough for a month. The smallest crow could not push through to the bodies the others had chosen, so it went looking for one that was still moving."
+    },
+    {
+     "title": "The First One",
+     "text": "He was a standard bearer with both legs broken. He talked to the bird so as not to be alone, and told it the names of the men who lay around him, one after another. It took him two days to finish the list. The crow had not waited that long. When it lifted its head, the skull came with it."
+    },
+    {
+     "title": "Roll Call",
+     "text": "It never got the skull off. It grew inside it, year after year, fed by a sky that rained ash. Sometimes the jaw moves and a list of names comes out in a dry, patient voice, every man of the vanguard in the right order. It ends just before the captain. The captain walked away."
+    }
+   ]
+  },
+  {
+   "id": "enemy_lantern_warlock",
+   "show": 1.0,
+   "parts": [
+    {
+     "title": "The Lantern Bearer",
+     "text": "There was once a man who walked the mist with a lantern so that the dead would not lose their way. He knew the road by the number of steps. He never looked back, because the dead do not like to be counted, and he always heard them behind him, as quiet as a congregation."
+    },
+    {
+     "title": "The Loan",
+     "text": "On the night of the Black Eclipse the lantern went out. In the dark the quiet ones began to scream, and they took hold of his robe. Something in the mist offered him a light. It asked for very little. One soul for each night of burning, to be chosen by the lender."
+    },
+    {
+     "title": "The Procession",
+     "text": "The lantern burns blue now, and the demons he calls are only collectors who have come for what is owed. The dead still walk behind him. They see the light ahead and believe they are nearly there. He no longer counts his steps. He is afraid to learn how long the line has become."
+    }
+   ]
+  },
+  {
+   "id": "enemy_malvok",
+   "show": 0.95,
+   "parts": [
+    {
+     "title": "The Keeper of the Keys",
+     "text": "The cathedral had a keeper of keys, and his name was Malvok. They chose him because he never asked questions. He counted the people who went into the cells, counted the people who came out, and wrote both numbers in his book. In the seven nights before the rite, those two numbers did not agree. He wrote them down anyway."
+    },
+    {
+     "title": "The Seventh Night",
+     "text": "The last one in the cells was a young nun. She did not weep. She only asked whether the keys were heavy. Malvok said no, and handed her to the ones who were waiting. An hour later, the sky cracked open."
+    },
+    {
+     "title": "Iron and Rust",
+     "text": "His oath would not let him leave the door, and it would not let him die. He melted the keys and drove them into his bones one by one, so that nobody could ever make him open that door again. The iron rusted. The bone rotted. The question stayed. When footsteps come near he roars as loud as he can, so that he will not have to answer it."
+    }
+   ]
+  },
+  {
+   "id": "enemy_vaelor",
+   "show": 0.95,
+   "parts": [
+    {
+     "title": "The First Night",
+     "text": "Vaelor was a knight of dragon blood, and he reached the Rift while the ash was still warm. Everyone else was running the other way. He planted his sword in the broken floor and stood in front of the opening. He meant to hold it until morning. There has been no morning since."
+    },
+    {
+     "title": "Two Faces",
+     "text": "The first thing that came out had the face of his wife. It knew the name he used for her when they were alone. He cut it down. The second had the face of his brother, and it did not speak at all. It only opened its arms. He cut that down too. Both of them bled."
+    },
+    {
+     "title": "The Weight",
+     "text": "The pull of the Rift has soaked into his blade, and it grows heavier with every swing. He could walk away. But if he stops, he will have to think about the two who bled, and whether the Rift had really made them. So he strikes at everything that comes near and has a face."
+    }
+   ]
+  },
+  {
+   "id": "enemy_veyrath",
+   "show": 0.92,
+   "parts": [
+    {
+     "title": "The One Who Saw Them Off",
+     "text": "Before the Black Eclipse he had no name that people cursed. He came to every deathbed, one light stroke for each soul, and he was gone before the candle was. The dying sometimes thanked him. He never answered. It would not have been proper to feel anything about the work."
+    },
+    {
+     "title": "One Taste",
+     "text": "Then came a night with more dead than he had strokes. They lay in heaps and called to him. He was tired, and he was curious, and he put one of them in his mouth. Only one. Nothing has tasted of anything since. Not the wine on the altars, not the ash, not the ones who died in peace."
+    },
+    {
+     "title": "Slow Harvest",
+     "text": "He learned that fear makes a soul darker and richer, so he does not hurry. He keeps them alive for days. He sits in the seat of the wardens, answers prayers with silence, and listens to the villages kneel. Behind him, on the far side of the Rift, something has begun to notice how well he eats."
+    }
+   ]
+  }
+ ],
+ "feats": [
+  {
+   "id": "feat_perfectParry",
+   "icon": "parry_up",
+   "title": "Steel Answers Steel",
+   "text": "Land %d Perfect Parries.",
+   "goals": [
+    {
+     "type": "perfectParry",
+     "need": 25,
+     "gold": 300,
+     "gems": 5
+    },
+    {
+     "type": "perfectParry",
+     "need": 250,
+     "gold": 900,
+     "gems": 10
+    },
+    {
+     "type": "perfectParry",
+     "need": 1500,
+     "gold": 2000,
+     "gems": 15
+    }
+   ]
+  },
+  {
+   "id": "feat_perfectDodge",
+   "icon": "bolt",
+   "title": "Never There",
+   "text": "Land %d Perfect Dodges.",
+   "goals": [
+    {
+     "type": "perfectDodge",
+     "need": 20,
+     "gold": 300,
+     "gems": 5
+    },
+    {
+     "type": "perfectDodge",
+     "need": 200,
+     "gold": 900,
+     "gems": 10
+    },
+    {
+     "type": "perfectDodge",
+     "need": 1000,
+     "gold": 2000,
+     "gems": 15
+    }
+   ]
+  },
+  {
+   "id": "feat_bestChain",
+   "icon": "reverse_scale",
+   "title": "Unbroken",
+   "text": "%d Perfects in a row without being hit.",
+   "goals": [
+    {
+     "type": "bestChain",
+     "need": 5,
+     "gold": 300,
+     "gems": 5
+    },
+    {
+     "type": "bestChain",
+     "need": 12,
+     "gold": 900,
+     "gems": 10
+    },
+    {
+     "type": "bestChain",
+     "need": 25,
+     "gold": 2000,
+     "gems": 15
+    }
+   ]
+  },
+  {
+   "id": "feat_wins",
+   "icon": "swords",
+   "title": "Survivor of the Ash",
+   "text": "Win %d fights.",
+   "goals": [
+    {
+     "type": "wins",
+     "need": 25,
+     "gold": 300,
+     "gems": 5
+    },
+    {
+     "type": "wins",
+     "need": 250,
+     "gold": 900,
+     "gems": 10
+    },
+    {
+     "type": "wins",
+     "need": 1000,
+     "gold": 2000,
+     "gems": 15
+    }
+   ]
+  },
+  {
+   "id": "feat_stagger",
+   "icon": "break",
+   "title": "Breaker of Guards",
+   "text": "Stagger %d enemies.",
+   "goals": [
+    {
+     "type": "stagger",
+     "need": 10,
+     "gold": 300,
+     "gems": 5
+    },
+    {
+     "type": "stagger",
+     "need": 100,
+     "gold": 900,
+     "gems": 10
+    },
+    {
+     "type": "stagger",
+     "need": 500,
+     "gold": 2000,
+     "gems": 15
+    }
+   ]
+  },
+  {
+   "id": "feat_execute",
+   "icon": "skull",
+   "title": "The Last Word",
+   "text": "Finish %d enemies with EXECUTE.",
+   "goals": [
+    {
+     "type": "execute",
+     "need": 10,
+     "gold": 300,
+     "gems": 5
+    },
+    {
+     "type": "execute",
+     "need": 100,
+     "gold": 900,
+     "gems": 10
+    },
+    {
+     "type": "execute",
+     "need": 400,
+     "gold": 2000,
+     "gems": 15
+    }
+   ]
+  },
+  {
+   "id": "feat_flawless",
+   "icon": "star",
+   "title": "Not a Scratch",
+   "text": "Win %d fights without being hit.",
+   "goals": [
+    {
+     "type": "flawless",
+     "need": 5,
+     "gold": 300,
+     "gems": 5
+    },
+    {
+     "type": "flawless",
+     "need": 50,
+     "gold": 900,
+     "gems": 10
+    },
+    {
+     "type": "flawless",
+     "need": 250,
+     "gold": 2000,
+     "gems": 15
+    }
+   ]
+  },
+  {
+   "id": "feat_flawlessElite",
+   "icon": "helmet",
+   "title": "Cold Blood",
+   "text": "Beat %d elites or bosses without being hit.",
+   "goals": [
+    {
+     "type": "flawlessElite",
+     "need": 1,
+     "gold": 300,
+     "gems": 5
+    },
+    {
+     "type": "flawlessElite",
+     "need": 15,
+     "gold": 900,
+     "gems": 10
+    },
+    {
+     "type": "flawlessElite",
+     "need": 60,
+     "gold": 2000,
+     "gems": 15
+    }
+   ]
+  },
+  {
+   "id": "feat_stages",
+   "icon": "scroll",
+   "title": "The Long Road",
+   "text": "Clear %d stages.",
+   "goals": [
+    {
+     "type": "stages",
+     "need": 5,
+     "gold": 300,
+     "gems": 5
+    },
+    {
+     "type": "stages",
+     "need": 15,
+     "gold": 900,
+     "gems": 10
+    },
+    {
+     "type": "stages",
+     "need": 20,
+     "gold": 2000,
+     "gems": 15
+    }
+   ]
+  },
+  {
+   "id": "feat_abyss",
+   "icon": "hourglass",
+   "title": "Into the Deep",
+   "text": "Reach floor %d of the Endless Abyss.",
+   "goals": [
+    {
+     "type": "abyss",
+     "need": 10,
+     "gold": 300,
+     "gems": 5
+    },
+    {
+     "type": "abyss",
+     "need": 25,
+     "gold": 900,
+     "gems": 10
+    },
+    {
+     "type": "abyss",
+     "need": 50,
+     "gold": 2000,
+     "gems": 15
+    }
+   ]
+  }
+ ],
+ "lexicon": [
+  {
+   "title": "Basics",
+   "entries": [
+    {
+     "name": "AP",
+     "text": "Skills cost AP. The basic attack, parries and Perfect Dodges give it back.",
+     "kind": "energy"
+    },
+    {
+     "name": "Parry",
+     "text": "Press as a gold hit lands. It takes no damage, gives AP and fills the enemy Break bar. Parry a whole attack to strike back.",
+     "icon": "parry_up"
+    },
+    {
+     "name": "Dodge",
+     "text": "Press as any hit lands. It has more time than a parry, but red hits can only be dodged.",
+     "icon": "bolt"
+    },
+    {
+     "name": "Perfect",
+     "text": "A parry or dodge at the very last moment. It gives more, and several in a row pay out as a Perfect Chain.",
+     "icon": "star"
+    },
+    {
+     "name": "Break and Stagger",
+     "text": "Parries and heavy skills fill the Break bar. When it is full the enemy is Staggered: it loses its turn and takes more damage.",
+     "icon": "break"
+    },
+    {
+     "name": "Execute",
+     "text": "Against a Staggered enemy. It costs no AP, and an enemy with little HP left dies at once.",
+     "icon": "skull"
+    }
+   ]
+  },
+  {
+   "title": "Good for you",
+   "entries": [
+    {
+     "name": "Shield",
+     "text": "Takes the damage before HP.",
+     "kind": "shield"
+    },
+    {
+     "name": "Atk Up",
+     "text": "Deals more damage for a few turns.",
+     "kind": "atk_up"
+    },
+    {
+     "name": "Counter",
+     "text": "Strikes back at every hit he defends.",
+     "kind": "counter"
+    },
+    {
+     "name": "Ash stance",
+     "text": "A parry gives 1 more AP.",
+     "kind": "ash"
+    },
+    {
+     "name": "Inferno stance",
+     "text": "Deals 35% more damage and takes 20% more.",
+     "kind": "inferno"
+    },
+    {
+     "name": "Purgatory stance",
+     "text": "Takes 30% less damage; a Counterattack doubles Karma Fire.",
+     "kind": "purgatory"
+    },
+    {
+     "name": "Asura Realm",
+     "text": "The strength of all three stances at once.",
+     "kind": "realm"
+    },
+    {
+     "name": "Fire shield",
+     "text": "Each layer stops one whole hit.",
+     "kind": "fire_shield"
+    },
+    {
+     "name": "Undying Flame Body",
+     "text": "A parry burns the enemy back.",
+     "kind": "flame_body"
+    },
+    {
+     "name": "Reverse Scale",
+     "text": "After a Counterattack: Reverse Scale costs less and always crits.",
+     "kind": "reverse_scale"
+    },
+    {
+     "name": "Wide guard",
+     "text": "The parry window is wider for a few turns.",
+     "kind": "parry_up"
+    },
+    {
+     "name": "Moonwick",
+     "text": "Each one adds 4% damage; the great spells spend them.",
+     "kind": "moonwick"
+    },
+    {
+     "name": "Ward",
+     "text": "Takes the damage before HP.",
+     "kind": "ward"
+    },
+    {
+     "name": "Iron Veil",
+     "text": "Takes 15% less damage.",
+     "kind": "iron_veil"
+    },
+    {
+     "name": "Spellmirror",
+     "text": "The next hits are answered with a beam.",
+     "kind": "spellmirror"
+    },
+    {
+     "name": "Astral Might",
+     "text": "Deals more damage for a few turns.",
+     "kind": "astral_might"
+    },
+    {
+     "name": "Corrupted form",
+     "text": "Deals more damage and heals with every attack, but takes more damage. Lasts to the end of the fight.",
+     "kind": "corrupted"
+    }
+   ]
+  },
+  {
+   "title": "Bad for you",
+   "entries": [
+    {
+     "name": "Bleed",
+     "text": "Loses HP at the start of each turn.",
+     "kind": "bleed"
+    },
+    {
+     "name": "Burn",
+     "text": "Loses HP at the start of each turn.",
+     "kind": "burn"
+    },
+    {
+     "name": "Rust",
+     "text": "Heals are halved.",
+     "kind": "rust"
+    },
+    {
+     "name": "Miasma",
+     "text": "Each stack makes the enemy hit 8% harder.",
+     "kind": "miasma"
+    },
+    {
+     "name": "Daze",
+     "text": "Loses AP this turn.",
+     "kind": "daze"
+    },
+    {
+     "name": "Armor Break",
+     "text": "Takes more damage.",
+     "kind": "armor_break"
+    },
+    {
+     "name": "Blinded",
+     "text": "The enemy gives its cues late and without colour: listen.",
+     "kind": "blind"
+    },
+    {
+     "name": "Heal Block",
+     "text": "Heals are cut.",
+     "kind": "heal_block"
+    },
+    {
+     "name": "Weak",
+     "text": "Deals less damage.",
+     "kind": "weaken"
+    },
+    {
+     "name": "Bound",
+     "text": "Cannot dodge: only a parry frees you.",
+     "kind": "bind"
+    },
+    {
+     "name": "Fear",
+     "text": "Takes more damage and loses AP.",
+     "kind": "fear"
+    },
+    {
+     "name": "Dragon Roar",
+     "text": "Enough roars that land will daze.",
+     "kind": "roar"
+    }
+   ]
+  },
+  {
+   "title": "On the enemy",
+   "entries": [
+    {
+     "name": "Karma Fire",
+     "text": "Burns every turn and feeds the great skills.",
+     "kind": "karma_fire"
+    },
+    {
+     "name": "Hellfire Mark",
+     "text": "The next skill hits much harder.",
+     "kind": "mark"
+    },
+    {
+     "name": "Hexburn",
+     "text": "Loses HP at the start of each turn.",
+     "kind": "hexburn"
+    },
+    {
+     "name": "Moonmark",
+     "text": "Rift Execution and Sovereign Crescent shatter it for more damage.",
+     "kind": "moonmark"
+    },
+    {
+     "name": "Crimson Mark",
+     "text": "Loses HP at the start of each turn. It never fades: the heavy skills spend it.",
+     "kind": "crimson_mark"
+    },
+    {
+     "name": "Enfeeble",
+     "text": "Deals 15% less damage.",
+     "kind": "enfeeble"
+    },
+    {
+     "name": "Fracture",
+     "text": "Takes 15% more damage.",
+     "kind": "fracture"
+    },
+    {
+     "name": "Shield layers",
+     "text": "Each layer cuts most of a hit. A Perfect Parry breaks one.",
+     "kind": "layers"
+    },
+    {
+     "name": "Soul Bone Shield",
+     "text": "Takes the damage before HP.",
+     "kind": "bone_shield"
+    },
+    {
+     "name": "Spined Carapace",
+     "text": "Leaping skills deal 30% less damage this turn.",
+     "kind": "braced"
+    },
+    {
+     "name": "Break proof",
+     "text": "The Break bar does not fill.",
+     "kind": "break_proof"
+    }
+   ]
+  }
+ ],
+ "chronicle": [
+  {
+   "text": "The Order of the Black Sword needed one hand willing to finish the rite. When the first hand laid the sword down, they found another. There is always another. They came to the altar one by one, and each was made to watch the one before. At the last of them the sky above the sanctum split. The sun went out. What fell after that looked like snow, and it was warm.",
+   "title": "The Night the Sun Went Out"
+  },
+  {
+   "text": "The gate was barred from the outside. Whoever did it had time to test the bar twice, and time to hear the voices behind it. The marks on the inner wood begin at the height of a shoulder. They end near the ground.",
+   "stage": "1-1"
+  },
+  {
+   "text": "Those who could not reach the gate went down into the courtyard, because water puts out fire. The ash came down for six days and drank the pool dry. It set hard around their knees, then their waists. The courtyard looks crowded with statues. Some of them are statues.",
+   "stage": "1-2"
+  },
+  {
+   "text": "The monks here did not run. They knelt in two rows and agreed not to rise until the sun came back. Hunger took them in order of age. The last one kept both sides of the prayer going by himself, calling and answering, and at night the walls still give him the answers.",
+   "stage": "1-3"
+  },
+  {
+   "text": "Three hundred steps, and every step is the lid of a grave. The Order was proud of that: the dead would carry the living up to the light. Since the Eclipse the dead can feel the weight. Tread softly and there is a sigh. Tread hard and there is a name.",
+   "stage": "1-4"
+  },
+  {
+   "text": "The choir was told to sing so that nobody would hear the cells. They sang for seven nights. When their voices failed, wire was wound round their throats to keep the notes high. The wire has grown since. It climbs the pillars now, and it still trembles on the beat.",
+   "stage": "1-5"
+  },
+  {
+   "text": "Every lamp in the nave was carried away on the first night by people who meant to come back with help. They left one promise and one candle. The candle lasted an hour. After that, those who stayed held hands in the dark, and counted the hands, and there was one too many.",
+   "stage": "1-6"
+  },
+  {
+   "text": "The bell-ringer lived by a rule: ring until someone comes. He rang through the night and through the week. The bell cracked, and he rang the crack. From the crossing you can see four roads. There are footprints on all of them, and every one of them leads away.",
+   "stage": "1-7"
+  },
+  {
+   "text": "The bishops kept the bones of saints in gold. When the ash came they broke the cases open, threw out the bones and climbed inside. Gold does not burn, they reasoned. They were right. It only grows hot. The cases are sealed again, very neatly, from the shape of the hands within.",
+   "stage": "1-8"
+  },
+  {
+   "text": "The first men sent to hold the breach drew a line here with chalk and swore that nothing would cross it. Nothing has. The line is still white. On the far side lie the men, on the near side their shadows, and the shadows have never stopped digging.",
+   "stage": "1-9"
+  },
+  {
+   "text": "The seat of the wardens was made for one who guards. Veyrath found it empty and sat down to eat. He was still eating when the blade reached him. He lost the seat, and he left through the wall with everything he had not yet swallowed. For a long while their voices could be heard going south.",
+   "stage": "1-10"
+  },
+  {
+   "text": "Ash runs downhill like any other water. It took a month to reach the low country, and another to reach the wells. The first village noticed only that nobody was dying any more. They held a feast.",
+   "stage": "2-1"
+  },
+  {
+   "text": "The reed-cutters went on cutting after their fingers went soft. The work had to be done, and it did not hurt, and nobody wished to be the first to say it. The reeds here stand in tidy bundles. Look at what they are tied with, or do not.",
+   "stage": "2-2"
+  },
+  {
+   "text": "They burned incense to cover the smell, then to please whatever might be listening, then because stopping had come to feel dangerous. A thousand censers hang over the bog. The smoke never rises. It lies on the water and turns its face toward anyone who breathes.",
+   "stage": "2-3"
+  },
+  {
+   "text": "First they brought the sick to the shrine, and nothing answered. So they brought the old, and something moved. After that they brought those they loved most, still strong and still asking why, because it stands to reason that a better gift buys a better mercy.",
+   "stage": "2-4"
+  },
+  {
+   "text": "Veyrath had never healed anyone. He had only listened, and grown fat on the listening. When the altar broke, the people did not cheer. They crawled forward, gathered the pieces in their aprons and began, very gently, to put it back together.",
+   "stage": "2-5"
+  },
+  {
+   "text": "This is not weather. It is breath. Every soul that lost its way is breathing out, and none of them has breathed in since the Eclipse. The causeway is a mile long. Nobody who measured it from the middle has agreed.",
+   "stage": "3-1"
+  },
+  {
+   "text": "They call you by name, in the voice you miss most. They are not lying. They took the voice from its owner and have kept it carefully. All they ask is that you answer. The pews are full of people who answered.",
+   "stage": "3-2"
+  },
+  {
+   "text": "Here the lantern-bearer buried his first lamp, the honest one, and stood a while with his hat in his hands. The earth over it is warm. The dead who follow him pass this place every night, and every night they slow down, as if they had smelled bread from a house they used to know.",
+   "stage": "3-3"
+  },
+  {
+   "text": "The tower was built without windows so that the watchman would not be tempted to look. He was to listen for one sound and ring one bell. He heard it on the night of the Eclipse, a knock, quite polite. He did not ring. He wrote on the wall that it had only been the wind, and wrote it again until there was no wall left.",
+   "stage": "3-4"
+  },
+  {
+   "text": "Veyrath fell here for good, and all he had ever swallowed came out of him at once. They did not give thanks. They did not look back. They rose like birds that hear a whistle and streamed toward the Rift, where something was calling them in. Then the sky was empty and very quiet. Then, from the other side, came the knock.",
+   "stage": "3-5"
+  }
+ ],
+ "relics": {
+  "rl_broken_bell": "The bell-ringer pulled the rope until the bell cracked, and nobody came. They found the rope around his neck. No one could say whether he had tied it there himself, or whether the bell had grown tired of ringing alone.",
+  "rl_flaying_hook": "The Order used it on those who would not attend the rite. There are names carved along the handle. They are not the names of the dead. They belong to the ones who held it, cut deep and with great pride.",
+  "rl_oathkeeper_guard": "A plate from the armor of the one who stood on the left of Aldric that night. The inside is scratched from edge to edge. Whoever wore it woke up after the others had gone, and was a long time trying to get out.",
+  "rl_infernal_mask": "The mask of an earlier Seal Keeper. It comes off easily enough. The face comes with it. He wore it to the end of his days and said that it was a matter of manners.",
+  "rl_serrated_tsuba": "A sword guard of the Kurokawa house. It was round once. Every notch was made by bone, and every bone was of the family. It has been polished with care after each one.",
+  "rl_crimson_chalice": "It caught the blood at the rite. It was emptied into the river, and in the morning it was full. It was buried, and the field turned dark. In the end they thought it kinder to drink.",
+  "rl_ashen_heart": "The kobolds found it when they raked the furnace. Everything else in the white cloth had burned to nothing. This had not. It was beating, a little fast, like the heart of someone who is trying not to be heard.",
+  "rl_phantom_feather": "The Skullbeak sheds one of these for every name it has learned. Hold it to your ear and you will hear a last breath. Hold it a little longer and it will be drawn in again, as if to speak.",
+  "rl_headsman_seal": "It was pressed on the sentence of everyone who refused. There was never any ink in the house. They used what the last one had left behind, so each warrant is signed by the one before it.",
+  "rl_soul_mirror": "A looking glass from the Sanctum of the Waning Moon. The one inside blinks a moment later than you do. Lately the delay has been getting shorter. It is nearly ready.",
+  "rl_cursed_crown": "A king paid for the rite. He asked for a sun that would never set, and he was given one. It burns inside the skull. He has not slept or been cold since, and he would like very much to be both.",
+  "rl_branding_iron": "It marked those who had been chosen for the altar. In one village the smith was told to choose. He heated the iron and branded everybody, himself last, so that he would not have to. The Order thanked him and sent more carts."
+ }
+}

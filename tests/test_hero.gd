@@ -256,6 +256,20 @@ func test_story() -> void:
 	stage.story_btn.pressed.emit()
 	await _wait(8)
 	var dlg: StoryDialog = _top("StoryDialog") as StoryDialog
+	var second: Dictionary = ((hero["story"] as Dictionary)["parts"] as Array)[1] as Dictionary
+	chk("a part whose milestone is not reached stays shut", dlg != null and dlg.find_children("*", "Label", true, false).all(func(l: Label) -> bool: return l.text != str(second["text"])))
+	_close_all()
+	await _wait(3)
+	var kept: Dictionary = (sm.data as Dictionary).duplicate(true)   # every milestone of his reached: the whole story
+	if not (sm.data["roster"]["unlockedHeroes"] as Array).has(HELL): (sm.data["roster"]["unlockedHeroes"] as Array).append(HELL)
+	for n: int in range(100): ArchiveBook.note_win("enemy_malvok", HELL)
+	var stm: Node = root.get_node("SkillTreeManager")
+	var st: Dictionary = stm.call("_state", HELL) as Dictionary
+	st["unlocked"] = ((stm.call("get_tree_def", HELL) as Dictionary)["nodes"] as Array).map(func(n: Dictionary) -> String: return str(n["id"]))
+	stm.call("_save_state", HELL, st)
+	stage.story_btn.pressed.emit()
+	await _wait(8)
+	dlg = _top("StoryDialog") as StoryDialog
 	var shown: Array = [] if dlg == null else dlg.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)
 	for v: Variant in (hero["story"] as Dictionary)["parts"] as Array:
 		chk("the dialog tells: %s" % str((v as Dictionary)["title"]), shown.has(str((v as Dictionary)["title"])) and shown.has(str((v as Dictionary)["text"])))
@@ -264,6 +278,7 @@ func test_story() -> void:
 		var card: Rect2 = (dlg.find_child("Card", true, false) as Control).get_global_rect()
 		chk("the story scrolls and the card stays on the screen (%s in %s, bar %s)" % [card, dlg.get_global_rect(), s.get_v_scroll_bar().visible], s.get_v_scroll_bar().visible and dlg.get_global_rect().encloses(card))
 	_close_all()
+	sm.data = kept
 	await _wait(3)
 
 

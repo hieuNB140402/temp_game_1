@@ -125,7 +125,7 @@ Faces: normal keeps the approved looks (primary = PLAY, reward = the gold frame,
 | Skill tree | UNLOCK, EQUIP | UNEQUIP and the loadout slots secondary; corner X danger |
 | Relics | per card: EQUIP, MOVE HERE | TAKE OUT secondary; UPGRADE reward; corner X danger |
 | Modes tab | per card: HUNT, DESCEND, CLIMB, TRACK, CHALLENGE, ENTER | +1 MAP [AD] reward; a closed mode is the locked primary |
-| Talents tab | per card: OPEN, TEMPER BLADE (a spend) | |
+| Archive tab | CLAIM on a page (CLAIM takes every waiting reward) | the section cards and cells are slate; a shut one is locked |
 | Bounty, Boss Rush, Trial sheets | per row: FIGHT, CHALLENGE (a claimed week and REPLAY are secondary) | +1 TRY [AD] reward; corner X danger |
 | Treasure sheet | START HUNT | corner X danger |
 | Cursed picker | none (START is special, violet) | corner X danger |

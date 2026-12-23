@@ -16,6 +16,7 @@ var _strip_lbl: Label
 var _floor_lbl: Label
 var _bag: Dictionary = {}
 var _sheet: RewardSheet
+var _tally: BattleTally   # counts what the ARCHIVE's achievements and records need (not in practice)
 var _entered: bool = false   # a node was fought this run: the next enemy walks in
 var _backdrop: ColorRect
 var _title_lbl: Label
@@ -50,12 +51,14 @@ func setup(hud: CanvasLayer, fsm: BattleFSM) -> void:
 
 func begin_or_resume_expedition(hero_id: String) -> void:
 	_hero_id = hero_id; _entered = false; refresh_strip()
+	if str(_em().get("mode")) == "PRACTICE": _launch_battle_node(_em().call("get_current_node")); PracticeCoach.attach(_hud as BattleHUD); return
+	if _tally == null: _tally = BattleTally.attach(_hud as BattleHUD)
 	if not TreasureOverlay.begin(self): _enter_current_node()   # a Treasure map opens on the map
 	CursedOverlay.announce(self); TrialOverlay.announce(self); BountyOverlay.announce(self); BossRushOverlay.announce(self); SurvivalOverlay.announce(self)
 
 func refresh_strip() -> void:
 	var em: Node = _em()
-	if em == null or not bool(em.get("active_run")): _strip_panel.visible = false; return
+	if em == null or not bool(em.get("active_run")) or str(em.get("mode")) == "PRACTICE": _strip_panel.visible = false; return
 	_strip_panel.visible = true
 	_strip_lbl.text = Builder.format_strip_text(em)
 	var fl: String = Builder.format_floor(em)
@@ -81,6 +84,7 @@ func _enter_current_node() -> void:
 
 func _launch_battle_node(node: Dictionary) -> void:
 	_backdrop.visible = false; _sheet.dismiss()
+	ArchiveBook.note_met(str(node.get("enemyId", "")))
 	var em: Node = _em()
 	_fsm.start_expedition_node(_hero_id, em.get("stage_data"), node, em.call("run_effects"), em.call("carry_for_next_node"), bool(em.get("second_wind_used")))
 	if _hud != null and _hud.has_method("sync_combat_actors"): _hud.call("sync_combat_actors")
@@ -103,6 +107,7 @@ func _enemy_walks_in() -> void:
 func handle_battle_victory() -> bool:
 	var em: Node = _em()
 	if em == null or not bool(em.get("active_run")): return false
+	if _tally != null: _tally.finish(true, str((em.call("get_current_node") as Dictionary).get("role", "NORMAL")))
 	if str(em.get("mode")) == "BOUNTY": return BountyOverlay.on_victory(self)   # the kill may still break a condition
 	var before: Dictionary = em.call("bag_totals"); var ember0: int = int((em.get("bonus_loot") as Dictionary).get("hellEmber", 0))
 	var relic0: int = ((em.get("bonus_loot") as Dictionary).get("relics", []) as Array).size()
@@ -145,6 +150,7 @@ func _fly_loot(before: Dictionary, after: Dictionary, ember: int, relics: Array 
 
 func handle_battle_defeat() -> bool:
 	var em: Node = _em()
+	if _tally != null: _tally.finish(false, "")
 	if em == null or not bool(em.get("active_run")) or not str(em.get("mode")) in ["ABYSS", "TRIAL", "TREASURE", "BOUNTY", "BOSSRUSH", "SURVIVAL"]: return false
 	if str(em.get("mode")) == "TREASURE": TreasureOverlay.on_fall(self)
 	elif str(em.get("mode")) == "BOSSRUSH": BossRushOverlay.on_fall(self)

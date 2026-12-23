@@ -12,7 +12,7 @@ const Responsive = preload("res://scenes/ui/ResponsiveLayout.gd")
 @onready var shop_tab_host: Control = $TabContent/ShopHost
 @onready var hero_tab_host: Control = $TabContent/HeroGearHost
 @onready var modes_view: ModesTab = $TabContent/ModesView
-@onready var talents_view: TalentsTab = $TabContent/TalentsView
+@onready var archive_view: ArchiveTab = $TabContent/ArchiveView
 @onready var popup_host: Control = $PopupHost
 @onready var settings_modal: PanelContainer = $SettingsModal
 @onready var offline_chk: CheckButton = $SettingsModal/VBox/OfflineToggle
@@ -35,6 +35,7 @@ func _ready() -> void:
 	var bus: Node = _root_node("EventBus")
 	bus.connect("currencies_updated", func(_c: Dictionary) -> void: _refresh_currencies())
 	bus.emit_signal("home_entered")
+	if PracticeCoach.came_back(): switch_tab("ARCHIVE"); _open_archive("PRACTICE")
 
 
 func _apply_responsive_layout() -> void:
@@ -78,8 +79,7 @@ func _connect_ui() -> void:
 	home_view.cursed_pressed.connect(_open_cursed_picker)
 
 	modes_view.abyss_pressed.connect(_launch_abyss)
-	talents_view.train_pressed.connect(_train_talent_atk)
-	talents_view.skill_tree_pressed.connect(_open_skill_tree)
+	archive_view.section_pressed.connect(_open_archive)
 
 	bottom_nav.tab_pressed.connect(switch_tab)
 
@@ -106,10 +106,10 @@ func switch_tab(tab_name: String) -> void:
 	hero_tab_host.visible = tab_name == "HERO"
 	modes_view.visible = tab_name == "MODES"
 	if tab_name == "MODES": modes_view.refresh()   # the Abyss record and lock
-	talents_view.visible = tab_name == "TALENTS"
+	archive_view.visible = tab_name == "ARCHIVE"
 	_mount_optional_tabs()
 	_refresh_all()
-	for v: Control in [home_view, shop_tab_host, hero_tab_host, modes_view, talents_view]:
+	for v: Control in [home_view, shop_tab_host, hero_tab_host, modes_view, archive_view]:
 		if v.visible:
 			UiMotion.fade_in(v, 0.18)
 
@@ -171,6 +171,7 @@ func _refresh_badges() -> void:
 	home_view.daily_btn.dot.visible = bool(dl.get("canClaim", false))
 	home_view.daily_btn.set_ready(bool(dl.get("canClaim", false)))   # secondary; the reward gold while a gift waits (like AFK)
 	home_view.set_afk(int((rs.call("preview_afk_rewards") as Dictionary).get("gold", 0)))
+	bottom_nav.set_dot("ARCHIVE", ArchiveBook.has_waiting())
 
 
 ## A "+" on the top bar: the watch-an-ad dialog of that currency (one dialog, kept for the next time).
@@ -260,12 +261,13 @@ func _launch_abyss() -> void:
 	_root_node("UiRouter").call("go", BATTLE_SCENE_PATH)
 
 
-func _train_talent_atk() -> void:
-	var sm: Node = _root_node("SaveManager")
-	if sm.call("spend_currency", "gold", 200):
-		var gear_cnt: int = _root_node("InventoryManager").call("get_inventory").size()
-		talents_view.set_status(Loc.t("Sharpened Blade Mastery! (%d gear owned)") % gear_cnt)
-		talents_view.refresh()
+func _open_archive(section: String) -> void:
+	var screen: GearSheet = {"FEATS": ArchiveFeats, "RECORDS": ArchiveRecords, "LEXICON": ArchiveLexicon, "CHRONICLE": ArchiveChronicle, "RELICS": ArchiveRelics}.get(section, ArchiveShelf).new()
+	popup_host.add_child(screen)
+	screen.closed.connect(func() -> void:
+		archive_view.refresh()
+		_refresh_badges())
+	screen.call("open_for", section)
 
 
 func _on_offline_toggled(toggled: bool) -> void:

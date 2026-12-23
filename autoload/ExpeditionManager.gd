@@ -3,7 +3,7 @@ extends Node
 ## records) are AbyssRun's; this keeps what every run shares (HP / AP / state carried between nodes, Blessings, the bag).
 
 var active_run: bool = false
-var mode: String = "STAGE" # "STAGE" | "ABYSS" | "TRIAL" (a Trial Tower floor: `stage` is the floor) | "TREASURE" (a Treasure Hunt map) | "BOUNTY" (`stage`: the bounty) | "BOSSRUSH" | "SURVIVAL"
+var mode: String = "STAGE" # "STAGE" | "ABYSS" | "TRIAL" (a Trial Tower floor: `stage` is the floor) | "TREASURE" (a Treasure Hunt map) | "BOUNTY" (`stage`: the bounty) | "BOSSRUSH" | "SURVIVAL" | "PRACTICE"
 var chapter: int = 1
 var stage: int = 1
 var mutator: String = "NONE"
@@ -69,6 +69,7 @@ func start_trial(f: int) -> void:
 
 ## Bounty Hunt: bounty `i` of today (BountyRun), one duel.
 func start_bounty(i: int) -> void: _start_duel("BOUNTY", i, "Bounty Hunt", BountyRun.node(i))
+func start_practice(node: Dictionary) -> void: _start_duel("PRACTICE", 0, "Practice", node)   # the ARCHIVE's practice: PracticeCoach
 
 
 ## One fight at full HP, no Blessings, no Second Wind (a Trial floor, a bounty); `stage` holds `n`.
@@ -137,6 +138,7 @@ func record_battle_clear(saved_hp: int, saved_ap: int, carry: Dictionary = {}, e
 	var relic: String = RelicVault.roll_for_node(str(get_current_node().get("role", "")), stage_data) if mode == "STAGE" else ""
 	if not relic.is_empty(): bonus_loot["relics"] = (bonus_loot.get("relics", []) as Array) + [relic]   # into the bag, like the Elite's stones
 	var hero: String = str(get_tree().root.get_node("SaveManager").get("data").get("roster", {}).get("selectedHeroId", ""))
+	ArchiveBook.note_win(str(get_current_node().get("enemyId", "")), hero)
 	var exec_pct: float = (float(CombatMech.cfg().get("execution", {}).get("killBonusGoldPct", 0.0)) + RelicVault.bonus(hero, "executeGoldPct")) * float(execution_kills)   # kills by EXECUTE: extra gold (Headsman's Seal adds)
 	var gold_pct: float = float(run_effects().mods().get("goldPct", 0.0)) if mode == "STAGE" else 0.0   # Gilded Hand: pays for the battles won after the pick
 	if mode == "STAGE": bonus_loot["gold"] = int(bonus_loot["gold"]) + roundi(float((stage_data.get("rewards", {}) as Dictionary).get("gold", 0)) * (exec_pct + gold_pct) / float(maxi(1, battle_node_count())))

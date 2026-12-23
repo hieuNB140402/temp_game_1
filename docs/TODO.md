@@ -3,6 +3,10 @@
 Cập nhật: 2026-12-23. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đến 15.7, 16.1, 16.2 đang làm). Việc phát hành chi tiết nằm ở
 `docs/release_checklist_android.md`. Ở đây chỉ gom những việc còn dở, theo thứ tự nên làm.
 
+**THƯ KHỐ (Task 20.27, 20.29, 20.30, 2026-12-23): đủ 8 mục, đã duyệt, đã vào game.** Việc còn lại:
+- [ ] Xem trên Pixel 3: tab mới, trang quái và nhân vật, một lượt Luyện tập có bật CHẬM.
+- [ ] Đo số lần Hoàn hảo mỗi trận của người chơi thật (mốc Thành tựu đang dựa trên số ước đoán).
+
 **Hero Valeria Veyr (Task 20.26, 2026-12-23): đã duyệt, đã vào game.** Việc còn lại:
 - [ ] Chạy thử trên Pixel 3: khung hình và bộ nhớ khi tung tuyệt kỹ, độ khựng lúc Hắc Hóa.
 - [ ] Nghe lại tiếng chém và tiếng nổ trên loa điện thoại.
@@ -173,12 +177,11 @@ Không nới ngân sách để báo cáo đạt; muốn đổi thì hỏi chủ 
 
 ## 5. Gameplay còn dang dở
 
-- **Temper Blade** (tab Talents) chỉ trừ 200 Gold và hiện dòng chữ, chưa tăng chỉ số nào.
 - **BLIND_FOG** (chương 3) đã có tác dụng (cảnh báo muộn 40%, không lộ loại đòn, chỉ âm thanh phân biệt), nhưng bot mô phỏng bấm theo thời điểm trúng nên không đo được độ khó: cần chủ dự án chơi thử.
 - **Bloodfire** (Bleed + Burn): Samurai có Bleed từ Relic Serrated Tsuba (Task 17.1, xong 2026-12-18).
 - **Chỉ còn Hellfire Samurai.** Các tướng khác sẽ làm lại bằng khung xương; thiết kế cũ còn trong commit 2cf0236. Bản lưu cũ được chuyển sang Samurai, hoàn 1200 Gems cho Kunoichi.
 - **Expedition** mới có 1 loại sự kiện (Forsaken Crossroads) và 2 khế ước.
-- Nội dung: 7 kẻ địch (2 boss, vẫn là sprite cũ, chờ làm lại bằng rig), 3 chương, 20 màn. Tab Shop, Modes, Talents còn trống nhiều chỗ.
+- Nội dung: 7 kẻ địch (2 boss, vẫn là sprite cũ, chờ làm lại bằng rig), 3 chương, 20 màn. Tab Shop, Modes còn trống nhiều chỗ.
 
 ## 6. Hình ảnh và âm thanh
 
