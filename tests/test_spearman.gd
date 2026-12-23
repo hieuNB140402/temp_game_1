@@ -3,7 +3,7 @@ extends SceneTree
 ## the owner's 64x64 kit at the hero's x1.5, the Gargoyle's equal with a longer reach. His data (stats, two attacks, multipliers, every hit
 ## parryable and dodgeable, each hit's clip in his rig with a hit time, the kit's states), his place (since the 2026-12-21 redesign every
 ## normal node draws one of the five B enemies, him, the Gargoyle, the Kobold Mage the Skullbeak or the Lantern Warlock; the modes' NORMAL pools list the same five; a 1-1
-## expedition meets him about a quarter of the time) and real enemy turns (the thrust lands, the combo's two hits land, a parry and a dodge each take a hit away).
+## expedition meets him about a fifth of the time) and real enemy turns (the thrust lands, the combo's two hits land, a parry and a dodge each take a hit away).
 ##   godot --headless --path . -s tests/test_spearman.gd        (prints SPEARTEST pass=N fail=M)
 var ok: int = 0
 var bad: int = 0
@@ -134,11 +134,11 @@ func test_placement() -> void:
 	chk("the modes' normal pools (Trial, Abyss, three Treasure tiers) are the five B enemies, him among them (%d, %d lists)" % [listed, same], listed == 5 and same == 5)
 	var em: Node = root.get_node("ExpeditionManager")
 	var seen: int = 0
-	for i: int in range(60):
+	for i: int in range(200):
 		em.call("start_stage_expedition", 1, 1)
 		if str(((em.get("nodes") as Array)[0] as Dictionary).get("enemyId", "")) == "enemy_spearman": seen += 1
 	em.set("active_run", false)
-	chk("1-1's first node meets him about a quarter of the time (%d / 60)" % seen, seen >= 6 and seen <= 36)
+	chk("1-1's first node meets him about a fifth of the time (%d / 200)" % seen, seen >= 15 and seen <= 70)
 
 
 func test_turns() -> void:

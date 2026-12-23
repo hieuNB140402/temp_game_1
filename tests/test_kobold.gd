@@ -147,7 +147,7 @@ func test_placement() -> void:
 	var em: Node = root.get_node("ExpeditionManager")
 	var seen: int = 0
 	var tries: int = 0
-	for i: int in range(60):
+	for i: int in range(120):
 		em.call("start_stage_expedition", 1, 4)
 		for n: Variant in em.get("nodes") as Array:
 			var nd: Dictionary = n as Dictionary
@@ -155,7 +155,7 @@ func test_placement() -> void:
 				tries += 1
 				if str(nd.get("enemyId", "")) == ID: seen += 1
 	em.set("active_run", false)
-	chk("1-4's normal nodes meet him about a quarter of the time (%d / %d)" % [seen, tries], tries >= 60 and seen >= tries / 6 and seen <= tries / 2)
+	chk("1-4's normal nodes meet him about a fifth of the time (%d / %d)" % [seen, tries], tries >= 120 and seen >= tries / 10 and seen <= tries / 3)
 
 
 func test_turns() -> void:

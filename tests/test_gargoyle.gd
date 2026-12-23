@@ -2,7 +2,7 @@ extends SceneTree
 ## Headless tests for the Gargoyle, Crypt Sentinel (data/enemies.json "enemy_gargoyle", approved 2026-12-20): a normal enemy from the
 ## owner's 64x64 kit at the hero's x1.5. His data (stats, two attacks, multipliers, every hit parryable and dodgeable, each hit's clip in
 ## his rig with a hit time, the kit's states), his place (since the 2026-12-21 redesign every NORMAL node of the campaign draws one of the
-## five B enemies, him, the Kobold Mage, the Spearman the Skullbeak or the Lantern Warlock; the modes' NORMAL pools list the same five; a 1-1 expedition meets him about a quarter of the time) and real enemy turns (the thrust lands, the combo's two hits
+## five B enemies, him, the Kobold Mage, the Spearman the Skullbeak or the Lantern Warlock; the modes' NORMAL pools list the same five; a 1-1 expedition meets him about a fifth of the time) and real enemy turns (the thrust lands, the combo's two hits
 ## land, a parry and a dodge each take a hit away).
 ##   godot --headless --path . -s tests/test_gargoyle.gd        (prints GARGTEST pass=N fail=M)
 var ok: int = 0
@@ -128,11 +128,11 @@ func test_placement() -> void:
 	chk("the modes' normal pools list him (the five B enemies)", lists.all(func(l: Variant) -> bool: return (l as Array) == ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock"]))
 	var em: Node = root.get_node("ExpeditionManager")
 	var seen: int = 0
-	for i: int in range(60):
+	for i: int in range(200):
 		em.call("start_stage_expedition", 1, 1)
 		if str(((em.get("nodes") as Array)[0] as Dictionary).get("enemyId", "")) == "enemy_gargoyle": seen += 1
 	em.set("active_run", false)
-	chk("1-1's first node meets him about a quarter of the time (%d / 60)" % seen, seen >= 6 and seen <= 36)
+	chk("1-1's first node meets him about a fifth of the time (%d / 200)" % seen, seen >= 15 and seen <= 70)
 
 
 func test_turns() -> void:
