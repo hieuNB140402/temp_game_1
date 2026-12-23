@@ -7,7 +7,7 @@ Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
   encryption, safe area). It also says which spec in `docs/ai_specs/` to read for each feature.
 - `.claude/rules/scene-files.md`: before hand-editing `.tscn`, `.tres`, `.uid`, `project.godot` or `export_presets.cfg`.
-- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.35).
+- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.36).
 - `docs/TODO.md`: what is still open, in Vietnamese.
 
 ## Working with the owner
@@ -231,9 +231,12 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
   Read `art_src/hero_valeria/design_turns.md` first; everything is rebuilt with `<venv python> -I art_src/hero_valeria/build.py <work dir> <project> [rig|fx]`. The 80 x 80 pictures are kept cell by cell at the Samurai's height, so her pixel is 14% finer. Left and right are the character's own.
   Sounds: every cut is the owner's recording `vv_slash`; the effects (`tools/audio/synth_valeria.py`) must be deep, bursting and dry: no ringing metal, no chimes, no echo.
 
+**Althea's sounds (PLAN Task 20.36, 2026-12-24):** 17 CC0 recordings from Freesound mixed into sounds of her own by `tools/audio/synth_althea.py` (spec 04). A spell's burst is drawn in, opens in some 10 ms, growls deep and dies away: never a
+  low body that falls in pitch or swells again ("bubbles"), never struck at once and gone in 0.15 s ("a drum"). Download only CC0, and ask first. A sound layer may carry `minStacks`.
+
 **Open, in the owner's order:**
 1. **Pixel 3:** the bot ran clean there on 2026-12-22 at 60 fps; the 30 fps setting and a Samurai fight are not measured yet.
-2. **Real sounds:** Diêm La Trảm (Yama's Slash) has the owner's own sound since 2026-12-22. The others are code-synth placeholders,
+2. **Real sounds:** Diêm La Trảm (Yama's Slash) has the owner's own sound since 2026-12-22, and Valeria and Althea have theirs. The others are code-synth placeholders,
    swapped in with `tools/audio/wire_cues.py` (`--manifest tools/audio/aldric_cues.json` for Aldric) / `wire_enemy_cues.py`
    when the owner sends real files.
 3. **Aldric:** his unlock price, and a balance sim of his numbers (all temporary).

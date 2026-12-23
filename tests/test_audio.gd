@@ -158,6 +158,24 @@ func _initialize() -> void:
 	chk("one hard limiter on the Master bus, set from the data", lims.size() == 1 and is_equal_approx((lims[0] as AudioEffectHardLimiter).ceiling_db, float(mcfg["limiterCeilingDb"])) and is_equal_approx((lims[0] as AudioEffectHardLimiter).release, float(mcfg["limiterReleaseSec"])))
 	am.call("_setup_master")
 	chk("setting it up again adds no second limiter", AudioServer.get_bus_effect_count(0) == lims.size() and AudioServer.is_bus_effect_enabled(0, 0))
+	# --- Althea's sounds (PLAN Task 20.36): her blows carry their own hit, and a shard is heard for each Moonwick she has
+	var alt: Dictionary = ((real["heroes"] as Dictionary)["hero_althea_cineris"] as Dictionary)["skills"] as Dictionary
+	chk("Althea: all 15 actions have layers whose files load, and no generic hit over them", alt.size() == 15 and alt.keys().all(func(id: Variant) -> bool: return SfxBank.layers(real, "hero_althea_cineris", str(id), "impact").is_empty() and not SfxBank.layers(real, "hero_althea_cineris", str(id), "start").is_empty() and SfxBank.layers(real, "hero_althea_cineris", str(id), "start").all(func(l: Dictionary) -> bool: return am._custom.has(str(l["key"])) and am._custom[str(l["key"])]["stream"] is AudioStream)))
+	var jl: Array = SfxBank.layers(real, "hero_althea_cineris", "sk_althea_judgement", "start")
+	chk("Althea: Astral Judgement has a shard for 1, 2 and 3 Moonwick", jl.filter(func(l: Dictionary) -> bool: return int(l["minStacks"]) > 0).map(func(l: Dictionary) -> int: return int(l["minStacks"])) == [1, 2, 3])
+	var roster: Dictionary = root.get_node("SaveManager").data["roster"] as Dictionary
+	var was: String = str(roster.get("selectedHeroId", ""))
+	var heard: Array = []
+	roster["selectedHeroId"] = "hero_althea_cineris"
+	await create_timer(2.0).timeout   # the delayed layers of the checks above are over
+	for n: int in [0, 2]:
+		_stop_all(); WardenHud.fx_ctx = {"stacks": n}
+		var at: int = am._pool_idx
+		am.call("play_event", "start", "Astral Judgement")
+		await create_timer(2.2).timeout
+		heard.append(posmod(am._pool_idx - at, am._sfx_pool.size()))
+	WardenHud.fx_ctx = {}; roster["selectedHeroId"] = was
+	chk("Althea: the shards are silent without Moonwick, two with two (%s)" % [heard], posmod(int(heard[1]) - int(heard[0]), am._sfx_pool.size()) == 2)
 	print("AUDIOTEST pass=%d fail=%d" % [ok, bad])
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://test_save_tmp.dat"))
 	quit()

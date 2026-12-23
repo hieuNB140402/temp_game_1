@@ -63,8 +63,9 @@ def rebuild(manifest, audio, root: Path) -> int:
             continue
         sounds[key] = {"file": f"res://{rel}", "volumeDb": cue["volumeDb"], "delayMs": 0, "pitchVariance": cue["pitchVariance"]}
         for skill, event, delays in uses(cue):
-            for delay in delays:
-                layers.setdefault((skill, event), []).append({"key": key, "delayMs": int(delay)})
+            use = next((u for u in cue.get("also", []) if u["skill"] == skill and u["event"] == event), cue)
+            for i, delay in enumerate(delays):   # "minStacks" [1, 2, 3]: the i-th one plays only with that many stacks (Althea's Moonwick)
+                layers.setdefault((skill, event), []).append({"key": key, "delayMs": int(delay)} | ({"minStacks": use["minStacks"][i]} if "minStacks" in use else {}))
     for cue in manifest["cues"]:   # clear events the manifest owns, then write the rebuilt ones
         for skill, event, _ in uses(cue):
             target = hero.setdefault("skills", {}).setdefault(skill, {}) if skill else hero

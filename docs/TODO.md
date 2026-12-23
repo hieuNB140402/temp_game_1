@@ -1,7 +1,10 @@
 # Việc chưa làm: Blade Pulse
 
-Cập nhật: 2026-12-23. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đến 15.7, 16.1, 16.2 đang làm). Việc phát hành chi tiết nằm ở
+Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đến 15.7, 16.1, 16.2 đang làm). Việc phát hành chi tiết nằm ở
 `docs/release_checklist_android.md`. Ở đây chỉ gom những việc còn dở, theo thứ tự nên làm.
+
+**Âm thanh của Althea (Task 20.36, 2026-12-24): đủ 15 mục, đã duyệt, đã vào game.** Việc còn lại:
+- [ ] Nghe trên loa điện thoại: tiếng gầm trầm có đủ rõ không, chuỗi đòn của tuyệt kỹ có bị dồn không.
 
 **THƯ KHỐ (Task 20.27, 20.29, 20.30, 2026-12-23): đủ 8 mục, đã duyệt, đã vào game.** Việc còn lại:
 - [ ] Xem trên Pixel 3: tab mới (dạng danh sách, icon của bạn: Task 20.35), trang quái và nhân vật, một lượt Luyện tập có bật CHẬM.
@@ -80,7 +83,7 @@ Cập nhật: 2026-12-23. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đ�
 **Chỉnh lại từng nhân vật, bắt đầu với Aldric (Task 20.3, 2026-12-22): Aldric xong 20/20 mục**, duyệt từng mục một: 17 động tác dựng lại, hiệu ứng 60 khung/giây, số liệu giữ nguyên.
 Đã cài lên Pixel 3 (mở được, log sạch). Còn mở: đo FPS trong trận trên máy (nặng nhất: Heaven's Iron Judgment, Bastion Verdict); tiếng gầm Battlefield Warcry đang mượn của Samurai (`al_roar`); 18 tấm hiệu ứng cũ của Aldric không còn dùng, chưa xoá.
 
-**Althea Cineris, hero hạng S (Task 20.1, 2026-12-22): xong**, thay thẻ "COMING SOON". Hiệu ứng đã dựng lại ở 60 khung/giây (Task 20.2). Đã cài lên Pixel 3, còn mở: đo FPS trên máy khi tung ULT, S10, S12; âm thanh thật (hiện là âm tạm); quái thường ít khi choáng khi cô đánh (0,15 lần mỗi trận, đích 0,5).
+**Althea Cineris, hero hạng S (Task 20.1, 2026-12-22): xong**, thay thẻ "COMING SOON". Hiệu ứng đã dựng lại ở 60 khung/giây (Task 20.2). Đã cài lên Pixel 3, còn mở: đo FPS trên máy khi tung ULT, S10, S12; quái thường ít khi choáng khi cô đánh (0,15 lần mỗi trận, đích 0,5).
 Bộ mô phỏng kinh tế cũ đếm thiếu 2 nút cây kỹ năng: 31 ngày đã duyệt thực ra là 37. Sau khi giảm 15% Tro Địa Ngục của mọi cây: 2 hero đầu 33 ngày, cả 3 hero 47 ngày (90 phút/ngày, không quảng cáo).
 
 **Màn chơi theo ảnh mẫu (Task 18.9, 2026-12-21): xong.** Còn mở: xem bố cục mới trên Pixel 3 (chữ, nút, vùng an toàn).

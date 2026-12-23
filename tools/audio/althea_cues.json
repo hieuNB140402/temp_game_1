@@ -1,5 +1,5 @@
 {
- "_doc": "Sound cues of Althea Cineris (the Amethyst Warden): one file per id; tools/audio/wire_cues.py wire <folder> --manifest tools/audio/althea_cues.json converts what is there and wires data/audio.json \"heroes\" (tools/audio/synth_althea.py makes placeholder wavs for every cue). delays = ms from the start of the action; \"also\": the same file in other skills.",
+ "_doc": "Sound cues of Althea Cineris (the Amethyst Warden): one file per id; tools/audio/wire_cues.py wire <folder> --manifest tools/audio/althea_cues.json converts what is there and wires data/audio.json \"heroes\" (tools/audio/synth_althea.py makes the wavs). delays = real ms from the start of the action, the hit-stops before it counted in; \"also\": the same file in other skills.",
  "hero": "hero_althea_cineris",
  "prefix": "ac_",
  "title": "Althea Cineris",
@@ -9,158 +9,359 @@
    "skill": "sk_althea_basic",
    "event": "start",
    "delays": [
-    250
+    200
    ],
    "priority": 1,
-   "moment": "Đánh thường: búng tay, tia lửa bay đi",
-   "length": "0.3 s",
-   "feel": "búng lửa, vút nhẹ",
-   "volumeDb": 0.0,
-   "pitchVariance": 0.04,
-   "also": [
-    {
-     "skill": "sk_althea_counter",
-     "event": "start",
-     "delays": [
-      60
-     ]
-    },
-    {
-     "skill": "sk_althea_spark",
-     "event": "start",
-     "delays": [
-      420
-     ]
-    }
-   ]
+   "moment": "Đánh thường: lửa rời lòng bàn tay",
+   "length": "0.36 s",
+   "feel": "lửa phụt nhẹ, vút trầm",
+   "volumeDb": -5.0,
+   "pitchVariance": 0.04
   },
   {
    "id": "ac_pop",
    "skill": "sk_althea_basic",
    "event": "start",
    "delays": [
-    510
+    427
    ],
    "priority": 1,
    "moment": "Đánh thường: tia lửa nổ trên địch",
-   "length": "0.3 s",
-   "feel": "nổ nhỏ, bụi sao",
-   "volumeDb": 0.0,
-   "pitchVariance": 0.04,
-   "also": [
-    {
-     "skill": "sk_althea_counter",
-     "event": "start",
-     "delays": [
-      240
-     ]
-    }
-   ]
-  },
-  {
-   "id": "ac_burst",
-   "skill": "sk_althea_spark",
-   "event": "start",
-   "delays": [
-    715
-   ],
-   "priority": 1,
-   "moment": "S01: lửa bùa bùng lên trên địch",
-   "length": "0.5 s",
-   "feel": "lửa bùng, rung trầm",
-   "volumeDb": 0.0,
-   "pitchVariance": 0.04,
-   "also": [
-    {
-     "skill": "sk_althea_lash",
-     "event": "start",
-     "delays": [
-      915
-     ]
-    },
-    {
-     "skill": "sk_althea_sovereign",
-     "event": "start",
-     "delays": [
-      915
-     ]
-    }
-   ]
-  },
-  {
-   "id": "ac_ward",
-   "skill": "sk_althea_aegis",
-   "event": "start",
-   "delays": [
-    250
-   ],
-   "priority": 1,
-   "moment": "S02: khiên trăng dựng lên",
-   "length": "0.8 s",
-   "feel": "chuông pha lê, ngân sáng",
-   "volumeDb": 0.0,
-   "pitchVariance": 0.04,
-   "also": [
-    {
-     "skill": "sk_althea_mend",
-     "event": "start",
-     "delays": [
-      600
-     ]
-    },
-    {
-     "skill": "sk_althea_crucible",
-     "event": "start",
-     "delays": [
-      1370
-     ]
-    },
-    {
-     "skill": "sk_althea_execute",
-     "event": "start",
-     "delays": [
-      1950
-     ]
-    }
-   ]
-  },
-  {
-   "id": "ac_bolt",
-   "skill": "sk_althea_moonmark",
-   "event": "start",
-   "delays": [
-    330,
-    415
-   ],
-   "priority": 1,
-   "moment": "S03: hai tia trăng bay đi",
-   "length": "0.35 s",
-   "feel": "vút cao, trong",
-   "volumeDb": 0.0,
+   "length": "0.75 s",
+   "feel": "nổ nặng, trầm, khô",
+   "volumeDb": 2.0,
    "pitchVariance": 0.04,
    "also": [
     {
      "skill": "sk_althea_judgement",
      "event": "start",
      "delays": [
-      1083,
-      1213,
-      1343
+      477,
+      643
+     ]
+    },
+    {
+     "skill": "sk_althea_sovereign",
+     "event": "start",
+     "delays": [
+      727
      ]
     }
    ]
   },
   {
-   "id": "ac_mark",
+   "id": "ac_gather",
+   "skill": "sk_althea_counter",
+   "event": "start",
+   "delays": [
+    450
+   ],
+   "priority": 1,
+   "moment": "Khiên lửa tụ thành lưỡi trăng",
+   "length": "0.28 s",
+   "feel": "hút khí vào",
+   "volumeDb": -6.0,
+   "pitchVariance": 0.04,
+   "also": [
+    {
+     "skill": "sk_althea_rift",
+     "event": "start",
+     "delays": [
+      667
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ac_crescent",
+   "skill": "sk_althea_counter",
+   "event": "start",
+   "delays": [
+    617
+   ],
+   "priority": 1,
+   "moment": "Lưỡi trăng được đẩy đi",
+   "length": "0.3 s",
+   "feel": "lưỡi lửa xé gió",
+   "volumeDb": -4.0,
+   "pitchVariance": 0.04,
+   "also": [
+    {
+     "skill": "sk_althea_lash",
+     "event": "start",
+     "delays": [
+      833
+     ]
+    },
+    {
+     "skill": "sk_althea_rift",
+     "event": "start",
+     "delays": [
+      467,
+      558
+     ]
+    },
+    {
+     "skill": "sk_althea_execute",
+     "event": "start",
+     "delays": [
+      1500
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ac_cleave",
+   "skill": "sk_althea_counter",
+   "event": "start",
+   "delays": [
+    643
+   ],
+   "priority": 1,
+   "moment": "Lưỡi trăng xẻ qua địch",
+   "length": "0.95 s",
+   "feel": "chém nổ, nặng và đanh",
+   "volumeDb": 1.5,
+   "pitchVariance": 0.04,
+   "also": [
+    {
+     "skill": "sk_althea_lash",
+     "event": "start",
+     "delays": [
+      827,
+      927
+     ]
+    },
+    {
+     "skill": "sk_althea_mirror",
+     "event": "start",
+     "delays": [
+      427
+     ]
+    },
+    {
+     "skill": "sk_althea_renewal",
+     "event": "start",
+     "delays": [
+      577
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ac_swell",
+   "skill": "sk_althea_spark",
+   "event": "start",
+   "delays": [
+    33
+   ],
+   "priority": 1,
+   "moment": "Warden's Spark: lửa lớn dần thành cầu",
+   "length": "0.42 s",
+   "feel": "lửa hút dày dần",
+   "volumeDb": -7.0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "ac_hurl",
+   "skill": "sk_althea_spark",
+   "event": "start",
+   "delays": [
+    408
+   ],
+   "priority": 1,
+   "moment": "Warden's Spark: đẩy quả cầu đi",
+   "length": "0.36 s",
+   "feel": "khối lửa nặng lao đi",
+   "volumeDb": -4.0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "ac_burst",
+   "skill": "sk_althea_spark",
+   "event": "start",
+   "delays": [
+    627
+   ],
+   "priority": 1,
+   "moment": "Warden's Spark: cầu lửa nổ",
+   "length": "1.15 s",
+   "feel": "nổ nặng và trầm, lửa cháy rì rầm",
+   "volumeDb": 2.0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "ac_tap",
+   "skill": "sk_althea_aegis",
+   "event": "start",
+   "delays": [
+    267
+   ],
+   "priority": 1,
+   "moment": "Gõ gậy xuống đất, vòng phép mở",
+   "length": "0.4 s",
+   "feel": "gõ đá trầm, lửa phụt",
+   "volumeDb": -5.0,
+   "pitchVariance": 0.04,
+   "also": [
+    {
+     "skill": "sk_althea_moonmark",
+     "event": "start",
+     "delays": [
+      333
+     ]
+    },
+    {
+     "skill": "sk_althea_shackle",
+     "event": "start",
+     "delays": [
+      258
+     ]
+    },
+    {
+     "skill": "sk_althea_mend",
+     "event": "start",
+     "delays": [
+      258
+     ]
+    },
+    {
+     "skill": "sk_althea_rift",
+     "event": "start",
+     "delays": [
+      333
+     ]
+    },
+    {
+     "skill": "sk_althea_renewal",
+     "event": "start",
+     "delays": [
+      258
+     ]
+    },
+    {
+     "skill": "sk_althea_judgement",
+     "event": "start",
+     "delays": [
+      325
+     ]
+    },
+    {
+     "skill": "sk_althea_crucible",
+     "event": "start",
+     "delays": [
+      325
+     ]
+    },
+    {
+     "skill": "sk_althea_sovereign",
+     "event": "start",
+     "delays": [
+      325
+     ]
+    },
+    {
+     "skill": "sk_althea_execute",
+     "event": "start",
+     "delays": [
+      325
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ac_draught",
+   "skill": "sk_althea_aegis",
+   "event": "start",
+   "delays": [
+    283
+   ],
+   "priority": 1,
+   "moment": "Gilded Aegis: pha lê xoay quanh người",
+   "length": "0.6 s",
+   "feel": "gió lửa cuộn lên, hơi thở",
+   "volumeDb": -7.0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "ac_ward",
+   "skill": "sk_althea_aegis",
+   "event": "start",
+   "delays": [
+    677
+   ],
+   "priority": 1,
+   "moment": "Khiên khép lại",
+   "length": "0.85 s",
+   "feel": "khối nặng đặt xuống, không ngân",
+   "volumeDb": 0.5,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "ac_bolt",
    "skill": "sk_althea_moonmark",
    "event": "start",
    "delays": [
-    585
+    333,
+    420
    ],
    "priority": 1,
-   "moment": "S03: dấu trăng khắc lên địch",
-   "length": "0.7 s",
-   "feel": "chuông nhỏ, thủy tinh",
+   "moment": "Moonmark Bolt: viên pha lê phóng đi",
+   "length": "0.26 s",
+   "feel": "bật ra, xé gió",
+   "volumeDb": -5.0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "ac_shard",
+   "skill": "sk_althea_moonmark",
+   "event": "start",
+   "delays": [
+    517,
+    583
+   ],
+   "priority": 1,
+   "moment": "Moonmark Bolt: pha lê cắm vào địch",
+   "length": "0.5 s",
+   "feel": "đá nứt khô, nổ trầm",
+   "volumeDb": -4,
+   "pitchVariance": 0.04,
+   "also": [
+    {
+     "skill": "sk_althea_sovereign",
+     "event": "start",
+     "delays": [
+      567,
+      667
+     ]
+    },
+    {
+     "skill": "sk_althea_judgement",
+     "event": "start",
+     "delays": [
+      1400,
+      1533,
+      1667
+     ],
+     "minStacks": [
+      1,
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ac_seal",
+   "skill": "sk_althea_moonmark",
+   "event": "start",
+   "delays": [
+    667
+   ],
+   "priority": 1,
+   "moment": "Moonmark Bolt: ấn trăng mở ra",
+   "length": "0.8 s",
+   "feel": "ép xuống, nặng",
    "volumeDb": 0.0,
    "pitchVariance": 0.04
   },
@@ -169,88 +370,160 @@
    "skill": "sk_althea_lash",
    "event": "start",
    "delays": [
-    480,
-    650
+    333,
+    480
    ],
    "priority": 1,
-   "moment": "S04: roi lửa quất",
-   "length": "0.35 s",
-   "feel": "roi vút, lửa xém",
-   "volumeDb": 0.0,
+   "moment": "Cinder Lash: roi lửa quất tới",
+   "length": "0.7 s",
+   "feel": "vút dày, quất đanh, cháy rụi",
+   "volumeDb": -1,
    "pitchVariance": 0.04
   },
   {
-   "id": "ac_chain",
+   "id": "ac_links",
    "skill": "sk_althea_shackle",
    "event": "start",
    "delays": [
-    640
+    333
    ],
    "priority": 1,
-   "moment": "S05: xiềng lửa siết lại",
-   "length": "0.6 s",
-   "feel": "xích sắt kéo căng",
-   "volumeDb": 0.0,
+   "moment": "Searing Shackle: xích trồi lên",
+   "length": "0.5 s",
+   "feel": "sắt đục kéo qua đá",
+   "volumeDb": -5.0,
    "pitchVariance": 0.04,
    "also": [
     {
-     "skill": "sk_althea_execute",
+     "skill": "sk_althea_crucible",
      "event": "start",
      "delays": [
-      560
+      350
      ]
     }
    ]
   },
   {
-   "id": "ac_snap",
+   "id": "ac_strain",
    "skill": "sk_althea_shackle",
    "event": "start",
    "delays": [
-    915
+    750
    ],
    "priority": 1,
-   "moment": "S05: xiềng vỡ, để lại lời nguyền",
-   "length": "0.5 s",
-   "feel": "xích đứt, vỡ giòn",
-   "volumeDb": 0.0,
+   "moment": "Searing Shackle: kéo sợi lửa căng",
+   "length": "0.3 s",
+   "feel": "kẽo kẹt căng dần",
+   "volumeDb": -0.5,
    "pitchVariance": 0.04
   },
   {
-   "id": "ac_mend",
+   "id": "ac_clamp",
+   "skill": "sk_althea_shackle",
+   "event": "start",
+   "delays": [
+    667
+   ],
+   "priority": 1,
+   "moment": "Searing Shackle: xích siết",
+   "length": "0.55 s",
+   "feel": "siết nặng, sắt đục",
+   "volumeDb": -2,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "ac_slam",
+   "skill": "sk_althea_lash",
+   "event": "start",
+   "delays": [
+    1017
+   ],
+   "priority": 1,
+   "moment": "Cinder Lash: nhịp kết",
+   "length": "0.95 s",
+   "feel": "dộng đất, nặng",
+   "volumeDb": -3,
+   "pitchVariance": 0.04,
+   "also": [
+    {
+     "skill": "sk_althea_sovereign",
+     "event": "start",
+     "delays": [
+      1417
+     ]
+    },
+    {
+     "skill": "sk_althea_execute",
+     "event": "start",
+     "delays": [
+      1850
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ac_float",
    "skill": "sk_althea_mend",
    "event": "start",
    "delays": [
-    250
+    317
    ],
    "priority": 1,
-   "moment": "S06: ánh hồng chữa lành",
-   "length": "1.0 s",
-   "feel": "ấm, hợp âm dâng lên",
-   "volumeDb": 0.0,
+   "moment": "Vòng phép nâng Althea lên",
+   "length": "0.85 s",
+   "feel": "gió ấm, hơi thở chậm, lửa trầm",
+   "volumeDb": -4.0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "ac_absorb",
+   "skill": "sk_althea_mend",
+   "event": "start",
+   "delays": [
+    800
+   ],
+   "priority": 1,
+   "moment": "Sức sống đi vào người",
+   "length": "0.45 s",
+   "feel": "một nhịp dày, êm",
+   "volumeDb": -3.0,
    "pitchVariance": 0.04,
    "also": [
     {
      "skill": "sk_althea_renewal",
      "event": "start",
      "delays": [
-      900
+      1183
+     ]
+    },
+    {
+     "skill": "sk_althea_crucible",
+     "event": "start",
+     "delays": [
+      1650
+     ]
+    },
+    {
+     "skill": "sk_althea_execute",
+     "event": "start",
+     "delays": [
+      2233
      ]
     }
    ]
   },
   {
-   "id": "ac_mirror",
+   "id": "ac_kindle",
    "skill": "sk_althea_mirror",
    "event": "start",
    "delays": [
-    250
+    117
    ],
    "priority": 1,
-   "moment": "S07: gương trăng mở ra",
-   "length": "0.7 s",
-   "feel": "thủy tinh miết, ngân",
-   "volumeDb": 0.0,
+   "moment": "Mirror of the Vigil: lửa kết thành gương",
+   "length": "0.34 s",
+   "feel": "lửa hút, đá khép",
+   "volumeDb": -4.0,
    "pitchVariance": 0.04
   },
   {
@@ -258,103 +531,100 @@
    "skill": "sk_althea_mirror",
    "event": "start",
    "delays": [
-    415
+    392
    ],
    "priority": 1,
-   "moment": "S07: tia gương bắn thẳng",
-   "length": "0.5 s",
-   "feel": "tia sáng rít, gọn",
-   "volumeDb": 0.0,
-   "pitchVariance": 0.04,
-   "also": [
-    {
-     "skill": "sk_althea_sovereign",
-     "event": "start",
-     "delays": [
-      1083
-     ]
-    }
-   ]
+   "moment": "Mirror of the Vigil: gương bắn tia",
+   "length": "0.35 s",
+   "feel": "lửa phóng thẳng, đanh",
+   "volumeDb": -3.0,
+   "pitchVariance": 0.04
   },
   {
    "id": "ac_rift",
    "skill": "sk_althea_rift",
    "event": "start",
    "delays": [
-    330
+    333
    ],
    "priority": 1,
-   "moment": "S08: bốn khe nứt mở quanh địch",
-   "length": "0.6 s",
-   "feel": "hút gió ngược, trầm",
-   "volumeDb": 0.0,
-   "pitchVariance": 0.04,
-   "also": [
-    {
-     "skill": "sk_althea_judgement",
-     "event": "start",
-     "delays": [
-      333
-     ]
-    }
-   ]
+   "moment": "Rift Execution: bốn khe nứt mở",
+   "length": "0.5 s",
+   "feel": "không khí bị xé, đá vỡ",
+   "volumeDb": -3.0,
+   "pitchVariance": 0.04
   },
   {
    "id": "ac_cut",
    "skill": "sk_althea_rift",
    "event": "start",
    "delays": [
-    575,
-    660,
-    825
+    567,
+    667,
+    817,
+    917
    ],
    "priority": 1,
-   "moment": "S08: các nhát xé từ khe nứt",
-   "length": "0.25 s",
-   "feel": "xé vải, sắc",
-   "volumeDb": 0.0,
+   "moment": "Đòn ngắn trong chuỗi",
+   "length": "0.42 s",
+   "feel": "chém nổ ngắn",
+   "volumeDb": -4.5,
    "pitchVariance": 0.04,
    "also": [
     {
      "skill": "sk_althea_sovereign",
      "event": "start",
      "delays": [
-      575,
-      660,
-      825
+      917
      ]
     },
     {
      "skill": "sk_althea_execute",
      "event": "start",
      "delays": [
-      730,
-      860,
-      990,
-      1120
+      567,
+      717,
+      850,
+      983,
+      1117,
+      1233
      ]
     }
    ]
   },
   {
-   "id": "ac_shatter",
+   "id": "ac_thorns",
    "skill": "sk_althea_rift",
    "event": "start",
    "delays": [
-    915
+    1010
    ],
    "priority": 1,
-   "moment": "S08: dấu trăng vỡ tung",
-   "length": "0.8 s",
-   "feel": "vỡ pha lê lớn",
+   "moment": "Rift Execution: chữ X và vòng gai nổ",
+   "length": "1.05 s",
+   "feel": "nổ lớn, gai và đá vỡ",
    "volumeDb": 0.0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "ac_wave",
+   "skill": "sk_althea_renewal",
+   "event": "start",
+   "delays": [
+    400
+   ],
+   "priority": 1,
+   "moment": "Sanctum Renewal: sóng trăng lao đi",
+   "length": "0.45 s",
+   "feel": "sóng lửa cuộn, dày",
+   "volumeDb": -3.0,
    "pitchVariance": 0.04,
    "also": [
     {
      "skill": "sk_althea_sovereign",
      "event": "start",
      "delays": [
-      1000
+      1050
      ]
     }
    ]
@@ -364,133 +634,162 @@
    "skill": "sk_althea_renewal",
    "event": "start",
    "delays": [
-    415
+    817
    ],
    "priority": 1,
-   "moment": "S09: vòng ma trận hút sinh lực",
-   "length": "0.9 s",
-   "feel": "luồng khí kéo về, thì thầm",
-   "volumeDb": 0.0,
+   "moment": "Sanctum Renewal: hút sức sống về",
+   "length": "0.65 s",
+   "feel": "hơi thở hút vào từng nhịp",
+   "volumeDb": -4.0,
    "pitchVariance": 0.04
   },
   {
-   "id": "ac_meteor",
+   "id": "ac_omen",
    "skill": "sk_althea_judgement",
    "event": "start",
    "delays": [
-    560,
-    730
+    333
    ],
    "priority": 1,
-   "moment": "S10: hai thiên thạch đầu rơi xuống",
-   "length": "0.5 s",
-   "feel": "rít xuống, nổ đá",
-   "volumeDb": 0.0,
-   "pitchVariance": 0.04,
-   "also": [
-    {
-     "skill": "sk_althea_crucible",
-     "event": "start",
-     "delays": [
-      410,
-      660,
-      830
-     ]
-    }
-   ]
-  },
-  {
-   "id": "ac_meteor_big",
-   "skill": "sk_althea_judgement",
-   "event": "start",
-   "delays": [
-    985
-   ],
-   "priority": 1,
-   "moment": "S10: thiên thạch lớn",
-   "length": "0.9 s",
-   "feel": "nổ trầm, đá văng",
-   "volumeDb": 0.0,
-   "pitchVariance": 0.04,
-   "also": [
-    {
-     "skill": "sk_althea_crucible",
-     "event": "start",
-     "delays": [
-      1075
-     ]
-    }
-   ]
-  },
-  {
-   "id": "ac_eclipse",
-   "skill": "sk_althea_crucible",
-   "event": "start",
-   "delays": [
-    150
-   ],
-   "priority": 1,
-   "moment": "S11: nhật thực mở ra",
-   "length": "1.1 s",
-   "feel": "trầm dâng, lạnh",
-   "volumeDb": 0.0,
+   "moment": "Trời mở, trăng mọc",
+   "length": "0.8 s",
+   "feel": "hố đen cất tiếng, dâng dần",
+   "volumeDb": -6,
    "pitchVariance": 0.04,
    "also": [
     {
      "skill": "sk_althea_sovereign",
      "event": "start",
      "delays": [
-      250
+      333
      ]
     },
     {
      "skill": "sk_althea_execute",
      "event": "start",
      "delays": [
-      60
+      333
      ]
     }
    ]
   },
   {
-   "id": "ac_crescent",
+   "id": "ac_fall",
+   "skill": "sk_althea_judgement",
+   "event": "start",
+   "delays": [
+    333,
+    483,
+    867
+   ],
+   "priority": 1,
+   "moment": "Astral Judgement: thiên thạch rơi",
+   "length": "0.26 s",
+   "feel": "đá cháy lao xuống",
+   "volumeDb": -5.0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "ac_surge",
+   "skill": "sk_althea_crucible",
+   "event": "start",
+   "delays": [
+    417,
+    667,
+    817
+   ],
+   "priority": 1,
+   "moment": "Eclipse Crucible: lửa bùng cao hơn",
+   "length": "0.55 s",
+   "feel": "lửa bùng, nặng",
+   "volumeDb": -3,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "ac_inhale",
+   "skill": "sk_althea_crucible",
+   "event": "start",
+   "delays": [
+    1000
+   ],
+   "priority": 1,
+   "moment": "Eclipse Crucible: lửa sụp vào mặt trời đen",
+   "length": "0.32 s",
+   "feel": "hút ngược rồi tắt lịm",
+   "volumeDb": -3.0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "ac_doom",
+   "skill": "sk_althea_judgement",
+   "event": "start",
+   "delays": [
+    1027
+   ],
+   "priority": 1,
+   "moment": "Cú nổ lớn nhất",
+   "length": "1.35 s",
+   "feel": "hố đen sập, đất rung",
+   "volumeDb": 2.5,
+   "pitchVariance": 0.04,
+   "also": [
+    {
+     "skill": "sk_althea_crucible",
+     "event": "start",
+     "delays": [
+      1227
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ac_moon",
    "skill": "sk_althea_sovereign",
    "event": "start",
    "delays": [
-    1150
+    1110
    ],
    "priority": 1,
-   "moment": "S12: vầng trăng cắt ngang, nổ lớn",
-   "length": "1.1 s",
-   "feel": "vút rộng, ngân pha lê",
-   "volumeDb": 0.0,
-   "pitchVariance": 0.04
+   "moment": "Vầng trăng xẻ qua địch",
+   "length": "1.3 s",
+   "feel": "xé dài rồi dồn hết sức nặng",
+   "volumeDb": 3.5,
+   "pitchVariance": 0.04,
+   "also": [
+    {
+     "skill": "sk_althea_execute",
+     "event": "start",
+     "delays": [
+      1543
+     ]
+    }
+   ]
   },
   {
    "id": "ac_pillar",
    "skill": "sk_althea_execute",
    "event": "start",
    "delays": [
-    1250
+    1333
    ],
    "priority": 1,
-   "moment": "ULT: cột sáng dội xuống",
-   "length": "0.6 s",
-   "feel": "luồng sáng đặc, rung sàn",
-   "volumeDb": 0.0,
+   "moment": "Tuyệt kỹ: cột lửa giáng xuống",
+   "length": "1 s",
+   "feel": "cột lửa gầm",
+   "volumeDb": -5,
    "pitchVariance": 0.04
   },
   {
-   "id": "ac_requiem",
-   "skill": "sk_althea_execute",
+   "id": "ac_break",
+   "skill": "sk_althea_shackle",
    "event": "start",
    "delays": [
-    1620
+    843
    ],
    "priority": 1,
-   "moment": "ULT: trăng vàng khép lại, mọi thứ vỡ tan",
-   "length": "2.0 s",
-   "feel": "chuông nhà thờ ngân sâu, pha lê vỡ",
+   "moment": "Searing Shackle: xích vỡ",
+   "length": "1 s",
+   "feel": "nổ nặng, mảnh sắt rơi",
    "volumeDb": 0.0,
    "pitchVariance": 0.04
   }

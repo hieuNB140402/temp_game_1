@@ -40,7 +40,7 @@ static func _parse(value: Variant) -> Array:
 		var layer: Dictionary = item as Dictionary
 		var key: String = _pick(layer.get("key", SILENT))
 		if not is_silent(key):
-			out.append({"key": key, "delayMs": maxi(0, int(layer.get("delayMs", 0))), "volumeDb": float(layer.get("volumeDb", 0.0))})
+			out.append({"key": key, "delayMs": maxi(0, int(layer.get("delayMs", 0))), "volumeDb": float(layer.get("volumeDb", 0.0)), "minStacks": int(layer.get("minStacks", 0))})
 	return out
 
 
