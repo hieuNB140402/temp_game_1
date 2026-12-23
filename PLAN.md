@@ -644,3 +644,8 @@
   - Changed: `hpScale`, `atkScale`, `shieldLayers` of 1-1 to 2-5, `balance.json` `gearLevels`. A casual beginner: normals 10 > 4 to 7 actions in chapter 1, finales 20 to 30 > 9 to 13, Veyrath at 1-10 50 > 23 (spec 11 section 0).
   - DoD: all 47 suite runs pass in a copy with the same data, the bot 0 errors, 0 violations, 0 orphan nodes; data validation 0 errors. Economy: everything about 3 days sooner (spec 12).
   - Open: felt only by bots, not played on the Pixel 3 yet.
+- [x] **Task 20.16: every list follows the finger** DONE 2026-12-23
+  - Owner report: scrolling stuck, sometimes not at all. Cause: buttons, cards and boxes inside a list stopped the press, so a swipe that began on them never reached the `ScrollContainer` (bag, Relics, Modes 0 of 30 test swipes, Shop 10 of 30).
+  - Fix: `UiRouter` turns `MOUSE_FILTER_STOP` into `PASS` for everything inside a `ScrollContainer` and sets its `scroll_deadzone` to 12 px, so a trembling tap still counts as a tap.
+  - DoD: `test_scroll` is new (real touch events on every list: 30 of 30 swipes, no misclick, a 6 px tremble still taps; it fails on the old code); every suite and the bot pass in a copy.
+  - Pixel 3 (2026-12-23): Shop and Modes scroll at 60 fps (p95 16.5 ms, one frame of 33 ms a swipe). Open: a full bag and the Relics there.

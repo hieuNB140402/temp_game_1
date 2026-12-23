@@ -3,6 +3,10 @@
 Cập nhật: 2026-12-23. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đến 15.7, 16.1, 16.2 đang làm). Việc phát hành chi tiết nằm ở
 `docs/release_checklist_android.md`. Ở đây chỉ gom những việc còn dở, theo thứ tự nên làm.
 
+**Vuốt cuộn (Task 20.16, 2026-12-23): đã sửa, đã vào game.** Việc còn lại:
+- [x] Pixel 3: Shop và Chế độ cuộn được, giữ 60 khung/giây khi cuộn (2026-12-23).
+- [ ] Túi đồ nhiều món và Thánh Vật trên Pixel 3 (túi của bản lưu đang trống).
+
 **Độ khó các ải đầu (Task 20.14, 2026-12-23): đã vào game.** Máu, đòn đánh và lớp khiên của địch ở 1-1 đến 2-5 tính lại cho người mới chỉ có 3 chiêu. Việc còn lại:
 - [ ] Bạn chơi thử từ đầu trên Pixel 3 xem cảm giác đã ổn chưa (mới đo bằng bot).
 

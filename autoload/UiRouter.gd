@@ -6,6 +6,7 @@ extends CanvasLayer
 const PRESS_SCALE: float = 0.93
 const FADE_OUT_SEC: float = 0.18
 const FADE_IN_SEC: float = 0.26
+const SWIPE_SLOP: int = 12          # how far a finger moves before a press inside a list becomes a swipe (less is still a tap)
 
 var _fade: ColorRect
 var _theme: Theme
@@ -31,6 +32,7 @@ func _on_node_added(n: Node) -> void:
 	var c: Control = n as Control
 	if c != null and c.theme == null and not (c.get_parent() is Control):
 		c.theme = _theme
+	if c != null: _let_swipes_through(c)
 	var b: BaseButton = n as BaseButton
 	if b == null or b.has_meta(&"press_fx"):   # a node re-entering the tree (re-parented) is hooked once only
 		return
@@ -38,6 +40,21 @@ func _on_node_added(n: Node) -> void:
 	b.button_down.connect(_on_down.bind(b))
 	b.button_up.connect(_on_up.bind(b))
 	b.pressed.connect(_on_pressed.bind(b))
+
+
+## A list must follow a finger wherever it lands: a card, a button or a box that stops the press would leave the ScrollContainer without it, and the swipe
+## would do nothing. Everything inside a list passes the press on (it still gets its own taps); the list cancels a press that turns into a swipe.
+func _let_swipes_through(c: Control) -> void:
+	if c is ScrollContainer:
+		(c as ScrollContainer).scroll_deadzone = SWIPE_SLOP
+		return
+	if c.mouse_filter != Control.MOUSE_FILTER_STOP or c is ScrollBar: return
+	var p: Node = c.get_parent()
+	while p is Control:
+		if p is ScrollContainer:
+			c.mouse_filter = Control.MOUSE_FILTER_PASS
+			return
+		p = p.get_parent()
 
 
 func _skip(b: BaseButton) -> bool:
