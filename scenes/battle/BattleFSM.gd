@@ -48,6 +48,7 @@ var revive_used: bool = false
 var force_crit_override: int = -1
 var _active_skill: Dictionary = {}
 var _state_elapsed_ms: int = 0
+var _ms_carry: float = 0.0
 var _enemy_p2_ratio: float = 0.0
 var _stunned: Dictionary = {"player": false, "enemy": false}
 var _statuses: Dictionary = {"player": [], "enemy": []}
@@ -61,7 +62,10 @@ var _buffs: Array = []
 var _flags: Dictionary = {"impactDone": false, "hitCue": false, "feintCue": false, "strikeCue": false, "anyParry": false, "reviveGrace": false, "committed": false}
 
 func _process(delta: float) -> void:
-	if auto_process: step_combat(int(round(delta * 1000.0)))
+	if not auto_process: return
+	_ms_carry += delta * 1000.0   # the rest of a millisecond is kept: rounding each frame ran 2% fast at 60 Hz and 4% slow at 120 Hz, away from the clips
+	var ms: int = int(_ms_carry + 0.0001); _ms_carry -= float(ms)
+	step_combat(ms)
 
 func change_state(next_state: State) -> void:
 	current_state = next_state; _state_elapsed_ms = 0; _autoload("EventBus").emit_signal("battle_state_changed", int(next_state))
@@ -124,7 +128,7 @@ func submit_defense_tap(action: String) -> Dictionary:
 	var hits: Array = active_attack.get("hits", [])
 	if current_state != State.ENEMY_HIT_RESOLVE or hit_index >= hits.size() or not RunRules.defense_allowed(self, action): return {"accepted": false}
 	var hit: Dictionary = hits[hit_index]
-	var res: Dictionary = timing.submit_defense_tap(action, hit, _state_elapsed_ms)
+	var res: Dictionary = timing.submit_defense_tap(action, hit, _state_elapsed_ms, int((hits[hit_index + 1] as Dictionary).get("impactTimeMs", -1)) if hit_index + 1 < hits.size() else -1)
 	var outcome: String = RunRules.strict(self, res); mech.on_defense(self, outcome)   # the Perfect Chain; Boss Rush's Perfect makes a plain parry or dodge a hit
 	if not bool(res.get("accepted", false)) or outcome == "MISS_WINDOW": return res
 	var bus: Node = _autoload("EventBus")
@@ -184,7 +188,8 @@ func _enter_turn_start() -> void:
 	affixes.on_enemy_turn(self); moves.on_enemy_turn(self); change_state(State.ENEMY_TELEGRAPH)   # Regenerating mends as its turn starts
 
 func _begin_enemy_hit_resolve() -> void:
-	timing.begin_enemy_combo(int(player_stats["parryWindowMs"]), int(player_stats["dodgeWindowMs"]), 0); change_state(State.ENEMY_HIT_RESOLVE)
+	var over: int = maxi(0, _state_elapsed_ms - moves.hold_ms(self))   # the last frame ran past the hold: the hits keep the clips' clock
+	timing.begin_enemy_combo(int(player_stats["parryWindowMs"]), int(player_stats["dodgeWindowMs"]), 0); change_state(State.ENEMY_HIT_RESOLVE); _state_elapsed_ms = over
 
 func _step_action_timeline(skill: Dictionary, impact_ms: int, duration_ms: int) -> void:
 	if not bool(_flags["impactDone"]) and _state_elapsed_ms >= impact_ms:

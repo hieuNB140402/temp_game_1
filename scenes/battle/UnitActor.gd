@@ -35,8 +35,9 @@ func _ready() -> void:
 	start_idle_breathing()
 
 func set_home_position(pos: Vector2) -> void:
-	_home_pos = pos
-	position = pos
+	_home_pos = pos; position = pos
+
+func place_home() -> void: _kill_action_tween(); position = _home_pos   # a new fight: on the spot the layout gave, never where the last one ended
 
 func update_home_position(pos: Vector2) -> void:
 	_home_pos = pos
@@ -179,7 +180,7 @@ func play_strike_lunge() -> void:
 	_action_tween.tween_property(self, "position:x", base_x + dir * 28.0, 0.06).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
 	_action_tween.tween_property(self, "position:x", base_x, 0.14).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
 
-func play_clash_recoil() -> void:
+func play_clash_recoil(then_home: bool = false) -> void:   # then_home: the enemy's turn is already over, nobody else will send it back
 	_kill_action_tween()
 	set_pose("hurt")
 	trigger_hit_flash()
@@ -188,7 +189,7 @@ func play_clash_recoil() -> void:
 	_action_tween = create_tween()
 	_action_tween.tween_property(self, "position:x", recoil_x, 0.12).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
 	_action_tween.tween_interval(0.12)
-	_action_tween.tween_callback(set_pose.bind("telegraph"))
+	_action_tween.tween_callback(return_to_home if then_home else set_pose.bind("telegraph"))
 
 func return_to_home(duration_sec: float = 0.28, reset_pose: bool = true) -> void:
 	_kill_action_tween()

@@ -4,7 +4,11 @@ extends RefCounted
 
 ## A dodge or a parry is a whole move (like Clair Obscur: Expedition 33): pressed at the wrong moment it plays out and the hero must recover before the
 ## next one. A press while recovering starts the recovery again, so mashing never defends (at 250 ms and no restart, blind tapping defended 80 to 100%).
+## A single slip never costs the hit after the missed one: the recovery ends NEXT_LEAD_MS before that hit's window opens, however fast the combo (the Kobold Mage's
+## fireballs come 450 ms apart). Only a second press while recovering takes the whole RECOVERY_MS. A press within AFTER_MS of a good defence is a double tap: ignored.
 const RECOVERY_MS: int = 600
+const NEXT_LEAD_MS: int = 100
+const AFTER_MS: int = 180
 const PERFECT_PARRY_WINDOW_MS: int = 60
 const PERFECT_DODGE_WINDOW_MS: int = 85
 
@@ -12,13 +16,17 @@ var _combo_start_ms: int = 0
 var _parry_window_ms: int = 120
 var _dodge_window_ms: int = 200
 var _lockout_until_ms: int = -1
+var _lockout_len_ms: int = RECOVERY_MS
+var _lost_impact_ms: int = -1    # the hit a slip has given away: it cannot be defended late, from the shortened recovery
+var _good_ms: int = -100000      # the last good defence
+
 
 
 func begin_enemy_combo(parry_window_ms: int, dodge_window_ms: int, start_time_ms: int = -1) -> void:
 	_parry_window_ms = maxi(10, parry_window_ms)
 	_dodge_window_ms = maxi(10, dodge_window_ms)
 	_combo_start_ms = Time.get_ticks_msec() if start_time_ms < 0 else start_time_ms
-	_lockout_until_ms = -1
+	_lockout_until_ms = -1; _lost_impact_ms = -1; _good_ms = -100000
 
 
 func get_elapsed_ms(now_ticks_ms: int = -1) -> int:
@@ -32,42 +40,53 @@ func is_locked_out(rel_time_ms: int) -> bool:
 
 ## How much of the recovery is left at `rel_time_ms`: 1 just after the missed press, 0 when the hero can defend again.
 func recovery_left(rel_time_ms: int) -> float:
-	return clampf(float(_lockout_until_ms - rel_time_ms) / float(RECOVERY_MS), 0.0, 1.0) if _lockout_until_ms >= 0 else 0.0
+	return clampf(float(_lockout_until_ms - rel_time_ms) / float(_lockout_len_ms), 0.0, 1.0) if _lockout_until_ms >= 0 else 0.0
 
 
-func submit_defense_tap(action: String, hit_data: Dictionary, rel_time_ms: int = -1) -> Dictionary:
+## Starts the recovery of a press that met nothing; `next_ms`: the impact of the hit after the one just lost (-1: none, or no mercy).
+func _recover(t_ms: int, next_ms: int = -1) -> void:
+	var until: int = t_ms + RECOVERY_MS
+	if next_ms >= 0: until = clampi(next_ms - maxi(_parry_window_ms, _dodge_window_ms) - NEXT_LEAD_MS, mini(until, t_ms + 100), until)
+	_lockout_until_ms = until; _lockout_len_ms = maxi(1, until - t_ms)
+
+
+func submit_defense_tap(action: String, hit_data: Dictionary, rel_time_ms: int = -1, next_impact_ms: int = -1) -> Dictionary:
 	var t_ms: int = get_elapsed_ms() if rel_time_ms < 0 else rel_time_ms
-	if is_locked_out(t_ms):
-		_lockout_until_ms = t_ms + RECOVERY_MS
+	var impact_ms: int = int(hit_data.get("impactTimeMs", 0))
+	var ignored: bool = t_ms - _good_ms < AFTER_MS and absi(t_ms - impact_ms) > _dodge_window_ms
+	if ignored: return {"accepted": false, "lockedOut": false, "result": "LOCKED_OUT", "apGain": 0, "breakEnemy": false, "timeMs": t_ms}
+	if is_locked_out(t_ms) or impact_ms == _lost_impact_ms and t_ms < impact_ms + _dodge_window_ms and _lockout_until_ms > impact_ms - _dodge_window_ms:
+		_recover(t_ms)
 		return {
 			"accepted": false, "lockedOut": true, "result": "LOCKED_OUT",
 			"apGain": 0, "breakEnemy": false, "timeMs": t_ms,
 		}
 
-	var impact_ms: int = int(hit_data.get("impactTimeMs", 0))
 	var delta_ms: int = absi(t_ms - impact_ms)
 	var can_parry: bool = bool(hit_data.get("canParry", true))
 	var can_dodge: bool = bool(hit_data.get("canDodge", true))
 
 	if action == "PARRY":
 		if not can_parry:
-			_lockout_until_ms = t_ms + RECOVERY_MS
+			_recover(t_ms, next_impact_ms)
 			return {
 				"accepted": true, "lockedOut": false, "result": "HIT",
 				"reason": "UNBLOCKABLE", "apGain": 0, "breakEnemy": false,
 				"deltaMs": delta_ms, "timeMs": t_ms,
 			}
 		if delta_ms <= mini(PERFECT_PARRY_WINDOW_MS, _parry_window_ms):
+			_good_ms = t_ms
 			return {
 				"accepted": true, "lockedOut": false, "result": "PERFECT_PARRY",
 				"apGain": 2, "breakEnemy": true, "deltaMs": delta_ms, "timeMs": t_ms,
 			}
 		if delta_ms <= _parry_window_ms:
+			_good_ms = t_ms
 			return {
 				"accepted": true, "lockedOut": false, "result": "PARRY",
 				"apGain": 1, "breakEnemy": true, "deltaMs": delta_ms, "timeMs": t_ms,
 			}
-		_lockout_until_ms = t_ms + RECOVERY_MS
+		_recover(t_ms, next_impact_ms); _lost_impact_ms = impact_ms
 		return {
 			"accepted": true, "lockedOut": false, "result": "MISS_WINDOW",
 			"apGain": 0, "breakEnemy": false, "deltaMs": delta_ms, "timeMs": t_ms,
@@ -75,23 +94,25 @@ func submit_defense_tap(action: String, hit_data: Dictionary, rel_time_ms: int =
 
 	if action == "DODGE":
 		if not can_dodge:
-			_lockout_until_ms = t_ms + RECOVERY_MS
+			_recover(t_ms, next_impact_ms)
 			return {
 				"accepted": true, "lockedOut": false, "result": "HIT",
 				"reason": "UNDODGEABLE", "apGain": 0, "breakEnemy": false,
 				"deltaMs": delta_ms, "timeMs": t_ms,
 			}
 		if delta_ms <= PERFECT_DODGE_WINDOW_MS:
+			_good_ms = t_ms
 			return {
 				"accepted": true, "lockedOut": false, "result": "PERFECT_DODGE",
 				"apGain": 1, "breakEnemy": false, "deltaMs": delta_ms, "timeMs": t_ms,
 			}
 		if delta_ms <= _dodge_window_ms:
+			_good_ms = t_ms
 			return {
 				"accepted": true, "lockedOut": false, "result": "DODGE",
 				"apGain": 0, "breakEnemy": false, "deltaMs": delta_ms, "timeMs": t_ms,
 			}
-		_lockout_until_ms = t_ms + RECOVERY_MS
+		_recover(t_ms, next_impact_ms); _lost_impact_ms = impact_ms
 		return {
 			"accepted": true, "lockedOut": false, "result": "MISS_WINDOW",
 			"apGain": 0, "breakEnemy": false, "deltaMs": delta_ms, "timeMs": t_ms,

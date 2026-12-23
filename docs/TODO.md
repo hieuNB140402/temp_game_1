@@ -3,6 +3,9 @@
 Cập nhật: 2026-12-23. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đến 15.7, 16.1, 16.2 đang làm). Việc phát hành chi tiết nằm ở
 `docs/release_checklist_android.md`. Ở đây chỉ gom những việc còn dở, theo thứ tự nên làm.
 
+**Sửa lỗi trận đấu (Task 20.18, 2026-12-23): đã vào game.** Đỡ, né combo nhanh và địch lùi về đúng chỗ. Việc còn lại:
+- [ ] Chơi thử trên Pixel 3, nhất là loạt cầu lửa của Kobold và các combo của Veyrath.
+
 **Giao diện đá (Task 20.17, 2026-12-23): đã duyệt, đã vào game.** Việc còn lại:
 - [x] Đã cài lên Pixel 3 (2026-12-23), các tab Trang chủ, Cửa hàng, Hero, Chế độ hiện đúng.
 - [ ] Bạn xem độ sáng và cỡ chữ trên máy; đo khung hình trong trận với giao diện mới.

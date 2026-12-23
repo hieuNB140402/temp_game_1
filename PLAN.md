@@ -659,3 +659,8 @@
   - `StoneSkin` draws a patch of `stone_kit.png` at any size in one draw call: corners keep their shape, marked columns and rows repeat by whole art pixels (2 layout units each, 3 for PLAY). `ChamferBox`, `PixelBox` and `StoneFrame` hand over to it, so every kit (`ButtonKit`, `HomeChrome`, `HudChrome`, `PixelKinds`, `UiTheme`) kept its interface. `skill_frames.png` is gone.
   - Margins widened where the frame is thicker (mode sheets, expedition dialogs, rows, blessing cards, gear labels, hero chips, HP bars 64 apart).
   - DoD: approved on before / after sheets (`build/demo/ui_kit2/`); 49 of 49 test runs in both languages, 6 aspect ratios x notch, the bot clean; no new cut text. Pixel 3 (2026-12-23): the four main tabs hold 60 fps (p95 16.5 ms), also while scrolling. Open: a fight on the phone.
+- [x] **Task 20.18: fast combos that could not be defended, and the enemy left in the middle of the screen** DONE 2026-12-23
+  - Owner request: (1) fast ranged combos cannot all be parried or dodged, and it differs between devices; (2) after a parry or a dodge the enemy sometimes stays by the hero or mid screen.
+  - (1) Causes: the judge's clock drifted from the clips with the screen rate; a slip or a double tap locked 600 ms against hits 450 ms apart. The distance did not change the timing, but is now the same on every screen.
+  - (2) Causes: the parry recoil ran late and cancelled the walk home; a new node took the place where the last enemy fell as home. Both reproduced first: 48 of 660 checks failed on the old code, 0 on the new.
+  - DoD: approved; `test_stand_home` new, `test_defense_rhythm` extended; 48 of 48 test runs and the bot clean in a copy with the same code. Demo in `build/demo/fight_fixes/`. Open: not run on the Pixel 3.

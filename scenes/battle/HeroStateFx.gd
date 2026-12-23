@@ -51,12 +51,12 @@ static func counter_layers(actor: UnitActor, enemy: UnitActor) -> void:
 static func push_enemy(enemy: UnitActor, skill: Dictionary) -> void:
 	var road: Array = skill.get("push", []) as Array
 	if road.size() < 2: return
-	var home: float = enemy.position.x
+	var home: float = enemy._home_pos.x
 	var secs: float = float((road[-1] as Array)[0])
 	enemy.create_tween().tween_method(func(t: float) -> void: enemy.position.x = home + SkillMotion._along(road, t), 0.0, secs, secs)
 	var sink: Array = skill.get("sink", []) as Array
 	if sink.size() < 2: return
-	var floor_y: float = enemy.position.y
+	var floor_y: float = enemy._home_pos.y
 	var last: float = float((sink[-1] as Array)[0])
 	enemy.create_tween().tween_method(func(t: float) -> void: enemy.position.y = floor_y + SkillMotion._along(sink, t), 0.0, last, last)
 

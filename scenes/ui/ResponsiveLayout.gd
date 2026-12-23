@@ -43,7 +43,7 @@ static func on_safe_area_changed(node: Node, callback: Callable) -> void:
 static func compute_arena_metrics(vp_size: Vector2, safe_top: float = 0.0) -> Dictionary:
 	var arena_bottom_y: float = vp_size.y * 0.55
 	var ground_y: float = arena_bottom_y - clampf(vp_size.y * 0.052, 68.0, 125.0)
-	var half_span: float = minf(vp_size.x * 0.26, 320.0)
+	var half_span: float = minf(vp_size.x * 0.26, 280.8)   # the same distance between the fighters on every screen, a phone's
 	var center_x: float = vp_size.x * 0.5
 	var brazier_offset: float = minf(vp_size.x * 0.445, 520.0)
 	var brazier_y: float = arena_bottom_y - clampf(vp_size.y * 0.072, 95.0, 160.0)

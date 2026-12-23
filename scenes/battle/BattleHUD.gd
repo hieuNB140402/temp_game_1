@@ -120,7 +120,7 @@ func sync_combat_actors() -> void:
 	enemy_hp_bar.max_value = fsm.enemy_max_hp; _enemy_fx.reset(fsm.enemy_hp)
 	_ap_orbs = ThemeHelper.build_ap_orbs(ap_orbs_row, fsm.player_max_ap)
 	ThemeHelper.update_ap_orbs(_ap_orbs, fsm.player_ap, -1)
-	hero_actor.set_home_position(hero_actor.position)
+	hero_actor.place_home()
 	hero_actor.setup_unit(str(fsm.hero_data.get("id", SaveMigration.DEFAULT_HERO)), true, false); FxWarm.hero(fsm.hero_data)
 	_sync_enemy_header(); _refresh_enemy_hp_text()
 	_skill_btn_map = SkillDeck.rebuild(decision_box, skill_buttons_box, get_tree().root.get_node("DataManager"), fsm.hero_data, fsm, func(sid: String) -> void: fsm.submit_player_action(sid), fsm.skip_turn)
@@ -138,7 +138,7 @@ func _sync_enemy_header() -> void:
 		var fl: String = ExpeditionModalBuilder.format_floor(em)   # the Abyss / Trial floor
 		wave_lbl.text = fl.capitalize() if not fl.is_empty() else (Loc.t("Node %d/%d") % [int(em.get("node_index")) + 1, maxi(1, (em.get("nodes") as Array).size())]); wave_lbl.visible = false   # the top band's run chip says it
 	else: wave_lbl.text = Loc.t("Wave %d/%d") % [fsm.wave_index + 1, maxi(1, fsm.waves.size())]; wave_lbl.visible = true
-	enemy_actor.set_home_position(enemy_actor.position)
+	enemy_actor.place_home()
 	enemy_actor.setup_unit(str(fsm.enemy_data.get("id", "enemy_gargoyle")), false, tier == "BOSS"); FxWarm.enemy(str(fsm.enemy_data.get("id", "")))
 
 func _refresh_skill_buttons(current_ap: int) -> void:

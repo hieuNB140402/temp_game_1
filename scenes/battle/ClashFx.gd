@@ -12,6 +12,8 @@ extends Node
 var last_contact: Vector2 = Vector2.ZERO   # where the last parry's blades met (read by tests)
 var _counter: bool = false
 var _token: int = 0
+var _state: int = 0   # the FSM's, and how many cues the enemy has given: the recoil comes a beat after the parry, when both may have moved on
+var _cues: int = 0
 var _vib_until: int = 0
 var _vib_amp: float = 0.0
 var _flash: ColorRect
@@ -32,6 +34,8 @@ func _ready() -> void:
 		bus.connect("defense_resolved", _on_defense_resolved)
 		bus.connect("player_action_started", _on_action_started)
 		bus.connect("player_action_impact", _on_impact)
+		bus.connect("battle_state_changed", func(s: int) -> void: _state = s)
+		bus.connect("enemy_telegraph_cue", func(_p: bool, _ms: int) -> void: _cues += 1)
 
 
 func _exit_tree() -> void:
@@ -100,6 +104,7 @@ func _contact_point() -> Vector2:
 func _parry(perfect: bool) -> void:
 	if hero_actor == null or enemy_actor == null:
 		return
+	var cues: int = _cues
 	# The scoop plays at full speed first (UnitActor.CLASH_LEAD_SEC); the beat starts when the blades meet, so the frame that freezes shows the katana at the contact.
 	await get_tree().create_timer(UnitActor.CLASH_LEAD_SEC, true, false, true).timeout
 	if not is_inside_tree():
@@ -127,8 +132,8 @@ func _parry(perfect: bool) -> void:
 	if not is_inside_tree():
 		return
 	ClashVfx.streaks(host, p, 14, 50.0, 150.0, 220.0, Color(1.0, 0.78, 0.38), 0.4, -PI * 0.5, PI)   # the lingering wave: sparks thrown up as the weapon is knocked aside
-	if enemy_actor != null and not _steady():
-		enemy_actor.play_clash_recoil()
+	if enemy_actor == null or _steady() or enemy_actor.current_pose == "defeated" or _cues != cues: return   # already closing in for the next hit: that move stands
+	enemy_actor.play_clash_recoil(not _state in [BattleFSM.State.ENEMY_HIT_RESOLVE, BattleFSM.State.PLAYER_COUNTERATTACK])
 
 
 ## A caster in the middle of a volley (rig.json clip "steady": the Kobold Mage): only his fire met the blade, so he keeps casting.

@@ -18,7 +18,7 @@ func _mash(action: String, every: int, n: int) -> float:
 		var k: int = 0
 		while k < hits.size():
 			if t > int(hits[k]["impactTimeMs"]) + 205: k += 1; all += 1; continue
-			var r: String = str(tc.submit_defense_tap(action, hits[k], t)["result"])
+			var r: String = str(tc.submit_defense_tap(action, hits[k], t, int(hits[k + 1]["impactTimeMs"]) if k + 1 < hits.size() else -1)["result"])
 			if not r in ["MISS_WINDOW", "LOCKED_OUT"]: good += 1; k += 1; all += 1
 			t += every
 	return float(good) / float(all)
@@ -34,7 +34,27 @@ func _initialize() -> void:
 	tc.begin_enemy_combo(140, 200, 0)
 	tc.submit_defense_tap("PARRY", hit, 750)
 	ok(str(tc.submit_defense_tap("PARRY", {"impactTimeMs": 1450}, 1450)["result"]) == "PERFECT_PARRY", "one slip, then the next hit can be parried")
-	for every: int in [80, 100, 150, 250, 400, 550]:
+	# the Kobold Mage's volley, 450 ms apart: one slip at any moment before a hit costs that hit only (either button, every hero's windows)
+	for w: Array in [[140, 185], [125, 205], [130, 200]]:
+		var bad: int = 0
+		for gap: int in [400, 450, 480, 540, 700, 950]:
+			for early: int in range(210, 601, 10):
+				for act: String in ["PARRY", "DODGE"]:
+					var c := TimingController.new(); c.begin_enemy_combo(int(w[0]), int(w[1]), 0)
+					c.submit_defense_tap(act, {"impactTimeMs": 1500}, 1500 - early, 1500 + gap)
+					if not str(c.submit_defense_tap(act, {"impactTimeMs": 1500 + gap}, 1500 + gap - 80, -1)["result"]) in ["PARRY", "PERFECT_PARRY", "DODGE", "PERFECT_DODGE"]: bad += 1
+		ok(bad == 0, "one slip never costs the next hit, windows %s (%d bad)" % [w, bad])
+	tc.begin_enemy_combo(140, 200, 0)
+	tc.submit_defense_tap("PARRY", {"impactTimeMs": 1500}, 1200, 1950)
+	ok(not str(tc.submit_defense_tap("DODGE", {"impactTimeMs": 1500}, 1660, 1950)["result"]).contains("PARRY") and tc.is_locked_out(1700), "the hit a slip gave away is not defended late")
+	tc.begin_enemy_combo(140, 200, 0)
+	tc.submit_defense_tap("PARRY", {"impactTimeMs": 1500}, 1490, 1950); tc.submit_defense_tap("PARRY", {"impactTimeMs": 1950}, 1600, 2450)
+	ok(str(tc.submit_defense_tap("PARRY", {"impactTimeMs": 1950}, 1950, 2450)["result"]) == "PERFECT_PARRY", "a double tap after a good parry costs nothing")
+	for hz: int in [30, 60, 90, 120, 144]:   # the hits are judged on the same clock as the clips, whatever the screen's rate
+		var f := BattleFSM.new(); f.current_state = BattleFSM.State.PLAYER_DECISION
+		for i: int in range(hz * 6): f._process(1.0 / float(hz))
+		ok(absi(f._state_elapsed_ms - 6000) <= 2, "6 s of fight at %d Hz are 6 s (%d ms)" % [hz, f._state_elapsed_ms]); f.free()
+	for every: int in [80, 100, 120, 150, 200, 250]:
 		ok(_mash("PARRY", every, 200) == 0.0 and _mash("DODGE", every, 200) == 0.0, "mashing every %d ms never defends" % every)
 	var sm: Node = root.get_node("SaveManager"); sm.save_path = "user://rhythm_tmp.dat"; sm.reset_save()
 	var sc: Node = load("res://scenes/battle/BattleScene.tscn").instantiate(); root.add_child(sc); current_scene = sc
