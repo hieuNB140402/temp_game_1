@@ -153,3 +153,10 @@ tương đối, kéo dài khoảng 2 đến 2.5 lần (Malvok: nhát đầu 0.8 
    bùa 6; approach / reach / push theo nhát 3 và 7; ignoreDefRatio 5 và 7; Phá Giáp 2 và Sợ Hãi 7), sửa Xé Giáp thành +15%, thêm
    hồi chiêu cho AI, sửa validate_data (deathMiasma, sự kiện âm thanh mới), mô phỏng số và trình chủ dự án, rồi mới port.
 4. Đợt 4: mô phỏng máu, sát thương, nội tại. Đợt 5: đưa vào game thật, test, bot, Pixel 3.
+
+## Làm lại từng mục (duyệt 2026-12-23, Task 20.21)
+
+Đứng thở giữ nguyên. Dựng: `python -I rig/tools/build_veyrath.py source <out>` (không cần `VEYRATH_EXTRA`; `wip/` và `veyrath_moves.py` là bản cũ). `veyrath_solve.py` giải dáng từng khung, `veyrath_states.py` các trạng thái, `veyrath_attacks.py` bảy chiêu,
+`veyrath_fly.py` cú lướt bằng một nhịp cánh, `veyrath_tail.py` đuôi liền một dải (không gai), `veyrath_hand.py` bàn tay vuốt, `veyrath_clean.py` vá khớp.
+Hiệu ứng (`fx/`): `states`, `ground` và `trail` (chiêu 1 và vệt hái chung), `rend` (2), `gale` (3), `soul` (4), `frenzy` (5), `grave` (6), `night` (7). Vẽ xong phải chạy `pack.py <thư mục vfx>`: 518 MB khi mở còn 38 MB.
+Hắn là boss nên được vẽ to hơn 1,16 lần. Gu của chủ dự án cho hắn: khói đen, viền tím sẫm, sọ gào, tay người chết, hồng chỉ là điểm nhấn; từ chiêu 6 dùng điểm ảnh cỡ hero (4,96), 3 đến 4 tông phẳng. Demo `build/demo/enemy_review/veyrath/`.

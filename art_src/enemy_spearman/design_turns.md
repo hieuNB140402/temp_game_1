@@ -40,3 +40,8 @@ Demo: `build/demo/spearman_dot2/`.
   Gargoyle 50/50; trong Trial, Endless và Treasure cấp 1-2 hắn thay Hollow Footman. Hollow Footman còn trong dữ liệu (các test và
   danh sách `waves` cũ dùng), không còn ở nút nào.
 - Tên "Gargoyle Spearman", không phụ đề: phụ đề "Crypt Lancer" bị cắt trên thẻ kẻ địch (test_layout).
+
+## Làm lại từng mục (duyệt 2026-12-23, Task 20.21)
+
+Đứng thở giữ nguyên. Chân cắt ở đầu gối (`leg_*` + `leg_*_shin`), khớp rỗng "pelvis" và "ground". Choáng: đu trên cây giáo dựng đứng; gục: tay tuột theo cán, giáo đổ theo sau.
+Spear Thrust kiểu kỵ thương, Twin Spear đâm chếch rồi bổ. Hiệu ứng dùng chung `../enemy_gargoyle/fx/` (`stone.py <out> pale`, `trail.py`). Demo `build/demo/enemy_review/spearman/`.

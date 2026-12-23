@@ -59,3 +59,9 @@ và GIF demo). Hiệp sĩ rồng, kiếm lớn tay trái (phía hero), áo choà
    VeyrathRend). Mã trong bản sao `ag_v4/game` (VaelorRoar*.gd), clip `wip/skill4.py`, demo `build/demo/vaelor_chieu4/`. Weight 20,
    CURSE.
 3. Gộp 3 chiều, test, đưa vào game, chỉnh dữ liệu chặng và chế độ.
+
+## Làm lại từng mục (duyệt 2026-12-23, Task 20.21)
+
+Đứng thở giữ nguyên. Dựng: `python -I rig/tools/build_vaelor.py source <out>` (không cần `VAELOR_EXTRA`; `wip/` là bản cũ). `vaelor_solve.py` giải dáng từng khung, `vaelor_states.py` các trạng thái, `vaelor_attacks.py` bốn chiêu,
+`vaelor_walk.py` bước hiệp sĩ (hai bước chậm, bước ba lao), `vaelor_hand.py` bàn tay xòe vuốt. Hiệu ứng: `fx/states.py`, `ground.py`, `trail.py` (vẽ từ rig, chạy lại khi đổi clip), `rift.py` (Void Wave: khe nứt, ấn tròn, gai đá trước và sau hero),
+`roar.py` (Dragon Roar: vòng gầm dày, hero đứng bên trong). Gai đá đâm đúng khung hero mất máu, né hoàn toàn thoát vùng gai. Demo `build/demo/enemy_review/vaelor/`.

@@ -22,3 +22,8 @@ Quái thường, pixel art 64×64 (cao 58 ô), 16 bộ phận đã vẽ bù, khu
    (`atk_gcombo_1` / `atk_gcombo_2`, impact 1100 / 2047 ms); chuyển động của gói kéo dài, khựng 0.12 s ở đỉnh, nhát quẹt bước tới và
    hãm cánh để thân không đè hero (tầm 250); hiệu ứng thrust / slash / hit_spark của gói; âm thanh tạm `tools/audio/gargoyle_cues.json`
    + `synth_gargoyle.py`; demo `build/demo/gargoyle_dot2/`.
+
+## Làm lại từng mục (duyệt 2026-12-23, Task 20.21)
+
+Đứng thở giữ nguyên (chỉ vá lỗ ở gốc cánh). `gargoyle_anims.py`: trúng đòn, choáng (khuỵu gối chống dao), gục (dao rơi, nứt vỡ thành đá). `wip/attacks.py`: Blade Thrust và Twin Cut
+(nhát đầu nay là cú xé lên), chạy vào bằng chân bám sàn ("march"). Hiệu ứng: `fx/stone.py`, `fx/blade.py`, `fx/trail.py` (vệt chém vẽ từ chính rig, chạy lại khi đổi clip). Demo `build/demo/enemy_review/gargoyle/`.

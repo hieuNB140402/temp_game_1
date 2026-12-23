@@ -66,3 +66,9 @@ If a clip's timing changes in `malvok_moves.py`, move its cue times in `malvok_c
 
 ## Still to do
 The owner's real sound files. The moves, the AI, the two passives and the temporary sounds are in the game.
+
+## Rework, one item at a time (approved 2026-12-23, Task 20.21)
+
+The idle is kept. `malvok_states.py`: hurt, stagger, stunned, jolt, recover (one knee, the cleaver as a crutch), defeat. `malvok_attacks.py`: all the moves; `malvok_walk.py`: heavy steps on planted feet, dragging the cleaver.
+`malvok_clean.py`: parts recut so that bent joints show no gap (the rest picture stays the same); `malvok_hand.py`: the drawn open and striking claw. Ripper Combo 3 is a leaping chop, not a spin with the tail.
+Effects, 60 fps: `../fx/` (`states.py`, `ground.py`, `trail.py`, `lunge.py`, `quake.py`, `howl.py`; `trail.py` is painted from the rig, run it again after changing a clip). Demo: `build/demo/enemy_review/malvok/`.

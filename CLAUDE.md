@@ -7,7 +7,7 @@ Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
   encryption, safe area). It also says which spec in `docs/ai_specs/` to read for each feature.
 - `.claude/rules/scene-files.md`: before hand-editing `.tscn`, `.tres`, `.uid`, `project.godot` or `export_presets.cfg`.
-- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.20).
+- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.21).
 - `docs/TODO.md`: what is still open, in Vietnamese.
 
 ## Working with the owner
@@ -88,10 +88,10 @@ Read before coding:
   - Timing is in `data/skills.json` (`impactMs`, `stayMs`, `executeStayMs`).
   - Spec 05 explains the fields.
 - **Enemy rigs:** each enemy is built on its own skeleton from the owner's full pose, parts sheet and design doc, like Malvok
-  (`art_src/enemy_malvok/`) and Veyrath (`art_src/enemy_veyrath/`: the kit is native 128 grid; skills in `rig/tools/wip/`,
-  built with `VEYRATH_EXTRA`; agent brief `art_src/enemy_veyrath/AGENT_BRIEF.md`).
+  (`art_src/enemy_malvok/`) and Veyrath (`art_src/enemy_veyrath/`: the kit is native 128 grid; skills in `rig/tools/veyrath_attacks.py`,
+  the old `wip/` ones are replaced: build without `VEYRATH_EXTRA`; agent brief `art_src/enemy_veyrath/AGENT_BRIEF.md`).
   Vaelor (`art_src/enemy_vaelor/`): the kit's 19 cropped parts and skeleton_atlas.json; states in `vaelor_states.py`, skills in
-  `rig/tools/wip/`, built with `VAELOR_EXTRA`; agent brief `art_src/enemy_vaelor/AGENT_BRIEF.md`.
+  `vaelor_attacks.py` (the old `wip/` ones are replaced: build without `VAELOR_EXTRA`); agent brief `art_src/enemy_vaelor/AGENT_BRIEF.md`.
   The Gargoyle (`art_src/enemy_gargoyle/`): a 64 grid kit at G 6 (the hero's pixel); the kit's own clips converted by
   `gargoyle_anims.py`, the attacks in `rig/tools/wip/attacks.py` (`GARGOYLE_EXTRA`). The Gargoyle Spearman
   (`art_src/enemy_spearman/`) is built the same way (`spearman_anims.py`, `SPEARMAN_EXTRA`), and the Kobold Mage (`art_src/enemy_kobold/`:
@@ -206,6 +206,10 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
   Anything that moves the enemy starts from and returns to `_home_pos`, never from his current `position`.
 
 **The energy icon (PLAN Task 20.19, 2026-12-23):** AP is always shown with `EnergyIcon` (the owner's blue swirl, `assets/sprites/ui/energy/`, spec 04); `SkillText` puts it after every "AP" by itself. Draw no other symbol for AP.
+
+**The enemies reworked one by one (PLAN Task 20.21, 2026-12-23):** all but the Skullbeak have new states, attacks and effects (idles kept, no number changed); how to build and what each file does is in each enemy's `design_turns.md` (Malvok: `rig/README.md`).
+  The owner's rules: the weapon arm is drawn under the body and behind the head; an empty hand rises from below in front of the face, over the head, and strikes straight down; never flip, squash or spin the whole picture; no gaps at the joints; a rock or blade touches the hero in the frame the hit is settled, and a dodge clears it.
+  New effects use the hero's pixel (4.96 pt), 3 or 4 flat tones, no translucent copies. After changing a clip: run that enemy's `fx/trail.py` again and retime its cues (`tools/audio/<enemy>_cues.json` and `data/audio.json`). After drawing a Veyrath sheet: `fx/pack.py` (spec 04, "Enemy attack clips and effects").
 
 **Open, in the owner's order:**
 1. **Pixel 3:** the bot ran clean there on 2026-12-22 at 60 fps; the 30 fps setting and a Samurai fight are not measured yet.

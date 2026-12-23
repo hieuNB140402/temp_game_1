@@ -30,3 +30,8 @@ và `atk_kvolley_1` (attack_3hit: cầu lửa lên trời 0.55 s, quả cầu tr
 chỉ né), "approach": "none". EnemyMoveDirector: hiệu ứng của nhát có `to` + `travel` bay như đạn (`aim` xoay theo đường bay, `loop` +
 `life`), và nhát sau trong cùng một clip dài vẫn phát hiệu ứng của nó. Âm tạm `tools/audio/kobold_cues.json` + `synth_kobold.py` (8 âm).
 Demo `build/demo/kobold_dot2/`.
+
+## Làm lại từng mục (duyệt 2026-12-23, Task 20.21)
+
+Đứng thở giữ nguyên. Khớp rỗng "hip" (vạt áo co lại khi hắn ngồi) và "ground". `kobold_anims.py`: `K` (khoá dáng), `solve` (trượng chống sàn hoặc cầm tay), `bake`.
+Choáng: ngồi sụp trong vạt áo; gục: trượng đổ tắt lửa, lửa của chính hắn thiêu thành tro. `wip/attacks.py`: `atk_kfire_1`, `atk_kvolley_1/2/3` (mỗi phát một clip, "steady": bị đỡ vẫn vung tiếp). Hiệu ứng lửa: `fx/fire.py`. Demo `build/demo/enemy_review/kobold/`.

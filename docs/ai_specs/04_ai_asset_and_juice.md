@@ -102,6 +102,14 @@ about twice the hero's height gets its own 256 grid instead of scaling a 128 pic
 one art pixel = 6 rig px at display 0.8271 = 4.96 pt (60 rows, about 300 pt), built by `art_src/hero_samurai64/rig/tools/build_rig64.py <src> <out> 6`.
 Prompts for the owner's image AI: `art_src/asset_prompt/PROMPT.md`.
 
+### Enemy attack clips and effects (2026-12-23)
+Data of a hit in `data/enemies.json`, played by `EnemyMoveDirector` (its header has every field):
+- `approach` "march": the clip plants the feet, the hit's `march` table (`[[seconds from the impact, share of the way], ...]`) carries the body. Change both together, or the feet slide.
+- `fx` entries: `behind` draws a sheet behind the hero (a spell with depth is a `_back` and a `_front` sheet), `on: "HIT"` plays only when the blow lands, `stays` lets a sheet play on after an early press settled the hit, `at: "hero_home"` is where he stands even while he is thrown back.
+- A clip's `steady` keeps a caster from being thrown back by a parry in the middle of a volley; a rig loop's `level` keeps it upright.
+- `FxFlip` sheets: `sheet.json` `spriteSourceSize` / `sourceSize` put back a trimmed border. A sheet with `meta.palette` holds one byte a pixel, the number of its colour, drawn by `fx_palette.gdshader` (`FxFlip.ink`); it cannot be additive. `python -I art_src/enemy_veyrath/fx/pack.py <vfx dir>` makes both from plain sheets (256 colours at most).
+  `FxWarm` opens every sheet of the enemy's folder when the fight starts, so leave no unused sheet there.
+
 ### Scene wiring rule
 A Node-typed `@export` (for example `@export var hero_actor: UnitActor`) assigned in a `.tscn` as `hero_actor = NodePath("../HeroActor")` is only resolved if the node header lists it: `[node name="X" type="Node" parent="." node_paths=PackedStringArray("hero_actor")]`. Without it the property stays null with no error. `BattleJuiceController` (camera shake, hit flash, telegraph outline, VFX anchors) and `BuffLook` rely on this; `BattleHUD` uses `NodePath` exports and `get_node` instead.
 

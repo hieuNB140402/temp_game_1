@@ -672,3 +672,11 @@
   - Owner request: move the Perfect counter from over the hero to just above the skill panel (over the AP row), and show the parry's +1 AP as +1 and the energy icon; then make the counter less crude.
   - `PerfectChainBar` (nine diamond stones on a fading band, one draw call); the PARRY button's hint and a floating `+n` over the hero wear the icon.
   - DoD: approved on captures (`build/demo/perfect_ap/`, `tools/rig/parry_gain_shot.gd`); every test suite and the bot clean in a copy with the same code. Open: not seen on the Pixel 3.
+- [x] **Task 20.21: the enemies reworked one by one: three normals, Malvok, Vaelor, Veyrath** DONE 2026-12-23
+  - Owner request: redo the whole cast, each enemy, each state, each skill, normals first (the Skullbeak, new that day, was left out). Each item approved on an old | new GIF (`build/demo/enemy_review/`), all six idles kept. No impact time, damage, stat or defence rule changed.
+  - States: hurt, stagger, stunned, jolt, recover and defeat are new for all six; Malvok had no stun clips before. They kneel on their weapon (the Kobold sits down in his robe); the three normals and the elites break up or burn away in their own way, Veyrath turns to violet ash.
+  - Closing in: no more sliding. The Gargoyles run, Malvok drags his cleaver in heavy steps, Vaelor takes two slow steps and a rush, Veyrath glides on one wing beat (approach "march"; Malvok's Lunge stays a dash). The Kobold stays put.
+  - Changed blows: Gargoyle Twin Cut 1 is a rising cut; Malvok Ripper Combo 3 a leaping chop (no spin); Veyrath's tail is one drawn whip.
+  - Effects: 60 fps sheets drawn by code in each enemy's `fx/`, weapon trails painted from the rig; the big spells of Vaelor and Veyrath have a layer behind and a layer before the hero and strike in the frame the hit is settled. Veyrath's sheets are packed (518 MB > 38 MB open, same pictures). Sound cues retimed.
+  - Commits 8ceeef1, ac8e747, 4234136, 094711d. DoD: every suite, both layout languages and 2 bot runs clean in a copy with the same code before each port.
+  - Open: the Pixel 3 (Veyrath first: his effects, and a 3.4 MB `rig.json`); real sounds; the wing beat added to three Veyrath skills was not heard by the owner.
