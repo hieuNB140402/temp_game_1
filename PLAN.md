@@ -744,3 +744,6 @@
   - Owner request: replace every icon that was not yet his (his folder `icons_64x64`): 25 interface cells of `home_icons.png`, 41 statuses, pause, chevron, dot and the app icon. The currencies, chests, keys, tabs, gear, energy and Home buttons stay.
   - `art_src/ui_icons/make_small.py` writes them from `source64/`; about 20 dark ones are lifted (`LIFT`) because they sank into the stone frames. The statuses went from 16 to 64 px, so the strip, the sheet and the skill card draw them with `UiKit.ICON_FILTER` and mipmaps. The old generator `art_src/ui_status/` is gone.
   - DoD: approved on `build/demo/icons64/`; all suites (without `test_stand_home`), both layout languages and the bot clean in a copy with the same code. Open: the look on a phone, the app icon on a launcher.
+- [x] **Task 20.34: the practice controls under the dialogs** DONE 2026-12-23
+  - Owner report: in a practice fight the SLOW button lay over the pause dialog. `PracticeCoach` was the last child of the HUD; `attach()` now puts it right after `BottomPanel`, so every dialog opens over the button and the counters.
+  - DoD: approved on `build/demo/practice_slow/`; `test_archive_more` checks the order; shots with `tools/rig/practice_layers_shot.gd`.

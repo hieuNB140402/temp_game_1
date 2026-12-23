@@ -48,6 +48,7 @@ static func attach(hud: BattleHUD) -> PracticeCoach:
 	c._hud = hud
 	c.fsm = hud.fsm
 	hud.add_child(c)
+	hud.move_child(c, hud.get_node("BottomPanel").get_index() + 1)   # part of the panel: every dialog, the pause one too, opens over it
 	return c
 
 

@@ -117,6 +117,7 @@ func _drills() -> void:
 		if coach == null: continue
 		var fsm: BattleFSM = coach.fsm
 		var hud: BattleHUD = coach._hud
+		chk("%s: the dialogs open over the practice controls" % id, coach.get_index() < hud._pause.get_index() and coach.get_index() < hud.get_node("ModalOverlay").get_index() and coach.get_index() > hud.get_node("BottomPanel").get_index())
 		var used: Dictionary = {}
 		var over: bool = false
 		var skills_seen: bool = false
