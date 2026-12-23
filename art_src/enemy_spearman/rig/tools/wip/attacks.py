@@ -1,88 +1,157 @@
-"""The Gargoyle Spearman's two attacks (built in with SPEARMAN_EXTRA), from the kit's own attack_1_thrust / attack_2_combo with their timing
-remapped for a turn-based duel like the Gargoyle's (approved): the wind-up drawn out, a short trembling hold at the peak (the tell, with a
-glint in the hit data), then the kit's own fast strike, then its recovery.
+"""The Gargoyle Spearman's two attacks (built in with SPEARMAN_EXTRA), key poses on the impact's clock (t = 0 is the blow), the feet planted on
+the ground he leaves while the game carries him in ("march" in data/enemies.json, the same table as MARCH here), the spear held in the world.
 
-  atk_sthrust_1   the kit's attack_1_thrust: the spear drawn back level, a long lunging thrust (one hit)
-  atk_scombo_1    the kit's attack_2_combo up to the recoil after its thrust (hit 1)
-  atk_scombo_2    the rest: the spear raised overhead, the diagonal downward cut (hit 2), the recovery to rest
-
-A remap is [(kit t0, kit t1, new t0, new t1)] pieces in order; a hold [new t, length] repeats the pose there with a small tremble.
+  atk_sthrust_1   Spear Thrust: the spear levelled, a lancer's charge in long strides, drawn back, run through at arm's length (one hit)
+  atk_scombo_1    Twin Spear, hit 1: the same charge and a quick rising stab
+  atk_scombo_2    Twin Spear, hit 2: the spear whirled up over his head, a step and the blade brought down to the stones
 """
+
+import math
 
 import spearman_anims as sa
 import spearman_pose as vp
 
 
-def _remap(name: str, grid: int, pieces: list, holds: list, cut: tuple = None) -> list:
-    a = sa.KIT[name]
-    kt = sorted({float(k["t"]) for keys in a["bones"].values() for k in keys} | {0.0, float(a["duration"])})
-
-    def new_t(t: float) -> float:
-        for k0, k1, n0, n1 in pieces:
-            if k0 - 1e-6 <= t <= k1 + 1e-6:
-                return n0 + (t - k0) / max(1e-6, k1 - k0) * (n1 - n0)
-        return pieces[-1][3]
-
-    lo, hi = cut if cut else (0.0, float(a["duration"]))
-    dense = {round(lo + i * 0.02, 4) for i in range(int((hi - lo) / 0.02) + 1)}   # so a part folded clear of the floor stays clear between keys
-    ts = sorted({t for t in set(kt) | dense if lo - 1e-6 <= t <= hi + 1e-6} | {p[0] for p in pieces if lo <= p[0] <= hi}
-                | {p[1] for p in pieces if lo <= p[1] <= hi} | {lo, hi})
-    sa.LAST_FOLD.clear()
-    keys = [[new_t(t), sa._lift(sa.kit_pose(name, t, grid)), "s"] for t in ts]
-    for at, length in holds:   # hold the pose that is at `at`: two keys, the second a hair off (a tremble)
-        pose = next((k[1] for k in keys if abs(k[0] - at) < 1e-4), None)
-        if pose is None: continue
-        for k in keys:
-            if k[0] > at + 1e-4: k[0] += length
-        tremble = sa._add(pose, {"torso": (0, 0, -1.2), "arm_right_upper": (0, 0, 1.5), "spear": (0, 0, 1.2)})
-        keys += [[at + length * 0.5, sa._lift(tremble), "s"], [at + length, pose, "s"]]
-    keys.sort(key=lambda k: k[0])
-    base = keys[0][0]
-    return [(round(k[0] - base, 3), k[1], k[2]) for k in keys]
+DISPLAY = 0.8271
+WAY = (820.8 - 259.2 - 320.0) / DISPLAY     # rig px from his place to his reach of the hero
+MARCH = [[-0.72, 0.0], [-0.64, 0.12], [-0.3, 0.93], [-0.22, 1.0]]   # the same table as the hits' "march" in data/enemies.json
 
 
-def _clip(rig: vp.Rig, keys: list, hit: float, fx: dict = None) -> dict:
-    return {"duration": round(keys[-1][0], 3), "loop": False, "hit": round(hit, 3), "tracks": vp.tracks(keys, list(rig.parts)), "fx": fx or {}}
+def _way(t: float) -> float:
+    """How far (rig px) the body has been carried at t s from the impact."""
+    for (a, u), (b, v) in zip(MARCH, MARCH[1:]):
+        if t <= b: return WAY * (u + (v - u) * max(0.0, min(1.0, (t - a) / (b - a))))
+    return WAY
 
 
-def _ramp(t: float, a: float, b: float, c: float, d: float) -> float:
-    """0 before a, rising to 1 at b, 1 until c, falling to 0 at d (smoothstep edges)."""
-    def sm(u: float) -> float:
-        u = max(0.0, min(1.0, u)); return u * u * (3 - 2 * u)
-    if t <= a or t >= d: return 0.0
-    if t < b: return sm((t - a) / (b - a))
-    if t <= c: return 1.0
-    return 1.0 - sm((t - c) / (d - c))
+def _at(keys: list, t: float) -> tuple:
+    """The pose of [(t, pose, ease in, spear grip)] at t, and the grip there."""
+    j = next((i for i in range(1, len(keys)) if t <= keys[i][0] + 1e-6), len(keys) - 1)
+    (t0, p0, _, g0), (t1, p1, e, g1) = keys[j - 1], keys[j]
+    u = sa._ease(max(0.0, min(1.0, (t - t0) / max(1e-6, t1 - t0))), e)
+    pose = {n: tuple(p0.get(n, (0, 0, 0))[i] + (p1.get(n, (0, 0, 0))[i] - p0.get(n, (0, 0, 0))[i]) * u for i in range(3)) for n in set(p0) | set(p1)}
+    return pose, tuple(a + (b - a) * u for a, b in zip(g0, g1))
 
 
-def _step_in(keys: list, lunge: float) -> list:
-    """The kit's overhead cut lands just short of a spear's length: he steps into it (his trunk and both feet forward together, the
-    root's three parts), so the blade comes down through the hero's chest from where he stands."""
-    out = []
-    sa.LAST_FOLD.clear()
-    for t, pose, e in keys:
-        w = _ramp(t, 0.3, 0.6, 0.95, 1.3)
-        pose = dict(pose)
-        for n in sa.ROOTS:
-            x, y, r = pose.get(n, (0.0, 0.0, 0.0)); pose[n] = (x - lunge * w, y, r)
-        out.append((t, sa._lift(pose), e))
-    return out
+def _foot(steps: list, t: float, way) -> tuple:
+    """steps: [(from, to, x, y)]: the foot stands at x (px from its rest place, on the ground he left; negative = towards the hero) from `from`
+    to `to`; between two stands it swings in an arc. Returns its offset in the rig (the body has moved on by way(t))."""
+    for i, (a, b, x, y) in enumerate(steps):
+        if t <= b or i == len(steps) - 1:
+            if t >= a or i == 0: return x + way(t), y
+            _, b0, x0, y0 = steps[i - 1]
+            u = (t - b0) / (a - b0)
+            su = u * u * (3 - 2 * u)
+            return x0 + (x - x0) * su + way(t), y0 + (y - y0) * su - 40.0 * math.sin(math.pi * u)
+    return 0.0, 0.0
+
+
+def _run_clip(rig: vp.Rig, keys: list, near: list, far: list, hit: float, fx: dict = None, way=_way) -> dict:
+    """keys on the impact's clock (t = 0 is the blow) -> a clip that starts at keys[0], legs solved every 1/60 s."""
+    t0, t1 = keys[0][0], keys[-1][0]
+    out, n = [], int(round((t1 - t0) * 60))
+    for i in range(n + 1):
+        t = t0 + (t1 - t0) * i / n
+        pose, held = _at(keys, t)
+        if any(abs(v) > 0.05 for q in pose.values() for v in q):
+            pose = sa._stand(rig, pose, _foot(near, t, way), _foot(far, t, way))
+            pose = vp.grip(rig, sa._clear(rig, pose, "tail"), hold(*held))
+        out.append((t - t0, pose, "l"))
+    return {"duration": round(t1 - t0, 3), "loop": False, "hit": round(-t0, 3), "tracks": vp.tracks(out, list(rig.parts)), "fx": fx or {}}
+
+
+def hold(hx: float, hy: float, ang: float, slide: float) -> tuple:
+    """A grip given by the hand's place instead of the butt's."""
+    ux, uy = vp.shaft(ang)
+    n = math.hypot(*vp.BUTT) + slide
+    return hx - ux * n, hy - uy * n, ang, slide
+
+
+def H(hx: float, hy: float, ang: float, slide: float = 0.0) -> tuple:
+    """A key's grip: the hand's place, the spear's angle, how far up the shaft he holds it (hold() turns it into the butt's place)."""
+    return hx, hy, ang, slide
+
+
+REST = H(340.0, 481.0, 0.0)
+E = -WAY
+# running upright behind the levelled spear, the wings laid back
+RUN = {"torso": (0, 0, -15), "scarf": (0, 0, 6), "head": (0, 0, 11), "wing_left": (0, 0, 46), "wing_right": (0, 0, -20), "loincloth": (0, 0, 20)}
+AIM = {"pelvis": (24, 20, 3), "torso": (0, 0, 10), "scarf": (0, 0, -5), "head": (-3, 0, -5), "wing_left": (0, 0, -16), "wing_right": (0, 0, 12), "loincloth": (0, 0, -8),
+       "arm_left_upper": (0, 0, 34), "arm_left_forearm": (0, 0, 34), "tail": (0, 0, -6)}
+LUNGE = {"pelvis": (-30, 26, -5), "torso": (0, 0, -17), "scarf": (0, 0, 6), "head": (-4, 0, 12), "wing_left": (0, 0, -26), "wing_right": (0, 0, 34), "loincloth": (0, 0, 20),
+         "arm_left_upper": (0, 0, -50), "arm_left_forearm": (0, 0, -20), "tail": (0, 0, 10)}
+HOP = {"pelvis": (6, -20, 3), "torso": (0, 0, -5), "head": (0, 0, 4), "wing_left": (0, 0, -30), "wing_right": (0, 0, 26), "arm_left_upper": (0, 0, -10), "tail": (0, 0, 8), "loincloth": (0, 0, -14)}
+LAND = {"pelvis": (4, 18, 0), "torso": (0, 0, -6), "head": (0, 0, 4), "wing_left": (0, 0, 10), "wing_right": (0, 0, -8), "tail": (0, 0, -4), "loincloth": (0, 0, 8)}
+
+
+def _run(dy: float, arm: float, tail: float) -> dict:
+    return dict(RUN, pelvis=(-6, dy, -3), arm_left_upper=(0, 0, arm), arm_left_forearm=(0, 0, 10 - arm * 0.4), tail=(0, 0, tail))
+
+
+def _charge(t0: float) -> list:
+    """From rest to the last stride: he sinks, the spear comes down level, then three strides."""
+    low = {"pelvis": (12, 22, 0), "torso": (0, 0, -8), "head": (0, 0, 6), "scarf": (0, 0, 3), "wing_left": (0, 0, 14), "wing_right": (0, 0, -8), "loincloth": (0, 0, 6),
+           "arm_left_upper": (0, 0, 18), "arm_left_forearm": (0, 0, 16), "tail": (0, 0, -8)}
+    lv = -64.0
+    return [(t0, {}, "s", REST), (-0.8, low, "s", H(368, 486, -52, -6)), (-0.73, sa._add(low, {"pelvis": (4, 4, 0)}), "s", H(374, 488, lv, -10)),
+            (-0.62, _run(-4, -30, 6), "o", H(362, 476, lv, -14)), (-0.53, _run(15, 6, -4), "s", H(362, 490, lv, -14)), (-0.44, _run(-5, 40, 6), "s", H(362, 474, lv, -14)),
+            (-0.35, _run(15, 4, -4), "s", H(364, 490, lv, -14))]
+
+
+NEAR = [(-2, -0.7, 0, 0), (-0.57, -0.49, -128, 0), (-0.3, -0.06, E - 4, 0)]
+FAR = [(-2, -0.63, 0, 0), (-0.45, -0.37, E + 86, 0), (-0.23, 2, E + 30, 0)]
+
+
+def spear_thrust(rig: vp.Rig) -> dict:
+    """He levels the spear and charges, brakes with it drawn back along his side (the tell, a glint), then a long lunge, the shaft running
+    through his hand; he tears it out and springs back."""
+    sink = sa._add(AIM, {"pelvis": (6, 3, 1), "torso": (0, 0, 3)})
+    drive = sa._add(LUNGE, {"pelvis": (-6, 2, 0), "torso": (0, 0, -2)})
+    pull = {"pelvis": (4, 18, 2), "torso": (0, 0, 2), "wing_left": (0, 0, 10), "wing_right": (0, 0, -8), "arm_left_upper": (0, 0, 4), "tail": (0, 0, -4)}
+    keys = _charge(-1.08) + [(-0.2, AIM, "o", H(414, 474, -72, 24)), (-0.07, sink, "s", H(420, 474, -73, 30)), (0.0, LUNGE, "i", H(302, 470, -74, -34)),
+                            (0.13, drive, "o", H(296, 471, -74, -36)), (0.26, pull, "s", H(372, 474, -62, -8)), (0.38, HOP, "s", H(350, 462, -26)),
+                            (0.54, LAND, "i", H(346, 494, -6)), (0.8, {}, "s", REST)]
+    near = NEAR + [(0.0, 0.24, E - 56, 0), (0.33, 0.4, E + 8, -34), (0.52, 2, E, 0)]
+    far = FAR[:-1] + [(-0.23, 0.27, E + 30, 0), (0.35, 0.4, E + 10, -28), (0.54, 2, E, 0)]
+    return _run_clip(rig, keys, near, far, 1.08)
+
+
+HIGH = {"pelvis": (10, 12, 2), "torso": (0, 0, 4), "head": (-2, 0, 0), "scarf": (0, 0, -3), "wing_left": (0, 0, -6), "wing_right": (0, 0, 8), "arm_left_upper": (0, 0, 20),
+        "arm_left_forearm": (0, 0, 24), "loincloth": (0, 0, -6), "tail": (0, 0, -4)}
+HIGH_H = H(352, 452, -40, -6)
+
+
+def twin_stab(rig: vp.Rig) -> dict:
+    """Hit 1: the charge, a short check with the hand low at the hip, a quick stab rising to the chest, and the spear already coming back."""
+    aim = sa._add(AIM, {"pelvis": (-4, 6, 0), "torso": (0, 0, -4)})
+    stab = sa._add(LUNGE, {"pelvis": (10, -6, 1), "torso": (0, 0, 5), "wing_left": (0, 0, 14), "arm_left_upper": (0, 0, 24)})
+    keys = _charge(-1.03) + [(-0.2, aim, "o", H(406, 496, -62, 20)), (-0.07, aim, "s", H(410, 498, -62, 26)), (0.0, stab, "i", H(306, 462, -66, -26)),
+                            (0.08, stab, "o", H(303, 460, -66, -28)), (0.21, HIGH, "s", HIGH_H)]
+    return _run_clip(rig, keys, NEAR + [(0.0, 2, E - 40, 0)], FAR, 1.03)
+
+
+def twin_chop(rig: vp.Rig) -> dict:
+    """Hit 2: the spear goes up and back over his head, the wings spread (the tell), then a step and the blade comes down through the hero to the
+    stones; he wrenches it free and springs back."""
+    rear = {"pelvis": (24, 4, 4), "torso": (0, 0, 12), "scarf": (0, 0, -6), "head": (-4, 0, -6), "wing_left": (0, 0, -36), "wing_right": (0, 0, 30), "loincloth": (0, 0, -14),
+            "arm_left_upper": (0, 0, -30), "arm_left_forearm": (0, 0, 30), "tail": (0, 0, -10)}
+    top = sa._add(rear, {"pelvis": (5, -3, 1), "torso": (0, 0, 3)})
+    cut = {"pelvis": (-26, 18, -4), "torso": (0, 0, -14), "scarf": (0, 0, 6), "head": (-4, 0, 9), "wing_left": (0, 0, -6), "wing_right": (0, 0, 24), "loincloth": (0, 0, 14),
+           "arm_left_upper": (0, 0, -30), "arm_left_forearm": (0, 0, -6), "tail": (0, 0, 8)}
+    low = {"pelvis": (-34, 34, -6), "torso": (0, 0, -24), "scarf": (0, 0, 8), "head": (-4, 0, 18), "wing_left": (0, 0, 24), "wing_right": (0, 0, 30), "loincloth": (0, 0, 20),
+           "arm_left_upper": (0, 0, -40), "arm_left_forearm": (0, 0, -14), "tail": (0, 0, 14)}
+    pull = {"pelvis": (0, 22, 0), "torso": (0, 0, -7), "head": (0, 0, 6), "wing_left": (0, 0, 14), "wing_right": (0, 0, 2), "tail": (0, 0, -4)}
+    lowh = H(316, 512, -108, -24)
+    keys = [(-0.72, HIGH, "s", HIGH_H), (-0.52, sa._add(HIGH, {"torso": (0, 0, 4)}), "s", H(366, 408, 10, -10)), (-0.34, rear, "s", H(386, 372, 58, -14)),
+            (-0.1, top, "s", H(394, 368, 66, -14)), (0.0, cut, "i", H(314, 440, -66, -26)), (0.06, low, "o", lowh), (0.18, sa._add(low, {"pelvis": (0, 3, 0)}), "s", lowh),
+            (0.3, pull, "s", H(356, 486, -70, -8)), (0.42, HOP, "s", H(350, 462, -26)), (0.58, LAND, "i", H(346, 494, -6)), (0.84, {}, "s", REST)]
+    near = [(-2, -0.62, E - 40, 0), (-0.42, -0.09, E - 2, 0), (0.0, 0.27, E - 62, 0), (0.37, 0.44, E + 8, -34), (0.56, 2, E, 0)]
+    far = [(-2, 0.3, E + 30, 0), (0.39, 0.44, E + 10, -28), (0.58, 2, E, 0)]
+    return _run_clip(rig, keys, near, far, 0.72, None, lambda t: WAY)   # he is already there
 
 
 def build(rig: vp.Rig, warn: list) -> dict:
-    g = 6
-    # attack_1: draw back 0..0.18 -> 0..0.55 (hold 0.12 at the peak), the thrust 0.18..0.27 -> 0.55..0.63, held out 0.27..0.42 ->
-    # 0.63..0.85, recovery 0.42..0.8 -> 0.85..1.45
-    th = _remap("attack_1_thrust", g, [(0.0, 0.18, 0.0, 0.55), (0.18, 0.27, 0.55, 0.63), (0.27, 0.42, 0.63, 0.85), (0.42, 0.8, 0.85, 1.45)],
-                [(0.55, 0.12)])
-    # attack_2 part 1: draw back 0..0.14 -> 0..0.5 (hold 0.12), the thrust 0.14..0.22 -> 0.5..0.58, its recoil 0.22..0.35 -> 0.58..0.85
-    c1 = _remap("attack_2_combo", g, [(0.0, 0.14, 0.0, 0.5), (0.14, 0.22, 0.5, 0.58), (0.22, 0.35, 0.58, 0.85)], [(0.5, 0.12)],
-                cut=(0.0, 0.35))
-    # part 2: the spear raised overhead 0.35..0.54 -> 0..0.5 (hold 0.12), the cut 0.54..0.65 -> 0.5..0.61, recovery 0.65..1.28 -> 0.61..1.45
-    c2 = _remap("attack_2_combo", g, [(0.35, 0.54, 0.0, 0.5), (0.54, 0.65, 0.5, 0.61), (0.65, 1.28, 0.61, 1.45)], [(0.5, 0.12)],
-                cut=(0.35, 1.28))
-    c2 = _step_in(c2, 4.0 * g)
-    return {"atk_sthrust_1": _clip(rig, th, 0.75), "atk_scombo_1": _clip(rig, c1, 0.70), "atk_scombo_2": _clip(rig, c2, 0.69)}
+    return {"atk_sthrust_1": spear_thrust(rig), "atk_scombo_1": twin_stab(rig), "atk_scombo_2": twin_chop(rig)}
 
 
 META: dict = {}

@@ -1,0 +1,316 @@
+{
+ "frames": [
+  {
+   "filename": "stone_chips 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 110,
+    "h": 96
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stone_chips 1",
+   "frame": {
+    "x": 110,
+    "y": 0,
+    "w": 110,
+    "h": 96
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stone_chips 2",
+   "frame": {
+    "x": 220,
+    "y": 0,
+    "w": 110,
+    "h": 96
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stone_chips 3",
+   "frame": {
+    "x": 330,
+    "y": 0,
+    "w": 110,
+    "h": 96
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stone_chips 4",
+   "frame": {
+    "x": 440,
+    "y": 0,
+    "w": 110,
+    "h": 96
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stone_chips 5",
+   "frame": {
+    "x": 550,
+    "y": 0,
+    "w": 110,
+    "h": 96
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stone_chips 6",
+   "frame": {
+    "x": 660,
+    "y": 0,
+    "w": 110,
+    "h": 96
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stone_chips 7",
+   "frame": {
+    "x": 770,
+    "y": 0,
+    "w": 110,
+    "h": 96
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stone_chips 8",
+   "frame": {
+    "x": 880,
+    "y": 0,
+    "w": 110,
+    "h": 96
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stone_chips 9",
+   "frame": {
+    "x": 990,
+    "y": 0,
+    "w": 110,
+    "h": 96
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stone_chips 10",
+   "frame": {
+    "x": 1100,
+    "y": 0,
+    "w": 110,
+    "h": 96
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stone_chips 11",
+   "frame": {
+    "x": 1210,
+    "y": 0,
+    "w": 110,
+    "h": 96
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stone_chips 12",
+   "frame": {
+    "x": 1320,
+    "y": 0,
+    "w": 110,
+    "h": 96
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stone_chips 13",
+   "frame": {
+    "x": 1430,
+    "y": 0,
+    "w": 110,
+    "h": 96
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stone_chips 14",
+   "frame": {
+    "x": 1540,
+    "y": 0,
+    "w": 110,
+    "h": 96
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stone_chips 15",
+   "frame": {
+    "x": 1650,
+    "y": 0,
+    "w": 110,
+    "h": 96
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stone_chips 16",
+   "frame": {
+    "x": 1760,
+    "y": 0,
+    "w": 110,
+    "h": 96
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stone_chips 17",
+   "frame": {
+    "x": 1870,
+    "y": 0,
+    "w": 110,
+    "h": 96
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stone_chips 18",
+   "frame": {
+    "x": 1980,
+    "y": 0,
+    "w": 110,
+    "h": 96
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stone_chips 19",
+   "frame": {
+    "x": 2090,
+    "y": 0,
+    "w": 110,
+    "h": 96
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stone_chips 20",
+   "frame": {
+    "x": 2200,
+    "y": 0,
+    "w": 110,
+    "h": 96
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stone_chips 21",
+   "frame": {
+    "x": 2310,
+    "y": 0,
+    "w": 110,
+    "h": 96
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stone_chips 22",
+   "frame": {
+    "x": 2420,
+    "y": 0,
+    "w": 110,
+    "h": 96
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stone_chips 23",
+   "frame": {
+    "x": 2530,
+    "y": 0,
+    "w": 110,
+    "h": 96
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stone_chips 24",
+   "frame": {
+    "x": 2640,
+    "y": 0,
+    "w": 110,
+    "h": 96
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stone_chips 25",
+   "frame": {
+    "x": 2750,
+    "y": 0,
+    "w": 110,
+    "h": 96
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stone_chips 26",
+   "frame": {
+    "x": 2860,
+    "y": 0,
+    "w": 110,
+    "h": 96
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stone_chips 27",
+   "frame": {
+    "x": 2970,
+    "y": 0,
+    "w": 110,
+    "h": 96
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stone_chips 28",
+   "frame": {
+    "x": 3080,
+    "y": 0,
+    "w": 110,
+    "h": 96
+   },
+   "duration": 17
+  },
+  {
+   "filename": "stone_chips 29",
+   "frame": {
+    "x": 3190,
+    "y": 0,
+    "w": 110,
+    "h": 96
+   },
+   "duration": 17
+  }
+ ],
+ "meta": {
+  "image": "sheet.png",
+  "size": {
+   "w": 3300,
+   "h": 96
+  },
+  "loop": false,
+  "pivot": [
+   46,
+   44
+  ]
+ }
+}

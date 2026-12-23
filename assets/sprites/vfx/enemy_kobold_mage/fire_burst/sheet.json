@@ -1,0 +1,316 @@
+{
+ "frames": [
+  {
+   "filename": "fire_burst 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 54,
+    "h": 54
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_burst 1",
+   "frame": {
+    "x": 54,
+    "y": 0,
+    "w": 54,
+    "h": 54
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_burst 2",
+   "frame": {
+    "x": 108,
+    "y": 0,
+    "w": 54,
+    "h": 54
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_burst 3",
+   "frame": {
+    "x": 162,
+    "y": 0,
+    "w": 54,
+    "h": 54
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_burst 4",
+   "frame": {
+    "x": 216,
+    "y": 0,
+    "w": 54,
+    "h": 54
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_burst 5",
+   "frame": {
+    "x": 270,
+    "y": 0,
+    "w": 54,
+    "h": 54
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_burst 6",
+   "frame": {
+    "x": 324,
+    "y": 0,
+    "w": 54,
+    "h": 54
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_burst 7",
+   "frame": {
+    "x": 378,
+    "y": 0,
+    "w": 54,
+    "h": 54
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_burst 8",
+   "frame": {
+    "x": 432,
+    "y": 0,
+    "w": 54,
+    "h": 54
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_burst 9",
+   "frame": {
+    "x": 486,
+    "y": 0,
+    "w": 54,
+    "h": 54
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_burst 10",
+   "frame": {
+    "x": 540,
+    "y": 0,
+    "w": 54,
+    "h": 54
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_burst 11",
+   "frame": {
+    "x": 594,
+    "y": 0,
+    "w": 54,
+    "h": 54
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_burst 12",
+   "frame": {
+    "x": 648,
+    "y": 0,
+    "w": 54,
+    "h": 54
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_burst 13",
+   "frame": {
+    "x": 702,
+    "y": 0,
+    "w": 54,
+    "h": 54
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_burst 14",
+   "frame": {
+    "x": 756,
+    "y": 0,
+    "w": 54,
+    "h": 54
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_burst 15",
+   "frame": {
+    "x": 810,
+    "y": 0,
+    "w": 54,
+    "h": 54
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_burst 16",
+   "frame": {
+    "x": 864,
+    "y": 0,
+    "w": 54,
+    "h": 54
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_burst 17",
+   "frame": {
+    "x": 918,
+    "y": 0,
+    "w": 54,
+    "h": 54
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_burst 18",
+   "frame": {
+    "x": 972,
+    "y": 0,
+    "w": 54,
+    "h": 54
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_burst 19",
+   "frame": {
+    "x": 1026,
+    "y": 0,
+    "w": 54,
+    "h": 54
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_burst 20",
+   "frame": {
+    "x": 1080,
+    "y": 0,
+    "w": 54,
+    "h": 54
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_burst 21",
+   "frame": {
+    "x": 1134,
+    "y": 0,
+    "w": 54,
+    "h": 54
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_burst 22",
+   "frame": {
+    "x": 1188,
+    "y": 0,
+    "w": 54,
+    "h": 54
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_burst 23",
+   "frame": {
+    "x": 1242,
+    "y": 0,
+    "w": 54,
+    "h": 54
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_burst 24",
+   "frame": {
+    "x": 1296,
+    "y": 0,
+    "w": 54,
+    "h": 54
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_burst 25",
+   "frame": {
+    "x": 1350,
+    "y": 0,
+    "w": 54,
+    "h": 54
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_burst 26",
+   "frame": {
+    "x": 1404,
+    "y": 0,
+    "w": 54,
+    "h": 54
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_burst 27",
+   "frame": {
+    "x": 1458,
+    "y": 0,
+    "w": 54,
+    "h": 54
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_burst 28",
+   "frame": {
+    "x": 1512,
+    "y": 0,
+    "w": 54,
+    "h": 54
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_burst 29",
+   "frame": {
+    "x": 1566,
+    "y": 0,
+    "w": 54,
+    "h": 54
+   },
+   "duration": 17
+  }
+ ],
+ "meta": {
+  "image": "sheet.png",
+  "size": {
+   "w": 1620,
+   "h": 54
+  },
+  "loop": false,
+  "pivot": [
+   27.0,
+   27.0
+  ]
+ }
+}

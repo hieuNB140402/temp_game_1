@@ -11,6 +11,7 @@ extends Node
 ## a claw or the horns need less). "push" (px): the hero is thrown back by the hit, or slides back on a dodge; negative pulls him in on a hit.
 ## "dive" (a flyer, the Skullbeak): it glides to "diveFrom" px from the hero, hangs there DIVE_HANG_SEC, then plunges to "reach" in the last "diveMs"
 ## and arrives with the blow (the clip falls with the same quadratic ease over the same time, so the path is a straight line).
+## "march": he runs in on his own feet (the Gargoyle): the clip plants the feet, "march" [[s from the impact (negative), share of the way], ...] carries the body.
 ## A hit's own "approach" / "reach" / "push" override the attack's (Veyrath's gusts stay put, his dive dashes in).
 ## Frenzy (enemy "frenzy": {phase}): from that phase on, the rig's smears burn blood red (EnemyRigFx.frenzy).
 ## hit "fx": [{"id", "at", "t", "dx", "dy", "rot", "flip", "px", "additive", "speed"}]: pixel sheets (FxFlip; an enemy's own are full res:// folders)
@@ -127,6 +128,14 @@ func approach(sec: float, tti: float) -> void:
 	actor.adopt_action_tween(tw)
 	if mode == "walk":
 		tw.tween_property(actor, "position:x", target, clampf(sec, 0.08, 1.2)).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+		return
+	if mode == "march":
+		var from: float = actor.position.x
+		var clock: float = -tti
+		for v: Variant in hit.get("march", []):
+			var at: float = float((v as Array)[0]) / float(atk.get("speed", 1.0))
+			tw.tween_property(actor, "position:x", lerpf(from, target, float((v as Array)[1])), maxf(0.001, at - clock))
+			clock = maxf(clock, at)
 		return
 	if mode == "dive":
 		var plunge: float = float(hit.get("diveMs", 180)) / 1000.0

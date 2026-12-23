@@ -6,17 +6,17 @@
    "id": "spear_draw",
    "clips": {
     "atk_sthrust_1": [
-     120
+     760
     ],
     "atk_scombo_1": [
-     120
+     720
     ],
     "atk_scombo_2": [
-     100
+     120
     ]
    },
    "priority": 2,
-   "moment": "Đâm, combo: kéo giáo về sau, gồng người; giơ giáo qua đầu (0.1 s)",
+   "moment": "Đâm, combo: ghìm lại, kéo giáo về sau; xoay giáo qua đầu trước cú bổ",
    "length": "0.5 s",
    "feel": "đá cọ đá, cán gỗ kẽo kẹt, gầm gừ khẽ",
    "volumeDb": -9.0,
@@ -26,10 +26,10 @@
    "id": "spear_thrust",
    "clips": {
     "atk_sthrust_1": [
-     660
+     990
     ],
     "atk_scombo_1": [
-     610
+     940
     ]
    },
    "priority": 1,
@@ -43,11 +43,11 @@
    "id": "spear_cut",
    "clips": {
     "atk_scombo_2": [
-     600
+     630
     ]
    },
    "priority": 1,
-   "moment": "Combo: bổ chéo từ trên xuống (0.6 s)",
+   "moment": "Combo: bổ giáo từ trên xuống sàn",
    "length": "0.4 s",
    "feel": "vút rộng nặng, thép rít, gió",
    "volumeDb": -6.0,
@@ -81,7 +81,7 @@
    "id": "spear_clatter",
    "clips": {
     "defeated": [
-     950
+     1500
     ]
    },
    "priority": 2,
@@ -95,8 +95,8 @@
    "id": "spear_crumble",
    "clips": {
     "defeated": [
-     1150,
-     1850
+     1200,
+     1700
     ]
    },
    "priority": 1,

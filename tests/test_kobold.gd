@@ -98,13 +98,21 @@ func test_data() -> void:
 	chk("every hit's fireball flies to the hero", flying == 4)
 	var rig: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/sprites/units/enemy_kobold_mage/rig/rig.json")) as Dictionary
 	var anims: Dictionary = rig.get("anims", {}) as Dictionary
-	for c: String in ["atk_kfire_1", "atk_kvolley_1"]:
+	for c: String in ["atk_kfire_1", "atk_kvolley_1", "atk_kvolley_2", "atk_kvolley_3"]:
 		chk("%s has a hit time" % c, anims.has(c) and (anims[c] as Dictionary).has("hit"))
 	chk("the kit's states are there", ["idle", "hurt", "stagger", "stunned", "hurt_stunned", "recover", "defeated"].all(func(n: String) -> bool: return anims.has(n)))
 	chk("the hero's pixel size: 6 rig px an art pixel at 0.8271", int(rig.get("grid", 0)) == 6 and is_equal_approx(float(rig.get("display", 0.0)), 0.8271))
 	chk("the four eye overlays start hidden", (rig.get("hidden", []) as Array) == ["eye_blink", "eye_hurt", "eye_stun", "eye_dead"])
 	var params: Array = (rig.get("loops", []) as Array).map(func(l: Variant) -> String: return str((l as Dictionary)["param"]))
 	chk("the staff's flame and its charged look are sheet loops", params.has("flame") and params.has("charge"))
+	chk("a parried shot does not stop his volley (steady clips)", ["atk_kvolley_1", "atk_kvolley_2", "atk_kvolley_3"].all(func(c: String) -> bool: return bool((anims[c] as Dictionary).get("steady", false)))
+		and not bool((anims["atk_kfire_1"] as Dictionary).get("steady", false)))
+	var sheets: Array = (rig.get("loops", []) as Array).map(func(l: Variant) -> String: return str((l as Dictionary)["sheet"]))
+	for a: Variant in e["attacks"]:
+		for h: Variant in (a as Dictionary)["hits"]:
+			for f: Variant in (h as Dictionary).get("fx", []):
+				if (f as Dictionary).has("id"): sheets.append(str((f as Dictionary)["id"]))
+	chk("every effect sheet he names is there (%d)" % sheets.size(), sheets.all(func(s: String) -> bool: return FileAccess.file_exists(s + "/sheet.json") and ResourceLoader.exists(s + "/sheet.png")))
 	chk("the sky point for the orb", (rig.get("fx_points", {}) as Dictionary).has("sky"))
 	chk("the flame burns in his idle and goes out as he dies",
 		float((((anims["idle"] as Dictionary)["fx"] as Dictionary)["flame"] as Array)[0][1]) > 0.5

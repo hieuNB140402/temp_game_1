@@ -30,7 +30,7 @@ DISPLAY = 0.8271      # with G 6: one art pixel = 4.96 pt, the samurai's
 EYES = ("eye_blink", "eye_hurt", "eye_stun", "eye_dead")
 # art-grid points: [part, (col, row)] ("staff_tip" is the kit's staff_tip joint, measured in build)
 FX_POINTS = {"chest": ["torso", (33.0, 31.0)], "head_top": ["head", (31.0, 4.0)], "mouth": ["head", (24.0, 16.0)],
-             "ground_mid": ["robe_lower", (33.0, 60.0)], "hand": ["hand_back_fingers", (19.0, 33.0)]}
+             "hand": ["hand_back_fingers", (19.0, 33.0)]}
 
 
 def main() -> None:
@@ -53,6 +53,8 @@ def main() -> None:
 
     slots = sorted(sk["slots"], key=lambda s: int(s["z"]))
     part_of = {s["bone"]: s["name"] for s in slots if str(s.get("attachment") or "").startswith("part/")}
+    hip = next(b for b, p in part_of.items() if p == "robe_lower")
+    part_of[hip] = "hip"                     # an empty joint: the robe is squashed when he sinks, what it carries is not
     part_of["eye_overlay"] = "eye_overlay"   # a bare joint for the overlays (the kit keys none of its own)
 
     def parent_part(bone: str) -> str:
@@ -63,6 +65,9 @@ def main() -> None:
 
     Image.new("RGBA", (1, 1), (0, 0, 0, 0)).save(OUT / "_empty.png")
     parts, rest = [], np.zeros((64, 64, 4), np.uint8)
+    at = to_rig(*canvas(hip))
+    parts.append({"name": "hip", "texture": "_empty.png", "z": 0, "parent": "", "pivot": at, "origin": at})
+    parts.append({"name": "ground", "texture": "_empty.png", "z": 0, "parent": "", "pivot": list(ANCHOR), "origin": list(ANCHOR)})   # never moves
 
     def add(name: str, bone: str, png: Path, parent: str) -> None:
         a = np.asarray(Image.open(png).convert("RGBA")).copy()
@@ -86,7 +91,7 @@ def main() -> None:
             continue
         if not att.startswith("part/"):
             continue   # the staff flame: a looped sheet (EnemyRigLoops), not a part
-        add(name, bone, SRC / "parts_aligned_64x64" / f"{name}.png", parent_part(bone))
+        add(name, bone, SRC / "parts_aligned_64x64" / f"{name}.png", "hip" if name == "robe_lower" else parent_part(bone))
     ref = np.asarray(Image.open(SRC / "source" / "kobold_mage_original.png").convert("RGBA"))
     om = ref[..., 3] > 128
     flame = np.asarray(Image.open(SRC / "parts_aligned_64x64" / "staff_flame.png").convert("RGBA"))[..., 3] > 128
@@ -122,6 +127,9 @@ def main() -> None:
             if meta.get(key): rig.setdefault(key, []).extend(meta[key])
     rig["anims"]["rest"] = {"duration": 1.0, "loop": True, "tracks": [], "fx": {"flame": [[0.0, 1.0, "l"], [1.0, 1.0, "l"]]}}
     (OUT / "rig.json").write_text(json.dumps(rig, indent=1, ensure_ascii=False))
+    sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "tools" / "rig"))
+    import slim_rig
+    slim_rig.slim_file(OUT / "rig.json")
     big = Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0))
     big.alpha_composite(Image.fromarray(rest, "RGBA").resize((64 * G, 64 * G), Image.NEAREST), tuple(int(v) for v in to_rig(0, 0)))
     big.save(OUT / "_rest.png")

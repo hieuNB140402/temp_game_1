@@ -94,6 +94,10 @@ func has_anim(anim_name: String) -> bool:
 	return _anims.has(anim_name)
 
 
+func is_steady() -> bool:   # the clip playing says "steady": a parry does not throw him back (ClashFx)
+	return bool((_anims.get(current, {}) as Dictionary).get("steady", false))
+
+
 func duration(anim_name: String) -> float:
 	return float((_anims.get(anim_name, {}) as Dictionary).get("duration", 0.0))
 

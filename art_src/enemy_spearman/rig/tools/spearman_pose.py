@@ -1,4 +1,4 @@
-"""Pose helpers for the Gargoyle Spearman's clips (a copy of gargoyle_pose.py; his legs are single bones on the root, so plant() is unused). The
+"""Pose helpers for the Gargoyle Spearman's clips (a copy of gargoyle_pose.py; his legs are cut at the knee by build_spearman.py: leg_* is the thigh). The
 Gargoyle's legs have two bones (the foot is drawn on the shin), so a leg is planted by its ANKLE point on the shin, not a foot joint.
 
 A pose is {part: (dx, dy, rot)}: the joint's offset from its rest position in its parent's space and its rotation in degrees
@@ -7,7 +7,7 @@ A pose is {part: (dx, dy, rot)}: the joint's offset from its rest position in it
 """
 import math
 
-LEGS = {"back": ("leg_right_thigh", "leg_right_shin"), "front": ("leg_left_thigh", "leg_left_shin")}
+LEGS = {"back": ("leg_right", "leg_right_shin"), "front": ("leg_left", "leg_left_shin")}
 ANKLE: dict = {}    # shin -> (x, y) rest rig position of the ankle (build_gargoyle.py fills it)
 PIXELS: dict = {}   # part -> [(x, y)]: opaque pixel centres from its pivot, in rig px (for lowest())
 
@@ -78,6 +78,51 @@ class Rig:
         pose[th] = (0.0, 0.0, round(th_rot, 2))
         pose[sh] = (0.0, 0.0, round(sh_rot, 2))
         return pose
+
+
+ARM = ("arm_right_upper", "arm_right_forearm")
+BUTT = (42.0, 140.0)      # the spear's lower end from the hand, at rest
+
+
+def shaft(ang: float) -> tuple:
+    """Unit vector up the shaft (from the butt to the blade) when the spear is turned by ang from rest."""
+    n, a = math.hypot(*BUTT), math.radians(ang)
+    x, y = -BUTT[0] / n, -BUTT[1] / n
+    return x * math.cos(a) - y * math.sin(a), x * math.sin(a) + y * math.cos(a)
+
+
+def put(rig: "Rig", pose: dict, n: str, x: float, y: float, ang: float) -> dict:
+    """Part n at a place and angle in the world, whatever carries it."""
+    px, py, pa = rig.world(pose, rig.parent[n])
+    c, s = math.cos(math.radians(-pa)), math.sin(math.radians(-pa))
+    bx, by = rig.rest_local(n)
+    pose[n] = ((x - px) * c - (y - py) * s - bx, (x - px) * s + (y - py) * c - by, ang - pa)
+    return pose
+
+
+def grip(rig: "Rig", pose: dict, g: tuple) -> dict:
+    """The spear held in the world: g = (butt x, butt y, angle from rest, how far up the shaft from its usual place the hand holds it or
+    None: the hand has let go). The arm is solved to the hand's place."""
+    bx, by, ang, slide = g
+    ux, uy = shaft(ang)
+    n = math.hypot(*BUTT)
+    x, y = bx + ux * n, by + uy * n
+    if slide is not None:
+        up, fo = ARM
+        hx, hy = x + ux * slide, y + uy * slide
+        sx, sy, _ = rig.world(dict(pose, **{up: (0, 0, 0)}), up)
+        pa = rig.world(pose, rig.parent[up])[2]
+        S, E, H = rig.pivot[up], rig.pivot[fo], rig.pivot["spear"]
+        l1, l2 = math.dist(S, E), math.dist(E, H)
+        d = max(abs(l1 - l2) + 0.5, min(l1 + l2 - 0.01, math.dist((sx, sy), (hx, hy))))
+        bend = 1.0 if (H[0] - S[0]) * (E[1] - S[1]) - (H[1] - S[1]) * (E[0] - S[0]) >= 0 else -1.0
+        a1 = math.atan2(hy - sy, hx - sx) + bend * math.acos(max(-1.0, min(1.0, (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d))))
+        ex, ey = sx + l1 * math.cos(a1), sy + l1 * math.sin(a1)
+        a2 = math.atan2(hy - ey, hx - ex)
+        r1, r2 = math.atan2(E[1] - S[1], E[0] - S[0]), math.atan2(H[1] - E[1], H[0] - E[0])
+        pose[up] = (0.0, 0.0, _wrap(math.degrees(a1 - r1) - pa))
+        pose[fo] = (0.0, 0.0, _wrap(math.degrees((a2 - r2) - (a1 - r1))))
+    return put(rig, pose, "spear", x, y, ang)
 
 
 def _wrap(a: float) -> float:

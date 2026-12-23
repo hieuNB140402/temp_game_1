@@ -1792,31 +1792,65 @@
               "clip": "atk_gthrust_1",
               "fx": [
                 {
+                  "id": "res://assets/sprites/vfx/enemy_gargoyle/claw_dust",
+                  "at": "stones",
+                  "t": -0.7,
+                  "px": 4.96,
+                  "dx": 0
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_gargoyle/claw_dust",
+                  "at": "stones",
+                  "t": -0.46,
+                  "px": 4.96,
+                  "dx": 0
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_gargoyle/claw_dust",
+                  "at": "stones",
+                  "t": -0.24,
+                  "px": 4.96,
+                  "dx": 20
+                },
+                {
                   "flare": "e8eeff",
                   "at": "dagger_tip",
                   "t": -0.16,
                   "size": 56
                 },
                 {
-                  "id": "res://assets/sprites/vfx/enemy_gargoyle/thrust",
-                  "at": "dagger_tip",
-                  "t": -0.04,
-                  "px": 5.5,
-                  "dx": -40,
-                  "flip": true
-                },
-                {
-                  "id": "res://assets/sprites/vfx/enemy_gargoyle/hit_spark",
-                  "at": "hero_chest",
-                  "t": 0.0,
-                  "px": 5.5
+                  "id": "res://assets/sprites/vfx/enemy_gargoyle/pierce",
+                  "at": "hero_ground",
+                  "t": -0.033,
+                  "px": 4.96,
+                  "dx": 4,
+                  "dy": -134
                 },
                 {
                   "shake": [
-                    5,
-                    0.12
+                    6,
+                    0.14
                   ]
                 }
+              ],
+              "approach": "march",
+              "march": [
+                [
+                  -0.72,
+                  0.0
+                ],
+                [
+                  -0.64,
+                  0.12
+                ],
+                [
+                  -0.3,
+                  0.93
+                ],
+                [
+                  -0.22,
+                  1.0
+                ]
               ]
             }
           ]
@@ -1838,24 +1872,46 @@
               "clip": "atk_gcombo_1",
               "fx": [
                 {
+                  "id": "res://assets/sprites/vfx/enemy_gargoyle/claw_dust",
+                  "at": "stones",
+                  "t": -0.7,
+                  "px": 4.96,
+                  "dx": 0
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_gargoyle/claw_dust",
+                  "at": "stones",
+                  "t": -0.46,
+                  "px": 4.96,
+                  "dx": 0
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_gargoyle/claw_dust",
+                  "at": "stones",
+                  "t": -0.24,
+                  "px": 4.96,
+                  "dx": 20
+                },
+                {
                   "flare": "e8eeff",
                   "at": "dagger_tip",
                   "t": -0.16,
                   "size": 50
                 },
                 {
-                  "id": "res://assets/sprites/vfx/enemy_gargoyle/thrust",
-                  "at": "dagger_tip",
-                  "t": -0.04,
-                  "px": 5.5,
-                  "dx": -40,
-                  "flip": true
+                  "id": "res://assets/sprites/vfx/enemy_gargoyle/cut_rise",
+                  "at": "stones",
+                  "t": -0.05,
+                  "px": 4.96
                 },
                 {
-                  "id": "res://assets/sprites/vfx/enemy_gargoyle/hit_spark",
-                  "at": "hero_chest",
-                  "t": 0.0,
-                  "px": 5.0
+                  "id": "res://assets/sprites/vfx/enemy_gargoyle/cut_hit",
+                  "at": "hero_ground",
+                  "t": -0.01,
+                  "px": 4.96,
+                  "dx": 8,
+                  "dy": -160,
+                  "rot": 62
                 },
                 {
                   "shake": [
@@ -1863,6 +1919,25 @@
                     0.1
                   ]
                 }
+              ],
+              "approach": "march",
+              "march": [
+                [
+                  -0.72,
+                  0.0
+                ],
+                [
+                  -0.64,
+                  0.12
+                ],
+                [
+                  -0.3,
+                  0.93
+                ],
+                [
+                  -0.22,
+                  1.0
+                ]
               ]
             },
             {
@@ -1881,25 +1956,51 @@
                   "size": 60
                 },
                 {
-                  "id": "res://assets/sprites/vfx/enemy_gargoyle/slash",
-                  "at": "hero_chest",
-                  "t": -0.06,
-                  "px": 6.0,
-                  "dx": 10,
-                  "dy": -10
+                  "id": "res://assets/sprites/vfx/enemy_gargoyle/claw_dust",
+                  "at": "stones",
+                  "t": -0.02,
+                  "px": 4.96,
+                  "dx": -60
                 },
                 {
-                  "id": "res://assets/sprites/vfx/enemy_gargoyle/hit_spark",
-                  "at": "hero_chest",
-                  "t": 0.0,
-                  "px": 5.5
+                  "id": "res://assets/sprites/vfx/enemy_gargoyle/cut_fall",
+                  "at": "stones",
+                  "t": -0.066,
+                  "px": 4.96
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_gargoyle/cut_hit_fire",
+                  "at": "hero_ground",
+                  "t": -0.01,
+                  "px": 4.96,
+                  "dx": 8,
+                  "dy": -150,
+                  "rot": -66
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_gargoyle/stone_dust",
+                  "at": "hero_ground",
+                  "t": 0.05,
+                  "px": 4.96,
+                  "dx": 30
                 },
                 {
                   "shake": [
-                    6,
-                    0.14
+                    7,
+                    0.16
                   ]
                 }
+              ],
+              "approach": "march",
+              "march": [
+                [
+                  -0.24,
+                  0.0
+                ],
+                [
+                  -0.03,
+                  1.0
+                ]
               ]
             }
           ]
@@ -1936,31 +2037,65 @@
               "clip": "atk_sthrust_1",
               "fx": [
                 {
+                  "id": "res://assets/sprites/vfx/enemy_spearman/claw_dust",
+                  "at": "stones",
+                  "t": -0.7,
+                  "px": 4.96,
+                  "dx": 0
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_spearman/claw_dust",
+                  "at": "stones",
+                  "t": -0.49,
+                  "px": 4.96,
+                  "dx": 0
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_spearman/claw_dust",
+                  "at": "stones",
+                  "t": -0.24,
+                  "px": 4.96,
+                  "dx": 20
+                },
+                {
                   "flare": "e8eeff",
                   "at": "spear_tip",
                   "t": -0.16,
                   "size": 56
                 },
                 {
-                  "id": "res://assets/sprites/vfx/enemy_spearman/thrust",
-                  "at": "spear_tip",
-                  "t": -0.04,
-                  "px": 5.5,
-                  "dx": -40,
-                  "flip": true
-                },
-                {
-                  "id": "res://assets/sprites/vfx/enemy_spearman/hit_spark",
-                  "at": "hero_chest",
-                  "t": 0.0,
-                  "px": 5.5
+                  "id": "res://assets/sprites/vfx/enemy_spearman/pierce",
+                  "at": "hero_ground",
+                  "t": -0.033,
+                  "px": 4.96,
+                  "dx": 0,
+                  "dy": -144
                 },
                 {
                   "shake": [
-                    5,
-                    0.12
+                    6,
+                    0.14
                   ]
                 }
+              ],
+              "approach": "march",
+              "march": [
+                [
+                  -0.72,
+                  0.0
+                ],
+                [
+                  -0.64,
+                  0.12
+                ],
+                [
+                  -0.3,
+                  0.93
+                ],
+                [
+                  -0.22,
+                  1.0
+                ]
               ]
             }
           ]
@@ -1982,24 +2117,40 @@
               "clip": "atk_scombo_1",
               "fx": [
                 {
+                  "id": "res://assets/sprites/vfx/enemy_spearman/claw_dust",
+                  "at": "stones",
+                  "t": -0.7,
+                  "px": 4.96,
+                  "dx": 0
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_spearman/claw_dust",
+                  "at": "stones",
+                  "t": -0.49,
+                  "px": 4.96,
+                  "dx": 0
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_spearman/claw_dust",
+                  "at": "stones",
+                  "t": -0.24,
+                  "px": 4.96,
+                  "dx": 20
+                },
+                {
                   "flare": "e8eeff",
                   "at": "spear_tip",
                   "t": -0.16,
                   "size": 50
                 },
                 {
-                  "id": "res://assets/sprites/vfx/enemy_spearman/thrust",
-                  "at": "spear_tip",
-                  "t": -0.04,
-                  "px": 5.5,
-                  "dx": -40,
-                  "flip": true
-                },
-                {
-                  "id": "res://assets/sprites/vfx/enemy_spearman/hit_spark",
-                  "at": "hero_chest",
-                  "t": 0.0,
-                  "px": 5.5
+                  "id": "res://assets/sprites/vfx/enemy_spearman/pierce",
+                  "at": "hero_ground",
+                  "t": -0.033,
+                  "px": 4.96,
+                  "dx": 10,
+                  "dy": -176,
+                  "rot": 10
                 },
                 {
                   "shake": [
@@ -2007,6 +2158,25 @@
                     0.1
                   ]
                 }
+              ],
+              "approach": "march",
+              "march": [
+                [
+                  -0.72,
+                  0.0
+                ],
+                [
+                  -0.64,
+                  0.12
+                ],
+                [
+                  -0.3,
+                  0.93
+                ],
+                [
+                  -0.22,
+                  1.0
+                ]
               ]
             },
             {
@@ -2025,25 +2195,51 @@
                   "size": 60
                 },
                 {
-                  "id": "res://assets/sprites/vfx/enemy_spearman/slash",
-                  "at": "hero_chest",
-                  "t": -0.06,
-                  "px": 6.0,
-                  "dx": 10,
-                  "dy": -10
+                  "id": "res://assets/sprites/vfx/enemy_spearman/claw_dust",
+                  "at": "stones",
+                  "t": -0.02,
+                  "px": 4.96,
+                  "dx": -60
                 },
                 {
-                  "id": "res://assets/sprites/vfx/enemy_spearman/hit_spark",
-                  "at": "hero_chest",
-                  "t": 0.0,
-                  "px": 5.5
+                  "id": "res://assets/sprites/vfx/enemy_spearman/cut_fall",
+                  "at": "stones",
+                  "t": -0.1,
+                  "px": 4.96
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_spearman/cut_hit_fire",
+                  "at": "hero_ground",
+                  "t": -0.01,
+                  "px": 4.96,
+                  "dx": 8,
+                  "dy": -150,
+                  "rot": -66
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_spearman/stone_dust",
+                  "at": "hero_ground",
+                  "t": 0.05,
+                  "px": 4.96,
+                  "dx": 40
                 },
                 {
                   "shake": [
-                    6,
-                    0.14
+                    7,
+                    0.16
                   ]
                 }
+              ],
+              "approach": "march",
+              "march": [
+                [
+                  -0.24,
+                  0.0
+                ],
+                [
+                  -0.03,
+                  1.0
+                ]
               ]
             }
           ]
@@ -2080,26 +2276,15 @@
               "clip": "atk_kfire_1",
               "fx": [
                 {
-                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/charge_aura",
-                  "at": "staff_tip",
-                  "t": -0.83,
-                  "px": 4.96,
-                  "speed": 0.8
-                },
-                {
-                  "flare": "ffb060",
-                  "at": "staff_tip",
-                  "t": -0.42,
-                  "size": 60
-                },
-                {
-                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/muzzle_flash",
+                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/fire_cast",
                   "at": "staff_tip",
                   "t": -0.33,
-                  "px": 4.96
+                  "px": 4.96,
+                  "rot": -4,
+                  "speed": 1.7
                 },
                 {
-                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/fireball",
+                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/fire_ball",
                   "at": "staff_tip",
                   "t": -0.33,
                   "px": 4.96,
@@ -2110,7 +2295,7 @@
                   "life": 0.33
                 },
                 {
-                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/impact_burst",
+                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/fire_burst",
                   "at": "hero_chest",
                   "t": 0.0,
                   "px": 4.96
@@ -2142,26 +2327,15 @@
               "clip": "atk_kvolley_1",
               "fx": [
                 {
-                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/charge_aura",
-                  "at": "staff_tip",
-                  "t": -1.38,
-                  "px": 5.7,
-                  "speed": 0.8
-                },
-                {
-                  "flare": "ffb060",
-                  "at": "staff_tip",
-                  "t": -1.0,
-                  "size": 64
-                },
-                {
-                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/muzzle_flash",
+                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/fire_cast",
                   "at": "staff_tip",
                   "t": -0.95,
-                  "px": 5.7
+                  "px": 4.96,
+                  "rot": 78,
+                  "speed": 1.7
                 },
                 {
-                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/fireball",
+                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/fire_ball",
                   "at": "staff_tip",
                   "t": -0.95,
                   "px": 4.96,
@@ -2172,36 +2346,24 @@
                   "life": 0.3
                 },
                 {
-                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/sky_orb",
+                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/fire_orb",
                   "at": "sky",
                   "t": -0.65,
                   "px": 4.96,
                   "loop": true,
-                  "life": 1.4
+                  "life": 1.3
                 },
                 {
-                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/sky_orb_ring",
+                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/fire_orb_open",
                   "at": "sky",
                   "t": -0.65,
-                  "px": 5.46
+                  "px": 4.96
                 },
                 {
-                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/sky_orb_ring",
-                  "at": "sky",
-                  "t": -0.38,
-                  "px": 4.71
-                },
-                {
-                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/muzzle_flash",
+                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/fire_dart",
                   "at": "sky",
                   "t": -0.3,
-                  "px": 4.46
-                },
-                {
-                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/fireball_small",
-                  "at": "sky",
-                  "t": -0.3,
-                  "px": 5.21,
+                  "px": 4.96,
                   "to": "hero_chest",
                   "travel": 0.3,
                   "aim": true,
@@ -2209,10 +2371,10 @@
                   "life": 0.3
                 },
                 {
-                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/impact_burst",
+                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/fire_burst",
                   "at": "hero_chest",
                   "t": 0.0,
-                  "px": 4.46
+                  "px": 4.96
                 },
                 {
                   "shake": [
@@ -2231,22 +2393,10 @@
               "statusEffect": null,
               "fx": [
                 {
-                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/sky_orb_ring",
-                  "at": "sky",
-                  "t": -0.38,
-                  "px": 4.96
-                },
-                {
-                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/muzzle_flash",
+                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/fire_dart",
                   "at": "sky",
                   "t": -0.3,
-                  "px": 4.71
-                },
-                {
-                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/fireball_small",
-                  "at": "sky",
-                  "t": -0.3,
-                  "px": 5.46,
+                  "px": 4.96,
                   "to": "hero_chest",
                   "travel": 0.3,
                   "aim": true,
@@ -2254,10 +2404,10 @@
                   "life": 0.3
                 },
                 {
-                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/impact_burst",
+                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/fire_burst",
                   "at": "hero_chest",
                   "t": 0.0,
-                  "px": 4.71
+                  "px": 4.96
                 },
                 {
                   "shake": [
@@ -2265,7 +2415,8 @@
                     0.1
                   ]
                 }
-              ]
+              ],
+              "clip": "atk_kvolley_2"
             },
             {
               "telegraphCueMs": 2000,
@@ -2276,28 +2427,22 @@
               "statusEffect": null,
               "fx": [
                 {
-                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/sky_orb_ring",
-                  "at": "sky",
-                  "t": -0.42,
-                  "px": 6.2
-                },
-                {
                   "flare": "ffd27a",
                   "at": "sky",
-                  "t": -0.42,
-                  "size": 70
+                  "t": -0.45,
+                  "size": 80
                 },
                 {
-                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/muzzle_flash",
+                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/fire_orb_open",
                   "at": "sky",
-                  "t": -0.3,
-                  "px": 6.2
+                  "t": -0.45,
+                  "px": 4.96
                 },
                 {
-                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/fireball",
+                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/fire_comet",
                   "at": "sky",
                   "t": -0.3,
-                  "px": 5.21,
+                  "px": 4.96,
                   "to": "hero_chest",
                   "travel": 0.3,
                   "aim": true,
@@ -2305,16 +2450,10 @@
                   "life": 0.3
                 },
                 {
-                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/impact_burst",
-                  "at": "sky",
-                  "t": -0.25,
-                  "px": 3.22
-                },
-                {
-                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/impact_burst",
+                  "id": "res://assets/sprites/vfx/enemy_kobold_mage/fire_burst_big",
                   "at": "hero_chest",
                   "t": 0.0,
-                  "px": 6.45
+                  "px": 4.96
                 },
                 {
                   "shake": [
@@ -2322,7 +2461,8 @@
                     0.16
                   ]
                 }
-              ]
+              ],
+              "clip": "atk_kvolley_3"
             }
           ]
         }

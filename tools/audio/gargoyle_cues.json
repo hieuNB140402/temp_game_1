@@ -6,14 +6,17 @@
    "id": "garg_draw",
    "clips": {
     "atk_gthrust_1": [
-     120
+     760
     ],
     "atk_gcombo_1": [
-     120
+     720
+    ],
+    "atk_gcombo_2": [
+     220
     ]
    },
    "priority": 2,
-   "moment": "Đâm, combo: rút dao, gồng người (0.12 s)",
+   "moment": "Đâm, combo: ghìm lại, kéo dao về sau; giơ dao cao trước cú bổ",
    "length": "0.5 s",
    "feel": "đá cọ đá, cánh sột soạt, gầm gừ khẽ",
    "volumeDb": -9.0,
@@ -23,10 +26,7 @@
    "id": "garg_stab",
    "clips": {
     "atk_gthrust_1": [
-     660
-    ],
-    "atk_gcombo_1": [
-     620
+     1000
     ]
    },
    "priority": 1,
@@ -39,12 +39,15 @@
   {
    "id": "garg_slash",
    "clips": {
+    "atk_gcombo_1": [
+     930
+    ],
     "atk_gcombo_2": [
-     577
+     630
     ]
    },
    "priority": 1,
-   "moment": "Combo: quẹt chéo (0.56 s)",
+   "moment": "Combo: xé dao từ hông lên, rồi bổ xuống sàn",
    "length": "0.35 s",
    "feel": "vút chéo rộng, thép rít",
    "volumeDb": -6.0,
@@ -78,8 +81,8 @@
    "id": "garg_crumble",
    "clips": {
     "defeated": [
-     1150,
-     1650
+     1080,
+     1600
     ]
    },
    "priority": 1,

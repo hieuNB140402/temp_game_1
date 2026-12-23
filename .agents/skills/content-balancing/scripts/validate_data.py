@@ -162,8 +162,8 @@ def validate(data_dir: Path, assets_dir: Path | None) -> List[str]:
             for sid in atk.get("reactTo", []):
                 if sid not in skill_ids:
                     errors.append(f"[{actx}] reactTo names an unknown skill '{sid}'")
-            if atk.get("approach", "walk") not in ("walk", "dash", "dive", "none"):
-                errors.append(f"[{actx}] approach must be walk, dash, dive or none")
+            if atk.get("approach", "walk") not in ("walk", "dash", "dive", "march", "none"):
+                errors.append(f"[{actx}] approach must be walk, dash, dive, march or none")
             if int(atk.get("maxPhase", 99)) < int(atk.get("phase", 1)):
                 errors.append(f"[{actx}] maxPhase below phase")
             for hit in atk.get("hits", []):
@@ -176,6 +176,12 @@ def validate(data_dir: Path, assets_dir: Path | None) -> List[str]:
                 check_keys(hit, ["telegraphCueMs", "impactTimeMs", "damageMultiplier", "canParry", "canDodge"], hctx, errors)
                 if not isinstance(hit.get("rend", False), bool):
                     errors.append(f"[{hctx}] rend must be true or false")
+                if hit.get("approach", "walk") not in ("walk", "dash", "dive", "march", "none"):
+                    errors.append(f"[{hctx}] approach must be walk, dash, dive, march or none")
+                if "march" in (hit.get("approach"), atk.get("approach")):   # [[s from the impact, share of the way], ...], there by the blow
+                    way = hit.get("march", [])
+                    if not way or [v[0] for v in way] != sorted(v[0] for v in way) or way[-1][0] > 0 or way[-1][1] != 1.0:
+                        errors.append(f"[{hctx}] march needs keys in time order that end at 1.0 before the impact")
                 cue = hit.get("telegraphCueMs", 0)
                 imp = hit.get("impactTimeMs", 0)
                 if cue >= imp:

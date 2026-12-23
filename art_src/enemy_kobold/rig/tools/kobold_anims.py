@@ -4,14 +4,14 @@ its last value; the eye overlay and the staff flame are slot attachments keyed i
 game's state names, as the Gargoyle Spearman's (art_src/enemy_spearman/rig/tools/spearman_anims.py, approved):
 
   idle          the kit's idle x1.5 (2.4 s): a breath, the tail, tabard and crest swaying, the flame flickering, a blink
-  hurt          the kit's hit, a touch slower (0.5 s): the recoil, the wince, a spark at the chest, dust at the feet
-  stagger       the kit's hit jolt then a sag into the kit's stun pose (0.7 s), "next" stunned
-  stunned       the kit's stun x1.7 (2.04 s loop): the woozy sway, the spiral eye, the kit's stars over the head
-  hurt_stunned  a flinch inside the stun pose (0.4 s), "next" stunned
-  recover       from the stun pose back to rest (0.6 s), "next" idle
-  defeated      the kit's die x1.6 (staggers back, the staff drops and its flame goes out in smoke, he falls flat on his back),
-                then he burns away to ash (2.8 s)
-Every pose is kept above the floor: the body (the root's parts: both feet and the robe on the hip) is raised by what sinks under it,
+  hurt          knocked off his feet a step back, clutches his chest, props himself on the staff (0.6 s)
+  stagger       totters and drops onto his robe, hanging on to the staff (0.85 s), "next" stunned
+  stunned       sat in a heap, rocking on the upright staff (2.4 s loop), the spiral eye, the kit's stars
+  hurt_stunned  a jolt there (0.42 s), "next" stunned
+  recover       climbs up the staff, shakes his head, thumps it: the flame flares (0.9 s), "next" idle
+  defeated      the staff topples and goes out, he sinks down and his own fire burns him to ash (2.9 s)
+All but idle are key poses of 2026-12-23 (the owner's one by one review): K, solve and bake below. In the kit's clips
+every pose is kept above the floor: the body (the root's parts: both feet and the robe on the hip) is raised by what sinks under it,
 the tail folds up at its root, the dropped staff is raised on its own. Eye expressions: scale tracks on the four overlay parts (one
 shown at a time, switched on the frame). FX params: flame (the staff's flame sheet, on unless it is out), spark / stars / dust /
 staff_smoke (the kit's sheets, EnemyRigLoops), smoke + fade (the death dissolve, EnemyRigFx).
@@ -192,66 +192,194 @@ def idle(rig: vp.Rig, g: int) -> dict:
     return _clip(rig, keys, dur, True, eyes=_kit_eyes("idle", 1.5))
 
 
+def staff_up(rig: vp.Rig, ang: float) -> tuple:
+    """(unit vector up the staff turned by ang from rest, its lower end from the hand)."""
+    import math
+    tx, ty = -15.0, -111.0
+    pts = vp.PIXELS["staff"]
+    fy = max(y for _x, y in pts)
+    fx = sum(x for x, y in pts if y > fy - 4) / max(1, sum(1 for _x, y in pts if y > fy - 4))
+    n = math.hypot(tx - fx, ty - fy)
+    ux, uy = (tx - fx) / n, (ty - fy) / n
+    c, s_ = math.cos(math.radians(ang)), math.sin(math.radians(ang))
+    return (ux * c - uy * s_, ux * s_ + uy * c), (fx * c - fy * s_, fx * s_ + fy * c)
+
+
+def place(rig: vp.Rig, pose: dict, n: str, x: float, y: float, ang: float) -> dict:
+    """Part n at a place and angle in the world, whatever carries it."""
+    import math
+    px, py, pa = rig.world(pose, rig.parent[n])
+    c, s_ = math.cos(math.radians(-pa)), math.sin(math.radians(-pa))
+    bx, by = rig.rest_local(n)
+    pose[n] = ((x - px) * c - (y - py) * s_ - bx, (x - px) * s_ + (y - py) * c - by, ang - pa)
+    return pose
+
+
+def _clear(rig: vp.Rig, pose: dict, n: str) -> dict:
+    """Turn part n at its joint by the least that keeps it on the stones."""
+    if rig.lowest(pose, n) <= FLOOR: return pose
+    x, y, r = pose.get(n, (0.0, 0.0, 0.0))[:3]
+    for k in range(1, 480):
+        for sg in (1, -1):
+            q = dict(pose, **{n: (x, y, r + sg * k * 0.25)})
+            if rig.lowest(q, n) <= FLOOR: return q
+    return pose
+
+
+def K(t: float, body: tuple = (0, 0, 0, 1), parts: dict = None, staff: tuple = (0, 0), feet: tuple = ((0, 0), (0, 0)), e: str = "s") -> tuple:
+    """A key: body = (along, up, lean, how tall the robe stands: 1 = upright, less = sunk down with the hem on the stones), parts = turns of the
+    rest, staff = (its angle in the world, 1 = its foot on the ground and the shaft slides in his hand / 0 = carried), feet = (hero side, far)
+    offsets in rig px."""
+    v = [float(x) for x in (*body, *staff, *feet[0], *feet[1])]
+    return t, v, {n: float(a) for n, a in (parts or {}).items()}, e
+
+
+def _ease(u: float, e: str) -> float:
+    return u if e == "l" else 1 - (1 - u) ** 3 if e == "o" else u ** 3 if e == "i" else u * u * (3 - 2 * u)
+
+
+def solve(rig: vp.Rig, v: list, turns: dict) -> dict:
+    along, up, lean, tall, ang, plant, bx, by, fx, fy = v
+    robe = max(y for _x, y in vp.PIXELS["robe_lower"])
+    pose = {n: (0.0, 0.0, a) for n, a in turns.items()}
+    pose["hip"] = (along, robe * (1 - tall) - up, lean)
+    for n in ("robe_lower", "tabard"): pose[n] = (0.0, 0.0, turns.get(n, 0.0) - (0.0 if n == "tabard" else lean * 0.6), 1.0 + (1.0 - tall) * 0.35, tall)
+    pose["tail"] = (0.0, -0.8 * robe * (1 - tall), turns.get("tail", 0.0))       # it lies on the ground, it does not sink with him
+    pose["foot_back"], pose["foot_front"] = (bx, by, turns.get("foot_back", 0.0)), (fx, fy, turns.get("foot_front", 0.0))
+    for n in ("tail", "arm_front", "hand_front"): pose = _clear(rig, pose, n)
+    if ang is not None:
+        hx, hy, _ = rig.world(pose, "hand_back_fingers")
+        (ux, uy), (qx, qy) = staff_up(rig, ang)
+        s_ = plant * (FLOOR - 4.0 - (hy + qy)) / uy if abs(uy) > 0.2 else 0.0
+        pose = place(rig, pose, "staff", hx + ux * s_, hy + uy * s_, ang)
+    return pose
+
+
+def bake(rig: vp.Rig, keys: list, step: float = 1 / 30) -> list:
+    ts = sorted({k[0] for k in keys} | {round(keys[0][0] + i * step, 4) for i in range(int((keys[-1][0] - keys[0][0]) / step) + 1)})
+    out = []
+    for t in ts:
+        j = next((i for i in range(1, len(keys)) if t <= keys[i][0] + 1e-6), len(keys) - 1)
+        (t0, v0, p0, _), (t1, v1, p1, e) = keys[j - 1], keys[j]
+        u = _ease(max(0.0, min(1.0, (t - t0) / max(1e-6, t1 - t0))), e)
+        v = [a + (b - a) * u for a, b in zip(v0, v1)]
+        turns = {n: p0.get(n, 0.0) + (p1.get(n, 0.0) - p0.get(n, 0.0)) * u for n in set(p0) | set(p1)}
+        still = all(abs(a - b) < 1e-3 for a, b in zip(v, [0, 0, 0, 1, 0, 0, 0, 0, 0, 0])) and all(abs(a) < 0.05 for a in turns.values())
+        out.append((t, {} if still else solve(rig, v, turns), "l"))
+    return out
+
+
 def hurt(rig: vp.Rig, g: int) -> dict:
-    dur, keys = kit_clip("hit", g, 1.05)
-    return _clip(rig, keys, dur, False, {"spark": _pulse(0.02, dur), "dust": _pulse(0.03, dur)}, eyes=_kit_eyes("hit", 1.05))
+    """The blow knocks him off his feet for an instant: chest and snout thrown back, the staff flying up; he lands a step back, sinks and
+    clutches his chest, props himself on the staff and straightens up."""
+    snap = {"torso": 15, "head": 15, "head_crest": -10, "hood_collar": -5, "arm_back": 26, "arm_front": -38, "hand_front": -20, "tail": 16, "tabard": -14}
+    fold = {"torso": -10, "head": -10, "head_crest": 8, "arm_back": 4, "arm_front": 52, "hand_front": 20, "tail": -10, "tabard": 6}
+    keys = bake(rig, [K(0.0), K(0.06, (20, 14, 6, 1.0), snap, (22, 0), ((14, -12), (20, -16)), "o"), K(0.14, (30, 6, 7, 0.98), snap, (26, 0), ((22, -6), (28, -8)), "s"),
+                      K(0.22, (30, 0, 2, 0.8), dict(fold, torso=0, head=2), (10, 1), ((24, 0), (30, 0)), "i"), K(0.34, (26, 0, -2, 0.84), fold, (6, 1), ((22, 0), (28, 0)), "s"),
+                      K(0.47, (10, 0, 0, 0.96), {"torso": -3, "head": 3, "arm_front": 14}, (3, 1), ((8, -6), (10, -6)), "s"), K(0.6)])
+    return _clip(rig, keys, 0.6, False, {"spark": _pulse(0.02, 0.6), "dust": _pulse(0.21, 0.6)}, eyes=[(0.0, 0.4, "eye_hurt")])
+
+
+# stunned: sat down in a heap of robe, both hands' worth of weight on the upright staff
+SIT = (10, 0, 0, 0.62)
+SIT_P = {"torso": -12, "head": -12, "head_crest": 8, "arm_back": 34, "arm_front": 48, "hand_front": 14, "tail": -6, "tabard": 4}
+SIT_S = (8, 1)
+SIT_F = ((-12, 0), (16, 0))
+
+
+def _plus(a: dict, b: dict) -> dict:
+    return {n: a.get(n, 0.0) + b.get(n, 0.0) for n in set(a) | set(b)}
 
 
 def stagger(rig: vp.Rig, g: int) -> dict:
-    jolt = _lift(kit_pose("hit", 0.12, g))
-    stun0 = _lift(kit_pose("stun", 0.0, g))
-    sag = _lift(_add(jolt, {"torso": (0, 6, 0), "head": (0, 0, 6)}))
-    keys = [(0.0, {}, "s"), (0.1, jolt, "o"), (0.34, sag, "s")]
-    for i in range(1, 6):   # the sag into the stun pose, lifted every 0.06 s (the staff's foot would dip between two far keys)
-        keys.append((round(0.34 + 0.06 * i, 3), _lift(_mix(sag, stun0, i / 6.0)), "l"))
-    return _clip(rig, keys, 0.7, False, {"spark": _pulse(0.02, 0.7), "stars": _hold(0.56, 0.7)}, "stunned",
-                 [(0.0, 0.56, "eye_hurt"), (0.56, 0.7, "eye_stun")])
+    """Break: thrown back on his heels with the arms flung out, he totters, the legs give and he drops onto his robe, hanging on to the staff."""
+    reel = {"torso": 19, "head": 20, "head_crest": -14, "hood_collar": -6, "arm_back": 40, "arm_front": -58, "hand_front": -24, "tail": 20, "tabard": -18}
+    tot = {"torso": -5, "head": 8, "arm_back": 12, "arm_front": 30, "tail": -8, "tabard": 8}
+    keys = bake(rig, [K(0.0), K(0.08, (24, 10, 8, 1.0), reel, (30, 0), ((16, -8), (26, -16)), "o"), K(0.2, (32, 0, 10, 0.98), reel, (34, 0), ((20, 0), (34, 0)), "s"),
+                      K(0.42, (18, 0, -3, 0.94), tot, (4, 1), ((6, 0), (30, 0)), "s"), K(0.6, (12, 0, -1, 0.54), _plus(SIT_P, {"torso": -5, "head": -8, "arm_front": -20}), (10, 1), SIT_F, "i"),
+                      K(0.7, (11, 0, 0, 0.66), _plus(SIT_P, {"head": 5}), (7, 1), SIT_F, "o"), K(0.85, SIT, SIT_P, SIT_S, SIT_F)])
+    return _clip(rig, keys, 0.85, False, {"spark": _pulse(0.02, 0.85), "dust": _pulse(0.59, 0.85), "stars": _hold(0.62, 0.85)}, "stunned",
+                 [(0.0, 0.6, "eye_hurt"), (0.6, 0.85, "eye_stun")])
 
 
 def stunned(rig: vp.Rig, g: int) -> dict:
-    dur, keys = kit_clip("stun", g, 1.7, "s", 0.04)
-    return _clip(rig, keys, dur, True, {"stars": _on(dur)}, eyes=[(0.0, dur, "eye_stun")])
+    """Loop: he rocks round on the staff, the head rolling after, the crest and tail behind that."""
+    import math
+    dur, n, keys = 2.4, 24, []
+    for i in range(n + 1):
+        t = i / n
+        w = lambda k, lag: math.sin(2 * math.pi * (k * t - lag)) - math.sin(-2 * math.pi * lag)
+        keys.append(K(t * dur, (SIT[0] + 3.5 * w(1, 0), 0, SIT[2] + 2.0 * w(1, 0), SIT[3] + 0.018 * w(2, 0)),
+                      _plus(SIT_P, {"torso": 3.0 * w(1, 0.05), "head": 7.0 * w(1, 0.15), "head_crest": 5.0 * w(1, 0.24), "arm_front": -4.0 * w(1, 0.1), "tail": 5.0 * w(1, 0.25),
+                                    "tabard": 3.0 * w(1, 0.18)}), (SIT_S[0] + 3.5 * w(1, 0.03), 1), SIT_F, "l"))
+    return _clip(rig, bake(rig, keys, 0.1), dur, True, {"stars": _on(dur)}, eyes=[(0.0, dur, "eye_stun")])
 
 
 def hurt_stunned(rig: vp.Rig, g: int) -> dict:
-    s0 = _lift(kit_pose("stun", 0.0, g))
-    flinch = _lift(_add(s0, {"torso": (g * 2.0, 0, 8), "head": (0, 0, 12), "tail": (0, 0, -10)}))
-    keys = [(0.0, s0, "s"), (0.06, flinch, "o"), (0.4, s0, "s")]
-    return _clip(rig, keys, 0.4, False, {"spark": _pulse(0.02, 0.4), "stars": _on(0.4)}, "stunned",
-                 [(0.0, 0.24, "eye_hurt"), (0.24, 0.4, "eye_stun")])
+    jolt = _plus(SIT_P, {"torso": 15, "head": 16, "head_crest": -12, "arm_front": -34, "tail": 10})
+    keys = bake(rig, [K(0.0, SIT, SIT_P, SIT_S, SIT_F), K(0.06, (20, 0, 5, 0.68), jolt, (16, 1), SIT_F, "o"), K(0.14, (20, 0, 5, 0.68), jolt, (16, 1), SIT_F, "l"),
+                      K(0.42, SIT, SIT_P, SIT_S, SIT_F)])
+    return _clip(rig, keys, 0.42, False, {"spark": _pulse(0.02, 0.42), "stars": _on(0.42)}, "stunned", [(0.0, 0.24, "eye_hurt"), (0.24, 0.42, "eye_stun")])
 
 
 def recover(rig: vp.Rig, g: int) -> dict:
-    s0 = _lift(kit_pose("stun", 0.0, g))
-    keys = [(0.0, s0, "s"), (0.3, {"torso": (0, -g, 0), "head": (0, 0, -8), "staff": (0, 0, -6)}, "o"), (0.45, {"head": (0, 0, 5)}, "s"),
-            (0.6, {}, "s")]
-    off = [[0.0, 1.0, "l"], [0.1, 0.0, "l"], [0.6, 0.0, "l"]]
-    return _clip(rig, keys, 0.6, False, {"stars": off}, "idle", [(0.0, 0.1, "eye_stun")])
+    """He climbs up the staff, shakes the daze out of his snout and thumps the staff: the flame flares up again."""
+    up = {"torso": 6, "head": 10, "head_crest": -8, "arm_back": 14, "arm_front": -14, "tail": 10}
+    keys = bake(rig, [K(0.0, SIT, SIT_P, SIT_S, SIT_F), K(0.12, (9, 0, -2, 0.58), _plus(SIT_P, {"torso": -4}), SIT_S, SIT_F), K(0.36, (4, 0, 1, 1.0), up, (4, 1), ((0, 0), (6, 0)), "o"),
+                      K(0.45, (3, 0, 0, 0.98), dict(up, head=-10, head_crest=10), (3, 0.5), e="s"), K(0.54, (2, 0, 0, 1.0), dict(up, head=9, arm_back=20), (4, 0), e="s"),
+                      K(0.64, (0, 0, 0, 0.93), {"torso": -4, "head": -4, "arm_back": 0}, (0, 1), e="i"), K(0.9)])
+    return _clip(rig, keys, 0.9, False, {"stars": [[0.0, 1.0, "l"], [0.12, 0.0, "l"], [0.9, 0.0, "l"]], "flame": [[0.0, 1.0, "l"], [0.63, 1.0, "l"], [0.64, 0.0, "l"], [0.86, 0.0, "l"], [0.87, 1.0, "l"], [0.9, 1.0, "l"]],
+                                         "charge": [[0.0, 0.0, "l"], [0.63, 0.0, "l"], [0.64, 1.0, "l"], [0.86, 1.0, "l"], [0.87, 0.0, "l"], [0.9, 0.0, "l"]]}, "idle", [(0.0, 0.14, "eye_stun")])
 
 
 def defeated(rig: vp.Rig, g: int) -> dict:
-    k = 1.6
-    _, keys = kit_clip("die", g, k, "l", 0.04)
-    dur = 2.8
-    keys = keys + [(dur, keys[-1][1], "l")]
-    out_at = 0.46 * k
-    fx = {"spark": _pulse(0.03, dur), "flame": [[0.0, 1.0, "l"], [out_at - 0.005, 1.0, "l"], [out_at, 0.0, "l"], [dur, 0.0, "l"]],
-          "staff_smoke": _pulse(out_at, dur, 0.1),
-          "dust": [[0.0, 0.0, "l"], [0.56 * k - 0.005, 0.0, "l"], [0.56 * k, 1.0, "l"], [0.56 * k + 0.08, 0.0, "l"], [dur, 0.0, "l"]],
-          "smoke": [[0.0, 0.0, "s"], [1.8, 0.0, "s"], [1.85, 1.0, "s"], [2.6, 1.0, "l"], [dur, 0.0, "l"]],
-          "fade": [[0.0, 0.0, "s"], [1.85, 0.0, "s"], [2.6, 1.0, "l"], [dur, 1.0, "l"]]}
-    spans = _kit_eyes("die", k)
-    spans = [(a, dur if n == "eye_dead" else b, n) for a, b, n in spans]
-    return _clip(rig, keys, dur, False, fx, eyes=spans)
+    """The last blow: he reels, the staff slips away, goes over and its flame dies in smoke; he sinks to the ground with his hands to his
+    chest, and his own fire comes out from under the robe: it burns down over him to a heap of ash."""
+    import math
+    reel = {"torso": 20, "head": 22, "head_crest": -14, "hood_collar": -6, "arm_back": 44, "arm_front": -60, "hand_front": -24, "tail": 20, "tabard": -18}
+    clutch = {"torso": -8, "head": -6, "head_crest": 6, "arm_back": -34, "arm_front": 56, "hand_front": 24, "tail": -8, "tabard": 6}
+    kneel = {"torso": -14, "head": -16, "head_crest": 10, "arm_back": -40, "arm_front": 58, "hand_front": 24, "tail": -10, "tabard": 6}
+    heap = {"torso": -34, "head": -20, "head_crest": 12, "arm_back": 44, "arm_front": 62, "hand_front": 10, "tail": -16, "tabard": 4}
+    dur, f2 = 2.9, ((4, 0), (30, 0))
+    keys = bake(rig, [K(0.0), K(0.09, (26, 12, 9, 1.0), reel, (30, 0), ((16, -10), (28, -18)), "o"), K(0.24, (34, 0, 11, 0.98), reel, (32, 0), ((22, 0), (36, 0)), "s"),
+                      K(0.5, (22, 0, -2, 0.9), clutch, (30, 0), ((10, 0), (32, 0)), "s"), K(0.72, (18, 0, -2, 0.55), kneel, (30, 0), f2, "i"), K(0.8, (18, 0, -2, 0.6), kneel, (30, 0), f2, "o"),
+                      K(1.1, (18, 0, -3, 0.57), _plus(kneel, {"head": 14}), (30, 0), f2, "s"), K(1.3, (18, 0, -3, 0.56), _plus(kneel, {"head": 12}), (30, 0), f2, "l"),
+                      K(1.75, (12, 0, -5, 0.34), heap, (30, 0), f2, "i"), K(dur, (12, 0, -5, 0.26), heap, (30, 0), f2, "l")])
+    # the staff leaves his hand at 0.2 s: its foot drops to the stones, it stands a blink and goes over towards the hero
+    t0 = 0.2
+    x0, y0, a0 = rig.world(next(p for t, p, _ in keys if t >= t0 - 1e-6), "staff")
+    (_u, (q0x, q0y)) = staff_up(rig, a0)
+    foot = (x0 + q0x, y0 + q0y)
+    lying = -84.0
+    out = []
+    for t, pose, e in keys:
+        if t > t0:
+            u = min(1.0, (t - t0) / 0.18)
+            v = max(0.0, min(1.0, (t - t0 - 0.12) / 0.52))
+            w = max(0.0, min(1.0, (t - t0 - 0.64) / 0.2))
+            a = a0 + (lying - a0) * v ** 2.2 + 5 * 4 * w * (1 - w)
+            fx, fy = foot[0] + (330.0 - foot[0]) * u, foot[1] + (FLOOR - 4 - foot[1]) * u * u
+            _n, (qx, qy) = staff_up(rig, a)
+            pose = place(rig, dict(pose), "staff", fx - qx, fy - qy, a)
+            d = rig.lowest(pose, "staff") - FLOOR
+            if d > 0: pose = place(rig, pose, "staff", fx - qx, fy - qy - d, a)
+        out.append((t, pose, e))
+    fx = {"spark": _pulse(0.02, dur), "flame": [[0.0, 1.0, "l"], [0.835, 1.0, "l"], [0.84, 0.0, "l"], [dur, 0.0, "l"]], "staff_smoke": _pulse(0.84, dur, 0.1),
+          "dust": _pulse(0.71, dur), "burn": _pulse(1.15, dur),
+          "smoke": [[0.0, 0.0, "s"], [1.75, 0.0, "s"], [1.8, 1.0, "s"], [2.5, 1.0, "l"], [dur, 0.0, "l"]],
+          "fade": [[0.0, 0.0, "s"], [1.65, 0.0, "s"], [2.25, 1.0, "l"], [dur, 1.0, "l"]]}
+    return _clip(rig, out, dur, False, fx, eyes=[(0.0, 0.5, "eye_hurt"), (0.5, dur, "eye_dead")])
 
 
 EXTRA: list = []
 V = "res://assets/sprites/vfx/enemy_kobold_mage/"
-META = {"loops": [{"param": "flame", "sheet": V + "staff_flame", "at": "staff_tip", "loop": True},
-                  {"param": "spark", "sheet": V + "hit_spark", "at": "chest", "loop": False},
-                  {"param": "stars", "sheet": V + "stun_star", "at": "head_top", "loop": True},
-                  {"param": "dust", "sheet": V + "dust_puff", "at": "ground_mid", "loop": False},
-                  {"param": "staff_smoke", "sheet": V + "staff_smoke", "at": "staff_tip", "loop": False}]}
+META = {"fx_points": {"stones": ["ground", [6.0, 4.0]]},      # "ground": a joint that never moves
+        "loops": [{"param": "flame", "sheet": V + "staff_flame", "at": "staff_tip", "loop": True},
+                  {"param": "spark", "sheet": V + "fire_hit", "at": "chest", "loop": False},
+                  {"param": "stars", "sheet": V + "stun_star", "at": "head_top", "loop": True, "level": True},
+                  {"param": "dust", "sheet": V + "dust_puff", "at": "stones", "loop": False},
+                  {"param": "staff_smoke", "sheet": V + "staff_smoke", "at": "staff_tip", "loop": False},
+                  {"param": "burn", "sheet": V + "burn_down", "at": "stones", "loop": False}]}
 
 
 def _extra(rig: vp.Rig, warn: list, anims: dict) -> None:

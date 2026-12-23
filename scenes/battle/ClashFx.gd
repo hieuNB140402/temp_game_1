@@ -127,8 +127,14 @@ func _parry(perfect: bool) -> void:
 	if not is_inside_tree():
 		return
 	ClashVfx.streaks(host, p, 14, 50.0, 150.0, 220.0, Color(1.0, 0.78, 0.38), 0.4, -PI * 0.5, PI)   # the lingering wave: sparks thrown up as the weapon is knocked aside
-	if enemy_actor != null:
+	if enemy_actor != null and not _steady():
 		enemy_actor.play_clash_recoil()
+
+
+## A caster in the middle of a volley (rig.json clip "steady": the Kobold Mage): only his fire met the blade, so he keeps casting.
+func _steady() -> bool:
+	var rv: RigView = enemy_actor.rig_view()
+	return rv != null and rv.rig.is_steady()
 
 
 func _counter_hit() -> void:

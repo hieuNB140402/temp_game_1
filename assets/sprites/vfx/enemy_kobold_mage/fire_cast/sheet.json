@@ -1,0 +1,176 @@
+{
+ "frames": [
+  {
+   "filename": "fire_cast 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 58,
+    "h": 40
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_cast 1",
+   "frame": {
+    "x": 58,
+    "y": 0,
+    "w": 58,
+    "h": 40
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_cast 2",
+   "frame": {
+    "x": 116,
+    "y": 0,
+    "w": 58,
+    "h": 40
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_cast 3",
+   "frame": {
+    "x": 174,
+    "y": 0,
+    "w": 58,
+    "h": 40
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_cast 4",
+   "frame": {
+    "x": 232,
+    "y": 0,
+    "w": 58,
+    "h": 40
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_cast 5",
+   "frame": {
+    "x": 290,
+    "y": 0,
+    "w": 58,
+    "h": 40
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_cast 6",
+   "frame": {
+    "x": 348,
+    "y": 0,
+    "w": 58,
+    "h": 40
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_cast 7",
+   "frame": {
+    "x": 406,
+    "y": 0,
+    "w": 58,
+    "h": 40
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_cast 8",
+   "frame": {
+    "x": 464,
+    "y": 0,
+    "w": 58,
+    "h": 40
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_cast 9",
+   "frame": {
+    "x": 522,
+    "y": 0,
+    "w": 58,
+    "h": 40
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_cast 10",
+   "frame": {
+    "x": 580,
+    "y": 0,
+    "w": 58,
+    "h": 40
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_cast 11",
+   "frame": {
+    "x": 638,
+    "y": 0,
+    "w": 58,
+    "h": 40
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_cast 12",
+   "frame": {
+    "x": 696,
+    "y": 0,
+    "w": 58,
+    "h": 40
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_cast 13",
+   "frame": {
+    "x": 754,
+    "y": 0,
+    "w": 58,
+    "h": 40
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_cast 14",
+   "frame": {
+    "x": 812,
+    "y": 0,
+    "w": 58,
+    "h": 40
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_cast 15",
+   "frame": {
+    "x": 870,
+    "y": 0,
+    "w": 58,
+    "h": 40
+   },
+   "duration": 17
+  }
+ ],
+ "meta": {
+  "image": "sheet.png",
+  "size": {
+   "w": 928,
+   "h": 40
+  },
+  "loop": false,
+  "pivot": [
+   44,
+   20
+  ]
+ }
+}

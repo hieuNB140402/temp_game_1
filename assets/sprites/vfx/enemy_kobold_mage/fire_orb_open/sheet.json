@@ -1,0 +1,196 @@
+{
+ "frames": [
+  {
+   "filename": "fire_orb_open 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 70,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_orb_open 1",
+   "frame": {
+    "x": 70,
+    "y": 0,
+    "w": 70,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_orb_open 2",
+   "frame": {
+    "x": 140,
+    "y": 0,
+    "w": 70,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_orb_open 3",
+   "frame": {
+    "x": 210,
+    "y": 0,
+    "w": 70,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_orb_open 4",
+   "frame": {
+    "x": 280,
+    "y": 0,
+    "w": 70,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_orb_open 5",
+   "frame": {
+    "x": 350,
+    "y": 0,
+    "w": 70,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_orb_open 6",
+   "frame": {
+    "x": 420,
+    "y": 0,
+    "w": 70,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_orb_open 7",
+   "frame": {
+    "x": 490,
+    "y": 0,
+    "w": 70,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_orb_open 8",
+   "frame": {
+    "x": 560,
+    "y": 0,
+    "w": 70,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_orb_open 9",
+   "frame": {
+    "x": 630,
+    "y": 0,
+    "w": 70,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_orb_open 10",
+   "frame": {
+    "x": 700,
+    "y": 0,
+    "w": 70,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_orb_open 11",
+   "frame": {
+    "x": 770,
+    "y": 0,
+    "w": 70,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_orb_open 12",
+   "frame": {
+    "x": 840,
+    "y": 0,
+    "w": 70,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_orb_open 13",
+   "frame": {
+    "x": 910,
+    "y": 0,
+    "w": 70,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_orb_open 14",
+   "frame": {
+    "x": 980,
+    "y": 0,
+    "w": 70,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_orb_open 15",
+   "frame": {
+    "x": 1050,
+    "y": 0,
+    "w": 70,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_orb_open 16",
+   "frame": {
+    "x": 1120,
+    "y": 0,
+    "w": 70,
+    "h": 70
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_orb_open 17",
+   "frame": {
+    "x": 1190,
+    "y": 0,
+    "w": 70,
+    "h": 70
+   },
+   "duration": 17
+  }
+ ],
+ "meta": {
+  "image": "sheet.png",
+  "size": {
+   "w": 1260,
+   "h": 70
+  },
+  "loop": false,
+  "pivot": [
+   35,
+   35
+  ]
+ }
+}

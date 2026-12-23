@@ -1,0 +1,256 @@
+{
+ "frames": [
+  {
+   "filename": "fire_comet 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 58,
+    "h": 28
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_comet 1",
+   "frame": {
+    "x": 58,
+    "y": 0,
+    "w": 58,
+    "h": 28
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_comet 2",
+   "frame": {
+    "x": 116,
+    "y": 0,
+    "w": 58,
+    "h": 28
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_comet 3",
+   "frame": {
+    "x": 174,
+    "y": 0,
+    "w": 58,
+    "h": 28
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_comet 4",
+   "frame": {
+    "x": 232,
+    "y": 0,
+    "w": 58,
+    "h": 28
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_comet 5",
+   "frame": {
+    "x": 290,
+    "y": 0,
+    "w": 58,
+    "h": 28
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_comet 6",
+   "frame": {
+    "x": 348,
+    "y": 0,
+    "w": 58,
+    "h": 28
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_comet 7",
+   "frame": {
+    "x": 406,
+    "y": 0,
+    "w": 58,
+    "h": 28
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_comet 8",
+   "frame": {
+    "x": 464,
+    "y": 0,
+    "w": 58,
+    "h": 28
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_comet 9",
+   "frame": {
+    "x": 522,
+    "y": 0,
+    "w": 58,
+    "h": 28
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_comet 10",
+   "frame": {
+    "x": 580,
+    "y": 0,
+    "w": 58,
+    "h": 28
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_comet 11",
+   "frame": {
+    "x": 638,
+    "y": 0,
+    "w": 58,
+    "h": 28
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_comet 12",
+   "frame": {
+    "x": 696,
+    "y": 0,
+    "w": 58,
+    "h": 28
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_comet 13",
+   "frame": {
+    "x": 754,
+    "y": 0,
+    "w": 58,
+    "h": 28
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_comet 14",
+   "frame": {
+    "x": 812,
+    "y": 0,
+    "w": 58,
+    "h": 28
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_comet 15",
+   "frame": {
+    "x": 870,
+    "y": 0,
+    "w": 58,
+    "h": 28
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_comet 16",
+   "frame": {
+    "x": 928,
+    "y": 0,
+    "w": 58,
+    "h": 28
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_comet 17",
+   "frame": {
+    "x": 986,
+    "y": 0,
+    "w": 58,
+    "h": 28
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_comet 18",
+   "frame": {
+    "x": 1044,
+    "y": 0,
+    "w": 58,
+    "h": 28
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_comet 19",
+   "frame": {
+    "x": 1102,
+    "y": 0,
+    "w": 58,
+    "h": 28
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_comet 20",
+   "frame": {
+    "x": 1160,
+    "y": 0,
+    "w": 58,
+    "h": 28
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_comet 21",
+   "frame": {
+    "x": 1218,
+    "y": 0,
+    "w": 58,
+    "h": 28
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_comet 22",
+   "frame": {
+    "x": 1276,
+    "y": 0,
+    "w": 58,
+    "h": 28
+   },
+   "duration": 17
+  },
+  {
+   "filename": "fire_comet 23",
+   "frame": {
+    "x": 1334,
+    "y": 0,
+    "w": 58,
+    "h": 28
+   },
+   "duration": 17
+  }
+ ],
+ "meta": {
+  "image": "sheet.png",
+  "size": {
+   "w": 1392,
+   "h": 28
+  },
+  "loop": true,
+  "pivot": [
+   13.2,
+   14.0
+  ]
+ }
+}

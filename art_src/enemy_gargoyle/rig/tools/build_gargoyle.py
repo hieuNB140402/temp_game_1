@@ -36,6 +36,17 @@ def to_rig(x: float, y: float) -> list:
     return [round(float(ANCHOR[0] + (x - ROOT[0]) * G), 1), round(float(ANCHOR[1] + (y - ROOT[1]) * G), 1)]
 
 
+def _web(a: np.ndarray) -> None:
+    """The kit's far wing has a hole between its root and its membrane (hidden by the mantle at rest): sky shows through as soon as
+    the wing or the chest turns. Fill it with the membrane's own dark tones."""
+    tones = [(51, 50, 52), (43, 43, 46), (60, 57, 57)]
+    for y in range(18, 29):
+        xs = np.nonzero(a[y, 35:47, 3])[0] + 35
+        if len(xs) < 2: continue
+        for x in range(xs.min(), xs.max()):
+            if a[y, x, 3] == 0: a[y, x] = (*tones[(x + (y // 3)) % 3], 255)
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     sk = json.loads((SRC / "skeleton.json").read_text())
@@ -45,10 +56,12 @@ def main() -> None:
     Image.new("RGBA", (1, 1), (0, 0, 0, 0)).save(OUT / "_empty.png")
     pb = bones["pelvis"]
     parts.append({"name": "pelvis", "texture": "_empty.png", "z": 0, "parent": "", "pivot": to_rig(*pb["canvas_pos"]), "origin": to_rig(*pb["canvas_pos"])})
+    parts.append({"name": "ground", "texture": "_empty.png", "z": 0, "parent": "", "pivot": list(ANCHOR), "origin": list(ANCHOR)})   # never moves: ground effects sit on it
     for z, s in enumerate(slots):
         name = s["name"]
         a = np.asarray(Image.open(SRC / "parts_canvas64" / f"{name}.png").convert("RGBA")).copy()
         a[..., 3] = np.where(a[..., 3] > 128, 255, 0)
+        if name == "wing_left": _web(a)
         ys, xs = np.nonzero(a[..., 3])
         y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
         Image.fromarray(a[y0:y1, x0:x1], "RGBA").resize(((x1 - x0) * G, (y1 - y0) * G), Image.NEAREST).save(OUT / f"{name}.png")
@@ -87,6 +100,9 @@ def main() -> None:
         for key in ("rims", "loops"):
             if meta.get(key): rig.setdefault(key, []).extend(meta[key])
     (OUT / "rig.json").write_text(json.dumps(rig, indent=1, ensure_ascii=False))
+    sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "tools" / "rig"))
+    import slim_rig
+    slim_rig.slim_file(OUT / "rig.json")
     big = Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0))
     big.alpha_composite(Image.fromarray(rest, "RGBA").resize((64 * G, 64 * G), Image.NEAREST), tuple(int(v) for v in to_rig(0, 0)))
     big.save(OUT / "_rest.png")

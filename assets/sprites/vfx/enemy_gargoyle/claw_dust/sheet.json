@@ -1,0 +1,256 @@
+{
+ "frames": [
+  {
+   "filename": "claw_dust 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 70,
+    "h": 30
+   },
+   "duration": 17
+  },
+  {
+   "filename": "claw_dust 1",
+   "frame": {
+    "x": 70,
+    "y": 0,
+    "w": 70,
+    "h": 30
+   },
+   "duration": 17
+  },
+  {
+   "filename": "claw_dust 2",
+   "frame": {
+    "x": 140,
+    "y": 0,
+    "w": 70,
+    "h": 30
+   },
+   "duration": 17
+  },
+  {
+   "filename": "claw_dust 3",
+   "frame": {
+    "x": 210,
+    "y": 0,
+    "w": 70,
+    "h": 30
+   },
+   "duration": 17
+  },
+  {
+   "filename": "claw_dust 4",
+   "frame": {
+    "x": 280,
+    "y": 0,
+    "w": 70,
+    "h": 30
+   },
+   "duration": 17
+  },
+  {
+   "filename": "claw_dust 5",
+   "frame": {
+    "x": 350,
+    "y": 0,
+    "w": 70,
+    "h": 30
+   },
+   "duration": 17
+  },
+  {
+   "filename": "claw_dust 6",
+   "frame": {
+    "x": 420,
+    "y": 0,
+    "w": 70,
+    "h": 30
+   },
+   "duration": 17
+  },
+  {
+   "filename": "claw_dust 7",
+   "frame": {
+    "x": 490,
+    "y": 0,
+    "w": 70,
+    "h": 30
+   },
+   "duration": 17
+  },
+  {
+   "filename": "claw_dust 8",
+   "frame": {
+    "x": 560,
+    "y": 0,
+    "w": 70,
+    "h": 30
+   },
+   "duration": 17
+  },
+  {
+   "filename": "claw_dust 9",
+   "frame": {
+    "x": 630,
+    "y": 0,
+    "w": 70,
+    "h": 30
+   },
+   "duration": 17
+  },
+  {
+   "filename": "claw_dust 10",
+   "frame": {
+    "x": 700,
+    "y": 0,
+    "w": 70,
+    "h": 30
+   },
+   "duration": 17
+  },
+  {
+   "filename": "claw_dust 11",
+   "frame": {
+    "x": 770,
+    "y": 0,
+    "w": 70,
+    "h": 30
+   },
+   "duration": 17
+  },
+  {
+   "filename": "claw_dust 12",
+   "frame": {
+    "x": 840,
+    "y": 0,
+    "w": 70,
+    "h": 30
+   },
+   "duration": 17
+  },
+  {
+   "filename": "claw_dust 13",
+   "frame": {
+    "x": 910,
+    "y": 0,
+    "w": 70,
+    "h": 30
+   },
+   "duration": 17
+  },
+  {
+   "filename": "claw_dust 14",
+   "frame": {
+    "x": 980,
+    "y": 0,
+    "w": 70,
+    "h": 30
+   },
+   "duration": 17
+  },
+  {
+   "filename": "claw_dust 15",
+   "frame": {
+    "x": 1050,
+    "y": 0,
+    "w": 70,
+    "h": 30
+   },
+   "duration": 17
+  },
+  {
+   "filename": "claw_dust 16",
+   "frame": {
+    "x": 1120,
+    "y": 0,
+    "w": 70,
+    "h": 30
+   },
+   "duration": 17
+  },
+  {
+   "filename": "claw_dust 17",
+   "frame": {
+    "x": 1190,
+    "y": 0,
+    "w": 70,
+    "h": 30
+   },
+   "duration": 17
+  },
+  {
+   "filename": "claw_dust 18",
+   "frame": {
+    "x": 1260,
+    "y": 0,
+    "w": 70,
+    "h": 30
+   },
+   "duration": 17
+  },
+  {
+   "filename": "claw_dust 19",
+   "frame": {
+    "x": 1330,
+    "y": 0,
+    "w": 70,
+    "h": 30
+   },
+   "duration": 17
+  },
+  {
+   "filename": "claw_dust 20",
+   "frame": {
+    "x": 1400,
+    "y": 0,
+    "w": 70,
+    "h": 30
+   },
+   "duration": 17
+  },
+  {
+   "filename": "claw_dust 21",
+   "frame": {
+    "x": 1470,
+    "y": 0,
+    "w": 70,
+    "h": 30
+   },
+   "duration": 17
+  },
+  {
+   "filename": "claw_dust 22",
+   "frame": {
+    "x": 1540,
+    "y": 0,
+    "w": 70,
+    "h": 30
+   },
+   "duration": 17
+  },
+  {
+   "filename": "claw_dust 23",
+   "frame": {
+    "x": 1610,
+    "y": 0,
+    "w": 70,
+    "h": 30
+   },
+   "duration": 17
+  }
+ ],
+ "meta": {
+  "image": "sheet.png",
+  "size": {
+   "w": 1680,
+   "h": 30
+  },
+  "loop": false,
+  "pivot": [
+   12,
+   26
+  ]
+ }
+}

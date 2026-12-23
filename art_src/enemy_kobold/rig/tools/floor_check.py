@@ -29,20 +29,20 @@ def ease(u, k):
 def sample(anim, t):
     pose = {}
     for tr in anim["tracks"]:
-        n = tr["part"]; v = list(pose.get(n, (0, 0, 0)))
+        n = tr["part"]; v = list(pose.get(n, (0, 0, 0, 1, 1)))
         if "keys" in tr:
             ks = tr["keys"]
-            if t <= ks[0][0]: v = ks[0][1:4]
-            elif t >= ks[-1][0]: v = ks[-1][1:4]
+            if t <= ks[0][0]: v = list(ks[0][1:6])
+            elif t >= ks[-1][0]: v = list(ks[-1][1:6])
             else:
                 for a, b in zip(ks, ks[1:]):
                     if a[0] <= t <= b[0]:
                         u = ease((t - a[0]) / max(1e-6, b[0] - a[0]), b[6] if len(b) > 6 else "s")
-                        v = [a[i] + (b[i] - a[i]) * u for i in (1, 2, 3)]
+                        v = [a[i] + (b[i] - a[i]) * u for i in (1, 2, 3, 4, 5)]
                         break
         if "wave" in tr:
             w = tr["wave"]; s = math.sin(2 * math.pi * (t / anim["duration"] * w.get("harm", 1) + w.get("phase", 0)))
-            v = [v[0] + w.get("dx", 0) * s, v[1] + w.get("dy", 0) * s, v[2] + w.get("rot", 0) * s]
+            v = [v[0] + w.get("dx", 0) * s, v[1] + w.get("dy", 0) * s, v[2] + w.get("rot", 0) * s, *v[3:]]
         pose[n] = tuple(v)
     return pose
 
@@ -57,7 +57,8 @@ for c in clips:
             if len(pix[n]) == 0: continue   # the pelvis joint has no picture
             x, y, ang = R.world(pose, n)
             cs, sn = math.cos(math.radians(ang)), math.sin(math.radians(ang))
-            yy = y + pix[n][:, 0] * sn + pix[n][:, 1] * cs
+            sx, sy = pose[n][3:5] if n in pose else (1, 1)      # the squashed robe (nothing hangs on a scaled part)
+            yy = y + pix[n][:, 0] * sx * sn + pix[n][:, 1] * sy * cs
             m = float(yy.max()) - 646
             if m > worst[0]: worst = (m, n, t)
     print("%-13s %s" % (c, "OK" if worst[0] <= 0 else "%.1f px under the floor: %s at %.2f s" % worst))

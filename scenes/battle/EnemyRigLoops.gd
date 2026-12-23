@@ -4,9 +4,10 @@ extends Node2D
 ## (the default) the sheet loops while the param is up (Vaelor's soul wisps, the Gargoyle's stun stars); with "loop": false it plays once
 ## each time the param rises and hides when done (the Gargoyle's hit spark and death dust). `sheet` is an FxFlip effect (a full res:// folder), `at` a point of "fx_points"
 ## (the sprite follows that joint). Inside the rig's SubViewport, so a sheet pixel is one art pixel (rig.json "grid" rig px), the same
-## pixel as the body. A child of EnemyRigFx; drawn over the parts.
+## pixel as the body. With "level": true it stays upright however its joint is turned (the Spearman's stun ring). A child of EnemyRigFx; drawn over the parts.
 
 var _loops: Array = []   # [param, AnimatedSprite2D, loops, was up]
+var _level: Array[AnimatedSprite2D] = []
 
 
 func setup(rig: CutoutRig) -> void:
@@ -33,10 +34,13 @@ func setup(rig: CutoutRig) -> void:
 		sf.set_animation_loop("default", looping)
 		if not looping: spr.animation_finished.connect(spr.hide)
 		joint.add_child(spr)
+		if bool(d.get("level", false)): _level.append(spr)
 		_loops.append([str(d.get("param", "")), spr, looping, false])
 
 
 func apply(p: Dictionary) -> void:
+	for spr: AnimatedSprite2D in _level:
+		if spr.visible: spr.global_rotation = 0.0
 	for l: Array in _loops:
 		var spr: AnimatedSprite2D = l[1] as AnimatedSprite2D
 		var on: bool = float(p.get(str(l[0]), 0.0)) > 0.5

@@ -3580,11 +3580,11 @@
           "layers": [
             {
               "key": "gargoyle_garg_draw",
-              "delayMs": 120
+              "delayMs": 760
             },
             {
               "key": "gargoyle_garg_stab",
-              "delayMs": 660
+              "delayMs": 1000
             }
           ]
         },
@@ -3592,19 +3592,23 @@
           "layers": [
             {
               "key": "gargoyle_garg_draw",
-              "delayMs": 120
+              "delayMs": 720
             },
             {
-              "key": "gargoyle_garg_stab",
-              "delayMs": 620
+              "key": "gargoyle_garg_slash",
+              "delayMs": 930
             }
           ]
         },
         "atk_gcombo_2": {
           "layers": [
             {
+              "key": "gargoyle_garg_draw",
+              "delayMs": 220
+            },
+            {
               "key": "gargoyle_garg_slash",
-              "delayMs": 577
+              "delayMs": 630
             }
           ]
         },
@@ -3616,11 +3620,11 @@
             },
             {
               "key": "gargoyle_garg_crumble",
-              "delayMs": 1150
+              "delayMs": 1080
             },
             {
               "key": "gargoyle_garg_crumble",
-              "delayMs": 1650
+              "delayMs": 1600
             }
           ]
         }
@@ -3642,11 +3646,11 @@
           "layers": [
             {
               "key": "spearman_spear_draw",
-              "delayMs": 120
+              "delayMs": 760
             },
             {
               "key": "spearman_spear_thrust",
-              "delayMs": 660
+              "delayMs": 990
             }
           ]
         },
@@ -3654,11 +3658,11 @@
           "layers": [
             {
               "key": "spearman_spear_draw",
-              "delayMs": 120
+              "delayMs": 720
             },
             {
               "key": "spearman_spear_thrust",
-              "delayMs": 610
+              "delayMs": 940
             }
           ]
         },
@@ -3666,11 +3670,11 @@
           "layers": [
             {
               "key": "spearman_spear_draw",
-              "delayMs": 100
+              "delayMs": 120
             },
             {
               "key": "spearman_spear_cut",
-              "delayMs": 600
+              "delayMs": 630
             }
           ]
         },
@@ -3681,16 +3685,16 @@
               "delayMs": 40
             },
             {
+              "key": "spearman_spear_crumble",
+              "delayMs": 1200
+            },
+            {
               "key": "spearman_spear_clatter",
-              "delayMs": 950
+              "delayMs": 1500
             },
             {
               "key": "spearman_spear_crumble",
-              "delayMs": 1150
-            },
-            {
-              "key": "spearman_spear_crumble",
-              "delayMs": 1850
+              "delayMs": 1700
             }
           ]
         }
@@ -3745,22 +3749,6 @@
             {
               "key": "kobold_mage_kob_burst",
               "delayMs": 1500
-            },
-            {
-              "key": "kobold_mage_kob_cast",
-              "delayMs": 1630
-            },
-            {
-              "key": "kobold_mage_kob_burst",
-              "delayMs": 1950
-            },
-            {
-              "key": "kobold_mage_kob_cast",
-              "delayMs": 2080
-            },
-            {
-              "key": "kobold_mage_kob_burst",
-              "delayMs": 2450
             }
           ]
         },
@@ -3772,11 +3760,39 @@
             },
             {
               "key": "kobold_mage_kob_douse",
-              "delayMs": 730
+              "delayMs": 800
             },
             {
               "key": "kobold_mage_kob_ash",
-              "delayMs": 1850
+              "delayMs": 1150
+            },
+            {
+              "key": "kobold_mage_kob_ash",
+              "delayMs": 1900
+            }
+          ]
+        },
+        "atk_kvolley_2": {
+          "layers": [
+            {
+              "key": "kobold_mage_kob_cast",
+              "delayMs": 90
+            },
+            {
+              "key": "kobold_mage_kob_burst",
+              "delayMs": 410
+            }
+          ]
+        },
+        "atk_kvolley_3": {
+          "layers": [
+            {
+              "key": "kobold_mage_kob_cast",
+              "delayMs": 150
+            },
+            {
+              "key": "kobold_mage_kob_burst",
+              "delayMs": 470
             }
           ]
         }
