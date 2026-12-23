@@ -710,3 +710,7 @@
   - 440 HP / 56 ATK / 22 DEF, 3,600 Gems; Veyrath falls in 18 to 21 actions (spec 11). All four heroes and everything else: day 77 (spec 12).
   - Sounds: every cut is the owner's recording (`vv_slash`), the effects are synthesised (`synth_valeria.py`): deep, bursting and dry.
   - DoD: every test suite, both layout languages (456 states, 0 failures), data, sound and language checks and 2 bot runs clean in a copy with the same code (`test_valeria` is new, 213 checks). Open: not run on the Pixel 3 or heard on a phone.
+- [x] **Task 20.28: a colour for every tab of the bottom bar** DONE 2026-12-23
+  - Owner request: the tab icons in different colours, not all violet. SHOP green, HERO blue, HOME gold, MODES red; the ARCHIVE keeps the violet, and so do the Skills and Stats buttons. The pictures are the same: only their violet moves.
+  - `TINT` in `art_src/ui_icons/make_icons.py` (hue in the shadows and in the light, saturation, brightness); the masters stay as the owner drew them. Writes the atlas cells and `ui/big/nav_*.png`.
+  - DoD: approved on `build/demo/tab_colors/`; `test_home`, `test_hero`, `test_shop` and `test_layout` clean in a copy with the same code. Open: the look on a phone.

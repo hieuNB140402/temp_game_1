@@ -7,7 +7,7 @@ Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
   encryption, safe area). It also says which spec in `docs/ai_specs/` to read for each feature.
 - `.claude/rules/scene-files.md`: before hand-editing `.tscn`, `.tres`, `.uid`, `project.godot` or `export_presets.cfg`.
-- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.26).
+- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.28).
 - `docs/TODO.md`: what is still open, in Vietnamese.
 
 ## Working with the owner
@@ -210,6 +210,7 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
 **The owner's icon pack (PLAN Task 20.23, 2026-12-23):** 18 icons of `home_icons.png` come from `art_src/ui_icons/` (`cut_masters.py`, `make_icons.py`; run the second after `art_src/icons_hd/build.py`, which draws the other cells). A picture shown at 100 px or more goes through `UiKit.big_icon`; a new file in `ui/big/` needs mipmaps on in its `.import`.
 
 **Icon buttons (PLAN Task 20.25, 2026-12-23):** an icon over a word is a `HomeIconButton`: the icon in the middle, a small caption (17 to 20 px) on the bottom edge. HOME is the main tab: larger, above the band, always lit; nothing else in the bar may outshine it.
+  Each tab has its own colour (Task 20.28): SHOP green, HERO blue, HOME gold, MODES red, ARCHIVE violet; change them in `TINT` of `art_src/ui_icons/make_icons.py`.
 
 **The gear, 16 items in five ranks (PLAN Task 20.24, 2026-12-23):** 4 kinds a slot, one picture each, 80 items (`eq_<kind>_<rank>`; spec 10 section 3). `data/equipment.json` is generated: edit `tools/sim/gear_kinds.json`, run `tools/sim/build_gear.py`, measure with `tools/sim/gear_sim.gd`.
   Any 3 of one slot and rank merge and the player keeps one of the three kinds. This replaces the "20 items" and "3 identical items" of Phase 1 above. The RING slot reads ACCESSORY on screen.

@@ -44,13 +44,43 @@ def rimmed(im: Image.Image, gain: float) -> Image.Image:
     return ink
 
 
+def tinted(im: Image.Image, dark: float, light: float, sat: float, gain: float) -> Image.Image:
+    """Moves the violet of a tab picture (hue 215 to 312) to another colour, `dark` in the shadows to `light` in the
+    bright parts (degrees); the reds, the gold, the skin and the steel keep theirs."""
+    a = np.asarray(im.convert("RGBA")).astype(np.float32)
+    rgb = a[..., :3] / 255.0
+    v, low = rgb.max(-1), rgb.min(-1)
+    c = v - low
+    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    d = np.maximum(c, 1e-6)
+    hue = np.where(v == r, ((g - b) / d) % 6.0, np.where(v == g, (b - r) / d + 2.0, (r - g) / d + 4.0)) * 60.0
+    violet = (hue > 215) & (hue < 312) & (c > 0.02)
+    s = np.clip(c / np.maximum(v, 1e-6) * sat, 0, 1)
+    s = np.where((s < 0.4) & (v > 0.4), s * 0.35, s)   # steel and white hair stay grey
+    h = (dark + (light - dark) * v) % 360.0
+    v2 = np.clip(v * gain, 0, 1)
+    k = (np.array([5.0, 3.0, 1.0])[None, None, :] + h[..., None] / 60.0) % 6.0
+    new = v2[..., None] * (1 - s[..., None] * np.clip(np.minimum(k, 4 - k), 0, 1))
+    a[..., :3] = np.where(violet[..., None], new, rgb) * 255.0
+    return Image.fromarray(a.round().astype(np.uint8), "RGBA")
+
+
+# Each tab has its own colour (the Archive keeps the owner's violet): hue in the shadows, hue in the light, saturation, brightness.
+TINT = {"nav_shop": (165, 140, 0.95, 0.95), "nav_hero": (225, 200, 1.0, 1.05), "nav_home": (12, 46, 1.05, 1.1), "nav_modes": (345, 362, 1.05, 1.0)}
+
+
+def master(name: str) -> Image.Image:
+    art = Image.open("%s/%s.png" % (MASTERS, name)).convert("RGBA")
+    return tinted(art, *TINT[name]) if name in TINT else art
+
+
 RIM = {"key": 1.5, "key_gold": 1.15}
 
 old = Image.open(GAME + "ui/home_icons.png").convert("RGBA")
 atlas = Image.new("RGBA", (COLS * STEP + ORIGIN, -(-COUNT // COLS) * STEP + ORIGIN))
 atlas.paste(old.crop((0, 0, atlas.width, min(old.height, atlas.height))), (0, 0))
 for name, i in CELLS.items():
-    art = Image.open("%s/%s.png" % (MASTERS, name)).convert("RGBA")
+    art = master(name)
     if name in RIM:
         art = rimmed(art, RIM[name])
     atlas.paste(fit(art, CELL, 1), (ORIGIN + i % COLS * STEP, ORIGIN + i // COLS * STEP))
@@ -59,7 +89,7 @@ atlas.save(GAME + "ui/home_icons.png", optimize=True)
 # The few icons a screen shows at 100 px or more (UiKit.big_icon).
 os.makedirs(GAME + "ui/big", exist_ok=True)
 for name in ["chest", "chest_gold", "coin", "gem", "nav_home", "nav_hero", "nav_shop", "nav_modes", "nav_talents"]:
-    fit(Image.open("%s/%s.png" % (MASTERS, name)), 176, 2).save(GAME + "ui/big/%s.png" % name, optimize=True)
+    fit(master(name), 176, 2).save(GAME + "ui/big/%s.png" % name, optimize=True)
 
 # Hell Ember: a still, and 4 frames where the fire glows up and down (EmberIcon plays them back and forth).
 ember = np.asarray(Image.open(MASTERS + "/ember.png").convert("RGBA")).astype(np.float32)
