@@ -4,7 +4,7 @@ Cập nhật: 2026-12-23. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đ�
 `docs/release_checklist_android.md`. Ở đây chỉ gom những việc còn dở, theo thứ tự nên làm.
 
 **THƯ KHỐ (Task 20.27, 20.29, 20.30, 2026-12-23): đủ 8 mục, đã duyệt, đã vào game.** Việc còn lại:
-- [ ] Xem trên Pixel 3: tab mới, trang quái và nhân vật, một lượt Luyện tập có bật CHẬM.
+- [ ] Xem trên Pixel 3: tab mới (dạng danh sách, icon của bạn: Task 20.35), trang quái và nhân vật, một lượt Luyện tập có bật CHẬM.
 - [ ] Đo số lần Hoàn hảo mỗi trận của người chơi thật (mốc Thành tựu đang dựa trên số ước đoán).
 
 **70 icon nhỏ của bạn (Task 20.33, 2026-12-23): đã duyệt, đã vào game.** Việc còn lại:

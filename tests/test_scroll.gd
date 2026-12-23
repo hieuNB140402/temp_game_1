@@ -1,7 +1,7 @@
 extends "res://tools/rig/buttons_screens_base.gd"
 ## Every list follows a finger wherever it lands (UiRouter lets the press through the cards and buttons inside a ScrollContainer, and sets the slop). Finger test: real touch events (press, 12 drags of 20 px, release) from a grid of start points. Prints, for each scroll area, the share
 ## of swipes that moved it, how far it lagged the finger, how long it glided, and how many buttons the swipes pressed by mistake.
-##   godot --headless --fixed-fps 60 --path . -s tests/test_scroll.gd   (exit 1 on a swipe that does nothing, a misclick or a lost tap); `-- x [bag skills merge story relic shop modes sheets]
+##   godot --headless --fixed-fps 60 --path . -s tests/test_scroll.gd   (exit 1 on a swipe that does nothing, a misclick or a lost tap); `-- x [bag skills merge story relic shop modes archive sheets]
 
 const STEP: float = 20.0
 const N: int = 12
@@ -28,7 +28,7 @@ func _initialize() -> void:
 
 
 func _tag() -> String: return "scroll"
-func _groups() -> Array[String]: return ["bag", "skills", "merge", "story", "relic", "shop", "modes", "sheets"]
+func _groups() -> Array[String]: return ["bag", "skills", "merge", "story", "relic", "shop", "modes", "archive", "sheets"]
 
 
 func _touch(p: Vector2, down: bool) -> void:
@@ -186,6 +186,10 @@ func g_shop() -> void:
 
 func g_modes() -> void:
 	rich_save({"all_cleared": true}); await make_home("MODES"); await probe("modes")
+
+
+func g_archive() -> void:
+	rich_save(); await make_home("ARCHIVE"); await probe("archive")
 
 
 func g_sheets() -> void:

@@ -747,3 +747,7 @@
 - [x] **Task 20.34: the practice controls under the dialogs** DONE 2026-12-23
   - Owner report: in a practice fight the SLOW button lay over the pause dialog. `PracticeCoach` was the last child of the HUD; `attach()` now puts it right after `BottomPanel`, so every dialog opens over the button and the counters.
   - DoD: approved on `build/demo/practice_slow/`; `test_archive_more` checks the order; shots with `tools/rig/practice_layers_shot.gd`.
+- [x] **Task 20.35: the ARCHIVE tab as a list, with the owner's icons** DONE 2026-12-23
+  - Owner request: new icons on the cards (his files, all but the Chronicle and the Relics), no icon beside the title, and a vertical list in place of the two-column grid; three rounds on its balance and size.
+  - `ArchiveTab` rows: the picture (144 px, the two painted ones 130), the name with the progress under it, a chevron; six and a half rows show, the rest scrolls. `art_src/ui_icons/make_archive.py` centres each 64 px file from `archive64/` and saves it at four times its size (`ui/archive/card_*.png`, mipmaps on).
+  - DoD: approved on `build/demo/archive_icons/thu_kho_v6_list.png`; `test_scroll` now swipes this list; the archive, home, button, scroll and layout suites (both languages) and the bot clean in a copy with the same code. Open: the look on a phone.

@@ -4,13 +4,13 @@
   {
    "id": "MONSTERS",
    "title": "MONSTERS",
-   "icon": "enemy_veyrath",
+   "icon": "card_monsters",
    "open": true
   },
   {
    "id": "HEROES",
    "title": "CHARACTERS",
-   "icon": "nav_hero",
+   "icon": "card_heroes",
    "open": true
   },
   {
@@ -28,25 +28,25 @@
   {
    "id": "FEATS",
    "title": "ACHIEVEMENTS",
-   "icon": "quests",
+   "icon": "card_feats",
    "open": true
   },
   {
    "id": "PRACTICE",
    "title": "PRACTICE",
-   "icon": "nav_modes",
+   "icon": "card_practice",
    "open": true
   },
   {
    "id": "LEXICON",
    "title": "EFFECT DICTIONARY",
-   "icon": "skills_up",
+   "icon": "card_lexicon",
    "open": true
   },
   {
    "id": "RECORDS",
    "title": "RECORDS",
-   "icon": "stats_up",
+   "icon": "card_records",
    "open": true
   }
  ],

@@ -1,6 +1,6 @@
 class_name TabHeader
 extends RefCounted
-## Shared tab title: a pixel icon (none when the name is empty: the Shop) and the title on a gothic plaque.
+## Shared tab title: a pixel icon (none when the name is empty: the Shop, the Archive) and the title on a gothic plaque.
 
 
 static func make(icon_name: String, title: String) -> Control:

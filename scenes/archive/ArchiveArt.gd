@@ -11,7 +11,7 @@ static func portrait_tex(section: String, id: String) -> Texture2D:
 	return load(path) as Texture2D if ResourceLoader.exists(path) else UiKit.icon("skull")
 
 
-## The picture of a section's card: an icon of the kit, or a portrait for the MONSTERS card.
+## The picture of a section's card: one of the owner's pictures (ui/archive/card_*.png), or an icon of the kit.
 static func card_tex(icon: String) -> Texture2D:
 	var path: String = MONSTER % icon
 	return load(path) as Texture2D if ResourceLoader.exists(path) else UiKit.big_icon(icon)
