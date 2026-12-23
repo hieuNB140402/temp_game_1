@@ -33,12 +33,6 @@ static func make(kind: String) -> ChamferBox:
 			_tone(b, 6.0, deep.lightened(0.04), deep, Color("4a453e"), Color("7a7368"), Color("151412"), 3.0)
 			b.inner = Color(0, 0, 0, 0)
 			if kind != "bar_break": b.skin = "bar"
-		"gem_lit":
-			b.shape = "hex"; b.fill_top = Color("f58a2c"); b.fill_bottom = Color("9c3c12"); b.outline = Color("2a0e04")
-			b.glow = Color("ff7a22", 0.5); b.glow_px = 6.0; b.inner = Color("ffd98a", 0.95)
-		"gem_off":
-			b.shape = "hex"; b.fill_top = Color("1f1d1b"); b.fill_bottom = Color("3a3631"); b.outline = Color("0a0908")
-			b.inner = Color(0, 0, 0, 0)
 	return b
 
 
@@ -94,28 +88,6 @@ static func set_count(chip: Control, n: int) -> void:
 	var l: Label = chip.get_node_or_null("N") as Label
 	if l != null:
 		l.text = str(n) if n > 0 else ""
-
-
-## The gold diamond of an AP cost (red when the AP cannot pay it).
-class Diamond extends Control:
-	var dear: bool = false:
-		set(v):
-			dear = v
-			queue_redraw()
-
-	func _init() -> void:
-		custom_minimum_size = Vector2(26.0, 30.0)
-		mouse_filter = Control.MOUSE_FILTER_IGNORE
-		size_flags_vertical = Control.SIZE_SHRINK_CENTER
-
-	func _draw() -> void:
-		var c: Vector2 = size * 0.5
-		var lit: Color = Color("ffd77a") if not dear else Color("e0505a")
-		var deep: Color = Color("c9821f") if not dear else Color("7c1820")
-		draw_colored_polygon(ChamferBox.diamond(c, 12.0, 14.0), Color("1a0e04") if not dear else Color("1a0507"))
-		draw_colored_polygon(ChamferBox.diamond(c, 9.0, 11.0), deep)
-		draw_colored_polygon(PackedVector2Array([c + Vector2(0, -11), c + Vector2(9, 0), c, c + Vector2(-9, 0)]), lit)
-		draw_colored_polygon(ChamferBox.diamond(c + Vector2(-2.0, -3.0), 2.5, 3.0), Color(1, 1, 1, 0.8 if not dear else 0.35))
 
 
 ## The battle screen's top band: a dark stained-iron strip with a bronze rule and a shadow along its bottom edge.

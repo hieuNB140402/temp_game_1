@@ -11,18 +11,20 @@ static var _color: Dictionary = {}            # word -> colour
 static var _number: String = "ffffff"
 
 
-static func bbcode(txt: String) -> String:
+## `icons`: the energy icon after every "AP" (not in a row that already wears it).
+static func bbcode(txt: String, icons: bool = true) -> String:
 	if _re == null: _load()
 	var out: String = ""
 	var at: int = 0
 	for m: RegExMatch in _re.search_all(txt):
 		out += txt.substr(at, m.get_start() - at).replace("[", "[lb]")
 		out += "[b][color=#%s]%s[/color][/b]" % [_color.get(m.get_string("word"), _number), m.get_string()]
+		if icons and m.get_string("word") == "AP": out += EnergyIcon.inline()
 		at = m.get_end()
 	return out + txt.substr(at).replace("[", "[lb]")
 
 
-static func label(txt: String, fs: int) -> RichTextLabel:
+static func label(txt: String, fs: int, icons: bool = true) -> RichTextLabel:
 	var l := RichTextLabel.new()
 	l.bbcode_enabled = true
 	l.fit_content = true
@@ -36,7 +38,7 @@ static func label(txt: String, fs: int) -> RichTextLabel:
 	l.add_theme_font_size_override("bold_font_size", fs + 1)
 	l.add_theme_color_override("default_color", Color("b9b0b4"))
 	l.add_theme_constant_override("line_separation", 2)
-	l.text = bbcode(txt)
+	l.text = bbcode(txt, icons)
 	return l
 
 

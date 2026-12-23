@@ -17,12 +17,17 @@ static func effects(sk: Dictionary) -> Array:
 	var shown: PackedStringArray = SkillLevels.text(Loc.t(str(sk.get("info", ""))), str(sk.get("id", "")), int(sk.get("level", 1))).split(" | ")
 	if shown.size() != src.size(): return out
 	for i: int in range(src.size()):
-		for w: Array in WORDS:
+		for w: Array in ([["AP", "energy"]] if _gives_ap(src[i]) else WORDS):
 			if src[i].contains(str(w[0])):
 				var t: String = (" " + shown[i] + " ").replace("KF", Loc.t("Karma Fire")).replace("NH", Loc.t("Karma Fire")).strip_edges()   # the short form is for the small rows
 				out.append([str(w[1]), t.left(1).to_upper() + t.substr(1)])
 				break
 	return out
+
+
+## A piece that is about AP won on a condition ("+1 AP (+2 if Weak)", "on Break: +1 AP"): the statuses it names are not what it does.
+static func _gives_ap(piece: String) -> bool:
+	return piece.begins_with("on Break: +") and piece.ends_with(" AP") or (piece.begins_with("+") and piece.contains(" AP "))
 
 
 ## The icons for a skill button: at most `most`, each once.

@@ -7,7 +7,7 @@ extends RefCounted
 const HP_H: float = 52.0
 const BREAK_H: float = 12.0
 const STATUS_H: float = 58.0
-const GEM: Vector2 = Vector2(22.0, 40.0)
+const GEM: Vector2 = EnergyIcon.ORB
 
 
 static func apply(hud: Node) -> void:
@@ -100,7 +100,7 @@ static func enemy_title(hud: Node, text: String) -> void:
 		lbl.text = text
 
 
-## "AP n/m" and the crystals, out of the hero's card into the bottom panel (HudLayout places the row).
+## "AP n/m" and the energy icons, out of the hero's card into the bottom panel (HudLayout places the row).
 static func _ap_row(hud: Node) -> void:
 	var ap: Label = hud.get("ap_lbl") as Label
 	var row: HBoxContainer = hud.get("ap_orbs_row") as HBoxContainer
@@ -111,7 +111,7 @@ static func _ap_row(hud: Node) -> void:
 		ap.reparent(row)
 	row.move_child(ap, 0)
 	row.name = "ApRow"
-	row.add_theme_constant_override("separation", 12)
+	row.add_theme_constant_override("separation", 2)   # one point is 34 wide: nine of them end before EXECUTE
 	row.alignment = BoxContainer.ALIGNMENT_BEGIN
 	ap.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	ap.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -150,4 +150,4 @@ static func _bar(bar: ProgressBar, num: Label, h: float, back: String, top: Colo
 
 ## AP crystal styles (lit / empty) for ThemeHelper's orbs.
 static func gem(lit: bool) -> StyleBox:
-	return HudChrome.make("gem_lit" if lit else "gem_off")
+	return EnergyIcon.orb(lit)

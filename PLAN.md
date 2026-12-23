@@ -664,3 +664,7 @@
   - (1) Causes: the judge's clock drifted from the clips with the screen rate; a slip or a double tap locked 600 ms against hits 450 ms apart. The distance did not change the timing, but is now the same on every screen.
   - (2) Causes: the parry recoil ran late and cancelled the walk home; a new node took the place where the last enemy fell as home. Both reproduced first: 48 of 660 checks failed on the old code, 0 on the new.
   - DoD: approved; `test_stand_home` new, `test_defense_rhythm` extended; 48 of 48 test runs and the bot clean in a copy with the same code. Demo in `build/demo/fight_fixes/`. Open: not run on the Pixel 3.
+- [x] **Task 20.19: one energy (AP) icon everywhere, from the owner's picture** DONE 2026-12-23
+  - Owner request: use his blue swirl (`Biểu tượng năng lượng phép thuật xoáy xanh neon.png`) for every icon that stands for energy, from the skill texts to the fight.
+  - `EnergyIcon` (`art_src/ui_energy/make_energy.py`, `assets/sprites/ui/energy/`): the AP row, the cost chips, the hold card, Energy Cost on the skill screen, after every "AP" in a coloured text, and the badge of a skill that gives AP on a condition (Shield Ram wore the Armor Break icon). The orange crystals, the gold diamond and the blue crystal are gone; AP gained sparkles blue.
+  - DoD: approved on before / after captures (`build/demo/energy_icon/`); every test suite and the bot clean in a copy with the same code. Open: not seen on the Pixel 3.

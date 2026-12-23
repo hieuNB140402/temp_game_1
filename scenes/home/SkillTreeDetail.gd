@@ -55,7 +55,7 @@ func show_skill(st: Dictionary) -> void:
 	var main: Array = main_number(st["sk"] as Dictionary, st["mechanic"] as Dictionary)
 	var after: String = "" if (st["next"] as Dictionary).is_empty() else str(main_number(st["next"] as Dictionary, st["mechanic"] as Dictionary)[1])
 	nums.add_child(_number(UiKit.icon_rect(str(main[2]), 60), str(main[0]), str(main[1]), UiTokens.TEXT, after))
-	nums.add_child(_number(ApGem.new(), "Energy Cost", str(int((st["sk"] as Dictionary).get("apCost", 0))), UiTokens.ICE_LIGHT))
+	nums.add_child(_number(EnergyIcon.make("energy"), "Energy Cost", str(int((st["sk"] as Dictionary).get("apCost", 0))), UiTokens.ICE_LIGHT))
 	vb.add_child(_rule())
 	vb.add_child(_status(st))
 
@@ -172,18 +172,6 @@ func _rule() -> Control:
 		c.draw_rect(Rect2(0.0, 3.0, c.size.x, 3.0), SkillTreeArt.STONE[1])
 		for x: float in [0.0, c.size.x - 9.0]: c.draw_rect(Rect2(x, 0.0, 9.0, 9.0), SkillTreeArt.STONE[2]))
 	return c
-
-
-## The blue energy crystal (the AP of the battle screen).
-class ApGem extends Control:
-	func _init() -> void:
-		custom_minimum_size = Vector2(56.0, 60.0)
-		mouse_filter = Control.MOUSE_FILTER_IGNORE
-
-	func _draw() -> void:
-		var tb := TriBatch.new()
-		SkillTreeArt.gem(tb, size * 0.5, 19.0, 24.0, [Color("d8f2ff"), Color("3f8ff0"), Color("173a78")] as Array[Color])
-		tb.flush(get_canvas_item())
 
 
 ## A green ring with a tick in it.

@@ -203,7 +203,7 @@ static func ap_gain(layer: Control, orb: Panel, delay: float) -> void:
 	orb.scale = Vector2(0.35, 0.35)
 	var tw: Tween = orb.create_tween()
 	tw.tween_interval(delay)
-	tw.tween_callback(sparks.bind(layer, orb.global_position + orb.size * 0.5, 6, Color(1.0, 0.88, 0.38)))
+	tw.tween_callback(sparks.bind(layer, orb.global_position + orb.size * 0.5, 6, EnergyIcon.SPARK))
 	tw.tween_property(orb, "scale", Vector2(1.6, 1.6), 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tw.tween_property(orb, "scale", Vector2.ONE, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
@@ -219,7 +219,7 @@ static func ap_changed(layer: Control, orbs: Array[Panel], label: Label, prev: i
 				ap_gain(layer, orbs[i], 0.07 * float(k))
 			else:
 				ap_spend(orbs[i], 0.05 * float(k))
-	pulse(label, Color(1.5, 1.3, 0.7) if cur > prev else Color(0.8, 0.8, 0.9))
+	pulse(label, Color(0.75, 1.25, 1.6) if cur > prev else Color(0.8, 0.8, 0.9))
 
 
 ## An AP orb that has just been spent: a white flash and a shrink.

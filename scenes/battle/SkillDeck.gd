@@ -1,7 +1,7 @@
 class_name SkillDeck
 extends RefCounted
 ## The skill area of the battle screen (the owner's mock-up, 2026-12-21): the basic attack across the width with its ember
-## edge, the other skills two by two (its picture with the icons of its effects, name, a cost chip with the AP diamond), a rule and SKIP TURN at the bottom right.
+## edge, the other skills two by two (its picture with the icons of its effects, name, a cost chip with the energy icon), a rule and SKIP TURN at the bottom right.
 ## Tap casts; holding a skill for HOLD_SEC shows its details instead (the card closes on release and that press casts nothing).
 
 const HOLD_SEC: float = 0.35
@@ -193,7 +193,7 @@ static func _skill_button(sk: Dictionary, cost: int, basic: bool) -> Button:
 	cl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	cl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	cb.add_child(cl)
-	var gem := HudChrome.Diamond.new()
+	var gem := EnergyIcon.make()
 	gem.name = "Gem"
 	cb.add_child(gem)
 	hb.add_child(chip)
@@ -207,10 +207,10 @@ static func _set_cost(btn: Button, sk: Dictionary, cost: int, affordable: bool) 
 	if cl == null:
 		return
 	var gain: bool = cost == 0 and int(sk.get("apGain", 0)) > 0
-	cl.text = SkillInfo.cost_text(sk, cost).trim_suffix(" AP")   # the diamond beside it says AP
+	cl.text = SkillInfo.cost_text(sk, cost).trim_suffix(" AP")   # the icon beside it says AP
 	UiTokens.style(cl, "number", UiTokens.TEXT if gain or affordable else UiTokens.BLOOD_LIGHT)
 	cl.add_theme_font_size_override("font_size", 40)
-	(btn.get_node("Row/Cost/Box/Gem") as HudChrome.Diamond).dear = not affordable and not gain
+	(btn.get_node("Row/Cost/Box/Gem") as EnergyIcon).dear = not affordable and not gain
 
 
 ## The skill's own picture (captured from the fight) in a thin frame, with up to two icons of what it brings in its lower corner.

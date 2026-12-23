@@ -207,7 +207,7 @@ func _initialize() -> void:
 
 	# --- sides: name, bar, status row (no portraits in the 2026-12-21 layout); AP in the bottom panel
 	chk("each side has a status row under its bar", hud.hero_card.get_node_or_null("VBox/StatusRow") != null and hud.enemy_card.get_node_or_null("VBox/StatusRow") != null)
-	chk("AP crystals use the hexagon gem style", hud._ap_orbs.size() > 0 and (hud._ap_orbs[0].get_theme_stylebox("panel") as ChamferBox) != null and (hud._ap_orbs[0].get_theme_stylebox("panel") as ChamferBox).shape == "hex")
+	chk("the AP row is drawn with the energy icon", hud._ap_orbs.size() > 0 and hud._ap_orbs[0].get_theme_stylebox("panel") == EnergyIcon.orb(true) and hud._ap_orbs[-1].get_theme_stylebox("panel") == EnergyIcon.orb(hud._ap_orbs.size() <= fsm.player_ap))
 	chk("the AP row sits at the top of the bottom panel", hud.ap_orbs_row.get_parent() == hud.get_node("BottomPanel") and hud.ap_orbs_row.get_child(0) == hud.ap_lbl)
 	# --- bar and AP motion
 	var hero_fx: HudFx.BarFx = hud._hero_fx

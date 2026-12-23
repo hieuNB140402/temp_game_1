@@ -54,7 +54,7 @@ static var _tex: Dictionary = {}
 
 static func icon(kind: String) -> Texture2D:
 	var k: String = str(SAME_ICON.get(kind, kind))
-	if not _tex.has(k): _tex[k] = load(DIR + k + ".png") as Texture2D
+	if not _tex.has(k): _tex[k] = load(EnergyIcon.DIR + "badge.png" if k == "energy" else DIR + k + ".png") as Texture2D
 	return _tex[k] as Texture2D
 
 

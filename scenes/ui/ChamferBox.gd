@@ -4,7 +4,7 @@ extends StyleBox
 ## The battle HUD's frames from the owner's mock-up (2026-12-21): a box with cut corners, an ink outline, a bevelled iron rim
 ## (lit along the top and left, dark along the bottom and right), a face with a vertical gradient and faint stone grain, an
 ## engraved inner line, and optionally an outer glow (the basic attack's ember edge) or an inner glow along the rim. "panel"
-## adds corner brackets and a notch at the top; shape "hex" is an AP crystal; shape "fill" is the lit part of a bar.
+## adds corner brackets and a notch at the top; shape "fill" is the lit part of a bar.
 
 @export var shape: String = "oct"
 @export var cut: float = 10.0
@@ -41,7 +41,6 @@ func _draw(ci: RID, rect: Rect2) -> void:
 		return
 	match shape:
 		"fill": _draw_fill(ci, r.grow(-inset))
-		"hex": _draw_hex(ci, r)
 		_: _draw_oct(ci, r)
 
 
@@ -127,21 +126,6 @@ func _ornaments(tb: TriBatch, r: Rect2, c: float) -> void:
 	tb.poly(diamond(top, 8.0, 4.5), PackedColorArray([rim_light]))
 
 
-## An AP crystal: a tall hexagon, an ink edge, a darker rim, the body and (lit) a bright core with a soft glow around it.
-func _draw_hex(ci: RID, r: Rect2) -> void:
-	var tb := TriBatch.new()
-	if glow.a > 0.0 and glow_px > 0.0:
-		for i: int in range(4):
-			var g: float = glow_px * (1.0 - float(i) / 4.0)
-			tb.poly(hexa(r.grow(g)), PackedColorArray([Color(glow, glow.a * 0.22)]))
-	tb.poly(hexa(r), PackedColorArray([outline]))
-	tb.poly(hexa(r.grow(-1.5)), PackedColorArray([fill_bottom]))
-	tb.poly(hexa(r.grow(-3.5)), PackedColorArray([fill_top]))
-	if inner.a > 0.0 and r.size.x > 14.0:
-		tb.poly(hexa(r.grow(-6.5)), PackedColorArray([inner]))
-	tb.flush(ci)
-
-
 ## The lit part of a bar: a gradient with a bright top line and a dark bottom line, its ends slightly cut.
 func _draw_fill(ci: RID, r: Rect2) -> void:
 	if r.size.x < 1.0 or r.size.y < 2.0:
@@ -168,13 +152,6 @@ static func oct(r: Rect2, c: float) -> PackedVector2Array:
 	var y1: float = r.end.y
 	return PackedVector2Array([Vector2(x0 + c, y0), Vector2(x1 - c, y0), Vector2(x1, y0 + c), Vector2(x1, y1 - c),
 		Vector2(x1 - c, y1), Vector2(x0 + c, y1), Vector2(x0, y1 - c), Vector2(x0, y0 + c)])
-
-
-static func hexa(r: Rect2) -> PackedVector2Array:
-	var cx: float = r.position.x + r.size.x * 0.5
-	var k: float = r.size.y * 0.24
-	return PackedVector2Array([Vector2(cx, r.position.y), Vector2(r.end.x, r.position.y + k), Vector2(r.end.x, r.end.y - k),
-		Vector2(cx, r.end.y), Vector2(r.position.x, r.end.y - k), Vector2(r.position.x, r.position.y + k)])
 
 
 static func diamond(c: Vector2, w: float, h: float) -> PackedVector2Array:

@@ -95,7 +95,7 @@ func _fill(sk: Dictionary, cost: int, fsm: BattleFSM, desc: String) -> void:
 		row.add_theme_constant_override("separation", 14)
 		vb.add_child(row)
 		row.add_child(_icon(str(e[0]), 48.0))
-		var t: RichTextLabel = SkillText.label(str(e[1]), 28)
+		var t: RichTextLabel = SkillText.label(str(e[1]), 28, str(e[0]) != "energy")
 		t.add_theme_color_override("default_color", UiTokens.TEXT)
 		t.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		row.add_child(t)
@@ -117,10 +117,10 @@ func _numbers(row: HBoxContainer, sk: Dictionary, cost: int, fsm: BattleFSM) -> 
 		row.add_child(_number(str(main[0]), str(main[1]), "", UiTokens.JADE_LIGHT, 1.5, "MainValue"))
 	if int(sk.get("breakDamage", 0)) > 0: row.add_child(_number("Break", str(int(sk["breakDamage"])), "", Color("ffd24a"), 0.8, "BreakValue"))
 	var gain: bool = cost == 0 and int(sk.get("apGain", 0)) > 0
-	row.add_child(_number("AP", ("+%d" % int(sk["apGain"])) if gain else str(cost), "", UiTokens.ICE_LIGHT, 0.6, "ApValue"))
+	row.add_child(_number("AP", ("+%d" % int(sk["apGain"])) if gain else str(cost), "", UiTokens.ICE_LIGHT, 0.7, "ApValue", EnergyIcon.make()))
 
 
-func _number(caption: String, value: String, sub: String, col: Color, stretch: float, id: String) -> Control:
+func _number(caption: String, value: String, sub: String, col: Color, stretch: float, id: String, icon: Control = null) -> Control:
 	var v := VBoxContainer.new()
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	v.size_flags_stretch_ratio = stretch
@@ -132,6 +132,11 @@ func _number(caption: String, value: String, sub: String, col: Color, stretch: f
 	var big: Label = _text(value, 58, col)
 	big.name = id
 	line.add_child(big)
+	if icon != null:   # the big digits stand low in their line
+		var drop := MarginContainer.new()
+		drop.add_theme_constant_override("margin_top", 16)
+		drop.add_child(icon)
+		line.add_child(drop)
 	if not sub.is_empty():
 		var s: Label = _text(sub, 23, UiTokens.TEXT_MUTED)
 		s.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -157,7 +162,7 @@ func _picture(sid: String) -> Control:
 static func _icon(kind: String, px: float) -> TextureRect:
 	var t := TextureRect.new()
 	t.texture = StatusBook.icon(kind)
-	t.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	t.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR if kind == "energy" else CanvasItem.TEXTURE_FILTER_NEAREST
 	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	t.custom_minimum_size = Vector2(px, px)
 	t.size_flags_vertical = Control.SIZE_SHRINK_CENTER

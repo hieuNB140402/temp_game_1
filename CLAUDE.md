@@ -7,7 +7,7 @@ Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
   encryption, safe area). It also says which spec in `docs/ai_specs/` to read for each feature.
 - `.claude/rules/scene-files.md`: before hand-editing `.tscn`, `.tres`, `.uid`, `project.godot` or `export_presets.cfg`.
-- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.18).
+- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.19).
 - `docs/TODO.md`: what is still open, in Vietnamese.
 
 ## Working with the owner
@@ -204,6 +204,8 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
 
 **Fight fixes (PLAN Task 20.18, 2026-12-23):** hits are judged on the clips' clock at any screen rate, one slip costs one hit (a second press while recovering costs the full 600 ms), and the enemy always walks home (spec 01).
   Anything that moves the enemy starts from and returns to `_home_pos`, never from his current `position`.
+
+**The energy icon (PLAN Task 20.19, 2026-12-23):** AP is always shown with `EnergyIcon` (the owner's blue swirl, `assets/sprites/ui/energy/`, spec 04); `SkillText` puts it after every "AP" by itself. Draw no other symbol for AP.
 
 **Open, in the owner's order:**
 1. **Pixel 3:** the bot ran clean there on 2026-12-22 at 60 fps; the 30 fps setting and a Samurai fight are not measured yet.

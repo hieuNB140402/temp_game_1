@@ -85,6 +85,7 @@ func _estimates() -> void:
 				root.get_node("EventBus").disconnect("player_action_impact", hear)
 				chk("%s (%s): the card says %d, the hit does %d" % [sid, "dressed" if dressed else "bare", int(est.get("total", 0)), told[0]], int(est.get("total", 0)) == maxi(0, told[0]))
 				chk("%s: art and small art" % sid, SkillTreeArt.picture(sid, false) != null and SkillTreeArt.picture(sid, true) != null)
+				if sid == "sk_aldric_ram": chk("Shield Ram's AP wears the energy icon", SkillFacts.badges(sk) == (["energy"] as Array[String]))
 				for e: Array in SkillFacts.effects(sk): chk("%s: icon %s" % [sid, e[0]], StatusBook.icon(str(e[0])) != null)
 				if sid != str(data["basicAttackId"]): chk("%s: at least one effect or a hit count" % sid, not SkillFacts.effects(sk).is_empty() or not est.is_empty())
 
