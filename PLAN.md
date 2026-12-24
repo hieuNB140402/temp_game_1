@@ -819,7 +819,7 @@
 
 - [x] **Task 20.46: Home without a bottom bar, BACK on every screen, Home icons in iron and embers** DONE 2026-12-24
   - Owner request: "Các tab như shop, hero, chế độ, thư khố sẽ chuyển hết lên màn hình home (bỏ bottom navigation), không cho đổi nhân vật tại home", then "thêm nút back để quay lại" and icons "theo đúng phong cách dark fantasy". Five demo rounds (`build/demo/home_no_nav/`).
-  - Home: DAILY and QUESTS in the top corners; under the hero one 900 px block with common edges: the AFK chest, the name and SKILLS, then SHOP / HERO / MODES / ARCHIVE in a row, the stage banner with CURSED, PLAY the lowest. No arrows and no tap on the hero: he is changed on the HERO screen only. `HomeBottomNav` is deleted.
+  - Home: DAILY and QUESTS in the top corners; under the hero one 900 px block with common edges: the AFK chest, the name and SKILLS, then SHOP / HERO / MODES / ARCHIVE in a row, the stage banner with CURSED, PLAY the lowest. No arrows and no tap on the hero: he is changed on the HERO screen only. `HomeBottomNav` is deleted. The same day the owner had the hero and his dais made 20% smaller (`HERO_SIZE`).
   - On the four screens BACK stands at the left end of the top bar (the settings gear shows on Home only); Back on the phone does the same, and leaves the game only from Home.
   - Icons (`make_icons.py`): the four screens are `forged` (iron and embers, palette C of three), DAILY, QUESTS, SKILLS and the chest `graded` (less neon); Gold, Gems and the "+" keep their colours.
   - DoD: all suites (`test_stand_home` not run, nothing of the enemies changed), layout 612 states in both languages, the data checks and a bot run clean on the final code; `test_home` checks the row, the common edges, BACK and the Back key. Not seen on a phone.

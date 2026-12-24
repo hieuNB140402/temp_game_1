@@ -19,6 +19,7 @@ const TABS: Dictionary = {"SHOP": "nav_shop", "HERO": "nav_hero", "MODES": "nav_
 const WIDE: float = 900.0         # the common width of everything under the hero
 const END: float = 146.0          # AFK and SKILLS, on the two ends of the name plate
 const PLATE: Vector2 = Vector2(WIDE - END * 2.0 + 8.0, 136.0)
+const HERO_SIZE: float = 0.8   # the hero and his dais against the room there is (owner, 2026-12-24: smaller)
 const TAB_H: float = 172.0
 const TAB_GAP: float = 12.0
 const BANNER: Vector2 = Vector2(WIDE, 124.0)
@@ -235,8 +236,8 @@ func _relayout() -> void:
 	var banner_top: float = play_top - 10.0 - CursedButton.SHOWN - BANNER.y
 	var tabs_top: float = banner_top - 16.0 - TAB_H
 	var plate_top: float = tabs_top - 14.0 - PLATE.y
-	var feet_y: float = clampf(plate_top - 122.0, 380.0, h * 0.64)   # the dais stands just over the plate; on a very tall screen it stops rising at 64 %
-	var hs: float = clampf((feet_y - 130.0) / 330.0, 0.85, 1.75)
+	var hs: float = clampf((plate_top - 252.0) / 330.0, 0.85, 1.75) * HERO_SIZE
+	var feet_y: float = clampf(plate_top - 84.0 * hs, 380.0, h * 0.64)   # the dais stands just over the plate; on a very tall screen it stops rising at 64 %
 	_hero_anchor.position = Vector2(cx, feet_y - 4.0)
 	_hero_anchor.scale = Vector2(hs, hs)
 	_place_scenery(Vector2(cx, feet_y + 6.0), hs)
