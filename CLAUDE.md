@@ -7,7 +7,7 @@ Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
   encryption, safe area). It also says which spec in `docs/ai_specs/` to read for each feature.
 - `.claude/rules/scene-files.md`: before hand-editing `.tscn`, `.tres`, `.uid`, `project.godot` or `export_presets.cfg`.
-- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.66).
+- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.67).
 - `docs/TODO.md`: what is still open, in Vietnamese.
 
 ## Working with the owner
@@ -63,7 +63,7 @@ Read before coding:
 
 | What | How |
 |---|---|
-| Tests (51 suites) | `$G --headless --path . -s tests/<suite>.gd`: `test_karma`, `fuzz_karma`, `test_economy`, `test_shop`, `test_mode_pay`, `test_battle_hud`, `test_relics`, `test_bounty`, `test_trial`, `test_abyss`, `test_mechanics`, `test_treasure`, `test_bossrush`, `test_survival`, `test_cursed`, `test_audio`, `test_music`, `test_run`, `test_passives`, `test_enemy_audio`, `test_run_rules`, `test_home`, `test_hero`, `test_redesign`, `test_balance`, `test_skill_levels`, `test_skill_screen`, `test_defense_rhythm`, `test_stand_home` (`--fixed-fps 60`; split it with `STAND=<enemy id,...>`), `test_fight_space` (`--fixed-fps 60`; `SPACE=<enemy id,...>`, `HERO=<hero id>`), `test_scroll`, `test_levels`, `test_battle_read`, `test_layout` (after any UI change), and one per enemy or hero (`test_archive`, `test_archive_more` (`--fixed-fps 60`; `DRILL=<enemy id,...>` splits it), `test_aldric`, `test_althea`, `test_valeria`, `test_gargoyle`, `test_kobold`, `test_spearman`, `test_vaelor`, `test_frenzy`, `test_grave`, `test_nightfall`, `test_souleye`, `test_skullbeak`, `test_warlock`) |
+| Tests (55 suites) | `$G --headless --path . -s tests/<suite>.gd`: `test_karma`, `fuzz_karma`, `test_economy`, `test_daily`, `test_shop`, `test_mode_pay`, `test_battle_hud`, `test_relics`, `test_bounty`, `test_trial`, `test_abyss`, `test_mechanics`, `test_treasure`, `test_bossrush`, `test_survival`, `test_cursed`, `test_audio`, `test_music`, `test_run`, `test_passives`, `test_enemy_audio`, `test_run_rules`, `test_home`, `test_hero`, `test_redesign`, `test_balance`, `test_skill_levels`, `test_skill_screen`, `test_defense_rhythm`, `test_stand_home` (`--fixed-fps 60`; split it with `STAND=<enemy id,...>`), `test_fight_space` (`--fixed-fps 60`; `SPACE=<enemy id,...>`, `HERO=<hero id>`), `test_scroll`, `test_levels`, `test_battle_read`, `test_sky`, `test_backdrop`, `test_layout` (after any UI change), and one per enemy or hero (`test_archive`, `test_archive_more` (`--fixed-fps 60`; `DRILL=<enemy id,...>` splits it), `test_aldric`, `test_althea`, `test_valeria`, `test_gargoyle`, `test_kobold`, `test_spearman`, `test_vaelor`, `test_frenzy`, `test_grave`, `test_nightfall`, `test_souleye`, `test_skullbeak`, `test_warlock`, `test_cantor`, `test_eclipsed`) |
 | Data | `python3 .agents/skills/content-balancing/scripts/validate_data.py` (must say "PASSED with 0 errors"); `python3 tests/test_wire_cues.py` |
 | 300-line rule | `find scenes autoload -name "*.gd" \| xargs wc -l \| sort -n \| tail` |
 | Bot | `$G --headless --fixed-fps 60 --path . -s tests/autoplay/autoplay.gd -- <seed> <game seconds>`. Read "errors", "violations", "orphan nodes". On the phone: `tools/android/autoplay.sh` |
@@ -185,7 +185,7 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
 
 **The battle rework (PLAN Tasks 20.10 and 20.11, 2026-12-23):** a missed PARRY / DODGE costs 600 ms of recovery that another press restarts, and the "YOUR TURN" plate runs 1 s before the skills show. No status words float any more:
   a new buff or debuff needs a row in `StatusBook` (kind, name, text) and a 64 x 64 icon in `art_src/ui_icons/source64/` (`make_small.py`; mipmaps on in its `.import`); a new enemy attack needs a `name`; a new skill's `info` pieces take their icons from `SkillFacts.WORDS`; a new damage modifier must also go into `SkillFacts.estimate` (`test_battle_read` compares it with the real hit).
-  Parry is gold and dodge is red everywhere. Batch 3 (6 backgrounds) waits for the owner's images (`art_src/asset_prompt/BACKGROUND_PROMPT.md`).
+  Parry is gold and dodge is red everywhere. Backgrounds (Task 20.63, 2026-12-24): the owner's pictures for chapters 2 to 5, chosen by `BattleBackdrop` (stage `background`, or the mode); a new one goes through `art_src/backgrounds/make_bg.py` and needs its lamps in `LAMPS`. Chapter 1 and the boss fights have none of their own yet.
 
 **The Skullbeak (PLAN Task 20.12, 2026-12-23):** a normal B enemy, a giant skull-headed crow (`art_src/enemy_skullbeak/`, read its `design_turns.md` for the build commands), cut into 18 parts from the owner's one flat picture on the 128 grid; Feather Fan and Skyfall Dive, all parryable.
   Placed 2026-12-23: every normal node and the modes' NORMAL pools draw one of the four B enemies; its stats 250 / 36 / 10 / Break 130 come from a sim and are approved (spec 11 section 4). Motion, effects and sounds redone on 2026-12-24 (Task 20.56): both attacks are baked wing beats (`skullbeak_bake.py`: straight wrist on the way down, folded on the way up),
@@ -214,6 +214,7 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
 
 **Icon buttons (PLAN Task 20.25, 2026-12-23):** an icon over a word is a `HomeIconButton`: the icon in the middle, a small caption (17 to 20 px) on the bottom edge.
   The other interface cells, the 41 statuses, pause, chevron, dot and the app icon are the owner's 70 pictures (Task 20.33): `make_small.py`, run last; its `LIFT` brightens the ones that sink into the stone.
+  A pixel picture at a size that is not a whole multiple of its own goes through `UiKit.crisp(rect)` (Task 20.62), never the plain nearest filter: that drops lines of pixels. The capture scripts print such places as SCALE.
   A Relic's icon is its own picture, `UiKit.icon("rl_<id>")` (Task 20.38: `make_relics.py`); a new Relic needs one. An amount of a resource is a `CostChip` (icon and number in a frame), not words.
 
 **Home without a bottom bar (PLAN Task 20.46, 2026-12-24):** SHOP, HERO, MODES and ARCHIVE open from a row of buttons on Home (`HomeStageView.tabs`); each of those screens has BACK beside its title (`TabHeader.with_back`, Task 20.53), and the settings only on Home. The hero is changed on the HERO screen only.
@@ -232,13 +233,20 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
   New effects use the hero's pixel (4.96 pt), 3 or 4 flat tones, no translucent copies. After changing a clip: run that enemy's `fx/trail.py` again and retime its cues (`tools/audio/<enemy>_cues.json` and `data/audio.json`). After drawing a Veyrath sheet: `fx/pack.py` (spec 04, "Enemy attack clips and effects").
 
 **The Lantern Warlock (PLAN Task 20.22, 2026-12-23):** a normal B enemy who stays put and summons demons (`art_src/enemy_warlock/`, read its `design_turns.md`), cut from the owner's one 64x64 picture; Demon Grasp, Imp Rush, Hellgate.
-  Every normal node and the modes' NORMAL pools now draw one of **five** B enemies. The owner's taste for summoned creatures: gaunt, faceted, layered plates and torn hide, sharp nails; never round, smooth or like joined tubes (`fx/sculpt.py`).
+  Every normal node of chapters 1 to 3 draws one of **six** B enemies. The owner's taste for summoned creatures: gaunt, faceted, layered plates and torn hide, sharp nails; never round, smooth or like joined tubes (`fx/sculpt.py`).
+
+**The Eclipsed Knight (PLAN Task 20.58, 2026-12-24):** a normal B enemy (`art_src/enemy_eclipsed/`, read its `design_turns.md`), the man on Aldric's left with a dead sun for a head, from the owner's four 128 grid pictures; Vanguard Cuts, Lightswallow Claw, Eclipse Fall. He leads chapter 5 (its first normal fights have no `enemyPool`, only him) and is one of **seven** in the modes' NORMAL pools; chapters 1 to 3 keep the five.
+  The owner's taste: he leaps in rather than runs; knees on the stone when kneeling; and a new enemy's blows must not sound like the others' (no shared `blade` / `edge` of `beast_kit.py`).
+
+**The Eclipse Cantor (PLAN Task 20.59, 2026-12-24):** a normal B caster, once a fellow of Althea (`art_src/enemy_cantor/`, read its `design_turns.md`), cut from the owner's two 64x64 pictures; Broken Verse, Fallen Moon, Total Eclipse. He stands upright even when stunned or dying ("không chịu khuất phục"), never kneels.
+  He is one of **six** B enemies in every normal node of chapters 1 to 3 and of **seven** in the modes' NORMAL pools, and he leads chapter 4 (its first normal fights have no `enemyPool`, only him). His night is the Hollow Eclipse (Nguyệt Thực Đen), not the Black Eclipse.
 
 **The ARCHIVE tab, THƯ KHỐ (PLAN Task 20.27, 2026-12-23):** it replaced TALENTS: eight tiles with a still poster each, like MODES (Task 20.54; `art_src/ui_modes/archive_posters.py`), all built (milestones that pay once and open story parts, `ArchiveBook`, spec 03 "The ARCHIVE"; Task 20.29: achievements and records counted by `BattleTally`, practice run by `PracticeCoach`; Task 20.30: a chronicle passage per stage, an origin per Relic, `docs/story/chronicle.md`).
   A new enemy or hero needs its row, story and portrait there, a new status its entry in the dictionary (`archive.json` `lexicon`), a new stage its chronicle passage and a new Relic its origin. Every new story follows `docs/story/canon.md`: dark, no harmed children, the voice of `docs/story/monsters.md`.
 
 **Valeria Veyr (PLAN Task 20.26, 2026-12-23), the second rank S hero, 3,600 Gems:** mechanic `crimson` (`CrimsonCombat`, spec 01: Crimson Marks that never fade, the Corrupted form at 50% HP or by Ashen Awakening), 13 skills, two sets of pictures on one rig (`RigForm`).
   Read `art_src/hero_valeria/design_turns.md` first; everything is rebuilt with `<venv python> -I art_src/hero_valeria/build.py <work dir> <project> [rig|fx]`. The 80 x 80 pictures are kept cell by cell at the Samurai's height, so her pixel is 14% finer. Left and right are the character's own.
+  The Corrupted form (Task 20.65): HP held at 50% or less, healing over it becomes damage; its effects are recoloured by `karma_fx.json` `tones`, the change is `fx/abyss.py`, and `AbyssAura` is the dark that rises behind her.
   Sounds: every cut is the owner's recording `vv_slash`; the effects (`tools/audio/synth_valeria.py`) must be deep, bursting and dry: no ringing metal, no chimes, no echo.
 
 **Althea's sounds (PLAN Task 20.36, 2026-12-24):** 17 CC0 recordings from Freesound mixed into sounds of her own by `tools/audio/synth_althea.py` (spec 04). A spell's burst is drawn in, opens in some 10 ms, growls deep and dies away: never a
@@ -268,9 +276,16 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
   figures carved in faceted blocks in the hero's 3/4 view (`oni3d.py`), never tubes, the weight thrown forward in a blow. The sheathing of every clip is made by `noto()` in `build_rig64.py` (table `NOTO`: the click of each clip; the `hs_sheathe` cue goes 170 ms before it). A clip must end with every joint near 0 degrees, or the arm spins while the game blends to idle.
   A sheet that no effect layer names must be written in the skill's own data (`warm` for those the code plays), or it is not loaded with the battle.
 
+**Chapters 4 and 5 (PLAN Task 20.57, 2026-12-24):** the lunar and the solar eclipse, 5 stages each (30 in all), after 3-5; each has a rule of its own (`SkyRule`, `SkyHud`, spec 06: the moon's phases, the black flames) and a stage `background`.
+  Vaelor (4-5) and Malvok (5-5) hold the place of the bosses Ysmera and Morvane, the Eclipse Cantor leads chapter 4 (and also meets the hero in chapters 1 to 3), the Eclipsed Knight chapter 5 (Task 20.58). After any of them comes in, solve the numbers again (`tools/sim/ch45_ramp.py`, spec 11 section 7b).
+  A new chapter needs nothing for old saves: `SaveMigration.open_next_stage` opens the stage after the last cleared one.
+
+**The daily login (PLAN Task 20.67, 2026-12-24):** a 28-day calendar (`RetentionSystem`, `DailyLoginPopup`), gifts for total days, a pick-one gift on day 28 and five daily tasks (`DailyTasks`, the TODAY page of QUESTS; spec 02). No streaks: a missed day is never lost.
+  The owner's goal: a player of 30 minutes a day who watches every ad earns about 2,500 Gems in the first 5 days; check it with `tools/sim/gems_first_days.py 30 20` after any change to Gems. A new daily task needs a row in `economy.json` `dailyTasks.pool`, its Vietnamese title and a `DailyTasks.note`.
+
 **Open, in the owner's order:**
 1. **Pixel 3:** the bot ran clean there on 2026-12-22 at 60 fps; the 30 fps setting and a Samurai fight are not measured yet.
-2. **Real sounds:** Diêm La Trảm (Yama's Slash) has the owner's own sound since 2026-12-22, and Valeria, Althea, Aldric and the eight enemies have theirs. The Samurai's others are code-synth placeholders,
+2. **Real sounds:** Diêm La Trảm (Yama's Slash) has the owner's own sound since 2026-12-22, and Valeria, Althea, Aldric and the nine enemies have theirs. The Samurai's others are code-synth placeholders,
    swapped in with `tools/audio/wire_cues.py` when the owner sends real files.
 3. **Aldric:** his unlock price, and a balance sim of his numbers (all temporary).
 4. **The other enemies,** 2 bosses among them: they wait for the owner's assets.

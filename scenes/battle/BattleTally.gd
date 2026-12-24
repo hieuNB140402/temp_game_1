@@ -52,5 +52,6 @@ func finish(won: bool, role: String) -> void:
 	elif int(_adds.get("hits", 0)) == 0:
 		_add("flawless")
 		if role in ["ELITE", "BOSS"]: _add("flawlessElite")
+	DailyTasks.note_fight(won, role, _adds)
 	ArchiveBook.note_stats(_adds, _bests)
 	_adds = {}; _bests = {}

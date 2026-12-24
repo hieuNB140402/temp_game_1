@@ -67,7 +67,7 @@ func _begin() -> void:
 	_dark = true
 	_sky(_tint, 0.45)
 	_end_sun(false)
-	get_tree().create_timer(0.3).timeout.connect(_raise_sun.bind(_serial))
+	if bool(atk.get("skySun", true)): get_tree().create_timer(0.3).timeout.connect(_raise_sun.bind(_serial))   # false: the Eclipsed Knight wears his own
 	var hold: float = float(fsm.moves.hold_ms(fsm)) / 1000.0
 	var spd: float = maxf(0.1, float(atk.get("speed", 1.0)))
 	var hits: Array = atk.get("hits", []) as Array

@@ -1,21 +1,20 @@
 class_name BattleAtmosphere
 extends Node2D
-## Pixel-crisp dark fantasy atmosphere for the 55% gothic bridge arena:
-## flickering amber braziers, rising embers, and drifting moonlit mist.
+## Moonlit mist drifting across the arena, thinning out to nothing at its edges.
+## On the backgrounds of chapters 2 to 5 (BattleBackdrop) the lamps painted in the picture glow and flicker instead, with sparks of their colour.
 
 const Responsive = preload("res://scenes/ui/ResponsiveLayout.gd")
 
-var _flames: Array[Dictionary] = []
 var _mist_bands: Array[Dictionary] = []
-var _braziers: Array[Node2D] = []
 var _arena_width: float = 1080.0
 var _time_acc: float = 0.0
+var _lamps: Array[Sprite2D] = []
+static var _glow: ImageTexture
 
 
 func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_build_mist_layers()
-	_build_braziers()
 	update_layout()
 	if get_viewport() != null:
 		get_viewport().size_changed.connect(update_layout)
@@ -26,25 +25,54 @@ func update_layout() -> void:
 	var m: Dictionary = Responsive.compute_arena_metrics(vp, 0.0)
 	_arena_width = vp.x
 	var arena_bottom_y: float = float(m["arena_bottom_y"])
-	if _braziers.size() >= 2:
-		_braziers[0].position = Vector2(float(m["brazier_left_x"]), float(m["brazier_y"]))
-		_braziers[1].position = Vector2(float(m["brazier_right_x"]), float(m["brazier_y"]))
 	for band: Dictionary in _mist_bands:
 		var node: Polygon2D = band["node"] as Polygon2D
 		node.position.y = arena_bottom_y * float(band["y_ratio"])
 
 
+## The lamps of the picture behind the fight: a glow on each and no mist bands (the pictures have their own). None (the bridge): the mist drifts.
+func set_lamps(points: Array, col: Color) -> void:
+	for l: Sprite2D in _lamps: l.queue_free()
+	_lamps.clear()
+	for b: Dictionary in _mist_bands: (b["node"] as Node2D).visible = points.is_empty()
+	for p: Variant in points:
+		var s := Sprite2D.new()
+		s.texture = _glow_tex(); s.scale = Vector2(8.0, 8.0); s.position = p as Vector2; s.modulate = Color(col, 0.4)
+		var mat := CanvasItemMaterial.new()
+		mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+		s.material = mat
+		add_child(s); _lamps.append(s)
+		s.add_child(_sparks(col))
+
+
+func _sparks(col: Color) -> CPUParticles2D:
+	var e := CPUParticles2D.new()
+	e.amount = 5; e.lifetime = 2.6; e.preprocess = 2.0; e.scale_amount_min = 0.5; e.scale_amount_max = 0.6
+	e.emission_shape = CPUParticles2D.EMISSION_SHAPE_SPHERE; e.emission_sphere_radius = 2.0
+	e.direction = Vector2.UP; e.spread = 35.0; e.gravity = Vector2(0.0, -1.0); e.initial_velocity_min = 2.0; e.initial_velocity_max = 6.0
+	var g := Gradient.new()
+	g.set_color(0, Color(col.lightened(0.4), 1.0)); g.set_color(1, Color(col, 0.0))
+	e.color_ramp = g
+	return e
+
+
+## A round glow in four flat steps, one texel a pixel of the picture's size.
+static func _glow_tex() -> ImageTexture:
+	if _glow != null: return _glow
+	var img: Image = Image.create(25, 25, false, Image.FORMAT_RGBA8)
+	for y: int in range(25):
+		for x: int in range(25):
+			var d: float = Vector2(x - 12, y - 12).length() / 12.5
+			img.set_pixel(x, y, Color(1.0, 1.0, 1.0, maxf(0.0, ceilf((1.0 - d) * 4.0) / 4.0) * 0.55 if d < 1.0 else 0.0))
+	_glow = ImageTexture.create_from_image(img)
+	return _glow
+
+
 func _process(delta: float) -> void:
 	_time_acc += delta
-	for entry: Dictionary in _flames:
-		var phase: float = float(entry["phase"])
-		var outer: Polygon2D = entry["outer"] as Polygon2D
-		var core: Polygon2D = entry["core"] as Polygon2D
-		var halo: Polygon2D = entry["halo"] as Polygon2D
-		var flicker: float = 0.88 + 0.14 * sin(_time_acc * 11.5 + phase) + 0.08 * cos(_time_acc * 19.0 + phase * 1.7)
-		outer.scale = Vector2(1.0 + (flicker - 1.0) * 0.45, flicker)
-		core.scale = Vector2(1.0, 0.85 + 0.25 * sin(_time_acc * 15.0 + phase))
-		halo.modulate.a = clampf(0.14 + 0.07 * sin(_time_acc * 9.5 + phase), 0.08, 0.24)
+	for i: int in range(_lamps.size()):
+		var f: float = 0.5 + 0.22 * sin(_time_acc * 7.3 + float(i) * 2.4) + 0.16 * sin(_time_acc * 17.1 + float(i) * 1.3)
+		_lamps[i].modulate.a = 0.34 + 0.2 * roundf(f * 4.0) / 4.0   # in steps, like the picture's flat tones
 	for band: Dictionary in _mist_bands:
 		var node: Polygon2D = band["node"] as Polygon2D
 		var speed: float = float(band["speed"])
@@ -64,92 +92,12 @@ func _build_mist_layers() -> void:
 		var w: float = float(cfg["w"])
 		var h: float = float(cfg["h"])
 		var mist := Polygon2D.new()
-		mist.polygon = PackedVector2Array([
-			Vector2(-w * 0.5, 0.0),
-			Vector2(-w * 0.35, -h),
-			Vector2(w * 0.35, -h),
-			Vector2(w * 0.5, 0.0),
-		])
+		var col := Color(0.68, 0.78, 0.86, float(cfg["alpha"]))
+		var clear := Color(col, 0.0)
+		mist.polygon = PackedVector2Array([Vector2(-w * 0.5, 0.0), Vector2(-w * 0.3, -h), Vector2(0.0, -h * 1.3), Vector2(w * 0.3, -h), Vector2(w * 0.5, 0.0), Vector2(w * 0.3, h), Vector2(0.0, h * 1.3), Vector2(-w * 0.3, h), Vector2.ZERO])
+		mist.polygons = [PackedInt32Array([8, 0, 1]), PackedInt32Array([8, 1, 2]), PackedInt32Array([8, 2, 3]), PackedInt32Array([8, 3, 4]), PackedInt32Array([8, 4, 5]), PackedInt32Array([8, 5, 6]), PackedInt32Array([8, 6, 7]), PackedInt32Array([8, 7, 0])]
+		mist.internal_vertex_count = 1
+		mist.vertex_colors = PackedColorArray([clear, clear, clear, clear, clear, clear, clear, clear, col])   # it thins out to nothing at its edge
 		mist.position = Vector2(float(cfg["x"]), 860.0)
-		mist.color = Color(0.68, 0.78, 0.86, float(cfg["alpha"]))
 		add_child(mist)
 		_mist_bands.append({"node": mist, "speed": float(cfg["speed"]), "span": w, "y_ratio": float(cfg["y_ratio"])})
-
-
-func _build_braziers() -> void:
-	var pixel_tex: ImageTexture = _make_pixel_tex(6, 6)
-	for i: int in range(2):
-		var root := Node2D.new()
-		add_child(root)
-		_braziers.append(root)
-
-		var bowl := Polygon2D.new()
-		bowl.color = Color(0.14, 0.13, 0.17, 1.0)
-		bowl.polygon = PackedVector2Array([-22, -16, 22, -16, 16, 0, -16, 0])
-		root.add_child(bowl)
-
-		var rim := Polygon2D.new()
-		rim.color = Color(0.32, 0.26, 0.22, 1.0)
-		rim.polygon = PackedVector2Array([-24, -20, 24, -20, 24, -14, -24, -14])
-		root.add_child(rim)
-
-		var halo := Polygon2D.new()
-		halo.color = Color(1.0, 0.62, 0.18, 1.0)
-		halo.modulate.a = 0.16
-		halo.position = Vector2(0, -34)
-		halo.polygon = _make_octagon(68.0)
-		var add_mat := CanvasItemMaterial.new()
-		add_mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
-		halo.material = add_mat
-		root.add_child(halo)
-
-		var outer := Polygon2D.new()
-		outer.position = Vector2(0, -18)
-		outer.color = Color(0.98, 0.45, 0.12, 0.92)
-		outer.polygon = PackedVector2Array([-14, 0, -10, -22, 0, -40, 10, -22, 14, 0])
-		root.add_child(outer)
-
-		var core := Polygon2D.new()
-		core.position = Vector2(0, -18)
-		core.color = Color(1.0, 0.88, 0.46, 0.96)
-		core.polygon = PackedVector2Array([-7, 0, -5, -14, 0, -26, 5, -14, 7, 0])
-		root.add_child(core)
-
-		var embers := GPUParticles2D.new()
-		embers.position = Vector2(0, -28)
-		embers.amount = 10
-		embers.lifetime = 1.25
-		embers.texture = pixel_tex
-		embers.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		var pm := ParticleProcessMaterial.new()
-		pm.direction = Vector3(0, -1, 0)
-		pm.spread = 22.0
-		pm.initial_velocity_min = 24.0
-		pm.initial_velocity_max = 52.0
-		pm.gravity = Vector3(0, -12.0, 0)
-		pm.scale_min = 0.8
-		pm.scale_max = 1.4
-		var grad := Gradient.new()
-		grad.set_color(0, Color(1.0, 0.86, 0.40, 0.95))
-		grad.set_color(1, Color(0.95, 0.35, 0.10, 0.0))
-		var grad_tex := GradientTexture1D.new()
-		grad_tex.gradient = grad
-		pm.color_ramp = grad_tex
-		embers.process_material = pm
-		root.add_child(embers)
-
-		_flames.append({"outer": outer, "core": core, "halo": halo, "phase": float(i) * 2.1})
-
-
-func _make_octagon(radius: float) -> PackedVector2Array:
-	var pts := PackedVector2Array()
-	for i: int in range(8):
-		var a: float = float(i) * TAU / 8.0
-		pts.append(Vector2(cos(a) * radius, sin(a) * radius))
-	return pts
-
-
-func _make_pixel_tex(w: int, h: int) -> ImageTexture:
-	var img: Image = Image.create(w, h, false, Image.FORMAT_RGBA8)
-	img.fill(Color.WHITE)
-	return ImageTexture.create_from_image(img)

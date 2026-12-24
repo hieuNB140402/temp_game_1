@@ -5,7 +5,7 @@ extends RefCounted
 
 const RULE := Color("ff9c7a")
 const AIM := Color("ffd95e")
-const MUTATOR_ICONS: Dictionary = {"POISON_MIASMA": "drop", "BLIND_FOG": "fog", "INFERNAL_GROUND": "bolt", "BLOOD_SACRIFICE": "heart", "FROZEN_SOUL": "gem", "VOID_CURSE": "fog"}
+const MUTATOR_ICONS: Dictionary = {"POISON_MIASMA": "drop", "BLIND_FOG": "fog", "INFERNAL_GROUND": "bolt", "BLOOD_SACRIFICE": "heart", "FROZEN_SOUL": "gem", "VOID_CURSE": "fog", "HOLLOW_MOON": "st_moon_dark", "BLACK_FLAME": "st_black_fire"}
 const TITLES: Dictionary = {"ABYSS": "ENDLESS ABYSS", "TRIAL": "TRIAL TOWER", "TREASURE": "TREASURE HUNT", "BOUNTY": "BOUNTY HUNT", "SURVIVAL": "SURVIVAL ARENA"}
 const AIMS: Dictionary = {
 	"ABYSS": "Go down as far as you can. Every 5 floors your loot is banked; a fall loses only what came after.",

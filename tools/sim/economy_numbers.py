@@ -43,7 +43,7 @@ table_image(os.path.join(OUT, 'econ_4_numbers_a.png'), 'Bảng số 1/2: chiến
             [(a, b, c, (d, NEW), e) for a, b, c, d, e in rows1], [150, 430, 330, 330, 560], 40, 17)
 
 ol = br['drops']; nl = nr['drops']
-days = ne['dailyLogin']['days']
+days = ne['dailyLogin']['days'][:7]   # the first week; the calendar has four (spec 12)
 def lab(c, a): return {'gold': '%s vàng', 'upgradeStones': '%s Stones', 'gems': '%s Gems', 'standardKeys': '%s chìa thường', 'goldenKeys': '%s chìa đặc biệt'}[c] % f(a)
 rows2 = [
  ('CÂY KỸ NĂNG', 'Tổng Hell Ember cả hai cây', f(tot(bt, 'hellEmber')), f(tot(nt, 'hellEmber')), 'mỗi nút 15 đến 150 Ember'),

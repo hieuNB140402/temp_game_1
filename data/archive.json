@@ -236,6 +236,42 @@
    ]
   },
   {
+   "id": "enemy_eclipsed_knight",
+   "show": 0.95,
+   "parts": [
+    {
+     "title": "The Man on the Left",
+     "text": "A shield is worn on the left arm, so every man in the line covers the one on his left. He stood on the left of Aldric for eleven years, and never once had to look whether the shield was there. On the night of the Black Eclipse it was there. The black lightning came down, and he was the only man in the line it did not touch."
+    },
+    {
+     "title": "Under the Others",
+     "text": "He woke beneath the ones who had not been covered. His armor was crushed shut, and he scratched at it from the inside until a plate gave way. Nobody was left standing. Someone had walked along the line and closed the eyes of the dead, one after another. His had been closed too. He called for his captain. Nothing looked back at him but a dead sun, so he looked at that."
+    },
+    {
+     "title": "Holding the Line",
+     "text": "He looked for too long. It came down through the slit of the helmet and stayed where his face had been. His left arm, with nobody beyond it to cover, grew into something else. He still steps forward first, the way he was taught, and waits for the order to fall back. Nobody gave it. When he stops to rest he leaves a gap at his right side, just wide enough for one man and a shield."
+    }
+   ]
+  },
+  {
+   "id": "enemy_eclipse_cantor",
+   "show": 1.0,
+   "parts": [
+    {
+     "title": "The One Who Read Aloud",
+     "text": "In the Sanctum of the Waning Moon a verse needed two people. Althea wrote it, and he read it aloud, because ink does nothing by itself. She never praised him. She only left a short space at the end of the last line, and in that space she would speak the closing word with him. He came to live for that one word."
+    },
+    {
+     "title": "One Stroke",
+     "text": "On the night of the Hollow Eclipse the walls were burning, and those who had sworn to keep the light were killing one another. Somebody had to finish the verse that held the moon in its place. She was not beside him. He read it alone, too fast, by the light of people on fire, and he read one stroke wrong. The moon came down to the one who had called it. It sank into the head of his staff and went out."
+    },
+    {
+     "title": "The Space at the End",
+     "text": "The verse was right. Only the reading was wrong. So he reads it again, and whoever stands before him dies where the moon should have been. He is sorry each time, and begins once more from the first line. At the end he bows his head and leaves the space open for her voice. It has never come. He takes this to mean that she is still writing."
+    }
+   ]
+  },
+  {
    "id": "enemy_malvok",
    "show": 0.95,
    "parts": [
@@ -673,7 +709,7 @@
     },
     {
      "name": "Corrupted form",
-     "text": "Deals more damage and heals with every attack, but takes more damage. Lasts to the end of the fight.",
+     "text": "Deals more damage and heals with every attack, but takes more damage and cannot heal above half HP. Lasts to the end of the fight.",
      "kind": "corrupted"
     }
    ]
@@ -800,6 +836,26 @@
      "name": "Break proof",
      "text": "The Break bar does not fill.",
      "kind": "break_proof"
+    },
+    {
+     "name": "Waning moon",
+     "text": "Chapter 4: the moon wanes for two rounds, goes out, then comes back.",
+     "kind": "moon_wane"
+    },
+    {
+     "name": "Dead moon",
+     "text": "The moon is out: enemies hit harder for that turn.",
+     "kind": "moon_dark"
+    },
+    {
+     "name": "Moonlight",
+     "text": "The moon is back: you deal more damage for that turn.",
+     "kind": "moon_bright"
+    },
+    {
+     "name": "Black flame",
+     "text": "Chapter 5: burns your HP at the start of your turn. A Perfect Parry or Dodge puts every flame out.",
+     "kind": "black_fire"
     }
    ]
   }
@@ -888,6 +944,46 @@
   {
    "text": "Veyrath fell here for good, and all he had ever swallowed came out of him at once. They did not give thanks. They did not look back. They rose like birds that hear a whistle and streamed toward the Rift, where something was calling them in. Then the sky was empty and very quiet. Then, from the other side, came the knock.",
    "stage": "3-5"
+  },
+  {
+   "text": "Every step of the stair is cut with an oath to keep the light. After the hundredth step the letters are no longer cut with a chisel. The souls from the mist went up this way without touching the ground. Only one of them stopped to read, and it is still here, moving its lips.",
+   "stage": "4-1"
+  },
+  {
+   "text": "The books burn and are not used up. The scholars sit where the night found them, reading by their own pages, and they do not look up at a visitor. They turn the leaves with what is left of their hands. Now and then one of them finds a mistake in the text, and laughs with relief.",
+   "stage": "4-2"
+  },
+  {
+   "text": "The lake kept the moon of the last night, a little past full. It is the only one left, so people came to look at it. Whoever bends down sees himself lying under the water with his face turned up, quite patient. The shore is covered with shoes, set neatly in pairs.",
+   "stage": "4-3"
+  },
+  {
+   "text": "The choir was forbidden to stop before the verse was finished. It has one wrong stroke in it, and so it cannot be finished. They have no voices now, but the mouths still keep time. After every line they leave a silence, exactly as long as one more voice would need.",
+   "stage": "4-4"
+  },
+  {
+   "text": "When the moon went out, Ysmera had the doors locked and took the light from her scholars, one after another, and put it away behind her ribs. She called it keeping them safe. When she fell the light came out, and it did not go home. It went up, and for a moment it showed what hangs above the Sanctum. It was an altar.",
+   "stage": "4-5"
+  },
+  {
+   "text": "That night many things fell upward. The road is paved with them: doors, wells, a cart with its horse, the people who had been holding on. They were fitted together by someone with a good eye for it. The doors are the worst to walk on. They are still locked, and they are still being tried.",
+   "stage": "5-1"
+  },
+  {
+   "text": "The vanguard of the Bastion Legion still holds its line here. The left side has not given a step. The order to fall back was never heard, so it was never disobeyed. No one in the line has a face any more. When a captain walks past, they all turn their heads to him.",
+   "stage": "5-2"
+  },
+  {
+   "text": "The guests were given seats with a good view. The cushions are soft. The straps are lined with velvet, because the Order did not wish anyone to be hurt while watching. Every seat is taken. They have been told that the rite will begin in a moment, and nobody has liked to ask again.",
+   "stage": "5-3"
+  },
+  {
+   "text": "The sword that Valeria laid down is still lying here. It is perfectly clean. There are others around it, and they are not. The altar has no name on it, only a list of those who were asked, with a mark beside each. Beside one of them there is no mark, and the page has been worn through from being touched there.",
+   "stage": "5-4"
+  },
+  {
+   "text": "Morvane died still counting, one short. Then the Black Eclipse moved, and it could be seen that it had never been a sun with something in front of it. It was an eye, and it had been closed. There was a dawn. It lasted for one breath, and it was very beautiful. The knocking has stopped. Nobody knocks at a door that is open.",
+   "stage": "5-5"
   }
  ],
  "relics": {

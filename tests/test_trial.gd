@@ -96,8 +96,8 @@ func test_tower() -> void:
 		var tw: Array[Dictionary] = TrialRun.tower(wk)
 		elites[str(tw[4]["enemyId"])] = true
 		if str(tw[9]["enemyId"]) != "enemy_veyrath": foes_ok = false
-		for d: Dictionary in tw: if str(d["role"]) == "NORMAL" and not str(d["enemyId"]) in ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock"]: foes_ok = false
-	chk("the 2026-12-21 pools: floor 10 is Veyrath alone every week, the normal floors the five B enemies", foes_ok)
+		for d: Dictionary in tw: if str(d["role"]) == "NORMAL" and not str(d["enemyId"]) in ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor", "enemy_eclipsed_knight"]: foes_ok = false
+	chk("the 2026-12-21 pools: floor 10 is Veyrath alone every week, the normal floors the seven B enemies", foes_ok)
 	chk("floor 5 takes Malvok or Vaelor, turn and turn about by week", elites.size() == 2 and elites.keys().all(func(e: Variant) -> bool: return str(e) in ["enemy_malvok", "enemy_vaelor"]) and str(TrialRun.tower(w)[4]["enemyId"]) != str(TrialRun.tower(w + 1)[4]["enemyId"]))
 	test_scales(a)
 	var fx: RunEffects = RunEffects.build([], {}, "NONE", TrialRun.effects(1, w))

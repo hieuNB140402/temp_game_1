@@ -29,7 +29,7 @@ func setup(rig: CutoutRig) -> void:
 		var tex: Texture2D = sf.get_frame_texture("default", 0)
 		spr.offset = Vector2(tex.get_width() * 0.5, tex.get_height() * 0.5) - (FxFlip._pivot[id] as Vector2)
 		spr.position = Vector2(float(p[1][0]), float(p[1][1]))
-		spr.z_index = 40
+		spr.z_index = int(d.get("z", 40))   # "z": a place among the parts (the fire of the Eclipsed Knight's sun burns behind him)
 		spr.visible = false
 		var looping: bool = bool(d.get("loop", true))
 		sf.set_animation_loop("default", looping)

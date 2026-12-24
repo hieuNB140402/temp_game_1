@@ -1,0 +1,341 @@
+{
+ "_doc": "Sound cues of the Eclipsed Knight: one file per id. tools/audio/wire_enemy_cues.py wire <folder> --manifest tools/audio/eclipsed_cues.json converts what is there and wires data/audio.json \"enemies\" (tools/audio/synth_eclipsed.py mixes them from recordings). clips: rig clip -> ms from the clip's start (the blow is the clip's `hit`). priority 1 = core, 2 = optional.",
+ "enemy": "enemy_eclipsed_knight",
+ "cues": [
+  {
+   "id": "ek_gather",
+   "clips": {
+    "atk_vanguard_1": [
+     60
+    ],
+    "atk_claw_1": [
+     60
+    ],
+    "atk_eclipse_3": [
+     500
+    ]
+   },
+   "priority": 2,
+   "moment": "Khuỵu lấy đà",
+   "length": "0.5 s",
+   "feel": "giáp rỗng, hơi thở trong mũ trụ",
+   "volumeDb": -7,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "ek_leap",
+   "clips": {
+    "atk_vanguard_1": [
+     610
+    ],
+    "atk_claw_1": [
+     510
+    ],
+    "atk_eclipse_3": [
+     620
+    ]
+   },
+   "priority": 2,
+   "moment": "Bật nhảy",
+   "length": "0.55 s",
+   "feel": "lửa bị kéo theo, giáp xóc",
+   "volumeDb": -6,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "ek_cut",
+   "clips": {
+    "atk_vanguard_1": [
+     900
+    ]
+   },
+   "priority": 1,
+   "moment": "Vanguard Cuts nhát 1: bổ xuống, trúng ở 200 ms",
+   "length": "0.95 s",
+   "feel": "mép cứng, nặng, lửa theo sau",
+   "volumeDb": -1,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "ek_drag",
+   "clips": {
+    "atk_vanguard_2": [
+     50
+    ]
+   },
+   "priority": 2,
+   "moment": "Kéo lê mũi kiếm trên đá",
+   "length": "0.32 s",
+   "feel": "thép cày đá",
+   "volumeDb": -6,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "ek_rip",
+   "clips": {
+    "atk_vanguard_2": [
+     320
+    ]
+   },
+   "priority": 1,
+   "moment": "Vanguard Cuts nhát 2: xé ngược từ đá, trúng ở 200 ms",
+   "length": "1.1 s",
+   "feel": "đá vỡ, tường lửa",
+   "volumeDb": 0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "ek_land",
+   "clips": {
+    "atk_vanguard_2": [
+     1000
+    ],
+    "atk_claw_2": [
+     1100
+    ],
+    "atk_eclipse_3": [
+     1580
+    ]
+   },
+   "priority": 2,
+   "moment": "Nhảy về chỗ, chạm đất",
+   "length": "0.35 s",
+   "feel": "giáp nặng, cụt",
+   "volumeDb": -9,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "ek_swallow",
+   "clips": {
+    "atk_claw_1": [
+     740
+    ]
+   },
+   "priority": 1,
+   "moment": "Lightswallow Claw: lòng bàn tay hút sáng",
+   "length": "0.36 s",
+   "feel": "hút vào rồi tắt phụt",
+   "volumeDb": -3,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "ek_rend",
+   "clips": {
+    "atk_claw_1": [
+     1000
+    ]
+   },
+   "priority": 1,
+   "moment": "Vuốt bổ xuống, trúng ở 150 ms",
+   "length": "0.9 s",
+   "feel": "xé, u ám",
+   "volumeDb": 0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "ek_draw",
+   "clips": {
+    "atk_claw_2": [
+     80
+    ]
+   },
+   "priority": 2,
+   "moment": "Thu kiếm về hông",
+   "length": "0.36 s",
+   "feel": "thép cạ, hít vào",
+   "volumeDb": -6,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "ek_thrust",
+   "clips": {
+    "atk_claw_2": [
+     440
+    ]
+   },
+   "priority": 1,
+   "moment": "Đâm xuyên, trúng ở 180 ms",
+   "length": "0.95 s",
+   "feel": "cứng, gọn, lửa",
+   "volumeDb": 0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "ek_sun",
+   "clips": {
+    "atk_eclipse_1": [
+     230
+    ]
+   },
+   "priority": 1,
+   "moment": "Eclipse Fall: áp tay lên mặt trời đen, nó phình ra",
+   "length": "0.84 s",
+   "feel": "dàn giọng trầm dâng lên",
+   "volumeDb": -3,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "ek_throw",
+   "clips": {
+    "atk_eclipse_1": [
+     1050
+    ],
+    "atk_eclipse_2": [
+     200
+    ]
+   },
+   "priority": 1,
+   "moment": "Hất một mảnh lửa của mặt trời, văng ở 50 ms",
+   "length": "0.5 s",
+   "feel": "lửa xé gió",
+   "volumeDb": -3,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "ek_burst",
+   "clips": {
+    "atk_eclipse_1": [
+     1310
+    ],
+    "atk_eclipse_2": [
+     460
+    ]
+   },
+   "priority": 1,
+   "moment": "Mảnh lửa vỡ trên người hero, trúng ở 40 ms",
+   "length": "0.65 s",
+   "feel": "trầm, bùng, khô",
+   "volumeDb": -1,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "ek_pour",
+   "clips": {
+    "atk_eclipse_3": [
+     150
+    ]
+   },
+   "priority": 1,
+   "moment": "Rót mặt trời vào kiếm, kiếm bắt lửa ở 270 ms",
+   "length": "0.75 s",
+   "feel": "hút xuống rồi bùng",
+   "volumeDb": -2,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "ek_fall",
+   "clips": {
+    "atk_eclipse_3": [
+     700
+    ]
+   },
+   "priority": 1,
+   "moment": "Bổ cả nhật thực xuống: im bặt 0,1 s rồi nổ, trúng ở 400 ms",
+   "length": "1.9 s",
+   "feel": "nặng nhất của hắn",
+   "volumeDb": 2,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "ek_return",
+   "clips": {
+    "atk_eclipse_3": [
+     1720
+    ]
+   },
+   "priority": 2,
+   "moment": "Mặt trời mọc lại trên cổ giáp",
+   "length": "0.5 s",
+   "feel": "bắt lửa, ngân trầm",
+   "volumeDb": -7,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "ek_hurt",
+   "clips": {
+    "hurt": [
+     0
+    ],
+    "hurt_stunned": [
+     0
+    ]
+   },
+   "priority": 2,
+   "moment": "Trúng đòn",
+   "length": "0.42 s",
+   "feel": "giáp rỗng, rên",
+   "volumeDb": -7,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "ek_groan",
+   "clips": {
+    "stagger": [
+     20
+    ]
+   },
+   "priority": 1,
+   "moment": "Choáng: cắm kiếm (0,5 s), quỵ gối (0,6 s)",
+   "length": "1.2 s",
+   "feel": "rên trong mũ trụ",
+   "volumeDb": -3,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "ek_rise",
+   "clips": {
+    "recover": [
+     20
+    ]
+   },
+   "priority": 2,
+   "moment": "Hết choáng: mặt trời bắt lửa, rút kiếm",
+   "length": "0.95 s",
+   "feel": "gằn lên",
+   "volumeDb": -4,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "ek_death",
+   "clips": {
+    "defeated": [
+     20
+    ]
+   },
+   "priority": 1,
+   "moment": "Chết: tiếng kêu, cắm kiếm, quỵ gối",
+   "length": "1.15 s",
+   "feel": "giọng người lộ ra",
+   "volumeDb": -2,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "ek_out",
+   "clips": {
+    "defeated": [
+     805
+    ]
+   },
+   "priority": 1,
+   "moment": "Mặt trời khép lại và tắt ở 420 ms, một hơi thở cuối",
+   "length": "1.3 s",
+   "feel": "hút cạn, rồi hơi thở",
+   "volumeDb": -2,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "ek_ash",
+   "clips": {
+    "defeated": [
+     1640
+    ]
+   },
+   "priority": 1,
+   "moment": "Bộ giáp rỗng sụp xuống, cháy thành tro",
+   "length": "1.3 s",
+   "feel": "giáp đổ, tro",
+   "volumeDb": -3,
+   "pitchVariance": 0.04
+  }
+ ]
+}

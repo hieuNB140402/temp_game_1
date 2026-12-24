@@ -2,7 +2,7 @@ extends SceneTree
 ## Phase 1 of the redesign of 2026-12-21 (docs/ai_specs/10_redesign.md, PLAN Task 19.1): ranks on heroes, enemies and gear; the six removed
 ## enemies; the 20-item gear set and its fixed merge chain; the two chests (odds, pity); the save reset; no IAP.
 ##   godot --headless --path . -s tests/test_redesign.gd        (prints REDESIGNTEST pass=N fail=M)
-const KEPT: Dictionary = {"enemy_gargoyle": "B", "enemy_kobold_mage": "B", "enemy_spearman": "B", "enemy_skullbeak": "B", "enemy_lantern_warlock": "B", "enemy_malvok": "A", "enemy_vaelor": "A", "enemy_veyrath": "S"}
+const KEPT: Dictionary = {"enemy_gargoyle": "B", "enemy_kobold_mage": "B", "enemy_spearman": "B", "enemy_skullbeak": "B", "enemy_lantern_warlock": "B", "enemy_eclipse_cantor": "B", "enemy_eclipsed_knight": "B", "enemy_malvok": "A", "enemy_vaelor": "A", "enemy_veyrath": "S"}
 const REMOVED: Array[String] = ["enemy_hollow_footman", "enemy_plague_acolyte", "enemy_crypt_hound", "enemy_iron_flagellant", "enemy_choir_inquisitor", "enemy_cathedral_warden"]
 const VEYRATH_STAGES: Array[String] = ["1:10", "2:5", "3:5"]
 const RANKS: Array[String] = ["R", "SR", "S", "SS", "SSS"]
@@ -99,7 +99,7 @@ func test_enemies() -> void:
 func test_stages() -> void:
 	var veyrath_nodes: Array[String] = []
 	var stages: Array[Dictionary] = dm.call("get_all_stages")
-	chk("20 stages are kept", stages.size() == 20)
+	chk("30 stages: the 20 of the redesign, then chapters 4 and 5", stages.size() == 30)
 	for st: Dictionary in stages:
 		var key: String = "%d:%d" % [int(st["chapter"]), int(st["stage"])]
 		var battles: Array = (st["nodes"] as Array).filter(func(n: Variant) -> bool: return str((n as Dictionary).get("type", "")) == "BATTLE")
@@ -115,12 +115,14 @@ func test_stages() -> void:
 				if VEYRATH_STAGES.has(key):
 					chk("%s ends with Veyrath" % key, str(nd["enemyId"]) == "enemy_veyrath")
 					veyrath_nodes.append(key)
+				elif key in ["4:5", "5:5"]:
+					chk("%s ends with one A elite, holding the place of its boss" % key, role == "BOSS" and pool.size() == 1 and ranks.keys() == ["A"])
 				else:
 					chk("%s ends with a stronger A elite (Malvok or Vaelor)" % key, role == "BOSS" and pool == ["enemy_malvok", "enemy_vaelor"])
 			elif role == "ELITE":
 				chk("%s elite node draws Malvok or Vaelor" % key, pool == ["enemy_malvok", "enemy_vaelor"])
 			else:
-				chk("%s normal node draws the five B enemies" % key, ranks.keys() == ["B"] and pool.size() == 5)
+				chk("%s normal node draws B enemies: the six up to 3-5, three after, or the lead of chapter 4 or 5 alone" % key, ranks.keys() == ["B"] and (pool.size() == (6 if int(st["chapter"]) <= 3 else 3) or (int(st["chapter"]) == 4 and pool == ["enemy_eclipse_cantor"]) or (int(st["chapter"]) == 5 and pool == ["enemy_eclipsed_knight"])))
 		var mid: float = 0.0
 		for n2: Variant in battles:
 			if str((n2 as Dictionary)["role"]) == "ELITE": mid = float((n2 as Dictionary)["statScale"])

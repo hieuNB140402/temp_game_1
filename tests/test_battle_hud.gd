@@ -70,6 +70,26 @@ func _initialize() -> void:
 			chk("the bottom panel has equal margins " + tag, absf(stone.offset_left + stone.offset_right) < 0.01)
 	chk("a wide viewport keeps the HUD at 1080 units", HudLayout.content_width(Vector2(2560, 1440), {}) == 1080.0 and HudLayout.content_width(Vector2(1080, 1920), {}) == 1080.0 and HudLayout.content_width(Vector2(720, 1280), {}) == 720.0)
 	hud._apply_responsive_layout()
+	await _wait(0.1)
+	var strip: StatusStrip = hud.hero_card.get_node("VBox/StatusRow/Strip") as StatusStrip
+	var kept: Array[Dictionary] = strip.items
+	strip.set_process(false)
+	for n: int in [0, 5, 10]:   # the banner right under the buffs, one line or two
+		var many: Array[Dictionary] = []
+		for k: int in range(n): many.append({"kind": str(k), "good": true, "n": 0})
+		strip.items = many
+		HudLayout.place_banner(hud)
+		var under: float = banner.get_global_rect().position.y - (strip.global_position.y + float(maxi(1, strip.lines())) * (StatusStrip.CHIP + StatusStrip.GAP) - StatusStrip.GAP)
+		chk("the banner is right under %d buffs, %d lines (%.0f px)" % [n, strip.lines(), under], under >= 6.0 and under <= 24.0)
+	strip.items = kept
+	var chain: PerfectChainBar = hud.find_children("*", "PerfectChainBar", true, false)[0] as PerfectChainBar
+	for step: Array in [[0, false], [3, true], [4, false], [7, false], [9, true]]:   # its reward in one line, whole, at once
+		chain.show_count(int(step[0]), bool(step[1]))
+		var told: RichTextLabel = chain._next
+		chk("the Perfect bar shows all of \"%s\"" % chain._told, told.get_line_count() == 1 and told.get_content_width() <= told.size.x and told.size.y <= PerfectChainBar.H and told.position.x + told.size.x <= PerfectChainBar.W - 72.0)
+	chain.show_count(0, false)
+	strip.set_process(true)
+	HudLayout.place_banner(hud)
 
 	await _wait(TurnPlate.SECS + 0.3)   # "YOUR TURN" glides off first
 	# --- skill deck: the basic attack across the width, the rest in a two-column grid, SKIP TURN on its own at the bottom, hold to inspect
@@ -157,7 +177,16 @@ func _initialize() -> void:
 	pause.open()
 	chk("reopening shows the main view again", pause._main.visible and not pause._confirm.visible)
 	pause.close()
+	root.propagate_notification(Node.NOTIFICATION_APPLICATION_PAUSED)
+	chk("leaving the app (home button, screen off) pauses the fight", paused and pause._overlay.visible)
+	pause._show_confirm()
+	root.propagate_notification(Node.NOTIFICATION_APPLICATION_RESUMED)
+	root.propagate_notification(Node.NOTIFICATION_APPLICATION_PAUSED)
+	chk("coming back does not resume it, leaving again keeps the dialog as it was", paused and pause._confirm.visible)
+	pause.close()
 	pause.set_available(false)
+	root.propagate_notification(Node.NOTIFICATION_APPLICATION_PAUSED)
+	chk("leaving the app over a modal opens nothing", not paused and not pause._overlay.visible)
 	pause.open()
 	chk("it cannot be opened when unavailable (a modal is up)", not paused and not pause.button.visible)
 	pause.set_available(true)

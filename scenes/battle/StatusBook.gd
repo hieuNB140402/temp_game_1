@@ -40,12 +40,16 @@ const TEXTS: Dictionary = {
 	"hexburn": ["Hexburn", "Loses HP at the start of each turn. Stacks: %s."],
 	"moonmark": ["Moonmark", "Rift Execution and Sovereign Crescent shatter it for more damage. Turns left: %s."],
 	"crimson_mark": ["Crimson Mark", "Loses HP at the start of each turn. It never fades: the heavy skills spend it. Stacks: %s."],
-	"corrupted": ["Corrupted form", "Deals %s more damage and heals with every attack, but takes more damage. Lasts to the end of the fight."],
+	"corrupted": ["Corrupted form", "Deals %s more damage and heals with every attack, but takes more damage and cannot heal above half HP. Lasts to the end of the fight."],
 	"enfeeble": ["Enfeeble", "Deals 15% less damage. Turns left: %s."],
 	"fracture": ["Fracture", "Takes 15% more damage. Turns left: %s."],
 	"layers": ["Shield layers", "Each layer cuts most of a hit. Left: %s. A Perfect Parry breaks one."],
 	"bone_shield": ["Soul Bone Shield", "Takes the damage before HP. Left: %s."],
 	"braced": ["Spined Carapace", "Leaping skills deal 30% less damage this turn."],
+	"moon_wane": ["Waning moon", "The moon is dying. It goes out in %s turns: keep a shield or a heal for then."],
+	"moon_dark": ["Dead moon", "The moon is out: the enemy hits %s harder this turn."],
+	"moon_bright": ["Moonlight", "The moon is back: you deal %s more damage this turn. Spend your energy now."],
+	"black_fire": ["Black flame", "Each flame burns your HP at the start of your turn. A Perfect Parry or Dodge puts them all out. Flames: %s."],
 	"break_proof": ["Break proof", "The Break bar does not fill. Turns left: %s."],
 }
 const SAME_ICON: Dictionary = {"burn": "karma_fire", "layers": "shield"}
@@ -97,6 +101,11 @@ static func hero(fsm: BattleFSM) -> Array[Dictionary]:
 
 static func _hero(fsm: BattleFSM) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
+	var sky: SkyRule = fsm.run_fx.sky
+	if sky != null:
+		if sky.phase() == "bright": _row(out, "moon_bright", true, 0, _pct(sky.hero_mult() - 1.0))
+		if sky.phase() == "wane": _row(out, "moon_wane", false, sky.until("dark"))
+		if sky.flames > 0: _row(out, "black_fire", false, sky.flames)
 	var k: KarmaCombat = fsm.karma
 	if k != null:
 		_row(out, STANCES[int(k.stance)], true, k.realm_turns)
@@ -149,6 +158,7 @@ static func enemy(fsm: BattleFSM) -> Array[Dictionary]:
 		var tint: Color = Color(0.4, 0.4, 0.45, 0.8) if spent else Color.WHITE.lerp(Color(str(d.get("color", "#ffffff"))), 0.45)
 		var word: String = "" if not spent else "  " + Loc.t("(SPENT)" if id == "REGEN" else "(BROKEN)")
 		out.append({"kind": id, "good": true, "kept": "affix", "n": 0, "art": str(d.get("icon", "star")), "tint": tint, "name": Loc.t(str(d.get("name", ""))) + word, "desc": Loc.t(str(d.get("desc", "")))})
+	if fsm.run_fx.sky != null and fsm.run_fx.sky.phase() == "dark": _row(out, "moon_dark", true, 0, _pct(fsm.run_fx.foe_mult() - 1.0))
 	if fsm.enemy_shield > 0: _row(out, "layers", true, fsm.enemy_shield)
 	if VeyrathFrenzy.shield(fsm) > 0: _row(out, "bone_shield", true, VeyrathFrenzy.shield(fsm))
 	if fsm.passives.braced: _row(out, "braced", true)

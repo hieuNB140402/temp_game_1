@@ -156,8 +156,7 @@ func setup(owner_rig: CutoutRig) -> void:
 		_eyes.pts.append(K.v2(p))
 	K.place(_eyes, 16)
 	var head: Node2D = rig.joint("head")
-	if head != null:
-		head.add_child(_eyes)
+	(head if head != null else self).add_child(_eyes)   # the Eclipsed Knight has no head: an eyes node without a parent is never freed
 	_mat = ShaderMaterial.new()
 	_mat.shader = preload("res://assets/shaders/rig_dissolve.gdshader")
 	_mat.set_shader_parameter("cell", cell)

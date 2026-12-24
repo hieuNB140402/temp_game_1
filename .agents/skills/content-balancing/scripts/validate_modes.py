@@ -31,7 +31,7 @@ DEFENSES = ("DODGE", "PARRY")   # defenseOnly: the one defence left (Trial Tower
 HAZARD_RANGES = {"everyTurns": (1, 9), "gapMs": (200, 1500), "leadMs": (500, 2000), "damageMultiplier": (0.1, 3.0)}
 VARIANT_RANGES = {"feintChance": (0.0, 0.6), "echoChance": (0.0, 0.6)}
 # Keys a run effect may carry besides the rule keys (RunEffects.gd, ModeCatalog.card / AbyssRun).
-EFFECT_META = {"id", "name", "desc", "bonuses", "triggers", "timing", "hazard", "variants", "source", "since",
+EFFECT_META = {"id", "name", "desc", "bonuses", "triggers", "timing", "hazard", "sky", "variants", "source", "since",
                "kind", "icon", "rewardPct", "mutator", "floor", "fromPool"}
 
 
@@ -56,6 +56,9 @@ def validate_rules(eff: Dict[str, Any], ctx: str, errors: List[str]) -> None:
             lo, hi = RULE_RANGES[k]
             if not _num_in(v, lo, hi):
                 errors.append(f"[{ctx}] {k} must be a number in {lo}..{hi}")
+        elif k == "sky":   # SkyRule: the moon of chapter 4, the black flames of chapter 5
+            if not isinstance(v, dict) or v.get("kind") not in ("moon", "fire") or (v["kind"] == "moon" and not {"wane", "dark", "bright"} >= set(v.get("cycle", ["?"]))):
+                errors.append(f"[{ctx}] sky needs kind moon (with a cycle of wane / dark / bright) or fire")
         elif k == "hazard":
             for hk in HAZARD_RANGES:
                 if not _num_in((v or {}).get(hk), *HAZARD_RANGES[hk]):

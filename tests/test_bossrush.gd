@@ -259,6 +259,8 @@ func test_cursed_words() -> void:
 	var sheet: RunSheet = hud.get_node_or_null("RunSheet") as RunSheet
 	chk("it opens the rules, the fight waits", sheet != null and paused)
 	chk("... every Curse by name", sheet != null and cs.all(func(c: Dictionary) -> bool: return _texts(sheet).contains(str(c["name"]))))
+	root.propagate_notification(Node.NOTIFICATION_APPLICATION_PAUSED)
+	chk("leaving the app while reading keeps the sheet, no pause menu on it", paused and hud.get_node_or_null("RunSheet") == sheet and not (hud.find_child("PauseMenu", true, false) as PauseMenu)._overlay.visible)
 	(hud.find_child("PauseMenu", true, false) as PauseMenu)._back()
 	chk("Back closes it and the fight goes on, no pause menu", hud.get_node_or_null("RunSheet") == null and not paused and not (hud.find_child("PauseMenu", true, false) as PauseMenu)._overlay.visible)
 	var bar: PerfectChainBar = hud.find_children("*", "PerfectChainBar", true, false)[0] as PerfectChainBar

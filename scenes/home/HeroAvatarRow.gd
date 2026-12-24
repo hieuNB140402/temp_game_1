@@ -92,7 +92,7 @@ func _picture(hero_id: String, open: bool, rank: String) -> Control:
 	var path: String = ART_DIR % hero_id
 	if ResourceLoader.exists(path):
 		art.texture = load(path) as Texture2D
-		art.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		UiKit.crisp(art)
 	else:
 		art.texture = UiKit.icon("helmet")
 		art.texture_filter = UiKit.ICON_FILTER

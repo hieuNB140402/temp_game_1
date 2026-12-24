@@ -5,6 +5,8 @@ extends BastionCombat
 ##       spend it. A Mark is a BLEED status with source "crimson". Every parry puts on parryMarks and adds parryBreak to the gauge.
 ##   CORRUPTED FORM ("dark"): she deals +dealt, every attack heals steal of her max HP, and she takes +taken, to the end of the fight. She enters it with Ashen Awakening, or by
 ##       herself (the same scene, then her turn goes on) once her HP is at atHp of its maximum; once in it the skill is locked (locks).
+##       The change takes her HP down to atHp of its maximum, and no heal lifts it over that again (heal_room), nor while she waits at that edge to change;
+##       what a heal has left over adds to the form's damage, up to dealtMax (take_heal).
 ## A skill's "crimson" block (each key optional):
 ##   "mark": Marks put on   "markIfParried": more after a parry in the last enemy turn   "breakIfParried": this share of its Break again after a parry
 ##   "breakPctIfMarks": [n, share] more Break with n Marks on   "breakIfMarks": [n, Break]   "weak": turns   "apIfMarked": AP back on a marked enemy
@@ -15,7 +17,8 @@ const AWAKEN: String = "sk_valeria_awaken"
 
 var marks: int = 0          # kept beside the statuses for boost(), which has no fsm
 var dark: bool = false
-var dealt: float = 0.0      # the form's extra damage (it grows with the skill's level)
+var dealt: float = 0.0      # the form's extra damage (it starts higher with the skill's level and grows with the healing she cannot use)
+var _paying: bool = false   # the change is taking her HP down just now
 var _again: bool = false    # she changed by herself: her turn goes on after it
 
 
@@ -95,6 +98,26 @@ func after_skill(fsm: BattleFSM, skill: Dictionary) -> void:
 	if int(b.get("weak", 0)) > 0: _debuff("WEAK", int(b["weak"]))
 	if bool(b.get("awaken", false)) and not dark:
 		dark = true; dealt = form("dealt") * float(b.get("awakenK", 1.0)); applied.append("CORRUPTED")
+		if fsm.player_hp > edge(fsm):
+			fsm.player_hp = edge(fsm); _paying = true
+			fsm._autoload("EventBus").emit_signal("unit_hp_changed", true, fsm.player_hp, fsm.player_max_hp)
+			_paying = false
+
+
+func pays_hp() -> bool: return _paying
+func edge(fsm: BattleFSM) -> int: return maxi(1, int(float(fsm.player_max_hp) * form("atHp")))
+
+
+func heal_room(fsm: BattleFSM) -> int:
+	if not dark and (fsm.player_hp <= 0 or fsm.player_hp > edge(fsm)): return super(fsm)
+	return maxi(0, edge(fsm) - fsm.player_hp)
+
+
+## What a heal cannot give her in the form makes her blows heavier: each 1% of her max HP over the edge = overheal x 1% more damage, dealtMax in all.
+func take_heal(fsm: BattleFSM, amount: int) -> int:
+	var in_hp: int = mini(amount, heal_room(fsm))
+	if dark and amount > in_hp: dealt = maxf(dealt, minf(form("dealtMax"), dealt + form("overheal") * float(amount - in_hp) / float(fsm.player_max_hp)))
+	return in_hp
 
 
 ## The enemy's hit on her: Weak cuts it, the corrupted form lets more through.
@@ -124,7 +147,7 @@ func locks(skill: Dictionary) -> bool: return dark and bool((skill.get("crimson"
 
 ## Her HP is at the edge as her turn begins: she changes by herself. True = the turn starts with the scene (BattleFSM).
 func turn_scene(fsm: BattleFSM) -> bool:
-	if dark or _again or fsm.player_hp <= 0 or float(fsm.player_hp) > float(fsm.player_max_hp) * form("atHp"): return false
+	if dark or _again or fsm.player_hp <= 0 or fsm.player_hp > edge(fsm): return false
 	_again = true
 	fsm._active_skill = SkillLevels.of(str(fsm.hero_data.get("id", "")), AWAKEN)
 	fsm._flags["impactDone"] = false

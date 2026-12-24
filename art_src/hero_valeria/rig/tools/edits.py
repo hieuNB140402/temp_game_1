@@ -7,7 +7,6 @@ FACES = {
     "corrupted": {"head_shut": "16 38 KKssK", "head_hurt": "16 38 KSsSK|17 38 sKsKs|19 39 srr"},
 }
 HIDDEN = {   # whole limbs behind what covers them, so that an arm can reach out or draw in: only covered cells take these
-    "blade": "33 51 KoK|34 49 KoOK|35 48 KoOoK|36 47 KoOoK|37 46 KoOoK|38 45 KoOoK|39 45 KGGK|40 45 KKK",
     # her left arm, behind the chest
     "upper_f": "22 42 KKK|23 41 KdaaK|24 41 KdaAd|25 41 KnggnK|26 41 KdaAad|27 41 KOdaad|28 41 KqSssS|29 42 KnggnnK|30 42 KOddaaK|31 43 KOddaK|32 44 KOddK|33 45 KKK",
     "fore_f": "27 45 KKK|28 44 KddK|29 44 KdaadK|30 43 KdaAadK|31 43 KnggnnK|32 43 KdaAaddK|33 44 KdaAaadK|34 45 KddaAadK|35 46 KKddaAdK|36 48 KKddnK|37 50 KKK",

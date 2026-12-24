@@ -18,8 +18,10 @@
     "stonesPerMinPerStage": 0.003
   },
   "dailyLogin": {
-    "_doc": "One claim a day, day 1 to 7 then back to day 1. The ad doubles the day's reward (amount x adMultiplier, any currency).",
+    "_doc": "One claim a day on a calendar of 28 days (4 weeks), then the next calendar; a missed day only waits (nothing is lost). A row pays `amount` of `currency` and its `extra`; `big` is the gift that closes a week; the `pick` day lets the player choose: a Relic not owned yet, a random item of rank `pickGear`, or the row's own currency. The ad doubles a day's currencies (not a pick). `newcomer`: more on the first days of the very first calendar only (goal: about 2,500 Gems in 5 days for 30 minutes a day with every ad). `milestones`: gifts for the total of days claimed ever; after the last one `repeat` pays every `every` days more.",
     "adMultiplier": 2,
+    "pickGear": "SS",
+    "newcomer": {"currency": "gems", "amounts": [100, 80, 100, 100, 100]},
     "days": [
       {"day": 1, "currency": "gold", "amount": 1500},
       {"day": 2, "currency": "upgradeStones", "amount": 20},
@@ -27,7 +29,63 @@
       {"day": 4, "currency": "standardKeys", "amount": 2},
       {"day": 5, "currency": "gold", "amount": 3000},
       {"day": 6, "currency": "gems", "amount": 100},
-      {"day": 7, "currency": "goldenKeys", "amount": 1}
+      {"day": 7, "currency": "goldenKeys", "amount": 1, "big": true},
+      {"day": 8, "currency": "gold", "amount": 2000},
+      {"day": 9, "currency": "upgradeStones", "amount": 25},
+      {"day": 10, "currency": "gems", "amount": 60},
+      {"day": 11, "currency": "standardKeys", "amount": 2},
+      {"day": 12, "currency": "gold", "amount": 3500},
+      {"day": 13, "currency": "gems", "amount": 100},
+      {"day": 14, "currency": "goldenKeys", "amount": 1, "extra": {"currency": "standardKeys", "amount": 2}, "big": true},
+      {"day": 15, "currency": "gold", "amount": 2500},
+      {"day": 16, "currency": "upgradeStones", "amount": 30},
+      {"day": 17, "currency": "gems", "amount": 70},
+      {"day": 18, "currency": "standardKeys", "amount": 3},
+      {"day": 19, "currency": "gold", "amount": 4000},
+      {"day": 20, "currency": "gems", "amount": 120},
+      {"day": 21, "currency": "goldenKeys", "amount": 2, "big": true},
+      {"day": 22, "currency": "gold", "amount": 3000},
+      {"day": 23, "currency": "upgradeStones", "amount": 35},
+      {"day": 24, "currency": "gems", "amount": 80},
+      {"day": 25, "currency": "standardKeys", "amount": 3},
+      {"day": 26, "currency": "gold", "amount": 5000},
+      {"day": 27, "currency": "gems", "amount": 120},
+      {"day": 28, "currency": "gems", "amount": 300, "big": true, "pick": true}
+    ],
+    "milestones": [
+      {"days": 7, "currency": "standardKeys", "amount": 3},
+      {"days": 14, "currency": "standardKeys", "amount": 5},
+      {"days": 30, "currency": "goldenKeys", "amount": 2},
+      {"days": 60, "currency": "gems", "amount": 300},
+      {"days": 100, "currency": "goldenKeys", "amount": 5},
+      {"days": 180, "currency": "gems", "amount": 600},
+      {"days": 365, "currency": "gems", "amount": 1000, "gear": "SSS"}
+    ],
+    "repeat": {"every": 100, "currency": "goldenKeys", "amount": 3}
+  },
+  "dailyTasks": {
+    "_doc": "Daily tasks (DailyTasks.gd), new at 00:00 device time: `draw` tells how many of each group a day has, drawn by the day so everyone on that day has the same ones; a mode task only once a mode is open. Each done task gives `points`; a chest opens at its points. Five tasks give 100 points and the last chest needs 80, so one may be skipped.",
+    "points": 20,
+    "draw": {"battle": 1, "defence": 1, "offence": 1, "goal": 1, "errand": 1},
+    "chests": [
+      {"points": 20, "currency": "gold", "amount": 400},
+      {"points": 40, "currency": "upgradeStones", "amount": 5},
+      {"points": 80, "currency": "gems", "amount": 10}
+    ],
+    "pool": [
+      {"id": "win_fights", "group": "battle", "icon": "swords", "title": "Win %d fights", "need": 5},
+      {"id": "perfect", "group": "defence", "icon": "star", "title": "Land %d Perfects", "need": 8},
+      {"id": "parry", "group": "defence", "icon": "st_parry_up", "title": "Parry %d hits", "need": 10},
+      {"id": "dodge", "group": "defence", "icon": "bolt", "title": "Dodge %d hits", "need": 8},
+      {"id": "stagger", "group": "offence", "icon": "st_break", "title": "Stagger %d enemies", "need": 2},
+      {"id": "execute", "group": "offence", "icon": "skull", "title": "Finish %d enemies with EXECUTE", "need": 2},
+      {"id": "flawless", "group": "offence", "icon": "shield", "title": "Win a fight without being hit", "need": 1},
+      {"id": "elite", "group": "goal", "icon": "helmet", "title": "Beat %d elites or bosses", "need": 3},
+      {"id": "clear_stage", "group": "goal", "icon": "torii", "title": "Clear a stage", "need": 1},
+      {"id": "mode_win", "group": "goal", "icon": "nav_modes", "title": "Win %d fights in the game modes", "need": 3},
+      {"id": "afk", "group": "errand", "icon": "chest_gold", "title": "Collect the AFK chest", "need": 1},
+      {"id": "upgrade", "group": "errand", "icon": "sword", "title": "Upgrade a piece of gear", "need": 1},
+      {"id": "chest", "group": "errand", "icon": "chest", "title": "Open a chest in the Shop", "need": 1}
     ]
   },
   "dailyAdOffers": [

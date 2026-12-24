@@ -83,8 +83,9 @@ func create_default_save(now_ts: int = -1) -> Dictionary:
 		"dailyLogin": {
 			"currentDay": 1,
 			"lastClaimDayKey": "",
-			"lastClaimTimestamp": 0,
+			"lastClaimTimestamp": 0, "total": -1, "calendars": 0, "milestones": 0,   # days claimed ever (-1: an older save, counted from currentDay), calendars finished, milestone gifts taken
 		},
+		"dailyTasks": {"day": "", "ids": [], "counts": {}, "claimed": []},   # DailyTasks: today's tasks, how far they are, the chests opened
 		"adMilestones": {
 			"dailyDayKey": "", "dailyShopClaims": {},
 			"weeklyAdsWatched": 0, "weeklyResetTimestamp": now,
@@ -148,6 +149,7 @@ func _sync_free_heroes(now_ts: int = -1) -> void:
 	if dm == null:
 		return
 	SaveMigration.sync_roster(data, dm, get_now_unix(now_ts))
+	SaveMigration.open_next_stage(data, dm)
 
 
 ## Ends a hero trial whose time is up (the ad's free play of a locked hero): true when one ended. See SaveMigration.expire_trial.

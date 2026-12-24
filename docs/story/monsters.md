@@ -72,6 +72,34 @@ Từng có một người cầm đèn đi trong sương để người chết kh
 
 Giờ ngọn đèn cháy màu xanh, và lũ quỷ ông gọi ra chỉ là những kẻ đến thu nợ. Người chết vẫn đi theo phía sau. Họ thấy ánh sáng ở đằng trước và tin rằng mình sắp đến nơi. Ông không còn đếm bước nữa. Ông sợ phải biết đoàn người đã dài đến đâu.
 
+## Kỵ Sĩ Nhật Thực
+
+**Người đứng bên trái**
+
+Khiên đeo ở tay trái, nên trong hàng quân, mỗi người che cho người đứng bên trái mình. Hắn đứng bên trái Aldric mười một năm, chưa lần nào phải ngoái nhìn xem tấm khiên có còn ở đó không. Đêm Nhật Thực Đen, nó vẫn ở đó. Sấm đen giáng xuống, và hắn là người duy nhất trong hàng không bị nó chạm tới.
+
+**Dưới những người khác**
+
+Hắn tỉnh dậy bên dưới những người đã không được che. Bộ giáp bẹp dúm khóa chặt lấy hắn, và hắn cào từ bên trong cho tới khi một mảnh bật ra. Không còn ai đứng. Có người đã đi dọc hàng quân, vuốt mắt cho từng người chết. Mắt hắn cũng đã được vuốt. Hắn gọi đội trưởng. Không có gì nhìn lại hắn ngoài một mặt trời đã chết, nên hắn nhìn nó.
+
+**Giữ hàng**
+
+Hắn nhìn quá lâu. Nó chui xuống qua khe mũ trụ và ở lại nơi từng là gương mặt hắn. Cánh tay trái, phía không còn ai để che, mọc thành một thứ khác. Hắn vẫn bước lên trước tiên như đã được dạy, và chờ lệnh rút quân. Không ai ra lệnh ấy. Những lúc dừng lại nghỉ, hắn chừa một khoảng trống bên phải mình, vừa đủ cho một người và một tấm khiên.
+
+## Kẻ Xướng Nguyệt Thực
+
+**Người đọc thành tiếng**
+
+Ở Thánh Vực Tàn Nguyệt, một câu chú cần hai người. Althea viết, còn ông đọc thành tiếng, vì chữ viết tự nó không làm được gì. Cô chưa từng khen ông. Cô chỉ chừa một khoảng ngắn ở cuối dòng cuối cùng, và trong khoảng ấy, cô đọc chữ kết cùng với ông. Dần dần, ông sống chỉ vì một chữ đó.
+
+**Một nét**
+
+Đêm Nguyệt Thực Đen, những bức tường bốc cháy, và những người từng thề giữ ánh sáng đang giết lẫn nhau. Phải có ai đó đọc nốt câu chú giữ mặt trăng ở lại chỗ của nó. Cô không ở bên cạnh. Ông đọc một mình, quá nhanh, nhờ ánh sáng từ những người đang cháy, và ông đọc sai một nét. Mặt trăng rơi xuống chỗ người đã gọi nó. Nó chìm vào đầu trượng của ông rồi tắt.
+
+**Khoảng lặng cuối câu**
+
+Câu chú không sai. Chỉ có người đọc sai. Vì thế ông đọc lại, và ai đứng trước mặt ông sẽ chết ở đúng chỗ đáng lẽ là của mặt trăng. Lần nào ông cũng thấy có lỗi, rồi lại bắt đầu từ dòng đầu tiên. Đọc đến cuối, ông cúi đầu, chừa khoảng lặng cho giọng của cô. Giọng ấy chưa bao giờ cất lên. Ông tin như thế nghĩa là cô vẫn đang viết.
+
 ## Malvok
 
 **Người giữ chìa**

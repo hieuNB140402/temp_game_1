@@ -1119,7 +1119,7 @@
       "breakDamage": 0,
       "ignoreDefRatio": 0.0,
       "statusEffects": [],
-      "info": "Corrupted form to the end of the fight | +20% damage | each attack heals 1.5% HP | takes 25% more damage",
+      "info": "Corrupted form to the end of the fight | HP drops to 50% and cannot be healed above it | +35% damage | each attack heals 1.5% HP; each 1% above 50% HP: 2% more damage, at most 50% | takes 50% more damage",
       "anim": "ashen_awakening",
       "motion": "stay",
       "impactMs": 340,
@@ -1130,7 +1130,8 @@
       },
       "selfOnly": true,
       "windupAnim": "ashen_awakening",
-      "windupMs": 2100
+      "windupMs": 2100,
+      "landMs": 1160
     }
   ]
 }

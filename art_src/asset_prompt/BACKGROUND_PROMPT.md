@@ -1,6 +1,8 @@
-# 6 nền trận: mô tả cho AI vẽ ảnh
+# 10 nền trận: mô tả cho AI vẽ ảnh
 
-Gửi lại 6 file PNG, đặt tên đúng như bên dưới, để trong một thư mục (ví dụ `~/Downloads/Game/backgrounds/`).
+Gửi lại 10 file PNG (chương 4 và 5 là nền 7 đến 10), đặt tên đúng như bên dưới, để trong một thư mục (ví dụ `~/Downloads/Game/backgrounds/`).
+
+**Đã có (2026-12-24):** nền chương 2, 3, 4, 5 (ảnh 3, 5, 7, 9). Còn thiếu: chương 1 và năm nền trùm.
 
 ## Yêu cầu chung
 
@@ -34,3 +36,18 @@ Dán đoạn này vào **đầu mỗi mô tả**:
 
 6. `bg_ch3_boss.png`, trận boss 3-5, Sanctum of Mist
    > Circular ruined temple above a bottomless abyss of swirling mist, an enormous cracked moon low behind it, a giant suspended broken bell, ghostly violet and cyan flames in stone bowls at the far sides, polished dark stone floor with faint glowing runes, indigo, violet and icy white.
+
+Ở chương 4 và 5, game tự vẽ mặt trăng và mặt trời đen giữa hai nhân vật, nên **ảnh nền không vẽ trăng hay mặt trời**. Khi có ảnh, bốn file này thay cho
+`bg_ch4.png` và `bg_ch5.png` tạm (nền cũ đổi màu) ở `assets/sprites/backgrounds/`, trường `background` trong `data/stages.json`.
+
+7. `bg_ch4.png`, chương 4, Thánh Vực Tàn Nguyệt (màn 4-1 đến 4-4)
+   > Moon sanctuary of scholars on a mountain at night, broad stone stairs, tall broken observatory arches, shelves of slowly burning books at the far sides, a still black pool in the distance, cold violet stone, empty dark sky with no moon, desaturated purple and silver.
+
+8. `bg_ch4_boss.png`, trận trùm 4-5
+   > Interior of a round moon temple with its doors chained shut, a huge open oculus in the dome showing an empty black sky, rows of empty scholar seats curving away on both sides, silver inlaid floor with worn lunar circles, thin pale light, deep violet and black, no moon.
+
+9. `bg_ch5.png`, chương 5, con đường trong Vết Nứt (màn 5-1 đến 5-4)
+   > A road floating in a torn red-black sky, paved with doors, well rims and broken roof tiles, fragments of houses hanging upside down far away, tattered legion banners at the far sides, burnt black and dark red with faint ember light, no sun.
+
+10. `bg_ch5_boss.png`, trận trùm 5-5, bàn thờ
+   > A vast nameless altar hanging inside a crack in the sky, tiers of velvet pews with leather straps fading into the dark, many black swords standing in the stone floor at the far sides, dried dark stains, black, tarnished gold and dark red, no sun.

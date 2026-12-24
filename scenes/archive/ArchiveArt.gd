@@ -22,7 +22,8 @@ static func portrait(section: String, id: String, rank: String, open: bool) -> P
 	var art := TextureRect.new()
 	art.name = "Art"
 	art.texture = portrait_tex(section, id)
-	art.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST if section == "MONSTERS" else UiKit.ICON_FILTER
+	if section == "RELICS": art.texture_filter = UiKit.ICON_FILTER
+	else: UiKit.crisp(art)
 	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 10)

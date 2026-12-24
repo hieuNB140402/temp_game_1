@@ -28,7 +28,7 @@ VALID_SLOTS = {"WEAPON", "ARMOR", "RING", "TALISMAN"}
 VALID_RARITIES = {"COMMON", "RARE", "EPIC"}   # blessings and Relics
 UNIT_RANKS = {"B", "A", "S"}   # heroes and enemies (docs/ai_specs/10_redesign.md section 2)
 GEAR_RANKS = ["R", "SR", "S", "SS", "SSS"]   # gear: the rank belongs to the item
-VALID_MUTATORS = {"NONE", "POISON_MIASMA", "BLIND_FOG", "INFERNAL_GROUND", "BLOOD_SACRIFICE", "FROZEN_SOUL", "VOID_CURSE"}
+VALID_MUTATORS = {"NONE", "POISON_MIASMA", "BLIND_FOG", "INFERNAL_GROUND", "BLOOD_SACRIFICE", "FROZEN_SOUL", "VOID_CURSE", "HOLLOW_MOON", "BLACK_FLAME"}
 # RunEffects (scenes/battle/RunEffects.gd): the events a trigger can listen to, and the actions it can take.
 EFFECT_EVENTS = {"turn_start", "parry"}
 EFFECT_ACTIONS = {"loseMaxHpPct", "healMaxHpPct", "gainAp", "cleanse"}
@@ -345,8 +345,8 @@ def validate_balance(data_dir: Path, errors: List[str]) -> None:
     bal = load_json(path, errors)
     levels = bal.get("gearLevels", [])
     stages = load_json(data_dir / "stages.json", errors).get("stages", [])
-    if len(levels) != len(stages) or any(not isinstance(v, int) or v < 0 or v > 30 for v in levels) or any(b < a for a, b in zip(levels, levels[1:])):
-        errors.append("[balance] gearLevels needs one int 0..30 per campaign stage, never going down")
+    if len(levels) != len(stages) or any(not isinstance(v, int) or v < 0 or v > 100 for v in levels) or any(b < a for a, b in zip(levels, levels[1:])):
+        errors.append("[balance] gearLevels needs one int 0..100 per campaign stage, never going down")
     for role in ("NORMAL", "ELITE", "FINAL", "BOSS"):
         aim = bal.get("aims", {}).get(role, {})
         if not isinstance(aim.get("actions"), (int, float)) or not isinstance(aim.get("hits"), (int, float)):

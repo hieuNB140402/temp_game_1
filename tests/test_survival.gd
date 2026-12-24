@@ -154,6 +154,11 @@ func test_regen() -> void:
 	fsm.enemy_hp = roundi(float(mx) * 0.4)
 	var low: int = fsm.enemy_hp
 	fsm.skip_turn()
+	chk("the enemy rests a moment after the hero's turn", fsm.current_state == BattleFSM.State.TURN_START and fsm.enemy_hp == low)
+	fsm.step_combat(EnemyMoves.REST_MS - 10)
+	chk("... not yet", fsm.current_state == BattleFSM.State.TURN_START)
+	fsm.step_combat(20)
+	chk("... then its turn starts", fsm.current_state == BattleFSM.State.ENEMY_TELEGRAPH)
 	var back: int = roundi(float(mx) * float(affix("REGEN")["healPct"]))
 	chk("... below half, its turn starts with 30% of Max HP back", fsm.enemy_hp == low + back and fsm.affixes.regen_used and events.has("REGEN:%d" % back))
 	to_decision()

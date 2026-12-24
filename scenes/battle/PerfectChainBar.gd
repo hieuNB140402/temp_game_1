@@ -68,9 +68,13 @@ func _tell(n: int, paid: bool) -> void:
 	_told = txt
 	if _next != null: _next.queue_free()
 	_next = SkillText.label(txt, 26)
+	_next.fit_content = false; _next.autowrap_mode = TextServer.AUTOWRAP_OFF   # one line: wrapped before it has its width, it broke after every letter ("At")
 	_next.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_next)
-	_next.position = Vector2(FIRST + STEP * float(pips - 1) + 34.0, 6.0); _next.size = Vector2(340.0, H - 8.0)
+	_next.position = Vector2(FIRST + STEP * float(pips - 1) + 34.0, 6.0); _next.size = Vector2(W - 80.0 - _next.position.x, H - 8.0)
+	for fs: int in range(26, 17, -1):   # a longer text gets a smaller face, never a cut
+		_next.add_theme_font_size_override("normal_font_size", fs); _next.add_theme_font_size_override("bold_font_size", fs + 1)
+		if _next.get_content_width() <= _next.size.x: break
 
 
 func _label(role: String, col: Color, x: float) -> Label:

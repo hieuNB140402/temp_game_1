@@ -134,6 +134,7 @@ func upgrade_item(instance_id: String) -> Dictionary:
 	item["level"] = int(item.get("level", 1)) + 1
 	inv[target_idx] = item
 	SaveManager.data["inventory"] = inv
+	DailyTasks.note("upgrade")
 	SaveManager.save_game()
 	return {"upgraded": true, "item": item}
 
@@ -221,6 +222,7 @@ func pull_chest(box: Dictionary, roll_unit: float = -1.0) -> Dictionary:
 		pity_map[box_id] = 0 if RANKS.find(rolled) >= RANKS.find(guaranteed) else pity
 		SaveManager.data["pityCounters"] = pity_map
 
+	DailyTasks.note("chest")
 	var new_item: Dictionary = add_equipment_instance(_pick_template_for_rank(rolled), 1, false)
 	return {"opened": true, "item": new_item, "rank": rolled, "pityAfter": int(pity_map.get(box_id, 0)), "wasPity": was_pity}
 

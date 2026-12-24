@@ -1,5 +1,5 @@
 extends Node
-## Retention economy loops: AFK Rewards, 7-day Daily Login, and Daily/Weekly Ad Milestones. Every number is data/economy.json, read
+## Retention economy loops: AFK Rewards, the Daily Login calendar and its milestones, and Daily/Weekly Ad Milestones. Every number is data/economy.json, read
 ## through Economy.gd: the AFK rate and cap, the Daily Login table, the ad offers and tiers, the relief limits.
 
 
@@ -33,6 +33,7 @@ func claim_afk_rewards(now_ts: int = -1) -> Dictionary:
 	var afk: Dictionary = SaveManager.data.get("afkRewards", {})
 	afk["lastClaimTimestamp"] = now
 	SaveManager.data["afkRewards"] = afk
+	DailyTasks.note("afk")
 
 	_grant_currencies({"gold": gold, "upgradeStones": stones}, now_ts)
 	return {"claimed": true, "gold": gold, "upgradeStones": stones}
@@ -52,47 +53,108 @@ func claim_afk_fast_forward(now_ts: int = -1) -> Dictionary:
 
 
 func get_daily_login_status(now_ts: int = -1) -> Dictionary:
-	var daily: Dictionary = SaveManager.data.get("dailyLogin", {})
-	var table: Array[Dictionary] = Economy.daily_login_days()
-	var current_day: int = clampi(int(daily.get("currentDay", 1)), 1, maxi(1, table.size()))
-	var can_claim: bool = SaveManager.can_advance_daily_login(now_ts)
+	var daily: Dictionary = _login_save()
+	var table: Array[Dictionary] = Economy.daily_login_days(int(daily["calendars"]) + 1)
 	return {
-		"currentDay": current_day,
-		"canClaim": can_claim,
+		"currentDay": clampi(int(daily.get("currentDay", 1)), 1, maxi(1, table.size())),
+		"canClaim": SaveManager.can_advance_daily_login(now_ts),
 		"table": table,
+		"calendar": int(daily["calendars"]) + 1,
+		"total": int(daily["total"]),
+		"milestone": login_milestone(int(daily["milestones"])),
+		"milestoneReady": int(daily["total"]) >= int(login_milestone(int(daily["milestones"])).get("days", 1 << 30)),
 	}
 
 
-func claim_daily_login(double_reward: bool = false, now_ts: int = -1) -> Dictionary:
+func _login_save() -> Dictionary:
+	var daily: Dictionary = SaveManager.data.get("dailyLogin", {})
+	if int(daily.get("total", -1)) < 0: daily["total"] = maxi(0, int(daily.get("currentDay", 1)) - 1)   # a save from before the calendar
+	for key: String in ["calendars", "milestones"]: daily[key] = int(daily.get(key, 0))
+	SaveManager.data["dailyLogin"] = daily
+	return daily
+
+
+## Today's gift. `pick` names the choice on a day that has one (daily_picks); without it that day is not claimed. {claimed, claimedDay, nextDay,
+## currency, amount (of the row, doubled by the ad), "item" (a gear instance) or "relic" (an id) for a pick}.
+func claim_daily_login(double_reward: bool = false, now_ts: int = -1, pick: String = "") -> Dictionary:
 	if not SaveManager.can_advance_daily_login(now_ts):
 		return {"claimed": false}
-
 	var now: int = SaveManager.get_now_unix(now_ts)
-	var daily: Dictionary = SaveManager.data.get("dailyLogin", {})
-	var table: Array[Dictionary] = Economy.daily_login_days()
+	var daily: Dictionary = _login_save()
+	var table: Array[Dictionary] = Economy.daily_login_days(int(daily["calendars"]) + 1)
 	if table.is_empty():
 		return {"claimed": false}
 	var current_day: int = clampi(int(daily.get("currentDay", 1)), 1, table.size())
 	var entry: Dictionary = table[current_day - 1]
-	var mult: int = Economy.daily_login_multiplier() if double_reward else 1
-	var currency: String = str(entry["currency"])
-	var amount: int = int(entry["amount"]) * mult
+	var is_pick: bool = bool(entry.get("pick", false))
+	if is_pick and not daily_picks().has(pick):
+		return {"claimed": false, "reason": "PICK"}
+	var mult: int = Economy.daily_login_multiplier() if double_reward and not is_pick else 1
+	var out: Dictionary = {"claimed": true, "claimedDay": current_day, "currency": str(entry["currency"]), "amount": int(entry["amount"]) * mult}
 
 	daily["lastClaimDayKey"] = SaveManager.get_day_key(now)
 	daily["lastClaimTimestamp"] = now
+	daily["total"] = int(daily["total"]) + 1
+	if current_day >= table.size(): daily["calendars"] = int(daily["calendars"]) + 1
 	daily["currentDay"] = 1 if current_day >= table.size() else current_day + 1
-	SaveManager.data["dailyLogin"] = daily
+	out["nextDay"] = int(daily["currentDay"])
 
-	_grant_currencies({currency: amount}, now_ts)
-	if double_reward:
+	var pay: Dictionary = {}
+	if pick == "RELIC" and is_pick: out["relic"] = _give_relic()
+	elif pick == "GEAR" and is_pick: out["item"] = _give_gear(Economy.daily_pick_gear())
+	else: pay[out["currency"]] = out["amount"]
+	if entry.has("extra"):
+		var x: Dictionary = entry["extra"]
+		pay[str(x["currency"])] = int(pay.get(str(x["currency"]), 0)) + int(x["amount"]) * mult
+	_grant_currencies(pay, now_ts)
+	if mult > 1:
 		record_ad_watched(now_ts)
-	return {
-		"claimed": true,
-		"claimedDay": current_day,
-		"nextDay": int(daily["currentDay"]),
-		"currency": currency,
-		"amount": amount,
-	}
+	return out
+
+
+## What the player may choose on a pick day: a Relic only while one is missing.
+func daily_picks() -> Array[String]:
+	var out: Array[String] = ["GEAR", "CURRENCY"]
+	if not _missing_relics().is_empty(): out.push_front("RELIC")
+	return out
+
+
+func _missing_relics() -> Array[String]:
+	var out: Array[String] = []
+	for r: Dictionary in DataManager.get_all_relics():
+		if RelicVault.level(str(r["id"])) <= 0: out.append(str(r["id"]))
+	return out
+
+
+func _give_relic() -> String:
+	var id: String = _missing_relics().pick_random()
+	RelicVault.grant(id, false)
+	return id
+
+
+func _give_gear(rank: String) -> Dictionary:
+	return InventoryManager.add_equipment_instance(InventoryManager._pick_template_for_rank(rank), 1, false)
+
+
+## The gift number `i` (from 0) for days claimed ever: {days, currency, amount, maybe `gear`: a rank}. After the last row one comes every `repeat.every` days.
+func login_milestone(i: int) -> Dictionary:
+	var sec: Dictionary = Economy.cfg().get("dailyLogin", {})
+	var rows: Array = sec.get("milestones", [])
+	if i < rows.size(): return rows[i]
+	var rep: Dictionary = sec.get("repeat", {})
+	if rows.is_empty() or rep.is_empty(): return {}
+	return {"days": int((rows[-1] as Dictionary)["days"]) + int(rep["every"]) * (i - rows.size() + 1), "currency": str(rep["currency"]), "amount": int(rep["amount"])}
+
+
+func claim_login_milestone(now_ts: int = -1) -> Dictionary:
+	if not bool(get_daily_login_status(now_ts)["milestoneReady"]): return {"claimed": false}
+	var daily: Dictionary = _login_save()
+	var m: Dictionary = login_milestone(int(daily["milestones"]))
+	daily["milestones"] = int(daily["milestones"]) + 1
+	var out: Dictionary = {"claimed": true, "days": int(m["days"]), "currency": str(m["currency"]), "amount": int(m["amount"])}
+	if m.has("gear"): out["item"] = _give_gear(str(m["gear"]))
+	_grant_currencies({out["currency"]: out["amount"]}, now_ts)
+	return out
 
 
 ## The free-reward ad offers (data/economy.json dailyAdOffers) with today's use: {id, currency, amount, limit, used, left}.

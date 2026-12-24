@@ -11,6 +11,7 @@ const PALETTE: Shader = preload("res://assets/shaders/fx_palette.gdshader")
 const ROOT: String = "res://assets/sprites/vfx/karma/"
 static var _cache: Dictionary = {}
 static var _pivot: Dictionary = {}
+static var _colours: Dictionary = {}   # id -> the palette of such a sheet, for its other tones
 static var _ink: Dictionary = {}   # id -> the material of a sheet of colour numbers
 static var _coming: Dictionary = {}   # sheet path -> true: being read on a worker thread (warm)
 static var _todo: Array[String] = []   # warmed effects whose frames are still to be built (_settle)
@@ -98,6 +99,7 @@ static func release() -> void:
 	_cache.clear()
 	_pivot.clear()
 	_ink.clear()
+	_colours.clear()
 
 
 static func _sheet(path: String) -> Texture2D:
@@ -141,16 +143,28 @@ static func frames(id: String) -> SpriteFrames:
 	_cache[id] = sf
 	var pal: Array = info.get("palette", []) as Array
 	if not pal.is_empty():
-		var strip: Image = Image.create_empty(256, 1, false, Image.FORMAT_RGBA8)
-		for i: int in range(pal.size()): strip.set_pixel(i, 0, Color(str(pal[i])))
-		var mat := ShaderMaterial.new()
-		mat.shader = PALETTE
-		mat.set_shader_parameter("palette", ImageTexture.create_from_image(strip))
-		_ink[id] = mat
+		_colours[id] = pal
+		_ink[id] = _dye(pal, {})
 	return sf
 
 
-static func ink(id: String) -> ShaderMaterial: return _ink.get(id) as ShaderMaterial
+static func _dye(pal: Array, map: Dictionary) -> ShaderMaterial:
+	var strip: Image = Image.create_empty(256, 1, false, Image.FORMAT_RGBA8)
+	for i: int in range(pal.size()):
+		var c: String = str(pal[i])
+		strip.set_pixel(i, 0, Color(str(map.get(c.left(6), c.left(6))) + c.substr(6)))
+	var mat := ShaderMaterial.new()
+	mat.shader = PALETTE
+	mat.set_shader_parameter("palette", ImageTexture.create_from_image(strip))
+	return mat
+
+
+## The sheet's colours; with a tone (data/karma_fx.json "tones": {name: {colour: the one instead}}) the same sheet in other colours.
+static func ink(id: String, tone: String = "") -> ShaderMaterial:
+	if tone.is_empty() or not _colours.has(id): return _ink.get(id) as ShaderMaterial
+	var key: String = id + "|" + tone
+	if not _ink.has(key): _ink[key] = _dye(_colours[id] as Array, FxLayers.tone(tone))
+	return _ink[key] as ShaderMaterial
 
 
 ## Plays `id` with its pivot on `pos` (scene coordinates). opts: px (art pixel size, default 4), flip_x, rot (degrees), z, delay (s), additive, speed, to (Vector2) + travel (s) to carry it along a path ("arc": bent up that far in the middle),
@@ -169,7 +183,7 @@ static func play(host: Node, id: String, pos: Vector2, opts: Dictionary = {}) ->
 	spr.scale.x *= float(opts.get("stretch", 1.0))   # a beam as long as the way it has to go
 	spr.rotation_degrees = float(opts.get("rot", 0.0))
 	spr.speed_scale = float(opts.get("speed", 1.0))
-	spr.material = ink(id)
+	spr.material = ink(id, str(opts.get("tone", "")))
 	if bool(opts.get("additive", false)) and spr.material == null:
 		spr.material = VfxKit.additive()
 	var tex: Texture2D = sf.get_frame_texture("default", 0)

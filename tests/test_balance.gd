@@ -42,7 +42,7 @@ func test_files() -> void:
 	var rising: bool = levels.size() == dm.call("get_all_stages").size()
 	for i: int in range(1, levels.size()):
 		rising = rising and int(levels[i]) >= int(levels[i - 1])
-	chk("one reference gear level per campaign stage (20), never going down", rising and int(levels[0]) == 0 and int(levels[levels.size() - 1]) <= int(im.call("max_item_level")))
+	chk("one reference gear level per campaign stage, never going down, real gear levels up to 3-5", rising and int(levels[0]) == 0 and int(levels[19]) <= int(im.call("max_item_level")))
 	for role: String in ["NORMAL", "ELITE", "FINAL", "BOSS"]:
 		var aim: Dictionary = (bal["aims"] as Dictionary)[role] as Dictionary
 		chk("aim %s lies inside its rank's target range" % role, float(aim["actions"]) >= float(((t["actions"] as Dictionary)["B" if role == "NORMAL" else ("S" if role == "BOSS" else "A")] as Array)[0]) and float(aim["actions"]) <= float(((t["actions"] as Dictionary)["B" if role == "NORMAL" else ("S" if role == "BOSS" else "A")] as Array)[1]))
@@ -108,7 +108,7 @@ func test_ladder_and_hits(hero_id: String, strict: bool) -> void:
 			var pool: Array = node.get("enemyPool", [node["enemyId"]]) as Array
 			var rank_key: String = "NORMAL"
 			var first: Dictionary = dm.call("get_enemy", str(pool[0]))
-			if str(first["rank"]) == "S": rank_key = "BOSS"
+			if str(first["rank"]) == "S" or key == "4:5" and bi == battles.size() - 1: rank_key = "BOSS"   # Vaelor holds the place of 4-5's boss
 			elif str(node["role"]) != "NORMAL": rank_key = "FINAL" if bi == battles.size() - 1 else "ELITE"
 			var aim: float = float((aims[rank_key] as Dictionary)["hits"])
 			var mean_hits: float = 0.0

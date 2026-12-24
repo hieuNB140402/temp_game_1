@@ -17,18 +17,34 @@ extends RefCounted
 const PATH: String = "res://data/karma_fx.json"
 static var _data: Dictionary = {}
 static var _drop: Dictionary = {}
+static var _tones: Dictionary = {}
 
 
 static func _load() -> void:
 	if _data.is_empty():
 		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(PATH)) if FileAccess.file_exists(PATH) else null
 		_data = (parsed as Dictionary).get("layers", {}) as Dictionary if parsed is Dictionary else {"_": []}
+		_tones = (parsed as Dictionary).get("tones", {}) as Dictionary if parsed is Dictionary else {}
 		_drop = (parsed as Dictionary).get("drop", {}) as Dictionary if parsed is Dictionary else {}
 
 
 static func layers(vfx_id: String) -> Array:
 	_load()
 	return _data.get(vfx_id, []) as Array
+
+
+static func tone(name: String) -> Dictionary:
+	_load()
+	return _tones.get(name, {}) as Dictionary
+
+
+## The tone a layer is drawn in: its own ("tone", the change itself), else the one of the form the hero wears ("<hero id>:<form>", Valeria's corrupted form).
+static func _tone_of(d: Dictionary, ctx: Dictionary) -> String:
+	if d.has("tone"): return str(d["tone"])
+	var hn: Variant = ctx.get("hero_node", null)
+	if not hn is UnitActor or not is_instance_valid(hn) or (hn as UnitActor).rig_view() == null: return ""
+	var form: String = RigForm.worn((hn as UnitActor).rig_view().rig)
+	return "" if form.is_empty() else "%s:%s" % [(hn as UnitActor).unit_id, form]
 
 
 ## True when a skill's own procedural `part` is replaced by its pixelfx layers: the part is listed under "drop" AND the skill's effects have been rendered (otherwise the procedural part stays).
@@ -90,6 +106,7 @@ static func _layer(host: Node, d: Dictionary, ctx: Dictionary) -> void:
 		opts["stretch"] = way.length() / (float(d["span"]) * float(d.get("px", 4.0)))
 		opts["rot"] = rad_to_deg(way.angle())
 		opts.erase("to")
+	opts["tone"] = _tone_of(d, ctx)
 	var into: Node = host
 	var hero_node: Variant = ctx.get("hero_node", null)
 	var behind: String = str(d.get("behind", ""))
@@ -137,7 +154,9 @@ static func _beat(host: Node, d: Dictionary, ctx: Dictionary = {}) -> bool:
 		if aura != null: VfxKit.later(host, t, aura.form_now)
 		return true
 	if d.has("flash"):
-		var f: Array = d["flash"] as Array
+		var f: Array = (d["flash"] as Array).duplicate()
+		var other: Array = tone(_tone_of(d, ctx)).get("flash", []) as Array
+		for i: int in range(other.size()): f[i] = other[i]
 		VfxKit.later(host, t, VfxKit.flash.bind(host, Color(float(f[0]), float(f[1]), float(f[2]), float(f[3])), float(f[4])))
 		return true
 	if d.has("shake"):

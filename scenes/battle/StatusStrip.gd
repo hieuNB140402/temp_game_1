@@ -49,10 +49,12 @@ static func pop(h: BattleHUD, enemy_side: bool, kind: String) -> void:
 func _per_line() -> int: return maxi(1, int((size.x + GAP) / (CHIP + GAP)))
 
 
+func lines() -> int: return ceili(float(items.size()) / float(_per_line()))
+
+
 ## The second line hangs under the row (the card keeps its height): it takes taps too.
 func _has_point(at: Vector2) -> bool:
-	var lines: int = ceili(float(items.size()) / float(_per_line()))
-	return Rect2(Vector2.ZERO, Vector2(size.x, maxf(size.y, float(lines) * (CHIP + GAP)))).has_point(at)
+	return Rect2(Vector2.ZERO, Vector2(size.x, maxf(size.y, float(lines()) * (CHIP + GAP)))).has_point(at)
 
 
 func _process(delta: float) -> void:
@@ -70,7 +72,9 @@ func _process(delta: float) -> void:
 	for it: Dictionary in items: had[it["kind"]] = int(it["n"])
 	for it: Dictionary in now:
 		if not had.has(it["kind"]) or int(it["n"]) > int(had[it["kind"]]): _pop[it["kind"]] = POP_SEC
+	var was: int = lines()
 	items = now
+	if lines() != was: HudLayout.place_banner(hud)
 	queue_redraw()
 
 

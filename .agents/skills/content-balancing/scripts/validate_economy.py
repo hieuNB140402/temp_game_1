@@ -37,12 +37,12 @@ def _walk_negative(node: Any, path: str, errors: List[str]) -> None:
     elif isinstance(node, list):
         for i, v in enumerate(node):
             _walk_negative(v, f"{path}[{i}]", errors)
-    elif isinstance(node, bool):
+    elif isinstance(node, bool) and not path.endswith((".big", ".pick")):
         errors.append(f"[economy] {path}: a number is expected, not a boolean")
-    elif isinstance(node, (int, float)):
+    elif isinstance(node, (int, float)) and not isinstance(node, bool):
         if node < 0:
             errors.append(f"[economy] {path}: {node} is negative")
-    elif isinstance(node, str) and not path.endswith((".id", ".currency", ".fastForwardOfferId")):
+    elif isinstance(node, str) and not path.endswith((".id", ".currency", ".fastForwardOfferId", ".pickGear", ".gear", ".group", ".icon", ".title")):
         errors.append(f"[economy] {path}: {node!r} is a string; numbers are plain JSON numbers")
 
 
@@ -88,12 +88,45 @@ def validate_economy(data_dir: Path, errors: List[str]) -> None:
 
     login = doc.get("dailyLogin", {})
     days = login.get("days", [])
-    if len(days) != 7:
-        errors.append(f"[economy.dailyLogin] days must have 7 entries, got {len(days)}")
+    if len(days) != 28:
+        errors.append(f"[economy.dailyLogin] days must have 28 entries, got {len(days)}")
     for i, row in enumerate(days):
         if row.get("day") != i + 1:
             errors.append(f"[economy.dailyLogin.days[{i}]] day must be {i + 1}")
         _reward(row, f"economy.dailyLogin.days[{i}]", errors)
+        if "extra" in row:
+            _reward(row["extra"], f"economy.dailyLogin.days[{i}].extra", errors)
+    for n in login.get("newcomer", {}).get("amounts", []):
+        _reward({"currency": login["newcomer"].get("currency"), "amount": n}, "economy.dailyLogin.newcomer", errors)
+    last_days = 0
+    for i, row in enumerate(login.get("milestones", [])):
+        _reward(row, f"economy.dailyLogin.milestones[{i}]", errors)
+        if not _int(row.get("days")) or row["days"] <= last_days:
+            errors.append(f"[economy.dailyLogin.milestones[{i}]] days must rise")
+        last_days = row.get("days", last_days)
+    if not _int(login.get("repeat", {}).get("every")) or login["repeat"]["every"] < 1:
+        errors.append("[economy.dailyLogin.repeat] every must be a whole number >= 1")
+    _reward(login.get("repeat", {}), "economy.dailyLogin.repeat", errors)
+    for key in [login.get("pickGear")] + [m["gear"] for m in login.get("milestones", []) if "gear" in m]:
+        if key not in ("R", "SR", "S", "SS", "SSS"):
+            errors.append(f"[economy.dailyLogin] {key!r} is not a gear rank")
+
+    tasks = doc.get("dailyTasks", {})
+    groups = [t.get("group") for t in tasks.get("pool", [])]
+    count = 0
+    for g, n in tasks.get("draw", {}).items():
+        count += n
+        if groups.count(g) < n + (1 if g == "goal" else 0):
+            errors.append(f"[economy.dailyTasks] group {g} has too few tasks")
+    if len({t.get("id") for t in tasks.get("pool", [])}) != len(groups) or not groups:
+        errors.append("[economy.dailyTasks] the pool needs unique ids")
+    for t in tasks.get("pool", []):
+        if not _int(t.get("need")) or t.get("need", 0) < 1:
+            errors.append(f"[economy.dailyTasks.{t.get('id')}] need must be a whole number >= 1")
+    for i, row in enumerate(tasks.get("chests", [])):
+        _reward(row, f"economy.dailyTasks.chests[{i}]", errors)
+        if row.get("points", 0) > count * tasks.get("points", 0):
+            errors.append(f"[economy.dailyTasks.chests[{i}]] a day cannot reach {row.get('points')} points")
     if not _int(login.get("adMultiplier")) or login.get("adMultiplier", 0) < 1:
         errors.append("[economy.dailyLogin] adMultiplier must be a whole number >= 1")
 

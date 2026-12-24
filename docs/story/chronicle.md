@@ -94,6 +94,50 @@ Tòa tháp được xây không cửa sổ để người canh không bị cám 
 
 Tại đây Veyrath gục hẳn, và mọi thứ hắn từng nuốt trào ra cùng một lúc. Họ không cảm ơn. Họ không ngoái lại. Họ bay lên như bầy chim nghe tiếng huýt gọi, lao cả về phía Vết Nứt, nơi có thứ gì đó đang gọi họ vào. Rồi bầu trời trống rỗng và rất yên. Rồi từ phía bên kia, vang lên tiếng gõ.
 
+## Chương 4 (Nguyệt Thực)
+
+**4-1 Cầu Thang Không Trăng**
+
+Mỗi bậc thang khắc một lời thề giữ ánh sáng. Từ sau bậc thứ một trăm, nét chữ không còn được khắc bằng đục nữa. Những linh hồn từ cõi sương đã đi lên lối này mà không chạm đất. Chỉ một linh hồn dừng lại để đọc, và đến giờ nó vẫn ở đây, môi mấp máy.
+
+**4-2 Thư Viện Lửa Tà**
+
+Sách cháy mãi mà không hết. Các học giả vẫn ngồi đúng chỗ đêm ấy bắt gặp họ, đọc bằng ánh lửa của chính trang sách, và không ngẩng lên nhìn khách. Họ lật trang bằng những gì còn lại của bàn tay. Thỉnh thoảng một người tìm ra lỗi trong bản văn, và bật cười nhẹ nhõm.
+
+**4-3 Hồ Gương Tàn**
+
+Mặt hồ còn giữ vầng trăng của đêm cuối cùng, vừa qua độ tròn. Đó là vầng trăng duy nhất còn lại, nên người ta tìm đến ngắm. Ai cúi xuống sẽ thấy chính mình nằm dưới nước, mặt ngửa lên, rất kiên nhẫn. Trên bờ đầy những đôi giày, xếp ngay ngắn từng cặp.
+
+**4-4 Dàn Xướng Câm**
+
+Dàn xướng bị cấm dừng lại trước khi câu chú được đọc trọn. Trong câu ấy có một nét sai, nên nó không bao giờ trọn được. Giờ họ không còn giọng, nhưng những cái miệng vẫn giữ nhịp. Sau mỗi câu họ chừa một khoảng lặng, vừa đúng bằng một giọng nữa.
+
+**4-5 Thánh Vực Tàn Nguyệt**
+
+Khi trăng tắt, Ysmera cho khóa cửa, rồi rút ánh sáng của các học giả, hết người này đến người khác, cất vào sau xương sườn mình. Bà gọi đó là giữ họ an toàn. Khi bà gục, ánh sáng thoát ra, nhưng không trở về nhà. Nó bay lên, và trong một khoảnh khắc soi rõ thứ đang treo phía trên Thánh Vực. Đó là một bàn thờ.
+
+## Chương 5 (Nhật Thực)
+
+**5-1 Con Đường Không Bình Minh**
+
+Đêm ấy nhiều thứ đã rơi ngược lên trời. Con đường được lát bằng chính chúng: những cánh cửa, những miệng giếng, một cỗ xe còn nguyên con ngựa, những người đã cố bám lại. Ai đó khéo tay đã ghép chúng thật khít. Khó bước qua nhất là những cánh cửa. Chúng vẫn khóa, và vẫn có người đang thử tay nắm.
+
+**5-2 Tuyến Đầu Còn Đứng**
+
+Đội tiên phong của Quân Đoàn Thành Lũy vẫn giữ hàng ở đây. Cánh trái chưa lùi một bước. Lệnh rút lui chưa từng được nghe thấy, nên cũng chưa từng bị làm trái. Không còn ai trong hàng có gương mặt. Khi một người đội trưởng đi ngang, tất cả đều quay đầu nhìn theo.
+
+**5-3 Hàng Ghế Nhân Chứng**
+
+Khách mời được xếp những chỗ ngồi dễ nhìn. Đệm rất êm. Dây buộc được bọc nhung, vì Dòng Tu không muốn ai bị đau trong lúc xem. Không ghế nào trống. Người ta bảo họ rằng nghi lễ sắp bắt đầu, và chưa ai tiện hỏi lại.
+
+**5-4 Bàn Thờ Không Tên**
+
+Thanh kiếm Valeria đặt xuống vẫn nằm ở đây. Nó sạch bong. Quanh nó còn nhiều thanh khác, và chúng thì không. Trên bàn thờ không khắc tên, chỉ có danh sách những người từng được hỏi, cạnh mỗi người một dấu đánh. Cạnh một cái tên không có dấu nào, và trang giấy ở chỗ ấy đã mòn thủng vì bị chạm vào quá nhiều.
+
+**5-5 Nhật Thực Đen**
+
+Morvane chết khi vẫn còn đang đếm, vẫn thiếu một người. Rồi Nhật Thực Đen cử động, và người ta thấy nó chưa từng là một mặt trời bị che. Nó là một con mắt, và trước đó nó nhắm. Đã có một buổi bình minh. Nó dài đúng một hơi thở, và rất đẹp. Tiếng gõ đã dừng. Không ai gõ một cánh cửa đang mở.
+
 ## Mười hai Thánh vật
 
 **Chuông Vỡ**

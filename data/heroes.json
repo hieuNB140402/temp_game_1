@@ -239,8 +239,10 @@
         "parryBreak": 6,
         "weakDealt": 0.15,
         "dark": {
-          "dealt": 0.2,
-          "taken": 0.25,
+          "dealt": 0.35,
+          "dealtMax": 0.5,
+          "overheal": 2.0,
+          "taken": 0.5,
           "steal": 0.015,
           "atHp": 0.5
         }

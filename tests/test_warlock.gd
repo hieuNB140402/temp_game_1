@@ -1,7 +1,7 @@
 extends SceneTree
 ## Headless tests for the Lantern Warlock (data/enemies.json "enemy_lantern_warlock", approved 2026-12-23): a normal B enemy cut from the owner's one 64x64 picture, who stays
 ## where he stands and lets demons hit. His data (stats from a sim, three attacks, which hits can be parried), clips, sheets and points, his Vietnamese, his sounds, his place (one
-## of the five B enemies every normal node and every mode's NORMAL pool draws from), real enemy turns, and in a real battle scene the effects that change with the defence
+## of the six B enemies every normal node and every mode's NORMAL pool draws from), real enemy turns, and in a real battle scene the effects that change with the defence
 ## ("until" / "on" of EnemyMoveDirector: the demon's hand is gone the moment it is parried, the hell gate only when he is broken).
 ##   godot --headless --path . -s tests/test_warlock.gd        (prints WARLOCKTEST pass=N fail=M)
 var ok: int = 0
@@ -126,30 +126,31 @@ func test_data() -> void:
 
 
 func test_pools() -> void:
-	var five: Array = ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", ID]
+	var six: Array = ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", ID, "enemy_eclipse_cantor"]
 	var normals: int = 0
 	var off: int = 0
 	var others: int = 0
 	for v: Variant in _json("res://data/stages.json")["stages"]:
+		if int((v as Dictionary).get("chapter", 1)) > 3: continue   # chapters 4 and 5 have pools of their own (test_sky)
 		for n: Variant in (v as Dictionary).get("nodes", []):
 			var nd: Dictionary = n as Dictionary
 			if str(nd.get("role", "")) == "NORMAL":
 				normals += 1
-				if nd.get("enemyPool", []) != five: off += 1
+				if nd.get("enemyPool", []) != six: off += 1
 			elif EnemyPool.fields(nd, ID): others += 1
-	chk("he shares all 42 normal nodes with the other four B enemies (%d, %d off)" % [normals, off], normals == 42 and off == 0)
+	chk("he shares all 42 normal nodes with the other five B enemies (%d, %d off)" % [normals, off], normals == 42 and off == 0)
 	chk("no elite or boss node fields him", others == 0)
 	var modes: Dictionary = _json("res://data/modes.json")
 	var lists: Array = [modes["trial"]["pools"]["NORMAL"], modes["abyss"]["pools"]["NORMAL"]]
 	for t: Variant in modes["treasure"]["tiers"]: lists.append((t as Dictionary)["pools"]["NORMAL"])
-	chk("so do the modes' five normal pools", lists.size() == 5 and lists.all(func(l: Variant) -> bool: return (l as Array) == five))
+	chk("so do the modes' normal pools, with the Eclipsed Knight", lists.size() == 5 and lists.all(func(l: Variant) -> bool: return (l as Array) == six + ["enemy_eclipsed_knight"]))
 	var em: Node = root.get_node("ExpeditionManager")
 	var seen: int = 0
 	for i: int in range(100):
 		em.call("start_stage_expedition", 1, 1)
 		if str(((em.get("nodes") as Array)[0] as Dictionary).get("enemyId", "")) == ID: seen += 1
 	em.set("active_run", false)
-	chk("1-1's first node meets him about a fifth of the time (%d / 100)" % seen, seen >= 6 and seen <= 40)
+	chk("1-1's first node meets him about a sixth of the time (%d / 100)" % seen, seen >= 6 and seen <= 40)
 
 
 func _all(r: Array, n: int, what: String) -> bool:

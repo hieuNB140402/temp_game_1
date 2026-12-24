@@ -44,7 +44,7 @@ func _ready() -> void:
 	if bus != null:
 		bus.connect("ad_reward_granted", _on_ad_reward_granted)
 		bus.connect("ad_failed_or_closed", _on_ad_failed_or_closed)
-		bus.connect("expedition_node_changed", func(_i: int, _t: int, _tp: String) -> void: refresh_strip())
+		bus.connect("expedition_node_changed", func(_i: int, _t: int, _tp: String) -> void: refresh_strip(); BattleBackdrop.dress(_hud.get_parent(), _em()))
 		bus.connect("defense_resolved", _on_defense_resolved)   # a method: it goes with the scene
 
 func _on_defense_resolved(result: String, _damage: int) -> void: TreasureOverlay.on_defense(self, result); BossRushOverlay.on_defense(self, result); SurvivalOverlay.on_defense(self, result)

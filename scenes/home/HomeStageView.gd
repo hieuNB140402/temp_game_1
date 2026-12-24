@@ -37,7 +37,7 @@ var daily_btn: HomeIconButton
 var tabs: Dictionary = {}   # screen -> its button
 var today: TodayStrip
 var next_goal: NextGoalBar
-var _quests: HomeIconButton
+var quests_btn: HomeIconButton
 var _back: HomeScenery
 var _front: HomeScenery
 var _hero_anchor: Node2D
@@ -62,7 +62,7 @@ func _ready() -> void:
 	_front.front = true
 	add_child(_front)
 	daily_btn = _side_button(self, "DailyBtn", "daily", "DAILY", daily_pressed)
-	_quests = _side_button(self, "QuestsBtn", "quests", "QUESTS", quests_pressed)
+	quests_btn = _side_button(self, "QuestsBtn", "quests", "QUESTS", quests_pressed)
 	today = TodayStrip.new()
 	add_child(today)
 	next_goal = NextGoalBar.new()
@@ -199,7 +199,7 @@ func _build_play() -> void:
 ## The stage banner; `curse_mark` (best Curse count, 0-3) adds violet skulls; `cursed` shows the CURSED tab under the banner.
 func set_stage(title: String, boss: bool, mutator: String, curse_mark: int = 0, cursed: bool = false) -> void:
 	stage_lbl.text = title
-	UiKit.fit_font(stage_lbl, 646.0, 33)   # the banner holds 648 px: a long Vietnamese name gets a smaller size
+	UiKit.fit_font(stage_lbl, 620.0, 33)   # the banner holds 632 px: a long Vietnamese name gets a smaller size
 	for c: Node in _tags.get_children():
 		c.queue_free()
 	if boss:
@@ -208,6 +208,10 @@ func set_stage(title: String, boss: bool, mutator: String, curse_mark: int = 0, 
 		_add_tag("drop", "POISON", Color(0.5, 0.95, 0.55))
 	elif mutator == "BLIND_FOG":
 		_add_tag("fog", "FOG", UiKit.CYAN)
+	elif mutator == "HOLLOW_MOON":
+		_add_tag("st_moon_dark", "MOON", Color("b9a4f0"))
+	elif mutator == "BLACK_FLAME":
+		_add_tag("st_black_fire", "BLACK SUN", Color("ff8a5c"))
 	CursedButton.add_marks(_tags, curse_mark)
 	_tags.visible = _tags.get_child_count() > 0
 	_cursed.visible = cursed
@@ -236,8 +240,8 @@ func _relayout() -> void:
 	var h: float = size.y
 	var cx: float = w * 0.5
 	daily_btn.position = Vector2(18.0, 22.0)
-	_quests.position = Vector2(w - 18.0 - SIDE.x, 22.0)
-	daily_btn.size = SIDE; _quests.size = SIDE
+	quests_btn.position = Vector2(w - 18.0 - SIDE.x, 22.0)
+	daily_btn.size = SIDE; quests_btn.size = SIDE
 	today.position = Vector2(18.0 + SIDE.x + 12.0, 22.0)
 	today.size = Vector2(w - 2.0 * today.position.x, SIDE.y)
 	next_goal.position = Vector2(18.0, 22.0 + SIDE.y + 12.0)

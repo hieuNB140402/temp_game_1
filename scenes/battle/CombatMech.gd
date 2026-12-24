@@ -168,6 +168,7 @@ func victory_loot(fsm: BattleFSM, bonus_loot: Dictionary) -> Dictionary:
 # ------------------------------------------------------------------ Perfect Chain
 
 func on_defense(fsm: BattleFSM, outcome: String) -> void:
+	if fsm.run_fx.sky != null: fsm.run_fx.sky.on_defense(outcome)   # a Perfect puts the black flames out
 	if hero != null: hero.on_defense(fsm, outcome)   # Aldric's Counter slashes back
 	if outcome == "PERFECT_PARRY" or outcome == "PERFECT_DODGE":
 		chain += 1
@@ -222,6 +223,10 @@ func after_skill(fsm: BattleFSM, skill: Dictionary) -> void:
 ## The enemy's hit on the hero after the formula (BattleFSM): Aldric's Weak and Shield.
 func incoming(res: Dictionary, hp_before: int) -> Dictionary:
 	return hero.incoming(res, hp_before) if hero != null else res
+
+
+func take_heal(fsm: BattleFSM, amount: int) -> int: return hero.take_heal(fsm, amount) if hero != null else amount
+func heal_room(fsm: BattleFSM) -> int: return hero.heal_room(fsm) if hero != null else 1 << 30
 
 
 # ------------------------------------------------------------------ Fog (late, colourless cues)

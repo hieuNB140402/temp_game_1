@@ -4,6 +4,8 @@
 The feet and the grip lead: legs and arms are solved to them (two bones, bent to the side of the rest pose, stretched when too short)."""
 import math
 
+from sword import TURN
+
 JOINTS = {   # part: (parent, pivot in cells)
     "hips": ("", (38.5, 42)), "torso": ("hips", (38.5, 38)), "head": ("torso", (40, 20.5)), "hair_back": ("head", (33.5, 17)), "hair_tips": ("hair_back", (22.5, 20)),
     "hair_a": ("hair_back", (24.5, 15.8)), "hair_b": ("hair_tips", (18, 20)), "hair_c": ("hair_tips", (19.5, 24.5)), "hair_d": ("hair_back", (28, 28)),
@@ -85,6 +87,7 @@ def solve(p: dict) -> dict:
     bx, by, ba = g("blade")
     P = JOINTS["blade"][1]
     s.put_world("blade", P[0] + bx, P[1] + by, ba)
+    u = min(1.0, abs(wrap(ba)) / 16.0); s.out["blade"] = (*s.out["blade"][:2], s.out["blade"][2] + TURN * u * u * (3 - 2 * u), 1.0)   # w keeps the sword's true line for the clips and the effects
     s.put("raise_n"); s.put("raise_f")
     s.put("hand_n", rot=r("hand_n")); s.put("hand_f", rot=r("hand_f"))
     s.stretch = {}

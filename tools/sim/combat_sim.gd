@@ -7,6 +7,7 @@ extends SceneTree
 ## measure: the data as it is. solve: per node, atkScale from the hits-to-kill target (analytic), then hpScale by iterating the sim until the actions match
 ## the aim; writes {"ch:st": [{node index: {hpScale, atkScale}}]} to the out file (it never edits data/stages.json).
 ## Env SIMENEMY=<enemy id>: only the nodes that field it, against it alone.
+## Env SIMSTATS=<hp,attack,defense,gauge>: that enemy with these base stats instead of the data.
 ## Env BUILD=starter: the hero has only his free skills (skill_tree.json nodes that cost nothing), plus the ones in PLUS=<skill id,...>; GEAR=<level a stage, comma separated>
 ## wears those levels instead of the reference gear (tools/sim/newcomer_gear.py gives what a new player really has); BYMOVE=1 prints the casts per fight.
 ## Parry model: every enemy hit is answered with a tap offset from its impact by N(0, sigma) ms (Dodge for unblockable hits).
@@ -135,7 +136,7 @@ func _fight(stage: Dictionary, node: Dictionary, sigma: float) -> Dictionary:
 	var fsm := BattleFSM.new()
 	fsm.auto_process = false
 	root.add_child(fsm)
-	fsm.start_expedition_node(hero_id, stage, node, RunEffects.build([], {}, "NONE"), {})
+	fsm.start_expedition_node(hero_id, stage, node, RunEffects.build([], {}, str(stage.get("mutator", "NONE")) if not ((dm.get_mutator(str(stage.get("mutator", "NONE"))) as Dictionary).get("sky", {}) as Dictionary).is_empty() else "NONE"), {})   # the skies of chapters 4 and 5 count; miasma and fog never did
 	fsm.hero_data["skillIds"] = ({"aldric": ALDRIC_BUILD, "samurai": SAMURAI_BUILD, "althea": ALTHEA_BURST if OS.get_environment("ALTHEA") == "burst" else ALTHEA_BUILD, "valeria": VALERIA_STORM if OS.get_environment("VALERIA") == "storm" else VALERIA_BUILD}[HEROES.find_key(hero_id)] as Array).duplicate()
 	if OS.get_environment("BUILD") == "starter": fsm.hero_data["skillIds"] = _starter_build()
 	staggers = 0
@@ -228,7 +229,7 @@ func _solve_atk(enemy: Dictionary, hero: Dictionary, hits: float) -> float:
 
 
 func _role_key(node: Dictionary, is_last: bool, pool_enemy: Dictionary) -> String:
-	if str(pool_enemy.get("rank", "")) == "S": return "BOSS"
+	if str(pool_enemy.get("rank", "")) == "S" or (is_last and not node.has("enemyPool")): return "BOSS"   # 4-5 and 5-5: an A enemy stands in for the boss
 	if str(node.get("role", "")) == "NORMAL": return "NORMAL"
 	return "FINAL" if is_last else "ELITE"
 
@@ -272,8 +273,16 @@ func _initialize() -> void:
 	var gauge: Dictionary = (CombatMech.cfg()["stagger"] as Dictionary).get("gaugeMultByRank", {}).duplicate() if (CombatMech.cfg()["stagger"] as Dictionary).has("gaugeMultByRank") else {"B": CombatMech.gauge_mult(), "A": CombatMech.gauge_mult(), "S": CombatMech.gauge_mult()}
 	for part: String in gauge_arg.split(",", false): gauge[part.get_slice("=", 0)] = float(part.get_slice("=", 1))
 	_set_gauge(gauge)
+	if OS.get_environment("SIMSTATS") != "":   # try base stats on SIMENEMY: "hp,attack,defense,gauge"
+		var v: PackedStringArray = OS.get_environment("SIMSTATS").split(",")
+		(dm.get_enemy(OS.get_environment("SIMENEMY")) as Dictionary)["baseStats"] = {"maxHp": int(v[0]), "attack": int(v[1]), "defense": int(v[2]), "maxBreakGauge": int(v[3])}
 	SkillLevels.sim_level = int(OS.get_environment("SKLV"))   # every skill at this level; SKPCT: the growth a level
 	if OS.get_environment("SKPCT") != "": (dm.get_skill_levels() as Dictionary)["effectPerLevel"] = float(OS.get_environment("SKPCT"))
+	if OS.get_environment("SKY") != "":   # SKY=foe,hero,burn: other strengths for the skies of chapters 4 and 5, e.g. 0.25,0.25,0.01
+		var sky: PackedStringArray = OS.get_environment("SKY").split(",")
+		var moon: Dictionary = (dm.get_mutator("HOLLOW_MOON") as Dictionary)["sky"] as Dictionary
+		moon["foeDmgPct"] = float(sky[0]); moon["heroDmgPct"] = float(sky[1])
+		((dm.get_mutator("BLACK_FLAME") as Dictionary)["sky"] as Dictionary)["burnPct"] = float(sky[2])
 	print("hero %s  fights %d  sigma %.0f ms  mode %s  gauge %s" % [hero_id, fights, sigma, mode, JSON.stringify(gauge)])
 	var result: Dictionary = {}
 	if mode == "solve":

@@ -14,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import valeria_anims  # noqa: E402
 from edits import KNEEL, OVER  # noqa: E402
 from figure import Z, build  # noqa: E402
+from sword import TIP  # noqa: E402
 from valeria_pose import JOINTS, solve  # noqa: E402
 
 G, DISPLAY = 6, float(os.environ.get("VAL_SCALE", "0.709"))
@@ -81,7 +82,7 @@ def main():
     ground = [round(c * DISPLAY, 4) for c in to_rig(STAND_X, FLOOR)]
     p = JOINTS["blade"][1]
     rig = {"ghost": "#00000000", "counter_step": list(valeria_anims.COUNTER_STEP), "size": SIZE, "scale": DISPLAY, "filter": "linear", "grid": G, "offset": [-ground[0], -ground[1]], "ground": ground,
-           "blade": {"tip": [round((75.8 - p[0]) * G, 2), round((4.7 - p[1]) * G, 2)]}, "parts": lst, "strike_reach": 199, "ash": {"edge": ["#FFD9A6", "#E8323E", "#86101F"] if not dark else ["#FF5A5A", "#C01834", "#5A1E78"], "top": 396 + SKY * G, "bottom": 716 + SKY * G}, "swaps": {n: [n, *[k for k in heads if slot_of(k) == n]] for n in dict.fromkeys(map(slot_of, heads))}}
+           "blade": {"tip": [round((TIP[0] - p[0]) * G, 2), round((TIP[1] - p[1]) * G, 2)]}, "parts": lst, "strike_reach": 199, "ash": {"edge": ["#FFD9A6", "#E8323E", "#86101F"] if not dark else ["#FF5A5A", "#C01834", "#5A1E78"], "top": 396 + SKY * G, "bottom": 716 + SKY * G}, "swaps": {n: [n, *[k for k in heads if slot_of(k) == n]] for n in dict.fromkeys(map(slot_of, heads))}}
     rig["anims"] = {n: {**bake(d, l, f, n), **(x[0] if x else {})} for n, (d, l, f, *x) in valeria_anims.CLIPS.items()}
     def upright(clip, picture, r):   # None: turned back every moment by just what its slot has turned
         if r is not None: return [[0.0, 0.0, 0.0, r, 1, 1, "l"]]

@@ -145,7 +145,7 @@ func submit_defense_tap(action: String) -> Dictionary:
 func resolve_revive(accepted: bool) -> void:
 	if current_state != State.REVIVE_PROMPT: return
 	if not accepted: change_state(State.BATTLE_DEFEAT); return
-	revive_used = true; _flags["reviveGrace"] = true; player_hp = maxi(1, roundi(float(player_max_hp) * 0.60))
+	revive_used = true; _flags["reviveGrace"] = true; player_hp = clampi(roundi(float(player_max_hp) * 0.60), 1, mech.heal_room(self))
 	var em: Node = (Engine.get_main_loop() as SceneTree).root.get_node_or_null("ExpeditionManager")
 	if em != null and bool(em.get("active_run")): em.set("second_wind_used", true)
 	(_statuses["player"] as Array).clear(); is_player_turn = true
@@ -161,14 +161,15 @@ func step_combat(delta_ms: int) -> void:
 	if delta_ms <= 0: return
 	_state_elapsed_ms += delta_ms
 	match current_state:
-		State.PLAYER_ACTION: _step_action_timeline(_active_skill, PLAYER_IMPACT_MS + SkillEffects.timeline_extra_ms(_active_skill), PLAYER_ACTION_DURATION_MS + SkillEffects.timeline_extra_ms(_active_skill))
+		State.PLAYER_ACTION: _step_action_timeline(_active_skill, SkillEffects.land_ms(_active_skill, PLAYER_IMPACT_MS), PLAYER_ACTION_DURATION_MS + SkillEffects.timeline_extra_ms(_active_skill))
+		State.TURN_START: moves.rest_over(self)
 		State.ENEMY_TELEGRAPH:
 			if _state_elapsed_ms >= moves.hold_ms(self): _begin_enemy_hit_resolve()
 		State.ENEMY_HIT_RESOLVE: _process_enemy_hit_timeline()
 		State.PLAYER_COUNTERATTACK: _step_action_timeline(_active_skill, COUNTER_IMPACT_MS + COUNTER_LEAD_MS, COUNTER_DURATION_MS + COUNTER_LEAD_MS)
 
 func _enter_turn_start() -> void:
-	change_state(State.TURN_START); _tick_active_statuses()
+	_flags["rest"] = false; change_state(State.TURN_START); _tick_active_statuses()
 	if karma != null: karma.on_turn_start(is_player_turn)
 	relics.on_turn_start(is_player_turn)
 	if is_player_turn: SkillEffects.tick_buffs(player_stats, _buffs); mech.on_player_turn(self)
@@ -184,9 +185,8 @@ func _enter_turn_start() -> void:
 		if mech.hero != null and mech.hero.turn_scene(self): return   # Valeria changes by herself, then acts
 		change_state(State.PLAYER_DECISION)
 		_autoload("EventBus").emit_signal("enemy_intent_updated", str(active_attack.get("intentIcon", "SLASH")), active_attack.get("hits", []).size()); return
-	hit_index = 0; all_hits_parried = true; _flags["anyParry"] = false
-	_flags["hitCue"] = false; _flags["feintCue"] = false; _flags["strikeCue"] = false
-	affixes.on_enemy_turn(self); moves.on_enemy_turn(self); change_state(State.ENEMY_TELEGRAPH)   # Regenerating mends as its turn starts
+	hit_index = 0; all_hits_parried = true; _flags["anyParry"] = false; _flags["hitCue"] = false; _flags["feintCue"] = false; _flags["strikeCue"] = false
+	_flags["rest"] = true   # a short rest after the hero's turn, then EnemyMoves.rest_over starts the attack
 
 func _begin_enemy_hit_resolve() -> void:
 	var over: int = maxi(0, _state_elapsed_ms - moves.hold_ms(self))   # the last frame ran past the hold: the hits keep the clips' clock
@@ -239,7 +239,7 @@ func _resolve_skill_against_enemy(skill_in: Dictionary, extra_ap: int) -> void: 
 
 func _apply_enemy_hit_to_player(hit: Dictionary) -> void:
 	all_hits_parried = false; mech.on_defense(self, "HIT")
-	var res: Dictionary = CombatFormula.resolve_enemy_hit(enemy_data, passives.shape_hit(self, hit), player_stats, player_hp, enemy_atk_scale * affixes.atk_mult)
+	var res: Dictionary = CombatFormula.resolve_enemy_hit(enemy_data, passives.shape_hit(self, hit), player_stats, player_hp, enemy_atk_scale * affixes.atk_mult * run_fx.foe_mult())
 	res = mech.incoming(karma.modify_incoming(res, player_hp) if karma != null else res, player_hp)   # Aldric's Weak and Shield
 	player_hp = int(res["hp"])
 	if not (res["status"] as Dictionary).is_empty(): (_statuses["player"] as Array).append(res["status"])
@@ -279,7 +279,7 @@ func _tick_active_statuses() -> void:
 	_autoload("EventBus").emit_signal("unit_hp_changed", is_player_turn, player_hp if is_player_turn else enemy_hp, player_max_hp if is_player_turn else enemy_max_hp)
 
 func _heal_player(amount_in: int) -> void:
-	var amount: int = RunRules.heal(self, EnemyPassives.heal_amount(self, amount_in)) if player_hp > 0 else 0   # Rust and a run's rule (No Respite) cut every heal
+	var amount: int = mech.take_heal(self, RunRules.heal(self, EnemyPassives.heal_amount(self, amount_in))) if player_hp > 0 else 0   # Rust and a run's rule (No Respite) cut every heal; Valeria's form has a ceiling
 	if amount <= 0 or player_hp <= 0: return
 	player_hp = mini(player_max_hp, player_hp + amount); var bus: Node = _autoload("EventBus")
 	bus.emit_signal("unit_hp_changed", true, player_hp, player_max_hp); bus.emit_signal("unit_healed", true, amount)

@@ -1,7 +1,7 @@
 """Valeria Veyr, everything from the owner's pictures to the game's files (needs numpy, scipy and Pillow):
 <venv python> -I build.py <work dir> <project dir> [rig|fx]
 rig: both forms from source/ > one rig.json; the Corrupted form keeps only its own pictures (rig/dark/) and origins ("forms", RigForm.gd).
-fx: the 60 fps sheets (fx/states.py, fx/cuts.py, fx/rim.py), then packed (art_src/enemy_veyrath/fx/pack.py)."""
+fx: the 60 fps sheets (fx/states.py, fx/cuts.py, fx/rim.py, fx/abyss.py), then packed (art_src/enemy_veyrath/fx/pack.py)."""
 import json
 import os
 import shutil
@@ -28,7 +28,7 @@ def rig(work, game):
         for f in (work / src).glob("*.png"):
             if not f.name.startswith("_") and f.name != "portrait.png":
                 shutil.copy(f, dst / f.name)
-    one["forms"] = {"dark": {"dir": "dark/", "ash": two["ash"], "origins": {p["name"]: p["origin"] for p in two["parts"] if p["origin"] != at[p["name"]]}}}
+    one["forms"] = {"dark": {"aura": ["#0E0718", "#2A1048", "#5A2288", "#A01E3C"], "dir": "dark/", "ash": two["ash"], "origins": {p["name"]: p["origin"] for p in two["parts"] if p["origin"] != at[p["name"]]}}}
     (out / "rig.json").write_text(json.dumps(one, separators=(",", ":")))
 
 
@@ -39,6 +39,8 @@ def fx(work, game):
     run("fx/states.py", raw)
     run("fx/cuts.py", raw)
     run("fx/rim.py", work / "rig", raw, *RIM.split())
+    run("fx/abyss.py", work / "rig", raw)
+    shutil.rmtree(raw / "mask")
     out = game / "assets/sprites/vfx/hero_valeria"
     for d in raw.iterdir():
         (out / d.name).mkdir(parents=True, exist_ok=True)

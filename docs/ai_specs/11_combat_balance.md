@@ -117,6 +117,8 @@ At sigma 130 she wins 66% / 69% of the Veyrath fights (Aldric 43% and the samura
 
 Valeria Veyr (440 HP, 56 ATK, 22 DEF; 2026-12-23, 60 fights a node on 3-3 and 3-5, sigma 90; `combat_sim.gd ... valeria`, a Mark spending loadout with Ashen Awakening / the same without it (env `AWAKEN=0`) / a loadout that keeps the Marks on (env `VALERIA=storm`)):
 
+Her Corrupted form since Task 20.65 (2026-12-24: +35% dealt growing to +50% by healing over the edge, +50% taken, HP capped at 50%), Veyrath on 3-5, 60 fights each: the skill used early wins 97% in 15 actions at sigma 90 and 20% at sigma 130; left to change by herself 100% in 21 and 43% (before: 100% in 18 and 65%; 100% in 21.5 and 48%). The skill is a gamble for a player who parries well.
+
 | Enemy | Actions target | sigma 90 | Staggers / fight |
 |---|---|---|---|
 | Normal (B) | 5 - 7 | 5.0 - 5.2 | 0.28 - 0.62 |
@@ -166,12 +168,24 @@ The Lantern Warlock came later the same day (220 / 35 / 10 / 70, approved 2026-1
 | Enemy | Actions | Staggers / fight | Attacks to kill | Worst hit |
 |---|---|---|---|---|
 | Lantern Warlock | 4.8 / 4.1 | 0.31 / 0.40 | 8.2 / 7.2 | 9.5% / 10.8% |
+| Eclipse Cantor (230 / 38 / 10 / 80, approved 2026-12-24, 40 fights a stage) | 5.2 / 4.3 | 0.19 / 0.28 | 8.5 / 7.5 | 9.5% / 10.8% |
 | Gargoyle | 4.7 / 4.2 | 0.21 / 0.20 | 9.2 / 8.1 | 9.1% / 10.3% |
 | Gargoyle Spearman | 4.8 / 4.3 | 0.20 / 0.20 | 9.2 / 8.1 | 9.1% / 10.3% |
 | Kobold Mage | 4.1 / 3.9 | 0.08 / 0.11 | 6.5 / 5.8 | 9.5% / 10.8% |
 | Skullbeak | 4.4 / 4.5 | 0.12 / 0.26 | 6.8 / 6.0 | 8.2% / 9.3% |
 
 His Break gauge is low (70) because two of his six hits can only be dodged, so there is less to parry.
+
+The Eclipsed Knight (2026-12-24, 250 / 38 / 12 / 90, approved): 60 fights a stage, all six in one run, Aldric / the Samurai. "Casual" is parry sigma 150 ms instead of 90. `SIMSTATS=<hp,attack,defense,gauge>` with `SIMENEMY` tries other base stats.
+
+| Enemy | Actions | Actions, casual | HP left, casual | Staggers / fight | Attacks to kill | Worst hit |
+|---|---|---|---|---|---|---|
+| Eclipsed Knight | 4.5 / 4.2 | 6.2 / 4.8 | 81% / 85% | 0.39 / 0.38 | 8.5 / 7.5 | 8.6% / 9.8% |
+| Gargoyle | 4.8 / 4.3 | 6.1 / 4.7 | 80% / 84% | 0.22 / 0.21 | 9.2 / 8.1 | 9.1% / 10.3% |
+| Gargoyle Spearman | 4.7 / 4.3 | 6.1 / 4.7 | 79% / 83% | 0.20 / 0.21 | 9.2 / 8.1 | 9.1% / 10.3% |
+| Kobold Mage | 4.1 / 3.9 | 5.3 / 4.3 | 79% / 84% | 0.09 / 0.12 | 6.5 / 5.8 | 9.5% / 10.8% |
+| Skullbeak | 4.4 / 4.5 | 6.3 / 5.1 | 72% / 75% | 0.13 / 0.24 | 6.8 / 6.0 | 8.2% / 9.3% |
+| Lantern Warlock | 4.8 / 4.1 | 6.5 / 4.7 | 81% / 88% | 0.31 / 0.39 | 8.2 / 7.2 | 9.5% / 10.8% |
 
 ## 5. Break
 
@@ -199,6 +213,16 @@ The Hellfire Samurai builds less Break (his basic attack and his skills give les
 - **A casual player** (sigma 130) wins about half of the Veyrath fights (49%): the owner's S targets (hits to kill 6) leave little room.
 - **Without any defence** no fight is winnable: the damage comes largely from counters, and an undefended hero is down in 8 attacks while the fight lasts 13 actions.
 - **Gear stats** (rank x level) and the chests are TEMPORARY (`10_redesign.md`); the level grows ATK 3 times faster than a rank, so R level 30 equals S level 15.
+
+## 7b. Chapters 4 and 5 (PLAN Task 20.57, approved 2026-12-24)
+
+- `gearLevels` goes on past 3-5: 33, 36, 39, 42, 45, 50, 55, 60, 65, 70. No R item reaches a level over 30: the number stands for the same power in higher ranks (the economy sim gets there by day 12).
+- `atkScale` is solved (`refine`, `SOLVEATK=1`, sigma 90, Aldric), `hpScale` smoothed to an even rise by `tools/sim/ch45_ramp.py tools/sim/ch45_solution.json`. The sim plays these stages under their sky; `SKY=foe,hero,burn` tries other strengths.
+- Measured (50 fights a node, sigma 90): normals 5.5 to 6.4 actions, elites 8.5 to 9.7, finales 10.8 to 12.3, bosses 21. Sigma 130, boss wins: Aldric 74% (4-5) and 42% (5-5), the Samurai 100% and 34%; 3-5's Veyrath is 42% and 20%.
+- The bosses are stand-ins: Vaelor at 4-5, Malvok at 5-5 (7 attacks to kill instead of 6: his hits are heavy). Solve again when Ysmera and Morvane come in.
+- The Eclipse Cantor is the first normal fight of 4-1 to 4-5 and the last one of 4-5, on the `hpScale` above and an `atkScale` of his own (7.25 / 7.95 / 8.65 / 9.30 / 9.90, approved 2026-12-24: on the shared scale he took 9.5 attacks to kill, the aim is 8). At sigma 90: 6.7 to 7.1 actions (Aldric), 5.5 to 5.9 (the Samurai), 100% won, worst hit 10.0 / 10.8%. `ch45_ramp.py` writes the shared scale: run `art_src/enemy_cantor/tools_port/ch4_atk.py <project>` after it.
+- The Eclipsed Knight (Task 20.58) is the first normal fight of 5-1 to 5-5 and the last one of 5-5, on the scales above: 5.4 to 5.8 actions (Aldric), 5.2 to 5.6 (the Samurai) at sigma 90, 100% won, worst hit 9.0 to 9.5%. An `atkScale` solved for him alone is 11.62 / 12.62 / 14.45 / 15.50 / 16.67, within 6%, so the approved numbers stay.
+- The modes do not read these stages; their reference stages end at 3-5.
 
 ## 8. Modes (redesign phase 3)
 

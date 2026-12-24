@@ -286,5 +286,19 @@
  "Demon Grasp": "Quỷ Trảo",
  "Imp Rush": "Tiểu Quỷ Xung Phong",
  "Hellgate": "Cổng Địa Ngục",
- "Skyfall Dive": "Lao Từ Trời"
+ "Broken Verse": "Câu Chú Gãy",
+ "Fallen Moon": "Trăng Rơi",
+ "Total Eclipse": "Nguyệt Thực Toàn Phần",
+ "Vanguard Cuts": "Song Trảm Tiên Phong",
+ "Lightswallow Claw": "Vuốt Nuốt Sáng",
+ "Eclipse Fall": "Nhật Thực Giáng",
+ "Skyfall Dive": "Lao Từ Trời",
+ "Waning moon": "Trăng khuyết",
+ "The moon is dying. It goes out in %s turns: keep a shield or a heal for then.": "Trăng đang tàn. Còn %s lượt nữa sẽ tắt: hãy để dành khiên hoặc hồi máu.",
+ "Dead moon": "Trăng tắt",
+ "The moon is out: the enemy hits %s harder this turn.": "Trăng đã tắt: địch đánh đau hơn %s trong lượt này.",
+ "Moonlight": "Trăng sáng",
+ "The moon is back: you deal %s more damage this turn. Spend your energy now.": "Trăng đã sáng lại: bạn gây thêm %s sát thương trong lượt này. Hãy dùng năng lượng ngay.",
+ "Black flame": "Lửa đen",
+ "Each flame burns your HP at the start of your turn. A Perfect Parry or Dodge puts them all out. Flames: %s.": "Mỗi ngọn thiêu HP của bạn ở đầu lượt. Đỡ hoặc Né Hoàn Hảo sẽ dập hết. Số ngọn: %s."
 }

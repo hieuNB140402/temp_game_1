@@ -14,6 +14,7 @@ const ICON_SIZE: int = 96
 ## The HD icons are filtered smoothly (mipmapped), unlike the rest of the pixel UI.
 const ICON_FILTER: CanvasItem.TextureFilter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 const DOT_PATH: String = "res://assets/sprites/ui/icon_dot.png"
+static var _crisp: ShaderMaterial
 const CHEVRON_PATH: String = "res://assets/sprites/ui/icon_chevron.png"
 const PAUSE_PATH: String = "res://assets/sprites/ui/icon_pause.png"
 const RULES_PATH: String = "res://assets/sprites/ui/icon_rules.png"   # the scroll on the top band
@@ -38,6 +39,11 @@ static func icon(icon_name: String) -> AtlasTexture:
 	var tex := AtlasTexture.new()
 	if icon_name.begins_with("rl_") and ResourceLoader.exists(RELIC_ICON % icon_name):
 		tex.atlas = load(RELIC_ICON % icon_name) as Texture2D
+		tex.region = Rect2(Vector2.ZERO, tex.atlas.get_size())
+		_icons[icon_name] = tex
+		return tex
+	if icon_name.begins_with("st_"):   # a status's picture (StatusBook), "st_moon_dark"
+		tex.atlas = load(StatusBook.DIR + icon_name.substr(3) + ".png") as Texture2D
 		tex.region = Rect2(Vector2.ZERO, tex.atlas.get_size())
 		_icons[icon_name] = tex
 		return tex
@@ -110,6 +116,13 @@ static func dot_texture() -> Texture2D:
 
 
 ## Chevron icon: dir = -1 points left, +1 points right (the source points right).
+## A pixel picture shown at a size that is not a whole multiple of its own: no missing or fat lines of pixels.
+static func crisp(t: TextureRect) -> void:
+	t.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	if _crisp == null: _crisp = ShaderMaterial.new(); _crisp.shader = load("res://assets/shaders/crisp_scale.gdshader") as Shader
+	t.material = _crisp
+
+
 static func chevron(dir: int) -> Texture2D:
 	var src: Texture2D = load(CHEVRON_PATH) as Texture2D
 	if dir > 0 or src == null:

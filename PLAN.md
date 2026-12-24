@@ -884,6 +884,11 @@
   - The posters are painted by `art_src/ui_modes/archive_posters.py` into `ui/archive_posters.png` (128 KB); what it shares with `posters.py` is now `poster_kit.py` (the MODES sheet comes out the same byte for byte). `ModePoster.cut` shows a cell of any such sheet.
   - DoD: every suite but `test_stand_home` (nothing in the fights changed), layout in both languages, bot, data validation. Not seen on a phone.
 
+- [x] **Task 20.55: leaving the app pauses the fight** DONE 2026-12-24
+  - Owner: "Màn play, khi thoát game (về màn hình chính thiết bi) thì sẽ tạm dừng game (hiển thị dialog pause)".
+  - `PauseMenu` opens on `NOTIFICATION_APPLICATION_PAUSED` (home button, another app, the screen off), in every mode; the fight waits until RESUME. Nothing opens over a result dialog, or over a sheet being read, which has already stopped the fight.
+  - DoD: `test_battle_hud` (291, in real time: with `--fixed-fps 60` its time scale check fails, with or without this task), `test_bossrush`, `test_run_rules`; on the Pixel 3 with the test app: home button and screen off both come back to the dialog, Back resumes.
+
 - [x] **Task 20.56: the Skullbeak's motion and effects redone** DONE 2026-12-24
   - Owner: "Làm lại hiệu ứng và hành động của Skillbeak". The last enemy of the review of Task 20.21: black feathers, smoke and dark blood instead of steel arcs and red stars. The idle, the hit times, the damage and every parry / dodge stay as they were.
   - States: hurt, stagger (thrown up, reels, sinks onto its two wings; three small crows circle) and defeat (tries to fly off, a wing snaps, it falls and comes apart into plumes).
@@ -893,13 +898,74 @@
   - Sounds: the two rakes are new, the feather is one blade instead of a flurry, everything else moved to the new beats; the voice is the approved one.
   - DoD: every suite, two bots, data validation in a copy. Not played on a phone.
 
+- [x] **Task 20.57: chapters 4 and 5, the lunar and the solar eclipse** DONE 2026-12-24
+  - Owner: "Chế độ cốt truyện, tôi muốn kéo dài thêm 2 chương nữa là nguyệt thực và nhật thực". Ten stages (4-1 to 5-5, 30 in all), storyline, bosses, rules and numbers each approved.
+  - Rules (`SkyRule`, `SkyHud`): chapter 4's moon wanes for two turns, goes dark (enemy hits +25%), then shines (hero hits +25%); chapter 5's black flames burn 1% of Max HP each, up to three, and one Perfect puts them out.
+  - Ten chronicle passages and four dictionary entries in both languages; temporary backgrounds (the old one recoloured).
+  - Stand-ins: Vaelor and Malvok for the new bosses Ysmera and Morvane, old enemies for the Eclipse Cantor and the Eclipsed Knight (made in other sessions). Art descriptions: `art_src/asset_prompt/BOSS_CH45_PROMPT.md`, `BACKGROUND_PROMPT.md`.
+  - A save that had cleared 3-5 opens 4-1 when it loads (`SaveMigration.open_next_stage`): it would have been stuck.
+  - DoD: 53 suite runs (the new `test_sky` among them), `test_fight_space`, two bots, data and language validation on the ported code; `test_stand_home` in the working copy. Numbers from the sims (specs 11 and 12). Not played on a phone.
+
+- [x] **Task 20.58: the Eclipsed Knight, a new normal enemy** DONE 2026-12-24
+  - Owner: a normal enemy from his pictures (`~/Downloads/quai vat`), once a knight under Aldric, swallowed by the eclipse, "Độ khó: Vừa"; name, layers, rig and three skills. Kỵ Sĩ Nhật Thực: the man on Aldric's left (the Relic Oathkeeper's Guard is a plate of his).
+  - 30 layers and a second pair of legs seen from the side (his fourth picture) on one rig; idle, hurt, stagger, recover, defeat; `art_src/enemy_eclipsed/design_turns.md`.
+  - Vanguard Cuts (0.5 + 0.7), Lightswallow Claw (0.6 dodge only + 0.7), Eclipse Fall (0.4 + 0.4 + 1.0 dodge only, under a dark sky). New: an attack's `skySun: false` keeps Veyrath's sun out of its `darkSky`; a rig loop's `z` puts it among the parts.
+  - 250 / 38 / 12 / Break 90 from a sim beside the other five (spec 11 section 4; `combat_sim.gd` takes `SIMSTATS`). He leads chapter 5 (the first normal fight of each of its stages, 5-5's last one too) and is one of six in the modes' five NORMAL pools; chapters 1 to 3 keep the old five (the owner settled two different answers). In chapter 5 his own attack scale would be within 6% of the approved one, so no number there changed.
+  - 22 sounds mixed from 17 CC0 recordings the owner let me download, a palette of his own (the first version sounded like the other enemies). ARCHIVE page: portrait, three story parts, both languages.
+  - `EnemyRigFx`: a rig without a "head" joint leaked one node a fight (found by the bot); fixed.
+  - DoD: every suite, two bots, data and text validation in a copy that has chapters 4 and 5. Not played on a phone; the modes were not simmed again.
+
+- [x] **Task 20.59: the Eclipse Cantor, a normal enemy who reads a broken verse** DONE 2026-12-24
+  - Owner: a new normal enemy from two 64 x 64 pictures, once a fellow of Althea, corrupted, a caster; a name, layers and a rig (one picture fills what the other hides), three skills, medium difficulty. Reviewed step by step.
+  - Named Eclipse Cantor ("Kẻ Xướng Nguyệt Thực"), rank B, 230 / 38 / 10 / Break 80 from a sim (spec 11 section 4). He shares every normal node of chapters 1 to 3 and the modes' NORMAL pools, and leads chapter 4 (the first normal fight of every stage and the last one of 4-5 are his alone): the owner chose both.
+  - Broken Verse 0.5 + 0.7 (parry or dodge), Fallen Moon 1.1 (dodge), Total Eclipse 0.4 + 0.4 (parry or dodge), a silence, 1.0 (dodge). Stunned or dying he stands upright with his head bowed; he never kneels.
+  - `EnemyMoveDirector`: `at` "hero_home", `behind` "enemy", `dim` (spec 04). 20 sounds from the CC0 recordings already in the project. His ARCHIVE page and portrait.
+  - How to build him: `art_src/enemy_cantor/design_turns.md`. DoD: `test_cantor`, every suite, layout in both languages, bot, data validation in a copy. Not played on a phone.
+
+- [x] **Task 20.60: Valeria's sword drawn straight** DONE 2026-12-24
+  - Owner: the sword looked a little bent. Its edge had uneven pixel steps, and grip and guard lay off the blade's line. Both forms are now drawn by code (`art_src/hero_valeria/rig/tools/sword.py`) on one 45 degree line, with the owner's colours, the same width and length, and a short point one pixel wide (third version approved).
+  - The guard holds it 5 degrees flatter; `valeria_pose.py` turns it back in every other pose, so clips, effects, hits and numbers are unchanged. The sheets with her figure (`glide_dust`, `harvest_rim`) are redrawn.
+  - DoD: `test_valeria`, `test_hero`, `test_battle_read`, `test_battle_hud`, `test_mechanics`, `test_fight_space` (Gargoyle, Kobold Mage), layout in both languages, bot, data validation in a copy. The skill pictures still show the old sword. Not seen on a phone.
+
+- [x] **Task 20.61: the move's name right under the buffs** DONE 2026-12-24
+  - Owner: "Màn play, thanh thông báo chiêu thức địch, dịch lên cao hơn, gần với buff khi hiện". Approved on the copy (`build/demo/thanh_chieu/`).
+  - `HudLayout.place_banner` puts the banner 12 px under the buffs: under one line (47 px higher than before), lower only while a side has a second line, which it used to touch. `StatusStrip` calls it when its lines change. The other texts on that banner (node cleared, EXECUTION...) move with it.
+  - DoD: `test_battle_hud`, `test_battle_read`, layout in both languages; shots: `tools/rig/banner_shot.gd`. Not seen on a phone.
+
+- [x] **Task 20.62: a rest before the enemy strikes, whole words, whole pictures** DONE 2026-12-24
+  - Owner: a rest of 0.2 to 0.3 s after the hero's turn, then the enemy strikes; pictures spoilt by scaling and cut texts (the Perfect bar showed only "At"). Approved on the copy (`build/demo/tinh_chinh/`).
+  - **Rest:** the FSM stays in `TURN_START` for `EnemyMoves.REST_MS` (250), then `rest_over` starts the enemy's turn (Regenerating mends there). PARRY and DODGE already show. A reaction inside the hero's turn (the Tail Whip) does not wait.
+  - **Perfect bar:** its text was laid out before it had a width and broke after every letter; now one line that never wraps, with a smaller face when it is longer than its room.
+  - **Pictures:** `UiKit.crisp` (`crisp_scale.gdshader`) for a pixel picture at a size that is not a whole multiple of its own: skill pictures, avatars, the ARCHIVE's portraits. The Treasure map's portrait is shrunk once.
+  - **The arena:** the two flat octagons at the sides are gone (halos of braziers that were never drawn), the mist thins out at its edges.
+  - The capture scripts (`buttons_screens_base.gd`) now also print SCALE (a hard-filter picture at a broken size) and "CUT rich" lines.
+  - DoD: every suite but `test_stand_home` for four of the enemies, `test_fight_space` for all, layout in both languages, bots 7071 and 7072. Not seen on a phone.
+
+- [x] **Task 20.63: the owner's four battle backgrounds** DONE 2026-12-24
+  - Owner: "Đưa các background vào màn chơi (tùy bạn sắp xếp)": swamp, mist, blood moon and black sun for chapters 2 to 5; chapter 1 keeps the bridge. Approved with the modes' places.
+  - `BattleBackdrop` picks the place: a stage's own `background`; Abyss a new place every ten floors, Trial by its reference stage, Bounty and Treasure by tier, Boss Rush the blood moon (its harder variants the black sun), Survival the black sun.
+  - The lamps painted in the pictures glow and flicker (`BattleAtmosphere.set_lamps`). In chapters 4 and 5 the painted disc is filled with sky (`bg_ch4_sky`, `bg_ch5_sky`), as `SkyHud` draws the live one. Stored one texel a block (270 x 480): 0.5 MB of video memory each instead of 8.
+  - DoD: `test_backdrop` (new), every suite, bot, data validation on the ported code. Not seen on a phone.
+
 - [x] **Task 20.64: the volume sliders in the game's own bar** DONE 2026-12-24
   - Owner: the Music and Effects bars of the Settings dialog were plain gold strips; then "Chỉnh lại thumb cho góc cạnh và chi tiết hơn", and stud A of three.
   - Every `HSlider` is a `StoneBar` now, set in `UiTheme`, so the pause dialog follows. The stud is `ui/slider_thumb.png` (at rest and held), a pointed bronze plate with a cut ember, drawn by `art_src/ui_stone/make_thumb.py`.
   - DoD: home, audio, music, battle HUD, shop, roles, scroll, layout in both languages, bot. Not seen on a phone.
+
+- [x] **Task 20.65: Valeria's Corrupted form: HP, damage, colours, the change, the dark on her** DONE 2026-12-24
+  - Owner: her HP did not fall to 50% after the skill, and she could heal over 50% afterwards; +50% dealt and taken; different effects for the two forms. Then: "Gây ra sát thương thêm 35%, mỗi khi hút máu trên ngưỡng 50% HP thì quy ra % sát thương tăng thêm tối đa 50%", converted twice as fast; violet (A); fire from the abyss for the change; "Thêm hiệu ứng hắc ám khi ở trạng thái hắc hóa". Each approved on the copy (`build/demo/valeria_form/`, `valeria_change/`, `valeria_aura/`).
+  - **Rules:** `CrimsonCombat.edge`, `heal_room`, `take_heal`; numbers in `heroes.json` `mechanicConfig.dark`. Sim in spec 11: the skill used early is now a gamble for a good parrier.
+  - **Colours:** `karma_fx.json` `tones` (spec 05). **The change:** `fx/abyss.py`, clip track `creep`, `landMs`. **The dark:** `AbyssAura` and `abyss_aura.gdshader`, drawn behind her.
+  - `awake_veins` and `awake_pillar` are no longer drawn by anything; their files are still in the project.
+  - DoD: every suite but `test_stand_home`, `test_archive_more`, `test_scroll` and `test_button_roles*`; `test_fight_space` with her; layout in both languages, bot, data and i18n validation, on a copy of the ported project. Not seen on a phone: the FPS of the new shader is not measured.
 
 - [x] **Task 20.66: the two torches of Home** DONE 2026-12-24
   - Owner: "sửa lại 2 đèn lửa ở 2 cột thật hơn", then "Hạ mật độ pixel cho đồng bộ với background".
   - The flame comes from a small fluid simulation brought down to 8 pt pixels (2 x 2 of the background's own) and five flat tones, 40 frames that loop, in an iron basket with coals: `art_src/ui_home/make_torch.py` paints `ui/home_torch.png`. `HomeTorch` plays it; its light is the background itself added again in warm tones, so the stones around it show, and it flickers with the flame.
   - A torch grows with the background on a tall screen and its iron stays on screen. The ten small fires of the dais are unchanged.
   - DoD: home, hero, archive, shop, roles, layout in both languages, bot, on the merged tree; filmed at 1920, 2160 and 2400 high. Not seen on a phone, frame time there not measured.
+
+- [x] **Task 20.67: a 28-day calendar, gifts for total days, daily tasks, 2,500 Gems in the first 5 days** DONE 2026-12-24
+  - Owner: "hết điểm danh 7 ngày thành ra người chơi hết động lực điểm danh". The old table did loop, with the same gifts and no word about it. He chose the calendar, no streaks, total-day milestones, daily tasks and a pick-one gift, about double the gifts; then "2k5 kim cương trong 5 ngày đầu từ mọi nguồn (cả xem quảng cáo đủ) sau đó mới cân bằng", measured on a player of 30 minutes a day. Approved on the copy (`build/demo/daily/`).
+  - `RetentionSystem` (calendar, picks, milestones), `DailyTasks`, `DailyLoginPopup`, `DailyPickDialog`, `DailyTaskPage`, `QuestsPopup` with two pages; numbers in `economy.json`, specs 02, 03, 12. An older save goes on from its day.
+  - DoD: `test_daily` (new), every suite, data and i18n validation, captures. Not seen on a phone.

@@ -9,6 +9,8 @@ extends RefCounted
 ##          "holdMs"               the telegraph hold before its hits (default BattleFSM.ENEMY_TELEGRAPH_HOLD_MS)
 ## The HUD side (clips, approach, the hero kept behind) is EnemyMoveDirector.
 
+const REST_MS: int = 250   # between the hero's turn and the enemy's
+
 var pending: Dictionary = {}    # a phase opener waiting for the enemy's next turn
 var reaction: Dictionary = {}   # the reaction the hero's current skill will draw
 var reacting: bool = false
@@ -73,6 +75,13 @@ func on_hero_skill(fsm: BattleFSM, skill: Dictionary) -> void:
 	for atk: Variant in fsm.enemy_data.get("attacks", []):
 		if typeof(atk) == TYPE_DICTIONARY and ((atk as Dictionary).get("reactTo", []) as Array).has(sid):
 			reaction = shaped(fsm, (atk as Dictionary).duplicate(true))
+
+
+## The hero's turn is over: REST_MS for him to settle, then the enemy strikes.
+func rest_over(fsm: BattleFSM) -> void:
+	if not bool(fsm._flags.get("rest", false)) or fsm._state_elapsed_ms < REST_MS: return
+	fsm._flags["rest"] = false
+	fsm.affixes.on_enemy_turn(fsm); on_enemy_turn(fsm); fsm.change_state(BattleFSM.State.ENEMY_TELEGRAPH)   # Regenerating mends as its turn starts
 
 
 ## At the end of the hero's action: start the reaction (true: the FSM is now in ENEMY_TELEGRAPH for it). Not on a dead or staggered enemy.

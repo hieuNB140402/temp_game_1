@@ -24,6 +24,11 @@ static func timeline_extra_ms(skill: Dictionary) -> int:
 	return maxi(0, clip - 600) if bool(skill.get("selfOnly", false)) else clip + maxi(0, int(skill.get("impactMs", 340)) - 340)
 
 
+## When the action lands, ms from its start. A self-only skill's "landMs" puts it at a beat inside its clip (Ashen Awakening: she turns, and her HP falls, as the fire breaks out).
+static func land_ms(skill: Dictionary, usual: int) -> int:
+	return int(skill["landMs"]) if skill.has("landMs") else usual + timeline_extra_ms(skill)
+
+
 static func hp_cost(skill: Dictionary, hp: int) -> int:
 	var pct: float = float(skill.get("hpCostPct", 0.0))
 	if pct <= 0.0 or hp <= 1:

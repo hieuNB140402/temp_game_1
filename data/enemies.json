@@ -1554,6 +1554,873 @@
           ]
         }
       ]
+    },
+    {
+      "id": "enemy_eclipsed_knight",
+      "name": "Eclipsed Knight",
+      "tier": "NORMAL",
+      "rank": "B",
+      "baseStats": {
+        "maxHp": 250,
+        "attack": 38,
+        "defense": 12,
+        "maxBreakGauge": 90
+      },
+      "phase2ThresholdHpRatio": 0.0,
+      "attacks": [
+        {
+          "id": "atk_eclipsed_vanguard",
+          "name": "Vanguard Cuts",
+          "intentIcon": "COMBO_2",
+          "phase": 1,
+          "weight": 20,
+          "reach": 240,
+          "hits": [
+            {
+              "telegraphCueMs": 450,
+              "impactTimeMs": 1150,
+              "damageMultiplier": 0.5,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_vanguard_1",
+              "approach": "march",
+              "early": true,
+              "march": [
+                [
+                  -0.5,
+                  0.0
+                ],
+                [
+                  -0.05,
+                  1.0
+                ]
+              ],
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_eclipsed_knight/step_dust",
+                  "at": "sole_f",
+                  "t": -0.5,
+                  "px": 4.96
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_eclipsed_knight/step_dust",
+                  "at": "sole_n",
+                  "t": -0.5,
+                  "px": 4.96
+                },
+                {
+                  "shake": [
+                    3,
+                    0.08
+                  ],
+                  "t": -0.5
+                },
+                {
+                  "flare": "ffb060",
+                  "at": "sword_tip",
+                  "t": -0.26,
+                  "size": 80
+                },
+                {
+                  "ghosts": 3,
+                  "t": -0.13
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_eclipsed_knight/step_dust",
+                  "at": "sole_f",
+                  "t": -0.03,
+                  "px": 4.96
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_eclipsed_knight/step_dust",
+                  "at": "sole_n",
+                  "t": -0.01,
+                  "px": 4.96
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_eclipsed_knight/cut_fall",
+                  "at": "base",
+                  "t": -0.08,
+                  "px": 4.96
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_eclipsed_knight/fall_bite",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "dy": -176,
+                  "on": "HIT"
+                },
+                {
+                  "shake": [
+                    9,
+                    0.18
+                  ],
+                  "t": 0.0
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 1430,
+              "impactTimeMs": 1920,
+              "damageMultiplier": 0.7,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_vanguard_2",
+              "fx": [
+                {
+                  "flare": "ffb060",
+                  "at": "sword_tip",
+                  "t": -0.24,
+                  "size": 84
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_eclipsed_knight/step_dust",
+                  "at": "sole_f",
+                  "t": 0.0,
+                  "px": 4.96
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_eclipsed_knight/cut_rise",
+                  "at": "base",
+                  "t": -0.07,
+                  "px": 4.96
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_eclipsed_knight/rip_fire",
+                  "at": "hero_ground",
+                  "t": -0.03,
+                  "px": 4.96,
+                  "dx": 34,
+                  "dy": 6
+                },
+                {
+                  "shake": [
+                    11,
+                    0.22
+                  ],
+                  "stop": 0.05,
+                  "t": 0.0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "atk_eclipsed_claw",
+          "name": "Lightswallow Claw",
+          "intentIcon": "COMBO_2",
+          "phase": 1,
+          "weight": 14,
+          "reach": 205,
+          "hits": [
+            {
+              "telegraphCueMs": 450,
+              "impactTimeMs": 1200,
+              "damageMultiplier": 0.6,
+              "canParry": false,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_claw_1",
+              "approach": "march",
+              "early": true,
+              "march": [
+                [
+                  -0.62,
+                  0.0
+                ],
+                [
+                  -0.3,
+                  1.0
+                ]
+              ],
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_eclipsed_knight/step_dust",
+                  "at": "sole_n",
+                  "t": -0.6,
+                  "px": 4.96
+                },
+                {
+                  "shake": [
+                    3,
+                    0.08
+                  ],
+                  "t": -0.6
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_eclipsed_knight/step_dust",
+                  "at": "sole_f",
+                  "t": -0.29,
+                  "px": 4.96
+                },
+                {
+                  "shake": [
+                    4,
+                    0.1
+                  ],
+                  "t": -0.29
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_eclipsed_knight/light_in",
+                  "at": "palm",
+                  "t": -0.36,
+                  "px": 4.96
+                },
+                {
+                  "ghosts": 2,
+                  "t": -0.06
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_eclipsed_knight/claw_fall",
+                  "at": "base",
+                  "t": -0.07,
+                  "px": 4.96
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_eclipsed_knight/rend",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "dy": -180,
+                  "on": "HIT"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_eclipsed_knight/rake_stone",
+                  "at": "palm",
+                  "t": 0.09,
+                  "px": 4.96
+                },
+                {
+                  "shake": [
+                    10,
+                    0.2
+                  ],
+                  "stop": 0.04,
+                  "t": 0.0
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 1480,
+              "impactTimeMs": 2000,
+              "damageMultiplier": 0.7,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_claw_2",
+              "fx": [
+                {
+                  "flare": "ffb060",
+                  "at": "sword_tip",
+                  "t": -0.3,
+                  "size": 84
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_eclipsed_knight/step_dust",
+                  "at": "sole_n",
+                  "t": -0.04,
+                  "px": 4.96
+                },
+                {
+                  "ghosts": 2,
+                  "t": -0.05
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_eclipsed_knight/stab_fire",
+                  "at": "sword_tip",
+                  "t": -0.02,
+                  "px": 4.96,
+                  "dx": 10
+                },
+                {
+                  "shake": [
+                    10,
+                    0.2
+                  ],
+                  "stop": 0.05,
+                  "t": 0.0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "atk_eclipsed_fall",
+          "name": "Eclipse Fall",
+          "intentIcon": "COMBO_3",
+          "phase": 1,
+          "weight": 9,
+          "reach": 240,
+          "darkSky": 0.42,
+          "skySun": false,
+          "hits": [
+            {
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "damageMultiplier": 0.4,
+              "clip": "atk_eclipse_1",
+              "approach": "none",
+              "telegraphCueMs": 750,
+              "impactTimeMs": 1400,
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_eclipsed_knight/light_in",
+                  "at": "sun_mid",
+                  "t": -0.9,
+                  "px": 4.96
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_eclipsed_knight/light_in",
+                  "at": "sun_mid",
+                  "t": -0.62,
+                  "px": 4.96
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_eclipsed_knight/sun_blade",
+                  "at": "sun_mid",
+                  "t": -0.25,
+                  "px": 4.96,
+                  "to": "hero_chest",
+                  "travel": 0.25,
+                  "aim": true,
+                  "loop": true,
+                  "life": 0.25
+                },
+                {
+                  "shake": [
+                    3,
+                    0.08
+                  ],
+                  "t": -0.25
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_eclipsed_knight/sun_burst",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96
+                },
+                {
+                  "shake": [
+                    6,
+                    0.12
+                  ],
+                  "t": 0.0
+                }
+              ]
+            },
+            {
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "damageMultiplier": 0.4,
+              "clip": "atk_eclipse_2",
+              "approach": "none",
+              "telegraphCueMs": 1500,
+              "impactTimeMs": 1950,
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_eclipsed_knight/sun_blade",
+                  "at": "sun_mid",
+                  "t": -0.25,
+                  "px": 4.96,
+                  "to": "hero_chest",
+                  "travel": 0.25,
+                  "aim": true,
+                  "loop": true,
+                  "life": 0.25
+                },
+                {
+                  "shake": [
+                    3,
+                    0.08
+                  ],
+                  "t": -0.25
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_eclipsed_knight/sun_burst",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96
+                },
+                {
+                  "shake": [
+                    6,
+                    0.12
+                  ],
+                  "t": 0.0
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 2300,
+              "impactTimeMs": 3150,
+              "damageMultiplier": 1.0,
+              "canParry": false,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_eclipse_3",
+              "approach": "march",
+              "march": [
+                [
+                  -0.46,
+                  0.0
+                ],
+                [
+                  -0.05,
+                  1.0
+                ]
+              ],
+              "fx": [
+                {
+                  "shake": [
+                    3,
+                    0.1
+                  ],
+                  "t": -0.68
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_eclipsed_knight/step_dust",
+                  "at": "sole_f",
+                  "t": -0.46,
+                  "px": 4.96
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_eclipsed_knight/step_dust",
+                  "at": "sole_n",
+                  "t": -0.46,
+                  "px": 4.96
+                },
+                {
+                  "flare": "ff5040",
+                  "at": "sword_tip",
+                  "t": -0.24,
+                  "size": 110
+                },
+                {
+                  "ghosts": 3,
+                  "t": -0.13
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_eclipsed_knight/step_dust",
+                  "at": "sole_f",
+                  "t": -0.03,
+                  "px": 4.96
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_eclipsed_knight/night_fall",
+                  "at": "base",
+                  "t": -0.08,
+                  "px": 4.96
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_eclipsed_knight/black_dawn",
+                  "at": "hero_ground",
+                  "t": -0.01,
+                  "px": 4.96,
+                  "behind": true,
+                  "dy": 4
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_eclipsed_knight/night_rift",
+                  "at": "hero_ground",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "dy": 6
+                },
+                {
+                  "shake": [
+                    16,
+                    0.34
+                  ],
+                  "stop": 0.07,
+                  "t": 0.0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enemy_eclipse_cantor",
+      "name": "Eclipse Cantor",
+      "tier": "NORMAL",
+      "rank": "B",
+      "baseStats": {
+        "maxHp": 230,
+        "attack": 38,
+        "defense": 10,
+        "maxBreakGauge": 80
+      },
+      "phase2ThresholdHpRatio": 0.0,
+      "attacks": [
+        {
+          "id": "atk_cantor_verse",
+          "name": "Broken Verse",
+          "intentIcon": "COMBO_2",
+          "phase": 1,
+          "weight": 20,
+          "approach": "none",
+          "hits": [
+            {
+              "telegraphCueMs": 480,
+              "impactTimeMs": 1400,
+              "damageMultiplier": 0.5,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_cverse_1",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_eclipse_cantor/verse_blade_1",
+                  "at": "moon",
+                  "t": -0.3,
+                  "px": 4.96,
+                  "to": "hero_home",
+                  "to_dx": 45,
+                  "to_dy": -190,
+                  "travel": 0.3,
+                  "aim": true,
+                  "loop": true,
+                  "life": 0.62,
+                  "until": "defence"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_eclipse_cantor/verse_cut",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_eclipse_cantor/verse_split",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "dx": 36,
+                  "on": "PARRY"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_eclipse_cantor/verse_pass_1",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "dx": 45,
+                  "behind": true,
+                  "on": "DODGE"
+                },
+                {
+                  "shake": [
+                    6,
+                    0.13
+                  ],
+                  "t": 0.0
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 1650,
+              "impactTimeMs": 2080,
+              "damageMultiplier": 0.7,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_cverse_2",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_eclipse_cantor/verse_blade_2",
+                  "at": "moon",
+                  "t": -0.3,
+                  "px": 4.96,
+                  "to": "hero_home",
+                  "to_dx": 45,
+                  "to_dy": -190,
+                  "travel": 0.3,
+                  "aim": true,
+                  "loop": true,
+                  "life": 0.62,
+                  "until": "defence"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_eclipse_cantor/verse_cut",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_eclipse_cantor/verse_split",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "dx": 36,
+                  "on": "PARRY"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_eclipse_cantor/verse_pass_2",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "dx": 45,
+                  "behind": true,
+                  "on": "DODGE"
+                },
+                {
+                  "shake": [
+                    8,
+                    0.16
+                  ],
+                  "t": 0.0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "atk_cantor_fall",
+          "name": "Fallen Moon",
+          "intentIcon": "UNBLOCKABLE",
+          "phase": 1,
+          "weight": 20,
+          "approach": "none",
+          "hits": [
+            {
+              "telegraphCueMs": 500,
+              "impactTimeMs": 1600,
+              "damageMultiplier": 1.1,
+              "canParry": false,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_cfall",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_eclipse_cantor/fall_back",
+                  "at": "hero_home",
+                  "t": -1.0,
+                  "px": 4.96,
+                  "behind": true,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_eclipse_cantor/fall_front",
+                  "at": "hero_home",
+                  "t": -1.0,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    14,
+                    0.3
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_eclipse_cantor/verse_hit",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT",
+                  "flip": true
+                }
+              ],
+              "graveDodge": "clear"
+            }
+          ]
+        },
+        {
+          "id": "atk_cantor_eclipse",
+          "name": "Total Eclipse",
+          "intentIcon": "COMBO_3",
+          "phase": 1,
+          "weight": 20,
+          "approach": "none",
+          "hits": [
+            {
+              "telegraphCueMs": 500,
+              "impactTimeMs": 1600,
+              "damageMultiplier": 0.4,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_cecl_1",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_eclipse_cantor/ecl_moon",
+                  "at": "base",
+                  "t": -1.2,
+                  "px": 4.96,
+                  "behind": "enemy",
+                  "until": "stagger",
+                  "stays": true
+                },
+                {
+                  "dim": [
+                    0.38,
+                    0.5,
+                    2.6,
+                    0.5
+                  ],
+                  "t": -1.0
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_eclipse_cantor/ecl_shard_1",
+                  "at": "base",
+                  "t": -0.35,
+                  "px": 4.96,
+                  "dx": -75,
+                  "dy": -350,
+                  "to": "hero_home",
+                  "to_dx": 40,
+                  "to_dy": -190,
+                  "travel": 0.35,
+                  "loop": true,
+                  "life": 0.65,
+                  "until": "defence"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_eclipse_cantor/ecl_burst",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_eclipse_cantor/ecl_break",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "dx": 36,
+                  "on": "PARRY"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_eclipse_cantor/ecl_pass_1",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "dx": 40,
+                  "behind": true,
+                  "on": "DODGE"
+                },
+                {
+                  "shake": [
+                    6,
+                    0.14
+                  ],
+                  "t": 0.0
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 1850,
+              "impactTimeMs": 2280,
+              "damageMultiplier": 0.4,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_cecl_2",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_eclipse_cantor/ecl_shard_2",
+                  "at": "base",
+                  "t": -0.35,
+                  "px": 4.96,
+                  "dx": -85,
+                  "dy": -240,
+                  "to": "hero_home",
+                  "to_dx": 40,
+                  "to_dy": -190,
+                  "travel": 0.35,
+                  "loop": true,
+                  "life": 0.65,
+                  "until": "defence"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_eclipse_cantor/ecl_burst",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_eclipse_cantor/ecl_break",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "dx": 36,
+                  "on": "PARRY"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_eclipse_cantor/ecl_pass_2",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "dx": 40,
+                  "behind": true,
+                  "on": "DODGE"
+                },
+                {
+                  "shake": [
+                    6,
+                    0.14
+                  ],
+                  "t": 0.0
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 2700,
+              "impactTimeMs": 3700,
+              "damageMultiplier": 1.0,
+              "canParry": false,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_cecl_3",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_eclipse_cantor/ecl_pour_back",
+                  "at": "hero_home",
+                  "t": -1.1,
+                  "px": 4.96,
+                  "behind": true,
+                  "stays": true,
+                  "until": "stagger"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_eclipse_cantor/ecl_pour",
+                  "at": "hero_home",
+                  "t": -1.1,
+                  "px": 4.96,
+                  "stays": true,
+                  "until": "stagger"
+                },
+                {
+                  "shake": [
+                    16,
+                    0.45
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_eclipse_cantor/verse_hit",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT",
+                  "flip": true
+                }
+              ],
+              "graveDodge": "clear"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

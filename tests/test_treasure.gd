@@ -126,15 +126,15 @@ func test_nodes() -> void:
 	var boss: Dictionary = tr.battle_cfg({"id": "8:0", "type": "BOSS"})
 	chk("the boss: BOSS role, tier 2's keeper (Veyrath), shields", str(boss["role"]) == "BOSS" and str(boss["enemyId"]) == "enemy_veyrath" and int(boss["shieldLayers"]) == 2)
 	var tiers: Array = (TreasureRun.cfg()["tiers"] as Array)
-	var kept: PackedStringArray = ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_malvok", "enemy_vaelor", "enemy_veyrath"]
+	var kept: PackedStringArray = ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor", "enemy_eclipsed_knight", "enemy_malvok", "enemy_vaelor", "enemy_veyrath"]
 	var b_only: bool = true; var a_only: bool = true; var no_gone: bool = true; var gear_ok: bool = true
 	for t: Variant in tiers:
 		var pl: Dictionary = (t as Dictionary)["pools"] as Dictionary
-		b_only = b_only and (pl["NORMAL"] as Array) == ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock"]
+		b_only = b_only and (pl["NORMAL"] as Array) == ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor", "enemy_eclipsed_knight"]
 		a_only = a_only and (pl["ELITE"] as Array) == ["enemy_malvok", "enemy_vaelor"]
 		for role: String in pl: for eid: Variant in pl[role] as Array: no_gone = no_gone and kept.has(str(eid))
 		for g: Variant in (t as Dictionary)["gear"] as Array: gear_ok = gear_ok and str((dm.call("get_equipment", str(g)) as Dictionary).get("rank", "")) == "S"
-	chk("every tier's pools: the five B enemies, Malvok or Vaelor as Elite, no removed enemy", tiers.size() == 3 and b_only and a_only and no_gone)
+	chk("every tier's pools: the seven B enemies, Malvok or Vaelor as Elite, no removed enemy", tiers.size() == 3 and b_only and a_only and no_gone)
 	chk("the tier bosses: Malvok or Vaelor at tier 1, Veyrath alone at tiers 2 and 3", ((tiers[0] as Dictionary)["pools"]["BOSS"] as Array) == ["enemy_malvok", "enemy_vaelor"] and ((tiers[1] as Dictionary)["pools"]["BOSS"] as Array) == ["enemy_veyrath"] and ((tiers[2] as Dictionary)["pools"]["BOSS"] as Array) == ["enemy_veyrath"])
 	chk("the tiers' gear is rank S at most (the S items, no repeat)", gear_ok)
 	var trap: Dictionary = tr.trap_cfg({"id": "3:1", "type": "TRAP"})
@@ -322,7 +322,7 @@ func test_screens() -> void:
 		if not (b as Button).disabled: live += 1
 	chk("the map: a button per node, only the ways on live", m.find_children("MapNode_*", "Button", true, false).size() == total and live == tr.choices().size())
 	var signs: Array = TreasureMap.OWN.map(func(t: String) -> String: return str(TreasureMap.ICONS[t]))
-	chk("the map: its pieces are on the sheet, and the portrait is the hero in play", signs.all(func(n: String) -> bool: return TreasureMapArt.PIECE.has(n)) and tr.rows().all(func(row: Array) -> bool: return row.all(func(nd: Dictionary) -> bool: return TreasureMapArt.PIECE.has(m._room(str(nd["id"]))))) and m._face.resource_path.contains(str(sm.data["roster"]["selectedHeroId"])))
+	chk("the map: its pieces are on the sheet, and the portrait is the hero in play", signs.all(func(n: String) -> bool: return TreasureMapArt.PIECE.has(n)) and tr.rows().all(func(row: Array) -> bool: return row.all(func(nd: Dictionary) -> bool: return TreasureMapArt.PIECE.has(m._room(str(nd["id"]))))) and m._face.resource_name.contains(str(sm.data["roster"]["selectedHeroId"])))
 	var picked: Array[String] = []
 	m.chosen.connect(func(id: String) -> void: picked.append(id))
 	(m.find_child("MapNode_" + tr.choices()[0].replace(":", "_"), true, false) as Button).pressed.emit()

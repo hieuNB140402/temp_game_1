@@ -84,3 +84,6 @@ The hero is now the owner's 64 x 64 chibi samurai on a cut-out rig at x1.5 (`art
 - Effects for the basic attack and the counter if desired (all 12 skills now have clips and effects). Follow "no circular effects" (spec 04) and the demo-first workflow.
 - Sounds per skill (only from files the user supplies; `data/audio.json`).
 - A sound of its own for Diêm La Trảm (it plays the hero's default sounds).
+
+### Colours of a second form
+`data/karma_fx.json` `tones`: `"<hero id>:<form>"` maps palette colours of the sheets to others. While the hero wears that form every layer of theirs is drawn in them (`FxLayers._tone_of`, `FxFlip.ink`); a layer with its own `"tone"` always is, and a colour that is not in the map stays. Valeria: red, white and gold in the mortal form, violet in the Corrupted one.

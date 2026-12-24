@@ -46,6 +46,17 @@ static func rename_gear(v: Variant) -> Variant:
 	return v
 
 
+## A save that had cleared the last stage there was goes on when newer chapters were added: the stage after the last cleared one opens.
+static func open_next_stage(data: Dictionary, dm: Node) -> void:
+	var prog: Dictionary = data.get("progression", {}) as Dictionary
+	var ch: int = int(prog.get("highestChapter", 1)); var st: int = int(prog.get("highestStage", 1))
+	if dm == null or not (prog.get("clearedStages", {}) as Dictionary).has("%d:%d" % [ch, st]): return
+	for next: Vector2i in [Vector2i(ch, st + 1), Vector2i(ch + 1, 1)]:
+		if (dm.call("get_stage", next.x, next.y) as Dictionary).is_empty(): continue
+		prog["highestChapter"] = next.x; prog["highestStage"] = next.y
+		return
+
+
 static func sync_roster(data: Dictionary, dm: Node, now: int = -1) -> void:
 	var known: Array[String] = []
 	for h: Dictionary in dm.call("get_all_heroes"):

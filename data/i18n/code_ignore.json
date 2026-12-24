@@ -1,5 +1,8 @@
 {
  "ignore": [
+  "PICK",
+  "GEAR",
+  "CURRENCY",
   "UpgradeBtn",
   "MergeBtn",
   "RING",

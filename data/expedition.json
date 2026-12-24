@@ -155,6 +155,22 @@
       "timing": {"cueLeadMult": 0.6, "hideCueType": true}
     },
     {
+      "id": "HOLLOW_MOON",
+      "name": "Hollow Eclipse",
+      "desc": "The moon turns with every round. It wanes for two, goes out on the third (enemies hit 25% harder) and comes back bright on the fourth (you deal 25% more damage).",
+      "bonuses": {},
+      "triggers": [],
+      "sky": {"kind": "moon", "cycle": ["wane", "wane", "dark", "bright"], "foeDmgPct": 0.25, "heroDmgPct": 0.25}
+    },
+    {
+      "id": "BLACK_FLAME",
+      "name": "Black Eclipse",
+      "desc": "Every enemy turn leaves a black flame on you, up to 3. Each one burns 1% of your Max HP at the start of your turn (never below 1). A Perfect Parry or Dodge puts them all out.",
+      "bonuses": {},
+      "triggers": [],
+      "sky": {"kind": "fire", "max": 3, "burnPct": 0.01}
+    },
+    {
       "id": "INFERNAL_GROUND",
       "name": "Infernal Ground",
       "desc": "Every 3rd enemy turn the ground erupts under you after the enemy's strikes: the cracks glow, then flames burst up. It cannot be parried: dodge it.",

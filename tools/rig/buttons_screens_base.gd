@@ -98,8 +98,26 @@ func _cut_audit(shot_name: String) -> void:
 				if l.horizontal_alignment != HORIZONTAL_ALIGNMENT_CENTER or tw > e.size.x - 16.0: print("CUT in button | ", l.atr(l.text).left(60), " | ends %d, button %d" % [r.end.x, e.end.x], " | ", shot_name)
 
 
+## Pixel pictures drawn with the hard filter at a size that is not a whole multiple of theirs: lines of pixels go missing (SCALE), and rich text that its box cuts.
+func _scale_audit(shot_name: String) -> void:
+	for t: TextureRect in root.find_children("*", "TextureRect", true, false):
+		if not t.is_visible_in_tree() or t.texture == null or t.size.x < 2.0 or t.size.y < 2.0: continue
+		var at: CanvasItem = t
+		while at.texture_filter == CanvasItem.TEXTURE_FILTER_PARENT_NODE and at.get_parent() is CanvasItem: at = at.get_parent() as CanvasItem
+		if not at.texture_filter in [CanvasItem.TEXTURE_FILTER_PARENT_NODE, CanvasItem.TEXTURE_FILTER_NEAREST]: continue
+		var src: Vector2 = t.texture.get_size()
+		var k: Vector2 = t.size / src * t.get_global_transform().get_scale()
+		var s: float = maxf(k.x, k.y) if t.stretch_mode == TextureRect.STRETCH_KEEP_ASPECT_COVERED else minf(k.x, k.y)
+		if t.stretch_mode in [TextureRect.STRETCH_KEEP, TextureRect.STRETCH_KEEP_CENTERED, TextureRect.STRETCH_TILE]: s = 1.0
+		if absf(s - roundf(s)) < 0.01 and s > 0.5: continue
+		print("SCALE %.2f | %s | %s | %s" % [s, str(src), t.texture.resource_path.get_file() if not t.texture.resource_path.is_empty() else t.texture.get_class(), str(t.get_parent().name) + "/" + str(t.name)], " | ", shot_name)
+	for r: RichTextLabel in root.find_children("*", "RichTextLabel", true, false):
+		if r.is_visible_in_tree() and not r.text.is_empty() and (r.get_content_height() > r.size.y + 2.0 or r.get_line_count() > 1 and r.size.x < 60.0): print("CUT rich | ", r.get_parsed_text().left(50), " | %d in %d" % [r.get_content_height(), r.size.y], " | ", shot_name)
+
+
 func snap(num: int, shot_name: String) -> void:
 	_cut_audit(shot_name)
+	_scale_audit(shot_name)
 	if DisplayServer.get_name() == "headless": return
 	var img: Image = root.get_viewport().get_texture().get_image()
 	if img.get_width() != OUT_W or img.get_height() != OUT_H:

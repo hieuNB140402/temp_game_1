@@ -21,7 +21,7 @@ game is not released); there is no migration.
 
 | Rank | Colour (frame) | Heroes | Enemies |
 |---|---|---|---|
-| B | blue | Aldric Veyr, **the default hero** (the only one unlocked at the start) | normal: `enemy_gargoyle`, `enemy_kobold_mage`, `enemy_spearman`, `enemy_skullbeak`, `enemy_lantern_warlock` (both since 2026-12-23) |
+| B | blue | Aldric Veyr, **the default hero** (the only one unlocked at the start) | normal: `enemy_gargoyle`, `enemy_kobold_mage`, `enemy_spearman`, `enemy_skullbeak`, `enemy_lantern_warlock` (both since 2026-12-23), `enemy_eclipse_cantor` (since 2026-12-24) |
 | A | orange | Hellfire Samurai (bought in the Shop) | elite: `enemy_malvok`, `enemy_vaelor` |
 | S | gold | Althea Cineris (bought in the Shop, 3,600 Gems; since 2026-12-22, she took the coming-soon place); Valeria Veyr (3,600 Gems, since 2026-12-23) | boss: `enemy_veyrath` |
 
@@ -29,7 +29,7 @@ game is not released); there is no migration.
   an A hero is a little stronger or harder than a B hero, and a B hero can finish the game. Heroes cost **Gems** (price TBD).
 - **Removed from the game** (data, nodes, pools, sprites, sounds): `enemy_hollow_footman`, `enemy_plague_acolyte`,
   `enemy_crypt_hound`, `enemy_iron_flagellant`, `enemy_choir_inquisitor`, `enemy_cathedral_warden`.
-- Stages (20 kept): normal nodes draw from the five B enemies, an elite node draws Malvok or Vaelor, an ordinary stage ends
+- Stages (20 kept): normal nodes draw from the six B enemies, an elite node draws Malvok or Vaelor, an ordinary stage ends
   with a stronger A elite (boss-sized numbers), and only a chapter's last stage (1-10, 2-5, 3-5) ends with Veyrath.
 - The 7 endgame modes stay; their pools are rebuilt from the six enemies (normal = B, elite = A, boss = Veyrath; Boss Rush
   becomes Malvok, Vaelor, Veyrath). They repeat enemies until more are drawn. More enemies and a fourth hero come later.
@@ -112,7 +112,7 @@ Faces: normal keeps the approved looks (primary = PLAY, reward = the gold frame,
 |---|---|---|
 | Home hub | PLAY | DAILY (reward while a gift waits), QUESTS, SKILLS, AFK (reward while gold waits), CURSED (special): secondary; stage arrows lock at the first / last open stage |
 | Settings | none | CLOSE secondary; the picked FPS choice wears the selected face |
-| Daily login | CLAIM (primary, owner 2026-12-21) | x2 AD reward; CLOSE secondary |
+| Daily login | CLAIM (primary, owner 2026-12-21) | x2 AD reward, the total-days CLAIM and TAKE reward; week buttons and CLOSE secondary |
 | Quests | per row: CLAIM is reward (CLAIMED / LOCKED = the same button, locked) | CLOSE secondary |
 | AFK chest | CLAIM (primary, owner 2026-12-21) | bonus AD reward; CLOSE secondary |
 | "+" ad dialog | none (WATCH AD reward) | CLOSE secondary |

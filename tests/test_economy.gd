@@ -64,10 +64,10 @@ func test_pinned() -> void:
 	chk("start wallet 250 / 60 / 5 / 1 / 0 / 0", Economy.start_wallet() == {"gold": 250, "gems": 60, "upgradeStones": 5, "standardKeys": 1, "goldenKeys": 0, "hellEmber": 0})
 	var a: Dictionary = e["afk"]
 	chk("AFK: 12 h, Fast Forward is the Gold ad offer, 0.3 + 0.11 Gold and 0.01 + 0.003 Stones a minute per stage", int(a["maxSeconds"]) == 43200 and Economy.fast_forward_offer_id() == "ad_daily_gold" and near(float(a["goldPerMinBase"]), 0.3) and near(float(a["goldPerMinPerStage"]), 0.11) and near(float(a["stonesPerMinBase"]), 0.01) and near(float(a["stonesPerMinPerStage"]), 0.003))
-	var days: Array = []
+	var sums: Dictionary = {}
 	for row: Dictionary in Economy.daily_login_days():
-		days.append("%s %d" % [row["currency"], int(row["amount"])])
-	chk("Daily Login: 1500 Gold, 20 Stones, 60 Gems, 2 keys, 3000 Gold, 100 Gems, 1 golden key, x2 with the ad", days == ["gold 1500", "upgradeStones 20", "gems 60", "standardKeys 2", "gold 3000", "gems 100", "goldenKeys 1"] and Economy.daily_login_multiplier() == 2)
+		for r: Dictionary in ([row, row["extra"]] if row.has("extra") else [row]): sums[r["currency"]] = int(sums.get(r["currency"], 0)) + int(r["amount"])
+	chk("Daily Login: 28 days pay 24500 Gold, 110 Stones, 1010 Gems, 12 keys and 4 golden keys, x2 with the ad", sums == {"gold": 24500, "upgradeStones": 110, "gems": 1010, "standardKeys": 12, "goldenKeys": 4} and Economy.daily_login_multiplier() == 2)
 	var offers: Array = []
 	for o: Dictionary in Economy.daily_ad_offers():
 		offers.append("%s %s %d x%d" % [o["id"], o["currency"], int(o["amount"]), int(o["limitPerDay"])])
@@ -108,7 +108,7 @@ func test_afk() -> void:
 	var g25: float = float(rs.call("get_afk_rates_per_minute")["goldPerMin"])
 	sm.data["progression"]["highestChapter"] = 3; sm.data["progression"]["highestStage"] = 1
 	chk("3-1 is one step above 2-5, not nine (the chapters are no longer counted as 10 stages)", near(float(rs.call("get_afk_rates_per_minute")["goldPerMin"]) - g25, float(afk["goldPerMinPerStage"])))
-	chk("a stage that is not in the list counts the stages up to it", Economy.stage_position(1, 11) == 10 and Economy.stage_position(9, 9) == 20 and Economy.stage_position(0, 0) == 1)
+	chk("a stage that is not in the list counts the stages up to it", Economy.stage_position(1, 11) == 10 and Economy.stage_position(9, 9) == 30 and Economy.stage_position(0, 0) == 1)
 	sm.data["progression"]["highestChapter"] = 1; sm.data["progression"]["highestStage"] = 10
 	var rate: Dictionary = rs.call("get_afk_rates_per_minute")
 	sm.data["afkRewards"]["lastClaimTimestamp"] = t0
@@ -137,14 +137,14 @@ func test_afk() -> void:
 
 func test_login_and_ads() -> void:
 	fresh()
-	var days: Array[Dictionary] = Economy.daily_login_days()
+	var days: Array[Dictionary] = Economy.daily_login_days(1)
 	var want_labels: Array = []
 	for row: Dictionary in days:
 		want_labels.append(Economy.label(str(row["currency"]), int(row["amount"])))
 	var labels: Array = []
 	for row: Dictionary in (rs.call("get_daily_login_status", t0) as Dictionary)["table"]:
 		labels.append(str(row["label"]))
-	chk("the Daily Login table is the data's, 7 days, labelled from currency and amount", days.size() == 7 and labels == want_labels and Economy.label("standardKeys", 2) == "2 Normal Keys" and Economy.label("goldenKeys", 1) == "1 Special Key" and Economy.label("gems", 1) == "1 Gem" and Economy.label("upgradeStones", 10) == "10 Stones")
+	chk("the Daily Login table is the data's, 28 days, labelled from currency and amount", days.size() == 28 and labels == want_labels and Economy.label("standardKeys", 2) == "2 Normal Keys" and Economy.label("goldenKeys", 1) == "1 Special Key" and Economy.label("gems", 1) == "1 Gem" and Economy.label("upgradeStones", 10) == "10 Stones")
 	var c1: Dictionary = rs.call("claim_daily_login", false, t0)
 	chk("day 1 pays its amount and day 2 is next", bool(c1["claimed"]) and str(c1["currency"]) == str(days[0]["currency"]) and int(c1["amount"]) == int(days[0]["amount"]) and int(c1["nextDay"]) == 2 and cur(str(days[0]["currency"])) == int(Economy.start_wallet()[str(days[0]["currency"])]) + int(days[0]["amount"]))
 	chk("no second claim the same day", not bool((rs.call("claim_daily_login", false, t0 + 10) as Dictionary)["claimed"]))
@@ -152,13 +152,13 @@ func test_login_and_ads() -> void:
 	var c2: Dictionary = rs.call("claim_daily_login", true, t0 + 86400)
 	chk("the ad multiplies the day's amount (day 2)", int(c2["amount"]) == int(days[1]["amount"]) * mult and str(c2["currency"]) == str(days[1]["currency"]))
 	sm.data["dailyLogin"]["currentDay"] = days.size()
-	var k0: int = cur(str(days[6]["currency"]))
-	rs.call("claim_daily_login", false, t0 + 2 * 86400)
-	chk("the last day pays and the cycle goes back to day 1", cur(str(days[6]["currency"])) == k0 + int(days[6]["amount"]) and int(sm.data["dailyLogin"]["currentDay"]) == 1)
-	dm.call("get_economy")["dailyLogin"]["days"].append({"day": 8, "currency": "gems", "amount": 5})
-	sm.data["dailyLogin"]["currentDay"] = 7
-	rs.call("claim_daily_login", false, t0 + 3 * 86400)
-	chk("a day added to the data lengthens the cycle", int(sm.data["dailyLogin"]["currentDay"]) == 8 and (rs.call("get_daily_login_status", t0 + 3 * 86400) as Dictionary)["table"].size() == 8)
+	var k0: int = cur(str(days[-1]["currency"]))
+	rs.call("claim_daily_login", false, t0 + 2 * 86400, "CURRENCY")
+	chk("the last day pays and the cycle goes back to day 1", cur(str(days[-1]["currency"])) == k0 + int(days[-1]["amount"]) and int(sm.data["dailyLogin"]["currentDay"]) == 1)
+	dm.call("get_economy")["dailyLogin"]["days"].append({"day": 29, "currency": "gems", "amount": 5})
+	sm.data["dailyLogin"]["currentDay"] = 28
+	rs.call("claim_daily_login", false, t0 + 3 * 86400, "GEAR")
+	chk("a day added to the data lengthens the cycle", int(sm.data["dailyLogin"]["currentDay"]) == 29 and (rs.call("get_daily_login_status", t0 + 3 * 86400) as Dictionary)["table"].size() == 29)
 	fresh()
 	var offers: Array = rs.call("daily_ad_offers", t0)
 	var data_offers: Array[Dictionary] = Economy.daily_ad_offers()
@@ -354,7 +354,8 @@ func test_popups() -> void:
 	var q: Control = load("res://scenes/home/QuestsPopup.tscn").instantiate() as Control
 	root.add_child(q)
 	await process_frame
-	chk("the quests come from data/quests.json (6) and no 4-quest fallback is left", (q.get("quest_list") as VBoxContainer).get_child_count() == 6 and not (q.get_script() as Script).get_script_constant_map().has("DEFAULT_QUESTS"))
+	q.call("open_page", "MILESTONES")
+	chk("the quests come from data/quests.json (6) and no 4-quest fallback is left", (q.get("quest_list") as VBoxContainer).get_child_count() == 7 and not (q.get_script() as Script).get_script_constant_map().has("DEFAULT_QUESTS"))
 	q.queue_free()
 	var ads: Control = load("res://scenes/home/AdRewardsPopup.tscn").instantiate() as Control
 	root.add_child(ads)

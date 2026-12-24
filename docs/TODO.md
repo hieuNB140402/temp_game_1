@@ -3,6 +3,21 @@
 Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đến 15.7, 16.1, 16.2 đang làm). Việc phát hành chi tiết nằm ở
 `docs/release_checklist_android.md`. Ở đây chỉ gom những việc còn dở, theo thứ tự nên làm.
 
+**Tinh chỉnh màn trận (Task 20.61, 20.62, 2026-12-24): đã duyệt, đã vào game.** Việc còn lại:
+- [ ] Trên Pixel 3: cảm nhận nhịp nghỉ 0,25 giây, xem thanh PERFECT, ảnh chiêu và thanh tên chiêu của địch.
+
+**Quái thường Eclipse Cantor, Kẻ Xướng Nguyệt Thực (Task 20.59, 2026-12-24): đã duyệt, đã vào game.** Việc còn lại:
+- [ ] Trên Pixel 3: nghe 20 âm mới, xem Nguyệt Thực Toàn Phần (nền tối, trăng lớn), đo khung hình.
+
+**Chương 4 Nguyệt Thực và chương 5 Nhật Thực (Task 20.57, 2026-12-24): đã duyệt, đã vào game.** Việc còn lại:
+- [ ] Bạn vẽ hai trùm Ysmera và Morvane (mô tả ở `art_src/asset_prompt/BOSS_CH45_PROMPT.md`), rồi mình gắn rig, làm chiêu và cân lại số. Hiện Vaelor và Malvok giữ chỗ.
+- [x] Nền chương 2 đến 5 từ ảnh của bạn (Task 20.63, 2026-12-24): đã vào game, cả các chế độ. Còn xem trên Pixel 3.
+- [ ] Trên Pixel 3: đánh thử một ải của mỗi chương và đo FPS.
+
+**Điểm danh 28 ngày và việc hằng ngày (Task 20.67, 2026-12-24): đã duyệt, đã vào game.** Việc còn lại:
+- [ ] Trên Pixel 3: xem lịch, chọn quà ngày 28, việc hằng ngày; thử nhân đôi bằng quảng cáo.
+- [ ] Khi có người chơi thật: đo số Kim cương sau 5 ngày (mô phỏng: 2.512 với 30 phút mỗi ngày, xem đủ quảng cáo).
+
 **Hai đèn lửa ở Home (Task 20.66, 2026-12-24): đã duyệt, đã vào game.** Việc còn lại:
 - [ ] Trên Pixel 3: xem hai đèn và đo FPS ở Home.
 
@@ -60,6 +75,8 @@ Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đ�
 - [ ] Trên điện thoại: nút ba chấm, mở 10 lần, thanh máu mới và số máu có dễ đọc không, FPS trong trận.
 
 **Hero Valeria Veyr (Task 20.26, 2026-12-23): đã duyệt, đã vào game.** Việc còn lại:
+- Xem Hắc Hóa mới trên Pixel 3 (Task 20.65): cảnh chuyển dạng, hắc khí và FPS khi có hắc khí.
+- Chụp lại ảnh chiêu với kiếm mới (Task 20.60, bạn bảo để sau).
 - [ ] Chạy thử trên Pixel 3: khung hình và bộ nhớ khi tung tuyệt kỹ, độ khựng lúc Hắc Hóa.
 - [ ] Nghe lại tiếng chém và tiếng nổ trên loa điện thoại.
 
@@ -101,7 +118,7 @@ Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đ�
 **Độ khó các ải đầu (Task 20.14, 2026-12-23): đã vào game.** Máu, đòn đánh và lớp khiên của địch ở 1-1 đến 2-5 tính lại cho người mới chỉ có 3 chiêu. Việc còn lại:
 - [ ] Bạn chơi thử từ đầu trên Pixel 3 xem cảm giác đã ổn chưa (mới đo bằng bot).
 
-**VIỆC CÒN PHẢI LÀM: đổi nền trận (Đợt 3 của màn chơi chính, ghi 2026-12-23).** Hiện cả 20 màn dùng chung một nền `bg_battle.png`.
+**Nền trận: chương 2 đến 5 đã có (Task 20.63, 2026-12-24); còn nền riêng cho chương 1 và năm trận trùm nếu bạn muốn.** Ghi chú cũ: đổi nền trận (Đợt 3 của màn chơi chính, ghi 2026-12-23).** Hiện cả 20 màn dùng chung một nền `bg_battle.png`.
 - [ ] Bạn gửi 6 ảnh, mỗi chương một nền thường và một nền boss: `bg_ch1.png`, `bg_ch1_boss.png` (nhà thờ đổ nát), `bg_ch2.png`, `bg_ch2_boss.png` (đầm lầy ám khí), `bg_ch3.png`, `bg_ch3_boss.png` (cõi sương mù). Mô tả cho AI vẽ: `art_src/asset_prompt/BACKGROUND_PROMPT.md`. Gửi từng ảnh một cũng được.
 - [ ] Chỉnh từng ảnh về lưới pixel và bảng màu của game, gửi bạn duyệt từng cái.
 - [ ] Gắn nền theo chương và trận boss; mỗi màn trong chương đổi nhẹ ánh sáng, thời tiết; các chế độ dùng lại nền hợp với kẻ địch.

@@ -80,6 +80,10 @@ func show_run(tr: TreasureRun) -> void:
 	_btns.clear(); _at.clear(); _frame = -1
 	var hero: String = FACE % str((((get_node("/root/SaveManager").get("data") as Dictionary).get("roster", {})) as Dictionary).get("selectedHeroId", ""))
 	_face = load(hero) as Texture2D if ResourceLoader.exists(hero) else UiKit.icon("helmet")
+	if ResourceLoader.exists(hero):   # shrunk smoothly once: drawn small with the map's hard filter it lost lines of pixels
+		var img: Image = _face.get_image()
+		img.resize(int(HEAD), int(HEAD), Image.INTERPOLATE_LANCZOS)
+		_face = ImageTexture.create_from_image(img); _face.resource_name = hero
 	var ch: Array[String] = tr.choices()
 	for row: Variant in tr.rows():
 		for nd: Variant in row as Array:

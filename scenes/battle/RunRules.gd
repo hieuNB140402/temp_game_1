@@ -105,12 +105,13 @@ static func skill_hp_cost(fsm: BattleFSM, ap_cost: int) -> int:
 	return mini(fsm.player_hp - 1, maxi(1, roundi(float(fsm.player_max_hp) * pct))) if pct > 0.0 else 0
 
 
-## Blood Sacrifice: a skill that costs AP hits harder.
+## Blood Sacrifice: a skill that costs AP hits harder. Under the bright moon (SkyRule) every blow does.
 static func shape_skill(fsm: BattleFSM, skill: Dictionary, ap_cost: int) -> Dictionary:
 	var pct: float = fsm.run_fx.total("skillDmgPct") if fsm.run_fx != null and ap_cost > 0 else 0.0
-	if pct <= 0.0: return skill
+	var moon: float = fsm.run_fx.sky.hero_mult() if fsm.run_fx != null and fsm.run_fx.sky != null else 1.0
+	if pct <= 0.0 and moon <= 1.0: return skill
 	var out: Dictionary = skill.duplicate()
-	out["damageMultiplier"] = float(skill.get("damageMultiplier", 1.0)) * (1.0 + pct)
+	out["damageMultiplier"] = float(skill.get("damageMultiplier", 1.0)) * (1.0 + pct) * moon
 	return out
 
 

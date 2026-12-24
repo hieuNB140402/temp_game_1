@@ -138,8 +138,9 @@ func _reset() -> void:
 
 
 func _heal() -> void:
-	if fsm.player_hp == fsm.player_max_hp: return
-	fsm.player_hp = fsm.player_max_hp
+	var full: int = mini(fsm.player_max_hp, fsm.player_hp + fsm.mech.heal_room(fsm))   # Valeria's corrupted form stays at half
+	if fsm.player_hp == full: return
+	fsm.player_hp = full
 	get_tree().root.get_node("EventBus").emit_signal("unit_hp_changed", true, fsm.player_hp, fsm.player_max_hp)
 
 

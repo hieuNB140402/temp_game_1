@@ -22,13 +22,21 @@ Còn thứ ở sau Vết Nứt thì chưa ai nhìn thấy mà kể lại đượ
 
 **Chương 3. Cõi sương mù (3-1 đến 3-5).** Sương là hơi thở của những linh hồn không tìm được lối đi. Họ gọi tên người thân bằng giọng của người thân. Ai trả lời thì ở lại. Tại Thánh Điện Sương Mù, Veyrath gục hẳn, và mọi thứ hắn từng nuốt trào ra cùng một lúc. Chúng không cảm ơn. Chúng bay cả về phía Vết Nứt, vì ở đó có thứ đang gọi. Rồi từ phía bên kia vang lên tiếng gõ.
 
-## 3. Tám kẻ địch là ai
+### Chương 4 và 5 (duyệt 2026-12-24)
+
+- **Chương 4, Nguyệt Thực: Thánh Vực Tàn Nguyệt.** Các linh hồn thoát khỏi Veyrath đi lên quê cũ của Althea. Viện chủ Ysmera đã khóa cửa đêm Nguyệt Thực Đen, rút ánh sáng của các học giả cất vào lồng ngực mình và gọi đó là bảo vệ. Khi bà gục, ánh sáng bay lên, soi rõ một bàn thờ treo phía trên.
+- **Chương 5, Nhật Thực: bàn thờ trong Vết Nứt.** Nơi Dòng Tu làm nghi lễ. Morvane, người chủ lễ từng ra lệnh cho Valeria cầm kiếm, đã bước vào khi trời nứt; thứ bên kia không có miệng nên giữ lại miệng của ông. Ông tin nghi lễ thất bại vì còn thiếu một người.
+- **Kết.** Nhật Thực Đen là một con mắt đang nhắm. Hero thắng, có một buổi bình minh dài một hơi thở. Tiếng gõ ở 3-4 dừng lại, vì cánh cửa đã mở.
+- Bộ chiêu của hai trùm: `build/demo/chapters45/de_xuat_chuong_4_5.md`, mô tả vẽ: `art_src/asset_prompt/BOSS_CH45_PROMPT.md`. Trong lúc chờ, Vaelor và Malvok giữ chỗ.
+
+## 3. Chín kẻ địch là ai
 
 - **Gargoyle, Lính Gác Hầm Mộ.** Thợ đá trộn tro cốt vào vữa để tượng biết canh gác. Khi Nhật Thực đánh thức tượng, tro cốt cũng tỉnh theo. Bên trong mỗi con là một người bị xây kín, và cách duy nhất để họ kêu lên là vung kiếm.
 - **Lính Giáo Gargoyle.** Đứng ở cổng, giáo chĩa ra ngoài. Đêm ấy chúng nhận một mệnh lệnh cuối: không cho ai ra. Chúng đã làm tốt. Những bộ xương sau cổng đều có vết giáo ở lưng.
 - **Pháp Sư Kobold.** Giống loài giữ lò dưới nền thánh điện. Dòng Tu đưa xác xuống cho chúng đốt, và chúng không bao giờ hỏi vì sao có xác còn ấm. Giờ không ai đưa xác xuống nữa, mà lò thì phải có thứ để cháy.
 - **Quạ Mỏ Sọ.** Lớn lên trên bãi xác Quân Đoàn Thành Lũy Cổ. Chiếc sọ trên đầu nó là của người đầu tiên nó ăn khi người đó còn sống. Thỉnh thoảng cái hàm mấp máy, đọc tên từng người trong đội.
 - **Thầy Tà Lồng Đèn.** Từng cầm đèn đưa linh hồn qua sương. Khi đèn tắt, ông vay lửa của quỷ và trả bằng chính những linh hồn đi theo mình. Họ vẫn đi theo. Họ thấy ánh đèn và tưởng là đã gần đến nơi.
+- **Kỵ Sĩ Nhật Thực** (thêm 2026-12-24). Người đứng bên trái Aldric đêm ấy, được tấm khiên che nên là người duy nhất trong hàng còn sống. Tỉnh dậy khi mọi người đã đi, hắn nhìn mặt trời chết để tìm đội trưởng, và nó chui vào chỗ gương mặt hắn. Hắn vẫn giữ hàng, chờ lệnh rút quân.
 - **Malvok, Người Canh Giữ Xương Gỉ.** Hắn cầm chìa khóa khu giam vật tế và nghe họ gọi suốt bảy đêm. Hắn không mở cửa, vì đã thề. Sau Nhật Thực, lời thề không cho hắn chết. Hắn đóng sắt vào xương mình để khỏi nghe thấy, nhưng tiếng gọi vẫn ở bên trong. Khi hú lên, hắn đang cố át nó đi.
 - **Vaelor, Người Giữ Khe Nứt.** Đến chặn Vết Nứt trong đêm đầu tiên. Thứ đi ra đầu tiên mang gương mặt vợ hắn. Thứ thứ hai mang gương mặt anh trai hắn. Hắn chém cả hai. Đến giờ hắn vẫn không chắc cả hai đều là giả, nên hắn không thể cho phép mình dừng lại.
 - **Veyrath, Tử Thần Vực Thẳm.** Từng là kẻ đưa tiễn, mỗi linh hồn một nhát hái. Đêm Nhật Thực hắn nếm thử một linh hồn, chỉ một. Từ đó không gì khác còn có vị. Hắn giữ con mồi sống thật lâu, vì sợ hãi làm linh hồn đậm hơn.

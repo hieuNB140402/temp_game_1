@@ -133,18 +133,15 @@ func _fx(serial: int, idx: int, d: Dictionary) -> void:
 		if not (bool(d.get("stays", false)) and _still_swinging(idx)): return
 	var at: String = str(d.get("at", "hero_chest"))
 	var hero: UnitActor = hud.hero_actor
-	var pos: Vector2 = hero.global_position + (Vector2(0.0, -190.0) if at == "hero_chest" else Vector2.ZERO)
-	if at == "hero_home": pos += hero._home_pos - hero.position   # where he stands, though a blow is still driving him back
-	if not at.begins_with("hero"):
-		pos = hud.enemy_actor.rig_view().point_world(at)
-	pos += Vector2(float(d.get("dx", 0.0)), float(d.get("dy", 0.0)))
+	var pos: Vector2 = _place(at) + Vector2(float(d.get("dx", 0.0)), float(d.get("dy", 0.0)))
 	if d.has("shake"): EnemyFxKit.shake(hud, float((d["shake"] as Array)[0]), float((d["shake"] as Array)[1]), float(d.get("stop", 0.0)))   # "stop": a hit-stop (s)
+	if d.has("dim"): FxLayers._dim(hud.enemy_actor.get_parent(), d["dim"] as Array)   # [alpha, in, hold, out]: the background goes dark behind the fighters
 	if d.has("flare"): VfxKit.flare(hud.enemy_actor.get_parent(), pos, HudCues.FOG if hud.fsm.mech.blind < 1.0 else Color(str(d["flare"])), float(d.get("size", 80.0)), 0.35, deg_to_rad(float(d.get("rot", 20.0))))
 	if d.has("ghosts"): hud.enemy_actor.spawn_afterimage_trail(int(d["ghosts"]), 0.03, Color(0.55, 0.16, 0.14, 0.6))
 	if not d.has("id"): return
 	var opts: Dictionary = {"px": float(d.get("px", 3.3)), "rot": float(d.get("rot", 0.0)), "flip_x": bool(d.get("flip", false)), "additive": bool(d.get("additive", false)), "z": 34, "speed": float(d.get("speed", 1.0))}
-	if bool(d.get("behind", false)):   # the far layer of an effect with depth: drawn behind the hero
-		opts["behind"] = hero
+	if d.has("behind"):   # the far layer of an effect with depth: drawn behind the hero, or behind the "enemy"
+		opts["behind"] = hud.enemy_actor if str(d["behind"]) == "enemy" else hero
 		opts["z"] = 0
 	if d.has("to"):   # a projectile: from `at` to `to` in `travel` s
 		var to: Vector2 = _place(str(d["to"])) + Vector2(float(d.get("to_dx", 0.0)), float(d.get("to_dy", 0.0)))
@@ -166,6 +163,7 @@ func _cut_until(idx: int) -> void:
 
 func _place(at: String) -> Vector2:
 	var hero: UnitActor = hud.hero_actor
+	if at == "hero_home": return hero.global_position + hero._home_pos - hero.position   # where he stands, though a blow or a dodge has him elsewhere
 	if at.begins_with("hero"): return hero.global_position + (Vector2(0.0, -190.0) if at == "hero_chest" else Vector2.ZERO)
 	return hud.enemy_actor.rig_view().point_world(at)
 

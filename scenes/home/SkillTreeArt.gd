@@ -20,7 +20,7 @@ static func picture(skill_id: String, small: bool) -> Texture2D:
 static func picture_rect(tex: Texture2D) -> TextureRect:
 	var t := TextureRect.new()
 	t.texture = tex
-	t.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	UiKit.crisp(t)
 	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	t.mouse_filter = Control.MOUSE_FILTER_IGNORE

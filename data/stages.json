@@ -26,7 +26,7 @@
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_gargoyle",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock"],
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
           "statScale": 1.47,
           "shieldLayers": 0,
           "hpScale": 1.42,
@@ -87,7 +87,7 @@
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_kobold_mage",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock"],
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
           "statScale": 2.01,
           "shieldLayers": 0,
           "hpScale": 2.1,
@@ -149,7 +149,7 @@
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_spearman",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock"],
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
           "statScale": 2.21,
           "shieldLayers": 0,
           "hpScale": 2.55,
@@ -159,7 +159,7 @@
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_gargoyle",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock"],
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
           "statScale": 2.21,
           "shieldLayers": 0,
           "hpScale": 2.55,
@@ -221,7 +221,7 @@
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_kobold_mage",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock"],
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
           "statScale": 2.34,
           "shieldLayers": 0,
           "hpScale": 2.85,
@@ -231,7 +231,7 @@
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_spearman",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock"],
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
           "statScale": 2.34,
           "shieldLayers": 0,
           "hpScale": 2.85,
@@ -294,7 +294,7 @@
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_gargoyle",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock"],
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
           "statScale": 2.57,
           "shieldLayers": 0,
           "hpScale": 3.22,
@@ -304,7 +304,7 @@
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_kobold_mage",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock"],
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
           "statScale": 2.57,
           "shieldLayers": 0,
           "hpScale": 3.22,
@@ -328,7 +328,7 @@
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_spearman",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock"],
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
           "statScale": 2.57,
           "shieldLayers": 0,
           "hpScale": 3.22,
@@ -376,7 +376,7 @@
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_gargoyle",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock"],
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
           "statScale": 3.11,
           "shieldLayers": 0,
           "hpScale": 4.25,
@@ -386,7 +386,7 @@
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_kobold_mage",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock"],
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
           "statScale": 3.11,
           "shieldLayers": 0,
           "hpScale": 4.25,
@@ -447,7 +447,7 @@
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_spearman",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock"],
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
           "statScale": 3.53,
           "shieldLayers": 0,
           "hpScale": 5.21,
@@ -457,7 +457,7 @@
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_gargoyle",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock"],
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
           "statScale": 3.53,
           "shieldLayers": 0,
           "hpScale": 5.21,
@@ -519,7 +519,7 @@
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_kobold_mage",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock"],
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
           "statScale": 4.0,
           "shieldLayers": 0,
           "hpScale": 6.3,
@@ -529,7 +529,7 @@
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_spearman",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock"],
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
           "statScale": 4.0,
           "shieldLayers": 0,
           "hpScale": 6.3,
@@ -591,7 +591,7 @@
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_gargoyle",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock"],
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
           "statScale": 4.32,
           "shieldLayers": 0,
           "hpScale": 7.0,
@@ -601,7 +601,7 @@
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_kobold_mage",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock"],
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
           "statScale": 4.32,
           "shieldLayers": 0,
           "hpScale": 7.0,
@@ -666,7 +666,7 @@
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_spearman",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock"],
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
           "statScale": 4.61,
           "shieldLayers": 0,
           "hpScale": 7.6,
@@ -676,7 +676,7 @@
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_gargoyle",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock"],
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
           "statScale": 4.61,
           "shieldLayers": 0,
           "hpScale": 7.6,
@@ -700,7 +700,7 @@
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_kobold_mage",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock"],
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
           "statScale": 4.61,
           "shieldLayers": 0,
           "hpScale": 7.6,
@@ -726,6 +726,7 @@
       "name": "Miasma Fen",
       "isBoss": false,
       "mutator": "POISON_MIASMA",
+      "background": "bg_ch2",
       "recommendedPower": 650,
       "waves": [
         "enemy_spearman",
@@ -736,7 +737,7 @@
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_spearman",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock"],
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
           "statScale": 5.27,
           "shieldLayers": 0,
           "hpScale": 9.1,
@@ -746,7 +747,7 @@
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_gargoyle",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock"],
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
           "statScale": 5.27,
           "shieldLayers": 0,
           "hpScale": 9.1,
@@ -800,6 +801,7 @@
       "name": "Blighted Reedbed",
       "isBoss": false,
       "mutator": "POISON_MIASMA",
+      "background": "bg_ch2",
       "recommendedPower": 700,
       "waves": [
         "enemy_kobold_mage",
@@ -810,7 +812,7 @@
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_kobold_mage",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock"],
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
           "statScale": 6.04,
           "shieldLayers": 0,
           "hpScale": 10.9,
@@ -820,7 +822,7 @@
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_spearman",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock"],
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
           "statScale": 6.04,
           "shieldLayers": 0,
           "hpScale": 10.9,
@@ -874,6 +876,7 @@
       "name": "Censer Bog",
       "isBoss": false,
       "mutator": "POISON_MIASMA",
+      "background": "bg_ch2",
       "recommendedPower": 750,
       "waves": [
         "enemy_gargoyle",
@@ -884,7 +887,7 @@
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_gargoyle",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock"],
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
           "statScale": 7.01,
           "shieldLayers": 0,
           "hpScale": 13.1,
@@ -894,7 +897,7 @@
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_kobold_mage",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock"],
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
           "statScale": 7.01,
           "shieldLayers": 0,
           "hpScale": 13.1,
@@ -948,6 +951,7 @@
       "name": "Rotwood Shrine",
       "isBoss": false,
       "mutator": "POISON_MIASMA",
+      "background": "bg_ch2",
       "recommendedPower": 800,
       "waves": [
         "enemy_spearman",
@@ -958,7 +962,7 @@
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_spearman",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock"],
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
           "statScale": 8.11,
           "shieldLayers": 0,
           "hpScale": 15.7,
@@ -968,7 +972,7 @@
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_gargoyle",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock"],
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
           "statScale": 8.11,
           "shieldLayers": 0,
           "hpScale": 15.7,
@@ -1022,6 +1026,7 @@
       "name": "Altar of Pestilence",
       "isBoss": true,
       "mutator": "POISON_MIASMA",
+      "background": "bg_ch2",
       "recommendedPower": 850,
       "waves": [
         "enemy_kobold_mage",
@@ -1033,7 +1038,7 @@
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_kobold_mage",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock"],
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
           "statScale": 9.3,
           "shieldLayers": 0,
           "hpScale": 18.9,
@@ -1043,7 +1048,7 @@
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_spearman",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock"],
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
           "statScale": 9.3,
           "shieldLayers": 0,
           "hpScale": 18.9,
@@ -1067,7 +1072,7 @@
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_gargoyle",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock"],
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
           "statScale": 9.3,
           "shieldLayers": 0,
           "hpScale": 18.9,
@@ -1106,6 +1111,7 @@
       "name": "Veiled Causeway",
       "isBoss": false,
       "mutator": "BLIND_FOG",
+      "background": "bg_ch3",
       "recommendedPower": 900,
       "waves": [
         "enemy_kobold_mage",
@@ -1116,7 +1122,7 @@
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_kobold_mage",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock"],
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
           "statScale": 10.99,
           "shieldLayers": 0,
           "hpScale": 22.7,
@@ -1126,7 +1132,7 @@
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_spearman",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock"],
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
           "statScale": 10.99,
           "shieldLayers": 0,
           "hpScale": 22.7,
@@ -1180,6 +1186,7 @@
       "name": "Whispering Nave",
       "isBoss": false,
       "mutator": "BLIND_FOG",
+      "background": "bg_ch3",
       "recommendedPower": 950,
       "waves": [
         "enemy_gargoyle",
@@ -1190,7 +1197,7 @@
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_gargoyle",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock"],
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
           "statScale": 11.56,
           "shieldLayers": 0,
           "hpScale": 23.7,
@@ -1200,7 +1207,7 @@
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_kobold_mage",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock"],
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
           "statScale": 11.56,
           "shieldLayers": 0,
           "hpScale": 23.7,
@@ -1254,6 +1261,7 @@
       "name": "Lantern Grave",
       "isBoss": false,
       "mutator": "BLIND_FOG",
+      "background": "bg_ch3",
       "recommendedPower": 1000,
       "waves": [
         "enemy_spearman",
@@ -1264,7 +1272,7 @@
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_spearman",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock"],
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
           "statScale": 11.81,
           "shieldLayers": 0,
           "hpScale": 24.2,
@@ -1274,7 +1282,7 @@
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_gargoyle",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock"],
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
           "statScale": 11.81,
           "shieldLayers": 0,
           "hpScale": 24.2,
@@ -1328,6 +1336,7 @@
       "name": "Blind Belltower",
       "isBoss": false,
       "mutator": "BLIND_FOG",
+      "background": "bg_ch3",
       "recommendedPower": 1050,
       "waves": [
         "enemy_kobold_mage",
@@ -1338,7 +1347,7 @@
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_kobold_mage",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock"],
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
           "statScale": 12.6,
           "shieldLayers": 0,
           "hpScale": 25.7,
@@ -1348,7 +1357,7 @@
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_spearman",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock"],
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
           "statScale": 12.6,
           "shieldLayers": 0,
           "hpScale": 25.7,
@@ -1402,6 +1411,7 @@
       "name": "Sanctum of Mist",
       "isBoss": true,
       "mutator": "BLIND_FOG",
+      "background": "bg_ch3",
       "recommendedPower": 1100,
       "waves": [
         "enemy_gargoyle",
@@ -1413,7 +1423,7 @@
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_gargoyle",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock"],
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
           "statScale": 13.24,
           "shieldLayers": 0,
           "hpScale": 26.5,
@@ -1423,7 +1433,7 @@
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_kobold_mage",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock"],
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
           "statScale": 13.24,
           "shieldLayers": 0,
           "hpScale": 26.5,
@@ -1447,7 +1457,7 @@
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_spearman",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock"],
+          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
           "statScale": 13.24,
           "shieldLayers": 0,
           "hpScale": 26.5,
@@ -1479,6 +1489,764 @@
           "eq_seal_sr", "eq_scroll_sr", "eq_soulstone_sr", "eq_taiji_sr"
         ]
       }
+    },
+    {
+      "chapter": 4,
+      "stage": 1,
+      "name": "Moonless Stair",
+      "isBoss": false,
+      "mutator": "HOLLOW_MOON",
+      "recommendedPower": 1160,
+      "waves": [
+        "enemy_lantern_warlock",
+        "enemy_skullbeak"
+      ],
+      "nodes": [
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_eclipse_cantor",
+          "statScale": 15.82,
+          "shieldLayers": 0,
+          "hpScale": 34.5,
+          "atkScale": 7.25
+        },
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_skullbeak",
+          "enemyPool": ["enemy_lantern_warlock", "enemy_skullbeak", "enemy_kobold_mage"],
+          "statScale": 14.57,
+          "shieldLayers": 0,
+          "hpScale": 34.5,
+          "atkScale": 6.15
+        },
+        {
+          "type": "EVENT",
+          "eventId": "ev_crossroads"
+        },
+        {
+          "type": "BATTLE",
+          "role": "ELITE",
+          "enemyId": "enemy_malvok",
+          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
+          "statScale": 10.92,
+          "shieldLayers": 3,
+          "hpScale": 18.8,
+          "atkScale": 6.34
+        },
+        {
+          "type": "REST"
+        },
+        {
+          "type": "BATTLE",
+          "role": "BOSS",
+          "enemyId": "enemy_malvok",
+          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
+          "statScale": 12.59,
+          "shieldLayers": 3,
+          "hpScale": 25.0,
+          "atkScale": 6.34
+        }
+      ],
+      "rewards": {
+        "gold": 930,
+        "upgradeStones": 7,
+        "gems": 0,
+        "firstClearGems": 70,
+        "equipmentDropChance": 0.28,
+        "dropPool": [
+          "eq_sword_sr", "eq_katana_sr", "eq_grimoire_sr", "eq_spear_sr",
+          "eq_plate_sr", "eq_cloak_sr", "eq_vestment_sr", "eq_warplate_sr",
+          "eq_ruby_ring_sr", "eq_sapphire_ring_sr", "eq_pendant_sr", "eq_bracelet_sr",
+          "eq_seal_sr", "eq_scroll_sr", "eq_soulstone_sr", "eq_taiji_sr"
+        ]
+      },
+      "background": "bg_ch4_sky"
+    },
+    {
+      "chapter": 4,
+      "stage": 2,
+      "name": "Library of False Fire",
+      "isBoss": false,
+      "mutator": "HOLLOW_MOON",
+      "recommendedPower": 1220,
+      "waves": [
+        "enemy_lantern_warlock",
+        "enemy_skullbeak"
+      ],
+      "nodes": [
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_eclipse_cantor",
+          "statScale": 17.27,
+          "shieldLayers": 0,
+          "hpScale": 37.5,
+          "atkScale": 7.95
+        },
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_skullbeak",
+          "enemyPool": ["enemy_lantern_warlock", "enemy_skullbeak", "enemy_kobold_mage"],
+          "statScale": 16.1,
+          "shieldLayers": 0,
+          "hpScale": 37.5,
+          "atkScale": 6.91
+        },
+        {
+          "type": "EVENT",
+          "eventId": "ev_crossroads"
+        },
+        {
+          "type": "BATTLE",
+          "role": "ELITE",
+          "enemyId": "enemy_malvok",
+          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
+          "statScale": 11.74,
+          "shieldLayers": 3,
+          "hpScale": 20.0,
+          "atkScale": 6.89
+        },
+        {
+          "type": "REST"
+        },
+        {
+          "type": "BATTLE",
+          "role": "BOSS",
+          "enemyId": "enemy_malvok",
+          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
+          "statScale": 13.51,
+          "shieldLayers": 3,
+          "hpScale": 26.5,
+          "atkScale": 6.89
+        }
+      ],
+      "rewards": {
+        "gold": 980,
+        "upgradeStones": 7,
+        "gems": 0,
+        "firstClearGems": 70,
+        "equipmentDropChance": 0.28,
+        "dropPool": [
+          "eq_sword_sr", "eq_katana_sr", "eq_grimoire_sr", "eq_spear_sr",
+          "eq_plate_sr", "eq_cloak_sr", "eq_vestment_sr", "eq_warplate_sr",
+          "eq_ruby_ring_sr", "eq_sapphire_ring_sr", "eq_pendant_sr", "eq_bracelet_sr",
+          "eq_seal_sr", "eq_scroll_sr", "eq_soulstone_sr", "eq_taiji_sr"
+        ]
+      },
+      "background": "bg_ch4_sky"
+    },
+    {
+      "chapter": 4,
+      "stage": 3,
+      "name": "The Waning Mirror",
+      "isBoss": false,
+      "mutator": "HOLLOW_MOON",
+      "recommendedPower": 1280,
+      "waves": [
+        "enemy_lantern_warlock",
+        "enemy_skullbeak"
+      ],
+      "nodes": [
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_eclipse_cantor",
+          "statScale": 18.6,
+          "shieldLayers": 0,
+          "hpScale": 40.0,
+          "atkScale": 8.65
+        },
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_skullbeak",
+          "enemyPool": ["enemy_lantern_warlock", "enemy_skullbeak", "enemy_kobold_mage"],
+          "statScale": 17.1,
+          "shieldLayers": 0,
+          "hpScale": 40.0,
+          "atkScale": 7.31
+        },
+        {
+          "type": "EVENT",
+          "eventId": "ev_crossroads"
+        },
+        {
+          "type": "BATTLE",
+          "role": "ELITE",
+          "enemyId": "enemy_malvok",
+          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
+          "statScale": 12.61,
+          "shieldLayers": 3,
+          "hpScale": 21.2,
+          "atkScale": 7.5
+        },
+        {
+          "type": "REST"
+        },
+        {
+          "type": "BATTLE",
+          "role": "BOSS",
+          "enemyId": "enemy_malvok",
+          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
+          "statScale": 14.49,
+          "shieldLayers": 3,
+          "hpScale": 28.0,
+          "atkScale": 7.5
+        }
+      ],
+      "rewards": {
+        "gold": 1030,
+        "upgradeStones": 7,
+        "gems": 0,
+        "firstClearGems": 70,
+        "equipmentDropChance": 0.28,
+        "dropPool": [
+          "eq_sword_sr", "eq_katana_sr", "eq_grimoire_sr", "eq_spear_sr",
+          "eq_plate_sr", "eq_cloak_sr", "eq_vestment_sr", "eq_warplate_sr",
+          "eq_ruby_ring_sr", "eq_sapphire_ring_sr", "eq_pendant_sr", "eq_bracelet_sr",
+          "eq_seal_sr", "eq_scroll_sr", "eq_soulstone_sr", "eq_taiji_sr"
+        ]
+      },
+      "background": "bg_ch4_sky"
+    },
+    {
+      "chapter": 4,
+      "stage": 4,
+      "name": "The Silent Choir",
+      "isBoss": false,
+      "mutator": "HOLLOW_MOON",
+      "recommendedPower": 1340,
+      "waves": [
+        "enemy_lantern_warlock",
+        "enemy_skullbeak"
+      ],
+      "nodes": [
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_eclipse_cantor",
+          "statScale": 19.88,
+          "shieldLayers": 0,
+          "hpScale": 42.5,
+          "atkScale": 9.3
+        },
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_skullbeak",
+          "enemyPool": ["enemy_lantern_warlock", "enemy_skullbeak", "enemy_kobold_mage"],
+          "statScale": 18.28,
+          "shieldLayers": 0,
+          "hpScale": 42.5,
+          "atkScale": 7.86
+        },
+        {
+          "type": "EVENT",
+          "eventId": "ev_crossroads"
+        },
+        {
+          "type": "BATTLE",
+          "role": "ELITE",
+          "enemyId": "enemy_malvok",
+          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
+          "statScale": 13.56,
+          "shieldLayers": 3,
+          "hpScale": 22.6,
+          "atkScale": 8.14
+        },
+        {
+          "type": "REST"
+        },
+        {
+          "type": "BATTLE",
+          "role": "BOSS",
+          "enemyId": "enemy_malvok",
+          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
+          "statScale": 15.63,
+          "shieldLayers": 3,
+          "hpScale": 30.0,
+          "atkScale": 8.14
+        }
+      ],
+      "rewards": {
+        "gold": 1080,
+        "upgradeStones": 8,
+        "gems": 0,
+        "firstClearGems": 70,
+        "equipmentDropChance": 0.28,
+        "dropPool": [
+          "eq_sword_sr", "eq_katana_sr", "eq_grimoire_sr", "eq_spear_sr",
+          "eq_plate_sr", "eq_cloak_sr", "eq_vestment_sr", "eq_warplate_sr",
+          "eq_ruby_ring_sr", "eq_sapphire_ring_sr", "eq_pendant_sr", "eq_bracelet_sr",
+          "eq_seal_sr", "eq_scroll_sr", "eq_soulstone_sr", "eq_taiji_sr"
+        ]
+      },
+      "background": "bg_ch4_sky"
+    },
+    {
+      "chapter": 4,
+      "stage": 5,
+      "name": "Sanctum of the Waning Moon",
+      "isBoss": true,
+      "mutator": "HOLLOW_MOON",
+      "recommendedPower": 1400,
+      "waves": [
+        "enemy_lantern_warlock",
+        "enemy_skullbeak",
+        "enemy_kobold_mage"
+      ],
+      "nodes": [
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_eclipse_cantor",
+          "statScale": 20.99,
+          "shieldLayers": 0,
+          "hpScale": 44.5,
+          "atkScale": 9.9
+        },
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_skullbeak",
+          "enemyPool": ["enemy_lantern_warlock", "enemy_skullbeak", "enemy_kobold_mage"],
+          "statScale": 19.35,
+          "shieldLayers": 0,
+          "hpScale": 44.5,
+          "atkScale": 8.41
+        },
+        {
+          "type": "EVENT",
+          "eventId": "ev_crossroads"
+        },
+        {
+          "type": "BATTLE",
+          "role": "ELITE",
+          "enemyId": "enemy_malvok",
+          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
+          "statScale": 14.32,
+          "shieldLayers": 3,
+          "hpScale": 24.0,
+          "atkScale": 8.54
+        },
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_eclipse_cantor",
+          "statScale": 20.99,
+          "shieldLayers": 0,
+          "hpScale": 44.5,
+          "atkScale": 9.9
+        },
+        {
+          "type": "REST"
+        },
+        {
+          "type": "BATTLE",
+          "role": "BOSS",
+          "enemyId": "enemy_vaelor",
+          "statScale": 24.94,
+          "shieldLayers": 3,
+          "hpScale": 61.0,
+          "atkScale": 10.2
+        }
+      ],
+      "rewards": {
+        "gold": 1150,
+        "upgradeStones": 8,
+        "gems": 0,
+        "firstClearGems": 180,
+        "equipmentDropChance": 1.0,
+        "dropPool": [
+          "eq_sword_sr", "eq_katana_sr", "eq_grimoire_sr", "eq_spear_sr",
+          "eq_plate_sr", "eq_cloak_sr", "eq_vestment_sr", "eq_warplate_sr",
+          "eq_ruby_ring_sr", "eq_sapphire_ring_sr", "eq_pendant_sr", "eq_bracelet_sr",
+          "eq_seal_sr", "eq_scroll_sr", "eq_soulstone_sr", "eq_taiji_sr"
+        ]
+      },
+      "background": "bg_ch4_sky"
+    },
+    {
+      "chapter": 5,
+      "stage": 1,
+      "name": "Dawnless Road",
+      "isBoss": false,
+      "mutator": "BLACK_FLAME",
+      "recommendedPower": 1470,
+      "waves": [
+        "enemy_gargoyle",
+        "enemy_spearman"
+      ],
+      "nodes": [
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_eclipsed_knight",
+          "statScale": 22.23,
+          "shieldLayers": 0,
+          "hpScale": 44.0,
+          "atkScale": 11.23
+        },
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_spearman",
+          "enemyPool": ["enemy_gargoyle", "enemy_spearman", "enemy_skullbeak"],
+          "statScale": 22.23,
+          "shieldLayers": 0,
+          "hpScale": 44.0,
+          "atkScale": 11.23
+        },
+        {
+          "type": "EVENT",
+          "eventId": "ev_crossroads"
+        },
+        {
+          "type": "BATTLE",
+          "role": "ELITE",
+          "enemyId": "enemy_malvok",
+          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
+          "statScale": 15.99,
+          "shieldLayers": 3,
+          "hpScale": 26.0,
+          "atkScale": 9.83
+        },
+        {
+          "type": "REST"
+        },
+        {
+          "type": "BATTLE",
+          "role": "BOSS",
+          "enemyId": "enemy_malvok",
+          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
+          "statScale": 18.55,
+          "shieldLayers": 3,
+          "hpScale": 35.0,
+          "atkScale": 9.83
+        }
+      ],
+      "rewards": {
+        "gold": 1120,
+        "upgradeStones": 8,
+        "gems": 0,
+        "firstClearGems": 75,
+        "equipmentDropChance": 0.28,
+        "dropPool": [
+          "eq_sword_sr", "eq_katana_sr", "eq_grimoire_sr", "eq_spear_sr",
+          "eq_plate_sr", "eq_cloak_sr", "eq_vestment_sr", "eq_warplate_sr",
+          "eq_ruby_ring_sr", "eq_sapphire_ring_sr", "eq_pendant_sr", "eq_bracelet_sr",
+          "eq_seal_sr", "eq_scroll_sr", "eq_soulstone_sr", "eq_taiji_sr"
+        ]
+      },
+      "background": "bg_ch5_sky"
+    },
+    {
+      "chapter": 5,
+      "stage": 2,
+      "name": "The Line Still Held",
+      "isBoss": false,
+      "mutator": "BLACK_FLAME",
+      "recommendedPower": 1540,
+      "waves": [
+        "enemy_gargoyle",
+        "enemy_spearman"
+      ],
+      "nodes": [
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_eclipsed_knight",
+          "statScale": 24.46,
+          "shieldLayers": 0,
+          "hpScale": 48.0,
+          "atkScale": 12.46
+        },
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_spearman",
+          "enemyPool": ["enemy_gargoyle", "enemy_spearman", "enemy_skullbeak"],
+          "statScale": 24.46,
+          "shieldLayers": 0,
+          "hpScale": 48.0,
+          "atkScale": 12.46
+        },
+        {
+          "type": "EVENT",
+          "eventId": "ev_crossroads"
+        },
+        {
+          "type": "BATTLE",
+          "role": "ELITE",
+          "enemyId": "enemy_malvok",
+          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
+          "statScale": 17.82,
+          "shieldLayers": 3,
+          "hpScale": 29.0,
+          "atkScale": 10.95
+        },
+        {
+          "type": "REST"
+        },
+        {
+          "type": "BATTLE",
+          "role": "BOSS",
+          "enemyId": "enemy_malvok",
+          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
+          "statScale": 20.4,
+          "shieldLayers": 3,
+          "hpScale": 38.0,
+          "atkScale": 10.95
+        }
+      ],
+      "rewards": {
+        "gold": 1170,
+        "upgradeStones": 8,
+        "gems": 0,
+        "firstClearGems": 75,
+        "equipmentDropChance": 0.28,
+        "dropPool": [
+          "eq_sword_sr", "eq_katana_sr", "eq_grimoire_sr", "eq_spear_sr",
+          "eq_plate_sr", "eq_cloak_sr", "eq_vestment_sr", "eq_warplate_sr",
+          "eq_ruby_ring_sr", "eq_sapphire_ring_sr", "eq_pendant_sr", "eq_bracelet_sr",
+          "eq_seal_sr", "eq_scroll_sr", "eq_soulstone_sr", "eq_taiji_sr"
+        ]
+      },
+      "background": "bg_ch5_sky"
+    },
+    {
+      "chapter": 5,
+      "stage": 3,
+      "name": "Pews of the Witnesses",
+      "isBoss": false,
+      "mutator": "BLACK_FLAME",
+      "recommendedPower": 1610,
+      "waves": [
+        "enemy_gargoyle",
+        "enemy_spearman"
+      ],
+      "nodes": [
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_eclipsed_knight",
+          "statScale": 26.78,
+          "shieldLayers": 0,
+          "hpScale": 52.5,
+          "atkScale": 13.66
+        },
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_spearman",
+          "enemyPool": ["enemy_gargoyle", "enemy_spearman", "enemy_skullbeak"],
+          "statScale": 26.78,
+          "shieldLayers": 0,
+          "hpScale": 52.5,
+          "atkScale": 13.66
+        },
+        {
+          "type": "EVENT",
+          "eventId": "ev_crossroads"
+        },
+        {
+          "type": "BATTLE",
+          "role": "ELITE",
+          "enemyId": "enemy_malvok",
+          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
+          "statScale": 19.54,
+          "shieldLayers": 3,
+          "hpScale": 31.5,
+          "atkScale": 12.12
+        },
+        {
+          "type": "REST"
+        },
+        {
+          "type": "BATTLE",
+          "role": "BOSS",
+          "enemyId": "enemy_malvok",
+          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
+          "statScale": 22.43,
+          "shieldLayers": 3,
+          "hpScale": 41.5,
+          "atkScale": 12.12
+        }
+      ],
+      "rewards": {
+        "gold": 1220,
+        "upgradeStones": 9,
+        "gems": 0,
+        "firstClearGems": 75,
+        "equipmentDropChance": 0.28,
+        "dropPool": [
+          "eq_sword_sr", "eq_katana_sr", "eq_grimoire_sr", "eq_spear_sr",
+          "eq_plate_sr", "eq_cloak_sr", "eq_vestment_sr", "eq_warplate_sr",
+          "eq_ruby_ring_sr", "eq_sapphire_ring_sr", "eq_pendant_sr", "eq_bracelet_sr",
+          "eq_seal_sr", "eq_scroll_sr", "eq_soulstone_sr", "eq_taiji_sr"
+        ]
+      },
+      "background": "bg_ch5_sky"
+    },
+    {
+      "chapter": 5,
+      "stage": 4,
+      "name": "The Nameless Altar",
+      "isBoss": false,
+      "mutator": "BLACK_FLAME",
+      "recommendedPower": 1680,
+      "waves": [
+        "enemy_gargoyle",
+        "enemy_spearman"
+      ],
+      "nodes": [
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_eclipsed_knight",
+          "statScale": 29.69,
+          "shieldLayers": 0,
+          "hpScale": 57.5,
+          "atkScale": 15.33
+        },
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_spearman",
+          "enemyPool": ["enemy_gargoyle", "enemy_spearman", "enemy_skullbeak"],
+          "statScale": 29.69,
+          "shieldLayers": 0,
+          "hpScale": 57.5,
+          "atkScale": 15.33
+        },
+        {
+          "type": "EVENT",
+          "eventId": "ev_crossroads"
+        },
+        {
+          "type": "BATTLE",
+          "role": "ELITE",
+          "enemyId": "enemy_malvok",
+          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
+          "statScale": 21.4,
+          "shieldLayers": 3,
+          "hpScale": 34.5,
+          "atkScale": 13.27
+        },
+        {
+          "type": "REST"
+        },
+        {
+          "type": "BATTLE",
+          "role": "BOSS",
+          "enemyId": "enemy_malvok",
+          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
+          "statScale": 24.57,
+          "shieldLayers": 3,
+          "hpScale": 45.5,
+          "atkScale": 13.27
+        }
+      ],
+      "rewards": {
+        "gold": 1270,
+        "upgradeStones": 9,
+        "gems": 0,
+        "firstClearGems": 75,
+        "equipmentDropChance": 0.28,
+        "dropPool": [
+          "eq_sword_sr", "eq_katana_sr", "eq_grimoire_sr", "eq_spear_sr",
+          "eq_plate_sr", "eq_cloak_sr", "eq_vestment_sr", "eq_warplate_sr",
+          "eq_ruby_ring_sr", "eq_sapphire_ring_sr", "eq_pendant_sr", "eq_bracelet_sr",
+          "eq_seal_sr", "eq_scroll_sr", "eq_soulstone_sr", "eq_taiji_sr"
+        ]
+      },
+      "background": "bg_ch5_sky"
+    },
+    {
+      "chapter": 5,
+      "stage": 5,
+      "name": "The Black Eclipse",
+      "isBoss": true,
+      "mutator": "BLACK_FLAME",
+      "recommendedPower": 1760,
+      "waves": [
+        "enemy_gargoyle",
+        "enemy_spearman",
+        "enemy_skullbeak"
+      ],
+      "nodes": [
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_eclipsed_knight",
+          "statScale": 31.93,
+          "shieldLayers": 0,
+          "hpScale": 62.5,
+          "atkScale": 16.31
+        },
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_spearman",
+          "enemyPool": ["enemy_gargoyle", "enemy_spearman", "enemy_skullbeak"],
+          "statScale": 31.93,
+          "shieldLayers": 0,
+          "hpScale": 62.5,
+          "atkScale": 16.31
+        },
+        {
+          "type": "EVENT",
+          "eventId": "ev_crossroads"
+        },
+        {
+          "type": "BATTLE",
+          "role": "ELITE",
+          "enemyId": "enemy_malvok",
+          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
+          "statScale": 23.64,
+          "shieldLayers": 3,
+          "hpScale": 38.0,
+          "atkScale": 14.71
+        },
+        {
+          "type": "BATTLE",
+          "role": "NORMAL",
+          "enemyId": "enemy_eclipsed_knight",
+          "statScale": 31.93,
+          "shieldLayers": 0,
+          "hpScale": 62.5,
+          "atkScale": 16.31
+        },
+        {
+          "type": "REST"
+        },
+        {
+          "type": "BATTLE",
+          "role": "BOSS",
+          "enemyId": "enemy_malvok",
+          "statScale": 48.83,
+          "shieldLayers": 3,
+          "hpScale": 165.0,
+          "atkScale": 14.45
+        }
+      ],
+      "rewards": {
+        "gold": 1360,
+        "upgradeStones": 10,
+        "gems": 0,
+        "firstClearGems": 250,
+        "equipmentDropChance": 1.0,
+        "dropPool": [
+          "eq_sword_sr", "eq_katana_sr", "eq_grimoire_sr", "eq_spear_sr",
+          "eq_plate_sr", "eq_cloak_sr", "eq_vestment_sr", "eq_warplate_sr",
+          "eq_ruby_ring_sr", "eq_sapphire_ring_sr", "eq_pendant_sr", "eq_bracelet_sr",
+          "eq_seal_sr", "eq_scroll_sr", "eq_soulstone_sr", "eq_taiji_sr"
+        ]
+      },
+      "background": "bg_ch5_sky"
     }
   ]
 }

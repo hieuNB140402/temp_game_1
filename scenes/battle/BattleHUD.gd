@@ -62,11 +62,10 @@ var _enemy_fx: HudFx.BarFx
 var _break_fx: HudFx.BarFx
 
 func _ready() -> void:
-	var bg_node: TextureRect = get_parent().get_node_or_null("BgTexture") as TextureRect
-	if bg_node != null and ResourceLoader.exists("res://assets/sprites/backgrounds/bg_battle.png"):
-		bg_node.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST; bg_node.texture = load("res://assets/sprites/backgrounds/bg_battle.png"); bg_node.visible = true
-		var floor_poly: Polygon2D = get_parent().get_node_or_null("ArenaFloor") as Polygon2D
-		if floor_poly != null: floor_poly.visible = false
+	var em: Node = get_tree().root.get_node_or_null("ExpeditionManager")
+	BattleBackdrop.dress(get_parent(), em)
+	var floor_poly: Polygon2D = get_parent().get_node_or_null("ArenaFloor") as Polygon2D
+	if floor_poly != null: floor_poly.visible = false
 	ThemeHelper.apply_hud_theme(hero_card, enemy_card, stone_frame, hero_hp_bar, enemy_hp_bar, enemy_break_bar, dodge_btn, parry_btn); ThemeHelper.style_end_modals(self, dodge_btn, parry_btn); HudStyle.apply(self)
 	ThemeHelper.set_banner(state_banner_bg, state_banner, "", Color(0.92, 0.90, 0.84), Color(0.45, 0.40, 0.32), false)   # no banner on the hero's turn
 	_exp_overlay = ExpOverlayScript.new() as ExpeditionOverlay
@@ -81,6 +80,7 @@ func _ready() -> void:
 
 func _apply_responsive_layout() -> void:
 	Responsive.apply_battle_scene_layout(get_parent(), self, hero_actor, enemy_actor)
+	BattleBackdrop.place_lamps(get_parent())
 
 func _connect_signals() -> void:
 	var bus: Node = get_tree().root.get_node("EventBus")
@@ -126,7 +126,7 @@ func sync_combat_actors() -> void:
 	_sync_enemy_header(); _refresh_enemy_hp_text()
 	_skill_btn_map = SkillDeck.rebuild(decision_box, skill_buttons_box, get_tree().root.get_node("DataManager"), fsm.hero_data, fsm, func(sid: String) -> void: fsm.submit_player_action(sid), fsm.skip_turn)
 	_refresh_skill_buttons(fsm.player_ap); StatusStrip.attach(self); KarmaHud.attach(self, fsm)
-	CombatMechHud.attach(self, fsm); PassiveHud.attach(self, fsm); RelicHud.attach(self, fsm); AffixHud.attach(self, fsm)   # EXECUTE, STAGGERED, Perfect Chain, fog; enemy passives; the hero's Relics; a Survival enemy's affixes
+	CombatMechHud.attach(self, fsm); PassiveHud.attach(self, fsm); RelicHud.attach(self, fsm); AffixHud.attach(self, fsm); SkyHud.attach(self)   # EXECUTE, STAGGERED, Perfect Chain, fog; enemy passives; the hero's Relics; a Survival enemy's affixes
 
 func _sync_enemy_header() -> void:
 	if _last_wave_idx == fsm.wave_index: return
@@ -149,7 +149,7 @@ func _refresh_skill_buttons(current_ap: int) -> void:
 func _on_battle_state_changed(new_state: int) -> void:
 	var held: bool = _turn_plate.holds(new_state); decision_box.visible = new_state == BattleFSM.State.PLAYER_DECISION and not held
 	action_hint_lbl.visible = new_state in [BattleFSM.State.PLAYER_ACTION, BattleFSM.State.PLAYER_COUNTERATTACK]
-	defense_box.visible = new_state in [BattleFSM.State.ENEMY_TELEGRAPH, BattleFSM.State.ENEMY_HIT_RESOLVE]; HudCues.point(self, "")
+	defense_box.visible = new_state in [BattleFSM.State.ENEMY_TELEGRAPH, BattleFSM.State.ENEMY_HIT_RESOLVE] or (new_state == BattleFSM.State.TURN_START and not fsm.is_player_turn); HudCues.point(self, "")
 	if new_state == BattleFSM.State.BATTLE_VICTORY:
 		enemy_actor.play_defeated()
 		if _exp_overlay != null and _exp_overlay.handle_battle_victory(): modal_overlay.visible = false; _pause.set_available(false); return   # no pause over the expedition dialogs
@@ -209,7 +209,8 @@ func _on_unit_hp_changed(is_player: bool, current_hp: int, max_hp: int) -> void:
 		HudFx.set_bar(_hero_fx, current_hp, max_hp); HudFx.count_label(hero_hp_lbl, _prev_player_hp if _prev_player_hp >= 0 else current_hp, current_hp, func(v: int) -> String: return "%d / %d" % [v, max_hp])
 		if _prev_player_hp >= 0 and _prev_player_hp < current_hp: HudFx.pulse(hero_card, Color(0.8, 1.3, 0.95))
 		if _prev_player_hp > current_hp:
-			HudFx.shake(hero_card); hero_actor.play_hurt(); _spawn_floating_text("-%d" % (_prev_player_hp - current_hp), hero_actor.position + Vector2(0, -245), Color(1.0, 0.30, 0.35), 40)
+			if fsm.mech.hero == null or not fsm.mech.hero.pays_hp(): hero_actor.play_hurt()   # the awakening goes on while it takes her HP
+			HudFx.shake(hero_card); _spawn_floating_text("-%d" % (_prev_player_hp - current_hp), hero_actor.position + Vector2(0, -245), Color(1.0, 0.30, 0.35), 40)
 		_prev_player_hp = current_hp
 	else:
 		HudFx.set_bar(_enemy_fx, current_hp, max_hp); HudFx.count_label(enemy_hp_lbl, _prev_enemy_hp if _prev_enemy_hp >= 0 else current_hp, current_hp, _enemy_hp_text)

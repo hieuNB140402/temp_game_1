@@ -70,7 +70,7 @@ func _connect_ui() -> void:
 	offline_chk.toggled.connect(_on_offline_toggled)
 
 	home_view.daily_pressed.connect(_open_popup.bind("daily", "res://scenes/home/DailyLoginPopup.tscn"))
-	home_view.quests_pressed.connect(_open_popup.bind("quests", "res://scenes/home/QuestsPopup.tscn"))
+	home_view.quests_pressed.connect(_open_quests.bind("TODAY"))
 	home_view.afk_pressed.connect(_open_popup.bind("afk", "res://scenes/home/AFKChestPopup.tscn"))
 	home_view.tab_pressed.connect(switch_tab)
 	home_view.skills_pressed.connect(_open_skill_tree)
@@ -127,21 +127,20 @@ func _exit_tree() -> void: get_tree().quit_on_go_back = true
 
 
 func _open_popup(key: String, scene_path: String) -> void:
-	if not ResourceLoader.exists(scene_path):
-		return
 	if not _popups.has(key):
-		var packed: PackedScene = load(scene_path)
-		if packed == null:
-			return
-		var inst: Control = packed.instantiate() as Control
+		var inst: Control = (load(scene_path) as PackedScene).instantiate() as Control
 		popup_host.add_child(inst)
 		_popups[key] = inst
 		inst.visibility_changed.connect(func() -> void: if not inst.visible: _refresh_badges())   # something was claimed there
 	var pop: Control = _popups[key]
 	pop.visible = true
 	HomeModals.animate_popup(pop)
-	if pop.has_method("refresh"):
-		pop.call("refresh")
+	if pop.has_method("refresh"): pop.call("refresh")
+
+
+func _open_quests(page: String) -> void:
+	_open_popup("quests", "res://scenes/home/QuestsPopup.tscn")
+	(_popups["quests"] as Control).call("open_page", page)
 
 
 func _refresh_all() -> void:
@@ -181,7 +180,8 @@ func _refresh_hero_and_stage() -> void:
 func _refresh_badges() -> void:
 	var rs: Node = _root_node("RetentionSystem")
 	var dl: Dictionary = rs.call("get_daily_login_status")
-	home_view.set_daily(bool(dl.get("canClaim", false)))
+	home_view.set_daily(bool(dl.get("canClaim", false)) or bool(dl.get("milestoneReady", false)))
+	home_view.quests_btn.dot.visible = DailyTasks.has_waiting()
 	home_view.set_afk(int((rs.call("preview_afk_rewards") as Dictionary).get("gold", 0)))
 	home_view.today.refresh()
 	home_view.next_goal.refresh()
@@ -200,7 +200,7 @@ func _on_today(mode: String) -> void:
 
 func _on_goal(goal: Dictionary) -> void:
 	match str(goal.get("kind", "")):
-		"QUEST": _open_popup("quests", "res://scenes/home/QuestsPopup.tscn")
+		"QUEST": _open_quests("MILESTONES")
 		"LEVEL": switch_tab("HERO")
 		"STAGE":
 			_shift_stage(99)   # the last open stage is the way there: it stands over PLAY

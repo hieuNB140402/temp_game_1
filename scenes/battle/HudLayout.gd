@@ -13,6 +13,8 @@ const CHIP_H: float = 64.0
 const PAUSE_SIZE: float = 96.0
 const GAP: float = 64.0        # between the hero's side and the enemy's
 const CARD_H: float = 196.0
+const BANNER_H: float = 62.0
+const BANNER_GAP: float = 12.0   # from the last line of buffs to the banner
 const AP_TOP: float = 80.0     # the AP row, from the bottom panel's top
 const AP_H: float = 64.0
 const DECK_TOP: float = 184.0
@@ -61,13 +63,31 @@ static func apply(hud: CanvasLayer, vp: Vector2, safe: Dictionary) -> void:
 	var banner: Control = hud.get_node_or_null("StateBannerBg") as Control
 	if banner != null:
 		var bw: float = minf(cw * 0.78, 820.0)
-		var below: float = top + CARD_H + 6.0 + StatusStrip.CHIP + StatusStrip.GAP   # clear of a second line of statuses
 		banner.offset_left = -bw * 0.5
 		banner.offset_right = bw * 0.5
-		banner.offset_top = below
-		banner.offset_bottom = below + 62.0
-		banner.pivot_offset = Vector2(bw * 0.5, 31.0)
+		banner.pivot_offset = Vector2(bw * 0.5, BANNER_H * 0.5)
+		place_banner(hud)
+		place_banner.call_deferred(hud)   # the cards' rows get their place at the end of the frame
 	_panel(hud, vp, pad, cw, float(safe["bottom"]))
+
+
+## The banner (the enemy's move, a node cleared) sits right under the buffs: under the one line there is always room for, lower only
+## while either side has a second line. StatusStrip calls this when its lines change.
+static func place_banner(hud: CanvasLayer) -> void:
+	if not is_instance_valid(hud): return
+	var banner: Control = hud.get_node_or_null("StateBannerBg") as Control
+	if banner == null: return
+	var y: float = 0.0
+	for side: String in ["HeroCard", "EnemyCard"]:
+		var card: Control = hud.get_node_or_null("TopBars/" + side) as Control
+		var row: Control = hud.get_node_or_null("TopBars/%s/VBox/StatusRow" % side) as Control
+		if card == null: continue
+		if row == null: y = maxf(y, card.offset_bottom); continue
+		var strip: StatusStrip = row.get_node_or_null("Strip") as StatusStrip
+		var more: int = maxi(0, strip.lines() - 1) if strip != null else 0
+		y = maxf(y, card.offset_top + (row.get_parent() as Control).position.y + row.position.y + StatusStrip.CHIP + float(more) * (StatusStrip.CHIP + StatusStrip.GAP))
+	banner.offset_top = y + BANNER_GAP
+	banner.offset_bottom = banner.offset_top + BANNER_H
 
 
 ## The bottom panel: the frame full bleed, its content in the column.

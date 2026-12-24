@@ -10,6 +10,7 @@ const INT_KEYS: Array[String] = ["parryWindowMs"]
 
 var effects: Array[Dictionary] = []   # each: the source data plus "source" = BLESSING | CONTRACT | MUTATOR
 var mutator: String = "NONE"
+var sky: SkyRule   # chapters 4 and 5: the moon's phases, the black flames (null elsewhere)
 
 
 ## `extra`: more effects from the mode (Endless Abyss: its ladder of rules and the Curses taken), each a def with its own "source".
@@ -31,6 +32,7 @@ static func build(blessings: Array, contract: Dictionary, mutator_id: String, ex
 		fx.add("MUTATOR", def)
 	for ex: Variant in extra:
 		if typeof(ex) == TYPE_DICTIONARY: fx.add(str((ex as Dictionary).get("source", "RULE")), ex as Dictionary)
+	fx.sky = SkyRule.create(fx.first("sky"))
 	return fx
 
 
@@ -64,6 +66,10 @@ func timing() -> Dictionary:
 		out["cueLeadMult"] = float(out["cueLeadMult"]) * float(t.get("cueLeadMult", 1.0))
 		out["hideCueType"] = bool(out["hideCueType"]) or bool(t.get("hideCueType", false))
 	return out
+
+
+## The dark moon: what the enemy's hits are multiplied by right now.
+func foe_mult() -> float: return sky.foe_mult() if sky != null else 1.0
 
 
 func enemy_atk_mult() -> float:
@@ -102,6 +108,7 @@ func first(block: String) -> Dictionary:
 ## matching triggers and applied once, so two heals show as one number: loseMaxHpPct, healMaxHpPct, gainAp, cleanse.
 func fire(event: String, fsm: BattleFSM, info: Dictionary = {}) -> Dictionary:
 	var sum: Dictionary = {"loseMaxHpPct": 0.0, "healMaxHpPct": 0.0, "gainAp": 0, "cleanse": false, "fired": []}
+	if sky != null and event == "turn_start": sky.on_turn_start(fsm, bool(info.get("player", true)))
 	for e: Dictionary in effects:
 		for t: Variant in e.get("triggers", []) as Array:
 			var tr: Dictionary = t as Dictionary

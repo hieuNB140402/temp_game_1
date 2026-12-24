@@ -58,7 +58,9 @@ Income per play hour (90 min a day, no ads, one sample): Gold about 9,800 (campa
 | Valeria Veyr | 3,600 Gems (owner, 2026-12-23); her tree 640 Hell Ember and 15,180 Gold |
 | Skill trees | Hell Ember x4.675 rounded to 5 (Samurai 640, Aldric 570, Althea 570; 30 to 125 a node), Gold x3 (42,240 for the three). The first skill of the first 3 branches of every hero is free (owner, 2026-12-22) |
 | Relics | drop chances x0.5 (2.5% elite, 5% boss, 17.5% chapter boss); upgrade costs unchanged (30,750 Gold and 495 Stones for all 12 to level 5); drop-only, a duplicate is Hell Ember |
-| Daily login | day 1 1,500 Gold; 2 20 Stones; 3 60 Gems; 4 2 normal keys; 5 3,000 Gold; 6 100 Gems; 7 1 special key; the ad doubles it |
+| Daily login (Task 20.67) | 28 days: 24,500 Gold, 110 Stones, 1,010 Gems (300 of them the day 28 pick), 12 normal and 4 special keys; calendar 1 adds 480 Gems on days 1 to 5; the ad doubles a day. Total days: 7 3 normal keys, 14 5 normal keys, 30 2 special keys, 60 300 Gems, 100 5 special keys, 180 600 Gems, 365 1,000 Gems and an SSS item, then 3 special keys every 100 days |
+| Daily tasks (Task 20.67) | 5 a day; 400 Gold, 5 Stones, 10 Gems at 20, 40, 80 points |
+| The first 5 days | the owner's goal (2026-12-24): about 2,500 Gems from every source with every ad watched. 30 minutes a day 2,512 (1,242 without ads), 60 minutes 3,997, 90 minutes 4,204 (`tools/sim/gems_first_days.py <minutes> 20`). After that the long run holds: at 90 minutes without ads "everything" stays day 56, the four heroes come on day 43 instead of 55 |
 | Free reward ads | Gold 1,000 x3, Gems 20 x3, one special key x1 a day; the A chest has 2 free ads a day (4 h apart); upgrade relief pays up to 500 missing Gold; weekly tiers (3 ads 60 Gems, 5 ads 2 keys, 10 ads 1 special key) stay |
 | Quests (6, one time) | 1,500 Gold, 15 Stones, 100 Gems, 2 special keys, 15 Stones, 2 keys |
 | Start wallet | unchanged: 250 Gold, 60 Gems, 5 Stones, 1 key |
@@ -75,6 +77,11 @@ with 90 minutes a day). Chests and drops are what put him ahead of an all-R ladd
 
 Trial, Abyss and Treasure no longer have their own enemy numbers: their enemies are campaign nodes of a reference stage times a mode multiplier (like Bounty, Boss Rush and Survival
 already were; `scenes/modes/ModeScale.gd`, tables in `11_combat_balance.md` section "Modes"). Their payouts follow section 2.
+
+## 4b. Chapters 4 and 5 (PLAN Task 20.57, approved 2026-12-24)
+
+Gold a win 930 to 1,360, Stones 7 to 10, first-clear Gems 70 a stage (180 more at 4-5) and 75 (250 more at 5-5); AFK keeps growing by stage position, now to 30. At 90 minutes a day without ads the campaign is cleared on day 12
+(was 7), at 30 minutes on day 27 (was 17); "everything" with four heroes is day 56 (was 63), with every skill at level 5 day 58 (was 66). Run with `--set 'heroes_wanted=[the three bought heroes]'`.
 
 ## 5. Open (owner, later)
 

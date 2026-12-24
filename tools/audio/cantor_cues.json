@@ -1,0 +1,298 @@
+{
+ "_doc": "Sound cues of the Eclipse Cantor: one file per id (id.wav / .m4a / .mp3 ...). tools/audio/wire_enemy_cues.py wire <folder> --manifest tools/audio/cantor_cues.json converts what is there and wires data/audio.json \"enemies\" (tools/audio/synth_cantor.py mixes them from recordings). clips: rig clip -> ms from the clip's start (the blow is the clip's `hit`). priority 1 = core, 2 = optional.",
+ "enemy": "enemy_eclipse_cantor",
+ "cues": [
+  {
+   "id": "ec_verse",
+   "clips": {
+    "atk_cverse_1": [
+     60
+    ]
+   },
+   "priority": 1,
+   "moment": "Xướng câu chú, chữ cuối đọc sai (0,24 s)",
+   "length": "0.55 s",
+   "feel": "giọng tụng trầm, trượt lạc giọng",
+   "volumeDb": -5,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "ec_misread",
+   "clips": {
+    "atk_cverse_1": [
+     470
+    ]
+   },
+   "priority": 1,
+   "moment": "Các chữ vỡ tung",
+   "length": "0.3 s",
+   "feel": "rạn, vụn khô",
+   "volumeDb": -6,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "ec_throw",
+   "clips": {
+    "atk_cverse_1": [
+     520
+    ],
+    "atk_cverse_2": [
+     200
+    ]
+   },
+   "priority": 2,
+   "moment": "Trượng vung, lưỡi trăng rời đi",
+   "length": "0.4 s",
+   "feel": "gió nặng xé qua",
+   "volumeDb": -6,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "ec_moonblade",
+   "clips": {
+    "atk_cverse_1": [
+     770
+    ]
+   },
+   "priority": 1,
+   "moment": "Lưỡi trăng thứ nhất chém, chạm ở 160 ms",
+   "length": "0.6 s",
+   "feel": "cạnh sắc đanh, gió ma",
+   "volumeDb": -1,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "ec_moonblade_big",
+   "clips": {
+    "atk_cverse_2": [
+     440
+    ]
+   },
+   "priority": 1,
+   "moment": "Lưỡi trăng thứ hai chém, chạm ở 180 ms",
+   "length": "0.75 s",
+   "feel": "nặng hơn, sâu hơn",
+   "volumeDb": 0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "ec_open",
+   "clips": {
+    "atk_cfall": [
+     260
+    ]
+   },
+   "priority": 1,
+   "moment": "Vầng trăng mở trên đầu hero",
+   "length": "0.75 s",
+   "feel": "hợp xướng tối dâng lên, trống rỗng",
+   "volumeDb": -4,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "ec_crack",
+   "clips": {
+    "atk_cfall": [
+     770
+    ]
+   },
+   "priority": 1,
+   "moment": "Vầng trăng nứt ngang",
+   "length": "0.35 s",
+   "feel": "đá rạn sâu",
+   "volumeDb": -4,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "ec_descent",
+   "clips": {
+    "atk_cfall": [
+     1000
+    ]
+   },
+   "priority": 2,
+   "moment": "Nửa vầng trăng rơi",
+   "length": "0.35 s",
+   "feel": "khối nặng ép gió xuống",
+   "volumeDb": -4,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "ec_moonfall",
+   "clips": {
+    "atk_cfall": [
+     1200
+    ]
+   },
+   "priority": 1,
+   "moment": "Trăng nện xuống đất, chạm ở 100 ms",
+   "length": "1.0 s",
+   "feel": "đanh, đá vỡ, trầm sâu",
+   "volumeDb": 0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "ec_rise",
+   "clips": {
+    "atk_cecl_1": [
+     220
+    ]
+   },
+   "priority": 1,
+   "moment": "Trăng đen mọc sau lưng",
+   "length": "0.9 s",
+   "feel": "hợp xướng và cổng tối dâng lên",
+   "volumeDb": -3,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "ec_snap",
+   "clips": {
+    "atk_cecl_1": [
+     1060
+    ],
+    "atk_cecl_2": [
+     10
+    ]
+   },
+   "priority": 1,
+   "moment": "Mảnh trăng gãy rời, bay đi",
+   "length": "0.36 s",
+   "feel": "đá gãy, gió xoáy",
+   "volumeDb": -4,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "ec_shard",
+   "clips": {
+    "atk_cecl_1": [
+     1350
+    ],
+    "atk_cecl_2": [
+     300
+    ]
+   },
+   "priority": 1,
+   "moment": "Mảnh trăng đập vào, chạm ở 100 ms",
+   "length": "0.5 s",
+   "feel": "đá đen vỡ, đanh",
+   "volumeDb": -1,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "ec_hush",
+   "clips": {
+    "atk_cecl_3": [
+     40
+    ]
+   },
+   "priority": 1,
+   "moment": "Im lặng: giọng tắt dần, bị hút ngược",
+   "length": "0.75 s",
+   "feel": "thì thầm rút đi, trống rỗng",
+   "volumeDb": -6,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "ec_staff",
+   "clips": {
+    "atk_cecl_3": [
+     980
+    ]
+   },
+   "priority": 1,
+   "moment": "Trượng gõ xuống đất, chạm ở 40 ms",
+   "length": "0.3 s",
+   "feel": "sắt và đá, cụt",
+   "volumeDb": -2,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "ec_pour",
+   "clips": {
+    "atk_cecl_3": [
+     1040
+    ]
+   },
+   "priority": 1,
+   "moment": "Luồng tối trút xuống, trúng ở 210 ms",
+   "length": "1.05 s",
+   "feel": "thác tối gầm, tiếng người bên trong",
+   "volumeDb": 0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "ec_hurt",
+   "clips": {
+    "hurt": [
+     0
+    ],
+    "hurt_stunned": [
+     0
+    ]
+   },
+   "priority": 2,
+   "moment": "Trúng đòn",
+   "length": "0.34 s",
+   "feel": "gằn trong mũ sắt, giáp",
+   "volumeDb": -8,
+   "pitchVariance": 0.08
+  },
+  {
+   "id": "ec_brace",
+   "clips": {
+    "stagger": [
+     40
+    ]
+   },
+   "priority": 1,
+   "moment": "Vỡ thế: gầm nén, cắm trượng đứng lại",
+   "length": "0.9 s",
+   "feel": "gầm nén, sắt cắm đá",
+   "volumeDb": -4,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "ec_rekindle",
+   "clips": {
+    "recover": [
+     40
+    ]
+   },
+   "priority": 2,
+   "moment": "Hết choáng: trăng bùng lại",
+   "length": "1.05 s",
+   "feel": "câu tụng bật lên, bóng tối bùng",
+   "volumeDb": -6,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "ec_lastverse",
+   "clips": {
+    "defeated": [
+     40
+    ]
+   },
+   "priority": 1,
+   "moment": "Cắm trượng, câu chú cuối, không ai đáp",
+   "length": "1.5 s",
+   "feel": "tụng chậm, vỡ giọng, lặng",
+   "volumeDb": -4,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "ec_devour",
+   "clips": {
+    "defeated": [
+     1455
+    ]
+   },
+   "priority": 1,
+   "moment": "Vầng trăng hút ông vào",
+   "length": "1.4 s",
+   "feel": "hút xoáy sâu dần, hợp xướng, sập cụt",
+   "volumeDb": -3,
+   "pitchVariance": 0.05
+  }
+ ]
+}

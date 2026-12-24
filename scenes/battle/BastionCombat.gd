@@ -226,6 +226,9 @@ func on_player_turn(fsm: BattleFSM) -> void:
 func locks(_skill: Dictionary) -> bool: return false
 func turn_scene(_fsm: BattleFSM) -> bool: return false
 func consume_extra_action() -> bool: return false
+func heal_room(_fsm: BattleFSM) -> int: return 1 << 30   # how much a heal may still give (Valeria's corrupted form has a ceiling)
+func take_heal(_fsm: BattleFSM, amount: int) -> int: return amount   # what of a heal goes into the HP
+func pays_hp() -> bool: return false   # the HP just lost is the price of the hero's own skill, not a blow
 
 
 ## For the HUD: [[label, kind], ...] under the enemy and under Aldric.

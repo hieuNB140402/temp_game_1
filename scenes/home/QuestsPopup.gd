@@ -1,7 +1,9 @@
 extends Control
-## Progression & Daily Quests modal reading progress from SaveManager.
+## The quests dialog, two pages: TODAY (the daily tasks, DailyTaskPage) and MILESTONES (the one-time quests of data/quests.json).
 
 @onready var quest_list: VBoxContainer = $Card/VBox/QuestList
+
+var page: String = "TODAY"   # TODAY | MILESTONES
 
 
 func _ready() -> void:
@@ -13,7 +15,12 @@ func _ready() -> void:
 
 func refresh() -> void:
 	for child: Node in quest_list.get_children():
+		quest_list.remove_child(child)
 		child.queue_free()
+	quest_list.add_child(_tabs())
+	if page == "TODAY":
+		quest_list.add_child(DailyTaskPage.new())
+		return
 
 	var sm: Node = get_tree().root.get_node("SaveManager")
 	var data: Dictionary = sm.get("data")
@@ -58,6 +65,27 @@ func refresh() -> void:
 		btn.pressed.connect(_claim_quest.bind(q))
 		hb.add_child(btn)
 		quest_list.add_child(row)
+
+
+func open_page(id: String) -> void:
+	page = id
+	refresh()
+
+
+func _tabs() -> Control:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
+	for id: String in ["TODAY", "MILESTONES"]:
+		var b := Button.new()
+		b.name = "Page" + id
+		b.text = id
+		b.custom_minimum_size = Vector2(0.0, UiTokens.TOUCH)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.focus_mode = Control.FOCUS_NONE
+		ButtonKit.assign(b, "secondary", id == page)
+		b.pressed.connect(open_page.bind(id))
+		row.add_child(b)
+	return row
 
 
 func _claim_quest(q: Dictionary) -> void:

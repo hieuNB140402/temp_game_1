@@ -10,6 +10,7 @@ from PIL import Image, ImageDraw
 sys.path.insert(0, str(Path(__file__).parent))
 import edits  # noqa: E402
 import raised  # noqa: E402
+import sword  # noqa: E402
 from cut_plan import CUT  # noqa: E402
 from under import UNDER  # noqa: E402
 
@@ -112,6 +113,7 @@ def build(folder, dark):
     form = "corrupted" if dark else "mortal"; o = fewer(cells(Path(folder) / (form + ".png"))); parts = cut(o)
     for n, runs in edits.EDITS[form].items(): paint(parts[n], runs, edits.PAL[form])
     for n in ("raise_n", "raise_f"): parts[n] = np.zeros_like(o)   # empty slots: edits.py puts the raised arms there
+    parts["blade"] = sword.draw(dark)
     full = under(parts, dark); a, b = stack(parts)[0], stack(full)[0]
     heads = {f: paint(full["head"].copy(), runs, edits.PAL[form]) for f, runs in edits.FACES[form].items()}
     for f, (slot, base, runs) in edits.KNEEL.items():

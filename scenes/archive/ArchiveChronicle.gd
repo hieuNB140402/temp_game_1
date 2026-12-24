@@ -1,6 +1,6 @@
 class_name ArchiveChronicle
 extends GearSheet
-## The CHRONICLE of the ARCHIVE (data/archive.json `chronicle`): the tale of the Black Eclipse, a prologue and a passage for every stage of the three
+## The CHRONICLE of the ARCHIVE (data/archive.json `chronicle`): the tale of the Black Eclipse, a prologue and a passage for every stage of the five
 ## chapters. A passage opens when its stage is cleared; it opens on the newest one.
 
 var _scroll: StoneScroll

@@ -226,7 +226,7 @@ func _prepare_run() -> void:
 	var d: Dictionary = _n("SaveManager").get("data")
 	var heroes: Array = d["roster"]["unlockedHeroes"]
 	d["roster"]["selectedHeroId"] = str(heroes[rng.randi() % heroes.size()])
-	d["progression"]["selectedChapter"] = 1 + rng.randi() % 3
+	d["progression"]["selectedChapter"] = 1 + rng.randi() % 5
 	d["progression"]["selectedStage"] = 1 + rng.randi() % (10 if int(d["progression"]["selectedChapter"]) == 1 else 5)
 	var stm: Node = _n("SkillTreeManager")
 	var hid: String = str(d["roster"]["selectedHeroId"])

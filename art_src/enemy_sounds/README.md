@@ -12,24 +12,24 @@ eight `tools/audio/synth_<enemy>.py` mix them into the enemies' own sounds; none
 | https://freesound.org/s/202100/ | Goblin Scream.wav | spookymodem | kobold, warlock |
 | https://freesound.org/s/202102/ | Rattling Bones.wav | spookymodem | skullbeak, veyrath |
 | https://freesound.org/s/205751/ | Imp Laugh | scorpion67890 | warlock |
-| https://freesound.org/s/207809/ | Dark Choir 01.wav | Exsomniel | veyrath |
-| https://freesound.org/s/211872/ | whispers and screams | Fyodore | warlock, veyrath |
+| https://freesound.org/s/207809/ | Dark Choir 01.wav | Exsomniel | veyrath, cantor |
+| https://freesound.org/s/211872/ | whispers and screams | Fyodore | warlock, veyrath, cantor |
 | https://freesound.org/s/215140/ | Bones Cracking | Firestorm002 | veyrath |
-| https://freesound.org/s/222521/ | Cracking Earthquake (cracking soil, cracking stone) | uagadugu | vaelor, veyrath |
+| https://freesound.org/s/222521/ | Cracking Earthquake (cracking soil, cracking stone) | uagadugu | vaelor, veyrath, cantor |
 | https://freesound.org/s/222523/ | Deep Monster Growl | uagadugu | gargoyle |
-| https://freesound.org/s/234044/ | Creepy Whispering | RaspberryTickle | warlock, veyrath |
+| https://freesound.org/s/234044/ | Creepy Whispering | RaspberryTickle | warlock, veyrath, cantor |
 | https://freesound.org/s/249813/ | Goblin Death.wav | spookymodem | kobold |
 | https://freesound.org/s/260555/ | Basic Fire Whoosh 2 | LookIMadeAThing | kobold |
 | https://freesound.org/s/267887/ | Short-Fireball-Woosh.flac | wjl | kobold |
 | https://freesound.org/s/342204/ | Beast Snarling | Christopherderp | malvok |
-| https://freesound.org/s/347149/ | Stone,Block,Drag,Wood,Grind.wav | Mediaman57 | gargoyle, spearman, malvok, vaelor, veyrath |
+| https://freesound.org/s/347149/ | Stone,Block,Drag,Wood,Grind.wav | Mediaman57 | gargoyle, spearman, malvok, vaelor, veyrath, cantor |
 | https://freesound.org/s/368255/ | Deep Growl | mburgess1 | malvok |
 | https://freesound.org/s/385966/ | Large Swede Stab with Whoosh.wav | minituffy | spearman, kobold |
 | https://freesound.org/s/411530/ | Lantern swinging.wav | happy_boozer | warlock |
-| https://freesound.org/s/414136/ | Ghastly Groan | XxWebWorldxX | warlock, veyrath |
+| https://freesound.org/s/414136/ | Ghastly Groan | XxWebWorldxX | warlock, veyrath, cantor |
 | https://freesound.org/s/420682/ | Monster / Banshee Scream | SypherZent | warlock, veyrath |
 | https://freesound.org/s/435149/ | Beast deep groan | vykroft | malvok, vaelor |
-| https://freesound.org/s/438989/ | Demonic Whisper | Magnesus | kobold, warlock, veyrath |
+| https://freesound.org/s/438989/ | Demonic Whisper | Magnesus | kobold, warlock, veyrath, cantor |
 | https://freesound.org/s/442815/ | Goblin Snarl | qubodup | kobold |
 | https://freesound.org/s/442817/ | Goblin Growl | qubodup | kobold, warlock |
 | https://freesound.org/s/442966/ | Dragon Hurt | qubodup | spearman |
@@ -37,7 +37,7 @@ eight `tools/audio/synth_<enemy>.py` mix them into the enemies' own sounds; none
 | https://freesound.org/s/469123/ | Demon_Lion_Monster_Growl_Roar | Manim8 | warlock, malvok, veyrath |
 | https://freesound.org/s/469141/ | Ghost Scream | onderwish | all (beast_kit) |
 | https://freesound.org/s/479825/ | R19-13-Bear Roaring.wav | craigsmith | malvok |
-| https://freesound.org/s/515856/ | Demonic Roar | Wenpire | warlock, veyrath |
+| https://freesound.org/s/515856/ | Demonic Roar | Wenpire | warlock, veyrath, cantor |
 | https://freesound.org/s/521958/ | Wet Impact (2) | Kastenfrosch | malvok, vaelor, veyrath |
 | https://freesound.org/s/522168/ | Gut Rip (Bladed) | magnuswaker | warlock, malvok, vaelor, veyrath |
 | https://freesound.org/s/532156/ | dragon breathe ire | soundmast123 | vaelor |
@@ -55,3 +55,23 @@ eight `tools/audio/synth_<enemy>.py` mix them into the enemies' own sounds; none
 | https://freesound.org/s/802591/ | Glass Shards Moving | JelloApocalypse | warlock |
 | https://freesound.org/s/867549/ | Bovines - American Bison; Nasal Huffs, Close Perspective | TheKingOfGeeks360 | malvok |
 | https://freesound.org/s/871033/ | metal_chain_dragloop | funkysandwich | warlock, malvok, veyrath |
+
+## The Eclipsed Knight (2026-12-24)
+
+All CC0, checked on their own pages, downloaded with the owner's consent; mixed by `tools/audio/synth_eclipsed.py`. Two more (412558, 703247) are in the heroes' sound folders.
+
+- Metal & concrete (deleted_user_2104797): freesound.org/s/166118
+- CrashingMetalObjects (Sclolex): freesound.org/s/178202
+- Blade/Knife drag sound (Macif): freesound.org/s/207843
+- Melee Weapon Swings (deleted_user_3656686): freesound.org/s/215160
+- fire-whoosh (hnhnh): freesound.org/s/244926
+- Waving Torch (spookymodem): freesound.org/s/249809
+- Dragons Dying Breath (MickBoere): freesound.org/s/276577
+- 59-MovimientoArmadura (ScarHand4200): freesound.org/s/443746
+- cool hollow wind air suck (kyles): freesound.org/s/453850
+- TorchLitThenBlownOut (sidequesting): freesound.org/s/491178
+- Frankenstein groan 01 (TllDrkStrngr): freesound.org/s/594010
+- Implosion (KanaKanna): freesound.org/s/693655
+- The Last gasp before death (randbsoundbites): freesound.org/s/798649
+- Deep Cinematic Boom (Alliare): freesound.org/s/825864
+- Dark Voice Drone 03 - Loop (kkenny101): freesound.org/s/873035

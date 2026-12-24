@@ -1,7 +1,8 @@
 class_name PauseMenu
 extends Control
 ## The pause button (top centre of the battle HUD) and its dialog: resume, music and effects volume, exit to home (after a confirmation).
-## Pausing stops the whole battle (the tree is paused); the music goes on so the sliders can be heard. Android's back button and Esc open and close it.
+## Pausing stops the whole battle (the tree is paused); the music goes on so the sliders can be heard. Android's back button and Esc open and close it; leaving the
+## app (home button, another app, the screen off) opens it, so the fight waits for the player.
 
 signal exit_confirmed
 
@@ -112,6 +113,8 @@ func _exit_tree() -> void: get_tree().quit_on_go_back = true
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
 		_back()
+	elif what == NOTIFICATION_APPLICATION_PAUSED and _overlay != null and not get_tree().paused:   # a sheet being read has already stopped the fight
+		open()
 
 
 func _build_dialog() -> void:

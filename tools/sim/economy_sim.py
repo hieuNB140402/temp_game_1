@@ -32,6 +32,7 @@ SKILLS = {s['id']: s for s in load('skills.json')['skills']}
 MODES = load('modes.json')
 QUESTS = load('quests.json')['quests']
 BAL = load('balance.json')
+if os.environ.get('GEAR'): BAL['gearLevels'] = [int(x) for x in os.environ['GEAR'].split(',')]   # try another ladder
 SHOP = load('shop.json', {})
 RANKS = ['R', 'SR', 'S', 'SS', 'SSS']
 SLOTS = ['WEAPON', 'ARMOR', 'RING', 'TALISMAN']
@@ -77,7 +78,7 @@ class Player:
         self.S, self.rng = S, rng
         self.w = dict(ECON['startWallet'])
         self.day = 0
-        self.stage = 0                 # index of the next stage to clear (20 = all cleared)
+        self.stage = 0                 # index of the next stage to clear (len(STAGES) = all cleared)
         self.inv = []                  # [template id, level]
         self.worn = {s: None for s in SLOTS}
         self.nodes_bought = set()
@@ -147,7 +148,7 @@ class Player:
         self.w[cur] -= n
         d = self.sink.setdefault(why, {}); d[cur] = d.get(cur, 0) + n
 
-    def stage_pos(self): return min(19, self.stage) + 1      # AFK position: the stage in the campaign list, 1..20
+    def stage_pos(self): return min(len(STAGES) - 1, self.stage) + 1      # AFK position: the stage in the campaign list, from 1
 
     def afk_rates(self):
         a, m = ECON['afk'], self.S['afk_mult']
@@ -407,7 +408,15 @@ class Player:
         self.day += 1
         wd = self.day % 7
         self.src = 'login'
-        e = ECON['dailyLogin']['days'][self.login_day % 7]; self.login_day += 1
+        L = ECON['dailyLogin']; e = L['days'][self.login_day % len(L['days'])]; self.login_day += 1
+        x2 = 2 if ads >= 1 and S['ads_login'] else 1
+        if e.get('extra'): self.add(e['extra']['currency'], e['extra']['amount'] * x2)
+        nc = L.get('newcomer', {})
+        if self.login_day <= len(nc.get('amounts', [])): self.add(nc['currency'], nc['amounts'][self.login_day - 1] * x2)
+        for m in L.get('milestones', []):
+            if m['days'] == self.login_day: self.add(m['currency'], m['amount'])
+        if 'dailyTasks' in ECON and S['tasks'] > 0:   # the share of the daily tasks' chests this player opens
+            for c in ECON['dailyTasks']['chests']: self.add(c['currency'], c['amount'] * S['tasks'])
         ad_login = ads >= 1 and S['ads_login']
         self.add(e['currency'], e['amount'] * (2 if ad_login else 1) * (S['login_mult'] if e['currency'] in ('gold', 'gems', 'upgradeStones') else 1))
         used_ads = 1 if ad_login else 0
@@ -473,8 +482,8 @@ class Player:
         while time_left >= run_min:
             self.merge_all(); self.equip_best()
             nxt = self.stage
-            go = nxt < 20 and self.power() >= self.ladder_power(nxt) * S['gate']
-            si = nxt if go else max(0, min(self.stage, 20) - 1)
+            go = nxt < len(STAGES) and self.power() >= self.ladder_power(nxt) * S['gate']
+            si = nxt if go else max(0, min(self.stage, len(STAGES)) - 1)
             self.run_stage(si, double=doubles > 0 and (doubles := doubles - 1) >= 0)
             time_left -= run_min
             self.after_run()
@@ -483,7 +492,7 @@ class Player:
     def after_run(self, final=False):
         self.src = 'stages'
         self.merge_all(); self.equip_best()
-        blocked = self.stage < 20 and self.power() < self.ladder_power(self.stage) * self.S['gate']
+        blocked = self.stage < len(STAGES) and self.power() < self.ladder_power(self.stage) * self.S['gate']
         self.top_rank_up()
         if final or blocked or self.w['gold'] > 3 * self.S['reserve_gold']:
             self.upgrade_pass(blocked)
@@ -526,7 +535,7 @@ class Player:
         if 'hero' not in d and not self.next_hero(): d['hero'] = self.day
         if 'gear' not in d and self.gear_done(): d['gear'] = self.day
         if 'relics' not in d and len(self.relics) == len(RELICS['relics']) and all(v >= RELICS['maxLevel'] for v in self.relics.values()): d['relics'] = self.day
-        if 'campaign' not in d and self.stage >= 20: d['campaign'] = self.day
+        if 'campaign' not in d and self.stage >= len(STAGES): d['campaign'] = self.day
         if 'aldric_lv5' not in d and all(self.skill_lv.get(n['skillId'], 1) >= TREES.get('levels', {}).get('max', 1) for n in self.tree['hero_aldric_veyr']['nodes']): d['aldric_lv5'] = self.day
         if 'lv3_all' not in d and sum(1 for v in self.skill_lv.values() if v >= 3) >= 6: d['lv3_all'] = self.day   # six skills at level 3: a loadout
         if 'skills' not in d and self.skills_done(): d['skills'] = self.day
@@ -536,7 +545,7 @@ class Player:
 
 DEFAULT_S = {'levels': 1, 'level_gifts': 1.0, 'archive': 1, 'feats': 1, 'feat_skill': 1.0, 'heroes_wanted': ['hero_hellfire_samurai', 'hero_althea_cineris'], 'save_for_third': True, 'relic_smart': False, 'drop_mult': 1.0, 'mode_stone_mult': 1.0, 'bounty_golden': 1.0, 'ember_drops': None, 'minutes': 90, 'ads': 0, 'afk_claims': 2, 'gate': 0.92, 'afk_mult': 1.0, 'stage_gold_mult': 1.0, 'stage_stone_mult': 1.0, 'stage_gems_mult': 1.0, 'first_clear_gems_mult': 1.0,
              'ember_mult': 1.0, 'tree_ember_mult': 1.0, 'tree_gold_mult': 1.0, 'upgrade_gold_mult': 1.0, 'upgrade_stone_mult': 1.0, 'relic_cost_mult': 1.0, 'relic_chance_mult': 1.0,
-             'mode_mult': 1.0, 'mode_gems_mult': 1.0, 'offer_mult': 1.0, 'login_mult': 1.0, 'hero_price_mult': 1.0, 'chest_gold_mult': 1.0, 'chest_gem_mult': 1.0, 'reserve_gold': 1500,
+             'mode_mult': 1.0, 'mode_gems_mult': 1.0, 'offer_mult': 1.0, 'login_mult': 1.0, 'tasks': 1.0, 'hero_price_mult': 1.0, 'chest_gold_mult': 1.0, 'chest_gem_mult': 1.0, 'reserve_gold': 1500,
              'reserve_gems_hero': 0, 'max_gold_chests': 4, 'max_gem_chests': 4, 'buy_a_chests': True, 'treasure_rank': 'S', 'modes': True, 'skill_gold': None, 'skill_patience': 3.0, 'skill_first': True, 'skill_heroes': 3, 'ads_login': True, 'ads_chest': True}
 
 
@@ -545,7 +554,7 @@ def simulate(S, seed, days):
     curve = []
     for _ in range(days):
         p.play_day(); p.check_done()
-        curve.append((p.day, p.stage, round(p.power()), round(p.ladder_power(min(p.stage, 19))), len(p.nodes_bought), len(p.relics), len(p.heroes), dict((k, round(v)) for k, v in p.w.items()),
+        curve.append((p.day, p.stage, round(p.power()), round(p.ladder_power(min(p.stage, len(STAGES) - 1))), len(p.nodes_bought), len(p.relics), len(p.heroes), dict((k, round(v)) for k, v in p.w.items()),
                       {src: {c: round(v) for c, v in d.items()} for src, d in p.inc.items()}, {why: {c: round(v) for c, v in d.items()} for why, d in p.sink.items()}, sum(p.relics.values())))
         if 'with_skills' in p.done_day and p.day > p.done_day['with_skills'] + 2: break
     return p, curve

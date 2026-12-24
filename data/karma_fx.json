@@ -1,5 +1,6 @@
 {
  "_readme": "Pixelfx layers per skill, see scenes/battle/FxLayers.gd. Effects come from tools/fx/render_karma_fx.py (pixelfx by Patch, MIT). Only skills listed here play pixelfx; the others keep their procedural effects.",
+ "tones": {"hero_valeria_veyr:dark": {"fffaf4": "f0dcff", "ffaa96": "c08ae0", "e22834": "7c34b4", "a01424": "4e1c80", "540c1c": "260c46", "1e0a16": "12061e", "ffd678": "e0485c", "be6e2c": "8c1830", "964a1a": "5c1024", "ffe28c": "ff9a90", "ffe296": "ff9a90", "fff0be": "ffd0c8", "fffae0": "ffe4e0", "4a281a": "2c0a1e", "ced4e2": "c4a4e4", "969cb4": "7e5aa8", "dedeec": "d2b6ee", "9692aa": "7e5aa8", "ff4a3e": "9a48d0", "ff604a": "9a48d0", "ffdcaa": "e4c4ff", "3a0e22": "1c0a34", "flash": [0.72, 0.5, 1.0]}},
  "layers": {
   "vfx_crimson_chain": [
       {"fx": "res://assets/sprites/vfx/hero_samurai/run_dust", "anchor": "hero_ground", "dx": 151, "dy": 4, "t": 0.13, "px": 4.963, "z": 2},
@@ -909,19 +910,7 @@
    {"shake": [38, 0.7], "t": 3.63},
    {"hitStop": [0.14, 0.05], "t": 3.675}
   ],
-  "vfx_valeria_awaken": [
-   {"fx": "res://assets/sprites/vfx/hero_valeria/plant_sparks", "anchor": "hero_ground", "dx": 113, "dy": 4, "t": 0.33, "px": 4.254, "z": 36},
-   {"shake": [8, 0.14], "t": 0.34},
-   {"fx": "res://assets/sprites/vfx/hero_valeria/awake_veins", "anchor": "hero_ground", "dx": 0, "dy": 0, "t": 0.34, "px": 4.254, "behind": "hero"},
-   {"fx": "res://assets/sprites/vfx/hero_valeria/knee_dust", "anchor": "hero_ground", "dx": -46, "dy": 4, "t": 0.76, "px": 4.254, "z": 36},
-   {"shake": [7, 0.4], "t": 0.72},
-   {"fx": "res://assets/sprites/vfx/hero_valeria/awake_pillar", "anchor": "hero_ground", "dx": 0, "dy": 4, "t": 1.12, "px": 4.254, "z": 36},
-   {"flash": [1, 0.62, 0.66, 0.34, 0.07], "t": 1.13},
-   {"shake": [30, 0.5], "t": 1.13},
-   {"hitStop": [0.07, 0.05], "t": 1.16},
-   {"fx": "res://assets/sprites/vfx/hero_valeria/awake_lash", "anchor": "hero_ground", "dx": 0, "dy": 0, "t": 1.6, "px": 4.254, "z": 36},
-   {"shake": [12, 0.2], "t": 1.65}
-  ],
+  "vfx_valeria_awaken": [{"fx": "res://assets/sprites/vfx/hero_valeria/plant_sparks", "anchor": "hero_ground", "px": 4.254, "dx": 113, "dy": 4, "t": 0.33, "z": 36}, {"shake": [8, 0.14], "t": 0.34}, {"dim": [0.42, 0.3, 0.62, 0.45], "t": 0.36}, {"fx": "res://assets/sprites/vfx/hero_valeria/abyss_rise_back", "anchor": "hero_ground", "px": 4.254, "t": 0.34, "behind": "hero"}, {"fx": "res://assets/sprites/vfx/hero_valeria/abyss_rise", "anchor": "hero_ground", "px": 4.254, "t": 0.34, "z": 36}, {"shake": [6, 0.4], "t": 0.66}, {"fx": "res://assets/sprites/vfx/hero_valeria/abyss_burst_back", "anchor": "hero_ground", "px": 4.254, "t": 1.12, "behind": "hero"}, {"fx": "res://assets/sprites/vfx/hero_valeria/abyss_burst", "anchor": "hero_ground", "px": 4.254, "t": 1.12, "z": 36}, {"shake": [26, 0.45], "t": 1.13}, {"hitStop": [0.07, 0.05], "t": 1.16}, {"fx": "res://assets/sprites/vfx/hero_valeria/awake_lash", "anchor": "hero_ground", "px": 4.254, "dx": 0, "dy": 0, "t": 1.6, "z": 36, "tone": "hero_valeria_veyr:dark"}, {"shake": [12, 0.2], "t": 1.65}],
   "state_hero_valeria_veyr_hurt": [
    {"fx": "res://assets/sprites/vfx/hero_valeria/hit_sparks", "anchor": "hero_ground", "dx": 12, "dy": -192, "t": 0.0, "px": 4.254, "z": 36}
   ],

@@ -70,16 +70,24 @@ static func afk_rates(position: int) -> Dictionary:
 
 
 # ---- Daily Login, ad offers, weekly tiers ----
-## The 7-day table, each row {day, currency, amount, label}.
-static func daily_login_days() -> Array[Dictionary]:
+## The calendar of 28 days, each row {day, currency, amount, label} and maybe `extra` {currency, amount}, `big`, `pick`.
+## Calendar 1 adds the newcomer gifts to its first days.
+static func daily_login_days(calendar: int = 0) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
+	var more: Dictionary = _sec("dailyLogin").get("newcomer", {}) if calendar == 1 else {}
 	for row: Dictionary in _rows(_sec("dailyLogin").get("days", [])):
 		var day: Dictionary = row.duplicate()
+		if out.size() < (more.get("amounts", []) as Array).size():
+			var n: int = int(more["amounts"][out.size()])
+			if str(day["currency"]) == str(more["currency"]): day["amount"] = int(day["amount"]) + n
+			else: day["extra"] = {"currency": str(more["currency"]), "amount": n}
 		day["label"] = label(str(day.get("currency", "")), int(day.get("amount", 0)))
 		out.append(day)
 	return out
 
 
+## The rank of the gear a pick day offers.
+static func daily_pick_gear() -> String: return str(_sec("dailyLogin").get("pickGear", "SS"))
 static func daily_login_multiplier() -> int: return maxi(1, int(_sec("dailyLogin").get("adMultiplier", 1)))
 
 

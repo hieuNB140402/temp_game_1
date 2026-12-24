@@ -26,6 +26,14 @@ an entry with their own `source`; BattleFSM and PlayerActionResolver only call `
 - To add an event: fire it from the FSM / resolver at the right moment, add it to `RunEffects.EVENTS` and `EFFECT_EVENTS` in the validator.
   To add an action: sum and apply it in `fire` / `_apply`, add it to `EFFECT_ACTIONS`.
 
+### The skies of chapters 4 and 5 (PLAN Task 20.57)
+
+A mutator with a `sky` block gets a `SkyRule` (`scenes/battle/SkyRule.gd`, held by `RunEffects.sky`); it starts anew with every fight and is drawn by `SkyHud`.
+- **`HOLLOW_MOON`** (chapter 4, `kind` "moon"): the phase steps at each hero turn: wane, wane, dark (enemy hits x1.25), bright (hero hits x1.25, in `RunRules.shape_skill`, so the skill card's estimate has it).
+- **`BLACK_FLAME`** (chapter 5, `kind` "fire"): each enemy turn leaves one flame, 3 at most; each burns 1% of Max HP at the start of the hero's turn and stops at 1 HP. One Perfect puts them all out and that
+  turn leaves none; a staggered enemy leaves none.
+- The numbers also stand in the mutator's `desc` and its Vietnamese (`vi_data_c.json`): change them together. Art: `art_src/sky/sky_art.py`. Captures: `tools/rig/sky_shot.gd`, `sky_ui_shot.gd`. Tests: `tests/test_sky.gd`.
+
 ## 2. The hero's carried state (`scenes/battle/RunCarry.gd`)
 
 - `RunCarry.capture(fsm)` at a node win: HP, AP, the hero's statuses (burn, bleed... with `duration`), self buffs (with `turns`,

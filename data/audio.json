@@ -2205,6 +2205,258 @@
       "volumeDb": -5,
       "delayMs": 0,
       "pitchVariance": 0.05
+    },
+    "eclipsed_knight_ek_gather": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipsed_knight/ek_gather.wav",
+      "volumeDb": -7,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "eclipsed_knight_ek_leap": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipsed_knight/ek_leap.wav",
+      "volumeDb": -6,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "eclipsed_knight_ek_cut": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipsed_knight/ek_cut.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "eclipsed_knight_ek_drag": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipsed_knight/ek_drag.wav",
+      "volumeDb": -6,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "eclipsed_knight_ek_rip": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipsed_knight/ek_rip.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "eclipsed_knight_ek_land": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipsed_knight/ek_land.wav",
+      "volumeDb": -9,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "eclipsed_knight_ek_swallow": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipsed_knight/ek_swallow.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "eclipsed_knight_ek_rend": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipsed_knight/ek_rend.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "eclipsed_knight_ek_draw": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipsed_knight/ek_draw.wav",
+      "volumeDb": -6,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "eclipsed_knight_ek_thrust": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipsed_knight/ek_thrust.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "eclipsed_knight_ek_sun": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipsed_knight/ek_sun.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "eclipsed_knight_ek_throw": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipsed_knight/ek_throw.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "eclipsed_knight_ek_burst": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipsed_knight/ek_burst.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "eclipsed_knight_ek_pour": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipsed_knight/ek_pour.wav",
+      "volumeDb": -2,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "eclipsed_knight_ek_fall": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipsed_knight/ek_fall.wav",
+      "volumeDb": 2,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "eclipsed_knight_ek_return": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipsed_knight/ek_return.wav",
+      "volumeDb": -7,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "eclipsed_knight_ek_hurt": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipsed_knight/ek_hurt.wav",
+      "volumeDb": -7,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "eclipsed_knight_ek_groan": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipsed_knight/ek_groan.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "eclipsed_knight_ek_rise": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipsed_knight/ek_rise.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "eclipsed_knight_ek_death": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipsed_knight/ek_death.wav",
+      "volumeDb": -2,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "eclipsed_knight_ek_out": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipsed_knight/ek_out.wav",
+      "volumeDb": -2,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "eclipsed_knight_ek_ash": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipsed_knight/ek_ash.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "eclipse_cantor_ec_verse": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/ec_verse.wav",
+      "volumeDb": -5,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "eclipse_cantor_ec_misread": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/ec_misread.wav",
+      "volumeDb": -6,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "eclipse_cantor_ec_throw": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/ec_throw.wav",
+      "volumeDb": -6,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "eclipse_cantor_ec_moonblade": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/ec_moonblade.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "eclipse_cantor_ec_moonblade_big": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/ec_moonblade_big.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "eclipse_cantor_ec_open": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/ec_open.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "eclipse_cantor_ec_crack": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/ec_crack.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "eclipse_cantor_ec_descent": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/ec_descent.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "eclipse_cantor_ec_moonfall": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/ec_moonfall.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "eclipse_cantor_ec_rise": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/ec_rise.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "eclipse_cantor_ec_snap": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/ec_snap.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "eclipse_cantor_ec_shard": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/ec_shard.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "eclipse_cantor_ec_hush": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/ec_hush.wav",
+      "volumeDb": -6,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "eclipse_cantor_ec_staff": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/ec_staff.wav",
+      "volumeDb": -2,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "eclipse_cantor_ec_pour": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/ec_pour.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "eclipse_cantor_ec_hurt": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/ec_hurt.wav",
+      "volumeDb": -8,
+      "delayMs": 0,
+      "pitchVariance": 0.08
+    },
+    "eclipse_cantor_ec_brace": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/ec_brace.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "eclipse_cantor_ec_rekindle": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/ec_rekindle.wav",
+      "volumeDb": -6,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "eclipse_cantor_ec_lastverse": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/ec_lastverse.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "eclipse_cantor_ec_devour": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/ec_devour.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.05
     }
   },
   "defaults": {
@@ -5671,6 +5923,326 @@
             {
               "key": "lantern_warlock_wl_drag",
               "delayMs": 1060
+            }
+          ]
+        }
+      }
+    },
+    "enemy_eclipsed_knight": {
+      "clips": {
+        "atk_vanguard_1": {
+          "layers": [
+            {
+              "key": "eclipsed_knight_ek_gather",
+              "delayMs": 60
+            },
+            {
+              "key": "eclipsed_knight_ek_leap",
+              "delayMs": 610
+            },
+            {
+              "key": "eclipsed_knight_ek_cut",
+              "delayMs": 900
+            }
+          ]
+        },
+        "atk_claw_1": {
+          "layers": [
+            {
+              "key": "eclipsed_knight_ek_gather",
+              "delayMs": 60
+            },
+            {
+              "key": "eclipsed_knight_ek_leap",
+              "delayMs": 510
+            },
+            {
+              "key": "eclipsed_knight_ek_swallow",
+              "delayMs": 740
+            },
+            {
+              "key": "eclipsed_knight_ek_rend",
+              "delayMs": 1000
+            }
+          ]
+        },
+        "atk_eclipse_3": {
+          "layers": [
+            {
+              "key": "eclipsed_knight_ek_pour",
+              "delayMs": 150
+            },
+            {
+              "key": "eclipsed_knight_ek_gather",
+              "delayMs": 500
+            },
+            {
+              "key": "eclipsed_knight_ek_leap",
+              "delayMs": 620
+            },
+            {
+              "key": "eclipsed_knight_ek_fall",
+              "delayMs": 700
+            },
+            {
+              "key": "eclipsed_knight_ek_land",
+              "delayMs": 1580
+            },
+            {
+              "key": "eclipsed_knight_ek_return",
+              "delayMs": 1720
+            }
+          ]
+        },
+        "atk_vanguard_2": {
+          "layers": [
+            {
+              "key": "eclipsed_knight_ek_drag",
+              "delayMs": 50
+            },
+            {
+              "key": "eclipsed_knight_ek_rip",
+              "delayMs": 320
+            },
+            {
+              "key": "eclipsed_knight_ek_land",
+              "delayMs": 1000
+            }
+          ]
+        },
+        "atk_claw_2": {
+          "layers": [
+            {
+              "key": "eclipsed_knight_ek_draw",
+              "delayMs": 80
+            },
+            {
+              "key": "eclipsed_knight_ek_thrust",
+              "delayMs": 440
+            },
+            {
+              "key": "eclipsed_knight_ek_land",
+              "delayMs": 1100
+            }
+          ]
+        },
+        "atk_eclipse_1": {
+          "layers": [
+            {
+              "key": "eclipsed_knight_ek_sun",
+              "delayMs": 230
+            },
+            {
+              "key": "eclipsed_knight_ek_throw",
+              "delayMs": 1050
+            },
+            {
+              "key": "eclipsed_knight_ek_burst",
+              "delayMs": 1310
+            }
+          ]
+        },
+        "atk_eclipse_2": {
+          "layers": [
+            {
+              "key": "eclipsed_knight_ek_throw",
+              "delayMs": 200
+            },
+            {
+              "key": "eclipsed_knight_ek_burst",
+              "delayMs": 460
+            }
+          ]
+        },
+        "hurt": {
+          "layers": [
+            {
+              "key": "eclipsed_knight_ek_hurt",
+              "delayMs": 0
+            }
+          ]
+        },
+        "hurt_stunned": {
+          "layers": [
+            {
+              "key": "eclipsed_knight_ek_hurt",
+              "delayMs": 0
+            }
+          ]
+        },
+        "stagger": {
+          "layers": [
+            {
+              "key": "eclipsed_knight_ek_groan",
+              "delayMs": 20
+            }
+          ]
+        },
+        "recover": {
+          "layers": [
+            {
+              "key": "eclipsed_knight_ek_rise",
+              "delayMs": 20
+            }
+          ]
+        },
+        "defeated": {
+          "layers": [
+            {
+              "key": "eclipsed_knight_ek_death",
+              "delayMs": 20
+            },
+            {
+              "key": "eclipsed_knight_ek_out",
+              "delayMs": 805
+            },
+            {
+              "key": "eclipsed_knight_ek_ash",
+              "delayMs": 1640
+            }
+          ]
+        }
+      }
+    },
+    "enemy_eclipse_cantor": {
+      "clips": {
+        "atk_cverse_1": {
+          "layers": [
+            {
+              "key": "eclipse_cantor_ec_verse",
+              "delayMs": 60
+            },
+            {
+              "key": "eclipse_cantor_ec_misread",
+              "delayMs": 470
+            },
+            {
+              "key": "eclipse_cantor_ec_throw",
+              "delayMs": 520
+            },
+            {
+              "key": "eclipse_cantor_ec_moonblade",
+              "delayMs": 770
+            }
+          ]
+        },
+        "atk_cverse_2": {
+          "layers": [
+            {
+              "key": "eclipse_cantor_ec_throw",
+              "delayMs": 200
+            },
+            {
+              "key": "eclipse_cantor_ec_moonblade_big",
+              "delayMs": 440
+            }
+          ]
+        },
+        "atk_cfall": {
+          "layers": [
+            {
+              "key": "eclipse_cantor_ec_open",
+              "delayMs": 260
+            },
+            {
+              "key": "eclipse_cantor_ec_crack",
+              "delayMs": 770
+            },
+            {
+              "key": "eclipse_cantor_ec_descent",
+              "delayMs": 1000
+            },
+            {
+              "key": "eclipse_cantor_ec_moonfall",
+              "delayMs": 1200
+            }
+          ]
+        },
+        "atk_cecl_1": {
+          "layers": [
+            {
+              "key": "eclipse_cantor_ec_rise",
+              "delayMs": 220
+            },
+            {
+              "key": "eclipse_cantor_ec_snap",
+              "delayMs": 1060
+            },
+            {
+              "key": "eclipse_cantor_ec_shard",
+              "delayMs": 1350
+            }
+          ]
+        },
+        "atk_cecl_2": {
+          "layers": [
+            {
+              "key": "eclipse_cantor_ec_snap",
+              "delayMs": 10
+            },
+            {
+              "key": "eclipse_cantor_ec_shard",
+              "delayMs": 300
+            }
+          ]
+        },
+        "atk_cecl_3": {
+          "layers": [
+            {
+              "key": "eclipse_cantor_ec_hush",
+              "delayMs": 40
+            },
+            {
+              "key": "eclipse_cantor_ec_staff",
+              "delayMs": 980
+            },
+            {
+              "key": "eclipse_cantor_ec_pour",
+              "delayMs": 1040
+            }
+          ]
+        },
+        "hurt": {
+          "layers": [
+            {
+              "key": "eclipse_cantor_ec_hurt",
+              "delayMs": 0
+            }
+          ]
+        },
+        "hurt_stunned": {
+          "layers": [
+            {
+              "key": "eclipse_cantor_ec_hurt",
+              "delayMs": 0
+            }
+          ]
+        },
+        "stagger": {
+          "layers": [
+            {
+              "key": "eclipse_cantor_ec_brace",
+              "delayMs": 40
+            }
+          ]
+        },
+        "recover": {
+          "layers": [
+            {
+              "key": "eclipse_cantor_ec_rekindle",
+              "delayMs": 40
+            }
+          ]
+        },
+        "defeated": {
+          "layers": [
+            {
+              "key": "eclipse_cantor_ec_lastverse",
+              "delayMs": 40
+            },
+            {
+              "key": "eclipse_cantor_ec_devour",
+              "delayMs": 1455
             }
           ]
         }
