@@ -13,6 +13,10 @@ static var _cache: Dictionary = {}
 static var _pivot: Dictionary = {}
 static var _ink: Dictionary = {}   # id -> the material of a sheet of colour numbers
 static var _coming: Dictionary = {}   # sheet path -> true: being read on a worker thread (warm)
+static var _todo: Array[String] = []   # warmed effects whose frames are still to be built (_settle)
+static var _reading: Dictionary = {}   # id -> [task, sheet.json once parsed]: read on a worker thread as well
+static var _taste: RID   # the speck _settle shows of the sheet it has just built
+static var _first: Array = []   # what the very first speck is drawn with, kept while it shows
 
 
 static func available(id: String) -> bool:
@@ -23,19 +27,74 @@ static func _dir(id: String) -> String:
 	return id + "/" if id.begins_with("res://") else ROOT + id + "/"
 
 
-## Starts reading these effects' sheets on a worker thread; frames() then picks them up.
+## Starts reading these effects' sheets on a worker thread; _settle() then builds their frames, one effect a picture, while the battle opens.
 static func warm(ids: Array[String]) -> void:
 	if DisplayServer.get_name() == "headless": return   # its dummy texture storage is not made for two threads
 	for id: String in ids:
 		var path: String = _dir(id) + "sheet.png"
 		if id.is_empty() or _cache.has(id) or _coming.has(path) or not available(id): continue
-		if ResourceLoader.load_threaded_request(path) == OK: _coming[path] = true
+		if ResourceLoader.load_threaded_request(path) == OK:
+			_coming[path] = true
+			_todo.append(id)
+			var got: Array = [0, null]
+			got[0] = WorkerThreadPool.add_task(_read.bind(_dir(id) + "sheet.json", got))
+			_reading[id] = got
+	var tree: SceneTree = Engine.get_main_loop() as SceneTree
+	if _todo.is_empty() or tree.process_frame.is_connected(_settle): return
+	tree.process_frame.connect(_settle)
+	if _taste.is_valid(): return
+	var one: ImageTexture = ImageTexture.create_from_image(Image.create_empty(2, 2, false, Image.FORMAT_R8))   # the palette shader is made ready in the picture that loads the battle, where nobody sees it take 0.1 s
+	var mat := ShaderMaterial.new()
+	mat.shader = PALETTE
+	mat.set_shader_parameter("palette", one)
+	_show_speck(one, Rect2(0.0, 0.0, 2.0, 2.0), mat)
+	_first = [one, mat]
+
+
+static func _show_speck(tex: Texture2D, region: Rect2, mat: Material) -> void:
+	var root: Window = (Engine.get_main_loop() as SceneTree).root
+	_taste = RenderingServer.canvas_item_create()
+	RenderingServer.canvas_item_set_parent(_taste, root.world_2d.canvas)
+	RenderingServer.canvas_item_set_modulate(_taste, Color(1.0, 1.0, 1.0, 0.01))
+	if mat != null: RenderingServer.canvas_item_set_material(_taste, mat.get_rid())
+	RenderingServer.canvas_item_add_texture_rect_region(_taste, Rect2(root.get_visible_rect().get_center(), Vector2(2.0, 2.0)), tex.get_rid(), region)
+
+
+static func _read(path: String, got: Array) -> void: got[1] = JSON.parse_string(FileAccess.get_file_as_string(path))
+
+
+## What sheet.json says, from the worker thread when it was warmed.
+static func _meta(id: String) -> Variant:
+	if not _reading.has(id): return JSON.parse_string(FileAccess.get_file_as_string(_dir(id) + "sheet.json"))
+	var got: Array = _reading[id] as Array
+	WorkerThreadPool.wait_for_task_completion(int(got[0]))
+	_reading.erase(id)
+	return got[1]
+
+
+## Builds the frames of one warmed effect every third picture and shows a speck of it, almost clear, for a moment: its first real use then has nothing left to build
+## (frames, colours, the shader's pipeline), which cost the first cast of a skill up to 100 ms on the phone.
+static func _settle() -> void:
+	if Engine.get_process_frames() % 3 != 0: return
+	if _taste.is_valid(): RenderingServer.free_rid(_taste); _taste = RID(); _first.clear()
+	if _todo.is_empty(): (Engine.get_main_loop() as SceneTree).process_frame.disconnect(_settle); return
+	for id: String in _todo:   # not while the threads still read: they need the cores
+		if _reading.has(id) and not WorkerThreadPool.is_task_completed(int((_reading[id] as Array)[0])): return
+		var path: String = _dir(id) + "sheet.png"
+		if _coming.has(path) and ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS: return
+	var next: String = _todo.pop_front()
+	var sf: SpriteFrames = frames(next)
+	if sf == null: return
+	var at: AtlasTexture = sf.get_frame_texture("default", 0) as AtlasTexture
+	_show_speck(at.atlas, Rect2(at.region.position, Vector2(2.0, 2.0)), ink(next))
 
 
 ## Lets go of every sheet (Home shows none): what still plays keeps its own.
 static func release() -> void:
 	for path: String in _coming: ResourceLoader.load_threaded_get(path)
 	_coming.clear()
+	_todo.clear()
+	for id: String in _reading.keys(): _meta(id)
 	_cache.clear()
 	_pivot.clear()
 	_ink.clear()
@@ -51,7 +110,7 @@ static func frames(id: String) -> SpriteFrames:
 		return _cache[id] as SpriteFrames
 	if not available(id):
 		return null
-	var meta: Variant = JSON.parse_string(FileAccess.get_file_as_string(_dir(id) + "sheet.json"))
+	var meta: Variant = _meta(id)
 	var tex: Texture2D = _sheet(_dir(id) + "sheet.png")
 	if meta == null or tex == null:
 		return null

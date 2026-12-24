@@ -838,3 +838,9 @@
   - `NextGoalBar`, under it: a finished quest whose reward waits (golden, opens QUESTS), else the next stage that opens a mode or finishes a quest (puts the last open stage over PLAY), else the hero's next level (opens HERO). Both only read what the game already keeps.
   - The moon hangs a little lower, clear of the strips. The quest check moved from `QuestsPopup` to `NextGoalBar.done`.
   - DoD: all suites (`test_stand_home` not run, nothing of the enemies changed), layout 612 states in both languages, the data checks and a bot run clean on the final code; `test_home` checks the order of the goals and the taps. Not seen on a phone.
+- [x] **Task 20.50: no more hitch at a skill's first cast** DONE 2026-12-24
+  - Measured on the Pixel 3 at 60 fps, every move of Althea twice: the first cast of a skill built all its sheets in one picture (Sanctum Renewal 53 ms, the ultimate 52 ms).
+  - `FxFlip`: warmed sheets are read on worker threads, `_settle` builds one every third picture while the battle opens, and the palette shader is made ready in the picture that loads the battle. `SkillDeck.refresh` styles a cost only when it changed.
+  - First picture of the first cast: Sovereign Crescent 89 > 40 ms, the ultimate 53 > 32, Eclipse Crucible 45 > 36, Cinder Lash 43 > 25. The opening of a battle is as before. All moves: 59.6 fps, p95 18.4 ms (budget 18).
+  - Open: the landing of Sanctum Renewal still drops one or two pictures (p95 about 21 ms). Only Althea was measured; the code is shared by every hero and enemy.
+  - DoD: every suite, one rendered bot run with 0 errors, data validation.

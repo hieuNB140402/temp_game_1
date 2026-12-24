@@ -175,7 +175,7 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
   Effects of Sovereign Crescent, the ultimate and the basics: `art_src/hero_althea/fx/sovereign.py`, `waning.py`, `wick.py` (each header has its usage).
 
 **Performance, first pass (PLAN Task 20.6, 2026-12-22):** draw calls p95 2049 > 304, video memory 335 > 169 MB, PSS 556 > 435 MB, hitches 11.1 > 2.0 a minute on the Pixel 3. Keep it that way: draw code-drawn shapes through `TriBatch` (one draw call a frame),
-  do not rebuild what did not change (cells and rows compare a key first), new effect sheets load through `FxWarm` / `FxFlip`, never read a `rig.json` outside `RigFile`, and no worker-thread loading when headless. Do not run `dumpsys meminfo` during a phone measurement: it freezes the game for half a second.
+  do not rebuild what did not change (cells and rows compare a key first), new effect sheets load through `FxWarm` / `FxFlip` (`_settle` builds them one by one while the battle opens, so a first cast has nothing left to build), never read a `rig.json` outside `RigFile`, and no worker-thread loading when headless. Do not run `dumpsys meminfo` during a phone measurement: it freezes the game for half a second.
 
 **The start of the game (PLAN Task 20.7, 2026-12-22):** every hero starts with 3 free skills, the first node of the first 3 branches (`skill_tree.json`, cost 0), open and equipped.
 

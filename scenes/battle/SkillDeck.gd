@@ -97,9 +97,8 @@ static func refresh(btn_map: Dictionary, fsm: BattleFSM, current_ap: int) -> voi
 		btn.modulate = Color.WHITE if ok else (Color(0.42, 0.4, 0.46, 0.7) if current_ap >= cost else Color(0.62, 0.6, 0.66, 0.85))
 		if ok and not was:
 			UiMotion.pulse(btn, 0.07)   # just became affordable
-		if cost != int(entry["cost"]):
-			entry["cost"] = cost
-		_set_cost(btn, entry["skill"] as Dictionary, cost, ok)
+		if cost != int(entry["cost"]) or ok != was: _set_cost(btn, entry["skill"] as Dictionary, cost, ok)   # styling the number again costs 1 ms a button on the phone
+		entry["cost"] = cost
 
 
 ## Under the skills: a rule and SKIP TURN at the bottom right (the "SELECT TECHNIQUE" title is hidden in this layout).

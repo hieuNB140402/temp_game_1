@@ -119,6 +119,7 @@ Data of a hit in `data/enemies.json`, played by `EnemyMoveDirector` (its header 
 - A clip's `steady` keeps a caster from being thrown back by a parry in the middle of a volley; a rig loop's `level` keeps it upright.
 - `FxFlip` sheets: `sheet.json` `spriteSourceSize` / `sourceSize` put back a trimmed border. A sheet with `meta.palette` holds one byte a pixel, the number of its colour, drawn by `fx_palette.gdshader` (`FxFlip.ink`); it cannot be additive. `python -I art_src/enemy_veyrath/fx/pack.py <vfx dir>` makes both from plain sheets (256 colours at most).
   `FxWarm` opens every sheet of the enemy's folder when the fight starts, so leave no unused sheet there.
+  Warmed sheets are read on worker threads, then `FxFlip._settle` builds one every third picture and shows a speck of it; the palette shader is made ready in the picture that loads the battle (Pixel 3, first cast of Sovereign Crescent: 89 > 40 ms).
 
 ### Scene wiring rule
 A Node-typed `@export` (for example `@export var hero_actor: UnitActor`) assigned in a `.tscn` as `hero_actor = NodePath("../HeroActor")` is only resolved if the node header lists it: `[node name="X" type="Node" parent="." node_paths=PackedStringArray("hero_actor")]`. Without it the property stays null with no error. `BattleJuiceController` (camera shake, hit flash, telegraph outline, VFX anchors) and `BuffLook` rely on this; `BattleHUD` uses `NodePath` exports and `get_node` instead.
