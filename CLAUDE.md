@@ -7,7 +7,7 @@ Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
   encryption, safe area). It also says which spec in `docs/ai_specs/` to read for each feature.
 - `.claude/rules/scene-files.md`: before hand-editing `.tscn`, `.tres`, `.uid`, `project.godot` or `export_presets.cfg`.
-- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.36).
+- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.37).
 - `docs/TODO.md`: what is still open, in Vietnamese.
 
 ## Working with the owner
@@ -71,7 +71,7 @@ Read before coding:
 | Phone | `tools/android/deploy.sh` (preset "Android Debug", no Gradle; `--no-build` reinstalls `build/blade_pulse_debug.apk`, `--log` follows logcat) |
 | Samurai rig | `<venv python> -I art_src/hero_samurai64/rig/tools/build_rig64.py art_src/hero_samurai64/source <out> 6` (needs numpy and Pillow; it prints "parts 30 anims 23"). Then copy `rig.json` and `smear*.png` together into `assets/sprites/units/hero_hellfire_samurai/rig/` (without `qi.json`, `march.json`). Shots: `tools/rig/samurai_shot.gd`; 60 fps sheets: `art_src/hero_samurai64/fx/smooth.py` |
 | Althea rig | `<venv python> -I art_src/hero_althea/rig/tools/build_althea.py art_src/hero_althea/source <out>` ("parts 47 anims 20"; her moves are pose tables in `althea_moves.py`, arms in `althea_arms.py`); copy into `assets/sprites/units/hero_althea_cineris/rig/`. Effects: `<venv python> -I art_src/hero_althea/fx/make_fx.py art_src/hero_althea/source/vfx <12 fps dir>`, then `<venv python> -I art_src/hero_althea/fx/smooth.py <12 fps dir> assets/sprites/vfx/hero_althea` (the 60 fps sheets the game uses; needs scipy). Shots: `tools/rig/althea_shot.gd`, `althea_ui_shot.gd` |
-| Aldric rig | `<venv python> -I build_aldric.py ../../source <out>` from `art_src/hero_aldric/rig/tools/` ("parts 23 anims 22"; each move is a module `aldric_<move>.py`); copy `rig.json` into `assets/sprites/units/hero_aldric_veyr/rig/` without `_rest_art.png`. Effects: `<venv python> -I art_src/hero_aldric/fx/make_fx.py assets/sprites/vfx/hero_aldric`, then `<venv python> -I art_src/hero_aldric/fx/smooth.py assets/sprites/vfx/hero_aldric [names]` (the 60 fps sheets the game uses). Shots: `tools/rig/aldric_shot.gd` (one scene per skill), `aldric_tree_shot.gd` |
+| Aldric rig | `<venv python> -I build_aldric.py ../../source <out>` from `art_src/hero_aldric/rig/tools/` ("parts 80 anims 22"; each move is a module, `CLIP_OF` says which); copy `rig.json` and the PNGs into `assets/sprites/units/hero_aldric_veyr/rig/` without `_rest_art.png` (keep `portrait.png`). Effects: `<venv python> -I art_src/hero_aldric/fx/<script>.py assets/sprites/vfx/hero_aldric <names>` (always give the names, then run `art_src/enemy_veyrath/fx/pack.py assets/sprites/vfx/hero_aldric`, or the sheets take 349 MB instead of 51; which script draws what: `design_turns.md`, round 3). Sounds: `synth_aldric.py`, spec 04. Shots: `tools/rig/aldric_shot.gd` (one scene per skill), `aldric_sound.gd` (with sound), `aldric_tree_shot.gd` |
 
 ## Art rules
 
@@ -234,10 +234,14 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
 **Althea's sounds (PLAN Task 20.36, 2026-12-24):** 17 CC0 recordings from Freesound mixed into sounds of her own by `tools/audio/synth_althea.py` (spec 04). A spell's burst is drawn in, opens in some 10 ms, growls deep and dies away: never a
   low body that falls in pitch or swells again ("bubbles"), never struck at once and gone in 0.15 s ("a drum"). Download only CC0, and ask first. A sound layer may carry `minStacks`.
 
+**Aldric redone (PLAN Task 20.37, 2026-12-24):** round 3 replaces the clips and effects of Task 20.3 and his placeholder sounds. His rules: arm and blade in one line, slim slashes that start with the cut, little blood, forceful blows ("mạnh hơn nữa"), scenery in layers with fine detail;
+  soldiers and giants are the hero's own picture. His sounds: heavy but clear (no mud at 170 to 480 Hz), dry, no boots while he runs, and a blade never carries an explosion ("a cannon"); a beat of silence before the biggest blow.
+  A hero may have his own parry: `heroes.<id>.parry` in `data/audio.json`. A `hitStop` slows the clip but not the effect sheets: one short one at most, on the last blow. `RigSwap` hides a part by `self_modulate.a`, not `visible`.
+
 **Open, in the owner's order:**
 1. **Pixel 3:** the bot ran clean there on 2026-12-22 at 60 fps; the 30 fps setting and a Samurai fight are not measured yet.
-2. **Real sounds:** Diêm La Trảm (Yama's Slash) has the owner's own sound since 2026-12-22, and Valeria and Althea have theirs. The others are code-synth placeholders,
-   swapped in with `tools/audio/wire_cues.py` (`--manifest tools/audio/aldric_cues.json` for Aldric) / `wire_enemy_cues.py`
+2. **Real sounds:** Diêm La Trảm (Yama's Slash) has the owner's own sound since 2026-12-22, and Valeria, Althea and Aldric have theirs. The others are code-synth placeholders,
+   swapped in with `tools/audio/wire_cues.py` / `wire_enemy_cues.py`
    when the owner sends real files.
 3. **Aldric:** his unlock price, and a balance sim of his numbers (all temporary).
 4. **The other enemies,** 2 bosses among them: they wait for the owner's assets.

@@ -28,6 +28,10 @@ FLOOR_ART = 62.0       # the soles' last row (61) ends here
 FACES = {"shield_back": 1, "shield_front_angled": 24, "shield_front": 26}   # the shield's faces and their draw order
 
 
+CLIP_OF = {"basic_cut": "aldric_iron", "counter": "aldric_counter", "skill_ultimate": "aldric_bastion", "skill_judgment": "aldric_judgment"}
+CLIP_OF.update({"skill_" + n: "aldric_" + n for n in ("rend", "pierce", "ram", "combo", "quake", "bulwark", "ironwall", "warcry", "collapse", "triple")}, skill_shieldslam="aldric_edge", skill_ram="aldric_charge", skill_combo="aldric_threefold", skill_quake="aldric_sunder", skill_bulwark="aldric_fortress", skill_ironwall="aldric_phalanx", skill_warcry="aldric_host", skill_collapse="aldric_ruin", skill_triple="aldric_forge", skill_judgment="aldric_heaven", skill_rend="aldric_rip", skill_pierce="aldric_spit")
+
+
 def to_rig(x: float, y: float) -> list:
     return [round(OX + x * G, 3), round(OY + y * G, 3)]
 
@@ -127,7 +131,7 @@ def main() -> None:
     g_rig = to_rig(float(bones["root"]["rest_world_pos"][0]), FLOOR_ART)
     ground = [round(c * DISPLAY, 4) for c in g_rig]   # a hero rig's "ground" / "offset" are in shown px (rig px x scale), as the samurai's
     rig = {"size": SIZE, "scale": DISPLAY, "filter": "linear", "grid": G, "offset": [-ground[0], -ground[1]], "ground": ground,
-           "blade": {"tip": tip}, "parts": parts, "strike_reach": 199, "death_shown": True, "counter_step": [0.08, 0.16, 205.0],
+           "blade": {"tip": tip}, "parts": parts, "strike_reach": 199, "death_shown": True, "counter_step": [0.08, 0.16, 205.0], "counter_front": True, "fx_points": {"contact": ["shield_front", [72, -6]]},
            "hidden": [f for f in FACES if f != "shield_back"]}   # RigZ: the shield's front faces show only in a clip that keys them
     import aldric_pose
     for p in parts:   # opaque pixel centres from each pivot (rig px), for the floor checks of aldric_anims
@@ -136,11 +140,20 @@ def main() -> None:
         aldric_pose.PIXELS[p["name"]] = [(x + 0.5 + p["origin"][0] - p["pivot"][0], y + 0.5 + p["origin"][1] - p["pivot"][1]) for x, y in zip(xs[::2], ys[::2])]
     aldric_anims.setup(kit, {p["name"]: p for p in parts}, G, g_rig)
     rig["anims"] = aldric_anims.build()
+    import aldric_v3
+    (Path(__file__).resolve().parents[2] / "fx" / "tips.json").write_text(json.dumps(aldric_v3.TIPS))
+    import importlib
+    import aldric_dress
+    marches = {}
+    for clip, mod in CLIP_OF.items():
+        m = importlib.import_module(mod)
+        if hasattr(m, "march"): marches[clip] = m.march()
+    aldric_dress.dress(rig, SRC, OUT, marches)
     for a in rig["anims"].values():
         for t in a["tracks"]:
             t["keys"] = thin(t["keys"])
     (OUT / "rig.json").write_text(json.dumps(rig, ensure_ascii=False, separators=(",", ":")))
-    print("parts", len(parts), "anims", len(rig["anims"]), "tip", tip, "ground", ground)
+    print("parts", len(rig["parts"]), "anims", len(rig["anims"]), "tip", tip, "ground", ground)
 
 
 if __name__ == "__main__":

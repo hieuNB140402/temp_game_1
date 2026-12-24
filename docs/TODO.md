@@ -80,8 +80,8 @@ Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đ�
 
 **Althea đã chỉnh lại xong 20/20 mục (Task 20.5, 2026-12-22)**, đã vào game: 18 động tác dựng lại, nhiều hiệu ứng vẽ mới, số liệu giữ nguyên. Còn mở: cài lên Pixel 3 và đo FPS (nặng nhất: tuyệt kỹ, Sovereign Crescent, Eclipse Crucible); 20 tấm hiệu ứng cũ (0,9 MB) không còn dùng, chưa xoá, chờ bạn quyết.
 
-**Chỉnh lại từng nhân vật, bắt đầu với Aldric (Task 20.3, 2026-12-22): Aldric xong 20/20 mục**, duyệt từng mục một: 17 động tác dựng lại, hiệu ứng 60 khung/giây, số liệu giữ nguyên.
-Đã cài lên Pixel 3 (mở được, log sạch). Còn mở: đo FPS trong trận trên máy (nặng nhất: Heaven's Iron Judgment, Bastion Verdict); tiếng gầm Battlefield Warcry đang mượn của Samurai (`al_roar`); 18 tấm hiệu ứng cũ của Aldric không còn dùng, chưa xoá.
+**Aldric làm lại lần 3 (Task 20.37, 2026-12-24): xong 20/20 mục hình và 15 âm thanh**, đã vào game: vá hình, mọi động tác và hiệu ứng mới, tiếng riêng từ bản thu thật, tiếng đỡ là `parry_khien` của bạn; số liệu giữ nguyên. Đã cài và đo trên Pixel 3: 60 khung/giây, bộ nhớ hình 181 MB. Còn mở: nghe thử trên máy; đoàn lính của Battlefield Warcry đang dùng tạm hình Aldric, chờ hình lính của bạn.
+Phản đòn chí mạng của Valeria chưa có tiếng chém riêng (chỉ có tiếng trúng nặng chung): cần thêm `impactCrit` cho `sk_valeria_counter`.
 
 **Althea Cineris, hero hạng S (Task 20.1, 2026-12-22): xong**, thay thẻ "COMING SOON". Hiệu ứng đã dựng lại ở 60 khung/giây (Task 20.2). Đã cài lên Pixel 3, còn mở: đo FPS trên máy khi tung ULT, S10, S12; quái thường ít khi choáng khi cô đánh (0,15 lần mỗi trận, đích 0,5).
 Bộ mô phỏng kinh tế cũ đếm thiếu 2 nút cây kỹ năng: 31 ngày đã duyệt thực ra là 37. Sau khi giảm 15% Tro Địa Ngục của mọi cây: 2 hero đầu 33 ngày, cả 3 hero 47 ngày (90 phút/ngày, không quảng cáo).

@@ -19,7 +19,7 @@ static func apply(rig: CutoutRig, clip: Dictionary, t: float) -> void:
 			if t + 0.0001 < float((k as Array)[0]): break
 			shown = str((k as Array)[1])
 		for part: Variant in swaps[slot] as Array:
-			rig.sprite(str(part)).visible = str(part) == shown
+			rig.sprite(str(part)).self_modulate.a = 1.0 if str(part) == shown else 0.0   # not "visible": an effect may ride on the slot's own picture
 	if rig.meta.has("ash"): _ash(rig, clip, t)
 
 

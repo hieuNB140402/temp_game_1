@@ -81,7 +81,7 @@ def baked(pose_at, dur: float, faces: dict = {}, zt: dict = {}, **more) -> dict:
         p, ln = pose_at(t)
         p = {q: tuple(round(v, 3) for v in w) for q, w in p.items()}
         keys.append((t, p))
-        blade.append([round(t, 4), 0, 0, p["blade"][2], round(ln, 3), round(ln, 3), "l"])
+        blade.append([round(t, 4), *p["blade"], round(ln, 3), round(ln, 3), "l"])
     return A._clip(keys, {"blade": A._split_wraps(blade), **faces}, zt, dur, **more)
 
 

@@ -120,3 +120,20 @@ Demo: `build/demo/aldric_dot1/`.
 Thế & Phản Kích, KETLIEU Kết Liễu Trọng Lực), 3 bậc mỗi nhánh, mở từ trên xuống; Lưỡi Cắt Rách Giáp miễn phí; giá = cách tính của samurai,
 3 Hell Ember + 110 Gold mỗi AP (tổng 132 + 4840). `SkillTreePopup` tự thu hẹp cột (và chữ 19) khi có 4 nhánh; cây samurai không đổi.
 Ảnh `build/demo/aldric_tree/cay_ky_nang.png`.
+
+## Vòng 3 (duyệt 2026-12-23 và 24, PLAN Task 20.37): thay toàn bộ động tác và hiệu ứng ở trên
+
+Giữ hình 64 x 64. Demo `build/demo/aldric_v3/` (`00_` đến `20b_` là hình, `21d_` đến `36_` là tiếng; số lớn nhất của mỗi mục là bản duyệt).
+
+| Script trong `fx/` | Vẽ gì |
+|---|---|
+| `states3.py`, `cuts3.py` | trạng thái, đòn thường, phản đòn, các vệt chém và cú trúng, dãy núi của Quake (vệt lấy từ `tip(t)` của module động tác; `tips.json`) |
+| `castle.py` | thành trì của Raise the Bulwark |
+| `phalanx.py` | tường khiên và giáo của Ironwall Counter |
+| `men.py` rồi `host.py` | đoàn hiệp sĩ của Battlefield Warcry: `men.py <thư mục rig>` chụp hình Aldric thành `men.npz` |
+| `ruin.py`, `forge.py`, `sky.py` | lâu đài đổ (Twin Collapse); lò rèn, đe, búa (Triple Ironbreaker); trời và đại kiếm (Heaven's Iron Judgment) |
+| `giant.py` rồi `bastion.py` | tuyệt kỹ: `giant.py <thư mục rig>` phóng Aldric to gấp ba thành `giant.npz`; chạy lại nếu dáng `skill_judgment` đổi |
+
+Mỗi script: `python -I <script>.py <assets/sprites/vfx/hero_aldric> <tên...>`. Vẽ xong thì chạy `python -I art_src/enemy_veyrath/fx/pack.py <assets/sprites/vfx/hero_aldric>` (cắt viền trống, một byte mỗi điểm ảnh; hình không đổi, 349 MB còn 51 MB khi mở).
+`make_fx.py` và `smooth.py` là của vòng trước, chỉ còn vài tấm dùng.
+

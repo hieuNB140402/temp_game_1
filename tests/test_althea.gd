@@ -44,10 +44,11 @@ func _initialize() -> void:
 	var rig := CutoutRig.new()
 	chk("the rig loads", rig.load_rig("res://assets/sprites/units/%s/rig/rig.json" % HERO))
 	for c: String in ["idle", "hurt", "parry_dodge", "parry", "defeated", "basic", "counter", "s01", "s02", "s03", "s04", "s05", "s06", "s07", "s08", "s09", "s10", "s11", "s12", "ult"]: chk("clip " + c, rig.has_anim(c))
+	var shown: Callable = func(part: String) -> bool: return rig.sprite(part).visible and rig.sprite(part).self_modulate.a > 0.5   # RigSwap hides a part by its alpha
 	rig.seek("defeated", 0.5)
-	chk("one face shows, her eyes closed", rig.sprite("s_head_face_closed").visible and not rig.sprite("s_head_face_blink").visible and not rig.sprite("s_head_face").visible)
+	chk("one face shows, her eyes closed", shown.call("s_head_face_closed") and not shown.call("s_head_face_blink") and not shown.call("s_head_face"))
 	rig.seek("idle", 0.0)
-	chk("the next clip opens them", rig.sprite("s_head_face").visible and not rig.sprite("s_head_face_closed").visible)
+	chk("the next clip opens them", shown.call("s_head_face") and not shown.call("s_head_face_closed"))
 	rig.free()
 	for vid: String in ["vfx_althea_basic", "vfx_althea_s01", "vfx_althea_s02", "vfx_althea_s03", "vfx_althea_s04", "vfx_althea_s05", "vfx_althea_s06", "vfx_althea_s07", "vfx_althea_answer", "vfx_althea_s08", "vfx_althea_s09", "vfx_althea_s10", "vfx_althea_s11", "vfx_althea_s12", "vfx_althea_ult"]:
 		for l: Variant in FxLayers.layers(vid):

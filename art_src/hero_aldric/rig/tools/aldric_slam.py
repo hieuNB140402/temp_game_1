@@ -47,11 +47,12 @@ def shield(c: dict, out: dict) -> None:
     """The shield's grip at (sx, sy) and its turn srot on the screen: the arm reaches for it, the grip takes up what is left."""
     import aldric_anims as A
     r, G = A.RIG[0], A.G
-    tx, ty = B.A_X(c["sx"] + c["hx"]), B.A_Y(c["sy"] + c["hy"])
+    high = max(0.0, min(1.0, (31.0 - c["sy"]) / 14.0))          # a shield held high stands off him, so that the shoulder and the arm under it show
+    tx, ty = B.A_X(c["sx"] + c["hx"] + 5.0 * high), B.A_Y(c["sy"] + c["hy"] - 2.0 * high)
     k = c["turn"]
     out["pauldron_l"] = (-3.0 * k * G, 0.0, 0.0)
     out["upper_arm_l"] = (-3.5 * k * G, 0.0, 0.0)
-    B._ik(r, out, ("upper_arm_l", "forearm_l", "shield"), (tx, ty), "down")
+    B._ik(r, out, ("upper_arm_l", "forearm_l", "shield"), (tx, ty), "down", 46.0)
     x, y, a = r.world(out, "shield")
     q = math.radians(r.world(out, "forearm_l")[2])
     dx, dy = tx - x, ty - y

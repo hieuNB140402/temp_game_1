@@ -78,14 +78,14 @@ def _foot(side: str, t: float) -> tuple:
     return pl[-1][2] - b, 0.0
 
 
-def _ik(r, out: dict, names: tuple, target: tuple, bend: str) -> float:
+def _ik(r, out: dict, names: tuple, target: tuple, bend: str, low: float = 0.0) -> float:
     """Turns names[0], names[1] so that joint names[2] is at target (rig px); returns the second's world angle."""
     up, lo, end = names
     out[up] = (*out.get(up, (0, 0, 0))[:2], 0.0)
     sx, sy, _ = r.world(out, up)
     par = r.world(out, r.parent[up])[2]
     p = r.pivot
-    l1, l2 = math.dist(p[up], p[lo]), math.dist(p[lo], p[end])
+    l1, l2 = math.dist(p[up], p[lo]), low or math.dist(p[lo], p[end])
     u0 = math.degrees(math.atan2(p[lo][1] - p[up][1], p[lo][0] - p[up][0]))
     f0 = math.degrees(math.atan2(p[end][1] - p[lo][1], p[end][0] - p[lo][0]))
     dx, dy = target[0] - sx, target[1] - sy

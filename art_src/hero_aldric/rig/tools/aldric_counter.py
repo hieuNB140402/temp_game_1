@@ -1,86 +1,64 @@
-"""The counter after a parry (the owner's call, 2026-12-22): the raised shield knocks the enemy's weapon aside, one long planted step, a slanting
-cut from the shoulder that reaches the enemy on the blow (0.26 s). BattleThemeHelper._rig_counter carries the body: rig.json "counter_step"
-[start, secs, reach] (s, s, screen px in front of the enemy), held 0.3 s, home in 0.22 s. Clip "counter"."""
+"""The counter after a parry (review round 3, 2026-12-23): it starts out of the parry's heave (aldric_parry.py at FROM), so shield and sword do not jump.
+The shield knocks the weapon the rest of the way aside while the sword goes up behind his shoulder; one long step, the boot slams down, and the whole
+of him falls into a slanting chop, arm and blade in one line, that reaches the enemy on the blow (0.26 s). BattleThemeHelper._rig_counter carries the
+body: rig.json "counter_step" [start, secs, reach] (s, s, screen px in front of the enemy), held 0.3 s, home in 0.22 s. Clip "counter"."""
 import math
 
 import aldric_anims as A
 import aldric_basic as B
+import aldric_rend as R
+import aldric_slam as S
+import aldric_v3 as V
 
-STEP, WAY, HOME, DUR = [0.08, 0.16, 205.0], 33.2, -5.2, 0.78
+STEP, WAY, HOME, DUR, IMPACT = [0.08, 0.16, 205.0], 33.2, -5.2, 0.78, 0.26
+SWAP, ARM, CUT = (0.0, 0.155), 16.6, (0.19, 0.29)                          # the shield's front shows; shoulder to grip with the arm out; the chop
 CH = {
-    "hx": [(0, 0), (0.06, 1.5), (0.18, -1), (0.26, 4.5), (0.34, 5.5), (0.54, 5), (0.7, 0), (DUR, 0)],
-    "hy": [(0, 2.5), (0.07, 1.6), (0.14, 0.6), (0.21, 2.6), (0.27, 4.2), (0.54, 3.6), (0.68, 1.4), (DUR, 0)],
-    "torso": [(0, -9), (0.07, -12), (0.18, -9), (0.26, 14), (0.33, 19), (0.54, 16), (0.7, 3), (DUR, 0)],
-    "head": [(0, 6), (0.18, 6), (0.26, -9), (0.33, -13), (0.54, -11), (0.7, -2), (DUR, 0)],
-    "turn": [(0, 0), (0.08, -0.5), (0.18, -1), (0.26, 0.9), (0.33, 1.15), (0.54, 1.05), (0.72, 0.1), (DUR, 0)],
-    "handx": [(0.04, 17.5), (0.1, 21), (0.15, 16), (0.19, 13), (0.215, 22), (0.24, 34), (0.26, 38), (0.33, 36), (0.54, 35), (0.72, 19), (DUR, 17.5)],
-    "handy": [(0.04, 37), (0.1, 28), (0.15, 18), (0.19, 14.5), (0.215, 14), (0.24, 22), (0.26, 27), (0.33, 33), (0.54, 32.5), (0.72, 38), (DUR, 39)],
-    "ang": [(0.04, 0), (0.1, -62), (0.15, -118), (0.19, -136), (0.215, -92), (0.24, -28), (0.26, 14), (0.33, 36), (0.54, 33), (0.72, 27), (DUR, 25.9)],
-    "tabard": [(0, -12), (0.12, 12), (0.24, 8), (0.3, -12), (0.4, 4), (0.54, 0), (0.64, -8), (DUR, 0)],
-    "arm_l": [(0, 32), (0.05, -30), (0.08, -48), (0.12, -40), (0.2, -8), (0.27, 16), (0.35, 22), (0.54, 18), (0.72, 2), (DUR, 0)],
-    "fore_l": [(0, 20), (0.05, -14), (0.08, -26), (0.12, -18), (0.2, 4), (0.27, -8), (0.54, -8), (0.72, 0), (DUR, 0)],
-    "shield": [(0, -49), (0.05, 8), (0.08, 16), (0.12, 8), (0.2, 0), (DUR, 0)],
+    "hx": [(0, 4.2), (0.07, 2.5), (0.17, -2), (0.21, -1.5), (0.26, 5), (0.33, 6.5), (0.54, 6), (0.7, 0), (DUR, 0)],
+    "hy": [(0, 2.7), (0.07, 2.2), (0.14, 0.4), (0.20, 1.0), (0.26, 5.0), (0.33, 6.2), (0.54, 5.2), (0.68, 1.6), (DUR, 0)],
+    "torso": [(0, 12), (0.05, 14), (0.17, -12), (0.21, -10), (0.26, 14), (0.33, 21), (0.54, 18), (0.7, 3), (DUR, 0)],
+    "head": [(0, -8), (0.05, -9), (0.17, 8), (0.21, 6), (0.26, -9), (0.33, -14), (0.54, -12), (0.7, -2), (DUR, 0)],
+    "turn": [(0, -1.2), (0.05, -1.4), (0.18, -1.2), (0.21, -0.8), (0.26, 0.9), (0.33, 1.25), (0.54, 1.1), (0.72, 0.1), (DUR, 0)],
+    "sx": [(0, 57), (0.045, 60), (0.11, 54), (0.2, 47), (0.27, 41), (0.54, 42), (0.72, 45.5), (DUR, 45.5)],
+    "sy": [(0, 20.3), (0.045, 18.5), (0.11, 24), (0.2, 31), (0.27, 34), (0.54, 34), (0.72, 34.5), (DUR, 34.5)],
+    "srot": [(0, -15), (0.045, -24), (0.11, -10), (0.2, 2), (0.27, 12), (0.54, 9), (0.72, 0), (DUR, 0)],
+    "wide": [(0, 1), (0.09, 1), (0.155, 0.6), (DUR, 0.6)],
+    "handx": [(0, 16), (0.06, 13), (0.12, 10.5), (0.19, 9.5), (0.22, 10), (0.54, 17.5), (DUR, 17.5)],
+    "handy": [(0, 38), (0.06, 29), (0.12, 16), (0.19, 11.5), (0.22, 11), (0.54, 39), (DUR, 39)],
+    "ang": [(0, 20.5), (0.06, -38), (0.12, -112), (0.18, -140), (0.22, -142), (0.54, 25.9), (DUR, 25.9)],
+    "tabard": [(0, -8), (0.12, 12), (0.24, 9), (0.3, -14), (0.4, 4), (0.54, 0), (0.64, -8), (DUR, 0)],
 }
-SWAP = 0.115   # the shield's front turns away here
+LINE = [(0, -132), (0.19, -132), (0.213, -96), (0.236, -42), (0.26, 8), (0.28, 22), (0.33, 29), (9, 28)]         # the chop: the way arm and blade point together
 
 
-def _s(a: float, b: float, t: float) -> float:
+def _s(a, b, t):
     u = max(0.0, min(1.0, (t - a) / (b - a)))
     return u * u * (3 - 2 * u)
 
 
-def body(t: float) -> float:
-    u = max(0.0, min(1.0, (t - STEP[0]) / STEP[1]))
-    q = 2 * u * u if u < 0.5 else 1 - (2 - 2 * u) ** 2 / 2
-    v = max(0.0, min(1.0, (t - 0.54) / 0.22))
-    w = 2 * v * v if v < 0.5 else 1 - (2 - 2 * v) ** 2 / 2
+def body(t):
+    u = max(0.0, min(1.0, (t - STEP[0]) / STEP[1])); q = 2 * u * u if u < 0.5 else 1 - (2 - 2 * u) ** 2 / 2
+    v = max(0.0, min(1.0, (t - 0.54) / 0.22)); w = 2 * v * v if v < 0.5 else 1 - (2 - 2 * v) ** 2 / 2
     return WAY * q + (HOME - WAY) * w
 
 
-def foot(side: str, t: float) -> tuple:
-    if side == "l":
-        x = 38.5 + 40.0 * _s(0.06, 0.21, t) + (HOME - 40.0) * _s(0.64, 0.76, t)
-        up = 5.0 * math.sin(math.pi * max(0, min(1, (t - 0.06) / 0.15))) + 4.0 * math.sin(math.pi * max(0, min(1, (t - 0.64) / 0.12)))
-    else:
-        x = 20.5 + 25.0 * _s(0.14, 0.29, t) + (HOME - 25.0) * _s(0.55, 0.67, t)
-        up = 2.5 * math.sin(math.pi * max(0, min(1, (t - 0.14) / 0.15))) + 4.0 * math.sin(math.pi * max(0, min(1, (t - 0.55) / 0.12)))
-    return x - body(t), up
+def foot(side, t):
+    hop = lambda a, b, h: h * math.sin(math.pi * max(0.0, min(1.0, (t - a) / (b - a))))
+    if side == "l": x = 43.5 + 37.0 * _s(0.06, 0.225, t) + (HOME - 42.0) * _s(0.64, 0.76, t); up = hop(0.06, 0.225, 7.0) + hop(0.64, 0.76, 4.0)
+    else: x = 13.5 + 32.0 * _s(0.14, 0.28, t) + (HOME - 25.0) * _s(0.55, 0.67, t); up = hop(0.14, 0.28, 2.5) + hop(0.55, 0.67, 4.0)
+    return x - body(t), up, 2.4 * up
 
 
-def pose(t: float) -> dict:
-    r, G = A.RIG[0], A.G
-    hold = A._pose("parry", 0.4545)
-    c = {k: B._ease(v, t) for k, v in CH.items()}
-    k = c["turn"]
-    up = 1.0 - _s(0.05, SWAP, t)    # what is left of the raised shield's place
-    off = lambda n: tuple(hold.get(n, (0, 0, 0))[i] * up for i in (0, 1))
-    pl, ul, fl, sh = off("pauldron_l"), off("upper_arm_l"), off("forearm_l"), off("shield")
-    out = {"hips": (c["hx"] * G, c["hy"] * G, 0.0), "torso": (0.0, 0.0, c["torso"]), "head": (0.0, 0.0, c["head"]), "tabard_lower": (0.0, 0.0, c["tabard"]),
-           "pauldron_r": ((5.0 if k > 0 else 2.0) * k * G, 0.6 * abs(k) * G, 0.0), "upper_arm_r": ((5.5 if k > 0 else 2.0) * k * G, 0.6 * abs(k) * G, 0.0),
-           "pauldron_l": (pl[0] - 2.0 * k * G, pl[1], -8.0 * up), "upper_arm_l": (ul[0] - 2.5 * k * G, ul[1], c["arm_l"]),
-           "forearm_l": (*fl, c["fore_l"]), "shield": (*sh, c["shield"])}
-    for s in ("l", "r"):
-        fx, h = foot(s, t)
-        a = B._ik(r, out, ("thigh_" + s, "shin_" + s, "foot_" + s), (B.A_X(fx), B.A_Y(56.0 - h)), "front")
-        out["foot_" + s] = (0.0, 0.0, A._wrap(-a + 2.4 * h))
-        out["tasset_" + s] = (0.0, 0.0, 0.35 * out["thigh_" + s][2])
-    a = B._ik(r, out, ("upper_arm_r", "forearm_r", "blade"), (B.A_X(c["handx"]) + c["hx"] * G, B.A_Y(c["handy"]) + c["hy"] * G), "down")
-    out["blade"] = (0.0, 0.0, A._wrap(c["ang"] - 25.92 - a))
-    w = _s(0.0, 0.04, t)             # out of the parry's own arm
-    if w < 1:
-        for n in ("upper_arm_r", "forearm_r", "blade", "pauldron_r"):
-            h0, h1 = hold.get(n, (0, 0, 0)), out[n]
-            out[n] = (h0[0] + (h1[0] - h0[0]) * w, h0[1] + (h1[1] - h0[1]) * w, h0[2] + A._wrap(h1[2] - h0[2]) * w)
-    return out
+def pose(t):
+    c = {k: B._ease(v, t) for k, v in CH.items()}; k = c["turn"]; ring = V.whip(t, 1.0, IMPACT + 0.01, 0.055, 14)
+    c["torso"] += 1.4 * ring; c["srot"] += 3 * ring; c["sh_r"] = ((5.0 if k > 0 else 1.6) * k, 0.6 * abs(k))
+    feet = {s: foot(s, t) for s in "lr"}; free = (c["handx"] + c["hx"], c["handy"] + c["hy"]); ang = c["ang"]; w = _s(0.185, 0.21, t) * (1 - _s(0.55, 0.74, t))
+    if w > 0:
+        x, y, _a = A.RIG[0].world(V.body(c, feet, free, ang, None), "upper_arm_r"); x, y = x / A.G - 40, y / A.G - 40
+        d = B._ease(LINE, t) + 1.5 * ring; q = math.radians(d); free = tuple(f + (g - f) * w for f, g in zip(free, (x + ARM * math.cos(q), y + ARM * math.sin(q)))); ang += (d - ang) * w
+    out = V.body(c, feet, free, ang, 1.5); S.shield(c, out)
+    return out, 1.0
 
 
-def build() -> dict:
-    n = int(round(DUR * 120))
-    keys = []
-    A.LAST_TURN[0] = 0.0
-    for i in range(n + 1):
-        t = i * DUR / n
-        keys.append((t, {q: tuple(round(v, 3) for v in x) for q, x in A._keep_blade(pose(t)).items()}))
-    on = lambda a, b: [[0, 0, 0, 0, a, a, "l"], [SWAP - 0.001, 0, 0, 0, a, a, "l"], [SWAP, 0, 0, 0, b, b, "l"], [DUR, 0, 0, 0, b, b, "l"]]
-    arm = {p: [[0.0, SWAP, z]] for p, z in (("pauldron_l", 21), ("upper_arm_l", 20), ("forearm_l", 21))}
-    return A._clip(keys, {"shield_front": on(1, 0), "shield_back": on(0, 1)}, arm, DUR, blend=0.0)
+def build():
+    a, z = SWAP; V.trace("counter", pose, body, *CUT)
+    return R.baked(pose, DUR, S.faces(CH["wide"], SWAP, DUR), {p: [[a, z, v]] for p, v in (("pauldron_l", 21), ("upper_arm_l", 20), ("forearm_l", 21))}, blend=0.0)

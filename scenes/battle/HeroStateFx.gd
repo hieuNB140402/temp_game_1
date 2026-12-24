@@ -13,6 +13,7 @@ static func clip(actor: UnitActor, clip_name: String) -> void:
 		if sh != null:
 			sh.modulate.a = 1.0
 			if clip_name == "defeated": actor.create_tween().tween_property(sh, "modulate:a", 0.0, rv.rig.duration(clip_name))
+	if rv.rig.meta.has("counter_front") and clip_name == "idle": actor.z_index = 0   # only the counter goes over the enemy (Aldric)
 	if rv.rig.meta.has("parry_front") and clip_name in ["parry", "idle"]: actor.z_index = 1 if clip_name == "parry" else 0   # his blade is seen across the enemy's
 	var id: String = "state_%s_%s" % [actor.unit_id, clip_name]
 	var host: Node = actor.get_parent().get_node_or_null("BattleJuiceController") if actor.get_parent() != null else null

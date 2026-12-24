@@ -409,41 +409,47 @@ def build() -> dict:
     anims["counter"] = _clip(bridge + k2, show, arm, d2)
     k, f, z, d = remap("die", [(0.0, 1.7, 0.0, 1.7)])
     anims["defeated"] = _clip(k, f, z, d)
-    anims.update(skills())
-    import aldric_basic
-    anims["basic_cut"] = aldric_basic.build()   # Iron Cut: the level cut (2026-12-22)
+    import aldric_idle
+    anims["idle"] = aldric_idle.build()   # a heavy breath
+    # skills() (the kit conversions) is no longer called: every one of its clips is made by its own module below
+    import aldric_hurt
+    anims["hurt"] = aldric_hurt.build()   # the blow on the breastplate
+    import aldric_iron
+    anims["basic_cut"] = aldric_iron.build()   # Iron Cut, review round 3
     import aldric_dodge
     anims["parry_dodge"] = aldric_dodge.build()   # the dodge with planted feet
+    import aldric_parry
+    anims["parry"] = aldric_parry.build()         # the shield slammed out to meet the blow
     import aldric_counter
     anims["counter"] = aldric_counter.build()   # shield knock, one long step, the slanting cut
     import aldric_defeat
     anims["defeated"] = aldric_defeat.build()   # to one knee, held up by the sword
-    import aldric_verdict
-    anims["skill_ultimate"] = aldric_verdict.build()   # the ultimate: salute, charge, sweep, rising cut, the walls, the leap
+    import aldric_bastion
+    anims["skill_ultimate"] = aldric_bastion.build()   # the ultimate: salute, charge, sweep, rising cut, the walls, the leap
     import aldric_judgment
-    anims["skill_judgment"] = aldric_judgment.build()   # shield down, the great rising cut, the sky called, the pillar
+    import aldric_heaven; anims["skill_judgment"] = aldric_heaven.build()   # shield down, the great rising cut, the sky called, the pillar
     import aldric_triple
-    anims["skill_triple"] = aldric_triple.build()   # the thrust, the shield edge ripped up, the pin
+    import aldric_forge; anims["skill_triple"] = aldric_forge.build()   # the thrust, the shield edge ripped up, the pin
     import aldric_collapse
-    anims["skill_collapse"] = aldric_collapse.build()   # the shield swung like a maul, the sword with all his weight
+    import aldric_ruin; anims["skill_collapse"] = aldric_ruin.build()   # the shield swung like a maul, the sword with all his weight
     import aldric_warcry
-    anims["skill_warcry"] = aldric_warcry.build()   # the roar, the charge, the burning chop
+    import aldric_host; anims["skill_warcry"] = aldric_host.build()   # the roar, the charge, the burning chop
     import aldric_ironwall
-    anims["skill_ironwall"] = aldric_ironwall.build()   # one slash, then the blade rung on the shield and laid on guard
+    import aldric_phalanx; anims["skill_ironwall"] = aldric_phalanx.build()   # one slash, then the blade rung on the shield and laid on guard
     import aldric_bulwark
-    anims["skill_bulwark"] = aldric_bulwark.build()   # the shove, then the shield planted for the wall
+    import aldric_fortress; anims["skill_bulwark"] = aldric_fortress.build()   # the shove, then the shield planted for the wall
     import aldric_quake
-    anims["skill_quake"] = aldric_quake.build()   # the shield planted, the ground split
+    import aldric_sunder; anims["skill_quake"] = aldric_sunder.build()   # the shield planted, the ground split
     import aldric_combo
-    anims["skill_combo"] = aldric_combo.build()   # pommel, sweep, thrust
+    import aldric_threefold; anims["skill_combo"] = aldric_threefold.build()   # pommel, sweep, thrust
     import aldric_ram
-    anims["skill_ram"] = aldric_ram.build()   # a run behind the shield, the whole weight into it
+    import aldric_charge; anims["skill_ram"] = aldric_charge.build()   # a run behind the shield, the whole weight into it
     import aldric_slam
-    anims["skill_shieldslam"] = aldric_slam.build()   # the face shoves, the edge chops
+    import aldric_edge; anims["skill_shieldslam"] = aldric_edge.build()   # the face shoves, the edge chops
     import aldric_pierce
-    anims["skill_pierce"] = aldric_pierce.build()   # couched, buried, wrenched out
+    import aldric_spit; anims["skill_pierce"] = aldric_spit.build()   # couched, buried, wrenched out
     import aldric_rend
-    anims["skill_rend"] = aldric_rend.build()   # the point ploughs the stones, then rips up
+    import aldric_rip; anims["skill_rend"] = aldric_rip.build()   # the point ploughs the stones, then rips up
     return anims
 
 

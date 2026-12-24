@@ -195,7 +195,7 @@ static func _rig_counter(actor: UnitActor, enemy: UnitActor) -> void:
 		tw.tween_interval(float(step[0]))
 		var to_x: float = enemy.position.x - dir * float(step[2])
 		var trail := DashTrail.new(actor, actor.rig_view().rig.meta.get("counter_trail", {}) as Dictionary, enemy, to_x)   # the samurai's afterimages; none for Aldric
-		if actor.rig_view().rig.meta.has("parry_front"): tw.tween_callback(actor.set.bind("z_index", 1))   # HeroStateFx puts it back at idle
+		if actor.rig_view().rig.meta.has("parry_front") or actor.rig_view().rig.meta.has("counter_front"): tw.tween_callback(actor.set.bind("z_index", 1))   # HeroStateFx puts it back at idle
 		tw.tween_method(trail.move, actor.position.x, to_x, float(step[1])).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
 		tw.tween_interval(0.30)
 		tw.tween_callback(actor.return_to_home.bind(0.22))

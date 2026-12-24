@@ -55,7 +55,7 @@ func _initialize() -> void:
 	await process_frame
 	sm = root.get_node("SaveManager")
 	sm.save_path = "user://aldric_shot_%s.dat" % args[1]
-	for s: String in ["select", "battle", "rend", "pierce", "slam", "ram", "combo", "quake", "bulwark", "ironwall", "warcry", "collapse", "triple", "heaven", "ult", "idle", "basic", "dodge", "counter", "defeat"]:
+	for s: String in ["select", "battle", "rend", "pierce", "slam", "ram", "combo", "quake", "bulwark", "ironwall", "warcry", "collapse", "triple", "heaven", "ult", "idle", "hurt", "basic", "dodge", "parry", "counter", "defeat"]:
 		if not only.is_empty() and not only.has(s): continue
 		var dir: String = out + "/" + s
 		if out != "-": DirAccess.make_dir_recursive_absolute(dir)
@@ -104,8 +104,16 @@ func _sc_basic(dir: String) -> void:
 	await _fight(dir, [["BASIC", "atk_gargoyle_thrust", ["DODGE"]]])
 
 
+func _sc_hurt(dir: String) -> void:
+	await _fight(dir, [["SKIP", "atk_gargoyle_thrust", ["NONE"]]])
+
+
 func _sc_dodge(dir: String) -> void:
 	await _fight(dir, [["SKIP", "atk_gargoyle_thrust", ["DODGE"]]])
+
+
+func _sc_parry(dir: String) -> void:   # one parry of two blows: no counter follows
+	await _fight(dir, [["SKIP", "atk_gargoyle_combo", ["PARRY", "NONE"]]])
 
 
 func _sc_counter(dir: String) -> void:
@@ -127,70 +135,55 @@ func _sc_battle(dir: String) -> void:
 
 
 func _sc_rend(dir: String) -> void:
-	await _fight(dir, [["sk_aldric_rend", "atk_gargoyle_thrust", ["DODGE"]], ["BASIC", "atk_gargoyle_thrust", ["DODGE"]],
-		["BASIC", "atk_gargoyle_thrust", ["DODGE"]]])
+	await _fight(dir, [["sk_aldric_rend", "atk_gargoyle_thrust", ["DODGE"]]])
 
 
 func _sc_pierce(dir: String) -> void:
-	await _fight(dir, [["sk_aldric_pierce", "atk_gargoyle_thrust", ["DODGE"]], ["sk_aldric_rend", "atk_gargoyle_thrust", ["DODGE"]],
-		["sk_aldric_pierce", "atk_gargoyle_thrust", ["DODGE"]], ["BASIC", "atk_gargoyle_thrust", ["DODGE"]]])
+	await _fight(dir, [["sk_aldric_pierce", "atk_gargoyle_thrust", ["DODGE"]]])
 
 
 func _sc_slam(dir: String) -> void:
-	await _fight(dir, [["BASIC", "atk_gargoyle_thrust", ["NONE"]], ["sk_aldric_pierce", "atk_gargoyle_thrust", ["NONE"]],
-		["sk_aldric_shieldslam", "atk_gargoyle_thrust", ["NONE"]], ["BASIC", "atk_gargoyle_thrust", ["NONE"]], ["BASIC", "atk_gargoyle_thrust", ["NONE"]]])
+	await _fight(dir, [["sk_aldric_shieldslam", "atk_gargoyle_thrust", ["DODGE"]]])
 
 
 func _sc_ram(dir: String) -> void:
-	await _fight(dir, [["sk_aldric_ram", "atk_gargoyle_thrust", ["NONE"]], ["sk_aldric_rend", "atk_gargoyle_thrust", ["NONE"]],
-		["sk_aldric_ram", "atk_gargoyle_thrust", ["NONE"]], ["BASIC", "atk_gargoyle_thrust", ["NONE"]]])
+	await _fight(dir, [["sk_aldric_ram", "atk_gargoyle_thrust", ["DODGE"]]])
 
 
 func _sc_combo(dir: String) -> void:
-	await _fight(dir, [["AP9:sk_aldric_combo", "atk_gargoyle_thrust", ["DODGE"]], ["AP9:sk_aldric_shieldslam", "atk_gargoyle_thrust", ["DODGE"]],
-		["AP9:sk_aldric_combo", "atk_gargoyle_thrust", ["DODGE"]]])
+	await _fight(dir, [["sk_aldric_combo", "atk_gargoyle_thrust", ["DODGE"]]])
 
 
 func _sc_quake(dir: String) -> void:
-	await _fight(dir, [["AP9:sk_aldric_quake", "", ["DODGE"]], ["AP9:sk_aldric_pierce", "", ["DODGE"]],
-		["AP9:sk_aldric_rend", "", ["DODGE"]], ["AP9:sk_aldric_quake", "", ["DODGE"]], ["SKIP", "", ["DODGE"]]], "enemy_gargoyle", 900)
+	await _fight(dir, [["AP9:sk_aldric_quake", "atk_gargoyle_thrust", ["DODGE"]]])
 
 
 func _sc_ult(dir: String) -> void:
-	await _fight(dir, [["AP9:sk_aldric_pierce", "atk_gargoyle_thrust", ["DODGE"]], ["AP9:sk_aldric_rend", "atk_gargoyle_thrust", ["DODGE"]],
-		["AP9:BREAK:sk_aldric_shieldslam", "atk_gargoyle_thrust", ["DODGE"]], ["EXEC", "atk_gargoyle_thrust", ["DODGE"]],
-		["SKIP", "atk_gargoyle_thrust", ["DODGE"]]], "enemy_gargoyle", 3000)
+	await _fight(dir, [["AP9:BREAK:sk_aldric_basic", "atk_gargoyle_thrust", ["DODGE"]], ["EXEC", "atk_gargoyle_thrust", ["NONE"]]], "enemy_gargoyle", 3000)
 
 
 func _sc_heaven(dir: String) -> void:
-	await _fight(dir, [["AP9:sk_aldric_heaven", "atk_gargoyle_thrust", ["DODGE"]], ["AP9:sk_aldric_pierce", "atk_gargoyle_thrust", ["DODGE"]],
-		["AP9:sk_aldric_shieldslam", "atk_gargoyle_thrust", ["DODGE"]], ["AP9:sk_aldric_rend", "atk_gargoyle_thrust", ["DODGE"]],
-		["AP9:sk_aldric_heaven", "atk_gargoyle_thrust", ["DODGE"]]], "enemy_gargoyle", 1500)
+	await _fight(dir, [["AP9:sk_aldric_heaven", "atk_gargoyle_thrust", ["NONE"]]])
 
 
 func _sc_triple(dir: String) -> void:
-	await _fight(dir, [["AP9:sk_aldric_triple", "atk_gargoyle_thrust", ["DODGE"]], ["AP9:sk_aldric_bulwark", "atk_gargoyle_thrust", ["DODGE"]],
-		["AP9:sk_aldric_triple", "atk_gargoyle_thrust", ["DODGE"]]], "enemy_gargoyle", 1200)
+	await _fight(dir, [["AP9:sk_aldric_triple", "atk_gargoyle_thrust", ["NONE"]]])
 
 
 func _sc_collapse(dir: String) -> void:
-	await _fight(dir, [["AP9:sk_aldric_collapse", "atk_gargoyle_thrust", ["DODGE"]], ["AP9:sk_aldric_pierce", "atk_gargoyle_thrust", ["DODGE"]],
-		["AP9:sk_aldric_rend", "atk_gargoyle_thrust", ["DODGE"]], ["AP9:sk_aldric_collapse", "atk_gargoyle_thrust", ["DODGE"]]], "enemy_gargoyle", 900)
+	await _fight(dir, [["AP9:sk_aldric_collapse", "atk_gargoyle_thrust", ["NONE"]]])
 
 
 func _sc_warcry(dir: String) -> void:
-	await _fight(dir, [["AP9:sk_aldric_warcry", "atk_gargoyle_thrust", ["DODGE"]], ["AP9:sk_aldric_ironwall", "atk_gargoyle_thrust", ["DODGE"]],
-		["AP9:sk_aldric_warcry", "atk_gargoyle_thrust", ["DODGE"]], ["BASIC", "atk_gargoyle_thrust", ["DODGE"]]], "enemy_gargoyle", 900)
+	await _fight(dir, [["AP9:sk_aldric_warcry", "atk_gargoyle_thrust", ["NONE"]]])
 
 
 func _sc_ironwall(dir: String) -> void:
-	await _fight(dir, [["AP9:sk_aldric_ironwall", "atk_gargoyle_combo", ["NONE", "PARRY"]], ["BASIC", "atk_gargoyle_thrust", ["NONE"]],
-		["BASIC", "atk_gargoyle_thrust", ["NONE"]]], "enemy_gargoyle", 900)
+	await _fight(dir, [["AP9:sk_aldric_ironwall", "atk_gargoyle_combo", ["PARRY", "PARRY"]]])
 
 
 func _sc_bulwark(dir: String) -> void:
-	await _fight(dir, [["SKIP", "atk_gargoyle_thrust", ["PARRY"]], ["AP9:sk_aldric_bulwark", "atk_gargoyle_thrust", ["NONE"]],
-		["BASIC", "atk_gargoyle_thrust", ["NONE"]], ["BASIC", "atk_gargoyle_thrust", ["NONE"]]], "enemy_gargoyle", 900)
+	await _fight(dir, [["AP9:sk_aldric_bulwark", "atk_gargoyle_thrust", ["NONE"]]])
 
 
 func _fight(dir: String, plan: Array, enemy: String = "enemy_gargoyle", enemy_hp: int = 0) -> void:
@@ -271,7 +264,7 @@ func _fight(dir: String, plan: Array, enemy: String = "enemy_gargoyle", enemy_hp
 				var want: String = str((step[2] as Array)[mini(i, (step[2] as Array).size() - 1)])
 				print("  hit ", i, " ", want, " at f ", f, (" -> " + str(fsm.submit_defense_tap(want).get("result"))) if want != "NONE" else "")
 		if fsm.player_hp <= 0 or fsm.enemy_hp <= 0: break
-	f = await _frames(dir, 20, f)
+	f = await _frames(dir, int(OS.get_environment("TAIL")) if OS.has_environment("TAIL") else 45, f)
 	print("frames ", f, " hero ", fsm.player_hp, "/", fsm.player_max_hp, " ap ", fsm.player_ap, " enemy ", fsm.enemy_hp)
 
 
