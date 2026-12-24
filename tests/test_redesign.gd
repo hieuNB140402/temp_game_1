@@ -2,7 +2,7 @@ extends SceneTree
 ## Phase 1 of the redesign of 2026-12-21 (docs/ai_specs/10_redesign.md, PLAN Task 19.1): ranks on heroes, enemies and gear; the six removed
 ## enemies; the 20-item gear set and its fixed merge chain; the two chests (odds, pity); the save reset; no IAP.
 ##   godot --headless --path . -s tests/test_redesign.gd        (prints REDESIGNTEST pass=N fail=M)
-const KEPT: Dictionary = {"enemy_gargoyle": "B", "enemy_kobold_mage": "B", "enemy_spearman": "B", "enemy_skullbeak": "B", "enemy_lantern_warlock": "B", "enemy_eclipse_cantor": "B", "enemy_eclipsed_knight": "B", "enemy_malvok": "A", "enemy_vaelor": "A", "enemy_veyrath": "S"}
+const KEPT: Dictionary = {"enemy_gargoyle": "B", "enemy_kobold_mage": "B", "enemy_spearman": "B", "enemy_skullbeak": "B", "enemy_lantern_warlock": "B", "enemy_eclipse_cantor": "B", "enemy_eclipsed_knight": "B", "enemy_malvok": "A", "enemy_vaelor": "A", "enemy_veyrath": "S", "enemy_syzareth": "S"}
 const REMOVED: Array[String] = ["enemy_hollow_footman", "enemy_plague_acolyte", "enemy_crypt_hound", "enemy_iron_flagellant", "enemy_choir_inquisitor", "enemy_cathedral_warden"]
 const VEYRATH_STAGES: Array[String] = ["1:10", "2:5", "3:5"]
 const RANKS: Array[String] = ["R", "SR", "S", "SS", "SSS"]
@@ -115,7 +115,9 @@ func test_stages() -> void:
 				if VEYRATH_STAGES.has(key):
 					chk("%s ends with Veyrath" % key, str(nd["enemyId"]) == "enemy_veyrath")
 					veyrath_nodes.append(key)
-				elif key in ["4:5", "5:5"]:
+				elif key == "5:5":
+					chk("5:5 ends with Syzareth, the last boss", role == "BOSS" and pool == ["enemy_syzareth"])
+				elif key == "4:5":
 					chk("%s ends with one A elite, holding the place of its boss" % key, role == "BOSS" and pool.size() == 1 and ranks.keys() == ["A"])
 				else:
 					chk("%s ends with a stronger A elite (Malvok or Vaelor)" % key, role == "BOSS" and pool == ["enemy_malvok", "enemy_vaelor"])

@@ -187,6 +187,7 @@ func _moves(list: Array) -> void:
 		_read.add_child(ArchiveArt.locked(goal))
 		return
 	_read.add_child(ArchiveArt.text("Gold mark: parry or dodge. Red mark: dodge only.", 26, UiKit.CYAN, false, true))
+	if JSON.stringify(ArchiveBook.unit(section, id).get("attacks", [])).contains("\"canDodge\":false"): _read.add_child(ArchiveArt.text("Hollow gold mark: parry only.", 26, UiKit.CYAN, false, true))
 	var seen: Array[String] = []
 	for v: Variant in ArchiveBook.unit(section, id).get("attacks", []) as Array:
 		var atk: Dictionary = v as Dictionary

@@ -6,6 +6,7 @@ extends RefCounted
 ##          "opener": <phase>      not rolled: used once, as the next attack after the enemy enters that phase (Malvok's Roar)
 ##          "reactTo": [skill ids] not rolled: an EXTRA attack right after the hero uses one of these skills, before the turn
 ##                                 passes (Malvok's Tail Whip after U Minh Bộ); the enemy's own turn still follows
+##          "prelude": <clip>      fills its "holdMs" (Syzareth tears himself open before Syzygy)
 ##          "holdMs"               the telegraph hold before its hits (default BattleFSM.ENEMY_TELEGRAPH_HOLD_MS)
 ## The HUD side (clips, approach, the hero kept behind) is EnemyMoveDirector.
 

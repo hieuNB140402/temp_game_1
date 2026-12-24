@@ -111,6 +111,7 @@ func test_ladder_and_hits(hero_id: String, strict: bool) -> void:
 			if str(first["rank"]) == "S" or key == "4:5" and bi == battles.size() - 1: rank_key = "BOSS"   # Vaelor holds the place of 4-5's boss
 			elif str(node["role"]) != "NORMAL": rank_key = "FINAL" if bi == battles.size() - 1 else "ELITE"
 			var aim: float = float((aims[rank_key] as Dictionary)["hits"])
+			if str(pool[0]) == "enemy_syzareth": aim = 5.2   # the last boss alone hits harder: approved on his own sims (spec 11 section 7b)
 			var mean_hits: float = 0.0
 			for pid: Variant in pool:
 				var inc: Dictionary = _incoming(dm.call("get_enemy", str(pid)), float(node["atkScale"]), hero)
@@ -120,7 +121,7 @@ func test_ladder_and_hits(hero_id: String, strict: bool) -> void:
 				var cap: float = float((targets.get("ordinaryHitPctByRank", {}) as Dictionary).get(str(first["rank"]), targets["ordinaryHitPct"]))
 				if strict and float(inc["hit"]) > cap + 0.0005: bad_cap.append("%s/%d %s mean hit %.1f%%" % [key, bi, str(pid), 100.0 * float(inc["hit"])])
 			if absf(mean_hits - aim) > (0.12 if strict else 0.3) * aim:
-				bad_hits.append("%s/%d %s: %.1f attacks to kill (aim %.0f)" % [key, bi, rank_key, mean_hits, aim])
+				bad_hits.append("%s/%d %s: %.1f attacks to kill (aim %.1f)" % [key, bi, rank_key, mean_hits, aim])
 	chk("%s: every node has hpScale, atkScale and statScale = their mean (%s)" % [hero_id, ", ".join(bad_fields)], bad_fields.is_empty())
 	chk("%s: an undefended hero falls to about 8 / 7 / 6 attacks (B / A / S), within %s (%s)" % [hero_id, "12%" if strict else "30% (a squishier A hero)", ", ".join(bad_hits)], bad_hits.is_empty())
 	chk("%s: no hit takes more than 18%% of Max HP and the mean hit stays at 8%% or less (%s)" % [hero_id, ", ".join(bad_cap)], bad_cap.is_empty())

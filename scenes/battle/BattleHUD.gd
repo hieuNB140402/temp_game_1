@@ -140,7 +140,7 @@ func _sync_enemy_header() -> void:
 		wave_lbl.text = fl.capitalize() if not fl.is_empty() else (Loc.t("Node %d/%d") % [int(em.get("node_index")) + 1, maxi(1, (em.get("nodes") as Array).size())]); wave_lbl.visible = false   # the top band's run chip says it
 	else: wave_lbl.text = Loc.t("Wave %d/%d") % [fsm.wave_index + 1, maxi(1, fsm.waves.size())]; wave_lbl.visible = true
 	enemy_actor.place_home()
-	enemy_actor.setup_unit(str(fsm.enemy_data.get("id", "enemy_gargoyle")), false, tier == "BOSS"); FxWarm.enemy(str(fsm.enemy_data.get("id", "")))
+	enemy_actor.setup_unit(str(fsm.enemy_data.get("id", "enemy_gargoyle")), false, tier == "BOSS"); FxWarm.enemy(str(fsm.enemy_data.get("id", ""))); RigHalves.attach(enemy_actor)
 	if not fsm.run_fx.first("hazard").is_empty(): TrapFx.warm(TrapFx.GROUND)
 
 func _refresh_skill_buttons(current_ap: int) -> void:

@@ -7,7 +7,7 @@ Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
   encryption, safe area). It also says which spec in `docs/ai_specs/` to read for each feature.
 - `.claude/rules/scene-files.md`: before hand-editing `.tscn`, `.tres`, `.uid`, `project.godot` or `export_presets.cfg`.
-- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.74).
+- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.75).
 - `docs/TODO.md`: what is still open, in Vietnamese.
 
 ## Working with the owner
@@ -63,7 +63,7 @@ Read before coding:
 
 | What | How |
 |---|---|
-| Tests (55 suites) | `$G --headless --path . -s tests/<suite>.gd`: `test_karma`, `fuzz_karma`, `test_economy`, `test_daily`, `test_shop`, `test_mode_pay`, `test_battle_hud`, `test_relics`, `test_bounty`, `test_trial`, `test_abyss`, `test_mechanics`, `test_treasure`, `test_bossrush`, `test_survival`, `test_cursed`, `test_audio`, `test_music`, `test_run`, `test_passives`, `test_enemy_audio`, `test_run_rules`, `test_home`, `test_hero`, `test_redesign`, `test_balance`, `test_skill_levels`, `test_skill_screen`, `test_defense_rhythm`, `test_stand_home` (`--fixed-fps 60`; split it with `STAND=<enemy id,...>`), `test_fight_space` (`--fixed-fps 60`; `SPACE=<enemy id,...>`, `HERO=<hero id>`), `test_scroll`, `test_levels`, `test_battle_read`, `test_sky`, `test_backdrop`, `test_layout` (after any UI change), and one per enemy or hero (`test_archive`, `test_archive_more` (`--fixed-fps 60`; `DRILL=<enemy id,...>` splits it), `test_aldric`, `test_althea`, `test_valeria`, `test_gargoyle`, `test_kobold`, `test_spearman`, `test_vaelor`, `test_frenzy`, `test_grave`, `test_nightfall`, `test_souleye`, `test_skullbeak`, `test_warlock`, `test_cantor`, `test_eclipsed`) |
+| Tests (56 suites) | `$G --headless --path . -s tests/<suite>.gd`: `test_karma`, `fuzz_karma`, `test_economy`, `test_daily`, `test_shop`, `test_mode_pay`, `test_battle_hud`, `test_relics`, `test_bounty`, `test_trial`, `test_abyss`, `test_mechanics`, `test_treasure`, `test_bossrush`, `test_survival`, `test_cursed`, `test_audio`, `test_music`, `test_run`, `test_passives`, `test_enemy_audio`, `test_run_rules`, `test_home`, `test_hero`, `test_redesign`, `test_balance`, `test_skill_levels`, `test_skill_screen`, `test_defense_rhythm`, `test_stand_home` (`--fixed-fps 60`; split it with `STAND=<enemy id,...>`), `test_fight_space` (`--fixed-fps 60`; `SPACE=<enemy id,...>`, `HERO=<hero id>`), `test_scroll`, `test_levels`, `test_battle_read`, `test_sky`, `test_backdrop`, `test_layout` (after any UI change), and one per enemy or hero (`test_archive`, `test_archive_more` (`--fixed-fps 60`; `DRILL=<enemy id,...>` splits it), `test_aldric`, `test_althea`, `test_valeria`, `test_gargoyle`, `test_kobold`, `test_spearman`, `test_vaelor`, `test_frenzy`, `test_grave`, `test_nightfall`, `test_souleye`, `test_skullbeak`, `test_warlock`, `test_cantor`, `test_eclipsed`, `test_syzareth`) |
 | Data | `python3 .agents/skills/content-balancing/scripts/validate_data.py` (must say "PASSED with 0 errors"); `python3 tests/test_wire_cues.py` |
 | 300-line rule | `find scenes autoload -name "*.gd" \| xargs wc -l \| sort -n \| tail` |
 | Bot | `$G --headless --fixed-fps 60 --path . -s tests/autoplay/autoplay.gd -- <seed> <game seconds>`. Read "errors", "violations", "orphan nodes". On the phone: `tools/android/autoplay.sh` |
@@ -241,6 +241,11 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
 **The Eclipse Cantor (PLAN Task 20.59, 2026-12-24):** a normal B caster, once a fellow of Althea (`art_src/enemy_cantor/`, read its `design_turns.md`), cut from the owner's two 64x64 pictures; Broken Verse, Fallen Moon, Total Eclipse. He stands upright even when stunned or dying ("không chịu khuất phục"), never kneels.
   He is one of **six** B enemies in every normal node of chapters 1 to 3 and of **seven** in the modes' NORMAL pools, and he leads chapter 4 (its first normal fights have no `enemyPool`, only him). His night is the Hollow Eclipse (Nguyệt Thực Đen), not the Black Eclipse.
 
+**Syzareth, the last boss (PLAN Tasks 20.72 and 20.75, 2026-12-24):** rank S, ends 5-5 (Morvane is only in the story) and is a Hard Bounty target after it (`modes.json` `bounty.late`); `art_src/enemy_syzareth/`, read its `design_turns.md`; `build.sh` rebuilds all of him, `fx/wire.py` holds his attacks.
+  Two states on one rig (`RigForm`): black to 50% HP, then the twin form, where gold is parry only and silver dodge only; his change is the `prelude` of Syzygy. His pictures are 256 grids: measure a new picture's real pixel before shrinking it. Every move was remade in Task 20.75.
+  The owner's taste: majestic, so legs dead still when he stands and no step back when hit; he glides, never walks; fear from stillness, then a sudden rush. Darkness that swallows light, each state in its own colours; his limbs look like the picture and never leave his body; the theme is the eclipse, not eyes; no effect cut by the edge of its square.
+  His blows are a deep, distorted void that is sucked back in; short dry knocks sounded "like two pieces of wood".
+
 **The ARCHIVE tab, THƯ KHỐ (PLAN Task 20.27, 2026-12-23):** it replaced TALENTS: eight tiles with a still poster each, like MODES (Task 20.54; `art_src/ui_modes/archive_posters.py`), all built (milestones that pay once and open story parts, `ArchiveBook`, spec 03 "The ARCHIVE"; Task 20.29: achievements and records counted by `BattleTally`, practice run by `PracticeCoach`; Task 20.30: a chronicle passage per stage, an origin per Relic, `docs/story/chronicle.md`).
   A new enemy or hero needs its row, story and portrait there, a new status its entry in the dictionary (`archive.json` `lexicon`), a new stage its chronicle passage and a new Relic its origin. Every new story follows `docs/story/canon.md`: dark, no harmed children, the voice of `docs/story/monsters.md`.
 
@@ -277,7 +282,7 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
   A sheet that no effect layer names must be written in the skill's own data (`warm` for those the code plays), or it is not loaded with the battle.
 
 **Chapters 4 and 5 (PLAN Task 20.57, 2026-12-24):** the lunar and the solar eclipse, 5 stages each (30 in all), after 3-5; each has a rule of its own (`SkyRule`, `SkyHud`, spec 06: the moon's phases, the black flames) and a stage `background`.
-  Vaelor (4-5) and Malvok (5-5) hold the place of the bosses Ysmera and Morvane, the Eclipse Cantor leads chapter 4 (and also meets the hero in chapters 1 to 3), the Eclipsed Knight chapter 5 (Task 20.58). After any of them comes in, solve the numbers again (`tools/sim/ch45_ramp.py`, spec 11 section 7b).
+  Vaelor (4-5) holds the place of the boss Ysmera, Syzareth ends 5-5, the Eclipse Cantor leads chapter 4 (and also meets the hero in chapters 1 to 3), the Eclipsed Knight chapter 5 (Task 20.58). After any of them comes in, solve the numbers again (`tools/sim/ch45_ramp.py`, spec 11 section 7b).
   A new chapter needs nothing for old saves: `SaveMigration.open_next_stage` opens the stage after the last cleared one.
 
 **The daily login (PLAN Task 20.67, 2026-12-24):** a 28-day calendar (`RetentionSystem`, `DailyLoginPopup`), gifts for total days, a pick-one gift on day 28 and five daily tasks (`DailyTasks`, the TODAY page of QUESTS; spec 02). No streaks: a missed day is never lost.
@@ -288,7 +293,7 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
 2. **Real sounds:** Diêm La Trảm (Yama's Slash) has the owner's own sound since 2026-12-22, and Valeria, Althea, Aldric and the nine enemies have theirs. The Samurai's others are code-synth placeholders,
    swapped in with `tools/audio/wire_cues.py` when the owner sends real files.
 3. **Aldric:** his unlock price, and a balance sim of his numbers (all temporary).
-4. **The other enemies,** 2 bosses among them: they wait for the owner's assets.
+4. **The other enemies,** the boss Ysmera (4-5) among them: they wait for the owner's assets.
 5. **Performance, what is left:** frame p95 21.3 ms (budget 18), hitches 2.0 a minute (0.5): the first SHOP tap, opening UPGRADE, RETRY BATTLE, changing hero.
 
 `docs/TODO.md` has the full list.

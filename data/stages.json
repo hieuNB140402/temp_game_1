@@ -2226,11 +2226,11 @@
         {
           "type": "BATTLE",
           "role": "BOSS",
-          "enemyId": "enemy_malvok",
-          "statScale": 48.83,
+          "enemyId": "enemy_syzareth",
+          "statScale": 35.71,
           "shieldLayers": 3,
-          "hpScale": 165.0,
-          "atkScale": 14.45
+          "hpScale": 85.0,
+          "atkScale": 15.0
         }
       ],
       "rewards": {

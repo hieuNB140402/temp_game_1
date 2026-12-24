@@ -18,6 +18,7 @@ var _custom: Dictionary = {}   # data/audio.json `sounds`: key -> {stream, volum
 var _sfx_pool: Array[AudioStreamPlayer] = []
 var music: MusicPlayer
 var _music_key: String = ""   # the track that should play, also while muted
+var _enemy_sfx: EnemySfx
 var _pool_idx: int = 0
 var _last_parry_idx: int = -1
 var _break_sfx_armed: bool = true
@@ -116,7 +117,8 @@ func _connect_bus() -> void:
 	bus.connect("player_action_impact", _on_player_action_impact)
 	bus.connect("battle_state_changed", _on_battle_state_changed)
 	bus.connect("home_entered", func() -> void: play_music("theme"))
-	add_child(EnemySfx.make(play_key))   # the enemy's own sounds: its rig clips, passives and stagger (data/audio.json "enemies")
+	_enemy_sfx = EnemySfx.make(play_key)
+	add_child(_enemy_sfx)   # the enemy's own sounds: its rig clips, passives and stagger (data/audio.json "enemies")
 
 
 func play_sfx(sfx_name: String, volume_db: float = 0.0) -> void:
@@ -132,6 +134,9 @@ func play_sfx(sfx_name: String, volume_db: float = 0.0) -> void:
 ## `extra_delay` (s) and `extra_db` come from a layer of the event (SfxBank.layers); the delay runs in real time, so hit-stop does not stretch it.
 func play_key(key: String, extra_delay: float = 0.0, extra_db: float = 0.0) -> void:
 	if muted or SfxBank.is_silent(key):
+		return
+	if key.begins_with("hush:"):   # "hush:<ms>": the music falls silent for that long
+		music.hush(float(key.get_slice(":", 1)) / 1000.0)
 		return
 	var sound: Dictionary = _custom.get(key, {}) as Dictionary
 	var delay: float = extra_delay + (float(sound["delay"]) if not sound.is_empty() else 0.0)
@@ -232,7 +237,7 @@ func _on_defense_resolved(result: String, _damage_taken: int) -> void:
 			play_event("perfectParry")
 	elif result == "DODGE" or result == "PERFECT_DODGE":
 		play_event("dodge")
-	elif result == "HIT":
+	elif result == "HIT" and not _enemy_sfx.silences("hurt"):   # the last boss brings the whole sound of his blows himself
 		play_event("hurt")
 
 

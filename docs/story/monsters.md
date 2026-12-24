@@ -141,3 +141,17 @@ Rồi đến một đêm có nhiều người chết hơn số nhát hái của 
 **Vụ gặt chậm**
 
 Hắn phát hiện nỗi sợ làm linh hồn sẫm hơn, đậm hơn, nên hắn không vội. Hắn giữ con mồi sống nhiều ngày liền. Hắn ngồi trên ghế của người canh giữ, đáp lại lời cầu nguyện bằng im lặng, và lắng nghe những ngôi làng quỳ xuống. Phía sau hắn, ở bờ bên kia Vết Nứt, có thứ gì đó đã bắt đầu để ý xem hắn ăn ngon đến thế nào.
+
+## Syzareth
+
+**Hai Cánh Cửa**
+
+Bầu trời nứt hai lần, vào hai đêm khác nhau. Người ta chôn người chết của đêm thứ nhất, rồi của đêm thứ hai, và tin rằng đó là hai tai họa. Chỉ có một thứ. Nó quá lớn so với một cánh cửa, nên nó đi bằng hai cửa. Nửa thứ nhất nuốt mặt trời trên đầu đội tiên phong của Aldric. Nửa thứ hai nuốt mặt trăng trên mái nhà của Althea.
+
+**Tiếng Gõ**
+
+Từ đó hai nửa nằm ở hai phía của cùng một bức tường, gõ cho nhau nghe. Linh hồn nào được thả ra cũng tìm về phía tiếng gõ, vì trong bóng tối, đó là âm thanh duy nhất nghe như có người ở nhà. Mỗi người đi qua lại làm rơi mất một viên gạch. Có người đã giết từng kẻ đang giữ họ lại. Người ấy tin rằng mình đang cứu họ.
+
+**Chỗ Khép**
+
+Cái lỗ giữa ngực nó là chỗ hai nửa khép vào nhau. Ở đó, mặt trăng nằm đè lên mặt trời và không chịu đi tiếp. Nó không giận, và không ghét ai. Nó chỉ mới thức dậy, và nó đói từ trước khi có ngày đầu tiên. Khi sợi sáng cuối cùng giữa hai vầng tắt đi, cái bóng đổ xuống. Chưa có thứ gì bị bóng ấy phủ lên mà còn ở nguyên chỗ cũ.

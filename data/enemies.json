@@ -2421,6 +2421,2252 @@
           ]
         }
       ]
+    },
+    {
+      "id": "enemy_syzareth",
+      "name": "Syzareth",
+      "title": "The Joined Eclipse",
+      "tier": "BOSS",
+      "rank": "S",
+      "baseStats": {
+        "maxHp": 816,
+        "attack": 52,
+        "defense": 24,
+        "maxBreakGauge": 200
+      },
+      "phase2ThresholdHpRatio": 0.5,
+      "attacks": [
+        {
+          "id": "atk_syzareth_hunt",
+          "name": "Hunting Shadow",
+          "intentIcon": "COMBO_2",
+          "phase": 1,
+          "maxPhase": 1,
+          "weight": 30,
+          "hits": [
+            {
+              "telegraphCueMs": 900,
+              "impactTimeMs": 1500,
+              "damageMultiplier": 0.55,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_hunt_1",
+              "approach": "none",
+              "fx": [
+                {
+                  "dim": [
+                    0.5,
+                    0.5,
+                    2.6,
+                    0.5
+                  ],
+                  "t": -1.6
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/hunt",
+                  "at": "hero_home",
+                  "t": -1.45,
+                  "px": 4.96,
+                  "until": "defence"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/drain",
+                  "at": "hero_home",
+                  "t": -0.5,
+                  "px": 4.96,
+                  "until": "defence"
+                },
+                {
+                  "shake": [
+                    4,
+                    0.12
+                  ],
+                  "t": -1.2,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    4,
+                    0.12
+                  ],
+                  "t": -0.92,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    9,
+                    0.22
+                  ],
+                  "t": -0.5,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    12,
+                    0.2
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/hunt_fall",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/hunt_fall",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "DODGE",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/hunt_cut",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "PARRY",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gash_1_back",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "behind": true,
+                  "on": "HIT"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gash_1_front",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT"
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 1900,
+              "impactTimeMs": 2650,
+              "damageMultiplier": 0.7,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_hunt_2",
+              "approach": "path",
+              "path": [
+                [
+                  -1.4,
+                  561.6
+                ],
+                [
+                  -0.52,
+                  561.6
+                ],
+                [
+                  -0.5,
+                  246
+                ],
+                [
+                  0.6,
+                  246
+                ]
+              ],
+              "fx": [
+                {
+                  "shake": [
+                    7,
+                    0.16
+                  ],
+                  "t": -0.56,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/mire_back",
+                  "at": "hero_home",
+                  "t": -0.79,
+                  "px": 4.96,
+                  "dx": 246,
+                  "behind": "enemy",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/mire_front",
+                  "at": "hero_home",
+                  "t": -0.79,
+                  "px": 4.96,
+                  "dx": 246,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    16,
+                    0.26
+                  ],
+                  "t": -0.43,
+                  "stays": true
+                },
+                {
+                  "dim": [
+                    0.85,
+                    0.05,
+                    0.04,
+                    0.3
+                  ],
+                  "t": -0.07,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/slam",
+                  "at": "base",
+                  "t": -0.1,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gouge_back",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "behind": true,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gouge_front",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    24,
+                    0.42
+                  ],
+                  "t": 0.0,
+                  "stays": true,
+                  "stop": 0.06
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gash_2_back",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "behind": true,
+                  "on": "HIT"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gash_2_front",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "atk_syzareth_through",
+          "name": "Tail Through the Dark",
+          "intentIcon": "COMBO_3",
+          "phase": 1,
+          "weight": 24,
+          "approach": "none",
+          "hits": [
+            {
+              "telegraphCueMs": 650,
+              "impactTimeMs": 1350,
+              "damageMultiplier": 0.4,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_through_1",
+              "fx": [
+                {
+                  "dim": [
+                    0.5,
+                    0.4,
+                    3.1,
+                    0.5
+                  ],
+                  "t": -1.45
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/home",
+                  "at": "base",
+                  "t": -1.36,
+                  "px": 2.48,
+                  "behind": "enemy",
+                  "until": "stagger",
+                  "stays": true,
+                  "forms": true
+                },
+                {
+                  "shake": [
+                    14,
+                    0.24
+                  ],
+                  "t": -0.9,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/under",
+                  "at": "hero_home",
+                  "t": -0.62,
+                  "px": 4.96,
+                  "behind": true,
+                  "until": "stagger",
+                  "stays": true,
+                  "forms": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/lash_1",
+                  "at": "hero_home",
+                  "t": -0.34,
+                  "px": 2.48,
+                  "until": "defence",
+                  "forms": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/lash_1_out",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 2.48,
+                  "on": "HIT",
+                  "stays": true,
+                  "forms": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/lash_1_out",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 2.48,
+                  "on": "DODGE",
+                  "stays": true,
+                  "forms": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/lash_1_off",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 2.48,
+                  "on": "PARRY",
+                  "stays": true,
+                  "forms": true
+                },
+                {
+                  "shake": [
+                    7,
+                    0.16
+                  ],
+                  "t": -0.34,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    11,
+                    0.18
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gash_t1_back",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "behind": true,
+                  "on": "HIT",
+                  "forms": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gash_t1_front",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT",
+                  "forms": true
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 1620,
+              "impactTimeMs": 1970,
+              "damageMultiplier": 0.45,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_through_2",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/lash_2",
+                  "at": "hero_home",
+                  "t": -0.34,
+                  "px": 2.48,
+                  "until": "defence",
+                  "forms": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/lash_2_out",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 2.48,
+                  "on": "HIT",
+                  "stays": true,
+                  "forms": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/lash_2_out",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 2.48,
+                  "on": "DODGE",
+                  "stays": true,
+                  "forms": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/lash_2_off",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 2.48,
+                  "on": "PARRY",
+                  "stays": true,
+                  "forms": true
+                },
+                {
+                  "shake": [
+                    7,
+                    0.16
+                  ],
+                  "t": -0.34,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    11,
+                    0.18
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gash_t2_back",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "behind": true,
+                  "on": "HIT",
+                  "forms": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gash_t2_front",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT",
+                  "forms": true
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 2350,
+              "impactTimeMs": 3050,
+              "damageMultiplier": 0.7,
+              "canParry": false,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_through_3",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/spear_back",
+                  "at": "hero_home",
+                  "t": -0.86,
+                  "px": 2.48,
+                  "behind": true,
+                  "stays": true,
+                  "forms": true,
+                  "until": "stagger"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/spear_front",
+                  "at": "hero_home",
+                  "t": -0.86,
+                  "px": 2.48,
+                  "stays": true,
+                  "forms": true,
+                  "until": "stagger"
+                },
+                {
+                  "shake": [
+                    4,
+                    0.7
+                  ],
+                  "t": -0.75,
+                  "stays": true
+                },
+                {
+                  "dim": [
+                    0.85,
+                    0.05,
+                    0.04,
+                    0.35
+                  ],
+                  "t": -0.06,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    24,
+                    0.42
+                  ],
+                  "t": 0.0,
+                  "stays": true,
+                  "stop": 0.06
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gash_t3_back",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "behind": true,
+                  "on": "HIT",
+                  "forms": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gash_t3_front",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT",
+                  "forms": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "atk_syzareth_devour",
+          "name": "Devour the Light",
+          "intentIcon": "COMBO_3",
+          "phase": 1,
+          "weight": 22,
+          "approach": "none",
+          "hits": [
+            {
+              "telegraphCueMs": 760,
+              "impactTimeMs": 1500,
+              "damageMultiplier": 0.4,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_devour_1",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/maw",
+                  "at": "base",
+                  "t": -1.0,
+                  "px": 2.48,
+                  "until": "stagger",
+                  "stays": true,
+                  "forms": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/pull",
+                  "at": "hero_home",
+                  "t": -0.95,
+                  "px": 4.96,
+                  "behind": true,
+                  "until": "stagger",
+                  "stays": true,
+                  "forms": true
+                },
+                {
+                  "shake": [
+                    12,
+                    0.2
+                  ],
+                  "t": -0.93,
+                  "stays": true
+                },
+                {
+                  "dim": [
+                    0.42,
+                    0.5,
+                    2.2,
+                    0.25
+                  ],
+                  "t": -0.9,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/tongue_1",
+                  "at": "hero_home",
+                  "t": -0.36,
+                  "px": 4.96,
+                  "until": "defence",
+                  "forms": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/tongue_1_out",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT",
+                  "stays": true,
+                  "forms": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/tongue_1_out",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "DODGE",
+                  "stays": true,
+                  "forms": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/tongue_1_off",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "PARRY",
+                  "stays": true,
+                  "forms": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/theft",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT",
+                  "stays": true,
+                  "forms": true
+                },
+                {
+                  "shake": [
+                    13,
+                    0.2
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 1740,
+              "impactTimeMs": 2080,
+              "damageMultiplier": 0.4,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_devour_2",
+              "fx": [
+                {
+                  "dim": [
+                    0.35,
+                    0.3,
+                    1.1,
+                    0.12
+                  ],
+                  "t": -0.2,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/tongue_2",
+                  "at": "hero_home",
+                  "t": -0.36,
+                  "px": 4.96,
+                  "until": "defence",
+                  "forms": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/tongue_2_out",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT",
+                  "stays": true,
+                  "forms": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/tongue_2_out",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "DODGE",
+                  "stays": true,
+                  "forms": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/tongue_2_off",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "PARRY",
+                  "stays": true,
+                  "forms": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/theft",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT",
+                  "stays": true,
+                  "forms": true
+                },
+                {
+                  "shake": [
+                    16,
+                    0.2
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 2650,
+              "impactTimeMs": 3430,
+              "damageMultiplier": 0.75,
+              "canParry": false,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_devour_3",
+              "fx": [
+                {
+                  "shake": [
+                    8,
+                    0.12
+                  ],
+                  "t": -0.8,
+                  "stays": true
+                },
+                {
+                  "dim": [
+                    0.8,
+                    0.12,
+                    1.12,
+                    0.35
+                  ],
+                  "t": -0.74,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    3,
+                    0.5
+                  ],
+                  "t": -0.56,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/roar_back",
+                  "at": "hero_home",
+                  "t": -0.1,
+                  "px": 4.96,
+                  "behind": true,
+                  "stays": true,
+                  "forms": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/roar_front",
+                  "at": "hero_home",
+                  "t": -0.1,
+                  "px": 4.96,
+                  "stays": true,
+                  "forms": true
+                },
+                {
+                  "shake": [
+                    24,
+                    0.6
+                  ],
+                  "t": -0.05,
+                  "stays": true,
+                  "stop": 0.05
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gash_d_back",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "behind": true,
+                  "on": "HIT",
+                  "forms": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gash_d_front",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT",
+                  "forms": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "atk_syzareth_closing",
+          "name": "The Closing Night",
+          "intentIcon": "COMBO_4",
+          "phase": 1,
+          "maxPhase": 1,
+          "weight": 20,
+          "approach": "none",
+          "hits": [
+            {
+              "telegraphCueMs": 760,
+              "impactTimeMs": 1450,
+              "damageMultiplier": 0.35,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_closing_1",
+              "fx": [
+                {
+                  "dim": [
+                    0.5,
+                    0.6,
+                    1.9,
+                    0.3
+                  ],
+                  "t": -1.1,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/wing_1",
+                  "at": "wing_l_root",
+                  "t": -0.84,
+                  "px": 4.96,
+                  "behind": true,
+                  "tie": true,
+                  "turn": 1,
+                  "until": "defence"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/wing_1_out",
+                  "at": "wing_l_root",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "behind": true,
+                  "tie": true,
+                  "turn": 1,
+                  "on": "HIT",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/wing_1_out",
+                  "at": "wing_l_root",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "behind": true,
+                  "tie": true,
+                  "turn": 1,
+                  "on": "DODGE",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/wing_1_off",
+                  "at": "wing_l_root",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "behind": true,
+                  "tie": true,
+                  "turn": 1,
+                  "on": "PARRY",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/stroke_1",
+                  "at": "hero_home",
+                  "t": -0.075,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    9,
+                    0.14
+                  ],
+                  "t": -0.1,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    15,
+                    0.22
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gash_n1_back",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "behind": true,
+                  "on": "HIT"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gash_n1_front",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT"
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 1680,
+              "impactTimeMs": 2050,
+              "damageMultiplier": 0.35,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_closing_2",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/wing_2",
+                  "at": "wing_l_root",
+                  "t": -0.37,
+                  "px": 4.96,
+                  "behind": true,
+                  "tie": true,
+                  "turn": 2,
+                  "until": "defence"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/wing_2_out",
+                  "at": "wing_l_root",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "behind": true,
+                  "tie": true,
+                  "turn": 2,
+                  "on": "HIT",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/wing_2_out",
+                  "at": "wing_l_root",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "behind": true,
+                  "tie": true,
+                  "turn": 2,
+                  "on": "DODGE",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/wing_2_off",
+                  "at": "wing_l_root",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "behind": true,
+                  "tie": true,
+                  "turn": 2,
+                  "on": "PARRY",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/stroke_2",
+                  "at": "hero_home",
+                  "t": -0.075,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    9,
+                    0.14
+                  ],
+                  "t": -0.1,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    15,
+                    0.22
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gash_n2_back",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "behind": true,
+                  "on": "HIT"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gash_n2_front",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT"
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 2380,
+              "impactTimeMs": 2850,
+              "damageMultiplier": 0.45,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_closing_3",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/wing_4",
+                  "at": "wing_r_root",
+                  "t": -0.54,
+                  "px": 4.96,
+                  "behind": true,
+                  "tie": true,
+                  "turn": 4,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/wing_3",
+                  "at": "wing_l_root",
+                  "t": -0.54,
+                  "px": 4.96,
+                  "behind": true,
+                  "tie": true,
+                  "turn": 3,
+                  "stays": true
+                },
+                {
+                  "dim": [
+                    1.0,
+                    0.22,
+                    2.25,
+                    0.2
+                  ],
+                  "t": 0.1,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/stroke_3",
+                  "at": "hero_home",
+                  "t": -0.075,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    24,
+                    0.4
+                  ],
+                  "t": 0.0,
+                  "stays": true,
+                  "stop": 0.04
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gash_n3_back",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "behind": true,
+                  "on": "HIT"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gash_n3_front",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT"
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 3900,
+              "impactTimeMs": 4750,
+              "damageMultiplier": 0.8,
+              "canParry": false,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_closing_4",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/eyes",
+                  "at": "hero_home",
+                  "t": -1.28,
+                  "px": 4.96,
+                  "behind": true,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    4,
+                    0.25
+                  ],
+                  "t": -0.26,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/jaws",
+                  "at": "hero_home",
+                  "t": -0.26,
+                  "px": 4.96,
+                  "until": "defence"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/bite",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/bite",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "DODGE",
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    26,
+                    0.45
+                  ],
+                  "t": 0.0,
+                  "stays": true,
+                  "stop": 0.05
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/lift",
+                  "at": "hero_home",
+                  "t": 0.62,
+                  "px": 4.96,
+                  "behind": true,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gash_n4_back",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "behind": true,
+                  "on": "HIT"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gash_n4_front",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "atk_syzareth_hands",
+          "name": "The Two Hands",
+          "intentIcon": "COMBO_5",
+          "phase": 2,
+          "weight": 26,
+          "approach": "none",
+          "hits": [
+            {
+              "telegraphCueMs": 820,
+              "impactTimeMs": 1550,
+              "damageMultiplier": 0.35,
+              "canParry": true,
+              "canDodge": false,
+              "statusEffect": null,
+              "clip": "atk_hands_1",
+              "fx": [
+                {
+                  "dim": [
+                    0.55,
+                    0.5,
+                    3.6,
+                    0.5
+                  ],
+                  "t": -1.1,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/tear_g",
+                  "at": "hero_home",
+                  "t": -1.0,
+                  "px": 4.96,
+                  "dx": 148.8,
+                  "dy": -486.08,
+                  "behind": true,
+                  "stays": true,
+                  "until": "stagger"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/tear_s",
+                  "at": "hero_home",
+                  "t": -1.0,
+                  "px": 4.96,
+                  "dx": -124.0,
+                  "dy": -486.08,
+                  "behind": true,
+                  "stays": true,
+                  "until": "stagger"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/cuff_g",
+                  "at": "cuff_l",
+                  "t": -1.02,
+                  "px": 4.96,
+                  "tie": true,
+                  "stays": true,
+                  "until": "stagger"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/cuff_s",
+                  "at": "cuff_r",
+                  "t": -1.02,
+                  "px": 4.96,
+                  "tie": true,
+                  "stays": true,
+                  "until": "stagger"
+                },
+                {
+                  "shake": [
+                    8,
+                    0.16
+                  ],
+                  "t": -1.0,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gold_1",
+                  "at": "hero_home",
+                  "t": -0.86,
+                  "px": 4.96,
+                  "slot": "gold",
+                  "turn": 1,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gold_1_out",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "slot": "gold",
+                  "turn": 1,
+                  "on": "HIT",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gold_1_out",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "slot": "gold",
+                  "turn": 1,
+                  "on": "DODGE",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gold_1_off",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "slot": "gold",
+                  "turn": 1,
+                  "on": "PARRY",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/quake_1",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "behind": true,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gash_h1_back",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "behind": true,
+                  "on": "HIT"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gash_h1_front",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT"
+                },
+                {
+                  "shake": [
+                    16,
+                    0.24
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 1790,
+              "impactTimeMs": 2150,
+              "damageMultiplier": 0.35,
+              "canParry": false,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_hands_2",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/silver_2",
+                  "at": "hero_home",
+                  "t": -0.42,
+                  "px": 4.96,
+                  "slot": "silver",
+                  "turn": 2,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    9,
+                    0.16
+                  ],
+                  "t": -0.06,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gash_h2_back",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "behind": true,
+                  "on": "HIT"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gash_h2_front",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT"
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 2330,
+              "impactTimeMs": 2620,
+              "damageMultiplier": 0.4,
+              "canParry": false,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_hands_3",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/silver_3",
+                  "at": "hero_home",
+                  "t": -0.31,
+                  "px": 4.96,
+                  "slot": "silver",
+                  "turn": 3,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    9,
+                    0.16
+                  ],
+                  "t": -0.06,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gash_h3_back",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "behind": true,
+                  "on": "HIT"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gash_h3_front",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT"
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 3000,
+              "impactTimeMs": 3450,
+              "damageMultiplier": 0.5,
+              "canParry": true,
+              "canDodge": false,
+              "statusEffect": null,
+              "clip": "atk_hands_4",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gold_4",
+                  "at": "hero_home",
+                  "t": -0.53,
+                  "px": 4.96,
+                  "slot": "gold",
+                  "turn": 4,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gold_4_out",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "slot": "gold",
+                  "turn": 4,
+                  "on": "HIT",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gold_4_out",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "slot": "gold",
+                  "turn": 4,
+                  "on": "DODGE",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gold_4_off",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "slot": "gold",
+                  "turn": 4,
+                  "on": "PARRY",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/quake_4",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "behind": true,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gash_h4_back",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "behind": true,
+                  "on": "HIT"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gash_h4_front",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT"
+                },
+                {
+                  "shake": [
+                    24,
+                    0.34
+                  ],
+                  "t": 0.0,
+                  "stays": true,
+                  "stop": 0.05
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 3860,
+              "impactTimeMs": 4350,
+              "damageMultiplier": 0.7,
+              "canParry": false,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_hands_5",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gold_5",
+                  "at": "hero_home",
+                  "t": -0.6,
+                  "px": 4.96,
+                  "slot": "gold",
+                  "turn": 5,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/silver_5",
+                  "at": "hero_home",
+                  "t": -0.6,
+                  "px": 4.96,
+                  "slot": "silver",
+                  "turn": 5,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gold_5_out",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "slot": "gold",
+                  "turn": 5,
+                  "on": "HIT",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/silver_5_out",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "slot": "silver",
+                  "turn": 5,
+                  "on": "HIT",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gold_5_out",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "slot": "gold",
+                  "turn": 5,
+                  "on": "DODGE",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/silver_5_out",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "slot": "silver",
+                  "turn": 5,
+                  "on": "DODGE",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/quake_5",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "behind": true,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    26,
+                    0.4
+                  ],
+                  "t": 0.0,
+                  "stays": true,
+                  "stop": 0.05
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gash_h5_back",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "behind": true,
+                  "on": "HIT"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gash_h5_front",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "atk_syzareth_halves",
+          "name": "Two Halves",
+          "intentIcon": "COMBO_5",
+          "phase": 2,
+          "weight": 22,
+          "approach": "none",
+          "hits": [
+            {
+              "telegraphCueMs": 1080,
+              "impactTimeMs": 1750,
+              "damageMultiplier": 0.35,
+              "canParry": false,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_halves_1",
+              "fx": [
+                {
+                  "dim": [
+                    0.55,
+                    0.5,
+                    4.0,
+                    0.5
+                  ],
+                  "t": -1.5,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    4,
+                    0.4
+                  ],
+                  "t": -1.4,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/rend",
+                  "at": "core",
+                  "t": -0.93,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    18,
+                    0.3
+                  ],
+                  "t": -0.93,
+                  "stays": true,
+                  "stop": 0.05
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/streak",
+                  "at": "hero_home",
+                  "t": -0.93,
+                  "px": 4.96,
+                  "behind": true,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/slash_u1",
+                  "at": "hero_home",
+                  "t": -0.07,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    10,
+                    0.18
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gash_u1_back",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "behind": true,
+                  "on": "HIT"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gash_u1_front",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT"
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 1960,
+              "impactTimeMs": 2300,
+              "damageMultiplier": 0.35,
+              "canParry": true,
+              "canDodge": false,
+              "statusEffect": null,
+              "clip": "atk_halves_2",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/slash_u2",
+                  "at": "hero_home",
+                  "t": -0.07,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    11,
+                    0.18
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gash_u2_back",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "behind": true,
+                  "on": "HIT"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gash_u2_front",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT"
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 2480,
+              "impactTimeMs": 2800,
+              "damageMultiplier": 0.4,
+              "canParry": false,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_halves_3",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/slash_u3",
+                  "at": "hero_home",
+                  "t": -0.07,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    12,
+                    0.18
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gash_u3_back",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "behind": true,
+                  "on": "HIT"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gash_u3_front",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT"
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 3000,
+              "impactTimeMs": 3350,
+              "damageMultiplier": 0.45,
+              "canParry": true,
+              "canDodge": false,
+              "statusEffect": null,
+              "clip": "atk_halves_4",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/slash_u4",
+                  "at": "hero_home",
+                  "t": -0.07,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    13,
+                    0.18
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gash_u4_back",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "behind": true,
+                  "on": "HIT"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gash_u4_front",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT"
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 3950,
+              "impactTimeMs": 4500,
+              "damageMultiplier": 0.75,
+              "canParry": false,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_halves_5",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/strain",
+                  "at": "hero_home",
+                  "t": -0.86,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    4,
+                    0.5
+                  ],
+                  "t": -0.6,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/shut",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/quake_5",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "behind": true,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    26,
+                    0.42
+                  ],
+                  "t": 0.0,
+                  "stays": true,
+                  "stop": 0.05
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gash_u5_back",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "behind": true,
+                  "on": "HIT"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gash_u5_front",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "atk_syzareth_syzygy",
+          "name": "Syzygy",
+          "intentIcon": "COMBO_7",
+          "phase": 2,
+          "opener": 2,
+          "prelude": "awaken",
+          "holdMs": 4820,
+          "weight": 14,
+          "approach": "none",
+          "hits": [
+            {
+              "telegraphCueMs": 1300,
+              "impactTimeMs": 1900,
+              "damageMultiplier": 0.25,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_syzygy_1",
+              "fx": [
+                {
+                  "dim": [
+                    0.45,
+                    0.8,
+                    3.6,
+                    0.3
+                  ],
+                  "t": -1.6,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    14,
+                    0.35
+                  ],
+                  "t": -0.8799999999999999,
+                  "stays": true,
+                  "stop": 0.04
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/snuff",
+                  "at": "hero_home",
+                  "t": -0.8799999999999999,
+                  "px": 4.96,
+                  "behind": true,
+                  "stays": true,
+                  "until": "stagger"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/corona",
+                  "at": "hero_home",
+                  "t": -1.89,
+                  "px": 4.96,
+                  "behind": "enemy",
+                  "stays": true,
+                  "until": "stagger"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/rim_1",
+                  "at": "hero_home",
+                  "t": -0.44,
+                  "px": 4.96,
+                  "behind": true,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    11,
+                    0.17
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gash_u4_back",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "behind": true,
+                  "on": "HIT"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gash_u4_front",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT"
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 2140,
+              "impactTimeMs": 2500,
+              "damageMultiplier": 0.25,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_syzygy_2",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/rim_2",
+                  "at": "hero_home",
+                  "t": -0.4,
+                  "px": 4.96,
+                  "behind": true,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    13,
+                    0.17
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gash_u3_back",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "behind": true,
+                  "on": "HIT"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gash_u3_front",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT"
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 2740,
+              "impactTimeMs": 3000,
+              "damageMultiplier": 0.25,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_syzygy_3",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/rim_3",
+                  "at": "hero_home",
+                  "t": -0.34,
+                  "px": 4.96,
+                  "behind": true,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    15,
+                    0.17
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gash_h1_back",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "behind": true,
+                  "on": "HIT"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gash_h1_front",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT"
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 3240,
+              "impactTimeMs": 3420,
+              "damageMultiplier": 0.25,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_syzygy_4",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/rim_4",
+                  "at": "hero_home",
+                  "t": -0.3,
+                  "px": 4.96,
+                  "behind": true,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    17,
+                    0.17
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gash_u1_back",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "behind": true,
+                  "on": "HIT"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gash_u1_front",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT"
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 3660,
+              "impactTimeMs": 3760,
+              "damageMultiplier": 0.25,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_syzygy_5",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/rim_5",
+                  "at": "hero_home",
+                  "t": -0.26,
+                  "px": 4.96,
+                  "behind": true,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    19,
+                    0.17
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gash_u2_back",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "behind": true,
+                  "on": "HIT"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gash_u2_front",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT"
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 4000,
+              "impactTimeMs": 4100,
+              "damageMultiplier": 0.35,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_syzygy_6",
+              "fx": [
+                {
+                  "dim": [
+                    1.0,
+                    0.2,
+                    2.42,
+                    0.1
+                  ],
+                  "t": 0.1,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/rim_6",
+                  "at": "hero_home",
+                  "t": -0.26,
+                  "px": 4.96,
+                  "behind": true,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    21,
+                    0.17
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gash_u5_back",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "behind": true,
+                  "on": "HIT"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/gash_u5_front",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT"
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 5400,
+              "impactTimeMs": 6300,
+              "damageMultiplier": 1.2,
+              "canParry": false,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_syzygy_7",
+              "fx": [
+                {
+                  "shake": [
+                    10,
+                    0.2
+                  ],
+                  "t": -1.2800000000000002,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/sky_eclipse",
+                  "at": "hero_home",
+                  "t": -1.1,
+                  "px": 4.96,
+                  "behind": true,
+                  "stays": true,
+                  "until": "stagger"
+                },
+                {
+                  "shake": [
+                    4,
+                    0.3
+                  ],
+                  "t": -1.0,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    5,
+                    0.4
+                  ],
+                  "t": -0.42,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/fall_back",
+                  "at": "hero_home",
+                  "t": -0.12,
+                  "px": 4.96,
+                  "behind": true,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/fall_front",
+                  "at": "hero_home",
+                  "t": -0.12,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    30,
+                    0.6
+                  ],
+                  "t": 0.0,
+                  "stays": true,
+                  "stop": 0.07
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/dawn",
+                  "at": "hero_home",
+                  "t": 0.3,
+                  "px": 2.48,
+                  "behind": true,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_syzareth/undone",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 2.48,
+                  "on": "HIT"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

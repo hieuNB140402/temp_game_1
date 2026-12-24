@@ -595,7 +595,9 @@ def validate_audio(data_dir: Path, hero_ids: Set[str], skill_ids: Set[str], erro
 
     def check_keys(value: Any, ctx: str) -> None:
         for key in value if isinstance(value, list) else [value]:
-            if key != "none" and key not in sounds and key not in builtin:
+            if str(key).startswith("hush:"):   # not a sound: the music falls silent for that many ms (AudioManager.play_key)
+                if not str(key)[5:].isdigit() or not 0 < int(str(key)[5:]) <= 5000: errors.append(f"[{ctx}] '{key}': hush:<ms>, 1 to 5000")
+            elif key != "none" and key not in sounds and key not in builtin:
                 errors.append(f"[{ctx}] unknown sound key '{key}' (declare it in `sounds` or use a built-in SFX / \"none\")")
 
     def check_value(value: Any, ctx: str) -> None:
@@ -667,6 +669,9 @@ def validate_audio(data_dir: Path, hero_ids: Set[str], skill_ids: Set[str], erro
         rig = root / "assets" / "sprites" / "units" / str(eid) / "rig" / "rig.json"
         anims = set(json.loads(rig.read_text(encoding="utf-8")).get("anims", {})) if rig.exists() else set()
         for group in enemy:
+            if group == "silences":   # the game's shared sounds this enemy does without (EnemySfx.silences)
+                if not set(enemy[group]) <= {"hurt"}: errors.append(f"[{ectx}] silences: only 'hurt' can be silenced")
+                continue
             if group not in ("clips", "events"):
                 errors.append(f"[{ectx}] unknown group '{group}' (clips, events)")
         for clip, value in enemy.get("clips", {}).items():

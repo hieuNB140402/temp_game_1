@@ -1,5 +1,7 @@
 # Hai trùm mới: mô tả cho AI vẽ (chương 4 Ysmera, chương 5 Morvane)
 
+**2026-12-24: không cần vẽ Morvane nữa** (trùm 5-5 là Syzareth, `art_src/enemy_syzareth/`). Chỉ còn Ysmera.
+
 Mỗi trùm cần **3 ảnh PNG 2048 x 2048, nền trong suốt**, đặt trong `~/Downloads/Game/ysmera/` và `~/Downloads/Game/morvane/`:
 `full.png` (dáng đứng), `parts.png` (tấm bộ phận rời), `phase2.png` (dáng giai đoạn 2). Quy cách lưới và câu sửa lỗi: xem `PROMPT.md`.
 

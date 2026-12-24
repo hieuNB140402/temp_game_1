@@ -981,3 +981,19 @@
   - One worn set of gear and Relics for all heroes: `roster.worn` (slot -> instance id) and `relics.worn` replace the maps per hero; `InventoryManager.equip_item(id)`, `get_equipped_map()`, `RelicVault.equipped()` and the rest take no hero any more. Skills, levels and points stay each hero's own.
   - Old saves (`SaveMigration._share_worn`): the selected hero's set stays; a slot he left free takes the best piece another hero wore.
   - DoD: 60 runs of all suites (without `test_stand_home` and `test_fight_space`), layout 648 states in both languages, bot. Not run on a phone.
+
+- [x] **Task 20.72: Syzareth, the Joined Eclipse, the last boss** DONE 2026-12-24
+  - Owner: a new rank S boss from two pictures, hard, with a story, two states and seven moves, some of them only in one state. Reviewed step by step (layers, rig, idle, four states, each move, sounds, story, numbers).
+  - He ends 5-5 in the place of Morvane, who stays in the story. The black form to 50% HP, then once into the gold and silver one: there the golden hand can only be parried, the silver one only dodged. Moves, multipliers and answers: `art_src/enemy_syzareth/design_turns.md`.
+  - His pictures are 256 grids (measured as 128 at first, which spoilt them); both share one cut of 34 parts, so the change happens in the fight (`RigForm`, a second set also for an enemy, loaded with the battle).
+  - Engine: `prelude` on an attack, `form` rows for groups of parts, `RigFlicker`, a Bounty `late` target; the ARCHIVE marks a blow that can only be parried with hollow gold. 39 sounds from the CC0 recordings already in the project.
+  - Numbers from sims (spec 11 section 7b); in Bounty he is a Hard target on a third of the days after 5-5 (spec 09). The passage of 5-5 in the chronicle is rewritten.
+  - DoD: `test_syzareth` (new), every suite, layout in both languages, two bots, data and language validation in a merged copy; the build from source gives the files in the game. Not played on a phone.
+
+- [x] **Task 20.75: Syzareth remade** DONE 2026-12-24
+  - Owner: "Bắt đầu sửa lại toàn bộ Syzareth": flat repeated effects, weak motion, moves not worthy of a last boss, sounds. Kept: pictures, name, two states, gold is parried and silver dodged, his numbers. Reviewed one by one.
+  - Darkness that swallows light. Idle: dead still, a living shadow round him in the colours of his state. New hurt, stagger, end (the eclipse in his chest swallows him, the moon slides off the sun, one breath of dawn) and change of state (he curls up, sinks into the void, bursts out of it).
+  - Seven new moves: Hunting Shadow, Tail Through the Dark, Devour the Light, The Closing Night, The Two Hands, Two Halves, Syzygy. Which state, multipliers and answers: `art_src/enemy_syzareth/design_turns.md`.
+  - 42 sounds from 30 more CC0 recordings; the music falls silent before his greatest blows (`hush:<ms>`), and he does without the shared knock of a hit (`silences`).
+  - Story: his third part is The Joining (it was The Eye), the passage of 5-5 follows it. Numbers measured again and kept (spec 11 section 7b).
+  - DoD: `test_syzareth`, every suite, layout in both languages, two bots, data and language validation in a merged copy; the build from source gives the files in the game. Not played on a phone.

@@ -324,6 +324,24 @@
      "text": "He learned that fear makes a soul darker and richer, so he does not hurry. He keeps them alive for days. He sits in the seat of the wardens, answers prayers with silence, and listens to the villages kneel. Behind him, on the far side of the Rift, something has begun to notice how well he eats."
     }
    ]
+  },
+  {
+   "id": "enemy_syzareth",
+   "show": 0.9,
+   "parts": [
+    {
+     "title": "Two Doors",
+     "text": "The sky broke twice, on two different nights. People buried the dead of the first, and then the dead of the second, and believed that these were two disasters. There was only one thing. It was too large for a door, so it used two. One half swallowed the sun over the vanguard of Aldric. The other half swallowed the moon over the roof of Althea."
+    },
+    {
+     "title": "The Knocking",
+     "text": "Since then the two halves have lain on either side of one wall and knocked to each other. Every soul that was set free went to that sound, because in the dark it was the only one that seemed like somebody at home. Each of them took a stone out of the wall as it passed. Somebody had been killing the ones who held them back. Somebody believed that this was a rescue."
+    },
+    {
+     "title": "The Joining",
+     "text": "The hole in its chest is where the halves closed on each other. There the moon lies on the sun and does not move on. It is not angry, and it hates nobody. It has only just woken, and it has been hungry since before the first day. When the last thread of light goes out between them, the shadow falls. Nothing that it has fallen on is still where it was."
+    }
+   ]
   }
  ],
  "feats": [
@@ -856,6 +874,16 @@
      "name": "Black flame",
      "text": "Chapter 5: burns your HP at the start of your turn. A Perfect Parry or Dodge puts every flame out.",
      "kind": "black_fire"
+    },
+    {
+     "name": "Sun hand",
+     "text": "The golden hand of Syzareth can only be parried. A dodge does not save you.",
+     "icon": "parry_up"
+    },
+    {
+     "name": "Moon hand",
+     "text": "The silver hand of Syzareth can only be dodged. A parry does not hold it.",
+     "icon": "bolt"
     }
    ]
   }
@@ -982,7 +1010,7 @@
    "stage": "5-4"
   },
   {
-   "text": "Morvane died still counting, one short. Then the Black Eclipse moved, and it could be seen that it had never been a sun with something in front of it. It was an eye, and it had been closed. There was a dawn. It lasted for one breath, and it was very beautiful. The knocking has stopped. Nobody knocks at a door that is open.",
+   "text": "Morvane was still counting, one short, when the door opened. He was the one, and the count came right at last. What stepped through held the sun in one hand and the moon in the other, and in its chest, where the two met, was the Black Eclipse. When it fell, the moon let go of the sun, and there was a dawn. It lasted for one breath, and it was very beautiful. The knocking has stopped. Nobody knocks at a door that is open.",
    "stage": "5-5"
   }
  ],

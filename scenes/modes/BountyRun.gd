@@ -60,6 +60,16 @@ static func level_name(lv: Dictionary = {}) -> String:
 static func target_node(eid: String, lv: Dictionary) -> Dictionary: return ModeScale.best_node(eid, lv)
 
 
+## The late target (data `late`, Syzareth): on some days (`chance`, by the day key) he takes the place of the target of tier `tier`, for a player who has
+## cleared stage `after`. {} when he is not on the board of `day`. `without`: the conditions that would leave one of his blows without an answer.
+static func late_target(day: String, lv: Dictionary, tier: String) -> Dictionary:
+	var l: Dictionary = cfg().get("late", {}) as Dictionary
+	if l.is_empty() or str(l["tier"]) != tier or ModeScale.stage_index(ModeScale.key_of(lv)) < ModeScale.stage_index(str(l["after"])): return {}
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash("bounty late:" + day)
+	return l if rng.randf() < float(l["chance"]) else {}
+
+
 # ------------------------------------------------------------------ Today's three bounties
 
 static func _shuffle(a: Array, rng: RandomNumberGenerator) -> void:
@@ -128,6 +138,11 @@ static func board(day: String, lv: Dictionary) -> Array[Dictionary]:
 		var eid: String = str(targets[i % targets.size()])
 		var tr: Dictionary = trait_of(traits[i % traits.size()] as Dictionary)
 		var pool: Array[Dictionary] = _pool(str(tier["id"])); _shuffle(pool, rng)
+		var late: Dictionary = late_target(day, lv, str(tier["id"]))
+		if not late.is_empty():
+			eid = str(late["enemyId"])
+			tier = tier.merged({"statScale": float(late.get("statScale", 1.0))}, true)   # late_scale
+			pool = pool.filter(func(q: Dictionary) -> bool: return not (late["without"] as Array).has(str(q["id"])))
 		var conds: Array[Dictionary] = []
 		for p: Dictionary in pool:
 			if conds.size() >= int(tier.get("conditions", 1)): break

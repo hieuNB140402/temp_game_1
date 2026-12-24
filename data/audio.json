@@ -2457,6 +2457,258 @@
       "volumeDb": -3,
       "delayMs": 0,
       "pitchVariance": 0.05
+    },
+    "syzareth_sy_wake": {
+      "file": "res://assets/audio/sfx/enemies/enemy_syzareth/sy_wake.wav",
+      "volumeDb": -7,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "syzareth_sy_hurt": {
+      "file": "res://assets/audio/sfx/enemies/enemy_syzareth/sy_hurt.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "syzareth_sy_stagger": {
+      "file": "res://assets/audio/sfx/enemies/enemy_syzareth/sy_stagger.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "syzareth_sy_rise": {
+      "file": "res://assets/audio/sfx/enemies/enemy_syzareth/sy_rise.wav",
+      "volumeDb": -2,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "syzareth_sy_death": {
+      "file": "res://assets/audio/sfx/enemies/enemy_syzareth/sy_death.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.0
+    },
+    "syzareth_sy_awaken": {
+      "file": "res://assets/audio/sfx/enemies/enemy_syzareth/sy_awaken.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.0
+    },
+    "syzareth_hunt_crawl": {
+      "file": "res://assets/audio/sfx/enemies/enemy_syzareth/hunt_crawl.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "syzareth_hunt_pounce": {
+      "file": "res://assets/audio/sfx/enemies/enemy_syzareth/hunt_pounce.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "syzareth_hunt_sink": {
+      "file": "res://assets/audio/sfx/enemies/enemy_syzareth/hunt_sink.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "syzareth_hunt_surge": {
+      "file": "res://assets/audio/sfx/enemies/enemy_syzareth/hunt_surge.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "syzareth_tail_drive": {
+      "file": "res://assets/audio/sfx/enemies/enemy_syzareth/tail_drive.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "syzareth_tail_lash": {
+      "file": "res://assets/audio/sfx/enemies/enemy_syzareth/tail_lash.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "syzareth_tail_coil": {
+      "file": "res://assets/audio/sfx/enemies/enemy_syzareth/tail_coil.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "syzareth_tail_spear": {
+      "file": "res://assets/audio/sfx/enemies/enemy_syzareth/tail_spear.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "syzareth_ribs_open": {
+      "file": "res://assets/audio/sfx/enemies/enemy_syzareth/ribs_open.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "syzareth_light_rip": {
+      "file": "res://assets/audio/sfx/enemies/enemy_syzareth/light_rip.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "syzareth_ribs_shut": {
+      "file": "res://assets/audio/sfx/enemies/enemy_syzareth/ribs_shut.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "syzareth_light_roar": {
+      "file": "res://assets/audio/sfx/enemies/enemy_syzareth/light_roar.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.0
+    },
+    "syzareth_wings_grow": {
+      "file": "res://assets/audio/sfx/enemies/enemy_syzareth/wings_grow.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "syzareth_wing_wall": {
+      "file": "res://assets/audio/sfx/enemies/enemy_syzareth/wing_wall.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "syzareth_wings_clap": {
+      "file": "res://assets/audio/sfx/enemies/enemy_syzareth/wings_clap.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "syzareth_eyes_near": {
+      "file": "res://assets/audio/sfx/enemies/enemy_syzareth/eyes_near.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.0
+    },
+    "syzareth_jaws": {
+      "file": "res://assets/audio/sfx/enemies/enemy_syzareth/jaws.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "syzareth_hands_in": {
+      "file": "res://assets/audio/sfx/enemies/enemy_syzareth/hands_in.wav",
+      "volumeDb": -2,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "syzareth_palm_gold": {
+      "file": "res://assets/audio/sfx/enemies/enemy_syzareth/palm_gold.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "syzareth_palm_gold_big": {
+      "file": "res://assets/audio/sfx/enemies/enemy_syzareth/palm_gold_big.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "syzareth_rake_silver": {
+      "file": "res://assets/audio/sfx/enemies/enemy_syzareth/rake_silver.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "syzareth_hands_clap": {
+      "file": "res://assets/audio/sfx/enemies/enemy_syzareth/hands_clap.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "syzareth_rend_self": {
+      "file": "res://assets/audio/sfx/enemies/enemy_syzareth/rend_self.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.0
+    },
+    "syzareth_half_silver": {
+      "file": "res://assets/audio/sfx/enemies/enemy_syzareth/half_silver.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "syzareth_half_gold": {
+      "file": "res://assets/audio/sfx/enemies/enemy_syzareth/half_gold.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "syzareth_halves_strain": {
+      "file": "res://assets/audio/sfx/enemies/enemy_syzareth/halves_strain.wav",
+      "volumeDb": -2,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "syzareth_halves_shut": {
+      "file": "res://assets/audio/sfx/enemies/enemy_syzareth/halves_shut.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "syzareth_light_pull": {
+      "file": "res://assets/audio/sfx/enemies/enemy_syzareth/light_pull.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.0
+    },
+    "syzareth_dusk_a": {
+      "file": "res://assets/audio/sfx/enemies/enemy_syzareth/dusk_a.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "syzareth_dusk_b": {
+      "file": "res://assets/audio/sfx/enemies/enemy_syzareth/dusk_b.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "syzareth_dusk_c": {
+      "file": "res://assets/audio/sfx/enemies/enemy_syzareth/dusk_c.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "syzareth_dusk_d": {
+      "file": "res://assets/audio/sfx/enemies/enemy_syzareth/dusk_d.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "syzareth_self_gone": {
+      "file": "res://assets/audio/sfx/enemies/enemy_syzareth/self_gone.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.0
+    },
+    "syzareth_erase": {
+      "file": "res://assets/audio/sfx/enemies/enemy_syzareth/erase.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.0
+    },
+    "syzareth_dark_breaks": {
+      "file": "res://assets/audio/sfx/enemies/enemy_syzareth/dark_breaks.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.0
+    },
+    "syzareth_eclipse_join": {
+      "file": "res://assets/audio/sfx/enemies/enemy_syzareth/eclipse_join.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.0
     }
   },
   "defaults": {
@@ -6247,6 +6499,397 @@
           ]
         }
       }
+    },
+    "enemy_syzareth": {
+      "clips": {
+        "atk_hunt_1": {
+          "layers": [
+            {
+              "key": "syzareth_sy_wake",
+              "delayMs": 20
+            },
+            {
+              "key": "syzareth_hunt_crawl",
+              "delayMs": 360
+            },
+            {
+              "key": "syzareth_hunt_pounce",
+              "delayMs": 1250
+            }
+          ]
+        },
+        "atk_through_1": {
+          "layers": [
+            {
+              "key": "syzareth_sy_wake",
+              "delayMs": 20
+            },
+            {
+              "key": "syzareth_tail_drive",
+              "delayMs": 550
+            },
+            {
+              "key": "syzareth_tail_lash",
+              "delayMs": 1210
+            }
+          ]
+        },
+        "atk_closing_1": {
+          "layers": [
+            {
+              "key": "syzareth_sy_wake",
+              "delayMs": 20
+            },
+            {
+              "key": "syzareth_wings_grow",
+              "delayMs": 550
+            },
+            {
+              "key": "syzareth_wing_wall",
+              "delayMs": 1250
+            }
+          ]
+        },
+        "atk_hands_1": {
+          "layers": [
+            {
+              "key": "syzareth_sy_wake",
+              "delayMs": 20
+            },
+            {
+              "key": "syzareth_hands_in",
+              "delayMs": 450
+            },
+            {
+              "key": "syzareth_palm_gold",
+              "delayMs": 1250
+            }
+          ]
+        },
+        "hurt": {
+          "layers": [
+            {
+              "key": "syzareth_sy_hurt",
+              "delayMs": 0
+            }
+          ]
+        },
+        "hurt_stunned": {
+          "layers": [
+            {
+              "key": "syzareth_sy_hurt",
+              "delayMs": 0
+            }
+          ]
+        },
+        "stagger": {
+          "layers": [
+            {
+              "key": "syzareth_sy_stagger",
+              "delayMs": 10
+            }
+          ]
+        },
+        "recover": {
+          "layers": [
+            {
+              "key": "syzareth_sy_rise",
+              "delayMs": 20
+            }
+          ]
+        },
+        "defeated": {
+          "layers": [
+            {
+              "key": "syzareth_sy_death",
+              "delayMs": 10
+            },
+            {
+              "key": "hush:1500",
+              "delayMs": 1500
+            }
+          ]
+        },
+        "awaken": {
+          "layers": [
+            {
+              "key": "syzareth_sy_awaken",
+              "delayMs": 0
+            },
+            {
+              "key": "hush:1200",
+              "delayMs": 1500
+            }
+          ]
+        },
+        "atk_hunt_2": {
+          "layers": [
+            {
+              "key": "syzareth_hunt_sink",
+              "delayMs": 240
+            },
+            {
+              "key": "syzareth_hunt_surge",
+              "delayMs": 460
+            }
+          ]
+        },
+        "atk_through_2": {
+          "layers": [
+            {
+              "key": "syzareth_tail_lash",
+              "delayMs": 80
+            }
+          ]
+        },
+        "atk_through_3": {
+          "layers": [
+            {
+              "key": "syzareth_tail_coil",
+              "delayMs": 20
+            },
+            {
+              "key": "syzareth_tail_spear",
+              "delayMs": 680
+            }
+          ]
+        },
+        "atk_devour_1": {
+          "layers": [
+            {
+              "key": "syzareth_ribs_open",
+              "delayMs": 300
+            },
+            {
+              "key": "syzareth_light_rip",
+              "delayMs": 1160
+            }
+          ]
+        },
+        "atk_devour_2": {
+          "layers": [
+            {
+              "key": "syzareth_light_rip",
+              "delayMs": 20
+            }
+          ]
+        },
+        "atk_devour_3": {
+          "layers": [
+            {
+              "key": "hush:850",
+              "delayMs": 200
+            },
+            {
+              "key": "syzareth_ribs_shut",
+              "delayMs": 210
+            },
+            {
+              "key": "syzareth_light_roar",
+              "delayMs": 990
+            }
+          ]
+        },
+        "atk_closing_2": {
+          "layers": [
+            {
+              "key": "syzareth_wing_wall",
+              "delayMs": 180
+            }
+          ]
+        },
+        "atk_closing_3": {
+          "layers": [
+            {
+              "key": "syzareth_wings_clap",
+              "delayMs": 300
+            }
+          ]
+        },
+        "atk_closing_4": {
+          "layers": [
+            {
+              "key": "syzareth_eyes_near",
+              "delayMs": 0
+            },
+            {
+              "key": "hush:1280",
+              "delayMs": 0
+            },
+            {
+              "key": "syzareth_jaws",
+              "delayMs": 1020
+            }
+          ]
+        },
+        "atk_hands_4": {
+          "layers": [
+            {
+              "key": "syzareth_palm_gold_big",
+              "delayMs": 190
+            }
+          ]
+        },
+        "atk_hands_2": {
+          "layers": [
+            {
+              "key": "syzareth_rake_silver",
+              "delayMs": 160
+            }
+          ]
+        },
+        "atk_hands_3": {
+          "layers": [
+            {
+              "key": "syzareth_rake_silver",
+              "delayMs": 50
+            }
+          ]
+        },
+        "atk_hands_5": {
+          "layers": [
+            {
+              "key": "syzareth_hands_clap",
+              "delayMs": 240
+            }
+          ]
+        },
+        "atk_halves_1": {
+          "layers": [
+            {
+              "key": "syzareth_rend_self",
+              "delayMs": 80
+            },
+            {
+              "key": "syzareth_half_silver",
+              "delayMs": 1570
+            }
+          ]
+        },
+        "atk_halves_3": {
+          "layers": [
+            {
+              "key": "syzareth_half_silver",
+              "delayMs": 100
+            }
+          ]
+        },
+        "atk_halves_2": {
+          "layers": [
+            {
+              "key": "syzareth_half_gold",
+              "delayMs": 140
+            }
+          ]
+        },
+        "atk_halves_4": {
+          "layers": [
+            {
+              "key": "syzareth_half_gold",
+              "delayMs": 120
+            }
+          ]
+        },
+        "atk_halves_5": {
+          "layers": [
+            {
+              "key": "syzareth_halves_strain",
+              "delayMs": 0
+            },
+            {
+              "key": "hush:620",
+              "delayMs": 100
+            },
+            {
+              "key": "syzareth_halves_shut",
+              "delayMs": 660
+            }
+          ]
+        },
+        "atk_syzygy_1": {
+          "layers": [
+            {
+              "key": "syzareth_light_pull",
+              "delayMs": 300
+            },
+            {
+              "key": "hush:900",
+              "delayMs": 300
+            },
+            {
+              "key": "syzareth_dusk_a",
+              "delayMs": 1660
+            }
+          ]
+        },
+        "atk_syzygy_2": {
+          "layers": [
+            {
+              "key": "syzareth_dusk_a",
+              "delayMs": 180
+            }
+          ]
+        },
+        "atk_syzygy_3": {
+          "layers": [
+            {
+              "key": "syzareth_dusk_b",
+              "delayMs": 140
+            }
+          ]
+        },
+        "atk_syzygy_4": {
+          "layers": [
+            {
+              "key": "syzareth_dusk_b",
+              "delayMs": 80
+            }
+          ]
+        },
+        "atk_syzygy_5": {
+          "layers": [
+            {
+              "key": "syzareth_dusk_c",
+              "delayMs": 60
+            }
+          ]
+        },
+        "atk_syzygy_6": {
+          "layers": [
+            {
+              "key": "syzareth_dusk_d",
+              "delayMs": 10
+            }
+          ]
+        },
+        "atk_syzygy_7": {
+          "layers": [
+            {
+              "key": "syzareth_self_gone",
+              "delayMs": 40
+            },
+            {
+              "key": "hush:2450",
+              "delayMs": 100
+            },
+            {
+              "key": "syzareth_eclipse_join",
+              "delayMs": 700
+            },
+            {
+              "key": "syzareth_erase",
+              "delayMs": 1770
+            },
+            {
+              "key": "syzareth_dark_breaks",
+              "delayMs": 2280
+            }
+          ]
+        }
+      },
+      "silences": [
+        "hurt"
+      ]
     }
   }
 }

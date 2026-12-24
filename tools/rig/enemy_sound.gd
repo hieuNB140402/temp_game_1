@@ -56,12 +56,15 @@ func _attack(id: String, plan: PackedStringArray) -> void:
 
 
 func _run() -> void:
-	root.get_node("AudioManager").call("set_music_volume", 0.0)
+	if not OS.has_environment("MUSIC"): root.get_node("AudioManager").call("set_music_volume", 0.0)   # MUSIC=1: with the battle track
 	for pick: String in OS.get_environment("PICK").split(","):
 		await _fight(OS.get_environment("ENEMY"))
 		var basic: String = str(fsm.hero_data.get("basicAttackId", ""))
 		var p: PackedStringArray = pick.split(":")
 		if p[0] != "death": fsm.enemy_max_hp = 9000; fsm.enemy_hp = 9000
+		if OS.has_environment("FORM"):   # filmed in its second form (Syzareth: twin)
+			for x: Node in root.find_children("*", "RigView", true, false):
+				if (x as RigView).view.global_position.x > 270.0: RigForm.wear((x as RigView).rig, OS.get_environment("FORM"))
 		var a: int = Engine.get_process_frames()
 		match p[0]:
 			"hurt":
@@ -75,6 +78,12 @@ func _run() -> void:
 				await _wait(20)
 				fsm.submit_player_action(basic)
 				await _wait(170)
+			"phase":   # the blow that takes it into its second phase, then the opener it answers with
+				fsm.enemy_hp = int(fsm.enemy_max_hp * 0.5) + 1
+				fsm.submit_player_action(basic)
+				await _until(BattleFSM.State.ENEMY_TELEGRAPH, 400)
+				await _until(BattleFSM.State.PLAYER_DECISION, 1200)
+				await _wait(15)
 			"death":
 				fsm.enemy_hp = 1
 				fsm.submit_player_action(basic)

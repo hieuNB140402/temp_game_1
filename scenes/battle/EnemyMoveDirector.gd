@@ -56,6 +56,7 @@ func begin() -> bool:
 	var hits: Array = atk.get("hits", [])
 	_hits = hits
 	hud.enemy_actor.remove_meta(&"regain")
+	if atk.has("prelude") and rv.rig.has_anim(str(atk["prelude"])): hud.enemy_actor.play_clip(str(atk["prelude"]), spd)   # fills the attack's holdMs (Syzareth tears himself open)
 	var any: bool = false
 	for i: int in range(hits.size()):
 		var hit: Dictionary = hits[i] as Dictionary
@@ -151,7 +152,7 @@ func _fx(serial: int, idx: int, d: Dictionary) -> void:
 	if bool(d.get("loop", false)):
 		opts["loop"] = true
 		opts["life"] = float(d.get("life", 0.5))
-	var spr: AnimatedSprite2D = FxFlip.play(hud.enemy_actor.get_parent(), str(d["id"]), pos, opts)
+	var spr: AnimatedSprite2D = RigForm.throw(hud.enemy_actor, d, pos, opts)
 	if d.has("until") and spr != null: _cut.append([idx if str(d["until"]) == "defence" else 98, spr])   # "stagger": only a Break takes it away (the gate)
 
 

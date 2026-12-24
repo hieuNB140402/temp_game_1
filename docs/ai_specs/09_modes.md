@@ -265,6 +265,9 @@ the boss. A trap node costs a strong player 0-1% HP, an average one 2-8%, a weak
   shuffled so none comes twice in a day. Each bounty takes one trait (`traits[]`, shuffled): the Swift (Hastened Dead), the
   Wrathful (Wrath of the Deep), the Unyielding (Iron Hide), of Echoes (Void Whispers), the Cinderborn (Burning Floor), each a
   Curse's rule, or the Warded (`shieldBonus` 2 more shield layers). The trait gives the target an epithet and a `tint`.
+- **The late target** (`late`, approved 2026-12-24): Syzareth takes the Hard target's place on about a third of the days (`chance`, drawn from the day key), for a player who has cleared 5-5 (`after`). He has 75% of his 5-5 strength (`statScale`)
+  and never gets Dodge Only, Parry Only, Swift Hunt or Untouched (`without`: some of his blows have one answer, and the fight is long). The other targets and the rewards do not change. `tools/sim/bounty_late_sim.gd`, geared, 80 days: at sigma 130
+  Aldric wins 58% and claims 36%, the Samurai 69 / 39% (the usual Hard: 70 / 23% and 77 / 30%); at sigma 90 100% and 54 to 58%.
 - **Conditions** (`conditions[]`, each with `tiers` it may appear in and optional `excludes`): Swift Hunt (win within N of your
   turns), Untouched (take at most N hits), Flawless Form (N Perfect parries or dodges before the kill), Headsman (the killing blow
   must be EXECUTE; Medium and Hard), and the Trial's sealed rules (No Skills, Dodge Only, Parry Only on Medium and Hard; Glass

@@ -16,6 +16,8 @@ var _tweens: Array[Tween] = [null, null]
 var _live: int = 0
 var _duck_db: Array[float] = [0.0, 0.0]   # per deck: a track left while lowered does not swell as it fades out
 var _duck_tween: Tween
+var _hush: float = 1.0   # the last boss swallows the music before his greatest blows
+var _hush_tween: Tween
 var _left_at: Dictionary = {}   # key -> seconds: a track with `resume` goes on from where it was left
 
 
@@ -92,6 +94,20 @@ func _set_duck(value: float, i: int) -> void:
 	_apply()
 
 
+## The music is drawn away for `sec` seconds and comes back slowly.
+func hush(sec: float) -> void:
+	if _hush_tween != null: _hush_tween.kill()
+	_hush_tween = _tween()
+	_hush_tween.tween_method(_set_hush, _hush, 0.0, 0.18)
+	_hush_tween.tween_interval(maxf(sec - 0.18, 0.0))
+	_hush_tween.tween_method(_set_hush, 0.0, 1.0, 0.9)
+
+
+func _set_hush(value: float) -> void:
+	_hush = value
+	_apply()
+
+
 func set_volume(value: float) -> void:
 	volume = value
 	_apply()
@@ -148,5 +164,5 @@ func _set_fade(value: float, i: int) -> void:
 
 func _apply() -> void:
 	for i: int in range(_decks.size()):
-		var level: float = sin(_fade[i] * PI * 0.5) * volume   # equal power: the two tracks together never dip
+		var level: float = sin(_fade[i] * PI * 0.5) * volume * _hush   # equal power: the two tracks together never dip
 		_decks[i].volume_db = SILENT_DB if level <= 0.001 else _track_db[i] + _duck_db[i] + linear_to_db(level)

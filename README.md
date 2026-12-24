@@ -46,6 +46,6 @@ Preset **Android** dùng Gradle (để sau này gắn plugin AdMob / Billing). T
 
 - Althea Cineris's sounds are mixed from recordings on [Freesound](https://freesound.org) released under CC0 1.0 (list: `art_src/hero_althea/sound/README.md`).
 - Aldric Veyr's sounds are mixed from recordings on [Freesound](https://freesound.org) released under CC0 1.0 (list: `art_src/hero_aldric/sound/README.md`).
-- The enemies' sounds are mixed from recordings on [Freesound](https://freesound.org) released under CC0 1.0 (list: `art_src/enemy_sounds/README.md`).
+- The enemies' sounds are mixed from recordings on [Freesound](https://freesound.org) released under CC0 1.0 (lists: `art_src/enemy_sounds/README.md`, and `art_src/enemy_syzareth/sound/README.md` for the boss Syzareth).
 - Fonts (SIL Open Font License 1.1, files and licences in `assets/fonts/`): [Be Vietnam Pro](https://github.com/google/fonts/tree/main/ofl/bevietnampro) (body text), [Grenze Gotisch](https://github.com/google/fonts/tree/main/ofl/grenzegotisch) (titles), [VT323](https://github.com/google/fonts/tree/main/ofl/vt323) (numbers).
 - Skill effects of the Hellfire Samurai are rendered from [pixelfx](https://github.com/patch-gg/pixelfx) by Patch (MIT; it adapts Sprite Fusion's pixel art VFX by Hugo Duprez and Hollow Crown by rehan-remade, also MIT). The exported frames and their `CREDITS.txt` are in `assets/sprites/vfx/karma/`; to render them again clone pixelfx and run `python tools/fx/render_karma_fx.py render <checkout>` (see `docs/ai_specs/04_ai_asset_and_juice.md`).

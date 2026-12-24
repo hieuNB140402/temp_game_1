@@ -44,6 +44,7 @@ func setup(json_path: String) -> bool:
 	view.offset = Vector2(float(off[0]), float(off[1])) / scale_up
 	view.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(view)
+	if rig.meta.has("shroud"): DreadShroud.attach(self)
 	return true
 
 

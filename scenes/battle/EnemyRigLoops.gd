@@ -4,13 +4,15 @@ extends Node2D
 ## (the default) the sheet loops while the param is up (Vaelor's soul wisps, the Gargoyle's stun stars); with "loop": false it plays once
 ## each time the param rises and hides when done (the Gargoyle's hit spark and death dust). `sheet` is an FxFlip effect (a full res:// folder), `at` a point of "fx_points"
 ## (the sprite follows that joint). Inside the rig's SubViewport, so a sheet pixel is one art pixel (rig.json "grid" rig px), the same
-## pixel as the body. With "level": true it stays upright however its joint is turned (the Spearman's stun ring). A child of EnemyRigFx; drawn over the parts.
+## pixel as the body. With "form" only while the rig wears that form ("": its first one; Syzareth). With "level": true it stays upright however its joint is turned (the Spearman's stun ring). A child of EnemyRigFx; drawn over the parts.
 
 var _loops: Array = []   # [param, AnimatedSprite2D, loops, was up]
 var _level: Array[AnimatedSprite2D] = []
+var _rig: CutoutRig = null
 
 
 func setup(rig: CutoutRig) -> void:
+	_rig = rig
 	var pts: Dictionary = rig.meta.get("fx_points", {}) as Dictionary
 	var cell: float = float(rig.meta.get("grid", 4))
 	for v: Variant in rig.meta.get("loops", []):
@@ -36,7 +38,7 @@ func setup(rig: CutoutRig) -> void:
 		if not looping: spr.animation_finished.connect(spr.hide)
 		joint.add_child(spr)
 		if bool(d.get("level", false)): _level.append(spr)
-		_loops.append([str(d.get("param", "")), spr, looping, false])
+		_loops.append([str(d.get("param", "")), spr, looping, false, str(d["form"]) if d.has("form") else "*"])
 
 
 func apply(p: Dictionary) -> void:
@@ -44,7 +46,7 @@ func apply(p: Dictionary) -> void:
 		if spr.visible: spr.global_rotation = 0.0
 	for l: Array in _loops:
 		var spr: AnimatedSprite2D = l[1] as AnimatedSprite2D
-		var on: bool = float(p.get(str(l[0]), 0.0)) > 0.5
+		var on: bool = float(p.get(str(l[0]), 0.0)) > 0.5 and (str(l[4]) == "*" or RigForm.worn(_rig) == str(l[4]))
 		if not bool(l[2]):   # once on each rise
 			if on and not bool(l[3]):
 				spr.visible = true

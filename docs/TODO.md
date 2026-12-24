@@ -3,6 +3,9 @@
 Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đến 15.7, 16.1, 16.2 đang làm). Việc phát hành chi tiết nằm ở
 `docs/release_checklist_android.md`. Ở đây chỉ gom những việc còn dở, theo thứ tự nên làm.
 
+**Trùm cuối Syzareth (Task 20.72, làm lại toàn bộ ở 20.75, 2026-12-24): đã duyệt, đã vào game.** Việc còn lại:
+- [ ] Trên Pixel 3: đánh thử 5-5, xem lúc biến hình, nghe 42 âm mới (nhạc tắt hẳn trước đòn lớn), đo khung hình ở Syzygy (chiêu nặng nhất).
+
 **Tinh chỉnh màn trận (Task 20.61, 20.62, 2026-12-24): đã duyệt, đã vào game.** Việc còn lại:
 - [ ] Trên Pixel 3: cảm nhận nhịp nghỉ 0,25 giây, xem thanh PERFECT, ảnh chiêu và thanh tên chiêu của địch.
 
@@ -10,7 +13,7 @@ Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đ�
 - [ ] Trên Pixel 3: nghe 20 âm mới, xem Nguyệt Thực Toàn Phần (nền tối, trăng lớn), đo khung hình.
 
 **Chương 4 Nguyệt Thực và chương 5 Nhật Thực (Task 20.57, 2026-12-24): đã duyệt, đã vào game.** Việc còn lại:
-- [ ] Bạn vẽ hai trùm Ysmera và Morvane (mô tả ở `art_src/asset_prompt/BOSS_CH45_PROMPT.md`), rồi mình gắn rig, làm chiêu và cân lại số. Hiện Vaelor và Malvok giữ chỗ.
+- [ ] Bạn vẽ trùm Ysmera của 4-5 (mô tả ở `art_src/asset_prompt/BOSS_CH45_PROMPT.md`), rồi mình gắn rig, làm chiêu và cân lại số. Hiện Vaelor giữ chỗ. Morvane không cần vẽ nữa: 5-5 là Syzareth.
 - [x] Nền chương 2 đến 5 từ ảnh của bạn (Task 20.63, 2026-12-24): đã vào game, cả các chế độ. Còn xem trên Pixel 3.
 - [ ] Trên Pixel 3: đánh thử một ải của mỗi chương và đo FPS.
 

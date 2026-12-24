@@ -1,0 +1,677 @@
+{
+ "silences": [
+  "hurt"
+ ],
+ "hush": {
+  "awaken": [
+   [
+    1500,
+    1200
+   ]
+  ],
+  "atk_devour_3": [
+   [
+    200,
+    850
+   ]
+  ],
+  "atk_closing_4": [
+   [
+    0,
+    1280
+   ]
+  ],
+  "atk_halves_5": [
+   [
+    100,
+    620
+   ]
+  ],
+  "atk_syzygy_1": [
+   [
+    300,
+    900
+   ]
+  ],
+  "atk_syzygy_7": [
+   [
+    100,
+    2450
+   ]
+  ],
+  "defeated": [
+   [
+    1500,
+    1500
+   ]
+  ]
+ },
+ "_doc": "Sound cues of Syzareth, Kẻ Khép Hai Vầng (the Joined Eclipse): one file per id. tools/audio/synth_syzareth.py mixes them from recordings, tools/audio/wire_enemy_cues.py wire <folder> --manifest tools/audio/syzareth_cues.json wires data/audio.json \"enemies\". clips: rig clip -> ms from the clip's start. priority 1 = core, 2 = optional.",
+ "enemy": "enemy_syzareth",
+ "cues": [
+  {
+   "id": "sy_wake",
+   "clips": {
+    "atk_hunt_1": [
+     20
+    ],
+    "atk_through_1": [
+     20
+    ],
+    "atk_closing_1": [
+     20
+    ],
+    "atk_hands_1": [
+     20
+    ]
+   },
+   "priority": 2,
+   "moment": "Hắn cử động: không khí bị hút vào",
+   "length": "0.8 s",
+   "feel": "hút vào, thì thầm",
+   "volumeDb": -7,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "sy_hurt",
+   "clips": {
+    "hurt": [
+     0
+    ],
+    "hurt_stunned": [
+     0
+    ]
+   },
+   "priority": 1,
+   "moment": "Trúng đòn: hai họng cùng gằn, đêm bật khỏi lưng",
+   "length": "0.55 s",
+   "feel": "hai họng, rách",
+   "volumeDb": -3,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "sy_stagger",
+   "clips": {
+    "stagger": [
+     10
+    ]
+   },
+   "priority": 1,
+   "moment": "Choáng: ánh sáng xổng khỏi ngực, vồ lấy, sụp gối (0,59 s)",
+   "length": "1.5 s",
+   "feel": "gầm hụt, nặng",
+   "volumeDb": -1,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "sy_rise",
+   "clips": {
+    "recover": [
+     20
+    ]
+   },
+   "priority": 2,
+   "moment": "Hết choáng: hút về, đập cánh đứng dậy (0,4 s)",
+   "length": "1.1 s",
+   "feel": "hút, cánh, gầm",
+   "volumeDb": -2,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "sy_death",
+   "clips": {
+    "defeated": [
+     10
+    ]
+   },
+   "priority": 1,
+   "moment": "Gục: chống lại vầng hợp thực trong ngực (0,96 s), bị nuốt (2,08 s), mặt trăng rời mặt trời (2,22 s), bình minh",
+   "length": "4.1 s",
+   "feel": "gầm, hút ngược, một hơi thở",
+   "volumeDb": 0,
+   "pitchVariance": 0.0
+  },
+  {
+   "id": "sy_awaken",
+   "clips": {
+    "awaken": [
+     0
+    ]
+   },
+   "priority": 1,
+   "moment": "Biến hình: không gian rách (0,42 s), khép lại (1,84 s), nứt (2,1 s), nổ (2,7 s), dậm chân (3,45 s)",
+   "length": "4.7 s",
+   "feel": "hút, lặng, nổ, gầm đôi",
+   "volumeDb": 0,
+   "pitchVariance": 0.0
+  },
+  {
+   "id": "hunt_crawl",
+   "clips": {
+    "atk_hunt_1": [
+     360
+    ]
+   },
+   "priority": 2,
+   "moment": "Bóng Săn: bóng rời chân hắn, kéo lê hai nhịp (0,2 và 0,48 s)",
+   "length": "0.95 s",
+   "feel": "ướt, cào đá, thở",
+   "volumeDb": -4,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "hunt_pounce",
+   "clips": {
+    "atk_hunt_1": [
+     1250
+    ]
+   },
+   "priority": 1,
+   "moment": "Bóng dựng dậy, hút sáng rồi vồ, trúng ở 500 ms",
+   "length": "1.3 s",
+   "feel": "hút, xé",
+   "volumeDb": 0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "hunt_sink",
+   "clips": {
+    "atk_hunt_2": [
+     240
+    ]
+   },
+   "priority": 2,
+   "moment": "Hắn chìm xuống sàn",
+   "length": "0.4 s",
+   "feel": "bị nuốt",
+   "volumeDb": -4,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "hunt_surge",
+   "clips": {
+    "atk_hunt_2": [
+     460
+    ]
+   },
+   "priority": 1,
+   "moment": "Vọt lên từ vũng bóng rồi bổ hai vuốt, trúng ở 440 ms",
+   "length": "1.7 s",
+   "feel": "trào lên, bổ, sàn vỡ",
+   "volumeDb": 0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "tail_drive",
+   "clips": {
+    "atk_through_1": [
+     550
+    ]
+   },
+   "priority": 1,
+   "moment": "Cắm đuôi xuống bóng mình ở 100 ms, luồn dưới sàn",
+   "length": "1.0 s",
+   "feel": "đâm đá, rung ngầm",
+   "volumeDb": -1,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "tail_lash",
+   "clips": {
+    "atk_through_1": [
+     1210
+    ],
+    "atk_through_2": [
+     80
+    ]
+   },
+   "priority": 1,
+   "moment": "Đuôi trồi lên từ bóng hero rồi quất, trúng ở 340 ms",
+   "length": "1.0 s",
+   "feel": "đá bật, roi",
+   "volumeDb": 0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "tail_coil",
+   "clips": {
+    "atk_through_3": [
+     20
+    ]
+   },
+   "priority": 2,
+   "moment": "Đuôi quấn quanh chân",
+   "length": "0.7 s",
+   "feel": "da siết, đá nghiến",
+   "volumeDb": -3,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "tail_spear",
+   "clips": {
+    "atk_through_3": [
+     680
+    ]
+   },
+   "priority": 1,
+   "moment": "Đâm vọt lên, trúng ở 100 ms",
+   "length": "1.6 s",
+   "feel": "xuyên đá, gầm",
+   "volumeDb": 0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "ribs_open",
+   "clips": {
+    "atk_devour_1": [
+     300
+    ]
+   },
+   "priority": 1,
+   "moment": "Tự xé lồng ngực, bung ra ở 360 ms",
+   "length": "1.2 s",
+   "feel": "xương gãy, xé",
+   "volumeDb": -1,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "light_rip",
+   "clips": {
+    "atk_devour_1": [
+     1160
+    ],
+    "atk_devour_2": [
+     20
+    ]
+   },
+   "priority": 1,
+   "moment": "Xúc tu ngoạm rồi giật ánh sáng, trúng ở 340 ms",
+   "length": "1.0 s",
+   "feel": "hút giật, xé ngược",
+   "volumeDb": 0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "ribs_shut",
+   "clips": {
+    "atk_devour_3": [
+     210
+    ]
+   },
+   "priority": 1,
+   "moment": "Lồng ngực khép (40 ms), nén lại",
+   "length": "0.72 s",
+   "feel": "sập, nén, im",
+   "volumeDb": -1,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "light_roar",
+   "clips": {
+    "atk_devour_3": [
+     990
+    ]
+   },
+   "priority": 1,
+   "moment": "Gầm trả tất cả, trúng ở 60 ms",
+   "length": "2.2 s",
+   "feel": "hai họng mở hết cỡ",
+   "volumeDb": 0,
+   "pitchVariance": 0.0
+  },
+  {
+   "id": "wings_grow",
+   "clips": {
+    "atk_closing_1": [
+     550
+    ]
+   },
+   "priority": 2,
+   "moment": "Cánh lớn thành tường",
+   "length": "0.75 s",
+   "feel": "da căng, xương kéo",
+   "volumeDb": -3,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "wing_wall",
+   "clips": {
+    "atk_closing_1": [
+     1250
+    ],
+    "atk_closing_2": [
+     180
+    ]
+   },
+   "priority": 1,
+   "moment": "Tường cánh đập, trúng ở 200 ms",
+   "length": "1.0 s",
+   "feel": "da nặng, gió, đá",
+   "volumeDb": 0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "wings_clap",
+   "clips": {
+    "atk_closing_3": [
+     300
+    ]
+   },
+   "priority": 1,
+   "moment": "Hai cánh ập lại ở 240 ms rồi tắt hẳn",
+   "length": "1.2 s",
+   "feel": "ập, tắt",
+   "volumeDb": 0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "eyes_near",
+   "clips": {
+    "atk_closing_4": [
+     0
+    ]
+   },
+   "priority": 1,
+   "moment": "Trong tối: ba lần gần hơn",
+   "length": "1.0 s",
+   "feel": "thở, thì thầm sát tai",
+   "volumeDb": -3,
+   "pitchVariance": 0.0
+  },
+  {
+   "id": "jaws",
+   "clips": {
+    "atk_closing_4": [
+     1020
+    ]
+   },
+   "priority": 1,
+   "moment": "Sọ ngoạm xuống, trúng ở 260 ms",
+   "length": "1.8 s",
+   "feel": "gầm lao tới, xương ngoạm",
+   "volumeDb": 0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "hands_in",
+   "clips": {
+    "atk_hands_1": [
+     450
+    ]
+   },
+   "priority": 1,
+   "moment": "Thọc tay vào hai vết rách, trúng ở 100 ms",
+   "length": "1.1 s",
+   "feel": "xé không gian",
+   "volumeDb": -2,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "palm_gold",
+   "clips": {
+    "atk_hands_1": [
+     1250
+    ]
+   },
+   "priority": 1,
+   "moment": "Bàn tay vàng đè xuống, trúng ở 300 ms",
+   "length": "1.1 s",
+   "feel": "khối nặng, lửa",
+   "volumeDb": 0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "palm_gold_big",
+   "clips": {
+    "atk_hands_4": [
+     190
+    ]
+   },
+   "priority": 1,
+   "moment": "Bàn tay vàng, cú nặng, trúng ở 340 ms",
+   "length": "1.4 s",
+   "feel": "nặng hơn, sàn nứt",
+   "volumeDb": 0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "rake_silver",
+   "clips": {
+    "atk_hands_2": [
+     160
+    ],
+    "atk_hands_3": [
+     50
+    ]
+   },
+   "priority": 1,
+   "moment": "Bàn tay bạc quét ngang, trúng ở 260 ms",
+   "length": "0.95 s",
+   "feel": "gió lạnh, bốn rãnh",
+   "volumeDb": 0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "hands_clap",
+   "clips": {
+    "atk_hands_5": [
+     240
+    ]
+   },
+   "priority": 1,
+   "moment": "Hai bàn tay chụp lại, trúng ở 360 ms",
+   "length": "1.9 s",
+   "feel": "hai khối núi",
+   "volumeDb": 0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "rend_self",
+   "clips": {
+    "atk_halves_1": [
+     80
+    ]
+   },
+   "priority": 1,
+   "moment": "Hai Nửa: vết nứt chạy, xé đôi ở 740 ms",
+   "length": "1.7 s",
+   "feel": "căng, xé, hai giọng tách",
+   "volumeDb": 0,
+   "pitchVariance": 0.0
+  },
+  {
+   "id": "half_silver",
+   "clips": {
+    "atk_halves_1": [
+     1570
+    ],
+    "atk_halves_3": [
+     100
+    ]
+   },
+   "priority": 1,
+   "moment": "Nửa bạc cào, trúng ở 180 ms",
+   "length": "0.95 s",
+   "feel": "giọng lạnh, đá tách",
+   "volumeDb": 0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "half_gold",
+   "clips": {
+    "atk_halves_2": [
+     140
+    ],
+    "atk_halves_4": [
+     120
+    ]
+   },
+   "priority": 1,
+   "moment": "Nửa vàng bổ, trúng ở 180 ms",
+   "length": "0.95 s",
+   "feel": "giọng cháy, lửa xé",
+   "volumeDb": 0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "halves_strain",
+   "clips": {
+    "atk_halves_5": [
+     0
+    ]
+   },
+   "priority": 2,
+   "moment": "Sợi sáng căng giữa hai nửa",
+   "length": "0.64 s",
+   "feel": "căng dần",
+   "volumeDb": -2,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "halves_shut",
+   "clips": {
+    "atk_halves_5": [
+     660
+    ]
+   },
+   "priority": 1,
+   "moment": "Hai nửa sập lại, trúng ở 60 ms",
+   "length": "2.0 s",
+   "feel": "sập, gầm đôi",
+   "volumeDb": 0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "light_pull",
+   "clips": {
+    "atk_syzygy_1": [
+     300
+    ]
+   },
+   "priority": 1,
+   "moment": "Hợp Thực: kéo ánh sáng xuống, tắt ở 720 ms",
+   "length": "1.5 s",
+   "feel": "dâng rồi sập",
+   "volumeDb": 0,
+   "pitchVariance": 0.0
+  },
+  {
+   "id": "dusk_a",
+   "clips": {
+    "atk_syzygy_1": [
+     1660
+    ],
+    "atk_syzygy_2": [
+     180
+    ]
+   },
+   "priority": 1,
+   "moment": "Bóng khổng lồ, đòn 1 và 2, trúng ở 240 ms",
+   "length": "0.95 s",
+   "feel": "lao qua, nổ",
+   "volumeDb": 0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "dusk_b",
+   "clips": {
+    "atk_syzygy_3": [
+     140
+    ],
+    "atk_syzygy_4": [
+     80
+    ]
+   },
+   "priority": 1,
+   "moment": "Đòn 3 và 4, trúng ở 200 ms",
+   "length": "0.8 s",
+   "feel": "gấp hơn",
+   "volumeDb": 0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "dusk_c",
+   "clips": {
+    "atk_syzygy_5": [
+     60
+    ]
+   },
+   "priority": 1,
+   "moment": "Đòn 5, trúng ở 160 ms",
+   "length": "0.75 s",
+   "feel": "gắt",
+   "volumeDb": 0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "dusk_d",
+   "clips": {
+    "atk_syzygy_6": [
+     10
+    ]
+   },
+   "priority": 1,
+   "moment": "Đòn 6, trúng ở 200 ms",
+   "length": "1.1 s",
+   "feel": "nặng nhất trong sáu",
+   "volumeDb": 0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "self_gone",
+   "clips": {
+    "atk_syzygy_7": [
+     40
+    ]
+   },
+   "priority": 1,
+   "moment": "Hắn tự nuốt mình rồi im",
+   "length": "0.5 s",
+   "feel": "sụp ngược, tắt",
+   "volumeDb": -1,
+   "pitchVariance": 0.0
+  },
+  {
+   "id": "eclipse_join",
+   "clips": {
+    "atk_syzygy_7": [
+     700
+    ]
+   },
+   "priority": 1,
+   "moment": "Mặt trăng trượt qua mặt trời, trùm kín ở 700 ms",
+   "length": "1.05 s",
+   "feel": "lửa bị bóp tắt, đá miết, tim đập",
+   "volumeDb": 0,
+   "pitchVariance": 0.0
+  },
+  {
+   "id": "erase",
+   "clips": {
+    "atk_syzygy_7": [
+     1770
+    ]
+   },
+   "priority": 1,
+   "moment": "Vầng hợp thực trút bóng xuống, trúng ở 30 ms",
+   "length": "1.5 s",
+   "feel": "lớn nhất: vực sâu, trăm giọng",
+   "volumeDb": 0,
+   "pitchVariance": 0.0
+  },
+  {
+   "id": "dark_breaks",
+   "clips": {
+    "atk_syzygy_7": [
+     2280
+    ]
+   },
+   "priority": 1,
+   "moment": "Bóng tối nứt (20 ms), lan ra (240 ms), vỡ (520 ms)",
+   "length": "1.75 s",
+   "feel": "kính nặng, khô",
+   "volumeDb": -1,
+   "pitchVariance": 0.0
+  }
+ ]
+}

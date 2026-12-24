@@ -8,6 +8,7 @@ extends RefCounted
 
 static func apply(rig: CutoutRig, clip: Dictionary, t: float) -> void:
 	if rig.meta.has("swaps"): RigSwap.apply(rig, clip, t)
+	if rig.meta.has("flicker"): RigFlicker.apply(rig)
 	var zt: Dictionary = clip.get("zt", {}) as Dictionary
 	if not zt.is_empty():
 		var over: Dictionary = clip.get("z", {}) as Dictionary

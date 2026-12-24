@@ -26,8 +26,9 @@ Còn thứ ở sau Vết Nứt thì chưa ai nhìn thấy mà kể lại đượ
 
 - **Chương 4, Nguyệt Thực: Thánh Vực Tàn Nguyệt.** Các linh hồn thoát khỏi Veyrath đi lên quê cũ của Althea. Viện chủ Ysmera đã khóa cửa đêm Nguyệt Thực Đen, rút ánh sáng của các học giả cất vào lồng ngực mình và gọi đó là bảo vệ. Khi bà gục, ánh sáng bay lên, soi rõ một bàn thờ treo phía trên.
 - **Chương 5, Nhật Thực: bàn thờ trong Vết Nứt.** Nơi Dòng Tu làm nghi lễ. Morvane, người chủ lễ từng ra lệnh cho Valeria cầm kiếm, đã bước vào khi trời nứt; thứ bên kia không có miệng nên giữ lại miệng của ông. Ông tin nghi lễ thất bại vì còn thiếu một người.
-- **Kết.** Nhật Thực Đen là một con mắt đang nhắm. Hero thắng, có một buổi bình minh dài một hơi thở. Tiếng gõ ở 3-4 dừng lại, vì cánh cửa đã mở.
-- Bộ chiêu của hai trùm: `build/demo/chapters45/de_xuat_chuong_4_5.md`, mô tả vẽ: `art_src/asset_prompt/BOSS_CH45_PROMPT.md`. Trong lúc chờ, Vaelor và Malvok giữ chỗ.
+- **Syzareth, Kẻ Khép Hai Vầng, trùm cuối 5-5** (duyệt 2026-12-24, thay Morvane trong trận). Hai lần trời nứt là một sinh vật đi qua hai cửa: nửa nuốt mặt trời đêm của Aldric, nửa nuốt mặt trăng đêm của Althea. Tiếng gõ là hai nửa gọi nhau, và mỗi trùm hero hạ lại thả linh hồn về phía đó. Morvane chỉ còn trong truyện: người còn thiếu chính là ông.
+- **Kết.** Nhật Thực Đen nằm giữa ngực Syzareth, ở chỗ hai nửa khép vào nhau: mặt trăng đè lên mặt trời và không chịu đi tiếp (2026-12-24, trước đó là một con mắt). Hero thắng, mặt trăng buông mặt trời ra, có một buổi bình minh dài một hơi thở. Tiếng gõ ở 3-4 dừng lại, vì cánh cửa đã mở.
+- Bộ chiêu của hai trùm: `build/demo/chapters45/de_xuat_chuong_4_5.md`, mô tả vẽ: `art_src/asset_prompt/BOSS_CH45_PROMPT.md`. Vaelor còn giữ chỗ Ysmera ở 4-5; 5-5 là Syzareth.
 
 ## 3. Chín kẻ địch là ai
 

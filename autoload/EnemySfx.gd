@@ -40,6 +40,12 @@ func _ready() -> void:
 	bus.connect("battle_state_changed", _on_state)
 
 
+## Whether this enemy keeps one of the game's shared sounds quiet (data/audio.json "enemies".<id>.silences).
+func silences(event: String) -> bool:
+	var all: Dictionary = DataManager.get_audio_map().get("enemies", {}) as Dictionary
+	return event in ((all.get(enemy_id, {}) as Dictionary).get("silences", []) as Array)
+
+
 func _on_clip(enemy: String, clip: String, speed: float) -> void:
 	enemy_id = enemy
 	var layers: Array = SfxBank.enemy_layers(DataManager.get_audio_map(), enemy, "clips", clip)

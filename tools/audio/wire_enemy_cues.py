@@ -57,10 +57,15 @@ def rebuild(manifest, audio, root: Path) -> int:
         for group, name, ms in places(cue):
             entry[group].setdefault(name, {"layers": []})["layers"].append({"key": key, "delayMs": ms})
             count += 1
+    for clip, spans in manifest.get("hush", {}).items():   # clip -> [[ms from its start, how long], ...]: the music falls silent
+        for ms, hold in spans:
+            entry["clips"].setdefault(clip, {"layers": []})["layers"].append({"key": f"hush:{hold}", "delayMs": ms})
     for group in entry.values():
         for value in group.values():
             value["layers"].sort(key=lambda layer: layer["delayMs"])
     audio.setdefault("enemies", {})[manifest["enemy"]] = {g: v for g, v in entry.items() if v}
+    if manifest.get("silences"):      # the game's shared sounds this enemy does without
+        audio["enemies"][manifest["enemy"]]["silences"] = manifest["silences"]
     if not audio["enemies"][manifest["enemy"]]:
         del audio["enemies"][manifest["enemy"]]
     return count

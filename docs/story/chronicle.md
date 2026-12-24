@@ -136,7 +136,7 @@ Thanh kiếm Valeria đặt xuống vẫn nằm ở đây. Nó sạch bong. Quan
 
 **5-5 Nhật Thực Đen**
 
-Morvane chết khi vẫn còn đang đếm, vẫn thiếu một người. Rồi Nhật Thực Đen cử động, và người ta thấy nó chưa từng là một mặt trời bị che. Nó là một con mắt, và trước đó nó nhắm. Đã có một buổi bình minh. Nó dài đúng một hơi thở, và rất đẹp. Tiếng gõ đã dừng. Không ai gõ một cánh cửa đang mở.
+Morvane vẫn còn đang đếm, vẫn thiếu một người, thì cánh cửa mở ra. Người còn thiếu là ông, và con số cuối cùng cũng khớp. Thứ bước ra cầm mặt trời ở một tay, mặt trăng ở tay kia, và giữa ngực nó, nơi hai thứ gặp nhau, là Nhật Thực Đen. Khi nó gục xuống, mặt trăng buông mặt trời ra, và đã có một buổi bình minh. Nó dài đúng một hơi thở, và rất đẹp. Tiếng gõ đã dừng. Không ai gõ một cánh cửa đang mở.
 
 ## Mười hai Thánh vật
 
