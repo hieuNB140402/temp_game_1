@@ -892,3 +892,8 @@
   - New `EnemyMoveDirector` approach "path" (the way across written out in px from the hero; a parry rocks the bird and it finds its line again) replaces "dive".
   - Sounds: the two rakes are new, the feather is one blade instead of a flurry, everything else moved to the new beats; the voice is the approved one.
   - DoD: every suite, two bots, data validation in a copy. Not played on a phone.
+
+- [x] **Task 20.64: the volume sliders in the game's own bar** DONE 2026-12-24
+  - Owner: the Music and Effects bars of the Settings dialog were plain gold strips; then "Chỉnh lại thumb cho góc cạnh và chi tiết hơn", and stud A of three.
+  - Every `HSlider` is a `StoneBar` now, set in `UiTheme`, so the pause dialog follows. The stud is `ui/slider_thumb.png` (at rest and held), a pointed bronze plate with a cut ember, drawn by `art_src/ui_stone/make_thumb.py`.
+  - DoD: home, audio, music, battle HUD, shop, roles, scroll, layout in both languages, bot. Not seen on a phone.

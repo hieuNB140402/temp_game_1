@@ -49,16 +49,12 @@ static func build() -> Theme:
 	line.thickness = 3
 	t.set_stylebox("separator", "HSeparator", line)
 	t.set_constant("separation", "HSeparator", 18)
-	# sliders
-	var track := StyleBoxFlat.new()
-	track.bg_color = UiTokens.STONE_950
-	track.set_border_width_all(3)
-	track.border_color = UiTokens.INK
-	track.content_margin_top = 9.0
-	track.content_margin_bottom = 9.0
-	var track_fill := track.duplicate() as StyleBoxFlat
-	track_fill.bg_color = UiTokens.GOLD
-	track_fill.border_color = UiTokens.GOLD_DARK
+	# sliders: the game's progress bar with a stud to drag
+	var track: StoneBar = StoneBar.frame(3.0)
+	var track_fill: StoneBar = StoneBar.fill(UiTokens.EMBER_LIGHT, UiTokens.EMBER_MID, 3.0)
+	for face: StoneBar in [track, track_fill]:
+		face.content_margin_top = 13.0
+		face.content_margin_bottom = 13.0
 	t.set_stylebox("slider", "HSlider", track)
 	t.set_stylebox("grabber_area", "HSlider", track_fill)
 	t.set_stylebox("grabber_area_highlight", "HSlider", track_fill)
@@ -97,27 +93,12 @@ static func _button_type(t: Theme, type_name: String, role: String, outline_col:
 	t.set_constant("h_separation", type_name, 14)
 
 
-## Slider knob: a 12x12 art-pixel gold lozenge with a light rim, drawn at 3x.
-static func _knob(hot: bool) -> ImageTexture:
-	var key: String = "knob%d" % int(hot)
-	if _tex.has(key):
-		return _tex[key] as ImageTexture
-	var n: int = 12
-	var img: Image = Image.create(n, n, false, Image.FORMAT_RGBA8)
-	for y: int in range(n):
-		for x: int in range(n):
-			var d: int = absi(x * 2 - (n - 1)) + absi(y * 2 - (n - 1))
-			if d <= n:
-				var c: Color = UiTokens.INK
-				if d <= n - 3:
-					c = UiTokens.GOLD_LIGHT if (y < n / 2 - 1) else UiTokens.GOLD
-					if hot:
-						c = c.lightened(0.2)
-				img.set_pixel(x, y, c)
-	img.resize(n * 4, n * 4, Image.INTERPOLATE_NEAREST)
-	var tex: ImageTexture = ImageTexture.create_from_image(img)
-	_tex[key] = tex
-	return tex
+## The stud a slider is dragged by, at rest or held (art_src/ui_stone/make_thumb.py).
+static func _knob(hot: bool) -> AtlasTexture:
+	var part := AtlasTexture.new()
+	part.atlas = load("res://assets/sprites/ui/slider_thumb.png") as Texture2D
+	part.region = Rect2(62.0 if hot else 0.0, 0.0, 62.0, 70.0)
+	return part
 
 
 ## On / off toggle: a 22x12 art-pixel switch drawn at 4x.

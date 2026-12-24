@@ -7,7 +7,7 @@ Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
   encryption, safe area). It also says which spec in `docs/ai_specs/` to read for each feature.
 - `.claude/rules/scene-files.md`: before hand-editing `.tscn`, `.tres`, `.uid`, `project.godot` or `export_presets.cfg`.
-- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.56).
+- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.64).
 - `docs/TODO.md`: what is still open, in Vietnamese.
 
 ## Working with the owner
@@ -202,7 +202,7 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
 
 **The stone interface (PLAN Task 20.17, 2026-12-23):** every frame, button, title ribbon, gear cell and HP bar is a patch of `assets/sprites/ui/stone_kit.png` drawn by `StoneSkin` (spec 04, "The stone kit"), cut from the owner's pieces in `art_src/ui_stone/`.
   A `ChamferBox` or `PixelBox` names its patch in `skin`; the role and rank colours tint the face. A dialog's content needs a margin of 56 or more inside `panel`.
-  Every progress bar is a `StoneBar` (Task 20.32): `StoneBar.dress(bar, top, bottom, inset)`. Its frame reaches 4 to 7 px outside the control, so leave that much room around it. After `make_stone.py` always run `make_bar.py`.
+  Every progress bar is a `StoneBar` (Task 20.32): `StoneBar.dress(bar, top, bottom, inset)`. Its frame reaches 4 to 7 px outside the control, so leave that much room around it. After `make_stone.py` always run `make_bar.py`. An `HSlider` is the same bar with the stud of `make_thumb.py` (Task 20.64), by the theme.
 
 **Fight fixes (PLAN Task 20.18, 2026-12-23):** hits are judged on the clips' clock at any screen rate, one slip costs one hit (a second press while recovering costs the full 600 ms), and the enemy always walks home (spec 01).
   Anything that moves the enemy starts from and returns to `_home_pos`, never from his current `position`.
