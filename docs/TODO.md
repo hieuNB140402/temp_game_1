@@ -12,6 +12,10 @@ Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đ�
 **Cấp nhân vật (Task 20.40, 2026-12-24): đã duyệt, đã vào game.** Việc còn lại:
 - [ ] Trên điện thoại: bảng kinh nghiệm cuối màn, màn cộng điểm (nút cộng, trừ có dễ bấm không), sáu ô quà ở trang nhân vật trong Thư Khố.
 
+**Hiệu ứng của Althea (Task 20.43, 2026-12-24): đủ 15 chiêu, đã duyệt, đã vào game.** Việc còn lại:
+- [ ] Xem trên Pixel 3: hiệu ứng lớn có che địch quá không, đo FPS khi tung tuyệt kỹ, Sovereign Crescent và Eclipse Crucible.
+- [ ] Quyết định có xoá các sheet cũ của Althea không còn dùng (73 thư mục, 3 MB trong `assets/sprites/vfx/hero_althea/`).
+
 **Âm thanh của Althea (Task 20.36, 2026-12-24): đủ 15 mục, đã duyệt, đã vào game.** Việc còn lại:
 - [ ] Nghe trên loa điện thoại: tiếng gầm trầm có đủ rõ không, chuỗi đòn của tuyệt kỹ có bị dồn không.
 

@@ -7,7 +7,7 @@ Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
   encryption, safe area). It also says which spec in `docs/ai_specs/` to read for each feature.
 - `.claude/rules/scene-files.md`: before hand-editing `.tscn`, `.tres`, `.uid`, `project.godot` or `export_presets.cfg`.
-- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.40).
+- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.43).
 - `docs/TODO.md`: what is still open, in Vietnamese.
 
 ## Working with the owner
@@ -245,6 +245,10 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
 **Hero levels (PLAN Task 20.40, 2026-12-24, spec 14):** level 30 at most, a point a level for ATK / HP / DEF / crit on the STATS screen, gifts on the hero's ARCHIVE page. Experience is shown only at the end of a run:
   a new result screen must call `ExpCard.show_on(backdrop)`. Any code that builds a hero's fight stats goes through `CombatFormula.load_hero_combat_stats`, which adds the points.
   The owner wants such effects natural: light that grows and dies, fire that flows; no rings, turning rays, white flashes or shakes there.
+
+**Althea's effects (PLAN Task 20.43, 2026-12-24):** all fifteen redrawn as moon magic in `art_src/hero_althea/fx/moonlit.py` (sheets `luna_*`, one block of the header per move, with its beats); draw, then `few.py` (256 colours), then `art_src/enemy_veyrath/fx/pack.py` on a folder with only those sheets.
+  The older `sovereign.py`, `waning.py`, `wick.py` and `smooth.py` are now only its helpers. His taste: strong and large but not busy (few shards and rings), wakes that flow and thin out, real chains with weight, gold fire that dies violet (brown looks like mud), nothing over her face or body.
+  Force comes from speed gathered before the blow, a beat of darkness (`dim`) just before the last one, fire along the cut, cracked floor and thrown stones. A hit-stop halts a sheet but not the layers' timers: count it off in a sheet that runs through one. `CURSED=1` in `althea_sound.gd` films the layers that need her curse and mark.
 
 **Open, in the owner's order:**
 1. **Pixel 3:** the bot ran clean there on 2026-12-22 at 60 fps; the 30 fps setting and a Samurai fight are not measured yet.

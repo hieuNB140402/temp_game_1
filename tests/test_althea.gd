@@ -53,6 +53,14 @@ func _initialize() -> void:
 	for vid: String in ["vfx_althea_basic", "vfx_althea_s01", "vfx_althea_s02", "vfx_althea_s03", "vfx_althea_s04", "vfx_althea_s05", "vfx_althea_s06", "vfx_althea_s07", "vfx_althea_answer", "vfx_althea_s08", "vfx_althea_s09", "vfx_althea_s10", "vfx_althea_s11", "vfx_althea_s12", "vfx_althea_ult"]:
 		for l: Variant in FxLayers.layers(vid):
 			if (l as Dictionary).has("fx"): chk("%s has %s" % [vid, str((l as Dictionary)["fx"]).get_file()], FxFlip.available(str((l as Dictionary)["fx"])))
+	var open_mb: float = 0.0
+	for d: String in DirAccess.get_directories_at("res://assets/sprites/vfx/hero_althea"):
+		if not d.begins_with("luna_"): continue
+		var id: String = "res://assets/sprites/vfx/hero_althea/" + d
+		var sf: SpriteFrames = FxFlip.frames(id)
+		chk(d + " is packed (one byte a pixel: few.py, pack.py)", sf != null and FxFlip.ink(id) != null)
+		if sf != null: open_mb += (sf.get_frame_texture("default", 0) as AtlasTexture).atlas.get_size().x * (sf.get_frame_texture("default", 0) as AtlasTexture).atlas.get_size().y / 1000000.0
+	chk("all her sheets together stay small in memory (%.0f MB)" % open_mb, open_mb < 40.0)
 	var w: WardenCombat = fresh()
 	chk("the mechanic is hers", w != null)
 	var plain: int = hit("spark")

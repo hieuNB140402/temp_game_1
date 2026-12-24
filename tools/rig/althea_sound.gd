@@ -47,6 +47,17 @@ func _sound() -> void:
 		for i: int in range(75): await process_frame
 		fsm._set_player_ap(9); fsm.force_crit_override = 0
 		var a: int = Engine.get_process_frames()
+		if n == "answer":   # the standing mirror answers a parry
+			(fsm.mech.hero as WardenCombat).mirror_left = 2; (fsm.mech.hero as WardenCombat).mirror_turns = 2
+			fsm.submit_player_action("sk_althea_basic")
+			while (fsm.mech.hero as WardenCombat).mirror_left == 2:
+				if fsm.current_state == BattleFSM.State.ENEMY_HIT_RESOLVE: _defend()
+				await process_frame
+			a = Engine.get_process_frames()
+			for i: int in range(100): await process_frame
+			print("CUT answer %d %d" % [a, a + 76])
+			sc.queue_free(); await process_frame
+			continue
 		if n == "execute":
 			fsm._stunned["enemy"] = true
 			a = Engine.get_process_frames(); print("ult ", fsm.mech.try_execute(fsm))
@@ -60,6 +71,10 @@ func _sound() -> void:
 			if n in ["judgement", "sovereign"]:   # with Moonwick, for the shards that come of it
 				(fsm.mech.hero as WardenCombat).gain_moonwick(3)
 				for i: int in range(30): await process_frame
+				a = Engine.get_process_frames()
+			if OS.has_environment("CURSED"):   # the enemy already carries her curse and her mark, for the layers that ask for them
+				(fsm.mech.hero as WardenCombat).add_hexburn(fsm, 2); (fsm.mech.hero as WardenCombat).debuffs["MOONMARK"] = 3
+				for i: int in range(20): await process_frame
 				a = Engine.get_process_frames()
 			print(n, " ", fsm.submit_player_action("sk_althea_" + n))
 		var st: int = fsm.current_state

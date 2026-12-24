@@ -784,3 +784,10 @@
   - `HeroLevels`, `data/hero_levels.json`; STATS is the level screen; `ExpCard` at the end of a run; the gifts on the hero's page in the ARCHIVE. Rules, numbers and what he turned down: `docs/ai_specs/14_hero_levels.md`.
   - Numbers from the sims, approved: +1% ATK, +1.2% HP, +2.5% DEF, +1.5% crit a point; level 30 on day 14 for the first hero; four heroes complete on day 63 (67 before). No enemy number changed.
   - DoD: approved on `build/demo/hero_levels/`; `test_levels`; all suites, both layout languages and the bot clean in a copy with the same code. Open: the look on a phone.
+
+- [x] **Task 20.43: Althea's effects redrawn as moon magic, all fifteen** DONE 2026-12-24
+  - Owner request: "Bắt đầu làm lại hiệu ứng kĩ năng của Althea"; style "Ma thuật mặt trăng" (crescents, seals, gold and violet circles; fire only supports), larger with the AP. Each move approved on its own GIF, old beside new (`build/demo/althea_fx/`).
+  - New pictures for the basic, the counter, the 12 skills, the standing Moonmark and Mirror, the mirror's answer and the ultimate. Motion, damage, hit times, hit-stops and sounds unchanged; shakes and flashes are stronger.
+  - The ultimate has no last cut any more (the owner took it out): the eclipse falls in on itself round the enemy and bursts.
+  - Source: `art_src/hero_althea/fx/moonlit.py` (sheets `luna_*`), then `few.py` and `pack.py`; layers in `data/karma_fx.json`. All sheets open in memory: 138 MB drawn, 33 MB packed.
+  - DoD: all suites, the data checks and two bot runs clean in a fresh copy; `test_althea` asks for packed sheets under 40 MB. Not seen on a phone. The old sheets she no longer uses are still in `assets/sprites/vfx/hero_althea/`.
