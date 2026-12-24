@@ -997,3 +997,9 @@
   - 42 sounds from 30 more CC0 recordings; the music falls silent before his greatest blows (`hush:<ms>`), and he does without the shared knock of a hit (`silences`).
   - Story: his third part is The Joining (it was The Eye), the passage of 5-5 follows it. Numbers measured again and kept (spec 11 section 7b).
   - DoD: `test_syzareth`, every suite, layout in both languages, two bots, data and language validation in a merged copy; the build from source gives the files in the game. Not played on a phone.
+
+- [x] **Task 20.78: The skill pictures of the four heroes redrawn** DONE 2026-12-24
+  - Owner: "Làm lại tranh chiêu của 4 nhân vật [...] Không khiến người dùng rối mắt". All 53 skills filmed again with their new moves and effects (`tools/rig/skill_art_shot.gd`) and cut by `art_src/ui_skill_tree/calm.py` (`calm_spec.py`: frame and crops).
+  - Calm: no enemy, no loose sparks, one plain dark colour of the branch behind, the hero and one main shape. Undying Flame Body, Unseal: Asura Realm and Veyr's Judgment show the shape alone. 1.3 MB of files instead of 4.0.
+  - `tools/rig/skill_deck_shot.gd` films the skill buttons and one held card in a fight.
+  - DoD: `test_skill_screen`, `test_skill_levels`, `test_battle_read`, `test_battle_hud`, `test_layout` clean in a copy; looked at in the tree and in a fight of each hero. Not seen on a phone.

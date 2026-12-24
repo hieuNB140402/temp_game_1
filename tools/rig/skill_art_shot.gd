@@ -1,5 +1,5 @@
 extends SceneTree
-## Raw frames for the skill pictures (assets/sprites/ui/skills): one clean fight per skill, no HUD, on a backdrop in the branch's colour.
+## Raw frames for the skill pictures (assets/sprites/ui/skills): one clean fight per skill, no HUD, no enemy, on a plain dark ground (SOLO=1: no hero either). Then art_src/ui_skill_tree/calm.py.
 ##   godot --path <copy> --resolution 1080x1920 --fixed-fps 30 -s res://tools/rig/skill_art_shot.gd -- <out dir> <hero id> [skill ids...]
 ## Every second frame of the skill goes to <out>/<skill id>/f_###.png (the arena band only), with `homes.txt` (the two fighters' places).
 
@@ -25,18 +25,10 @@ func _initialize() -> void:
 	quit()
 
 
-func _backdrop(tint: Color) -> Texture2D:
-	var img := Image.create_empty(218, 388, false, Image.FORMAT_RGB8)
-	var noise := FastNoiseLite.new()
-	noise.seed = 5; noise.frequency = 0.03; noise.fractal_octaves = 3
-	for y: int in range(388):
-		for x: int in range(218):   # brush strokes that climb to the right, brightest behind the fighters
-			var u: float = float(x) * 0.8 + float(y) * 1.1
-			var w: float = float(y) - float(x) * 0.7
-			var v: float = noise.get_noise_2d(u * 0.45, w * 2.6) * 0.5 + 0.5
-			var k: float = clampf(1.0 - absf(float(y) - 172.0) / 95.0, 0.0, 1.0)
-			var a: float = clampf((v - 0.3) * 1.9, 0.0, 1.0) * (0.25 + 0.75 * k)
-			img.set_pixel(x, y, Color("0a070e").lerp(tint.darkened(0.42), snappedf(clampf(a, 0.0, 1.0), 0.14)))
+## A plain dark ground: the calm picture's own ground is laid in by art_src/ui_skill_tree/calm.py.
+func _backdrop(_tint: Color) -> Texture2D:
+	var img := Image.create_empty(4, 4, false, Image.FORMAT_RGB8)
+	img.fill(Color8(12, 10, 14))
 	return ImageTexture.create_from_image(img)
 
 
@@ -73,7 +65,10 @@ func _shoot(dir: String, hero: String, sid: String, tint: Color) -> void:
 		ea.position.x -= 200.0; ea.call("update_home_position", ea.position)
 	var ok: bool = fsm.submit_player_action(sid)
 	print(sid, " ", ok, " ", ha.global_position, " ", ea.global_position)
-	for i: int in range(110):
+	var solo: bool = OS.get_environment("SOLO") == "1"   # the effects alone, without the hero
+	for i: int in range(100):
+		if ea.call("rig_view") != null: (ea.call("rig_view") as CanvasItem).visible = false   # one figure at most in a picture
+		if solo and ha.call("rig_view") != null: (ha.call("rig_view") as CanvasItem).visible = false
 		await process_frame
 		if fsm.current_state == BattleFSM.State.ENEMY_TELEGRAPH: break
 		for l: Node in sc.find_children("*", "Label", true, false): (l as Label).visible = false

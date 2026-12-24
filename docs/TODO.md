@@ -3,6 +3,9 @@
 Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đến 15.7, 16.1, 16.2 đang làm). Việc phát hành chi tiết nằm ở
 `docs/release_checklist_android.md`. Ở đây chỉ gom những việc còn dở, theo thứ tự nên làm.
 
+**Tranh của 53 chiêu làm lại cho đỡ rối (Task 20.78, 2026-12-24): đã duyệt, đã vào game.** Việc còn lại:
+- [ ] Trên Pixel 3: xem tranh nhỏ trên nút chiêu trong trận có đủ rõ không.
+
 **Trùm cuối Syzareth (Task 20.72, làm lại toàn bộ ở 20.75, 2026-12-24): đã duyệt, đã vào game.** Việc còn lại:
 - [ ] Trên Pixel 3: đánh thử 5-5, xem lúc biến hình, nghe 42 âm mới (nhạc tắt hẳn trước đòn lớn), đo khung hình ở Syzygy (chiêu nặng nhất).
 

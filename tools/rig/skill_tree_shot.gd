@@ -6,7 +6,7 @@ func _initialize() -> void:
 	var sm: Node = root.get_node("SaveManager")
 	var stm: Node = root.get_node("SkillTreeManager")
 	sm.set("save_path", "user://skill_tree_shot.dat")
-	for hid: String in ["hero_hellfire_samurai", "hero_aldric_veyr", "hero_althea_cineris"]:
+	for hid: String in ["hero_hellfire_samurai", "hero_aldric_veyr", "hero_althea_cineris", "hero_valeria_veyr"]:
 		for mode: String in ["rich", "locked", "call"]:
 			sm.call("reset_save")
 			Loc.apply_env()

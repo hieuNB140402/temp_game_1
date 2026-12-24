@@ -25,7 +25,7 @@ Hero thứ 4, hạng S, hai dạng. Dữ liệu của chủ dự án (`source/`)
 - `fx/`: `states.py`, `cuts.py`, `rim.py` (60 khung/giây), `shades.py` nướng bóng né (chạy lại khi hình đổi).
 - Dạng Hắc Hóa: cùng khớp và clip, khác ảnh (`rig/dark/`, `forms` trong `rig.json`, `RigForm.gd`). Hiệu ứng đổi sang tím (`tones` trong `karma_fx.json`), hắc khí bốc sau lưng (`AbyssAura.gd`).
 - Cảnh chuyển dạng: `fx/abyss.py` (`<rig dựng xong> <out> [rise|burst]`): máu bị hút vào ngực, lửa liếm từ chân lên (giáp đổi theo rãnh `creep` của clip, phải khớp `LINE` trong `abyss.py`), lặng, nổ lúc 1,12 giây. `awake_veins` và `awake_pillar` không còn dùng.
-- Ảnh chiêu: `tools/rig/skill_art_shot.gd` rồi `portraits/skill_tiles.py`. Icon trạng thái: `art_src/ui_icons/make_small.py`.
+- Ảnh chiêu: `tools/rig/skill_art_shot.gd` rồi `art_src/ui_skill_tree/calm.py`. Icon trạng thái: `art_src/ui_icons/make_small.py`.
 - Âm thanh: `sound/owner_slash.py`, rồi `tools/audio/synth_valeria.py <out>`, rồi `tools/audio/wire_cues.py wire <out> --manifest tools/audio/valeria_cues.json`.
   Mốc trong `valeria_cues.json` là thời gian thật, đã cộng các nhịp khựng khung. Mỗi chiêu có `"impact": "none"` để tắt tiếng trúng chung.
 - Quay thử: `tools/rig/valeria_shot.gd` (ui, half, skill, hold, sound).
