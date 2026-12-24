@@ -214,7 +214,7 @@ func _on_unit_hp_changed(is_player: bool, current_hp: int, max_hp: int) -> void:
 	else:
 		HudFx.set_bar(_enemy_fx, current_hp, max_hp); HudFx.count_label(enemy_hp_lbl, _prev_enemy_hp if _prev_enemy_hp >= 0 else current_hp, current_hp, _enemy_hp_text)
 		if _prev_enemy_hp > current_hp:
-			HudFx.shake(enemy_card, 7.0); enemy_actor.play_hurt(); _spawn_floating_text(("-%d!" if _crit else "-%d") % (_prev_enemy_hp - current_hp), enemy_actor.position + Vector2(0, -255), Color(1.0, 0.56, 0.18) if _crit else Color(1.0, 0.90, 0.42), 64 if _crit else 44); _crit = false
+			HudFx.shake(enemy_card, 7.0); UnitStance.wounded(enemy_actor, fsm.current_state); _spawn_floating_text(("-%d!" if _crit else "-%d") % (_prev_enemy_hp - current_hp), enemy_actor.position + Vector2(0, -255), Color(1.0, 0.56, 0.18) if _crit else Color(1.0, 0.90, 0.42), 64 if _crit else 44); _crit = false
 		_prev_enemy_hp = current_hp
 
 func _unhandled_input(event: InputEvent) -> void:

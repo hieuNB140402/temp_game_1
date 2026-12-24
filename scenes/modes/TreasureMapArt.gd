@@ -5,6 +5,7 @@ extends RefCounted
 
 const SHEET: String = "res://assets/sprites/ui/crypt_map.png"
 const GROUND: Dictionary = {1: "ash", 2: "water", 3: "lava"}   # by vault: the Ashen Crypts, the Drowned Cathedral, the Hellfire Vaults
+const STILL: Dictionary = {2: true}   # the drowned floor does not move (the owner's word: its ripples looked like lag)
 const TINT: Dictionary = {1: Color(1.0, 0.98, 0.95), 2: Color(0.86, 0.99, 1.04), 3: Color(1.08, 0.93, 0.89)}
 const TILE: float = 128.0
 const PIECE: Dictionary = {"ash0": Rect2(0, 0, 128, 128), "ash1": Rect2(130, 0, 128, 128), "ash2": Rect2(260, 0, 128, 128), "ash3": Rect2(390, 0, 128, 128),

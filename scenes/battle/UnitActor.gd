@@ -37,7 +37,7 @@ func _ready() -> void:
 func set_home_position(pos: Vector2) -> void:
 	_home_pos = pos; position = pos
 
-func place_home() -> void: _kill_action_tween(); position = _home_pos   # a new fight: on the spot the layout gave, never where the last one ended
+func place_home() -> void: _kill_action_tween(); UnitStance.land(self, true); position = _home_pos   # a new fight: on the spot the layout gave, never where the last one ended
 
 func update_home_position(pos: Vector2) -> void:
 	_home_pos = pos
@@ -293,8 +293,8 @@ func frame_snapshot() -> Dictionary:   # the frame on screen as one texture (aft
 			return {"tex": anim_sprite.sprite_frames.get_frame_texture(anim_name, idx), "centered": anim_sprite.centered, "offset": anim_sprite.offset, "pos": anim_sprite.global_position}
 	return {"tex": sprite.texture, "centered": sprite.centered, "offset": sprite.offset, "pos": sprite.global_position}
 
-func adopt_action_tween(tw: Tween) -> void: _kill_action_tween(); _action_tween = tw   # an outside sequencer (ThemeHelper) owns the action tween, so the usual cancel rules apply
+func adopt_action_tween(tw: Tween) -> void: _kill_action_tween(); UnitStance.land(self, true); _action_tween = tw   # an outside sequencer (ThemeHelper) owns the action tween, so the usual cancel rules apply
 
 func _kill_action_tween() -> void:
 	if _action_tween != null and _action_tween.is_valid():
-		_action_tween.kill()
+		_action_tween.kill(); UnitStance.land(self)   # cut short in the air: he drops to the floor

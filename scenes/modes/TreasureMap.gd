@@ -26,6 +26,8 @@ var _signs: Control      # the rooms' icons, the frame and the ribbon
 var _top: Control        # the hero's portrait
 var _face: Texture2D
 var _frame: int = -1
+var _way: Array = []         # every causeway: [from, to, light]; read again only when the map is laid out
+var _lit: Array = []         # the rooms that glow: [middle, piece, light]
 var avoid: Control   ## the expedition strip: the chart starts below it
 var _avoid_y: float = -1.0
 var _px: float = 4.0   # a cell of the plan: smaller on short screens, so the rows never touch
@@ -144,13 +146,16 @@ func _layout() -> void:
 			var b: Button = _btns.get(str(d["id"])) as Button
 			var hs: float = _hs(str(d["type"]))
 			if b != null: b.size = Vector2(170.0, 2.0 * hs + 44.0); b.position = c - Vector2(85.0, hs + 8.0)   # the plate, the caption under it
+	_way = _ways(); _lit.clear()
+	for id: Variant in _at:
+		if _light(str(id)) in ["lit", "here"]: _lit.append([_at[id], _room(str(id)), _light(str(id))])
 	for c: Control in [_ground, _chart, _live, _signs, _top]: c.queue_redraw()
 
 
 func _process(delta: float) -> void:
-	if not visible: return
+	if not visible or _tr == null: return
 	_t += delta; _live.queue_redraw(); _top.queue_redraw()
-	if int(_t * 4.0) != _frame: _frame = int(_t * 4.0); _ground.queue_redraw()
+	if not TreasureMapArt.STILL.has(_tr.tier()) and int(_t * 4.0) != _frame: _frame = int(_t * 4.0); _ground.queue_redraw()
 	if avoid != null and avoid.visible and not is_equal_approx(avoid.get_global_rect().end.y, _avoid_y): _layout()   # the strip settled
 
 
@@ -174,7 +179,7 @@ func _draw_ground() -> void:
 	if _tr != null: TreasureMapArt.ground(_ground, _box, _tr.tier(), maxi(0, _frame), _px)
 
 
-## Every causeway: [from, to, light].
+## What _way holds.
 func _ways() -> Array:
 	var out: Array = []; var ch: Array[String] = _tr.choices(); var path: Array = _tr.run.get("visited", []) as Array
 	for row: Variant in _tr.rows():
@@ -191,9 +196,8 @@ func _draw_chart() -> void:
 	if _tr == null: return
 	var tone: Color = TreasureMapArt.TINT.get(_tr.tier(), Color.WHITE)
 	TreasureMapArt.rocks(_chart, _box.grow(-10.0), int(_tr.run.get("seed", 1)), _px, tone)
-	var ways: Array = _ways()
 	for part: String in ["foot", ""]:
-		for w: Array in ways:
+		for w: Array in _way:
 			var fade := Color(tone, 0.55 if str(w[2]) == "gone" else 1.0)
 			TreasureMapArt.causeway(_chart, w[0], w[1], part if not part.is_empty() else ("here" if str(w[2]) == "walked" else str(w[2])), _px, fade.darkened(0.25) if str(w[2]) == "walked" else fade)
 	for id: Variant in _at: TreasureMapArt.put(_chart, _room(str(id)), _at[id], _px, tone)
@@ -208,17 +212,15 @@ func _draw_live() -> void:
 	var pulse: float = 0.5 + 0.5 * sin(_t * 4.0)
 	var glow: Color = Color.WHITE.lerp(Color(1.75, 1.35, 0.8), pulse)
 	var k: int = 0
-	for w: Array in _ways():
+	for w: Array in _way:
 		if str(w[2]) == "lit": TreasureMapArt.causeway(_live, w[0], w[1], "lit", _px, glow, Vector2(18.0, 17.0) * _px)
 		if str(w[2]) == "walked": _torch((w[0] as Vector2).lerp(w[1], 0.5) + Vector2(-6.0, -6.0) * _px, k); k += 1
-	for id: Variant in _at:
-		var light: String = _light(str(id))
-		if light != "lit" and light != "here": continue
-		var h: Vector2 = TreasureMapArt.half(_room(str(id)), _px)
-		var at: Vector2 = _at[id]
-		if light == "lit":
+	for r: Array in _lit:
+		var at: Vector2 = r[0]
+		var h: Vector2 = TreasureMapArt.half(str(r[1]), _px)
+		if str(r[2]) == "lit":
 			_live.draw_rect(Rect2(at - h, h * 2.0).grow(_px * (1.0 + roundf(pulse))), Color(UiTokens.GOLD_LIGHT, 0.35 + 0.6 * pulse), false, _px)
-			TreasureMapArt.put(_live, _room(str(id)), at, _px, Color.WHITE.lerp(Color(1.3, 1.22, 1.05), pulse))
+			TreasureMapArt.put(_live, str(r[1]), at, _px, Color.WHITE.lerp(Color(1.3, 1.22, 1.05), pulse))
 		for sx: float in [-1.0, 1.0]: _torch(at + Vector2(sx * (h.x - 3.0 * _px), -h.y - 2.0 * _px), k); k += 1
 
 

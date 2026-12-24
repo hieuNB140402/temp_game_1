@@ -105,6 +105,7 @@ func _parry(perfect: bool) -> void:
 	if hero_actor == null or enemy_actor == null:
 		return
 	var cues: int = _cues
+	var met: String = enemy_actor.current_pose   # the clip whose blow was parried
 	# The scoop plays at full speed first (UnitActor.CLASH_LEAD_SEC); the beat starts when the blades meet, so the frame that freezes shows the katana at the contact.
 	await get_tree().create_timer(UnitActor.CLASH_LEAD_SEC, true, false, true).timeout
 	if not is_inside_tree():
@@ -133,6 +134,7 @@ func _parry(perfect: bool) -> void:
 		return
 	ClashVfx.streaks(host, p, 14, 50.0, 150.0, 220.0, Color(1.0, 0.78, 0.38), 0.4, -PI * 0.5, PI)   # the lingering wave: sparks thrown up as the weapon is knocked aside
 	if enemy_actor == null or _steady() or enemy_actor.current_pose == "defeated" or _cues != cues: return   # already closing in for the next hit: that move stands
+	if _state == BattleFSM.State.ENEMY_HIT_RESOLVE and enemy_actor.rig_view() != null: UnitStance.knock(enemy_actor, met); return   # the combo goes on
 	enemy_actor.play_clash_recoil(not _state in [BattleFSM.State.ENEMY_HIT_RESOLVE, BattleFSM.State.PLAYER_COUNTERATTACK])
 
 

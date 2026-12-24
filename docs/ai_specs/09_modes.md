@@ -217,7 +217,7 @@ pays 750 gold and 35 stones). A replay pays 20% of the floor's gold.
   hero's room golden, the rooms he can pick lit with torches and a pulsing edge, walked ones warm with a check and a torch on the way,
   those left behind dark, those ahead cold grey. The active hero's portrait stands at the left of his room and walks the causeway when
   a room is picked. All pieces are one sheet, `assets/sprites/ui/crypt_map.png` (`art_src/traps/crypt.py` prints `TreasureMapArt.PIECE`);
-  only the glow, torches and portrait redraw each frame, the ground 4 times a second. `tools/modes/treasure_map_shot.gd` takes stills. The rooms shrink on short screens so the rows never touch. Title: the vault's name;
+  only the glow, torches and portrait redraw each frame, the ash and the lava 4 times a second; the drowned floor stands still (`TreasureMapArt.STILL`). `tools/modes/treasure_map_shot.gd` takes stills. The rooms shrink on short screens so the rows never touch. Title: the vault's name;
   under it `TIER n • ROW r/8 [• CURSED xN +X% LOOT]`. The strip shows `ROW r/8` and `TREASURE: <VAULT>` with the bag.
 - **Nodes:** BATTLE / ELITE / BOSS are fights from the tier's pools (the same node always holds the same foe). TRAPS is a
   gauntlet of 3-5 traps (`traps`), fire bursting from the floor or a blade sweeping along it, each dodge only, `maxHpPct` 12% of

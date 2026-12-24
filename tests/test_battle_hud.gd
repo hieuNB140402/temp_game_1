@@ -49,6 +49,7 @@ func _initialize() -> void:
 	var enemy_card: Control = hud.get_node("TopBars/EnemyCard") as Control
 	var banner: Control = hud.get_node("StateBannerBg") as Control
 	var pause: PauseMenu = hud.get_node("PauseMenu") as PauseMenu
+	chk("Back in a fight pauses, it does not leave the game", not quit_on_go_back)
 	chk("TopBars spans the viewport width", hud.get_node("TopBars").anchor_left == 0.0 and hud.get_node("TopBars").anchor_right == 1.0)
 	for vp: Vector2 in viewports:
 		for safe: Dictionary in safes:
@@ -180,15 +181,16 @@ func _initialize() -> void:
 	chk("volumes are clamped to 0..1", am.sfx_volume == 1.0 and am.music_volume == 0.0)
 	am.set_music_volume(1.0); am.save_volumes()
 
-	# --- the frame-rate cap (settings.fps): 30 or 60, 30 by default; headless runs are never capped
-	chk("a fresh save runs at 30 fps", int((sm.data["settings"] as Dictionary).get("fps", 0)) == 30 and FrameRate.saved(sm.data) == 30)
-	chk("an old save gets 30 fps", FrameRate.saved(merged) == 30 and int((merged["settings"] as Dictionary).get("fps", 0)) == 30)
-	chk("only 30 or 60 are kept", FrameRate.sanitize(45) == 30 and FrameRate.sanitize("60") == 30 and FrameRate.sanitize(60.0) == 60 and FrameRate.saved({"settings": 3}) == 30)
-	FrameRate.choose(sm, 60)
-	chk("the choice is stored in the save", FrameRate.saved(sm.data) == 60)
-	am.save_volumes()
-	chk("saving the volumes keeps the frame rate", FrameRate.saved(sm.data) == 60 and (sm.data["settings"] as Dictionary).has("musicVolume"))
+	# --- the frame-rate cap (settings.fps): 30 or 60, 60 by default; headless runs are never capped
+	chk("a fresh save runs at 60 fps", int((sm.data["settings"] as Dictionary).get("fps", 0)) == 60 and FrameRate.saved(sm.data) == 60)
+	chk("an old save gets 60 fps", FrameRate.saved(merged) == 60 and FrameRate.saved({"settings": {"fps": 30}}) == 60)
+	chk("only 30 or 60 are kept", FrameRate.sanitize(45) == 60 and FrameRate.sanitize("30") == 60 and FrameRate.sanitize(30.0) == 30 and FrameRate.saved({"settings": 3}) == 60)
+	chk("on Android the cap leaves the beat to the screen", FrameRate.cap(30, true) == 32 and FrameRate.cap(60, true) == 64 and FrameRate.cap(30, false) == 30)
 	FrameRate.choose(sm, 30)
+	sm.call("load_game")
+	chk("the choice is stored in the save", FrameRate.saved(sm.data) == 30)
+	am.save_volumes()
+	chk("saving the volumes keeps the frame rate", FrameRate.saved(sm.data) == 30 and (sm.data["settings"] as Dictionary).has("musicVolume"))
 	FrameRate.locked = 60
 	chk("the bot's lock wins over the player's rate", FrameRate.target(sm.data) == 60)
 	FrameRate.locked = 0

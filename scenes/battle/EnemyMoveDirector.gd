@@ -77,7 +77,8 @@ func begin() -> bool:
 		var actor: UnitActor = hud.enemy_actor
 		var tw: Tween = actor.create_tween()
 		actor.adopt_action_tween(tw)
-		_march(tw, actor, first, hud.hero_actor.position.x + float(first.get("reach", atk.get("reach", rv.rig.meta.get("reach", 145.0)))), (hold + float(first.get("impactTimeMs", 0))) / 1000.0)
+		UnitStance.stop_slide(actor)
+		_march(tw, actor, first, _hero_x() + float(first.get("reach", atk.get("reach", rv.rig.meta.get("reach", 145.0)))), (hold + float(first.get("impactTimeMs", 0))) / 1000.0)
 	return any
 
 
@@ -153,6 +154,11 @@ func _start(serial: int, idx: int, clip: String, spd: float) -> void:
 	hud.enemy_actor.play_clip(clip, spd)
 
 
+## Where the enemy finds the hero: on his own spot, although he is still on his way back from a skill, a dodge or a push (his position now would
+## end the walk far too early or too deep); behind the enemy while it answers U Minh Bộ.
+func _hero_x() -> float: return hud.hero_actor.position.x if _behind else hud.hero_actor._home_pos.x
+
+
 ## The telegraph cue of a hit: close in so the enemy arrives as its strike frame starts (`sec` from now; the impact is `tti` from now).
 func approach(sec: float, tti: float) -> void:
 	var actor: UnitActor = hud.enemy_actor
@@ -160,11 +166,12 @@ func approach(sec: float, tti: float) -> void:
 	var hit: Dictionary = _hit(atk)
 	var mode: String = str(hit.get("approach", atk.get("approach", "walk")))
 	if mode == "none" or bool(hit.get("early", false)): return
+	UnitStance.stop_slide(actor)
 	if actor.rig_view() == null or (mode == "walk" and not _has_clips(atk)):
-		actor.play_telegraph_approach(hud.hero_actor.position.x, sec)
+		actor.play_telegraph_approach(_hero_x(), sec)
 		return
 	var reach: float = float(hit.get("reach", atk.get("reach", actor.rig_view().rig.meta.get("reach", 145.0))))
-	var target: float = hud.hero_actor.position.x + reach
+	var target: float = _hero_x() + reach
 	var tw: Tween = actor.create_tween()
 	actor.adopt_action_tween(tw)
 	if mode == "walk":
@@ -175,7 +182,7 @@ func approach(sec: float, tti: float) -> void:
 		return
 	if mode == "dive":
 		var plunge: float = float(hit.get("diveMs", 180)) / 1000.0
-		tw.tween_property(actor, "position:x", hud.hero_actor.position.x + float(hit.get("diveFrom", 320.0)), maxf(0.05, tti - plunge - DIVE_HANG_SEC)).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		tw.tween_property(actor, "position:x", _hero_x() + float(hit.get("diveFrom", 320.0)), maxf(0.05, tti - plunge - DIVE_HANG_SEC)).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 		tw.tween_interval(DIVE_HANG_SEC)
 		tw.tween_callback(actor.spawn_afterimage_trail.bind(5, 0.03, Color(0.42, 0.16, 0.26, 0.6)))
 		tw.tween_property(actor, "position:x", target, plunge).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
@@ -237,7 +244,7 @@ func _on_defense(result: String, _dmg: int) -> void:
 	var push: float = float(_hit(atk).get("push", atk.get("push", 0)))
 	var dist: float = push if result == "HIT" else maxf(0.0, push * 0.5)   # a dodged pull (negative) leaves him where he is
 	if is_zero_approx(dist) or result in ["PARRY", "PERFECT_PARRY"]: return
-	var home: float = hero.position.x
+	var home: float = hero._home_pos.x
 	var tw2: Tween = hero.create_tween()
 	hero.adopt_action_tween(tw2)
 	tw2.tween_property(hero, "position:x", home - dist, 0.16).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)

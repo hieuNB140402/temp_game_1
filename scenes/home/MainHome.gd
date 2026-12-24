@@ -103,7 +103,7 @@ func _mount_child_scene(scene_path: String, host: Control) -> void:
 func switch_tab(tab_name: String) -> void:
 	_active_tab = tab_name
 	top_bar.set_away(tab_name != "HOME")
-	get_tree().quit_on_go_back = tab_name == "HOME"   # Back leaves a screen first, the game only from Home
+	get_tree().set_deferred("quit_on_go_back", tab_name == "HOME")   # Back leaves a screen first, the game only from Home; deferred: the engine reads this right after telling us of Back
 	home_view.visible = tab_name == "HOME"
 	shop_tab_host.visible = tab_name == "SHOP"
 	hero_tab_host.visible = tab_name == "HERO"

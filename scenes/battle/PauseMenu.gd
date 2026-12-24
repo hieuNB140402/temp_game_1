@@ -26,6 +26,7 @@ static func attach(hud: CanvasLayer) -> PauseMenu:
 
 
 func _ready() -> void:
+	get_tree().set_deferred("quit_on_go_back", false)   # Back pauses the fight, it does not leave the game
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	mouse_filter = Control.MOUSE_FILTER_IGNORE   # sized to the viewport by place()
 	button = Button.new()
@@ -103,6 +104,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 		_back()
 		get_viewport().set_input_as_handled()
+
+
+func _exit_tree() -> void: get_tree().quit_on_go_back = true
 
 
 func _notification(what: int) -> void:

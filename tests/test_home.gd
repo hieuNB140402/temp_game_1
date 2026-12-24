@@ -31,7 +31,7 @@ func _initialize() -> void:
 	home = load("res://scenes/home/MainHome.tscn").instantiate() as MainHome
 	root.add_child(home)
 	await _wait(20)
-	test_top_bar(); await test_boost(); await test_shop_ads(); test_stage(); test_afk(); await test_today_and_goal()
+	test_top_bar(); await test_boost(); await test_shop_ads(); await test_stage(); test_afk(); await test_today_and_goal()
 	home.queue_free()
 	await _wait(3)
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://test_home_tmp.dat"))
@@ -125,9 +125,13 @@ func test_stage() -> void:
 	chk("the hero is not changed on Home", hv.find_child("PrevHeroBtn", true, false) == null and hv.find_child("HeroTapBtn", true, false) == null)
 	for id: String in ["SHOP", "HERO", "MODES", "ARCHIVE"]:
 		(hv.tabs[id] as Button).pressed.emit()
+		await _wait(1)
 		var away: bool = not hv.visible and home.top_bar.back_btn.visible and not home.top_bar.settings_btn.visible and not quit_on_go_back
-		if id == "MODES": home.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+		if id == "MODES":
+			root.propagate_notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)   # the engine reads the flag right after this and quits when it is set
+			chk("Back on MODES leads home without leaving the game", not quit_on_go_back)
 		else: home.top_bar.back_btn.pressed.emit()
+		await _wait(1)
 		chk("%s opens from Home and BACK leads home" % id, away and hv.visible and home.top_bar.settings_btn.visible and quit_on_go_back)
 	chk("common edges: PLAY, the banner, AFK to SKILLS and the row of screens", is_equal_approx(play.size.x, banner.size.x) and is_equal_approx(play.position.x, banner.position.x) and is_equal_approx(afk_tab.position.x, play.position.x)
 		and is_equal_approx(skills.position.x + skills.size.x, play.position.x + play.size.x) and is_equal_approx((row[0] as Button).position.x, play.position.x))

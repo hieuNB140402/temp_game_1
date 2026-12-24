@@ -1,0 +1,127 @@
+extends SceneTree
+## The space between the fighters (2026-12-24). In a real battle scene: every blow of a combo lands from the distance it lands from when the hero just stands there, with the
+## enemy's own clip at its blow, whatever the hero does (parry, dodge, a reflected wound) and whatever skill he used just before; and a leap cut by a second press ends on the floor.
+## Env SPACE=<enemy id,...> plays only those, HERO=<hero id> the skills of that hero (default Aldric). Needs --fixed-fps 60.
+
+const PLANS: Array[String] = ["P", "D", "PH", "HP", "R", "J"]   # one letter a hit (the last repeats); R: a parry that also wounds the enemy, J: a dodge and a second press in the air
+var fails: int = 0
+var checks: int = 0
+var hud: BattleHUD
+var fsm: BattleFSM
+
+
+func ok(cond: bool, what: String) -> void:
+	checks += 1
+	if not cond:
+		fails += 1
+		if fails <= 30: print("FAIL ", what)
+
+
+func _wound(n: int) -> void:
+	fsm.enemy_hp -= n
+	root.get_node("EventBus").emit_signal("unit_hp_changed", false, fsm.enemy_hp, fsm.enemy_max_hp)
+
+
+## Plays `atk` (after the skill `sid`, if any): the distance at each blow, -1 when the enemy's clip was not at it.
+func _turn(atk: Dictionary, plan: String, sid: String = "") -> Array[int]:
+	fsm.player_hp = fsm.player_max_hp; fsm.enemy_max_hp = 9000000; fsm.enemy_hp = 9000000; fsm.enemy_max_break = 9000000; fsm.enemy_break = 0; fsm.player_ap = fsm.player_max_ap; fsm.enemy_phase = 1
+	fsm.active_attack = atk.duplicate(true)
+	if sid.is_empty(): fsm.skip_turn()
+	elif not fsm.submit_player_action(sid): return []
+	var out: Array[int] = []
+	var done: int = -1
+	var g: int = 0
+	var seen: bool = false
+	while g < 2400:
+		await process_frame; g += 1
+		if fsm.current_state == BattleFSM.State.PLAYER_DECISION:
+			if seen: break
+			fsm.skip_turn()   # the skill earned another action
+		if str(fsm.active_attack.get("id", "")) != str(atk["id"]): done = -1; continue   # a reaction (the Tail Whip)
+		if fsm.current_state != BattleFSM.State.ENEMY_HIT_RESOLVE or fsm.hit_index == done or fsm.hit_index >= (atk["hits"] as Array).size(): continue
+		var hit: Dictionary = (fsm.active_attack["hits"] as Array)[fsm.hit_index] as Dictionary
+		if fsm._state_elapsed_ms < int(hit["impactTimeMs"]): continue
+		seen = true
+		done = fsm.hit_index
+		var at_blow: bool = not hit.has("clip") or hud.enemy_actor.rig_view().rig.current == str(hit["clip"])
+		out.append(roundi(hud.enemy_actor.position.x - hud.hero_actor._home_pos.x) if at_blow else -1)
+		var c: String = plan[mini(done, plan.length() - 1)]
+		if c in ["P", "R"] and not bool(hit.get("canParry", true)): c = "D"
+		match c:
+			"P": hud._submit_defense("PARRY")
+			"D": hud._submit_defense("DODGE")
+			"R":
+				hud._submit_defense("PARRY")
+				if fsm.current_state == BattleFSM.State.ENEMY_HIT_RESOLVE: _wound(50)
+			"J":
+				hud._submit_defense("DODGE")
+				for i: int in range(6): await process_frame
+				hud._submit_defense("PARRY")
+				if fsm.current_state != BattleFSM.State.ENEMY_HIT_RESOLVE: hud.hero_actor.play_parry_dodge(true)   # the last blow: the press still moves him
+	var calm: int = 0
+	g = 0
+	while calm < 75 and g < 9000:   # the longest hop home; and the clash's slow motion runs on real time, which a headless run outpaces
+		await process_frame; g += 1
+		calm = calm + 1 if Engine.time_scale >= 1.0 else 0
+	return out
+
+
+func _same(a: Array[int], b: Array[int]) -> bool:
+	if a.is_empty() or a.size() > b.size(): return false
+	for i: int in range(a.size()):   # a perfect dodge may end a combo early (Veyrath's Soul Eye)
+		if a[i] < 0 or absi(a[i] - b[i]) > 6: return false
+	return true
+
+
+func _skills(v: Variant, hid: String, on: bool, out: Array) -> void:
+	if v is Dictionary:
+		var here: bool = on or str((v as Dictionary).get("heroId", "")) == hid
+		if here and (v as Dictionary).has("skillId") and not out.has(v["skillId"]): out.append(v["skillId"])
+		for k: Variant in v: _skills(v[k], hid, here or str(k) == hid, out)
+	elif v is Array:
+		for x: Variant in v: _skills(x, hid, on, out)
+
+
+func _initialize() -> void:
+	await process_frame
+	var hid: String = OS.get_environment("HERO") if not OS.get_environment("HERO").is_empty() else "hero_aldric_veyr"
+	var only: PackedStringArray = OS.get_environment("SPACE").split(",", false)
+	var sm: Node = root.get_node("SaveManager"); sm.save_path = "user://space_tmp_%s.dat" % (hid + OS.get_environment("SPACE")).md5_text().left(6); sm.reset_save()
+	root.size = Vector2i(1080, 2160)
+	var em: Node = root.get_node("ExpeditionManager"); em.call("start_stage_expedition", 1, 1); em.set("node_index", 0); em.set("contract_prompted_for_node", 0)
+	var sc: Node = load("res://scenes/battle/BattleScene.tscn").instantiate(); root.add_child(sc); current_scene = sc
+	for i: int in range(20): await process_frame
+	hud = sc.find_children("*", "BattleHUD", true, false)[0] as BattleHUD
+	fsm = hud.fsm
+	hud.hero_actor.setup_unit(hid, true)
+	var hero: UnitActor = hud.hero_actor
+	var tree: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/skill_tree.json"))
+	for e: Dictionary in (JSON.parse_string(FileAccess.get_file_as_string("res://data/enemies.json")) as Dictionary)["enemies"]:
+		var eid: String = str(e["id"])
+		if not only.is_empty() and not only.has(eid): continue
+		fsm.start_expedition_node(hid, {"chapter": 0, "stage": 0, "rewards": {}}, {"type": "BATTLE", "role": "NORMAL", "enemyId": eid}, RunEffects.build([], {}, "NONE"), {})
+		hud.sync_combat_actors()
+		for i: int in range(100): await process_frame
+		var walker: Dictionary = {}
+		for atk: Dictionary in e["attacks"] as Array:
+			if atk.has("reactTo"): continue
+			var still: Array[int] = await _turn(atk, "H")
+			if (walker.is_empty() or bool((atk["hits"][0] as Dictionary).get("early", false))) and str(atk.get("approach", "walk")) != "none": walker = atk
+			for plan: String in PLANS:
+				if plan == "PH" and (atk["hits"] as Array).size() < 2 or plan == "HP" and (atk["hits"] as Array).size() < 2: continue
+				var got: Array[int] = await _turn(atk, plan)
+				if plan != "J": ok(_same(got, still), "%s %s: the blows land from %s, standing still %s" % [atk["id"], plan, got, still])
+				ok(absf(hero.position.y - hero._home_pos.y) < 1.0 and absf(hero.visual_root.position.y) < 1.0, "%s %s: the hero stays %d px in the air" % [atk["id"], plan, roundi(hero._home_pos.y - hero.position.y)])
+				ok(absf(hero.position.x - hero._home_pos.x) < 3.0, "%s %s: the hero is %d px off" % [atk["id"], plan, roundi(hero.position.x - hero._home_pos.x)])
+		if walker.is_empty(): continue
+		var ids: Array = [str(fsm.hero_data["basicAttackId"])]
+		_skills(tree, hid, false, ids)
+		fsm.hero_data["skillIds"] = ids
+		var base: Array[int] = await _turn(walker, "H")
+		for sid: String in ids:
+			var after: Array[int] = await _turn(walker, "H", sid)
+			if after.is_empty(): continue
+			ok(_same(after, base), "%s after %s: the blows land from %s, otherwise %s" % [walker["id"], sid, after, base])
+			ok(hero.position.distance_to(hero._home_pos) < 3.0, "after %s the hero is %s off" % [sid, hero.position - hero._home_pos])
+	print("SPACETEST pass=%d fail=%d" % [checks - fails, fails])
+	quit(1 if fails > 0 else 0)
