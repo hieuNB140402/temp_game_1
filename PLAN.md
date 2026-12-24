@@ -883,3 +883,12 @@
   - Eight tiles of one size, two in a row, all on one 1080 x 1920 screen: a still poster, the name, the progress, a red dot while a reward waits. The whole tile is the button; no start button and no "more", these sections have no rules to explain.
   - The posters are painted by `art_src/ui_modes/archive_posters.py` into `ui/archive_posters.png` (128 KB); what it shares with `posters.py` is now `poster_kit.py` (the MODES sheet comes out the same byte for byte). `ModePoster.cut` shows a cell of any such sheet.
   - DoD: every suite but `test_stand_home` (nothing in the fights changed), layout in both languages, bot, data validation. Not seen on a phone.
+
+- [x] **Task 20.56: the Skullbeak's motion and effects redone** DONE 2026-12-24
+  - Owner: "Làm lại hiệu ứng và hành động của Skillbeak". The last enemy of the review of Task 20.21: black feathers, smoke and dark blood instead of steel arcs and red stars. The idle, the hit times, the damage and every parry / dodge stay as they were.
+  - States: hurt, stagger (thrown up, reels, sinks onto its two wings; three small crows circle) and defeat (tries to fly off, a wing snaps, it falls and comes apart into plumes).
+  - Feather Fan (seven rounds): two real wing beats, the second lifts it off the floor; one small feather a beat, flying straight.
+  - Skyfall Dive (five rounds): swoops in and rakes with one foot, wheels and rakes with both, backs up into the top right corner of the screen below the buffs, and stabs down on the slant with its wings folded; three long threads of air lie on the way it came; the floor breaks.
+  - New `EnemyMoveDirector` approach "path" (the way across written out in px from the hero; a parry rocks the bird and it finds its line again) replaces "dive".
+  - Sounds: the two rakes are new, the feather is one blade instead of a flurry, everything else moved to the new beats; the voice is the approved one.
+  - DoD: every suite, two bots, data validation in a copy. Not played on a phone.

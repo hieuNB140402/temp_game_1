@@ -11,24 +11,34 @@ Dữ liệu của chủ dự án: `~/Downloads/quai_vat_chim/` (chép vào `sour
 - Skyfall Dive (Lao Từ Trời): 3 đòn 0.6 + 0.6 + 1.0, cả 3 đỡ và né được (chủ dự án chọn cho đỡ cả cú lao).
 - Duyệt 4 lần, lần nào cũng ngay vòng đầu: rig và đứng thở; trúng đòn, choáng, gục; chiêu 1; chiêu 2.
 
+## Làm lại động tác và hiệu ứng (2026-12-24, Task 20.56)
+
+- Chất liệu: lông đen, khói và máu sẫm; không đốm sáng, không sao đỏ. Giữ dáng đứng thở, số đòn, nhịp chạm, sát thương; mọi đòn vẫn đỡ và né được.
+- Trúng đòn, choáng, gục: duyệt ngay lần đầu.
+- Feather Fan, 7 vòng: cánh phải vung cả cánh (cổ tay duỗi thẳng), không được gập xuống dưới thân ("như bị gãy"); cuối cùng là hai nhịp vỗ như chim
+  thật, mỗi nhịp bắn đúng 1 lông nhỏ, bay thẳng.
+- Skyfall Dive, 5 vòng: sà cào một chân, lượn lại cào hai chân, lùi lên góc phải màn hình (dưới hàng buff), rồi ép cánh như mũi giáo đâm chéo xuống.
+  Không biến mất. Vệt gió ít nhưng dài và đúng logic: 3 vệt từ đuôi, đầu cánh và lưng, nằm trên đường nó vừa bay.
+- Âm thanh: hai tiếng cào mới, tiếng lông là một con dao, các tiếng khác dời theo nhịp mới; duyệt ngay lần đầu.
+
 ## Rig
 
 - `rig/tools/pixelize.py`: đưa hình về lưới pixel của chính nó (`python -I pixelize.py <png> 17.07 front_grid.png`): 108 x 95 ô, cỡ quái thường
   trên lưới 128 (4 px rig một ô, hiển thị 0.8271: 3.31 pt một ô).
 - `cut_parts.py`: cắt 18 bộ phận bằng đa giác, vẽ bù phần khuất; ghép lại khớp hình gốc 0 px. `build_skullbeak.py`: khớp xoay và rig.json
   (khung 960, đủ chỗ bay lên). `skullbeak_pose.py`: chân hai đốt đặt cố định bàn chân, có scale. `skullbeak_anims.py`: 7 trạng thái.
-- Chiêu ở `rig/tools/wip/feather_fan.py`, `skyfall_dive.py` (biến `SKULLBEAK_EXTRA`, cách nhau bằng dấu hai chấm).
-- Dựng: `SKULLBEAK_EXTRA=<2 file wip> <venv python> -I rig/tools/build_skullbeak.py source <out>` ("0 px off", "parts 18 anims 13"), chép vào
-  `assets/sprites/units/enemy_skullbeak/rig/` trừ `_*.png`. Các dòng WARN "leg short" (tối đa 11 px) là chấp nhận được.
+- Trạng thái ở `skullbeak_states.py`; chiêu ở `rig/tools/wip/feather_fan.py`, `skyfall_dive.py` (biến `SKULLBEAK_EXTRA`, cách nhau bằng dấu hai chấm).
+  `skullbeak_bake.py` nướng tư thế thành track 60 khung/giây, đầu cánh và đuôi trễ theo như lò xo; `"free"` là chân không bị ghim.
+- Dựng: `SKULLBEAK_EXTRA=<2 file wip> <venv python> -I rig/tools/build_skullbeak.py source <out>` ("0 px off", "parts 18 anims 13"), chép `rig.json` (và hình) vào
+  `assets/sprites/units/enemy_skullbeak/rig/` trừ `_*.png`. Các dòng WARN "leg short" (tối đa 16 px) là chấp nhận được.
 - Xem nhanh không cần game: `pose_sheet.py`; dưới sàn: `floor_check.py` (còn 2 đến 4 px, chưa tới một ô).
 
-## Hiệu ứng
+## Hiệu ứng (`fx/`)
 
-`fx/states.py` và `fx/feathers.py <out>` (dùng `fx/fxkit.py`) vẽ thẳng ra `assets/sprites/vfx/enemy_skullbeak/`, 30 khung/giây: feather_puff,
-stun_stars, feather_fall, dust_puff, feather_dart, wing_arc, wing_arc_down, feather_hit, feather_stuck, lift_gust, dive_streak, dive_impact, ground_crack.
+- `plume.py` là bộ vẽ (lông, khói, màu), `flight.py` đọc vị trí thật của chim từ rig. `states.py <out>` vẽ các tấm của trạng thái;
+  `fan.py <thư mục rig> <out>` và `dive.py <thư mục rig> <out> [tên]` vẽ hai chiêu, nên phải dựng rig trước.
+- Vẽ xong chạy `art_src/enemy_veyrath/fx/pack.py assets/sprites/vfx/enemy_skullbeak` (78 còn 3 MB khi mở).
+- `wire.py <project>/data/enemies.json` ghi lại hiệu ứng và đường bay (`path`) của 5 đòn. Đổi bảng `X` trong `skyfall_dive.py` thì dựng rig, vẽ lại, rồi chạy nó.
 
-Cú lao dùng kiểu tiếp cận mới "dive" của `EnemyMoveDirector`: lượn tới cách hero `diveFrom`, treo 0,1 giây, rồi lao tới `reach` trong `diveMs`;
-thân rơi cùng nhịp trong clip nên đường bay thẳng 45 độ. Đổi `DROP` trong `skyfall_dive.py` thì đổi `diveFrom` theo (`reach` + DROP x 0.8271).
-
-Âm tạm: `tools/audio/skullbeak_cues.json` + `synth_skullbeak.py` (12 âm). Quay demo: `tools/rig/skullbeak_{idle,hurt,stagger,death,attack}_shot.gd`.
-Demo đã duyệt: `build/demo/quai_chim/`.
+Âm thanh: `tools/audio/skullbeak_cues.json` + `synth_skullbeak.py` (17 tiếng, từ bản thu CC0). Quay demo: `tools/rig/skullbeak_{idle,hurt,stagger,death,attack}_shot.gd`,
+có tiếng: `enemy_sound.gd`. Demo đã duyệt: `build/demo/enemy_review/skullbeak/`.

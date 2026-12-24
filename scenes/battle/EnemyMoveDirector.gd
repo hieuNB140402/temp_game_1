@@ -9,8 +9,8 @@ extends Node
 ## approach (attack): "walk" (default) slides in during the cue; "dash" holds still, then rushes in just before the strike (a feint
 ## jerks forward at the feint time first); "none" stays put. "reach" (px) overrides how close he comes (rig.json "reach": a cleaver's length;
 ## a claw or the horns need less). "push" (px): the hero is thrown back by the hit, or slides back on a dodge; negative pulls him in on a hit.
-## "dive" (a flyer, the Skullbeak): it glides to "diveFrom" px from the hero, hangs there DIVE_HANG_SEC, then plunges to "reach" in the last "diveMs"
-## and arrives with the blow (the clip falls with the same quadratic ease over the same time, so the path is a straight line).
+## "path" (a flyer, the Skullbeak): the way across is written out, "path" [[s from the impact, px from the hero], ...] (the height is in the clip). A parry
+## rocks it, and it finds its line again within CATCH_SEC, so the next blow still comes from where it should. Its first hit begins with the wind-up ("early").
 ## "march": he runs in on his own feet (the Gargoyle): the clip plants the feet, "march" [[s from the impact (negative), share of the way], ...] carries the body.
 ## With "early" (Malvok's heavy steps) the walk may begin as soon as the wind-up does, before the cue.
 ## A hit's own "approach" / "reach" / "push" override the attack's (Veyrath's gusts stay put, his dive dashes in).
@@ -22,7 +22,7 @@ extends Node
 ## carries the sheet there ("behind": true draws the sheet behind the hero, the far layer of an effect with depth), "stays": true lets it play although an early press has settled the hit, "aim" turns it along its flight (the sheet drawn flying left), "loop" + "life" (s) keep a looping sheet that long.
 
 const DASH_SEC: float = 0.16
-const DIVE_HANG_SEC: float = 0.1
+const CATCH_SEC: float = 0.28
 const HOME_AFTER_SEC: float = 0.45   # the hero's hop clear of the reaction (_on_defense) plays out before he steps home through the shadows
 
 var hud: BattleHUD
@@ -31,6 +31,8 @@ var _hits: Array = []   # the hits of the attack that began last (the FSM alread
 var _cut: Array = []   # [hit index, sprite]: effects with "until": "defence" (the Lantern Warlock's imps) go the moment their hit is settled, an "on" effect takes over
 var _behind: bool = false   # the hero stands behind the enemy (U Minh Bộ) until the reaction is over
 var _behind_x: float = 0.0
+var _clock: float = 0.0   # battle time; _path_t0: the impact of the hit whose path runs
+var _path_t0: float = 0.0
 
 
 func setup(owner_hud: BattleHUD) -> void:
@@ -53,6 +55,7 @@ func begin() -> bool:
 	var hold: float = float(fsm.moves.hold_ms(fsm))
 	var hits: Array = atk.get("hits", [])
 	_hits = hits
+	hud.enemy_actor.remove_meta(&"regain")
 	var any: bool = false
 	for i: int in range(hits.size()):
 		var hit: Dictionary = hits[i] as Dictionary
@@ -78,7 +81,8 @@ func begin() -> bool:
 		var tw: Tween = actor.create_tween()
 		actor.adopt_action_tween(tw)
 		UnitStance.stop_slide(actor)
-		_march(tw, actor, first, _hero_x() + float(first.get("reach", atk.get("reach", rv.rig.meta.get("reach", 145.0)))), (hold + float(first.get("impactTimeMs", 0))) / 1000.0)
+		if first.has("path"): _path(first, -(hold + float(first.get("impactTimeMs", 0))) / 1000.0)
+		else: _march(tw, actor, first, _hero_x() + float(first.get("reach", atk.get("reach", rv.rig.meta.get("reach", 145.0)))), (hold + float(first.get("impactTimeMs", 0))) / 1000.0)
 	return any
 
 
@@ -89,6 +93,31 @@ func _march(tw: Tween, actor: UnitActor, hit: Dictionary, target: float, tti: fl
 		var at: float = float((v as Array)[0]) / float(hud.fsm.active_attack.get("speed", 1.0))
 		tw.tween_property(actor, "position:x", lerpf(from, target, float((v as Array)[1])), maxf(0.001, at - clock))
 		clock = maxf(clock, at)
+
+
+## From `now` (s from the hit's impact) along the hit's "path"; a start off the line (a parry rocked it by `push`) is made good within CATCH_SEC.
+func _path(hit: Dictionary, now: float, push: float = 0.0) -> void:
+	var actor: UnitActor = hud.enemy_actor
+	var atk: Dictionary = hud.fsm.active_attack
+	var tw: Tween = actor.create_tween()
+	actor.adopt_action_tween(tw)
+	_path_t0 = _clock - now
+	actor.set_meta(&"regain", func() -> void: if hud.fsm.active_attack == atk: _path(hit, _clock - _path_t0, UnitStance.KNOCK_PX))
+	var spd: float = float(atk.get("speed", 1.0))
+	var x0: float = _hero_x()
+	var on: float = NAN   # where the line is now
+	var at0: float = now
+	for v: Variant in hit.get("path", []):
+		var at: float = float((v as Array)[0]) / spd
+		var x: float = float((v as Array)[1])
+		if is_nan(on) or at <= now: on = x
+		if at <= now: continue
+		var off: float = (actor.position.x + push - x0 - on) * maxf(0.0, 1.0 - (at - now) / CATCH_SEC)
+		tw.tween_property(actor, "position:x", x0 + x + off, maxf(0.001, at - at0))
+		at0 = at
+
+
+func _process(delta: float) -> void: _clock += delta
 
 
 func _wave(serial: int, idx: int, from: String, sec: float) -> void:
@@ -167,6 +196,9 @@ func approach(sec: float, tti: float) -> void:
 	var mode: String = str(hit.get("approach", atk.get("approach", "walk")))
 	if mode == "none" or bool(hit.get("early", false)): return
 	UnitStance.stop_slide(actor)
+	if mode == "path":
+		_path(hit, -tti)
+		return
 	if actor.rig_view() == null or (mode == "walk" and not _has_clips(atk)):
 		actor.play_telegraph_approach(_hero_x(), sec)
 		return
@@ -179,13 +211,6 @@ func approach(sec: float, tti: float) -> void:
 		return
 	if mode == "march":
 		_march(tw, actor, hit, target, tti)
-		return
-	if mode == "dive":
-		var plunge: float = float(hit.get("diveMs", 180)) / 1000.0
-		tw.tween_property(actor, "position:x", _hero_x() + float(hit.get("diveFrom", 320.0)), maxf(0.05, tti - plunge - DIVE_HANG_SEC)).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-		tw.tween_interval(DIVE_HANG_SEC)
-		tw.tween_callback(actor.spawn_afterimage_trail.bind(5, 0.03, Color(0.42, 0.16, 0.26, 0.6)))
-		tw.tween_property(actor, "position:x", target, plunge).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 		return
 	var feint: float = float(hit.get("feintOffsetMs", 0)) / 1000.0
 	var wait: float = maxf(0.0, sec - DASH_SEC)

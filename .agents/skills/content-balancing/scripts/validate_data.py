@@ -162,8 +162,8 @@ def validate(data_dir: Path, assets_dir: Path | None) -> List[str]:
             for sid in atk.get("reactTo", []):
                 if sid not in skill_ids:
                     errors.append(f"[{actx}] reactTo names an unknown skill '{sid}'")
-            if atk.get("approach", "walk") not in ("walk", "dash", "dive", "march", "none"):
-                errors.append(f"[{actx}] approach must be walk, dash, dive, march or none")
+            if atk.get("approach", "walk") not in ("walk", "dash", "path", "march", "none"):
+                errors.append(f"[{actx}] approach must be walk, dash, path, march or none")
             if int(atk.get("maxPhase", 99)) < int(atk.get("phase", 1)):
                 errors.append(f"[{actx}] maxPhase below phase")
             for hit in atk.get("hits", []):
@@ -176,8 +176,12 @@ def validate(data_dir: Path, assets_dir: Path | None) -> List[str]:
                 check_keys(hit, ["telegraphCueMs", "impactTimeMs", "damageMultiplier", "canParry", "canDodge"], hctx, errors)
                 if not isinstance(hit.get("rend", False), bool):
                     errors.append(f"[{hctx}] rend must be true or false")
-                if hit.get("approach", "walk") not in ("walk", "dash", "dive", "march", "none"):
-                    errors.append(f"[{hctx}] approach must be walk, dash, dive, march or none")
+                if hit.get("approach", "walk") not in ("walk", "dash", "path", "march", "none"):
+                    errors.append(f"[{hctx}] approach must be walk, dash, path, march or none")
+                if "path" in (hit.get("approach"), atk.get("approach")):   # [[s from the impact, px from the hero], ...], in order, running through the blow
+                    line = hit.get("path", [])
+                    if len(line) < 2 or any(len(p) != 2 for p in line) or [p[0] for p in line] != sorted(p[0] for p in line) or not line[0][0] < 0 <= line[-1][0]:
+                        errors.append(f"[{hctx}] 'path' must run in order from before the blow to after it")
                 if "march" in (hit.get("approach"), atk.get("approach")):   # [[s from the impact, share of the way], ...], there by the blow
                     way = hit.get("march", [])
                     if not way or [v[0] for v in way] != sorted(v[0] for v in way) or way[-1][0] > 0 or way[-1][1] != 1.0:

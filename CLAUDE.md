@@ -7,7 +7,7 @@ Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
   encryption, safe area). It also says which spec in `docs/ai_specs/` to read for each feature.
 - `.claude/rules/scene-files.md`: before hand-editing `.tscn`, `.tres`, `.uid`, `project.godot` or `export_presets.cfg`.
-- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.54).
+- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.56).
 - `docs/TODO.md`: what is still open, in Vietnamese.
 
 ## Working with the owner
@@ -188,7 +188,8 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
   Parry is gold and dodge is red everywhere. Batch 3 (6 backgrounds) waits for the owner's images (`art_src/asset_prompt/BACKGROUND_PROMPT.md`).
 
 **The Skullbeak (PLAN Task 20.12, 2026-12-23):** a normal B enemy, a giant skull-headed crow (`art_src/enemy_skullbeak/`, read its `design_turns.md` for the build commands), cut into 18 parts from the owner's one flat picture on the 128 grid; Feather Fan and Skyfall Dive, all parryable.
-  Placed 2026-12-23: every normal node and the modes' NORMAL pools draw one of the four B enemies; its stats 250 / 36 / 10 / Break 130 come from a sim and are approved (spec 11 section 4). A flyer's plunge is `EnemyMoveDirector` approach "dive".
+  Placed 2026-12-23: every normal node and the modes' NORMAL pools draw one of the four B enemies; its stats 250 / 36 / 10 / Break 130 come from a sim and are approved (spec 11 section 4). Motion, effects and sounds redone on 2026-12-24 (Task 20.56): both attacks are baked wing beats (`skullbeak_bake.py`: straight wrist on the way down, folded on the way up),
+  and the dive's way across is `EnemyMoveDirector` approach "path", written by `fx/wire.py` out of the clip. The owner's taste here: few, small, logical effects (one feather a beat; three long threads of air on the bird's real way), a wing never turned under the body ("broken").
 
 **Music (PLAN Task 20.13, 2026-12-23):** two tracks from the owner, `theme` (Home) and `battle` (every fight, bosses too), data in `data/audio.json` `music`, played by `MusicPlayer` (`AudioManager.play_music(key)`; spec 04).
   A new or changed track goes through `<venv python> -I tools/audio/make_music.py <folder with the mp3s> <out>` (needs numpy, scipy and GStreamer; set `TMPDIR` to a disk folder); copy its `loopStartSec` into the data. The loop is set in code: leave the `.import` files alone. `test_music` checks the joint on the engine's own output.
@@ -224,7 +225,7 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
 **The gear, 16 items in five ranks (PLAN Task 20.24, 2026-12-23):** 4 kinds a slot, one picture each, 80 items (`eq_<kind>_<rank>`; spec 10 section 3). `data/equipment.json` is generated: edit `tools/sim/gear_kinds.json`, run `tools/sim/build_gear.py`, measure with `tools/sim/gear_sim.gd`.
   Any 3 of one slot and rank merge and the player keeps one of the three kinds. This replaces the "20 items" and "3 identical items" of Phase 1 above. The RING slot reads ACCESSORY on screen.
 
-**The enemies reworked one by one (PLAN Task 20.21, 2026-12-23):** all but the Skullbeak have new states, attacks and effects (idles kept, no number changed); how to build and what each file does is in each enemy's `design_turns.md` (Malvok: `rig/README.md`).
+**The enemies reworked one by one (PLAN Task 20.21, 2026-12-23):** all have new states, attacks and effects (the Skullbeak since Task 20.56) (idles kept, no number changed); how to build and what each file does is in each enemy's `design_turns.md` (Malvok: `rig/README.md`).
   The owner's rules: the weapon arm is drawn under the body and behind the head; an empty hand rises from below in front of the face, over the head, and strikes straight down; never flip, squash or spin the whole picture; no gaps at the joints; a rock or blade touches the hero in the frame the hit is settled, and a dodge clears it.
   New effects use the hero's pixel (4.96 pt), 3 or 4 flat tones, no translucent copies. After changing a clip: run that enemy's `fx/trail.py` again and retime its cues (`tools/audio/<enemy>_cues.json` and `data/audio.json`). After drawing a Veyrath sheet: `fx/pack.py` (spec 04, "Enemy attack clips and effects").
 

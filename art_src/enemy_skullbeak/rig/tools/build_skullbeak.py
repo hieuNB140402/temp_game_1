@@ -60,7 +60,7 @@ def main() -> None:
     order = {p["name"]: p for p in parts}
     rig = {"size": SIZE, "scale": 1, "display": DISPLAY, "filter": "linear", "offset": [-ANCHOR[0], -ANCHOR[1]], "ground": list(ANCHOR), "grid": G,
            "parts": parts, "weapon": {"joint": "head", "tip": points["beak"][1]}, "reach": 230, "anims": skullbeak_anims.build(order),
-           "eyes": [points["eye"][1]], "eye_colors": ["d01828", "ff8070", "8a1020"], "ash_colors": {"ember": "c03040", "fade": "3a2030", "ash": "1a1820"},
+           "eyes": [points["eye"][1]], "eye_colors": ["d01828", "ff8070", "8a1020"], "ash_colors": {"ember": "5a1a28", "fade": "1c1c28", "ash": "0c0b12"},
            "dissolve_h": 420, "fx_points": points, "smears": [], "bursts": {}}
     for mod in skullbeak_anims.EXTRA:
         meta = getattr(mod, "META", {})
@@ -70,7 +70,7 @@ def main() -> None:
         for key in ("rims", "loops"):
             if meta.get(key): rig.setdefault(key, []).extend(meta[key])
     rig["anims"]["rest"] = {"duration": 1.0, "loop": True, "tracks": []}
-    (out / "rig.json").write_text(json.dumps(rig, indent=1, ensure_ascii=False))
+    (out / "rig.json").write_text(json.dumps(rig, separators=(",", ":"), ensure_ascii=False) + "\n")
     im = Image.fromarray(art)
     im.crop((8, 14, 58, 64)).resize((200, 200), Image.NEAREST).save(out / "portrait.png")
     print("parts", len(parts), "anims", len(rig["anims"]))

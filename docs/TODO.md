@@ -104,8 +104,7 @@ Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đ�
 - [ ] Gắn nền theo chương và trận boss; mỗi màn trong chương đổi nhẹ ánh sáng, thời tiết; các chế độ dùng lại nền hợp với kẻ địch.
 - [ ] Chạy test, xem bộ nhớ và FPS trên Pixel 3.
 
-**Quái thường Skullbeak, Quạ Mỏ Sọ (Task 20.12, 2026-12-23): đã vào game, chia đều chỗ với 3 quái thường kia** (42 nút thường, Trial, Abyss, Treasure). Rig 18 bộ phận, 7 trạng thái, 2 chiêu (Feather Fan, Skyfall Dive), đều đã duyệt. Việc còn lại:
-- [ ] Âm thanh thật (đang là 12 âm tạm, `tools/audio/skullbeak_cues.json`).
+**Quái thường Skullbeak, Quạ Mỏ Sọ (Task 20.12, 2026-12-23): đã vào game, chia đều chỗ với 3 quái thường kia** (42 nút thường, Trial, Abyss, Treasure). Rig 18 bộ phận, 7 trạng thái, 2 chiêu (Feather Fan, Skyfall Dive); động tác, hiệu ứng và âm thanh làm lại, đã duyệt (Task 20.56, 2026-12-24). Việc còn lại:
 - [ ] Chạy thử trên Pixel 3.
 
 **Nhạc theme và nhạc trận (Task 20.13, 2026-12-23): đã vào game**, lặp liền mạch, chuyển mờ dần. Việc còn lại:

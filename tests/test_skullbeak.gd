@@ -1,8 +1,8 @@
 extends SceneTree
 ## Headless tests for the Skullbeak (data/enemies.json "enemy_skullbeak", approved 2026-12-23): a normal enemy, a giant crow with a skull for
 ## a head, cut from the owner's one flat picture. Its data (stats from a sim, approved 2026-12-23, two attacks, multipliers, every hit parried or dodged, the clips
-## with hit times, the plumes flying as projectiles, the plunge), its Vietnamese, its sounds, its place (one of the five B enemies every normal
-## node and every mode's NORMAL pool draws from, since the owner's word of 2026-12-23) and real enemy turns, the "dive" approach of EnemyMoveDirector among them (a real battle scene).
+## with hit times, the effects of each outcome, the way across written out), its Vietnamese, its sounds, its place (one of the five B enemies every normal
+## node and every mode's NORMAL pool draws from, since the owner's word of 2026-12-23) and real enemy turns, the "path" approach of EnemyMoveDirector among them (a real battle scene).
 ##   godot --headless --path . -s tests/test_skullbeak.gd        (prints SKULLBEAKTEST pass=N fail=M)
 var ok: int = 0
 var bad: int = 0
@@ -94,9 +94,9 @@ func test_data() -> void:
 	var sheets_ok: bool = true
 	var points_ok: bool = true
 	var chain_ok: bool = true
-	var thrown: Array = []
+	var outcomes: bool = true
 	for a: Variant in e["attacks"]:
-		var end_at: float = -1.0   # the clips of an attack follow each other without a gap
+		var end_at: float = -1.0   # the clips of an attack leave no gap
 		for h: Variant in (a as Dictionary)["hits"]:
 			var hit: Dictionary = h as Dictionary
 			mults.append(float(hit["damageMultiplier"]))
@@ -104,28 +104,50 @@ func test_data() -> void:
 			var clip: Dictionary = anims.get(str(hit["clip"]), {}) as Dictionary
 			clips_ok = clips_ok and clip.has("hit")
 			var start: float = float(hit["impactTimeMs"]) / 1000.0 - float(clip.get("hit", 0.0))
-			if end_at > -1.0 and absf(start - end_at) > 0.011: chain_ok = false
+			if end_at > -1.0 and start - end_at > 0.011: chain_ok = false
 			end_at = start + float(clip.get("duration", 0.0))
-			var n: int = 0
+			var on: Array = []
 			for f: Variant in hit["fx"]:
 				var fx: Dictionary = f as Dictionary
 				if fx.has("id"): sheets_ok = sheets_ok and FileAccess.file_exists(str(fx["id"]) + "/sheet.json")
 				if fx.has("at"): points_ok = points_ok and (str(fx["at"]).begins_with("hero_") or pts.has(str(fx["at"])))
-				if str(fx.get("to", "")) == "hero_chest": n += 1
-			thrown.append(n)
+				if fx.has("on"): on.append(str(fx["on"]))
+			outcomes = outcomes and on.has("HIT") and on.has("PARRY")
 	chk("multipliers 0.6 + 0.8 and 0.6 + 0.6 + 1.0", mults == [0.6, 0.8, 0.6, 0.6, 1.0])
 	chk("every hit can be parried and dodged (the owner's choice)", open_all)
 	chk("every hit has its own clip with a hit time", clips_ok)
 	chk("the clips of a combo follow each other without a gap", chain_ok)
 	chk("every effect sheet and rig point exists", sheets_ok and points_ok)
-	chk("plumes fly at the hero on the flicks, none on the plunge %s" % str(thrown), thrown == [5, 7, 5, 6, 0])
+	chk("a blow that lands and a blow that is parried look different on every hit", outcomes)
+	test_path(attack(fsm, DIVE)["hits"] as Array)
 	chk("the states are there", ["idle", "hurt", "stagger", "stunned", "hurt_stunned", "recover", "defeated"].all(func(n: String) -> bool: return anims.has(n)))
 	chk("18 parts on the 128 grid's pixel: 4 rig px an art pixel at 0.8271", (rig["parts"] as Array).size() == 18 and int(rig.get("grid", 0)) == 4 and is_equal_approx(float(rig.get("display", 0.0)), 0.8271))
 	var vi: Dictionary = _json("res://data/i18n/vi_battle.json")
 	chk("its name and moves have their Vietnamese", vi.has("Feather Fan") and vi.has("Skyfall Dive") and _json("res://data/i18n/vi_data_b.json").has("Skullbeak"))
 	var snd: Dictionary = (_json("res://data/audio.json")["enemies"] as Dictionary).get(ID, {}) as Dictionary
-	chk("every attack clip and the death have sounds", ["atk_fan_1", "atk_fan_2", "atk_dive_1", "atk_dive_2", "atk_dive_3", "defeated"].all(
+	chk("every attack clip and the death have sounds", ["atk_fan_1", "atk_fan_2", "atk_dive_1", "atk_dive_2", "atk_dive_3", "hurt", "stagger", "recover", "defeated"].all(
 			func(c: String) -> bool: return (snd.get("clips", {}) as Dictionary).has(c)))
+
+
+## The dive's way across: every hit takes the line up where the one before it is at that moment; it strikes from close by and stabs from the corner.
+func test_path(hits: Array) -> void:
+	var joined: bool = true
+	var close: bool = true
+	for i: int in range(hits.size()):
+		var way: Array = hits[i]["path"] as Array
+		close = close and absf(_on(way, 0.0) - [146.0, 144.0, 206.0][i]) < 8.0
+		if i == 0: continue
+		var t: float = float(way[0][0]) + (float(hits[i]["impactTimeMs"]) - float(hits[i - 1]["impactTimeMs"])) / 1000.0
+		joined = joined and absf(_on(hits[i - 1]["path"] as Array, t) - float(way[0][1])) < 12.0
+	chk("the dive's three paths join into one flight", joined)
+	chk("claw, claws and beak strike from their own distance", close)
+	chk("it stabs from the right corner of the screen", _on(hits[2]["path"] as Array, -0.25) > 600.0)
+
+
+func _on(way: Array, t: float) -> float:
+	for i: int in range(1, way.size()):
+		if t <= float(way[i][0]): return lerpf(float(way[i - 1][1]), float(way[i][1]), inverse_lerp(float(way[i - 1][0]), float(way[i][0]), t))
+	return float(way[-1][1])
 
 
 func test_pools() -> void:
@@ -169,7 +191,7 @@ func test_turns() -> void:
 	chk("all three dodged: no damage", int(r[1]) == 0 and (r[0] as Array).size() == 3)
 
 
-## A real battle scene: during the plunge it leaves its place, strikes about `reach` from the hero, then goes home.
+## A real battle scene: it rakes, rakes again, backs off to the corner, stabs, and goes home; a parry (`first`) rocks it, yet the next blow comes from its place.
 func test_dive() -> void:
 	var em: Node = root.get_node("ExpeditionManager")
 	em.call("start_stage_expedition", 1, 1)
@@ -186,26 +208,36 @@ func test_dive() -> void:
 	for n: Node in sc.find_children("*", "UnitActor", true, false):
 		if (n as UnitActor).is_player: hero = n as UnitActor
 		else: bird = n as UnitActor
-	var g: int = 0
-	while f.current_state != BattleFSM.State.PLAYER_DECISION and g < 3000:
-		await process_frame
-		g += 1
-	var home: float = bird.position.x
-	f.moves.pending = {}
-	f.active_attack = f.moves.shaped(f, attack(f, DIVE))
-	f.skip_turn()
-	g = 0
-	var near: float = 9999.0
-	var early: float = 0.0
-	while g < 6000:
-		await process_frame
-		g += 1
-		if f.hit_index < 2: early = maxf(early, absf(bird.position.x - home))
-		near = minf(near, bird.position.x - hero.position.x)
-		if f.current_state == BattleFSM.State.PLAYER_DECISION and g > 10: break
-	chk("it stays over its place while it throws (%.0f px)" % early, early < 60.0)
-	chk("the plunge ends about 165 px from the hero (%.0f)" % near, near > 90.0 and near < 200.0)
-	for i: int in range(240): await process_frame
-	chk("it is home again (%.0f px off)" % absf(bird.position.x - home), absf(bird.position.x - home) < 4.0)
+	for first: String in ["NONE", "PARRY"]:
+		var g: int = 0
+		while f.current_state != BattleFSM.State.PLAYER_DECISION and g < 9000:
+			await process_frame
+			g += 1
+		for i: int in range(120): await process_frame
+		var home: float = bird.position.x
+		f.moves.pending = {}
+		f.active_attack = f.moves.shaped(f, attack(f, DIVE))
+		f.skip_turn()
+		g = 0
+		var tapped: bool = false
+		var corner: float = 0.0
+		var at: Array = [9999.0, 9999.0, 9999.0]
+		while g < 9000:
+			await process_frame
+			g += 1
+			var dist: float = bird.position.x - hero._home_pos.x
+			if f.current_state == BattleFSM.State.PLAYER_DECISION and g > 10: break
+			if f.current_state != BattleFSM.State.ENEMY_HIT_RESOLVE: continue
+			var i: int = f.hit_index
+			var late: int = f._state_elapsed_ms - int((f.active_attack["hits"] as Array)[i]["impactTimeMs"])
+			if late >= 0 and at[i] > 9000.0: at[i] = dist
+			if i == 2 and late < 0: corner = maxf(corner, dist)
+			if i == 0 and late >= 0 and first == "PARRY" and not tapped:
+				tapped = true
+				chk("the first rake is parried", str(f.submit_defense_tap("PARRY").get("result", "")).ends_with("PARRY"))
+		chk("%s: the second rake comes from its distance, the stab too (%s)" % [first, str(at)], absf(at[1] - 144.0) < 40.0 and absf(at[2] - 200.0) < 80.0)
+		chk("%s: between them it hangs in the right corner (%.0f)" % [first, corner], corner > 600.0)
+		for i: int in range(240): await process_frame
+		chk("%s: it is home again (%.0f px off)" % [first, absf(bird.position.x - home)], absf(bird.position.x - home) < 4.0)
 	sc.queue_free()
 	await process_frame

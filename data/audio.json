@@ -550,96 +550,6 @@
       "delayMs": 0,
       "pitchVariance": 0.05
     },
-    "skullbeak_sk_wake": {
-      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_wake.wav",
-      "volumeDb": -7,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "skullbeak_sk_rustle": {
-      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_rustle.wav",
-      "volumeDb": -11,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "skullbeak_sk_flick": {
-      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_flick.wav",
-      "volumeDb": -5,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "skullbeak_sk_quills": {
-      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_quills.wav",
-      "volumeDb": -2,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "skullbeak_sk_quills_down": {
-      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_quills_down.wav",
-      "volumeDb": -1,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "skullbeak_sk_lift": {
-      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_lift.wav",
-      "volumeDb": -4,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "skullbeak_sk_wing": {
-      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_wing.wav",
-      "volumeDb": -8,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "skullbeak_sk_screech": {
-      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_screech.wav",
-      "volumeDb": -3,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "skullbeak_sk_pierce": {
-      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_pierce.wav",
-      "volumeDb": 0,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "skullbeak_sk_hurt": {
-      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_hurt.wav",
-      "volumeDb": -8,
-      "delayMs": 0,
-      "pitchVariance": 0.09
-    },
-    "skullbeak_sk_groan": {
-      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_groan.wav",
-      "volumeDb": -5,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "skullbeak_sk_rise": {
-      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_rise.wav",
-      "volumeDb": -5,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "skullbeak_sk_deathcry": {
-      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_deathcry.wav",
-      "volumeDb": -3,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "skullbeak_sk_fall": {
-      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_fall.wav",
-      "volumeDb": -5,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "skullbeak_sk_ash": {
-      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_ash.wav",
-      "volumeDb": -5,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
     "lantern_warlock_wl_whisper": {
       "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_whisper.wav",
       "volumeDb": -7,
@@ -2193,6 +2103,108 @@
       "volumeDb": 0.0,
       "delayMs": 0,
       "pitchVariance": 0.04
+    },
+    "skullbeak_sk_wake": {
+      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_wake.wav",
+      "volumeDb": -7,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "skullbeak_sk_rustle": {
+      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_rustle.wav",
+      "volumeDb": -11,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "skullbeak_sk_flick": {
+      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_flick.wav",
+      "volumeDb": -5,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "skullbeak_sk_quills": {
+      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_quills.wav",
+      "volumeDb": -2,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "skullbeak_sk_quills_down": {
+      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_quills_down.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "skullbeak_sk_lift": {
+      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_lift.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "skullbeak_sk_wing": {
+      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_wing.wav",
+      "volumeDb": -8,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "skullbeak_sk_rake": {
+      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_rake.wav",
+      "volumeDb": -2,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "skullbeak_sk_rake_both": {
+      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_rake_both.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "skullbeak_sk_screech": {
+      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_screech.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "skullbeak_sk_pierce": {
+      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_pierce.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "skullbeak_sk_hurt": {
+      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_hurt.wav",
+      "volumeDb": -8,
+      "delayMs": 0,
+      "pitchVariance": 0.09
+    },
+    "skullbeak_sk_groan": {
+      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_groan.wav",
+      "volumeDb": -5,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "skullbeak_sk_rise": {
+      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_rise.wav",
+      "volumeDb": -5,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "skullbeak_sk_deathcry": {
+      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_deathcry.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "skullbeak_sk_fall": {
+      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_fall.wav",
+      "volumeDb": -5,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "skullbeak_sk_ash": {
+      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_ash.wav",
+      "volumeDb": -5,
+      "delayMs": 0,
+      "pitchVariance": 0.05
     }
   },
   "defaults": {
@@ -2539,7 +2551,33 @@
         },
         "sk_karma_sever": {
           "start": {
-            "layers": [{"key": "hs_sever_draw", "delayMs": 770}, {"key": "hs_realm_leap", "delayMs": 300}, {"key": "hs_sever_dash", "delayMs": 945}, {"key": "hs_hit_slash", "delayMs": 920}, {"key": "hs_sever_souls", "delayMs": 1070, "volumeDb": -6}, {"key": "hs_sheathe", "delayMs": 2020}]
+            "layers": [
+              {
+                "key": "hs_sever_draw",
+                "delayMs": 770
+              },
+              {
+                "key": "hs_realm_leap",
+                "delayMs": 300
+              },
+              {
+                "key": "hs_sever_dash",
+                "delayMs": 945
+              },
+              {
+                "key": "hs_hit_slash",
+                "delayMs": 920
+              },
+              {
+                "key": "hs_sever_souls",
+                "delayMs": 1070,
+                "volumeDb": -6
+              },
+              {
+                "key": "hs_sheathe",
+                "delayMs": 2020
+              }
+            ]
           },
           "impact": "none",
           "impactCrit": "none"
@@ -5327,12 +5365,16 @@
               "delayMs": 30
             },
             {
+              "key": "skullbeak_sk_wing",
+              "delayMs": 190
+            },
+            {
               "key": "skullbeak_sk_rustle",
-              "delayMs": 200
+              "delayMs": 330
             },
             {
               "key": "skullbeak_sk_flick",
-              "delayMs": 640
+              "delayMs": 590
             },
             {
               "key": "skullbeak_sk_quills",
@@ -5348,31 +5390,55 @@
             },
             {
               "key": "skullbeak_sk_rustle",
-              "delayMs": 120
+              "delayMs": 100
             },
             {
               "key": "skullbeak_sk_lift",
-              "delayMs": 360
+              "delayMs": 370
             },
             {
               "key": "skullbeak_sk_wing",
-              "delayMs": 720
+              "delayMs": 710
             },
             {
-              "key": "skullbeak_sk_flick",
-              "delayMs": 1080
+              "key": "skullbeak_sk_rake",
+              "delayMs": 1140
+            }
+          ]
+        },
+        "defeated": {
+          "layers": [
+            {
+              "key": "skullbeak_sk_deathcry",
+              "delayMs": 40
             },
             {
-              "key": "skullbeak_sk_quills",
-              "delayMs": 1220
+              "key": "skullbeak_sk_wing",
+              "delayMs": 430
+            },
+            {
+              "key": "skullbeak_sk_fall",
+              "delayMs": 1160
+            },
+            {
+              "key": "skullbeak_sk_wake",
+              "delayMs": 1540
+            },
+            {
+              "key": "skullbeak_sk_ash",
+              "delayMs": 1900
             }
           ]
         },
         "atk_fan_2": {
           "layers": [
             {
+              "key": "skullbeak_sk_rustle",
+              "delayMs": 60
+            },
+            {
               "key": "skullbeak_sk_flick",
-              "delayMs": 290
+              "delayMs": 250
             },
             {
               "key": "skullbeak_sk_quills_down",
@@ -5383,12 +5449,12 @@
         "atk_dive_2": {
           "layers": [
             {
-              "key": "skullbeak_sk_flick",
-              "delayMs": 300
+              "key": "skullbeak_sk_wing",
+              "delayMs": 200
             },
             {
-              "key": "skullbeak_sk_quills_down",
-              "delayMs": 440
+              "key": "skullbeak_sk_rake_both",
+              "delayMs": 560
             }
           ]
         },
@@ -5396,15 +5462,23 @@
           "layers": [
             {
               "key": "skullbeak_sk_wing",
-              "delayMs": 40
+              "delayMs": 190
+            },
+            {
+              "key": "skullbeak_sk_wing",
+              "delayMs": 430
             },
             {
               "key": "skullbeak_sk_screech",
-              "delayMs": 230
+              "delayMs": 620
             },
             {
               "key": "skullbeak_sk_pierce",
-              "delayMs": 580
+              "delayMs": 840
+            },
+            {
+              "key": "skullbeak_sk_wing",
+              "delayMs": 1330
             }
           ]
         },
@@ -5437,22 +5511,6 @@
             {
               "key": "skullbeak_sk_rise",
               "delayMs": 40
-            }
-          ]
-        },
-        "defeated": {
-          "layers": [
-            {
-              "key": "skullbeak_sk_deathcry",
-              "delayMs": 40
-            },
-            {
-              "key": "skullbeak_sk_fall",
-              "delayMs": 1020
-            },
-            {
-              "key": "skullbeak_sk_ash",
-              "delayMs": 1800
             }
           ]
         }

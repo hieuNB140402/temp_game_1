@@ -10,10 +10,13 @@
     ],
     "atk_dive_1": [
      20
+    ],
+    "defeated": [
+     1540
     ]
    },
    "priority": 2,
-   "moment": "Mở chiêu: hạ sọ, khò khè",
+   "moment": "Mở chiêu: hạ sọ, khò khè; chết: tiếng kêu cuối",
    "length": "0.5 s",
    "feel": "rè, xương lách cách",
    "volumeDb": -7,
@@ -23,14 +26,17 @@
    "id": "sk_rustle",
    "clips": {
     "atk_fan_1": [
-     200
+     330
+    ],
+    "atk_fan_2": [
+     60
     ],
     "atk_dive_1": [
-     120
+     100
     ]
    },
    "priority": 2,
-   "moment": "Cụp cánh lấy đà",
+   "moment": "Nâng cánh lấy đà",
    "length": "0.35 s",
    "feel": "lông cọ nhau",
    "volumeDb": -11,
@@ -40,20 +46,14 @@
    "id": "sk_flick",
    "clips": {
     "atk_fan_1": [
-     640
+     590
     ],
     "atk_fan_2": [
-     290
-    ],
-    "atk_dive_1": [
-     1080
-    ],
-    "atk_dive_2": [
-     300
+     250
     ]
    },
    "priority": 1,
-   "moment": "Phẩy cánh bắn lông",
+   "moment": "Quạt cánh bắn lông",
    "length": "0.35 s",
    "feel": "da nặng quất gió",
    "volumeDb": -5,
@@ -64,15 +64,12 @@
    "clips": {
     "atk_fan_1": [
      800
-    ],
-    "atk_dive_1": [
-     1220
     ]
    },
    "priority": 1,
-   "moment": "Lông cắm trúng hero, chạm ở 120 ms",
-   "length": "0.55 s",
-   "feel": "loạt dao nhỏ, đanh",
+   "moment": "Chiếc lông cắm trúng hero, chạm ở 120 ms",
+   "length": "0.5 s",
+   "feel": "một con dao nhỏ, đanh",
    "volumeDb": -2,
    "pitchVariance": 0.05
   },
@@ -81,15 +78,12 @@
    "clips": {
     "atk_fan_2": [
      420
-    ],
-    "atk_dive_2": [
-     440
     ]
    },
    "priority": 1,
-   "moment": "Loạt lông dày từ trên cao, chạm ở 140 ms",
-   "length": "0.6 s",
-   "feel": "nhiều dao hơn, nặng hơn",
+   "moment": "Chiếc lông thứ hai, bắn từ trên không, chạm ở 140 ms",
+   "length": "0.55 s",
+   "feel": "một con dao, nặng hơn",
    "volumeDb": -1,
    "pitchVariance": 0.05
   },
@@ -97,7 +91,7 @@
    "id": "sk_lift",
    "clips": {
     "atk_dive_1": [
-     360
+     370
     ]
    },
    "priority": 1,
@@ -110,29 +104,68 @@
   {
    "id": "sk_wing",
    "clips": {
+    "atk_fan_1": [
+     190
+    ],
     "atk_dive_1": [
-     720
+     710
+    ],
+    "atk_dive_2": [
+     200
     ],
     "atk_dive_3": [
-     40
+     190,
+     430,
+     1330
+    ],
+    "defeated": [
+     430
     ]
    },
    "priority": 2,
-   "moment": "Vỗ cánh giữ độ cao",
+   "moment": "Vỗ cánh",
    "length": "0.4 s",
    "feel": "da và gió",
    "volumeDb": -8,
    "pitchVariance": 0.05
   },
   {
-   "id": "sk_screech",
+   "id": "sk_rake",
    "clips": {
-    "atk_dive_3": [
-     230
+    "atk_dive_1": [
+     1140
     ]
    },
    "priority": 1,
-   "moment": "Rít báo cú lao",
+   "moment": "Sà xuống cào một chân, chạm ở 160 ms",
+   "length": "0.55 s",
+   "feel": "gió rít tới, vuốt xé đanh",
+   "volumeDb": -2,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "sk_rake_both",
+   "clips": {
+    "atk_dive_2": [
+     560
+    ]
+   },
+   "priority": 1,
+   "moment": "Lượn lại cào hai chân, chạm ở 160 ms",
+   "length": "0.65 s",
+   "feel": "hai nhát xé liền nhau, nặng hơn",
+   "volumeDb": -1,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "sk_screech",
+   "clips": {
+    "atk_dive_3": [
+     620
+    ]
+   },
+   "priority": 1,
+   "moment": "Ở góc trời: thét trước khi đâm xuống",
    "length": "0.45 s",
    "feel": "tiếng thét kéo trầm, rách",
    "volumeDb": -3,
@@ -142,11 +175,11 @@
    "id": "sk_pierce",
    "clips": {
     "atk_dive_3": [
-     580
+     840
     ]
    },
    "priority": 1,
-   "moment": "Mỏ đâm từ trên trời, đất nứt, chạm ở 200 ms",
+   "moment": "Mỏ đâm chéo xuống, đất nứt, chạm ở 200 ms",
    "length": "1 s",
    "feel": "thép đanh, xương, đá vỡ, gió ma",
    "volumeDb": 0,
@@ -177,8 +210,8 @@
     ]
    },
    "priority": 2,
-   "moment": "Choáng: cánh bung, chúi xuống",
-   "length": "1 s",
+   "moment": "Choáng: bị hất lên, vỗ loạng choạng, sụp xuống",
+   "length": "1.05 s",
    "feel": "khò khè chìm xuống",
    "volumeDb": -5,
    "pitchVariance": 0.05
@@ -191,8 +224,8 @@
     ]
    },
    "priority": 2,
-   "moment": "Hết choáng: dựng dậy, xòe cánh thét",
-   "length": "0.9 s",
+   "moment": "Hết choáng: dựng dậy, đập cánh, thét",
+   "length": "0.95 s",
    "feel": "khò khè, cánh, thét",
    "volumeDb": -5,
    "pitchVariance": 0.05
@@ -205,9 +238,9 @@
     ]
    },
    "priority": 1,
-   "moment": "Chết: thét gãy rồi khò khè",
-   "length": "1.2 s",
-   "feel": "thét rách, chìm dần",
+   "moment": "Chết: thét gãy, bay lên, cánh gãy",
+   "length": "1.15 s",
+   "feel": "thét rách, xương gãy, chìm dần",
    "volumeDb": -3,
    "pitchVariance": 0.05
   },
@@ -215,11 +248,11 @@
    "id": "sk_fall",
    "clips": {
     "defeated": [
-     1020
+     1160
     ]
    },
    "priority": 1,
-   "moment": "Đổ sấp xuống đá",
+   "moment": "Rơi sấp xuống đá",
    "length": "0.6 s",
    "feel": "ngực, sọ xương, cánh",
    "volumeDb": -5,
@@ -229,13 +262,13 @@
    "id": "sk_ash",
    "clips": {
     "defeated": [
-     1800
+     1900
     ]
    },
    "priority": 1,
-   "moment": "Cháy thành tro",
-   "length": "1.1 s",
-   "feel": "lửa trầm, xương lách cách, thì thầm",
+   "moment": "Rã thành đám lông đen",
+   "length": "1.2 s",
+   "feel": "lửa trầm, lông bay, thì thầm",
    "volumeDb": -5,
    "pitchVariance": 0.05
   }

@@ -38,6 +38,10 @@ static func wounded(enemy: UnitActor, state: int) -> void:
 
 ## A parry with more blows to come. `met`: the clip whose blow was parried; when the next blow's clip already plays, only the body is rocked.
 static func knock(enemy: UnitActor, met: String) -> void:
+	if enemy.has_meta(&"regain"):   # a flyer on a written path (EnemyMoveDirector "path") is rocked and finds its line again
+		enemy.trigger_hit_flash()
+		(enemy.get_meta(&"regain") as Callable).call()
+		return
 	var rig: CutoutRig = enemy.rig_view().rig if enemy.rig_view() != null else null
 	var from: float = enemy.position.x
 	var tw: Tween = enemy.create_tween()
