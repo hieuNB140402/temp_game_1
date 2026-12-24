@@ -3,8 +3,20 @@
 Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đến 15.7, 16.1, 16.2 đang làm). Việc phát hành chi tiết nằm ở
 `docs/release_checklist_android.md`. Ở đây chỉ gom những việc còn dở, theo thứ tự nên làm.
 
+**Hiệu ứng mới của Samurai và động tác tra kiếm (Task 20.52, 2026-12-24): đã duyệt, đã vào game.** Việc còn lại:
+- [ ] Nghe lại: tiếng tra kiếm ở mọi chiêu, tiếng của Hell Rush và Soulsever (đã dời theo động tác, chưa ai nghe).
+- [ ] Trên Pixel 3: xem 13 chiêu mới và đo FPS, nhất là Asura Realm và Yama's Slash.
+
+**Nhịp khung hình trên điện thoại (Task 20.51, 2026-12-24): mặc định nay là 60, đã vào game.** Trận đấu ở mức 60 đều 99 đến 100% số hình; mức 30 (vẫn chọn được) chỉ khoảng 77%. Việc còn lại:
+- [ ] Đo pin và nhiệt khi chơi lâu ở mức 60.
+
+**Nhân vật kẹt trên không, quái ra đòn sai chỗ (Task 20.49, 2026-12-24): đã sửa, đã vào game.** Việc còn lại:
+- [ ] Bạn chơi thử nhịp đòn của Malvok (dưới nửa máu nhanh hơn 25%) và Vaelor (nhát 1 và 2 cách nhau 0,54 giây), rồi quyết định có giãn ra không.
+- [ ] Đánh thử một trận trên Pixel 3.
+
 **Bảng Hôm nay và Mục tiêu ở Home (Task 20.48, 2026-12-24): đã duyệt, đã vào game.** Việc còn lại:
-- [ ] Trên Pixel 3: xem hai dải ở đầu Home, chạm thử từng ô.
+- [x] Trên Pixel 3 (2026-12-24): hai dải hiện đúng, chạm mở đúng màn; phím Back từ màn Chế độ về Home (đã sửa lỗi thoát game).
+- [ ] Trên Pixel 3: bấm phím Back trong trận, phải hiện bảng tạm dừng và game không thoát.
 
 **Home bỏ thanh dưới (Task 20.46, 2026-12-24): đã duyệt, đã vào game.** Việc còn lại:
 - [ ] Trên Pixel 3: xem Home mới, nút back góc trên trái ở bốn màn, và phím Back của điện thoại (ở Home thì thoát game).
@@ -176,7 +188,7 @@ Thứ tự đề xuất cho kế hoạch mở rộng (`De_xuat_mo_rong_gameplay_
 
 ## 2. Hiệu năng (ngân sách đã duyệt, đo trên Pixel 3)
 
-**Giới hạn FPS (Task 18.1, xong 2026-12-19):** Settings ở Home có lựa chọn 30 / 60 FPS, mặc định 30 (cả bản lưu cũ). Bot trên điện thoại luôn chạy 60 FPS vì ngân sách được duyệt ở 60 FPS, nên số đo vẫn so được với các lần trước.
+**Giới hạn FPS (Task 18.1, xong 2026-12-19):** Settings ở Home có lựa chọn 30 / 60 FPS, mặc định 60 từ 2026-12-24 (cả bản lưu cũ; ai tự chọn 30 thì giữ 30). Bot trên điện thoại luôn chạy 60 FPS vì ngân sách được duyệt ở 60 FPS, nên số đo vẫn so được với các lần trước.
 
 **Đợt tối ưu đầu (Task 20.6, xong 2026-12-22).** Lần đo gần nhất (15 phút bot, seed 777), trước và sau:
 - Khựng ≥ 100 ms ngoài lúc chuyển màn: 11,1 còn 2,0 lần mỗi phút (ngân sách 0,5), **còn vượt**. Còn lại: mở tab SHOP lần đầu (khoảng 370 ms), mở màn UPGRADE (khoảng 150 ms), RETRY BATTLE (100 đến 170 ms), đổi hero (khoảng 150 ms).

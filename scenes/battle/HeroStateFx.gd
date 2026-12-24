@@ -54,12 +54,12 @@ static func push_enemy(enemy: UnitActor, skill: Dictionary) -> void:
 	if road.size() < 2: return
 	var home: float = enemy._home_pos.x
 	var secs: float = float((road[-1] as Array)[0])
-	enemy.create_tween().tween_method(func(t: float) -> void: enemy.position.x = home + SkillMotion._along(road, t), 0.0, secs, secs)
+	UnitStance.slide(enemy, func(t: float) -> void: enemy.position.x = home + SkillMotion._along(road, t), secs)
 	var sink: Array = skill.get("sink", []) as Array
 	if sink.size() < 2: return
 	var floor_y: float = enemy._home_pos.y
 	var last: float = float((sink[-1] as Array)[0])
-	enemy.create_tween().tween_method(func(t: float) -> void: enemy.position.y = floor_y + SkillMotion._along(sink, t), 0.0, last, last)
+	UnitStance.slide(enemy, func(t: float) -> void: enemy.position.y = floor_y + SkillMotion._along(sink, t), last)
 
 
 ## A sheet drawn on one of the rig's own pictures ("part": blade, shield_front, shield_back), on its art pixels: it turns and moves with that part.
@@ -83,4 +83,28 @@ static func blink_home(actor: UnitActor, tw: Tween, secs: float, gone_at: float)
 		actor.position.x = actor._home_pos.x
 		actor.z_index = 0)
 	tw.tween_interval(maxf(0.01, actor.rig_view().rig.duration(actor.current_pose) - gone_at - secs * 0.5))
+	tw.tween_callback(actor.set_pose.bind("idle"))
+
+
+## Home through the gate of hell (Hell Rush: "pierce" {"gate": secs}): the pit opens and the hands take hold `leadOut` before he goes down (at the end of
+## `hold`), he comes up out of the pit at home `gate` seconds after he began to sink, the sword still out, and sheathes it there (`home_pose`). The gate is Netherworld Step's ("shadowStep"), with the fields of `other` instead (Soulsever's burns blue).
+static func gate_home(actor: UnitActor, tw: Tween, hold: float, up_after: float, home_pose: String, other: Dictionary = {}) -> void:
+	var st: Dictionary = StepFx.cfg("shadowStep").merged(other, true)
+	var secs: float = float(st.get("secs", 0.06))
+	var early: float = minf(hold, float(st.get("leadOut", 0.13)))
+	tw.tween_interval(hold - early)
+	tw.tween_callback(func() -> void: StepFx.shadow(actor, actor.global_position, st, true))
+	tw.tween_interval(early)
+	tw.tween_callback(func() -> void:
+		StepFx.dissolve(actor, true, secs, st)
+		StepFx.shadow(actor, Vector2(actor.global_position.x - actor.position.x + actor._home_pos.x, actor.global_position.y), st)
+		var seen: Tween = actor.create_tween()   # its own tween: whatever stops the action, he is seen again
+		seen.tween_interval(up_after)
+		seen.tween_callback(StepFx.dissolve.bind(actor, false, secs, st)))
+	tw.tween_interval(secs)
+	tw.tween_callback(func() -> void:
+		actor.position.x = actor._home_pos.x
+		actor.z_index = 0
+		actor.set_pose(home_pose))
+	tw.tween_interval(actor.rig_view().rig.duration(home_pose))
 	tw.tween_callback(actor.set_pose.bind("idle"))

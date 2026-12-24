@@ -15,6 +15,7 @@ uniform vec4 rim : source_color = vec4(0.66, 0.10, 0.09, 1.0);
 uniform float grid = 6.0;
 uniform float top = 0.30;
 uniform float bottom = 0.71;
+uniform float sink = 0.0;   // 0 standing .. 1 gone below the ground line
 float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 float keep(float a, vec2 uv, vec2 cells) {   // the alpha is sampled by the caller: TEXTURE is not passed to a function (some renderers reject a built-in sampler as an argument)
 	vec2 cp = floor(uv * cells);
@@ -24,16 +25,18 @@ float keep(float a, vec2 uv, vec2 cells) {   // the alpha is sampled by the call
 void fragment() {
 	vec2 d = TEXTURE_PIXEL_SIZE * grid;
 	vec2 cells = 1.0 / d;
-	float k = keep(texture(TEXTURE, UV).a, UV, cells);
+	vec2 uv = UV - vec2(0.0, floor(sink * (bottom - top) * 1.04 * cells.y + 0.5) / cells.y);
+	float k = keep(texture(TEXTURE, uv).a, uv, cells);
 	vec2 ux = vec2(d.x, 0.0);
 	vec2 uy = vec2(0.0, d.y);
-	float inner = keep(texture(TEXTURE, UV + ux).a, UV + ux, cells) * keep(texture(TEXTURE, UV - ux).a, UV - ux, cells) * keep(texture(TEXTURE, UV + uy).a, UV + uy, cells) * keep(texture(TEXTURE, UV - uy).a, UV - uy, cells);
-	vec3 col = mix(COLOR.rgb, shade.rgb, dark);
+	float inner = keep(texture(TEXTURE, uv + ux).a, uv + ux, cells) * keep(texture(TEXTURE, uv - ux).a, uv - ux, cells) * keep(texture(TEXTURE, uv + uy).a, uv + uy, cells) * keep(texture(TEXTURE, uv - uy).a, uv - uy, cells);
+	if (sink > 0.0 && UV.y > bottom) k = 0.0;
+	vec3 col = mix(texture(TEXTURE, uv).rgb, shade.rgb, dark);
 	if (dark > 0.5 && inner < 0.5) col = rim.rgb;
 	COLOR = vec4(col, k * COLOR.a);
 }"""
-const OUT_STEPS: Array = [[0.45, 0.0], [1.0, 0.0], [1.0, 0.3], [1.0, 0.58], [1.0, 0.84]]   # [dark, fade] in turn: shadow first, then the cells go
-const IN_STEPS: Array = [[1.0, 0.84], [1.0, 0.58], [1.0, 0.3], [1.0, 0.0], [0.45, 0.0]]
+const OUT_STEPS: Array = [[0.1, 0.0, 0.06], [0.2, 0.0, 0.2], [0.3, 0.0, 0.38], [0.4, 0.0, 0.58], [0.45, 0.0, 0.8], [0.45, 0.0, 1.0]]   # [dark, fade, sink] in turn: he is drawn down through the pit
+const IN_STEPS: Array = [[0.45, 0.0, 0.85], [0.4, 0.0, 0.62], [0.3, 0.0, 0.4], [0.2, 0.0, 0.2], [0.1, 0.0, 0.07], [0.0, 0.0, 0.0]]
 static var _shader: Shader = null
 
 
@@ -49,12 +52,17 @@ static func pixel() -> bool:
 	return FxLayers.dropped("vfx_karma_step", "smoke") and FxFlip.available(str(cfg("shadowStep").get("fx", "")))
 
 
-## The pool of shadow and its smoke at `ground` (world): where he sinks in, or where he is about to climb out. Drawn just behind him, so the
-## wisps rise round him without hiding him.
-static func shadow(actor: UnitActor, ground: Vector2, st: Dictionary) -> void:
-	if actor.get_parent() != null:
-		FxFlip.play(actor.get_parent(), str(st.get("fx", "")), ground + Vector2(0.0, float(st.get("dy", 4.0))),
-			{"px": st.get("px", 4.963), "z": st.get("z", 0), "behind": actor, "flip_x": randf() < 0.5})
+## The pit at `ground` (world), just behind him: it opens on both sides. Only where he goes down (`out`) hands come up behind and before him, take
+## hold and pull him under.
+static func shadow(actor: UnitActor, ground: Vector2, st: Dictionary, out: bool = false) -> void:
+	if actor.get_parent() == null:
+		return
+	var at: Vector2 = ground + Vector2(0.0, float(st.get("dy", 4.0)))
+	var opts: Dictionary = {"px": st.get("px", 4.963), "z": st.get("z", 0), "behind": actor, "flip_x": randf() < 0.5}
+	FxFlip.play(actor.get_parent(), str(st.get("fx", "")), at, opts)
+	if out and FxFlip.available(str(st.get("hands", ""))):
+		FxFlip.play(actor.get_parent(), str(st["hands"]), at, opts)
+		FxFlip.play(actor.get_parent(), str(st["handsFront"]), at, {"px": opts["px"], "z": 34, "flip_x": opts["flip_x"]})
 
 
 ## Steps him into the shadow (out) or out of it over `secs`. Without a rig he is faded instead.
@@ -92,6 +100,7 @@ static func _step_to(p: float, mat: ShaderMaterial, steps: Array) -> void:
 	var s: Array = steps[clampi(int(p * float(steps.size())), 0, steps.size() - 1)] as Array
 	mat.set_shader_parameter("dark", float(s[0]))
 	mat.set_shader_parameter("fade", float(s[1]))
+	mat.set_shader_parameter("sink", float(s[2]))
 
 
 static func _done(actor: UnitActor, rv: RigView, out: bool) -> void:

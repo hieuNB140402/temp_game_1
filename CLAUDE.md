@@ -7,7 +7,7 @@ Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
   encryption, safe area). It also says which spec in `docs/ai_specs/` to read for each feature.
 - `.claude/rules/scene-files.md`: before hand-editing `.tscn`, `.tres`, `.uid`, `project.godot` or `export_presets.cfg`.
-- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.48).
+- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.52).
 - `docs/TODO.md`: what is still open, in Vietnamese.
 
 ## Working with the owner
@@ -63,13 +63,13 @@ Read before coding:
 
 | What | How |
 |---|---|
-| Tests (50 suites) | `$G --headless --path . -s tests/<suite>.gd`: `test_karma`, `fuzz_karma`, `test_economy`, `test_shop`, `test_mode_pay`, `test_battle_hud`, `test_relics`, `test_bounty`, `test_trial`, `test_abyss`, `test_mechanics`, `test_treasure`, `test_bossrush`, `test_survival`, `test_cursed`, `test_audio`, `test_music`, `test_run`, `test_passives`, `test_enemy_audio`, `test_run_rules`, `test_home`, `test_hero`, `test_redesign`, `test_balance`, `test_skill_levels`, `test_skill_screen`, `test_defense_rhythm`, `test_stand_home` (`--fixed-fps 60`; split it with `STAND=<enemy id,...>`), `test_scroll`, `test_levels`, `test_battle_read`, `test_layout` (after any UI change), and one per enemy or hero (`test_archive`, `test_archive_more` (`--fixed-fps 60`; `DRILL=<enemy id,...>` splits it), `test_aldric`, `test_althea`, `test_valeria`, `test_gargoyle`, `test_kobold`, `test_spearman`, `test_vaelor`, `test_frenzy`, `test_grave`, `test_nightfall`, `test_souleye`, `test_skullbeak`, `test_warlock`) |
+| Tests (51 suites) | `$G --headless --path . -s tests/<suite>.gd`: `test_karma`, `fuzz_karma`, `test_economy`, `test_shop`, `test_mode_pay`, `test_battle_hud`, `test_relics`, `test_bounty`, `test_trial`, `test_abyss`, `test_mechanics`, `test_treasure`, `test_bossrush`, `test_survival`, `test_cursed`, `test_audio`, `test_music`, `test_run`, `test_passives`, `test_enemy_audio`, `test_run_rules`, `test_home`, `test_hero`, `test_redesign`, `test_balance`, `test_skill_levels`, `test_skill_screen`, `test_defense_rhythm`, `test_stand_home` (`--fixed-fps 60`; split it with `STAND=<enemy id,...>`), `test_fight_space` (`--fixed-fps 60`; `SPACE=<enemy id,...>`, `HERO=<hero id>`), `test_scroll`, `test_levels`, `test_battle_read`, `test_layout` (after any UI change), and one per enemy or hero (`test_archive`, `test_archive_more` (`--fixed-fps 60`; `DRILL=<enemy id,...>` splits it), `test_aldric`, `test_althea`, `test_valeria`, `test_gargoyle`, `test_kobold`, `test_spearman`, `test_vaelor`, `test_frenzy`, `test_grave`, `test_nightfall`, `test_souleye`, `test_skullbeak`, `test_warlock`) |
 | Data | `python3 .agents/skills/content-balancing/scripts/validate_data.py` (must say "PASSED with 0 errors"); `python3 tests/test_wire_cues.py` |
 | 300-line rule | `find scenes autoload -name "*.gd" \| xargs wc -l \| sort -n \| tail` |
 | Bot | `$G --headless --fixed-fps 60 --path . -s tests/autoplay/autoplay.gd -- <seed> <game seconds>`. Read "errors", "violations", "orphan nodes". On the phone: `tools/android/autoplay.sh` |
 | Sims | `tools/sim/<mode>_sim.gd` (karma, abyss, cursed, trial, treasure, bounty, bossrush, survival); `python3 tools/sim/economy_sim.py --scenario tools/sim/economy_final.json --minutes 90 --ads 0 [--report 1 --table 3]` (the one month economy: the day each part is done; it reads the game's JSON; `apply_economy.py` writes the numbers, `economy_sheet.py` / `economy_numbers.py` draw the sheets); `tools/sim/combat_sim.gd` (the campaign enemy numbers and Break: `-- measure\|solve\|refine <fights> <sigma> <aldric\|samurai> [stages\|all] [out json]`, env `SIMSEED`) |
 | Phone | `tools/android/deploy.sh` (preset "Android Debug", no Gradle; `--no-build` reinstalls `build/blade_pulse_debug.apk`, `--log` follows logcat) |
-| Samurai rig | `<venv python> -I art_src/hero_samurai64/rig/tools/build_rig64.py art_src/hero_samurai64/source <out> 6` (needs numpy and Pillow; it prints "parts 30 anims 23"). Then copy `rig.json` and `smear*.png` together into `assets/sprites/units/hero_hellfire_samurai/rig/` (without `qi.json`, `march.json`). Shots: `tools/rig/samurai_shot.gd`; 60 fps sheets: `art_src/hero_samurai64/fx/smooth.py` |
+| Samurai rig | `<venv python> -I art_src/hero_samurai64/rig/tools/build_rig64.py art_src/hero_samurai64/source <out> 6` (needs numpy and Pillow; it prints "parts 31 anims 24"). Then copy `rig.json` and `smear*.png` together into `assets/sprites/units/hero_hellfire_samurai/rig/` (without `qi.json`, `march.json`). Shots: `tools/rig/samurai_shot.gd`; 60 fps sheets: `art_src/hero_samurai64/fx/smooth.py` |
 | Althea rig | `<venv python> -I art_src/hero_althea/rig/tools/build_althea.py art_src/hero_althea/source <out>` ("parts 47 anims 20"; her moves are pose tables in `althea_moves.py`, arms in `althea_arms.py`); copy into `assets/sprites/units/hero_althea_cineris/rig/`. Effects: `<venv python> -I art_src/hero_althea/fx/make_fx.py art_src/hero_althea/source/vfx <12 fps dir>`, then `<venv python> -I art_src/hero_althea/fx/smooth.py <12 fps dir> assets/sprites/vfx/hero_althea` (the 60 fps sheets the game uses; needs scipy). Shots: `tools/rig/althea_shot.gd`, `althea_ui_shot.gd` |
 | Aldric rig | `<venv python> -I build_aldric.py ../../source <out>` from `art_src/hero_aldric/rig/tools/` ("parts 80 anims 22"; each move is a module, `CLIP_OF` says which); copy `rig.json` and the PNGs into `assets/sprites/units/hero_aldric_veyr/rig/` without `_rest_art.png` (keep `portrait.png`). Effects: `<venv python> -I art_src/hero_aldric/fx/<script>.py assets/sprites/vfx/hero_aldric <names>` (always give the names, then run `art_src/enemy_veyrath/fx/pack.py assets/sprites/vfx/hero_aldric`, or the sheets take 349 MB instead of 51; which script draws what: `design_turns.md`, round 3). Sounds: `synth_aldric.py`, spec 04. Shots: `tools/rig/aldric_shot.gd` (one scene per skill), `aldric_sound.gd` (with sound), `aldric_tree_shot.gd` |
 
@@ -126,7 +126,7 @@ Read before coding:
   avatar art, `assets/sprites/ui/avatars/<hero id>.png`), the hero on the dais between 4 gear slots, STATS and SKILLS on the plate, a
   5-column filtered bag as the main area, an item dialog, and separate UPGRADE and MERGE screens (`HeroStage`, `GearBag`, `GearCell`, `ItemDialog`).
 - Relics and all 7 endgame modes.
-- The 30 / 60 fps setting.
+- The 30 / 60 fps setting (default 60 since 2026-12-24).
 - All suites pass, and the desktop bot is clean.
 - The debug APK is in `build/`.
 
@@ -175,7 +175,7 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
   Effects of Sovereign Crescent, the ultimate and the basics: `art_src/hero_althea/fx/sovereign.py`, `waning.py`, `wick.py` (each header has its usage).
 
 **Performance, first pass (PLAN Task 20.6, 2026-12-22):** draw calls p95 2049 > 304, video memory 335 > 169 MB, PSS 556 > 435 MB, hitches 11.1 > 2.0 a minute on the Pixel 3. Keep it that way: draw code-drawn shapes through `TriBatch` (one draw call a frame),
-  do not rebuild what did not change (cells and rows compare a key first), new effect sheets load through `FxWarm` / `FxFlip` (`_settle` builds them one by one while the battle opens, so a first cast has nothing left to build), never read a `rig.json` outside `RigFile`, and no worker-thread loading when headless. Do not run `dumpsys meminfo` during a phone measurement: it freezes the game for half a second.
+  do not rebuild what did not change (cells and rows compare a key first), new effect sheets load through `FxWarm` / `FxFlip` (`_settle` builds them one by one while the battle opens, so a first cast has nothing left to build), never read a `rig.json` outside `RigFile`, and no worker-thread loading when headless. On Android `FrameRate.cap` sets 32 for the 30 setting and 64 for 60 (never exactly 30: it drifts against the screen, Task 20.51). Do not run `dumpsys meminfo` during a phone measurement: it freezes the game for half a second.
 
 **The start of the game (PLAN Task 20.7, 2026-12-22):** every hero starts with 3 free skills, the first node of the first 3 branches (`skill_tree.json`, cost 0), open and equipped.
 
@@ -205,6 +205,7 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
 
 **Fight fixes (PLAN Task 20.18, 2026-12-23):** hits are judged on the clips' clock at any screen rate, one slip costs one hit (a second press while recovering costs the full 600 ms), and the enemy always walks home (spec 01).
   Anything that moves the enemy starts from and returns to `_home_pos`, never from his current `position`.
+  The same for the hero (Task 20.49): aim at his `_home_pos`, not at where he is on his way back. `UnitStance` lands a cut leap, rocks a parried enemy inside a combo and lets a wounded attacker only flash; `test_fight_space` checks the distance of every blow.
 
 **The energy icon (PLAN Task 20.19, 2026-12-23):** AP is always shown with `EnergyIcon` (the owner's blue swirl, `assets/sprites/ui/energy/`, spec 04); `SkillText` puts it after every "AP" by itself. Draw no other symbol for AP.
 
@@ -257,6 +258,10 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
 
 **The enemies' sounds (PLAN Task 20.47, 2026-12-24):** all eight redone from CC0 recordings (`art_src/enemy_sounds/`, `tools/audio/beast_kit.py`, spec 04 "The enemies' sounds"), a voice of its own for each. His taste for a cut: a hard edge clearly in front, real weight behind it, something ghostly in the wind;
   for a voice: deep, thick, torn, dark, never a plain animal. A cue starts before its contact (its lead is in the manifest's `moment`): after changing a clip, retime it and look at the frame it lands on.
+
+**The Samurai's effects (PLAN Task 20.52, 2026-12-24):** 13 skills redrawn in ink and hellfire (`art_src/hero_samurai64/fx/ink/`, its README says which script draws what; pack the sheets after drawing), Twin Slash kept. His taste: black strokes edged with deep dark red fire (orange only in the core), solid rolling fire,
+  figures carved in faceted blocks in the hero's 3/4 view (`oni3d.py`), never tubes, the weight thrown forward in a blow. The sheathing of every clip is made by `noto()` in `build_rig64.py` (table `NOTO`: the click of each clip; the `hs_sheathe` cue goes 170 ms before it). A clip must end with every joint near 0 degrees, or the arm spins while the game blends to idle.
+  A sheet that no effect layer names must be written in the skill's own data (`warm` for those the code plays), or it is not loaded with the battle.
 
 **Open, in the owner's order:**
 1. **Pixel 3:** the bot ran clean there on 2026-12-22 at 60 fps; the 30 fps setting and a Samurai fight are not measured yet.

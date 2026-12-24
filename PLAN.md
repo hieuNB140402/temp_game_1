@@ -837,10 +837,36 @@
   - `TodayStrip`, between DAILY and QUESTS: what is left of the Treasure Hunt, the Bounties and the Trial Tower, and the time to the new day. A tap opens the mode; a locked one shows the stage that opens it and leads to MODES, like a used up one.
   - `NextGoalBar`, under it: a finished quest whose reward waits (golden, opens QUESTS), else the next stage that opens a mode or finishes a quest (puts the last open stage over PLAY), else the hero's next level (opens HERO). Both only read what the game already keeps.
   - The moon hangs a little lower, clear of the strips. The quest check moved from `QuestsPopup` to `NextGoalBar.done`.
-  - DoD: all suites (`test_stand_home` not run, nothing of the enemies changed), layout 612 states in both languages, the data checks and a bot run clean on the final code; `test_home` checks the order of the goals and the taps. Not seen on a phone.
+  - DoD: all suites (`test_stand_home` not run, nothing of the enemies changed), layout 612 states in both languages, the data checks and a bot run clean on the final code; `test_home` checks the order of the goals and the taps. Seen on the Pixel 3 the same day.
+  - Found there: Android's Back left the game from the four screens (and from a fight, since long before). The engine tells the scene of Back, then reads `quit_on_go_back`, which Home had just set again; Home now sets it deferred, and `PauseMenu` holds it off during a fight. Checked on the phone from MODES; the fight only in `test_battle_hud`.
+
+- [x] **Task 20.49: the fighters keep their feet and their distance** DONE 2026-12-24
+  - Owner's report: a hero left in the air; Malvok and Vaelor striking after a short step, still attacking after a parry threw them back, blows piling up. Each reproduced in a real battle scene first (`build/demo/khoang_cach/`).
+  - In the air: a second press cut the hop of a dodge and nothing brought the hero down again. A cut motion now drops him to the floor (`UnitStance.land`).
+  - The short step: the enemy walked towards where the hero was at that moment, still in front of it after a skill (Malvok struck from 562 to 674 px instead of 190 after nearly every skill of Aldric). It now walks to the hero's own spot (`EnemyMoveDirector._hero_x`), and a push from the hero's blow gives way to that walk.
+  - After a parry: inside a combo the enemy is only rocked back 60 px and steps in again (`UnitStance.knock`); a reflected wound makes it flash, it no longer flies home in the middle of its attack (`UnitStance.wounded`).
+  - No hit time or damage changed. The owner keeps the rhythm for now (Malvok's Frenzy 25% faster, 0.54 s between the first two blows of Vaelor's flurry) and tries the game first.
+  - DoD: new `test_fight_space` (every enemy, all four heroes; it fails on the old code), the battle and mode suites, `test_stand_home`, layout, one bot run. Not run on a phone.
 - [x] **Task 20.50: no more hitch at a skill's first cast** DONE 2026-12-24
   - Measured on the Pixel 3 at 60 fps, every move of Althea twice: the first cast of a skill built all its sheets in one picture (Sanctum Renewal 53 ms, the ultimate 52 ms).
   - `FxFlip`: warmed sheets are read on worker threads, `_settle` builds one every third picture while the battle opens, and the palette shader is made ready in the picture that loads the battle. `SkillDeck.refresh` styles a cost only when it changed.
   - First picture of the first cast: Sovereign Crescent 89 > 40 ms, the ultimate 53 > 32, Eclipse Crucible 45 > 36, Cinder Lash 43 > 25. The opening of a battle is as before. All moves: 59.6 fps, p95 18.4 ms (budget 18).
   - Open: the landing of Sanctum Renewal still drops one or two pictures (p95 about 21 ms). Only Althea was measured; the code is shared by every hero and enemy.
   - DoD: every suite, one rendered bot run with 0 errors, data validation.
+
+- [x] **Task 20.51: the beat of the pictures on the phone** DONE 2026-12-24 (fights at 30 fps still uneven)
+  - Owner: "Sửa nhịp khung hình". On the Pixel 3 at the 30 fps setting one picture in four stayed 16 or 50 ms instead of 33: the engine's cap of 30 drifts against a screen that runs at 60.8 Hz.
+  - On Android `FrameRate.cap` now asks for 32 (30) and 64 (60), so the screen alone sets the beat (Android Frame Pacing). Home at 30: 75% > 100% of the pictures even.
+  - Fights at 30 did not gain (77% even, 78% before, changing from launch to launch): a picture there is ready so close to the screen's deadline that some miss it. The other Android pacing modes and caps of 31 to 55 did not help either.
+  - Fights at 60: 99 to 100% even, at rest and while fighting; CPU about 78% of a core against 63% at 30. Battery and heat over a long session not measured.
+  - The owner then chose 60 as the default. Every older save holds a 30 nobody picked, so `FrameRate.saved` follows a saved rate only when the player chose it (`settings.fpsChosen`).
+  - DoD: `test_battle_hud`; measured with `dumpsys SurfaceFlinger --latency`, several cold starts.
+
+- [x] **Task 20.52: the Samurai's effects in ink and hellfire, a real sheathing** DONE 2026-12-24
+  - Owner: "Bắt đầu làm lại hiệu ứng kĩ năng cho Hellfire samurai". Style he chose: Japanese hell (black brush strokes edged with dark red fire, Oni, embers); Purgatory Guard and Soulsever stay blue. Each skill shown old | new and approved alone (`build/demo/samurai_fx/`).
+  - 13 skills have new effects (73 sheets, `hero_samurai/*_ink_*`); Twin Slash keeps its old one, his call. New scenes: the gate of hell whose hands pull him down (Netherworld Step; also the way home of Hell Rush and Soulsever), the burning chains of Crimson Chain Slash, fire from the sky in Heavenfire Pyre, the Oni that enters him in Undying Flame Body, the giant oni that chops with him in Asura Realm, and Yama's Slash, which cuts the picture itself in two (`WorldCut`).
+  - New motions: Soulsever (straight up, the sword 2/10 out, a flash that becomes the cut), Hell Rush (he sheathes only when he is home).
+  - The sheathing in every skill and the counter: the point finds the scabbard's mouth, then the whole blade slides in behind the scabbard (`noto()` and the table `NOTO` in `build_rig64.py`, part `blade_in`). The arm that turned a full circle afterwards is gone: joints ended the clip 360 degrees off (`unwind()`).
+  - No damage or hit time changed. The sheathing sound moved with the click in every skill, and Hell Rush's and Soulsever's cues with their motion; nobody has listened to them yet.
+  - The sheets are packed (118 > 26 MB in memory), warmed with the battle (`FxWarm` also reads the sheets a skill names itself), and the 67 sheets they replaced are deleted.
+  - DoD: every suite, layout in both languages, three bot runs, data validation, the merged build filmed and compared with the approved demo. Not run on a phone.

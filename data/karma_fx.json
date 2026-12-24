@@ -2,23 +2,25 @@
  "_readme": "Pixelfx layers per skill, see scenes/battle/FxLayers.gd. Effects come from tools/fx/render_karma_fx.py (pixelfx by Patch, MIT). Only skills listed here play pixelfx; the others keep their procedural effects.",
  "layers": {
   "vfx_crimson_chain": [
-   {"fx": "res://assets/sprites/vfx/hero_samurai/run_dust", "anchor": "hero_ground", "dx": 151, "dy": 4, "t": 0.13, "px": 4.963, "z": 2},
-   {"fx": "res://assets/sprites/vfx/hero_samurai/run_dust", "anchor": "hero_ground", "dx": 260, "dy": 4, "t": 0.21, "px": 4.963, "z": 2},
-   {"fx": "res://assets/sprites/vfx/hero_samurai/run_dust", "anchor": "hero_ground", "dx": 444, "dy": 4, "t": 0.31, "px": 4.963, "z": 2},
-   {"fx": "res://assets/sprites/vfx/hero_samurai/run_dust", "anchor": "hero_ground", "dx": 280, "dy": 4, "t": 0.36, "px": 4.963, "z": 2},
-   {"fx": "res://assets/sprites/vfx/hero_samurai/chain_rise", "anchor": "enemy_ground", "dx": -190, "dy": -128, "t": 0.35, "px": 4.963, "z": 36},
-   {"fx": "res://assets/sprites/vfx/hero_samurai/twin_sparks", "anchor": "enemy_ground", "dx": -10, "dy": -120, "t": 0.4, "px": 4.963, "z": 38},
-   {"fx": "res://assets/sprites/vfx/hero_samurai/chain_level", "anchor": "enemy_ground", "dx": -186, "dy": -160, "t": 0.53, "px": 4.963, "z": 36},
-   {"fx": "res://assets/sprites/vfx/hero_samurai/twin_sparks", "anchor": "enemy_ground", "dx": 0, "dy": -150, "t": 0.58, "px": 4.963, "z": 38},
-   {"fx": "res://assets/sprites/vfx/hero_samurai/chain_fall", "anchor": "enemy_ground", "dx": -186, "dy": -134, "t": 0.715, "px": 4.963, "z": 36},
-   {"fx": "res://assets/sprites/vfx/hero_samurai/twin_sparks", "anchor": "enemy_ground", "dx": 0, "dy": -80, "t": 0.78, "px": 4.963, "z": 38},
-   {"fx": "res://assets/sprites/vfx/hero_samurai/run_dust", "anchor": "enemy_ground", "dx": -90, "dy": 4, "t": 0.76, "px": 4.963, "z": 2},
-   {"fx": "res://assets/sprites/vfx/hero_samurai/run_dust", "anchor": "enemy_ground", "dx": -240, "dy": 4, "t": 0.76, "px": 4.963, "z": 2},
-   {"fx": "res://assets/sprites/vfx/hero_samurai/chain_brand", "anchor": "enemy_ground", "dx": 20, "dy": -140, "t": 0.8, "px": 4.963, "z": 37},
-   {"shake": [5, 0.08], "t": 0.4},
-   {"shake": [6, 0.1], "t": 0.58},
-   {"shake": [13, 0.2], "t": 0.78}
-  ],
+      {"fx": "res://assets/sprites/vfx/hero_samurai/run_dust", "anchor": "hero_ground", "dx": 151, "dy": 4, "t": 0.13, "px": 4.963, "z": 2},
+      {"fx": "res://assets/sprites/vfx/hero_samurai/run_dust", "anchor": "hero_ground", "dx": 260, "dy": 4, "t": 0.21, "px": 4.963, "z": 2},
+      {"fx": "res://assets/sprites/vfx/hero_samurai/run_dust", "anchor": "hero_ground", "dx": 444, "dy": 4, "t": 0.31, "px": 4.963, "z": 2},
+      {"fx": "res://assets/sprites/vfx/hero_samurai/run_dust", "anchor": "hero_ground", "dx": 280, "dy": 4, "t": 0.36, "px": 4.963, "z": 2},
+      {"fx": "res://assets/sprites/vfx/hero_samurai/chain_rise", "anchor": "enemy_ground", "dx": -190, "dy": -128, "t": 0.35, "px": 4.963, "z": 36},
+      {"fx": "res://assets/sprites/vfx/hero_samurai/twin_sparks", "anchor": "enemy_ground", "dx": -10, "dy": -120, "t": 0.4, "px": 4.963, "z": 38},
+      {"fx": "res://assets/sprites/vfx/hero_samurai/chain_level", "anchor": "enemy_ground", "dx": -186, "dy": -160, "t": 0.53, "px": 4.963, "z": 36},
+      {"fx": "res://assets/sprites/vfx/hero_samurai/twin_sparks", "anchor": "enemy_ground", "dx": 0, "dy": -150, "t": 0.58, "px": 4.963, "z": 38},
+      {"fx": "res://assets/sprites/vfx/hero_samurai/chain_fall", "anchor": "enemy_ground", "dx": -186, "dy": -134, "t": 0.715, "px": 4.963, "z": 36},
+      {"fx": "res://assets/sprites/vfx/hero_samurai/twin_sparks", "anchor": "enemy_ground", "dx": 0, "dy": -80, "t": 0.78, "px": 4.963, "z": 38},
+      {"fx": "res://assets/sprites/vfx/hero_samurai/run_dust", "anchor": "enemy_ground", "dx": -90, "dy": 4, "t": 0.76, "px": 4.963, "z": 2},
+      {"fx": "res://assets/sprites/vfx/hero_samurai/run_dust", "anchor": "enemy_ground", "dx": -240, "dy": 4, "t": 0.76, "px": 4.963, "z": 2},
+      {"fx": "res://assets/sprites/vfx/hero_samurai/chain_ink_back", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 0.36, "px": 4.963, "behind": "enemy"},
+      {"fx": "res://assets/sprites/vfx/hero_samurai/chain_ink_front", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 0.36, "px": 4.963, "z": 37},
+      {"shake": [5, 0.08], "t": 0.4},
+      {"shake": [6, 0.1], "t": 0.58},
+      {"shake": [13, 0.2], "t": 0.78},
+      {"shake": [9, 0.14], "t": 1.0}
+    ],
   "state_hero_hellfire_samurai_defeated": [
    {"fx": "res://assets/sprites/vfx/hero_samurai/run_dust", "anchor": "hero_ground", "dx": -70, "dy": 4, "t": 0.12, "px": 4.963, "z": 2},
    {"fx": "res://assets/sprites/vfx/hero_aldric/knee_dust", "anchor": "hero_ground", "dx": -24, "dy": 6, "t": 0.42, "px": 4.963, "z": 2},
@@ -54,306 +56,69 @@
    {"shake": [7, 0.12], "t": 0.62}
   ],
   "vfx_karma_pyre": [
-   {
-    "fx": "pyre64_torch",
-    "anchor": "hero_ground",
-    "dx": 64.0,
-    "dy": -275.4,
-    "t": 0.21,
-    "px": 4.963,
-    "z": 34,
-    "to": "hero_ground",
-    "to_dx": 64.0,
-    "to_dy": -282.9,
-    "travel": 0.12
-   },
-   {
-    "fx": "pyre64_vein",
-    "anchor": "hero_ground",
-    "dx": 121.6,
-    "dy": -2.5,
-    "t": 0.37,
-    "px": 4.963,
-    "z": 34,
-    "shake": 6.0,
-    "shakeT": 0.37
-   },
-   {
-    "fx": "pyre64_erupt1",
-    "anchor": "enemy_ground",
-    "dx": -148.9,
-    "dy": 0,
-    "t": 0.507,
-    "px": 4.963,
-    "z": 35,
-    "shake": 4.0,
-    "shakeT": 0.54
-   },
-   {
-    "fx": "pyre64_erupt2",
-    "anchor": "enemy_ground",
-    "dx": 89.3,
-    "dy": 0,
-    "t": 0.627,
-    "px": 4.963,
-    "z": 35,
-    "shake": 5.0,
-    "shakeT": 0.66
-   },
-   {
-    "fx": "pyre64_erupt3",
-    "anchor": "enemy_ground",
-    "dx": -59.6,
-    "dy": 0,
-    "t": 0.747,
-    "px": 4.963,
-    "z": 35,
-    "shake": 6.0,
-    "shakeT": 0.78
-   },
-   {
-    "fx": "pyre64_erupt4",
-    "anchor": "enemy_ground",
-    "dx": 148.9,
-    "dy": 0,
-    "t": 0.867,
-    "px": 4.963,
-    "z": 35,
-    "shake": 7.0,
-    "shakeT": 0.9
-   },
-   {
-    "fx": "pyre64_erupt5",
-    "anchor": "enemy_ground",
-    "dx": -9.9,
-    "dy": 0,
-    "t": 1.047,
-    "px": 4.963,
-    "z": 36,
-    "shake": 13.0,
-    "shakeT": 1.08
-   }
-  ],
-  "vfx_karma_riposte": [
-   {"fx": "riposte64_kick", "anchor": "hero_ground", "dx": -80, "dy": 2, "t": 0.15, "px": 4.963, "z": 33},
-   {"fx": "riposte64_cut", "anchor": "enemy_ground", "dx": 75, "dy": -215, "t": 0.415, "px": 4.963, "z": 35}
-  ],
-  "vfx_karma_realm": [
-   {
-    "fx": "realm64_gather",
-    "anchor": "hero_ground",
-    "dx": 0,
-    "dy": 0,
-    "t": 0.0,
-    "px": 4.963,
-    "z": 0,
-    "behind": "hero",
-    "shake": 5.0,
-    "shakeT": 0.38,
-    "shakeSecs": 0.12
-   },
-   {
-    "fx": "realm64_rise",
-    "anchor": "hero_ground",
-    "dx": 0,
-    "dy": 0,
-    "t": 0.407,
-    "px": 4.963,
-    "z": 35
-   },
-   {
-    "fx": "realm64_chop",
-    "anchor": "enemy_ground",
-    "dx": 0,
-    "dy": 0,
-    "t": 0.902,
-    "px": 4.963,
-    "z": 36
-   },
-   {
-    "fx": "realm64_impact",
-    "anchor": "enemy_ground",
-    "dx": 0,
-    "dy": 0,
-    "t": 1.007,
-    "px": 4.963,
-    "z": 35,
-    "shake": 20.0,
-    "shakeT": 1.04,
-    "shakeSecs": 0.32,
-    "hitStop": [
-     0.1,
-     0.04
+      {"fx": "pyre64_torch", "anchor": "hero_ground", "dx": 64.0, "dy": -275.4, "t": 0.21, "px": 4.963, "z": 34, "to": "hero_ground", "to_dx": 64.0, "to_dy": -282.9, "travel": 0.12},
+      {"fx": "res://assets/sprites/vfx/hero_samurai/pyre_ink_vein", "anchor": "hero_ground", "dx": 0, "dy": 0, "t": 0.37, "px": 4.963, "z": 2, "shake": 6.0, "shakeT": 0.37},
+      {"fx": "res://assets/sprites/vfx/hero_samurai/pyre_ink_p1", "anchor": "enemy_ground", "dx": -149, "dy": 0, "t": 0.507, "px": 4.963, "z": 35, "shake": 4.0, "shakeT": 0.54},
+      {"fx": "res://assets/sprites/vfx/hero_samurai/pyre_ink_p2", "anchor": "enemy_ground", "dx": 94, "dy": 0, "t": 0.627, "px": 4.963, "behind": "enemy", "shake": 5.0, "shakeT": 0.66},
+      {"fx": "res://assets/sprites/vfx/hero_samurai/pyre_ink_p3", "anchor": "enemy_ground", "dx": -55, "dy": 0, "t": 0.747, "px": 4.963, "behind": "enemy", "shake": 6.0, "shakeT": 0.78},
+      {"fx": "res://assets/sprites/vfx/hero_samurai/pyre_ink_p4", "anchor": "enemy_ground", "dx": 154, "dy": 0, "t": 0.867, "px": 4.963, "z": 35, "shake": 7.0, "shakeT": 0.9},
+      {"fx": "res://assets/sprites/vfx/hero_samurai/pyre_ink_sky_b", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 0.76, "px": 4.963, "behind": "enemy"},
+      {"fx": "res://assets/sprites/vfx/hero_samurai/pyre_ink_sky_f", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 0.76, "px": 4.963, "z": 36, "shake": 16.0, "shakeT": 1.08}
     ],
-    "hitStopT": 1.05
-   },
-   {
-    "fx": "realm64_split",
-    "anchor": "enemy_ground",
-    "dx": 0,
-    "dy": 0,
-    "t": 1.007,
-    "px": 4.963,
-    "z": 0,
-    "behind": "hero",
-    "shake": 8.0,
-    "shakeT": 1.596,
-    "shakeSecs": 0.16
-   },
-   {
-    "fx": "realm64_cleft",
-    "anchor": "enemy_ground",
-    "dx": 0,
-    "dy": 0,
-    "t": 1.04,
-    "px": 4.963,
-    "z": 0,
-    "behind": "hero",
-    "shake": 7.0,
-    "shakeT": 1.296,
-    "shakeSecs": 0.14
-   },
-   {
-    "fx": "realm64_cleft_low",
-    "anchor": "enemy_ground",
-    "dx": 0,
-    "dy": 0,
-    "t": 1.04,
-    "px": 4.963,
-    "z": 0,
-    "between": true
-   },
-   {
-    "fx": "realm64_floor",
-    "anchor": "enemy_ground",
-    "dx": 0,
-    "dy": 0,
-    "px": 4.963,
-    "persistent": true,
-    "role": "floor",
-    "after": 1.12
-   },
-   {
-    "fx": "realm64_close",
-    "anchor": "enemy_ground",
-    "dx": 0,
-    "dy": 0,
-    "px": 4.963,
-    "persistent": true,
-    "role": "close"
-   }
-  ],
+  "vfx_karma_riposte": [
+      {"fx": "res://assets/sprites/vfx/hero_samurai/riposte_ink_run", "anchor": "hero_ground", "dx": 0, "dy": 10, "t": 0.26, "px": 4.963, "z": 33},
+      {"fx": "res://assets/sprites/vfx/hero_samurai/riposte_ink_back", "anchor": "enemy_ground", "dx": 0, "dy": 6, "t": 0.43, "px": 4.963, "behind": "enemy"},
+      {"fx": "res://assets/sprites/vfx/hero_samurai/riposte_ink_cut", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 0.415, "px": 4.963, "z": 35}
+    ],
+  "vfx_karma_realm": [
+      {"fx": "res://assets/sprites/vfx/hero_samurai/asura_ink_body", "anchor": "hero_ground", "dx": 128, "dy": 0, "t": 0.46, "px": 4.963, "behind": "hero", "z": 0, "shake": 4.0, "shakeT": 0.7},
+      {"fx": "res://assets/sprites/vfx/hero_samurai/asura_ink_gather", "anchor": "hero_ground", "dx": 0, "dy": 0, "t": 0.0, "px": 4.963, "z": 34, "shake": 5.0, "shakeT": 0.38, "shakeSecs": 0.12},
+      {"fx": "res://assets/sprites/vfx/hero_samurai/asura_ink_split", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 1.04, "px": 4.963, "z": 0, "behind": "hero"},
+      {"fx": "res://assets/sprites/vfx/hero_samurai/asura_ink_tear", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 1.07, "px": 4.963, "behind": "enemy", "shake": 7.0, "shakeT": 1.296, "shakeSecs": 0.14},
+      {"fx": "res://assets/sprites/vfx/hero_samurai/asura_ink_cut", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 0.985, "px": 4.963, "z": 36, "shake": 20.0, "shakeT": 1.04, "shakeSecs": 0.32, "hitStop": [0.1, 0.04], "hitStopT": 1.05},
+      {"fx": "res://assets/sprites/vfx/hero_samurai/asura_ink_floor", "anchor": "enemy_ground", "dx": 0, "dy": 0, "px": 4.963, "persistent": true, "role": "floor", "after": 1.02},
+      {"fx": "res://assets/sprites/vfx/hero_samurai/asura_ink_close", "anchor": "enemy_ground", "dx": 0, "dy": 0, "px": 4.963, "persistent": true, "role": "close"}
+    ],
   "vfx_karma_body": [
-   {"form": true, "t": 0.74},
-   {"persistent": true, "role": "head", "fx": "res://assets/sprites/vfx/hero_samurai/oni_mane", "z": 19},
-   {"persistent": true, "role": "head_in", "fx": "res://assets/sprites/vfx/hero_samurai/oni_ignite", "z": 22, "swap": 0.15},
-   {"persistent": true, "role": "head_out", "fx": "res://assets/sprites/vfx/hero_samurai/oni_quench", "z": 22, "swap": 0.1},
-   {
-    "fx": "body64_plant",
-    "anchor": "hero_ground",
-    "dx": 0,
-    "dy": 0,
-    "t": 0.43,
-    "px": 4.963,
-    "z": 34,
-    "shake": 7.0,
-    "shakeT": 0.43
-   },
-   {
-    "fx": "body64_blaze",
-    "anchor": "hero_ground",
-    "dx": 0,
-    "dy": 0,
-    "t": 0.62,
-    "px": 4.963,
-    "behind": "hero",
-    "shake": 10.0,
-    "shakeT": 0.89
-   },
-   {
-    "fx": "body64_take",
-    "anchor": "hero_ground",
-    "dx": 0,
-    "dy": 0,
-    "t": 0.57,
-    "px": 4.963,
-    "z": 34,
-    "shake": 4.0,
-    "shakeT": 0.62
-   },
-   {
-    "fx": "body64_lash",
-    "persistent": true,
-    "role": "reflect",
-    "from": "blade",
-    "frac": 0.6,
-    "anchor": "enemy_ground",
-    "dx": -50.0,
-    "dy": -225.0,
-    "t": 0.2,
-    "travel": 0.07,
-    "px": 4.963,
-    "z": 35
-   },
-   {
-    "fx": "body64_backfire",
-    "persistent": true,
-    "role": "reflect",
-    "anchor": "enemy_ground",
-    "dx": -50.0,
-    "dy": -225.0,
-    "t": 0.27,
-    "px": 4.963,
-    "z": 35,
-    "follow": true,
-    "shake": 8.0
-   }
-  ],
+      {"form": true, "t": 0.84},
+      {"persistent": true, "role": "head", "fx": "res://assets/sprites/vfx/hero_samurai/oni_mane", "z": 19},
+      {"persistent": true, "role": "head_in", "fx": "res://assets/sprites/vfx/hero_samurai/oni_ignite", "z": 22, "swap": 0.15},
+      {"persistent": true, "role": "head_out", "fx": "res://assets/sprites/vfx/hero_samurai/oni_quench", "z": 22, "swap": 0.1},
+      {"fx": "body64_plant", "anchor": "hero_ground", "dx": 0, "dy": 0, "t": 0.43, "px": 4.963, "z": 34, "shake": 7.0, "shakeT": 0.43},
+      {"fx": "res://assets/sprites/vfx/hero_samurai/body_ink_fire_b", "anchor": "hero_ground", "dx": 0, "dy": 0, "t": 0.5, "px": 4.963, "behind": "hero", "shake": 4.0, "shakeT": 0.62},
+      {"fx": "res://assets/sprites/vfx/hero_samurai/body_ink_oni", "anchor": "hero_ground", "dx": 0, "dy": 0, "t": 0.5, "px": 4.963, "behind": "hero"},
+      {"fx": "res://assets/sprites/vfx/hero_samurai/body_ink_fire_f", "anchor": "hero_ground", "dx": 0, "dy": 0, "t": 0.5, "px": 4.963, "z": 34, "shake": 12.0, "shakeT": 0.9},
+      {"fx": "body64_lash", "persistent": true, "role": "reflect", "from": "blade", "frac": 0.6, "anchor": "enemy_ground", "dx": -50.0, "dy": -225.0, "t": 0.2, "travel": 0.07, "px": 4.963, "z": 35},
+      {"fx": "body64_backfire", "persistent": true, "role": "reflect", "anchor": "enemy_ground", "dx": -50.0, "dy": -225.0, "t": 0.27, "px": 4.963, "z": 35, "follow": true, "shake": 8.0}
+    ],
   "vfx_karma_wave": [
    {
-    "fx": "qi64_rise",
+    "fx": "res://assets/sprites/vfx/hero_samurai/wave_ink_form",
     "anchor": "hero_ground",
-    "dx": 240.7,
-    "dy": -166.2,
+    "dx": 300,
+    "dy": -190,
     "t": 0.28,
-    "px": 4.963,
-    "z": 34
-   },
-   {
-    "fx": "qi64_fall",
-    "anchor": "hero_ground",
-    "dx": 240.7,
-    "dy": -166.2,
-    "t": 0.475,
-    "px": 4.963,
-    "z": 34
-   },
-   {
-    "fx": "qi64_x",
-    "anchor": "hero_ground",
-    "dx": 240.7,
-    "dy": -166.2,
-    "t": 0.53,
     "px": 4.963,
     "z": 35
    },
    {
-    "fx": "qi64_fly",
+    "fx": "res://assets/sprites/vfx/hero_samurai/wave_ink_fly",
     "anchor": "hero_ground",
-    "dx": 240.7,
-    "dy": -166.2,
-    "t": 0.6,
+    "dx": 300,
+    "dy": -190,
+    "t": 0.6467,
     "px": 4.963,
-    "z": 35,
+    "z": 36,
     "to": "enemy_chest",
-    "to_dx": 0,
-    "to_dy": 0,
-    "travel": 0.096, "speed": 1.25
+    "to_dx": 530,
+    "to_dy": -40,
+    "travel": 0.164
    },
    {
-    "fx": "qi64_hit",
+    "fx": "res://assets/sprites/vfx/hero_samurai/wave_ink_hit",
     "anchor": "enemy_chest",
-    "t": 0.691,
+    "dy": -20,
+    "t": 0.693,
     "px": 4.963,
     "z": 35
    }
@@ -369,7 +134,7 @@
     "z": 35
    },
    {
-    "fx": "mark64_fly",
+    "fx": "res://assets/sprites/vfx/hero_samurai/mark_ink_fly",
     "anchor": "hero_ground",
     "dx": 250.6,
     "dy": -196.5,
@@ -382,7 +147,7 @@
     "travel": 0.1
    },
    {
-    "fx": "mark64_sear",
+    "fx": "res://assets/sprites/vfx/hero_samurai/mark_ink_sear",
     "anchor": "enemy_ground",
     "dx": -21.8,
     "dy": 0,
@@ -406,235 +171,37 @@
    }
   ],
   "vfx_karma_absorb": [
-   {
-    "fx": "absorb64_stream1",
-    "anchor": "hero_ground",
-    "t": 0.183,
-    "px": 4.963,
-    "z": 34,
-    "minStacks": 1,
-    "shake": 3.0,
-    "shakeT": 0.27
-   },
-   {
-    "fx": "absorb64_stream2",
-    "anchor": "hero_ground",
-    "t": 0.183,
-    "px": 4.963,
-    "z": 35,
-    "minStacks": 2,
-    "shake": 4.0,
-    "shakeT": 0.32
-   },
-   {
-    "fx": "absorb64_stream3",
-    "anchor": "hero_ground",
-    "t": 0.183,
-    "px": 4.963,
-    "z": 36,
-    "minStacks": 3,
-    "shake": 5.0,
-    "shakeT": 0.37
-   },
-   {
-    "fx": "absorb64_blade1",
-    "anchor": "hero_ground",
-    "t": 0.317,
-    "px": 4.963,
-    "z": 37,
-    "minStacks": 1,
-    "maxStacks": 1,
-    "shake": 5.0,
-    "shakeT": 0.605
-   },
-   {
-    "fx": "absorb64_heal1",
-    "anchor": "hero_ground",
-    "t": 0.85,
-    "px": 4.963,
-    "behind": "hero",
-    "minStacks": 1,
-    "maxStacks": 1,
-    "shake": 5.0,
-    "shakeT": 0.88
-   },
-   {
-    "fx": "absorb64_lift1",
-    "anchor": "hero_ground",
-    "t": 0.817,
-    "px": 4.963,
-    "z": 38,
-    "minStacks": 1,
-    "maxStacks": 1
-   },
-   {
-    "fx": "absorb64_blade2",
-    "anchor": "hero_ground",
-    "t": 0.317,
-    "px": 4.963,
-    "z": 37,
-    "minStacks": 2,
-    "maxStacks": 2,
-    "shake": 5.0,
-    "shakeT": 0.605
-   },
-   {
-    "fx": "absorb64_heal2",
-    "anchor": "hero_ground",
-    "t": 0.85,
-    "px": 4.963,
-    "behind": "hero",
-    "minStacks": 2,
-    "maxStacks": 2,
-    "shake": 6.0,
-    "shakeT": 0.88
-   },
-   {
-    "fx": "absorb64_lift2",
-    "anchor": "hero_ground",
-    "t": 0.817,
-    "px": 4.963,
-    "z": 38,
-    "minStacks": 2,
-    "maxStacks": 2
-   },
-   {
-    "fx": "absorb64_blade3",
-    "anchor": "hero_ground",
-    "t": 0.317,
-    "px": 4.963,
-    "z": 37,
-    "minStacks": 3,
-    "shake": 5.0,
-    "shakeT": 0.605
-   },
-   {
-    "fx": "absorb64_heal3",
-    "anchor": "hero_ground",
-    "t": 0.85,
-    "px": 4.963,
-    "behind": "hero",
-    "minStacks": 3,
-    "shake": 7.0,
-    "shakeT": 0.88
-   },
-   {
-    "fx": "absorb64_lift3",
-    "anchor": "hero_ground",
-    "t": 0.817,
-    "px": 4.963,
-    "z": 38,
-    "minStacks": 3
-   }
-  ],
+      {"fx": "res://assets/sprites/vfx/hero_samurai/absorb_ink_pull1", "anchor": "hero_ground", "t": 0.183, "px": 4.963, "z": 35, "minStacks": 1, "shake": 3.0, "shakeT": 0.27},
+      {"fx": "res://assets/sprites/vfx/hero_samurai/absorb_ink_pull2", "anchor": "hero_ground", "t": 0.183, "px": 4.963, "z": 36, "minStacks": 2, "shake": 4.0, "shakeT": 0.32},
+      {"fx": "res://assets/sprites/vfx/hero_samurai/absorb_ink_pull3", "anchor": "hero_ground", "t": 0.183, "px": 4.963, "z": 34, "minStacks": 3, "shake": 5.0, "shakeT": 0.37},
+      {"fx": "res://assets/sprites/vfx/hero_samurai/absorb_ink_blade1", "anchor": "hero_ground", "t": 0.317, "px": 4.963, "z": 37, "minStacks": 1, "maxStacks": 1, "shake": 5.0, "shakeT": 0.605},
+      {"fx": "res://assets/sprites/vfx/hero_samurai/absorb_ink_heal1", "anchor": "hero_ground", "t": 0.85, "px": 4.963, "behind": "hero", "minStacks": 1, "maxStacks": 1, "shake": 5.0, "shakeT": 0.88},
+      {"fx": "res://assets/sprites/vfx/hero_samurai/absorb_ink_ash1", "anchor": "hero_ground", "t": 0.85, "dy": 4, "px": 4.963, "z": 38, "minStacks": 1, "maxStacks": 1},
+      {"fx": "res://assets/sprites/vfx/hero_samurai/absorb_ink_blade2", "anchor": "hero_ground", "t": 0.317, "px": 4.963, "z": 37, "minStacks": 2, "maxStacks": 2, "shake": 5.0, "shakeT": 0.605},
+      {"fx": "res://assets/sprites/vfx/hero_samurai/absorb_ink_heal2", "anchor": "hero_ground", "t": 0.85, "px": 4.963, "behind": "hero", "minStacks": 2, "maxStacks": 2, "shake": 6.0, "shakeT": 0.88},
+      {"fx": "res://assets/sprites/vfx/hero_samurai/absorb_ink_ash2", "anchor": "hero_ground", "t": 0.85, "dy": 4, "px": 4.963, "z": 38, "minStacks": 2, "maxStacks": 2},
+      {"fx": "res://assets/sprites/vfx/hero_samurai/absorb_ink_blade3", "anchor": "hero_ground", "t": 0.317, "px": 4.963, "z": 37, "minStacks": 3, "shake": 5.0, "shakeT": 0.605},
+      {"fx": "res://assets/sprites/vfx/hero_samurai/absorb_ink_heal3", "anchor": "hero_ground", "t": 0.85, "px": 4.963, "behind": "hero", "minStacks": 3, "shake": 7.0, "shakeT": 0.88},
+      {"fx": "res://assets/sprites/vfx/hero_samurai/absorb_ink_ash3", "anchor": "hero_ground", "t": 0.85, "dy": 4, "px": 4.963, "z": 38, "minStacks": 3}
+    ],
   "vfx_karma_sever": [
-   {
-    "fx": "sever64_glint",
-    "anchor": "hero_ground",
-    "dx": -18,
-    "dy": -80,
-    "t": 0.26,
-    "px": 4.963,
-    "z": 36
-   },
-   {
-    "fx": "sever64_pass",
-    "anchor": "hero_ground",
-    "dx": 34,
-    "dy": -100,
-    "t": 0.44,
-    "px": 4.963,
-    "z": 35
-   },
-   {
-    "fx": "sever64_hair",
-    "t": 0.49,
-    "anchor": "enemy_chest",
-    "dx": -1,
-    "dy": -26,
-    "px": 4.963,
-    "behind": "hero",
-    "behindZ": 1
-   },
-   {
-    "fx": "sever64_glint",
-    "anchor": "enemy_ground",
-    "dx": 95,
-    "dy": -112,
-    "t": 1.02,
-    "px": 4.963,
-    "z": 36
-   },
-   {
-    "fx": "sever64_cut",
-    "t": 1.04,
-    "big": false,
-    "anchor": "enemy_chest",
-    "dx": -1,
-    "dy": -26,
-    "px": 4.963,
-    "behind": "hero",
-    "behindZ": 1
-   },
-   {
-    "fx": "sever64_cut_big",
-    "t": 1.04,
-    "big": true,
-    "anchor": "enemy_chest",
-    "dx": -1,
-    "dy": -26,
-    "px": 4.963,
-    "behind": "hero",
-    "behindZ": 1
-   },
-   {
-    "fx": "sever64_soul",
-    "t": 1.07,
-    "big": false,
-    "z": 35,
-    "anchor": "enemy_chest",
-    "dx": -1,
-    "dy": -26,
-    "px": 4.963
-   },
-   {
-    "fx": "sever64_soul_big",
-    "t": 1.07,
-    "big": true,
-    "z": 35,
-    "anchor": "enemy_chest",
-    "dx": -1,
-    "dy": -26,
-    "px": 4.963
-   },
-   {
-    "fx": "res://assets/sprites/vfx/hero_samurai/blink_cold_out",
-    "anchor": "enemy_ground",
-    "dx": 100,
-    "dy": 0,
-    "t": 1.43,
-    "px": 4.963,
-    "z": 36
-   },
-   {
-    "fx": "res://assets/sprites/vfx/hero_samurai/blink_cold_in",
-    "anchor": "hero_ground",
-    "dx": 0,
-    "dy": 0,
-    "t": 1.48,
-    "px": 4.963,
-    "z": 36
-   }
-  ],
+      {"fx": "res://assets/sprites/vfx/hero_samurai/sever_ink_jump", "anchor": "hero_ground", "dx": 0, "dy": 6, "t": 0.3, "px": 4.963, "behind": "hero"},
+      {"fx": "res://assets/sprites/vfx/hero_samurai/sever_ink_draw", "anchor": "hero_ground", "dx": 10, "dy": -477, "t": 0.75, "px": 4.963, "z": 36},
+      {"anchor": "enemy_ground", "dx": 0, "dy": 0, "px": 4.963, "fx": "res://assets/sprites/vfx/hero_samurai/sever_ink_cut", "t": 0.965, "big": false, "behind": "hero", "behindZ": 1},
+      {"anchor": "enemy_ground", "dx": 0, "dy": 0, "px": 4.963, "fx": "res://assets/sprites/vfx/hero_samurai/sever_ink_cut_big", "t": 0.965, "big": true, "behind": "hero", "behindZ": 1},
+      {"fx": "res://assets/sprites/vfx/hero_samurai/sever_ink_land", "anchor": "enemy_ground", "dx": 105, "dy": 6, "t": 1.26, "px": 4.963, "behind": "hero", "behindZ": 1},
+      {"anchor": "enemy_chest", "dx": -1, "dy": -26, "px": 4.963, "fx": "res://assets/sprites/vfx/hero_samurai/sever_ink_soul", "t": 1.07, "big": false, "z": 35},
+      {"anchor": "enemy_chest", "dx": -1, "dy": -26, "px": 4.963, "fx": "res://assets/sprites/vfx/hero_samurai/sever_ink_soul_big", "t": 1.07, "big": true, "z": 35}
+    ],
   "vfx_karma_rush": [
-   {"fx": "rush64_line", "anchor": "enemy_chest", "dx": -10, "dy": 10, "t": 0.24, "px": 4.963, "z": 35},
-   {"fx": "rush64_cut", "anchor": "enemy_chest", "dx": -10, "dy": 10, "t": 0.87, "px": 4.963, "z": 35},
-   {"fx": "res://assets/sprites/vfx/hero_samurai/blink_out", "anchor": "enemy_ground", "dx": 127, "dy": 0, "t": 1.12, "px": 4.963, "z": 36},
-   {"fx": "res://assets/sprites/vfx/hero_samurai/blink_in", "anchor": "hero_ground", "dx": 0, "dy": 0, "t": 1.17, "px": 4.963, "z": 36}
-  ],
+      {"fx": "res://assets/sprites/vfx/hero_samurai/rush_ink_trail", "anchor": "hero_ground", "dx": 0, "dy": 10, "t": 0.14, "px": 4.963, "z": 33},
+      {"fx": "res://assets/sprites/vfx/hero_samurai/rush_ink_comet", "anchor": "hero_ground", "dx": 0, "dy": 0, "t": 0.14, "px": 4.963, "z": 0, "behind": "hero"},
+      {"fx": "res://assets/sprites/vfx/hero_samurai/rush_ink_line", "anchor": "enemy_chest", "dx": -10, "dy": 10, "t": 0.24, "px": 4.963, "z": 35},
+      {"fx": "res://assets/sprites/vfx/hero_samurai/rush_ink_cut", "anchor": "enemy_chest", "dx": -10, "dy": 10, "t": 0.87, "px": 4.963, "z": 35}
+    ],
   "vfx_karma_step": [
    {
-    "fx": "step64_stab",
+    "fx": "res://assets/sprites/vfx/hero_samurai/step_ink_stab",
     "anchor": "enemy_ground",
     "dx": -43.5,
     "dy": -126.5,
@@ -666,6 +233,43 @@
     "minShield": 2,
     "shake": 5.0,
     "shakeT": 1.105
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_samurai/guard_ink_oni",
+    "anchor": "hero_ground",
+    "dx": 5,
+    "dy": -277.928,
+    "t": 0.7,
+    "px": 4.963,
+    "behind": "hero"
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_samurai/guard_ink_ring_b",
+    "anchor": "hero_ground",
+    "dx": 5,
+    "dy": -10,
+    "t": 0.8,
+    "px": 4.963,
+    "behind": "hero"
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_samurai/guard_ink_ring_f",
+    "anchor": "hero_ground",
+    "dx": 5,
+    "dy": -10,
+    "t": 0.8,
+    "px": 4.963,
+    "z": 34
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_samurai/guard_ink_burst",
+    "anchor": "hero_ground",
+    "dx": 5,
+    "dy": -277.928,
+    "t": 1.02,
+    "px": 4.963,
+    "behind": "hero",
+    "minShield": 2
    }
   ],
   "vfx_execute": [
@@ -679,7 +283,7 @@
     "z": 2
    },
    {
-    "fx": "execute64_gather",
+    "fx": "res://assets/sprites/vfx/hero_samurai/yama_ink_gather",
     "anchor": "hero_ground",
     "dx": 0,
     "dy": 2,
@@ -705,7 +309,40 @@
     "dy": -159.9,
     "t": 1.9,
     "px": 4.963,
+    "z": 40
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_samurai/yama_ink_cut_b",
+    "anchor": "enemy_ground",
+    "dx": -25,
+    "dy": -141.4,
+    "t": 1.913,
+    "px": 4.963,
+    "z": 0,
+    "behind": "enemy"
+   },
+   {
+    "fx": "res://assets/sprites/vfx/hero_samurai/yama_ink_cut_f",
+    "anchor": "enemy_ground",
+    "dx": -25,
+    "dy": -141.4,
+    "t": 1.913,
+    "px": 4.963,
     "z": 36
+   },
+   {
+    "t": 0.8,
+    "shake": [
+     3,
+     0.15
+    ]
+   },
+   {
+    "t": 1.25,
+    "shake": [
+     5,
+     0.2
+    ]
    }
   ],
   "vfx_althea_s01": [{"fx": "res://assets/sprites/vfx/hero_althea/luna_seal", "anchor": "hero_ground", "t": 0.18, "px": 4.963, "z": 35, "dx": 119, "dy": -292}, {"fx": "res://assets/sprites/vfx/hero_althea/luna_fly", "anchor": "hero_ground", "t": 0.417, "px": 4.963, "z": 36, "dx": 119, "dy": -292, "travel": 0.3, "life": 0.3, "arc": 34, "to": "enemy_ground", "to_dx": -10, "to_dy": -205}, {"fx": "res://assets/sprites/vfx/hero_althea/luna_burst", "anchor": "enemy_ground", "t": 0.717, "px": 4.963, "z": 36, "dx": -10, "dy": -205}, {"t": 0.717, "shake": [5, 0.1]}, {"t": 0.717, "hitStop": [0.045, 0.05]}],

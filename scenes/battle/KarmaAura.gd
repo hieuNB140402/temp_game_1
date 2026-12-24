@@ -183,14 +183,13 @@ func _on_changed(s: Dictionary) -> void:
 	_prev = s.duplicate()
 
 
-## Hỏa Ngục Dấu Ấn on a clean target: a gold comet leaps from the brand back to the samurai's hilt, gold fire runs up his back (behind him) and EXTRA TURN floats over him.
+## Hỏa Ngục Dấu Ấn on a clean target: an Oni mask of ink and hellfire flies from the brand back into the samurai's hilt, thick fire wraps him and EXTRA TURN floats over him.
 func _extra_turn() -> void:
-	var from: Vector2 = enemy.global_position + MARK_AT
-	var hilt: Vector2 = hero.global_position + HILT_AT
-	FxFlip.play(self, "mark64_steal", from, {"px": PX, "z": 7, "delay": 0.06, "to": hilt, "travel": 0.12})
-	FxFlip.play(self, "mark64_catch", hilt, {"px": PX, "z": 7, "delay": 0.18})
-	FxFlip.play(hero.get_parent(), "mark64_surge", hero.global_position, {"px": PX, "z": 0, "delay": 0.17, "behind": hero})
-	VfxKit.later(self, 0.2, func() -> void:
+	const INK: String = "res://assets/sprites/vfx/hero_samurai/mark_ink_"
+	FxFlip.play(self, INK + "oni", hero.global_position, {"px": PX, "z": 7, "delay": 0.04})
+	FxFlip.play(hero.get_parent(), INK + "wrap_b", hero.global_position, {"px": PX, "z": 0, "delay": 0.36, "behind": hero})
+	FxFlip.play(self, INK + "wrap_f", hero.global_position, {"px": PX, "z": 6, "delay": 0.36})
+	VfxKit.later(self, 0.36, func() -> void:
 		var hud: Node = get_parent().get_node_or_null("HUD") if is_inside_tree() else null
 		if hud != null and hud.has_method("_spawn_floating_text") and hero != null:
 			hud.call("_spawn_floating_text", "EXTRA TURN!", hero.position + Vector2(-20.0, -330.0), Color(1.0, 0.84, 0.36), 44)

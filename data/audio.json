@@ -2221,7 +2221,7 @@
               },
               {
                 "key": "hs_sheathe",
-                "delayMs": 2613
+                "delayMs": 2490
               }
             ]
           },
@@ -2241,7 +2241,7 @@
               },
               {
                 "key": "hs_sheathe",
-                "delayMs": 813
+                "delayMs": 910
               }
             ]
           },
@@ -2269,7 +2269,7 @@
               },
               {
                 "key": "hs_sheathe",
-                "delayMs": 997
+                "delayMs": 1090
               }
             ]
           },
@@ -2303,7 +2303,7 @@
               },
               {
                 "key": "hs_sheathe",
-                "delayMs": 1013
+                "delayMs": 1010
               }
             ]
           },
@@ -2323,7 +2323,7 @@
               },
               {
                 "key": "hs_sheathe",
-                "delayMs": 630
+                "delayMs": 1610
               },
               {
                 "key": "hs_hit_slash",
@@ -2388,7 +2388,7 @@
               },
               {
                 "key": "hs_sheathe",
-                "delayMs": 1530
+                "delayMs": 1590
               }
             ]
           },
@@ -2412,7 +2412,7 @@
               },
               {
                 "key": "hs_sheathe",
-                "delayMs": 1163
+                "delayMs": 1230
               }
             ]
           }
@@ -2434,7 +2434,7 @@
               },
               {
                 "key": "hs_sheathe",
-                "delayMs": 1113
+                "delayMs": 1170
               }
             ]
           }
@@ -2457,7 +2457,7 @@
               },
               {
                 "key": "hs_sheathe",
-                "delayMs": 1030
+                "delayMs": 1070
               }
             ]
           },
@@ -2481,7 +2481,7 @@
               },
               {
                 "key": "hs_sheathe",
-                "delayMs": 1097
+                "delayMs": 1180
               }
             ]
           }
@@ -2503,7 +2503,7 @@
               },
               {
                 "key": "hs_sheathe",
-                "delayMs": 597
+                "delayMs": 630
               },
               {
                 "key": "hs_mark_stamp",
@@ -2530,7 +2530,7 @@
               },
               {
                 "key": "hs_sheathe",
-                "delayMs": 1380
+                "delayMs": 1450
               }
             ]
           },
@@ -2539,29 +2539,7 @@
         },
         "sk_karma_sever": {
           "start": {
-            "layers": [
-              {
-                "key": "hs_sever_draw",
-                "delayMs": 260
-              },
-              {
-                "key": "hs_sever_dash",
-                "delayMs": 440
-              },
-              {
-                "key": "hs_sheathe",
-                "delayMs": 797
-              },
-              {
-                "key": "hs_hit_slash",
-                "delayMs": 920
-              },
-              {
-                "key": "hs_sever_souls",
-                "delayMs": 1070,
-                "volumeDb": -6
-              }
-            ]
+            "layers": [{"key": "hs_sever_draw", "delayMs": 770}, {"key": "hs_realm_leap", "delayMs": 300}, {"key": "hs_sever_dash", "delayMs": 945}, {"key": "hs_hit_slash", "delayMs": 920}, {"key": "hs_sever_souls", "delayMs": 1070, "volumeDb": -6}, {"key": "hs_sheathe", "delayMs": 2020}]
           },
           "impact": "none",
           "impactCrit": "none"
@@ -2596,7 +2574,7 @@
               },
               {
                 "key": "hs_sheathe",
-                "delayMs": 2013
+                "delayMs": 1930
               }
             ]
           },
@@ -2613,7 +2591,7 @@
               },
               {
                 "key": "hs_sheathe",
-                "delayMs": 546
+                "delayMs": 601
               }
             ]
           },
@@ -2625,7 +2603,7 @@
               },
               {
                 "key": "hs_sheathe",
-                "delayMs": 546
+                "delayMs": 601
               }
             ]
           }

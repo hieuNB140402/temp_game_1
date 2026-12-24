@@ -44,11 +44,12 @@ HAND_R = np.array([31.0, 37.3])     # the free hand (forearm_r) at the scabbard 
 ANKLE = {"r": piv("foot_r"), "l": piv("foot_l")}
 LEG = {"r": ("thigh_r", "shin_r", "foot_r"), "l": ("thigh_l", "shin_l", "foot_l")}
 
+BLADE_IN_Z = 11                     # the same blade while it goes home: drawn just under the scabbard, so the steel really disappears into it (noto())
 # name, texture, parent, pivot (art), z.  The katana is split: the hilt rides the sword hand, the blade (on the hilt) is hidden in the
 # scabbard at rest and drawn over the body (clip "z") when out; it is scaled to 0 at the sheathed keys of a drawn clip.
 PARTS = [(n, n, (skel[n]["parent"] if skel[n]["parent"] != "root" else ""), piv(n), int(skel[n]["attachment"]["z_index"]))
          for n in skel if n not in ("root", "katana")]
-PARTS += [("hilt", "hilt", "forearm_l", TSUBA, 17), ("blade", "blade", "hilt", TSUBA, 11)]
+PARTS += [("hilt", "hilt", "forearm_l", TSUBA, 17), ("blade", "blade", "hilt", TSUBA, 11), ("blade_in", "blade", "hilt", TSUBA, BLADE_IN_Z)]
 PIV = {p[0]: p[3] for p in PARTS}
 PAR = {p[0]: p[2] for p in PARTS}
 ORDER = [p[0] for p in PARTS]
@@ -132,7 +133,7 @@ def rot_sum(v, n):
 def solve(pose, prev):
     v = {n: [0.0, 0.0, 0.0, 1.0, 1.0] for n in ORDER}
     for n, x in pose.items():
-        if n in v and n != "blade":
+        if n in v and n not in ("blade", "blade_in"):
             x = list(x) if len(x) >= 5 else list(x) + [1.0, 1.0]
             v[n] = [float(c) for c in x]
     root = np.array(pose.get("root", (0.0, 0.0)), float)
@@ -177,6 +178,7 @@ def solve(pose, prev):
     v["hilt"] = [loc[0, 2] - rh[0], loc[1, 2] - rh[1], r - rot_sum(v, "forearm_l"), 1.0, 1.0]
     if "blade" in pose:
         v["blade"] = [0.0, 0.0, 0.0] + list(pose["blade"])
+    v["blade_in"] = [0.0, 0.0, 0.0] + list(pose.get("blade_in", (0.0, 0.0)))
     w = fk(v, root)
     if "upper_arm_r" not in pose:   # the free hand: on the hilt for a two-handed cut, else at the scabbard mouth
         tgt = wpt(w, "hilt", GRIP2) if pose.get("two") else (w["scabbard"] @ np.linalg.inv(W0["scabbard"]) @ np.array([*HAND_R, 1.0]))[:2]
@@ -198,8 +200,27 @@ def clip(keys, duration, loop=False, **extra):
         out.append({"part": "" if n == "_root" else n, "keys": ks})
     a = {"duration": duration, "loop": loop, "tracks": out}
     a.update(extra)
-    a["_vals"] = vals
+    a["_vals"], a["_keys"] = vals, keys
     return a
+
+
+def bake(vals):
+    out = []
+    for n in ORDER + ["_root"]:
+        ks = [[round(t, 4), round(v[n][0] * G, 2), round(v[n][1] * G, 2), round(v[n][2], 2), round(v[n][3], 3), round(v[n][4], 3), e] for t, v, e in vals]
+        if not all(k[1:6] == [0, 0, 0, 1, 1] for k in ks):
+            out.append({"part": "" if n == "_root" else n, "keys": ks})
+    return out
+
+
+def unwind(vals, at):
+    """A joint that ends the clip whole turns away from the standing pose would spin back while the game blends to idle: the turns are taken off in 0.1 ms at `at`, where nothing is seen to move."""
+    off = {n: 360.0 * round(vals[-1][1][n][2] / 360.0) for n in ORDER}
+    if not any(off.values()):
+        return vals
+    i = next(k for k, x in enumerate(vals) if x[0] >= at - 1e-6)
+    less = lambda v: {n: ([x[0], x[1], x[2] - off.get(n, 0.0)] + list(x[3:])) for n, x in v.items()}
+    return vals[:i + 1] + [(vals[i][0] + 0.0001, less(vals[i][1]), "l")] + [(t, less(v), e) for t, v, e in vals[i + 1:]]
 
 
 def merge(*ps):
@@ -209,6 +230,95 @@ def merge(*ps):
             r[k] = dict(r.get(k, {}), **x) if isinstance(x, dict) and isinstance(r.get(k), dict) else x
     return r
 
+
+def lerp_pose(a, b, u):
+    """Between two poses: every number, a missing part counts as rest."""
+    out = {}
+    for k in set(a) | set(b):
+        x, y = a.get(k), b.get(k)
+        if k == "two":
+            if x or y: out[k] = True
+        elif isinstance(x, dict) or isinstance(y, dict):
+            out[k] = {j: tuple(p + (q - p) * u for p, q in zip((x or {}).get(j, (0.0,) * 9), (y or {}).get(j, (0.0,) * 9))) for j in set(x or {}) | set(y or {})}
+        elif isinstance(x, (tuple, list)) or isinstance(y, (tuple, list)):
+            n = max(len(x or ()), len(y or ())); f = lambda z: tuple(z or ()) + (0.0, 0.0, 0.0, 1.0, 1.0)[len(z or ()):n]
+            out[k] = tuple(p + (q - p) * u for p, q in zip(f(x), f(y)))
+        else:
+            x, y = (y if x is None and k in ("kat", "reach") else x or 0.0), (x if y is None and k in ("kat", "reach") else y or 0.0)
+            out[k] = x + (y - x) * u
+    return out
+
+
+def pose_at(keys, t):
+    for (t0, a, _), (t1, b, e) in zip(keys, keys[1:]):
+        if t <= t1:
+            return lerp_pose(a, b, ease(min(1.0, max(0.0, (t - t0) / max(1e-4, t1 - t0))), e))
+    return keys[-1][1]
+
+
+BLEN = float(np.linalg.norm(TIP - TSUBA))
+
+
+def noto(a, click, aim=0.13, find=0.035, slide=0.17, scab=None):
+    """The sheathing of every clip (the owner's call, 2026-12-24: "Dut logic tu mui kiem den het thanh kiem"): from the last drawn pose the point swings down under him
+    to the scabbard's mouth (aim s), finds it (find s), and the whole blade goes in along the scabbard's line, its full length, behind the scabbard's picture (slide s):
+    the guard meets the mouth at `click`. The body keeps the clip's own moves; only the sword arm and the steel are laid over it."""
+    keys = a["_keys"]
+    last = max(i for i, k in enumerate(keys) if "kat" in k[1] and k[1].get("blade", (1.0, 1.0))[0] > 0.02)
+    t1, t2, t0 = click - slide - find, click - slide, click - slide - find - aim
+    drop = lambda p: {k: x for k, x in p.items() if k not in ("kat", "hand", "two", "reach", "blade", "slide", "upper_arm_r", "forearm_r", "upper_arm_l", "forearm_l", "hilt")}      # both arms are worked out here
+    was = sample(a["_vals"], t0)
+    body = [(t, drop(p), e) for t, p, e in keys]
+    p0 = pose_at(keys[:last + 1], t0)
+    w = fk(was, was["_root"][:2]); q0 = wpt(w, "hilt", TSUBA); k0 = near(rot_sum(was, "hilt") + A0, p0["kat"])      # where the sword really is at that moment
+    kl = near(keys[last][1]["kat"], k0) if abs(near(keys[last][1]["kat"], k0) - keys[last][1]["kat"]) < 1 else keys[last][1]["kat"]
+    turn = scab if scab is not None else keys[min(last + 1, len(keys) - 1)][1].get("scabbard", (0, 0, 0))[2]
+    s0 = p0.get("scabbard", (0, 0, 0))[2]
+    out = [k for k in keys if k[0] < t0 - 1e-4]
+    n = int(round((click - t0) * 120)); reach = 0.0
+    for i in range(n + 1):
+        t = t0 + (click - t0) * i / n; b = pose_at(body, t); u = min(1.0, (t - t0) / aim); u = u * u * (3 - 2 * u)
+        b["scabbard"] = (0.0, 0.0, s0 + (turn - s0) * u - 5.0 * math.sin(math.pi * min(1.0, (t - t0) / (click - t0))))      # the free hand brings the mouth up to the point
+        b["head"] = tuple(np.array(tuple(b.get("head", (0, 0, 0)))[:3]) + (0, 0, 6.0 * u * (1 - max(0.0, (t - t2) / slide) * 0.6)))                                         # his eyes on it
+        v = solve(dict(b, blade=(0.0, 0.0)), {}); w = fk(v, v["_root"][:2]); m = w["scabbard"] @ np.linalg.inv(W0["scabbard"]); mouth = (m @ np.array([*TSUBA, 1.0]))[:2]
+        ang = near(A0 + rot_sum(v, "scabbard"), kl); d = np.array([math.cos(math.radians(ang)), math.sin(math.radians(ang))])
+        z = max(0.0, (t - t2) / slide); s = 1.0 - (z * z * (3 - 2 * z) * 0.55 + z ** 3 * 0.45); q = mouth - d * BLEN * s; k = ang
+        if u < 1.0:
+            k = k0 + (ang - k0) * u; tip1 = mouth; dk = np.array([math.cos(math.radians(k)), math.sin(math.radians(k))]); r0 = q0 + dk * BLEN; q = q0 + (q - q0) * u + np.array([1.5, -3.5]) * math.sin(math.pi * u)      # the hand goes out and up while the point comes under
+        r = k - A0; grip = q + mat((0, 0), r)[:2, :2] @ (GRIP - TSUBA); root = np.array(b.get("root", (0.0, 0.0))) + np.array(tuple(b.get("pelvis", (0, 0, 0)))[:2]); inn = t >= t1 - 1e-6
+        p = dict(b, kat=k, hand=tuple(float(c) for c in grip - GRIP - root), blade=(0.0, 0.0) if inn else (1.0, 1.0), blade_in=(1.0, 1.0) if inn else (0.0, 0.0))
+        v = solve(p, {}); w = fk(v, v["_root"][:2]); reach = max(reach, float(np.linalg.norm(wpt(w, "forearm_l", GRIP) - grip)))
+        out.append((t, p, "l"))
+    first = True
+    for j in range(5):                                                               # the guard on the mouth, the hand settles
+        t = click + 0.0015 + 0.02 * j; b = pose_at(body, t); b.update(slide=max(0.0, 0.9 - 0.3 * j), blade=(0.0, 0.0)); b.setdefault("scabbard", (0.0, 0.0, 0.0)); c = pose_at(body, t).get("scabbard", (0, 0, 0))[2]; b["scabbard"] = (0.0, 0.0, turn + (c - turn) * j / 4)
+        if t < a["duration"] - 0.004: out.append((t, b, "l"))
+    out += [(t, dict(p, blade=(0.0, 0.0)), e) for t, p, e in keys if t > out[-1][0] + 0.004 and "kat" not in p]
+    vals = clip(out, a["duration"])["_vals"]
+    arms, prev = ("upper_arm_r", "forearm_r"), None
+    from_t, held = t0, was
+    for (ta, va, _a), (tb, vb, _b) in zip(vals, vals[1:]):      # a two-handed cut lets go of the hilt in one frame just before: that hand travels too
+        if t0 - 0.12 < ta < t0 + 1e-4 and tb - ta < 0.035 and abs(near(vb["upper_arm_r"][2], va["upper_arm_r"][2]) - va["upper_arm_r"][2]) > 40:
+            from_t, held = ta, va
+    for t, v, _e in vals:
+        if t < from_t - 1e-4:
+            continue
+        u = min(1.0, (t - from_t) / (aim * 0.9)); u = u * u * (3 - 2 * u)
+        for m in ORDER:                      # every joint goes on from where it was, the short way: no arm turns a full circle
+            ref = (prev or held)[m][2]; v[m][2] = near(v[m][2], ref)
+            if m in arms and u < 1.0:        # the free arm leaves the clip's last drawn pose smoothly
+                goal = near(v[m][2], held[m][2]); v[m][2] = held[m][2] + (goal - held[m][2]) * u
+        prev = v
+    vals = unwind(vals, click + 0.0015)
+    c = bake(vals)
+    a["tracks"], a["_vals"], a["_keys"] = [dict(k, keys=thin(k["keys"])) for k in c], vals, out
+    return reach
+
+
+# clip: (the click, options). The click is where the hs_sheathe cue goes (data/audio.json: 30 ms before it).
+NOTO = {"basic_twin": (1.08, {}), "skill_chain3": (1.26, {}), "skill_wave2": (1.18, {}), "skill_riposte": (1.24, {}), "skill_pyre": (1.76, {}), "skill_absorb": (1.34, {}), "skill_body": (1.35, {}),
+        "skill_guard": (1.40, {}), "skill_mark": (0.80, {"aim": 0.10, "slide": 0.14}), "skill_step": (1.21, {}), "skill_step_home": (0.57, {}), "skill_sever_home": (0.57, {}), "counter": (0.75, {"aim": 0.10, "slide": 0.14}),
+        "skill_realm": (2.10, {}), "skill_execute": (2.66, {})}
 
 REST = {}
 READY = {"pelvis": (0.5, 1.5, 0), "torso": (0, 0, 4), "head": (0, 0, -3), "ponytail": (0, 0, -4), "tasset_c": (0, 0, 3), "slide": 1.5}
@@ -358,6 +468,9 @@ def anims():
             A[n]["tracks"].append({"part": "blade", "keys": [[0.0, 0, 0, 0, 0.0, 0.0, "l"], [A[n]["duration"], 0, 0, 0, 0.0, 0.0, "l"]]})
     for f in clip_files():
         exec(compile(f.read_text(encoding="utf-8"), str(f), "exec"), {**globals(), **locals()})
+    if os.environ.get("NOTO", "1") == "1":
+        for n, (click, o) in NOTO.items():
+            print("noto", n, click, "arm short by", round(noto(A[n], click, **o), 1), "px")
     for n in ("skill_chain", "skill_wave", "skill_rush"):      # replaced by clips/chain.py, wave.py, rush.py (2026-12-22)
         del A[n]
     return A
@@ -543,7 +656,7 @@ def add_smears(rig, vals):
 # ---------------------------------------------------------------- textures and preview
 def texture(name):
     """(image, top-left in art px) of a part: the owner's trimmed part, or the katana split into hilt / blade at the tsuba."""
-    if name in ("hilt", "blade"):
+    if name in ("hilt", "blade", "blade_in"):
         fr = atlas["katana.png"]["spriteSourceSize"]
         im = Image.open(SRC / "parts_trimmed" / "katana.png").convert("RGBA")
         a = np.asarray(im).copy()
@@ -620,7 +733,7 @@ def main():
            "counter_trail": {"dashGhost": {"every": 58, "body": [0.48, 0.05, 0.09, 0.3], "rim": [0.96, 0.38, 0.15, 0.75], "life": [0.06, 0.2]}}}      # ghost: no plain afterimages when he dodges, his own shade stands there (state_hero_hellfire_samurai_parry_dodge)
     vals = {n: a.pop("_vals") for n, a in rig["anims"].items() if "_vals" in a}
     for a in rig["anims"].values():
-        a.pop("_vals", None)
+        a.pop("_vals", None), a.pop("_keys", None)
     if len(sys.argv) > 4:
         preview(rig, vals, Path(sys.argv[4]))
     add_smears(rig, vals)

@@ -28,30 +28,36 @@ static func play(actor: UnitActor, enemy: UnitActor, skill: Dictionary, stay_beh
 static func _leap(actor: UnitActor, enemy: UnitActor, skill: Dictionary) -> void:
 	actor.set_pose(str(skill.get("anim", "strike")))
 	var a: Dictionary = skill.get("leapArc", {}) as Dictionary
-	var home: Vector2 = actor.position
+	var home: Vector2 = actor._home_pos   # never where a cut motion left him
 	var land := Vector2(enemy.position.x - float(a.get("stopPx", 170)), home.y)
 	var t0: float = float(a.get("lift", 0.38))
-	var t1: float = float(a.get("home", 1.6))
+	var gated: bool = a.has("gate") and StepFx.pixel()   # Soulsever: from where he lands he goes home through the gate of hell
+	var t1: float = float(a.get("land", 1.04)) if gated else float(a.get("home", 1.6))
 	var sh: Node2D = actor.get_node_or_null("VisualRoot/Shadow") as Node2D   # his shadow stays on the floor, smaller the higher he is
 	var sh_at: Vector2 = sh.position if sh != null else Vector2.ZERO
 	var sh_sc: Vector2 = sh.scale if sh != null else Vector2.ONE
+	actor.set_meta(&"shadow_rest", [sh_at, sh_sc])
 	var tw: Tween = actor.create_tween()
 	actor.adopt_action_tween(tw)
 	tw.tween_interval(t0)
 	tw.tween_callback(actor.set.bind("z_index", 1))   # in front of the enemy while he is on it
+	var windy: float = float(a.get("wind", 99.0))   # Soulsever: from here to the landing he is not seen, only the gust of his cut is
 	var at: Callable = func(t: float) -> void:
 		actor.position = leap_at(t, a, home, land)
+		if t >= windy: actor.visual_root.modulate.a = 0.0
 		if sh != null:
 			var up: float = home.y - actor.position.y
 			sh.position = sh_at + Vector2(0.0, up / maxf(0.01, actor.visual_root.scale.y))
 			sh.scale = sh_sc * (1.0 - 0.45 * clampf(up / float(a.get("height", 190)), 0.0, 1.0))
 	tw.tween_method(at, t0, t1, t1 - t0)
 	tw.tween_callback(func() -> void:
-		actor.position = home
-		actor.z_index = 0
+		actor.position = land if gated else home
+		actor.z_index = 1 if gated else 0
+		actor.visual_root.modulate.a = 1.0
 		if sh != null:
 			sh.position = sh_at
 			sh.scale = sh_sc)
+	if gated: HeroStateFx.gate_home(actor, tw, float(a.get("leave", 1.3)) - t1, float(a["gate"]), str(a.get("homeAnim", "idle")), a.get("gateFx", {}) as Dictionary); return
 	tw.tween_interval(maxf(0.01, float(skill.get("stayMs", 1860)) / 1000.0 - t1))
 	tw.tween_callback(actor.return_to_home.bind(0.05))
 
@@ -66,6 +72,7 @@ static func leap_at(t: float, a: Dictionary, home: Vector2, land: Vector2) -> Ve
 	var t4: float = float(a.get("leave", 1.42))
 	var t5: float = float(a.get("home", 1.6))
 	var top := Vector2(land.x - float(a.get("apexPx", 80)), home.y - float(a.get("height", 190)))
+	if a.has("wind"): top.x = home.x   # straight up
 	var hung: Vector2 = top + Vector2(float(a.get("drift", 16)), -float(a.get("float", 12)))
 	if t < t0 or t >= t5:
 		return home
@@ -147,6 +154,7 @@ static func _pierce(actor: UnitActor, enemy: UnitActor, skill: Dictionary) -> vo
 	else:
 		tw.tween_callback(actor.spawn_afterimage_trail.bind(5, 0.022, Color(1.0, 0.42, 0.12, 0.72)))
 		tw.tween_property(actor, "position:x", to_x, travel).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
+	if pc.has("gate") and StepFx.pixel(): HeroStateFx.gate_home(actor, tw, float(pc.get("hold", 0.22)), float(pc["gate"]), str(pc.get("homeAnim", "idle"))); return
 	tw.tween_interval(float(pc.get("hold", 0.22)))
 	if pc.has("blink"): HeroStateFx.blink_home(actor, tw, float(pc["blink"]), at + travel + float(pc.get("hold", 0.22))); return
 	tw.tween_callback(func() -> void: actor.z_index = 0; actor.return_to_home(0.3))
@@ -161,13 +169,14 @@ static func _shadow_step(actor: UnitActor, enemy: UnitActor, skill: Dictionary, 
 	var st: Dictionary = skill.get("shadowStep", {}) as Dictionary
 	var secs: float = float(st.get("secs", 0.07))
 	var lead: float = float(st.get("lead", 0.0))
-	var home_x: float = actor.position.x
+	var lead_out: float = float(st.get("leadOut", lead))   # the pit opens and the hands take hold before he goes down
+	var home_x: float = actor._home_pos.x
 	var face: float = absf(actor.visual_root.scale.x)
 	var to_x: float = enemy.position.x + float(skill.get("behindPx", 150))
 	var off: float = actor.global_position.x - actor.position.x
 	var y: float = actor.global_position.y
 	var ev: Array = [
-		[float(st.get("vanish", 0.12)) - lead, _shadow_at.bind(actor, Vector2(home_x + off, y), st)],
+		[float(st.get("vanish", 0.12)) - lead_out, _shadow_at.bind(actor, Vector2(home_x + off, y), st, true)],
 		[float(st.get("vanish", 0.12)), _go.bind(actor, true, secs, st)],
 		[float(st.get("vanish", 0.12)) + secs, func() -> void:
 			actor.visual_root.modulate.a = 0.0
@@ -181,7 +190,7 @@ static func _shadow_step(actor: UnitActor, enemy: UnitActor, skill: Dictionary, 
 		ev.append([float(st.get("sheathed", 0.9)), actor.set_pose.bind("idle")])
 	else:
 		var leave: float = float(st.get("leave", 0.56))
-		ev.append([leave, _shadow_at.bind(actor, Vector2(to_x + off, y), st)])
+		ev.append([leave - lead_out, _shadow_at.bind(actor, Vector2(to_x + off, y), st, true)])
 		ev.append([leave, _go.bind(actor, true, secs, st)])
 		ev.append([leave + secs, _arrive.bind(actor, home_x, face, str(st.get("homeAnim", "idle")))]); ev.append([leave + secs + float(st.get("homeSecs", 0.05)), actor.set_pose.bind("idle")])
 		ev.append([float(st.get("home", 0.66)) - lead, _shadow_at.bind(actor, Vector2(home_x + off, y), st)])
@@ -205,16 +214,16 @@ static func shadow_home(actor: UnitActor) -> void:
 	actor.remove_meta("shadow_home")
 	var st: Dictionary = StepFx.cfg("shadowStep")
 	var secs: float = float(st.get("secs", 0.06))
-	var gap: float = maxf(secs, float(st.get("home", 0.66)) - float(st.get("leave", 0.56)))
 	var off: float = actor.global_position.x - actor.position.x
 	var tw: Tween = actor.create_tween()
 	actor.adopt_action_tween(tw)
-	tw.tween_callback(_shadow_at.bind(actor, actor.global_position, st))
+	tw.tween_callback(_shadow_at.bind(actor, actor.global_position, st, true))
+	tw.tween_interval(float(st.get("leadOut", 0.0)))
 	tw.tween_callback(_go.bind(actor, true, secs, st))
 	tw.tween_interval(secs)
 	tw.tween_callback(_arrive.bind(actor, float(back[0]), float(back[1])))
 	tw.tween_callback(_shadow_at.bind(actor, Vector2(float(back[0]) + off, actor.global_position.y), st))
-	tw.tween_interval(gap - secs)
+	tw.tween_interval(maxf(0.01, float(st.get("lead", 0.05))))
 	tw.tween_callback(_go.bind(actor, false, secs, st))
 
 
@@ -226,11 +235,11 @@ static func _arrive(actor: UnitActor, x: float, face: float, pose: String = "idl
 	actor.set_pose(pose)
 
 
-static func _shadow_at(actor: UnitActor, ground: Vector2, st: Dictionary) -> void:
+static func _shadow_at(actor: UnitActor, ground: Vector2, st: Dictionary, out: bool = false) -> void:
 	if not is_instance_valid(actor):
 		return
 	if StepFx.pixel():
-		StepFx.shadow(actor, ground, st)
+		StepFx.shadow(actor, ground, st, out)
 	else:
 		_smoke(actor, ground)
 
@@ -259,7 +268,7 @@ static func _march(actor: UnitActor, enemy: UnitActor, skill: Dictionary) -> voi
 	if road.is_empty(): return
 	actor.set_pose(str(skill.get("anim", "strike")))
 	actor.z_index = 1; HeroStateFx.push_enemy(enemy, skill)   # over the enemy while the blade is across it
-	var from: float = actor.position.x
+	var from: float = actor._home_pos.x
 	var way: float = enemy.position.x - float(skill.get("stopPx", 200)) - from; var trail := DashTrail.new(actor, skill, enemy, from + way)   # "dashGhost": the samurai runs out of his own afterimages
 	var tw: Tween = actor.create_tween()
 	actor.adopt_action_tween(tw)

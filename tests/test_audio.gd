@@ -110,7 +110,7 @@ func _initialize() -> void:
 		if ckey.begins_with("hs_"): wired += 1
 	chk("every cue's sound is loaded (53, the owner's ultimate draw and slash, hit and sheathing sounds among them)", wired == 53)
 	var pyre_layers: Array = SfxBank.layers(real, "hero_hellfire_samurai", "sk_karma_pyre", "start")
-	chk("Heavenfire Pyre: the plant, five pillars, five hits and the sheathing on one timeline", pyre_layers.size() == 12 and int((pyre_layers[11] as Dictionary)["delayMs"]) == 1530)
+	chk("Heavenfire Pyre: the plant, five pillars, five hits and the sheathing on one timeline", pyre_layers.size() == 12 and int((pyre_layers[11] as Dictionary)["delayMs"]) == 1590)
 	var hero_map: Dictionary = (real["heroes"] as Dictionary)["hero_hellfire_samurai"] as Dictionary
 	var skills_map: Dictionary = hero_map["skills"] as Dictionary
 	var saved_chain: Variant = skills_map.get("sk_karma_chain")

@@ -55,9 +55,9 @@ def st_pose(ch, t, t0, t1):
     return p
 
 
-def st_clip(ch, dur, t0, t1, fx):
+def st_clip(ch, dur, t0, t1, fx, ramp="fire"):
     n = int(round(dur * 120))
-    a = clip([(i / 120, st_pose(ch, i / 120, t0, t1), "l") for i in range(n + 1)], dur, ramp="fire", z=BLADE_Z, fx=fx)
+    a = clip([(i / 120, st_pose(ch, i / 120, t0, t1), "l") for i in range(n + 1)], dur, ramp=ramp, z=BLADE_Z, fx=fx)
     a["tracks"] = [dict(k, keys=thin(k["keys"])) for k in a["tracks"]]
     return a
 
@@ -70,3 +70,4 @@ A["skill_step_home"] = st_clip(STH_CH, STH_DUR, -1.0, 0.455, {
     "flame": [[0, 1.0], [0.12, 1.3], [0.17, 0.8], [0.32, 0.3], [0.44, 0]],
     "sparks": [[0, 0.3], [0.10, 0.6], [0.14, 2.0], [0.24, 0.4], [0.49, 0.2], [0.51, 1.0], [0.6, 0]],
     "heat": [[0, 0.6], [0.3, 0.4], [0.62, 0.2]]})
+A["skill_sever_home"] = st_clip(STH_CH, STH_DUR, -1.0, 0.455, {k: [list(x) for x in v] for k, v in A["skill_step_home"]["fx"].items()}, "spark")      # Soulsever comes home the same way, its flame cold

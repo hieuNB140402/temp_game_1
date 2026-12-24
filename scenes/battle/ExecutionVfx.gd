@@ -1,15 +1,12 @@
 class_name ExecutionVfx
 extends RefCounted
 ## Diêm La Trảm (EXECUTE on a staggered enemy), timed from the start of the action like the rig clip (`skill_execute`); he stays home.
-## Pixel (data/karma_fx.json "vfx_execute" plays the sheets of art_src/hero_samurai64/fx/make_execute_fx.py; the numbers here are data/skills.json
-## "executeFx", the geometry in pt, from make_execute_fx.py): deep in his stance he bows his head and the power gathers (the gather layer)
-## while the world dims a little to red-black in steps; the head comes up with 2/10 of the steel out: a small glint at the mouth and the eyes
-## burn (EyeFire, on the eye pixels only); the draw is one level sweep round him (the draw layer: its trace, the owner's crescent) and one huge
-## crescent of hellfire in that shape leaves it (`qi`): it flies through the enemy belly first, reaching it on the blow (impactMs), and on off the screen;
-## on the blow a short flash (white-gold to crimson; the dim goes), a hit-stop, a shake and shards; then `landed()`: the cut burns across the
-## enemy along the crescent's curve (`cut`: a circle near enough that curve), a kill splits it into an upper and a lower half there, the
-## upper one lifted off it and thrown on the crescent's way, and burns it to ash (ExecutionAsh), else a burning scar stays on the curve.
-## The crescent is the owner's half-moon: no other round shape.
+## The layers of data/karma_fx.json "vfx_execute" (art_src/hero_samurai64/fx/yama.py) and the numbers of data/skills.json "executeFx": deep in
+## his stance the fire on the floor is drawn into the scabbard in three breaths while the world darkens in steps; King Yama rises behind the enemy,
+## opens his eyes and points at him; 2/10 of the steel comes out: a small glint, the hero's eyes burn (EyeFire); the draw is one level sweep;
+## then the night: all is ink but the hero and one white line across the screen; the blow (impactMs), held; the world comes apart along the
+## line (WorldCut) and hell wells out of it. Then `landed()`: a kill splits the enemy along the line and burns it to ash (ExecutionAsh), else a
+## burning scar stays.
 ## Without the sheets: the old effect (a crimson gather, a glint, the cut drawn whole, flares, a dark beat, cracks, embers; ash on a kill).
 
 const IMPACT: float = 0.34
@@ -46,16 +43,16 @@ static func _pixel(host: Node, actor: UnitActor, enemy: UnitActor, skill: Dictio
 	var eyes: Dictionary = fx.get("eyes", {}) as Dictionary
 	if not eyes.is_empty():
 		VfxKit.later(host, float(eyes.get("t", 1.5)), func() -> void: if is_instance_valid(actor): EyeFire.light(actor, eyes))
-	var qi: Dictionary = fx.get("qi", {}) as Dictionary
-	VfxKit.later(host, float(qi.get("launchT", 1.93)), _qi.bind(host, actor, enemy, fx, hit_t - float(qi.get("launchT", 1.93))))
+	var night: Dictionary = fx.get("night", {}) as Dictionary
+	VfxKit.later(host, float(night.get("t", 1.9)), _night.bind(host, actor, night, hit_t - float(night.get("t", 1.9))))
 	var hit: Array = fx.get("hitStop", [0.14, 0.02]) as Array
 	var shake: Array = fx.get("shake", [14.0, 0.25]) as Array
 	VfxKit.later(host, hit_t, func() -> void:
 		VfxKit.hit_stop(host, float(hit[0]), float(hit[1]))
 		VfxKit.shake(host, float(shake[0]), float(shake[1]))
 		_shade(host, actor, fx.get("flash", []) as Array, Color(1.0, 0.92, 0.66), int(fx.get("flashZ", 34)))
-		if is_instance_valid(enemy):
-			FxFlip.play(host, "execute64_shards", _cut_at(enemy, fx), {"px": fx.get("px", 4.963), "z": 35}))
+		if is_instance_valid(enemy) and is_instance_valid(actor):
+			WorldCut.open(actor.get_parent(), _cut_at(enemy, fx), fx.get("world", {}) as Dictionary))
 
 
 ## A flat colour over the arena, set at each [t, alpha] or [t, alpha, [r, g, b]] of `steps` (s from now, real time; without a colour the last
@@ -101,42 +98,16 @@ static func _cut_at(enemy: UnitActor, fx: Dictionary) -> Vector2:
 	return enemy.global_position + Vector2(float(c.get("dx", -25.0)), float(c.get("dy", -141.4)))
 
 
-## The crescent leaves the draw (its pivot, the belly, at qi.from from the hero's feet), flies belly first and reaches the enemy in `secs`
-## (the belly at P + qi.to),
-## stays there qi.hold s (the blow's hit-stop starts on the next frame and holds it there), then keeps that speed off the screen for qi.after s.
-## It lies flat (the cut's level plane seen a little from above): its far half (execute64_qi_far) is drawn behind the hero and the enemy,
-## its near half in front, so it goes round them. In game time.
-static func _qi(host: Node, actor: UnitActor, enemy: UnitActor, fx: Dictionary, secs: float) -> void:
-	if not is_instance_valid(host) or not is_instance_valid(actor) or not is_instance_valid(enemy):
+## The blink before the blow: everything sinks into ink but the hero (lifted over the effects for night.front s), and the one white line
+## (the layer yama_ink_cut_f) is drawn across it; the ink goes night.off s after the blow, in real time, when the hit-stop lets go.
+static func _night(host: Node, actor: UnitActor, night: Dictionary, secs: float) -> void:
+	if not is_instance_valid(host) or not is_instance_valid(actor):
 		return
-	var qi: Dictionary = fx.get("qi", {}) as Dictionary
-	var c: Dictionary = fx.get("cut", {}) as Dictionary
-	var fr: Array = qi.get("from", [227.3, -173.6]) as Array
-	var a: Vector2 = actor.global_position + Vector2(float(fr[0]), float(fr[1]))
-	var cc: Array = qi.get("to", c.get("center", [39.7, 0.0])) as Array
-	var b: Vector2 = _cut_at(enemy, fx) + Vector2(float(cc[0]), float(cc[1]))
-	var spr: AnimatedSprite2D = FxFlip.play(host, "execute64_qi", a, {"px": fx.get("px", 4.963), "z": int(qi.get("z", 36))})
-	if spr == null:
-		return
-	var sprs: Array[AnimatedSprite2D] = [spr]
-	var arena: Node = actor.get_parent()
-	if FxFlip.available("execute64_qi_far") and enemy.get_parent() == arena:   # z 0 in the arena, before both of them in the tree
-		var first: Node = actor if actor.get_index() < enemy.get_index() else enemy
-		var far: AnimatedSprite2D = FxFlip.play(arena, "execute64_qi_far", a, {"px": fx.get("px", 4.963), "z": 0, "behind": first})
-		if far != null:
-			sprs.append(far)
-			var fl: Array = fx.get("flash", []) as Array
-			if not fl.is_empty():   # over the flash with its near half while the flash is up (under it, it would wash out), then behind again
-				var wf: WeakRef = weakref(far)   # held weakly: the far half frees itself when its sheet ends, maybe before the second call
-				VfxKit.later(host, secs, func() -> void: _z(wf, int(qi.get("z", 36))))
-				VfxKit.later(host, secs + float((fl.back() as Array)[0]), func() -> void: _z(wf, 0))
-	secs = maxf(0.01, secs)
-	var after: float = float(qi.get("after", 0.25))
-	for s: AnimatedSprite2D in sprs:
-		var tw: Tween = s.create_tween()
-		tw.tween_property(s, "global_position", b, secs)
-		tw.tween_interval(float(qi.get("hold", 0.05)))
-		tw.tween_property(s, "global_position", b + (b - a) / secs * after, after)
+	actor.z_index = 39
+	var wr: WeakRef = weakref(actor)
+	VfxKit.later(host, float(night.get("front", 1.1)), func() -> void: _z(wr, 0))
+	var a: float = float(night.get("alpha", 0.97))
+	_shade(host, actor, [[0.0, a * 0.7], [0.03, a], [secs + float(night.get("off", 0.14)), 0.0]], _col(night.get("color", [0.03, 0.01, 0.03])), 33)
 
 
 ## The blow has landed (CombatMechHud, on execution_landed): the cut burns across the enemy along the crescent's curve; a kill splits it into
@@ -153,7 +124,6 @@ static func landed(host: Node, enemy: UnitActor, killed: bool, skill: Dictionary
 	var fx: Dictionary = skill.get("executeFx", {}) as Dictionary
 	var at: Vector2 = _cut_at(enemy, fx)
 	var px: float = float(fx.get("px", 4.963))
-	FxFlip.play(enemy, "execute64_slash", at, {"px": px, "z": 2})
 	if killed:
 		var c: Dictionary = fx.get("cut", {}) as Dictionary
 		var cc: Array = c.get("center", [-47.8, -425.8]) as Array
@@ -161,8 +131,8 @@ static func landed(host: Node, enemy: UnitActor, killed: bool, skill: Dictionary
 		var ash: Dictionary = fx.get("ash", {}) as Dictionary
 		ExecutionAsh.burn(enemy, at, at + Vector2(float(cc[0]), float(cc[1])), float(c.get("radius", 428.5)), Vector2(float(tg[0]), float(tg[1])), ash)
 		FxFlip.play(host, "execute64_ash", at, {"px": px, "z": 35, "delay": float(ash.get("flakesT", 0.6))})
-	else:
-		FxFlip.play(enemy, "execute64_scar", at, {"px": px, "z": 2, "delay": float(fx.get("scarT", 0.3))})
+	elif fx.has("scar"):
+		FxFlip.play(enemy, str(fx["scar"]), at, {"px": px, "z": 2, "delay": float(fx.get("scarT", 0.3))})
 
 
 static func _col(a: Variant) -> Color:
