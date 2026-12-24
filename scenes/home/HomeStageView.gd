@@ -26,7 +26,6 @@ const BANNER: Vector2 = Vector2(WIDE, 124.0)
 const PLAY_H: float = 146.0
 const TAB_TOUCH: float = 96.0      # a hanging tab is this tall to the finger; the part over the plate above is not drawn
 const TORCHES: Array[Vector2] = [Vector2(176.0, 800.0), Vector2(962.0, 780.0)]   # on the pillars of bg_home.png (1080 x 1920)
-const MOON: Vector2 = Vector2(668.0, 548.0)   # in the gap of its broken vault, clear of the strips above
 
 var hero_preview: UnitActor
 var hero_name_lbl: Label
@@ -283,8 +282,6 @@ func _place_scenery(feet: Vector2, hs: float) -> void:
 		var on_screen: Vector2 = vp * 0.5 + (t - Vector2(540.0, 960.0)) * s
 		on_screen.x = clampf(on_screen.x, 92.0 * s, vp.x - 92.0 * s)   # room for its iron
 		pts.append(on_screen - global_position)
-	_back.moon = vp * 0.5 + (MOON - Vector2(540.0, 960.0)) * s - global_position
-	_back.moon_r = 66.0 * s
 	_back.wall = load("res://assets/sprites/backgrounds/bg_home.png") as Texture2D
 	_back.wall_rect = Rect2(vp * 0.5 - Vector2(540.0, 960.0) * s - global_position, Vector2(1080.0, 1920.0) * s)
 	_back.place(feet, hs, pts)

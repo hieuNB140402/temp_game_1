@@ -969,3 +969,9 @@
   - Owner: "hết điểm danh 7 ngày thành ra người chơi hết động lực điểm danh". The old table did loop, with the same gifts and no word about it. He chose the calendar, no streaks, total-day milestones, daily tasks and a pick-one gift, about double the gifts; then "2k5 kim cương trong 5 ngày đầu từ mọi nguồn (cả xem quảng cáo đủ) sau đó mới cân bằng", measured on a player of 30 minutes a day. Approved on the copy (`build/demo/daily/`).
   - `RetentionSystem` (calendar, picks, milestones), `DailyTasks`, `DailyLoginPopup`, `DailyPickDialog`, `DailyTaskPage`, `QuestsPopup` with two pages; numbers in `economy.json`, specs 02, 03, 12. An older save goes on from its day.
   - DoD: `test_daily` (new), every suite, data and i18n validation, captures. Not seen on a phone.
+
+- [x] **Task 20.69: the Black Eclipse over Home and the plinth under the hero** DONE 2026-12-24
+  - Owner: "Làm lại mặt trăng, bục đứng để phù hợp với context". The plinth was approved at once; of an ash moon, a black eclipse and a blood moon he took the eclipse.
+  - The sky: `art_src/ui_home/make_moon.py` paints a patch of `bg_home.png` again (`ui/home_moon.png`): a dead disc with an uneven ring behind the edges of the ruin, its light on the clouds and the stones. A small shader drifts thin mist over the disc.
+  - The plinth: `make_dais.py` (`ui/home_dais.png`, `HomeDais`): slate flagstones over a blind arcade, runes that smoulder in a groove, seven clusters of candles for the ten fires. The HERO screen and the ARCHIVE stand on it too. `HomeScenery` draws no shapes any more except the embers.
+  - DoD: home, hero, archive, relics, roles, scroll, layout in both languages, bot, on the merged tree; seen at 1920 and 2400 high. Not seen on a phone.

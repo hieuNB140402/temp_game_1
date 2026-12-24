@@ -19,7 +19,7 @@ Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đ�
 - [ ] Khi có người chơi thật: đo số Kim cương sau 5 ngày (mô phỏng: 2.512 với 30 phút mỗi ngày, xem đủ quảng cáo).
 
 **Hai đèn lửa ở Home (Task 20.66, 2026-12-24): đã duyệt, đã vào game.** Việc còn lại:
-- [ ] Trên Pixel 3: xem hai đèn và đo FPS ở Home.
+- [ ] Trên Pixel 3: xem hai đèn, nhật thực và bục đá mới (Task 20.69), rồi đo FPS ở Home.
 
 **Màn Thư Khố kiểu tranh (Task 20.54, 2026-12-24): đã duyệt, đã vào game.** Việc còn lại:
 - [ ] Trên Pixel 3: xem tám tấm tranh, chạm mở từng mục.
