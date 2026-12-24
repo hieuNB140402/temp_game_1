@@ -44,10 +44,6 @@ static func icon_path(item: Dictionary) -> String:
 	return "res://assets/sprites/items/eq_%s.png" % str(template(item).get("kind", ""))
 
 
-static func hero_name(hero_id: String) -> String:
-	return Loc.t(str((_n("DataManager").call("get_hero", hero_id) as Dictionary).get("name", hero_id)))
-
-
 ## The level cap of an item (data/economy.json upgrade: one cap, or one per rank); with no item, the general cap.
 static func max_level(item: Dictionary = {}) -> int:
 	return int(_n("InventoryManager").call("max_item_level", item if not item.is_empty() else null))
@@ -68,26 +64,23 @@ static func merges_into(template_id: String) -> String:
 	return str(_n("InventoryManager").call("merge_target", template_id))
 
 
-## instance id -> the hero who wears it.
-static func worn_by() -> Dictionary:
+## The instance ids that are worn (as the keys).
+static func worn() -> Dictionary:
 	var out: Dictionary = {}
-	var im: Node = _n("InventoryManager")
-	for h: Dictionary in _n("DataManager").call("get_all_heroes"):
-		var hid: String = str(h["id"])
-		for iid: Variant in (im.call("get_equipped_map", hid) as Dictionary).values():
-			if not str(iid).is_empty():
-				out[str(iid)] = hid
+	for iid: Variant in (_n("InventoryManager").call("get_equipped_map") as Dictionary).values():
+		if not str(iid).is_empty():
+			out[str(iid)] = true
 	return out
 
 
-## The bag in display order: what `hero_id` wears first, then rank down, then level down.
-static func sorted(items: Array, worn: Dictionary, hero_id: String) -> Array[Dictionary]:
+## The bag in display order: what is worn first, then rank down, then level down.
+static func sorted(items: Array, on: Dictionary) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for it: Variant in items:
 		out.append(it as Dictionary)
 	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
-		var wa: int = 1 if str(worn.get(str(a["instanceId"]), "")) == hero_id else 0
-		var wb: int = 1 if str(worn.get(str(b["instanceId"]), "")) == hero_id else 0
+		var wa: int = 1 if on.has(str(a["instanceId"])) else 0
+		var wb: int = 1 if on.has(str(b["instanceId"])) else 0
 		if wa != wb:
 			return wa > wb
 		var ra: int = rank_index(a)
@@ -148,7 +141,7 @@ static func popup_host(from: Node) -> Node:
 ## Groups of 3 or more items of one slot and rank that can still be merged up: {key "SLOT|RANK", slot, rank, items}, the items of a group
 ## ordered as they are offered (not worn first, then the lowest level), the groups by rank down, then by slot.
 static func merge_groups() -> Array[Dictionary]:
-	var worn: Dictionary = worn_by()
+	var on: Dictionary = worn()
 	var by_key: Dictionary = {}
 	for item: Dictionary in _n("InventoryManager").call("get_inventory"):
 		var t: Dictionary = template(item)
@@ -164,8 +157,8 @@ static func merge_groups() -> Array[Dictionary]:
 		if list.size() < 3:
 			continue
 		list.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
-			var wa: int = 1 if worn.has(str(a["instanceId"])) else 0
-			var wb: int = 1 if worn.has(str(b["instanceId"])) else 0
+			var wa: int = 1 if on.has(str(a["instanceId"])) else 0
+			var wb: int = 1 if on.has(str(b["instanceId"])) else 0
 			if wa != wb:
 				return wa < wb
 			if int(a["level"]) != int(b["level"]):

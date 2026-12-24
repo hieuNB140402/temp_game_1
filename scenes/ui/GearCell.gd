@@ -1,8 +1,7 @@
 class_name GearCell
 extends Button
 ## One piece of gear as a square cell (the hero's four slots, the bag, the upgrade and merge screens): the item's icon in a frame whose
-## rim is its rank colour (R white, SR blue, S orange, SS gold, SSS red) with the rank's letters in the top corner, its level in the corner, a mark when somebody wears it (E for the hero on show, the other hero's initial
-## otherwise). A free slot shows the slot's silhouette and name.
+## rim is its rank colour (R white, SR blue, S orange, SS gold, SSS red) with the rank's letters in the top corner, its level in the corner, an E when it is worn. A free slot shows the slot's silhouette and name.
 
 ## The picture keeps this share of the cell free on all four sides, so it never touches the rank rim (owner, 2026-12-23).
 const ICON_PAD: float = 0.205
@@ -46,6 +45,8 @@ func _init() -> void:
 	_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_mark = _text(22, Color("fff3d0"), HORIZONTAL_ALIGNMENT_CENTER)
 	_badge.add_child(_mark)
+	_mark.text = "E"
+	_badge.add_theme_stylebox_override("panel", HomeChrome.make("badge"))
 	add_child(_badge)
 	_rank_lbl = _text(20, UiKit.CREAM, HORIZONTAL_ALIGNMENT_RIGHT)
 	_rank_lbl.name = "RankLbl"
@@ -64,9 +65,8 @@ func _text(size: int, col: Color, align: HorizontalAlignment) -> Label:
 	return l
 
 
-## `wearer` is the hero id wearing it ("" for nobody), `viewed` the hero on show.
-func set_item(item: Dictionary, wearer: String = "", viewed: String = "") -> void:
-	var key: String = "%s|%s|%s|%s|%s" % [item.get("instanceId", ""), item.get("templateId", ""), item.get("level", 1), wearer, viewed]
+func set_item(item: Dictionary, worn: bool = false) -> void:
+	var key: String = "%s|%s|%s|%s" % [item.get("instanceId", ""), item.get("templateId", ""), item.get("level", 1), worn]
 	if key == _shows:
 		return
 	_shows = key
@@ -81,11 +81,7 @@ func set_item(item: Dictionary, wearer: String = "", viewed: String = "") -> voi
 	_level.text = "Lv.%d" % int(item.get("level", 1))
 	_level.visible = not inked
 	_caption.visible = false
-	_badge.visible = not wearer.is_empty()
-	if _badge.visible:
-		var mine: bool = wearer == viewed
-		_mark.text = "E" if mine else GearInfo.hero_name(wearer).left(1)
-		_badge.add_theme_stylebox_override("panel", HomeChrome.make("badge" if mine else "badge_other"))
+	_badge.visible = worn
 	_apply()
 
 

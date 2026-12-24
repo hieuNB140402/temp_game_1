@@ -25,9 +25,9 @@ func _template(kind: String, rank: String) -> Dictionary:
 
 func _wear(ids: Array, level: int) -> void:
 	sm.data["inventory"] = []
-	sm.data["roster"]["equipped"] = {}
+	sm.data["roster"]["worn"] = {}
 	for tid: Variant in ids:
-		im.call("equip_item", hero_id, str((im.call("add_equipment_instance", str(tid), level, false) as Dictionary)["instanceId"]))
+		im.call("equip_item", str((im.call("add_equipment_instance", str(tid), level, false) as Dictionary)["instanceId"]))
 
 
 func _initialize() -> void:

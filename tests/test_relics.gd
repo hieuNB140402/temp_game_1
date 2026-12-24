@@ -20,7 +20,7 @@ func setup(relics: Dictionary, open: int = 3) -> void:
 	sm.reset_save()
 	if open >= 1: sm.data["progression"]["clearedStages"]["1:10"] = true
 	sm.data["abyss"] = {"bestFloor": 25 if open >= 3 else (10 if open == 2 else 0)}
-	sm.data["relics"] = {"owned": relics.duplicate(), "equipped": {HERO: relics.keys()}}
+	sm.data["relics"] = {"owned": relics.duplicate(), "worn": relics.keys()}
 
 
 func fresh(relics: Dictionary = {}) -> void:
@@ -92,17 +92,17 @@ func test_slots_and_equip() -> void:
 	chk("no slot before 1-10", RelicVault.slots_open() == 0)
 	setup({"rl_broken_bell": 1, "rl_soul_mirror": 1}, 1)
 	chk("slot 1 with 1-10 cleared", RelicVault.slots_open() == 1)
-	chk("a Relic in a closed slot does not count", ",".join(RelicVault.equipped(HERO)) == "rl_broken_bell,,")
-	chk("equip into a closed slot fails", not RelicVault.equip(HERO, "rl_soul_mirror", 1))
+	chk("a Relic in a closed slot does not count", ",".join(RelicVault.equipped()) == "rl_broken_bell,,")
+	chk("equip into a closed slot fails", not RelicVault.equip("rl_soul_mirror", 1))
 	sm.data["abyss"] = {"bestFloor": 10}
 	chk("slot 2 at Abyss floor 10", RelicVault.slots_open() == 2)
 	sm.data["abyss"] = {"bestFloor": 25}
 	chk("slot 3 at Abyss floor 25", RelicVault.slots_open() == 3)
-	chk("equip an owned Relic", RelicVault.equip(HERO, "rl_soul_mirror", 2) and RelicVault.equipped(HERO)[2] == "rl_soul_mirror")
-	chk("moving it empties its old slot", RelicVault.equip(HERO, "rl_soul_mirror", 0) and ",".join(RelicVault.equipped(HERO)) == "rl_soul_mirror,,")
-	chk("a Relic not owned cannot be equipped", not RelicVault.equip(HERO, "rl_cursed_crown", 1))
-	RelicVault.unequip(HERO, 0)
-	chk("take out", ",".join(RelicVault.equipped(HERO)) == ",,")
+	chk("equip an owned Relic", RelicVault.equip("rl_soul_mirror", 2) and RelicVault.equipped()[2] == "rl_soul_mirror")
+	chk("moving it empties its old slot", RelicVault.equip("rl_soul_mirror", 0) and ",".join(RelicVault.equipped()) == "rl_soul_mirror,,")
+	chk("a Relic not owned cannot be equipped", not RelicVault.equip("rl_cursed_crown", 1))
+	RelicVault.unequip(0)
+	chk("take out", ",".join(RelicVault.equipped()) == ",,")
 
 
 func test_upgrade_and_grant() -> void:
@@ -151,7 +151,7 @@ func test_stats() -> void:
 	fresh({"rl_cursed_crown": 1})
 	chk("Cursed Crown: ATK 54 -> 64, Max HP 450 -> 383", int(fsm.player_stats["attack"]) == 64 and fsm.player_max_hp == 383)
 	var fx := RunEffects.new()
-	RelicEffects.attach(HERO, fx); RelicEffects.attach(HERO, fx)
+	RelicEffects.attach(fx); RelicEffects.attach(fx)
 	var n: int = 0
 	for e: Dictionary in fx.effects: n += 1 if str(e.get("source", "")) == "RELIC" else 0
 	chk("attaching twice never doubles the Relics", n == 1 and is_equal_approx(float(fx.mods()["atkPct"]), 0.18))
@@ -242,7 +242,7 @@ func test_reflect_burn_execute() -> void:
 	fsm.mech.finish_execution(fsm)
 	chk("... and lives without it", fsm.enemy_hp == 185)
 	setup({"rl_headsman_seal": 5})
-	chk("its gold bonus for the expedition", is_equal_approx(RelicVault.bonus(HERO, "executeGoldPct"), 0.3))
+	chk("its gold bonus for the expedition", is_equal_approx(RelicVault.bonus("executeGoldPct"), 0.3))
 
 
 func test_commit_and_run() -> void:
@@ -265,20 +265,20 @@ func test_commit_and_run() -> void:
 
 func test_ui() -> void:
 	setup({"rl_broken_bell": 2, "rl_cursed_crown": 1}, 2)
-	RelicVault.unequip(HERO, 1)
+	RelicVault.unequip(1)
 	var row := RelicRow.new()
 	root.add_child(row)
-	row.refresh(HERO)
+	row.refresh()
 	chk("the Hero tab row has 3 slots", row.get_child_count() == 3)
 	chk("slot 3 is closed", (row.get_child(2) as Button).disabled)
 	var popup := RelicPopup.new()
 	root.add_child(popup)
-	popup.open_for(HERO, 1)
+	popup.open_for(1)
 	var cards: Array[Node] = popup.find_children("*", "PanelContainer", true, false).filter(func(n: Node) -> bool: return (n as PanelContainer).theme_type_variation == "Card")
 	chk("the list shows every Relic (%d)" % cards.size(), cards.size() == 12)
 	var equip: Button = null
 	for b: Node in popup.find_children("*", "Button", true, false):
 		if (b as Button).text == "EQUIP" and equip == null: equip = b as Button
 	if equip != null: equip.pressed.emit()
-	chk("EQUIP puts the Relic in slot 2", RelicVault.equipped(HERO)[1] == "rl_cursed_crown")
+	chk("EQUIP puts the Relic in slot 2", RelicVault.equipped()[1] == "rl_cursed_crown")
 	popup.queue_free(); row.queue_free()

@@ -176,7 +176,7 @@ func _initialize() -> void:
 		var eq: Array = []
 		for part: String in relic_arg.split(","):
 			owned[part.get_slice(":", 0)] = int(part.get_slice(":", 1)) if part.contains(":") else 1; eq.append(part.get_slice(":", 0))
-		sm.data["relics"] = {"owned": owned, "equipped": {"hero_hellfire_samurai": eq}}
+		sm.data["relics"] = {"owned": owned, "worn": eq}
 		print("relics ", JSON.stringify(sm.data["relics"]))
 	seed(7)
 	var sum: Dictionary = {}   # policy -> [fights, wins, turns, hp]

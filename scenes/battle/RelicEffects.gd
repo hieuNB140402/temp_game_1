@@ -24,8 +24,8 @@ var _next_skill_pct: float = 0.0
 
 
 ## The hero's equipped Relics joined to `fx` (old RELIC entries removed first, so a reused effect list never counts them twice).
-static func attach(hero_id: String, fx: RunEffects) -> RelicEffects:
-	return from_loadout(RelicVault.loadout(hero_id), fx)
+static func attach(fx: RunEffects) -> RelicEffects:
+	return from_loadout(RelicVault.loadout(), fx)
 
 
 ## The same from a loadout [{id, level, effect}] (tools/sim and the tests pass their own).

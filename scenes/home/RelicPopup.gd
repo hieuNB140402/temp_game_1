@@ -1,19 +1,18 @@
 class_name RelicPopup
 extends Control
-## The Relic list for one slot of one hero (RelicVault): every Relic of data/relics.json, the owned ones first. An owned Relic can be put in
+## The Relic list for one slot (RelicVault): every Relic of data/relics.json, the owned ones first. An owned Relic can be put in
 ## the slot (moving it from another slot), taken out, or upgraded with Upgrade Stones and Gold; one not found yet shows what it does and
 ## where Relics come from. Built in code, like SkillTreePopup.
 
 signal closed
 
-var hero_id: String = ""
 var slot: int = 0
 var _list: VBoxContainer
 var _wallet: Dictionary = {}   # currency id -> its CostChip
 
 
-func open_for(new_hero_id: String, new_slot: int) -> void:
-	hero_id = new_hero_id; slot = new_slot
+func open_for(new_slot: int) -> void:
+	slot = new_slot
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	_build_shell()
@@ -75,7 +74,7 @@ func _refresh() -> void:
 func _card(d: Dictionary) -> PanelContainer:
 	var id: String = str(d["id"])
 	var lvl: int = RelicVault.level(id)
-	var eq: Array[String] = RelicVault.equipped(hero_id)
+	var eq: Array[String] = RelicVault.equipped()
 	var card := PanelContainer.new()
 	card.theme_type_variation = "Card"
 	if lvl <= 0: card.modulate = Color(1, 1, 1, 0.55)
@@ -123,8 +122,8 @@ func _card(d: Dictionary) -> PanelContainer:
 		body.add_child(lift)
 		var in_this: bool = at == slot
 		btns.add_child(_btn("TAKE OUT" if in_this else ("MOVE HERE" if at >= 0 else "EQUIP"), "secondary" if in_this else "primary", false, func() -> void:
-			if in_this: RelicVault.unequip(hero_id, slot)
-			else: RelicVault.equip(hero_id, id, slot)
+			if in_this: RelicVault.unequip(slot)
+			else: RelicVault.equip(id, slot)
 			_refresh()))
 		btns.add_child(_upgrade_btn(id, cost))
 	return card

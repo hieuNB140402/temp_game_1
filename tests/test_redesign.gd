@@ -69,7 +69,7 @@ func test_heroes() -> void:
 	var alt: Dictionary = dm.call("get_hero", "hero_althea_cineris")
 	chk("Althea is rank S, bought with more Gems than the samurai, and took the coming-soon place", str(alt["rank"]) == "S" and str(alt["unlockType"]) == "GEMS" and int(alt["unlockCost"]) > int(hell["unlockCost"]) and (dm.call("get_coming_soon_heroes") as Array).is_empty())
 	var data: Dictionary = sm.data
-	chk("a new save: Aldric is the only unlocked and the selected hero", str(data["roster"]["selectedHeroId"]) == ALD and (data["roster"]["unlockedHeroes"] as Array) == [ALD] and (data["roster"]["equipped"] as Dictionary).has(ALD) and not (data["roster"]["equipped"] as Dictionary).has(HELL))
+	chk("a new save: Aldric is the only unlocked and the selected hero", str(data["roster"]["selectedHeroId"]) == ALD and (data["roster"]["unlockedHeroes"] as Array) == [ALD] and (data["roster"]["worn"] as Dictionary).values() == ["", "", "", ""])
 	var stm: Node = root.get_node("SkillTreeManager")
 	for hid: Variant in dm.call("get_skill_tree_hero_ids"):   # the start of the game: the first skill of the first 3 branches, left to right, open and equipped
 		var tree: Dictionary = dm.call("get_skill_tree", str(hid))
@@ -198,11 +198,11 @@ func test_merge() -> void:
 	chk("three of one slot and rank can merge, whatever their kind", im.call("can_merge_items", [a, b, c] as Array[String]))
 	var groups: Array[Dictionary] = GearInfo.merge_groups()
 	chk("one group is offered: the R weapons", groups.size() == 1 and str(groups[0]["key"]) == "WEAPON|R" and (groups[0]["items"] as Array).size() == 3)
-	im.call("equip_item", ALD, a)
+	im.call("equip_item", a)
 	var res: Dictionary = im.call("merge_items", [b, a, c] as Array[String], a)
 	var item: Dictionary = res.get("item", {}) as Dictionary
 	chk("the sword is kept: one SR sword at level 1", bool(res.get("merged", false)) and str(item["templateId"]) == "eq_sword_sr" and int(item["level"]) == 1)
-	chk("the three are spent and the worn one comes off", (im.call("get_inventory") as Array).size() == 3 and str((im.call("get_equipped_map", ALD) as Dictionary)["WEAPON"]).is_empty())
+	chk("the three are spent and the worn one comes off", (im.call("get_inventory") as Array).size() == 3 and str((im.call("get_equipped_map") as Dictionary)["WEAPON"]).is_empty())
 	var again: Array[String] = [_add("eq_cloak_s"), _add("eq_plate_s"), _add("eq_plate_s")]
 	chk("a kept item that is not among the three: the first one's kind", str((im.call("merge_items", again, ring) as Dictionary)["item"]["templateId"]) == "eq_cloak_ss")
 	var top: Array[String] = [_add("eq_sword_sss"), _add("eq_sword_sss"), _add("eq_katana_sss")]
@@ -219,11 +219,16 @@ func test_old_gear() -> void:
 		chk("%s keeps its slot and rank" % old, "%s|%s" % [t["slot"], t["rank"]] == ranks[old])
 	sm.reset_save()
 	sm.data["inventory"] = [{"instanceId": "old_1", "templateId": "eq_iron_katana", "level": 7}]
-	sm.data["roster"]["equipped"][ALD] = {"WEAPON": "old_1"}
+	sm.data["inventory"] += [{"instanceId": "ring_r", "templateId": "eq_ruby_ring_r", "level": 9}, {"instanceId": "ring_s", "templateId": "eq_ruby_ring_s", "level": 1}, {"instanceId": "best", "templateId": "eq_sword_sss", "level": 30}]
+	sm.data["roster"]["equipped"] = {ALD: {"WEAPON": "old_1"}, "hero_hellfire_samurai": {"WEAPON": "best", "RING": "ring_r"}, "hero_valeria_veyr": {"RING": "ring_s"}, "hero_gone": {"ARMOR": "x"}}   # until 2026-12-24: a map per hero
+	sm.data["relics"] = {"owned": {"rl_broken_bell": 1, "rl_soul_mirror": 1}, "equipped": {"hero_hellfire_samurai": ["rl_soul_mirror", "rl_broken_bell", ""], ALD: ["rl_broken_bell", "", ""]}}
 	sm.save_game()
 	sm.load_game()
 	var it: Dictionary = im.call("get_item_instance", "old_1")
-	chk("an old save loads with the new item at its level, still worn", str(it.get("templateId", "")) == "eq_katana_r" and int(it.get("level", 0)) == 7 and str((im.call("get_equipped_map", ALD) as Dictionary)["WEAPON"]) == "old_1")
+	chk("an old save loads with the new item at its level, still worn", str(it.get("templateId", "")) == "eq_katana_r" and int(it.get("level", 0)) == 7 and str((im.call("get_equipped_map") as Dictionary)["WEAPON"]) == "old_1")
+	var map: Dictionary = im.call("get_equipped_map")
+	chk("one set for all: the active hero's gear stays, a slot he left free takes the best the others wore", str(map["WEAPON"]) == "old_1" and str(map["RING"]) == "ring_s" and str(map["ARMOR"]).is_empty() and not (sm.data["roster"] as Dictionary).has("equipped"))
+	chk("the Relics likewise, no Relic twice", (sm.data["relics"]["worn"] as Array)[0] == "rl_broken_bell" and not "rl_broken_bell" in (sm.data["relics"]["worn"] as Array).slice(1) and not (sm.data["relics"] as Dictionary).has("equipped"))
 	sm.reset_save()
 
 

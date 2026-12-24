@@ -1,7 +1,7 @@
 class_name RelicVault
 extends RefCounted
-## The save side of the Relics (data/relics.json): owned Relics and their levels, the equipped ones per hero, the slots a player has opened,
-## drops, upgrades and a duplicate turned into Hell Ember. Save: data["relics"] = {"owned": {id: level}, "equipped": {hero_id: [id, id, id]}}.
+## The save side of the Relics (data/relics.json): owned Relics and their levels, the equipped ones (one set, whoever fights), the slots a player has opened,
+## drops, upgrades and a duplicate turned into Hell Ember. Save: data["relics"] = {"owned": {id: level}, "worn": [id, id, id]}.
 ## The battle side is scenes/battle/RelicEffects.gd.
 
 const RARITIES: Array[String] = ["COMMON", "RARE", "EPIC"]
@@ -16,7 +16,7 @@ static func max_level() -> int: return int(cfg().get("maxLevel", 5))
 
 static func _store() -> Dictionary:
 	var data: Dictionary = _sm().get("data")
-	if not data.has("relics"): data["relics"] = {"owned": {}, "equipped": {}}
+	if not data.has("relics"): data["relics"] = {"owned": {}, "worn": []}
 	return data["relics"] as Dictionary
 
 
@@ -49,9 +49,9 @@ static func slot_label(slot: int) -> String:
 	return str((slots[slot] as Dictionary).get("label", "")) if slot < slots.size() else ""
 
 
-## The hero's equipped Relic per slot ("" for an empty or closed slot).
-static func equipped(hero_id: String) -> Array[String]:
-	var raw: Array = (_store().get("equipped", {}) as Dictionary).get(hero_id, []) as Array
+## The equipped Relic per slot ("" for an empty or closed slot).
+static func equipped() -> Array[String]:
+	var raw: Array = _store().get("worn", []) as Array
 	var open: int = slots_open()
 	var out: Array[String] = []
 	for i: int in range((cfg().get("slots", []) as Array).size()):
@@ -60,23 +60,23 @@ static func equipped(hero_id: String) -> Array[String]:
 	return out
 
 
-static func equip(hero_id: String, id: String, slot: int) -> bool:
+static func equip(id: String, slot: int) -> bool:
 	if slot < 0 or slot >= slots_open() or level(id) <= 0: return false
-	var list: Array[String] = equipped(hero_id)
+	var list: Array[String] = equipped()
 	for i: int in range(list.size()):
 		if list[i] == id: list[i] = ""   # one copy of a Relic: moving it empties its old slot
 	list[slot] = id
-	_set_equipped(hero_id, list)
+	_set_equipped(list)
 	return true
 
 
-static func unequip(hero_id: String, slot: int) -> void:
-	var list: Array[String] = equipped(hero_id)
-	if slot >= 0 and slot < list.size(): list[slot] = ""; _set_equipped(hero_id, list)
+static func unequip(slot: int) -> void:
+	var list: Array[String] = equipped()
+	if slot >= 0 and slot < list.size(): list[slot] = ""; _set_equipped(list)
 
 
-static func _set_equipped(hero_id: String, list: Array[String]) -> void:
-	(_store()["equipped"] as Dictionary)[hero_id] = list
+static func _set_equipped(list: Array[String]) -> void:
+	_store()["worn"] = list
 	_sm().call("save_game")
 	(Engine.get_main_loop() as SceneTree).root.get_node("EventBus").emit_signal("relics_changed")
 
@@ -185,16 +185,16 @@ static func _flatten(d: Dictionary, out: Dictionary) -> void:
 		elif typeof(d[k]) in [TYPE_INT, TYPE_FLOAT]: out[str(k)] = d[k]
 
 
-## The equipped Relics of a hero for a fight: [{id, level, effect}].
-static func loadout(hero_id: String) -> Array[Dictionary]:
+## The equipped Relics for a fight: [{id, level, effect}].
+static func loadout() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
-	for id: String in equipped(hero_id):
+	for id: String in equipped():
 		if not id.is_empty(): out.append({"id": id, "level": level(id), "effect": resolved_effect(id, level(id))})
 	return out
 
 
-## The sum of one bonus over the hero's equipped Relics (e.g. executeGoldPct for the expedition's gold).
-static func bonus(hero_id: String, key: String) -> float:
+## The sum of one bonus over the equipped Relics (e.g. executeGoldPct for the expedition's gold).
+static func bonus(key: String) -> float:
 	var total: float = 0.0
-	for e: Dictionary in loadout(hero_id): total += float(((e["effect"] as Dictionary).get("bonuses", {}) as Dictionary).get(key, 0.0))
+	for e: Dictionary in loadout(): total += float(((e["effect"] as Dictionary).get("bonuses", {}) as Dictionary).get(key, 0.0))
 	return total

@@ -32,7 +32,6 @@ var _ink: GearInk
 var _empty: Label
 var _items: Array = []
 var _worn: Dictionary = {}
-var _hero: String = ""
 
 
 func _init(with_tools: bool = true, title: String = "INVENTORY") -> void:
@@ -108,11 +107,10 @@ func _tool(node_name: String, text_: String, icon: String, sig: Signal, role: St
 	return b
 
 
-## `items` is the whole bag, `worn` maps an instance id to the hero wearing it, `hero` is the hero on show.
-func set_items(items: Array, worn: Dictionary, hero: String) -> void:
+## `items` is the whole bag, `worn` holds the worn instance ids.
+func set_items(items: Array, worn: Dictionary) -> void:
 	_items = items
 	_worn = worn
-	_hero = hero
 	_rebuild()
 
 
@@ -155,7 +153,7 @@ func _new_cell() -> GearCell:
 func _rebuild(to_top: bool = false) -> void:
 	var keep: int = _scroll.scroll_vertical
 	_want.clear()
-	for item: Dictionary in GearInfo.sorted(_items, _worn, _hero):
+	for item: Dictionary in GearInfo.sorted(_items, _worn):
 		if filter == "ALL" or GearInfo.slot_of(item) == filter: _want.append(item)
 	_fill(FIRST_CELLS)
 	_count.text = "%d" % _items.size()
@@ -184,7 +182,7 @@ func _fill(budget: int) -> void:
 			budget -= 1
 			cell = _new_cell()
 			_grid.add_child(cell)
-		cell.set_item(item, str(_worn.get(iid, "")), _hero)
+		cell.set_item(item, _worn.has(iid))
 		cell.set_selected(iid == selected)
 		cell.name = "Item_%s" % iid
 		cell.visible = true

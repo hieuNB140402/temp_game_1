@@ -139,7 +139,7 @@ func record_battle_clear(saved_hp: int, saved_ap: int, carry: Dictionary = {}, e
 	if not relic.is_empty(): bonus_loot["relics"] = (bonus_loot.get("relics", []) as Array) + [relic]   # into the bag, like the Elite's stones
 	var hero: String = str(get_tree().root.get_node("SaveManager").get("data").get("roster", {}).get("selectedHeroId", ""))
 	ArchiveBook.note_win(str(get_current_node().get("enemyId", "")), hero)
-	var exec_pct: float = (float(CombatMech.cfg().get("execution", {}).get("killBonusGoldPct", 0.0)) + RelicVault.bonus(hero, "executeGoldPct")) * float(execution_kills)   # kills by EXECUTE: extra gold (Headsman's Seal adds)
+	var exec_pct: float = (float(CombatMech.cfg().get("execution", {}).get("killBonusGoldPct", 0.0)) + RelicVault.bonus("executeGoldPct")) * float(execution_kills)   # kills by EXECUTE: extra gold (Headsman's Seal adds)
 	var gold_pct: float = float(run_effects().mods().get("goldPct", 0.0)) if mode == "STAGE" else 0.0   # Gilded Hand: pays for the battles won after the pick
 	if mode == "STAGE": bonus_loot["gold"] = int(bonus_loot["gold"]) + roundi(float((stage_data.get("rewards", {}) as Dictionary).get("gold", 0)) * (exec_pct + gold_pct) / float(maxi(1, battle_node_count())))
 	elif mode == "ABYSS": last_clear = abyss.on_clear(str(get_current_node().get("role", "NORMAL")), execution_kills)

@@ -1,6 +1,6 @@
 class_name HeroUnlock
 extends RefCounted
-## Who owns which hero, and how one is bought. The Hero tab (UNLOCK) and the Shop (BUY) both call this, so the price and the
+## Who owns which hero, and how one is bought. The list of heroes (HeroPicker, UNLOCK) and the Shop (BUY) both call this, so the price and the
 ## roster change live in one place. A hero with unlockType FREE (the first hero) is always open; one with GEMS is bought for
 ## `unlockCost` Gems, added to `roster.unlockedHeroes` and made the active hero.
 
@@ -8,6 +8,12 @@ extends RefCounted
 static func is_open(hero: Dictionary) -> bool:
 	var unlocked: Array = _roster().get("unlockedHeroes", [])
 	return unlocked.has(str(hero.get("id", ""))) or str(hero.get("unlockType", "")) == "FREE"
+
+
+## A locked hero played for free for a while after an ad (roster.heroTrial; SaveManager.expire_hero_trial ends it).
+static func on_trial(hero: Dictionary) -> bool:
+	var trial: Dictionary = _roster().get("heroTrial", {})
+	return not hero.is_empty() and str(trial.get("heroId", "")) == str(hero.get("id", ""))
 
 
 static func cost(hero: Dictionary) -> int:

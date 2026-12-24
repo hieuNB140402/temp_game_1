@@ -79,7 +79,7 @@ func sheet() -> void:
 			cell.size = Vector2(150.0, 150.0)
 			cell.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			bg.add_child(cell)
-			cell.set_item(item, "", "")
+			cell.set_item(item)
 			var nm := Label.new()
 			nm.text = str(e["name"])
 			nm.position = Vector2(x, y + 194.0)
@@ -137,11 +137,11 @@ func hero(locked: bool) -> void:
 		sm.data["roster"]["unlockedHeroes"] = ["hero_aldric_veyr", "hero_hellfire_samurai"]
 		var ids: Array[String] = _full_bag()
 		for k: int in [3, 7, 14, 16]:   # an SS weapon, an S armor, an SSS ring, an SR talisman
-			im.call("equip_item", "hero_aldric_veyr", ids[k])
+			im.call("equip_item", ids[k])
 	var home: MainHome = await _home("HERO")
 	var tab: HeroGearTab = home.hero_tab_host.get_child(0) as HeroGearTab
 	if locked:
-		tab.call("_on_avatar", "hero_hellfire_samurai")
+		tab.call("_activate_trial_hero", "hero_hellfire_samurai")
 		await _wait(12)
 	_snap("hero_locked" if locked else "hero_full_bag")
 	home.queue_free()
@@ -152,7 +152,7 @@ func item_dialog() -> void:
 	sm.reset_save()
 	sm.data["roster"]["unlockedHeroes"] = ["hero_aldric_veyr", "hero_hellfire_samurai"]
 	var ids: Array[String] = _full_bag()
-	im.call("equip_item", "hero_aldric_veyr", ids[1])
+	im.call("equip_item", ids[1])
 	var home: MainHome = await _home("HERO")
 	var tab: HeroGearTab = home.hero_tab_host.get_child(0) as HeroGearTab
 	tab.call("_open_item", ids[3])   # the SS odachi, compared with the worn SR cleaver

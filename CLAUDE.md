@@ -7,7 +7,7 @@ Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
   encryption, safe area). It also says which spec in `docs/ai_specs/` to read for each feature.
 - `.claude/rules/scene-files.md`: before hand-editing `.tscn`, `.tres`, `.uid`, `project.godot` or `export_presets.cfg`.
-- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.69).
+- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.74).
 - `docs/TODO.md`: what is still open, in Vietnamese.
 
 ## Working with the owner
@@ -217,7 +217,7 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
   A pixel picture at a size that is not a whole multiple of its own goes through `UiKit.crisp(rect)` (Task 20.62), never the plain nearest filter: that drops lines of pixels. The capture scripts print such places as SCALE.
   A Relic's icon is its own picture, `UiKit.icon("rl_<id>")` (Task 20.38: `make_relics.py`); a new Relic needs one. An amount of a resource is a `CostChip` (icon and number in a frame), not words.
 
-**Home without a bottom bar (PLAN Task 20.46, 2026-12-24):** SHOP, HERO, MODES and ARCHIVE open from a row of buttons on Home (`HomeStageView.tabs`); each of those screens has BACK beside its title (`TabHeader.with_back`, Task 20.53), and the settings only on Home. The hero is changed on the HERO screen only.
+**Home without a bottom bar (PLAN Task 20.46, 2026-12-24):** SHOP, HERO, MODES and ARCHIVE open from a row of buttons on Home (`HomeStageView.tabs`); each of those screens has BACK beside its title (`TabHeader.with_back`, Task 20.53), and the settings only on Home. The hero is changed on the HERO screen only (CHANGE HERO, `HeroPicker`). Gear and Relics belong to no hero: one worn set, `roster.worn` and `relics.worn` (Task 20.74).
   Everything under the hero shares the width `WIDE`, the most used lowest. The owner's taste for these icons: dark fantasy, never neon ("RGB"): the four screens are iron and embers (`forged` in `art_src/ui_icons/make_icons.py`), the others are graded (`GRADE`); Gold, Gems and the "+" keep their colours.
 
 **The torches of Home (PLAN Task 20.66, 2026-12-24):** `HomeTorch`, a flame from a fluid simulation (`art_src/ui_home/make_torch.py`). What stands on `bg_home.png` is drawn in its pixels (4 pt) or twice that, few tones: finer or busier looks pasted on. The Black Eclipse (`make_moon.py`, a patch of that picture painted again: rerun it if `bg_home.png` changes) and the plinth with its candles (`HomeDais`, `make_dais.py`; also on the HERO screen and in the ARCHIVE) are Task 20.69.

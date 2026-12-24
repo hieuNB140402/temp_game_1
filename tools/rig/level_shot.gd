@@ -37,7 +37,7 @@ func g_hero() -> void:
 	snap(4, "level_max")
 	d.close()
 	await _wait(6)
-	tab.call("_on_avatar", "hero_hellfire_samurai")
+	tab.call("_activate_trial_hero", "hero_hellfire_samurai")
 	await _wait(10)
 	d = await _open(tab)
 	snap(5, "level_locked")

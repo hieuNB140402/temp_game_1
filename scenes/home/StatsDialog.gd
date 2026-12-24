@@ -139,9 +139,9 @@ func _fixed_row() -> HBoxContainer:
 ## The hero's stats as a fight starts with them: gear, points (`more` = not confirmed yet), Relics.
 func _stats(more: Dictionary) -> Dictionary:
 	var gear: Array[Dictionary] = []
-	for item: Dictionary in GearInfo._n("InventoryManager").call("get_equipped_items", _hid): gear.append({"instance": item, "template": GearInfo.template(item)})
+	for item: Dictionary in GearInfo._n("InventoryManager").call("get_equipped_items"): gear.append({"instance": item, "template": GearInfo.template(item)})
 	var fx := RunEffects.new()
-	RelicEffects.attach(_hid, fx)   # Cursed Crown
+	RelicEffects.attach(fx)   # Cursed Crown
 	return CombatFormula.apply_blessing_modifiers(HeroLevels.apply(_hid, CombatFormula.aggregate_hero_stats(_hero, gear), more), fx.mods())
 
 

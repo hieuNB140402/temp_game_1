@@ -2,12 +2,13 @@ class_name HeroStage
 extends Control
 ## The Hero tab's centre, laid out like Home (2026-12-21): the hero on the dais (HomeScenery, no torches or moon here) between his
 ## four gear slots (weapon and armor on the left, ring and talisman on the right), and under him the name plate with STATS on its
-## left end and SKILLS on its right end; a hero with a story has a small scroll button beside him. A tap on a slot is `slot_pressed`; the tab decides what it means.
+## left end and SKILLS on its right end; over him the CHANGE HERO button (the list of heroes, HeroPicker); a hero with a story has a small scroll button beside him. A tap on a slot is `slot_pressed`; the tab decides what it means.
 
 signal slot_pressed(slot: String)
 signal stats_pressed
 signal skills_pressed
 signal story_pressed
+signal change_pressed
 
 const ACTOR_SCENE: PackedScene = preload("res://scenes/battle/UnitActor.tscn")
 const CELL: float = 156.0
@@ -16,6 +17,7 @@ const EDGE: float = 18.0
 const PLATE: Vector2 = Vector2(560.0, 152.0)
 const SIDE_W: float = 136.0
 const STORY_BTN: float = 96.0
+const CHANGE: Vector2 = Vector2(440.0, 104.0)
 const PLATE_ROW: float = 166.0   # the plate, its two buttons and the gap above them
 const LEFT: Array[String] = ["WEAPON", "ARMOR"]
 const RIGHT: Array[String] = ["RING", "TALISMAN"]
@@ -25,6 +27,7 @@ var gear: Dictionary = {}   # slot -> GearCell
 var stats_btn: HomeIconButton
 var skills_btn: HomeIconButton
 var story_btn: HomeIconButton
+var change_btn: SlateButton
 
 var _back: HomeScenery
 var _front: HomeScenery
@@ -83,6 +86,10 @@ func _build_plate() -> void:
 	stats_btn = _side_button("StatsBtn", "stats_up", "STATS", stats_pressed)
 	skills_btn = _side_button("SkillsBtn", "skills_up", "SKILLS", skills_pressed)
 	story_btn = _side_button("StoryBtn", "story", "", story_pressed)
+	change_btn = SlateButton.new().setup("CHANGE HERO", "helmet", "play", 32)
+	change_btn.name = "ChangeHeroBtn"
+	change_btn.pressed.connect(change_pressed.emit)
+	add_child(change_btn)
 
 
 func _side_button(node_name: String, icon: String, caption: String, sig: Signal) -> HomeIconButton:
@@ -108,14 +115,13 @@ func _text(txt: String, size: int, col: Color) -> Label:
 	return l
 
 
-## The hero on show: his picture on the dais (dimmed while locked), his name and archetype on the plate.
+## The hero on show: his picture on the dais (`locked`: only on trial, so no level shows), his name and archetype on the plate.
 func set_hero(hero: Dictionary, locked: bool) -> void:
 	var hid: String = str(hero.get("id", ""))
 	if hid != _hero_id:
 		_hero_id = hid
 		preview.setup_unit(hid, true, false)
 	_hero_scale = float(hero.get("showcaseScale", 1.05))   # heroes.json: a taller hero is drawn smaller
-	preview.modulate = Color(0.35, 0.35, 0.42) if locked else Color.WHITE
 	_name_lbl.text = Loc.up(str(hero.get("name", "")))
 	_role_lbl.text = str(hero.get("archetype", ""))
 	story_btn.visible = hero.has("story")
@@ -125,15 +131,15 @@ func set_hero(hero: Dictionary, locked: bool) -> void:
 	_relayout()
 
 
-## `items` maps a slot to the item in it ({} when free); `viewed` is the hero on show.
-func set_gear(items: Dictionary, viewed: String) -> void:
+## `items` maps a slot to the item in it ({} when free).
+func set_gear(items: Dictionary) -> void:
 	for slot: String in GearInfo.SLOTS:
 		var cell: GearCell = gear[slot] as GearCell
 		var item: Dictionary = items.get(slot, {}) as Dictionary
 		if item.is_empty():
 			cell.set_empty(slot)
 		else:
-			cell.set_item(item, viewed, viewed)
+			cell.set_item(item, true)
 
 
 func _relayout() -> void:
@@ -144,6 +150,8 @@ func _relayout() -> void:
 	var cx: float = w * 0.5
 	var col_h: float = CELL * 2.0 + GAP
 	var top: float = maxf(0.0, (stage_h - col_h) * 0.5)
+	change_btn.position = Vector2(cx - CHANGE.x * 0.5, 0.0)
+	change_btn.size = CHANGE
 	for i: int in range(2):
 		var l: GearCell = gear[LEFT[i]] as GearCell
 		var r: GearCell = gear[RIGHT[i]] as GearCell
@@ -155,7 +163,7 @@ func _relayout() -> void:
 	_back.visible = placed
 	_front.visible = placed
 	var feet: float = stage_h - 52.0
-	var base: float = clampf((feet - 40.0) / 300.0, 0.7, 1.3)
+	var base: float = clampf((feet - 40.0 - CHANGE.y) / 300.0, 0.7, 1.3)
 	var hs: float = base * _hero_scale / 1.05
 	_anchor.position = Vector2(cx, feet - 4.0)
 	_anchor.scale = Vector2(hs, hs)

@@ -8,7 +8,6 @@ const COLUMNS: int = 6
 const FIRST_CELLS: int = 18   # made at once; the rest a few a frame
 const NEXT_CELLS: int = 6
 
-var hero_id: String = ""
 var group_key: String = ""
 var keep_id: String = ""
 var merge_btn: SlateButton
@@ -22,8 +21,7 @@ var _cells: Dictionary = {}      # instance id -> its GearCell in the list
 var _todo: Array[Array] = []     # [grid, item, group key] still to be made
 
 
-func open_for(new_hero_id: String) -> void:
-	hero_id = new_hero_id
+func open() -> void:
 	_build_screen("MERGE GEAR  3 > 1")
 	body.add_child(_wrapped("Any three items of one slot and rank become one item a rank up, at level 1. Upgrade after merging.", 26, UiTokens.TEXT_MUTED))
 	_preview = VBoxContainer.new()
@@ -56,7 +54,7 @@ func _clear(box: Control) -> void:
 
 ## The bag changed: the groups again, and the three on offer (the same group when it still has three).
 func _refresh() -> void:
-	_worn = GearInfo.worn_by()
+	_worn = GearInfo.worn()
 	_groups.clear(); _cells.clear(); _todo.clear()
 	_clear(_list)
 	var first: String = ""
@@ -113,7 +111,7 @@ func _make_cells(budget: int) -> void:
 		c.name = "Pick_%s" % iid
 		c.custom_minimum_size = Vector2(0.0, 122.0)
 		c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		c.set_item(item, str(_worn.get(iid, "")), hero_id)
+		c.set_item(item, _worn.has(iid))
 		c.set_selected(picked.has(iid))
 		c.pressed.connect(_on_pick.bind(iid, str(job[2])))
 		(job[0] as GridContainer).add_child(c)
@@ -160,7 +158,7 @@ func _show_pick() -> void:
 			continue
 		var iid: String = picked[i]
 		c.name = "Keep_%d" % i
-		c.set_item(im.call("get_item_instance", iid) as Dictionary, str(_worn.get(iid, "")), hero_id)
+		c.set_item(im.call("get_item_instance", iid) as Dictionary, _worn.has(iid))
 		c.set_selected(iid == keep_id)
 		c.pressed.connect(func() -> void:
 			keep_id = iid

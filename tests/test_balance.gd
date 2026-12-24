@@ -52,10 +52,10 @@ func test_files() -> void:
 
 func _set_gear(hero_id: String, level: int) -> void:
 	sm.data["inventory"] = []
-	sm.data["roster"]["equipped"] = {}
+	sm.data["roster"]["worn"] = {}
 	if level > 0:
 		for tid: String in GEAR_ITEMS:
-			im.call("equip_item", hero_id, str((im.call("add_equipment_instance", tid, level, false) as Dictionary)["instanceId"]))
+			im.call("equip_item", str((im.call("add_equipment_instance", tid, level, false) as Dictionary)["instanceId"]))
 
 
 ## Mean share of the hero's Max HP one undefended attack takes (both phases for a two-phase enemy), the largest hit and the mean hit.

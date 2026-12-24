@@ -81,7 +81,7 @@ func start_expedition_node(hero_id: String, st_data: Dictionary, node_cfg: Dicti
 func _init_combat(hero_id: String, st_data: Dictionary, wave_list: Array, fx: RunEffects, carry: Dictionary, atk_sc: float, used_revive: bool) -> void:
 	change_state(State.BATTLE_INIT)
 	var loaded: Dictionary = CombatFormula.load_hero_combat_stats(_autoload("DataManager"), _autoload("InventoryManager"), hero_id)
-	relics = RelicEffects.attach(hero_id, fx)   # before fx.mods(): the Relics' bonuses count in the stats
+	relics = RelicEffects.attach(fx)   # before fx.mods(): the Relics' bonuses count in the stats
 	hero_data = SkillEffects.hero_with_loadout(loaded["hero"], hero_id); player_stats = CombatFormula.apply_blessing_modifiers(loaded["stats"], fx.mods())
 	stage_data = st_data; run_fx = fx; stage_mutator = fx.mutator; enemy_atk_scale = atk_sc
 	player_max_hp = int(player_stats["maxHp"]); player_hp = player_max_hp if int(carry.get("hp", -1)) < 0 else clampi(int(carry["hp"]), 1, player_max_hp)

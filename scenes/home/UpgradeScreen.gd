@@ -4,7 +4,6 @@ extends GearSheet
 ## after the next level, the cost against the wallet, UPGRADE, and the watch-an-ad relief when the wallet falls short), over the bag
 ## as an item picker. Costs and the level cap are data/economy.json `upgrade`, read by InventoryManager.get_upgrade_cost.
 
-var hero_id: String = ""
 var instance_id: String = ""
 var upgrade_btn: SlateButton
 var relief_btn: SlateButton
@@ -15,8 +14,7 @@ var _bag: GearBag
 var _pending_relief: String = ""
 
 
-func open_for(new_hero_id: String, new_instance_id: String = "") -> void:
-	hero_id = new_hero_id
+func open_for(new_instance_id: String = "") -> void:
 	_build_screen("UPGRADE GEAR")
 	_wallet = CostChip.wallet(body, ["upgradeStones", "gold"])
 	_card = VBoxContainer.new()
@@ -31,14 +29,14 @@ func open_for(new_hero_id: String, new_instance_id: String = "") -> void:
 	_refresh()
 
 
-## The weapon the hero wears, else any worn piece, else the best item in the bag.
+## The worn weapon, else any worn piece, else the best item in the bag.
 func _first_item() -> String:
 	var im: Node = get_tree().root.get_node("InventoryManager")
-	var map: Dictionary = im.call("get_equipped_map", hero_id)
+	var map: Dictionary = im.call("get_equipped_map")
 	for slot: String in GearInfo.SLOTS:
 		if not str(map.get(slot, "")).is_empty():
 			return str(map[slot])
-	var items: Array[Dictionary] = GearInfo.sorted(im.call("get_inventory"), {}, "")
+	var items: Array[Dictionary] = GearInfo.sorted(im.call("get_inventory"), {})
 	return str(items[0]["instanceId"]) if not items.is_empty() else ""
 
 
@@ -51,7 +49,7 @@ func _refresh() -> void:
 	var sm: Node = get_tree().root.get_node("SaveManager")
 	var im: Node = get_tree().root.get_node("InventoryManager")
 	for cur: String in _wallet: (_wallet[cur] as CostChip).set_amount(int(sm.call("get_currency", cur)))
-	_bag.set_items(im.call("get_inventory"), GearInfo.worn_by(), hero_id)
+	_bag.set_items(im.call("get_inventory"), GearInfo.worn())
 	_bag.set_selected(instance_id)
 	for c: Node in _card.get_children():
 		_card.remove_child(c)
@@ -71,7 +69,7 @@ func _refresh() -> void:
 	var pic := GearCell.new()
 	pic.custom_minimum_size = Vector2(150.0, 150.0)
 	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	pic.set_item(item, str(GearInfo.worn_by().get(instance_id, "")), hero_id)
+	pic.set_item(item, GearInfo.worn().has(instance_id))
 	head.add_child(pic)
 	var info := VBoxContainer.new()
 	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL

@@ -1,21 +1,18 @@
 class_name ItemDialog
 extends GearSheet
 ## The dialog of one piece of gear (a tap on a bag cell or on a worn slot): its picture, name, rank, slot and level, its stats and
-## passives compared with what the hero wears in that slot, and EQUIP / UNEQUIP (an item the other hero wears says so, and the
-## button takes it from him). UPGRADE jumps to the upgrade screen on this item.
+## passives compared with what is worn in that slot, and EQUIP / UNEQUIP. UPGRADE jumps to the upgrade screen on this item.
 
 signal changed
 signal upgrade_requested(instance_id: String)
 
 var instance_id: String = ""
-var hero_id: String = ""
 var equip_btn: SlateButton
 var upgrade_btn: SlateButton
 
 
-func open_for(new_instance_id: String, new_hero_id: String) -> void:
+func open_for(new_instance_id: String) -> void:
 	instance_id = new_instance_id
-	hero_id = new_hero_id
 	var im: Node = get_tree().root.get_node("InventoryManager")
 	var item: Dictionary = im.call("get_item_instance", instance_id)
 	if item.is_empty():
@@ -24,8 +21,7 @@ func open_for(new_instance_id: String, new_hero_id: String) -> void:
 	_build_dialog(GearInfo.item_name(item))
 	var slot: String = GearInfo.slot_of(item)
 	var rank: String = GearInfo.rank(item)
-	var wearer: String = str(GearInfo.worn_by().get(instance_id, ""))
-	var worn_here: bool = wearer == hero_id
+	var worn: bool = GearInfo.worn().has(instance_id)
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override("separation", 22)
 	body.add_child(head)
@@ -33,7 +29,7 @@ func open_for(new_instance_id: String, new_hero_id: String) -> void:
 	pic.name = "ItemPic"
 	pic.custom_minimum_size = Vector2(170.0, 170.0)
 	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	pic.set_item(item, wearer, hero_id)
+	pic.set_item(item, worn)
 	head.add_child(pic)
 	var info := VBoxContainer.new()
 	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -45,17 +41,17 @@ func open_for(new_instance_id: String, new_hero_id: String) -> void:
 	var up_to: String = GearInfo.merges_into(str(item["templateId"]))
 	if not up_to.is_empty():
 		info.add_child(_label(Loc.t("Merge 3 of this slot and rank: %s") % str(GearInfo.template({"templateId": up_to}).get("rank", "")), 22, UiTokens.TEXT_MUTED))
-	if not wearer.is_empty():
-		info.add_child(_label(Loc.t("Worn by %s") % GearInfo.hero_name(wearer) if not worn_here else "Worn now", 26, UiKit.CYAN if not worn_here else UiKit.GOLD))
-	var other: Dictionary = {}   # what the hero on show wears in this slot, if it is another item
-	var map: Dictionary = im.call("get_equipped_map", hero_id)
+	if worn:
+		info.add_child(_label("Worn now", 26, UiKit.GOLD))
+	var other: Dictionary = {}   # what is worn in this slot, if it is another item
+	var map: Dictionary = im.call("get_equipped_map")
 	var other_id: String = str(map.get(slot, ""))
 	if not other_id.is_empty() and other_id != instance_id:
 		other = im.call("get_item_instance", other_id)
 	_rows(item, other)
-	equip_btn = _button("UNEQUIP" if worn_here else (Loc.t("TAKE FROM %s") % GearInfo.hero_name(wearer).to_upper() if not wearer.is_empty() else "EQUIP"), "slate" if worn_here else "play", 104)
+	equip_btn = _button("UNEQUIP" if worn else "EQUIP", "slate" if worn else "play", 104)
 	equip_btn.name = "EquipBtn"
-	equip_btn.pressed.connect(_on_equip.bind(slot, worn_here))
+	equip_btn.pressed.connect(_on_equip.bind(slot, worn))
 	body.add_child(equip_btn)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 14)
@@ -122,11 +118,11 @@ func _row(r: Dictionary, delta: float, compare: bool, lost: bool) -> HBoxContain
 	return hb
 
 
-func _on_equip(slot: String, worn_here: bool) -> void:
+func _on_equip(slot: String, worn: bool) -> void:
 	var im: Node = get_tree().root.get_node("InventoryManager")
-	if worn_here:
-		im.call("unequip_slot", hero_id, slot)
+	if worn:
+		im.call("unequip_slot", slot)
 	else:
-		im.call("equip_item", hero_id, instance_id)
+		im.call("equip_item", instance_id)
 	changed.emit()
 	close()

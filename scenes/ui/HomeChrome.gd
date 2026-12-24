@@ -44,11 +44,8 @@ static func make(kind: String) -> ChamferBox:
 		"plus":
 			_tone(b, 6.0, Color("4fc143"), Color("237a26"), Color("2f8f2c"), Color("a8f58f"), Color("14501a"), 3.0)
 			b.inner = Color(0, 0, 0, 0)
-		"badge", "badge_other":   # the mark on a worn item: ember for the viewed hero, steel blue for the other one
-			if kind == "badge":
-				_tone(b, 5.0, Color("e0662a"), Color("8a2a0c"), Color("ffd27a"), Color("fff0a8"), Color("5a1c05"), 2.0)
-			else:
-				_tone(b, 5.0, Color("3d6a8a"), Color("1d3a52"), Color("8cc4e8"), Color("c8ecff"), Color("0f2233"), 2.0)
+		"badge":   # the mark on a worn item
+			_tone(b, 5.0, Color("e0662a"), Color("8a2a0c"), Color("ffd27a"), Color("fff0a8"), Color("5a1c05"), 2.0)
 			b.inner = Color(0, 0, 0, 0)
 			_margins(b, 6.0, 0.0)
 		"sheet":   # a dialog or a full screen of the Hero tab: a dark panel with a gold rim and rivets

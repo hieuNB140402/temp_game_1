@@ -28,19 +28,23 @@ func g_hero() -> void:
 	await _wait(10)
 	snap(22, "hero_tab_weapon")
 	_bag(tab).set_filter("ALL")
-	tab.call("_on_avatar", "hero_hellfire_samurai")
+	tab.call("_open_picker")
 	await _wait(14)
-	snap(23, "hero_samurai_locked")
+	snap(23, "hero_list")
+	_dialog_of(tab, "HeroPicker").call("close")
 	sm.data["currencies"]["gems"] = 3000
-	bus.emit_signal("currencies_updated", sm.call("get_currencies"))
-	tab.refresh()
-	await _wait(10)
-	snap(24, "hero_samurai_unlockable")
 	mon.set("simulate_offline", true)
-	tab.refresh()
-	await _wait(10)
-	snap(25, "hero_samurai_offline")
+	tab.call("_open_picker")
+	await _wait(14)
+	snap(24, "hero_list_gems_offline")
+	_dialog_of(tab, "HeroPicker").call("close")
 	mon.set("simulate_offline", false)
+	tab.call("_activate_trial_hero", "hero_hellfire_samurai")
+	await _wait(14)
+	snap(25, "hero_on_trial")
+	tab.call("_open_picker")
+	await _wait(14)
+	snap(29, "hero_list_trial")
 
 
 func _dialog_of(tab: HeroGearTab, cls: String) -> Node:
@@ -53,7 +57,7 @@ func _close(n: Node) -> void:
 
 
 func g_items() -> void:
-	rich_save({"samurai_wears": true})
+	rich_save()
 	var home: MainHome = await make_home("HERO")
 	var tab: HeroGearTab = hero_tab(home)
 	var d: Node
@@ -67,7 +71,7 @@ func g_items() -> void:
 	d = _dialog_of(tab, "ItemDialog"); await _close(d)
 	tab.call("_open_item", ids["loop"])
 	await _wait(22)
-	snap(28, "item_dialog_taken")
+	snap(28, "item_dialog_bag")
 	d = _dialog_of(tab, "ItemDialog"); await _close(d)
 	tab.call("_open_upgrade", ids["katana_c"])
 	await _wait(22)

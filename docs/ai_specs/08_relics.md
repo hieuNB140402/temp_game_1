@@ -8,7 +8,7 @@ Tests: `tests/test_relics.gd`. Data checks: `.agents/skills/content-balancing/sc
 
 ## 1. Slots
 
-- 3 Relic slots per hero, opened in order: slot 1 when stage 1-10 is cleared, slot 2 at Abyss floor 10, slot 3 at Abyss floor 25
+- 3 Relic slots, one set for every hero (`relics.worn`, owner 2026-12-24), opened in order: slot 1 when stage 1-10 is cleared, slot 2 at Abyss floor 10, slot 3 at Abyss floor 25
   (`slots[]`; `abyss.bestFloor` in the save, written by the Endless Abyss in 17.2). A closed slot shows a lock and what opens it.
 - A Relic sits in one slot at a time; putting it in another slot empties the first. Taking one out costs nothing.
 

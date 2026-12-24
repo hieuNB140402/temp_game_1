@@ -1,32 +1,27 @@
 class_name HeroGearTab
 extends Control
-## The Hero tab, laid out like Home (owner's brief, 2026-12-21): the avatar row on top (a tap on an unlocked hero makes it the active
-## hero), the hero on the dais between his four gear slots with STATS and SKILLS on the name plate (HeroStage), the three Relic
+## The Hero tab, laid out like Home (owner's brief, 2026-12-21): the hero on the dais under the CHANGE HERO
+## button (HeroPicker: the list of heroes, where a locked one is bought or tried), between his four gear slots with STATS and SKILLS on the name plate (HeroStage), the three Relic
 ## slots, and the bag as the main area (GearBag). A tap on a piece of gear opens its dialog (ItemDialog); UPGRADE and MERGE are two
-## screens of their own (UpgradeScreen, MergeScreen). A hero not yet unlocked offers UNLOCK and FREE TRIAL (AD) under his plate.
+## screens of their own (UpgradeScreen, MergeScreen).
 ## Everything is placed by `_relayout`; on a short screen the page scrolls instead of squeezing.
 
 signal back_pressed
 
-const AV_H: float = 130.0
 const RELIC_H: float = 120.0
-const UNLOCK_H: float = 96.0
 const GAP: float = 10.0
 const MARGIN: float = 18.0
 const PAGE_MIN: float = 1190.0
 
 var _viewed_hero_id: String = SaveMigration.DEFAULT_HERO
 var _pending_trial_hero: String = ""
-var _locked: bool = false
+var _locked: bool = false   # a hero on trial: played, but his skills and level wait until he is bought
 var _dirty: bool = false
 var _column: VBoxContainer
 var _scroll: ScrollContainer
 var _page: Control
-var _avatars: HeroAvatarRow
 var _stage: HeroStage
-var _unlock_row: HBoxContainer
-var _unlock_btn: SlateButton
-var _trial_btn: SlateButton
+var _picker: HeroPicker
 var _relics: RelicRow
 var _bag: GearBag
 
@@ -52,28 +47,13 @@ func _ready() -> void:
 	_page.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_page.custom_minimum_size = Vector2(0.0, PAGE_MIN)
 	_scroll.add_child(_page)
-	_avatars = HeroAvatarRow.new()
-	_avatars.picked.connect(_on_avatar)
-	_page.add_child(_avatars)
 	_stage = HeroStage.new()
 	_stage.stats_pressed.connect(_on_stats_pressed)
 	_stage.story_pressed.connect(_on_story_pressed)
 	_stage.skills_pressed.connect(_on_skill_tree_pressed)
 	_stage.slot_pressed.connect(_on_slot_pressed)
+	_stage.change_pressed.connect(_open_picker)
 	_page.add_child(_stage)
-	_unlock_row = HBoxContainer.new()
-	_unlock_row.add_theme_constant_override("separation", 14)
-	_unlock_btn = SlateButton.new().setup("UNLOCK", "lock", "play", 28)
-	_unlock_btn.name = "UnlockBtn"
-	_trial_btn = SlateButton.new().setup("FREE TRIAL (AD)", "ad", "gold", 28)
-	_trial_btn.name = "TrialBtn"
-	for b: SlateButton in [_unlock_btn, _trial_btn]:
-		b.custom_minimum_size = Vector2(0.0, UNLOCK_H)
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		_unlock_row.add_child(b)
-	_unlock_btn.pressed.connect(_on_unlock_pressed)
-	_trial_btn.pressed.connect(_on_trial_ad_pressed)
-	_page.add_child(_unlock_row)
 	_relics = RelicRow.new()
 	_relics.changed.connect(refresh)
 	_page.add_child(_relics)
@@ -114,49 +94,26 @@ func refresh() -> void:
 	_root("SaveManager").call("expire_hero_trial")   # a trial whose time is up ends: the selected hero goes back to the default hero
 	var roster: Dictionary = _root("SaveManager").get("data").get("roster", {})
 	var heroes: Array = dm.call("get_all_heroes")
-	var open: Array[String] = []
-	for h: Dictionary in heroes:
-		if _is_open(h):
-			open.append(str(h["id"]))
-	if open.has(_viewed_hero_id):   # an unlocked hero on show is the active one (Home may have changed it)
-		_viewed_hero_id = str(roster.get("selectedHeroId", _viewed_hero_id))
-	_avatars.visible = heroes.size() > 1   # one hero: no hero row
-	_avatars.set_heroes(heroes, _viewed_hero_id, str(roster.get("selectedHeroId", "")), open, dm.call("get_coming_soon_heroes"))
+	_viewed_hero_id = str(roster.get("selectedHeroId", _viewed_hero_id))
+	_stage.change_btn.visible = heroes.size() > 1
 	var hero: Dictionary = dm.call("get_hero", _viewed_hero_id)
-	_locked = not _is_open(hero)
+	_locked = not HeroUnlock.is_open(hero)
 	_stage.set_hero(hero, _locked)
 	_stage.skills_btn.disabled = _locked or not bool(_root("SkillTreeManager").call("has_tree", _viewed_hero_id))
 	var im: Node = _root("InventoryManager")
-	var map: Dictionary = im.call("get_equipped_map", _viewed_hero_id)
+	var map: Dictionary = im.call("get_equipped_map")
 	var in_slots: Dictionary = {}
 	for slot: String in GearInfo.SLOTS:
 		var iid: String = str(map.get(slot, ""))
 		in_slots[slot] = im.call("get_item_instance", iid) if not iid.is_empty() else {}
-	_stage.set_gear(in_slots, _viewed_hero_id)
-	_refresh_unlock(hero)
-	_relics.refresh(_viewed_hero_id)
-	_bag.set_items(im.call("get_inventory"), GearInfo.worn_by(), _viewed_hero_id)
+	_stage.set_gear(in_slots)
+	_relics.refresh()
+	_bag.set_items(im.call("get_inventory"), GearInfo.worn())
 	_bag.merge_btn.set_dot(not GearInfo.merge_groups().is_empty())
 	_relayout()
 
 
-func _is_open(hero: Dictionary) -> bool:
-	return HeroUnlock.is_open(hero)
-
-
-func _refresh_unlock(hero: Dictionary) -> void:
-	_unlock_row.visible = _locked
-	if not _locked:
-		return
-	_unlock_btn.label.text = Loc.t("UNLOCK (%d GEMS)") % HeroUnlock.cost(hero)   # a locked hero is bought with Gems
-	_unlock_btn.disabled = not HeroUnlock.can_buy(hero)
-	var mon: Node = _root("MonetizationManager")
-	var online: bool = true if mon == null else bool(mon.call("is_online"))
-	_trial_btn.label.text = "FREE TRIAL (AD)" if online else "TRIAL (OFFLINE)"
-	_trial_btn.disabled = not online
-
-
-## Everything placed by hand: avatars, stage, unlock row (only for a locked hero), relics, then the bag takes what is left.
+## Everything placed by hand: stage, relics, then the bag takes what is left.
 func _relayout() -> void:
 	if _bag == null or _page.size.x < 300.0:
 		return
@@ -164,18 +121,10 @@ func _relayout() -> void:
 	var h: float = _page.size.y
 	var inner: float = w - MARGIN * 2.0
 	var y: float = 8.0
-	if _avatars.visible:
-		_avatars.position = Vector2(MARGIN, y)
-		_avatars.size = Vector2(inner, AV_H)
-		y += AV_H + GAP
-	var stage_h: float = clampf(h * 0.34 + 40.0, 504.0, 660.0)
+	var stage_h: float = clampf(h * 0.34 + 100.0, 564.0, 740.0)
 	_stage.position = Vector2(0.0, y)
 	_stage.size = Vector2(w, stage_h)
 	y += stage_h + GAP
-	if _unlock_row.visible:
-		_unlock_row.position = Vector2(MARGIN, y)
-		_unlock_row.size = Vector2(inner, UNLOCK_H)
-		y += UNLOCK_H + GAP
 	_relics.position = Vector2(MARGIN, y)
 	_relics.size = Vector2(inner, RELIC_H)
 	y += RELIC_H + GAP
@@ -183,26 +132,37 @@ func _relayout() -> void:
 	_bag.size = Vector2(inner, maxf(0.0, h - y - 8.0))
 
 
-func _on_avatar(hero_id: String) -> void:
+## The list of heroes: a pick replaces the hero on show, UNLOCK buys one with Gems (the Shop's BUY: HeroUnlock), FREE TRIAL plays an ad.
+func _open_picker() -> void:
+	var dm: Node = _root("DataManager")
+	_picker = HeroPicker.new()
+	GearInfo.popup_host(self).add_child(_picker)
+	_picker.open_for(dm.call("get_all_heroes"), _viewed_hero_id, dm.call("get_coming_soon_heroes"))
+	_picker.picked.connect(_on_hero_picked)
+	_picker.unlock_pressed.connect(_on_unlock_pressed)
+	_picker.trial_pressed.connect(_on_trial_ad_pressed)
+
+
+func _close_picker() -> void:
+	if is_instance_valid(_picker) and not _picker.is_queued_for_deletion():
+		_picker.close()
+
+
+func _on_hero_picked(hero_id: String) -> void:
 	var hero: Dictionary = _root("DataManager").call("get_hero", hero_id)
-	_viewed_hero_id = hero_id
-	if _is_open(hero):
-		_select_hero(hero_id)
+	if HeroUnlock.is_open(hero) or HeroUnlock.on_trial(hero):
+		HeroUnlock.select(hero_id)
 	refresh()
 
 
-func _select_hero(hero_id: String) -> void:
-	HeroUnlock.select(hero_id)
-
-
-## UNLOCK buys the hero on show with Gems (the same purchase as BUY in the Shop: HeroUnlock).
-func _on_unlock_pressed() -> void:
-	HeroUnlock.unlock(_viewed_hero_id)
+func _on_unlock_pressed(hero_id: String) -> void:
+	if HeroUnlock.unlock(hero_id):
+		_close_picker()
 	refresh()
 
 
-func _on_trial_ad_pressed() -> void:
-	_pending_trial_hero = _viewed_hero_id
+func _on_trial_ad_pressed(hero_id: String) -> void:
+	_pending_trial_hero = hero_id
 	var mon: Node = _root("MonetizationManager")
 	if mon != null:
 		mon.call("show_rewarded_ad", "hero_trial")
@@ -223,6 +183,7 @@ func _activate_trial_hero(hero_id: String) -> void:
 	roster["heroTrial"] = {"heroId": hero_id, "expiresAt": int(sm.call("get_now_unix")) + Economy.hero_trial_seconds()}
 	sm.get("data")["roster"] = roster
 	sm.call("save_game")
+	_close_picker()
 	refresh()
 
 
@@ -250,7 +211,7 @@ func _on_skill_tree_pressed() -> void:
 
 ## A worn slot opens that item's dialog; a free slot switches the bag to that kind of gear.
 func _on_slot_pressed(slot: String) -> void:
-	var map: Dictionary = _root("InventoryManager").call("get_equipped_map", _viewed_hero_id)
+	var map: Dictionary = _root("InventoryManager").call("get_equipped_map")
 	var iid: String = str(map.get(slot, ""))
 	if iid.is_empty():
 		_bag.set_filter(slot)
@@ -261,7 +222,7 @@ func _on_slot_pressed(slot: String) -> void:
 func _open_item(instance_id: String) -> void:
 	var dlg := ItemDialog.new()
 	GearInfo.popup_host(self).add_child(dlg)
-	dlg.open_for(instance_id, _viewed_hero_id)
+	dlg.open_for(instance_id)
 	dlg.changed.connect(refresh)
 	dlg.upgrade_requested.connect(_open_upgrade)
 
@@ -269,14 +230,14 @@ func _open_item(instance_id: String) -> void:
 func _open_upgrade(instance_id: String = "") -> void:
 	var screen := UpgradeScreen.new()
 	GearInfo.popup_host(self).add_child(screen)
-	screen.open_for(_viewed_hero_id, instance_id)
+	screen.open_for(instance_id)
 	_cover(screen)
 
 
 func _open_merge() -> void:
 	var screen := MergeScreen.new()
 	GearInfo.popup_host(self).add_child(screen)
-	screen.open_for(_viewed_hero_id)
+	screen.open()
 	_cover(screen)
 
 

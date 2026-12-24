@@ -175,7 +175,7 @@ func rich_save(opts: Dictionary = {}) -> void:
 	var abyss: Dictionary = d["abyss"]
 	abyss["bestFloor"] = 12
 	(d["relics"] as Dictionary)["owned"] = {"rl_broken_bell": 1, "rl_serrated_tsuba": 3, "rl_soul_mirror": 5, "rl_flaying_hook": 2}
-	(d["relics"] as Dictionary)["equipped"] = {"hero_aldric_veyr": ["rl_serrated_tsuba", "rl_soul_mirror", ""]}   # slot 3 is still closed (Abyss floor 25)
+	(d["relics"] as Dictionary)["worn"] = ["rl_serrated_tsuba", "rl_soul_mirror", ""]   # slot 3 is still closed (Abyss floor 25)
 	var stm: Node = root.get_node("SkillTreeManager")
 	stm.call("unlock", "hero_aldric_veyr", "n_ram")   # free now (n_rend, n_ram and n_bulwark are the starters); n_pierce stays "ready"
 	var now: int = int(sm.call("get_now_unix"))
@@ -208,11 +208,7 @@ func _gear(opts: Dictionary) -> void:
 		var inst: Dictionary = im.call("add_equipment_instance", str(p[1]), int(p[2]), false) as Dictionary
 		ids[str(p[0])] = str(inst["instanceId"])
 	for key: String in ["cleaver", "plate", "signet"]:   # worn by Aldric: a weapon, an armor and a ring; the talisman slot stays free
-		im.call("equip_item", "hero_aldric_veyr", ids[key])
-	if bool(opts.get("samurai_wears", false)):   # for "TAKE FROM SAMURAI"
-		var roster: Dictionary = sm.data["roster"]
-		roster["unlockedHeroes"] = ["hero_aldric_veyr", "hero_hellfire_samurai"]
-		im.call("equip_item", "hero_hellfire_samurai", ids["loop"])
+		im.call("equip_item", ids[key])
 
 
 # ------------------------------------------------------------------ screens and buttons

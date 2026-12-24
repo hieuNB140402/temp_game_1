@@ -20,6 +20,7 @@ Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đ�
 
 **Hai đèn lửa ở Home (Task 20.66, 2026-12-24): đã duyệt, đã vào game.** Việc còn lại:
 - [ ] Trên Pixel 3: xem hai đèn, nhật thực và bục đá mới (Task 20.69), rồi đo FPS ở Home.
+- [ ] Trên Pixel 3: mở bản lưu cũ, xem trang bị và Thánh Vật đã gộp thành một bộ, thử nút ĐỔI NHÂN VẬT và DÙNG THỬ (Task 20.74).
 
 **Màn Thư Khố kiểu tranh (Task 20.54, 2026-12-24): đã duyệt, đã vào game.** Việc còn lại:
 - [ ] Trên Pixel 3: xem tám tấm tranh, chạm mở từng mục.

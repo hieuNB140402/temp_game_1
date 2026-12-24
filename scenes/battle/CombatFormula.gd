@@ -286,6 +286,6 @@ static func resolve_enemy_hit(enemy_data: Dictionary, hit: Dictionary, player_st
 static func load_hero_combat_stats(dm: Node, im: Node, hero_id: String) -> Dictionary:
 	var hero_data: Dictionary = dm.call("get_hero", hero_id)
 	var gear: Array[Dictionary] = []
-	for item: Dictionary in im.call("get_equipped_items", hero_id):
+	for item: Dictionary in im.call("get_equipped_items"):
 		gear.append({"instance": item, "template": dm.call("get_equipment", str(item.get("templateId", "")))})
 	return {"hero": hero_data, "stats": HeroLevels.apply(hero_id, aggregate_hero_stats(hero_data, gear))}   # the points of his levels on top

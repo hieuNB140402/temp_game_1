@@ -2,8 +2,7 @@ class_name SaveMigration
 extends RefCounted
 
 ## Keeps the save's roster in line with heroes.json after a load: a hero that is no longer in the game
-## (heroes.json `retiredHeroes`) leaves the roster, its gear goes back to the bag (the items stay in the
-## inventory, only the hero's equipped map is dropped), a refund it lists is paid once, and the selected hero
+## (heroes.json `retiredHeroes`) leaves the roster (what he wore stays in the bag), a refund it lists is paid once, and the selected hero
 ## falls back to the first hero in the game. FREE heroes are added as before. A hero trial (the ad's free play of a locked hero,
 ## roster.heroTrial {heroId, expiresAt}) ends when its time is up (`expire_trial`). `rename_gear` turns the old 20 items into the new ones.
 
@@ -75,11 +74,6 @@ static func sync_roster(data: Dictionary, dm: Node, now: int = -1) -> void:
 		if str(h.get("unlockType", "")) == "FREE" and not kept.has(hid):
 			kept.append(hid)
 	roster["unlockedHeroes"] = kept
-	var equipped: Dictionary = roster.get("equipped", {})
-	for hid: Variant in equipped.keys():
-		if not known.has(str(hid)):
-			equipped.erase(hid)
-	roster["equipped"] = equipped
 	var sel: String = str(roster.get("selectedHeroId", ""))
 	if not kept.has(sel):
 		roster["selectedHeroId"] = DEFAULT_HERO if kept.has(DEFAULT_HERO) else (str(kept[0]) if not kept.is_empty() else known[0])
@@ -87,7 +81,46 @@ static func sync_roster(data: Dictionary, dm: Node, now: int = -1) -> void:
 	if not str(trial.get("heroId", "")).is_empty() and not known.has(str(trial.get("heroId", ""))):
 		trial["heroId"] = ""; trial["expiresAt"] = 0; roster["heroTrial"] = trial
 	data["roster"] = roster
+	_share_worn(data, dm, known)
 	expire_trial(data, now if now >= 0 else int(Time.get_unix_time_from_system()))
+
+
+## Until 2026-12-24 each hero wore his own gear and Relics (roster.equipped, relics.equipped: hero id -> ...). Now one set serves them all:
+## what the selected hero wore, and in a slot he left free the best piece another hero wore. The rest stays in the bag.
+static func _share_worn(data: Dictionary, dm: Node, known: Array[String]) -> void:
+	var roster: Dictionary = data["roster"]
+	var first: Array[String] = [str(roster.get("selectedHeroId", ""))]
+	for hid: String in known:
+		if not first.has(hid): first.append(hid)
+	if roster.has("equipped"):
+		var per_hero: Dictionary = roster["equipped"]
+		var value: Dictionary = {}   # instance id -> how good it is
+		for it: Variant in data.get("inventory", []):
+			var item: Dictionary = it as Dictionary
+			var rank: String = str((dm.call("get_equipment", str(item.get("templateId", ""))) as Dictionary).get("rank", "R"))
+			value[str(item.get("instanceId", ""))] = RankStyle.gear_index(rank) * 1000 + int(item.get("level", 1))
+		var worn: Dictionary = roster.get("worn", {})
+		for slot: String in ["WEAPON", "ARMOR", "RING", "TALISMAN"]:
+			if not str(worn.get(slot, "")).is_empty(): continue
+			var best: String = ""
+			for hid: String in first:
+				var iid: String = str((per_hero.get(hid, {}) as Dictionary).get(slot, ""))
+				if value.has(iid) and int(value[iid]) > int(value.get(best, -1)): best = iid
+				if hid == first[0] and not best.is_empty(): break
+			worn[slot] = best
+		roster["worn"] = worn
+		roster.erase("equipped")
+	var relics: Dictionary = data.get("relics", {})
+	if relics.has("equipped"):
+		var sets: Dictionary = relics["equipped"]
+		var on: Array = relics.get("worn", [])
+		for hid: String in first:
+			var his: Array = sets.get(hid, [])
+			for i: int in range(his.size()):
+				if on.size() <= i: on.append("")
+				if str(on[i]).is_empty() and not on.has(his[i]): on[i] = str(his[i])
+		relics["worn"] = on
+		relics.erase("equipped")
 
 
 ## Ends a hero trial whose `expiresAt` has passed (time never goes back: the latest time the save has seen counts): the record is cleared

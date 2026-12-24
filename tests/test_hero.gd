@@ -31,12 +31,12 @@ func _initialize() -> void:
 	sm.save_path = "user://test_hero_tmp.dat"
 	sm.reset_save()
 	sm.data["roster"]["selectedHeroId"] = HELL
-	sm.data["roster"]["unlockedHeroes"] = [ALD, HELL]   # a new save has only Aldric; the samurai is bought with Gems (test_avatars buys him)
+	sm.data["roster"]["unlockedHeroes"] = [ALD, HELL]   # a new save has only Aldric; the samurai is bought with Gems (test_picker buys him)
 	sm.data["currencies"]["gold"] = 100000; sm.data["currencies"]["upgradeStones"] = 100; sm.data["currencies"]["gems"] = 100
 	for t: Array in [["eq_katana_r", 1], ["eq_katana_r", 3], ["eq_katana_r", 2], ["eq_sword_ss", 7], ["eq_plate_s", 4],   # R x3, SS, S
 			["eq_ruby_ring_r", 1], ["eq_bracelet_ss", 1], ["eq_soulstone_s", 3], ["eq_spear_s", 9]]:   # R, SS, S, S
 		ids.append(str((im.call("add_equipment_instance", t[0], t[1], false) as Dictionary)["instanceId"]))
-	im.call("equip_item", HELL, ids[3]); im.call("equip_item", HELL, ids[4]); im.call("equip_item", ALD, ids[8])
+	im.call("equip_item", ids[8]); im.call("equip_item", ids[3]); im.call("equip_item", ids[4])   # the odachi takes the place of the spear
 	home = load("res://scenes/home/MainHome.tscn").instantiate() as MainHome
 	root.add_child(home)
 	await _wait(20)
@@ -45,7 +45,7 @@ func _initialize() -> void:
 	tab = home.hero_tab_host.get_child(0) as HeroGearTab
 	test_info()
 	test_structure()
-	await test_avatars()
+	await test_picker()
 	test_bag()
 	await test_item_dialog()
 	await test_upgrade()
@@ -74,7 +74,7 @@ func _close_all() -> void:
 func test_info() -> void:
 	chk("1 to 1000 formats: 6% / 20ms / 30", GearInfo.fmt("pct", 0.06) == "6%" and GearInfo.fmt("ms", 20.0) == "20ms" and GearInfo.fmt("n", 30.2) == "30")
 	chk("a difference reads +6% / -4, and nothing when it rounds to zero", GearInfo.delta_text("pct", 0.06) == "+6%" and GearInfo.delta_text("n", -4.0) == "-4" and GearInfo.delta_text("pct", 0.001) == "")
-	var order: Array[Dictionary] = GearInfo.sorted(im.call("get_inventory"), GearInfo.worn_by(), HELL)
+	var order: Array[Dictionary] = GearInfo.sorted(im.call("get_inventory"), GearInfo.worn())
 	chk("the rank belongs to the item: SS for the odachi, R for a katana, S for the brigandine", GearInfo.rank(im.call("get_item_instance", ids[3])) == "SS" and GearInfo.rank(im.call("get_item_instance", ids[0])) == "R" and GearInfo.rank(im.call("get_item_instance", ids[4])) == "S")
 	chk("the bag sorts worn first, then rank, then level", str(order[0]["instanceId"]) in [ids[3], ids[4]] and str(order[2]["instanceId"]) == ids[6])
 	var rows: Array[Dictionary] = GearInfo.rows(im.call("get_item_instance", ids[3]))
@@ -84,17 +84,8 @@ func test_info() -> void:
 
 func test_structure() -> void:
 	var stage: HeroStage = tab.get("_stage") as HeroStage
-	var avatars: HeroAvatarRow = tab.get("_avatars") as HeroAvatarRow
 	var bag: GearBag = tab.get("_bag") as GearBag
-	chk("four heroes: the avatar row shows four cards", avatars.visible and avatars.get_child_count() == 4)
-	var alt: Button = avatars.get_node_or_null("Avatar_hero_althea_cineris") as Button
-	chk("Althea shows her rank S and can be looked at before she is bought", alt != null and not alt.disabled and ((alt.find_child("RankBadge", true, false) as Node).get_child(0) as Label).text == "S")
-	for pair: Array in [[ALD, "B"], [HELL, "A"]]:
-		var badge: Node = (avatars.get_node("Avatar_%s" % str(pair[0])) as Button).find_child("RankBadge", true, false)
-		chk("%s shows his rank %s as a letter badge" % [str(pair[0]), str(pair[1])], badge != null and (badge.get_child(0) as Label).text == str(pair[1]))
-	var ald_pic: Panel = (avatars.get_node("Avatar_%s" % ALD) as Button).find_child("Picture", true, false) as Panel
-	var hell_pic: Panel = (avatars.get_node("Avatar_%s" % HELL) as Button).find_child("Picture", true, false) as Panel
-	chk("the frame colours differ by rank (B blue, A orange)", (ald_pic.get_theme_stylebox("panel") as ChamferBox).rim == RankStyle.unit_color("B") and (hell_pic.get_theme_stylebox("panel") as ChamferBox).rim == RankStyle.unit_color("A"))
+	chk("one CHANGE HERO button over the hero, clear of the slots; no row of heroes", stage.change_btn.visible and stage.change_btn.position.x > stage.gear["WEAPON"].position.x + stage.gear["WEAPON"].size.x and stage.change_btn.position.x + stage.change_btn.size.x < stage.story_btn.position.x and tab.find_child("Avatar_*", true, false) == null)
 	chk("four gear slots: weapon and armor left, ring and talisman right of the hero", stage.gear.size() == 4 and stage.gear["WEAPON"].position.x < stage.size.x * 0.3 and stage.gear["RING"].position.x > stage.size.x * 0.6 and stage.gear["ARMOR"].position.y > stage.gear["WEAPON"].position.y)
 	chk("the worn weapon and armor fill their slots, ring and talisman are free", (stage.gear["WEAPON"] as GearCell).instance_id == ids[3] and (stage.gear["ARMOR"] as GearCell).instance_id == ids[4] and (stage.gear["RING"] as GearCell).instance_id.is_empty())
 	chk("STATS left and SKILLS right of the plate", stage.stats_btn.position.x < stage.skills_btn.position.x and stage.skills_btn.visible and not stage.skills_btn.disabled)
@@ -103,44 +94,80 @@ func test_structure() -> void:
 	chk("the old detail bar is gone", tab.find_child("DetailLbl", true, false) == null and tab.find_child("EquipBtn", true, false) == null)
 
 
-func test_avatars() -> void:
-	var avatars: HeroAvatarRow = tab.get("_avatars") as HeroAvatarRow
-	(avatars.get_node("Avatar_%s" % ALD) as Button).pressed.emit()
+func _pick(hero_id: String) -> void:
+	(tab.get("_stage") as HeroStage).change_btn.pressed.emit()
 	await _wait(6)
-	chk("a tap on an unlocked hero makes him the active hero", str(sm.data["roster"]["selectedHeroId"]) == ALD)
-	chk("the plate shows him and his worn weapon fills the slot", (tab.get("_stage") as HeroStage).find_child("HeroNameLbl", true, false).text == "ALDRIC VEYR" and ((tab.get("_stage") as HeroStage).gear["WEAPON"] as GearCell).instance_id == ids[8])
-	(avatars.get_node("Avatar_%s" % HELL) as Button).pressed.emit()
+	((_top("HeroPicker") as HeroPicker).find_child("Hero_%s" % hero_id, true, false) as Button).pressed.emit()
 	await _wait(6)
-	chk("and back", str(sm.data["roster"]["selectedHeroId"]) == HELL)
+
+
+func test_picker() -> void:
+	var stage: HeroStage = tab.get("_stage") as HeroStage
+	stage.change_btn.pressed.emit()
+	await _wait(6)
+	var dlg: HeroPicker = _top("HeroPicker") as HeroPicker
+	var rows: Array[Node] = dlg.find_children("Hero_*", "Control", true, false)
+	chk("CHANGE HERO opens the list: four heroes", rows.size() == 4)
+	for pair: Array in [[ALD, "B"], [HELL, "A"], ["hero_althea_cineris", "S"]]:
+		var row: Control = dlg.find_child("Hero_%s" % str(pair[0]), true, false) as Control
+		chk("%s shows his rank %s, on a badge and in the colour of his frame" % pair, ((row.find_child("RankBadge", true, false) as Node).get_child(0) as Label).text == str(pair[1])
+			and (pair[0] == "hero_althea_cineris" or ((row.find_child("Picture", true, false) as Panel).get_theme_stylebox("panel") as ChamferBox).rim == RankStyle.unit_color(str(pair[1]))))
+	dlg.close()
+	await _wait(3)
+	chk("closing it changes nothing", str(sm.data["roster"]["selectedHeroId"]) == HELL and _top("HeroPicker") == null)
+	RelicVault.grant("rl_broken_bell"); sm.data["progression"]["clearedStages"]["1:10"] = 1
+	RelicVault.equip("rl_broken_bell", 0)
+	var worn: Dictionary = im.call("get_equipped_map")
+	await _pick(ALD)
+	chk("the hero picked is the active hero and the list closes", str(sm.data["roster"]["selectedHeroId"]) == ALD and _top("HeroPicker") == null)
+	chk("the plate shows him and the gear and Relic stay on", stage.find_child("HeroNameLbl", true, false).text == "ALDRIC VEYR" and (stage.gear["WEAPON"] as GearCell).instance_id == ids[3] and im.call("get_equipped_map") == worn and RelicVault.equipped()[0] == "rl_broken_bell")
+	await _pick(HELL)
+	chk("and back", str(sm.data["roster"]["selectedHeroId"]) == HELL and im.call("get_equipped_map") == worn)
+	RelicVault.unequip(0); sm.data["progression"]["clearedStages"].erase("1:10")
 	var hell: Dictionary = dm.call("get_hero", HELL)
 	var cost: int = int(hell["unlockCost"])
 	chk("the samurai is an A hero bought with Gems, Aldric a free B hero", str(hell["unlockType"]) == "GEMS" and cost > 0 and str(hell["rank"]) == "A" and str(dm.call("get_hero", ALD)["unlockType"]) == "FREE" and str(dm.call("get_hero", ALD)["rank"]) == "B")
 	sm.data["roster"]["unlockedHeroes"] = [ALD]   # back to a new save: only Aldric is open
 	sm.data["roster"]["selectedHeroId"] = ALD
 	tab.refresh()
-	(avatars.get_node("Avatar_%s" % HELL) as Button).pressed.emit()
+	stage.change_btn.pressed.emit()
 	await _wait(6)
-	var unlock: SlateButton = tab.get("_unlock_btn") as SlateButton
-	chk("a locked hero is put on show, not made active", str(sm.data["roster"]["selectedHeroId"]) == ALD and (tab.get("_unlock_row") as Control).visible)
-	chk("UNLOCK reads the gem cost and is shut with too few gems; FREE TRIAL is offered", unlock.label.text == "UNLOCK (%d GEMS)" % cost and unlock.disabled and not (tab.get("_trial_btn") as SlateButton).disabled)
-	chk("SKILLS is dimmed for a locked hero", (tab.get("_stage") as HeroStage).skills_btn.disabled)
+	dlg = _top("HeroPicker") as HeroPicker
+	var row: Control = dlg.find_child("Hero_%s" % HELL, true, false) as Control
+	var unlock: SlateButton = row.find_child("UnlockBtn", true, false) as SlateButton
+	chk("a locked hero cannot be picked: his row is no button", not row is Button)
+	chk("his row has UNLOCK with the price, shut with too few Gems, and FREE TRIAL", unlock.disabled and row.find_children("*", "CostChip", true, false).size() == 1 and (row.find_children("*", "CostChip", true, false)[0] as CostChip).value_label.text == UiKit.fmt_int(cost) and not (row.find_child("TrialBtn", true, false) as SlateButton).disabled)
+	tab.call("_on_trial_ad_pressed", HELL)   # what TrialBtn does; the ad itself is the game's stub
+	await _wait(3)
+	tab.call("_on_ad_rewarded", "hero_trial")
+	await _wait(6)
+	chk("after the ad he is played on trial, still locked, and the list closes", str(sm.data["roster"]["selectedHeroId"]) == HELL and not HeroUnlock.is_open(hell) and HeroUnlock.on_trial(hell) and _top("HeroPicker") == null and stage.find_child("HeroNameLbl", true, false).text == "HELLFIRE SAMURAI")
+	chk("SKILLS is dimmed for a hero on trial", stage.skills_btn.disabled)
+	await _pick(ALD)
+	await _pick(HELL)
+	chk("while the trial runs he can be left and picked again", str(sm.data["roster"]["selectedHeroId"]) == HELL)
+	stage.change_btn.pressed.emit()
+	await _wait(6)
+	chk("the hero on trial can be bought from his row too", (_top("HeroPicker") as HeroPicker).find_child("Hero_%s" % HELL, true, false).find_child("UnlockBtn", true, false) != null)
+	(_top("HeroPicker") as HeroPicker).close()
+	await _pick(ALD)
+	sm.data["roster"]["heroTrial"] = {"heroId": "", "expiresAt": 0}
 	sm.data["currencies"]["gems"] = cost + 100
-	tab.refresh()
-	unlock.pressed.emit()
+	stage.change_btn.pressed.emit()
 	await _wait(6)
-	chk("UNLOCK spends the gems, unlocks and makes him active (the Shop's BUY is the same HeroUnlock purchase)", int(sm.call("get_currency", "gems")) == 100 and str(sm.data["roster"]["selectedHeroId"]) == HELL and not (tab.get("_unlock_row") as Control).visible and HeroUnlock.is_open(hell) and not HeroUnlock.for_sale(hell))
-	(avatars.get_node("Avatar_%s" % ALD) as Button).pressed.emit()
+	((_top("HeroPicker") as HeroPicker).find_child("Hero_%s" % HELL, true, false).find_child("UnlockBtn", true, false) as SlateButton).pressed.emit()
 	await _wait(6)
-	(avatars.get_node("Avatar_%s" % HELL) as Button).pressed.emit()
-	await _wait(6)
+	chk("UNLOCK spends the gems, unlocks and makes him active (the Shop's BUY is the same HeroUnlock purchase)", int(sm.call("get_currency", "gems")) == 100 and str(sm.data["roster"]["selectedHeroId"]) == HELL and _top("HeroPicker") == null and HeroUnlock.is_open(hell) and not HeroUnlock.for_sale(hell))
+	await _pick(ALD)
+	await _pick(HELL)
 
 
 func test_bag() -> void:
 	var bag: GearBag = tab.get("_bag") as GearBag
 	var cells: Array[Node] = bag.find_children("Item_*", "GearCell", true, false)
 	chk("the bag shows every item (9) as a cell", cells.size() == 9)
-	chk("the first cells are the ones the hero wears, marked E", (cells[0] as GearCell).instance_id in [ids[3], ids[4]] and (cells[0].get_child(3) as Control).visible)
-	chk("the other hero's weapon is marked with his initial", (bag.cell_for(ids[8]).get_child(3) as Control).visible and ((bag.cell_for(ids[8]).get_child(3) as Control).get_child(0) as Label).text == "A")
+	chk("the first cells are the worn ones, marked E", (cells[0] as GearCell).instance_id in [ids[3], ids[4]] and (cells[0].get_child(3) as Control).visible)
+	chk("an item not worn has no mark", not (bag.cell_for(ids[8]).get_child(3) as Control).visible)
 	bag.set_filter("WEAPON")
 	chk("the WEAPON filter keeps weapons only (5)", bag.find_children("Item_*", "GearCell", true, false).size() == 5 or bag.find_children("Item_*", "GearCell", true, false).filter(func(c: Node) -> bool: return not c.is_queued_for_deletion()).size() == 5)
 	bag.set_filter("ALL")
@@ -157,21 +184,21 @@ func test_item_dialog() -> void:
 	chk("a worn slot opens that item's dialog with UNEQUIP", dlg != null and dlg.instance_id == ids[3] and dlg.equip_btn.label.text == "UNEQUIP")
 	dlg.equip_btn.pressed.emit()
 	await _wait(8)
-	chk("UNEQUIP empties the slot", str((im.call("get_equipped_map", HELL) as Dictionary).get("WEAPON", "")).is_empty() and ((tab.get("_stage") as HeroStage).gear["WEAPON"] as GearCell).instance_id.is_empty())
+	chk("UNEQUIP empties the slot", str((im.call("get_equipped_map") as Dictionary).get("WEAPON", "")).is_empty() and ((tab.get("_stage") as HeroStage).gear["WEAPON"] as GearCell).instance_id.is_empty())
 	tab.call("_open_item", ids[1])
 	await _wait(8)
 	dlg = _top("ItemDialog") as ItemDialog
-	chk("a bag item the hero does not wear offers EQUIP", dlg != null and dlg.equip_btn.label.text == "EQUIP")
+	chk("a bag item not worn offers EQUIP", dlg != null and dlg.equip_btn.label.text == "EQUIP")
 	dlg.equip_btn.pressed.emit()
 	await _wait(8)
-	chk("EQUIP puts it in its slot", str((im.call("get_equipped_map", HELL) as Dictionary).get("WEAPON", "")) == ids[1])
+	chk("EQUIP puts it in its slot", str((im.call("get_equipped_map") as Dictionary).get("WEAPON", "")) == ids[1])
 	tab.call("_open_item", ids[8])
 	await _wait(8)
 	dlg = _top("ItemDialog") as ItemDialog
-	chk("an item the other hero wears says so, and the button takes it", dlg != null and dlg.equip_btn.label.text == "TAKE FROM ALDRIC VEYR")
+	chk("another weapon of the bag offers EQUIP too", dlg != null and dlg.equip_btn.label.text == "EQUIP")
 	dlg.equip_btn.pressed.emit()
 	await _wait(8)
-	chk("it moves to this hero and leaves the other", str((im.call("get_equipped_map", HELL) as Dictionary).get("WEAPON", "")) == ids[8] and str((im.call("get_equipped_map", ALD) as Dictionary).get("WEAPON", "")).is_empty())
+	chk("it takes the place of the worn one, which stays in the bag", str((im.call("get_equipped_map") as Dictionary)["WEAPON"]) == ids[8] and not (im.call("get_item_instance", ids[1]) as Dictionary).is_empty())
 	tab.call("_open_item", ids[3])
 	await _wait(8)
 	dlg = _top("ItemDialog") as ItemDialog
@@ -211,7 +238,7 @@ func test_upgrade() -> void:
 func test_merge() -> void:
 	var groups: Array[Dictionary] = GearInfo.merge_groups()
 	chk("one group can be merged: the three R weapons", groups.size() == 1 and str(groups[0]["key"]) == "WEAPON|R" and (groups[0]["items"] as Array).size() == 3)
-	im.call("equip_item", HELL, ids[1])   # the level 3 katana is worn: it is spent last
+	im.call("equip_item", ids[1])   # the level 3 katana is worn: it is spent last
 	groups = GearInfo.merge_groups()
 	chk("the copies are ordered not worn first, then the lowest level", str(((groups[0]["items"] as Array)[0] as Dictionary)["instanceId"]) == ids[0] and str(((groups[0]["items"] as Array)[2] as Dictionary)["instanceId"]) == ids[1])
 	tab.call("_open_merge")
@@ -231,7 +258,7 @@ func test_merge() -> void:
 			merged = it
 	chk("three R katanas became one SR katana at level 1", (im.call("get_inventory") as Array).size() == before - 2 and not merged.is_empty() and GearInfo.rank(merged) == "SR" and int(merged["level"]) == 1)
 	chk("no katana is left", im.call("get_inventory").filter(func(i: Dictionary) -> bool: return str(i["templateId"]) == "eq_katana_r").is_empty())
-	chk("the worn one came off", str((im.call("get_equipped_map", HELL) as Dictionary).get("WEAPON", "")).is_empty())
+	chk("the worn one came off", str((im.call("get_equipped_map") as Dictionary).get("WEAPON", "")).is_empty())
 	chk("nothing left to merge: the screen says so", screen.merge_btn == null and GearInfo.merge_groups().is_empty())
 	_close_all()
 	await _wait(3)

@@ -218,10 +218,10 @@ func test_heroes() -> void:
 	home.switch_tab("HERO")
 	await _wait(10)
 	var hero_tab: HeroGearTab = home.hero_tab_host.get_child(0) as HeroGearTab
-	hero_tab.call("_on_avatar", HELL)
+	hero_tab.call("_open_picker")
 	await _wait(6)
-	var unlock: SlateButton = hero_tab.get("_unlock_btn") as SlateButton
-	chk("the Hero tab offers UNLOCK for the same price", unlock.label.text == "UNLOCK (%d GEMS)" % cost and not unlock.disabled and HeroUnlock.can_buy(hell))
+	var unlock: SlateButton = home.popup_host.find_child("Hero_%s" % HELL, true, false).find_child("UnlockBtn", true, false) as SlateButton
+	chk("the Hero tab offers UNLOCK for the same price", (unlock.find_children("*", "CostChip", true, false)[0] as CostChip).value_label.text == UiKit.fmt_int(cost) and not unlock.disabled and HeroUnlock.can_buy(hell))
 	unlock.pressed.emit()
 	await _wait(6)
 	chk("... and UNLOCK does what BUY does (Gems spent, hero unlocked and active)", _cur("gems") == 100 and (sm.data["roster"]["unlockedHeroes"] as Array).has(HELL) and str(sm.data["roster"]["selectedHeroId"]) == HELL and HeroUnlock.is_open(hell))

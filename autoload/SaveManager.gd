@@ -55,18 +55,11 @@ func create_default_save(now_ts: int = -1) -> Dictionary:
 				"heroId": "",
 				"expiresAt": 0,
 			},
-			"equipped": {
-				"hero_aldric_veyr": {
-					"WEAPON": "",
-					"ARMOR": "",
-					"RING": "",
-					"TALISMAN": "",
-				},
-			},
+			"worn": {"WEAPON": "", "ARMOR": "", "RING": "", "TALISMAN": ""},   # one set of gear for every hero
 		},
 		"inventory": [],
 		"archive": {"met": [], "kills": {}, "wins": {}, "claimed": {}, "stats": {}},   # ArchiveBook: enemies met and beaten, fights won per hero, milestones paid, lifetime counts
-		"relics": {"owned": {}, "equipped": {}},   # RelicVault: {id: level} and {hero_id: [id per slot]}
+		"relics": {"owned": {}, "worn": []},   # RelicVault: {id: level} and the id per slot, one set for every hero
 		"abyss": {"bestFloor": 0, "claimed": [], "runs": 0},   # Endless Abyss (AbyssRun): highest floor cleared, first-clear rewards taken
 		"cursed": {"marks": {}, "last": []},   # Cursed Expedition (CursedRun): best Curse count per stage "ch:st", the last pick
 		"trial": {"week": -100000, "cleared": [], "claimed": [], "losses": 0, "ads": 0, "earned": {}, "best": 0},   # Trial Tower (TrialRun): this week's record

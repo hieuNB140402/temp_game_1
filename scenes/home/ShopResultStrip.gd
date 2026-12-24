@@ -65,7 +65,7 @@ func show_result(res: Dictionary, box_name: String = "", of_count: int = 1) -> v
 	from_lbl.visible = not box_name.is_empty()
 	_hint_icon.visible = false
 	_cell.visible = true
-	_cell.set_item(item, "", "")
+	_cell.set_item(item)
 	UiMotion.pulse(_cell, 0.12)
 
 

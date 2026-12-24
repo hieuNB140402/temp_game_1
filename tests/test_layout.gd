@@ -209,8 +209,8 @@ func _hero_states(tag: String, sc: Node, safe: Rect2) -> void:
 			["eq_spear_s", 9], ["eq_scroll_r", 1], ["eq_taiji_sr", 1], ["eq_pendant_s", 5], ["eq_katana_sss", 1], ["eq_soulstone_sss", 1]]:   # every rank, SSS (red) too
 		ids.append(str((im.call("add_equipment_instance", t[0], t[1], false) as Dictionary)["instanceId"]))
 	for k: int in [3, 4, 7, 9]:
-		im.call("equip_item", "hero_hellfire_samurai", ids[k])
-	im.call("equip_item", "hero_aldric_veyr", ids[10])
+		im.call("equip_item", ids[k])
+	im.call("equip_item", ids[10])
 	RelicVault.grant("rl_cursed_crown", false)
 	(sm.data["progression"] as Dictionary)["clearedStages"]["1:10"] = true   # the first Relic slot opens
 	sc.call("switch_tab", "HERO")
@@ -221,7 +221,7 @@ func _hero_states(tag: String, sc: Node, safe: Rect2) -> void:
 	_check(sc, safe, "%s hero/full bag" % tag)
 	var host: Node = sc.get("popup_host")
 	var opens: Dictionary = {"item dialog": func() -> void: tab.call("_open_item", ids[1]), "worn item dialog": func() -> void: tab.call("_open_item", ids[3]),
-			"stats dialog": func() -> void: tab.call("_on_stats_pressed"), "story dialog": func() -> void: tab.set("_viewed_hero_id", "hero_hellfire_samurai"); tab.call("_on_story_pressed"), "upgrade screen": func() -> void: tab.call("_open_upgrade", ids[3]),
+			"stats dialog": func() -> void: tab.call("_on_stats_pressed"), "story dialog": func() -> void: tab.set("_viewed_hero_id", "hero_hellfire_samurai"); tab.call("_on_story_pressed"), "upgrade screen": func() -> void: tab.call("_open_upgrade", ids[3]), "hero list": func() -> void: tab.call("_open_picker"),
 			"merge screen": func() -> void: tab.call("_open_merge"), "relic list": func() -> void: tab.call("open_relic_slot", 0)}
 	for k: String in opens:
 		(opens[k] as Callable).call()
@@ -235,14 +235,23 @@ func _hero_states(tag: String, sc: Node, safe: Rect2) -> void:
 		await _wait(3)
 	(sm.data["roster"] as Dictionary)["unlockedHeroes"] = ["hero_aldric_veyr"]
 	tab.refresh()
-	tab.call("_on_avatar", "hero_hellfire_samurai")   # a hero not yet unlocked (the samurai, A, bought with Gems): UNLOCK and FREE TRIAL under his plate
+	tab.call("_open_picker")   # three heroes locked: UNLOCK and FREE TRIAL in their rows
 	await _wait(12)
-	_check(sc, safe, "%s hero/locked hero" % tag)
+	_check(host.get_child(host.get_child_count() - 1), safe, "%s hero/list, locked heroes" % tag)
+	host.get_child(host.get_child_count() - 1).queue_free()
+	tab.call("_activate_trial_hero", "hero_hellfire_samurai")
+	await _wait(12)
+	_check(sc, safe, "%s hero/on trial" % tag)
+	tab.call("_open_picker")
+	await _wait(12)
+	_check(host.get_child(host.get_child_count() - 1), safe, "%s hero/list on trial" % tag)
+	host.get_child(host.get_child_count() - 1).queue_free()
+	(sm.data["roster"] as Dictionary)["heroTrial"] = {"heroId": "", "expiresAt": 0}
 	(sm.data["roster"] as Dictionary)["unlockedHeroes"] = ["hero_aldric_veyr", "hero_hellfire_samurai"]
-	tab.call("_on_avatar", "hero_hellfire_samurai")
+	tab.call("_on_hero_picked", "hero_hellfire_samurai")
 	await _wait(6)
 	sm.data["inventory"] = []
-	sm.data["roster"]["equipped"] = {}
+	sm.data["roster"]["worn"] = {}
 	sm.data.erase("relics")
 	(sm.data["progression"] as Dictionary)["clearedStages"].erase("1:10")
 	tab.refresh()

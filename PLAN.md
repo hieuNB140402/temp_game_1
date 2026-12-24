@@ -975,3 +975,9 @@
   - The sky: `art_src/ui_home/make_moon.py` paints a patch of `bg_home.png` again (`ui/home_moon.png`): a dead disc with an uneven ring behind the edges of the ruin, its light on the clouds and the stones. A small shader drifts thin mist over the disc.
   - The plinth: `make_dais.py` (`ui/home_dais.png`, `HomeDais`): slate flagstones over a blind arcade, runes that smoulder in a groove, seven clusters of candles for the ten fires. The HERO screen and the ARCHIVE stand on it too. `HomeScenery` draws no shapes any more except the embers.
   - DoD: home, hero, archive, relics, roles, scroll, layout in both languages, bot, on the merged tree; seen at 1920 and 2400 high. Not seen on a phone.
+
+- [x] **Task 20.74: one CHANGE HERO button, and gear that belongs to no hero** DONE 2026-12-24
+  - Owner: "Màn Hero, bỏ lựa chọn hero, thay bằng 1 nút nổi bật [...] đồ không phải trang bị riêng cho nhân vật nào hết". The row of heroes gave way to a CHANGE HERO button over the hero; it opens the list (`HeroPicker`). A locked hero cannot be picked: UNLOCK and FREE TRIAL (AD) are in his row, and a hero on trial can be bought there too.
+  - One worn set of gear and Relics for all heroes: `roster.worn` (slot -> instance id) and `relics.worn` replace the maps per hero; `InventoryManager.equip_item(id)`, `get_equipped_map()`, `RelicVault.equipped()` and the rest take no hero any more. Skills, levels and points stay each hero's own.
+  - Old saves (`SaveMigration._share_worn`): the selected hero's set stays; a slot he left free takes the best piece another hero wore.
+  - DoD: 60 runs of all suites (without `test_stand_home` and `test_fight_space`), layout 648 states in both languages, bot. Not run on a phone.

@@ -117,8 +117,9 @@ Faces: normal keeps the approved looks (primary = PLAY, reward = the gold frame,
 | AFK chest | CLAIM (primary, owner 2026-12-21) | bonus AD reward; CLOSE secondary |
 | "+" ad dialog | none (WATCH AD reward) | CLOSE secondary |
 | Shop | per chest: key OPEN (S chest: special); BUY, key buys | paying with the currency (the chest's fallback) secondary; FREE ad, WATCH AD, weekly tiers reward |
-| Hero tab | UNLOCK, MERGE | UPGRADE and FREE TRIAL (AD) reward; STATS, SKILLS, relic slots secondary; the avatar and filter chip on show selected |
-| Item dialog | EQUIP, TAKE FROM | UPGRADE reward; UNEQUIP and CLOSE secondary |
+| Hero tab | CHANGE HERO, MERGE | UPGRADE reward; STATS, SKILLS, relic slots secondary; the filter chip on show selected |
+| Choose a hero | - | FREE TRIAL (AD) reward; UNLOCK and CLOSE secondary; the active hero's row selected |
+| Item dialog | EQUIP | UPGRADE reward; UNEQUIP and CLOSE secondary |
 | Upgrade screen | none (UPGRADE and the relief ad are reward) | corner X danger |
 | Merge screen | MERGE | corner X danger; the picked row selected |
 | Stats dialog | none | CLOSE secondary |

@@ -181,13 +181,13 @@ func _fight(stage: Dictionary, node: Dictionary, sigma: float) -> Dictionary:
 
 func _set_gear(level: int) -> void:
 	sm.data["inventory"] = []
-	sm.data["roster"]["equipped"] = {}
+	sm.data["roster"]["worn"] = {}
 	var pts: Dictionary = {}   # env POINTS=attack:10,maxHp:5: the hero's level points (HeroLevels)
 	for part: String in OS.get_environment("POINTS").split(",", false): pts[part.get_slice(":", 0)] = int(part.get_slice(":", 1))
 	sm.data["roster"]["levels"] = {hero_id: {"xp": HeroLevels.xp_at(30), "spent": pts, "resets": 0, "gifts": []}} if not pts.is_empty() else {}
 	if level > 0:
 		for tid: String in GEAR_ITEMS:
-			im.call("equip_item", hero_id, str((im.call("add_equipment_instance", tid, level, false) as Dictionary)["instanceId"]))
+			im.call("equip_item", str((im.call("add_equipment_instance", tid, level, false) as Dictionary)["instanceId"]))
 
 
 ## The hero's stats now (gear worn), as the fight will see them.

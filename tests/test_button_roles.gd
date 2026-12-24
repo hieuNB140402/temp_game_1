@@ -202,21 +202,22 @@ func t_hero() -> void:
 	a.screen("Hero tab", tab, false)
 	a.expect("Hero tab", tab, "UPGRADE", "reward")
 	a.expect("Hero tab", tab, "MERGE", "primary")
+	a.expect("Hero tab", tab, "CHANGE HERO", "primary")
 	a.chk("Hero tab: the chip picked is the selected face, a bag cell is a card", tab.find_child("Chip_ALL", true, false).get_theme_stylebox("normal") == ButtonKit.box("secondary", "selected"))
-	tab.call("_on_avatar", "hero_hellfire_samurai")
+	tab.call("_open_picker")
 	await a.wait(14)
-	a.screen("Hero tab, the locked Samurai on show (UNLOCK locked for lack of Gems)", tab, false)
-	a.expect("Hero tab", tab, "UNLOCK", "primary")
-	a.expect("Hero tab", tab, "FREE TRIAL", "reward")
-	a.chk("Hero tab: the avatar of the hero on show is the selected face even when locked", tab.find_child("Avatar_hero_hellfire_samurai", true, false).get_theme_stylebox("normal") == ButtonKit.box("secondary", "selected"))
-	a.sm.data["currencies"]["gems"] = 3000
-	a.bus.emit_signal("currencies_updated", a.sm.call("get_currencies"))
-	tab.refresh()
-	await a.wait(8)
+	var pick: HeroPicker = home.popup_host.find_children("*", "HeroPicker", true, false)[0] as HeroPicker
+	a.screen("CHOOSE A HERO", pick, true)
+	a.expect("CHOOSE A HERO", pick, "UNLOCK", "secondary")
+	a.expect("CHOOSE A HERO", pick, "FREE TRIAL", "reward")
+	a.chk("CHOOSE A HERO: the active hero's row is the selected face", (pick.find_child("Hero_hero_aldric_veyr", true, false) as Button).get_theme_stylebox("normal") == ButtonKit.box("secondary", "selected"))
+	pick.close()
+	await a.wait(3)
 	a.mon.set("simulate_offline", true)
-	tab.refresh()
-	await a.wait(8)
-	a.screen("Hero tab, offline (the trial ad locked)", tab, false)
+	a.sm.data["currencies"]["gems"] = 3000
+	tab.call("_open_picker")
+	await a.wait(14)
+	a.screen("CHOOSE A HERO, Gems for one, offline (the trial ad locked)", home.popup_host.find_children("*", "HeroPicker", true, false)[0], true)
 	await a.clean()
 
 
@@ -225,18 +226,17 @@ func _dialog(tab: HeroGearTab, cls: String) -> Node:
 
 
 func t_items() -> void:
-	a.rich_save({"samurai_wears": true})
+	a.rich_save()
 	var home: MainHome = await a.make_home("HERO")
 	var tab: HeroGearTab = home.hero_tab_host.get_child(0) as HeroGearTab
-	for case: Array in [["haori_a", "EQUIP", "primary"], ["cleaver", "UNEQUIP", "secondary"], ["loop", "TAKE FROM", "primary"]]:
+	for case: Array in [["haori_a", "EQUIP", "primary"], ["cleaver", "UNEQUIP", "secondary"]]:
 		tab.call("_open_item", a.ids[str(case[0])])
 		await a.wait(22)
 		var d: Node = _dialog(tab, "ItemDialog")
 		a.screen("Item dialog (%s)" % str(case[1]), d)
 		a.expect("Item dialog", d, "UPGRADE", "reward")
 		a.expect("Item dialog", d, "CLOSE", "secondary")
-		if str(case[1]) == "TAKE FROM": a.expect("Item dialog", d, "TAKE FROM", str(case[2]))
-		else: a.expect_exact("Item dialog", d, str(case[1]), str(case[2]))
+		a.expect_exact("Item dialog", d, str(case[1]), str(case[2]))
 		d.call("close")
 		await a.wait(6)
 	tab.call("_open_upgrade", a.ids["katana_c"])

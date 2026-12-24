@@ -41,16 +41,17 @@ func add_equipment_instance(template_id: String, level: int = 1, auto_save: bool
 	return item
 
 
-func get_equipped_map(hero_id: String) -> Dictionary:
-	var hero_map: Dictionary = SaveManager.data.get("roster", {}).get("equipped", {}).get(hero_id, {})
+## What is worn, slot -> instance id ("" for a free slot). There is one set: it belongs to no hero, whoever goes to fight wears it.
+func get_equipped_map() -> Dictionary:
+	var worn: Dictionary = SaveManager.data.get("roster", {}).get("worn", {})
 	var out: Dictionary = {}
 	for slot: String in VALID_SLOTS:
-		out[slot] = str(hero_map.get(slot, ""))
+		out[slot] = str(worn.get(slot, ""))
 	return out
 
 
-func get_equipped_items(hero_id: String) -> Array[Dictionary]:
-	var map: Dictionary = get_equipped_map(hero_id)
+func get_equipped_items() -> Array[Dictionary]:
+	var map: Dictionary = get_equipped_map()
 	var items: Array[Dictionary] = []
 	for slot: String in VALID_SLOTS:
 		var iid: String = str(map.get(slot, ""))
@@ -61,7 +62,7 @@ func get_equipped_items(hero_id: String) -> Array[Dictionary]:
 	return items
 
 
-func equip_item(hero_id: String, instance_id: String) -> bool:
+func equip_item(instance_id: String) -> bool:
 	var item: Dictionary = get_item_instance(instance_id)
 	if item.is_empty():
 		return false
@@ -70,32 +71,25 @@ func equip_item(hero_id: String, instance_id: String) -> bool:
 	if not VALID_SLOTS.has(slot):
 		return false
 
-	_unequip_instance_everywhere(instance_id)
-	var roster: Dictionary = SaveManager.data.get("roster", {})
-	var equipped_all: Dictionary = roster.get("equipped", {})
-	var hero_map: Dictionary = equipped_all.get(hero_id, {})
-	hero_map[slot] = instance_id
-	equipped_all[hero_id] = hero_map
-	roster["equipped"] = equipped_all
-	SaveManager.data["roster"] = roster
+	_set_worn(slot, instance_id)
 	SaveManager.save_game()
 	return true
 
 
-func unequip_slot(hero_id: String, slot: String) -> bool:
-	if not VALID_SLOTS.has(slot):
+func unequip_slot(slot: String) -> bool:
+	if str(get_equipped_map().get(slot, "")).is_empty():
 		return false
-	var roster: Dictionary = SaveManager.data.get("roster", {})
-	var equipped_all: Dictionary = roster.get("equipped", {})
-	var hero_map: Dictionary = equipped_all.get(hero_id, {})
-	if str(hero_map.get(slot, "")).is_empty():
-		return false
-	hero_map[slot] = ""
-	equipped_all[hero_id] = hero_map
-	roster["equipped"] = equipped_all
-	SaveManager.data["roster"] = roster
+	_set_worn(slot, "")
 	SaveManager.save_game()
 	return true
+
+
+func _set_worn(slot: String, instance_id: String) -> void:
+	var roster: Dictionary = SaveManager.data.get("roster", {})
+	var worn: Dictionary = get_equipped_map()
+	worn[slot] = instance_id
+	roster["worn"] = worn
+	SaveManager.data["roster"] = roster
 
 
 ## The level cap of an item (data/economy.json upgrade.maxLevel, or maxLevelByRank for its rank); with no item, the general cap.
@@ -181,7 +175,7 @@ func merge_items(instance_ids: Array[String], keep_id: String = "") -> Dictionar
 	var kept: String = keep_id if instance_ids.has(keep_id) else instance_ids[0]
 	var target: String = merge_target(str(get_item_instance(kept)["templateId"]))
 	for iid: String in instance_ids:
-		_unequip_instance_everywhere(iid)
+		_take_off(iid)
 	var filtered: Array = []
 	for entry: Variant in SaveManager.data.get("inventory", []):
 		if typeof(entry) == TYPE_DICTIONARY and not instance_ids.has(str((entry as Dictionary).get("instanceId", ""))):
@@ -274,17 +268,11 @@ func _pick_template_for_rank(rank: String) -> String:
 	return "" if matching.is_empty() else matching[randi() % matching.size()]
 
 
-func _unequip_instance_everywhere(instance_id: String) -> void:
-	var roster: Dictionary = SaveManager.data.get("roster", {})
-	var equipped_all: Dictionary = roster.get("equipped", {})
-	for hero_key: Variant in equipped_all.keys():
-		var hero_map: Dictionary = equipped_all[hero_key]
-		for slot: String in VALID_SLOTS:
-			if str(hero_map.get(slot, "")) == instance_id:
-				hero_map[slot] = ""
-		equipped_all[hero_key] = hero_map
-	roster["equipped"] = equipped_all
-	SaveManager.data["roster"] = roster
+func _take_off(instance_id: String) -> void:
+	var worn: Dictionary = get_equipped_map()
+	for slot: String in VALID_SLOTS:
+		if worn[slot] == instance_id:
+			_set_worn(slot, "")
 
 
 func _find_item_index(inv: Array, instance_id: String) -> int:
