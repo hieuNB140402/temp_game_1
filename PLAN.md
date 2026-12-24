@@ -790,4 +790,4 @@
   - New pictures for the basic, the counter, the 12 skills, the standing Moonmark and Mirror, the mirror's answer and the ultimate. Motion, damage, hit times, hit-stops and sounds unchanged; shakes and flashes are stronger.
   - The ultimate has no last cut any more (the owner took it out): the eclipse falls in on itself round the enemy and bursts.
   - Source: `art_src/hero_althea/fx/moonlit.py` (sheets `luna_*`), then `few.py` and `pack.py`; layers in `data/karma_fx.json`. All sheets open in memory: 138 MB drawn, 33 MB packed.
-  - DoD: all suites, the data checks and two bot runs clean in a fresh copy; `test_althea` asks for packed sheets under 40 MB. Not seen on a phone. The old sheets she no longer uses are still in `assets/sprites/vfx/hero_althea/`.
+  - DoD: all suites, the data checks and two bot runs clean in a fresh copy; `test_althea` asks for packed sheets under 40 MB. Not seen on a phone. The 73 old sheet folders she no longer uses were deleted the same day (the owner's word; they are in git before that).
