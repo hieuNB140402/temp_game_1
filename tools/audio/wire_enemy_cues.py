@@ -121,7 +121,7 @@ def cmd_sheet(args, root: Path) -> None:
     manifest, _ = load(args)
     name = manifest["enemy"].removeprefix("enemy_")
     lines = [f"# Âm thanh {name.capitalize()}: danh sách cần làm", "",
-             f"Mỗi dòng là một file. Đặt tên file đúng **id** (đuôi tuỳ ý: wav, m4a, mp3, ogg, flac), bỏ vào một thư mục, rồi chạy `tools/audio/wire_enemy_cues.py wire <thư mục>`. Hiện mỗi id đã có âm tạm tổng hợp bằng code; file thật cùng id sẽ thay nó.", "",
+             f"Mỗi dòng là một file. Đặt tên file đúng **id** (đuôi tuỳ ý: wav, m4a, mp3, ogg, flac), bỏ vào một thư mục, rồi chạy `tools/audio/wire_enemy_cues.py wire <thư mục>`. Mỗi id đã có tiếng trong game (Task 20.47); file cùng id sẽ thay nó.", "",
              "- **★** = quan trọng nhất (làm trước). Còn lại là tuỳ chọn.",
              "- **Lúc phát**: tên clip của Malvok và số ms tính từ lúc clip bắt đầu (game tự nhanh lên khi Malvok vào Cuồng Nộ), hoặc sự kiện trong trận.",
              "- Âm cảnh báo đòn, đỡ, né, trúng đòn chung của game vẫn phát như cũ.", "",

@@ -813,6 +813,7 @@
 - [x] **Task 20.45: the Treasure Hunt's map redrawn as a plan of the crypt** DONE 2026-12-24
   - Owner request: "Làm bản đồ", the last of the modes' old looks. He chose the crypt seen from above, the active hero's portrait, and new signs for battle, traps and the entrance.
   - Stone rooms joined by causeways over ash, water or lava (one ground a vault), torches on the way walked and at the rooms he can pick; the brown leather, the dotted trails and the Samurai's helm are gone. How maps are made and what they pay is unchanged.
+  - The same day the owner asked for the drowned floor to stand still: its ripples, 4 pictures a second, looked like lag (the Pixel 3 held 30 fps before and after). What glows is now worked out once a layout, not every frame.
   - `TreasureMapArt` (pieces on one 520 x 446 sheet), `art_src/traps/crypt.py`. Spec 09 section 6.
   - DoD: approved on `build/demo/treasure_map/`; `test_treasure` checks the pieces and the portrait. Not seen on a phone.
 
@@ -822,3 +823,11 @@
   - On the four screens BACK stands at the left end of the top bar (the settings gear shows on Home only); Back on the phone does the same, and leaves the game only from Home.
   - Icons (`make_icons.py`): the four screens are `forged` (iron and embers, palette C of three), DAILY, QUESTS, SKILLS and the chest `graded` (less neon); Gold, Gems and the "+" keep their colours.
   - DoD: all suites (`test_stand_home` not run, nothing of the enemies changed), layout 612 states in both languages, the data checks and a bot run clean on the final code; `test_home` checks the row, the common edges, BACK and the Back key. Not seen on a phone.
+
+- [x] **Task 20.47: the eight enemies' sounds redone** DONE 2026-12-24
+  - Owner request: "Làm lại âm thanh, hiệu ứng âm thanh cho từng quái vật." He chose Freesound CC0 recordings mixed into own sounds, a voice for each enemy, deep, forceful and dry blows, one enemy a review (`build/demo/enemy_sound/`).
+  - 206 cues replace the 174 code-synth placeholders: the Gargoyle's granite growl, the Spearman's snarl, the Kobold's spite and living fire, the Skullbeak's carrion rasp and thrown plumes, the Warlock's whispers and his demons, Malvok's beast (an octave below, torn, a demon under it), Vaelor's dragon and lava greatsword, Veyrath's crowd of lost souls.
+  - The cut he approved on the Gargoyle (four rounds) is the recipe for every blade: a hard edge in front, the weight behind, a ghostly wind round it. Each blow was checked on the frame it touches.
+  - New: a sound when an enemy is staggered and when it gets up (on the clips; the shared Break sound stays). No balance number, clip or hit time changed.
+  - `rubble()` moved from `synth_malvok.py` to `synth_cues.py` (Valeria's sounds borrowed it; her 23 files come out the same, byte for byte). Spec 04, "The enemies' sounds".
+  - DoD: all suites, the data checks and two bot runs in a fresh copy; `test_enemy_audio`, `test_wire_cues` and `test_warlock` ask for the new times. Not heard on a phone.

@@ -1,5 +1,5 @@
 extends SceneTree
-## An enemy's own sounds (data/audio.json "enemies", SfxBank.enemy_layers, EnemySfx): lookup, Malvok's placeholder cues loaded, a rig clip's
+## An enemy's own sounds (data/audio.json "enemies", SfxBank.enemy_layers, EnemySfx): lookup, Malvok's cues loaded, a rig clip's
 ## timeline (clip time, speed, pause), the repeat guard, the death clip and a new fight dropping waiting layers, passives and the stagger.
 ##   godot --headless --path . -s tests/test_enemy_audio.gd
 const MV: String = "enemy_malvok"
@@ -56,12 +56,12 @@ func _initialize() -> void:
 	chk("no fallback to the hero defaults", SfxBank.enemy_layers(map, MV, "events", "impact").is_empty())
 	var cleave: Array = SfxBank.enemy_layers(map, MV, "clips", "atk_cleave")
 	var times: Array = cleave.map(func(l: Variant) -> int: return int((l as Dictionary)["delayMs"]))
-	chk("Malvok's Cleave: heft, wind, slam, wrench on its clip time (%s)" % str(times), times == [120, 1500, 1850, 2240])
+	chk("Malvok's Cleave: heft, wind, slam, wrench on its clip time (%s)" % str(times), times == [60, 1330, 1650, 2240])
 	var keys: Array = []
 	for k: String in (map.get("sounds", {}) as Dictionary):
 		if k.begins_with("malvok_"): keys.append(k)
 	var loaded: int = keys.filter(func(k: Variant) -> bool: return _stream(str(k)) != null).size()
-	chk("Malvok's 29 placeholder cues are declared and loaded (%d / %d)" % [loaded, keys.size()], keys.size() == 29 and loaded == 29)
+	chk("Malvok's 30 cues are declared and loaded (%d / %d)" % [loaded, keys.size()], keys.size() == 30 and loaded == 30)
 	# --- a clip's timeline
 	_clip("hurt")
 	chk("hurt grunts at once", _playing("malvok_hurt_grunt"))
@@ -76,20 +76,21 @@ func _initialize() -> void:
 	await _wait(0.8)
 	chk("... the snarl at 700 ms", _playing("malvok_claw_snarl"))
 	await _wait(0.44)
-	chk("... the rake at 1140 ms", _playing("malvok_claw_rake"))
+	chk("... the rake at 1060 ms", _playing("malvok_claw_rake"))
 	await _wait(0.4)
 	_clip("atk_ripper_1", 2.0)
 	await _wait(0.8)
-	chk("a faster clip brings its sounds forward (rake at 1400 / 2 ms)", _playing("malvok_claw_rake"))
+	chk("a faster clip brings its sounds forward (rake at 1320 / 2 ms)", _playing("malvok_claw_rake"))
 	await _wait(0.3)
 	# --- dropped layers
 	_clip("atk_cleave")
 	_stop(); bus.emit_signal("enemy_clip_started", MV, "defeated", 1.0)
+	await _wait(0.05)
 	chk("the death groan at once", _playing("malvok_death_groan"))
 	await _wait(0.2)
-	chk("... and the Cleave cut short drops its heft (120 ms)", not _playing("malvok_cleave_heft"))
+	chk("... and the Cleave cut short drops its heft (60 ms)", not _playing("malvok_cleave_heft"))
 	await _wait(0.6)
-	chk("... the knee lands at 620 ms", _playing("malvok_death_knee"))
+	chk("... the knee lands at 640 ms", _playing("malvok_death_knee"))
 	_clip("atk_claw")
 	bus.emit_signal("battle_state_changed", BattleFSM.State.BATTLE_INIT)
 	await _wait(1.3)

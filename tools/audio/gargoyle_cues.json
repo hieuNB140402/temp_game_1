@@ -1,96 +1,187 @@
 {
- "_doc": "Sound cues of the Gargoyle (Crypt Sentinel): one file per id (id.wav / .m4a / .mp3 ...). tools/audio/wire_enemy_cues.py wire <folder> --manifest tools/audio/gargoyle_cues.json converts what is there and wires data/audio.json \"enemies\" (tools/audio/synth_gargoyle.py makes placeholder wavs for every cue). clips: rig clip -> ms from the clip's start (the blow is the clip's `hit`). event: a battle event of the enemy. priority 1 = core, 2 = optional.",
+ "_doc": "Sound cues of the Gargoyle (Crypt Sentinel): one file per id (id.wav / .m4a / .mp3 ...). tools/audio/wire_enemy_cues.py wire <folder> --manifest tools/audio/gargoyle_cues.json converts what is there and wires data/audio.json \"enemies\" (tools/audio/synth_gargoyle.py mixes them from recordings). clips: rig clip -> ms from the clip's start (the blow is the clip's `hit`). event: a battle event of the enemy. priority 1 = core, 2 = optional.",
  "enemy": "enemy_gargoyle",
  "cues": [
+  {
+   "id": "garg_wake",
+   "clips": {
+    "atk_gthrust_1": [
+     60
+    ],
+    "atk_gcombo_1": [
+     60
+    ]
+   },
+   "priority": 2,
+   "moment": "Mở chiêu: gầm khẽ trong ngực rồi lao tới",
+   "length": "0.8 s",
+   "feel": "đá nghiến trầm, khẽ",
+   "volumeDb": -7,
+   "pitchVariance": 0.05
+  },
   {
    "id": "garg_draw",
    "clips": {
     "atk_gthrust_1": [
-     760
+     700
     ],
     "atk_gcombo_1": [
-     720
+     660
     ],
     "atk_gcombo_2": [
-     220
+     200
     ]
    },
    "priority": 2,
-   "moment": "Đâm, combo: ghìm lại, kéo dao về sau; giơ dao cao trước cú bổ",
-   "length": "0.5 s",
-   "feel": "đá cọ đá, cánh sột soạt, gầm gừ khẽ",
-   "volumeDb": -9.0,
+   "moment": "Ghìm lại, kéo dao về sau",
+   "length": "0.35 s",
+   "feel": "đá cọ đá, gằn qua kẽ răng",
+   "volumeDb": -7,
    "pitchVariance": 0.05
   },
   {
    "id": "garg_stab",
    "clips": {
     "atk_gthrust_1": [
-     1000
+     880
     ]
    },
    "priority": 1,
-   "moment": "Nhát đâm, rít ngắn trúng ngay lúc chạm",
-   "length": "0.3 s",
-   "feel": "vút nhanh, thép rít, cộc",
-   "volumeDb": -6.0,
+   "moment": "Nhát đâm, chạm ở 200 ms",
+   "length": "0.7 s",
+   "feel": "gió ngắn, thép cùn, cộc",
+   "volumeDb": -1,
    "pitchVariance": 0.05
   },
   {
-   "id": "garg_slash",
+   "id": "garg_rip",
    "clips": {
     "atk_gcombo_1": [
-     930
-    ],
-    "atk_gcombo_2": [
-     630
+     830
     ]
    },
    "priority": 1,
-   "moment": "Combo: xé dao từ hông lên, rồi bổ xuống sàn",
-   "length": "0.35 s",
-   "feel": "vút chéo rộng, thép rít",
-   "volumeDb": -6.0,
+   "moment": "Combo 1: xé dao từ hông lên",
+   "length": "0.8 s",
+   "feel": "gió trầm, thép xé",
+   "volumeDb": -1,
    "pitchVariance": 0.05
   },
   {
-   "id": "garg_growl",
-   "event": "staggered",
-   "priority": 2,
-   "moment": "Bị choáng",
-   "length": "0.6 s",
-   "feel": "gầm khàn như đá nghiến",
-   "volumeDb": -8.0,
-   "pitchVariance": 0.05
-  },
-  {
-   "id": "garg_shriek",
+   "id": "garg_chop",
    "clips": {
-    "defeated": [
+    "atk_gcombo_2": [
+     520
+    ]
+   },
+   "priority": 1,
+   "moment": "Combo 2: bổ xuống sàn",
+   "length": "0.95 s",
+   "feel": "nặng, đá vỡ, khô",
+   "volumeDb": 0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "garg_hurt",
+   "clips": {
+    "hurt": [
+     0
+    ],
+    "hurt_stunned": [
+     0
+    ]
+   },
+   "priority": 2,
+   "moment": "Trúng đòn",
+   "length": "0.38 s",
+   "feel": "mảnh đá văng, hự ngắn",
+   "volumeDb": -8,
+   "pitchVariance": 0.09
+  },
+  {
+   "id": "garg_groan",
+   "clips": {
+    "stagger": [
      40
     ]
    },
    "priority": 2,
-   "moment": "Chết: thét khàn",
+   "moment": "Choáng: loạng choạng, khuỵu gối (0,62 s)",
+   "length": "1.05 s",
+   "feel": "rên trầm xuống, gối và dao nện sàn",
+   "volumeDb": -5,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "garg_rise",
+   "clips": {
+    "recover": [
+     60
+    ]
+   },
+   "priority": 2,
+   "moment": "Hết choáng: đứng dậy, bung cánh",
+   "length": "0.9 s",
+   "feel": "gầm dâng lên, giận",
+   "volumeDb": -6,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "garg_death",
+   "clips": {
+    "defeated": [
+     30
+    ]
+   },
+   "priority": 1,
+   "moment": "Chết: tiếng gầm cuối",
+   "length": "1.2 s",
+   "feel": "gầm vỡ, chìm dần",
+   "volumeDb": -4,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "garg_drop",
+   "clips": {
+    "defeated": [
+     480
+    ]
+   },
+   "priority": 2,
+   "moment": "Dao rơi",
+   "length": "0.3 s",
+   "feel": "thép cùn, một lần",
+   "volumeDb": -12,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "garg_fall",
+   "clips": {
+    "defeated": [
+     660,
+     1070
+    ]
+   },
+   "priority": 1,
+   "moment": "Hai gối, rồi ngực đập xuống sàn",
    "length": "0.6 s",
-   "feel": "rít khàn, gãy",
-   "volumeDb": -7.0,
-   "pitchVariance": 0.04
+   "feel": "tượng đá đổ, khô",
+   "volumeDb": -5,
+   "pitchVariance": 0.05
   },
   {
    "id": "garg_crumble",
    "clips": {
     "defeated": [
-     1080,
-     1600
+     1580
     ]
    },
    "priority": 1,
-   "moment": "Ngã xuống đá rồi vỡ vụn thành bụi",
-   "length": "0.8 s",
-   "feel": "đá đổ, sỏi lăn, bụi",
-   "volumeDb": -6.0,
-   "pitchVariance": 0.04
+   "moment": "Vỡ thành đá vụn",
+   "length": "1.1 s",
+   "feel": "đá nứt, đổ, sỏi, bụi",
+   "volumeDb": -3,
+   "pitchVariance": 0.05
   }
  ]
 }

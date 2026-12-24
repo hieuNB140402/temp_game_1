@@ -149,7 +149,7 @@ Thứ tự đề xuất cho kế hoạch mở rộng (`De_xuat_mo_rong_gameplay_
 
 **Đang làm: Giai đoạn 4, kẻ địch (Task 16.2).** Mỗi kẻ địch có khung xương riêng, dựng từ asset chủ dự án gửi (ảnh đủ dáng, sheet bộ phận, mô tả). Kẻ địch cũ giữ nguyên đến khi có asset.
 - **Malvok, Vệ Binh Xương Rỉ (Elite):** đã vào game: rig riêng, dáng đứng đúng ảnh gốc, đủ 7 chiêu (Trọng Trảm, Cào Nhanh, Liên Kích, Lao Đâm và đòn nhử, Húc Sừng & Dậm, Quất Đuôi đáp trả U Minh Bộ, Tiếng Hú mở Cuồng Nộ), AI theo giai đoạn, 2 nội tại (Lưỡi Răng Cưa Gỉ Sét: tầng Xuất huyết, nổ thành Rỉ Sét giảm hồi máu; Vỏ Gai Hầm Mộ: sau đòn nặng, đòn nhảy chém -30%), bị đánh, chết. Thay Iron Flagellant ở mọi node Elite.
-- **Âm thanh Malvok:** đã có âm tạm bằng code (29 âm: các chiêu, bị đánh, chết, choáng, 2 nội tại). Bảng từng âm ở `docs/audio_cues_malvok.md`; khi có file thật, chạy `python3 tools/audio/wire_enemy_cues.py wire <thư mục>` để thay. Kênh âm thanh chính có bộ giới hạn (limiter, trần -1 dB, chỉnh ở `data/audio.json` `master`), nên nhiều âm trùng nhau không còn bị rè.
+- **Âm thanh 8 quái (Task 20.47, 2026-12-24):** xong, thay hết tiếng tạm: mỗi con một giọng và chất đòn riêng, trộn từ bản thu CC0. Còn mở: nghe thử trên máy thật (loa điện thoại, và lúc nhiều tiếng chồng nhau). Kênh âm thanh chính có bộ giới hạn (trần -1 dB, `data/audio.json` `master`).
 - **6 kẻ địch còn lại** (kể cả 2 boss): chờ asset. Cân bằng chung (bot hiện thắng 100% mọi màn) làm khi đủ move set.
 
 **Tiếp theo: endgame đợt 1 (Task 17, chủ dự án chốt 2026-12-18).** Thứ tự: Relic + Endless Abyss, rồi Trial Tower. (Sau đó chủ dự án chốt làm cả 7 chế độ, Boss Rush dùng 2 boss hiện có và Malvok bản boss.)

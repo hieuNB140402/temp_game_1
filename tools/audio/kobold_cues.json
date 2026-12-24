@@ -1,22 +1,39 @@
 {
- "_doc": "Sound cues of the Kobold Mage: one file per id (id.wav / .m4a / .mp3 ...). tools/audio/wire_enemy_cues.py wire <folder> --manifest tools/audio/kobold_cues.json converts what is there and wires data/audio.json \"enemies\" (tools/audio/synth_kobold.py makes placeholder wavs for every cue). clips: rig clip -> ms from the clip's start (the blow is the clip's `hit`). event: a battle event of the enemy. priority 1 = core, 2 = optional.",
+ "_doc": "Sound cues of the Kobold Mage: one file per id (id.wav / .m4a / .mp3 ...). tools/audio/wire_enemy_cues.py wire <folder> --manifest tools/audio/kobold_cues.json converts what is there and wires data/audio.json \"enemies\" (tools/audio/synth_kobold.py mixes them from recordings). clips: rig clip -> ms from the clip's start (the blow is the clip's `hit`). event: a battle event of the enemy. priority 1 = core, 2 = optional.",
  "enemy": "enemy_kobold_mage",
  "cues": [
+  {
+   "id": "kob_chant",
+   "clips": {
+    "atk_kfire_1": [
+     40
+    ],
+    "atk_kvolley_1": [
+     40
+    ]
+   },
+   "priority": 2,
+   "moment": "Lẩm bẩm với cây gậy",
+   "length": "0.55 s",
+   "feel": "khàn, thì thầm",
+   "volumeDb": -8,
+   "pitchVariance": 0.05
+  },
   {
    "id": "kob_charge",
    "clips": {
     "atk_kfire_1": [
-     120
+     100
     ],
     "atk_kvolley_1": [
-     120
+     60
     ]
    },
    "priority": 2,
-   "moment": "Tụ lửa ở đầu gậy",
+   "moment": "Lửa bị hút vào đầu gậy",
    "length": "0.5 s",
-   "feel": "lửa bùng, tí tách, hơi rít",
-   "volumeDb": -9.0,
+   "feel": "lửa chạy ngược, tối dần",
+   "volumeDb": -7,
    "pitchVariance": 0.05
   },
   {
@@ -31,106 +48,162 @@
     ],
     "atk_kvolley_2": [
      90
-    ],
-    "atk_kvolley_3": [
-     150
     ]
    },
    "priority": 1,
    "moment": "Phóng cầu lửa",
-   "length": "0.35 s",
-   "feel": "phụt lửa, gió vút",
-   "volumeDb": -6.0,
-   "pitchVariance": 0.05
-  },
-  {
-   "id": "kob_burst",
-   "clips": {
-    "atk_kfire_1": [
-     950
-    ],
-    "atk_kvolley_1": [
-     1500
-    ],
-    "atk_kvolley_2": [
-     410
-    ],
-    "atk_kvolley_3": [
-     470
-    ]
-   },
-   "priority": 1,
-   "moment": "Cầu lửa nổ trúng hero",
-   "length": "0.45 s",
-   "feel": "nổ lửa giòn, lách tách",
-   "volumeDb": -6.0,
+   "length": "0.42 s",
+   "feel": "lửa phụt đi, gầm nhẹ",
+   "volumeDb": -3,
    "pitchVariance": 0.05
   },
   {
    "id": "kob_orb",
    "clips": {
     "atk_kvolley_1": [
-     850
+     820
     ]
    },
    "priority": 2,
    "moment": "Quả cầu lửa treo trên trời",
    "length": "1.2 s",
-   "feel": "lửa cháy rền, ngân trầm",
-   "volumeDb": -10.0,
+   "feel": "cháy, phập phồng",
+   "volumeDb": -9,
    "pitchVariance": 0.05
   },
   {
-   "id": "kob_hiss",
-   "event": "staggered",
+   "id": "kob_burst",
+   "clips": {
+    "atk_kfire_1": [
+     860
+    ],
+    "atk_kvolley_1": [
+     1410
+    ],
+    "atk_kvolley_2": [
+     320
+    ]
+   },
+   "priority": 1,
+   "moment": "Cầu lửa bùng trên người hero (90 ms hút vào)",
+   "length": "0.7 s",
+   "feel": "bùng, gầm, khô",
+   "volumeDb": 0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "kob_comet",
+   "clips": {
+    "atk_kvolley_3": [
+     130
+    ]
+   },
+   "priority": 1,
+   "moment": "Quả cuối: sao lửa lao xuống, nó rít lên",
+   "length": "0.55 s",
+   "feel": "lửa lớn, tiếng rít",
+   "volumeDb": -2,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "kob_burst_big",
+   "clips": {
+    "atk_kvolley_3": [
+     380
+    ]
+   },
+   "priority": 1,
+   "moment": "Sao lửa nổ, đá vỡ (90 ms hút vào)",
+   "length": "1 s",
+   "feel": "bùng lớn, gầm sâu, đá",
+   "volumeDb": 1,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "kob_hurt",
+   "clips": {
+    "hurt": [
+     0
+    ],
+    "hurt_stunned": [
+     0
+    ]
+   },
    "priority": 2,
-   "moment": "Bị Break, choáng",
-   "length": "0.5 s",
-   "feel": "tiếng rít khàn của bò sát",
-   "volumeDb": -8.0,
+   "moment": "Trúng đòn",
+   "length": "0.3 s",
+   "feel": "ré cụt",
+   "volumeDb": -9,
+   "pitchVariance": 0.1
+  },
+  {
+   "id": "kob_groan",
+   "clips": {
+    "stagger": [
+     40
+    ]
+   },
+   "priority": 2,
+   "moment": "Choáng: loạng choạng, ngồi phịch xuống",
+   "length": "0.95 s",
+   "feel": "rên khàn, chìm xuống",
+   "volumeDb": -5,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "kob_rise",
+   "clips": {
+    "recover": [
+     40
+    ]
+   },
+   "priority": 2,
+   "moment": "Hết choáng: bám gậy đứng dậy, nện gậy, lửa bùng lại",
+   "length": "0.95 s",
+   "feel": "gằn, gậy nện, lửa",
+   "volumeDb": -6,
    "pitchVariance": 0.05
   },
   {
    "id": "kob_shriek",
    "clips": {
     "defeated": [
-     40
+     30
     ]
    },
-   "priority": 2,
-   "moment": "Chết: kêu thét",
-   "length": "0.5 s",
-   "feel": "thét chói, nghẹn",
-   "volumeDb": -7.0,
+   "priority": 1,
+   "moment": "Chết: thét rồi chìm vào giọng khác",
+   "length": "0.95 s",
+   "feel": "thét gãy, tối dần",
+   "volumeDb": -4,
    "pitchVariance": 0.05
   },
   {
    "id": "kob_douse",
    "clips": {
     "defeated": [
-     800
+     780
     ]
    },
    "priority": 2,
-   "moment": "Gậy rơi, lửa tắt",
+   "moment": "Gậy đổ, lửa tắt",
    "length": "0.6 s",
-   "feel": "gậy gỗ lăn cộc, lửa xèo tắt",
-   "volumeDb": -8.0,
+   "feel": "gỗ sắt cùn, xì tắt",
+   "volumeDb": -9,
    "pitchVariance": 0.05
   },
   {
    "id": "kob_ash",
    "clips": {
     "defeated": [
-     1150,
-     1900
+     1130
     ]
    },
    "priority": 1,
-   "moment": "Lửa của chính nó bùng lên, rồi cháy thành tro",
-   "length": "0.9 s",
-   "feel": "than nổ lách tách, gió thổi tro",
-   "volumeDb": -7.0,
+   "moment": "Lửa của chính nó bùng lên, cháy thành tro",
+   "length": "1.6 s",
+   "feel": "lửa gầm chậm, lách tách, thì thầm",
+   "volumeDb": -3,
    "pitchVariance": 0.05
   }
  ]

@@ -16,9 +16,8 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from synth_cues import (N, SR, ad, band, boom, crackle, decay, finish, fire_roar, glide, growl, length_of, metal, noise, place, rumble, sine,  # noqa: E402
+from synth_cues import (N, SR, ad, band, boom, crackle, decay, finish, fire_roar, glide, growl, length_of, metal, noise, place, rubble, rumble, sine,  # noqa: E402
                         whisper, whoosh, write_wav)
-from synth_malvok import rubble  # noqa: E402
 
 LOUD: set = {"vv_breaker", "vv_slam", "vv_bloom", "vv_crush", "vv_cross", "vv_pit"}   # mixed hotter than the rest
 

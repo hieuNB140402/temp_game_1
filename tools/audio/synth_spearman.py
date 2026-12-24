@@ -1,79 +1,84 @@
 #!/usr/bin/env python3
-"""Placeholder sounds for the Gargoyle Spearman (Crypt Lancer), synthesised by code (numpy only): one wav per cue of tools/audio/spearman_cues.json.
+"""Sounds of the Gargoyle Spearman: the Gargoyle's brother, leaner and meaner. He does not growl, he snaps: a short, torn snarl through the teeth. His spear is a long
+rush of wind with a narrow, hard point at its end, and iron on an old wooden shaft. Recordings and tools: beast_kit.py.
 
-  python3 tools/audio/synth_spearman.py <out folder> [cue id ...]
+  python3 tools/audio/synth_spearman.py <out folder> [cue id ...]     (needs numpy and GStreamer)
   then  python3 tools/audio/wire_enemy_cues.py wire <out folder> --manifest tools/audio/spearman_cues.json
-
-Built on synth_cues.py and synth_malvok.py (voice, creak, scrape, rubble). A long spear: a wooden shaft and an iron head; stone grinding
-and crumbling, as the Gargoyle's. Stand-ins until real recordings with the same cue ids replace them. Deterministic.
 """
-import json
 import sys
-import zlib
-from pathlib import Path
 
 import numpy as np
+from beast_kit import N, blade, dried, haunt, level, main, place, rock, shape, swell, take, throat, under, weight
 
-HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
-from synth_cues import (N, SR, ad, band, bell, boom, chime, crackle, finish, fire_roar, glide, length_of, lp, metal, noise, place,  # noqa: E402,F401
-                        rumble, shatter, sine, sweep, tt, whisper, whoosh, write_wav)
-from synth_malvok import creak, rubble, scrape, voice, wet  # noqa: E402,F401
+SNARL, BARK, BELLOW, GRANITE = 466830, 631985, 442966, 347149
+ROCK, FALL, DEBRIS, IRON, CLANK, WOOD = 524312, 109360, 703247, 589621, 616492, 385966
 
-LOUD: set = {"spear_crumble"}   # cue ids mixed hotter than the rest
+
+def voice(L, r, a=0.1, pitch=(0.8, 0.66), rough=0.8, dark=0.6):
+    """The snarl, a barked rasp over it, and the darker throat beneath."""
+    return throat(SNARL, a, L, r, pitch, rough, 80, 2300, (24, 62)) + 0.5 * throat(BARK, 0.1 + a, L, r, (pitch[0] * 0.9, pitch[1] * 0.9), rough, 120, 2600, (30, 80)) + dark * level(under(L, r, 52, 0.8, 0.4))
+
+
+def shaft(size=1.0):
+    """Iron on old wood, held in two stone fists: a dull knock."""
+    o = np.zeros(N(0.4))
+    place(o, shape(take(IRON, 0.05, 0.4, 0.75, 110, 2200), 0.025, 0.035 * size), 0, 0.8)
+    place(o, shape(take(WOOD, 0.18, 0.5, 0.7, 120, 2500), 0.02, 0.03 * size), 0, 0.6)
+    return o
 
 
 def build(cid: str, L: float, r) -> np.ndarray:
     o = np.zeros(N(L))
-    if cid == "spear_draw":   # stone grinding as he coils, the wooden shaft creaking, a low growl
-        place(o, scrape(L, r, 260, 2200, 700) * ad(L, 0.06, L * 0.8, 0.6) * 0.45, 0)
-        place(o, creak(L * 0.7, r, 420, (18, 40)) * 0.35, 0.04)
-        place(o, voice(L * 0.8, 90, r, (400, 860, 2000), rough=0.6, drop=0.9) * ad(L * 0.8, 0.08, L * 0.6, 0.8) * 0.4, 0.06)
-    elif cid == "spear_thrust":   # a long piercing rush, the iron head's ring, a wooden knock on the hit
-        place(o, whoosh(L, 450, 4600, r, peak=0.32, width=0.24, bw=1.4) * 0.95, 0)
-        place(o, metal(L * 0.7, 1500, 0.07, r) * 0.3, L * 0.3)
-        place(o, band(noise(0.04, r), 150, 1800) * ad(0.04, 0.0005, 0.02) * 0.85, L * 0.32)
-    elif cid == "spear_cut":   # a wide, heavy downward swish, the blade's hiss, wind behind it
-        place(o, whoosh(L, 260, 3600, r, peak=0.4, width=0.3, bw=1.6) * 1.0, 0)
-        place(o, metal(L * 0.6, 2000, 0.05, r) * 0.22, L * 0.42)
-        place(o, band(noise(L * 0.6, r), 120, 900) * ad(L * 0.6, 0.05, L * 0.4, 0.6) * 0.25, L * 0.3)
-    elif cid == "spear_growl":   # a hoarse stone growl
-        place(o, voice(L, 76, r, (360, 800, 1850), rough=0.8, drop=0.8) * ad(L, 0.05, L * 0.9, 0.7) * 0.8, 0)
-        place(o, creak(L, r, 560, (25, 60)) * 0.3, 0)
-    elif cid == "spear_shriek":   # a cracked screech
-        place(o, voice(L, 240, r, (680, 1450, 2800), rough=0.7, drop=0.6, vib=8.0) * ad(L, 0.02, L * 0.85, 0.8) * 0.8, 0)
-    elif cid == "spear_clatter":   # the shaft knocking on stone, bouncing once, the iron head ringing
-        for k, (at, g) in enumerate(((0.0, 0.9), (0.16, 0.5), (0.27, 0.3))):
-            place(o, band(noise(0.05, r), 180, 2200) * ad(0.05, 0.0005, 0.025) * g, at)
-        place(o, metal(L * 0.8, 2600, 0.12, r) * 0.25, 0.01)
-    elif cid == "spear_crumble":   # stone falling and crumbling, grit rolling, a dusty rush
-        place(o, rubble(L, r, 22, 90, 1400) * 0.9, 0)
-        place(o, boom(L * 0.5, 115, 58, 0.12, r, thump=0.6) * 0.6, 0)
-        place(o, band(noise(L, r), 300, 3000) * ad(L, 0.05, L * 0.8, 0.8) * 0.3, 0.05)
+    if cid == "spear_wake":   # he comes on: two short breaths through the teeth
+        place(o, voice(0.32, r, 0.3, (0.62, 0.7)) * swell(0.32, 0.06, 0.16), 0, 0.8)
+        place(o, voice(L - 0.36, r, 0.9, (0.66, 0.58)) * swell(L - 0.36, 0.06, 0.24), 0.36, 1.0)
+    elif cid == "spear_draw":   # the spear drawn back through the fist, a snarl that tightens
+        x = take(GRANITE, 0.1, 0.42, 0.8, 200, 3200, 0.05, 0.1)
+        place(o, x, 0.02, 0.5)
+        place(o, voice(L, r, 1.7, (0.8, 1.05), 0.7, 0.4) * swell(L, 0.2, 0.07, 1.4), 0, 0.9)
+    elif cid == "spear_thrust":   # long wind, narrow point; it arrives 200 ms in
+        o = blade(L, r, 0.2, 1.25, 0.85, 1.2, 1.7, 0.95, 0.22, 0.9, shaft(0.8) * 0.8, 0.09)
+    elif cid == "spear_cut":   # the blade swung over the head and down into the floor
+        b = rock(0.6, r, 1.2) * 0.95
+        place(b, shaft(1.2), 0, 0.5)
+        o = blade(L, r, 0.2, 0.78, 1.35, 0.95, 1.9, 1.0, 0.32, 0.9, b, 0.2)
+    elif cid == "spear_whirl":   # round over the head before the chop: the ghost turns with it
+        for t, g in ((0.0, 0.7), (0.17, 1.0)):
+            place(o, take(475135, 0.04, 0.6, 1.5, 200, 5000, 0.08, 0.16), t, g)
+        place(o, haunt(L, 0.3, r, 0.9, 0.12, 0.9), 0, 0.8)
+    elif cid == "spear_hurt":   # a bark cut short, chips
+        place(o, shape(take(ROCK, 0.0, 0.4, 0.85, 140, 3600), 0.02, 0.035), 0, 0.5)
+        place(o, voice(L, r, 1.75, (1.05, 0.7), 0.6, 0.4) * swell(L, 0.012, L * 0.75), 0, 1.0)
+    elif cid == "spear_groan":   # Break: he reels, stabs the butt down to hold himself (0.38 s), the knee gives way (0.62 s)
+        place(o, voice(0.85, r, 0.15, (0.85, 0.48), 0.8, 0.8) * swell(0.85, 0.03, 0.45), 0.04, 1.0)
+        place(o, shaft(1.2), 0.36, 0.7)
+        place(o, rock(L - 0.6, r, 0.9), 0.6, 0.6)
+        place(o, weight(L - 0.6, 0.9), 0.6, 0.5)
+    elif cid == "spear_rise":   # up on the spear, and he snaps at the hero
+        place(o, voice(0.45, r, 0.5, (0.5, 0.75), 0.8, 0.8) * swell(0.45, 0.25, 0.08), 0, 0.8)
+        place(o, voice(L - 0.42, r, 1.75, (1.0, 0.62), 0.7, 0.8) * swell(L - 0.42, 0.02, 0.3), 0.42, 1.0)
+    elif cid == "spear_death":   # the snarl torn open, falling, two last breaths of it
+        place(o, voice(0.8, r, 0.1, (1.15, 0.5), 0.85, 0.8) * swell(0.8, 0.02, 0.45), 0, 1.0)
+        place(o, voice(L - 0.72, r, 2.2, (0.6, 0.4), 0.9, 1.0) * swell(L - 0.72, 0.08, 0.35), 0.72, 0.6)
+    elif cid == "spear_clatter":   # the spear on the stones: wood and iron, twice, dull
+        for t, g, k in ((0.0, 1.0, 0.5), (0.13, 0.55, 0.62), (0.22, 0.25, 0.7)):
+            place(o, shape(take(CLANK, 0.1, 0.45, k, 200, 3000), 0.012, 0.025), t, g * 0.8)
+            place(o, shaft(0.8), t, g * 0.7)
+    elif cid == "spear_fall":
+        place(o, rock(L, r, 1.3), 0, 0.9)
+        place(o, weight(L, 1.2), 0, 0.8)
+        place(o, shape(take(FALL, 0.0, 0.5, 0.62, 60, 1800), 0.05, 0.07), 0, 0.6)
+        o = dried(o, 0.22, 0.09)
+    elif cid == "spear_crumble":   # thinner stone than his brother's: it cracks faster and runs longer
+        for t, g, p in ((0.0, 1.0, 0.72), (0.09, 0.7, 0.62), (0.2, 0.8, 0.68), (0.36, 0.6, 0.78), (0.52, 0.4, 0.85)):
+            place(o, shape(take(ROCK, 0.0, 0.6, p, 90, 3600), 0.03, 0.06), t, g)
+        place(o, weight(0.5, 1.4), 0, 0.6)
+        place(o, take(DEBRIS, 0.0, L * 0.8, 0.8, 150, 3800, 0.05, L * 0.5), 0.05, 0.8)
+        place(o, under(L, r, 46, 0.7, 0.9) * swell(L, 0.2, 0.6), 0, 0.5)
     else:
-        raise SystemExit(f"no synth recipe for cue '{cid}'")
+        raise SystemExit(f"no recipe for cue '{cid}'")
     return o
 
 
-def main() -> int:
-    if len(sys.argv) < 2:
-        print(__doc__)
-        return 2
-    out = Path(sys.argv[1])
-    out.mkdir(parents=True, exist_ok=True)
-    only = set(sys.argv[2:])
-    cues = json.loads((HERE / "spearman_cues.json").read_text(encoding="utf-8"))["cues"]
-    done = 0
-    for cue in cues:
-        if only and cue["id"] not in only:
-            continue
-        r = np.random.default_rng(zlib.crc32(("spearman:" + cue["id"]).encode()))
-        x = build(cue["id"], length_of(cue), r)
-        write_wav(out / f"{cue['id']}.wav", finish(x, cue["id"], -13.0 if cue["id"] in LOUD else -15.0))
-        done += 1
-    print(f"synthesised {done} cue(s) into {out}")
-    return 0
-
-
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main("spearman", "spearman_cues.json", build, {"spear_thrust", "spear_cut", "spear_fall", "spear_crumble"}, {"spear_wake", "spear_draw", "spear_whirl", "spear_hurt", "spear_clatter"}))

@@ -328,867 +328,1239 @@
       "delayMs": 0,
       "pitchVariance": 0.03
     },
-    "malvok_cleave_heft": {
-      "file": "res://assets/audio/sfx/enemies/enemy_malvok/cleave_heft.wav",
-      "volumeDb": -5.0,
-      "delayMs": 0,
-      "pitchVariance": 0.03
-    },
-    "malvok_cleave_wind": {
-      "file": "res://assets/audio/sfx/enemies/enemy_malvok/cleave_wind.wav",
-      "volumeDb": -2.0,
-      "delayMs": 0,
-      "pitchVariance": 0.04
-    },
-    "malvok_cleave_slam": {
-      "file": "res://assets/audio/sfx/enemies/enemy_malvok/cleave_slam.wav",
-      "volumeDb": -7.0,
-      "delayMs": 0,
-      "pitchVariance": 0.03
-    },
-    "malvok_cleave_wrench": {
-      "file": "res://assets/audio/sfx/enemies/enemy_malvok/cleave_wrench.wav",
-      "volumeDb": -6.0,
+    "gargoyle_garg_wake": {
+      "file": "res://assets/audio/sfx/enemies/enemy_gargoyle/garg_wake.wav",
+      "volumeDb": -7,
       "delayMs": 0,
       "pitchVariance": 0.05
-    },
-    "malvok_claw_snarl": {
-      "file": "res://assets/audio/sfx/enemies/enemy_malvok/claw_snarl.wav",
-      "volumeDb": -7.0,
-      "delayMs": 0,
-      "pitchVariance": 0.08
-    },
-    "malvok_claw_rake": {
-      "file": "res://assets/audio/sfx/enemies/enemy_malvok/claw_rake.wav",
-      "volumeDb": -8.0,
-      "delayMs": 0,
-      "pitchVariance": 0.06
-    },
-    "malvok_ripper_scrape": {
-      "file": "res://assets/audio/sfx/enemies/enemy_malvok/ripper_scrape.wav",
-      "volumeDb": -5.0,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "malvok_ripper_rip": {
-      "file": "res://assets/audio/sfx/enemies/enemy_malvok/ripper_rip.wav",
-      "volumeDb": -8.0,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "malvok_tail_swish": {
-      "file": "res://assets/audio/sfx/enemies/enemy_malvok/tail_swish.wav",
-      "volumeDb": -2.0,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "malvok_tail_crack": {
-      "file": "res://assets/audio/sfx/enemies/enemy_malvok/tail_crack.wav",
-      "volumeDb": -10.0,
-      "delayMs": 0,
-      "pitchVariance": 0.06
-    },
-    "malvok_dash_crouch": {
-      "file": "res://assets/audio/sfx/enemies/enemy_malvok/dash_crouch.wav",
-      "volumeDb": -6.0,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "malvok_dash_feint": {
-      "file": "res://assets/audio/sfx/enemies/enemy_malvok/dash_feint.wav",
-      "volumeDb": -4.0,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "malvok_dash_rush": {
-      "file": "res://assets/audio/sfx/enemies/enemy_malvok/dash_rush.wav",
-      "volumeDb": -2.0,
-      "delayMs": 0,
-      "pitchVariance": 0.04
-    },
-    "malvok_dash_thrust": {
-      "file": "res://assets/audio/sfx/enemies/enemy_malvok/dash_thrust.wav",
-      "volumeDb": -9.0,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "malvok_horn_snort": {
-      "file": "res://assets/audio/sfx/enemies/enemy_malvok/horn_snort.wav",
-      "volumeDb": -5.0,
-      "delayMs": 0,
-      "pitchVariance": 0.06
-    },
-    "malvok_horn_gore": {
-      "file": "res://assets/audio/sfx/enemies/enemy_malvok/horn_gore.wav",
-      "volumeDb": -8.0,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "malvok_stomp_quake": {
-      "file": "res://assets/audio/sfx/enemies/enemy_malvok/stomp_quake.wav",
-      "volumeDb": -7.0,
-      "delayMs": 0,
-      "pitchVariance": 0.03
-    },
-    "malvok_roar_howl": {
-      "file": "res://assets/audio/sfx/enemies/enemy_malvok/roar_howl.wav",
-      "volumeDb": -1.0,
-      "delayMs": 0,
-      "pitchVariance": 0.02
-    },
-    "malvok_roar_wave": {
-      "file": "res://assets/audio/sfx/enemies/enemy_malvok/roar_wave.wav",
-      "volumeDb": -4.0,
-      "delayMs": 0,
-      "pitchVariance": 0.03
-    },
-    "malvok_hurt_grunt": {
-      "file": "res://assets/audio/sfx/enemies/enemy_malvok/hurt_grunt.wav",
-      "volumeDb": -9.0,
-      "delayMs": 0,
-      "pitchVariance": 0.08
-    },
-    "malvok_death_groan": {
-      "file": "res://assets/audio/sfx/enemies/enemy_malvok/death_groan.wav",
-      "volumeDb": -5.0,
-      "delayMs": 0,
-      "pitchVariance": 0.0
-    },
-    "malvok_death_knee": {
-      "file": "res://assets/audio/sfx/enemies/enemy_malvok/death_knee.wav",
-      "volumeDb": -5.0,
-      "delayMs": 0,
-      "pitchVariance": 0.0
-    },
-    "malvok_death_ash": {
-      "file": "res://assets/audio/sfx/enemies/enemy_malvok/death_ash.wav",
-      "volumeDb": -5.0,
-      "delayMs": 0,
-      "pitchVariance": 0.0
-    },
-    "malvok_stagger_groan": {
-      "file": "res://assets/audio/sfx/enemies/enemy_malvok/stagger_groan.wav",
-      "volumeDb": -4.0,
-      "delayMs": 0,
-      "pitchVariance": 0.04
-    },
-    "malvok_rust_bleed": {
-      "file": "res://assets/audio/sfx/enemies/enemy_malvok/rust_bleed.wav",
-      "volumeDb": -5.0,
-      "delayMs": 0,
-      "pitchVariance": 0.06
-    },
-    "malvok_rust_burst": {
-      "file": "res://assets/audio/sfx/enemies/enemy_malvok/rust_burst.wav",
-      "volumeDb": -5.0,
-      "delayMs": 0,
-      "pitchVariance": 0.03
-    },
-    "malvok_rust_heal_choke": {
-      "file": "res://assets/audio/sfx/enemies/enemy_malvok/rust_heal_choke.wav",
-      "volumeDb": -6.0,
-      "delayMs": 0,
-      "pitchVariance": 0.0
-    },
-    "malvok_carapace_ignite": {
-      "file": "res://assets/audio/sfx/enemies/enemy_malvok/carapace_ignite.wav",
-      "volumeDb": -5.0,
-      "delayMs": 0,
-      "pitchVariance": 0.04
-    },
-    "malvok_carapace_glance": {
-      "file": "res://assets/audio/sfx/enemies/enemy_malvok/carapace_glance.wav",
-      "volumeDb": -7.0,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "veyrath_scythe_draw": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/scythe_draw.wav",
-      "volumeDb": -6.0,
-      "delayMs": 0,
-      "pitchVariance": 0.03
-    },
-    "veyrath_scythe_cut": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/scythe_cut.wav",
-      "volumeDb": -2.0,
-      "delayMs": 0,
-      "pitchVariance": 0.04
-    },
-    "veyrath_scythe_bite": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/scythe_bite.wav",
-      "volumeDb": -8.0,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "veyrath_scythe_hook": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/scythe_hook.wav",
-      "volumeDb": -2.0,
-      "delayMs": 0,
-      "pitchVariance": 0.04
-    },
-    "veyrath_miasma_mark": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/miasma_mark.wav",
-      "volumeDb": -6.0,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "veyrath_stagger_groan": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/stagger_groan.wav",
-      "volumeDb": -4.0,
-      "delayMs": 0,
-      "pitchVariance": 0.04
-    },
-    "veyrath_death_wail": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/death_wail.wav",
-      "volumeDb": -3.0,
-      "delayMs": 0,
-      "pitchVariance": 0.02
-    },
-    "veyrath_death_ash": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/death_ash.wav",
-      "volumeDb": -7.0,
-      "delayMs": 0,
-      "pitchVariance": 0.03
-    },
-    "veyrath_rend_coil": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/rend_coil.wav",
-      "volumeDb": -6.0,
-      "delayMs": 0,
-      "pitchVariance": 0.04
-    },
-    "veyrath_rend_claw": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/rend_claw.wav",
-      "volumeDb": -2.0,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "veyrath_rend_spin": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/rend_spin.wav",
-      "volumeDb": -2.0,
-      "delayMs": 0,
-      "pitchVariance": 0.04
-    },
-    "veyrath_rend_rise": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/rend_rise.wav",
-      "volumeDb": -6.0,
-      "delayMs": 0,
-      "pitchVariance": 0.04
-    },
-    "veyrath_rend_slam": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/rend_slam.wav",
-      "volumeDb": -1.0,
-      "delayMs": 0,
-      "pitchVariance": 0.03
-    },
-    "veyrath_rend_bleed": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/rend_bleed.wav",
-      "volumeDb": -6.0,
-      "delayMs": 0,
-      "pitchVariance": 0.06
-    },
-    "veyrath_rend_daze": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/rend_daze.wav",
-      "volumeDb": -6.0,
-      "delayMs": 0,
-      "pitchVariance": 0.04
-    },
-    "veyrath_rend_burst": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/rend_burst.wav",
-      "volumeDb": -4.0,
-      "delayMs": 0,
-      "pitchVariance": 0.04
-    },
-    "veyrath_rend_armor": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/rend_armor.wav",
-      "volumeDb": -5.0,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "veyrath_gale_spread": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/gale_spread.wav",
-      "volumeDb": -6.0,
-      "delayMs": 0,
-      "pitchVariance": 0.03
-    },
-    "veyrath_gale_gust": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/gale_gust.wav",
-      "volumeDb": -2.0,
-      "delayMs": 0,
-      "pitchVariance": 0.04
-    },
-    "veyrath_gale_vortex": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/gale_vortex.wav",
-      "volumeDb": -3.0,
-      "delayMs": 0,
-      "pitchVariance": 0.04
-    },
-    "veyrath_gale_takeoff": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/gale_takeoff.wav",
-      "volumeDb": -7.0,
-      "delayMs": 0,
-      "pitchVariance": 0.04
-    },
-    "veyrath_gale_dive": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/gale_dive.wav",
-      "volumeDb": -2.0,
-      "delayMs": 0,
-      "pitchVariance": 0.04
-    },
-    "veyrath_gale_impact": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/gale_impact.wav",
-      "volumeDb": -5.0,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "veyrath_gale_blind": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/gale_blind.wav",
-      "volumeDb": -6.0,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "veyrath_gale_torn": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/gale_torn.wav",
-      "volumeDb": -5.0,
-      "delayMs": 0,
-      "pitchVariance": 0.04
-    },
-    "veyrath_souleye_charge": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/souleye_charge.wav",
-      "volumeDb": -5.0,
-      "delayMs": 0,
-      "pitchVariance": 0.03
-    },
-    "veyrath_souleye_beam": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/souleye_beam.wav",
-      "volumeDb": -3.0,
-      "delayMs": 0,
-      "pitchVariance": 0.04
-    },
-    "veyrath_souleye_gem": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/souleye_gem.wav",
-      "volumeDb": -7.0,
-      "delayMs": 0,
-      "pitchVariance": 0.03
-    },
-    "veyrath_souleye_chain_throw": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/souleye_chain_throw.wav",
-      "volumeDb": -3.0,
-      "delayMs": 0,
-      "pitchVariance": 0.04
-    },
-    "veyrath_souleye_burst": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/souleye_burst.wav",
-      "volumeDb": -2.0,
-      "delayMs": 0,
-      "pitchVariance": 0.03
-    },
-    "veyrath_souleye_bind": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/souleye_bind.wav",
-      "volumeDb": -5.0,
-      "delayMs": 0,
-      "pitchVariance": 0.04
-    },
-    "veyrath_souleye_break": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/souleye_break.wav",
-      "volumeDb": -4.0,
-      "delayMs": 0,
-      "pitchVariance": 0.04
-    },
-    "veyrath_souleye_drain": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/souleye_drain.wav",
-      "volumeDb": -5.0,
-      "delayMs": 0,
-      "pitchVariance": 0.03
-    },
-    "veyrath_souleye_heal_block": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/souleye_heal_block.wav",
-      "volumeDb": -7.0,
-      "delayMs": 0,
-      "pitchVariance": 0.03
-    },
-    "veyrath_souleye_weaken": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/souleye_weaken.wav",
-      "volumeDb": -7.0,
-      "delayMs": 0,
-      "pitchVariance": 0.03
-    },
-    "veyrath_frenzy_twirl": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/frenzy_twirl.wav",
-      "volumeDb": -5.0,
-      "delayMs": 0,
-      "pitchVariance": 0.04
-    },
-    "veyrath_frenzy_thrust": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/frenzy_thrust.wav",
-      "volumeDb": -3.0,
-      "delayMs": 0,
-      "pitchVariance": 0.04
-    },
-    "veyrath_frenzy_hook": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/frenzy_hook.wav",
-      "volumeDb": -3.0,
-      "delayMs": 0,
-      "pitchVariance": 0.04
-    },
-    "veyrath_frenzy_spin": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/frenzy_spin.wav",
-      "volumeDb": -3.0,
-      "delayMs": 0,
-      "pitchVariance": 0.04
-    },
-    "veyrath_frenzy_hip": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/frenzy_hip.wav",
-      "volumeDb": -3.0,
-      "delayMs": 0,
-      "pitchVariance": 0.04
-    },
-    "veyrath_frenzy_leap": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/frenzy_leap.wav",
-      "volumeDb": -6.0,
-      "delayMs": 0,
-      "pitchVariance": 0.04
-    },
-    "veyrath_frenzy_cleave": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/frenzy_cleave.wav",
-      "volumeDb": -1.0,
-      "delayMs": 0,
-      "pitchVariance": 0.04
-    },
-    "veyrath_frenzy_shield": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/frenzy_shield.wav",
-      "volumeDb": -5.0,
-      "delayMs": 0,
-      "pitchVariance": 0.04
-    },
-    "veyrath_frenzy_absorb": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/frenzy_absorb.wav",
-      "volumeDb": -6.0,
-      "delayMs": 0,
-      "pitchVariance": 0.04
-    },
-    "veyrath_frenzy_break": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/frenzy_break.wav",
-      "volumeDb": -4.0,
-      "delayMs": 0,
-      "pitchVariance": 0.04
-    },
-    "veyrath_frenzy_rend": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/frenzy_rend.wav",
-      "volumeDb": -6.0,
-      "delayMs": 0,
-      "pitchVariance": 0.04
-    },
-    "veyrath_grave_rise": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/grave_rise.wav",
-      "volumeDb": -5.0,
-      "delayMs": 0,
-      "pitchVariance": 0.03
-    },
-    "veyrath_grave_mist": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/grave_mist.wav",
-      "volumeDb": -3.0,
-      "delayMs": 0,
-      "pitchVariance": 0.04
-    },
-    "veyrath_grave_tell": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/grave_tell.wav",
-      "volumeDb": -6.0,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "veyrath_grave_spike": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/grave_spike.wav",
-      "volumeDb": -2.0,
-      "delayMs": 0,
-      "pitchVariance": 0.04
-    },
-    "veyrath_grave_spikes_big": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/grave_spikes_big.wav",
-      "volumeDb": -1.5,
-      "delayMs": 0,
-      "pitchVariance": 0.03
-    },
-    "veyrath_grave_buffs": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/grave_buffs.wav",
-      "volumeDb": -6.0,
-      "delayMs": 0,
-      "pitchVariance": 0.03
-    },
-    "veyrath_grave_land": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/grave_land.wav",
-      "volumeDb": -6.0,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "veyrath_grave_sweep": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/grave_sweep.wav",
-      "volumeDb": -2.0,
-      "delayMs": 0,
-      "pitchVariance": 0.04
-    },
-    "veyrath_nightfall_roar": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/nightfall_roar.wav",
-      "volumeDb": -3.0,
-      "delayMs": 0,
-      "pitchVariance": 0.03
-    },
-    "veyrath_nightfall_heart": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/nightfall_heart.wav",
-      "volumeDb": -4.0,
-      "delayMs": 0,
-      "pitchVariance": 0.03
-    },
-    "veyrath_nightfall_gem": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/nightfall_gem.wav",
-      "volumeDb": -2.0,
-      "delayMs": 0,
-      "pitchVariance": 0.03
-    },
-    "veyrath_nightfall_glide": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/nightfall_glide.wav",
-      "volumeDb": -7.0,
-      "delayMs": 0,
-      "pitchVariance": 0.03
-    },
-    "veyrath_nightfall_cut": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/nightfall_cut.wav",
-      "volumeDb": -2.0,
-      "delayMs": 0,
-      "pitchVariance": 0.03
-    },
-    "veyrath_nightfall_xcut": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/nightfall_xcut.wav",
-      "volumeDb": -2.0,
-      "delayMs": 0,
-      "pitchVariance": 0.03
-    },
-    "veyrath_nightfall_wings": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/nightfall_wings.wav",
-      "volumeDb": -3.0,
-      "delayMs": 0,
-      "pitchVariance": 0.03
-    },
-    "veyrath_nightfall_hook": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/nightfall_hook.wav",
-      "volumeDb": -2.0,
-      "delayMs": 0,
-      "pitchVariance": 0.03
-    },
-    "veyrath_nightfall_rise": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/nightfall_rise.wav",
-      "volumeDb": -6.0,
-      "delayMs": 0,
-      "pitchVariance": 0.03
-    },
-    "veyrath_nightfall_sky": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/nightfall_sky.wav",
-      "volumeDb": -1.0,
-      "delayMs": 0,
-      "pitchVariance": 0.03
-    },
-    "veyrath_nightfall_drain": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/nightfall_drain.wav",
-      "volumeDb": -9.0,
-      "delayMs": 0,
-      "pitchVariance": 0.04
-    },
-    "veyrath_nightfall_fear": {
-      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/nightfall_fear.wav",
-      "volumeDb": -5.0,
-      "delayMs": 0,
-      "pitchVariance": 0.04
-    },
-    "vaelor_cleave_lower": {
-      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/cleave_lower.wav",
-      "volumeDb": -6.0,
-      "delayMs": 0,
-      "pitchVariance": 0.04
-    },
-    "vaelor_cleave_plough": {
-      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/cleave_plough.wav",
-      "volumeDb": -5.0,
-      "delayMs": 0,
-      "pitchVariance": 0.03
-    },
-    "vaelor_cleave_glint": {
-      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/cleave_glint.wav",
-      "volumeDb": -7.0,
-      "delayMs": 0,
-      "pitchVariance": 0.03
-    },
-    "vaelor_cleave_swing": {
-      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/cleave_swing.wav",
-      "volumeDb": -2.0,
-      "delayMs": 0,
-      "pitchVariance": 0.04
-    },
-    "vaelor_cleave_impact": {
-      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/cleave_impact.wav",
-      "volumeDb": -1.0,
-      "delayMs": 0,
-      "pitchVariance": 0.03
-    },
-    "vaelor_flurry_raise": {
-      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/flurry_raise.wav",
-      "volumeDb": -6.0,
-      "delayMs": 0,
-      "pitchVariance": 0.03
-    },
-    "vaelor_flurry_cut1": {
-      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/flurry_cut1.wav",
-      "volumeDb": -2.0,
-      "delayMs": 0,
-      "pitchVariance": 0.04
-    },
-    "vaelor_flurry_cut2": {
-      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/flurry_cut2.wav",
-      "volumeDb": -2.0,
-      "delayMs": 0,
-      "pitchVariance": 0.04
-    },
-    "vaelor_flurry_coil": {
-      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/flurry_coil.wav",
-      "volumeDb": -7.0,
-      "delayMs": 0,
-      "pitchVariance": 0.04
-    },
-    "vaelor_flurry_claw": {
-      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/flurry_claw.wav",
-      "volumeDb": -2.0,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "vaelor_flurry_draw": {
-      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/flurry_draw.wav",
-      "volumeDb": -6.0,
-      "delayMs": 0,
-      "pitchVariance": 0.03
-    },
-    "vaelor_flurry_thrust": {
-      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/flurry_thrust.wav",
-      "volumeDb": -1.0,
-      "delayMs": 0,
-      "pitchVariance": 0.03
-    },
-    "vaelor_flurry_bleed": {
-      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/flurry_bleed.wav",
-      "volumeDb": -6.0,
-      "delayMs": 0,
-      "pitchVariance": 0.06
-    },
-    "vaelor_rift_raise": {
-      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/rift_raise.wav",
-      "volumeDb": -5.0,
-      "delayMs": 0,
-      "pitchVariance": 0.03
-    },
-    "vaelor_rift_charge": {
-      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/rift_charge.wav",
-      "volumeDb": -6.0,
-      "delayMs": 0,
-      "pitchVariance": 0.03
-    },
-    "vaelor_rift_slam": {
-      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/rift_slam.wav",
-      "volumeDb": -1.5,
-      "delayMs": 0,
-      "pitchVariance": 0.03
-    },
-    "vaelor_rift_crack": {
-      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/rift_crack.wav",
-      "volumeDb": -4.0,
-      "delayMs": 0,
-      "pitchVariance": 0.04
-    },
-    "vaelor_rift_spike": {
-      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/rift_spike.wav",
-      "volumeDb": -2.0,
-      "delayMs": 0,
-      "pitchVariance": 0.04
-    },
-    "vaelor_rift_drive": {
-      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/rift_drive.wav",
-      "volumeDb": -4.0,
-      "delayMs": 0,
-      "pitchVariance": 0.04
-    },
-    "vaelor_rift_spike_big": {
-      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/rift_spike_big.wav",
-      "volumeDb": -1.0,
-      "delayMs": 0,
-      "pitchVariance": 0.03
-    },
-    "vaelor_rift_wrench": {
-      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/rift_wrench.wav",
-      "volumeDb": -6.0,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "vaelor_roar_breath": {
-      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/roar_breath.wav",
-      "volumeDb": -6.0,
-      "delayMs": 0,
-      "pitchVariance": 0.03
-    },
-    "vaelor_roar_roar": {
-      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/roar_roar.wav",
-      "volumeDb": -2.0,
-      "delayMs": 0,
-      "pitchVariance": 0.03
-    },
-    "vaelor_roar_bark": {
-      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/roar_bark.wav",
-      "volumeDb": -3.0,
-      "delayMs": 0,
-      "pitchVariance": 0.04
-    },
-    "vaelor_roar_ring": {
-      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/roar_ring.wav",
-      "volumeDb": -4.0,
-      "delayMs": 0,
-      "pitchVariance": 0.03
-    },
-    "vaelor_roar_glitch": {
-      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/roar_glitch.wav",
-      "volumeDb": -5.0,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "vaelor_roar_daze": {
-      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/roar_daze.wav",
-      "volumeDb": -6.0,
-      "delayMs": 0,
-      "pitchVariance": 0.04
-    },
-    "vaelor_roar_settle": {
-      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/roar_settle.wav",
-      "volumeDb": -7.0,
-      "delayMs": 0,
-      "pitchVariance": 0.03
     },
     "gargoyle_garg_draw": {
       "file": "res://assets/audio/sfx/enemies/enemy_gargoyle/garg_draw.wav",
-      "volumeDb": -9.0,
+      "volumeDb": -7,
       "delayMs": 0,
       "pitchVariance": 0.05
     },
     "gargoyle_garg_stab": {
       "file": "res://assets/audio/sfx/enemies/enemy_gargoyle/garg_stab.wav",
-      "volumeDb": -6.0,
+      "volumeDb": -1,
       "delayMs": 0,
       "pitchVariance": 0.05
     },
-    "gargoyle_garg_slash": {
-      "file": "res://assets/audio/sfx/enemies/enemy_gargoyle/garg_slash.wav",
-      "volumeDb": -6.0,
+    "gargoyle_garg_rip": {
+      "file": "res://assets/audio/sfx/enemies/enemy_gargoyle/garg_rip.wav",
+      "volumeDb": -1,
       "delayMs": 0,
       "pitchVariance": 0.05
     },
-    "gargoyle_garg_growl": {
-      "file": "res://assets/audio/sfx/enemies/enemy_gargoyle/garg_growl.wav",
-      "volumeDb": -8.0,
+    "gargoyle_garg_chop": {
+      "file": "res://assets/audio/sfx/enemies/enemy_gargoyle/garg_chop.wav",
+      "volumeDb": 0,
       "delayMs": 0,
       "pitchVariance": 0.05
     },
-    "gargoyle_garg_shriek": {
-      "file": "res://assets/audio/sfx/enemies/enemy_gargoyle/garg_shriek.wav",
-      "volumeDb": -7.0,
+    "gargoyle_garg_hurt": {
+      "file": "res://assets/audio/sfx/enemies/enemy_gargoyle/garg_hurt.wav",
+      "volumeDb": -8,
       "delayMs": 0,
-      "pitchVariance": 0.04
+      "pitchVariance": 0.09
+    },
+    "gargoyle_garg_groan": {
+      "file": "res://assets/audio/sfx/enemies/enemy_gargoyle/garg_groan.wav",
+      "volumeDb": -5,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "gargoyle_garg_rise": {
+      "file": "res://assets/audio/sfx/enemies/enemy_gargoyle/garg_rise.wav",
+      "volumeDb": -6,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "gargoyle_garg_death": {
+      "file": "res://assets/audio/sfx/enemies/enemy_gargoyle/garg_death.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "gargoyle_garg_drop": {
+      "file": "res://assets/audio/sfx/enemies/enemy_gargoyle/garg_drop.wav",
+      "volumeDb": -12,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "gargoyle_garg_fall": {
+      "file": "res://assets/audio/sfx/enemies/enemy_gargoyle/garg_fall.wav",
+      "volumeDb": -5,
+      "delayMs": 0,
+      "pitchVariance": 0.05
     },
     "gargoyle_garg_crumble": {
       "file": "res://assets/audio/sfx/enemies/enemy_gargoyle/garg_crumble.wav",
-      "volumeDb": -6.0,
+      "volumeDb": -3,
       "delayMs": 0,
-      "pitchVariance": 0.04
+      "pitchVariance": 0.05
+    },
+    "spearman_spear_wake": {
+      "file": "res://assets/audio/sfx/enemies/enemy_spearman/spear_wake.wav",
+      "volumeDb": -7,
+      "delayMs": 0,
+      "pitchVariance": 0.05
     },
     "spearman_spear_draw": {
       "file": "res://assets/audio/sfx/enemies/enemy_spearman/spear_draw.wav",
-      "volumeDb": -9.0,
+      "volumeDb": -8,
       "delayMs": 0,
       "pitchVariance": 0.05
     },
     "spearman_spear_thrust": {
       "file": "res://assets/audio/sfx/enemies/enemy_spearman/spear_thrust.wav",
-      "volumeDb": -6.0,
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "spearman_spear_whirl": {
+      "file": "res://assets/audio/sfx/enemies/enemy_spearman/spear_whirl.wav",
+      "volumeDb": -9,
       "delayMs": 0,
       "pitchVariance": 0.05
     },
     "spearman_spear_cut": {
       "file": "res://assets/audio/sfx/enemies/enemy_spearman/spear_cut.wav",
-      "volumeDb": -6.0,
+      "volumeDb": 0,
       "delayMs": 0,
       "pitchVariance": 0.05
     },
-    "spearman_spear_growl": {
-      "file": "res://assets/audio/sfx/enemies/enemy_spearman/spear_growl.wav",
-      "volumeDb": -8.0,
+    "spearman_spear_hurt": {
+      "file": "res://assets/audio/sfx/enemies/enemy_spearman/spear_hurt.wav",
+      "volumeDb": -8,
+      "delayMs": 0,
+      "pitchVariance": 0.09
+    },
+    "spearman_spear_groan": {
+      "file": "res://assets/audio/sfx/enemies/enemy_spearman/spear_groan.wav",
+      "volumeDb": -5,
       "delayMs": 0,
       "pitchVariance": 0.05
     },
-    "spearman_spear_shriek": {
-      "file": "res://assets/audio/sfx/enemies/enemy_spearman/spear_shriek.wav",
-      "volumeDb": -7.0,
+    "spearman_spear_rise": {
+      "file": "res://assets/audio/sfx/enemies/enemy_spearman/spear_rise.wav",
+      "volumeDb": -6,
       "delayMs": 0,
-      "pitchVariance": 0.04
+      "pitchVariance": 0.05
+    },
+    "spearman_spear_death": {
+      "file": "res://assets/audio/sfx/enemies/enemy_spearman/spear_death.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "spearman_spear_fall": {
+      "file": "res://assets/audio/sfx/enemies/enemy_spearman/spear_fall.wav",
+      "volumeDb": -6,
+      "delayMs": 0,
+      "pitchVariance": 0.05
     },
     "spearman_spear_clatter": {
       "file": "res://assets/audio/sfx/enemies/enemy_spearman/spear_clatter.wav",
-      "volumeDb": -8.0,
+      "volumeDb": -9,
       "delayMs": 0,
-      "pitchVariance": 0.04
+      "pitchVariance": 0.05
     },
     "spearman_spear_crumble": {
       "file": "res://assets/audio/sfx/enemies/enemy_spearman/spear_crumble.wav",
-      "volumeDb": -6.0,
+      "volumeDb": -3,
       "delayMs": 0,
-      "pitchVariance": 0.04
+      "pitchVariance": 0.05
+    },
+    "kobold_mage_kob_chant": {
+      "file": "res://assets/audio/sfx/enemies/enemy_kobold_mage/kob_chant.wav",
+      "volumeDb": -8,
+      "delayMs": 0,
+      "pitchVariance": 0.05
     },
     "kobold_mage_kob_charge": {
       "file": "res://assets/audio/sfx/enemies/enemy_kobold_mage/kob_charge.wav",
-      "volumeDb": -9.0,
+      "volumeDb": -7,
       "delayMs": 0,
       "pitchVariance": 0.05
     },
     "kobold_mage_kob_cast": {
       "file": "res://assets/audio/sfx/enemies/enemy_kobold_mage/kob_cast.wav",
-      "volumeDb": -6.0,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "kobold_mage_kob_burst": {
-      "file": "res://assets/audio/sfx/enemies/enemy_kobold_mage/kob_burst.wav",
-      "volumeDb": -6.0,
+      "volumeDb": -3,
       "delayMs": 0,
       "pitchVariance": 0.05
     },
     "kobold_mage_kob_orb": {
       "file": "res://assets/audio/sfx/enemies/enemy_kobold_mage/kob_orb.wav",
-      "volumeDb": -10.0,
+      "volumeDb": -9,
       "delayMs": 0,
       "pitchVariance": 0.05
     },
-    "kobold_mage_kob_hiss": {
-      "file": "res://assets/audio/sfx/enemies/enemy_kobold_mage/kob_hiss.wav",
-      "volumeDb": -8.0,
+    "kobold_mage_kob_burst": {
+      "file": "res://assets/audio/sfx/enemies/enemy_kobold_mage/kob_burst.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "kobold_mage_kob_comet": {
+      "file": "res://assets/audio/sfx/enemies/enemy_kobold_mage/kob_comet.wav",
+      "volumeDb": -2,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "kobold_mage_kob_burst_big": {
+      "file": "res://assets/audio/sfx/enemies/enemy_kobold_mage/kob_burst_big.wav",
+      "volumeDb": 1,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "kobold_mage_kob_hurt": {
+      "file": "res://assets/audio/sfx/enemies/enemy_kobold_mage/kob_hurt.wav",
+      "volumeDb": -9,
+      "delayMs": 0,
+      "pitchVariance": 0.1
+    },
+    "kobold_mage_kob_groan": {
+      "file": "res://assets/audio/sfx/enemies/enemy_kobold_mage/kob_groan.wav",
+      "volumeDb": -5,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "kobold_mage_kob_rise": {
+      "file": "res://assets/audio/sfx/enemies/enemy_kobold_mage/kob_rise.wav",
+      "volumeDb": -6,
       "delayMs": 0,
       "pitchVariance": 0.05
     },
     "kobold_mage_kob_shriek": {
       "file": "res://assets/audio/sfx/enemies/enemy_kobold_mage/kob_shriek.wav",
-      "volumeDb": -7.0,
+      "volumeDb": -4,
       "delayMs": 0,
       "pitchVariance": 0.05
     },
     "kobold_mage_kob_douse": {
       "file": "res://assets/audio/sfx/enemies/enemy_kobold_mage/kob_douse.wav",
-      "volumeDb": -8.0,
+      "volumeDb": -9,
       "delayMs": 0,
       "pitchVariance": 0.05
     },
     "kobold_mage_kob_ash": {
       "file": "res://assets/audio/sfx/enemies/enemy_kobold_mage/kob_ash.wav",
-      "volumeDb": -7.0,
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "skullbeak_sk_wake": {
+      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_wake.wav",
+      "volumeDb": -7,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "skullbeak_sk_rustle": {
+      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_rustle.wav",
+      "volumeDb": -11,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "skullbeak_sk_flick": {
+      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_flick.wav",
+      "volumeDb": -5,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "skullbeak_sk_quills": {
+      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_quills.wav",
+      "volumeDb": -2,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "skullbeak_sk_quills_down": {
+      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_quills_down.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "skullbeak_sk_lift": {
+      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_lift.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "skullbeak_sk_wing": {
+      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_wing.wav",
+      "volumeDb": -8,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "skullbeak_sk_screech": {
+      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_screech.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "skullbeak_sk_pierce": {
+      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_pierce.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "skullbeak_sk_hurt": {
+      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_hurt.wav",
+      "volumeDb": -8,
+      "delayMs": 0,
+      "pitchVariance": 0.09
+    },
+    "skullbeak_sk_groan": {
+      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_groan.wav",
+      "volumeDb": -5,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "skullbeak_sk_rise": {
+      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_rise.wav",
+      "volumeDb": -5,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "skullbeak_sk_deathcry": {
+      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_deathcry.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "skullbeak_sk_fall": {
+      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_fall.wav",
+      "volumeDb": -5,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "skullbeak_sk_ash": {
+      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_ash.wav",
+      "volumeDb": -5,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "lantern_warlock_wl_whisper": {
+      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_whisper.wav",
+      "volumeDb": -7,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "lantern_warlock_wl_slam": {
+      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_slam.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "lantern_warlock_wl_soulfire": {
+      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_soulfire.wav",
+      "volumeDb": -7,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "lantern_warlock_wl_rise": {
+      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_rise.wav",
+      "volumeDb": -5,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "lantern_warlock_wl_crush": {
+      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_crush.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "lantern_warlock_wl_throw": {
+      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_throw.wav",
+      "volumeDb": -6,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "lantern_warlock_wl_imp": {
+      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_imp.wav",
+      "volumeDb": -5,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "lantern_warlock_wl_imp_big": {
+      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_imp_big.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "lantern_warlock_wl_claw": {
+      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_claw.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "lantern_warlock_wl_gate": {
+      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_gate.wav",
+      "volumeDb": -2,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "lantern_warlock_wl_roar": {
+      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_roar.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "lantern_warlock_wl_swing": {
+      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_swing.wav",
+      "volumeDb": -6,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "lantern_warlock_wl_quake": {
+      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_quake.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "lantern_warlock_wl_inhale": {
+      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_inhale.wav",
+      "volumeDb": -6,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "lantern_warlock_wl_breath": {
+      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_breath.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "lantern_warlock_wl_shut": {
+      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_shut.wav",
+      "volumeDb": -7,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "lantern_warlock_wl_hurt": {
+      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_hurt.wav",
+      "volumeDb": -8,
+      "delayMs": 0,
+      "pitchVariance": 0.08
+    },
+    "lantern_warlock_wl_groan": {
+      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_groan.wav",
+      "volumeDb": -5,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "lantern_warlock_wl_kindle": {
+      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_kindle.wav",
+      "volumeDb": -6,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "lantern_warlock_wl_deathcry": {
+      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_deathcry.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "lantern_warlock_wl_glass": {
+      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_glass.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "lantern_warlock_wl_drag": {
+      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_drag.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "malvok_cleave_heft": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/cleave_heft.wav",
+      "volumeDb": -5,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "malvok_malvok_growl": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/malvok_growl.wav",
+      "volumeDb": -7,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "malvok_cleave_wind": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/cleave_wind.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "malvok_cleave_slam": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/cleave_slam.wav",
+      "volumeDb": 1,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "malvok_cleave_wrench": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/cleave_wrench.wav",
+      "volumeDb": -7,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "malvok_claw_snarl": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/claw_snarl.wav",
+      "volumeDb": -6,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "malvok_claw_rake": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/claw_rake.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "malvok_ripper_scrape": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/ripper_scrape.wav",
+      "volumeDb": -6,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "malvok_ripper_rip": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/ripper_rip.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "malvok_dash_crouch": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/dash_crouch.wav",
+      "volumeDb": -6,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "malvok_dash_feint": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/dash_feint.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "malvok_dash_thrust": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/dash_thrust.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "malvok_horn_snort": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/horn_snort.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "malvok_horn_gore": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/horn_gore.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "malvok_stomp_quake": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/stomp_quake.wav",
+      "volumeDb": 1,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "malvok_tail_swish": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/tail_swish.wav",
+      "volumeDb": -6,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "malvok_tail_crack": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/tail_crack.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "malvok_roar_howl": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/roar_howl.wav",
+      "volumeDb": 1,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "malvok_roar_wave": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/roar_wave.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "malvok_hurt_grunt": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/hurt_grunt.wav",
+      "volumeDb": -7,
+      "delayMs": 0,
+      "pitchVariance": 0.08
+    },
+    "malvok_stagger_groan": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/stagger_groan.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "malvok_rise_growl": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/rise_growl.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "malvok_death_groan": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/death_groan.wav",
+      "volumeDb": -2,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "malvok_death_knee": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/death_knee.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "malvok_death_ash": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/death_ash.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "malvok_rust_bleed": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/rust_bleed.wav",
+      "volumeDb": -7,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "malvok_rust_burst": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/rust_burst.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "malvok_rust_heal_choke": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/rust_heal_choke.wav",
+      "volumeDb": -7,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "malvok_carapace_ignite": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/carapace_ignite.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "malvok_carapace_glance": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/carapace_glance.wav",
+      "volumeDb": -6,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "vaelor_cleave_lower": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/cleave_lower.wav",
+      "volumeDb": -6,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "vaelor_cleave_plough": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/cleave_plough.wav",
+      "volumeDb": -6,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "vaelor_cleave_glint": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/cleave_glint.wav",
+      "volumeDb": -6,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "vaelor_cleave_impact": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/cleave_impact.wav",
+      "volumeDb": 1,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "vaelor_flurry_raise": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/flurry_raise.wav",
+      "volumeDb": -6,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "vaelor_flurry_cut1": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/flurry_cut1.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "vaelor_flurry_cut2": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/flurry_cut2.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "vaelor_flurry_coil": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/flurry_coil.wav",
+      "volumeDb": -6,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "vaelor_flurry_claw": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/flurry_claw.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "vaelor_flurry_draw": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/flurry_draw.wav",
+      "volumeDb": -6,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "vaelor_flurry_thrust": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/flurry_thrust.wav",
+      "volumeDb": 1,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "vaelor_flurry_bleed": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/flurry_bleed.wav",
+      "volumeDb": -6,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "vaelor_rift_raise": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/rift_raise.wav",
+      "volumeDb": -6,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "vaelor_rift_charge": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/rift_charge.wav",
+      "volumeDb": -6,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "vaelor_rift_slam": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/rift_slam.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "vaelor_rift_crack": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/rift_crack.wav",
+      "volumeDb": -5,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "vaelor_rift_spike": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/rift_spike.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "vaelor_rift_drive": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/rift_drive.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "vaelor_rift_spike_big": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/rift_spike_big.wav",
+      "volumeDb": 1,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "vaelor_rift_wrench": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/rift_wrench.wav",
+      "volumeDb": -7,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "vaelor_roar_breath": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/roar_breath.wav",
+      "volumeDb": -5,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "vaelor_roar_roar": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/roar_roar.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "vaelor_roar_bark": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/roar_bark.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "vaelor_roar_bark_last": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/roar_bark_last.wav",
+      "volumeDb": 1,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "vaelor_roar_ring": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/roar_ring.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "vaelor_roar_glitch": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/roar_glitch.wav",
+      "volumeDb": -6,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "vaelor_roar_daze": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/roar_daze.wav",
+      "volumeDb": -5,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "vaelor_roar_settle": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/roar_settle.wav",
+      "volumeDb": -9,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "vaelor_vael_hurt": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/vael_hurt.wav",
+      "volumeDb": -7,
+      "delayMs": 0,
+      "pitchVariance": 0.07
+    },
+    "vaelor_vael_groan": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/vael_groan.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "vaelor_vael_rise": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/vael_rise.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "vaelor_vael_death": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/vael_death.wav",
+      "volumeDb": -2,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "vaelor_vael_knee": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/vael_knee.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "vaelor_vael_ash": {
+      "file": "res://assets/audio/sfx/enemies/enemy_vaelor/vael_ash.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_vey_wake": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/vey_wake.wav",
+      "volumeDb": -8,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_scythe_draw": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/scythe_draw.wav",
+      "volumeDb": -6,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_scythe_cut": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/scythe_cut.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_scythe_hook": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/scythe_hook.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_miasma_mark": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/miasma_mark.wav",
+      "volumeDb": -7,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_stagger_groan": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/stagger_groan.wav",
+      "volumeDb": -2,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_vey_rise": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/vey_rise.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_vey_hurt": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/vey_hurt.wav",
+      "volumeDb": -7,
+      "delayMs": 0,
+      "pitchVariance": 0.07
+    },
+    "veyrath_death_wail": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/death_wail.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_vey_fall": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/vey_fall.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_death_ash": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/death_ash.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_rend_coil": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/rend_coil.wav",
+      "volumeDb": -6,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_rend_claw": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/rend_claw.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_rend_spin": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/rend_spin.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_rend_rise": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/rend_rise.wav",
+      "volumeDb": -6,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_rend_slam": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/rend_slam.wav",
+      "volumeDb": 1,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_rend_bleed": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/rend_bleed.wav",
+      "volumeDb": -6,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_rend_daze": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/rend_daze.wav",
+      "volumeDb": -6,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_rend_burst": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/rend_burst.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_rend_armor": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/rend_armor.wav",
+      "volumeDb": -5,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_gale_spread": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/gale_spread.wav",
+      "volumeDb": -5,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_gale_gust": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/gale_gust.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_gale_vortex": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/gale_vortex.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_gale_takeoff": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/gale_takeoff.wav",
+      "volumeDb": -6,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_gale_impact": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/gale_impact.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_gale_blind": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/gale_blind.wav",
+      "volumeDb": -7,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_gale_torn": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/gale_torn.wav",
+      "volumeDb": -5,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_souleye_charge": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/souleye_charge.wav",
+      "volumeDb": -5,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_souleye_beam": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/souleye_beam.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_souleye_gem": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/souleye_gem.wav",
+      "volumeDb": -6,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_souleye_chain_throw": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/souleye_chain_throw.wav",
+      "volumeDb": -2,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_souleye_burst": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/souleye_burst.wav",
+      "volumeDb": 1,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_souleye_bind": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/souleye_bind.wav",
+      "volumeDb": -6,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_souleye_break": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/souleye_break.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_souleye_drain": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/souleye_drain.wav",
+      "volumeDb": -5,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_souleye_heal_block": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/souleye_heal_block.wav",
+      "volumeDb": -7,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_souleye_weaken": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/souleye_weaken.wav",
+      "volumeDb": -7,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_frenzy_twirl": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/frenzy_twirl.wav",
+      "volumeDb": -5,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_frenzy_thrust": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/frenzy_thrust.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_frenzy_hook": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/frenzy_hook.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_frenzy_spin": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/frenzy_spin.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_frenzy_hip": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/frenzy_hip.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_frenzy_leap": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/frenzy_leap.wav",
+      "volumeDb": -5,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_frenzy_cleave": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/frenzy_cleave.wav",
+      "volumeDb": 1,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_frenzy_shield": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/frenzy_shield.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_frenzy_absorb": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/frenzy_absorb.wav",
+      "volumeDb": -6,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_frenzy_break": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/frenzy_break.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_frenzy_rend": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/frenzy_rend.wav",
+      "volumeDb": -6,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_grave_rise": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/grave_rise.wav",
+      "volumeDb": -5,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_grave_mist": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/grave_mist.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_grave_tell": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/grave_tell.wav",
+      "volumeDb": -5,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_grave_spike": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/grave_spike.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_grave_spikes_big": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/grave_spikes_big.wav",
+      "volumeDb": 1,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_grave_buffs": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/grave_buffs.wav",
+      "volumeDb": -6,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_grave_land": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/grave_land.wav",
+      "volumeDb": -6,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_grave_sweep": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/grave_sweep.wav",
+      "volumeDb": 1,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_nightfall_roar": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/nightfall_roar.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_nightfall_heart": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/nightfall_heart.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_nightfall_gem": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/nightfall_gem.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_nightfall_glide": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/nightfall_glide.wav",
+      "volumeDb": -6,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_nightfall_cut": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/nightfall_cut.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_nightfall_xcut": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/nightfall_xcut.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_nightfall_wings": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/nightfall_wings.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_nightfall_hook": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/nightfall_hook.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_nightfall_rise": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/nightfall_rise.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_nightfall_sky": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/nightfall_sky.wav",
+      "volumeDb": 2,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_nightfall_drain": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/nightfall_drain.wav",
+      "volumeDb": -8,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "veyrath_nightfall_fear": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/nightfall_fear.wav",
+      "volumeDb": -5,
       "delayMs": 0,
       "pitchVariance": 0.05
     },
@@ -1221,186 +1593,6 @@
       "volumeDb": 3.1,
       "delayMs": 0,
       "pitchVariance": 0.0
-    },
-    "skullbeak_sk_rustle": {
-      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_rustle.wav",
-      "volumeDb": -10.0,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "skullbeak_sk_flick": {
-      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_flick.wav",
-      "volumeDb": -6.0,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "skullbeak_sk_quills": {
-      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_quills.wav",
-      "volumeDb": -6.0,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "skullbeak_sk_lift": {
-      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_lift.wav",
-      "volumeDb": -6.0,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "skullbeak_sk_wing": {
-      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_wing.wav",
-      "volumeDb": -10.0,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "skullbeak_sk_screech": {
-      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_screech.wav",
-      "volumeDb": -7.0,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "skullbeak_sk_plunge": {
-      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_plunge.wav",
-      "volumeDb": -6.0,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "skullbeak_sk_pierce": {
-      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_pierce.wav",
-      "volumeDb": -4.0,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "skullbeak_sk_croak": {
-      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_croak.wav",
-      "volumeDb": -8.0,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "skullbeak_sk_deathcry": {
-      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_deathcry.wav",
-      "volumeDb": -7.0,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "skullbeak_sk_fall": {
-      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_fall.wav",
-      "volumeDb": -7.0,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "skullbeak_sk_ash": {
-      "file": "res://assets/audio/sfx/enemies/enemy_skullbeak/sk_ash.wav",
-      "volumeDb": -7.0,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "lantern_warlock_wl_slam": {
-      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_slam.wav",
-      "volumeDb": -4.0,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "lantern_warlock_wl_soulfire": {
-      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_soulfire.wav",
-      "volumeDb": -9.0,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "lantern_warlock_wl_rise": {
-      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_rise.wav",
-      "volumeDb": -4.0,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "lantern_warlock_wl_crush": {
-      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_crush.wav",
-      "volumeDb": -2.0,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "lantern_warlock_wl_throw": {
-      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_throw.wav",
-      "volumeDb": -9.0,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "lantern_warlock_wl_imp": {
-      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_imp.wav",
-      "volumeDb": -8.0,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "lantern_warlock_wl_claw": {
-      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_claw.wav",
-      "volumeDb": -4.0,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "lantern_warlock_wl_gate": {
-      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_gate.wav",
-      "volumeDb": -3.0,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "lantern_warlock_wl_roar": {
-      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_roar.wav",
-      "volumeDb": -3.0,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "lantern_warlock_wl_swing": {
-      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_swing.wav",
-      "volumeDb": -7.0,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "lantern_warlock_wl_quake": {
-      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_quake.wav",
-      "volumeDb": -1.0,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "lantern_warlock_wl_inhale": {
-      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_inhale.wav",
-      "volumeDb": -9.0,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "lantern_warlock_wl_breath": {
-      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_breath.wav",
-      "volumeDb": -3.0,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "lantern_warlock_wl_shut": {
-      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_shut.wav",
-      "volumeDb": -7.0,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "lantern_warlock_wl_groan": {
-      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_groan.wav",
-      "volumeDb": -8.0,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "lantern_warlock_wl_deathcry": {
-      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_deathcry.wav",
-      "volumeDb": -7.0,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "lantern_warlock_wl_glass": {
-      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_glass.wav",
-      "volumeDb": -5.0,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "lantern_warlock_wl_drag": {
-      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_drag.wav",
-      "volumeDb": -7.0,
-      "delayMs": 0,
-      "pitchVariance": 0.05
     },
     "vv_slash": {
       "file": "res://assets/audio/sfx/heroes/hero_valeria_veyr/vv_slash.wav",
@@ -3808,15 +4000,15 @@
           "layers": [
             {
               "key": "malvok_cleave_heft",
-              "delayMs": 120
+              "delayMs": 60
             },
             {
               "key": "malvok_cleave_wind",
-              "delayMs": 1500
+              "delayMs": 1330
             },
             {
               "key": "malvok_cleave_slam",
-              "delayMs": 1850
+              "delayMs": 1650
             },
             {
               "key": "malvok_cleave_wrench",
@@ -3824,47 +4016,47 @@
             }
           ]
         },
-        "atk_cleave_chain": {
-          "layers": [
-            {
-              "key": "malvok_cleave_wind",
-              "delayMs": 650
-            },
-            {
-              "key": "malvok_cleave_slam",
-              "delayMs": 1000
-            }
-          ]
-        },
         "atk_claw": {
           "layers": [
+            {
+              "key": "malvok_malvok_growl",
+              "delayMs": 40
+            },
             {
               "key": "malvok_claw_snarl",
               "delayMs": 700
             },
             {
               "key": "malvok_claw_rake",
-              "delayMs": 1140
+              "delayMs": 1060
             }
           ]
         },
         "atk_ripper_1": {
           "layers": [
             {
+              "key": "malvok_malvok_growl",
+              "delayMs": 60
+            },
+            {
+              "key": "malvok_claw_snarl",
+              "delayMs": 960
+            },
+            {
               "key": "malvok_claw_rake",
-              "delayMs": 1400
+              "delayMs": 1320
             }
           ]
         },
-        "atk_ripper_2": {
+        "atk_cleave_chain": {
           "layers": [
             {
-              "key": "malvok_ripper_scrape",
-              "delayMs": 300
+              "key": "malvok_cleave_wind",
+              "delayMs": 500
             },
             {
-              "key": "malvok_ripper_rip",
-              "delayMs": 540
+              "key": "malvok_cleave_slam",
+              "delayMs": 800
             }
           ]
         },
@@ -3872,23 +4064,23 @@
           "layers": [
             {
               "key": "malvok_cleave_wind",
-              "delayMs": 400
+              "delayMs": 250
             },
             {
               "key": "malvok_cleave_slam",
-              "delayMs": 750
+              "delayMs": 550
             }
           ]
         },
-        "atk_tailwhip": {
+        "atk_ripper_2": {
           "layers": [
             {
-              "key": "malvok_tail_swish",
-              "delayMs": 380
+              "key": "malvok_ripper_scrape",
+              "delayMs": 180
             },
             {
-              "key": "malvok_tail_crack",
-              "delayMs": 560
+              "key": "malvok_ripper_rip",
+              "delayMs": 420
             }
           ]
         },
@@ -3899,12 +4091,8 @@
               "delayMs": 200
             },
             {
-              "key": "malvok_dash_rush",
-              "delayMs": 860
-            },
-            {
               "key": "malvok_dash_thrust",
-              "delayMs": 1200
+              "delayMs": 1000
             }
           ]
         },
@@ -3916,15 +4104,11 @@
             },
             {
               "key": "malvok_dash_feint",
-              "delayMs": 880
-            },
-            {
-              "key": "malvok_dash_rush",
-              "delayMs": 1160
+              "delayMs": 930
             },
             {
               "key": "malvok_dash_thrust",
-              "delayMs": 1500
+              "delayMs": 1300
             }
           ]
         },
@@ -3936,7 +4120,7 @@
             },
             {
               "key": "malvok_horn_gore",
-              "delayMs": 1500
+              "delayMs": 1340
             }
           ]
         },
@@ -3944,7 +4128,19 @@
           "layers": [
             {
               "key": "malvok_stomp_quake",
-              "delayMs": 600
+              "delayMs": 520
+            }
+          ]
+        },
+        "atk_tailwhip": {
+          "layers": [
+            {
+              "key": "malvok_tail_swish",
+              "delayMs": 220
+            },
+            {
+              "key": "malvok_tail_crack",
+              "delayMs": 440
             }
           ]
         },
@@ -3952,11 +4148,11 @@
           "layers": [
             {
               "key": "malvok_roar_howl",
-              "delayMs": 1130
+              "delayMs": 1190
             },
             {
               "key": "malvok_roar_wave",
-              "delayMs": 1380
+              "delayMs": 1450
             }
           ]
         },
@@ -3968,32 +4164,48 @@
             }
           ]
         },
+        "hurt_stunned": {
+          "layers": [
+            {
+              "key": "malvok_hurt_grunt",
+              "delayMs": 0
+            }
+          ]
+        },
+        "stagger": {
+          "layers": [
+            {
+              "key": "malvok_stagger_groan",
+              "delayMs": 40
+            }
+          ]
+        },
+        "recover": {
+          "layers": [
+            {
+              "key": "malvok_rise_growl",
+              "delayMs": 60
+            }
+          ]
+        },
         "defeated": {
           "layers": [
             {
               "key": "malvok_death_groan",
-              "delayMs": 0
+              "delayMs": 20
             },
             {
               "key": "malvok_death_knee",
-              "delayMs": 620
+              "delayMs": 640
             },
             {
               "key": "malvok_death_ash",
-              "delayMs": 2050
+              "delayMs": 1950
             }
           ]
         }
       },
       "events": {
-        "staggered": {
-          "layers": [
-            {
-              "key": "malvok_stagger_groan",
-              "delayMs": 0
-            }
-          ]
-        },
         "bleed": {
           "layers": [
             {
@@ -4041,45 +4253,29 @@
         "atk_scythe_1": {
           "layers": [
             {
+              "key": "veyrath_vey_wake",
+              "delayMs": 30
+            },
+            {
               "key": "veyrath_gale_takeoff",
               "delayMs": 300
             },
             {
               "key": "veyrath_scythe_draw",
-              "delayMs": 1000
+              "delayMs": 900
             },
             {
               "key": "veyrath_scythe_cut",
-              "delayMs": 1190
-            },
-            {
-              "key": "veyrath_scythe_bite",
-              "delayMs": 1400
-            }
-          ]
-        },
-        "atk_scythe_2": {
-          "layers": [
-            {
-              "key": "veyrath_scythe_hook",
-              "delayMs": 0
-            }
-          ]
-        },
-        "defeated": {
-          "layers": [
-            {
-              "key": "veyrath_death_wail",
-              "delayMs": 80
-            },
-            {
-              "key": "veyrath_death_ash",
-              "delayMs": 2080
+              "delayMs": 1160
             }
           ]
         },
         "atk_rend_1": {
           "layers": [
+            {
+              "key": "veyrath_vey_wake",
+              "delayMs": 30
+            },
             {
               "key": "veyrath_gale_takeoff",
               "delayMs": 300
@@ -4090,7 +4286,131 @@
             },
             {
               "key": "veyrath_rend_claw",
-              "delayMs": 1260
+              "delayMs": 1180
+            }
+          ]
+        },
+        "atk_gale_1": {
+          "layers": [
+            {
+              "key": "veyrath_vey_wake",
+              "delayMs": 30
+            },
+            {
+              "key": "veyrath_gale_spread",
+              "delayMs": 520
+            },
+            {
+              "key": "veyrath_gale_gust",
+              "delayMs": 1140
+            }
+          ]
+        },
+        "atk_souleye_1": {
+          "layers": [
+            {
+              "key": "veyrath_vey_wake",
+              "delayMs": 30
+            },
+            {
+              "key": "veyrath_souleye_charge",
+              "delayMs": 600
+            },
+            {
+              "key": "veyrath_souleye_beam",
+              "delayMs": 1140
+            }
+          ]
+        },
+        "atk_frenzy_1": {
+          "layers": [
+            {
+              "key": "veyrath_vey_wake",
+              "delayMs": 30
+            },
+            {
+              "key": "veyrath_gale_takeoff",
+              "delayMs": 300
+            },
+            {
+              "key": "veyrath_frenzy_twirl",
+              "delayMs": 760
+            },
+            {
+              "key": "veyrath_frenzy_thrust",
+              "delayMs": 1130
+            }
+          ]
+        },
+        "atk_grave_1": {
+          "layers": [
+            {
+              "key": "veyrath_vey_wake",
+              "delayMs": 30
+            },
+            {
+              "key": "veyrath_grave_rise",
+              "delayMs": 340
+            },
+            {
+              "key": "veyrath_grave_mist",
+              "delayMs": 980
+            }
+          ]
+        },
+        "atk_scythe_2": {
+          "layers": [
+            {
+              "key": "veyrath_scythe_hook",
+              "delayMs": 160
+            }
+          ]
+        },
+        "stagger": {
+          "layers": [
+            {
+              "key": "veyrath_stagger_groan",
+              "delayMs": 20
+            }
+          ]
+        },
+        "recover": {
+          "layers": [
+            {
+              "key": "veyrath_vey_rise",
+              "delayMs": 40
+            }
+          ]
+        },
+        "hurt": {
+          "layers": [
+            {
+              "key": "veyrath_vey_hurt",
+              "delayMs": 0
+            }
+          ]
+        },
+        "hurt_stunned": {
+          "layers": [
+            {
+              "key": "veyrath_vey_hurt",
+              "delayMs": 0
+            }
+          ]
+        },
+        "defeated": {
+          "layers": [
+            {
+              "key": "veyrath_death_wail",
+              "delayMs": 30
+            },
+            {
+              "key": "veyrath_vey_fall",
+              "delayMs": 640
+            },
+            {
+              "key": "veyrath_death_ash",
+              "delayMs": 1950
             }
           ]
         },
@@ -4098,7 +4418,7 @@
           "layers": [
             {
               "key": "veyrath_rend_spin",
-              "delayMs": 300
+              "delayMs": 330
             }
           ]
         },
@@ -4110,19 +4430,7 @@
             },
             {
               "key": "veyrath_rend_slam",
-              "delayMs": 490
-            }
-          ]
-        },
-        "atk_gale_1": {
-          "layers": [
-            {
-              "key": "veyrath_gale_spread",
-              "delayMs": 540
-            },
-            {
-              "key": "veyrath_gale_gust",
-              "delayMs": 1180
+              "delayMs": 400
             }
           ]
         },
@@ -4130,7 +4438,7 @@
           "layers": [
             {
               "key": "veyrath_gale_vortex",
-              "delayMs": 280
+              "delayMs": 180
             },
             {
               "key": "veyrath_gale_takeoff",
@@ -4141,24 +4449,8 @@
         "atk_gale_3": {
           "layers": [
             {
-              "key": "veyrath_gale_dive",
-              "delayMs": 400
-            },
-            {
               "key": "veyrath_gale_impact",
-              "delayMs": 760
-            }
-          ]
-        },
-        "atk_souleye_1": {
-          "layers": [
-            {
-              "key": "veyrath_souleye_charge",
-              "delayMs": 620
-            },
-            {
-              "key": "veyrath_souleye_beam",
-              "delayMs": 1150
+              "delayMs": 500
             }
           ]
         },
@@ -4166,7 +4458,7 @@
           "layers": [
             {
               "key": "veyrath_souleye_beam",
-              "delayMs": 360
+              "delayMs": 350
             }
           ]
         },
@@ -4174,7 +4466,7 @@
           "layers": [
             {
               "key": "veyrath_souleye_gem",
-              "delayMs": 210
+              "delayMs": 120
             },
             {
               "key": "veyrath_souleye_chain_throw",
@@ -4186,27 +4478,11 @@
           "layers": [
             {
               "key": "veyrath_souleye_gem",
-              "delayMs": 280
+              "delayMs": 160
             },
             {
               "key": "veyrath_souleye_burst",
-              "delayMs": 520
-            }
-          ]
-        },
-        "atk_frenzy_1": {
-          "layers": [
-            {
-              "key": "veyrath_gale_takeoff",
-              "delayMs": 300
-            },
-            {
-              "key": "veyrath_frenzy_twirl",
-              "delayMs": 760
-            },
-            {
-              "key": "veyrath_frenzy_thrust",
-              "delayMs": 1180
+              "delayMs": 480
             }
           ]
         },
@@ -4214,7 +4490,7 @@
           "layers": [
             {
               "key": "veyrath_frenzy_hook",
-              "delayMs": 230
+              "delayMs": 200
             }
           ]
         },
@@ -4230,7 +4506,7 @@
           "layers": [
             {
               "key": "veyrath_frenzy_hip",
-              "delayMs": 230
+              "delayMs": 200
             }
           ]
         },
@@ -4238,23 +4514,11 @@
           "layers": [
             {
               "key": "veyrath_frenzy_leap",
-              "delayMs": 260
+              "delayMs": 180
             },
             {
               "key": "veyrath_frenzy_cleave",
-              "delayMs": 660
-            }
-          ]
-        },
-        "atk_grave_1": {
-          "layers": [
-            {
-              "key": "veyrath_grave_rise",
-              "delayMs": 340
-            },
-            {
-              "key": "veyrath_grave_mist",
-              "delayMs": 980
+              "delayMs": 540
             }
           ]
         },
@@ -4262,11 +4526,11 @@
           "layers": [
             {
               "key": "veyrath_grave_tell",
-              "delayMs": 60
+              "delayMs": 40
             },
             {
               "key": "veyrath_grave_spike",
-              "delayMs": 580
+              "delayMs": 540
             }
           ]
         },
@@ -4274,11 +4538,11 @@
           "layers": [
             {
               "key": "veyrath_grave_tell",
-              "delayMs": 110
+              "delayMs": 90
             },
             {
               "key": "veyrath_grave_spikes_big",
-              "delayMs": 630
+              "delayMs": 590
             }
           ]
         },
@@ -4290,7 +4554,7 @@
             },
             {
               "key": "veyrath_grave_sweep",
-              "delayMs": 740
+              "delayMs": 700
             }
           ]
         },
@@ -4298,11 +4562,11 @@
           "layers": [
             {
               "key": "veyrath_nightfall_roar",
-              "delayMs": 280
+              "delayMs": 200
             },
             {
               "key": "veyrath_nightfall_heart",
-              "delayMs": 1040
+              "delayMs": 1000
             },
             {
               "key": "veyrath_nightfall_gem",
@@ -4314,11 +4578,11 @@
           "layers": [
             {
               "key": "veyrath_nightfall_glide",
-              "delayMs": 190
+              "delayMs": 60
             },
             {
               "key": "veyrath_nightfall_cut",
-              "delayMs": 350
+              "delayMs": 340
             }
           ]
         },
@@ -4326,7 +4590,7 @@
           "layers": [
             {
               "key": "veyrath_nightfall_xcut",
-              "delayMs": 310
+              "delayMs": 320
             }
           ]
         },
@@ -4342,7 +4606,7 @@
           "layers": [
             {
               "key": "veyrath_nightfall_hook",
-              "delayMs": 250
+              "delayMs": 380
             }
           ]
         },
@@ -4350,11 +4614,11 @@
           "layers": [
             {
               "key": "veyrath_nightfall_rise",
-              "delayMs": 180
+              "delayMs": 100
             },
             {
               "key": "veyrath_nightfall_sky",
-              "delayMs": 800
+              "delayMs": 660
             }
           ]
         }
@@ -4364,14 +4628,6 @@
           "layers": [
             {
               "key": "veyrath_miasma_mark",
-              "delayMs": 0
-            }
-          ]
-        },
-        "staggered": {
-          "layers": [
-            {
-              "key": "veyrath_stagger_groan",
               "delayMs": 0
             }
           ]
@@ -4528,7 +4784,7 @@
           "layers": [
             {
               "key": "vaelor_cleave_lower",
-              "delayMs": 100
+              "delayMs": 80
             },
             {
               "key": "vaelor_cleave_plough",
@@ -4536,15 +4792,11 @@
             },
             {
               "key": "vaelor_cleave_glint",
-              "delayMs": 1090
-            },
-            {
-              "key": "vaelor_cleave_swing",
-              "delayMs": 1450
+              "delayMs": 1080
             },
             {
               "key": "vaelor_cleave_impact",
-              "delayMs": 1580
+              "delayMs": 1390
             }
           ]
         },
@@ -4552,11 +4804,11 @@
           "layers": [
             {
               "key": "vaelor_flurry_raise",
-              "delayMs": 900
+              "delayMs": 850
             },
             {
               "key": "vaelor_flurry_cut1",
-              "delayMs": 1290
+              "delayMs": 1260
             }
           ]
         },
@@ -4564,7 +4816,7 @@
           "layers": [
             {
               "key": "vaelor_flurry_cut2",
-              "delayMs": 210
+              "delayMs": 180
             }
           ]
         },
@@ -4572,11 +4824,11 @@
           "layers": [
             {
               "key": "vaelor_flurry_coil",
-              "delayMs": 30
+              "delayMs": 20
             },
             {
               "key": "vaelor_flurry_claw",
-              "delayMs": 360
+              "delayMs": 310
             }
           ]
         },
@@ -4584,11 +4836,11 @@
           "layers": [
             {
               "key": "vaelor_flurry_draw",
-              "delayMs": 60
+              "delayMs": 40
             },
             {
               "key": "vaelor_flurry_thrust",
-              "delayMs": 480
+              "delayMs": 390
             }
           ]
         },
@@ -4600,7 +4852,7 @@
             },
             {
               "key": "vaelor_rift_charge",
-              "delayMs": 380
+              "delayMs": 360
             },
             {
               "key": "vaelor_rift_slam",
@@ -4608,11 +4860,11 @@
             },
             {
               "key": "vaelor_rift_crack",
-              "delayMs": 770
+              "delayMs": 800
             },
             {
               "key": "vaelor_rift_spike",
-              "delayMs": 1570
+              "delayMs": 1530
             }
           ]
         },
@@ -4620,19 +4872,19 @@
           "layers": [
             {
               "key": "vaelor_rift_drive",
-              "delayMs": 300
+              "delayMs": 260
             },
             {
               "key": "vaelor_rift_crack",
-              "delayMs": 340
+              "delayMs": 350
             },
             {
               "key": "vaelor_rift_spike_big",
-              "delayMs": 1070
+              "delayMs": 1030
             },
             {
               "key": "vaelor_rift_wrench",
-              "delayMs": 1380
+              "delayMs": 1400
             }
           ]
         },
@@ -4640,15 +4892,15 @@
           "layers": [
             {
               "key": "vaelor_roar_breath",
-              "delayMs": 20
-            },
-            {
-              "key": "vaelor_roar_ring",
-              "delayMs": 700
+              "delayMs": 80
             },
             {
               "key": "vaelor_roar_roar",
-              "delayMs": 700
+              "delayMs": 690
+            },
+            {
+              "key": "vaelor_roar_ring",
+              "delayMs": 740
             }
           ]
         },
@@ -4656,27 +4908,75 @@
           "layers": [
             {
               "key": "vaelor_roar_bark",
-              "delayMs": 280
+              "delayMs": 270
             },
             {
               "key": "vaelor_roar_ring",
-              "delayMs": 280
+              "delayMs": 320
             }
           ]
         },
         "atk_roar_3": {
           "layers": [
             {
-              "key": "vaelor_roar_bark",
-              "delayMs": 320
+              "key": "vaelor_roar_bark_last",
+              "delayMs": 310
             },
             {
               "key": "vaelor_roar_ring",
-              "delayMs": 320
+              "delayMs": 360
             },
             {
               "key": "vaelor_roar_settle",
-              "delayMs": 1000
+              "delayMs": 1150
+            }
+          ]
+        },
+        "hurt": {
+          "layers": [
+            {
+              "key": "vaelor_vael_hurt",
+              "delayMs": 0
+            }
+          ]
+        },
+        "hurt_stunned": {
+          "layers": [
+            {
+              "key": "vaelor_vael_hurt",
+              "delayMs": 0
+            }
+          ]
+        },
+        "stagger": {
+          "layers": [
+            {
+              "key": "vaelor_vael_groan",
+              "delayMs": 20
+            }
+          ]
+        },
+        "recover": {
+          "layers": [
+            {
+              "key": "vaelor_vael_rise",
+              "delayMs": 40
+            }
+          ]
+        },
+        "defeated": {
+          "layers": [
+            {
+              "key": "vaelor_vael_death",
+              "delayMs": 30
+            },
+            {
+              "key": "vaelor_vael_knee",
+              "delayMs": 560
+            },
+            {
+              "key": "vaelor_vael_ash",
+              "delayMs": 1520
             }
           ]
         }
@@ -4713,24 +5013,32 @@
         "atk_gthrust_1": {
           "layers": [
             {
+              "key": "gargoyle_garg_wake",
+              "delayMs": 60
+            },
+            {
               "key": "gargoyle_garg_draw",
-              "delayMs": 760
+              "delayMs": 700
             },
             {
               "key": "gargoyle_garg_stab",
-              "delayMs": 1000
+              "delayMs": 880
             }
           ]
         },
         "atk_gcombo_1": {
           "layers": [
             {
-              "key": "gargoyle_garg_draw",
-              "delayMs": 720
+              "key": "gargoyle_garg_wake",
+              "delayMs": 60
             },
             {
-              "key": "gargoyle_garg_slash",
-              "delayMs": 930
+              "key": "gargoyle_garg_draw",
+              "delayMs": 660
+            },
+            {
+              "key": "gargoyle_garg_rip",
+              "delayMs": 830
             }
           ]
         },
@@ -4738,37 +5046,67 @@
           "layers": [
             {
               "key": "gargoyle_garg_draw",
-              "delayMs": 220
+              "delayMs": 200
             },
             {
-              "key": "gargoyle_garg_slash",
-              "delayMs": 630
+              "key": "gargoyle_garg_chop",
+              "delayMs": 520
+            }
+          ]
+        },
+        "hurt": {
+          "layers": [
+            {
+              "key": "gargoyle_garg_hurt",
+              "delayMs": 0
+            }
+          ]
+        },
+        "hurt_stunned": {
+          "layers": [
+            {
+              "key": "gargoyle_garg_hurt",
+              "delayMs": 0
+            }
+          ]
+        },
+        "stagger": {
+          "layers": [
+            {
+              "key": "gargoyle_garg_groan",
+              "delayMs": 40
+            }
+          ]
+        },
+        "recover": {
+          "layers": [
+            {
+              "key": "gargoyle_garg_rise",
+              "delayMs": 60
             }
           ]
         },
         "defeated": {
           "layers": [
             {
-              "key": "gargoyle_garg_shriek",
-              "delayMs": 40
+              "key": "gargoyle_garg_death",
+              "delayMs": 30
+            },
+            {
+              "key": "gargoyle_garg_drop",
+              "delayMs": 480
+            },
+            {
+              "key": "gargoyle_garg_fall",
+              "delayMs": 660
+            },
+            {
+              "key": "gargoyle_garg_fall",
+              "delayMs": 1070
             },
             {
               "key": "gargoyle_garg_crumble",
-              "delayMs": 1080
-            },
-            {
-              "key": "gargoyle_garg_crumble",
-              "delayMs": 1600
-            }
-          ]
-        }
-      },
-      "events": {
-        "staggered": {
-          "layers": [
-            {
-              "key": "gargoyle_garg_growl",
-              "delayMs": 0
+              "delayMs": 1580
             }
           ]
         }
@@ -4779,66 +5117,100 @@
         "atk_sthrust_1": {
           "layers": [
             {
+              "key": "spearman_spear_wake",
+              "delayMs": 60
+            },
+            {
               "key": "spearman_spear_draw",
-              "delayMs": 760
+              "delayMs": 700
             },
             {
               "key": "spearman_spear_thrust",
-              "delayMs": 990
+              "delayMs": 880
             }
           ]
         },
         "atk_scombo_1": {
           "layers": [
             {
+              "key": "spearman_spear_wake",
+              "delayMs": 60
+            },
+            {
               "key": "spearman_spear_draw",
-              "delayMs": 720
+              "delayMs": 660
             },
             {
               "key": "spearman_spear_thrust",
-              "delayMs": 940
+              "delayMs": 830
             }
           ]
         },
         "atk_scombo_2": {
           "layers": [
             {
-              "key": "spearman_spear_draw",
-              "delayMs": 120
+              "key": "spearman_spear_whirl",
+              "delayMs": 150
             },
             {
               "key": "spearman_spear_cut",
-              "delayMs": 630
+              "delayMs": 520
+            }
+          ]
+        },
+        "hurt": {
+          "layers": [
+            {
+              "key": "spearman_spear_hurt",
+              "delayMs": 0
+            }
+          ]
+        },
+        "hurt_stunned": {
+          "layers": [
+            {
+              "key": "spearman_spear_hurt",
+              "delayMs": 0
+            }
+          ]
+        },
+        "stagger": {
+          "layers": [
+            {
+              "key": "spearman_spear_groan",
+              "delayMs": 40
+            }
+          ]
+        },
+        "recover": {
+          "layers": [
+            {
+              "key": "spearman_spear_rise",
+              "delayMs": 60
             }
           ]
         },
         "defeated": {
           "layers": [
             {
-              "key": "spearman_spear_shriek",
-              "delayMs": 40
+              "key": "spearman_spear_death",
+              "delayMs": 30
             },
             {
-              "key": "spearman_spear_crumble",
-              "delayMs": 1200
+              "key": "spearman_spear_fall",
+              "delayMs": 740
+            },
+            {
+              "key": "spearman_spear_fall",
+              "delayMs": 1190
             },
             {
               "key": "spearman_spear_clatter",
-              "delayMs": 1500
+              "delayMs": 1650
             },
             {
               "key": "spearman_spear_crumble",
-              "delayMs": 1700
-            }
-          ]
-        }
-      },
-      "events": {
-        "staggered": {
-          "layers": [
-            {
-              "key": "spearman_spear_growl",
-              "delayMs": 0
+              "delayMs": 1690
             }
           ]
         }
@@ -4849,8 +5221,12 @@
         "atk_kfire_1": {
           "layers": [
             {
+              "key": "kobold_mage_kob_chant",
+              "delayMs": 40
+            },
+            {
               "key": "kobold_mage_kob_charge",
-              "delayMs": 120
+              "delayMs": 100
             },
             {
               "key": "kobold_mage_kob_cast",
@@ -4858,15 +5234,19 @@
             },
             {
               "key": "kobold_mage_kob_burst",
-              "delayMs": 950
+              "delayMs": 860
             }
           ]
         },
         "atk_kvolley_1": {
           "layers": [
             {
+              "key": "kobold_mage_kob_chant",
+              "delayMs": 40
+            },
+            {
               "key": "kobold_mage_kob_charge",
-              "delayMs": 120
+              "delayMs": 60
             },
             {
               "key": "kobold_mage_kob_cast",
@@ -4874,7 +5254,7 @@
             },
             {
               "key": "kobold_mage_kob_orb",
-              "delayMs": 850
+              "delayMs": 820
             },
             {
               "key": "kobold_mage_kob_cast",
@@ -4882,27 +5262,7 @@
             },
             {
               "key": "kobold_mage_kob_burst",
-              "delayMs": 1500
-            }
-          ]
-        },
-        "defeated": {
-          "layers": [
-            {
-              "key": "kobold_mage_kob_shriek",
-              "delayMs": 40
-            },
-            {
-              "key": "kobold_mage_kob_douse",
-              "delayMs": 800
-            },
-            {
-              "key": "kobold_mage_kob_ash",
-              "delayMs": 1150
-            },
-            {
-              "key": "kobold_mage_kob_ash",
-              "delayMs": 1900
+              "delayMs": 1410
             }
           ]
         },
@@ -4914,29 +5274,67 @@
             },
             {
               "key": "kobold_mage_kob_burst",
-              "delayMs": 410
+              "delayMs": 320
             }
           ]
         },
         "atk_kvolley_3": {
           "layers": [
             {
-              "key": "kobold_mage_kob_cast",
-              "delayMs": 150
+              "key": "kobold_mage_kob_comet",
+              "delayMs": 130
             },
             {
-              "key": "kobold_mage_kob_burst",
-              "delayMs": 470
+              "key": "kobold_mage_kob_burst_big",
+              "delayMs": 380
             }
           ]
-        }
-      },
-      "events": {
-        "staggered": {
+        },
+        "hurt": {
           "layers": [
             {
-              "key": "kobold_mage_kob_hiss",
+              "key": "kobold_mage_kob_hurt",
               "delayMs": 0
+            }
+          ]
+        },
+        "hurt_stunned": {
+          "layers": [
+            {
+              "key": "kobold_mage_kob_hurt",
+              "delayMs": 0
+            }
+          ]
+        },
+        "stagger": {
+          "layers": [
+            {
+              "key": "kobold_mage_kob_groan",
+              "delayMs": 40
+            }
+          ]
+        },
+        "recover": {
+          "layers": [
+            {
+              "key": "kobold_mage_kob_rise",
+              "delayMs": 40
+            }
+          ]
+        },
+        "defeated": {
+          "layers": [
+            {
+              "key": "kobold_mage_kob_shriek",
+              "delayMs": 30
+            },
+            {
+              "key": "kobold_mage_kob_douse",
+              "delayMs": 780
+            },
+            {
+              "key": "kobold_mage_kob_ash",
+              "delayMs": 1130
             }
           ]
         }
@@ -4947,40 +5345,48 @@
         "atk_fan_1": {
           "layers": [
             {
+              "key": "skullbeak_sk_wake",
+              "delayMs": 30
+            },
+            {
               "key": "skullbeak_sk_rustle",
-              "delayMs": 160
+              "delayMs": 200
             },
             {
               "key": "skullbeak_sk_flick",
-              "delayMs": 660
+              "delayMs": 640
             },
             {
               "key": "skullbeak_sk_quills",
-              "delayMs": 920
+              "delayMs": 800
             }
           ]
         },
         "atk_dive_1": {
           "layers": [
             {
+              "key": "skullbeak_sk_wake",
+              "delayMs": 20
+            },
+            {
               "key": "skullbeak_sk_rustle",
-              "delayMs": 60
+              "delayMs": 120
             },
             {
               "key": "skullbeak_sk_lift",
-              "delayMs": 400
+              "delayMs": 360
             },
             {
               "key": "skullbeak_sk_wing",
-              "delayMs": 680
+              "delayMs": 720
             },
             {
               "key": "skullbeak_sk_flick",
-              "delayMs": 1100
+              "delayMs": 1080
             },
             {
               "key": "skullbeak_sk_quills",
-              "delayMs": 1340
+              "delayMs": 1220
             }
           ]
         },
@@ -4988,11 +5394,11 @@
           "layers": [
             {
               "key": "skullbeak_sk_flick",
-              "delayMs": 320
+              "delayMs": 290
             },
             {
-              "key": "skullbeak_sk_quills",
-              "delayMs": 560
+              "key": "skullbeak_sk_quills_down",
+              "delayMs": 420
             }
           ]
         },
@@ -5000,11 +5406,11 @@
           "layers": [
             {
               "key": "skullbeak_sk_flick",
-              "delayMs": 320
+              "delayMs": 300
             },
             {
-              "key": "skullbeak_sk_quills",
-              "delayMs": 580
+              "key": "skullbeak_sk_quills_down",
+              "delayMs": 440
             }
           ]
         },
@@ -5012,19 +5418,47 @@
           "layers": [
             {
               "key": "skullbeak_sk_wing",
-              "delayMs": 60
+              "delayMs": 40
             },
             {
               "key": "skullbeak_sk_screech",
-              "delayMs": 300
-            },
-            {
-              "key": "skullbeak_sk_plunge",
-              "delayMs": 600
+              "delayMs": 230
             },
             {
               "key": "skullbeak_sk_pierce",
-              "delayMs": 780
+              "delayMs": 580
+            }
+          ]
+        },
+        "hurt": {
+          "layers": [
+            {
+              "key": "skullbeak_sk_hurt",
+              "delayMs": 0
+            }
+          ]
+        },
+        "hurt_stunned": {
+          "layers": [
+            {
+              "key": "skullbeak_sk_hurt",
+              "delayMs": 0
+            }
+          ]
+        },
+        "stagger": {
+          "layers": [
+            {
+              "key": "skullbeak_sk_groan",
+              "delayMs": 30
+            }
+          ]
+        },
+        "recover": {
+          "layers": [
+            {
+              "key": "skullbeak_sk_rise",
+              "delayMs": 40
             }
           ]
         },
@@ -5032,25 +5466,15 @@
           "layers": [
             {
               "key": "skullbeak_sk_deathcry",
-              "delayMs": 60
+              "delayMs": 40
             },
             {
               "key": "skullbeak_sk_fall",
-              "delayMs": 1040
+              "delayMs": 1020
             },
             {
               "key": "skullbeak_sk_ash",
-              "delayMs": 1850
-            }
-          ]
-        }
-      },
-      "events": {
-        "staggered": {
-          "layers": [
-            {
-              "key": "skullbeak_sk_croak",
-              "delayMs": 0
+              "delayMs": 1800
             }
           ]
         }
@@ -5061,20 +5485,44 @@
         "atk_wgrasp": {
           "layers": [
             {
+              "key": "lantern_warlock_wl_whisper",
+              "delayMs": 20
+            },
+            {
               "key": "lantern_warlock_wl_slam",
               "delayMs": 420
             },
             {
               "key": "lantern_warlock_wl_soulfire",
-              "delayMs": 460
+              "delayMs": 450
             },
             {
               "key": "lantern_warlock_wl_rise",
-              "delayMs": 760
+              "delayMs": 820
             },
             {
               "key": "lantern_warlock_wl_crush",
-              "delayMs": 1300
+              "delayMs": 1180
+            }
+          ]
+        },
+        "atk_wimps_1": {
+          "layers": [
+            {
+              "key": "lantern_warlock_wl_whisper",
+              "delayMs": 20
+            },
+            {
+              "key": "lantern_warlock_wl_throw",
+              "delayMs": 400
+            },
+            {
+              "key": "lantern_warlock_wl_imp",
+              "delayMs": 640
+            },
+            {
+              "key": "lantern_warlock_wl_claw",
+              "delayMs": 1090
             }
           ]
         },
@@ -5082,51 +5530,35 @@
           "layers": [
             {
               "key": "lantern_warlock_wl_gate",
-              "delayMs": 210
+              "delayMs": 50
             },
             {
               "key": "lantern_warlock_wl_soulfire",
-              "delayMs": 330
+              "delayMs": 60
             },
             {
               "key": "lantern_warlock_wl_roar",
-              "delayMs": 880
+              "delayMs": 760
             },
             {
               "key": "lantern_warlock_wl_swing",
-              "delayMs": 1240
+              "delayMs": 1200
             },
             {
               "key": "lantern_warlock_wl_quake",
-              "delayMs": 1430
-            }
-          ]
-        },
-        "atk_wimps_1": {
-          "layers": [
-            {
-              "key": "lantern_warlock_wl_throw",
-              "delayMs": 420
-            },
-            {
-              "key": "lantern_warlock_wl_imp",
-              "delayMs": 700
-            },
-            {
-              "key": "lantern_warlock_wl_claw",
-              "delayMs": 1240
+              "delayMs": 1362
             }
           ]
         },
         "atk_wimps_2": {
           "layers": [
             {
-              "key": "lantern_warlock_wl_imp",
-              "delayMs": 180
+              "key": "lantern_warlock_wl_imp_big",
+              "delayMs": 40
             },
             {
               "key": "lantern_warlock_wl_claw",
-              "delayMs": 560
+              "delayMs": 410
             }
           ]
         },
@@ -5134,11 +5566,11 @@
           "layers": [
             {
               "key": "lantern_warlock_wl_swing",
-              "delayMs": 410
+              "delayMs": 370
             },
             {
               "key": "lantern_warlock_wl_quake",
-              "delayMs": 600
+              "delayMs": 532
             }
           ]
         },
@@ -5146,7 +5578,7 @@
           "layers": [
             {
               "key": "lantern_warlock_wl_inhale",
-              "delayMs": 260
+              "delayMs": 230
             },
             {
               "key": "lantern_warlock_wl_breath",
@@ -5154,7 +5586,39 @@
             },
             {
               "key": "lantern_warlock_wl_shut",
-              "delayMs": 1780
+              "delayMs": 1720
+            }
+          ]
+        },
+        "hurt": {
+          "layers": [
+            {
+              "key": "lantern_warlock_wl_hurt",
+              "delayMs": 0
+            }
+          ]
+        },
+        "hurt_stunned": {
+          "layers": [
+            {
+              "key": "lantern_warlock_wl_hurt",
+              "delayMs": 0
+            }
+          ]
+        },
+        "stagger": {
+          "layers": [
+            {
+              "key": "lantern_warlock_wl_groan",
+              "delayMs": 40
+            }
+          ]
+        },
+        "recover": {
+          "layers": [
+            {
+              "key": "lantern_warlock_wl_kindle",
+              "delayMs": 40
             }
           ]
         },
@@ -5162,25 +5626,15 @@
           "layers": [
             {
               "key": "lantern_warlock_wl_deathcry",
-              "delayMs": 60
+              "delayMs": 40
             },
             {
               "key": "lantern_warlock_wl_glass",
-              "delayMs": 780
+              "delayMs": 790
             },
             {
               "key": "lantern_warlock_wl_drag",
-              "delayMs": 1080
-            }
-          ]
-        }
-      },
-      "events": {
-        "staggered": {
-          "layers": [
-            {
-              "key": "lantern_warlock_wl_groan",
-              "delayMs": 0
+              "delayMs": 1060
             }
           ]
         }

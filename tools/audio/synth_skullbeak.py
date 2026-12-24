@@ -1,106 +1,111 @@
 #!/usr/bin/env python3
-"""Placeholder sounds for the Skullbeak, synthesised by code (numpy only): one wav per cue of tools/audio/skullbeak_cues.json.
+"""Sounds of the Skullbeak: a carrion bird the size of a man. A vulture's rasp and a raven's croak bent far down, an eagle's scream torn open on top. Its wings are
+heavy leather and air; its plumes are thrown knives, a flurry of small hard edges; its beak is bone, and falls out of the sky. Recordings and tools: beast_kit.py.
 
-  python3 tools/audio/synth_skullbeak.py <out folder> [cue id ...]
+  python3 tools/audio/synth_skullbeak.py <out folder> [cue id ...]     (needs numpy and GStreamer)
   then  python3 tools/audio/wire_enemy_cues.py wire <out folder> --manifest tools/audio/skullbeak_cues.json
-
-Built on synth_cues.py and synth_malvok.py (voice). A giant skull-headed crow: plumes rustling, wings
-beating, quills thrown and stabbing home, a hoarse caw, the plunge and the beak through the stones, embers. Stand-ins until real recordings with the same cue ids replace them. Deterministic.
 """
-import json
 import sys
-import zlib
-from pathlib import Path
 
 import numpy as np
+from beast_kit import N, armour, bare, blade, dried, edge, fit, haunt, level, main, place, rock, shape, strike, swell, take, throat, under, weight
 
-HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
-from synth_cues import (N, SR, ad, band, bell, boom, chime, crackle, finish, fire_roar, glide, length_of, lp, metal, noise, place,  # noqa: E402,F401
-                        rumble, shatter, sine, sweep, tt, whisper, whoosh, write_wav)
-from synth_malvok import creak, rubble, scrape, voice, wet  # noqa: E402,F401
-
-LOUD: set = {"sk_pierce", "sk_lift", "sk_ash"}   # cue ids mixed hotter than the rest
+VULTURE, RAVEN, EAGLE = 188041, 716962, 583615
+WINGS, FLUTTER, BONE, RATTLE = 596541, 651753, 574752, 202102
+ROCK, DEBRIS, FALL = 524312, 703247, 109360
 
 
-def flap(L: float, r, hi: float = 900.0) -> np.ndarray:
-    """A big wing beating: a low push of air with feathers ruffling on it."""
+def croak(L, r, a=0.0, pitch=(0.62, 0.48), rough=0.7, dark=0.6):
+    """The rasp in the throat: vulture and raven together, and the dark under them."""
+    return throat(VULTURE, a, L, r, pitch, rough, 90, 2800, (20, 55)) + 0.5 * throat(RAVEN, 0.32, L, r, (pitch[0] * 0.9, pitch[1] * 0.9), rough, 120, 3000, (24, 60)) + dark * level(under(L, r, 50, 0.8, 0.5))
+
+
+def scream(L, r, a=2.4, pitch=(0.72, 0.5), dark=0.5):
+    """The eagle's scream, dragged down until it is no bird's any more."""
+    return throat(EAGLE, a, L, r, pitch, 0.45, 220, 4800, (30, 80), 2.0) + 0.7 * throat(VULTURE, 0.0, L, r, (pitch[0], pitch[1]), 0.7, 120, 3000) + dark * level(under(L, r, 56, 0.7, 0.6))
+
+
+def beat(L, size=1.0, pitch=0.7, a=0.24):
+    """One stroke of the wing: the leather cracks open, the air is shoved away."""
     o = np.zeros(N(L))
-    place(o, band(noise(L, r), 60, hi) * ad(L, L * 0.18, L * 0.55, 1.2) * 0.9, 0)
-    place(o, band(noise(L, r), 1800, 5200) * ad(L, L * 0.25, L * 0.4, 1.5) * 0.18, 0)
+    x = fit(take(WINGS, a, a + L * pitch, pitch, 70, 4200, 0.02, 0.1), L)
+    place(o, level(x) * swell(L, L * 0.25, L * 0.6), 0, 1.0)
+    place(o, take(475135, 0.04, 0.6, 0.62, 50, 1500, 0.04, 0.18), 0, 0.8 * size)
+    place(o, weight(L * 0.8, 0.5 * size), L * 0.15, 0.25 * size)
+    return bare(o, 2.6, 0.6)
+
+
+def quills(L, r, at, n, size=1.0):
+    """Plumes thrown like knives: small edges one after the other, the hardest at second `at`."""
+    o = np.zeros(N(L))
+    place(o, armour(min(L - at, 0.3), r, 1.0 * size, 0.35), at, 0.8)
+    place(o, weight(min(L - at, 0.3), 0.8 * size), at, 0.75)
+    o = dried(o, at + 0.08, 0.07)
+    place(o, haunt(L, at, r, 1.15, 0.16, 0.6), 0, 0.7)
+    for i in range(n):
+        t = at - 0.022 * (n - 1 - i) + (0.0 if i == n - 1 else float(r.uniform(-0.004, 0.004)))
+        g = (0.35 + 0.3 * i / n) if i < n - 1 else 1.25
+        o = strike(o, edge(0.16 if i < n - 1 else 0.25, 0.4 if i < n - 1 else 1.0 * size, float(r.uniform(0.95, 1.2)) if i < n - 1 else 1.0), max(0.0, t), g, 0.1 if i < n - 1 else 0.4)
     return o
-
-
-def caw(L: float, f0: float, r, drop: float, rough: float) -> np.ndarray:
-    """A crow's throat: a hoarse, narrow, nasal cry."""
-    return voice(L, f0, r, (900, 1700, 3300), rough=rough, drop=drop, vib=13.0) * ad(L, 0.02, L * 0.85, 0.7)
 
 
 def build(cid: str, L: float, r) -> np.ndarray:
     o = np.zeros(N(L))
-    if cid == "sk_rustle":   # plumes brushing as the wings fold
-        for k in range(5): place(o, band(noise(0.09, r), 1500, 6000) * ad(0.09, 0.02, 0.05) * (0.3 + 0.1 * k), 0.06 * k)
-        place(o, flap(L, r, 500) * 0.4, 0)
-    elif cid == "sk_flick":   # a sharp whip of air, quills hissing away
-        place(o, whoosh(L, 500, 5200, r, peak=0.18, width=0.2, bw=1.3) * 0.9, 0)
-        for k in range(5): place(o, band(noise(0.06, r), 3500 + 500 * k, 9000) * ad(0.06, 0.004, 0.04) * 0.35, 0.05 + 0.022 * k)
-    elif cid == "sk_quills":   # a quick row of dry stabs
-        for k in range(5):
-            place(o, band(noise(0.05, r), 250, 2600) * ad(0.05, 0.0006, 0.022) * (0.95 - 0.1 * k), 0.024 * k)
-            place(o, metal(0.09, 2100 + 260 * k, 0.02, r) * 0.18, 0.024 * k)
-        place(o, boom(0.14, 170, 80, 0.05, r, thump=0.6) * 0.5, 0)
-    elif cid == "sk_lift":   # the take-off: one huge beat, the air hitting the stones
-        place(o, flap(L * 0.8, r, 700), 0)
-        place(o, boom(L * 0.6, 95, 45, 0.12, r, thump=0.4) * 0.6, 0.03)
-        place(o, band(noise(L * 0.7, r), 250, 1800) * ad(L * 0.7, 0.12, L * 0.4, 1.0) * 0.3, 0.12)
+    if cid == "sk_wake":   # it lowers the skull and rattles in its throat
+        place(o, croak(L, r, 0.8, (0.5, 0.58), 0.95, 0.7) * swell(L, 0.08, 0.2), 0)
+        place(o, fit(take(RATTLE, 0.05, 0.6, 0.8, 300, 3500, 0.02, 0.1), L), 0, 0.3)
+    elif cid == "sk_rustle":   # the wings folded in, plume over plume
+        place(o, level(fit(take(FLUTTER, 1.1, 1.6, 0.8, 180, 4500, 0.05, 0.12), L)) * swell(L, 0.1, 0.15), 0)
+    elif cid == "sk_flick":
+        o = beat(L, 0.8, 1.0)
+        place(o, take(475135, 0.04, 0.6, 1.25, 200, 5000, 0.02, 0.1), 0.02, 0.7)
+    elif cid == "sk_quills":
+        o = quills(L, r, 0.12, 5)
+    elif cid == "sk_quills_down":   # more of them, from higher up
+        o = quills(L, r, 0.14, 7, 1.25)
+    elif cid == "sk_lift":   # it throws itself off the stones
+        o = beat(L, 1.6, 0.6)
+        place(o, take(DEBRIS, 0.1, 0.6, 0.9, 200, 3000, 0.02, 0.25), 0.05, 0.35)
     elif cid == "sk_wing":
-        place(o, flap(L, r, 850), 0)
-    elif cid == "sk_screech":   # the cry before the plunge
-        place(o, caw(L, 520, r, 1.35, 0.6), 0)
-    elif cid == "sk_plunge":   # air torn faster and faster
-        place(o, whoosh(L, 350, 6500, r, peak=0.8, width=0.5, bw=1.2), 0)
-        place(o, sine(glide(500, 1500, L)) * ad(L, L * 0.8, L * 0.15, 1.0) * 0.12, 0)
-    elif cid == "sk_pierce":   # the beak through, the stones cracking under it
-        place(o, band(noise(0.07, r), 200, 5000) * ad(0.07, 0.0005, 0.03), 0)
-        place(o, boom(L * 0.7, 140, 42, 0.14, r, thump=0.8) * 0.9, 0)
-        place(o, wet(0.16, r) * 0.5, 0.01)
-        place(o, rubble(L * 0.85, r) * 0.5, 0.07)
-    elif cid == "sk_croak":   # a thick, dazed croak in two breaths
-        place(o, caw(L * 0.45, 210, r, 0.75, 0.95) * 0.9, 0)
-        place(o, caw(L * 0.45, 180, r, 0.7, 0.95) * 0.7, L * 0.48)
-    elif cid == "sk_deathcry":   # a long cry that chokes
-        place(o, caw(L * 0.7, 470, r, 0.55, 0.75), 0)
-        place(o, caw(L * 0.25, 190, r, 0.6, 1.0) * 0.5, L * 0.72)
-    elif cid == "sk_fall":   # the body on the stones, a wing after it
-        place(o, boom(L * 0.6, 110, 50, 0.1, r, thump=0.7) * 0.9, 0)
-        place(o, flap(L * 0.6, r, 700) * 0.5, 0.1)
-    elif cid == "sk_ash":   # embers crackling, a dry gust
-        place(o, crackle(L, 34, r, 1100, 2.0) * 0.7, 0)
-        place(o, band(noise(L, r), 300, 2500) * ad(L, 0.15, L * 0.75, 0.8) * 0.35, 0.05)
+        o = beat(L, 1.0, 0.72, 0.9)
+    elif cid == "sk_screech":   # high over him, before it drops
+        place(o, scream(L, r) * swell(L, 0.03, 0.12), 0)
+    elif cid == "sk_pierce":   # out of the sky, beak first; it arrives 200 ms in
+        b = rock(0.7, r, 1.4)
+        place(b, shape(take(BONE, 0.05, 0.4, 0.6, 150, 4000), 0.02, 0.04), 0, 0.8)
+        o = blade(L, r, 0.2, 0.75, 1.5, 0.95, 1.9, 1.0, 0.34, 1.1, b, 0.22)
+    elif cid == "sk_hurt":
+        place(o, (0.45 * scream(L, r, 2.4, (0.72, 0.5), 0.3) + croak(L, r, 0.0, (0.85, 0.6), 0.6, 0.4)) * swell(L, 0.01, L * 0.7), 0, 1.0)
+        place(o, take(FLUTTER, 1.5, 1.8, 1.0, 250, 4500, 0.01, 0.12), 0.02, 0.6)
+    elif cid == "sk_groan":   # Break: both wings flung open, a lurch, it sinks (0.62 s)
+        place(o, beat(0.4, 1.0, 0.8), 0.02, 0.6)
+        place(o, croak(0.85, r, 0.0, (0.68, 0.38), 0.85, 0.9) * swell(0.85, 0.03, 0.45), 0.05, 1.0)
+        place(o, weight(L - 0.6, 0.8), 0.6, 0.6)
+        place(o, take(FLUTTER, 1.2, 1.6, 0.7, 120, 3000, 0.02, 0.2), 0.58, 0.6)
+    elif cid == "sk_rise":   # it heaves up and throws the wings wide with a screech (0.36 s)
+        place(o, croak(0.4, r, 0.8, (0.42, 0.6), 0.9, 0.8) * swell(0.4, 0.25, 0.08), 0, 0.7)
+        place(o, beat(0.45, 1.3, 0.7), 0.24, 0.8)
+        place(o, scream(L - 0.36, r, 2.4, (0.8, 0.55)) * swell(L - 0.36, 0.02, 0.3), 0.36, 1.0)
+    elif cid == "sk_deathcry":   # the scream breaks and falls into the rattle
+        place(o, scream(0.75, r, 0.0, (0.85, 0.42), 0.7) * swell(0.75, 0.01, 0.4), 0, 1.0)
+        place(o, beat(0.4, 0.9, 0.75, 0.9), 0.36, 0.5)
+        place(o, croak(L - 0.6, r, 0.8, (0.45, 0.32), 1.0, 1.0) * swell(L - 0.6, 0.1, 0.35), 0.6, 0.7)
+    elif cid == "sk_fall":   # chest and skull on the stones, the wings after them
+        place(o, weight(L, 1.3), 0, 0.8)
+        place(o, shape(take(FALL, 0.0, 0.5, 0.62, 60, 1800), 0.04, 0.06), 0, 0.6)
+        place(o, shape(take(BONE, 0.05, 0.4, 0.55, 150, 3500), 0.02, 0.04), 0.03, 0.7)
+        place(o, take(FLUTTER, 1.2, 1.6, 0.7, 120, 3500, 0.02, 0.2), 0.05, 0.7)
+        o = bare(dried(o, 0.3, 0.12), 3.0, 0.6)
+    elif cid == "sk_ash":   # it burns away; the bones rattle once, and something leaves
+        place(o, level(fit(take(186932, 0.3, 0.3 + L * 0.6, 0.6, 60, 4000, 0.15, 0.4), L)) * swell(L, 0.2, 0.7), 0, 0.9)
+        place(o, take(RATTLE, 0.05, 0.9, 0.62, 200, 3500, 0.02, 0.3), 0.08, 0.6)
+        place(o, under(L, r, 46, 0.65, 1.0) * swell(L, 0.2, 0.6), 0, 0.6)
+        o = bare(o, 1.6, 0.8)
+        place(o, haunt(L, 0.45, r, 0.6, 0.35, 1.3), 0, 0.5)
     else:
-        raise SystemExit(f"no synth recipe for cue '{cid}'")
+        raise SystemExit(f"no recipe for cue '{cid}'")
     return o
 
 
-def main() -> int:
-    if len(sys.argv) < 2:
-        print(__doc__)
-        return 2
-    out = Path(sys.argv[1])
-    out.mkdir(parents=True, exist_ok=True)
-    only = set(sys.argv[2:])
-    cues = json.loads((HERE / "skullbeak_cues.json").read_text(encoding="utf-8"))["cues"]
-    done = 0
-    for cue in cues:
-        if only and cue["id"] not in only:
-            continue
-        r = np.random.default_rng(zlib.crc32(("skullbeak:" + cue["id"]).encode()))
-        x = build(cue["id"], length_of(cue), r)
-        write_wav(out / f"{cue['id']}.wav", finish(x, cue["id"], -13.0 if cue["id"] in LOUD else -15.0))
-        done += 1
-    print(f"synthesised {done} cue(s) into {out}")
-    return 0
-
-
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main("skullbeak", "skullbeak_cues.json", build, {"sk_quills", "sk_quills_down", "sk_pierce", "sk_fall"}, {"sk_wake", "sk_rustle", "sk_wing", "sk_hurt"}))

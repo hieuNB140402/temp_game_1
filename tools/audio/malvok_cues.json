@@ -1,412 +1,436 @@
 {
-  "_doc": "Sound cues of Malvok, Vệ Binh Xương Rỉ: one file per id (id.wav / .m4a / .mp3 ...). tools/audio/wire_enemy_cues.py wire <folder> converts what is there and wires data/audio.json \"enemies\" (tools/audio/synth_malvok.py makes placeholder wavs for every cue). clips: rig clip -> ms from the clip's start (clip time: the game scales it with the clip's speed, Frenzy included; the blow is the clip's `hit`). event: a battle event of the enemy (staggered, bleed, rust, rustHeal, carapaceOn, carapaceHit), played when it happens. priority 1 = core, 2 = optional.",
-  "enemy": "enemy_malvok",
-  "cues": [
-    {
-      "id": "cleave_heft",
-      "clips": {
-        "atk_cleave": [
-          120
-        ]
-      },
-      "priority": 2,
-      "moment": "Trọng Trảm: hạ người, bắt đầu kéo lê đao",
-      "length": "0.9 s",
-      "feel": "gầm gừ trầm trong họng, giáp xương kẽo kẹt",
-      "volumeDb": -5.0,
-      "pitchVariance": 0.03
-    },
-    {
-      "id": "cleave_wind",
-      "clips": {
-        "atk_cleave": [
-          1500
-        ],
-        "atk_cleave_chain": [
-          650
-        ],
-        "atk_ripper_3": [
-          400
-        ]
-      },
-      "priority": 1,
-      "moment": "Đao bổ xuống (kết thúc đúng lúc đao chạm đất)",
-      "length": "0.4 s",
-      "feel": "gió nặng, trầm, rít dần lên",
-      "volumeDb": -2.0,
-      "pitchVariance": 0.04
-    },
-    {
-      "id": "cleave_slam",
-      "clips": {
-        "atk_cleave": [
-          1850
-        ],
-        "atk_cleave_chain": [
-          1000
-        ],
-        "atk_ripper_3": [
-          750
-        ]
-      },
-      "priority": 1,
-      "moment": "Đao cắm xuống đất (trúng hay né đều có), cả nhát 3 của Liên Kích",
-      "length": "0.9 s",
-      "feel": "nổ trầm, đá vỡ vụn, kim loại ngân",
-      "volumeDb": -7.0,
-      "pitchVariance": 0.03
-    },
-    {
-      "id": "cleave_wrench",
-      "clips": {
-        "atk_cleave": [
-          2240
-        ]
-      },
-      "priority": 2,
-      "moment": "Giật đao khỏi đất",
-      "length": "0.35 s",
-      "feel": "kim loại cạ đá, sỏi rơi",
-      "volumeDb": -6.0,
-      "pitchVariance": 0.05
-    },
-    {
-      "id": "claw_snarl",
-      "clips": {
-        "atk_claw": [
-          700
-        ]
-      },
-      "priority": 2,
-      "moment": "Cào Nhanh: nhe nanh khi giơ vuốt",
-      "length": "0.35 s",
-      "feel": "khịt gầm ngắn",
-      "volumeDb": -7.0,
-      "pitchVariance": 0.08
-    },
-    {
-      "id": "claw_rake",
-      "clips": {
-        "atk_claw": [
-          1140
-        ],
-        "atk_ripper_1": [
-          1400
-        ]
-      },
-      "priority": 1,
-      "moment": "Móng vuốt cào qua (Cào Nhanh, nhát 1 của Liên Kích)",
-      "length": "0.3 s",
-      "feel": "vút nhanh, ba vệt cào sắc",
-      "volumeDb": -8.0,
-      "pitchVariance": 0.06
-    },
-    {
-      "id": "ripper_scrape",
-      "clips": {
-        "atk_ripper_2": [
-          300
-        ]
-      },
-      "priority": 2,
-      "moment": "Liên Kích nhát 2: lưỡi răng cưa kéo lê trên đất",
-      "length": "0.35 s",
-      "feel": "kim loại rỉ cạ đá, lạo xạo",
-      "volumeDb": -5.0,
-      "pitchVariance": 0.05
-    },
-    {
-      "id": "ripper_rip",
-      "clips": {
-        "atk_ripper_2": [
-          540
-        ]
-      },
-      "priority": 1,
-      "moment": "Liên Kích nhát 2: đao hất ngược lên",
-      "length": "0.35 s",
-      "feel": "vút lên, răng cưa rít",
-      "volumeDb": -8.0,
-      "pitchVariance": 0.05
-    },
-    {
-      "id": "tail_swish",
-      "clips": {
-        "atk_tailwhip": [
-          380
-        ]
-      },
-      "priority": 1,
-      "moment": "Quất Đuôi: đuôi quét",
-      "length": "0.35 s",
-      "feel": "gió quét thấp, dày",
-      "volumeDb": -2.0,
-      "pitchVariance": 0.05
-    },
-    {
-      "id": "tail_crack",
-      "clips": {
-        "atk_tailwhip": [
-          560
-        ]
-      },
-      "priority": 1,
-      "moment": "Đuôi quất tới (đúng lúc đòn chạm)",
-      "length": "0.25 s",
-      "feel": "tiếng roi xương quất đanh",
-      "volumeDb": -10.0,
-      "pitchVariance": 0.06
-    },
-    {
-      "id": "dash_crouch",
-      "clips": {
-        "atk_dash": [
-          200
-        ],
-        "atk_dash_feint": [
-          200
-        ]
-      },
-      "priority": 2,
-      "moment": "Lao Đâm: khom người, mắt lóe",
-      "length": "0.6 s",
-      "feel": "gầm khẽ, giáp kẽo kẹt",
-      "volumeDb": -6.0,
-      "pitchVariance": 0.05
-    },
-    {
-      "id": "dash_feint",
-      "clips": {
-        "atk_dash_feint": [
-          880
-        ]
-      },
-      "priority": 2,
-      "moment": "Đòn nhử: giậm chân giả",
-      "length": "0.3 s",
-      "feel": "giậm đất đục, hừ mũi",
-      "volumeDb": -4.0,
-      "pitchVariance": 0.05
-    },
-    {
-      "id": "dash_rush",
-      "clips": {
-        "atk_dash": [
-          860
-        ],
-        "atk_dash_feint": [
-          1160
-        ]
-      },
-      "priority": 1,
-      "moment": "Lao tới",
-      "length": "0.35 s",
-      "feel": "bước chân dồn dập, gió ào",
-      "volumeDb": -2.0,
-      "pitchVariance": 0.04
-    },
-    {
-      "id": "dash_thrust",
-      "clips": {
-        "atk_dash": [
-          1200
-        ],
-        "atk_dash_feint": [
-          1500
-        ]
-      },
-      "priority": 1,
-      "moment": "Mũi đao đâm tới (đúng lúc đòn chạm)",
-      "length": "0.3 s",
-      "feel": "kim loại đâm phập",
-      "volumeDb": -9.0,
-      "pitchVariance": 0.05
-    },
-    {
-      "id": "horn_snort",
-      "clips": {
-        "atk_horn": [
-          160
-        ]
-      },
-      "priority": 2,
-      "moment": "Húc Sừng: cúi đầu, cào chân lấy đà",
-      "length": "0.35 s",
-      "feel": "hừ mũi mạnh",
-      "volumeDb": -5.0,
-      "pitchVariance": 0.06
-    },
-    {
-      "id": "horn_gore",
-      "clips": {
-        "atk_horn": [
-          1500
-        ]
-      },
-      "priority": 1,
-      "moment": "Sừng húc tới (đúng lúc đòn chạm)",
-      "length": "0.35 s",
-      "feel": "xương va chạm trầm, đục",
-      "volumeDb": -8.0,
-      "pitchVariance": 0.05
-    },
-    {
-      "id": "stomp_quake",
-      "clips": {
-        "atk_stomp": [
-          600
-        ]
-      },
-      "priority": 1,
-      "moment": "Dậm đất",
-      "length": "0.9 s",
-      "feel": "nổ trầm, mặt đất rung, đá lăn",
-      "volumeDb": -7.0,
-      "pitchVariance": 0.03
-    },
-    {
-      "id": "roar_howl",
-      "clips": {
-        "atk_roar": [
-          1130
-        ]
-      },
-      "priority": 1,
-      "moment": "Tiếng Hú (vào Cuồng Nộ)",
-      "length": "1.3 s",
-      "feel": "gầm dài, khàn, rung cả ngực",
-      "volumeDb": -1.0,
-      "pitchVariance": 0.02
-    },
-    {
-      "id": "roar_wave",
-      "clips": {
-        "atk_roar": [
-          1380
-        ]
-      },
-      "priority": 2,
-      "moment": "Sóng xung kích quét tới hero",
-      "length": "0.5 s",
-      "feel": "gió đẩy ào, rung trầm",
-      "volumeDb": -4.0,
-      "pitchVariance": 0.03
-    },
-    {
-      "id": "hurt_grunt",
-      "clips": {
-        "hurt": [
-          0
-        ]
-      },
-      "priority": 1,
-      "moment": "Bị đánh trúng (nhiều nhát liền chỉ kêu một lần)",
-      "length": "0.3 s",
-      "feel": "gầm đau ngắn",
-      "volumeDb": -9.0,
-      "pitchVariance": 0.08
-    },
-    {
-      "id": "death_groan",
-      "clips": {
-        "defeated": [
-          0
-        ]
-      },
-      "priority": 1,
-      "moment": "Chết: lảo đảo, rống hấp hối",
-      "length": "1.2 s",
-      "feel": "rống dài trầm dần, đứt hơi",
-      "volumeDb": -5.0,
-      "pitchVariance": 0.0
-    },
-    {
-      "id": "death_knee",
-      "clips": {
-        "defeated": [
-          620
-        ]
-      },
-      "priority": 1,
-      "moment": "Quỳ một gối, đao cắm xuống đất",
-      "length": "0.5 s",
-      "feel": "giáp đập đất, đao ngân",
-      "volumeDb": -5.0,
-      "pitchVariance": 0.0
-    },
-    {
-      "id": "death_ash",
-      "clips": {
-        "defeated": [
-          2050
-        ]
-      },
-      "priority": 2,
-      "moment": "Tan thành tro",
-      "length": "1.0 s",
-      "feel": "xèo xèo, vụn tro rơi",
-      "volumeDb": -5.0,
-      "pitchVariance": 0.0
-    },
-    {
-      "id": "stagger_groan",
-      "event": "staggered",
-      "priority": 2,
-      "moment": "Bị choáng (thanh Break đầy)",
-      "length": "0.6 s",
-      "feel": "rên choáng, giáp lạch cạch",
-      "volumeDb": -4.0,
-      "pitchVariance": 0.04
-    },
-    {
-      "id": "rust_bleed",
-      "event": "bleed",
-      "priority": 1,
-      "moment": "Gỉ Sét: hero dính một tầng Xuất huyết",
-      "length": "0.35 s",
-      "feel": "xé răng cưa ướt",
-      "volumeDb": -5.0,
-      "pitchVariance": 0.06
-    },
-    {
-      "id": "rust_burst",
-      "event": "rust",
-      "priority": 1,
-      "moment": "Gỉ Sét: tầng thứ 3 nổ, Rỉ Sét bám",
-      "length": "0.6 s",
-      "feel": "bung ướt, kim loại rỉ vỡ vụn",
-      "volumeDb": -5.0,
-      "pitchVariance": 0.03
-    },
-    {
-      "id": "rust_heal_choke",
-      "event": "rustHeal",
-      "priority": 2,
-      "moment": "Hồi máu bị Rỉ Sét cắt nửa",
-      "length": "0.4 s",
-      "feel": "tiếng hồi máu bị nghẹn, đục",
-      "volumeDb": -6.0,
-      "pitchVariance": 0.0
-    },
-    {
-      "id": "carapace_ignite",
-      "event": "carapaceOn",
-      "priority": 1,
-      "moment": "Vỏ Gai: gai lưng bốc lửa (sau đòn nặng)",
-      "length": "0.5 s",
-      "feel": "xương kẽo kẹt, lửa bùng",
-      "volumeDb": -5.0,
-      "pitchVariance": 0.04
-    },
-    {
-      "id": "carapace_glance",
-      "event": "carapaceHit",
-      "priority": 1,
-      "moment": "Đòn nhảy chém bị gai đỡ bớt",
-      "length": "0.35 s",
-      "feel": "lưỡi kiếm cạ gai, tia lửa",
-      "volumeDb": -7.0,
-      "pitchVariance": 0.05
-    }
-  ]
+ "_doc": "Sound cues of Malvok, Vệ Binh Xương Rỉ: one file per id (id.wav / .m4a / .mp3 ...). tools/audio/wire_enemy_cues.py wire <folder> converts what is there and wires data/audio.json \"enemies\" (tools/audio/synth_malvok.py mixes them from recordings). clips: rig clip -> ms from the clip's start (clip time: the game scales it with the clip's speed, Frenzy included; the blow is the clip's `hit`). event: a battle event of the enemy (staggered, bleed, rust, rustHeal, carapaceOn, carapaceHit), played when it happens. priority 1 = core, 2 = optional.",
+ "enemy": "enemy_malvok",
+ "cues": [
+  {
+   "id": "cleave_heft",
+   "clips": {
+    "atk_cleave": [
+     60
+    ]
+   },
+   "priority": 2,
+   "moment": "Heavy Cleave: hạ người, kéo lê đao",
+   "length": "1.1 s",
+   "feel": "gầm trong ngực, sắt gỉ kéo trên đá",
+   "volumeDb": -5,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "malvok_growl",
+   "clips": {
+    "atk_claw": [
+     40
+    ],
+    "atk_ripper_1": [
+     60
+    ]
+   },
+   "priority": 2,
+   "moment": "Mở các đòn nhanh",
+   "length": "0.5 s",
+   "feel": "gằn qua răng",
+   "volumeDb": -7,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "cleave_wind",
+   "clips": {
+    "atk_cleave": [
+     1330
+    ],
+    "atk_cleave_chain": [
+     500
+    ],
+    "atk_ripper_3": [
+     250
+    ]
+   },
+   "priority": 2,
+   "moment": "Nhấc đao qua đầu",
+   "length": "0.36 s",
+   "feel": "gầm siết, gió nặng",
+   "volumeDb": -4,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "cleave_slam",
+   "clips": {
+    "atk_cleave": [
+     1650
+    ],
+    "atk_cleave_chain": [
+     800
+    ],
+    "atk_ripper_3": [
+     550
+    ]
+   },
+   "priority": 1,
+   "moment": "Đao bổ tận sàn, chạm ở 200 ms",
+   "length": "1.15 s",
+   "feel": "đanh, tấm sắt dày, đá vỡ, gió ma",
+   "volumeDb": 1,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "cleave_wrench",
+   "clips": {
+    "atk_cleave": [
+     2240
+    ]
+   },
+   "priority": 2,
+   "moment": "Giật đao khỏi đá",
+   "length": "0.4 s",
+   "feel": "sắt nghiến, sỏi",
+   "volumeDb": -7,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "claw_snarl",
+   "clips": {
+    "atk_claw": [
+     700
+    ],
+    "atk_ripper_1": [
+     960
+    ]
+   },
+   "priority": 2,
+   "moment": "Nhe nanh khi giơ vuốt",
+   "length": "0.35 s",
+   "feel": "gằn dâng lên",
+   "volumeDb": -6,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "claw_rake",
+   "clips": {
+    "atk_claw": [
+     1060
+    ],
+    "atk_ripper_1": [
+     1320
+    ]
+   },
+   "priority": 1,
+   "moment": "Móng vuốt cào, chạm ở 180 ms",
+   "length": "0.65 s",
+   "feel": "bốn vuốt, rách, đanh",
+   "volumeDb": -1,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "ripper_scrape",
+   "clips": {
+    "atk_ripper_2": [
+     180
+    ]
+   },
+   "priority": 2,
+   "moment": "Lưỡi răng cưa kéo lê trên đất",
+   "length": "0.4 s",
+   "feel": "sắt gỉ trên đá",
+   "volumeDb": -6,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "ripper_rip",
+   "clips": {
+    "atk_ripper_2": [
+     420
+    ]
+   },
+   "priority": 1,
+   "moment": "Đao xé ngược lên, chạm ở 200 ms",
+   "length": "0.8 s",
+   "feel": "đanh, sắt, gió ma",
+   "volumeDb": -1,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "dash_crouch",
+   "clips": {
+    "atk_dash": [
+     200
+    ],
+    "atk_dash_feint": [
+     200
+    ]
+   },
+   "priority": 2,
+   "moment": "Lunge: khom người",
+   "length": "0.6 s",
+   "feel": "thở phì như bò tót, gằn",
+   "volumeDb": -6,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "dash_feint",
+   "clips": {
+    "atk_dash_feint": [
+     930
+    ]
+   },
+   "priority": 2,
+   "moment": "Đòn nhử: giậm chân giả",
+   "length": "0.35 s",
+   "feel": "đá, gằn cụt",
+   "volumeDb": -4,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "dash_thrust",
+   "clips": {
+    "atk_dash": [
+     1000
+    ],
+    "atk_dash_feint": [
+     1300
+    ]
+   },
+   "priority": 1,
+   "moment": "Lao tới đâm, chạm ở 200 ms",
+   "length": "0.85 s",
+   "feel": "gió hút, đanh, tấm sắt",
+   "volumeDb": 0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "horn_snort",
+   "clips": {
+    "atk_horn": [
+     160
+    ]
+   },
+   "priority": 2,
+   "moment": "Horn Charge: cúi đầu, cào chân",
+   "length": "0.5 s",
+   "feel": "phì mũi như bò tót",
+   "volumeDb": -4,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "horn_gore",
+   "clips": {
+    "atk_horn": [
+     1340
+    ]
+   },
+   "priority": 1,
+   "moment": "Sừng húc, chạm ở 160 ms",
+   "length": "0.75 s",
+   "feel": "xương sọ, sắt, gằn",
+   "volumeDb": -1,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "stomp_quake",
+   "clips": {
+    "atk_stomp": [
+     520
+    ]
+   },
+   "priority": 1,
+   "moment": "Dậm nứt sàn, chạm ở 80 ms",
+   "length": "0.95 s",
+   "feel": "trầm sâu, đá vỡ",
+   "volumeDb": 1,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "tail_swish",
+   "clips": {
+    "atk_tailwhip": [
+     220
+    ]
+   },
+   "priority": 2,
+   "moment": "Quất đuôi: đuôi vung",
+   "length": "0.35 s",
+   "feel": "gió nặng",
+   "volumeDb": -6,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "tail_crack",
+   "clips": {
+    "atk_tailwhip": [
+     440
+    ]
+   },
+   "priority": 1,
+   "moment": "Đuôi quất, chạm ở 120 ms",
+   "length": "0.6 s",
+   "feel": "roi da dày, đanh",
+   "volumeDb": 0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "roar_howl",
+   "clips": {
+    "atk_roar": [
+     1190
+    ]
+   },
+   "priority": 1,
+   "moment": "Frenzied Howl, mở pha 2",
+   "length": "1.35 s",
+   "feel": "sư tử và gấu gầm, hạ một quãng tám",
+   "volumeDb": 1,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "roar_wave",
+   "clips": {
+    "atk_roar": [
+     1450
+    ]
+   },
+   "priority": 1,
+   "moment": "Sóng gầm quét tới hero",
+   "length": "0.6 s",
+   "feel": "không khí đập, bụi đá",
+   "volumeDb": -3,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "hurt_grunt",
+   "clips": {
+    "hurt": [
+     0
+    ],
+    "hurt_stunned": [
+     0
+    ]
+   },
+   "priority": 2,
+   "moment": "Trúng đòn",
+   "length": "0.34 s",
+   "feel": "gằn cụt, giáp sắt",
+   "volumeDb": -7,
+   "pitchVariance": 0.08
+  },
+  {
+   "id": "stagger_groan",
+   "clips": {
+    "stagger": [
+     40
+    ]
+   },
+   "priority": 2,
+   "moment": "Choáng: khuỵu gối, chống đao",
+   "length": "1.1 s",
+   "feel": "rên trầm, sắt nện sàn",
+   "volumeDb": -3,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "rise_growl",
+   "clips": {
+    "recover": [
+     60
+    ]
+   },
+   "priority": 2,
+   "moment": "Hết choáng: chống đao đứng dậy, gầm",
+   "length": "0.95 s",
+   "feel": "thở phì rồi gầm",
+   "volumeDb": -4,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "death_groan",
+   "clips": {
+    "defeated": [
+     20
+    ]
+   },
+   "priority": 1,
+   "moment": "Chết: tiếng gầm cạn dần",
+   "length": "1.5 s",
+   "feel": "gầm vỡ, chìm sâu",
+   "volumeDb": -2,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "death_knee",
+   "clips": {
+    "defeated": [
+     640
+    ]
+   },
+   "priority": 1,
+   "moment": "Quỳ một gối, đao cắm xuống",
+   "length": "0.5 s",
+   "feel": "sắt dày, đá",
+   "volumeDb": -4,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "death_ash",
+   "clips": {
+    "defeated": [
+     1950
+    ]
+   },
+   "priority": 1,
+   "moment": "Tan thành tro",
+   "length": "1.2 s",
+   "feel": "sắt rã, lửa tối, thì thầm",
+   "volumeDb": -4,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "rust_bleed",
+   "event": "bleed",
+   "priority": 2,
+   "moment": "Rust: hero dính một tầng Bleed",
+   "length": "0.35 s",
+   "feel": "rách ướt",
+   "volumeDb": -7,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "rust_burst",
+   "event": "rust",
+   "priority": 1,
+   "moment": "Rust: tầng thứ 3 nổ",
+   "length": "0.6 s",
+   "feel": "ướt, gỉ nghiến",
+   "volumeDb": -4,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "rust_heal_choke",
+   "event": "rustHeal",
+   "priority": 2,
+   "moment": "Hồi máu bị Rust cắt nửa",
+   "length": "0.4 s",
+   "feel": "sắt chạy ngược, nghẹn",
+   "volumeDb": -7,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "carapace_ignite",
+   "event": "carapaceOn",
+   "priority": 1,
+   "moment": "Gai lưng bốc lửa",
+   "length": "0.5 s",
+   "feel": "lửa gầm",
+   "volumeDb": -4,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "carapace_glance",
+   "event": "carapaceHit",
+   "priority": 2,
+   "moment": "Đòn chém bị gai đỡ bớt",
+   "length": "0.35 s",
+   "feel": "sắt, xương",
+   "volumeDb": -6,
+   "pitchVariance": 0.05
+  }
+ ]
 }

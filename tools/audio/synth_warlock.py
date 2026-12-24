@@ -1,154 +1,161 @@
 #!/usr/bin/env python3
-"""Placeholder sounds for the Lantern Warlock, synthesised by code (numpy only): one wav per cue of tools/audio/warlock_cues.json.
+"""Sounds of the Lantern Warlock: he never raises his voice. He whispers, and what he whispers to answers. The soul fire hisses and speaks, the imps cackle and shriek,
+the demon behind the gate is the largest throat among the normal enemies. The lantern is iron and glass. Recordings and tools: beast_kit.py.
 
-  python3 tools/audio/synth_warlock.py <out folder> [cue id ...]
+  python3 tools/audio/synth_warlock.py <out folder> [cue id ...]     (needs numpy and GStreamer)
   then  python3 tools/audio/wire_enemy_cues.py wire <out folder> --manifest tools/audio/warlock_cues.json
-
-Built on synth_cues.py and synth_malvok.py (voice). A hooded summoner: soul fire with whispers in it, the floor cracking,
-imps, the hell gate, a horned demon that roars, slams the stones and breathes. Stand-ins until real recordings with the same cue ids replace them. Deterministic.
 """
-import json
 import sys
-import zlib
-from pathlib import Path
 
 import numpy as np
+import synth_althea as mix
+from beast_kit import N, armour, back, bare, blade, bloom, cross, dried, edge, fit, grain, haunt, level, main, place, rock, shape, strike, swell, take, throat, under, weight
 
-HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
-from synth_cues import (N, SR, ad, band, bell, boom, chime, crackle, finish, fire_roar, glide, length_of, lp, metal, noise, place,  # noqa: E402,F401
-                        rumble, shatter, sine, sweep, tt, whisper, whoosh, write_wav)
-from synth_malvok import creak, rubble, scrape, voice, wet  # noqa: E402,F401
-
-LOUD: set = {"wl_slam", "wl_rise", "wl_crush", "wl_claw", "wl_gate", "wl_roar", "wl_quake", "wl_breath", "wl_glass", "wl_shut"}   # the blows: pushed hard, the rest stays under them
-
-
-def drive(x: np.ndarray, k: float) -> np.ndarray:
-    """Overdriven: the bass gets overtones a phone's speaker can play, and the body stands up against the peak."""
-    x = x / (np.abs(x).max() + 1e-9); return np.tanh(x * k) / np.tanh(k)
+WHISPER, SCREAMS, DEMONIC, GROAN = 234044, 211872, 438989, 414136
+ROAR, DEMON, BEAST, LAUGH, SHRIEK = 85568, 515856, 469123, 205751, 202100
+LANTERN, GLASS, CHAIN, CLANK, BONE, RIP = 411530, 802591, 871033, 616492, 574752, 522168
+ROCK, DEBRIS, FALL, FIRE = 524312, 703247, 109360, 157616
 
 
-def phone(x: np.ndarray) -> np.ndarray:
-    """Weight a small speaker can carry: half of the power under 160 Hz at most, the rest moved up into the punch and the crack."""
-    lo, mid, hi = band(x, 0, 160), band(x, 160, 900), band(x, 900, 0); e = lambda q: float(np.mean(q ** 2)) + 1e-12; t = e(lo) + e(mid) + e(hi)
-    lo = lo * min(1.0, np.sqrt(0.42 * t / e(lo))); mid = mid * min(4.0, max(1.0, np.sqrt(0.36 * t / e(mid)))); hi = hi * min(3.5, max(1.0, np.sqrt(0.20 * t / e(hi)))); return np.tanh((lo + mid + hi) / np.abs(lo + mid + hi).max() * 1.8)
+def murmur(L, r, a=0.5, pitch=0.72, dark=0.6):
+    """His voice: two whispers over one another, dragged down, with something breathing beneath."""
+    x = level(fit(take(WHISPER, a, a + L * pitch + 0.05, pitch, 180, 5000, 0.02, 0.08), L)) + 0.8 * level(fit(take(DEMONIC, a, a + L * 0.62 + 0.05, 0.62, 120, 3500, 0.02, 0.08), L))
+    return x + dark * level(under(L, r, 50, 0.85, 0.8))
 
 
-def impact(L: float, r, f: float = 120.0, weight: float = 1.0, stones: float = 0.6) -> np.ndarray:
-    """A blow with force: a hard crack, the punch behind it, a sub that drops, and what it broke falling after."""
-    o = np.zeros(N(L)); crack = band(noise(0.045, r), 900, 9000) * ad(0.045, 0.0003, 0.02, 3.0)
-    place(o, crack * 1.1, 0); place(o, band(noise(0.11, r), 180, 1600) * ad(0.11, 0.0006, 0.06, 2.0) * 1.2, 0.002)
-    place(o, sine(glide(f * 3.2, f * 0.62, 0.13)) * ad(0.13, 0.0008, 0.09, 1.6) * 1.5 * weight, 0.001)
-    sub = min(L * 0.85, 0.75); place(o, sine(glide(f * 0.95, f * 0.30, sub)) * ad(sub, 0.004, sub * 0.8, 1.7) * 1.5 * weight, 0.012)
-    o = drive(o, 2.6)
-    if stones > 0: place(o, rubble(L * 0.85, r, 34, 160.0, 2400.0) * stones, 0.07); place(o, band(noise(L * 0.8, r), 120, 900) * ad(L * 0.8, 0.02, L * 0.6, 1.6) * 0.30 * stones, 0.04)
+def moan(L, r, a=0.1, pitch=(0.8, 0.5), dark=0.8):
+    """When he is hurt the whisper cracks and there is a man's groan in it."""
+    return throat(GROAN, a, L, r, pitch, 0.5, 90, 2600, (18, 46), 2.0) + 0.45 * murmur(L, r, 0.9, 0.7, 0.0) + dark * level(under(L, r, 50, 0.75, 0.6))
+
+
+def demon(L, r, a=0.1, pitch=(0.62, 0.5), rough=0.6):
+    """The horned one: a dragon's roar and a demon's, an octave down, torn."""
+    return throat(ROAR, a, L, r, pitch, rough, 50, 2600, (14, 40)) + 0.7 * throat(BEAST, a, L, r, (pitch[0] * 0.9, pitch[1] * 0.9), rough, 70, 3000, (18, 50)) + 0.8 * level(under(L, r, 40, 0.75, 0.6))
+
+
+def imp(L, r, pitch=(0.95, 0.8), a=0.0):
+    return throat(LAUGH, a, L, r, pitch, 0.5, 220, 4200, (30, 70), 2.0) + 0.5 * throat(SHRIEK, 0.62, L, r, (pitch[0] * 0.8, pitch[1] * 0.8), 0.4, 250, 4500, (30, 80)) + 0.35 * level(under(L, r, 62, 0.8, 0.4))
+
+
+def soul(L, a=0.1, pitch=0.85):
+    """Blue fire: it hisses rather than roars, and there are voices in it."""
+    f = level(fit(mix.voidfire(a, a + L * pitch + 0.1, pitch, 0.02, 0.12), L))
+    return level(cross(f, take(SCREAMS, 1.0, 3.0, 0.8, 200, 6000), 0.7, 28)) + 0.5 * f
+
+
+def iron(size=1.0):
+    """The lantern's iron, dull."""
+    o = np.zeros(N(0.4))
+    place(o, shape(take(CLANK, 0.1, 0.45, 0.5, 180, 3200), 0.015, 0.03 * size), 0, 0.9)
+    place(o, shape(take(637099, 0.0, 0.4, 0.7, 120, 3000), 0.02, 0.04 * size), 0, 0.8)
     return o
-
-
-def soul(L: float, r, f0: float = 330.0) -> np.ndarray:
-    """The lantern's fire: a thin hollow flame with whispers in it."""
-    o = np.zeros(N(L))
-    place(o, fire_roar(L, 260, 2400, 9.0, r) * ad(L, L * 0.12, L * 0.8, 1.2) * 0.7, 0)
-    place(o, whisper(L, r) * ad(L, L * 0.3, L * 0.6, 1.0) * 0.4, 0)
-    place(o, sine(glide(f0 * 1.5, f0, L)) * ad(L, L * 0.2, L * 0.7, 1.4) * 0.10, 0)
-    return o
-
-
-def beast(L: float, f0: float, r, drop: float, rough: float) -> np.ndarray:
-    """The thing in the gate: two throats an octave apart over a rumble."""
-    e = ad(L, L * 0.12, L * 0.8, 0.8); return (voice(L, f0, r, (340, 800, 1900), rough=rough, drop=drop, vib=6.0) + 0.7 * voice(L, f0 * 0.5, r, (240, 620, 1500), rough=rough, drop=drop, vib=4.0)) * e + rumble(L, 140, r) * e * 0.5
 
 
 def build(cid: str, L: float, r) -> np.ndarray:
     o = np.zeros(N(L))
-    if cid == "wl_slam":   # the lantern's iron foot driven into the stones, its glass ringing
-        place(o, impact(L, r, 150.0, 0.9, 0.35), 0)
-        place(o, metal(L, 420, 0.16, r) * 0.55, 0.002); place(o, metal(L, 1130, 0.09, r) * 0.30, 0.002)
-        place(o, chime(L * 0.8, 2300, 0.10, r) * 0.12, 0.02)
-    elif cid == "wl_soulfire":
-        place(o, soul(L, r), 0)
-    elif cid == "wl_rise":   # the floor bulges, then bursts
-        place(o, drive(rumble(L, 190, r) * ad(L, L * 0.30, L * 0.65, 1.0), 3.0) * 0.7, 0)
-        place(o, impact(L * 0.75, r, 110.0, 1.0, 0.9) * 1.0, L * 0.22)
-    elif cid == "wl_crush":   # it slams shut on him, bone on bone
-        place(o, impact(L, r, 125.0, 1.2, 0.25), 0)
-        for k in range(5): place(o, drive(band(noise(0.045, r), 500, 5200) * ad(0.045, 0.0004, 0.02), 3.0) * (0.75 - 0.1 * k), 0.05 + 0.042 * k)
-        place(o, creak(L * 0.8, r, 620.0) * 0.45, 0.08)
-    elif cid == "wl_throw":
-        place(o, whoosh(L, 350, 2600, r, peak=0.35, width=0.3) * 0.8, 0)
-        place(o, soul(L, r, 420.0) * 0.5, 0)
-    elif cid == "wl_imp":   # a small throat, all spite
-        place(o, voice(L, 640, r, (1200, 2500, 4100), rough=0.8, drop=1.4, vib=17.0) * ad(L, 0.02, L * 0.8, 0.8), 0)
-        place(o, band(noise(L, r), 2500, 7000) * ad(L, 0.05, L * 0.5) * 0.2, 0)
-    elif cid == "wl_claw":   # flesh torn by three claws
-        place(o, impact(L * 0.7, r, 165.0, 0.7, 0.0) * 0.8, 0)
-        for k in range(3): place(o, drive(scrape(0.17, r, 900, 8500, 2100.0) * ad(0.17, 0.002, 0.11, 1.6), 2.4) * (0.9 - 0.15 * k), 0.028 * k)
-        place(o, wet(0.18, r) * 0.7, 0.03)
-    elif cid == "wl_gate":   # the air ripped open like a sheet, the deep opening behind it
-        place(o, drive(scrape(L * 0.4, r, 350, 7500, 700.0) * ad(L * 0.4, 0.004, L * 0.34, 1.2), 3.0) * 0.8, 0)
-        place(o, impact(L * 0.9, r, 92.0, 1.3, 0.5), 0.09)
-        place(o, drive(rumble(L, 170, r) * ad(L, L * 0.30, L * 0.65, 0.9), 2.6) * 0.75, 0)
-        place(o, soul(L * 0.8, r, 220.0) * 0.35, L * 0.2)
-    elif cid == "wl_roar":
-        place(o, drive(beast(L, 84, r, 0.70, 0.95), 3.2), 0)
-        place(o, band(noise(L, r), 500, 3400) * ad(L, L * 0.10, L * 0.7, 1.0) * 0.28, 0)
+    if cid == "wl_whisper":   # he speaks to the lantern
+        place(o, murmur(L, r) * swell(L, 0.1, 0.25), 0)
+        place(o, fit(take(LANTERN, 0.2, 0.2 + L, 1.0, 400, 3500, 0.05, 0.2), L), 0, 0.35)
+    elif cid == "wl_slam":   # the lantern's foot into the stones
+        place(o, iron(1.4), 0, 1.0)
+        place(o, weight(L, 1.2), 0, 0.8)
+        place(o, rock(L, r, 0.9), 0, 0.6)
+        o = strike(bare(dried(o, 0.14, 0.08), 1.8, 0.8), edge(0.2, 0.7, 0.8), 0, 0.7, 0.2)
+    elif cid == "wl_soulfire":   # it spills out and runs over the floor to him
+        place(o, bloom(soul(L), 0.05, L * 0.45, 0.14), 0, 1.0)
+        place(o, haunt(L, 0.12, r, 0.8, 0.3, 1.0), 0, 0.6)
+    elif cid == "wl_rise":   # the hand comes up through the seal: stone, sinew, a growl from below
+        place(o, rock(L, r, 1.0), 0, 0.6)
+        place(o, level(fit(take(FALL, 0.0, 0.7, 0.55, 50, 1800, 0.05, 0.2), L)), 0, 0.5)
+        place(o, demon(L, r, 0.5, (0.5, 0.62), 0.8) * swell(L, 0.2, 0.15), 0, 0.8)
+        place(o, shape(take(BONE, 0.05, 0.5, 0.6, 150, 3500), 0.1, 0.08), 0.08, 0.5)
+        o = bare(o, 1.6, 0.8)
+    elif cid == "wl_crush":   # it closes; the grip bites 120 ms in
+        place(o, armour(L - 0.12, r, 1.5, 0.4), 0.12, 0.8)
+        for t, g, p in ((0.0, 1.0, 0.62), (0.05, 0.7, 0.75), (0.11, 0.5, 0.55)):
+            place(o, shape(take(BONE, 0.05 + t, 0.4 + t, p, 150, 4000), 0.02, 0.035), 0.12 + t, g)
+        place(o, weight(L - 0.12, 1.5), 0.12, 0.8)
+        o = bare(dried(o, 0.4, 0.1), 2.0, 0.65)
+        place(o, haunt(L, 0.12, r, 0.7, 0.26, 1.1), 0, 0.8)
+        o = strike(o, edge(0.25, 1.2, 0.85), 0.12, 1.2, 0.35)
+    elif cid == "wl_throw":   # the lantern swung, two gouts of fire thrown out of it
+        place(o, take(475135, 0.04, 0.6, 0.95, 100, 3000, 0.02, 0.15), 0, 0.8)
+        place(o, bloom(soul(L - 0.08, 0.2, 1.0), 0.02, 0.08, 0.1), 0.08, 0.9)
+        place(o, fit(take(LANTERN, 0.2, 0.6, 1.0, 400, 3500, 0.02, 0.15), L), 0, 0.4)
+    elif cid == "wl_imp":   # the small one, quick and spiteful
+        place(o, imp(L, r) * swell(L, 0.03, 0.15), 0)
+    elif cid == "wl_imp_big":   # the larger one, waiting, then leaping
+        place(o, (imp(L, r, (0.7, 0.62), 0.4) + 0.5 * throat(442817, 0.1, L, r, (0.6, 0.7), 0.7, 120, 2600)) * swell(L, 0.06, 0.15), 0)
+    elif cid == "wl_claw":   # talons: three edges almost as one, 150 ms in
+        o = blade(L, r, 0.15, 1.2, 0.8, 1.15, 1.5, 0.85, 0.18, 0.8, 0.8 * fit(shape(take(RIP, 0.0, 0.35, 0.8, 200, 4500), 0.03, 0.05), 0.3), 0.09)
+        for t in (0.0, 0.03):
+            place(o, edge(0.15, 0.4, 1.3), 0.09 + t, 0.45)
+    elif cid == "wl_gate":   # the world torn open behind him, two horns of stone driven up through the floor
+        place(o, back(level(fit(take(567241, 0.2, 0.7, 0.6, 50, 3000), 0.18))) * swell(0.18, 0.16, 0.01, 2.0), 0, 0.6)
+        place(o, rock(L - 0.18, r, 1.6), 0.18, 0.8)
+        place(o, shape(take(RIP, 0.0, 0.8, 0.42, 80, 3500), 0.2, 0.15), 0.18, 0.7)
+        place(o, weight(L - 0.18, 1.8), 0.18, 0.7)
+        place(o, bloom(soul(L - 0.2, 0.0, 0.6), 0.1, 0.35, 0.2), 0.2, 0.7)
+        o = bare(o, 1.7, 0.75)
+        place(o, haunt(L, 0.18, r, 0.6, 0.45, 1.4), 0, 0.7)
+    elif cid == "wl_roar":   # the horned one puts its head through
+        place(o, demon(L, r) * swell(L, 0.05, 0.35), 0)
     elif cid == "wl_swing":
-        place(o, whoosh(L, 140, 3400, r, peak=0.82, width=0.34, bw=1.7), 0); place(o, drive(rumble(L, 240, r) * ad(L, L * 0.8, L * 0.18, 1.0), 2.0) * 0.5, 0)
-    elif cid == "wl_quake":   # the hand goes through the floor
-        place(o, impact(L, r, 98.0, 1.5, 1.0), 0)
-        place(o, impact(L * 0.7, r, 70.0, 1.0, 0.5) * 0.55, 0.055)
-        place(o, drive(rumble(L, 130, r) * ad(L, 0.01, L * 0.8, 1.2), 2.8) * 0.45, 0.03)
-    elif cid == "wl_inhale":
-        place(o, whoosh(L, 300, 3800, r, peak=0.88, width=0.5, bw=1.1) * 0.8, 0)
-        place(o, sine(glide(160, 520, L)) * ad(L, L * 0.85, L * 0.1, 1.0) * 0.14, 0)
-    elif cid == "wl_breath":   # the river of fire
-        e = np.minimum(1.0, np.minimum(tt(L) / 0.05, (L - tt(L)) / 0.28).clip(0, 1))
-        place(o, drive(fire_roar(L, 80, 4600, 17.0, r) * e, 2.8), 0); place(o, impact(0.5, r, 105.0, 1.1, 0.0) * 0.9, 0)
-        place(o, beast(L, 62, r, 0.9, 0.9) * 0.45 * e, 0)
-        place(o, impact(0.6, r, 95.0, 1.2, 0.5) * 1.0, 0.24)   # it reaches him
-    elif cid == "wl_shut":   # sucked shut, a dull clap
-        place(o, whoosh(L * 0.7, 2600, 260, r, peak=0.75, width=0.45) * 0.6, 0)
-        place(o, impact(L * 0.45, r, 88.0, 1.0, 0.0), L * 0.55)
-    elif cid == "wl_groan":
-        place(o, voice(L, 150, r, (420, 900, 2100), rough=0.6, drop=0.72, vib=5.0) * ad(L, 0.05, L * 0.8, 0.8), 0)
-    elif cid == "wl_deathcry":   # a breath that breaks off
-        place(o, voice(L * 0.65, 190, r, (480, 1100, 2300), rough=0.8, drop=0.55, vib=7.0) * ad(L * 0.65, 0.03, L * 0.55, 0.8), 0)
-        place(o, whisper(L * 0.5, r) * 0.7, L * 0.45)
-    elif cid == "wl_glass":
-        place(o, impact(L * 0.5, r, 170.0, 0.6, 0.0) * 0.7, 0)
-        place(o, shatter(L * 0.9, r, 1500.0, 8500.0, 26) * 0.9, 0)
-        place(o, metal(L, 520, 0.12, r) * 0.35, 0)
-        place(o, metal(L * 0.5, 610, 0.06, r) * 0.25, 0.2)
-    elif cid == "wl_drag":   # the fire takes him, the whispers go down with him
-        place(o, soul(L, r, 260.0), 0)
-        place(o, rumble(L, 130, r) * ad(L, L * 0.3, L * 0.6, 1.0) * 0.6, 0)
-        place(o, voice(L * 0.6, 120, r, (380, 820, 1900), rough=0.8, drop=0.5, vib=4.0) * ad(L * 0.6, 0.1, L * 0.45, 1.0) * 0.4, 0.15)
-        place(o, crackle(L, 22, r, 1100, 2.0) * 0.4, 0)
+        place(o, take(475135, 0.04, 0.6, 0.6, 50, 1800, 0.03, 0.12), 0, 1.0)
+        place(o, level(under(L, r, 50, 0.8, 0.8)) * swell(L, 0.12, 0.06), 0, 0.4)
+        o = bare(o, 2.0, 0.7)
+    elif cid == "wl_quake":   # the open hand on the stones, 100 ms in
+        place(o, rock(L - 0.1, r, 1.7), 0.1, 0.9)
+        place(o, weight(L - 0.1, 1.8), 0.1, 0.9)
+        place(o, armour(0.5, r, 1.4, 0.4), 0.1, 0.6)
+        place(o, shape(take(FALL, 0.0, 0.5, 0.62, 60, 1800), 0.05, 0.07), 0.1, 0.6)
+        o = bare(dried(o, 0.4, 0.13), 1.6, 0.8)
+        place(o, haunt(L, 0.1, r, 0.6, 0.3, 0.9), 0, 0.6)
+        o = strike(o, edge(0.3, 1.4, 0.8), 0.1, 1.2, 0.35)
+    elif cid == "wl_inhale":   # the fire drawn down into the throat
+        place(o, back(soul(L, 0.1, 0.8)) * swell(L, L * 0.9, 0.03, 1.8), 0, 1.0)
+        place(o, demon(L, r, 0.8, (0.45, 0.7), 0.9) * swell(L, L * 0.85, 0.05, 1.3), 0, 0.6)
+    elif cid == "wl_breath":   # the breath: it opens in a moment and burns on
+        place(o, bloom(level(fit(take(FIRE, 0.1, 0.1 + L * 0.62, 0.62, 60, 5500, 0.02, 0.2), L)), 0.04, L * 0.5, 0.18), 0, 1.0)
+        place(o, bloom(soul(L, 0.0, 0.7), 0.05, L * 0.55, 0.18), 0, 0.9)
+        place(o, demon(L, r, 0.2, (0.6, 0.48), 0.8) * swell(L, 0.05, 0.4), 0, 0.7)
+        place(o, weight(0.5, 1.4), 0.22, 0.6)
+        o = strike(bare(o, 1.6, 0.8), edge(0.25, 0.9, 0.8), 0.24, 0.6, 0.15)
+    elif cid == "wl_shut":   # the gate falls to
+        place(o, back(soul(0.2, 0.1, 0.9)) * swell(0.2, 0.18, 0.01, 1.6), 0, 0.7)
+        place(o, rock(L - 0.18, r, 1.1), 0.18, 0.8)
+        place(o, weight(L - 0.18, 1.2), 0.18, 0.7)
+        o = bare(dried(o, 0.36, 0.1), 1.8, 0.75)
+    elif cid == "wl_hurt":
+        place(o, moan(L, r, 0.2, (1.0, 0.7), 0.4) * swell(L, 0.012, L * 0.7), 0, 1.0)
+        place(o, fit(take(LANTERN, 0.3, 0.7, 1.1, 400, 3500, 0.005, 0.15), L), 0.02, 0.5)
+    elif cid == "wl_groan":   # Break: he reels, the lantern hits the stones (0.68 s), he hangs on it
+        place(o, moan(0.85, r) * swell(0.85, 0.03, 0.45), 0.02, 1.0)
+        place(o, iron(1.1), 0.64, 0.8)
+        place(o, weight(L - 0.64, 0.8), 0.64, 0.5)
+        place(o, murmur(L - 0.7, r, 1.4, 0.6, 0.6) * swell(L - 0.7, 0.08, 0.2), 0.7, 0.45)
+    elif cid == "wl_kindle":   # the flame leaps up in the glass, and he with it
+        place(o, murmur(L, r, 0.3, 0.8, 0.8) * swell(L, 0.35, 0.25), 0, 0.8)
+        place(o, bloom(soul(L - 0.06, 0.1, 0.9), 0.04, 0.3, 0.15), 0.06, 0.8)
+        place(o, demon(L - 0.42, r, 0.4, (0.55, 0.6), 0.8) * swell(L - 0.42, 0.06, 0.25), 0.42, 0.5)
+    elif cid == "wl_deathcry":   # the one time he is loud: the whisper torn into a cry
+        place(o, moan(L, r, 0.1, (1.05, 0.5), 0.8) * swell(L, 0.01, 0.45), 0, 1.0)
+        place(o, throat(420682, 0.2, 0.6, r, (0.6, 0.42), 0.6, 150, 3500, (26, 60)) * swell(0.6, 0.02, 0.35), 0.02, 0.7)
+    elif cid == "wl_glass":   # it falls, breaks, and what was shut in it is out
+        place(o, iron(1.2), 0, 0.8)
+        place(o, shape(take(GLASS, 0.0, 0.6, 0.72, 500, 6500), 0.03, 0.08), 0.01, 0.9)
+        place(o, weight(0.3, 0.6), 0, 0.4)
+        place(o, bloom(soul(L - 0.1, 0.1, 0.95), 0.05, 0.2, 0.15), 0.1, 0.7)
+    elif cid == "wl_drag":   # black hands, chains, the fire closing over him; all his whispers leave at once
+        place(o, demon(L, r, 0.3, (0.5, 0.4), 0.9) * swell(L, 0.35, 0.6), 0, 0.6)
+        place(o, level(fit(take(CHAIN, 0.1, 0.1 + L * 0.6, 0.6, 120, 3200, 0.1, 0.3), L)) * swell(L, 0.2, 0.7), 0, 0.5)
+        place(o, bloom(soul(L, 0.0, 0.6), 0.2, L * 0.5, 0.3), 0, 0.8)
+        place(o, level(fit(take(SCREAMS, 1.5, 1.5 + L * 0.75, 0.75, 250, 5000, 0.2, 0.5), L)) * swell(L, 0.5, 0.6), 0, 0.7)
+        o = bare(o, 1.4, 0.8)
     else:
-        raise SystemExit(f"no synth recipe for cue '{cid}'")
+        raise SystemExit(f"no recipe for cue '{cid}'")
     return o
 
 
-def main() -> int:
-    if len(sys.argv) < 2:
-        print(__doc__)
-        return 2
-    out = Path(sys.argv[1])
-    out.mkdir(parents=True, exist_ok=True)
-    only = set(sys.argv[2:])
-    cues = json.loads((HERE / "warlock_cues.json").read_text(encoding="utf-8"))["cues"]
-    done = 0
-    for cue in cues:
-        if only and cue["id"] not in only:
-            continue
-        r = np.random.default_rng(zlib.crc32(("warlock:" + cue["id"]).encode()))
-        x = build(cue["id"], length_of(cue), r)
-        if cue["id"] in LOUD: x = phone(x)
-        write_wav(out / f"{cue['id']}.wav", finish(x, cue["id"], -9.5 if cue["id"] in LOUD else -16.0))
-        done += 1
-    print(f"synthesised {done} cue(s) into {out}")
-    return 0
-
-
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main("warlock", "warlock_cues.json", build, {"wl_slam", "wl_crush", "wl_claw", "wl_quake", "wl_gate", "wl_breath"}, {"wl_whisper", "wl_throw", "wl_swing", "wl_inhale", "wl_hurt", "wl_shut"}))

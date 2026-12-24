@@ -1,88 +1,112 @@
 #!/usr/bin/env python3
-"""Placeholder sounds for the Kobold Mage, synthesised by code (numpy only): one wav per cue of tools/audio/kobold_cues.json.
+"""Sounds of the Kobold Mage: a small, spiteful throat with something large behind it, and a fire that is alive. He mutters, the flame is drawn into the staff out of a
+hole in the world, leaves with a rush and opens on the hero with a growl (never struck like a drum, never swelling again like a bubble).
+Recordings and tools: beast_kit.py.
 
-  python3 tools/audio/synth_kobold.py <out folder> [cue id ...]
+  python3 tools/audio/synth_kobold.py <out folder> [cue id ...]     (needs numpy and GStreamer)
   then  python3 tools/audio/wire_enemy_cues.py wire <out folder> --manifest tools/audio/kobold_cues.json
-
-Built on synth_cues.py and synth_malvok.py (voice). A fire mage: flames gathering and roaring, fireballs thrown and bursting, a
-reptile hiss and shriek, the staff dropped and its flame hissing out, embers. Stand-ins until real recordings with the same cue ids replace them. Deterministic.
 """
-import json
 import sys
-import zlib
-from pathlib import Path
 
 import numpy as np
+import synth_althea as mix
+from beast_kit import N, back, bare, bloom, cross, darken, dried, edge, fit, grain, haunt, level, main, place, rock, shape, swell, take, throat, under, weight
 
-HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
-from synth_cues import (N, SR, ad, band, bell, boom, chime, crackle, finish, fire_roar, glide, length_of, lp, metal, noise, place,  # noqa: E402,F401
-                        rumble, shatter, sine, sweep, tt, whisper, whoosh, write_wav)
-from synth_malvok import creak, rubble, scrape, voice, wet  # noqa: E402,F401
-
-LOUD: set = {"kob_burst", "kob_ash"}   # cue ids mixed hotter than the rest
+MUTTER, SHRIEK, DEATH, SNARL = 442817, 202100, 249813, 442815
+SHORT_FIRE, FLASH, LIT, FIRE_WALL = 267887, 539972, 260555, 186932
+WHISPER, ROCK, DEBRIS, CLANK, WOOD = 438989, 524312, 703247, 616492, 385966
+LEAD = 0.09   # a burst is drawn in this long before it opens: its cues start that much earlier
 
 
-def flames(L: float, r, lo: float = 300.0, hi: float = 2600.0) -> np.ndarray:
-    """A burning roar: band noise with a slow swell and crackles on top."""
+def voice(L, r, rec=SNARL, a=0.0, pitch=(0.8, 0.7), rough=0.6, dark=0.5):
+    """A goblin's rasp, whispered over, and the thing that lends him the fire underneath."""
+    v = throat(rec, a, L, r, pitch, rough, 130, 3400, (26, 70), 2.2)
+    w = level(fit(take(WHISPER, 0.5 + a, 0.5 + a + L, 0.85, 500, 5000, 0.02, 0.08), L))
+    return v + 0.22 * w + dark * level(under(L, r, 58, 0.85, 0.5))
+
+
+def flame(L, a=0.1, pitch=0.8, hi=5200):
+    """Fire that speaks: a torn flame with the whispers in it."""
+    f = fit(mix.voidfire(a, a + L * pitch + 0.1, pitch, 0.02, 0.12), L)
+    return level(cross(f, take(WHISPER, 0.4, 2.0, 0.7, 150, 6000), 0.6, 30)) if hi > 3000 else level(darken(f, hi, hi * 0.5, 0.3))
+
+
+def crackle(L, r, rate=60):
+    """Sparks and splinters: short dry ticks out of the falling debris, thinning out."""
+    x = fit(take(DEBRIS, 0.1, 0.1 + L, 1.25, 900, 7000, 0.005, L * 0.6), L)
+    return level(x) * np.exp(-np.arange(N(L)) / 44100 / (L * 0.4))
+
+
+def burst(L, r, size):
+    """The ball opens on him: drawn in, a hard torn front, the growl, the fire going dark."""
     o = np.zeros(N(L))
-    place(o, band(noise(L, r), lo, hi) * ad(L, L * 0.2, L * 0.7, 1.0) * 0.6, 0)
-    place(o, crackle(L, 26, r, 900, 2.0) * 0.5, 0)
-    return o
+    place(o, mix.voidblast(L, r, size, LEAD), 0, 1.0)
+    place(o, bloom(fit(take(SHORT_FIRE, 0.04, 0.9, 0.8, 80, 6000, 0.002, 0.1), L - LEAD), 0.008, 0.07 * size, 0.09 * size), LEAD, 0.8)
+    place(o, weight(L - LEAD, 0.9 * size), LEAD, 0.35)
+    place(o, edge(0.25, 0.8, 0.85), LEAD, 0.6)
+    place(o, crackle(L - LEAD, r), LEAD + 0.02, 0.4)
+    return bare(o, 3.2, 0.6)
 
 
 def build(cid: str, L: float, r) -> np.ndarray:
     o = np.zeros(N(L))
-    if cid == "kob_charge":   # fire gathering at the staff's head: a rising hiss, crackles
-        place(o, flames(L, r, 500, 3800) * ad(L, L * 0.7, L * 0.3, 0.8) * 0.9, 0)
-        place(o, sine(glide(220, 520, L)) * ad(L, L * 0.6, L * 0.4, 1.0) * 0.12, 0)
-    elif cid == "kob_cast":   # the fireball thrown: a puff of flame and a rushing whoosh
-        place(o, band(noise(0.08, r), 200, 2500) * ad(0.08, 0.002, 0.05) * 0.9, 0)
-        place(o, whoosh(L, 300, 3800, r, peak=0.25, width=0.3, bw=1.5) * 0.8, 0.02)
-        place(o, crackle(L * 0.8, 30, r, 1200, 2.0) * 0.3, 0.03)
-    elif cid == "kob_burst":   # a crisp fiery blast with embers
-        place(o, boom(L * 0.6, 160, 70, 0.08, r, thump=0.6) * 0.7, 0)
-        place(o, band(noise(L * 0.5, r), 400, 5000) * ad(L * 0.5, 0.001, 0.12) * 0.8, 0)
-        place(o, crackle(L, 40, r, 1500, 2.0) * 0.45, 0.02)
-    elif cid == "kob_orb":   # the orb hanging and burning, a low hum under it
-        place(o, flames(L, r, 200, 1800) * 0.7, 0)
-        place(o, sine(glide(110, 95, L)) * ad(L, 0.1, L * 0.8, 1.0) * 0.25, 0)
-    elif cid == "kob_hiss":   # a hoarse reptile hiss
-        place(o, band(noise(L, r), 2500, 8000) * ad(L, 0.03, L * 0.85, 0.8) * 0.6, 0)
-        place(o, voice(L * 0.6, 150, r, (600, 1400, 2700), rough=0.9, drop=0.8) * ad(L * 0.6, 0.02, L * 0.5, 0.8) * 0.4, 0)
-    elif cid == "kob_shriek":   # a choked shriek
-        place(o, voice(L, 330, r, (750, 1600, 3000), rough=0.7, drop=0.55, vib=10.0) * ad(L, 0.02, L * 0.8, 0.8) * 0.8, 0)
-    elif cid == "kob_douse":   # the staff knocking on the stones, the flame hissing out
-        for at, g in ((0.0, 0.8), (0.14, 0.45), (0.24, 0.25)):
-            place(o, band(noise(0.05, r), 160, 1900) * ad(0.05, 0.0005, 0.025) * g, at)
-        place(o, band(noise(L, r), 2000, 7000) * ad(L, 0.02, L * 0.9, 0.9) * 0.4, 0.05)
-    elif cid == "kob_ash":   # embers crackling as he burns to ash, a dry gust
-        place(o, crackle(L, 34, r, 1100, 2.0) * 0.7, 0)
-        place(o, band(noise(L, r), 300, 2500) * ad(L, 0.15, L * 0.75, 0.8) * 0.35, 0.05)
+    if cid == "kob_chant":   # he mutters to the staff
+        place(o, voice(L, r, MUTTER, 0.05, (0.72, 0.82), 0.7, 0.6) * swell(L, 0.08, 0.2), 0)
+    elif cid == "kob_charge":   # the flame drawn out of the air into the staff
+        place(o, back(flame(L, 0.1, 1.0)) * swell(L, L * 0.9, 0.03, 1.8), 0, 1.0)
+        place(o, back(under(L, r, 60, 0.7, 0.8)) * swell(L, L * 0.9, 0.04, 1.4), 0, 0.5)
+    elif cid == "kob_cast":   # it leaves: a rush with a growl in it
+        place(o, bloom(flame(L, 0.2, 1.0), 0.02, 0.07, 0.09), 0, 1.0)
+        place(o, take(475135, 0.05, 0.6, 1.1, 110, 3000, 0.015, 0.2), 0, 0.8)
+        place(o, mix.push(L, r, 1.3), 0, 0.6)
+        place(o, haunt(L, 0.05, r, 0.9, 0.12, 0.5), 0, 0.4)
+    elif cid == "kob_orb":   # it hangs in the air and burns, breathing
+        x = flame(L, 0.2, 0.7) * grain(L, r, 5, 14, 0.5) + 0.6 * level(under(L, r, 50, 1.0, 0.9))
+        place(o, x * swell(L, 0.2, 0.3), 0)
+    elif cid == "kob_burst":
+        o = dried(burst(L, r, 1.0), LEAD + 0.16, 0.1)
+    elif cid == "kob_burst_big":   # the comet: the floor goes with it
+        o = burst(L, r, 1.8)
+        place(o, rock(L - LEAD, r, 1.4), LEAD, 0.6)
+        o = dried(o, LEAD + 0.28, 0.14)
+    elif cid == "kob_comet":   # the last one tears loose, larger, and he screeches it on
+        place(o, bloom(flame(L, 0.1, 0.75), 0.03, 0.14, 0.12), 0, 1.0)
+        place(o, take(475135, 0.05, 0.7, 0.8, 80, 2600, 0.02, 0.25), 0, 0.9)
+        place(o, mix.push(L, r, 2.2), 0, 0.7)
+        place(o, voice(0.3, r, SHRIEK, 0.62, (0.8, 0.95), 0.4, 0.3) * swell(0.3, 0.02, 0.15), 0.0, 0.55)
+        o = bare(o, 2.2, 0.75)
+    elif cid == "kob_hurt":
+        place(o, voice(L, r, SHRIEK, 0.62, (1.0, 0.72), 0.4, 0.4) * swell(L, 0.01, L * 0.75), 0, 1.0)
+        place(o, shape(take(WOOD, 0.18, 0.5, 0.85, 150, 3000), 0.015, 0.03), 0, 0.4)
+    elif cid == "kob_groan":   # Break: he totters, his legs go (0.6 s), he hangs on the staff
+        place(o, voice(0.75, r, SNARL, 0.1, (0.85, 0.55), 0.8, 0.8) * swell(0.75, 0.03, 0.4), 0.03, 1.0)
+        place(o, weight(L - 0.55, 0.8), 0.56, 0.7)
+        place(o, shape(take(CLANK, 0.1, 0.4, 0.5, 200, 2800), 0.012, 0.025), 0.57, 0.3)
+        place(o, take(DEBRIS, 0.1, 0.5, 1.0, 200, 3000, 0.01, 0.2, 0.08), 0.58, 0.3)
+    elif cid == "kob_rise":   # up the staff, a snap of the jaws, the staff thumped down (0.62 s): the flame flares up
+        place(o, voice(0.55, r, MUTTER, 0.1, (0.65, 0.95), 0.7, 0.7) * swell(0.55, 0.25, 0.1), 0, 0.8)
+        place(o, shape(take(CLANK, 0.1, 0.4, 0.45, 160, 2400), 0.02, 0.03), 0.6, 0.6)
+        place(o, weight(0.3, 0.7), 0.6, 0.5)
+        place(o, bloom(flame(L - 0.6, 0.2, 0.9), 0.03, 0.08, 0.09), 0.6, 0.9)
+    elif cid == "kob_shriek":   # the last of him: a shriek that falls into the other voice
+        place(o, voice(0.7, r, DEATH, 0.45, (0.85, 0.5), 0.5, 0.5) * swell(0.7, 0.01, 0.35), 0, 1.0)
+        place(o, under(L - 0.15, r, 54, 0.6, 0.9) * swell(L - 0.15, 0.15, 0.4), 0.15, 0.7)
+    elif cid == "kob_douse":   # the staff goes over; its flame dies in smoke
+        place(o, shape(take(CLANK, 0.1, 0.45, 0.48, 180, 2800), 0.012, 0.03), 0, 0.8)
+        place(o, shape(take(WOOD, 0.18, 0.5, 0.6, 120, 2400), 0.02, 0.03), 0.1, 0.5)
+        x = take(438989, 0.6, 0.6 + L, 0.6, 1200, 7000, 0.05, L * 0.6)
+        place(o, x * np.exp(-np.arange(len(x)) / 44100 / 0.16), 0.06, 0.45)
+    elif cid == "kob_ash":   # his own fire comes out from under the robe and burns him down
+        place(o, bloom(flame(L, 0.0, 0.62), 0.12, 0.5, 0.3), 0, 1.0)
+        place(o, mix.voidblast(0.9, r, 1.2, 0.0), 0.04, 0.5)
+        place(o, under(L, r, 46, 0.65, 1.0) * swell(L, 0.2, 0.7), 0, 0.7)
+        place(o, crackle(L, r), 0.1, 0.6)
+        o = bare(o, 1.8, 0.75)
+        place(o, haunt(L, 0.5, r, 0.6, 0.35, 1.2), 0, 0.4)
     else:
-        raise SystemExit(f"no synth recipe for cue '{cid}'")
+        raise SystemExit(f"no recipe for cue '{cid}'")
     return o
 
 
-def main() -> int:
-    if len(sys.argv) < 2:
-        print(__doc__)
-        return 2
-    out = Path(sys.argv[1])
-    out.mkdir(parents=True, exist_ok=True)
-    only = set(sys.argv[2:])
-    cues = json.loads((HERE / "kobold_cues.json").read_text(encoding="utf-8"))["cues"]
-    done = 0
-    for cue in cues:
-        if only and cue["id"] not in only:
-            continue
-        r = np.random.default_rng(zlib.crc32(("kobold:" + cue["id"]).encode()))
-        x = build(cue["id"], length_of(cue), r)
-        write_wav(out / f"{cue['id']}.wav", finish(x, cue["id"], -13.0 if cue["id"] in LOUD else -15.0))
-        done += 1
-    print(f"synthesised {done} cue(s) into {out}")
-    return 0
-
-
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main("kobold", "kobold_cues.json", build, {"kob_burst", "kob_burst_big"}, {"kob_chant", "kob_charge", "kob_orb", "kob_hurt", "kob_douse"}))

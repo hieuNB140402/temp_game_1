@@ -1,7 +1,24 @@
 {
- "_doc": "Sound cues of the Lantern Warlock: one file per id (id.wav / .m4a / .mp3 ...). tools/audio/wire_enemy_cues.py wire <folder> --manifest tools/audio/warlock_cues.json converts what is there and wires data/audio.json \"enemies\" (tools/audio/synth_warlock.py makes placeholder wavs for every cue). clips: rig clip -> ms from the clip's start (the blow is the clip's `hit`). event: a battle event of the enemy. priority 1 = core, 2 = optional.",
+ "_doc": "Sound cues of the Lantern Warlock: one file per id (id.wav / .m4a / .mp3 ...). tools/audio/wire_enemy_cues.py wire <folder> --manifest tools/audio/warlock_cues.json converts what is there and wires data/audio.json \"enemies\" (tools/audio/synth_warlock.py mixes them from recordings). clips: rig clip -> ms from the clip's start (the blow is the clip's `hit`). event: a battle event of the enemy. priority 1 = core, 2 = optional.",
  "enemy": "enemy_lantern_warlock",
  "cues": [
+  {
+   "id": "wl_whisper",
+   "clips": {
+    "atk_wgrasp": [
+     20
+    ],
+    "atk_wimps_1": [
+     20
+    ]
+   },
+   "priority": 2,
+   "moment": "Thì thầm với cây đèn",
+   "length": "0.55 s",
+   "feel": "nhiều giọng thì thầm, trầm",
+   "volumeDb": -7,
+   "pitchVariance": 0.05
+  },
   {
    "id": "wl_slam",
    "clips": {
@@ -11,178 +28,189 @@
    },
    "priority": 1,
    "moment": "Nện đèn xuống sàn",
-   "length": "0.5 s",
-   "feel": "kim loại đập đá nặng, kính rung",
-   "volumeDb": -4.0,
+   "length": "0.45 s",
+   "feel": "sắt cùn, đá",
+   "volumeDb": -3,
    "pitchVariance": 0.05
   },
   {
    "id": "wl_soulfire",
    "clips": {
     "atk_wgrasp": [
-     460
+     450
     ],
     "atk_wgate_1": [
-     330
+     60
     ]
    },
    "priority": 2,
-   "moment": "Lửa hồn bùng ra",
-   "length": "0.7 s",
-   "feel": "lửa phụt, lẫn tiếng thì thầm",
-   "volumeDb": -9.0,
+   "moment": "Lửa hồn tràn ra, chạy trên sàn",
+   "length": "0.75 s",
+   "feel": "rít, có tiếng người",
+   "volumeDb": -7,
    "pitchVariance": 0.05
   },
   {
    "id": "wl_rise",
    "clips": {
     "atk_wgrasp": [
-     760
+     820
     ]
    },
    "priority": 1,
    "moment": "Tay quỷ trồi lên",
-   "length": "0.6 s",
-   "feel": "đá nứt, bật tung từ dưới đất",
-   "volumeDb": -4.0,
+   "length": "0.5 s",
+   "feel": "đá nứt, gầm từ dưới",
+   "volumeDb": -5,
    "pitchVariance": 0.05
   },
   {
    "id": "wl_crush",
    "clips": {
     "atk_wgrasp": [
-     1300
+     1180
     ]
    },
    "priority": 1,
-   "moment": "Tay quỷ bóp chặt",
-   "length": "0.6 s",
-   "feel": "xương nghiến, dập trầm nặng",
-   "volumeDb": -2.0,
+   "moment": "Tay quỷ bóp chặt, chạm ở 120 ms",
+   "length": "0.75 s",
+   "feel": "xương gãy, đanh, gió ma",
+   "volumeDb": 0,
    "pitchVariance": 0.05
   },
   {
    "id": "wl_throw",
    "clips": {
     "atk_wimps_1": [
-     420
+     400
     ]
    },
    "priority": 2,
    "moment": "Vung đèn ném lửa",
    "length": "0.4 s",
-   "feel": "vút gió, lửa phần phật",
-   "volumeDb": -9.0,
+   "feel": "gió, lửa rít",
+   "volumeDb": -6,
    "pitchVariance": 0.05
   },
   {
    "id": "wl_imp",
    "clips": {
     "atk_wimps_1": [
-     700
-    ],
-    "atk_wimps_2": [
-     180
+     640
     ]
    },
    "priority": 1,
-   "moment": "Tiểu quỷ rít lên",
-   "length": "0.4 s",
-   "feel": "tiếng rít chói, khàn, nhỏ con",
-   "volumeDb": -8.0,
+   "moment": "Tiểu quỷ nhỏ cười rít",
+   "length": "0.45 s",
+   "feel": "cười khằng khặc",
+   "volumeDb": -5,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "wl_imp_big",
+   "clips": {
+    "atk_wimps_2": [
+     40
+    ]
+   },
+   "priority": 1,
+   "moment": "Tiểu quỷ lớn gầm gừ rồi nhảy",
+   "length": "0.42 s",
+   "feel": "trầm hơn, gằn",
+   "volumeDb": -4,
    "pitchVariance": 0.05
   },
   {
    "id": "wl_claw",
    "clips": {
     "atk_wimps_1": [
-     1240
+     1090
     ],
     "atk_wimps_2": [
-     560
+     410
     ]
    },
    "priority": 1,
-   "moment": "Tiểu quỷ cào",
-   "length": "0.35 s",
-   "feel": "xoẹt ba vệt, sắc, đầm",
-   "volumeDb": -4.0,
+   "moment": "Tiểu quỷ cào, chạm ở 150 ms",
+   "length": "0.55 s",
+   "feel": "vuốt đanh, rách, gió ma",
+   "volumeDb": -1,
    "pitchVariance": 0.05
   },
   {
    "id": "wl_gate",
    "clips": {
     "atk_wgate_1": [
-     210
+     50
     ]
    },
    "priority": 1,
    "moment": "Cổng địa ngục xé ra",
-   "length": "1.2 s",
-   "feel": "xé toạc, rền trầm mở rộng dần",
-   "volumeDb": -3.0,
+   "length": "1.15 s",
+   "feel": "không gian rách, đá, tiếng gào",
+   "volumeDb": -2,
    "pitchVariance": 0.05
   },
   {
    "id": "wl_roar",
    "clips": {
     "atk_wgate_1": [
-     880
+     760
     ]
    },
    "priority": 1,
    "moment": "Quỷ sừng gầm",
-   "length": "0.9 s",
-   "feel": "gầm rất trầm, vang trong cổng",
-   "volumeDb": -3.0,
+   "length": "0.6 s",
+   "feel": "rồng gầm hạ một quãng tám",
+   "volumeDb": -4,
    "pitchVariance": 0.05
   },
   {
    "id": "wl_swing",
    "clips": {
     "atk_wgate_1": [
-     1240
+     1200
     ],
     "atk_wgate_2": [
-     410
+     370
     ]
    },
    "priority": 2,
    "moment": "Tay quỷ bổ xuống",
    "length": "0.25 s",
-   "feel": "gió xé nặng, rất nhanh",
-   "volumeDb": -7.0,
+   "feel": "gió nặng",
+   "volumeDb": -6,
    "pitchVariance": 0.05
   },
   {
    "id": "wl_quake",
    "clips": {
     "atk_wgate_1": [
-     1430
+     1362
     ],
     "atk_wgate_2": [
-     600
+     532
     ]
    },
    "priority": 1,
-   "moment": "Tay quỷ đập vỡ sàn",
+   "moment": "Tay quỷ đập vỡ sàn, chạm ở 100 ms",
    "length": "0.9 s",
-   "feel": "nổ trầm, đá vỡ và rơi",
-   "volumeDb": -1.0,
+   "feel": "đanh, đá vỡ, trầm sâu",
+   "volumeDb": 0,
    "pitchVariance": 0.05
   },
   {
    "id": "wl_inhale",
    "clips": {
     "atk_wgate_3": [
-     260
+     230
     ]
    },
    "priority": 2,
    "moment": "Quỷ hút lửa vào họng",
    "length": "0.45 s",
-   "feel": "hút gió ngược, cao dần",
-   "volumeDb": -9.0,
+   "feel": "lửa chạy ngược",
+   "volumeDb": -6,
    "pitchVariance": 0.05
   },
   {
@@ -193,76 +221,111 @@
     ]
    },
    "priority": 1,
-   "moment": "Phun luồng lửa hồn",
-   "length": "1.1 s",
-   "feel": "lửa phụt mạnh, gầm liên tục",
-   "volumeDb": -3.0,
+   "moment": "Phun luồng lửa hồn, trúng ở 240 ms",
+   "length": "1.15 s",
+   "feel": "lửa gầm, tiếng quỷ",
+   "volumeDb": -1,
    "pitchVariance": 0.05
   },
   {
    "id": "wl_shut",
    "clips": {
     "atk_wgate_3": [
-     1780
+     1720
     ]
    },
    "priority": 2,
    "moment": "Cổng khép lại",
    "length": "0.5 s",
-   "feel": "hút sập, tắt gọn",
-   "volumeDb": -7.0,
+   "feel": "đá sập, khô",
+   "volumeDb": -7,
    "pitchVariance": 0.05
   },
   {
+   "id": "wl_hurt",
+   "clips": {
+    "hurt": [
+     0
+    ],
+    "hurt_stunned": [
+     0
+    ]
+   },
+   "priority": 2,
+   "moment": "Trúng đòn",
+   "length": "0.34 s",
+   "feel": "rên cụt, đèn lắc",
+   "volumeDb": -8,
+   "pitchVariance": 0.08
+  },
+  {
    "id": "wl_groan",
-   "event": "staggered",
-   "priority": 1,
-   "moment": "Vỡ thế",
-   "length": "0.6 s",
-   "feel": "rên nghẹn trong mũ trùm",
-   "volumeDb": -8.0,
+   "clips": {
+    "stagger": [
+     40
+    ]
+   },
+   "priority": 2,
+   "moment": "Choáng: loạng choạng, chống đèn",
+   "length": "1 s",
+   "feel": "rên chìm xuống thành thì thầm",
+   "volumeDb": -5,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "wl_kindle",
+   "clips": {
+    "recover": [
+     40
+    ]
+   },
+   "priority": 2,
+   "moment": "Hết choáng: lửa bùng, đứng dậy",
+   "length": "0.9 s",
+   "feel": "thì thầm dâng lên, lửa",
+   "volumeDb": -6,
    "pitchVariance": 0.05
   },
   {
    "id": "wl_deathcry",
    "clips": {
     "defeated": [
-     60
+     40
     ]
    },
    "priority": 1,
    "moment": "Kêu lúc gục",
-   "length": "0.8 s",
-   "feel": "hơi thở khàn đứt quãng",
-   "volumeDb": -7.0,
+   "length": "0.85 s",
+   "feel": "thì thầm xé thành tiếng thét",
+   "volumeDb": -3,
    "pitchVariance": 0.05
   },
   {
    "id": "wl_glass",
    "clips": {
     "defeated": [
-     780
+     790
     ]
    },
    "priority": 1,
    "moment": "Đèn rơi vỡ",
-   "length": "0.6 s",
-   "feel": "kính vỡ, kim loại lăn",
-   "volumeDb": -5.0,
+   "length": "0.55 s",
+   "feel": "sắt, kính vỡ, lửa thoát",
+   "volumeDb": -4,
    "pitchVariance": 0.05
   },
   {
    "id": "wl_drag",
    "clips": {
     "defeated": [
-     1080
+     1060
     ]
    },
    "priority": 1,
    "moment": "Tay quỷ kéo xuống lửa",
-   "length": "1.7 s",
-   "feel": "lửa hồn cháy, thì thầm xa dần",
-   "volumeDb": -7.0,
+   "length": "1.85 s",
+   "feel": "xích, gầm, lửa, trăm giọng",
+   "volumeDb": -3,
    "pitchVariance": 0.05
   }
  ]

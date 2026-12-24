@@ -1,110 +1,187 @@
 {
- "_doc": "Sound cues of the Gargoyle Spearman (Crypt Lancer): one file per id (id.wav / .m4a / .mp3 ...). tools/audio/wire_enemy_cues.py wire <folder> --manifest tools/audio/spearman_cues.json converts what is there and wires data/audio.json \"enemies\" (tools/audio/synth_spearman.py makes placeholder wavs for every cue). clips: rig clip -> ms from the clip's start (the blow is the clip's `hit`). event: a battle event of the enemy. priority 1 = core, 2 = optional.",
+ "_doc": "Sound cues of the Gargoyle Spearman (Crypt Lancer): one file per id (id.wav / .m4a / .mp3 ...). tools/audio/wire_enemy_cues.py wire <folder> --manifest tools/audio/spearman_cues.json converts what is there and wires data/audio.json \"enemies\" (tools/audio/synth_spearman.py mixes them from recordings). clips: rig clip -> ms from the clip's start (the blow is the clip's `hit`). event: a battle event of the enemy. priority 1 = core, 2 = optional.",
  "enemy": "enemy_spearman",
  "cues": [
+  {
+   "id": "spear_wake",
+   "clips": {
+    "atk_sthrust_1": [
+     60
+    ],
+    "atk_scombo_1": [
+     60
+    ]
+   },
+   "priority": 2,
+   "moment": "Mở chiêu: hai hơi gằn rồi lao tới",
+   "length": "0.72 s",
+   "feel": "gằn qua kẽ răng, khẽ",
+   "volumeDb": -7,
+   "pitchVariance": 0.05
+  },
   {
    "id": "spear_draw",
    "clips": {
     "atk_sthrust_1": [
-     760
+     700
     ],
     "atk_scombo_1": [
-     720
-    ],
-    "atk_scombo_2": [
-     120
+     660
     ]
    },
    "priority": 2,
-   "moment": "Đâm, combo: ghìm lại, kéo giáo về sau; xoay giáo qua đầu trước cú bổ",
-   "length": "0.5 s",
-   "feel": "đá cọ đá, cán gỗ kẽo kẹt, gầm gừ khẽ",
-   "volumeDb": -9.0,
+   "moment": "Ghìm lại, kéo giáo về sau",
+   "length": "0.35 s",
+   "feel": "gỗ và đá cọ nhau, tiếng gằn siết lại",
+   "volumeDb": -8,
    "pitchVariance": 0.05
   },
   {
    "id": "spear_thrust",
    "clips": {
     "atk_sthrust_1": [
-     990
+     880
     ],
     "atk_scombo_1": [
-     940
+     830
     ]
    },
    "priority": 1,
-   "moment": "Nhát đâm giáo dài, rít trúng ngay lúc chạm",
-   "length": "0.35 s",
-   "feel": "vút dài, mũi thép rít, cộc gỗ",
-   "volumeDb": -6.0,
+   "moment": "Nhát đâm giáo dài, chạm ở 200 ms",
+   "length": "0.7 s",
+   "feel": "gió dài, mũi thép hẹp và gắt, gió ma",
+   "volumeDb": -1,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "spear_whirl",
+   "clips": {
+    "atk_scombo_2": [
+     150
+    ]
+   },
+   "priority": 2,
+   "moment": "Combo: xoay giáo qua đầu",
+   "length": "0.55 s",
+   "feel": "gió quay hai vòng",
+   "volumeDb": -9,
    "pitchVariance": 0.05
   },
   {
    "id": "spear_cut",
    "clips": {
     "atk_scombo_2": [
-     630
+     520
     ]
    },
    "priority": 1,
-   "moment": "Combo: bổ giáo từ trên xuống sàn",
-   "length": "0.4 s",
-   "feel": "vút rộng nặng, thép rít, gió",
-   "volumeDb": -6.0,
+   "moment": "Combo: bổ giáo xuống sàn, chạm ở 200 ms",
+   "length": "0.95 s",
+   "feel": "thép đanh, đá vỡ, gió ma",
+   "volumeDb": 0,
    "pitchVariance": 0.05
   },
   {
-   "id": "spear_growl",
-   "event": "staggered",
-   "priority": 2,
-   "moment": "Bị choáng",
-   "length": "0.6 s",
-   "feel": "gầm khàn như đá nghiến",
-   "volumeDb": -8.0,
-   "pitchVariance": 0.05
-  },
-  {
-   "id": "spear_shriek",
+   "id": "spear_hurt",
    "clips": {
-    "defeated": [
+    "hurt": [
+     0
+    ],
+    "hurt_stunned": [
+     0
+    ]
+   },
+   "priority": 2,
+   "moment": "Trúng đòn",
+   "length": "0.32 s",
+   "feel": "sủa cụt, đá văng",
+   "volumeDb": -8,
+   "pitchVariance": 0.09
+  },
+  {
+   "id": "spear_groan",
+   "clips": {
+    "stagger": [
      40
     ]
    },
    "priority": 2,
-   "moment": "Chết: thét khàn",
-   "length": "0.6 s",
-   "feel": "rít khàn, gãy",
-   "volumeDb": -7.0,
-   "pitchVariance": 0.04
+   "moment": "Choáng: chống giáo, khuỵu gối",
+   "length": "1.05 s",
+   "feel": "gằn vỡ, chìm xuống; cán giáo, gối nện sàn",
+   "volumeDb": -5,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "spear_rise",
+   "clips": {
+    "recover": [
+     60
+    ]
+   },
+   "priority": 2,
+   "moment": "Hết choáng: chống giáo đứng dậy, đớp vào hero",
+   "length": "0.85 s",
+   "feel": "gầm gừ rồi đớp",
+   "volumeDb": -6,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "spear_death",
+   "clips": {
+    "defeated": [
+     30
+    ]
+   },
+   "priority": 1,
+   "moment": "Chết: tiếng gằn xé toạc rồi tắt",
+   "length": "1.25 s",
+   "feel": "rách, chìm dần",
+   "volumeDb": -4,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "spear_fall",
+   "clips": {
+    "defeated": [
+     740,
+     1190
+    ]
+   },
+   "priority": 1,
+   "moment": "Hai gối, rồi ngực đập xuống sàn",
+   "length": "0.55 s",
+   "feel": "đá đổ, khô",
+   "volumeDb": -6,
+   "pitchVariance": 0.05
   },
   {
    "id": "spear_clatter",
    "clips": {
     "defeated": [
-     1500
+     1650
     ]
    },
    "priority": 2,
-   "moment": "Chết: giáo tuột tay rơi xuống đá",
-   "length": "0.5 s",
-   "feel": "cán gỗ đập đá nảy hai lần, mũi thép leng keng",
-   "volumeDb": -8.0,
-   "pitchVariance": 0.04
+   "moment": "Giáo rơi xuống đá",
+   "length": "0.4 s",
+   "feel": "gỗ và sắt, cùn",
+   "volumeDb": -9,
+   "pitchVariance": 0.05
   },
   {
    "id": "spear_crumble",
    "clips": {
     "defeated": [
-     1200,
-     1700
+     1690
     ]
    },
    "priority": 1,
-   "moment": "Ngã xuống đá rồi vỡ vụn thành bụi",
-   "length": "0.8 s",
-   "feel": "đá đổ, sỏi lăn, bụi",
-   "volumeDb": -6.0,
-   "pitchVariance": 0.04
+   "moment": "Vỡ thành đá vụn",
+   "length": "1.05 s",
+   "feel": "đá nứt nhanh, sỏi chảy, hơi thở tối",
+   "volumeDb": -3,
+   "pitchVariance": 0.05
   }
  ]
 }

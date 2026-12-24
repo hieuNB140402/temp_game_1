@@ -121,8 +121,8 @@ func test_data() -> void:
 	var vi: Dictionary = _json("res://data/i18n/vi_battle.json")
 	chk("his name and moves have their Vietnamese", vi.has("Demon Grasp") and vi.has("Imp Rush") and vi.has("Hellgate") and _json("res://data/i18n/vi_data_b.json").has("Lantern Warlock"))
 	var snd: Dictionary = (_json("res://data/audio.json")["enemies"] as Dictionary).get(ID, {}) as Dictionary
-	chk("every attack clip and the death have sounds, the Break too", ["atk_wgrasp", "atk_wimps_1", "atk_wimps_2", "atk_wgate_1", "atk_wgate_2", "atk_wgate_3", "defeated"].all(
-			func(c: String) -> bool: return (snd.get("clips", {}) as Dictionary).has(c)) and (snd.get("events", {}) as Dictionary).has("staggered"))
+	chk("every attack clip and the death have sounds, the stagger too", ["atk_wgrasp", "atk_wimps_1", "atk_wimps_2", "atk_wgate_1", "atk_wgate_2", "atk_wgate_3", "defeated"].all(
+			func(c: String) -> bool: return (snd.get("clips", {}) as Dictionary).has(c)) and (snd.get("clips", {}) as Dictionary).has("stagger"))
 
 
 func test_pools() -> void:

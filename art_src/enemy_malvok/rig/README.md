@@ -59,13 +59,12 @@ with it, pull the cleaver free; dodge-only, 1.4 s to impact), `hurt`, `defeated`
 - A battle capture (layout, Trọng Trảm landing and dodged, the death): `godot --path . --resolution 540x960 --fixed-fps 30 -s res://tools/rig/malvok_shot.gd -- <out dir>`.
 
 ## Sounds
-Temporary code-synth sounds (29, `tools/audio/synth_malvok.py`, cues in `tools/audio/malvok_cues.json`) are in `assets/audio/sfx/enemies/enemy_malvok/` and
-timed on his clips in `data/audio.json` `enemies.enemy_malvok` (`clips`: layers from the clip's start; `events`: stagger and the passives). `EnemySfx` plays them.
-Each cue (when, how long, how it should feel) is in `docs/audio_cues_malvok.md`; real files replace them with `python3 tools/audio/wire_enemy_cues.py wire <folder>`.
+30 cues of his own (`tools/audio/synth_malvok.py`, mixed from recordings, approved 2026-12-24; cues in `tools/audio/malvok_cues.json`) are in `assets/audio/sfx/enemies/enemy_malvok/` and
+timed on his clips in `data/audio.json` `enemies.enemy_malvok` (`clips`: layers from the clip's start; `events`: the passives). `EnemySfx` plays them. Spec 04, "The enemies' sounds".
 If a clip's timing changes in `malvok_moves.py`, move its cue times in `malvok_cues.json` and run `wire` again.
 
 ## Still to do
-The owner's real sound files. The moves, the AI, the two passives and the temporary sounds are in the game.
+Nothing: the moves, the AI, the two passives and the sounds are in the game.
 
 ## Rework, one item at a time (approved 2026-12-23, Task 20.21)
 

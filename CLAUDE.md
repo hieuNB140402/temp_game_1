@@ -7,7 +7,7 @@ Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
   encryption, safe area). It also says which spec in `docs/ai_specs/` to read for each feature.
 - `.claude/rules/scene-files.md`: before hand-editing `.tscn`, `.tres`, `.uid`, `project.godot` or `export_presets.cfg`.
-- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.46).
+- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.47).
 - `docs/TODO.md`: what is still open, in Vietnamese.
 
 ## Working with the owner
@@ -252,11 +252,13 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
   The older `sovereign.py`, `waning.py`, `wick.py` and `smooth.py` are now only its helpers. His taste: strong and large but not busy (few shards and rings), wakes that flow and thin out, real chains with weight, gold fire that dies violet (brown looks like mud), nothing over her face or body.
   Force comes from speed gathered before the blow, a beat of darkness (`dim`) just before the last one, fire along the cut, cracked floor and thrown stones. A hit-stop halts a sheet but not the layers' timers: count it off in a sheet that runs through one. `CURSED=1` in `althea_sound.gd` films the layers that need her curse and mark.
 
+**The enemies' sounds (PLAN Task 20.47, 2026-12-24):** all eight redone from CC0 recordings (`art_src/enemy_sounds/`, `tools/audio/beast_kit.py`, spec 04 "The enemies' sounds"), a voice of its own for each. His taste for a cut: a hard edge clearly in front, real weight behind it, something ghostly in the wind;
+  for a voice: deep, thick, torn, dark, never a plain animal. A cue starts before its contact (its lead is in the manifest's `moment`): after changing a clip, retime it and look at the frame it lands on.
+
 **Open, in the owner's order:**
 1. **Pixel 3:** the bot ran clean there on 2026-12-22 at 60 fps; the 30 fps setting and a Samurai fight are not measured yet.
-2. **Real sounds:** Diêm La Trảm (Yama's Slash) has the owner's own sound since 2026-12-22, and Valeria, Althea and Aldric have theirs. The others are code-synth placeholders,
-   swapped in with `tools/audio/wire_cues.py` / `wire_enemy_cues.py`
-   when the owner sends real files.
+2. **Real sounds:** Diêm La Trảm (Yama's Slash) has the owner's own sound since 2026-12-22, and Valeria, Althea, Aldric and the eight enemies have theirs. The Samurai's others are code-synth placeholders,
+   swapped in with `tools/audio/wire_cues.py` when the owner sends real files.
 3. **Aldric:** his unlock price, and a balance sim of his numbers (all temporary).
 4. **The other enemies,** 2 bosses among them: they wait for the owner's assets.
 5. **Performance, what is left:** frame p95 21.3 ms (budget 18), hitches 2.0 a minute (0.5): the first SHOP tap, opening UPGRADE, RETRY BATTLE, changing hero.

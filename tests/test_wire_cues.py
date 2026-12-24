@@ -87,9 +87,9 @@ with tempfile.TemporaryDirectory() as tmp:
     r = erun("wire", str(efiles))
     chk("enemy wire succeeds and reports 3 files", r.returncode == 0 and "converted 3 file(s)" in r.stdout)
     mv = json.loads((root / "data" / "audio.json").read_text(encoding="utf-8"))["enemies"]["enemy_malvok"]
-    chk("a cue on two clips lands on both, in clip time", mv["clips"]["atk_cleave"]["layers"] == [{"key": "malvok_cleave_slam", "delayMs": 1850}]
-        and mv["clips"]["atk_cleave_chain"]["layers"] == [{"key": "malvok_cleave_slam", "delayMs": 1000}])
-    chk("the rake on Claw and the first Ripper hit", mv["clips"]["atk_claw"]["layers"][0]["delayMs"] == 1140 and mv["clips"]["atk_ripper_1"]["layers"][0]["delayMs"] == 1400)
+    chk("a cue on two clips lands on both, in clip time", mv["clips"]["atk_cleave"]["layers"] == [{"key": "malvok_cleave_slam", "delayMs": 1650}]
+        and mv["clips"]["atk_cleave_chain"]["layers"] == [{"key": "malvok_cleave_slam", "delayMs": 800}])
+    chk("the rake on Claw and the first Ripper hit", mv["clips"]["atk_claw"]["layers"][0]["delayMs"] == 1060 and mv["clips"]["atk_ripper_1"]["layers"][0]["delayMs"] == 1320)
     chk("an event cue lands in events", mv["events"] == {"bleed": {"layers": [{"key": "malvok_rust_bleed", "delayMs": 0}]}})
     chk("only clips with a sound are listed", set(mv["clips"]) == {"atk_cleave", "atk_cleave_chain", "atk_claw", "atk_ripper_1", "atk_ripper_3"})
     v = subprocess.run([sys.executable, str(PROJECT / ".agents/skills/content-balancing/scripts/validate_data.py"), "--data-dir", str(root / "data")], capture_output=True, text=True)
@@ -98,6 +98,6 @@ with tempfile.TemporaryDirectory() as tmp:
     erun("wire", str(efiles))
     mv = json.loads((root / "data" / "audio.json").read_text(encoding="utf-8"))["enemies"]["enemy_malvok"]
     chk("an enemy cue without a sound is removed again", "atk_cleave" not in mv["clips"] and "atk_claw" in mv["clips"])
-    chk("enemy status counts the cues with a sound", "2/29" in erun("status").stdout)
+    chk("enemy status counts the cues with a sound", "2/30" in erun("status").stdout)
 print("WIRETEST pass=%d fail=%d" % (ok, bad))
 sys.exit(1 if bad else 0)

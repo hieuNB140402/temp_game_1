@@ -307,6 +307,19 @@ def length_of(cue) -> float:
     return float(str(cue["length"]).split()[0])
 
 
+def rubble(d, r, count=18, lo=90.0, hi=900.0):
+    """Stones landing: many short low knocks spread over the sound."""
+    out = np.zeros(N(d))
+    for _ in range(count):
+        t0 = r.uniform(0.0, d * 0.75)
+        k = min(0.09, d - t0)
+        if k <= 0.005:
+            continue
+        knock = band(noise(k, r), lo * r.uniform(0.8, 1.6), hi * r.uniform(0.7, 1.4)) * np.exp(-tt(k) / r.uniform(0.008, 0.025))
+        place(out, knock * r.uniform(0.2, 1.0) * (1 - t0 / d), t0)
+    return out
+
+
 def write_wav(path: Path, x: np.ndarray) -> None:
     with wave.open(str(path), "wb") as w:
         w.setnchannels(1)
