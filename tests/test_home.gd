@@ -31,7 +31,7 @@ func _initialize() -> void:
 	home = load("res://scenes/home/MainHome.tscn").instantiate() as MainHome
 	root.add_child(home)
 	await _wait(20)
-	test_top_bar(); await test_boost(); await test_shop_ads(); test_stage(); test_afk()
+	test_top_bar(); await test_boost(); await test_shop_ads(); test_stage(); test_afk(); await test_today_and_goal()
 	home.queue_free()
 	await _wait(3)
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://test_home_tmp.dat"))
@@ -137,6 +137,42 @@ func test_stage() -> void:
 	hv.afk_pressed.connect(func() -> void: got.append("afk"))
 	afk_tab.pressed.emit()
 	chk("the AFK tab opens the AFK chest", got.size() == 1)
+
+
+func test_today_and_goal() -> void:
+	var hv: HomeStageView = home.home_view
+	var keep: Dictionary = (sm.data as Dictionary).duplicate(true)
+	var cleared: Dictionary = {}
+	sm.data["progression"]["clearedStages"] = cleared
+	sm.data["claimedQuests"] = {}
+	sm.data["inventory"] = []
+	sm.data["adMilestones"]["weeklyAdsWatched"] = 0   # the ads of the tests before finish a quest of their own
+	chk("a new player: the three modes of the day are locked", ["TREASURE", "BOUNTY", "TRIAL"].all(func(m: String) -> bool: return TodayStrip.left(m) == -1))
+	var g: Dictionary = NextGoalBar.pick()
+	chk("... and the first goal is stage 1-1 with its quest's Gold", str(g["kind"]) == "STAGE" and int(g["need"]) == 1 and str(g["currency"]) == "gold" and int(g["amount"]) == 1500)
+	for i: int in range(1, 6): cleared["1:%d" % i] = true
+	chk("1-5 cleared: a map and three bounties, the tower still locked", TodayStrip.left("TREASURE") == 1 and TodayStrip.left("BOUNTY") == 3 and TodayStrip.left("TRIAL") == -1)
+	chk("a finished quest comes first", str(NextGoalBar.pick()["kind"]) == "QUEST")
+	for q: String in ["q_clear_1", "q_clear_3", "q_clear_5"]: sm.data["claimedQuests"][q] = true
+	g = NextGoalBar.pick()
+	chk("then the next stage that opens a mode: 1-10, 5 of 10", str(g["kind"]) == "STAGE" and int(g["have"]) == 5 and int(g["need"]) == 10)
+	hv.today.refresh(); hv.next_goal.refresh()
+	await _wait(3)
+	chk("both strips stand over the hero's head, between the corners", hv.today.position.x >= hv.daily_btn.position.x + hv.daily_btn.size.x and hv.next_goal.position.y >= hv.today.position.y + hv.today.size.y)
+	(hv.today.cells["TRIAL"] as Button).pressed.emit()
+	chk("a locked mode leads to the MODES screen", home.modes_view.visible)
+	home.switch_tab("HOME")
+	(hv.today.cells["BOUNTY"] as Button).pressed.emit()
+	await _wait(3)
+	var boards: Array[Node] = home.find_children("*", "BountySheet", true, false)
+	chk("an open one opens its board", boards.size() == 1)
+	for b: Node in boards: b.queue_free()
+	for st: Dictionary in root.get_node("DataManager").call("get_all_stages"): cleared["%d:%d" % [int(st["chapter"]), int(st["stage"])]] = true
+	sm.data["claimedQuests"]["q_clear_10"] = true
+	chk("everything cleared: the hero's next level", str(NextGoalBar.pick()["kind"]) == "LEVEL")
+	sm.data = keep
+	home.call("_refresh_all")
+	await _wait(3)
 
 
 func test_afk() -> void:

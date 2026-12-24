@@ -831,3 +831,10 @@
   - New: a sound when an enemy is staggered and when it gets up (on the clips; the shared Break sound stays). No balance number, clip or hit time changed.
   - `rubble()` moved from `synth_malvok.py` to `synth_cues.py` (Valeria's sounds borrowed it; her 23 files come out the same, byte for byte). Spec 04, "The enemies' sounds".
   - DoD: all suites, the data checks and two bot runs in a fresh copy; `test_enemy_audio`, `test_wire_cues` and `test_warlock` ask for the new times. Not heard on a phone.
+
+- [x] **Task 20.48: TODAY and the next goal on Home** DONE 2026-12-24
+  - Owner request: "Phía trên của home đang khá trống trải, hãy đề xuất thêm chức năng để lấp chỗ trống". Of four proposals he took the two that need no new numbers; daily quests and a weekly boss were not taken (`build/demo/home_today/`).
+  - `TodayStrip`, between DAILY and QUESTS: what is left of the Treasure Hunt, the Bounties and the Trial Tower, and the time to the new day. A tap opens the mode; a locked one shows the stage that opens it and leads to MODES, like a used up one.
+  - `NextGoalBar`, under it: a finished quest whose reward waits (golden, opens QUESTS), else the next stage that opens a mode or finishes a quest (puts the last open stage over PLAY), else the hero's next level (opens HERO). Both only read what the game already keeps.
+  - The moon hangs a little lower, clear of the strips. The quest check moved from `QuestsPopup` to `NextGoalBar.done`.
+  - DoD: all suites (`test_stand_home` not run, nothing of the enemies changed), layout 612 states in both languages, the data checks and a bot run clean on the final code; `test_home` checks the order of the goals and the taps. Not seen on a phone.

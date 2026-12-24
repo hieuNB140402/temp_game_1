@@ -1,6 +1,6 @@
 class_name HomeStageView
 extends Control
-## The Home screen (no bottom navigation since 2026-12-24). DAILY and QUESTS in the top corners, the chosen hero (changed on the HERO
+## The Home screen (no bottom navigation since 2026-12-24). DAILY and QUESTS in the top corners with TODAY between them and the next goal under it, the chosen hero (changed on the HERO
 ## screen only) on a runed dais between two torches (HomeScenery), and under it one block with common edges (WIDE), the most used lowest,
 ## by the thumb: the name between the AFK chest and SKILLS, the four screens, the stage banner with the CURSED tab, and PLAY.
 
@@ -26,7 +26,7 @@ const BANNER: Vector2 = Vector2(WIDE, 124.0)
 const PLAY_H: float = 146.0
 const TAB_TOUCH: float = 96.0      # a hanging tab is this tall to the finger; the part over the plate above is not drawn
 const TORCHES: Array[Vector2] = [Vector2(176.0, 800.0), Vector2(962.0, 780.0)]   # on the pillars of bg_home.png (1080 x 1920)
-const MOON: Vector2 = Vector2(668.0, 470.0)   # in the gap of its broken vault
+const MOON: Vector2 = Vector2(668.0, 548.0)   # in the gap of its broken vault, clear of the strips above
 
 var hero_preview: UnitActor
 var hero_name_lbl: Label
@@ -35,6 +35,8 @@ var stage_lbl: Label
 var daily_btn: HomeIconButton
 
 var tabs: Dictionary = {}   # screen -> its button
+var today: TodayStrip
+var next_goal: NextGoalBar
 var _quests: HomeIconButton
 var _back: HomeScenery
 var _front: HomeScenery
@@ -61,6 +63,10 @@ func _ready() -> void:
 	add_child(_front)
 	daily_btn = _side_button(self, "DailyBtn", "daily", "DAILY", daily_pressed)
 	_quests = _side_button(self, "QuestsBtn", "quests", "QUESTS", quests_pressed)
+	today = TodayStrip.new()
+	add_child(today)
+	next_goal = NextGoalBar.new()
+	add_child(next_goal)
 	for id: String in TABS: _tab_button(self, id)
 	_build_plate()
 	_build_banner()
@@ -232,6 +238,10 @@ func _relayout() -> void:
 	daily_btn.position = Vector2(18.0, 22.0)
 	_quests.position = Vector2(w - 18.0 - SIDE.x, 22.0)
 	daily_btn.size = SIDE; _quests.size = SIDE
+	today.position = Vector2(18.0 + SIDE.x + 12.0, 22.0)
+	today.size = Vector2(w - 2.0 * today.position.x, SIDE.y)
+	next_goal.position = Vector2(18.0, 22.0 + SIDE.y + 12.0)
+	next_goal.size = Vector2(w - 36.0, 104.0)
 	var play_top: float = h - PLAY_H - 44.0
 	var banner_top: float = play_top - 10.0 - CursedButton.SHOWN - BANNER.y
 	var tabs_top: float = banner_top - 16.0 - TAB_H

@@ -3,6 +3,9 @@
 Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đến 15.7, 16.1, 16.2 đang làm). Việc phát hành chi tiết nằm ở
 `docs/release_checklist_android.md`. Ở đây chỉ gom những việc còn dở, theo thứ tự nên làm.
 
+**Bảng Hôm nay và Mục tiêu ở Home (Task 20.48, 2026-12-24): đã duyệt, đã vào game.** Việc còn lại:
+- [ ] Trên Pixel 3: xem hai dải ở đầu Home, chạm thử từng ô.
+
 **Home bỏ thanh dưới (Task 20.46, 2026-12-24): đã duyệt, đã vào game.** Việc còn lại:
 - [ ] Trên Pixel 3: xem Home mới, nút back góc trên trái ở bốn màn, và phím Back của điện thoại (ở Home thì thoát game).
 

@@ -18,11 +18,11 @@ func refresh() -> void:
 	var sm: Node = get_tree().root.get_node("SaveManager")
 	var data: Dictionary = sm.get("data")
 	var claimed_map: Dictionary = data.get("claimedQuests", {})
-	var quests: Array = _load_quests()
+	var quests: Array = NextGoalBar.quests()
 
 	for q: Dictionary in quests:
 		var qid: String = str(q.get("id", ""))
-		var done: bool = _is_quest_completed(q, data)
+		var done: bool = NextGoalBar.done(q, data)
 		var already: bool = bool(claimed_map.get(qid, false))
 		var row := PanelContainer.new()
 		row.theme_type_variation = "Card"
@@ -58,27 +58,6 @@ func refresh() -> void:
 		btn.pressed.connect(_claim_quest.bind(q))
 		hb.add_child(btn)
 		quest_list.add_child(row)
-
-
-## The quests of data/quests.json (all one-time); an empty list when the file is missing or unreadable.
-func _load_quests() -> Array:
-	if FileAccess.file_exists("res://data/quests.json"):
-		var txt: String = FileAccess.get_file_as_string("res://data/quests.json")
-		var j := JSON.new()
-		if j.parse(txt) == OK and typeof(j.data) == TYPE_DICTIONARY:
-			return j.data.get("quests", [])
-	return []
-
-
-func _is_quest_completed(q: Dictionary, data: Dictionary) -> bool:
-	var qtype: String = str(q.get("type", ""))
-	if qtype == "CLEAR_STAGE":
-		return bool(data.get("progression", {}).get("clearedStages", {}).get(str(q.get("target", "")), false))
-	if qtype == "OWN_GEAR":
-		return (data.get("inventory", []) as Array).size() >= int(q.get("target", 1))
-	if qtype == "WATCH_ADS":
-		return int(data.get("adMilestones", {}).get("weeklyAdsWatched", 0)) >= int(q.get("target", 1))
-	return false
 
 
 func _claim_quest(q: Dictionary) -> void:

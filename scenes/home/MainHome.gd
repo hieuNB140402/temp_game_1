@@ -79,6 +79,9 @@ func _connect_ui() -> void:
 	home_view.play_pressed.connect(_on_play_pressed)
 	home_view.cursed_pressed.connect(_open_cursed_picker)
 
+	home_view.today.picked.connect(_on_today)
+	home_view.next_goal.picked.connect(_on_goal)
+
 	modes_view.abyss_pressed.connect(_launch_abyss)
 	archive_view.section_pressed.connect(_open_archive)
 
@@ -132,6 +135,7 @@ func _open_popup(key: String, scene_path: String) -> void:
 		var inst: Control = packed.instantiate() as Control
 		popup_host.add_child(inst)
 		_popups[key] = inst
+		inst.visibility_changed.connect(func() -> void: if not inst.visible: _refresh_badges())   # something was claimed there
 	var pop: Control = _popups[key]
 	pop.visible = true
 	HomeModals.animate_popup(pop)
@@ -178,8 +182,28 @@ func _refresh_badges() -> void:
 	var dl: Dictionary = rs.call("get_daily_login_status")
 	home_view.set_daily(bool(dl.get("canClaim", false)))
 	home_view.set_afk(int((rs.call("preview_afk_rewards") as Dictionary).get("gold", 0)))
+	home_view.today.refresh()
+	home_view.next_goal.refresh()
 	home_view.set_dot("ARCHIVE", ArchiveBook.has_waiting())
 	home_view.set_dot("HERO", HeroLevels.free_points(str((_root_node("SaveManager").get("data").get("roster", {}) as Dictionary).get("selectedHeroId", ""))) > 0)
+
+
+## A mode on the TODAY strip: its board, or the MODES screen while there is nothing to start (locked, used up, one more for an ad).
+func _on_today(mode: String) -> void:
+	if TodayStrip.left(mode) <= 0: switch_tab("MODES"); return
+	match mode:
+		"TREASURE": modes_view._on_treasure()
+		"BOUNTY": modes_view.open_bounty()
+		"TRIAL": modes_view.open_trial()
+
+
+func _on_goal(goal: Dictionary) -> void:
+	match str(goal.get("kind", "")):
+		"QUEST": _open_popup("quests", "res://scenes/home/QuestsPopup.tscn")
+		"LEVEL": switch_tab("HERO")
+		"STAGE":
+			_shift_stage(99)   # the last open stage is the way there: it stands over PLAY
+			UiMotion.pulse(home_view.find_child("PlayBtn", true, false) as Control)
 
 
 ## A "+" on the top bar: the watch-an-ad dialog of that currency (one dialog, kept for the next time).
