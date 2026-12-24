@@ -91,21 +91,23 @@ func close() -> void:
 	get_tree().paused = false
 
 
+## Back or Esc: a sheet being read closes first, then the pause menu opens or closes.
+func _back() -> void:
+	var sheet: RunSheet = get_parent().get_node_or_null("RunSheet") as RunSheet
+	if sheet != null: sheet.close()
+	elif _overlay.visible: close()
+	else: open()
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
-		if _overlay.visible:
-			close()
-		else:
-			open()
+		_back()
 		get_viewport().set_input_as_handled()
 
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
-		if _overlay.visible:
-			close()
-		else:
-			open()
+		_back()
 
 
 func _build_dialog() -> void:

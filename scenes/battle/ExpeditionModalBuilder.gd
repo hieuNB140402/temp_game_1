@@ -24,6 +24,20 @@ static func build_shell(host: Control) -> Dictionary:
 	row.add_theme_constant_override("separation", 12)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	strip_panel.add_child(row)
+	var rules := Button.new()   # opens the rules of the run (RunSheet); hidden in a stage run with none
+	rules.name = "RulesBtn"
+	rules.focus_mode = Control.FOCUS_NONE
+	rules.custom_minimum_size = Vector2(96.0, 96.0)   # the pause button's size, at the other end of the band
+	HudChrome.states(rules, "btn"); rules.set_meta(&"chamfer", true)
+	var ric := TextureRect.new()   # a mirrored picture, in the same place as the pause icon at the other end
+	ric.texture = load(UiKit.RULES_PATH) as Texture2D
+	ric.texture_filter = UiKit.ICON_FILTER
+	ric.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; ric.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	ric.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	ric.offset_left = 20.0; ric.offset_right = -20.0; ric.offset_top = 18.0; ric.offset_bottom = -22.0
+	ric.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rules.add_child(ric)
+	row.add_child(rules)
 	var run_chip := PanelContainer.new()   # the run: its node and role, or the mode's floor (big) and line
 	run_chip.name = "RunChip"
 	run_chip.add_theme_stylebox_override("panel", HudChrome.make("topchip"))
@@ -116,7 +130,7 @@ static func build_shell(host: Control) -> Dictionary:
 	btn_box.alignment = BoxContainer.ALIGNMENT_CENTER
 	btn_box.add_theme_constant_override("separation", 14)
 	root_vbox.add_child(btn_box)
-	return {"stripPanel": strip_panel, "stripLbl": strip_lbl, "floorLbl": floor_lbl, "bag": bag, "backdrop": backdrop, "title": title_lbl, "sub": sub_lbl, "btnBox": btn_box}
+	return {"stripPanel": strip_panel, "rules": rules, "stripLbl": strip_lbl, "floorLbl": floor_lbl, "bag": bag, "backdrop": backdrop, "title": title_lbl, "sub": sub_lbl, "btnBox": btn_box}
 
 
 static func format_strip_text(em: Node) -> String:

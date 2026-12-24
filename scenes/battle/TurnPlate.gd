@@ -13,6 +13,7 @@ const PLATE_H: float = 190.0
 var _due: bool = true   # the enemy acted (or the fight just began) since the last plate
 var _on: bool = false   # up, or about to be
 var _tw: Tween
+var _halted: bool = false   # stopped with the fight (stop): the skills stay off until the next fight begins
 var _plate: PanelContainer
 
 
@@ -49,6 +50,8 @@ func _ready() -> void:
 
 ## Called with every battle state. True while the plate keeps the skills off the screen.
 func holds(state: int) -> bool:
+	if state == BattleFSM.State.BATTLE_INIT: _halted = false
+	if _halted: return true   # a counter still landing may bring the hero's turn back
 	if state in [BattleFSM.State.BATTLE_INIT, BattleFSM.State.ENEMY_TELEGRAPH, BattleFSM.State.ENEMY_HIT_RESOLVE]: _due = true
 	if state != BattleFSM.State.PLAYER_DECISION:
 		if _tw != null: _tw.kill(); _tw = null
@@ -56,6 +59,12 @@ func holds(state: int) -> bool:
 		return false
 	if _due: _due = false; _on = true; _run()
 	return _on
+
+
+## The fight stopped on its own (a broken bounty): no turn comes, so the plate goes at once and the skills stay hidden.
+func stop() -> void:
+	if _tw != null: _tw.kill(); _tw = null
+	_on = false; _due = false; _halted = true; visible = false
 
 
 func _run() -> void:

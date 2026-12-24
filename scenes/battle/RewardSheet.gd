@@ -68,7 +68,7 @@ func open(title: String, choices: Array[Dictionary], picked_ids: Array[String], 
 	for c: Node in _row.get_children() + _ads.get_children():
 		c.get_parent().remove_child(c)
 		c.queue_free()
-	var cw: float = _card_w()
+	var cw: float = _card_w(choices.size())
 	for bl: Dictionary in choices:
 		_row.add_child(_card(bl, cw, picked_ids.has(str(bl.get("id", "")))))
 	if bare: pass
@@ -108,8 +108,10 @@ func is_open() -> bool:
 	return visible and not _busy
 
 
-func _card_w() -> float:
-	return floorf((_column().size.x - SIDE * 2.0 - GAP * 2.0) / 3.0)
+## The cards share the row: three as a rule, two wider ones when only two are offered.
+func _card_w(n: int) -> float:
+	var k: float = float(clampi(n, 2, 3))
+	return floorf((_column().size.x - SIDE * 2.0 - GAP * (k - 1.0)) / k)
 
 
 func _column() -> Rect2:
@@ -124,8 +126,8 @@ func _layout() -> void:
 	var col: Rect2 = _column()
 	var w: float = col.size.x - SIDE * 2.0
 	for c: Node in _row.get_children():
-		(c as Control).custom_minimum_size.x = _card_w()
-	_panel.size = Vector2(w, 0.0)
+		(c as Control).custom_minimum_size.x = _card_w(_row.get_child_count())
+	_panel.custom_minimum_size.x = w   # reset_size would shrink it to its cards, off the middle
 	_panel.reset_size()
 	_panel.position = Vector2(col.position.x + SIDE, col.end.y - SIDE - _panel.get_combined_minimum_size().y)
 

@@ -3,6 +3,12 @@
 Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đến 15.7, 16.1, 16.2 đang làm). Việc phát hành chi tiết nằm ở
 `docs/release_checklist_android.md`. Ở đây chỉ gom những việc còn dở, theo thứ tự nên làm.
 
+**Rà soát các chế độ (Task 20.39, 2026-12-24): 7 lỗi hiển thị đã sửa, thêm nút xem luật và bảng giải thích PERFECT, đã vào game.** Việc còn lại:
+- [ ] Hiệu ứng còn kiểu cũ, chưa phải pixel (ảnh `build/demo/modes_audit/1_hieu_ung_cu.png`): bẫy lưỡi dao và bẫy lửa (`TrapFx`), Nền Cháy phun lửa (`HazardFx`), hào quang đặc tính ở Đấu Trường (`AffixFx`; Swift dùng bóng mờ của chính con quái).
+- [ ] Bản đồ Kho Báu vẫn là tấm da nâu, chưa theo bộ khung đá; biểu tượng người chơi luôn là mũ Samurai.
+- [ ] Bảng kết quả của các chế độ còn nhiều khoảng trống, chữ trên nút nhỏ.
+- [ ] Xem trên Pixel 3: nút xem luật, bảng PERFECT, và hai ngọn đuốc ở nền trận (trên máy tính hiện thành hình bát giác phẳng).
+
 **Âm thanh của Althea (Task 20.36, 2026-12-24): đủ 15 mục, đã duyệt, đã vào game.** Việc còn lại:
 - [ ] Nghe trên loa điện thoại: tiếng gầm trầm có đủ rõ không, chuỗi đòn của tuyệt kỹ có bị dồn không.
 
@@ -52,6 +58,7 @@ Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đ�
 
 **Vuốt cuộn (Task 20.16, 2026-12-23): đã sửa, đã vào game.** Việc còn lại:
 - [x] Pixel 3: Shop và Chế độ cuộn được, giữ 60 khung/giây khi cuộn (2026-12-23).
+- [ ] Xem 12 icon Thánh Vật mới (Task 20.38) trên điện thoại: danh sách, tab Hero, hàng trạng thái trong trận.
 - [ ] Túi đồ nhiều món và Thánh Vật trên Pixel 3 (túi của bản lưu đang trống).
 
 **Độ khó các ải đầu (Task 20.14, 2026-12-23): đã vào game.** Máu, đòn đánh và lớp khiên của địch ở 1-1 đến 2-5 tính lại cho người mới chỉ có 3 chiêu. Việc còn lại:

@@ -114,7 +114,7 @@ static func summary(ov: ExpeditionOverlay, won: bool) -> void:
 	var name: String = str(tr.tdef().get("name", "the vaults"))
 	var res: Dictionary = tr.finish(won)
 	ov._clear_buttons(); ov._backdrop.visible = true; ov._sheet.dismiss()
-	ov._title_lbl.text = "VAULT CLEARED" if won else "FALLEN"   # the vault's name is in the body: long names overflow the ribbon
+	ThemeHelper.fit_title(ov._title_lbl, "VAULT CLEARED" if won else "FALLEN", ExpeditionOverlay.TITLE_W)   # the vault's name is in the body: long names overflow the ribbon
 	var found: Array[String] = []
 	for id: Variant in res.get("found", []) as Array:
 		var d: Dictionary = RelicVault.def(str(id)) if str(id).begins_with("rl_") else ov.get_tree().root.get_node("DataManager").call("get_equipment", str(id)) as Dictionary

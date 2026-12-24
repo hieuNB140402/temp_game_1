@@ -108,8 +108,8 @@ func _layout() -> void:
 	_avoid_y = avoid.get_global_rect().end.y if avoid != null and avoid.visible else -1.0
 	var top: float = maxf(safe.position.y + 24.0, (inv * Vector2(0.0, _avoid_y)).y + 22.0 if _avoid_y >= 0.0 else 0.0)
 	_box = Rect2(safe.position.x + 34.0, top, safe.size.x - 68.0, safe.end.y - 236.0 - top)   # below the strip, above the hint
-	_title.position = Vector2(_box.position.x, _box.position.y + 26.0); _title.size = Vector2(_box.size.x, 58.0)
-	_sub.position = Vector2(_box.position.x, _box.position.y + 84.0); _sub.size = Vector2(_box.size.x, 34.0)
+	_title.position = Vector2(_box.position.x, _box.position.y + 14.0); _title.size = Vector2(_box.size.x, 0.0)
+	_sub.position = Vector2(_box.position.x, _title.position.y + _title.get_combined_minimum_size().y); _sub.size = Vector2(_box.size.x, 34.0)   # under the title, whatever its font needs
 	_hint.position = Vector2(safe.position.x, safe.end.y - 222.0); _hint.size = Vector2(safe.size.x, 34.0)
 	_home.size = _home.custom_minimum_size; _home.position = Vector2(safe.position.x + (safe.size.x - _home.size.x) * 0.5, safe.end.y - 176.0)
 	var rows: Array = _tr.rows()

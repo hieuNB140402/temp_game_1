@@ -43,7 +43,7 @@ the battle screen's side in `scenes/battle/CombatMechHud.gd` and `HudCues.gd`. T
   It carries across turns and expedition nodes (`RunCarry` `chain`), like everything on the hero.
 - Milestones (`perfectChain.milestones`): at 3 the next damaging action hits `+20%` (once, `boost`), at 6 `+1 AP`, at 9 `+40`
   break damage and the chain wraps to 0. `perfect_chain_changed(count, milestone)`.
-- Screen: under the hero's feet, right above the bottom panel and in line with the AP row: `PerfectChainBar`, `PERFECT xN` and nine cut stones on a dark band (the milestones bigger and gold, an unlit one an empty socket, the newest flashes).
+- Screen: under the hero's feet, right above the bottom panel and in line with the AP row: `PerfectChainBar`, `PERFECT xN` and nine cut stones on a dark band (the milestones bigger and gold, an unlit one an empty socket, the newest flashes). It is always up, at 0 too, and names the next reward ("At 6: +1 AP"); a tap on it (92 px tall) opens `RunSheet.open_perfect`: how the chain grows, when it falls to 0, the three rewards. The fight is paused while a `RunSheet` is open.
 - AP won by a parry or a Perfect Dodge rises over the hero as `+n` and the energy icon (`FloatingText.add_energy`), the amount he really got; nothing shows at full AP.
 - Sim (12 fights per stage, every stage, tap spread 70 / 40 ms): milestone 3 about once a fight, 6 about 0.1-0.6, 9 under 0.25.
 

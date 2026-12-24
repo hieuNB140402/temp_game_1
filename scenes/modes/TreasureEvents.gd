@@ -21,7 +21,7 @@ static func open(ov: ExpeditionOverlay, tr: TreasureRun, nd: Dictionary) -> void
 
 static func _modal(ov: ExpeditionOverlay, title: String, sub: String) -> void:
 	ov._clear_buttons(); ov._backdrop.visible = true; ov._sheet.dismiss()
-	ov._title_lbl.text = title; ov._sub_lbl.text = sub
+	ThemeHelper.fit_title(ov._title_lbl, title, ExpeditionOverlay.TITLE_W); ov._sub_lbl.text = sub
 
 
 static func _done(ov: ExpeditionOverlay, tr: TreasureRun, wait: float = 0.0) -> void:

@@ -78,7 +78,7 @@ func test_data() -> void:
 	for d: Dictionary in all:
 		var id: String = str(d["id"])
 		rarities[str(d["rarity"])] = int(rarities.get(str(d["rarity"]), 0)) + 1
-		chk("%s: a known icon" % id, UiKit.ICON_NAMES.has(str(d.get("icon", ""))))
+		chk("%s: a picture of its own" % id, str(d.get("icon", "")) == id and ResourceLoader.exists(UiKit.RELIC_ICON % id))
 		for lvl: int in range(1, RelicVault.max_level() + 1):
 			chk("%s Lv.%d: every value of the text filled" % [id, lvl], not RelicVault.describe(id, lvl).contains("{"))
 	chk("three rarities (4 / 5 / 3)", rarities == {"COMMON": 4, "RARE": 5, "EPIC": 3})

@@ -43,8 +43,10 @@ static func apply(hud: CanvasLayer, vp: Vector2, safe: Dictionary) -> void:
 		strip.anchor_right = 0.0
 		strip.offset_left = pad + MARGIN
 		strip.offset_right = pause_x - 14.0
-		strip.offset_top = band_top + (TOP_H - CHIP_H) * 0.5
-		strip.offset_bottom = strip.offset_top + CHIP_H
+		strip.offset_top = band_top + (TOP_H - PAUSE_SIZE) * 0.5   # as tall as its scroll button; the chips keep their height in the middle
+		strip.offset_bottom = strip.offset_top + PAUSE_SIZE
+		for c: Node in strip.get_node("Row").get_children():
+			if c is PanelContainer: (c as Control).custom_minimum_size.y = CHIP_H; (c as Control).size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		fit_run_chip(strip)
 	var top: float = band_top + TOP_H + 20.0
 	var card_w: float = (cw - 2.0 * MARGIN - GAP) * 0.5

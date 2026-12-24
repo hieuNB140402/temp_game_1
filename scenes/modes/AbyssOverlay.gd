@@ -45,7 +45,7 @@ static func milestone(ov: ExpeditionOverlay) -> void:
 	var st: Dictionary = ov._current_hero_stats(); var max_hp: int = int(st["maxHp"])
 	var hp: int = max_hp if int(em.get("persistent_hp")) < 0 else mini(max_hp, int(em.get("persistent_hp")))
 	var b: Dictionary = ab.banked
-	ov._title_lbl.text = Loc.t("FLOOR %d  •  MILESTONE") % ab.cleared
+	ThemeHelper.fit_title(ov._title_lbl, Loc.t("FLOOR %d  •  MILESTONE") % ab.cleared, ExpeditionOverlay.TITLE_W)
 	ov._sub_lbl.text = Loc.t("Banked, safe even if you fall: %d Gold  •  %d Stones  •  %d Gems%s\nHP %d / %d  •  Curses %d (+%d%% loot)") % [int(b.get("gold", 0)), int(b.get("upgradeStones", 0)),
 		int(b.get("gems", 0)), "" if (b.get("relics", []) as Array).is_empty() else Loc.t("  •  %d Relic") % (b["relics"] as Array).size(), hp, max_hp, ab.curses.size(), roundi(ab.reward_pct() * 100.0)]
 	var rar: String = ab.blessing_rarity()
@@ -77,7 +77,7 @@ static func on_fall(ov: ExpeditionOverlay) -> void:
 	var ab: AbyssRun = _ab(ov); var online: bool = ov._is_online()
 	ov._clear_buttons(); ov._backdrop.visible = true
 	var s: Dictionary = ab.stretch; var b: Dictionary = ab.banked
-	ov._title_lbl.text = Loc.t("FALLEN ON FLOOR %d") % ab.floor_num
+	ThemeHelper.fit_title(ov._title_lbl, Loc.t("FALLEN ON FLOOR %d") % ab.floor_num, ExpeditionOverlay.TITLE_W)
 	ov._sub_lbl.text = Loc.t("Kept (banked): %d Gold  •  %d Stones  •  %d Gems\nLost since the last milestone: %d Gold  •  %d Stones  •  %d Gems") % [int(b.get("gold", 0)), int(b.get("upgradeStones", 0)), int(b.get("gems", 0)),
 		int(s.get("gold", 0)), int(s.get("upgradeStones", 0)), int(s.get("gems", 0))]
 	var has_stretch: bool = int(s.get("gold", 0)) + int(s.get("upgradeStones", 0)) + int(s.get("gems", 0)) > 0 or not (s.get("relics", []) as Array).is_empty()
@@ -91,7 +91,7 @@ static func finish(ov: ExpeditionOverlay, keep_stretch: bool, fell: bool) -> voi
 	var reached: int = ab.floor_num if fell else ab.cleared
 	var paid: Dictionary = em.call("end_abyss", keep_stretch)
 	ov._clear_buttons(); ov._backdrop.visible = true; ov._sheet.dismiss()
-	ov._title_lbl.text = Loc.t("FALLEN ON FLOOR %d" if fell else "RETREATED FROM FLOOR %d") % reached
+	ThemeHelper.fit_title(ov._title_lbl, Loc.t("FALLEN ON FLOOR %d" if fell else "RETREATED FROM FLOOR %d") % reached, ExpeditionOverlay.TITLE_W)
 	var relic_txt: String = "" if (paid.get("relics", []) as Array).is_empty() else "\n" + Loc.t("Relics: %d") % (paid["relics"] as Array).size()
 	ov._sub_lbl.text = Loc.t("Your best: floor %d cleared\nYou take home: %d Gold  •  %d Stones  •  %d Gems  •  %d Hell Ember%s") % [AbyssRun.best_floor(), int(paid.get("gold", 0)), int(paid.get("upgradeStones", 0)),
 		int(paid.get("gems", 0)), int(paid.get("hellEmber", 0)), relic_txt]
@@ -102,8 +102,10 @@ static func finish(ov: ExpeditionOverlay, keep_stretch: bool, fell: bool) -> voi
 static func announce(ov: ExpeditionOverlay) -> void:
 	var ab: AbyssRun = _ab(ov)
 	if ab == null: return
-	for r: Dictionary in ab.new_rules:
-		toast(ov, Loc.t("THE ABYSS DEEPENS: %s") % Loc.up(str(r.get("name", ""))), Loc.t(str(r.get("desc", ""))), BLOOD)
+	if ab.new_rules.is_empty(): return
+	var names: Array[String] = []; var descs: Array[String] = []
+	for r: Dictionary in ab.new_rules: names.append(Loc.up(str(r.get("name", "")))); descs.append(Loc.t(str(r.get("desc", ""))))
+	toast(ov, Loc.t("THE ABYSS DEEPENS: %s") % "  •  ".join(names), "\n".join(descs), BLOOD)
 
 
 ## A number that changed kicks: it swells and settles.
@@ -114,14 +116,25 @@ static func punch(c: Control) -> void:
 	tw.tween_property(c, "scale", Vector2.ONE, 0.32).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
-## A short call in the middle of the screen that fades by itself.
+## The calls still on the screen go: a dialog opens over them, or a newer call takes their place.
+static func clear_toasts(ov: ExpeditionOverlay) -> void:
+	for c: Node in ov.get_children():
+		if not c.has_meta(&"toast"): continue
+		c.remove_meta(&"toast")
+		var tw: Tween = (c as Control).create_tween()
+		tw.tween_property(c, "modulate:a", 0.0, 0.1); tw.tween_callback(c.queue_free)
+
+
+## A short call in the middle of the screen that fades by itself; one at a time.
 static func toast(ov: ExpeditionOverlay, title: String, body: String, col: Color) -> void:
+	clear_toasts(ov)
 	var box := VBoxContainer.new()
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)   # across the overlay, whatever its width: the lines centre themselves
 	box.offset_left = 60.0; box.offset_right = -60.0
 	box.offset_top = ov.size.y * 0.30
 	box.z_index = 20
+	box.set_meta(&"toast", true)
 	for t: Array in [[title, "heading", col], [body, "small", Color("efe6d2")]]:
 		if str(t[0]).is_empty(): continue
 		var l := Label.new()

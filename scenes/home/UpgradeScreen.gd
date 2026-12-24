@@ -9,7 +9,7 @@ var instance_id: String = ""
 var upgrade_btn: SlateButton
 var relief_btn: SlateButton
 
-var _wallet: Label
+var _wallet: Dictionary = {}   # currency id -> its CostChip
 var _card: VBoxContainer
 var _bag: GearBag
 var _pending_relief: String = ""
@@ -18,9 +18,7 @@ var _pending_relief: String = ""
 func open_for(new_hero_id: String, new_instance_id: String = "") -> void:
 	hero_id = new_hero_id
 	_build_screen("UPGRADE GEAR")
-	_wallet = _label("", 30, UiKit.CREAM)
-	_wallet.name = "WalletLbl"
-	body.add_child(_wallet)
+	_wallet = CostChip.wallet(body, ["upgradeStones", "gold"])
 	_card = VBoxContainer.new()
 	_card.add_theme_constant_override("separation", 12)
 	body.add_child(_card)
@@ -52,7 +50,7 @@ func _select(iid: String) -> void:
 func _refresh() -> void:
 	var sm: Node = get_tree().root.get_node("SaveManager")
 	var im: Node = get_tree().root.get_node("InventoryManager")
-	_wallet.text = Loc.t("%s gold   ·   %d stones") % [UiKit.fmt_int(int(sm.call("get_currency", "gold"))), int(sm.call("get_currency", "upgradeStones"))]
+	for cur: String in _wallet: (_wallet[cur] as CostChip).set_amount(int(sm.call("get_currency", cur)))
 	_bag.set_items(im.call("get_inventory"), GearInfo.worn_by(), hero_id)
 	_bag.set_selected(instance_id)
 	for c: Node in _card.get_children():
@@ -104,34 +102,31 @@ func _refresh() -> void:
 	var relief: Dictionary = get_tree().root.get_node("RetentionSystem").call("evaluate_upgrade_relief", instance_id)
 	var short_gold: bool = int(relief["missingGold"]) > 0
 	var short_stones: bool = int(relief["missingStones"]) > 0
-	var price := HBoxContainer.new()
-	price.add_theme_constant_override("separation", 12)
-	_card.add_child(price)
-	if not maxed:
-		price.add_child(UiKit.icon_rect("coin", 48))
-		price.add_child(_label(UiKit.fmt_int(int(cost["gold"])), 32, UiTokens.BLOOD_LIGHT if short_gold else UiKit.GOLD))
-		price.add_child(UiKit.icon_rect("stone", 48))
-		price.add_child(_label(str(int(cost["upgradeStones"])), 32, UiTokens.BLOOD_LIGHT if short_stones else UiKit.CYAN))
 	upgrade_btn = _button("MAXED" if maxed else "UPGRADE", "gold", 104, "bolt")
 	upgrade_btn.name = "UpgradeBtn"
 	upgrade_btn.disabled = maxed or short_gold or short_stones
 	upgrade_btn.pressed.connect(_on_upgrade)
-	price.add_child(upgrade_btn)
+	_card.add_child(upgrade_btn)
+	if not maxed:
+		_chip(upgrade_btn, "upgradeStones", int(cost["upgradeStones"]), short_stones)
+		_chip(upgrade_btn, "gold", int(cost["gold"]), short_gold)
 	if bool(relief["eligible"]):
 		var mon: Node = get_tree().root.get_node_or_null("MonetizationManager")
 		var online: bool = true if mon == null else bool(mon.call("is_online"))
-		relief_btn = _button(_relief_text(int(relief["missingGold"]), int(relief["missingStones"])) if online else "Relief (offline)", "reward", 96, "ad")
+		relief_btn = _button("WATCH AD" if online else "Relief (offline)", "reward", 96, "ad")
 		relief_btn.name = "ReliefBtn"
 		relief_btn.disabled = not online
 		relief_btn.pressed.connect(_on_relief)
 		_card.add_child(relief_btn)
+		if online:   # only what is missing: never "+0"
+			if short_stones: _chip(relief_btn, "upgradeStones", int(relief["missingStones"]), false, true)
+			if short_gold: _chip(relief_btn, "gold", int(relief["missingGold"]), false, true)
 
 
-## The ad button names only what is missing: never "+0 gold".
-func _relief_text(gold: int, stones: int) -> String:
-	if gold > 0 and stones > 0:
-		return Loc.t("Watch ad: +%d gold, +%d stones") % [gold, stones]
-	return Loc.t("Watch ad: +%d gold") % gold if gold > 0 else Loc.t("Watch ad: +%d stones") % stones
+## A resource inside a button: a small frame with its icon and number, after the label.
+func _chip(btn: SlateButton, currency: String, amount: int, short: bool, plus: bool = false) -> void:
+	btn.label.get_parent().add_child(CostChip.new().setup(currency, amount, 28, short, plus))
+	ButtonKit.sync_lock_dim(btn)
 
 
 func _on_upgrade() -> void:

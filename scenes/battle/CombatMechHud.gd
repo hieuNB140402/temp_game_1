@@ -187,6 +187,8 @@ func _build_chain() -> void:
 	_chain.pips = PIPS
 	_chain.milestones = _milestone_ats()
 	hud.floating_layer.add_child(_chain)
+	_chain.tapped.connect(func() -> void: RunSheet.open_perfect(hud))
+	_on_chain(fsm.mech.chain, 0)
 	hud.ap_orbs_row.item_rect_changed.connect(_place_chain)
 
 
@@ -203,7 +205,6 @@ func _milestone_ats() -> Array[int]:
 
 
 func _on_chain(count: int, milestone: int) -> void:
-	_chain.visible = count > 0 or milestone > 0
 	_chain.show_count(milestone if milestone > 0 else count, milestone > 0)
 	_place_chain()
 	if count > 0 or milestone > 0:

@@ -32,7 +32,7 @@ static func announce(ov: ExpeditionOverlay) -> void:
 	for a: Variant in n.get("affixes", []) as Array: names.append(Loc.up(str((a as Dictionary).get("name", ""))))
 	if not names.is_empty(): lines.append("  •  ".join(names))
 	for rule: Dictionary in r.new_rules: lines.append("%s: %s" % [Loc.up(str(rule.get("name", ""))), Loc.t(str(rule.get("desc", "")))])
-	if r.wave == 1: lines.append(Loc.t("Hold its card to read what its affixes do."))
+	if r.wave == 1: lines.append(Loc.t("Tap the icons under its HP bar to read its affixes."))
 	AbyssOverlay.toast(ov, head, "\n".join(lines), SAND if not SurvivalRun.is_boss_wave(r.wave) else Color("ff8a5c"))
 	ov.refresh_strip()
 
@@ -109,7 +109,7 @@ static func on_fall(ov: ExpeditionOverlay) -> void:
 	var r: SurvivalRun = _run(ov)
 	var res: Dictionary = r.finish()
 	ov._clear_buttons(); ov._backdrop.visible = true; ov._sheet.dismiss()
-	ov._title_lbl.text = Loc.t("FALLEN AT WAVE %d") % r.wave
+	ThemeHelper.fit_title(ov._title_lbl, Loc.t("FALLEN AT WAVE %d") % r.wave, ExpeditionOverlay.TITLE_W)
 	var lines: Array[String] = [Loc.t("Waves cleared: %d  •  Best: %d%s") % [r.cleared, int(res["best"]), "  •  " + Loc.t("NEW RECORD") if bool(res["record"]) and r.cleared > 0 else ""]]
 	var paid: Dictionary = res.get("paid", {}) as Dictionary
 	var any: bool = false

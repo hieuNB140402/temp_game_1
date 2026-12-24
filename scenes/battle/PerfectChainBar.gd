@@ -1,11 +1,15 @@
 class_name PerfectChainBar
 extends Control
 ## The Perfect Chain counter: "PERFECT", its number and a thread of nine cut stones on a dark band that fades out at both ends. A stone lights with each
-## Perfect; the ones that pay out (3, 6, 9) are bigger and gold. The newest one flashes. Drawn in one batch, and only when it changes.
+## Perfect; the ones that pay out (3, 6, 9) are bigger and gold. The newest one flashes. Beside it, what the next one that pays gives; a tap on the bar
+## (its "?") tells it all (RunSheet.open_perfect). Drawn in one batch, and only when it changes.
+
+signal tapped
 
 const PX: float = 3.0
 const H: float = 48.0
-const W: float = 560.0
+const TAP_H: float = 92.0
+const W: float = 940.0
 const FIRST: float = 214.0     # the centre of the first stone
 const STEP: float = 30.0
 const BAND: Color = Color(0.03, 0.03, 0.05, 0.72)
@@ -19,17 +23,54 @@ var count: int = 0
 var _flash: float = 0.0        # 1 as the newest stone lights, back to 0
 var _word: Label
 var _num: Label
+var _next: RichTextLabel       # "At 3: next hit +20%"
+var _told: String = ""
 
 
 func _init() -> void:
 	custom_minimum_size = Vector2(W, H)
 	size = custom_minimum_size
 	pivot_offset = Vector2(110.0, H * 0.5)
-	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	mouse_filter = Control.MOUSE_FILTER_STOP   # a tap anywhere on it
 	_word = _label("caption", UiTokens.ICE_LIGHT, 12.0)
 	_word.text = "PERFECT"
 	_num = _label("number", UiTokens.TEXT, 138.0)
 	_num.add_theme_font_size_override("font_size", 46)
+	var help := Label.new()   # a sign, not a button: the whole bar takes the tap
+	help.name = "PerfectHelp"
+	help.text = "?"
+	help.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; help.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	help.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	help.add_theme_stylebox_override("normal", ButtonKit.box("secondary"))
+	help.add_theme_font_size_override("font_size", 32)
+	add_child(help)
+	help.position = Vector2(W - 72.0, -6.0); help.size = Vector2(64.0, H + 12.0)
+
+
+## A finger needs more than the band's 48 px: it takes taps up to TAP_H above its lower edge.
+func _has_point(at: Vector2) -> bool: return Rect2(-44.0, H - TAP_H, W + 44.0, TAP_H).has_point(at)
+
+
+func _gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and (event as InputEventMouseButton).pressed:
+		accept_event(); tapped.emit()
+
+
+## The next reward in words; as one is paid, what it just gave.
+func _tell(n: int, paid: bool) -> void:
+	var at: int = n
+	if not paid:
+		at = milestones[0] if not milestones.is_empty() else 0
+		for m: int in milestones:
+			if m > n: at = m; break
+	var txt: String = CombatMech.milestone_text(at) if paid else Loc.t("At %d: %s") % [at, CombatMech.milestone_text(at)]
+	if txt == _told: return
+	_told = txt
+	if _next != null: _next.queue_free()
+	_next = SkillText.label(txt, 26)
+	_next.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_next)
+	_next.position = Vector2(FIRST + STEP * float(pips - 1) + 34.0, 6.0); _next.size = Vector2(340.0, H - 8.0)
 
 
 func _label(role: String, col: Color, x: float) -> Label:
@@ -47,6 +88,7 @@ func show_count(n: int, paid: bool) -> void:
 	var grew: bool = n > count
 	count = n
 	_num.text = "x%d" % n
+	_tell(n, paid)
 	_num.add_theme_color_override("font_color", UiTokens.GOLD_LIGHT if paid else UiTokens.TEXT)
 	if grew:
 		create_tween().tween_method(_set_flash, 1.0, 0.0, 0.7 if paid else 0.4)

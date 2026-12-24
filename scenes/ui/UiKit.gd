@@ -6,6 +6,7 @@ const ICON_SHEET: String = "res://assets/sprites/ui/home_icons.png"
 const ICON_NAMES: Array[String] = ["coin", "gem", "key", "gear", "gift", "scroll", "ad", "bag", "chest", "shop", "helmet", "torii", "swords", "star", "skull", "sword", "drop", "fog",
 	"heart", "shield", "lock", "armor", "ring", "talisman", "chest_gold", "bolt", "close", "check", "stone", "music", "sound", "hourglass",
 	"key_gold", "nav_home", "nav_hero", "nav_shop", "nav_modes", "nav_talents", "story", "daily", "quests", "skills_up", "stats_up"]
+const RELIC_ICON: String = "res://assets/sprites/ui/relics/%s.png"   # a Relic has a picture of its own, named by its id (art_src/ui_icons/make_relics.py)
 const ICON_COLUMNS: int = 6
 const ICON_ORIGIN: int = 2
 const ICON_STEP: int = 100
@@ -15,6 +16,7 @@ const ICON_FILTER: CanvasItem.TextureFilter = CanvasItem.TEXTURE_FILTER_LINEAR_W
 const DOT_PATH: String = "res://assets/sprites/ui/icon_dot.png"
 const CHEVRON_PATH: String = "res://assets/sprites/ui/icon_chevron.png"
 const PAUSE_PATH: String = "res://assets/sprites/ui/icon_pause.png"
+const RULES_PATH: String = "res://assets/sprites/ui/icon_rules.png"   # the scroll on the top band
 const FRAME_PATH: String = "res://assets/sprites/ui/ui_%s.png"
 const TOP_H: float = 124.0
 const NAV_H: float = 230.0   # the bottom navigation with the head of the HOME tab, which stands above the band
@@ -34,8 +36,13 @@ static var _textures: Dictionary = {}
 static func icon(icon_name: String) -> AtlasTexture:
 	if _icons.has(icon_name):
 		return _icons[icon_name] as AtlasTexture
-	var idx: int = maxi(0, ICON_NAMES.find(icon_name))
 	var tex := AtlasTexture.new()
+	if icon_name.begins_with("rl_") and ResourceLoader.exists(RELIC_ICON % icon_name):
+		tex.atlas = load(RELIC_ICON % icon_name) as Texture2D
+		tex.region = Rect2(Vector2.ZERO, tex.atlas.get_size())
+		_icons[icon_name] = tex
+		return tex
+	var idx: int = maxi(0, ICON_NAMES.find(icon_name))
 	tex.atlas = load(ICON_SHEET) as Texture2D
 	var col: int = idx % ICON_COLUMNS
 	var row: int = floori(float(idx) / float(ICON_COLUMNS))

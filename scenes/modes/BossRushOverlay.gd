@@ -36,8 +36,11 @@ static func announce(ov: ExpeditionOverlay) -> void:
 	var head: String = (Loc.t("FINALE: %s, %s") % [foe, Loc.t(str(n.get("title", "")))] if bool(n.get("finale", false)) else Loc.t("BOSS %d/%d: %s") % [i + 1, r.count(), foe]).to_upper()
 	var lines: Array[String] = []
 	var v: Dictionary = BossRushRun.variant_def(r.variant)
-	if r.variant != "NORMAL": lines.append("%s: %s" % [Loc.up(str(v.get("name", ""))), Loc.t(str(v.get("desc", "")))])
-	for c: Dictionary in r.curses: lines.append("%s: %s" % [Loc.up(str(c.get("name", ""))), Loc.t(str(c.get("desc", "")))])
+	if not r.curses.is_empty():   # their names only: the icons under the hero's HP bar tell what each one does (StatusBook)
+		var names: Array[String] = []
+		for c: Dictionary in r.curses: names.append(Loc.up(str(c.get("name", ""))))
+		lines.append("  •  ".join(names))
+	elif r.variant != "NORMAL": lines.append("%s: %s" % [Loc.up(str(v.get("name", ""))), Loc.t(str(v.get("desc", "")))])
 	if i == 0: lines.append(Loc.t("Your HP carries from boss to boss."))
 	elif bool(n.get("finale", false)) and (n.get("enemy", {}) as Dictionary).has("frenzy"): lines.append(Loc.t("It enters its Frenzy sooner and strikes faster."))   # only a finale dressed with one
 	AbyssOverlay.toast(ov, head, "\n".join(lines), EMBER if not bool(n.get("finale", false)) else Color("ff6a5c"))
@@ -116,7 +119,7 @@ static func _cleared(ov: ExpeditionOverlay, lc: Dictionary) -> void:
 	var r: BossRushRun = _run(ov)
 	ov._clear_buttons(); ov._backdrop.visible = true; ov._sheet.dismiss()
 	var flawless: bool = bool(lc.get("flawless", false))
-	ov._title_lbl.text = Loc.t("%s CLEARED%s") % [title_of(r.variant), "  •  " + Loc.t("FLAWLESS") if flawless else ""]
+	ThemeHelper.fit_title(ov._title_lbl, Loc.t("%s CLEARED%s") % [title_of(r.variant), "  •  " + Loc.t("FLAWLESS") if flawless else ""], ExpeditionOverlay.TITLE_W)
 	var paid: Dictionary = lc.get("paid", {}) as Dictionary
 	var lines: Array[String] = [Loc.t("All %d bosses down  •  Hits taken: %d%s") % [r.count(), r.hits, "  •  " + Loc.t("NEW RECORD") if bool(lc.get("record", false)) else ""]]
 	var week: Dictionary = paid.duplicate(); week.erase("goldenKeys")   # a first clear's key is on its own line
@@ -133,7 +136,7 @@ static func on_fall(ov: ExpeditionOverlay) -> void:
 	var r: BossRushRun = _run(ov)
 	var res: Dictionary = r.finish(false)
 	ov._clear_buttons(); ov._backdrop.visible = true; ov._sheet.dismiss()
-	ov._title_lbl.text = Loc.t("FALLEN AT BOSS %d/%d") % [_i(ov) + 1, r.count()]
+	ThemeHelper.fit_title(ov._title_lbl, Loc.t("FALLEN AT BOSS %d/%d") % [_i(ov) + 1, r.count()], ExpeditionOverlay.TITLE_W)
 	ov._sub_lbl.text = Loc.t("Bosses defeated: %d/%d  •  Hits taken: %d\nA fall pays nothing: the pot is lost.") % [r.beaten, r.count(), int(res.get("hits", r.hits))]
 	Builder.add_choice_btn(ov._btn_box, Loc.t("TRY AGAIN: %s") % title_of(r.variant), "primary", 104.0, false, func() -> void: _start(ov, r.variant))
 	Builder.add_choice_btn(ov._btn_box, "RETURN HOME", "secondary", 96.0, false, func() -> void: ov._hud.call("_on_home_pressed"))

@@ -100,6 +100,7 @@ static func _on_broken(reason: String, ov: ExpeditionOverlay) -> void:
 
 static func _stop_hud(ov: ExpeditionOverlay) -> void:
 	if ov._hud == null: return
+	ov._hud._turn_plate.stop()   # the turn past the limit was about to begin
 	for k: String in ["decision_box", "defense_box", "action_hint_lbl"]:
 		var c: CanvasItem = ov._hud.get(k) as CanvasItem
 		if c != null: c.visible = false
@@ -115,7 +116,7 @@ static func _failed(ov: ExpeditionOverlay, reason: String) -> void:
 	var i: int = _index(ov)
 	var b: Dictionary = BountyRun.bounty(i)
 	ov._clear_buttons(); ov._backdrop.visible = true; ov._sheet.dismiss()
-	ov._title_lbl.text = "BOUNTY FAILED"
+	ThemeHelper.fit_title(ov._title_lbl, "BOUNTY FAILED", ExpeditionOverlay.TITLE_W)
 	ov._sub_lbl.text = Loc.t("%s\n%s escapes.\nTries are free: hunt again as often as you like.") % [reason, str(b["name"])]
 	Builder.add_choice_btn(ov._btn_box, Loc.t("RETRY: %s") % str(b["name"]).to_upper(), "primary", 104.0, false, func() -> void: _start(ov, i))
 	Builder.add_choice_btn(ov._btn_box, "RETURN HOME", "secondary", 96.0, false, func() -> void: ov._hud.call("_on_home_pressed"))
@@ -144,7 +145,7 @@ static func _won(ov: ExpeditionOverlay, lc: Dictionary) -> void:
 	var b: Dictionary = BountyRun.bounty(i)
 	var bonus: Dictionary = lc.get("bonus", {}) as Dictionary
 	ov._clear_buttons(); ov._backdrop.visible = true; ov._sheet.dismiss()
-	ov._title_lbl.text = "BOUNTY CLAIMED"
+	ThemeHelper.fit_title(ov._title_lbl, "BOUNTY CLAIMED", ExpeditionOverlay.TITLE_W)
 	ov._sub_lbl.text = Loc.t("%s is down.\n%s%s\nBounties today: %d/%d") % [str(b["name"]), BountyRun.reward_text(lc.get("reward", {}) as Dictionary),
 		"" if bonus.is_empty() else "\n" + Loc.t("ALL THREE TODAY: %s") % BountyRun.reward_text(bonus), BountyRun.claimed_count(), BountyRun.count()]
 	var nx: int = BountyRun.next_open(i)
@@ -159,7 +160,7 @@ static func on_fall(ov: ExpeditionOverlay) -> void:
 	var i: int = _index(ov)
 	var b: Dictionary = BountyRun.bounty(i)
 	ov._clear_buttons(); ov._backdrop.visible = true; ov._sheet.dismiss()
-	ov._title_lbl.text = "FALLEN"
+	ThemeHelper.fit_title(ov._title_lbl, "FALLEN", ExpeditionOverlay.TITLE_W)
 	ov._sub_lbl.text = Loc.t("%s still roams free.\nTries are free: hunt again as often as you like.") % str(b["name"])
 	Builder.add_choice_btn(ov._btn_box, Loc.t("RETRY: %s") % str(b["name"]).to_upper(), "primary", 104.0, false, func() -> void: _start(ov, i))
 	Builder.add_choice_btn(ov._btn_box, "RETURN HOME", "secondary", 96.0, false, func() -> void: ov._hud.call("_on_home_pressed"))

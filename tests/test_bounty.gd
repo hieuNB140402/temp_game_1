@@ -271,12 +271,19 @@ func test_fight() -> void:
 	var fsm: BattleFSM = ov._fsm
 	w._break("Hit 9 times: only 1 hits were allowed.")
 	chk("a broken condition stops the fight at once", not fsm.auto_process)
+	await process_frame
+	fsm.change_state(BattleFSM.State.PLAYER_DECISION)   # a counter that was still landing brings the turn back
+	await process_frame
+	var hud: BattleHUD = ov._hud as BattleHUD
+	chk("... no YOUR TURN plate and no skills over BOUNTY FAILED", not hud._turn_plate.visible and not hud.decision_box.visible)
 	await create_timer(1.4).timeout
 	chk("BOUNTY FAILED, with RETRY", ov._backdrop.visible and ov._title_lbl.text == "BOUNTY FAILED" and _texts(ov._btn_box).contains("RETRY: "))
 	(ov._btn_box.get_child(0) as Button).pressed.emit()
 	for i: int in 4: await process_frame
 	var w2: BountyWatch = BountyOverlay.watch(ov)
 	chk("RETRY: the fight runs again with a new watch", fsm.auto_process and w2 != w and w2.turns == 1 and not ov._backdrop.visible)
+	await create_timer(TurnPlate.SECS + 0.5).timeout
+	chk("... and the skills come back", hud.decision_box.visible)
 	w2.conds.clear()   # no condition left to break: the kill claims it
 	fsm.enemy_hp = 0
 	fsm.change_state(BattleFSM.State.BATTLE_VICTORY)

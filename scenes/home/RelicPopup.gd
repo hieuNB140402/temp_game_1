@@ -9,7 +9,7 @@ signal closed
 var hero_id: String = ""
 var slot: int = 0
 var _list: VBoxContainer
-var _wallet: Label
+var _wallet: Dictionary = {}   # currency id -> its CostChip
 
 
 func open_for(new_hero_id: String, new_slot: int) -> void:
@@ -50,14 +50,7 @@ func _build_shell() -> void:
 	close_btn.add_theme_font_size_override("font_size", 28); ButtonKit.assign(close_btn, "danger")
 	close_btn.pressed.connect(_on_close)
 	head.add_child(close_btn)
-	var wallet := HBoxContainer.new()
-	wallet.add_theme_constant_override("separation", 10)
-	vb.add_child(wallet)
-	wallet.add_child(UiKit.icon_rect("stone", 44)); wallet.add_child(UiKit.icon_rect("coin", 44))
-	_wallet = Label.new()
-	_wallet.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	UiTokens.style(_wallet, "body", UiTokens.TEXT)
-	wallet.add_child(_wallet)
+	_wallet = CostChip.wallet(vb, ["upgradeStones", "gold"])
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -70,7 +63,7 @@ func _build_shell() -> void:
 
 func _refresh() -> void:
 	var sm: Node = get_tree().root.get_node("SaveManager")
-	_wallet.text = Loc.t("%d stones   ·   %d gold") % [int(sm.call("get_currency", "upgradeStones")), int(sm.call("get_currency", "gold"))]
+	for cur: String in _wallet: (_wallet[cur] as CostChip).set_amount(int(sm.call("get_currency", cur)))
 	for c: Node in _list.get_children(): c.queue_free()
 	var owned: Array[Dictionary] = []
 	var missing: Array[Dictionary] = []
@@ -89,9 +82,9 @@ func _card(d: Dictionary) -> PanelContainer:
 	var hb := HBoxContainer.new()
 	hb.add_theme_constant_override("separation", 18)
 	card.add_child(hb)
-	var ic: TextureRect = UiKit.icon_rect(str(d.get("icon", "star")), 88)
+	var ic: TextureRect = UiKit.icon_rect(str(d.get("icon", "star")), 120)
 	ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	ic.self_modulate = Color.WHITE.lerp(Color(str(d.get("tint", "#ffffff"))), 0.35) if lvl > 0 else Color(0.25, 0.25, 0.3)
+	ic.self_modulate = Color.WHITE if lvl > 0 else Color(0.25, 0.25, 0.3)
 	hb.add_child(ic)
 	var body := VBoxContainer.new()
 	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -133,11 +126,27 @@ func _card(d: Dictionary) -> PanelContainer:
 			if in_this: RelicVault.unequip(hero_id, slot)
 			else: RelicVault.equip(hero_id, id, slot)
 			_refresh()))
-		var sm: Node = get_tree().root.get_node("SaveManager")
-		var short: bool = int(sm.call("get_currency", "upgradeStones")) < int(cost["upgradeStones"]) or int(sm.call("get_currency", "gold")) < int(cost["gold"])
-		btns.add_child(_btn("MAXED" if bool(cost["maxed"]) else Loc.t("UPGRADE  %d stones · %d gold") % [int(cost["upgradeStones"]), int(cost["gold"])], "reward", bool(cost["maxed"]) or short, func() -> void:
-			if bool(RelicVault.upgrade(id).get("upgraded", false)): _refresh()))
+		btns.add_child(_upgrade_btn(id, cost))
 	return card
+
+
+## UPGRADE with its price as two framed icons and numbers (red where the player is short), or MAXED.
+func _upgrade_btn(id: String, cost: Dictionary) -> Button:
+	var maxed: bool = bool(cost["maxed"])
+	var b: SlateButton = SlateButton.new().setup("MAXED" if maxed else "UPGRADE", "", "reward", 22)
+	b.custom_minimum_size = Vector2(0, 96)
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.size_flags_stretch_ratio = 1.7
+	b.disabled = maxed
+	if not maxed:
+		var sm: Node = get_tree().root.get_node("SaveManager")
+		for cur: String in ["upgradeStones", "gold"]:
+			var short: bool = int(sm.call("get_currency", cur)) < int(cost[cur])
+			b.label.get_parent().add_child(CostChip.new().setup(cur, int(cost[cur]), 22, short))
+			b.disabled = b.disabled or short
+	b.pressed.connect(func() -> void:
+		if bool(RelicVault.upgrade(id).get("upgraded", false)): _refresh())
+	return b
 
 
 func _btn(text: String, role: String, off: bool, on_press: Callable) -> Button:

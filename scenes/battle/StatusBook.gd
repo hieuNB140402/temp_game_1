@@ -87,7 +87,11 @@ static func hero(fsm: BattleFSM) -> Array[Dictionary]:
 	var out: Array[Dictionary] = _hero(fsm)
 	for id: String in fsm.relics.ids:
 		var d: Dictionary = RelicVault.def(id)
-		out.append({"kind": id, "good": true, "kept": "relic", "n": 0, "art": str(d.get("icon", "star")), "tint": Color.WHITE.lerp(Color(str(d.get("tint", "#ffffff"))), 0.35), "name": Loc.t(str(d.get("name", ""))), "desc": RelicVault.describe(id, maxi(1, RelicVault.level(id)))})
+		out.append({"kind": id, "good": true, "kept": "relic", "n": 0, "art": str(d.get("icon", "star")), "tint": Color.WHITE, "name": Loc.t(str(d.get("name", ""))), "desc": RelicVault.describe(id, maxi(1, RelicVault.level(id)))})
+	var em: Node = fsm.get_node_or_null("/root/ExpeditionManager")
+	if em != null and bool(em.get("active_run")) and str(em.get("mode")) == "BOSSRUSH":   # the Curses drawn for a Cursed Rush
+		for c: Dictionary in (em.get("rush") as BossRushRun).curses:
+			out.append({"kind": str(c["id"]), "good": false, "n": 0, "art": str(c.get("icon", "skull")), "tint": Color.WHITE, "name": Loc.t(str(c.get("name", ""))), "desc": Loc.t(str(c.get("desc", "")))})
 	return out
 
 

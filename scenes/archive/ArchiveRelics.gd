@@ -27,7 +27,7 @@ func _row(id: String) -> PanelContainer:
 	hb.add_theme_constant_override("separation", 22)
 	p.add_child(hb)
 	var pic: TextureRect = ArchiveArt.icon(str(d.get("icon", "star")), 96.0)
-	pic.modulate = Color.WHITE.lerp(Color(str(d.get("tint", "#ffffff"))), 0.35) if open else Color(0.0, 0.0, 0.0, 0.75)
+	pic.modulate = Color.WHITE if open else Color(0.0, 0.0, 0.0, 0.75)
 	hb.add_child(pic)
 	var vb := VBoxContainer.new()
 	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL

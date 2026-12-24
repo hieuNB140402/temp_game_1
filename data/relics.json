@@ -21,62 +21,62 @@
   "firstRelic": {"stageKey": "1:10", "id": "rl_serrated_tsuba"},
   "relics": [
     {
-      "id": "rl_broken_bell", "name": "Broken Bell", "rarity": "COMMON", "icon": "sound", "tint": "#d9b45a",
+      "id": "rl_broken_bell", "name": "Broken Bell", "rarity": "COMMON", "icon": "rl_broken_bell", "tint": "#d9b45a",
       "desc": "A Perfect Parry deals {break} more Break.",
       "effect": {"perfectParryBreak": {"break": [8, 10, 12, 14, 16]}}
     },
     {
-      "id": "rl_flaying_hook", "name": "Flaying Hook", "rarity": "COMMON", "icon": "swords", "tint": "#c8504a",
+      "id": "rl_flaying_hook", "name": "Flaying Hook", "rarity": "COMMON", "icon": "rl_flaying_hook", "tint": "#c8504a",
       "desc": "Each time your Bleed bites, the enemy loses {break} Break.",
       "effect": {"bleedBreak": {"break": [3, 4, 5, 6, 8]}}
     },
     {
-      "id": "rl_oathkeeper_guard", "name": "Oathkeeper's Guard", "rarity": "COMMON", "icon": "armor", "tint": "#d9b45a",
+      "id": "rl_oathkeeper_guard", "name": "Oathkeeper's Guard", "rarity": "COMMON", "icon": "rl_oathkeeper_guard", "tint": "#d9b45a",
       "desc": "Your Counterattack deals {dmg%} more damage and {break} more Break.",
       "effect": {"counter": {"dmg": [0.15, 0.2, 0.25, 0.3, 0.4], "break": [5, 6, 8, 10, 12]}}
     },
     {
-      "id": "rl_infernal_mask", "name": "Infernal Mask", "rarity": "COMMON", "icon": "helmet", "tint": "#ff7a2b",
+      "id": "rl_infernal_mask", "name": "Infernal Mask", "rarity": "COMMON", "icon": "rl_infernal_mask", "tint": "#ff7a2b",
       "desc": "In Inferno stance or Asura Realm, your skills deal {dmg%} more damage.",
       "effect": {"stanceDealt": {"stances": ["INFERNO", "REALM"], "dmg": [0.1, 0.12, 0.14, 0.17, 0.2]}}
     },
     {
-      "id": "rl_serrated_tsuba", "name": "Serrated Tsuba", "rarity": "RARE", "icon": "sword", "tint": "#d8323c",
+      "id": "rl_serrated_tsuba", "name": "Serrated Tsuba", "rarity": "RARE", "icon": "rl_serrated_tsuba", "tint": "#d8323c",
       "desc": "Your basic attack makes the enemy Bleed: {atk%} of your ATK each turn for {turns} turns. With Karma Fire on it, the Bleed sets off Bloodfire.",
       "effect": {"basicBleed": {"atk": [0.1, 0.12, 0.14, 0.17, 0.2], "turns": 2}}
     },
     {
-      "id": "rl_crimson_chalice", "name": "Crimson Chalice", "rarity": "RARE", "icon": "drop", "tint": "#d8323c",
+      "id": "rl_crimson_chalice", "name": "Crimson Chalice", "rarity": "RARE", "icon": "rl_crimson_chalice", "tint": "#d8323c",
       "desc": "Each time your Bleed bites, heal {heal%} of your Max HP.",
       "effect": {"bleedHeal": {"heal": [0.01, 0.015, 0.02, 0.025, 0.03]}}
     },
     {
-      "id": "rl_ashen_heart", "name": "Ashen Heart", "rarity": "RARE", "icon": "heart", "tint": "#ff7a2b",
+      "id": "rl_ashen_heart", "name": "Ashen Heart", "rarity": "RARE", "icon": "rl_ashen_heart", "tint": "#ff7a2b",
       "desc": "Karma Fire burns {karmaBurnPct%} hotter.",
       "effect": {"bonuses": {"karmaBurnPct": [0.2, 0.25, 0.3, 0.35, 0.45]}}
     },
     {
-      "id": "rl_phantom_feather", "name": "Phantom Feather", "rarity": "RARE", "icon": "bolt", "tint": "#7fd6e8",
+      "id": "rl_phantom_feather", "name": "Phantom Feather", "rarity": "RARE", "icon": "rl_phantom_feather", "tint": "#7fd6e8",
       "desc": "A Perfect Dodge gives {ap} AP (once per enemy turn) and your next skill deals {dmg%} more damage.",
       "effect": {"perfectDodge": {"ap": 1, "dmg": [0.1, 0.15, 0.2, 0.25, 0.3]}}
     },
     {
-      "id": "rl_headsman_seal", "name": "Headsman's Seal", "rarity": "RARE", "icon": "skull", "tint": "#d9b45a",
+      "id": "rl_headsman_seal", "name": "Headsman's Seal", "rarity": "RARE", "icon": "rl_headsman_seal", "tint": "#d9b45a",
       "desc": "EXECUTE kills under {executeThreshold%} more HP, and each kill by EXECUTE pays {executeGoldPct%} more gold.",
       "effect": {"bonuses": {"executeThreshold": [0.04, 0.05, 0.06, 0.07, 0.08], "executeGoldPct": [0.1, 0.15, 0.2, 0.25, 0.3]}}
     },
     {
-      "id": "rl_soul_mirror", "name": "Soul Mirror", "rarity": "EPIC", "icon": "shield", "tint": "#b08cff",
+      "id": "rl_soul_mirror", "name": "Soul Mirror", "rarity": "EPIC", "icon": "rl_soul_mirror", "tint": "#b08cff",
       "desc": "When a hit gets through, {pct%} of its damage goes back to the attacker.",
       "effect": {"reflect": {"pct": [0.6, 0.7, 0.8, 0.9, 1.0]}}
     },
     {
-      "id": "rl_cursed_crown", "name": "Cursed Crown", "rarity": "EPIC", "icon": "star", "tint": "#b08cff",
+      "id": "rl_cursed_crown", "name": "Cursed Crown", "rarity": "EPIC", "icon": "rl_cursed_crown", "tint": "#b08cff",
       "desc": "{atkPct%} ATK, but {maxHpPct%} Max HP.",
       "effect": {"bonuses": {"atkPct": [0.18, 0.21, 0.24, 0.27, 0.3], "maxHpPct": -0.15}}
     },
     {
-      "id": "rl_branding_iron", "name": "Branding Iron", "rarity": "EPIC", "icon": "talisman", "tint": "#ff7a2b",
+      "id": "rl_branding_iron", "name": "Branding Iron", "rarity": "EPIC", "icon": "rl_branding_iron", "tint": "#ff7a2b",
       "desc": "A Perfect Parry brands the attacker: it strikes back at once for {atk%} of your ATK and engraves {engrave} Karma Fire (once per enemy turn).",
       "effect": {"perfectParryStrike": {"atk": [0.5, 0.55, 0.6, 0.7, 0.8], "engrave": 1}}
     }

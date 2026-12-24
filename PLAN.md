@@ -764,3 +764,17 @@
   - 39 sound cues for 15 actions and the parry, mixed by `tools/audio/synth_aldric.py` from 25 CC0 recordings and the owner's `slpash_2` (every cut, lowered) and `parry_khien` (his parry only). 64 old effect sheets removed.
   - On the Pixel 3 (2026-12-24) the new sheets took video memory from 262 to 514 MB in a fight; packed with `enemy_veyrath/fx/pack.py` (every frame proved identical) the peak is 181 MB (budget 256). 60 fps in all eight heavy skills and the ultimate, p95 17 to 18 ms once a skill has been seen.
   - DoD: every item and sound approved on `build/demo/aldric_v3/`; `test_aldric` checks the parry and the critical counter; all suites (`test_stand_home` for three enemies), data, language and layout checks and three bot runs clean in a copy with the same code. Open: how it sounds on the Pixel 3.
+
+- [x] **Task 20.38: a picture for each Relic, resources as icons on the Relic screen** DONE 2026-12-24
+  - The 12 Relics borrowed icons of the kit (a loudspeaker for the bell, a star for the crown). Each has its own picture now, from the owner's set: `art_src/ui_icons/relics/` > `make_relics.py` > `assets/sprites/ui/relics/rl_*.png` (176 px, 0.4 MB in all; the darkest are lifted a little). `UiKit.icon("rl_...")` gives it, so the Relic list, the Hero tab, the ARCHIVE, the status row of a fight and the loot all show it, without the old tint.
+  - The Relic list shows what the player has, and each UPGRADE price, as `CostChip` frames (icon and number, no words; red where the player is short).
+  - The three Relic slots of the Hero tab (`RelicRow`): the picture at 92 px on the left, name and level beside it, same height.
+  - The gear upgrade screen the same way: a `CostChip.wallet` row, the price inside UPGRADE (now as wide as the frame), and WATCH AD with what it pays (`build/demo/upgrade_chips/`).
+  - DoD: approved on `build/demo/relic_icons/`; `test_relics` and `validate_relics.py` ask for a picture per Relic; layout 612 states, 0 failures in both languages. Not seen on a phone.
+
+- [x] **Task 20.39: the modes checked one by one, seven display faults fixed, a rules button, the Perfect chain explained** DONE 2026-12-24
+  - Owner request: run and review every mode but the story for effects not redone and faults left; then "Sửa lỗi trước", a button to read a mode's rules again, and words for what the Perfect counter gives.
+  - Fixed: the flawless Boss Rush card ran off the screen; YOUR TURN and EXECUTE came up after a failed bounty; calls lay over a dialog's title; two Curse cards sat left and one text ran out of its card; the Survival hint named a gesture that is gone;
+    the Treasure map's title covered its line; the Cursed Rush call was seven lines long.
+  - New: the scroll button on the top band (`RunSheet`, `RunBook`), only in fights with rules, its icon mirrored (`art_src/ui_icons/make_rules.py`); the Perfect bar always up with its next reward, a tap explains it (spec 07 section 3, spec 09 section 1).
+  - DoD: approved on `build/demo/modes_audit/`; new checks in `test_bossrush` and `test_bounty`; `tools/rig/run_sheet_shot.gd` captures the sheets; layout 612 states, 0 failures in both languages. Not seen on a phone.

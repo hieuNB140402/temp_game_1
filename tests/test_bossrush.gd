@@ -31,7 +31,7 @@ func _initialize() -> void:
 	sm = root.get_node("SaveManager"); dm = root.get_node("DataManager"); em = root.get_node("ExpeditionManager")
 	sm.save_path = "user://test_bossrush_tmp.dat"
 	GameClock.tz_override = 420
-	test_roster(); test_variants(); test_pot(); test_week(); test_rules(); await test_card(); await test_sheet(); await test_fight(); await test_fall()
+	test_roster(); test_variants(); test_pot(); test_week(); test_rules(); await test_card(); await test_sheet(); await test_fight(); await test_cursed_words(); await test_fall()
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://test_bossrush_tmp.dat"))
 	print("RUSHTEST pass=%d fail=%d" % [ok, bad])
 	quit(1 if bad > 0 else 0)
@@ -211,6 +211,7 @@ func test_fight() -> void:
 	var ov: ExpeditionOverlay = bs.find_children("*", "ExpeditionOverlay", true, false)[0] as ExpeditionOverlay
 	var fsm: BattleFSM = ov._fsm
 	var r: BossRushRun = em.get("rush") as BossRushRun
+	chk("a plain rush has no rule: no scroll button", not ov._rules_btn.visible)
 	chk("the first boss walks in: Malvok", str(fsm.enemy_data["id"]) == "enemy_malvok" and ov._floor_lbl.text == "BOSS 1/3")
 	root.get_node("EventBus").emit_signal("defense_resolved", "HIT", 10)
 	chk("a hit is counted on the strip", r.hits == 1 and ov._strip_lbl.text.ends_with("1 HIT"))
@@ -234,6 +235,52 @@ func test_fight() -> void:
 	await create_timer(1.8).timeout
 	chk("the clear: its card, the week claimed", ov._title_lbl.text.begins_with("BOSS RUSH CLEARED") and BossRushRun.is_claimed("NORMAL") and _texts(ov._btn_box).contains("AGAIN: BOSS RUSH"))
 	chk("... the first clear named", ov._sub_lbl.text.contains("FIRST CLEAR: "))
+	em.set("active_run", false)
+	bs.queue_free()
+	for i: int in 3: await process_frame
+
+
+## A Cursed Rush: the call names its Curses, the hero's icons tell them; the longest title stays inside the card, which clears the calls.
+func test_cursed_words() -> void:
+	fresh_save()
+	em.call("start_bossrush", "CURSED")
+	var bs: Node = load("res://scenes/battle/BattleScene.tscn").instantiate()
+	root.add_child(bs)
+	for i: int in 20: await process_frame
+	var ov: ExpeditionOverlay = bs.find_children("*", "ExpeditionOverlay", true, false)[0] as ExpeditionOverlay
+	var cs: Array[Dictionary] = (em.get("rush") as BossRushRun).curses
+	var rows: Array[Dictionary] = StatusBook.hero(ov._fsm)
+	chk("each Curse has its icon and its words under the hero's HP bar", cs.size() == 3 and cs.all(func(c: Dictionary) -> bool: return rows.any(func(it: Dictionary) -> bool: return str(it["kind"]) == str(c["id"]) and not bool(it["good"]) and not str(it["desc"]).is_empty())))
+	var calls: Array = ov.get_children().filter(func(c: Node) -> bool: return c.has_meta(&"toast"))
+	chk("one call, three lines at most", calls.size() == 1 and _texts(calls[0] as Node).strip_edges().split("\n").size() <= 3)
+	var hud: BattleHUD = ov._hud as BattleHUD
+	chk("the scroll button is on the top band", ov._rules_btn.is_visible_in_tree())
+	ov._rules_btn.pressed.emit()
+	var sheet: RunSheet = hud.get_node_or_null("RunSheet") as RunSheet
+	chk("it opens the rules, the fight waits", sheet != null and paused)
+	chk("... every Curse by name", sheet != null and cs.all(func(c: Dictionary) -> bool: return _texts(sheet).contains(str(c["name"]))))
+	(hud.find_child("PauseMenu", true, false) as PauseMenu)._back()
+	chk("Back closes it and the fight goes on, no pause menu", hud.get_node_or_null("RunSheet") == null and not paused and not (hud.find_child("PauseMenu", true, false) as PauseMenu)._overlay.visible)
+	var bar: PerfectChainBar = hud.find_children("*", "PerfectChainBar", true, false)[0] as PerfectChainBar
+	bar.show_count(0, false); var t0: String = bar._told
+	bar.show_count(3, false); var t3: String = bar._told
+	chk("the Perfect bar names its next reward (%s, %s)" % [t0, t3], t0.contains("20%") and t3.contains("+1 AP"))
+	bar.tapped.emit()
+	sheet = hud.get_node_or_null("RunSheet") as RunSheet
+	chk("a tap on it explains the three rewards", sheet != null and ["3 in a row", "6 in a row", "9 in a row"].all(func(x: String) -> bool: return _texts(sheet).contains(x)))
+	if sheet != null: (sheet.find_child("CloseBtn", true, false) as Button).pressed.emit()
+	chk("CLOSE: the fight goes on", not paused)
+	ov._backdrop.visible = true
+	chk("a dialog clears the call", ov.get_children().filter(func(c: Node) -> bool: return c.has_meta(&"toast")).is_empty())
+	ExpeditionOverlay.ThemeHelper.fit_title(ov._title_lbl, "VƯỢT DỒN BOSS NGUYỀN RỦA  •  HOÀN HẢO", ExpeditionOverlay.TITLE_W)
+	for i: int in 3: await process_frame
+	chk("the longest title stays inside its card", ov._title_lbl.size.x <= 844.0)
+	ov._backdrop.visible = false
+	ov._sheet.open("TAKE A CURSE", [ModeCatalog.card(cs[0]), ModeCatalog.card(cs[1])] as Array[Dictionary], [] as Array[String], false, false, true, "BACK", func() -> void: pass)
+	for i: int in 3: await process_frame
+	var row: Rect2 = ov._sheet._row.get_global_rect(); var mid: float = ov.get_viewport_rect().size.x * 0.5
+	var c0: Rect2 = (ov._sheet._row.get_child(0) as Control).get_global_rect(); var c1: Rect2 = (ov._sheet._row.get_child(1) as Control).get_global_rect()
+	chk("two cards sit in the middle", absf(row.get_center().x - mid) < 2.0 and absf((c0.get_center().x + c1.get_center().x) * 0.5 - mid) < 12.0)
 	em.set("active_run", false)
 	bs.queue_free()
 	for i: int in 3: await process_frame

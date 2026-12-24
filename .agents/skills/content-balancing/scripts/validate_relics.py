@@ -20,13 +20,8 @@ DROP_ROLES = {"ELITE", "BOSS", "CHAPTER_BOSS"}
 
 
 def _icons(root: Path) -> set:
-    """UiKit.ICON_NAMES; empty (the icon check is skipped) when the data is validated outside the project."""
-    kit = root / "scenes" / "ui" / "UiKit.gd"
-    if not kit.exists():
-        return set()
-    src = kit.read_text(encoding="utf-8")
-    m = re.search(r"ICON_NAMES: Array\[String\] = \[(.*?)\]", src, re.S)
-    return set(re.findall(r'"([a-z_]+)"', m.group(1))) if m else set()
+    """The Relic pictures (assets/sprites/ui/relics); empty (the icon check is skipped) when the data is validated outside the project."""
+    return {f.stem for f in (root / "assets/sprites/ui/relics").glob("*.png")}
 
 
 def _leaves(d: Dict[str, Any], out: Dict[str, Any]) -> None:
@@ -100,7 +95,7 @@ def validate_relics(data_dir: Path, stage_keys: set, taken_names: set, errors: L
         if rel.get("rarity") not in RARITIES:
             errors.append(f"{ctx}: rarity must be one of {RARITIES}")
         if icons and rel.get("icon") not in icons:
-            errors.append(f"{ctx}: icon '{rel.get('icon')}' is not in UiKit.ICON_NAMES")
+            errors.append(f"{ctx}: icon '{rel.get('icon')}' has no picture in assets/sprites/ui/relics")
         eff = rel.get("effect", {})
         if not eff:
             errors.append(f"{ctx}: no effect")

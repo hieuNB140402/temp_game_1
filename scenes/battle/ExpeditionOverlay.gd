@@ -23,6 +23,7 @@ var _title_lbl: Label
 var _sub_lbl: Label
 var _btn_box: VBoxContainer
 
+var _rules_btn: Button   # the scroll on the top band: the rules of this run, to read again at any time
 var _blessing_choices: Array[Dictionary] = []
 var _blessing_min_rarity: String = "COMMON"
 var _reroll_used_this_popup: bool = false   # one pick a fight; the reroll ad once a popup
@@ -33,7 +34,9 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var shell: Dictionary = Builder.build_shell(self)
 	_strip_panel = shell["stripPanel"]; _strip_lbl = shell["stripLbl"]; _floor_lbl = shell["floorLbl"]; _bag = shell["bag"]; _backdrop = shell["backdrop"]
+	_backdrop.visibility_changed.connect(func() -> void: if _backdrop.visible: AbyssOverlay.clear_toasts(self))   # a dialog opens: no call over its title
 	_title_lbl = shell["title"]; _sub_lbl = shell["sub"]; _btn_box = shell["btnBox"]
+	_rules_btn = shell["rules"]; _rules_btn.pressed.connect(func() -> void: RunSheet.open_rules(_hud as BattleHUD, _em()))
 	_strip_panel.z_index = 10   # the bag stays bright above the sheet's dim
 	_sheet = RewardSheet.new(); _sheet.name = "RewardSheet"; add_child(_sheet)
 	_sheet.picked.connect(_on_pick_blessing); _sheet.ad_requested.connect(_request_ad)
@@ -59,7 +62,7 @@ func begin_or_resume_expedition(hero_id: String) -> void:
 func refresh_strip() -> void:
 	var em: Node = _em()
 	if em == null or not bool(em.get("active_run")) or str(em.get("mode")) == "PRACTICE": _strip_panel.visible = false; return
-	_strip_panel.visible = true
+	_strip_panel.visible = true; _rules_btn.visible = RunBook.has_rules(em)
 	_strip_lbl.text = Builder.format_strip_text(em)
 	var fl: String = Builder.format_floor(em)
 	_strip_lbl.add_theme_font_size_override("font_size", 26 if not fl.is_empty() else 28)
