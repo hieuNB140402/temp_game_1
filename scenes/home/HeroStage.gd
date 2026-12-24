@@ -13,10 +13,10 @@ const ACTOR_SCENE: PackedScene = preload("res://scenes/battle/UnitActor.tscn")
 const CELL: float = 156.0
 const GAP: float = 22.0
 const EDGE: float = 18.0
-const PLATE: Vector2 = Vector2(560.0, 112.0)
+const PLATE: Vector2 = Vector2(560.0, 152.0)
 const SIDE_W: float = 136.0
 const STORY_BTN: float = 96.0
-const PLATE_ROW: float = 126.0   # the plate, its two buttons and the gap above them
+const PLATE_ROW: float = 166.0   # the plate, its two buttons and the gap above them
 const LEFT: Array[String] = ["WEAPON", "ARMOR"]
 const RIGHT: Array[String] = ["RING", "TALISMAN"]
 
@@ -32,6 +32,7 @@ var _anchor: Node2D
 var _plate: PanelContainer
 var _name_lbl: Label
 var _role_lbl: Label
+var _level_bar: LevelBar   # under the archetype: the hero's level and how far he is to the next
 var _hero_id: String = ""
 var _hero_scale: float = 1.05
 
@@ -74,7 +75,10 @@ func _build_plate() -> void:
 	_name_lbl.clip_text = true
 	vb.add_child(_name_lbl)
 	_role_lbl = _text("", 26, UiKit.CYAN)
+	_role_lbl.custom_minimum_size.y = 42.0   # room under the letters: the level bar follows
 	vb.add_child(_role_lbl)
+	_level_bar = LevelBar.make(24, 20.0)
+	vb.add_child(_level_bar)
 	add_child(_plate)
 	stats_btn = _side_button("StatsBtn", "stats_up", "STATS", stats_pressed)
 	skills_btn = _side_button("SkillsBtn", "skills_up", "SKILLS", skills_pressed)
@@ -115,6 +119,9 @@ func set_hero(hero: Dictionary, locked: bool) -> void:
 	_name_lbl.text = Loc.up(str(hero.get("name", "")))
 	_role_lbl.text = str(hero.get("archetype", ""))
 	story_btn.visible = hero.has("story")
+	_level_bar.visible = not locked
+	stats_btn.dot.visible = not locked and HeroLevels.free_points(hid) > 0
+	if not locked: _level_bar.show_xp(HeroLevels.progress(hid))
 	_relayout()
 
 

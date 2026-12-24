@@ -90,7 +90,7 @@ static func finish(ov: ExpeditionOverlay, keep_stretch: bool, fell: bool) -> voi
 	var em: Node = ov._em(); var ab: AbyssRun = _ab(ov)
 	var reached: int = ab.floor_num if fell else ab.cleared
 	var paid: Dictionary = em.call("end_abyss", keep_stretch)
-	ov._clear_buttons(); ov._backdrop.visible = true; ov._sheet.dismiss()
+	ov._clear_buttons(); ov._backdrop.visible = true; ExpCard.show_on(ov._backdrop); ov._sheet.dismiss()
 	ThemeHelper.fit_title(ov._title_lbl, Loc.t("FALLEN ON FLOOR %d" if fell else "RETREATED FROM FLOOR %d") % reached, ExpeditionOverlay.TITLE_W)
 	var relic_txt: String = "" if (paid.get("relics", []) as Array).is_empty() else "\n" + Loc.t("Relics: %d") % (paid["relics"] as Array).size()
 	ov._sub_lbl.text = Loc.t("Your best: floor %d cleared\nYou take home: %d Gold  •  %d Stones  •  %d Gems  •  %d Hell Ember%s") % [AbyssRun.best_floor(), int(paid.get("gold", 0)), int(paid.get("upgradeStones", 0)),

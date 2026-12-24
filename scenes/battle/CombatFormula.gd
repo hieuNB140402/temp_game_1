@@ -288,4 +288,4 @@ static func load_hero_combat_stats(dm: Node, im: Node, hero_id: String) -> Dicti
 	var gear: Array[Dictionary] = []
 	for item: Dictionary in im.call("get_equipped_items", hero_id):
 		gear.append({"instance": item, "template": dm.call("get_equipment", str(item.get("templateId", "")))})
-	return {"hero": hero_data, "stats": aggregate_hero_stats(hero_data, gear)}
+	return {"hero": hero_data, "stats": HeroLevels.apply(hero_id, aggregate_hero_stats(hero_data, gear))}   # the points of his levels on top

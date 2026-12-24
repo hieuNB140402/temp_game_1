@@ -168,6 +168,7 @@ func _on_battle_state_changed(new_state: int) -> void:
 	victory_card.visible = new_state == BattleFSM.State.BATTLE_VICTORY
 	defeat_card.visible = new_state == BattleFSM.State.BATTLE_DEFEAT
 	_pause.set_available(not modal_overlay.visible)
+	if victory_card.visible or defeat_card.visible: ExpCard.show_on(modal_overlay)
 	if new_state == BattleFSM.State.BATTLE_DEFEAT and HeroStateFx.death_secs(hero_actor) > 0.0:   # she turns to ash first, then the card
 		modal_overlay.visible = false
 		VfxKit.later(self, HeroStateFx.death_secs(hero_actor), func() -> void: modal_overlay.visible = fsm.current_state == BattleFSM.State.BATTLE_DEFEAT)

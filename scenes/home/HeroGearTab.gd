@@ -155,7 +155,7 @@ func _relayout() -> void:
 		_avatars.position = Vector2(MARGIN, y)
 		_avatars.size = Vector2(inner, AV_H)
 		y += AV_H + GAP
-	var stage_h: float = clampf(h * 0.34, 464.0, 620.0)
+	var stage_h: float = clampf(h * 0.34 + 40.0, 504.0, 660.0)
 	_stage.position = Vector2(0.0, y)
 	_stage.size = Vector2(w, stage_h)
 	y += stage_h + GAP
@@ -215,13 +215,11 @@ func _activate_trial_hero(hero_id: String) -> void:
 
 func _on_stats_pressed() -> void:
 	var hero: Dictionary = _root("DataManager").call("get_hero", _viewed_hero_id)
-	var fx := RunEffects.new()
-	RelicEffects.attach(_viewed_hero_id, fx)   # the stats with the Relics' bonuses (Cursed Crown)
-	var base: Dictionary = CombatFormula.load_hero_combat_stats(_root("DataManager"), _root("InventoryManager"), _viewed_hero_id)
-	var stats: Dictionary = CombatFormula.apply_blessing_modifiers(base["stats"], fx.mods())
 	var dlg := StatsDialog.new()
 	GearInfo.popup_host(self).add_child(dlg)
-	dlg.open_for(hero, stats)
+	dlg.open_for(hero, _locked)
+	dlg.changed.connect(refresh)
+	dlg.closed.connect(refresh)
 
 
 func _on_story_pressed() -> void:

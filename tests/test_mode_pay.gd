@@ -205,6 +205,7 @@ func test_abyss(tag: String) -> void:
 	var pot: Dictionary = ab.pot()
 	chk("%s Abyss: the bag is the sum of the floors, not scaled again" % tag, int(pot["gold"]) == gold and int(pot["upgradeStones"]) == stones and int(pot["gems"]) == gems and int(pot["hellEmber"]) == ember)
 	var g0: int = cur("gold"); var s0: int = cur("upgradeStones"); var e0: int = cur("gems"); var h0: int = cur("hellEmber")
+	ab.stretch["relics"] = []; ab.banked["relics"] = []   # a random Relic he already owns would turn into Hell Ember
 	ab.pay(true)
 	chk("%s Abyss: the run's end pays the bag as shown" % tag, cur("gold") - g0 == gold and cur("upgradeStones") - s0 == stones and cur("gems") - e0 == gems and cur("hellEmber") - h0 == ember)
 

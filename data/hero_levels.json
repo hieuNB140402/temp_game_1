@@ -1,0 +1,24 @@
+{
+  "_doc": "Hero levels (docs/ai_specs/14_hero_levels.md), read by autoload/HeroLevels.gd and tools/sim/economy_sim.py. A hero who wins a fight earns roleXp x (1 + perStage x (position - 1)); position = the stage in the campaign list (1-1 is 1, 3-5 is 20), the floor or wave in the Abyss and the Arena, the player's progress in the other modes. Level L to L+1 takes needBase + needStep x (L - 1). One point a level. points: what one point adds: pct of the stat (never less than `least` a point), or `add` for a rate; a crit rate past 100% goes into crit damage. creditXp: for each fight already won before levels existed. gifts are paid once per hero.",
+  "maxLevel": 30,
+  "needBase": 60,
+  "needStep": 40,
+  "roleXp": {"NORMAL": 10, "ELITE": 20, "BOSS": 40},
+  "perStage": 0.05,
+  "creditXp": 20,
+  "points": [
+    {"stat": "attack", "icon": "sword", "label": "ATK", "pct": 0.01, "least": 1},
+    {"stat": "maxHp", "icon": "heart", "label": "HP", "pct": 0.012, "least": 5},
+    {"stat": "defense", "icon": "shield", "label": "DEF", "pct": 0.025, "least": 1},
+    {"stat": "critRate", "icon": "star", "label": "CRIT", "add": 0.015}
+  ],
+  "reset": {"free": 1, "gold": 1000},
+  "gifts": [
+    {"level": 5, "gold": 500, "gems": 10},
+    {"level": 10, "gold": 1000, "gems": 10},
+    {"level": 15, "gold": 1500, "gems": 15},
+    {"level": 20, "gold": 2000, "gems": 15},
+    {"level": 25, "gold": 2500, "gems": 20},
+    {"level": 30, "gold": 4000, "gems": 30}
+  ]
+}

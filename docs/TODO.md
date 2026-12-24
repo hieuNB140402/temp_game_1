@@ -9,6 +9,9 @@ Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đ�
 - [ ] Bảng kết quả của các chế độ còn nhiều khoảng trống, chữ trên nút nhỏ.
 - [ ] Xem trên Pixel 3: nút xem luật, bảng PERFECT, và hai ngọn đuốc ở nền trận (trên máy tính hiện thành hình bát giác phẳng).
 
+**Cấp nhân vật (Task 20.40, 2026-12-24): đã duyệt, đã vào game.** Việc còn lại:
+- [ ] Trên điện thoại: bảng kinh nghiệm cuối màn, màn cộng điểm (nút cộng, trừ có dễ bấm không), sáu ô quà ở trang nhân vật trong Thư Khố.
+
 **Âm thanh của Althea (Task 20.36, 2026-12-24): đủ 15 mục, đã duyệt, đã vào game.** Việc còn lại:
 - [ ] Nghe trên loa điện thoại: tiếng gầm trầm có đủ rõ không, chuỗi đòn của tuyệt kỹ có bị dồn không.
 

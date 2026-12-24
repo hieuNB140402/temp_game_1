@@ -24,6 +24,8 @@ gear day 25, Althea day 34, trees day 40 (Hell Ember only, no ad pays it). The s
 
 **Since 2026-12-23 there is a fourth hero, Valeria Veyr.** With her as well, "everything" is day 77 at 90 minutes a day without ads and every skill at level 5 day 81 (`heroes_wanted` with her id in the scenario; the default stays the first three heroes: day 43).
 
+**Hero levels pay gifts (owner, 2026-12-24, `data/hero_levels.json`):** 11,500 Gold and 100 Gems per hero over six levels; everything with four heroes on day 63 instead of 67. A reset costs 1,000 Gold after the first (spec 14).
+
 **The ARCHIVE pays by milestones (owner, 2026-12-23, `data/archive.json`):** 42,800 Gold and 725 Gems with three heroes, 50,800 and 840 with four, each once. The days above are without it (`--set archive=0`); with it (the sim's default) every skill at level 5 as well is day 41 instead of 47 for three heroes, and "everything" is day 70 instead of 77 for four; the Samurai comes on day 7 instead of 10. The sim counts campaign fights only. **Its achievements (owner, 2026-12-23):** 300 / 900 / 2,000 Gold and 5 / 10 / 15 Gems for the three tiers of 10 kinds, 32,000 and 300 in all; all four heroes with every skill at level 5 is day 69 instead of 73 (`--set feats=0` leaves them out; `feat_skill` scales the guessed Perfects per fight). The chronicle and the Relics pay nothing.
 
 **Correction (2026-12-22):** the table approved on 2026-12-21 (31 days at 90 minutes, 29 with 5 ads) was wrong: `check_done` counted the trees as done two nodes early. Counting every node, the first two

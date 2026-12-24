@@ -56,7 +56,7 @@ func _cell(id: String) -> Button:
 	if open: sub = Loc.t("DEFEATED: %s") % UiKit.fmt_int(ArchiveBook.kills(id)) if section == "MONSTERS" else Loc.t("WINS: %s") % UiKit.fmt_int(ArchiveBook.wins(id))
 	if open and practice: sub = "TAP TO TRAIN"
 	col.add_child(ArchiveArt.text(sub, 24, UiKit.CREAM if open else Color(0.62, 0.62, 0.7)))
-	ArchiveArt.dot(b, open and not practice and not ArchiveBook.waiting(section, id).is_empty())
+	ArchiveArt.dot(b, open and not practice and ArchiveBook.is_waiting(section, id))
 	ButtonKit.set_faces(b, "slate")
 	return b
 

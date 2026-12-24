@@ -115,7 +115,7 @@ static func _stamp(ov: ExpeditionOverlay) -> void:
 static func _failed(ov: ExpeditionOverlay, reason: String) -> void:
 	var i: int = _index(ov)
 	var b: Dictionary = BountyRun.bounty(i)
-	ov._clear_buttons(); ov._backdrop.visible = true; ov._sheet.dismiss()
+	ov._clear_buttons(); ov._backdrop.visible = true; ExpCard.show_on(ov._backdrop); ov._sheet.dismiss()
 	ThemeHelper.fit_title(ov._title_lbl, "BOUNTY FAILED", ExpeditionOverlay.TITLE_W)
 	ov._sub_lbl.text = Loc.t("%s\n%s escapes.\nTries are free: hunt again as often as you like.") % [reason, str(b["name"])]
 	Builder.add_choice_btn(ov._btn_box, Loc.t("RETRY: %s") % str(b["name"]).to_upper(), "primary", 104.0, false, func() -> void: _start(ov, i))
@@ -144,7 +144,7 @@ static func _won(ov: ExpeditionOverlay, lc: Dictionary) -> void:
 	var i: int = int(lc.get("index", _index(ov)))
 	var b: Dictionary = BountyRun.bounty(i)
 	var bonus: Dictionary = lc.get("bonus", {}) as Dictionary
-	ov._clear_buttons(); ov._backdrop.visible = true; ov._sheet.dismiss()
+	ov._clear_buttons(); ov._backdrop.visible = true; ExpCard.show_on(ov._backdrop); ov._sheet.dismiss()
 	ThemeHelper.fit_title(ov._title_lbl, "BOUNTY CLAIMED", ExpeditionOverlay.TITLE_W)
 	ov._sub_lbl.text = Loc.t("%s is down.\n%s%s\nBounties today: %d/%d") % [str(b["name"]), BountyRun.reward_text(lc.get("reward", {}) as Dictionary),
 		"" if bonus.is_empty() else "\n" + Loc.t("ALL THREE TODAY: %s") % BountyRun.reward_text(bonus), BountyRun.claimed_count(), BountyRun.count()]
@@ -159,7 +159,7 @@ static func _won(ov: ExpeditionOverlay, lc: Dictionary) -> void:
 static func on_fall(ov: ExpeditionOverlay) -> void:
 	var i: int = _index(ov)
 	var b: Dictionary = BountyRun.bounty(i)
-	ov._clear_buttons(); ov._backdrop.visible = true; ov._sheet.dismiss()
+	ov._clear_buttons(); ov._backdrop.visible = true; ExpCard.show_on(ov._backdrop); ov._sheet.dismiss()
 	ThemeHelper.fit_title(ov._title_lbl, "FALLEN", ExpeditionOverlay.TITLE_W)
 	ov._sub_lbl.text = Loc.t("%s still roams free.\nTries are free: hunt again as often as you like.") % str(b["name"])
 	Builder.add_choice_btn(ov._btn_box, Loc.t("RETRY: %s") % str(b["name"]).to_upper(), "primary", 104.0, false, func() -> void: _start(ov, i))

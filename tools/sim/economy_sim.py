@@ -21,6 +21,7 @@ def load(name, default=None):
 
 STAGES = load('stages.json')['stages']
 ARCHIVE = load('archive.json')
+LEVELS = load('hero_levels.json')
 ENEMY_RANK = {e['id']: e.get('rank', 'B') for e in load('enemies.json')['enemies']}
 EQ = {e['id']: e for e in load('equipment.json')['equipmentTemplates']}
 BOXES = {b['id']: b for b in load('lootboxes.json')['lootboxes']}
@@ -50,6 +51,15 @@ ECON = {
 }
 
 
+HERO0 = 'hero_aldric_veyr'
+
+
+def level_xp(level): return sum(LEVELS['needBase'] + LEVELS['needStep'] * (l - 1) for l in range(1, level))
+
+
+def level_of(xp): return max(l for l in range(1, LEVELS['maxLevel'] + 1) if xp >= level_xp(l))
+
+
 def apply_economy():
     e = load('economy.json')
     if e:
@@ -63,6 +73,7 @@ apply_economy()
 
 class Player:
     def __init__(self, S, rng):
+        self.xp = {}; self.level_day = {}; self.level_stage = {}
         self.S, self.rng = S, rng
         self.w = dict(ECON['startWallet'])
         self.day = 0
@@ -341,6 +352,22 @@ class Player:
         if first: self.stage = si + 1
         self.log['runs'] += 1
         self.archive_fights(st)
+        self.level_fights(st, si, first)
+
+    # hero levels (data/hero_levels.json): campaign fights only, one hero after the other to the last level; the points' power is left out (combat_sim.gd measures it)
+    def level_fights(self, st, si, first):
+        if LEVELS is None or not self.S['levels']: return
+        hero = next((h for h in HEROES if h in self.heroes and self.xp.get(h, 0) < level_xp(LEVELS['maxLevel'])), None)
+        if hero is None: return
+        old = level_of(self.xp.get(hero, 0))
+        self.xp[hero] = self.xp.get(hero, 0) + sum(round(LEVELS['roleXp'][n['role']] * (1 + LEVELS['perStage'] * si)) for n in st['nodes'] if n.get('type') == 'BATTLE')
+        new = level_of(self.xp[hero])
+        for l in range(old + 1, new + 1): self.level_day[(hero, l)] = self.day
+        if first: self.level_stage[si] = new if hero == HERO0 else self.level_stage.get(si - 1, 30)
+        src, self.src = self.src, 'levels'
+        for g in LEVELS['gifts']:
+            if old < g['level'] <= new: self.add('gold', g['gold'] * self.S['level_gifts']); self.add('gems', g['gems'] * self.S['level_gifts'])
+        self.src = src
 
     # ---------------------------------------------------------------- the ARCHIVE's milestones (data/archive.json); the modes' fights are left out, so the real player is a little faster
     def archive_fights(self, st):
@@ -507,7 +534,7 @@ class Player:
         if 'with_skills' not in d and 'everything' in d and 'skills' in d: d['with_skills'] = self.day
 
 
-DEFAULT_S = {'archive': 1, 'feats': 1, 'feat_skill': 1.0, 'heroes_wanted': ['hero_hellfire_samurai', 'hero_althea_cineris'], 'save_for_third': True, 'relic_smart': False, 'drop_mult': 1.0, 'mode_stone_mult': 1.0, 'bounty_golden': 1.0, 'ember_drops': None, 'minutes': 90, 'ads': 0, 'afk_claims': 2, 'gate': 0.92, 'afk_mult': 1.0, 'stage_gold_mult': 1.0, 'stage_stone_mult': 1.0, 'stage_gems_mult': 1.0, 'first_clear_gems_mult': 1.0,
+DEFAULT_S = {'levels': 1, 'level_gifts': 1.0, 'archive': 1, 'feats': 1, 'feat_skill': 1.0, 'heroes_wanted': ['hero_hellfire_samurai', 'hero_althea_cineris'], 'save_for_third': True, 'relic_smart': False, 'drop_mult': 1.0, 'mode_stone_mult': 1.0, 'bounty_golden': 1.0, 'ember_drops': None, 'minutes': 90, 'ads': 0, 'afk_claims': 2, 'gate': 0.92, 'afk_mult': 1.0, 'stage_gold_mult': 1.0, 'stage_stone_mult': 1.0, 'stage_gems_mult': 1.0, 'first_clear_gems_mult': 1.0,
              'ember_mult': 1.0, 'tree_ember_mult': 1.0, 'tree_gold_mult': 1.0, 'upgrade_gold_mult': 1.0, 'upgrade_stone_mult': 1.0, 'relic_cost_mult': 1.0, 'relic_chance_mult': 1.0,
              'mode_mult': 1.0, 'mode_gems_mult': 1.0, 'offer_mult': 1.0, 'login_mult': 1.0, 'hero_price_mult': 1.0, 'chest_gold_mult': 1.0, 'chest_gem_mult': 1.0, 'reserve_gold': 1500,
              'reserve_gems_hero': 0, 'max_gold_chests': 4, 'max_gem_chests': 4, 'buy_a_chests': True, 'treasure_rank': 'S', 'modes': True, 'skill_gold': None, 'skill_patience': 3.0, 'skill_first': True, 'skill_heroes': 3, 'ads_login': True, 'ads_chest': True}
@@ -553,6 +580,7 @@ def main():
     for k, v in res.items():
         v = sorted(v); print('  %-10s %3d / %3d / %3d' % (k, v[len(v) // 10], v[len(v) // 2], v[(9 * len(v)) // 10]))
     p = last[0]
+    if p.level_day: print('  hero levels (day of 5/10/15/20/25/30): %s | level when a stage is first cleared: %s' % ('; '.join('%s %s' % (h.split('_')[1], ' '.join(str(p.level_day.get((h, l), '-')) for l in (5, 10, 15, 20, 25, 30))) for h in p.xp), [p.level_stage.get(i) for i in range(20)]))
     if p.arch_paid: print('  archive milestones paid %d (gold %d, gems %d), days: %s' % (len(p.arch_paid), p.inc['archive']['gold'], p.inc['archive']['gems'], ' '.join('%s.%d:%d' % (k[0].split('_', 1)[1], k[1] + 1, d) for k, d in sorted(p.arch_paid.items(), key=lambda kv: kv[1]))))
     print('  last run: runs %d, A chests %d, S chests %d, merges %d, ads %d, upgrade gold %d, wallet %s' % (p.log['runs'], p.log['chests_a'], p.log['chests_s'], p.log['merges'], p.log['ads'], p.log['upgrade_gold'], {k: round(v) for k, v in p.w.items()}))
     if a.report:

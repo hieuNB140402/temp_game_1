@@ -53,7 +53,7 @@ func setup(hud: CanvasLayer, fsm: BattleFSM) -> void:
 	_hud = hud; _fsm = fsm
 
 func begin_or_resume_expedition(hero_id: String) -> void:
-	_hero_id = hero_id; _entered = false; refresh_strip()
+	_hero_id = hero_id; _entered = false; HeroLevels.begin_run(); refresh_strip()
 	if str(_em().get("mode")) == "PRACTICE": _launch_battle_node(_em().call("get_current_node")); PracticeCoach.attach(_hud as BattleHUD); return
 	if _tally == null: _tally = BattleTally.attach(_hud as BattleHUD)
 	if not TreasureOverlay.begin(self): _enter_current_node()   # a Treasure map opens on the map
@@ -111,6 +111,7 @@ func handle_battle_victory() -> bool:
 	var em: Node = _em()
 	if em == null or not bool(em.get("active_run")): return false
 	if _tally != null: _tally.finish(true, str((em.call("get_current_node") as Dictionary).get("role", "NORMAL")))
+	HeroLevels.win(em, _hero_id)   # experience for the hero, in every mode; shown when the run ends (ExpCard)
 	if str(em.get("mode")) == "BOUNTY": return BountyOverlay.on_victory(self)   # the kill may still break a condition
 	var before: Dictionary = em.call("bag_totals"); var ember0: int = int((em.get("bonus_loot") as Dictionary).get("hellEmber", 0))
 	var relic0: int = ((em.get("bonus_loot") as Dictionary).get("relics", []) as Array).size()

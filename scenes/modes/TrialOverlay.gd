@@ -63,7 +63,7 @@ static func on_won(ov: ExpeditionOverlay, before: Dictionary) -> void:
 
 
 static func _result(ov: ExpeditionOverlay, f: int, first: bool, rew: Dictionary) -> void:
-	ov._clear_buttons(); ov._backdrop.visible = true; ov._sheet.dismiss()
+	ov._clear_buttons(); ov._backdrop.visible = true; ExpCard.show_on(ov._backdrop); ov._sheet.dismiss()
 	var top: bool = f >= TrialRun.floors()
 	ThemeHelper.fit_title(ov._title_lbl, "TOWER CONQUERED!" if top and first else Loc.t("TRIAL FLOOR %d CLEARED") % f, ExpeditionOverlay.TITLE_W)
 	ov._sub_lbl.text = Loc.t("%s\n%s\nTries left this week: %d") % [Loc.t("First clear this week:") if first else Loc.t("Replay:"), TrialRun.reward_text(rew), TrialRun.tries_left()]
@@ -77,7 +77,7 @@ static func _result(ov: ExpeditionOverlay, f: int, first: bool, rew: Dictionary)
 static func on_fall(ov: ExpeditionOverlay) -> void:
 	var f: int = int(ov._em().get("stage"))
 	var left: int = TrialRun.tries_left()
-	ov._clear_buttons(); ov._backdrop.visible = true; ov._sheet.dismiss()
+	ov._clear_buttons(); ov._backdrop.visible = true; ExpCard.show_on(ov._backdrop); ov._sheet.dismiss()
 	ThemeHelper.fit_title(ov._title_lbl, Loc.t("FALLEN ON TRIAL FLOOR %d") % f, ExpeditionOverlay.TITLE_W)
 	var more: String = "" if left > 0 else ("\n" + Loc.t("Watch an ad for one more try (%d left this week).") % TrialRun.ads_left() if TrialRun.ad_available() else "\n" + Loc.t("No tries left: the tower resets in %s.") % TrialRun.reset_text())
 	ov._sub_lbl.text = Loc.t("%s\nTries left this week: %d%s") % [TrialRun.rule_names(f), maxi(0, left), more]

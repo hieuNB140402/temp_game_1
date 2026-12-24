@@ -117,7 +117,7 @@ static func _float(ov: ExpeditionOverlay, text: String, col: Color) -> void:
 ## The last boss is down: what was paid, the record, FLAWLESS; again or Home.
 static func _cleared(ov: ExpeditionOverlay, lc: Dictionary) -> void:
 	var r: BossRushRun = _run(ov)
-	ov._clear_buttons(); ov._backdrop.visible = true; ov._sheet.dismiss()
+	ov._clear_buttons(); ov._backdrop.visible = true; ExpCard.show_on(ov._backdrop); ov._sheet.dismiss()
 	var flawless: bool = bool(lc.get("flawless", false))
 	ThemeHelper.fit_title(ov._title_lbl, Loc.t("%s CLEARED%s") % [title_of(r.variant), "  •  " + Loc.t("FLAWLESS") if flawless else ""], ExpeditionOverlay.TITLE_W)
 	var paid: Dictionary = lc.get("paid", {}) as Dictionary
@@ -135,7 +135,7 @@ static func _cleared(ov: ExpeditionOverlay, lc: Dictionary) -> void:
 static func on_fall(ov: ExpeditionOverlay) -> void:
 	var r: BossRushRun = _run(ov)
 	var res: Dictionary = r.finish(false)
-	ov._clear_buttons(); ov._backdrop.visible = true; ov._sheet.dismiss()
+	ov._clear_buttons(); ov._backdrop.visible = true; ExpCard.show_on(ov._backdrop); ov._sheet.dismiss()
 	ThemeHelper.fit_title(ov._title_lbl, Loc.t("FALLEN AT BOSS %d/%d") % [_i(ov) + 1, r.count()], ExpeditionOverlay.TITLE_W)
 	ov._sub_lbl.text = Loc.t("Bosses defeated: %d/%d  •  Hits taken: %d\nA fall pays nothing: the pot is lost.") % [r.beaten, r.count(), int(res.get("hits", r.hits))]
 	Builder.add_choice_btn(ov._btn_box, Loc.t("TRY AGAIN: %s") % title_of(r.variant), "primary", 104.0, false, func() -> void: _start(ov, r.variant))

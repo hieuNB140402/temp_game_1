@@ -18,6 +18,8 @@ var _anchor: Node2D
 var _back: HomeScenery
 var _front: HomeScenery
 var _goals: HBoxContainer
+var _level_bar: LevelBar
+var _gifts: HBoxContainer   # a hero: the gifts of the milestone levels
 var _read: VBoxContainer
 var _scroll: StoneScroll
 var _badge: Control
@@ -31,6 +33,13 @@ func open_for(new_section: String, new_id: String) -> void:
 	_goals = HBoxContainer.new()
 	_goals.add_theme_constant_override("separation", 10)
 	body.add_child(_goals)
+	if section == "HEROES":
+		_level_bar = LevelBar.make(30, 26.0, true)
+		body.add_child(_level_bar)
+		_gifts = HBoxContainer.new()
+		_gifts.name = "Gifts"
+		_gifts.add_theme_constant_override("separation", 10)
+		body.add_child(_gifts)
 	_read = VBoxContainer.new()
 	_read.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_read.mouse_filter = Control.MOUSE_FILTER_PASS
@@ -112,9 +121,10 @@ func refresh() -> void:
 			c.queue_free()
 	var list: Array = ArchiveBook.goals(section, id)
 	for i: int in range(list.size()): _goals.add_child(_goal(i, list[i] as Dictionary))
+	if section == "HEROES": _refresh_gifts()
 	_story(list)
 	if section == "MONSTERS": _moves(list)
-	var ready: bool = not ArchiveBook.waiting(section, id).is_empty()
+	var ready: bool = ArchiveBook.is_waiting(section, id)
 	claim_btn.disabled = not ready
 	claim_btn.label.text = "CLAIM" if ready else "NO REWARD YET"
 
@@ -123,23 +133,37 @@ func refresh() -> void:
 func _goal(i: int, goal: Dictionary) -> PanelContainer:
 	var claimed: bool = ArchiveBook.is_claimed(id, i)
 	var reached: bool = ArchiveBook.is_reached(id, goal)
+	var ask: Label = ArchiveArt.text(ArchiveBook.goal_text(goal), 22, UiKit.GOLD if reached else UiKit.CREAM, true, true)
+	ask.custom_minimum_size = Vector2(0.0, 60.0)
+	return _cell("Goal%d" % i, reached and not claimed, claimed, [ask, ArchiveArt.reward(goal, claimed),
+		ArchiveArt.text(Loc.t("CLAIMED") if claimed else "%d / %d" % [ArchiveBook.progress(id, goal), int(goal.get("need", 1))], 20, Color("9fe08a") if claimed else UiKit.CYAN)], 188.0)
+
+
+func _refresh_gifts() -> void:
+	_level_bar.show_xp(HeroLevels.progress(id))
+	for c: Node in _gifts.get_children():
+		_gifts.remove_child(c)
+		c.queue_free()
+	for v: Variant in HeroLevels.gifts():
+		var g: Dictionary = v as Dictionary
+		_gifts.add_child(_cell("Gift_%d" % int(g["level"]), HeroLevels.is_ready(id, g), HeroLevels.is_paid(id, g), [
+			ArchiveArt.text(Loc.t("LEVEL %d") % int(g["level"]), 22, UiKit.GOLD if HeroLevels.level(id) >= int(g["level"]) else UiKit.CREAM), ArchiveArt.reward(g, HeroLevels.is_paid(id, g))], 134.0))
+
+
+## A framed box of the page: gold while it waits to be claimed, green once it is.
+func _cell(node_name: String, ready_now: bool, claimed: bool, lines: Array[Control], min_h: float) -> PanelContainer:
 	var p := PanelContainer.new()
-	p.name = "Goal%d" % i
+	p.name = node_name
 	p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	p.size_flags_stretch_ratio = 1.0
-	p.custom_minimum_size = Vector2(0.0, 188.0)
-	var box: ChamferBox = RankStyle.frame(Color("f2c44a") if reached and not claimed else (Color("5fae5a") if claimed else RankStyle.NONE))
+	p.custom_minimum_size = Vector2(0.0, min_h)
+	var box: ChamferBox = RankStyle.frame(Color("f2c44a") if ready_now else (Color("5fae5a") if claimed else RankStyle.NONE))
 	box.content_margin_left = 8.0; box.content_margin_right = 8.0; box.content_margin_top = 10.0; box.content_margin_bottom = 10.0
 	p.add_theme_stylebox_override("panel", box)
 	var vb := VBoxContainer.new()
 	vb.alignment = BoxContainer.ALIGNMENT_CENTER
 	vb.add_theme_constant_override("separation", 2)
 	p.add_child(vb)
-	var ask: Label = ArchiveArt.text(ArchiveBook.goal_text(goal), 22, UiKit.GOLD if reached else UiKit.CREAM, true, true)
-	ask.custom_minimum_size = Vector2(0.0, 60.0)
-	vb.add_child(ask)
-	vb.add_child(ArchiveArt.reward(goal, claimed))
-	vb.add_child(ArchiveArt.text(Loc.t("CLAIMED") if claimed else "%d / %d" % [ArchiveBook.progress(id, goal), int(goal.get("need", 1))], 20, Color("9fe08a") if claimed else UiKit.CYAN))
+	for c: Control in lines: vb.add_child(c)
 	return p
 
 

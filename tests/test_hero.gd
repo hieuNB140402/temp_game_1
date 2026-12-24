@@ -286,7 +286,7 @@ func test_stats() -> void:
 	tab.call("_on_stats_pressed")
 	await _wait(8)
 	var dlg: StatsDialog = _top("StatsDialog") as StatsDialog
-	chk("the STATS dialog lists the six stats", dlg != null and dlg.find_children("Val_*", "Label", true, false).size() == 6)
+	chk("the STATS screen lists the seven stats", dlg != null and dlg.find_children("Val_*", "Label", true, false).size() == 7)
 	var hp: Label = dlg.find_child("Val_maxHp", true, false) as Label
 	var base: Dictionary = CombatFormula.load_hero_combat_stats(dm, im, HELL)
 	chk("HP is the hero's with his gear", hp != null and hp.text == str(int((base["stats"] as Dictionary)["maxHp"])))

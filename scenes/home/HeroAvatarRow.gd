@@ -22,7 +22,8 @@ func _init() -> void:
 
 ## `shown` is the hero on show, `active` the hero the next run uses; `open` lists the unlocked hero ids; `soon` the coming-soon heroes.
 func set_heroes(heroes: Array, shown: String, active: String, open: Array, soon: Array = []) -> void:
-	var key: int = [heroes, shown, active, open, soon].hash()
+	var levels: Array = open.map(func(id: Variant) -> int: return HeroLevels.level(str(id)))
+	var key: int = [heroes, shown, active, open, soon, levels].hash()
 	if key == _shows:
 		return
 	_shows = key
@@ -97,6 +98,12 @@ func _picture(hero_id: String, open: bool, rank: String) -> Control:
 		art.texture_filter = UiKit.ICON_FILTER
 	art.modulate = Color.WHITE if open else Color(0.45, 0.45, 0.52)
 	frame.add_child(art)
+	if open:
+		var lv: Label = ArchiveArt.text("Lv.%d" % HeroLevels.level(hero_id), 20, UiKit.CREAM)
+		lv.name = "LevelLbl"
+		lv.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+		lv.offset_top = -30.0; lv.offset_bottom = -2.0
+		frame.add_child(lv)
 	if not open:
 		var lock: TextureRect = UiKit.icon_rect("lock", 44)
 		lock.set_anchors_and_offsets_preset(Control.PRESET_CENTER)

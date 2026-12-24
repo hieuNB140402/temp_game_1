@@ -113,7 +113,7 @@ static func summary(ov: ExpeditionOverlay, won: bool) -> void:
 	var tr: TreasureRun = _tr(ov)
 	var name: String = str(tr.tdef().get("name", "the vaults"))
 	var res: Dictionary = tr.finish(won)
-	ov._clear_buttons(); ov._backdrop.visible = true; ov._sheet.dismiss()
+	ov._clear_buttons(); ov._backdrop.visible = true; ExpCard.show_on(ov._backdrop); ov._sheet.dismiss()
 	ThemeHelper.fit_title(ov._title_lbl, "VAULT CLEARED" if won else "FALLEN", ExpeditionOverlay.TITLE_W)   # the vault's name is in the body: long names overflow the ribbon
 	var found: Array[String] = []
 	for id: Variant in res.get("found", []) as Array:

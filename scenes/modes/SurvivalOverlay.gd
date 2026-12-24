@@ -108,7 +108,7 @@ static func on_pick(ov: ExpeditionOverlay, id: String) -> void:
 static func on_fall(ov: ExpeditionOverlay) -> void:
 	var r: SurvivalRun = _run(ov)
 	var res: Dictionary = r.finish()
-	ov._clear_buttons(); ov._backdrop.visible = true; ov._sheet.dismiss()
+	ov._clear_buttons(); ov._backdrop.visible = true; ExpCard.show_on(ov._backdrop); ov._sheet.dismiss()
 	ThemeHelper.fit_title(ov._title_lbl, Loc.t("FALLEN AT WAVE %d") % r.wave, ExpeditionOverlay.TITLE_W)
 	var lines: Array[String] = [Loc.t("Waves cleared: %d  •  Best: %d%s") % [r.cleared, int(res["best"]), "  •  " + Loc.t("NEW RECORD") if bool(res["record"]) and r.cleared > 0 else ""]]
 	var paid: Dictionary = res.get("paid", {}) as Dictionary

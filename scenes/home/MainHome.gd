@@ -172,6 +172,7 @@ func _refresh_badges() -> void:
 	home_view.daily_btn.set_ready(bool(dl.get("canClaim", false)))   # secondary; the reward gold while a gift waits (like AFK)
 	home_view.set_afk(int((rs.call("preview_afk_rewards") as Dictionary).get("gold", 0)))
 	bottom_nav.set_dot("ARCHIVE", ArchiveBook.has_waiting())
+	bottom_nav.set_dot("HERO", HeroLevels.free_points(str((_root_node("SaveManager").get("data").get("roster", {}) as Dictionary).get("selectedHeroId", ""))) > 0)
 
 
 ## A "+" on the top bar: the watch-an-ad dialog of that currency (one dialog, kept for the next time).

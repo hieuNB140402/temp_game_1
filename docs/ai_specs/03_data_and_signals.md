@@ -65,6 +65,8 @@ signal ad_failed_or_closed(placement_id: String)
 - Skill levels (2026-12-22): `levels {max, goldPerAp[], effectPerLevel, textNumbers}`; level n costs `goldPerAp[n-2] x apCost` Gold. Save: `skillTree.<heroId>.levels = {skillId: level}` (absent = 1). API: `SkillTreeManager.get_level` (0 = locked), `level_cost`, `level_up`.
 - Hell Ember drops: stage clear / Boss clear (via `CombatFormula.compute_victory_rewards`, doubled by `x2` loot) and Elite expedition nodes (`ExpeditionManager.bonus_loot.hellEmber`).
 
+- **`hero_levels.json`**: `maxLevel`, `needBase`, `needStep`, `roleXp`, `perStage`, `creditXp`, `points[]` (`stat`, `label`, `icon`, `pct` with `least`, or `add`), `reset` (`free`, `gold`), `gifts[]` (`level`, `gold`, `gems`): spec 14.
+
 ## The ARCHIVE (`data/archive.json`, `autoload/ArchiveBook.gd`, `scenes/archive/`)
 - `sections`: the cards of the tab in order (`open` false = COMING SOON). `monsterGoals` by rank and `heroGoals`: `{type, need, gold, gems}`; type `met`, `kills`, `open` (the hero is unlocked), `wins`, `skills`. The story part of the same place opens when the goal is reached; the reward waits for CLAIM.
 - `monsters`: the order, `show` (the size on the dais) and three story `parts`. A new enemy needs a row here, its Vietnamese in `vi_archive.json` and a portrait in `assets/sprites/ui/archive/` (`tools/rig/archive_portraits.gd`, then `art_src/ui_archive/make_portraits.py`); a new hero needs five story parts in `heroes.json`. `test_archive` checks all of it.

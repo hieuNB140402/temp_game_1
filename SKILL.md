@@ -39,4 +39,5 @@ Before modifying or creating any feature, ALWAYS read the corresponding spec fil
 - Combat numbers: the targets (hero actions to win, attacks to kill, Break), the reference gear per stage, `hpScale` / `atkScale`, the sim -> `docs/ai_specs/11_combat_balance.md`
 - Economy numbers: the 1 month target, income per source, prices, costs, ads, `economy.json`, the sim -> `docs/ai_specs/12_economy.md`
 - Language: English source texts, the Vietnamese tables, `Loc`, the Settings choice, the checking tools -> `docs/ai_specs/13_language.md`
+- Hero levels: experience, points, reset, gifts, the card at the end of a run -> `docs/ai_specs/14_hero_levels.md`
 - What is still not done (overhaul phases, open questions, performance, stubs) -> `docs/TODO.md`

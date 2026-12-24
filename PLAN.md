@@ -778,3 +778,9 @@
     the Treasure map's title covered its line; the Cursed Rush call was seven lines long.
   - New: the scroll button on the top band (`RunSheet`, `RunBook`), only in fights with rules, its icon mirrored (`art_src/ui_icons/make_rules.py`); the Perfect bar always up with its next reward, a tap explains it (spec 07 section 3, spec 09 section 1).
   - DoD: approved on `build/demo/modes_audit/`; new checks in `test_bossrush` and `test_bounty`; `tools/rig/run_sheet_shot.gd` captures the sheets; layout 612 states, 0 failures in both languages. Not seen on a phone.
+
+- [x] **Task 20.40: hero levels** DONE 2026-12-24
+  - Owner request: a level for each hero with clear progress, 30 at most, one point a level for ATK, HP, DEF or crit rate. He chose: experience from every won fight, no cap per stat, reset (first free, then 1,000 Gold), gifts at levels 5 to 30, credit for old saves.
+  - `HeroLevels`, `data/hero_levels.json`; STATS is the level screen; `ExpCard` at the end of a run; the gifts on the hero's page in the ARCHIVE. Rules, numbers and what he turned down: `docs/ai_specs/14_hero_levels.md`.
+  - Numbers from the sims, approved: +1% ATK, +1.2% HP, +2.5% DEF, +1.5% crit a point; level 30 on day 14 for the first hero; four heroes complete on day 63 (67 before). No enemy number changed.
+  - DoD: approved on `build/demo/hero_levels/`; `test_levels`; all suites, both layout languages and the bot clean in a copy with the same code. Open: the look on a phone.

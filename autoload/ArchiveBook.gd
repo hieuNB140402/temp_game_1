@@ -176,25 +176,32 @@ static func waiting(section: String, id: String) -> Array[int]:
 	return out
 
 
+## The entry has something to claim: a goal, or for a hero the gift of a level (HeroLevels).
+static func is_waiting(section: String, id: String) -> bool: return not waiting(section, id).is_empty() or (section == "HEROES" and HeroLevels.gift_waits(id))
+
+
 ## A reward waits somewhere in the section ("" = anywhere in the ARCHIVE).
 static func has_waiting(section: String = "") -> bool:
 	for s: String in (["MONSTERS", "HEROES", "FEATS"] if section.is_empty() else [section]):
 		for id: String in ids(s):
-			if not waiting(s, id).is_empty(): return true
+			if is_waiting(s, id): return true
 	return false
 
 
-## Pays every waiting goal of an entry: {"gold", "gems"}.
+## Pays everything that waits in an entry: {"gold", "gems"}.
 static func claim(section: String, id: String) -> Dictionary:
 	var paid: Dictionary = {"gold": 0, "gems": 0}
 	var ready: Array[int] = waiting(section, id)
-	if ready.is_empty(): return paid
+	if not is_waiting(section, id): return paid
 	var done: Array = (_store()["claimed"] as Dictionary).get(id, []) as Array
 	for i: int in ready:
 		var g: Dictionary = goals(section, id)[i] as Dictionary
 		done.append(i)
 		for c: String in paid.keys(): paid[c] = int(paid[c]) + int(g.get(c, 0))
 	(_store()["claimed"] as Dictionary)[id] = done
+	if section == "HEROES":
+		for g: Dictionary in HeroLevels.take_gifts(id):
+			for c: String in paid.keys(): paid[c] = int(paid[c]) + int(g.get(c, 0))
 	for c: String in paid.keys(): _node("SaveManager").call("add_currency", c, int(paid[c]), false)
 	_node("SaveManager").call("save_game")
 	return paid
