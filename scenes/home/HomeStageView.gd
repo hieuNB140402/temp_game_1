@@ -1,25 +1,29 @@
 class_name HomeStageView
 extends Control
-## Home centre stage, laid out as the owner's mock-up (2026-12-21): a side column (Daily, Quests), the hero on a
-## runed dais between two torches (HomeScenery), the name plate with SKILLS on its end and the AFK tab hanging under it, the
-## stage banner with boss / mutator tags and the CURSED tab under it, and PLAY. All positions derive from the view size.
+## The Home screen (no bottom navigation since 2026-12-24). DAILY and QUESTS in the top corners, the chosen hero (changed on the HERO
+## screen only) on a runed dais between two torches (HomeScenery), and under it one block with common edges (WIDE), the most used lowest,
+## by the thumb: the name between the AFK chest and SKILLS, the four screens, the stage banner with the CURSED tab, and PLAY.
 
 signal daily_pressed
 signal quests_pressed
 signal afk_pressed
-signal hero_step(dir: int)
+signal tab_pressed(tab_name: String)
 signal skills_pressed
 signal stage_step(dir: int)
 signal play_pressed
 signal cursed_pressed
 
 const ACTOR_SCENE: PackedScene = preload("res://scenes/battle/UnitActor.tscn")
-const SIDE: Vector2 = Vector2(164.0, 160.0)
-const PLATE: Vector2 = Vector2(620.0, 132.0)
-const BANNER: Vector2 = Vector2(900.0, 124.0)
+const SIDE: Vector2 = Vector2(184.0, 176.0)
+const TABS: Dictionary = {"SHOP": "nav_shop", "HERO": "nav_hero", "MODES": "nav_modes", "ARCHIVE": "nav_talents"}   # screen -> its icon
+const WIDE: float = 900.0         # the common width of everything under the hero
+const END: float = 146.0          # AFK and SKILLS, on the two ends of the name plate
+const PLATE: Vector2 = Vector2(WIDE - END * 2.0 + 8.0, 136.0)
+const TAB_H: float = 172.0
+const TAB_GAP: float = 12.0
+const BANNER: Vector2 = Vector2(WIDE, 124.0)
 const PLAY_H: float = 146.0
 const TAB_TOUCH: float = 96.0      # a hanging tab is this tall to the finger; the part over the plate above is not drawn
-const AFK_SHOWN: float = 70.0
 const TORCHES: Array[Vector2] = [Vector2(176.0, 800.0), Vector2(962.0, 780.0)]   # on the pillars of bg_home.png (1080 x 1920)
 const MOON: Vector2 = Vector2(668.0, 470.0)   # in the gap of its broken vault
 
@@ -29,17 +33,14 @@ var hero_role_lbl: Label
 var stage_lbl: Label
 var daily_btn: HomeIconButton
 
-var _left: VBoxContainer
+var tabs: Dictionary = {}   # screen -> its button
+var _quests: HomeIconButton
 var _back: HomeScenery
 var _front: HomeScenery
 var _hero_anchor: Node2D
-var _tap: Button
-var _prev_hero: Button
-var _next_hero: Button
 var _plate: PanelContainer
 var _skills_btn: HomeIconButton
-var _afk_tab: HomeChrome.HangTab
-var _afk_amount: Label
+var _afk_tab: HomeIconButton
 var _banner: PanelContainer
 var _tags: HBoxContainer
 var _play: Button
@@ -57,23 +58,9 @@ func _ready() -> void:
 	_front = HomeScenery.new()
 	_front.front = true
 	add_child(_front)
-	_left = _column()
-	daily_btn = _side_button(_left, "DailyBtn", "daily", "DAILY", daily_pressed)
-	_side_button(_left, "QuestsBtn", "quests", "QUESTS", quests_pressed)
-	_tap = Button.new()
-	_tap.name = "HeroTapBtn"
-	_tap.flat = true
-	ButtonKit.card(_tap, "an invisible tap target over the hero")
-	_tap.focus_mode = Control.FOCUS_NONE
-	_tap.pressed.connect(func() -> void: hero_step.emit(1))
-	add_child(_tap)
-	_prev_hero = HomeChrome.arrow(-1, "PrevHeroBtn")
-	_next_hero = HomeChrome.arrow(1, "NextHeroBtn")
-	for b: Button in [_prev_hero, _next_hero]:
-		b.pressed.connect(func() -> void: hero_step.emit(-1 if b == _prev_hero else 1))
-		add_child(b)
-	var many: bool = (get_tree().root.get_node("DataManager").call("get_all_heroes") as Array).size() > 1   # one hero in the game: nothing to step through
-	_prev_hero.visible = many; _next_hero.visible = many
+	daily_btn = _side_button(self, "DailyBtn", "daily", "DAILY", daily_pressed)
+	_quests = _side_button(self, "QuestsBtn", "quests", "QUESTS", quests_pressed)
+	for id: String in TABS: _tab_button(self, id)
 	_build_plate()
 	_build_banner()
 	_build_play()
@@ -81,37 +68,29 @@ func _ready() -> void:
 	_relayout()
 
 
-func _column() -> VBoxContainer:
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 24)
-	add_child(v)
-	return v
-
-
-func _side_button(parent: Control, node_name: String, icon: String, text: String, sig: Signal) -> HomeIconButton:
+func _side_button(parent: Control, node_name: String, icon: String, text: String, sig: Signal, px: int = 118) -> HomeIconButton:
 	var b := HomeIconButton.new()
 	b.name = node_name
 	b.icon_name = icon
 	b.caption = text
-	b.icon_px = 104
-	b.font_size = 18
+	b.icon_px = px
+	b.font_size = 19
 	b.frame_name = "slate"
-	b.custom_minimum_size = SIDE
-	b.pressed.connect(func() -> void: sig.emit())
+	if not sig.is_null(): b.pressed.connect(func() -> void: sig.emit())
 	parent.add_child(b)
 	return b
 
 
+func _tab_button(parent: Control, id: String) -> void:
+	tabs[id] = _side_button(parent, "%sBtn" % id.capitalize(), str(TABS[id]), id, Signal())
+	(tabs[id] as HomeIconButton).pressed.connect(func() -> void: tab_pressed.emit(id))
+
+
+## A reward or a point to spend waits on that screen.
+func set_dot(id: String, on: bool) -> void: (tabs[id] as HomeIconButton).dot.visible = on
+
+
 func _build_plate() -> void:
-	_afk_tab = HomeChrome.HangTab.new()   # under the plate in the tree: the plate's rim lies over the tab's top edge
-	_afk_tab.name = "AfkTabBtn"
-	_afk_tab.hang = TAB_TOUCH - AFK_SHOWN
-	_afk_tab.row.add_child(UiKit.icon_rect("chest", 52))
-	_afk_tab.row.add_child(_text("AFK  •", 30, UiKit.CREAM))
-	_afk_amount = _text("+0", 30, UiKit.GOLD)
-	_afk_tab.row.add_child(_afk_amount)
-	_afk_tab.pressed.connect(func() -> void: afk_pressed.emit())
-	add_child(_afk_tab)
 	_plate = PanelContainer.new()
 	_plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_plate.add_theme_stylebox_override("panel", HomeChrome.make("plate"))
@@ -128,15 +107,10 @@ func _build_plate() -> void:
 	hero_role_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(hero_role_lbl)
 	add_child(_plate)
-	_skills_btn = HomeIconButton.new()
-	_skills_btn.name = "SkillsBtn"
-	_skills_btn.icon_name = "skills_up"
-	_skills_btn.caption = "SKILLS"
-	_skills_btn.icon_px = 80
-	_skills_btn.font_size = 17
-	_skills_btn.frame_name = "slate"
-	_skills_btn.pressed.connect(func() -> void: skills_pressed.emit())
-	add_child(_skills_btn)
+	_afk_tab = _side_button(self, "AfkTabBtn", "chest", "", afk_pressed, 76)
+	_skills_btn = _side_button(self, "SkillsBtn", "skills_up", "SKILLS", skills_pressed, 84)
+	_afk_tab.icon_view.offset_top -= 14.0; _afk_tab.icon_view.offset_bottom -= 14.0   # the amount stands under the chest
+	_afk_tab.sub_label.add_theme_font_size_override("font_size", 24)
 
 
 func _text(txt: String, size: int, col: Color) -> Label:
@@ -232,10 +206,17 @@ func set_stage(title: String, boss: bool, mutator: String, curse_mark: int = 0, 
 	_cursed.visible = cursed
 
 
-## The AFK chest's waiting gold: the amount on the tab under the name plate, dimmed while there is none.
+## A gift waits: the dot and the reward gold on DAILY, its light held low like a candle.
+func set_daily(waits: bool) -> void:
+	daily_btn.dot.visible = waits
+	daily_btn.set_ready(waits)
+	daily_btn.self_modulate = Color(0.74, 0.66, 0.56) if waits else Color.WHITE
+
+
+## The AFK chest's waiting gold: the amount on the chest beside the name, dimmed while there is none.
 func set_afk(gold: int) -> void:
-	_afk_amount.text = "+%s" % UiKit.fmt_int(gold)
-	_afk_amount.modulate = Color.WHITE if gold > 0 else Color(0.62, 0.62, 0.68)
+	_afk_tab.set_sub_text("+%s" % UiKit.fmt_int(gold))
+	_afk_tab.sub_label.modulate = Color.WHITE if gold > 0 else Color(0.62, 0.62, 0.68)
 
 
 func _add_tag(icon: String, text: String, col: Color) -> void:
@@ -247,33 +228,34 @@ func _relayout() -> void:
 	var w: float = size.x
 	var h: float = size.y
 	var cx: float = w * 0.5
-	_left.position = Vector2(18.0, 140.0)
-	var play_top: float = h - PLAY_H - 18.0
+	daily_btn.position = Vector2(18.0, 22.0)
+	_quests.position = Vector2(w - 18.0 - SIDE.x, 22.0)
+	daily_btn.size = SIDE; _quests.size = SIDE
+	var play_top: float = h - PLAY_H - 44.0
 	var banner_top: float = play_top - 10.0 - CursedButton.SHOWN - BANNER.y
-	var plate_top: float = banner_top - 18.0 - AFK_SHOWN - PLATE.y
+	var tabs_top: float = banner_top - 16.0 - TAB_H
+	var plate_top: float = tabs_top - 14.0 - PLATE.y
 	var feet_y: float = clampf(plate_top - 122.0, 380.0, h * 0.64)   # the dais stands just over the plate; on a very tall screen it stops rising at 64 %
-	var hs: float = clampf((feet_y - 130.0) / 330.0, 0.85, 1.5)
+	var hs: float = clampf((feet_y - 130.0) / 330.0, 0.85, 1.75)
 	_hero_anchor.position = Vector2(cx, feet_y - 4.0)
 	_hero_anchor.scale = Vector2(hs, hs)
 	_place_scenery(Vector2(cx, feet_y + 6.0), hs)
-	_tap.position = Vector2(cx - 200.0, feet_y - 300.0 * hs)
-	_tap.size = Vector2(400.0, 320.0 * hs)
-	for pair: Array in [[_prev_hero, cx - 322.0], [_next_hero, cx + 322.0 - 96.0]]:
-		var b: Button = pair[0] as Button
-		b.position = Vector2(float(pair[1]), feet_y - 170.0 * hs * 0.8)
-		b.size = Vector2(96.0, 124.0)
 	_plate.position = Vector2(cx - PLATE.x * 0.5, plate_top)
 	_plate.size = PLATE
-	_skills_btn.position = Vector2(cx + PLATE.x * 0.5 - 4.0, plate_top + 2.0)
-	_skills_btn.size = Vector2(136.0, PLATE.y - 4.0)
-	_afk_tab.position = Vector2(cx - 180.0, plate_top + PLATE.y - _afk_tab.hang - 4.0)
-	_afk_tab.size = Vector2(360.0, TAB_TOUCH)
+	_afk_tab.position = Vector2(cx - WIDE * 0.5, plate_top)
+	_skills_btn.position = Vector2(cx + WIDE * 0.5 - END, plate_top)
+	_afk_tab.size = Vector2(END, PLATE.y); _skills_btn.size = Vector2(END, PLATE.y)
+	var tab_w: float = (WIDE - TAB_GAP * 3.0) / 4.0
+	var x: float = cx - WIDE * 0.5
+	for b: HomeIconButton in tabs.values():
+		b.position = Vector2(x, tabs_top); b.size = Vector2(tab_w, TAB_H)
+		x += tab_w + TAB_GAP
 	_banner.position = Vector2(cx - BANNER.x * 0.5, banner_top)
 	_banner.size = BANNER
 	_cursed.position = Vector2(cx - CursedButton.WIDTH * 0.5, banner_top + BANNER.y - _cursed.hang - 4.0)
 	_cursed.size = Vector2(CursedButton.WIDTH, TAB_TOUCH)
-	_play.position = Vector2(cx - PLATE.x * 0.5, play_top)
-	_play.size = Vector2(PLATE.x, PLAY_H)
+	_play.position = Vector2(cx - WIDE * 0.5, play_top)
+	_play.size = Vector2(WIDE, PLAY_H)
 
 
 ## The dais under the hero, and the torches on the background's pillars: the art covers the screen (keep-aspect), so its

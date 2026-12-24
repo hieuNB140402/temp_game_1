@@ -65,13 +65,63 @@ def tinted(im: Image.Image, dark: float, light: float, sat: float, gain: float) 
     return Image.fromarray(a.round().astype(np.uint8), "RGBA")
 
 
-# Each tab has its own colour (the Archive keeps the owner's violet): hue in the shadows, hue in the light, saturation, brightness.
-TINT = {"nav_shop": (165, 140, 0.95, 0.95), "nav_hero": (225, 200, 1.0, 1.05), "nav_home": (12, 46, 1.05, 1.1), "nav_modes": (345, 362, 1.05, 1.0)}
+TINT = {"nav_home": (12, 46, 1.05, 1.1)}
+
+
+def hexs(*h: str) -> np.ndarray:
+    return np.array([[int(x[i:i + 2], 16) for i in (0, 2, 4)] for x in h], np.float32)
+
+
+IRON = hexs("0e0d11", "2c2b31", "625e62", "a8a19a", "e6dcc8")
+EMBER = hexs("16080a", "5a180c", "b84414", "f08a34", "ffdc92")
+FORGED = ["nav_shop", "nav_hero", "nav_modes", "nav_talents"]
+
+
+def ramp(y: np.ndarray, r: np.ndarray) -> np.ndarray:
+    return np.stack([np.interp(y, np.linspace(0, 1, len(r)), r[:, c]) for c in range(3)], -1)
+
+
+def forged(im: Image.Image) -> Image.Image:
+    """The four screens' pictures in iron and embers (the owner's choice of three palettes, 2026-12-24): the light and shade of the picture
+    on an iron ramp, and its glowing colours on an ember one, like PLAY and the fires of the dais."""
+    a = np.asarray(im.convert("RGBA")).astype(np.float32)
+    rgb = a[..., :3] / 255.0
+    y = rgb @ np.array([0.36, 0.50, 0.14], np.float32)
+    lo, hi = np.percentile(y[a[..., 3] > 128], [3, 98.5])
+    y = np.clip((y - lo) / (hi - lo), 0, 1) ** 0.85
+    k = np.clip((rgb.max(-1) - rgb.min(-1) - 0.38) / 0.22, 0, 1)[..., None]
+    a[..., :3] = ramp(y, IRON) * (1 - k) + ramp(np.clip(y * 1.15, 0, 1), EMBER) * k
+    return Image.fromarray(a.clip(0, 255).round().astype(np.uint8), "RGBA")
+
+
+def graded(im: Image.Image, sat: float, cap: float, gain: float, warm: float) -> Image.Image:
+    """The dark fantasy grade (owner, 2026-12-24: the Home icons looked like RGB lights): colours lose their neon (`sat`, and no pixel keeps
+    more colour than about `cap`), shadows sink towards ink, lights turn to candle light on old brass and bone (`warm`)."""
+    a = np.asarray(im.convert("RGBA")).astype(np.float32)
+    rgb = a[..., :3] / 255.0
+    y = (rgb @ np.array([0.30, 0.55, 0.15], np.float32))[..., None]
+    c = (rgb - y) * sat
+    top = np.abs(c).max(-1, keepdims=True)
+    c *= cap * np.tanh(top / cap) / np.maximum(top, 1e-6)
+    y = np.clip(y * gain, 0, 1)
+    y = y * (0.72 + 0.28 * np.clip(y / 0.45, 0, 1))
+    tone = np.array([0.90, 0.95, 1.14]) * (1 - y) + np.array([1.13, 1.0, 0.78]) * y
+    out = y * (1 - warm) + y * tone * warm + c
+    a[..., :3] = np.clip(out, 0, 1) * 255.0
+    return Image.fromarray(a.round().astype(np.uint8), "RGBA")
+
+
+# The other pictures of the Home screen (Gold, Gems and the "+" keep their colours, the owner's choice): saturation, colour cap, brightness, warmth.
+GRADE = {"skills_up": (0.32, 0.10, 0.88, 1.5), "daily": (0.62, 0.21, 0.84, 1.0), "quests": (0.64, 0.23, 0.80, 1.0), "chest": (0.70, 0.22, 0.92, 1.0)}
 
 
 def master(name: str) -> Image.Image:
     art = Image.open("%s/%s.png" % (MASTERS, name)).convert("RGBA")
-    return tinted(art, *TINT[name]) if name in TINT else art
+    if name in FORGED:
+        return forged(art)
+    if name in TINT:
+        art = tinted(art, *TINT[name])
+    return graded(art, *GRADE[name]) if name in GRADE else art
 
 
 RIM = {"key": 1.5, "key_gold": 1.15}
@@ -88,7 +138,7 @@ atlas.save(GAME + "ui/home_icons.png", optimize=True)
 
 # The few icons a screen shows at 100 px or more (UiKit.big_icon).
 os.makedirs(GAME + "ui/big", exist_ok=True)
-for name in ["chest", "chest_gold", "coin", "gem", "nav_home", "nav_hero", "nav_shop", "nav_modes", "nav_talents"]:
+for name in ["chest", "chest_gold", "coin", "gem", "nav_home", "nav_hero", "nav_shop", "nav_modes", "nav_talents", "daily", "quests", "skills_up"]:
     fit(master(name), 176, 2).save(GAME + "ui/big/%s.png" % name, optimize=True)
 
 # Hell Ember: a still, and 4 frames where the fire glows up and down (EmberIcon plays them back and forth).

@@ -1,12 +1,13 @@
 class_name MainHome
 extends Control
-## Central Portrait Home Hub with Top Bar, 5-Tab Bottom Navigation, and Stage launcher.
+## The Home hub: the top bar, the Home view (stage launcher and the buttons to every screen) and the four screens it opens (SHOP, HERO, MODES,
+## ARCHIVE). There is no bottom navigation (owner, 2026-12-24): BACK at the left end of the top bar, or Back on the phone, leads HOME.
 
 const BATTLE_SCENE_PATH: String = "res://scenes/battle/BattleScene.tscn"
+const SCREEN_FOOT: float = 18.0   # what the screens leave free at the bottom edge
 const Responsive = preload("res://scenes/ui/ResponsiveLayout.gd")
 
 @onready var top_bar: HomeTopBar = $TopBar
-@onready var bottom_nav: HomeBottomNav = $BottomNav
 @onready var home_view: HomeStageView = $HomeView
 @onready var bg_rect: TextureRect = $BgTexture
 @onready var shop_tab_host: Control = $TabContent/ShopHost
@@ -44,10 +45,9 @@ func _apply_responsive_layout() -> void:
 	var st: float = float(cm["top"])
 	var sb: float = float(cm["bottom"])
 	top_bar.apply_insets(st, float(cm["left"]), float(cm["right"]))
-	bottom_nav.apply_insets(sb, float(cm["left"]), float(cm["right"]))
 	for c: Control in [home_view, $TabContent as Control]:
 		c.offset_top = UiKit.TOP_H + st
-		c.offset_bottom = -UiKit.NAV_H - sb
+		c.offset_bottom = -(0.0 if c == home_view else SCREEN_FOOT) - sb
 		c.offset_left = float(cm["left"])
 		c.offset_right = -float(cm["right"])
 	Responsive.center_modal(settings_modal, vp, 0.82, 840.0, 0.42, 740.0)
@@ -72,7 +72,8 @@ func _connect_ui() -> void:
 	home_view.daily_pressed.connect(_open_popup.bind("daily", "res://scenes/home/DailyLoginPopup.tscn"))
 	home_view.quests_pressed.connect(_open_popup.bind("quests", "res://scenes/home/QuestsPopup.tscn"))
 	home_view.afk_pressed.connect(_open_popup.bind("afk", "res://scenes/home/AFKChestPopup.tscn"))
-	home_view.hero_step.connect(_cycle_unlocked_hero)
+	home_view.tab_pressed.connect(switch_tab)
+	top_bar.home_pressed.connect(switch_tab.bind("HOME"))
 	home_view.skills_pressed.connect(_open_skill_tree)
 	home_view.stage_step.connect(_shift_stage)
 	home_view.play_pressed.connect(_on_play_pressed)
@@ -80,8 +81,6 @@ func _connect_ui() -> void:
 
 	modes_view.abyss_pressed.connect(_launch_abyss)
 	archive_view.section_pressed.connect(_open_archive)
-
-	bottom_nav.tab_pressed.connect(switch_tab)
 
 
 func _mount_optional_tabs() -> void:
@@ -100,7 +99,8 @@ func _mount_child_scene(scene_path: String, host: Control) -> void:
 
 func switch_tab(tab_name: String) -> void:
 	_active_tab = tab_name
-	bottom_nav.set_active(tab_name)
+	top_bar.set_away(tab_name != "HOME")
+	get_tree().quit_on_go_back = tab_name == "HOME"   # Back leaves a screen first, the game only from Home
 	home_view.visible = tab_name == "HOME"
 	shop_tab_host.visible = tab_name == "SHOP"
 	hero_tab_host.visible = tab_name == "HERO"
@@ -112,6 +112,14 @@ func switch_tab(tab_name: String) -> void:
 	for v: Control in [home_view, shop_tab_host, hero_tab_host, modes_view, archive_view]:
 		if v.visible:
 			UiMotion.fade_in(v, 0.18)
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST and _active_tab != "HOME" and popup_host.get_children().all(func(p: Node) -> bool: return not (p as Control).visible):
+		switch_tab("HOME")
+
+
+func _exit_tree() -> void: get_tree().quit_on_go_back = true
 
 
 func _open_popup(key: String, scene_path: String) -> void:
@@ -168,11 +176,10 @@ func _refresh_hero_and_stage() -> void:
 func _refresh_badges() -> void:
 	var rs: Node = _root_node("RetentionSystem")
 	var dl: Dictionary = rs.call("get_daily_login_status")
-	home_view.daily_btn.dot.visible = bool(dl.get("canClaim", false))
-	home_view.daily_btn.set_ready(bool(dl.get("canClaim", false)))   # secondary; the reward gold while a gift waits (like AFK)
+	home_view.set_daily(bool(dl.get("canClaim", false)))
 	home_view.set_afk(int((rs.call("preview_afk_rewards") as Dictionary).get("gold", 0)))
-	bottom_nav.set_dot("ARCHIVE", ArchiveBook.has_waiting())
-	bottom_nav.set_dot("HERO", HeroLevels.free_points(str((_root_node("SaveManager").get("data").get("roster", {}) as Dictionary).get("selectedHeroId", ""))) > 0)
+	home_view.set_dot("ARCHIVE", ArchiveBook.has_waiting())
+	home_view.set_dot("HERO", HeroLevels.free_points(str((_root_node("SaveManager").get("data").get("roster", {}) as Dictionary).get("selectedHeroId", ""))) > 0)
 
 
 ## A "+" on the top bar: the watch-an-ad dialog of that currency (one dialog, kept for the next time).
@@ -190,20 +197,6 @@ func _open_skill_tree() -> void:
 	var popup := SkillTreePopup.new()
 	popup_host.add_child(popup)
 	popup.open_for(hero_id)
-
-
-func _cycle_unlocked_hero(dir: int = 1) -> void:
-	var sm: Node = _root_node("SaveManager")
-	var roster: Dictionary = sm.get("data").get("roster", {})
-	var unlocked: Array = roster.get("unlockedHeroes", [SaveMigration.DEFAULT_HERO])
-	if unlocked.size() <= 1:
-		return
-	var cur: String = str(roster.get("selectedHeroId", SaveMigration.DEFAULT_HERO))
-	var idx: int = unlocked.find(cur)
-	roster["selectedHeroId"] = str(unlocked[posmod(idx + dir, unlocked.size())])
-	sm.get("data")["roster"] = roster
-	sm.call("save_game")
-	_refresh_hero_and_stage()
 
 
 ## The open stages in order ("list": [{"ch", "st"}]) and where the selected one stands ("idx").

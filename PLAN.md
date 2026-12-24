@@ -785,9 +785,40 @@
   - Numbers from the sims, approved: +1% ATK, +1.2% HP, +2.5% DEF, +1.5% crit a point; level 30 on day 14 for the first hero; four heroes complete on day 63 (67 before). No enemy number changed.
   - DoD: approved on `build/demo/hero_levels/`; `test_levels`; all suites, both layout languages and the bot clean in a copy with the same code. Open: the look on a phone.
 
+- [x] **Task 20.41: the Treasure Hunt traps redrawn in pixels** DONE 2026-12-24
+  - Owner request: "Làm bẫy trước", the first of the modes' old smooth effects (Task 20.39).
+  - Blade trap: a hanging blade on two chains falls into a slot in the floor (it was a white crescent across the feet). Fire trap: an iron grate that heats up, then a pillar of fire behind and before the hero. Timing, damage and the dodge window unchanged.
+  - The sheets come from `art_src/traps/traps.py` on the hero's pixel, 1 MB open. Spec 09 section 2.
+  - DoD: approved on `build/demo/traps/`; `test_treasure` asks for the five sheets. Not seen on a phone.
+
+- [x] **Task 20.42: the Burning Floor (Infernal Ground) redrawn in pixels** DONE 2026-12-24
+  - Owner request: "Làm Nền Cháy", the second of the modes' old smooth effects.
+  - The floor splits both ways, lava in the cracks goes from red to white, small flames draw in, then black stone spikes and three fires burst out with splinters, cool and sink. Timing, damage and the dodge window unchanged. `HazardFx` now only hands the hit to `TrapFx`.
+  - Three sheets from `art_src/traps/ground.py`, 1 MB open, warmed at the start of a fight that has the rule. Spec 09 section 2.
+  - DoD: approved on `build/demo/burning_floor/`; `test_run_rules` asks for the sheets. Not seen on a phone.
+
 - [x] **Task 20.43: Althea's effects redrawn as moon magic, all fifteen** DONE 2026-12-24
   - Owner request: "Bắt đầu làm lại hiệu ứng kĩ năng của Althea"; style "Ma thuật mặt trăng" (crescents, seals, gold and violet circles; fire only supports), larger with the AP. Each move approved on its own GIF, old beside new (`build/demo/althea_fx/`).
   - New pictures for the basic, the counter, the 12 skills, the standing Moonmark and Mirror, the mirror's answer and the ultimate. Motion, damage, hit times, hit-stops and sounds unchanged; shakes and flashes are stronger.
   - The ultimate has no last cut any more (the owner took it out): the eclipse falls in on itself round the enemy and bursts.
   - Source: `art_src/hero_althea/fx/moonlit.py` (sheets `luna_*`), then `few.py` and `pack.py`; layers in `data/karma_fx.json`. All sheets open in memory: 138 MB drawn, 33 MB packed.
   - DoD: all suites, the data checks and two bot runs clean in a fresh copy; `test_althea` asks for packed sheets under 40 MB. Not seen on a phone. The 73 old sheet folders she no longer uses were deleted the same day (the owner's word; they are in git before that).
+
+- [x] **Task 20.44: the Survival Arena's five affix auras redrawn in pixels** DONE 2026-12-24
+  - Owner request: "Làm hào quang", the third of the modes' old smooth effects. Five demo rounds, most of them on Hexing.
+  - Regenerating: thorned vines, withered once spent. Guarded: four cut crystals circling, a wall when a skill is weakened, all broken by the Break. Furious: one mane of fire. Hexing: a demon face, blood and energy running out, small, one round in 8 s. Swift: lightning and wind; the echoes of the enemy's own picture are gone.
+  - What the affixes do is unchanged. `AffixFx` now plays sheets with `FxFlip`; source `art_src/traps/auras.py`, 2 MB open. Spec 09, Survival "On screen".
+  - DoD: approved on `build/demo/auras/`; `test_survival` asks for the aura of each affix. Not seen on a phone.
+
+- [x] **Task 20.45: the Treasure Hunt's map redrawn as a plan of the crypt** DONE 2026-12-24
+  - Owner request: "Làm bản đồ", the last of the modes' old looks. He chose the crypt seen from above, the active hero's portrait, and new signs for battle, traps and the entrance.
+  - Stone rooms joined by causeways over ash, water or lava (one ground a vault), torches on the way walked and at the rooms he can pick; the brown leather, the dotted trails and the Samurai's helm are gone. How maps are made and what they pay is unchanged.
+  - `TreasureMapArt` (pieces on one 520 x 446 sheet), `art_src/traps/crypt.py`. Spec 09 section 6.
+  - DoD: approved on `build/demo/treasure_map/`; `test_treasure` checks the pieces and the portrait. Not seen on a phone.
+
+- [x] **Task 20.46: Home without a bottom bar, BACK on every screen, Home icons in iron and embers** DONE 2026-12-24
+  - Owner request: "Các tab như shop, hero, chế độ, thư khố sẽ chuyển hết lên màn hình home (bỏ bottom navigation), không cho đổi nhân vật tại home", then "thêm nút back để quay lại" and icons "theo đúng phong cách dark fantasy". Five demo rounds (`build/demo/home_no_nav/`).
+  - Home: DAILY and QUESTS in the top corners; under the hero one 900 px block with common edges: the AFK chest, the name and SKILLS, then SHOP / HERO / MODES / ARCHIVE in a row, the stage banner with CURSED, PLAY the lowest. No arrows and no tap on the hero: he is changed on the HERO screen only. `HomeBottomNav` is deleted.
+  - On the four screens BACK stands at the left end of the top bar (the settings gear shows on Home only); Back on the phone does the same, and leaves the game only from Home.
+  - Icons (`make_icons.py`): the four screens are `forged` (iron and embers, palette C of three), DAILY, QUESTS, SKILLS and the chest `graded` (less neon); Gold, Gems and the "+" keep their colours.
+  - DoD: all suites (`test_stand_home` not run, nothing of the enemies changed), layout 612 states in both languages, the data checks and a bot run clean on the final code; `test_home` checks the row, the common edges, BACK and the Back key. Not seen on a phone.

@@ -3,9 +3,14 @@
 Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đến 15.7, 16.1, 16.2 đang làm). Việc phát hành chi tiết nằm ở
 `docs/release_checklist_android.md`. Ở đây chỉ gom những việc còn dở, theo thứ tự nên làm.
 
+**Home bỏ thanh dưới (Task 20.46, 2026-12-24): đã duyệt, đã vào game.** Việc còn lại:
+- [ ] Trên Pixel 3: xem Home mới, nút back góc trên trái ở bốn màn, và phím Back của điện thoại (ở Home thì thoát game).
+
 **Rà soát các chế độ (Task 20.39, 2026-12-24): 7 lỗi hiển thị đã sửa, thêm nút xem luật và bảng giải thích PERFECT, đã vào game.** Việc còn lại:
-- [ ] Hiệu ứng còn kiểu cũ, chưa phải pixel (ảnh `build/demo/modes_audit/1_hieu_ung_cu.png`): bẫy lưỡi dao và bẫy lửa (`TrapFx`), Nền Cháy phun lửa (`HazardFx`), hào quang đặc tính ở Đấu Trường (`AffixFx`; Swift dùng bóng mờ của chính con quái).
-- [ ] Bản đồ Kho Báu vẫn là tấm da nâu, chưa theo bộ khung đá; biểu tượng người chơi luôn là mũ Samurai.
+- [x] Năm hào quang đặc tính ở Đấu Trường: vẽ lại kiểu pixel (Task 20.44, 2026-12-24). Còn xem trên Pixel 3.
+- [x] Bẫy lưỡi dao và bẫy lửa: vẽ lại kiểu pixel (Task 20.41, 2026-12-24). Còn xem trên Pixel 3.
+- [x] Nền Cháy phun lửa: vẽ lại kiểu pixel (Task 20.42, 2026-12-24). Còn xem trên Pixel 3.
+- [x] Bản đồ Kho Báu: vẽ lại thành sơ đồ hầm mộ, chân dung đúng nhân vật (Task 20.45, 2026-12-24). Còn xem trên Pixel 3.
 - [ ] Bảng kết quả của các chế độ còn nhiều khoảng trống, chữ trên nút nhỏ.
 - [ ] Xem trên Pixel 3: nút xem luật, bảng PERFECT, và hai ngọn đuốc ở nền trận (trên máy tính hiện thành hình bát giác phẳng).
 

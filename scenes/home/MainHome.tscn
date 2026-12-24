@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://cm33lrd8tlula" path="res://scenes/home/MainHome.gd" id="1_home"]
 [ext_resource type="Script" uid="uid://2fin10uwn8yu" path="res://scenes/home/HomeTopBar.gd" id="3_top"]
 [ext_resource type="Script" uid="uid://boosvj0mybcdv" path="res://scenes/home/HomeStageView.gd" id="4_stage"]
-[ext_resource type="Script" uid="uid://b8dlfnghk7ko4" path="res://scenes/home/HomeBottomNav.gd" id="5_nav"]
 [ext_resource type="Script" uid="uid://c7csvkaibm5gl" path="res://scenes/home/ModesTab.gd" id="6_modes"]
 [ext_resource type="Script" path="res://scenes/archive/ArchiveTab.gd" id="7_archive"]
 
@@ -103,17 +102,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("7_archive")
-
-[node name="BottomNav" type="Control" parent="." unique_id=1707349733]
-layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -204.0
-grow_horizontal = 2
-grow_vertical = 0
-script = ExtResource("5_nav")
 
 [node name="PopupHost" type="Control" parent="." unique_id=597517960]
 layout_mode = 1

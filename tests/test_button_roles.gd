@@ -67,7 +67,6 @@ func t_home() -> void:
 	var home: MainHome = await a.make_home()
 	a.screen("Home hub", home.home_view, false)
 	a.screen("Home top bar", home.top_bar, false)
-	a.screen("Home bottom nav", home.bottom_nav, false)
 	var prim: int = 0
 	for b: Node in home.home_view.find_children("*", "Button", true, false):
 		if Audit.role_of(b as Button) == "primary": prim += 1

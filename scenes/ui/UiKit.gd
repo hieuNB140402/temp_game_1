@@ -19,7 +19,6 @@ const PAUSE_PATH: String = "res://assets/sprites/ui/icon_pause.png"
 const RULES_PATH: String = "res://assets/sprites/ui/icon_rules.png"   # the scroll on the top band
 const FRAME_PATH: String = "res://assets/sprites/ui/ui_%s.png"
 const TOP_H: float = 124.0
-const NAV_H: float = 230.0   # the bottom navigation with the head of the HOME tab, which stands above the band
 const GOLD: Color = Color(1.0, 0.83, 0.38)
 const CREAM: Color = Color(0.95, 0.90, 0.78)
 const EMBER: Color = Color(1.0, 0.55, 0.16)

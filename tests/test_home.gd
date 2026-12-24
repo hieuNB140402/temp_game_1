@@ -119,12 +119,20 @@ func test_stage() -> void:
 	var skills: Button = hv.get_node("SkillsBtn")
 	var afk_tab: Button = hv.get_node("AfkTabBtn")
 	chk("no logo on the Home view", hv.get("_logo") == null)
-	chk("the side column: DAILY, QUESTS (AFK is the tab under the name plate; no PACKS: there is no IAP)", (hv.get("_left") as Control).get_child_count() == 2 and hv.find_child("AfkBtn", true, false) == null and hv.find_child("IapBtn", true, false) == null)
-	chk("PLAY is as wide as the name plate, centred under it", is_equal_approx(play.size.x, plate.size.x) and is_equal_approx(play.position.x, plate.position.x))
-	chk("SKILLS sits on the plate's right end", absf(skills.position.x - (plate.position.x + plate.size.x)) <= 6.0 and absf(skills.position.y - plate.position.y) <= 6.0)
-	chk("top to bottom: plate, AFK tab, banner, PLAY", plate.position.y < afk_tab.position.y and afk_tab.position.y + afk_tab.size.y <= banner.position.y
-		and banner.position.y + banner.size.y < play.position.y)
-	chk("the AFK tab is a full touch target", afk_tab.size.y >= 96.0 and afk_tab.size.x >= 96.0)
+	chk("no second AFK button, no PACKS: there is no IAP", hv.find_child("AfkBtn", true, false) == null and hv.find_child("IapBtn", true, false) == null)
+	var row: Array = hv.tabs.values()
+	chk("the four screens stand in one row between the name and the stage", row.size() == 4 and row.all(func(b: Button) -> bool: return b.position.y == (row[0] as Button).position.y and b.position.y >= plate.position.y + plate.size.y and b.position.y + b.size.y <= banner.position.y))
+	chk("the hero is not changed on Home", hv.find_child("PrevHeroBtn", true, false) == null and hv.find_child("HeroTapBtn", true, false) == null)
+	for id: String in ["SHOP", "HERO", "MODES", "ARCHIVE"]:
+		(hv.tabs[id] as Button).pressed.emit()
+		var away: bool = not hv.visible and home.top_bar.back_btn.visible and not home.top_bar.settings_btn.visible and not quit_on_go_back
+		if id == "MODES": home.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+		else: home.top_bar.back_btn.pressed.emit()
+		chk("%s opens from Home and BACK leads home" % id, away and hv.visible and home.top_bar.settings_btn.visible and quit_on_go_back)
+	chk("common edges: PLAY, the banner, AFK to SKILLS and the row of screens", is_equal_approx(play.size.x, banner.size.x) and is_equal_approx(play.position.x, banner.position.x) and is_equal_approx(afk_tab.position.x, play.position.x)
+		and is_equal_approx(skills.position.x + skills.size.x, play.position.x + play.size.x) and is_equal_approx((row[0] as Button).position.x, play.position.x))
+	chk("PLAY is the lowest", banner.position.y + banner.size.y < play.position.y)
+	chk("AFK is a full touch target", afk_tab.size.y >= 96.0 and afk_tab.size.x >= 96.0)
 	var got: Array[String] = []
 	hv.afk_pressed.connect(func() -> void: got.append("afk"))
 	afk_tab.pressed.emit()
@@ -133,7 +141,7 @@ func test_stage() -> void:
 
 func test_afk() -> void:
 	var hv: HomeStageView = home.home_view
-	var amount: Label = hv.get("_afk_amount")
+	var amount: Label = (hv.get("_afk_tab") as HomeIconButton).sub_label
 	hv.set_afk(0)
 	chk("nothing waiting: a dim +0", amount.text == "+0" and amount.modulate != Color.WHITE)
 	hv.set_afk(28800)

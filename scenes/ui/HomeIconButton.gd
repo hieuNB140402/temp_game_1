@@ -12,9 +12,6 @@ const CAPTION_FOOT: float = 16.0   # the caption ends this far above the button'
 @export var font_size: int = 22
 @export var frame_name: String = "btn"
 
-## The main button of its row: a warm light behind the icon that never goes out (the HOME tab).
-@export var lit: bool = false
-
 var icon_view: TextureRect
 var sub_label: Label
 var dot: TextureRect
@@ -28,7 +25,6 @@ func _ready() -> void:
 	focus_mode = Control.FOCUS_NONE
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_apply_frames()
-	if lit: add_child(_glow())
 	icon_view = UiKit.icon_rect(icon_name, icon_px)
 	var ir: TextureRect = icon_view
 	ir.set_anchors_preset(Control.PRESET_CENTER)
@@ -69,25 +65,6 @@ func _ready() -> void:
 	dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	dot.visible = false
 	add_child(dot)
-
-
-func _glow() -> TextureRect:
-	var g := Gradient.new()
-	g.offsets = PackedFloat32Array([0.0, 0.45, 1.0])
-	g.colors = PackedColorArray([Color(1.0, 0.82, 0.42, 0.85), Color(1.0, 0.55, 0.18, 0.4), Color(1.0, 0.4, 0.1, 0.0)])
-	var t := GradientTexture2D.new()
-	t.gradient = g; t.fill = GradientTexture2D.FILL_RADIAL
-	t.fill_from = Vector2(0.5, 0.5); t.fill_to = Vector2(1.0, 0.5)
-	t.width = 48; t.height = 48   # shown large with hard pixels, like the rest of the art
-	var r := TextureRect.new()
-	r.name = "Glow"
-	r.texture = t
-	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	r.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	r.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	r.offset_left = 14.0; r.offset_right = -14.0; r.offset_top = 14.0; r.offset_bottom = -14.0
-	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	return r
 
 
 func set_selected(on: bool) -> void:
