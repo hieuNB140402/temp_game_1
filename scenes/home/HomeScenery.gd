@@ -2,7 +2,7 @@ class_name HomeScenery
 extends Control
 ## The Home hub's scenery, drawn in code over the background art (the owner's mock-up, 2026-12-21): a two-tier stone dais with
 ## a glowing rune ring, pixel fires around the ring, two wall torches that light the pillars beside them, and rising embers.
-## Two instances: the back one (behind the hero) draws the dais, the ring, the far fires and the torches; `front` draws the near
+## Two instances: the back one (behind the hero) draws the dais, the ring, the far fires and holds the torches (HomeTorch); `front` draws the near
 ## fires and the embers over the hero's feet. It redraws at FPS steps, like hand-animated pixel fire. To keep a step cheap, what stands
 ## still (the moon, the dais, the ring) is drawn once on layers of its own, the ring's pulse is those layers' alpha, and the soft lights
 ## are one small texture.
@@ -22,7 +22,8 @@ const GLYPHS: Array = [[[0, 0, 1, 3], [1, 1, 1, 1]], [[0, 0, 3, 1], [1, 1, 1, 2]
 var front: bool = false
 var centre: Vector2 = Vector2(540.0, 800.0)   # the middle of the dais top (the hero's feet)
 var k: float = 1.0                            # the hero's scale / 1.5
-var torches: Array[Vector2] = []              # the torch cups, in this control's coordinates
+var wall: Texture2D                           # the picture behind the torches, and where it lies: their light brings its stones out
+var wall_rect: Rect2
 var moon: Vector2 = Vector2.ZERO              # the moon's middle in this control's coordinates (the back layer draws it)
 var moon_r: float = 0.0
 
@@ -32,6 +33,7 @@ var _embers: Array[Dictionary] = []
 var _rng := RandomNumberGenerator.new()
 var _still: Array[Node2D] = []                # the layers drawn once
 var _moving: Array[Node2D] = []               # the layers drawn again every step
+var _torches: Node2D                          # a HomeTorch each
 var _light: Node2D                            # the fires' light on the stone, and the two rings of light: only their alpha changes
 var _glow: Node2D
 var _line: Node2D
@@ -43,13 +45,15 @@ func _init() -> void:
 	_rng.seed = 7
 
 
-## The layers, back to front: the moon, the torches (walls), the dais, its light, the ring, then the fires and glyphs on top.
+## The layers, back to front: the moon, the torches, the dais, its light, the ring, then the fires and glyphs on top.
 func _ready() -> void:
 	if front:
 		_layer(_draw_fires, false)
 		return
 	_layer(_draw_moon, true)
-	_layer(_draw_walls, false)
+	_layer(_draw_sky, false)
+	_torches = Node2D.new()
+	add_child(_torches)
 	_layer(_draw_dais, true)
 	_light = _layer(_draw_light, true)
 	_glow = _layer(_draw_ring.bind(14.0, Color(1.0, 0.45, 0.1)), true)
@@ -72,6 +76,8 @@ func _process(delta: float) -> void:
 	_t += delta
 	if front:
 		_step_embers(delta)
+	else:
+		for t: Node in _torches.get_children(): (t as HomeTorch).step(delta)
 	var f: int = floori(_t * FPS)
 	if f != _frame:
 		_frame = f
@@ -86,7 +92,9 @@ func _process(delta: float) -> void:
 func place(feet: Vector2, hero_scale: float, torch_points: Array[Vector2]) -> void:
 	centre = feet
 	k = hero_scale / 1.5
-	torches = torch_points
+	if _torches != null:
+		while _torches.get_child_count() < torch_points.size(): _torches.add_child(HomeTorch.new(_torches.get_child_count() == 0))
+		for i: int in torch_points.size(): (_torches.get_child(i) as HomeTorch).place(torch_points[i], wall, wall_rect)
 	for n: Node2D in _still + _moving: n.queue_redraw()
 
 
@@ -110,16 +118,9 @@ func _draw_fires(n: Node2D) -> void:
 		n.draw_rect(Rect2(((e["pos"] as Vector2) - Vector2(s, s) * 0.5).snappedf(2.0), Vector2(s, s)), Color(col, 1.0 - age * age))
 
 
-func _draw_walls(n: Node2D) -> void:
-	var tq: float = float(_frame) / FPS
+func _draw_sky(n: Node2D) -> void:
 	if moon_r > 1.0:
 		_clouds(n)
-	for c: Vector2 in torches:   # the light on the pillars, then the iron and the flames
-		var u: float = 7.0 * k
-		_soft_disc(n, c + Vector2(0.0, -6.0 * u), 300.0 * k, 9, 0.1, 0.024, Color(1.0, 0.5, 0.15, 0.85 + 0.15 * sin(tq * 8.0 + c.x)))
-		_fire_light(n, c + Vector2(0.0, -u * 0.6), 1.25 * k)
-	for i: int in torches.size():
-		_torch(n, torches[i], i == 0, tq)
 
 
 ## `steps` nested discs, the biggest of radius `r`, each `step` of it smaller than the last and `alpha` strong: a soft light, as one texture.
@@ -259,23 +260,6 @@ func _fire(n: Node2D, base: Vector2, s: float, tq: float, phase: float) -> void:
 				continue
 			var sway: float = roundf(sin(tq * 6.0 + phase + float(i) * 0.5) * float(i) * 0.17)
 			n.draw_rect(Rect2(base.x + (sway - half) * px, base.y - float(i + 1 + layer) * px, half * 2.0 * px, px + 0.5), FIRE[layer])
-
-
-## A wall torch: an iron arm and cup on the pillar (`left`: the pillar is on its left), its fire, and the light it throws.
-func _torch(n: Node2D, cup: Vector2, left: bool, tq: float) -> void:
-	var u: float = 7.0 * k
-	var d: float = -1.0 if left else 1.0   # towards the wall
-	var iron := Color("2a2830")
-	var edge := Color("6a6470")
-	n.draw_rect(Rect2(cup.x + d * 5.0 * u - u, cup.y - 3.0 * u, 2.0 * u, 13.0 * u), iron)          # the plate on the wall
-	n.draw_rect(Rect2(cup.x + d * 5.0 * u - u, cup.y - 3.0 * u, 2.0 * u, u * 0.5), edge)
-	n.draw_rect(Rect2(minf(cup.x, cup.x + d * 5.0 * u), cup.y + 4.0 * u, 5.0 * u, 1.5 * u), iron)   # the arm
-	n.draw_rect(Rect2(cup.x - 0.75 * u, cup.y + 1.5 * u, 1.5 * u, 4.0 * u), iron)                   # the stem
-	var tb := TriBatch.new()
-	tb.poly(PackedVector2Array([cup + Vector2(-3.0 * u, -u), cup + Vector2(3.0 * u, -u), cup + Vector2(2.0 * u, 2.0 * u), cup + Vector2(-2.0 * u, 2.0 * u)]), PackedColorArray([iron]))
-	tb.flush(n.get_canvas_item())
-	n.draw_rect(Rect2(cup.x - 3.0 * u, cup.y - u, 6.0 * u, u * 0.6), edge)
-	_fire(n, cup + Vector2(0.0, -u * 0.6), 1.25 * k, tq, cup.x)
 
 
 func _step_embers(delta: float) -> void:

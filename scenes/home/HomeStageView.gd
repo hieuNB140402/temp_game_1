@@ -277,9 +277,11 @@ func _place_scenery(feet: Vector2, hs: float) -> void:
 	var pts: Array[Vector2] = []
 	for t: Vector2 in TORCHES:
 		var on_screen: Vector2 = vp * 0.5 + (t - Vector2(540.0, 960.0)) * s
-		on_screen.x = clampf(on_screen.x, 70.0, vp.x - 70.0)
+		on_screen.x = clampf(on_screen.x, 92.0 * s, vp.x - 92.0 * s)   # room for its iron
 		pts.append(on_screen - global_position)
 	_back.moon = vp * 0.5 + (MOON - Vector2(540.0, 960.0)) * s - global_position
 	_back.moon_r = 66.0 * s
+	_back.wall = load("res://assets/sprites/backgrounds/bg_home.png") as Texture2D
+	_back.wall_rect = Rect2(vp * 0.5 - Vector2(540.0, 960.0) * s - global_position, Vector2(1080.0, 1920.0) * s)
 	_back.place(feet, hs, pts)
 	_front.place(feet, hs, pts)

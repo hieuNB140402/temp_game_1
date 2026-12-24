@@ -897,3 +897,9 @@
   - Owner: the Music and Effects bars of the Settings dialog were plain gold strips; then "Chỉnh lại thumb cho góc cạnh và chi tiết hơn", and stud A of three.
   - Every `HSlider` is a `StoneBar` now, set in `UiTheme`, so the pause dialog follows. The stud is `ui/slider_thumb.png` (at rest and held), a pointed bronze plate with a cut ember, drawn by `art_src/ui_stone/make_thumb.py`.
   - DoD: home, audio, music, battle HUD, shop, roles, scroll, layout in both languages, bot. Not seen on a phone.
+
+- [x] **Task 20.66: the two torches of Home** DONE 2026-12-24
+  - Owner: "sửa lại 2 đèn lửa ở 2 cột thật hơn", then "Hạ mật độ pixel cho đồng bộ với background".
+  - The flame comes from a small fluid simulation brought down to 8 pt pixels (2 x 2 of the background's own) and five flat tones, 40 frames that loop, in an iron basket with coals: `art_src/ui_home/make_torch.py` paints `ui/home_torch.png`. `HomeTorch` plays it; its light is the background itself added again in warm tones, so the stones around it show, and it flickers with the flame.
+  - A torch grows with the background on a tall screen and its iron stays on screen. The ten small fires of the dais are unchanged.
+  - DoD: home, hero, archive, shop, roles, layout in both languages, bot, on the merged tree; filmed at 1920, 2160 and 2400 high. Not seen on a phone, frame time there not measured.
