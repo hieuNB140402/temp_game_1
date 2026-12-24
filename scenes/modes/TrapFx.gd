@@ -1,59 +1,51 @@
 class_name TrapFx
 extends RefCounted
-## Treasure Hunt's sweeping blade trap on screen (HazardFx draws the fire trap). On its cue a steel groove glints along the floor and
-## arrows of light run along it from the left, faster as the swing nears; at the impact a long crescent blade sweeps across at the
-## hero's knees, leaving a steel streak and a spray of sparks. Streaks, shards and sparks only (no rings).
+## Treasure Hunt's two traps and the burning floor on screen, pixel sheets on the hero's own pixel (drawn by art_src/traps/traps.py).
+##   blade  a slot opens in the floor, a hanging blade comes into sight, is drawn up and falls at the impact, bites into the slot and is pulled up again
+##   fire   an iron grate opens and glows, its little flames draw in, and at the impact a pillar of fire bursts out, behind and before the hero
+##   ground Burning Floor (Infernal Ground, HazardFx; art_src/traps/ground.py): the floor splits, lava glows in the cracks, black spikes and three fires burst out
+## All stand a step before the hero's own place, so the blow touches him where he stands and a dodge clears it.
 
-const STEEL := Color(0.78, 0.88, 1.0)
-const GROOVE := Color(0.16, 0.2, 0.28)
-const SPAN: float = 620.0
+const DIR: String = "res://assets/sprites/vfx/traps/"
+const SHEETS: Array[String] = ["blade_warn", "blade_hit", "fire_warn", "fire_back", "fire_front"]
+const GROUND: Array[String] = ["ground_warn", "ground_back", "ground_front"]
+const PX: float = 4.96
+const CUE_SECS: Dictionary = {"blade": 0.714, "fire": 0.714, "ground": 0.969}   # a warning at 60 fps, played faster or slower to the trap's own lead
+const AHEAD: float = 74.0
 
 
-static func warn(hud: BattleHUD, secs: float) -> void:
+static func warm(sheets: Array[String] = SHEETS) -> void:
+	var ids: Array[String] = []
+	for s: String in sheets: ids.append(DIR + s)
+	FxFlip.warm(ids)
+
+
+## Where the trap is, the same for its cue and its blow: from the hero's place, not from where a dodge took him.
+static func _at(hud: BattleHUD) -> Vector2:
+	var hero: UnitActor = hud.hero_actor
+	return (hero.get_parent() as Node2D).to_global(hero._home_pos) + Vector2(AHEAD, 4.0)
+
+
+static func _play(hud: BattleHUD, sheet: String, opts: Dictionary = {}) -> AnimatedSprite2D:
+	opts["px"] = PX
+	return FxFlip.play(hud.hero_actor.get_parent(), DIR + sheet, _at(hud), opts)
+
+
+static func warn(hud: BattleHUD, kind: String, secs: float) -> void:
+	var opts: Dictionary = {"speed": float(CUE_SECS[kind]) / maxf(0.1, secs)}
+	if kind != "blade": opts["behind"] = hud.hero_actor   # he stands on the grate, on the cracks
+	var spr: AnimatedSprite2D = _play(hud, kind + "_warn", opts)
+	if spr != null: hud.set_meta("trap_cue", spr)
+
+
+static func strike(hud: BattleHUD, kind: String) -> void:
+	if is_instance_valid(hud.get_meta("trap_cue", null)): (hud.get_meta("trap_cue") as Node).queue_free()
 	var host: Node = HazardFx._host(hud)
-	if host == null: return
-	var fx: Node2D = VfxKit.root(host, hud.hero_actor.global_position + Vector2(0.0, 2.0), secs + 0.6, 18)
-	var groove := Line2D.new()
-	groove.points = PackedVector2Array([Vector2(-SPAN, 0.0), Vector2(SPAN, 0.0)]); groove.width = 18.0
-	groove.default_color = Color(GROOVE, 0.0); groove.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	fx.add_child(groove)
-	var shine := Line2D.new()
-	shine.points = groove.points; shine.width = 7.0; shine.default_color = Color(STEEL, 0.0); shine.material = VfxKit.additive()
-	fx.add_child(shine)
-	var tw: Tween = fx.create_tween().set_parallel(true)
-	tw.tween_property(groove, "default_color:a", 0.95, secs * 0.4)
-	tw.tween_property(shine, "default_color:a", 0.8, secs).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
-	var n: int = maxi(3, roundi(secs / 0.16))
-	for i: int in range(n):   # arrows of light along the groove: the way the blade will come
-		var at: float = secs * (1.0 - pow(1.0 - float(i) / float(n), 1.5))
-		VfxKit.later(fx, maxf(0.01, at), func() -> void:
-			var arrow := Polygon2D.new()
-			arrow.polygon = VfxKit.poly([-48, -16, 16, 0, -48, 16, -30, 0]); arrow.color = STEEL; arrow.material = VfxKit.additive()
-			arrow.position = Vector2(-SPAN, -30.0); fx.add_child(arrow)
-			var a: Tween = arrow.create_tween().set_parallel(true)
-			a.tween_property(arrow, "position:x", SPAN * 0.4, 0.32)
-			a.tween_property(arrow, "modulate:a", 0.0, 0.32).set_delay(0.12))
-	for k: int in range(3):   # the blade's glint at the edge, winking brighter
-		VfxKit.later(fx, secs * float(k) / 3.0, func() -> void: VfxKit.flare(fx, fx.global_position + Vector2(-SPAN + 40.0, -50.0), Color(STEEL, 0.6 + 0.15 * float(k)), 90.0 + 40.0 * float(k), 0.5))
-	VfxKit.later(fx, secs + 0.05, func() -> void: fx.create_tween().tween_property(fx, "modulate:a", 0.0, 0.4))
-
-
-## The swing: a crescent blade across at knee height, a steel streak behind it, sparks at the hero.
-static func strike(hud: BattleHUD) -> void:
-	var host: Node = HazardFx._host(hud)
-	if host == null: return
-	var fx: Node2D = VfxKit.root(host, hud.hero_actor.global_position + Vector2(0.0, -46.0), 0.9, 33)
-	var blade := Polygon2D.new()
-	blade.polygon = VfxKit.poly([-150, 22, -60, -14, 60, -26, 170, -6, 70, -8, -40, 4])
-	blade.color = Color(0.86, 0.9, 0.98); blade.position = Vector2(-SPAN, 0.0); fx.add_child(blade)
-	var edge := Polygon2D.new()
-	edge.polygon = VfxKit.poly([-60, -14, 60, -26, 170, -6, 60, -20]); edge.color = Color(1.0, 1.0, 1.0, 0.9); edge.material = VfxKit.additive()
-	blade.add_child(edge)
-	var tw: Tween = blade.create_tween()
-	tw.tween_property(blade, "position:x", SPAN, 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	tw.tween_property(blade, "modulate:a", 0.0, 0.08)
-	VfxKit.slash(fx, Vector2(-SPAN * 0.8, 6.0), Vector2(SPAN * 0.8, -8.0), Color(STEEL, 0.85), 26.0, 0.5, 0.06)
-	VfxKit.later(fx, 0.1, func() -> void:
-		VfxKit.embers(fx, Vector2.ZERO, 26, Color(1.0, 0.95, 0.7), STEEL, Vector2(160.0, 360.0), 40.0, Vector2(1.0, -0.6), 420.0, 0.5, Vector2(2.0, 3.5))
-		VfxKit.flash(host, Color(0.8, 0.9, 1.0, 0.16), 0.14)
-		VfxKit.shake(host, 10.0, 0.2))
+	if kind == "blade":
+		_play(hud, "blade_hit")
+		VfxKit.shake(host, 12.0, 0.2)
+		return
+	_play(hud, kind + "_back", {"behind": hud.hero_actor})
+	_play(hud, kind + "_front")
+	VfxKit.flash(host, Color(1.0, 0.45, 0.15, 0.1), 0.12)
+	VfxKit.shake(host, 12.0, 0.26)

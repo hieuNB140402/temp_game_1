@@ -57,6 +57,7 @@ static func enter(ov: ExpeditionOverlay, id: String) -> void:
 	var node_cfg: Dictionary = tr.trap_cfg(nd) if t == "TRAP" else tr.battle_cfg(nd)
 	ov._em().set("nodes", [node_cfg]); ov._em().set("node_index", 0)
 	tr.traps = int(node_cfg.get("traps", 0)); tr.perfects = 0
+	if tr.traps > 0: TrapFx.warm()
 	_bars(ov, true)
 	ov._launch_battle_node(node_cfg)
 	_enemy_shown(ov, t != "TRAP")

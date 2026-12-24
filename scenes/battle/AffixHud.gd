@@ -46,7 +46,7 @@ func _state() -> void:
 
 func _process(delta: float) -> void:
 	if fsm == null or not _fx_ready or hud.enemy_actor == null: return
-	fx.place(hud.enemy_actor, delta)
+	fx.place(hud.enemy_actor)
 	_poll -= delta
 	if _poll <= 0.0:
 		_poll = 0.15
@@ -56,26 +56,21 @@ func _process(delta: float) -> void:
 func _on_affix(kind: String, value: int) -> void:
 	if fsm == null or hud == null: return
 	var e: UnitActor = hud.enemy_actor
-	var h: float = fx.body_h * absf(e.scale.y)
-	var mid: Vector2 = e.global_position + Vector2(-20.0, -0.45 * h)
-	var host: Node = hud.get_parent().get_node_or_null("BattleJuiceController")
 	match kind:
 		"REGEN":
 			StatusStrip.pop(hud, true, "REGEN")
-			fx.fire("REGEN", mid, Vector2(80.0, 0.38 * h))
-			if host != null: VfxKit.flare(host, mid, AffixFx.COL["REGEN"] as Color, 160.0, 0.5, 0.35)
+			fx.fire("regen_mend", e.global_position, true)
 			var tw: Tween = e.visual_root.create_tween()   # the glow of a heal, as for the hero's
 			tw.tween_property(e.visual_root, "modulate", Color(0.70, 1.35, 1.15), 0.10)
 			tw.tween_property(e.visual_root, "modulate", Color.WHITE, 0.22)
 			hud._spawn_floating_text(Loc.t("REGENERATES +%d HP") % value, e.position + Vector2(0.0, -400.0), AffixFx.COL["REGEN"] as Color, 36)   # one line, clear of a damage tick under it
 		"GUARD":
 			StatusStrip.pop(hud, true, "GUARD")
-			fx.fire("GLINT", mid, Vector2(90.0, 0.4 * h))
+			fx.fire("guard_soak", e.global_position, true)
 		"GUARD_BROKEN":
 			StatusStrip.pop(hud, true, "GUARD")
-			fx.fire("GUARD", mid, Vector2(90.0, 0.4 * h))
-			if host != null: VfxKit.flare(host, mid, AffixFx.COL["GUARD"] as Color, 190.0, 0.55, 0.2)   # no word: the Break's own GUARD BREAK! says it
+			fx.fire("guard_break", e.global_position, true)   # no word: the Break's own GUARD BREAK! says it
 		"HEX":
 			StatusStrip.pop(hud, true, "HEX")
-			fx.fire("HEX", hud.hero_actor.global_position + Vector2(0.0, -190.0), Vector2(30.0, 50.0))
+			fx.fire("hex_hit", hud.hero_actor.global_position + Vector2(10.0, -140.0))
 	_state()

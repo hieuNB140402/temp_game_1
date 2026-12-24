@@ -99,6 +99,7 @@ func test_eruption() -> void:
 	chk("no eruption on turns 1 and 2", (RunRules.vary(fsm, atk, 1)["hits"] as Array).size() == 1 and (RunRules.vary(fsm, atk, 2)["hits"] as Array).size() == 1)
 	var e3: Dictionary = RunRules.vary(fsm, atk, 3)
 	var hz_hit: Dictionary = (e3["hits"] as Array)[1] as Dictionary
+	chk("the eruption has its sheets", TrapFx.GROUND.all(func(n: String) -> bool: return FxFlip.available(TrapFx.DIR + n)))
 	chk("turn 3: the ground erupts after the enemy's hits", (e3["hits"] as Array).size() == 2 and bool(hz_hit.get("hazard", false)) and bool(e3.get("erupts", false)))
 	chk("... only a dodge escapes it", not bool(hz_hit["canParry"]) and bool(hz_hit["canDodge"]) and int(hz_hit["telegraphCueMs"]) > 1200)
 	chk("turn 6 again", (RunRules.vary(fsm, atk, 6)["hits"] as Array).size() == 2)

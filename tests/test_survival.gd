@@ -270,7 +270,7 @@ func test_scene() -> void:
 	chk("the field: Malvok alone, its one affix as an icon in its status strip", ah != null and a1.size() == 1 and on_card.call() == [a1[0]] and hud.enemy_name_lbl.text == "Malvok")
 	var nm: String = str((f.affixes.defs[a1[0]] as Dictionary)["name"]).to_upper()
 	chk("the call names it", _texts(bs).contains(nm))
-	chk("its aura runs", (ah.fx.auras[a1[0]] as CPUParticles2D).emitting)
+	chk("its aura runs", ah.fx.on.has(a1[0]) and (ah.fx.on[a1[0]] as Array).size() == (AffixFx.LOOPS[a1[0]] as Array).size())
 	f.change_state(BattleFSM.State.PLAYER_DECISION)
 	StatusSheet.open(hud, true)
 	await process_frame; await process_frame

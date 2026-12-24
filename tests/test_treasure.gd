@@ -207,6 +207,7 @@ func test_loot() -> void:
 
 
 func test_trap_fsm() -> void:
+	chk("both traps have their sheets", TrapFx.SHEETS.all(func(n: String) -> bool: return FxFlip.available(TrapFx.DIR + n)))
 	fresh_save(10)
 	var tr: TreasureRun = TreasureRun.begin(1, 41)
 	var node_cfg: Dictionary = tr.trap_cfg({"id": "2:0", "type": "TRAP"})
@@ -320,6 +321,8 @@ func test_screens() -> void:
 	for b: Node in m.find_children("MapNode_*", "Button", true, false):
 		if not (b as Button).disabled: live += 1
 	chk("the map: a button per node, only the ways on live", m.find_children("MapNode_*", "Button", true, false).size() == total and live == tr.choices().size())
+	var signs: Array = TreasureMap.OWN.map(func(t: String) -> String: return str(TreasureMap.ICONS[t]))
+	chk("the map: its pieces are on the sheet, and the portrait is the hero in play", signs.all(func(n: String) -> bool: return TreasureMapArt.PIECE.has(n)) and tr.rows().all(func(row: Array) -> bool: return row.all(func(nd: Dictionary) -> bool: return TreasureMapArt.PIECE.has(m._room(str(nd["id"]))))) and m._face.resource_path.contains(str(sm.data["roster"]["selectedHeroId"])))
 	var picked: Array[String] = []
 	m.chosen.connect(func(id: String) -> void: picked.append(id))
 	(m.find_child("MapNode_" + tr.choices()[0].replace(":", "_"), true, false) as Button).pressed.emit()

@@ -73,9 +73,11 @@ a copy, so the data stays untouched (Bounty's names, Boss Rush's Rustbone Warlor
 - **Echo**: the last hit comes once more, 380 ms after it, with a 760 ms lead, at 70% damage (`echo: true`). HUD: `ECHO! AGAIN!`
   and a violet cross-flare on the enemy (`HazardFx.echo_mark`).
 - **Eruption** (`hazard`, turn % `everyTurns` == 0): a dodge-only hit appended after the last one (`hazard: true`). The enemy does
-  not swing and steps home; cracks open under the hero, the floor glows, sparks leak, then flame tongues burst up with embers, a
-  flare, a flash and a shake (`HazardFx.warn` / `erupt`; no ring or dome). Banner `THE GROUND BURNS: PREPARE DODGE`, then
+  not swing and steps home; the floor splits, lava heats up in the cracks, then black spikes and three fires burst out (Task 20.42: `HazardFx`
+  hands it to `TrapFx` kind "ground", sheets `ground_*` from `art_src/traps/ground.py`; capture `tools/modes/ground_shot.gd`). Banner `THE GROUND BURNS: PREPARE DODGE`, then
   `DODGE NOW!` and `ERUPTION! DODGE!`. The enemy gets no telegraph glow or hit flash for it (`BattleJuiceController._hazard`).
+- **The Treasure traps** (`TrapFx`, Task 20.41): pixel sheets in `assets/sprites/vfx/traps/`, drawn by `art_src/traps/traps.py` (then `pack.py`). Blade: a slot opens, a blade on chains comes down, is drawn up, falls. Fire: a grate glows, a pillar bursts out
+  (`fire_back` behind the hero, `fire_front` before him). A warning is 42 frames stretched to the trap's lead. They stand 74 pt before the hero's own place, so a blow touches him and a dodge clears it. Capture: `tools/modes/trap_fx_shot.gd`.
 
 New `expedition.json` mutators built on these keys: INFERNAL_GROUND (eruption every 3rd enemy turn, 0.9x), BLOOD_SACRIFICE
 (4% Max HP per AP skill, +30% damage), FROZEN_SOUL (skills and parries -1 AP, Perfect Parry +1), VOID_CURSE (feint 0.3,
@@ -209,10 +211,13 @@ pays 750 gold and 35 stones). A replay pays 20% of the floor's gold.
   Each node links to its nearest node in the next row, every node gets a way in, and extra links (`extraLinkChance`, within
   `linkReach`) never cross another trail, so every node can be reached and leads to the boss. The hero picks one of the 2-3
   nodes ahead; the trails, nodes and their contents are seen from the start.
-- **Map screen** (`TreasureMap`, over the battle scene below the expedition strip): a leather chart in an iron frame with gold
-  corners, dotted trails (walked ones gold, the ways ahead pulsing), diamond stone plates with the node's icon (the hero's lit
-  gold, the choices pulsing, walked ones with a check, ones left behind faded), and a helm at the left of the hero's plate that
-  walks the trail when a node is picked. The plates shrink on short screens so the rows never touch. Title: the vault's name;
+- **Map screen** (`TreasureMap`, over the battle scene below the expedition strip): a plan of the crypt seen from above in the stone
+  frame, the vault's name on the ribbon. Each node is a room of broken walls, joined by causeways of slabs over the vault's own ground:
+  ash with embers (Ashen Crypts), drowned flagstones (Drowned Cathedral), cracked crust over fire (Hellfire Vaults). Five lights: the
+  hero's room golden, the rooms he can pick lit with torches and a pulsing edge, walked ones warm with a check and a torch on the way,
+  those left behind dark, those ahead cold grey. The active hero's portrait stands at the left of his room and walks the causeway when
+  a room is picked. All pieces are one sheet, `assets/sprites/ui/crypt_map.png` (`art_src/traps/crypt.py` prints `TreasureMapArt.PIECE`);
+  only the glow, torches and portrait redraw each frame, the ground 4 times a second. `tools/modes/treasure_map_shot.gd` takes stills. The rooms shrink on short screens so the rows never touch. Title: the vault's name;
   under it `TIER n • ROW r/8 [• CURSED xN +X% LOOT]`. The strip shows `ROW r/8` and `TREASURE: <VAULT>` with the bag.
 - **Nodes:** BATTLE / ELITE / BOSS are fights from the tier's pools (the same node always holds the same foe). TRAPS is a
   gauntlet of 3-5 traps (`traps`), fire bursting from the floor or a blade sweeping along it, each dodge only, `maxHpPct` 12% of
@@ -360,11 +365,15 @@ gems. First clears: Normal and Perfect a Relic, Brutal and Cursed a Golden Key.
   REGEN (HP healed), GUARD (the cut in %), GUARD_BROKEN, HEX (AP drained).
 - **On screen** (`AffixHud`, attached by BattleHUD; `AffixFx` in the battle world): the affixes' icons on the second line of the
   enemy's card, dimmed once spent (Regenerating) or broken (Guarded); holding the card opens a card with each affix's name and text
-  (`SkillDeck.HOLD_SEC`), release closes it. Around the enemy, no rings: green motes (Regenerating, thinner once spent), blue
-  glints (Guarded), orange flame tongues on its shoulders (Furious), violet streaks down its sides (Hexing), wind streaks and two
-  pale echoes of its frame sliding off its back (Swift; the echoes reuse the live frame, no GPU read, drawn just before the enemy).
-  Floats: `REGENERATES +N HP` (with a heal glow), `GUARDED -60%` low on its body (under the damage number), `HEXED -1 AP` over the
-  hero (a violet spit to its chest); a broken Guard shows blue shards and the icon's pop, the Break's own `GUARD BREAK!` says it.
+  (`SkillDeck.HOLD_SEC`), release closes it. Around the enemy, pixel
+  sheets on the hero's pixel (`assets/sprites/vfx/auras/`, drawn by `art_src/traps/auras.py`, then `pack.py`), a back and a front
+  layer each: thorned vines at its feet (Regenerating; they shoot up as it heals and stand withered once spent), four cut crystals
+  that circle it (Guarded; a wall of them stops a weakened skill, all four break with the Guard), one mane of fire on its back and
+  shoulders (Furious), a demon face, a drop of blood and the energy icon running out, circling slowly over its head, one round in 8 s
+  (Hexing; on a hit the face bites the hero, blood falls and blue energy is torn away towards the enemy), lightning and wind off its
+  back (Swift). Never a copy of the enemy's own picture. `tools/modes/aura_shot.gd` films them (`GUARD+HEX@enemy_vaelor`).
+  Floats: `REGENERATES +N HP`, `GUARDED -60%` low on its body (under the damage number), `HEXED -1 AP` over the hero; the Break's
+  own `GUARD BREAK!` says that a Guard is broken.
   Each wave's call names its affixes (`WAVE 7` / `HEXING • SWIFT`; wave 1 adds "Hold its card to read what its affixes do.").
 - **Between waves:** `WAVE n CLEARED`, the HP back, the next enemy walks in. Every `pickEvery` 5 waves, one of three (as Boss
   Rush): a RARE Blessing, REST (`healPct` 35% of Max HP, debuffs cleared) or SPOILS (`spoilsPct` 50% of that milestone's gold,
