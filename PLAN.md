@@ -877,3 +877,9 @@
   - The posters are painted by `art_src/ui_modes/posters.py` from the game's own figures into one sheet (`ui/mode_posters.png`, 117 KB). New: `ModePoster`, `ModeInfoDialog` (the rules and what opens the mode), `MoreButton` (shared with the Shop's chests).
   - BACK stands beside the title on SHOP, HERO and ARCHIVE too (`TabHeader.with_back`); that head does not scroll with the page. HERO has a title now (HEROES), and the top bar shows the settings on Home only. This replaces the BACK on the top bar of Task 20.46.
   - DoD: every suite but `test_stand_home` (nothing in the fights changed), layout in both languages, bot. Not seen on a phone.
+
+- [x] **Task 20.54: the ARCHIVE as eight posters** DONE 2026-12-24
+  - Owner: "Làm lại list tương tự với màn Thư Khố", after the MODES screen of Task 20.53. This replaces the rows of Task 20.35.
+  - Eight tiles of one size, two in a row, all on one 1080 x 1920 screen: a still poster, the name, the progress, a red dot while a reward waits. The whole tile is the button; no start button and no "more", these sections have no rules to explain.
+  - The posters are painted by `art_src/ui_modes/archive_posters.py` into `ui/archive_posters.png` (128 KB); what it shares with `posters.py` is now `poster_kit.py` (the MODES sheet comes out the same byte for byte). `ModePoster.cut` shows a cell of any such sheet.
+  - DoD: every suite but `test_stand_home` (nothing in the fights changed), layout in both languages, bot, data validation. Not seen on a phone.

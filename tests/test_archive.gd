@@ -93,6 +93,8 @@ func _screens() -> void:
 	var tab: ArchiveTab = home.archive_view
 	chk("the tab shows", tab.visible and (home.home_view.tabs["ARCHIVE"] as HomeIconButton).dot.visible)
 	chk("eight cards, all open", tab.cards.size() == 8 and tab.cards.values().filter(func(b: Button) -> bool: return not b.disabled).size() == 8)
+	var tiles: Array = tab.cards.values()
+	chk("the tiles are one size and each has its own poster", tiles.all(func(b: Button) -> bool: return b.size == (tiles[0] as Button).size) and tab.cards.keys() == ArchiveTab.ORDER)
 	(tab.cards["MONSTERS"] as Button).pressed.emit()
 	await process_frame
 	var shelf: ArchiveShelf = home.popup_host.get_child(home.popup_host.get_child_count() - 1) as ArchiveShelf

@@ -7,7 +7,7 @@ Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
   encryption, safe area). It also says which spec in `docs/ai_specs/` to read for each feature.
 - `.claude/rules/scene-files.md`: before hand-editing `.tscn`, `.tres`, `.uid`, `project.godot` or `export_presets.cfg`.
-- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.53).
+- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.54).
 - `docs/TODO.md`: what is still open, in Vietnamese.
 
 ## Working with the owner
@@ -231,7 +231,7 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
 **The Lantern Warlock (PLAN Task 20.22, 2026-12-23):** a normal B enemy who stays put and summons demons (`art_src/enemy_warlock/`, read its `design_turns.md`), cut from the owner's one 64x64 picture; Demon Grasp, Imp Rush, Hellgate.
   Every normal node and the modes' NORMAL pools now draw one of **five** B enemies. The owner's taste for summoned creatures: gaunt, faceted, layered plates and torn hide, sharp nails; never round, smooth or like joined tubes (`fx/sculpt.py`).
 
-**The ARCHIVE tab, THƯ KHỐ (PLAN Task 20.27, 2026-12-23):** it replaced TALENTS: a list of eight section rows (Task 20.35; their pictures come from `art_src/ui_icons/make_archive.py`), all built (milestones that pay once and open story parts, `ArchiveBook`, spec 03 "The ARCHIVE"; Task 20.29: achievements and records counted by `BattleTally`, practice run by `PracticeCoach`; Task 20.30: a chronicle passage per stage, an origin per Relic, `docs/story/chronicle.md`).
+**The ARCHIVE tab, THƯ KHỐ (PLAN Task 20.27, 2026-12-23):** it replaced TALENTS: eight tiles with a still poster each, like MODES (Task 20.54; `art_src/ui_modes/archive_posters.py`), all built (milestones that pay once and open story parts, `ArchiveBook`, spec 03 "The ARCHIVE"; Task 20.29: achievements and records counted by `BattleTally`, practice run by `PracticeCoach`; Task 20.30: a chronicle passage per stage, an origin per Relic, `docs/story/chronicle.md`).
   A new enemy or hero needs its row, story and portrait there, a new status its entry in the dictionary (`archive.json` `lexicon`), a new stage its chronicle passage and a new Relic its origin. Every new story follows `docs/story/canon.md`: dark, no harmed children, the voice of `docs/story/monsters.md`.
 
 **Valeria Veyr (PLAN Task 20.26, 2026-12-23), the second rank S hero, 3,600 Gems:** mechanic `crimson` (`CrimsonCombat`, spec 01: Crimson Marks that never fade, the Corrupted form at 50% HP or by Ashen Awakening), 13 skills, two sets of pictures on one rig (`RigForm`).

@@ -3,6 +3,9 @@
 Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đến 15.7, 16.1, 16.2 đang làm). Việc phát hành chi tiết nằm ở
 `docs/release_checklist_android.md`. Ở đây chỉ gom những việc còn dở, theo thứ tự nên làm.
 
+**Màn Thư Khố kiểu tranh (Task 20.54, 2026-12-24): đã duyệt, đã vào game.** Việc còn lại:
+- [ ] Trên Pixel 3: xem tám tấm tranh, chạm mở từng mục.
+
 **Màn Chế độ kiểu tranh (Task 20.53, 2026-12-24): đã duyệt, đã vào game.** Việc còn lại:
 - [ ] Trên Pixel 3: xem sáu tấm tranh, bấm nút ba chấm và nút back.
 
