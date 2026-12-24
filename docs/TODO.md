@@ -3,6 +3,9 @@
 Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đến 15.7, 16.1, 16.2 đang làm). Việc phát hành chi tiết nằm ở
 `docs/release_checklist_android.md`. Ở đây chỉ gom những việc còn dở, theo thứ tự nên làm.
 
+**Màn Chế độ kiểu tranh (Task 20.53, 2026-12-24): đã duyệt, đã vào game.** Việc còn lại:
+- [ ] Trên Pixel 3: xem sáu tấm tranh, bấm nút ba chấm và nút back.
+
 **Hiệu ứng mới của Samurai và động tác tra kiếm (Task 20.52, 2026-12-24): đã duyệt, đã vào game.** Việc còn lại:
 - [ ] Nghe lại: tiếng tra kiếm ở mọi chiêu, tiếng của Hell Rush và Soulsever (đã dời theo động tác, chưa ai nghe).
 - [ ] Trên Pixel 3: xem 13 chiêu mới và đo FPS, nhất là Asura Realm và Yama's Slash.
@@ -19,7 +22,7 @@ Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đ�
 - [ ] Trên Pixel 3: bấm phím Back trong trận, phải hiện bảng tạm dừng và game không thoát.
 
 **Home bỏ thanh dưới (Task 20.46, 2026-12-24): đã duyệt, đã vào game.** Việc còn lại:
-- [ ] Trên Pixel 3: xem Home mới, nút back góc trên trái ở bốn màn, và phím Back của điện thoại (ở Home thì thoát game).
+- [ ] Trên Pixel 3: xem Home mới, nút back cạnh tiêu đề ở bốn màn, và phím Back của điện thoại (ở Home thì thoát game).
 
 **Rà soát các chế độ (Task 20.39, 2026-12-24): 7 lỗi hiển thị đã sửa, thêm nút xem luật và bảng giải thích PERFECT, đã vào game.** Việc còn lại:
 - [x] Năm hào quang đặc tính ở Đấu Trường: vẽ lại kiểu pixel (Task 20.44, 2026-12-24). Còn xem trên Pixel 3.

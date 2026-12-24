@@ -7,6 +7,8 @@ extends Control
 ##     REWARDS (a rewarded ad per daily ad offer, ShopRewards).
 ## The content sits in the tab's column; a short screen scrolls. Spec: docs/ai_specs/02_economy_monetization.md section 1.
 
+signal back_pressed
+
 var scroll: ScrollContainer
 var strip: ShopResultStrip
 
@@ -21,18 +23,22 @@ var _dirty: bool = false
 
 
 func _ready() -> void:
+	var column := VBoxContainer.new()   # the head stays, the page under it scrolls
+	column.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	column.offset_left = 28.0; column.offset_right = -28.0; column.offset_top = 24.0; column.offset_bottom = -8.0
+	column.add_theme_constant_override("separation", 26)
+	add_child(column)
+	column.add_child(TabHeader.with_back("RELIQUARY", back_pressed.emit))
 	scroll = ScrollContainer.new()
 	scroll.name = "ShopScroll"
-	scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	scroll.offset_left = 28.0; scroll.offset_right = -28.0; scroll.offset_top = 24.0; scroll.offset_bottom = -24.0
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	add_child(scroll)
+	column.add_child(scroll)
 	_page = VBoxContainer.new()
 	_page.name = "ShopPage"
 	_page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_page.add_theme_constant_override("separation", 22)
 	scroll.add_child(_page)
-	_page.add_child(TabHeader.make("", "RELIQUARY"))
 	_page.add_child(ShopStyle.part_title("THE CHESTS", "PartChests"))
 	for box: Dictionary in (_root("DataManager").call("get_all_lootboxes") as Array):
 		var card: ShopChestCard = ShopChestCard.new().build(box)

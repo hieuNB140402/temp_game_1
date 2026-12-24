@@ -460,7 +460,8 @@ func test_layout() -> void:
 		var c: Control = n as Control
 		if not c.is_visible_in_tree() or c is ScrollBar or c == tab.scroll: continue
 		if c is BaseButton and minf(c.size.x, c.size.y) < 95.0: small.append(str(c.name))
-		if not rule.encloses(c.get_global_rect()): stray.append(str(c.name))
+		var room: Rect2 = rule if page.is_ancestor_of(c) or c == page else tab.get_global_rect()   # the head stands over the page, clear of its scroll bar
+		if not room.encloses(c.get_global_rect()): stray.append(str(c.name))
 		if c is Label and c.get_parent() != null and _button_of(c) != null and not _button_of(c).get_global_rect().grow(2.0).encloses(c.get_global_rect()): stray.append("%s outside its button" % c.name)
 	chk("no button is under 96 units (%s)" % str(small), small.is_empty())
 	chk("nothing leaves the column, no text leaves its button (%s)" % str(stray), stray.is_empty())

@@ -7,7 +7,7 @@ Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
   encryption, safe area). It also says which spec in `docs/ai_specs/` to read for each feature.
 - `.claude/rules/scene-files.md`: before hand-editing `.tscn`, `.tres`, `.uid`, `project.godot` or `export_presets.cfg`.
-- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.52).
+- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.53).
 - `docs/TODO.md`: what is still open, in Vietnamese.
 
 ## Working with the owner
@@ -215,7 +215,7 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
   The other interface cells, the 41 statuses, pause, chevron, dot and the app icon are the owner's 70 pictures (Task 20.33): `make_small.py`, run last; its `LIFT` brightens the ones that sink into the stone.
   A Relic's icon is its own picture, `UiKit.icon("rl_<id>")` (Task 20.38: `make_relics.py`); a new Relic needs one. An amount of a resource is a `CostChip` (icon and number in a frame), not words.
 
-**Home without a bottom bar (PLAN Task 20.46, 2026-12-24):** SHOP, HERO, MODES and ARCHIVE open from a row of buttons on Home (`HomeStageView.tabs`); each of those screens has BACK at the left end of the top bar, and the settings only on Home. The hero is changed on the HERO screen only.
+**Home without a bottom bar (PLAN Task 20.46, 2026-12-24):** SHOP, HERO, MODES and ARCHIVE open from a row of buttons on Home (`HomeStageView.tabs`); each of those screens has BACK beside its title (`TabHeader.with_back`, Task 20.53), and the settings only on Home. The hero is changed on the HERO screen only.
   Everything under the hero shares the width `WIDE`, the most used lowest. The owner's taste for these icons: dark fantasy, never neon ("RGB"): the four screens are iron and embers (`forged` in `art_src/ui_icons/make_icons.py`), the others are graded (`GRADE`); Gold, Gems and the "+" keep their colours.
 
 **TODAY and the next goal on Home (PLAN Task 20.48, 2026-12-24):** two strips fill the top of Home: `TodayStrip` (what is left of the modes that renew) and `NextGoalBar` (a waiting quest reward, the next stage that opens something, or the next level).
@@ -247,6 +247,8 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
 
 **The modes checked, a rules button (PLAN Task 20.39, 2026-12-24):** the scroll on the top band opens `RunSheet` (the rules from `RunBook`; only in fights that have some), a tap on the Perfect bar explains it; both pause the fight. Set a mode dialog's title with `ThemeHelper.fit_title`, never `.text`
   (spec 09 section 1). The modes' old smooth effects are all redone in pixels: the two Treasure traps, the Burning Floor, the five Survival auras and the Treasure map (Tasks 20.41, 20.42, 20.44, 20.45; `art_src/traps/`, drawn by `TrapFx`, `AffixFx` and `TreasureMapArt`). A sign over an enemy must show what it does (blood, energy running out), small and slow.
+
+**The MODES screen (PLAN Task 20.53, 2026-12-24):** six tiles of one size with a still poster each, name and progress only; the rules are behind the three dots (`MoreButton`, `ModeInfoDialog`; spec 09). A new mode needs a poster: `art_src/ui_modes/posters.py`, painted from the game's own figures.
 
 **Hero levels (PLAN Task 20.40, 2026-12-24, spec 14):** level 30 at most, a point a level for ATK / HP / DEF / crit on the STATS screen, gifts on the hero's ARCHIVE page. Experience is shown only at the end of a run:
   a new result screen must call `ExpCard.show_on(backdrop)`. Any code that builds a hero's fight stats goes through `CombatFormula.load_hero_combat_stats`, which adds the points.

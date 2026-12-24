@@ -23,6 +23,9 @@ Tests: `tests/test_abyss.gd`, `tests/test_cursed.gd`, `tests/test_trial.gd`, `te
 `data/economy.json` `modeRewards` {`goldMult`, `stonesMult`, `gemsMult`}, applied by `scenes/modes/ModePay.gd` where a mode builds the amount it shows and pays (the number on screen is the number
 paid; a missing key is 1.0). Keys, Hell Ember, Relics and gear are untouched. See `11_combat_balance.md` section 8.
 
+**The MODES screen (PLAN Task 20.53):** six tiles of one size (`InfoCard`), two in a row: a still poster (`ModePoster`; `art_src/ui_modes/posters.py` paints the sheet), the name,
+at most two lines of progress (`set_info` sets a long line smaller) and the start button. The rules are not on the tile: its "more" button opens `ModeInfoDialog`. A new mode needs a poster cell and its place in `ModePoster.ORDER`.
+
 ## 1. Shared base
 
 - **Unlocks** (`unlocks[mode]`: `stage` "chapter:stage" in `progression.clearedStages`, `label` for the locked card's button):

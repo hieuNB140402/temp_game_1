@@ -15,3 +15,19 @@ static func make(icon_name: String, title: String) -> Control:
 	UiLive.plaque(l)
 	hb.add_child(l)
 	return hb
+
+
+## The head of a screen opened from Home: BACK at the left, level with the title, which stays in the middle. It stands above what scrolls.
+static func with_back(title: String, on_back: Callable) -> Control:
+	var line := MarginContainer.new()
+	line.name = "ScreenHead"
+	line.add_child(make("", title))
+	var corner := Control.new()   # free of the row's layout
+	corner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	line.add_child(corner)
+	var back: Button = HomeChrome.arrow(-1, "BackBtn")
+	back.set_anchors_and_offsets_preset(Control.PRESET_CENTER_LEFT)
+	back.offset_right = UiTokens.TOUCH; back.offset_top = -UiTokens.TOUCH * 0.5; back.offset_bottom = UiTokens.TOUCH * 0.5
+	back.pressed.connect(on_back)
+	corner.add_child(back)
+	return line

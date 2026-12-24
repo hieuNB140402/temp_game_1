@@ -126,13 +126,29 @@ func test_stage() -> void:
 	for id: String in ["SHOP", "HERO", "MODES", "ARCHIVE"]:
 		(hv.tabs[id] as Button).pressed.emit()
 		await _wait(1)
-		var away: bool = not hv.visible and home.top_bar.back_btn.visible and not home.top_bar.settings_btn.visible and not quit_on_go_back
+		var host: Control = {"SHOP": home.shop_tab_host, "HERO": home.hero_tab_host, "MODES": home.modes_view, "ARCHIVE": home.archive_view}[id]
+		var head: Button = host.find_child("BackBtn", true, false) as Button
+		var away: bool = not hv.visible and head.is_visible_in_tree() and not home.top_bar.settings_btn.visible and not quit_on_go_back
 		if id == "MODES":
 			root.propagate_notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)   # the engine reads the flag right after this and quits when it is set
 			chk("Back on MODES leads home without leaving the game", not quit_on_go_back)
-		else: home.top_bar.back_btn.pressed.emit()
+		else: head.pressed.emit()
 		await _wait(1)
 		chk("%s opens from Home and BACK leads home" % id, away and hv.visible and home.top_bar.settings_btn.visible and quit_on_go_back)
+	home.switch_tab("MODES")
+	await _wait(3)
+	var cards: Array[Node] = home.modes_view.find_children("*", "InfoCard", true, false)
+	chk("MODES: six cards of one size, no rules on them", cards.size() == 6 and cards.all(func(c: Node) -> bool: return (c as Control).size == (cards[0] as Control).size and c.find_children("*", "Label", true, false).all(func(l: Node) -> bool: return (l as Label).text != (c as InfoCard).desc)))
+	for v: Node in cards: (v as InfoCard).set_info("BEST: WAVE 12  •  0/4 MILESTONES THIS WEEK\nNEW WEEK IN 3D 10H", v == cards[5])
+	await _wait(3)
+	chk("a long progress line does not widen its tile", cards.all(func(c: Node) -> bool: return (c as Control).size == (cards[0] as Control).size))
+	(cards[0].find_child("MoreBtn", true, false) as Button).pressed.emit()
+	await _wait(1)
+	var rules: Node = home.find_child("ModeInfoDialog", true, false)
+	chk("more tells the rules of the mode", rules != null and (rules.find_child("ModeDesc", true, false) as Label).text == (cards[0] as InfoCard).desc)
+	if rules != null: rules.free()
+	(home.modes_view.find_child("BackBtn", true, false) as Button).pressed.emit()
+	chk("BACK beside the title of MODES leads home", hv.visible)
 	chk("common edges: PLAY, the banner, AFK to SKILLS and the row of screens", is_equal_approx(play.size.x, banner.size.x) and is_equal_approx(play.position.x, banner.position.x) and is_equal_approx(afk_tab.position.x, play.position.x)
 		and is_equal_approx(skills.position.x + skills.size.x, play.position.x + play.size.x) and is_equal_approx((row[0] as Button).position.x, play.position.x))
 	chk("PLAY is the lowest", banner.position.y + banner.size.y < play.position.y)

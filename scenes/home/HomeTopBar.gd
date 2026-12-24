@@ -1,11 +1,10 @@
 class_name HomeTopBar
 extends Control
-## Home top bar: Gold / Gems / Hell Ember chips and the settings gear (on every other screen it goes and BACK stands at the left end) on a riveted band (keys are not shown here: the owner took
+## Home top bar: Gold / Gems / Hell Ember chips and the settings gear (on Home only: every other screen has BACK beside its title, TabHeader.with_back) on a riveted band (keys are not shown here: the owner took
 ## that chip off, 2026-12-21). Gold and Gems carry a green "+": the whole chip is its touch target (`plus_pressed`, the
 ## watch-an-ad dialog of that currency).
 
 signal settings_pressed
-signal home_pressed
 signal plus_pressed(currency: String)
 
 const PLUS_H: float = 100.0
@@ -14,7 +13,6 @@ var gold_chip: CurrencyChip
 var gems_chip: CurrencyChip
 var ember_chip: CurrencyChip
 var settings_btn: HomeIconButton
-var back_btn: Button
 var _row: HBoxContainer
 var _taps: Dictionary = {}   # currency -> the chip's touch target
 
@@ -39,13 +37,6 @@ func _ready() -> void:
 		chip.size_flags_stretch_ratio = float(pair[1])
 		_row.add_child(chip)
 	settings_btn = _corner("SettingsBtn", "gear", 56, settings_pressed)
-	back_btn = HomeChrome.arrow(-1, "BackBtn")
-	back_btn.custom_minimum_size = Vector2(96.0, 96.0)
-	back_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	back_btn.pressed.connect(func() -> void: home_pressed.emit())
-	_row.add_child(back_btn)
-	_row.move_child(back_btn, 0)
-	set_away(false)
 	_plus_target(gold_chip, "gold", "GoldPlusBtn")
 	_plus_target(gems_chip, "gems", "GemsPlusBtn")
 	apply_insets(0.0, 0.0, 0.0)
@@ -62,12 +53,6 @@ func _corner(node_name: String, icon: String, px: int, sig: Signal) -> HomeIconB
 	b.pressed.connect(func() -> void: sig.emit())
 	_row.add_child(b)
 	return b
-
-
-## On a screen other than Home: BACK at the left end instead of the settings at the right.
-func set_away(away: bool) -> void:
-	settings_btn.visible = not away
-	back_btn.visible = away
 
 
 ## An unseen button over the whole chip (a "+" alone would be too small to hit); it dims the chip while held.

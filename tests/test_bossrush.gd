@@ -159,7 +159,7 @@ func test_card() -> void:
 	chk("the card is locked before 2-5", tab.rush_card.button_label.text == "CLEAR 2-5" and not tab.rush_info.visible)
 	fresh_save()
 	tab.refresh()
-	chk("open after: CHALLENGE, the week's claims and countdown", tab.rush_card.button_label.text == "CHALLENGE" and tab.rush_info.text.begins_with("0/4 CLAIMED THIS WEEK  •  NEW WEEK IN "))
+	chk("open after: CHALLENGE, the week's claims and countdown", tab.rush_card.button_label.text == "CHALLENGE" and tab.rush_info.text.begins_with("0/4 CLAIMED THIS WEEK\nNEW WEEK IN "))
 	chk("the tab scrolls its cards", tab.find_child("ModesScroll", true, false) != null)
 	tab.queue_free()
 

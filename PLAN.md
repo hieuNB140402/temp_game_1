@@ -870,3 +870,10 @@
   - No damage or hit time changed. The sheathing sound moved with the click in every skill, and Hell Rush's and Soulsever's cues with their motion; nobody has listened to them yet.
   - The sheets are packed (118 > 26 MB in memory), warmed with the battle (`FxWarm` also reads the sheets a skill names itself), and the 67 sheets they replaced are deleted.
   - DoD: every suite, layout in both languages, three bot runs, data validation, the merged build filmed and compared with the approved demo. Not run on a phone.
+
+- [x] **Task 20.53: the MODES screen as six posters** DONE 2026-12-24
+  - Owner: no icon on the title, BACK level with it, only a name and the progress on each mode with the rules behind a "more" button, all the same size; then "Hãy làm sao cho người chơi cảm giác hấp dẫn, muốn bấm vào chơi", and "Làm ảnh tĩnh" (a moving version was shown and turned down).
+  - Six tiles of one size, two in a row, all on one 1080 x 1920 screen (a shorter one scrolls them, the title stays). Each has a poster of its own: a chest on a hoard, Veyrath in a violet shaft, a tower under the moon, a wanted Malvok, the three bosses in fire, Aldric among the monsters. A shut mode's poster is dark.
+  - The posters are painted by `art_src/ui_modes/posters.py` from the game's own figures into one sheet (`ui/mode_posters.png`, 117 KB). New: `ModePoster`, `ModeInfoDialog` (the rules and what opens the mode), `MoreButton` (shared with the Shop's chests).
+  - BACK stands beside the title on SHOP, HERO and ARCHIVE too (`TabHeader.with_back`); that head does not scroll with the page. HERO has a title now (HEROES), and the top bar shows the settings on Home only. This replaces the BACK on the top bar of Task 20.46.
+  - DoD: every suite but `test_stand_home` (nothing in the fights changed), layout in both languages, bot. Not seen on a phone.

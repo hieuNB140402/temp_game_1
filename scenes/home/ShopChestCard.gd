@@ -48,7 +48,7 @@ func build(box: Dictionary) -> ShopChestCard:
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var head := HBoxContainer.new()
 	head.add_child(title)
-	head.add_child(_more_button())
+	head.add_child(MoreButton.make("RatesBtn", func() -> void: rates_requested.emit(box_id)))
 	vb.add_child(head)
 	var pity_cfg: Dictionary = box.get("pityConfig", {}) as Dictionary
 	if int(pity_cfg.get("maxPulls", 0)) > 0:
@@ -98,39 +98,6 @@ func build(box: Dictionary) -> ShopChestCard:
 		_ten[mode] = b
 	vb.add_child(tens)
 	return self
-
-
-## The "more" button (the odds and the gear behind it): a small tile with three dots, in a touch area of the full size that reaches
-## over the card's top margin.
-func _more_button() -> Control:
-	var holder := Control.new()
-	holder.custom_minimum_size = Vector2(UiTokens.TOUCH, 60.0)
-	var b := Button.new()
-	b.name = "RatesBtn"
-	b.focus_mode = Control.FOCUS_NONE
-	b.size = Vector2(UiTokens.TOUCH, UiTokens.TOUCH)
-	b.position.y = holder.custom_minimum_size.y + 4.0 - UiTokens.TOUCH
-	ShopStyle.states(b, "slate")
-	for state: String in ["normal", "hover", "pressed", "hover_pressed"]:
-		var tile := MoreTile.new()
-		tile.face = b.get_theme_stylebox(state)
-		b.add_theme_stylebox_override(state, tile)
-	b.pressed.connect(func() -> void: rates_requested.emit(box_id))
-	holder.add_child(b)
-	return holder
-
-
-class MoreTile extends StyleBox:
-	const SIDE: float = 48.0
-	var face: StyleBox
-
-	func _draw(ci: RID, rect: Rect2) -> void:
-		var at := Rect2(rect.end.x - SIDE, rect.end.y - SIDE - 10.0, SIDE, SIDE)
-		face.draw(ci, at)
-		for i: int in [-1, 0, 1]:
-			var dot := Rect2(at.get_center() + Vector2(9.0 * i - 3.0, -3.0), Vector2(6.0, 6.0))
-			RenderingServer.canvas_item_add_rect(ci, dot.grow(1.0), UiTokens.INK)
-			RenderingServer.canvas_item_add_rect(ci, dot, UiKit.CREAM)
 
 
 func _picture() -> Control:

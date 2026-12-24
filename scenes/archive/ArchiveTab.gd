@@ -4,6 +4,7 @@ extends Control
 ## while a reward waits. A section not built yet is a dead card that says COMING SOON. A tap is `section_pressed`; MainHome opens the shelf.
 
 signal section_pressed(section: String)
+signal back_pressed
 
 const PICTURE: float = 144.0   # the owner's cards (ui/archive/card_*); the painted ones fill their square, so they are drawn smaller
 const PAINTED: float = 130.0
@@ -19,9 +20,9 @@ func _ready() -> void:
 	var vb := VBoxContainer.new()
 	vb.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	vb.offset_left = 28.0; vb.offset_right = -28.0; vb.offset_top = 24.0; vb.offset_bottom = -20.0
-	vb.add_theme_constant_override("separation", 20)
+	vb.add_theme_constant_override("separation", 26)
 	add_child(vb)
-	vb.add_child(TabHeader.make("", "ARCHIVE"))
+	vb.add_child(TabHeader.with_back("ARCHIVE", back_pressed.emit))
 	var scroll := ScrollContainer.new()   # a short screen scrolls the rows
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL

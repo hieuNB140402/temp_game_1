@@ -6,6 +6,8 @@ extends Control
 ## screens of their own (UpgradeScreen, MergeScreen). A hero not yet unlocked offers UNLOCK and FREE TRIAL (AD) under his plate.
 ## Everything is placed by `_relayout`; on a short screen the page scrolls instead of squeezing.
 
+signal back_pressed
+
 const AV_H: float = 130.0
 const RELIC_H: float = 120.0
 const UNLOCK_H: float = 96.0
@@ -17,6 +19,7 @@ var _viewed_hero_id: String = SaveMigration.DEFAULT_HERO
 var _pending_trial_hero: String = ""
 var _locked: bool = false
 var _dirty: bool = false
+var _column: VBoxContainer
 var _scroll: ScrollContainer
 var _page: Control
 var _avatars: HeroAvatarRow
@@ -29,10 +32,20 @@ var _bag: GearBag
 
 
 func _ready() -> void:
+	_column = VBoxContainer.new()   # the head stays, the page under it scrolls on a short screen
+	_column.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_column.offset_top = 24.0
+	_column.add_theme_constant_override("separation", 16)
+	add_child(_column)
+	var head := MarginContainer.new()
+	head.add_theme_constant_override("margin_left", 28)
+	head.add_theme_constant_override("margin_right", 28)
+	head.add_child(TabHeader.with_back("HEROES", back_pressed.emit))
+	_column.add_child(head)
 	_scroll = ScrollContainer.new()
-	_scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	add_child(_scroll)
+	_column.add_child(_scroll)
 	_page = Control.new()
 	_page.name = "Page"
 	_page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -72,7 +85,7 @@ func _ready() -> void:
 	var bus: Node = get_tree().root.get_node("EventBus")
 	bus.connect("ad_reward_granted", _on_ad_rewarded)
 	bus.connect("currencies_updated", func(_c: Dictionary) -> void: _queue_refresh())
-	visibility_changed.connect(func() -> void: if is_visible_in_tree() and _scroll.visible: refresh())
+	visibility_changed.connect(func() -> void: if is_visible_in_tree() and _column.visible: refresh())
 	_page.resized.connect(_relayout)
 	_viewed_hero_id = str(_root("SaveManager").get("data").get("roster", {}).get("selectedHeroId", SaveMigration.DEFAULT_HERO))
 	refresh()
@@ -89,9 +102,9 @@ func _queue_refresh() -> void:
 
 ## A full screen over the tab: the tab stops drawing until the screen closes.
 func _cover(screen: GearSheet) -> void:
-	_scroll.visible = false
+	_column.visible = false
 	screen.closed.connect(func() -> void:
-		_scroll.visible = true
+		_column.visible = true
 		refresh())
 
 

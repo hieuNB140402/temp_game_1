@@ -1,7 +1,7 @@
 class_name MainHome
 extends Control
 ## The Home hub: the top bar, the Home view (stage launcher and the buttons to every screen) and the four screens it opens (SHOP, HERO, MODES,
-## ARCHIVE). There is no bottom navigation (owner, 2026-12-24): BACK at the left end of the top bar, or Back on the phone, leads HOME.
+## ARCHIVE). There is no bottom navigation (owner, 2026-12-24): BACK beside the title of a screen, or Back on the phone, leads HOME.
 
 const BATTLE_SCENE_PATH: String = "res://scenes/battle/BattleScene.tscn"
 const SCREEN_FOOT: float = 18.0   # what the screens leave free at the bottom edge
@@ -73,7 +73,6 @@ func _connect_ui() -> void:
 	home_view.quests_pressed.connect(_open_popup.bind("quests", "res://scenes/home/QuestsPopup.tscn"))
 	home_view.afk_pressed.connect(_open_popup.bind("afk", "res://scenes/home/AFKChestPopup.tscn"))
 	home_view.tab_pressed.connect(switch_tab)
-	top_bar.home_pressed.connect(switch_tab.bind("HOME"))
 	home_view.skills_pressed.connect(_open_skill_tree)
 	home_view.stage_step.connect(_shift_stage)
 	home_view.play_pressed.connect(_on_play_pressed)
@@ -83,6 +82,7 @@ func _connect_ui() -> void:
 	home_view.next_goal.picked.connect(_on_goal)
 
 	modes_view.abyss_pressed.connect(_launch_abyss)
+	for v: Control in [modes_view, archive_view]: v.connect("back_pressed", switch_tab.bind("HOME"))
 	archive_view.section_pressed.connect(_open_archive)
 
 
@@ -98,11 +98,12 @@ func _mount_child_scene(scene_path: String, host: Control) -> void:
 	if packed != null:
 		var tab: Control = packed.instantiate() as Control
 		host.add_child(tab)
+		tab.connect("back_pressed", switch_tab.bind("HOME"))
 
 
 func switch_tab(tab_name: String) -> void:
 	_active_tab = tab_name
-	top_bar.set_away(tab_name != "HOME")
+	top_bar.settings_btn.visible = tab_name == "HOME"
 	get_tree().set_deferred("quit_on_go_back", tab_name == "HOME")   # Back leaves a screen first, the game only from Home; deferred: the engine reads this right after telling us of Back
 	home_view.visible = tab_name == "HOME"
 	shop_tab_host.visible = tab_name == "SHOP"

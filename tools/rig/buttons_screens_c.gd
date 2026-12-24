@@ -1,5 +1,5 @@
 extends "res://tools/rig/buttons_screens_base.gd"
-## Phase 4A captures, part C: the Modes and Archive tabs and the mode sheets opened from them (43..61).
+## Phase 4A captures, part C: the Modes and Archive tabs and the mode sheets opened from them (42..61).
 ##   godot --path <copy> --resolution 1080x1920 --fixed-fps 30 -s tools/rig/buttons_screens_c.gd -- <out dir> [modes archive sheets]
 ##   43 modes_top, 44 adrewards_orphan (no button opens it, only tests do), 45 modes_bottom (Boss Rush and Survival still shut: their cards show the lock), 46 modes_bottom_open (all open),
 ##   47 modes_all_locked (a new save: every card shut), 48 modes_spent (no Treasure map left today, no Trial tries left),
@@ -29,11 +29,16 @@ func g_modes() -> void:
 	var home: MainHome = await make_home("MODES")
 	await _modes_scroll(home, 0)
 	snap(43, "modes_top")
+	(home.modes_view.treasure_card.find_child("MoreBtn", true, false) as Button).pressed.emit()
+	await _wait(12)
+	snap(42, "modes_more")
+	home.popup_host.get_node("ModeInfoDialog").free()
 	await _modes_scroll(home, 100000)
 	snap(45, "modes_bottom")
 	home.queue_free()
 	await _wait(4)
 	rich_save({"all_cleared": true})
+	SurvivalRun.store()["best"] = 12   # the longest progress line
 	home = await make_home("MODES")
 	await _modes_scroll(home, 100000)
 	snap(46, "modes_bottom_open")

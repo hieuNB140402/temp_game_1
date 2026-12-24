@@ -242,7 +242,7 @@ func test_card() -> void:
 	chk("the card is locked before 3-5", tab.surv_card.button_label.text == "CLEAR 3-5" and not tab.surv_info.visible)
 	fresh_save()
 	tab.refresh()
-	chk("open after: ENTER, the week's milestones", tab.surv_card.button_label.text == "ENTER" and tab.surv_info.text.begins_with("0/4 MILESTONES THIS WEEK  •  NEW WEEK IN "))
+	chk("open after: ENTER, the week's milestones", tab.surv_card.button_label.text == "ENTER" and tab.surv_info.text.begins_with("0/4 MILESTONES THIS WEEK\nNEW WEEK IN "))
 	tab.queue_free()
 
 

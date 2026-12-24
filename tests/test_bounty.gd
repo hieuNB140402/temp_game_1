@@ -221,7 +221,7 @@ func test_card() -> void:
 	chk("no Daily Boss card any more", not _texts(tab).contains("DAILY BOSS"))
 	fresh_save(1, 5)
 	tab.refresh()
-	chk("open after: TRACK, claimed today and the new-day countdown", tab.bounty_card.button_label.text == "TRACK" and tab.bounty_info.text.begins_with("0/3 CLAIMED TODAY  •  NEW BOUNTIES IN "))
+	chk("open after: TRACK, claimed today and the new-day countdown", tab.bounty_card.button_label.text == "TRACK" and tab.bounty_info.text.begins_with("0/3 CLAIMED TODAY\nNEW BOUNTIES IN "))
 	tab.queue_free()
 
 
