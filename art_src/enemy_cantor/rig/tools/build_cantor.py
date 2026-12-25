@@ -10,6 +10,7 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).parent))
 import cantor_anims  # noqa: E402
+import cantor_enter  # noqa: E402
 import cantor_pose as cp  # noqa: E402
 import cut_parts  # noqa: E402
 
@@ -57,6 +58,7 @@ def main() -> None:
     rig = {"size": SIZE, "scale": 1, "display": 0.8271, "filter": "linear", "offset": [-ANCHOR[0], -ANCHOR[1]], "ground": list(ANCHOR), "grid": G, "parts": done,
            "weapon": {"joint": "staff", "tip": pt["moon"][1]}, "reach": 0, "swaps": {"free_" + b: ["free_" + b, "cast_" + b] for b in ("upper", "fore", "hand")}, "anims": cantor_anims.build(cp.Rig({p["name"]: p for p in done})),
            "eyes": [eye(32.0), eye(35.0)], "fx_points": pt, "eye_colors": ["a03cff", "f4e8ff", "5a1c9c"], "ash_colors": {"ember": "a04ce8", "fade": "2c1048", "ash": "100c18"}, "dissolve_h": 370, "smears": [], "bursts": {}, "loops": LOOPS, "cloth": {n: dict(zip(("top", "rows", "sway", "lift", "speed", "phase"), (v[0] + PAD, *v[1:]))) for n, v in CLOTH.items()}}
+    rig["enter"] = {"path": cantor_enter.path(), "dim": [0.34, 0.01, 0.72, 0.4], "shakes": [[0.71, 6, 0.18]]}
     rig["anims"]["rest"] = {"duration": 1.0, "loop": True, "tracks": [], "fx": {"moon": cp.on(1.0)}}
     (out / "rig.json").write_text(json.dumps(rig, ensure_ascii=False)); root = next((p for p in Path(__file__).resolve().parents if (p / "tools/rig/slim_rig.py").exists()), None)
     if root: sys.path.insert(0, str(root / "tools" / "rig")); import slim_rig; slim_rig.slim_file(out / "rig.json")

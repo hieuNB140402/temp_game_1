@@ -87,6 +87,7 @@ def main() -> None:
         rig["fx_points"].update(meta.get("fx_points", {}))
         if meta.get("rims"): rig.setdefault("rims", []).extend(meta["rims"])
         if meta.get("loops"): rig.setdefault("loops", []).extend(meta["loops"])   # EnemyRigFx: a looping kit sheet at a point while a param is up
+    import vaelor_enter; rig["enter"] = vaelor_enter.META
     vaelor_hand.hide(rig["anims"])
     (OUT / "rig.json").write_text(json.dumps(rig, indent=1, ensure_ascii=False))
     sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "tools" / "rig"))

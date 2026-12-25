@@ -1,4 +1,4 @@
-"""Valeria's state effects, on the heroes' pixel (4.963 pt; units and cells: fxkit.py), 60 pictures a second: python -I states.py <out dir>"""
+"""Valeria's state effects, on the heroes' pixel (4.963 pt; units and cells: fxkit.py), 60 pictures a second: python -I states.py <out dir> [names]"""
 import math, sys
 from pathlib import Path
 import numpy as np
@@ -178,7 +178,187 @@ def ember_fall():
     return out, (ox, gy)
 
 
+# The black swords of the Order, thrown into the Pit after her: (cells from her place, cells of floor behind her, when it strikes, how steep, length).
+ORDER = ((-43.0, 0.4, 0.66, 66.0, 1.0), (33.0, 2.4, 0.75, 96.0, 0.96), (-27.0, 3.4, 0.83, 79.0, 0.92), (49.0, 0.4, 0.90, 109.0, 1.06), (-11.0, 4.0, 0.96, 71.0, 0.96), (20.0, 4.0, 1.02, 88.0, 0.90))
+
+
+def black_sword(f, tx, ty, deg, size, lo=0.0, hi=60.0, sink=1e9, glow=None):
+    """A knight's sword of the Order, its point at (tx, ty), falling along `deg` (0 to the right, 90 straight down). Drawn from its own two axes, so the edges stay hard at
+    any angle. lo..hi: only that stretch of its length (a splinter). Units: pommel 0, guard 11 to 13, point 60."""
+    a = math.radians(deg); ux, uy = math.cos(a), math.sin(a); dx, dy = f.x - tx, f.y - ty
+    u = 60.0 + (dx * ux + dy * uy) / size; v = -dx * uy + dy * ux; ok = (u >= lo) & (u <= hi) & (f.y < sink)
+    wide = np.where(u > 53, np.maximum(0.7, 3.4 * (60 - u) / 7), 3.4); blade = ok & (u > 13)
+    f.put(blade & (np.abs(v) <= wide + 0.5), (14, 11, 19)); f.put(blade & (np.abs(v) <= wide - 0.8), (62, 58, 74))
+    f.put(blade & (v < -0.5) & (v >= -wide + 0.6), (168, 166, 184)); f.put(blade & (np.abs(v) <= 0.6) & (u < 46), (24, 20, 32)); f.put(blade & (v > 1.2) & (v <= wide - 0.4), (40, 36, 50))
+    f.put(ok & (u > 3) & (u <= 11) & (np.abs(v) <= 1.5), (44, 24, 34)); f.put(ok & (u > 3) & (u <= 11) & (np.abs(v) <= 1.5) & (np.floor(u / 1.4) % 2 == 0), (24, 15, 24))
+    f.put(ok & (u >= 0) & (u <= 3) & (np.abs(v) <= 2.1), (112, 96, 74)); f.put(ok & (u >= 0) & (u <= 1.4) & (np.abs(v) <= 2.1), (64, 53, 46))
+    bar = ok & (np.abs(u - 12 + np.abs(v) * 0.16) <= 1.5) & (np.abs(v) <= 9.5); f.put(bar, (112, 96, 74)); f.put(bar & (np.abs(v) > 7.6), (176, 158, 122)); f.put(bar & (v > 0) & (np.abs(v) <= 7.6), (76, 63, 54)); f.put(ok & (np.abs(u - 12) <= 1.3) & (np.abs(v) <= 1.3), (196, 188, 172))
+    if glow: f.put(blade & (np.abs(v - 1.3 * np.sin(u * 0.55) * np.sign(np.sin(u * 0.23))) <= 0.75), glow)   # a crack runs through it
+
+
+def enter_swords():
+    """The Order's verdict: six black swords thrown into the Pit after her strike the stones round her while she lies there, one a breath sooner than the last. They quiver, then stand
+    like grave markers, a torn strip of the Order's cloth on each. Her cut breaks them all, the nearest first. The origin is her place."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "rig/tools"))
+    import valeria_anims as va
+    rng = np.random.default_rng(113); W, H, ox, gy = 226, 124, 112.0, 112.0; out = []; T0 = 0.55; C = 7.0 / 6.0; FALL = 0.085; Q = []
+    for k, (x, up, hit, deg, size) in enumerate(ORDER):
+        px, py = ox + x * C, gy - up * C; crack = va.ENTER_CUT + 0.035 + 0.0030 * abs(x - 14.0) * (1.0 if x > 0 else 0.8)
+        cuts = [0.0, 13.6] + sorted(rng.uniform(17, 50, 5)) + [60.0]; push = 1 if x > 0 else -1
+        bits = [(lo, hi, push * rng.uniform(10, 95) + (hi - 30) * -0.6, rng.uniform(40, 190) * (1.15 - lo / 90), push * rng.uniform(200, 760) * rng.choice((1, 1, -0.6)), rng.uniform(0.26, 0.52)) for lo, hi in zip(cuts, cuts[1:])]
+        chips = [(rng.uniform(-70, 60), rng.uniform(40, 150), rng.uniform(0.16, 0.34), rng.random() < 0.5) for _ in range(13)]
+        glass = [(rng.uniform(0, 46), push * rng.uniform(-40, 210), rng.uniform(-30, 190), rng.uniform(0.16, 0.42)) for _ in range(18)]
+        Q.append((px, py, hit, deg, size, crack, bits, chips, glass, rng.uniform(0, 6)))
+    for i in range(int((va.ENTER_CUT + 0.68 - T0) * 60)):
+        t = T0 + i / 60; f = Frame(W, H)
+        for px, py, hit, deg, size, crack, bits, chips, glass, ph in sorted(Q, key=lambda q: q[1]):
+            a = math.radians(deg); ux, uy = math.cos(a), math.sin(a); s = t - hit; sunk = 7.0
+            if s < -FALL: continue
+            if s < 0:   # it comes: the sword and the air torn behind it
+                back = -s / FALL * 140
+                x, y = px - ux * back, py - uy * back
+                for off, w, col in ((0, 3.2, (30, 24, 40)), (-1.2, 1.4, (120, 116, 138)), (0.8, 0.9, CRIM)): f.line(x - ux * 40 - uy * off, y - uy * 40 + ux * off, x - ux * 118 - uy * off, y - uy * 118 + ux * off, w, 0.3, col)
+                black_sword(f, x, y, deg, size); continue
+            if t < crack:
+                sway = 5.0 * math.exp(-9 * s) * math.sin(s * 62); black_sword(f, px + ux * sunk, py + uy * sunk, deg + sway, size, sink=py + 0.8)
+                b = math.radians(deg + sway); hx, hy = px + math.cos(b) * (sunk - 47 * size), py + math.sin(b) * (sunk - 47 * size)   # the strip of cloth on the guard
+                for j in range(9):
+                    fall = min(1.0, s / 0.12); xx = hx - 4.5 - j * (0.5 + 1.0 * (1 - fall)) + math.sin(t * 7 + ph - j * 0.55) * j * 0.22; yy = hy + 1 + j * 1.5 * (0.35 + 0.65 * fall)
+                    f.disc(xx, yy, 1.5 if j < 6 else 0.8, (84, 20, 32) if j % 3 else (52, 14, 26))
+                if crack - t < 0.06: black_sword(f, px + ux * sunk, py + uy * sunk, deg + sway, size, sink=py + 0.8, glow=HOT if crack - t < 0.03 else RED)
+            else:
+                q = t - crack
+                for lo, hi, vx, vy, spin, life in bits:
+                    if q >= life: continue
+                    mid = (lo + hi) / 2 - 60 + sunk / size; cx, cy = px + ux * mid * size + vx * q, py + uy * mid * size - vy * q + 330 * q * q; d2 = deg + spin * q; b = math.radians(d2); keep = 1 - 0.55 * max(0.0, q / life - 0.4) / 0.6
+                    m0, m1 = (lo + hi) / 2 - (hi - lo) / 2 * keep, (lo + hi) / 2 + (hi - lo) / 2 * keep; back = (60 - (lo + hi) / 2) * size
+                    black_sword(f, cx + math.cos(b) * back, cy + math.sin(b) * back, d2, size, m0, m1, gy + 2)
+                for at, vx, vy, life in glass:
+                    if q >= life: continue
+                    u = q / life; pos = lambda z: (px - ux * at + vx * z, min(gy + 1, py - uy * at - vy * z + 260 * z * z)); f.line(*pos(q), *pos(max(0, q - 0.022)), 1.7 * (1 - 0.6 * u), 0.3, WHITE if u < 0.12 else HOT if u < 0.28 else RED if u < 0.55 else CRIM if u < 0.8 else WINE)
+            if s < 0.36:   # the stone it splits
+                if s < 0.05: f.cross(px, py, 11 * (1 - s / 0.06), (232, 226, 214))
+                for vx, up, life, big in chips:
+                    if s < life: f.disc(px + vx * s, min(py + 1.5, py - up * s + 330 * s * s), (1.2 if big else 0.62) * (1 - 0.4 * s / life), (150, 143, 150) if s < life * 0.5 else (98, 93, 104))
+        out.append(f)
+    return out, (ox, gy)
+
+
+def enter_glare():
+    """She lifts her head: two eyes light up red under the hair and leave a short streak behind them as she moves into the cut. The origin is her place."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "rig/tools"))
+    import valeria_anims as va
+    from build_valeria import FLOOR, STAND_X, grown
+    from valeria_pose import solve
+    W, H, ox, gy = 110, 74, 44.0, 68.0; out = []; T0 = va.ENTER_LOOK
+    def eye(t, dx):
+        x, y, a = solve(grown(va.enter(t))).w["head"]; a = math.radians(a); return ox + x + dx * math.cos(a) + 5.3 * math.sin(a) - STAND_X, gy + y - FLOOR + dx * math.sin(a) - 5.3 * math.cos(a)
+    for i in range(26):
+        t = T0 + i / 60; f = Frame(W, H); s = i / 60; g = min(1.0, s / 0.05) * (1.0 if s < 0.20 else max(0.0, 1 - (s - 0.20) / 0.20))
+        if g > 0.05:
+            for dx in (3.4, -1.6):
+                x, y = eye(t, dx); x, y = (math.floor(x / Z) + 0.5) * Z, (math.floor(y / Z) + 0.5) * Z
+                if dx < 0:   # one thin streak, from the near eye back past her temple
+                    n = int(9 * g * min(1.0, s / 0.10))
+                    for k in range(1, n): f.disc(x - k * Z, y - (Z if k > 5 else 0), 0.4, RED if k < 4 else CRIM if k < 7 else WINE)
+                f.disc(x, y, 0.4, WHITE if g > 0.9 and s < 0.10 else HOT if g > 0.6 else RED)
+        out.append(f)
+    return out, (ox, gy)
+
+
+def enter_crash():
+    """The fall and the floor of the Pit. Torn air follows her down; where she strikes, the stones crack open round her, slabs and grit leap up and a wall of old ash rolls out to both
+    sides, hangs and thins. The cracks stay black under her until she cuts: then they burn red once and go out. The origin is her place."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "rig/tools"))
+    import valeria_anims as va
+    rng = np.random.default_rng(127); W, H, ox, gy = 214, 130, 104.0, 114.0; out = []; HIT, CUT = va.ENTER_HIT, va.ENTER_CUT; U = 4.254
+    x0, y0 = va.ENTER_ROAD[0][1:]; wind = [(rng.uniform(-17, 17), rng.uniform(-6, 40), rng.uniform(8, 44), rng.random()) for _ in range(15)]
+    at = lambda t: next((tuple(p + (q - p) * (t - a[0]) / (b[0] - a[0]) for p, q in zip(a[1:], b[1:])) for a, b in zip(va.ENTER_ROAD, va.ENTER_ROAD[1:]) if t < b[0]), (0.0, 0.0))
+    arms = []   # each crack: a jagged run of points, flat on the floor
+    for a in (-172, -156, -24, -8, 10, 28, 152, 171):
+        L = rng.uniform(26, 58); q = [(0.0, 0.0)]
+        for n in range(1, 8): r = L * n / 7; b = math.radians(a + rng.uniform(-13, 13)); q.append((math.cos(b) * r, math.sin(b) * r * 0.24))
+        arms.append((q, rng.uniform(0.9, 1.5)))
+    rock = [(rng.uniform(-24, 24), rng.uniform(-150, 150), rng.uniform(70, 330), rng.uniform(0.9, 3.4), rng.uniform(0.35, 0.8)) for _ in range(46)]
+    puff = [(rng.uniform(-0.05, 0.05), rng.choice((-1, 1)) * rng.uniform(30, 235), rng.uniform(2, 30), rng.uniform(4.5, 10.5), rng.uniform(0.45, 1.05)) for _ in range(76)]
+    tall = [(rng.uniform(-0.03, 0.02), rng.uniform(-95, 95), rng.uniform(80, 330), rng.uniform(2.8, 6.6), rng.uniform(0.35, 0.8)) for _ in range(56)]
+    ASH = ((172, 166, 170), (134, 128, 136), (98, 93, 104), (70, 66, 78))
+    for i in range(int((CUT + 0.45) * 60)):
+        t = i / 60; f = Frame(W, H); s = t - HIT
+        if s < 0.05:   # the air behind her
+            px, py = ox + at(t)[0] / U, gy + at(t)[1] / U - 22; dx, dy = -x0 / U, -y0 / U; d = math.hypot(dx, dy); dx, dy = dx / d, dy / d; g = min(1.0, t / 0.2) if s < 0 else 1 - s / 0.05
+            for off, back, l, c in wind: f.line(px + off - dx * back, py - dy * back, px + off - dx * (back + l * g), py - dy * (back + l * g), 1.3 * g, 0.3, (150, 146, 160) if c < 0.45 else (92, 88, 104) if c < 0.8 else CRIM)
+        if s >= 0:
+            grow = min(1.0, s / 0.07); burn = t - CUT - 0.03; shut = max(0.0, (burn - 0.22) / 0.18)
+            for q, w in arms:
+                n = int(1 + 6 * grow)
+                for a, b in zip(q[:n], q[1:n + 1]):
+                    away = math.hypot(*b) / 58
+                    if away > 1 - shut: continue
+                    e = burn - 0.10 * away; col = (18, 15, 22) if e < 0 else HOT if e < 0.05 else RED if e < 0.13 else CRIM if e < 0.22 else WINE
+                    f.line(ox + a[0], gy + a[1], ox + b[0], gy + b[1], w * (1.7 - away) * (1.3 if 0 <= e < 0.13 else 1), w * (1.3 - away), col)
+            if s < 0.07:   # the blow itself: a low white burst that throws spikes out along the floor
+                b = 1 - s / 0.08; f.disc(ox, gy - 2, 46 * b, (236, 228, 218), 0.24)
+                for a, l in ((-168, 70), (-150, 52), (-118, 44), (-92, 58), (-64, 46), (-32, 56), (-11, 72)): f.line(ox, gy - 3, ox + math.cos(math.radians(a)) * l * (0.6 + 6 * s), gy - 3 + math.sin(math.radians(a)) * l * (0.6 + 6 * s), 6.5 * b, 0.4, (236, 228, 218))
+            for born, vx, y, r, life in puff:
+                q = (s - born) / life
+                if 0 <= q < 1:
+                    z = (1 - math.exp(-3.2 * q)) / 0.96; x = ox + math.copysign(8, vx) + vx * life * 0.40 * z; yy = gy + 1 - y * z * (0.35 + 0.65 * q); size = r * (0.45 + 0.75 * z) * (1 - q) ** 0.55
+                    tone = min(3, int(q * 3.4)); f.disc(x, yy, size, ASH[min(3, tone + 1)], 0.72); f.disc(x - 0.2 * size, yy - 0.3 * size, size * 0.62, ASH[tone], 0.72)
+            for born, vx, up, r, life in tall:
+                q = (s - born) / life
+                if 0 <= q < 1: z = s - born; f.disc(ox + vx * z, min(gy, gy - up * z + 190 * z * z), r * (1 - q) ** 0.7, ASH[min(3, int(q * 4))])
+            for x, vx, up, r, life in rock:
+                if s < life: q = s / life; f.disc(ox + x + vx * s, min(gy + 2, gy - up * s + 520 * s * s), r * 0.8 * (1 - 0.4 * q), (150, 143, 150) if r < 2 else (108, 102, 114)); f.disc(ox + x + vx * s + 0.5 * r, min(gy + 2, gy - up * s + 520 * s * s) + 0.5 * r, r * 0.5 * (1 - 0.4 * q), (62, 58, 70))
+        out.append(f)
+    return out, (ox, gy)
+
+
+def enter_ashfall():
+    """The ash she stirred comes down again all round her, slow, a few flakes still red; her cut blows it away. The origin is her place."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "rig/tools"))
+    import valeria_anims as va
+    rng = np.random.default_rng(131); W, H, ox, gy = 206, 100, 100.0, 92.0; out = []; T0 = 0.60; CUT = va.ENTER_CUT
+    P = [(rng.uniform(-0.6, 1.1), rng.uniform(-76, 78), rng.uniform(18, 86), rng.uniform(16, 34), rng.uniform(0, 6.3), rng.uniform(0.9, 1.7), rng.random()) for _ in range(74)]
+    for i in range(int((CUT + 0.30 - T0) * 60)):
+        t = T0 + i / 60; f = Frame(W, H); blow = max(0.0, t - CUT - 0.05)
+        for born, x, y, v, ph, life, c in P:
+            s = t - T0 - born
+            if t - T0 < 0.12 and born < 0 and c > (t - T0) / 0.12: continue
+            if not 0 <= s < life or blow > 0.10 + 0.14 * c: continue
+            px, py = ox + x + 2.6 * math.sin(s * 3.1 + ph), gy - y + v * s
+            if blow: dx = px - ox - 10; px += math.copysign(420, dx) * blow * (1 - blow); py -= 70 * blow
+            if py > gy + 2: continue
+            col = ((255, 118, 88) if s < life * 0.4 else RED if s < life * 0.7 else CRIM) if c > 0.80 else (176, 170, 176) if c > 0.5 else (124, 118, 128)
+            if blow: f.line(px, py, px - math.copysign(5, px - ox), py + 0.8, 1.0, 0.3, col)
+            else: f.disc(px, py, 0.62 if c < 0.72 or c > 0.8 else 0.95, col)
+        out.append(f)
+    return out, (ox, gy)
+
+
+def enter_embers():
+    """What the rising cut throws up: embers and chips of stone in a fan before her, that hang, sway and go out. The origin is her place."""
+    rng = np.random.default_rng(101); W, H, ox, gy = 104, 104, 26.0, 98.0; out = []; P = []
+    for k in range(46):
+        a = math.radians(rng.uniform(18, 84)); v = rng.uniform(70, 250); P.append((rng.uniform(0, 0.05), ox + rng.uniform(4, 26), gy - rng.uniform(0, 8), math.cos(a) * v, math.sin(a) * v, rng.uniform(0.30, 0.72), rng.choice((0.62, 0.62, 0.95, 1.2)), k % 6 == 0))
+    for i in range(46):
+        t = i / 60; f = Frame(W, H)
+        for b, x, y, vx, vy, life, r, stone in P:
+            s = t - b
+            if not 0 <= s < life: continue
+            slow = lambda q: (1 - math.exp(-4.2 * q)) / 4.2; u = s / life
+            at = lambda q: (x + vx * slow(q) + (0 if stone else 2.2 * math.sin(q * 8 + x) * q), min(gy, y - vy * slow(q) + (260 if stone else 26) * q * q)); px, py = at(s)
+            if stone: f.disc(px, py, 1.2 * (1 - 0.4 * u), (150, 143, 150) if u < 0.5 else (112, 107, 118)); continue
+            col = WHITE if u < 0.08 else GOLD if u < 0.18 else HOT if u < 0.3 else RED if u < 0.6 else CRIM if u < 0.85 else WINE
+            if s < 0.10: f.line(px, py, *at(max(0, s - 0.03)), r * 1.8, 0.4, col)
+            else: f.disc(px, py, r * (1 - 0.5 * u), col)
+        out.append(f)
+    return out, (ox, gy)
+
+
 if __name__ == "__main__":
     o = Path(sys.argv[1])
-    for name, make in (("hit_sparks", hit_sparks), ("glide_dust", glide_dust), ("gold_cross", gold_cross), ("plant_sparks", plant_sparks), ("knee_dust", knee_dust), ("ember_fall", ember_fall)):
+    only = sys.argv[2:]
+    for name, make in (("hit_sparks", hit_sparks), ("glide_dust", glide_dust), ("gold_cross", gold_cross), ("plant_sparks", plant_sparks), ("knee_dust", knee_dust), ("ember_fall", ember_fall), ("enter_crash", enter_crash), ("enter_ashfall", enter_ashfall), ("enter_embers", enter_embers), ("enter_swords", enter_swords), ("enter_glare", enter_glare)):
+        if only and name not in only: continue
         f, p = make(); save(o, name, f, 60, p)

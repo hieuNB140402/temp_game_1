@@ -35,3 +35,8 @@ Demo `build/demo/kobold_dot2/`.
 
 Đứng thở giữ nguyên. Khớp rỗng "hip" (vạt áo co lại khi hắn ngồi) và "ground". `kobold_anims.py`: `K` (khoá dáng), `solve` (trượng chống sàn hoặc cầm tay), `bake`.
 Choáng: ngồi sụp trong vạt áo; gục: trượng đổ tắt lửa, lửa của chính hắn thiêu thành tro. `wip/attacks.py`: `atk_kfire_1`, `atk_kvolley_1/2/3` (mỗi phát một clip, "steady": bị đỡ vẫn vung tiếp). Hiệu ứng lửa: `fx/fire.py`. Demo `build/demo/enemy_review/kobold/`.
+
+## Màn ra sân (duyệt 2026-12-25, bản 2 "leo nặng hơn")
+
+"Leo lên từ miệng lò", 1,3 giây: clip `enter` trong `kobold_anims.py` (`CLIMB` đường kéo người lên, `_grip` giữ bàn tay trên mép lò, `OUT` / `SLAM` / `LIGHT` các mốc), hiệu ứng `fx/hatch.py <out dir>`
+(lấy mốc từ clip: vẽ lại khi đổi), rồi `pack.py`. `rig.json` `enter.pit`: phần dưới mép lò không được vẽ. Tiếng nắp lò: `tools/audio/make_hatch.py`. Demo `build/demo/entrance/beasts/3_kobold_v2*`.

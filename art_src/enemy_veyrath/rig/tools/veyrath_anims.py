@@ -102,6 +102,8 @@ def build(parts: dict, sizes: dict, grid: int) -> dict:
     import veyrath_attacks  # the reworked attacks take over from the old ones
     anims.update(veyrath_attacks.build(rig, warn))
     EXTRA.append(veyrath_attacks)
+    import veyrath_enter    # how he comes into a fight
+    anims.update(veyrath_enter.build(rig, warn))
     for w in warn:
         print("WARN", w)
     return anims

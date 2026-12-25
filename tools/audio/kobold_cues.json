@@ -27,6 +27,9 @@
     ],
     "atk_kvolley_1": [
      60
+    ],
+    "enter": [
+     930
     ]
    },
    "priority": 2,
@@ -96,6 +99,9 @@
    "clips": {
     "atk_kvolley_3": [
      130
+    ],
+    "enter": [
+     70
     ]
    },
    "priority": 1,
@@ -141,6 +147,9 @@
    "clips": {
     "stagger": [
      40
+    ],
+    "enter": [
+     300
     ]
    },
    "priority": 2,
@@ -204,6 +213,20 @@
    "length": "1.6 s",
    "feel": "lửa gầm chậm, lách tách, thì thầm",
    "volumeDb": -3,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "kob_hatch",
+   "clips": {
+    "enter": [
+     835
+    ]
+   },
+   "priority": 2,
+   "moment": "Ra sân: nắp lò sập lại sau lưng",
+   "length": "0.75 s",
+   "feel": "sắt nặng nện xuống đá (make_hatch.py)",
+   "volumeDb": -4,
    "pitchVariance": 0.05
   }
  ]

@@ -371,6 +371,64 @@ def defeated(rig: vp.Rig, g: int) -> dict:
     return _clip(rig, out, dur, False, fx, eyes=[(0.0, 0.5, "eye_hurt"), (0.5, dur, "eye_dead")])
 
 
+# he comes in (UnitEntrance): out of the furnace under the floor. The hatch (fx/hatch.py) lies PIT px right of his place
+PIT, OUT, SLAM, LIGHT = 66.0, 0.67, 0.84, 0.97     # he is over the edge, the lid is shut, the staff takes fire
+EDGE = -8.0           # where the pit's near edge cuts him, px from the ground line
+CLIMB = [(0.12, PIT, 262, "l"), (0.20, PIT, 200, "o"), (0.36, PIT, 116, "s"), (0.42, PIT, 136, "s"), (0.46, PIT, 136, "l"), (0.62, PIT - 5, 34, "s"), (OUT, PIT - 20, -4, "l"),
+         (0.73, 22, -16, "l"), (0.78, 0, 0, "i")]     # s, px right of his place, px under it: a heave, his weight drags him back a little, a second one that gets him over
+
+
+def _climb(t: float) -> tuple:
+    if t <= CLIMB[0][0]: return CLIMB[0][1:3]
+    for (t0, x0, y0, _), (t1, x1, y1, e) in zip(CLIMB, CLIMB[1:]):
+        if t <= t1:
+            u = _ease((t - t0) / (t1 - t0), e)
+            return x0 + (x1 - x0) * u, y0 + (y1 - y0) * u
+    return 0.0, 0.0
+
+
+def _grip(rig: vp.Rig, keys: list, on: float, off: float) -> list:
+    """His free hand holds the edge of the hatch from `on` to `off`: the arm turns so that the hand stays on it while the body is hauled up past it."""
+    out = []
+    for t, pose, e in keys:
+        w = min(1.0, max(0.0, (t - on) / 0.05)) * min(1.0, max(0.0, (off - t) / 0.06))
+        if w > 0:
+            edge = 640.0 + (EDGE - _climb(t)[1]) / 0.8271 + 6.0
+            own = pose.get("arm_front", (0.0, 0.0, 0.0))[2]
+            lo, hi = -165.0, 10.0                 # over his head .. hanging down
+            for _ in range(24):
+                mid = (lo + hi) / 2
+                q = dict(pose, arm_front=(0.0, 0.0, mid), hand_front=(0.0, 0.0, -20.0))
+                if rig.lowest(q, "hand_front") < edge: lo = mid
+                else: hi = mid
+            pose = dict(pose, arm_front=(0.0, 0.0, own + (lo - own) * w))
+            h = pose.get("hand_front", (0.0, 0.0, 0.0))[2]
+            pose["hand_front"] = (0.0, 0.0, h + (-20.0 - h) * w)
+        out.append((t, pose, e))
+    return out
+
+
+def enter(rig: vp.Rig, g: int) -> dict:
+    """The keeper of the furnace climbs out: a claw slaps down on the edge, he hauls himself up by it, sags, bends over it and drags his weight out, a hop
+    off the hatch that falls shut behind him; he thumps the staff, the flame wakes in it, and he looks up at whoever might burn."""
+    hang = {"torso": 4, "head": 14, "head_crest": -10, "arm_back": -26, "arm_front": -120, "tail": 10}
+    pull = {"torso": -9, "head": -6, "head_crest": 8, "arm_back": -4, "arm_front": -60, "tail": -8, "tabard": 6}
+    sag = {"torso": 3, "head": 6, "head_crest": -8, "arm_back": -14, "arm_front": -70, "tail": 8, "tabard": -4}
+    drag = {"torso": -20, "head": -4, "head_crest": 10, "arm_back": 14, "arm_front": -20, "tail": -12, "tabard": 10}
+    hop = {"torso": -8, "head": 8, "head_crest": -10, "arm_back": 10, "arm_front": -10, "hand_front": -10, "tail": 18, "tabard": -12}
+    crouch = {"torso": -13, "head": -10, "head_crest": 12, "arm_back": 10, "arm_front": 34, "hand_front": 10, "tail": -12, "tabard": 6}
+    look = {"torso": 4, "head": 9, "head_crest": -6, "arm_back": 6, "arm_front": -6, "tail": 6}
+    keys = bake(rig, [K(0.0, (0, 0, -3, 1.0), hang, (17, 0)), K(0.2, (0, 0, -3, 1.0), hang, (17, 0)), K(0.34, (0, 0, -9, 0.92), pull, (12, 0)), K(0.43, (0, 0, 0, 1.0), sag, (14, 0)),
+                      K(0.47, (0, 0, 0, 1.0), dict(sag, head=2), (14, 0)), K(0.60, (0, 0, -13, 0.84), drag, (0, 0), ((-10, -16), (0, -4))), K(OUT + 0.02, (0, 6, -4, 1.0), hop, (-6, 0), ((-12, -16), (4, -12)), "o"),
+                      K(0.79, (0, 0, -3, 0.72), crouch, (5, 0.5), e="i"), K(0.90, (0, 0, 1, 1.0), look, (5, 0)), K(LIGHT, (0, 0, 0, 0.92), {"torso": -4, "head": -3}, (0, 1), e="i"),
+                      K(1.10, (0, 0, 0, 1.0), look, (1, 0.6)), K(1.3)], 1 / 60)
+    keys = _grip(rig, keys, 0.17, OUT)
+    dur = 1.3
+    off, on = [0.0, 0.0, "l"], [dur, 1.0, "l"]
+    return _clip(rig, keys, dur, False, {"dust": _pulse(0.78, dur), "charge": [off, [LIGHT - 0.01, 0.0, "l"], [LIGHT, 1.0, "l"], [1.19, 1.0, "l"], [1.2, 0.0, "l"], [dur, 0.0, "l"]],
+                                         "flame": [off, [1.19, 0.0, "l"], [1.2, 1.0, "l"], on]}, "idle", [(0.50, 0.62, "eye_hurt")])
+
+
 EXTRA: list = []
 V = "res://assets/sprites/vfx/enemy_kobold_mage/"
 META = {"fx_points": {"stones": ["ground", [6.0, 4.0]]},      # "ground": a joint that never moves
@@ -379,7 +437,9 @@ META = {"fx_points": {"stones": ["ground", [6.0, 4.0]]},      # "ground": a join
                   {"param": "stars", "sheet": V + "stun_star", "at": "head_top", "loop": True, "level": True},
                   {"param": "dust", "sheet": V + "dust_puff", "at": "stones", "loop": False},
                   {"param": "staff_smoke", "sheet": V + "staff_smoke", "at": "staff_tip", "loop": False},
-                  {"param": "burn", "sheet": V + "burn_down", "at": "stones", "loop": False}]}
+                  {"param": "burn", "sheet": V + "burn_down", "at": "stones", "loop": False}],
+        "enter": {"hidden": 0.12, "pit": EDGE, "still": [V + "hatch_waits", PIT, 0], "shakes": [[0.21, 2.0, 0.06], [SLAM, 8.0, 0.18]],
+                  "path": [[round(0.12 + i / 60, 3), *(round(v, 1) for v in _climb(0.12 + i / 60))] for i in range(41)]}}
 
 
 def _extra(rig: vp.Rig, warn: list, anims: dict) -> None:
@@ -402,7 +462,7 @@ def build(parts: dict, sizes: dict, grid: int) -> dict:
     rig, warn = vp.Rig(parts), []
     RIG.append(rig)
     anims = {"idle": idle(rig, grid), "hurt": hurt(rig, grid), "stagger": stagger(rig, grid), "stunned": stunned(rig, grid),
-             "hurt_stunned": hurt_stunned(rig, grid), "recover": recover(rig, grid), "defeated": defeated(rig, grid)}
+             "hurt_stunned": hurt_stunned(rig, grid), "recover": recover(rig, grid), "defeated": defeated(rig, grid), "enter": enter(rig, grid)}
     EXTRA.append(sys.modules[__name__])
     _extra(rig, warn, anims)
     for w in warn:

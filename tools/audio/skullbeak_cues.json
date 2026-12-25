@@ -13,6 +13,9 @@
     ],
     "defeated": [
      1540
+    ],
+    "enter": [
+     960
     ]
    },
    "priority": 2,
@@ -33,6 +36,9 @@
     ],
     "atk_dive_1": [
      100
+    ],
+    "enter": [
+     740
     ]
    },
    "priority": 2,
@@ -92,6 +98,9 @@
    "clips": {
     "atk_dive_1": [
      370
+    ],
+    "enter": [
+     350
     ]
    },
    "priority": 1,
@@ -120,6 +129,9 @@
     ],
     "defeated": [
      430
+    ],
+    "enter": [
+     0
     ]
    },
    "priority": 2,

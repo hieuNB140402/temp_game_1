@@ -49,6 +49,7 @@ def main() -> None:
            "weapon": {"joint": "sword", "tip": pt["sword_tip"][1]}, "reach": 240, "anims": anims, "eyes": [], "fx_points": pt, "eye_colors": ["ff5a2a", "ffd0a0", "a01414"],
            "ash_colors": {"ember": "ff5a2a", "fade": "4a1016", "ash": "1a1418"}, "dissolve_h": 480, "smears": [], "bursts": {}, "loops": list(LOOPS)}
     for m in knight_anims.META:
+        if "enter" in m: rig["enter"] = m["enter"]   # how he comes in (UnitEntrance)
         rig["loops"] += m.get("loops", []); rig["fx_points"].update(m.get("fx_points", {}))
         for k in ("rims", "swaps"): rig.update({k: rig.get(k, []) + m[k]} if k in m else {})
     rig["anims"]["rest"] = {"duration": 1.0, "loop": True, "tracks": [], "fx": {k: [[0.0, 1.0, "l"], [1.0, 1.0, "l"]] for k in ("corona", "blaze")}}

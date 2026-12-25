@@ -92,6 +92,7 @@ static func gate_home(actor: UnitActor, tw: Tween, hold: float, up_after: float,
 	var st: Dictionary = StepFx.cfg("shadowStep").merged(other, true)
 	var secs: float = float(st.get("secs", 0.06))
 	var early: float = minf(hold, float(st.get("leadOut", 0.13)))
+	var wait: float = maxf(0.0, float(st.get("wake", 0.0)) - secs)
 	tw.tween_interval(hold - early)
 	tw.tween_callback(func() -> void: StepFx.shadow(actor, actor.global_position, st, true))
 	tw.tween_interval(early)
@@ -105,6 +106,9 @@ static func gate_home(actor: UnitActor, tw: Tween, hold: float, up_after: float,
 	tw.tween_callback(func() -> void:
 		actor.position.x = actor._home_pos.x
 		actor.z_index = 0
-		actor.set_pose(home_pose))
+		if wait == 0.0: actor.set_pose(home_pose))
+	if wait > 0.0:   # "wake" (s from the sinking): a slow gate, he comes up still low and his clip at home starts only when he is out of the pit
+		tw.tween_interval(wait)
+		tw.tween_callback(func() -> void: actor.set_pose(home_pose))
 	tw.tween_interval(actor.rig_view().rig.duration(home_pose))
 	tw.tween_callback(actor.set_pose.bind("idle"))

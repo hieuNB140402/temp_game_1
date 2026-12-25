@@ -1,5 +1,6 @@
 """The Lantern Warlock's clips (warlock_pose.py has the spec's words)."""
 import warlock_attacks
+import warlock_enter
 import warlock_pose as wp
 
 
@@ -91,4 +92,4 @@ def defeated(r) -> dict:
 
 
 def build(r) -> dict:
-    return dict({"idle": idle(r), "hurt": hurt(r), "stagger": stagger(r), "stunned": stunned(r), "hurt_stunned": hurt_stunned(r), "recover": recover(r), "defeated": defeated(r)}, **warlock_attacks.build(r))
+    return dict({"idle": idle(r), "enter": warlock_enter.enter(r), "hurt": hurt(r), "stagger": stagger(r), "stunned": stunned(r), "hurt_stunned": hurt_stunned(r), "recover": recover(r), "defeated": defeated(r)}, **warlock_attacks.build(r))

@@ -73,6 +73,7 @@ def main() -> None:
     for mod in [syzareth_anims.syzareth_states] + syzareth_anims.EXTRA:
         meta = getattr(mod, "META", {})
         rig["smears"] += meta.get("smears", []); rig["bursts"].update(meta.get("bursts", {})); rig["fx_points"].update(meta.get("fx_points", {}))
+        if "enter" in meta: rig["enter"] = meta["enter"]      # UnitEntrance
         for key in ("rims", "loops"):
             if meta.get(key): rig.setdefault(key, []).extend(meta[key])
     rig["anims"]["rest"] = {"duration": 1.0, "loop": True, "tracks": []}

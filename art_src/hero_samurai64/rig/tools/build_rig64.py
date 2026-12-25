@@ -318,7 +318,7 @@ def noto(a, click, aim=0.13, find=0.035, slide=0.17, scab=None):
 # clip: (the click, options). The click is where the hs_sheathe cue goes (data/audio.json: 30 ms before it).
 NOTO = {"basic_twin": (1.08, {}), "skill_chain3": (1.26, {}), "skill_wave2": (1.18, {}), "skill_riposte": (1.24, {}), "skill_pyre": (1.76, {}), "skill_absorb": (1.34, {}), "skill_body": (1.35, {}),
         "skill_guard": (1.40, {}), "skill_mark": (0.80, {"aim": 0.10, "slide": 0.14}), "skill_step": (1.21, {}), "skill_step_home": (0.57, {}), "skill_sever_home": (0.57, {}), "counter": (0.75, {"aim": 0.10, "slide": 0.14}), "counter_air": (1.05, {"aim": 0.10, "slide": 0.14}),
-        "skill_realm": (2.10, {}), "skill_execute": (2.66, {})}
+        "skill_realm": (2.10, {}), "skill_execute": (2.66, {}), "enter": (1.96, {})}
 
 REST = {}
 READY = {"pelvis": (0.5, 1.5, 0), "torso": (0, 0, 4), "head": (0, 0, -3), "ponytail": (0, 0, -4), "tasset_c": (0, 0, 3), "slide": 1.5}
@@ -742,6 +742,7 @@ def main():
         probe = [t0 + (t1 - t0) * k / 39 for k in range(40)]
         qi["cuts"].append({"clip": name, "t0": t0, "t1": t1, "sweep": sw, "tip": [[round(float(c), 2) for c in blade_at(sample(vals[name], t), 1.0)] for t in probe]})
     (OUT / "qi.json").write_text(json.dumps(qi))
+    rig["enter"] = rig["anims"]["enter"].pop("way")      # how he comes into a fight (UnitEntrance)
     marches = {n: a.pop("march") for n, a in rig["anims"].items() if "march" in a}      # the body's road of the "march" clips (data/skills.json)
     (OUT / "march.json").write_text(json.dumps(marches))
     (OUT / "rig.json").write_text(json.dumps(rig, indent=1))

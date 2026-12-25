@@ -37,7 +37,7 @@ def main() -> None:
     while left: q = next(p for p in left if not p["parent"] or p["parent"] in {d["name"] for d in done}); done.append(q); left.remove(q)
     rig = {"size": SIZE, "scale": 1, "display": 0.70, "filter": "linear", "offset": [-480, -760], "ground": [480, 760], "grid": G, "parts": done, "hidden": [], "swaps": {"d_str_0": ["d_str_%d" % i for i in range(cp.PULLS)]}, "weapon": {"joint": "s_bow", "tip": pt["bow_tip"][1]}, "reach": 0,
            "anims": archer_anims.build(ap.Rig({p["name"]: p for p in done})), "eyes": [], "fx_points": pt, "eye_colors": ["ff8a2a", "ffe0a0", "b03010"], "ash_colors": {"ember": "ff6a20", "fade": "5a1a10", "ash": "1a1416"}, "dissolve_h": 470, "death_shown": True, "smears": [], "bursts": {}, "loops": list(LOOPS)}
-    for m in archer_anims.META: rig["loops"] += m.get("loops", []); rig["fx_points"].update(m.get("fx_points", {}))
+    for m in archer_anims.META: rig["loops"] += m.get("loops", []); rig["fx_points"].update(m.get("fx_points", {})); rig.update({k: m[k] for k in ("enter",) if k in m})
     rig["anims"]["rest"] = {"duration": 1.0, "loop": True, "tracks": [{"part": "d_pelvis", "keys": [[0.0, 0, 0, 0, 0.0, 0.0, "l"], [1.0, 0, 0, 0, 0.0, 0.0, "l"]]}], "fx": {k: [[0.0, 1.0, "l"], [1.0, 1.0, "l"]] for k in ("ring_s", "bow_s")}}
     (out / "rig.json").write_text(json.dumps(rig, ensure_ascii=False)); root = next((p for p in Path(__file__).resolve().parents if (p / "tools/rig/slim_rig.py").exists()), None)
     if root: sys.path.insert(0, str(root / "tools" / "rig")); import slim_rig; slim_rig.slim_file(out / "rig.json")

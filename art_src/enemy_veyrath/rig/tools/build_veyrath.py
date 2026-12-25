@@ -101,6 +101,8 @@ def main() -> None:
         rig["fx_points"].update(meta.get("fx_points", {}))
         rig.setdefault("loops", []).extend(meta.get("loops", []))
         if meta.get("rims"): rig.setdefault("rims", []).extend(meta["rims"])   # EnemyRigRim (skill 2's tail; its clips carry them too)
+    import veyrath_enter
+    rig["enter"] = veyrath_enter.RIG   # UnitEntrance
     veyrath_hand.hide(rig["anims"]); veyrath_tail.hide(rig["anims"])
     (OUT / "rig.json").write_text(json.dumps(rig, indent=1, ensure_ascii=False))
     big = Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0))

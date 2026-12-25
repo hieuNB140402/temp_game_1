@@ -12,6 +12,7 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).parent))
 import cut_parts  # noqa: E402
 import warlock_anims  # noqa: E402
+import warlock_enter  # noqa: E402
 import warlock_pose as wp  # noqa: E402
 
 G = 6
@@ -53,12 +54,15 @@ def main() -> None:
     done, left = [], list(parts)   # parents first (CutoutRig joins them in four passes only); z stays the drawing order
     while left: nxt = next(p for p in left if not p["parent"] or p["parent"] in {q["name"] for q in done}); done.append(nxt); left.remove(nxt)
     parts = done
+    solver = wp.Rig(order)
     rig = {"size": SIZE, "scale": 1, "display": 0.8271, "filter": "linear", "offset": [-ANCHOR[0], -ANCHOR[1]], "ground": list(ANCHOR), "grid": G, "parts": parts,
-           "weapon": {"joint": "lantern", "tip": pt["lamp"][1]}, "reach": 0, "anims": warlock_anims.build(wp.Rig(order)), "eyes": [eye(32.5), eye(36.5)], "fx_points": pt,
+           "weapon": {"joint": "lantern", "tip": pt["lamp"][1]}, "reach": 0, "anims": warlock_anims.build(solver), "eyes": [eye(32.5), eye(36.5)], "fx_points": pt,
            "eye_colors": ["e01828", "ff9088", "8a0c18"], "ash_colors": {"ember": "2a9cf0", "fade": "12345a", "ash": "10101a"}, "dissolve_h": 370, "smears": [], "bursts": {}, "loops": LOOPS}
+    rig["enter"] = {"path": warlock_enter.path(), "walks": True, "dim": [0.42, 0.01, 0.78, 0.42]}
     rig["anims"]["rest"] = {"duration": 1.0, "loop": True, "tracks": [], "fx": {"fire": wp.on(1.0)}}
     (out / "rig.json").write_text(json.dumps(rig, ensure_ascii=False)); root = next((p for p in Path(__file__).resolve().parents if (p / "tools/rig/slim_rig.py").exists()), None)
     if root: sys.path.insert(0, str(root / "tools" / "rig")); import slim_rig; slim_rig.slim_file(out / "rig.json")
+    (out / "_enter.json").write_text(json.dumps(solver.lamp_way))   # where the flame is on his way in, for ../../fx/procession.py
     im = Image.fromarray(cut_parts.stack(pics)); im.crop((22, 2, 50, 30)).resize((168, 168), 0).save(out / "portrait.png")
     print("parts", len(parts), "anims", len(rig["anims"]), "rig.json", (out / "rig.json").stat().st_size // 1024, "KB")
 

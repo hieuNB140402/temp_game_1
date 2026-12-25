@@ -10,7 +10,16 @@ Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đ�
   - Splash khoảng 6 giây vì phải đọc toàn bộ code; chưa đo bản release.
 - [ ] Trên Pixel 3: bảy chiêu bằng tro của Aldric, nhất là tuyệt kỹ (tro rơi, thành trì, khổng lồ), xem hình, FPS và nghe tiếng vỡ tro (Task 20.139).
 - [ ] Trên Pixel 3: màn ra sân của Althea (nguyệt thực, trăng vỡ), xem hình, FPS lúc mở trận và nghe tiếng (Task 20.140).
+- [ ] Trên Pixel 3: màn ra sân của Hellfire Samurai (hố địa ngục, cú tiếp đất), xem hình, FPS lúc mở trận và nghe tiếng (Task 20.142).
+- [ ] Trên Pixel 3: Địa Ngục Xung Kích (nhịp khựng của vết chém, hố địa ngục và tay quỷ), xem hình và nghe tiếng chìm xuống hố, tiếng tra kiếm (Task 20.144).
+- [ ] Trên điện thoại: nghe lại tiếng mới của 11 chiêu và tám tiếng phụ của Hellfire Samurai (Task 20.147).
 - [ ] Trên Pixel 3: màn ra sân của Aldric (hàng quân bằng tro), xem hình, FPS lúc mở trận và nghe tiếng (Task 20.141).
+- [ ] Trên Pixel 3: màn ra sân của Valeria (rơi xuống Vực Tro Tàn, kiếm vỡ), xem hình, FPS lúc mở trận và nghe tiếng (Task 20.143).
+- [ ] Trên Pixel 3: màn ra sân của Lantern Warlock (đoàn người chết), Kẻ Gọi Triều Đen (cưỡi sóng), Kẻ Bắn Mặt Trời (lốc tro), xem hình, FPS lúc mở trận và nghe tiếng (Task 20.145).
+- [ ] Trên Pixel 3: màn ra sân của Gargoyle (tượng vỡ), Gargoyle cầm thương (cổng sập), Kobold Mage (miệng lò), Quạ Mỏ Sọ (lao xuống), xem hình, FPS lúc mở trận và nghe tiếng (Task 20.146).
+- [ ] Trên Pixel 3: màn ra sân của Kỵ Sĩ Nhật Thực (nhảy vào, cắm kiếm), Huyết Giáp (mảnh giáp ráp quanh máu), Malvok (xé cánh cửa), Vaelor (trồi ra từ khe lửa), xem hình, FPS lúc mở trận và nghe tiếng (Task 20.148).
+- [ ] Trên Pixel 3: màn ra sân của Veyrath (săn linh hồn, gầm), Azkarn (đèn tắt), Syzareth (qua nhật thực hai lần, hét), xem hình, FPS lúc mở trận (các sheet phủ cả sân của Syzareth) và nghe tiếng gầm, tiếng hét (Task 20.149).
+- [ ] `test_misses` với Kỵ Sĩ Nhật Thực thỉnh thoảng báo "atk_eclipsed_fall: blow 2 without its clip" (khoảng 3 trên 10 lần, có từ trước Task 20.148): tìm nguyên nhân.
 - [ ] Màn ra sân của Althea: chạm bỏ qua sớm thì nhịp rung ở 1,417 s vẫn rung; chuyển lớp `shake` sang `"shakes"` trong `rig.json` `enter` như Aldric (Task 20.141).
 - [ ] Trên Pixel 3: đôi cánh phóng to của Veyrath trong Đêm Tàn Cánh Rách, xem hình và FPS (thêm một khung vẽ nhỏ 248 x 210; Task 20.138).
 - [ ] Trên Pixel 3: trăng máu của Lò Luyện Nguyệt Thực và đoạn cuối tuyệt kỹ của Althea, xem hình và FPS (Task 20.136).

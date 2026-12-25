@@ -110,7 +110,7 @@ func test_data() -> void:
 	chk("the armour that shuts and the last chop can only be dodged", parry == [true, true, false, true, true, false])
 	chk("every clip has a hit time, every hit can be dodged", clips_ok)
 	chk("every effect sheet and rig point exists", sheets_ok and points_ok)
-	var raw: String = JSON.stringify(rig) + JSON.stringify(e)
+	var raw: String = JSON.stringify(rig) + JSON.stringify(e) + FileAccess.get_file_as_string("res://data/karma_fx.json")   # there: how it comes in
 	var idle_sheets: Array = Array(DirAccess.get_directories_at("res://assets/sprites/vfx/" + ID)).filter(func(n: String) -> bool: return not raw.contains(n))
 	chk("no sheet in its folder is unused (FxWarm opens them all) %s" % str(idle_sheets), idle_sheets.is_empty())
 	chk("the states are there", ["idle", "hurt", "stagger", "stunned", "hurt_stunned", "recover", "defeated"].all(func(n: String) -> bool: return anims.has(n)))

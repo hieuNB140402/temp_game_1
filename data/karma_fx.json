@@ -2,6 +2,33 @@
  "_readme": "Pixelfx layers per skill, see scenes/battle/FxLayers.gd. Effects come from tools/fx/render_karma_fx.py (pixelfx by Patch, MIT). Only skills listed here play pixelfx; the others keep their procedural effects.",
  "tones": {"hero_valeria_veyr:dark": {"fffaf4": "f0dcff", "ffaa96": "c08ae0", "e22834": "7c34b4", "a01424": "4e1c80", "540c1c": "260c46", "1e0a16": "12061e", "ffd678": "e0485c", "be6e2c": "8c1830", "964a1a": "5c1024", "ffe28c": "ff9a90", "ffe296": "ff9a90", "fff0be": "ffd0c8", "fffae0": "ffe4e0", "4a281a": "2c0a1e", "ced4e2": "c4a4e4", "969cb4": "7e5aa8", "dedeec": "d2b6ee", "9692aa": "7e5aa8", "ff4a3e": "9a48d0", "ff604a": "9a48d0", "ffdcaa": "e4c4ff", "3a0e22": "1c0a34", "flash": [0.72, 0.5, 1.0]}},
  "layers": {
+  "state_enemy_vaelor_enter": [
+   {"fx": "res://assets/sprites/vfx/enemy_vaelor/enter_rift_back", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 0.0, "px": 4.963, "behind": "enemy"},
+   {"fx": "res://assets/sprites/vfx/enemy_vaelor/enter_rift_front", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 0.0, "px": 4.963, "z": 36},
+   {"fx": "res://assets/sprites/vfx/enemy_vaelor/iron_step", "anchor": "enemy_ground", "dx": -62, "dy": 2, "t": 0.57, "px": 3.31, "z": 2},
+   {"fx": "res://assets/sprites/vfx/enemy_vaelor/iron_step", "anchor": "enemy_ground", "dx": 86, "dy": 2, "t": 0.64, "px": 3.31, "z": 2},
+   {"fx": "res://assets/sprites/vfx/enemy_vaelor/enter_arc", "anchor": "enemy_ground", "dx": 8.3, "dy": 1.7, "t": 0.833, "px": 3.31, "z": 36},
+   {"fx": "res://assets/sprites/vfx/enemy_vaelor/iron_step", "anchor": "enemy_ground", "dx": -84, "dy": 2, "t": 0.945, "px": 3.31, "z": 2}
+  ],
+  "state_enemy_malvok_enter": [
+   {"fx": "res://assets/sprites/vfx/enemy_malvok/enter_arc", "anchor": "enemy_ground", "dx": 8, "dy": 2, "t": 0.525, "px": 3.31, "z": 35},
+   {"fx": "res://assets/sprites/vfx/enemy_malvok/enter_door", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 0.0, "px": 4.963, "z": 36},
+   {"fx": "res://assets/sprites/vfx/enemy_malvok/cleave_burst", "anchor": "enemy_ground", "dx": -206, "dy": 6, "t": 0.64, "px": 3.31, "z": 36},
+   {"fx": "res://assets/sprites/vfx/enemy_malvok/heavy_step", "anchor": "enemy_ground", "dx": -59, "dy": 2, "t": 0.945, "px": 3.31, "z": 2},
+   {"fx": "res://assets/sprites/vfx/enemy_malvok/heavy_step", "anchor": "enemy_ground", "dx": 61, "dy": 0, "t": 1.055, "px": 3.31, "z": 2}
+  ],
+  "state_enemy_bloodmail_enter": [
+   {"fx": "res://assets/sprites/vfx/enemy_bloodmail/enter_blood", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 0.0, "px": 4.963, "behind": "enemy"}
+  ],
+  "state_enemy_eclipsed_knight_enter": [
+   {"fx": "res://assets/sprites/vfx/enemy_eclipsed_knight/enter_cut", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 0.245, "px": 4.963, "z": 36},
+   {"fx": "res://assets/sprites/vfx/enemy_eclipsed_knight/step_dust", "anchor": "enemy_ground", "dx": -162, "dy": 2, "t": 0.4, "px": 4.963, "z": 2},
+   {"fx": "res://assets/sprites/vfx/enemy_eclipsed_knight/step_dust", "anchor": "enemy_ground", "dx": -5, "dy": 4, "t": 0.4, "px": 4.963, "z": 2},
+   {"fx": "res://assets/sprites/vfx/enemy_eclipsed_knight/slam_stones", "anchor": "enemy_ground", "dx": -273, "dy": 8, "t": 0.445, "px": 4.963, "z": 36},
+   {"fx": "res://assets/sprites/vfx/enemy_eclipsed_knight/enter_flare", "anchor": "enemy_ground", "dx": -142, "dy": -267, "t": 0.575, "px": 4.963, "behind": "enemy"},
+   {"fx": "res://assets/sprites/vfx/enemy_eclipsed_knight/step_dust", "anchor": "enemy_ground", "dx": 75, "dy": 6, "t": 0.93, "px": 4.963, "z": 2},
+   {"fx": "res://assets/sprites/vfx/enemy_eclipsed_knight/step_dust", "anchor": "enemy_ground", "dx": -51, "dy": 6, "t": 1.03, "px": 4.963, "z": 2}
+  ],
   "vfx_crimson_chain": [
       {"fx": "res://assets/sprites/vfx/hero_samurai/run_dust", "anchor": "hero_ground", "dx": 151, "dy": 4, "t": 0.13, "px": 4.963, "z": 2},
       {"fx": "res://assets/sprites/vfx/hero_samurai/run_dust", "anchor": "hero_ground", "dx": 260, "dy": 4, "t": 0.21, "px": 4.963, "z": 2},
@@ -376,6 +403,12 @@
    {"t": 0.26, "shake": [15, 0.2]},
    {"t": 0.26, "hitStop": [0.035, 0.05]}
   ],
+  "state_hero_hellfire_samurai_enter": [
+   {"fx": "res://assets/sprites/vfx/hero_samurai/enter_ink_pit_b", "anchor": "hero_ground", "dx": -96, "dy": -10, "t": 0.0, "px": 4.963, "behind": "hero"},
+   {"fx": "res://assets/sprites/vfx/hero_samurai/enter_ink_pit_f", "anchor": "hero_ground", "dx": -96, "dy": -10, "t": 0.0, "px": 4.963, "z": 36},
+   {"fx": "res://assets/sprites/vfx/hero_samurai/enter_ink_land", "anchor": "hero_ground", "dx": 0, "dy": 4, "t": 1.03, "px": 4.963, "z": 36},
+   {"fx": "res://assets/sprites/vfx/hero_samurai/enter_ink_home", "anchor": "hero_ground", "dx": 0, "dy": 0, "t": 1.38, "px": 4.963, "z": 36}
+  ],
   "state_hero_althea_cineris_enter": [
    {"t": 0.0, "dim": [0.45, 0.25, 1.05, 0.3]},
    {"fx": "res://assets/sprites/vfx/hero_althea/luna_dusk", "anchor": "hero_ground", "dx": 10, "dy": -258, "t": 0.0, "px": 4.963, "behind": "hero"},
@@ -384,6 +417,17 @@
    {"fx": "res://assets/sprites/vfx/hero_althea/luna_tread", "anchor": "hero_ground", "dx": 10, "dy": 0, "t": 1.417, "px": 4.963, "behind": "hero"},
    {"fx": "res://assets/sprites/vfx/hero_althea/luna_brand", "anchor": "hero_ground", "dx": 84, "dy": -226, "t": 1.45, "px": 4.963, "z": 37},
    {"t": 1.417, "shake": [16, 0.22]}
+  ],
+  "state_enemy_eclipse_cantor_enter": [
+   {"fx": "res://assets/sprites/vfx/enemy_eclipse_cantor/enter_wall", "anchor": "enemy_ground", "t": 0.0, "px": 4.963, "behind": "enemy"},
+   {"fx": "res://assets/sprites/vfx/enemy_eclipse_cantor/enter_wave", "anchor": "enemy_ground", "t": 0.0, "px": 4.963, "z": 35}
+  ],
+  "state_enemy_sunpiercer_enter": [
+   {"fx": "res://assets/sprites/vfx/enemy_sunpiercer/enter_ash", "anchor": "enemy_ground", "t": 0.0, "px": 2.8, "z": 35}
+  ],
+  "state_enemy_lantern_warlock_enter": [
+   {"fx": "res://assets/sprites/vfx/enemy_lantern_warlock/enter_dead", "anchor": "enemy_ground", "t": 0.0, "px": 4.963, "behind": "enemy"},
+   {"fx": "res://assets/sprites/vfx/enemy_lantern_warlock/enter_mist", "anchor": "enemy_ground", "t": 0.0, "px": 4.963, "z": 35}
   ],
   "state_hero_althea_cineris_hurt": [{"fx": "res://assets/sprites/vfx/hero_althea/hurt_burst", "anchor": "point:chest_center", "t": 0.01, "px": 4.963, "z": 35, "additive": true}],
   "state_hero_althea_cineris_parry_dodge": [{"fx": "res://assets/sprites/vfx/hero_althea/glide_wisp", "anchor": "hero_ground", "t": 0.0, "px": 4.963, "z": 35}],
@@ -940,6 +984,29 @@
    {"hitStop": [0.14, 0.05], "t": 3.675}
   ],
   "vfx_valeria_awaken": [{"fx": "res://assets/sprites/vfx/hero_valeria/plant_sparks", "anchor": "hero_ground", "px": 4.963, "dx": 242, "dy": 4, "t": 0.33, "z": 36}, {"shake": [8, 0.14], "t": 0.34}, {"dim": [0.42, 0.3, 0.62, 0.45], "t": 0.36}, {"fx": "res://assets/sprites/vfx/hero_valeria/abyss_rise_back", "anchor": "hero_ground", "px": 4.963, "t": 0.34, "behind": "hero"}, {"fx": "res://assets/sprites/vfx/hero_valeria/abyss_rise", "anchor": "hero_ground", "px": 4.963, "t": 0.34, "z": 36}, {"shake": [6, 0.4], "t": 0.66}, {"fx": "res://assets/sprites/vfx/hero_valeria/abyss_burst_back", "anchor": "hero_ground", "px": 4.963, "t": 1.12, "behind": "hero"}, {"fx": "res://assets/sprites/vfx/hero_valeria/abyss_burst", "anchor": "hero_ground", "px": 4.963, "t": 1.12, "z": 36}, {"shake": [26, 0.45], "t": 1.13}, {"hitStop": [0.07, 0.05], "t": 1.16}, {"fx": "res://assets/sprites/vfx/hero_valeria/awake_lash", "anchor": "hero_ground", "px": 4.963, "dx": 0, "dy": 0, "t": 1.6, "z": 36, "tone": "hero_valeria_veyr:dark"}, {"shake": [12, 0.2], "t": 1.65}],
+  "state_enemy_gargoyle_enter": [
+   {"fx": "res://assets/sprites/vfx/enemy_gargoyle/waking", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 0.0, "px": 4.963, "between": true}
+  ],
+  "state_enemy_spearman_enter": [
+   {"fx": "res://assets/sprites/vfx/enemy_spearman/gate", "anchor": "enemy_ground", "dx": 82.7, "dy": 0, "t": 0.0, "px": 4.963, "behind": "enemy"},
+   {"fx": "res://assets/sprites/vfx/enemy_spearman/gate_dark", "anchor": "enemy_ground", "dx": 82.7, "dy": 0, "t": 0.0, "px": 4.963, "between": true}
+  ],
+  "state_enemy_kobold_mage_enter": [
+   {"fx": "res://assets/sprites/vfx/enemy_kobold_mage/hatch", "anchor": "enemy_ground", "dx": 66, "dy": 0, "t": 0.0, "px": 4.963, "behind": "enemy"},
+   {"fx": "res://assets/sprites/vfx/enemy_kobold_mage/hatch_lip", "anchor": "enemy_ground", "dx": 66, "dy": 0, "t": 0.0, "px": 4.963, "between": true}
+  ],
+  "state_enemy_skullbeak_enter": [
+   {"fx": "res://assets/sprites/vfx/enemy_skullbeak/lift_gust", "anchor": "enemy_ground", "dx": 20, "dy": 4, "t": 0.42, "px": 3.309, "behind": "enemy"},
+   {"fx": "res://assets/sprites/vfx/enemy_skullbeak/enter_plumes", "anchor": "enemy_ground", "dx": 10, "dy": 4, "t": 0.38, "px": 3.309, "z": 35}
+  ],
+  "state_hero_valeria_veyr_enter": [
+   {"fx": "res://assets/sprites/vfx/hero_valeria/enter_crash", "anchor": "hero_ground", "dx": 0, "dy": 0, "t": 0.0, "px": 4.963, "behind": "hero"},
+   {"fx": "res://assets/sprites/vfx/hero_valeria/enter_swords", "anchor": "hero_ground", "dx": 0, "dy": 0, "t": 0.55, "px": 4.963, "behind": "hero"},
+   {"fx": "res://assets/sprites/vfx/hero_valeria/enter_ashfall", "anchor": "hero_ground", "dx": 0, "dy": 0, "t": 0.6, "px": 4.963, "z": 36},
+   {"fx": "res://assets/sprites/vfx/hero_valeria/enter_glare", "anchor": "hero_ground", "dx": 0, "dy": 0, "t": 1.62, "px": 4.963, "z": 36},
+   {"fx": "res://assets/sprites/vfx/hero_valeria/rip_arc", "anchor": "hero_ground", "dx": 20, "dy": -212, "t": 1.935, "px": 4.963, "z": 35},
+   {"fx": "res://assets/sprites/vfx/hero_valeria/enter_embers", "anchor": "hero_ground", "dx": 0, "dy": 0, "t": 1.96, "px": 4.963, "z": 36}
+  ],
   "state_hero_valeria_veyr_hurt": [
    {"fx": "res://assets/sprites/vfx/hero_valeria/hit_sparks", "anchor": "hero_ground", "dx": 12, "dy": -156, "t": 0.0, "px": 4.963, "z": 36}
   ],
@@ -963,6 +1030,35 @@
   "counter_hero_valeria_veyr": [
    {"fx": "res://assets/sprites/vfx/hero_valeria/dash_dust", "anchor": "enemy_ground", "dx": -184, "dy": 4, "t": 0.18, "px": 4.963, "z": 2},
    {"fx": "res://assets/sprites/vfx/hero_valeria/counter_cut", "anchor": "enemy_ground", "dx": -138, "dy": -136, "t": 0.207, "px": 4.963, "z": 35}
+  ],
+  "state_enemy_veyrath_enter": [
+   {"fx": "res://assets/sprites/vfx/enemy_veyrath/hunt_soul", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 0.0, "px": 4.963, "z": 36},
+   {"fx": "res://assets/sprites/vfx/enemy_veyrath/hunt_wake", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 0.26, "px": 4.963, "behind": "enemy"},
+   {"fx": "res://assets/sprites/vfx/enemy_veyrath/hunt_gust", "anchor": "enemy_ground", "dx": -140, "dy": 0, "t": 0.8, "px": 4.963, "behind": "enemy"},
+   {"fx": "res://assets/sprites/vfx/enemy_veyrath/hunt_gust", "anchor": "enemy_ground", "dx": -90, "dy": 0, "t": 1.1, "px": 4.963, "behind": "enemy"},
+   {"fx": "res://assets/sprites/vfx/enemy_veyrath/hunt_gust", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 1.32, "px": 4.963, "behind": "enemy"},
+   {"fx": "res://assets/sprites/vfx/enemy_veyrath/hunt_land_back", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 1.56, "px": 4.963, "behind": "enemy"},
+   {"fx": "res://assets/sprites/vfx/enemy_veyrath/hunt_land_front", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 1.56, "px": 4.963, "z": 36},
+   {"fx": "res://assets/sprites/vfx/enemy_veyrath/hunt_roar_back", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 1.86, "px": 4.963, "behind": "enemy"},
+   {"fx": "res://assets/sprites/vfx/enemy_veyrath/hunt_roar_front", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 1.86, "px": 4.963, "z": 36}
+  ],
+  "state_enemy_azkarn_enter": [
+   {"fx": "res://assets/sprites/vfx/enemy_azkarn/enter_lamps", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 0.0, "px": 4.963, "behind": "enemy"},
+   {"fx": "res://assets/sprites/vfx/enemy_azkarn/enter_gather", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 0.0, "px": 4.963, "z": 35},
+   {"fx": "res://assets/sprites/vfx/enemy_azkarn/enter_dark", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 1.36, "px": 4.963, "z": 36},
+   {"fx": "res://assets/sprites/vfx/enemy_azkarn/enter_cut", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 2.03, "px": 4.963, "z": 34}
+  ],
+  "state_enemy_syzareth_enter": [
+   {"fx": "res://assets/sprites/vfx/enemy_syzareth/enter_night", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 0.0, "px": 4.963, "behind": "enemy"},
+   {"fx": "res://assets/sprites/vfx/enemy_syzareth/enter_door", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 0.56, "px": 4.963, "behind": "enemy"},
+   {"fx": "res://assets/sprites/vfx/enemy_syzareth/enter_wake", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 1.0, "px": 4.963, "behind": "enemy"},
+   {"fx": "res://assets/sprites/vfx/enemy_syzareth/enter_lip", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 0.98, "px": 4.963, "z": 35},
+   {"fx": "res://assets/sprites/vfx/enemy_syzareth/enter_pit", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 1.62, "px": 4.963, "behind": "enemy"},
+   {"fx": "res://assets/sprites/vfx/enemy_syzareth/enter_rim", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 1.98, "px": 4.963, "z": 35},
+   {"fx": "res://assets/sprites/vfx/enemy_syzareth/enter_weight", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 2.62, "px": 4.963, "z": 35},
+   {"fx": "res://assets/sprites/vfx/enemy_syzareth/enter_press", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 2.84, "px": 4.963, "behind": "enemy"},
+   {"fx": "res://assets/sprites/vfx/enemy_syzareth/enter_scream_back", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 3.46, "px": 4.963, "behind": "enemy"},
+   {"fx": "res://assets/sprites/vfx/enemy_syzareth/enter_scream_front", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 3.46, "px": 4.963, "z": 36}
   ]
  },
  "drop": {

@@ -37,7 +37,7 @@ func _ready() -> void:
 	offset_left = 18.0; offset_right = -18.0; offset_top = 130.0; offset_bottom = -20.0   # under the AP row
 	clip_contents = true
 	gui_input.connect(func(ev: InputEvent) -> void:   # a tap hurries a hero who is still coming in
-		if ev is InputEventMouseButton and (ev as InputEventMouseButton).pressed and UnitEntrance.of(_hud.hero_actor) != null: UnitEntrance.of(_hud.hero_actor).finish())
+		if ev is InputEventMouseButton and (ev as InputEventMouseButton).pressed: UnitEntrance.hurry(_hud))
 	mouse_filter = Control.MOUSE_FILTER_STOP   # swallows the taps meant for PARRY
 	visible = false
 	_plate = PanelContainer.new()
@@ -90,7 +90,7 @@ func _run(foe: bool = false) -> void:
 		for i: int in range(2):
 			if not is_inside_tree(): return   # the fight was left meanwhile
 			await get_tree().process_frame   # a scene that has just loaded has one very long frame: it would swallow the plate
-		while _on and is_inside_tree() and UnitEntrance.of(_hud.hero_actor) != null: await get_tree().process_frame   # he comes in first
+		while _on and is_inside_tree() and UnitEntrance.busy(_hud): await get_tree().process_frame   # they come in first
 		var waited: float = 0.0
 		while _on and is_inside_tree() and not _all_home() and waited < HOME_MAX_SECS:   # it is his turn once the enemy stands in his place again, and he in his
 			await get_tree().process_frame

@@ -115,7 +115,7 @@ func test_data() -> void:
 					good[1] = good[1] and FileAccess.file_exists(str(fx["id"]) + "/sheet.json")
 				if fx.has("at"): good[2] = good[2] and (str(fx["at"]).begins_with("hero_") or pts.has(str(fx["at"])))
 	chk("every hit has a clip with a hit time, every sheet and point exists", good[0] and good[1] and good[2])
-	var raw: String = JSON.stringify(rig)
+	var raw: String = JSON.stringify(rig) + FileAccess.get_file_as_string("res://data/karma_fx.json")   # his entrance is drawn by the layers "state_<id>_enter"
 	var idle: Array = Array(DirAccess.get_directories_at(FX)).filter(func(n: String) -> bool: return not used.has(n.trim_suffix("_twin")) and not raw.contains("/" + n))
 	chk("no sheet in his folder is unused %s" % str(idle), idle.is_empty())
 	chk("the second state has its own colours: every <sheet>_twin beside its sheet", Array(DirAccess.get_directories_at(FX)).filter(func(n: String) -> bool: return n.ends_with("_twin") and not raw.contains("/" + n)).all(func(n: String) -> bool:

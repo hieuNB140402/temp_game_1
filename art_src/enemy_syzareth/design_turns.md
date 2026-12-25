@@ -48,3 +48,10 @@ Bản đầu: PLAN Task 20.72. **Làm lại toàn bộ: Task 20.75**, duyệt t�
 - Tấm nào có `forms: true` thì có bản thứ hai `<tên>_twin`.
 - Âm: `tools/audio/synth_syzareth.py` với `syzareth_cues.json`; bản thu ở `sound/` và `art_src/enemy_sounds/`. Đổi clip thì chỉnh lại cue.
 - Chụp: `tools/rig/syzareth_attack_shot.gd` và các script cùng tên. Test: `tests/test_syzareth.gd`.
+
+## Ra sân (Task 20.149, 2026-12-25): Hai lần bước qua nhật thực, 4,8 giây
+Ánh sáng bị hút cạn; vầng nhật thực sau đầu hắn bén lửa, lớn như cánh cửa; hắn lao ra (0,98) và bay khỏi màn hình; sân trống; vầng ấy mở dưới nền (1,62), hắn phóng lên (1,98), vầng khóa sau sọ (2,42), đáp đất (2,62), gồng sức (2,84), hét (3,46 tới 4,30).
+- `rig/tools/syzareth_enter.py` (mọi mốc giờ, `road()`), `fx/enter.py` (sheet `enter_*`), `tools/audio/synth_syzareth_enter.py` (`enter_scream.wav`). `corona` của rig bị ẩn tới `JOIN`.
+- Cánh cổng phóng lớn từ chính `corona.png`: đổi hình vầng thì vẽ lại `enter_door`, `enter_pit`, `enter_rim`, `enter_lip`. Đổi tư thế lúc `JOIN` thì vẽ lại `enter_pit` (vầng bay tới `LAND`).
+- Chủ dự án không nhận: chỉ đứng yên cho ánh sáng trở lại; phóng từ nhỏ thành to; bước chân qua cổng; cổng không phải vầng của hắn.
+- Sheet phủ cả sân phải rộng 404 ô, không thì máy gập, máy tính bảng thấy khung vuông.

@@ -1,5 +1,5 @@
 extends "res://tools/rig/battle_read_shot.gd"
-## A hero's entrance, from the first frame of the fight to the skills.  HERO=<id> FOE=<id> EVERY=<n> xvfb-run ... --fixed-fps 60 -s tools/rig/enter_shot.gd -- <out dir>
+## A hero's entrance, from the first frame of the fight to the skills.  HERO=<id> FOE=<id> EVERY=<n> [ONLY_FOE=1] xvfb-run ... --fixed-fps 60 -s tools/rig/enter_shot.gd -- <out dir>
 
 func _groups() -> Array[String]: return ["enter"]
 
@@ -23,6 +23,7 @@ func g_enter() -> void:
 	for i: int in range(600):
 		if i % every == 0: root.get_texture().get_image().save_png("%s/f_%04d.png" % [OS.get_cmdline_user_args()[0], i])
 		await process_frame
+		if OS.get_environment("ONLY_FOE") == "1" and UnitEntrance.of(hud.hero_actor) != null: UnitEntrance.of(hud.hero_actor).finish()   # as at the later nodes of a run
 		if hud.decision_box.visible: ready_for += 1
 		if ready_for > 20: break
 	var rv: RigView = hud.hero_actor.rig_view()

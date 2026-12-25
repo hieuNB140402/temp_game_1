@@ -10,6 +10,7 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).parent))
 import bm_anims  # noqa: E402
+import bm_enter  # noqa: E402
 import bm_pose as bp  # noqa: E402
 import cut_parts  # noqa: E402
 
@@ -68,7 +69,7 @@ def main() -> None:
     eye = lambda x, y: [round((x - hx) * G, 1), round((y - hy) * G, 1)]
     done, left = [], list(parts)   # parents first (CutoutRig joins them in four passes only); z stays the drawing order
     while left: nxt = next(p for p in left if not p["parent"] or p["parent"] in {q["name"] for q in done}); done.append(nxt); left.remove(nxt)
-    rig = {"size": SIZE, "scale": 1, "display": 0.8271, "filter": "nearest", "snap": True, "offset": [-ANCHOR[0], -ANCHOR[1]], "ground": list(ANCHOR), "grid": G, "parts": done,
+    rig = {"size": SIZE, "scale": 1, "display": 0.8271, "filter": "nearest", "snap": True, "offset": [-ANCHOR[0], -ANCHOR[1]], "ground": list(ANCHOR), "grid": G, "parts": done, "enter": bm_enter.META,
            "weapon": {"joint": "glaive", "tip": pt["tip"][1]}, "reach": 300, "swaps": {n: [n, n + "_h1", n + "_h2", n + "_h3"] for n in bp.HOTS}, "anims": bm_anims.build(solver(pics, {p["name"]: p for p in done if not p["name"].endswith(("_h1", "_h2", "_h3"))})),
            "eyes": [eye(28.0, 15.5), eye(31.0, 14.5)], "fx_points": pt, "eye_colors": ["d8202c", "ffd2a0", "7a1420"], "ash_colors": {"ember": "d8303a", "fade": "3f1520", "ash": "15131c"}, "dissolve_h": 370, "smears": [], "bursts": {}, "loops": LOOPS,
            "cloth": {n: dict(zip(("top", "rows", "sway", "lift", "speed", "phase"), (v[0] + PAD, *v[1:]))) for n, v in CLOTH.items()}}

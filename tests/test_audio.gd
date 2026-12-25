@@ -119,7 +119,12 @@ func _initialize() -> void:
 	var wired: int = 0
 	for ckey: String in am._custom:
 		if ckey.begins_with("hs_"): wired += 1
-	chk("every cue's sound is loaded (60, the owner's ultimate draw and slash, hit and sheathing sounds among them)", wired == 60)
+	chk("every cue's sound is loaded (65, the owner's ultimate draw and slash, hit and sheathing sounds among them)", wired == 65)
+	var fires: Array = SfxBank.layers(real, "hero_hellfire_samurai", "sk_karma_step", "start").map(func(l: Dictionary) -> int: return int(l["minStacks"])).filter(func(n: int) -> bool: return n > 0)
+	chk("Netherworld Step: a burst for each Karma Fire up to five, the Oni's from six", fires == [1, 2, 3, 4, 5, 6])
+	for sid: String in ["chain", "wave", "rush", "guard", "mark", "step", "absorb", "riposte", "body", "sever", "realm"]:
+		var ls: Array = SfxBank.layers(real, "hero_hellfire_samurai", "sk_karma_" + sid, "start")
+		chk("%s: every sound it names is loaded" % sid, ls.size() >= 3 and ls.all(func(l: Dictionary) -> bool: return (am._custom.get(str(l["key"]), {}) as Dictionary).get("stream") != null))
 	var pyre_layers: Array = SfxBank.layers(real, "hero_hellfire_samurai", "sk_karma_pyre", "start")
 	chk("Heavenfire Pyre: fire and stone alone, no blade (the owner, 2026-12-25), and the sheathing", pyre_layers.map(func(l: Dictionary) -> String: return str(l["key"])) == ["hs_pyre_torch", "hs_pyre_plant", "hs_pyre_crack", "hs_pyre_burst1", "hs_pyre_burst2", "hs_pyre_burst3", "hs_pyre_burst4", "hs_pyre_sky", "hs_sheathe"])
 	var beats: Array = dm.get_skill("sk_karma_pyre")["hitMs"] as Array

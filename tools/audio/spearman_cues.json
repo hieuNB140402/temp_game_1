@@ -27,6 +27,9 @@
     ],
     "atk_scombo_1": [
      660
+    ],
+    "enter": [
+     800
     ]
    },
    "priority": 2,
@@ -146,6 +149,11 @@
     "defeated": [
      740,
      1190
+    ],
+    "enter": [
+     320,
+     590,
+     690
     ]
    },
    "priority": 1,
@@ -160,6 +168,9 @@
    "clips": {
     "defeated": [
      1650
+    ],
+    "enter": [
+     680
     ]
    },
    "priority": 2,

@@ -89,6 +89,7 @@ def main() -> None:
            "eyes": [loc("head", e) for e in EYES], "eye_colors": ["ff4a18", "ffe0a0", "ff7a20"], "ash_colors": {"ember": "ff9a30", "fade": "7a1a14", "ash": "17131c"}, "dissolve_h": 420, "fx_points": points, "smears": [], "bursts": {}}
     for mod in [azkarn_anims.azkarn_states] + azkarn_anims.EXTRA:
         meta = getattr(mod, "META", {}); rig["smears"] += meta.get("smears", []); rig["bursts"].update(meta.get("bursts", {})); rig["fx_points"].update(meta.get("fx_points", {})); rig.setdefault("loops", []).extend(meta.get("loops", []))
+        if "enter" in meta: rig["enter"] = meta["enter"]      # UnitEntrance
     rig["anims"]["rest"] = {"duration": 1.0, "loop": True, "tracks": []}
     (out / "rig.json").write_text(json.dumps(rig, separators=(",", ":"), ensure_ascii=False) + "\n")
     Image.fromarray(a).crop((50, 22, 79, 54)).resize((29 * 7, 32 * 7), 0).save(out / "portrait.png")

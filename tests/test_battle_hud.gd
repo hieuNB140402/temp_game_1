@@ -27,7 +27,7 @@ func _initialize() -> void:
 	var hud: BattleHUD = sc.get_node("HUD") as BattleHUD
 	chk("battle scene + FSM + HUD are there", fsm != null and hud != null)
 	var guard: int = 0
-	while fsm.current_state != BattleFSM.State.PLAYER_DECISION and guard < 900: await process_frame; guard += 1
+	while (fsm.current_state != BattleFSM.State.PLAYER_DECISION or not hud.decision_box.visible) and guard < 3000: await process_frame; guard += 1   # both fighters come in first (UnitEntrance)
 	chk("the player's decision state is reached", fsm.current_state == BattleFSM.State.PLAYER_DECISION)
 	var plate: Node = hud.get_node("TopBars/EnemyCard/VBox/HeaderRow")
 	var rank_badge: Node = plate.get_node_or_null("RankBadge")

@@ -45,3 +45,8 @@ Demo: `build/demo/spearman_dot2/`.
 
 Đứng thở giữ nguyên. Chân cắt ở đầu gối (`leg_*` + `leg_*_shin`), khớp rỗng "pelvis" và "ground". Choáng: đu trên cây giáo dựng đứng; gục: tay tuột theo cán, giáo đổ theo sau.
 Spear Thrust kiểu kỵ thương, Twin Spear đâm chếch rồi bổ. Hiệu ứng dùng chung `../enemy_gargoyle/fx/` (`stone.py <out> pale`, `trail.py`). Demo `build/demo/enemy_review/spearman/`.
+
+## Màn ra sân (duyệt 2026-12-25)
+
+"Cổng sập sau lưng", 1,3 giây: clip `enter` trong `rig/tools/wip/attacks.py` (`GATE` quãng đường, `WALK` nhịp bước, `SLAM` lúc song sắt chạm ngưỡng), hiệu ứng `fx/gate.py <out dir>`
+(`gate_waits` cổng đứng sẵn, `gate` sau lưng hắn, `gate_dark` bóng tối trong lòng cổng phủ trước hắn), rồi `pack.py`. Demo `build/demo/entrance/beasts/2_cam_thuong*`.

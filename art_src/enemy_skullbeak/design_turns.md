@@ -29,7 +29,7 @@ Dữ liệu của chủ dự án: `~/Downloads/quai_vat_chim/` (chép vào `sour
   (khung 960, đủ chỗ bay lên). `skullbeak_pose.py`: chân hai đốt đặt cố định bàn chân, có scale. `skullbeak_anims.py`: 7 trạng thái.
 - Trạng thái ở `skullbeak_states.py`; chiêu ở `rig/tools/wip/feather_fan.py`, `skyfall_dive.py` (biến `SKULLBEAK_EXTRA`, cách nhau bằng dấu hai chấm).
   `skullbeak_bake.py` nướng tư thế thành track 60 khung/giây, đầu cánh và đuôi trễ theo như lò xo; `"free"` là chân không bị ghim.
-- Dựng: `SKULLBEAK_EXTRA=<2 file wip> <venv python> -I rig/tools/build_skullbeak.py source <out>` ("0 px off", "parts 18 anims 13"), chép `rig.json` (và hình) vào
+- Dựng: `SKULLBEAK_EXTRA=<3 file wip: feather_fan, skyfall_dive, landing> <venv python> -I rig/tools/build_skullbeak.py source <out>` ("0 px off", "parts 18 anims 14"), chép `rig.json` (và hình) vào
   `assets/sprites/units/enemy_skullbeak/rig/` trừ `_*.png`. Các dòng WARN "leg short" (tối đa 16 px) là chấp nhận được.
 - Xem nhanh không cần game: `pose_sheet.py`; dưới sàn: `floor_check.py` (còn 2 đến 4 px, chưa tới một ô).
 
@@ -42,3 +42,8 @@ Dữ liệu của chủ dự án: `~/Downloads/quai_vat_chim/` (chép vào `sour
 
 Âm thanh: `tools/audio/skullbeak_cues.json` + `synth_skullbeak.py` (17 tiếng, từ bản thu CC0). Quay demo: `tools/rig/skullbeak_{idle,hurt,stagger,death,attack}_shot.gd`,
 có tiếng: `enemy_sound.gd`. Demo đã duyệt: `build/demo/enemy_review/skullbeak/`.
+
+## Màn ra sân (duyệt 2026-12-25, bản 2 "lao nhanh hơn")
+
+"Lướt xuống, đập cánh phanh", 1,3 giây: clip `enter` trong `rig/tools/wip/landing.py` (`WAY` đường bay, `TOUCH` lúc chạm đá, `CLAP` lúc hàm gõ), lông rơi `fx/landing.py <out dir>`, gió dùng lại
+`lift_gust`. Demo `build/demo/entrance/beasts/4_qua_v2*`.

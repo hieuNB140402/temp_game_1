@@ -8,6 +8,7 @@ px and "rot" [[t, deg]], Godot's sign: + = clockwise, y down; the same thing Cut
   stunned       the kit's stun x2 (2.0 s loop): swaying, head lolling, the kit's stun stars circling the head
   hurt_stunned  a flinch inside the stun pose (0.4 s), "next" stunned
   recover       from the stun pose back to rest with a shake of the head (0.6 s), "next" idle
+  enter         the statue breaks and he stands there (1.2 s)
   defeated      the kit's die x1.6 (falls forward onto the stones, the dust puff), then he crumbles to stone dust (2.6 s)
 FX params (EnemyRigFx): spark / stars / dust (the kit's sheets, EnemyRigLoops), smoke + fade (the death dissolve).
 """
@@ -260,6 +261,25 @@ def _drop_dagger(rig: vp.Rig, keys: list, t0: float) -> list:
     return out
 
 
+# he comes in (UnitEntrance): the statue on its block, wings folded, the blade's point down, the skull bowed
+STATUE = {"pelvis": (2, 14, 0), "torso": (0, 0, -9), "mantle": (0, 0, 3), "head": (0, 2, -13), "wing_left": (0, 0, 38), "wing_right": (0, 0, -32), "arm_right_upper": (0, 0, -10),
+          "arm_right_forearm": (0, 0, -20), "dagger": (0, 0, -60), "arm_left_upper": (0, 0, 22), "arm_left_forearm": (0, 0, 36), "tail": (0, 0, 14), "loincloth": (0, 0, 4)}
+WAKES = 0.52     # the shell breaks (fx/waking.py draws the statue until then; he is not seen before)
+
+
+def enter(rig: vp.Rig, grid: int) -> dict:
+    """Out of his own statue: in its pose until the shell bursts, then wings, chest and skull are thrown open at once, the blade swept wide; he sinks
+    into his weight and stands."""
+    burst = {"pelvis": (6, -4, 3), "torso": (0, 0, 14), "mantle": (0, 0, -7), "head": (3, 0, 20), "wing_left": (0, 0, -36), "wing_right": (0, 0, 28), "arm_right_upper": (0, 0, 26),
+             "arm_right_forearm": (0, 0, -8), "dagger": (0, 0, -6), "arm_left_upper": (0, 0, -26), "arm_left_forearm": (0, 0, -22), "tail": (0, 0, -16), "loincloth": (0, 0, -12)}
+    hang = _add(burst, {"pelvis": (2, 2, 0), "torso": (0, 0, 2), "head": (0, 0, 4), "wing_left": (0, 0, -4), "wing_right": (0, 0, 4), "arm_right_upper": (0, 0, 4)})
+    sink = {"pelvis": (-2, 12, -1), "torso": (0, 0, -7), "mantle": (0, 0, 3), "head": (0, 0, -7), "wing_left": (0, 0, 9), "wing_right": (0, 0, -8), "arm_right_upper": (0, 0, -5),
+            "arm_right_forearm": (0, 0, 5), "arm_left_upper": (0, 0, 7), "arm_left_forearm": (0, 0, 9), "tail": (0, 0, 7), "loincloth": (0, 0, 5)}
+    keys = baked(rig, [(0.0, STATUE, "s", (O, O)), (WAKES, STATUE, "l", (O, O)), (WAKES + 0.09, burst, "o", (O, O)), (WAKES + 0.24, hang, "s", (O, O)), (WAKES + 0.45, sink, "s", (O, O)),
+                       (WAKES + 0.7, {}, "s", (O, O))], 1 / 60)
+    return _clip(rig, keys, WAKES + 0.7, False, {}, "idle")
+
+
 EXTRA: list = []   # modules whose META joins rig.json (this one's sheets, and GARGOYLE_EXTRA's)
 V = "res://assets/sprites/vfx/enemy_gargoyle/"
 META = {"fx_points": {"stones": ["ground", [-6.0, 4.0]], "stones_fall": ["ground", [-26.0, 4.0]]},   # "ground": a joint that never moves
@@ -267,7 +287,8 @@ META = {"fx_points": {"stones": ["ground", [-6.0, 4.0]], "stones_fall": ["ground
                   {"param": "stars", "sheet": V + "stun_star", "at": "head_top", "loop": True},
                   {"param": "dust", "sheet": V + "stone_dust", "at": "stones", "loop": False},
                   {"param": "dust_fall", "sheet": V + "stone_dust", "at": "stones_fall", "loop": False},
-                  {"param": "rubble", "sheet": V + "stone_rubble", "at": "stones_fall", "loop": False}]}
+                  {"param": "rubble", "sheet": V + "stone_rubble", "at": "stones_fall", "loop": False}],
+        "enter": {"hidden": WAKES, "still": [V + "statue", 0, 0], "shakes": [[0.12, 3.0, 0.08], [0.32, 4.0, 0.1], [WAKES, 9.0, 0.2]]}}
 
 
 def _extra(rig: vp.Rig, warn: list, anims: dict) -> None:
@@ -291,7 +312,7 @@ def build(parts: dict, sizes: dict, grid: int) -> dict:
     rig, warn = vp.Rig(parts), []
     RIG.append(rig)
     anims = {"idle": idle(rig, grid), "hurt": hurt(rig, grid), "stagger": stagger(rig, grid), "stunned": stunned(rig, grid),
-             "hurt_stunned": hurt_stunned(rig, grid), "recover": recover(rig, grid), "defeated": defeated(rig, grid)}
+             "hurt_stunned": hurt_stunned(rig, grid), "recover": recover(rig, grid), "defeated": defeated(rig, grid), "enter": enter(rig, grid)}
     EXTRA.append(sys.modules[__name__])
     _extra(rig, warn, anims)
     for w in warn:

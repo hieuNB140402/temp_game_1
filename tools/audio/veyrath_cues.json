@@ -22,6 +22,9 @@
     ],
     "atk_grave_1": [
      30
+    ],
+    "enter": [
+     940
     ]
    },
    "priority": 2,
@@ -189,6 +192,9 @@
    "clips": {
     "atk_rend_1": [
      1180
+    ],
+    "enter": [
+     540
     ]
    },
    "priority": 1,
@@ -231,6 +237,9 @@
    "clips": {
     "atk_rend_3": [
      400
+    ],
+    "enter": [
+     1545
     ]
    },
    "priority": 1,
@@ -285,6 +294,9 @@
    "clips": {
     "atk_gale_1": [
      520
+    ],
+    "enter": [
+     1280
     ]
    },
    "priority": 2,
@@ -336,6 +348,10 @@
     ],
     "atk_frenzy_1": [
      300
+    ],
+    "enter": [
+     770,
+     1080
     ]
    },
    "priority": 2,
@@ -483,7 +499,12 @@
    "length": "0.6 s",
    "feel": "gào chạy ngược",
    "volumeDb": -5,
-   "pitchVariance": 0.05
+   "pitchVariance": 0.05,
+   "clips": {
+    "enter": [
+     40
+    ]
+   }
   },
   {
    "id": "souleye_heal_block",
@@ -579,6 +600,9 @@
    "id": "frenzy_leap",
    "clips": {
     "atk_frenzy_5": [
+     180
+    ],
+    "enter": [
      180
     ]
    },
@@ -913,6 +937,20 @@
    "feel": "thì thầm gọi tên",
    "volumeDb": -5,
    "pitchVariance": 0.05
+  },
+  {
+   "id": "enter_roar",
+   "clips": {
+    "enter": [
+     1630
+    ]
+   },
+   "priority": 1,
+   "moment": "Ra sân",
+   "length": "",
+   "feel": "",
+   "volumeDb": 2,
+   "pitchVariance": 0.03
   }
  ]
 }

@@ -26,3 +26,7 @@ và tay trái. Ảnh `legs` cho đủ chân và lót áo choàng, ảnh `robe` c
 - Đòn không đỡ được phân định trễ khoảng 0,17 giây sau `impactTimeMs`: ngọn sóng treo trên đầu hero tới lúc đó, tiếng vỡ đi theo `event`.
 
 Âm: `tools/audio/cantor_cues.json` + `synth_cantor.py` (18 âm, nước CC0 ở `sound/`). Quay demo: `tools/rig/cantor_*_shot.gd`, phim có tiếng `tools/rig/enemy_sound.gd`. Demo đã duyệt: `build/demo/black_tide/`.
+
+## His entrance (Task 20.145, approved 2026-12-25)
+Clip `enter`, 1.3 s, `rig/tools/cantor_enter.py`: `far(t)`, `tall(t)` say where the wave is and how high; the clip, the path and the sheets all read them. `fx/flood.py <source dir> <vfx dir>`, then `pack.py`: `enter_wave` (in front of him, he stands on it) and `enter_wall` (behind him, a tone darker).
+He is upright all the way.

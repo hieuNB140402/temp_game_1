@@ -168,3 +168,9 @@ Veyrath không gây ra Nhật Thực (`docs/story/canon.md`), nên chiêu này k
 - Trong trận: `VeyrathWings.gd` vẽ chúng bằng chính khớp của rig, nên cánh to đập đúng theo clip; cánh thường ẩn trong lúc đó. `"skyWings": true` ở chiêu bật nó.
 - `night.py`: `night_knot` (khối linh hồn viên ngọc ném, thay mặt trời nhỏ), `night_souls` (nhát cuối linh hồn văng ra), `night_burst` (linh hồn bắn tứ phía).
 - Chủ dự án không nhận: đôi cánh vẽ mới, dù chi tiết ("muốn đôi cánh gốc được phóng to"); và hai đôi cánh cùng lúc. Demo ở `build/demo/veyrath_story/`.
+
+## Ra sân (Task 20.149, 2026-12-25): Săn mồi trên không, 3,1 giây
+Một linh hồn chạy ngang trời; hắn bổ nhào từ góc phải (0,26 s), đớp gọn (0,56), lượn một vòng, rơi xuống (1,56), lấy hơi rồi gầm (1,88, khoảng 0,8 s), sóng khói rách có gai tỏa ra mọi phía.
+- `rig/tools/veyrath_enter.py` (mọi mốc giờ, đường bay), `fx/hunt.py` (sheet `hunt_*`), `tools/audio/synth_veyrath_enter.py` (`enter_roar.wav`).
+- Chủ dự án không nhận: kén cánh đứng yên ("có cánh" thì phải bay lượn); hơi gầm chỉ hướng về phía trước. Tiếng gầm phải vang, ma mị, đáng sợ.
+- Vòng sóng trơn trông như cái vành: phải rách và có gai.

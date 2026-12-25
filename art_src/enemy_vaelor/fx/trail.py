@@ -3,6 +3,7 @@ Every frame (60 fps) shows where the edge has been in the last moments, so the t
 Pivot = the rig point "base" (on the stones under him). Frame 0 is LEAD s before the blow. Run it again after changing a clip.
   gravity_arc  Gravity Cleave: out of the floor behind him, up through the hero, over his own head
   rain_rise / rain_fall  Red Blade Rain 1 and 2: the sweep out of the floor, the drop from overhead
+  enter_arc              he comes in: the greatsword down from behind his head into the crack
   rain_claw              Red Blade Rain 3: four talons straight down (void violet)"""
 import json
 import math
@@ -52,14 +53,14 @@ def at(pose: dict, point: str, inner: float = 1.0, side: float = 0.0) -> tuple:
     return PX + (x - rig["ground"][0] - 10) / G, PY + (y - rig["ground"][1] - 2) / G
 
 
-def trail(name: str, clip_id: str, edge: tuple, t0: float, t1: float, lead: float, ramp: list, life: float, seed: int, sparks: int = 22) -> None:
+def trail(name: str, clip_id: str, edge: tuple, t0: float, t1: float, lead: float, ramp: list, life: float, seed: int, sparks: int = 22, hit: float = None) -> None:
     """edge: ((point, inner), (point, inner)): the outer and the inner end of the edge. t0..t1 (s from the blow): the part that leaves light."""
     if ONLY and name not in ONLY: return
-    clip = rig["anims"][clip_id]
+    clip = rig["anims"][clip_id]; blow = clip["hit"] if hit is None else hit
     N = 200
     tm = np.array([t0 + (t1 - t0) * i / N for i in range(N + 1)])
     many = [edge] if isinstance(edge[0][0], str) else edge      # several edges at once: the claw's fingers
-    poses = [pose_at(clip, clip["hit"] + t) for t in tm]
+    poses = [pose_at(clip, blow + t) for t in tm]
     lines = [[(at(q, *e[0]), at(q, *e[1])) for q in poses] for e in many]
     r = np.random.default_rng(seed)
     rag = np.repeat(r.uniform(0, 1, 60), 2)      # strands two cells wide, torn out of the trail as it ages
@@ -108,3 +109,4 @@ trail("rain_fall", "atk_flurry_2", BLADE, -0.07, 0.035, 0.08, LAVA, 0.18, 9, 26)
 VOID = [(44, 14, 70), (122, 44, 182), (206, 128, 246), (250, 236, 255)]
 TALONS = [(("claw", r, o), ("claw", r - 0.27, o)) for r, o in ((2.15, -16), (1.72, -4), (1.29, 6), (0.86, 16))]
 trail("rain_claw", "atk_flurry_3", TALONS, -0.06, 0.045, 0.06, VOID, 0.2, 13, 18)
+trail("enter_arc", "enter", BLADE, -0.09, 0.0, 0.1, LAVA, 0.2, 15, 34, hit=0.95)

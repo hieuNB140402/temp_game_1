@@ -753,6 +753,57 @@ def awake(t):
     return p
 
 
+# The entrance (scenes/battle/UnitEntrance.gd): the Pit of Ash. The Order has thrown her over the edge: she falls out of the dark, limp, her sword trailing after her, and breaks on
+# the stones. The black swords of her brothers come down after her (fx/states.py enter_swords). She pushes herself up, sags, pushes again, lifts her head, and rises into one cut
+# that breaks every sword round her. The game carries the body down ENTER_ROAD (rig.json "enter").
+ENTER, ENTER_HIT, ENTER_PUSH, ENTER_LOOK, ENTER_CUT = 2.60, 0.46, 1.10, 1.62, 1.93
+ENTER_FOLD, ENTER_KNEEL = (0.0, ENTER_CUT + 0.012), (ENTER_HIT, 1.72)
+ENTER_ROAD = ((0.0, -118.0, -790.0), (0.10, -98.0, -668.0), (0.20, -74.0, -508.0), (0.30, -47.0, -324.0), (0.40, -17.0, -118.0), (ENTER_HIT, 0.0, 0.0))   # s, px from her place: faster and faster
+
+ENTER_SHAKES = [[ENTER_HIT, 30, 0.34], *[[at, 4 + k // 2, 0.07] for k, at in enumerate((0.66, 0.75, 0.83, 0.90, 0.96, 1.02))], [ENTER_CUT + 0.04, 18, 0.30]]   # s, px, secs: she lands, the six swords (fx/states.py ORDER), the cut
+
+def enter_path(): return [list(k) for k in ENTER_ROAD]
+
+
+def _dragged(p, bump=0.0):
+    """`p` with the point of the sword lying on the stones behind her."""
+    bx, by = p["blade"][:2]; gy = GY + by * _R; q = math.asin(max(-1.0, min(1.0, (79.4 - gy) / LONG)))
+    return {**p, "blade": (bx, by, 180.0 - math.degrees(q) + 49.9 + bump)}
+
+
+def _enter_loose(t):
+    air = 1.0 if t < ENTER_HIT else 0.0; k = 0.0 if air else 1.0 - _smooth(t, 1.66, 1.84)   # k: down on her knee
+    q = t - ENTER_HIT; hit = math.sin(q * 60) * math.exp(-13 * q) if q > 0 else 0.0
+    r = t - ENTER_CUT - 0.05; jar = math.sin(r * 70) * math.exp(-11 * r) if r > 0 else 0.0
+    shake = (_smooth(t, ENTER_PUSH, ENTER_PUSH + 0.1) * (1 - _smooth(t, 1.48, 1.58))) * (0.5 * math.sin(t * 83) + 0.35 * math.sin(t * 131))   # her arms give
+    wrist = _track(t, ((0.0, 1.0), (ENTER_CUT - 0.02, 1.0), (ENTER_CUT + 0.05, -0.8), (ENTER_CUT + 0.26, -0.8), (ENTER_CUT + 0.54, 0.0)))
+    cloth = _wave(t, ((ENTER_HIT, -26), (1.18, 7), (1.40, 8), (ENTER_LOOK, -9), (ENTER_CUT - 0.12, 10), (ENTER_CUT + 0.02, 24, 0.14), (ENTER_CUT + 0.36, -8)), ENTER)
+    for m, v in (("hair_back", -8), ("hair_tips", -8), ("hair_a", -10), ("hair_b", -12), ("hair_c", -10), ("skirt_n", 14), ("skirt_tip", 16), ("skirt_up", 8), ("skirt_end", 30), ("skirt_c", 30), ("skirt_f", -52), ("skirt_fend", -34), ("tabard", -8), ("tabard_end", -10)):
+        cloth[m] = cloth.get(m, 0.0) + v * k   # as in Guillotine Edge
+    if air:   # the wind of the fall tears at everything
+        for m, a, lag in (("hair_back", 6, 0.0), ("hair_tips", 9, 0.6), ("hair_a", 11, 1.0), ("hair_b", 14, 1.5), ("hair_c", 14, 1.9), ("skirt_n", 7, 0.3), ("skirt_tip", 11, 0.9), ("skirt_end", 16, 1.6), ("skirt_f", 10, 0.7), ("skirt_fend", 15, 1.4), ("tabard", 9, 0.5), ("tabard_end", 14, 1.2)):
+            cloth[m] = cloth.get(m, 0.0) + a * math.sin(t * 38 - lag)
+    feet = {"foot_n": (-9.0, -25.0, 78.0), "foot_f": (-29.0, -13.0, 66.0)} if air else {"foot_n": (-7.6 * k, 2.2 * k, 62.0 * k), "foot_f": (1.4 * k, 0.0, 0.0)}
+    out = {**cloth, **feet, "hips": (0.3 * shake, 0.9 * hit + 0.5 * shake, 0.0), "torso": 2.5 * hit + 1.1 * shake, "head": 1.0 * shake,
+           "hand_n": 26.0 * wrist, "hand_f": 26.0 * wrist, "reach_f": 15.5 if t < ENTER_FOLD[1] else 0.0, "elbow_f": 1.0 if t < ENTER_FOLD[1] else 0.0}
+    out["blade"] = (0.4 * jar, -1.0 * jar, 2.2 * jar) if t > ENTER_CUT else (0.0, 0.0, 0.0)
+    return out
+
+
+_FALLS = {"hips": (0.0, -6.0, 62.0), "torso": 14.0, "head": 12.0, "cap_n": 1.0, "blade": (-9.0, -13.0, 262.0), "shrug_n": (0.0, 0.0), "shrug_f": (0.0, 0.0)}
+_SPENT = {"hips": (0.6, 19.6, 0.0), "torso": 52.0, "head": 16.0, "cap_n": 1.0, "blade": (-13.0, 19.0, 0.0), "shrug_n": (0.6, 1.6), "shrug_f": (0.2, 1.2), "tasset_n": 8.0, "tasset_f": -14.0}
+_PUSHES = {**_SPENT, "hips": (0.4, 18.9, 0.0), "torso": 27.0, "head": 20.0, "blade": (-15.0, 16.4, 0.0)}
+_SAGS = {**_SPENT, "hips": (0.5, 19.4, 0.0), "torso": 41.0, "head": 22.0, "blade": (-14.0, 18.0, 0.0)}
+_KNEELS = {**_SPENT, "hips": (0.2, 18.4, 0.0), "torso": 15.0, "head": 17.0, "blade": (-16.6, 13.6, 0.0)}
+_STARES = {**_KNEELS, "torso": 12.0, "head": -9.0}
+_RISING = _dragged({**_TRAIL, "hips": (-1.6, 6.6, -1.0), "torso": 11.0, "head": -9.0, "blade": (-19.0, 8.4, 0.0)})
+_MEASURE = _dragged({**_TRAIL, "hips": (-2.2, 3.8, -1.0), "torso": 6.0, "head": -7.0, "blade": (-19.6, 7.2, 0.0)})
+_SPENT, _PUSHES, _SAGS, _KNEELS, _STARES = (_dragged(q) for q in (_SPENT, _PUSHES, _SAGS, _KNEELS, _STARES))
+enter = keyed([(0.0, {**_FALLS, "hips": (0.0, -6.0, 34.0), "torso": 4.0, "head": -6.0}, ""), (ENTER_HIT - 0.004, {**_FALLS, "hips": (0.0, -6.0, 74.0)}, "line"), (ENTER_HIT, _SPENT, "line"), (ENTER_PUSH, _SPENT, ""), (ENTER_PUSH + 0.17, _PUSHES, "out"), (ENTER_PUSH + 0.27, _SAGS, "in"),
+               (1.54, _KNEELS, ""), (ENTER_LOOK - 0.02, _KNEELS, ""), (ENTER_LOOK + 0.05, _STARES, "out"), (1.72, _STARES, ""), (1.82, _RISING, ""), (ENTER_CUT - 0.03, _MEASURE, "out"), (ENTER_CUT, _MEASURE, ""),
+               (ENTER_CUT + 0.06, _RIPPED, "line"), (ENTER_CUT + 0.13, _RISEN, "out"), (ENTER_CUT + 0.32, _RISEN, ""), (ENTER_CUT + 0.54, {"hips": (-0.2, 0.9, 0.0), "blade": (0.8, -0.4, 0.0)}, ""), (ENTER, {}, "")], _enter_loose)
+
+
 def whole(a, b, **more):
     """The whole pictures (edits.py) from a to b; more = other slots, or None to leave one out."""
     w = {n: [[0.0, n], [a, n + "_w"], [b, n]] for n in ("torso", "hips", "upper_n", "thigh_n", "shin_n", "thigh_f")}
@@ -774,6 +825,9 @@ CLIPS = {
     "counter_air": (AIR, False, counter_air, {"blend": 0.03, "swap": whole(0.02, 1.04,
         **{n: [[0.0, n], [0.02, n + "_w"], [AIR_KNEEL[0], up], [AIR_KNEEL[1], n + "_w"], [1.04, n]] for n, up in (("thigh_f", "thigh_f_up"), ("thigh_n", "thigh_n_down"), ("shin_n", "shin_n_down"))},
         shin_f=[[0.0, "shin_f"], [AIR_KNEEL[0], "shin_f_up"], [AIR_KNEEL[1], "shin_f"]], **lifted(AIR_UP, 0.506, AIR_LONG, 0.02, 1.04)), "upright": {}}),
+    "enter": (ENTER, False, enter, {"blend": 0.0, "swap": whole(0.0, ENTER - 0.10, fore_f=[[0.0, "fore_f_across"], [ENTER_FOLD[1], "fore_f"]], head=[[0.0, "head_shut"], [ENTER_LOOK, "head"]],
+        **{n: [[0.0, n + "_w"], [ENTER_KNEEL[0], up], [ENTER_KNEEL[1], n + "_w"], [ENTER - 0.10, n]] for n, up in (("thigh_f", "thigh_f_up"), ("thigh_n", "thigh_n_down"), ("shin_n", "shin_n_down"))},
+        shin_f=[[0.0, "shin_f"], [ENTER_KNEEL[0], "shin_f_up"], [ENTER_KNEEL[1], "shin_f"]])}),
     "veyr_strike": (STRIKE, False, strike, {"blend": 0.03, "swap": whole(0.04, 0.84)}),
     "crimson_nib": (NIB, False, nib, {"blend": 0.03, "swap": whole(0.04, 0.72)}),
     "riposte_cut": (RIPOSTE, False, riposte, {"blend": 0.03, "swap": whole(0.04, 0.78, fore_f=[[0.0, "fore_f"], [RIPOSTE_FOLD[0], "fore_f_across"], [RIPOSTE_FOLD[1], "fore_f"]])}),

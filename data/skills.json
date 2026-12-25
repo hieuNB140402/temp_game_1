@@ -149,7 +149,8 @@
       "behindPx": 100,
       "dashGhost": {"every": 125, "body": [0.48, 0.05, 0.09, 0.3], "rim": [0.96, 0.38, 0.15, 0.75], "life": [0.05, 0.26]},
       "anim": "skill_rush2",
-      "pierce": {"at": 0.14, "travel": 0.2, "hold": 0.78, "gate": 0.08, "homeAnim": "skill_step_home"},
+      "pierce": {"at": 0.14, "travel": 0.2, "hold": 1.18, "gate": 0.26, "homeAnim": "skill_step_home", "catch": [0.07, 0.15],
+        "gateFx": {"fx": "res://assets/sprites/vfx/hero_samurai/rush_ink_pit", "hands": "res://assets/sprites/vfx/hero_samurai/rush_ink_grip", "handsFront": "res://assets/sprites/vfx/hero_samurai/rush_ink_grip_f", "secs": 0.18, "leadOut": 0.40, "wake": 0.34}}, "tailMs": 480,
       "impactMs": 870,
       "motion": "pierce",
       "vfxId": "vfx_karma_rush"

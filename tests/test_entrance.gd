@@ -42,6 +42,7 @@ func _enters(id: String, tap: bool) -> void:
 		var shadow: Node2D = who.get_node("VisualRoot/Shadow") as Node2D
 		var rest: Vector2 = shadow.position if e._rest.is_empty() else e._rest[0]
 		var n: int = 0
+		var brought: Array = e._mine
 		while UnitEntrance.of(who) != null and n < 400:
 			ok(not hud.decision_box.visible, "%s: no skills while he comes in" % id) if n % 20 == 0 else null
 			if tap and n == 12:
@@ -51,6 +52,7 @@ func _enters(id: String, tap: bool) -> void:
 			n += 1
 		ok(n < 20 if tap else absf(float(n) / 60.0 - secs) < 0.2, "%s: %s (%d frames)" % [id, "a tap ends it" if tap else "it takes as long as its clip", n])
 		ok(who.position.distance_to(who._home_pos) < 1.0 and who.current_pose == "idle" and who.visual_root.modulate.a == 1.0, "%s: stands in his place, seen" % id)
+		if tap: ok(brought.all(func(b: Variant) -> bool: return not is_instance_valid(b) or (b as Node).is_queued_for_deletion()), "%s: a tap takes the effects and the dark along" % id)
 		ok(shadow == null or shadow.position.distance_to(rest) < 0.1, "%s: his shadow is under him" % id)
 	var g: int = 0
 	while not hud.decision_box.visible and g < 400: await process_frame; g += 1

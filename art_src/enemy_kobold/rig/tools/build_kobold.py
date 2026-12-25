@@ -123,6 +123,7 @@ def main() -> None:
         rig["smears"] += meta.get("smears", [])
         rig["bursts"].update(meta.get("bursts", {}))
         rig["fx_points"].update(meta.get("fx_points", {}))
+        if meta.get("enter"): rig["enter"] = meta["enter"]
         for key in ("rims", "loops"):
             if meta.get(key): rig.setdefault(key, []).extend(meta[key])
     rig["anims"]["rest"] = {"duration": 1.0, "loop": True, "tracks": [], "fx": {"flame": [[0.0, 1.0, "l"], [1.0, 1.0, "l"]]}}

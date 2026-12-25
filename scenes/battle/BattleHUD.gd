@@ -118,7 +118,7 @@ func sync_combat_actors() -> void:
 	_sync_enemy_header(); _refresh_enemy_hp_text()
 	_skill_btn_map = SkillDeck.rebuild(decision_box, skill_buttons_box, get_tree().root.get_node("DataManager"), fsm.hero_data, fsm, func(sid: String) -> void: fsm.submit_player_action(sid), func() -> void: ActTag.skip(self))
 	_refresh_skill_buttons(fsm.player_ap); StatusStrip.attach(self); KarmaHud.attach(self, fsm)
-	CombatMechHud.attach(self, fsm); PassiveHud.attach(self, fsm); RelicHud.attach(self, fsm); GearHud.attach(self, fsm); AffixHud.attach(self, fsm); SkyHud.attach(self); UnitEntrance.play(hero_actor, fsm)   # EXECUTE, STAGGERED, Perfect Chain, fog; enemy passives; the hero's Relics; a Survival enemy's affixes
+	CombatMechHud.attach(self, fsm); PassiveHud.attach(self, fsm); RelicHud.attach(self, fsm); GearHud.attach(self, fsm); AffixHud.attach(self, fsm); SkyHud.attach(self); UnitEntrance.play(hero_actor, fsm); UnitEntrance.foe(enemy_actor, hero_actor, fsm)   # EXECUTE, STAGGERED, Perfect Chain, fog; enemy passives; the hero's Relics; a Survival enemy's affixes
 
 func _sync_enemy_header() -> void:
 	if _last_wave_idx == fsm.wave_index: return

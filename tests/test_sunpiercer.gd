@@ -109,7 +109,7 @@ func test_data() -> void:
 	chk("the returning arrow and the black sun can only be dodged", parry == [true, true, false, true, true, true, false])
 	chk("every clip has a hit time, every hit can be dodged", clips_ok)
 	chk("every effect sheet and rig point exists", sheets_ok and points_ok)
-	var raw: String = JSON.stringify(rig) + JSON.stringify(e)
+	var raw: String = JSON.stringify(rig) + FileAccess.get_file_as_string("res://data/karma_fx.json") + JSON.stringify(e)
 	var idle_sheets: Array = Array(DirAccess.get_directories_at("res://assets/sprites/vfx/" + ID)).filter(func(n: String) -> bool: return not raw.contains(n))
 	chk("no sheet in his folder is unused (FxWarm opens them all) %s" % str(idle_sheets), idle_sheets.is_empty())
 	chk("the states are there", ["idle", "hurt", "stagger", "stunned", "hurt_stunned", "recover", "defeated"].all(func(n: String) -> bool: return anims.has(n)))
@@ -176,7 +176,7 @@ func test_scene() -> void:
 	for n: Node in sc.find_children("*", "UnitActor", true, false):
 		if not (n as UnitActor).is_player: him = n as UnitActor
 	var g: int = 0
-	while f.current_state != BattleFSM.State.PLAYER_DECISION and g < 3000:
+	while (f.current_state != BattleFSM.State.PLAYER_DECISION or UnitEntrance.of(him) != null) and g < 3000:   # he comes in first, and no turn can start before that
 		await process_frame
 		g += 1
 	f.player_max_hp = 9000; f.player_hp = 9000

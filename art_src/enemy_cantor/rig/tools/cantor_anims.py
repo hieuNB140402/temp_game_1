@@ -2,6 +2,7 @@
 import math
 
 import cantor_attacks
+import cantor_enter
 import cantor_pose as cp
 
 
@@ -94,4 +95,4 @@ def defeated(r) -> dict:
 
 
 def build(r) -> dict:
-    return dict({"idle": idle(r), "hurt": hurt(r), "stagger": stagger(r), "stunned": stunned(r), "hurt_stunned": hurt_stunned(r), "recover": recover(r), "defeated": defeated(r)}, **cantor_attacks.build(r))
+    return dict({"idle": idle(r), "enter": cantor_enter.enter(r, HOVER), "hurt": hurt(r), "stagger": stagger(r), "stunned": stunned(r), "hurt_stunned": hurt_stunned(r), "recover": recover(r), "defeated": defeated(r)}, **cantor_attacks.build(r))

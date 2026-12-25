@@ -82,6 +82,13 @@ def build(cid: str, L: float, r) -> np.ndarray:
     elif cid == "vv_scrape":
         grain = np.clip(np.abs(band(noise(L, r), 0, 70)) * 7, 0, 1)
         place(o, band(noise(L, r), 350, 2600) * (0.25 + 0.75 * grain) * ad(L, 0.02, L * 0.8, 0.9), 0)   # an edge through grit
+    elif cid == "vv_fall":   # her entrance: a body falling down the Pit, only deep air that swells until the stones
+        t = np.arange(N(L)) / SR; swell = (t / L) ** 1.6
+        o += np.tanh(2.2 * band(noise(L, r), 90, 420) * swell) * 0.9 + band(noise(L, r), 380, 1500) * swell ** 1.5 * 0.55
+        o *= np.interp(t, [0, 0.05, L - 0.02, L], [0, 1, 1, 0])
+    elif cid == "vv_stir":   # armour and grit as she pushes herself up, twice
+        for at, l in ((0.0, 0.17), (0.27, 0.24)):
+            g = np.clip(np.abs(band(noise(l, r), 0, 45)) * 8, 0, 1); place(o, np.tanh(1.6 * band(noise(l, r), 260, 1700) * (0.15 + 0.85 * g)) * ad(l, l * 0.35, l * 0.6, 1.0), at)
     elif cid == "vv_wave":
         place(o, blast(L * 0.7, r, 0.7, 0.4, 0) * 0.7, 0)   # it leaves the blade
         place(o, surge(L, r, 90, 900, 0.3, 1.1) * 0.8, 0)
@@ -135,6 +142,9 @@ def build(cid: str, L: float, r) -> np.ndarray:
         place(o, blast(L * 0.85, r, 2.2, 1.0, 34), 0.15)
     elif cid == "vv_plant":
         place(o, blast(L, r, 0.6, 1.1, 10), 0)
+    elif cid == "vv_order":   # her entrance: a black sword driven into the flags behind her, deep and short, grit after it
+        place(o, blast(L, r, 0.8, 0.45, 8), 0)
+        place(o, band(noise(0.09, r), 260, 1500) * ad(0.09, 0.002, 0.05) * 0.5, 0.012)
     elif cid == "vv_whisper":
         place(o, whisper(L, r) * ad(L, L * 0.6, L * 0.4, 1.0) * 0.6, 0)
         place(o, rumble(L, 120, r) * ad(L, L * 0.8, L * 0.2, 1.2) * 0.9, 0)

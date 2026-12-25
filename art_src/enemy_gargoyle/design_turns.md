@@ -27,3 +27,8 @@ Quái thường, pixel art 64×64 (cao 58 ô), 16 bộ phận đã vẽ bù, khu
 
 Đứng thở giữ nguyên (chỉ vá lỗ ở gốc cánh). `gargoyle_anims.py`: trúng đòn, choáng (khuỵu gối chống dao), gục (dao rơi, nứt vỡ thành đá). `wip/attacks.py`: Blade Thrust và Twin Cut
 (nhát đầu nay là cú xé lên), chạy vào bằng chân bám sàn ("march"). Hiệu ứng: `fx/stone.py`, `fx/blade.py`, `fx/trail.py` (vệt chém vẽ từ chính rig, chạy lại khi đổi clip). Demo `build/demo/enemy_review/gargoyle/`.
+
+## Màn ra sân (duyệt 2026-12-25)
+
+"Tượng đá vỡ tại chỗ", 1,2 giây: clip `enter` trong `gargoyle_anims.py` (`STATUE`, `WAKES` 0,52 s là lúc vỏ vỡ), hiệu ứng `fx/waking.py <rig dir> <out dir>` (tượng, vết nứt và mảnh vỡ
+vẽ từ chính rig bằng `fx/rigpic.py`: chạy lại khi đổi `STATUE`, rồi `pack.py`). `rig.json` `enter.still`: tượng đứng sẵn từ khung hình đầu cho tới lượt nó. Demo `build/demo/entrance/beasts/1_gargoyle*`.

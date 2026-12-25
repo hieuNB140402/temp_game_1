@@ -161,7 +161,7 @@ func step_combat(delta_ms: int) -> void:
 	if delta_ms <= 0: return
 	_state_elapsed_ms += delta_ms
 	match current_state:
-		State.PLAYER_ACTION: _step_action_timeline(_active_skill, SkillEffects.land_ms(_active_skill, PLAYER_IMPACT_MS), PLAYER_ACTION_DURATION_MS + SkillEffects.timeline_extra_ms(_active_skill))
+		State.PLAYER_ACTION: _step_action_timeline(_active_skill, SkillEffects.land_ms(_active_skill, PLAYER_IMPACT_MS), PLAYER_ACTION_DURATION_MS + SkillEffects.timeline_extra_ms(_active_skill) + int(_active_skill.get("tailMs", 0)))
 		State.TURN_START: moves.rest_over(self)
 		State.ENEMY_TELEGRAPH:
 			if _state_elapsed_ms >= moves.hold_ms(self): _begin_enemy_hit_resolve()

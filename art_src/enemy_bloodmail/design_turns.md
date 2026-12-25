@@ -34,3 +34,7 @@ In 2 and 3 it never leaves its place (`approach` "none"): give such a hit no `"e
 - What stands inside: joined to the hips, no larger than the armour, in layers.
 - The giant: first sculpted ("cảm giác ống"), then plated, then inked; what was right in the end was the armour's own model dyed red. For a larger double of a figure, use its own rig.
 - Sounds: whole recordings, cut and slowed and little else. The first mix, ground and driven through resonances, was refused.
+
+## It comes in (approved 2026-12-25, Task 20.148)
+1.3 s. Blood runs in along the joints of the floor and stands up as a man; the plates slide in over the stones and close on it from the feet up, the helmet rolls in, the glaive flies into the hand last; the cracks burn twice and dim.
+`rig/tools/bm_enter.py` (`assemble()` carries every part on its own), `fx/enter.py` (`enter_blood`). Its own recordings. Demo `build/demo/entrance/huyet_giap/`.

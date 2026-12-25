@@ -327,7 +327,7 @@ func _initialize() -> void:
 		chk("%s has its own rig clip (%s) and effect, and its motion is known" % [sid2, clip2], rig2.has(clip2) and (KarmaVfx.has_vfx(str(sk2.get("vfxId", ""))) or not FxLayers.layers(str(sk2.get("vfxId", ""))).is_empty()) and ["", "march", "stay", "pierce", "shadow_step", "leap"].has(motion2))
 		# the action is 0.85 s plus how much later than 340 ms the blow lands (SkillEffects.timeline_extra_ms); a clip on the spot or a leap lasts its stayMs
 		var dur2: float = float((rig2[clip2] as Dictionary)["duration"])
-		var act2: float = 0.85 + maxf(0.0, float(int(sk2.get("impactMs", 340)) - 340)) / 1000.0
+		var act2: float = 0.85 + maxf(0.0, float(int(sk2.get("impactMs", 340)) - 340) + int(sk2.get("tailMs", 0))) / 1000.0
 		var fits2: bool = dur2 <= float(sk2.get("stayMs", 850)) / 1000.0 + 0.005 if ["stay", "leap"].has(motion2) else dur2 <= act2 + 0.005
 		if motion2 == "march":   # SkillMotion._march plays the whole road by itself: the clip is as long as the road, ends at home, and he is back before the enemy's wind-up (0.45 s after the action) is over
 			var road2: Array = sk2.get("march", []) as Array

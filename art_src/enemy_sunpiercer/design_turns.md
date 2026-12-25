@@ -28,3 +28,7 @@ An arrow says how it ended through an effect `event` (`arrow_burst`, `arrow_ston
 - Real joints: "chỉnh lại các khớp tay, gối cho thật hơn", then the arm while drawing (no V folded in front of the chest). The knee plates turn with the knee.
 - Arrows out of the sky fall straight down.
 - Sounds: a bow that creaks and a string that cracks, a short dead stab, only then fire. No human voice: a furnace drawing breath, charcoal splitting.
+
+## His entrance (Task 20.145, approved 2026-12-25)
+Clip `enter`, 1.3 s, `rig/tools/archer_enter.py`: nothing of the rig is seen before `THERE` (0.90 s), until then he is the sheet `enter_ash` (`fx/gather.py <vfx dir> <source dir> <rig dir>`, run by `build.sh`), made from the clip's pose at `THERE`.
+The whirl is `ribbons()`: a turning skin with a front and a back. Drawn as dots it was dust, as lines it was twigs. Its colour is `SOOT`, as dark as his armour (the owner).

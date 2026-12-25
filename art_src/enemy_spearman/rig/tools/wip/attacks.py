@@ -150,8 +150,41 @@ def twin_chop(rig: vp.Rig) -> dict:
     return _run_clip(rig, keys, near, far, 0.72, None, lambda t: WAY)   # he is already there
 
 
+# He comes in (UnitEntrance): out of the gate he guards. The gate stands behind his place (GATE px right of it, fx/gate.py), its bars up.
+GATE = 100.0          # rig px he walks: two heavy steps
+WALK = [[0.08, 0.0], [0.14, 0.06], [0.32, 0.46], [0.40, 0.52], [0.58, 0.96], [0.64, 1.0]]
+SLAM = 0.70           # the bars hit the threshold behind him
+
+
+def _out(t: float) -> float:
+    for (a, u), (b, v) in zip(WALK, WALK[1:]):
+        if t <= b: return GATE * (u + (v - u) * max(0.0, min(1.0, (t - a) / (b - a))))
+    return GATE
+
+
+def enter(rig: vp.Rig) -> dict:
+    """The guard of the gate: two heavy steps out of the dark, spear upright, wings held close; the bars fall behind him and he does not turn round, he
+    only plants himself and levels the spear at whoever wants to leave; then he stands."""
+    close = {"torso": (0, 0, -5), "head": (0, 0, 3), "wing_left": (0, 0, 24), "wing_right": (0, 0, -22), "arm_left_upper": (0, 0, 8), "tail": (0, 0, 5)}
+    def walk(x, y, lean, arm): return sa._add(close, {"pelvis": (x, y, 0), "torso": (0, 0, lean), "arm_left_upper": (0, 0, arm), "arm_left_forearm": (0, 0, -arm * 0.4), "loincloth": (0, 0, 5)})
+    plant = {"pelvis": (6, 16, 0), "torso": (0, 0, -5), "head": (0, 0, 5), "wing_left": (0, 0, 10), "wing_right": (0, 0, -8), "arm_left_upper": (0, 0, 10), "arm_left_forearm": (0, 0, 8),
+             "tail": (0, 0, -5), "loincloth": (0, 0, 7)}
+    bar = {"pelvis": (-6, 20, -2), "torso": (0, 0, -9), "scarf": (0, 0, 4), "head": (-3, 0, 6), "wing_left": (0, 0, -22), "wing_right": (0, 0, 18), "arm_left_upper": (0, 0, -20),
+           "arm_left_forearm": (0, 0, -8), "tail": (0, 0, 8), "loincloth": (0, 0, 9)}
+    keys = [(0.0, walk(0, 6, 0, 0), "s", H(342, 484, -3)), (0.2, walk(-4, -2, -2, -14), "s", H(340, 474, -5)), (0.33, walk(0, 14, -2, 0), "i", H(342, 493, -2)),
+            (0.46, walk(-4, -1, -2, 14), "s", H(340, 475, -5)), (0.6, walk(0, 15, -2, 4), "i", H(342, 494, -2)), (SLAM + 0.02, plant, "s", H(350, 490, -14, -4)),
+            (SLAM + 0.16, bar, "o", H(334, 484, -68, -16)), (SLAM + 0.32, sa._add(bar, {"pelvis": (0, 2, 0)}), "s", H(332, 485, -69, -16)), (1.3, {}, "s", REST)]
+    near = [(-2, 0.1, 0, 0), (0.33, 2, -GATE, 0)]
+    far = [(-2, 0.37, 0, 0), (0.6, 2, -GATE, 0)]
+    clip = dict(_run_clip(rig, keys, near, far, 0.0, None, _out), next="idle")
+    del clip["hit"]
+    return clip
+
+
 def build(rig: vp.Rig, warn: list) -> dict:
-    return {"atk_sthrust_1": spear_thrust(rig), "atk_scombo_1": twin_stab(rig), "atk_scombo_2": twin_chop(rig)}
+    return {"atk_sthrust_1": spear_thrust(rig), "atk_scombo_1": twin_stab(rig), "atk_scombo_2": twin_chop(rig), "enter": enter(rig)}
 
 
-META: dict = {}
+_D = GATE * DISPLAY
+META: dict = {"enter": {"hidden": 0.1, "walks": True, "path": [[t, round(_D * (1 - u), 1), 0] for t, u in [[0.0, 0.0]] + WALK], "shakes": [[0.33, 3.0, 0.1], [0.6, 3.0, 0.1], [SLAM, 8.0, 0.2]],
+                        "still": ["res://assets/sprites/vfx/enemy_spearman/gate_waits", round(_D, 1), 0]}}

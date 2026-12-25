@@ -113,7 +113,7 @@ func test_data() -> void:
 	chk("he never leaves his place", ok_all[3])
 	for l: Variant in (rig.get("loops", []) as Array) + (rig.get("fx_loops", []) as Array):
 		if l is Dictionary: used[str((l as Dictionary).get("sheet", "")).get_file()] = true
-	var raw: String = JSON.stringify(rig)
+	var raw: String = JSON.stringify(rig) + FileAccess.get_file_as_string("res://data/karma_fx.json")   # his entrance is layers there
 	var idle_sheets: Array = Array(DirAccess.get_directories_at("res://assets/sprites/vfx/enemy_lantern_warlock")).filter(func(n: String) -> bool: return not used.has(n) and not raw.contains(n))
 	chk("no sheet in his folder is unused (FxWarm opens them all) %s" % str(idle_sheets), idle_sheets.is_empty())
 	chk("the states are there", ["idle", "hurt", "stagger", "stunned", "hurt_stunned", "recover", "defeated"].all(func(n: String) -> bool: return anims.has(n)))
@@ -191,7 +191,7 @@ func test_scene() -> void:
 	for n: Node in sc.find_children("*", "UnitActor", true, false):
 		if not (n as UnitActor).is_player: him = n as UnitActor
 	var g: int = 0
-	while f.current_state != BattleFSM.State.PLAYER_DECISION and g < 3000:
+	while (f.current_state != BattleFSM.State.PLAYER_DECISION or UnitEntrance.of(him) != null) and g < 3000:   # he walks in first, and no turn can start before that
 		await process_frame
 		g += 1
 	var home: float = him.position.x

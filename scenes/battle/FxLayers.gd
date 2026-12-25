@@ -168,8 +168,9 @@ static func _beat(host: Node, d: Dictionary, ctx: Dictionary = {}) -> bool:
 	return false
 
 
-static func _dim(arena: Node, a: Array) -> void:
-	if arena == null or not is_instance_valid(arena): return
+## Returns the sheet of darkness, for one who may have to end it early (UnitEntrance).
+static func _dim(arena: Node, a: Array) -> Polygon2D:
+	if arena == null or not is_instance_valid(arena): return null
 	var sheet := Polygon2D.new()
 	sheet.polygon = PackedVector2Array([Vector2(-800, -800), Vector2(1900, -800), Vector2(1900, 2800), Vector2(-800, 2800)])
 	sheet.color = Color(0.0, 0.0, 0.0, 0.0)
@@ -181,3 +182,4 @@ static func _dim(arena: Node, a: Array) -> void:
 	tw.tween_interval(float(a[2]))
 	tw.tween_property(sheet, "color:a", 0.0, float(a[3]))
 	tw.tween_callback(sheet.queue_free)
+	return sheet

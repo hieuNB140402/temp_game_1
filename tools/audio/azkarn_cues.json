@@ -32,6 +32,12 @@
     0,
     3870
    ]
+  ],
+  "enter": [
+   [
+    0,
+    1300
+   ]
   ]
  },
  "_doc": "Sound cues of Azkarn, Người Giữ Giờ Chết (Keeper of the Dead Hour): one file per id. tools/audio/synth_azkarn.py mixes them from recordings, tools/audio/wire_enemy_cues.py wire <folder> --manifest tools/audio/azkarn_cues.json wires data/audio.json \"enemies\". clips: rig clip -> ms from the clip's start. priority 1 = core, 2 = optional.",
@@ -51,6 +57,9 @@
     ],
     "atk_lamps_1": [
      10
+    ],
+    "enter": [
+     1500
     ]
    },
    "priority": 2,
@@ -128,6 +137,9 @@
     ],
     "atk_frost_1": [
      2330
+    ],
+    "enter": [
+     1360
     ]
    },
    "priority": 1,
@@ -156,6 +168,9 @@
    "clips": {
     "atk_miss_1": [
      1520
+    ],
+    "enter": [
+     1345
     ]
    },
    "priority": 1,
@@ -240,6 +255,9 @@
    "clips": {
     "atk_wind_3": [
      750
+    ],
+    "enter": [
+     1820
     ]
    },
    "priority": 1,
@@ -354,6 +372,13 @@
     "atk_lamps_3": [
      120,
      1400
+    ],
+    "enter": [
+     300,
+     500,
+     670,
+     810,
+     930
     ]
    },
    "priority": 1,
@@ -431,6 +456,12 @@
     "atk_ninety_1": [
      1950,
      2420
+    ],
+    "enter": [
+     60,
+     400,
+     720,
+     960
     ]
    },
    "priority": 1,

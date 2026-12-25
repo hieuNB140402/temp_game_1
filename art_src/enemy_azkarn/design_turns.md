@@ -35,3 +35,7 @@ PLAN Task 20.110, duyệt từng phần cùng chủ dự án ngày 2026-12-25. i
 ## Dựng lại
 
 `build.sh <venv python> <thư mục làm việc> [project]` (khoảng 2 phút), rồi `godot --headless --path <project> --import`. Âm thanh: `tools/audio/synth_azkarn.py <out> [id...]`, `tools/audio/wire_enemy_cues.py wire <out> --manifest tools/audio/azkarn_cues.json`, `python3 -I tools/audio/mono_import.py`. Quay phim: `tools/rig/azkarn_attack_shot.gd`, `azkarn_state_shot.gd`.
+
+## Ra sân (Task 20.149, 2026-12-25): Đèn tắt, nhịp lặng, 2,6 giây
+Năm ngọn đèn tắt dần, càng lúc càng nhanh (`OUT`), ánh sáng mỗi ngọn thắp một khắc của vòng giờ; vòng khép thì tắt (1,09), tối và im tới 1,36; giờ điểm, ông đã đứng đó bên lưỡi hái dựng đứng, rồi quét lưỡi hái qua phía trước về thế thủ (2,03).
+- `rig/tools/azkarn_enter.py`, `fx/enter.py` (sheet `enter_lamps`, `enter_gather`, `enter_dark`, `enter_cut`). Tiếng đều là tiếng ông đã có. Duyệt ngay bản đầu.

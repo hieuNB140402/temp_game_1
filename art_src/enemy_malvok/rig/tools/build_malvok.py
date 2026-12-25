@@ -195,6 +195,7 @@ def main() -> None:
         malvok_clean.hide(rig["anims"])
     else:
         rig["anims"] = {"idle": {"duration": 2.0, "loop": True, "tracks": []}}
+    if WITH_ANIMS: import malvok_enter; rig["enter"] = malvok_enter.META
     rig["eyes"] = find_eyes(parts)
     # effect anchors measured on the part textures (joint-space px): the free claw's fingertips and a point up its fingers, the tail's
     # last curl and a point along the straight length before it, the front horn's tip, the mouth, the sole of the front foot

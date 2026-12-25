@@ -355,6 +355,8 @@ def build(parts: dict, grid: int, tip=(0.0, 0.0), sizes=None, k: float = 1.0) ->
     import malvok_attacks   # the reworked ones, over the old
     anims.update(malvok_attacks.build(rig, {"heave": heave, "high": high, "creep": creep, "dip": dip, "over": over, "hit": hit, "sink": sink, "jerk": jerk,
                                             "yank": yank, "settle": settle}))
+    import malvok_enter   # how he comes into a fight
+    anims["enter"] = malvok_enter.enter(rig, {"high": high, "creep": creep, "dip": dip, "over": over, "hit": hit, "sink": sink, "jerk": jerk})
     return anims
 
 

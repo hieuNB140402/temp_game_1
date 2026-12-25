@@ -114,6 +114,13 @@
      "delays": [
       1612
      ]
+    },
+    {
+     "skill": "",
+     "event": "enter",
+     "delays": [
+      1863
+     ]
     }
    ]
   },
@@ -345,7 +352,16 @@
    "length": "0.7 s",
    "feel": "hút vào rồi nổ trầm",
    "volumeDb": 0.0,
-   "pitchVariance": 0.04
+   "pitchVariance": 0.04,
+   "also": [
+    {
+     "skill": "",
+     "event": "enter",
+     "delays": [
+      1905
+     ]
+    }
+   ]
   },
   {
    "id": "vv_motes",
@@ -380,6 +396,13 @@
      "event": "start",
      "delays": [
       1708
+     ]
+    },
+    {
+     "skill": "",
+     "event": "enter",
+     "delays": [
+      452
      ]
     }
    ]
@@ -537,7 +560,16 @@
    "length": "0.6 s",
    "feel": "đá nứt, nổ trầm",
    "volumeDb": -1.0,
-   "pitchVariance": 0.04
+   "pitchVariance": 0.04,
+   "also": [
+    {
+     "skill": "",
+     "event": "enter",
+     "delays": [
+      1985
+     ]
+    }
+   ]
   },
   {
    "id": "vv_clash",
@@ -581,6 +613,53 @@
    "feel": "hai lưỡi thép chạm nhau rồi nghiến qua, khô, nặng",
    "volumeDb": 0.0,
    "pitchVariance": 0.03
+  },
+  {
+   "id": "vv_fall",
+   "skill": "",
+   "event": "enter",
+   "delays": [
+    0
+   ],
+   "priority": 1,
+   "moment": "Ra sân: rơi xuống Vực Tro Tàn",
+   "length": "0.47 s",
+   "feel": "gió trầm dồn lên rồi tắt lúc chạm đá",
+   "volumeDb": -3.0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "vv_order",
+   "skill": "",
+   "event": "enter",
+   "delays": [
+    658,
+    748,
+    828,
+    898,
+    958,
+    1018
+   ],
+   "priority": 1,
+   "moment": "Ra sân: kiếm đen của Dòng Tu ném theo, cắm quanh cô",
+   "length": "0.34 s",
+   "feel": "trầm, ngắn, khô, vụn đá rơi",
+   "volumeDb": -8.0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "vv_stir",
+   "skill": "",
+   "event": "enter",
+   "delays": [
+    1110
+   ],
+   "priority": 1,
+   "moment": "Ra sân: gượng dậy hai lần",
+   "length": "0.55 s",
+   "feel": "giáp cọ sạn, khẽ",
+   "volumeDb": -13.0,
+   "pitchVariance": 0.05
   }
  ]
 }

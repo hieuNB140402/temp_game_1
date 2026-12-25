@@ -30,3 +30,9 @@ Hero thứ 4, hạng S, hai dạng. Dữ liệu của chủ dự án (`source/`)
 - Âm thanh: `sound/owner_slash.py`, rồi `tools/audio/synth_valeria.py <out>`, rồi `tools/audio/wire_cues.py wire <out> --manifest tools/audio/valeria_cues.json`.
   Mốc trong `valeria_cues.json` là thời gian thật, đã cộng các nhịp khựng khung. Mỗi chiêu có `"impact": "none"` để tắt tiếng trúng chung.
 - Quay thử: `tools/rig/valeria_shot.gd` (ui, half, skill, hold, sound).
+
+## Màn ra sân (2026-12-25, Task 20.143)
+
+- Bản duyệt là bản 3: rơi xuống Vực Tro Tàn, sáu kiếm đen của Dòng Tu ném theo, gượng dậy hai lần, một nhát hất làm vỡ hết. Bản 1 (kéo lê kiếm đi vào) và bản 2 (kiếm cắm theo gót chân) bị thay vì chủ dự án muốn cảm giác bị phản bội và đúng truyện.
+- Clip `enter` và đường rơi `ENTER_ROAD`, rung `ENTER_SHAKES` trong `valeria_anims.py`; `build_valeria.py` ghi vào `rig.json` `enter`. Hiệu ứng: `fx/states.py <out> enter_crash enter_swords enter_ashfall enter_glare enter_embers`, rồi `art_src/enemy_veyrath/fx/pack.py` trên thư mục chỉ có các sheet đó.
+- `ORDER` (chỗ, giờ, độ nghiêng của từng kiếm) phải khớp với `ENTER_SHAKES` và mốc `vv_order` trong `tools/audio/valeria_cues.json`.

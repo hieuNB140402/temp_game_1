@@ -65,3 +65,10 @@ và GIF demo). Hiệp sĩ rồng, kiếm lớn tay trái (phía hero), áo choà
 Đứng thở giữ nguyên. Dựng: `python -I rig/tools/build_vaelor.py source <out>` (không cần `VAELOR_EXTRA`; `wip/` là bản cũ). `vaelor_solve.py` giải dáng từng khung, `vaelor_states.py` các trạng thái, `vaelor_attacks.py` bốn chiêu,
 `vaelor_walk.py` bước hiệp sĩ (hai bước chậm, bước ba lao), `vaelor_hand.py` bàn tay xòe vuốt. Hiệu ứng: `fx/states.py`, `ground.py`, `trail.py` (vẽ từ rig, chạy lại khi đổi clip), `rift.py` (Void Wave: khe nứt, ấn tròn, gai đá trước và sau hero),
 `roar.py` (Dragon Roar: vòng gầm dày, hero đứng bên trong). Gai đá đâm đúng khung hero mất máu, né hoàn toàn thoát vùng gai. Demo `build/demo/enemy_review/vaelor/`.
+
+## Màn ra sân (duyệt 2026-12-25, Task 20.148)
+
+1,6 giây, "Trồi ra từ khe nứt, cắm kiếm": khe lửa chạy từ mép phải vào rồi toác ra; kiếm, sừng và bàn vuốt trồi lên, hắn bấu mép đá kéo mình lên, ghìm kiếm ra sau đầu, bổ cả thân xuống cắm đúng đầu khe: đá sụt thành hố, lửa tắt
+từ lưỡi kiếm ra xa và khe khép lại. `rig/tools/vaelor_enter.py` (`RIFT` giữ các mốc, `DEPTH` độ sâu), `fx/enter.py` (`enter_rift_back`, `enter_rift_front`; lưỡi lửa là `fire()`, dung nham là `lava()`), `fx/trail.py` (`enter_arc`). Tiếng của chính hắn.
+Ba bản: lửa phải chi tiết, cú bổ phải nặng, tay không được xoay tròn. Hai lỗi tay: bàn tay kiếm đi sát vai thì cả tay vòng ra sau lưng (giữ nó ở phía trước); khớp kết thúc ở 360 độ thì game quay ngược cả vòng khi nối sang thế đứng (trừ đi cho về 0).
+Demo `build/demo/entrance/vaelor/`.

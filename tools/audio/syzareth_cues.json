@@ -44,6 +44,16 @@
     1500,
     1500
    ]
+  ],
+  "enter": [
+   [
+    0,
+    950
+   ],
+   [
+    2860,
+    1300
+   ]
   ]
  },
  "_doc": "Sound cues of Syzareth, Kẻ Khép Hai Vầng (the Joined Eclipse): one file per id. tools/audio/synth_syzareth.py mixes them from recordings, tools/audio/wire_enemy_cues.py wire <folder> --manifest tools/audio/syzareth_cues.json wires data/audio.json \"enemies\". clips: rig clip -> ms from the clip's start. priority 1 = core, 2 = optional.",
@@ -164,6 +174,9 @@
    "clips": {
     "atk_hunt_1": [
      1250
+    ],
+    "enter": [
+     480
     ]
    },
    "priority": 1,
@@ -192,6 +205,9 @@
    "clips": {
     "atk_hunt_2": [
      460
+    ],
+    "enter": [
+     2180
     ]
    },
    "priority": 1,
@@ -251,6 +267,9 @@
    "clips": {
     "atk_through_3": [
      680
+    ],
+    "enter": [
+     1880
     ]
    },
    "priority": 1,
@@ -265,6 +284,9 @@
    "clips": {
     "atk_devour_1": [
      300
+    ],
+    "enter": [
+     1270
     ]
    },
    "priority": 1,
@@ -546,6 +568,9 @@
    "clips": {
     "atk_syzygy_1": [
      300
+    ],
+    "enter": [
+     0
     ]
    },
    "priority": 1,
@@ -636,6 +661,9 @@
    "clips": {
     "atk_syzygy_7": [
      700
+    ],
+    "enter": [
+     1720
     ]
    },
    "priority": 1,
@@ -672,6 +700,20 @@
    "feel": "kính nặng, khô",
    "volumeDb": -1,
    "pitchVariance": 0.0
+  },
+  {
+   "id": "enter_scream",
+   "clips": {
+    "enter": [
+     2860
+    ]
+   },
+   "priority": 1,
+   "moment": "Ra sân",
+   "length": "",
+   "feel": "",
+   "volumeDb": 2,
+   "pitchVariance": 0.03
   }
  ]
 }

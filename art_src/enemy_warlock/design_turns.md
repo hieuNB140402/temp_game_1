@@ -31,3 +31,7 @@ Dữ liệu của chủ dự án: một ảnh 64 x 64 (`source/full.png`, gốc 
 
 Âm tạm: `tools/audio/warlock_cues.json` + `synth_warlock.py` (18 âm). Quay demo: `tools/rig/warlock_{idle,hurt,stagger,staggera,death,attack}_shot.gd`.
 Demo đã duyệt: `build/demo/lantern_warlock/`.
+
+## His entrance (Task 20.145, approved 2026-12-25)
+Clip `enter`, 1.3 s, `rig/tools/warlock_enter.py` (steps, path, moment of the flare). Build the rig first: it writes `_enter.json` (where the flame is each frame), which `fx/procession.py <source/full.png> <_enter.json> <vfx dir>` needs; then `pack.py`.
+Sheets `enter_mist` (in front) and `enter_dead` (behind him). The owner wants the dead all but lost in the dark (`GHOST`, `FAINT`) until the fire leaps up.

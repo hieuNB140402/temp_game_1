@@ -52,14 +52,16 @@ def hand(im, x, y, h, lean, close, sg, k=1.0, dim=0):
     for u, v, a, segs in ((-2.9, 5.0, -0.34, (4.2, 3.4, 3.0)), (-1.0, 5.9, -0.10, (5.0, 4.0, 3.2)), (1.1, 5.8, 0.12, (4.8, 3.8, 3.2)), (3.0, 4.8, 0.36, (3.8, 3.0, 2.6))): finger(u, v, a, segs, 1.35)
 
 GS, GC = (76, 116), (58.0, 60.0)
-def gate():
+def gate(slow=False):
     """Stage one, on both sides: the ground cracks red, tears open into a pit with ink curling off its lip, stays, and closes."""
     S, C = GS, GC; yy, xx = np.mgrid[0:S[0], 0:S[1]] + 0.5; n1, n2 = noise((500, S[1] + 200), 9, 5), noise((500, S[1] + 200), 4, 6); r = random.Random(3); out = []
     a = np.degrees(np.arctan2((yy - C[1]) * 4.6, xx - C[0])) % 360; sw = noise((60, 760), 7, 11)
     tg = [(q, r.uniform(7, 15), r.uniform(3.2, 5.0), r.uniform(0, 6.28), r.uniform(9, 13)) for q in np.linspace(-35, 35, 12)]
     e = [(r.uniform(0.03, 0.28), C[0] + r.uniform(-34, 34), C[1] - r.uniform(0, 8), r.uniform(-8, 8), r.uniform(-120, -45), r.uniform(0.15, 0.34)) for _ in range(46)]
-    for f in range(33):
-        t = f * DT; im = canvas(S); w = 1 - (1 - min(1, (t + DT) / 0.05)) ** 2; o = np.clip((t - 0.016) / 0.05, 0, 1); o = 1 - (1 - o) ** 2; cl = np.clip((t - 0.27) / 0.12, 0, 1) ** 1.6; W, H = 38 * w * (1 - 0.75 * cl) + 0.5, 8.5 * o * (1 - cl) + 0.8
+    k_open, k_shut, k_close, wide, deep, crack = (0.10, 0.66, 0.18, 42, 10.5, 0.055) if slow else (0.05, 0.27, 0.12, 38, 8.5, 0.03)     # slow: Hell Rush, long enough to look into it
+    if slow: e += [(b + r.uniform(0.2, 0.4), x, y, vx, vy, l) for b, x, y, vx, vy, l in e]
+    for f in range(52 if slow else 33):
+        t = f * DT; im = canvas(S); w = 1 - (1 - min(1, (t + DT) / k_open)) ** 2; o = np.clip((t - k_open * 0.32) / k_open, 0, 1); o = 1 - (1 - o) ** 2; cl = np.clip((t - k_shut) / k_close, 0, 1) ** 1.6; W, H = wide * w * (1 - 0.75 * cl) + 0.5, deep * o * (1 - cl) + 0.8
         d = np.hypot((xx - C[0]) / W, (yy - C[1]) / H) + (n2[20:20 + S[0], int(t * 30):int(t * 30) + S[1]] - 0.5) * 0.16 * o
         if o > 0 and cl < 1:                            # ink curling off the far lip
             val = np.full(S, -1.0); tongues(val, (C[0], C[1] - H * 0.55), t, [(x * W / 38, h, ww, ph, sp) for x, h, ww, ph, sp in tg], n1[int(t * 100):int(t * 100) + S[0], :S[1]], o * (1 - cl) + 1e-3, 0, -0.0035)
@@ -67,21 +69,23 @@ def gate():
         fill(im, d < 1.0, INK); sp = sw[np.clip((d * 30).astype(int), 0, 59), np.clip((a + 220 * d + t * 260).astype(int) % 380, 0, 759)]      # the depth turns, its light red
         fill(im, (d < 0.80) & (sp > 0.50), DARK[0]); fill(im, (d < 0.74) & (sp > 0.60), DARK[1]); fill(im, (d < 0.60) & (sp > 0.70), DARK[2])
         fill(im, (d < 1.0) & (d > 0.86), DARK[2]); fill(im, (d < 1.02) & (d > 0.94), DARK[3]); fill(im, (d < 1.02) & (d > 0.92) & (yy > C[1]) & (sp > 0.45), DARK[4])
-        if t < 0.03: fill(im, d < 1.0, DARK[5] if f < 1 else DARK[4])                                      # the crack
+        if t < crack: fill(im, d < 1.0, DARK[5] if f < 1 else DARK[4])                                      # the crack
         sparks(im, t, e, DARK); out.append(im)
     while not (out[-1][..., 3] > 0).any(): out.pop()
     return out, C
 
 HS, HC = (104, 104), (52.0, 90.0); PULL = 0.13       # he starts to sink 0.13 s after the pit starts to open
-def hands(front):
+def hands(front, slow=False):
     """Stage two, only where he stands: a few hands come up, take hold of him and draw him down with them."""
     S, C = HS, HC; yy, xx = np.mgrid[0:S[0], 0:S[1]] + 0.5; out = []
     # x, foot, height, lean, birth, way, size, dim
     rows = [(-19, 4, 27, 0.26, 0.05, 1, 1.12, 0), (20, 5, 22, -0.30, 0.058, -1, 1.12, 0)] if front else [(6, -4, 58, -0.04, 0.05, -1, 0.82, 1), (-27, -1, 45, 0.24, 0.035, 1, 1.0, 0), (28, -1, 40, -0.26, 0.048, -1, 1.0, 0)]
-    for f in range(20):
+    late, rise, grip, close, pull, sink = (2.6, 0.13, 0.12, 0.07, 0.40, 0.18) if slow else (1.0, 0.06, 0.045, 0.035, PULL - 0.01, 0.075)
+    for f in range(38 if slow else 20):
         t = f * DT; im = canvas(S)
         for x, fy, h, l, b, sg, k, dim in rows:
-            z = min(1, max(0, t - b) / 0.06); down = min(1, max(0, t - PULL + 0.01) / 0.075) ** 1.25; up = h * (1 - (1 - z) ** 2.2) * (1 - down); cl = min(1, max(0, t - b - 0.045) / 0.035)
+            b *= late; strain = slow and b + grip + close < t < pull; h += 1.6 * math.sin(t * 60 + x) * strain; l += 0.035 * math.sin(t * 45 + x) * strain
+            z = min(1, max(0, t - b) / rise); down = min(1, max(0, t - pull) / sink) ** 1.25; up = h * (1 - (1 - z) ** 2.2) * (1 - down); cl = min(1, max(0, t - b - grip) / close)
             if up > 4:
                 L = canvas(S); hand(L, C[0] + x, C[1] + fy, up, l, cl, sg, k, dim); m = (L[..., 3] > 0) & (yy < C[1] + fy - 1 + 1.5 * np.sin(xx)); im[m] = L[m]
         out.append(im)

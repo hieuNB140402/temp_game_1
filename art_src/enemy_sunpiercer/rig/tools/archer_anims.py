@@ -5,7 +5,7 @@ import math
 import archer_pose as ap
 
 IDLE_SEC = 3.6
-MODULES = ("archer_states", "archer_attacks")
+MODULES = ("archer_states", "archer_attacks", "archer_enter")
 META: list = []
 
 

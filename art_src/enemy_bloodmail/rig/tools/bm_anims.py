@@ -1,5 +1,6 @@
 """Bloodmail's clips (bm_pose.py has the words of a spec)."""
 import bm_attacks
+import bm_enter
 import bm_pose as bp
 from bm_pose import clip, span
 
@@ -92,4 +93,5 @@ def defeated(r) -> dict:
     return clip(r, keys, d, False, {"spurt": pulse(0.02, d), "gush": pulse(T + 0.03, d), "last": pulse(T + 0.16, d), "dust": pulse(T + 0.24, d), "fade": [[0.0, 0.0, "l"], [1.75, 0.0, "l"], [2.5, 1.0, "s"], [d, 1.0, "l"]]}, post=bp.collapse(r, drops))
 
 
-def build(r) -> dict: return {"idle": idle(r), "hurt": hurt(r), "stagger": stagger(r), "stunned": stunned(r), "hurt_stunned": hurt_stunned(r), "recover": recover(r), "defeated": defeated(r), **bm_attacks.build(r, STAND)}
+def build(r) -> dict: return {"idle": idle(r), "hurt": hurt(r), "stagger": stagger(r), "stunned": stunned(r), "hurt_stunned": hurt_stunned(r), "recover": recover(r), "defeated": defeated(r), **bm_attacks.build(r, STAND),
+                               "enter": bm_enter.enter(r, STAND, {"hip": (0, 0.5, 0), "tor": -1.2, "head": 0.8, "gl": (GX - 0.3, GY + 0.6, GA - 1.0), "fu": 2, "ff": -3, "pn": 2, "pf": -2})}   # it ends as the idle begins

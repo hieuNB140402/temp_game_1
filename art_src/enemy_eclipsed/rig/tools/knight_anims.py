@@ -6,7 +6,7 @@ import knight_pose as kp
 
 IDLE_SEC = 3.6
 PLANT = (480.0 + (-2.2 - 68.0) * 4, 760.0 + 1.0)   # where the sword's point stands (rig px): on the stones, before his front foot
-MODULES = ("knight_states", "knight_attacks")
+MODULES = ("knight_states", "knight_attacks", "knight_enter")
 META: list = []
 
 

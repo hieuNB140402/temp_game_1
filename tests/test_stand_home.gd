@@ -89,7 +89,9 @@ func _initialize() -> void:
 		hud.enemy_actor.position.x -= 330.0; hud.hero_actor.position.x += 140.0
 		hud._last_wave_idx = -1
 		hud.sync_combat_actors()
-		for i: int in range(60): await process_frame
+		for i: int in range(240):   # 60 frames, or as long as he takes to come in (UnitEntrance)
+			if i >= 60 and UnitEntrance.of(hud.enemy_actor) == null: break
+			await process_frame
 		ok(absf(hud.enemy_actor.position.x - spot[1]) < 3.0 and absf(hud.enemy_actor._home_pos.x - spot[1]) < 3.0, "the next enemy on %s: stands %d px off" % [SIZES[vi], roundi(hud.enemy_actor.position.x - spot[1])])
 		ok(absf(hud.hero_actor._home_pos.x - spot[0]) < 3.0, "the hero's own spot at the next enemy on %s" % SIZES[vi])
 	print("STANDTEST pass=%d fail=%d" % [checks - fails, fails])

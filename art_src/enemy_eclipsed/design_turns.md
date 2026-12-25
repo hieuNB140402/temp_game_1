@@ -33,3 +33,7 @@ backwards; in a thrust shoulder, elbow and blade are one line); no disc on the h
 
 ## Where he fights
 He leads chapter 5 (the first normal fight of each stage) and is one of six in the modes' NORMAL pools; not in chapters 1 to 3 (the owner, 2026-12-24).
+
+## He comes in (approved 2026-12-25, Task 20.148)
+1.25 s. He leaps in from the right as in a charge, the sword over his head and down before the rank, its point in the stone; the dead sun flares once, black spikes with a thin burning rim; one step back leaves room beside him for a man and a shield, and he holds it.
+`rig/tools/knight_enter.py`, `fx/enter.py` (`enter_cut`, `enter_flare`). His own sounds. Demo `build/demo/entrance/ky_si/`.

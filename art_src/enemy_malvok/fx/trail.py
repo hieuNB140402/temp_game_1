@@ -4,7 +4,8 @@ Pivot = the rig point "knee" (on the stones under him). Frame 0 is LEAD s before
   cleave_arc  Heavy Cleave: over the head and down into the stones
   claw_rake   Quick Claw and the Ripper Combo's first blow: four fingers straight down from over his shoulder
   rip_arc     Ripper Combo 2: the cleaver ripped along the floor and up over his head
-  fall_arc    Ripper Combo 3: the leaping chop"""
+  fall_arc    Ripper Combo 3: the leaping chop
+  enter_arc   the chop that opens his own door (rig clip "enter")"""
 import json
 import math
 import sys
@@ -111,6 +112,7 @@ trail("claw_rake", "atk_claw", CLAWS, -0.075, 0.03, 0.08, BONE, 0.18, 9, 16)
 trail("rip_arc", "atk_ripper_2", BLADE, -0.085, 0.075, 0.09, GORE, 0.2, 11)
 
 trail("fall_arc", "atk_ripper_3", BLADE, -0.1, 0.005, 0.1, GORE, 0.2, 13)
+trail("enter_arc", "enter", BLADE, -0.11, 0.005, 0.1, GORE, 0.2, 21) if "enter" in rig["anims"] else None   # through the door he comes out of (enter.py)
 HORNS = [(("horn", 1.06, o), ("horn", 0.72, o)) for o in (-14, 14)]
 trail("horn_arc", "atk_horn", HORNS, -0.03, 0.12, 0.03, BONE, 0.18, 17, 18)
 W, PX = 130, 24.0                            # behind him: the sheet lies to the right

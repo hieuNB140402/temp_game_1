@@ -9,41 +9,73 @@
    "delays": [
     0
    ],
-   "priority": 2,
-   "moment": "Nhân vật lấy đà, kiếm bốc lửa",
-   "length": "0.3 s",
-   "feel": "gió rít ngắn lẫn lửa bén vào lưỡi",
-   "volumeDb": 0.0,
-   "pitchVariance": 0.03
+   "priority": 1,
+   "moment": "Chạy tới, kiếm bén lửa",
+   "length": "0.44 s",
+   "feel": "gió lẫn lửa, bị nhát đầu nuốt",
+   "volumeDb": -2,
+   "pitchVariance": 0.02,
+   "by": "synth_samurai_skills.py"
   },
   {
-   "id": "chain_cut1",
+   "id": "chain_lash1",
    "skill": "sk_karma_chain",
    "event": "start",
    "delays": [
-    390,
-    500
+    400
    ],
    "priority": 1,
-   "moment": "Nhát chém thứ nhất và thứ hai (cùng một file, phát 2 lần)",
-   "length": "0.25 s",
-   "feel": "vút gọn, lửa xẹt, nhẹ hơn nhát cuối",
-   "volumeDb": 0.0,
-   "pitchVariance": 0.06
+   "moment": "Xích quấn địch sau nhát 1",
+   "length": "0.27 s",
+   "feel": "xích sắt chạy rồi sập lại",
+   "volumeDb": 0,
+   "pitchVariance": 0.02,
+   "by": "synth_samurai_skills.py"
   },
   {
-   "id": "chain_cut3",
+   "id": "chain_lash2",
    "skill": "sk_karma_chain",
    "event": "start",
    "delays": [
-    630
+    580
    ],
    "priority": 1,
-   "moment": "Nhát chém thứ ba, ngang và nặng nhất",
-   "length": "0.5 s",
-   "feel": "vút dài + dư âm lửa ù, có độ nặng",
-   "volumeDb": 0.0,
-   "pitchVariance": 0.03
+   "moment": "Xích quấn địch sau nhát 2",
+   "length": "0.30 s",
+   "feel": "nặng hơn",
+   "volumeDb": 0,
+   "pitchVariance": 0.02,
+   "by": "synth_samurai_skills.py"
+  },
+  {
+   "id": "chain_lash3",
+   "skill": "sk_karma_chain",
+   "event": "start",
+   "delays": [
+    780
+   ],
+   "priority": 1,
+   "moment": "Xích quấn địch sau nhát 3",
+   "length": "0.34 s",
+   "feel": "nặng nhất",
+   "volumeDb": 0,
+   "pitchVariance": 0.02,
+   "by": "synth_samurai_skills.py"
+  },
+  {
+   "id": "chain_snap",
+   "skill": "sk_karma_chain",
+   "event": "start",
+   "delays": [
+    840
+   ],
+   "priority": 1,
+   "moment": "Xích siết lại rồi nổ tung (1,00 s)",
+   "length": "0.95 s",
+   "feel": "sắt rên dâng dần, lặng, nổ, mắt xích rơi",
+   "volumeDb": -2.5,
+   "pitchVariance": 0.02,
+   "by": "synth_samurai_skills.py"
   },
   {
    "id": "wave_charge",
@@ -52,54 +84,43 @@
    "delays": [
     0
    ],
-   "priority": 2,
-   "moment": "Rút kiếm ra sau thấp, dồn lực",
-   "length": "0.25 s",
-   "feel": "hơi thở nén, lửa dồn lại",
-   "volumeDb": 0.0,
-   "pitchVariance": 0.03
+   "priority": 1,
+   "moment": "Lửa rút vào lưỡi kiếm",
+   "length": "0.34 s",
+   "feel": "hút vào, trầm",
+   "volumeDb": 0,
+   "pitchVariance": 0.02,
+   "by": "synth_samurai_skills.py"
   },
   {
-   "id": "wave_sweep",
+   "id": "wave_burn",
    "skill": "sk_karma_wave",
    "event": "start",
    "delays": [
-    170
+    300
    ],
    "priority": 1,
-   "moment": "Quét ngang rất nhanh, đao khí rời lưỡi",
-   "length": "0.35 s",
-   "feel": "vút rất nhanh, đỏ thẫm, tiếng rít sắc",
-   "volumeDb": 0.0,
-   "pitchVariance": 0.03
+   "moment": "Chữ X cháy treo trong không khí",
+   "length": "0.40 s",
+   "feel": "lửa âm ỉ",
+   "volumeDb": 0,
+   "pitchVariance": 0.02,
+   "by": "synth_samurai_skills.py"
   },
   {
    "id": "wave_fly",
    "skill": "sk_karma_wave",
    "event": "start",
    "delays": [
-    250
-   ],
-   "priority": 2,
-   "moment": "Làn sóng lửa đen bay tới địch",
-   "length": "0.3 s",
-   "feel": "ù ù lửa lao đi, nhỏ dần",
-   "volumeDb": 0.0,
-   "pitchVariance": 0.03
-  },
-  {
-   "id": "wave_hit",
-   "skill": "sk_karma_wave",
-   "event": "start",
-   "delays": [
-    340
+    560
    ],
    "priority": 1,
-   "moment": "Đao khí chém chữ X vào địch",
-   "length": "0.4 s",
-   "feel": "chém xé + lửa nổ, hai nhát chéo",
-   "volumeDb": 0.0,
-   "pitchVariance": 0.03
+   "moment": "Đao khí xuyên qua địch (0,70 s) rồi bay đi",
+   "length": "1.05 s",
+   "feel": "hút, khối lực, gầm trầm dần",
+   "volumeDb": -3,
+   "pitchVariance": 0.02,
+   "by": "synth_samurai_skills.py"
   },
   {
    "id": "rush_draw",
@@ -108,40 +129,73 @@
    "delays": [
     0
    ],
-   "priority": 2,
-   "moment": "Cúi người, rút kiếm về sau",
-   "length": "0.25 s",
-   "feel": "kim loại rút khỏi vỏ nhẹ + lửa",
-   "volumeDb": 0.0,
-   "pitchVariance": 0.03
+   "priority": 1,
+   "moment": "Tay lên chuôi",
+   "length": "0.20 s",
+   "feel": "thép khẽ, hơi hút",
+   "volumeDb": -2,
+   "pitchVariance": 0.02,
+   "by": "synth_samurai_skills.py"
   },
   {
    "id": "rush_dash",
    "skill": "sk_karma_rush",
    "event": "start",
    "delays": [
-    290
+    120
    ],
    "priority": 1,
-   "moment": "Lao thẳng qua địch",
-   "length": "0.2 s",
-   "feel": "vụt cực nhanh, áp suất gió",
-   "volumeDb": 0.0,
-   "pitchVariance": 0.03
+   "moment": "Lao xuyên qua địch (0,33 s), đất cháy sau lưng",
+   "length": "0.62 s",
+   "feel": "xé gió, lửa",
+   "volumeDb": -1,
+   "pitchVariance": 0.02,
+   "by": "synth_samurai_skills.py"
   },
   {
-   "id": "rush_pierce",
+   "id": "rush_tear",
    "skill": "sk_karma_rush",
    "event": "start",
    "delays": [
-    340
+    930
    ],
    "priority": 1,
-   "moment": "Chém xuyên giáp, giáp nứt vỡ",
-   "length": "0.5 s",
-   "feel": "kim loại vỡ rạn, mảnh giáp văng, lửa xẹt",
-   "volumeDb": 0.0,
-   "pitchVariance": 0.03
+   "moment": "Vết chém khựng (0,94 s) rồi bung (1,09 s)",
+   "length": "1.10 s",
+   "feel": "đá rạn, im, rồi nặng và gầm",
+   "volumeDb": -1.5,
+   "pitchVariance": 0.02,
+   "by": "synth_samurai_skills.py"
+  },
+  {
+   "id": "rush_pit",
+   "skill": "sk_karma_rush",
+   "event": "start",
+   "delays": [
+    1270
+   ],
+   "priority": 1,
+   "moment": "Hố địa ngục mở, tay quỷ ghì, kéo xuống",
+   "length": "0.72 s",
+   "feel": "trầm sâu, thì thầm, xương, nuốt",
+   "volumeDb": -6,
+   "pitchVariance": 0.02,
+   "by": "synth_samurai_skills.py"
+  },
+  {
+   "id": "rush_rise",
+   "skill": "sk_karma_rush",
+   "event": "start",
+   "delays": [
+    1930
+   ],
+   "priority": 1,
+   "moment": "Trồi lên ở chỗ cũ",
+   "length": "0.50 s",
+   "feel": "hơi trầm thở ra",
+   "volumeDb": -4,
+   "pitchVariance": 0.02,
+   "by": "synth_samurai_skills.py"
   },
   {
    "id": "pyre_torch",
@@ -268,84 +322,232 @@
    "skill": "sk_karma_guard",
    "event": "start",
    "delays": [
-    140
+    120
    ],
-   "priority": 2,
-   "moment": "Nâng kiếm ngang ngực, mũi kiếm quay lại",
-   "length": "0.4 s",
-   "feel": "xoay kiếm nhẹ, kim loại, hơi lạnh",
-   "volumeDb": 0.0,
-   "pitchVariance": 0.03
+   "priority": 1,
+   "moment": "Nâng kiếm",
+   "length": "0.34 s",
+   "feel": "gió thấp, thép thì thầm",
+   "volumeDb": -3,
+   "pitchVariance": 0.02,
+   "by": "synth_samurai_skills.py"
   },
   {
    "id": "guard_stroke",
    "skill": "sk_karma_guard",
    "event": "start",
    "delays": [
-    330
+    300
    ],
    "priority": 1,
-   "moment": "Tay vuốt dọc lưỡi, lửa lạnh chạy theo tay",
-   "length": "0.65 s",
-   "feel": "lửa lạnh trườn dọc lưỡi, ma sát kim loại + băng, tăng dần cao độ",
-   "volumeDb": 0.0,
-   "pitchVariance": 0.03
+   "moment": "Tay vuốt dọc lưỡi, lửa lạnh chạy theo",
+   "length": "0.50 s",
+   "feel": "lửa lạnh, thì thầm",
+   "volumeDb": -1,
+   "pitchVariance": 0.02,
+   "by": "synth_samurai_skills.py"
   },
   {
-   "id": "guard_flick",
+   "id": "guard_oni",
    "skill": "sk_karma_guard",
    "event": "start",
    "delays": [
-    745
+    680
    ],
    "priority": 1,
-   "moment": "Tay nhấc khỏi mũi kiếm và hất",
-   "length": "0.4 s",
-   "feel": "tia lửa lạnh bắn ra đầu mũi, chớp sáng sắc, dư âm trong",
-   "volumeDb": 0.0,
-   "pitchVariance": 0.03
+   "moment": "Oni hiện sau lưng, mở mắt (0,89 s)",
+   "length": "1.05 s",
+   "feel": "hít vào rồi gầm trầm",
+   "volumeDb": -3,
+   "pitchVariance": 0.02,
+   "by": "synth_samurai_skills.py"
   },
   {
-   "id": "absorb_orb",
+   "id": "mark_fling",
+   "skill": "sk_karma_mark",
+   "event": "start",
+   "delays": [
+    50
+   ],
+   "priority": 1,
+   "moment": "Hất lửa đi (0,30 s)",
+   "length": "0.34 s",
+   "feel": "hút, vụt",
+   "volumeDb": -1,
+   "pitchVariance": 0.02,
+   "by": "synth_samurai_skills.py"
+  },
+  {
+   "id": "mark_sear",
+   "skill": "sk_karma_mark",
+   "event": "start",
+   "delays": [
+    380
+   ],
+   "priority": 1,
+   "moment": "Mực cháy vỡ trên ngực địch, rút thành ấn (0,40 s)",
+   "length": "0.42 s",
+   "feel": "vỡ, xèo",
+   "volumeDb": -2,
+   "pitchVariance": 0.02,
+   "by": "synth_samurai_skills.py"
+  },
+  {
+   "id": "mark_stamp",
+   "skill": "sk_karma_mark",
+   "event": "start",
+   "delays": [
+    760
+   ],
+   "priority": 1,
+   "moment": "Ấn bùng cháy lúc kiếm vào bao (0,80 s)",
+   "length": "0.80 s",
+   "feel": "sắt nung đóng xuống, rên trầm",
+   "volumeDb": -4,
+   "pitchVariance": 0.02,
+   "by": "synth_samurai_skills.py"
+  },
+  {
+   "id": "step_pit",
+   "skill": "sk_karma_step",
+   "event": "start",
+   "delays": [
+    0
+   ],
+   "priority": 1,
+   "moment": "Hố nuốt anh (0,19 s)",
+   "length": "0.36 s",
+   "feel": "mở và nuốt trong chớp mắt",
+   "volumeDb": -4,
+   "pitchVariance": 0.02,
+   "by": "synth_samurai_skills.py"
+  },
+  {
+   "id": "step_pop1",
+   "skill": "sk_karma_step",
+   "event": "start",
+   "delays": [
+    610
+   ],
+   "priority": 1,
+   "moment": "Nghiệp Hỏa thứ 1 nổ",
+   "length": "0.30 s",
+   "feel": "ngắn, rách",
+   "volumeDb": -4,
+   "pitchVariance": 0.02,
+   "by": "synth_samurai_skills.py",
+   "minStacks": [
+    1
+   ]
+  },
+  {
+   "id": "step_pop2",
+   "skill": "sk_karma_step",
+   "event": "start",
+   "delays": [
+    675,
+    805
+   ],
+   "priority": 1,
+   "moment": "Nghiệp Hỏa thứ 2 và 4 nổ",
+   "length": "0.32 s",
+   "feel": "to dần",
+   "volumeDb": -4,
+   "pitchVariance": 0.02,
+   "by": "synth_samurai_skills.py",
+   "minStacks": [
+    2,
+    4
+   ]
+  },
+  {
+   "id": "step_pop3",
+   "skill": "sk_karma_step",
+   "event": "start",
+   "delays": [
+    740,
+    870
+   ],
+   "priority": 1,
+   "moment": "Nghiệp Hỏa thứ 3 và 5 nổ",
+   "length": "0.36 s",
+   "feel": "to dần",
+   "volumeDb": -3.5,
+   "pitchVariance": 0.02,
+   "by": "synth_samurai_skills.py",
+   "minStacks": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "step_big",
+   "skill": "sk_karma_step",
+   "event": "start",
+   "delays": [
+    930
+   ],
+   "priority": 1,
+   "moment": "Từ 6 Nghiệp Hỏa: cú nổ có Oni (0,955 s)",
+   "length": "0.90 s",
+   "feel": "nặng, Oni gầm",
+   "volumeDb": -2.5,
+   "pitchVariance": 0.02,
+   "by": "synth_samurai_skills.py",
+   "minStacks": [
+    6
+   ]
+  },
+  {
+   "id": "step_back",
+   "skill": "sk_karma_step",
+   "event": "start",
+   "delays": [
+    830
+   ],
+   "priority": 1,
+   "moment": "Hố kéo anh về",
+   "length": "0.46 s",
+   "feel": "như lúc đi",
+   "volumeDb": -5,
+   "pitchVariance": 0.02,
+   "by": "synth_samurai_skills.py"
+  },
+  {
+   "id": "absorb_pull",
    "skill": "sk_karma_absorb",
    "event": "start",
    "delays": [
-    100
+    160
    ],
    "priority": 1,
-   "moment": "Quả cầu vàng nạp năng lượng trước ngực",
-   "length": "1.0 s",
-   "feel": "hum ấm tăng dần, lấp lánh, đầy năng lượng",
-   "volumeDb": 0.0,
-   "pitchVariance": 0.03
-  },
-  {
-   "id": "absorb_threads",
-   "skill": "sk_karma_absorb",
-   "event": "start",
-   "delays": [
-    120
-   ],
-   "priority": 2,
-   "moment": "Các sợi lửa từ địch bị hút về",
-   "length": "0.6 s",
-   "feel": "lửa bị kéo đi, ào ào, nhẹ",
-   "volumeDb": 0.0,
-   "pitchVariance": 0.03
+   "moment": "Ba cú giật lửa khỏi địch, rút vào kiếm (0,605 s)",
+   "length": "0.52 s",
+   "feel": "xé, rít, im bặt",
+   "volumeDb": -3,
+   "pitchVariance": 0.02,
+   "by": "synth_samurai_skills.py",
+   "minStacks": [
+    1
+   ]
   },
   {
    "id": "absorb_heal",
    "skill": "sk_karma_absorb",
    "event": "start",
    "delays": [
-    520
+    600
    ],
    "priority": 1,
-   "moment": "Hồi máu, quả cầu tan vào người",
-   "length": "0.5 s",
-   "feel": "chuông ấm nhẹ, tan êm",
-   "volumeDb": 0.0,
-   "pitchVariance": 0.03
+   "moment": "Lửa bừng trong người, hồi máu (0,86 s)",
+   "length": "1.00 s",
+   "feel": "ấm, trầm",
+   "volumeDb": -1,
+   "pitchVariance": 0.02,
+   "by": "synth_samurai_skills.py",
+   "minStacks": [
+    1
+   ]
   },
   {
    "id": "riposte_sink",
@@ -354,306 +556,208 @@
    "delays": [
     0
    ],
-   "priority": 2,
-   "moment": "Hạ thấp người, gồng",
-   "length": "0.3 s",
-   "feel": "nặng, nén, tiếng giáp động",
-   "volumeDb": 0.0,
-   "pitchVariance": 0.03
-  },
-  {
-   "id": "riposte_cut",
-   "skill": "sk_karma_riposte",
-   "event": "start",
-   "delays": [
-    385
-   ],
    "priority": 1,
-   "moment": "Chém ngược từ dưới lên",
-   "length": "0.35 s",
-   "feel": "vút từ thấp lên cao, lửa phụt, rất dứt khoát",
-   "volumeDb": 0.0,
-   "pitchVariance": 0.03
+   "moment": "Giáp nén, lửa bật dưới chân (0,26 s)",
+   "length": "0.42 s",
+   "feel": "giáp, lửa",
+   "volumeDb": 0,
+   "pitchVariance": 0.02,
+   "by": "synth_samurai_skills.py"
   },
   {
    "id": "riposte_burst",
    "skill": "sk_karma_riposte",
    "event": "start",
    "delays": [
-    440
+    420
    ],
    "priority": 1,
-   "moment": "Ngôi sao bùng nổ trên mặt địch",
-   "length": "0.5 s",
-   "feel": "nổ lửa lớn, tia lửa, nặng và gọn (đòn mạnh nhất)",
-   "volumeDb": 2.0,
-   "pitchVariance": 0.03
+   "moment": "Cột lửa sau nhát hất (0,445 s)",
+   "length": "0.95 s",
+   "feel": "nặng, lửa vút cao, vảy sắt",
+   "volumeDb": -3,
+   "pitchVariance": 0.02,
+   "by": "synth_samurai_skills.py"
   },
   {
    "id": "body_plant",
    "skill": "sk_karma_body",
    "event": "start",
    "delays": [
-    300
+    400
    ],
-   "priority": 2,
-   "moment": "Cắm kiếm trước mặt",
-   "length": "0.3 s",
-   "feel": "cắm xuống nền, trầm",
-   "volumeDb": 0.0,
-   "pitchVariance": 0.03
+   "priority": 1,
+   "moment": "Cắm kiếm xuống đá (0,43 s)",
+   "length": "0.50 s",
+   "feel": "nặng, khô",
+   "volumeDb": -3,
+   "pitchVariance": 0.02,
+   "by": "synth_samurai_skills.py"
   },
   {
-   "id": "body_roar",
+   "id": "body_rise",
    "skill": "sk_karma_body",
    "event": "start",
    "delays": [
-    450
+    470
    ],
    "priority": 1,
-   "moment": "Ngả người gầm, lửa bùng quanh",
-   "length": "1.0 s",
-   "feel": "gầm trầm (nhân vật/quỷ), lửa bùng, rung",
-   "volumeDb": 0.0,
-   "pitchVariance": 0.03
+   "moment": "Lửa phủ kín người, Oni hít vào",
+   "length": "0.45 s",
+   "feel": "dâng dần rồi khựng",
+   "volumeDb": -3,
+   "pitchVariance": 0.02,
+   "by": "synth_samurai_skills.py"
   },
   {
-   "id": "body_ignite",
+   "id": "body_oni",
    "skill": "sk_karma_body",
    "event": "start",
    "delays": [
-    520
+    870
    ],
    "priority": 1,
-   "moment": "Cột lửa đỏ thẫm dựng sau lưng",
-   "length": "0.8 s",
-   "feel": "lửa cháy ào lên, lặng dần thành cháy nền",
-   "volumeDb": 0.0,
-   "pitchVariance": 0.03
+   "moment": "Oni nhập xác (0,90 s)",
+   "length": "1.15 s",
+   "feel": "gầm, lửa nổ tung",
+   "volumeDb": -2,
+   "pitchVariance": 0.02,
+   "by": "synth_samurai_skills.py"
   },
   {
-   "id": "mark_signal",
-   "skill": "sk_karma_mark",
+   "id": "sever_leap",
+   "skill": "sk_karma_sever",
    "event": "start",
    "delays": [
-    0
-   ],
-   "priority": 2,
-   "moment": "Gồng người, tay nắm chuôi kiếm, vỏ kiếm xoay ngang",
-   "length": "0.3 s",
-   "feel": "nhẹ, kim loại và hơi thở",
-   "volumeDb": 0.0,
-   "pitchVariance": 0.03
-  },
-  {
-   "id": "mark_thrust",
-   "skill": "sk_karma_mark",
-   "event": "start",
-   "delays": [
-    150
+    280
    ],
    "priority": 1,
-   "moment": "Rút kiếm ngang theo vỏ, hất mũi kiếm ném dấu ấn",
-   "length": "0.3 s",
-   "feel": "vút thẳng, sắc, ngắn",
-   "volumeDb": 0.0,
-   "pitchVariance": 0.03
-  },
-  {
-   "id": "mark_flare",
-   "skill": "sk_karma_mark",
-   "event": "start",
-   "delays": [
-    190
-   ],
-   "priority": 1,
-   "moment": "Dấu ấn lửa bay tới, đóng vào ngực địch, lửa leo lên đầu",
-   "length": "0.7 s",
-   "feel": "xì xì lửa bay lên, vút cao",
-   "volumeDb": 0.0,
-   "pitchVariance": 0.03
-  },
-  {
-   "id": "mark_stamp",
-   "skill": "sk_karma_mark",
-   "event": "start",
-   "delays": [
-    480
-   ],
-   "priority": 1,
-   "moment": "Chuôi kiếm chạm vỏ (cạch), dấu ấn bùng cháy trên đầu địch",
-   "length": "0.5 s",
-   "feel": "chuông trầm đóng dấu, lửa nhỏ, dư âm",
-   "volumeDb": 0.0,
-   "pitchVariance": 0.03
-  },
-  {
-   "id": "step_vanish",
-   "skill": "sk_karma_step",
-   "event": "start",
-   "delays": [
-    90
-   ],
-   "priority": 1,
-   "moment": "Nhân vật tan thành khói đen",
-   "length": "0.4 s",
-   "feel": "gió ngược, khói xì, biến mất êm",
-   "volumeDb": 0.0,
-   "pitchVariance": 0.03
-  },
-  {
-   "id": "step_stab",
-   "skill": "sk_karma_step",
-   "event": "start",
-   "delays": [
-    430
-   ],
-   "priority": 1,
-   "moment": "Đâm từ sau lưng",
-   "length": "0.3 s",
-   "feel": "đâm sắc, im lặng trước đó rồi cú gọn",
-   "volumeDb": 0.0,
-   "pitchVariance": 0.03
-  },
-  {
-   "id": "step_burst",
-   "skill": "sk_karma_step",
-   "event": "start",
-   "delays": [
-    510
-   ],
-   "priority": 1,
-   "moment": "Nghiệp Hỏa phun ra từ vết thương",
-   "length": "0.8 s",
-   "feel": "lửa trào lên, phun từng đợt, dư âm cháy",
-   "volumeDb": 0.0,
-   "pitchVariance": 0.03
+   "moment": "Lửa lạnh bật anh lên (0,30 s)",
+   "length": "0.50 s",
+   "feel": "lạnh, vút",
+   "volumeDb": -3,
+   "pitchVariance": 0.02,
+   "by": "synth_samurai_skills.py"
   },
   {
    "id": "sever_draw",
    "skill": "sk_karma_sever",
    "event": "start",
    "delays": [
-    180
-   ],
-   "priority": 2,
-   "moment": "Thế iai tĩnh lặng, rút kiếm chậm theo đường vỏ, ánh lạnh trên thép",
-   "length": "0.3 s",
-   "feel": "hơi nín, kim loại rất nhẹ",
-   "volumeDb": 0.0,
-   "pitchVariance": 0.03
-  },
-  {
-   "id": "sever_dash",
-   "skill": "sk_karma_sever",
-   "event": "start",
-   "delays": [
-    340
-   ],
-   "priority": 2,
-   "moment": "Biến mất, lướt xuyên qua địch (chỉ một vệt thẳng)",
-   "length": "0.2 s",
-   "feel": "vụt, gió",
-   "volumeDb": 0.0,
-   "pitchVariance": 0.03
-  },
-  {
-   "id": "sever_cut",
-   "skill": "sk_karma_sever",
-   "event": "start",
-   "delays": [
-    785
+    620
    ],
    "priority": 1,
-   "moment": "Cạch: kiếm vào vỏ, vết chém trắng xanh mở trên người địch",
-   "length": "0.5 s",
-   "feel": "một nhát cắt thật sạch, cao, kèm tiếng 'ting' sáng, rồi im",
-   "volumeDb": 1.0,
-   "pitchVariance": 0.03
+   "moment": "Thép lóe trên không (0,77 s)",
+   "length": "0.35 s",
+   "feel": "nín thở, thép khẽ, hút",
+   "volumeDb": -3,
+   "pitchVariance": 0.02,
+   "by": "synth_samurai_skills.py"
   },
   {
    "id": "sever_souls",
    "skill": "sk_karma_sever",
    "event": "start",
    "delays": [
-    830
+    1010
    ],
-   "priority": 2,
-   "moment": "Hồn lửa lạnh bị xé ra khỏi vết chém, bay lên",
-   "length": "1.0 s",
-   "feel": "thì thầm, gió nhẹ, hơi ma mị",
-   "volumeDb": 0.0,
-   "pitchVariance": 0.03
+   "priority": 1,
+   "moment": "Hồn bị xé ra (1,04 s)",
+   "length": "1.10 s",
+   "feel": "lực lạnh, gào bay lên",
+   "volumeDb": -2.5,
+   "pitchVariance": 0.02,
+   "by": "synth_samurai_skills.py"
   },
   {
-   "id": "realm_crouch",
+   "id": "sever_gate",
+   "skill": "sk_karma_sever",
+   "event": "start",
+   "delays": [
+    1420
+   ],
+   "priority": 1,
+   "moment": "Hố xanh kéo về",
+   "length": "0.70 s",
+   "feel": "trầm, lạnh",
+   "volumeDb": -5,
+   "pitchVariance": 0.02,
+   "by": "synth_samurai_skills.py"
+  },
+  {
+   "id": "realm_gather",
    "skill": "sk_karma_realm",
    "event": "start",
    "delays": [
     0
    ],
-   "priority": 2,
-   "moment": "Nhún người, gồng",
-   "length": "0.3 s",
-   "feel": "trầm, lực dồn, giáp động",
-   "volumeDb": 0.0,
-   "pitchVariance": 0.03
+   "priority": 1,
+   "moment": "Lửa chiến trường bị hút về",
+   "length": "0.40 s",
+   "feel": "hút, đá rung",
+   "volumeDb": -2,
+   "pitchVariance": 0.02,
+   "by": "synth_samurai_skills.py"
   },
   {
    "id": "realm_leap",
    "skill": "sk_karma_realm",
    "event": "start",
    "delays": [
-    380
+    370
    ],
-   "priority": 2,
-   "moment": "Bật nhảy lên, rút kiếm theo đường vỏ",
-   "length": "0.3 s",
-   "feel": "bật mạnh, gió",
-   "volumeDb": 0.0,
-   "pitchVariance": 0.03
+   "priority": 1,
+   "moment": "Nhảy lên (0,38 s)",
+   "length": "0.36 s",
+   "feel": "bật, vút",
+   "volumeDb": -3,
+   "pitchVariance": 0.02,
+   "by": "synth_samurai_skills.py"
+  },
+  {
+   "id": "realm_oni",
+   "skill": "sk_karma_realm",
+   "event": "start",
+   "delays": [
+    450
+   ],
+   "priority": 1,
+   "moment": "Oni khổng lồ dựng dậy, nâng kiếm",
+   "length": "0.50 s",
+   "feel": "gầm dâng dần, gân xương, nín",
+   "volumeDb": -3,
+   "pitchVariance": 0.02,
+   "by": "synth_samurai_skills.py"
   },
   {
    "id": "realm_slam",
    "skill": "sk_karma_realm",
    "event": "start",
    "delays": [
-    1040
+    1010
    ],
    "priority": 1,
-   "moment": "Lao xuống chém dọc, mũi kiếm đập xuống nền đá",
-   "length": "0.7 s",
-   "feel": "nặng, đập xuống nền đá, rung sâu, màn hình tối lại",
-   "volumeDb": 3.0,
-   "pitchVariance": 0.03
+   "moment": "Oni bổ xuống (1,04 s)",
+   "length": "1.10 s",
+   "feel": "nặng nhất các chiêu thường",
+   "volumeDb": -0.5,
+   "pitchVariance": 0.02,
+   "by": "synth_samurai_skills.py"
   },
   {
    "id": "realm_rift",
    "skill": "sk_karma_realm",
    "event": "start",
    "delays": [
-    1250
+    1360
    ],
    "priority": 1,
-   "moment": "Nền đá nứt toác ngang cả đấu trường, ánh đỏ đen trào lên, khe nứt lún vào nền",
-   "length": "0.6 s",
-   "feel": "đất nứt rền, lửa tím phun theo thứ tự",
-   "volumeDb": 0.0,
-   "pitchVariance": 0.03
-  },
-  {
-   "id": "realm_pillar",
-   "skill": "sk_karma_realm",
-   "event": "start",
-   "delays": [
-    1150
-   ],
-   "priority": 1,
-   "moment": "Ngay sau nhát chém, không gian nứt toác theo quỹ đạo lưỡi kiếm thành khe A Tu La",
-   "length": "0.9 s",
-   "feel": "cột lửa gầm, huyền ảo, tím, vang xa",
-   "volumeDb": 0.0,
-   "pitchVariance": 0.03
+   "moment": "Khe rách thở, đất nứt khắp nơi",
+   "length": "1.05 s",
+   "feel": "trầm sâu, đá nứt chạy",
+   "volumeDb": -5,
+   "pitchVariance": 0.02,
+   "by": "synth_samurai_skills.py"
   },
   {
    "id": "stance_ash",
@@ -664,10 +768,11 @@
    ],
    "priority": 1,
    "moment": "Chuyển sang Thế Tàn Tro",
-   "length": "0.5 s",
-   "feel": "tro tàn, hơi lạnh, lặng, tối",
-   "volumeDb": 0.0,
-   "pitchVariance": 0.03
+   "length": "0.50 s",
+   "feel": "hơi thở ra, tro",
+   "volumeDb": -6,
+   "pitchVariance": 0.04,
+   "by": "synth_samurai_skills.py"
   },
   {
    "id": "stance_inferno",
@@ -678,10 +783,11 @@
    ],
    "priority": 1,
    "moment": "Chuyển sang Thế Hỏa Ngục",
-   "length": "0.5 s",
-   "feel": "lửa bùng, nóng, hung hãn",
-   "volumeDb": 0.0,
-   "pitchVariance": 0.03
+   "length": "0.50 s",
+   "feel": "bén lửa",
+   "volumeDb": -6,
+   "pitchVariance": 0.04,
+   "by": "synth_samurai_skills.py"
   },
   {
    "id": "stance_purgatory",
@@ -692,10 +798,11 @@
    ],
    "priority": 1,
    "moment": "Chuyển sang Thế Luyện Ngục",
-   "length": "0.5 s",
-   "feel": "lạnh, băng, vững như thép",
-   "volumeDb": 0.0,
-   "pitchVariance": 0.03
+   "length": "0.55 s",
+   "feel": "lửa lạnh",
+   "volumeDb": -6,
+   "pitchVariance": 0.04,
+   "by": "synth_samurai_skills.py"
   },
   {
    "id": "stance_realm",
@@ -705,11 +812,12 @@
     0
    ],
    "priority": 1,
-   "moment": "Mở A Tu La Giới (cả hai Thế)",
-   "length": "0.8 s",
-   "feel": "vừa nóng vừa lạnh, huyền ảo, dữ dội",
-   "volumeDb": 0.0,
-   "pitchVariance": 0.03
+   "moment": "Vào A Tu La Giới",
+   "length": "0.90 s",
+   "feel": "vật khổng lồ thở",
+   "volumeDb": -8,
+   "pitchVariance": 0.04,
+   "by": "synth_samurai_skills.py"
   },
   {
    "id": "karma_burn",
@@ -719,11 +827,12 @@
     0
    ],
    "priority": 1,
-   "moment": "Nghiệp Hỏa thiêu địch đầu lượt",
-   "length": "0.4 s",
-   "feel": "lửa cháy xèo, ngắn, không che đòn đánh",
-   "volumeDb": -3.0,
-   "pitchVariance": 0.1
+   "moment": "Nghiệp Hỏa đốt địch",
+   "length": "0.50 s",
+   "feel": "bùng, xèo",
+   "volumeDb": -6,
+   "pitchVariance": 0.04,
+   "by": "synth_samurai_skills.py"
   },
   {
    "id": "shield_block",
@@ -733,11 +842,12 @@
     0
    ],
    "priority": 1,
-   "moment": "Khiên lửa lạnh chặn một đòn",
-   "length": "0.4 s",
-   "feel": "va chạm lạnh, băng và lửa, dứt",
-   "volumeDb": 0.0,
-   "pitchVariance": 0.03
+   "moment": "Khiên lửa đỡ đòn",
+   "length": "0.45 s",
+   "feel": "đục, sâu",
+   "volumeDb": -3,
+   "pitchVariance": 0.04,
+   "by": "synth_samurai_skills.py"
   },
   {
    "id": "shield_break",
@@ -746,12 +856,13 @@
    "delays": [
     0
    ],
-   "priority": 2,
-   "moment": "Khiên lửa lạnh vỡ hoặc tan",
-   "length": "0.5 s",
-   "feel": "vỡ vụn băng, tản ra",
-   "volumeDb": 0.0,
-   "pitchVariance": 0.03
+   "priority": 1,
+   "moment": "Khiên lửa vỡ",
+   "length": "0.70 s",
+   "feel": "xé, lửa lạnh tan",
+   "volumeDb": -2.5,
+   "pitchVariance": 0.04,
+   "by": "synth_samurai_skills.py"
   },
   {
    "id": "body_reflect",
@@ -761,11 +872,12 @@
     0
    ],
    "priority": 1,
-   "moment": "Đỡ đòn, kiếm nổ lửa vào kẻ tấn công",
-   "length": "0.5 s",
-   "feel": "nổ lửa mạnh, dứt khoát, đòn phản",
-   "volumeDb": 0.0,
-   "pitchVariance": 0.03
+   "moment": "Hỏa Thân đốt ngược địch",
+   "length": "0.60 s",
+   "feel": "quất, bùng",
+   "volumeDb": -3,
+   "pitchVariance": 0.04,
+   "by": "synth_samurai_skills.py"
   }
  ]
 }

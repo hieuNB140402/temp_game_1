@@ -89,6 +89,10 @@
     ],
     "hurt_stunned": [
      0
+    ],
+    "enter": [
+     110,
+     310
     ]
    },
    "priority": 2,
@@ -117,6 +121,9 @@
    "clips": {
     "recover": [
      60
+    ],
+    "enter": [
+     540
     ]
    },
    "priority": 2,
@@ -174,6 +181,9 @@
    "clips": {
     "defeated": [
      1580
+    ],
+    "enter": [
+     470
     ]
    },
    "priority": 1,

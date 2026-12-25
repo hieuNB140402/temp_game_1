@@ -71,3 +71,8 @@ Nothing: the moves, the AI, the two passives and the sounds are in the game.
 The idle is kept. `malvok_states.py`: hurt, stagger, stunned, jolt, recover (one knee, the cleaver as a crutch), defeat. `malvok_attacks.py`: all the moves; `malvok_walk.py`: heavy steps on planted feet, dragging the cleaver.
 `malvok_clean.py`: parts recut so that bent joints show no gap (the rest picture stays the same); `malvok_hand.py`: the drawn open and striking claw. Ripper Combo 3 is a leaping chop, not a spin with the tail.
 Effects, 60 fps: `../fx/` (`states.py`, `ground.py`, `trail.py`, `lunge.py`, `quake.py`, `howl.py`; `trail.py` is painted from the rig, run it again after changing a clip). Demo: `build/demo/enemy_review/malvok/`.
+
+## He comes in (approved 2026-12-25, Task 20.148)
+
+1.6 s. A rusted prison door full of keys rises out of the floor, his eyes behind the bars; the cleaver splits it from above, he steps through, the broken iron hangs for a beat and is drawn back into him, the spines take fire and he roars.
+`tools/malvok_enter.py`, `../fx/enter.py` (`enter_door`), `../fx/trail.py` (`enter_arc`), `../fx/trail_points.py` (where a point of the rig is during a clip). Demo `build/demo/entrance/malvok/`.

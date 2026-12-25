@@ -154,7 +154,7 @@ static func _pierce(actor: UnitActor, enemy: UnitActor, skill: Dictionary) -> vo
 	else:
 		tw.tween_callback(actor.spawn_afterimage_trail.bind(5, 0.022, Color(1.0, 0.42, 0.12, 0.72)))
 		tw.tween_property(actor, "position:x", to_x, travel).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
-	if pc.has("gate") and StepFx.pixel(): HeroStateFx.gate_home(actor, tw, float(pc.get("hold", 0.22)), float(pc["gate"]), str(pc.get("homeAnim", "idle"))); return
+	if pc.has("gate") and StepFx.pixel(): HeroStateFx.gate_home(actor, tw, float(pc.get("hold", 0.22)), float(pc["gate"]), str(pc.get("homeAnim", "idle")), pc.get("gateFx", {}) as Dictionary); return
 	tw.tween_interval(float(pc.get("hold", 0.22)))
 	if pc.has("blink"): HeroStateFx.blink_home(actor, tw, float(pc["blink"]), at + travel + float(pc.get("hold", 0.22))); return
 	tw.tween_callback(func() -> void: actor.z_index = 0; actor.return_to_home(0.3))

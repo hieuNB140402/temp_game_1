@@ -112,8 +112,10 @@ static func _stacks_blasted(host: Node) -> int:
 static func _rush(host: Node, e: Vector2) -> void:
 	if FxLayers.dropped("vfx_karma_rush", "slash"):   # the pixel cut and burning ground (data/karma_fx.json layers) replace the drawn slash
 		ClashVfx.streaks(host, e, 26, 80.0, 240.0, 400.0, GOLD, 0.34, 0.0, 1.2)
-		VfxKit.shake(host, 14.0, 0.18)
-		VfxKit.hit_stop(host, 0.07, 0.04)
+		VfxKit.shake(host, 8.0, 0.08)
+		var c: Array = _catch()   # the cut splits half open and catches: all stands still for a beat, then it bursts (the sheet's clock, so the freeze falls on its frame)
+		VfxKit.later(host, float(c[0]), VfxKit.hit_stop.bind(host, float(c[1]), 0.01), false)
+		VfxKit.later(host, float(c[0]) + 0.012, VfxKit.shake.bind(host, 22.0, 0.26), false)
 		return
 	var fx: Node2D = VfxKit.root(host, e, 1.2)
 	VfxKit.slash(fx, Vector2(-560, -4), Vector2(300, -4), FIRE, 46.0, 0.24)
@@ -126,6 +128,12 @@ static func _rush(host: Node, e: Vector2) -> void:
 	cracks(fx, Vector2(-10, -4), 7, 140.0)
 	VfxKit.shake(host, 14.0, 0.18)
 	VfxKit.hit_stop(host, 0.07, 0.04)
+
+
+static func _catch() -> Array:
+	var dm: Node = (Engine.get_main_loop() as SceneTree).root.get_node_or_null("DataManager")
+	var s: Dictionary = dm.call("get_skill", "sk_karma_rush") as Dictionary if dm != null else {}
+	return (s.get("pierce", {}) as Dictionary).get("catch", [0.07, 0.15]) as Array
 
 
 static func _shards(fx: Node2D) -> void:

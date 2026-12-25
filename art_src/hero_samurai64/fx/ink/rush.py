@@ -67,14 +67,16 @@ def tear():
                 px, py, w = qx, qy, w2
     return seg
 
+CATCH = 5
 def cut():
     yy, xx, al, up = frame(); out = []; r = random.Random(5); big, mid, fine = noise((700, 300), 12, 41), noise((700, 300), 6, 42), noise((700, 300), 3, 43); seg = tear(); ax = np.clip((al + 130).astype(int), 0, 299); rag = (noise(CS, 3, 71) - 0.5) * 1.5; heal = noise(CS, 10, 72)
     pre = []                                            # per segment: distance to it, how far along, its data
     for x0, y0, x1, y1, w0, w1, d0, dep in seg:
         vx, vy = x1 - x0, y1 - y0; k = np.clip(((al - x0) * vx + (up - y0) * vy) / (vx * vx + vy * vy), 0, 1); pre.append((np.hypot(al - x0 - k * vx, up - y0 - k * vy), w0 + (w1 - w0) * k, d0, dep))
     dr = [(r.uniform(0, 0.03), CC[0] + r.uniform(-50, 22), CC[1], r.uniform(-150, 170), r.uniform(-190, 60), r.choice((1, 2, 2, 3)), r.uniform(0.2, 0.42)) for _ in range(40)]; e = [(r.uniform(0, 0.45), CC[0] + r.uniform(L0, L1), CC[1] + r.uniform(-14, 6), r.uniform(-14, 14), r.uniform(-130, -40), r.uniform(0.2, 0.45)) for _ in range(120)]
-    for f in range(44):
-        t = f * DT; im = canvas(CS); run = 20 + t * 1500; o = 1 - (1 - min(1, (f + 1) / 6)) ** 2; sh = np.clip((t - 0.15) / 0.36, 0, 1); fade = np.clip((t - 0.18) / 0.44, 0, 1)
+    for f in range(52):
+        im = canvas(CS); first = f < CATCH                 # stage one: it splits half open and catches there (the game freezes on frame CATCH - 1); stage two: it bursts
+        t = f * DT * 0.4 if first else 0.03 + (f - CATCH) * DT; run = 14 + f * 11 if first else 60 + (f - CATCH) * 42; k = (f - CATCH + 1) / 4; o = 0.36 * min(1, (f + 1) / 3) if first else (0.36 + 1.24 * (1 - (1 - min(1, k)) ** 2)) * (1 - 0.16 * min(1, max(0, k - 1) / 1.5)); sh = np.clip((t - 0.15) / 0.36, 0, 1); fade = np.clip((t - 0.18) / 0.44, 0, 1)
         B = np.full(CS, -99.0); M = np.full(CS, -99.0); shut = 1 - np.clip((t - 0.13) / 0.33, 0, 1) ** 1.4
         for d, w, d0, dep in pre:
             if d0 > run: continue
@@ -83,19 +85,25 @@ def cut():
         M = M + rag * o * shut - np.clip(sh * 1.6 - heal, 0, 1) * 5; F = M; B = B - np.clip((t - 0.07) / 0.24, 0, 1) * (0.7 + 1.9 * heal)
         # fire: it climbs out of the wide places only, licking upwards in tongues
         open_ = M > 0; cols = np.where(open_.any(0), open_.argmax(0), CS[0]); hw = open_.sum(0).astype(float); hw = np.convolve(np.pad(hw, 4, mode="edge"), np.ones(9) / 9, "valid"); topy = np.convolve(np.pad(np.where(cols < CS[0], cols, CC[1] - (np.arange(CS[1]) - CC[0]) * 0.075), 2, mode="edge"), np.ones(5) / 5, "valid")
-        H = (hw * 3.6 * (0.35 + 1.1 * big[90, 20:20 + CS[1]]) + 3) * np.clip(t / 0.10, 0, 1) ** 0.7 * (hw > 1) + 0.01; upf = topy[None, :] - yy; sy = np.clip((yy * 0.6).astype(int) + int(t * 150), 0, 699); sx = np.clip((xx - np.clip(upf, 0, 60) * 0.12 + 30).astype(int), 0, 299); n = 0.45 * big[sy, sx] + 0.35 * mid[sy, sx] + 0.20 * fine[sy, sx]
+        H = (hw * 3.9 * (0.35 + 1.1 * big[90, 20:20 + CS[1]]) + 3) * (0 if first else np.clip((t - 0.02) / 0.07, 0, 1) ** 0.7) * (hw > 1) + 0.01; upf = topy[None, :] - yy; sy = np.clip((yy * 0.6).astype(int) + int(t * 150), 0, 699); sx = np.clip((xx - np.clip(upf, 0, 60) * 0.12 + 30).astype(int), 0, 299); n = 0.45 * big[sy, sx] + 0.35 * mid[sy, sx] + 0.20 * fine[sy, sx]
         q = np.clip(upf, 0, None) / H; v = np.where((H > 2.5) & (upf > -hw[None, :] - 3), 1.26 - q - (1 - n) * (0.8 + 1.4 * q) - fade * 1.2, -1); v = np.where(upf < 0, np.minimum(v, 0.5 + F * 0.12), v)
         for lo, i in ((0, 1), (0.12, 2), (0.31, 3), (0.60, 4), (0.90, 5)): fill(im, v > lo, DARK[i])
         hot = 5 if t < 0.10 else 4 if t < 0.24 else 3 if t < 0.36 else 2
         fill(im, B > -0.75, DARK[1]); fill(im, B > 0, DARK[5 if t < 0.05 else 4 if t < 0.09 else 3 if t < 0.2 else 2]); fill(im, F > -1.9, DARK[1]); fill(im, F > -1.2, DARK[max(1, hot - 1)]); fill(im, F > -0.5, DARK[hot]); hole = F > 0.45; fill(im, hole, INK)
         sw = mid[np.clip((up * 1.7 + 330 + al * 0.3).astype(int), 0, 699), np.clip((al * 0.8 + 130 - t * 170).astype(int) % 300, 0, 299)]; fill(im, (F > 1.5) & (sw > 0.50), DARK[0]); fill(im, (F > 2.2) & (sw > 0.62), DARK[1]); fill(im, (F > 3.0) & (sw > 0.72), DARK[2])
-        if f < 3: th = np.abs(up) < (2.5, 4.5, 2.5)[f] * np.clip((al - L0) / 40, 0, 1) ** 0.7 * np.clip((L1 - al) / 22, 0, 1) ** 0.7; fill(im, th, DARK[5]); z = canvas(CS); splash(z, CC, (32, 38, 22)[f], 1, 63, spikes=11); fill(im, z[..., 3] > 0, DARK[5])
-        drops(im, t, dr, DARK); sparks(im, t, e, DARK); out.append(im)
+        if f == CATCH: z = canvas(CS); splash(z, CC, 40, 1, 64, spikes=15); m = (z[..., 3] > 0) & ~hole; fill(im, m, DARK[4])
+        if f < 2: th = np.abs(up) < (2.5, 4.5, 2.5)[f] * np.clip((al - L0) / 40, 0, 1) ** 0.7 * np.clip((L1 - al) / 22, 0, 1) ** 0.7; fill(im, th, DARK[5]); z = canvas(CS); splash(z, CC, (32, 38, 22)[f], 1, 63, spikes=11); fill(im, z[..., 3] > 0, DARK[5])
+        if not first: drops(im, t - 0.03, dr, DARK); sparks(im, t - 0.03, e, DARK)
+        out.append(im)
     while not (out[-1][..., 3] > 0).any(): out.pop()
     return out, CC
 
+def pit(): return gate(True)
+def grip(): return hands(0, True)
+def grip_f(): return hands(1, True)
+
 if __name__ == "__main__":
     o = sys.argv[1]; from concurrent.futures import ProcessPoolExecutor as Pool
-    with Pool(4) as pool: J = {n: pool.submit(globals()[n]) for n in ("trail", "comet", "line", "cut")}; R = {n: j.result() for n, j in J.items()}
+    with Pool(4) as pool: J = {n: pool.submit(globals()[n]) for n in ("trail", "comet", "line", "cut", "pit", "grip", "grip_f")}; R = {n: j.result() for n, j in J.items()}
     for k, (fr, c) in R.items(): write(o, "rush_ink_" + k, fr, c)
-    if len(sys.argv) > 2: g = lambda k, *i: [R[k][0][j] for j in i if j < len(R[k][0])]; preview(sys.argv[2], [g("trail", 4, 9, 14, 24, 36), g("comet", 3, 7, 11, 15), g("line", 3, 8, 30), g("cut", 0, 3, 6, 10), g("cut", 15, 21, 28, 34)], 2)
+    if len(sys.argv) > 2: g = lambda k, *i: [R[k][0][j] for j in i if j < len(R[k][0])]; preview(sys.argv[2], [g("trail", 4, 9, 14, 24, 36), g("comet", 3, 7, 11, 15), g("line", 3, 8, 30), g("cut", 0, 2, 4, 5), g("cut", 7, 10, 16, 26), g("pit", 1, 4, 10, 30, 42), g("grip", 8, 14, 20, 24, 29)], 2)
