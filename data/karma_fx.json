@@ -35,6 +35,12 @@
    {"fx": "res://assets/sprites/vfx/hero_samurai/twin_sparks", "anchor": "enemy_ground", "dx": 0, "dy": -70, "t": 0.26, "px": 4.963, "z": 38},
    {"fx": "res://assets/sprites/vfx/hero_samurai/run_dust", "anchor": "enemy_ground", "dx": -90, "dy": 4, "t": 0.25, "px": 4.963, "z": 2}
   ],
+  "counter_air_hero_hellfire_samurai": [
+   {"fx": "res://assets/sprites/vfx/hero_samurai/counter_fall", "anchor": "enemy_ground", "dx": -166, "dy": -112, "t": 0.195, "px": 4.963, "z": 36},
+   {"fx": "res://assets/sprites/vfx/hero_samurai/twin_sparks", "anchor": "enemy_ground", "dx": 0, "dy": -70, "t": 0.26, "px": 4.963, "z": 38},
+   {"fx": "res://assets/sprites/vfx/hero_samurai/run_dust", "anchor": "enemy_ground", "dx": -90, "dy": 4, "t": 0.25, "px": 4.963, "z": 2},
+   {"fx": "res://assets/sprites/vfx/hero_samurai/run_dust", "anchor": "enemy_ground", "dx": -280, "dy": 4, "t": 0.26, "px": 4.963, "z": 2, "flip": true}
+  ],
   "state_hero_hellfire_samurai_parry": [
    {"fx": "res://assets/sprites/vfx/hero_samurai/parry_spray", "anchor": "hero_ground", "dx": 118, "dy": -134, "t": 0.085, "px": 4.963, "z": 38},
    {"fx": "res://assets/sprites/vfx/hero_samurai/run_dust", "anchor": "hero_ground", "dx": -60, "dy": 4, "t": 0.1, "px": 4.963, "z": 2}

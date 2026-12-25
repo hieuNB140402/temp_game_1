@@ -45,7 +45,7 @@ func _initialize() -> void:
 	var hit: AudioStream = (am._custom.get("hs_hit_slash", {}) as Dictionary).get("stream") as AudioStream
 	chk("the samurai's hit sound loaded (%s)" % str(hit), hit != null and absf(hit.get_length() - 0.538) < 0.03)
 	# the owner's rule (2026-12-22): one hit sound a hit, as many as the skill's "hits"; the ultimate keeps its own sound
-	for sid: String in ["sk_hellfire_basic", "sk_karma_chain", "sk_karma_wave", "sk_karma_rush", "sk_karma_pyre", "sk_karma_riposte", "sk_karma_step", "sk_karma_sever", "sk_karma_realm"]:
+	for sid: String in ["sk_hellfire_basic", "sk_karma_chain", "sk_karma_wave", "sk_karma_rush", "sk_karma_riposte", "sk_karma_step", "sk_karma_sever", "sk_karma_realm"]:
 		var n_hits: int = 0
 		for l: Variant in SfxBank.layers(real, "hero_hellfire_samurai", sid, "start"):
 			if str((l as Dictionary)["key"]) == "hs_hit_slash": n_hits += 1
@@ -119,9 +119,11 @@ func _initialize() -> void:
 	var wired: int = 0
 	for ckey: String in am._custom:
 		if ckey.begins_with("hs_"): wired += 1
-	chk("every cue's sound is loaded (54, the owner's ultimate draw and slash, hit and sheathing sounds among them)", wired == 54)
+	chk("every cue's sound is loaded (60, the owner's ultimate draw and slash, hit and sheathing sounds among them)", wired == 60)
 	var pyre_layers: Array = SfxBank.layers(real, "hero_hellfire_samurai", "sk_karma_pyre", "start")
-	chk("Heavenfire Pyre: the plant, five pillars, five hits and the sheathing on one timeline", pyre_layers.size() == 12 and int((pyre_layers[11] as Dictionary)["delayMs"]) == 1590)
+	chk("Heavenfire Pyre: fire and stone alone, no blade (the owner, 2026-12-25), and the sheathing", pyre_layers.map(func(l: Dictionary) -> String: return str(l["key"])) == ["hs_pyre_torch", "hs_pyre_plant", "hs_pyre_crack", "hs_pyre_burst1", "hs_pyre_burst2", "hs_pyre_burst3", "hs_pyre_burst4", "hs_pyre_sky", "hs_sheathe"])
+	var beats: Array = dm.get_skill("sk_karma_pyre")["hitMs"] as Array
+	chk("... each fire opens on its hit", range(5).all(func(i: int) -> bool: return absi(int((pyre_layers[3 + i] as Dictionary)["delayMs"]) + (160 if i == 4 else 30) - int(beats[i])) <= 5))
 	var hero_map: Dictionary = (real["heroes"] as Dictionary)["hero_hellfire_samurai"] as Dictionary
 	var skills_map: Dictionary = hero_map["skills"] as Dictionary
 	var saved_chain: Variant = skills_map.get("sk_karma_chain")

@@ -317,7 +317,7 @@ def noto(a, click, aim=0.13, find=0.035, slide=0.17, scab=None):
 
 # clip: (the click, options). The click is where the hs_sheathe cue goes (data/audio.json: 30 ms before it).
 NOTO = {"basic_twin": (1.08, {}), "skill_chain3": (1.26, {}), "skill_wave2": (1.18, {}), "skill_riposte": (1.24, {}), "skill_pyre": (1.76, {}), "skill_absorb": (1.34, {}), "skill_body": (1.35, {}),
-        "skill_guard": (1.40, {}), "skill_mark": (0.80, {"aim": 0.10, "slide": 0.14}), "skill_step": (1.21, {}), "skill_step_home": (0.57, {}), "skill_sever_home": (0.57, {}), "counter": (0.75, {"aim": 0.10, "slide": 0.14}),
+        "skill_guard": (1.40, {}), "skill_mark": (0.80, {"aim": 0.10, "slide": 0.14}), "skill_step": (1.21, {}), "skill_step_home": (0.57, {}), "skill_sever_home": (0.57, {}), "counter": (0.75, {"aim": 0.10, "slide": 0.14}), "counter_air": (1.05, {"aim": 0.10, "slide": 0.14}),
         "skill_realm": (2.10, {}), "skill_execute": (2.66, {})}
 
 REST = {}

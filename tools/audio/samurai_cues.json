@@ -144,36 +144,124 @@
    "pitchVariance": 0.03
   },
   {
+   "id": "pyre_torch",
+   "skill": "sk_karma_pyre",
+   "event": "start",
+   "delays": [
+    170
+   ],
+   "priority": 1,
+   "moment": "Kiếm giơ lên trời, lưỡi bén lửa (0,21 s)",
+   "length": "0.24 s",
+   "feel": "lửa bén phừng, ngắn",
+   "volumeDb": -3.0,
+   "pitchVariance": 0.03,
+   "by": "synth_samurai.py"
+  },
+  {
    "id": "pyre_plant",
    "skill": "sk_karma_pyre",
    "event": "start",
    "delays": [
-    310
+    392
    ],
    "priority": 1,
-   "moment": "Cắm kiếm xuống đất",
-   "length": "0.4 s",
-   "feel": "cắm nặng xuống nền đá, bụi, rung trầm",
-   "volumeDb": 0.0,
-   "pitchVariance": 0.03
+   "moment": "Cắm kiếm xuống nền đá (0,40 s)",
+   "length": "0.42 s",
+   "feel": "nặng, khô, đá vỡ, thép trầm và ngắn",
+   "volumeDb": -4.0,
+   "pitchVariance": 0.03,
+   "by": "synth_samurai.py"
   },
   {
-   "id": "pyre_pillar",
+   "id": "pyre_crack",
    "skill": "sk_karma_pyre",
    "event": "start",
    "delays": [
-    340,
-    470,
-    600,
-    730,
-    860
+    400
    ],
    "priority": 1,
-   "moment": "Năm cột lửa mọc dưới địch, mỗi cột một lần (cùng một file, phát 5 lần)",
-   "length": "0.5 s",
-   "feel": "lửa phụt lên ào, nổ lửa trầm, mỗi lần cao dần",
+   "moment": "Vết nứt chạy dưới đất tới chân địch (0,40 đến 0,54 s)",
+   "length": "0.36 s",
+   "feel": "đá toác từng nhịp, nhanh và to dần",
+   "volumeDb": -8.0,
+   "pitchVariance": 0.03,
+   "by": "synth_samurai.py"
+  },
+  {
+   "id": "pyre_burst1",
+   "skill": "sk_karma_pyre",
+   "event": "start",
+   "delays": [
+    510
+   ],
+   "priority": 1,
+   "moment": "Cột lửa thứ 1 phụt lên (0.54 s; tiếng mở trước 30 ms)",
+   "length": "0.50 s",
+   "feel": "lửa phụt, cột sau to và trầm hơn cột trước, tắt nhanh",
+   "volumeDb": -8.0,
+   "pitchVariance": 0.03,
+   "by": "synth_samurai.py"
+  },
+  {
+   "id": "pyre_burst2",
+   "skill": "sk_karma_pyre",
+   "event": "start",
+   "delays": [
+    630
+   ],
+   "priority": 1,
+   "moment": "Cột lửa thứ 2 phụt lên (0.66 s; tiếng mở trước 30 ms)",
+   "length": "0.56 s",
+   "feel": "lửa phụt, cột sau to và trầm hơn cột trước, tắt nhanh",
+   "volumeDb": -7.0,
+   "pitchVariance": 0.03,
+   "by": "synth_samurai.py"
+  },
+  {
+   "id": "pyre_burst3",
+   "skill": "sk_karma_pyre",
+   "event": "start",
+   "delays": [
+    750
+   ],
+   "priority": 1,
+   "moment": "Cột lửa thứ 3 phụt lên (0.78 s; tiếng mở trước 30 ms)",
+   "length": "0.62 s",
+   "feel": "lửa phụt, cột sau to và trầm hơn cột trước, tắt nhanh",
+   "volumeDb": -6.0,
+   "pitchVariance": 0.03,
+   "by": "synth_samurai.py"
+  },
+  {
+   "id": "pyre_burst4",
+   "skill": "sk_karma_pyre",
+   "event": "start",
+   "delays": [
+    870
+   ],
+   "priority": 1,
+   "moment": "Cột lửa thứ 4 phụt lên (0.90 s; tiếng mở trước 30 ms)",
+   "length": "0.68 s",
+   "feel": "lửa phụt, cột sau to và trầm hơn cột trước, tắt nhanh",
+   "volumeDb": -5.0,
+   "pitchVariance": 0.03,
+   "by": "synth_samurai.py"
+  },
+  {
+   "id": "pyre_sky",
+   "skill": "sk_karma_pyre",
+   "event": "start",
+   "delays": [
+    920
+   ],
+   "priority": 1,
+   "moment": "Gió bị hút lên mây, rồi cột lửa trời giáng xuống (1,08 s; chạm ở giây 0,16 của file)",
+   "length": "1.30 s",
+   "feel": "to nhất đúng lúc chạm, rồi cháy tàn dần",
    "volumeDb": 0.0,
-   "pitchVariance": 0.08
+   "pitchVariance": 0.0,
+   "by": "synth_samurai.py"
   },
   {
    "id": "guard_raise",

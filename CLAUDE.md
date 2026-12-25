@@ -7,7 +7,7 @@ Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
   encryption, safe area). It also says which spec in `docs/ai_specs/` to read for each feature.
 - `.claude/rules/scene-files.md`: before hand-editing `.tscn`, `.tres`, `.uid`, `project.godot` or `export_presets.cfg`.
-- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.118).
+- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.119).
 - `docs/TODO.md`: what is still open, in Vietnamese.
 
 ## Working with the owner
@@ -63,7 +63,7 @@ Read before coding:
 
 | What | How |
 |---|---|
-| Tests (66 suites) | `$G --headless --path . -s tests/<suite>.gd`: `test_karma`, `fuzz_karma`, `test_economy`, `test_daily`, `test_shop`, `test_mode_pay`, `test_battle_hud`, `test_hit_chain` (`--fixed-fps 60`), `test_relics`, `test_gear_passives`, `test_bounty`, `test_trial`, `test_abyss`, `test_mechanics`, `test_treasure`, `test_bossrush`, `test_survival`, `test_cursed`, `test_audio`, `test_music`, `test_run`, `test_passives`, `test_enemy_audio`, `test_run_rules`, `test_home`, `test_hero`, `test_redesign`, `test_balance`, `test_skill_levels`, `test_skill_screen`, `test_defense_rhythm`, `test_stand_home` (`--fixed-fps 60`; split it with `STAND=<enemy id,...>`), `test_fight_space` (`--fixed-fps 60`; `SPACE=<enemy id,...>`, `HERO=<hero id>`), `test_misses` (`--fixed-fps 60`; `MISS=<enemy id,...>`, `TRIES=<n>`), `test_fight_flow` (`--fixed-fps 60`), `test_scroll`, `test_levels`, `test_battle_read`, `test_sky`, `test_backdrop`, `test_late_calls` (a delayed call must go with its node: `VfxKit.later(<that node>, ...)`, never a SceneTree timer holding it), `test_run_rail` (`--fixed-fps 60`), `test_boot` (`--fixed-fps 60`), `test_layout` (after any UI change), and one per enemy or hero (`test_archive`, `test_archive_more` (`--fixed-fps 60`; `DRILL=<enemy id,...>` splits it), `test_aldric`, `test_althea`, `test_valeria`, `test_gargoyle`, `test_kobold`, `test_spearman`, `test_vaelor`, `test_frenzy`, `test_grave`, `test_nightfall`, `test_souleye`, `test_skullbeak`, `test_warlock`, `test_cantor`, `test_eclipsed`, `test_syzareth`, `test_sunpiercer`, `test_bloodmail`, `test_azkarn`) |
+| Tests (67 suites) | `$G --headless --path . -s tests/<suite>.gd`: `test_karma`, `fuzz_karma`, `test_economy`, `test_daily`, `test_shop`, `test_mode_pay`, `test_battle_hud`, `test_hit_chain` (`--fixed-fps 60`), `test_relics`, `test_gear_passives`, `test_bounty`, `test_trial`, `test_abyss`, `test_mechanics`, `test_treasure`, `test_bossrush`, `test_survival`, `test_cursed`, `test_audio`, `test_music`, `test_run`, `test_passives`, `test_enemy_audio`, `test_run_rules`, `test_home`, `test_hero`, `test_redesign`, `test_balance`, `test_skill_levels`, `test_skill_screen`, `test_defense_rhythm`, `test_stand_home` (`--fixed-fps 60`; split it with `STAND=<enemy id,...>`), `test_fight_space` (`--fixed-fps 60`; `SPACE=<enemy id,...>`, `HERO=<hero id>`), `test_misses` (`--fixed-fps 60`; `MISS=<enemy id,...>`, `TRIES=<n>`), `test_fight_flow` (`--fixed-fps 60`), `test_air_counter` (`--fixed-fps 60`), `test_scroll`, `test_levels`, `test_battle_read`, `test_sky`, `test_backdrop`, `test_late_calls` (a delayed call must go with its node: `VfxKit.later(<that node>, ...)`, never a SceneTree timer holding it), `test_run_rail` (`--fixed-fps 60`), `test_boot` (`--fixed-fps 60`), `test_layout` (after any UI change), and one per enemy or hero (`test_archive`, `test_archive_more` (`--fixed-fps 60`; `DRILL=<enemy id,...>` splits it), `test_aldric`, `test_althea`, `test_valeria`, `test_gargoyle`, `test_kobold`, `test_spearman`, `test_vaelor`, `test_frenzy`, `test_grave`, `test_nightfall`, `test_souleye`, `test_skullbeak`, `test_warlock`, `test_cantor`, `test_eclipsed`, `test_syzareth`, `test_sunpiercer`, `test_bloodmail`, `test_azkarn`) |
 | Data | `python3 .agents/skills/content-balancing/scripts/validate_data.py` (must say "PASSED with 0 errors"); `python3 tests/test_wire_cues.py` |
 | 300-line rule | `find scenes autoload -name "*.gd" \| xargs wc -l \| sort -n \| tail` |
 | Bot | `$G --headless --fixed-fps 60 --path . -s tests/autoplay/autoplay.gd -- <seed> <game seconds>`. Read "errors", "violations", "orphan nodes". On the phone: `tools/android/autoplay.sh` |
@@ -181,7 +181,7 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
   After adding sounds run `python3 -I tools/audio/mono_import.py`; after drawing any effect sheet run `pack.py` (a sheet drawn `additive` keeps its colours with `--rgba <name>`). The export plugin `addons/game_export` packs the rigs and leaves out the pictures in its `LEFT_OUT`: take a name off that list before using such a picture again.
   "Android Debug" and "Android Autoplay" hold arm64 only.
 
-**The start of the game (PLAN Task 20.7, 2026-12-22):** every hero starts with 3 free skills, the first node of the first 3 branches (`skill_tree.json`, cost 0), open and equipped.
+**The start of the game (PLAN Task 20.7, 2026-12-22):** every hero starts with 3 free skills (`skill_tree.json`, cost 0), open and equipped: the first node of the first 3 branches, but for Aldric the whole branch of Tempo Ram (Task 20.120, the owner; an older save keeps the two he had).
 
 **The skill screen and skill levels (PLAN Task 20.8, 2026-12-22):** `SkillTreePopup` rebuilt from the owner's mock-up (spec 02); each skill has 5 levels bought with Gold, +8% of its main effect a level (`SkillLevels.gd`, `skill_tree.json` `levels`; specs 01 and 12). All 36 skills at level 5 are day 50 at 90 minutes a day without ads.
   A new skill needs its picture (`assets/sprites/ui/skills/`: film it with `tools/rig/skill_art_shot.gd`, cut it with `art_src/ui_skill_tree/calm.py`, Task 20.78: one figure, one clear shape, plain ground, no enemy), and a new status word its colour in `data/skill_terms.json`. `SkillLevels.sim_level` is for sims and tests only.
@@ -259,6 +259,8 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
 
 **Five faults of the fight (PLAN Task 20.116, 2026-12-25, spec 01):** anything timed with an enemy's attack waits on `FightClock` (`EnemyMoveDirector`) or `VfxKit.later(<node>, s, what, false)`, never a SceneTree timer: it runs on through the pause menu.
   A wrong defence is a slip and never settles a blow before it lands. "YOUR TURN" waits for both fighters to be home. A won stage has NEXT STAGE, and a first win moves Home to the stage it opened. Captures: `tools/rig/five_shot.gd`.
+
+**The counter from the air (PLAN Task 20.119, 2026-12-25):** the last blow dodged with a leap (`graveDodge`) and the counter earned: a hero whose rig has the clip `counter_air` strikes from above (`AirCounter`, layers `counter_air_<hero id>`, spec 04). The clip starts at the press and its blow falls at 0.56 s, the FSM's own moment. Test: `test_air_counter`.
 
 **The splash and Loading screens (PLAN Task 20.114, 2026-12-25, spec 04):** the main scene is `scenes/boot/Splash.tscn`: it reads what the menus share, the sounds and the hero in use; `LoadingScreen` (by `UiRouter.go` to a fight) reads the units and effects of the run.
   New pictures under `ui/` or `items/` are read by themselves; what only one hero or one screen needs and is large must stay out (`Splash._wanted`), since `AssetLoad.kept` is never let go.
@@ -370,7 +372,7 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
 
 **Open, in the owner's order:**
 1. **Pixel 3:** the bot ran clean there on 2026-12-22 at 60 fps; the 30 fps setting and a Samurai fight are not measured yet.
-2. **Real sounds:** Diêm La Trảm (Yama's Slash) has the owner's own sound since 2026-12-22 (its gathering is mixed by `tools/audio/synth_samurai.py`, Task 20.71), and Valeria, Althea, Aldric and the ten enemies have theirs. The Samurai's others are code-synth placeholders,
+2. **Real sounds:** Diêm La Trảm (Yama's Slash) has the owner's own sound since 2026-12-22 (its gathering is mixed by `tools/audio/synth_samurai.py`, Task 20.71) and Heavenfire Pyre sounds of fire only, without his slash (same script, Task 20.117), and Valeria, Althea, Aldric and the ten enemies have theirs. The Samurai's others are code-synth placeholders,
    swapped in with `tools/audio/wire_cues.py` when the owner sends real files.
 3. **Aldric:** his unlock price, and a balance sim of his numbers (all temporary).
 4. **Azkarn on a phone:** look, sound and the frame rate of The Ninetieth Beat.

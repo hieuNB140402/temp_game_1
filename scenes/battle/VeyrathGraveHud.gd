@@ -110,16 +110,17 @@ func _hit() -> Dictionary:
 ## Runs after BattleHUD's and EnemyMoveDirector's handlers, so a hop replaces the usual dodge step.
 func _on_defense(result: String, _dmg: int) -> void:
 	if fsm == null: return
+	var hero: UnitActor = hud.hero_actor
+	hero.remove_meta(AirCounter.FLAG)
 	var hit: Dictionary = _hit()
 	if hit.is_empty(): return
-	var hero: UnitActor = hud.hero_actor
 	var is_phantom: bool = false
 	for fx: Variant in hit.get("fx", []):
 		is_phantom = is_phantom or (fx as Dictionary).has("phantom")
 	if result in ["PARRY", "PERFECT_PARRY"] and is_phantom:
 		_shatter(hero)
 	elif result in ["DODGE", "PERFECT_DODGE"] and hit.has("graveDodge"):
-		_hop(hero, str(hit["graveDodge"]))
+		_hop(hero, str(hit["graveDodge"])); hero.set_meta(AirCounter.FLAG, true)
 
 
 func _hop(hero: UnitActor, kind: String) -> void:

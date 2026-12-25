@@ -40,11 +40,11 @@ static func counter(actor: UnitActor, enemy: UnitActor) -> bool:
 	return true
 
 
-## The layers "counter_<unit id>" of a hero's counter, from where both stand as it starts.
-static func counter_layers(actor: UnitActor, enemy: UnitActor) -> void:
+## The layers "counter_<unit id>" of a hero's counter ("counter_air_<unit id>" from the air), from where both stand as it starts.
+static func counter_layers(actor: UnitActor, enemy: UnitActor, kind: String = "counter_") -> void:
 	var host: Node = actor.get_parent().get_node_or_null("BattleJuiceController")
 	if host != null:
-		FxLayers.play(host, "counter_" + actor.unit_id, {"hero": actor.global_position, "enemy": enemy.global_position, "hero_node": actor, "enemy_node": enemy})
+		FxLayers.play(host, kind + actor.unit_id, {"hero": actor.global_position, "enemy": enemy.global_position, "hero_node": actor, "enemy_node": enemy})
 
 
 ## A blow that drives the enemy back over the stones and lets it step home (skills.json "push": [[s, screen px], ...], ending at 0 before its

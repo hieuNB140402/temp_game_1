@@ -94,17 +94,53 @@
       "delayMs": 0,
       "pitchVariance": 0.03
     },
-    "hs_pyre_plant": {
-      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/pyre_plant.wav",
-      "volumeDb": 0.0,
+    "hs_pyre_torch": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/pyre_torch.wav",
+      "volumeDb": -3,
       "delayMs": 0,
       "pitchVariance": 0.03
     },
-    "hs_pyre_pillar": {
-      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/pyre_pillar.wav",
+    "hs_pyre_plant": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/pyre_plant.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "hs_pyre_crack": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/pyre_crack.wav",
+      "volumeDb": -8,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "hs_pyre_burst1": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/pyre_burst1.wav",
+      "volumeDb": -8,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "hs_pyre_burst2": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/pyre_burst2.wav",
+      "volumeDb": -7,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "hs_pyre_burst3": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/pyre_burst3.wav",
+      "volumeDb": -6,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "hs_pyre_burst4": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/pyre_burst4.wav",
+      "volumeDb": -5,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "hs_pyre_sky": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/pyre_sky.wav",
       "volumeDb": 0.0,
       "delayMs": 0,
-      "pitchVariance": 0.08
+      "pitchVariance": 0.0
     },
     "hs_guard_raise": {
       "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/guard_raise.wav",
@@ -3338,53 +3374,36 @@
           "start": {
             "layers": [
               {
+                "key": "hs_pyre_torch",
+                "delayMs": 170
+              },
+              {
                 "key": "hs_pyre_plant",
-                "delayMs": 310
+                "delayMs": 392
               },
               {
-                "key": "hs_hit_slash",
-                "delayMs": 387
+                "key": "hs_pyre_crack",
+                "delayMs": 400
               },
               {
-                "key": "hs_pyre_pillar",
-                "delayMs": 490,
-                "volumeDb": -9
+                "key": "hs_pyre_burst1",
+                "delayMs": 510
               },
               {
-                "key": "hs_hit_slash",
-                "delayMs": 507
+                "key": "hs_pyre_burst2",
+                "delayMs": 630
               },
               {
-                "key": "hs_pyre_pillar",
-                "delayMs": 610,
-                "volumeDb": -9
+                "key": "hs_pyre_burst3",
+                "delayMs": 750
               },
               {
-                "key": "hs_hit_slash",
-                "delayMs": 627
+                "key": "hs_pyre_burst4",
+                "delayMs": 870
               },
               {
-                "key": "hs_pyre_pillar",
-                "delayMs": 730,
-                "volumeDb": -9
-              },
-              {
-                "key": "hs_hit_slash",
-                "delayMs": 747
-              },
-              {
-                "key": "hs_pyre_pillar",
-                "delayMs": 850,
-                "volumeDb": -9
-              },
-              {
-                "key": "hs_hit_slash",
-                "delayMs": 927
-              },
-              {
-                "key": "hs_pyre_pillar",
-                "delayMs": 1030,
-                "volumeDb": -9
+                "key": "hs_pyre_sky",
+                "delayMs": 920
               },
               {
                 "key": "hs_sheathe",

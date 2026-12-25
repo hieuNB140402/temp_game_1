@@ -1301,3 +1301,18 @@
   - Bot, 15 minutes, before > after (measured before the last two trims of letter sizes, ShopButton and SkillTreeDetail): PSS peak 631 > 459 MB, video memory 337 > 231 MB, hitches 4.4 > 3.9 a minute, frame p95 24.7 > 24.2 ms, draw calls p95 489 > 399; the longest scene change 1263 > 1607 ms (budget 1500). Different seeds, so different screens and heroes.
   - DoD: 65 suite runs clean on a fresh copy of the ported project; the three long suites and two desktop bots clean on the copy before those two trims; data validation 0 errors.
   - Open: hitches when Home and its dialogs open, frame p95.
+- [x] **Task 20.117: Sounds of Heavenfire Pyre** DONE 2026-12-25
+  - The skill sounded like five sword cuts: its placeholder pillar was too deep for a phone's speaker. Eight new sounds on the picture's beats: the blade catches fire, is planted in the stone, the crack runs to the enemy, four pillars burst up, each larger, and the fire from the sky lands loudest and burns out.
+  - The owner chose fire only: no `hs_hit_slash` in this skill, the one exception to "one hit sound a hit" (spec 04). The sheathing stays.
+  - `tools/audio/synth_samurai.py` mixes them from the project's CC0 recordings; `synth_cues.py` leaves alone a cue marked `by`. No number changed.
+  - DoD: `test_audio`, `test_music`, `test_enemy_audio`, `test_wire_cues`, data validation, a bot run. The levels and beats were measured; not heard on a phone.
+- [x] **Task 20.119: The Samurai's counter from the air** DONE 2026-12-25
+  - When the counter is earned as before (every blow that can be parried was parried) and the last blow was dodged with a leap (`graveDodge`), he does not come down first: he goes on up, hangs leaning at the enemy, draws over his head and drops on it, moved like Soulsever, with the parry counter's fire cut, sparks and afterimages. A dodge on the ground keeps the run and cut.
+  - `AirCounter.gd`, the clip `counter_air` (`clips/counter.py`), the layers `counter_air_hero_hellfire_samurai`. Same skill, damage, AP and moment of the blow. A rig without that clip counters as before.
+  - DoD: `test_air_counter`, the fight and audio suites, a bot run, data validation. Not played on a phone. Shots: `samurai_shot.gd` `aircantor`, `airarrow`, `airgate`.
+  - Next, the owner's choice: the same for Aldric, Althea and Valeria, one at a time.
+- [x] **Task 20.120: Aldric starts with the branch of Tempo Ram** DONE 2026-12-25
+  - Owner request: Tempo Ram, Hilt and Point and Mountain-Breaking Quake are open and equipped from the start, in place of the first skill of the first 3 branches. The other heroes keep theirs.
+  - Armor-Rending Edge (15 Hell Ember, 330 Gold) and Raise the Bulwark (30, 660) have the prices from before Task 20.7 again. An older save keeps both for nothing, with their levels and the loadout; what was paid for the two that are free now is not given back (as in Task 20.7).
+  - Sims: fights of chapters 1 and 2 about a quarter shorter, but no shield: a casual newcomer wins Veyrath at 1-10 90% of the time (was 100%), at 2-5 85% (spec 11). No enemy number changed. "Everything" at 90 minutes a day a day sooner.
+  - DoD: every suite in a copy (the enemy drills on one or two enemies), layout in both languages, data and language checks. Two bot runs: one clean, one met an older fault, `TurnPlate._run` when the player leaves the fight while the plate waits. Not tried on a phone.

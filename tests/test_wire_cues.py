@@ -47,7 +47,7 @@ with tempfile.TemporaryDirectory() as tmp:
         (scratch_hero["skills"].get(cue["skill"], {}) if cue["skill"] else scratch_hero).pop(cue["event"], None)
         (root / "assets/audio/sfx/heroes" / manifest["hero"] / f"{cue['id']}.wav").unlink(missing_ok=True)
     (root / "data" / "audio.json").write_text(json.dumps(scratch_audio), encoding="utf-8")
-    for name in ("chain_cut1.wav", "pyre_pillar.WAV", "stance_inferno.wav", "not_a_cue.wav"):
+    for name in ("chain_cut1.wav", "pyre_burst2.WAV", "stance_inferno.wav", "not_a_cue.wav"):
         tone(files / name)
     run = lambda *a: subprocess.run([sys.executable, "-I", str(PROJECT / "tools/audio/wire_cues.py"), *a, "--root", str(root)], capture_output=True, text=True)
     r = run("wire", str(files))
@@ -55,11 +55,11 @@ with tempfile.TemporaryDirectory() as tmp:
     audio = json.loads((root / "data" / "audio.json").read_text(encoding="utf-8"))
     hero = audio["heroes"]["hero_hellfire_samurai"]
     chk("a cue with two delays becomes two layers of one sound", [l["delayMs"] for l in hero["skills"]["sk_karma_chain"]["start"]["layers"]] == [390, 500])
-    chk("five pillars, one file", len(hero["skills"]["sk_karma_pyre"]["start"]["layers"]) == 5)
+    chk("a pillar of Heavenfire Pyre has a file of its own", [l["key"] for l in hero["skills"]["sk_karma_pyre"]["start"]["layers"]] == ["hs_pyre_burst2"])
     chk("a hero-level cue lands on the hero", hero["stanceInferno"]["layers"][0]["key"] == "hs_stance_inferno")
     chk("the basic attack entry is untouched", [l["key"] for l in hero["skills"]["sk_hellfire_basic"]["start"]["layers"]] == ["hs_hit_slash", "hs_hit_slash", "hs_sheathe"])
     chk("files that are not cues are ignored", not any("not_a_cue" in k for k in audio["sounds"]))
-    chk("the wavs exist", all((root / "assets/audio/sfx/heroes/hero_hellfire_samurai" / f"{n}.wav").exists() for n in ("chain_cut1", "pyre_pillar", "stance_inferno")))
+    chk("the wavs exist", all((root / "assets/audio/sfx/heroes/hero_hellfire_samurai" / f"{n}.wav").exists() for n in ("chain_cut1", "pyre_burst2", "stance_inferno")))
     v = subprocess.run([sys.executable, str(PROJECT / ".agents/skills/content-balancing/scripts/validate_data.py"), "--data-dir", str(root / "data")], capture_output=True, text=True)
     chk("the wired audio.json validates", "PASSED with 0 errors" in v.stdout)
     (files / "chain_cut1.wav").unlink()
@@ -71,7 +71,7 @@ with tempfile.TemporaryDirectory() as tmp:
     gone = json.loads((root / "data" / "audio.json").read_text(encoding="utf-8"))["heroes"]["hero_hellfire_samurai"]
     chk("a cue without a sound is removed again", "start" not in gone["skills"].get("sk_karma_chain", {}))
     st = run("status")
-    chk("status lists the cues still missing", st.returncode == 0 and "2/48" in st.stdout)
+    chk("status lists the cues still missing", st.returncode == 0 and "2/54" in st.stdout)
     # --- an enemy's cues (wire_enemy_cues.py, Malvok's manifest)
     emv = json.loads((PROJECT / "tools/audio/malvok_cues.json").read_text(encoding="utf-8"))
     a2 = json.loads((root / "data" / "audio.json").read_text(encoding="utf-8"))

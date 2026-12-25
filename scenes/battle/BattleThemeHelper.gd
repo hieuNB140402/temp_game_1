@@ -145,6 +145,7 @@ static func play_self_cast(actor: UnitActor, skill: Dictionary) -> void:
 
 ## Counter after a parry: the dash waits `lead_sec` (the parry beat); uses the rig's heavy `counter` clip when there is one.
 static func play_counter_dash(actor: UnitActor, enemy: UnitActor, lead_sec: float) -> void:
+	if AirCounter.ready(actor): AirCounter.play(actor, enemy); return   # still in the air from the dodge: he strikes from there, at once
 	VfxKit.later(actor, lead_sec, func() -> void:
 		if not is_instance_valid(enemy):
 			return

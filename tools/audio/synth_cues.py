@@ -338,7 +338,7 @@ def main() -> int:
     cues = json.loads((HERE / "samurai_cues.json").read_text(encoding="utf-8"))["cues"]
     done = 0
     for cue in cues:
-        if only and cue["id"] not in only:
+        if (only and cue["id"] not in only) or "by" in cue:   # "by": another script mixes it from recordings
             continue
         r = np.random.default_rng(zlib.crc32(cue["id"].encode()))
         x = build(cue["id"], length_of(cue), r)
