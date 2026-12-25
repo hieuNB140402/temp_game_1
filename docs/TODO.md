@@ -24,8 +24,8 @@ Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đ�
 **Tranh của 53 chiêu làm lại cho đỡ rối (Task 20.78, 2026-12-24): đã duyệt, đã vào game.** Việc còn lại:
 - [ ] Trên Pixel 3: xem tranh nhỏ trên nút chiêu trong trận có đủ rõ không.
 
-**Trùm cuối Syzareth (Task 20.72, làm lại toàn bộ ở 20.75, 2026-12-24): đã duyệt, đã vào game.** Việc còn lại:
-- [ ] Trên Pixel 3: đánh thử 5-5, xem lúc biến hình, nghe 42 âm mới (nhạc tắt hẳn trước đòn lớn), đo khung hình ở Syzygy (chiêu nặng nhất).
+**Trùm cuối Syzareth (Task 20.72, làm lại toàn bộ ở 20.75, hình mới 124x124 ở 20.101, 2026-12-25): đã duyệt, đã vào game.** Việc còn lại:
+- [ ] Trên Pixel 3: đánh thử 5-5, xem hình mới (vầng sau đầu, nửa bạc) và lúc biến hình, nghe 42 âm mới (nhạc tắt hẳn trước đòn lớn), đo khung hình ở Syzygy (chiêu nặng nhất).
 
 **Tinh chỉnh màn trận (Task 20.61, 20.62, 2026-12-24): đã duyệt, đã vào game.** Việc còn lại:
 - [ ] Trên Pixel 3: cảm nhận nhịp nghỉ 0,25 giây, xem thanh PERFECT, ảnh chiêu và thanh tên chiêu của địch.

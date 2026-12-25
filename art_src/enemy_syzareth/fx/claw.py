@@ -7,11 +7,11 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from giant import rot  # noqa: E402
 from umbra import noise  # noqa: E402
 
+rot = lambda d: np.array([[math.cos(math.radians(d)), -math.sin(math.radians(d))], [math.sin(math.radians(d)), math.cos(math.radians(d))]])
 GOLD = ((38, 14, 8), (84, 32, 13), (138, 60, 21), (194, 101, 36), (238, 156, 56), (255, 214, 112)); GOLD_V = ((236, 128, 30), (255, 222, 120))
-IRON = ((12, 11, 19), (28, 27, 40), (50, 49, 66), (82, 82, 103), (122, 125, 150), (178, 183, 210)); IRON_V = ((172, 40, 22), (255, 112, 44))
+IRON = ((16, 15, 28), (36, 36, 57), (64, 67, 95), (100, 106, 138), (150, 159, 191), (212, 221, 244)); IRON_V = ((92, 84, 176), (184, 198, 250))
 LIGHT = np.array([-0.52, -0.85])
 
 
@@ -53,3 +53,11 @@ def hand(f, wrist, turn, size, spread, curl, pal, veins, mirror=1, t=0.0) -> Non
     for i, (x, y, *_ ) in enumerate(ROOTS): bone(f, at(x * 0.42, 3), at(x, y - 1), 5.4 * size, 5.0 * size, pal, veins, 20 + i, 0.04)      # the back of the hand: the long bones to the knuckles
     bone(f, at(3.5, 2), at(10.5, 8), 5.2 * size, 5.0 * size, pal, veins, 27, 0.02)
     for i, (x, y, *_ ) in enumerate(ROOTS): bone(f, at(x, y - 1), at(x, y), 4.7 * size, 4.7 * size, pal, veins, 31 + i, 0.12)
+
+
+def forearm(f, root, wrist, size, pal, veins, mirror=1) -> None:
+    """The forearm behind that hand, from the tear to the wrist: one heavy muscle, two long cords over it, thorns on its outer edge, all of the hand's own hide."""
+    root, wrist = np.asarray(root, float), np.asarray(wrist, float); L = np.hypot(*(wrist - root)); d = (wrist - root) / max(L, 1e-6); n = np.array([-d[1], d[0]]) * mirror; at = lambda back, side: wrist - d * back * size + n * side * size
+    for i in range(6): b = 20 + 15 * i; o = 11 + min(5, i * 2.0); f.poly([tuple(at(b - 4, o - 2)), tuple(at(b + 5, o - 2)), tuple(at(b + 12, o + 9 + 3 * (i % 2)))], pal[1]); f.line(*at(b - 3, o - 1), *at(b + 12, o + 9 + 3 * (i % 2)), 1.3, 0.8, pal[3])
+    bone(f, at(125, 0), at(42, 0), 17 * size, 16.5 * size, pal, veins, 41); bone(f, at(44, 0), at(-2, 0), 16.5 * size, 10.0 * size, pal, veins, 42)
+    for k, (a, b, w0, w1) in enumerate(((-7.5, -4.5, 7.5, 4.2), (6.5, 4.0, 8.5, 4.6))): bone(f, at(110, a), at(46, a), w0 * size, w0 * size, pal, veins, 50 + k, 0.10); bone(f, at(48, a), at(1, b), w0 * size, w1 * size, pal, veins, 53 + k, 0.10)

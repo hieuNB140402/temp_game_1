@@ -1,6 +1,7 @@
 """The Closing Night: python -I closing.py <rig dir> <out dir> [names]. The walls are his own wing pictures, the bite his own skull, grown; the night burns off their edges.
   wing_1 / _2 / _3 (until the defence), _out (drawn back), _off (thrown back by a parry); 3 has only _out: it shuts      stroke_1 / _2 / _3 the night the claws tear, before the hero
   eyes       in the black, nearer each time, then the open jaws (behind him)      jaws (before him, until the defence)      bite   they shut and are gone      lift   the night is torn off"""
+import json
 import math
 import sys
 from pathlib import Path
@@ -30,10 +31,11 @@ def epx(a: np.ndarray) -> np.ndarray:
 
 
 def part(name: str) -> np.ndarray:
-    i = np.asarray(Image.open(RIG / fig.P[name]["texture"]).convert("RGBA")); n = fig.d["flicker"]["frames"]; i = i[:, : i.shape[1] // n] if name in fig.d["flicker"]["parts"] else i; return i[::2, ::2]
+    i = np.asarray(Image.open(RIG / fig.P[name]["texture"]).convert("RGBA")); n = fig.d["flicker"]["frames"]; i = i[:, : i.shape[1] // n] if name in fig.d["flicker"]["parts"] else i; return epx(i[::4, ::4])      # a texel stays 2 rig px, half of one of his pixels
 
 
-NAMES = [n for n in fig.P if n.startswith("wing")] + ["head", "jaw", "horn_l"]; RAW = {n: part(n) for n in NAMES}
+SK = Path(__file__).resolve().parents[1] / "source/skull_256"; PP = dict(fig.P, **json.loads((SK / "joints.json").read_text()))      # the great skull needs more than the ten pixels of his face: it is the skull of his first, finer pictures
+NAMES = [n for n in fig.P if n.startswith("wing")] + ["head", "jaw", "horn_l"]; RAW = {n: part(n) if n.startswith("wing") else np.asarray(Image.open(SK / (n + ".png")).convert("RGBA")) for n in NAMES}
 _all = np.concatenate([RAW[n].reshape(-1, 4) for n in NAMES]); _pal = Image.fromarray(_all[None, _all[:, 3] > 100, :3].astype(np.uint8)).quantize(150, dither=Image.Dither.NONE)      # one byte a pixel: 150 colours for him, the rest for the night
 TEX = {}
 for _n, _a in RAW.items(): _q = np.asarray(Image.fromarray(_a[..., :3]).quantize(palette=_pal, dither=Image.Dither.NONE).convert("RGB")); TEX[_n] = epx(epx(np.dstack([_q, np.where(_a[..., 3] > 100, 255, 0).astype(np.uint8)])))
@@ -42,7 +44,7 @@ rot = lambda d: np.array([[math.cos(math.radians(d)), -math.sin(math.radians(d))
 
 def lay(f: Frame, name: str, M: np.ndarray, at: np.ndarray, dim=None) -> np.ndarray:
     """One picture, its joint on `at`, through M (cells for a texel). Returns where it is."""
-    t = TEX[name]; p = fig.P[name]; piv = np.array([(p["pivot"][i] - p["origin"][i]) / 2 for i in (0, 1)]); I = np.linalg.inv(M); dx, dy = f.x - at[0], f.y - at[1]
+    t = TEX[name]; p = PP[name]; piv = np.array([(p["pivot"][i] - p["origin"][i]) / 2 for i in (0, 1)]); I = np.linalg.inv(M); dx, dy = f.x - at[0], f.y - at[1]
     u = np.floor((I[0, 0] * dx + I[0, 1] * dy + piv[0]) * 4).astype(int); v = np.floor((I[1, 0] * dx + I[1, 1] * dy + piv[1]) * 4).astype(int); k = (u >= 0) & (v >= 0) & (u < t.shape[1]) & (v < t.shape[0]); s = t[np.clip(v, 0, t.shape[0] - 1), np.clip(u, 0, t.shape[1] - 1)]; k &= s[..., 3] > 100
     if dim is not None: k = k & dim
     f.a[k] = s[k]; return k
@@ -56,7 +58,7 @@ def wing(f: Frame, side: str, root, sc: float, a: float, m: float, t: float, T: 
     s = field(where); n = noise(f.x * 0.10 + 3, f.y * 0.10 - T * 1.6)
     if fade > 0: s = s - 26 * fade + 22 * (n - 0.5) * min(1, fade * 3)
     if burn > 0 or fade > 0: abyss(f, smoke(f, s + 1.6 * burn + 3.0 * (noise(f.x * 0.2, f.y * 0.2 + T * 5) - 0.5), T, 9 * burn, 0.5 if side == "l" else -0.5, 4.0), TOTAL, T, 0.2, 5.0, stars=0.012, light=(-0.6 if side == "l" else 0.6, -0.7))
-    k = where & (s > 1.2 if fade > 0 else True); f.a[k] = g.a[k]; o = J("tip"); c = np.array([-66.0, 38.0]) if side == "l" else np.array([88.0, 41.0]); return o + rot(t) @ A @ c
+    k = where & (s > 1.2 if fade > 0 else True); f.a[k] = g.a[k]; o = J("tip"); c = np.array([-60.0, 34.0]) if side == "l" else np.array([80.0, 37.0]); return o + rot(t) @ A @ c
 
 
 def key(ks: list, t: float) -> np.ndarray:
@@ -89,7 +91,7 @@ def walls(n: int, what: str) -> None:
     for k in range(int(round((t1 - t0) * 60))):
         t = t0 + (k + 1) / 60; f = Frame(w, h); T = cl.IMPACT[hit] + (min(t, still) if what else t); p = key(ks, t); wing(f, side, S, p[0], p[1], p[2], p[3], T)
         if n >= 3 and t > 0.10:      # shut: the light under the skin of the walls goes out
-            g = sm((t - 0.10) / 0.34); q = noise(f.x * 0.06, f.y * 0.06 + 4) < 1.3 * g - 0.1; on = f.a[..., 3] > 0; f.a[on, :3] = f.a[on, :3] // 24 * 24
+            g = sm((t - 0.10) / 0.34); q = noise(f.x * 0.06, f.y * 0.06 + 4) < 1.3 * g - 0.1; on = f.a[..., 3] > 0; c = f.a[on, :3].astype(float); v = np.maximum(1, c.max(1, keepdims=True)); f.a[on, :3] = c * (np.floor(v / 24) * 24 / v) // 8 * 8
             if n == 3: f.put(q, VOID)
             else: f.put(q & on, VOID)
         f.a[f.y > HY + dy + 8] = 0
@@ -123,19 +125,23 @@ def stroke(n: int) -> None:
     save(OUT, "stroke_%d" % n, fr, (HX, HY))
 
 
-_h = TEX["head"]; _r, _g, _b = (_h[..., q].astype(int) for q in range(3)); _yy, _xx = np.mgrid[0:_h.shape[0], 0:_h.shape[1]]; _d = fig.P["head"]; EYES = (_h[..., 3] > 0) & (_r > 105) & (_r > _g * 1.75) & (_yy > 0.44 * _h.shape[0]) & (_yy < 0.86 * _h.shape[0])
+_h = TEX["head"]; _r, _g, _b = (_h[..., q].astype(int) for q in range(3)); _yy, _xx = np.mgrid[0:_h.shape[0], 0:_h.shape[1]]; EYES = (_h[..., 3] > 0) & (_r > 105) & (_r > _g * 1.75) & (_yy > 0.44 * _h.shape[0]) & (_yy < 0.86 * _h.shape[0])
 _th = RAW["head"]; _n = int(_th.shape[0] * 0.855); _t = TEX["head"][_n * 4:][::-1].copy(); TEETH = _t      # his lower teeth: the upper ones turned over
 
 
 def skull(f: Frame, at, sc: float, gape: float, only_eyes: bool = False, tilt: float = 0.0, lit: float = 1.0, lower: bool = True, T: float = 0.0) -> None:
     """`at`: the middle between the jaws. gape: cells between them."""
-    M = rot(tilt) * sc; H0 = fig.P["head"]; at = np.array(at, float); up = at + np.array([5.0 * sc, -gape / 2 + 2 * sc])      # the head's joint lies behind the jaw's hinge
+    M = rot(tilt) * sc; H0 = PP["head"]; at = np.array(at, float); up = at + np.array([5.0 * sc, -gape / 2 + 2 * sc])      # the head's joint lies behind the jaw's hinge
     if only_eyes:
         keep = TEX["head"]; g = keep.copy(); l = np.clip((_r - 105) / 95.0 + _g / 160.0, 0, 1); g[..., :3] = np.where(l[..., None] > 0.62, TOTAL[5], np.where(l[..., None] > 0.30, TOTAL[4], TOTAL[3])); g[~EYES, 3] = 0; TEX["head"] = g; lay(f, "head", M, up); TEX["head"] = keep; return
-    horn = (np.array(fig.P["horn_l"]["pivot"]) - H0["pivot"]) / 2; lay(f, "horn_l", M, up + M @ horn); jaw = (np.array(fig.P["jaw"]["pivot"]) - H0["pivot"]) / 2
+    cx, cy = up + M @ np.array([5.0, -34.0]); r = np.hypot(f.x - cx, f.y - cy) / sc; th = np.arctan2(f.y - cy, f.x - cx)      # the corona that burns behind him
+    if lower:
+        s = 25.4 + 7.5 * (noise(th * 5.1 + 20, r * 0.10 - T * 3.0) - 0.35) + 4.0 * (noise(th * 13.0 + 60, r * 0.2 - T * 6.0) - 0.5) - r; ring = r > 21.6
+        for w, c in ((0.0, TOTAL[1]), (1.2, TOTAL[2]), (2.6, TOTAL[3]), (3.9, TOTAL[4]), (4.8, TOTAL[5])): f.put(ring & (s > w), c)
+    horn = (np.array(PP["horn_l"]["pivot"]) - H0["pivot"]) / 2; lay(f, "horn_l", M, up + M @ horn); jaw = (np.array(PP["jaw"]["pivot"]) - H0["pivot"]) / 2
     if lower: lay(f, "jaw", rot(-gape * 0.16) @ M, up + M @ jaw + np.array([0, gape]))
     if lower and gape > 6:
-        TEX["_t"] = TEETH; fig.P["_t"] = {"pivot": [H0["pivot"][0], H0["origin"][1] + _t.shape[0] / 2], "origin": H0["origin"]}; lay(f, "_t", rot(-gape * 0.05) @ M @ np.diag([0.92, 1.0]), up + np.array([0, gape + 1.0 * sc]))
+        TEX["_t"] = TEETH; PP["_t"] = {"pivot": [H0["pivot"][0], H0["origin"][1] + _t.shape[0] / 2], "origin": H0["origin"]}; lay(f, "_t", rot(-gape * 0.05) @ M @ np.diag([0.92, 1.0]), up + np.array([0, gape + 1.0 * sc]))
     lay(f, "head", M, up)
     if lit < 1:      # it comes out of the black: only what the fire of its eyes reaches
         g = np.hypot(f.x - at[0], f.y - (up[1] - 14 * sc)) / (26 * sc) + 0.7 * (noise(f.x * 0.12, f.y * 0.12 + T) - 0.5); f.a[(f.a[..., 3] > 0) & (g > lit * 1.5)] = 0

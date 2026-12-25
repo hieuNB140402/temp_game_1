@@ -9,7 +9,7 @@ extends Node
 const REACH: float = 561.6
 const JOIN: float = 0.14
 const GOLD: Array[String] = ["thigh_l", "shin_l", "foot_l", "wing_l_arm", "wing_l_mid", "wing_l_tip", "arm_l", "arm_l_in", "forearm_l", "hand_l", "flame_arm_l", "horn_l"]
-const MIDDLE: Array[String] = ["pelvis", "belly", "torso", "head", "jaw", "core"]
+const MIDDLE: Array[String] = ["pelvis", "belly", "torso", "head", "jaw", "core", "corona"]
 const TONES: Array = [["ffc454", "fff2c0", "1a0c06"], ["8f9ce0", "eef2ff", "0a0a1c"]]   # the burning thread, its bright core, the night inside
 
 var actor: UnitActor

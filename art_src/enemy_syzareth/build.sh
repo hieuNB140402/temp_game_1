@@ -1,6 +1,7 @@
 #!/bin/bash
 # build.sh <venv python> <work dir> [project]: the whole boss from source: rig, sheets, packed, into the project, then his attacks into data/enemies.json
 #   The venv needs numpy, scipy and Pillow. Sounds apart: tools/audio/synth_syzareth.py. Afterwards: godot --headless --path <project> --import
+#   source/twin.png comes from rig/tools/twin.py, the 124 x 124 figure from source/redraw_2026_12_25/clean.py.
 #   Without [project] it only builds into <work dir>. About 6 minutes.
 set -e; PY=$1; mkdir -p "$2/rig" "$2/vfx"; W=$(realpath "$2"); H=$(cd "$(dirname "$0")" && pwd); T=$H/rig/tools; F=$H/fx; E=enemy_syzareth
 SYZARETH_EXTRA=$T/syzareth_hunt.py:$T/syzareth_through.py:$T/syzareth_devour.py:$T/syzareth_closing.py:$T/syzareth_hands.py:$T/syzareth_halves.py:$T/syzareth_eclipse.py $PY -I $T/build_syzareth.py $H/source $W/rig

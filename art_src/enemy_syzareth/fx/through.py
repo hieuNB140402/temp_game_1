@@ -43,7 +43,7 @@ for _k, _s in enumerate(FL):      # 48 colours are enough for it, and then a she
 ROOT = ((fig.P["flame_tail"]["pivot"][0] - fig.P["flame_tail"]["origin"][0]) / 2, (fig.P["flame_tail"]["pivot"][1] - fig.P["flame_tail"]["origin"][1]) / 2)      # where it is rooted, in its pixels
 #        black edge, dark, hide, worn, sheen, bright sheen, rust, ember of the belly
 HIDE = (((9, 7, 9), (20, 16, 19), (33, 28, 31), (50, 43, 46), (72, 63, 66), (102, 91, 92), (62, 24, 18), (128, 46, 22)),
-        ((9, 8, 14), (20, 19, 28), (34, 33, 45), (53, 52, 67), (78, 78, 96), (112, 113, 134), (66, 26, 24), (134, 50, 28)))
+        ((9, 8, 16), (22, 21, 34), (38, 38, 58), (58, 60, 86), (86, 90, 122), (128, 136, 170), (58, 48, 110), (112, 110, 190)))
 
 
 def fine(f: Frame) -> Frame:
@@ -56,7 +56,7 @@ def settle(f: Frame) -> Frame:
 
 
 def spine(f: Frame, pts: np.ndarray, w0: float, w1: float, t: float, a: tuple, b: tuple, cx: float, feed: float = 0.0, head: bool = True, keep=None, floor: float = 1e9, vel=(0.0, 0.0), out: int = 1, big: float = 1.5) -> None:
-    """His own tail, as in the picture: smooth black hide with a worn sheen along it, rust and embers under it, thin black thorns on the outer side, and the fire at its tip."""
+    """His own tail, as in the picture: smooth black hide with a worn sheen along it, embers (moonlight in the twin form) under it, thin black thorns on the outer side, and the fire at its tip."""
     g = settle(f); f.a[:] = 0; f.hi = g; look = HIDE[1 if b else 0]
     pts = np.asarray(pts, float) * 2; pts = pts[np.concatenate([[True], np.hypot(*np.diff(pts, axis=0).T) > 0.01])]
     if len(pts) < 3: return

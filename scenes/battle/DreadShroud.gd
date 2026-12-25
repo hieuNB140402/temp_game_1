@@ -59,7 +59,7 @@ func _ready() -> void:
 	_drip.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	var d := ShaderMaterial.new()
 	d.shader = preload("res://assets/shaders/dread_drip.gdshader")
-	var grid: float = float(_rv.rig.meta.get("grid", 2)) * 2.0   # two of his pixels: near the hero's
+	var grid: float = 4.0   # rig px: the cells the numbers of the shader count in
 	d.set_shader_parameter("cells", float(_rv.rig.meta.get("size", 1000)) / grid)
 	_drip.material = d
 	_rv.add_child(_drip)

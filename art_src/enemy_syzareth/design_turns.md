@@ -1,13 +1,17 @@
 # Syzareth, Kẻ Khép Hai Vầng: hồ sơ trùm cuối (5-5)
 
 Bản đầu: PLAN Task 20.72. **Làm lại toàn bộ: Task 20.75**, duyệt từng phần cùng chủ dự án ngày 2026-12-24. id `enemy_syzareth`, **rank SS** (hạng riêng của hắn, khung đỏ, từ 2026-12-25), tier BOSS. Truyện: `docs/story/monsters.md`.
-Nguồn: hai ảnh của chủ dự án, `source/total.png` (Toàn Thực, thân đen) và `source/twin.png` (Song Thực, nửa vàng nửa bạc).
+**Hình mới: Task 20.101** (2026-12-25), từ ảnh mới của chủ dự án, thay cho cả hai dạng.
 
 ## Ảnh và rig
 
-- File gốc 2048 x 2048, **điểm ảnh thật là 8 px, tức lưới 256 x 256** (lần đầu đo nhầm thành 128 và làm vỡ nét). Khi cao ngang Veyrath thì điểm ảnh của hắn mịn hơn của hero: chủ dự án đã chấp nhận.
-- 34 bộ phận, cùng đường cắt và cùng khớp cho cả hai ảnh (`rig/tools/cut_parts.py`): `forms` trong rig.json, `form` trong clip `awaken` (`RigForm.wear`). Bộ ảnh thứ hai ở `rig/twin/`, nạp cùng trận (`FxWarm.enemy`).
-- Phần bắp tay và mạn sườn bị che đã vẽ bù (`INNER`). Lửa ở tay, đuôi, sừng: `flames.py`, `RigFlicker`. Bóng tối sống quanh hắn: `DreadShroud`.
+- Nguồn: `source/redraw_2026_12_25/owner_128.png` (ảnh gốc, vốn đã là pixel art 128 x 128, hình 108 x 121). `clean.py` cắt còn **124 x 124** (không thu nhỏ), dọn nền trắng sót, gom còn 28 màu: `syzareth_124.png`, bản được duyệt.
+- `rig/tools/twin.py` đặt nó lên khung 128 thành `source/total.png` (Toàn Thực) và tô lại thành `source/twin.png` (Song Thực): bên hero vàng, bên kia bạc, lửa bên bạc là ánh trăng, sọ luôn màu xương. Chỉ đổi màu, không dời điểm ảnh nào.
+- Lưới 128, G 4, một điểm ảnh 3,84 pt trên màn hình, cao như trước. `snap` vẽ cả người trên một lưới dù bộ phận xoay.
+- 35 bộ phận, cùng đường cắt và cùng khớp cho cả hai dạng (`rig/tools/cut_parts.py`): `forms` trong rig.json, `form` trong clip `awaken` (`RigForm.wear`). Bộ ảnh thứ hai ở `rig/twin/`, nạp cùng trận (`FxWarm.enemy`).
+- `corona`: vầng nhật thực sau đầu, con của `head`; phần bị đầu che được vẽ bù thành đĩa trọn (`whole_disc`).
+- Hai ảnh đầu tiên (lưới 256) ở `source/v1_256/`. Từ chúng chỉ còn dùng cái sọ khổng lồ của Đêm Khép Cánh (`source/skull_256/`), vì mặt mới chỉ rộng 10 điểm ảnh, phóng lên là vỡ khối.
+- Phần bắp tay và mạn sườn bị che đã vẽ bù (`INNER`). Lửa ở tay, đuôi, vầng sau đầu, vầng ở ngực: `flames.py`, `RigFlicker`. Bóng tối sống quanh hắn: `DreadShroud`.
 
 ## Hai trạng thái
 
@@ -40,6 +44,7 @@ Nguồn: hai ảnh của chủ dự án, `source/total.png` (Toàn Thực, thân
 ## Dựng lại
 
 - `build.sh <python có numpy, scipy, Pillow> <thư mục nháp> [project]`: cắt, rig, mọi tấm hiệu ứng, nén, chép vào game, ghi `attacks` vào `data/enemies.json` (`fx/wire.py`, nơi giữ nhịp, hệ số và hiệu ứng của từng đòn).
+- Đổi hình thì chạy `clean.py` rồi `twin.py` trước. Đường xé đôi của Hai Nửa nằm trong `assets/shaders/rig_half.gdshader` (`seam`), phải khớp với `twin.py`.
 - Tấm nào có `forms: true` thì có bản thứ hai `<tên>_twin`.
 - Âm: `tools/audio/synth_syzareth.py` với `syzareth_cues.json`; bản thu ở `sound/` và `art_src/enemy_sounds/`. Đổi clip thì chỉnh lại cue.
 - Chụp: `tools/rig/syzareth_attack_shot.gd` và các script cùng tên. Test: `tests/test_syzareth.gd`.

@@ -1,5 +1,5 @@
 """Build Syzareth's cut-out rig: one skeleton, two sets of pictures (RigForm: the black "total" beside rig.json, the gold and silver "twin" in twin/).
-The owner's pictures are 256 x 256 on their own grid (one drawn pixel is 8 px of the file), so G = 2 rig px per art px gives the height of a 128 grid boss at G 4.
+The pictures are on the common 128 grid (source/total.png, twin.png, made by twin.py from the 124 x 124 figure the owner approved): G = 4 rig px per art px.
 Usage: python -I build_syzareth.py <source dir> <out dir>    (copy <out> to assets/sprites/units/enemy_syzareth/rig/ without _*.png)
 SYZARETH_EXTRA=<a.py>:<b.py> adds clip modules (build(rig, warn) -> {name: clip}, META)."""
 import json
@@ -15,20 +15,20 @@ import flames  # noqa: E402
 import syzareth_anims  # noqa: E402
 import syzareth_pose as vp  # noqa: E402
 
-G = 2
+G = 4
 SIZE = 1000
 ANCHOR = (500, 860)    # canvas point under the feet = the unit's origin
-FEET = (61.0, 121.5)   # the point on it, in halves of the grid like the joints
+FEET = (61.0, 122.0)   # the point on it, in art px like the joints
 DISPLAY = 0.8271
-FX_POINTS = {"chest": ("torso", (60, 50)), "core": ("core", (58, 50.5)), "head_top": ("head", (59, 20)), "mouth": ("jaw", (57, 39)), "ground_mid": ("ground", (61, 121.5)),
-             "claw_l": ("hand_l", (40, 87)), "claw_r": ("hand_r", (81, 87)), "tail_tip": ("tail_c", (99.5, 80)), "knee_l": ("thigh_l", (53, 95)), "knee_r": ("thigh_r", (72, 95)),
-             "cuff_l": ("hand_l", (52.0, 88.5)), "cuff_r": ("hand_r", (73.0, 89.0)), "wing_l_root": ("wing_l_arm", (57.5, 67.25)), "wing_r_root": ("wing_r_arm", (68.5, 67.25)), "wing_l_wrist": ("wing_l_arm", (44, 17)), "wing_r_wrist": ("wing_r_arm", (76, 17)), "wing_l_tip": ("wing_l_tip", (10, 34)), "wing_r_tip": ("wing_r_tip", (120, 36))}
+FX_POINTS = {"chest": ("torso", (57, 52)), "core": ("core", (56, 53)), "head_top": ("head", (57, 24)), "mouth": ("jaw", (56, 41)), "ground_mid": ("ground", (61, 122)),
+             "claw_l": ("hand_l", (39, 88)), "claw_r": ("hand_r", (79, 87)), "tail_tip": ("tail_c", (97, 80)), "knee_l": ("thigh_l", (50, 97)), "knee_r": ("thigh_r", (69, 98)),
+             "cuff_l": ("hand_l", (49.5, 89.5)), "cuff_r": ("hand_r", (70.5, 90.0)), "wing_l_root": ("wing_l_arm", (55.5, 69.75)), "wing_r_root": ("wing_r_arm", (68.5, 69.75)), "wing_l_wrist": ("wing_l_arm", (42, 18)), "wing_r_wrist": ("wing_r_arm", (76, 17)), "wing_l_tip": ("wing_l_tip", (12, 37)), "wing_r_tip": ("wing_r_tip", (117, 37))}
 SHROUD = {"total": {"rim": ["f8741c", "f8741c"], "pool": ["2c0a0c", "2c0a0c"], "air": ["2a0b0d", "2a0b0d"], "drip": ["4a1012", "4a1012"]},      # coals under ash
           "twin": {"rim": ["ffc454", "c6d2f4"], "pool": ["4a2408", "1e1a44"], "air": ["4a2a0c", "1c1a42"], "drip": ["8a4a12", "3a3678"]}}        # the sun's side, the moon's
-EYES = [(54.5, 33.2), (60.2, 33.2)]
+EYES = [(53.5, 35.0), (58.0, 34.5)]
 
 
-def to_rig(x: float, y: float) -> list:   # x, y in halves of the grid
+def to_rig(x: float, y: float) -> list:   # x, y in art px
     return [round(ANCHOR[0] + (x - FEET[0]) * cp.K * G, 1), round(ANCHOR[1] + (y - FEET[1]) * cp.K * G, 1)]
 
 
@@ -64,7 +64,7 @@ def main() -> None:
     parts.sort(key=lambda p: deep(p["name"]))   # parents first: CutoutRig makes the joints in four passes over the list, the hands are six deep
     piv = lambda p: order[p]["pivot"]
     points = {k: [p, [round(to_rig(*xy)[i] - piv(p)[i], 1) for i in (0, 1)]] for k, (p, xy) in FX_POINTS.items()}
-    rig = {"size": SIZE, "scale": 1, "display": DISPLAY, "filter": "linear", "offset": [-ANCHOR[0], -ANCHOR[1]], "ground": list(ANCHOR), "grid": G,
+    rig = {"size": SIZE, "scale": 1, "display": DISPLAY, "filter": "linear", "offset": [-ANCHOR[0], -ANCHOR[1]], "ground": list(ANCHOR), "grid": G, "snap": True,
            "parts": parts, "swaps": {}, "forms": {"twin": {"dir": "twin/", "origins": moved}, "total": {"dir": "", "origins": {}}},
            "flicker": {"fps": flames.FPS, "frames": flames.FRAMES, "parts": flames.PARTS},
            "weapon": {"joint": "hand_l", "tip": points["claw_l"][1]}, "reach": 240, "anims": syzareth_anims.build(order),
@@ -77,7 +77,7 @@ def main() -> None:
             if meta.get(key): rig.setdefault(key, []).extend(meta[key])
     rig["anims"]["rest"] = {"duration": 1.0, "loop": True, "tracks": []}
     (out / "rig.json").write_text(json.dumps(rig, separators=(",", ":"), ensure_ascii=False) + "\n")
-    Image.fromarray(art["total"]).crop((92, 26, 144, 86)).resize((208, 240), Image.NEAREST).save(out / "portrait.png")
+    Image.fromarray(art["total"]).crop((44, 12, 78, 51)).resize((272, 312), Image.NEAREST).save(out / "portrait.png")
     print("parts", len(parts), "anims", len(rig["anims"]))
 
 

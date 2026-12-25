@@ -9,16 +9,14 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from claw import GOLD, GOLD_V, IRON, IRON_V, hand  # noqa: E402
-from giant import Giant, rot  # noqa: E402
+from claw import GOLD, GOLD_V, IRON, IRON_V, forearm, hand, rot  # noqa: E402
 from hunt import STONE, gash, sm  # noqa: E402
 from kit import Frame, save  # noqa: E402
 from states import hole  # noqa: E402
 from umbra import MOON, SUN, abyss, capsule, noise, smoke, thread  # noqa: E402
 
 RIG, OUT, ONLY = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3:]
-D = json.loads((RIG / "rig.json").read_text()); G = Giant(D, RIG, "twin", ["forearm_l", "forearm_r"]); SC = 2.5
-W, H, HX, HY = 236, 164, 62.0, 152.0; V = {s: (np.array(next(p["pivot"] for p in D["parts"] if p["name"] == "hand_" + s)) / 2 - G.at["forearm_" + s]) for s in "lr"}; ROOT = {"g": np.array([HX + 30, HY - 98]), "s": np.array([HX - 25, HY - 98])}; TONE = {"g": SUN, "s": MOON}; SIDE = {"g": "l", "s": "r"}
+W, H, HX, HY = 236, 164, 62.0, 152.0; ROOT = {"g": np.array([HX + 30, HY - 98]), "s": np.array([HX - 25, HY - 98])}; TONE = {"g": SUN, "s": MOON}; SIDE = {"g": "l", "s": "r"}
 
 
 def key(ks: list, t: float) -> np.ndarray:
@@ -44,8 +42,8 @@ AT = {1: 1.55, 2: 2.15, 3: 2.62, 4: 3.45, 5: 4.35}
 
 def arm(f: Frame, w: str, p, t: float, trail=(), fade: float = 0.0) -> np.ndarray:
     """The arm out of its tear. Returns the middle of the hand."""
-    s = SIDE[w]; R = ROOT[w]; d = rot(p[0]) @ np.array([0.0, 1.0]); wrist = R + d * p[1]; v = V[s]; lean = math.degrees(math.atan2(-v[0], v[1])); M = rot(p[0] - lean) * SC; g = Frame(f.a.shape[1], f.a.shape[0])
-    out = (f.x - R[0]) * d[0] + (f.y - R[1]) * d[1] + 7 * (noise(f.x * 0.2, f.y * 0.2 + t * 3) - 0.5) > 0; on = G.lay(g, "forearm_" + s, M, wrist - M @ v, out); h = Frame(f.a.shape[1], f.a.shape[0]); hand(h, wrist, p[0] + p[2], 1.1, p[3], p[4], *((GOLD, GOLD_V, 1) if w == "g" else (IRON, IRON_V, -1)), t); hk = (h.a[..., 3] > 0) & out; g.a[hk] = h.a[hk]; on = on | hk
+    s = SIDE[w]; R = ROOT[w]; d = rot(p[0]) @ np.array([0.0, 1.0]); wrist = R + d * p[1]; g = Frame(f.a.shape[1], f.a.shape[0])
+    out = (f.x - R[0]) * d[0] + (f.y - R[1]) * d[1] + 7 * (noise(f.x * 0.2, f.y * 0.2 + t * 3) - 0.5) > 0; h = Frame(f.a.shape[1], f.a.shape[0]); forearm(h, R - d * 60, wrist, 1.1, *((GOLD, GOLD_V, 1) if w == "g" else (IRON, IRON_V, -1))); hand(h, wrist, p[0] + p[2], 1.1, p[3], p[4], *((GOLD, GOLD_V, 1) if w == "g" else (IRON, IRON_V, -1)), t); hk = (h.a[..., 3] > 0) & out; g.a[hk] = h.a[hk]; on = hk
     from figure import field
     q = field(on) if on.any() else np.full(on.shape, -9.0); mid = wrist + rot(p[0] + p[2]) @ np.array([0.0, 34.0])
     if len(trail) > 1:
