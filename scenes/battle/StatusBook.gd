@@ -1,7 +1,7 @@
 class_name StatusBook
 extends RefCounted
 ## Every buff and debuff of the fight, read from the FSM in one place for the status strips under the HP bars (StatusStrip) and their
-## explanation (StatusSheet): {kind, good, n (the corner number, 0 = none), name, desc}. The icons are assets/sprites/ui/status/<kind>.png
+## explanation (StatusSheet): {kind, good, n (the corner number, 0 = none), name, desc}; "show": what stands beside the icon instead of n, "full": it can grow no more. The icons are assets/sprites/ui/status/<kind>.png
 ## (the owner's 64 x 64 pictures, art_src/ui_icons/make_small.py). `good` is good for the fighter who carries it.
 
 const DIR: String = "res://assets/sprites/ui/status/"
@@ -40,7 +40,7 @@ const TEXTS: Dictionary = {
 	"hexburn": ["Hexburn", "Loses HP at the start of each turn. Stacks: %s."],
 	"moonmark": ["Moonmark", "Rift Execution and Sovereign Crescent shatter it for more damage. Turns left: %s."],
 	"crimson_mark": ["Crimson Mark", "Loses HP at the start of each turn. It never fades: the heavy skills spend it. Stacks: %s."],
-	"corrupted": ["Corrupted form", "Deals %s more damage and heals with every attack, but takes more damage and cannot heal above half HP. Lasts to the end of the run."],
+	"corrupted": ["Corrupted form", "Deals %s more damage now. Healing above half HP becomes damage, {max} at most. Every attack heals, but more damage is taken and HP stays at half. Lasts to the end of the run."],
 	"enfeeble": ["Enfeeble", "Deals 15% less damage. Turns left: %s."],
 	"fracture": ["Fracture", "Takes 15% more damage. Turns left: %s."],
 	"layers": ["Shield layers", "Each layer cuts most of a hit. Left: %s. A Perfect Parry breaks one."],
@@ -127,7 +127,11 @@ static func _hero(fsm: BattleFSM) -> Array[Dictionary]:
 		if w.mirror_left > 0: _row(out, "spellmirror", true, w.mirror_left)
 		if w.atk_turns > 0: _row(out, "astral_might", true, w.atk_turns, _pct(w.atk_up))
 	elif b is CrimsonCombat:
-		if (b as CrimsonCombat).dark: _row(out, "corrupted", true, 0, _pct((b as CrimsonCombat).dealt))
+		var c: CrimsonCombat = b as CrimsonCombat
+		if c.dark:   # how much more she deals just now stands on the icon; it grows with the healing she cannot use
+			_row(out, "corrupted", true, roundi(c.dealt * 100.0), _pct(c.dealt))
+			out[-1]["show"] = "+" + _pct(c.dealt); out[-1]["full"] = c.dealt >= c.form("dealtMax") - 0.001
+			out[-1]["desc"] = str(out[-1]["desc"]).replace("{max}", _pct(c.form("dealtMax")))
 	elif b != null:
 		if b.shield > 0: _row(out, "shield", true, b.shield)
 		if b.atk_turns > 0: _row(out, "atk_up", true, b.atk_turns, _pct(b.atk_up))

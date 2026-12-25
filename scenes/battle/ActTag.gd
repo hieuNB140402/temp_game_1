@@ -32,6 +32,11 @@ static func gear(hud: BattleHUD, id: String) -> void:
 	if not sig.is_empty(): _make(hud, id, "gear", StatusBook.picture({"item": str(sig["kind"])}), Loc.t(str(sig["name"])))
 
 
+## A bonus that grows in the fight (Valeria's corrupted form): what it stands at now.
+static func grown(hud: BattleHUD, it: Dictionary) -> void:
+	_make(hud, "%s %d" % [it["kind"], it["n"]], "gear", StatusBook.picture(it), str(it["show"]))
+
+
 static func _make(hud: BattleHUD, key: String, lift: String, tex: Texture2D, word: String) -> ActTag:
 	var was: ActTag = hud.floating_layer.get_node_or_null("ActTag") as ActTag
 	if was != null:

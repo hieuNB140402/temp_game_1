@@ -49,7 +49,22 @@ static func pop(h: BattleHUD, enemy_side: bool, kind: String) -> void:
 func _per_line() -> int: return maxi(1, int((size.x + GAP) / (CHIP + GAP)))
 
 
-func lines() -> int: return ceili(float(items.size()) / float(_per_line()))
+## The place of every status, counted in chips from the start of the row: one that shows its number beside the icon ("show") takes two.
+func _slots() -> PackedInt32Array:
+	var per: int = _per_line()
+	var out := PackedInt32Array()
+	var at: int = 0
+	for it: Dictionary in items:
+		var need: int = mini(per, 2 if it.has("show") else 1)
+		if at % per + need > per: at += per - at % per
+		out.append(at); at += need
+	return out
+
+
+@warning_ignore("integer_division")
+func lines() -> int:
+	var at: PackedInt32Array = _slots()
+	return 0 if at.is_empty() else at[-1] / _per_line() + 1
 
 
 ## The second line hangs under the row (the card keeps its height): it takes taps too.
@@ -71,7 +86,9 @@ func _process(delta: float) -> void:
 	var had: Dictionary = {}
 	for it: Dictionary in items: had[it["kind"]] = int(it["n"])
 	for it: Dictionary in now:
-		if not had.has(it["kind"]) or int(it["n"]) > int(had[it["kind"]]): _pop[it["kind"]] = POP_SEC
+		if not had.has(it["kind"]) or int(it["n"]) > int(had[it["kind"]]):
+			_pop[it["kind"]] = POP_SEC
+			if it.has("show") and not on_enemy and hud.fsm.current_state != BattleFSM.State.BATTLE_INIT: ActTag.grown(hud, it)
 	var was: int = lines()
 	items = now
 	if lines() != was: HudLayout.place_banner(hud)
@@ -89,12 +106,13 @@ func _draw() -> void:
 	if items.is_empty(): return
 	var per: int = _per_line()
 	var f: Font = UiTokens.number_font()
+	var slots: PackedInt32Array = _slots()
 	const PX: float = CHIP
 	for i: int in range(items.size()):
 		var it: Dictionary = items[i]
-		var x: float = (CHIP + GAP) * float(i % per)
+		var x: float = (CHIP + GAP) * float(slots[i] % per)
 		if on_enemy: x = size.x - PX - x   # the enemy's side is mirrored
-		var c := Vector2(x + PX * 0.5, PX * 0.5 + (CHIP + GAP) * float(i / per))
+		var c := Vector2(x + PX * 0.5, PX * 0.5 + (CHIP + GAP) * float(slots[i] / per))
 		var t: float = float(_pop.get(it["kind"], 0.0)) / POP_SEC
 		draw_set_transform(c, 0.0, Vector2.ONE * (1.0 + 0.55 * t * t))
 		var r := Rect2(-PX * 0.5, -PX * 0.5, PX, PX)
@@ -103,7 +121,12 @@ func _draw() -> void:
 		draw_rect(r.grow(-5.0), Color("17131a"))
 		var tint: Color = (it.get("tint", Color.WHITE) as Color)
 		draw_texture_rect(StatusBook.picture(it), Rect2(-24.0, -24.0, 48.0, 48.0), false, tint.lerp(Color(2.2, 2.0, 1.7), t))
-		if int(it["n"]) > 0:
+		if it.has("show"):   # a number to be read at a glance: large, beside the icon
+			var big: String = str(it["show"])
+			var spot := Vector2(PX * 0.5 + 3.0, 13.0)
+			draw_string_outline(f, spot, big, HORIZONTAL_ALIGNMENT_LEFT, -1, 36, 10, UiTokens.INK)
+			draw_string(f, spot, big, HORIZONTAL_ALIGNMENT_LEFT, -1, 36, UiTokens.GOLD_LIGHT if bool(it.get("full", false)) else Color.WHITE)
+		elif int(it["n"]) > 0:
 			var s: String = str(int(it["n"]))
 			var w: float = f.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, 28).x
 			var at := Vector2(PX * 0.5 - w - 1.0, PX * 0.5 - 1.0)

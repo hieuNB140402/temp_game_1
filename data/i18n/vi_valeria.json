@@ -65,6 +65,6 @@
  "Crimson Mark": "Huyết Ấn",
  "Loses HP at the start of each turn. It never fades: the heavy skills spend it. Stacks: %s.": "Mất máu đầu mỗi lượt. Không tự mất: chiêu nặng sẽ tiêu thụ. Số tầng: %s.",
  "Corrupted form": "Hắc Hóa",
- "Deals %s more damage and heals with every attack, but takes more damage and cannot heal above half HP. Lasts to the end of the run.": "Gây thêm %s sát thương và hồi máu mỗi đòn đánh, nhưng nhận thêm sát thương và không hồi quá nửa máu. Kéo dài đến hết màn chơi.",
+ "Deals %s more damage now. Healing above half HP becomes damage, {max} at most. Every attack heals, but more damage is taken and HP stays at half. Lasts to the end of the run.": "Đang gây thêm %s sát thương. Máu hồi vượt nửa máu hóa thành sát thương, tối đa {max}. Mỗi đòn đánh đều hồi máu, nhưng nhận thêm sát thương và máu không vượt quá nửa. Kéo dài đến hết màn chơi.",
  "Corrupted damage": "Sát thương Hắc Hóa"
 }

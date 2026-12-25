@@ -1359,3 +1359,7 @@
 - [x] **Task 20.130: The shader error of Syzareth's dark** DONE 2026-12-25
   - `dread_drip.gdshader` handed `TEXTURE` to a function, which the compiler refuses ("custom_samplers", seen headless); it samples through a macro now, as `abyss_aura.gdshader` does. No other shader has the fault. The picture is the same to the pixel in both forms.
   - DoD: the eight suites and the bot (seed 12) that showed the error run without it.
+- [x] **Task 20.131: How much more Valeria deals in the Corrupted form** DONE 2026-12-25
+  - Owner request: the form's bonus grows with the healing she cannot use, and nothing said what it stood at. `StatusBook` gives its row `show` ("+38%") and `full` (gold at the most, 50%); `StatusStrip` writes `show` beside the icon at 36 px, such a status taking two places of the row; `ActTag.grown` shows the new number over her head each time it rises; the explanation says the number now, the most and what makes it grow. No number of the fight changed.
+  - `test_layout` takes `ASPECT=<shape>`: the six shapes can run side by side.
+  - DoD: approved on its demo; new checks in `test_valeria`; layout in both languages 0 failures. Captures: `tools/rig/corrupted_shot.gd`. Not seen on a phone.

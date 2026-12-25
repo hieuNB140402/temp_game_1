@@ -180,6 +180,11 @@ func _initialize() -> void:
 	chk("for free", fsm.player_ap >= ap)
 	chk("and only once", not c.turn_scene(fsm) and not c.consume_extra_action())
 	chk("the status row shows it", StatusBook.hero(fsm).any(func(x: Dictionary) -> bool: return str(x["kind"]) == "corrupted"))
+	for v: Array in [[0.35, "+35%", false], [0.41, "+41%", false], [0.5, "+50%", true]]:
+		c.dealt = float(v[0])
+		var r: Dictionary = StatusBook.hero(fsm).filter(func(x: Dictionary) -> bool: return str(x["kind"]) == "corrupted")[0]
+		chk("its icon says how much more she deals: %s" % v[1], str(r["show"]) == str(v[1]) and int(r["n"]) == roundi(c.dealt * 100.0) and bool(r["full"]) == bool(v[2]))
+		chk("and so does its explanation, with the most it can be", str(r["desc"]).contains(str(v[1]).trim_prefix("+")) and str(r["desc"]).contains("50%") and not str(r["desc"]).contains("{"))
 	c.add_marks(fsm, 3)
 	chk("and the Marks on the enemy", StatusBook.enemy(fsm).any(func(x: Dictionary) -> bool: return str(x["kind"]) == "crimson_mark") and not StatusBook.enemy(fsm).any(func(x: Dictionary) -> bool: return str(x["kind"]) == "bleed"))
 	fsm.player_hp = 100; c.dealt = 0.41

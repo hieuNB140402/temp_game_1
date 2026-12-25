@@ -8,6 +8,7 @@ Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đ�
   - Đo lại bản cuối (lượt chơi khác, chủ yếu ở Vực Thẳm): 452 MB, bộ nhớ hình 253 MB, khựng 1,1 lần/phút, p95 22,5 ms, đổi màn lâu nhất 0,5 giây. Khựng 0,3 giây sau EXECUTE của Aldric và khi chọn Phước Lành.
   - Lần đổi màn lâu nhất 1,6 giây (mức 1,5), khi thua rồi bấm CHỈ SỐ.
   - Splash khoảng 6 giây vì phải đọc toàn bộ code; chưa đo bản release.
+- [ ] Trên Pixel 3: số % của Hắc Hóa cạnh icon có đủ rõ không, thẻ trên đầu Valeria hiện mỗi đòn có rối không (Task 20.131).
 - [ ] Trên Pixel 3: nút tuyệt kỹ mới có mượt không (lửa sau nút), chữ và tranh có rõ không (Task 20.125).
 - [ ] Trên Pixel 3: bỏ lượt lúc địch choáng, đỡ khi mặc Chiến Giáp Gai Quỷ, rời trận giữa đòn địch xem còn tiếng không (Task 20.124).
 - [ ] Trên Pixel 3: Thư Khố, màn Nhân vật và Quái vật: dấu đỏ, số trận, quà nhận được có nổi rõ không (Task 20.122).

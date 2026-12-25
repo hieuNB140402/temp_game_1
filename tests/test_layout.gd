@@ -2,6 +2,7 @@ extends SceneTree
 ## Layout test: every screen at six aspect ratios, with and without a simulated notch, each in a SubViewport of that
 ## size. tests/layout/LayoutCheck.gd lists what it checks (safe area, touch size, overflow, clipped text, overlap).
 ##   godot --headless --path . -s tests/test_layout.gd            (exit 1 on any failure)
+## ASPECT=<one of ASPECTS> checks that shape only: six runs side by side are the whole test.
 
 const LayoutCheck = preload("res://tests/layout/LayoutCheck.gd")
 const ASPECTS: Dictionary = {"1:1": Vector2(1920, 1920), "4:3": Vector2(1440, 1920), "16:9": Vector2(1080, 1920),
@@ -27,6 +28,7 @@ func _initialize() -> void:
 		var v: Array = INSETS[ins]
 		sa.call("simulate", float(v[0]), float(v[1]), 0.0, 0.0)
 		for asp: String in ASPECTS:
+			if OS.has_environment("ASPECT") and asp != OS.get_environment("ASPECT"): continue
 			var vp: Vector2 = ASPECTS[asp]
 			var safe: Rect2 = sa.call("content_rect", vp) as Rect2
 			await _home("%s %s" % [asp, ins], vp, safe)
