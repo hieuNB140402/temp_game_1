@@ -554,7 +554,7 @@ AUDIO_ENEMY_EVENTS = {"staggered", "bleed", "rust", "rustHeal", "carapaceOn", "c
                       "souleyeBind", "souleyeBreak", "souleyeDrain", "souleyeHealBlock", "souleyeWeaken",
                       "frenzyShield", "frenzyAbsorb", "frenzyBreak", "frenzyRend", "graveBuffs", "nightfallDrain", "nightfallFear",
                       "roarRing", "waveBreak", "waveBreakBig", "arrowBurst", "arrowStone", "sunBurst", "bloodCut", "bloodThrough"}   # Vaelor
-AUDIO_HERO_EVENTS = {"counter", "parry", "perfectParry", "dodge", "hurt",
+AUDIO_HERO_EVENTS = {"counter", "enter", "parry", "perfectParry", "dodge", "hurt",
                      "stanceAsh", "stanceInferno", "stancePurgatory", "stanceRealm", "karmaBurn", "shieldBlock", "shieldBreak", "bodyReflect"}
 
 

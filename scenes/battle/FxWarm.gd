@@ -12,7 +12,7 @@ static func hero(hero_data: Dictionary) -> void:
 	var id: String = str(hero_data.get("id", ""))
 	var ids: Array[String] = []
 	var keys: Array[String] = ["counter_" + id, "enemy_break"]
-	for s: String in ["hurt", "parry", "parry_dodge"]: keys.append("state_%s_%s" % [id, s])
+	for s: String in ["hurt", "parry", "parry_dodge", "enter"]: keys.append("state_%s_%s" % [id, s])
 	var dm: Node = (Engine.get_main_loop() as SceneTree).root.get_node_or_null("DataManager")
 	if dm == null: return
 	for sid: Variant in [hero_data.get("basicAttackId", ""), hero_data.get("executionId", "")] + (hero_data.get("skillIds", []) as Array):

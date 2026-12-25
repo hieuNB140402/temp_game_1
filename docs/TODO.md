@@ -9,6 +9,7 @@ Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đ�
   - Lần đổi màn lâu nhất 1,6 giây (mức 1,5), khi thua rồi bấm CHỈ SỐ.
   - Splash khoảng 6 giây vì phải đọc toàn bộ code; chưa đo bản release.
 - [ ] Trên Pixel 3: bảy chiêu bằng tro của Aldric, nhất là tuyệt kỹ (tro rơi, thành trì, khổng lồ), xem hình, FPS và nghe tiếng vỡ tro (Task 20.139).
+- [ ] Trên Pixel 3: màn ra sân của Althea (nguyệt thực, trăng vỡ), xem hình, FPS lúc mở trận và nghe tiếng (Task 20.140).
 - [ ] Trên Pixel 3: đôi cánh phóng to của Veyrath trong Đêm Tàn Cánh Rách, xem hình và FPS (thêm một khung vẽ nhỏ 248 x 210; Task 20.138).
 - [ ] Trên Pixel 3: trăng máu của Lò Luyện Nguyệt Thực và đoạn cuối tuyệt kỹ của Althea, xem hình và FPS (Task 20.136).
 - [ ] Trên Pixel 3: icon Luật, ba biểu tượng bản đồ Kho Báu, dấu pha trăng và băng tiêu đề có rõ không (Task 20.133).

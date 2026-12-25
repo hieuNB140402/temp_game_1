@@ -1396,3 +1396,9 @@
   - Skill 12 is now "Iron Judgment of the Fallen" / "Vong Binh Thiết Trảm" (was Heaven's Iron Judgment / Thiên Tru Thiết Trảm); its id stays `sk_aldric_heaven`. Seven new skill pictures. Sounds: the thunder is gone, `al_blades` is iron drawn up out of stone, `al_pillar` a dry break into ash, the citadel's sound comes 0.18 s earlier with its picture.
   - No hit time, damage or balance number changed. Drawing: `ash.py` and `greatsword.py` in `art_src/hero_aldric/fx/`; the new sheets are stored one byte a pixel.
   - DoD: every move, the pictures and the sounds approved on their demos; Aldric, hero, skill screen (both languages), audio, hit chain, battle read, late calls, archive and layout (both languages, 16:9) suites 0 failures on a fresh copy. Other screen shapes and the bot not run; not seen on a phone.
+- [x] **Task 20.140: A hero comes into the fight; Althea out of an eclipse** DONE 2026-12-25
+  - Asked: fighters should step into the fight, not stand there already; the heroes first, one session each.
+  - Shared (`UnitEntrance`): the rig clip `enter`, once when the battle opens and never at the later nodes of a run; "YOUR TURN" waits for it, a tap on the panel ends it and takes its effects and coming sounds along. A hero without the clip stands ready as before.
+  - Althea (the owner's choice of three ideas): a silver moon rises behind her place, the shadow eats it, the dark of the dead moon tears open and she hangs in it with closed eyes; she lands, her tap breaks the moon, and a piece of it comes home to her palm as the flame. 2.2 s, five sheets (`luna_dusk`, `luna_shroud`, `luna_waking`, `luna_tread`, `luna_brand`, `moonlit.py`), sounds out of her own.
+  - No rule or number of the fight changed.
+  - DoD: approved on its first demo; entrance, althea, fight flow, fight answers, audio, late calls suites 0 failures on a fresh copy, data 0 errors. Not seen on a phone.

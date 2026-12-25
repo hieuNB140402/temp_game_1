@@ -376,6 +376,15 @@
    {"t": 0.26, "shake": [15, 0.2]},
    {"t": 0.26, "hitStop": [0.035, 0.05]}
   ],
+  "state_hero_althea_cineris_enter": [
+   {"t": 0.0, "dim": [0.45, 0.25, 1.05, 0.3]},
+   {"fx": "res://assets/sprites/vfx/hero_althea/luna_dusk", "anchor": "hero_ground", "dx": 10, "dy": -258, "t": 0.0, "px": 4.963, "behind": "hero"},
+   {"fx": "res://assets/sprites/vfx/hero_althea/luna_shroud", "anchor": "hero_ground", "dx": 10, "dy": -258, "t": 0.75, "px": 4.963, "z": 36},
+   {"fx": "res://assets/sprites/vfx/hero_althea/luna_waking", "anchor": "hero_ground", "dx": 10, "dy": -258, "t": 1.417, "px": 4.963, "behind": "hero"},
+   {"fx": "res://assets/sprites/vfx/hero_althea/luna_tread", "anchor": "hero_ground", "dx": 10, "dy": 0, "t": 1.417, "px": 4.963, "behind": "hero"},
+   {"fx": "res://assets/sprites/vfx/hero_althea/luna_brand", "anchor": "hero_ground", "dx": 84, "dy": -226, "t": 1.45, "px": 4.963, "z": 37},
+   {"t": 1.417, "shake": [16, 0.22]}
+  ],
   "state_hero_althea_cineris_hurt": [{"fx": "res://assets/sprites/vfx/hero_althea/hurt_burst", "anchor": "point:chest_center", "t": 0.01, "px": 4.963, "z": 35, "additive": true}],
   "state_hero_althea_cineris_parry_dodge": [{"fx": "res://assets/sprites/vfx/hero_althea/glide_wisp", "anchor": "hero_ground", "t": 0.0, "px": 4.963, "z": 35}],
   "state_hero_althea_cineris_parry": [{"fx": "res://assets/sprites/vfx/hero_althea/ward_pane", "part": "fx_shield", "t": 0.0}],

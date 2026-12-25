@@ -104,7 +104,7 @@ def main():
         if s["bone"] != "root":
             sockets[k] = [s["bone"], [s["local_px"][0] * G, s["local_px"][1] * G]]
     rig = {"size": SIZE, "scale": round(DISPLAY, 6), "filter": "linear", "grid": G, "offset": [-ground[0], -ground[1]], "ground": ground,
-           "ranged": True, "counter_air": {"height": 340, "leave": 0.66, "home": 0.98}, "parry_front": True, "ghost": "#54128Ab0", "swaps": swaps, "ash": {"edge": kit["animations"]["die"]["dissolve_effect"]["edge_colors"], "top": to_rig(0, 0)[1], "bottom": to_rig(0, FLOOR_ART)[1]},
+           "ranged": True, "counter_air": {"height": 340, "leave": 0.66, "home": 0.98}, "enter": {"hidden": 0.8}, "parry_front": True, "ghost": "#54128Ab0", "swaps": swaps, "ash": {"edge": kit["animations"]["die"]["dissolve_effect"]["edge_colors"], "top": to_rig(0, 0)[1], "bottom": to_rig(0, FLOOR_ART)[1]},
            "fx_points": dict(sockets, contact=["fx_shield", [2 * G, 4 * G]], palm=["arm_l_hand", [3 * G, -2 * G]]), "parts": parts}
     althea_anims.setup(kit["animations"], G, {s["name"]: "s_" + s["name"] if "s_" + s["name"] in {p["name"] for p in parts} else s["name"] for s in kit["slots"]})
     rig["anims"] = althea_anims.build()

@@ -61,6 +61,11 @@ The ultimate, Sanctum of the Waning Moon, beats .58 .73 .86 .99 1.12 the five sl
   luna_slices (.4, on the enemy, the moon's own centre) the slices themselves, breaking off the rim and cutting him
   luna_pillar (1.25, at his feet) the light the moon has lost comes down;  luna_dawn (1.62) the dead moon bursts, silver and violet (no crown of fire, no bead of light, no gold: those are the sun's)
   luna_seed   (carried, loops) a Moonwick on its way to the moon;  luna_boon (at her breast) the light comes home
+Her entrance ("Bước ra từ nguyệt thực"), beats .25 to .75 the shadow eats the moon, .8 the dark opens, 1.417 she lands and taps, 1.73 the flame is in her palm:
+  luna_dusk   (0, behind her place) a silver moon rises, the shadow goes over it from the right; a dead moon with a silver rim is left, drawn tight before the tap
+  luna_shroud (.75, before her, the same place) the dead moon's own dark, torn open from the middle: she is in it
+  luna_waking (1.417, behind her) the moon breaks: its black shell, silver light, violet fire;  luna_tread (1.417, at her feet) the seal of the tap runs out over the stones
+  luna_brand  (1.45, her palm, stands still) one piece of it comes round to her palm and catches fire
 Usage: python -I moonlit.py <out folder> [names]
 Then: python -I few.py <out folder> <names>, and art_src/enemy_veyrath/fx/pack.py on a folder that holds only these sheets (138 MB open in memory become 33); mirror_hold and
 moonmark_hold stay as they are. The layers (when, where, shakes) are data/karma_fx.json, vfx_althea_*."""
@@ -2566,7 +2571,178 @@ def luna_boon():
     return fr, c
 
 
-ALL = [luna_altar, luna_wane, luna_slices, luna_pillar, luna_dawn, luna_seed, luna_boon, luna_orrery, luna_throne, luna_rain, luna_wrath, luna_unmark, luna_reign, luna_sunder, luna_kiln, luna_kiln_back, luna_eclipse, luna_alms, luna_fall, luna_quake, luna_shard, luna_drop, luna_rift, luna_rend, luna_wisp, luna_flick, luna_nick, luna_gather, luna_blade, luna_sever, luna_shrine, luna_tide, luna_wash, luna_tithe, luna_glass, luna_reply, luna_ray, luna_shine, mirror_hold, luna_mend, luna_mend_back, luna_bind, luna_bind_back, luna_leash, luna_unbind, luna_whip_over, luna_whip_under, luna_cross, luna_bolt_high, luna_bolt_low, luna_stamp, moonmark_hold, luna_seal, luna_fly, luna_burst, luna_ward, luna_ward_back]
+NIGHT = [(17, 7, 31), (24, 10, 43), (34, 15, 60), (47, 23, 82), (70, 36, 116), (150, 76, 232)]                         # the shadow on her own moon: no copper in it
+DUSK_R = 47
+
+
+def dead_moon(im, cx, cy, R, bite, dark, t):
+    """moon_of_blood with a shadow of night instead of copper."""
+    global BLOOD
+    was, BLOOD = BLOOD, NIGHT
+    moon_of_blood(im, cx, cy, R, bite, dark, t)
+    BLOOD = was
+
+
+def luna_dusk(n=86):
+    W, c = 148, (74, 74)
+    ys, xs = np.mgrid[0:W, 0:W]
+    fr = []
+    for i in range(n):
+        t = i / 60
+        im = ground(W, W)
+        g = ease((i + 1) / 13)
+        tight = ease((i - 74) / 11)                                                    # drawn in, before it breaks
+        R = DUSK_R * (0.55 + 0.45 * g) - 4 * tight
+        y = c[1] + 16 * (1 - g)
+        bite = ease((i - 12) / 33)
+        dark = ease((i - 38) / 9)
+        if dark > 0:
+            d = np.hypot(xs + 0.5 - c[0], ys + 0.5 - y)
+            for q, al in ((13, 40), (8, 74), (4, 120)):
+                over(im, d < R + (q + 1.0 * math.sin(6 * t)) * dark, (*FIRE_V[1 + (q < 5)], al * dark))
+            crown(im, c[0], y, R - 1, (4 + 7 * tight) * dark, t * 3, SILVER, 1)
+        dead_moon(im, c[0], y, R, bite, dark, t * 0.4)
+        if i < 7:
+            star(im, c[0], y, 44 * (1 - i / 7), (226, 214, 255), 1, diag=0.4, core=4 if i < 3 else 1)
+        rg = np.random.default_rng(411)
+        for q in range(26):                                                           # the light leaves it in dust; before the tap it is drawn back in
+            a, ph, sp = rg.uniform(0, TAU), rg.uniform(0, 1), rg.uniform(0.7, 1.3)
+            f = (sp * t + ph) % 1
+            if i < 14 or (i < 74 and f > 0.9):
+                continue
+            r = R + 2 + 19 * (f if i < 74 else 1 - f)
+            x, y_ = c[0] + r * math.cos(a), y + r * math.sin(a) - 5 * f * (i < 74)
+            line(im, x, y_, x, y_, (*(SILVER if q % 2 else FIRE_V)[5 - int(4 * f)], 255))
+        fr.append(im)
+    return fr, c
+
+
+def luna_shroud(n=30):
+    W, c = 112, (56, 56)
+    ys, xs = np.mgrid[0:W, 0:W]
+    px, py = xs + 0.5 - c[0], ys + 0.5 - c[1]
+    d = np.hypot(px, py)
+    n_ = 0.6 * noise(xs / 11 + 3, ys / 11 + 8) + 0.4 * noise(xs / 4.5 + 9, ys / 4.5 + 2)
+    fr = []
+    for i in range(n):
+        im = ground(W, W)
+        dead_moon(im, *c, DUSK_R, 1.0, 1.0, (i + 45) / 60 * 0.4)
+        im[d >= DUSK_R] = 0
+        if i > 2:
+            u = ((i - 2) / (n - 3)) ** 1.25
+            v = np.hypot(px * 1.35, py * 0.8) / DUSK_R + 1.0 * (n_ - 0.5) + 0.42 - 1.95 * u      # a tall tear, wider and wider
+            im[v < 0] = 0
+            on = im[..., 3] > 0
+            for lo, hi, col in ((0, 0.05, SILVER[5]), (0.05, 0.11, FIRE_V[4]), (0.11, 0.19, FIRE_V[2]), (0.19, 0.27, FIRE_V[0])):
+                over(im, on & (v >= lo) & (v < hi), (*col, 255))
+        fr.append(im)
+    return fr, c
+
+
+def luna_waking(n=44):
+    W, H, c = 280, 236, (140, 106)
+    ys, xs = np.mgrid[0:H, 0:W]
+    px, py = xs + 0.5 - c[0], ys + 0.5 - c[1]
+    d = np.hypot(px, py)
+    R0 = 43
+    face = ground(W, H)
+    dead_moon(face, *c, R0, 1.0, 1.0, 0.56)
+    face[d >= R0] = 0
+    rg = np.random.default_rng(417)
+    seeds = [(0.0, 0.0)] + [(R0 * r * math.cos(a0 + TAU * q / m), R0 * r * math.sin(a0 + TAU * q / m)) for m, r, a0 in ((5, 0.5, 0.2), (10, 0.88, 0.5)) for q in range(m)]
+    seeds = [(x + rg.uniform(-3, 3), y + rg.uniform(-3, 3)) for x, y in seeds]
+    near = np.argmin(np.stack([np.hypot(px - x + 2.2 * (noise(xs / 4, ys / 4) - 0.5), py - y) for x, y in seeds]), axis=0)
+    bits = [(near == q) & (d < R0) for q in range(len(seeds))]
+    go_ = [(math.atan2(y, x) if q else -math.pi / 2, rg.uniform(0.75, 1.1) * (0.45 + 0.6 * math.hypot(x, y) / R0), rg.uniform(-1.8, 1.8)) for q, (x, y) in enumerate(seeds)]
+    fr = []
+    for i in range(n):
+        t = i / 60
+        im = ground(W, H)
+        if i < 22:                                                                    # the light it had swallowed
+            z = i / 22
+            R = 30 + 48 * (1 - (1 - z) ** 2.4)
+            tmp = ground(W, H)
+            crown(tmp, *c, R, 19 * (1 - z) + 2, t * 9, FIRE_V if i > 2 else [FIRE_V[3], FIRE_V[4], WHITE, WHITE, WHITE, WHITE], 1)
+            crown(tmp, *c, R - 3, 9 * (1 - z) + 1, t * 11, SILVER, 1)
+            tmp[d < R - 1 - 9 * (1 - z)] = 0
+            k = tmp[..., 3] > 0
+            im[k] = tmp[k]
+        if i < 9:
+            r = 36 * (1 - ease(i / 9)) + 1
+            over(im, d < r + 3, (*FIRE_V[4], 255)); over(im, d < r + 1.5, (*SILVER[4], 255)); over(im, d < r, (*WHITE, 255))
+        if i < 13:
+            star(im, *c, 82 * (1 - i / 13), (226, 214, 255), 1, diag=0.42, core=7 if i < 3 else 2)
+        z = i / 32
+        for (x, y), m, (a, sp, spin) in zip(seeds, bits, go_):
+            if z >= 1 or m.sum() < 6:
+                continue
+            go = 54 * sp * (1 - (1 - z) ** 2.4)
+            s_, w = 1 - 0.85 * z ** 1.7, spin * z
+            X, Y = c[0] + x + go * math.cos(a), c[1] + y + go * math.sin(a) + 26 * z * z
+            qx, qy = (xs + 0.5 - X) / s_, (ys + 0.5 - Y) / s_
+            fx = np.floor(qx * math.cos(w) + qy * math.sin(w) + x + c[0]).astype(int)
+            fy = np.floor(-qx * math.sin(w) + qy * math.cos(w) + y + c[1]).astype(int)
+            ok = (fx >= 0) & (fx < W) & (fy >= 0) & (fy < H)
+            ok[ok] = m[fy[ok], fx[ok]]
+            rim = np.zeros_like(ok)
+            rim[1:-1, 1:-1] = ~ok[1:-1, 1:-1] & (ok[:-2, 1:-1] | ok[2:, 1:-1] | ok[1:-1, :-2] | ok[1:-1, 2:])
+            im[ok] = face[fy[ok], fx[ok]]
+            im[rim] = (*(SILVER[5] if i < 6 else SILVER[3] if i < 14 else FIRE_V[3] if i < 23 else FIRE_V[1]), 255)
+        motes(im, c, t, 40, 419, 14, 78, 0.7, 14)
+        fr.append(im)
+    return fr, c
+
+
+def luna_tread(n=40):
+    W, H, c = 168, 76, (84, 48)
+    fr = []
+    for i in range(n):
+        im = ground(W, H)
+        u = i / (n - 1)
+        k = 1 - ease((u - 0.45) / 0.55)
+        cracks(im, *c, 9, 7, 58 * ease((i + 2) / 7), 421, k, FIRE_V)
+        for j, R in ((0, 54), (6, 36)):
+            q = (i - j) / 26
+            if 0 <= q < 1:
+                v = 1 - (1 - q) ** 2.4
+                band(im, *c, 14 + R * v, (14 + R * v) * 0.28, 5 * (1 - q) + 0.6, (*(FIRE_V if j else SILVER)[4], 255 * (1 - q)), 1.5)
+        rubble(im, (c[0], c[1] - 3), i / 60, 8, 423, 190, c[1], 0.8, FIRE_V)
+        fr.append(im)
+    return fr, c
+
+
+def luna_brand(n=32, home=17):
+    W, H, c = 96, 96, (40, 60)
+    fr = []
+    def road(f):                                                                      # from behind her, over to the right and into the palm
+        e = f * f * (3 - 2 * f)
+        a = -1.9 + 2.3 * e
+        r = 44 * (1 - e) ** 0.8
+        return c[0] + r * math.cos(a), c[1] + r * math.sin(a)
+    for i in range(n):
+        im = ground(W, H)
+        if i <= home:
+            for q in range(15, 0, -1):                                                # its wake: silver, then violet
+                f = (i - 0.55 * q) / home
+                if f > 0:
+                    x, y = road(f)
+                    w = 2.6 * (1 - q / 16)
+                    ys, xs = np.mgrid[0:H, 0:W]
+                    over(im, np.hypot(xs + 0.5 - x, ys + 0.5 - y) < w + 0.4, (*(SILVER[4] if q < 4 else FIRE_V[4] if q < 8 else FIRE_V[3] if q < 12 else FIRE_V[1]), 255))
+            x, y = road(i / home)
+            splinter(im, x, y, 0.5 * i, 8 - 3 * i / home, 3.4)
+        j = i - home
+        if 0 <= j < 15:                                                               # it catches fire
+            z = j / 15
+            crown(im, *c, 4 * (1 - ease(z * 1.3)), 6.5 * (1 - z) ** 1.5, j / 6, FIRE_V, 1)       # it sinks into the flame of her palm
+            if j < 8:
+                star(im, *c, 15 * (1 - j / 8), (240, 216, 255), 1, diag=0.4, core=3 if j < 3 else 1)
+            motes(im, c, j / 60, 14, 427, 4, 20, 0.25, 10)
+        fr.append(im)
+    return fr, c
+
+
+ALL = [luna_dusk, luna_shroud, luna_waking, luna_tread, luna_brand, luna_altar, luna_wane, luna_slices, luna_pillar, luna_dawn, luna_seed, luna_boon, luna_orrery, luna_throne, luna_rain, luna_wrath, luna_unmark, luna_reign, luna_sunder, luna_kiln, luna_kiln_back, luna_eclipse, luna_alms, luna_fall, luna_quake, luna_shard, luna_drop, luna_rift, luna_rend, luna_wisp, luna_flick, luna_nick, luna_gather, luna_blade, luna_sever, luna_shrine, luna_tide, luna_wash, luna_tithe, luna_glass, luna_reply, luna_ray, luna_shine, mirror_hold, luna_mend, luna_mend_back, luna_bind, luna_bind_back, luna_leash, luna_unbind, luna_whip_over, luna_whip_under, luna_cross, luna_bolt_high, luna_bolt_low, luna_stamp, moonmark_hold, luna_seal, luna_fly, luna_burst, luna_ward, luna_ward_back]
 
 if __name__ == "__main__":
     only = sys.argv[2:]

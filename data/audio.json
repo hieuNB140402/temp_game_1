@@ -4649,6 +4649,40 @@
           "impact": "none"
         }
       },
+      "enter": {
+        "layers": [
+          {
+            "key": "ac_draught",
+            "delayMs": 0,
+            "volumeDb": -3
+          },
+          {
+            "key": "ac_inhale",
+            "delayMs": 280,
+            "volumeDb": -4
+          },
+          {
+            "key": "ac_float",
+            "delayMs": 780,
+            "volumeDb": -1
+          },
+          {
+            "key": "ac_tap",
+            "delayMs": 1405,
+            "volumeDb": 0
+          },
+          {
+            "key": "ac_break",
+            "delayMs": 1405,
+            "volumeDb": -2
+          },
+          {
+            "key": "ac_kindle",
+            "delayMs": 1640,
+            "volumeDb": -1
+          }
+        ]
+      },
       "parry": {
         "layers": [
           {
