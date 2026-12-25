@@ -65,11 +65,10 @@ func _apply_responsive_layout() -> void:
 
 
 func _load_home_background() -> void:
-	var bg_path: String = "res://assets/sprites/backgrounds/bg_home.png"
-	if ResourceLoader.exists(bg_path):
-		bg_rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		bg_rect.texture = load(bg_path)
-		bg_rect.visible = true
+	bg_rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	bg_rect.texture = load(HomeScenery.WALL)
+	bg_rect.visible = true
+	home_view.bg = bg_rect   # it lays the picture so that the moon stays in view
 
 
 func _connect_ui() -> void:

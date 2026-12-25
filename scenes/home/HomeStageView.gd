@@ -38,6 +38,7 @@ var daily_btn: HomeIconButton
 var tabs: Dictionary = {}   # screen -> its button
 var next_goal: NextGoalBar
 var quests_btn: HomeIconButton
+var bg: TextureRect          # the picture behind everything (MainHome)
 var _back: HomeScenery
 var _front: HomeScenery
 var _hero_anchor: Node2D
@@ -254,8 +255,7 @@ func _relayout() -> void:
 	var tiles_top: float = card_top - (tile.y + GAP) * 2.0
 	for i: int in range(tabs.size()):
 		var b: HomeTile = tabs.values()[i]
-		b.position = Vector2(EDGE + float(i % 2) * (tile.x + GAP), tiles_top + float(floori(i / 2.0)) * (tile.y + GAP))
-		b.size = tile
+		b.position = Vector2(EDGE + float(i % 2) * (tile.x + GAP), tiles_top + float(floori(i / 2.0)) * (tile.y + GAP)); b.size = tile
 	var plate_top: float = tiles_top - 6.0 - PLATE_H
 	_plate.position = Vector2(EDGE + SLAB_W + 8.0, plate_top)
 	_plate.size = Vector2(w - 2.0 * _plate.position.x, PLATE_H)
@@ -267,10 +267,8 @@ func _relayout() -> void:
 	_hero_anchor.position = Vector2(w * 0.5, feet_y - 4.0)
 	_hero_anchor.scale = Vector2(hs, hs)
 	_place_scenery(Vector2(w * 0.5, feet_y + 6.0), hs)
-	_card.position = Vector2(EDGE, card_top)
-	_card.size = Vector2(w - EDGE * 2.0, CARD_H)
-	_banner.position = _card.position + Vector2(16.0, 10.0)
-	_banner.size = Vector2(_card.size.x - 32.0, BANNER_H)
+	_card.position = Vector2(EDGE, card_top); _card.size = Vector2(w - EDGE * 2.0, CARD_H)
+	_banner.position = _card.position + Vector2(16.0, 10.0); _banner.size = Vector2(_card.size.x - 32.0, BANNER_H)
 	_place_play()
 
 
@@ -288,13 +286,15 @@ func _place_play() -> void:
 ## pillars are found through the same scale; a torch that would fall off screen is pulled back to the edge.
 func _place_scenery(feet: Vector2, hs: float) -> void:
 	var vp: Vector2 = get_viewport_rect().size
-	var s: float = maxf(vp.x / 1080.0, vp.y / 1920.0)
+	var wall: Rect2 = HomeScenery.wall_for(vp, global_position.y + next_goal.position.y + next_goal.size.y)
+	var s: float = wall.size.x / 1080.0
 	var pts: Array[Vector2] = []
 	for t: Vector2 in TORCHES:
-		var on_screen: Vector2 = vp * 0.5 + (t - Vector2(540.0, 960.0)) * s
+		var on_screen: Vector2 = wall.position + t * s
 		on_screen.x = clampf(on_screen.x, 92.0 * s, vp.x - 92.0 * s)   # room for its iron
 		pts.append(on_screen - global_position)
-	_back.wall = load("res://assets/sprites/backgrounds/bg_home.png") as Texture2D
-	_back.wall_rect = Rect2(vp * 0.5 - Vector2(540.0, 960.0) * s - global_position, Vector2(1080.0, 1920.0) * s)
+	if bg != null: bg.set_anchors_preset(Control.PRESET_TOP_LEFT); bg.position = wall.position; bg.size = wall.size
+	_back.wall = load(HomeScenery.WALL) as Texture2D
+	_back.wall_rect = Rect2(wall.position - global_position, wall.size)
 	_back.place(feet, hs, pts)
 	_front.place(feet, hs, pts)

@@ -1348,3 +1348,7 @@
 - [x] **Task 20.127: A still Hell Ember** DONE 2026-12-25
   - The owner asked for it: the icon no longer flickers anywhere (wallet, skill tree, rewards, the harvest). `UiKit.currency_icon` gives the still picture, `UiKit.currency_tex` the bare texture; `EmberIcon` and its sheet are gone.
   - DoD: the suites, a bot run, data validation. Captured on Home and the skill screen.
+- [x] **Task 20.128: The moon of Home under every view** DONE 2026-12-25
+  - On wide screens (4:3, a fold, a square) the background covers the screen by its width, so the moon rose over the wallet band, which was drawn before the Home view. `HomeView` now stands before `TopBar` in `MainHome.tscn`.
+  - The owner's choice: on such a screen the background also comes down as far as it takes to see the whole moon under the goal bar (`HomeScenery.wall_for`); the moon and the torches go with it. Phones look as before.
+  - DoD: `test_home` (the order, the cover, the moon in sight on ten sizes), the suites, a bot run, eight screen shapes captured (`tools/rig/home_moon_shot.gd`). Not seen on a real fold or tablet.

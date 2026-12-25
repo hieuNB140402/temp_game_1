@@ -31,7 +31,7 @@ func _initialize() -> void:
 	home = load("res://scenes/home/MainHome.tscn").instantiate() as MainHome
 	root.add_child(home)
 	await _wait(20)
-	test_top_bar(); await test_boost(); await test_afk_board(); await test_shop_ads(); await test_stage(); await test_afk(); await test_today_and_goal()
+	test_top_bar(); test_moon(); await test_boost(); await test_afk_board(); await test_shop_ads(); await test_stage(); await test_afk(); await test_today_and_goal()
 	home.queue_free()
 	await _wait(3)
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://test_home_tmp.dat"))
@@ -50,6 +50,18 @@ func test_top_bar() -> void:
 		var chip: Control = pair[1] as Control
 		chk("%s covers its whole chip and is a full touch target" % str(pair[0]), tap.size.y >= 96.0 and is_equal_approx(tap.size.x, chip.size.x)
 			and tap.get_global_rect().grow(1.0).encloses(chip.get_global_rect()))
+
+
+## The moon belongs to the background: under every view, and in sight under the goal bar on any screen.
+func test_moon() -> void:
+	var view: HomeStageView = home.home_view
+	chk("Home's scenery, the moon with it, lies under the wallet band and every view", view.get_index() < home.top_bar.get_index() and view._back.get_index() == 0 and view._back._moon.get_index() == 0)
+	for vp: Vector2 in [Vector2(1080, 1920), Vector2(1080, 2520), Vector2(1440, 1920), Vector2(1598, 1920), Vector2(1920, 1920)]:
+		for foot: float in [286.0, 418.0]:
+			var w: Rect2 = HomeScenery.wall_for(vp, foot)
+			chk("%s, views down to %d: the background covers the screen and the moon is in sight" % [vp, foot], w.grow(1.0).encloses(Rect2(Vector2.ZERO, vp)) and w.position.y + HomeScenery.DISC_TOP * w.size.x / 1080.0 > foot)
+	chk("a phone's background stays where it was", HomeScenery.wall_for(Vector2(1080, 1920), 418.0).position == Vector2.ZERO)
+	chk("the picture lies where the moon and the torches count on it", home.bg_rect.get_global_rect().is_equal_approx(Rect2(view._back.wall_rect.position + view.global_position, view._back.wall_rect.size)))
 
 
 func test_boost() -> void:

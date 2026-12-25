@@ -5,9 +5,11 @@ extends Control
 ## `front` has the candles before his feet and the rising embers.
 
 const FPS: float = 14.0
+const WALL: String = "res://assets/sprites/backgrounds/bg_home.png"
 const MOON: String = "res://assets/sprites/ui/home_moon.png"   # art_src/ui_home/make_moon.py: a patch of bg_home.png painted again
 const MOON_AT: Vector2 = Vector2(440.0, 280.0)                 # where it lies on that picture (1080 x 1920)
 const MOON_PX: float = 4.0
+const DISC_TOP: float = 470.0                                  # the upper rim of the dark disc on that picture
 const EMBER: Array[Color] = [Color("7a2412"), Color("e8742a"), Color("fbb45a")]
 const MIST: String = """
 shader_type canvas_item;
@@ -40,6 +42,15 @@ var _t: float = 0.0
 var _frame: int = -1
 var _embers: Array[Dictionary] = []
 var _rng := RandomNumberGenerator.new()
+
+
+## Where the background lies on a screen: it covers it from the middle, but on a wide one, where its top is cut off, it comes down as far as it
+## takes to see the whole moon under what ends at `foot`.
+static func wall_for(vp: Vector2, foot: float) -> Rect2:
+	var s: float = maxf(vp.x / 1080.0, vp.y / 1920.0)
+	var at: Vector2 = vp * 0.5 - Vector2(540.0, 960.0) * s
+	at.y = minf(0.0, maxf(at.y, foot + 20.0 - DISC_TOP * s))
+	return Rect2(at, Vector2(1080.0, 1920.0) * s)
 
 
 func _init() -> void:

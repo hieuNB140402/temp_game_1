@@ -7,7 +7,7 @@ Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
   encryption, safe area). It also says which spec in `docs/ai_specs/` to read for each feature.
 - `.claude/rules/scene-files.md`: before hand-editing `.tscn`, `.tres`, `.uid`, `project.godot` or `export_presets.cfg`.
-- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.127).
+- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.128).
 - `docs/TODO.md`: what is still open, in Vietnamese.
 
 ## Working with the owner
@@ -227,6 +227,7 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
   The most used stands lowest. The owner's taste for these icons: dark fantasy, never neon ("RGB"): the four screens are iron and embers (`forged` in `art_src/ui_icons/make_icons.py`), the others are graded (`GRADE`); Gold, Gems and the "+" keep their colours.
 
 **The torches of Home (PLAN Task 20.66, 2026-12-24):** `HomeTorch`, a flame from a fluid simulation (`art_src/ui_home/make_torch.py`). What stands on `bg_home.png` is drawn in its pixels (4 pt) or twice that, few tones: finer or busier looks pasted on. The Black Eclipse (`make_moon.py`, a patch of that picture painted again: rerun it if `bg_home.png` changes) and the plinth with its candles (`HomeDais`, `make_dais.py`; also on the HERO screen and in the ARCHIVE) are Task 20.69.
+  Scenery belongs under every view (Task 20.128): `HomeView` stands before `TopBar` in `MainHome.tscn`, and `HomeScenery.wall_for` lays the background, lower on a wide screen, so that the whole moon shows under the goal bar. Look at Home on a fold, a tablet and a square: `tools/rig/home_moon_shot.gd`.
 
 **Home rebuilt around posters (PLAN Task 20.83, 2026-12-25):** the four screens are wide posters (`HomeTile`, painted by `art_src/ui_modes/home_posters.py`), AFK CHEST and SKILLS wide buttons beside the name (`HomeSlab`), the stage, PLAY and CURSED one card. The TODAY strip is gone: `DayModes` counts what is left of the modes that renew, on the MODES poster. `NextGoalBar` (a waiting quest reward, the next stage that opens something, or the next level) lies between DAILY and QUESTS.
   They store nothing. A new mode that renews needs a line in `DayModes`; a new mode needs its name in `NextGoalBar.MODE_NAMES`; a new quest type goes into `NextGoalBar.done`. The owner is changing the structure of the screens one by one: for each, propose 2 or 3 layouts, build the one he takes, port after "Duyệt".
