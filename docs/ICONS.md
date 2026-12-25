@@ -27,7 +27,7 @@ Code lấy icon theo tên qua `UiKit.icon()` / `UiKit.icon_rect()` (`scenes/ui/U
 | 13 | `swords` | Tab MODES; tiêu đề TRIAL MODES; chỉ số PARRY; skill đánh nhiều hit |
 | 14 | `star` | Nút/thẻ Skill Tree; chỉ số CRIT; số blessing; icon mặc định của thẻ thưởng |
 | 15 | `skull` | Tag BOSS; thẻ DAILY BOSS; cạnh thanh HP của địch; skill phá giáp nặng |
-| 16 | `sword` | Slot WEAPON; chỉ số ATK; thẻ TEMPER BLADE; skill chém thường; nút mặc định của InfoCard |
+| 16 | `sword` | Slot WEAPON; chỉ số ATK; thẻ TEMPER BLADE; skill chém thường |
 | 17 | `drop` | Tag POISON; skill hút máu hoặc tốn HP; thẻ thưởng lifesteal |
 | 18 | `fog` | Tag FOG (màn có sương) ở Home |
 | 19 | `heart` | Cạnh thanh HP của hero (đập theo nhịp khi máu thấp); chỉ số HP; thẻ thưởng máu/hồi máu |

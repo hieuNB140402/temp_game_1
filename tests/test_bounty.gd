@@ -217,11 +217,11 @@ func test_card() -> void:
 	tab.size = Vector2(1080, 1600)
 	root.add_child(tab)
 	await process_frame
-	chk("the card is locked before 1-5", tab.bounty_card.button_label.text == "CLEAR 1-5" and not tab.bounty_info.visible)
+	chk("the card is locked before 1-5", not tab.tiles["BOUNTY"].can_start and tab.tiles["BOUNTY"].lock_label.text == "CLEAR 1-5" and tab.tiles["BOUNTY"].marks().is_empty())
 	chk("no Daily Boss card any more", not _texts(tab).contains("DAILY BOSS"))
 	fresh_save(1, 5)
 	tab.refresh()
-	chk("open after: TRACK, claimed today and the new-day countdown", tab.bounty_card.button_label.text == "TRACK" and tab.bounty_info.text.begins_with("0/3 CLAIMED TODAY\nNEW BOUNTIES IN "))
+	chk("open after: its count and the time left on the group's line", tab.tiles["BOUNTY"].can_start and tab.tiles["BOUNTY"].marks() == ["0/3"] and tab.day_left.text == BountyRun.reset_text())
 	tab.queue_free()
 
 

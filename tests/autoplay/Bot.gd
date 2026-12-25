@@ -200,8 +200,8 @@ func _home(sc: Node) -> void:
 		return
 	var cursed: Button = sc.get("home_view").get("_cursed") as Button   # CURSED beside PLAY: a mode start from Home
 	var starters: Array[Button] = [sc.get("home_view").get("_play") as Button, cursed]
-	for card: Node in sc.get("modes_view").find_children("*", "InfoCard", true, false):
-		if _only_card.is_empty() or (card as InfoCard).title_label.text.contains(_only_card): starters.append((card as InfoCard).button)
+	for tile: ModeTile in (sc.get("modes_view").get("tiles") as Dictionary).values():   # one that is shut or used up only tells its rules
+		if tile.can_start and (_only_card.is_empty() or tile.title_label.text.contains(_only_card)): starters.append(tile)
 	var btns: Array[Button] = _buttons(sc, null).filter(func(b: Button) -> bool: return not starters.has(b))
 	_home_actions += 1
 	if _home_actions > 30 and rng.randf() < 0.12:

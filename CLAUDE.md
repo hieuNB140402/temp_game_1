@@ -7,7 +7,7 @@ Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
   encryption, safe area). It also says which spec in `docs/ai_specs/` to read for each feature.
 - `.claude/rules/scene-files.md`: before hand-editing `.tscn`, `.tres`, `.uid`, `project.godot` or `export_presets.cfg`.
-- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.93).
+- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.94).
 - `docs/TODO.md`: what is still open, in Vietnamese.
 
 ## Working with the owner
@@ -278,7 +278,8 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
 **The modes checked, a rules button (PLAN Task 20.39, 2026-12-24):** the scroll on the top band opens `RunSheet` (the rules from `RunBook`; only in fights that have some), a tap on the Perfect bar explains it; both pause the fight. Set a mode dialog's title with `ThemeHelper.fit_title`, never `.text`
   (spec 09 section 1). The modes' old smooth effects are all redone in pixels: the two Treasure traps, the Burning Floor, the five Survival auras and the Treasure map (Tasks 20.41, 20.42, 20.44, 20.45; `art_src/traps/`, drawn by `TrapFx`, `AffixFx` and `TreasureMapArt`). A sign over an enemy must show what it does (blood, energy running out), small and slow.
 
-**The MODES screen (PLAN Task 20.53, 2026-12-24):** six tiles of one size with a still poster each, name and progress only; the rules are behind the three dots (`MoreButton`, `ModeInfoDialog`; spec 09). A new mode needs a poster: `art_src/ui_modes/posters.py`, painted from the game's own figures.
+**The MODES screen (PLAN Tasks 20.53 and 20.94, 2026-12-25):** posters in three groups, TODAY, THIS WEEK and NO LIMIT (`ModesTab`, `ModeTile`): the whole poster is the button, an emblem and a number in its corner, a red gem (`call_out`) when something waits; the rules are behind the three dots (`MoreButton`, `ModeInfoDialog`; spec 09).
+  Posters grow with the width and the page scrolls; never fit them to the height. A new mode needs a poster: `art_src/ui_modes/posters.py`, painted from the game's own figures, and its cell in `ModePoster.CELLS`.
 
 **Hero levels (PLAN Task 20.40, 2026-12-24, spec 14):** level 30 at most, a point a level for ATK / HP / DEF / crit on the STATS screen, gifts on the hero's ARCHIVE page. Experience is shown only at the end of a run:
   a new result screen must call `ExpCard.show_on(backdrop)`. Any code that builds a hero's fight stats goes through `CombatFormula.load_hero_combat_stats`, which adds the points.

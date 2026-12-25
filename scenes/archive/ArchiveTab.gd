@@ -68,7 +68,7 @@ func _card(sec: Dictionary) -> Button:
 	b.add_child(col)
 	var title: Label = ArchiveArt.text(str(sec.get("title", "")), 38, UiTokens.GOLD_LIGHT)
 	UiTokens.style(title, "title", UiTokens.GOLD_LIGHT)
-	UiKit.fit_font(title, InfoCard.TEXT_W, title.get_theme_font_size("font_size"), 28)
+	UiKit.fit_font(title, 446.0, title.get_theme_font_size("font_size"), 28)
 	col.add_child(title)
 	var count: Label = ArchiveArt.text("" if open else "COMING SOON", 26, UiKit.CREAM)
 	col.add_child(count)

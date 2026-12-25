@@ -156,10 +156,10 @@ func test_card() -> void:
 	tab.size = Vector2(1080, 1600)
 	root.add_child(tab)
 	await process_frame
-	chk("the card is locked before 2-5", tab.rush_card.button_label.text == "CLEAR 2-5" and not tab.rush_info.visible)
+	chk("the card is locked before 2-5", not tab.tiles["BOSS_RUSH"].can_start and tab.tiles["BOSS_RUSH"].lock_label.text == "CLEAR 2-5" and tab.tiles["BOSS_RUSH"].marks().is_empty())
 	fresh_save()
 	tab.refresh()
-	chk("open after: CHALLENGE, the week's claims and countdown", tab.rush_card.button_label.text == "CHALLENGE" and tab.rush_info.text.begins_with("0/4 CLAIMED THIS WEEK\nNEW WEEK IN "))
+	chk("open after: its count and the time left on the group's line", tab.tiles["BOSS_RUSH"].can_start and tab.tiles["BOSS_RUSH"].marks() == ["0/4"] and tab.week_left.text == BossRushRun.reset_text())
 	chk("the tab scrolls its cards", tab.find_child("ModesScroll", true, false) != null)
 	tab.queue_free()
 

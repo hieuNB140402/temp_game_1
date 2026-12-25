@@ -23,8 +23,8 @@ Tests: `tests/test_abyss.gd`, `tests/test_cursed.gd`, `tests/test_trial.gd`, `te
 `data/economy.json` `modeRewards` {`goldMult`, `stonesMult`, `gemsMult`}, applied by `scenes/modes/ModePay.gd` where a mode builds the amount it shows and pays (the number on screen is the number
 paid; a missing key is 1.0). Keys, Hell Ember, Relics and gear are untouched. See `11_combat_balance.md` section 8.
 
-**The MODES screen (PLAN Task 20.53):** six tiles of one size (`InfoCard`), two in a row: a still poster (`ModePoster`; `art_src/ui_modes/posters.py` paints the sheet), the name,
-at most two lines of progress (`set_info` sets a long line smaller) and the start button. The rules are not on the tile: its "more" button opens `ModeInfoDialog`. A new mode needs a poster cell and its place in `ModePoster.ORDER`.
+**The MODES screen (PLAN Task 20.94):** a scrolling page of posters in three groups, TODAY, THIS WEEK and NO LIMIT, the time left on the line of the group. A `ModeTile` is one button: the still poster (`ModePoster`; `art_src/ui_modes/posters.py` paints the sheet), the name, and `set_marks`: the mode's emblem and a number.
+`can_start` false (shut, or nothing left) means a tap only opens `ModeInfoDialog` with the rules, and the +1 MAP offer if there is one. `call_out` hangs the red gem on it. Tiles keep their proportions and follow the width (`set_zoom`). A new mode needs a cell in `ModePoster.CELLS`, a line in `ModesTab.MODES` and a place in a group.
 
 ## 1. Shared base
 

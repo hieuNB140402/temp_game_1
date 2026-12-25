@@ -287,9 +287,9 @@ func test_modes_card() -> void:
 	fresh_save(false)
 	var tab := ModesTab.new()
 	root.add_child(tab)
-	chk("the Abyss is shut before 1-10", not ModeCatalog.is_open("ABYSS") and tab.abyss_card.button.disabled and tab.abyss_card.button_label.text == "CLEAR 1-10" and not tab.abyss_best.visible)
+	chk("the Abyss is shut before 1-10", not ModeCatalog.is_open("ABYSS") and not tab.tiles["ABYSS"].can_start and tab.tiles["ABYSS"].lock_label.text == "CLEAR 1-10" and tab.tiles["ABYSS"].marks().is_empty())
 	sm.data["progression"]["clearedStages"]["1:10"] = true
 	AbyssRun.store()["bestFloor"] = 12
 	tab.refresh()
-	chk("open after 1-10, with the record", not tab.abyss_card.button.disabled and tab.abyss_best.visible and tab.abyss_best.text == "BEST: FLOOR 12" and tab.abyss_card.title_label.text == "ENDLESS ABYSS")
+	chk("open after 1-10, with the record", tab.tiles["ABYSS"].can_start and tab.tiles["ABYSS"].marks() == ["FLOOR 12"] and tab.tiles["ABYSS"].title_label.text == "ENDLESS ABYSS")
 	tab.queue_free()

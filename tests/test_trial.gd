@@ -235,10 +235,10 @@ func test_card() -> void:
 	tab.size = Vector2(1080, 1600)
 	root.add_child(tab)
 	await process_frame
-	chk("the card is locked before 1-10", tab.trial_card.button_label.text == "CLEAR 1-10" and not tab.trial_info.visible)
+	chk("the card is locked before 1-10", not tab.tiles["TRIAL"].can_start and tab.tiles["TRIAL"].lock_label.text == "CLEAR 1-10" and tab.tiles["TRIAL"].marks().is_empty())
 	fresh_save()
 	tab.refresh()
-	chk("open after: CLIMB, floor and tries", tab.trial_card.button_label.text == "CLIMB" and tab.trial_info.text.begins_with("FLOOR 1/10  •  5 TRIES\nNEW TOWER IN "))
+	chk("open after: its count and the time left on the group's line", tab.tiles["TRIAL"].can_start and tab.tiles["TRIAL"].marks() == ["0/10", "5"] and tab.week_left.text == TrialRun.reset_text())
 	tab.queue_free()
 
 

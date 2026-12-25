@@ -1,13 +1,37 @@
 """The six posters behind the tiles of the MODES screen, painted from the game's own pictures (whole figures of ui/archive, Aldric's 64 x 64, the chest).
-<venv python> -I art_src/ui_modes/posters.py <project> <out png>
-One sheet of 160 x 160 cells, three in a row (treasure, abyss, trial; bounty, rush, survival). A scene is three layers laid on one another: the scenery, the
-figures' light and the figures; they stand still in the game (the owner asked for still pictures). One art pixel is 3 px on screen. Each scene is a field of light turned into a short ramp of flat tones with a 4 x 4 dither."""
+POSTER_N=352 <venv python> -I art_src/ui_modes/posters.py <project> <out png>
+The sheet's cells are CELLS below (ModePoster.CELLS in the game holds the same numbers): half a row wide, or a whole row. A scene is three layers laid on one another: the
+scenery, the figures' light and the figures; they stand still in the game (the owner asked for still pictures). One art pixel is 4 px on a 1080 screen, the pixel of the background.
+Each scene is a field of light turned into a short ramp of flat tones with a 4 x 4 dither. The name stands on the dark foot, the last 24 rows.
+A scene counts from its own origin (OX, OY): 80 is its middle, 0 to 100 the figures."""
 import os
 import sys
+os.environ["POSTER_N"] = "352"
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import poster_kit as kit
 from poster_kit import *
 
 OUT = sys.argv[2]
+OX, OY = 96, 20
+_put, _star, _noise = kit.put, kit.star, kit.noise
+AX, AY = kit.X, kit.Y
+
+
+def put(canvas, a, x, y): _put(canvas, a, x + OX, y + OY)
+
+
+def star(c, x, y, col, big=1): _star(c, x + OX, y + OY, col, big)
+
+
+def noise(seed, cell, sy=1.0):   # counted from the canvas: it has no negative side
+    kit.X, kit.Y = AX, AY
+    out = _noise(seed, cell, sy)
+    kit.X, kit.Y = X, Y
+    return out
+
+
+X, Y = AX - OX, AY - OY
+kit.X, kit.Y = X, Y
 
 
 def treasure():
@@ -27,13 +51,13 @@ def treasure():
     for _ in range(900):
         x = rng.normal(80, 36); top = 63 + 16 * (abs(x - 80) / 62) ** 1.6
         y = top + rng.exponential(9)
-        if y < 128 and 2 < x < 157: coins.append((y, x))
+        if y < 138 and -90 < x < 250: coins.append((y, x))
     chest = shade(pic("assets/sprites/ui/big/chest.png", half=True), 1.22)
     def coin(y, x):
         t = rng.random(); k = np.clip(1.15 - (y - 64) / 40, 0.12, 1)
         for (dx, dy, c) in [(-2, 0, "a86a18"), (-1, 0, "f0b93a"), (0, 0, "ffdc72"), (1, 0, "d99a2b"), (2, 0, "7c4a12"), (-1, -1, "ffe58a"), (0, -1, "ffe58a"), (1, -1, "e5ab35"), (-1, 1, "7c4a12"), (0, 1, "8a5414"), (1, 1, "5a330e")]:
             px, py = int(x) + dx, int(y) + dy
-            if 0 <= px < N and 0 <= py < N: figs[py, px, :3] = hexes(c)[0] * k * (0.8 + 0.3 * t); figs[py, px, 3] = 255
+            if 0 <= px + OX < N and 0 <= py + OY < N: figs[py + OY, px + OX, :3] = hexes(c)[0] * k * (0.8 + 0.3 * t); figs[py + OY, px + OX, 3] = 255
     coins.sort()
     for y, x in coins:
         if y < 72: coin(y, x)
@@ -56,6 +80,10 @@ def abyss():
     s = ramp(foot(f * (0.8 + 0.4 * noise(13, 3)), 74, 100), "08060d 120b1d 1f1033 33174f 522276 7c36a8 ad5bdc dc9cff f6dcff")
     v = figure("veyrath")
     figs = empty()
+    for name, flip, x, y in [("gargoyle", True, -46, 10), ("skullbeak", False, 128, -2)]:   # what waits on the ledges
+        w = figure(name, flip); eyes = (w[..., 0] > 150) & (w[..., 1] < 90) & (w[..., 3] > 0)
+        w = rim(shade(w, 0.30, "33174f", 0.35), "8a3fd0", 1 if x < 60 else -1, 0, 0.65); w[eyes, :3] = hexes("e9a2ff")[0]
+        put(figs, w, x, y)
     put(figs, rim(rim(shade(v, 1.25), "c06cff", 1, -1, 0.75), "8a3fd0", -1, 0, 0.5), 18, 0)
     l = light(0.75 * np.exp(-np.hypot(X - cx, (Y - cy) * 1.1) / 24) * (Y < 100), "b15cff")
     for x, y in [(20, 70), (136, 28), (142, 82), (30, 26)]: star(l, x, y, "e9c2ff", 1)
@@ -81,13 +109,14 @@ def trial():
     glow = np.zeros((N, N))
     for wx, wy in [(68, 18), (62, 41), (74, 41), (68, 50), (58, 68), (68, 68), (78, 68), (63, 80), (73, 80), (52, 98), (68, 98), (84, 98)]:
         if wy > 74: continue
-        s[wy - 3:wy + 2, wx - 1:wx + 1, :3] = hexes("ffc45a")[0]; s[wy - 4, wx - 1:wx + 1, :3] = hexes("c9742a")[0]
+        s[OY + wy - 3:OY + wy + 2, OX + wx - 1:OX + wx + 1, :3] = hexes("ffc45a")[0]; s[OY + wy - 4, OX + wx - 1:OX + wx + 1, :3] = hexes("c9742a")[0]
         glow = np.maximum(glow, np.exp(-np.hypot(X - wx, Y - wy + 1) / 3.2))
     g = figure("gargoyle")
     figs = empty()
-    put(figs, rim(shade(g, 1.35, "33506f", 0.18), "b0d3de", -1, -1, 0.8), 97, 18)
-    for bx, by in [(24, 22), (34, 15), (18, 34), (112, 14)]:   # bats against the sky
-        for dx, dy in [(-3, -1), (-2, 0), (-1, 0), (0, 1), (1, 0), (2, 0), (3, -1)]: figs[by + dy, bx + dx] = [9, 12, 18, 255]
+    put(figs, rim(shade(g, 1.35, "33506f", 0.18), "b0d3de", -1, -1, 0.8), 112, 14)
+    put(figs, rim(shade(figure("spearman", True), 1.1, "33506f", 0.3), "b0d3de", 1, -1, 0.8), -34, 20)
+    for bx, by in [(24, 22), (34, 15), (18, 34), (112, 14), (-20, 12), (186, 18), (174, 10)]:   # bats against the sky
+        for dx, dy in [(-3, -1), (-2, 0), (-1, 0), (0, 1), (1, 0), (2, 0), (3, -1)]: figs[OY + by + dy, OX + bx + dx] = [9, 12, 18, 255]
     l = light(0.8 * glow * (Y < 74), "ff9d3a")
     return s, l, fade_figures(figs, 76, 100, "070a10")
 
@@ -124,9 +153,9 @@ def bounty():
         figs[c] = np.append(hexes("8e1118")[0], 255); figs[c & (t < -w * .25)] = np.append(hexes("d3202a")[0], 255)
         for d in range(int(6 + 5 * (k == 0))):
             yy = 84 + d; xx = int(80 + k - 36 * .55 + 1)
-            if d < 9: figs[yy, xx] = np.append(hexes("8e1118")[0], 255)
+            if d < 9: figs[OY + yy, OX + xx] = np.append(hexes("8e1118")[0], 255)
     for nx, ny in ((45, 9), (117, 7)):
-        s[ny - 2:ny + 2, nx - 2:nx + 2, :3] = hexes("2b2730")[0]; s[ny - 2, nx - 2:nx + 1, :3] = hexes("9b97a6")[0]
+        s[OY + ny - 2:OY + ny + 2, OX + nx - 2:OX + nx + 2, :3] = hexes("2b2730")[0]; s[OY + ny - 2, OX + nx - 2:OX + nx + 1, :3] = hexes("9b97a6")[0]
     k = np.clip(np.round((np.clip((Y - 70) / 16, 0, 1) + DITHER * .15) * 5) / 5, 0, 1)[..., None]   # the paper too goes dark under the name
     s[..., :3] = s[..., :3] * (1 - k) + hexes("0c0709")[0] * k
     l = light(0.55 * np.exp(-np.hypot(X - 80, Y - 46) / 34) * (Y < 100), "ff5a3c", 3)
@@ -149,7 +178,7 @@ def rush():
 
 def survival():
     f = 0.16 + 0.55 * np.exp(-np.hypot((X - 80) * .8, (Y - 34) * 1.2) / 34) + .06 * noise(81, 10)
-    for top, bottom, w in ((4, 22, 16), (27, 50, 22)):   # the arena's arcades
+    for top, bottom, w in ((-70, -56, 16), (-46, -30, 16), (-21, -3, 16), (4, 22, 16), (27, 50, 22)):   # the arena's arcades
         band = (Y >= top - 3) & (Y < bottom + 2)
         cx = ((X - 80 + w / 2) % w) - w / 2
         hole = (np.abs(cx) < w * .3) & (Y >= top + w * .3) & (Y < bottom) | (np.hypot(cx, Y - top - w * .3) < w * .3) & (Y >= top)
@@ -169,9 +198,11 @@ def survival():
     return s, l, fade_figures(figs, 76, 100, "0e0a08")
 
 
-sheet = Image.new("RGBA", (N * 3, N * 2))
-for i, scene in enumerate((treasure, abyss, trial, bounty, rush, survival)):
+CELLS = [(treasure, 124, 141, 0, 0), (bounty, 124, 141, 124, 0), (rush, 124, 141, 0, 141), (survival, 124, 141, 124, 141), (trial, 254, 121, 0, 282), (abyss, 254, 121, 0, 403)]   # scene, size, place
+sheet = Image.new("RGBA", (254, 524))
+for scene, wide, tall, x, y in CELLS:
     cell = Image.new("RGBA", (N, N))
     for layer in scene(): cell.alpha_composite(Image.fromarray(np.clip(layer, 0, 255).astype(np.uint8), "RGBA"))
-    sheet.paste(cell, (i % 3 * N, i // 3 * N))
+    left, top = OX + 80 - wide // 2, 12 if tall < 141 else 0   # a low cell loses sky
+    sheet.paste(cell.crop((left, top, left + wide, top + tall)), (x, y))
 sheet.convert("RGB").quantize(256, dither=Image.Dither.NONE).convert("RGB").save(OUT, optimize=True)

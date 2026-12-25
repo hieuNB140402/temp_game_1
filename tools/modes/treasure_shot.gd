@@ -110,7 +110,7 @@ func _tt_sheet(dir: String) -> void:
 	for i: int in range(30): await process_frame
 	home.call("switch_tab", "MODES")
 	var f: int = await _frames(dir, 12, 0)
-	(home.get("modes_view") as ModesTab).treasure_card.button.pressed.emit()
+	((home.get("modes_view") as ModesTab).tiles["TREASURE"] as Button).pressed.emit()
 	f = await _frames(dir, 24, f)
 	_snap(dir + "/sheet.png")
 	var sheet: TreasureSheet = home.find_children("*", "TreasureSheet", true, false)[0] as TreasureSheet

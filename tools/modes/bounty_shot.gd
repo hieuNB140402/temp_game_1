@@ -104,7 +104,7 @@ func _bs_board(dir: String) -> void:
 	for i: int in range(30): await process_frame
 	home.call("switch_tab", "MODES")
 	var f: int = await _frames(dir, 12, 0)
-	(home.get("modes_view") as ModesTab).bounty_card.button.pressed.emit()
+	((home.get("modes_view") as ModesTab).tiles["BOUNTY"] as Button).pressed.emit()
 	f = await _frames(dir, 30, f)
 	_snap(dir + "/board.png")
 	var sheet: BountySheet = home.find_children("*", "BountySheet", true, false)[0] as BountySheet

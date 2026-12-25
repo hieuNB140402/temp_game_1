@@ -96,7 +96,7 @@ func _ts_sheet(dir: String) -> void:
 	for i: int in range(30): await process_frame
 	home.call("switch_tab", "MODES")
 	var f: int = await _frames(dir, 15, 0)
-	(home.get("modes_view") as ModesTab).trial_card.button.pressed.emit()
+	((home.get("modes_view") as ModesTab).tiles["TRIAL"] as Button).pressed.emit()
 	f = await _frames(dir, 30, f)
 	_snap(dir + "/sheet.png")
 	var sheet: TrialSheet = home.find_children("*", "TrialSheet", true, false)[0] as TrialSheet
