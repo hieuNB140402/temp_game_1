@@ -46,9 +46,9 @@ Astral Judgement (6 AP), beats .333 the tap, .583, .75 and 1.0 the three stones 
   luna_quake  (1.0, at his feet) the great one lands
   luna_shard (carried) / luna_drop   one more for each Moonwick
 Eclipse Crucible (7 AP), beats .417 the circle bites, .5, .667 and .833 the three surges, 1.083 the eclipse bursts, 1.75 the ward is home:
-  luna_kiln_back / luna_kiln   (.333, at his feet, behind / before him) a wall of fire stands up round him, violet, then crimson, then black; behind him a gold moon rises and
-              the dark slides over it; then the fire is drawn up into the eclipse
-  luna_eclipse (1.083) it bursts;  luna_alms (1.367, at her breast, stands still) its light comes home and closes round her
+  luna_kiln_back / luna_kiln   (.333, at his feet, behind / before him) a wall of fire stands up round him, violet, then crimson, then black; behind him a silver moon rises and
+              the shadow eats it a bite a surge, what it has eaten glows like copper (a blood moon, the owner, 2026-12-25: hers is the lunar eclipse), and it goes out black; then the fire is drawn up into the moon
+  luna_eclipse (1.083) the black moon breaks to pieces, silver light and violet fire;  luna_alms (1.367, at her breast, stands still) its light comes home and closes round her
 Sovereign Crescent (9 AP), beats .333 the tap, .583, .667, .833 and .917 the rain, 1.0 the push, 1.167 the moon goes through him:
   luna_orrery / luna_throne   (.333, behind her) a great seal, and the crescent she floats before; the crescent is gone at the push (life .667)
   luna_rain   (.417, on the enemy) small moons fall on a slant from hers, four of them cut him
@@ -57,9 +57,9 @@ Sovereign Crescent (9 AP), beats .333 the tap, .583, .667, .833 and .917 the rai
   luna_sunder (1.15) one curved cut, and the seal behind him falls apart along it
 The ultimate, Sanctum of the Waning Moon, beats .58 .73 .86 .99 1.12 the five slices, 1.25 the pillar, 1.62 the burst (no last cut: the owner took it out):
   luna_altar  (.3, under her)
-  luna_wane   (.2, behind the enemy) a silver moon as large as the sky allows; every blow takes a slice of it, what is left is an eclipse, and at the last it falls in on itself
+  luna_wane   (.2, behind the enemy) a silver moon as large as the sky allows; every blow takes a slice of it, what is left is a moon gone out, and at the last it falls in on itself
   luna_slices (.4, on the enemy, the moon's own centre) the slices themselves, breaking off the rim and cutting him
-  luna_pillar (1.25, at his feet) the light the moon has lost comes down;  luna_dawn (1.62) the eclipse bursts
+  luna_pillar (1.25, at his feet) the light the moon has lost comes down;  luna_dawn (1.62) the dead moon bursts, silver and violet (no crown of fire, no bead of light, no gold: those are the sun's)
   luna_seed   (carried, loops) a Moonwick on its way to the moon;  luna_boon (at her breast) the light comes home
 Usage: python -I moonlit.py <out folder> [names]
 Then: python -I few.py <out folder> <names>, and art_src/enemy_veyrath/fx/pack.py on a folder that holds only these sheets (138 MB open in memory become 33); mirror_hold and
@@ -1850,6 +1850,56 @@ SURGE = (8, 16, 24)                                                             
 KILN = (208, 172, (104, 146))
 
 
+BLOOD = [(46, 8, 26), (92, 16, 32), (142, 32, 38), (188, 58, 48), (224, 98, 68), (246, 150, 104)]                # copper from the forge: the moon in the shadow
+
+
+def bitten(i):
+    """How much of the moon the dark has taken: a bite with every surge, the whole of it with the last."""
+    return 0.36 * ease((i - SURGE[0] + 1) / 6) + 0.34 * ease((i - SURGE[1] + 1) / 6) + 0.30 * ease((i - SURGE[2] + 2) / 5)
+
+
+def moon_face(px, py, R):
+    """The light of the moon's face, 0 .. 1, with its seas."""
+    r = np.hypot(px, py) / R
+    q = 0.6 * noise(px / 11 + 5, py / 11 + 9) + 0.4 * noise(px / 4.6 + 21, py / 4.6 + 3)
+    lum = 0.86 - 0.4 * r ** 2.4 + 0.95 * (q - 0.52)
+    for a, b, w in ((-0.3, -0.36, 0.24), (0.52, 0.0, 0.17), (0.02, 0.36, 0.13), (0.2, -0.7, 0.1), (-0.62, 0.2, 0.12), (0.3, -0.24, 0.09)):
+        k = np.hypot(px / R - a, py / R - b) / w
+        lum = lum - 0.3 * (k < 1) + 0.18 * ((k >= 1) & (k < 1.2) & (py / R > b))
+    return lum
+
+
+def moon_of_blood(im, cx, cy, R, bite, dark, t, glow=0.0):
+    """A silver moon the shadow eats from the right (bite 0 .. 1): what it has eaten glows like copper out of the forge. dark 0 .. 1: that glow goes out from the rim
+    inwards, and a black moon is left with a thin rim of silver and violet and a few veins still red."""
+    ys, xs = np.mgrid[0:im.shape[0], 0:im.shape[1]]
+    px, py = xs + 0.5 - cx, ys + 0.5 - cy
+    d = np.hypot(px, py)
+    for q, al in ((11, 26), (7, 40), (3.5, 66)):                                      # its breath: silver, then red, then nearly nothing
+        over(im, d < R + q, (*(BLOOD[3] if glow > 0.5 else SILVER[2]), al * (1 - 0.75 * dark)))
+    on = d < R
+    lum = moon_face(px, py, R)
+    for j, col in enumerate(LUNAR):
+        over(im, on & (lum > j / 6 - (9 if j == 0 else 0)), (*col, 255))
+    S = 1.75 * R                                                                      # the shadow is rounder and larger than the moon
+    s_ = S - np.hypot(px - (1 - bite) * 2.9 * R - 0.35 * R, py + 0.25 * R * (1 - bite))
+    if bite > 0.01:
+        for j, col in enumerate(BLOOD):
+            over(im, on & (s_ > 0) & (lum * (0.86 + 0.2 * glow) - 0.10 * np.clip(s_ / R, 0, 1) * (1 - glow) > j / 6 + 0.06 - (9 if j == 0 else 0)), (*col, 255))
+        if bite < 0.995:
+            over(im, on & (np.abs(s_ + 1.6) < 1.7), (*SILVER[1], 255))                # the soft edge of the shadow, and the ember on it
+            over(im, on & (np.abs(s_ - 0.9) < 0.9), (*BLOOD[5], 255))
+    if dark > 0:
+        n_ = 0.6 * noise(px / 8 + 11, py / 8 + 4) + 0.4 * noise(px / 3.6 + 2, py / 3.6 + 17)
+        out = on & (d / R + 0.5 * (n_ - 0.5) > 1.25 * (1 - dark))
+        over(im, out, (13, 5, 24, 255))
+        over(im, out & (n_ > 0.62), (28, 12, 46, 255))
+        vein = np.abs(0.7 * noise(px / 9 + 3, py / 9 + 25 + t) + 0.3 * noise(px / 4 + 7, py / 4 + 1) - 0.5) < 0.022     # it boils
+        over(im, out & vein & (d < R - 4), (*BLOOD[3 + int(8 * t) % 2], 255))
+        over(im, on & (d > R - 1.5) & out, (*SILVER[4], 255))
+        over(im, on & (d > R - 3) & (d <= R - 1.5) & out, (*FIRE_V[2], 255))
+
+
 def kiln(front, n=36):
     W, H, c = KILN
     m = (c[0], c[1] - 64)
@@ -1859,7 +1909,6 @@ def kiln(front, n=36):
         t = i / 60
         im = ground(W, H)
         g = ease((i + 1) / 8)
-        full = ease((i - 8) / 19)                                                     # how far the dark has come over the moon
         draw = clamp((i - 27) / 7)
         if not front:
             circle(im, *c, 50 * g, 50 * g * 0.28, 3 * i, LUNA, 1)
@@ -1868,26 +1917,12 @@ def kiln(front, n=36):
             y = m[1] + 34 * (1 - up)
             R = 39 * (0.6 + 0.4 * up)
             lay_ = ground(W, H)
+            moon_of_blood(lay_, m[0], y, R, bitten(i), ease((i - 27) / 6), t, ease((i - SURGE[2]) / 3))
             d = np.hypot(xs + 0.5 - m[0], ys + 0.5 - y)
-            for q, al in ((9, 34), (5, 60)):
-                over(lay_, d < R + q, (*FIRE_G[3], al * (1 - 0.6 * full)))
-            if full > 0.55:                                                           # the crown of the sun shows only when it is hidden
-                z = ease((full - 0.55) / 0.45)
-                crown(lay_, m[0], y, R - 1, 5 + 17 * z + 7 * draw, t * 7, FIRE_R, 1)
-                crown(lay_, m[0], y, R - 1.5, 3 + 8 * z, t * 9, FIRE_G, 1)
-            ball(lay_, m[0], y, R, 1.0, 0.2)
-            gold = lay_.copy()
-            on = d < R
-            for j in range(3):                                                        # a gold moon, not a grey one
-                lay_[..., j] = np.where(on, np.clip(gold[..., j] * (1.04, 0.92, 0.62)[j] + (6, 0, 0)[j], 0, 255), lay_[..., j]).astype(np.uint8)
-            sx = m[0] + (1 - full) * 2.1 * R
-            s_ = np.hypot(xs + 0.5 - sx, ys + 0.5 - y)
-            over(lay_, on & (s_ < R + 1.5), (*FIRE_R[2], 255))
-            over(lay_, on & (s_ < R + 0.2), (14, 5, 26, 255))
-            over(lay_, on & (s_ < R + 0.2) & (noise(xs / 9 + 4, ys / 9 + 2) > 0.62), (26, 10, 44, 255))
-            if full > 0.97:
-                over(lay_, (d < R) & (d > R - 1.4), (*WHITE, 255))
-                star(lay_, m[0] + R * 0.72, y - R * 0.7, 10 + 8 * draw, (255, 236, 190), 1, diag=0.5, core=2)       # the last bead of light
+            for s0 in SURGE:                                                          # each bite rings through it
+                q = i - s0
+                if 0 <= q < 8:
+                    over(lay_, np.abs(d - R - 1 - 11 * ease(q / 7)) < 1.5 * (1 - q / 8) + 0.4, (*SILVER[4], 220 * (1 - q / 8)))
             lay_[int(c[1]) - 8:] = 0
             k = lay_[..., 3] > 0
             f_ = lay_[..., 3:4] / 255.0
@@ -1926,36 +1961,74 @@ def luna_kiln_back():
 
 
 def luna_eclipse(n=54):
-    W, H, c = 252, 216, (126, 116)                                                    # the pivot is the eclipse; the stones are 64 px under it
+    W, H, c = 280, 236, (140, 126)                                                    # the pivot is the moon; the stones are 64 px under it
     ys, xs = np.mgrid[0:H, 0:W]
-    d = np.hypot(xs + 0.5 - c[0], ys + 0.5 - c[1])
+    px, py = xs + 0.5 - c[0], ys + 0.5 - c[1]
+    d = np.hypot(px, py)
+    R0 = 39
+    face = ground(W, H)
+    moon_of_blood(face, *c, R0, 1.0, 1.0, 0.6, 1.0)
+    face[d >= R0] = 0
+    rg = np.random.default_rng(307)
+    seeds = [(0.0, 0.0)] + [(R0 * r * math.cos(a0 + TAU * q / m), R0 * r * math.sin(a0 + TAU * q / m)) for m, r, a0 in ((5, 0.48, 0.4), (9, 0.86, 0.1)) for q in range(m)]
+    seeds = [(x + rg.uniform(-3, 3), y + rg.uniform(-3, 3)) for x, y in seeds]
+    near = np.argsort(np.stack([np.hypot(px - x + 2.2 * (noise(xs / 4, ys / 4) - 0.5), py - y) for x, y in seeds]), axis=0)[0]
+    bits = []
+    for q, (x, y) in enumerate(seeds):                                                # the black shell, broken along its veins
+        m = (near == q) & (d < R0)
+        if m.sum() < 6:
+            continue
+        yy, xx = np.nonzero(m)
+        a = math.atan2(y, x) if q else -math.pi / 2
+        bits.append((xx + 0.5 - c[0] - x, yy + 0.5 - c[1] - y, face[yy, xx], x, y, a, rg.uniform(0.75, 1.1) * (0.5 + 0.62 * math.hypot(x, y) / R0), rg.uniform(-2.4, 2.4), m))
     fr = []
     for i in range(n):
         t = i / 60
         im = ground(W, H)
-        if i < 26:                                                                    # the crown thrown outward
-            z = i / 26
+        if i < 24:                                                                    # the light that was shut in it: violet fire, silver inside
+            z = i / 24
             v = 1 - (1 - z) ** 2.4
-            R = 34 + 58 * v
-            crown(im, *c, R, 30 * (1 - z) + 2, t * 10, FIRE_R if i > 2 else [FIRE_R[3], FIRE_R[4], WHITE, WHITE, WHITE, WHITE], 1)
-            crown(im, *c, R - 3, 13 * (1 - z) + 1, t * 12, FIRE_G, 1)
-            hole = R - 1 - 11 * (1 - z)
-            im[d < hole] = 0
-        if i < 9:                                                                     # the black sun falls in on itself, white
-            r = 38 * (1 - ease(i / 8)) + 2
-            over(im, d < r + 1.5, (*FIRE_G[4], 255))
-            over(im, d < r, (*WHITE, 255))
+            R = 28 + 62 * v
+            tmp = ground(W, H)
+            crown(tmp, *c, R, 24 * (1 - z) + 2, t * 10, FIRE_V if i > 2 else [FIRE_V[3], FIRE_V[4], WHITE, WHITE, WHITE, WHITE], 1)
+            crown(tmp, *c, R - 3, 10 * (1 - z) + 1, t * 12, SILVER, 1)
+            tmp[d < R - 1 - 9 * (1 - z)] = 0
+            k = tmp[..., 3] > 0
+            im[k] = tmp[k]
+        if i < 11:                                                                    # the silver heart
+            r = 33 * (1 - ease(i / 10)) + 1
+            over(im, d < r + 3, (*FIRE_V[4], 255)); over(im, d < r + 1.5, (*SILVER[4], 255)); over(im, d < r, (*WHITE, 255))
         u = i / 24
         if u < 1:
             v = 1 - (1 - u) ** 2.4
-            band(im, c[0], c[1] + 64, 26 + 88 * v, (26 + 88 * v) * 0.28, 6.5 * (1 - u) + 0.6, (*FIRE_G[4], 255 * (1 - u)), 1.6)
-        if i < 16:
-            star(im, *c, 104 * (1 - i / 16), (255, 226, 150), 1, diag=0.42, core=8 if i < 3 else 2)
-        shards(im, c, i / 30, -0.4, 11, 92, 84, 1.5, 14, 4.8)
+            band(im, c[0], c[1] + 64, 26 + 88 * v, (26 + 88 * v) * 0.28, 6.5 * (1 - u) + 0.6, (*SILVER[4], 255 * (1 - u)), 1.6)
+        if i < 14:
+            star(im, *c, 96 * (1 - i / 14), (226, 214, 255), 1, diag=0.42, core=8 if i < 3 else 2)
+        z = i / 34
+        for bx, by, col, x, y, a, sp, spin, m in bits:                                # the pieces of the moon, red on their edges, thrown out and falling
+            if z >= 1:
+                break
+            go = (60 if math.cos(a) > -0.2 else 44) * sp * (1 - (1 - z) ** 2.4)       # none of them reaches her
+            s_ = 1 - 0.85 * z ** 1.8
+            w = spin * z
+            X, Y = c[0] + x + go * math.cos(a), c[1] + y + go * math.sin(a) + 30 * z * z
+            x0, x1, y0, y1 = int(X - 24), int(X + 25), int(Y - 24), int(Y + 25)
+            gx, gy = np.meshgrid(np.arange(max(x0, 0), min(x1, W)), np.arange(max(y0, 0), min(y1, H)))
+            if not gx.size:
+                continue
+            qx, qy = (gx + 0.5 - X) / s_, (gy + 0.5 - Y) / s_
+            fx = np.floor(qx * math.cos(w) + qy * math.sin(w) + x + c[0]).astype(int)
+            fy = np.floor(-qx * math.sin(w) + qy * math.cos(w) + y + c[1]).astype(int)
+            ok = (fx >= 0) & (fx < W) & (fy >= 0) & (fy < H)
+            ok[ok] = m[fy[ok], fx[ok]]
+            full = np.zeros((H, W), bool)
+            full[gy[ok], gx[ok]] = True
+            rim = np.zeros_like(full)
+            rim[1:-1, 1:-1] = ~full[1:-1, 1:-1] & (full[:-2, 1:-1] | full[2:, 1:-1] | full[1:-1, :-2] | full[1:-1, 2:])
+            im[gy[ok], gx[ok]] = face[fy[ok], fx[ok]]
+            im[rim] = (*(BLOOD[5] if i < 5 else BLOOD[4] if i < 12 else BLOOD[2] if i < 22 else BLOOD[1]), 255)
+        shards(im, c, i / 30, -0.4, 7, 92, 84, 1.5, 12, 3.8)
         motes(im, c, t, 46, 85, 16, 96, 0.8, 16)
-        if i > 6:                                                                     # and the moon stands there whole again, a moment, thin as breath
-            z = (i - 6) / (n - 6)
-            band(im, *c, 38, 38, 1.4, (*FIRE_G[4], 200 * (1 - z)))
         fr.append(im)
     return fr, c
 
@@ -2305,9 +2378,9 @@ def luna_wane(n=117):
             for q, al in ((15, 26), (10, 40), (5, 66)):
                 over(tmp, dd < R + q + 1.2 * math.sin(9 * t), (*FIRE_V[3], al * (1 - dark)))
             if dark > 0:
-                L = 9 + 9 * dark + 8 * ease((i - 54) / 10) + 8 * fall
-                crown(tmp, c[0], y, R - 1, L * dark, t * 6, FIRE_V, 1)
-                crown(tmp, c[0], y, R - 1.5, 0.45 * L * dark, t * 8, SILVER, 1)
+                for q, al in ((12, 46), (7, 80), (3, 130)):                           # a moon gone out keeps only a breath of violet, no crown of fire: that is the sun's
+                    over(tmp, dd < R + q * dark, (*FIRE_V[1 + (q < 5)], al * dark))
+                crown(tmp, c[0], y, R - 1, (3 + 3 * fall) * dark, t * 5, SILVER, 1)
             ball(tmp, c[0], y, R, 1 - lost, 0.35)
             on = dd < R
             lum = tmp[..., :3].max(axis=2) > 110
@@ -2321,7 +2394,7 @@ def luna_wane(n=117):
                     tmp[sy, sx] = (*SILVER[3 + q % 3], 255)
             if dark > 0:
                 over(tmp, on & (dd > R - 1.4), (*WHITE, 255 * dark))
-                star(tmp, c[0] + R * 0.72, y - R * 0.7, (12 + 10 * ease((i - 50) / 8)) * dark, (255, 236, 190), 1, diag=0.5, core=3)
+                over(tmp, ~on & (dd < R + 1.4), (*SILVER[3], 255 * dark))
             for h in WANE:                                                            # each blow rings through it
                 q = i - h
                 if 0 <= q < 12:
@@ -2431,20 +2504,20 @@ def luna_pillar(n=46, cut=18):
 def luna_dawn(n=66):
     W, H, c = 288, 262, (144, 148)
     foot = 40
-    GV = [FIRE_V[1], FIRE_V[2], FIRE_G[3], FIRE_G[4], FIRE_G[5], WHITE]               # gold fire with a violet edge
+    GV = [FIRE_V[1], FIRE_V[2], SILVER[2], SILVER[3], SILVER[4], WHITE]               # moonlight with a violet edge: no gold, it is not the sun
     ys, xs = np.mgrid[0:H, 0:W]
     d = np.hypot(xs + 0.5 - c[0], ys + 0.5 - c[1])
     fr = []
     for i in range(n):
         t = i / 60
         im = ground(W, H)
-        cracks(im, c[0], c[1] + foot, 11, 10, 104 * ease((i + 2) / 8), 251, clamp((n - i) / 30), FIRE_G)
-        for j, (R, pal) in enumerate(((112, FIRE_G), (86, FIRE_V))):
+        cracks(im, c[0], c[1] + foot, 11, 10, 104 * ease((i + 2) / 8), 251, clamp((n - i) / 30), FIRE_V)
+        for j, (R, pal) in enumerate(((112, SILVER), (86, FIRE_V))):
             u = (i - 5 * j) / 30
             if 0 <= u < 1:
                 v = 1 - (1 - u) ** 2.4
                 band(im, c[0], c[1] + foot, 20 + R * v, 5 + 0.27 * R * v, 7.5 * (1 - u) + 0.6, (*pal[4], 255 * (1 - u)), 1.7)
-        column(im, (c[0], c[1] + foot), i - 2, 30, 176, 40, GV, t)                    # and a pillar of dawn goes up where the moon was
+        column(im, (c[0], c[1] + foot), i - 2, 30, 176, 40, GV, t)                    # and a pillar of moonlight goes up where the moon was
         spikes_up(im, c[0], c[1] + foot, i, ((22, 34), (40, 56), (60, 38), (78, 22)), 32)
         for q0, m, grow, L, pal in ((7, 24, 62, 26, FIRE_V), (0, 26, 66, 34, GV)):    # two crowns, one after the other
             q = i - q0
@@ -2458,11 +2531,11 @@ def luna_dawn(n=66):
                 im[k] = tmp[k]
         if i < 9:                                                                     # white, all of it
             r = 62 * (1 - ease(i / 9) ** 1.5)
-            over(im, d < r + 4, (*FIRE_V[4], 255)); over(im, d < r + 2, (*FIRE_G[4], 255)); over(im, d < r, (*WHITE, 255))
-        rubble(im, (c[0], c[1] + foot - 4), t - 0.03, 16, 255, 340, c[1] + foot, 1.15, FIRE_G)
+            over(im, d < r + 4, (*FIRE_V[4], 255)); over(im, d < r + 2, (*SILVER[3], 255)); over(im, d < r, (*WHITE, 255))
+        rubble(im, (c[0], c[1] + foot - 4), t - 0.03, 16, 255, 340, c[1] + foot, 1.15, FIRE_V)
         shards(im, c, i / 36, -math.pi / 2, 16, 112, 252, 3.1, 17, 5.2)
         if i < 21:
-            star(im, *c, 136 * (1 - i / 21), (255, 226, 150), 1, diag=0.55, core=15 if i < 3 else 2)
+            star(im, *c, 136 * (1 - i / 21), (226, 214, 255), 1, diag=0.55, core=15 if i < 3 else 2)
         motes(im, c, t, 70, 254, 14, 108, 1.0, 30)
         fr.append(im)
     return fr, c

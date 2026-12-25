@@ -7,7 +7,7 @@ Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
   encryption, safe area). It also says which spec in `docs/ai_specs/` to read for each feature.
 - `.claude/rules/scene-files.md`: before hand-editing `.tscn`, `.tres`, `.uid`, `project.godot` or `export_presets.cfg`.
-- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.133).
+- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.136).
 - `docs/TODO.md`: what is still open, in Vietnamese.
 
 ## Working with the owner
@@ -367,6 +367,7 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
 **Althea's effects (PLAN Task 20.43, 2026-12-24):** all fifteen redrawn as moon magic in `art_src/hero_althea/fx/moonlit.py` (sheets `luna_*`, one block of the header per move, with its beats); draw, then `few.py` (256 colours), then `art_src/enemy_veyrath/fx/pack.py` on a folder with only those sheets.
   The older `sovereign.py`, `waning.py`, `wick.py` and `smooth.py` are now only its helpers. His taste: strong and large but not busy (few shards and rings), wakes that flow and thin out, real chains with weight, gold fire that dies violet (brown looks like mud), nothing over her face or body.
   Force comes from speed gathered before the blow, a beat of darkness (`dim`) just before the last one, fire along the cut, cracked floor and thrown stones. A hit-stop halts a sheet but not the layers' timers: count it off in a sheet that runs through one. `CURSED=1` in `althea_sound.gd` films the layers that need her curse and mark.
+  Her eclipse is the moon's (Task 20.136): silver moon, blood moon, a dead moon with a thin silver rim; never a black disc in a crown of fire, a bead of light or a gold burst (those are the sun's).
 
 **The enemies' sounds (PLAN Task 20.47, 2026-12-24):** all eight redone from CC0 recordings (`art_src/enemy_sounds/`, `tools/audio/beast_kit.py`, spec 04 "The enemies' sounds"), a voice of its own for each. His taste for a cut: a hard edge clearly in front, real weight behind it, something ghostly in the wind;
   for a voice: deep, thick, torn, dark, never a plain animal. A cue starts before its contact (its lead is in the manifest's `moment`): after changing a clip, retime it and look at the frame it lands on.

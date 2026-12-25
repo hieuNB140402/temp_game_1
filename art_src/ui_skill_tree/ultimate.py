@@ -10,7 +10,7 @@ from scipy.ndimage import gaussian_filter, map_coordinates
 W, H = 640, 260
 PICS = {   # frame, middle x, middle y, height of the crop, in raw px of the 1080 x 900 band
     "sk_aldric_execute": (48, 620, 405, 430), "sk_hellfire_execute": (73, 600, 440, 340),
-    "sk_althea_execute": (38, 440, 390, 500), "sk_valeria_execute": (48, 610, 455, 420)}
+    "sk_althea_execute": (16, 440, 390, 500), "sk_valeria_execute": (48, 610, 455, 420)}
 CW, CH, FRAMES, COLS, FADE = 128, 24, 24, 4, 8
 K = 2
 FIRE = ["5c1210", "a82a14", "e85c1c", "fbab3a", "ffe79a"]
