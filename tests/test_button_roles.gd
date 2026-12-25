@@ -134,8 +134,7 @@ func t_popups() -> void:
 	pop = await _popup(home, "afk", "res://scenes/home/AFKChestPopup.tscn")
 	a.screen("AFK chest", pop)
 	a.expect("AFK chest", pop, "CLAIM", "primary")
-	a.expect("AFK chest", pop, "watch ad", "reward")
-	a.expect("AFK chest", pop, "CLOSE", "secondary")
+	a.chk("AFK chest: the ad is reward, X is danger", Audit.role_of(pop.find_child("FastForwardBtn", true, false) as Button) == "reward" and Audit.role_of(a.find_x(pop)) == "danger")
 	(a.sm.data["afkRewards"] as Dictionary)["lastClaimTimestamp"] = int(a.sm.call("get_now_unix"))
 	pop.call("refresh")
 	await a.wait(8)
@@ -146,7 +145,7 @@ func t_popups() -> void:
 	var boost: Control = (home.get("_popups") as Dictionary).get("boost") as Control
 	a.screen("Ad boost (the plus dialog)", boost)
 	a.expect("Ad boost", boost, "WATCH AD", "reward")
-	a.expect("Ad boost", boost, "CLOSE", "secondary")
+	a.chk("Ad boost: X is danger", Audit.role_of(a.find_x(boost)) == "danger")
 	var claims: Dictionary = {}
 	for o: Dictionary in Economy.daily_ad_offers(): claims[str(o["id"])] = int(o["limitPerDay"])
 	var ms: Dictionary = a.sm.data["adMilestones"]

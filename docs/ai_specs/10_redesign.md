@@ -115,8 +115,8 @@ Faces: normal keeps the approved looks (primary = PLAY, reward = the gold frame,
 | Settings | none | the corner X danger; the FPS tiles, the language row and its list are cards, the picked one lit (Task 20.100) |
 | Daily login | CLAIM (primary, owner 2026-12-21) | x2 AD reward, the total-days CLAIM reward; in the day 28 choice TAKE is primary, BACK secondary |
 | Quests | per row: CLAIM is reward (CLAIMED / LOCKED = the same button, locked) | CLOSE secondary |
-| AFK chest | CLAIM (primary, owner 2026-12-21) | bonus AD reward; CLOSE secondary |
-| "+" ad dialog | none (WATCH AD reward) | CLOSE secondary |
+| AFK chest | CLAIM (primary, owner 2026-12-21) | bonus AD reward; X danger |
+| "+" ad dialog | none (WATCH AD reward) | X danger |
 | Shop | per chest: key OPEN (S chest: special); BUY, key buys | paying with the currency (the chest's fallback) secondary; FREE ad, WATCH AD, weekly tiers reward |
 | Hero tab | CHANGE HERO, MERGE | UPGRADE reward; STATS, SKILLS, relic slots secondary; the filter chip on show selected |
 | Choose a hero | - | FREE TRIAL (AD) reward; UNLOCK and CLOSE secondary; the active hero's row selected |

@@ -293,6 +293,9 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
 **The MODES screen (PLAN Tasks 20.53 and 20.94, 2026-12-25):** posters in three groups, TODAY, THIS WEEK and NO LIMIT (`ModesTab`, `ModeTile`): the whole poster is the button, an emblem and a number in its corner, a red gem (`call_out`) when something waits; the rules are behind the three dots (`MoreButton`, `ModeInfoDialog`; spec 09).
   Posters grow with the width and the page scrolls; never fit them to the height. A new mode needs a poster: `art_src/ui_modes/posters.py`, painted from the game's own figures, and its cell in `ModePoster.CELLS`.
 
+**The small boards over Home (PLAN Task 20.107, 2026-12-25):** the AFK chest and the "+" of the wallet are a `PlinthBoard`: one picture on the candle plinth (`PlinthPicture`), the ads left as gems (`AdPips`), X in the corner.
+  Two buttons side by side have the same height. The rules and Perfect sheets of a fight keep their plain list, the owner's choice; every dialog closes with the red X in its corner. Captures: `tools/rig/small_boards_shot.gd`, `run_sheet_shot.gd`.
+
 **The pages before a mode starts (PLAN Task 20.102, 2026-12-25):** each is a scene of its own on `ScenePage` (`BountySheet` papers on a wall, `TrialSheet` a tower, `BossRushSheet` war banners, `TreasureSheet` three gates, `CursedPicker` stone tablets): laid out by hand in `_lay(size)`, no scroll, long rules only in `SceneNote` after a tap.
   Scenery: `art_src/ui_modes/scenes.py` (usage in the header), its cells in `ScenePage.CELLS`. Captures: `tools/rig/prep_shot.gd`.
 

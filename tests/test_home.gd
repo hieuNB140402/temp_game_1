@@ -31,7 +31,7 @@ func _initialize() -> void:
 	home = load("res://scenes/home/MainHome.tscn").instantiate() as MainHome
 	root.add_child(home)
 	await _wait(20)
-	test_top_bar(); await test_boost(); await test_shop_ads(); await test_stage(); await test_afk(); await test_today_and_goal()
+	test_top_bar(); await test_boost(); await test_afk_board(); await test_shop_ads(); await test_stage(); await test_afk(); await test_today_and_goal()
 	home.queue_free()
 	await _wait(3)
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://test_home_tmp.dat"))
@@ -61,23 +61,29 @@ func test_boost() -> void:
 	if pop == null: return
 	var watch: Button = pop.get_node("Card/VBox/WatchBtn")
 	var gain: Label = pop.get("_gain")
-	var left: Label = pop.get("_left")
+	var left: AdPips = pop.pips
 	var g_amt: int = int(Economy.daily_ad_offer("ad_daily_gold")["amount"])   # data/economy.json dailyAdOffers
 	var g_lim: int = int(Economy.daily_ad_offer("ad_daily_gold")["limitPerDay"])
-	chk("it offers FREE ADS' daily gold (%d, %d left)" % [g_amt, g_lim], gain.text == "+" + UiKit.fmt_int(g_amt) and left.text.contains("%d left" % g_lim) and not watch.disabled)
+	chk("it offers FREE ADS' daily gold (%d, %d left)" % [g_amt, g_lim], gain.text == "+" + UiKit.fmt_int(g_amt) and left.left == g_lim and left.limit == g_lim and not watch.disabled)
 	watch.pressed.emit()
 	await create_timer(0.2).timeout
 	chk("watching the ad pays its gold", int(sm.call("get_currency", "gold")) == 50431 + g_amt and home.top_bar.gold_chip.value_label.text == UiKit.fmt_int(50431 + g_amt))
-	chk("... and spends one of the day's two (shared with FREE ADS)", int(rs.call("get_daily_ad_offer_remaining", "ad_daily_gold")) == g_lim - 1 and left.text.contains("%d left" % (g_lim - 1)))
+	chk("... and spends one of the day's two (shared with FREE ADS)", int(rs.call("get_daily_ad_offer_remaining", "ad_daily_gold")) == g_lim - 1 and left.left == g_lim - 1)
 	for _i: int in range(g_lim - 1):
 		watch.pressed.emit()
 		await create_timer(0.2).timeout
-	chk("the other ads pay again, then none is left", int(sm.call("get_currency", "gold")) == 50431 + g_lim * g_amt and watch.disabled and left.text.contains("tomorrow"))
+	chk("the other ads pay again, then none is left", int(sm.call("get_currency", "gold")) == 50431 + g_lim * g_amt and watch.disabled and left.left == 0)
 	watch.pressed.emit()
 	await create_timer(0.2).timeout
 	chk("a used-up offer pays nothing more", int(sm.call("get_currency", "gold")) == 50431 + g_lim * g_amt)
-	(pop.get_node("Card/VBox/CloseBtn") as Button).pressed.emit()
-	chk("CLOSE hides it", not pop.visible)
+	chk("the phone's Back is the board's while it is open", not quit_on_go_back)
+	pop.propagate_notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	chk("Back closes it", not pop.visible)
+	await _wait(2)
+	chk("... and leaves the game again from Home", quit_on_go_back)
+	(bar.get_node("GoldPlusBtn") as Button).pressed.emit()
+	pop.close_btn.pressed.emit()
+	chk("X hides it", not pop.visible)
 	var gems0: int = int(sm.call("get_currency", "gems"))
 	(bar.get_node("GemsPlusBtn") as Button).pressed.emit()
 	await _wait(6)
@@ -91,6 +97,26 @@ func test_boost() -> void:
 	watch.pressed.emit()
 	await create_timer(0.2).timeout
 	chk("the gems ad pays its gems", int(sm.call("get_currency", "gems")) == gems0 + m_amt)
+	pop.visible = false
+
+
+## The AFK chest without words: hours and minutes, the two amounts in their frames, the Gold ad with its gems.
+func test_afk_board() -> void:
+	var held: Dictionary = sm.data["afkRewards"]
+	held["lastClaimTimestamp"] = int(sm.call("get_now_unix")) - 5 * 3600 - 120
+	home.home_view.afk_pressed.emit()
+	await _wait(6)
+	var pop: Control = (home.get("_popups") as Dictionary)["afk"] as Control
+	var due: Dictionary = rs.call("preview_afk_rewards")
+	var gold: CostChip = (pop.get("gains") as Dictionary)["gold"] as CostChip
+	chk("the AFK chest reads 5:02 of 12:00", (pop.get("time_lbl") as Label).text == "5:02 / 12:00")
+	chk("... and what lies in it", gold.value_label.text == "+" + UiKit.fmt_int(int(due["gold"])) and int(due["gold"]) > 0)
+	var g0: int = int(sm.call("get_currency", "gold"))
+	(pop.get("claim_btn") as Button).pressed.emit()
+	await _wait(2)
+	chk("CLAIM pays it and empties the chest", int(sm.call("get_currency", "gold")) == g0 + int(due["gold"]) and gold.value_label.text == "+0" and (pop.get("claim_btn") as Button).disabled)
+	var pips: AdPips = pop.get("pips") as AdPips
+	chk("its gems are the Gold ads left today", pips.left == int(rs.call("get_fast_forward_remaining")) and pips.limit > 0 and (pop.get("ff_btn") as Button).disabled == (pips.left == 0))
 	pop.visible = false
 
 

@@ -1,13 +1,14 @@
 class_name RunSheet
 extends ColorRect
 ## A stone sheet to read in the middle of a fight, which waits meanwhile (the tree is paused): the rules of the run (the scroll button on the top band, RunBook)
-## or what the Perfect counter gives (a tap on it). CLOSE, a tap outside or Android's back closes it.
+## or what the Perfect counter gives (a tap on it). X, a tap outside or Android's back closes it.
 
 const ThemeHelper = preload("res://scenes/battle/BattleThemeHelper.gd")
 const W: float = 940.0
 const BODY_FS: int = 28
 
 var _card: PanelContainer
+var _close: Button
 var _list: VBoxContainer
 var _scroll: ScrollContainer
 
@@ -78,10 +79,15 @@ func _build(title: String) -> void:
 	_list.add_theme_constant_override("separation", 20)
 	_scroll = StoneScroll.make(_list)
 	vb.add_child(_scroll)
-	var b: Button = ThemeHelper.make_modal_button("CLOSE", Color.WHITE, 96.0, 30, "secondary")
-	b.name = "CloseBtn"
-	b.pressed.connect(close)
-	vb.add_child(b)
+	_close = Button.new()   # in the corner of the frame, as on the other boards (_fit places it)
+	_close.name = "CloseBtn"
+	_close.text = "X"
+	_close.focus_mode = Control.FOCUS_NONE
+	_close.add_theme_font_size_override("font_size", 34)
+	ButtonKit.assign(_close, "danger")
+	_close.pressed.connect(close)
+	_close.modulate.a = 0.0
+	add_child(_close)
 
 
 func _head(txt: String) -> void:
@@ -124,7 +130,10 @@ func _fit() -> void:
 	if not is_inside_tree(): return
 	_card.reset_size()
 	_card.position = ((vp - _card.size) * 0.5).round()
+	_close.size = Vector2(UiTokens.TOUCH, UiTokens.TOUCH)
+	_close.position = _card.position + Vector2(_card.size.x - UiTokens.TOUCH - 14.0, 14.0)
 	UiMotion.pop_in(_card)
+	UiMotion.pop_in(_close)
 
 
 func _gui_input(event: InputEvent) -> void:

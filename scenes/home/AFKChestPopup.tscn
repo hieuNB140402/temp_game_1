@@ -1,18 +1,6 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=2 format=3]
 
 [ext_resource type="Script" path="res://scenes/home/AFKChestPopup.gd" id="1_afk"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_afk"]
-bg_color = Color(0.11, 0.1, 0.16, 0.96)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.55, 0.44, 0.62, 1)
-corner_radius_top_left = 14
-corner_radius_top_right = 14
-corner_radius_bottom_right = 14
-corner_radius_bottom_left = 14
 
 [node name="AFKChestPopup" type="Control"]
 layout_mode = 3
@@ -22,66 +10,3 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_afk")
-
-[node name="Dim" type="ColorRect" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.02, 0.02, 0.04, 0.78)
-
-[node name="Card" type="PanelContainer" parent="."]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -440.0
-offset_top = -410.0
-offset_right = 440.0
-offset_bottom = 410.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="VBox" type="VBoxContainer" parent="Card"]
-layout_mode = 2
-theme_override_constants/separation = 26
-
-[node name="Title" type="Label" parent="Card/VBox"]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.91, 0.54, 1)
-theme_override_font_sizes/font_size = 40
-text = "AFK RELIQUARY CHEST"
-horizontal_alignment = 1
-
-[node name="FillBar" type="ProgressBar" parent="Card/VBox"]
-custom_minimum_size = Vector2(0, 36)
-layout_mode = 2
-max_value = 43200.0
-
-[node name="InfoLbl" type="Label" parent="Card/VBox"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 28
-text = "Accumulated: 0.0 / 12.0 hrs"
-horizontal_alignment = 1
-
-[node name="ClaimBtn" type="Button" parent="Card/VBox"]
-custom_minimum_size = Vector2(0, 108)
-layout_mode = 2
-theme_override_font_sizes/font_size = 28
-text = "CLAIM AFK REWARDS"
-
-[node name="FastForwardBtn" type="Button" parent="Card/VBox"]
-custom_minimum_size = Vector2(0, 108)
-layout_mode = 2
-theme_override_font_sizes/font_size = 26
-text = "FAST FORWARD +2H (AD) [3/3]"
-
-[node name="CloseBtn" type="Button" parent="Card/VBox"]
-custom_minimum_size = Vector2(0, 96)
-layout_mode = 2
-theme_override_font_sizes/font_size = 26
-text = "CLOSE"
