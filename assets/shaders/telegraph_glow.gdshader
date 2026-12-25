@@ -9,20 +9,24 @@ uniform float flash_amount : hint_range(0.0, 1.0) = 0.0;
 uniform vec4 rim_tint : source_color = vec4(1.0, 0.91, 0.54, 1.0);
 uniform float rim_amount : hint_range(0.0, 1.0) = 0.0;
 
+// RigView "snap": over 0, the picture is shown on one grid of so many cells a side, so the turned parts of a rig keep the pixels of one drawing.
+instance uniform float cells = 0.0;
+
 void fragment() {
-	vec4 base = texture(TEXTURE, UV);
-	vec2 px = TEXTURE_PIXEL_SIZE * outline_width;
+	vec2 at = cells > 0.5 ? (floor(UV * cells) + 0.501) / cells : UV;
+	vec4 base = texture(TEXTURE, at);
+	vec2 px = cells > 0.5 ? vec2(step(0.01, outline_width) / cells) : TEXTURE_PIXEL_SIZE * outline_width;
 
 	float neighbor_alpha = 0.0;
 	if (outline_width > 0.01) {
-		neighbor_alpha = max(neighbor_alpha, texture(TEXTURE, UV + vec2(px.x, 0.0)).a);
-		neighbor_alpha = max(neighbor_alpha, texture(TEXTURE, UV + vec2(-px.x, 0.0)).a);
-		neighbor_alpha = max(neighbor_alpha, texture(TEXTURE, UV + vec2(0.0, px.y)).a);
-		neighbor_alpha = max(neighbor_alpha, texture(TEXTURE, UV + vec2(0.0, -px.y)).a);
-		neighbor_alpha = max(neighbor_alpha, texture(TEXTURE, UV + vec2(px.x, px.y)).a);
-		neighbor_alpha = max(neighbor_alpha, texture(TEXTURE, UV + vec2(-px.x, px.y)).a);
-		neighbor_alpha = max(neighbor_alpha, texture(TEXTURE, UV + vec2(px.x, -px.y)).a);
-		neighbor_alpha = max(neighbor_alpha, texture(TEXTURE, UV + vec2(-px.x, -px.y)).a);
+		neighbor_alpha = max(neighbor_alpha, texture(TEXTURE, at + vec2(px.x, 0.0)).a);
+		neighbor_alpha = max(neighbor_alpha, texture(TEXTURE, at + vec2(-px.x, 0.0)).a);
+		neighbor_alpha = max(neighbor_alpha, texture(TEXTURE, at + vec2(0.0, px.y)).a);
+		neighbor_alpha = max(neighbor_alpha, texture(TEXTURE, at + vec2(0.0, -px.y)).a);
+		neighbor_alpha = max(neighbor_alpha, texture(TEXTURE, at + vec2(px.x, px.y)).a);
+		neighbor_alpha = max(neighbor_alpha, texture(TEXTURE, at + vec2(-px.x, px.y)).a);
+		neighbor_alpha = max(neighbor_alpha, texture(TEXTURE, at + vec2(px.x, -px.y)).a);
+		neighbor_alpha = max(neighbor_alpha, texture(TEXTURE, at + vec2(-px.x, -px.y)).a);
 	}
 
 	float pulse = 0.85 + 0.35 * sin(TIME * pulse_speed);

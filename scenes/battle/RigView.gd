@@ -43,6 +43,8 @@ func setup(json_path: String) -> bool:
 	var off: Array = rig.meta.get("offset", [-256, -488]) as Array
 	view.offset = Vector2(float(off[0]), float(off[1])) / scale_up
 	view.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	if bool(rig.meta.get("snap", false)):   # the whole figure on one pixel grid (rig.json "grid"), however its parts are turned (telegraph_glow.gdshader)
+		view.set_instance_shader_parameter("cells", float(px) / float(rig.meta.get("grid", 6)))
 	add_child(view)
 	if rig.meta.has("shroud"): DreadShroud.attach(self)
 	return true
