@@ -107,6 +107,7 @@ func _goals(r: Rect2) -> void:
 	ScenePage.put(_lines, cord, Rect2(from, r.position.y + 40.0, r.size.x - step, 8.0))
 	var gone := ColorRect.new(); gone.color = Color("b3261e"); gone.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ScenePage.put(_lines, gone, Rect2(from, r.position.y + 40.0, step * float(maxi(0, reached - 1)), 8.0))
+	for i: int in ArchiveBook.waiting(section, id): _light(Rect2(from + step * float(i) - 44.0, r.position.y, 88.0, 88.0))
 	for i: int in range(list.size()):
 		var g: Dictionary = list[i] as Dictionary
 		var claimed: bool = ArchiveBook.is_claimed(id, i)
@@ -118,14 +119,21 @@ func _goals(r: Rect2) -> void:
 		_pay(g, claimed, Rect2(x - step * 0.5, r.position.y + 134.0, step, r.size.y - 146.0))
 
 
+## The light behind what can be taken now.
+func _light(r: Rect2) -> void: ScenePage.put(_lines, WarmLight.new(), r.grow(-6.0))
+
+
 func _stud(node_name: String, ready_now: bool, claimed: bool, r: Rect2) -> Panel:
 	var p := Panel.new()
 	p.name = node_name
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var box: ChamferBox = RankStyle.frame(Color("f2c44a") if ready_now else (Color("5fae5a") if claimed else RankStyle.NONE))
-	box.fill_top = Color("3a2c10") if ready_now else (Color("16261a") if claimed else Color("1d1f26")); box.fill_bottom = Color("0c0d11")
+	var box: ChamferBox = RankStyle.frame(Color("ffd35c") if ready_now else (Color("5fae5a") if claimed else RankStyle.NONE))
+	box.fill_top = Color("a8621a") if ready_now else (Color("16261a") if claimed else Color("1d1f26")); box.fill_bottom = Color("4a2208") if ready_now else Color("0c0d11")
 	p.add_theme_stylebox_override("panel", box)
 	ScenePage.put(_lines, p, r)
+	if ready_now:   # a red dot half over the corner
+		var d: TextureRect = ArchiveArt.dot(p, true)
+		d.offset_left = -30.0; d.offset_top = -16.0; d.offset_right = 16.0; d.offset_bottom = 30.0
 	return p
 
 
@@ -231,13 +239,20 @@ func _gifts(r: Rect2) -> void:
 		l.add_theme_color_override("font_shadow_color", Color(1.0, 0.93, 0.75, 0.3))
 	var list: Array = HeroLevels.gifts()
 	var step: float = r.size.x / float(maxi(1, list.size()))
+	var places: Array[Rect2] = []
+	for i: int in range(list.size()):
+		places.append(Rect2(r.position.x + step * float(i) + 7.0, r.position.y + 66.0, step - 14.0, 154.0))
+		if HeroLevels.is_ready(id, list[i] as Dictionary): _light(places[i])
 	for i: int in range(list.size()):
 		var g: Dictionary = list[i] as Dictionary
 		var paid: bool = HeroLevels.is_paid(id, g)
-		var box: Panel = _stud("Gift_%d" % int(g["level"]), HeroLevels.is_ready(id, g), paid, Rect2(r.position.x + step * float(i) + 5.0, r.position.y + 62.0, step - 10.0, 158.0))
-		var lv: Label = ArchiveArt.text(str(int(g["level"])), 40, UiKit.GOLD if HeroLevels.level(id) >= int(g["level"]) else UiKit.CREAM)
-		ScenePage.put(box, lv, Rect2(0.0, 6.0, step - 10.0, 52.0))
-		ScenePage.put(box, ArchiveArt.reward(g, paid), Rect2(0.0, 62.0, step - 10.0, 90.0))
+		var ready_now: bool = HeroLevels.is_ready(id, g)
+		var wide: float = places[i].size.x
+		var box: Panel = _stud("Gift_%d" % int(g["level"]), ready_now, paid, places[i])
+		var lv: Label = ArchiveArt.text(str(int(g["level"])), 38 if ready_now else 34, Color("fff0c2") if ready_now else Color(0.62, 0.62, 0.68))
+		ScenePage.put(box, lv, Rect2(0.0, 8.0, wide, 46.0))
+		if paid: ScenePage.pic(box, "check", 60.0, Vector2(wide * 0.5 - 30.0, 70.0))   # what was taken needs no more words
+		else: ScenePage.put(box, ArchiveArt.reward(g, not ready_now), Rect2(0.0, 60.0, wide, 88.0))
 
 
 # --- the foot -----------------------------------------------------------------------

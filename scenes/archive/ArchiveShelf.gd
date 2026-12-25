@@ -56,16 +56,42 @@ func _cell(id: String, at: int) -> Button:
 	if not open:
 		if hero: ScenePage.pic(b, "lock", 110.0, view.get_center() - Vector2(55.0, 55.0))
 		return b
-	var n: Control = ModeTile.mark("swords" if practice or hero else "skull", "" if practice else UiKit.fmt_int(ArchiveBook.wins(id) if hero else ArchiveBook.kills(id)), 50.0)
-	n.visible = not practice
+	if practice: return b
+	var n: Control = _tally("swords", ArchiveBook.wins(id), 60.0) if hero else _tally("skull", ArchiveBook.kills(id), 38.0)
 	b.add_child(n)
-	n.position = Vector2(view.position.x + 12.0, view.end.y - 62.0)
-	if not practice and ArchiveBook.is_waiting(section, id):
+	n.position = Vector2(view.position.x + 12.0, view.end.y - n.get_combined_minimum_size().y - 16.0)
+	if ArchiveBook.is_waiting(section, id):
 		var gem: Control = ModeTile.Gem.new()
 		gem.name = "Gem"
+		gem.visible = true   # it is made hidden
 		b.add_child(gem)
-		gem.position = Vector2(view.end.x - ModeTile.Gem.SIDE - 6.0, view.position.y + 6.0)
+		var k: float = 1.0 if hero else 0.72
+		gem.scale = Vector2(k, k)
+		gem.position = Vector2(view.end.x - ModeTile.Gem.SIDE * k - 10.0, view.position.y + 10.0)
 	return b
+
+
+## The fights won or the times beaten: the picture and the number side by side on a dark plate.
+static func _tally(icon: String, n: int, side: float) -> PanelContainer:
+	var p := PanelContainer.new()
+	p.name = "Tally"
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var s := StyleBoxFlat.new()
+	s.bg_color = Color(0.05, 0.04, 0.05, 0.9); s.border_color = Color("8a6a34")
+	s.set_border_width_all(2)
+	s.content_margin_left = side * 0.16; s.content_margin_right = side * 0.28; s.content_margin_top = 4.0; s.content_margin_bottom = 4.0
+	p.add_theme_stylebox_override("panel", s)
+	var row := HBoxContainer.new()
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_theme_constant_override("separation", roundi(side * 0.2))
+	p.add_child(row)
+	var pic: TextureRect = UiKit.icon_rect(icon, roundi(side))
+	pic.name = "Icon"
+	row.add_child(pic)
+	var l: Label = ArchiveArt.text(UiKit.fmt_int(n), 36 if side > 50.0 else 26, UiKit.CREAM)
+	l.name = "Count"
+	row.add_child(l)
+	return p
 
 
 ## Returns the dark window of the paper, where the likeness shows.

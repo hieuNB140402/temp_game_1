@@ -1322,6 +1322,12 @@
   - 13 places: the AFK chest and its ad, the "+" of the wallet, a day of the calendar, the gift of day 28, the gift for total days, the chests and the milestones of QUESTS, a page and the achievements of the ARCHIVE, keys bought, free rewards and the weekly bonus, chests x1 and x10 (after CONTINUE), the relief pack of UPGRADE.
   - `Harvest`, `HarvestBits` (spec 02). What came in is read off the save, which is right at once; only the number shown lags, and it is put right when the screen closes or something is spent on the way.
   - DoD: `test_harvest` (new, 160 checks, both languages), every suite in a copy, layout in both languages, two clean bot runs, data validation. `test_misses` failed once in four runs on the Eclipsed Knight (random presses, "blow 2 without its clip"), in code this task does not touch. Not seen on a phone. Shots: `tools/rig/harvest_shot.gd`.
+- [x] **Task 20.122: The heroes of the ARCHIVE: count, red gem, lit gifts** DONE 2026-12-25
+  - The picture of the count (swords, skull) lay over the edge of its plate: `ArchiveShelf._tally` puts picture and number side by side on one plate, larger for the heroes.
+  - No red gem showed on a paper with a reward inside: `ModeTile.Gem` is made hidden and the shelf never showed it (the old test only asked whether it was there). The monsters had both faults too, and the user asked for the same three things there.
+  - On a page, what can be taken now has an ember face, candlelight behind it that swells slowly (`WarmLight`) and a red dot on its corner (the owner's wish); a gift taken shows only a check, one still to come is dim. The milestones of an enemy are lit the same way.
+  - Balance: no number changed.
+  - DoD: new checks in `test_archive`, every suite and a bot run, layout in both languages. Not seen on a phone. Captures: `tools/rig/archive_heroes_shot.gd`.
 - [x] **Task 20.123: The name of the hero on the skill screen** DONE 2026-12-25
   - Owner request: the title ribbon of the skill screen shows whose tree it is instead of SKILLS (`SkillTreeHead.setup(name)`); a long name is made smaller to stay clear of BACK. The passive's bar under it keeps the hero's epithet.
   - DoD: new checks in `test_skill_screen` for all four heroes, every suite and a bot run, layout in both languages. Captures: `tools/rig/skill_tree_shot.gd -- <out dir> rich`.
