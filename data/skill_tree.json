@@ -305,8 +305,8 @@
           "tier": 1,
           "requires": [],
           "cost": {
-            "hellEmber": 0,
-            "gold": 0
+            "hellEmber": 15,
+            "gold": 330
           },
           "pos": [
             0,
@@ -375,8 +375,8 @@
             "n_ram"
           ],
           "cost": {
-            "hellEmber": 40,
-            "gold": 990
+            "hellEmber": 0,
+            "gold": 0
           },
           "pos": [
             1,
@@ -393,8 +393,8 @@
             "n_combo"
           ],
           "cost": {
-            "hellEmber": 55,
-            "gold": 1320
+            "hellEmber": 0,
+            "gold": 0
           },
           "pos": [
             1,
@@ -409,8 +409,8 @@
           "tier": 1,
           "requires": [],
           "cost": {
-            "hellEmber": 0,
-            "gold": 0
+            "hellEmber": 30,
+            "gold": 660
           },
           "pos": [
             2,

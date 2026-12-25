@@ -12,7 +12,7 @@ const LAYERS_SEC: float = float(BattleFSM.COUNTER_LEAD_MS) / 1000.0
 const DIVE_SEC: float = 0.475
 const LAND_SEC: float = 0.54
 const LEAVE_SEC: float = 0.84
-const HEIGHT: float = 375.0
+const HEIGHT: float = 375.0   # or the rig's "counter_air" {"height"}: Aldric's raised sword is long
 const FLOAT_PX: float = 18.0
 
 
@@ -26,7 +26,8 @@ static func play(actor: UnitActor, enemy: UnitActor) -> void:
 	var meta: Dictionary = actor.rig_view().rig.meta
 	var home: Vector2 = actor._home_pos
 	var reach: float = float((meta.get("counter_step", [0.0, 0.0, 196.0]) as Array)[2])
-	var top: Vector2 = home + Vector2(0.0, -HEIGHT)
+	var high: float = float((meta.get("counter_air", {}) as Dictionary).get("height", HEIGHT))
+	var top: Vector2 = home + Vector2(0.0, -high)
 	var tw: Tween = actor.create_tween()
 	actor.adopt_action_tween(tw)
 	actor.position = home
@@ -49,11 +50,12 @@ static func play(actor: UnitActor, enemy: UnitActor) -> void:
 		if sh != null:
 			var up: float = home.y - actor.position.y
 			sh.position = (rest[0] as Vector2) + Vector2(0.0, up / maxf(0.01, actor.visual_root.scale.y))
-			sh.scale = (rest[1] as Vector2) * (1.0 - 0.45 * clampf(up / HEIGHT, 0.0, 1.0)), 0.0, LAND_SEC, LAND_SEC)
+			sh.scale = (rest[1] as Vector2) * (1.0 - 0.45 * clampf(up / high, 0.0, 1.0)), 0.0, LAND_SEC, LAND_SEC)
 	tw.tween_callback(func() -> void:
 		actor.position = road["to"]
 		if sh != null: sh.position = rest[0]; sh.scale = rest[1])
 	tw.tween_interval(LEAVE_SEC - LAND_SEC)
+	if not meta.has("parry_front") and not meta.has("counter_front"): tw.tween_callback(actor.set.bind("z_index", 0))   # the others: HeroStateFx puts it back at idle
 	tw.tween_callback(actor.return_to_home.bind(0.22))
 
 

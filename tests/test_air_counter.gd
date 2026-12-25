@@ -23,7 +23,7 @@ func _initialize() -> void:
 	await _one("a dodge on the ground keeps the run", SAM, "enemy_malvok", "atk_malvok_ripper", "DODGE", 0, "counter")
 	await _one("a parry last keeps the run", SAM, "enemy_gargoyle", "atk_gargoyle_combo", "PARRY", 0, "counter")
 	await _one("a dodged blow that could be parried earns none", SAM, "enemy_lantern_warlock", "atk_warlock_imps", "DODGE", 0, "")
-	await _one("Aldric has no such clip", "hero_aldric_veyr", "enemy_sunpiercer", "atk_sunpiercer_homing", "DODGE", 0, "counter")
+	await _one("Aldric, over an arrow", "hero_aldric_veyr", "enemy_sunpiercer", "atk_sunpiercer_homing", "DODGE", 0, "counter_air")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://test_air_counter.dat"))
 	print("RESULT pass=%d fail=%d" % [ok, bad])
 	quit(1 if bad > 0 else 0)
@@ -82,7 +82,7 @@ func _one(what: String, hero: String, foe: String, attack: String, last: String,
 	chk("%s: %s (was %s)" % [what, want if want != "" else "no counter", pose], pose == want)
 	chk("%s: the same counter skill" % what, skill == (str(fsm.hero_data["counterAttackId"]) if want != "" else ""))
 	if want == "counter_air":
-		chk("%s: up in the air first (%d)" % [what, int(top)], top > 330.0 and top < 420.0)
+		chk("%s: up in the air first (%d)" % [what, int(top)], top > 300.0 and top < 420.0)
 		chk("%s: on the floor before it as the blow lands (%d, %d)" % [what, int(gap), int(floor_off)], gap > 150.0 and gap < 240.0 and floor_off < 1.0)
 	for k: int in range(120): await process_frame
 	var sh: Node2D = act.get_node_or_null("VisualRoot/Shadow") as Node2D

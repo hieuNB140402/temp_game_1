@@ -55,7 +55,7 @@ func _initialize() -> void:
 	await process_frame
 	sm = root.get_node("SaveManager")
 	sm.save_path = "user://aldric_shot_%s.dat" % args[1]
-	for s: String in ["select", "battle", "rend", "pierce", "slam", "ram", "combo", "quake", "bulwark", "ironwall", "warcry", "collapse", "triple", "heaven", "ult", "idle", "hurt", "basic", "dodge", "parry", "counter", "defeat"]:
+	for s: String in ["select", "battle", "rend", "pierce", "slam", "ram", "combo", "quake", "bulwark", "ironwall", "warcry", "collapse", "triple", "heaven", "ult", "idle", "hurt", "basic", "dodge", "parry", "counter", "defeat", "aircantor", "airarrow", "airgate"]:
 		if not only.is_empty() and not only.has(s): continue
 		var dir: String = out + "/" + s
 		if out != "-": DirAccess.make_dir_recursive_absolute(dir)
@@ -114,6 +114,22 @@ func _sc_dodge(dir: String) -> void:
 
 func _sc_parry(dir: String) -> void:   # one parry of two blows: no counter follows
 	await _fight(dir, [["SKIP", "atk_gargoyle_combo", ["PARRY", "NONE"]]])
+
+
+func _sc_aircantor(dir: String) -> void:
+	await _fight(dir, [["SKIP", "atk_cantor_eclipse", ["PARRY", "PARRY", "DODGE"]]], "enemy_eclipse_cantor", 9000)
+
+
+func _sc_airarrow(dir: String) -> void:
+	await _fight(dir, [["SKIP", "atk_sunpiercer_homing", ["PARRY", "DODGE"]]], "enemy_sunpiercer", 9000)
+
+
+func _sc_airgate(dir: String) -> void:
+	await _fight(dir, [["SKIP", "atk_warlock_gate", ["PARRY", "PARRY", "DODGE"]]], "enemy_lantern_warlock", 9000)
+
+
+func _sc_flatcombo(dir: String) -> void:
+	await _fight(dir, [["SKIP", "atk_malvok_ripper", ["PARRY", "PARRY", "DODGE"]]], "enemy_malvok", 9000)
 
 
 func _sc_counter(dir: String) -> void:

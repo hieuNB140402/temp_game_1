@@ -60,9 +60,10 @@ func get_node_def(hero_id: String, node_id: String) -> Dictionary:
 	return {}
 
 
+## A skill that costs nothing is open from the start, wherever it stands in its branch.
 func is_starter(node: Dictionary) -> bool:
 	var cost: Dictionary = node.get("cost", {})
-	return (node.get("requires", []) as Array).is_empty() and int(cost.get(EMBER_KEY, 0)) == 0 and int(cost.get("gold", 0)) == 0
+	return int(cost.get(EMBER_KEY, 0)) == 0 and int(cost.get("gold", 0)) == 0
 
 
 func is_unlocked(hero_id: String, node_id: String) -> bool:

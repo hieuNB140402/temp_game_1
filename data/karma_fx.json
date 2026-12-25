@@ -388,6 +388,11 @@
    {"fx": "res://assets/sprites/vfx/hero_aldric/riposte", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 0.2, "px": 4.963, "z": 35},
    {"fx": "res://assets/sprites/vfx/hero_aldric/iron_bite", "anchor": "enemy_ground", "dx": -20, "dy": -130, "t": 0.26, "px": 4.963, "z": 37}
   ],
+  "counter_air_hero_aldric_veyr": [
+   {"fx": "res://assets/sprites/vfx/hero_aldric/stamp", "anchor": "enemy_ground", "dx": -150, "dy": 4, "t": 0.215, "px": 4.963, "z": 2},
+   {"fx": "res://assets/sprites/vfx/hero_aldric/riposte", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 0.2, "px": 4.963, "z": 35},
+   {"fx": "res://assets/sprites/vfx/hero_aldric/iron_bite", "anchor": "enemy_ground", "dx": -20, "dy": -130, "t": 0.26, "px": 4.963, "z": 37}
+  ],
   "state_hero_aldric_veyr_defeated": [
    {"fx": "res://assets/sprites/vfx/hero_aldric/plate_hit", "anchor": "hero_ground", "dx": -14, "dy": -176, "t": 0.0, "px": 4.963, "z": 36},
    {"fx": "res://assets/sprites/vfx/hero_aldric/thud", "anchor": "hero_ground", "dx": 110, "dy": 10, "t": 0.385, "px": 4.963, "z": 36},

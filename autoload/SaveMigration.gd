@@ -7,6 +7,9 @@ extends RefCounted
 ## roster.heroTrial {heroId, expiresAt}) ends when its time is up (`expire_trial`). `rename_gear` turns the old 20 items into the new ones.
 
 const DEFAULT_HERO := "hero_aldric_veyr"
+const STARTERS_MARK := "aldricStarters"
+## Aldric's free skills until 2026-12-25 that cost something now.
+const OLD_STARTERS: Array[String] = ["n_rend", "n_bulwark"]
 ## The 20 items before 2026-12-23 and the new item each became: the same slot and rank, the nearest leaning.
 const OLD_GEAR: Dictionary = {
 	"eq_iron_katana": "eq_katana_r",
@@ -43,6 +46,19 @@ static func rename_gear(v: Variant) -> Variant:
 	elif v is String and OLD_GEAR.has(v):
 		return OLD_GEAR[v]
 	return v
+
+
+## A save from before Aldric's free skills became the three of Tempo Ram's branch keeps the two he had for nothing (once: the mark says it is done).
+static func keep_old_starters(data: Dictionary) -> void:
+	var mig: Dictionary = data.get("migrations", {}) as Dictionary
+	if mig.has(STARTERS_MARK): return
+	mig[STARTERS_MARK] = true; data["migrations"] = mig
+	var trees: Dictionary = data.get("skillTree", {}) as Dictionary
+	var his: Dictionary = trees.get(DEFAULT_HERO, {}) as Dictionary
+	var open: Array = his.get("unlocked", []) as Array
+	for id: String in OLD_STARTERS:
+		if not open.has(id): open.append(id)
+	his["unlocked"] = open; trees[DEFAULT_HERO] = his; data["skillTree"] = trees
 
 
 ## A save that had cleared the last stage there was goes on when newer chapters were added: the stage after the last cleared one opens.

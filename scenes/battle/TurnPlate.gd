@@ -78,12 +78,14 @@ func _run(foe: bool = false) -> void:
 	if not _on: return
 	visible = true; _plate.visible = false
 	if not foe:
-		for i: int in range(2): await get_tree().process_frame   # a scene that has just loaded has one very long frame: it would swallow the plate
+		for i: int in range(2):
+			if not is_inside_tree(): return   # the fight was left meanwhile
+			await get_tree().process_frame   # a scene that has just loaded has one very long frame: it would swallow the plate
 		var waited: float = 0.0
-		while _on and not _all_home() and waited < HOME_MAX_SECS:   # it is his turn once the enemy stands in his place again, and he in his
+		while _on and is_inside_tree() and not _all_home() and waited < HOME_MAX_SECS:   # it is his turn once the enemy stands in his place again, and he in his
 			await get_tree().process_frame
 			waited += get_process_delta_time()   # the fight's time: a parry's freeze does not count
-	if not _on: return
+	if not _on or not is_inside_tree(): return
 	_word.text = "ENEMY TURN" if foe else "YOUR TURN"
 	_word.add_theme_color_override("font_color", Color("ff8a78") if foe else Color("ffdc8a"))
 	_plate.self_modulate = Color(1.9, 0.62, 0.56) if foe else Color.WHITE   # the same stone, blood red

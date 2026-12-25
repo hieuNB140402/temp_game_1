@@ -99,6 +99,25 @@ func _hold() -> void:
 	ok(await _ready_to_act(), "the fight goes on")
 
 
+## Leaving while the plate waits for the enemy: the wait ends with the fight.
+func _leave() -> void:
+	fsm.active_attack = (fsm.enemy_data["attacks"] as Array)[0] as Dictionary
+	fsm.skip_turn()
+	for g: int in range(2000):
+		await process_frame
+		if fsm.current_state == BattleFSM.State.PLAYER_DECISION and hud._turn_plate.visible: break
+	var plate: TurnPlate = hud._turn_plate
+	ok(plate.visible and not plate._plate.visible, "the plate waits for the enemy")
+	var sc: Node = current_scene
+	root.remove_child(sc)
+	for i: int in range(4): await process_frame
+	ok(not plate._plate.visible, "the fight left: no plate comes")
+	sc.free(); current_scene = null
+	em.call("start_stage_expedition", 1, 1)
+	await _battle(0)
+	await _ready_to_act()
+
+
 func _fall() -> void:
 	fsm.enemy_hp = maxi(1, fsm.enemy_hp); fsm.player_hp = 0
 	fsm._enter_post_action_check()
@@ -163,6 +182,7 @@ func _initialize() -> void:
 	await _battle(0)
 	await _turns()
 	await _hold()
+	await _leave()
 	await _fall()
 	await _on()
 	print("FLOWTEST pass=%d fail=%d" % [checks - fails, fails])

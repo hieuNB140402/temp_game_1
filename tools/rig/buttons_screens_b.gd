@@ -142,7 +142,7 @@ func g_skills() -> void:
 	var cur: Dictionary = sm.data["currencies"]
 	cur["hellEmber"] = 1000; cur["gold"] = 30000
 	var stm: Node = root.get_node("SkillTreeManager")
-	for n: String in ["n_pierce", "n_shieldslam", "n_combo", "n_quake", "n_bulwark"]: stm.call("unlock", "hero_aldric_veyr", n)
+	for n: String in ["n_rend", "n_pierce", "n_shieldslam", "n_bulwark"]: stm.call("unlock", "hero_aldric_veyr", n)
 	pop = await _tree(home)
 	await _pick(pop, "n_bulwark")
 	snap(39, "skill_full")

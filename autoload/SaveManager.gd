@@ -41,6 +41,7 @@ func create_default_save(now_ts: int = -1) -> Dictionary:
 		},
 		"currencies": Economy.start_wallet(),   # data/economy.json startWallet
 		"skillTree": {},
+		"migrations": {SaveMigration.STARTERS_MARK: true},
 		"progression": {
 			"highestChapter": 1,
 			"highestStage": 1,
@@ -131,6 +132,7 @@ func load_game(now_ts: int = -1) -> bool:
 		data = create_default_save(now_ts)
 		save_game(now_ts)
 		return false
+	SaveMigration.keep_old_starters(inner_json.data as Dictionary)   # before the defaults, which carry its mark
 	data = SaveMigration.rename_gear(_merge_defaults(inner_json.data, create_default_save(now_ts))) as Dictionary
 	_sync_free_heroes(now_ts)
 	evaluate_clock_integrity(now_ts)

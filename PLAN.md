@@ -1310,7 +1310,7 @@
   - When the counter is earned as before (every blow that can be parried was parried) and the last blow was dodged with a leap (`graveDodge`), he does not come down first: he goes on up, hangs leaning at the enemy, draws over his head and drops on it, moved like Soulsever, with the parry counter's fire cut, sparks and afterimages. A dodge on the ground keeps the run and cut.
   - `AirCounter.gd`, the clip `counter_air` (`clips/counter.py`), the layers `counter_air_hero_hellfire_samurai`. Same skill, damage, AP and moment of the blow. A rig without that clip counters as before.
   - DoD: `test_air_counter`, the fight and audio suites, a bot run, data validation. Not played on a phone. Shots: `samurai_shot.gd` `aircantor`, `airarrow`, `airgate`.
-  - Next, the owner's choice: the same for Aldric, Althea and Valeria, one at a time.
+  - The owner wants it for all four heroes, one at a time. Aldric (approved 2026-12-25): up behind the shield, the sword over his shoulder, down with all his weight (`aldric_counter_air.py`; 330 px high, rig.json `counter_air`), the old counter's effects.
 - [x] **Task 20.120: Aldric starts with the branch of Tempo Ram** DONE 2026-12-25
   - Owner request: Tempo Ram, Hilt and Point and Mountain-Breaking Quake are open and equipped from the start, in place of the first skill of the first 3 branches. The other heroes keep theirs.
   - Armor-Rending Edge (15 Hell Ember, 330 Gold) and Raise the Bulwark (30, 660) have the prices from before Task 20.7 again. An older save keeps both for nothing, with their levels and the loadout; what was paid for the two that are free now is not given back (as in Task 20.7).

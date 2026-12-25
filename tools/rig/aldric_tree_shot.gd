@@ -13,10 +13,10 @@ func _initialize() -> void:
 	sm.call("reset_save")
 	sm.get("data")["roster"]["selectedHeroId"] = "hero_aldric_veyr"
 	SaveMigration.sync_roster(sm.get("data"), root.get_node("DataManager"))
-	sm.call("add_currency", "hellEmber", 60, false)
+	sm.call("add_currency", "hellEmber", 90, false)
 	sm.call("add_currency", "gold", 3000, false)
 	var stm: Node = root.get_node("SkillTreeManager")
-	for nid: String in ["n_pierce", "n_ram", "n_bulwark"]:
+	for nid: String in ["n_rend", "n_pierce", "n_bulwark"]:
 		print("unlock ", nid, " ", stm.call("unlock", "hero_aldric_veyr", nid))
 	for sid: String in ["sk_aldric_pierce", "sk_aldric_ram"]:
 		stm.call("toggle_equip", "hero_aldric_veyr", sid)

@@ -29,4 +29,4 @@ for gate in a.gates.split(','):
             for n in x[3]: own[n] = own.get(n, 0) + 1
         m = lambda f: st.median(f(x) for x in v)
         print('  %-5s %4d %3d | %5d  L%-2d (L%-2d) | %4d %3d %3d | %s' % ('%d-%d' % (E.STAGES[si]['chapter'], E.STAGES[si]['stage']), m(lambda x: x[0]), m(lambda x: x[4]), m(lambda x: x[1]), level_of(m(lambda x: x[1])), E.BAL['gearLevels'][si], m(lambda x: x[2][0]), m(lambda x: x[2][1]), m(lambda x: x[2][2]),
-              ' '.join('%s %d%%' % (n[2:], 100 * c / len(v)) for n, c in sorted(own.items(), key=lambda t: -t[1]) if n not in ('n_rend', 'n_ram', 'n_bulwark'))))
+              ' '.join('%s %d%%' % (n[2:], 100 * c / len(v)) for n, c in sorted(own.items(), key=lambda t: -t[1]) if n not in ('n_ram', 'n_combo', 'n_quake'))))

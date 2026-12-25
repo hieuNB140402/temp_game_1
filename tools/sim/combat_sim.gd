@@ -57,6 +57,7 @@ func _choose_starter(fsm: BattleFSM, basic: String) -> String:
 		var b: BastionCombat = fsm.mech.hero
 		if fsm.player_ap >= 3 and b.atk_turns <= 0 and _can(fsm, "sk_aldric_bulwark"): return "sk_aldric_bulwark"
 		if not b.has("ARMOR_BREAK") and _can(fsm, "sk_aldric_rend"): return "sk_aldric_rend"
+		if _can(fsm, "sk_aldric_quake"): return "sk_aldric_quake"
 		if _can(fsm, "sk_aldric_combo"): return "sk_aldric_combo"
 		if _can(fsm, "sk_aldric_pierce") and b.bleed_stacks(fsm) < 3: return "sk_aldric_pierce"
 		if b.has("ARMOR_BREAK") and _can(fsm, "sk_aldric_ram"): return "sk_aldric_ram"

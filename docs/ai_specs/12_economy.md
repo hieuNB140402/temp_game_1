@@ -56,7 +56,7 @@ Income per play hour (90 min a day, no ads, one sample): Gold about 9,800 (campa
 | Samurai | 2,400 Gems |
 | Althea Cineris | 3,600 Gems |
 | Valeria Veyr | 3,600 Gems (owner, 2026-12-23); her tree 640 Hell Ember and 15,180 Gold |
-| Skill trees | Hell Ember x4.675 rounded to 5 (Samurai 640, Aldric 570, Althea 570; 30 to 125 a node), Gold x3 (42,240 for the three). The first skill of the first 3 branches of every hero is free (owner, 2026-12-22) |
+| Skill trees | Hell Ember x4.675 rounded to 5 (Samurai 640, Aldric 520, Althea 570; 15 to 125 a node), Gold x3 (40,920 for the three). The first skill of the first 3 branches of every hero is free (owner, 2026-12-22); of Aldric the whole branch of Tempo Ram (owner, 2026-12-25: everything about a day sooner) |
 | Relics | drop chances x0.5 (2.5% elite, 5% boss, 17.5% chapter boss); upgrade costs unchanged (30,750 Gold and 495 Stones for all 12 to level 5); drop-only, a duplicate is Hell Ember |
 | Daily login (Task 20.67) | 28 days: 24,500 Gold, 110 Stones, 1,010 Gems (300 of them the day 28 pick), 12 normal and 4 special keys; calendar 1 adds 480 Gems on days 1 to 5; the ad doubles a day. Total days: 7 3 normal keys, 14 5 normal keys, 30 2 special keys, 60 300 Gems, 100 5 special keys, 180 600 Gems, 365 1,000 Gems and an SSS item, then 3 special keys every 100 days |
 | Daily tasks (Task 20.67) | 5 a day; 400 Gold, 5 Stones, 10 Gems at 20, 40, 80 points |

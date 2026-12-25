@@ -104,6 +104,25 @@ func test_data() -> void:
 	chk("ultimate is an execution at 0 AP", bool(ex.get("execution", false)) and int(ex.get("apCost", 1)) == 0)
 
 
+## A new save opens and equips the three skills of Tempo Ram's branch; an older save keeps the two that were free before, once.
+func _starters(stm: Node) -> void:
+	var free: Array[String] = ["sk_aldric_ram", "sk_aldric_combo", "sk_aldric_quake"]
+	var sm: Node = root.get_node("SaveManager")
+	var was: Dictionary = sm.get("data")
+	sm.set("data", sm.call("create_default_save"))
+	chk("a new save has the branch of Tempo Ram open", stm.call("get_unlocked_skill_ids", HERO) == free)
+	chk("and equipped", stm.call("get_loadout", HERO) == free)
+	var fresh: Dictionary = (sm.get("data") as Dictionary).duplicate(true)
+	SaveMigration.keep_old_starters(fresh)
+	chk("a new save is given nothing more", (fresh["skillTree"] as Dictionary).is_empty())
+	var old: Dictionary = {"skillTree": {HERO: {"unlocked": ["n_pierce"], "version": 1, "loadout": ["sk_aldric_rend", "sk_aldric_pierce", "sk_aldric_bulwark"], "levels": {"sk_aldric_bulwark": 3}}}}
+	SaveMigration.keep_old_starters(old); SaveMigration.keep_old_starters(old)
+	sm.set("data", old)
+	chk("an old save keeps Armor-Rending Edge and Raise the Bulwark", old["skillTree"][HERO]["unlocked"] == ["n_pierce", "n_rend", "n_bulwark"])
+	chk("its loadout and levels stay", stm.call("get_loadout", HERO) == (["sk_aldric_rend", "sk_aldric_pierce", "sk_aldric_bulwark"] as Array[String]) and int(stm.call("get_level", HERO, "sk_aldric_bulwark")) == 3)
+	sm.set("data", was)
+
+
 func test_tree_and_sound() -> void:
 	var tree: Dictionary = dm().call("get_skill_tree", HERO)
 	chk("4 branches", (tree.get("branches", []) as Array).size() == 4)
@@ -116,14 +135,14 @@ func test_tree_and_sound() -> void:
 		var ap: int = int(sk.get("apCost", 0))
 		var cost: Dictionary = nd["cost"]
 		chk("%s is one of his skills" % nd["id"], ids.has(nd["skillId"]))
-		if str(nd["id"]) in ["n_rend", "n_ram", "n_bulwark"]:   # the first skill of the first 3 branches (left to right)
-			chk("%s free" % nd["id"], int(cost["hellEmber"]) == 0 and int(cost["gold"]) == 0 and (nd["requires"] as Array).is_empty())
+		if str(nd["id"]) in ["n_ram", "n_combo", "n_quake"]:   # the whole branch of Tempo Ram
+			chk("%s free" % nd["id"], int(cost["hellEmber"]) == 0 and int(cost["gold"]) == 0)
 		else:
 			# 3 Ember + 110 Gold per AP as designed; the economy phase (12_economy.md) made Ember x5.5 and Gold x3; with the third hero every tree got 15% cheaper in Ember (rounded to 5, at least 15)
 			chk("%s costs 3 Ember x4.675 + 110 Gold x3 per AP" % nd["id"], int(cost["hellEmber"]) == maxi(15, roundi(float(3 * ap) * 4.675 / 5.0) * 5) and int(cost["gold"]) == 330 * ap)
 		chk("%s top-down in its branch" % nd["id"], (nd["requires"] as Array).size() == (0 if int(nd["tier"]) == 1 else 1))
 	var stm: Node = root.get_node("SkillTreeManager")
-	chk("the free node is unlocked", bool(stm.call("is_unlocked", HERO, "n_rend")))
+	_starters(stm)
 	chk("the first skill of the 4th branch is not", not bool(stm.call("is_unlocked", HERO, "n_collapse")))
 	chk("a branch end is not", not bool(stm.call("is_unlocked", HERO, "n_heaven")))
 	var audio: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/audio.json"))

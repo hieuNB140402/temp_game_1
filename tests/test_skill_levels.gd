@@ -33,7 +33,7 @@ func _buying() -> void:
 	var cfg: Dictionary = dm.call("get_skill_levels")
 	var steps: Array = cfg["goldPerAp"]
 	chk("one price a level", steps.size() == int(cfg["max"]) - 1)
-	var sid: String = "sk_aldric_bulwark"   # 2 AP
+	var sid: String = "sk_aldric_combo"   # 3 AP, free from the start
 	chk("a starter skill is level 1", int(stm.call("get_level", ALDRIC, sid)) == 1)
 	chk("a locked skill is level 0 and has no price", int(stm.call("get_level", ALDRIC, "sk_aldric_heaven")) == 0 and int(stm.call("level_cost", ALDRIC, "sk_aldric_heaven")) == 0)
 	sm.get("data")["currencies"]["gold"] = 10
@@ -41,13 +41,13 @@ func _buying() -> void:
 	sm.get("data")["currencies"]["gold"] = 100000
 	for i: int in range(steps.size()):
 		var before: int = int(sm.call("get_currency", "gold"))
-		chk("level %d is bought at its price" % (i + 2), bool(stm.call("level_up", ALDRIC, sid)) and before - int(sm.call("get_currency", "gold")) == int(steps[i]) * 2)
+		chk("level %d is bought at its price" % (i + 2), bool(stm.call("level_up", ALDRIC, sid)) and before - int(sm.call("get_currency", "gold")) == int(steps[i]) * 3)
 	chk("the top level sells nothing", int(stm.call("level_cost", ALDRIC, sid)) == 0 and not bool(stm.call("level_up", ALDRIC, sid)))
 	stm.call("toggle_equip", ALDRIC, sid)
 	chk("taking it out keeps the level", int(stm.call("get_level", ALDRIC, sid)) == int(cfg["max"]))
 	sm.call("save_game"); sm.call("load_game")
 	chk("the save keeps the level", int(stm.call("get_level", ALDRIC, sid)) == int(cfg["max"]))
-	chk("another skill is untouched", int(stm.call("get_level", ALDRIC, "sk_aldric_rend")) == 1)
+	chk("another skill is untouched", int(stm.call("get_level", ALDRIC, "sk_aldric_ram")) == 1)
 
 
 ## Every skill of the three trees grows its main number at every level, and nothing it must not.
@@ -95,7 +95,7 @@ func _fights() -> void:
 		var guard: int = 0
 		while fsm.current_state != BattleFSM.State.PLAYER_DECISION and guard < 5000: fsm.step_combat(20); guard += 1
 		var hp: int = fsm.enemy_hp
-		chk("the skill is accepted at level %d" % lv, fsm.submit_player_action("sk_aldric_rend"))
+		chk("the skill is accepted at level %d" % lv, fsm.submit_player_action("sk_aldric_ram"))
 		while fsm.enemy_hp == hp and guard < 10000: fsm.step_combat(20); guard += 1
 		got.append(hp - fsm.enemy_hp)
 		fsm.queue_free()

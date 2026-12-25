@@ -422,6 +422,8 @@ def build() -> dict:
     anims["parry"] = aldric_parry.build()         # the shield slammed out to meet the blow
     import aldric_counter
     anims["counter"] = aldric_counter.build()   # shield knock, one long step, the slanting cut
+    import aldric_counter_air
+    anims["counter_air"] = aldric_counter_air.build()   # the same cut from above, after a leaping dodge
     import aldric_defeat
     anims["defeated"] = aldric_defeat.build()   # to one knee, held up by the sword
     import aldric_bastion
