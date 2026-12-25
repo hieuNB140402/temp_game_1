@@ -99,15 +99,23 @@ func _screens() -> void:
 	(tab.tiles["MONSTERS"] as Button).pressed.emit()
 	await process_frame
 	var shelf: ArchiveShelf = home.popup_host.get_child(home.popup_host.get_child_count() - 1) as ArchiveShelf
+	chk("BACK beside the title, no X", shelf.find_child("BackBtn", true, false) != null and shelf.find_child("CloseBtn", true, false) == null)
+	chk("a gem on the paper that waits", shelf.find_child("Cell_enemy_malvok", true, false).has_node("Gem") and not shelf.find_child("Cell_enemy_gargoyle", true, false).has_node("Gem"))
 	chk("an unmet enemy is shut", (shelf.find_child("Cell_enemy_vaelor", true, false) as Button).disabled)
 	(shelf.find_child("Cell_enemy_malvok", true, false) as Button).pressed.emit()
 	await process_frame
 	var page: ArchiveEntry = shelf.get_child(shelf.get_child_count() - 1) as ArchiveEntry
 	chk("the page can be claimed", not page.claim_btn.disabled)
+	chk("the first part is told, the third is shut", page.find_child("Passage", true, false) != null and page.find_children("Part*", "Button", true, false).size() == ArchiveBook.parts("MONSTERS", "enemy_malvok").size())
+	page._read_part(2)
+	chk("... until its milestone", page.part == 2 and page.find_child("Passage", true, false) == null)
 	page.claim_btn.pressed.emit()
 	await process_frame
 	chk("claimed: the button is dead", page.claim_btn.disabled and ArchiveBook.waiting("MONSTERS", "enemy_malvok").is_empty())
-	page.close()
+	shelf.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	chk("the phone Back leaves the page on top first", not shelf.is_queued_for_deletion())
+	page.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	chk("... which closes", page.is_queued_for_deletion() and not shelf.is_queued_for_deletion())
 	for section: String in ["HEROES"]:
 		for id: String in ArchiveBook.ids(section): ArchiveBook.claim(section, id)
 	shelf.close()

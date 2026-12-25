@@ -1,216 +1,247 @@
 class_name ArchiveEntry
-extends GearSheet
-## The page of one enemy or hero in the ARCHIVE: it stands on the dais, its milestones with their Gold and Gems under it, then its story part by part
-## (a part opens with its milestone) and, for an enemy, its attacks with a mark for every hit (gold: parry or dodge, red: dodge only). The foot has the arrows
-## to the next open page and CLAIM, which takes every waiting reward of the page.
+extends ArchivePage
+## The page of one enemy or hero in the ARCHIVE, one paper on the wall: the figure in its window, the milestones on a line with what they pay, the story a part at
+## a time (a wax seal for each part; a part opens with its milestone), then the attacks of an enemy with a mark for every hit, or the level of a hero and his
+## gifts. The foot has the arrows to the next open page and CLAIM, which takes every waiting reward of the page.
 
-const ACTOR_SCENE: PackedScene = preload("res://scenes/battle/UnitActor.tscn")
-const STAGE_H: float = 470.0
 const MOVES_GOAL: int = 1   # the attacks open with the second milestone
+const EDGE: float = 48.0
+const WIN_MIN: float = 380.0
+const WIN_MAX: float = 760.0
+const MOVE_H: float = 66.0
+const STORY_H: float = 452.0   # the title, a passage and the seals
+const ICONS: Dictionary = {"met": "scroll", "open": "helmet", "kills": "skull", "wins": "swords", "skills": "skills_up"}
+const NUMERALS: Array[String] = ["I", "II", "III", "IV", "V", "VI"]
 
 var section: String = "MONSTERS"
 var id: String = ""
 var claim_btn: SlateButton
+var part: int = 0   # the part of the story that is open
 
-var _stage: Control
-var _actor: UnitActor
-var _anchor: Node2D
-var _back: HomeScenery
-var _front: HomeScenery
-var _goals: HBoxContainer
-var _level_bar: LevelBar
-var _gifts: HBoxContainer   # a hero: the gifts of the milestone levels
-var _read: VBoxContainer
-var _scroll: StoneScroll
-var _badge: Control
-var _who: Label
+var _sheet: Control
+var _paper: NinePatchRect
+var _stage: ArchiveStage
+var _lines: Control   # all that is written under the window
+var _drawn: Vector2 = Vector2.ZERO
 
 
 func open_for(new_section: String, new_id: String) -> void:
 	section = new_section
-	_build_screen("")
-	_build_stage()
-	_goals = HBoxContainer.new()
-	_goals.add_theme_constant_override("separation", 10)
-	body.add_child(_goals)
-	if section == "HEROES":
-		_level_bar = LevelBar.make(30, 26.0, true)
-		body.add_child(_level_bar)
-		_gifts = HBoxContainer.new()
-		_gifts.name = "Gifts"
-		_gifts.add_theme_constant_override("separation", 10)
-		body.add_child(_gifts)
-	_read = VBoxContainer.new()
-	_read.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_read.mouse_filter = Control.MOUSE_FILTER_PASS
-	_read.add_theme_constant_override("separation", 10)
-	_scroll = StoneScroll.make(_read)
-	body.add_child(_scroll)
+	_build_page(" ", ArchivePaper.WOOD, Color(0.95, 0.95, 0.95))
+	_sheet = Control.new()
+	_sheet.name = "Sheet"
+	_sheet.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_sheet.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	body.add_child(_sheet)
+	_paper = ArchivePaper.make()
+	_sheet.add_child(_paper)
+	_stage = ArchiveStage.new()
+	_sheet.add_child(_stage)
+	_lines = Control.new()
+	_lines.name = "Lines"
+	_lines.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_sheet.add_child(_lines)
 	var foot := HBoxContainer.new()
 	foot.add_theme_constant_override("separation", 14)
 	body.add_child(foot)
 	for a: Button in [HomeChrome.arrow(-1, "PrevBtn"), HomeChrome.arrow(1, "NextBtn")]:
 		var dir: int = -1 if a.name == &"PrevBtn" else 1
-		a.custom_minimum_size = Vector2(110.0, 104.0)
+		a.custom_minimum_size = Vector2(110.0, 110.0)
 		a.disabled = _open_ids().size() < 2
 		a.pressed.connect(_turn.bind(dir))
 		foot.add_child(a)
-	claim_btn = _button("CLAIM", "play", 104.0, "gift")
+	claim_btn = _button("CLAIM", "play", 110.0, "gift")
 	claim_btn.name = "ClaimBtn"
+	claim_btn.label.add_theme_font_override("font", UiTokens.title_font())
+	claim_btn.label.add_theme_font_size_override("font_size", 46)
 	claim_btn.pressed.connect(_on_claim)
 	foot.add_child(claim_btn)
 	foot.move_child(claim_btn, 1)
 	show_page(new_id)
-
-
-func _build_stage() -> void:
-	_stage = Control.new()
-	_stage.name = "Stage"
-	_stage.custom_minimum_size = Vector2(0.0, STAGE_H)
-	_stage.clip_contents = true
-	_stage.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	body.add_child(_stage)
-	_back = HomeScenery.new()
-	_stage.add_child(_back)
-	_anchor = Node2D.new()
-	_stage.add_child(_anchor)
-	_actor = ACTOR_SCENE.instantiate() as UnitActor
-	_anchor.add_child(_actor)
-	_front = HomeScenery.new()
-	_front.front = true
-	_stage.add_child(_front)
-	_who = ArchiveArt.text("", 26, UiKit.CYAN)
-	_who.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
-	_who.offset_bottom = 40.0
-	_stage.add_child(_who)
-	_stage.resized.connect(_place)
-
-
-func _place() -> void:
-	var at := Vector2(_stage.size.x * 0.5, STAGE_H - 62.0)
-	var none: Array[Vector2] = []
-	var k: float = 1.0
-	if section == "MONSTERS": k = float(ArchiveBook.monster(id).get("show", 1.0))
-	_anchor.position = at - Vector2(0.0, 6.0)
-	_anchor.scale = Vector2(k, k)
-	_back.place(at, 1.1, none)
-	_front.place(at, 1.1, none)
+	_sheet.resized.connect(func() -> void: if _sheet.size != _drawn: refresh())
 
 
 func show_page(new_id: String) -> void:
 	id = new_id
-	var unit: Dictionary = ArchiveBook.unit(section, id)
-	var rank: String = str(unit.get("rank", "B"))
-	title_lbl.text = Loc.up(str(unit.get("name", "")))
-	UiKit.fit_font(title_lbl, 700.0, 40, 26)
-	_who.text = str(unit.get("archetype", "")) if section == "HEROES" else str(unit.get("title", {"B": "NORMAL ENEMY", "A": "ELITE", "S": "BOSS"}.get(rank, "")))
-	if _badge != null: _badge.queue_free()
-	_badge = RankStyle.badge(rank, false, 56.0)
-	_badge.position = Vector2(8.0, 8.0)
-	_stage.add_child(_badge)
-	_actor.setup_unit(id, section == "HEROES", false)
-	_place()
-	_scroll.scroll_vertical = 0
+	part = 0
+	title_lbl.text = Loc.up(str(ArchiveBook.unit(section, id).get("name", "")))
+	UiKit.fit_font(title_lbl, 600.0, UiTokens.FS_TITLE, 30)
+	_stage.show_unit(section, id)
 	refresh()
 
 
 func refresh() -> void:
-	for box: Node in [_goals, _read]:
-		for c: Node in box.get_children():
-			box.remove_child(c)
-			c.queue_free()
+	claim_btn.disabled = not ArchiveBook.is_waiting(section, id)
+	_drawn = _sheet.size
+	ScenePage.clear(_lines)
+	if _sheet.size.x < 300.0: return
+	var w: float = _sheet.size.x
+	var hero: bool = section == "HEROES"
+	var moves: Array[Dictionary] = _attacks()
+	var goals_h: float = 262.0 if hero else 208.0
+	var told: bool = hero or ArchiveBook.is_reached(id, ArchiveBook.goals(section, id)[MOVES_GOAL] as Dictionary)
+	var last_h: float = 240.0 if hero else (60.0 + ceilf(float(moves.size()) / 2.0) * MOVE_H if told else 164.0)
+	var rest: float = _sheet.size.y - EDGE * 2.0 - goals_h - STORY_H - last_h - 20.0
+	var win: float = clampf(rest, WIN_MIN, WIN_MAX)
+	var spare: float = maxf(0.0, rest - win)   # a very long phone: room for larger writing
+	ArchivePaper.fit(_paper, Rect2(0.0, 0.0, w, _sheet.size.y))
+	_stage.position = Vector2(EDGE, EDGE); _stage.size = Vector2(w - EDGE * 2.0 - 4.0, win)
+	var y: float = EDGE + win + 20.0
+	_goals(Rect2(56.0, y, w - 116.0, goals_h)); y += goals_h
+	_story(Rect2(64.0, y, w - 132.0, STORY_H + spare)); y += STORY_H + spare
+	ArchivePaper.rule(_lines, Rect2(64.0, y - 6.0, w - 132.0, 4.0))
+	if hero: _gifts(Rect2(56.0, y, w - 116.0, last_h))
+	else: _moves(Rect2(64.0, y, w - 132.0, last_h), moves)
+
+
+# --- the milestones ---------------------------------------------------------------
+
+## On a line: green with a check once paid, gold with a gift while it waits, else what it counts; how far it is and what it pays under it.
+func _goals(r: Rect2) -> void:
 	var list: Array = ArchiveBook.goals(section, id)
-	for i: int in range(list.size()): _goals.add_child(_goal(i, list[i] as Dictionary))
-	if section == "HEROES": _refresh_gifts()
-	_story(list)
-	if section == "MONSTERS": _moves(list)
-	var ready: bool = ArchiveBook.is_waiting(section, id)
-	claim_btn.disabled = not ready
-	claim_btn.label.text = "CLAIM" if ready else "NO REWARD YET"
+	var step: float = r.size.x / float(list.size())
+	var reached: int = 0
+	for g: Variant in list: reached += 1 if ArchiveBook.is_reached(id, g as Dictionary) else 0
+	var from: float = r.position.x + step * 0.5
+	var cord := ColorRect.new(); cord.color = ArchivePaper.INK; cord.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ScenePage.put(_lines, cord, Rect2(from, r.position.y + 40.0, r.size.x - step, 8.0))
+	var gone := ColorRect.new(); gone.color = Color("b3261e"); gone.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ScenePage.put(_lines, gone, Rect2(from, r.position.y + 40.0, step * float(maxi(0, reached - 1)), 8.0))
+	for i: int in range(list.size()):
+		var g: Dictionary = list[i] as Dictionary
+		var claimed: bool = ArchiveBook.is_claimed(id, i)
+		var ready_now: bool = ArchiveBook.is_reached(id, g) and not claimed
+		var x: float = from + step * float(i)
+		var stud: Panel = _stud("Goal%d" % i, ready_now, claimed, Rect2(x - 44.0, r.position.y, 88.0, 88.0))
+		ScenePage.pic(stud, "check" if claimed else ("gift" if ready_now else str(ICONS.get(str(g.get("type", "")), "skull"))), 60.0, Vector2(14.0, 14.0))
+		ArchivePaper.ink(_lines, "%d / %d" % [ArchiveBook.progress(id, g), int(g.get("need", 1))], 30, Rect2(x - step * 0.5, r.position.y + 90.0, step, 42.0))
+		_pay(g, claimed, Rect2(x - step * 0.5, r.position.y + 134.0, step, r.size.y - 146.0))
 
 
-## A milestone: what it asks, how far it is, what it pays; gold while it waits to be claimed, a check once it is.
-func _goal(i: int, goal: Dictionary) -> PanelContainer:
-	var claimed: bool = ArchiveBook.is_claimed(id, i)
-	var reached: bool = ArchiveBook.is_reached(id, goal)
-	var ask: Label = ArchiveArt.text(ArchiveBook.goal_text(goal), 22, UiKit.GOLD if reached else UiKit.CREAM, true, true)
-	ask.custom_minimum_size = Vector2(0.0, 60.0)
-	return _cell("Goal%d" % i, reached and not claimed, claimed, [ask, ArchiveArt.reward(goal, claimed),
-		ArchiveArt.text(Loc.t("CLAIMED") if claimed else "%d / %d" % [ArchiveBook.progress(id, goal), int(goal.get("need", 1))], 20, Color("9fe08a") if claimed else UiKit.CYAN)], 188.0)
-
-
-func _refresh_gifts() -> void:
-	_level_bar.show_xp(HeroLevels.progress(id))
-	for c: Node in _gifts.get_children():
-		_gifts.remove_child(c)
-		c.queue_free()
-	for v: Variant in HeroLevels.gifts():
-		var g: Dictionary = v as Dictionary
-		_gifts.add_child(_cell("Gift_%d" % int(g["level"]), HeroLevels.is_ready(id, g), HeroLevels.is_paid(id, g), [
-			ArchiveArt.text(Loc.t("LEVEL %d") % int(g["level"]), 22, UiKit.GOLD if HeroLevels.level(id) >= int(g["level"]) else UiKit.CREAM), ArchiveArt.reward(g, HeroLevels.is_paid(id, g))], 134.0))
-
-
-## A framed box of the page: gold while it waits to be claimed, green once it is.
-func _cell(node_name: String, ready_now: bool, claimed: bool, lines: Array[Control], min_h: float) -> PanelContainer:
-	var p := PanelContainer.new()
+func _stud(node_name: String, ready_now: bool, claimed: bool, r: Rect2) -> Panel:
+	var p := Panel.new()
 	p.name = node_name
-	p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	p.custom_minimum_size = Vector2(0.0, min_h)
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var box: ChamferBox = RankStyle.frame(Color("f2c44a") if ready_now else (Color("5fae5a") if claimed else RankStyle.NONE))
-	box.content_margin_left = 8.0; box.content_margin_right = 8.0; box.content_margin_top = 10.0; box.content_margin_bottom = 10.0
+	box.fill_top = Color("3a2c10") if ready_now else (Color("16261a") if claimed else Color("1d1f26")); box.fill_bottom = Color("0c0d11")
 	p.add_theme_stylebox_override("panel", box)
-	var vb := VBoxContainer.new()
-	vb.alignment = BoxContainer.ALIGNMENT_CENTER
-	vb.add_theme_constant_override("separation", 2)
-	p.add_child(vb)
-	for c: Control in lines: vb.add_child(c)
+	ScenePage.put(_lines, p, r)
 	return p
 
 
-func _story(list: Array) -> void:
-	_read.add_child(_heading("STORY"))
+## Gold and Gems: beside each other where there is room, else one over the other.
+func _pay(g: Dictionary, paid: bool, r: Rect2) -> void:
+	var row: BoxContainer = HBoxContainer.new() if r.size.x > 260.0 else VBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 6)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for c: String in ["gold", "gems"]:
+		if int(g.get(c, 0)) <= 0: continue
+		var chip: CostChip = CostChip.new().setup(c, int(g[c]), 24)
+		chip.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		row.add_child(chip)
+	if paid: row.modulate = Color(0.62, 0.6, 0.58)
+	ScenePage.put(_lines, row, r)
+
+
+# --- the story ----------------------------------------------------------------------
+
+func _story(r: Rect2) -> void:
 	var parts: Array = ArchiveBook.parts(section, id)
+	var list: Array = ArchiveBook.goals(section, id)
+	var goal: Dictionary = list[mini(part, list.size() - 1)] as Dictionary
+	var room := Rect2(r.position + Vector2(0.0, 72.0), Vector2(r.size.x, r.size.y - 72.0 - 130.0))
+	if ArchiveBook.is_reached(id, goal):
+		var p: Dictionary = parts[part] as Dictionary
+		ArchivePaper.ink(_lines, str(p.get("title", "")), 48, Rect2(r.position, Vector2(r.size.x, 68.0)), ArchivePaper.RED, true)
+		ArchivePaper.passage(_lines, str(p.get("text", "")), clampi(34 + roundi((r.size.y - STORY_H) / 24.0), 34, 42), room).name = "Passage"
+	else:
+		ScenePage.pic(_lines, "lock", 120.0, Vector2(r.get_center().x - 60.0, room.get_center().y - 100.0))
+		ArchivePaper.ink(_lines, ArchiveBook.goal_text(goal), 34, Rect2(r.position.x, room.get_center().y + 30.0, r.size.x, 50.0), ArchivePaper.RED)
+	var step: float = 128.0
 	for i: int in range(parts.size()):
-		var part: Dictionary = parts[i] as Dictionary
-		var goal: Dictionary = list[mini(i, list.size() - 1)] as Dictionary
-		if ArchiveBook.is_reached(id, goal):
-			_read.add_child(ArchiveArt.text(str(part.get("title", "")), 34, UiKit.GOLD, false, true))
-			_read.add_child(ArchiveArt.text(str(part.get("text", "")), 30, UiKit.CREAM, false, true))
-		else: _read.add_child(ArchiveArt.locked(goal))
-		_read.add_child(_gap(10.0))
+		var known: bool = ArchiveBook.is_reached(id, list[mini(i, list.size() - 1)] as Dictionary)
+		var b: Button = ScenePage.tap("Part%d" % (i + 1), "a seal: opens this part of the story", _read_part.bind(i))
+		ScenePage.put(_lines, b, Rect2(r.get_center().x + (float(i) - float(parts.size()) * 0.5) * step + 12.0, r.end.y - 114.0, 104.0, 104.0))
+		b.add_child(ArchivePaper.art("SEAL" if i == part else "SEAL_OFF"))
+		if known:
+			var n: Label = ArchiveArt.text(NUMERALS[i], 36, UiKit.CREAM if i == part else Color("e6cb9c"))
+			ScenePage.put(b, n, Rect2(0.0, 0.0, 100.0, 98.0))
+		else: ScenePage.pic(b, "lock", 44.0, Vector2(28.0, 26.0))
 
 
-func _moves(list: Array) -> void:
-	_read.add_child(_heading("ATTACKS"))
-	var goal: Dictionary = list[MOVES_GOAL] as Dictionary
-	if not ArchiveBook.is_reached(id, goal):
-		_read.add_child(ArchiveArt.locked(goal))
-		return
-	_read.add_child(ArchiveArt.text("Gold mark: parry or dodge. Red mark: dodge only.", 26, UiKit.CYAN, false, true))
-	if JSON.stringify(ArchiveBook.unit(section, id).get("attacks", [])).contains("\"canDodge\":false"): _read.add_child(ArchiveArt.text("Hollow gold mark: parry only.", 26, UiKit.CYAN, false, true))
+func _read_part(i: int) -> void:
+	part = i
+	refresh()
+
+
+# --- the attacks, or the levels -----------------------------------------------------
+
+func _attacks() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	if section == "HEROES": return out
 	var seen: Array[String] = []
 	for v: Variant in ArchiveBook.unit(section, id).get("attacks", []) as Array:
-		var atk: Dictionary = v as Dictionary
-		if seen.has(str(atk.get("name", ""))): continue
-		seen.append(str(atk.get("name", "")))
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 14)
-		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		row.add_child(ArchiveArt.text(str(atk.get("name", "")), 30, UiKit.CREAM, false, true))
-		row.add_child(HitMarks.new(atk.get("hits", []) as Array))
-		_read.add_child(row)
+		var n: String = str((v as Dictionary).get("name", ""))
+		if seen.has(n): continue
+		seen.append(n)
+		out.append(v as Dictionary)
+	return out
 
 
-func _heading(txt: String) -> Label:
-	return ArchiveArt.text(txt, 38, UiKit.EMBER, false)
+func _moves(r: Rect2, list: Array[Dictionary]) -> void:
+	var goal: Dictionary = ArchiveBook.goals(section, id)[MOVES_GOAL] as Dictionary
+	if not ArchiveBook.is_reached(id, goal):
+		ScenePage.pic(_lines, "lock", 84.0, Vector2(r.get_center().x - 42.0, r.get_center().y - 74.0))
+		ArchivePaper.ink(_lines, ArchiveBook.goal_text(goal), 32, Rect2(r.position.x, r.get_center().y + 14.0, r.size.x, 46.0), ArchivePaper.RED)
+		return
+	var parry: String = "st_parry_up"
+	var dodge: String = "rl_phantom_feather"
+	var legend: Array = [[{"canParry": true}, [parry, dodge]], [{"canParry": false}, [dodge]]]   # what a mark means: which answers it takes
+	if JSON.stringify(list).contains("\"canDodge\":false"): legend.append([{"canParry": true, "canDodge": false}, [parry]])
+	var key := HBoxContainer.new()
+	key.name = "Key"
+	key.alignment = BoxContainer.ALIGNMENT_CENTER
+	key.add_theme_constant_override("separation", 6)
+	key.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for l: Array in legend:
+		key.add_child(HitMarks.new([l[0]]))
+		for icon: String in l[1] as Array:
+			var pic: TextureRect = UiKit.icon_rect(icon, 44)
+			pic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			key.add_child(pic)
+		var gap := Control.new(); gap.custom_minimum_size.x = 40.0; key.add_child(gap)
+	ScenePage.put(_lines, key, Rect2(r.position.x, r.position.y + 4.0, r.size.x, 50.0))
+	var half: float = r.size.x * 0.5
+	for i: int in range(list.size()):
+		var at := Vector2(r.position.x + half * float(i % 2), r.position.y + 58.0 + MOVE_H * floorf(float(i) / 2.0))
+		var marks := HitMarks.new(list[i].get("hits", []) as Array)
+		var wide: float = marks.custom_minimum_size.x
+		ScenePage.put(_lines, marks, Rect2(at + Vector2(half - 20.0 - wide, 10.0), marks.custom_minimum_size))
+		ArchivePaper.ink(_lines, str(list[i].get("name", "")), 32, Rect2(at, Vector2(half - 30.0 - wide, 62.0)), ArchivePaper.INK, false, false)
 
 
-func _gap(h: float) -> Control:
-	var c := Control.new()
-	c.custom_minimum_size = Vector2(0.0, h)
-	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	return c
+## The way to the next level and the gifts of the milestone levels.
+func _gifts(r: Rect2) -> void:
+	var bar: LevelBar = LevelBar.make(30, 26.0, true)
+	ScenePage.put(_lines, bar, Rect2(r.position.x + 8.0, r.position.y + 6.0, r.size.x - 16.0, 48.0))
+	bar.show_xp(HeroLevels.progress(id))
+	for l: Label in [bar.level_lbl, bar.count_lbl]:
+		l.add_theme_color_override("font_color", ArchivePaper.INK)
+		l.add_theme_constant_override("outline_size", 0)
+		l.add_theme_color_override("font_shadow_color", Color(1.0, 0.93, 0.75, 0.3))
+	var list: Array = HeroLevels.gifts()
+	var step: float = r.size.x / float(maxi(1, list.size()))
+	for i: int in range(list.size()):
+		var g: Dictionary = list[i] as Dictionary
+		var paid: bool = HeroLevels.is_paid(id, g)
+		var box: Panel = _stud("Gift_%d" % int(g["level"]), HeroLevels.is_ready(id, g), paid, Rect2(r.position.x + step * float(i) + 5.0, r.position.y + 62.0, step - 10.0, 158.0))
+		var lv: Label = ArchiveArt.text(str(int(g["level"])), 40, UiKit.GOLD if HeroLevels.level(id) >= int(g["level"]) else UiKit.CREAM)
+		ScenePage.put(box, lv, Rect2(0.0, 6.0, step - 10.0, 52.0))
+		ScenePage.put(box, ArchiveArt.reward(g, paid), Rect2(0.0, 62.0, step - 10.0, 90.0))
 
+
+# --- the foot -----------------------------------------------------------------------
 
 func _open_ids() -> Array[String]:
 	return ArchiveBook.ids(section).filter(func(x: String) -> bool: return ArchiveBook.is_open(section, x))

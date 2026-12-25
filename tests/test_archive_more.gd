@@ -95,7 +95,7 @@ func _screens() -> void:
 		if s == "PRACTICE":
 			(top as ArchiveShelf).read("enemy_malvok")
 			await process_frame
-			chk("the drill lists Malvok's seven attacks", top.find_children("Attack*", "SlateButton", true, false).size() == 7)
+			chk("the drill lists Malvok's seven attacks", top.find_children("Attack*", "Button", true, false).size() == 7)
 		top.close()
 		await process_frame
 	home.queue_free()

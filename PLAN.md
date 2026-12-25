@@ -1130,3 +1130,10 @@
   - Fixed on the way: the emblems of the MODES posters showed through every page opened over them (`ModeTile.mark` had a z_index).
   - Scenery painted by `art_src/ui_modes/scenes.py` at 4 pt a pixel.
   - DoD: on the merged tree every suite except `test_stand_home` and `test_fight_space`, layout in both languages (the tower is checked now too), a bot, data and i18n validation; captures at 16:9 and 19.5:9 (`tools/rig/prep_shot.gd`). Not seen on a phone.
+- [x] **Task 20.104: the ARCHIVE's monsters, heroes and practice on hunter's papers** DONE 2026-12-25
+  - The next pages of the owner's change of structure. Of three layouts they took C: the lists, the page of one enemy or hero and the choice of an attack to train are parchment pinned on the wooden wall, full pages with BACK instead of the X.
+  - The lists (`ArchiveShelf`): a paper each with the likeness, the rank, the kills or wins and the name in ink; a red gem while a reward waits; an enemy not met yet is a black shape. The heroes have large papers, two to a row.
+  - A page (`ArchiveEntry`): the figure on the candle plinth in a window (`ArchiveStage`), the milestones on a line, the story one part at a time (a wax seal for each, a lock on a part still shut), then the attacks with a mark for every hit, or the level bar and the six gifts. What a mark means is told by icons. Nothing scrolls; a long phone gets a larger window and larger writing.
+  - Practice (`ArchiveDrill`): a line for every attack, ALL ATTACKS under the paper.
+  - New shared pieces: `ArchivePage` (a page with the title, BACK and the phone's Back) and `ArchivePaper` (a sheet of any size, the window, writing in ink), painted by `art_src/ui_modes/archive_papers.py` at 4 pt a pixel. No reward, milestone or story text changed.
+  - DoD: every suite, `test_stand_home` and `test_fight_space` too, layout in both languages, a bot, data and i18n validation; captures at 16:9 and 19.5:9 (`tools/rig/archive_foes_shot.gd`). Not seen on a phone.

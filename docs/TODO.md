@@ -5,6 +5,7 @@ Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đ�
 
 **Đổi cấu trúc UI từng màn (Home xong: Task 20.83; Anh hùng xong: Task 20.85; danh sách nhân vật xong: Task 20.86, nâng cấp trang bị xong: Task 20.87; Cửa hàng xong: Task 20.88; Gộp trang bị xong: Task 20.89; Thánh Vật xong: Task 20.91; Trong trận xong: Task 20.92; Kỹ năng xong: Task 20.93; Chế độ xong: Task 20.94; Chọn thưởng xong: Task 20.95; Thư Khố xong: Task 20.96; Thắng, thua xong: Task 20.97; Nhiệm vụ xong: Task 20.98; Điểm danh xong: Task 20.99; Cài đặt, Tạm dừng xong: Task 20.100, 2026-12-25).** Việc còn lại:
 - [ ] Các màn sau, mỗi lần một màn: bảng mốc tầng Vực Thẳm.
+- [ ] Trên Pixel 3: mở Quái vật, Nhân vật và Luyện tập trong Thư Khố, lật truyện bằng con dấu sáp, xem chữ trên giấy có dễ đọc không (Task 20.104).
 - [ ] Trên Pixel 3: mở năm trang trước khi vào chế độ (Truy Nã, Tháp, Dồn Boss, Kho Báu, Nguyền Rủa), chạm tờ lệnh và tầng tháp, xem chữ trên giấy có dễ đọc không (Task 20.102).
 - [ ] Trên Pixel 3: mở Cài đặt và Tạm dừng, chạm icon để tắt tiếng, xổ danh sách ngôn ngữ (Task 20.100).
 - [ ] Trên Pixel 3: xem trang Điểm danh cả tháng, chữ và số ở ô nhỏ có dễ đọc không (Task 20.99).
