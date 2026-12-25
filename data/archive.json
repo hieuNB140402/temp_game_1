@@ -179,7 +179,7 @@
     },
     {
      "title": "The Only Voice",
-     "text": "A statue has no throat. It has a sword arm. Every blow is somebody walled up in the dark, asking to be let out in the one way left to them. When the stone breaks you may hear a sigh. The ash settles, and by morning the wind has carried it back up to the roof."
+     "text": "A statue has no throat. It has a sword arm. Every blow is somebody walled up in the dark, asking to be let out in the one way left to them. When the stone breaks you may hear a sigh. The ash settles, and before long the wind has carried it back up to the roof."
     }
    ]
   },
@@ -269,7 +269,7 @@
     },
     {
      "title": "Holding the Line",
-     "text": "He looked for too long. It came down through the slit of the helmet and stayed where his face had been. His left arm, with nobody beyond it to cover, grew into something else. He still steps forward first, the way he was taught, and waits for the order to fall back. Nobody gave it. When he stops to rest he leaves a gap at his right side, just wide enough for one man and a shield."
+     "text": "He looked for too long. The shadow of it came down through the slit of the helmet and stayed where his face had been. His left arm, with nobody beyond it to cover, grew into something else. He still steps forward first, the way he was taught, and waits for the order to fall back. Nobody gave it. When he stops to rest he leaves a gap at his right side, just wide enough for one man and a shield."
     }
    ]
   },
@@ -341,7 +341,7 @@
     },
     {
      "title": "Iron and Rust",
-     "text": "His oath would not let him leave the door, and it would not let him die. He melted the keys and drove them into his bones one by one, so that nobody could ever make him open that door again. The iron rusted. The bone rotted. The question stayed. When footsteps come near he roars as loud as he can, so that he will not have to answer it."
+     "text": "His oath would not let him leave the door, nor die. He melted the keys and drove them into his bones, one by one, until he was the door himself. Now he guards it wherever he walks. The rusted iron kept growing, into horns, into a tail, into things no man should have. The question stayed. When footsteps come near he roars as loud as he can, so that he will not have to answer it."
     }
    ]
   },
@@ -351,7 +351,7 @@
    "parts": [
     {
      "title": "The First Night",
-     "text": "Vaelor was a knight of dragon blood, and he reached the Rift while the ash was still warm. Everyone else was running the other way. He planted his sword in the broken floor and stood in front of the opening. He meant to hold it until morning. There has been no morning since."
+     "text": "Vaelor was a knight of dragon blood, and he reached the Rift while the ash was still warm. The men sent there before him already lay behind their line of chalk. Everyone else was running the other way. He planted his sword in the broken floor and stood in front of the opening. He meant to hold it until morning. There has been no morning since."
     },
     {
      "title": "Two Faces",
@@ -359,7 +359,7 @@
     },
     {
      "title": "The Weight",
-     "text": "The pull of the Rift has soaked into his blade, and it grows heavier with every swing. He could walk away. But if he stops, he will have to think about the two who bled, and whether the Rift had really made them. So he strikes at everything that comes near and has a face."
+     "text": "The pull of the Rift has soaked into his blade, and it grows heavier with every swing. The Rift has spread, crack by crack, and he follows every crack. He could stop. But then he would have to think about the two who bled, and whether the Rift had really made them. So he strikes at everything that comes near and has a face."
     }
    ]
   },
@@ -1099,7 +1099,7 @@
    "stage": "5-1"
   },
   {
-   "text": "The vanguard of the Bastion Legion still holds its line here. The left side has not given a step. The order to fall back was never heard, so it was never disobeyed. No one in the line has a face any more. When a captain walks past, they all turn their heads to him.",
+   "text": "They got up again, one after another, because nobody had told them to fall back. The vanguard of the Bastion Legion still holds its line here, and the left side has not given a step. No one in the line has a face any more. When a captain walks past, they all turn their heads to him.",
    "stage": "5-2"
   },
   {

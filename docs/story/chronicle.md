@@ -124,7 +124,7 @@ Khi trăng tắt, Ysmera cho khóa cửa, rồi rút ánh sáng của các học
 
 **5-2 Tuyến Đầu Còn Đứng**
 
-Đội tiên phong của Quân Đoàn Thành Lũy vẫn giữ hàng ở đây. Cánh trái chưa lùi một bước. Lệnh rút lui chưa từng được nghe thấy, nên cũng chưa từng bị làm trái. Không còn ai trong hàng có gương mặt. Khi một người đội trưởng đi ngang, tất cả đều quay đầu nhìn theo.
+Họ đã đứng dậy, hết người này đến người khác, vì chưa ai bảo họ rút lui. Đội tiên phong của Quân Đoàn Thành Lũy vẫn giữ hàng ở đây, cánh trái chưa lùi một bước. Không còn ai trong hàng có gương mặt. Khi một người đội trưởng đi ngang, tất cả đều quay đầu nhìn theo.
 
 **5-3 Hàng Ghế Nhân Chứng**
 

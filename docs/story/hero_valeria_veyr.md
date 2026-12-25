@@ -4,7 +4,7 @@ Approved by the owner on 2026-12-23. Source: his design file, with one part adde
 
 *Valeria Veyr, Đao Phủ Đỏ Thẫm*
 
-**Kỵ Sĩ Hắc Kiếm.** Valeria Veyr từng là một trong những kỵ sĩ giỏi nhất của Dòng Tu Thánh Kiếm Đen. Cô ít cầu nguyện, chỉ miệt mài luyện kiếm. Với cô, một nhát chém phải được đo trước khi vung, và mạng người chỉ treo trên nhịp mạch và lưỡi thép.
+**Kỵ Sĩ Hắc Kiếm.** Valeria Veyr từng là một trong những kỵ sĩ giỏi nhất của Dòng Tu Thánh Kiếm Đen. Cha cô, Aldric, dạy cô cầm khiên. Cô chọn kiếm. Với cô, một nhát chém phải được đo trước khi vung, và mạng người chỉ treo trên nhịp mạch và lưỡi thép.
 
 **Nghi Lễ Bị Từ Chối.** Một đêm, Dòng Tu chọn chính đồng đội của cô làm vật tế cho một nghi lễ không ai dám gọi tên. Valeria được lệnh cầm lưỡi kiếm. Cô đặt kiếm xuống bàn thờ và nói không. Đến sáng, giáo hội đã gọi cô là kẻ phản bội.
 

@@ -1,6 +1,6 @@
 # Cốt truyện chung của THƯ KHỐ, đã duyệt 2026-12-23
 
-Chưa có gì trong file này nằm trong game. Khung truyện như bản 1. Truyện của ba hero và Valeria giữ nguyên từng chữ.
+Chưa có gì trong file này nằm trong game. Khung truyện như bản 1. Truyện của các hero đã sửa ba đoạn cho khớp ngày 2026-12-25 (mục "Những điều phải nhớ").
 
 ## 1. Chuyện gì đã xảy ra
 
@@ -27,6 +27,12 @@ Còn thứ ở sau Vết Nứt thì chưa ai nhìn thấy mà kể lại đượ
 - **Chương 4, Nguyệt Thực: Thánh Vực Tàn Nguyệt.** Các linh hồn thoát khỏi Veyrath đi lên quê cũ của Althea. Viện chủ Ysmera đã khóa cửa đêm Nguyệt Thực Đen, rút ánh sáng của các học giả cất vào lồng ngực mình và gọi đó là bảo vệ. Azkarn, học giả đã tính giờ nhật thực cho nghi lễ, thấy ánh sáng ấy lọt qua tường nên tìm đến gặt, đứng đợi ngoài cửa cho tới khi bà mở ra. Khi ông gục, tất cả ánh sáng ấy bay lên, soi rõ một bàn thờ treo phía trên.
 - **Azkarn, Người Giữ Giờ Chết, trùm 4-5** (duyệt 2026-12-25, thay Ysmera trong trận; bà chỉ còn trong truyện). Ông nhìn thẳng vào nhật thực: vành lửa in vào lưng, vầng đen in vào ngực. Ông gặt mọi thứ còn sáng để giờ chín mươi nhịp tim ấy không phải trôi đi.
 - **Mặt trăng ở đâu** (duyệt 2026-12-25). Mặt trăng thật bị Syzareth nuốt, chỉ được buông ra ở 5-5. Vầng trăng trên trời chương 4 là ký ức, cứ lặp lại đêm cuối; dưới hồ 4-3 và trên trượng của Kẻ Gọi Triều Đen chỉ là cái bóng. Nhật Thực Đen (đêm của Aldric) và Nguyệt Thực Đen (đêm của Althea) là hai đêm khác nhau.
+- **Những điều phải nhớ** (duyệt 2026-12-25).
+  - Aldric là cha của Valeria. Ông dạy cô cầm khiên; người ta bảo ông rằng cô là kẻ phản bội, và ông không tin.
+  - Thành lũy, hàng quân trong chiêu của Aldric không phải phép thuật: đó là những người đã ngã xuống, ở trong tro trên giáp ông, và họ tự đến.
+  - Malvok đã thành chính cánh cửa hắn canh, nên có mặt ở mọi nơi; sừng và đuôi là sắt gỉ mọc ra. Vết Nứt lan từng khe, Vaelor đuổi theo từng khe.
+  - Mặt trời thật ở chỗ Syzareth. Trong mũ Kỵ Sĩ Nhật Thực chỉ là cái bóng của nó. Từ Nhật Thực Đen cho tới 5-5 không có buổi sáng nào.
+  - Đội tiên phong đã ngã xuống rồi tự đứng dậy (5-2). Phép của Althea là nguyệt thực, không phải nhật thực. Hình cũng vậy: trăng bạc, trăng máu, trăng tắt chỉ còn viền bạc; không vẽ đĩa đen có vành lửa cho cô.
 - **Chương 5, Nhật Thực: bàn thờ trong Vết Nứt.** Nơi Dòng Tu làm nghi lễ. Morvane, người chủ lễ từng ra lệnh cho Valeria cầm kiếm, đã bước vào khi trời nứt; thứ bên kia không có miệng nên giữ lại miệng của ông. Ông tin nghi lễ thất bại vì còn thiếu một người.
 - **Syzareth, Kẻ Khép Hai Vầng, trùm cuối 5-5** (duyệt 2026-12-24, thay Morvane trong trận). Hai lần trời nứt là một sinh vật đi qua hai cửa: nửa nuốt mặt trời đêm của Aldric, nửa nuốt mặt trăng đêm của Althea. Tiếng gõ là hai nửa gọi nhau, và mỗi trùm hero hạ lại thả linh hồn về phía đó. Morvane chỉ còn trong truyện: người còn thiếu chính là ông.
 - **Kết.** Nhật Thực Đen nằm giữa ngực Syzareth, ở chỗ hai nửa khép vào nhau: mặt trăng đè lên mặt trời và không chịu đi tiếp (2026-12-24, trước đó là một con mắt). Hero thắng, mặt trăng buông mặt trời ra, có một buổi bình minh dài một hơi thở. Tiếng gõ ở 3-4 dừng lại, vì cánh cửa đã mở.

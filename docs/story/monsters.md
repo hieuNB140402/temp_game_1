@@ -14,7 +14,7 @@ Nhật Thực Đen đánh thức đá. Nó đánh thức cả tro. Bên trong m�
 
 **Tiếng kêu duy nhất**
 
-Tượng không có cổ họng. Nó chỉ có cánh tay cầm kiếm. Mỗi nhát chém là một người bị xây kín trong bóng tối, xin được thả ra bằng cách duy nhất còn lại. Khi đá vỡ, có thể nghe thấy một tiếng thở dài. Tro lắng xuống, và đến sáng, gió lại đưa nó trở về mái nhà.
+Tượng không có cổ họng. Nó chỉ có cánh tay cầm kiếm. Mỗi nhát chém là một người bị xây kín trong bóng tối, xin được thả ra bằng cách duy nhất còn lại. Khi đá vỡ, có thể nghe thấy một tiếng thở dài. Tro lắng xuống, và chẳng bao lâu, gió lại đưa nó trở về mái nhà.
 
 ## Lính Giáo Gargoyle
 
@@ -84,7 +84,7 @@ Hắn tỉnh dậy bên dưới những người đã không được che. Bộ 
 
 **Giữ hàng**
 
-Hắn nhìn quá lâu. Nó chui xuống qua khe mũ trụ và ở lại nơi từng là gương mặt hắn. Cánh tay trái, phía không còn ai để che, mọc thành một thứ khác. Hắn vẫn bước lên trước tiên như đã được dạy, và chờ lệnh rút quân. Không ai ra lệnh ấy. Những lúc dừng lại nghỉ, hắn chừa một khoảng trống bên phải mình, vừa đủ cho một người và một tấm khiên.
+Hắn nhìn quá lâu. Cái bóng của nó chui xuống qua khe mũ trụ và ở lại nơi từng là gương mặt hắn. Cánh tay trái, phía không còn ai để che, mọc thành một thứ khác. Hắn vẫn bước lên trước tiên như đã được dạy, và chờ lệnh rút quân. Không ai ra lệnh ấy. Những lúc dừng lại nghỉ, hắn chừa một khoảng trống bên phải mình, vừa đủ cho một người và một tấm khiên.
 
 ## Kẻ Gọi Triều Đen
 
@@ -140,13 +140,13 @@ Người cuối cùng trong khu giam là một nữ tu trẻ. Cô không khóc. 
 
 **Sắt và gỉ**
 
-Lời thề không cho hắn rời cửa, và cũng không cho hắn chết. Hắn nung chảy chùm chìa khóa, đóng từng chiếc vào xương mình, để không ai bắt hắn mở cửa thêm lần nào nữa. Sắt gỉ. Xương mục. Câu hỏi thì vẫn còn. Mỗi khi có tiếng bước chân lại gần, hắn gầm lên thật to, để khỏi phải trả lời.
+Lời thề không cho hắn rời cửa, và cũng không cho hắn chết. Hắn nung chảy chùm chìa khóa, đóng từng chiếc vào xương, cho tới khi chính hắn là cánh cửa. Từ đó hắn đi tới đâu cũng là đang canh cửa. Sắt gỉ cứ mọc thêm, thành sừng, thành đuôi, thành những thứ không người nào nên có. Câu hỏi thì vẫn còn. Mỗi khi có tiếng bước chân lại gần, hắn gầm lên thật to, để khỏi phải trả lời.
 
 ## Vaelor
 
 **Đêm đầu tiên**
 
-Vaelor là một kỵ sĩ mang dòng máu rồng, và hắn đến trước Vết Nứt khi tro còn ấm. Mọi người khác đều đang chạy theo hướng ngược lại. Hắn cắm kiếm xuống nền gạch vỡ và đứng chắn trước khe hở. Hắn định giữ nó đến sáng. Từ đó đến giờ chưa có buổi sáng nào.
+Vaelor là một kỵ sĩ mang dòng máu rồng, và hắn đến trước Vết Nứt khi tro còn ấm. Những người được cử đến trước hắn đã nằm lại sau vạch phấn của họ. Mọi người khác đều đang chạy theo hướng ngược lại. Hắn cắm kiếm xuống nền gạch vỡ và đứng chắn trước khe hở. Hắn định giữ nó đến sáng. Từ đó đến giờ chưa có buổi sáng nào.
 
 **Hai gương mặt**
 
@@ -154,7 +154,7 @@ Thứ đi ra đầu tiên mang gương mặt vợ hắn. Nó biết cả cái t�
 
 **Sức nặng**
 
-Sức hút của Vết Nứt đã ngấm vào lưỡi kiếm, mỗi lần vung lại nặng thêm. Hắn có thể bỏ đi. Nhưng nếu dừng lại, hắn sẽ phải nghĩ về hai người đã chảy máu, và tự hỏi có thật Vết Nứt đã tạo ra họ hay không. Vì thế hắn chém mọi thứ lại gần mà có gương mặt.
+Sức hút của Vết Nứt đã ngấm vào lưỡi kiếm, mỗi lần vung lại nặng thêm. Vết Nứt lan ra từng khe một, và hắn đuổi theo từng khe. Hắn có thể dừng lại. Nhưng khi ấy hắn sẽ phải nghĩ về hai người đã chảy máu, và tự hỏi có thật Vết Nứt đã tạo ra họ hay không. Vì thế hắn chém mọi thứ lại gần mà có gương mặt.
 
 ## Veyrath
 

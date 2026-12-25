@@ -24,9 +24,9 @@
         "parts": [
           {"title": "The Captain of the Vanguard", "text": "Aldric Veyr led the vanguard of the Old Bastion Legion, the soldiers who stood where a wall had fallen. He knew no spells and trusted none. He trusted steel, the weight of a shield, and the comrades who stood shoulder to shoulder behind him."},
           {"title": "The Night of the Black Eclipse", "text": "Then came the Black Eclipse. The sun went out, ash fell like snow, and the whole guard went down in the dark. When a bolt of black thunder struck at his comrades, Aldric stepped in front of it and took the full blow on his shield. It was not enough to save them."},
-          {"title": "The Mark in the Steel", "text": "He was one of the very few who walked out of the ruins, carried by an iron will and by armour that had never broken. The dark violet on his spiked shoulders and the face of his shield is not a power he can call upon. It is the ash of the curse, burned into the steel by the blow he took for others."},
+          {"title": "The Mark in the Steel", "text": "He was one of the very few who walked out of the ruins. The violet on his armour is no magic of his. It is the ash of the curse, from the blow he took for others. The fallen are in that ash. When he raises the shield, their walls and ranks rise with him. He never calls. They come."},
           {"title": "The Oath", "text": "People see a death knight and bar their doors. Aldric does not explain himself. He swore to protect the weak, and the oath did not die with those who heard it. He takes the blow first, on shield and shoulder, and only then does the heavy sword answer."},
-          {"title": "The Road", "text": "Now he walks back into the lands the eclipse left behind, alone where a whole legion once marched. He seeks what put out the sun that night. He does not dream of revenge. He only wants that wall to stand again, even if he is the last stone in it."}
+          {"title": "The Road", "text": "Now he walks back into the lands the eclipse left behind, alone where a whole legion once marched. He seeks what put out the sun that night. He had a daughter in the Order. They told him she was a traitor, and he did not believe it. He only wants that wall to stand again, even if he is the last stone in it."}
         ]
       },
       "gimmick": "The Eclipse Bastion: a heavy sword and a great shield. Parry to build energy, break armour, bleed and weaken the foe, then land 6 to 9 energy blows; Bastion Verdict ends a stunned foe.",
@@ -229,7 +229,7 @@
         "parts": [
           {
             "title": "The Knight of the Black Sword",
-            "text": "Valeria Veyr was among the finest knights of the Order of the Holy Black Sword. She prayed little and trained much. She believed a cut should be measured before it is made, and that a life hangs on nothing but a pulse and the edge of a blade."
+            "text": "Valeria Veyr was among the finest knights of the Order of the Holy Black Sword. Her father Aldric taught her the shield. She chose the sword. She believed a cut should be measured before it is made, and that a life hangs on nothing but a pulse and the edge of a blade."
           },
           {
             "title": "The Rite She Refused",
