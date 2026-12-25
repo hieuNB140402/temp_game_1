@@ -31,7 +31,7 @@ func _initialize() -> void:
 	home = load("res://scenes/home/MainHome.tscn").instantiate() as MainHome
 	root.add_child(home)
 	await _wait(20)
-	test_top_bar(); await test_boost(); await test_shop_ads(); await test_stage(); test_afk(); await test_today_and_goal()
+	test_top_bar(); await test_boost(); await test_shop_ads(); await test_stage(); await test_afk(); await test_today_and_goal()
 	home.queue_free()
 	await _wait(3)
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://test_home_tmp.dat"))
@@ -121,7 +121,8 @@ func test_stage() -> void:
 	chk("no logo on the Home view", hv.get("_logo") == null)
 	chk("no second AFK button, no PACKS: there is no IAP", hv.find_child("AfkBtn", true, false) == null and hv.find_child("IapBtn", true, false) == null)
 	var row: Array = hv.tabs.values()
-	chk("the four screens stand in one row between the name and the stage", row.size() == 4 and row.all(func(b: Button) -> bool: return b.position.y == (row[0] as Button).position.y and b.position.y >= plate.position.y + plate.size.y and b.position.y + b.size.y <= banner.position.y))
+	chk("the four screens are posters of one size, two in a row, between the name and the stage", row.size() == 4 and row.all(func(b: Button) -> bool: return b.size == (row[0] as Button).size and b.position.y >= plate.position.y + plate.size.y and b.position.y + b.size.y <= banner.position.y)
+		and (row[1] as Button).position.y == (row[0] as Button).position.y and (row[2] as Button).position.x == (row[0] as Button).position.x)
 	chk("the hero is not changed on Home", hv.find_child("PrevHeroBtn", true, false) == null and hv.find_child("HeroTapBtn", true, false) == null)
 	for id: String in ["SHOP", "HERO", "MODES", "ARCHIVE"]:
 		(hv.tabs[id] as Button).pressed.emit()
@@ -149,8 +150,10 @@ func test_stage() -> void:
 	if rules != null: rules.free()
 	(home.modes_view.find_child("BackBtn", true, false) as Button).pressed.emit()
 	chk("BACK beside the title of MODES leads home", hv.visible)
-	chk("common edges: PLAY, the banner, AFK to SKILLS and the row of screens", is_equal_approx(play.size.x, banner.size.x) and is_equal_approx(play.position.x, banner.position.x) and is_equal_approx(afk_tab.position.x, play.position.x)
-		and is_equal_approx(skills.position.x + skills.size.x, play.position.x + play.size.x) and is_equal_approx((row[0] as Button).position.x, play.position.x))
+	var card: Control = hv.get("_card")
+	chk("common edges: the card, the posters, AFK and SKILLS", is_equal_approx((row[0] as Button).position.x, card.position.x) and is_equal_approx((row[1] as Button).position.x + (row[1] as Button).size.x, card.position.x + card.size.x)
+		and is_equal_approx(afk_tab.position.x, card.position.x) and is_equal_approx(skills.position.x + skills.size.x, card.position.x + card.size.x))
+	chk("the stage and PLAY stand on the card", card.get_rect().encloses(banner.get_rect()) and card.get_rect().encloses(play.get_rect()))
 	chk("PLAY is the lowest", banner.position.y + banner.size.y < play.position.y)
 	chk("AFK is a full touch target", afk_tab.size.y >= 96.0 and afk_tab.size.x >= 96.0)
 	var got: Array[String] = []
@@ -167,26 +170,22 @@ func test_today_and_goal() -> void:
 	sm.data["claimedQuests"] = {}
 	sm.data["inventory"] = []
 	sm.data["adMilestones"]["weeklyAdsWatched"] = 0   # the ads of the tests before finish a quest of their own
-	chk("a new player: the three modes of the day are locked", ["TREASURE", "BOUNTY", "TRIAL"].all(func(m: String) -> bool: return TodayStrip.left(m) == -1))
+	chk("a new player: the three modes of the day are locked", ["TREASURE", "BOUNTY", "TRIAL"].all(func(m: String) -> bool: return DayModes.left(m) == -1))
 	var g: Dictionary = NextGoalBar.pick()
 	chk("... and the first goal is stage 1-1 with its quest's Gold", str(g["kind"]) == "STAGE" and int(g["need"]) == 1 and str(g["currency"]) == "gold" and int(g["amount"]) == 1500)
 	for i: int in range(1, 6): cleared["1:%d" % i] = true
-	chk("1-5 cleared: a map and three bounties, the tower still locked", TodayStrip.left("TREASURE") == 1 and TodayStrip.left("BOUNTY") == 3 and TodayStrip.left("TRIAL") == -1)
+	chk("1-5 cleared: a map and three bounties, the tower still locked", DayModes.left("TREASURE") == 1 and DayModes.left("BOUNTY") == 3 and DayModes.left("TRIAL") == -1)
 	chk("a finished quest comes first", str(NextGoalBar.pick()["kind"]) == "QUEST")
 	for q: String in ["q_clear_1", "q_clear_3", "q_clear_5"]: sm.data["claimedQuests"][q] = true
 	g = NextGoalBar.pick()
 	chk("then the next stage that opens a mode: 1-10, 5 of 10", str(g["kind"]) == "STAGE" and int(g["have"]) == 5 and int(g["need"]) == 10)
-	hv.today.refresh(); hv.next_goal.refresh()
+	home.call("_refresh_badges")
 	await _wait(3)
-	chk("both strips stand over the hero's head, between the corners", hv.today.position.x >= hv.daily_btn.position.x + hv.daily_btn.size.x and hv.next_goal.position.y >= hv.today.position.y + hv.today.size.y)
-	(hv.today.cells["TRIAL"] as Button).pressed.emit()
-	chk("a locked mode leads to the MODES screen", home.modes_view.visible)
-	home.switch_tab("HOME")
-	(hv.today.cells["BOUNTY"] as Button).pressed.emit()
-	await _wait(3)
-	var boards: Array[Node] = home.find_children("*", "BountySheet", true, false)
-	chk("an open one opens its board", boards.size() == 1)
-	for b: Node in boards: b.queue_free()
+	chk("the goal stands between DAILY and QUESTS", hv.next_goal.position.x >= hv.daily_btn.position.x + hv.daily_btn.size.x and hv.next_goal.position.x + hv.next_goal.size.x <= hv.quests_btn.position.x)
+	var note: Label = (hv.tabs["MODES"] as HomeTile).note
+	chk("the MODES poster tells what is left today: a map and three bounties", DayModes.all_left() == 4 and note.visible and note.text == Loc.t("TODAY: %d LEFT") % 4)
+	hv.set_left(0)
+	chk("nothing left, no note", not note.visible)
 	for st: Dictionary in root.get_node("DataManager").call("get_all_stages"): cleared["%d:%d" % [int(st["chapter"]), int(st["stage"])]] = true
 	sm.data["claimedQuests"]["q_clear_10"] = true
 	chk("everything cleared: the hero's next level", str(NextGoalBar.pick()["kind"]) == "LEVEL")
@@ -197,10 +196,22 @@ func test_today_and_goal() -> void:
 
 func test_afk() -> void:
 	var hv: HomeStageView = home.home_view
-	var amount: Label = (hv.get("_afk_tab") as HomeIconButton).sub_label
+	var amount: Label = (hv.get("_afk_tab") as HomeSlab).sub_label
 	hv.set_afk(0)
 	chk("nothing waiting: a dim +0", amount.text == "+0" and amount.modulate != Color.WHITE)
 	hv.set_afk(28800)
 	chk("a reward waits: a bright +28,800 on the tab", amount.text == "+28,800" and amount.modulate == Color.WHITE)
 	hv.set_afk(0)
 	chk("claimed: dim again", amount.modulate != Color.WHITE)
+	chk("SKILLS counts the filled slots", (hv.get("_skills_btn") as HomeSlab).sub_label.text == "3 / 6")
+	var stm: Node = root.get_node("SkillTreeManager")
+	var who: String = str((root.get_node("SaveManager").get("data") as Dictionary)["roster"]["selectedHeroId"])
+	var taken: String = (stm.call("get_loadout", who) as Array)[0]
+	(hv.get_node("SkillsBtn") as Button).pressed.emit()
+	await _wait(2)
+	stm.call("toggle_equip", who, taken)
+	var tree: Node = home.popup_host.find_children("*", "SkillTreePopup", true, false)[0]
+	tree.call("_on_close")
+	await _wait(2)
+	chk("a skill taken off in the tree is off the count at once", (hv.get("_skills_btn") as HomeSlab).sub_label.text == "2 / 6")
+	stm.call("toggle_equip", who, taken)

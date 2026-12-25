@@ -1014,3 +1014,9 @@
   - The engine logged "Lambda capture at index 0 was freed" now and then (a bot run; every opening of Veyrath's black sun). A waiting lambda held a node that was gone first: `VeyrathNightfallFx.Sun` (the opening sheet frees itself just before the burning one takes over), `FxFlip.play` with a delay, `EyeFire`.
   - Abyss and Trial: the result after a won floor ran on a SceneTree timer, so leaving the battle within about a second called it on the freed screen (a script error). These timers are now children of what they act on (`VfxKit.later`) and go with it.
   - DoD: `tests/test_late_calls.gd` (25 errors and 2 script errors on the old code, 0 now), every suite, bots 21 and 11 clean in a copy.
+
+- [x] **Task 20.83: Home rebuilt around posters** DONE 2026-12-25
+  - Owner: "Giờ tôi sẽ đổi UI (cấu trúc) từng màn 1". Home first: six layouts drawn, he took C; then smaller torches, PLAY in the letters of the posters, and wide AFK CHEST and SKILLS buttons beside the name (of three looks).
+  - The four screens are wide posters (`HomeTile`, `home_posters.png` from `art_src/ui_modes/home_posters.py`). The stage, PLAY and CURSED (a square button, only on a cleared stage) share one card. `HomeSlab`: the waiting gold, the filled skill slots.
+  - The TODAY strip is gone; its sum stands on the MODES poster (`DayModes`). The next goal lies between DAILY and QUESTS.
+  - DoD: every suite, layout in both languages, a bot and data validation in a copy; captures at 1080 x 1920, 1080 x 2340 and 1200 x 1920 (`tools/rig/home_shot.gd`). Not seen on a phone.

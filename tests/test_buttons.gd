@@ -204,7 +204,7 @@ func test_locked_buttons() -> void:
 	host.add_child(cursed)
 	cursed.disabled = true
 	await _wait(3)
-	chk("CursedButton can be locked", ButtonKit.is_dimmed(cursed) and cursed.current_box() != HomeChrome.make("tab_cursed") and _lum(cursed.current_box()) < 0.16)
+	chk("CursedButton can be locked", ButtonKit.is_dimmed(cursed) and _same_fill(cursed.get_theme_stylebox("disabled") as ChamferBox, ButtonKit.box("special", "locked")) and _lum(cursed.get_theme_stylebox("disabled") as ChamferBox) < _lum(cursed.get_theme_stylebox("normal") as ChamferBox))
 	# the hook gives content back only when nobody changed it meanwhile, and connects once however often a kit call restyles the button
 	var own := Button.new()
 	var kid := Label.new()

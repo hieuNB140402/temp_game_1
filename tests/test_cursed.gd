@@ -129,11 +129,11 @@ func test_home() -> void:
 	var banner: Control = hv.get("_banner")
 	hv.set_stage("1-11 Nowhere", false, "NONE", 0, false)
 	var play_at: Rect2 = play.get_rect()
-	chk("no CURSED tab on a stage not cleared", not cursed.visible)
+	chk("no CURSED button on a stage not cleared: PLAY is as wide as the card lets it", not cursed.visible and play.position.x + play.size.x > hv.size.x - 60.0)
 	hv.set_stage("1-3 Bone Yard", false, "NONE", CursedRun.mark(1, 3), CursedRun.available(1, 3))
-	chk("the CURSED tab shows on a cleared stage and moves nothing", cursed.visible and play.get_rect() == play_at)
-	chk("... it hangs under the banner, above PLAY, centred", cursed.position.y < banner.position.y + banner.size.y and cursed.position.y + cursed.size.y <= play.position.y
-		and is_equal_approx(cursed.get_rect().get_center().x, banner.get_rect().get_center().x))
+	chk("the CURSED button shows on a cleared stage beside PLAY, which makes room", cursed.visible and play.position == play_at.position and play.position.x + play.size.x < cursed.position.x
+		and is_equal_approx(cursed.position.y, play.position.y) and is_equal_approx(cursed.position.x + cursed.size.x, play_at.end.x))
+	chk("... under the stage", banner.position.y + banner.size.y <= cursed.position.y)
 	var tags: HBoxContainer = hv.get("_tags")
 	var txt: String = ""
 	for c: Node in tags.get_children(): if c is Label: txt += (c as Label).text

@@ -10,9 +10,9 @@ const IRON: Rect2 = Rect2(0.0, 112.0, 16.0, 20.0)
 const RIM: Vector2 = Vector2(10.5, 3.0)       # the middle of the rim, in the iron's cell
 const COLS: int = 10
 const FPS: float = 18.0
-const PX: float = 8.0                      # an art pixel; the background's is WALL_PX, and the light falls on its pixels
+const PX: float = 6.0                      # an art pixel (the owner had the torches made smaller on 2026-12-25); the background's is WALL_PX, and the light falls on its pixels
 const WALL_PX: float = 4.0
-const REACH: float = 300.0                    # how far the light goes
+const REACH: float = 240.0                    # how far the light goes
 const LUM: Array[float] = [0.96, 0.98, 0.98, 0.96, 0.94, 0.92, 0.94, 0.92, 0.92, 0.96, 1.0, 1.0, 0.98, 0.94, 0.92, 0.92, 0.92, 0.92, 0.88, 0.88, 0.88, 0.92, 0.96, 0.96, 0.92, 0.92, 0.9, 0.86, 0.88, 0.9, 0.94, 0.96, 0.96, 0.98, 0.94, 0.96, 0.96, 0.9, 0.94, 0.96]   # the light of each frame
 const WALL_LIGHT: String = """
 shader_type canvas_item;

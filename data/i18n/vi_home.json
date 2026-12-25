@@ -1,4 +1,6 @@
 {
+ "AFK CHEST": "RƯƠNG AFK",
+ "TODAY: %d LEFT": "HÔM NAY: CÒN %d",
  "Gold": "Vàng",
  "Gem": "Đá quý",
  "Gems": "Đá quý",
@@ -192,10 +194,6 @@
  "WEEKLY BONUS": "THƯỞNG TUẦN",
  "ADS WATCHED THIS WEEK  %d": "AD ĐÃ XEM TUẦN NÀY  %d",
  "%d ADS": "%d AD",
- "TODAY  •  NEW IN %s": "HÔM NAY  •  LÀM MỚI SAU %s",
- "TREASURE": "KHO BÁU",
- "BOUNTY": "TRUY NÃ",
- "TOWER": "THÁP",
  "REWARD READY: %s": "CÓ THƯỞNG: %s",
  "CLEAR %s": "VƯỢT %s",
  "CLEAR %s TO OPEN %s": "VƯỢT %s ĐỂ MỞ %s",

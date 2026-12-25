@@ -1,6 +1,6 @@
 class_name NextGoalBar
 extends Button
-## Home, under the TODAY strip: the one thing most worth doing next, with how far it is and what it pays. In this order: a finished quest
+## Home, between DAILY and QUESTS: the one thing most worth doing next, with how far it is and what it pays. In this order: a finished quest
 ## whose reward waits; the next stage that opens a mode or finishes a quest; the hero's next level. Hidden when nothing is left.
 
 signal picked(goal: Dictionary)
@@ -22,18 +22,20 @@ func _ready() -> void:
 	HomeChrome.states(self, "slate")
 	var hb := HBoxContainer.new()
 	hb.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	hb.offset_left = 46.0; hb.offset_right = -38.0; hb.offset_top = 14.0; hb.offset_bottom = -14.0
+	hb.offset_left = 40.0; hb.offset_right = -36.0; hb.offset_top = 14.0; hb.offset_bottom = -14.0
 	hb.add_theme_constant_override("separation", 18)
 	add_child(hb)
 	var mid := VBoxContainer.new()
 	mid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	mid.alignment = BoxContainer.ALIGNMENT_CENTER
-	mid.add_theme_constant_override("separation", 6)
+	mid.add_theme_constant_override("separation", 4)
 	hb.add_child(mid)
 	_title = Label.new()
-	_title.clip_text = true
+	_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # two lines at most (UiKit.fit_font keeps a longer one in)
+	_title.max_lines_visible = 2
+	_title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_title.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	UiKit.style_label(_title, 26, UiKit.CREAM, 5)
+	UiKit.style_label(_title, 25, UiKit.CREAM, 5)
 	mid.add_child(_title)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 18)
@@ -95,7 +97,7 @@ static func pick() -> Dictionary:
 			continue
 		var opens: Array[String] = []
 		for mode: String in MODE_NAMES:
-			if TodayStrip.stage_of(mode) == key.replace(":", "-"): opens.append(Loc.t(str(MODE_NAMES[mode])))
+			if DayModes.stage_of(mode) == key.replace(":", "-"): opens.append(Loc.t(str(MODE_NAMES[mode])))
 		if opens.is_empty() and not stage_quests.has(key): continue
 		var g: Dictionary = {"kind": "STAGE", "title": Loc.t("CLEAR %s") % key.replace(":", "-"), "have": have, "need": at, "icon": "nav_modes"}
 		if not opens.is_empty(): g["title"] = Loc.t("CLEAR %s TO OPEN %s") % [key.replace(":", "-"), ", ".join(opens.slice(0, 2))]

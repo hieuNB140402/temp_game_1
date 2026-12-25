@@ -3,6 +3,10 @@
 Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đến 15.7, 16.1, 16.2 đang làm). Việc phát hành chi tiết nằm ở
 `docs/release_checklist_android.md`. Ở đây chỉ gom những việc còn dở, theo thứ tự nên làm.
 
+**Đổi cấu trúc UI từng màn (Home xong: Task 20.83, 2026-12-25).** Việc còn lại:
+- [ ] Các màn sau, mỗi lần một màn: Cửa hàng, Anh hùng, danh sách nhân vật, Nâng cấp, Gộp, Cây kỹ năng, Thánh Vật, Chế độ, Thư Khố, trong trận, chọn thưởng, thắng/thua, Điểm danh, Nhiệm vụ, Cài đặt.
+- [ ] Trên Pixel 3: xem Home mới, bấm bốn thẻ tranh và nút NGUYỀN RỦA cạnh CHƠI.
+
 **Tranh của 53 chiêu làm lại cho đỡ rối (Task 20.78, 2026-12-24): đã duyệt, đã vào game.** Việc còn lại:
 - [ ] Trên Pixel 3: xem tranh nhỏ trên nút chiêu trong trận có đủ rõ không.
 

@@ -77,8 +77,6 @@ func _connect_ui() -> void:
 	home_view.stage_step.connect(_shift_stage)
 	home_view.play_pressed.connect(_on_play_pressed)
 	home_view.cursed_pressed.connect(_open_cursed_picker)
-
-	home_view.today.picked.connect(_on_today)
 	home_view.next_goal.picked.connect(_on_goal)
 
 	modes_view.abyss_pressed.connect(_launch_abyss)
@@ -160,8 +158,8 @@ func _refresh_hero_and_stage() -> void:
 	var roster: Dictionary = sm_data.get("roster", {})
 	var hero_id: String = str(roster.get("selectedHeroId", SaveMigration.DEFAULT_HERO))
 	var hero: Dictionary = dm.call("get_hero", hero_id)
-	home_view.hero_name_lbl.text = Loc.up(str(hero.get("name", "Hero")))
-	home_view.hero_role_lbl.text = str(hero.get("archetype", ""))
+	var stm: Node = _root_node("SkillTreeManager")
+	home_view.set_hero(Loc.up(str(hero.get("name", "Hero"))), str(hero.get("archetype", "")), (stm.call("get_loadout", hero_id) as Array).size(), int(stm.call("get_max_loadout", hero_id)))
 	if home_view.hero_preview.unit_id != hero_id: home_view.hero_preview.setup_unit(hero_id, true, false)   # a tab change keeps the hero that stands there
 
 	var prog: Dictionary = sm_data.get("progression", {})
@@ -183,19 +181,10 @@ func _refresh_badges() -> void:
 	home_view.set_daily(bool(dl.get("canClaim", false)) or bool(dl.get("milestoneReady", false)))
 	home_view.quests_btn.dot.visible = DailyTasks.has_waiting()
 	home_view.set_afk(int((rs.call("preview_afk_rewards") as Dictionary).get("gold", 0)))
-	home_view.today.refresh()
+	home_view.set_left(DayModes.all_left())
 	home_view.next_goal.refresh()
 	home_view.set_dot("ARCHIVE", ArchiveBook.has_waiting())
 	home_view.set_dot("HERO", HeroLevels.free_points(str((_root_node("SaveManager").get("data").get("roster", {}) as Dictionary).get("selectedHeroId", ""))) > 0)
-
-
-## A mode on the TODAY strip: its board, or the MODES screen while there is nothing to start (locked, used up, one more for an ad).
-func _on_today(mode: String) -> void:
-	if TodayStrip.left(mode) <= 0: switch_tab("MODES"); return
-	match mode:
-		"TREASURE": modes_view._on_treasure()
-		"BOUNTY": modes_view.open_bounty()
-		"TRIAL": modes_view.open_trial()
 
 
 func _on_goal(goal: Dictionary) -> void:
@@ -220,6 +209,7 @@ func _open_skill_tree() -> void:
 	if not bool(_root_node("SkillTreeManager").call("has_tree", hero_id)):
 		return
 	var popup := SkillTreePopup.new()
+	popup.closed.connect(_refresh_hero_and_stage)   # SKILLS counts the filled slots
 	popup_host.add_child(popup)
 	popup.open_for(hero_id)
 

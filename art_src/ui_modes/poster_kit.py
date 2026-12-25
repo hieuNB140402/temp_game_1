@@ -1,10 +1,11 @@
 """What the posters of the MODES and ARCHIVE screens share: a field of light as flat tones with a 4 x 4 dither, the game's figures, rims, rays and the dark foot."""
+import os
 import sys
 import numpy as np
 from PIL import Image
 
 PROJECT = sys.argv[1]
-N = 160
+N = int(os.environ.get("POSTER_N", "160"))
 Y, X = np.mgrid[0:N, 0:N].astype(float)
 BAYER = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16.0 - 0.47
 DITHER = np.tile(BAYER, (N // 4, N // 4))

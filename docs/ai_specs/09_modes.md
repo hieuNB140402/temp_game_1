@@ -127,9 +127,8 @@ Without the 4-Blessing cap and the Surge, strong builds passed floor 100 in over
 
 ## 4. Cursed Expedition (17.3)
 
-- **Where:** Home, on a stage already cleared, once the mode is open (after 1-10): a violet **CURSED** tab hangs under the
-  stage banner, above PLAY (2026-12-21; it was a square button beside PLAY). It shows and hides without moving anything, and
-  a tap opens the sheet. PLAY itself stays a plain run, one tap.
+- **Where:** Home, on a stage already cleared, once the mode is open (after 1-10): a square violet **CURSED** button stands beside PLAY, under the
+  stage banner (2026-12-25, Task 20.83); PLAY gives it room and fills the card when it is not there. A tap opens the sheet. PLAY itself stays a plain run, one tap.
 - **The sheet** (`CursedPicker`): every Curse of the library (§1) as a row (icon, name, effect, `+N%`); tap to take or drop one,
   at most `cursed.maxCurses` (3), the other rows shut at 3; the total and `START  +N% LOOT` at the bottom (`PICK A CURSE`,
   disabled, with none). It opens with the last pick (save `cursed.last`). START: `ExpeditionManager.start_stage_expedition(ch,

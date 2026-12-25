@@ -91,7 +91,7 @@ func _screens() -> void:
 	home.switch_tab("ARCHIVE")
 	await process_frame
 	var tab: ArchiveTab = home.archive_view
-	chk("the tab shows", tab.visible and (home.home_view.tabs["ARCHIVE"] as HomeIconButton).dot.visible)
+	chk("the tab shows", tab.visible and (home.home_view.tabs["ARCHIVE"] as HomeTile).dot.visible)
 	chk("eight cards, all open", tab.cards.size() == 8 and tab.cards.values().filter(func(b: Button) -> bool: return not b.disabled).size() == 8)
 	var tiles: Array = tab.cards.values()
 	chk("the tiles are one size and each has its own poster", tiles.all(func(b: Button) -> bool: return b.size == (tiles[0] as Button).size) and tab.cards.keys() == ArchiveTab.ORDER)
@@ -111,6 +111,6 @@ func _screens() -> void:
 		for id: String in ArchiveBook.ids(section): ArchiveBook.claim(section, id)
 	shelf.close()
 	await create_timer(0.5).timeout
-	chk("no dot is left", not (home.home_view.tabs["ARCHIVE"] as HomeIconButton).dot.visible)
+	chk("no dot is left", not (home.home_view.tabs["ARCHIVE"] as HomeTile).dot.visible)
 	home.queue_free()
 	await process_frame
