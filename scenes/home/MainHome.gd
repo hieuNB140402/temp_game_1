@@ -27,7 +27,7 @@ var _popups: Dictionary = {}
 func _ready() -> void:
 	FxFlip.release()   # the battle's effect sheets
 	HomeModals.setup(self, settings_modal)
-	_load_home_background()
+	_load_home_background(); AssetLoad.run.clear()   # the last run's fighters
 	_apply_responsive_layout()
 	if get_viewport() != null:
 		get_viewport().size_changed.connect(_apply_responsive_layout)

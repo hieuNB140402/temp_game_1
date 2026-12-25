@@ -11,9 +11,11 @@ config_version=5
 [application]
 
 config/name="Blade Pulse"
-run/main_scene="res://scenes/home/MainHome.tscn"
+run/main_scene="res://scenes/boot/Splash.tscn"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://assets/sprites/app_icon.png"
+boot_splash/bg_color=Color(0.039216, 0.035294, 0.05098, 1)
+boot_splash/show_image=false
 
 [autoload]
 

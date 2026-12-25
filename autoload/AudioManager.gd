@@ -23,6 +23,7 @@ var _pool_idx: int = 0
 var _last_parry_idx: int = -1
 var _break_sfx_armed: bool = true
 var muted: bool = false
+var _loaded: bool = false   # the sound effects are in memory (load_sounds)
 var music_volume: float = 1.0   # 0..1, SaveManager settings.musicVolume (the theme / background music)
 var sfx_volume: float = 1.0     # 0..1, settings.sfxVolume (every sound effect)
 
@@ -32,7 +33,7 @@ func _ready() -> void:
 	load_volumes()
 	_setup_master()
 	_setup_players()
-	_preload_audio()
+	if not AssetLoad.by_splash(get_tree()): load_sounds()   # else the splash screen reads the files first
 	_connect_bus()
 	play_music("theme")
 
@@ -55,6 +56,22 @@ func _setup_master() -> void:
 	var lim := AudioEffectHardLimiter.new()
 	lim.ceiling_db = float(cfg.get("limiterCeilingDb", -1.0)); lim.release = float(cfg.get("limiterReleaseSec", 0.1))
 	AudioServer.add_bus_effect(0, lim)
+
+
+## Every sound effect at once. The splash screen calls it when their files are read; Home and a fight call it for a game that began without one.
+func load_sounds() -> void:
+	if _loaded: return
+	_loaded = true
+	_preload_audio()
+
+
+## The files load_sounds() opens.
+func sound_files() -> Array[String]:
+	var out: Array[String] = []
+	for sname: String in SFX_NAMES: out.append("res://assets/audio/sfx/%s.wav" % sname)
+	for f: String in ResourceLoader.list_directory(PARRY_SFX_DIR): out.append(PARRY_SFX_DIR + f)
+	for v: Variant in (DataManager.get_audio_map().get("sounds", {}) as Dictionary).values(): out.append(str((v as Dictionary).get("file", "")))
+	return out
 
 
 func _preload_audio() -> void:
@@ -116,7 +133,7 @@ func _connect_bus() -> void:
 	bus.connect("player_action_started", _on_player_action_started)
 	bus.connect("player_action_impact", _on_player_action_impact)
 	bus.connect("battle_state_changed", _on_battle_state_changed)
-	bus.connect("home_entered", func() -> void: play_music("theme"))
+	bus.connect("home_entered", func() -> void: load_sounds(); play_music("theme"))
 	_enemy_sfx = EnemySfx.make(play_key)
 	add_child(_enemy_sfx)   # the enemy's own sounds: its rig clips, passives and stagger (data/audio.json "enemies")
 
@@ -275,6 +292,7 @@ func _on_karma_changed(state: Dictionary) -> void:
 func _on_battle_state_changed(new_state: int) -> void:
 	if new_state == BattleFSM.State.BATTLE_INIT:
 		_karma_prev = {}
+		load_sounds()
 		play_music("battle")
 	elif new_state == BattleFSM.State.BATTLE_VICTORY:
 		play_sfx("sfx_victory"); music.duck(true)

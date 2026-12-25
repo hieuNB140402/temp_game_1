@@ -97,12 +97,24 @@ func go(scene_path: String) -> void:
 	tw.tween_property(_fade, "modulate:a", 1.0, FADE_OUT_SEC).set_ease(Tween.EASE_IN)
 	await tw.finished
 	get_tree().paused = false
+	var cover: LoadingScreen = null
+	if scene_path == LoadingScreen.BATTLE:   # a fight: the Loading screen stands while everything the run needs is read
+		cover = LoadingScreen.new()
+		add_child(cover)
+		move_child(cover, 0)
+		_fade.modulate.a = 0.0
+		await cover.fill()
 	while early and ResourceLoader.load_threaded_get_status(scene_path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS: await get_tree().process_frame
 	var packed: PackedScene = ResourceLoader.load_threaded_get(scene_path) as PackedScene if early else null
 	if packed != null: get_tree().change_scene_to_packed(packed)
 	else: get_tree().change_scene_to_file(scene_path)
 	await get_tree().process_frame
 	await get_tree().process_frame
+	if cover != null:
+		await cover.leave()
+		_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_busy = false
+		return
 	var tw2: Tween = create_tween()
 	tw2.tween_property(_fade, "modulate:a", 0.0, FADE_IN_SEC).set_ease(Tween.EASE_OUT)
 	await tw2.finished

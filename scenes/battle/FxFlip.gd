@@ -16,7 +16,8 @@ static var _ink: Dictionary = {}   # id -> the material of a sheet of colour num
 static var _coming: Dictionary = {}   # sheet path -> true: being read on a worker thread (warm)
 static var _todo: Array[String] = []   # warmed effects whose frames are still to be built (_settle)
 static var _reading: Dictionary = {}   # id -> [task, sheet.json once parsed]: read on a worker thread as well
-static var _taste: RID   # the speck _settle shows of the sheet it has just built
+static var hurry: bool = false   # the Loading screen covers the game: _settle builds as many effects a picture as 8 ms allow, instead of one in three pictures
+static var _taste: Array[RID] = []   # the specks _settle shows of the sheets it has just built
 static var _first: Array = []   # what the very first speck is drawn with, kept while it shows
 
 
@@ -43,7 +44,7 @@ static func warm(ids: Array[String]) -> void:
 	var tree: SceneTree = Engine.get_main_loop() as SceneTree
 	if _todo.is_empty() or tree.process_frame.is_connected(_settle): return
 	tree.process_frame.connect(_settle)
-	if _taste.is_valid(): return
+	if not _taste.is_empty(): return
 	var one: ImageTexture = ImageTexture.create_from_image(Image.create_empty(2, 2, false, Image.FORMAT_R8))   # the palette shader is made ready in the picture that loads the battle, where nobody sees it take 0.1 s
 	var mat := ShaderMaterial.new()
 	mat.shader = PALETTE
@@ -52,13 +53,18 @@ static func warm(ids: Array[String]) -> void:
 	_first = [one, mat]
 
 
+## How many warmed effects are still to be built.
+static func left() -> int: return _todo.size()
+
+
 static func _show_speck(tex: Texture2D, region: Rect2, mat: Material) -> void:
 	var root: Window = (Engine.get_main_loop() as SceneTree).root
-	_taste = RenderingServer.canvas_item_create()
-	RenderingServer.canvas_item_set_parent(_taste, root.world_2d.canvas)
-	RenderingServer.canvas_item_set_modulate(_taste, Color(1.0, 1.0, 1.0, 0.01))
-	if mat != null: RenderingServer.canvas_item_set_material(_taste, mat.get_rid())
-	RenderingServer.canvas_item_add_texture_rect_region(_taste, Rect2(root.get_visible_rect().get_center(), Vector2(2.0, 2.0)), tex.get_rid(), region)
+	var speck: RID = RenderingServer.canvas_item_create()
+	_taste.append(speck)
+	RenderingServer.canvas_item_set_parent(speck, root.world_2d.canvas)
+	RenderingServer.canvas_item_set_modulate(speck, Color(1.0, 1.0, 1.0, 0.01))
+	if mat != null: RenderingServer.canvas_item_set_material(speck, mat.get_rid())
+	RenderingServer.canvas_item_add_texture_rect_region(speck, Rect2(root.get_visible_rect().get_center(), Vector2(2.0, 2.0)), tex.get_rid(), region)
 
 
 static func _read(path: String, got: Array) -> void: got[1] = JSON.parse_string(FileAccess.get_file_as_string(path))
@@ -76,14 +82,21 @@ static func _meta(id: String) -> Variant:
 ## Builds the frames of one warmed effect every third picture and shows a speck of it, almost clear, for a moment: its first real use then has nothing left to build
 ## (frames, colours, the shader's pipeline), which cost the first cast of a skill up to 100 ms on the phone.
 static func _settle() -> void:
-	if Engine.get_process_frames() % 3 != 0: return
-	if _taste.is_valid(): RenderingServer.free_rid(_taste); _taste = RID(); _first.clear()
+	if not hurry and Engine.get_process_frames() % 3 != 0: return
+	for r: RID in _taste: RenderingServer.free_rid(r)
+	_taste.clear(); _first.clear()
 	if _todo.is_empty(): (Engine.get_main_loop() as SceneTree).process_frame.disconnect(_settle); return
 	for id: String in _todo:   # not while the threads still read: they need the cores
 		if _reading.has(id) and not WorkerThreadPool.is_task_completed(int((_reading[id] as Array)[0])): return
 		var path: String = _dir(id) + "sheet.png"
 		if _coming.has(path) and ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS: return
-	var next: String = _todo.pop_front()
+	var t0: int = Time.get_ticks_usec()
+	while not _todo.is_empty():
+		_build(_todo.pop_front())
+		if not hurry or Time.get_ticks_usec() - t0 > 8000: return
+
+
+static func _build(next: String) -> void:
 	var sf: SpriteFrames = frames(next)
 	if sf == null: return
 	var at: AtlasTexture = sf.get_frame_texture("default", 0) as AtlasTexture
