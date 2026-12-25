@@ -1,12 +1,9 @@
 class_name GearBag
 extends VBoxContainer
-## The Hero tab's bag, the main area of the tab: a header (INVENTORY, the count, and with `with_tools` the UPGRADE and MERGE buttons),
-## the filter chips (ALL, WEAPON, ARMOR, RING, TALISMAN) and a scrolling grid of gear cells, five to a row. The upgrade screen
-## reuses it (without the tools) as its item picker.
+## A bag of gear: a header (the title, the count), the filter chips (ALL, WEAPON, ARMOR, RING, TALISMAN) and a scrolling grid of gear cells,
+## five to a row. The HERO screen's drawer (BagDrawer) shows it, and the upgrade screen uses it as its item picker.
 
 signal item_pressed(instance_id: String)
-signal upgrade_pressed
-signal merge_pressed
 
 const COLUMNS: int = 5
 const CELL_H: float = 152.0
@@ -18,10 +15,7 @@ const NEXT_CELLS: int = 6
 
 var filter: String = "ALL"
 var selected: String = ""
-var upgrade_btn: SlateButton
-var merge_btn: SlateButton
 
-var _tools: bool
 var _count: Label
 var _chips: Dictionary = {}
 var _scroll: ScrollContainer
@@ -34,8 +28,7 @@ var _items: Array = []
 var _worn: Dictionary = {}
 
 
-func _init(with_tools: bool = true, title: String = "INVENTORY") -> void:
-	_tools = with_tools
+func _init(title: String) -> void:
 	add_theme_constant_override("separation", 8)
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override("separation", 12)
@@ -50,15 +43,9 @@ func _init(with_tools: bool = true, title: String = "INVENTORY") -> void:
 	_count.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	UiKit.style_label(_count, 28, UiTokens.TEXT_MUTED, 5)
 	head.add_child(_count)
-	if with_tools:
-		upgrade_btn = _tool("UpgradeBtn", "UPGRADE", "bolt", upgrade_pressed, "reward")
-		merge_btn = _tool("MergeBtn", "MERGE", "star", merge_pressed, "primary")
-		head.add_child(upgrade_btn)
-		head.add_child(merge_btn)
-	else:
-		var spacer := Control.new()
-		spacer.custom_minimum_size = Vector2(0.0, 48.0)
-		head.add_child(spacer)
+	var spacer := Control.new()
+	spacer.custom_minimum_size = Vector2(0.0, 48.0)
+	head.add_child(spacer)
 	var chips := HBoxContainer.new()
 	chips.add_theme_constant_override("separation", 8)
 	add_child(chips)
@@ -97,14 +84,6 @@ func _init(with_tools: bool = true, title: String = "INVENTORY") -> void:
 	UiKit.style_label(_empty, 26, UiTokens.TEXT_MUTED, 4)
 	stack.add_child(_empty)
 	_paint_chips()
-
-
-func _tool(node_name: String, text_: String, icon: String, sig: Signal, role: String) -> SlateButton:
-	var b: SlateButton = SlateButton.new().setup(text_, icon, role, 26)
-	b.name = node_name
-	b.custom_minimum_size = Vector2(238.0, 96.0)
-	b.pressed.connect(func() -> void: sig.emit())
-	return b
 
 
 ## `items` is the whole bag, `worn` holds the worn instance ids.

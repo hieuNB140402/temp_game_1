@@ -45,6 +45,7 @@ func _initialize() -> void:
 	tab = home.hero_tab_host.get_child(0) as HeroGearTab
 	test_info()
 	test_structure()
+	await test_drawer()
 	await test_picker()
 	test_bag()
 	await test_item_dialog()
@@ -84,14 +85,53 @@ func test_info() -> void:
 
 func test_structure() -> void:
 	var stage: HeroStage = tab.get("_stage") as HeroStage
-	var bag: GearBag = tab.get("_bag") as GearBag
-	chk("one CHANGE HERO button over the hero, clear of the slots; no row of heroes", stage.change_btn.visible and stage.change_btn.position.x > stage.gear["WEAPON"].position.x + stage.gear["WEAPON"].size.x and stage.change_btn.position.x + stage.change_btn.size.x < stage.story_btn.position.x and tab.find_child("Avatar_*", true, false) == null)
-	chk("four gear slots: weapon and armor left, ring and talisman right of the hero", stage.gear.size() == 4 and stage.gear["WEAPON"].position.x < stage.size.x * 0.3 and stage.gear["RING"].position.x > stage.size.x * 0.6 and stage.gear["ARMOR"].position.y > stage.gear["WEAPON"].position.y)
-	chk("the worn weapon and armor fill their slots, ring and talisman are free", (stage.gear["WEAPON"] as GearCell).instance_id == ids[3] and (stage.gear["ARMOR"] as GearCell).instance_id == ids[4] and (stage.gear["RING"] as GearCell).instance_id.is_empty())
-	chk("STATS left and SKILLS right of the plate", stage.stats_btn.position.x < stage.skills_btn.position.x and stage.skills_btn.visible and not stage.skills_btn.disabled)
-	chk("three Relic slots in a row under the plate", (tab.get("_relics") as RelicRow).get_child_count() == 3)
-	chk("the bag is the biggest area and sits under the Relics", bag.size.y > stage.size.y and bag.position.y > (tab.get("_relics") as Control).position.y)
-	chk("the old detail bar is gone", tab.find_child("DetailLbl", true, false) == null and tab.find_child("EquipBtn", true, false) == null)
+	var strip: BagStrip = tab.get("_strip") as BagStrip
+	var cells: Array = stage.gear.values()
+	var clear: Callable = func(c: Control) -> bool: return not stage.change_btn.get_rect().intersects(c.get_rect())
+	chk("one CHANGE HERO button over the hero, clear of the slots; no row of heroes", stage.change_btn.visible and cells.all(clear) and clear.call(stage.relics) and tab.find_child("Avatars", true, false) == null)
+	chk("four gear slots down the left side, one size", cells.size() == 4 and cells.all(func(c: Control) -> bool: return c.position.x == (cells[0] as Control).position.x and c.size == (cells[0] as Control).size and c.position.x < stage.size.x * 0.2)
+		and stage.gear["ARMOR"].position.y > stage.gear["WEAPON"].position.y)
+	chk("three Relic slots down the right side, the story under them", stage.relics.get_child_count() == 3 and stage.relics.position.x > stage.size.x * 0.75 and stage.story_btn.position.y >= stage.relics.position.y + stage.relics.size.y)
+	chk("the worn weapon and armor fill their slots, ring and talisman are free", (stage.gear["WEAPON"] as GearCell).instance_id == ids[3] and (stage.gear["ARMOR"] as GearCell).instance_id == ids[4] and (stage.gear["RING"] as GearCell).instance_id.is_empty() and (stage.gear["TALISMAN"] as GearCell).instance_id.is_empty())
+	chk("STATS left and SKILLS right under the name, over the bag", stage.stats_btn.position.x < stage.skills_btn.position.x and stage.skills_btn.visible and not stage.skills_btn.disabled and stage.position.y + stage.size.y <= strip.position.y)
+	chk("STATS shows HP and ATK, SKILLS the filled slots", stage.stats_btn.sub_label.text.begins_with("HP ") and stage.skills_btn.sub_label.text == "3 / 6")
+	var shown: Array = strip.find_children("*", "GearCell", true, false).filter(func(c: Node) -> bool: return (c as Control).visible)
+	chk("the strip shows six pieces that are not worn, the best first", shown.size() == 6 and (shown[0] as GearCell).instance_id == ids[6] and shown.all(func(c: Node) -> bool: return not (c as GearCell).instance_id in [ids[3], ids[4]]))
+	var hall: Callable = func(tall: float) -> float: return tall - BagStrip.tall_for(tall - HeroGearTab.HALL - 36.0) - 32.0   # what _relayout leaves the hero
+	chk("on a longer screen the strip takes the height: 1, 2, 3 and 4 rows, the hall stays within 40 px", [1596.0, 1836.0, 2016.0, 2196.0].map(func(t: float) -> int: return BagStrip.rows_in(t - HeroGearTab.HALL - 36.0)) == [1, 2, 3, 4]
+		and [1596.0, 1836.0, 2016.0, 2196.0].all(func(t: float) -> bool: return absf(float(hall.call(t)) - HeroGearTab.HALL) <= 40.0))
+	chk("the whole bag is away", not (tab.get("_drawer") as Control).visible)
+
+
+## The drawer: VIEW ALL and a free slot pull it out; the X, Back and leaving the screen put it away; a screen over it leaves it as it was.
+func test_drawer() -> void:
+	var drawer: BagDrawer = tab.get("_drawer") as BagDrawer
+	(tab.find_child("ViewAllBtn", true, false) as Button).pressed.emit()
+	await _wait(14)
+	chk("VIEW ALL pulls out the whole bag", drawer.visible and drawer.bag.find_children("Item_*", "GearCell", true, false).size() == 9)
+	chk("... with what is worn over it", (drawer.find_child("Worn_WEAPON", true, false) as GearCell).instance_id == ids[3])
+	(drawer.find_child("CloseBtn", true, false) as Button).pressed.emit()
+	chk("the X puts it away", not drawer.visible)
+	tab.open_bag()
+	root.propagate_notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	await _wait(2)
+	chk("Back puts it away and stays on HERO", not drawer.visible and home.hero_tab_host.visible)
+	root.propagate_notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	await _wait(2)
+	chk("the next Back leads home", not home.hero_tab_host.visible)
+	home.switch_tab("HERO")
+	tab.open_bag()
+	home.switch_tab("SHOP"); home.switch_tab("HERO")
+	await _wait(2)
+	chk("leaving the screen puts it away", not drawer.visible)
+	tab.open_bag()
+	tab.call("_open_merge")
+	await _wait(6)
+	chk("MERGE covers it", not drawer.visible)
+	(_top("MergeScreen") as GearSheet).close()
+	await _wait(3)
+	chk("... and it is back out after", drawer.visible)
+	tab.put_bag_away()
 
 
 func _pick(hero_id: String) -> void:
@@ -163,7 +203,8 @@ func test_picker() -> void:
 
 
 func test_bag() -> void:
-	var bag: GearBag = tab.get("_bag") as GearBag
+	tab.open_bag()
+	var bag: GearBag = (tab.get("_drawer") as BagDrawer).bag
 	var cells: Array[Node] = bag.find_children("Item_*", "GearCell", true, false)
 	chk("the bag shows every item (9) as a cell", cells.size() == 9)
 	chk("the first cells are the worn ones, marked E", (cells[0] as GearCell).instance_id in [ids[3], ids[4]] and (cells[0].get_child(3) as Control).visible)
@@ -171,10 +212,11 @@ func test_bag() -> void:
 	bag.set_filter("WEAPON")
 	chk("the WEAPON filter keeps weapons only (5)", bag.find_children("Item_*", "GearCell", true, false).size() == 5 or bag.find_children("Item_*", "GearCell", true, false).filter(func(c: Node) -> bool: return not c.is_queued_for_deletion()).size() == 5)
 	bag.set_filter("ALL")
-	chk("the merge dot shows: three iron katanas can be merged", (bag.merge_btn.get_child(bag.merge_btn.get_child_count() - 1) as Control).visible)
+	chk("the merge dot shows: three iron katanas can be merged", (tab.get("_strip") as BagStrip).merge_btn.get_child(-1).visible and (tab.get("_drawer") as BagDrawer).merge_btn.get_child(-1).visible)
 	tab.call("_on_slot_pressed", "RING")
 	chk("a free slot switches the bag's filter to it", bag.filter == "RING")
 	bag.set_filter("ALL")
+	tab.put_bag_away()
 
 
 func test_item_dialog() -> void:

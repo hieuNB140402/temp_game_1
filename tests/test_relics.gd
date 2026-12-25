@@ -266,10 +266,10 @@ func test_commit_and_run() -> void:
 func test_ui() -> void:
 	setup({"rl_broken_bell": 2, "rl_cursed_crown": 1}, 2)
 	RelicVault.unequip(1)
-	var row := RelicRow.new()
+	var row := RelicSlots.new()
 	root.add_child(row)
 	row.refresh()
-	chk("the Hero tab row has 3 slots", row.get_child_count() == 3)
+	chk("the HERO screen has 3 slots", row.get_child_count() == 3)
 	chk("slot 3 is closed", (row.get_child(2) as Button).disabled)
 	var popup := RelicPopup.new()
 	root.add_child(popup)

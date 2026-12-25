@@ -1,11 +1,12 @@
 class_name HomeSlab
 extends Button
-## A wide stone button of Home, beside the hero's name: its picture at the left, what it is and under that what waits there. AFK chest and SKILLS.
+## A wide stone button: its picture at the left, what it is and under that what waits there. AFK chest and SKILLS on Home, STATS and SKILLS on HERO.
 
 const PICTURE: float = 92.0
 const EDGE: float = 24.0
 
 var sub_label: Label
+var dot: TextureRect
 
 
 func _init(node_name: String, icon: String, title: String) -> void:
@@ -30,6 +31,7 @@ func _init(node_name: String, icon: String, title: String) -> void:
 	words.add_child(ArchiveArt.text(title, 24, UiKit.CREAM, false))
 	sub_label = ArchiveArt.text("", 28, UiKit.GOLD, false)
 	words.add_child(sub_label)
+	dot = ArchiveArt.dot(self, false)
 
 
 ## The gold face: something waits.

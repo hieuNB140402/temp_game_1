@@ -219,6 +219,10 @@ func _hero_states(tag: String, sc: Node, safe: Rect2) -> void:
 	tab.refresh()
 	await _wait(10)
 	_check(sc, safe, "%s hero/full bag" % tag)
+	tab.open_bag()
+	await _wait(14)
+	_check(tab.get("_drawer"), safe, "%s hero/the bag pulled out" % tag)
+	tab.put_bag_away()
 	var host: Node = sc.get("popup_host")
 	var opens: Dictionary = {"item dialog": func() -> void: tab.call("_open_item", ids[1]), "worn item dialog": func() -> void: tab.call("_open_item", ids[3]),
 			"stats dialog": func() -> void: tab.call("_on_stats_pressed"), "story dialog": func() -> void: tab.set("_viewed_hero_id", "hero_hellfire_samurai"); tab.call("_on_story_pressed"), "upgrade screen": func() -> void: tab.call("_open_upgrade", ids[3]), "hero list": func() -> void: tab.call("_open_picker"),

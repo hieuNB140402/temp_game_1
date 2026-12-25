@@ -149,7 +149,7 @@ func _top(n: Node, p: Vector2) -> Control:
 func g_bag() -> void:
 	rich_save()
 	for i: int in 60: im.call("add_equipment_instance", "eq_katana_r", 1 + i % 9, false)
-	await make_home("HERO"); await probe("bag")
+	hero_tab(await make_home("HERO")).open_bag(); await _wait(14); await probe("bag")
 
 
 func g_skills() -> void:
@@ -176,7 +176,7 @@ func g_story() -> void:
 func g_relic() -> void:
 	rich_save()
 	var home: MainHome = await make_home("HERO")
-	home.find_children("*", "RelicRow", true, false)[0].call("open_slot", 0)
+	home.find_children("*", "RelicSlots", true, false)[0].call("open_slot", 0)
 	await _wait(24); await probe("relic")
 
 

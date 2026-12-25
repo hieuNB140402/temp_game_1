@@ -20,7 +20,7 @@ func open_for(new_instance_id: String = "") -> void:
 	_card = VBoxContainer.new()
 	_card.add_theme_constant_override("separation", 12)
 	body.add_child(_card)
-	_bag = GearBag.new(false, "YOUR GEAR")
+	_bag = GearBag.new("YOUR GEAR")
 	_bag.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_bag.item_pressed.connect(_select)
 	body.add_child(_bag)

@@ -3,7 +3,7 @@
 Task 17.1, the first piece of the endgame (Relics, then Endless Abyss, then Trial Tower), decided with the owner on 2026-12-18.
 Relics are kept items that change how a fight plays, apart from the 4 gear slots. The numbers live in `data/relics.json`; the save
 side in `autoload/RelicVault.gd` (static, not an autoload); the fight side in `scenes/battle/RelicEffects.gd` (`BattleFSM.relics`,
-rebuilt every fight); the screens in `scenes/home/RelicRow.gd`, `RelicPopup.gd` (Hero tab) and `scenes/battle/RelicHud.gd`.
+rebuilt every fight); the screens in `scenes/home/RelicSlots.gd`, `RelicPopup.gd` (Hero tab) and `scenes/battle/RelicHud.gd`.
 Tests: `tests/test_relics.gd`. Data checks: `.agents/skills/content-balancing/scripts/validate_relics.py`.
 
 ## 1. Slots
@@ -47,7 +47,7 @@ Tests: `tests/test_relics.gd`. Data checks: `.agents/skills/content-balancing/sc
 
 ## 4. Screens
 
-- Hero tab: a row of 3 Relic slots under the name plate (slate frames; a closed slot shows its unlock text). A tap opens the Relic list for that slot: owned Relics first (level, rarity,
+- HERO screen: a column of 3 Relic slots at the hero's right (picture and level; a closed slot shows its unlock text). A tap opens the Relic list for that slot: owned Relics first (level, rarity,
   slot, what it does, the next level in green, EQUIP / MOVE HERE / TAKE OUT, UPGRADE with its cost), then the ones not found yet, dimmed.
 - Battle: the equipped Relics' icons sit at the right of the stance line on the hero's card. When one acts, its icon pops and its
   name (rarity colour) and what it did rise above the hero or the enemy, above the combat words.

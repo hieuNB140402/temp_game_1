@@ -1,17 +1,15 @@
 class_name HeroGearTab
 extends Control
-## The Hero tab, laid out like Home (owner's brief, 2026-12-21): the hero on the dais under the CHANGE HERO
-## button (HeroPicker: the list of heroes, where a locked one is bought or tried), between his four gear slots with STATS and SKILLS on the name plate (HeroStage), the three Relic
-## slots, and the bag as the main area (GearBag). A tap on a piece of gear opens its dialog (ItemDialog); UPGRADE and MERGE are two
-## screens of their own (UpgradeScreen, MergeScreen).
+## The HERO screen (PLAN Task 20.85): the hall with the hero, everything worn at his sides, STATS and SKILLS (HeroStage); at its foot the bag as one
+## row (BagStrip), whose VIEW ALL pulls out the whole bag (BagDrawer). CHANGE HERO opens the list of heroes (HeroPicker), where a locked one is
+## bought or tried; a tap on a piece of gear opens its dialog (ItemDialog); UPGRADE and MERGE are screens of their own (UpgradeScreen, MergeScreen).
 ## Everything is placed by `_relayout`; on a short screen the page scrolls instead of squeezing.
 
 signal back_pressed
 
-const RELIC_H: float = 120.0
-const GAP: float = 10.0
 const MARGIN: float = 18.0
-const PAGE_MIN: float = 1190.0
+const HALL: float = 1186.0       # the hero, his slots, his name, STATS and SKILLS
+const PAGE_MIN: float = 1290.0
 
 var _viewed_hero_id: String = SaveMigration.DEFAULT_HERO
 var _pending_trial_hero: String = ""
@@ -22,8 +20,9 @@ var _scroll: ScrollContainer
 var _page: Control
 var _stage: HeroStage
 var _picker: HeroPicker
-var _relics: RelicRow
-var _bag: GearBag
+var _strip: BagStrip
+var _drawer: BagDrawer
+var _in_slots: Dictionary = {}   # slot -> the item in it ({} when free)
 
 
 func _ready() -> void:
@@ -54,18 +53,24 @@ func _ready() -> void:
 	_stage.slot_pressed.connect(_on_slot_pressed)
 	_stage.change_pressed.connect(_open_picker)
 	_page.add_child(_stage)
-	_relics = RelicRow.new()
-	_relics.changed.connect(refresh)
-	_page.add_child(_relics)
-	_bag = GearBag.new()
-	_bag.item_pressed.connect(_open_item)
-	_bag.upgrade_pressed.connect(_open_upgrade.bind(""))
-	_bag.merge_pressed.connect(_open_merge)
-	_page.add_child(_bag)
+	_stage.relics.changed.connect(refresh)
+	_strip = BagStrip.new()
+	_strip.open_pressed.connect(open_bag)
+	_strip.item_pressed.connect(_open_item)
+	_page.add_child(_strip)
+	_drawer = BagDrawer.new()
+	_drawer.slot_pressed.connect(_on_slot_pressed)
+	add_child(_drawer)
+	_drawer.bag.item_pressed.connect(_open_item)
+	for from: Control in [_strip, _drawer]:
+		from.connect("upgrade_pressed", _open_upgrade.bind(""))
+		from.connect("merge_pressed", _open_merge)
 	var bus: Node = get_tree().root.get_node("EventBus")
 	bus.connect("ad_reward_granted", _on_ad_rewarded)
 	bus.connect("currencies_updated", func(_c: Dictionary) -> void: _queue_refresh())
-	visibility_changed.connect(func() -> void: if is_visible_in_tree() and _column.visible: refresh())
+	visibility_changed.connect(func() -> void:
+		if not is_visible_in_tree(): _drawer.close()
+		elif _column.visible: refresh())
 	_page.resized.connect(_relayout)
 	_viewed_hero_id = str(_root("SaveManager").get("data").get("roster", {}).get("selectedHeroId", SaveMigration.DEFAULT_HERO))
 	refresh()
@@ -82,9 +87,11 @@ func _queue_refresh() -> void:
 
 ## A full screen over the tab: the tab stops drawing until the screen closes.
 func _cover(screen: GearSheet) -> void:
+	var bag_out: bool = put_bag_away()
 	_column.visible = false
 	screen.closed.connect(func() -> void:
 		_column.visible = true
+		if bag_out: open_bag()
 		refresh())
 
 
@@ -98,38 +105,49 @@ func refresh() -> void:
 	_stage.change_btn.visible = heroes.size() > 1
 	var hero: Dictionary = dm.call("get_hero", _viewed_hero_id)
 	_locked = not HeroUnlock.is_open(hero)
-	_stage.set_hero(hero, _locked)
-	_stage.skills_btn.disabled = _locked or not bool(_root("SkillTreeManager").call("has_tree", _viewed_hero_id))
 	var im: Node = _root("InventoryManager")
+	var stm: Node = _root("SkillTreeManager")
+	_stage.set_hero(hero, _locked, CombatFormula.load_hero_combat_stats(dm, im, _viewed_hero_id)["stats"] as Dictionary, (stm.call("get_loadout", _viewed_hero_id) as Array).size(), int(stm.call("get_max_loadout", _viewed_hero_id)))
+	_stage.skills_btn.disabled = _locked or not bool(stm.call("has_tree", _viewed_hero_id))
 	var map: Dictionary = im.call("get_equipped_map")
-	var in_slots: Dictionary = {}
 	for slot: String in GearInfo.SLOTS:
 		var iid: String = str(map.get(slot, ""))
-		in_slots[slot] = im.call("get_item_instance", iid) if not iid.is_empty() else {}
-	_stage.set_gear(in_slots)
-	_relics.refresh()
-	_bag.set_items(im.call("get_inventory"), GearInfo.worn())
-	_bag.merge_btn.set_dot(not GearInfo.merge_groups().is_empty())
+		_in_slots[slot] = im.call("get_item_instance", iid) if not iid.is_empty() else {}
+	_stage.set_gear(_in_slots)
+	_stage.relics.refresh()
+	_strip.set_items(im.call("get_inventory"), GearInfo.worn())
+	for b: SlateButton in [_strip.merge_btn, _drawer.merge_btn]: b.set_dot(not GearInfo.merge_groups().is_empty())
+	_fill_drawer()
 	_relayout()
 
 
-## Everything placed by hand: stage, relics, then the bag takes what is left.
+## The strip at the foot, the hall over it. The hall is HALL high at most: on a long screen the strip takes the rest.
 func _relayout() -> void:
-	if _bag == null or _page.size.x < 300.0:
+	if _strip == null or _page.size.x < 300.0:
 		return
 	var w: float = _page.size.x
-	var h: float = _page.size.y
-	var inner: float = w - MARGIN * 2.0
-	var y: float = 8.0
-	var stage_h: float = clampf(h * 0.34 + 100.0, 564.0, 740.0)
-	_stage.position = Vector2(0.0, y)
-	_stage.size = Vector2(w, stage_h)
-	y += stage_h + GAP
-	_relics.position = Vector2(MARGIN, y)
-	_relics.size = Vector2(inner, RELIC_H)
-	y += RELIC_H + GAP
-	_bag.position = Vector2(MARGIN, y)
-	_bag.size = Vector2(inner, maxf(0.0, h - y - 8.0))
+	var tall: float = BagStrip.tall_for(_page.size.y - HALL - 36.0)
+	var foot: float = _page.size.y - tall - 14.0
+	_stage.position = Vector2(0.0, 4.0)
+	_stage.size = Vector2(w, foot - 18.0)
+	_strip.position = Vector2(MARGIN, foot)
+	_strip.size = Vector2(w - MARGIN * 2.0, tall)
+
+
+func open_bag(filter: String = "") -> void:
+	_drawer.open(filter)
+	_fill_drawer()
+
+
+## Back and leaving the screen put the bag away; false when it was not out.
+func put_bag_away() -> bool:
+	var was: bool = _drawer.visible
+	_drawer.close()
+	return was
+
+
+func _fill_drawer() -> void:
+	if _drawer.visible: _drawer.set_items(_root("InventoryManager").call("get_inventory"), GearInfo.worn(), _in_slots)
 
 
 ## The list of heroes: a pick replaces the hero on show, UNLOCK buys one with Gems (the Shop's BUY: HeroUnlock), FREE TRIAL plays an ad.
@@ -209,12 +227,12 @@ func _on_skill_tree_pressed() -> void:
 	popup.closed.connect(refresh)
 
 
-## A worn slot opens that item's dialog; a free slot switches the bag to that kind of gear.
+## A worn slot opens that item's dialog; a free slot pulls out the bag with that kind of gear.
 func _on_slot_pressed(slot: String) -> void:
 	var map: Dictionary = _root("InventoryManager").call("get_equipped_map")
 	var iid: String = str(map.get(slot, ""))
 	if iid.is_empty():
-		_bag.set_filter(slot)
+		open_bag(slot)
 	else:
 		_open_item(iid)
 
@@ -242,7 +260,7 @@ func _open_merge() -> void:
 
 
 func open_relic_slot(i: int) -> void:
-	_relics.open_slot(i)
+	_stage.relics.open_slot(i)
 
 
 func _root(node_name: String) -> Node:

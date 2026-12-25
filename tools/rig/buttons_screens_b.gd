@@ -16,7 +16,7 @@ func _groups() -> Array[String]: return ["hero", "items", "skills"]
 
 
 func _bag(tab: HeroGearTab) -> GearBag:
-	return tab.get("_bag") as GearBag
+	return (tab.get("_drawer") as BagDrawer).bag
 
 
 func g_hero() -> void:
@@ -24,10 +24,12 @@ func g_hero() -> void:
 	var home: MainHome = await make_home("HERO")
 	var tab: HeroGearTab = hero_tab(home)
 	snap(21, "hero_tab")
+	tab.open_bag()
 	_bag(tab).set_filter("WEAPON")
 	await _wait(10)
 	snap(22, "hero_tab_weapon")
 	_bag(tab).set_filter("ALL")
+	tab.put_bag_away()
 	tab.call("_open_picker")
 	await _wait(14)
 	snap(23, "hero_list")

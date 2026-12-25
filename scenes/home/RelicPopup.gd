@@ -92,7 +92,7 @@ func _card(d: Dictionary) -> PanelContainer:
 	var rarity: String = str(d.get("rarity", "COMMON"))
 	var name_lbl := Label.new()
 	name_lbl.text = "%s   %s" % [Loc.t(str(d.get("name", ""))), ("Lv.%d/%d" % [lvl, RelicVault.max_level()]) if lvl > 0 else Loc.t("NOT FOUND")]
-	UiTokens.style(name_lbl, "body", RelicRow.RARITY_COL.get(rarity, UiTokens.TEXT) as Color)
+	UiTokens.style(name_lbl, "body", RelicSlots.RARITY_COL.get(rarity, UiTokens.TEXT) as Color)
 	body.add_child(name_lbl)
 	var where: String = ""
 	var at: int = eq.find(id)

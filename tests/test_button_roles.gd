@@ -203,7 +203,11 @@ func t_hero() -> void:
 	a.expect("Hero tab", tab, "UPGRADE", "reward")
 	a.expect("Hero tab", tab, "MERGE", "primary")
 	a.expect("Hero tab", tab, "CHANGE HERO", "primary")
+	tab.open_bag()
+	await a.wait(14)
+	a.screen("the bag pulled out", tab.get("_drawer") as Control, true)
 	a.chk("Hero tab: the chip picked is the selected face, a bag cell is a card", tab.find_child("Chip_ALL", true, false).get_theme_stylebox("normal") == ButtonKit.box("secondary", "selected"))
+	tab.put_bag_away()
 	tab.call("_open_picker")
 	await a.wait(14)
 	var pick: HeroPicker = home.popup_host.find_children("*", "HeroPicker", true, false)[0] as HeroPicker

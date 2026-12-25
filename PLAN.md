@@ -1020,3 +1020,10 @@
   - The four screens are wide posters (`HomeTile`, `home_posters.png` from `art_src/ui_modes/home_posters.py`). The stage, PLAY and CURSED (a square button, only on a cleared stage) share one card. `HomeSlab`: the waiting gold, the filled skill slots.
   - The TODAY strip is gone; its sum stands on the MODES poster (`DayModes`). The next goal lies between DAILY and QUESTS.
   - DoD: every suite, layout in both languages, a bot and data validation in a copy; captures at 1080 x 1920, 1080 x 2340 and 1200 x 1920 (`tools/rig/home_shot.gd`). Not seen on a phone.
+
+- [x] **Task 20.85: the HERO screen rebuilt as a hall** DONE 2026-12-25
+  - The second screen of the owner's change of structure. Of three layouts he took C: the hero large in the middle, the four worn pieces of gear down the left, the three Relics and the story down the right, STATS and SKILLS under his name.
+  - The bag is one row of the best pieces not worn (`BagStrip`); VIEW ALL, a tap on the card or a free slot pulls out the whole bag (`BagDrawer`), the X, a tap outside or the phone's Back puts it away. The bag fills itself only while it is out.
+  - Owner: on a long phone the bag gets the extra height (2 to 5 rows), so that the hero stays between his gear and his Relics (`HeroGearTab.HALL`).
+  - STATS shows HP and ATK, or the points to spend on a gold face; SKILLS the filled slots. `RelicRow` became `RelicSlots`.
+  - DoD: every suite, layout in both languages, a bot and data validation in a copy; captures at 16:9, 18:9, 19.5:9, 21:9 and 1200 x 1920 (`tools/rig/hero_shot.gd`). Not seen on a phone.
