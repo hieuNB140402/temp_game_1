@@ -92,10 +92,11 @@ func _screens() -> void:
 	await process_frame
 	var tab: ArchiveTab = home.archive_view
 	chk("the tab shows", tab.visible and (home.home_view.tabs["ARCHIVE"] as HomeTile).dot.visible)
-	chk("eight cards, all open", tab.cards.size() == 8 and tab.cards.values().filter(func(b: Button) -> bool: return not b.disabled).size() == 8)
-	var tiles: Array = tab.cards.values()
-	chk("the tiles are one size and each has its own poster", tiles.all(func(b: Button) -> bool: return b.size == (tiles[0] as Button).size) and tab.cards.keys() == ArchiveTab.ORDER)
-	(tab.cards["MONSTERS"] as Button).pressed.emit()
+	chk("eight cards, all open", tab.tiles.size() == 8 and tab.tiles.values().all(func(t: ModeTile) -> bool: return t.can_start and not t.disabled))
+	chk("every section has a poster of its own", (ArchiveBook.cfg()["sections"] as Array).all(func(s: Dictionary) -> bool: return tab.tiles.has(s["id"]) and ModePoster.ARCHIVE_CELLS.has(s["id"])))
+	chk("the count and the gem of a reward", (tab.tiles["MONSTERS"] as ModeTile).marks() == ["1/%d" % ArchiveBook.ids("MONSTERS").size()] and (tab.tiles["MONSTERS"] as ModeTile).gem.visible and not (tab.tiles["RELICS"] as ModeTile).gem.visible)
+	chk("... the fights won, and nothing on PRACTICE", (tab.tiles["RECORDS"] as ModeTile).marks() == ["12"] and (tab.tiles["PRACTICE"] as ModeTile).marks().is_empty())
+	(tab.tiles["MONSTERS"] as Button).pressed.emit()
 	await process_frame
 	var shelf: ArchiveShelf = home.popup_host.get_child(home.popup_host.get_child_count() - 1) as ArchiveShelf
 	chk("an unmet enemy is shut", (shelf.find_child("Cell_enemy_vaelor", true, false) as Button).disabled)

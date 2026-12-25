@@ -1,6 +1,6 @@
 class_name ModeTile
 extends Button
-## A game mode as a poster that is one button (the MODES screen): its name on the dark foot, what is left or done there in the corner (`set_marks`: the mode's
+## A game mode, or a section of the ARCHIVE, as a poster that is one button: its name on the dark foot, what is left or done there in the corner (`set_marks`: the mode's
 ## emblem and a number), and a "more" button for its rules. A mode that is shut is dark, with a lock and what opens it; one with nothing left for now is half
 ## dark. `call_out` hangs a red gem in the other corner: something there waits. Everything on it grows with `zoom` (the screen's width).
 
@@ -25,14 +25,14 @@ var _marks: HBoxContainer
 var _lock: VBoxContainer
 
 
-func setup(mode_id: String, icon: String, title: String, desc_text: String) -> ModeTile:
+func setup(mode_id: String, icon: String, title: String, desc_text: String = "") -> ModeTile:
 	mode = mode_id
 	icon_name = icon
 	desc = desc_text
 	name = "Mode_%s" % mode_id
 	focus_mode = Control.FOCUS_NONE
 	clip_contents = true
-	ButtonKit.card(self, "a game mode: the whole poster opens it")
+	ButtonKit.card(self, "a poster: the whole of it opens what it shows")
 	var bed := ColorRect.new()
 	bed.color = Color("0b0a0e")
 	bed.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -65,6 +65,7 @@ func setup(mode_id: String, icon: String, title: String, desc_text: String) -> M
 	add_child(more)
 	more.name = "More"
 	more.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)   # over the end of the name: the corner above is the gem's
+	more.visible = not desc.is_empty()   # nothing to tell: no button
 	gem = Gem.new()
 	add_child(gem)
 	return self
@@ -80,7 +81,7 @@ func _ready() -> void:
 
 
 func _fit() -> void:
-	var cell: Rect2 = ModePoster.CELLS[mode]
+	var cell: Rect2 = ModePoster.cell_of(mode)
 	var px: float = PX * zoom
 	var shown := Vector2(minf(cell.size.x, floorf((size.x - RIM) / px)), minf(cell.size.y, floorf((size.y - RIM) / px)))
 	if shown.x <= 0.0 or shown.y <= 0.0: return
@@ -100,7 +101,7 @@ func _fit() -> void:
 
 func set_zoom(z: float) -> void:
 	zoom = z
-	custom_minimum_size.y = roundf(((ModePoster.CELLS[mode] as Rect2).size.y * PX + RIM) * z)
+	custom_minimum_size.y = roundf((ModePoster.cell_of(mode).size.y * PX + RIM) * z)
 	_fit()
 
 

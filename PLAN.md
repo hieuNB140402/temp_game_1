@@ -1084,3 +1084,9 @@
   - The Crossroads and the Contract no longer open the modal over a black screen. While the Bonfire's ad plays no other card can be tapped; if the ad comes to nothing the cards are free again. No number changed.
   - Not changed: the Abyss's milestone list, the Treasure events and the result dialogs keep the old modal.
   - DoD: on the merged tree every suite except `test_stand_home` and `test_fight_space`, layout in both languages, a bot, data and i18n validation; captures at 16:9, 20:9 and a tablet (`tools/rig/buttons_screens_d.gd` `expedition`). Not seen on a phone.
+- [x] **Task 20.96: the ARCHIVE in four groups** DONE 2026-12-25
+  - The next screen of the owner's change of structure. Of three layouts he took B, the look of the MODES screen: large posters in groups, THE LIVING AND THE DEAD (Monsters, Characters, a whole row each), LEGENDS (Chronicle, Relics), DEEDS (Achievements, Records) and THE CRAFT OF WAR (Practice, Effect Dictionary).
+  - A poster is one `ModeTile`: its name, its emblem and how much is open ("8/13"; the fights won for the Records), and the red gem while a reward waits. The lines of words are gone. The sections themselves are unchanged, and so is every reward.
+  - `PosterPage` is the page both screens stand on: title and BACK stay, the posters grow with the width and scroll. `ModePoster.ARCHIVE_CELLS` holds the places on the sheet.
+  - The eight posters are painted again at 4 pt a pixel (`archive_posters.py`); the monsters' one gained Malvok and the Lantern Warlock.
+  - DoD: on the ported tree every suite except `test_stand_home` and `test_fight_space`, layout in both languages, a bot, data and i18n validation; captures at 16:9, 19.5:9 and a tablet (`tools/rig/archive_shot.gd`). Not seen on a phone.

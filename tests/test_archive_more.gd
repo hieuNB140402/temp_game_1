@@ -88,7 +88,7 @@ func _screens() -> void:
 	await process_frame
 	home.switch_tab("ARCHIVE")
 	for s: String in ["FEATS", "RECORDS", "LEXICON", "CHRONICLE", "RELICS", "PRACTICE"]:
-		(home.archive_view.cards[s] as Button).pressed.emit()
+		(home.archive_view.tiles[s] as Button).pressed.emit()
 		await process_frame
 		var top: GearSheet = home.popup_host.get_child(home.popup_host.get_child_count() - 1) as GearSheet
 		chk("%s opens" % s, top != null and top.find_children("*", "Label", true, false).size() > 6)

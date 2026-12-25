@@ -7,7 +7,7 @@ Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
   encryption, safe area). It also says which spec in `docs/ai_specs/` to read for each feature.
 - `.claude/rules/scene-files.md`: before hand-editing `.tscn`, `.tres`, `.uid`, `project.godot` or `export_presets.cfg`.
-- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.95).
+- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.96).
 - `docs/TODO.md`: what is still open, in Vietnamese.
 
 ## Working with the owner
@@ -263,7 +263,7 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
   The owner's taste: majestic, so legs dead still when he stands and no step back when hit; he glides, never walks; fear from stillness, then a sudden rush. Darkness that swallows light, each state in its own colours; his limbs look like the picture and never leave his body; the theme is the eclipse, not eyes; no effect cut by the edge of its square.
   His blows are a deep, distorted void that is sucked back in; short dry knocks sounded "like two pieces of wood".
 
-**The ARCHIVE tab, THƯ KHỐ (PLAN Task 20.27, 2026-12-23):** it replaced TALENTS: eight tiles with a still poster each, like MODES (Task 20.54; `art_src/ui_modes/archive_posters.py`), all built (milestones that pay once and open story parts, `ArchiveBook`, spec 03 "The ARCHIVE"; Task 20.29: achievements and records counted by `BattleTally`, practice run by `PracticeCoach`; Task 20.30: a chronicle passage per stage, an origin per Relic, `docs/story/chronicle.md`).
+**The ARCHIVE tab, THƯ KHỐ (PLAN Task 20.27, 2026-12-23):** it replaced TALENTS: eight posters in four groups on a page that scrolls (Task 20.96; `PosterPage`, which the MODES share, and `ModeTile`; `art_src/ui_modes/archive_posters.py`), all built (milestones that pay once and open story parts, `ArchiveBook`, spec 03 "The ARCHIVE"; Task 20.29: achievements and records counted by `BattleTally`, practice run by `PracticeCoach`; Task 20.30: a chronicle passage per stage, an origin per Relic, `docs/story/chronicle.md`).
   A new enemy or hero needs its row, story and portrait there, a new status its entry in the dictionary (`archive.json` `lexicon`), a new stage its chronicle passage and a new Relic its origin. Every new story follows `docs/story/canon.md`: dark, no harmed children, the voice of `docs/story/monsters.md`.
 
 **Valeria Veyr (PLAN Task 20.26, 2026-12-23), the second rank S hero, 3,600 Gems:** mechanic `crimson` (`CrimsonCombat`, spec 01: Crimson Marks that never fade, the Corrupted form at 50% HP or by Ashen Awakening), 13 skills, two sets of pictures on one rig (`RigForm`).

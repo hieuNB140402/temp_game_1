@@ -1,15 +1,12 @@
 class_name ModesTab
-extends Control
-## Modes screen: BACK level with the title, then the modes by how they come back: TODAY (Treasure Hunt, Bounty Hunt), THIS WEEK (Trial Tower, Boss Rush,
+extends PosterPage
+## Modes screen, a page of posters (PosterPage): the modes by how they come back: TODAY (Treasure Hunt, Bounty Hunt), THIS WEEK (Trial Tower, Boss Rush,
 ## Survival Arena), each with the time left on its line, and NO LIMIT (the Endless Abyss). A mode is a poster that is one button (ModeTile): a tap goes on with a
 ## map in progress, opens the mode's sheet (TreasureSheet, BountySheet, TrialSheet, BossRushSheet) or starts the run (Abyss, Survival). While it is shut, or its
 ## maps are used up, the tap tells its rules, what opens it and the ad for one more map (ModeInfoDialog), as the "more" button does.
 
 signal abyss_pressed
-signal back_pressed
 
-const GAP: int = 14
-const WIDE: float = 1024.0   # the width of a row on a 1080 screen: zoom 1
 const MODES: Dictionary = {   # id -> [icon, name, rules]
 	"TREASURE": ["chest", "TREASURE HUNT", "Pick your path across a vault map: battles, traps, chests, a merchant, an altar and a keeper guarding the richest chest. One map a day, one more for an ad."],
 	"BOUNTY": ["skull", "BOUNTY HUNT", "Three wanted targets a day, each with a trait and a condition to meet. Break it and the hunt fails: try again as often as you like. Each pays once a day; all three add a Special Key."],
@@ -19,80 +16,37 @@ const MODES: Dictionary = {   # id -> [icon, name, rules]
 	"ABYSS": ["chest_gold", "ENDLESS ABYSS", "Descend floor after floor against ever harsher rules. Every 5 floors your loot is banked: take a Blessing, rest, take a Curse for more loot, or retreat with everything."],
 }
 
-var tiles: Dictionary = {}   # mode id -> its ModeTile
 var day_left: Label          # until a new day, a new week: "5H 12M", "3D 4H"
 var week_left: Label
-var _col: VBoxContainer
 
 
 func _ready() -> void:
-	var page := VBoxContainer.new()
-	page.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	page.offset_left = 28.0; page.offset_right = -28.0; page.offset_top = 24.0; page.offset_bottom = -16.0
-	page.add_theme_constant_override("separation", 14)
-	add_child(page)
-	page.add_child(TabHeader.with_back("TRIAL MODES", back_pressed.emit))
-	var scroll := ScrollContainer.new()   # the title stays, the posters scroll: they grow with the width of the screen, never with its height
-	scroll.name = "ModesScroll"
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER   # the cut poster at the edge shows there is more
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	page.add_child(scroll)
-	_col = VBoxContainer.new()
-	_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_col.add_theme_constant_override("separation", 12)
-	scroll.add_child(_col)
-	day_left = _row("TODAY", {"TREASURE": _on_treasure, "BOUNTY": open_bounty}, true)
-	week_left = _row("THIS WEEK", {"TRIAL": open_trial}, true)
+	_build_page("TRIAL MODES", "ModesScroll")
+	day_left = _head("TODAY", true)
+	_posters({"TREASURE": _on_treasure, "BOUNTY": open_bounty})
+	week_left = _head("THIS WEEK", true)
+	_posters({"TRIAL": open_trial})
 	_posters({"BOSS_RUSH": open_bossrush, "SURVIVAL": open_survival})
-	_row("NO LIMIT", {"ABYSS": func() -> void: abyss_pressed.emit()}, false)
-	_col.resized.connect(_zoom)
+	_head("NO LIMIT")
+	_posters({"ABYSS": func() -> void: abyss_pressed.emit()})
 	_zoom()
 	var bus: Node = get_tree().root.get_node_or_null("EventBus")
 	if bus != null: bus.connect("ad_reward_granted", _on_ad)
 	refresh()
 
 
-func _zoom() -> void:
-	if _col.size.x < 300.0: return
-	for tile: ModeTile in tiles.values(): tile.set_zoom(_col.size.x / WIDE)
-
-
-## A line with the title of the group (and the time left), then its posters, each as wide as the others. Returns the time's label.
-func _row(title: String, starts: Dictionary, timed: bool) -> Label:
-	var head := HBoxContainer.new()
-	head.custom_minimum_size.y = 50.0
-	_col.add_child(head)
-	var l: Label = ArchiveArt.text(title, 40, UiKit.GOLD, false)
-	UiTokens.style(l, "title", UiKit.GOLD)
-	l.add_theme_font_size_override("font_size", 40)
-	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(l)
-	var left: Label = null
-	if timed:
-		var chip: Control = ModeTile.mark("hourglass", "", 58.0)
-		chip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		head.add_child(chip)
-		left = chip.find_children("*", "Label", true, false)[0] as Label
-	_posters(starts)
-	return left
-
-
 func _posters(starts: Dictionary) -> void:
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", GAP)
-	_col.add_child(row)
+	var row: Array[ModeTile] = []
 	for mode: String in starts:
 		var def: Array = MODES[mode]
 		var tile: ModeTile = ModeTile.new().setup(mode, str(def[0]), str(def[1]), str(def[2]))
-		tile.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var start: Callable = starts[mode] as Callable
 		tile.pressed.connect(func() -> void:
 			if tile.can_start: start.call()
 			else: _open_info(tile))
 		tile.more_pressed.connect(_open_info.bind(tile))
-		row.add_child(tile)
-		tiles[mode] = tile
+		row.append(tile)
+	_tiles(row)
 
 
 ## The rules of a mode, what opens it while it is shut, and the way to one more map once today's are used.

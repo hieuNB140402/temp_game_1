@@ -42,6 +42,11 @@ static func icon(icon_name: String) -> AtlasTexture:
 		tex.region = Rect2(Vector2.ZERO, tex.atlas.get_size())
 		_icons[icon_name] = tex
 		return tex
+	if icon_name.begins_with("card_"):   # the emblem of a section of the ARCHIVE
+		tex.atlas = load("res://assets/sprites/ui/archive/%s.png" % icon_name) as Texture2D
+		tex.region = Rect2(Vector2.ZERO, tex.atlas.get_size())
+		_icons[icon_name] = tex
+		return tex
 	if icon_name.begins_with("st_"):   # a status's picture (StatusBook), "st_moon_dark"
 		tex.atlas = load(StatusBook.DIR + icon_name.substr(3) + ".png") as Texture2D
 		tex.region = Rect2(Vector2.ZERO, tex.atlas.get_size())
