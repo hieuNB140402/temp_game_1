@@ -51,6 +51,11 @@ func t_battle() -> void:
 	var sc: Node = await _stage_battle()
 	var fsm: BattleFSM = a.battle_fsm(sc)
 	var hud: BattleHUD = sc.get_node("HUD") as BattleHUD
+	var frames: int = 0
+	while not hud.decision_box.visible and frames < 400:   # the fighters come in and YOUR TURN goes by first
+		await a.wait(1)
+		frames += 1
+	a.chk("Battle: the skills are up", hud.decision_box.visible)
 	a.screen("Battle HUD", hud, false)
 	var dodge: Button = hud.find_child("DodgeBtn", true, false) as Button
 	var parry: Button = hud.find_child("ParryBtn", true, false) as Button

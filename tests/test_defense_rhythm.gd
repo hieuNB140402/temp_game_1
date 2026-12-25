@@ -73,7 +73,16 @@ func _initialize() -> void:
 	var fsm: BattleFSM = hud.fsm
 	ok(fsm.current_state == BattleFSM.State.PLAYER_DECISION and not hud.decision_box.visible and hud._turn_plate.visible, "the plate covers the skills as the fight begins")
 	ok(hud.parry_btn.action_mode == BaseButton.ACTION_MODE_BUTTON_PRESS and hud.dodge_btn.action_mode == BaseButton.ACTION_MODE_BUTTON_PRESS, "PARRY and DODGE count the touch, not the release")
-	await create_timer(1.25).timeout
+	var early: bool = false
+	var frames: int = 0
+	while UnitEntrance.busy(hud) and frames < 3000:   # both come in first (UnitEntrance), and the second runs from there
+		early = early or hud.decision_box.visible
+		await process_frame
+		frames += 1
+	ok(not UnitEntrance.busy(hud) and not early, "no skills while the fighters come in")
+	await create_timer(0.6).timeout
+	ok(not hud.decision_box.visible, "nor 0.6 s after")
+	await create_timer(0.65).timeout
 	ok(hud.decision_box.visible and not hud._turn_plate.visible, "then the skills show")
 	fsm.auto_process = false
 	fsm.skip_turn()

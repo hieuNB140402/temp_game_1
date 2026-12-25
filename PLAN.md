@@ -1468,3 +1468,6 @@
   - Practice in the ARCHIVE: his attacks come in the form that has them (the gold and silver ones used to come in the black form). The data check knows `change`.
   - Capture: `tools/rig/syzareth_change_shot.gd`.
   - DoD: approved on its demo; on a fresh copy every suite (147 jobs) but three assertions that fail on the commit before too (`test_button_roles_battle`: the look of EXECUTE; `test_bounty` and `test_defense_rhythm`: the skills back within a second), data 0 errors, three bots clean. Not seen on a phone.
+- [x] **Task 20.151: Three checks that failed since the entrances** DONE 2026-12-25
+  - `test_bounty`, `test_defense_rhythm` and `test_button_roles_battle` counted a fixed time from the start of the fight; "YOUR TURN" now waits until both fighters have come in (measured: in at 2.86 s, the skills 1.0 s later). They wait for the entrances first and keep their second. The game itself was right and is unchanged.
+  - DoD: each passes three times in a row; the other button audit and the enemy entrance pass.

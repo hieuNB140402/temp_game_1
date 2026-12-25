@@ -281,6 +281,10 @@ func test_fight() -> void:
 	for i: int in 4: await process_frame
 	var w2: BountyWatch = BountyOverlay.watch(ov)
 	chk("RETRY: the fight runs again with a new watch", fsm.auto_process and w2 != w and w2.turns == 1 and not es.is_visible_in_tree())
+	var frames: int = 0
+	while UnitEntrance.busy(hud) and frames < 3000:   # the enemy comes in again first
+		await process_frame
+		frames += 1
 	await create_timer(TurnPlate.SECS + 0.5).timeout
 	chk("... and the skills come back", hud.decision_box.visible)
 	w2.conds.clear()   # no condition left to break: the kill claims it
