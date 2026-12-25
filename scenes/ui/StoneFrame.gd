@@ -24,8 +24,8 @@ func _draw(ci: RID, rect: Rect2) -> void:
 	if rect.size.x < 24.0 or rect.size.y < 24.0:
 		return
 	var r := Rect2(rect.position.round(), rect.size.round())
-	var patch: String = {"plaque": "ribbon"}.get(kind.trim_suffix("_open"), "card") as String
-	if patch == "ribbon":
+	var patch: String = {"plaque": "ribbon_s"}.get(kind.trim_suffix("_open"), "card") as String
+	if patch == "ribbon_s":
 		StoneSkin.draw(ci, patch, r)
 		return
 	var hollow: bool = kind.ends_with("_open")

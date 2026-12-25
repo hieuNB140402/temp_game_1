@@ -128,32 +128,60 @@ def torch(k: int) -> np.ndarray:
     return p.a
 
 
+IRON = [(30, 29, 36), (54, 53, 62), (88, 88, 98), (134, 134, 142), (212, 206, 194)]      # from the shadow to the honed edge
+STEEL = [(132, 130, 138), (190, 188, 188), (240, 234, 220)]                                   # a blade that must be seen in a dark room
+RUST = [(48, 32, 28), (92, 62, 46), (146, 104, 74), (196, 154, 110)]                         # the copper of the stone kit
+BLOOD = [(70, 12, 16), (128, 20, 22), (178, 38, 30)]
+EMBER = [(92, 26, 18), (184, 62, 24), (240, 138, 48)]
+
+
 def sword() -> np.ndarray:
-    p = Pic(36, 36); d = lambda a, b: (4.5 + a * 0.7071 + b * 0.7071, 31.5 - a * 0.7071 + b * 0.7071)                                                                  # a along the sword from the pommel, b across it
-    p.poly([d(12, -3.1), d(33, -2.7), d(39, 0), d(12, 0)], (232, 238, 246)); p.poly([d(12, 0), d(39, 0), d(33, 2.7), d(12, 3.1)], (128, 142, 164)); p.poly([d(13, -0.6), d(32, -0.5), d(32, 0.5), d(13, 0.6)], (74, 84, 104))
-    p.poly([d(12, -3.1), d(33, -2.7), d(33, -1.8), d(12, -2.1)], (255, 255, 255)); p.poly([d(2.5, -1.6), d(10, -1.6), d(10, 1.6), d(2.5, 1.6)], (110, 58, 38))
-    for i in (3.5, 6, 8.5): p.poly([d(i, -1.6), d(i + 1, -1.6), d(i + 1, 1.6), d(i, 1.6)], (66, 32, 26))
-    p.poly([d(9.4, -7), d(12.4, -7.6), d(12.4, 7.6), d(9.4, 7)], (206, 146, 58)); p.poly([d(11.4, -7.4), d(12.4, -7.6), d(12.4, 7.6), d(11.4, 7.4)], (252, 214, 122)); p.poly([d(-0.6, 0), d(1, -2.4), d(3, 0), d(1, 2.4)], (236, 184, 84)); return p.rim().a
+    """A fight: a long notched war sword, black iron with a honed edge, blood along it, a guard of two horns, an ember in the pommel."""
+    p = Pic(36, 36); d = lambda a, b: (4.2 + a * 0.7071 + b * 0.7071, 31.8 - a * 0.7071 + b * 0.7071)      # a along the sword from the pommel, b across it
+    p.poly([d(11, -2.9), d(34, -2.7), d(41.5, 0), d(11, 0)], STEEL[1]); p.poly([d(11, 0), d(41.5, 0), d(34, 2.7), d(11, 2.9)], STEEL[0])
+    p.poly([d(11, -2.9), d(34, -2.7), d(41.5, 0), d(33, -1.4), d(11, -1.6)], STEEL[2]); p.poly([d(11, -0.8), d(31, -0.6), d(31, 0.6), d(11, 0.8)], IRON[1])      # the honed edge, the groove
+    p.poly([d(26, 2.9), d(34, 2.7), d(41.5, 0), d(34, 1.0), d(26, 1.3)], BLOOD[1]); p.poly([d(33, 2.8), d(41.5, 0), d(35, 0.8)], BLOOD[2])
+    for a, b in ((20, -3.2), (28, -3.1), (19, 3.2)): p.a[(np.hypot(p.x - d(a, b)[0], p.y - d(a, b)[1]) < 1.05)] = 0                                              # bites out of the edges
+    p.poly([d(2, -1.4), d(9, -1.4), d(9, 1.4), d(2, 1.4)], RUST[0])
+    for a in (3.4, 5.8, 8.2): p.poly([d(a, -1.4), d(a + 1.1, -1.4), d(a + 1.1, 1.4), d(a, 1.4)], RUST[1])
+    p.poly([d(8.6, -3.4), d(11.8, -3.4), d(11.8, 3.4), d(8.6, 3.4)], RUST[1]); p.poly([d(10.6, -3.4), d(11.8, -3.4), d(11.8, 3.4), d(10.6, 3.4)], RUST[3])
+    for q in (-1, 1): p.poly([d(8.6, q * 3), d(11.8, q * 3), d(12.6, q * 6.4), d(16.6, q * 9.2), d(11.4, q * 8.4), d(9.2, q * 5.8)], RUST[3 if q < 0 else 2])       # horns that bend towards the point
+    p.poly([d(12.4, -6.2), d(16.6, -9.2), d(12.8, -7.6)], IRON[4]); m = np.hypot(p.x - 5, p.y - 31) < 3.1; p.put(m, IRON[1]); p.put(m & (p.x + p.y < 35), IRON[3]); p.rim()
+    p.box(4, 30, 2, 2, EMBER[2]); p.box(5, 31, 1, 1, EMBER[1]); return p.a
 
 
 def trap() -> np.ndarray:
-    p = Pic(36, 36); x, y = p.x, p.y; p.box(17, 1, 3, 13, (92, 96, 110)); p.box(17, 1, 1, 13, (150, 156, 170)); p.box(13, 1, 11, 2, (70, 74, 88))
-    b = (np.hypot(x - 18, y - 8) < 15) & (y > 11.5) & (np.hypot(x - 18, y - 1.5) > 10.4); p.put(b, (150, 162, 182)); p.put(b & (np.hypot(x - 18, y - 8) > 11.8), (242, 247, 252)); p.put(b & (np.hypot(x - 18, y - 8) > 11.8) & (x > 23), (196, 206, 220)); p.put(b & (np.hypot(x - 18, y - 1.5) < 11.6), (96, 106, 126))
-    p.box(15, 11, 7, 3, (206, 146, 58)); p.box(15, 11, 7, 1, (252, 214, 122)); p.rim()
-    for cx, tall, wide, lean in ((6.5, 14, 4.2, 1.0), (18, 10, 4.6, 0.0), (29.5, 14, 4.2, -1.0), (12, 8, 3.6, 0), (24, 8, 3.6, 0)):
-        for c, q in (((58, 14, 14), 1.16), ((196, 44, 20), 1.0), ((248, 132, 32), 0.7), ((255, 226, 130), 0.4)):
-            t = (35 - y) / (tall * q); m = (t >= 0) & (t <= 1); p.put(m & (np.abs(x - cx - lean * t * t * 3) < wide * q * np.sqrt(np.clip(0.35 + t * 3, 0, 1)) * (1 - t) ** 0.75), c)
-    return p.a
+    """A trap: a crescent blade on two chains over a slot of spikes, blood on the edge, embers in the dark under it."""
+    p = Pic(36, 36); x, y = p.x, p.y
+    for cx in (13, 22):                                                                # chains
+        for k in range(4): (p.box(cx, k * 3 - 1, 1, 3, IRON[3]) if k % 2 else (p.box(cx - 1, k * 3 - 1, 3, 3, IRON[2]), p.box(cx, k * 3, 1, 1, INK)))
+    out = np.hypot((x - 18) * 0.94, y - 4.5); cut = np.hypot((x - 18) * 0.80, y - 0.2); b = (out < 16.2) & (cut > 10.3) & (y > 7.0); p.put(b, IRON[1])            # an anchor's crescent, its horns up
+    p.put(b & (out > 10.6), IRON[2]); p.put(b & (out > 12.4), STEEL[0]); p.put(b & (out > 13.8), STEEL[2]); p.put(b & (cut < 11.4), IRON[0])
+    p.poly([(11.5, 9), (24.5, 9), (22, 14), (14, 14)], IRON[1]); p.poly([(11.5, 9), (24.5, 9), (24, 10.2), (12, 10.2)], IRON[3]); p.box(17, 11, 2, 2, RUST[3]); p.box(12, 9, 2, 1, RUST[2]); p.box(22, 9, 2, 1, RUST[2])
+    p.put(b & (out > 13.0) & (x > 20) & (x < 27.5) & (np.sin(x * 1.9) > -0.7), BLOOD[1]); p.put(b & (out > 14.7) & (x > 21) & (x < 26), BLOOD[2]); p.rim()
+    p.box(22, 20, 1, 4, BLOOD[2]); p.box(25, 18, 1, 3, BLOOD[1])
+    p.box(2, 30, 32, 5, IRON[0]); p.box(2, 34, 32, 1, IRON[1]); p.box(2, 30, 32, 1, INK); p.box(4, 32, 28, 2, EMBER[0]); p.box(8, 33, 20, 1, EMBER[1])
+    for k, cx in enumerate((5.5, 11.5, 17.5, 23.5, 29.5)):                             # spikes out of the slot
+        t = (4, 6, 5, 6, 4)[k]; p.poly([(cx - 2.6, 33), (cx + 3.4, 33), (cx + 0.4, 32 - t)], INK); p.poly([(cx - 1.4, 33), (cx + 0.6, 33), (cx + 0.4, 33 - t)], IRON[4]); p.poly([(cx + 0.4, 33), (cx + 2.2, 33), (cx + 0.4, 33 - t)], IRON[2])
+    p.box(1, 30, 1, 5, INK); p.box(34, 30, 1, 5, INK); p.box(1, 35, 34, 1, INK); return p.a
 
 
 def gate() -> np.ndarray:
-    p = Pic(36, 36); x, y = p.x, p.y; s = [(52, 56, 68), (86, 92, 106), (122, 130, 144), (168, 176, 188)]
-    arch = lambda r, top: ((np.hypot(x - 18, y - 15) < r) & (y < 15)) | ((np.abs(x - 18) < r) & (y >= 15) & (y < top)); p.put(arch(15, 32), s[1])
-    ang = np.arctan2(15 - y, x - 18); ring = arch(15, 32) & ~arch(9.6, 33); st = np.where(y < 15, np.floor(ang / math.pi * 7), 20 + np.floor((y - 15) / 4.4)).astype(int); p.put(ring & (st % 2 == 0), s[2])
-    p.put(ring & (y < 15) & (np.hypot(x - 18, y - 15) > 13.6), s[3]); p.put(ring & (y >= 15) & (np.floor((y - 15) % 4.4) == 0), s[0]); p.put(ring & (np.hypot(x - 18, y - 15) < 10.8) & (y < 15), s[0])
-    p.put(arch(9.6, 32), (12, 10, 18)); p.put(arch(9.6, 32) & (y > 22), (40, 24, 26)); p.put(arch(9.6, 32) & (y > 26), (92, 46, 30)); p.put(arch(9.6, 32) & (y > 29.5), (176, 98, 44))
-    for bx in (12, 18, 24): p.put((np.abs(x - bx) < 1) & arch(9.6, 21), (112, 118, 132)); p.put((np.abs(x - bx) < 1 - (y - 21) / 3) & (y >= 21) & (y < 24), (150, 156, 170))
-    p.box(8, 14, 20, 2, (90, 96, 110)); p.box(16, 0, 5, 5, s[3]); p.box(17, 1, 3, 3, (190, 44, 40)); p.box(1, 32, 34, 3, s[2]); p.box(1, 32, 34, 1, s[3]); return p.rim().a
+    """The way in: a pointed arch of cut stone, a skull on its key, the portcullis drawn up like teeth over steps that go down to the embers."""
+    p = Pic(36, 36); x, y = p.x, p.y; s = [(34, 33, 42), (58, 57, 68), (86, 86, 96), (126, 124, 128), (172, 166, 158)]
+    def arch(w, top, base): h = 15.5; t = np.clip((top + h - y) / h, 0, 1); return (np.abs(x - 18) < w * np.sqrt(np.clip(1 - t ** 1.55, 0, 1)) + 0.02) & (y > top) & (y < base)
+    out = arch(15.0, 3.0, 33); hole = arch(9.2, 9.0, 33); p.put(out, s[2]); lit = out & ~arch(13.4, 4.8, 34); p.put(lit & (x < 18), s[4]); p.put(lit & (x >= 18), s[1])
+    p.put(out & (x > 18) & ~lit & (np.abs(x - 18) > 11.4), s[1]); ang = np.arctan2(18 - y, x - 18); seam = np.where(y < 17, np.abs((ang / math.pi * 8) % 1 - 0.5) > 0.44, (y - 17) % 5 < 1); p.put(out & ~hole & seam & (np.abs(x - 18) > 2.5), s[0])
+    p.put(out & arch(10.4, 7.6, 33) & ~hole, s[0]); p.put(hole, (9, 8, 14))
+    for k, (top, w, c) in enumerate(((23, 5.2, EMBER[2]), (25, 6.4, EMBER[1]), (27, 7.4, (132, 40, 22)), (29, 8.4, EMBER[0]), (31, 9.2, (52, 26, 28)))): p.put(hole & (y > top) & (y < top + 2) & (np.abs(x - 18) < w), c); p.put(hole & (y > top + 1) & (y < top + 2) & (np.abs(x - 18) < w), tuple(int(q * 0.6) for q in c))
+    for cx in (11, 14.5, 18, 21.5, 25):
+        m = hole & (np.abs(x - cx) < 0.9); p.put(m & (y < 19), IRON[3]); p.put(m & (y < 19) & (x > cx), IRON[1]); p.put(hole & (np.abs(x - cx) < 1.6 - (y - 19) / 2.2) & (y >= 19) & (y < 22), IRON[4])
+    p.put(hole & (y > 14) & (y < 16), IRON[2]); p.put(hole & (y > 15) & (y < 16), IRON[0]); p.box(1, 32, 34, 3, s[2]); p.box(1, 32, 34, 1, s[4]); p.box(1, 34, 34, 1, s[0])
+    for k in (9, 18, 27): p.box(k, 33, 1, 2, s[0])
+    for q in (-1, 1): p.poly([(18 + q * 15, 20), (18 + q * 17.2, 13), (18 + q * 14, 16)], s[3 if q < 0 else 1])                                                   # thorns of stone on the shoulders
+    p.rim(); b = [(150, 134, 106), (206, 192, 160), (238, 228, 200)]
+    p.box(14, 1, 8, 7, INK); p.box(15, 8, 6, 3, INK); p.box(15, 2, 6, 5, b[1]); p.box(15, 2, 6, 1, b[2]); p.box(16, 7, 4, 3, b[0]); p.box(16, 4, 1, 2, INK); p.box(19, 4, 1, 2, INK); p.box(17, 8, 1, 2, INK); p.box(15, 6, 1, 1, b[0]); p.box(20, 5, 1, 2, b[0])
+    p.box(12, 0, 2, 3, b[0]); p.box(22, 0, 2, 3, b[0]); p.box(12, 0, 1, 1, b[2]); p.box(23, 0, 1, 1, b[1]); return p.a
 
 
 def main() -> None:

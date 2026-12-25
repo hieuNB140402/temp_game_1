@@ -7,7 +7,7 @@ extends Node2D
 const DIR: String = "res://assets/sprites/vfx/sky/"
 const PX: float = 4.96
 const AT: Vector2 = Vector2(540.0, 565.0)      # between the spires, over the heads
-const MARK: float = 14.0
+const MARK: float = 15.0      # a cell of moon_marks.png (art_src/sky/moon_marks.py)
 const NIGHT: Color = Color(0.42, 0.34, 0.56)   # the arena under a dead moon
 const DAWN: Color = Color(1.16, 1.14, 1.2)     # and under the bright one
 const FLAMES: Array = [Vector2(-74.0, 6.0), Vector2(70.0, 8.0), Vector2(-6.0, 22.0)]
@@ -18,6 +18,7 @@ var rule: SkyRule
 var _disc: Sprite2D
 var _old: Sprite2D      # the phase before, fading out
 var _marks: Node2D
+var _mark_art: Texture2D
 var _fire: Array[Sprite2D] = []
 var _shown: int = -1
 var _lit: int = 0
@@ -108,17 +109,15 @@ func _tint(col: Color, secs: float) -> void:
 	for c: CanvasItem in list: _tw.tween_property(c, "self_modulate", col, secs)
 
 
-## Four marks under the moon, one a phase: the one that burns is now; the dead moon's is violet, the bright one's white.
+## Four marks under the moon, one a phase, each a small moon as it will be then: the one that is now is larger, with thorns and its phase's light.
 func _draw_marks() -> void:
+	if _mark_art == null: _mark_art = load(DIR + "moon_marks.png") as Texture2D   # held: a picture let go before the frame is drawn comes out white
 	var n: int = rule._cycle().size()
-	for i: int in range(n):
-		var c: Vector2 = AT + Vector2((float(i) - float(n - 1) * 0.5) * 34.0, 172.0)
-		var p: String = str(rule._cycle()[i])
-		var col: Color = {"dark": Color("d858a4"), "bright": Color("ffffff")}.get(p, Color("a79fc4")) as Color
-		var s: float = MARK if i == _shown else MARK * 0.62
-		var d := PackedVector2Array([c + Vector2(0.0, -s), c + Vector2(s, 0.0), c + Vector2(0.0, s), c + Vector2(-s, 0.0)])
-		_marks.draw_colored_polygon(PackedVector2Array([d[0] + Vector2(0, -4), d[1] + Vector2(4, 0), d[2] + Vector2(0, 4), d[3] + Vector2(-4, 0)]), Color("0b0714"))
-		_marks.draw_colored_polygon(d, col if i == _shown else col.darkened(0.55))
+	for o: int in range(n):
+		var i: int = (_shown + 1 + o) % n   # the one that is now last, over its neighbours
+		var c: Vector2 = AT + Vector2((float(i) - float(n - 1) * 0.5) * 11.0 * PX, 176.0)
+		var cell := Rect2(float(i % 4) * MARK, MARK if i == _shown else 0.0, MARK, MARK)
+		_marks.draw_texture_rect_region(_mark_art, Rect2(c - Vector2.ONE * MARK * PX * 0.5, Vector2.ONE * MARK * PX), cell)
 
 
 func _light(n: int) -> void:

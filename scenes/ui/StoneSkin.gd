@@ -3,7 +3,7 @@ extends RefCounted
 ## The stone interface kit (the owner's seven pieces, 2026-12-23): draws one patch of assets/sprites/ui/stone_kit.png at any size. The
 ## corners keep their shape and the marked columns and rows repeat, whole art pixels at a time, so nothing is ever stretched or
 ## smeared. A patch with a face layer takes a colour (a button's role, an item's rank). Everything is one draw call.
-## art_src/ui_stone/make_stone.py cuts the sheet and prints PATCH; make_bar.py adds the progress bars.
+## art_src/ui_stone/make_stone.py cuts the sheet and prints PATCH; make_bar.py adds the progress bars, make_ribbon.py the title ribbon with short ends.
 
 const SHEET: String = "res://assets/sprites/ui/stone_kit.png"
 const PX: float = 2.0                          # one art pixel, in layout units
@@ -12,6 +12,7 @@ const NEUTRAL: float = 0.62                    # the grey of a face that comes o
 const PATCH: Dictionary = {
 	"panel": [Rect2i(0, 0, 256, 146), [[66, 190]], [[62, 83]], Vector4(0, 0, 0, 0), 0],
 	"ribbon": [Rect2i(0, 148, 256, 57), [[64, 84], [171, 191]], [[26, 27]], Vector4(31, 11, 31, 15), 0],
+	"ribbon_s": [Rect2i(0, 650, 234, 57), [[53, 73], [160, 180]], [[26, 27]], Vector4(20, 11, 20, 15), 0],   # its ends tucked in (make_ribbon.py)
 	"button": [Rect2i(0, 207, 112, 41), [[22, 90]], [[17, 18], [22, 23]], Vector4(0, 0, 0, 0), 114],
 	"small": [Rect2i(0, 250, 100, 30), [[16, 84]], [[12, 13]], Vector4(0, 0, 0, 0), 102],
 	"slot": [Rect2i(0, 282, 120, 118), [[29, 48], [72, 91]], [[29, 48], [71, 90]], Vector4(0, 0, 0, 0), 122],
@@ -22,6 +23,8 @@ const PATCH: Dictionary = {
 	"thin": [Rect2i(156, 606, 60, 9), [[4, 20], [40, 56]], [[4, 5]], Vector4(1, 1, 1, 1), 0],
 	"thin_r": [Rect2i(218, 606, 60, 9), [[4, 20], [40, 56]], [[4, 5]], Vector4(1, 1, 1, 1), 0],
 }
+
+const RIBBON: Vector2 = Vector2(154.0, 31.0)     # the ribbon without its ends, in art pixels: the narrowest it goes, and its height
 
 static var _tex: Texture2D = null
 
@@ -37,6 +40,7 @@ static func draw(ci: RID, kind: String, r: Rect2, top: Color = Color(0, 0, 0, 0)
 	var o: Vector4 = p[3]
 	var gx: Array = p[1]
 	var gy: Array = p[2]
+	if kind.begins_with("ribbon"): r = ribbon_rect(r); px = r.size.y / RIBBON.y
 	var body := Vector2(float(src.size.x) - o.x - o.z, float(src.size.y) - o.y - o.w)
 	var least := Vector2(body.x - _grow(gx), body.y - _grow(gy))
 	var k: float = minf(px, minf(r.size.x / least.x, r.size.y / least.y))   # a box smaller than the corners: the whole patch shrinks
@@ -68,6 +72,15 @@ static func draw(ci: RID, kind: String, r: Rect2, top: Color = Color(0, 0, 0, 0)
 				cols.append(ca); cols.append(ca); cols.append(cb); cols.append(cb)
 				for i: int in [0, 1, 2, 0, 2, 3]: idx.append(b + i)
 	RenderingServer.canvas_item_add_triangle_array(ci, idx, pts, cols, uvs, PackedInt32Array(), PackedFloat32Array(), _tex.get_rid())
+
+
+## The title ribbon is never drawn taller than its art: its split ends and its lace would be pulled out of shape. It takes the largest whole pixel that fits
+## the height asked for, stands in the middle of it, and only grows to the sides (never narrower than its two corners and its skull need).
+static func ribbon_rect(r: Rect2) -> Rect2:
+	var k: float = maxf(1.0, floorf(r.size.y / RIBBON.y))
+	if r.size.x < RIBBON.x * k and RIBBON.y * (k - 1.0) > r.size.y * 0.75: k -= 1.0   # a little smaller rather than wider than its place
+	var s := Vector2(maxf(r.size.x, RIBBON.x * k), RIBBON.y * k)
+	return Rect2((r.get_center() - s * 0.5).round(), s)
 
 
 static func sheet() -> Texture2D:

@@ -10,7 +10,9 @@ signal done
 const SECS: float = 1.0
 const IN_SECS: float = 0.28
 const OUT_SECS: float = 0.26
-const PLATE_H: float = 190.0
+const PLATE_H: float = 150.0      # the ribbon at four times its art (StoneSkin.ribbon_rect)
+const ENDS: float = 134.0         # its split ends reach this far out on each side
+const WIDE: float = 860.0         # on a fold or a tablet it keeps its shape instead of filling the panel
 const HOME_MAX_SECS: float = 1.5   # the longest it waits for them
 
 var _due: bool = true   # the enemy acted (or the fight just began) since the last plate
@@ -101,7 +103,7 @@ func _run(foe: bool = false) -> void:
 	if _tw != null: _tw.kill()
 	_plate.visible = true
 	var w: float = maxf(size.x, 400.0)
-	_plate.size = Vector2(w * 0.76, PLATE_H)
+	_plate.size = Vector2(minf(w - ENDS * 2.0, WIDE), PLATE_H)
 	var mid: float = roundf((w - _plate.size.x) * 0.5)
 	_plate.position = Vector2(mid - dir * (w + mid), roundf((size.y - PLATE_H) * 0.42))
 	_tw = create_tween().set_ignore_time_scale(not foe)   # a slow-motion beat must not stretch the wait; the enemy's keeps the fight's own clock

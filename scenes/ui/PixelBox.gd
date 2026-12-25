@@ -48,7 +48,7 @@ func _draw(ci: RID, rect: Rect2) -> void:
 	if not skin.is_empty():
 		var r := Rect2(rect.position.round(), rect.size.round())
 		if skin == "ribbon": r = r.grow_individual(0.0, -RIBBON_AIR.x, 0.0, -RIBBON_AIR.y)
-		StoneSkin.draw(ci, skin, r, fill_top if face_on else Color(0, 0, 0, 0), fill_bottom, 1.0, StoneSkin.PX, band if ring else Color(0, 0, 0, 0))
+		StoneSkin.draw(ci, "ribbon_s" if skin == "ribbon" else skin, r, fill_top if face_on else Color(0, 0, 0, 0), fill_bottom, 1.0, StoneSkin.PX, band if ring else Color(0, 0, 0, 0))
 		return
 	var p: float = px
 	var r := Rect2(rect.position.snappedf(1.0), rect.size.snappedf(1.0))
