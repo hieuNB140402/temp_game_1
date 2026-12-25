@@ -1,7 +1,8 @@
 class_name RelicSlots
 extends VBoxContainer
 ## The HERO screen's three Relic slots, a column of square buttons beside the hero (RelicVault): a worn Relic shows its picture and level in the
-## colour of its rarity, an open slot is empty, a closed one shows a lock and what opens it. A tap on an open slot opens RelicPopup for it.
+## colour of its rarity, an open slot is empty (with a red dot while a Relic
+## waits unworn), a closed one shows a lock and what opens it. A tap on an open slot opens RelicPopup for it.
 
 signal changed
 
@@ -14,7 +15,7 @@ var _shows: int = 0   # what the column shows now (a hash): the same again costs
 func refresh() -> void:
 	var open: int = RelicVault.slots_open()
 	var eq: Array[String] = RelicVault.equipped()
-	var key: int = [open, eq, eq.map(func(id: String) -> int: return RelicVault.level(id) if not id.is_empty() else 0)].hash()
+	var key: int = [open, eq, eq.map(func(id: String) -> int: return RelicVault.level(id) if not id.is_empty() else 0), RelicVault.owned_ids().size()].hash()
 	if key == _shows:
 		return
 	_shows = key
@@ -48,6 +49,7 @@ func _slot(i: int, id: String, open: bool) -> Button:
 	foot.add_theme_constant_override("line_spacing", -4)
 	b.add_child(foot)
 	if worn: b.self_modulate = RARITY_TINT.get(str(d.get("rarity", "COMMON")), Color.WHITE) as Color
+	if open and not worn and RelicVault.owned_ids().any(func(o: String) -> bool: return not RelicVault.equipped().has(o)): HeroStage.corner_dot(b, true)
 	b.pressed.connect(open_slot.bind(i))
 	return b
 

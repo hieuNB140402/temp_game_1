@@ -113,7 +113,7 @@ func refresh() -> void:
 	for slot: String in GearInfo.SLOTS:
 		var iid: String = str(map.get(slot, ""))
 		_in_slots[slot] = im.call("get_item_instance", iid) if not iid.is_empty() else {}
-	_stage.set_gear(_in_slots)
+	_stage.set_gear(_in_slots, im.call("get_inventory") as Array)
 	_stage.relics.refresh()
 	_strip.set_items(im.call("get_inventory"), GearInfo.worn())
 	for b: SlateButton in [_strip.merge_btn, _drawer.merge_btn]: b.set_dot(not GearInfo.merge_groups().is_empty())

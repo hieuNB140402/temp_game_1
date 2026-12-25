@@ -21,6 +21,7 @@ const SLAB_H: float = 130.0
 
 var preview: UnitActor
 var gear: Dictionary = {}   # slot -> GearCell
+var gear_dots: Dictionary = {}   # slot -> its red dot: free, and a piece in the bag fits
 var relics: RelicSlots
 var stats_btn: HomeSlab
 var skills_btn: HomeSlab
@@ -57,6 +58,7 @@ func _ready() -> void:
 		cell.set_empty(slot)
 		add_child(cell)
 		gear[slot] = cell
+		gear_dots[slot] = corner_dot(cell, false)
 	relics = RelicSlots.new()
 	relics.add_theme_constant_override("separation", int(GAP))
 	add_child(relics)
@@ -138,11 +140,21 @@ func set_hero(hero: Dictionary, locked: bool, stats: Dictionary = {}, skills: in
 	_relayout()
 
 
-## `items` maps a slot to the item in it ({} when free).
-func set_gear(items: Dictionary) -> void:
+## The red dot on the corner of a slot: free, though the player owns something for it.
+static func corner_dot(on: Control, lit: bool) -> TextureRect:
+	var d: TextureRect = ArchiveArt.dot(on, lit)
+	d.offset_left = -38.0; d.offset_top = -6.0; d.offset_right = 6.0; d.offset_bottom = 38.0
+	return d
+
+
+## `items` maps a slot to the item in it ({} when free); `bag` is everything the player owns.
+func set_gear(items: Dictionary, bag: Array = []) -> void:
+	var fits: Dictionary = {}
+	for it: Dictionary in bag: fits[GearInfo.slot_of(it)] = true
 	for slot: String in GearInfo.SLOTS:
 		var cell: GearCell = gear[slot] as GearCell
 		var item: Dictionary = items.get(slot, {}) as Dictionary
+		(gear_dots[slot] as Control).visible = item.is_empty() and fits.has(slot)
 		if item.is_empty():
 			cell.set_empty(slot)
 		else:

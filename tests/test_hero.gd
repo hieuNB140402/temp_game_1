@@ -101,6 +101,18 @@ func test_structure() -> void:
 		and stage.gear["ARMOR"].position.y > stage.gear["WEAPON"].position.y)
 	chk("three Relic slots down the right side, the story under them", stage.relics.get_child_count() == 3 and stage.relics.position.x > stage.size.x * 0.75 and stage.story_btn.position.y >= stage.relics.position.y + stage.relics.size.y)
 	chk("the worn weapon and armor fill their slots, ring and talisman are free", (stage.gear["WEAPON"] as GearCell).instance_id == ids[3] and (stage.gear["ARMOR"] as GearCell).instance_id == ids[4] and (stage.gear["RING"] as GearCell).instance_id.is_empty() and (stage.gear["TALISMAN"] as GearCell).instance_id.is_empty())
+	var lit: Callable = func(slot: String) -> bool: return (stage.gear_dots[slot] as Control).is_visible_in_tree()
+	chk("a red dot on a free slot the bag has a piece for, none on a worn one", GearInfo.SLOTS.all(func(s: String) -> bool:
+		return lit.call(s) == ((stage.gear[s] as GearCell).instance_id.is_empty() and (im.call("get_inventory") as Array).any(func(it: Dictionary) -> bool: return GearInfo.slot_of(it) == s))) and not lit.call("WEAPON") and GearInfo.SLOTS.any(lit))
+	im.call("unequip_slot", "WEAPON"); tab.refresh()
+	chk("... it comes when the weapon is taken off", lit.call("WEAPON"))
+	im.call("equip_item", ids[3]); tab.refresh()
+	chk("... and goes when it is worn again", not lit.call("WEAPON"))
+	var all: Array = (sm.data as Dictionary)["inventory"]
+	(sm.data as Dictionary)["inventory"] = all.filter(func(it: Dictionary) -> bool: return str(it["instanceId"]) in [ids[3], ids[4]]); tab.refresh()
+	chk("... and stays away when the bag has nothing for the free slots", not GearInfo.SLOTS.any(lit))
+	(sm.data as Dictionary)["inventory"] = all; tab.refresh()
+	chk("no such dot in the bag", (tab.get("_strip") as Node).find_children("Dot", "TextureRect", true, false).all(func(d: Node) -> bool: return not d.get_parent() is GearCell))
 	chk("STATS left and SKILLS right under the name, over the bag", stage.stats_btn.position.x < stage.skills_btn.position.x and stage.skills_btn.visible and not stage.skills_btn.disabled and stage.position.y + stage.size.y <= strip.position.y)
 	chk("STATS shows HP and ATK, SKILLS the filled slots", stage.stats_btn.sub_label.text.begins_with("HP ") and stage.skills_btn.sub_label.text == "3 / 6")
 	var shown: Array = strip.find_children("*", "GearCell", true, false).filter(func(c: Node) -> bool: return (c as Control).visible)

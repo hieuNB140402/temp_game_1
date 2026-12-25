@@ -274,6 +274,17 @@ func test_ui() -> void:
 	row.refresh()
 	chk("the HERO screen has 3 slots", row.get_child_count() == 3)
 	chk("slot 3 is closed", (row.get_child(2) as Button).disabled)
+	var lit: Callable = func(i: int) -> bool:
+		var d: Control = row.get_child(i).find_child("Dot", true, false) as Control
+		return d != null and d.is_visible_in_tree()
+	chk("a red dot on the open empty slot only: not on the worn one, not on the closed one", not lit.call(0) and lit.call(1) and not lit.call(2))
+	RelicVault.equip("rl_cursed_crown", 1); row.refresh()
+	chk("... it goes when the slot is filled", not lit.call(1))
+	RelicVault.unequip(1); row.refresh()
+	chk("... and comes back when the Relic is taken off", lit.call(1))
+	root.get_node("SaveManager").data["relics"]["owned"].erase("rl_cursed_crown"); row.refresh()
+	chk("... and stays away when no other Relic is owned", not lit.call(1))
+	root.get_node("SaveManager").data["relics"]["owned"]["rl_cursed_crown"] = 1; row.refresh()
 	var popup := RelicPopup.new()
 	root.add_child(popup)
 	popup.open_for(1)
