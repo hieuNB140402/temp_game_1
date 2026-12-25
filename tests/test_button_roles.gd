@@ -306,7 +306,7 @@ func t_skills() -> void:
 	a.chk("Skill tree: the back arrow has a role", Audit.role_of(pop.find_child("BackBtn", true, false) as Button) != "")
 	await _pick(pop, "n_pierce")
 	a.screen("Skill tree: a skill ready to unlock", pop)
-	a.expect_exact("Skill tree", pop, "UNLOCK", "primary")
+	a.chk("Skill tree: the opening price is the primary button", (pop.find_child("UnlockBtn", true, false) as Button).is_visible_in_tree() and Audit.role_of(pop.find_child("UnlockBtn", true, false) as Button) == "primary")
 	await _pick(pop, "n_shieldslam")
 	a.screen("Skill tree: a skill locked (UNLOCK locked, it shows why)", pop)
 	await _pick(pop, "n_ram")

@@ -1,63 +1,76 @@
 class_name SkillTreeDetail
 extends Control
-## The lower panel of the skill screen: the big picture of the skill on show, its name and level, what it does, its main number and its
-## AP price, and one line that says where it stands: usable in battle, or what opening it takes.
+## The poster of the skill screen: the big picture of the skill on show, its name, its level in stones, its main number (and what the
+## next level brings), its AP price and what it does. A closed skill whose upper skill is closed too names that one beside a padlock.
 
-const H: float = 396.0
+const H: float = 456.0
+const H_MAX: float = 640.0    # on a long phone: a larger picture, the words in a narrower column beside it
+const INSET: float = 8.0
 const GREEN: Color = Color("7be07a")
 const SHORT: Color = Color("ff6a5a")
 
+var tall: float = H
 var _box: Control
+var _tint: Color = Color("4a4450")
 
 
 func _init() -> void:
 	custom_minimum_size = Vector2(0.0, H)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var back := Panel.new()
-	var fr: StoneFrame = StoneFrame.make("panel")
-	back.add_theme_stylebox_override("panel", fr)
-	back.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	back.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(back)
 
 
-## `st`: {skill, sk (its data at its level), name, desc, level (0 = locked), next (its data at the next level, {} at the top), equipped, mechanic (the hero's config), can (can_unlock), cost, gold, ember}
+func _draw() -> void:
+	SkillTreeArt.rim(get_canvas_item(), Rect2(Vector2.ZERO, size), _tint)
+	draw_rect(Rect2(Vector2.ZERO, size).grow(-6.0), Color("17131c"))
+
+
+## `st`: {skill, sk (its data at its level), name, desc, level (0 = locked), next (its data at the next level, {} at the top), equipped,
+## mechanic (the hero's config), blocked (the name of the skill to open first, "" when none), tint}
 func show_skill(st: Dictionary) -> void:
 	if _box != null: _box.queue_free()
-	_box = Control.new()
-	_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(_box)
+	_tint = st["tint"] as Color if int(st["level"]) > 0 else Color("6a6274")
+	queue_redraw()
 	var hb := HBoxContainer.new()
-	hb.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 26)
-	hb.add_theme_constant_override("separation", 22)
+	hb.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, int(INSET))
+	hb.add_theme_constant_override("separation", 0)
 	hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_box.add_child(hb)
+	_box = hb
+	add_child(hb)
 	hb.add_child(_picture(st))
+	var m := MarginContainer.new()
+	m.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	m.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for e: Array in [["left", 30], ["right", 26], ["top", 20], ["bottom", 16]]: m.add_theme_constant_override("margin_" + str(e[0]), int(e[1]))
+	hb.add_child(m)
 	var vb := VBoxContainer.new()
-	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_theme_constant_override("separation", 8)
+	vb.add_theme_constant_override("separation", 14)
 	vb.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	hb.add_child(vb)
-	var head := HBoxContainer.new()
-	head.add_theme_constant_override("separation", 12)
-	vb.add_child(head)
-	var nm: Label = _text(Loc.t(str(st["name"])), 36, UiTokens.GOLD_LIGHT)
+	m.add_child(vb)
+	var nm: Label = _text(Loc.t(str(st["name"])), 46, UiTokens.GOLD_LIGHT)
+	UiTokens.style(nm, "title", UiTokens.GOLD_LIGHT if int(st["level"]) > 0 else Color("b9b0c0"))
+	nm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	nm.add_theme_constant_override("line_spacing", -4)
 	nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	nm.clip_text = true
-	UiKit.fit_font(nm, 430.0, 38, 22)
-	head.add_child(nm)
-	head.add_child(_level_tag(int(st["level"])))
-	vb.add_child(StoneScroll.make(SkillText.label(SkillLevels.text(Loc.t(str(st["desc"])), str(st["skill"]), int(st["level"])), 26)))   # a long text scrolls
-	vb.add_child(_rule())
-	var nums := HBoxContainer.new()
+	_fit_name(nm)
+	vb.add_child(nm)
+	if not str(st["blocked"]).is_empty():
+		var need := HBoxContainer.new()
+		need.add_theme_constant_override("separation", 10)
+		need.add_child(UiKit.icon_rect("lock", 40))
+		var who: Label = _text(Loc.t(str(st["blocked"])), 27, SHORT)
+		UiKit.fit_font(who, 890.0 - tall, 27, 18)
+		need.add_child(who)
+		vb.add_child(need)
+	elif int(st["level"]) > 0:
+		vb.add_child(SkillMarks.LevelGems.new().show_level(int(st["level"]), 5.0))
+	var nums: BoxContainer = HBoxContainer.new() if tall < 540.0 else VBoxContainer.new()   # the AP price under the number in a narrow column
+	nums.add_theme_constant_override("separation", 30 if tall < 540.0 else 10)
 	vb.add_child(nums)
 	var main: Array = main_number(st["sk"] as Dictionary, st["mechanic"] as Dictionary)
 	var after: String = "" if (st["next"] as Dictionary).is_empty() else str(main_number(st["next"] as Dictionary, st["mechanic"] as Dictionary)[1])
-	nums.add_child(_number(UiKit.icon_rect(str(main[2]), 60), str(main[0]), str(main[1]), UiTokens.TEXT, after))
-	nums.add_child(_number(EnergyIcon.make("energy"), "Energy Cost", str(int((st["sk"] as Dictionary).get("apCost", 0))), UiTokens.ICE_LIGHT))
-	vb.add_child(_rule())
-	vb.add_child(_status(st))
+	nums.add_child(_number(UiKit.icon_rect(str(main[2]), 56), str(main[1]), UiTokens.TEXT, after if after != str(main[1]) else ""))
+	nums.add_child(_number(EnergyIcon.make("energy"), str(int((st["sk"] as Dictionary).get("apCost", 0))), UiTokens.ICE_LIGHT))
+	vb.add_child(StoneScroll.make(SkillText.label(SkillLevels.text(Loc.t(str(st["desc"])), str(st["skill"]), int(st["level"])), 28)))   # a long text scrolls
 
 
 ## [caption, value, icon] of what a skill (at its level: SkillLevels.at) mostly does: damage for a blow, else the heal, the shield or the hero's own mechanic.
@@ -84,76 +97,47 @@ static func _pct(v: float) -> String:
 
 
 func _picture(st: Dictionary) -> Control:
-	var p := Panel.new()
-	p.custom_minimum_size = Vector2(H - 52.0, 0.0)
-	p.add_theme_stylebox_override("panel", StoneFrame.make("card"))
+	var p := Control.new()
+	p.custom_minimum_size = Vector2(tall - INSET * 2.0, 0.0)
+	p.clip_contents = true
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var tex: Texture2D = SkillTreeArt.picture(str(st["skill"]), false)
 	if tex != null:
 		var t: TextureRect = SkillTreeArt.picture_rect(tex)
-		t.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 8)
+		t.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		if int(st["level"]) == 0: t.modulate = Color(0.55, 0.52, 0.6)
 		p.add_child(t)
-		p.add_child(SkillTreeArt.over("card"))
+	if bool(st["equipped"]):
+		var flag := SkillMarks.Pennant.new().hang(5.0)
+		flag.position = Vector2(22.0, 0.0)
+		p.add_child(flag)
 	return p
 
 
-func _level_tag(level: int) -> Control:
-	var p := PanelContainer.new()
-	p.add_theme_stylebox_override("panel", StoneFrame.make("card_on" if level > 0 else "card").pad(20.0, 6.0, 7.0))
-	p.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	if level > 0: p.add_child(_text(Loc.t("Lv.%d") % level, 26, UiTokens.GOLD_LIGHT))
-	else: p.add_child(UiKit.icon_rect("lock", 34))
-	return p
-
-
-func _number(icon: Control, caption: String, value: String, col: Color, after: String = "") -> Control:
-	var hb := HBoxContainer.new()
-	hb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hb.size_flags_stretch_ratio = 1.0
-	hb.add_theme_constant_override("separation", 14)
-	icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	hb.add_child(icon)
-	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", -6)
-	hb.add_child(vb)
-	var cap: Label = _text(Loc.t(caption), 22, col)
-	UiKit.fit_font(cap, 200.0, 22, 16)
-	vb.add_child(cap)
+func _number(icon: Control, value: String, col: Color, after: String = "") -> Control:
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 8)
-	vb.add_child(row)
-	row.add_child(_text(value, 36, SkillTreeArt.GOLD[0]))
+	row.add_theme_constant_override("separation", 12)
+	icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(icon)
+	row.add_child(_text(value, 38, col))
 	if not after.is_empty():   # what the next level brings
 		var up := TextureRect.new()
 		up.texture = UiKit.chevron(1); up.modulate = GREEN; up.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; up.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		up.custom_minimum_size = Vector2(20.0, 26.0); up.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		up.custom_minimum_size = Vector2(18.0, 24.0); up.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		row.add_child(up)
-		row.add_child(_text(after, 28, GREEN))
-	return hb
+		row.add_child(_text(after, 30, GREEN))
+	return row
 
 
-func _status(st: Dictionary) -> Control:
-	var hb := HBoxContainer.new()
-	hb.custom_minimum_size = Vector2(0.0, 48.0)
-	hb.add_theme_constant_override("separation", 10)
-	if int(st["level"]) > 0:
-		hb.add_child(Tick.new())
-		hb.add_child(_text(Loc.t("Can be used in battle") if bool(st["equipped"]) else Loc.t("Unlocked: equip it to use it in battle"), 23, GREEN))
-		return hb
-	if bool(st["blocked"]):   # the skill above it first
-		hb.add_child(UiKit.icon_rect("lock", 38))
-		hb.add_child(_text(str((st["can"] as Dictionary)["reason"]), 23, SHORT))
-		return hb
-	var cost: Dictionary = st["cost"] as Dictionary
-	for c: Array in [["hellEmber", int(st["ember"])], ["gold", int(st["gold"])]]:
-		var need: int = int(cost.get(c[0], 0))
-		hb.add_child(UiKit.currency_icon(str(c[0]), 38))
-		hb.add_child(_text("%s / %s" % [UiKit.fmt_int(int(c[1])), UiKit.fmt_int(need)], 25, GREEN if int(c[1]) >= need else SHORT))
-		var gap := Control.new()
-		gap.custom_minimum_size = Vector2(14.0, 0.0)
-		hb.add_child(gap)
-	return hb
+## The biggest size (46 down to 28) at which the name takes two lines and no word is wider than the column.
+func _fit_name(l: Label) -> void:
+	var room: float = 1080.0 - 36.0 - tall - 56.0
+	var f: Font = l.get_theme_font("font")
+	for fs: int in range(46, 27, -1):
+		l.add_theme_font_size_override("font_size", fs)
+		var words_fit: bool = true
+		for w: String in l.text.split(" "): words_fit = words_fit and f.get_string_size(w, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x <= room - 8.0
+		if words_fit and f.get_multiline_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, room - 8.0, fs).y <= f.get_height(fs) * 2.0 + 1.0: return
 
 
 func _text(txt: String, fs: int, col: Color) -> Label:
@@ -163,26 +147,3 @@ func _text(txt: String, fs: int, col: Color) -> Label:
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	UiKit.style_label(l, fs, col, 4)
 	return l
-
-
-func _rule() -> Control:
-	var c := Control.new()
-	c.custom_minimum_size = Vector2(0.0, 9.0)
-	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	c.draw.connect(func() -> void:
-		c.draw_rect(Rect2(0.0, 3.0, c.size.x, 3.0), SkillTreeArt.STONE[1])
-		for x: float in [0.0, c.size.x - 9.0]: c.draw_rect(Rect2(x, 0.0, 9.0, 9.0), SkillTreeArt.STONE[2]))
-	return c
-
-
-## A green ring with a tick in it.
-class Tick extends Control:
-	func _init() -> void:
-		custom_minimum_size = Vector2(44.0, 44.0)
-		size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		mouse_filter = Control.MOUSE_FILTER_IGNORE
-
-	func _draw() -> void:
-		var c: Vector2 = size * 0.5
-		draw_arc(c, 18.0, 0.0, TAU, 24, SkillTreeDetail.GREEN, 4.0)
-		draw_polyline(PackedVector2Array([c + Vector2(-9, 0), c + Vector2(-2, 8), c + Vector2(10, -8)]), SkillTreeDetail.GREEN, 5.0)

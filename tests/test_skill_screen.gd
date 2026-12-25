@@ -33,7 +33,10 @@ func _initialize() -> void:
 				pop.call("_on_pick", str(n["id"]))
 				for i: int in range(3): await process_frame
 				_texts(pop.get("_detail") as Node, "%s detail" % n["id"])
-			if not open: await _drags(pop, hid)
+			if not open:
+				await _drags(pop, hid)
+				await _loadout(pop, hid)
+				await _passive(pop, hid)
 			pop.queue_free()
 			await process_frame
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://test_skill_screen.dat"))
@@ -82,8 +85,53 @@ func _drags(pop: Control, hid: String) -> void:
 		await process_frame
 		var c: Control = s.get_child(0) as Control
 		chk("%s: the end can be reached" % hid, c.get_global_rect().end.y <= s.get_global_rect().end.y + 1.0)
-	chk("%s: something scrolls" % hid, over > 0)
+	for c: Control in (pop.get("_node_btns") as Dictionary).values(): chk("%s: every picture has one size" % hid, c.size == SkillTreePopup.CARD)
 	print("%s: %d areas scroll" % [hid, over])
+
+
+## PASSIVE opens what the hero is by nature; its texts carry the numbers the fight uses.
+func _passive(pop: Control, hid: String) -> void:
+	var hero: Dictionary = root.get_node("DataManager").call("get_hero", hid)
+	(pop.find_child("PassiveBar", true, false) as Button).pressed.emit()
+	for i: int in 4: await process_frame
+	var d: Node = pop.get_node_or_null("PassiveDialog")
+	chk("%s: PASSIVE opens its dialog" % hid, d != null)
+	if d == null: return
+	_texts(d, "%s passive" % hid)
+	d.call("close"); await process_frame
+	var c: Dictionary = hero["mechanicConfig"]
+	var pct: Callable = func(v: float) -> String: return "%d%%" % roundi(v * 100.0)
+	var want: Dictionary = {}
+	match hid:
+		"hero_aldric_veyr": want = {"armor_break": [pct.call(c["armorBreakTaken"])], "bleed": [pct.call(c["bleedPctAtk"]), "%d turns" % int(c["bleedTurns"]), "Up to %d" % int(c["bleedMax"])], "weaken": [pct.call(c["weakDealt"])], "counter": [pct.call(c["counterMult"])]}
+		"hero_hellfire_samurai":
+			var s: Dictionary = c["stances"]
+			want = {"karma_fire": ["Up to %d" % int(c["maxStacks"]), pct.call(c["burnPctAtk"])], "ash": ["%d more AP" % int(s["ASH"]["parryApBonus"])], "inferno": [pct.call(float(s["INFERNO"]["dealt"]) - 1.0), pct.call(float(s["INFERNO"]["taken"]) - 1.0), "%d more Karma" % int(s["INFERNO"]["engrave"])], "purgatory": [pct.call(1.0 - float(s["PURGATORY"]["taken"]))]}
+		"hero_althea_cineris": want = {"moonwick": ["Up to %d" % int(c["moonwickMax"]), pct.call(c["moonwickDmg"])], "hexburn": ["Up to %d" % int(c["hexMax"]), pct.call(c["hexPctAtk"])], "enfeeble": [pct.call(c["enfeebleCut"])], "fracture": [pct.call(c["fractureTaken"])], "spellmirror": ["next %d hits" % int(c["mirrorMax"])]}
+		"hero_valeria_veyr": want = {"crimson_mark": ["Up to %d" % int(c["markMax"]), pct.call(c["markPctAtk"])], "parry_up": ["adds %d Crimson" % int(c["parryMarks"]), "%d Break" % int(c["parryBreak"])], "corrupted": [pct.call(c["dark"]["dealt"]), pct.call(c["dark"]["taken"])]}
+	for p: Dictionary in hero["passive"]:
+		for part: String in want.get(str(p["kind"]), []): chk("%s: %s says %s" % [hid, p["name"], part], str(p["text"]).contains(part))
+		want.erase(str(p["kind"]))
+	chk("%s: every number of the mechanic is told" % hid, want.is_empty())
+
+
+## A tap on a skill of the loadout shows it and leaves it in; EQUIP / UNEQUIP and an empty slot change it.
+func _loadout(pop: Control, hid: String) -> void:
+	var stm: Node = root.get_node("SkillTreeManager")
+	var row: HBoxContainer = pop.get("_loadout_row")
+	var had: Array = (stm.call("get_loadout", hid) as Array).duplicate()
+	(row.get_child(1) as Button).pressed.emit()
+	await process_frame; await process_frame
+	chk("%s: a tap in the loadout shows the skill" % hid, str(pop.call("_picked_skill")) == str(had[1]) and stm.call("get_loadout", hid) == had)
+	(pop.find_child("EquipBtn", true, false) as Button).pressed.emit()
+	await process_frame; await process_frame
+	chk("%s: UNEQUIP takes it out" % hid, not (stm.call("get_loadout", hid) as Array).has(had[1]))
+	(row.get_child(5) as Button).pressed.emit()
+	await process_frame; await process_frame
+	for n: Dictionary in (stm.call("get_tree_def", hid) as Dictionary)["nodes"]:
+		if str(n["skillId"]) == str(had[1]): ((pop.get("_node_btns") as Dictionary)[str(n["id"])] as Button).pressed.emit()
+	await process_frame; await process_frame
+	chk("%s: an empty slot, then a skill: it goes in" % hid, (stm.call("get_loadout", hid) as Array).has(had[1]) and not bool(pop.get("_calling")))
 
 
 func _finger(at: Vector2, down: bool) -> void:

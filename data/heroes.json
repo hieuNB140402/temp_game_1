@@ -30,6 +30,14 @@
         ]
       },
       "gimmick": "The Eclipse Bastion: a heavy sword and a great shield. Parry to build energy, break armour, bleed and weaken the foe, then land 6 to 9 energy blows; Bastion Verdict ends a stunned foe.",
+      "passive": [
+        {"kind": "armor_break", "name": "Armor Break", "text": "The enemy takes 20% more damage."},
+        {"kind": "bleed", "name": "Bleed", "text": "Each stack costs the enemy 8% of his ATK a turn, for 3 turns. Up to 5."},
+        {"kind": "weaken", "name": "Weak", "text": "The enemy deals 25% less damage."},
+        {"kind": "shield", "name": "Shield", "text": "Takes the damage before HP."},
+        {"kind": "counter", "name": "Counter", "text": "While it holds, every parry and every hit taken strikes back for 70% of his ATK."},
+        {"kind": "atk_up", "name": "Atk Up", "text": "Deals more damage for a few turns."}
+      ],
       "basicAttackId": "sk_aldric_basic",
       "counterAttackId": "sk_aldric_counter",
       "executionId": "sk_aldric_execute",
@@ -89,6 +97,13 @@
         ]
       },
       "gimmick": "The Sheathless Blade: three stances (Ash / Inferno / Purgatory) and stacking Karma Fire that burns the foe every turn and is blasted by Netherworld Step.",
+      "passive": [
+        {"kind": "karma_fire", "name": "Karma Fire", "text": "Up to 9 on the enemy. Each burns for 15% of his ATK a turn and feeds the great skills."},
+        {"kind": "ash", "name": "Ash stance", "text": "A parry gives 1 more AP."},
+        {"kind": "inferno", "name": "Inferno stance", "text": "Deals 35% more damage and takes 20% more. Skills that engrave add 1 more Karma Fire."},
+        {"kind": "purgatory", "name": "Purgatory stance", "text": "Takes 30% less damage; a Counterattack doubles Karma Fire."},
+        {"kind": "realm", "name": "Asura Realm", "text": "The strength of all three stances at once."}
+      ],
       "basicAttackId": "sk_hellfire_basic",
       "counterAttackId": "sk_hellfire_counter",
       "executionId": "sk_hellfire_execute",
@@ -156,6 +171,14 @@
         ]
       },
       "gimmick": "The Amethyst Warden: burns and marks the foe from afar, gathers Moonwick and spends it on moonlight.",
+      "passive": [
+        {"kind": "moonwick", "name": "Moonwick", "text": "Up to 5. Each one adds 4% damage; the great spells spend them."},
+        {"kind": "hexburn", "name": "Hexburn", "text": "Up to 3 on the enemy. Each burns for 12% of her ATK a turn."},
+        {"kind": "moonmark", "name": "Moonmark", "text": "Rift Execution and Sovereign Crescent shatter it for more damage."},
+        {"kind": "enfeeble", "name": "Enfeeble", "text": "The enemy deals 15% less damage."},
+        {"kind": "fracture", "name": "Fracture", "text": "The enemy takes 15% more damage."},
+        {"kind": "spellmirror", "name": "Spellmirror", "text": "The next 2 hits taken or parried are answered with a beam."}
+      ],
       "basicAttackId": "sk_althea_basic",
       "counterAttackId": "sk_althea_counter",
       "executionId": "sk_althea_execute",
@@ -227,6 +250,11 @@
         ]
       },
       "gimmick": "The Scarlet Executioner: every parry and cut leaves a Crimson Mark that never fades, for the heavy skills to spend. At half HP she falls into her corrupted form.",
+      "passive": [
+        {"kind": "crimson_mark", "name": "Crimson Mark", "text": "Up to 5 on the enemy. Each costs it 5% of her ATK a turn and never fades: the heavy skills spend them."},
+        {"kind": "parry_up", "name": "Parry", "text": "Every parry adds 1 Crimson Mark and 6 Break."},
+        {"kind": "corrupted", "name": "Corrupted form", "text": "At half HP she turns: 35% more damage and a heal with every attack, but 50% more damage taken and no heal above half HP. Lasts to the end of the run."}
+      ],
       "basicAttackId": "sk_valeria_basic",
       "counterAttackId": "sk_valeria_counter",
       "executionId": "sk_valeria_execute",

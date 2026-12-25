@@ -47,11 +47,12 @@ All home panels and modals use Godot `Control` anchors + Safe-Area insets (`Resp
 Track `antiCheat.maxTimestampEverSeen`. If `now < maxTimestampEverSeen`, return `0` AFK elapsed time and block daily login/relief counter resets until clock catches up.
 
 ## Skill Tree Economy (Hellfire Samurai)
-**The skill screen (owner's mock-up, PLAN Task 20.8, 2026-12-22):** `SkillTreePopup` (the logic), `SkillTreeHead` (three equal currency chips to the right edge, back arrow, title plaque, a band with the hero's avatar, rank and play style), the loadout row
-(a tap takes a skill out; a tap on "+" lights the skills that fit), one column a branch with vertical connectors only (`SkillCard`), and `SkillTreeDetail` (big picture, level, text, main number with the next level's in green, AP, a status row that is true: usable, or the price, or the skill needed first).
-Buttons: EQUIP / UNEQUIP and LEVEL UP with its price, or one UNLOCK. The frames are the stone kit (`StoneFrame`, `StoneSkin`; spec 04).
+**The skill screen (PLAN Task 20.93, 2026-12-25; it replaced the mock-up of Task 20.8):** `SkillTreePopup` (the logic), `SkillTreeHead` (the wallet, BACK beside the title), `PassiveBar` (PASSIVE, what the hero is, the icons of the hero's statuses; a tap opens `PassiveDialog`, from `heroes.json` `passive`),
+`SkillTreeDetail` (the skill on show: its picture, name, level, main number with the next level's in green, AP, text, and the skill to open first when there is one) and `SkillActions` (EQUIP / UNEQUIP and the next level with its price, or one button with the price that opens the skill; a price too high is red).
+The tree is pictures without names (`SkillCard`, always 236 x 214, one column a branch): stones for the level, a pennant when it is in the loadout, an ember when it can be opened, else a padlock. The loadout (`SkillSlot`): a tap on a skill shows it, a tap on an empty place lights the skills that fit.
+On a 1920 screen three rows fit and four scroll; a longer screen shares its spare height out in turn (`_share_height`): the whole tree, the passive's words, a larger picture, higher slots.
 `scenes/ui/SkillText.gd` with `data/skill_terms.json` colours and bolds the words that matter, in both languages: a new status or mechanic word goes in that file.
-The tree, the skill text and the hero text scroll (`StoneScroll`); a row is at least 290 high, so a tree of 3 or 4 rows scrolls on a 1920 screen. `tests/test_skill_screen.gd` checks that no text is cut and that a drag scrolls (run it with `BLADE_LANG=vi` too).
+`tests/test_skill_screen.gd` checks that no text is cut, that a drag scrolls, the loadout, and the numbers of the passives against `mechanicConfig` (run it with `BLADE_LANG=vi` too).
 The numbers below are the first ones, before the economy of `12_economy.md`.
 - Hell Ember drops: `2` per stage clear, `+4` on Boss stages (`6`), `+3` per Elite expedition node (a normal 7-node run is about 5 Ember). Full tree = 139 Ember + 5,750 Gold (about 25 runs), vs 13,380 Gold from a first clear of all 20 stages.
 - Costs (Ember / Gold): Grudge Slash 5/250, Hellfire Eruption 12/500, Blood Oath 12/500, Burning Ward 15/700, Ashen Chains 25/1000, Soul Sever 25/1000, Naraka Gate 45/1800.

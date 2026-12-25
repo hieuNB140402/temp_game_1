@@ -212,6 +212,7 @@ func _open_skill_tree() -> void:
 		return
 	var popup := SkillTreePopup.new()
 	popup.closed.connect(_refresh_hero_and_stage)   # SKILLS counts the filled slots
+	popup.closed.connect(func() -> void: get_tree().set_deferred("quit_on_go_back", _active_tab == "HOME"))
 	popup_host.add_child(popup)
 	popup.open_for(hero_id)
 

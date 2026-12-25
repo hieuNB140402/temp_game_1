@@ -79,9 +79,9 @@ static func _wide(l: Label, px: int) -> float:
 	return l.get_theme_font("font").get_string_size(l.tr(l.text), HORIZONTAL_ALIGNMENT_LEFT, -1, px).x + 8.0
 
 
-## "chest x10" before the price: a picture and a count instead of words.
-func set_lead(picture: String, text_: String) -> void:
-	_lead.texture = UiKit.icon(picture)
+## "chest x10" before the price: a picture (an atlas name, or `tex`) and a count instead of words.
+func set_lead(picture: String, text_: String, tex: Texture2D = null) -> void:
+	_lead.texture = tex if tex != null else UiKit.icon(picture)
 	_lead.visible = true
 	_apart.visible = true
 	caption.text = text_

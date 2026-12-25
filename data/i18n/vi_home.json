@@ -214,5 +214,20 @@
  "Win %d fights in the game modes": "Thắng %d trận trong các chế độ",
  "Collect the AFK chest": "Nhận rương AFK",
  "Upgrade a piece of gear": "Nâng cấp một món trang bị",
- "Open a chest in the Shop": "Mở một rương trong Cửa hàng"
+ "Open a chest in the Shop": "Mở một rương trong Cửa hàng",
+ "Each stack costs the enemy 8% of his ATK a turn, for 3 turns. Up to 5.": "Mỗi tầng làm địch mất máu bằng 8% công mỗi lượt, trong 3 lượt. Tối đa 5 tầng.",
+ "The enemy deals 25% less damage.": "Địch gây ít hơn 25% sát thương.",
+ "While it holds, every parry and every hit taken strikes back for 70% of his ATK.": "Khi còn hiệu lực, mỗi lần đỡ hoặc trúng đòn đều chém trả bằng 70% công.",
+ "Up to 9 on the enemy. Each burns for 15% of his ATK a turn and feeds the great skills.": "Tối đa 9 trên địch. Mỗi đốm thiêu 15% công mỗi lượt và tiếp sức cho chiêu lớn.",
+ "Deals 35% more damage and takes 20% more. Skills that engrave add 1 more Karma Fire.": "Gây thêm 35% sát thương, nhận thêm 20%. Chiêu khắc lửa khắc thêm 1 Nghiệp Hỏa.",
+ "Up to 5. Each one adds 4% damage; the great spells spend them.": "Tối đa 5. Mỗi đốm tăng 4% sát thương; phép lớn tiêu chúng.",
+ "Up to 3 on the enemy. Each burns for 12% of her ATK a turn.": "Tối đa 3 trên địch. Mỗi ngọn thiêu 12% công mỗi lượt.",
+ "The next 2 hits taken or parried are answered with a beam.": "2 đòn kế tiếp, trúng hay đỡ được, đều bị đáp trả bằng một tia sáng.",
+ "Up to 5 on the enemy. Each costs it 5% of her ATK a turn and never fades: the heavy skills spend them.": "Tối đa 5 trên địch. Mỗi ấn làm địch mất máu bằng 5% công mỗi lượt và không tự mất: chiêu nặng tiêu chúng.",
+ "Every parry adds 1 Crimson Mark and 6 Break.": "Mỗi lần đỡ khắc 1 Huyết Ấn và gây 6 Break.",
+ "At half HP she turns: 35% more damage and a heal with every attack, but 50% more damage taken and no heal above half HP. Lasts to the end of the run.": "Còn nửa máu thì Hắc Hóa: gây thêm 35% sát thương và hồi máu mỗi đòn, nhưng nhận thêm 50% sát thương và không hồi quá nửa máu. Kéo dài đến hết màn chơi.",
+ "PASSIVE": "NỘI TẠI",
+ "The enemy takes 20% more damage.": "Địch nhận thêm 20% sát thương.",
+ "The enemy deals 15% less damage.": "Địch gây ít hơn 15% sát thương.",
+ "The enemy takes 15% more damage.": "Địch nhận thêm 15% sát thương."
 }
