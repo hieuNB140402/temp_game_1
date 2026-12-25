@@ -14,7 +14,7 @@ for ch in (4,5):
         a=s.index('"chapter": %d,\n      "stage": %d,'%(ch,i+1)); b=s.find('"chapter": ',a+20); b=len(s) if b<0 else b
         t=s[a:b]; parts=re.split(r'(?="type": "BATTLE")',t); n=len(parts)-1
         for j in range(1,n+1):
-            if '"enemy_syzareth"' in parts[j]: continue
+            if '"enemy_syzareth"' in parts[j] or '"enemy_azkarn"' in parts[j]: continue   # set by hand from fights
             role=re.search(r'"role": "(\w+)"',parts[j])[1]; hp=N[ch][i] if role=='NORMAL' else (F[ch][i] if j==n else E[ch][i]); at=round(atk['%d:%d'%(ch,i+1)][j-1]*(STAND_IN.get('%d:%d'%(ch,i+1),1) if j==n else 1),2)
             for key,val in (('statScale',round(math.sqrt(hp*at),2)),('hpScale',hp),('atkScale',at)): parts[j]=re.sub(r'"%s": [\d.]+'%key,'"%s": %s'%(key,val),parts[j],count=1)
         s=s[:a]+''.join(parts)+s[b:]

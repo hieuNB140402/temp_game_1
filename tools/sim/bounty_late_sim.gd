@@ -1,5 +1,5 @@
 extends "res://tools/sim/combat_sim.gd"
-## The Hard bounty in the gear of the player who meets it (bounty_sim.gd's bots wear none): the late target (Syzareth, data `bounty.late`) beside the usual ones, each with the day's
+## The Hard bounty in the gear of the player who meets it (bounty_sim.gd's bots wear none): a late target (data `bounty.late`; env LATE=<enemy id>) beside the usual ones, each with the day's
 ## trait and conditions, at a level (the highest stage cleared). Full HP, no sky, as in the mode.
 ##   godot --headless --path . -s tools/sim/bounty_late_sim.gd -- <days> <sigma ms> <hero> <late|usual> [level 5:5] [late statScale]
 var fx: Array[Dictionary] = []
@@ -66,7 +66,10 @@ func _initialize() -> void:
 	var at: String = args[4] if args.size() > 4 else "5:5"
 	var lv: Dictionary = dm.get_stage(int(at.get_slice(":", 0)), int(at.get_slice(":", 1)))
 	_set_gear(int((bal["gearLevels"] as Array)[ModeScale.stage_index(at)]))
-	var late: Dictionary = BountyRun.cfg().get("late", {}) as Dictionary
+	var late: Dictionary = {}   # LATE=<enemy id> picks the target (default Syzareth); the others stay away
+	for v: Variant in BountyRun.cfg().get("late", []) as Array:
+		(v as Dictionary)["chance"] = 0.0
+		if str((v as Dictionary)["enemyId"]) == (OS.get_environment("LATE") if OS.get_environment("LATE") != "" else "enemy_syzareth"): late = v as Dictionary
 	late["chance"] = 1.0 if args[3] == "late" else 0.0
 	if args.size() > 5: late["statScale"] = float(args[5])
 	var won: int = 0; var claimed: int = 0; var acts: Array = []; var by: Dictionary = {}

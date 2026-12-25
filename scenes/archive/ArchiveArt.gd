@@ -95,10 +95,13 @@ static func locked_line(why: String) -> HBoxContainer:
 	return hb
 
 
-## A status's own icon (StatusBook), or one of the kit.
+## A status's own icon (StatusBook), or one of the kit: the picture alone, no node.
+static func picture(kind: String) -> Texture2D: return StatusBook.icon(kind) if StatusBook.TEXTS.has(kind) or kind in ["energy", "break"] else UiKit.icon(kind)
+
+
 static func icon(kind: String, side: float) -> TextureRect:
 	var t := TextureRect.new()
-	t.texture = StatusBook.icon(kind) if StatusBook.TEXTS.has(kind) or kind in ["energy", "break"] else UiKit.icon(kind)
+	t.texture = picture(kind)
 	t.texture_filter = UiKit.ICON_FILTER
 	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED

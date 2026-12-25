@@ -184,16 +184,16 @@ func play_clash_recoil(then_home: bool = false) -> void:   # then_home: the enem
 	_kill_action_tween()
 	set_pose("hurt")
 	trigger_hit_flash()
-	var dir: float = -1.0 if is_player else 1.0
-	var recoil_x: float = clampf(position.x + dir * 135.0, minf(_home_pos.x, position.x), maxf(_home_pos.x, position.x))
+	if get_meta(&"blink", false): position.x = _home_pos.x
+	var recoil_x: float = clampf(position.x + (-135.0 if is_player else 135.0), minf(_home_pos.x, position.x), maxf(_home_pos.x, position.x))
 	_action_tween = create_tween()
 	_action_tween.tween_property(self, "position:x", recoil_x, 0.12).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
 	_action_tween.tween_interval(0.12)
 	_action_tween.tween_callback(return_to_home if then_home else set_pose.bind("telegraph"))
 
 func return_to_home(duration_sec: float = 0.28, reset_pose: bool = true) -> void:
-	_kill_action_tween()
-	set_telegraph_glow(false, true)
+	if get_meta(&"blink", false) and _action_tween != null and _action_tween.is_running(): _action_tween.finished.connect(return_to_home.bind(duration_sec, reset_pose), CONNECT_ONE_SHOT); return   # his path ends at home
+	_kill_action_tween(); set_telegraph_glow(false, true)
 	if current_pose == "defeated":
 		return
 	if absf(position.x - _home_pos.x) < 2.0:

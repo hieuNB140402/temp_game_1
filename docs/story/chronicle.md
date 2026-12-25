@@ -114,7 +114,7 @@ Dàn xướng bị cấm dừng lại trước khi câu chú được đọc tr�
 
 **4-5 Thánh Vực Tàn Nguyệt**
 
-Khi trăng tắt, Ysmera cho khóa cửa, rồi rút ánh sáng của các học giả, hết người này đến người khác, cất vào sau xương sườn mình. Bà gọi đó là giữ họ an toàn. Khi bà gục, ánh sáng thoát ra, nhưng không trở về nhà. Nó bay lên, và trong một khoảnh khắc soi rõ thứ đang treo phía trên Thánh Vực. Đó là một bàn thờ.
+Khi trăng tắt, Ysmera cho khóa cửa, rồi rút ánh sáng của các học giả, hết người này đến người khác, cất vào sau xương sườn mình. Bà gọi đó là giữ họ an toàn. Azkarn không phá cửa. Giờ của ông không trôi, nên ông đứng đợi, cho tới khi bà mở cửa xem trời đã sáng chưa. Khi ông gục, ánh sáng ông gặt được thoát ra, nhưng không trở về nhà. Nó bay lên, và trong một khoảnh khắc soi rõ thứ đang treo phía trên Thánh Vực. Đó là một bàn thờ.
 
 ## Chương 5 (Nhật Thực)
 

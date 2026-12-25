@@ -1185,3 +1185,15 @@
   - PARRY: a black sun with its corona and a blade across it; DODGE: the moon slipping into its copper shadow, its phases left behind. Of two sets the owner took the one with the blade and the phases, for every hero alike (a first set with the hero's own figure was turned down). The marks of an enemy's attacks in the ARCHIVE use them too.
   - After the hero's turn a red "ENEMY TURN" plate glides by from right to left for 0.7 s (the owner's choice over 1 s) in place of the 0.25 s wait; the defence buttons show after it. None for a staggered enemy, none in practice.
   - DoD: `test_run_rail` (new, 79 checks); on the merged tree the HUD, hero, mode and archive suites, the spacing of three enemies, layout in both languages, a bot, data and i18n validation. Not seen on a phone.
+- [x] **Task 20.110: Azkarn, Keeper of the Dead Hour, the boss of 4-5** DONE 2026-12-25
+  - A rank S boss from the owner's 128 grid picture (`art_src/enemy_azkarn/`, `design_turns.md`), in the place of Ysmera, who stays in the story only; Vaelor no longer stands in at 4-5. The ring of fire on his back is a clock that is always pulled back to the same hour.
+  - Five moves, the second set (the owner had the first one thrown out: flat, repeated effects, blows without force): A Missed Beat (2), Winding the Light (3), The Frozen Hour (4), The Lamps (4), The Ninetieth Beat (6, from half his life). Every blow can be dodged; the last one of the last four cannot be parried. Coal black with a red-hot rim.
+  - `"blink": true` on a hit: the blow ends behind the hero, and the enemy is home at once when he is thrown back or his turn ends (`EnemyMoveDirector`, `UnitActor`).
+  - 30 sounds (`tools/audio/synth_azkarn.py`): a choked funeral bell as the hour strikes; a cut glides through and the two halves fall after it (the owner: "sweet", and with force; a clash of steel in front was too shrill).
+  - Numbers: 816 / 52 / 24 / Break 200, x44 HP, x9.35 attack, 3 shields. Bounty: the Hard target on a quarter of the days after 4-5, at 85%, never on a day with Syzareth (`modes.json` `bounty.late` is a list now). Sims in spec 11, 7b.
+  - His story in three parts, a new passage for 4-5, his portrait, both languages.
+  - DoD: on a copy of the project all suites (`test_azkarn` new; `test_fight_space` knows a blow from behind), layout in both languages, two bot runs, data and i18n validation. Not seen or heard on a phone; frame rate of The Ninetieth Beat not measured.
+- [x] **Task 20.111: nodes made for a screen and forgotten** DONE 2026-12-25
+  - The ARCHIVE's dictionary made a `TextureRect` for every entry only to read its picture, and never freed it: 53 each time the page opened, 100 to 320 in a bot run. `ArchiveArt.picture(kind)` now gives the picture alone. `HeroCard` made the words ON TRIAL for a hero who is not the active one and dropped them.
+  - `test_layout` (every screen, 732 states) and `test_hero` now fail when a node is left outside the tree; both failed on the old code (636 and 1).
+  - DoD: the UI suites, layout in both languages, seven bot seeds with 0 orphan nodes (175 to 278 on the old code for 45, 46, 47).

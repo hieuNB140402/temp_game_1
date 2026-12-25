@@ -158,7 +158,10 @@
   },
   "bounty": {
     "targets": ["enemy_malvok", "enemy_vaelor", "enemy_veyrath"],
-    "late": {"enemyId": "enemy_syzareth", "after": "5:5", "tier": "HARD", "chance": 0.34, "statScale": 0.75, "without": ["dodge_only", "parry_only", "turns", "hits"]},
+    "late": [
+      {"enemyId": "enemy_syzareth", "after": "5:5", "tier": "HARD", "chance": 0.34, "statScale": 0.75, "without": ["dodge_only", "parry_only", "turns", "hits"]},
+      {"enemyId": "enemy_azkarn", "after": "4:5", "tier": "HARD", "chance": 0.25, "statScale": 0.85, "without": ["dodge_only", "parry_only", "turns", "hits"]}
+    ],
     "tiers": [
       {"id": "EASY", "name": "Easy", "statScale": 0.8, "conditions": 1, "rewardMult": 1.0, "color": "#8fd48a"},
       {"id": "MEDIUM", "name": "Medium", "statScale": 0.9, "conditions": 1, "rewardMult": 1.5, "color": "#f2c14e"},

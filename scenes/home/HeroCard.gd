@@ -59,14 +59,14 @@ func setup(hero: Dictionary, active: bool, soon: bool = false) -> HeroCard:
 	_line(title)
 	_line(ArchiveArt.text(str(hero.get("archetype", "")), 26, UiKit.CYAN))
 	if playable:
-		var level: Label = ArchiveArt.text("ON TRIAL" if trial else Loc.t("LEVEL %d") % HeroLevels.level(hid), 30, UiKit.GOLD if trial else UiKit.CREAM)
-		level.name = "StateLbl"
-		if active and trial:
-			_line(level); _line(_buy(hero))
-		elif trial:   # he can be bought while he is being tried
-			_line(_buy(hero)); _line(_choose())
-		else:
+		if active or not trial:
+			var level: Label = ArchiveArt.text("ON TRIAL" if trial else Loc.t("LEVEL %d") % HeroLevels.level(hid), 30, UiKit.GOLD if trial else UiKit.CREAM)
+			level.name = "StateLbl"
 			_line(level)
+		if trial:   # he can be bought while he is being tried
+			_line(_buy(hero))
+			if not active: _line(_choose())
+		else:
 			_line(ArchiveArt.text("ACTIVE", 34, UiKit.GOLD) if active else _choose())
 	elif soon:
 		_line(Control.new()); _line(Control.new())

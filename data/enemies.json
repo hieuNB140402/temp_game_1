@@ -4667,6 +4667,1465 @@
           ]
         }
       ]
+    },
+    {
+      "id": "enemy_azkarn",
+      "name": "Azkarn",
+      "title": "Keeper of the Dead Hour",
+      "tier": "BOSS",
+      "rank": "S",
+      "baseStats": {
+        "maxHp": 816,
+        "attack": 52,
+        "defense": 24,
+        "maxBreakGauge": 200
+      },
+      "phase2ThresholdHpRatio": 0.5,
+      "attacks": [
+        {
+          "id": "atk_azkarn_miss",
+          "name": "A Missed Beat",
+          "intentIcon": "COMBO_2",
+          "phase": 1,
+          "weight": 28,
+          "hits": [
+            {
+              "telegraphCueMs": 1050,
+              "impactTimeMs": 1650,
+              "damageMultiplier": 0.55,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_miss_1",
+              "approach": "path",
+              "path": [
+                [
+                  -1.6,
+                  561.6
+                ],
+                [
+                  -0.516,
+                  561.6
+                ],
+                [
+                  -0.515,
+                  -124
+                ],
+                [
+                  1.4,
+                  -124
+                ]
+              ],
+              "fx": [
+                {
+                  "dim": [
+                    0.55,
+                    0.5,
+                    2.1,
+                    0.4
+                  ],
+                  "t": -1.35
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/miss_shell",
+                  "at": "hero_home",
+                  "t": -0.54,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/miss_pass",
+                  "at": "hero_home",
+                  "t": -0.54,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/miss_thread",
+                  "at": "hero_home",
+                  "t": -0.52,
+                  "px": 4.96,
+                  "until": "defence",
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    7,
+                    0.12
+                  ],
+                  "t": -0.54,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/miss_open",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    15,
+                    0.24
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/miss_gash_1",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT",
+                  "stays": true
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 2150,
+              "impactTimeMs": 2750,
+              "damageMultiplier": 0.68,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_miss_2",
+              "approach": "path",
+              "blink": true,
+              "path": [
+                [
+                  -1.1,
+                  -124
+                ],
+                [
+                  -0.12,
+                  -118
+                ],
+                [
+                  0.05,
+                  -140
+                ],
+                [
+                  0.23,
+                  -158
+                ],
+                [
+                  0.231,
+                  561.6
+                ]
+              ],
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/miss_rip",
+                  "at": "hero_home",
+                  "t": -0.1,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    22,
+                    0.34
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/miss_gash_2",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/miss_leave",
+                  "at": "hero_home",
+                  "t": 0.19,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/miss_home",
+                  "at": "hero_home",
+                  "t": 0.19999999999999998,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/miss_leave",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "PARRY",
+                  "stays": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "atk_azkarn_wind",
+          "name": "Winding the Light",
+          "intentIcon": "COMBO_3",
+          "phase": 1,
+          "weight": 24,
+          "hits": [
+            {
+              "telegraphCueMs": 1050,
+              "impactTimeMs": 1650,
+              "damageMultiplier": 0.42,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_wind_1",
+              "approach": "path",
+              "path": [
+                [
+                  -1.6,
+                  561.6
+                ],
+                [
+                  -0.34,
+                  561.6
+                ],
+                [
+                  -0.06,
+                  190
+                ],
+                [
+                  0.02,
+                  176
+                ],
+                [
+                  0.12,
+                  172
+                ],
+                [
+                  0.4,
+                  348
+                ],
+                [
+                  0.6,
+                  372
+                ],
+                [
+                  1.4,
+                  372
+                ]
+              ],
+              "fx": [
+                {
+                  "dim": [
+                    0.5,
+                    0.5,
+                    4.6,
+                    0.5
+                  ],
+                  "t": -1.2
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/wind_arc",
+                  "at": "hero_home",
+                  "t": -0.17,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    14,
+                    0.22
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/wind_draw",
+                  "at": "hero_home",
+                  "t": 0.05,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/wind_gash_1",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT",
+                  "stays": true
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 2350,
+              "impactTimeMs": 2950,
+              "damageMultiplier": 0.48,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_wind_2",
+              "approach": "path",
+              "path": [
+                [
+                  -1.1,
+                  372
+                ],
+                [
+                  -0.74,
+                  366
+                ],
+                [
+                  -0.18,
+                  408
+                ],
+                [
+                  0.0,
+                  418
+                ],
+                [
+                  0.1,
+                  452
+                ],
+                [
+                  1.4,
+                  452
+                ]
+              ],
+              "push": -70,
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/wind_spin",
+                  "at": "hero_home",
+                  "t": -0.85,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/wind_tug",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    16,
+                    0.26
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/wind_gash_2",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT",
+                  "stays": true
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 3650,
+              "impactTimeMs": 4250,
+              "damageMultiplier": 0.72,
+              "canParry": false,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_wind_3",
+              "approach": "path",
+              "path": [
+                [
+                  -1.1,
+                  452
+                ],
+                [
+                  -0.3,
+                  422
+                ],
+                [
+                  -0.02,
+                  406
+                ],
+                [
+                  0.1,
+                  390
+                ],
+                [
+                  0.26,
+                  396
+                ],
+                [
+                  0.6,
+                  561.6
+                ]
+              ],
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/wind_load",
+                  "at": "hero_home",
+                  "t": -0.85,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    5,
+                    0.35
+                  ],
+                  "t": -0.38,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/wind_tear",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    26,
+                    0.45
+                  ],
+                  "t": 0.0,
+                  "stays": true,
+                  "stop": 0.05
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/wind_gash_3",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT",
+                  "stays": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "atk_azkarn_frost",
+          "name": "The Frozen Hour",
+          "intentIcon": "COMBO_4",
+          "phase": 1,
+          "weight": 22,
+          "hits": [
+            {
+              "telegraphCueMs": 1950,
+              "impactTimeMs": 2550,
+              "damageMultiplier": 0.34,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_frost_1",
+              "approach": "path",
+              "early": true,
+              "path": [
+                [
+                  -2.55,
+                  561.6
+                ],
+                [
+                  -2.2,
+                  561.6
+                ],
+                [
+                  -2.06,
+                  256
+                ],
+                [
+                  -1.98,
+                  236
+                ],
+                [
+                  -1.6,
+                  226
+                ],
+                [
+                  -1.44,
+                  210
+                ],
+                [
+                  -1.3,
+                  216
+                ],
+                [
+                  -1.02,
+                  440
+                ],
+                [
+                  -0.86,
+                  470
+                ],
+                [
+                  1.4,
+                  470
+                ]
+              ],
+              "fx": [
+                {
+                  "dim": [
+                    0.55,
+                    0.3,
+                    4.6,
+                    0.5
+                  ],
+                  "t": -2.2
+                },
+                {
+                  "shake": [
+                    6,
+                    0.12
+                  ],
+                  "t": -2.02,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    6,
+                    0.12
+                  ],
+                  "t": -1.76,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    6,
+                    0.12
+                  ],
+                  "t": -1.48,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    6,
+                    0.12
+                  ],
+                  "t": -1.12,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/frost_lay_1",
+                  "at": "hero_home",
+                  "t": -2.02,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/frost_hang_1",
+                  "at": "hero_home",
+                  "t": -1.59,
+                  "px": 4.96,
+                  "loop": true,
+                  "life": 1.37,
+                  "until": "defence",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/frost_fly_1",
+                  "at": "hero_home",
+                  "t": -0.24,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/frost_gash_1",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT",
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    12,
+                    0.2
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 2650,
+              "impactTimeMs": 3200,
+              "damageMultiplier": 0.34,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_frost_2",
+              "approach": "none",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/frost_lay_2",
+                  "at": "hero_home",
+                  "t": -2.41,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/frost_hang_2",
+                  "at": "hero_home",
+                  "t": -1.9800000000000002,
+                  "px": 4.96,
+                  "loop": true,
+                  "life": 1.76,
+                  "until": "defence",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/frost_fly_2",
+                  "at": "hero_home",
+                  "t": -0.24,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/frost_gash_2",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT",
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    12,
+                    0.2
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 3250,
+              "impactTimeMs": 3750,
+              "damageMultiplier": 0.36,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_frost_3",
+              "approach": "none",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/frost_lay_3",
+                  "at": "hero_home",
+                  "t": -2.6799999999999997,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/frost_hang_3",
+                  "at": "hero_home",
+                  "t": -2.2499999999999996,
+                  "px": 4.96,
+                  "loop": true,
+                  "life": 2.03,
+                  "until": "defence",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/frost_fly_3",
+                  "at": "hero_home",
+                  "t": -0.24,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/frost_gash_3",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT",
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    12,
+                    0.2
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 4450,
+              "impactTimeMs": 5050,
+              "damageMultiplier": 0.7,
+              "canParry": false,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_frost_4",
+              "approach": "path",
+              "path": [
+                [
+                  -1.1,
+                  470
+                ],
+                [
+                  -0.25,
+                  470
+                ],
+                [
+                  1.4,
+                  470
+                ]
+              ],
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/frost_lay_4",
+                  "at": "hero_home",
+                  "t": -3.62,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/frost_hang_4",
+                  "at": "hero_home",
+                  "t": -3.19,
+                  "px": 4.96,
+                  "loop": true,
+                  "life": 2.97,
+                  "until": "defence",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/frost_fly_4",
+                  "at": "hero_home",
+                  "t": -0.24,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/frost_gash_4",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT",
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    5,
+                    0.3
+                  ],
+                  "t": -0.36,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    28,
+                    0.45
+                  ],
+                  "t": 0.02,
+                  "stays": true,
+                  "stop": 0.05
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "atk_azkarn_lamps",
+          "name": "The Lamps",
+          "intentIcon": "COMBO_4",
+          "phase": 1,
+          "weight": 22,
+          "hits": [
+            {
+              "telegraphCueMs": 2450,
+              "impactTimeMs": 3050,
+              "damageMultiplier": 0.36,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_lamps_1",
+              "approach": "none",
+              "fx": [
+                {
+                  "dim": [
+                    0.5,
+                    0.5,
+                    5.25,
+                    0.35
+                  ],
+                  "t": -2.3
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/lamps_give",
+                  "at": "hero_home",
+                  "t": -2.02,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/lamps_melt",
+                  "at": "hero_home",
+                  "t": -1.06,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/lamps_lamp_1",
+                  "at": "hero_home",
+                  "t": -0.9199999999999999,
+                  "px": 4.96,
+                  "loop": true,
+                  "life": 0.12,
+                  "dx": 208.3,
+                  "dy": -99.2,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/lamps_out_1",
+                  "at": "hero_home",
+                  "t": -0.8,
+                  "px": 4.96,
+                  "dx": 208.3,
+                  "dy": -99.2,
+                  "stays": true
+                },
+                {
+                  "dim": [
+                    0.34,
+                    0.06,
+                    3.93,
+                    0.35
+                  ],
+                  "t": -0.5
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/lamps_gash_1",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/lamps_reach_1",
+                  "at": "hero_home",
+                  "t": -0.48,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    14,
+                    0.22
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 3450,
+              "impactTimeMs": 4050,
+              "damageMultiplier": 0.36,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_lamps_2",
+              "approach": "none",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/lamps_lamp_2",
+                  "at": "hero_home",
+                  "t": -1.92,
+                  "px": 4.96,
+                  "loop": true,
+                  "life": 1.12,
+                  "dx": -163.7,
+                  "dy": -317.4,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/lamps_out_2",
+                  "at": "hero_home",
+                  "t": -0.8,
+                  "px": 4.96,
+                  "dx": -163.7,
+                  "dy": -317.4,
+                  "stays": true
+                },
+                {
+                  "dim": [
+                    0.34,
+                    0.06,
+                    2.93,
+                    0.35
+                  ],
+                  "t": -0.5
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/lamps_gash_2",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/lamps_reach_2",
+                  "at": "hero_home",
+                  "t": -0.48,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    14,
+                    0.22
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 4300,
+              "impactTimeMs": 4900,
+              "damageMultiplier": 0.38,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_lamps_3",
+              "approach": "none",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/lamps_lamp_3",
+                  "at": "hero_home",
+                  "t": -2.77,
+                  "px": 4.96,
+                  "loop": true,
+                  "life": 1.97,
+                  "dx": 183.5,
+                  "dy": -396.8,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/lamps_out_3",
+                  "at": "hero_home",
+                  "t": -0.8,
+                  "px": 4.96,
+                  "dx": 183.5,
+                  "dy": -396.8,
+                  "stays": true
+                },
+                {
+                  "dim": [
+                    0.34,
+                    0.06,
+                    2.08,
+                    0.35
+                  ],
+                  "t": -0.5
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/lamps_gash_3",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/lamps_reach_3",
+                  "at": "hero_home",
+                  "t": -0.48,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    14,
+                    0.22
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 5900,
+              "impactTimeMs": 6500,
+              "damageMultiplier": 0.75,
+              "canParry": false,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_lamps_4",
+              "approach": "path",
+              "path": [
+                [
+                  -0.62,
+                  561.6
+                ],
+                [
+                  -0.55,
+                  561.6
+                ],
+                [
+                  -0.549,
+                  240
+                ],
+                [
+                  -0.14,
+                  244
+                ],
+                [
+                  0.0,
+                  206
+                ],
+                [
+                  0.12,
+                  188
+                ],
+                [
+                  0.44,
+                  194
+                ],
+                [
+                  0.86,
+                  561.6
+                ]
+              ],
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/lamps_lamp_4",
+                  "at": "hero_home",
+                  "t": -4.37,
+                  "px": 4.96,
+                  "loop": true,
+                  "life": 3.25,
+                  "dx": 5.0,
+                  "dy": -426.6,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/lamps_out_4",
+                  "at": "hero_home",
+                  "t": -1.1199999999999999,
+                  "px": 4.96,
+                  "dx": 5.0,
+                  "dy": -426.6,
+                  "stays": true
+                },
+                {
+                  "dim": [
+                    0.34,
+                    0.06,
+                    0.8,
+                    0.35
+                  ],
+                  "t": -0.82
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/lamps_gash_4",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/lamps_loom",
+                  "at": "hero_home",
+                  "t": -0.74,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    5,
+                    0.3
+                  ],
+                  "t": -0.34,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/lamps_reap",
+                  "at": "hero_home",
+                  "t": -0.06,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    28,
+                    0.45
+                  ],
+                  "t": 0.0,
+                  "stays": true,
+                  "stop": 0.05
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "atk_azkarn_ninety",
+          "name": "The Ninetieth Beat",
+          "intentIcon": "COMBO_6",
+          "phase": 2,
+          "opener": 2,
+          "weight": 16,
+          "hits": [
+            {
+              "telegraphCueMs": 2500,
+              "impactTimeMs": 3100,
+              "damageMultiplier": 0.28,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_ninety_1",
+              "approach": "none",
+              "fx": [
+                {
+                  "dim": [
+                    0.86,
+                    0.7,
+                    6.88,
+                    0.5
+                  ],
+                  "t": -2.3
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/ninety_rise",
+                  "at": "hero_home",
+                  "t": -2.28,
+                  "px": 4.96,
+                  "stays": true,
+                  "behind": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/ninety_sky",
+                  "at": "hero_home",
+                  "t": -1.14,
+                  "px": 4.96,
+                  "loop": true,
+                  "life": 4.72,
+                  "stays": true,
+                  "behind": true
+                },
+                {
+                  "shake": [
+                    7,
+                    0.4
+                  ],
+                  "t": -1.65,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/ninety_shade_1",
+                  "at": "hero_home",
+                  "t": -1.12,
+                  "px": 4.96,
+                  "stays": true,
+                  "behind": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/ninety_cut_1",
+                  "at": "hero_home",
+                  "t": -0.1,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    14,
+                    0.24
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/ninety_gash_1",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT",
+                  "stays": true
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 3450,
+              "impactTimeMs": 4050,
+              "damageMultiplier": 0.28,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_ninety_2",
+              "approach": "none",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/ninety_shade_2",
+                  "at": "hero_home",
+                  "t": -0.5,
+                  "px": 4.96,
+                  "stays": true,
+                  "behind": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/ninety_cut_2",
+                  "at": "hero_home",
+                  "t": -0.1,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    15,
+                    0.24
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/ninety_gash_2",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT",
+                  "stays": true
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 4250,
+              "impactTimeMs": 4850,
+              "damageMultiplier": 0.3,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_ninety_3",
+              "approach": "none",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/ninety_shade_3",
+                  "at": "hero_home",
+                  "t": -0.44,
+                  "px": 4.96,
+                  "stays": true,
+                  "behind": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/ninety_cut_3",
+                  "at": "hero_home",
+                  "t": -0.1,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    16,
+                    0.24
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/ninety_gash_3",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT",
+                  "stays": true
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 4910,
+              "impactTimeMs": 5510,
+              "damageMultiplier": 0.3,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_ninety_4",
+              "approach": "none",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/ninety_shade_4",
+                  "at": "hero_home",
+                  "t": -0.38,
+                  "px": 4.96,
+                  "stays": true,
+                  "behind": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/ninety_cut_4",
+                  "at": "hero_home",
+                  "t": -0.1,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    17,
+                    0.24
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/ninety_gash_4",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT",
+                  "stays": true
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 5560,
+              "impactTimeMs": 6060,
+              "damageMultiplier": 0.32,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_ninety_5",
+              "approach": "none",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/ninety_shade_5",
+                  "at": "hero_home",
+                  "t": -0.34,
+                  "px": 4.96,
+                  "stays": true,
+                  "behind": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/ninety_cut_5",
+                  "at": "hero_home",
+                  "t": -0.1,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    18,
+                    0.24
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/ninety_gash_5",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT",
+                  "stays": true
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 7600,
+              "impactTimeMs": 8200,
+              "damageMultiplier": 0.85,
+              "canParry": false,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_ninety_6",
+              "approach": "path",
+              "path": [
+                [
+                  -0.62,
+                  561.6
+                ],
+                [
+                  -0.58,
+                  561.6
+                ],
+                [
+                  -0.22,
+                  330
+                ],
+                [
+                  -0.17,
+                  330
+                ],
+                [
+                  -0.03,
+                  194
+                ],
+                [
+                  0.0,
+                  168
+                ],
+                [
+                  0.1,
+                  156
+                ],
+                [
+                  0.8,
+                  162
+                ],
+                [
+                  1.25,
+                  561.6
+                ]
+              ],
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/ninety_still",
+                  "at": "hero_home",
+                  "t": -1.54,
+                  "px": 4.96,
+                  "stays": true,
+                  "behind": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/ninety_dead",
+                  "at": "hero_home",
+                  "t": -1.06,
+                  "px": 4.96,
+                  "loop": true,
+                  "life": 1.07,
+                  "stays": true,
+                  "behind": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/ninety_part",
+                  "at": "hero_home",
+                  "t": -0.01,
+                  "px": 4.96,
+                  "stays": true,
+                  "behind": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/ninety_fall",
+                  "at": "hero_home",
+                  "t": -0.12,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    32,
+                    0.6
+                  ],
+                  "t": 0.0,
+                  "stays": true,
+                  "stop": 0.07
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_azkarn/ninety_gash_6",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT",
+                  "stays": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

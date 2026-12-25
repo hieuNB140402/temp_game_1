@@ -142,6 +142,20 @@ Rồi đến một đêm có nhiều người chết hơn số nhát hái của 
 
 Hắn phát hiện nỗi sợ làm linh hồn sẫm hơn, đậm hơn, nên hắn không vội. Hắn giữ con mồi sống nhiều ngày liền. Hắn ngồi trên ghế của người canh giữ, đáp lại lời cầu nguyện bằng im lặng, và lắng nghe những ngôi làng quỳ xuống. Phía sau hắn, ở bờ bên kia Vết Nứt, có thứ gì đó đã bắt đầu để ý xem hắn ăn ngon đến thế nào.
 
+## Azkarn
+
+**Người Tính Giờ**
+
+Dòng Tu cần biết đúng giờ mặt trời tắt, và Azkarn là người duy nhất tính được. Ông mất ba mươi năm, và đúng tới từng nhịp tim. Người ta hỏi ông giờ ấy dài bao lâu. Ông đáp rằng đủ cho một người chết. Rồi ông xem lại sổ và sửa: đủ cho tất cả. Ông không hỏi họ cần nó để làm gì.
+
+**Ông Nhìn Thẳng**
+
+Ông dặn mọi người đừng nhìn, rồi chính ông nhìn. Ông đã đợi nó cả đời và không muốn chớp mắt. Vành lửa in vào lưng ông, vầng đen in vào ngực. Sổ của ông ghi giờ ấy dài chín mươi nhịp tim. Ông đếm tới nhịp cuối cùng, thấy một sợi sáng sắp trở lại, và đưa tay ra giữ.
+
+**Thêm Một Nhịp**
+
+Từ đó ông đi gặt những gì còn sáng: đèn, bếp lửa, những đôi mắt chưa kịp nhắm. Chừng nào chưa có gì sáng trở lại, giờ ấy chưa phải trôi đi. Trên lưng ông, chiếc đồng hồ vẫn nhích lên vài khắc, rồi bị kéo về. Đứng gần sẽ nghe thấy ông nói nhỏ mỗi lần nó bị kéo về. Ông đang xin thêm một nhịp.
+
 ## Syzareth
 
 **Hai Cánh Cửa**

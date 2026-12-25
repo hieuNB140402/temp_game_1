@@ -98,4 +98,4 @@ func _group(list: VBoxContainer, caption: String, rows: Array) -> void:
 
 
 static func _picture(e: Dictionary) -> Texture2D:
-	return ArchiveArt.icon(str(e.get("kind", e.get("icon", "star"))), 0.0).texture
+	return ArchiveArt.picture(str(e.get("kind", e.get("icon", "star"))))

@@ -34,6 +34,9 @@ Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đ�
 **Tranh của 53 chiêu làm lại cho đỡ rối (Task 20.78, 2026-12-24): đã duyệt, đã vào game.** Việc còn lại:
 - [ ] Trên Pixel 3: xem tranh nhỏ trên nút chiêu trong trận có đủ rõ không.
 
+**Trùm 4-5 Azkarn (Task 20.110, 2026-12-25): đã duyệt, đã vào game.** Việc còn lại:
+- [ ] Trên Pixel 3: đánh thử 4-5, xem năm chiêu, nghe 30 âm mới (chuông trầm có nghe rõ trên loa điện thoại không), đo khung hình ở Nhịp Thứ Chín Mươi.
+
 **Trùm cuối Syzareth (Task 20.72, làm lại toàn bộ ở 20.75, hình mới 124x124 ở 20.101, 2026-12-25): đã duyệt, đã vào game.** Việc còn lại:
 - [ ] Trên Pixel 3: đánh thử 5-5, xem hình mới (vầng sau đầu, nửa bạc) và lúc biến hình, nghe 42 âm mới (nhạc tắt hẳn trước đòn lớn), đo khung hình ở Syzygy (chiêu nặng nhất).
 
@@ -44,7 +47,7 @@ Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đ�
 - [ ] Trên Pixel 3: nghe 20 âm mới, xem Nguyệt Thực Toàn Phần (nền tối, trăng lớn), đo khung hình.
 
 **Chương 4 Nguyệt Thực và chương 5 Nhật Thực (Task 20.57, 2026-12-24): đã duyệt, đã vào game.** Việc còn lại:
-- [ ] Bạn vẽ trùm Ysmera của 4-5 (mô tả ở `art_src/asset_prompt/BOSS_CH45_PROMPT.md`), rồi mình gắn rig, làm chiêu và cân lại số. Hiện Vaelor giữ chỗ. Morvane không cần vẽ nữa: 5-5 là Syzareth.
+- [x] Trùm của 4-5: Azkarn thay Ysmera (Task 20.110, 2026-12-25). Ysmera và Morvane chỉ còn trong truyện, không cần vẽ.
 - [x] Nền chương 2 đến 5 từ ảnh của bạn (Task 20.63, 2026-12-24): đã vào game, cả các chế độ. Còn xem trên Pixel 3.
 - [ ] Trên Pixel 3: đánh thử một ải của mỗi chương và đo FPS.
 

@@ -1,0 +1,509 @@
+{
+ "silences": [
+  "hurt"
+ ],
+ "hush": {
+  "atk_ninety_1": [
+   [
+    700,
+    4900
+   ]
+  ],
+  "atk_frost_1": [
+   [
+    1450,
+    900
+   ]
+  ],
+  "atk_lamps_1": [
+   [
+    1600,
+    4700
+   ]
+  ],
+  "defeated": [
+   [
+    2000,
+    1600
+   ]
+  ],
+  "atk_ninety_4": [
+   [
+    0,
+    3870
+   ]
+  ]
+ },
+ "_doc": "Sound cues of Azkarn, Người Giữ Giờ Chết (Keeper of the Dead Hour): one file per id. tools/audio/synth_azkarn.py mixes them from recordings, tools/audio/wire_enemy_cues.py wire <folder> --manifest tools/audio/azkarn_cues.json wires data/audio.json \"enemies\". clips: rig clip -> ms from the clip's start. priority 1 = core, 2 = optional.",
+ "enemy": "enemy_azkarn",
+ "cues": [
+  {
+   "id": "az_wake",
+   "clips": {
+    "atk_miss_1": [
+     20
+    ],
+    "atk_wind_1": [
+     20
+    ],
+    "atk_frost_1": [
+     10
+    ],
+    "atk_lamps_1": [
+     10
+    ]
+   },
+   "priority": 2,
+   "moment": "Hắn cử động: hơi thở cháy khô",
+   "length": "0.8 s",
+   "feel": "già, khô, lửa âm ỉ",
+   "volumeDb": -7,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "az_hurt",
+   "clips": {
+    "hurt": [
+     0
+    ],
+    "hurt_stunned": [
+     0
+    ]
+   },
+   "priority": 1,
+   "moment": "Trúng đòn: gằn, tia lửa văng khỏi vòng",
+   "length": "0.55 s",
+   "feel": "rách, khô",
+   "volumeDb": -3,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "az_stagger",
+   "clips": {
+    "stagger": [
+     10
+    ]
+   },
+   "priority": 1,
+   "moment": "Choáng: các giờ bị giữ tuôn ra, chuông dồn",
+   "length": "1.5 s",
+   "feel": "chuông dồn dập, hụt hơi",
+   "volumeDb": -1,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "az_rise",
+   "clips": {
+    "recover": [
+     20
+    ]
+   },
+   "priority": 1,
+   "moment": "Hết choáng: nắm tay, đồng hồ khựng lại (0,42 s)",
+   "length": "1.1 s",
+   "feel": "quay ngược rồi một tiếng chuông",
+   "volumeDb": -2,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "az_death",
+   "clips": {
+    "defeated": [
+     10
+    ]
+   },
+   "priority": 1,
+   "moment": "Gục: bốn tiếng chuông chậm dần, mặt trời mở ra (2,56 s), giờ ấy trôi qua",
+   "length": "4.0 s",
+   "feel": "tang, buông xuôi",
+   "volumeDb": 0,
+   "pitchVariance": 0
+  },
+  {
+   "id": "toll",
+   "clips": {
+    "atk_miss_1": [
+     300,
+     680
+    ],
+    "atk_frost_1": [
+     2330
+    ]
+   },
+   "priority": 1,
+   "moment": "Đồng hồ điểm; giờ chạy lại khi hắn nắm tay",
+   "length": "0.6 s",
+   "feel": "chuông tang trầm, bị bóp nghẹt",
+   "volumeDb": -4,
+   "pitchVariance": 0
+  },
+  {
+   "id": "miss_gone",
+   "clips": {
+    "atk_miss_1": [
+     900
+    ]
+   },
+   "priority": 1,
+   "moment": "Mất một nhịp: hắn biến mất (0,16 s)",
+   "length": "0.7 s",
+   "feel": "hút rồi hẫng",
+   "volumeDb": -3,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "miss_open",
+   "clips": {
+    "atk_miss_1": [
+     1520
+    ]
+   },
+   "priority": 1,
+   "moment": "Đòn 1: sợi chỉ mở thành vết chém (0,08 s)",
+   "length": "1 s",
+   "feel": "xé, bung",
+   "volumeDb": 0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "miss_rip",
+   "clips": {
+    "atk_miss_2": [
+     320
+    ]
+   },
+   "priority": 1,
+   "moment": "Đòn 2: giật hái xuyên về (0,30 s)",
+   "length": "1.2 s",
+   "feel": "sắt kéo, xé",
+   "volumeDb": 0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "miss_home",
+   "clips": {
+    "atk_miss_2": [
+     810
+    ]
+   },
+   "priority": 2,
+   "moment": "Than tụ lại thành hắn",
+   "length": "0.6 s",
+   "feel": "tụ, nặng",
+   "volumeDb": -5,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "wind_throw",
+   "clips": {
+    "atk_wind_1": [
+     1300
+    ]
+   },
+   "priority": 1,
+   "moment": "Đòn 1: bổ móc (0,30 s), kéo sợi sáng",
+   "length": "1.2 s",
+   "feel": "móc, căng",
+   "volumeDb": 0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "wind_yank",
+   "clips": {
+    "atk_wind_2": [
+     100
+    ]
+   },
+   "priority": 1,
+   "moment": "Xoay một vòng cuốn sợi, đòn 2 giật căng (0,75 s)",
+   "length": "1.4 s",
+   "feel": "gió quay, sợi căng",
+   "volumeDb": 0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "wind_load",
+   "clips": {
+    "atk_wind_3": [
+     40
+    ]
+   },
+   "priority": 1,
+   "moment": "Vác bó sợi, căng tới giới hạn",
+   "length": "0.78 s",
+   "feel": "rên, căng",
+   "volumeDb": -3,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "wind_snap",
+   "clips": {
+    "atk_wind_3": [
+     750
+    ]
+   },
+   "priority": 1,
+   "moment": "Đòn 3: đứt (0,10 s), hái vỡ sàn",
+   "length": "1.5 s",
+   "feel": "đứt tung, nặng",
+   "volumeDb": 0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "frost_lay",
+   "clips": {
+    "atk_frost_1": [
+     380,
+     640,
+     920,
+     1280
+    ]
+   },
+   "priority": 1,
+   "moment": "Bốn nhát vào khoảng không (0,10 s), nguội đi",
+   "length": "0.6 s",
+   "feel": "xé rồi bị giữ lại",
+   "volumeDb": -3,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "frost_still",
+   "clips": {
+    "atk_frost_1": [
+     1500
+    ]
+   },
+   "priority": 1,
+   "moment": "Giờ đứng lại (0,5 s)",
+   "length": "1 s",
+   "feel": "hút, một tiếng chuông",
+   "volumeDb": -2,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "frost_fall",
+   "clips": {
+    "atk_frost_1": [
+     2260
+    ],
+    "atk_frost_2": [
+     260
+    ],
+    "atk_frost_3": [
+     210
+    ]
+   },
+   "priority": 1,
+   "moment": "Vết chém bốc cháy và lao tới (0,24 s)",
+   "length": "0.95 s",
+   "feel": "phụt, xé",
+   "volumeDb": 0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "frost_crash",
+   "clips": {
+    "atk_frost_4": [
+     690
+    ]
+   },
+   "priority": 1,
+   "moment": "Đòn 4: vết lớn sập xuống (0,36 s)",
+   "length": "1.6 s",
+   "feel": "nặng nhất, sàn vỡ",
+   "volumeDb": 0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "lamp_give",
+   "clips": {
+    "atk_lamps_1": [
+     560
+    ]
+   },
+   "priority": 1,
+   "moment": "Bốn ánh sáng rời ngực, lồng sắt khép",
+   "length": "1.4 s",
+   "feel": "lửa nhỏ, bốn tiếng nghẹt",
+   "volumeDb": -3,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "lamp_melt",
+   "clips": {
+    "atk_lamps_1": [
+     1540
+    ]
+   },
+   "priority": 1,
+   "moment": "Hắn tan vào bóng tối",
+   "length": "0.7 s",
+   "feel": "tắt dần",
+   "volumeDb": -4,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "lamp_out",
+   "clips": {
+    "atk_lamps_1": [
+     2100
+    ],
+    "atk_lamps_2": [
+     120
+    ],
+    "atk_lamps_3": [
+     120,
+     1400
+    ]
+   },
+   "priority": 1,
+   "moment": "Một ngọn đèn tắt",
+   "length": "0.6 s",
+   "feel": "phụt tắt, hơi thở gần",
+   "volumeDb": -1,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "lamp_reach",
+   "clips": {
+    "atk_lamps_1": [
+     2260
+    ],
+    "atk_lamps_2": [
+     280
+    ],
+    "atk_lamps_3": [
+     280
+    ]
+   },
+   "priority": 1,
+   "moment": "Lưỡi hái ra từ chỗ tối (0,34 s)",
+   "length": "1.1 s",
+   "feel": "sắt, xé",
+   "volumeDb": 0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "lamp_loom",
+   "clips": {
+    "atk_lamps_4": [
+     0
+    ]
+   },
+   "priority": 1,
+   "moment": "Hắn đứng ngay trước mặt",
+   "length": "0.5 s",
+   "feel": "thở, lửa dâng",
+   "volumeDb": -1,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "lamp_reap",
+   "clips": {
+    "atk_lamps_4": [
+     320
+    ]
+   },
+   "priority": 1,
+   "moment": "Đòn 4: gặt ngược lên (0,30 s), bốn ánh sáng thoát ra",
+   "length": "1.9 s",
+   "feel": "nặng rồi buông",
+   "volumeDb": 0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "ring_let",
+   "clips": {
+    "atk_ninety_1": [
+     540
+    ]
+   },
+   "priority": 1,
+   "moment": "Vòng lửa rời lưng, thành nhật thực (1,04 s)",
+   "length": "2.2 s",
+   "feel": "chuông, quay, hút, sập",
+   "volumeDb": 0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "heart",
+   "clips": {
+    "atk_ninety_1": [
+     1950,
+     2420
+    ]
+   },
+   "priority": 1,
+   "moment": "Tim đập",
+   "length": "0.55 s",
+   "feel": "đẩy trầm",
+   "volumeDb": -2,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "beat_fall",
+   "clips": {
+    "atk_ninety_1": [
+     2600
+    ],
+    "atk_ninety_3": [
+     140
+    ],
+    "atk_ninety_5": [
+     40
+    ]
+   },
+   "priority": 1,
+   "moment": "Đòn 1, 3, 5: quả lắc bổ xuống (0,30 s)",
+   "length": "1 s",
+   "feel": "nặng, tim đập",
+   "volumeDb": 0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "beat_back",
+   "clips": {
+    "atk_ninety_2": [
+     200
+    ],
+    "atk_ninety_4": [
+     80
+    ]
+   },
+   "priority": 1,
+   "moment": "Đòn 2, 4: quả lắc quét về (0,30 s)",
+   "length": "1 s",
+   "feel": "nặng, tim đập",
+   "volumeDb": 0,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "heart_stop",
+   "clips": {
+    "atk_ninety_6": [
+     210
+    ]
+   },
+   "priority": 1,
+   "moment": "Tim ngừng, lửa tắt",
+   "length": "1.4 s",
+   "feel": "hụt, im",
+   "volumeDb": -1,
+   "pitchVariance": 0.05
+  },
+  {
+   "id": "eclipse_split",
+   "clips": {
+    "atk_ninety_6": [
+     1580
+    ]
+   },
+   "priority": 1,
+   "moment": "Đòn 6: chẻ đôi mặt trời (0,17 s)",
+   "length": "2.6 s",
+   "feel": "lớn nhất, kính vỡ, chuông buông",
+   "volumeDb": 0,
+   "pitchVariance": 0.05
+  }
+ ]
+}

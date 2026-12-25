@@ -346,6 +346,24 @@
    ]
   },
   {
+   "id": "enemy_azkarn",
+   "show": 0.9,
+   "parts": [
+    {
+     "title": "The Man Who Counted",
+     "text": "The Order had to know the exact hour at which the sun would go out, and Azkarn was the only one who could work it out. It took him thirty years, and it was right to the heartbeat. They asked him how long the hour would last. Long enough for one man to die, he said. Then he looked into his book again and corrected himself: long enough for everybody. He did not ask what they needed it for."
+    },
+    {
+     "title": "He Looked",
+     "text": "He told everybody not to look, and then he looked. He had waited for it all his life and did not want to blink. The ring of fire printed itself on his back, and the black disc on his chest. His book gave the hour ninety heartbeats. He counted to the last of them, saw a thread of light about to come back, and put out his hand to hold it."
+    },
+    {
+     "title": "One More Beat",
+     "text": "Since then he has gone about reaping whatever is still bright: lamps, hearths, eyes that had no time to close. As long as nothing shines again, the hour does not have to pass. The clock on his back still moves on by a few strokes, and is pulled back. Those who stand close hear him say something each time, quite softly. He is asking for one more beat."
+    }
+   ]
+  },
+  {
    "id": "enemy_syzareth",
    "show": 0.9,
    "parts": [
@@ -365,9 +383,21 @@
   }
  ],
  "featGroups": [
-  {"id": "DEFENCE", "title": "DEFENCE", "icon": "parry_up"},
-  {"id": "BATTLE", "title": "COMBAT", "icon": "swords"},
-  {"id": "JOURNEY", "title": "JOURNEY", "icon": "scroll"}
+  {
+   "id": "DEFENCE",
+   "title": "DEFENCE",
+   "icon": "parry_up"
+  },
+  {
+   "id": "BATTLE",
+   "title": "COMBAT",
+   "icon": "swords"
+  },
+  {
+   "id": "JOURNEY",
+   "title": "JOURNEY",
+   "icon": "scroll"
+  }
  ],
  "feats": [
   {
@@ -1025,7 +1055,7 @@
    "stage": "4-4"
   },
   {
-   "text": "When the moon went out, Ysmera had the doors locked and took the light from her scholars, one after another, and put it away behind her ribs. She called it keeping them safe. When she fell the light came out, and it did not go home. It went up, and for a moment it showed what hangs above the Sanctum. It was an altar.",
+   "text": "When the moon went out, Ysmera had the doors locked and took the light from her scholars, one after another, and put it away behind her ribs. She called it keeping them safe. Azkarn did not break the doors. His hour does not pass, and so he stood and waited, until she opened to see whether it was morning. When he fell, the light that he had reaped came out, and it did not go home. It went up, and for a moment it showed what hangs above the Sanctum. It was an altar.",
    "stage": "4-5"
   },
   {

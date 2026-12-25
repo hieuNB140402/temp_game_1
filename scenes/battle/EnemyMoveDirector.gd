@@ -102,7 +102,7 @@ func _path(hit: Dictionary, now: float, push: float = 0.0) -> void:
 	var atk: Dictionary = hud.fsm.active_attack
 	var tw: Tween = actor.create_tween()
 	actor.adopt_action_tween(tw)
-	_path_t0 = _clock - now
+	_path_t0 = _clock - now; actor.set_meta(&"blink", bool(hit.get("blink", false)))   # "blink": his blow ends behind the hero; from there he is home at once (UnitActor)
 	actor.set_meta(&"regain", func() -> void: if hud.fsm.active_attack == atk: _path(hit, _clock - _path_t0, UnitStance.KNOCK_PX))
 	var spd: float = float(atk.get("speed", 1.0))
 	var x0: float = _hero_x()

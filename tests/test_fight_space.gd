@@ -4,6 +4,7 @@ extends SceneTree
 ## Env SPACE=<enemy id,...> plays only those, HERO=<hero id> the skills of that hero (default Aldric). Needs --fixed-fps 60.
 
 const PLANS: Array[String] = ["P", "D", "PH", "HP", "R", "J"]   # one letter a hit (the last repeats); R: a parry that also wounds the enemy, J: a dodge and a second press in the air
+const NOT_AT_IT: int = -9999   # a distance under 0 is a blow from behind the hero (Azkarn's A Missed Beat)
 var fails: int = 0
 var checks: int = 0
 var hud: BattleHUD
@@ -22,7 +23,7 @@ func _wound(n: int) -> void:
 	root.get_node("EventBus").emit_signal("unit_hp_changed", false, fsm.enemy_hp, fsm.enemy_max_hp)
 
 
-## Plays `atk` (after the skill `sid`, if any): the distance at each blow, -1 when the enemy's clip was not at it.
+## Plays `atk` (after the skill `sid`, if any): the distance at each blow, NOT_AT_IT when the enemy's clip was not at it.
 func _turn(atk: Dictionary, plan: String, sid: String = "") -> Array[int]:
 	fsm.player_hp = fsm.player_max_hp; fsm.enemy_max_hp = 9000000; fsm.enemy_hp = 9000000; fsm.enemy_max_break = 9000000; fsm.enemy_break = 0; fsm.player_ap = fsm.player_max_ap; fsm.enemy_phase = 1
 	fsm.active_attack = atk.duplicate(true)
@@ -48,7 +49,7 @@ func _turn(atk: Dictionary, plan: String, sid: String = "") -> Array[int]:
 		if not at_blow and fsm.hit_index + 1 < (atk["hits"] as Array).size():   # the next blow's clip may take over right after this one (the Skullbeak's third dive, 20 ms)
 			var nx: Dictionary = (fsm.active_attack["hits"] as Array)[fsm.hit_index + 1] as Dictionary
 			at_blow = nx.has("clip") and rv.rig.current == str(nx["clip"]) and absf(float(nx["impactTimeMs"]) - rv.hit_time(str(nx["clip"])) * 1000.0 - float(hit["impactTimeMs"])) <= 34.0
-		out.append(roundi(hud.enemy_actor.position.x - hud.hero_actor._home_pos.x) if at_blow else -1)
+		out.append(roundi(hud.enemy_actor.position.x - hud.hero_actor._home_pos.x) if at_blow else NOT_AT_IT)
 		var c: String = plan[mini(done, plan.length() - 1)]
 		if c in ["P", "R"] and not bool(hit.get("canParry", true)): c = "D"
 		match c:
@@ -97,7 +98,7 @@ func _early(atk: Dictionary) -> Array[int]:
 func _same(a: Array[int], b: Array[int]) -> bool:
 	if a.is_empty() or a.size() > b.size(): return false
 	for i: int in range(a.size()):   # a perfect dodge may end a combo early (Veyrath's Soul Eye)
-		if a[i] < 0 or absi(a[i] - b[i]) > 6: return false
+		if a[i] == NOT_AT_IT or absi(a[i] - b[i]) > 6: return false
 	return true
 
 

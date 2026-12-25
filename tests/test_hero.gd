@@ -56,6 +56,8 @@ func _initialize() -> void:
 	home.queue_free()
 	await _wait(3)
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://test_hero_tmp.dat"))
+	var stray: int = int(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT))   # a card's words made and then not used
+	chk("the screens leave no node outside the tree (%d)" % stray, stray == 0)
 	print("HEROTEST pass=%d fail=%d" % [ok, bad])
 	quit(1 if bad > 0 else 0)
 

@@ -2721,6 +2721,186 @@
       "volumeDb": 0.0,
       "delayMs": 0,
       "pitchVariance": 0.03
+    },
+    "azkarn_az_wake": {
+      "file": "res://assets/audio/sfx/enemies/enemy_azkarn/az_wake.wav",
+      "volumeDb": -7,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "azkarn_az_hurt": {
+      "file": "res://assets/audio/sfx/enemies/enemy_azkarn/az_hurt.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "azkarn_az_stagger": {
+      "file": "res://assets/audio/sfx/enemies/enemy_azkarn/az_stagger.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "azkarn_az_rise": {
+      "file": "res://assets/audio/sfx/enemies/enemy_azkarn/az_rise.wav",
+      "volumeDb": -2,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "azkarn_az_death": {
+      "file": "res://assets/audio/sfx/enemies/enemy_azkarn/az_death.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0
+    },
+    "azkarn_toll": {
+      "file": "res://assets/audio/sfx/enemies/enemy_azkarn/toll.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0
+    },
+    "azkarn_eclipse_split": {
+      "file": "res://assets/audio/sfx/enemies/enemy_azkarn/eclipse_split.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "azkarn_miss_gone": {
+      "file": "res://assets/audio/sfx/enemies/enemy_azkarn/miss_gone.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "azkarn_miss_open": {
+      "file": "res://assets/audio/sfx/enemies/enemy_azkarn/miss_open.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "azkarn_miss_rip": {
+      "file": "res://assets/audio/sfx/enemies/enemy_azkarn/miss_rip.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "azkarn_miss_home": {
+      "file": "res://assets/audio/sfx/enemies/enemy_azkarn/miss_home.wav",
+      "volumeDb": -5,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "azkarn_wind_throw": {
+      "file": "res://assets/audio/sfx/enemies/enemy_azkarn/wind_throw.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "azkarn_wind_yank": {
+      "file": "res://assets/audio/sfx/enemies/enemy_azkarn/wind_yank.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "azkarn_wind_load": {
+      "file": "res://assets/audio/sfx/enemies/enemy_azkarn/wind_load.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "azkarn_wind_snap": {
+      "file": "res://assets/audio/sfx/enemies/enemy_azkarn/wind_snap.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "azkarn_frost_lay": {
+      "file": "res://assets/audio/sfx/enemies/enemy_azkarn/frost_lay.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "azkarn_frost_still": {
+      "file": "res://assets/audio/sfx/enemies/enemy_azkarn/frost_still.wav",
+      "volumeDb": -2,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "azkarn_frost_fall": {
+      "file": "res://assets/audio/sfx/enemies/enemy_azkarn/frost_fall.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "azkarn_frost_crash": {
+      "file": "res://assets/audio/sfx/enemies/enemy_azkarn/frost_crash.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "azkarn_lamp_give": {
+      "file": "res://assets/audio/sfx/enemies/enemy_azkarn/lamp_give.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "azkarn_lamp_melt": {
+      "file": "res://assets/audio/sfx/enemies/enemy_azkarn/lamp_melt.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "azkarn_lamp_out": {
+      "file": "res://assets/audio/sfx/enemies/enemy_azkarn/lamp_out.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "azkarn_lamp_reach": {
+      "file": "res://assets/audio/sfx/enemies/enemy_azkarn/lamp_reach.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "azkarn_lamp_loom": {
+      "file": "res://assets/audio/sfx/enemies/enemy_azkarn/lamp_loom.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "azkarn_lamp_reap": {
+      "file": "res://assets/audio/sfx/enemies/enemy_azkarn/lamp_reap.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "azkarn_ring_let": {
+      "file": "res://assets/audio/sfx/enemies/enemy_azkarn/ring_let.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "azkarn_heart": {
+      "file": "res://assets/audio/sfx/enemies/enemy_azkarn/heart.wav",
+      "volumeDb": -2,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "azkarn_beat_fall": {
+      "file": "res://assets/audio/sfx/enemies/enemy_azkarn/beat_fall.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "azkarn_beat_back": {
+      "file": "res://assets/audio/sfx/enemies/enemy_azkarn/beat_back.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "azkarn_heart_stop": {
+      "file": "res://assets/audio/sfx/enemies/enemy_azkarn/heart_stop.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.05
     }
   },
   "defaults": {
@@ -6911,6 +7091,329 @@
             {
               "key": "syzareth_dark_breaks",
               "delayMs": 2280
+            }
+          ]
+        }
+      },
+      "silences": [
+        "hurt"
+      ]
+    },
+    "enemy_azkarn": {
+      "clips": {
+        "atk_miss_1": {
+          "layers": [
+            {
+              "key": "azkarn_az_wake",
+              "delayMs": 20
+            },
+            {
+              "key": "azkarn_toll",
+              "delayMs": 300
+            },
+            {
+              "key": "azkarn_toll",
+              "delayMs": 680
+            },
+            {
+              "key": "azkarn_miss_gone",
+              "delayMs": 900
+            },
+            {
+              "key": "azkarn_miss_open",
+              "delayMs": 1520
+            }
+          ]
+        },
+        "atk_wind_1": {
+          "layers": [
+            {
+              "key": "azkarn_az_wake",
+              "delayMs": 20
+            },
+            {
+              "key": "azkarn_wind_throw",
+              "delayMs": 1300
+            }
+          ]
+        },
+        "atk_frost_1": {
+          "layers": [
+            {
+              "key": "azkarn_az_wake",
+              "delayMs": 10
+            },
+            {
+              "key": "azkarn_frost_lay",
+              "delayMs": 380
+            },
+            {
+              "key": "azkarn_frost_lay",
+              "delayMs": 640
+            },
+            {
+              "key": "azkarn_frost_lay",
+              "delayMs": 920
+            },
+            {
+              "key": "azkarn_frost_lay",
+              "delayMs": 1280
+            },
+            {
+              "key": "hush:900",
+              "delayMs": 1450
+            },
+            {
+              "key": "azkarn_frost_still",
+              "delayMs": 1500
+            },
+            {
+              "key": "azkarn_frost_fall",
+              "delayMs": 2260
+            },
+            {
+              "key": "azkarn_toll",
+              "delayMs": 2330
+            }
+          ]
+        },
+        "atk_lamps_1": {
+          "layers": [
+            {
+              "key": "azkarn_az_wake",
+              "delayMs": 10
+            },
+            {
+              "key": "azkarn_lamp_give",
+              "delayMs": 560
+            },
+            {
+              "key": "azkarn_lamp_melt",
+              "delayMs": 1540
+            },
+            {
+              "key": "hush:4700",
+              "delayMs": 1600
+            },
+            {
+              "key": "azkarn_lamp_out",
+              "delayMs": 2100
+            },
+            {
+              "key": "azkarn_lamp_reach",
+              "delayMs": 2260
+            }
+          ]
+        },
+        "hurt": {
+          "layers": [
+            {
+              "key": "azkarn_az_hurt",
+              "delayMs": 0
+            }
+          ]
+        },
+        "hurt_stunned": {
+          "layers": [
+            {
+              "key": "azkarn_az_hurt",
+              "delayMs": 0
+            }
+          ]
+        },
+        "stagger": {
+          "layers": [
+            {
+              "key": "azkarn_az_stagger",
+              "delayMs": 10
+            }
+          ]
+        },
+        "recover": {
+          "layers": [
+            {
+              "key": "azkarn_az_rise",
+              "delayMs": 20
+            }
+          ]
+        },
+        "defeated": {
+          "layers": [
+            {
+              "key": "azkarn_az_death",
+              "delayMs": 10
+            },
+            {
+              "key": "hush:1600",
+              "delayMs": 2000
+            }
+          ]
+        },
+        "atk_miss_2": {
+          "layers": [
+            {
+              "key": "azkarn_miss_rip",
+              "delayMs": 320
+            },
+            {
+              "key": "azkarn_miss_home",
+              "delayMs": 810
+            }
+          ]
+        },
+        "atk_wind_2": {
+          "layers": [
+            {
+              "key": "azkarn_wind_yank",
+              "delayMs": 100
+            }
+          ]
+        },
+        "atk_wind_3": {
+          "layers": [
+            {
+              "key": "azkarn_wind_load",
+              "delayMs": 40
+            },
+            {
+              "key": "azkarn_wind_snap",
+              "delayMs": 750
+            }
+          ]
+        },
+        "atk_frost_2": {
+          "layers": [
+            {
+              "key": "azkarn_frost_fall",
+              "delayMs": 260
+            }
+          ]
+        },
+        "atk_frost_3": {
+          "layers": [
+            {
+              "key": "azkarn_frost_fall",
+              "delayMs": 210
+            }
+          ]
+        },
+        "atk_frost_4": {
+          "layers": [
+            {
+              "key": "azkarn_frost_crash",
+              "delayMs": 690
+            }
+          ]
+        },
+        "atk_lamps_2": {
+          "layers": [
+            {
+              "key": "azkarn_lamp_out",
+              "delayMs": 120
+            },
+            {
+              "key": "azkarn_lamp_reach",
+              "delayMs": 280
+            }
+          ]
+        },
+        "atk_lamps_3": {
+          "layers": [
+            {
+              "key": "azkarn_lamp_out",
+              "delayMs": 120
+            },
+            {
+              "key": "azkarn_lamp_reach",
+              "delayMs": 280
+            },
+            {
+              "key": "azkarn_lamp_out",
+              "delayMs": 1400
+            }
+          ]
+        },
+        "atk_lamps_4": {
+          "layers": [
+            {
+              "key": "azkarn_lamp_loom",
+              "delayMs": 0
+            },
+            {
+              "key": "azkarn_lamp_reap",
+              "delayMs": 320
+            }
+          ]
+        },
+        "atk_ninety_1": {
+          "layers": [
+            {
+              "key": "azkarn_ring_let",
+              "delayMs": 540
+            },
+            {
+              "key": "hush:4900",
+              "delayMs": 700
+            },
+            {
+              "key": "azkarn_heart",
+              "delayMs": 1950
+            },
+            {
+              "key": "azkarn_heart",
+              "delayMs": 2420
+            },
+            {
+              "key": "azkarn_beat_fall",
+              "delayMs": 2600
+            }
+          ]
+        },
+        "atk_ninety_3": {
+          "layers": [
+            {
+              "key": "azkarn_beat_fall",
+              "delayMs": 140
+            }
+          ]
+        },
+        "atk_ninety_5": {
+          "layers": [
+            {
+              "key": "azkarn_beat_fall",
+              "delayMs": 40
+            }
+          ]
+        },
+        "atk_ninety_2": {
+          "layers": [
+            {
+              "key": "azkarn_beat_back",
+              "delayMs": 200
+            }
+          ]
+        },
+        "atk_ninety_4": {
+          "layers": [
+            {
+              "key": "hush:3870",
+              "delayMs": 0
+            },
+            {
+              "key": "azkarn_beat_back",
+              "delayMs": 80
+            }
+          ]
+        },
+        "atk_ninety_6": {
+          "layers": [
+            {
+              "key": "azkarn_heart_stop",
+              "delayMs": 210
+            },
+            {
+              "key": "azkarn_eclipse_split",
+              "delayMs": 1580
             }
           ]
         }

@@ -36,6 +36,11 @@ func _initialize() -> void:
 			await _survival_field("%s %s" % [asp, ins], vp, safe)
 	sa.call("clear_simulation")
 	sm.set("save_path", "user://save.dat")
+	await _wait(10)
+	var stray: int = int(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT))   # made for a screen, then neither shown nor freed
+	if stray > 0:
+		Node.print_orphan_nodes()
+		fails.append("%d nodes left outside the tree by the screens" % stray)
 	var uniq: Dictionary = {}
 	for f: String in fails:
 		uniq[f] = true

@@ -60,14 +60,18 @@ static func level_name(lv: Dictionary = {}) -> String:
 static func target_node(eid: String, lv: Dictionary) -> Dictionary: return ModeScale.best_node(eid, lv)
 
 
-## The late target (data `late`, Syzareth): on some days (`chance`, by the day key) he takes the place of the target of tier `tier`, for a player who has
-## cleared stage `after`. {} when he is not on the board of `day`. `without`: the conditions that would leave one of his blows without an answer.
+## The late targets (data `late`: Syzareth, Azkarn): on some days one of them takes the place of the target of tier `tier`, for a player who has cleared stage
+## `after`. The day key gives one roll, each target owns its own `chance` of it in the order of the list, so never two on a day. {} when none is on the board
+## of `day`. `without`: the conditions that would leave one of his blows without an answer, or that a fight so long cannot meet.
 static func late_target(day: String, lv: Dictionary, tier: String) -> Dictionary:
-	var l: Dictionary = cfg().get("late", {}) as Dictionary
-	if l.is_empty() or str(l["tier"]) != tier or ModeScale.stage_index(ModeScale.key_of(lv)) < ModeScale.stage_index(str(l["after"])): return {}
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash("bounty late:" + day)
-	return l if rng.randf() < float(l["chance"]) else {}
+	var roll: float = rng.randf()
+	for v: Variant in cfg().get("late", []) as Array:
+		var l: Dictionary = v as Dictionary
+		if roll < float(l["chance"]): return l if str(l["tier"]) == tier and ModeScale.stage_index(ModeScale.key_of(lv)) >= ModeScale.stage_index(str(l["after"])) else {}
+		roll -= float(l["chance"])
+	return {}
 
 
 # ------------------------------------------------------------------ Today's three bounties

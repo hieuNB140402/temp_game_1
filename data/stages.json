@@ -1847,11 +1847,11 @@
         {
           "type": "BATTLE",
           "role": "BOSS",
-          "enemyId": "enemy_vaelor",
-          "statScale": 24.94,
+          "enemyId": "enemy_azkarn",
+          "statScale": 20.28,
           "shieldLayers": 3,
-          "hpScale": 61.0,
-          "atkScale": 10.2
+          "hpScale": 44.0,
+          "atkScale": 9.35
         }
       ],
       "rewards": {
