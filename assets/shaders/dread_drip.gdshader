@@ -20,17 +20,18 @@ float noise(vec2 p) {
 	return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
 }
 
-float body(sampler2D pic, vec2 s) { return step(0.5, textureLod(pic, s / cells, 0.0).a); }
+// A macro, not a function: the compiler refuses TEXTURE handed to one ("custom_samplers").
+#define BODY(s) step(0.5, textureLod(TEXTURE, (s) / cells, 0.0).a)
 
 void fragment() {
 	vec2 c = floor(UV * cells) + 0.5;
-	if (c.x < zone.x || c.x > zone.z || c.y < zone.y || c.y > zone.w || body(TEXTURE, c) > 0.5) discard;
+	if (c.x < zone.x || c.x > zone.z || c.y < zone.y || c.y > zone.w || BODY(c) > 0.5) discard;
 	float bend = (noise(vec2(c.x * 0.07 + 11.0, c.y * 0.06 - t * 0.9)) - 0.5) * 9.0;
 	float h = 0.0;
 	for (int k = 0; k < 14; k++) {
 		float d = 1.0 + float(k) * 3.4;
 		vec2 s = c + vec2(-lean * d + bend * min(1.0, d * 0.04), -d);
-		if (body(TEXTURE, s) < 0.5) continue;
+		if (BODY(s) < 0.5) continue;
 		float slow = noise(vec2(s.x * 0.30 + 3.0, t * 0.28)) * 0.7 + noise(vec2(s.x * 0.83 + 40.0, t * 0.5)) * 0.3;
 		float len = 62.0 * slow * slow * slow * slow * dark + 1.0;
 		h = max(h, 1.0 - d / len);

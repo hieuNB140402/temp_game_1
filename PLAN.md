@@ -1353,3 +1353,9 @@
   - On wide screens (4:3, a fold, a square) the background covers the screen by its width, so the moon rose over the wallet band, which was drawn before the Home view. `HomeView` now stands before `TopBar` in `MainHome.tscn`.
   - The owner's choice: on such a screen the background also comes down as far as it takes to see the whole moon under the goal bar (`HomeScenery.wall_for`); the moon and the torches go with it. Phones look as before.
   - DoD: `test_home` (the order, the cover, the moon in sight on ten sizes), the suites, a bot run, eight screen shapes captured (`tools/rig/home_moon_shot.gd`). Not seen on a real fold or tablet.
+- [x] **Task 20.129: A red dot on the free slots of the HERO screen** DONE 2026-12-25
+  - Owner request: a gear slot with nothing in it shows the red dot when the bag has a piece for it, and an open, empty Relic slot when a Relic is owned and not worn (`HeroStage.corner_dot`, `HeroStage.set_gear(items, bag)`, `RelicSlots`). Worn and closed slots, and slots nothing fits, have none; the bag, UPGRADE and MERGE neither.
+  - DoD: new checks in `test_hero` and `test_relics`, every suite, layout in both languages, two bots (one shader error of `DreadShroud`, mended in the next tasks); 16:9, a long phone and a fold captured (`tools/rig/hero_dots_shot.gd`). Not seen on a phone.
+- [x] **Task 20.130: The shader error of Syzareth's dark** DONE 2026-12-25
+  - `dread_drip.gdshader` handed `TEXTURE` to a function, which the compiler refuses ("custom_samplers", seen headless); it samples through a macro now, as `abyss_aura.gdshader` does. No other shader has the fault. The picture is the same to the pixel in both forms.
+  - DoD: the eight suites and the bot (seed 12) that showed the error run without it.

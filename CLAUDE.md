@@ -7,7 +7,7 @@ Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
   encryption, safe area). It also says which spec in `docs/ai_specs/` to read for each feature.
 - `.claude/rules/scene-files.md`: before hand-editing `.tscn`, `.tres`, `.uid`, `project.godot` or `export_presets.cfg`.
-- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.128).
+- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.130).
 - `docs/TODO.md`: what is still open, in Vietnamese.
 
 ## Working with the owner
@@ -233,6 +233,7 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
   They store nothing. A new mode that renews needs a line in `DayModes`; a new mode needs its name in `NextGoalBar.MODE_NAMES`; a new quest type goes into `NextGoalBar.done`. The owner is changing the structure of the screens one by one: for each, propose 2 or 3 layouts, build the one he takes, port after "Duyệt".
 
 **The HERO screen as a hall (PLAN Task 20.85, 2026-12-25):** `HeroStage` (the hero between his gear and his Relics, STATS and SKILLS), `BagStrip` (the best pieces not worn) and `BagDrawer` (the whole bag, a `GearBag`, filled only while it is out). On a long phone the hall keeps its height (`HeroGearTab.HALL`) and the bag gets more rows: the owner wants the hero always between the two columns.
+  A free slot of gear or Relics has a red dot when the player owns something for it (Task 20.129, `HeroStage.corner_dot`).
   CHANGE HERO opens the list of heroes as a page of its own (Task 20.86): `HeroPicker` with a `HeroCard` each, still pictures from `art_src/ui_modes/hero_cards.py`. A new hero needs his scene there and his id in `HeroCard.ORDER`.
   The UPGRADE screen is a forge (Task 20.87): `UpgradeScreen` with `ForgeStage` (the piece on the dais, what is worn, the next level); `BagStrip` and `BagDrawer` with `with_tools = false` are its pickers, so a change to those two shows on both screens.
   The MERGE screen is an altar (Task 20.89): `MergeScreen` (a tab a group, `show_group(key)`), `MergeAltar` (the three pieces, the result on the plinth) and `MergeRite` (the burning; a tap or `altar.skip()` ends it, and tests must do so before they read the screen again).

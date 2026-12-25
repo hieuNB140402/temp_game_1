@@ -77,7 +77,6 @@ Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đ�
 
 **Quái thường Kẻ Gọi Triều Đen (Black Tide Caller, Task 20.59 và 20.68, 2026-12-24): làm lại toàn bộ, đã duyệt, đã vào game.** Việc còn lại:
 - [ ] Trên Pixel 3: nghe 18 âm nước mới, xem Nguyệt Triều (biển, trăng, tường nước), đo khung hình.
-- [ ] Lỗi shader ở `AbyssAura` (vùng tối của Valeria) do bot thấy khi kiểm tra: "custom_samplers ... Continuing", `scenes/battle/AbyssAura.gd:36`; cần xem ở phiên của Valeria.
 
 **Kỵ Sĩ Nhật Thực làm lại (Task 20.70, 2026-12-24): đã duyệt, đã vào game.** Việc còn lại:
 - [ ] Trên Pixel 3: xem và nghe cả ba chiêu, đo FPS lúc Nhật Thực Giáng.
