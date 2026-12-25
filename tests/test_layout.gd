@@ -244,7 +244,11 @@ func _hero_states(tag: String, sc: Node, safe: Rect2) -> void:
 	var host: Node = sc.get("popup_host")
 	var opens: Dictionary = {"item dialog": func() -> void: tab.call("_open_item", ids[1]), "worn item dialog": func() -> void: tab.call("_open_item", ids[3]),
 			"stats dialog": func() -> void: tab.call("_on_stats_pressed"), "story dialog": func() -> void: tab.set("_viewed_hero_id", "hero_hellfire_samurai"); tab.call("_on_story_pressed"), "upgrade screen": func() -> void: tab.call("_open_upgrade", ids[3]),
-			"merge screen": func() -> void: tab.call("_open_merge"), "relic list": func() -> void: tab.call("open_relic_slot", 0)}
+			"merge screen": func() -> void: tab.call("_open_merge"),
+			"quick merge": func() -> void:
+				tab.call("_open_merge")
+				var last: Node = GearInfo.popup_host(tab)
+				(last.get_child(last.get_child_count() - 1) as MergeScreen)._on_merge_all(), "relic list": func() -> void: tab.call("open_relic_slot", 0)}
 	for k: String in opens:
 		(opens[k] as Callable).call()
 		await _wait(15)
@@ -252,7 +256,7 @@ func _hero_states(tag: String, sc: Node, safe: Rect2) -> void:
 			fails.append("%s hero/%s did not open" % [tag, k])
 			continue
 		var top: Node = host.get_child(host.get_child_count() - 1)
-		_check(top, safe, "%s hero/%s" % [tag, k])
+		_check(top.get("_board") if k == "quick merge" else top, safe, "%s hero/%s" % [tag, k])
 		top.queue_free()
 		await _wait(3)
 	tab.call("_open_picker")

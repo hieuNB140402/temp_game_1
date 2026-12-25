@@ -365,6 +365,7 @@ func test_merge() -> void:
 	await _wait(10)
 	var screen: MergeScreen = _top("MergeScreen") as MergeScreen
 	chk("the merge screen offers the group and a MERGE button", screen != null and screen.merge_btn != null)
+	chk("every piece of the group has a cell with a size as the screen opens", screen._cells.size() == 3 and screen._cells.values().all(func(c: GearCell) -> bool: return c.size.x > 96.0))
 	var third: String = screen.picked[2]
 	(screen.altar.find_child("Keep_2", true, false) as GearCell).pressed.emit()
 	chk("a tap on one of the three keeps its kind: the result is of that kind, one rank up at level 1", screen.keep_id == third and screen.altar.result.rank == "SR" and screen.altar.result.level_text() == "Lv.1")
@@ -383,6 +384,11 @@ func test_merge() -> void:
 	chk("nothing can be picked while they burn", screen.picked == burning)
 	screen.altar.keep_pressed.emit(burning[1])
 	chk("... nor another piece kept", screen.keep_id != burning[1])
+	for spot: Vector2 in [screen.merge_btn.get_global_rect().get_center(), screen.merge_btn.get_global_rect().get_center()]:
+		var ev := InputEventMouseButton.new()
+		ev.button_index = MOUSE_BUTTON_LEFT; ev.pressed = true; ev.position = spot; ev.global_position = spot
+		screen._hush.gui_input.emit(ev)
+	chk("taps on MERGE while they burn change nothing", screen.altar.rite != null and screen._hush != null)
 	screen.altar.skip()
 	await _wait(4)
 	chk("a tap ends the burning", screen.altar.rite == null)
@@ -401,12 +407,44 @@ func test_merge() -> void:
 	(screen.find_child("Group_ARMOR_R", true, false) as Button).pressed.emit()
 	await _wait(3)
 	chk("a tap on a tab opens its group", screen.group_key == "ARMOR|R" and screen.picked.size() == 3 and screen.find_children("Pick_*", "Button", true, false).size() == (GearInfo.merge_groups()[1]["items"] as Array).size())
+	await _merge_all(screen)
 	root.propagate_notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
 	await _wait(3)
 	chk("the phone's Back closes the screen and stays on HERO", _top("MergeScreen") == null and home.hero_tab_host.visible)
 	(sm.data as Dictionary)["inventory"] = many
 	_close_all()
 	await _wait(3)
+
+
+## QUICK MERGE: only spare pieces go, a rank's yield is merged on, and what comes is what was shown.
+func _merge_all(screen: MergeScreen) -> void:
+	(sm.data as Dictionary)["inventory"] = []
+	var keep: Array[String] = []
+	for i: int in range(10): im.call("add_equipment_instance", "eq_sword_r" if i < 7 else "eq_katana_r", 1, false)
+	keep.append(str((im.call("add_equipment_instance", "eq_spear_r", 4, false) as Dictionary)["instanceId"]))
+	keep.append(str((im.call("add_equipment_instance", "eq_grimoire_r", 1, false) as Dictionary)["instanceId"]))
+	im.call("equip_item", keep[1])
+	for i: int in range(3): im.call("add_equipment_instance", "eq_plate_s", 1, false)
+	screen.call("_refresh")
+	chk("nine R weapons make one S, the tenth stays", GearMerge.plan(["R", "SR"] as Array[String])["made"] == ["eq_sword_s"] and (GearMerge.plan(["R", "SR"] as Array[String])["spent"] as Array).size() == 9)
+	chk("R alone makes three SR", (GearMerge.plan(["R"] as Array[String])["made"] as Array).size() == 3)
+	screen._resting = false
+	screen.call("_show_pick")
+	screen.all_btn.pressed.emit()
+	await _wait(6)
+	var dlg: MergeAllDialog = screen.get_child(screen.get_child_count() - 1) as MergeAllDialog
+	chk("QUICK MERGE opens its board with R and SR taken in", dlg != null and dlg.ranks == (["R", "SR"] as Array[String]) and not dlg.go_btn.disabled)
+	(dlg.find_child("Rank_R", true, false) as Button).pressed.emit()
+	chk("with only SR there is nothing to merge", dlg.go_btn.disabled)
+	(dlg.find_child("Rank_R", true, false) as Button).pressed.emit()
+	dlg.go_btn.pressed.emit()
+	chk("its button is locked for a moment, so a quick second tap does nothing", dlg.go_btn.disabled)
+	await _wait(3)
+	var left: Array = im.call("get_inventory")
+	chk("nine went and one came; the worn, the upgraded and the S pieces stay", left.size() == 7 and keep.all(func(iid: String) -> bool: return not (im.call("get_item_instance", iid) as Dictionary).is_empty()) and left.filter(func(it: Dictionary) -> bool: return str(it["templateId"]) == "eq_plate_s").size() == 3)
+	root.propagate_notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	await _wait(3)
+	chk("the phone's Back closes the board and stays on the merge screen", not is_instance_valid(dlg) and _top("MergeScreen") != null)
 
 
 ## A hero with a story has the scroll button; it opens the whole story in one scroll.

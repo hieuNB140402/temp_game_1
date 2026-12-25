@@ -58,6 +58,7 @@ game is not released); there is no migration.
     Measure with `gear_sim.gd` (env `SIG=0` none, `SIG=<kind>` only that one); the aim is about +15 to 20% for a full SSS set (measured 13 to 27%). Dodges come 5 times as often as parries in the sim: keep what a dodge gives small.
 - **Merge:** any 3 items of one slot and one rank become one item a rank up; **the player keeps the kind of one of the three** (`InventoryManager.merge_items(ids, keep_id)`).
   The new item is **level 1**; upgrade after merging. The merge screen (an altar since Task 20.89) offers the three not worn and lowest in level; a tap on a piece of the group puts it in or takes it out, a tap on one of the three above keeps its kind.
+  **QUICK MERGE** (Task 20.118) merges every spare piece (not worn, level 1) of the ranks taken in, slot by slot, and merges on what comes out if the next rank is taken in too; the player sees the exact result first (`GearMerge`, `MergeAllDialog`).
 - Chests and drops: every kind of the slot and rank is equally likely. An old save's items become new ones (`SaveMigration.OLD_GEAR`: same slot, rank, level, wearer).
 - Upgrading stays gold + stones per level; the costs and the level cap per rank are TBD. Stat multipliers per rank are TBD.
 
@@ -130,7 +131,8 @@ Faces: normal keeps the approved looks (primary = PLAY, reward = the gold frame,
 | Choose a hero | - | FREE TRIAL (AD) reward; UNLOCK and CLOSE secondary; the active hero's row selected |
 | Item dialog | EQUIP | UPGRADE reward; UNEQUIP and CLOSE secondary |
 | Upgrade screen | none (UPGRADE and the relief ad are reward) | corner X danger |
-| Merge screen | MERGE | BACK secondary; the open group's tab selected |
+| Merge screen | MERGE | BACK and QUICK MERGE secondary; the open group's tab selected |
+| Quick merge board | MERGE ALL, then OK | the ranks taken in selected; corner X danger |
 | Stats dialog | none | CLOSE secondary |
 | Skill tree | UNLOCK, EQUIP | UNEQUIP and the loadout slots secondary; corner X danger |
 | Relics | per card: EQUIP, MOVE HERE | TAKE OUT secondary; UPGRADE reward; corner X danger |

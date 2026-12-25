@@ -11,11 +11,12 @@ const FIRST_CELLS: int = 24   # made at once; the rest a few a frame
 const NEXT_CELLS: int = 6
 const FOOT_MIN: float = 700.0 # the lower card on a short screen: the altar shrinks for it
 const EDGE: float = 24.0
-const TAB: Vector2 = Vector2(245.0, 108.0)
+const REST: float = 0.45      # MERGE stays locked this long after the burning, so that quick taps do not spend the next three
 
 var group_key: String = ""
 var keep_id: String = ""
 var merge_btn: SlateButton
+var all_btn: SlateButton         # QUICK MERGE: opens MergeAllDialog
 var picked: Array[String] = []   # up to three instance ids of the group on show
 var altar: MergeAltar
 
@@ -30,11 +31,14 @@ var _list: ScrollContainer
 var _grid: GridContainer
 var _none: Label
 var _go: SlateButton
+var _row: HBoxContainer
 var _groups: Dictionary = {}     # key -> group
 var _worn: Dictionary = {}
 var _cells: Dictionary = {}      # instance id -> its GearCell in the list
 var _todo: Array = []            # pieces still to get their cell
-var _hush: Control               # over everything while the pieces burn: a tap ends it
+var _hush: Control               # over everything while the pieces burn: a tap ends it, but not one on MERGE
+var _resting: bool = false
+var _board: MergeAllDialog
 
 
 func open() -> void:
@@ -105,7 +109,13 @@ func _build_foot() -> void:
 	_go = _button("MERGE", "play", 116.0, "star")
 	_go.name = "MergeBtn"
 	_go.pressed.connect(_on_merge)
-	_col.add_child(_go)
+	all_btn = _button("QUICK MERGE", "slate", 116.0, "bolt")
+	all_btn.name = "MergeAllBtn"
+	all_btn.pressed.connect(_on_merge_all)
+	_row = HBoxContainer.new()
+	_row.add_theme_constant_override("separation", 14)
+	for b: SlateButton in [all_btn, _go]: _row.add_child(b)
+	_col.add_child(_row)
 
 
 func _place() -> void:
@@ -116,10 +126,11 @@ func _place() -> void:
 	altar.position = Vector2.ZERO; altar.size = Vector2(s.x, top)
 	_foot.position = Vector2(0.0, top); _foot.size = Vector2(s.x, s.y - top)
 	_col.position = Vector2(EDGE, 22.0); _col.size = _foot.size - Vector2(EDGE * 2.0, 44.0)
+	for iid: String in _cells: (_cells[iid] as GearCell).custom_minimum_size = _cell_size()
 
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_WM_GO_BACK_REQUEST and is_inside_tree(): close()   # the phone's Back
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST and is_inside_tree() and not is_instance_valid(_board): close()   # the phone's Back; the board closes itself first
 
 
 func _clear(box: Control) -> void:
@@ -137,7 +148,7 @@ func _refresh() -> void:
 		_groups[str(g["key"])] = g
 		if first.is_empty(): first = str(g["key"])
 	var any: bool = not _groups.is_empty()
-	for c: Control in [_tab_scroll, _list, _go]: c.visible = any
+	for c: Control in [_tab_scroll, _list, _row]: c.visible = any
 	_none.visible = not any
 	merge_btn = _go if any else null
 	if any: show_group(group_key if _groups.has(group_key) else first)
@@ -174,49 +185,26 @@ func _offer(key: String, with_id: String = "") -> void:
 func _make_tabs() -> void:
 	_clear(_tabs)
 	for key: String in _groups:
-		var tab: Button = _tab(_groups[key] as Dictionary)
+		var tab: Button = MergeTab.make(_groups[key] as Dictionary, key == group_key, _groups.size() > 4)
+		tab.pressed.connect(func() -> void: if key != group_key: show_group(key))
 		_tabs.add_child(tab)
 		if key == group_key: _tab_scroll.ensure_control_visible.call_deferred(tab)
 
 
-## A group's tab: the slot's picture, the rank step and how many pieces it has.
-func _tab(g: Dictionary) -> Button:
-	var key: String = str(g["key"])
-	var b := Button.new()
-	b.name = "Group_%s" % key.replace("|", "_")
-	b.focus_mode = Control.FOCUS_NONE
-	b.custom_minimum_size = TAB if _groups.size() <= 4 else TAB - Vector2(20.0, 0.0)   # the fifth shows its edge
-	ButtonKit.set_faces(b, "nav_active" if key == group_key else "slate")
-	b.pressed.connect(func() -> void: if key != group_key: show_group(key))
-	var row := HBoxContainer.new()
-	row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	row.offset_left = 22.0; row.offset_right = -18.0
-	row.add_theme_constant_override("separation", 10)
-	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	b.add_child(row)
-	var pic: TextureRect = UiKit.icon_rect(str(GearInfo.SLOT_ICONS[g["slot"]]), 64)
-	pic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	row.add_child(pic)
-	var words := VBoxContainer.new()
-	words.alignment = BoxContainer.ALIGNMENT_CENTER
-	words.add_theme_constant_override("separation", -4)
-	words.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	row.add_child(words)
-	var up: String = RankStyle.GEAR_ORDER[RankStyle.gear_index(str(g["rank"])) + 1]
-	words.add_child(ArchiveArt.text("%s > %s" % [g["rank"], up], 25, (GearInfo.RANK_COL.get(g["rank"], UiKit.CREAM) as Color).lightened(0.3), false))
-	words.add_child(ArchiveArt.text("x%d" % (g["items"] as Array).size(), 25, UiKit.CREAM, false))
-	return b
+func _cell_size() -> Vector2: return Vector2.ONE * floorf((_page.size.x - EDGE * 2.0 - 28.0 - 16.0 * float(COLUMNS - 1)) / float(COLUMNS))
 
 
 func _make_cells(budget: int) -> void:
-	var side: float = floorf((_page.size.x - EDGE * 2.0 - 28.0 - 16.0 * float(COLUMNS - 1)) / float(COLUMNS))
+	if _page.size.x < 300.0:   # the screen has just been opened and has no size yet: a cell made now would have none either
+		set_process(true)
+		return
 	while budget > 0 and not _todo.is_empty():
 		budget -= 1
 		var item: Dictionary = _todo.pop_front() as Dictionary
 		var iid: String = str(item["instanceId"])
 		var c := GearCell.new()
 		c.name = "Pick_%s" % iid
-		c.custom_minimum_size = Vector2(side, side)
+		c.custom_minimum_size = _cell_size()
 		c.set_item(item, _worn.has(iid))
 		c.set_selected(picked.has(iid))
 		c.pressed.connect(_on_pick.bind(iid, group_key))
@@ -225,7 +213,7 @@ func _make_cells(budget: int) -> void:
 	set_process(not _todo.is_empty())
 
 
-func _process(_delta: float) -> void: _make_cells(NEXT_CELLS)
+func _process(_delta: float) -> void: _make_cells(FIRST_CELLS if _cells.is_empty() else NEXT_CELLS)
 
 
 func _on_pick(iid: String, key: String) -> void:
@@ -258,7 +246,8 @@ func _show_pick() -> void:
 	_hint.text = "A worn item is used here: it comes off when you merge." if any_worn else "Tap one of the three above to keep its kind."
 	_hint.add_theme_color_override("font_color", UiKit.CYAN if any_worn else UiTokens.TEXT_MUTED)
 	var ready_: bool = picked.size() == 3
-	_go.disabled = not ready_
+	_go.disabled = not ready_ or _resting
+	all_btn.disabled = _resting or not GearMerge.any()
 	_go.label.text = "MERGE" if ready_ else "PICK 3 ITEMS"
 
 
@@ -267,11 +256,26 @@ func _on_merge() -> void:
 	for iid: String in picked:
 		if _cells.has(iid): (_cells[iid] as GearCell).modulate.a = 0.25   # spent
 	_go.disabled = true
+	all_btn.disabled = true
 	_hush = Control.new()
 	_hush.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_hush.gui_input.connect(func(ev: InputEvent) -> void:
-		if ev is InputEventMouseButton and (ev as InputEventMouseButton).pressed: altar.skip())
+		if ev is InputEventMouseButton and (ev as InputEventMouseButton).pressed and not _row.get_global_rect().has_point((ev as InputEventMouseButton).global_position): altar.skip())
 	add_child(_hush)
 	altar.burn(func() -> void:
 		_hush.queue_free()
-		_refresh())
+		_resting = true
+		_refresh()
+		var tw: Tween = create_tween()
+		tw.tween_interval(REST)
+		tw.tween_callback(func() -> void:
+			_resting = false
+			_show_pick()))
+
+
+func _on_merge_all() -> void:
+	if altar.rite != null: return
+	_board = MergeAllDialog.new()
+	add_child(_board)
+	_board.open()
+	_board.merged.connect(_refresh)

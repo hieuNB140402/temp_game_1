@@ -7,7 +7,7 @@ Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
   encryption, safe area). It also says which spec in `docs/ai_specs/` to read for each feature.
 - `.claude/rules/scene-files.md`: before hand-editing `.tscn`, `.tres`, `.uid`, `project.godot` or `export_presets.cfg`.
-- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.116).
+- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.118).
 - `docs/TODO.md`: what is still open, in Vietnamese.
 
 ## Working with the owner
@@ -234,6 +234,7 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
   CHANGE HERO opens the list of heroes as a page of its own (Task 20.86): `HeroPicker` with a `HeroCard` each, still pictures from `art_src/ui_modes/hero_cards.py`. A new hero needs his scene there and his id in `HeroCard.ORDER`.
   The UPGRADE screen is a forge (Task 20.87): `UpgradeScreen` with `ForgeStage` (the piece on the dais, what is worn, the next level); `BagStrip` and `BagDrawer` with `with_tools = false` are its pickers, so a change to those two shows on both screens.
   The MERGE screen is an altar (Task 20.89): `MergeScreen` (a tab a group, `show_group(key)`), `MergeAltar` (the three pieces, the result on the plinth) and `MergeRite` (the burning; a tap or `altar.skip()` ends it, and tests must do so before they read the screen again).
+  QUICK MERGE (Task 20.118): `MergeAllDialog` over `GearMerge.plan(ranks)`; only pieces not worn and at level 1, what is shown is exactly what comes. A screen opened by code has no size in its first frame: make or resize cells whose side comes from the page once it has one, and capture a screen as it opens, before anything rebuilds it.
   The Relic screen is an altar too (Task 20.91): `RelicPopup` (`_on_pick(id)`, `equip_btn`, `upgrade_btn`), `RelicAltar` (the Relic on the plinth, the three slots) and `RelicCell`. EQUIP fills the slot that is lit; twelve Relics fit without a scroll, a thirteenth needs a new row in `_place`.
   Its dialogs are boards that rise from the foot (`GearBoard`, Task 20.106): `ItemDialog` with `GearDuel` (the worn piece against this one, a row a stat), `StatsDialog` with `PipRail` (a mark a point) and `StoryDialog` (an old paper with a wax seal for each part; it is as long as the hero's longest part, so nothing scrolls).
   UPGRADE of gear is always the hammer and anvil, `UiKit.icon("upgrade")` (the owner refused the bolt there). Captures: `tools/rig/item_shot.gd`.

@@ -1287,6 +1287,12 @@
   - A won stage offers NEXT STAGE, and Home stands at the stage just opened after a first win.
   - Balance: no number changed; a turn waits up to about half a second longer for the enemy to walk home.
   - DoD: `test_misses` and `test_fight_flow` (both fail on the old code), the suites, layout in both languages, two bot runs, data validation. Not tried on a phone. Captures: `tools/rig/five_shot.gd`.
+- [x] **Task 20.118: The merge screen: two faults and QUICK MERGE** DONE 2026-12-25
+  - The list stayed empty when the screen opened with three pieces offered: its cells were made before the screen had a size (side -26). They now wait for it and follow it (`MergeScreen._cell_size`).
+  - Quick taps on MERGE ended the burning and spent the next three. A tap on the buttons' row now does nothing while the pieces burn (a tap elsewhere still ends it), and MERGE stays locked 0.45 s after.
+  - QUICK MERGE beside MERGE: a board (`MergeAllDialog`) with a tile a rank (R and SR taken in at first), the exact result (`GearMerge.plan`) and MERGE ALL. What a rank gives is merged on when the next rank is taken in too; worn or upgraded pieces are never used; the kind kept is the one two or three of them share. One save for all of it.
+  - Balance: no number changed.
+  - DoD: new checks in `test_hero`, the board in `test_layout` and `test_button_roles`, the suites, layout in both languages, a bot run, data validation. Not tried on a phone. Captures: `tools/rig/merge_shot.gd`.
 - [x] **Task 20.115: Less memory and an earlier splash** DONE 2026-12-25
   - Measured on the Pixel 3 after Task 20.114: the bot's app memory (PSS) peaked at 631 MB (budget 450), video memory at 337 MB (256), and the dark ground stood about 5 s before the splash.
   - Start: the autoloads named battle classes, so 1.8 MB of code was read before the first picture; now 0.5 MB (`FxCtx`, `UiRouter`, `ResponsiveLayout` and `AutoplayRunner` load by path). First picture 5.3 > about 2.5 s after the start; the splash itself stands longer (2.9 > 5.9 s), as that code is now read behind it, so Home comes at about the same time.

@@ -1,5 +1,5 @@
 extends "res://tools/rig/buttons_screens_base.gd"
-## The MERGE screen at any window size: 1 weapons R, 2 a result with a passive of its own, 3 two picked, 4 a worn piece used, 5 many groups, 6 nothing to merge.
+## The MERGE screen at any window size: 1 weapons R, 2 a result with a passive of its own, 3 two picked, 4 a worn piece used, 5 many groups, 6 the quick merge board, 7 what it gave, 8 nothing to merge.
 ##   godot --path <copy> --resolution 1080x1920 --fixed-fps 30 -s tools/rig/merge_shot.gd -- <out dir>
 
 
@@ -43,7 +43,13 @@ func g_merge() -> void:
 	m.show_group("WEAPON|R")
 	await _wait(12)
 	snap(5, "many")
+	m._on_merge_all()
+	await _wait(12)
+	snap(6, "quick")
+	m._board.go_btn.pressed.emit()
+	await _wait(40)
+	snap(7, "quick_done")
 	m.close()
 	(sm.data as Dictionary)["inventory"] = []
 	m = await _open(tab)
-	snap(6, "nothing")
+	snap(8, "nothing")
