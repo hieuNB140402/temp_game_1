@@ -1,5 +1,5 @@
 extends SceneTree
-## Captures the skill screen of each hero: -- <out dir> [new|rich]. "rich": some skills open, two levelled, money at hand.
+## Captures the skill screen of each hero: -- <out dir> [mode, all when left out]. "rich": some skills open, two levelled, money at hand.
 func _initialize() -> void:
 	var a: PackedStringArray = OS.get_cmdline_user_args()
 	await process_frame
@@ -8,6 +8,7 @@ func _initialize() -> void:
 	sm.set("save_path", "user://skill_tree_shot.dat")
 	for hid: String in ["hero_hellfire_samurai", "hero_aldric_veyr", "hero_althea_cineris", "hero_valeria_veyr"]:
 		for mode: String in ["rich", "locked", "call"]:
+			if a.size() > 1 and mode != a[1]: continue
 			sm.call("reset_save")
 			Loc.apply_env()
 			var d: Dictionary = sm.get("data")

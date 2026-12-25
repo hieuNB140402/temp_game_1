@@ -29,6 +29,7 @@ func _initialize() -> void:
 			root.add_child(pop); pop.open_for(hid)
 			for i: int in range(5): await process_frame
 			_texts(pop, "%s %s" % [hid, "open" if open else "new"])
+			if not open: _title(pop, hid)
 			for n: Dictionary in nodes:
 				pop.call("_on_pick", str(n["id"]))
 				for i: int in range(3): await process_frame
@@ -59,6 +60,16 @@ func _texts(scope: Node, where: String) -> void:
 		var h: float = float(l.get_line_count()) * f.get_height(fs) + float(l.get_line_count() - 1) * float(l.get_theme_constant("line_spacing"))
 		chk("%s: '%s' fits its height" % [where, txt], h <= l.size.y + 1.0 and l.get_line_count() <= 2)
 		for w: String in txt.split(" "): chk("%s: '%s' no broken word" % [where, w], f.get_string_size(w, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x <= l.size.x)
+
+
+## The ribbon carries the name of the hero whose tree this is, and that name stands nowhere else on the screen.
+func _title(pop: Control, hid: String) -> void:
+	var who: String = str((root.get_node("DataManager").call("get_hero", hid) as Dictionary)["name"]).to_upper()
+	var l: Label = pop.find_child("HeroName", true, false) as Label
+	chk("%s: the title is the name of the hero" % hid, l != null and l.text == who)
+	chk("%s: the name stands once" % hid, pop.find_children("*", "Label", true, false).filter(func(x: Label) -> bool: return x.is_visible_in_tree() and x.atr(x.text).to_upper() == who).size() == 1)
+	var back: Rect2 = (pop.find_child("BackBtn", true, false) as Control).get_global_rect()
+	chk("%s: the ribbon stays clear of BACK" % hid, l.get_global_rect().position.x - 60.0 >= back.end.x)
 
 
 func _drags(pop: Control, hid: String) -> void:

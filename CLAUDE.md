@@ -7,7 +7,7 @@ Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
   encryption, safe area). It also says which spec in `docs/ai_specs/` to read for each feature.
 - `.claude/rules/scene-files.md`: before hand-editing `.tscn`, `.tres`, `.uid`, `project.godot` or `export_presets.cfg`.
-- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.121).
+- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.123).
 - `docs/TODO.md`: what is still open, in Vietnamese.
 
 ## Working with the owner
@@ -239,7 +239,7 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
   Its dialogs are boards that rise from the foot (`GearBoard`, Task 20.106): `ItemDialog` with `GearDuel` (the worn piece against this one, a row a stat), `StatsDialog` with `PipRail` (a mark a point) and `StoryDialog` (an old paper with a wax seal for each part; it is as long as the hero's longest part, so nothing scrolls).
   UPGRADE of gear is always the hammer and anvil, `UiKit.icon("upgrade")` (the owner refused the bolt there). Captures: `tools/rig/item_shot.gd`.
 
-**The skill screen around one picture (PLAN Task 20.93, 2026-12-25):** `SkillTreePopup` puts together `PassiveBar` / `PassiveDialog`, `SkillTreeDetail` (the poster), `SkillActions` (buttons), `SkillCard` (the tree, always `SkillTreePopup.CARD` large), `SkillSlot` (the loadout) and `SkillMarks` (level stones, pennant).
+**The skill screen around one picture (PLAN Task 20.93, 2026-12-25):** `SkillTreePopup` puts together `SkillTreeHead` (the ribbon carries the hero's name, not SKILLS: Task 20.123), `PassiveBar` / `PassiveDialog`, `SkillTreeDetail` (the poster), `SkillActions` (buttons), `SkillCard` (the tree, always `SkillTreePopup.CARD` large), `SkillSlot` (the loadout) and `SkillMarks` (level stones, pennant).
   A long phone shares its spare height in `_share_height`. The owner's rule there: do not just stretch or centre, give a long screen something of its own. A new hero needs a `passive` list in `heroes.json` (kind = a `StatusBook` icon, name, text), its Vietnamese, and a line in `test_skill_screen` that holds its numbers to `mechanicConfig`.
 
 **The battle panel as a hand of cards (PLAN Task 20.92, 2026-12-25):** `SkillDeck` lays out (cards three to a row, the basic attack under them, SKIP TURN beside the AP row), `SkillPlate` draws a skill's button, `DefenseFace` what stands on DODGE and PARRY; EXECUTE takes the right half of the basic attack's row. Captures: `tools/rig/deck_shot.gd`.

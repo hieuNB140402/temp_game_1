@@ -2,7 +2,7 @@ class_name SkillTreePopup
 extends Control
 ## The skill screen of one hero (layout A of 2026-12-25): the wallet and the title, the skill on show as a poster, what can be done with
 ## it (open it, or take it along / out and level it up; the price is in the button), the whole tree as pictures, and the loadout below.
-## Parts: SkillTreeHead (wallet, title), PassiveBar (what the hero is by nature), SkillTreeDetail (the poster), SkillActions (the buttons), SkillCard (one picture),
+## Parts: SkillTreeHead (wallet, the name of the hero), PassiveBar (what the hero is by nature), SkillTreeDetail (the poster), SkillActions (the buttons), SkillCard (one picture),
 ## SkillSlot (one place of the loadout), SkillMarks (level stones, pennant), SkillTreeArt (rims, links).
 
 signal closed
@@ -73,11 +73,11 @@ func _build() -> void:
 	frame.add_child(vb)
 	_column = vb
 	vb.resized.connect(_share_height)
+	var hero: Dictionary = _dm().call("get_hero", hero_id) as Dictionary
 	_head = SkillTreeHead.new()
-	_head.setup()
+	_head.setup(str(hero.get("name", "")))
 	_head.back_pressed.connect(_on_close)
 	vb.add_child(_head)
-	var hero: Dictionary = _dm().call("get_hero", hero_id) as Dictionary
 	_nature = PassiveBar.make(hero)
 	_nature.pressed.connect(func() -> void:
 		var d := PassiveDialog.new()

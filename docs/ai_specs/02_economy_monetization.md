@@ -54,7 +54,7 @@ All home panels and modals use Godot `Control` anchors + Safe-Area insets (`Resp
 Track `antiCheat.maxTimestampEverSeen`. If `now < maxTimestampEverSeen`, return `0` AFK elapsed time and block daily login/relief counter resets until clock catches up.
 
 ## Skill Tree Economy (Hellfire Samurai)
-**The skill screen (PLAN Task 20.93, 2026-12-25; it replaced the mock-up of Task 20.8):** `SkillTreePopup` (the logic), `SkillTreeHead` (the wallet, BACK beside the title), `PassiveBar` (PASSIVE, what the hero is, the icons of the hero's statuses; a tap opens `PassiveDialog`, from `heroes.json` `passive`),
+**The skill screen (PLAN Task 20.93, 2026-12-25; it replaced the mock-up of Task 20.8):** `SkillTreePopup` (the logic), `SkillTreeHead` (the wallet, BACK beside the title, which is the name of the hero since Task 20.123), `PassiveBar` (PASSIVE, what the hero is, the icons of the hero's statuses; a tap opens `PassiveDialog`, from `heroes.json` `passive`),
 `SkillTreeDetail` (the skill on show: its picture, name, level, main number with the next level's in green, AP, text, and the skill to open first when there is one) and `SkillActions` (EQUIP / UNEQUIP and the next level with its price, or one button with the price that opens the skill; a price too high is red).
 The tree is pictures without names (`SkillCard`, always 236 x 214, one column a branch): stones for the level, a pennant when it is in the loadout, an ember when it can be opened, else a padlock. The loadout (`SkillSlot`): a tap on a skill shows it, a tap on an empty place lights the skills that fit.
 On a 1920 screen three rows fit and four scroll; a longer screen shares its spare height out in turn (`_share_height`): the whole tree, the passive's words, a larger picture, higher slots.
