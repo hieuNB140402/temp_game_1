@@ -1,12 +1,10 @@
 class_name PauseMenu
 extends Control
-## The pause button (top centre of the battle HUD) and its dialog: resume, music and effects volume, exit to home (after a confirmation).
+## The pause button (top centre of the battle HUD) and its dialog: resume, music and effects volume (VolumeRow), leave (after a confirmation).
 ## Pausing stops the whole battle (the tree is paused); the music goes on so the sliders can be heard. Android's back button and Esc open and close it; leaving the
 ## app (home button, another app, the screen off) opens it, so the fight waits for the player.
 
 signal exit_confirmed
-
-const ThemeHelper = preload("res://scenes/battle/BattleThemeHelper.gd")
 
 var button: Button
 var available: bool = true
@@ -15,8 +13,8 @@ var _overlay: ColorRect
 var _card: PanelContainer
 var _main: VBoxContainer
 var _confirm: VBoxContainer
-var _music: HSlider
-var _sfx: HSlider
+var _music: VolumeRow
+var _sfx: VolumeRow
 
 
 static func attach(hud: CanvasLayer) -> PauseMenu:
@@ -67,7 +65,7 @@ func place(vp: Vector2, pos: Vector2, size_px: float) -> void:
 	button.offset_top = pos.y
 	button.offset_right = pos.x + size_px
 	button.offset_bottom = pos.y + size_px
-	_card.custom_minimum_size = Vector2(minf(vp.x * 0.84, 780.0), 0.0)
+	_card.custom_minimum_size = Vector2(minf(vp.x * 0.84, 860.0), 0.0)
 
 
 ## The button is only there while the battle can be paused (not on the revive / victory / defeat dialogs).
@@ -138,21 +136,19 @@ func _build_dialog() -> void:
 	var holder: VBoxContainer = VBoxContainer.new()
 	margin.add_child(holder)
 	_main = VBoxContainer.new()
-	_main.add_theme_constant_override("separation", 26)
+	_main.add_theme_constant_override("separation", 28)
 	holder.add_child(_main)
 	_main.add_child(_title("PAUSED"))
-	_music = _slider_row(_main, "MUSIC", float(_audio().get("music_volume")), func(v: float) -> void: _audio().call("set_music_volume", v))
-	_sfx = _slider_row(_main, "EFFECTS", float(_audio().get("sfx_volume")), func(v: float) -> void: _audio().call("set_sfx_volume", v))
-	_sfx.drag_ended.connect(func(_changed: bool) -> void: _audio().call("play_sfx", "sfx_ui_click"))
-	var resume: Button = ThemeHelper.make_modal_button("RESUME", Color.WHITE, 96, 32, "primary")
-	resume.pressed.connect(close)
-	_main.add_child(resume)
-	var leave: Button = ThemeHelper.make_modal_button("EXIT TO HOME", Color.WHITE, 96, 30, "secondary")   # it only opens the confirmation
-	leave.pressed.connect(func() -> void:
+	_music = VolumeRow.make("music", float(_audio().get("music_volume")), func(v: float) -> void: _audio().call("set_music_volume", v))
+	_main.add_child(_music)
+	_sfx = VolumeRow.make("sound", float(_audio().get("sfx_volume")), func(v: float) -> void: _audio().call("set_sfx_volume", v))
+	_sfx.slider.drag_ended.connect(func(_changed: bool) -> void: _audio().call("play_sfx", "sfx_ui_click"))
+	_main.add_child(_sfx)
+	_main.add_child(_button("RESUME", "swords", "primary", 148.0, 44, close))
+	_main.add_child(_button("LEAVE THE FIGHT", "", "secondary", 96.0, 30, func() -> void:   # it only opens the confirmation
 		if ask_first: _show_confirm(); return
 		close()
-		exit_confirmed.emit())
-	_main.add_child(leave)
+		exit_confirmed.emit()))
 	_confirm = VBoxContainer.new()
 	_confirm.add_theme_constant_override("separation", 26)
 	holder.add_child(_confirm)
@@ -163,14 +159,20 @@ func _build_dialog() -> void:
 	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	UiKit.style_label(note, 28, UiKit.CREAM, 4)
 	_confirm.add_child(note)
-	var yes: Button = ThemeHelper.make_modal_button("LEAVE", Color.WHITE, 96, 32, "danger")   # the give-up
-	yes.pressed.connect(func() -> void:
+	_confirm.add_child(_button("LEAVE", "", "danger", 96.0, 32, func() -> void:   # the give-up
 		close()
-		exit_confirmed.emit())
-	_confirm.add_child(yes)
-	var no: Button = ThemeHelper.make_modal_button("KEEP FIGHTING", Color.WHITE, 96, 30, "primary")
-	no.pressed.connect(_show_main)
-	_confirm.add_child(no)
+		exit_confirmed.emit()))
+	_confirm.add_child(_button("KEEP FIGHTING", "swords", "primary", 148.0, 40, _show_main))
+
+
+func _button(text_: String, icon: String, role: String, height: float, font_size: int, on_press: Callable) -> SlateButton:
+	var b: SlateButton = SlateButton.new().setup(text_, icon, role, font_size)
+	b.custom_minimum_size = Vector2(0.0, height)
+	if role == "primary":
+		UiTokens.style(b.label, "title", UiKit.CREAM)
+		b.label.add_theme_font_size_override("font_size", font_size)
+	b.pressed.connect(on_press)
+	return b
 
 
 ## The autoload is fetched by name (like the rest of the battle code) so this script also compiles in the headless tests.
@@ -181,8 +183,8 @@ func _audio() -> Node:
 func _show_main() -> void:
 	_main.visible = true
 	_confirm.visible = false
-	_music.set_value_no_signal(float(_audio().get("music_volume")) * 100.0)
-	_sfx.set_value_no_signal(float(_audio().get("sfx_volume")) * 100.0)
+	_music.show_volume(float(_audio().get("music_volume")))
+	_sfx.show_volume(float(_audio().get("sfx_volume")))
 
 
 func _show_confirm() -> void:
@@ -197,32 +199,3 @@ static func _title(txt: String) -> Label:
 	UiTokens.style(lbl, "title", UiTokens.GOLD_LIGHT)
 	UiLive.plaque(lbl)
 	return lbl
-
-
-## "MUSIC  [=====o----]  80%": a chunky slider whose changes are applied live.
-func _slider_row(parent: Control, caption: String, start: float, apply: Callable) -> HSlider:
-	var row: VBoxContainer = VBoxContainer.new()
-	row.add_theme_constant_override("separation", 10)
-	var head: HBoxContainer = HBoxContainer.new()
-	var name_lbl: Label = Label.new()
-	name_lbl.text = caption
-	name_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	UiKit.style_label(name_lbl, 30, UiKit.CREAM, 5)
-	head.add_child(name_lbl)
-	var pct: Label = Label.new()
-	pct.text = "%d%%" % roundi(start * 100.0)
-	UiKit.style_label(pct, 30, UiKit.GOLD, 5)
-	head.add_child(pct)
-	row.add_child(head)
-	var slider: HSlider = HSlider.new()
-	slider.min_value = 0.0
-	slider.max_value = 100.0
-	slider.step = 1.0
-	slider.value = start * 100.0
-	slider.custom_minimum_size = Vector2(0.0, 52.0)
-	slider.value_changed.connect(func(v: float) -> void:
-		pct.text = "%d%%" % roundi(v)
-		apply.call(v / 100.0))
-	row.add_child(slider)
-	parent.add_child(row)
-	return slider

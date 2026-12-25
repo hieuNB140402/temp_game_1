@@ -89,17 +89,27 @@ func t_home() -> void:
 	HomeModals.open(home.settings_modal)
 	await a.wait(20)
 	a.screen("Settings", home.settings_modal)
-	a.expect("Settings", home.settings_modal, "CLOSE", "secondary")
+	a.expect("Settings", home.settings_modal, "X", "danger")
 	var first: Button = a.find(home.settings_modal, "30 FPS")
 	var second: Button = a.find(home.settings_modal, "60 FPS")
 	var picked: Button = first if bool(first.get_meta(&"btn_selected")) else second
 	var other: Button = second if picked == first else first
-	a.chk("Settings: the FPS choice picked wears the selected face, not the reward gold", bool(picked.get_meta(&"btn_selected")) and picked.get_theme_stylebox("normal") == ButtonKit.box("secondary", "selected") and not bool(other.get_meta(&"btn_selected")) and other.get_theme_stylebox("normal") == ButtonKit.box("secondary", "normal"))
+	a.chk("Settings: the FPS choice picked is the lit tile", bool(picked.get_meta(&"btn_selected")) and (picked.get_theme_stylebox("normal") as StoneFrame).kind == "card_pick" and not bool(other.get_meta(&"btn_selected")) and (other.get_theme_stylebox("normal") as StoneFrame).kind == "slot")
 	other.pressed.emit()
 	await a.wait(4)
-	a.chk("Settings: picking the other one moves the selected face", bool(other.get_meta(&"btn_selected")) and not bool(picked.get_meta(&"btn_selected")))
+	a.chk("Settings: picking the other one moves the light", bool(other.get_meta(&"btn_selected")) and not bool(picked.get_meta(&"btn_selected")))
 	Engine.max_fps = 0
+	var lang: DropPick = home.settings_modal.find_child("LanguageRow", true, false) as DropPick
+	lang.pressed.emit()
+	await a.wait(4)
+	a.screen("Settings, the languages", lang.list)
+	a.chk("Settings: the list has every language, the one in use is lit", lang.list.find_children("Option*", "Button", true, false).size() == Loc.LANGS.size() and bool((lang.list.find_child("Option%d" % Loc.LANGS.find(Loc.lang()), true, false) as Button).get_meta(&"btn_selected")))
+	(lang.list.find_child("Option%d" % lang.picked, true, false) as Button).pressed.emit()
+	a.chk("Settings: picking the same language only closes the list", lang.list == null)
+	lang.toggle()
 	HomeModals.close(home.settings_modal)
+	await a.wait(30)
+	a.chk("Settings: closing the dialog closes the open list too", lang.list == null)
 	await a.clean()
 
 

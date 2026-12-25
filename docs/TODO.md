@@ -3,8 +3,9 @@
 Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đến 15.7, 16.1, 16.2 đang làm). Việc phát hành chi tiết nằm ở
 `docs/release_checklist_android.md`. Ở đây chỉ gom những việc còn dở, theo thứ tự nên làm.
 
-**Đổi cấu trúc UI từng màn (Home xong: Task 20.83; Anh hùng xong: Task 20.85; danh sách nhân vật xong: Task 20.86, nâng cấp trang bị xong: Task 20.87; Cửa hàng xong: Task 20.88; Gộp trang bị xong: Task 20.89; Thánh Vật xong: Task 20.91; Trong trận xong: Task 20.92; Kỹ năng xong: Task 20.93; Chế độ xong: Task 20.94; Chọn thưởng xong: Task 20.95; Thư Khố xong: Task 20.96; Nhiệm vụ xong: Task 20.98; Điểm danh xong: Task 20.99, 2026-12-25).** Việc còn lại:
-- [ ] Các màn sau, mỗi lần một màn: thắng/thua, bảng mốc tầng Vực Thẳm, Cài đặt.
+**Đổi cấu trúc UI từng màn (Home xong: Task 20.83; Anh hùng xong: Task 20.85; danh sách nhân vật xong: Task 20.86, nâng cấp trang bị xong: Task 20.87; Cửa hàng xong: Task 20.88; Gộp trang bị xong: Task 20.89; Thánh Vật xong: Task 20.91; Trong trận xong: Task 20.92; Kỹ năng xong: Task 20.93; Chế độ xong: Task 20.94; Chọn thưởng xong: Task 20.95; Thư Khố xong: Task 20.96; Nhiệm vụ xong: Task 20.98; Điểm danh xong: Task 20.99; Cài đặt, Tạm dừng xong: Task 20.100, 2026-12-25).** Việc còn lại:
+- [ ] Các màn sau, mỗi lần một màn: thắng/thua, bảng mốc tầng Vực Thẳm.
+- [ ] Trên Pixel 3: mở Cài đặt và Tạm dừng, chạm icon để tắt tiếng, xổ danh sách ngôn ngữ (Task 20.100).
 - [ ] Trên Pixel 3: xem trang Điểm danh cả tháng, chữ và số ở ô nhỏ có dễ đọc không (Task 20.99).
 - [ ] Trên Pixel 3: mở màn Nhiệm vụ, nhận một rương, xem chữ trên năm thẻ việc có dễ đọc không (Task 20.98).
 - [ ] Trên Pixel 3: đánh một ải có Ngã rẽ và Huyết ước, xem thẻ có dễ bấm và dễ đọc không (Task 20.95).

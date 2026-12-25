@@ -73,7 +73,7 @@ func t_battle() -> void:
 	await a.wait(14)
 	a.screen("Pause", pause.get("_card") as Node)
 	a.expect("Pause", pause, "RESUME", "primary")
-	a.expect("Pause", pause, "EXIT TO HOME", "secondary")
+	a.expect("Pause", pause, "LEAVE THE FIGHT", "secondary")
 	pause.call("_show_confirm")
 	await a.wait(8)
 	a.screen("Pause, leave the battle?", pause.get("_card") as Node)

@@ -1,6 +1,6 @@
 # 13 — Language (redesign phase 4B, 2026-12-21)
 
-English is the default language; Vietnamese is chosen in Settings (the "Language" row under the frame-rate choice) and saved (`settings.language`: "en" or "vi"). The choice rebuilds Home in the new language (it only exists on Home, never mid-fight).
+English is the default language; Vietnamese is chosen in Settings (the drop-down list under the frame-rate choice, `DropPick`, filled from `Loc.LANGS`) and saved (`settings.language`: "en" or "vi"). The choice rebuilds Home in the new language (it only exists on Home, never mid-fight).
 The owner approved the English names of all 30 skills and the shared terms (Karma Fire, Ash / Inferno / Purgatory stance, Asura Realm, Mark, Armor Break, Bleed, Weak, Shield, Atk Up, Counter) on 2026-12-21; character names (Aldric Veyr, Malvok,
 Vaelor, Veyrath, Hellfire Samurai) stay the same in Vietnamese, everything else is translated.
 

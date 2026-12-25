@@ -96,6 +96,11 @@ func _home(tag: String, vp: Vector2, safe: Rect2) -> void:
 		HomeModals.open(modal)
 		await _wait(15)
 		_check(modal, safe, "%s %s" % [tag, m])
+		var lang: DropPick = modal.find_child("LanguageRow", true, false) as DropPick
+		lang.toggle()
+		await _wait(6)
+		_check(lang.list, safe, "%s %s, the languages" % [tag, m])
+		lang.toggle()
 		HomeModals.close(modal)
 		await _wait(15)
 	for k: String in POPUPS:

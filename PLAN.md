@@ -1102,3 +1102,9 @@
   - Day 28 deals three cards (`DailyPickDialog` with the `PickCard` of Task 20.95): a tap lights one, TAKE gives it, because it comes once a month. With every Relic owned that card is shut.
   - No gift or amount changed.
   - DoD: on the merged tree every suite except `test_stand_home` and `test_fight_space`, layout in both languages, a bot, data and i18n validation; captures at 16:9, 20:9 and a tablet (`tools/rig/daily_shot.gd`). Not seen on a phone.
+- [x] **Task 20.100: the settings and the pause of a fight as one compact board** DONE 2026-12-25
+  - The next screen of the owner's change of structure. Of three layouts he took A; then he asked for the word FPS and for the language as a list that drops down, because 2 to 5 more languages will come.
+  - Both dialogs share `VolumeRow`: an icon on a tile and the slider, no words and no percentage. New: a tap on the icon turns that sound off (a red stroke), a second tap brings back what it was.
+  - Settings: the X in the corner instead of CLOSE, `PickTiles` for 30 / 60 FPS, `DropPick` for the language (it fills itself from `Loc.LANGS`; tried with seven sample languages, it scrolls when the list is longer than the room under it). The two sentences about the battery and the restart are gone.
+  - Pause: a large RESUME, and EXIT TO HOME is now LEAVE THE FIGHT; it still asks before it gives up. `UiKit.slider_row` and `choice_row` are gone.
+  - DoD: on the merged tree every suite except `test_stand_home` and `test_fight_space`, layout in both languages (the open list too), a bot, data and i18n validation; captures at 16:9, 19.5:9 and a tablet (`tools/rig/settings_shot.gd`). Not seen on a phone.

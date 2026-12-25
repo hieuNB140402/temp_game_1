@@ -137,7 +137,7 @@ The katana is a child of the rig's `hand_front` part (fist + hilt) and turns rig
 
 ## Battle HUD motion (HudFx)
 `scenes/battle/HudFx.gd`: an overlay (`BarFx`) on each HP / break bar and AP helpers. Loss: the bar drops at once, a bright segment marks what was lost, holds 0.28 s, drains 0.5 s with a white flash, the card flashes red and shakes a little, the number counts down. Heal: the bar rises over 0.55 s under a green glow segment with a white shine sliver, the card pulses green, the number counts up. The enemy bars are mirrored (`FILL_END_TO_BEGIN`). AP: an orb that fills pops with square sparks, one spent shrinks with a white flash, in turn (0.05-0.07 s apart), and the AP label pulses. Squares and bars only; no ring or halo ([[feedback-no-circular-vfx]]).
-`PauseMenu.gd` (button, dialog, confirm view; it also opens by itself when the player leaves the app) and `HudLayout.gd` (the symmetric layout) are the other two pieces; autoloads are fetched by name there (`get_tree().root.get_node(...)`) so the scripts compile in the headless tests.
+`PauseMenu.gd` (button, dialog with the two `VolumeRow` of the settings, a large RESUME and LEAVE THE FIGHT, confirm view; it also opens by itself when the player leaves the app) and `HudLayout.gd` (the symmetric layout) are the other two pieces; autoloads are fetched by name there (`get_tree().root.get_node(...)`) so the scripts compile in the headless tests.
 
 ## The stone kit (2026-12-23, replaces the drawn frames below)
 

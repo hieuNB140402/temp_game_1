@@ -66,7 +66,6 @@ func _load_home_background() -> void:
 func _connect_ui() -> void:
 	top_bar.settings_pressed.connect(HomeModals.open.bind(settings_modal))
 	top_bar.plus_pressed.connect(_open_boost)
-	$SettingsModal/VBox/CloseBtn.pressed.connect(HomeModals.close.bind(settings_modal))
 	offline_chk.toggled.connect(_on_offline_toggled)
 
 	home_view.daily_pressed.connect(_open_popup.bind("daily", "res://scenes/home/DailyLoginPopup.tscn"))

@@ -7,7 +7,7 @@ Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
   encryption, safe area). It also says which spec in `docs/ai_specs/` to read for each feature.
 - `.claude/rules/scene-files.md`: before hand-editing `.tscn`, `.tres`, `.uid`, `project.godot` or `export_presets.cfg`.
-- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.99).
+- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.100).
 - `docs/TODO.md`: what is still open, in Vietnamese.
 
 ## Working with the owner
@@ -224,6 +224,9 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
 
 **Home rebuilt around posters (PLAN Task 20.83, 2026-12-25):** the four screens are wide posters (`HomeTile`, painted by `art_src/ui_modes/home_posters.py`), AFK CHEST and SKILLS wide buttons beside the name (`HomeSlab`), the stage, PLAY and CURSED one card. The TODAY strip is gone: `DayModes` counts what is left of the modes that renew, on the MODES poster. `NextGoalBar` (a waiting quest reward, the next stage that opens something, or the next level) lies between DAILY and QUESTS.
   They store nothing. A new mode that renews needs a line in `DayModes`; a new mode needs its name in `NextGoalBar.MODE_NAMES`; a new quest type goes into `NextGoalBar.done`. The owner is changing the structure of the screens one by one: for each, propose 2 or 3 layouts, build the one he takes, port after "Duyệt".
+
+**The settings and the pause (PLAN Task 20.100, 2026-12-25):** one compact board each (`HomeModals`, `PauseMenu`) from shared rows: `VolumeRow` (a tap on the icon turns the sound off and on), `PickTiles` (30 / 60 FPS), `DropPick` (a list that drops down).
+  A new language needs `Loc.LANGS`, `Loc.NAMES` and its table; the list takes it by itself. Look at its letters in the gothic title font first (a missing letter falls back). Captures: `tools/rig/settings_shot.gd`.
 
 **The QUESTS screen as an altar (PLAN Task 20.98, 2026-12-25):** `QuestsPopup` puts together `QuestAltar` (the day's chest on the plinth, the three gifts, CLAIM) and `QuestCard` (a daily task or a milestone). A new daily task's words must fit a narrow card in both languages (`test_daily` checks); a new milestone is titled "Name (what to do)", which the card splits. Captures: `tools/rig/quests_shot.gd`.
 
