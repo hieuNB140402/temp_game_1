@@ -248,6 +248,9 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
 **The choices between two fights (PLAN Task 20.95, 2026-12-25):** `RewardSheet` lies over the battle's bottom panel (`open` for Blessings, Curses and the modes' picks, `deal` for any cards), `PickCard` draws a card, `PickBook` writes it from the data (Crossroads, sanctuary, Blood Contract too).
   A new kind of bonus needs a row in `PickBook.BONUS`, or its card falls back to the sentence; a new event needs its scene in `art_src/ui_modes/pick_posters.py` (`POSTER_N=168`, usage in the header) and its name in `PickCard.SCENES`.
 
+**The end of a run (PLAN Task 20.97, 2026-12-25):** `EndScreen` keeps the fight in view and lays the result over the bottom panel, one spec for every ending (title, facts, `EndLoot` tiles, `EndGrow` shortcuts, buttons made with `EndScreen.btn`); `RunEnd` writes the campaign's, each mode overlay its own through `end_run(spec)`.
+  What drops is rolled as the screen opens and exactly that is granted (`BattleHUD._drops`): never roll again at CONTINUE. Captures: `tools/rig/end_shot.gd`.
+
 **The Shop around one chest (PLAN Task 20.88, 2026-12-25):** `ShopShrine` (the chest on the plinth, x1 and x10, keys used first), `ShopStage`, `ShopDoor`; the store's three pages lie behind the doors (`ShopLootboxTab.open_page`).
   The owner's rules for every screen from now on: no word on a button's rim or a card's frame (one line inside a button, a side word above it, card margins of about 40), and as few words as possible (an icon, a number or a rank badge says it).
 
@@ -290,7 +293,7 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
   Posters grow with the width and the page scrolls; never fit them to the height. A new mode needs a poster: `art_src/ui_modes/posters.py`, painted from the game's own figures, and its cell in `ModePoster.CELLS`.
 
 **Hero levels (PLAN Task 20.40, 2026-12-24, spec 14):** level 30 at most, a point a level for ATK / HP / DEF / crit on the STATS screen, gifts on the hero's ARCHIVE page. Experience is shown only at the end of a run:
-  a new result screen must call `ExpCard.show_on(backdrop)`. Any code that builds a hero's fight stats goes through `CombatFormula.load_hero_combat_stats`, which adds the points.
+  a new result screen goes through `ExpeditionOverlay.end_run(spec)` (Task 20.97), which shows it. Any code that builds a hero's fight stats goes through `CombatFormula.load_hero_combat_stats`, which adds the points.
   The owner wants such effects natural: light that grows and dies, fire that flows; no rings, turning rays, white flashes or shakes there.
 
 **Althea's effects (PLAN Task 20.43, 2026-12-24):** all fifteen redrawn as moon magic in `art_src/hero_althea/fx/moonlit.py` (sheets `luna_*`, one block of the header per move, with its beats); draw, then `few.py` (256 colours), then `art_src/enemy_veyrath/fx/pack.py` on a folder with only those sheets.

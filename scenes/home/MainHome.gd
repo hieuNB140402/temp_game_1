@@ -18,6 +18,8 @@ const Responsive = preload("res://scenes/ui/ResponsiveLayout.gd")
 @onready var settings_modal: PanelContainer = $SettingsModal
 @onready var offline_chk: CheckButton = $SettingsModal/VBox/OfflineToggle
 
+static var open_first: String = ""   # GEAR, SKILLS or STATS: a fall sent the player here (EndGrow)
+
 var _active_tab: String = "HOME"
 var _popups: Dictionary = {}
 
@@ -36,6 +38,12 @@ func _ready() -> void:
 	var bus: Node = _root_node("EventBus")
 	bus.connect("currencies_updated", func(_c: Dictionary) -> void: _refresh_currencies())
 	bus.emit_signal("home_entered")
+	if not open_first.is_empty():
+		var to: String = open_first
+		open_first = ""
+		if to != "SKILLS": switch_tab("HERO")
+		if to == "SKILLS": _open_skill_tree()
+		elif to == "STATS": (hero_tab_host.get_child(0) as HeroGearTab)._on_stats_pressed()
 	if PracticeCoach.came_back(): switch_tab("ARCHIVE"); _open_archive("PRACTICE")
 
 

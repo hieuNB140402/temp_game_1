@@ -117,29 +117,21 @@ static func _float(ov: ExpeditionOverlay, text: String, col: Color) -> void:
 ## The last boss is down: what was paid, the record, FLAWLESS; again or Home.
 static func _cleared(ov: ExpeditionOverlay, lc: Dictionary) -> void:
 	var r: BossRushRun = _run(ov)
-	ov._clear_buttons(); ov._backdrop.visible = true; ExpCard.show_on(ov._backdrop); ov._sheet.dismiss()
 	var flawless: bool = bool(lc.get("flawless", false))
-	ThemeHelper.fit_title(ov._title_lbl, Loc.t("%s CLEARED%s") % [title_of(r.variant), "  •  " + Loc.t("FLAWLESS") if flawless else ""], ExpeditionOverlay.TITLE_W)
 	var paid: Dictionary = lc.get("paid", {}) as Dictionary
-	var lines: Array[String] = [Loc.t("All %d bosses down  •  Hits taken: %d%s") % [r.count(), r.hits, "  •  " + Loc.t("NEW RECORD") if bool(lc.get("record", false)) else ""]]
-	var week: Dictionary = paid.duplicate(); week.erase("goldenKeys")   # a first clear's key is on its own line
-	lines.append(Loc.t("Weekly reward: %s") % BossRushRun.reward_text(week) if int(paid.get("gems", 0)) > 0 else Loc.t("Weekly reward already claimed: this run is for the record."))
-	if bool(lc.get("first", false)): lines.append(Loc.t("FIRST CLEAR: %s") % BossRushRun.reward_text(lc.get("firstReward", {}) as Dictionary))
-	ov._sub_lbl.text = "\n".join(lines)
+	var facts: Array = [{"cap": "NEW RECORD" if bool(lc.get("record", false)) else "HITS TAKEN", "text": Loc.n("%d HIT", "%d HITS", r.hits) if bool(lc.get("record", false)) else str(r.hits), "gold": bool(lc.get("record", false))}]
+	if flawless: facts.append({"cap": "PERFECT", "text": Loc.t("FLAWLESS"), "gold": true})
 	if flawless and ov._hud != null: ThemeHelper.set_banner(ov._hud.get("state_banner_bg"), ov._hud.get("state_banner"), "FLAWLESS!", Color(0.55, 1.0, 0.95), Color(0.2, 0.6, 0.7), true)
-	Builder.add_choice_btn(ov._btn_box, Loc.t("AGAIN: %s") % title_of(r.variant), "primary", 104.0, false, func() -> void: _start(ov, r.variant))
-	Builder.add_choice_btn(ov._btn_box, "RETURN HOME", "secondary", 96.0, false, func() -> void: ov._hud.call("_on_home_pressed"))
+	ov.end_run({"won": true, "title": Loc.t("%s CLEARED%s") % [title_of(r.variant), ""], "note": "First clear!" if bool(lc.get("first", false)) else ("" if EndLoot.count(paid, []) > 0 else "Weekly reward already claimed: this run is for the record."), "facts": facts, "loot": paid,
+		"buttons": [EndScreen.btn("AgainBtn", "primary", "AGAIN", func() -> void: _start(ov, r.variant)), EndScreen.home_btn(ov._hud as BattleHUD)]})
 
 
 ## The hero fell (the Second Wind used or declined): the run ends, nothing is paid.
 static func on_fall(ov: ExpeditionOverlay) -> void:
 	var r: BossRushRun = _run(ov)
 	var res: Dictionary = r.finish(false)
-	ov._clear_buttons(); ov._backdrop.visible = true; ExpCard.show_on(ov._backdrop); ov._sheet.dismiss()
-	ThemeHelper.fit_title(ov._title_lbl, Loc.t("FALLEN AT BOSS %d/%d") % [_i(ov) + 1, r.count()], ExpeditionOverlay.TITLE_W)
-	ov._sub_lbl.text = Loc.t("Bosses defeated: %d/%d  •  Hits taken: %d\nA fall pays nothing: the pot is lost.") % [r.beaten, r.count(), int(res.get("hits", r.hits))]
-	Builder.add_choice_btn(ov._btn_box, Loc.t("TRY AGAIN: %s") % title_of(r.variant), "primary", 104.0, false, func() -> void: _start(ov, r.variant))
-	Builder.add_choice_btn(ov._btn_box, "RETURN HOME", "secondary", 96.0, false, func() -> void: ov._hud.call("_on_home_pressed"))
+	ov.end_run({"won": false, "title": Loc.t("FALLEN AT BOSS %d/%d") % [_i(ov) + 1, r.count()], "facts": [{"cap": "BOSSES DOWN", "text": "%d / %d" % [r.beaten, r.count()]}, {"cap": "HITS TAKEN", "text": str(int(res.get("hits", r.hits)))}], "grow": true,
+		"buttons": [EndScreen.btn("AgainBtn", "primary", "TRY AGAIN", func() -> void: _start(ov, r.variant)), EndScreen.home_btn(ov._hud as BattleHUD)]})
 
 
 ## A new run of `variant` starts in place (full HP, the first boss walks in).

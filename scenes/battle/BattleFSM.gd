@@ -152,10 +152,10 @@ func resolve_revive(accepted: bool) -> void:
 	_autoload("EventBus").emit_signal("unit_hp_changed", true, player_hp, player_max_hp)
 	_enter_turn_start()
 
-func commit_victory_rewards(double_loot: bool, bonus_loot: Dictionary = {}) -> Dictionary:
+func commit_victory_rewards(double_loot: bool, bonus_loot: Dictionary = {}, drops: Variant = null) -> Dictionary:
 	if current_state != State.BATTLE_VICTORY or bool(_flags["committed"]): return {}
 	_flags["committed"] = true
-	return CombatFormula.commit_victory_to_save(_autoload("SaveManager"), stage_data, double_loot, mech.victory_loot(self, bonus_loot), _autoload("InventoryManager"))
+	return CombatFormula.commit_victory_to_save(_autoload("SaveManager"), stage_data, double_loot, mech.victory_loot(self, bonus_loot), _autoload("InventoryManager"), drops)
 
 func step_combat(delta_ms: int) -> void:
 	if delta_ms <= 0: return

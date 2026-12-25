@@ -302,7 +302,9 @@ func test_scene() -> void:
 	f.player_hp = 0
 	f.change_state(BattleFSM.State.BATTLE_DEFEAT)
 	await process_frame
-	chk("a fall: its card, the waves cleared, again or Home", ov._title_lbl.text == "FALLEN AT WAVE 6" and ov._sub_lbl.text.contains("Waves cleared: 5") and _texts(ov._btn_box).contains("AGAIN: SURVIVAL ARENA"))
+	await create_timer(HeroStateFx.death_secs((ov._hud as BattleHUD).hero_actor) + 0.3).timeout   # the screen waits for his fall
+	var es: EndScreen = (ov._hud as BattleHUD).end_screen
+	chk("a fall: its card, the waves cleared, again or Home", es.title_lbl.text == "FALLEN AT WAVE 6" and _texts(es.find_child("Facts", true, false)).contains("WAVES CLEARED\n5") and es.find_child("AgainBtn", true, false) != null and es.find_child("HomeBtn", true, false) != null)
 	em.set("active_run", false)
 	bs.queue_free()
 	for i: int in 3: await process_frame

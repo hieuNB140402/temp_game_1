@@ -74,28 +74,24 @@ static func on_curse_picked(ov: ExpeditionOverlay, id: String) -> void:
 
 ## The hero fell: what is banked is kept; the stretch since the last milestone is lost unless an ad keeps it.
 static func on_fall(ov: ExpeditionOverlay) -> void:
-	var ab: AbyssRun = _ab(ov); var online: bool = ov._is_online()
-	ov._clear_buttons(); ov._backdrop.visible = true
-	var s: Dictionary = ab.stretch; var b: Dictionary = ab.banked
-	ThemeHelper.fit_title(ov._title_lbl, Loc.t("FALLEN ON FLOOR %d") % ab.floor_num, ExpeditionOverlay.TITLE_W)
-	ov._sub_lbl.text = Loc.t("Kept (banked): %d Gold  •  %d Stones  •  %d Gems\nLost since the last milestone: %d Gold  •  %d Stones  •  %d Gems") % [int(b.get("gold", 0)), int(b.get("upgradeStones", 0)), int(b.get("gems", 0)),
-		int(s.get("gold", 0)), int(s.get("upgradeStones", 0)), int(s.get("gems", 0))]
-	var has_stretch: bool = int(s.get("gold", 0)) + int(s.get("upgradeStones", 0)) + int(s.get("gems", 0)) > 0 or not (s.get("relics", []) as Array).is_empty()
-	if has_stretch: Builder.add_choice_btn(ov._btn_box, "KEEP IT ALL [WATCH AD]" if online else "KEEP IT ALL (OFFLINE)", "reward", 104.0, not online, func() -> void: ov._request_ad("abyss_insurance"))
-	Builder.add_choice_btn(ov._btn_box, "LEAVE — Take the banked loot", "secondary", 98.0, false, func() -> void: finish(ov, false, true))
+	var ab: AbyssRun = _ab(ov)
+	var buttons: Array = []
+	if EndLoot.count(ab.stretch, ab.stretch.get("relics", []) as Array) > 0:
+		buttons.append(EndScreen.btn("KeepBtn", "reward", "KEEP IT ALL", func() -> void: ov._request_ad("abyss_insurance"), {"icon": "ad", "off": not ov._is_online()}))
+	ov.end_run({"won": false, "exp": false, "title": Loc.t("FALLEN ON FLOOR %d") % ab.floor_num, "loot": ab.banked, "items": RunEnd.relics(ab.banked.get("relics", []) as Array), "lost": ab.stretch,
+		"buttons": buttons + [EndScreen.btn("LeaveBtn", "secondary", "LEAVE", func() -> void: finish(ov, false, true))]})
 
 
 ## The run ends (a retreat, a fall, or the insurance ad after one): pays and shows the summary.
 static func finish(ov: ExpeditionOverlay, keep_stretch: bool, fell: bool) -> void:
 	var em: Node = ov._em(); var ab: AbyssRun = _ab(ov)
 	var reached: int = ab.floor_num if fell else ab.cleared
+	var kept: Array = (ab.banked.get("relics", []) as Array) + (ab.stretch.get("relics", []) as Array if keep_stretch or not fell else [])
+	var items: Array = RunEnd.relics(kept)   # before they are granted
 	var paid: Dictionary = em.call("end_abyss", keep_stretch)
-	ov._clear_buttons(); ov._backdrop.visible = true; ExpCard.show_on(ov._backdrop); ov._sheet.dismiss()
-	ThemeHelper.fit_title(ov._title_lbl, Loc.t("FALLEN ON FLOOR %d" if fell else "RETREATED FROM FLOOR %d") % reached, ExpeditionOverlay.TITLE_W)
-	var relic_txt: String = "" if (paid.get("relics", []) as Array).is_empty() else "\n" + Loc.t("Relics: %d") % (paid["relics"] as Array).size()
-	ov._sub_lbl.text = Loc.t("Your best: floor %d cleared\nYou take home: %d Gold  •  %d Stones  •  %d Gems  •  %d Hell Ember%s") % [AbyssRun.best_floor(), int(paid.get("gold", 0)), int(paid.get("upgradeStones", 0)),
-		int(paid.get("gems", 0)), int(paid.get("hellEmber", 0)), relic_txt]
-	Builder.add_choice_btn(ov._btn_box, "RETURN HOME", "secondary", 100.0, false, func() -> void: ov._hud.call("_return_home_or_restart"))
+	var hud: BattleHUD = ov._hud as BattleHUD
+	ov.end_run({"won": not fell, "title": Loc.t("FALLEN ON FLOOR %d" if fell else "RETREATED FROM FLOOR %d") % reached, "facts": [{"cap": "BEST FLOOR", "text": str(AbyssRun.best_floor())}],
+		"loot": paid, "items": items.slice(0, (paid.get("relics", []) as Array).size()), "grow": fell and EndLoot.count(paid, items) == 0, "buttons": [EndScreen.btn("HomeBtn", "secondary", "RETURN HOME", hud._return_home_or_restart)]})
 
 
 ## A new floor: its number and role, and any rule that joins here.

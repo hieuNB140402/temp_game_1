@@ -53,5 +53,5 @@ Tests: `tests/test_relics.gd`. Data checks: `.agents/skills/content-balancing/sc
   ones first, one not found yet as a dark shape that says where Relics come from. A long phone shows them larger, four to a row. The number on a cell is the slot it is worn in.
 - Battle: the equipped Relics' icons sit at the right of the stance line on the hero's card. When one acts, its icon pops and its
   name (rarity colour) and what it did rise above the hero or the enemy, above the combat words.
-- Expedition: a Relic won flies into the bag with the loot (`+1 BROKEN BELL`); the victory card names it, NEW! or the Hell Ember it became.
+- Expedition: a Relic won flies into the bag with the loot (`+1 BROKEN BELL`); the end screen shows it as a tile, NEW or the Hell Ember it became, and a tap names it.
 - Icons reuse the UI kit's atlas for now (bell, swords, armour, helmet, sword, drop, heart, bolt, skull, shield, star, talisman).

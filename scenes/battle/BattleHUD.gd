@@ -37,12 +37,9 @@ const ExpOverlayScript = preload("res://scenes/battle/ExpeditionOverlay.gd")
 @onready var dodge_btn: Button = $BottomPanel/DefenseButtons/DodgeBtn
 @onready var parry_btn: Button = $BottomPanel/DefenseButtons/ParryBtn
 @onready var modal_overlay: ColorRect = $ModalOverlay
-@onready var revive_card: PanelContainer = $ModalOverlay/ReviveCard
-@onready var victory_card: PanelContainer = $ModalOverlay/VictoryCard
-@onready var defeat_card: PanelContainer = $ModalOverlay/DefeatCard
-@onready var loot_summary_lbl: Label = $ModalOverlay/VictoryCard/VBox/LootSummaryLabel
-@onready var double_loot_btn: Button = $ModalOverlay/VictoryCard/VBox/DoubleLootBtn
 
+var end_screen: EndScreen   # won, lost, or the Second Wind; the modes use it too
+var _drops: Array[String] = []   # the gear of the won stage, rolled as the fight ends
 var _prev_player_hp: int = -1
 var _prev_enemy_hp: int = -1
 var _prev_ap: int = -1
@@ -66,7 +63,7 @@ func _ready() -> void:
 	BattleBackdrop.dress(get_parent(), em)
 	var floor_poly: Polygon2D = get_parent().get_node_or_null("ArenaFloor") as Polygon2D
 	if floor_poly != null: floor_poly.visible = false
-	ThemeHelper.apply_hud_theme(hero_card, enemy_card, stone_frame, hero_hp_bar, enemy_hp_bar, enemy_break_bar, dodge_btn, parry_btn); ThemeHelper.style_end_modals(self, dodge_btn, parry_btn); HudStyle.apply(self)
+	ThemeHelper.apply_hud_theme(hero_card, enemy_card, stone_frame, hero_hp_bar, enemy_hp_bar, enemy_break_bar, dodge_btn, parry_btn); ThemeHelper.style_end_modals(self, dodge_btn, parry_btn); HudStyle.apply(self); end_screen = EndScreen.attach(self)
 	ThemeHelper.set_banner(state_banner_bg, state_banner, "", Color(0.92, 0.90, 0.84), Color(0.45, 0.40, 0.32), false)   # no banner on the hero's turn
 	_exp_overlay = ExpOverlayScript.new() as ExpeditionOverlay
 	add_child(_exp_overlay); _exp_overlay.setup(self, fsm)
@@ -94,12 +91,6 @@ func _connect_signals() -> void:
 	]
 	for p: Array in pairs: bus.connect(str(p[0]), p[1])
 	dodge_btn.pressed.connect(_submit_defense.bind("DODGE")); parry_btn.pressed.connect(_submit_defense.bind("PARRY"))
-	$ModalOverlay/ReviveCard/VBox/ReviveAdBtn.pressed.connect(_trigger_rewarded_ad.bind("expedition_second_wind"))
-	$ModalOverlay/ReviveCard/VBox/GiveUpBtn.pressed.connect(func() -> void: fsm.resolve_revive(false))
-	double_loot_btn.pressed.connect(_trigger_rewarded_ad.bind("boss_double_loot"))
-	$ModalOverlay/VictoryCard/VBox/ContinueBtn.pressed.connect(_on_victory_continue)
-	$ModalOverlay/DefeatCard/VBox/RetryBtn.pressed.connect(_on_retry_pressed)
-	$ModalOverlay/DefeatCard/VBox/HomeBtn.pressed.connect(_on_home_pressed)
 
 func _start_configured_battle() -> void:
 	_double_loot_claimed = false; _pending_ad_purpose = ""
@@ -150,29 +141,22 @@ func _on_battle_state_changed(new_state: int) -> void:
 	var held: bool = _turn_plate.holds(new_state); decision_box.visible = new_state == BattleFSM.State.PLAYER_DECISION and not held
 	action_hint_lbl.visible = new_state in [BattleFSM.State.PLAYER_ACTION, BattleFSM.State.PLAYER_COUNTERATTACK]
 	defense_box.visible = new_state in [BattleFSM.State.ENEMY_TELEGRAPH, BattleFSM.State.ENEMY_HIT_RESOLVE] or (new_state == BattleFSM.State.TURN_START and not fsm.is_player_turn); HudCues.point(self, "")
+	modal_overlay.visible = false; _pause.set_available(not new_state in [BattleFSM.State.REVIVE_PROMPT, BattleFSM.State.BATTLE_VICTORY, BattleFSM.State.BATTLE_DEFEAT])   # no pause over the end of a fight
 	if new_state == BattleFSM.State.BATTLE_VICTORY:
 		enemy_actor.play_defeated()
-		if _exp_overlay != null and _exp_overlay.handle_battle_victory(): modal_overlay.visible = false; _pause.set_available(false); return   # no pause over the expedition dialogs
-		_update_victory_modal()
+		if _exp_overlay != null and _exp_overlay.handle_battle_victory(): return
+		_drops = CombatFormula.roll_drops(fsm.stage_data, CombatFormula.gear_roll_count(fsm.stage_data, false)); RunEnd.victory(self)
 	elif new_state == BattleFSM.State.BATTLE_DEFEAT:
 		hero_actor.play_defeated()
-		if _exp_overlay != null and _exp_overlay.handle_battle_defeat(): modal_overlay.visible = false; _pause.set_available(false); return
-	elif new_state == BattleFSM.State.REVIVE_PROMPT: $ModalOverlay/ReviveCard/VBox/ReviveAdBtn.disabled = not _is_online()
+		if _exp_overlay != null and _exp_overlay.handle_battle_defeat(): return
+		RunEnd.defeat(self)
+	elif new_state == BattleFSM.State.REVIVE_PROMPT: RunEnd.revive(self)
 	elif new_state == BattleFSM.State.PLAYER_DECISION:
 		_sync_enemy_header(); enemy_actor.return_to_home(0.28)
 		ThemeHelper.set_banner(state_banner_bg, state_banner, "", Color(0.94, 0.91, 0.84), Color(0.45, 0.40, 0.32), false)
 	elif new_state == BattleFSM.State.ENEMY_TELEGRAPH:
 		if not moves.begin(): enemy_actor.set_pose("telegraph")   # a rig enemy's hits have their own clips
 		HudCues.name_attack(self)
-	modal_overlay.visible = new_state in [BattleFSM.State.REVIVE_PROMPT, BattleFSM.State.BATTLE_VICTORY, BattleFSM.State.BATTLE_DEFEAT]
-	revive_card.visible = new_state == BattleFSM.State.REVIVE_PROMPT
-	victory_card.visible = new_state == BattleFSM.State.BATTLE_VICTORY
-	defeat_card.visible = new_state == BattleFSM.State.BATTLE_DEFEAT
-	_pause.set_available(not modal_overlay.visible)
-	if victory_card.visible or defeat_card.visible: ExpCard.show_on(modal_overlay)
-	if new_state == BattleFSM.State.BATTLE_DEFEAT and HeroStateFx.death_secs(hero_actor) > 0.0:   # she turns to ash first, then the card
-		modal_overlay.visible = false
-		VfxKit.later(self, HeroStateFx.death_secs(hero_actor), func() -> void: modal_overlay.visible = fsm.current_state == BattleFSM.State.BATTLE_DEFEAT)
 
 func _on_player_action_started(skill_name: String, is_counter: bool) -> void:
 	action_hint_lbl.text = "%s!" % Loc.up(skill_name)
@@ -243,13 +227,6 @@ func _on_defense_resolved(result: String, _damage_taken: int) -> void:
 func _on_counterattack_triggered() -> void:
 	ThemeHelper.set_banner(state_banner_bg, state_banner, "", Color.WHITE, Color.WHITE, false)
 
-func _update_victory_modal() -> void:
-	var cleared: Dictionary = get_tree().root.get_node("SaveManager").get("data").get("progression", {}).get("clearedStages", {})
-	var em: Node = get_tree().root.get_node_or_null("ExpeditionManager")
-	var bonus: Dictionary = em.get("bonus_loot") if (em != null and bool(em.get("active_run"))) else {}
-	loot_summary_lbl.text = ThemeHelper.format_victory_summary(fsm.stage_data, cleared, _double_loot_claimed, bonus, ExpeditionOverlay.run_line(em))
-	double_loot_btn.text = Loc.t("x2 LOOT + BONUS GEAR [WATCH AD]") if _is_online() else Loc.t("x2 LOOT (OFFLINE)")
-	double_loot_btn.disabled = _double_loot_claimed or not _is_online()
 func _trigger_rewarded_ad(purpose: String) -> void:
 	_pending_ad_purpose = purpose
 	var mon: Node = get_tree().root.get_node_or_null("MonetizationManager")
@@ -259,12 +236,12 @@ func _on_ad_reward_granted(placement_id: String) -> void:
 	if placement_id != _pending_ad_purpose: return
 	_pending_ad_purpose = ""
 	if placement_id in ["expedition_second_wind", "revive"]: fsm.resolve_revive(true)
-	elif placement_id in ["boss_double_loot", "double_loot"]: _double_loot_claimed = true; _update_victory_modal()
+	elif placement_id in ["boss_double_loot", "double_loot"]: _double_loot_claimed = true; _drops.append_array(CombatFormula.roll_drops(fsm.stage_data, 1)); RunEnd.victory(self)
 func _on_ad_failed_or_closed(placement_id: String) -> void:
 	if placement_id == _pending_ad_purpose: _pending_ad_purpose = ""
 func _on_victory_continue() -> void:
 	var em: Node = get_tree().root.get_node_or_null("ExpeditionManager")
-	fsm.commit_victory_rewards(_double_loot_claimed, em.get("bonus_loot") if (em != null and bool(em.get("active_run"))) else {})
+	fsm.commit_victory_rewards(_double_loot_claimed, RunEnd.bonus_of(em), _drops)
 	if em != null: em.set("active_run", false)
 	_return_home_or_restart()
 func _on_retry_pressed() -> void:

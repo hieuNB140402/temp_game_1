@@ -81,6 +81,10 @@ static func _set_equipped(list: Array[String]) -> void:
 	(Engine.get_main_loop() as SceneTree).root.get_node("EventBus").emit_signal("relics_changed")
 
 
+## The Hell Ember that one more of an owned Relic pays.
+static func duplicate_ember(id: String) -> int: return int((cfg().get("duplicateEmber", {}) as Dictionary).get(str(def(id).get("rarity", "COMMON")), 1))
+
+
 ## Upgrade Stones and Gold for the next level, or maxed.
 static func upgrade_cost(id: String) -> Dictionary:
 	var lvl: int = level(id)
@@ -108,7 +112,7 @@ static func upgrade(id: String) -> Dictionary:
 static func grant(id: String, auto_save: bool = true) -> Dictionary:
 	if def(id).is_empty(): return {"new": false, "ember": 0}
 	if level(id) > 0:
-		var ember: int = int((cfg().get("duplicateEmber", {}) as Dictionary).get(str(def(id).get("rarity", "COMMON")), 1))
+		var ember: int = duplicate_ember(id)
 		_sm().call("add_currency", "hellEmber", ember, auto_save)
 		return {"new": false, "ember": ember, "id": id}
 	(_store()["owned"] as Dictionary)[id] = 1

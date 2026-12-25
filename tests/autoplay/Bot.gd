@@ -110,8 +110,8 @@ func _find_blocker(sc: Node) -> Control:
 	var best: Control = null
 	for n: Node in sc.find_children("*", "ColorRect", true, false):
 		var c: ColorRect = n as ColorRect
-		if not c.is_visible_in_tree() or c.mouse_filter != Control.MOUSE_FILTER_STOP or c.color.a < 0.2 or c.color.a > 0.97:
-			continue   # a dim is see-through; an opaque full-screen rect is a background
+		if not c.is_visible_in_tree() or c.mouse_filter != Control.MOUSE_FILTER_STOP or (c.color.a < 0.2 and c.name != &"ModalOverlay") or c.color.a > 0.97:
+			continue   # a dim is see-through; an opaque full-screen rect is a background; the end of a run leaves the fight bright
 		var r: Rect2 = c.get_global_rect()
 		if r.size.x < vp.x * 0.8 or r.size.y < vp.y * 0.8:
 			continue

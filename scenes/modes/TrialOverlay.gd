@@ -63,29 +63,29 @@ static func on_won(ov: ExpeditionOverlay, before: Dictionary) -> void:
 
 
 static func _result(ov: ExpeditionOverlay, f: int, first: bool, rew: Dictionary) -> void:
-	ov._clear_buttons(); ov._backdrop.visible = true; ExpCard.show_on(ov._backdrop); ov._sheet.dismiss()
 	var top: bool = f >= TrialRun.floors()
-	ThemeHelper.fit_title(ov._title_lbl, "TOWER CONQUERED!" if top and first else Loc.t("TRIAL FLOOR %d CLEARED") % f, ExpeditionOverlay.TITLE_W)
-	ov._sub_lbl.text = Loc.t("%s\n%s\nTries left this week: %d") % [Loc.t("First clear this week:") if first else Loc.t("Replay:"), TrialRun.reward_text(rew), TrialRun.tries_left()]
-	if not top:
-		var nf: int = f + 1
-		Builder.add_choice_btn(ov._btn_box, Loc.t("NEXT: FLOOR %d\n%s") % [nf, TrialRun.rule_names(nf)], "primary", 112.0, not TrialRun.can_start(nf), func() -> void: _start(ov, nf))
-	Builder.add_choice_btn(ov._btn_box, "RETURN HOME", "secondary", 96.0, false, func() -> void: ov._hud.call("_on_home_pressed"))
+	var hud: BattleHUD = ov._hud as BattleHUD
+	var nf: int = f + 1
+	var buttons: Array = [] if top else [EndScreen.btn("NextBtn", "primary", Loc.t("FLOOR %d") % nf, func() -> void: _start(ov, nf), {"off": not TrialRun.can_start(nf)})]
+	ov.end_run({"won": true, "title": "TOWER CONQUERED!" if top and first else Loc.t("TRIAL FLOOR %d CLEARED") % f, "facts": [tries_fact()],
+		"loot": rew, "items": [{"id": rew["relicId"], "ember": 0 if bool(rew.get("relicNew", true)) else RelicVault.duplicate_ember(str(rew["relicId"]))}] if rew.has("relicId") else [],
+		"hint": "" if top else TrialRun.rule_names(nf), "buttons": buttons + [EndScreen.home_btn(hud)]})
+
+
+static func tries_fact() -> Dictionary: return {"cap": "TRIES LEFT", "text": str(maxi(0, TrialRun.tries_left()))}
 
 
 ## A floor is lost (the try is gone): retry, one more try for an ad when none is left, or Home.
 static func on_fall(ov: ExpeditionOverlay) -> void:
 	var f: int = int(ov._em().get("stage"))
 	var left: int = TrialRun.tries_left()
-	ov._clear_buttons(); ov._backdrop.visible = true; ExpCard.show_on(ov._backdrop); ov._sheet.dismiss()
-	ThemeHelper.fit_title(ov._title_lbl, Loc.t("FALLEN ON TRIAL FLOOR %d") % f, ExpeditionOverlay.TITLE_W)
-	var more: String = "" if left > 0 else ("\n" + Loc.t("Watch an ad for one more try (%d left this week).") % TrialRun.ads_left() if TrialRun.ad_available() else "\n" + Loc.t("No tries left: the tower resets in %s.") % TrialRun.reset_text())
-	ov._sub_lbl.text = Loc.t("%s\nTries left this week: %d%s") % [TrialRun.rule_names(f), maxi(0, left), more]
-	if left > 0: Builder.add_choice_btn(ov._btn_box, Loc.t("RETRY FLOOR %d") % f, "primary", 104.0, false, func() -> void: _start(ov, f))
-	elif TrialRun.ad_available():
-		var online: bool = ov._is_online()
-		Builder.add_choice_btn(ov._btn_box, "+1 TRY [WATCH AD]" if online else "+1 TRY (OFFLINE)", "reward", 104.0, not online, func() -> void: ov._request_ad("trial_retry"))
-	Builder.add_choice_btn(ov._btn_box, "RETURN HOME", "secondary", 96.0, false, func() -> void: ov._hud.call("_on_home_pressed"))
+	var facts: Array = [tries_fact()]
+	var buttons: Array = []
+	if left > 0: buttons.append(EndScreen.btn("RetryBtn", "primary", "RETRY", func() -> void: _start(ov, f)))
+	else:
+		facts.append({"cap": "RESETS IN", "text": TrialRun.reset_text()})
+		if TrialRun.ad_available(): buttons.append(EndScreen.btn("TryAdBtn", "reward", "+1 TRY", func() -> void: ov._request_ad("trial_retry"), {"icon": "ad", "off": not ov._is_online()}))
+	ov.end_run({"won": false, "title": Loc.t("FALLEN ON TRIAL FLOOR %d") % f, "note": TrialRun.rule_names(f), "facts": facts, "grow": true, "buttons": buttons + [EndScreen.home_btn(ov._hud as BattleHUD)]})
 
 
 ## Floor `f` starts in place (full HP, a new enemy walks in).

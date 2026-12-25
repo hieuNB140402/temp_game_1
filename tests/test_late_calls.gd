@@ -87,13 +87,12 @@ func _modes() -> void:
 			var eyes: UnitActor = (ov._hud as BattleHUD).hero_actor
 			EyeFire.light(eyes, {"secs": 0.4, "cells": [[1, 1, 2]]})
 			ear.heard = 0
-			var seen: int = ov._btn_box.get_child_count()
 			var was: int = int(em.get("node_index")) if "node_index" in em else 0
 			ov.handle_battle_victory()
 			if stay:
 				await wait(1.6)
 				var now: int = int(em.get("node_index")) if "node_index" in em else 0
-				if mode == "TRIAL": chk("the Trial shows its result", ov._backdrop.visible and ov._btn_box.get_child_count() > seen)
+				if mode == "TRIAL": chk("the Trial shows its result", (ov._hud as BattleHUD).end_screen.is_visible_in_tree() and (ov._hud as BattleHUD).end_screen.find_child("HomeBtn", true, false) != null)
 				print("  %s stayed: node %d -> %d" % [mode, was, now])
 			else:
 				await wait(0.2)

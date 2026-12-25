@@ -233,8 +233,9 @@ func test_fight() -> void:
 	chk("rest: healed, the finale walks in: Veyrath, Abyssal Reaper", int(em.get("persistent_hp")) > 50 and str(fsm.enemy_data["id"]) == "enemy_veyrath" and str(fsm.enemy_data["title"]) == "Abyssal Reaper" and ov._floor_lbl.text == "BOSS 3/3")
 	_kill(fsm)
 	await create_timer(1.8).timeout
-	chk("the clear: its card, the week claimed", ov._title_lbl.text.begins_with("BOSS RUSH CLEARED") and BossRushRun.is_claimed("NORMAL") and _texts(ov._btn_box).contains("AGAIN: BOSS RUSH"))
-	chk("... the first clear named", ov._sub_lbl.text.contains("FIRST CLEAR: "))
+	var es: EndScreen = (ov._hud as BattleHUD).end_screen
+	chk("the clear: its card, the week claimed", es.title_lbl.text.begins_with("BOSS RUSH CLEARED") and BossRushRun.is_claimed("NORMAL") and _texts(es.btn_box).contains("AGAIN"))
+	chk("... the first clear named", es.note_lbl != null and es.note_lbl.text == "First clear!" and es.loot != null)
 	em.set("active_run", false)
 	bs.queue_free()
 	for i: int in 3: await process_frame
@@ -300,10 +301,12 @@ func test_fall() -> void:
 	ov._fsm.player_hp = 0
 	ov._fsm.change_state(BattleFSM.State.BATTLE_DEFEAT)
 	await create_timer(0.6).timeout
-	chk("a fall: its card, nothing paid", ov._title_lbl.text == "FALLEN AT BOSS 1/3" and int(sm.call("get_currency", "gold")) == gold0 and not BossRushRun.is_claimed("NORMAL"))
-	(ov._btn_box.get_child(0) as Button).pressed.emit()
+	await create_timer(HeroStateFx.death_secs((ov._hud as BattleHUD).hero_actor) + 0.3).timeout   # the screen waits for his fall
+	var es: EndScreen = (ov._hud as BattleHUD).end_screen
+	chk("a fall: its card, nothing paid", es.title_lbl.text == "FALLEN AT BOSS 1/3" and int(sm.call("get_currency", "gold")) == gold0 and not BossRushRun.is_claimed("NORMAL"))
+	(es.find_child("AgainBtn", true, false) as Button).pressed.emit()
 	for i: int in 4: await process_frame
-	chk("TRY AGAIN: a new run from the first boss", int(em.get("node_index")) == 0 and (em.get("rush") as BossRushRun).hits == 0 and not ov._backdrop.visible)
+	chk("TRY AGAIN: a new run from the first boss", int(em.get("node_index")) == 0 and (em.get("rush") as BossRushRun).hits == 0 and not es.is_visible_in_tree())
 	em.set("active_run", false)
 	bs.queue_free()
 	for i: int in 3: await process_frame

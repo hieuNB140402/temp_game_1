@@ -116,5 +116,3 @@ static func apply_battle_scene_layout(scene_root: Node, hud: CanvasLayer, hero_a
 		enemy_actor.call("update_home_position", Vector2(float(m["enemy_x"]), ground_y))
 
 	HudLayout.apply(hud, vp, insets)   # cards, pause button, banner and the bottom panel, symmetric about the centre line
-	for card: String in ["ReviveCard", "VictoryCard", "DefeatCard"]:
-		center_modal(hud.get_node_or_null("ModalOverlay/" + card) as Control, vp, 0.82, 820.0, 0.0, 0.0, true)

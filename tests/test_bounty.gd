@@ -277,19 +277,20 @@ func test_fight() -> void:
 	var hud: BattleHUD = ov._hud as BattleHUD
 	chk("... no YOUR TURN plate and no skills over BOUNTY FAILED", not hud._turn_plate.visible and not hud.decision_box.visible)
 	await create_timer(1.4).timeout
-	chk("BOUNTY FAILED, with RETRY", ov._backdrop.visible and ov._title_lbl.text == "BOUNTY FAILED" and _texts(ov._btn_box).contains("RETRY: "))
-	(ov._btn_box.get_child(0) as Button).pressed.emit()
+	var es: EndScreen = hud.end_screen
+	chk("BOUNTY FAILED, with RETRY", es.is_visible_in_tree() and es.title_lbl.text == "BOUNTY FAILED" and es.note_lbl.text.begins_with("Hit 9 times") and _texts(es.btn_box).contains("RETRY"))
+	(es.find_child("RetryBtn", true, false) as Button).pressed.emit()
 	for i: int in 4: await process_frame
 	var w2: BountyWatch = BountyOverlay.watch(ov)
-	chk("RETRY: the fight runs again with a new watch", fsm.auto_process and w2 != w and w2.turns == 1 and not ov._backdrop.visible)
+	chk("RETRY: the fight runs again with a new watch", fsm.auto_process and w2 != w and w2.turns == 1 and not es.is_visible_in_tree())
 	await create_timer(TurnPlate.SECS + 0.5).timeout
 	chk("... and the skills come back", hud.decision_box.visible)
 	w2.conds.clear()   # no condition left to break: the kill claims it
 	fsm.enemy_hp = 0
 	fsm.change_state(BattleFSM.State.BATTLE_VICTORY)
 	await create_timer(1.5).timeout
-	chk("the kill claims the bounty", BountyRun.is_claimed(0) and ov._title_lbl.text == "BOUNTY CLAIMED")
-	chk("... and offers the next one", _texts(ov._btn_box).contains("NEXT: " + str(BountyRun.bounty(1)["name"]).to_upper()))
+	chk("the kill claims the bounty", BountyRun.is_claimed(0) and es.title_lbl.text == "BOUNTY CLAIMED")
+	chk("... and offers the next one", es.find_child("NextBtn", true, false) != null and _texts(es.btn_box).contains(str(BountyRun.bounty(1)["name"])))
 	em.set("active_run", false)
 	bs.queue_free()
 	for i: int in 3: await process_frame

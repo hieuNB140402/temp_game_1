@@ -112,16 +112,12 @@ static func on_fall(ov: ExpeditionOverlay) -> void:
 
 static func summary(ov: ExpeditionOverlay, won: bool) -> void:
 	var tr: TreasureRun = _tr(ov)
-	var name: String = str(tr.tdef().get("name", "the vaults"))
+	var place: String = Loc.t(str(tr.tdef().get("name", "the vaults")))
 	var res: Dictionary = tr.finish(won)
-	ov._clear_buttons(); ov._backdrop.visible = true; ExpCard.show_on(ov._backdrop); ov._sheet.dismiss()
-	ThemeHelper.fit_title(ov._title_lbl, "VAULT CLEARED" if won else "FALLEN", ExpeditionOverlay.TITLE_W)   # the vault's name is in the body: long names overflow the ribbon
-	var found: Array[String] = []
-	for id: Variant in res.get("found", []) as Array:
-		var d: Dictionary = RelicVault.def(str(id)) if str(id).begins_with("rl_") else ov.get_tree().root.get_node("DataManager").call("get_equipment", str(id)) as Dictionary
-		found.append(Loc.t(str(d.get("name", id))))
-	ov._sub_lbl.text = "%s\n%s\n%s%s" % [Loc.up(name), Loc.t("The whole bag is yours:") if won else Loc.t("You escape with half the bag:"), loot_text(res.get("paid", {}) as Dictionary), "" if found.is_empty() else "\n" + Loc.t("Found: %s") % ", ".join(found)]
-	Builder.add_choice_btn(ov._btn_box, "RETURN HOME", "secondary", 104.0, false, func() -> void: ov._hud.call("_on_home_pressed"))
+	var items: Array = []
+	for id: Variant in res.get("found", []) as Array: items.append({"id": str(id), "ember": 0 if RelicVault.level(str(id)) <= 1 else RelicVault.duplicate_ember(str(id))} if str(id).begins_with("rl_") else str(id))
+	ov.end_run({"won": won, "title": "VAULT CLEARED" if won else "FALLEN", "note": place if won else "You escape with half the bag:", "loot": res.get("paid", {}), "items": items,   # the vault's name is in the note: long names overflow the ribbon
+		"grow": not won and EndLoot.count(res.get("paid", {}) as Dictionary, items) == 0, "buttons": [EndScreen.home_btn(ov._hud as BattleHUD)]})
 
 
 static func loot_text(d: Dictionary) -> String:

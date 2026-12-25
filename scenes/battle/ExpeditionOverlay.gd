@@ -2,7 +2,7 @@ class_name ExpeditionOverlay
 extends Control
 ## Roguelite 5-7 Node Expedition & Endless Abyss UI coordinator (Blessings, Events, Blood Contracts, Ads; the Abyss's own screens: AbyssOverlay).
 ## A won node is one quick step: the loot flies into the bag on the strip (LootFly), the Blessing cards slide up (RewardSheet), a tap
-## goes on to the next node, where the hero arrives with everything it carried (RunCarry). The run summary is the HUD's victory card.
+## goes on to the next node, where the hero arrives with everything it carried (RunCarry). The run summary is the EndScreen.
 
 const Builder = preload("res://scenes/battle/ExpeditionModalBuilder.gd")
 const ThemeHelper = preload("res://scenes/battle/BattleThemeHelper.gd")
@@ -28,6 +28,7 @@ var _blessing_choices: Array[Dictionary] = []
 var _blessing_min_rarity: String = "COMMON"
 var _reroll_used_this_popup: bool = false   # one pick a fight; the reroll ad once a popup
 var _pending_ad: String = ""
+var _fall_secs: float = 0.0   # how long the hero takes to fall, for the EndScreen
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -124,7 +125,7 @@ func handle_battle_victory() -> bool:
 	if str(em.get("mode")) == "TREASURE": TreasureOverlay.on_won(self, before); return true
 	if str(em.get("mode")) == "BOSSRUSH": BossRushOverlay.on_won(self, before); return true
 	if str(em.get("mode")) == "SURVIVAL": SurvivalOverlay.on_won(self, before); return true
-	if str(em.get("mode")) == "STAGE" and bool(em.call("is_final_node")): return false   # the HUD's victory card is the run summary
+	if str(em.get("mode")) == "STAGE" and bool(em.call("is_final_node")): return false   # the EndScreen is the run summary
 	var ember: int = int((em.get("bonus_loot") as Dictionary).get("hellEmber", 0)) - ember0
 	if _hud != null: ThemeHelper.set_banner(_hud.get("state_banner_bg"), _hud.get("state_banner"), "NODE CLEARED", Color(1.0, 0.88, 0.5), Color(0.78, 0.58, 0.24), true)
 	_fly_loot(before, em.call("bag_totals"), ember, ((em.get("bonus_loot") as Dictionary).get("relics", []) as Array).slice(relic0))
@@ -156,17 +157,19 @@ func handle_battle_defeat() -> bool:
 	var em: Node = _em()
 	if _tally != null: _tally.finish(false, "")
 	if em == null or not bool(em.get("active_run")) or not str(em.get("mode")) in ["ABYSS", "TRIAL", "TREASURE", "BOUNTY", "BOSSRUSH", "SURVIVAL"]: return false
+	_fall_secs = HeroStateFx.death_secs(_hud.get("hero_actor") as UnitActor)
 	if str(em.get("mode")) == "TREASURE": TreasureOverlay.on_fall(self)
 	elif str(em.get("mode")) == "BOSSRUSH": BossRushOverlay.on_fall(self)
 	elif str(em.get("mode")) == "SURVIVAL": SurvivalOverlay.on_fall(self)
 	elif str(em.get("mode")) == "BOUNTY": BountyOverlay.on_fall(self)
 	elif str(em.get("mode")) == "TRIAL": TrialOverlay.on_fall(self)
 	else: AbyssOverlay.on_fall(self)
-	var secs: float = HeroStateFx.death_secs(_hud.get("hero_actor") as UnitActor)
-	if secs > 0.0:   # the run is settled now; its panel waits for the hero's fall
-		_backdrop.visible = false
-		VfxKit.later(self, secs, func() -> void: _backdrop.visible = _fsm.current_state == BattleFSM.State.BATTLE_DEFEAT)
 	return true
+
+## The run is over, or a node that ends one: `spec` goes to the EndScreen; after a death worth seeing it waits for the hero's fall.
+func end_run(spec: Dictionary) -> void:
+	_clear_buttons(); _backdrop.visible = false; _sheet.dismiss()
+	(_hud as BattleHUD).end_screen.open(spec, _fall_secs); _fall_secs = 0.0
 
 func _open_blessing_picker(role: String, force_epic: bool, min_rarity: String = "") -> void:
 	_blessing_min_rarity = min_rarity if not min_rarity.is_empty() else ("EPIC" if force_epic else ("RARE" if role == "ELITE" else "COMMON"))
@@ -248,11 +251,6 @@ func _clear_buttons() -> void:
 func _is_online() -> bool:
 	var mon: Node = get_tree().root.get_node_or_null("MonetizationManager")
 	return true if mon == null else bool(mon.call("is_online"))
-
-## The run part of the victory card (the one summary of an expedition): nodes cleared and Blessings gathered.
-static func run_line(em: Node) -> String:
-	if em == null or not bool(em.get("active_run")) or str(em.get("mode")) != "STAGE": return ""
-	return "\n\n" + Loc.t("Run: %d nodes  •  %d Blessings") % [(em.get("nodes") as Array).size(), (em.get("active_blessings") as Array).size()]
 
 func _em() -> Node:
 	return get_tree().root.get_node_or_null("ExpeditionManager")

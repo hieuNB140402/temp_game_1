@@ -56,7 +56,7 @@ A mutator with a `sky` block gets a `SkyRule` (`scenes/battle/SkyRule.gd`, held 
     and the next node starts at once (the next enemy walks in from the right). One pick a fight (there is no TAKE 2); REROLL [AD]
     stays, once per popup; while an ad plays the cards take no tap, and a reward that comes back after the run moved on is dropped.
   - ABYSS: the loot flies, then the next floor; every 5 floors the milestone choice (Blessing, rest, Curse, retreat) (`09_modes.md`).
-  - The last STAGE node goes straight to the HUD's victory card, which is the run's one summary (with `Run: N nodes • N Blessings`).
+  - The last STAGE node goes straight to the end screen (`EndScreen`, Task 20.97), the run's one summary: the loot, gear and Relics as tiles, and the road of the run when there is room.
 - **The bag** (`ExpeditionManager.bag_totals`): the stage reward shared over its battle nodes (the cleared share) plus `bonus_loot`;
   in the Abyss, its banked loot plus the stretch since the last milestone. What is paid at the end does not change: the full stage reward + `bonus_loot`, all of it lost on a defeat.
   The elite's +4 Upgrade Stones now go into `bonus_loot` (with its Hell Ember) instead of straight into the save.

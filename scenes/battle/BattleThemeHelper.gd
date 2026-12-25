@@ -6,40 +6,13 @@ const COUNTER_CHOP_SEC: float = 0.19   # rig "counter" clip: the hold and the co
 const COUNTER_REACH: float = 290.0   # the hero ends the counter lunge this far in front of the enemy origin
 
 
-## End-of-fight dialogs (revive / victory / defeat) in the shared UI kit: pixel panel, gothic titles, button roles,
-## a dim backdrop that fades in and cards that pop in. DODGE / PARRY are time-critical and skip the press feedback.
+## The EndScreen lies on the ModalOverlay, which fades in. DODGE / PARRY are time-critical and skip the press feedback.
 static func style_end_modals(hud: CanvasLayer, dodge: Button, parry: Button) -> void:
 	dodge.add_to_group("no_press_fx")
 	parry.add_to_group("no_press_fx")
 	var overlay: ColorRect = hud.get_node("ModalOverlay") as ColorRect
-	overlay.color = UiTokens.DIM
 	overlay.visibility_changed.connect(func() -> void:
 		if overlay.visible: UiMotion.fade_in(overlay))
-	## The ButtonKit role of each end-dialog button: the primary is the one to press (CONTINUE, RETRY); an ad is a reward; leaving is secondary.
-	var roles: Dictionary = {"ReviveAdBtn": "reward", "GiveUpBtn": "secondary", "DoubleLootBtn": "reward", "ContinueBtn": "primary", "RetryBtn": "primary", "HomeBtn": "secondary"}
-	var titles: Dictionary = {"ReviveCard": UiTokens.BLOOD_LIGHT, "VictoryCard": UiTokens.GOLD_LIGHT, "DefeatCard": UiTokens.BLOOD_LIGHT}
-	for card_name: String in titles:
-		var card: PanelContainer = overlay.get_node(card_name) as PanelContainer
-		card.remove_theme_stylebox_override("panel")
-		card.visibility_changed.connect(func() -> void:
-			if card.visible: UiMotion.pop_in(card))
-		var vb: VBoxContainer = card.get_node("VBox") as VBoxContainer
-		vb.add_theme_constant_override("separation", 26)
-		UiTokens.style(vb.get_node("Title") as Label, "title", UiTokens.GOLD_LIGHT if card_name == "VictoryCard" else UiTokens.BLOOD_LIGHT)
-		UiLive.plaque(vb.get_node("Title") as Label, "blood" if card_name == "VictoryCard" else "iron")
-		UiLive.glints(card)
-		if card_name == "VictoryCard":
-			UiLive.twinkle(card)
-		for ch: Node in vb.get_children():
-			var b: Button = ch as Button
-			if b != null:
-				ButtonKit.assign(b, str(roles.get(str(b.name), "secondary")))
-				b.remove_theme_font_size_override("font_size")
-				b.custom_minimum_size.y = maxf(b.custom_minimum_size.y, UiTokens.TOUCH)
-				if str(b.get_meta(&"btn_role")) == "reward" or b.name == &"ContinueBtn":
-					UiLive.shine(b)
-			elif ch is Label and ch.name != &"Title":
-				UiTokens.style(ch as Label, "body", UiTokens.TEXT)
 
 
 const BANNER_FS: int = 32   # the turn banner's font (BattleScene.tscn)
@@ -214,17 +187,6 @@ static func play_windup_strike(actor: UnitActor, enemy_x: float, skill: Dictiona
 	actor.set_pose(str(skill.get("windupAnim", "idle")))
 	SkillVfx.windup_fx(actor, str(skill.get("windupAnim", "")))
 	VfxKit.later(actor, float(SkillEffects.windup_ms(skill)) / 1000.0, func() -> void: actor.play_attack_dash(enemy_x, false, str(skill.get("anim", "strike"))), false)
-
-
-static func format_victory_summary(stage_data: Dictionary, cleared: Dictionary, double_loot: bool, bonus: Dictionary, run_line: String = "") -> String:
-	var rew: Dictionary = CombatFormula.compute_victory_rewards(stage_data, cleared, double_loot, bonus)
-	var key_line: String = ("\n" + Loc.t("Keys: +%d") % int(rew["standardKeys"])) if int(rew.get("standardKeys", 0)) > 0 else ""
-	var gear_line: String = ("\n" + Loc.t("Bonus Gear Chest: +1!")) if double_loot else ""
-	var ember_line: String = ("\n" + Loc.t("Hell Ember: +%d") % int(rew["hellEmber"])) if int(rew.get("hellEmber", 0)) > 0 else ""
-	for rid: Variant in bonus.get("relics", []):   # Relics from the run's bag: NEW, or a duplicate paid as Hell Ember
-		var dup: bool = RelicVault.level(str(rid)) > 0
-		ember_line += "\n" + Loc.t("Relic: %s %s") % [Loc.t(str(RelicVault.def(str(rid)).get("name", ""))), (Loc.t("(owned: +%d Hell Ember)") % int((RelicVault.cfg().get("duplicateEmber", {}) as Dictionary).get(str(RelicVault.def(str(rid)).get("rarity", "")), 1))) if dup else Loc.t("(NEW!)")]
-	return "%s\n%s\n%s%s%s%s%s%s" % [Loc.t("Gold: +%d") % int(rew["gold"]), Loc.t("Stones: +%d") % int(rew["upgradeStones"]), Loc.t("Gems: +%d") % int(rew["gems"]), ember_line, key_line, gear_line, CursedOverlay.victory_lines(bonus), run_line]
 
 
 static func build_ap_orbs(container: HBoxContainer, max_ap: int) -> Array[Panel]:

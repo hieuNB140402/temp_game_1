@@ -108,18 +108,13 @@ static func on_pick(ov: ExpeditionOverlay, id: String) -> void:
 static func on_fall(ov: ExpeditionOverlay) -> void:
 	var r: SurvivalRun = _run(ov)
 	var res: Dictionary = r.finish()
-	ov._clear_buttons(); ov._backdrop.visible = true; ExpCard.show_on(ov._backdrop); ov._sheet.dismiss()
-	ThemeHelper.fit_title(ov._title_lbl, Loc.t("FALLEN AT WAVE %d") % r.wave, ExpeditionOverlay.TITLE_W)
-	var lines: Array[String] = [Loc.t("Waves cleared: %d  •  Best: %d%s") % [r.cleared, int(res["best"]), "  •  " + Loc.t("NEW RECORD") if bool(res["record"]) and r.cleared > 0 else ""]]
+	var record: bool = bool(res["record"]) and r.cleared > 0
 	var paid: Dictionary = res.get("paid", {}) as Dictionary
-	var any: bool = false
-	for k: String in SurvivalRun.LOOT: any = any or int(paid.get(k, 0)) > 0
-	lines.append(Loc.t("Paid this run: %s") % SurvivalRun.reward_text(paid) if any else Loc.t("No milestone paid this run."))
+	var facts: Array = [{"cap": "WAVES CLEARED", "text": str(r.cleared)}, {"cap": "NEW RECORD" if record else "BEST", "text": str(int(res["best"])), "gold": record}]
 	var nm: int = SurvivalRun.next_milestone(r.cleared)
-	if nm > 0: lines.append(Loc.t("Next milestone: wave %d.") % nm)
-	ov._sub_lbl.text = "\n".join(lines)
-	Builder.add_choice_btn(ov._btn_box, "AGAIN: SURVIVAL ARENA", "primary", 104.0, false, func() -> void: start(ov))
-	Builder.add_choice_btn(ov._btn_box, "RETURN HOME", "secondary", 96.0, false, func() -> void: ov._hud.call("_on_home_pressed"))
+	if nm > 0: facts.append({"cap": "NEXT REWARD", "text": Loc.t("WAVE %d") % nm})
+	ov.end_run({"won": false, "title": Loc.t("FALLEN AT WAVE %d") % r.wave, "facts": facts, "loot": paid, "grow": EndLoot.count(paid, []) == 0,
+		"buttons": [EndScreen.btn("AgainBtn", "primary", "AGAIN", func() -> void: start(ov)), EndScreen.home_btn(ov._hud as BattleHUD)]})
 
 
 ## A new run starts in place (full HP, wave 1 walks in).

@@ -16,8 +16,8 @@ Each hero has a level of his own, 1 to 30, and one point a level (29 in all) for
 ## Screens
 - **STATS** opens the level, the bar, the points left, four rows with - and + (held, they repeat; the new value is green until CONFIRM; closing lets go of it) and RESET. A red dot on
   STATS and on the HERO tab says a point waits, one on the ARCHIVE tab that a gift does. Under the hero's name stands the level bar and the avatar card the level.
-- **The end of a run** (owner: only there, not after each fight), won or lost, in every mode: `ExpCard.show_on(<the backdrop>)` puts the card over the result card, with all the experience of
-  the run in one bar. A new result screen must call it. Nothing earned, no card.
+- **The end of a run** (owner: only there, not after each fight), won or lost, in every mode: `EndScreen` puts the row of `ExpCard` at the head of its panel, with all the experience of
+  the run in one bar. A new result screen gets it through `ExpeditionOverlay.end_run`. Nothing earned, no row.
 - **A level gained** must look natural (owner): the full bar's fire flows into the portrait, which warms, flickers and cools, embers rise, the words go from ember to gold. He turned down a ring,
   turning rays, a white flash and a shake.
 

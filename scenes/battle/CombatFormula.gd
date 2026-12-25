@@ -202,6 +202,14 @@ static func gear_roll_count(stage_data: Dictionary, double_loot: bool) -> int:
 	return count
 
 
+## `count` pieces out of the stage's dropPool.
+static func roll_drops(stage_data: Dictionary, count: int) -> Array[String]:
+	var pool: Array = stage_data.get("rewards", {}).get("dropPool", [])
+	var out: Array[String] = []
+	for _i: int in range(count if not pool.is_empty() else 0): out.append(str(pool[randi() % pool.size()]))
+	return out
+
+
 static func ember_drop(stage_data: Dictionary) -> int:
 	var dm: Node = (Engine.get_main_loop() as SceneTree).root.get_node_or_null("DataManager")
 	if dm == null:
@@ -209,7 +217,7 @@ static func ember_drop(stage_data: Dictionary) -> int:
 	return int((dm.call("get_ember_drops") as Dictionary).get("bossClear" if bool(stage_data.get("isBoss", false)) else "stageClear", 0))
 
 
-static func commit_victory_to_save(sm: Node, stage_data: Dictionary, double_loot: bool, bonus_loot: Dictionary = {}, im: Node = null) -> Dictionary:
+static func commit_victory_to_save(sm: Node, stage_data: Dictionary, double_loot: bool, bonus_loot: Dictionary = {}, im: Node = null, drops: Variant = null) -> Dictionary:
 	var prog: Dictionary = sm.get("data").get("progression", {})
 	var cleared: Dictionary = prog.get("clearedStages", {})
 	var rew: Dictionary = compute_victory_rewards(stage_data, cleared, double_loot, bonus_loot)
@@ -230,12 +238,9 @@ static func commit_victory_to_save(sm: Node, stage_data: Dictionary, double_loot
 		if int(rew.get(key, 0)) > 0:
 			sm.call("add_currency", key, int(rew[key]), false)
 	var dropped: Array[String] = []
-	var pool: Array = stage_data.get("rewards", {}).get("dropPool", [])
-	if im != null and not pool.is_empty():
-		for _i: int in range(gear_roll_count(stage_data, double_loot)):
-			var tid: String = str(pool[randi() % pool.size()])
-			im.call("add_equipment_instance", tid, 1, false)
-			dropped.append(tid)
+	if im != null:
+		dropped.assign(drops as Array if drops != null else roll_drops(stage_data, gear_roll_count(stage_data, double_loot)))   # `drops`: rolled when the fight was won, to be shown
+		for tid: String in dropped: im.call("add_equipment_instance", tid, 1, false)
 	rew["droppedItems"] = dropped
 	var won: Array = []   # Relics from the run's bag: new ones, or Hell Ember for a duplicate
 	for rid: Variant in bonus_loot.get("relics", []): won.append(RelicVault.grant(str(rid), false))

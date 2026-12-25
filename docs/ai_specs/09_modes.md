@@ -140,8 +140,8 @@ Without the 4-Blessing cap and the Surge, strong builds passed floor 100 in over
   Relic drops are not multiplied. x2 loot (ad) doubles after the Curses. A defeat loses it all, as in any stage.
 - **Marks** (save `cursed.marks["ch:st"]`): the best Curse count a stage was cleared with, shown as 1-3 skulls and
   `CURSED xN` on the Home banner. The first clear with `cursed.fullMark` (3) Curses pays the stage's `firstClearGems` x
-  `fullMarkGemsMult` (1.0) once more (`bonus_loot.markGems`; 30-160 a stage, 1,400 over the 20 stages). The victory card adds
-  `Cursed xN: +N% gold, stones, Hell Ember` and `FIRST CLEAR WITH 3 CURSES: +N Gems`.
+  `fullMarkGemsMult` (1.0) once more (`bonus_loot.markGems`; 30-160 a stage, 1,400 over the 20 stages). The end screen shows all of it inside
+  the loot tiles (Task 20.97); it has no line of its own for the Curses.
 
 ### Approved numbers (bot sims, `cursed_sim.gd`, 20 runs a stage, 3 bot builds, 2026-12-18)
 

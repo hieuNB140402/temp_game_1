@@ -259,7 +259,10 @@ func test_commit_and_run() -> void:
 		if str((nodes[i] as Dictionary).get("role", "")) == "BOSS": em.set("node_index", i)
 	em.call("record_battle_clear", 300, 3, {})
 	chk("the 1-10 Boss puts the first Relic in the bag", ((em.get("bonus_loot") as Dictionary).get("relics", []) as Array) == ["rl_serrated_tsuba"])
-	chk("... and the victory card names it", BattleThemeHelper.format_victory_summary(em.get("stage_data"), {}, false, em.get("bonus_loot")).contains("Relic: Serrated Tsuba (NEW!)"))
+	var pay: EndLoot = EndLoot.make({}, RunEnd.relics((em.get("bonus_loot") as Dictionary)["relics"] as Array), 900.0)
+	chk("... and the victory screen shows it as new", pay.find_child("Loot_rl_serrated_tsuba", true, false) != null and pay.find_children("*", "Label", true, false).any(func(l: Label) -> bool: return l.text == "NEW"))
+	pay.free()
+	chk("two alike in one bag: the second is an ember", int((RunEnd.relics(["rl_serrated_tsuba", "rl_serrated_tsuba"])[1] as Dictionary)["ember"]) == RelicVault.duplicate_ember("rl_serrated_tsuba"))
 	em.set("active_run", false)
 
 

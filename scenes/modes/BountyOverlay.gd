@@ -113,13 +113,13 @@ static func _stamp(ov: ExpeditionOverlay) -> void:
 
 
 static func _failed(ov: ExpeditionOverlay, reason: String) -> void:
+	_lost(ov, "BOUNTY FAILED", reason)
+
+
+## The target got away: tries are free.
+static func _lost(ov: ExpeditionOverlay, title: String, note: String) -> void:
 	var i: int = _index(ov)
-	var b: Dictionary = BountyRun.bounty(i)
-	ov._clear_buttons(); ov._backdrop.visible = true; ExpCard.show_on(ov._backdrop); ov._sheet.dismiss()
-	ThemeHelper.fit_title(ov._title_lbl, "BOUNTY FAILED", ExpeditionOverlay.TITLE_W)
-	ov._sub_lbl.text = Loc.t("%s\n%s escapes.\nTries are free: hunt again as often as you like.") % [reason, str(b["name"])]
-	Builder.add_choice_btn(ov._btn_box, Loc.t("RETRY: %s") % str(b["name"]).to_upper(), "primary", 104.0, false, func() -> void: _start(ov, i))
-	Builder.add_choice_btn(ov._btn_box, "RETURN HOME", "secondary", 96.0, false, func() -> void: ov._hud.call("_on_home_pressed"))
+	ov.end_run({"won": false, "title": title, "note": note, "grow": true, "buttons": [EndScreen.btn("RetryBtn", "primary", "RETRY", func() -> void: _start(ov, i)), EndScreen.home_btn(ov._hud as BattleHUD)]})
 
 
 ## The target is down: the bounty is claimed (its reward flies into the bag), unless the kill itself broke a condition.
@@ -142,28 +142,19 @@ static func on_victory(ov: ExpeditionOverlay) -> bool:
 
 static func _won(ov: ExpeditionOverlay, lc: Dictionary) -> void:
 	var i: int = int(lc.get("index", _index(ov)))
-	var b: Dictionary = BountyRun.bounty(i)
 	var bonus: Dictionary = lc.get("bonus", {}) as Dictionary
-	ov._clear_buttons(); ov._backdrop.visible = true; ExpCard.show_on(ov._backdrop); ov._sheet.dismiss()
-	ThemeHelper.fit_title(ov._title_lbl, "BOUNTY CLAIMED", ExpeditionOverlay.TITLE_W)
-	ov._sub_lbl.text = Loc.t("%s is down.\n%s%s\nBounties today: %d/%d") % [str(b["name"]), BountyRun.reward_text(lc.get("reward", {}) as Dictionary),
-		"" if bonus.is_empty() else "\n" + Loc.t("ALL THREE TODAY: %s") % BountyRun.reward_text(bonus), BountyRun.claimed_count(), BountyRun.count()]
+	var pay: Dictionary = (lc.get("reward", {}) as Dictionary).duplicate()
+	for k: String in BountyRun.LOOT: pay[k] = int(pay.get(k, 0)) + int(bonus.get(k, 0))
+	var buttons: Array = []
 	var nx: int = BountyRun.next_open(i)
-	if nx >= 0:
-		var nb: Dictionary = BountyRun.bounty(nx)
-		Builder.add_choice_btn(ov._btn_box, Loc.t("NEXT: %s\n%s  •  %s") % [str(nb["name"]).to_upper(), Loc.up(str(nb["tierName"])), BountyRun.condition_names(nb)], "primary", 112.0, false, func() -> void: _start(ov, nx))
-	Builder.add_choice_btn(ov._btn_box, "RETURN HOME", "secondary", 96.0, false, func() -> void: ov._hud.call("_on_home_pressed"))
+	var nb: Dictionary = BountyRun.bounty(nx) if nx >= 0 else {}
+	if nx >= 0: buttons.append(EndScreen.btn("NextBtn", "primary", "NEXT", func() -> void: _start(ov, nx)))
+	ov.end_run({"won": true, "title": "BOUNTY CLAIMED", "note": "" if bonus.is_empty() else "All three bounties of the day are claimed!", "facts": [{"cap": "TODAY", "text": "%d / %d" % [BountyRun.claimed_count(), BountyRun.count()], "gold": not bonus.is_empty()}],
+		"loot": pay, "hint": "" if nx < 0 else "%s  •  %s  •  %s" % [str(nb["name"]), Loc.t(str(nb["tierName"])), BountyRun.condition_names(nb)], "buttons": buttons + [EndScreen.home_btn(ov._hud as BattleHUD)]})
 
 
 ## The hero fell: the target is still out there; tries are free.
-static func on_fall(ov: ExpeditionOverlay) -> void:
-	var i: int = _index(ov)
-	var b: Dictionary = BountyRun.bounty(i)
-	ov._clear_buttons(); ov._backdrop.visible = true; ExpCard.show_on(ov._backdrop); ov._sheet.dismiss()
-	ThemeHelper.fit_title(ov._title_lbl, "FALLEN", ExpeditionOverlay.TITLE_W)
-	ov._sub_lbl.text = Loc.t("%s still roams free.\nTries are free: hunt again as often as you like.") % str(b["name"])
-	Builder.add_choice_btn(ov._btn_box, Loc.t("RETRY: %s") % str(b["name"]).to_upper(), "primary", 104.0, false, func() -> void: _start(ov, i))
-	Builder.add_choice_btn(ov._btn_box, "RETURN HOME", "secondary", 96.0, false, func() -> void: ov._hud.call("_on_home_pressed"))
+static func on_fall(ov: ExpeditionOverlay) -> void: _lost(ov, "FALLEN", "")
 
 
 ## Bounty `i` starts in place (full HP, the target walks in).

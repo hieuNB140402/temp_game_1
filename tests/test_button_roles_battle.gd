@@ -34,6 +34,8 @@ func _overlay(sc: Node) -> ExpeditionOverlay:
 ## The choice list of a mode's modal: the overlay's button box.
 func _choices(sc: Node) -> Node:
 	var ov: ExpeditionOverlay = _overlay(sc)
+	var es: EndScreen = (sc.get_node("HUD") as BattleHUD).end_screen
+	if es.is_visible_in_tree(): return es
 	return ov.get("_btn_box") as Node if ov != null else sc
 
 
@@ -85,24 +87,25 @@ func t_battle() -> void:
 
 func t_end_modals() -> void:
 	var sc: Node = await _stage_battle()
-	var overlay: ColorRect = sc.get_node("HUD/ModalOverlay") as ColorRect
-	overlay.visible = true
+	var hud: BattleHUD = sc.get_node("HUD") as BattleHUD
 	var want: Dictionary = {
-		"ReviveCard": {"ReviveAdBtn": "reward", "GiveUpBtn": "secondary"},
-		"VictoryCard": {"DoubleLootBtn": "reward", "ContinueBtn": "primary"},
-		"DefeatCard": {"RetryBtn": "primary", "HomeBtn": "secondary"}}
-	for card_name: String in want:
-		for other: String in want:
-			(overlay.get_node(other) as Control).visible = other == card_name
+		"Second Wind": [RunEnd.revive, {"ReviveAdBtn": "reward", "GiveUpBtn": "secondary"}],
+		"Victory": [RunEnd.victory, {"DoubleLootBtn": "reward", "ContinueBtn": "primary"}],
+		"Defeat": [RunEnd.defeat, {"RetryBtn": "primary", "HomeBtn": "secondary"}]}
+	for what: String in want:
+		if what == "Defeat": hud.fsm.change_state(BattleFSM.State.BATTLE_DEFEAT); await a.wait(ceili(30.0 * HeroStateFx.death_secs(hud.hero_actor)) + 6)   # it waits for his fall
+		else: ((want[what] as Array)[0] as Callable).call(hud)
 		await a.wait(4)
-		var card: Control = overlay.get_node(card_name) as Control
-		a.screen(card_name, card)
-		for btn: String in want[card_name]:
-			a.chk("%s: %s is %s" % [card_name, btn, str((want[card_name] as Dictionary)[btn])], Audit.role_of(card.find_child(btn, true, false) as Button) == str((want[card_name] as Dictionary)[btn]))
-	var ad: Button = overlay.find_child("ReviveAdBtn", true, false) as Button
-	ad.disabled = true
+		a.screen(what, hud.end_screen)
+		var btns: Dictionary = (want[what] as Array)[1] as Dictionary
+		for btn: String in btns:
+			a.chk("%s: %s is %s" % [what, btn, str(btns[btn])], Audit.role_of(hud.end_screen.find_child(btn, true, false) as Button) == str(btns[btn]))
+	a.mon.set("simulate_offline", true)
+	RunEnd.revive(hud)
 	await a.wait(4)
-	a.chk("Revive: with the ad shut it shows the locked reward face and dims", ad.get_theme_stylebox("disabled") == ButtonKit.box("reward", "locked") and ButtonKit.is_dimmed(ad) == ad.is_visible_in_tree())
+	var ad: Button = hud.end_screen.find_child("ReviveAdBtn", true, false) as Button
+	a.chk("Second Wind: with the ad shut it shows the locked reward face and dims", ad.disabled and ad.get_theme_stylebox("disabled") == ButtonKit.box("reward", "locked") and ButtonKit.is_dimmed(ad) == ad.is_visible_in_tree())
+	a.mon.set("simulate_offline", false)
 	await a.clean()
 
 
@@ -200,7 +203,7 @@ func t_trial() -> void:
 	a.kill_enemy(a.battle_fsm(sc))
 	await a.wait(130)
 	a.screen("Trial won", _choices(sc))
-	a.expect("Trial won", sc, "NEXT: FLOOR", "primary")
+	a.expect("Trial won", sc, "FLOOR", "primary")
 	a.expect("Trial won", sc, "RETURN HOME", "secondary")
 	sc.queue_free()
 	await a.wait(6)
@@ -208,7 +211,7 @@ func t_trial() -> void:
 	await a.fall(a.battle_fsm(sc))
 	await a.wait(60)
 	a.screen("Trial fall", _choices(sc))
-	a.expect("Trial fall", sc, "RETRY FLOOR", "primary")
+	a.expect("Trial fall", sc, "RETRY", "primary")
 	a.expect("Trial fall", sc, "RETURN HOME", "secondary")
 	sc.queue_free()
 	await a.wait(6)
@@ -235,7 +238,7 @@ func t_bounty() -> void:
 	a.kill_enemy(a.battle_fsm(sc))
 	await a.wait(130)
 	a.screen("Bounty won", _choices(sc))
-	a.expect("Bounty won", sc, "NEXT:", "primary")
+	a.expect("Bounty won", sc, "NEXT", "primary")
 	a.expect("Bounty won", sc, "RETURN HOME", "secondary")
 	sc.queue_free()
 	await a.wait(6)
@@ -243,7 +246,7 @@ func t_bounty() -> void:
 	await a.fall(a.battle_fsm(sc))
 	await a.wait(80)
 	a.screen("Bounty failed", _choices(sc))
-	a.expect("Bounty failed", sc, "RETRY:", "primary")
+	a.expect("Bounty failed", sc, "RETRY", "primary")
 	a.expect("Bounty failed", sc, "RETURN HOME", "secondary")
 	await a.clean()
 
@@ -270,7 +273,7 @@ func t_bossrush() -> void:
 	a.kill_enemy(a.battle_fsm(sc))
 	await a.wait(130)
 	a.screen("Boss Rush clear", _choices(sc))
-	a.expect("Boss Rush clear", sc, "AGAIN:", "primary")
+	a.expect("Boss Rush clear", sc, "AGAIN", "primary")
 	a.expect("Boss Rush clear", sc, "RETURN HOME", "secondary")
 	sc.queue_free()
 	await a.wait(6)
@@ -309,7 +312,7 @@ func t_survival() -> void:
 	await a.fall(a.battle_fsm(sc))
 	await a.wait(80)
 	a.screen("Survival fall", _choices(sc))
-	a.expect("Survival fall", sc, "AGAIN:", "primary")
+	a.expect("Survival fall", sc, "AGAIN", "primary")
 	a.expect("Survival fall", sc, "RETURN HOME", "secondary")
 	await a.clean()
 

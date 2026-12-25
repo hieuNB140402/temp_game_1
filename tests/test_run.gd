@@ -320,8 +320,34 @@ func _initialize() -> void:
 	fsm.current_state = BattleFSM.State.PLAYER_ACTION
 	fsm._enter_post_action_check()
 	await _wait(0.2)
-	chk("the final node shows the summary card", (hud.get("victory_card") as Control).visible and not sheet.visible)
-	chk("... with the run line", (hud.get("loot_summary_lbl") as Label).text.contains("Run: 6 nodes"))
+	chk("the final node shows the summary card", hud.end_screen.is_visible_in_tree() and hud.end_screen.title_lbl.text == "VICTORY" and not sheet.visible)
+	await _wait(4)
+	var under: Array[String] = []
+	for n: Node in current_scene.find_children("*", "Button", true, false) if current_scene != null else hud.get_parent().find_children("*", "Button", true, false):
+		var b: Button = n as Button
+		if not b.is_visible_in_tree() or hud.end_screen.is_ancestor_of(b): continue
+		var hit: Array[bool] = [false]
+		var on: Callable = func() -> void: hit[0] = true
+		b.button_down.connect(on)
+		for down: bool in [true, false]:
+			var ev := InputEventMouseButton.new()
+			ev.button_index = MOUSE_BUTTON_LEFT; ev.pressed = down; ev.position = b.get_global_rect().get_center(); ev.global_position = ev.position
+			root.push_input(ev, true)
+			if down: await process_frame
+			if hit[0]: break
+		b.button_down.disconnect(on)
+		if hit[0]: under.append(str(b.name))
+	chk("no button of the fight can be tapped under the end screen %s" % str(under), under.is_empty())
+	chk("... with its loot as tiles, no HUD of the fight under it", hud.end_screen.loot.find_child("Loot_gold", true, false) != null and hud.hero_card.get_parent_control().visibility_layer == 0)
+	var im: Node = root.get_node("InventoryManager")
+	var had: int = (im.call("get_inventory") as Array).size()
+	hud._drops.clear(); hud._pending_ad_purpose = "boss_double_loot"
+	hud._on_ad_reward_granted("boss_double_loot")
+	chk("the ad doubles the loot and adds a piece of gear that is shown", hud._drops.size() == 1 and hud.end_screen.loot.find_child("Loot_" + hud._drops[0], true, false) != null and (hud.end_screen.find_child("DoubleLootBtn", true, false) as Button).disabled)
+	var won: Array[String] = hud._drops.duplicate()
+	fsm.commit_victory_rewards(true, em.get("bonus_loot"), hud._drops)
+	var inv: Array = im.call("get_inventory") as Array
+	chk("... and what was shown is what is paid", inv.size() == had + 1 and str((inv[-1] as Dictionary)["templateId"]) == won[0])
 
 	print("RUNTEST pass=%d fail=%d" % [ok, bad])
 	sm.save_path = "user://test_run_tmp.dat"
