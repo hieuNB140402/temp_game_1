@@ -61,7 +61,7 @@ static func _open_curses(ov: ExpeditionOverlay, offers: Array[Dictionary]) -> vo
 	ov._backdrop.visible = false
 	var cards: Array[Dictionary] = []
 	for c: Dictionary in offers: cards.append(ModeCatalog.card(c))
-	ov._sheet.open("TAKE A CURSE", cards, [] as Array[String], false, ov._is_online(), true, "BACK", func() -> void: ov._sheet.dismiss(); milestone(ov))
+	ov._sheet.open("TAKE A CURSE", cards, false, ov._is_online(), true, "BACK", func() -> void: ov._sheet.dismiss(); milestone(ov))
 
 
 ## A Curse card was tapped (RewardSheet sends every pick through ExpeditionOverlay).

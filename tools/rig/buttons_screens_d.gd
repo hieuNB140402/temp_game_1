@@ -116,6 +116,9 @@ func g_expedition() -> void:
 	ov.call("_show_event_modal", true)
 	await _wait(22)
 	snap(74, "rest_node")
+	ov.call("_show_contract_modal", "BOSS")
+	await _wait(26)
+	snap(75, "contract")
 
 
 func g_end() -> void:
@@ -126,7 +129,6 @@ func g_end() -> void:
 	((em.get("nodes") as Array)[last] as Dictionary)["enemyId"] = "enemy_malvok"
 	var sc: Node = await make_battle(40)   # the last node: a Blood Contract is offered first
 	await _wait(30)
-	snap(75, "contract")
 	if not press(sc, "DECLINE"): missing("DECLINE CONTRACT")
 	await _wait(20)
 	var fsm: BattleFSM = battle_fsm(sc)

@@ -137,8 +137,8 @@ Faces: normal keeps the approved looks (primary = PLAY, reward = the gold frame,
 | Victory | CONTINUE | the x2 loot ad reward |
 | Defeat | RETRY BATTLE | RETURN HOME secondary |
 | Blessing / Curse sheet | the cards (cards, not role buttons) | REROLL [AD] reward; back secondary |
-| Crossroads / Rest | CAMPFIRE REST | SACRED BONFIRE [AD] reward; WHETSTONE, MERCHANT secondary; CURSED ALTAR special |
-| Blood Contract | none (a contract is special) | DECLINE secondary |
+| Crossroads / Rest | none (cards since Task 20.95) | none |
+| Blood Contract | none (cards since Task 20.95) | none |
 | Abyss | BLESSING (milestone) | REST, RETREAT secondary; TAKE A CURSE special; KEEP IT ALL [AD] reward; LEAVE and RETURN HOME secondary |
 | Trial, Bounty, Boss Rush, Survival results | NEXT, RETRY, AGAIN, TRY AGAIN | +1 TRY [AD] reward; RETURN HOME secondary |
 | Treasure events | OFFER BLOOD (altar) | BREAK THE CHAINS and ACCEPT A CURSE special; LEAVE, MOVE ON, WALK ON, merchant items, RETURN HOME secondary |

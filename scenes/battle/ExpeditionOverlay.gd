@@ -50,7 +50,7 @@ func _ready() -> void:
 func _on_defense_resolved(result: String, _damage: int) -> void: TreasureOverlay.on_defense(self, result); BossRushOverlay.on_defense(self, result); SurvivalOverlay.on_defense(self, result)
 
 func setup(hud: CanvasLayer, fsm: BattleFSM) -> void:
-	_hud = hud; _fsm = fsm
+	_hud = hud; _fsm = fsm; _sheet.field = hud.get_node_or_null("BottomPanel") as Control
 
 func begin_or_resume_expedition(hero_id: String) -> void:
 	_hero_id = hero_id; _entered = false; HeroLevels.begin_run(); refresh_strip()
@@ -176,7 +176,7 @@ func _open_blessing_picker(role: String, force_epic: bool, min_rarity: String = 
 
 func _render_blessing_modal(fresh: bool = true) -> void:
 	_backdrop.visible = false
-	_sheet.open("CHOOSE A BLESSING", _blessing_choices, [] as Array[String], not _reroll_used_this_popup, _is_online(), fresh)
+	_sheet.open("CHOOSE A BLESSING", _blessing_choices, not _reroll_used_this_popup, _is_online(), fresh)
 
 func _on_pick_blessing(blessing_id: String) -> void:
 	if blessing_id.begins_with("cu_"): AbyssOverlay.on_curse_picked(self, blessing_id); return   # a Curse card at an Abyss milestone
@@ -188,41 +188,29 @@ func _on_pick_blessing(blessing_id: String) -> void:
 	for f: Variant in em.get("last_faded") as Array: BossRushOverlay._float(self, Loc.t("%s FADES") % Loc.up(str((f as Dictionary).get("name", ""))), Color(0.7, 0.66, 0.8))   # past the Abyss / Arena cap
 	_step_to_next_node()
 
+## The Ashen Crossroads or the pre-boss sanctuary: cards in the panel (PickBook.roads); the numbers are data/expedition.json `crossroads`.
 func _show_event_modal(is_rest_only: bool) -> void:
-	_clear_buttons(); _backdrop.visible = true
+	_backdrop.visible = false
 	var st: Dictionary = _current_hero_stats()
 	var max_hp: int = int(st["maxHp"]); var max_ap: int = int(st["maxAp"]); var em: Node = _em()
-	var cur_hp: int = max_hp if int(em.get("persistent_hp")) < 0 else mini(max_hp, int(em.get("persistent_hp")))
 	var cur_ap: int = int(st["startAp"]) if int(em.get("persistent_ap")) < 0 else int(em.get("persistent_ap"))
 	var gold: int = int(get_tree().root.get_node("SaveManager").call("get_currency", "gold"))
-	var online: bool = _is_online()
-	var cx: Dictionary = get_tree().root.get_node("DataManager").call("get_expedition_crossroads")   # the numbers: data/expedition.json `crossroads`
-	var camp_pct: int = roundi(float(cx["campfireHealPct"]) * 100.0); var fire_pct: int = roundi(float(cx["bonfireHealPct"]) * 100.0); var fire_ap: int = int(cx["bonfireAp"])
-	ThemeHelper.fit_title(_title_lbl, Loc.t("PRE-BOSS SANCTUARY") if is_rest_only else Loc.t("ASHEN CROSSROADS"), TITLE_W)
-	_sub_lbl.text = Loc.t("HP: %d / %d   •   AP: %d / %d   •   Gold: %d") % [cur_hp, max_hp, cur_ap, max_ap, gold]
-	Builder.add_choice_btn(_btn_box, Loc.t("CAMPFIRE REST (FREE) — Recover +%d%% Max HP") % camp_pct, "primary", 100.0, false, func() -> void: em.call("apply_campfire", max_hp, max_ap, false); _step_to_next_node())
-	Builder.add_choice_btn(_btn_box, Loc.t("SACRED BONFIRE [WATCH AD] — Recover +%d%% Max HP & +%d AP") % [fire_pct, fire_ap] if online else Loc.t("SACRED BONFIRE (OFFLINE)"), "reward", 104.0, not online, func() -> void: _request_ad("campfire_overcharge"))
-	if is_rest_only:
-		Builder.add_choice_btn(_btn_box, "WHETSTONE MEDITATION — Gain 1 Random RARE Blessing", "secondary", 98.0, false, func() -> void:
+	var act: Dictionary = {
+		"campfire": func() -> void: em.call("apply_campfire", max_hp, max_ap, false); _step_to_next_node(),
+		"bonfire": func() -> void: _request_ad("campfire_overcharge"),
+		"altar": func() -> void: em.call("apply_cursed_altar", max_hp); _step_to_next_node(),
+		"merchant": func() -> void: if bool((em.call("apply_merchant", max_ap) as Dictionary).get("bought", false)): _step_to_next_node(),
+		"whetstone": func() -> void:
 			var r: Array[Dictionary] = em.call("roll_blessing_choices", 1, "RARE")
 			if not r.is_empty(): em.call("add_blessing", str(r[0]["id"]))
-			_step_to_next_node()
-		)
-	else:
-		Builder.add_choice_btn(_btn_box, Loc.t("CURSED ALTAR — Sacrifice %d%% Current HP for 1 EPIC Blessing") % roundi(float(cx["altarHpCostPct"]) * 100.0), "special", 100.0, false, func() -> void: em.call("apply_cursed_altar", max_hp); _step_to_next_node())
-		Builder.add_choice_btn(_btn_box, Loc.t("WANDERING MERCHANT (%d Gold) — Buy 1 RARE Blessing & +%d AP") % [int(cx["merchantGold"]), int(cx["merchantAp"])], "secondary", 100.0, gold < int(cx["merchantGold"]), func() -> void:
-			if bool((em.call("apply_merchant", max_ap) as Dictionary).get("bought", false)): _step_to_next_node()
-		)
+			_step_to_next_node()}
+	_sheet.deal("PRE-BOSS SANCTUARY" if is_rest_only else "ASHEN CROSSROADS", PickBook.roads(get_tree().root.get_node("DataManager").call("get_expedition_crossroads"), is_rest_only, _is_online(), gold, act),
+		RewardSheet.purse(cur_ap, max_ap, gold), true)
 
-func _show_contract_modal(role: String) -> void:
-	_clear_buttons(); _backdrop.visible = true
-	ThemeHelper.fit_title(_title_lbl, Loc.t("BLOOD CONTRACT (%s AHEAD)") % Loc.t(role), TITLE_W)
-	_sub_lbl.text = "Optional Push-Your-Luck Pact: boost enemy power for bonus treasure?"
-	for c: Variant in get_tree().root.get_node("DataManager").call("get_expedition_contracts"):
-		if typeof(c) != TYPE_DICTIONARY: continue
-		var cd: Dictionary = c as Dictionary; var cid: String = str(cd.get("id", ""))
-		Builder.add_choice_btn(_btn_box, "%s\n%s" % [Loc.t(str(cd.get("name", ""))), Loc.t(str(cd.get("desc", "")))], "special", 112.0, false, func() -> void: _em().call("set_active_contract", cid); _launch_battle_node(_em().call("get_current_node")))
-	Builder.add_choice_btn(_btn_box, "DECLINE CONTRACT — Fight Normally", "secondary", 96.0, false, func() -> void: _em().call("set_active_contract", ""); _launch_battle_node(_em().call("get_current_node")))
+func _show_contract_modal(_role: String) -> void:
+	_backdrop.visible = false
+	var sign_it: Callable = func(cid: String) -> void: _em().call("set_active_contract", cid); _launch_battle_node(_em().call("get_current_node"))
+	_sheet.deal("BLOOD CONTRACT", PickBook.contracts(get_tree().root.get_node("DataManager").call("get_expedition_contracts"), sign_it), [] as Array[Control], true)
 
 func _step_to_next_node() -> void:
 	if _pending_ad.begins_with("blessing_"): _pending_ad = ""   # a late reroll reward must not reopen the cards on the next node
@@ -232,7 +220,7 @@ func _step_to_next_node() -> void:
 
 func _request_ad(placement: String) -> void:
 	_pending_ad = placement
-	if placement.begins_with("blessing_"): _sheet.hold(true)   # no pick while the ad plays (the mock ad on PC leaves the cards tappable)
+	if _sheet.is_open(): _sheet.hold(true)   # no pick while the ad plays (the mock ad on PC leaves the cards tappable)
 	var mon: Node = get_tree().root.get_node_or_null("MonetizationManager")
 	if mon != null: mon.call("show_rewarded_ad", placement)
 	else: _on_ad_reward_granted(placement)

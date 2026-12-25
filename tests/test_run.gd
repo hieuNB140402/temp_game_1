@@ -264,8 +264,8 @@ func _initialize() -> void:
 	await _wait(0.5)
 	cards.clear()
 	for n: Node in sheet.find_children("Bless_*", "Button", true, false): cards.append(n as Button)
-	var ad_btns: Array[Node] = (sheet.get("_ads") as Node).get_children()
-	chk("an elite pick: three cards, RARE or better, one pick (no TAKE 2 button, only the reroll)", cards.size() == 3 and (sheet.get("_title") as Label).text == "CHOOSE A BLESSING" and ad_btns.size() == 1 and (ad_btns[0] as Button).text.begins_with("REROLL"))
+	var reroll: SlateButton = sheet.find_child("Reroll", true, false) as SlateButton
+	chk("an elite pick: three cards, RARE or better, one pick (no TAKE 2 button, only the reroll)", cards.size() == 3 and (sheet.get("_title") as Label).text == "CHOOSE A BLESSING" and reroll != null and (sheet.get("_ads") as Node).get_child_count() == 1)
 	chk("... RARE or better", (ov.get("_blessing_choices") as Array).all(func(b: Dictionary) -> bool: return str(b["rarity"]) in ["RARE", "EPIC"]))
 	ov.call("_open_blessing_picker", "ELITE", true)
 	chk("a guaranteed EPIC: all three cards are EPIC", (ov.get("_blessing_choices") as Array).size() == 3 and (ov.get("_blessing_choices") as Array).all(func(b: Dictionary) -> bool: return str(b["rarity"]) == "EPIC"))
@@ -279,22 +279,40 @@ func _initialize() -> void:
 	await _wait(0.1)
 	chk("no pick while the reroll ad plays", (em.get("active_blessings") as Array).size() == held_bl)
 	await _wait(float(mon.get("mock_ad_delay_sec")) + 0.3)
-	ad_btns = (sheet.get("_ads") as Node).get_children()
-	chk("reroll: three new cards, still one pick, and the reroll is spent for this popup", sheet.visible and (sheet.get("_title") as Label).text == "CHOOSE A BLESSING" and (ov.get("_blessing_choices") as Array).size() == 3 and ad_btns.size() == 1 and (ad_btns[0] as Button).disabled)
+	reroll = sheet.find_child("Reroll", true, false) as SlateButton
+	chk("reroll: three new cards, still one pick, and the reroll is spent for this popup", sheet.visible and (sheet.get("_title") as Label).text == "CHOOSE A BLESSING" and (ov.get("_blessing_choices") as Array).size() == 3 and reroll != null and reroll.disabled)
 	ov.set("_pending_ad", "blessing_reroll")
 	ov.call("_step_to_next_node")
 	await _wait(0.4)
 	root.get_node("EventBus").emit_signal("ad_reward_granted", "blessing_reroll")
 	await _wait(0.3)
-	chk("a late reroll reward does not reopen the cards", not sheet.visible)
+	chk("a late reroll reward does not reopen the Blessings: the Crossroads stay", sheet.find_children("Bless_bl_*", "Button", true, false).is_empty() and sheet.find_child("Bless_campfire", true, false) != null)
 
-	# the step ended on node 2, the Crossroads: its buttons say the data's numbers; the pre-boss sanctuary offers the same rests and its RARE Blessing
-	var ev_texts: Array = (ov.get("_btn_box") as Node).get_children().filter(func(n: Node) -> bool: return not n.is_queued_for_deletion()).map(func(n: Node) -> String: return (n as Button).text)
-	chk("the Crossroads: Campfire +10%, Bonfire +20% and +3 AP, Altar 20%, Merchant 80 Gold and +2 AP", ev_texts.size() == 4 and str(ev_texts[0]).contains("+10% Max HP") and str(ev_texts[1]).contains("+20% Max HP") and str(ev_texts[1]).contains("+3 AP") and str(ev_texts[2]).contains("20% Current HP") and str(ev_texts[3]).contains("(80 Gold)") and str(ev_texts[3]).contains("+2 AP"))
+	# the step ended on node 2, the Crossroads: its cards say the data's numbers; the pre-boss sanctuary offers the same rests and its RARE Blessing
+	ov.call("_show_event_modal", false)
+	await _wait(0.5)
+	var said: Array[String] = _said(sheet)
+	chk("the Crossroads: Campfire +10%, Bonfire +20% and +3 AP, Altar -20%, Merchant 80 Gold and +2 AP", said.size() == 4 and said[0].contains("Campfire") and said[0].contains("+10% HP") and said[1].contains("+20% HP") and said[1].contains("+3 AP") and said[1].contains("AD") and said[2].contains("-20% HP") and said[2].contains("EPIC") and said[3].contains("80") and said[3].contains("RARE") and said[3].contains("+2 AP"))
+	chk("... in the battle's panel, the field in view", sheet.visible and not (ov.get("_backdrop") as Control).visible)
 	ov.call("_show_event_modal", true)
-	await process_frame
-	ev_texts = (ov.get("_btn_box") as Node).get_children().filter(func(n: Node) -> bool: return not n.is_queued_for_deletion()).map(func(n: Node) -> String: return (n as Button).text)
-	chk("the pre-boss sanctuary: the same Campfire and Bonfire, then the Whetstone's RARE Blessing", ev_texts.size() == 3 and str(ev_texts[0]).contains("+10% Max HP") and str(ev_texts[1]).contains("+20% Max HP") and str(ev_texts[2]).contains("RARE Blessing"))
+	await _wait(0.5)
+	said = _said(sheet)
+	chk("the pre-boss sanctuary: the same Campfire and Bonfire, then the Whetstone's RARE Blessing", said.size() == 3 and said[0].contains("+10% HP") and said[1].contains("+20% HP") and said[2].contains("Whetstone") and said[2].contains("RARE"))
+	# the ad of the Bonfire comes to nothing: the other cards can be tapped again
+	(sheet.find_child("Bless_bonfire", true, false) as Button).pressed.emit()
+	chk("no other choice while the ad plays", not sheet.is_open())
+	root.get_node("EventBus").emit_signal("ad_failed_or_closed", "campfire_overcharge")
+	chk("... and the cards are free again when it was closed", sheet.is_open())
+	# a Blood Contract: signed by its card, declined by the last one
+	ov.call("_show_contract_modal", "ELITE")
+	await _wait(0.5)
+	said = _said(sheet)
+	chk("the Blood Contract: Greed pays a Key and x1.5 Gold for +25% ATK, Razor Edge an EPIC Blessing for +20% ATK and 20 ms, and a way past", said.size() == 3 and said[0].contains("Greed") and said[0].contains("+1") and said[0].contains("x1.5 Gold") and said[0].contains("+25%") and said[1].contains("EPIC") and said[1].contains("x1.5 Stones") and said[1].contains("+20%") and said[1].contains("-20ms") and said[2].contains("Decline"))
+	var contract0: Dictionary = (em.get("active_contract") as Dictionary).duplicate()
+	(sheet.find_child("Bless_ct_razor_oath", true, false) as Button).pressed.emit()
+	await _wait(0.6)
+	chk("a tap signs it and the fight starts", str((em.get("active_contract") as Dictionary).get("id", "")) == "ct_razor_oath" and not sheet.visible)
+	em.set("active_contract", contract0)
 
 	# the last node: the victory card is the run's one summary
 	em.set("node_index", (em.get("nodes") as Array).size() - 1)
@@ -308,3 +326,13 @@ func _initialize() -> void:
 	print("RUNTEST pass=%d fail=%d" % [ok, bad])
 	sm.save_path = "user://test_run_tmp.dat"
 	quit(1 if bad > 0 else 0)
+
+
+## All the words on each card of the sheet, in order.
+func _said(sheet: RewardSheet) -> Array[String]:
+	var out: Array[String] = []
+	for c: Node in sheet.find_children("Bless_*", "Button", true, false):
+		var t: String = ""
+		for l: Node in c.find_children("*", "Label", true, false): t += (l as Label).text + " | "
+		out.append(t)
+	return out

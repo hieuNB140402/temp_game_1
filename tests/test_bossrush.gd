@@ -278,7 +278,7 @@ func test_cursed_words() -> void:
 	for i: int in 3: await process_frame
 	chk("the longest title stays inside its card", ov._title_lbl.size.x <= 844.0)
 	ov._backdrop.visible = false
-	ov._sheet.open("TAKE A CURSE", [ModeCatalog.card(cs[0]), ModeCatalog.card(cs[1])] as Array[Dictionary], [] as Array[String], false, false, true, "BACK", func() -> void: pass)
+	ov._sheet.open("TAKE A CURSE", [ModeCatalog.card(cs[0]), ModeCatalog.card(cs[1])] as Array[Dictionary], false, false, true, "BACK", func() -> void: pass)
 	for i: int in 3: await process_frame
 	var row: Rect2 = ov._sheet._row.get_global_rect(); var mid: float = ov.get_viewport_rect().size.x * 0.5
 	var c0: Rect2 = (ov._sheet._row.get_child(0) as Control).get_global_rect(); var c1: Rect2 = (ov._sheet._row.get_child(1) as Control).get_global_rect()

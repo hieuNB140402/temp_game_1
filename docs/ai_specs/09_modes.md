@@ -34,7 +34,7 @@ paid; a missing key is 1.0). Keys, Hell Ember, Relics and gear are untouched. Se
 - **Curses** (`curses[]`, shared by the Abyss and Cursed Expedition): `id` (starts with `cu_`, the overlay routes picks by it),
   `name`, `desc`, `kind` FOE | SELF, `icon` (a `UiKit.ICON_NAMES` name), `rewardPct` (extra loot, 0.05..0.5), and either rule
   keys (§2) or `mutator` (an `expedition.json` mutator folded in by `ModeCatalog.resolved`). `ModeCatalog.card(c)` turns one into a
-  RewardSheet card (rarity "CURSE", tag `CURSE +N% LOOT`).
+  RewardSheet card (rarity "CURSE", `big` "+N%" of loot, its rule in red under it).
   Approved values (bot sims): Wrath of the Deep (ATK x1.2, +20%), Iron Hide (HP x1.25, +15%), Hastened Dead (tempo x1.12, +25%),
   Void Whispers (Void Curse, +25%), Burning Floor (Infernal Ground, +25%), Brittle Guard (parry window -25 ms, +25%),
   Withered Flesh (-15% Max HP, +15%), No Respite (healing x0.5, +15%), Frozen Soul (Frozen Soul, +20%).

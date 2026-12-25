@@ -1077,3 +1077,10 @@
   - His changes: an emblem of its own colour for each mode; a large red gem with a "!" that glows slowly in the top right corner while a map is in progress (`ModeTile.Gem`); the posters grow with the width of the screen (`set_zoom`) and the page scrolls, so a long phone only shows more of it.
   - The six posters are painted again at 4 pt a pixel, the pixel of the background (`posters.py`, cells of two sizes: `ModePoster.CELLS`). `InfoCard` is gone. No rule, count or reward changed.
   - DoD: on the ported tree every suite except `test_stand_home` and `test_fight_space`, layout in both languages, a bot, data and i18n validation; captures at 16:9, 19.5:9, 21:9 and a tablet (`tools/rig/modes_shot.gd`). Not seen on a phone.
+- [x] **Task 20.95: the choices between two fights as cards** DONE 2026-12-25
+  - The next screen of the owner's change of structure. Of three layouts he took A: the choices are dealt where the skill cards lie, the battle and the hero stay in view, and one tap picks (`RewardSheet`). Three cards stand in a row, four lie two by two.
+  - `PickCard` draws a card (its picture, one big value, what it is of, its name, its price in the corner), `PickBook` writes what is on it from the data: the Blessings, the Ashen Crossroads, the pre-boss sanctuary, the Blood Contract, and the cards of the Abyss (Curses), Boss Rush and the Survival Arena. The long sentences are gone; what goes against the hero is red.
+  - Eight scenes of their own (campfire, bonfire, altar, merchant, whetstone, greed, razor, decline): `art_src/ui_modes/pick_posters.py`, `pick_posters.png`.
+  - The Crossroads and the Contract no longer open the modal over a black screen. While the Bonfire's ad plays no other card can be tapped; if the ad comes to nothing the cards are free again. No number changed.
+  - Not changed: the Abyss's milestone list, the Treasure events and the result dialogs keep the old modal.
+  - DoD: on the merged tree every suite except `test_stand_home` and `test_fight_space`, layout in both languages, a bot, data and i18n validation; captures at 16:9, 20:9 and a tablet (`tools/rig/buttons_screens_d.gd` `expedition`). Not seen on a phone.

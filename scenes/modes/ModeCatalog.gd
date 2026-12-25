@@ -62,5 +62,5 @@ static func _shrink(l: Label) -> void:
 
 ## A Curse as a card for RewardSheet: the reward it adds is shown where a Blessing shows its rarity.
 static func card(c: Dictionary) -> Dictionary:
-	return {"id": str(c.get("id", "")), "name": str(c.get("name", "")), "rarity": "CURSE", "tag": Loc.t("CURSE  +%d%% LOOT") % roundi(float(c.get("rewardPct", 0.0)) * 100.0),
-		"desc": str(c.get("desc", "")), "icon": str(c.get("icon", "skull"))}
+	return {"id": str(c.get("id", "")), "name": str(c.get("name", "")), "rarity": "CURSE",
+		"big": "+%d%%" % roundi(float(c.get("rewardPct", 0.0)) * 100.0), "sub": Loc.t("Loot"), "desc": str(c.get("desc", "")), "icon": str(c.get("icon", "skull"))}

@@ -64,7 +64,7 @@ func test_data() -> void:
 	for mid: String in ["INFERNAL_GROUND", "BLOOD_SACRIFICE", "FROZEN_SOUL", "VOID_CURSE"]:
 		chk("mutator %s exists" % mid, not (dm.call("get_mutator", mid) as Dictionary).is_empty())
 	var card: Dictionary = ModeCatalog.card(ModeCatalog.curse("cu_wrath"))
-	chk("a Curse card shows its reward as the tag", str(card.get("tag", "")) == "CURSE  +20% LOOT" and str(card.get("rarity", "")) == "CURSE")
+	chk("a Curse card shows its reward as its big number", str(card.get("big", "")) == "+20%" and str(card.get("sub", "")) == "Loot" and str(card.get("rarity", "")) == "CURSE")
 
 
 func test_floors() -> void:

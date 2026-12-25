@@ -52,7 +52,7 @@ A mutator with a `sky` block gets a `SkyRule` (`scenes/battle/SkyRule.gd`, held 
 - A won node shows no victory dialog. `handle_battle_victory` records the clear, sets the banner to NODE CLEARED, and:
   - **Loot** (`LootFly.play`): coins / stones / gems burst from the enemy and fly into the bag icon on the expedition strip; the bag
     jolts and its numbers tick per landing; a `+N GOLD +N STONES (+N HELL EMBER)` text rises. Square pixel icons only.
-  - **Cards** (`RewardSheet`, 0.35 s later): 3 Blessing cards slide up over a light dim (the field stays in view). A tap pops the card
+  - **Cards** (`RewardSheet`, 0.35 s later): 3 Blessing cards come up over the bottom panel, where the skills lie (`PickCard`, Task 20.95; the field stays in view). A tap pops the card
     and the next node starts at once (the next enemy walks in from the right). One pick a fight (there is no TAKE 2); REROLL [AD]
     stays, once per popup; while an ad plays the cards take no tap, and a reward that comes back after the run moved on is dropped.
   - ABYSS: the loot flies, then the next floor; every 5 floors the milestone choice (Blessing, rest, Curse, retreat) (`09_modes.md`).
@@ -99,11 +99,13 @@ Removed: Blood Chalice, Sanctified Guard, Vampiric Covenant, Aegis of Cinders (t
   so Gilded Hand is never offered in the Abyss, Boss Rush, Survival or Treasure Hunt (their gold is a pot of their own).
 - **One pick per fight:** the elite `blessing_take_two` ad, `can_take2`, `_picks_remaining` and `elite_take_two_used` are gone. REROLL [AD]
   stays (once per popup), the elite pick is RARE at least, a Blood Contract's `guaranteedEpicBlessing` makes the one pick EPIC at least, and the
-  Abyss / Boss Rush / Survival picks are unchanged. `RewardSheet.open(title, choices, picked_ids, can_reroll, online, fresh, ...)` lost `can_take2`.
+  Abyss / Boss Rush / Survival picks are unchanged. `RewardSheet.open(title, choices, can_reroll, online, fresh, ...)` lost `can_take2`.
 - `validate_data.py`: exactly 4 Blessings per rarity, unique ids, no `lifestealRatio` bonus, no `healMaxHpPct` / `loseMaxHpPct` trigger, each bonus
   small (`atkPct`, `defPct`, `maxHpPct`, `critRate`, `critDamage`, `goldPct`, `breakMult` at most 0.15; `parryWindowMs` at most 20), `modes` known.
 
 ## 6. The Ashen Crossroads and the pre-boss sanctuary (TEMPORARY numbers, `expedition.json` `crossroads`)
+
+Shown since Task 20.95 as cards in the battle's bottom panel (`PickBook.roads` / `contracts` -> `RewardSheet.deal`), each with an `act` a tap runs; AP and Gold stand beside the title.
 
 No healing of note. `ExpeditionManager.apply_campfire / apply_cursed_altar / apply_merchant` read the block (`DataManager.get_expedition_crossroads()`);
 `ExpeditionOverlay._show_event_modal` builds the button texts from it; the `ev_crossroads` choice labels repeat the numbers and the validator checks they match.

@@ -80,13 +80,13 @@ static func pick(ov: ExpeditionOverlay, i: int) -> void:
 	var st: Dictionary = ov._current_hero_stats(); var max_hp: int = int(st["maxHp"])
 	var hp: int = max_hp if int(em.get("persistent_hp")) < 0 else mini(max_hp, int(em.get("persistent_hp")))
 	var heal: int = mini(max_hp - hp, maxi(1, roundi(float(max_hp) * float(p.get("healPct", 0.35)))))
-	cards.append({"id": "br_rest", "name": "Rest", "rarity": "REST", "tag": "REST", "icon": "heart",
+	cards.append({"id": "br_rest", "name": "Rest", "rarity": "REST", "icon": "heart", "big": "+%d%% HP" % roundi(float(p.get("healPct", 0.35)) * 100.0), "sub": "%d → %d" % [hp, hp + heal], "note": "Ailments cleared",
 		"desc": Loc.t("Heal %d%% of Max HP (%d → %d) and shake off your ailments.") % [roundi(float(p.get("healPct", 0.35)) * 100.0), hp, hp + heal]})
-	var sp: Dictionary = {"id": "br_spoils", "name": "Spoils", "rarity": "SPOILS", "tag": "SPOILS", "icon": "coin",
+	var sp: Dictionary = {"id": "br_spoils", "name": "Spoils", "rarity": "SPOILS", "icon": "coin", "big": "+%s" % UiKit.fmt_int(r.spoils_gold(i)), "sub": Loc.t("Gold"), "note": "Paid when you clear the rush",
 		"desc": Loc.t("+%d Gold into the pot, paid when you clear the rush.") % r.spoils_gold(i)}
 	if not r.claimable: sp["locked"] = "Weekly reward already claimed: no spoils left to take."
 	cards.append(sp)
-	ov._sheet.open(Loc.t("BOSS %d DOWN: CHOOSE ONE") % (i + 1), cards, [] as Array[String], false, ov._is_online(), true, "", Callable(), true)
+	ov._sheet.open(Loc.t("BOSS %d DOWN: CHOOSE ONE") % (i + 1), cards, false, ov._is_online(), true, "", Callable(), true)
 
 
 ## Rest or spoils was picked (a Blessing goes the usual way, then on to the next boss): it shows on the fallen boss's ground, then the

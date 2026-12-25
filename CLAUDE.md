@@ -7,7 +7,7 @@ Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
   encryption, safe area). It also says which spec in `docs/ai_specs/` to read for each feature.
 - `.claude/rules/scene-files.md`: before hand-editing `.tscn`, `.tres`, `.uid`, `project.godot` or `export_presets.cfg`.
-- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.94).
+- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.95).
 - `docs/TODO.md`: what is still open, in Vietnamese.
 
 ## Working with the owner
@@ -239,6 +239,9 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
   A long phone shares its spare height in `_share_height`. The owner's rule there: do not just stretch or centre, give a long screen something of its own. A new hero needs a `passive` list in `heroes.json` (kind = a `StatusBook` icon, name, text), its Vietnamese, and a line in `test_skill_screen` that holds its numbers to `mechanicConfig`.
 
 **The battle panel as a hand of cards (PLAN Task 20.92, 2026-12-25):** `SkillDeck` lays out (cards three to a row, the basic attack under them, SKIP TURN beside the AP row), `SkillPlate` draws a skill's button, `DefenseFace` what stands on DODGE and PARRY; EXECUTE takes the right half of the basic attack's row. Captures: `tools/rig/deck_shot.gd`.
+
+**The choices between two fights (PLAN Task 20.95, 2026-12-25):** `RewardSheet` lies over the battle's bottom panel (`open` for Blessings, Curses and the modes' picks, `deal` for any cards), `PickCard` draws a card, `PickBook` writes it from the data (Crossroads, sanctuary, Blood Contract too).
+  A new kind of bonus needs a row in `PickBook.BONUS`, or its card falls back to the sentence; a new event needs its scene in `art_src/ui_modes/pick_posters.py` (`POSTER_N=168`, usage in the header) and its name in `PickCard.SCENES`.
 
 **The Shop around one chest (PLAN Task 20.88, 2026-12-25):** `ShopShrine` (the chest on the plinth, x1 and x10, keys used first), `ShopStage`, `ShopDoor`; the store's three pages lie behind the doors (`ShopLootboxTab.open_page`).
   The owner's rules for every screen from now on: no word on a button's rim or a card's frame (one line inside a button, a side word above it, card margins of about 40), and as few words as possible (an icon, a number or a rank badge says it).

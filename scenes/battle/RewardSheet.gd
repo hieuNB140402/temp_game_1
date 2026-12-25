@@ -1,28 +1,32 @@
 class_name RewardSheet
 extends Control
-## The step after a won expedition node, in one quick beat: three Blessing cards slide up over the field (the battle stays
-## in view behind a light dim); a tap picks one and the run goes on (one pick a fight). Reroll stays as a rewarded ad.
-## ExpeditionOverlay owns it: `open` shows (or refreshes) the cards, `picked` fires after the tap's pop, `dismiss` slides it away.
-
-const ThemeHelper = preload("res://scenes/battle/BattleThemeHelper.gd")
+## The choices between two fights, dealt where the skill cards lie: the battle stays in view over them and a tap picks one (one pick a fight). Three stand
+## in a row, four lie two by two (PickCard; PickBook says what is on them). Blessings can be rolled again for an ad; a choice with an `act` of its own (the
+## Crossroads, a Blood Contract) runs that instead of `picked`.
+## ExpeditionOverlay owns it: `open` / `deal` show (or refresh) the cards, `picked` fires after the tap's pop, `dismiss` slides the panel away.
 
 signal picked(blessing_id: String)
 signal ad_requested(placement: String)
 
 const RARITY_COLORS: Dictionary = {"COMMON": Color("a9b0bd"), "RARE": Color("5fc4ff"), "EPIC": Color("ffc94a"), "CURSE": Color("e0484a"), "REST": Color("6fd38a"), "SPOILS": Color("e8b04a")}   # CURSE: an Abyss Curse card (ModeCatalog.card); REST, SPOILS: Boss Rush
-const CARD_H: float = 440.0
-const GAP: float = 16.0
-const SIDE: float = 24.0
-const DIM_A: float = 0.45
+const GAP: float = 12.0
+const SIDE: float = 18.0
+const HEAD_H: float = 96.0     # the title and what stands beside it
+const TOP: float = 12.0
+const DIM_A: float = 0.22
 ## The icon a card shows, from the first stat bonus or trigger action it has.
 const ICONS: Dictionary = {"atkPct": "sword", "defPct": "shield", "maxHpPct": "heart", "parryWindowMs": "hourglass", "breakMult": "bolt",
 	"lifestealRatio": "drop", "critRate": "star", "critDamage": "star", "healMaxHpPct": "heart", "gainAp": "gem", "goldPct": "coin"}
 
+var field: Control             # the battle's bottom panel, which the cards cover
+
 var _dim: ColorRect
-var _panel: VBoxContainer
+var _panel: ColorRect
 var _title: Label
+var _head: HBoxContainer
+var _ads: HBoxContainer        # beside the title: the reroll or the way back, or what the hero has (AP, Gold)
 var _row: HBoxContainer
-var _ads: HBoxContainer
+var _row2: HBoxContainer
 var _busy: bool = false
 var _tw: Tween
 
@@ -36,55 +40,89 @@ func _ready() -> void:
 	_dim.color = Color(0.02, 0.02, 0.04, 0.0)
 	_dim.mouse_filter = Control.MOUSE_FILTER_STOP   # the field behind cannot be tapped while the cards are up
 	add_child(_dim)
-	_panel = VBoxContainer.new()
-	_panel.add_theme_constant_override("separation", 14)
+	_panel = ColorRect.new()
+	_panel.color = Color("141618")
+	_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_panel)
+	var edge := ColorRect.new()
+	edge.color = Color("4a4a49")
+	edge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_panel.add_child(edge)
+	edge.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	edge.offset_bottom = 4.0
+	_head = _hbox(16)
+	_panel.add_child(_head)
 	_title = Label.new()
-	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_title.clip_text = true
 	UiTokens.style(_title, "title", UiTokens.GOLD_LIGHT)
-	UiLive.plaque(_title)
-	_panel.add_child(_title)
-	_row = HBoxContainer.new()
-	_row.alignment = BoxContainer.ALIGNMENT_CENTER
-	_row.add_theme_constant_override("separation", int(GAP))
+	_head.add_child(_title)
+	_ads = _hbox(12)
+	_head.add_child(_ads)
+	_row = _hbox(int(GAP))
+	_row2 = _hbox(int(GAP))
 	_panel.add_child(_row)
-	_ads = HBoxContainer.new()
-	_ads.add_theme_constant_override("separation", int(GAP))
-	_panel.add_child(_ads)
+	_panel.add_child(_row2)
 	var sa: Node = get_tree().root.get_node_or_null("SafeArea")
 	if sa != null:
 		sa.connect("changed", _layout)
 	get_viewport().size_changed.connect(_layout)
 
 
-## Shows the choices. `fresh` = the sheet comes up (slide + stagger); otherwise the cards just refresh in place (reroll).
+## The Blessing, Curse or mode choices (PickBook.card). `fresh` = the panel comes up; otherwise the cards just refresh in place (reroll).
 ## `back`: a way out instead of the reroll (the Abyss's Curse cards), labelled `back_label`.
 ## `bare`: the cards alone, no reroll nor back button (Boss Rush's pick: its cards are not Blessings to reroll).
-func open(title: String, choices: Array[Dictionary], picked_ids: Array[String], can_reroll: bool, online: bool, fresh: bool, back_label: String = "", back: Callable = Callable(), bare: bool = false) -> void:
+func open(title: String, choices: Array[Dictionary], can_reroll: bool, online: bool, fresh: bool, back_label: String = "", back: Callable = Callable(), bare: bool = false) -> void:
+	var cards: Array[Dictionary] = []
+	for c: Dictionary in choices: cards.append(PickBook.card(c))
+	var side: Array[Control] = []
+	if bare: pass
+	elif back.is_valid():
+		side.append(_side_btn(back_label, "", "secondary", back))
+	else:
+		var reroll: SlateButton = _side_btn("REROLL", "ad", "reward", func() -> void: ad_requested.emit("blessing_reroll"))
+		reroll.name = "Reroll"
+		reroll.disabled = not can_reroll or not online
+		side.append(reroll)
+	deal(title, cards, side, fresh)
+
+
+## Any cards (PickCard) under a title, with `side` at its right.
+func deal(title: String, cards: Array[Dictionary], side: Array[Control], fresh: bool) -> void:
 	_busy = false
 	visible = true
 	_dim.mouse_filter = Control.MOUSE_FILTER_STOP
 	_title.text = title
-	for c: Node in _row.get_children() + _ads.get_children():
+	for c: Node in _row.get_children() + _row2.get_children() + _ads.get_children():
 		c.get_parent().remove_child(c)
 		c.queue_free()
-	var cw: float = _card_w(choices.size())
-	for bl: Dictionary in choices:
-		_row.add_child(_card(bl, cw, picked_ids.has(str(bl.get("id", "")))))
-	if bare: pass
-	elif back.is_valid():
-		var bb: Button = ThemeHelper.make_modal_button(back_label, Color.WHITE, 96.0, 22, "secondary")
-		bb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		bb.pressed.connect(func() -> void: if not _busy: back.call())
-		_ads.add_child(bb)
-	else:
-		var reroll: Button = ThemeHelper.make_modal_button("REROLL [AD]" if online else "REROLL (OFFLINE)", Color.WHITE, 96.0, 22, "reward")
-		reroll.disabled = not can_reroll or not online
-		reroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		reroll.pressed.connect(func() -> void: if not _busy: ad_requested.emit("blessing_reroll"))
-		_ads.add_child(reroll)
+	for s: Control in side: _ads.add_child(s)
+	var two: bool = cards.size() > 3
+	for i: int in range(cards.size()):
+		var card: PickCard = PickCard.new().setup(cards[i], two)
+		card.pressed.connect(_on_card.bind(card))
+		if bool(cards[i].get("glint", false)) and not card.disabled: UiLive.glints(card)
+		(_row2 if two and i >= 2 else _row).add_child(card)
 	_layout()
 	_animate_in(fresh)
+
+
+## What the hero has, for `side`: his AP and his Gold.
+static func purse(ap: int, max_ap: int, gold: int) -> Array[Control]:
+	var chip := PanelContainer.new()
+	chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	chip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	chip.add_theme_stylebox_override("panel", HudChrome.make("topchip"))
+	var hb: HBoxContainer = _hbox(8)
+	chip.add_child(hb)
+	var l := Label.new()
+	l.text = "%d/%d" % [ap, max_ap]
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	UiKit.style_label(l, 32, UiKit.CREAM, 4)
+	hb.add_child(l)
+	hb.add_child(EnergyIcon.make())
+	return [chip, CostChip.new().setup("gold", gold)] as Array[Control]
 
 
 func dismiss() -> void:
@@ -99,7 +137,7 @@ func dismiss() -> void:
 	_tw.chain().tween_callback(func() -> void: visible = false)
 
 
-## While a reroll ad plays the cards do not take a tap.
+## While an ad plays the cards do not take a tap.
 func hold(on: bool) -> void:
 	_busy = on
 
@@ -108,10 +146,11 @@ func is_open() -> bool:
 	return visible and not _busy
 
 
-## The cards share the row: three as a rule, two wider ones when only two are offered.
-func _card_w(n: int) -> float:
-	var k: float = float(clampi(n, 2, 3))
-	return floorf((_column().size.x - SIDE * 2.0 - GAP * (k - 1.0)) / k)
+func _side_btn(words: String, icon: String, role: String, cb: Callable) -> SlateButton:
+	var b: SlateButton = SlateButton.new().setup(words, icon, role, 28)
+	b.custom_minimum_size = Vector2(maxf(250.0, b.label.get_combined_minimum_size().x + (110.0 if not icon.is_empty() else 52.0)), HEAD_H)
+	b.pressed.connect(func() -> void: if not _busy: cb.call())
+	return b
 
 
 func _column() -> Rect2:
@@ -120,54 +159,73 @@ func _column() -> Rect2:
 	return sa.call("content_rect", vp) if sa != null else Rect2(Vector2.ZERO, vp)
 
 
+## The top of the battle's bottom panel.
+func _top() -> float:
+	return field.get_global_rect().position.y if field != null and is_instance_valid(field) else get_viewport_rect().size.y * 0.55
+
+
 func _layout() -> void:
 	if not is_inside_tree():
 		return
 	var col: Rect2 = _column()
+	var vp: Vector2 = get_viewport_rect().size
+	_panel.position = Vector2(0.0, _top())
+	_panel.size = Vector2(vp.x, vp.y - _panel.position.y)
+	var x: float = col.position.x + SIDE
 	var w: float = col.size.x - SIDE * 2.0
-	for c: Node in _row.get_children():
-		(c as Control).custom_minimum_size.x = _card_w(_row.get_child_count())
-	_panel.custom_minimum_size.x = w   # reset_size would shrink it to its cards, off the middle
-	_panel.reset_size()
-	_panel.position = Vector2(col.position.x + SIDE, col.end.y - SIDE - _panel.get_combined_minimum_size().y)
-
-
-func _target_y() -> float:
-	return _column().end.y - SIDE - _panel.get_combined_minimum_size().y
+	_head.position = Vector2(x, TOP)
+	_head.size = Vector2(w, HEAD_H)
+	UiKit.fit_font(_title, w - _ads.get_combined_minimum_size().x - 24.0, 48, 26)
+	var y: float = TOP + HEAD_H + GAP
+	var room: float = col.end.y - SIDE - _panel.position.y - y
+	var two: bool = _row2.get_child_count() > 0
+	var h: float = floorf((room - GAP) * 0.5) if two else room
+	_row.position = Vector2(x, y)
+	_row.size = Vector2(w, h)
+	_row2.position = Vector2(x, y + h + GAP)
+	_row2.size = Vector2(w, h)
 
 
 func _animate_in(fresh: bool) -> void:
 	_kill()
 	_tw = create_tween().set_parallel()
-	var cards: Array[Node] = _row.get_children()
+	var cards: Array[Node] = _row.get_children() + _row2.get_children()
 	if fresh:
 		_dim.color.a = 0.0
+		var y: float = _panel.position.y
 		_panel.position.y = get_viewport_rect().size.y + 40.0
 		_tw.tween_property(_dim, "color:a", DIM_A, 0.22)
-		_tw.tween_property(_panel, "position:y", _target_y(), 0.34).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		_tw.tween_property(_panel, "position:y", y, 0.3).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	else:
+		_dim.color.a = DIM_A
 	for i: int in range(cards.size()):
 		var c: Control = cards[i] as Control
-		c.pivot_offset = Vector2(c.custom_minimum_size.x * 0.5, CARD_H * 0.5)
-		c.scale = Vector2(0.88, 0.88)
+		var full: float = c.modulate.a
 		c.modulate.a = 0.0
-		var d: float = (0.12 if fresh else 0.0) + 0.07 * float(i)
-		_tw.tween_property(c, "scale", Vector2.ONE, 0.26).set_delay(d).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-		_tw.tween_property(c, "modulate:a", 1.0, 0.16).set_delay(d)
+		_tw.tween_property(c, "modulate:a", full, 0.18).set_delay((0.12 if fresh else 0.0) + 0.07 * float(i))
 
 
-func _on_card(card: Button, bid: String) -> void:
+func _on_card(card: PickCard) -> void:
 	if _busy:
+		return
+	var act: Callable = card.info.get("act", Callable()) as Callable
+	if (card.info.get("cost", {}) as Dictionary).has("ad"):   # the ad may come to nothing: the cards stay as they are
+		act.call()
 		return
 	_busy = true
 	_kill()
 	_tw = create_tween().set_parallel()
-	for c: Node in _row.get_children():
+	for c: Node in _row.get_children() + _row2.get_children():
 		if c != card:
 			_tw.tween_property(c, "modulate:a", 0.25, 0.14)
-	_tw.tween_property(card, "scale", Vector2(1.08, 1.08), 0.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	card.pivot_offset = card.size * 0.5
+	card.z_index = 1
+	_tw.tween_property(card, "scale", Vector2(1.04, 1.04), 0.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	_tw.tween_property(card, "modulate", Color(1.6, 1.45, 1.1, 1.0), 0.08)
 	_tw.chain().tween_property(card, "modulate", Color.WHITE, 0.12)
-	_tw.chain().tween_callback(func() -> void: picked.emit(bid))
+	_tw.chain().tween_callback(func() -> void:
+		if act.is_valid(): act.call()
+		else: picked.emit(str(card.info.get("id", ""))))
 
 
 func _kill() -> void:
@@ -175,57 +233,11 @@ func _kill() -> void:
 		_tw.kill()
 
 
-func _card(bl: Dictionary, w: float, taken: bool) -> Button:
-	var rar: String = str(bl.get("rarity", "COMMON"))
-	var col: Color = RARITY_COLORS.get(rar, Color.WHITE)
-	var b := Button.new()
-	b.name = "Bless_" + str(bl.get("id", ""))
-	ButtonKit.card(b, "a Blessing / Curse card, tinted by its rarity")
-	b.custom_minimum_size = Vector2(w, CARD_H)
-	b.focus_mode = Control.FOCUS_NONE
-	var locked: String = str(bl.get("locked", ""))   # a card shown but not to be taken (Boss Rush's spoils once the week is claimed)
-	b.disabled = taken or not locked.is_empty()
-	for st: Array in [["normal", 0.0], ["hover", 0.12], ["pressed", -0.08], ["disabled", -0.3]]:
-		var box: PixelBox = PixelKinds.tinted(UiTokens.STONE_800.lightened(float(st[1])) if float(st[1]) >= 0.0 else UiTokens.STONE_900, col.darkened(0.15 if st[0] != "disabled" else 0.6), 4)
-		if rar == "EPIC" and st[0] != "disabled":
-			box.corners = "bracket"; box.corner_col = UiTokens.GOLD_LIGHT
-		b.add_theme_stylebox_override(str(st[0]), box)
-	var m := MarginContainer.new()
-	m.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	m.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	for side: String in ["margin_left", "margin_right"]:
-		m.add_theme_constant_override(side, 22)
-	m.add_theme_constant_override("margin_top", 26)
-	m.add_theme_constant_override("margin_bottom", 18)
-	b.add_child(m)
-	var v := VBoxContainer.new()
-	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	v.add_theme_constant_override("separation", 10)
-	m.add_child(v)
-	v.add_child(_label(str(bl.get("tag", rar)), "caption", col))
-	var ic: TextureRect = UiKit.icon_rect(_icon_for(bl), 72)
-	ic.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	v.add_child(ic)
-	var nm: Label = _label(str(bl.get("name", "")), "heading", UiTokens.GOLD_LIGHT if rar == "EPIC" else Color("efe6d2"))
-	nm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	v.add_child(nm)
-	var ds: Label = _label("TAKEN" if taken else (locked if not locked.is_empty() else str(bl.get("desc", ""))), "small", Color("b9b0a2"))
-	ds.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	ds.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	v.add_child(ds)
-	if rar == "EPIC" and not taken:
-		UiLive.glints(b)
-	b.pressed.connect(func() -> void: _on_card(b, str(bl.get("id", ""))))
-	return b
-
-
-static func _label(txt: String, role: String, col: Color) -> Label:
-	var l := Label.new()
-	l.text = txt
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	UiTokens.style(l, role, col)
-	return l
+static func _hbox(gap: int) -> HBoxContainer:
+	var hb := HBoxContainer.new()
+	hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hb.add_theme_constant_override("separation", gap)
+	return hb
 
 
 static func _icon_for(bl: Dictionary) -> String:

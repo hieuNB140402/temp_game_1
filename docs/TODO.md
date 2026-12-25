@@ -3,8 +3,9 @@
 Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đến 15.7, 16.1, 16.2 đang làm). Việc phát hành chi tiết nằm ở
 `docs/release_checklist_android.md`. Ở đây chỉ gom những việc còn dở, theo thứ tự nên làm.
 
-**Đổi cấu trúc UI từng màn (Home xong: Task 20.83; Anh hùng xong: Task 20.85; danh sách nhân vật xong: Task 20.86, nâng cấp trang bị xong: Task 20.87; Cửa hàng xong: Task 20.88; Gộp trang bị xong: Task 20.89; Thánh Vật xong: Task 20.91; Trong trận xong: Task 20.92; Kỹ năng xong: Task 20.93; Chế độ xong: Task 20.94, 2026-12-25).** Việc còn lại:
-- [ ] Các màn sau, mỗi lần một màn: Thư Khố, chọn thưởng, thắng/thua, Điểm danh, Nhiệm vụ, Cài đặt.
+**Đổi cấu trúc UI từng màn (Home xong: Task 20.83; Anh hùng xong: Task 20.85; danh sách nhân vật xong: Task 20.86, nâng cấp trang bị xong: Task 20.87; Cửa hàng xong: Task 20.88; Gộp trang bị xong: Task 20.89; Thánh Vật xong: Task 20.91; Trong trận xong: Task 20.92; Kỹ năng xong: Task 20.93; Chế độ xong: Task 20.94; Chọn thưởng xong: Task 20.95, 2026-12-25).** Việc còn lại:
+- [ ] Các màn sau, mỗi lần một màn: Thư Khố, thắng/thua, bảng mốc tầng Vực Thẳm, Điểm danh, Nhiệm vụ, Cài đặt.
+- [ ] Trên Pixel 3: đánh một ải có Ngã rẽ và Huyết ước, xem thẻ có dễ bấm và dễ đọc không (Task 20.95).
 - [ ] Trên Pixel 3: xem màn Kỹ năng mới, mở bảng Nội tại, đặt chiêu vào chỗ trống, đóng bằng phím Back (Task 20.93).
 - [ ] Trên Pixel 3: đánh một trận với bảng chiêu mới, xem nút KẾT LIỄU, nút né và đỡ có vừa ngón cái không. Hình riêng cho NÉ và ĐỠ: đang mượn lông vũ và khiên vàng.
 - [ ] Trên Pixel 3: xem Home mới, bấm bốn thẻ tranh và nút NGUYỀN RỦA cạnh CHƠI.
