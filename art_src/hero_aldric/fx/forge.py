@@ -1,6 +1,7 @@
-"""The great forge of Triple Ironbreaker (review round 3). A forge hall stands up out of the haze behind them, its furnaces burning, chains swinging from the
-beams; the shield throws the enemy into the air and an anvil comes up out of the floor under it; as his blade pins it there, a giant's hammer comes down on both:
-the anvil cracks red, bursts in two and the molten iron flies. forge_far (the hall), anvil (behind the enemy), hammer (over all). Origin: the enemy's feet at home.
+"""The forge of Triple Ironbreaker: the legion's own, out of the ash on his plate (ash.py), its fallen smiths at the fires. The shield throws the enemy into the air and
+their anvil settles under it; as his blade pins it there, two of them ride the great hammer down on both: the anvil cracks red, bursts in two and the molten iron
+flies; then hall, hammer and men are ash again and go home.
+forge_far (the hall), anvil (behind the enemy), hammer (over all). Origin: the enemy's feet at home.
 Usage: python -I forge.py <out: assets/sprites/vfx/hero_aldric> [names]"""
 import math
 import sys
@@ -10,13 +11,15 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
 import ruin as RUIN  # noqa: E402
+import ash as ASH  # noqa: E402
 from castle import Part, masonry  # noqa: E402
-from cuts3 import DARK, GOLD, ORANGE, RUST, WHITE, Frame, dust, save  # noqa: E402
+from cuts3 import GOLD, ORANGE, RUST, STEEL, WHITE, Frame, dust, save  # noqa: E402
 
 W, H, OX, GY = 268, RUIN.H, 204.0, RUIN.GY
 T0, THRUST, RISE, PIN, SPLIT = 0.16, 0.55, 0.85, 1.30, 1.44
 HAZE = ((44, 50, 62), (58, 66, 80), (72, 81, 95), (86, 96, 110), (106, 117, 129))
 IRON = ((16, 16, 24), (36, 37, 49), (56, 58, 73), (84, 88, 104), (128, 134, 148), (196, 202, 210))
+HAZE = tuple(tuple(int(v) for v in np.array(c) * 0.8 + ASH.ashen(c) * 0.2) for c in HAZE); SH, COMES, HOME = (H, W), (OX - 113.0, GY - 38.0), (OX - 26.0, GY - 42.0)      # his plate as he sets out, and over the pinned enemy
 F0, F1, F2, F3 = (96, 40, 34), (190, 78, 36), (246, 158, 58), (255, 226, 140)
 
 
@@ -45,21 +48,28 @@ def hall():
 
 def forge_far(frames=124):
     rng = np.random.default_rng(4); p, mouths = hall(); x0 = 0; out = []; w = p.im.shape[1]; P = [(rng.uniform(x0, W), rng.uniform(0, 0.2), rng.uniform(-30, 30), rng.uniform(0, 9), rng.uniform(1.2, 3.2)) for _ in range(46)]
-    noise = rng.random((H // 3 + 1, W // 5 + 1)).repeat(3, 0).repeat(5, 1)[:H, :W]; em = [(rng.integers(0, 4), rng.uniform(0, 1), rng.uniform(-13, 13), rng.uniform(0.5, 1.1), rng.uniform(-14, 14)) for _ in range(56)]; chains = [(66, 44, 0.0, True), (78, 30, 1.0, False), (128, 38, 2.0, True), (190, 34, 3.0, True), (12, 36, 4.0, False), (246, 40, 5.0, True)]
+    em = [(rng.integers(0, 4), rng.uniform(0, 1), rng.uniform(-13, 13), rng.uniform(0.5, 1.1), rng.uniform(-14, 14)) for _ in range(56)]; chains = [(66, 44, 0.0, True), (78, 30, 1.0, False), (128, 38, 2.0, True), (190, 34, 3.0, True), (12, 36, 4.0, False), (246, 40, 5.0, True)]
+    wall = ASH.Body(SH, ASH.stone(SH, p.im[:p.h], p.on[:p.h], x0, GY - p.h), (0, GY - p.h, W, GY), T0 + 0.03, 0.20, 1.50, 0.24, 61, 7, 4, 0.0, 1); smiths = []
+    for n, (sx, y, deep, con, kind) in enumerate(((66, GY - 4, 0.42, 0.75, "lift"), (128, GY - 3, 0.34, 0.8, "haul"), (22, GY - 5, 0.5, 0.7, "guard"))):                                    # the legion's smiths, at their fires
+        beat = (lambda t, n=n: int(t * 9 + n) % 3) if kind != "haul" else (lambda t: 0 if t < THRUST else 1 if t < RISE else 3 if t < PIN else 4)
+        smiths.append(ASH.Body(SH, ASH.still(SH, sx, y, beat, deep, con, kind=kind), (sx - 26, y - 56, sx + 26, y), T0 + 0.10 + 0.02 * n, 0.16, 1.47 + 0.03 * n, 0.18, 64 + n, 3, 3, 0.0, 2))
+    G = np.array([g for b in (wall, *smiths) for g in b.grains(COMES, HOME)], float); floor = ASH.pool(SH, 5, 0, W, GY, T0 + 0.05, 1.7, 90)
     for i in range(frames):
-        t = T0 + i / 60; f = Frame(W, H); n = int(round(p.h * RUIN.up(t, T0))); y0 = GY - n; heat = 0.35 + 0.25 * (t > THRUST) + 0.2 * (t > RISE) + 0.45 * (t > PIN) * math.exp(-2.2 * max(0, t - PIN))
-        a0, a1 = max(0, x0), min(W, x0 + w); m = p.on[:n, a0 - x0:a1 - x0]; f.a[y0:GY, a0:a1][m] = np.concatenate([p.im[:n, a0 - x0:a1 - x0][m], np.full((m.sum(), 1), 255, np.uint8)], 1)
+        t = T0 + i / 60; f = Frame(W, H); y0 = GY - p.h; lit = min(1.0, max(0.0, (t - T0 - 0.20) / 0.16)); heat = 0.35 + 0.25 * (t > THRUST) + 0.2 * (t > RISE) + 0.45 * (t > PIN) * math.exp(-2.2 * max(0, t - PIN))
+        wall.draw(f, t); there = f.a[..., 3] > 0
         for k, (cx, my, r) in enumerate(mouths):                                                     # fire in tongues, brighter with every blow
             for dx in range(-r, r + 1, 1):
                 x = x0 + cx + dx
                 if not 0 <= x < W: continue
-                top = 34 + math.sqrt(max(0, r * r - dx * dx)) - 5; hh = (0.5 + 0.5 * math.cos(dx / r * 1.45)) * (15 + 30 * heat) * (0.72 + 0.28 * math.sin(t * 17 + dx * 0.9 + k * 2) * math.sin(t * 11 + dx * 0.43)); hh = min(hh, top)
+                top = 34 + math.sqrt(max(0, r * r - dx * dx)) - 5; hh = (0.5 + 0.5 * math.cos(dx / r * 1.45)) * (15 + 30 * heat) * (0.72 + 0.28 * math.sin(t * 17 + dx * 0.9 + k * 2) * math.sin(t * 11 + dx * 0.43)); hh = min(hh, top) * lit
                 for q, col in ((1.0, (74, 46, 48)), (0.82, (140, 72, 52)), (0.52, (192, 120, 70)), (0.22, (222, 180, 116))):
                     b = y0 + p.h - 5; ya = int(b - hh * q); f.a[max(0, ya):min(GY, b), x] = (*col, 255) if ya < min(GY, b) else f.a[max(0, ya):min(GY, b), x]
             for g in range(-10, 11, 5):                                                              # the grate
                 x = x0 + cx + g
                 if 0 <= x < W: f.a[min(GY, y0 + p.h - 15):min(GY, y0 + p.h - 5), x] = (*HAZE[0], 255)
-        if t > T0 + 0.12:
+        f.a[~there] = 0                                                                              # no fire where the wall is not yet, or no longer
+        for b in smiths: b.draw(f, t)
+        if t > T0 + 0.12 and t < 1.56:
             for cx, l, ph, hook in chains:                                                          # chains from beams out of sight
                 sw = 0.05 * math.sin(t * 3 + ph) + sum(0.12 * math.exp(-4 * (t - b)) * math.sin(26 * (t - b) + ph) for b in (THRUST, RISE, PIN) if t > b); drop = min(1, (t - T0 - 0.12) / 0.14); L = l * drop + 14
                 for j in range(0, int(L), 3): x, y = cx + math.sin(sw) * j, j * math.cos(sw); f.line(x, y, x, y + 1.6, 2.4 if j % 6 else 1.2, 2.4 if j % 6 else 1.2, HAZE[0 if j % 6 else 1])
@@ -67,10 +77,8 @@ def forge_far(frames=124):
                 if hook: f.line(x, y, x + 2.5, y + 4, 2.6, 2.6, HAZE[0]); f.line(x + 2.5, y + 4, x - 2, y + 6.5, 2.4, 2.0, HAZE[0]); f.line(x - 2, y + 6.5, x - 3.6, y + 3.5, 2.0, 1.0, HAZE[0])
         for k, ph, dx, sp, vx in em:                                                                 # embers off the fires
             u = (t * sp + ph) % 1; x = x0 + mouths[k][0] + dx + vx * u; y = GY - 12 - 78 * u
-            if t > T0 + 0.2: f.disc(x, y, 1.1 * (1 - 0.6 * u), F3 if u < 0.25 else F2 if u < 0.55 else F1 if u < 0.8 else F0)
-        u = (t - 1.52) / 0.42
-        if u > 0: e = noise * 0.5 + np.clip(f.y / GY, 0, 1) * 0.5; f.a[(e < u * 1.05)] = 0
-        dust(f, t - T0, P, GY, 0.6); out.append(f)
+            if T0 + 0.3 < t < 1.55: f.disc(x, y, 1.1 * (1 - 0.6 * u), F3 if u < 0.25 else F2 if u < 0.55 else F1 if u < 0.8 else F0)
+        floor(f, t); ASH.fly(f, G, t); out.append(f)
     return out, (OX, float(GY))
 
 
@@ -128,7 +136,7 @@ def make_hammer():
         for x in range(int(cx - 9), int(cx + 9)):
             u, v = x + 0.5 - cx, y + 0.5 - 7; d = math.hypot(u, v * 1.05)
             if d < 7: px(x, y, BRONZE[0] if d > 6 else BRONZE[4 if u + v < -4.4 else 3 if u + v < 0 else 2 if u + v < 4 else 1])
-            if d < 2.8: px(x, y, (30, 12, 16) if d > 2 else (222, 78, 44) if u + v > -0.5 else (255, 190, 110))
+            if d < 2.8: px(x, y, (30, 12, 16) if d > 2 else (101, 82, 108) if u + v > -0.5 else ASH.PALE)
     T = HAFT
     for y in range(T, h):                                                                            # the head
         v = y - T + 0.5
@@ -150,7 +158,7 @@ def make_hammer():
                 if 11.8 < v < hh - 12.8 and 17.4 < a < 23.6:                                           # the straps, with their rivets
                     q = a - 17.4; col = BRONZE[0] if q < 0.9 or q > 5.2 else BRONZE[(4 if q < 2 else 3 if q < 4 else 2) if u < 0 else (3 if q < 2 else 2 if q < 4 else 1)]
                     if 1.6 < q < 4.8 and int(v) in (14, 15, 22, 23, 30, 31): col = BRONZE[4] if (int(v) % 2 == 0) and q < 3.4 else BRONZE[0] if int(v) % 2 else BRONZE[3]
-                elif 25.4 < a < 29.4 and 13 < v < hh - 14: col = (255, 176, 84) if (int(v) + int(a)) % 5 in (0, 1) and int(a) % 2 == 0 else (150, 74, 44) if (int(v) + int(a)) % 5 == 2 else col          # letters burning in the steel
+                elif 25.4 < a < 29.4 and 13 < v < hh - 14: col = ASH.LAMP if (int(v) + int(a)) % 5 in (0, 1) and int(a) % 2 == 0 else (70, 55, 77) if (int(v) + int(a)) % 5 == 2 else col          # letters, ash in them
             if e < 1 or v < 1: col = IRON[0]
             px(x, y, col)
     for y in range(T + 9, T + 36):                                                                     # the medallion
@@ -162,7 +170,7 @@ def make_hammer():
             elif d > 8.6: col = BRONZE[0]
             else:
                 col = (58, 34, 46) if u + v < 0 else (42, 24, 36); arm = (abs(u) < 1.6 + 0.12 * abs(v) and abs(v) < 7.2) or (abs(v + 1) < 1.5 + 0.14 * abs(u) and abs(u) < 6.4)
-                if arm: col = (255, 226, 160) if u + v < -1.5 else (232, 160, 84) if u + v < 3 else (176, 102, 56)
+                if arm: col = (236, 214, 178) if u + v < -1.5 else (196, 156, 116) if u + v < 3 else (140, 98, 78)
             if 10.4 < d < 11.6 and int(math.degrees(math.atan2(v, u)) + 360) % 45 < 9: col = BRONZE[0]
             px(x, y, col)
     for y in range(T - 6, T + 11):                                                                     # the socket and its langets
@@ -186,12 +194,16 @@ def paste(f, pic, x0, y0, low=None, hot=0.0):
 
 def anvil(frames=84, t0=0.90):
     rng = np.random.default_rng(9); im, on = ANVIL; h, w = on.shape; out = []; b0 = t0 + 0.02; crack = np.cumsum(rng.choice((-1, 0, 1, 1), h)); crack = crack - int(crack.mean()) + 38; xs = np.arange(w)[None, :]; left, right = on & (xs < crack[:, None]), on & (xs >= crack[:, None])
-    P = [(AX + rng.uniform(-30, 30), rng.uniform(0, 0.06), rng.uniform(-120, 120), rng.uniform(0, 14), rng.uniform(1.6, 4.6)) for _ in range(44)] + [(AX + rng.uniform(-26, 26), SPLIT - t0 + rng.uniform(0, 0.05), rng.uniform(-190, 190), rng.uniform(0, 16), rng.uniform(1.6, 4.4)) for _ in range(40)]
-    sl = [(AX + rng.uniform(-28, 28), b0, rng.uniform(-150, -30), rng.uniform(110, 260), rng.uniform(4, 9), rng.uniform(2.6, 4.6), rng.uniform(-14, 14), int(rng.integers(1, 4))) for _ in range(18)]; veins = [(rng.uniform(-22, 22), rng.uniform(4, 17), rng.uniform(-2.6, 2.6), rng.uniform(5, 13)) for _ in range(9)]
+    P = [(AX + rng.uniform(-26, 26), SPLIT - t0 + rng.uniform(0, 0.05), rng.uniform(-190, 190), rng.uniform(0, 16), rng.uniform(1.6, 4.4)) for _ in range(40)]
+    veins = [(rng.uniform(-22, 22), rng.uniform(4, 17), rng.uniform(-2.6, 2.6), rng.uniform(5, 13)) for _ in range(9)]
+    up = ASH.Body(SH, ASH.stone(SH, im, on, AX - 38, GY - h + 1), (AX - 38, GY - h, AX + 28, GY), b0, 0.12, 9.0, 0.1, 71, 4, 3, 0.0, 3); G = list(up.grains((OX - 34.0, GY - 34.0), HOME))
+    for _ in range(170): s = rng.choice((-1, 1)); life = rng.uniform(0.16, 0.30); G.append((AX + s * rng.uniform(8, 44), GY - rng.uniform(0, 18), HOME[0] + rng.uniform(-9, 9), HOME[1] + rng.uniform(-9, 9), 1.62 + rng.uniform(0, 0.24), life, rng.normal(3, 12), rng.choice((1, 1, 2, 2, 3, 3, 4)), 1 + (rng.random() < 0.3), 1))
+    G = np.array(G, float)
     for i in range(frames):
-        t = t0 + i / 60; f = Frame(W, H); k = 1 - (1 - min(1.0, max(0.0, (t - b0) / 0.13))) ** 2.4; jolt = 2.4 * math.exp(-16 * (t - PIN)) if t > PIN else 0; x0, y0 = AX - 38, GY - (h - 1) * k + jolt
+        t = t0 + i / 60; f = Frame(W, H); k = 1.0; jolt = 2.4 * math.exp(-16 * (t - PIN)) if t > PIN else 0; x0, y0 = AX - 38, GY - (h - 1) * k + jolt
         if t < SPLIT:
-            paste(f, ANVIL, x0, y0, GY)
+            if t < b0 + 0.26: up.draw(f, t)
+            else: paste(f, ANVIL, x0, y0, GY)
             if t > PIN:
                 u = min(1.0, (t - PIN) / 0.10); c0, c1 = (WHITE, GOLD) if t < PIN + 0.05 else (F3, F2)
                 for y in range(int(h * u)): f.line(x0 + crack[y], y0 + y, x0 + crack[min(h - 1, y + 1)], y0 + y + 1, 3.0 * (0.5 + 0.8 * (t - PIN) / 0.14), 3.0, c1); f.line(x0 + crack[y], y0 + y, x0 + crack[min(h - 1, y + 1)], y0 + y + 1, 1.2, 1.2, c0)
@@ -202,30 +214,39 @@ def anvil(frames=84, t0=0.90):
                 a = s * 34 * (1 - math.exp(-7 * z)); px = AX + s * (15 + 13 * (1 - math.exp(-6 * z))); py = GY - 9 - 16 * math.sin(min(1.0, z / 0.22) * math.pi) + 2
                 g = Frame(W, H); RUIN.put(g, im, half, 38 + s * 13, 11, a, px, py); m = g.a[..., 3] > 0
                 e = np.random.default_rng(3).random((H, W)) * 0.6 + 0.4 * np.abs(g.x - px) / 24; hot = m & (np.abs(g.x - (px - s * 13)) < 5 - 9 * z); g.a[hot] = (*(F3 if z < 0.12 else F2 if z < 0.3 else F1), 255)
-                if gone > 0: g.a[m & (e < gone + 0.16)] = (*ORANGE, 255); g.a[m & (e < gone)] = 0
+                if gone > 0: q = m & (e < gone + 0.2); g.a[q, :3] = ASH.ashen(g.a[q, :3]).astype(np.uint8); g.a[m & (e < gone)] = 0
                 m = g.a[..., 3] > 0; f.a[m] = g.a[m]
-        for x, b, a, v, w1, h1, spin, tone in sl:
-            z = t - b; q = math.radians(a); X, Y = x + math.cos(q) * v * 0.8 * z, GY + math.sin(q) * v * z + 560 * z * z
-            if 0 <= z and Y < GY + 1: RUIN.block(f, X, Y, w1, h1, spin * z, tone)
-        dust(f, t - t0, P, GY, 0.5); out.append(f)
+        dust(f, t - t0, P, GY, 0.5); ASH.fly(f, G, t); out.append(f)
     return out, (OX, float(GY))
 
 
-def hammer(frames=62, t0=1.14):
-    H1, gy = H + 90, GY + 90
-    rng = np.random.default_rng(12); im, on = HAMMER; h, w = on.shape; top = gy - 42.0; out = []; e0 = rng.random((h // 2 + 1, w // 2 + 1)).repeat(2, 0).repeat(2, 1)[:h, :w]
+HANG, DROP = 46, 1.13                                                                                 # how high it is held while the ash settles, and when it comes down
+
+
+def hammer(frames=84, t0=0.98):
+    """Two of the fallen stand on its head with their hands on the haft, and bring it down with their weight."""
+    H1, gy = H + 90, GY + 90; S1 = (H1, W)
+    rng = np.random.default_rng(12); im, on = HAMMER; h, w = on.shape; rest = int(gy - 42 - h); out = []; x0 = int(round(HX - w / 2)); men = [(HX - 19, 0.16, 1.0), (HX + 21, 0.16, 1.0)]
     ring = [(rng.uniform(0, 360), rng.uniform(150, 460), rng.uniform(0.14, 0.40)) for _ in range(96)]; melt = [(rng.uniform(-168, -12), rng.uniform(140, 430), rng.uniform(1.8, 4.2), rng.uniform(0, 0.07)) for _ in range(64)]
+
+    def whole(dy, pose):
+        """The hammer and its men dy over where it comes to rest."""
+        rgb, o = ASH.stone(S1, im, on, x0, rest - dy)(0); rgb, o = rgb.copy(), o.copy()
+        for n, (mx, deep, con) in enumerate(men):
+            a, b = ASH.still(S1, mx, rest - dy + HAFT + 2, pose, deep, con, kind="lift" if pose < 0 else "haul")(0)
+            if n: a, b = a[:, ::-1], b[:, ::-1]; q = int(round(2 * mx - (W - 1))); a, b = np.roll(a, q, 1), np.roll(b, q, 1)                                       # the second faces him
+            rgb[b] = a[b]; o |= b
+        return rgb, o
+    P0, P1 = whole(HANG, 3), whole(0, 4); box = lambda dy: (x0, rest - dy, x0 + w, rest - dy + h); A = ASH.Body(S1, lambda t: P0, box(HANG), t0, 0.12, 9.0, 0.1, 75, 4, 3, 0.0, 2); B = ASH.Body(S1, lambda t: P1, box(0), -9.0, 0.1, PIN + 0.13, 0.19, 76, 4, 3, 0.0, 3)
+    G = np.array(A.grains((HX - 44, gy - 64), HOME) + B.grains((0, 0), (HOME[0], HOME[1] + 90)), float); low = np.arange(H1)[:, None]
     for i in range(frames):
-        t = t0 + i / 60; f = Frame(W, H1); u = min(1.0, (t - t0) / (PIN - t0)); y = top - h - 120 * (1 - u ** 2.3) + (3 * math.exp(-20 * (t - PIN)) if t > PIN else 0); y += 0; gone = max(0.0, (t - PIN - 0.12) / 0.15)
-        if gone < 1:
-            paste(f, HAMMER, HX - w / 2, y, H1); x0, y1 = int(round(HX - w / 2)), int(round(y))
-            if gone > 0:
-                for yy in range(h):
-                    for xx in range(w):
-                        X, Y = x0 + xx, y1 + yy
-                        if on[yy, xx] and 0 <= X < W and 0 <= Y < H1: e = e0[yy, xx] * 0.6 + 0.4 * (h - yy) / h; f.a[Y, X] = (0, 0, 0, 0) if e < gone else (*(WHITE if e < gone + 0.08 else GOLD), 255) if e < gone + 0.24 else f.a[Y, X]
-            if u < 1:
-                for dx in (-32, -19, 19, 32): f.line(HX + dx, y + HAFT - 40 * u - 8, HX + dx, y + HAFT - 2, 0.3, 1.9, WHITE if abs(dx) < 25 else GOLD)
+        t = t0 + i / 60; f = Frame(W, H1); u = min(1.0, max(0.0, (t - DROP) / (PIN - DROP)))
+        if t < DROP: A.draw(f, t)
+        elif t < PIN:
+            d = int(round(HANG * u ** 2.0 - 5 * math.sin(math.pi * min(1.0, u / 0.35)) * (u < 0.35))); rgb, o = P0; q = np.roll(o, d, 0) & (low >= max(0, d)); f.a[q] = np.concatenate([np.clip(np.roll(rgb, d, 0)[q], 0, 255).astype(np.uint8), np.full((q.sum(), 1), 255, np.uint8)], 1); y = rest - HANG + d
+            for dx in (-34, -25, 27, 35): f.line(HX + dx, y + HAFT - 30 * u - 4, HX + dx, y + HAFT - 1, 0.3, 1.8, WHITE if abs(dx) < 28 else STEEL)
+        else: B.draw(f, t)
+        ASH.fly(f, G, t)
         z = t - PIN
         if z >= 0:                                                                                   # the ring of the blow, and what it throws
             cy = gy - 24

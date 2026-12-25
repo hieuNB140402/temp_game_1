@@ -14,7 +14,7 @@ Each move's sheets are added here as the owner reviews the move; make_fx.py keep
   roar_wave, roar_will, roar_ground, blade_burn, war_chop   Battlefield Warcry; blade_run   fire on his blade while he has Atk Up (BastionHud)
   maul_swing, collapse_chop, collapse_sink, bleed_burst   Twin Collapse
   edge_rise, pin_drop, pin_cracks, shield_shards   Triple Ironbreaker
-  heaven_rise, sky_rift, heaven_pillar, seal_*   Heaven's Iron Judgment
+  heaven_rise, sky_rift, heaven_pillar, seal_*   Iron Judgment of the Fallen
   verdict_*   the ultimate, Bastion Verdict
   knee_dust     defeated: the knee slams down on the stones
   step_dust     grit behind each heavy step

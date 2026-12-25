@@ -1,5 +1,6 @@
-"""The two towers of Twin Collapse (review round 3). As he runs, a broken castle stands up out of the haze: a far skyline, and two tall ruined towers before it.
-His shield fells the first: it breaks at the foot, leans over and comes down on the enemy; his sword brings the second down on top of him, storey into storey.
+"""The two towers of Twin Collapse. As he runs, the legion's old castle settles out of the ash that streams off his plate (ash.py): a far skyline, and two tall ruined
+towers before it. His shield strikes and two of the fallen put their shoulders to the first: it breaks at the foot, leans over and comes down on the enemy; his sword
+brings the second down on top of him, storey into storey; then the stones are ash again and go home.
 ruin_far (skyline), ruin_back (the towers while they stand), ruin_front (what falls, the heaps). Origin: the enemy's feet at home.
 Usage: python -I ruin.py <out: assets/sprites/vfx/hero_aldric> [names]"""
 import math
@@ -9,14 +10,16 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
-from castle import NEAR, Part, crown, masonry, slit, wall  # noqa: E402
-from cuts3 import B_WAY, DARK, GOLD, ORANGE, RUST, STOP, WHITE, Frame, dust, path, save, streak  # noqa: E402
+import ash as ASH  # noqa: E402
+from castle import Part, crown, masonry, slit, wall  # noqa: E402
+from cuts3 import B_WAY, GOLD, ORANGE, RUST, STOP, WHITE, Frame, dust, path, save, streak  # noqa: E402
 
 W, H, OX, GY = 232, 132, 190.0, 122
 T0, RISE, HIT, FALL, CUT = 0.16, 0.20, 0.54, 0.80, 1.24
 HAZE = ((52, 61, 74), (66, 76, 90), (78, 89, 103), (92, 104, 117), (110, 122, 134))
 STONE = ((27, 28, 38), (49, 51, 65), (72, 76, 91), (98, 103, 118), (138, 144, 156))
-LIT, DUSTY = (255, 206, 104), (120, 112, 116)
+HAZE, STONE = (tuple(tuple(int(v) for v in np.array(c) * 0.8 + ASH.ashen(c) * 0.2) for c in q) for q in (HAZE, STONE))      # the legion's old walls, with the ash still in them
+SH, COMES, HOME = (H, W), (OX - 126.0, GY - 36.0), (OX - 34.0, GY - 38.0)                             # his plate as he sets out, and where he stands at the end
 
 
 def ruined(w, h, c, seed, over=2, lights=()):
@@ -52,9 +55,9 @@ def chunks(p, n, seed):
     return out
 
 
-def put(f, im, on, cx, cy, ang, px, py, k=1.0, tone=None):
+def put(f, im, on, cx, cy, ang, px, py, k=1.0, tone=None, low=GY + 5):
     """The picture turned by ang about its own (cx, cy), that point at (px, py)."""
-    q = math.radians(ang); c, s = math.cos(q), math.sin(q); dx, dy = f.x - px, f.y - py; u = np.floor(cx + (dx * c + dy * s) / k).astype(int); v = np.floor(cy + (-dx * s + dy * c) / k).astype(int); ok = (u >= 0) & (v >= 0) & (u < on.shape[1]) & (v < on.shape[0]) & (f.y < GY + 5)
+    q = math.radians(ang); c, s = math.cos(q), math.sin(q); dx, dy = f.x - px, f.y - py; u = np.floor(cx + (dx * c + dy * s) / k).astype(int); v = np.floor(cy + (-dx * s + dy * c) / k).astype(int); ok = (u >= 0) & (v >= 0) & (u < on.shape[1]) & (v < on.shape[0]) & (f.y < low)
     m = np.zeros_like(ok); m[ok] = on[v[ok], u[ok]]; f.a[m] = np.concatenate([im[v[m], u[m]], np.full((m.sum(), 1), 255, np.uint8)], 1)
     if tone is not None: f.put(m & tone, WHITE)
 
@@ -66,10 +69,9 @@ CA, CB = chunks(A, 5, 3), chunks(B, 5, 9)
 up = lambda t, b: 1 - (1 - min(1.0, max(0.0, (t - b) / RISE))) ** 2.2
 
 
-def stand(f, p, x, t, b, shake=0.0):
-    n = min(p.h, int(round(p.h * up(t, b)))); w = p.im.shape[1]; x0 = int(round(x - w / 2 + shake)); y0 = GY - n
-    if n <= 0: return
-    a0, a1 = max(0, x0), min(W, x0 + w); m = p.on[:n, a0 - x0:a1 - x0]; f.a[y0:GY, a0:a1][m] = np.concatenate([p.im[:n, a0 - x0:a1 - x0][m], np.full((m.sum(), 1), 255, np.uint8)], 1)
+def raised(p, x, b, seed, t1=9.0, gone=0.26):
+    """A piece of wall that settles out of the ash, course on course, x the middle of its foot."""
+    x0 = int(round(x - p.im.shape[1] / 2)); return ASH.Body(SH, ASH.stone(SH, p.im[:p.h], p.on[:p.h], x0, GY - p.h), (x0, GY - p.h, x0 + p.im.shape[1], GY), b, 0.19, t1, gone, seed, 7, 4, 0.0, 1)
 
 
 def fell(t):
@@ -93,6 +95,9 @@ def drums(f, t):
         if y < GY - 8: put(f, B.im, m, B.im.shape[1] / 2, B.h - mid, a, BX + 3 * math.sin(k * 2.3) * z / 0.1, y)
 
 
+ASHES = tuple(tuple(int(v) for v in ASH.RAMP[n]) for n in range(5))
+
+
 def rubble(rng, x0, x1, n, high, c=STONE):
     """A heap of blocks: (x, y, w, h, tone, which way it leans), the lowest last."""
     out = []
@@ -105,30 +110,35 @@ def block(f, x, y, w, h, r, tone, c=STONE):
 
 
 def ruin_far(frames=118):
-    rng = np.random.default_rng(2); out = []; o = int(OX); parts = [(wall(0, 104, 30, 0, HAZE, 3, [(14, 15), (44, 15), (80, 15)]), o - 110, 0.0), (wall(0, 60, 38, 0, HAZE, 6, [(12, 16), (36, 16)]), o - 14, 0.03), (ruined(15, 58, HAZE, 5, 2, ((7, 16, True),)), o - 118, 0.05), (ruined(17, 70, HAZE, 8, 2, ((8, 18, True), (8, 40, False))), o - 42, 0.02), (ruined(14, 52, HAZE, 12, 2, ((6, 15, True),)), o + 30, 0.06)]
-    P = [(rng.uniform(56, W), rng.uniform(0, 0.2), rng.uniform(-30, 30), rng.uniform(0, 9), rng.uniform(1.2, 3)) for _ in range(40)]; noise = rng.random((H // 3 + 1, W // 5 + 1)).repeat(3, 0).repeat(5, 1)[:H, :W]
+    out = []; o = int(OX); parts = [(wall(0, 104, 30, 0, HAZE, 3, [(14, 15), (44, 15), (80, 15)]), o - 110, 0.0), (wall(0, 60, 38, 0, HAZE, 6, [(12, 16), (36, 16)]), o - 14, 0.03), (ruined(15, 58, HAZE, 5, 2, ((7, 16, True),)), o - 118, 0.05), (ruined(17, 70, HAZE, 8, 2, ((8, 18, True), (8, 40, False))), o - 42, 0.02), (ruined(14, 52, HAZE, 12, 2, ((6, 15, True),)), o + 30, 0.06)]
+    S = [raised(p, x + p.im.shape[1] / 2, T0 + 0.04 + b, 70 + n, CUT + 0.08, 0.22) for n, (p, x, b) in enumerate(parts)]; G = np.array([g for b in S for g in b.grains(COMES, HOME)], float); floor = ASH.pool(SH, 5, OX - 120, OX + 38, GY, T0 + 0.05, CUT + 0.3, 90)
     for i in range(frames):
         t = T0 + i / 60; f = Frame(W, H)
-        for p, x, b in parts: stand(f, p, x + p.im.shape[1] / 2, t, T0 + b)
-        u = (t - CUT - 0.10) / 0.42
-        if u > 0: e = noise * 0.5 + np.clip((f.y - 40) / (GY - 40), 0, 1) * 0.5; f.a[(e < u * 1.05)] = 0          # it goes back into the haze from the top
-        dust(f, t - T0, P, GY, 0.6); out.append(f)
+        for b in S: b.draw(f, t)
+        floor(f, t); ASH.fly(f, G, t); out.append(f)
     return out, (OX, float(GY))
 
 
-def ruin_back(frames=74):
-    rng = np.random.default_rng(6); out = []; P = [(x + rng.uniform(-18, 18), 0.03 + rng.uniform(0, 0.16), rng.uniform(-46, 46), rng.uniform(0, 12), rng.uniform(1.4, 3.8)) for x in (AX, BX) for _ in range(22)]
-    grit = [(BX + rng.uniform(-13, 13), b, rng.uniform(1.2, 2.6)) for b in np.linspace(FALL, CUT, 26)]
+def ruin_back(frames=84):
+    """The two towers; at the foot of the first, two of the fallen who put their shoulders to it as his shield strikes."""
+    rng = np.random.default_rng(6); out = []; TA, TB = raised(A, AX, T0 + 0.06, 81), raised(B, BX, T0 + 0.09, 82); step = lambda t: 13 * min(1.0, max(0.0, (t - HIT + 0.05) / 0.12)) ** 1.6
+    push = lambda n: (lambda t: 0 if t < HIT - 0.10 else 5 if t < HIT + 0.02 else 4 if t < HIT + 0.10 else 5); M = []
+    for n, (dx, y, deep, con) in enumerate(((-46, GY - 4, 0.36, 0.8), (-20, GY, 0.16, 1.0))):
+        def pic(t, n=n, dx=dx, y=y, deep=deep, con=con): return ASH.still(SH, AX + dx + step(t), y, push(n) if n == 0 else int(t > HIT), deep, con, kind="haul" if n == 0 else "kneel")(t)
+        M.append(ASH.Body(SH, pic, (AX + dx - 24, y - 54, AX + dx + 34, y), T0 + 0.08 + 0.03 * n, 0.15, FALL + 0.03 + 0.03 * n, 0.17, 90 + n, 3, 3, 0.0, 2))
+    G = np.array([g for b in (TA, TB, *M) for g in b.grains(COMES, HOME)], float); grit = [(BX + rng.uniform(-13, 13), b, rng.uniform(1.2, 2.6)) for b in np.linspace(FALL, CUT, 26)]
     for i in range(frames):
         t = T0 + i / 60; f = Frame(W, H)
-        if t < CUT - 0.05: stand(f, B, BX, t, T0 + 0.07, 0.8 * math.sin(t * 160) * math.exp(-9 * max(0, t - FALL)) if t > FALL else 0)
-        if t < HIT + 0.012: stand(f, A, AX, t, T0 + 0.03)
+        if t < CUT - 0.05:
+            g = Frame(W, H); TB.draw(g, t); q = int(round(0.8 * math.sin(t * 160) * math.exp(-9 * (t - FALL)))) if t > FALL else 0; g.a = np.roll(g.a, q, 1); m = g.a[..., 3] > 0; f.a[m] = g.a[m]
+        if t < HIT + 0.012: TA.draw(f, t)
         elif t < FALL + 0.015: lean(f, t)
         drums(f, t)
+        for b in M: b.draw(f, t)
         for x, b, r in grit:                                                                         # the second already loses stones
             z = t - b
             if 0 < z < 0.42 and t < CUT: f.disc(x, GY - 80 + 330 * z * z, r, STONE[2])
-        dust(f, t - T0, P, GY, 0.6); out.append(f)
+        ASH.fly(f, G, t); out.append(f)
     return out, (OX, float(GY))
 
 
@@ -138,7 +148,8 @@ def ruin_front(frames=104, t0=0.56):
     st = burst(26, FALL - 0.01, OX - 52, OX + 28, 4, 30, 260) + burst(44, CUT + 0.03, OX - 26, OX + 34, 2, 44, 330)
     sp = [(x, b, rng.uniform(-170, -10), rng.uniform(120, 420), rng.uniform(0.16, 0.42)) for b, x0, x1, n in ((FALL, OX - 40, OX + 20, 26), (CUT + 0.03, OX - 20, OX + 28, 54)) for x in rng.uniform(x0, x1, n)]
     P = [(rng.uniform(OX - 50, OX + 30), FALL - t0 + rng.uniform(0, 0.06), rng.uniform(-150, 110), rng.uniform(0, 26), rng.uniform(2, 6.0)) for _ in range(54)] + [(rng.uniform(OX - 28, OX + 36), CUT + 0.02 - t0 + rng.uniform(0, 0.12), rng.uniform(-230, 150), rng.uniform(0, 44), rng.uniform(2.5, 7.5)) for _ in range(96)]
-    h1, h2 = rubble(rng, OX - 50, OX + 26, 24, 13), rubble(rng, OX - 40, OX + 40, 64, 31); go = [(b, rng.uniform(1.46, 1.74), rng.uniform(-20, 20)) for b in h2]
+    h1, h2 = rubble(rng, OX - 50, OX + 26, 24, 13), rubble(rng, OX - 40, OX + 40, 64, 31); go = [(b, rng.uniform(1.36, 1.54), rng.uniform(-20, 20)) for b in h2]
+    G = np.array([(x + rng.uniform(-w / 2, w / 2), y + rng.uniform(-h / 2, h / 2), HOME[0] + rng.uniform(-9, 9), HOME[1] + rng.uniform(-10, 10), g + rng.uniform(0, 0.04), rng.uniform(0.18, 0.32), rng.normal(4, 13), rng.choice((1, 1, 2, 2, 3, 3, 4)), 1 + (rng.random() < 0.3), 1) for (x, y, w, h, _, _), g, _ in go for _ in range(9)], float)
     for i in range(frames):
         t = t0 + i / 60; f = Frame(W, H)
         if fell(t) >= 0.30 and t < FALL + 0.015: lean(f, t)
@@ -147,10 +158,9 @@ def ruin_front(frames=104, t0=0.56):
         if t >= FALL + 0.02:
             g = min(1.0, (t - b0) / 0.10)
             for n, (x, y, w, h, tone, r) in enumerate(heap):
-                if heap is h2 and t > go[n][1]:                                                       # the stones crumble to embers
-                    z = (t - go[n][1]) / 0.26
-                    if z < 1: f.line(x + go[n][2] * z, y - 34 * z * z, x + go[n][2] * max(0, z - 0.2), y - 34 * max(0, z - 0.2) ** 2, 2.6 * (1 - z), 0.4, GOLD if z < 0.25 else ORANGE if z < 0.6 else RUST)
-                elif n / len(heap) <= g: block(f, x, y, w, h, r, tone)
+                if heap is h2 and t > go[n][1]: continue                                              # the stones are ash again and go home
+                if heap is h2 and t > go[n][1] - 0.05: block(f, x, y, w, h, r, tone, ASHES); continue
+                if n / len(heap) <= g: block(f, x, y, w, h, r, tone)
         for x, y, b, a, v, w, h, spin, r0, tone in st:
             z = t - b
             if z < 0: continue
@@ -159,7 +169,7 @@ def ruin_front(frames=104, t0=0.56):
         for x, b, a, v, life in sp:
             z = t - b
             if 0 <= z < life: q = math.radians(a); g = lambda z: (x + math.cos(q) * v * z, min(GY, GY - 6 + math.sin(q) * v * z + 300 * z * z)); u = z / life; f.line(*g(z), *g(max(0, z - 0.034)), 1.7 * (1 - 0.4 * u), 0.3, WHITE if u < 0.2 else GOLD if u < 0.5 else ORANGE if u < 0.8 else RUST)
-        dust(f, t - t0, P, GY, 0.55); out.append(f)
+        dust(f, t - t0, P, GY, 0.55); ASH.fly(f, G, t); out.append(f)
     return out, (OX, float(GY))
 
 

@@ -30,13 +30,31 @@ def ground(w, h, tint, cx, cy, r):
     return np.array([10, 8, 13]) * (1 - k) + c * k
 
 
-def layer(sid, frame, keep, solo, holes):
+def alone(a, sid, frame):
+    """The film without the hero, laid on this one: the two may be a frame and a shake of the camera apart."""
+    best = None
+    for f in range(frame - 2, frame + 3):
+        b = np.asarray(Image.open('%s_solo/sk_%s/f_%03d.png' % (RAW, sid, f)).convert('RGB')).astype(int)
+        for step, r in ((4, 24), (1, 3)):
+            c = (0, 0) if step == 4 else at[1:]; got = []
+            for dy in range(c[0] - r, c[0] + r + 1, step):
+                for dx in range(c[1] - r, c[1] + r + 1, step): got.append((np.minimum(np.abs(a[60:-60:5, 60:-60:5] - np.roll(b, (dy, dx), (0, 1))[60:-60:5, 60:-60:5]).sum(2), 90).mean(), dy, dx))
+            at = min(got)
+        if best is None or at[0] < best[0]: best = (*at, b, f)
+    print(sid, 'laid on frame', best[4], 'shift', best[1:3], 'rest', round(best[0], 2)); return np.roll(best[3], best[1:3], (0, 1))
+
+
+def layer(sid, frame, keep, solo, holes, own=0, back=1.0):
     a = np.asarray(Image.open('%s/sk_%s/f_%03d.png' % (RAW + ('_solo' if solo else ''), sid, frame)).convert('RGB')).astype(int)
     g = np.median(a[-60:, :200].reshape(-1, 3), 0)   # a dimmed screen has its own black
     m = np.abs(a - g).sum(2) > 7
     lab, n = nd.label(nd.binary_dilation(m, iterations=5))   # pieces that nearly touch belong together
     size = nd.sum(m, lab, range(n + 1)); big = size >= keep
     m &= big[lab]
+    if own: lab, n = nd.label(m); m &= (nd.sum(m, lab, range(n + 1)) >= own)[lab]   # single flakes and chips go, even beside the figure
+    if back < 1:   # men and walls step back so the hero stands out: he is what differs from the film without him (SOLO=1)
+        b = alone(a, sid, frame); q = np.abs(a - b).sum(2) > 24; q = nd.binary_closing(q, iterations=3); lab, n = nd.label(q); q &= (nd.sum(q, lab, range(n + 1)) >= 1500)[lab]
+        a = np.where(q[..., None], a, g + (a - g) * back).astype(int)
     gaps, n = nd.label(~m); size = nd.sum(~m, gaps, range(n + 1))   # the black of an armour or an eclipse is part of the figure
     return a, m | ((size < holes)[gaps] & ~m)
 
@@ -49,7 +67,7 @@ def cut(img, cx, cy, w, h, tw, th):
 
 def one(job):
     sid, tint = job; sp = SPEC[sid]; keep = sp.get('keep', KEEP)
-    a, m = layer(sid, sp['f'], keep, sp.get('solo'), sp.get('holes', 1500)); tint = sp.get('tint', tint)
+    a, m = layer(sid, sp['f'], keep, sp.get('solo'), sp.get('holes', 1500), sp.get('own', 0), sp.get('back', 1.0)); tint = sp.get('tint', tint)
     ys, xs = np.nonzero(m); x0, x1 = np.percentile(xs, [.3, 99.7]); y0, y1 = np.percentile(ys, [.3, 99.7])
     big = sp.get('big') or ((x0 + x1) / 2, (y0 + y1) / 2, min(860, max(340, max(x1 - x0, y1 - y0) * 1.12)))
     sm = sp.get('small') or (big[0], big[1], min(1000, max(big[2] * 1.02, min(y1 - y0, big[2]) * 1.35)))

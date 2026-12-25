@@ -2110,12 +2110,6 @@
       "delayMs": 0,
       "pitchVariance": 0.04
     },
-    "al_storm": {
-      "file": "res://assets/audio/sfx/heroes/hero_aldric_veyr/al_storm.wav",
-      "volumeDb": -5.0,
-      "delayMs": 0,
-      "pitchVariance": 0.04
-    },
     "al_blades": {
       "file": "res://assets/audio/sfx/heroes/hero_aldric_veyr/al_blades.wav",
       "volumeDb": -2.0,
@@ -4058,16 +4052,16 @@
           "start": {
             "layers": [
               {
-                "key": "al_storm",
-                "delayMs": 83
-              },
-              {
                 "key": "al_rush",
                 "delayMs": 100
               },
               {
                 "key": "al_slam",
                 "delayMs": 567
+              },
+              {
+                "key": "al_blades",
+                "delayMs": 600
               },
               {
                 "key": "al_upcut",
@@ -4078,8 +4072,8 @@
                 "delayMs": 933
               },
               {
-                "key": "al_blades",
-                "delayMs": 1067
+                "key": "al_gather",
+                "delayMs": 1100
               },
               {
                 "key": "al_cut",
@@ -4134,7 +4128,7 @@
               },
               {
                 "key": "al_city",
-                "delayMs": 1867
+                "delayMs": 1690
               },
               {
                 "key": "al_giant_cut",

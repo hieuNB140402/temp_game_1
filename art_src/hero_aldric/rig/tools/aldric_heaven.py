@@ -1,4 +1,4 @@
-"""Heaven's Iron Judgment (review round 3): three blows. The shield's point driven into the floor (PLANT, Mountain-Breaking Quake's: aldric_sunder); the edge
+"""Iron Judgment of the Fallen (review round 3): three blows. The shield's point driven into the floor (PLANT, Mountain-Breaking Quake's: aldric_sunder); the edge
 ripped up from the stones to over his helm (RISE, Armor-Rending Edge's: aldric_rip) and held up to the sky, his whole body shaking under the call; then the
 sword is brought down and heaven with it (CUT, the landing of aldric_host's chop, without a leap). Clip "skill_judgment"; its cuts are traced as "hrip", "hcut"."""
 import math

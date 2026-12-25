@@ -17,8 +17,8 @@ Mỗi dòng là một file. Đặt tên file đúng **id** (đuôi tuỳ ý: wav
 
 | | id | Thời điểm (ms) | Khoảnh khắc | Dài | Cảm giác |
 |---|---|---|---|---|---|
-| ★ | `al_rush` | 83; Armor-Rending Edge: 33; Flesh-Splitting Point: 133; Shield Edge Slam: 100; Tempo Ram: 33; Hilt and Point: 83; Mountain-Breaking Quake: 100; Raise the Bulwark: 67; Ironwall Counter: 83; Battlefield Warcry: 483; Twin Collapse: 100; Triple Ironbreaker: 117; Heaven's Iron Judgment: 100; Bastion Verdict: 550 | Lao tới (mọi chiêu) | 0.5 s | gió thấp, rất nhẹ |
-| ★ | `al_cut` | 338; Hilt and Point: 605; Mountain-Breaking Quake: 897; Ironwall Counter: 322; Battlefield Warcry: 1088; Twin Collapse: 1088; Heaven's Iron Judgment: 1388; Bastion Verdict: 1047 | Nhát chém của trường kiếm (slpash_2 của chủ dự án, hạ trầm) | 1.05 s | chém dày, nặng |
+| ★ | `al_rush` | 83; Armor-Rending Edge: 33; Flesh-Splitting Point: 133; Shield Edge Slam: 100; Tempo Ram: 33; Hilt and Point: 83; Mountain-Breaking Quake: 100; Raise the Bulwark: 67; Ironwall Counter: 83; Battlefield Warcry: 483; Twin Collapse: 100; Triple Ironbreaker: 117; Iron Judgment of the Fallen: 100; Bastion Verdict: 550 | Lao tới (mọi chiêu) | 0.5 s | gió thấp, rất nhẹ |
+| ★ | `al_cut` | 338; Hilt and Point: 605; Mountain-Breaking Quake: 897; Ironwall Counter: 322; Battlefield Warcry: 1088; Twin Collapse: 1088; Iron Judgment of the Fallen: 1388; Bastion Verdict: 1047 | Nhát chém của trường kiếm (slpash_2 của chủ dự án, hạ trầm) | 1.05 s | chém dày, nặng |
 | ★ | `al_hit` | 533; Hilt and Point: 800; Ironwall Counter: 517; Bastion Verdict: 1242 | Kiếm vào giáp | 0.7 s | va giáp ngắn, nặng, trong |
 
 ## Bastion Counter (`sk_aldric_counter`)
@@ -32,8 +32,8 @@ Mỗi dòng là một file. Đặt tên file đúng **id** (đuôi tuỳ ý: wav
 | | id | Thời điểm (ms) | Khoảnh khắc | Dài | Cảm giác |
 |---|---|---|---|---|---|
 | ★ | `al_drag` | 100 | Armor-Rending Edge: mũi kiếm cày đá | 0.5 s | thép cào đá trầm |
-| ★ | `al_upcut` | 352; Heaven's Iron Judgment: 710; Bastion Verdict: 1402 | Xé kiếm từ đất lên | 1.05 s | chém ngược rất dày |
-| ★ | `al_rip_armour` | 567; Heaven's Iron Judgment: 933; Bastion Verdict: 1625 | Giáp bị xé, nền đá bật tung | 1.1 s | giáp vỡ, đá nổ trầm, khô |
+| ★ | `al_upcut` | 352; Iron Judgment of the Fallen: 710; Bastion Verdict: 1402 | Xé kiếm từ đất lên | 1.05 s | chém ngược rất dày |
+| ★ | `al_rip_armour` | 567; Iron Judgment of the Fallen: 933; Bastion Verdict: 1625 | Giáp bị xé, nền đá bật tung | 1.1 s | giáp vỡ, đá nổ trầm, khô |
 
 ## Flesh-Splitting Point (`sk_aldric_pierce`)
 
@@ -47,7 +47,7 @@ Mỗi dòng là một file. Đặt tên file đúng **id** (đuôi tuỳ ý: wav
 | | id | Thời điểm (ms) | Khoảnh khắc | Dài | Cảm giác |
 |---|---|---|---|---|---|
 | ★ | `al_bash` | 517; Raise the Bulwark: 533 | Khiên húc trúng | 0.7 s | khối sắt đục, dày |
-| ★ | `al_slam` | 942; Mountain-Breaking Quake: 567; Heaven's Iron Judgment: 567; Raise the Bulwark: 800 | Mũi khiên bổ xuống nền | 1.1 s | sắt nặng, đá nổ trầm, khô |
+| ★ | `al_slam` | 942; Mountain-Breaking Quake: 567; Iron Judgment of the Fallen: 567; Raise the Bulwark: 800 | Mũi khiên bổ xuống nền | 1.1 s | sắt nặng, đá nổ trầm, khô |
 
 ## Tempo Ram (`sk_aldric_ram`)
 
@@ -56,7 +56,7 @@ Mỗi dòng là một file. Đặt tên file đúng **id** (đuôi tuỳ ý: wav
 | ★ | `al_bash_big` | 467; Battlefield Warcry: 933, 1083; Twin Collapse: 533; Bastion Verdict: 958 | Khiên húc mạnh | 0.95 s | khối sắt rất nặng, đá vỡ |
 | ★ | `al_plough` | 550; Ironwall Counter: 717 | Cày trên đá | 0.4 s | sắt và đá nghiến |
 | ★ | `al_heave` | 703; Triple Ironbreaker: 833 | Hất khiên từ dưới lên | 1 s | gió dày, sắt, đá bật |
-| ★ | `al_land` | 1083; Hilt and Point: 1375; Ironwall Counter: 1408; Battlefield Warcry: 1483; Triple Ironbreaker: 1783; Heaven's Iron Judgment: 2200; Bastion Verdict: 3275 | Địch rơi xuống | 0.4 s | giáp đổ nặng, ngắn |
+| ★ | `al_land` | 1083; Hilt and Point: 1375; Ironwall Counter: 1408; Battlefield Warcry: 1483; Triple Ironbreaker: 1783; Iron Judgment of the Fallen: 2200; Bastion Verdict: 3275 | Địch rơi xuống | 0.4 s | giáp đổ nặng, ngắn |
 
 ## Hilt and Point (`sk_aldric_combo`)
 
@@ -77,14 +77,14 @@ Mỗi dòng là một file. Đặt tên file đúng **id** (đuôi tuỳ ý: wav
 | | id | Thời điểm (ms) | Khoảnh khắc | Dài | Cảm giác |
 |---|---|---|---|---|---|
 | ★ | `al_fortress` | 933 | Thành trì trồi lên | 1 s | đất rền, tường đá và cổng khép |
-| ★ | `al_gather` | 1600; Ironwall Counter: 1600 | Sức mạnh thu vào khiên | 0.6 s | gió hút vào, khép nặng |
+| ★ | `al_gather` | 1600; Ironwall Counter: 1600; Iron Judgment of the Fallen: 1100 | Sức mạnh thu vào khiên | 0.6 s | gió hút vào, khép nặng |
 
 ## Bastion Verdict (`sk_aldric_execute`)
 
 | | id | Thời điểm (ms) | Khoảnh khắc | Dài | Cảm giác |
 |---|---|---|---|---|---|
-| ★ | `al_city` | 1867 | Tuyệt kỹ: thành trì trồi lên, rồi lặng một nhịp | 0.6 s | đất rền, tường đá khép |
-| ★ | `al_dim` | 33 | Tuyệt kỹ: nhật thực | 1.1 s | đất rền dâng lên |
+| ★ | `al_city` | 1690 | Tuyệt kỹ: thành trì trồi lên, rồi lặng một nhịp | 0.6 s | đất rền, tường đá khép |
+| ★ | `al_dim` | 33 | Tuyệt kỹ: trời tối, tro bắt đầu rơi | 1.1 s | đất rền dâng lên |
 | ★ | `al_giant_cut` | 2303 | Tuyệt kỹ: đại kiếm của người khổng lồ | 1.3 s | chém cực trầm |
 | ★ | `al_verdict` | 2633 | Tuyệt kỹ: nhát bổ cuối | 2 s | thành vỡ, đá sập, long trời |
 
@@ -117,11 +117,10 @@ Mỗi dòng là một file. Đặt tên file đúng **id** (đuôi tuỳ ý: wav
 | ★ | `al_hammer` | 1383 | Triple Ironbreaker: búa đập | 1 s | khối sắt khổng lồ, không ngân |
 | ★ | `al_molten` | 1533 | Triple Ironbreaker: đe vỡ, sắt lỏng phụt | 1.3 s | nổ đá, lửa phụt |
 
-## Heaven's Iron Judgment (`sk_aldric_heaven`)
+## Iron Judgment of the Fallen (`sk_aldric_heaven`)
 
 | | id | Thời điểm (ms) | Khoảnh khắc | Dài | Cảm giác |
 |---|---|---|---|---|---|
-| ★ | `al_storm` | 83 | Heaven's Iron Judgment: mây kéo tới | 1.2 s | sấm xa, trầm |
-| ★ | `al_blades` | 1067 | Heaven's Iron Judgment: kiếm sắt rơi | 0.6 s | sắt cắm đá nối nhau |
-| ★ | `al_heaven_blow` | 1583 | Heaven's Iron Judgment: đại kiếm giáng | 1.3 s | sét, thép, đá nổ |
-| ★ | `al_pillar` | 1850; Bastion Verdict: 2983 | Cột sáng bùng lên / tàn lửa | 1.2 s | bùng nổ trầm, gầm rồi tắt |
+| ★ | `al_blades` | 600 | Iron Judgment of the Fallen: kiếm của người đã ngã mọc lên | 0.6 s | sắt kéo lên khỏi đá, trầm |
+| ★ | `al_heaven_blow` | 1583 | Iron Judgment of the Fallen: đại kiếm giáng | 1.3 s | sét, thép, đá nổ |
+| ★ | `al_pillar` | 1850; Bastion Verdict: 2983 | Kiếm, thành và khổng lồ vỡ thành tro | 1.2 s | vỡ khô, tro rào rạt hút đi |

@@ -513,7 +513,7 @@ def skills() -> dict:
     k, f, z, d = remap("skill_11_pha_thiet_tam_lien", [(0.0, 0.0833, 0.0, 0.3), (0.0833, 0.1667, 0.3, 0.44), (0.1667, 0.5, 0.44, 0.7),
                                                        (0.5, 0.8333, 0.7, 0.98), (0.8333, 0.9167, 0.98, 1.06), (0.9167, 1.7493, 1.06, 1.85)])
     out["skill_triple"] = _clip(k, f, z, d)
-    # 12 Thiên Tru Thiết Trảm (lunge, impact 440 ms = the shield driven down like a pile), the huge rising cut (0.68 s), the low leap with
+    # 12 Vong Binh Thiết Trảm (lunge, impact 440 ms = the shield driven down like a pile), the huge rising cut (0.68 s), the low leap with
     # the sword high, the falling chop over the top driven into the ground (hit 3, 1.06 s), then back
     k, f, z, d = remap("skill_12_thien_tru_thiet_tram", [(0.0, 0.25, 0.0, 0.36), (0.25, 0.3333, 0.36, 0.44), (0.3333, 0.5, 0.44, 0.6),
                                                          (0.5, 0.5833, 0.6, 0.68), (0.5833, 0.9167, 0.68, 0.98), (0.9167, 1.0, 0.98, 1.06),

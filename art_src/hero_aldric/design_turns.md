@@ -101,7 +101,7 @@ Demo: `build/demo/aldric_dot1/`.
   xám đen), clip `skill_triple` (đâm 0.44 s, móc khiên 0.7 s, bổ ghim sàn qua đầu 1.06 s, LONG_WAY), "bastion": {"atkUpMult": 1.5,
   "shieldToDamage": 0.15}; nền tối 30%, thrust_cone px 9, slash_vertical ngược (cột khí) và px 9, 2 chớp, 2 ring_flat nằm, stone_chunks,
   crack_star. Trong trận: 167; lần sau 217 + 23 (Giáp ảo 156). Demo `build/demo/aldric_skill11/`.
-- Kỹ năng 12 Thiên Tru Thiết Trảm `sk_aldric_heaven` (duyệt 2026-12-20): 9 AP, 1.8667x x 3, 75 Break, lunge (finish 1000, stopPx 340,
+- Kỹ năng 12 Vong Binh Thiết Trảm (tên cũ: Thiên Tru Thiết Trảm) `sk_aldric_heaven` (duyệt 2026-12-20): 9 AP, 1.8667x x 3, 75 Break, lunge (finish 1000, stopPx 340,
   dashGhost), clip `skill_judgment` (khiên 0.44 s, hất 0.68 s, nhảy bổ 1.06 s; khung 0.92 s của gói thay bằng điểm giữa cú bổ qua đầu:
   OVERRIDE), "bastion": {"ignoreDefIfArmorBreak": 0.2, "dmgIfBleed": 0.19 (40% của nhát 3), "breakIfWeak": 20, "dmgIfAtkUp": 0.2}; nền tối
   50%, 3 vòng sóng, 3 chớp. Hàng trạng thái dưới địch giữ trong màn hình. Trong trận: 240; đủ 3 debuff 420. 12 kỹ năng xong.
@@ -131,9 +131,18 @@ Giữ hình 64 x 64. Demo `build/demo/aldric_v3/` (`00_` đến `20b_` là hình
 | `castle.py` | thành trì của Raise the Bulwark |
 | `phalanx.py` | tường khiên và giáo của Ironwall Counter |
 | `men.py` rồi `host.py` | đoàn hiệp sĩ của Battlefield Warcry: `men.py <thư mục rig>` chụp hình Aldric thành `men.npz` |
-| `ruin.py`, `forge.py`, `sky.py` | lâu đài đổ (Twin Collapse); lò rèn, đe, búa (Triple Ironbreaker); trời và đại kiếm (Heaven's Iron Judgment) |
+| `ruin.py`, `forge.py`, `sky.py` | lâu đài đổ (Twin Collapse); lò rèn, đe, búa (Triple Ironbreaker); kiếm của người đã ngã và đại kiếm (Iron Judgment of the Fallen) |
 | `giant.py` rồi `bastion.py` | tuyệt kỹ: `giant.py <thư mục rig>` phóng Aldric to gấp ba thành `giant.npz`; chạy lại nếu dáng `skill_judgment` đổi |
 
 Mỗi script: `python -I <script>.py <assets/sprites/vfx/hero_aldric> <tên...>`. Vẽ xong thì chạy `python -I art_src/enemy_veyrath/fx/pack.py <assets/sprites/vfx/hero_aldric>` (cắt viền trống, một byte mỗi điểm ảnh; hình không đổi, 349 MB còn 51 MB khi mở).
 `make_fx.py` và `smooth.py` là của vòng trước, chỉ còn vài tấm dùng.
 
+## Vòng cốt truyện (duyệt 2026-12-25, PLAN Task 20.139): không có phép thuật, chỉ có quân đoàn đã ngã
+
+Demo `build/demo/aldric_story/` (số lớn nhất của mỗi chiêu là bản duyệt; bản cũ trong `backup_old_aldric.tgz`). Dấu hiệu chung: tro tím rời giáp, lắng từng khối thành tường và người, rồi vỡ thành tro bay về giáp. Không ánh vàng, không trời, không mặt trời.
+
+- `ash.py`: `RAMP` (sáu tông tro), `Body` (một hình và lúc từng khối của nó đến, đi), `still` (lính là hình của chính Aldric chìm trong tro; `kind` = dáng tay không trong `unarmed.npz`: guard, kneel, lift, haul), `fly` (hạt tro), `pool` (tro bò trên nền), `run`.
+- `men.py <thư mục rig>` giờ ghi cả `men.npz` (khung cao hơn, kiếm giơ không bị cắt) và `unarmed.npz`.
+- `sky.py`: `blades` (kiếm mọc lên như bia mộ, lính cúi nắm chuôi), `heaven_sword`. `bastion.py`: `ash_snow`, `bastion` (thành, người trèo chồng lên nhau rồi thành khổng lồ; `CROWD` là người trong thân), `bastion_near`, `verdict_fall`. `greatsword.py`: kiếm của khổng lồ, vẽ từng điểm theo trục của nó nên góc nào cũng sạch.
+- Vẽ xong: `python -I art_src/hero_althea/fx/few.py <vfx/hero_aldric> <tên...>` (256 màu), rồi `pack.py`.
+- Tranh kỹ năng: `calm_spec.py` có thêm `back` (làm dịu mọi thứ không phải hero; cần phim SOLO=1) và `own` (bỏ hạt rời).

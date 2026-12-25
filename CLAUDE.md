@@ -7,7 +7,7 @@ Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
   encryption, safe area). It also says which spec in `docs/ai_specs/` to read for each feature.
 - `.claude/rules/scene-files.md`: before hand-editing `.tscn`, `.tres`, `.uid`, `project.godot` or `export_presets.cfg`.
-- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.138).
+- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.139).
 - `docs/TODO.md`: what is still open, in Vietnamese.
 
 ## Working with the owner
@@ -344,6 +344,7 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
 **Aldric redone (PLAN Task 20.37, 2026-12-24):** round 3 replaces the clips and effects of Task 20.3 and his placeholder sounds. His rules: arm and blade in one line, slim slashes that start with the cut, little blood, forceful blows ("mạnh hơn nữa"), scenery in layers with fine detail;
   soldiers and giants are the hero's own picture. His sounds: heavy but clear (no mud at 170 to 480 Hz), dry, no boots while he runs, and a blade never carries an explosion ("a cannon"); a beat of silence before the biggest blow.
   A hero may have his own parry: `heroes.<id>.parry` in `data/audio.json`. A `hitStop` slows the clip but not the effect sheets: one short one at most, on the last blow. `RigSwap` hides a part by `self_modulate.a`, not `visible`.
+  Since Task 20.139 (2026-12-25) nothing in his skills is magic: walls, ranks, forge, swords and the giant are his fallen legion, out of the violet ash on his plate (`art_src/hero_aldric/fx/ash.py`: `Body`, `still`, flakes that go home to him). No golden light, sky or sun for him; new sheets go through Althea's `few.py`, then `pack.py`.
 
 **The modes checked, a rules button (PLAN Task 20.39, 2026-12-24):** the scroll on the top band opens `RunSheet` (the rules from `RunBook`; only in fights that have some), a tap on the Perfect bar explains it; both pause the fight. Set a mode dialog's title with `ThemeHelper.fit_title`, never `.text`
   (spec 09 section 1). The modes' old smooth effects are all redone in pixels: the two Treasure traps, the Burning Floor, the five Survival auras and the Treasure map (Tasks 20.41, 20.42, 20.44, 20.45; `art_src/traps/`, drawn by `TrapFx`, `AffixFx` and `TreasureMapArt`). A sign over an enemy must show what it does (blood, energy running out), small and slow.

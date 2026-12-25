@@ -1,6 +1,6 @@
 extends SceneTree
 ## Aldric's skill tree on Home (demo capture): a save with Aldric picked, a few nodes bought, three skills equipped, then the tree
-## popup opened and two nodes selected (a branch start and Thiên Tru Thiết Trảm), one picture each.
+## popup opened and two nodes selected (a branch start and Vong Binh Thiết Trảm), one picture each.
 ##   godot --path . --resolution 1080x1920 -s res://tools/rig/aldric_tree_shot.gd -- <out dir>
 
 

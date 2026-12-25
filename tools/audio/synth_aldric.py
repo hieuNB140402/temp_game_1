@@ -31,7 +31,7 @@ LOW_SWOOSH, DEEP_WHOOSH, SCRAPE = 475135, 523978, 530075
 QUAKE, GATE, GATE_B, COLLAPSE, COLLAPSE_B, THUNDER, CROWD = 431859, 528264, 530061, 712918, 845932, 475094, 764158
 ROCK, FALL, DEBRIS, DEEP_EXPLOSION, FIREBALL = 524312, 109360, 703247, 258195, 431174
 HUGE = {"al_hammer", "al_verdict"}
-QUIET = {"al_rush", "al_drag", "al_cut", "al_upcut", "al_plough", "al_land", "al_gather", "al_charge", "al_forge", "al_storm", "al_dim", "al_blades", "al_roar"}   # everything else is a blow and is mixed hotter
+QUIET = {"al_rush", "al_drag", "al_cut", "al_upcut", "al_plough", "al_land", "al_gather", "al_charge", "al_forge", "al_dim", "al_blades", "al_roar"}   # everything else is a blow and is mixed hotter
 
 
 def _owner(name: str) -> np.ndarray:
@@ -138,7 +138,7 @@ def gathered(L, r, pitch=0.8):
 # seconds a cue keeps its force, then how fast it dies (the owner: no echo behind a blow)
 DRY = {"al_counter_hit": (0.11, 0.035), "al_thrust": (0.17, 0.045), "al_tear": (0.24, 0.05), "al_bash_big": (0.11, 0.06), "al_heave": (0.17, 0.07), "al_lance": (0.2, 0.08),
        "al_plough": (0.2, 0.06), "al_spears": (0.18, 0.055), "al_wall": (0.3, 0.09), "al_hammer": (0.26, 0.1), "al_crush": (0.22, 0.13), "al_heaven_blow": (0.2, 0.12),
-       "al_tower": (0.28, 0.12), "al_ruin": (0.42, 0.16), "al_molten": (0.26, 0.14), "al_pillar": (0.3, 0.16), "al_verdict": (0.55, 0.2), "al_city": (0.36, 0.06), "al_fortress": (0.55, 0.12)}
+       "al_tower": (0.28, 0.12), "al_ruin": (0.42, 0.16), "al_molten": (0.26, 0.14), "al_pillar": (0.34, 0.18), "al_verdict": (0.55, 0.2), "al_city": (0.36, 0.06), "al_fortress": (0.55, 0.12)}
 
 
 def dried(x, hold, tau):
@@ -220,7 +220,7 @@ def build(cid: str, L: float, r) -> np.ndarray:
             place(o, shape(take(ROCK, 0.0, 0.5, 0.6, 90, 2600), 0.03, 0.06), t, 0.6 * g)
     elif cid == "al_gather":
         place(o, gathered(L, r), 0)
-    elif cid == "al_wall":   # iron shields drop out of the sky and stand
+    elif cid == "al_wall":   # the fallen stand up and stamp their iron shields down
         for t, g in ((0.0, 1.0), (0.055, 0.7), (0.11, 0.85), (0.17, 0.6)):
             place(o, shield(0.6, r, 1.1), t, 0.6 * g)
         place(o, rock(L, r, 1.5), 0.0, 0.8)
@@ -262,21 +262,23 @@ def build(cid: str, L: float, r) -> np.ndarray:
     elif cid == "al_molten":   # the anvil splits, molten iron goes up
         place(o, rock(L, r, 1.7), 0, 0.9)
         place(o, shape(take(FIREBALL, 0.0, 1.4, 0.7, 90, 4200), 0.16, 0.2, 0.012), 0.01, 1.0)
-    elif cid == "al_storm":   # clouds close over the field
-        place(o, take(THUNDER, 0.8, 0.8 + L * 0.7, 0.7, 45, 900, 0.25, L * 0.6), 0, 0.8)
-        place(o, rumble(L, 0.3, 2.0, 300), 0, 0.4)
-    elif cid == "al_blades":   # iron swords fall and stand in the floor, the far ones first
-        for i in range(6):
-            place(o, armour(0.4, r, 0.7 + 0.08 * i, 0.3), 0.02 + 0.062 * i, 0.3 + 0.09 * i)
-            place(o, shape(take(ROCK, 0.05 * i, 0.4 + 0.05 * i, 0.8, 120, 2800), 0.02, 0.03), 0.02 + 0.062 * i, 0.25 + 0.08 * i)
+    elif cid == "al_blades":   # the swords of the fallen come up out of the floor round him: iron drawn along stone, deep, one after the other
+        place(o, rumble(L, 0.18, 1.6, 500), 0, 0.55)
+        for i in range(5):
+            t = [0.0, 0.05, 0.09, 0.15, 0.2][i]
+            place(o, take(SCRAPE, 0.12 + 0.13 * i, 0.42 + 0.13 * i, 0.5 + 0.05 * i, 140, 2600, 0.03, 0.12, 0.07), t, 0.55)
+            place(o, shape(take(ROCK, 0.05 * i, 0.4 + 0.05 * i, 0.7, 110, 2600), 0.03, 0.05), t, 0.45)
+        place(o, shape(take(IRON, 0.05, 0.5, 0.62, 80, 1400), 0.05, 0.06), 0.27, 0.7)
     elif cid == "al_heaven_blow":   # the great sword nails him to the ground
         place(o, armour(L, r, 1.9, 0.9), 0, 0.8)
         place(o, shape(take(THUNDER, 0.1, 1.4, 0.8, 60, 5200), 0.1, 0.14, 0.002), 0, 0.9)
         place(o, rock(L, r, 2.1), 0, 1.0)
-    elif cid == "al_pillar":   # it bursts into light: drawn in, opens, roars, dies
-        place(o, mix.voidblast(L, r, 1.3), 0, 1.0)
-        place(o, rock(L, r, 1.2), 0.01, 0.4)
-    elif cid == "al_dim":   # the sun goes out
+    elif cid == "al_pillar":   # sword, wall and giant break into ash: one dull break, then a dry rush of grains drawn away to him. No light, no roar
+        place(o, rock(L, r, 1.5), 0, 0.9)
+        place(o, shape(take(COLLAPSE_B, 0.5, 0.5 + L, 0.9, 120, 5200), 0.12, 0.20, 0.004), 0.0, 0.9)
+        place(o, take(DEBRIS, 0.1, 0.1 + L * 0.8, 1.15, 500, 6500, 0.06, L * 0.5, 0.3), 0.03, 0.45)
+        place(o, take(DEEP_WHOOSH, 0.0, 0.8, 0.8, 80, 1800, 0.05, 0.3), 0.06, 0.6)
+    elif cid == "al_dim":   # the sky darkens, the ash begins to fall
         place(o, rumble(L, L * 0.55, 1.0, 420), 0, 0.8)
         place(o, take(THUNDER, 1.0, 1.0 + L * 0.6, 0.6, 45, 500, L * 0.5, L * 0.4), 0, 0.5)
     elif cid == "al_giant_cut":   # the giant's sword: his own cut, an octave down

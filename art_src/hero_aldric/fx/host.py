@@ -1,5 +1,5 @@
-"""The host of Battlefield Warcry (review round 3; the men are stills of the hero himself for now, men.py; knight() draws the first version's own soldiers): they rise in three ranks behind him out of the mist, lift their weapons at his roar, then charge
-with him: rank by rank they break on the enemy in embers. Origin: his place at home.
+"""The host of Battlefield Warcry: the fallen of his legion (stills of the hero himself, men.py; ash.py for the ash). They get up behind him in three ranks out of the
+ash on his plate, without being called, lift their swords with him, then charge: rank by rank they break on the enemy and go home as ash. Origin: his place at home.
 Usage: python -I host.py <out: assets/sprites/vfx/hero_aldric> [names]"""
 import math
 import sys
@@ -8,10 +8,11 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
+import ash as ASH  # noqa: E402
 from cuts3 import B_WAY, DARK, GOLD, ORANGE, RUST, STEEL, STOP, WHITE, Frame, dust, path, save, streak  # noqa: E402
 
 W, H, OX, GY = 244, 142, 54.0, 130
-T0, GO, FOE = 0.17, 0.52, OX + 148.0                                                         # the sheet's start, the charge, where the enemy stands
+T0, GO, FOE = 0.04, 0.52, OX + 148.0                                                         # the sheet's start, the charge, where the enemy stands
 FAR = dict(rim=(38, 45, 58), deep=(54, 63, 78), dark=(66, 76, 92), mid=(82, 93, 109), lit=(108, 120, 134), cloth=(112, 116, 122), shade=(92, 98, 108), trim=(104, 98, 104), eye=(206, 176, 120))
 MID = dict(rim=(27, 30, 42), deep=(44, 48, 64), dark=(58, 63, 80), mid=(80, 86, 104), lit=(122, 130, 146), cloth=(154, 148, 136), shade=(116, 112, 110), trim=(134, 98, 80), eye=(255, 204, 110))
 NEAR = dict(rim=(18, 17, 26), deep=(38, 36, 50), dark=(56, 53, 69), mid=(82, 79, 97), lit=(142, 142, 158), cloth=(208, 190, 152), shade=(158, 138, 112), trim=(176, 100, 56), eye=(255, 228, 140))
@@ -43,7 +44,7 @@ def knight(f, x, y, c, s, ph, run, up, kind, seed, wave):
     for x0, y0, x1, y1, w0, w1, col in P: f.line(x0, y0, x1, y1, w0, w1, col)
 
 
-MEN = np.load(HERE / "men.npz"); FOG = ((np.array((104, 116, 130.0)), 0.74, 0.5), (np.array((78, 86, 104.0)), 0.60, 0.68), (np.array((52, 56, 72.0)), 0.46, 1.0))      # haze, how deep in it, contrast
+MEN = np.load(HERE / "men.npz"); FOG = ((np.array((100, 100, 118.0)), 0.74, 0.5), (np.array((80, 72, 94.0)), 0.60, 0.68), (np.array((58, 48, 68.0)), 0.42, 1.0))      # haze, how deep in it, contrast
 
 
 def man(f, x, y, rank, still, wave, flag):
@@ -63,68 +64,54 @@ def man(f, x, y, rank, still, wave, flag):
     f.a[p:q, a:b][m] = np.concatenate([np.clip(rgb, 0, 255).astype(np.uint8)[m], np.full((m.sum(), 1), 255, np.uint8)], 1)
 
 
-def host(frames=76):
-    rng = np.random.default_rng(8); men = []; out = []; noise = rng.random((H, W)); noise = (noise + np.roll(noise, 1, 0) + np.roll(noise, 1, 1)) / 3; noise = (noise - noise.min()) / (noise.max() - noise.min())
-    for k in range(6): men.append((0, -38 + 24 * k + rng.uniform(-2, 2), GY - 10, FAR, 1.0, 2 if k in (1, 4) else 1, 0.05 + 0.02 * abs(k - 2), 0.10 + 0.012 * k))
-    for k in range(5): men.append((1, -50 + 27 * k + rng.uniform(-2, 2), GY - 5, MID, 1.0, 2 if k == 1 else 1, 0.02 + 0.02 * abs(k - 2), 0.05 + 0.014 * k))
-    for k in range(3): men.append((2, (-36, 34, 60)[k], GY, NEAR, 1.0, 1, 0.02 * k, 0.01 + 0.02 * (2 - k)))
-    men = [m + (rng.uniform(0, 6), n) for n, m in enumerate(men)]; mist = [(rng.uniform(4, W * 0.62), rng.uniform(0, 0.16), rng.uniform(-30, 30), rng.uniform(0, 10), rng.uniform(1.6, 3.8)) for _ in range(54)]
+def host(frames=100):
+    """Each of the fallen settles out of the ash before he has lifted his sword (nobody calls them), lifts his own, charges, and breaks on the enemy into ash that goes home."""
+    rng = np.random.default_rng(8); men = []; out = []; N3 = rng.random((H // 3 + 2, W)).astype(float)
+    for k in range(6): men.append((0, -38 + 24 * k + rng.uniform(-2, 2), GY - 10, FAR, 1.0, 2 if k in (1, 4) else 1, 0.09 + 0.02 * abs(k - 2), 0.10 + 0.012 * k))
+    for k in range(5): men.append((1, -50 + 27 * k + rng.uniform(-2, 2), GY - 5, MID, 1.0, 2 if k == 1 else 1, 0.05 + 0.02 * abs(k - 2), 0.05 + 0.014 * k))
+    for k in range(3): men.append((2, (-36, 34, 60)[k], GY, NEAR, 1.0, 1, 0.03 + 0.02 * k, 0.01 + 0.02 * (2 - k)))
+    men = [m + (rng.uniform(0, 6), n) for n, m in enumerate(men)]
     PUSH = [(0.895, 0), (0.915, 46), (0.96, 78), (1.01, 86), (1.04, 104), (1.10, 114), (1.16, 126), (1.25, 128)]; thr = lambda t: FOE - 27 + float(np.interp(t, *zip(*PUSH))) / 4.963
     turn = {m[9]: k for k, m in enumerate(sorted(men, key=lambda m: -m[1]))}; hits = [(m, 0.935 + 0.265 * turn[m[9]] / (len(men) - 1)) for m in men]; end = {m[9]: b for m, b in hits}                       # he first, then they, one upon another
     where = lambda m, t: OX + m[1] + (thr(end[m[9]]) - OX - m[1]) * (max(0.0, t - GO - m[7]) / (end[m[9]] - GO - m[7])) ** 1.35
-    burst = [(thr(b) + 6 + rng.uniform(-5, 5), m[2] - rng.uniform(6, 44) * m[4], b + rng.uniform(0, 0.03), rng.uniform(-62, 40), rng.uniform(60, 300), rng.uniform(0.16, 0.40)) for m, b in hits for _ in range(17)]
-    feet = [(where(m, b), b - T0, rng.uniform(-40, 0), rng.uniform(0, 7), rng.uniform(1.0, 2.4)) for m, e in hits if m[0] for b in np.arange(GO + 0.08, e, 0.05)]
+    sparks = [(thr(b) + 6 + rng.uniform(-5, 5), m[2] - rng.uniform(16, 40), b + rng.uniform(0, 0.03), rng.uniform(-62, 40), rng.uniform(60, 280), rng.uniform(0.12, 0.26)) for m, b in hits for _ in range(6)]             # their steel on his hide
+    feet = [(where(m, b), b - T0, rng.uniform(-40, 0), rng.uniform(0, 7), rng.uniform(1.0, 2.4)) for m, e in hits if m[0] for b in np.arange(GO + 0.08, e, 0.05)]; G = []
+    for m, b in hits:
+        x, y = OX + m[1], m[2]
+        for _ in range(95): z = rng.uniform(0, 52); life = rng.uniform(0.12, 0.24); G.append((OX + rng.uniform(-9, 9), GY - 38 + rng.uniform(-10, 10), x + rng.normal(0, 9), y - z, T0 + m[6] + 0.15 * z / 52 - life + rng.uniform(0, 0.04), life, rng.normal(0, 9), rng.choice((1, 2, 2, 3, 3, 4)), 1 + (rng.random() < 0.3), 0))
+        for _ in range(120): x, z = thr(b), rng.uniform(0, 52); life = rng.uniform(0.26, 0.52); G.append((x + rng.normal(2, 9), y - z, thr(1.6) - 34 + rng.uniform(-9, 9), GY - 38 + rng.uniform(-10, 10), b + rng.uniform(-0.03, 0.09), life, rng.normal(14, 22), rng.choice((1, 1, 2, 2, 3, 3, 4)), 1 + (rng.random() < 0.3), 1))
+    G = np.array(G, float); floor = ASH.pool((H, W), 12, OX - 52, OX + 90, GY, T0 + 0.02, GO + 0.16, 80)
     for i in range(frames):
-        t = T0 + i / 60; f = Frame(W, H); last = 0
+        t = T0 + i / 60; f = Frame(W, H); floor(f, t)
         for m, b in hits:
-            rank, x0, y, c, s, kd, rise, late, seed, n = m
-            if t < T0 + rise or t > b + 0.10: continue
-            u = min(1.0, (t - T0 - rise) / 0.17); k = 1 - (1 - u) ** 2.4; 
-            g = Frame(W, H); go = t - GO - late; pose = int(t * 22 + seed) % 4 if go < -0.03 else 4 if go < 0.05 else 5 + int((go - 0.05) * 50 + seed) % 14
-            man(g, where(m, t), y + 60 * (1 - k), rank, pose, t + seed, kd == 2); g.a[int(y) + 1:, :, 3] = 0; on = g.a[..., 3] > 0
-            if u < 1: e = noise * 0.5 + np.clip((g.y - y + 46 * s * (0.15 + 1.05 * u)) / 60, 0, 1); g.a[on & (e < 0.16 * (1 - u))] = 0
-            v = (t - b) / 0.10
-            if v > -0.3:                                                                             # he breaks, from the front backwards
-                e = noise * 0.55 + np.clip((thr(b) + 12 - g.x) / 34, 0, 1); hot = on & (e < v + 0.36); g.a[hot] = (*GOLD, 255); g.a[on & (e < v + 0.18)] = (*WHITE, 255); g.a[on & (e < v)] = 0
-            m1 = g.a[..., 3] > 0; f.a[m1] = g.a[m1]
-        for x, y, b, a, v, life in burst:
+            rank, x0, y, c, s, kd, rise, late, seed, n = m; age = t - T0 - rise
+            if age < 0 or t > b + 0.12: continue
+            g = Frame(W, H); go = t - GO - late; pose = 4 if age < 0.13 else int(t * 22 + seed) % 4 if go < -0.03 else 4 if go < 0.05 else 5 + int((go - 0.05) * 50 + seed) % 14; x = where(m, t); up = 9 * (1 - min(1.0, age / 0.17)) ** 2
+            man(g, x, y + up, rank, pose, t + seed, kd == 2); g.a[int(y) + 1:, :, 3] = 0; on = g.a[..., 3] > 0
+            col = ((g.x - x + 300) // 3).astype(int) % W; row = (g.y // 3).astype(int); nz = N3[row, (col + n * 13) % W]; z = np.clip((y - row * 3) / 60.0, 0, 1)
+            a = age - 0.15 * (0.7 * z + 0.3 * nz); l = b + 0.12 * (0.55 * nz + 0.45 * np.clip((thr(b) + 14 - g.x) / 40, 0, 1)) - t; on &= (a >= 0) & (l > 0)                     # settles from the foot up; breaks from the front backwards
+            k = np.round(np.clip(np.minimum((a - 0.04) / 0.08, l / 0.05), 0, 1) * 3) / 3 * 0.8; rgb = g.a[..., :3].astype(float); rgb = rgb * k[..., None] + ASH.ashen(rgb) * (1 - k[..., None]); f.a[on] = np.concatenate([rgb[on].astype(np.uint8), np.full((on.sum(), 1), 255, np.uint8)], 1)
+        for x, y, b, a, v, life in sparks:
             z = t - b
-            if 0 <= z < life: q = math.radians(a); p = lambda z: (x + math.cos(q) * v * (z - 0.7 * z * z), y + math.sin(q) * v * z - 26 * z); u = z / life; f.line(*p(z), *p(max(0, z - 0.034)), 1.8 * (1 - 0.5 * u), 0.3, WHITE if u < 0.18 else GOLD if u < 0.5 else ORANGE if u < 0.8 else RUST)
-        dust(f, t - T0, mist, GY, 0.7); dust(f, t - T0, feet, GY, 0.4); out.append(f)
+            if 0 <= z < life: q = math.radians(a); p = lambda z: (x + math.cos(q) * v * (z - 0.7 * z * z), y + math.sin(q) * v * z + 120 * z * z); u = z / life; f.line(*p(z), *p(max(0, z - 0.03)), 1.5 * (1 - 0.5 * u), 0.3, WHITE if u < 0.3 else GOLD if u < 0.6 else ORANGE)
+        ASH.fly(f, G, t); dust(f, t - T0, feet, GY, 0.4); out.append(f)
     return out, (OX, float(GY))
 
 
-def roar():
-    """The cry itself: three slim torn arcs of air thrown out of the helm to both sides, grit driven off along the floor. Origin: his place at home."""
-    rng = np.random.default_rng(31); W1, H1, ox, gy = 220, 116, 84.0, 104.0; cx, cy = ox + 2, gy - 48; out = []; arcs = [(0.0, 118, 2.6), (0.09, 104, 2.2), (0.18, 112, 2.4), (0.27, 96, 1.8)]; cut = [rng.uniform(0, 1, 60) for _ in arcs]
-    P = [(ox + s * rng.uniform(8, 20), rng.uniform(0, 0.3), s * rng.uniform(70, 210), rng.uniform(0, 8), rng.uniform(1.0, 2.8)) for s in (-1, 1) for _ in range(26)]
-    for i in range(44):
-        t = i / 60; f = Frame(W1, H1)
-        for (b, big, w0), cc in zip(arcs, cut):
-            u = (t - b) / 0.34
-            if not 0 <= u < 1: continue
-            r = 10 + big * (1 - (1 - u) ** 2.0); col = WHITE if u < 0.35 else GOLD if u < 0.65 else ORANGE; w = w0 * (1 - 0.7 * u)
-            for k in range(60):
-                if cc[k] < u * 1.15 - 0.15: continue
-                a0, a1 = [math.radians(-206 + 232 * z / 60) for z in (k, k + 1)]; j = 1 + 0.03 * math.sin(k * 2.4 + b * 40); f.line(cx + r * j * math.cos(a0), cy + r * j * math.sin(a0) * 0.8, cx + r * j * math.cos(a1), cy + r * j * math.sin(a1) * 0.8, w, w, col)
-        dust(f, t, P, gy, 0.42); out.append(f)
-    return out, (ox, gy)
-
-
 def warcut():
-    """The chop: a slim burning sickle from over his helm to the stones, flames licking off its back. Origin: the enemy's feet."""
+    """The chop: a slim sickle of hot steel from over his helm to the stones, ash torn off its back. Origin: the enemy's feet."""
     W1, H1, ox, gy = 150, 132, 100.0, 118.0; T, P, d = path("warcut", ox, gy, 35.0 + B_WAY + STOP); out = []; rng = np.random.default_rng(4); lick = [(rng.uniform(0.15, 0.98), rng.uniform(5, 15), rng.uniform(0, 0.07), rng.uniform(-0.5, 0.5)) for _ in range(30)]; total = 1.0
     for i in range(26):
         t = 1.215 + i / 60; f = Frame(W1, H1); head = float(np.interp(t + 0.02, T, d)); u = min(1.0, max(0.0, (t - 1.30) / 0.22)); tail = 0.95 * u ** 0.8
         for z, l, b, k in lick:
             if tail < z < head:
-                j = min(len(P) - 2, max(1, int(np.searchsorted(d, z)))); x, y = P[j]; dx, dy = P[j + 1][0] - P[j - 1][0], P[j + 1][1] - P[j - 1][1]; n = math.hypot(dx, dy) or 1; q = l * (0.5 + 0.8 * u) * abs(math.sin(t * 30 + z * 20)); f.line(x, y, x + dy / n * q - dx / n * q * 0.7, y - dx / n * q - dy / n * q * 0.7 - 6 * u, 3.0 * (1 - 0.6 * u), 0.3, ORANGE if u < 0.45 else RUST)
+                j = min(len(P) - 2, max(1, int(np.searchsorted(d, z)))); x, y = P[j]; dx, dy = P[j + 1][0] - P[j - 1][0], P[j + 1][1] - P[j - 1][1]; n = math.hypot(dx, dy) or 1; q = l * (0.5 + 0.8 * u) * abs(math.sin(t * 30 + z * 20)); f.line(x, y, x + dy / n * q - dx / n * q * 0.7, y - dx / n * q - dy / n * q * 0.7 - 6 * u, 3.0 * (1 - 0.6 * u), 0.3, tuple(int(v) for v in ASH.RAMP[3 if u < 0.45 else 2]))
         if head - tail > 0.06: streak(f, P, tail, head, 4.6 * (1 - u) ** 0.7 + 0.3, ((RUST if u > 0.5 else ORANGE, 1.0), (GOLD, 0.76), (WHITE if u < 0.55 else GOLD, 0.46)))
         out.append(f)
     return out, (ox, gy)
 
 
 if __name__ == "__main__":
-    for name in ("host", "roar", "warcut"):
+    for name in ("host", "warcut"):
         if len(sys.argv) > 2 and name not in sys.argv[2:]: continue
         fr, piv = globals()[name](); save(Path(sys.argv[1]), name, fr, 60.0, piv)

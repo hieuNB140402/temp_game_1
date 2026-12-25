@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ditb6pe15r2mp"
-path="res://.godot/imported/sheet.png-aa4d604e11fefa991e5a2a57ce24a9ca.ctex"
+uid="uid://cdbn8tdwelmst"
+path="res://.godot/imported/sheet.png-a31a2581cd6db6226c67fd3368352c3a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/vfx/hero_aldric/sky_near/sheet.png"
-dest_files=["res://.godot/imported/sheet.png-aa4d604e11fefa991e5a2a57ce24a9ca.ctex"]
+source_file="res://assets/sprites/vfx/hero_aldric/ash_snow/sheet.png"
+dest_files=["res://.godot/imported/sheet.png-a31a2581cd6db6226c67fd3368352c3a.ctex"]
 
 [params]
 

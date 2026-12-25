@@ -9,7 +9,7 @@ extends SceneTree
 ##           a basic attack; every hit dodged; the Bleed ticks show as the enemy's turns start.
 ##   ult     skills 2 and 1 (Bleed, Armor Break), skill 3 on a gauge one short of full (Weak, the Break: staggered), then EXECUTE: the
 ##           ultimate Phán Quyết Thành Lũy (+15% for each of the three debuffs), after it Armor Break 1 and Shield 15%; the Gargoyle at 3000 HP (it stands)
-##   heaven  skill 12 Thiên Tru Thiết Trảm plain, skills 2, 3, 1 (Bleed, Weak, Armor Break), skill 12 again with all three on (more defence
+##   heaven  skill 12 Vong Binh Thiết Trảm plain, skills 2, 3, 1 (Bleed, Weak, Armor Break), skill 12 again with all three on (more defence
 ##           ignored, +Bleed damage, +20 Break); AP filled to 9, the Gargoyle at 1500 HP
 ##   triple  skill 11 Phá Thiết Tam Liên plain, skill 7 (Shield + Atk +20%), skill 11 again: Atk Up x1.5 and the Shield spent as damage;
 ##           AP filled to 9, the Gargoyle at 1200 HP

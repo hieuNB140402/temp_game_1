@@ -68,7 +68,7 @@ amount the gear is short or long. The ladder is linear in gear level on purpose;
 `godot --headless --path . -s tools/sim/combat_sim.gd -- <measure|solve|refine> <fights> <sigma> <aldric|samurai> [stages|all] [out json] [gauge "B=..,A=..,S=.."] [hp override]`
 (env `SIMSEED`): the real `BattleFSM` without a scene; a bot picks skills and answers every enemy hit with a tap offset from the impact by N(0, sigma) ms (Dodge for
 hits that cannot be parried; the FSM's own timing decides; env `DODGE=all`: a player who dodges everything). **sigma 90 is the reference player** (about 9 hits in 10 parried), 60 an expert, 130 a casual player.
-Aldric's bot fights with Lưỡi Cắt Rách Giáp, Liên Kích Cán & Mũi, Song Trảm Đổ Sập and Thiên Tru Thiết Trảm, spending AP as it comes; the samurai's with the 6-skill
+Aldric's bot fights with Lưỡi Cắt Rách Giáp, Liên Kích Cán & Mũi, Song Trảm Đổ Sập and Vong Binh Thiết Trảm, spending AP as it comes; the samurai's with the 6-skill
 build of `karma_sim.gd`; both take EXECUTE when it is offered. "Actions" are the hero's decisions in a fight won (EXECUTE counts; the counterattack after a fully
 parried enemy turn does not, and it is a large part of the damage).
 - **atkScale** is analytic: the enemy's attack table against the hero's stats of that stage gives the share of Max HP one undefended attack takes; the scale makes it

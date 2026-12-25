@@ -1,4 +1,4 @@
-"""Heaven's Iron Judgment (the owner's call, 2026-12-22): the heavy steps, the shield's point into the floor (0.56 s), a great cut ripped up across the
+"""Iron Judgment of the Fallen (the owner's call, 2026-12-22): the heavy steps, the shield's point into the floor (0.56 s), a great cut ripped up across the
 enemy (0.84 s), the sword held up to the sky while the clouds tear (0.98 to 1.24 s), then the chop that brings the iron pillar down (1.34 s).
 Clip "skill_judgment"."""
 import math
