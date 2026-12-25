@@ -1,7 +1,7 @@
 extends SceneTree
 ## Headless tests for Syzareth, the Joined Eclipse (data/enemies.json "enemy_syzareth", approved 2026-12-24), the last boss (5-5): his data (stats from a sim, seven attacks, which of
 ## them belong to which state, gold that can be parried and silver that can only be dodged), clips, sheets and points, his Vietnamese, sounds, ARCHIVE page and place, his turns, the
-## change of state at half his life (Syzygy is his next attack, "awaken" fills its hold), his two sets of pictures, and the Bounty that fields him after 5-5.
+## change of state at half his life (a scene of its own, "awaken": no attack, no turn used up; Syzygy is rolled like the others, the most often), his two sets of pictures, and the Bounty that fields him after 5-5.
 ##   godot --headless --path . -s tests/test_syzareth.gd        (prints SYZARETHTEST pass=N fail=M)
 var ok: int = 0
 var bad: int = 0
@@ -72,6 +72,7 @@ func _initialize() -> void:
 	test_turns()
 	test_phase()
 	await test_forms()
+	await test_practice()
 	if fsm != null: fsm.queue_free()
 	await process_frame
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://syzareth_test_tmp.dat"))
@@ -185,13 +186,48 @@ func test_phase() -> void:
 	chk("the first state rolls its four moves", seen.size() == 4 and not seen.has("hands") and not seen.has("halves") and not seen.has("syzygy"))
 	seen.clear()
 	for i: int in 200: seen[str(CombatFormula.roll_weighted_attack(fsm.enemy_data["attacks"], 2)["id"]).trim_prefix("atk_syzareth_")] = true
-	chk("the second state rolls its four, never the opener", seen.size() == 4 and not seen.has("hunt") and not seen.has("closing") and not seen.has("syzygy"))
+	chk("the second state rolls its five, Syzygy among them", seen.size() == 5 and not seen.has("hunt") and not seen.has("closing") and seen.has("syzygy"))
+	var w: Dictionary = {}
+	for k: String in ["through", "devour", "hands", "halves", "syzygy"]: w[k] = float(attack(k)["weight"])
+	chk("Syzygy is two in five of them", absf(float(w["syzygy"]) / (w.values() as Array).reduce(func(a: float, b: float) -> float: return a + b) - 0.4) < 0.01)
+	chk("it brings no change of form with it", not attack("syzygy").has("opener") and not attack("syzygy").has("holdMs") and not attack("syzygy").has("prelude"))
+	var said: Array = []
+	var note: Callable = func(clip: String) -> void: said.append(clip)
+	root.get_node("EventBus").connect("enemy_form_changing", note)
+	var clip_ms: float = float(((_json(RIG)["anims"] as Dictionary)["awaken"] as Dictionary).get("duration", 0.0)) * 1000.0
 	fsm.enemy_hp = int(fsm.enemy_max_hp * 0.5) + 1
 	fsm.submit_player_action(str(fsm.hero_data["basicAttackId"]))
+	var t: Array = _to_attack()
+	chk("half his life: he changes first, as long as the clip, and only then his turn begins (%d ms)" % int(t[0]), fsm.enemy_phase == 2 and said == ["awaken"] and int(t[0]) >= int(clip_ms) + EnemyMoves.REST_MS and int(t[0]) < int(clip_ms) + 1400)
+	chk("nothing hits the hero meanwhile, and the attack is one of the second state", int(t[1]) == 0 and int(fsm.active_attack.get("phase", 1)) <= 2 and int(fsm.active_attack.get("maxPhase", 99)) >= 2)
+	chk("the change uses up no turn of his", fsm.moves.turns == 1 and fsm.hit_index == 0)
+	while fsm.current_state != BattleFSM.State.PLAYER_DECISION: fsm.step_combat(10)
+	fsm.skip_turn()
+	t = _to_attack()
+	chk("once only: his next turn comes after the usual rest (%d ms)" % int(t[0]), said.size() == 1 and int(t[0]) <= EnemyMoves.REST_MS + 40)
+	fresh(); said.clear()   # the same blow staggers him: he changes when he has a turn again
+	while fsm.current_state != BattleFSM.State.PLAYER_DECISION: fsm.step_combat(10)
+	fsm.enemy_hp = int(fsm.enemy_max_hp * 0.5) + 1; fsm.enemy_break = fsm.enemy_max_break - 1
+	fsm.submit_player_action(str(fsm.hero_data["basicAttackId"]))
+	fsm.step_combat(10)
+	while fsm.current_state != BattleFSM.State.PLAYER_DECISION and fsm.current_state != BattleFSM.State.ENEMY_TELEGRAPH: fsm.step_combat(10)
+	chk("staggered by that blow he does not change yet", fsm.enemy_phase == 2 and fsm.current_state == BattleFSM.State.PLAYER_DECISION and said.is_empty())
+	fsm.skip_turn()
+	_to_attack()
+	chk("he changes once he is up again", said == ["awaken"])
+	root.get_node("EventBus").disconnect("enemy_form_changing", note)
+
+
+## Steps to the enemy's next attack. Returns [ms of the rest before it, hp the hero lost].
+func _to_attack() -> Array:
+	var ms: int = 0
+	var hp: int = fsm.player_hp
 	var guard: int = 0
-	while fsm.current_state != BattleFSM.State.ENEMY_TELEGRAPH and guard < 2000: fsm.step_combat(10); guard += 1
-	chk("half his life: Syzygy comes next, its hold as long as the change", fsm.enemy_phase == 2 and str(fsm.active_attack["id"]) == "atk_syzareth_syzygy" and str(fsm.active_attack["prelude"]) == "awaken"
-			and absf(float(fsm.moves.hold_ms(fsm)) / 1000.0 - float(((_json(RIG)["anims"] as Dictionary)["awaken"] as Dictionary).get("duration", 0.0))) < 0.1)
+	while fsm.current_state != BattleFSM.State.ENEMY_TELEGRAPH and guard < 3000:
+		if fsm.current_state == BattleFSM.State.TURN_START and not fsm.is_player_turn: ms += 10
+		fsm.step_combat(10)
+		guard += 1
+	return [ms, hp - fsm.player_hp]
 
 
 func test_forms() -> void:
@@ -211,3 +247,22 @@ func test_forms() -> void:
 	var wrong: Array = (data["parts"] as Array).filter(func(p: Variant) -> bool: return not rig.sprite(str((p as Dictionary)["name"])).texture.resource_path.contains("twin"))
 	chk("then all of him, each part once", wrong.is_empty() and RigForm.worn(rig) == "twin")
 	rig.queue_free()
+
+
+## In practice nothing takes him to his second form, so each attack comes in the form that has it.
+func test_practice() -> void:
+	var wants: Dictionary = {"The Two Hands": "twin", "Syzygy": "twin", "Hunting Shadow": "total"}
+	for what: String in wants:
+		root.get_node("ExpeditionManager").call("start_practice", PracticeCoach.node(ID, what))
+		var scene: Node = (load("res://scenes/battle/BattleScene.tscn") as PackedScene).instantiate()
+		root.add_child(scene)
+		await process_frame
+		var coach: PracticeCoach = scene.find_child("PracticeCoach", true, false) as PracticeCoach
+		for f: int in range(900):
+			await process_frame
+			if coach.fsm.current_state == BattleFSM.State.ENEMY_HIT_RESOLVE: break
+		chk("practice: %s in its own form" % what, str(coach.fsm.active_attack.get("name", "")) == what and RigForm.worn(coach._hud.enemy_actor.rig_view().rig) == str(wants[what]))
+		scene.queue_free()
+		await process_frame
+		await process_frame
+	PracticeCoach.came_back()

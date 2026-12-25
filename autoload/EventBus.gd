@@ -28,6 +28,7 @@ signal enemy_strike_frame_started(can_parry: bool, active_window_ms: int)
 signal defense_resolved(result: String, damage_taken: int) # "PERFECT_PARRY" | "PARRY" | "PERFECT_DODGE" | "DODGE" | "HIT"
 signal counterattack_triggered()
 signal enemy_reaction(started: bool, attack_id: String)   # an extra attack the enemy answers a hero skill with (Malvok's Tail Whip after U Minh Bộ): starts / ends
+signal enemy_form_changing(clip: String)   # an enemy turns into his second form before his turn: no attack and no turn of his (EnemyMoves "change")
 signal enemy_phase_changed(phase: int)   # the enemy entered a new phase (Malvok: his Roar comes next and Frenzy follows)
 signal enemy_staggered(on: bool)   # a full Break gauge dropped the enemy (true) / it got up when the hero's turn ended (false)
 signal execution_landed(killed: bool)   # EXECUTE hit; killed = the enemy died to it (the threshold or the damage)

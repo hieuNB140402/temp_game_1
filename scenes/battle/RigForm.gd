@@ -54,6 +54,12 @@ static func worn(rig: CutoutRig) -> String:
 	return str(rig.get_meta("form")) if rig.has_meta("form") else ""
 
 
+## The form a clip leaves the unit in.
+static func second(rig: CutoutRig, clip: String) -> String:
+	var rows: Array = ((rig.meta.get("anims", {}) as Dictionary).get(clip, {}) as Dictionary).get("form", []) as Array
+	return "" if rows.is_empty() else str((rows[-1] as Array)[1])
+
+
 ## `only`: the parts that change now; none named = all that are left, and from then on it is the form worn.
 static func wear(rig: CutoutRig, form: String, only: Array = []) -> void:
 	var f: Dictionary = (rig.meta.get("forms", {}) as Dictionary).get(form, {}) as Dictionary

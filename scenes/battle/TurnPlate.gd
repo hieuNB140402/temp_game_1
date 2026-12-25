@@ -86,6 +86,7 @@ func stop() -> void:
 func _run(foe: bool = false) -> void:
 	if not _on or foe != _foe: return   # a staggered enemy's plate, put off a moment, must not come over the hero's
 	visible = true; _plate.visible = false
+	while foe and _on and is_inside_tree() and not _hud.fsm.moves.change.is_empty(): await get_tree().process_frame   # he takes his second form first
 	if not foe:
 		for i: int in range(2):
 			if not is_inside_tree(): return   # the fight was left meanwhile

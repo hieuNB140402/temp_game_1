@@ -50,29 +50,30 @@ rake = lambda n, t: [big("silver", "silver_%d" % n, t, n, **SP), shake(9, 0.16, 
 AWAY = {"until": "stagger"}
 HANDS = {"id": "atk_syzareth_hands", "name": "The Two Hands", "intentIcon": "COMBO_5", "phase": 2, "weight": 26, "approach": "none", "hits": [
     hit(820, 1550, 0.35, "atk_hands_1", [{"dim": [0.55, 0.5, 3.6, 0.5], "t": -1.1, "stays": True}, *[fx("tear_" + w, "hero_home", -1.0, dx=x, dy=-98 * 4.96, behind=True, **SP, **AWAY) for w, x in (("g", 30 * 4.96), ("s", -25 * 4.96))],
-        *[fx("cuff_" + w, "cuff_" + a, -1.02, tie=True, **SP, **AWAY) for w, a in (("g", "l"), ("s", "r"))], shake(8, 0.16, -1.0), *palm(1, -0.86), shake(16, 0.24, 0.0)], dodge=False),
+        *[fx("cuff_" + w, "cuff_" + a, -1.02, tie=True, **SP, **AWAY) for w, a in (("g", "l"), ("s", "r"))], shake(8, 0.16, -1.0), *palm(1, -0.86), shake(16, 0.24, 0.0)]),
     hit(1790, 2150, 0.35, "atk_hands_2", rake(2, -0.42), parry=False),
     hit(2330, 2620, 0.4, "atk_hands_3", rake(3, -0.31), parry=False),
-    hit(3000, 3450, 0.5, "atk_hands_4", [*palm(4, -0.53), shake(24, 0.34, 0.0, stop=0.05)], dodge=False),
+    hit(3000, 3450, 0.5, "atk_hands_4", [*palm(4, -0.53), shake(24, 0.34, 0.0, stop=0.05)]),
     hit(3860, 4350, 0.7, "atk_hands_5", [big("gold", "gold_5", -0.60, 5, **SP), big("silver", "silver_5", -0.60, 5, **SP), *[big(w, w + "_5_out", 0.0, 5, on=o, **SP) for o in ("HIT", "DODGE") for w in ("gold", "silver")], fx("quake_5", "hero_home", 0.0, behind=True, **SP), shake(26, 0.4, 0.0, stop=0.05), *both("gash_h5", "hero_chest", 0.0, on="HIT", **P)], parry=False)]}
 half = lambda n: [fx("slash_u%d" % n, "hero_home", -0.07, **SP), shake(9 + n, 0.18, 0.0), *both("gash_u%d" % n, "hero_chest", 0.0, on="HIT", **P)]
 HALVES = {"id": "atk_syzareth_halves", "name": "Two Halves", "intentIcon": "COMBO_5", "phase": 2, "weight": 22, "approach": "none", "hits": [
     hit(1080, 1750, 0.35, "atk_halves_1", [{"dim": [0.55, 0.5, 4.0, 0.5], "t": -1.5, "stays": True}, shake(4, 0.4, -1.4), fx("rend", "core", hv.RIP - 1.75, **SP), shake(18, 0.3, hv.RIP - 1.75, stop=0.05), fx("streak", "hero_home", hv.RIP - 1.75, behind=True, **SP), *half(1)], parry=False),
-    hit(1960, 2300, 0.35, "atk_halves_2", half(2), dodge=False),
+    hit(1960, 2300, 0.35, "atk_halves_2", half(2)),
     hit(2480, 2800, 0.4, "atk_halves_3", half(3), parry=False),
-    hit(3000, 3350, 0.45, "atk_halves_4", half(4), dodge=False),
+    hit(3000, 3350, 0.45, "atk_halves_4", half(4)),
     hit(3950, 4500, 0.75, "atk_halves_5", [fx("strain", "hero_home", -0.86, **SP), shake(4, 0.5, -0.6), fx("shut", "hero_home", 0.0, **SP), fx("quake_5", "hero_home", 0.0, behind=True, **SP), shake(26, 0.42, 0.0, stop=0.05), *both("gash_u5", "hero_chest", 0.0, on="HIT", **P)], parry=False)]}
 I = ec.IMPACT
 HALF = dict(S, px=2.48)      # fx/ending.py: half cells
 WOUND = {1: "u4", 2: "u3", 3: "h1", 4: "u1", 5: "u2", 6: "u5"}
 LEAD6 = {1: 0.44, 2: 0.40, 3: 0.34, 4: 0.30, 5: 0.26, 6: 0.26}      # as in fx/eclipse.py
 dusk = lambda n, cue, m, *more: hit(cue, int(I[n] * 1000), m, "atk_syzygy_%d" % n, [*more, fx("rim_%d" % n, "hero_home", -LEAD6[n], behind=True, **SP), shake(9 + 2 * n, 0.17, 0.0), *both("gash_" + WOUND[n], "hero_chest", 0.0, on="HIT", **P)])
-SYZYGY = {"id": "atk_syzareth_syzygy", "name": "Syzygy", "intentIcon": "COMBO_7", "phase": 2, "opener": 2, "prelude": "awaken", "holdMs": 4820, "weight": 14, "approach": "none", "hits": [
+SYZYGY = {"id": "atk_syzareth_syzygy", "name": "Syzygy", "intentIcon": "COMBO_7", "phase": 2, "weight": 63, "approach": "none", "hits": [
     dusk(1, 1300, 0.25, {"dim": [0.45, 0.8, 3.6, 0.3], "t": -1.6, "stays": True}, shake(14, 0.35, ec.PULL - I[1], stop=0.04), fx("snuff", "hero_home", ec.PULL - I[1], behind=True, **SP, until="stagger"), fx("corona", "hero_home", -I[1] + 0.01, behind="enemy", **SP, until="stagger")),
     dusk(2, 2140, 0.25), dusk(3, 2740, 0.25), dusk(4, 3240, 0.25), dusk(5, 3660, 0.25), dusk(6, 4000, 0.35, {"dim": [1.0, 0.2, 2.42, 0.1], "t": 0.10, "stays": True}),
     hit(5400, 6300, 1.2, "atk_syzygy_7", [shake(10, 0.2, ec.GONE - I[7]), fx("sky_eclipse", "hero_home", -1.10, behind=True, **SP, until="stagger"), shake(4, 0.3, -1.0), shake(5, 0.4, -0.42), fx("fall_back", "hero_home", -0.12, behind=True, **SP), fx("fall_front", "hero_home", -0.12, **SP),
         shake(30, 0.6, 0.0, stop=0.07), fx("dawn", "hero_home", 0.30, behind=True, **HALF), fx("undone", "hero_chest", 0.0, on="HIT", px=2.48)], parry=False)]}
+CHANGE = {"clip": "awaken", "ms": 4820}      # his second form: a scene before his turn, no attack (EnemyMoves)
 ATTACKS = [HUNT, THROUGH, DEVOUR, CLOSING, HANDS, HALVES, SYZYGY]
 if __name__ == "__main__":       # only his own entry is rewritten, the rest of the file stays as it is
-    p = sys.argv[1]; t = open(p).read(); i = t.rindex("    {", 0, t.index('"id": "enemy_syzareth"')); e, n = json.JSONDecoder().raw_decode(t[i + 4:]); e["attacks"] = ATTACKS
+    p = sys.argv[1]; t = open(p).read(); i = t.rindex("    {", 0, t.index('"id": "enemy_syzareth"')); e, n = json.JSONDecoder().raw_decode(t[i + 4:]); e["attacks"] = ATTACKS; e["change"] = CHANGE
     t = t[:i] + "\n".join("    " + x for x in json.dumps(e, ensure_ascii=False, indent=2).split("\n")) + t[i + 4 + n:]; json.loads(t); open(p, "w").write(t); print([a["id"] for a in e["attacks"]])

@@ -158,6 +158,9 @@ def validate(data_dir: Path, assets_dir: Path | None) -> List[str]:
         rig_anims = _rig_anims(data_dir, e.get("id", ""))
         if e.get("frenzy") is not None and (not isinstance(e["frenzy"], dict) or not 1.0 <= float(e["frenzy"].get("speed", 0)) <= 2.0):
             errors.append(f"[{ctx}] frenzy needs {{phase, speed}} with speed in 1..2")
+        ch = e.get("change")   # the scene of his second form (EnemyMoves)
+        if ch is not None and (not isinstance(ch, dict) or not 0 < int(ch.get("ms", 0)) <= 6000 or (rig_anims is not None and ch.get("clip") not in rig_anims)):
+            errors.append(f"[{ctx}] change needs {{clip, ms}}: a clip of the enemy's rig.json and at most 6000 ms")
         _check_passives(e.get("passives"), ctx, errors)
         for atk in e.get("attacks", []):
             actx = f"{ctx}.attack:{atk.get('id', '?')}"

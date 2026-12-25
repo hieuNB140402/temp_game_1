@@ -7,7 +7,7 @@ Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
   encryption, safe area). It also says which spec in `docs/ai_specs/` to read for each feature.
 - `.claude/rules/scene-files.md`: before hand-editing `.tscn`, `.tres`, `.uid`, `project.godot` or `export_presets.cfg`.
-- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.149).
+- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.150).
 - `docs/TODO.md`: what is still open, in Vietnamese.
 
 ## Working with the owner
@@ -317,7 +317,7 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
   The owner refused his first version (an "Eclipse Cantor" who stood still under flat black discs): a caster must move, cloth must wave, water is torn sheets with uneven edges and a bright crest, never tubes or capsules.
 
 **Syzareth, the last boss (PLAN Tasks 20.72, 20.75, 20.81 and 20.101):** rank SS (red, his alone since 2026-12-25), ends 5-5 (Morvane is only in the story) and is a Hard Bounty target after it (`modes.json` `bounty.late`); `art_src/enemy_syzareth/`, read its `design_turns.md`; `build.sh` rebuilds all of him, `fx/wire.py` holds his attacks.
-  Two states on one rig (`RigForm`): black to 50% HP, then the twin form, where gold can be parried or dodged and silver only dodged; his change is the `prelude` of Syzygy. Since Task 20.101 (2026-12-25) both forms are the owner's 124 x 124 figure with a corona behind the skull, on the common 128 grid (`rig/tools/twin.py` recolours it into the twin form); measure a new picture's real pixel before shrinking it. Every move was remade in Task 20.75.
+  Two states on one rig (`RigForm`): black to 50% HP, then the twin form, where gold can be parried or dodged and silver only dodged; his change is a scene of its own (`change` in `enemies.json`, Task 20.150: no attack, no turn used up) and Syzygy is rolled, 40% of his turns after it. Since Task 20.101 (2026-12-25) both forms are the owner's 124 x 124 figure with a corona behind the skull, on the common 128 grid (`rig/tools/twin.py` recolours it into the twin form); measure a new picture's real pixel before shrinking it. Every move was remade in Task 20.75.
   The owner's taste: majestic, so legs dead still when he stands and no step back when hit; he glides, never walks; fear from stillness, then a sudden rush. Darkness that swallows light, each state in its own colours; his limbs look like the picture and never leave his body; the theme is the eclipse, not eyes; no effect cut by the edge of its square.
   His blows are a deep, distorted void that is sucked back in; short dry knocks sounded "like two pieces of wood".
 

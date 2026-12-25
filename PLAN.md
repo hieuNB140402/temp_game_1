@@ -1461,3 +1461,10 @@
   - These three are longer than the 2.3 / 2.6 s of their ranks because the owner approved them so (`LONGER` in `test_enemy_entrance`). `test_stand_home` waits for the entrance; `test_azkarn` and `test_syzareth` count the sheets named in `karma_fx.json` as used. No rule or number of the fight changed, no sound downloaded.
   - On a wide screen (900 x 960) Syzareth stood in sight at the left edge and the dark had square sides: he now flies on past the widest screen, and a sheet over the whole field is 404 cells wide (fixed after the approval; the look at 540 x 960 is the same).
   - DoD: each approved on its demo; on fresh copies enemy entrance, entrance, nightfall, grave, azkarn, syzareth, enemy audio, audio, fight flow, mechanics, stand home, fight space and misses for the three 0 failures, data 0 errors, wire cues. The bot and layout not run, not seen on a phone.
+- [x] **Task 20.150: Syzareth's change of form is no longer part of Syzygy** DONE 2026-12-25
+  - The owner: split the two, the change is no skill, and Syzygy comes more often. The change (`change` in `enemies.json`, clip `awaken`, 4.82 s) plays once, after the blow that takes him to half his life and before the "ENEMY TURN" plate: no name, no blow, no turn used up; staggered by that very blow, he changes when he has a turn again.
+  - Syzygy lost `opener`, `prelude` and `holdMs` and is rolled like the others, 40% of his turns in the second form (`weight` 63): 3 to 4 times a fight instead of once. `prelude` had no other user and is gone from the code.
+  - The fight is harder and the owner kept the numbers (spec 11, 7b).
+  - Practice in the ARCHIVE: his attacks come in the form that has them (the gold and silver ones used to come in the black form). The data check knows `change`.
+  - Capture: `tools/rig/syzareth_change_shot.gd`.
+  - DoD: approved on its demo; on a fresh copy every suite (147 jobs) but three assertions that fail on the commit before too (`test_button_roles_battle`: the look of EXECUTE; `test_bounty` and `test_defense_rhythm`: the skills back within a second), data 0 errors, three bots clean. Not seen on a phone.

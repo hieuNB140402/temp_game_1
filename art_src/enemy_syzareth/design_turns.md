@@ -15,7 +15,8 @@ Bản đầu: PLAN Task 20.72. **Làm lại toàn bộ: Task 20.75**, duyệt t�
 
 ## Hai trạng thái
 
-- Toàn Thực (đỏ than) tới 50% máu, rồi một lần duy nhất sang Song Thực (hổ phách và chàm). Đòn kế tiếp luôn là Syzygy (`opener: 2`), clip `awaken` (4,8 giây) chạy trong lúc chờ của nó (`prelude`, `holdMs` 4820): cuộn tròn, chìm vào hư không, nổ tung rồi bước ra.
+- Toàn Thực (đỏ than) tới 50% máu, rồi một lần duy nhất sang Song Thực (hổ phách và chàm). Đổi dạng là một cảnh riêng, **không phải chiêu** (chủ dự án, 2026-12-25, Task 20.150): `change` trong `enemies.json` chạy clip `awaken` (4,8 giây: cuộn tròn, chìm vào hư không, nổ tung rồi bước ra) sau đòn đưa hắn xuống 50% và trước biển ENEMY TURN, không tên, không đòn, không tốn lượt. Nếu đúng đòn đó làm hắn choáng thì hắn đổi dạng khi có lượt trở lại.
+- Nhật Nguyệt Hợp Thực là chiêu thường của Song Thực, được chọn 40% số lượt (`weight` 63 trên 157), khoảng 3 đến 4 lần một trận; trước đó mỗi trận chỉ đúng một lần.
 - Song Thực: vàng đỡ hoặc né đều được (từ Task 20.108, 2026-12-25; trước đó chỉ đỡ được), bạc chỉ né được (`canParry` false). Luật này ở Hai Bàn Tay và Hai Nửa.
 
 | Chiêu | Trạng thái | Hệ số | Trả lời (B: cả hai, P: chỉ đỡ, D: chỉ né) | Clip `rig/tools/`, hiệu ứng `fx/` |

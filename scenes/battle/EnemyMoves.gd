@@ -2,18 +2,21 @@ class_name EnemyMoves
 extends RefCounted
 ## How an enemy picks and shapes its attacks, out of BattleFSM (one instance per fight, reset per wave). From data/enemies.json:
 ##   enemy  "frenzy": {"phase": 2, "speed": 1.25}   from that phase on every hit comes sooner and the clips play faster
+##   enemy  "change": {"clip", "ms"}   the scene in which he takes his second form (Syzareth): once, after the blow that brings phase 2 and before the "ENEMY TURN"
+##          plate. It is no attack: nothing to answer, no turn used up; a staggered enemy changes when he has a turn again
 ##   attack "phase" / "maxPhase"   the phases it is rolled in (weighted by "weight")
 ##          "opener": <phase>      not rolled: used once, as the next attack after the enemy enters that phase (Malvok's Roar)
 ##          "reactTo": [skill ids] not rolled: an EXTRA attack right after the hero uses one of these skills, before the turn
 ##                                 passes (Malvok's Tail Whip after U Minh Bộ); the enemy's own turn still follows
-##          "prelude": <clip>      fills its "holdMs" (Syzareth tears himself open before Syzygy)
 ##          "holdMs"               the telegraph hold before its hits (default BattleFSM.ENEMY_TELEGRAPH_HOLD_MS)
 ## The HUD side (clips, approach, the hero kept behind) is EnemyMoveDirector.
 
 const REST_MS: int = 700   # between the hero's turn and the enemy's: the "ENEMY TURN" plate (TurnPlate) glides by
 const DRILL_REST_MS: int = 250   # in practice, where nobody takes turns
+const CHANGE_BEAT_MS: int = 350   # the hero gets home before the enemy changes his form
 
 var pending: Dictionary = {}    # a phase opener waiting for the enemy's next turn
+var change: Dictionary = {}     # the change of form still to come, or going on
 var reaction: Dictionary = {}   # the reaction the hero's current skill will draw
 var reacting: bool = false
 var _saved: Dictionary = {}     # the attack the enemy had lined up before the reaction
@@ -31,6 +34,7 @@ func next(fsm: BattleFSM) -> Dictionary:
 
 func on_phase_change(fsm: BattleFSM) -> void:
 	pending = {}
+	change = (fsm.enemy_data.get("change", {}) as Dictionary).duplicate()
 	for atk: Variant in fsm.enemy_data.get("attacks", []):
 		if typeof(atk) == TYPE_DICTIONARY and int((atk as Dictionary).get("opener", 0)) == fsm.enemy_phase:
 			pending = (atk as Dictionary).duplicate(true)
@@ -81,9 +85,21 @@ func on_hero_skill(fsm: BattleFSM, skill: Dictionary) -> void:
 
 ## The hero's turn is over: REST_MS for the plate, then the enemy strikes.
 func rest_over(fsm: BattleFSM) -> void:
-	if not bool(fsm._flags.get("rest", false)) or fsm._state_elapsed_ms < (REST_MS if fsm.enemy_hp_floor <= 0 else DRILL_REST_MS): return
+	if not bool(fsm._flags.get("rest", false)) or _changes(fsm) or fsm._state_elapsed_ms < (REST_MS if fsm.enemy_hp_floor <= 0 else DRILL_REST_MS): return
 	fsm._flags["rest"] = false
 	fsm.affixes.on_enemy_turn(fsm); on_enemy_turn(fsm); fsm.change_state(BattleFSM.State.ENEMY_TELEGRAPH)   # Regenerating mends as its turn starts
+
+
+## True while he takes his second form; the rest before his turn begins when he has.
+func _changes(fsm: BattleFSM) -> bool:
+	if change.is_empty(): return false
+	if fsm._state_elapsed_ms >= CHANGE_BEAT_MS and not change.has("on"):
+		change["on"] = true
+		fsm._autoload("EventBus").emit_signal("enemy_form_changing", str(change["clip"]))
+	if fsm._state_elapsed_ms < CHANGE_BEAT_MS + int(change["ms"]): return true
+	change = {}
+	fsm._state_elapsed_ms = 0
+	return true
 
 
 ## At the end of the hero's action: start the reaction (true: the FSM is now in ENEMY_TELEGRAPH for it). Not on a dead or staggered enemy.

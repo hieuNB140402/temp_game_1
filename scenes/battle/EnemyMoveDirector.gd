@@ -41,6 +41,7 @@ func setup(owner_hud: BattleHUD) -> void:
 	bus.connect("defense_resolved", _on_defense)
 	bus.connect("enemy_reaction", _on_reaction)
 	bus.connect("enemy_phase_changed", _on_phase)
+	bus.connect("enemy_form_changing", func(clip: String) -> void: if hud.enemy_actor.rig_view() != null: hud.enemy_actor.play_clip(clip, 1.0))
 	bus.connect("enemy_staggered", func(on: bool) -> void: if on: _cut_until(99))
 
 
@@ -56,7 +57,6 @@ func begin() -> bool:
 	var hits: Array = atk.get("hits", [])
 	_hits = hits
 	hud.enemy_actor.remove_meta(&"regain")
-	if atk.has("prelude") and rv.rig.has_anim(str(atk["prelude"])): hud.enemy_actor.play_clip(str(atk["prelude"]), spd)   # fills the attack's holdMs (Syzareth tears himself open)
 	var any: bool = false
 	for i: int in range(hits.size()):
 		var hit: Dictionary = hits[i] as Dictionary

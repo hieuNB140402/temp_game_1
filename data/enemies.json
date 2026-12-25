@@ -2525,6 +2525,10 @@
         "maxBreakGauge": 200
       },
       "phase2ThresholdHpRatio": 0.5,
+      "change": {
+        "clip": "awaken",
+        "ms": 4820
+      },
       "attacks": [
         {
           "id": "atk_syzareth_hunt",
@@ -4366,10 +4370,7 @@
           "name": "Syzygy",
           "intentIcon": "COMBO_7",
           "phase": 2,
-          "opener": 2,
-          "prelude": "awaken",
-          "holdMs": 4820,
-          "weight": 14,
+          "weight": 63,
           "approach": "none",
           "hits": [
             {

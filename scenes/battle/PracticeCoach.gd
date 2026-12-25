@@ -137,6 +137,16 @@ func _reset() -> void:
 	bus.emit_signal("unit_hp_changed", false, fsm.enemy_hp, fsm.enemy_max_hp)
 	bus.emit_signal("enemy_break_changed", 0, fsm.enemy_max_break)
 	fsm.active_attack = (_attacks[randi() % _attacks.size()] as Dictionary).duplicate(true)
+	_dress()
+
+
+## An enemy with two forms (Syzareth) trains each attack in the form that has it.
+func _dress() -> void:
+	var clip: String = str((fsm.enemy_data.get("change", {}) as Dictionary).get("clip", ""))
+	var rv: RigView = _hud.enemy_actor.rig_view()
+	if clip.is_empty() or rv == null: return
+	if int(fsm.active_attack.get("phase", 1)) > 1: RigForm.wear(rv.rig, RigForm.second(rv.rig, clip))
+	elif fsm.active_attack.has("maxPhase"): RigForm.wear(rv.rig, "total")
 
 
 func _heal() -> void:
