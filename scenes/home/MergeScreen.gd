@@ -1,49 +1,124 @@
 class_name MergeScreen
 extends GearSheet
-## The merge screen (the bag's MERGE button). Under it, every group of three or more items of one slot and rank (GearInfo.merge_groups): a tap puts
-## an item in or takes it out, a tap in another group starts there. On top, the three that would be spent, an arrow and the result, one rank up at
-## level 1: it is the kind of the one of the three that is tapped (`keep_id`). A group starts with the three not worn and lowest in level.
+## The merge screen (MERGE on the HERO screen). Above, the altar (MergeAltar): the three pieces that would be spent and the result, one rank up at
+## level 1, of the kind of the one of the three that is tapped (`keep_id`). Below, a tab for every group of three or more pieces of one slot and rank
+## (GearInfo.merge_groups), the pieces of the open one (a tap puts one in or takes it out) and MERGE under the thumb. A group starts with the three
+## not worn and lowest in level. A long screen gives its room to the pieces.
 
+const WALL: String = "res://assets/sprites/backgrounds/bg_home.png"
 const COLUMNS: int = 6
-const FIRST_CELLS: int = 18   # made at once; the rest a few a frame
+const FIRST_CELLS: int = 24   # made at once; the rest a few a frame
 const NEXT_CELLS: int = 6
+const FOOT_MIN: float = 700.0 # the lower card on a short screen: the altar shrinks for it
+const EDGE: float = 24.0
+const TAB: Vector2 = Vector2(245.0, 108.0)
 
 var group_key: String = ""
 var keep_id: String = ""
 var merge_btn: SlateButton
 var picked: Array[String] = []   # up to three instance ids of the group on show
+var altar: MergeAltar
 
-var _list: VBoxContainer
-var _preview: VBoxContainer
+var _page: Control
+var _head: Control
+var _foot: Panel
+var _col: VBoxContainer
+var _tab_scroll: ScrollContainer
+var _tabs: HBoxContainer
+var _hint: Label
+var _list: ScrollContainer
+var _grid: GridContainer
+var _none: Label
+var _go: SlateButton
 var _groups: Dictionary = {}     # key -> group
 var _worn: Dictionary = {}
 var _cells: Dictionary = {}      # instance id -> its GearCell in the list
-var _todo: Array[Array] = []     # [grid, item, group key] still to be made
+var _todo: Array = []            # pieces still to get their cell
+var _hush: Control               # over everything while the pieces burn: a tap ends it
 
 
 func open() -> void:
-	_build_screen("MERGE GEAR  3 > 1")
-	body.add_child(_wrapped("Any three items of one slot and rank become one item a rank up, at level 1. Upgrade after merging.", 26, UiTokens.TEXT_MUTED))
-	_preview = VBoxContainer.new()
-	_preview.add_theme_constant_override("separation", 12)
-	body.add_child(_preview)
-	body.add_child(_label("CHOOSE THREE ITEMS", 28, UiKit.GOLD))
-	var scroll := ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	body.add_child(scroll)
-	_list = VBoxContainer.new()
-	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_list.add_theme_constant_override("separation", 12)
-	scroll.add_child(_list)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	var wall := TextureRect.new()
+	wall.texture = load(WALL) as Texture2D
+	wall.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	wall.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	wall.modulate = Color(0.6, 0.6, 0.62)
+	wall.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	wall.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(wall)
+	var frame := SafeFrame.new()
+	frame.pad = Vector4(8.0, 8.0, 8.0, 8.0)
+	add_child(frame)
+	_page = Control.new()
+	_page.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	frame.add_child(_page)
+	altar = MergeAltar.new()
+	altar.keep_pressed.connect(func(iid: String) -> void:
+		keep_id = iid
+		_show_pick())
+	_page.add_child(altar)
+	_head = TabHeader.with_back("MERGE GEAR", close)
+	_page.add_child(_head)
+	_build_foot()
+	_page.resized.connect(_place)
+	_place()
 	_refresh()
+	UiMotion.fade_in(self, 0.15)
 
 
-func _wrapped(text_: String, size_: int, col: Color) -> Label:
-	var l: Label = _label(text_, size_, col)
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	return l
+func _build_foot() -> void:
+	_foot = Panel.new()
+	_foot.name = "Card"
+	_foot.add_theme_stylebox_override("panel", HomeChrome.make("plate"))
+	_page.add_child(_foot)
+	_col = VBoxContainer.new()
+	_col.add_theme_constant_override("separation", 12)
+	_foot.add_child(_col)
+	_tab_scroll = ScrollContainer.new()   # more than four groups: swiped sideways
+	_tab_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_tab_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+	_col.add_child(_tab_scroll)
+	_tabs = HBoxContainer.new()
+	_tabs.add_theme_constant_override("separation", 12)
+	_tab_scroll.add_child(_tabs)
+	_hint = ArchiveArt.text("", 25, UiTokens.TEXT_MUTED)
+	_col.add_child(_hint)
+	_list = ScrollContainer.new()
+	_list.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_list.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_col.add_child(_list)
+	var room := MarginContainer.new()   # the glow of a picked piece stays inside the list
+	room.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	for side: String in ["left", "top", "bottom"]: room.add_theme_constant_override("margin_" + side, 10)
+	_list.add_child(room)
+	_grid = GridContainer.new()
+	_grid.columns = COLUMNS
+	_grid.add_theme_constant_override("h_separation", 16)
+	_grid.add_theme_constant_override("v_separation", 16)
+	room.add_child(_grid)
+	_none = ArchiveArt.text("Nothing to merge yet.\nCollect three items of one slot and rank.", 30, UiTokens.TEXT_MUTED)
+	_none.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_col.add_child(_none)
+	_go = _button("MERGE", "play", 116.0, "star")
+	_go.name = "MergeBtn"
+	_go.pressed.connect(_on_merge)
+	_col.add_child(_go)
+
+
+func _place() -> void:
+	var s: Vector2 = _page.size
+	if s.x < 300.0: return
+	_head.position = Vector2(8.0, 14.0); _head.size = Vector2(s.x - 16.0, 130.0)
+	var top: float = minf(MergeAltar.TALL, s.y - FOOT_MIN)
+	altar.position = Vector2.ZERO; altar.size = Vector2(s.x, top)
+	_foot.position = Vector2(0.0, top); _foot.size = Vector2(s.x, s.y - top)
+	_col.position = Vector2(EDGE, 22.0); _col.size = _foot.size - Vector2(EDGE * 2.0, 44.0)
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST and is_inside_tree(): close()   # the phone's Back
 
 
 func _clear(box: Control) -> void:
@@ -55,22 +130,31 @@ func _clear(box: Control) -> void:
 ## The bag changed: the groups again, and the three on offer (the same group when it still has three).
 func _refresh() -> void:
 	_worn = GearInfo.worn()
-	_groups.clear(); _cells.clear(); _todo.clear()
-	_clear(_list)
+	_groups.clear()
 	var first: String = ""
 	for g: Dictionary in GearInfo.merge_groups():
 		_groups[str(g["key"])] = g
 		if first.is_empty(): first = str(g["key"])
-		_add_section(g)
-	_make_cells(FIRST_CELLS)
-	if not _groups.has(group_key): group_key = first
-	if _groups.is_empty():
-		picked.clear()
-		var none: Label = _wrapped("Nothing to merge yet.\nCollect three items of one slot and rank.", 30, UiTokens.TEXT_MUTED)
-		none.custom_minimum_size = Vector2(0.0, 200.0)
-		_list.add_child(none)
+	var any: bool = not _groups.is_empty()
+	for c: Control in [_tab_scroll, _list, _go]: c.visible = any
+	_none.visible = not any
+	merge_btn = _go if any else null
+	if any: show_group(group_key if _groups.has(group_key) else first)
 	else:
-		_offer(group_key)
+		picked.clear(); keep_id = ""
+		_clear(_grid); _cells.clear(); _todo.clear()
+		_show_pick()
+
+
+## Opens a group's tab: its pieces, the first three of them on the altar.
+func show_group(key: String) -> void:
+	_offer(key)
+	_make_tabs()
+	_clear(_grid)
+	_cells.clear()
+	_todo = ((_groups[key] as Dictionary)["items"] as Array).duplicate()
+	_make_cells(FIRST_CELLS)
+	_list.scroll_vertical = 0
 	_show_pick()
 
 
@@ -85,46 +169,66 @@ func _offer(key: String, with_id: String = "") -> void:
 	keep_id = picked[0]
 
 
-func _add_section(g: Dictionary) -> void:
+func _make_tabs() -> void:
+	_clear(_tabs)
+	for key: String in _groups:
+		var tab: Button = _tab(_groups[key] as Dictionary)
+		_tabs.add_child(tab)
+		if key == group_key: _tab_scroll.ensure_control_visible.call_deferred(tab)
+
+
+## A group's tab: the slot's picture, the rank step and how many pieces it has.
+func _tab(g: Dictionary) -> Button:
+	var key: String = str(g["key"])
+	var b := Button.new()
+	b.name = "Group_%s" % key.replace("|", "_")
+	b.focus_mode = Control.FOCUS_NONE
+	b.custom_minimum_size = TAB if _groups.size() <= 4 else TAB - Vector2(20.0, 0.0)   # the fifth shows its edge
+	ButtonKit.set_faces(b, "nav_active" if key == group_key else "slate")
+	b.pressed.connect(func() -> void: if key != group_key: show_group(key))
+	var row := HBoxContainer.new()
+	row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	row.offset_left = 22.0; row.offset_right = -18.0
+	row.add_theme_constant_override("separation", 10)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(row)
+	var pic: TextureRect = UiKit.icon_rect(str(GearInfo.SLOT_ICONS[g["slot"]]), 64)
+	pic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(pic)
+	var words := VBoxContainer.new()
+	words.alignment = BoxContainer.ALIGNMENT_CENTER
+	words.add_theme_constant_override("separation", -4)
+	words.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(words)
 	var up: String = RankStyle.GEAR_ORDER[RankStyle.gear_index(str(g["rank"])) + 1]
-	var items: Array = g["items"]
-	_list.add_child(_label("%s   %s > %s   x%d" % [Loc.t(GearInfo.slot_label(str(g["slot"]))), g["rank"], up, items.size()], 26, GearInfo.RANK_COL.get(g["rank"], UiKit.CREAM) as Color))
-	var grid := GridContainer.new()
-	grid.name = "Group_%s" % str(g["key"]).replace("|", "_")
-	grid.columns = COLUMNS
-	grid.add_theme_constant_override("h_separation", GearBag.CELL_GAP)
-	grid.add_theme_constant_override("v_separation", 24)
-	var page := MarginContainer.new()
-	for side: String in ["margin_left", "margin_right"]: page.add_theme_constant_override(side, GearBag.SIDE_GAP)
-	page.add_child(grid)
-	_list.add_child(page)
-	for it: Variant in items: _todo.append([grid, it, str(g["key"])])
+	words.add_child(ArchiveArt.text("%s > %s" % [g["rank"], up], 25, (GearInfo.RANK_COL.get(g["rank"], UiKit.CREAM) as Color).lightened(0.3), false))
+	words.add_child(ArchiveArt.text("x%d" % (g["items"] as Array).size(), 25, UiKit.CREAM, false))
+	return b
 
 
 func _make_cells(budget: int) -> void:
+	var side: float = floorf((_page.size.x - EDGE * 2.0 - 28.0 - 16.0 * float(COLUMNS - 1)) / float(COLUMNS))
 	while budget > 0 and not _todo.is_empty():
 		budget -= 1
-		var job: Array = _todo.pop_front()
-		var item: Dictionary = job[1] as Dictionary
+		var item: Dictionary = _todo.pop_front() as Dictionary
 		var iid: String = str(item["instanceId"])
 		var c := GearCell.new()
 		c.name = "Pick_%s" % iid
-		c.custom_minimum_size = Vector2(0.0, 122.0)
-		c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		c.custom_minimum_size = Vector2(side, side)
 		c.set_item(item, _worn.has(iid))
 		c.set_selected(picked.has(iid))
-		c.pressed.connect(_on_pick.bind(iid, str(job[2])))
-		(job[0] as GridContainer).add_child(c)
+		c.pressed.connect(_on_pick.bind(iid, group_key))
+		_grid.add_child(c)
 		_cells[iid] = c
 	set_process(not _todo.is_empty())
 
 
-func _process(_delta: float) -> void:
-	_make_cells(NEXT_CELLS)
+func _process(_delta: float) -> void: _make_cells(NEXT_CELLS)
 
 
 func _on_pick(iid: String, key: String) -> void:
 	if key != group_key:
+		show_group(key)
 		_offer(key, iid)
 	elif picked.has(iid):
 		picked.erase(iid)
@@ -136,59 +240,35 @@ func _on_pick(iid: String, key: String) -> void:
 	_show_pick()
 
 
-## The top of the screen for what is picked now, and the marks in the list.
+## The altar for what is picked now, the marks in the list and the button.
 func _show_pick() -> void:
 	for iid: String in _cells: (_cells[iid] as GearCell).set_selected(picked.has(iid))
-	_clear(_preview)
-	merge_btn = null
-	if _groups.is_empty(): return
 	var im: Node = get_tree().root.get_node("InventoryManager")
-	var row := HBoxContainer.new()
-	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_theme_constant_override("separation", 14)
-	_preview.add_child(row)
-	var any_worn: bool = false
-	for i: int in range(3):
-		var c := GearCell.new()
-		c.custom_minimum_size = Vector2(150.0, 150.0)
-		row.add_child(c)
-		if i >= picked.size():
-			c.set_empty(str((_groups[group_key] as Dictionary)["slot"]))
-			c.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			continue
-		var iid: String = picked[i]
-		c.name = "Keep_%d" % i
-		c.set_item(im.call("get_item_instance", iid) as Dictionary, _worn.has(iid))
-		c.set_selected(iid == keep_id)
-		c.pressed.connect(func() -> void:
-			keep_id = iid
-			_show_pick())
-		any_worn = any_worn or _worn.has(iid)
-	row.add_child(_label(">", 64, UiKit.GOLD))
-	var result := GearCell.new()
-	result.name = "ResultCell"
-	result.custom_minimum_size = Vector2(150.0, 150.0)
-	result.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	row.add_child(result)
-	if keep_id.is_empty():
-		result.set_empty(str((_groups[group_key] as Dictionary)["slot"]))
-	else:
-		var out: Dictionary = {"instanceId": "", "templateId": GearInfo.merges_into(str((im.call("get_item_instance", keep_id) as Dictionary)["templateId"])), "level": 1}
-		result.set_item(out)
-		var words := PackedStringArray()
-		for r: Dictionary in GearInfo.rows(out):
-			if bool(r["passive"]): words.append("%s +%s" % [Loc.t(str(r["label"])), GearInfo.fmt(str(r["kind"]), float(r["value"]))])
-		_preview.add_child(_wrapped("%s  %s" % [GearInfo.rank(out), GearInfo.item_name(out)], 32, GearInfo.RANK_COL.get(GearInfo.rank(out), UiKit.CREAM) as Color))
-		_preview.add_child(_wrapped("   ".join(words), 26, UiKit.CREAM))
-	_preview.add_child(_wrapped("A worn item is used here: it comes off when you merge." if any_worn else "Tap one of the three to keep its kind.", 24, UiKit.CYAN if any_worn else UiTokens.TEXT_MUTED))
+	var items: Array[Dictionary] = []
+	for iid: String in picked: items.append(im.call("get_item_instance", iid) as Dictionary)
+	var out: Dictionary = {}
+	if not keep_id.is_empty():
+		out = {"instanceId": "", "templateId": GearInfo.merges_into(str((im.call("get_item_instance", keep_id) as Dictionary)["templateId"])), "level": 1}
+	altar.show_pick(items, _worn, keep_id, out, group_key.get_slice("|", 0) if not _groups.is_empty() else "")
+	var any_worn: bool = picked.any(func(iid: String) -> bool: return _worn.has(iid))
+	_hint.visible = not _groups.is_empty()
+	_hint.text = "A worn item is used here: it comes off when you merge." if any_worn else "Tap one of the three above to keep its kind."
+	_hint.add_theme_color_override("font_color", UiKit.CYAN if any_worn else UiTokens.TEXT_MUTED)
 	var ready_: bool = picked.size() == 3
-	merge_btn = _button("MERGE" if ready_ else "PICK 3 ITEMS", "play", 108, "star")
-	merge_btn.name = "MergeBtn"
-	merge_btn.disabled = not ready_
-	merge_btn.pressed.connect(_on_merge)
-	_preview.add_child(merge_btn)
+	_go.disabled = not ready_
+	_go.label.text = "MERGE" if ready_ else "PICK 3 ITEMS"
 
 
 func _on_merge() -> void:
-	if bool((get_tree().root.get_node("InventoryManager").call("merge_items", picked, keep_id) as Dictionary).get("merged", false)):
-		_refresh()
+	if altar.rite != null or not bool((get_tree().root.get_node("InventoryManager").call("merge_items", picked, keep_id) as Dictionary).get("merged", false)): return
+	for iid: String in picked:
+		if _cells.has(iid): (_cells[iid] as GearCell).modulate.a = 0.25   # spent
+	_go.disabled = true
+	_hush = Control.new()
+	_hush.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_hush.gui_input.connect(func(ev: InputEvent) -> void:
+		if ev is InputEventMouseButton and (ev as InputEventMouseButton).pressed: altar.skip())
+	add_child(_hush)
+	altar.burn(func() -> void:
+		_hush.queue_free()
+		_refresh())

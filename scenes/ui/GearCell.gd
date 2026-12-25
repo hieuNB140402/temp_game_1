@@ -107,6 +107,19 @@ func level_text() -> String:
 	return _level.text
 
 
+## The item's picture, where it lies in the parent, and hiding it while something else draws it (MergeRite).
+func picture() -> Texture2D: return _icon.texture
+
+
+func picture_rect() -> Rect2:
+	var r: Rect2 = _icon.get_rect()
+	var side: float = minf(r.size.x, r.size.y)
+	return Rect2(position + r.get_center() - Vector2(side, side) * 0.5, Vector2(side, side))
+
+
+func show_picture(on: bool) -> void: _icon.self_modulate.a = 1.0 if on else 0.0
+
+
 func rank_ink() -> Color:
 	return RankStyle.gear_color(rank).lightened(0.25)
 

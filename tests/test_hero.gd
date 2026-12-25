@@ -348,13 +348,22 @@ func test_merge() -> void:
 	await _wait(10)
 	var screen: MergeScreen = _top("MergeScreen") as MergeScreen
 	chk("the merge screen offers the group and a MERGE button", screen != null and screen.merge_btn != null)
+	var third: String = screen.picked[2]
+	(screen.altar.find_child("Keep_2", true, false) as GearCell).pressed.emit()
+	chk("a tap on one of the three keeps its kind: the result is of that kind, one rank up at level 1", screen.keep_id == third and screen.altar.result.rank == "SR" and screen.altar.result.level_text() == "Lv.1")
+	var foot: Control = screen.find_child("Card", true, false) as Control
+	chk("the MERGE button lies inside the lower card", foot.get_global_rect().encloses(screen.merge_btn.get_global_rect()))
 	var before: int = (im.call("get_inventory") as Array).size()
 	screen._on_pick(ids[1], "WEAPON|R")
 	chk("an item taken out leaves two: MERGE is locked", screen.picked.size() == 2 and screen.merge_btn.disabled)
 	screen._on_pick(ids[1], "WEAPON|R")
 	chk("put back: MERGE is open", screen.picked.size() == 3 and not screen.merge_btn.disabled)
 	screen.merge_btn.pressed.emit()
-	await _wait(8)
+	await _wait(4)
+	chk("the pieces burn on the altar and MERGE is locked meanwhile", screen.altar.rite != null and screen.merge_btn.disabled)
+	screen.altar.skip()
+	await _wait(4)
+	chk("a tap ends the burning", screen.altar.rite == null)
 	var merged: Dictionary = {}
 	for it: Dictionary in im.call("get_inventory"):
 		if str(it["templateId"]) == "eq_katana_sr":
@@ -363,6 +372,17 @@ func test_merge() -> void:
 	chk("no katana is left", im.call("get_inventory").filter(func(i: Dictionary) -> bool: return str(i["templateId"]) == "eq_katana_r").is_empty())
 	chk("the worn one came off", str((im.call("get_equipped_map") as Dictionary).get("WEAPON", "")).is_empty())
 	chk("nothing left to merge: the screen says so", screen.merge_btn == null and GearInfo.merge_groups().is_empty())
+	var many: Array = (im.call("get_inventory") as Array).duplicate()
+	for t: String in ["eq_plate_r", "eq_vestment_r", "eq_cloak_r", "eq_scroll_sr", "eq_seal_sr", "eq_taiji_sr"]: im.call("add_equipment_instance", t, 2, false)
+	screen.call("_refresh")
+	chk("two groups: two tabs, the higher rank first", screen.group_key == "TALISMAN|SR" and screen.find_children("Group_*", "Button", true, false).size() == 2)
+	(screen.find_child("Group_ARMOR_R", true, false) as Button).pressed.emit()
+	await _wait(3)
+	chk("a tap on a tab opens its group", screen.group_key == "ARMOR|R" and screen.picked.size() == 3 and screen.find_children("Pick_*", "Button", true, false).size() == (GearInfo.merge_groups()[1]["items"] as Array).size())
+	root.propagate_notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	await _wait(3)
+	chk("the phone's Back closes the screen and stays on HERO", _top("MergeScreen") == null and home.hero_tab_host.visible)
+	(sm.data as Dictionary)["inventory"] = many
 	_close_all()
 	await _wait(3)
 

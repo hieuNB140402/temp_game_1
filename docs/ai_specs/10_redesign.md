@@ -49,7 +49,7 @@ game is not released); there is no migration.
   measures a kind. Base stats x1 / 1.25 / 1.6 / 2 / 2.5 by rank; passives per rank, none at R. A parry or dodge window is worth far more than it looks (15 ms of dodge is about +20% power): keep it small.
   An SSS set no longer makes the hero nearly immortal, as the old one did by stacking windows (accepted by the owner). The reference gear of the combat sim is sword, plate, ruby ring, scroll at R: the old R numbers.
 - **Merge:** any 3 items of one slot and one rank become one item a rank up; **the player keeps the kind of one of the three** (`InventoryManager.merge_items(ids, keep_id)`).
-  The new item is **level 1**; upgrade after merging. The merge screen offers the three not worn and lowest in level; a tap swaps items.
+  The new item is **level 1**; upgrade after merging. The merge screen (an altar since Task 20.89) offers the three not worn and lowest in level; a tap on a piece of the group puts it in or takes it out, a tap on one of the three above keeps its kind.
 - Chests and drops: every kind of the slot and rank is equally likely. An old save's items become new ones (`SaveMigration.OLD_GEAR`: same slot, rank, level, wearer).
 - Upgrading stays gold + stones per level; the costs and the level cap per rank are TBD. Stat multipliers per rank are TBD.
 
@@ -122,7 +122,7 @@ Faces: normal keeps the approved looks (primary = PLAY, reward = the gold frame,
 | Choose a hero | - | FREE TRIAL (AD) reward; UNLOCK and CLOSE secondary; the active hero's row selected |
 | Item dialog | EQUIP | UPGRADE reward; UNEQUIP and CLOSE secondary |
 | Upgrade screen | none (UPGRADE and the relief ad are reward) | corner X danger |
-| Merge screen | MERGE | corner X danger; the picked row selected |
+| Merge screen | MERGE | BACK secondary; the open group's tab selected |
 | Stats dialog | none | CLOSE secondary |
 | Skill tree | UNLOCK, EQUIP | UNEQUIP and the loadout slots secondary; corner X danger |
 | Relics | per card: EQUIP, MOVE HERE | TAKE OUT secondary; UPGRADE reward; corner X danger |

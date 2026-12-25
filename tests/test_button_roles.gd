@@ -267,7 +267,7 @@ func t_items() -> void:
 	await a.wait(22)
 	var mg: Node = _dialog(tab, "MergeScreen")
 	a.screen("Merge screen", mg)
-	a.chk("Merge screen: the corner X is danger", Audit.role_of(mg.find_child("CloseBtn", true, false) as Button) == "danger")
+	a.chk("Merge screen: BACK is secondary", Audit.role_of(mg.find_child("BackBtn", true, false) as Button) == "secondary")
 	a.expect("Merge screen", mg, "MERGE", "primary")
 	mg.call("close")
 	await a.wait(6)

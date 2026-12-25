@@ -1046,3 +1046,10 @@
   - Owner: a button pays with keys when there are enough of them, else with Gold or Gems (`mode_for`). No price, odd or reward changed.
   - Owner, two rules for every later screen: no word lies on a button's rim or a card's frame, and as few words as can be: pictures, numbers and rank badges instead. So a `ShopButton` is one line inside its face, a word that belongs to it stands above it (`ShopStyle.under`), the Shop's cards have margins of 42 and 34, and OPEN, BUY, WATCH AD, HELD, OWNED and the notes are gone. In the ten openings a tap on an item names it.
   - DoD: `test_shop` checks both payments, the doors, BACK and that no word lies on a rim; every suite but `test_stand_home` and `test_fight_space`, layout in both languages, a bot and data validation in a copy of the final tree; captures at 16:9 and 20:9 (`tools/rig/shop_views.gd`). Not seen on a phone.
+
+- [x] **Task 20.89: the MERGE screen rebuilt as an altar** DONE 2026-12-25
+  - The next screen of the owner's change of structure. Of three layouts he took A: the three pieces above, embers running from them to the result, large on the candle plinth, its name, stats and passive under it (`MergeAltar`).
+  - Below, a tab for every group (slot, rank step, count; more than four are swiped sideways), the pieces of the open group and MERGE under the thumb. A long phone shows more rows; a short one shrinks the altar. BACK beside the title or the phone's Back closes it.
+  - Owner: an effect when merging (`MergeRite`, about 2.5 s, a tap skips it): the pieces burn from the foot up, their embers flow into the plinth, the new piece forms out of embers and cools. The merge is done before the picture starts. No sound of its own.
+  - The merge rules are unchanged (Task 20.24). `GearCell` gained `picture`, `picture_rect` and `show_picture`.
+  - DoD: every suite, layout in both languages, a bot and data validation in a copy; captures at 16:9 and 19.5:9 in both languages (`tools/rig/merge_shot.gd`, the effect with `merge_rite_shot.gd`). Not seen on a phone.

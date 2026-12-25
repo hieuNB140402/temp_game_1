@@ -7,7 +7,7 @@ Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
   encryption, safe area). It also says which spec in `docs/ai_specs/` to read for each feature.
 - `.claude/rules/scene-files.md`: before hand-editing `.tscn`, `.tres`, `.uid`, `project.godot` or `export_presets.cfg`.
-- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.88).
+- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.89).
 - `docs/TODO.md`: what is still open, in Vietnamese.
 
 ## Working with the owner
@@ -232,6 +232,7 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
 **The HERO screen as a hall (PLAN Task 20.85, 2026-12-25):** `HeroStage` (the hero between his gear and his Relics, STATS and SKILLS), `BagStrip` (the best pieces not worn) and `BagDrawer` (the whole bag, a `GearBag`, filled only while it is out). On a long phone the hall keeps its height (`HeroGearTab.HALL`) and the bag gets more rows: the owner wants the hero always between the two columns.
   CHANGE HERO opens the list of heroes as a page of its own (Task 20.86): `HeroPicker` with a `HeroCard` each, still pictures from `art_src/ui_modes/hero_cards.py`. A new hero needs his scene there and his id in `HeroCard.ORDER`.
   The UPGRADE screen is a forge (Task 20.87): `UpgradeScreen` with `ForgeStage` (the piece on the dais, what is worn, the next level); `BagStrip` and `BagDrawer` with `with_tools = false` are its pickers, so a change to those two shows on both screens.
+  The MERGE screen is an altar (Task 20.89): `MergeScreen` (a tab a group, `show_group(key)`), `MergeAltar` (the three pieces, the result on the plinth) and `MergeRite` (the burning; a tap or `altar.skip()` ends it, and tests must do so before they read the screen again).
 
 **The Shop around one chest (PLAN Task 20.88, 2026-12-25):** `ShopShrine` (the chest on the plinth, x1 and x10, keys used first), `ShopStage`, `ShopDoor`; the store's three pages lie behind the doors (`ShopLootboxTab.open_page`).
   The owner's rules for every screen from now on: no word on a button's rim or a card's frame (one line inside a button, a side word above it, card margins of about 40), and as few words as possible (an icon, a number or a rank badge says it).
