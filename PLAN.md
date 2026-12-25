@@ -1279,6 +1279,14 @@
   - The owner chose: the shared part at the splash and the run's part at the Loading screen (everything at once is about 550 MB), the eclipse, the coming place, the plain ground.
   - Measured on the desktop with a software renderer: the splash about 2 s; PLAY to the fight 1.9 s instead of 0.5 (it stands at least 1.3 s). Video memory: Home 64 > 107 MB, stage 5-5 with Valeria 92 > 256 MB as the fight opens (all enemies of the run are in; before, they came in node by node). Budget 256 MB.
   - DoD: `test_boot`, the suites, layout in both languages, bot runs, an exported pack started from the splash. Not run on the Pixel 3. Shots: `tools/rig/boot_shot.gd`, times: `tools/rig/boot_time.gd`.
+- [x] **Task 20.116: Five faults of the fight** DONE 2026-12-25
+  - YOUR TURN came while the enemy was still away (300 to 700 px): `TurnPlate` waits until both fighters are in their places (1.5 s at most).
+  - The card of a held skill stayed when another one was pressed with a second finger: it goes at once, and when the skills go away under the finger (`SkillDetail`).
+  - A string of blows fell out of step after a bad parry: PARRY on a red blow took HP at the press and skipped to the next blow. It is now a slip, the blow lands in its own time. A blow given away counts as it lands. The pause menu used to leave an attack's clips running (SceneTree timers): they wait on `FightClock`.
+  - A Second Wind turned down no longer shrinks the enemy and lets him grow again.
+  - A won stage offers NEXT STAGE, and Home stands at the stage just opened after a first win.
+  - Balance: no number changed; a turn waits up to about half a second longer for the enemy to walk home.
+  - DoD: `test_misses` and `test_fight_flow` (both fail on the old code), the suites, layout in both languages, two bot runs, data validation. Not tried on a phone. Captures: `tools/rig/five_shot.gd`.
 - [x] **Task 20.115: Less memory and an earlier splash** DONE 2026-12-25
   - Measured on the Pixel 3 after Task 20.114: the bot's app memory (PSS) peaked at 631 MB (budget 450), video memory at 337 MB (256), and the dark ground stood about 5 s before the splash.
   - Start: the autoloads named battle classes, so 1.8 MB of code was read before the first picture; now 0.5 MB (`FxCtx`, `UiRouter`, `ResponsiveLayout` and `AutoplayRunner` load by path). First picture 5.3 > about 2.5 s after the start; the splash itself stands longer (2.9 > 5.9 s), as that code is now read behind it, so Home comes at about the same time.

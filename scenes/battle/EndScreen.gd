@@ -113,6 +113,7 @@ func open(s: Dictionary, after: float = 0.0) -> void:
 func _let_go() -> void:
 	for c: Node in _hud.get_children():
 		if c is CanvasItem: (c as CanvasItem).visibility_layer = 1
+	if _hud.fsm.current_state == BattleFSM.State.BATTLE_DEFEAT: return   # the Second Wind turned down: the enemy goes on looming while the hero falls
 	if _moved != null: _moved.kill(); _moved = null
 	_hud.hero_actor.scale = Vector2.ONE
 	_hud.enemy_actor.scale = Vector2.ONE

@@ -61,7 +61,7 @@ func _on_state(state: int) -> void:
 
 
 func _at(t: float, idx: int, action: Callable) -> void:
-	get_tree().create_timer(maxf(0.01, t)).timeout.connect(_fire.bind(_serial, idx, action))
+	VfxKit.later(self, maxf(0.01, t), _fire.bind(_serial, idx, action), false)
 
 
 ## The hit's own effect plays even when the hero met it early (an early dodge, the last hit parried: the FSM has moved on), but never for

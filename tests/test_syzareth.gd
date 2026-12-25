@@ -170,7 +170,7 @@ func test_place() -> void:
 func test_turns() -> void:
 	chk("gold is parried, silver dodged", (turn("hands", ["PARRY", "DODGE", "DODGE", "PARRY", "DODGE"])[0] as Array).all(func(r: Variant) -> bool: return str(r).begins_with("PERFECT")))
 	var wrong: Array = turn("hands", ["PARRY", "PARRY", "PARRY", "PARRY", "PARRY"])
-	chk("silver cannot be parried %s" % str(wrong[0]), (wrong[0] as Array) == ["PERFECT_PARRY", "HIT", "HIT", "PERFECT_PARRY", "HIT"] and int(wrong[1]) > 0)
+	chk("silver cannot be parried %s" % str(wrong[0]), (wrong[0] as Array) == ["PERFECT_PARRY", "MISS_WINDOW", "MISS_WINDOW", "PERFECT_PARRY", "MISS_WINDOW"] and int(wrong[1]) > 0)
 	for all_of: String in ["hands", "halves"]: chk("%s: every hit can be dodged" % all_of, int(turn(all_of, ["DODGE", "DODGE", "DODGE", "DODGE", "DODGE"])[1]) == 0)
 	chk("Two Halves answered right costs nothing", int(turn("halves", ["DODGE", "PARRY", "DODGE", "PARRY", "DODGE"])[1]) == 0)
 	chk("Syzygy: six of either, the shadow dodged", int(turn("syzygy", ["PARRY", "DODGE", "PARRY", "DODGE", "PARRY", "DODGE", "DODGE"])[1]) == 0)

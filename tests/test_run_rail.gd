@@ -47,6 +47,7 @@ func _initialize() -> void:
 	chk("then DODGE and PARRY, no plate", hud.defense_box.visible and not plate.visible)
 	await _until(func() -> bool: return fsm.current_state == BattleFSM.State.PLAYER_DECISION, 2400)
 	await process_frame; await process_frame; await process_frame
+	await _until(func() -> bool: return plate._plate.visible)   # it waits for them to be back in their places
 	chk("and YOUR TURN when he is done", plate.visible and plate._word.text == "YOUR TURN")
 	await _until(func() -> bool: return hud.decision_box.visible)
 	fsm._stunned["enemy"] = true

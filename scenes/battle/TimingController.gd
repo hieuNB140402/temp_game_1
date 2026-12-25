@@ -53,6 +53,11 @@ func _recover(t_ms: int, next_ms: int = -1) -> void:
 	_lockout_until_ms = until; _lockout_len_ms = maxi(1, until - t_ms)
 
 
+## A slip gave this blow away and nothing can answer it any more: it counts the moment it lands, not a dodge window later.
+func given_up(impact_ms: int, rel_time_ms: int) -> bool:
+	return rel_time_ms >= impact_ms and impact_ms == _lost_impact_ms and _lockout_until_ms > impact_ms - _dodge_window_ms
+
+
 ## How long before the impact a dodge may be pressed; `prev_ms`: the impact of the hit before this one (-1: none).
 func dodge_reach_ms(impact_ms: int, prev_ms: int = -1) -> int:
 	var reach: int = _dodge_window_ms + DODGE_EARLY_MS
@@ -76,10 +81,10 @@ func submit_defense_tap(action: String, hit_data: Dictionary, rel_time_ms: int =
 	var can_dodge: bool = bool(hit_data.get("canDodge", true))
 
 	if action == "PARRY":
-		if not can_parry:
-			_recover(t_ms, next_impact_ms)
+		if not can_parry:   # the wrong answer is a slip like any other: the blow itself still comes, in its own time
+			_recover(t_ms, next_impact_ms); _lost_impact_ms = impact_ms
 			return {
-				"accepted": true, "lockedOut": false, "result": "HIT",
+				"accepted": true, "lockedOut": false, "result": "MISS_WINDOW",
 				"reason": "UNBLOCKABLE", "apGain": 0, "breakEnemy": false,
 				"deltaMs": delta_ms, "timeMs": t_ms,
 			}
@@ -102,10 +107,10 @@ func submit_defense_tap(action: String, hit_data: Dictionary, rel_time_ms: int =
 		}
 
 	if action == "DODGE":
-		if not can_dodge:
-			_recover(t_ms, next_impact_ms)
+		if not can_dodge:   # the wrong answer is a slip like any other: the blow itself still comes, in its own time
+			_recover(t_ms, next_impact_ms); _lost_impact_ms = impact_ms
 			return {
-				"accepted": true, "lockedOut": false, "result": "HIT",
+				"accepted": true, "lockedOut": false, "result": "MISS_WINDOW",
 				"reason": "UNDODGEABLE", "apGain": 0, "breakEnemy": false,
 				"deltaMs": delta_ms, "timeMs": t_ms,
 			}

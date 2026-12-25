@@ -67,7 +67,7 @@ func _begin() -> void:
 	_dark = true
 	_sky(_tint, 0.45)
 	_end_sun(false)
-	if bool(atk.get("skySun", true)): get_tree().create_timer(0.3).timeout.connect(_raise_sun.bind(_serial))   # false: the Eclipsed Knight wears his own
+	if bool(atk.get("skySun", true)): VfxKit.later(self, 0.3, _raise_sun.bind(_serial), false)   # false: the Eclipsed Knight wears his own
 	var hold: float = float(fsm.moves.hold_ms(fsm)) / 1000.0
 	var spd: float = maxf(0.1, float(atk.get("speed", 1.0)))
 	var hits: Array = atk.get("hits", []) as Array
@@ -89,9 +89,9 @@ func _begin() -> void:
 
 func _later(t: float, idx: int, action: Callable) -> void:
 	var serial: int = _serial
-	get_tree().create_timer(maxf(0.01, t)).timeout.connect(func() -> void:
+	VfxKit.later(self, maxf(0.01, t), func() -> void:
 		if serial == _serial and fsm.hit_index <= idx and fsm.current_state in [BattleFSM.State.ENEMY_TELEGRAPH, BattleFSM.State.ENEMY_HIT_RESOLVE]:
-			action.call())
+			action.call(), false)
 
 
 func _sky_nodes() -> Array[CanvasItem]:

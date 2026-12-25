@@ -31,7 +31,7 @@ var _hits: Array = []   # the hits of the attack that began last (the FSM alread
 var _cut: Array = []   # [hit index, sprite]: effects with "until": "defence" (the Lantern Warlock's imps) go the moment their hit is settled, an "on" effect takes over
 var _behind: bool = false   # the hero stands behind the enemy (U Minh Bộ) until the reaction is over
 var _behind_x: float = 0.0
-var _clock: float = 0.0   # battle time; _path_t0: the impact of the hit whose path runs
+var _clock: FightClock = FightClock.new()   # clips and effects on their way; _path_t0: the impact of the hit whose path runs
 var _path_t0: float = 0.0
 
 
@@ -65,17 +65,17 @@ func begin() -> bool:
 			any = true
 			var at: float = (hold + float(hit.get("impactTimeMs", 0))) / 1000.0 - rv.hit_time(clip) / spd
 			if at <= 0.005: hud.enemy_actor.play_clip(clip, spd)
-			else: get_tree().create_timer(at).timeout.connect(_start.bind(_serial, i, clip, spd))
+			else: _clock.after(at, _start.bind(_serial, i, clip, spd))
 		elif i == 0: continue   # no clip for the attack: the generic telegraph pose, no rig effects
 		for fx: Variant in hit.get("fx", []):
 			if (fx as Dictionary).has("on"): continue   # waits for the defence (_on_defense)
 			# a later hit inside one long clip (the Kobold Mage's volley) still has its own effects
 			var t_fx: float = (hold + float(hit.get("impactTimeMs", 0))) / 1000.0 + float((fx as Dictionary).get("t", 0.0)) / spd
-			get_tree().create_timer(maxf(0.01, t_fx)).timeout.connect(_fx.bind(_serial, i, fx as Dictionary))
+			_clock.after(maxf(0.01, t_fx), _fx.bind(_serial, i, fx as Dictionary))
 		var wave: float = float(hit.get("waveMs", 0)) / 1000.0 / spd
 		if wave > 0.0:   # a roar's shockwave leaves the mouth `waveMs` before the blow and reaches the hero as it lands
 			var t_imp: float = (hold + float(hit.get("impactTimeMs", 0))) / 1000.0
-			get_tree().create_timer(maxf(0.01, t_imp - wave)).timeout.connect(_wave.bind(_serial, i, str(hit.get("waveFrom", "mouth")), wave))
+			_clock.after(maxf(0.01, t_imp - wave), _wave.bind(_serial, i, str(hit.get("waveFrom", "mouth")), wave))
 	var first: Dictionary = hits[0] as Dictionary if not hits.is_empty() else {}
 	if any and bool(first.get("early", false)):   # the walk starts with the wind-up, not at the cue
 		var actor: UnitActor = hud.enemy_actor
@@ -102,8 +102,8 @@ func _path(hit: Dictionary, now: float, push: float = 0.0) -> void:
 	var atk: Dictionary = hud.fsm.active_attack
 	var tw: Tween = actor.create_tween()
 	actor.adopt_action_tween(tw)
-	_path_t0 = _clock - now; actor.set_meta(&"blink", bool(hit.get("blink", false)))   # "blink": his blow ends behind the hero; from there he is home at once (UnitActor)
-	actor.set_meta(&"regain", func() -> void: if hud.fsm.active_attack == atk: _path(hit, _clock - _path_t0, UnitStance.KNOCK_PX))
+	_path_t0 = _clock.now - now; actor.set_meta(&"blink", bool(hit.get("blink", false)))   # "blink": his blow ends behind the hero; from there he is home at once (UnitActor)
+	actor.set_meta(&"regain", func() -> void: if hud.fsm.active_attack == atk: _path(hit, _clock.now - _path_t0, UnitStance.KNOCK_PX))
 	var spd: float = float(atk.get("speed", 1.0))
 	var x0: float = _hero_x()
 	var on: float = NAN   # where the line is now
@@ -118,7 +118,7 @@ func _path(hit: Dictionary, now: float, push: float = 0.0) -> void:
 		at0 = at
 
 
-func _process(delta: float) -> void: _clock += delta
+func _process(delta: float) -> void: _clock.step(delta)
 
 
 func _wave(serial: int, idx: int, from: String, sec: float) -> void:
@@ -292,7 +292,7 @@ func _on_reaction(started: bool, _attack_id: String) -> void:
 		return
 	_behind = false
 	var hero: UnitActor = hud.hero_actor
-	get_tree().create_timer(HOME_AFTER_SEC).timeout.connect(func() -> void: if not _behind: SkillMotion.shadow_home(hero))
+	_clock.after(HOME_AFTER_SEC, func() -> void: if not _behind: SkillMotion.shadow_home(hero))
 
 
 ## Whether the hero should stay behind the enemy after the skill he just started (BattleHUD asks before SkillMotion.play).

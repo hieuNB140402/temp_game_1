@@ -76,9 +76,9 @@ func _begin() -> void:
 
 func _later(t: float, idx: int, action: Callable) -> void:
 	var serial: int = _serial
-	get_tree().create_timer(maxf(0.01, t)).timeout.connect(func() -> void:
+	VfxKit.later(self, maxf(0.01, t), func() -> void:
 		if serial == _serial and fsm.hit_index <= idx and fsm.current_state in [BattleFSM.State.ENEMY_TELEGRAPH, BattleFSM.State.ENEMY_HIT_RESOLVE]:
-			action.call())
+			action.call(), false)
 
 
 func _blaze(sec: float) -> void:

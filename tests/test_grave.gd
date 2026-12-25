@@ -107,6 +107,6 @@ func _initialize() -> void:
 	chk("a dodged second spikes leaves the buff (the hero's turn start still ticks it)", fsm.karma.body_turns == 1 and not events.has("grave_buffs:1"))
 	chk("no Tử Khí when nothing lands", EnemyPassives.miasma_stacks(fsm._statuses["player"]) == 0)
 	res = turn(["PARRY", "NONE", "NONE", "NONE"])
-	chk("the mist cannot be parried", res[0] == "HIT")
+	chk("the mist cannot be parried", res[0] == "MISS_WINDOW")   # a slip: the blow still lands, in its own time
 	print("GRAVETEST pass=%d fail=%d" % [ok, bad])
 	quit()

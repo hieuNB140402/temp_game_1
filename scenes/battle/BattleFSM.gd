@@ -204,7 +204,7 @@ func _process_enemy_hit_timeline() -> void:
 	if bool(p["fireCue"]): _flags["hitCue"] = true; bus.emit_signal("enemy_telegraph_cue", bool(p["canParry"]), int(p["timeToImpactMs"]))
 	if bool(p.get("fireFeint", false)): _flags["feintCue"] = true; bus.emit_signal("enemy_feint_cue", int(p["timeToImpactMs"]))
 	if bool(p["fireStrikeFrame"]): _flags["strikeCue"] = true; bus.emit_signal("enemy_strike_frame_started", bool(p["canParry"]), int(p["activeWindowMs"]))
-	if bool(p["timedOut"]): _apply_enemy_hit_to_player(p["hit"]); _advance_enemy_hit_or_finish()
+	if bool(p["timedOut"]) or timing.given_up(int((p["hit"] as Dictionary).get("impactTimeMs", 0)), _state_elapsed_ms): _apply_enemy_hit_to_player(p["hit"]); _advance_enemy_hit_or_finish()
 
 func _advance_enemy_hit_or_finish() -> void:
 	var both_up: bool = player_hp > 0 and enemy_hp > 0   # a parry's reflected fire (Bất Diệt Hỏa Thân) can kill the enemy mid-combo

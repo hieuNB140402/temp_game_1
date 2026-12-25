@@ -90,7 +90,7 @@ func t_end_modals() -> void:
 	var hud: BattleHUD = sc.get_node("HUD") as BattleHUD
 	var want: Dictionary = {
 		"Second Wind": [RunEnd.revive, {"ReviveAdBtn": "reward", "GiveUpBtn": "secondary"}],
-		"Victory": [RunEnd.victory, {"DoubleLootBtn": "reward", "ContinueBtn": "primary"}],
+		"Victory": [RunEnd.victory, {"DoubleLootBtn": "reward", "NextStageBtn": "primary", "ContinueBtn": "secondary"}],
 		"Defeat": [RunEnd.defeat, {"RetryBtn": "primary", "HomeBtn": "secondary"}]}
 	for what: String in want:
 		if what == "Defeat": hud.fsm.change_state(BattleFSM.State.BATTLE_DEFEAT); await a.wait(ceili(30.0 * HeroStateFx.death_secs(hud.hero_actor)) + 6)   # it waits for his fall

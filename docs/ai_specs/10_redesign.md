@@ -142,7 +142,7 @@ Faces: normal keeps the approved looks (primary = PLAY, reward = the gold frame,
 | Battle | the basic attack; EXECUTE (an attack: primary) | the other skills and SKIP TURN secondary; DODGE / PARRY keep their accents |
 | Pause | RESUME | EXIT TO HOME secondary; LEAVE (the give-up) danger; KEEP FIGHTING primary |
 | Revive | none (REVIVE by ad is reward) | ACCEPT DEFEAT secondary |
-| Victory | CONTINUE | the x2 loot ad reward |
+| Victory | NEXT STAGE (CONTINUE when there is none) | the x2 loot ad reward; RETURN HOME secondary |
 | Defeat | RETRY BATTLE | RETURN HOME secondary |
 | Blessing / Curse sheet | the cards (cards, not role buttons) | REROLL [AD] reward; back secondary |
 | Crossroads / Rest | none (cards since Task 20.95) | none |

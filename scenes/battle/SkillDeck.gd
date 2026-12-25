@@ -53,6 +53,8 @@ static func rebuild(decision_box: VBoxContainer, box: VBoxContainer, dm: Node, h
 				return
 			on_pick.call(sid))
 		btn.button_down.connect(func() -> void:
+			for other: Dictionary in btn_map.values(): (other["btn"] as Button).set_meta(&"held", false)   # only the last finger down holds
+			SkillDetail.hide_others(btn)
 			btn.set_meta(&"held", true)
 			btn.set_meta(&"long", false)
 			_hold_strip(btn, true)

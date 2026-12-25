@@ -13,10 +13,24 @@ static func victory(hud: BattleHUD) -> void:
 	items.append_array(hud._drops)
 	items.append_array(relics(bonus.get("relics", []) as Array))
 	var online: bool = hud._is_online()
+	var on: bool = em != null and str(em.get("mode")) == "STAGE" and (em.get("curses") as Array).is_empty() and next_of(hud) != Vector2i.ZERO   # a stage played under Curses is a visit: back Home
+	var go: Array = [EndScreen.btn("NextStageBtn", "primary", "NEXT STAGE", hud._on_next_stage), EndScreen.btn("ContinueBtn", "secondary", "RETURN HOME", hud._on_victory_continue)] if on \
+		else [EndScreen.btn("ContinueBtn", "primary", "CONTINUE", hud._on_victory_continue)]
 	hud.end_screen.open({"won": true, "title": "VICTORY", "loot": pay, "items": items, "buttons": [
-		EndScreen.btn("DoubleLootBtn", "reward", "+1", hud._trigger_rewarded_ad.bind("boss_double_loot"), {"lead": "ad" if not hud._double_loot_claimed else "check", "lead_text": "x2", "icon": "chest", "off": hud._double_loot_claimed or not online}),
-		EndScreen.btn("ContinueBtn", "primary", "CONTINUE", hud._on_victory_continue)]})
+		EndScreen.btn("DoubleLootBtn", "reward", "+1", hud._trigger_rewarded_ad.bind("boss_double_loot"), {"lead": "ad" if not hud._double_loot_claimed else "check", "lead_text": "x2", "icon": "chest", "off": hud._double_loot_claimed or not online})] + go})
 	if hud._double_loot_claimed and hud.end_screen.loot != null: UiMotion.pulse(hud.end_screen.loot, 0.05)
+
+
+## The stage after `ch`-`st`, or zero after the last one.
+static func next_stage(dm: Node, ch: int, st: int) -> Vector2i:
+	if dm == null or ch <= 0: return Vector2i.ZERO
+	for at: Vector2i in [Vector2i(ch, st + 1), Vector2i(ch + 1, 1)]:
+		if not (dm.call("get_stage", at.x, at.y) as Dictionary).is_empty(): return at
+	return Vector2i.ZERO
+
+
+static func next_of(hud: BattleHUD) -> Vector2i:
+	return next_stage(hud.get_tree().root.get_node_or_null("DataManager"), int(hud.fsm.stage_data.get("chapter", 0)), int(hud.fsm.stage_data.get("stage", 0)))
 
 
 static func defeat(hud: BattleHUD) -> void:

@@ -221,18 +221,17 @@ static func commit_victory_to_save(sm: Node, stage_data: Dictionary, double_loot
 	var prog: Dictionary = sm.get("data").get("progression", {})
 	var cleared: Dictionary = prog.get("clearedStages", {})
 	var rew: Dictionary = compute_victory_rewards(stage_data, cleared, double_loot, bonus_loot)
+	var first: bool = not cleared.has(rew["stageKey"])
 	cleared[rew["stageKey"]] = true
 	prog["clearedStages"] = cleared
 	if int(bonus_loot.get("curseCount", 0)) > 0: rew["newCurseMark"] = CursedRun.record(str(rew["stageKey"]), int(bonus_loot["curseCount"]))
 	var ch: int = int(rew["chapter"]); var st: int = int(rew["stage"])
 	var dm: Node = sm.get_tree().root.get_node_or_null("DataManager") if sm.is_inside_tree() else null
+	var nx: Vector2i = RunEnd.next_stage(dm, ch, st)
 	if ch > int(prog.get("highestChapter", 1)) or (ch == int(prog.get("highestChapter", 1)) and st >= int(prog.get("highestStage", 1))):
-		if dm != null and not (dm.call("get_stage", ch, st + 1) as Dictionary).is_empty():
-			prog["highestChapter"] = ch; prog["highestStage"] = st + 1
-		elif dm != null and not (dm.call("get_stage", ch + 1, 1) as Dictionary).is_empty():
-			prog["highestChapter"] = ch + 1; prog["highestStage"] = 1
-		else:
-			prog["highestChapter"] = ch; prog["highestStage"] = maxi(int(prog.get("highestStage", 1)), st)
+		prog["highestChapter"] = nx.x if nx != Vector2i.ZERO else ch
+		prog["highestStage"] = nx.y if nx != Vector2i.ZERO else st
+	if first and nx != Vector2i.ZERO: prog["selectedChapter"] = nx.x; prog["selectedStage"] = nx.y   # Home stands at the stage just opened
 	sm.get("data")["progression"] = prog
 	for key: String in ["gold", "upgradeStones", "gems", "standardKeys", "hellEmber"]:
 		if int(rew.get(key, 0)) > 0:

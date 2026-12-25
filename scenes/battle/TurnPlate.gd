@@ -1,6 +1,7 @@
 class_name TurnPlate
 extends Control
 ## The breather between the enemy's turn and the hero's: a "YOUR TURN" plate glides across the skill area, stops in the middle and glides off (SECS in all);
+## it comes once both fighters are back in their places, and
 ## the skills show, and can be pressed, only after it. So a finger still tapping PARRY never lands on a skill. An extra action has no plate: no enemy came first.
 ## The other way round after the hero's turn: "ENEMY TURN", blood red, glides by from the right for the length of the FSM's rest (EnemyMoves.REST_MS); then DODGE and PARRY show.
 
@@ -10,18 +11,20 @@ const SECS: float = 1.0
 const IN_SECS: float = 0.28
 const OUT_SECS: float = 0.26
 const PLATE_H: float = 190.0
+const HOME_MAX_SECS: float = 1.5   # the longest it waits for them
 
 var _due: bool = true   # the enemy acted (or the fight just began) since the last plate
 var _on: bool = false   # up, or about to be
 var _tw: Tween
 var _halted: bool = false   # stopped with the fight (stop): the skills stay off until the next fight begins
 var _plate: PanelContainer
+var _hud: BattleHUD
 var _word: Label
 
 
 static func attach(hud: BattleHUD) -> TurnPlate:
 	var t := TurnPlate.new()
-	t.name = "TurnPlate"
+	t.name = "TurnPlate"; t._hud = hud
 	hud.get_node("BottomPanel").add_child(t)
 	return t
 
@@ -76,6 +79,10 @@ func _run(foe: bool = false) -> void:
 	visible = true; _plate.visible = false
 	if not foe:
 		for i: int in range(2): await get_tree().process_frame   # a scene that has just loaded has one very long frame: it would swallow the plate
+		var waited: float = 0.0
+		while _on and not _all_home() and waited < HOME_MAX_SECS:   # it is his turn once the enemy stands in his place again, and he in his
+			await get_tree().process_frame
+			waited += get_process_delta_time()   # the fight's time: a parry's freeze does not count
 	if not _on: return
 	_word.text = "ENEMY TURN" if foe else "YOUR TURN"
 	_word.add_theme_color_override("font_color", Color("ff8a78") if foe else Color("ffdc8a"))
@@ -97,3 +104,9 @@ func _run(foe: bool = false) -> void:
 	_tw.tween_callback(func() -> void:
 		_tw = null; _on = false; visible = false
 		if not foe: done.emit())
+
+
+func _all_home() -> bool:
+	for who: UnitActor in [_hud.enemy_actor, _hud.hero_actor]:
+		if who.position.distance_to(who._home_pos) > 3.0 or who._action_tween != null and who._action_tween.is_running(): return false
+	return true

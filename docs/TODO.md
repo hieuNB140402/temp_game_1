@@ -5,8 +5,10 @@ Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đ�
 
 - [ ] Hiệu năng trên Pixel 3 sau Task 20.115 (bot 15 phút, 2026-12-25): bộ nhớ cả game 459 MB (mức 450; trước đó 631), bộ nhớ hình 231 MB (mức 256). Còn mở:
   - Khựng từ 100 ms: 3,9 lần/phút (mức 0,5), chủ yếu khi bấm ở Home và mở các bảng; p95 24,2 ms (mức 18).
+  - Đo lại bản cuối (lượt chơi khác, chủ yếu ở Vực Thẳm): 452 MB, bộ nhớ hình 253 MB, khựng 1,1 lần/phút, p95 22,5 ms, đổi màn lâu nhất 0,5 giây. Khựng 0,3 giây sau EXECUTE của Aldric và khi chọn Phước Lành.
   - Lần đổi màn lâu nhất 1,6 giây (mức 1,5), khi thua rồi bấm CHỈ SỐ.
   - Splash khoảng 6 giây vì phải đọc toàn bộ code; chưa đo bản release.
+- [ ] Trên Pixel 3: bấm PARRY vào đòn đỏ giữa combo, giữ một chiêu rồi chạm chiêu khác bằng ngón thứ hai, thắng một màn rồi bấm MÀN TIẾP THEO (Task 20.116).
 - [ ] Trên Pixel 3: đánh vài chiêu nhiều nhát, xem số trên đầu có dễ đọc, khựng 0,1 giây khi chí mạng có vừa tay và có tụt khung hình không (Task 20.113).
 - [ ] Trên Pixel 3: xem thanh chặng, cảnh qua chặng, icon nhật thực / nguyệt thực và bảng LƯỢT CỦA ĐỊCH (Task 20.109).
 - [ ] Trên Pixel 3: đánh thử cách né mới (Task 20.108): né sớm 0,08 giây có dễ vừa ý không, đòn vàng sáng cả hai nút có rõ không.

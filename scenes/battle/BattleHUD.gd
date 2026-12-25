@@ -246,6 +246,19 @@ func _on_victory_continue() -> void:
 	fsm.commit_victory_rewards(_double_loot_claimed, RunEnd.bonus_of(em), _drops)
 	if em != null: em.set("active_run", false)
 	_return_home_or_restart()
+## Straight on: what was won is banked, and the Loading screen covers the way into the next stage.
+func _on_next_stage() -> void:
+	var nx: Vector2i = RunEnd.next_of(self)
+	var em: Node = get_tree().root.get_node_or_null("ExpeditionManager")
+	var router: Node = get_tree().root.get_node("UiRouter")
+	if bool(router.get("_busy")): return
+	fsm.commit_victory_rewards(_double_loot_claimed, RunEnd.bonus_of(em), _drops)
+	var sm: Node = get_tree().root.get_node("SaveManager")
+	var prog: Dictionary = (sm.get("data") as Dictionary)["progression"]
+	prog["selectedChapter"] = nx.x; prog["selectedStage"] = nx.y; sm.call("save_game")
+	em.call("start_stage_expedition", nx.x, nx.y)
+	AssetLoad.run.clear(); FxFlip.release()   # what the last stage read (Home does the same)
+	router.call("go", "res://scenes/battle/BattleScene.tscn")
 func _on_retry_pressed() -> void:
 	var em: Node = get_tree().root.get_node_or_null("ExpeditionManager")
 	if em != null and bool(em.get("active_run")) and str(em.get("mode")) == "STAGE":

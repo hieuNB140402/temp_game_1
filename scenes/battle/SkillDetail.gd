@@ -9,6 +9,8 @@ const PIC: float = 268.0
 
 var _panel: PanelContainer
 var _serial: int = 0
+var _of: Control   # the button it was opened from
+var _pop: Tween
 
 
 static func _card_for(btn: Control) -> SkillDetail:
@@ -33,14 +35,37 @@ static func hide_from(btn: Control) -> void:
 	var layer: CanvasLayer = btn.get_canvas_layer_node()
 	var host: Node = layer if layer != null else btn.get_tree().current_scene
 	var card: SkillDetail = host.get_node_or_null("SkillDetail") as SkillDetail
-	if card == null: return
-	card._serial += 1   # a card still being measured never shows
-	if card.visible: UiMotion.pop_out(card)
+	if card != null and card._of == btn: card.close()
+
+
+## Another skill is pressed (a second finger): whatever card is open goes.
+static func hide_others(btn: Control) -> void:
+	var layer: CanvasLayer = btn.get_canvas_layer_node()
+	var card: SkillDetail = (layer if layer != null else btn.get_tree().current_scene).get_node_or_null("SkillDetail") as SkillDetail
+	if card != null and card._of != btn: card.close()
+
+
+func close() -> void:
+	_serial += 1   # a card still being measured never shows
+	_of = null
+	if not visible: return
+	if _pop != null: _pop.kill()
+	_pop = create_tween().set_parallel(true)
+	_pop.tween_property(self, "scale", Vector2(0.94, 0.94), 0.12).set_ease(Tween.EASE_IN)
+	_pop.tween_property(self, "modulate:a", 0.0, 0.12)
+	_pop.chain().tween_callback(hide)
+
+
+## The skills went away under the finger (one was cast, the turn ended): no release will come to close it.
+func _process(_delta: float) -> void:
+	if _of != null and not (is_instance_valid(_of) and _of.is_visible_in_tree()): close()
 
 
 func open(btn: Control, sk: Dictionary, cost: int, fsm: BattleFSM, desc: String) -> void:
 	_serial += 1
 	var mine: int = _serial
+	_of = btn
+	if _pop != null: _pop.kill()   # the last one still leaving must not hide this one
 	if _panel != null: _panel.queue_free()
 	var vp: Vector2 = btn.get_viewport().get_visible_rect().size
 	var w: float = minf(vp.x - 40.0, MAX_W)
