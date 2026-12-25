@@ -483,6 +483,7 @@ func test_layout() -> void:
 		elif p == "strip": tab.call("_open_box", "box_standard", "PRIMARY")
 		else: _chest(p)
 		await _wait(10)
+		Harvest.finish()   # the pieces still on their way to the bag are no buttons
 		var fails: PackedStringArray = LayoutCheck.run(tab, column, "shop@%s" % p)
 		chk("%s: LayoutCheck finds nothing (%s)" % [p, "; ".join(fails)], fails.is_empty())
 		var small: Array[String] = []

@@ -18,6 +18,7 @@ var _taps: Dictionary = {}   # currency -> the chip's touch target
 
 
 func _ready() -> void:
+	add_to_group(&"home_top_bar")
 	set_anchors_preset(Control.PRESET_TOP_WIDE)
 	offset_bottom = UiKit.TOP_H
 	var band := HomeChrome.Band.new()
@@ -40,6 +41,12 @@ func _ready() -> void:
 	_plus_target(gold_chip, "gold", "GoldPlusBtn")
 	_plus_target(gems_chip, "gems", "GemsPlusBtn")
 	apply_insets(0.0, 0.0, 0.0)
+
+
+## The chips of Home's top bar, for what a dialog or the Shop pays (Harvest): currency id -> chip; none when the screen stands alone.
+static func purse(from: Node) -> Dictionary:
+	var bar: HomeTopBar = from.get_tree().get_first_node_in_group(&"home_top_bar") as HomeTopBar
+	return {} if bar == null else {"gold": bar.gold_chip, "gems": bar.gems_chip, "hellEmber": bar.ember_chip}
 
 
 func _corner(node_name: String, icon: String, px: int, sig: Signal) -> HomeIconButton:
@@ -94,6 +101,6 @@ func apply_insets(top: float, left: float, right: float) -> void:
 
 
 func set_currencies(c: Dictionary) -> void:
-	gold_chip.set_value(UiKit.fmt_int(int(c.get("gold", 0))))
-	gems_chip.set_value(UiKit.fmt_int(int(c.get("gems", 0))))
-	ember_chip.set_value(UiKit.fmt_int(int(c.get("hellEmber", 0))))
+	gold_chip.set_value(UiKit.fmt_int(Harvest.shown("gold", int(c.get("gold", 0)))))
+	gems_chip.set_value(UiKit.fmt_int(Harvest.shown("gems", int(c.get("gems", 0)))))
+	ember_chip.set_value(UiKit.fmt_int(Harvest.shown("hellEmber", int(c.get("hellEmber", 0)))))

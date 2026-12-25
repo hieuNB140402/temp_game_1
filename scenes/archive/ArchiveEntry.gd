@@ -252,6 +252,8 @@ func _turn(dir: int) -> void:
 
 
 func _on_claim() -> void:
+	var was: Dictionary = Harvest.purse()
 	var paid: Dictionary = ArchiveBook.claim(section, id)
 	if int(paid["gold"]) + int(paid["gems"]) <= 0: return
 	refresh()
+	Harvest.play(self, Harvest.rect_of(claim_btn), was)

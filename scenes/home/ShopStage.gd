@@ -132,6 +132,9 @@ func show_chest(picture: String, title: String, ranks: Array, special: bool) -> 
 	if is_inside_tree(): UiMotion.pulse(_pic, 0.06)
 
 
+func chest_rect() -> Rect2: return Harvest.rect_of(_pic)
+
+
 ## What an opening gave, over the plinth.
 func show_result(res: Dictionary) -> void:
 	strip.show_result(res)

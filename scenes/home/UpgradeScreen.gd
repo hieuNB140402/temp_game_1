@@ -145,7 +145,7 @@ func _fill_bag() -> void:
 func _refresh() -> void:
 	var sm: Node = get_tree().root.get_node("SaveManager")
 	var im: Node = get_tree().root.get_node("InventoryManager")
-	for cur: String in _wallet: (_wallet[cur] as CostChip).set_amount(int(sm.call("get_currency", cur)))
+	for cur: String in _wallet: (_wallet[cur] as CostChip).set_amount(Harvest.shown(cur, int(sm.call("get_currency", cur))))
 	_fill_bag()
 	for c: Node in _card.get_children():
 		_card.remove_child(c)
@@ -212,13 +212,18 @@ func _on_relief() -> void:
 	if mon != null:
 		mon.call("show_rewarded_ad", "upgrade_relief_pack")
 	else:
-		rs.call("claim_upgrade_relief", _pending_relief)
-		_pending_relief = ""
-		_refresh()
+		_take_relief()
 
 
 func _on_ad_rewarded(placement_id: String) -> void:
 	if placement_id == "upgrade_relief_pack" and not _pending_relief.is_empty():
-		get_tree().root.get_node("RetentionSystem").call("claim_upgrade_relief", _pending_relief)
-		_pending_relief = ""
-		_refresh()
+		_take_relief()
+
+
+func _take_relief() -> void:
+	var was: Dictionary = Harvest.purse()
+	var from: Rect2 = Harvest.rect_of(relief_btn if is_instance_valid(relief_btn) else _stage as Control)
+	get_tree().root.get_node("RetentionSystem").call("claim_upgrade_relief", _pending_relief)
+	_pending_relief = ""
+	_refresh()
+	Harvest.play(self, from, was, _wallet)

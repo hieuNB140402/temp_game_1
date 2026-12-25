@@ -129,13 +129,18 @@ func _on_open_requested(box_id: String, mode: String) -> void:
 
 
 func _open_box(box_id: String, mode: String) -> void:
+	var was: Dictionary = Harvest.purse()
 	var res: Dictionary = _root("InventoryManager").call("open_lootbox", box_id, mode)
 	shrine.stage.show_result(res)
 	refresh()
+	if not bool(res.get("opened", false)): return
+	var things: Array[Dictionary] = [{"item": res["item"]}]
+	Harvest.play(self, shrine.stage.chest_rect(), was, HomeTopBar.purse(self), things)
 
 
 ## Ten at once: a dialog shows all ten, the strip keeps the best.
 func _open_ten(box_id: String, mode: String) -> void:
+	var was: Dictionary = Harvest.purse()
 	var res: Dictionary = ChestTen.open(box_id, mode)
 	var box_name: String = str((_root("DataManager").call("get_lootbox", box_id) as Dictionary).get("name", ""))
 	if bool(res["opened"]):
@@ -146,6 +151,7 @@ func _open_ten(box_id: String, mode: String) -> void:
 		var dlg := ChestTenDialog.new()
 		GearInfo.popup_host(self).add_child(dlg)
 		dlg.open_for(results, box_name)
+		dlg.closed.connect(func() -> void: Harvest.play(self, shrine.stage.chest_rect(), was, HomeTopBar.purse(self), dlg.things()))
 	else:
 		shrine.stage.show_result(res)
 	refresh()
@@ -163,8 +169,10 @@ func _on_buy_hero(hero_id: String) -> void:
 
 
 func _on_buy_keys(block: String, count: int) -> void:
+	var was: Dictionary = Harvest.purse()
 	ShopData.buy_keys(block, count)
 	refresh()
+	_keys.harvest(block, count, was)
 
 
 func _request_ad_box(box_id: String) -> void:

@@ -88,6 +88,9 @@ func flash() -> void:
 	_glow.tween_property(_pic, "modulate", Color.WHITE, 0.45)
 
 
+func chest_rect() -> Rect2: return Harvest.rect_of(_pic)
+
+
 func _step(c: Dictionary, state: String) -> Panel:
 	var p := Panel.new()
 	p.name = "Step"

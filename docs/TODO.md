@@ -8,6 +8,8 @@ Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đ�
   - Đo lại bản cuối (lượt chơi khác, chủ yếu ở Vực Thẳm): 452 MB, bộ nhớ hình 253 MB, khựng 1,1 lần/phút, p95 22,5 ms, đổi màn lâu nhất 0,5 giây. Khựng 0,3 giây sau EXECUTE của Aldric và khi chọn Phước Lành.
   - Lần đổi màn lâu nhất 1,6 giây (mức 1,5), khi thua rồi bấm CHỈ SỐ.
   - Splash khoảng 6 giây vì phải đọc toàn bộ code; chưa đo bản release.
+- [ ] Trên Pixel 3: nhận rương AFK, điểm danh, rương nhiệm vụ, mở ×10; xem icon bay có mượt không và ô thả xuống ở góc phải có dễ thấy không (Task 20.121). Tiếng riêng cho lúc icon vào ô: chưa có.
+- [ ] `test_misses` với Hiệp Sĩ Nhật Thực thỉnh thoảng báo "blow 2 without its clip" ở Eclipse Fall khi bấm NÉ rất sớm rồi ĐỠ (1 trong 4 lần chạy): chưa tìm nguyên nhân.
 - [ ] Trên Pixel 3: chơi từ save mới bằng ba kỹ năng của nhánh Húc Thuẫn Đoạt Nhịp, xem Veyrath ở 1-10 có quá khó không (Task 20.120).
 - [ ] Trên Pixel 3: mở màn Gộp, bấm GỘP liên tục, thử GỘP NHANH (Task 20.118).
 - [ ] Trên Pixel 3: bấm PARRY vào đòn đỏ giữa combo, giữ một chiêu rồi chạm chiêu khác bằng ngón thứ hai, thắng một màn rồi bấm MÀN TIẾP THEO (Task 20.116).

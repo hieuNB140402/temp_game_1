@@ -67,6 +67,7 @@ func test_boost() -> void:
 	chk("it offers FREE ADS' daily gold (%d, %d left)" % [g_amt, g_lim], gain.text == "+" + UiKit.fmt_int(g_amt) and left.left == g_lim and left.limit == g_lim and not watch.disabled)
 	watch.pressed.emit()
 	await create_timer(0.2).timeout
+	Harvest.finish()   # the number counts up as the icons arrive (test_harvest)
 	chk("watching the ad pays its gold", int(sm.call("get_currency", "gold")) == 50431 + g_amt and home.top_bar.gold_chip.value_label.text == UiKit.fmt_int(50431 + g_amt))
 	chk("... and spends one of the day's two (shared with FREE ADS)", int(rs.call("get_daily_ad_offer_remaining", "ad_daily_gold")) == g_lim - 1 and left.left == g_lim - 1)
 	for _i: int in range(g_lim - 1):

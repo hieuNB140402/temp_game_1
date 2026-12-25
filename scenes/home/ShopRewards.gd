@@ -122,8 +122,11 @@ func _tier_button(tier: Dictionary, watched: int, taken: bool) -> Control:
 	if not taken: b.set_currency_icon(str(tier["currency"]))
 	b.disabled = taken or watched < ads
 	b.pressed.connect(func() -> void:
+		var was: Dictionary = Harvest.purse()
+		var from: Rect2 = Harvest.rect_of(b)
 		ShopAds.claim_weekly(ads)
 		refresh()
+		Harvest.play(self, from, was, HomeTopBar.purse(self))
 	)
 	return ShopStyle.under("%d" % ads, b, "Tier_%d" % ads, UiKit.CREAM, "ad")
 
@@ -145,8 +148,12 @@ func _on_ad_rewarded(placement_id: String) -> void:
 		return
 	var oid: String = _pending
 	_pending = ""
+	var was: Dictionary = Harvest.purse()
+	var row: Control = _rows.get_node("AdRow_%s" % oid) as Control
+	var from := Rect2(Harvest.rect_of(row).position, Vector2(row.size.y, row.size.y))   # its icon, at the left
 	var got: Dictionary = ShopAds.claim(oid)
 	refresh()
+	Harvest.play(self, from, was, HomeTopBar.purse(self))
 	claimed.emit(oid, got)
 
 

@@ -71,7 +71,7 @@ func _notification(what: int) -> void:
 
 func refresh() -> void:
 	var sm: Node = get_tree().root.get_node("SaveManager")
-	for cur: String in _wallet: (_wallet[cur] as CostChip).set_amount(int(sm.call("get_currency", cur)))
+	for cur: String in _wallet: (_wallet[cur] as CostChip).set_amount(Harvest.shown(cur, int(sm.call("get_currency", cur))))
 	for c: QuestCard in tasks + miles: _page.remove_child(c); c.queue_free()
 	tasks.clear()
 	miles.clear()
@@ -132,9 +132,11 @@ func _row(cards: Array[QuestCard], columns: int, y: float, h: float) -> void:
 
 
 func _claim_chest(i: int) -> void:
+	var was: Dictionary = Harvest.purse()
 	if not bool(DailyTasks.claim(i)["claimed"]): return
 	refresh()
 	altar.flash()
+	Harvest.play(self, altar.chest_rect(), was, _wallet)
 
 
 func _claim_quest(q: Dictionary) -> void:
@@ -143,7 +145,10 @@ func _claim_quest(q: Dictionary) -> void:
 	var claimed: Dictionary = data.get("claimedQuests", {})
 	var qid: String = str(q.get("id", ""))
 	if bool(claimed.get(qid, false)) or not NextGoalBar.done(q, data): return
+	var was: Dictionary = Harvest.purse()
+	var from: Rect2 = Harvest.rect_of(miles[NextGoalBar.quests().find(q)])
 	claimed[qid] = true
 	data["claimedQuests"] = claimed
 	sm.call("add_currency", str(q.get("currency", "gold")), int(q.get("amount", 0)), true)
 	refresh()
+	Harvest.play(self, from, was, _wallet)

@@ -66,10 +66,15 @@ func _block(block: String) -> PanelContainer:
 	return card
 
 
+## What was bought goes from its button to the keys held (Harvest).
+func harvest(block: String, count: int, was: Dictionary) -> void:
+	Harvest.play(self, Harvest.rect_of(_buttons["%s:%d" % [block, count]] as Control), was, {ShopData.item(block): _held[block]})
+
+
 ## The keys held, and which offers the wallet can pay.
 func refresh() -> void:
 	var sm: Node = (Engine.get_main_loop() as SceneTree).root.get_node("SaveManager")
 	for block: String in ShopData.blocks():
-		(_held[block] as Label).text = "×%s" % UiKit.fmt_int(int(sm.call("get_currency", ShopData.item(block))))
+		(_held[block] as Label).text = "×%s" % UiKit.fmt_int(Harvest.shown(ShopData.item(block), int(sm.call("get_currency", ShopData.item(block)))))
 		for o: Dictionary in ShopData.offers(block):
 			(_buttons["%s:%d" % [block, int(o["count"])]] as ShopButton).disabled = not ShopData.can_afford(block, int(o["count"]))

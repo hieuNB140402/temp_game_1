@@ -186,6 +186,7 @@ func _shop_states(tag: String, sc: Node, safe: Rect2) -> void:
 	await _wait(8)
 	var tab: ShopLootboxTab = (sc.get("shop_tab_host") as Control).get_child(0) as ShopLootboxTab
 	tab.call("_open_box", "box_golden", "PRIMARY")   # the strip shows an item
+	Harvest.finish()   # the piece on its way to the bag is no button
 	await _wait(8)
 	for p: String in ["strip", "box_golden", "box_standard", "HEROES", "KEYS", "REWARDS"]:
 		if p.begins_with("box"): tab.shrine.show_box(p)

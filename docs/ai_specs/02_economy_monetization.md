@@ -30,6 +30,13 @@ All home panels and modals use Godot `Control` anchors + Safe-Area insets (`Resp
 8. **Bounty Hunt (`Modes` Tab, replaces the Daily Boss card):** three bounties a day (Easy / Medium / Hard), each a duel with a target under a trait and conditions; breaking one fails it at once, tries are free. Each pays once a day, by the highest stage cleared: Easy one replay of that stage's Gold and Upgrade Stones, Medium x1.5, Hard x2 + 25 Gems; all three add 40 Gems and a Golden Key (at 1-10 a day pays 3,380 Gold, 158 Stones, 65 Gems and a key, about 215 Gems' worth: the largest gem source, accepted by the owner). Details in `09_modes.md` §7.
 9. **Boss Rush (`Modes` Tab, after 2-5):** three bosses back to back (Malvok, Vaelor, Veyrath), HP carried, a pick after each (a RARE Blessing, a 35% heal, or +50% of that boss's gold). Free and unlimited; each of the four variants (Normal, Brutal, Perfect, Cursed) pays once a week (Monday 00:00), by the highest stage cleared: at 2-5 Normal 2,000 Gold, 96 Stones, 40 Gems; the others 3,000, 144 and 80 (all four: 11,000 Gold, 528 Stones, 280 Gems a week). A variant's first clear adds a Relic (Normal, Perfect) or a Golden Key (Brutal, Cursed). A fall pays nothing (one Second Wind a run). Details in `09_modes.md` §8.
 
+### The harvest of a claim (`scenes/ui/Harvest.gd`, `HarvestBits.gd`, Task 20.121)
+- Every payment outside a fight plays it. The caller takes `Harvest.purse()` before the claim and calls `Harvest.play(host, from, was, wallet, things)` after it; what came in is the save now less `was`, so a refused claim plays nothing.
+- Up to 8 icons for one resource (6 each for two, 4 for three), never more than the amount: 2 keys are 2 icons. A piece of gear or a Relic is its own cell and stands a moment before it goes into the bag, whose number is the pieces in the bag (for a Relic: the Relics owned).
+- `wallet` maps currency ids to the chips of the screen (`HomeTopBar.purse` for the boards over Home and the Shop). A currency without a chip in sight gets one on chains at the right edge, under the top bar where there is one. A chip under a dialog's dim is lifted out of it while it counts.
+- The save is right at once. The number shown is the save less what still flies, never more than the save; it is put right when the host screen hides or goes. `Harvest.shown(cur, real)` is for screens that write their chips meanwhile.
+- About 1.2 s until the last icon is in; it takes no touches, so a player can go on tapping, and several claims join one harvest.
+
 ## 3. Natural High-Intent Rewarded Ad Map & Monetization Guardrails
 | Emotional Moment | Placement ID | Location | Reward Granted |
 | :--- | :--- | :--- | :--- |

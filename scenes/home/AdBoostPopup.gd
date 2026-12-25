@@ -96,10 +96,12 @@ func _on_ad_rewarded(placement_id: String) -> void:
 	if not _waiting or placement_id != _offer:
 		return
 	_waiting = false
+	var was: Dictionary = Harvest.purse()
 	var got: Dictionary = get_tree().root.get_node("RetentionSystem").call("claim_daily_ad_offer", _offer)
 	if bool(got.get("claimed", false)):
 		UiMotion.pulse(_gain, 0.18)
 	refresh()
+	Harvest.play(self, Harvest.rect_of(stage), was, HomeTopBar.purse(self))
 
 
 func _on_ad_failed(placement_id: String) -> void:

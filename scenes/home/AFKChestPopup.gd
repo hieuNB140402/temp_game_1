@@ -123,9 +123,11 @@ static func _clock(sec: int) -> String: return "%d:%02d" % [sec / 3600, sec / 60
 
 
 func _on_claim() -> void:
+	var was: Dictionary = Harvest.purse()
 	get_tree().root.get_node("RetentionSystem").call("claim_afk_rewards")
 	stage.pulse()
 	refresh()
+	Harvest.play(self, Harvest.rect_of(stage), was, HomeTopBar.purse(self))
 
 
 func _on_fast_forward() -> void:
@@ -138,9 +140,11 @@ func _on_fast_forward() -> void:
 func _on_ad_rewarded(placement_id: String) -> void:
 	if _waiting_ad and placement_id == "afk_fast_forward":
 		_waiting_ad = false
+		var was: Dictionary = Harvest.purse()
 		get_tree().root.get_node("RetentionSystem").call("claim_afk_fast_forward")
 		UiMotion.pulse(_ff_chip, 0.18)
 		refresh()
+		Harvest.play(self, Harvest.rect_of(ff_btn), was, HomeTopBar.purse(self))
 
 
 func _on_ad_failed(placement_id: String) -> void:

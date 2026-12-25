@@ -8,6 +8,7 @@ const CELL: float = 146.0
 const STEP_SEC: float = 0.05
 
 var _picked: Label
+var _things: Array[Dictionary] = []   # {"item", "cell"} in the order shown
 
 
 func open_for(results: Array[Dictionary], box_name: String) -> void:
@@ -34,6 +35,13 @@ func open_for(results: Array[Dictionary], box_name: String) -> void:
 	body.add_child(btn)
 
 
+## The ten pieces where they lie now, for Harvest.
+func things() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for t: Dictionary in _things: out.append({"item": t["item"], "rect": Harvest.rect_of(t["cell"] as Control)})
+	return out
+
+
 func _item(res: Dictionary, index: int) -> Control:
 	var vb := VBoxContainer.new()
 	vb.custom_minimum_size.x = CELL
@@ -48,6 +56,7 @@ func _item(res: Dictionary, index: int) -> Control:
 	vb.add_child(cell)
 	var item: Dictionary = res["item"] as Dictionary
 	cell.set_item(item)
+	_things.append({"item": item, "cell": cell})
 	var rank: String = str(res["rank"])
 	var hold := CenterContainer.new()
 	hold.add_child(RankStyle.badge(rank, true, 40.0))

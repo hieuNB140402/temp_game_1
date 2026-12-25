@@ -223,15 +223,31 @@ func _item_name(res: Dictionary) -> String:
 
 
 func _on_milestone() -> void:
-	_got = _item_name(_rs.call("claim_login_milestone") as Dictionary)
+	var was: Dictionary = Harvest.purse()
+	var from: Rect2 = Harvest.rect_of(_total)
+	var res: Dictionary = _rs.call("claim_login_milestone")
+	_got = _item_name(res)
 	refresh()
 	UiMotion.pulse(_total, 0.04)
+	Harvest.play(self, from, was, {}, _things(res))
+
+
+## The gear or the Relic of a gift, for Harvest.
+func _things(res: Dictionary) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	if res.has("relic"): out.append({"relic": res["relic"]})
+	elif not (res.get("item", {}) as Dictionary).is_empty(): out.append({"item": res["item"]})
+	return out
 
 
 func _claim(double: bool, pick: String = "") -> void:
+	var was: Dictionary = Harvest.purse()
+	var today: int = int((_rs.call("get_daily_login_status") as Dictionary)["currentDay"]) - 1
+	var from: Rect2 = Harvest.rect_of(_today if _today.visible else _cells[today] as Control)
 	var res: Dictionary = _rs.call("claim_daily_login", double, -1, pick)
 	_got = _item_name(res)
 	refresh()
+	Harvest.play(self, from, was, {}, _things(res))
 	var d: int = int(res.get("claimedDay", 0))
 	if d > 0 and d < _cells.size(): UiMotion.pulse(_cells[d - 1], 0.1)
 

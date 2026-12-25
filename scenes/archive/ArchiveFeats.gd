@@ -124,5 +124,8 @@ func _tab(g: Dictionary) -> ArchiveKit.Tap:
 
 
 func _on_claim() -> void:
+	var was: Dictionary = Harvest.purse()
+	var from: Rect2 = Harvest.rect_of(claim_btn)
 	for id: String in ArchiveBook.ids(SECTION): ArchiveBook.claim(SECTION, id)
 	refresh()
+	Harvest.play(self, from, was)
