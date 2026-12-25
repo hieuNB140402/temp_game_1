@@ -1,7 +1,7 @@
 class_name HudCues
 extends RefCounted
-## The strike cues on the battle HUD (out of BattleHUD), told by colour instead of words: the enemy's move is named once in the banner; gold means parry and red means
-## dodge, on the banner's rim, on the enemy's weapon (BattleJuiceController) and on the button to press, which stays lit while the other one dims. Under
+## The strike cues on the battle HUD (out of BattleHUD), told by colour instead of words: the enemy's move is named once in the banner; gold means it can be
+## parried, red only dodged, on the banner's rim and on the enemy's weapon (BattleJuiceController). Every hit can be dodged, so DODGE is always lit; PARRY dims on a red one. Under
 ## fog (CombatMech.hides_cue_type, Blind Fog) neither button is told apart, the enemy closes in at the same pace either way, and only the cue's sound
 ## tells (AudioManager plays sfx_cue_parryable / sfx_cue_unblockable). Infernal Ground's eruption and the traps (HazardFx) show their own cracks under the hero.
 
@@ -21,11 +21,10 @@ static func _banner(hud: BattleHUD, txt: String, col: Color, pop: bool) -> void:
 	ThemeHelper.set_banner(hud.state_banner_bg, hud.state_banner, Loc.t(txt), Color(1.0, 0.95, 0.86).lerp(col, 0.35), col, pop)
 
 
-## Lights the button to press and dims the other; "" puts both back.
+## What answers the hit: "PARRY" (both buttons do), "DODGE" (PARRY dims); "" puts both back.
 static func point(hud: BattleHUD, action: String) -> void:
-	for b: Button in [hud.parry_btn, hud.dodge_btn]:
-		var mine: bool = action.is_empty() or (b == hud.parry_btn) == (action == "PARRY")
-		b.modulate = Color.WHITE if mine else DIM
+	hud.dodge_btn.modulate = Color.WHITE
+	hud.parry_btn.modulate = DIM if action == "DODGE" else Color.WHITE
 
 
 static func telegraph(hud: BattleHUD, can_parry: bool, time_to_impact_ms: int) -> void:
@@ -60,7 +59,7 @@ static func strike(hud: BattleHUD, can_parry: bool) -> void:
 	if not hazard: hud.moves.strike()
 	var fog: bool = hud.fsm.mech.hides_cue_type() and not hazard
 	var btns: Array[Button] = [hud.parry_btn, hud.dodge_btn]
-	if not fog: btns = [hud.parry_btn if can_parry and not hazard else hud.dodge_btn]
+	if not fog and (hazard or not can_parry): btns = [hud.dodge_btn]
 	for btn: Button in btns:
 		if btn.disabled: continue   # a sealed defence (Trial Tower) never calls
 		var tw: Tween = btn.create_tween(); tw.tween_property(btn, "modulate", Color(1.7, 1.7, 1.7), 0.05); tw.tween_property(btn, "modulate", Color(1.12, 1.12, 1.12), 0.2)

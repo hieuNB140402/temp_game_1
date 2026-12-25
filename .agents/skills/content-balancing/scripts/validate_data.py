@@ -174,6 +174,8 @@ def validate(data_dir: Path, assets_dir: Path | None) -> List[str]:
             for idx, hit in enumerate(atk.get("hits", [])):
                 hctx = f"{actx}.hit[{idx}]"
                 check_keys(hit, ["telegraphCueMs", "impactTimeMs", "damageMultiplier", "canParry", "canDodge"], hctx, errors)
+                if hit.get("canDodge") is not True:
+                    errors.append(f"[{hctx}] canDodge must be true: every blow can be dodged (only a mode's own rule seals the dodge)")
                 if not isinstance(hit.get("rend", False), bool):
                     errors.append(f"[{hctx}] rend must be true or false")
                 if hit.get("approach", "walk") not in ("walk", "dash", "path", "march", "none"):

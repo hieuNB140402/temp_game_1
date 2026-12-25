@@ -139,7 +139,9 @@ func test_all_land() -> void:
 	fsm.enemy_hp = 200
 	var data_hits: int = (souleye()["hits"] as Array).size()
 	var o: Dictionary = turn(["NONE", "NONE", "NONE", "DODGE"])
-	chk("bound: the burst cannot be dodged", (o["results"] as Array) == ["HIT"])
+	chk("bound, the burst can still be dodged", (o["results"] as Array) == ["DODGE"])
+	fresh(); events.clear(); fsm.enemy_hp = 200
+	o = turn(["NONE", "NONE", "NONE", "NONE"])
 	chk("bound was announced", events.has("souleye_bind:1"))
 	chk("both curses are on", has("HEAL_BLOCK") == 1 and has("WEAKEN") == 1)
 	var drained: int = 0

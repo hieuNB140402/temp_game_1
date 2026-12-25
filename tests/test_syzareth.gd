@@ -1,6 +1,6 @@
 extends SceneTree
 ## Headless tests for Syzareth, the Joined Eclipse (data/enemies.json "enemy_syzareth", approved 2026-12-24), the last boss (5-5): his data (stats from a sim, seven attacks, which of
-## them belong to which state, gold that can only be parried and silver that can only be dodged), clips, sheets and points, his Vietnamese, sounds, ARCHIVE page and place, his turns, the
+## them belong to which state, gold that can be parried and silver that can only be dodged), clips, sheets and points, his Vietnamese, sounds, ARCHIVE page and place, his turns, the
 ## change of state at half his life (Syzygy is his next attack, "awaken" fills its hold), his two sets of pictures, and the Bounty that fields him after 5-5.
 ##   godot --headless --path . -s tests/test_syzareth.gd        (prints SYZARETHTEST pass=N fail=M)
 var ok: int = 0
@@ -89,8 +89,8 @@ func test_data() -> void:
 		"syzygy": [0.25, 0.25, 0.25, 0.25, 0.25, 0.35, 1.2]}
 	chk("seven attacks", (e["attacks"] as Array).size() == 7)
 	chk("their multipliers", mults.keys().all(func(k: String) -> bool: return (attack(k)["hits"] as Array).map(func(h: Variant) -> float: return float((h as Dictionary)["damageMultiplier"])) == mults[k]))
-	# P parry only, D dodge only, B both
-	var answers: Dictionary = {"hunt": "BB", "through": "BBD", "devour": "BBD", "closing": "BBBD", "hands": "PDDPD", "halves": "DPDPD", "syzygy": "BBBBBBD"}
+	# D dodge only, B both: every hit can be dodged
+	var answers: Dictionary = {"hunt": "BB", "through": "BBD", "devour": "BBD", "closing": "BBBD", "hands": "BDDBD", "halves": "DBDBD", "syzygy": "BBBBBBD"}
 	for k: String in answers:
 		var got: String = ""
 		for h: Variant in attack(k)["hits"]:
@@ -169,8 +169,9 @@ func test_place() -> void:
 
 func test_turns() -> void:
 	chk("gold is parried, silver dodged", (turn("hands", ["PARRY", "DODGE", "DODGE", "PARRY", "DODGE"])[0] as Array).all(func(r: Variant) -> bool: return str(r).begins_with("PERFECT")))
-	var wrong: Array = turn("hands", ["DODGE", "PARRY", "PARRY", "DODGE", "PARRY"])
-	chk("the wrong answer is a hit %s" % str(wrong[0]), (wrong[0] as Array).all(func(r: Variant) -> bool: return str(r) == "HIT") and int(wrong[1]) > 0)
+	var wrong: Array = turn("hands", ["PARRY", "PARRY", "PARRY", "PARRY", "PARRY"])
+	chk("silver cannot be parried %s" % str(wrong[0]), (wrong[0] as Array) == ["PERFECT_PARRY", "HIT", "HIT", "PERFECT_PARRY", "HIT"] and int(wrong[1]) > 0)
+	for all_of: String in ["hands", "halves"]: chk("%s: every hit can be dodged" % all_of, int(turn(all_of, ["DODGE", "DODGE", "DODGE", "DODGE", "DODGE"])[1]) == 0)
 	chk("Two Halves answered right costs nothing", int(turn("halves", ["DODGE", "PARRY", "DODGE", "PARRY", "DODGE"])[1]) == 0)
 	chk("Syzygy: six of either, the shadow dodged", int(turn("syzygy", ["PARRY", "DODGE", "PARRY", "DODGE", "PARRY", "DODGE", "DODGE"])[1]) == 0)
 	chk("no parry holds the shadow", int(turn("syzygy", ["PARRY"])[1]) > 0)

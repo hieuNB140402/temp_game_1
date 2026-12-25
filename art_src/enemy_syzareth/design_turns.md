@@ -16,7 +16,7 @@ Bản đầu: PLAN Task 20.72. **Làm lại toàn bộ: Task 20.75**, duyệt t�
 ## Hai trạng thái
 
 - Toàn Thực (đỏ than) tới 50% máu, rồi một lần duy nhất sang Song Thực (hổ phách và chàm). Đòn kế tiếp luôn là Syzygy (`opener: 2`), clip `awaken` (4,8 giây) chạy trong lúc chờ của nó (`prelude`, `holdMs` 4820): cuộn tròn, chìm vào hư không, nổ tung rồi bước ra.
-- Song Thực: vàng chỉ đỡ được (`canDodge` false), bạc chỉ né được (`canParry` false). Luật này ở Hai Bàn Tay và Hai Nửa.
+- Song Thực: vàng đỡ hoặc né đều được (từ Task 20.108, 2026-12-25; trước đó chỉ đỡ được), bạc chỉ né được (`canParry` false). Luật này ở Hai Bàn Tay và Hai Nửa.
 
 | Chiêu | Trạng thái | Hệ số | Trả lời (B: cả hai, P: chỉ đỡ, D: chỉ né) | Clip `rig/tools/`, hiệu ứng `fx/` |
 |---|---|---|---|---|
@@ -24,8 +24,8 @@ Bản đầu: PLAN Task 20.72. **Làm lại toàn bộ: Task 20.75**, duyệt t�
 | Đuôi Xuyên Bóng, Tail Through the Dark | cả hai | 0.4 + 0.45 + 0.7 | B B D | `syzareth_through.py`, `through.py` |
 | Nuốt Sáng, Devour the Light | cả hai | 0.4 + 0.4 + 0.75 | B B D | `syzareth_devour.py`, `devour.py` |
 | Đêm Khép Cánh, The Closing Night | Toàn Thực | 0.35 + 0.35 + 0.45 + 0.8 | B B B D | `syzareth_closing.py`, `closing.py` |
-| Hai Bàn Tay, The Two Hands | Song Thực | 0.35 + 0.35 + 0.4 + 0.5 + 0.7 | P D D P D | `syzareth_hands.py`, `hands.py`, `giant.py`, `claw.py` |
-| Hai Nửa, Two Halves | Song Thực | 0.35 + 0.35 + 0.4 + 0.45 + 0.75 | D P D P D | `syzareth_halves.py`, `halves.py`, `RigHalves` |
+| Hai Bàn Tay, The Two Hands | Song Thực | 0.35 + 0.35 + 0.4 + 0.5 + 0.7 | B D D B D | `syzareth_hands.py`, `hands.py`, `giant.py`, `claw.py` |
+| Hai Nửa, Two Halves | Song Thực | 0.35 + 0.35 + 0.4 + 0.45 + 0.75 | D B D B D | `syzareth_halves.py`, `halves.py`, `RigHalves` |
 | Nhật Nguyệt Hợp Thực, Syzygy | Song Thực | 0.25 x 5 + 0.35 + 1.2 | B x 6, D | `syzareth_eclipse.py`, `eclipse.py`, `skies.py`, `umbral.py`, `ending.py` |
 
 ## Số (mô phỏng, đã duyệt lại sau khi đổi chiêu)

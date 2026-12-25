@@ -792,6 +792,21 @@
    "feel": "nổ nặng, mảnh sắt rơi",
    "volumeDb": 0.0,
    "pitchVariance": 0.04
+  },
+  {
+   "id": "ac_parry",
+   "source": "synth_parry.py",
+   "skill": "",
+   "event": "parry",
+   "delays": [
+    0
+   ],
+   "priority": 1,
+   "moment": "Đỡ thành công",
+   "length": "0.8 s",
+   "feel": "hố đen nuốt đòn: phép bung ra gầm trầm rồi bị hút ngược vào",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.03
   }
  ]
 }

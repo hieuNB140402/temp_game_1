@@ -1,6 +1,6 @@
 class_name PracticeCoach
 extends Control
-## Practice from the ARCHIVE (ExpeditionManager mode "PRACTICE"): the enemy comes with the chosen attack again and again, the hero never acts and never dies,
+## Practice from the ARCHIVE (ExpeditionManager mode "PRACTICE"): the enemy comes with the chosen attack again and again, the hero never acts, neither side ever dies,
 ## and a row of counters says how the defence goes. In place of the hero's turn it heals both sides, clears what the last attack left and sends the enemy
 ## again. SLOW runs the fight at SLOW_SPEED; leaving goes back to the ARCHIVE. Nothing here is counted or paid.
 
@@ -59,6 +59,7 @@ func _ready() -> void:
 	var want: String = str((em.call("get_current_node") as Dictionary).get("practice", ""))
 	for a: Dictionary in trainable(fsm.enemy_data):
 		if want.is_empty() or str(a.get("name", "")) == want: _attacks.append(a)
+	fsm.enemy_hp_floor = 1   # a counter, reflected fire or a bleed that would kill it leaves 1 HP: a victory would end the practice
 	_hud._pause.ask_first = false
 	_back = true
 	_build()

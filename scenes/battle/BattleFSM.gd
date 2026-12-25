@@ -3,9 +3,7 @@ extends Node
 ## Decoupled 11-state Turn-Based + Real-Time Parry/Dodge combat FSM (Mixed Combo, Feints, Shields, Mutators, no QTE).
 
 enum State {
-	BATTLE_INIT, TURN_START, PLAYER_DECISION, PLAYER_ACTION,
-	ENEMY_TELEGRAPH, ENEMY_HIT_RESOLVE, PLAYER_COUNTERATTACK,
-	POST_ACTION_CHECK, REVIVE_PROMPT, BATTLE_VICTORY, BATTLE_DEFEAT,
+	BATTLE_INIT, TURN_START, PLAYER_DECISION, PLAYER_ACTION, ENEMY_TELEGRAPH, ENEMY_HIT_RESOLVE, PLAYER_COUNTERATTACK, POST_ACTION_CHECK, REVIVE_PROMPT, BATTLE_VICTORY, BATTLE_DEFEAT,
 }
 
 const PLAYER_IMPACT_MS: int = 340
@@ -31,7 +29,9 @@ var player_hp: int = 1
 var player_max_hp: int = 1
 var player_ap: int = 3
 var player_max_ap: int = 9
-var enemy_hp: int = 1
+var enemy_hp_floor: int = 0   # 1 in practice: whatever hits it, the enemy never dies (PracticeCoach)
+var enemy_hp: int = 1:
+	set(value): enemy_hp = maxi(enemy_hp_floor, value)
 var enemy_max_hp: int = 1
 var enemy_break: int = 0
 var enemy_max_break: int = 100
@@ -128,7 +128,7 @@ func submit_defense_tap(action: String) -> Dictionary:
 	var hits: Array = active_attack.get("hits", [])
 	if current_state != State.ENEMY_HIT_RESOLVE or hit_index >= hits.size() or not RunRules.defense_allowed(self, action): return {"accepted": false}
 	var hit: Dictionary = hits[hit_index]
-	var res: Dictionary = timing.submit_defense_tap(action, hit, _state_elapsed_ms, int((hits[hit_index + 1] as Dictionary).get("impactTimeMs", -1)) if hit_index + 1 < hits.size() else -1)
+	var res: Dictionary = timing.submit_defense_tap(action, hit, _state_elapsed_ms, int((hits[hit_index + 1] as Dictionary).get("impactTimeMs", -1)) if hit_index + 1 < hits.size() else -1, int((hits[hit_index - 1] as Dictionary).get("impactTimeMs", -1)) if hit_index > 0 else -1)
 	var outcome: String = RunRules.strict(self, res); mech.on_defense(self, outcome)   # the Perfect Chain; Boss Rush's Perfect makes a plain parry or dodge a hit
 	if not bool(res.get("accepted", false)) or outcome == "MISS_WINDOW": return res
 	var bus: Node = _autoload("EventBus")

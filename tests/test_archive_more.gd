@@ -24,6 +24,7 @@ func _initialize() -> void:
 		_feats()
 		_tales()
 		await _screens()
+	await _too_strong()
 	await _drills()
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(sm.save_path))
 	print("ARCHIVE2TEST pass=%d fail=%d" % [ok, bad])
@@ -140,6 +141,46 @@ func _reads(section: String, page: GearSheet) -> void:
 			for i: int in p.cells.size():
 				p.pick(i)
 				chk("entry %d fits its card" % i, p._text.get_minimum_size().y <= 190.0 and p._pic.texture != null)
+
+
+## A hero far too strong parries everything and counters: the enemy goes down to 1 HP at most, stands whole again and comes back (2026-12-25: a counter that
+## killed it ended the practice and broke the fight).
+func _too_strong() -> void:
+	var was: Variant = sm.data["roster"]["selectedHeroId"]
+	for hero: String in ["hero_hellfire_samurai", "hero_aldric_veyr", "hero_althea_cineris", "hero_valeria_veyr"]:
+		sm.data["roster"]["selectedHeroId"] = hero
+		root.get_node("ExpeditionManager").call("start_practice", PracticeCoach.node("enemy_gargoyle", ""))
+		var scene: Node = (load("res://scenes/battle/BattleScene.tscn") as PackedScene).instantiate()
+		root.add_child(scene)
+		await process_frame
+		var coach: PracticeCoach = scene.find_child("PracticeCoach", true, false) as PracticeCoach
+		var fsm: BattleFSM = coach.fsm
+		var seen: Dictionary = {"low": 999999, "counters": 0, "hits": 0}
+		var watch: Callable = func(who: bool, hp: int, _m: int) -> void:
+			if not who: seen["low"] = mini(int(seen["low"]), hp)
+		var count: Callable = func() -> void: seen["counters"] = int(seen["counters"]) + 1
+		root.get_node("EventBus").connect("unit_hp_changed", watch)
+		root.get_node("EventBus").connect("counterattack_triggered", count)
+		for f: int in range(4800):
+			await process_frame
+			fsm.player_stats["attack"] = 9999999
+			if fsm.current_state in [BattleFSM.State.REVIVE_PROMPT, BattleFSM.State.BATTLE_DEFEAT, BattleFSM.State.BATTLE_VICTORY] or int(seen["counters"]) >= 4: break
+			if fsm.current_state != BattleFSM.State.ENEMY_HIT_RESOLVE: continue
+			var hits: Array = fsm.active_attack.get("hits", []) as Array
+			if fsm.hit_index < hits.size() and fsm._state_elapsed_ms >= int((hits[fsm.hit_index] as Dictionary).get("impactTimeMs", 0)) - 20: fsm.submit_defense_tap("PARRY")
+		chk("%s: a counter that would kill never ends the practice (%s, %d counters)" % [hero, BattleFSM.State.keys()[int(fsm.current_state)], int(seen["counters"])], int(seen["counters"]) >= 4)
+		chk("%s: the enemy is never seen at 0 HP (%d)" % [hero, int(seen["low"])], int(seen["low"]) == 1)
+		for f: int in range(700):
+			if fsm.current_state == BattleFSM.State.PLAYER_DECISION: break
+			await process_frame
+		chk("%s: it stands whole again" % hero, fsm.current_state == BattleFSM.State.PLAYER_DECISION and fsm.enemy_hp == fsm.enemy_max_hp)
+		root.get_node("EventBus").disconnect("unit_hp_changed", watch)
+		root.get_node("EventBus").disconnect("counterattack_triggered", count)
+		scene.queue_free()
+		await process_frame
+		await process_frame
+	PracticeCoach.came_back()
+	sm.data["roster"]["selectedHeroId"] = was
 
 
 ## Every enemy, every attack, a player who presses at random, some hits taken: the fight never ends and nothing is counted.

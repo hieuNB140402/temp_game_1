@@ -3585,7 +3585,7 @@
               "impactTimeMs": 1550,
               "damageMultiplier": 0.35,
               "canParry": true,
-              "canDodge": false,
+              "canDodge": true,
               "statusEffect": null,
               "clip": "atk_hands_1",
               "fx": [
@@ -3810,7 +3810,7 @@
               "impactTimeMs": 3450,
               "damageMultiplier": 0.5,
               "canParry": true,
-              "canDodge": false,
+              "canDodge": true,
               "statusEffect": null,
               "clip": "atk_hands_4",
               "fx": [
@@ -4086,7 +4086,7 @@
               "impactTimeMs": 2300,
               "damageMultiplier": 0.35,
               "canParry": true,
-              "canDodge": false,
+              "canDodge": true,
               "statusEffect": null,
               "clip": "atk_halves_2",
               "fx": [
@@ -4168,7 +4168,7 @@
               "impactTimeMs": 3350,
               "damageMultiplier": 0.45,
               "canParry": true,
-              "canDodge": false,
+              "canDodge": true,
               "statusEffect": null,
               "clip": "atk_halves_4",
               "fx": [

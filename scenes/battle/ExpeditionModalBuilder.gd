@@ -63,6 +63,9 @@ static func build_shell(host: Control) -> Dictionary:
 	UiTokens.style(strip_lbl, "small", UiTokens.TEXT)
 	strip_lbl.add_theme_font_override("font", UiTokens.bold_font())
 	run_row.add_child(strip_lbl)
+	var rail := RunRail.new()   # a stage run: its nodes as one progress bar, in place of the chip
+	rail.visible = false
+	row.add_child(rail)
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -93,7 +96,7 @@ static func build_shell(host: Control) -> Dictionary:
 	bag["bagIcon"] = bag["coinIcon"]
 	host.add_child(strip_panel)
 
-	return {"stripPanel": strip_panel, "rules": rules, "stripLbl": strip_lbl, "floorLbl": floor_lbl, "bag": bag}
+	return {"stripPanel": strip_panel, "rules": rules, "rail": rail, "chip": run_chip, "stripLbl": strip_lbl, "floorLbl": floor_lbl, "bag": bag}
 
 
 static func format_strip_text(em: Node) -> String:

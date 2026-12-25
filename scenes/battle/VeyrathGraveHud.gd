@@ -132,6 +132,7 @@ func _hop(hero: UnitActor, kind: String) -> void:
 	tw.set_parallel(true)
 	tw.tween_property(hero, "position:y", home.y - (95.0 if leap else 125.0), 0.14).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tw.tween_property(hero, "position:x", home.x - (168.0 if clear else (130.0 if leap else 20.0)), 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	if not clear: tw.chain().tween_interval(maxf(0.01, float(fsm.timing.good_lead_ms) / 1000.0 - 0.18))   # pressed early, he stays up until the blow is past
 	tw.chain().tween_property(hero, "position:y", home.y, 0.13).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	tw.chain().tween_interval(0.36 if clear else 0.12)
 	tw.chain().tween_property(hero, "position:x", home.x, 0.24).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)

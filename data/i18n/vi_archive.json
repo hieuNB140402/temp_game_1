@@ -115,7 +115,7 @@
  "Parry": "Đỡ",
  "Press as a gold hit lands. It takes no damage, gives AP and fills the enemy Break bar. Parry a whole attack to strike back.": "Bấm đúng lúc đòn vàng chạm tới. Không mất máu, được AP và làm đầy thanh Break của địch. Đỡ trọn cả chiêu thì được phản công.",
  "Dodge": "Né",
- "Press as any hit lands. It has more time than a parry, but red hits can only be dodged.": "Bấm đúng lúc bất kỳ đòn nào chạm tới. Thời gian rộng hơn đỡ, và đòn đỏ chỉ có thể né.",
+ "Works on every hit and has far more time than a parry: press as the enemy strikes. Learn the moves with it, then parry. Red hits can only be dodged.": "Né được mọi đòn, thời gian rộng hơn đỡ nhiều: bấm khi địch ra đòn. Dùng né để quen chiêu của địch, rồi hãy đỡ. Đòn đỏ chỉ có thể né.",
  "Perfect": "Hoàn hảo",
  "A parry or dodge at the very last moment. It gives more, and several in a row pay out as a Perfect Chain.": "Đỡ hoặc né vào đúng khoảnh khắc cuối. Được nhiều hơn, và nhiều lần liên tiếp tạo thành Chuỗi hoàn hảo.",
  "Break and Stagger": "Break và Choáng",
@@ -241,7 +241,7 @@
  "The Joining": "Chỗ Khép",
  "The hole in its chest is where the halves closed on each other. There the moon lies on the sun and does not move on. It is not angry, and it hates nobody. It has only just woken, and it has been hungry since before the first day. When the last thread of light goes out between them, the shadow falls. Nothing that it has fallen on is still where it was.": "Cái lỗ giữa ngực nó là chỗ hai nửa khép vào nhau. Ở đó, mặt trăng nằm đè lên mặt trời và không chịu đi tiếp. Nó không giận, và không ghét ai. Nó chỉ mới thức dậy, và nó đói từ trước khi có ngày đầu tiên. Khi sợi sáng cuối cùng giữa hai vầng tắt đi, cái bóng đổ xuống. Chưa có thứ gì bị bóng ấy phủ lên mà còn ở nguyên chỗ cũ.",
  "Sun hand": "Tay mặt trời",
- "The golden hand of Syzareth can only be parried. A dodge does not save you.": "Tay vàng của Syzareth chỉ đỡ được. Né vẫn trúng đòn.",
+ "The golden hand of Syzareth can be parried or dodged. Parry it to strike back.": "Tay vàng của Syzareth đỡ hoặc né đều được. Đỡ thì mới phản đòn.",
  "Moon hand": "Tay mặt trăng",
  "The silver hand of Syzareth can only be dodged. A parry does not hold it.": "Tay bạc của Syzareth chỉ né được. Đỡ vẫn trúng đòn."
 }

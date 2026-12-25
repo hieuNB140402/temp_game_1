@@ -22,8 +22,8 @@
 
 ## 3. Mandatory Audio Cues (Readability for Timing)
 Every enemy hit MUST sync SFX with `telegraphCueMs` and `impactTimeMs`:
-- `sfx_cue_parryable.wav` (sharp metallic glint)
-- `sfx_cue_unblockable.wav` (low warning horn/buzz)
+- `sfx_cue_parryable.wav` (PARRY: one short, clean, bright tap of steel)
+- `sfx_cue_unblockable.wav` (DODGE: a short dark growl with one low blow of iron; under the Blind Fog only these two tell a parry from a dodge, so keep them far apart)
 - `sfx_parry_clang.wav` (crisp sword clash on Parry)
 - `sfx_dodge_whoosh.wav` (fast air swoosh on Dodge)
 - `sfx_guard_break.wav` (the fire shield breaking; the Break itself plays `enemy_break`, the owner's sound)
@@ -41,6 +41,7 @@ Character sounds are data, not code. `data/audio.json` has `sounds` (key -> `{fi
 - **Althea's effects:** `art_src/hero_althea/fx/moonlit.py` draws every sheet `luna_*` at 60 fps on the hero's pixel; `few.py` brings a sheet to 256 colours and `art_src/enemy_veyrath/fx/pack.py` stores one byte a pixel (run it on a folder that holds only these sheets). `test_althea` fails on an unpacked sheet or more than 40 MB open in all.
 - **Althea's sounds:** `synth_althea.py` mixes 17 CC0 recordings (`art_src/hero_althea/sound/README.md`) into 36 cues, `althea_cues.json` holds their delays in real ms; `PICK=<skills> ... --write-movie x.avi -s res://tools/rig/althea_sound.gd` records them on the picture and prints the hit-stops (CLOCK). After `wire_cues.py wire`, keep each of her skills' `impact` on "none".
 - **Aldric's sounds:** `synth_aldric.py` mixes 25 CC0 recordings and two of the owner's (`art_src/hero_aldric/sound/README.md`) into 39 cues; `aldric_cues.json` holds the delays in real ms, `aldric_sound.gd` records them. A cue with an empty `skill` is a hero event: `al_parry` is `heroes.hero_aldric_veyr.parry`, in place of the shared clang (a perfect parry adds the shared chime). The counter's cut sits on `impact` and `impactCrit`. After `wire_cues.py wire`, set the `impact` of his other skills to "none".
+- **The warning cues and two parries (Task 20.77):** `<venv python> -I tools/audio/synth_parry.py <out>` mixes the two cues, `ac_parry` (Althea: the hole swallows the blow) and `vv_parry` (Valeria: steel grinding) from CC0 recordings (`art_src/parry_sounds/README.md`). Copy the four files in as they are. In the manifests their cues carry a `source`, so `synth_althea.py` and `synth_valeria.py` leave them alone. Only the Samurai still uses the shared clang.
 - **The enemies' sounds (2026-12-24):** every enemy has a voice and blows of its own: 206 cues mixed from 50 CC0 recordings (`art_src/enemy_sounds/README.md`) and the heroes'. `tools/audio/beast_kit.py` is the shared kit, `synth_<enemy>.py` the recipes, `<enemy>_cues.json` the times. Run the synth to a folder, then `wire_enemy_cues.py wire <folder> --manifest tools/audio/<enemy>_cues.json`. A real file named by its cue id still replaces one.
   - **A blow draws in before it lands:** its file starts 60 to 200 ms (up to 550) before the contact, and the delay in the manifest is the clip's `hit` time less that lead (the cue's `moment` names it). Retime a clip, and the cues go with it. The hero's own hit sound comes some 0.12 s later, when the late defence window closes; that is right.
   - **The cut** (`blade`, `strike`, `edge`, `haunt`): the hard edge in front and everything else stepping back for 60 ms, the weight behind it, a whispering wind drawn in before it and slipping away after. Vaelor's is `greatsword` (more mass, lava), Veyrath's `reap` (the heaviest; souls let out). **The voices** of the elites and the boss go through `torn` (an octave below, a demon's roar under it, a tearing throat).

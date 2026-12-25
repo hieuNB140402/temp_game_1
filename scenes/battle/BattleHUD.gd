@@ -138,9 +138,9 @@ func _refresh_skill_buttons(current_ap: int) -> void:
 	SkillDeck.refresh(_skill_btn_map, fsm, current_ap)
 
 func _on_battle_state_changed(new_state: int) -> void:
-	var held: bool = _turn_plate.holds(new_state); decision_box.visible = new_state == BattleFSM.State.PLAYER_DECISION and not held
+	var held: bool = _turn_plate.holds(new_state, not fsm.is_player_turn and fsm.enemy_hp_floor <= 0); decision_box.visible = new_state == BattleFSM.State.PLAYER_DECISION and not held
 	action_hint_lbl.visible = new_state in [BattleFSM.State.PLAYER_ACTION, BattleFSM.State.PLAYER_COUNTERATTACK]
-	defense_box.visible = new_state in [BattleFSM.State.ENEMY_TELEGRAPH, BattleFSM.State.ENEMY_HIT_RESOLVE] or (new_state == BattleFSM.State.TURN_START and not fsm.is_player_turn); HudCues.point(self, "")
+	defense_box.visible = new_state in [BattleFSM.State.ENEMY_TELEGRAPH, BattleFSM.State.ENEMY_HIT_RESOLVE]; HudCues.point(self, "")
 	modal_overlay.visible = false; _pause.set_available(not new_state in [BattleFSM.State.REVIVE_PROMPT, BattleFSM.State.BATTLE_VICTORY, BattleFSM.State.BATTLE_DEFEAT])   # no pause over the end of a fight
 	if new_state == BattleFSM.State.BATTLE_VICTORY:
 		enemy_actor.play_defeated()
@@ -222,7 +222,7 @@ func _on_defense_resolved(result: String, _damage_taken: int) -> void:
 	elif result == "PERFECT_DODGE":
 		hero_actor.play_parry_dodge(false, true); _spawn_floating_text("PERFECT", hero_actor.position + Vector2(-18, -280), Color(0.40, 0.95, 1.0), 38)
 	elif result == "DODGE":
-		hero_actor.play_parry_dodge(false, false)
+		hero_actor.play_parry_dodge(false, false, maxf(0.20, float(fsm.timing.good_lead_ms) / 1000.0 - 0.05))
 
 func _on_counterattack_triggered() -> void:
 	ThemeHelper.set_banner(state_banner_bg, state_banner, "", Color.WHITE, Color.WHITE, false)

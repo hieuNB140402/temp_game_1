@@ -2,6 +2,7 @@ class_name TurnPlate
 extends Control
 ## The breather between the enemy's turn and the hero's: a "YOUR TURN" plate glides across the skill area, stops in the middle and glides off (SECS in all);
 ## the skills show, and can be pressed, only after it. So a finger still tapping PARRY never lands on a skill. An extra action has no plate: no enemy came first.
+## The other way round after the hero's turn: "ENEMY TURN", blood red, glides by from the right for the length of the FSM's rest (EnemyMoves.REST_MS); then DODGE and PARRY show.
 
 signal done
 
@@ -15,6 +16,7 @@ var _on: bool = false   # up, or about to be
 var _tw: Tween
 var _halted: bool = false   # stopped with the fight (stop): the skills stay off until the next fight begins
 var _plate: PanelContainer
+var _word: Label
 
 
 static func attach(hud: BattleHUD) -> TurnPlate:
@@ -38,24 +40,26 @@ func _ready() -> void:
 	_plate.add_theme_stylebox_override("panel", face)
 	add_child(_plate)
 	var l := Label.new()
-	l.text = "YOUR TURN"
+	_word = l
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	l.add_theme_font_size_override("font_size", 76)
-	l.add_theme_color_override("font_color", Color("ffdc8a"))
 	l.add_theme_color_override("font_outline_color", Color("2a0d04"))
 	l.add_theme_constant_override("outline_size", 14)
 	_plate.add_child(l)
 
 
+
 ## Called with every battle state. True while the plate keeps the skills off the screen.
-func holds(state: int) -> bool:
+## `foe`: a TURN_START of the enemy's own turn (not in practice).
+func holds(state: int, foe: bool = false) -> bool:
 	if state == BattleFSM.State.BATTLE_INIT: _halted = false
 	if _halted: return true   # a counter still landing may bring the hero's turn back
 	if state in [BattleFSM.State.BATTLE_INIT, BattleFSM.State.ENEMY_TELEGRAPH, BattleFSM.State.ENEMY_HIT_RESOLVE]: _due = true
 	if state != BattleFSM.State.PLAYER_DECISION:
 		if _tw != null: _tw.kill(); _tw = null
-		_on = false; visible = false
+		_on = foe and state == BattleFSM.State.TURN_START; visible = false
+		if _on: _run.call_deferred(true)   # a staggered enemy loses his turn in the same breath: no plate then
 		return false
 	if _due: _due = false; _on = true; _run()
 	return _on
@@ -67,20 +71,29 @@ func stop() -> void:
 	_on = false; _due = false; _halted = true; visible = false
 
 
-func _run() -> void:
-	visible = true; _plate.visible = false
-	for i: int in range(2): await get_tree().process_frame   # a scene that has just loaded has one very long frame: it would swallow the plate
+func _run(foe: bool = false) -> void:
 	if not _on: return
+	visible = true; _plate.visible = false
+	if not foe:
+		for i: int in range(2): await get_tree().process_frame   # a scene that has just loaded has one very long frame: it would swallow the plate
+	if not _on: return
+	_word.text = "ENEMY TURN" if foe else "YOUR TURN"
+	_word.add_theme_color_override("font_color", Color("ff8a78") if foe else Color("ffdc8a"))
+	_plate.self_modulate = Color(1.9, 0.62, 0.56) if foe else Color.WHITE   # the same stone, blood red
+	var dir: float = -1.0 if foe else 1.0
+	var secs: float = float(EnemyMoves.REST_MS) / 1000.0 - 0.03 if foe else SECS
+	var into: float = 0.18 if foe else IN_SECS
+	var out: float = 0.17 if foe else OUT_SECS
 	if _tw != null: _tw.kill()
 	_plate.visible = true
 	var w: float = maxf(size.x, 400.0)
 	_plate.size = Vector2(w * 0.76, PLATE_H)
 	var mid: float = roundf((w - _plate.size.x) * 0.5)
-	_plate.position = Vector2(-w, roundf((size.y - PLATE_H) * 0.42))
-	_tw = create_tween().set_ignore_time_scale(true)   # a slow-motion beat must not stretch the wait
-	_tw.tween_property(_plate, "position:x", mid - 10.0, IN_SECS).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
-	_tw.tween_property(_plate, "position:x", mid + 10.0, SECS - IN_SECS - OUT_SECS)   # it hangs there, barely drifting
-	_tw.tween_property(_plate, "position:x", w * 1.05, OUT_SECS).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
+	_plate.position = Vector2(mid - dir * (w + mid), roundf((size.y - PLATE_H) * 0.42))
+	_tw = create_tween().set_ignore_time_scale(not foe)   # a slow-motion beat must not stretch the wait; the enemy's keeps the fight's own clock
+	_tw.tween_property(_plate, "position:x", mid - dir * 10.0, into).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+	_tw.tween_property(_plate, "position:x", mid + dir * 10.0, secs - into - out)   # it hangs there, barely drifting
+	_tw.tween_property(_plate, "position:x", mid + dir * w * 1.05, out).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
 	_tw.tween_callback(func() -> void:
 		_tw = null; _on = false; visible = false
-		done.emit())
+		if not foe: done.emit())

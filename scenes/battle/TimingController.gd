@@ -9,6 +9,9 @@ extends RefCounted
 const RECOVERY_MS: int = 600
 const NEXT_LEAD_MS: int = 100
 const AFTER_MS: int = 180
+## A dodge is the easy answer, to learn an enemy's moves before parrying them (the owner, 2026-12-25): it takes a press this much earlier than the hero's dodge window,
+## so pressing as the cue lights up often does. Never more than half the way back to the hit before, or a fast combo could be mashed through. Late presses gain nothing.
+const DODGE_EARLY_MS: int = 80
 const PERFECT_PARRY_WINDOW_MS: int = 60
 const PERFECT_DODGE_WINDOW_MS: int = 85
 
@@ -19,7 +22,7 @@ var _lockout_until_ms: int = -1
 var _lockout_len_ms: int = RECOVERY_MS
 var _lost_impact_ms: int = -1    # the hit a slip has given away: it cannot be defended late, from the shortened recovery
 var _good_ms: int = -100000      # the last good defence
-
+var good_lead_ms: int = 0        # how long before its impact that one was pressed (the hero stays away until the blow is past)
 
 
 func begin_enemy_combo(parry_window_ms: int, dodge_window_ms: int, start_time_ms: int = -1) -> void:
@@ -50,7 +53,13 @@ func _recover(t_ms: int, next_ms: int = -1) -> void:
 	_lockout_until_ms = until; _lockout_len_ms = maxi(1, until - t_ms)
 
 
-func submit_defense_tap(action: String, hit_data: Dictionary, rel_time_ms: int = -1, next_impact_ms: int = -1) -> Dictionary:
+## How long before the impact a dodge may be pressed; `prev_ms`: the impact of the hit before this one (-1: none).
+func dodge_reach_ms(impact_ms: int, prev_ms: int = -1) -> int:
+	var reach: int = _dodge_window_ms + DODGE_EARLY_MS
+	return reach if prev_ms < 0 else clampi((impact_ms - prev_ms) / 2, _dodge_window_ms, reach)
+
+
+func submit_defense_tap(action: String, hit_data: Dictionary, rel_time_ms: int = -1, next_impact_ms: int = -1, prev_impact_ms: int = -1) -> Dictionary:
 	var t_ms: int = get_elapsed_ms() if rel_time_ms < 0 else rel_time_ms
 	var impact_ms: int = int(hit_data.get("impactTimeMs", 0))
 	var ignored: bool = t_ms - _good_ms < AFTER_MS and absi(t_ms - impact_ms) > _dodge_window_ms
@@ -101,13 +110,13 @@ func submit_defense_tap(action: String, hit_data: Dictionary, rel_time_ms: int =
 				"deltaMs": delta_ms, "timeMs": t_ms,
 			}
 		if delta_ms <= PERFECT_DODGE_WINDOW_MS:
-			_good_ms = t_ms
+			_good_ms = t_ms; good_lead_ms = impact_ms - t_ms
 			return {
 				"accepted": true, "lockedOut": false, "result": "PERFECT_DODGE",
 				"apGain": 1, "breakEnemy": false, "deltaMs": delta_ms, "timeMs": t_ms,
 			}
-		if delta_ms <= _dodge_window_ms:
-			_good_ms = t_ms
+		if delta_ms <= _dodge_window_ms or t_ms < impact_ms and delta_ms <= dodge_reach_ms(impact_ms, prev_impact_ms):
+			_good_ms = t_ms; good_lead_ms = impact_ms - t_ms
 			return {
 				"accepted": true, "lockedOut": false, "result": "DODGE",
 				"apGain": 0, "breakEnemy": false, "deltaMs": delta_ms, "timeMs": t_ms,

@@ -70,6 +70,30 @@ func _turn(atk: Dictionary, plan: String, sid: String = "") -> Array[int]:
 	return out
 
 
+## Every hit dodged as early as it can be (TimingController.dodge_reach_ms): how far the hero is from his place as each blow comes through.
+func _early(atk: Dictionary) -> Array[int]:
+	fsm.player_hp = fsm.player_max_hp; fsm.enemy_max_hp = 9000000; fsm.enemy_hp = 9000000; fsm.enemy_max_break = 9000000; fsm.enemy_break = 0; fsm.enemy_phase = 1
+	fsm.active_attack = atk.duplicate(true)
+	fsm.skip_turn()
+	var out: Array[int] = []
+	var hits: Array = atk["hits"] as Array
+	var home: Vector2 = hud.hero_actor._home_pos
+	var g: int = 0
+	while out.size() < hits.size() and g < 2400:
+		await process_frame; g += 1
+		if fsm.current_state != BattleFSM.State.ENEMY_HIT_RESOLVE or fsm.hit_index != out.size(): continue
+		var i: int = fsm.hit_index
+		var due: int = int((hits[i] as Dictionary)["impactTimeMs"])
+		var lead: int = fsm.timing.dodge_reach_ms(due, int((hits[i - 1] as Dictionary)["impactTimeMs"]) if i > 0 else -1) - 17
+		if fsm._state_elapsed_ms < due - lead: continue
+		var left: int = roundi(float(due - fsm._state_elapsed_ms) * 0.06)
+		hud._submit_defense("DODGE")
+		for k: int in range(left): await process_frame
+		out.append(roundi(hud.hero_actor.position.distance_to(home)))
+	for k: int in range(150): await process_frame
+	return out
+
+
 func _same(a: Array[int], b: Array[int]) -> bool:
 	if a.is_empty() or a.size() > b.size(): return false
 	for i: int in range(a.size()):   # a perfect dodge may end a combo early (Veyrath's Soul Eye)
@@ -111,6 +135,9 @@ func _initialize() -> void:
 			if atk.has("reactTo"): continue
 			var still: Array[int] = await _turn(atk, "H")
 			if (walker.is_empty() or bool((atk["hits"][0] as Dictionary).get("early", false))) and str(atk.get("approach", "walk")) != "none": walker = atk
+			var away: Array[int] = await _early(atk)
+			ok(away.size() == (atk["hits"] as Array).size() and range(away.size()).all(func(i: int) -> bool: return away[i] >= mini(40, maxi(15, floori(float((atk["hits"][i] as Dictionary).get("push", atk.get("push", 80))) * 0.5) - 1))), "%s: dodged as early as can be, the hero is still away when each blow comes %s" % [atk["id"], away])
+			ok(hero.position.distance_to(hero._home_pos) < 3.0, "%s: back home after the early dodges" % atk["id"])
 			for plan: String in PLANS:
 				if plan == "PH" and (atk["hits"] as Array).size() < 2 or plan == "HP" and (atk["hits"] as Array).size() < 2: continue
 				var got: Array[int] = await _turn(atk, plan)

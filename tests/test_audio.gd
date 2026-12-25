@@ -72,6 +72,15 @@ func _initialize() -> void:
 	chk("... and no generic hit", not _any_playing())
 	_stop_all(); bus.emit_signal("defense_resolved", "PARRY", 0)
 	chk("samurai parry still clangs", _any_playing())
+	for own: Array in [["hero_althea_cineris", "ac_parry"], ["hero_valeria_veyr", "vv_parry"], ["hero_aldric_veyr", "al_parry"]]:
+		sm.data["roster"]["selectedHeroId"] = own[0]
+		_stop_all(); bus.emit_signal("defense_resolved", "PARRY", 0)
+		chk("%s parries with a sound of their own" % own[0], _playing((am._custom[own[1]] as Dictionary)["stream"] as AudioStream))
+	sm.data["roster"]["selectedHeroId"] = "hero_hellfire_samurai"
+	_stop_all(); bus.emit_signal("enemy_telegraph_cue", true, 500)
+	chk("the parry cue", _playing(am._sfx_streams["sfx_cue_parryable"]) and not _playing(am._sfx_streams["sfx_cue_unblockable"]))
+	_stop_all(); bus.emit_signal("enemy_telegraph_cue", false, 500)
+	chk("the dodge cue is another sound", _playing(am._sfx_streams["sfx_cue_unblockable"]) and not _playing(am._sfx_streams["sfx_cue_parryable"]))
 	_stop_all(); bus.emit_signal("defense_resolved", "PERFECT_DODGE", 0)
 	chk("dodge whoosh", _playing(am._sfx_streams["sfx_dodge_whoosh"]))
 	_stop_all(); bus.emit_signal("counterattack_triggered")

@@ -32,7 +32,7 @@ const TEXTS: Dictionary = {
 	"blind": ["Blinded", "The enemy gives its cues late and without colour: listen."],
 	"heal_block": ["Heal Block", "Heals are cut. Turns left: %s."],
 	"weaken": ["Weak", "Deals %s less damage."],
-	"bind": ["Bound", "Cannot dodge: only a parry frees you."],
+	"bind": ["Bound", "The soul chain holds you: dodge or parry the next hit to break free."],
 	"fear": ["Fear", "Takes more damage and loses AP. Turns left: %s."],
 	"roar": ["Dragon Roar", "Enough roars that land will daze. Landed: %s."],
 	"karma_fire": ["Karma Fire", "Burns every turn and feeds the great skills. Stacks: %s."],

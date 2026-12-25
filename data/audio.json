@@ -2709,6 +2709,18 @@
       "volumeDb": 0,
       "delayMs": 0,
       "pitchVariance": 0.0
+    },
+    "ac_parry": {
+      "file": "res://assets/audio/sfx/heroes/hero_althea_cineris/ac_parry.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
+    },
+    "vv_parry": {
+      "file": "res://assets/audio/sfx/heroes/hero_valeria_veyr/vv_parry.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.03
     }
   },
   "defaults": {
@@ -4151,6 +4163,14 @@
           },
           "impact": "none"
         }
+      },
+      "parry": {
+        "layers": [
+          {
+            "key": "ac_parry",
+            "delayMs": 0
+          }
+        ]
       }
     },
     "hero_valeria_veyr": {
@@ -4510,6 +4530,14 @@
           },
           "impact": "none"
         }
+      },
+      "parry": {
+        "layers": [
+          {
+            "key": "vv_parry",
+            "delayMs": 0
+          }
+        ]
       }
     }
   },

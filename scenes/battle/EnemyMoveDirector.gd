@@ -261,7 +261,7 @@ func _on_defense(result: String, _dmg: int) -> void:
 		else:   # a dodge hops over the low sweep
 			hero.set_pose("parry_dodge")
 			tw.tween_property(hero, "position:y", y0 - 90.0, 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-			tw.tween_interval(0.08)
+			tw.tween_interval(maxf(0.08, float(hud.fsm.timing.good_lead_ms) / 1000.0 - 0.16))   # pressed early, he stays up until the tail is past
 			tw.tween_property(hero, "position:y", y0, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 		tw.tween_callback(hero.set_pose.bind("idle"))
 		return

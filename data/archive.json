@@ -657,7 +657,7 @@
     },
     {
      "name": "Dodge",
-     "text": "Press as any hit lands. It has more time than a parry, but red hits can only be dodged.",
+     "text": "Works on every hit and has far more time than a parry: press as the enemy strikes. Learn the moves with it, then parry. Red hits can only be dodged.",
      "icon": "bolt"
     },
     {
@@ -817,7 +817,7 @@
     },
     {
      "name": "Bound",
-     "text": "Cannot dodge: only a parry frees you.",
+     "text": "The soul chain holds you: dodge or parry the next hit to break free.",
      "kind": "bind"
     },
     {
@@ -912,7 +912,7 @@
     },
     {
      "name": "Sun hand",
-     "text": "The golden hand of Syzareth can only be parried. A dodge does not save you.",
+     "text": "The golden hand of Syzareth can be parried or dodged. Parry it to strike back.",
      "icon": "parry_up"
     },
     {

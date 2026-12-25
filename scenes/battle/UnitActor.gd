@@ -210,7 +210,7 @@ func set_staggered(on: bool) -> void:   # a rig with "stagger" / "stunned" / "re
 	rest_pose = "stunned" if on else "idle"
 	_kill_action_tween(); set_pose("stagger" if on else "recover")
 
-func play_parry_dodge(is_parry: bool, is_perfect_dodge: bool = false) -> void:
+func play_parry_dodge(is_parry: bool, is_perfect_dodge: bool = false, stay_sec: float = 0.20) -> void:   # stay_sec: an early dodge waits until the blow is past
 	_kill_action_tween()
 	var rig_parry: bool = is_parry and _rig != null and _rig.rig.has_anim("parry")   # the rig has a dedicated clash pose
 	set_pose("parry" if rig_parry else "parry_dodge")
@@ -222,7 +222,7 @@ func play_parry_dodge(is_parry: bool, is_perfect_dodge: bool = false) -> void:
 		spawn_afterimage_trail(3 if is_perfect_dodge else 2, 0.03, ghost_tint)
 	_action_tween = create_tween()
 	_action_tween.tween_property(self, "position:x", _home_pos.x + shift_x, CLASH_LEAD_SEC if rig_parry else 0.11).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
-	_action_tween.tween_interval(0.20)
+	_action_tween.tween_interval(stay_sec)
 	_action_tween.tween_property(self, "position:x", _home_pos.x, 0.20).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
 	_action_tween.tween_callback(set_pose.bind("idle"))
 

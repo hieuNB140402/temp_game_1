@@ -150,8 +150,13 @@ static func fit_run_chip(strip: Control) -> void:
 	var others: float = 0.0
 	for c: Node in row.get_children():
 		var cc: Control = c as Control
-		if cc != null and cc.visible and cc.name != &"RunChip":
+		if cc != null and cc.visible and not cc.name in [&"RunChip", &"RunRail"]:
 			others += cc.get_combined_minimum_size().x + sep
+	var rail: RunRail = row.get_node_or_null("RunRail") as RunRail
+	if rail != null and rail.visible:
+		rail.custom_minimum_size = Vector2(minf((strip.offset_right - strip.offset_left) - others - 4.0, float(rail.kinds.size()) * 84.0), PAUSE_SIZE)
+		rail.side = clampf(rail.custom_minimum_size.x / float(maxi(1, rail.kinds.size())) * 0.86, 40.0, 60.0)
+		return
 	var icon: Control = (lbl.get_parent() as Node).get_child(0) as Control
 	var fl: Control = (lbl.get_parent() as Node).get_child(1) as Control
 	var big: bool = fl != null and fl.visible

@@ -2,7 +2,7 @@ class_name VeyrathSoulEyeHud
 extends Node
 ## The battle screen's side of Nhãn Hồn Phệ Mệnh (VeyrathSoulEye): its effects in the arena (VeyrathSoulEyeFx: the eye beams, the soul
 ## chain), timed from the hits like EnemyMoveDirector's and told the outcome of each defence; the calls ("HEAL BLOCKED", "WEAKENED",
-## "BOUND: PARRY ONLY", "CHAIN BROKEN", "SOUL DRAIN"); and under the hero's feet, below the Bleed and Miasma rows, one chip per curse
+## "BOUND", "CHAIN BROKEN", "SOUL DRAIN"); and under the hero's feet, below the Bleed and Miasma rows, one chip per curse
 ## while it lasts (HEAL BLOCK n, WEAK n) and BOUND while the chain holds him. A perfectly dodged chain plays Veyrath's atk_souleye_break.
 ## A hit takes part through its "souleye" key: "beam", "chain" or "burst". Attached by PassiveHud; a second attach rebinds the FSM.
 

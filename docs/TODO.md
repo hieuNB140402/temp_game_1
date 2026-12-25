@@ -3,6 +3,10 @@
 Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đến 15.7, 16.1, 16.2 đang làm). Việc phát hành chi tiết nằm ở
 `docs/release_checklist_android.md`. Ở đây chỉ gom những việc còn dở, theo thứ tự nên làm.
 
+- [ ] Trên Pixel 3: xem thanh chặng, cảnh qua chặng, icon nhật thực / nguyệt thực và bảng LƯỢT CỦA ĐỊCH (Task 20.109).
+- [ ] Trên Pixel 3: đánh thử cách né mới (Task 20.108): né sớm 0,08 giây có dễ vừa ý không, đòn vàng sáng cả hai nút có rõ không.
+- [ ] Nghe trên loa Pixel 3: âm báo đỡ, né có đủ rõ khi bật nhạc không, và tiếng đỡ trầm của Althea có bị chìm không (Task 20.77).
+
 **Đổi cấu trúc UI từng màn (Home xong: Task 20.83; Anh hùng xong: Task 20.85; danh sách nhân vật xong: Task 20.86, nâng cấp trang bị xong: Task 20.87; Cửa hàng xong: Task 20.88; Gộp trang bị xong: Task 20.89; Thánh Vật xong: Task 20.91; Trong trận xong: Task 20.92; Kỹ năng xong: Task 20.93; Chế độ xong: Task 20.94; Chọn thưởng xong: Task 20.95; Thư Khố xong: Task 20.96; Thắng, thua xong: Task 20.97; Nhiệm vụ xong: Task 20.98; Điểm danh xong: Task 20.99; Cài đặt, Tạm dừng xong: Task 20.100, 2026-12-25).** Việc còn lại:
 - [ ] Trên Pixel 3: trong Săn Kho Báu gặp rương bị xích, thương nhân và tế đàn, trong Vực Thẳm tới mốc tầng 5; xem đồ vật đứng đúng chỗ địch, bảng dưới dễ bấm không (Task 20.103).
 - [ ] Trên Pixel 3: mở Thành tựu, Kỷ lục, Biên niên sử, Thánh Vật và Từ điển trong Thư Khố, vuốt danh sách, xem chữ nhỏ ở Kỷ lục có dễ đọc không (Task 20.105).
@@ -16,7 +20,7 @@ Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đ�
 - [ ] Trên Pixel 3: thắng một ải, thua một ải, xem ô phần thưởng và ba lối tắt có dễ bấm không (Task 20.97).
 - [ ] Trên Pixel 3: đánh một ải có Ngã rẽ và Huyết ước, xem thẻ có dễ bấm và dễ đọc không (Task 20.95).
 - [ ] Trên Pixel 3: xem màn Kỹ năng mới, mở bảng Nội tại, đặt chiêu vào chỗ trống, đóng bằng phím Back (Task 20.93).
-- [ ] Trên Pixel 3: đánh một trận với bảng chiêu mới, xem nút KẾT LIỄU, nút né và đỡ có vừa ngón cái không. Hình riêng cho NÉ và ĐỠ: đang mượn lông vũ và khiên vàng.
+- [ ] Trên Pixel 3: đánh một trận với bảng chiêu mới, xem nút KẾT LIỄU, nút né và đỡ có vừa ngón cái không.
 - [ ] Trên Pixel 3: xem Home mới, bấm bốn thẻ tranh và nút NGUYỀN RỦA cạnh CHƠI.
 - [ ] Trên Pixel 3: xem màn Anh hùng, kéo Kho đồ ra, đóng bằng phím Back.
 - [ ] Trên Pixel 3: xem màn Gộp trang bị, gộp một lần, xem hiệu ứng có mượt không. Âm thanh riêng cho lúc gộp: chưa có.

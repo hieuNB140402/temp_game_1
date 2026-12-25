@@ -7,7 +7,7 @@ Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
   encryption, safe area). It also says which spec in `docs/ai_specs/` to read for each feature.
 - `.claude/rules/scene-files.md`: before hand-editing `.tscn`, `.tres`, `.uid`, `project.godot` or `export_presets.cfg`.
-- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.102).
+- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.109).
 - `docs/TODO.md`: what is still open, in Vietnamese.
 
 ## Working with the owner
@@ -63,7 +63,7 @@ Read before coding:
 
 | What | How |
 |---|---|
-| Tests (57 suites) | `$G --headless --path . -s tests/<suite>.gd`: `test_karma`, `fuzz_karma`, `test_economy`, `test_daily`, `test_shop`, `test_mode_pay`, `test_battle_hud`, `test_relics`, `test_bounty`, `test_trial`, `test_abyss`, `test_mechanics`, `test_treasure`, `test_bossrush`, `test_survival`, `test_cursed`, `test_audio`, `test_music`, `test_run`, `test_passives`, `test_enemy_audio`, `test_run_rules`, `test_home`, `test_hero`, `test_redesign`, `test_balance`, `test_skill_levels`, `test_skill_screen`, `test_defense_rhythm`, `test_stand_home` (`--fixed-fps 60`; split it with `STAND=<enemy id,...>`), `test_fight_space` (`--fixed-fps 60`; `SPACE=<enemy id,...>`, `HERO=<hero id>`), `test_scroll`, `test_levels`, `test_battle_read`, `test_sky`, `test_backdrop`, `test_late_calls` (a delayed call must go with its node: `VfxKit.later(<that node>, ...)`, never a SceneTree timer holding it), `test_layout` (after any UI change), and one per enemy or hero (`test_archive`, `test_archive_more` (`--fixed-fps 60`; `DRILL=<enemy id,...>` splits it), `test_aldric`, `test_althea`, `test_valeria`, `test_gargoyle`, `test_kobold`, `test_spearman`, `test_vaelor`, `test_frenzy`, `test_grave`, `test_nightfall`, `test_souleye`, `test_skullbeak`, `test_warlock`, `test_cantor`, `test_eclipsed`, `test_syzareth`) |
+| Tests (58 suites) | `$G --headless --path . -s tests/<suite>.gd`: `test_karma`, `fuzz_karma`, `test_economy`, `test_daily`, `test_shop`, `test_mode_pay`, `test_battle_hud`, `test_relics`, `test_bounty`, `test_trial`, `test_abyss`, `test_mechanics`, `test_treasure`, `test_bossrush`, `test_survival`, `test_cursed`, `test_audio`, `test_music`, `test_run`, `test_passives`, `test_enemy_audio`, `test_run_rules`, `test_home`, `test_hero`, `test_redesign`, `test_balance`, `test_skill_levels`, `test_skill_screen`, `test_defense_rhythm`, `test_stand_home` (`--fixed-fps 60`; split it with `STAND=<enemy id,...>`), `test_fight_space` (`--fixed-fps 60`; `SPACE=<enemy id,...>`, `HERO=<hero id>`), `test_scroll`, `test_levels`, `test_battle_read`, `test_sky`, `test_backdrop`, `test_late_calls` (a delayed call must go with its node: `VfxKit.later(<that node>, ...)`, never a SceneTree timer holding it), `test_run_rail` (`--fixed-fps 60`), `test_layout` (after any UI change), and one per enemy or hero (`test_archive`, `test_archive_more` (`--fixed-fps 60`; `DRILL=<enemy id,...>` splits it), `test_aldric`, `test_althea`, `test_valeria`, `test_gargoyle`, `test_kobold`, `test_spearman`, `test_vaelor`, `test_frenzy`, `test_grave`, `test_nightfall`, `test_souleye`, `test_skullbeak`, `test_warlock`, `test_cantor`, `test_eclipsed`, `test_syzareth`) |
 | Data | `python3 .agents/skills/content-balancing/scripts/validate_data.py` (must say "PASSED with 0 errors"); `python3 tests/test_wire_cues.py` |
 | 300-line rule | `find scenes autoload -name "*.gd" \| xargs wc -l \| sort -n \| tail` |
 | Bot | `$G --headless --fixed-fps 60 --path . -s tests/autoplay/autoplay.gd -- <seed> <game seconds>`. Read "errors", "violations", "orphan nodes". On the phone: `tools/android/autoplay.sh` |
@@ -185,6 +185,7 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
 
 **The battle rework (PLAN Tasks 20.10 and 20.11, 2026-12-23):** a missed PARRY / DODGE costs 600 ms of recovery that another press restarts, and the "YOUR TURN" plate runs 1 s before the skills show. No status words float any more:
   a new buff or debuff needs a row in `StatusBook` (kind, name, text) and a 64 x 64 icon in `art_src/ui_icons/source64/` (`make_small.py`; mipmaps on in its `.import`); a new enemy attack needs a `name`; a new skill's `info` pieces take their icons from `SkillFacts.WORDS`; a new damage modifier must also go into `SkillFacts.estimate` (`test_battle_read` compares it with the real hit).
+  Every enemy hit can be dodged (Task 20.108, 2026-12-25), only a mode's own rule seals it, and a dodge takes a press 80 ms earlier than its window (`DODGE_EARLY_MS`): a new attack keeps `canDodge` true (the validator checks) and gold lights both buttons.
   Parry is gold and dodge is red everywhere. Backgrounds (Task 20.63, 2026-12-24): the owner's pictures for chapters 2 to 5, chosen by `BattleBackdrop` (stage `background`, or the mode); a new one goes through `art_src/backgrounds/make_bg.py` and needs its lamps in `LAMPS`. Chapter 1 and the boss fights have none of their own yet.
 
 **The Skullbeak (PLAN Task 20.12, 2026-12-23):** a normal B enemy, a giant skull-headed crow (`art_src/enemy_skullbeak/`, read its `design_turns.md` for the build commands), cut into 18 parts from the owner's one flat picture on the 128 grid; Feather Fan and Skyfall Dive, all parryable.
@@ -250,6 +251,9 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
 **The choices between two fights (PLAN Task 20.95, 2026-12-25):** `RewardSheet` lies over the battle's bottom panel (`open` for Blessings, Curses and the modes' picks, `deal` for any cards), `PickCard` draws a card, `PickBook` writes it from the data (Crossroads, sanctuary, Blood Contract too).
   A new kind of bonus needs a row in `PickBook.BONUS`, or its card falls back to the sentence; a new event needs its scene in `art_src/ui_modes/pick_posters.py` (`POSTER_N=168`, usage in the header) and its name in `PickCard.SCENES`.
 
+**The road of a run and the turn plates (PLAN Task 20.109, 2026-12-25):** `RunRail` (the nodes as a progress bar on the top band, stage runs only) and `NodeStep` (the step to the next node); a new node type or role needs its picture in `RunRail.ICONS`. The red "ENEMY TURN" plate fills the FSM's 0.7 s rest.
+  PARRY is a solar eclipse and DODGE a lunar one, the same for every hero (`act_parry`, `act_dodge`, drawn by `art_src/ui_icons/make_actions.py`): the owner's choice over pictures of the heroes. Captures: `tools/rig/node_gif.gd`.
+
 **The end of a run (PLAN Task 20.97, 2026-12-25):** `EndScreen` keeps the fight in view and lays the result over the bottom panel, one spec for every ending (title, facts, `EndLoot` tiles, `EndGrow` shortcuts, buttons made with `EndScreen.btn`); `RunEnd` writes the campaign's, each mode overlay its own through `end_run(spec)`.
   What drops is rolled as the screen opens and exactly that is granted (`BattleHUD._drops`): never roll again at CONTINUE. Captures: `tools/rig/end_shot.gd`.
 
@@ -269,7 +273,7 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
   He is one of **six** B enemies in every normal node of chapters 1 to 3 and of **seven** in the modes' NORMAL pools, and he leads chapter 4 (its first normal fights have no `enemyPool`, only him). His night is the Hollow Eclipse (Nguyệt Thực Đen), not the Black Eclipse.
 
 **Syzareth, the last boss (PLAN Tasks 20.72, 20.75, 20.81 and 20.101):** rank SS (red, his alone since 2026-12-25), ends 5-5 (Morvane is only in the story) and is a Hard Bounty target after it (`modes.json` `bounty.late`); `art_src/enemy_syzareth/`, read its `design_turns.md`; `build.sh` rebuilds all of him, `fx/wire.py` holds his attacks.
-  Two states on one rig (`RigForm`): black to 50% HP, then the twin form, where gold is parry only and silver dodge only; his change is the `prelude` of Syzygy. Since Task 20.101 (2026-12-25) both forms are the owner's 124 x 124 figure with a corona behind the skull, on the common 128 grid (`rig/tools/twin.py` recolours it into the twin form); measure a new picture's real pixel before shrinking it. Every move was remade in Task 20.75.
+  Two states on one rig (`RigForm`): black to 50% HP, then the twin form, where gold can be parried or dodged and silver only dodged; his change is the `prelude` of Syzygy. Since Task 20.101 (2026-12-25) both forms are the owner's 124 x 124 figure with a corona behind the skull, on the common 128 grid (`rig/tools/twin.py` recolours it into the twin form); measure a new picture's real pixel before shrinking it. Every move was remade in Task 20.75.
   The owner's taste: majestic, so legs dead still when he stands and no step back when hit; he glides, never walks; fear from stillness, then a sudden rush. Darkness that swallows light, each state in its own colours; his limbs look like the picture and never leave his body; the theme is the eclipse, not eyes; no effect cut by the edge of its square.
   His blows are a deep, distorted void that is sucked back in; short dry knocks sounded "like two pieces of wood".
 
@@ -286,6 +290,9 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
 
 **Althea's sounds (PLAN Task 20.36, 2026-12-24):** 17 CC0 recordings from Freesound mixed into sounds of her own by `tools/audio/synth_althea.py` (spec 04). A spell's burst is drawn in, opens in some 10 ms, growls deep and dies away: never a
   low body that falls in pitch or swells again ("bubbles"), never struck at once and gone in 0.15 s ("a drum"). Download only CC0, and ask first. A sound layer may carry `minStacks`.
+
+**The warning cues and parries (PLAN Task 20.77, 2026-12-24):** the PARRY cue is a bright tap of steel, the DODGE cue a dark growl with low iron; Althea and Valeria have parries of their own (`tools/audio/synth_parry.py`, spec 04).
+  The owner refused hiss and glass on Althea's ward: it must be deep and sucked back in.
 
 **Aldric redone (PLAN Task 20.37, 2026-12-24):** round 3 replaces the clips and effects of Task 20.3 and his placeholder sounds. His rules: arm and blade in one line, slim slashes that start with the cut, little blood, forceful blows ("mạnh hơn nữa"), scenery in layers with fine detail;
   soldiers and giants are the hero's own picture. His sounds: heavy but clear (no mud at 170 to 480 Hz), dry, no boots while he runs, and a blade never carries an explosion ("a cannon"); a beat of silence before the biggest blow.

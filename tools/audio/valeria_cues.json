@@ -551,6 +551,21 @@
    "feel": "lửa trầm dồn lên dày dần rồi ngắt ở nhát bổ",
    "volumeDb": -2.5,
    "pitchVariance": 0.04
+  },
+  {
+   "id": "vv_parry",
+   "source": "synth_parry.py",
+   "skill": "",
+   "event": "parry",
+   "delays": [
+    0
+   ],
+   "priority": 1,
+   "moment": "Đỡ thành công",
+   "length": "0.65 s",
+   "feel": "hai lưỡi thép chạm nhau rồi nghiến qua, khô, nặng",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.03
   }
  ]
 }

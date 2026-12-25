@@ -53,6 +53,11 @@ static func icon(icon_name: String) -> AtlasTexture:
 		tex.region = Rect2(Vector2.ZERO, tex.atlas.get_size())
 		_icons[icon_name] = tex
 		return tex
+	if icon_name.begins_with("act_"):   # what stands on PARRY and DODGE: "act_parry" (a solar eclipse), "act_dodge" (a lunar one) (art_src/ui_icons/make_actions.py)
+		tex.atlas = load("res://assets/sprites/ui/actions/%s.png" % icon_name) as Texture2D
+		tex.region = Rect2(Vector2.ZERO, tex.atlas.get_size())
+		_icons[icon_name] = tex
+		return tex
 	if icon_name == "upgrade":
 		tex.atlas = load(UPGRADE_PATH) as Texture2D
 		tex.region = Rect2(Vector2.ZERO, tex.atlas.get_size())

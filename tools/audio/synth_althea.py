@@ -328,7 +328,7 @@ def main() -> int:
     cues = json.loads((HERE / "althea_cues.json").read_text(encoding="utf-8"))["cues"]
     done = 0
     for cue in cues:
-        if only and cue["id"] not in only:
+        if cue.get("source") or (only and cue["id"] not in only):   # ac_parry: synth_parry.py makes it
             continue
         r = np.random.default_rng(zlib.crc32(("althea:" + cue["id"]).encode()))
         x = build(cue["id"], length_of(cue), r)

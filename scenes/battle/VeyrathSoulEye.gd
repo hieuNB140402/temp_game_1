@@ -5,11 +5,11 @@ extends RefCounted
 ##            {"type": "WEAKEN", "dmgMult", "turns"}           the hero x healMult (EnemyPassives.heal_amount reads it), or every hero skill
 ##                                                            deals dmgMult of its damage (weaken, through EnemyPassives.guard), for `turns`
 ##                                                            hero turns. Renewing never stacks.
-##   "bind": true          the soul chain: landing binds the hero, so the next hit of this attack cannot be dodged (only parried).
+##   "bind": true          the soul chain: landing binds the hero until the next hit of this attack is settled. It can be dodged like any other (2026-12-25).
 ##   "breakOnPerfectDodge" a PERFECT dodge of this hit ends the attack there: the hits after it never come (BattleFSM's dodge line calls in).
 ##   "drain": ratio        Hút Hồn (EnemyPassives, "drainEvent" souleye_drain): Veyrath heals that share of the damage it deals.
 ## The bind lives on the attack in play only: the FSM's active_attack is swapped for a copy (the data's attack is shared) whose next hit
-## has canDodge false and "bound" true. Events (EventBus.enemy_passive): "souleye_heal_block" / "souleye_weaken" (turns), "souleye_bind",
+## has "bound" true. Events (EventBus.enemy_passive): "souleye_heal_block" / "souleye_weaken" (turns), "souleye_bind",
 ## "souleye_break", "souleye_drain" (HP healed), "souleye_weak_hit" (% cut), "souleye_heal_cut" (HP lost). The HUD is VeyrathSoulEyeHud.
 
 const HEAL_BLOCK: String = "HEAL_BLOCK"
@@ -27,7 +27,6 @@ static func on_hit_landed(fsm: BattleFSM, hit: Dictionary, damage: int) -> void:
 		var atk: Dictionary = fsm.active_attack.duplicate()
 		var hits: Array = (atk.get("hits", []) as Array).duplicate()
 		var next: Dictionary = (hits[fsm.hit_index + 1] as Dictionary).duplicate()
-		next["canDodge"] = false
 		next["bound"] = true
 		hits[fsm.hit_index + 1] = next
 		atk["hits"] = hits

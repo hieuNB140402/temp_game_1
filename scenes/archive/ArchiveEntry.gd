@@ -195,10 +195,9 @@ func _moves(r: Rect2, list: Array[Dictionary]) -> void:
 		ScenePage.pic(_lines, "lock", 84.0, Vector2(r.get_center().x - 42.0, r.get_center().y - 74.0))
 		ArchivePaper.ink(_lines, ArchiveBook.goal_text(goal), 32, Rect2(r.position.x, r.get_center().y + 14.0, r.size.x, 46.0), ArchivePaper.RED)
 		return
-	var parry: String = "st_parry_up"
-	var dodge: String = "rl_phantom_feather"
+	var parry: String = "act_parry"
+	var dodge: String = "act_dodge"
 	var legend: Array = [[{"canParry": true}, [parry, dodge]], [{"canParry": false}, [dodge]]]   # what a mark means: which answers it takes
-	if JSON.stringify(list).contains("\"canDodge\":false"): legend.append([{"canParry": true, "canDodge": false}, [parry]])
 	var key := HBoxContainer.new()
 	key.name = "Key"
 	key.alignment = BoxContainer.ALIGNMENT_CENTER

@@ -1162,3 +1162,26 @@
   - AFK chest: the bar, the hours as 5:00 / 12:00, the two amounts in frames, CLAIM and the Gold ad as two buttons of one size. The fuller the chest, the stronger its glow. The ads left today are gems that go out (`AdPips`), in the ad's button and over WATCH AD. The sentences are gone; no rate, reward or limit changed.
   - The rules and the Perfect chain (`RunSheet`) keep their old layout, the owner's choice over three new ones; CLOSE at the foot became the X in the corner. The status sheet stays as it was: a tap anywhere closes it.
   - DoD: on the merged tree every suite (`test_stand_home` and `test_fight_space` too; `test_music` and `test_battle_hud` at real speed), layout in both languages, a bot of 20 minutes, data and i18n validation; captures at 16:9 and 19.5:9 (`tools/rig/small_boards_shot.gd`). Not seen on a phone.
+
+- [x] **Task 20.77: The warning cues, Althea's and Valeria's parries** DONE 2026-12-24
+  - Owner: find, try or download sounds for the dodge and parry warnings and for the two heroes' parries. Three versions of each were laid over the same real fight; he chose cue pair B (a tap of steel for PARRY, a short growl with low iron for DODGE)
+    and Valeria's B (steel grinding). Althea's first three (hiss and glass) were refused; of four deeper ones he chose D, the hole that swallows the blow.
+  - `tools/audio/synth_parry.py`, 5 new CC0 recordings in `art_src/parry_sounds/`; `heroes.<id>.parry` in `data/audio.json`; nothing in the code changed.
+  - DoD: `test_audio` (own parry of three heroes, the two cues differ), `test_enemy_audio`, `test_music`, `test_althea`, `test_valeria`, `test_battle_read`, `test_wire_cues`, data validation and one bot, all clean in a copy. Not heard on a phone.
+
+- [x] **Task 20.84: a strong counter no longer kills the enemy in practice** DONE 2026-12-25
+  - Owner: in practice, a counter with too much damage killed the enemy, the fight went to the victory and broke. Reproduced with all four heroes.
+  - `BattleFSM.enemy_hp_floor` (0; 1 in practice, set by `PracticeCoach`): whatever hits it, the enemy keeps 1 HP, then stands whole again for the next attack. Other fights are unchanged.
+  - DoD: `test_archive_more` `_too_strong` (12 failures on the old code, 0 now), practice against all 13 enemies, 18 combat, mode and HUD suites and a bot in a copy. Not played on a phone.
+
+- [x] **Task 20.108: every blow can be dodged, and a dodge is easier than a parry** DONE 2026-12-25
+  - The owner's rule: outside the modes whose own rule forbids it, a player can dodge everything, to learn an enemy's moves before parrying them. The only blows that could not be dodged were Syzareth's gold hand (4 hits) and the blow after Veyrath's soul chain; both can be now, so the chain no longer punishes beyond its damage. Parry Only and Perfect keep their rules.
+  - A press up to 80 ms before the dodge window counts (`DODGE_EARLY_MS`; the owner took 80 over 140), at most half the way back to the hit before. Late presses, Perfect, the parry and the rewards (AP, Break, counter) did not change. A hero who dodged early stays away until the blow is past. A gold hit lights both buttons, a red one only DODGE.
+  - Estimated success over all 126 enemy hits: a beginner (sigma 200 ms) parries 49%, dodges 67 > 75%; a player who presses on the cue 40%, 50 > 63%; a casual one (130) 69%, 87 > 91%. In the fight sim a player who only dodges beats no chapter boss of 3-5, 4-5, 5-5: at sigma 130 he dies, at sigma 90 the fight is still open at the sim's action limit (30 to 39% HP left), so it is very slow, not impossible.
+  - DoD: on the merged tree the hero, enemy, mode and HUD suites, `test_fight_space` for all 13 enemies (now also dodges every hit as early as can be), layout in both languages, a bot, data and i18n validation; `test_defense_rhythm` checks the early press and that no hit is closed to a dodge. Not felt on a phone.
+
+- [x] **Task 20.109: the road of a run as a progress bar, eclipses on PARRY and DODGE, the ENEMY TURN plate** DONE 2026-12-25
+  - The chip "NODE 1/5" became `RunRail`: a plate for every node with its picture, the ones behind lit, the one being fought larger, joined by a molten rail. A win strikes the plate; on the way to the next node the road comes up large over the arena (`NodeStep`), the fire runs to the next plate, its kind is named, and the road shrinks back into the top band: about 1.4 s, while the next fight already begins. Stage runs and Cursed ones; the other modes keep their text.
+  - PARRY: a black sun with its corona and a blade across it; DODGE: the moon slipping into its copper shadow, its phases left behind. Of two sets the owner took the one with the blade and the phases, for every hero alike (a first set with the hero's own figure was turned down). The marks of an enemy's attacks in the ARCHIVE use them too.
+  - After the hero's turn a red "ENEMY TURN" plate glides by from right to left for 0.7 s (the owner's choice over 1 s) in place of the 0.25 s wait; the defence buttons show after it. None for a staggered enemy, none in practice.
+  - DoD: `test_run_rail` (new, 79 checks); on the merged tree the HUD, hero, mode and archive suites, the spacing of three enemies, layout in both languages, a bot, data and i18n validation. Not seen on a phone.

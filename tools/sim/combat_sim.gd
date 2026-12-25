@@ -10,6 +10,7 @@ extends SceneTree
 ## Env SIMSTATS=<hp,attack,defense,gauge>: that enemy with these base stats instead of the data.
 ## Env BUILD=starter: the hero has only his free skills (skill_tree.json nodes that cost nothing), plus the ones in PLUS=<skill id,...>; GEAR=<level a stage, comma separated>
 ## wears those levels instead of the reference gear (tools/sim/newcomer_gear.py gives what a new player really has); BYMOVE=1 prints the casts per fight.
+## Env DODGE=all: a player who dodges everything (a beginner learning the moves).
 ## Parry model: every enemy hit is answered with a tap offset from its impact by N(0, sigma) ms (Dodge for unblockable hits).
 
 const GEAR_ITEMS: Array[String] = ["eq_sword_r", "eq_plate_r", "eq_ruby_ring_r", "eq_scroll_r"]   # one R item a slot: no passives, so only the level moves the stats
@@ -257,6 +258,7 @@ func _initialize() -> void:
 	var mode: String = args[0] if args.size() > 0 else "measure"
 	var fights: int = int(args[1]) if args.size() > 1 else 12
 	var sigma: float = float(args[2]) if args.size() > 2 else 70.0
+	dodge_only = OS.get_environment("DODGE") == "all"
 	hero_id = str(HEROES.get(args[3] if args.size() > 3 else "aldric", HEROES["aldric"]))
 	var only: PackedStringArray = args[4].split(",") if args.size() > 4 and args[4] != "all" else PackedStringArray()
 	var out_path: String = args[5] if args.size() > 5 else ""

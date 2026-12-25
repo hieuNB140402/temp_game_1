@@ -14,6 +14,8 @@ var _hero_id: String = SaveMigration.DEFAULT_HERO
 var _strip_panel: PanelContainer
 var _strip_lbl: Label
 var _floor_lbl: Label
+var _chip: Control
+var _rail: RunRail   # a stage run: the road and how far along it the hero is
 var _bag: Dictionary = {}
 var _sheet: RewardSheet
 var _tally: BattleTally   # counts what the ARCHIVE's achievements and records need (not in practice)
@@ -31,7 +33,7 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var shell: Dictionary = Builder.build_shell(self)
-	_strip_panel = shell["stripPanel"]; _strip_lbl = shell["stripLbl"]; _floor_lbl = shell["floorLbl"]; _bag = shell["bag"]
+	_strip_panel = shell["stripPanel"]; _strip_lbl = shell["stripLbl"]; _floor_lbl = shell["floorLbl"]; _bag = shell["bag"]; _rail = shell["rail"]; _chip = shell["chip"]
 	_rules_btn = shell["rules"]; _rules_btn.pressed.connect(func() -> void: RunSheet.open_rules(_hud as BattleHUD, _em()))
 	_strip_panel.z_index = 10   # the bag stays bright above the sheet's dim
 	_board = EventBoard.new(); _board.name = "EventBoard"; add_child(_board)
@@ -65,6 +67,8 @@ func refresh_strip() -> void:
 	_strip_lbl.add_theme_font_size_override("font_size", 26 if not fl.is_empty() else 28)
 	if not fl.is_empty() and fl != _floor_lbl.text and _floor_lbl.visible: AbyssOverlay.punch(_floor_lbl)   # a new floor: the number kicks
 	_floor_lbl.visible = not fl.is_empty(); _floor_lbl.text = fl
+	_rail.visible = str(em.get("mode")) == "STAGE"; _chip.visible = not _rail.visible
+	if _rail.visible: _rail.show_run(em)
 	Builder.refresh_bag(_bag, em); HudLayout.fit_run_chip(_strip_panel)
 
 func _enter_current_node() -> void:
@@ -116,6 +120,7 @@ func handle_battle_victory() -> bool:
 	var role: String = str((em.call("get_current_node") as Dictionary).get("role", "NORMAL"))
 	var epic: bool = bool(rec.get("guaranteedEpic", false))
 	refresh_strip()
+	if _rail.visible: _rail.finish()
 	if str(em.get("mode")) == "ABYSS": AbyssOverlay.on_floor_won(self, before); return true
 	if str(em.get("mode")) == "TRIAL": TrialOverlay.on_won(self, before); return true
 	if str(em.get("mode")) == "TREASURE": TreasureOverlay.on_won(self, before); return true
@@ -211,7 +216,10 @@ func _show_contract_modal(_role: String) -> void:
 
 func _step_to_next_node() -> void:
 	if _pending_ad.begins_with("blessing_"): _pending_ad = ""   # a late reroll reward must not reopen the cards on the next node
-	_board.dismiss(); _sheet.dismiss(); _em().call("advance_to_next_node"); _enter_current_node()
+	var from: int = int(_em().get("node_index"))
+	_board.dismiss(); _sheet.dismiss(); _rail.held = _rail.visible; _em().call("advance_to_next_node")
+	if _rail.held: NodeStep.play(self, _rail, from, int(_em().get("node_index")))
+	_enter_current_node()
 	if str(_em().get("mode")) == "ABYSS": AbyssOverlay.announce(self)
 	BossRushOverlay.announce(self); SurvivalOverlay.announce(self)
 
