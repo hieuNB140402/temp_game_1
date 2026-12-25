@@ -240,5 +240,11 @@ func test_dive() -> void:
 		chk("%s: between them it hangs in the right corner (%.0f)" % [first, corner], corner > 600.0)
 		for i: int in range(240): await process_frame
 		chk("%s: it is home again (%.0f px off)" % [first, absf(bird.position.x - home)], absf(bird.position.x - home) < 4.0)
+	var mover: EnemyMoveDirector = (sc.find_children("*", "BattleHUD", true, false)[0] as BattleHUD).moves   # a parry after the whole line is flown
+	var stab: Dictionary = (attack(f, DIVE)["hits"] as Array)[2]
+	mover._path(stab, 99.0)
+	chk("a flight with nothing left starts no empty tween", not bird._action_tween.is_valid())
+	mover._path(stab, -0.25)
+	chk("a flight with a way to go still runs", bird._action_tween.is_valid())
 	sc.queue_free()
 	await process_frame

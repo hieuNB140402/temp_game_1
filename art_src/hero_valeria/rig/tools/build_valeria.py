@@ -82,7 +82,7 @@ def main():
     im = Image.fromarray(a).crop((16 + OX, 3 + OY, 38 + OX, 25 + OY)); im.resize((22 * CELL, 22 * CELL), 0).save(out / "portrait.png")
     ground = [round(c * DISPLAY, 4) for c in to_rig(STAND_X, FLOOR)]
     p = JOINTS["blade"][1]
-    rig = {"ghost": "#00000000", "counter_step": list(valeria_anims.COUNTER_STEP), "size": SIZE, "scale": DISPLAY, "filter": "linear", "grid": CELL, "offset": [-ground[0], -ground[1]], "ground": ground,
+    rig = {"ghost": "#00000000", "counter_step": list(valeria_anims.COUNTER_STEP), "counter_air": {"height": 295}, "size": SIZE, "scale": DISPLAY, "filter": "linear", "grid": CELL, "offset": [-ground[0], -ground[1]], "ground": ground,
            "blade": {"tip": [round((TIP[0] - p[0]) * G, 2), round((TIP[1] - p[1]) * G, 2)]}, "parts": lst, "strike_reach": 233, "ash": {"edge": ["#FFD9A6", "#E8323E", "#86101F"] if not dark else ["#FF5A5A", "#C01834", "#5A1E78"], "top": 396 + SKY * G, "bottom": 716 + SKY * G}, "swaps": {n: [n, *[k for k in heads if slot_of(k) == n]] for n in dict.fromkeys(map(slot_of, heads))}}
     rig["anims"] = {n: {**bake(d, l, f, n), **(x[0] if x else {})} for n, (d, l, f, *x) in valeria_anims.CLIPS.items()}
     def upright(clip, picture, r):   # None: turned back every moment by just what its slot has turned

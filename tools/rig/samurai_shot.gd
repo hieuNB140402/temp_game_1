@@ -4,6 +4,7 @@ extends SceneTree
 
 var sm: Node
 var out: String
+var HERO: String = OS.get_environment("HERO") if OS.has_environment("HERO") else "hero_hellfire_samurai"
 
 
 func _snap(path: String) -> void:
@@ -155,8 +156,8 @@ func _sc_ult(dir: String) -> void:
 
 func _fight(dir: String, plan: Array, enemy: String = "enemy_gargoyle", enemy_hp: int = 0) -> void:
 	sm.reset_save()
-	(sm.data["roster"]["unlockedHeroes"] as Array).append("hero_hellfire_samurai")
-	sm.data["roster"]["selectedHeroId"] = "hero_hellfire_samurai"
+	(sm.data["roster"]["unlockedHeroes"] as Array).append(HERO)
+	sm.data["roster"]["selectedHeroId"] = HERO
 	SaveMigration.sync_roster(sm.data, root.get_node("DataManager"))
 	var em: Node = root.get_node("ExpeditionManager")
 	if OS.has_environment("ABYSS"): em.call("start_abyss", 3)

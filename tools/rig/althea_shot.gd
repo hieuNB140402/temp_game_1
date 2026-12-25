@@ -55,7 +55,7 @@ func _initialize() -> void:
 	await process_frame
 	sm = root.get_node("SaveManager")
 	sm.save_path = "user://althea_shot_%s.dat" % args[1]
-	for s: String in ["idle", "hurt", "xult", "xkill", "s10", "s11", "s12", "s12b", "s06", "s07", "s08", "s09", "s01", "s02", "s03", "s04", "s05", "attack", "guard", "die", "select", "battle", "rend", "pierce", "slam", "ram", "combo", "quake", "bulwark", "ironwall", "warcry", "collapse", "triple", "heaven", "ult"]:
+	for s: String in ["aircantor", "airarrow", "airgate", "idle", "hurt", "xult", "xkill", "s10", "s11", "s12", "s12b", "s06", "s07", "s08", "s09", "s01", "s02", "s03", "s04", "s05", "attack", "guard", "die", "select", "battle", "rend", "pierce", "slam", "ram", "combo", "quake", "bulwark", "ironwall", "warcry", "collapse", "triple", "heaven", "ult"]:
 		if not only.is_empty() and not only.has(s): continue
 		var dir: String = out + "/" + s
 		if out != "-": DirAccess.make_dir_recursive_absolute(dir)
@@ -246,6 +246,22 @@ func _sc_ironwall(dir: String) -> void:
 func _sc_bulwark(dir: String) -> void:
 	await _fight(dir, [["SKIP", "atk_gargoyle_thrust", ["PARRY"]], ["AP9:sk_aldric_bulwark", "atk_gargoyle_thrust", ["NONE"]],
 		["BASIC", "atk_gargoyle_thrust", ["NONE"]], ["BASIC", "atk_gargoyle_thrust", ["NONE"]]], "enemy_gargoyle", 900)
+
+
+func _sc_aircantor(dir: String) -> void:
+	await _fight(dir, [["SKIP", "atk_cantor_eclipse", ["PARRY", "PARRY", "DODGE"]]], "enemy_eclipse_cantor", 9000)
+
+
+func _sc_airarrow(dir: String) -> void:
+	await _fight(dir, [["SKIP", "atk_sunpiercer_homing", ["PARRY", "DODGE"]]], "enemy_sunpiercer", 9000)
+
+
+func _sc_airgate(dir: String) -> void:
+	await _fight(dir, [["SKIP", "atk_warlock_gate", ["PARRY", "PARRY", "DODGE"]]], "enemy_lantern_warlock", 9000)
+
+
+func _sc_flatcombo(dir: String) -> void:
+	await _fight(dir, [["SKIP", "atk_malvok_ripper", ["PARRY", "PARRY", "DODGE"]]], "enemy_malvok", 9000)
 
 
 func _fight(dir: String, plan: Array, enemy: String = "enemy_gargoyle", enemy_hp: int = 0) -> void:

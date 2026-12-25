@@ -134,6 +134,18 @@ def counter_cut():
     return out, (cx, cy)
 
 
+def counter_fell():
+    """The counter from the air: counter_cut's silver sickle with the gold rim, stood up: from over her head down through the enemy to the stones. The origin is her shoulder."""
+    rng = np.random.default_rng(29); W, H, cx, cy = 156, 160, 60.0, 84.0; out = []; grain = grain_of(rng, H, W)
+    bits = shards(rng, cx, cy, -50, 46, 46, 54, 18, (0.02, 0.07), (50, 170), (0.18, 0.42))
+    for i in range(32):
+        t = i / 60; f = Frame(W, H); head = -112 + 160 * min(1.0, (t + 0.008) / 0.038); tail = -112 + 146 * max(0.0, min(1.0, (t - 0.055) / 0.13)) ** 1.15; u = max(0.0, (t - 0.08) / 0.20)
+        if head - tail > 4 and u < 1:
+            barbed(f, cx, cy, tail, head, 45, 53, 11.5 * (1 - u) ** 0.8 + 0.5, 6.0 * (1 - u), ((EMBER, 1.05, 1.0), (GOLD, 0.94, 0.45), (PALE, 0.74, 0.0), (SILVER, 0.52, 0.0), (WHITE, 0.28, 0.0)), 27, 1.04, 1.0, grain > 1.3 * (u - 0.4), 7.5)
+        splinter(f, t, bits, (WHITE, GOLD, GOLD, EMBER), 70.0); out.append(f)
+    return out, (cx, cy)
+
+
 def hoop(f, cx, cy, r, sx, w, col, grain=None, cut=0.0):
     """A shock ring seen nearly edge-on (sx = how open it looks)."""
     q = np.hypot((f.x - cx) / sx, f.y - cy); m = np.abs(q - r) <= w / 2 * (0.45 + 0.55 * np.abs(f.y - cy) / max(r, 1))
@@ -1274,10 +1286,10 @@ def dash_dust():
 
 
 # Drawn one unit a cell: their radius or length is the sword's, which is a third longer than the one they were first drawn for (judge_white has no pixel of its own).
-LARGER = ("strike_cut", "counter_cut", "barrage_cut", "barrage_wave", "storm_wave", "judge_level", "harvest_fell", "iron_charge", "guill_hang", "judge_gather", "rip_arc", "wave_charge", "lance_gather", "judge_white")
+LARGER = ("strike_cut", "counter_cut", "counter_fell", "barrage_cut", "barrage_wave", "storm_wave", "judge_level", "harvest_fell", "iron_charge", "guill_hang", "judge_gather", "rip_arc", "wave_charge", "lance_gather", "judge_white")
 
 if __name__ == "__main__":
     o = Path(sys.argv[1])
-    for make in (strike_cut, steel_hit, rush_shades, counter_cut, nib_point, nib_burst, nib_scratch, riposte_cut, riposte_gold, rip_arc, scarlet_wave, wave_furrow, wave_charge, tendon_cut, tendon_hook, tendon_crack, fang_down, fang_up, iron_charge, iron_lift, iron_trail, iron_cut, iron_crack, barrage_stab, barrage_cut, barrage_wave, lance_gather, lance_cast, lance_burst, harvest_fell, harvest_reap, harvest_motes, guill_hang, guill_arc, guill_slam, guill_crack, storm_stab1, storm_stab2, storm_rise, storm_wave, judge_gather, judge_level, judge_slant, judge_bloom, judge_white, reign_line, reign_rise, reign_moon, reign_fall, reign_pillar, reign_aura, reign_crush, reign_marks, reign_cross, awake_lash, dash_dust):
+    for make in (strike_cut, steel_hit, rush_shades, counter_cut, counter_fell, nib_point, nib_burst, nib_scratch, riposte_cut, riposte_gold, rip_arc, scarlet_wave, wave_furrow, wave_charge, tendon_cut, tendon_hook, tendon_crack, fang_down, fang_up, iron_charge, iron_lift, iron_trail, iron_cut, iron_crack, barrage_stab, barrage_cut, barrage_wave, lance_gather, lance_cast, lance_burst, harvest_fell, harvest_reap, harvest_motes, guill_hang, guill_arc, guill_slam, guill_crack, storm_stab1, storm_stab2, storm_rise, storm_wave, judge_gather, judge_level, judge_slant, judge_bloom, judge_white, reign_line, reign_rise, reign_moon, reign_fall, reign_pillar, reign_aura, reign_crush, reign_marks, reign_cross, awake_lash, dash_dust):
         if sys.argv[2:] and make.__name__ not in sys.argv[2:]: continue   # only the named sheets
         fxkit.Z = 1.0 if make.__name__ in LARGER else 7.0 / 6.0; f, p = make(); save(o, make.__name__, f, 60, p)

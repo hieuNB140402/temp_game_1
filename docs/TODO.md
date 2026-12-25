@@ -305,7 +305,7 @@ Không nới ngân sách để báo cáo đạt; muốn đổi thì hỏi chủ 
 - Chưa có mua hàng và quảng cáo thật (plugin Google Play Billing, AdMob chưa cài), nên shop và nút xem quảng cáo thất bại trên điện thoại.
 - Nghe tiếng tụ lực của Yama's Slash trên loa Pixel 3 (Task 20.71).
 - Nghe tiếng Thiên Hỏa Phần Thành trên loa điện thoại (Task 20.117).
-- Trên điện thoại: né nhảy đòn cuối rồi xem Samurai phản công từ trên không (Task 20.119).
+- Trên điện thoại: né nhảy đòn cuối rồi xem cả bốn hero phản công từ trên không, và Valeria ở dạng Hắc Hóa (Task 20.119).
 - App icon, splash và 48 âm thanh của samurai (trừ tuyệt kỹ) là đồ tạm (âm tổng hợp bằng code).
 - Chưa có chính sách bảo mật, Data safety, phân loại nội dung, trang cửa hàng.
 - Chưa build bản release: preset còn xuất APK (Play cần AAB), chưa ký bằng keystore release, versionCode vẫn là 1.

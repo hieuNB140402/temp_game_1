@@ -226,6 +226,32 @@ COUNTER = {
 }
 
 
+# ---------------------------------------------------------------- The counter from the air (the owner, 2026-12-25: the last dodge took her off the ground, so she answers from up there).
+# The clip starts at the press; AirCounter carries her (up to 0.20 s, hanging, down again 0.66-0.98). She rises with one leg straight and one drawn up, looks down at the enemy,
+# gathers the counter's moonlight (0.30) and throws it slantwise down (0.46, the blow at 0.56), then sinks slowly with hair and skirt left above her. She was tried rushing down
+# behind it; the owner kept this one: "chỉ ở trên không, không lao tới địch".
+COUNTER_AIR = {
+    "rootx": [(0, -3), (0.12, -2), (0.3, 0), (0.41, -2), (0.48, 3), (0.66, 2), (0.9, 0), (1.06, 0)],
+    "hx": [(0, 0), (0.2, -0.6), (0.4, -1), (0.48, 0.8), (0.7, 0.4), (0.94, 0)],
+    "hy": [(0, 1), (0.06, 0), (0.92, 0), (0.98, 1.4), (1.06, 0)],
+    "torso": [(0, 4), (0.08, 2), (0.22, 3), (0.41, -7), (0.475, 11), (0.56, 12), (0.72, 6), (0.94, 2), (1.06, 0)],
+    "head": [(0, 2), (0.1, -3), (0.24, 5), (0.41, 8), (0.48, 1), (0.7, 2), (1.06, 0)],
+    "hat": [(0, 0), (0.08, -5), (0.24, 3), (0.41, 2), (0.49, -5), (0.6, 4), (0.8, 6), (0.98, -3), (1.06, 0)],
+    "hair": [(0, 0), (0.08, -14), (0.2, -8), (0.3, 3), (0.41, -4), (0.5, 15), (0.62, 6), (0.8, 13), (0.92, 10), (1.0, -3), (1.06, 0)],
+    "hairx": [(0, 0), (0.08, 2), (0.3, 0), (0.5, -2), (0.7, -1), (1.0, 0)],
+    "hairf": [(0, 0), (0.08, -5), (0.3, 1), (0.41, -3), (0.5, 7), (0.62, 2), (0.8, 6), (1.0, -1), (1.06, 0)],
+    "skirt": [(0, 0), (0.08, 9), (0.22, 3), (0.41, -3), (0.5, 6), (0.64, -5), (0.82, -10), (0.98, 3), (1.06, 0)],
+    "skirtb": [(0, 0), (0.08, 6), (0.22, 2), (0.41, -3), (0.5, 7), (0.64, 6), (0.82, 10), (0.98, -2), (1.06, 0)],
+    "charm": [(0, 0), (0.08, 26), (0.24, -10), (0.41, 22), (0.5, -32), (0.64, 12), (0.82, -18), (0.98, 14), (1.06, 0)],
+    "lf": [(0, (0, 0)), (0.05, (0, 0)), (0.18, (-2.4, 0)), (0.86, (-2.4, 0)), (0.96, (0, 0)), (1.06, (0, 0))],
+    "bf": [(0, (0, 0)), (0.05, (1, -1)), (0.18, (6.4, -8)), (0.41, (6.8, -9)), (0.5, (6, -7.4)), (0.8, (5.6, -6.6)), (0.97, (0, 0)), (1.06, (0, 0))],
+    "arm": {0: (0, 0), 0.1: (-1, 0), 0.3333: (-1, 0), 0.3667: (-2, 0), 0.4333: (-1, 0), 0.45: (0, 0), 0.4667: (1, 0), 0.4833: (2, 0), 0.62: (1, 0), 0.72: (0, 0)},
+    "face": {0: ""},
+    "orb": {0: "", 0.3: "_bright", 0.62: ""},
+    "flame": {0: 1, 0.08: 1.2, 0.3: 1.1, 0.35: 0.9, 0.3833: 0.7, 0.4167: 0, 0.7167: 0.75, 0.75: 1.2, 0.8: 1.1, 0.9: 1},
+}
+
+
 # ---------------------------------------------------------------- Defeat ("Nhân vật như cũ, thêm nhắm mắt và tan biến"): she stands just as she stood; the
 # eyes close, the flame shrinks away, the orb dims; from 0.55 the ash takes her from the feet up (fade, ash_wind)
 DEFEAT = {
@@ -508,6 +534,7 @@ def moves(grid, flames):
             "parry_dodge": bake(f(DODGE), 0.52, grid, blend=0.04, flames=flames),
             "parry": bake(f(PARRY), 0.56, grid, blend=0.0, flames=flames),
             "counter": bake(f(COUNTER), 0.58, grid, blend=0.05, flames=flames),
+            "counter_air": bake(f(COUNTER_AIR), 1.06, grid, blend=0.05, flames=flames),
             "defeated": bake(f(DEFEAT), 1.4, grid, flames=flames, fade=(0.55, 1.31)),
             "s01": bake(f(SPARK), 0.83, grid, flames=flames),
             "s02": bake(f(AEGIS), 1.08, grid, flames=flames),

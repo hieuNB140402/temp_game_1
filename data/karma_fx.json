@@ -369,6 +369,13 @@
   "enemy_break": [{"fx": "res://assets/sprites/vfx/enemy_break/mirror", "anchor": "enemy_ground", "dx": -10, "dy": -196, "t": 0.0, "px": 4.963, "behind": "enemy"}],
   "vfx_althea_basic": [{"anchor": "hero_ground", "px": 4.963, "fx": "res://assets/sprites/vfx/hero_althea/luna_wisp", "dx": 99, "dy": -220, "t": 0.03, "z": 35}, {"anchor": "hero_ground", "px": 4.963, "fx": "res://assets/sprites/vfx/hero_althea/luna_flick", "dx": 110, "dy": -220, "t": 0.25, "z": 35, "to": "enemy_ground", "to_dx": -26, "to_dy": -205, "travel": 0.27, "life": 0.27}, {"anchor": "enemy_ground", "px": 4.963, "fx": "res://assets/sprites/vfx/hero_althea/luna_nick", "t": 0.52, "z": 36, "dx": -10, "dy": -205}, {"t": 0.52, "shake": [11, 0.17]}, {"t": 0.52, "hitStop": [0.035, 0.05]}],
   "counter_hero_althea_cineris": [{"anchor": "hero_ground", "px": 4.963, "fx": "res://assets/sprites/vfx/hero_althea/luna_gather", "dx": 95, "dy": -163, "t": 0.0, "z": 35}, {"anchor": "hero_ground", "px": 4.963, "fx": "res://assets/sprites/vfx/hero_althea/luna_blade", "dx": 106, "dy": -163, "t": 0.16, "z": 35, "to": "enemy_ground", "to_dx": -30, "to_dy": -185, "travel": 0.1, "life": 0.1}, {"anchor": "enemy_ground", "px": 4.963, "fx": "res://assets/sprites/vfx/hero_althea/luna_sever", "dx": -16, "dy": -185, "t": 0.26, "z": 36}, {"t": 0.26, "shake": [15, 0.2]}, {"t": 0.26, "hitStop": [0.035, 0.05]}],
+  "counter_air_hero_althea_cineris": [
+   {"anchor": "hero_ground", "px": 4.963, "fx": "res://assets/sprites/vfx/hero_althea/luna_gather", "dx": 130, "dy": -168, "t": 0.0, "z": 35, "rot": 36},
+   {"anchor": "hero_ground", "px": 4.963, "fx": "res://assets/sprites/vfx/hero_althea/luna_blade", "dx": 140, "dy": -160, "t": 0.16, "z": 35, "rot": 36, "to": "enemy_ground", "to_dx": -30, "to_dy": -185, "travel": 0.1, "life": 0.1},
+   {"anchor": "enemy_ground", "px": 4.963, "fx": "res://assets/sprites/vfx/hero_althea/luna_sever", "dx": -16, "dy": -185, "t": 0.26, "z": 36, "rot": 36},
+   {"t": 0.26, "shake": [15, 0.2]},
+   {"t": 0.26, "hitStop": [0.035, 0.05]}
+  ],
   "state_hero_althea_cineris_hurt": [{"fx": "res://assets/sprites/vfx/hero_althea/hurt_burst", "anchor": "point:chest_center", "t": 0.01, "px": 4.963, "z": 35, "additive": true}],
   "state_hero_althea_cineris_parry_dodge": [{"fx": "res://assets/sprites/vfx/hero_althea/glide_wisp", "anchor": "hero_ground", "t": 0.0, "px": 4.963, "z": 35}],
   "state_hero_althea_cineris_parry": [{"fx": "res://assets/sprites/vfx/hero_althea/ward_pane", "part": "fx_shield", "t": 0.0}],
@@ -937,6 +944,10 @@
    {"fx": "res://assets/sprites/vfx/hero_valeria/knee_dust", "anchor": "hero_ground", "dx": -46, "dy": 4, "t": 0.79, "px": 4.963, "z": 36},
    {"shake": [5, 0.14], "t": 0.8},
    {"fx": "res://assets/sprites/vfx/hero_valeria/ember_fall", "anchor": "hero_ground", "dx": 0, "dy": 0, "t": 0.34, "px": 4.963, "z": 37}
+  ],
+  "counter_air_hero_valeria_veyr": [
+   {"fx": "res://assets/sprites/vfx/hero_valeria/counter_fell", "anchor": "enemy_ground", "dx": -200, "dy": -178, "t": 0.188, "px": 4.963, "z": 35},
+   {"fx": "res://assets/sprites/vfx/hero_valeria/dash_dust", "anchor": "enemy_ground", "dx": -184, "dy": 4, "t": 0.25, "px": 4.963, "z": 2}
   ],
   "counter_hero_valeria_veyr": [
    {"fx": "res://assets/sprites/vfx/hero_valeria/dash_dust", "anchor": "enemy_ground", "dx": -184, "dy": 4, "t": 0.18, "px": 4.963, "z": 2},

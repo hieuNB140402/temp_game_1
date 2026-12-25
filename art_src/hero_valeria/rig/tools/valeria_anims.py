@@ -609,6 +609,32 @@ guill = keyed([(0.0, {}, ""), (0.08, _SKULK, "out"), (0.20, {**_SKULK, "hips": (
                (1.02, laid({**_DOWN, "hips": (2.6, 19.0, 0.0)}, 6.0), ""), (1.15, {**_SET, "hips": (-0.4, 4.0, 0.0), "torso": 6.0, "blade": (-1.0, 4.0, 26.0)}, ""), (1.29, _SET, ""), (GUILL, {}, "")], _guill_loose)
 
 
+# The counter from the air (the owner, 2026-12-25): a leaping dodge ended the combo, so she answers from above, moved like Guillotine Edge. The clip starts at the press; AirCounter
+# carries her (up to 0.20 s, down 0.475-0.54): the sword goes over her head as she rises, she hangs looking down at the enemy, arches back and falls into one straight chop, the
+# blow at 0.56; deep on the front foot, then home on the counter's own steps (AIR_LATE after it).
+AIR, AIR_LATE, AIR_UP, AIR_LONG = 1.12, 0.33, ((0.0485, 0.5065),), 0.91
+AIR_KNEEL = (0.549, 0.86)   # the pictures of the kneeling legs
+_LOOK = {**_ALOFT, "hips": (0.4, 0.0, 6.0), "torso": 5.0, "head": 7.0}
+
+
+def _air_loose(t):
+    a = _smooth(t, 0.02, 0.17) * (1 - _smooth(t, 0.47, 0.55)); q = max(0.0, t - 0.56); jar = 0.7 * math.sin(q * 76) * math.exp(-11 * q); k = _track(t, ((0.0, 0.0), (0.52, 0.0), (0.556, 1.0), (0.79, 1.0), (0.89, 0.0)))
+    on = _smooth(t, 0.47, 0.55); late = _counter_loose(max(0.28, t - AIR_LATE)); n, f = late["foot_n"], late["foot_f"]
+    cloth = _wave(t, ((0.02, -26, 0.10), (0.48, 28, 0.05), (0.56, -24), (0.66, 13), (0.86, 11, 0.12), (1.05, -5)), AIR)
+    for m, v in (("hair_back", -8), ("hair_tips", -8), ("hair_a", -10), ("hair_b", -12), ("hair_c", -10), ("skirt_n", 14), ("skirt_tip", 16), ("skirt_up", 8), ("skirt_end", 30), ("skirt_c", 30), ("skirt_f", -52), ("skirt_fend", -34), ("tabard", -8), ("tabard_end", -10)):
+        cloth[m] = cloth.get(m, 0.0) + v * k   # as in Guillotine Edge
+    return {"foot_n": (n[0] * on - 3.4 * a - 7.6 * k, n[1] * on - 7.8 * a + 2.2 * k, n[2] * on + 50.0 * a + 62.0 * k), "foot_f": (f[0] * on - 4.6 * a + 1.4 * k, f[1] * on + 1.2 * a, f[2] * on + 28.0 * a),   # in the air the left leg hangs straight, the right one is drawn up behind
+            "blade": (-0.5 * jar, 0.7 * jar, 1.6 * jar), "reach_f": 10.3 if 0.506 <= t < AIR_LONG else 0.0, **cloth}
+
+
+# she lands on one knee, the whole blade on the stones (the owner: "Đáp quỳ một gối")
+counter_air = keyed([(0.0, {}, ""), (0.045, {"hips": (0.0, 1.2, 0.0), "torso": 2.0, "blade": (-1.0, -5.0, -20.0)}, "in"), (0.049, overhead(_SPRING, -70.0), "line"), (0.13, overhead(_SPRING, -112.0), "out"),
+                     (0.26, overhead(_LOOK, -134.0), ""), (0.35, overhead(_LOOK, -140.0), ""), (0.46, overhead({**_HANGING, "torso": -14.0}, -158.0), ""), (0.505, overhead(_ALOFT, -72.0), "in"),
+                     (0.507, reached(_ALOFT, -24.0), "line"), (0.522, reached(_between(_ALOFT, _DOWN, 0.22), 2.0), "line"), (0.539, reached(_between(_ALOFT, _DOWN, 0.62), 34.0), "line"),
+                     (0.556, laid(_DOWN, 7.0), "line"), (0.61, laid({**_DOWN, "hips": (2.6, 19.4, 0.0), "torso": 41.0}, 6.0), "out"), (0.78, laid({**_DOWN, "hips": (2.6, 19.0, 0.0)}, 6.0), ""),
+                     (0.90, {**_SET, "hips": (-0.4, 4.0, 0.0), "torso": 6.0, "blade": (-1.0, 4.0, 26.0)}, ""), (1.02, _SET, ""), (AIR, {}, "")], _air_loose)
+
+
 # Scarlet Storm, 6 AP: she shoots in and never lets go: two stabs, one high and one low; sinks and tears the sword up through the enemy until it stands over her head;
 # lets it fall behind her hip, where it drinks light, and rips it round level so hard that the ring leaves the blade.
 STORM, STORM_RUN, STORM_STOP = 1.35, (0.08, 0.195, 0.98, 1.2), 266.0
@@ -745,6 +771,9 @@ CLIPS = {
                                                "thigh_n": [[0.0, "thigh_n"], [0.02, "thigh_n_w"], [0.68, "thigh_n_down"]], "shin_n": [[0.0, "shin_n"], [0.02, "shin_n_w"], [0.68, "shin_n_down"]]}, "upright": {},
                                       "fx": {"fade": [[0.0, 0.0, "l"], [ASH[0], 0.0, "l"], [ASH[1], 1.0, "l"]]}}),
     "counter": (COUNTER, False, counter, {"blend": 0.0, "swap": whole(0.0, 0.72, fore_f=[[0.0, "fore_f"], [ACROSS[0], "fore_f_across"], [ACROSS[1], "fore_f"]])}),
+    "counter_air": (AIR, False, counter_air, {"blend": 0.03, "swap": whole(0.02, 1.04,
+        **{n: [[0.0, n], [0.02, n + "_w"], [AIR_KNEEL[0], up], [AIR_KNEEL[1], n + "_w"], [1.04, n]] for n, up in (("thigh_f", "thigh_f_up"), ("thigh_n", "thigh_n_down"), ("shin_n", "shin_n_down"))},
+        shin_f=[[0.0, "shin_f"], [AIR_KNEEL[0], "shin_f_up"], [AIR_KNEEL[1], "shin_f"]], **lifted(AIR_UP, 0.506, AIR_LONG, 0.02, 1.04)), "upright": {}}),
     "veyr_strike": (STRIKE, False, strike, {"blend": 0.03, "swap": whole(0.04, 0.84)}),
     "crimson_nib": (NIB, False, nib, {"blend": 0.03, "swap": whole(0.04, 0.72)}),
     "riposte_cut": (RIPOSTE, False, riposte, {"blend": 0.03, "swap": whole(0.04, 0.78, fore_f=[[0.0, "fore_f"], [RIPOSTE_FOLD[0], "fore_f_across"], [RIPOSTE_FOLD[1], "fore_f"]])}),

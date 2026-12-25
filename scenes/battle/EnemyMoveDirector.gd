@@ -106,8 +106,7 @@ func _path(hit: Dictionary, now: float, push: float = 0.0) -> void:
 	actor.set_meta(&"regain", func() -> void: if hud.fsm.active_attack == atk: _path(hit, _clock.now - _path_t0, UnitStance.KNOCK_PX))
 	var spd: float = float(atk.get("speed", 1.0))
 	var x0: float = _hero_x()
-	var on: float = NAN   # where the line is now
-	var at0: float = now
+	var on: float = NAN; var at0: float = now   # where the line is now
 	for v: Variant in hit.get("path", []):
 		var at: float = float((v as Array)[0]) / spd
 		var x: float = float((v as Array)[1])
@@ -116,6 +115,7 @@ func _path(hit: Dictionary, now: float, push: float = 0.0) -> void:
 		var off: float = (actor.position.x + push - x0 - on) * maxf(0.0, 1.0 - (at - now) / CATCH_SEC)
 		tw.tween_property(actor, "position:x", x0 + x + off, maxf(0.001, at - at0))
 		at0 = at
+	if at0 == now: tw.kill()   # parried with the whole line flown: nothing left to run
 
 
 func _process(delta: float) -> void: _clock.step(delta)

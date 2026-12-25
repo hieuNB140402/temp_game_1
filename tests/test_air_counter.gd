@@ -18,6 +18,8 @@ func _initialize() -> void:
 	const SAM: String = "hero_hellfire_samurai"
 	await _one("over a wall of water", SAM, "enemy_eclipse_cantor", "atk_cantor_eclipse", "DODGE", 0, "counter_air")
 	await _one("over an arrow", SAM, "enemy_sunpiercer", "atk_sunpiercer_homing", "DODGE", 0, "counter_air")
+	await _one("Althea, over an arrow", "hero_althea_cineris", "enemy_sunpiercer", "atk_sunpiercer_homing", "DODGE", 0, "counter_air")
+	await _one("Valeria, over an arrow", "hero_valeria_veyr", "enemy_sunpiercer", "atk_sunpiercer_homing", "DODGE", 0, "counter_air")
 	await _one("a leap clear of the gate", SAM, "enemy_lantern_warlock", "atk_warlock_gate", "DODGE", 0, "counter_air")
 	await _one("pressed early", SAM, "enemy_sunpiercer", "atk_sunpiercer_homing", "DODGE", 200, "counter_air")
 	await _one("a dodge on the ground keeps the run", SAM, "enemy_malvok", "atk_malvok_ripper", "DODGE", 0, "counter")
@@ -82,8 +84,9 @@ func _one(what: String, hero: String, foe: String, attack: String, last: String,
 	chk("%s: %s (was %s)" % [what, want if want != "" else "no counter", pose], pose == want)
 	chk("%s: the same counter skill" % what, skill == (str(fsm.hero_data["counterAttackId"]) if want != "" else ""))
 	if want == "counter_air":
-		chk("%s: up in the air first (%d)" % [what, int(top)], top > 300.0 and top < 420.0)
-		chk("%s: on the floor before it as the blow lands (%d, %d)" % [what, int(gap), int(floor_off)], gap > 150.0 and gap < 240.0 and floor_off < 1.0)
+		chk("%s: up in the air first (%d)" % [what, int(top)], top > 280.0 and top < 420.0)
+		if act.rig_view().rig.meta.has("ranged"): chk("%s: she stays up there for the blow (%d)" % [what, int(floor_off)], floor_off > 300.0)
+		else: chk("%s: on the floor before it as the blow lands (%d, %d)" % [what, int(gap), int(floor_off)], gap > 150.0 and gap < 240.0 and floor_off < 1.0)
 	for k: int in range(120): await process_frame
 	var sh: Node2D = act.get_node_or_null("VisualRoot/Shadow") as Node2D
 	chk("%s: home again (%s %s z %d)" % [what, act.position - act._home_pos, act.current_pose, act.z_index], act.position.distance_to(act._home_pos) < 1.0 and act.current_pose == "idle" and act.z_index == 0)
