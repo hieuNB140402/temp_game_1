@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/al_tower.wav-482660aacedd1333181b41b7b6f02009
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

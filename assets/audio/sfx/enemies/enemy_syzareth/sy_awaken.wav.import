@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/sy_awaken.wav-7678721a120038c5e3c6ba2e3c3f355
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

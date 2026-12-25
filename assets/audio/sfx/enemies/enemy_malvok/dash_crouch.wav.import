@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/dash_crouch.wav-f4b980983b413bd51e33f707afa03
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

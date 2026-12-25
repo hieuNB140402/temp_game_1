@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/rend_rise.wav-8999c58ecd53fbce04c5ef2e1f0a3ae
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

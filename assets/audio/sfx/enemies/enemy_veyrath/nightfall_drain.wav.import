@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/nightfall_drain.wav-4913b0b3ac35bbb6c5361fb58
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

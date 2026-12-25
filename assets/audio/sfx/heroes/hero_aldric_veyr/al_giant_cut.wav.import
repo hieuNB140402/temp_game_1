@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/al_giant_cut.wav-7194643156a17b8854d4c5befcc0
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

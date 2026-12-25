@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/frenzy_absorb.wav-484c13e09c60542330161e96866
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

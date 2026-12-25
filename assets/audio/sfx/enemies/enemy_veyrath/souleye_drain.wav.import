@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/souleye_drain.wav-737ccaed5bd26de8a1e053eb3f3
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

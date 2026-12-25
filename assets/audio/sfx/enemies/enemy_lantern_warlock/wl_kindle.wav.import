@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/wl_kindle.wav-9e27a01e390c0e561a26c0b8ba207fb
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

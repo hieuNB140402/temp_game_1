@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/ac_omen.wav-713dc74cd2e3d76e1ef5136fae374f96.
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

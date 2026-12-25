@@ -10,13 +10,14 @@ import numpy as np
 from scipy.ndimage import gaussian_filter, label, binary_dilation
 RIG, OUT = sys.argv[1], Path(sys.argv[2]); HERE = Path(__file__).resolve().parent; sys.path[:0] = [str(HERE), str(HERE.parent / "rig/tools")]; sys.argv = ["x", RIG, *sys.argv[3:]]
 import preview as p  # noqa: E402
-from fxkit import Frame, save  # noqa: E402
+from fxkit import Frame, Z, cells, save  # noqa: E402
 from cuts import chip  # noqa: E402
 p.K = 1.0
 VOID, NIGHT, VIO, BLOOD, HEART, PALE = (20, 9, 34), (54, 20, 92), (112, 44, 164), (186, 34, 66), (255, 122, 104), (255, 222, 206)
 START, HUSH, BURST, END = 0.34, 1.04, 1.12, 1.98
 LINE = ((0.52, 0.0), (0.66, 0.24), (0.84, 0.56), (1.02, 1.04))   # s -> how much of her (from the feet) has turned
-W, H, OX, GY = 250, 236, 125, 214
+W, H, OX, GY = 294, 236, 125, 214   # units; NW, NH: cells
+NW, NH = cells(W), cells(H)
 rng = np.random.default_rng(31)
 
 
@@ -28,21 +29,21 @@ def line_at(t):
 
 
 def noise(sx, sy, seed, h=1024):
-    n = gaussian_filter(np.random.default_rng(seed).standard_normal((h, W)), (sy, sx), mode="wrap"); return n / n.std()
+    n = gaussian_filter(np.random.default_rng(seed).standard_normal((h, NW)), (sy / Z, sx / Z), mode="wrap"); return n / n.std()
 
 
 BIG, FINE, SIDE = noise(6.0, 11.0, 1), noise(2.4, 5.0, 2), noise(9.0, 9.0, 3)
-YY, XX = np.mgrid[0:H, 0:W].astype(float)
+YY, XX = np.mgrid[0:NH, 0:NW] * Z
 
 
-def slide(n, v): return n[(np.arange(H) + int(v)) % n.shape[0]]   # the noise goes up at v cells so far
+def slide(n, v): return n[(np.arange(NH) + int(v / Z)) % n.shape[0]]   # the noise goes up at v cells so far
 
 
 def figure(t):
     c = OUT / "mask" / ("%.4f.npy" % t)   # drawn once
     if c.exists(): return np.load(c)
-    im = np.asarray(p.draw(p.r["anims"]["ashen_awakening"], t)).astype(int); on = np.abs(im - (62, 66, 82)).sum(2) > 14; m = np.zeros((H, W), bool)
-    ys, xs = (143 + np.arange(H) - GY) * 6 + 3, (77 + np.arange(W) - OX) * 6 + 3; a, b = (ys >= 0) & (ys < on.shape[0]), (xs >= 0) & (xs < on.shape[1])
+    im = np.asarray(p.draw(p.r["anims"]["ashen_awakening"], t)).astype(int); on = np.abs(im - (62, 66, 82)).sum(2) > 14; m = np.zeros((NH, NW), bool)
+    gx, gy = (v / p.r["scale"] for v in p.r["ground"]); ys, xs = (gy + ((np.arange(NH) + 0.5) * Z - GY) * 6).astype(int), (gx + ((np.arange(NW) + 0.5) * Z - OX) * 6).astype(int); a, b = (ys >= 0) & (ys < on.shape[0]), (xs >= 0) & (xs < on.shape[1])
     m[np.ix_(a, b)] = on[np.ix_(ys[a], xs[b])]; c.parent.mkdir(parents=True, exist_ok=True); np.save(c, m); return m
 
 
@@ -69,12 +70,12 @@ def paint(f, v, tones=TONES, only=None):
     on = v > tones[0][0]
     if only is not None: on &= only
     lab, n = label(on)
-    if n: size = np.bincount(lab.ravel()); on &= size[lab] >= 5   # no dust of single cells
+    if n: size = np.bincount(lab.ravel()); on &= size[lab] >= 4   # no dust of single cells
     for lo, col in tones: f.put(on & (v > lo), col)
 
 
 def crack_arms():
-    arms = []; px = OX + 26.6
+    arms = []; px = OX + 57.0
     for k in range(9):
         a = math.radians(k * 40 + rng.uniform(-14, 14)); L = rng.uniform(46, 100) * (1.0 if math.cos(a) < 0.5 else 0.8); x, y = px, GY + 2.0; pts = [(x, y)]; s = 0.0; side = []
         while s < L:
@@ -119,13 +120,13 @@ def drawn_in(f, t, cx, cy):
 def rise():
     back, front = [], []; n = int(round((BURST - START) * 60)); hot = ((0.0, VIO), (0.16, BLOOD), (0.42, HEART), (0.74, PALE))
     for i in range(n):
-        t = START + i / 60; m = figure(t); ys = np.nonzero(m[:, OX - 30:OX + 20].any(1))[0]; top, foot = ys.min(), GY + 1.0; yl = foot - (foot - top) * line_at(t)
-        body = m.copy(); body[:, OX + 24:] = False; cx, cy = OX + 3.0, top + (foot - top) * 0.42; k = min(1.0, max(0.0, (t - 0.44) / 0.14)); f, g = Frame(W, H), Frame(W, H)
+        t = START + i / 60; m = figure(t); ys = np.nonzero(m[:, cells(OX - 30):cells(OX + 20)].any(1))[0]; top, foot = ys.min() * Z, GY + 1.0; yl = foot - (foot - top) * line_at(t)
+        body = m.copy(); body[:, cells(OX + 24):] = False; cx, cy = OX + 3.0, top + (foot - top) * 0.42; k = min(1.0, max(0.0, (t - 0.44) / 0.14)); f, g = Frame(W, H), Frame(W, H)
         cracks(f, t); drawn_in(f, t, cx, cy); u = max(0.0, (t - HUSH) / (BURST - HUSH)); z = max(0.12, 1 - u ** 1.3)
         X, Y = cx + (XX - cx) / z, cy + (YY - cy) / z   # the hush: all of it goes into her breast
         env = np.exp(-(np.abs(X - OX + 1) / 31.0) ** 2.4); high = (16 + 30 * k + (foot - yl) * 1.45) * k * env
-        paint(f, flame(foot + 2 - Y, X, t, high * 2.1, 3, 13.0, 1.5, 150.0, 1.7) if k > 0 else np.full((H, W), -1.0))
-        paint(f, flame(foot + 2 - Y, X, t + 0.37, high * 1.25, 8, 8.0, 1.2, 150.0, 1.5) if k > 0 else np.full((H, W), -1.0))
+        paint(f, flame(foot + 2 - Y, X, t, high * 2.1, 3, 13.0, 1.5, 150.0, 1.7) if k > 0 else np.full((NH, NW), -1.0))
+        paint(f, flame(foot + 2 - Y, X, t + 0.37, high * 1.25, 8, 8.0, 1.2, 150.0, 1.5) if k > 0 else np.full((NH, NW), -1.0))
         near = binary_dilation(body, iterations=2)
         if u == 0 and line_at(t) > -0.02:   # the burning line, with its own short tongues ahead of it
             paint(g, flame(yl + 6 + 3.0 * slide(SIDE, 90 * t)[100:101] - YY, XX, t, np.where(near, 27.0, 0.0), 5, 7.0, 0.6), hot)
@@ -138,7 +139,7 @@ def rise():
 
 
 def burst():
-    back, front = [], []; cx, cy = OX + 2.0, GY - 30.0; n = int(round((END - BURST) * 60)); dx, dy = XX - cx, YY - cy; d = np.hypot(dx, dy) + 1e-6; full = np.full((H, W), -1.0)
+    back, front = [], []; cx, cy = OX + 2.0, GY - 30.0; n = int(round((END - BURST) * 60)); dx, dy = XX - cx, YY - cy; d = np.hypot(dx, dy) + 1e-6; full = np.full((NH, NW), -1.0)
     rock = [(rng.uniform(-40, 40), rng.uniform(-170, 170), rng.uniform(130, 330), rng.uniform(1.6, 4.6), rng.uniform(0.5, 0.85)) for _ in range(22)]
     ash = [(rng.uniform(0.02, 0.34), rng.uniform(-math.pi, 0.1), rng.uniform(14, 40), rng.uniform(26, 96), rng.uniform(0.35, 0.75), rng.uniform(0.8, 2.0), rng.random()) for _ in range(90)]
     for i in range(n):

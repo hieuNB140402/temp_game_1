@@ -278,16 +278,52 @@
    "show": 1.0,
    "parts": [
     {
-     "title": "The One Who Read Aloud",
-     "text": "In the Sanctum of the Waning Moon a verse needed two people. Althea wrote it, and he read it aloud, because ink does nothing by itself. She never praised him. She only left a short space at the end of the last line, and in that space she would speak the closing word with him. He came to live for that one word."
+     "title": "The Keeper of the Water Hours",
+     "text": "The Sanctum of the Waning Moon stands above a bay. Althea read the old signs, and he measured the tides. Every night he told her which stone step the water would reach, and he was never once wrong. The sea wants nothing, he said. It only follows the moon, as a blind man follows a hand."
     },
     {
-     "title": "One Stroke",
-     "text": "On the night of the Hollow Eclipse the walls were burning, and those who had sworn to keep the light were killing one another. Somebody had to finish the verse that held the moon in its place. She was not beside him. He read it alone, too fast, by the light of people on fire, and he read one stroke wrong. The moon came down to the one who had called it. It sank into the head of his staff and went out."
+     "title": "The Night the Sea Went Looking",
+     "text": "On the night of the Hollow Eclipse that hand let go. The sea stood still. Then it went looking. It came in by the great door and by the windows, and climbed to the rooms where people were hiding from the fire. He stood on the highest step and called them by name, one after another. They answered him from under the water, and each time he called there were fewer."
     },
     {
-     "title": "The Space at the End",
-     "text": "The verse was right. Only the reading was wrong. So he reads it again, and whoever stands before him dies where the moon should have been. He is sorry each time, and begins once more from the first line. At the end he bows his head and leaves the space open for her voice. It has never come. He takes this to mean that she is still writing."
+     "title": "The New Hand",
+     "text": "He drew the dead moon out of the water and set it on his staff, and the sea follows him now. Its water is black with everything it has taken and not given back. Every night he calls the tide in, at the right hour. When it runs out he bends down to see whether it has left anyone. It never has. So he calls again."
+    }
+   ]
+  },
+  {
+   "id": "enemy_sunpiercer",
+   "show": 1.0,
+   "parts": [
+    {
+     "title": "Born After the Sun",
+     "text": "He was never a man. On the night of the Black Eclipse the dead sun let one last drop of fire fall into the Rift, and the ash of people gathered round it until it had arms, and legs, and a hood. There is no heart in his chest. There is only a ring of fire around a black hole, a small copy of the thing that hangs in the sky."
+    },
+    {
+     "title": "The Work He Was Given",
+     "text": "What waits behind the Rift needs a dark sky. It gave him a bow and a task. Whenever the east turns grey he climbs to the highest place, draws an arrow out of his chest, and shoots. The light goes out. The people below tell each other that the dawn is late. It is not late. Every night it is shot down."
+    },
+    {
+     "title": "The Little Suns",
+     "text": "When there is nothing left in the sky to shoot, he looks for other things that know how to shine: a candle behind a door, a hearth with people around it, the warmth inside a chest. His arrows find the warm place by themselves. If one misses, it comes back. He hates nobody. He was made to put out the light, and those who live are still burning."
+    }
+   ]
+  },
+  {
+   "id": "enemy_bloodmail",
+   "show": 1.0,
+   "parts": [
+    {
+     "title": "The Gutter",
+     "text": "The altar of the Order has a gutter cut into the stone, so that the floor stays clean. Nobody asked where it led. It led down one storey, through a crack in the armoury ceiling, onto a stand where a suit of armour waited for a knight who was never sworn in. For years it had been getting a drop at a time."
+    },
+    {
+     "title": "The Night It Was Filled",
+     "text": "On the night of the Black Eclipse the gutter ran without stopping, one companion after another. By the last name the armour was full to the collar. Something in it began to knock, twice and a rest, the way it had heard hearts do through the ceiling. It took a glaive from the wall and got down from its stand. Inside the helm there was no face."
+    },
+    {
+     "title": "The Fitting",
+     "text": "It knows what armour is for. It is meant to have someone in it. So it walks, and when it meets a person it tilts its helm and measures the shoulders. The only way to be sure is to open them and try. None has fitted yet. One was too short, one too warm, one would not keep still. It bears them no grudge. It drips, it listens to its own borrowed heart, and it goes on to the next."
     }
    ]
   },
@@ -792,7 +828,7 @@
     },
     {
      "name": "Corrupted form",
-     "text": "Deals more damage and heals with every attack, but takes more damage and cannot heal above half HP. Lasts to the end of the fight.",
+     "text": "Deals more damage and heals with every attack, but takes more damage and cannot heal above half HP. Lasts to the end of the run.",
      "kind": "corrupted"
     }
    ]

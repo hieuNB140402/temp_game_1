@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/stance_purgatory.wav-7c7888922922073504c3e73f
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

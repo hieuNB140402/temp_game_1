@@ -28,6 +28,8 @@ VALID_SLOTS = {"WEAPON", "ARMOR", "RING", "TALISMAN"}
 VALID_RARITIES = {"COMMON", "RARE", "EPIC"}   # blessings and Relics
 UNIT_RANKS = {"B", "A", "S", "SS"}   # heroes and enemies (SS: the last boss) (docs/ai_specs/10_redesign.md section 2)
 GEAR_RANKS = ["R", "SR", "S", "SS", "SSS"]   # gear: the rank belongs to the item
+GEAR_SIGNATURES = {"BLOOD_OATH", "MOONWOUND", "LINGERING_FLAME", "HEARTPIERCER", "BLOOD_WARD", "NIGHT_COVER", "SANCTUM_GRACE", "DEMON_THORNS", "BLOODTHIRST",
+                   "STAR_CLUSTER", "ABYSS_CALL", "VIOLET_THORNS", "RISING_FURY", "BROKEN_GUARD", "SOUL_DRAIN", "YIN_YANG"}
 VALID_MUTATORS = {"NONE", "POISON_MIASMA", "BLIND_FOG", "INFERNAL_GROUND", "BLOOD_SACRIFICE", "FROZEN_SOUL", "VOID_CURSE", "HOLLOW_MOON", "BLACK_FLAME"}
 # RunEffects (scenes/battle/RunEffects.gd): the events a trigger can listen to, and the actions it can take.
 EFFECT_EVENTS = {"turn_start", "parry"}
@@ -472,6 +474,7 @@ def _check_when(when: Dict[str, Any], ctx: str, errors: List[str]) -> None:
 
 def validate_gear(equip_doc: Dict[str, Any], errors: List[str]) -> None:
     """16 kinds (4 a slot), each in the 5 ranks with one name; mergesInto is the same kind one rank up (SSS has none)."""
+    signatures: Dict[str, Any] = {}
     items = {e.get("id"): e for e in equip_doc.get("equipmentTemplates", [])}
     kinds: Dict[str, Any] = {}
     for eq in equip_doc.get("equipmentTemplates", []):
@@ -484,6 +487,16 @@ def validate_gear(equip_doc: Dict[str, Any], errors: List[str]) -> None:
             continue
         if eq.get("id") != f"eq_{eq.get('kind')}_{eq['rank'].lower()}":
             errors.append(f"[{ctx}] the id must be eq_<kind>_<rank>")
+        sig = eq.get("signature")   # the passive of its own a kind has from rank S up (GearPassives.gd)
+        if (sig is not None) != (eq["rank"] in ("S", "SS", "SSS")):
+            errors.append(f"[{ctx}] signature: every item of rank S and up has one, no other does")
+        elif sig is not None:
+            if sig.get("id") not in GEAR_SIGNATURES or not sig.get("name") or "{v}" not in str(sig.get("desc", "")):
+                errors.append(f"[{ctx}] signature needs a known id, a name and a desc with {{v}}")
+            if not isinstance(sig.get("value"), (int, float)) or not (0 < sig["value"] <= 0.6 or sig["value"] in range(1, 11)):
+                errors.append(f"[{ctx}] signature.value={sig.get('value')!r}: a share up to 0.6 or a whole number 1..10")
+            if signatures.setdefault(sig.get("id"), eq.get("kind")) != eq.get("kind"):
+                errors.append(f"[{ctx}] signature {sig.get('id')} belongs to {signatures[sig.get('id')]}")
         same = kinds.setdefault(eq.get("kind"), {"slot": eq.get("slot"), "name": eq.get("name"), "ranks": []})
         if same["slot"] != eq.get("slot") or same["name"] != eq.get("name"):
             errors.append(f"[{ctx}] every rank of a kind has the same slot and name")
@@ -540,7 +553,7 @@ AUDIO_ENEMY_EVENTS = {"staggered", "bleed", "rust", "rustHeal", "carapaceOn", "c
                       "miasma", "daze", "bleedBurst", "armorBreak", "blind", "buffTorn",   # Veyrath
                       "souleyeBind", "souleyeBreak", "souleyeDrain", "souleyeHealBlock", "souleyeWeaken",
                       "frenzyShield", "frenzyAbsorb", "frenzyBreak", "frenzyRend", "graveBuffs", "nightfallDrain", "nightfallFear",
-                      "roarRing"}   # Vaelor
+                      "roarRing", "waveBreak", "waveBreakBig", "arrowBurst", "arrowStone", "sunBurst", "bloodCut", "bloodThrough"}   # Vaelor
 AUDIO_HERO_EVENTS = {"counter", "parry", "perfectParry", "dodge", "hurt",
                      "stanceAsh", "stanceInferno", "stancePurgatory", "stanceRealm", "karmaBurn", "shieldBlock", "shieldBreak", "bodyReflect"}
 

@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/ek_draw.wav-943dc7673fffb120bad091082f192f2b.
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

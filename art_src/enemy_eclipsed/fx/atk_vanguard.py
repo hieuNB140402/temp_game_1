@@ -1,6 +1,6 @@
-"""Vanguard Cuts: python -I atk_vanguard.py <out dir> [rig dir]   (cells of 4.96 pt, but drag_sparks: 1 art px, a rig loop)
-  cut_fall / cut_rise  the two trails     fall_bite  the first cut's gash across the hero     rip_fire  the second tears the stones open and the fire in them stands up
-  drag_sparks  the point in the stones     step_dust  a sabaton comes down"""
+"""Vanguard Cut and Pierce: python -I atk_vanguard.py <out dir> [rig dir]   (cells of 4.96 pt)
+  cut_fall  the first trail     fall_bite  its gash across the hero     slam_stones  the point goes into the floor
+  claw_drive  the air behind the thrusting claw     claw_pierce  the talons come out of the hero's back     step_dust  a sabaton comes down"""
 import math
 import sys
 from pathlib import Path
@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent)); import fxkit as fk  # noqa: E402
-from rigtrail import EMBER, F, Rig, trail  # noqa: E402
+from rigtrail import EMBER, F, UMBRA, Rig, trail, umbra  # noqa: E402
 
 OUT = Path(sys.argv[1]); HERE = Path(__file__).resolve(); RIG = Rig(next(p for p in HERE.parents if (p / "project.godot").exists()) / "assets/sprites/units/enemy_eclipsed_knight/rig/rig.json")
 E = EMBER; STONE = [(30, 32, 38), (64, 68, 74), (112, 118, 124)]
@@ -20,66 +20,96 @@ def put(a, x, y, c) -> None:
 
 
 def fall_bite() -> None:
-    """A gash from high right to low left, a hard bright line that opens, bleeds fire along its length and closes from the ends."""
-    W, H, px, py, n = 56, 56, 28, 28, 24; rng = np.random.default_rng(2); fr = []; em = [(rng.uniform(-1, 1), rng.uniform(20, 90), rng.uniform(-.9, .5), rng.uniform(.12, .38)) for _ in range(26)]; jag = rng.uniform(-.8, .8, 80)
+    """A gash from high right to low left: a slit of black that opens in one frame, its lips burning; threads of light are drawn into it; it shuts from the ends and spits its embers out."""
+    W, H, px, py, n = 72, 72, 36, 36, 26; rng = np.random.default_rng(2); fr = []; em = [(rng.uniform(-1, 1), rng.uniform(30, 130), rng.uniform(-1.0, .6), rng.uniform(.12, .36)) for _ in range(30)]; yy, xx = np.mgrid[0:H, 0:W]; an = math.radians(128)
+    X, Y = xx + .5 - px, yy + .5 - py; u, w = X * math.cos(an) + Y * math.sin(an), -X * math.sin(an) + Y * math.cos(an); jag = .8 * np.sin(u * .9) + .6 * np.sin(u * .41 + 2); thr = [(rng.uniform(-22, 22), rng.choice((-1, 1)) * rng.uniform(16, 27), rng.uniform(5, 10)) for _ in range(12)]
     for i in range(n):
-        t = i / 60; a = np.zeros((H, W, 4), np.uint8); grow = min(1.0, (t + .017) / 0.05); die = max(0.0, (t - 0.1) / 0.28)
-        for k in range(-160, 161):
-            u = k / 160
-            if u > -1 + 2 * grow or abs(u) > 1 - die: continue
-            x, y = px - 20 * u + 4 * (1 - u * u), py + 23 * u - 3 * (1 - u * u); w = 2.1 * (1 - u * u) ** .7 * (1 - die) + 0.2
-            for q in np.arange(-w, w + .1, .5):
-                r = abs(q) / max(.5, w); put(a, x + q * .7 + (jag[(k // 4) % 80] if r > .6 else 0), y + q * .7, E[5] if r < .35 and t < .1 else E[4] if r < .55 and t < .17 else E[3] if r < .8 and t < .24 else E[2])
-        for u, v, an, life in em:
-            if t > life: continue
-            x, y = px - 21 * u, py + 19 * u; g = math.pi * .76 + an; put(a, x + v * t * math.cos(g), y + v * t * math.sin(g) + 60 * t * t, E[5 - min(3, int(4 * t / life))])
+        t = i / 60; g = min(1., (t + .017) / .04); die = max(0., (t - .09) / .25); L = 33 * g * (1 - .45 * die); prof = np.clip(1 - np.abs(u / L), 0, 1) ** .9; wd = 4.6 * g * (1 - die) * prof; d = np.abs(w - 3 * (1 - (u / 33) ** 2) - jag * prof); v = np.zeros((H, W))
+        m = d < wd + .5 + .9 * prof; m &= np.abs(u) < L; v[m] = .5; a = umbra(v, vein=False) if m.any() else np.zeros((H, W, 4), np.uint8); rim = m & (d > wd - .55); a[rim] = (*E[5 if t < .06 else 4 if t < .13 else 3], 255); a[rim & (prof < .35)] = (*E[3 if t < .13 else 2], 255)
+        if t < .16:
+            q = t / .16
+            for u0, s0, ln in thr:
+                for k in np.arange(0, ln, .6):
+                    z = s0 * (1 - q ** 1.4) + math.copysign(k + 2, s0); x, y = px + u0 * (1 - .3 * q) * math.cos(an) - z * math.sin(an), py + u0 * (1 - .3 * q) * math.sin(an) + z * math.cos(an); put(a, x, y, E[max(1, int(4 - 3 * k / ln))])
+        for u0, sp, da, life in em:
+            q = (t - .03) / life
+            if not 0 < q < 1: continue
+            tt = t - .03; g0 = an + da; x, y = px + 27 * u0 * math.cos(an) + sp * tt * math.cos(g0), py + 27 * u0 * math.sin(an) + sp * tt * math.sin(g0) + 70 * tt * tt; c = E[5 - min(3, int(4 * q))]; put(a, x, y, c); q < .4 and put(a, x - math.cos(g0), y - math.sin(g0), c)
         fr.append(F(a))
     fk.save(OUT, "fall_bite", fr, 60, (px, py))
 
 
-def rip_fire() -> None:
-    """The stones split towards the hero, and a wall of narrow flames stands up out of the crack behind the blade, then falls back into it."""
-    W, H, px, py, n = 76, 78, 34, 70, 46; rng = np.random.default_rng(11); fr = []; crack = np.cumsum(rng.uniform(-.7, .7, 76)); crack -= np.linspace(crack[0], crack[-1], 76)
-    fl = [(x + rng.uniform(-1, 1), 13 + 44 * math.exp(-((x - 36) / 13) ** 2) * rng.uniform(.65, 1.08), abs(x - 60) / 60 * 0.07, rng.uniform(0, 6), rng.uniform(2.6, 4.6)) for x in range(9, 68, 5)] + [(rng.uniform(10, 66), rng.uniform(6, 15), rng.uniform(0, .1), rng.uniform(0, 6), rng.uniform(1.4, 2.2)) for _ in range(10)]
-    slab = [(rng.uniform(16, 60), rng.uniform(-42, 42), rng.uniform(70, 175), rng.integers(1, 4), rng.uniform(.4, .75)) for _ in range(8)]; em = [(rng.uniform(14, 62), rng.uniform(-16, 16), rng.uniform(30, 110), rng.uniform(.35, .75)) for _ in range(34)]
+def slam_stones() -> None:
+    """The point goes on into the floor: black cracks run out flat with fire in them, slabs jump, splinters fly ahead of the cut (to the left)."""
+    W, H, px, py, n = 92, 52, 50, 44, 40; rng = np.random.default_rng(31); fr = []; arms = []
+    for a0, L in ((-3.05, 40), (-.1, 30), (2.8, 26), (.4, 18), (-2.5, 14), (1.9, 8)):
+        x, y, pts = 0., 0., []
+        for k in range(L): h = a0 + rng.choice((-.9, -.3, .3, .9)); x += math.cos(h); y += .34 * math.sin(h); pts.append((x, y))
+        arms.append(pts)
+    st = [(rng.uniform(-150, 60), rng.uniform(60, 190), int(rng.integers(2, 5)), rng.uniform(.35, .62)) for _ in range(12)]; em = [(rng.uniform(-120, 60), rng.uniform(50, 190), rng.uniform(.2, .6)) for _ in range(22)]; teeth = [(-19, 8, -.8), (-11, 12, -.55), (-4, 7, -.2), (6, 9, .35), (13, 6, .6)]
     for i in range(n):
-        t = i / 60; v = np.full((H, W), -1.0); a = np.zeros((H, W, 4), np.uint8)
-        for x0, h0, late, seed, wd in fl:
-            q = (t - late) / (0.6 - late)
-            if not 0 < q < 1: continue
-            h = h0 * (min(1.0, q / 0.17) ** .6) * (1 - max(0.0, (q - .3) / .7) ** 1.6); foot = h * max(0.0, (q - .55) / .45) * .8
-            for s in np.arange(foot, h, .5):
-                f = s / max(1.0, h); x = x0 + 2.4 * f * math.sin(s * .22 - 17 * t + seed) + 5 * f * f; w = wd * (1 - f) ** 1.15 * (1 + .25 * math.sin(s * .5 - 24 * t + seed)) + .35
-                for d in np.arange(-w, w + .1, .5):
-                    xx, yy = int(x + d), int(py - s)
-                    if 0 <= xx < W and 0 <= yy < H: v[yy, xx] = max(v[yy, xx], (1 - f * .72) * (1 - .62 * (abs(d) / w) ** 1.5) * (1 - .6 * max(0, q - .25)))
-        for c, lo in zip(E[1:], (0.0, .2, .4, .6, .82)): a[v > lo] = (*c, 255)
-        for x in range(6, 70):
-            if abs(x - 60) > 60 * min(1, t / .06): continue
-            g = 1 - max(0, (t - .45) / .3); k = abs(x - 38) / 32
-            if k > g: continue
-            put(a, x, py + 2 + crack[x] * .5, STONE[0]); put(a, x, py + 1 + crack[x] * .5, E[max(1, int(5 - 6 * t - 2 * k))])
-        for x0, vx, vy, sz, life in slab:
-            if not .02 < t < life: continue
-            x, y = x0 + vx * t, py - vy * t + 230 * t * t
-            for k in range(sz): put(a, x + k, y, STONE[1]); put(a, x + k, y + 1, STONE[0]); put(a, x, y, STONE[2])
-        for x0, vx, vy, life in em:
-            q = (t - .05) / life
-            if 0 < q < 1: put(a, x0 + vx * t + 1.6 * math.sin(9 * t + x0), py - vy * t * (1 - .35 * q), E[5 - min(3, int(4 * q))])
+        t = i / 60; a = np.zeros((H, W, 4), np.uint8); g = min(1., (t + .02) / .07); die = max(0., (t - .32) / .33)
+        for pts in arms:
+            for k, (x, y) in enumerate(pts[:max(1, int(len(pts) * g))]):
+                z = k / len(pts)
+                if z > 1.2 - 1.3 * die: continue
+                h = 5.6 - 7 * t - 2.6 * z; put(a, px + x, py + y, UMBRA); put(a, px + x, py + y + 1, UMBRA); h > .6 and put(a, px + x, py + y - 1, E[min(5, int(h))])
+        if t < .34:
+            for x0, h0, lean in teeth:
+                h = h0 * min(1, (t + .02) / .05) * (1 if t < .14 else 1 - (t - .14) / .2)
+                for q in range(int(h)):
+                    wd = 2.4 * (1 - q / h0)
+                    for k in np.arange(-wd, wd + .1): put(a, px + x0 + lean * q + k, py - q, STONE[2] if k < -wd + 1 else STONE[1] if k < 0 else STONE[0])
+        for vx, vy, sz, life in st:
+            if t < life:
+                x, y = px + vx * t, py - 3 - vy * t + 330 * t * t
+                for k in range(sz): put(a, x + k, y + (k + i // 4) % 2, STONE[2 if k == 0 else 1]); put(a, x + k, y + 1 + (k + i // 4) % 2, STONE[0])
+        for vx, vy, life in em:
+            if t < life: put(a, px + vx * t * (1 - .5 * t), py - 2 - vy * t + 200 * t * t, E[5 - min(4, int(5 * t / life))])
         fr.append(F(a))
-    fk.save(OUT, "rip_fire", fr, 60, (px, py))
+    fk.save(OUT, "slam_stones", fr, 60, (px, py))
 
 
-def drag_sparks() -> None:
-    W, H, px, py, n = 44, 30, 22, 25, 18; rng = np.random.default_rng(4); fr = []; sp = [(rng.uniform(0, 1), rng.uniform(-60, 20), rng.uniform(40, 120)) for _ in range(22)]
+DEVIL = [(20, 9, 26), (66, 22, 80), (126, 36, 112), (212, 46, 62), (255, 124, 74), (255, 220, 180)]   # the claw: violet flesh, red veins
+
+
+def claw_drive() -> None:
+    """The air the claw goes through: a few thin threads torn out behind the hand. Pivot = the claw at the hit."""
+    W, H, px, py, n = 104, 40, 12, 20, 15; fr = []; th = [(-9, 6, 30, 0), (-5, 16, 52, .012), (0, 10, 64, 0), (4, 22, 44, .02), (8, 8, 34, .008)]
     for i in range(n):
-        a = np.zeros((H, W, 4), np.uint8)
-        for ph, vx, vy in sp:
-            q = (i / n + ph) % 1; t = q * .3; x, y = px + vx * t, py - vy * t + 260 * t * t
-            if y < py + 2: put(a, x, y, E[5 - min(3, int(4 * q))]); put(a, x - vx * .012, y + 1, E[3 if q < .5 else 2])
-        for k in range(-3, 4): put(a, px + k, py + 1, E[4 if (k + i) % 3 else 5])
+        t = i / 60 - .05; a = np.zeros((H, W, 4), np.uint8); head = 60 * max(0., -t / .05) ** 1.3
+        for y0, x0, L, dl in th:
+            q = max(0., (t - dl) / .15)
+            if q >= 1: continue
+            for k in np.arange(0, L * min(1., (t + .066) / .05) * (1 - q), 1):
+                x, y = px + head + x0 + k + 26 * q, py + y0 + 1.6 * math.sin(k * .09 + y0); put(a, x, y, DEVIL[max(1, int(4.6 - 3.6 * k / L - 1.6 * q))]); put(a, x, y + 1, UMBRA) if k < L * .55 else None
         fr.append(F(a))
-    fk.save(OUT, "drag_sparks", fr, 60, (px, py), True)
+    fk.save(OUT, "claw_drive", fr, 60, (px, py))
+
+
+def claw_pierce() -> None:
+    """Out of the hero's back: five long black talons of the claw's own dark, apart from each other, hooked, a red vein down each, their rims burning; light runs in along them. They stand a moment, turn with
+    the wrist and are torn back. The breast shows a small torn star. Pivot = the middle of his chest."""
+    W, H, px, py, n = 132, 100, 88, 50, 26; rng = np.random.default_rng(23); fr = []; yy, xx = np.mgrid[0:H, 0:W]; X, Y = xx + .5 - px, yy + .5 - py
+    sp = [(-.60, 44, 2.5, .012, -9), (-.29, 62, 3.1, .004, -5), (.0, 72, 3.6, .0, 0), (.29, 60, 3.1, .006, 5), (.62, 40, 2.4, .014, 9)]; thr = [(rng.uniform(0, 6.28), rng.uniform(30, 46), rng.uniform(6, 13)) for _ in range(13)]; em = [(rng.uniform(-.7, .7), rng.uniform(90, 280), rng.uniform(.14, .38)) for _ in range(34)]
+    for i in range(n):
+        t = i / 60; v = np.zeros((H, W)); vein = np.zeros((H, W), bool); back = max(0., (t - .13) / .15)
+        if back < 1:
+            for an, L, w0, dl, y0 in sp:
+                g = min(1., max(0., (t - dl + .02) / .035)); g = 1 - (1 - g) ** 2; ln = L * g * (1 - back ** 1.5); a0 = an + .2 * max(0., min(1., (t - .06) / .09)); ux, uy = -math.cos(a0), math.sin(a0); u, w = X * ux + (Y - y0 * .5) * uy, -X * uy + (Y - y0 * .5) * ux
+                f = np.clip(u / max(1., ln), 0, 1); hook = -6.0 * f ** 2.2 * (1 if an >= 0 else -1); wd = w0 * (1 - f) ** .62 * (1 + .14 * np.sin(u * .5 + an * 20)); m = (u > 9) & (u < ln) & (np.abs(w - hook) < wd + .35); v[m] = np.maximum(v[m], np.clip(.60 - .40 * f - .4 * back, .03, 1)[m]); vein |= m & (np.abs(w - hook) < .5) & (f < .8) & (np.sin(u * .35 - 30 * t) > -.5)
+        a = umbra(v, DEVIL, vein=False); a[vein & (a[..., 0] < 20)] = (*DEVIL[3 if t < .1 else 2], 255)
+        if t < .13:
+            r = np.hypot(X, Y); th = np.arctan2(Y, X); R = (11 * min(1, (t + .03) / .04)) * (1 - t / .14) * (1 + .5 * np.sin(5 * th + 1) + .28 * np.sin(11 * th)); m = r < R; a[m] = (*DEVIL[5 if t < .035 else 4], 255); a[r < R * .6] = (*UMBRA, 255)
+        if t < .17:
+            q = t / .17
+            for a1, r0, ln in thr:
+                for k in np.arange(0, ln, .6): rr = r0 * (1 - q ** 1.5) + k + 3; put(a, px + rr * math.cos(a1 + .8 * q), py + .8 * rr * math.sin(a1 + .8 * q), DEVIL[max(1, int(4.4 - 3.4 * k / ln))])
+        for a1, vel, life in em:
+            q = t / life
+            if q < 1: x, y = px - 26 - vel * t * (1 - .4 * t) * math.cos(a1), py + vel * t * math.sin(a1) + 90 * t * t; c = DEVIL[5 - min(3, int(4 * q))]; put(a, x, y, c); put(a, x + 1, y, c) if q < .5 else None
+        fr.append(F(a))
+    fk.save(OUT, "claw_pierce", fr, 60, (px, py))
 
 
 def step_dust() -> None:
@@ -94,6 +124,5 @@ def step_dust() -> None:
     fk.save(OUT, "step_dust", fr, 60, (px, py))
 
 
-trail(RIG, OUT, "cut_fall", "atk_vanguard_1", [("sword_tip", 1.03, 0.5)], -0.075, 0.075, 0.08, 0.26, (104, 150), (76, 138), 5, climb=7)
-trail(RIG, OUT, "cut_rise", "atk_vanguard_2", [("sword_tip", 1.03, 0.45)], -0.06, 0.1, 0.07, 0.3, (104, 122), (76, 110), 8, climb=10, sparks=34)
-for f in (fall_bite, rip_fire, drag_sparks, step_dust): f()
+trail(RIG, OUT, "cut_fall", "atk_vanguard_1", [("sword_tip", 1.04, 0.42)], -0.1, 0.06, 0.1, 0.24, (124, 164), (88, 150), 5, climb=5, dark=True, sparks=34)
+for f in (fall_bite, slam_stones, claw_drive, claw_pierce, step_dust): f()

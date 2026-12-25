@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/rend_burst.wav-a48b5e88e32088a4bb12690adec5ae
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

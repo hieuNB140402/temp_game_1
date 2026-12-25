@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/souleye_weaken.wav-3894e890440946a4bb16ac2975
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

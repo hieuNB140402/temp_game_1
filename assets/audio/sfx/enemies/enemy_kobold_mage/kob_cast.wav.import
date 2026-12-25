@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/kob_cast.wav-921c060f5845babe1345367888daf293
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

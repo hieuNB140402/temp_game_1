@@ -29,9 +29,7 @@ def hero():
     f = 0.95 * np.exp(-r / 44) + 0.08 + 0.10 * (noise(121, 16, .4) - .5) + 0.20 * rays(CX, 48, 20, 9, 130)
     s = scene(f, "0f0a08 24140c 442410 6e3c14 9c5c1a c98529 ecb54a ffe08c")
     figs = empty()
-    v = Image.open(f"{PROJECT}/art_src/hero_valeria/source/mortal.png").convert("RGBA").resize((80, 80), Image.BOX).crop((0, 0, 72, 80))
-    v = np.array(v.crop(v.getbbox())).astype(float); v[..., 3] = np.where(v[..., 3] > 110, 255, 0)
-    team = [(v, 30, 2), (pic("art_src/hero_althea/source/reconstructed/althea_clean_80x80.png"), 142, 1),
+    team = [(pic("art_src/hero_valeria/portraits/mortal.png"), 34, 3), (pic("art_src/hero_althea/source/reconstructed/althea_clean_80x80.png"), 142, 1),
             (pic("art_src/hero_samurai64/source/source/samurai_original.png"), 106, 6), (pic("art_src/hero_aldric/source/original_64x64.png"), 68, 7)]
     for a, x, y in team: put(figs, rim(rim(shade(a, 1.18), "ffe08c", 1, -1, .55), "ffe08c", -1, -1, .55), middle(a, x), y)
     return s, glow(CX, 36, 34, "ffb84a", .3), dark(figs, "0f0a08")

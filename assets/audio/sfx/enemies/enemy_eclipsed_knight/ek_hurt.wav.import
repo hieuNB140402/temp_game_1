@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/ek_hurt.wav-b8d086f10dc5edd4f8467a5338299412.
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

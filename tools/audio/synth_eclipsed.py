@@ -119,16 +119,26 @@ def build(cid: str, L: float, r) -> np.ndarray:
         place(o, voice(0.35, r, 1.2, (0.95, 0.75)) * swell(0.35, 0.03, 0.2), 0, 0.7)
     elif cid == "ek_cut":   # out of the air, down through him; 200 ms in
         o = sword(L, r, 0.2, 1.2, 0.95, 0.4 * slabs(L - 0.2, 0.8))
-    elif cid == "ek_drag":   # the point in the stones, drawn back for the next
-        place(o, scrape(L, r) * swell(L, 0.06, 0.1), 0, 0.9)
-        place(o, voice(L, r, 1.6, (0.7, 0.85), 0.6) * swell(L, L * 0.8, 0.05, 1.4), 0, 0.5)
-    elif cid == "ek_rip":   # torn up out of the floor, a wall of fire after it; 200 ms in
-        o = sword(L, r, 0.2, 1.4, 1.1, 1.1 * slabs(L - 0.2, 1.4), 1.6, 0.9)
+    elif cid == "ek_coil":   # he hangs on the planted sword and draws the claw back: plate grinding, the breath going in
+        place(o, scrape(L, r, 0.55) * swell(L, L * 0.6, 0.08), 0, 0.45); place(o, suit(0.7, 0.8), 0.06, 0.5)
+        place(o, voice(L, r, 1.6, (0.62, 0.85), 0.6) * swell(L, L * 0.85, 0.04, 1.4), 0, 0.9)
+    elif cid == "ek_pierce":   # the claw goes in through plate and bone; 180 ms in; it is wrenched out again 200 ms later
+        n = L - 0.18; x = np.zeros(N(n))
+        for k in range(5):   # five nails in one burst, dull: plate giving, then what is under it
+            place(x, shape(take(CRASH, 0.07 * k, 0.4 + 0.07 * k, 0.8 - 0.07 * k, 220, 4200, 0.0004), 0.018, 0.03, 0.0005), 0.007 * k, 1.0 - 0.1 * k)
+            place(x, shape(take(DEBRIS, 0.05 + 0.09 * k, 0.4 + 0.09 * k, 1.1 - 0.08 * k, 300, 3800, 0.0006), 0.012, 0.022, 0.0006), 0.01 + 0.011 * k, 0.9)
+        place(x, mass(min(n, 0.6), 1.25), 0.0, 1.1); place(x, choir(n, r, 0.5, 0.12, 0.16), 0, 0.8)
+        place(x, voice(0.5, r, 2.2, (0.66, 0.42), 0.5) * swell(0.5, 0.05, 0.3), 0.02, 0.45)
+        place(x, shape(fit(bend(take(DRAG, 1.42, 1.9, 0.6, 260, 4200, 0.004, 0.05), 0.6, 1.0), 0.2), 0.07, 0.07, 0.01), 0.19, 0.7)   # torn out
+        x = strike(bare(x, 1.6, 0.85), bite(1.1, 0.8), 0.0, 1.2, 0.5)
+        place(o, drawn(0.15, r, 0.008, 1.0, 0.7), 0, 0.45); place(o, np.tanh(1.5 * x / np.abs(x).max()), 0.18, 1.0)
     elif cid == "ek_land":   # home again
         place(o, suit(0.9), 0, 0.8); place(o, mass(L, 0.7), 0, 0.5)
         o = bare(o, 2.0, 0.7)
     elif cid == "ek_swallow":   # the light goes into the palm
         place(o, drawn(L, r, 0.03, 0.9), 0)
+    elif cid == "ek_plant":   # he lands on the sword: the point bites the stones and stands
+        place(o, bite(0.9, 0.8), 0, 0.8); place(o, scrape(0.12, r, 0.6) * swell(0.12, 0.004, 0.09), 0.0, 0.7); place(o, slabs(L, 0.7), 0.01, 0.6); place(o, mass(L, 0.8), 0.0, 0.6); place(o, suit(0.8), 0.02, 0.5); o = bare(o, 1.8, 0.75)
     elif cid == "ek_rend":   # four black talons; 150 ms in
         x = np.zeros(N(L - 0.15))
         for k in range(4):   # four nails dragged down through plate, one after the other: a ragged, falling tear, most of it dry and high
@@ -139,8 +149,8 @@ def build(cid: str, L: float, r) -> np.ndarray:
         place(x, choir(L - 0.15, r, 0.55, 0.2, 0.2), 0, 0.7)
         place(x, voice(0.6, r, 2.2, (0.7, 0.42), 0.4) * swell(0.6, 0.1, 0.35), 0.04, 0.5)
         x = bare(x, 1.6, 0.8); place(o, np.tanh(1.4 * x / np.abs(x).max()), 0.15, 1.0)
-    elif cid == "ek_draw":   # the sword comes back to his hip
-        place(o, scrape(0.25, r, 0.95) * swell(0.25, 0.03, 0.12), 0.05, 0.6)
+    elif cid == "ek_draw":   # the sword torn out of the stones and drawn back to his hip
+        place(o, scrape(0.25, r, 0.95) * swell(0.25, 0.02, 0.14), 0.02, 0.9); place(o, slabs(0.25, 0.6), 0.03, 0.4)
         place(o, voice(L, r, 0.9, (0.65, 0.9), 0.7) * swell(L, L * 0.85, 0.04, 1.5), 0, 0.8)
     elif cid == "ek_thrust":   # clean through; 180 ms in
         o = sword(L, r, 0.18, 1.0, 1.25, 1.0 * fit(shape(take(CRASH, 0.2, 0.7, 0.95, 300, 5200), 0.03, 0.05), 0.4), 1.0, 0.7)
@@ -187,29 +197,32 @@ def build(cid: str, L: float, r) -> np.ndarray:
         place(o, slabs(L - 0.6), 0.6, 0.6); place(o, mass(L - 0.6, 1.1), 0.6, 0.8)
         place(o, take(BLOWN, 1.3, 1.9, 0.8, 200, 5000, 0.02, 0.2), 0.66, 0.4)
         o = bare(o, 1.9, 0.7)
-    elif cid == "ek_rise":   # the sun catches (0.14), the blade comes out of the stone (0.46)
-        place(o, shape(take(COMBUST, 0.38, 0.9, 1.0, 120, 4200), 0.05, 0.08), 0.12, 0.7)
+    elif cid == "ek_rise":   # light goes into the collar, the sun catches (0.1), the blade comes out of the stone (0.44), its point comes down on the stones (0.7)
+        place(o, shape(take(COMBUST, 0.38, 0.9, 1.0, 120, 4200), 0.05, 0.08), 0.08, 0.7); place(o, slabs(0.4, 0.8), 0.43, 0.5); place(o, bite(0.6, 0.9), 0.68, 0.45); place(o, mass(L - 0.68, 0.6), 0.68, 0.4)
         place(o, voice(0.7, r, 0.8, (0.6, 0.85)) * swell(0.7, 0.45, 0.15), 0, 0.9)
         place(o, scrape(0.25, r, 0.95) * swell(0.25, 0.03, 0.12), 0.38, 0.8); place(o, suit(0.7), 0.47, 0.5)
         place(o, fire(L - 0.45, r, 0.9) * swell(L - 0.45, 0.05, 0.25), 0.45, 0.5)
-    elif cid == "ek_death":   # the cry, then the sword and the knee (0.47, 0.57)
+    elif cid == "ek_death":   # the cry, then the sword and the knee (0.42, 0.49)
         place(o, voice(1.0, r, 0.5, (0.95, 0.45), 1.3) * swell(1.0, 0.015, 0.6), 0, 1.0)
-        place(o, suit(1.3), 0.45, 0.8); place(o, slabs(L - 0.57), 0.57, 0.6); place(o, mass(L - 0.57, 1.1), 0.57, 0.8)
+        place(o, bite(0.9, 0.8), 0.42, 0.6); place(o, suit(1.3), 0.42, 0.8); place(o, slabs(L - 0.49), 0.49, 0.6); place(o, mass(L - 0.49, 1.1), 0.49, 0.8)
         o = bare(o, 1.7, 0.75)
-    elif cid == "ek_out":   # the sun swells, closes on itself at 0.42 s and is gone; what is left is a man's last breath
-        place(o, drawn(0.42, r, 0.012, 0.75, 1.5), 0, 1.0)
-        place(o, take(GASP, 0.62, 1.5, 0.9, 200, 5000, 0.03, 0.3), 0.5, 0.7)
-    elif cid == "ek_ash":   # empty plate falls in on itself (0 and 0.11), and goes to ash
-        place(o, suit(1.5), 0, 0.9); place(o, suit(1.2, 1.0), 0.11, 0.8); place(o, take(CRASH, 0.0, 1.0, 0.7, 150, 3600, 0.002, 0.4, 0.2), 0.11, 0.6); place(o, mass(L - 0.11, 1.0), 0.11, 0.6)
-        place(o, level(fit(take(DEBRIS, 0.3, 0.3 + L, 1.2, 900, 7000, 0.05, L * 0.6), L)) * swell(L, 0.15, L * 0.7), 0.1, 0.4)
-        place(o, fire(L - 0.15, r, 0.5) * swell(L - 0.15, 0.2, 0.5), 0.15, 0.4)
-        o = bare(o, 1.6, 0.75)
+    elif cid == "ek_out":   # the eclipse swells over him and begins to pull
+        place(o, drawn(L, r, 0.02, 0.62, 1.8), 0, 1.0); place(o, voice(L, r, 0.6, (0.8, 1.0), 1.2) * swell(L, L * 0.8, 0.05, 1.2), 0, 0.6)
+    elif cid == "ek_eaten":   # plate wound into the hole: it is bent thinner and thinner, higher and higher, the sword last (0.4); it shuts, a bead of fire snaps; what is left is a man's last breath
+        t = 0.67
+        for k in range(7): u = k / 7; place(o, shape(take(CRASH, 0.2 * k, 0.5 + 0.2 * k, 0.55 + 0.95 * u, 200, 5200, 0.002), 0.05, 0.05, 0.004), t * 0.86 * u ** 0.75, 0.7 - 0.35 * u)
+        place(o, level(fit(bend(take(CONCRETE, 2.45, 2.95, 1.0, 200, 5200, 0.02, 0.05), 0.5, 1.5), t)) * grain(t, r, 14, 60, 0.8) * swell(t, t * 0.8, 0.03, 1.1), 0, 0.7)
+        place(o, scrape(0.2, r, 1.0) * swell(0.2, 0.08, 0.06), t * 0.62, 0.7)
+        place(o, drawn(t, r, 0.01, 0.9, 1.5), 0, 1.1)
+        place(o, shape(take(COMBUST, 0.38, 0.8, 1.4, 300, 6000), 0.015, 0.03), t + 0.06, 0.5)
+        place(o, take(GASP, 0.62, 1.5, 0.9, 200, 5000, 0.03, 0.3), t + 0.14, 0.75)
+        o = bare(o, 1.6, 0.8)
     else:
         raise SystemExit(f"no recipe for cue '{cid}'")
-    if cid in ("ek_gather", "ek_drag", "ek_draw", "ek_swallow", "ek_sun", "ek_return", "ek_leap", "ek_hurt"): o = bare(o, 2.4, 0.6)   # low and soft ones: opened up for a phone
+    if cid in ("ek_gather", "ek_coil", "ek_draw", "ek_swallow", "ek_sun", "ek_return", "ek_leap", "ek_hurt"): o = bare(o, 2.4, 0.6)   # low and soft ones: opened up for a phone
     return o
 
 
 if __name__ == "__main__":
-    sys.exit(main("eclipsed", "eclipsed_cues.json", build, {"ek_cut", "ek_rip", "ek_rend", "ek_thrust", "ek_burst", "ek_fall"},
-                  {"ek_gather", "ek_leap", "ek_drag", "ek_land", "ek_draw", "ek_return", "ek_hurt"}))
+    sys.exit(main("eclipsed", "eclipsed_cues.json", build, {"ek_cut", "ek_pierce", "ek_rend", "ek_thrust", "ek_burst", "ek_fall"},
+                  {"ek_gather", "ek_leap", "ek_coil", "ek_land", "ek_draw", "ek_return", "ek_hurt"}))

@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/wings_clap.wav-ffcadf1cae047c3436ee971e02ac26
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

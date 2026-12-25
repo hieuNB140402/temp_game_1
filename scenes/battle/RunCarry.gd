@@ -1,7 +1,8 @@
 class_name RunCarry
 extends RefCounted
 ## What the hero takes from one expedition node to the next: HP, AP, statuses (burn, bleed...) and self buffs with the turns
-## they have left, a stun, and for the Hellfire Samurai the stance, fire shield, A Tu La turns and Bất Diệt Hỏa Thân.
+## they have left, a stun, for the Hellfire Samurai the stance, fire shield, A Tu La turns and Bất Diệt Hỏa Thân, and for
+## Valeria Veyr the Corrupted form with the damage it has gathered.
 ## What sits on the enemy (Nghiệp Hỏa, Dấu Ấn, Vỡ Giáp) dies with that enemy. ExpeditionManager keeps the dictionary between
 ## nodes and drops it on a new run or a defeat.
 
@@ -23,6 +24,7 @@ static func capture(fsm: BattleFSM) -> Dictionary:
 			kc[key] = int(fsm.karma.get(key))
 		kc["body_k"] = fsm.karma.body_k
 		out["karma"] = kc
+	if fsm.mech.hero is CrimsonCombat: out["crimson"] = (fsm.mech.hero as CrimsonCombat).carried()
 	return out
 
 
@@ -39,6 +41,7 @@ static func restore(fsm: BattleFSM, carry: Dictionary) -> void:
 		fsm._buffs.append(buff)
 	fsm._stunned["player"] = bool(carry.get("stunned", false))
 	fsm.mech.chain = int(carry.get("chain", 0))
+	if fsm.mech.hero is CrimsonCombat: (fsm.mech.hero as CrimsonCombat).carry_on(fsm, carry.get("crimson", {}) as Dictionary)
 	var kc: Dictionary = carry.get("karma", {}) as Dictionary
 	if fsm.karma != null and not kc.is_empty():
 		fsm.karma.stance = clampi(int(kc.get("stance", 0)), 0, KarmaCombat.NAMES.size() - 1) as KarmaCombat.Stance

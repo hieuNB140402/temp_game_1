@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/spear_crumble.wav-3a18d84ac7447470a2b6fef9e03
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

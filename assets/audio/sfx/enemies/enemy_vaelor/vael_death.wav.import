@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/vael_death.wav-ee6c57be2224f3936775c073744e95
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

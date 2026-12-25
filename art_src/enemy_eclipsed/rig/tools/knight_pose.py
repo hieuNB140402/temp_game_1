@@ -14,7 +14,7 @@ LEGS = {"l": ("thigh_l", "shin_l", "foot_l"), "r": ("thigh_r", "shin_r", "foot_r
 SET_A, SET_B = ("shoulder_a", "arm_a", "hand_a", "wisp_1", "wisp_2", "wisp_3"), ("shoulder_b", "upper_b", "arm_b", "hand_b")
 ZERO = {"pel": (0., 0., 0.), "tor": 0., "sun": (0., 0., 0.), "hand": (0., 0.), "bw": 0., "fa": (0., 0., 0.), "lf": (0., 0., 0.), "rf": (0., 0., 0.), "cape": 0., "rags": 0., "talon": 0., "tab": 0., "pau": 0., "w": 0., "ss": 1.}
 EASE = {"l": lambda u: u, "s": lambda u: u * u * (3 - 2 * u), "i": lambda u: u * u * u, "o": lambda u: 1 - (1 - u) ** 3, "q": lambda u: u * u}
-TIP = (-140.0, 120.0)   # the point of the sword from the fist's joint, at rest
+TIP = (-172.8, 148.8)   # the point of the sword from the fist's joint, at rest
 PIXELS: dict = {}
 
 
@@ -115,16 +115,19 @@ HAND = [0., 0.]   # the fist's rest joint (build sets it)
 def clip(rig: Rig, name: str, keys: list, fx: dict, loop: bool = False, nxt: str = "", hit: float = None, tweak=None, **extra) -> dict:
     end = keys[-1][0]; n = int(round(end * FPS)); ts = [end * i / n for i in range(n + 1)]; warn: list = []; poses = []; sets = []; dark = []; suns = []
     for t in ts:
-        s = at(keys, t); s = (tweak(t, s) or s) if tweak else s; sets.append(s.get("set", "a")); suns.append(s.get("ss", 1.)); dark.append((s.get("nosun", 0) or s.get("ss", 1.) < 0.02, s.get("short", 0), s.get("legs", ""))); poses.append(solve(rig, s, warn))
+        s = at(keys, t); s = (tweak(t, s) or s) if tweak else s; sets.append(s.get("set", "a")); suns.append(s.get("ss", 1.)); dark.append((s.get("nosun", 0) or s.get("ss", 1.) < 0.02, s.get("short", 0), s.get("legs", ""), s.get("gone", 0))); poses.append(solve(rig, s, warn))
     for k in sorted({w.rsplit(" ", 1)[0] for w in warn}): print("WARN", name, k, "up to", max(float(w.rsplit(" ", 1)[1]) for w in warn if w.startswith(k)))
     tr = []
     for p in rig.parts:
-        ks, prev = [], 0.0
+        ks, prev = [], -120.0 if p == "hand" else 0.0   # the wrist turns on through -190 degrees when he hangs on the sword: every clip counts it from -300 to 60, or the game spins it round between two clips (check_joins.py)
         for t, q, st, no, ss in zip(ts, poses, sets, dark, suns):
-            dx, dy, r = q.get(p, (0., 0., 0.)); r = prev + wrap(r - prev); prev = r; on = 0 if (p in SET_A and st == "b") or (p in SET_B and st == "a") or (p == "sun" and no[0]) or (p in ("tabard", "cape_in") and no[1]) or (p == "tabard_k" and not no[1]) or (p in WALK and no[2] != "w") or (p in STAND and no[2] == "w") else 1
+            dx, dy, r = q.get(p, (0., 0., 0.)); r = prev + wrap(r - prev); prev = r; on = 0 if (p in SET_A and st == "b") or (p in SET_B and st == "a") or (p == "sun" and no[0]) or (p in ("tabard", "cape_in") and no[1]) or (p == "tabard_k" and not no[1]) or (p in WALK and no[2] != "w") or (p in STAND and no[2] == "w") or (no[3] and p != "ground") else 1
             on = on if p != "sun" else round(on * ss, 3)
             if ks and (ks[-1][4] == 0) != (on == 0): ks.append([round(t - 0.001, 4), *ks[-1][1:4], ks[-1][4], ks[-1][4], "l"])
             ks.append([round(t, 4), round(dx, 2), round(dy, 2), round(r, 2), on, on, "l"])
+        mid = -120.0 if p == "hand" else 0.0; off = round((ks[-1][3] - mid) / 360.0) * 360.0
+        if off and len(ks) > 2:   # an arm that went all the way round: count the turn off again in its fastest frame, as a hard step, so that the next clip starts from the same number
+            j = max(range(1, len(ks)), key=lambda q: abs(ks[q][3] - ks[q - 1][3])); ks = ks[:j] + [[round(ks[j][0] - 0.001, 4), *ks[j][1:6], "l"]] + [[k[0], k[1], k[2], round(k[3] - off, 2), *k[4:]] for k in ks[j:]]
         if p in SET_B and "b" not in sets or p == "tabard_k" and not any(q[1] for q in dark) or p in WALK and not any(q[2] for q in dark): continue   # rig.json "hidden"
         if any(abs(v) > 0.01 for k in ks for v in k[1:4]) or any(k[4] != 1 for k in ks) or p in SET_B or p in WALK: tr.append({"part": p, "keys": ks})
     out = {"duration": round(end, 4), "loop": loop, "tracks": tr, "fx": {**{k: [[0.0, 1.0, "l"], [end, 1.0, "l"]] for k in ("corona", "blaze")}, **fx}, **extra}

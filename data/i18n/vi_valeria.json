@@ -31,7 +31,7 @@
  "5 hits | Finisher | spends all Crimson Marks": "5 nhát | Kết liễu | tiêu hết Huyết Ấn",
  "Veyr Counter": "Phản Kích Veyr",
  "Ashen Awakening": "Tro Tàn Thức Tỉnh",
- "Corrupted form to the end of the fight | HP drops to 50% and cannot be healed above it | +35% damage | each attack heals 1.5% HP; each 1% above 50% HP: 2% more damage, at most 50% | takes 50% more damage": "Hắc Hóa đến hết trận | máu tụt về 50% và không hồi quá mức đó | +35% sát thương | mỗi đòn hồi 1,5% HP; mỗi 1% vượt 50% HP: thêm 2% sát thương, tối đa 50% | nhận thêm 50% sát thương",
+ "Corrupted form to the end of the run | HP drops to 50% and cannot be healed above it | +35% damage | each attack heals 1.5% HP; each 1% above 50% HP: 2% more damage, at most 50% | takes 50% more damage": "Hắc Hóa đến hết màn chơi | máu tụt về 50% và không hồi quá mức đó | +35% sát thương | mỗi đòn hồi 1,5% HP; mỗi 1% vượt 50% HP: thêm 2% sát thương, tối đa 50% | nhận thêm 50% sát thương",
  "Scarlet Executioner": "Đao Phủ Đỏ Thẫm",
  "The Scarlet Executioner: every parry and cut leaves a Crimson Mark that never fades, for the heavy skills to spend. At half HP she falls into her corrupted form.": "Đao Phủ Đỏ Thẫm: mỗi cú đỡ, mỗi nhát chém để lại Huyết Ấn không bao giờ tự mất, cho chiêu nặng tiêu thụ. Còn nửa máu cô sẽ Hắc Hóa.",
  "Valeria Veyr, the Scarlet Executioner": "Valeria Veyr, Đao Phủ Đỏ Thẫm",
@@ -57,7 +57,7 @@
  "A lance of light grows from the sword and bursts behind the enemy. Spends 1 Crimson Mark to ignore 50% of its armor and do 20 more Break.": "Ngọn thương ánh sáng mọc từ mũi kiếm rồi nổ sau lưng địch. Tiêu 1 Huyết Ấn để bỏ qua 50% giáp và thêm 20 Break.",
  "She reaps what she has sown: spends up to 3 Crimson Marks, each for +12% damage and 2% of her HP healed.": "Gặt lại những gì đã gieo: tiêu tối đa 3 Huyết Ấn, mỗi ấn +12% sát thương và hồi máu 2% HP tối đa.",
  "Two cuts hang in the air, then go off together with every Crimson Mark: +10% damage and 14 Break for each one spent.": "Hai vết chém treo trong không trung rồi nổ cùng toàn bộ Huyết Ấn: mỗi ấn tiêu đi +10% sát thương và 14 Break.",
- "She lets the Ashen Pit in. Her HP drops to half and cannot be healed above it. To the end of the fight: +35% damage and 1.5% of her HP healed by every attack, but she takes 50% more damage. Each 1% of HP healed above half becomes 2% more damage, at most 50% in all. At half HP she changes by herself; once changed, this skill is locked.": "Mở lòng cho Vực Tro Tàn. Máu tụt còn một nửa và không hồi quá mức đó. Đến hết trận: +35% sát thương, mỗi đòn đánh hồi 1,5% HP tối đa, nhưng nhận thêm 50% sát thương. Mỗi 1% HP hồi vượt nửa máu thành 2% sát thương, tổng cộng tối đa 50%. Còn nửa máu cô tự Hắc Hóa; đã Hắc Hóa thì chiêu này bị khóa.",
+ "She lets the Ashen Pit in. Her HP drops to half and cannot be healed above it. To the end of the run: +35% damage and 1.5% of her HP healed by every attack, but she takes 50% more damage. Each 1% of HP healed above half becomes 2% more damage, at most 50% in all. At half HP she changes by herself; once changed, this skill is locked.": "Mở lòng cho Vực Tro Tàn. Máu tụt còn một nửa và không hồi quá mức đó. Đến hết màn chơi: +35% sát thương, mỗi đòn đánh hồi 1,5% HP tối đa, nhưng nhận thêm 50% sát thương. Mỗi 1% HP hồi vượt nửa máu thành 2% sát thương, tổng cộng tối đa 50%. Còn nửa máu cô tự Hắc Hóa; đã Hắc Hóa thì chiêu này bị khóa.",
  "Bloodletting": "Khai Huyết",
  "Riposte": "Phản Kiếm",
  "Breaker": "Phá Thế",
@@ -65,6 +65,6 @@
  "Crimson Mark": "Huyết Ấn",
  "Loses HP at the start of each turn. It never fades: the heavy skills spend it. Stacks: %s.": "Mất máu đầu mỗi lượt. Không tự mất: chiêu nặng sẽ tiêu thụ. Số tầng: %s.",
  "Corrupted form": "Hắc Hóa",
- "Deals %s more damage and heals with every attack, but takes more damage and cannot heal above half HP. Lasts to the end of the fight.": "Gây thêm %s sát thương và hồi máu mỗi đòn đánh, nhưng nhận thêm sát thương và không hồi quá nửa máu. Kéo dài đến hết trận.",
+ "Deals %s more damage and heals with every attack, but takes more damage and cannot heal above half HP. Lasts to the end of the run.": "Gây thêm %s sát thương và hồi máu mỗi đòn đánh, nhưng nhận thêm sát thương và không hồi quá nửa máu. Kéo dài đến hết màn chơi.",
  "Corrupted damage": "Sát thương Hắc Hóa"
 }

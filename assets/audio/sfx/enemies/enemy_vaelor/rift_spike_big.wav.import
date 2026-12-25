@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/rift_spike_big.wav-2a09a0f6c735bcdc4c86fb4347
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

@@ -15,6 +15,7 @@ extends RefCounted
 
 const BLEED_SRC: String = "relic"
 
+var gear: GearPassives = GearPassives.new()   # the passives of the worn S, SS and SSS gear
 var ids: Array[String] = []
 var hooks: Dictionary = {}   # effect key -> {values} merged over the equipped Relics (each key belongs to one Relic)
 var owner_of: Dictionary = {}   # effect key -> the Relic id it came from (for the HUD)
@@ -25,7 +26,9 @@ var _next_skill_pct: float = 0.0
 
 ## The hero's equipped Relics joined to `fx` (old RELIC entries removed first, so a reused effect list never counts them twice).
 static func attach(fx: RunEffects) -> RelicEffects:
-	return from_loadout(RelicVault.loadout(), fx)
+	var r: RelicEffects = from_loadout(RelicVault.loadout(), fx)
+	r.gear = GearPassives.worn()
+	return r
 
 
 ## The same from a loadout [{id, level, effect}] (tools/sim and the tests pass their own).
@@ -84,7 +87,7 @@ func on_dodge(fsm: BattleFSM) -> void:
 
 ## The hero's damaging action, before it lands: the Counterattack, stance and Perfect Dodge bonuses.
 func shape(fsm: BattleFSM, skill: Dictionary, is_counter: bool) -> Dictionary:
-	var mult: float = 1.0
+	var mult: float = gear.dealt(fsm, is_counter)
 	var s: Dictionary = skill
 	if is_counter and has("counter"):
 		mult *= 1.0 + val("counter", "dmg"); s = skill.duplicate(); s["breakDamage"] = int(s.get("breakDamage", 0)) + roundi(val("counter", "break"))
@@ -99,7 +102,8 @@ func shape(fsm: BattleFSM, skill: Dictionary, is_counter: bool) -> Dictionary:
 
 
 ## After the hero's hit: the basic attack makes the enemy Bleed (one Bleed of the Relic, refreshed).
-func on_hit(fsm: BattleFSM, skill: Dictionary) -> void:
+func on_hit(fsm: BattleFSM, skill: Dictionary, crit: bool = false, is_counter: bool = false) -> void:
+	gear.on_hit(fsm, crit, is_counter)
 	if not has("basicBleed") or fsm.enemy_hp <= 0 or str(skill.get("id", "")) != str(fsm.hero_data.get("basicAttackId", "")): return
 	var list: Array = fsm._statuses["enemy"]
 	for i: int in range(list.size() - 1, -1, -1):

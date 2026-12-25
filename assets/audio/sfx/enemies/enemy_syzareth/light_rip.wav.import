@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/light_rip.wav-7a1bb8156c7fd4e5e4be53bf9f10789
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

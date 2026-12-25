@@ -1,6 +1,6 @@
 """Build Valeria Veyr as a hero CutoutRig from the owner's two combat pictures, every cell kept (figure.py).
 python -I build_valeria.py <source dir> <out rig dir> [dark]   (_*.png in <out> are for review only, leave them out of the game)
-A cell of the pictures is G rig px; DISPLAY makes her as tall as the Samurai."""
+A unit of the clips is G rig px, a cell of the pictures CELL: at DISPLAY that is the pixel of every other hero (4.963 pt)."""
 import json
 import math
 import os
@@ -12,6 +12,7 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).parent))
 import valeria_anims  # noqa: E402
+from cells64 import C, CELL, OX, OY, U  # noqa: E402
 from edits import KNEEL, OVER  # noqa: E402
 from figure import Z, build  # noqa: E402
 from sword import TIP  # noqa: E402
@@ -73,16 +74,16 @@ def main():
     lst = []
     order = list(JOINTS)
     def add(name, n, cells):
-        im = Image.fromarray(cells); b = im.getbbox() or (38, 38, 39, 39); im = im.crop(b); im.resize((im.width * G, im.height * G), 0).save(out / (name + ".png"))
-        lst.append({"name": name, "texture": name + ".png", "z": Z.index(OVER.get(name, n)) + 1, "parent": JOINTS[n][0] if name == n else n, "pivot": to_rig(*JOINTS[n][1]), "origin": to_rig(*b[:2])})
+        im = Image.fromarray(cells); b = im.getbbox() or (38, 38, 39, 39); im = im.crop(b); im.resize((im.width * CELL, im.height * CELL), 0).save(out / (name + ".png"))
+        lst.append({"name": name, "texture": name + ".png", "z": Z.index(OVER.get(name, n)) + 1, "parent": JOINTS[n][0] if name == n else n, "pivot": to_rig(*JOINTS[n][1]), "origin": to_rig(*U(b[0] - OX, b[1] - OY))})
 
     for n in order: add(n, n, parts[n])
     for face, cells in heads.items(): add(face, slot_of(face), cells)
-    im = Image.fromarray(a).crop((27, 7, 52, 32)); im.resize((25 * G, 25 * G), 0).save(out / "portrait.png")
+    im = Image.fromarray(a).crop((16 + OX, 3 + OY, 38 + OX, 25 + OY)); im.resize((22 * CELL, 22 * CELL), 0).save(out / "portrait.png")
     ground = [round(c * DISPLAY, 4) for c in to_rig(STAND_X, FLOOR)]
     p = JOINTS["blade"][1]
-    rig = {"ghost": "#00000000", "counter_step": list(valeria_anims.COUNTER_STEP), "size": SIZE, "scale": DISPLAY, "filter": "linear", "grid": G, "offset": [-ground[0], -ground[1]], "ground": ground,
-           "blade": {"tip": [round((TIP[0] - p[0]) * G, 2), round((TIP[1] - p[1]) * G, 2)]}, "parts": lst, "strike_reach": 199, "ash": {"edge": ["#FFD9A6", "#E8323E", "#86101F"] if not dark else ["#FF5A5A", "#C01834", "#5A1E78"], "top": 396 + SKY * G, "bottom": 716 + SKY * G}, "swaps": {n: [n, *[k for k in heads if slot_of(k) == n]] for n in dict.fromkeys(map(slot_of, heads))}}
+    rig = {"ghost": "#00000000", "counter_step": list(valeria_anims.COUNTER_STEP), "size": SIZE, "scale": DISPLAY, "filter": "linear", "grid": CELL, "offset": [-ground[0], -ground[1]], "ground": ground,
+           "blade": {"tip": [round((TIP[0] - p[0]) * G, 2), round((TIP[1] - p[1]) * G, 2)]}, "parts": lst, "strike_reach": 233, "ash": {"edge": ["#FFD9A6", "#E8323E", "#86101F"] if not dark else ["#FF5A5A", "#C01834", "#5A1E78"], "top": 396 + SKY * G, "bottom": 716 + SKY * G}, "swaps": {n: [n, *[k for k in heads if slot_of(k) == n]] for n in dict.fromkeys(map(slot_of, heads))}}
     rig["anims"] = {n: {**bake(d, l, f, n), **(x[0] if x else {})} for n, (d, l, f, *x) in valeria_anims.CLIPS.items()}
     def upright(clip, picture, r):   # None: turned back every moment by just what its slot has turned
         if r is not None: return [[0.0, 0.0, 0.0, r, 1, 1, "l"]]

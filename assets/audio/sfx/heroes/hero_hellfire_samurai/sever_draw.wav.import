@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/sever_draw.wav-1991717c83fe30dfde3cfa65bfff72
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

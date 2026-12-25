@@ -1,4 +1,4 @@
-"""The Eclipse Cantor's pose solver. A clip is a list of keys (t, spec, ease); every frame (60 fps) is solved from the interpolated spec, so the feet and the foot of the
+"""The Black Tide Caller's pose solver. A clip is a list of keys (t, spec, ease); every frame (60 fps) is solved from the interpolated spec, so the feet and the foot of the
 staff stay where they are put. A spec (all from rest; art px for places, degrees for turns, + = clockwise on the screen, he faces left):
   hip (dx, dy, turn)      the body on its two legs          tor, head     turns of the chest on the hip and of the head on the chest
   st (dx, dy, turn)       the staff, held at the grip: a place in the world; the arm that holds it is solved to reach it (when it cannot, the staff comes to the hand)

@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/kob_shriek.wav-d89a4b7d4688e56fdd4cdba946e2e4
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

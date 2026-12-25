@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/frenzy_rend.wav-a3c53e61b58ed3cb7a7f2f112dcce
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

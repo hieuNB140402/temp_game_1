@@ -25,6 +25,7 @@ var _phase_due: bool = false
 var _impacted: bool = false
 var _extra: int = 0
 var _guarded: bool = false
+var _dealt: float = 1.0
 
 
 func _init(fsm: BattleFSM, skill_in: Dictionary, extra_ap: int, impact_ms: int = 0) -> void:
@@ -60,7 +61,7 @@ func _open() -> void:
 	_damaging = not bool(_in.get("noDamage", false))
 	if k != null: _skill = k.shape_skill(_skill, _plan, _ctx)
 	if not _damaging: return
-	_guarded = _fsm.affixes.guard_up
+	_guarded = _fsm.affixes.guard_up; _dealt = _fsm.relics.gear.dealt(_fsm, _counter)
 	_skill = RunRules.shape_skill(_fsm, _fsm.affixes.guard(_fsm, _fsm.passives.guard(_fsm, _fsm.mech.boost(_fsm.relics.shape(_fsm, _skill, _counter)))), _fsm.skill_cost(_in))   # Survival's Guarded; Blood Sacrifice; a Perfect Chain milestone
 
 
@@ -69,6 +70,8 @@ func _share(first: bool) -> Dictionary:
 	var m: float = float(_skill.get("damageMultiplier", 1.0)) / float(count)
 	if first: m *= float(_skill.get("firstHit", 1.0))   # what is promised to "the next hit" (a Perfect milestone, the Hellfire Mark); "the next skill" is in every blow
 	if _guarded and not _fsm.affixes.guard_up: m /= 1.0 - clampf(_fsm.affixes.num("GUARD", "cut", 0.6), 0.0, 0.95)   # the Guard broke under an earlier blow
+	var now: float = _fsm.relics.gear.dealt(_fsm, _counter)   # a gear passive that waits for a Stagger or for low HP wakes up in the middle
+	if _dealt > 0.0 and not is_equal_approx(now, _dealt): m *= now / _dealt
 	var out: Dictionary = _skill.duplicate()
 	out["damageMultiplier"] = m
 	return out
@@ -130,7 +133,7 @@ func _close(alive: bool) -> void:
 	if alive: _take_break(count - 1)
 	for st: Variant in _skill.get("statusEffects", []):
 		if typeof(st) == TYPE_DICTIONARY: (f._statuses["enemy"] as Array).append((st as Dictionary).duplicate())
-	if _damaging: f.relics.on_hit(f, _in)   # Serrated Tsuba: the basic attack makes the enemy Bleed
+	if _damaging: f.relics.on_hit(f, _in, _any_crit, _counter)   # Serrated Tsuba: the basic attack makes the enemy Bleed
 	f.mech.after_skill(f, _in)   # Aldric: what the skill's "bastion" block puts on
 	_extra = PlayerActionResolver._after(f, k, _in, _plan, _ctx, _counter, _damaging) if k != null else 0
 

@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/ac_slam.wav-90c77598598181995be4411c66002655.
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

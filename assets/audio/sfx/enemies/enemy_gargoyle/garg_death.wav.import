@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/garg_death.wav-744528f3b5553e7aed4bf0fecba58a
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

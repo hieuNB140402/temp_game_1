@@ -24,8 +24,8 @@ JOINTS = {"ground": ("", FEET), "pelvis": ("", (66.0, 72.0)), "torso": ("pelvis"
           "shoulder_a": ("torso", (75.0, 46.0)), "arm_a": ("shoulder_a", (82.0, 61.0)), "hand_a": ("arm_a", (77.5, 95.0)),
           "wisp_1": ("shoulder_a", (86.0, 42.0)), "wisp_2": ("shoulder_a", (89.0, 50.0)), "wisp_3": ("shoulder_a", (90.0, 60.0)),
           "shoulder_b": ("torso", (75.0, 46.0)), "upper_b": ("shoulder_b", (81.0, 50.0)), "arm_b": ("upper_b", (90.0, 52.0)), "hand_b": ("arm_b", (98.0, 26.0))}
-POINTS = {"chest": ("torso", (61.0, 57.0)), "core": ("torso", (58.5, 63.5)), "sun": ("sun", (64.0, 24.0)), "sun_mid": ("torso", (64.0, 18.0)), "head_top": ("sun", (64.0, 6.0)), "fist": ("sword", (38.0, 84.0)), "sword_tip": ("sword", (3.0, 114.0)),
-          "sword_mid": ("sword", (20.0, 99.0)), "claw": ("hand_a", (74.0, 110.0)), "palm": ("hand_a", (74.0, 104.0)), "talon_1": ("hand_a", (63.0, 118.0)), "talon_2": ("hand_a", (71.0, 122.0)), "talon_3": ("hand_a", (81.0, 119.0)), "claw_b": ("hand_b", (92.0, 14.0)), "base": ("ground", FEET), "knee": ("ground", (52.0, 120.0)), "sole": ("foot_l", (47.0, 120.0)), "sole_f": ("foot_f", (47.0, 122.0)), "sole_n": ("foot_n", (47.0, 122.0))}
+POINTS = {"slam": ("ground", (0.5, 124.0)), "chest": ("torso", (61.0, 57.0)), "core": ("torso", (58.5, 63.5)), "sun": ("sun", (64.0, 24.0)), "sun_mid": ("torso", (64.0, 18.0)), "head_top": ("sun", (64.0, 6.0)), "fist": ("sword", (38.0, 84.0)), "sword_tip": ("sword", (-5.2, 121.2)),
+          "sword_mid": ("sword", (16.0, 102.6)), "claw": ("hand_a", (74.0, 110.0)), "palm": ("hand_a", (74.0, 104.0)), "talon_1": ("hand_a", (63.0, 118.0)), "talon_2": ("hand_a", (71.0, 122.0)), "talon_3": ("hand_a", (81.0, 119.0)), "claw_b": ("hand_b", (92.0, 14.0)), "base": ("ground", FEET), "knee": ("ground", (52.0, 120.0)), "sole": ("foot_l", (47.0, 120.0)), "sole_f": ("foot_f", (47.0, 122.0)), "sole_n": ("foot_n", (47.0, 122.0))}
 LOOPS = [{"param": "corona", "sheet": VFX + "corona", "at": "sun", "loop": True, "level": True, "z": cut_parts.ORDER_A.index("sun")}, {"param": "blaze", "sheet": VFX + "blade_fire", "at": "fist", "loop": True}, {"param": "blazedown", "sheet": VFX + "blade_fire_down", "at": "fist", "loop": True}]
 ORDER = cut_parts.ORDER_A[:-1] + cut_parts.Z_ARM_B + ["pauldron_l"]
 
@@ -38,7 +38,7 @@ def main() -> None:
     for n in ["ground"] + ORDER:
         par, joint = JOINTS[n]
         if n == "ground": parts.append({"name": n, "texture": "empty.png", "z": 0, "parent": par, "pivot": to_rig(*joint), "origin": to_rig(*joint)}); Image.new("RGBA", (1, 1)).save(out / "empty.png"); continue
-        a = pics[n]; ys, xs = np.nonzero(a[..., 3]); x0, y0 = int(xs.min()), int(ys.min()); c = a[y0:ys.max() + 1, x0:xs.max() + 1]
+        a = pics[n]; ys, xs = np.nonzero(a[..., 3]); x0, y0 = int(xs.min()), int(ys.min()); c = a[y0:ys.max() + 1, x0:xs.max() + 1]; ox, oy = cut_parts.OFF.get(n, (0, 0)); xs, ys, x0, y0 = xs - ox, ys - oy, x0 - ox, y0 - oy
         Image.fromarray(c).resize((c.shape[1] * G, c.shape[0] * G), 0).save(out / f"{n}.png")
         parts.append({"name": n, "texture": f"{n}.png", "z": ORDER.index(n) + (1 if ORDER.index(n) >= ORDER.index("sun") else 0), "parent": par, "pivot": to_rig(*joint), "origin": to_rig(x0, y0)})
         kp.PIXELS[n] = [((x + 0.5 - joint[0]) * G, (y + 1.0 - joint[1]) * G) for x, y in zip(xs.tolist(), ys.tolist())]

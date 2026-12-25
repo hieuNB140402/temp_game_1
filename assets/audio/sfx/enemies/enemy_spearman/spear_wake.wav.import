@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/spear_wake.wav-16964faf71ceb44a65c2295f7f1a81
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

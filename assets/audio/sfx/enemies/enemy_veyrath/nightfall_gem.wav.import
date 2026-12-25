@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/nightfall_gem.wav-f65ba7193dc27f5c3f1a37ed3f4
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

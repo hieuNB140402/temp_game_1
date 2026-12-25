@@ -8,7 +8,7 @@ extends Node
 ##       height, its scythe's point crosses him `travel` s later, and it flies on across the arena.
 ## The defence: a hit's "graveDodge" says how the hero gets clear of it when he dodges: "hop" (straight up, the mist's billow and the
 ## level sweep pass under him), "leap" (up and back, out of the spikes) or "clear" (farther back, and he waits there until the rocks
-## crumble: Vaelor's Void Wave). A parried phantom bursts on his blade. "grave_buffs" (VeyrathGrave): "BUFFS -1 TURN", each buff's turns, and a ring of its colour closing on him.
+## crumble: Vaelor's Void Wave) or "fore" ("clear", but towards the enemy: the wave comes from behind) or "over" (high over a wall of water as it breaks). A parried phantom bursts on his blade. "grave_buffs" (VeyrathGrave): "BUFFS -1 TURN", each buff's turns, and a ring of its colour closing on him.
 ## Attached by PassiveHud for every fight; it shows nothing unless the enemy's attacks use it. A second attach only rebinds the FSM.
 
 const PHANTOM: String = "res://assets/sprites/vfx/enemy_veyrath/grave_reaper"
@@ -124,14 +124,24 @@ func _on_defense(result: String, _dmg: int) -> void:
 
 func _hop(hero: UnitActor, kind: String) -> void:
 	var home: Vector2 = hero._home_pos
+	if kind == "over":
+		var up: Tween = hero.create_tween()
+		hero.adopt_action_tween(up)
+		hero.position = home
+		up.tween_property(hero, "position:y", home.y - 400.0, 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		up.tween_property(hero, "position:y", home.y - 425.0, 0.16).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		up.tween_property(hero, "position:y", home.y, 0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		up.tween_callback(hero.set_pose.bind("idle"))
+		return
 	var leap: bool = kind != "hop"
-	var clear: bool = kind == "clear"
+	var clear: bool = kind in ["clear", "fore"]
+	var side: float = 1.0 if kind == "fore" else -1.0
 	var tw: Tween = hero.create_tween()
 	hero.adopt_action_tween(tw)
 	hero.position = home
 	tw.set_parallel(true)
 	tw.tween_property(hero, "position:y", home.y - (95.0 if leap else 125.0), 0.14).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	tw.tween_property(hero, "position:x", home.x - (168.0 if clear else (130.0 if leap else 20.0)), 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.tween_property(hero, "position:x", home.x + side * ((230.0 if side > 0.0 else 168.0) if clear else (130.0 if leap else 20.0)), 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	if not clear: tw.chain().tween_interval(maxf(0.01, float(fsm.timing.good_lead_ms) / 1000.0 - 0.18))   # pressed early, he stays up until the blow is past
 	tw.chain().tween_property(hero, "position:y", home.y, 0.13).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	tw.chain().tween_interval(0.36 if clear else 0.12)

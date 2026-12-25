@@ -168,7 +168,7 @@ func test_pools() -> void:
 	var modes: Dictionary = _json("res://data/modes.json")
 	var lists: Array = [modes["trial"]["pools"]["NORMAL"], modes["abyss"]["pools"]["NORMAL"]]
 	for t: Variant in modes["treasure"]["tiers"]: lists.append((t as Dictionary)["pools"]["NORMAL"])
-	chk("so do the modes' normal pools, with the Eclipsed Knight", lists.size() == 5 and lists.all(func(l: Variant) -> bool: return (l as Array) == six + ["enemy_eclipsed_knight"]))
+	chk("so do the modes' normal pools, with the Eclipsed Knight", lists.size() == 5 and lists.all(func(l: Variant) -> bool: return (l as Array) == six + ["enemy_eclipsed_knight", "enemy_sunpiercer", "enemy_bloodmail"]))
 	var em: Node = root.get_node("ExpeditionManager")
 	var seen: int = 0
 	for i: int in range(80):

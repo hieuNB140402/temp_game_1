@@ -937,7 +937,7 @@
             "gold": 2970
           },
           "pos": [3, 3],
-          "desc": "She lets the Ashen Pit in. Her HP drops to half and cannot be healed above it. To the end of the fight: +35% damage and 1.5% of her HP healed by every attack, but she takes 50% more damage. Each 1% of HP healed above half becomes 2% more damage, at most 50% in all. At half HP she changes by herself; once changed, this skill is locked."
+          "desc": "She lets the Ashen Pit in. Her HP drops to half and cannot be healed above it. To the end of the run: +35% damage and 1.5% of her HP healed by every attack, but she takes 50% more damage. Each 1% of HP healed above half becomes 2% more damage, at most 50% in all. At half HP she changes by herself; once changed, this skill is locked."
         }
       ]
     }

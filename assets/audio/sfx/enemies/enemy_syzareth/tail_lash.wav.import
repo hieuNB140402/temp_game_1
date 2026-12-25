@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/tail_lash.wav-bd3d0c043124d3bda8265302c6b8f6b
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

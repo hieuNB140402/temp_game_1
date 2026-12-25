@@ -139,7 +139,7 @@ func _process(delta: float) -> void:
 		return
 	var h: Dictionary = a["halves"] as Dictionary
 	var t: float = rig.time
-	var at: Callable = func(key: String) -> float: return float(rig._sample(h[key] as Array, t, 1.0, false, [])[0])
+	var at: Callable = func(key: String) -> float: return RigPose.value(h[key] as Array, t, 1.0, false)
 	var cut: float = at.call("cut")
 	if cut > 0.0 and cut < 1.0 and not _seam and not _apart:
 		_seam = true

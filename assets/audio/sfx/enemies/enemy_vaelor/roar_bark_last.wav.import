@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/roar_bark_last.wav-0b7830c949374cad689c1008e4
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/jaws.wav-0d1eb2cd8380546bf2897e57d2e3d3bc.sam
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

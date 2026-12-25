@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/hunt_crawl.wav-868a93ebc8319f28a30e39df43ebfc
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

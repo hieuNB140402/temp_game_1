@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/death_knee.wav-ffe8f71f26000421a845f31db6d4f6
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

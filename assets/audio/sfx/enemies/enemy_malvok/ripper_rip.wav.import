@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/ripper_rip.wav-010b68405608c0f5993f7fa75a5396
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

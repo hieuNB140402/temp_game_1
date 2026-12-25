@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/hands_in.wav-cc6ef4be0ed2787f4d10b5c07ab690c7
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

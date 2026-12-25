@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/vey_fall.wav-381b328bb1a03a1b44a57f40baf32cc2
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

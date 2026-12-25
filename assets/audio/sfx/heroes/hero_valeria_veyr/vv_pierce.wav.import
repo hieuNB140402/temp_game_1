@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/vv_pierce.wav-606c3a8ffcb30e04241d301003909d0
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

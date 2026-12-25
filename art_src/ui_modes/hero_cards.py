@@ -74,12 +74,7 @@ def valeria():   # a broken church window over a red sky
         lead = (np.abs(X - cx) < 1) | ((Y - top) % 17 < 1) | (np.hypot(X - cx, Y - top - w) > w - 1.6) & (Y <= top + w)
         lead &= noise(43, 9) < .66
         f = np.where(arch, np.where(lead, .12, .34 + .34 * around(CX, 70, 46) + .16 * (noise(42, 10, .5) - .5)), f)
-    v = Image.open(f"{PROJECT}/art_src/hero_valeria/source/mortal.png").convert("RGBA").resize((80, 80), Image.BOX)
-    v = np.array(v).astype(float); v[..., 3] = np.where(v[..., 3] > 110, 255, 0)
-    parts, many = ndimage.label(v[..., 3] > 0, np.ones((3, 3)))   # a loose dot beside her foot stays out
-    v[parts != 1 + np.argmax(ndimage.sum(v[..., 3] > 0, parts, range(1, many + 1))), 3] = 0
-    ys, xs = np.where(v[..., 3] > 0); v = v[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
-    return scene(ground(f), "0c0608 1c0b10 34101a 551826 7c2534 a63f48 cf7467 efb79a"), stand(v, "ffa08c", "0c0608", 1.2)
+    return scene(ground(f), "0c0608 1c0b10 34101a 551826 7c2534 a63f48 cf7467 efb79a"), stand(pic("art_src/hero_valeria/portraits/mortal.png"), "ffa08c", "0c0608", 1.2)
 
 
 sheet = Image.new("RGBA", (W * 4, H))

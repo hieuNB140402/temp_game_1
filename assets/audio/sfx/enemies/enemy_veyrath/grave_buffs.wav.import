@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/grave_buffs.wav-48c6b88efd0bb55f0635f178fcd19
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

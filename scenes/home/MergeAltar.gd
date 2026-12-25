@@ -128,6 +128,12 @@ func show_pick(items: Array[Dictionary], worn: Dictionary, keep_id: String, out:
 	var stats := PackedStringArray()
 	for r: Dictionary in GearInfo.rows(out): stats.append("%s +%s" % [Loc.t(str(r["label"])), GearInfo.fmt(str(r["kind"]), float(r["value"]))])
 	_words.add_child(ArchiveArt.text("   ".join(stats), 27, UiKit.CREAM, true, true))
+	var sig: VBoxContainer = GearSignature.box(out)
+	if sig != null:
+		(sig.get_node("Name") as Label).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		(sig.get_node("Name") as Label).add_theme_font_size_override("font_size", 27)
+		(sig.get_node("Text") as RichTextLabel).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_words.add_child(sig)
 
 
 ## The embers from each filled place to the result, brighter as they come near.

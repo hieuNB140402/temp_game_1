@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/wl_throw.wav-e428844f32ef56e41d38ce617b6dee04
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

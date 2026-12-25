@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/ac_moon.wav-044e4f16c238051c893fd70d993b0a68.
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

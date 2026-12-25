@@ -83,7 +83,20 @@
     }
    },
    "name": "Bloodcore Longsword",
-   "vi": "Trường Kiếm Huyết Tinh"
+   "vi": "Trường Kiếm Huyết Tinh",
+   "signature": {
+    "id": "BLOOD_OATH",
+    "name": "Blood Oath",
+    "vi": "Huyết Thệ",
+    "desc": "After a Perfect Parry, your next skill deals {v} more damage.",
+    "viDesc": "Sau khi Đỡ Hoàn hảo, chiêu kế tiếp gây thêm {v} sát thương.",
+    "byRank": {
+     "S": 0.2,
+     "SS": 0.28,
+     "SSS": 0.38
+    },
+    "fixed": {}
+   }
   },
   "katana": {
    "slot": "WEAPON",
@@ -115,7 +128,22 @@
     }
    },
    "name": "Crimson Moon Katana",
-   "vi": "Katana Huyết Nguyệt"
+   "vi": "Katana Huyết Nguyệt",
+   "signature": {
+    "id": "MOONWOUND",
+    "name": "Moonwound",
+    "vi": "Nguyệt Thương",
+    "desc": "A critical hit makes the enemy Bleed: {v} of your ATK each turn for 2 turns.",
+    "viDesc": "Đòn chí mạng làm địch Chảy máu: mỗi lượt {v} ATK, trong 2 lượt.",
+    "byRank": {
+     "S": 0.1,
+     "SS": 0.14,
+     "SSS": 0.2
+    },
+    "fixed": {
+     "turns": 2
+    }
+   }
   },
   "grimoire": {
    "slot": "WEAPON",
@@ -150,7 +178,22 @@
     }
    },
    "name": "Violet Flame Grimoire",
-   "vi": "Ma Thư Tử Diễm"
+   "vi": "Ma Thư Tử Diễm",
+   "signature": {
+    "id": "LINGERING_FLAME",
+    "name": "Lingering Flame",
+    "vi": "Dư Hỏa",
+    "desc": "A skill that costs 4 AP or more gives 1 AP back, once every {v} turns.",
+    "viDesc": "Chiêu tốn từ 4 AP trở lên hoàn lại 1 AP, mỗi {v} lượt một lần.",
+    "byRank": {
+     "S": 3,
+     "SS": 2,
+     "SSS": 1
+    },
+    "fixed": {
+     "cost": 4
+    }
+   }
   },
   "spear": {
    "slot": "WEAPON",
@@ -182,7 +225,20 @@
     }
    },
    "name": "Thornspire Spear",
-   "vi": "Thương Gai Huyết Kỳ"
+   "vi": "Thương Gai Huyết Kỳ",
+   "signature": {
+    "id": "HEARTPIERCER",
+    "name": "Heartpiercer",
+    "vi": "Xuyên Tâm",
+    "desc": "You deal {v} more damage to a Staggered enemy.",
+    "viDesc": "Gây thêm {v} sát thương lên địch đang Choáng.",
+    "byRank": {
+     "S": 0.18,
+     "SS": 0.26,
+     "SSS": 0.35
+    },
+    "fixed": {}
+   }
   },
   "ruby_ring": {
    "slot": "RING",
@@ -206,7 +262,22 @@
     }
    },
    "name": "Blood Ruby Ring",
-   "vi": "Nhẫn Huyết Ngọc"
+   "vi": "Nhẫn Huyết Ngọc",
+   "signature": {
+    "id": "BLOODTHIRST",
+    "name": "Bloodthirst",
+    "vi": "Khát Huyết",
+    "desc": "Under 50% HP, you deal {v} more damage.",
+    "viDesc": "Khi HP dưới 50%, gây thêm {v} sát thương.",
+    "byRank": {
+     "S": 0.2,
+     "SS": 0.3,
+     "SSS": 0.4
+    },
+    "fixed": {
+     "under": 0.5
+    }
+   }
   },
   "sapphire_ring": {
    "slot": "RING",
@@ -232,7 +303,22 @@
     }
    },
    "name": "Azure Star Ring",
-   "vi": "Nhẫn Lam Tinh"
+   "vi": "Nhẫn Lam Tinh",
+   "signature": {
+    "id": "STAR_CLUSTER",
+    "name": "Star Cluster",
+    "vi": "Tinh Tụ",
+    "desc": "Each Perfect Parry or Dodge adds {v} damage, 5 times at most. A hit taken ends it.",
+    "viDesc": "Mỗi lần Đỡ hoặc Né Hoàn hảo cộng {v} sát thương, tối đa 5 lần. Trúng đòn thì mất hết.",
+    "byRank": {
+     "S": 0.02,
+     "SS": 0.03,
+     "SSS": 0.04
+    },
+    "fixed": {
+     "most": 5
+    }
+   }
   },
   "pendant": {
    "slot": "RING",
@@ -259,7 +345,22 @@
     }
    },
    "name": "Abyss Pendant",
-   "vi": "Dây Chuyền Vực Thẳm"
+   "vi": "Dây Chuyền Vực Thẳm",
+   "signature": {
+    "id": "ABYSS_CALL",
+    "name": "Call of the Abyss",
+    "vi": "Vực Gọi",
+    "desc": "You deal {v} more damage to an enemy under 35% HP.",
+    "viDesc": "Gây thêm {v} sát thương lên địch dưới 35% HP.",
+    "byRank": {
+     "S": 0.12,
+     "SS": 0.18,
+     "SSS": 0.25
+    },
+    "fixed": {
+     "under": 0.35
+    }
+   }
   },
   "bracelet": {
    "slot": "RING",
@@ -290,7 +391,20 @@
     }
    },
    "name": "Thornveil Bracelet",
-   "vi": "Vòng Tay Gai Tím"
+   "vi": "Vòng Tay Gai Tím",
+   "signature": {
+    "id": "VIOLET_THORNS",
+    "name": "Violet Thorns",
+    "vi": "Gai Tím",
+    "desc": "A Perfect Dodge strikes the enemy for {v} of your ATK.",
+    "viDesc": "Né Hoàn hảo đánh lại địch {v} ATK.",
+    "byRank": {
+     "S": 0.04,
+     "SS": 0.06,
+     "SSS": 0.08
+    },
+    "fixed": {}
+   }
   },
   "seal": {
    "slot": "TALISMAN",
@@ -317,7 +431,22 @@
     }
    },
    "name": "Fury Seal",
-   "vi": "Bùa Cuồng Nộ"
+   "vi": "Bùa Cuồng Nộ",
+   "signature": {
+    "id": "RISING_FURY",
+    "name": "Rising Fury",
+    "vi": "Cuồng Nộ",
+    "desc": "Each of your turns adds {v} damage, 5 turns at most.",
+    "viDesc": "Mỗi lượt của bạn cộng {v} sát thương, tối đa 5 lượt.",
+    "byRank": {
+     "S": 0.01,
+     "SS": 0.02,
+     "SSS": 0.03
+    },
+    "fixed": {
+     "most": 5
+    }
+   }
   },
   "scroll": {
    "slot": "TALISMAN",
@@ -341,7 +470,20 @@
     }
    },
    "name": "Breaker Scroll",
-   "vi": "Quyển Trục Phá Thế"
+   "vi": "Quyển Trục Phá Thế",
+   "signature": {
+    "id": "BROKEN_GUARD",
+    "name": "Broken Guard",
+    "vi": "Phá Thế",
+    "desc": "When the enemy is Staggered, gain {v} AP.",
+    "viDesc": "Khi địch bị Choáng, nhận {v} AP.",
+    "byRank": {
+     "S": 1,
+     "SS": 2,
+     "SSS": 3
+    },
+    "fixed": {}
+   }
   },
   "soulstone": {
    "slot": "TALISMAN",
@@ -374,7 +516,20 @@
     }
    },
    "name": "Soulflame Stone",
-   "vi": "Đá Hồn Hỏa"
+   "vi": "Đá Hồn Hỏa",
+   "signature": {
+    "id": "SOUL_DRAIN",
+    "name": "Soul Drain",
+    "vi": "Hút Hồn",
+    "desc": "When an enemy falls, heal {v} of your Max HP and carry 1 more AP into the next fight.",
+    "viDesc": "Khi hạ địch, hồi {v} HP tối đa và mang thêm 1 AP sang trận sau.",
+    "byRank": {
+     "S": 0.01,
+     "SS": 0.02,
+     "SSS": 0.03
+    },
+    "fixed": {}
+   }
   },
   "taiji": {
    "slot": "TALISMAN",
@@ -406,7 +561,20 @@
     }
    },
    "name": "Yin Yang Charm",
-   "vi": "Ngọc Bội Thái Cực"
+   "vi": "Ngọc Bội Thái Cực",
+   "signature": {
+    "id": "YIN_YANG",
+    "name": "Yin and Yang",
+    "vi": "Thái Cực",
+    "desc": "Every {v} hits you parry or dodge give 1 AP.",
+    "viDesc": "Cứ đỡ hoặc né được {v} đòn thì nhận 1 AP.",
+    "byRank": {
+     "S": 7,
+     "SS": 6,
+     "SSS": 5
+    },
+    "fixed": {}
+   }
   },
   "plate": {
    "slot": "ARMOR",
@@ -435,7 +603,22 @@
     }
    },
    "name": "Bloodguard Plate",
-   "vi": "Giáp Huyết Vệ"
+   "vi": "Giáp Huyết Vệ",
+   "signature": {
+    "id": "BLOOD_WARD",
+    "name": "Blood Ward",
+    "vi": "Huyết Thuẫn",
+    "desc": "Once a fight, when your HP falls under 30%, gain a shield of {v} of your Max HP.",
+    "viDesc": "Một lần mỗi trận, khi HP xuống dưới 30%, nhận khiên bằng {v} HP tối đa.",
+    "byRank": {
+     "S": 0.12,
+     "SS": 0.18,
+     "SSS": 0.25
+    },
+    "fixed": {
+     "under": 0.3
+    }
+   }
   },
   "cloak": {
    "slot": "ARMOR",
@@ -467,7 +650,20 @@
     }
    },
    "name": "Nightveil Cloak",
-   "vi": "Áo Choàng Dạ Ảnh"
+   "vi": "Áo Choàng Dạ Ảnh",
+   "signature": {
+    "id": "NIGHT_COVER",
+    "name": "Night Cover",
+    "vi": "Dạ Ẩn",
+    "desc": "After a Perfect Dodge, the next hit you take deals {v} less damage.",
+    "viDesc": "Sau khi Né Hoàn hảo, đòn trúng kế tiếp giảm {v} sát thương.",
+    "byRank": {
+     "S": 0.08,
+     "SS": 0.12,
+     "SSS": 0.16
+    },
+    "fixed": {}
+   }
   },
   "vestment": {
    "slot": "ARMOR",
@@ -494,7 +690,20 @@
     }
    },
    "name": "Sanctum Vestment",
-   "vi": "Thánh Bào Hoàng Kim"
+   "vi": "Thánh Bào Hoàng Kim",
+   "signature": {
+    "id": "SANCTUM_GRACE",
+    "name": "Sanctum Grace",
+    "vi": "Thánh Ân",
+    "desc": "At the start of your turn, heal {v} of the HP you have lost.",
+    "viDesc": "Đầu lượt của bạn, hồi {v} lượng HP đã mất.",
+    "byRank": {
+     "S": 0.01,
+     "SS": 0.015,
+     "SSS": 0.02
+    },
+    "fixed": {}
+   }
   },
   "warplate": {
    "slot": "ARMOR",
@@ -526,7 +735,20 @@
     }
    },
    "name": "Dreadspike Warplate",
-   "vi": "Chiến Giáp Gai Quỷ"
+   "vi": "Chiến Giáp Gai Quỷ",
+   "signature": {
+    "id": "DEMON_THORNS",
+    "name": "Demon Thorns",
+    "vi": "Gai Quỷ",
+    "desc": "Every parry strikes back for {v} of your ATK.",
+    "viDesc": "Mỗi lần đỡ được, gai đâm lại địch {v} ATK.",
+    "byRank": {
+     "S": 0.25,
+     "SS": 0.4,
+     "SSS": 0.6
+    },
+    "fixed": {}
+   }
   }
  }
 }

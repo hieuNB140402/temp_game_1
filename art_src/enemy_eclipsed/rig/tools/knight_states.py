@@ -4,7 +4,8 @@ import math
 
 from knight_pose import clip, pulse
 
-STUNNED_SEC, DEATH_SEC = 2.4, 3.2
+STUNNED_SEC = 2.4
+SWALLOW, SUN_HOLD = 1.36, (10.0, -312.0)   # the death: when the eclipse begins to eat him (fx/swallow.py is painted from this pose), and where it hangs, from the ground point
 STAB = (326.0, 770.0)
 # on one knee, hanging on the sword stuck in front of him; the claw lies on the stones, the sun has sunk into the collar
 KNEEL = {"kr": -1.0, "short": 1, "pel": (10, 92, 0), "tor": -9, "sun": (-5, 11, 0), "tip": STAB, "bw": -55, "fa": (-20, 6, 58), "cape": 9, "rags": -14, "talon": -22, "tab": 6, "lf": (-26, 0, 0), "rf": (-7, -4, -8), "w": -12}
@@ -28,23 +29,29 @@ def stuck(end: float, a: float, b: float) -> dict:
 
 
 def hurt(rig) -> dict:
-    """The blow drives the chest back; the sun, that hangs on nothing, stays behind a moment and is thrown after him; he catches himself on the front foot."""
-    hit = {"pel": (18, 5, 4), "tor": 11, "sun": (-13, 5, 0), "hand": (24, -22), "bw": 22, "fa": (-16, -18, -14), "cape": -12, "rags": -20, "talon": -24, "tab": 14, "lf": (10, -8, -8), "rf": (20, 0, 0), "pau": 8, "w": 18}
-    skid = {"pel": (24, 12, 2), "tor": 5, "sun": (9, -7, 0), "hand": (26, -8), "bw": 8, "fa": (-6, 6, 12), "cape": 4, "rags": 8, "talon": 12, "tab": -6, "lf": (18, 0, 0), "rf": (22, 0, 0), "w": -10}
-    low = {"pel": (10, 13, -1), "tor": -6, "sun": (-4, 3, 0), "hand": (4, 6), "bw": -5, "fa": (5, 6, 10), "cape": 6, "rags": 12, "talon": 16, "tab": -4, "lf": (6, 0, 0), "rf": (10, 0, 0), "w": -4}
-    return clip(rig, "hurt", [(0.0, {}, "s"), (0.07, hit, "o"), (0.12, dict(hit, pel=(21, 7, 4), sun=(-9, 3, 0)), "l"), (0.24, skid, "s"), (0.38, low, "s"), (0.58, {}, "s")], {"chips": pulse(0.58, (0.015, 0.08))})
+    """The blow folds him: the chest is thrown back over the hips, the sword arm flies up, the front foot leaves the stones; the sun, that hangs on nothing, stays where it was and is then snapped
+    after him past its place; both heels plough the stones, he sinks deep into the knees, the sword's point comes down and he shoves himself back up."""
+    hit = {"pel": (22, -2, 7), "tor": 19, "sun": (-30, 10, 0), "hand": (34, -44), "bw": 40, "fa": (-28, -34, -26), "cape": -20, "rags": -32, "talon": -36, "tab": 22, "lf": (10, -16, -14), "rf": (18, 0, 0), "pau": 14, "w": 26}
+    fly = dict(hit, pel=(34, 2, 8), tor=22, sun=(-22, 6, 0), hand=(40, -52), bw=48, lf=(22, -12, -10), rf=(30, 0, 0), cape=-24, rags=-38)
+    skid = {"pel": (42, 20, 1), "tor": 4, "sun": (20, -16, 0), "hand": (32, -14), "bw": 14, "fa": (-4, 14, 22), "cape": 8, "rags": 16, "talon": 22, "tab": -12, "lf": (32, 0, 0), "rf": (42, 0, 0), "pau": -5, "w": -16}
+    sink = {"pel": (34, 26, -3), "tor": -13, "sun": (4, 8, 0), "hand": (14, 6), "bw": -4, "fa": (8, 12, 20), "cape": 12, "rags": 20, "talon": 24, "tab": -8, "lf": (24, 0, 0), "rf": (36, 0, 0), "w": -8}
+    push = {"pel": (10, 6, 0), "tor": -7, "sun": (-6, 2, 0), "bw": -2, "fa": (3, 4, 8), "cape": -4, "rags": -6, "talon": -8, "tab": 4, "lf": (4, 0, 0), "rf": (10, 0, 0), "w": 5}
+    return clip(rig, "hurt", [(0.0, {}, "s"), (0.05, hit, "o"), (0.11, fly, "l"), (0.21, skid, "o"), (0.31, sink, "s"), (0.46, push, "s"), (0.58, {}, "s")], {"chips": pulse(0.58, (0.015, 0.08)), "skid": pulse(0.58, (0.13, 0.19))})
 
 
-REEL = {"pel": (22, 0, 7), "tor": 16, "sun": (-18, 6, 0), "hand": (30, -40), "bw": 46, "fa": (-26, -30, -22), "cape": -18, "rags": -28, "talon": -34, "tab": 18, "lf": (8, -12, -10), "rf": (20, 0, 0), "pau": 10, "w": 24}
-SWAY = {"pel": (30, 10, 3), "tor": 6, "sun": (12, -10, 0), "hand": (26, -34), "bw": 18, "fa": (-8, 4, 10), "cape": 5, "rags": 8, "talon": 12, "tab": -8, "lf": (22, 0, 0), "rf": (46, 0, 0), "w": -8}
-DROP = {"kr": -1.0, "short": 0, "pel": (18, 46, -2), "tor": -9, "sun": (4, -10, 0), "tip": (STAB[0], STAB[1] - 8), "bw": -46, "fa": (-10, 4, 24), "cape": -8, "rags": -14, "talon": -18, "tab": 4, "lf": (-6, 0, 0), "rf": (22, -3, -8), "w": 10}
-LAND = dict(KNEEL, pel=(8, 95, -1), tor=-14, sun=(-9, 20, 0), cape=2, rags=4, talon=6)
+REEL = {"pel": (26, -4, 9), "tor": 23, "sun": (-34, 10, 0), "hand": (38, -58), "bw": 62, "fa": (-34, -44, -30), "cape": -22, "rags": -36, "talon": -40, "tab": 24, "lf": (12, -20, -16), "rf": (18, 0, 0), "pau": 15, "w": 28}
+SWAY = {"pel": (46, 8, 4), "tor": 12, "sun": (22, -20, 0), "hand": (36, -70), "bw": 40, "fa": (-14, -14, 4), "cape": 8, "rags": 14, "talon": 18, "tab": -12, "lf": (34, 0, 0), "rf": (62, 0, 0), "w": -14}
+HEAVE = {"kr": -1.0, "short": 0, "pel": (30, 22, -1), "tor": 7, "sun": (10, -22, 0), "tip": (STAB[0] + 6, STAB[1] - 96), "bw": -44, "fa": (-20, -20, 12), "cape": -12, "rags": -20, "talon": -24, "tab": 8, "lf": (0, -10, -6), "rf": (40, -3, -8), "w": 14}
+DROP = {"kr": -1.0, "short": 0, "pel": (14, 60, -3), "tor": -16, "sun": (6, -26, 0), "tip": STAB, "bw": -50, "fa": (-4, 14, 34), "cape": -14, "rags": -24, "talon": -28, "tab": 6, "lf": (-22, 0, 0), "rf": (8, -3, -8), "w": 16}
+LAND = dict(KNEEL, pel=(5, 98, -2), tor=-19, sun=(-12, 30, 0), cape=0, rags=6, talon=10, fa=(-12, 14, 66))
 
 
 def stagger(rig) -> dict:
-    """His guard breaks: flung upright, a stumble back, the sword bites into the stones and the knee follows; the eclipse drops into the collar and gutters."""
-    keys = [(0.0, {}, "s"), (0.09, REEL, "o"), (0.2, dict(REEL, pel=(26, 2, 7), sun=(-12, 2, 0)), "l"), (0.4, SWAY, "s"), (0.54, DROP, "i"), (0.64, LAND, "i"), (0.8, dict(KNEEL, pel=(10, 89, 0), sun=(-4, 6, 0)), "o"), (1.0, KNEEL, "s")]
-    return clip(rig, "stagger", keys, {**full(1.0, (0.62, 1.0)), **stuck(1.0, 0.47, 1.0), "chips": pulse(1.0, (0.015, 0.08)), "crack": pulse(1.0, (0.55, 0.62)), "dust": pulse(1.0, (0.64, 0.7))}, nxt="stunned")
+    """His guard breaks: flung open, two heels ploughing, he hangs a moment off his balance; heaves the greatsword up and drives it into the stones with all that is left, the knee crashes down after it;
+    the eclipse drops into the collar like a stone into a well and gutters."""
+    keys = [(0.0, {}, "s"), (0.06, REEL, "o"), (0.14, dict(REEL, pel=(36, 0, 9), sun=(-22, 4, 0), hand=(42, -66)), "l"), (0.3, SWAY, "s"), (0.42, HEAVE, "s"), (0.47, dict(HEAVE, pel=(32, 20, 0), tor=9), "o"), (0.53, DROP, "i"), (0.6, LAND, "i"),
+            (0.74, dict(KNEEL, pel=(12, 86, 1), tor=-5, sun=(-1, 0, 0)), "o"), (0.88, dict(KNEEL, pel=(9, 94, 0), tor=-11, sun=(-7, 14, 0)), "s"), (1.0, KNEEL, "s")]
+    return clip(rig, "stagger", keys, {**full(1.0, (0.58, 1.0)), **stuck(1.0, 0.45, 1.0), "chips": pulse(1.0, (0.015, 0.08)), "skid": pulse(1.0, (0.12, 0.18)), "crack": pulse(1.0, (0.53, 0.6)), "dust": pulse(1.0, (0.6, 0.66))}, nxt="stunned")
 
 
 def _sway(t: float, s: dict) -> dict:
@@ -61,48 +68,51 @@ START = _sway(0.0, dict(KNEEL))
 
 
 def hurt_stunned(rig) -> dict:
-    jolt = dict(KNEEL, pel=(15, 86, 3), tor=2, sun=(-14, 6, 0), bw=-51, fa=(-30, -2, 48), cape=-4, rags=-26, talon=-34)
-    return clip(rig, "hurt_stunned", [(0.0, START, "s"), (0.07, jolt, "o"), (0.14, dict(jolt, pel=(16, 88, 3), sun=(-6, 4, 0)), "l"), (0.28, dict(KNEEL, pel=(9, 94, -1), tor=-13, sun=(-8, 17, 0)), "s"), (0.42, START, "s")],
+    jolt = dict(KNEEL, pel=(20, 80, 5), tor=9, sun=(-26, 4, 0), bw=-46, fa=(-40, -10, 36), cape=-14, rags=-38, talon=-46, pau=10)
+    return clip(rig, "hurt_stunned", [(0.0, START, "s"), (0.05, jolt, "o"), (0.11, dict(jolt, pel=(23, 81, 5), sun=(-14, 2, 0)), "l"), (0.25, dict(KNEEL, pel=(6, 97, -2), tor=-17, sun=(-2, 24, 0), cape=14, rags=2), "s"), (0.42, START, "s")],
                 {**full(0.42, (0, 0.42)), **stuck(0.42, 0, 0.42), "chips": pulse(0.42, (0.015, 0.08))}, nxt="stunned")
 
 
 def recover(rig) -> dict:
-    """The sun climbs out of the collar and catches fire again; he heaves himself up on the hilt, rips the sword free and levels it."""
-    brace = dict(KNEEL, pel=(4, 94, -2), tor=-15, sun=(-7, 16, 0), bw=-57, cape=12)
-    rise = {"kr": -1.0, "pel": (6, 30, 0), "tor": -6, "sun": (2, -10, 0), "tip": STAB, "bw": -48, "fa": (4, 4, 14), "cape": -8, "rags": -14, "talon": -18, "tab": 8, "lf": (-24, 0, 0), "rf": (6, 0, -4), "w": 14}
-    rip = {"kr": -1.0, "pel": (10, 4, 2), "tor": 8, "sun": (-6, -8, 0), "hand": (10, -48), "bw": 24, "fa": (-18, -20, -14), "cape": -14, "rags": -22, "talon": -26, "tab": 12, "lf": (-20, 0, 0), "rf": (17, 0, 0), "w": 18}
-    set_ = {"pel": (2, 11, -1), "tor": -6, "sun": (-3, 4, 0), "hand": (-4, 2), "bw": 3, "fa": (3, 5, 10), "cape": 6, "rags": 10, "talon": 13, "tab": -5, "lf": (-8, 0, 0), "rf": (4, 0, 0), "w": -5}
-    return clip(rig, "recover", [(0.0, START, "s"), (0.14, brace, "s"), (0.36, rise, "o"), (0.44, dict(rise, pel=(8, 26, 1)), "s"), (0.56, rip, "o"), (0.72, set_, "s"), (0.95, {}, "s")],
-                {**full(0.95, (0, 0.3)), **stuck(0.95, 0, 0.47), "crack": pulse(0.95, (0.45, 0.52))}, nxt="idle")
+    """The collar draws the light of the place in; the sun climbs out of it and catches fire again. He gathers himself low over the hilt, drives up with both legs and tears the greatsword out of the stones:
+    it flies up past his shoulder with the splinters after it, its weight takes him back a step; he brings it down and its point strikes the stones: on guard."""
+    brace = dict(KNEEL, pel=(2, 98, -3), tor=-20, sun=(-10, 24, 0), bw=-60, cape=15, rags=-4, talon=-12, fa=(-10, 14, 66))
+    lift = dict(KNEEL, pel=(6, 88, -1), tor=-12, sun=(2, -16, 0), cape=2, rags=-22, talon=-30)
+    rise = {"kr": -1.0, "pel": (4, 34, -2), "tor": -15, "sun": (4, -14, 0), "tip": STAB, "bw": -50, "fa": (6, 10, 24), "cape": -10, "rags": -18, "talon": -22, "tab": 8, "lf": (-24, 0, 0), "rf": (0, 0, -4), "w": 14}
+    rip = {"kr": -1.0, "pel": (20, -4, 6), "tor": 17, "sun": (-20, -6, 0), "hand": (18, -92), "bw": 78, "fa": (-30, -34, -20), "cape": -22, "rags": -34, "talon": -38, "tab": 18, "lf": (-16, -6, -8), "rf": (24, 0, 0), "pau": 12, "w": 26}
+    over = dict(rip, pel=(28, 4, 5), tor=13, sun=(-4, -14, 0), hand=(22, -86), bw=84, lf=(-8, 0, 0), rf=(30, 0, 0), cape=-8, rags=-12)
+    set_ = {"pel": (2, 20, -3), "tor": -13, "sun": (-6, 10, 0), "hand": (-2, -6), "bw": 1, "fa": (7, 12, 20), "cape": 12, "rags": 20, "talon": 24, "tab": -9, "lf": (-6, 0, 0), "rf": (6, 0, 0), "w": -10}
+    return clip(rig, "recover", [(0.0, START, "s"), (0.12, brace, "s"), (0.23, lift, "o"), (0.37, rise, "s"), (0.42, dict(rise, pel=(2, 38, -3), tor=-18), "s"), (0.5, rip, "o"), (0.6, over, "s"), (0.7, set_, "i"), (0.8, dict(set_, pel=(3, 8, -1), tor=-5, bw=0, hand=(0, 2)), "o"), (0.95, {}, "s")],
+                {**full(0.95, (0, 0.24)), **stuck(0.95, 0, 0.44), "relit": pulse(0.95, (0.04, 0.12)), "rip": pulse(0.95, (0.44, 0.5)), "settle": pulse(0.95, (0.7, 0.76))}, nxt="idle")
 
 
 def defeated(rig) -> dict:
-    """He falls on the sword; the claw goes up to the sun as if to hold it in its place, but the eclipse passes: it swells, closes on itself and is gone. What it wore, an empty suit
-    of plate, sinks onto the hilt and burns to ash."""
-    reach = dict(KNEEL, set="b", pel=(8, 86, 0), tor=-2, sun=(0, -2, 0), fa=(0, 0, 0), bw=-52, cape=-5, rags=-8, talon=-12, w=12)
-    grip = dict(reach, pel=(8, 88, 0), tor=-4, fa=(-7, -9, -8))
-    empty = dict(KNEEL, nosun=1, pel=(8, 93, 0), tor=-15, bw=-57, fa=(-14, 10, 62), cape=12, rags=-14, talon=-22, w=-20)
-    still = dict(empty, pel=(8, 95, 0), tor=-19, fa=(-12, 14, 66), cape=15)
-    d = DEATH_SEC
-    keys = [(0.0, {}, "s"), (0.1, REEL, "o"), (0.24, dict(REEL, pel=(28, 3, 8), sun=(-12, 2, 0)), "l"), (0.5, DROP, "i"), (0.6, LAND, "i"), (0.8, dict(KNEEL, pel=(10, 89, 0)), "s"), (0.94, dict(KNEEL, pel=(9, 88, 0), fa=(-34, -26, 20)), "q"), (0.96, dict(reach, fa=(26, 34, 10)), "l"),
-            (1.16, reach, "o"), (1.5, dict(grip, nosun=0), "s"), (1.52, dict(grip, nosun=1), "l"), (2.0, dict(grip, nosun=1, tor=-6, fa=(-3, -14, -16)), "s"), (2.1, dict(grip, nosun=1, tor=-8, fa=(24, 46, 10)), "i"), (2.12, dict(empty, pel=(8, 89, 0), tor=-9, fa=(-44, -26, 10)), "l"), (2.26, empty, "i"), (2.36, dict(empty, pel=(8, 91, 0), tor=-14), "o"), (2.6, still, "s"), (d, still, "l")]
+    """He falls on the sword as when he staggers, but the claw goes up to the sun to hold it in its place. The eclipse passes all the same, and it takes him along: it swells over him, tears him off his knee
+    by the claw and the cloak, and winds him in, plate, bone and at the last the greatsword out of the stones; then it closes on itself, and a last bead snaps out."""
+    d = 2.4; g = SWALLOW
+    wind = dict(KNEEL, pel=(9, 90, 0), tor=-13, sun=(-6, 12, 0), fa=(-36, -30, 18), cape=12, rags=-6)
+    reach = dict(KNEEL, set="b", pel=(8, 80, 1), tor=3, sun=(0, -4, 0), fa=(-2, 4, 0), bw=-50, cape=-8, rags=-14, talon=-18, w=12)
+    grip = dict(reach, nosun=1, pel=(8, 82, 1), tor=4, fa=(-7, -6, -10), cape=-16, rags=-24, talon=-28)
+    drag = dict(grip, pel=(4, 50, 4), tor=2, bw=-46, fa=(-16, -8, -22), cape=-46, rags=-58, talon=-62, tab=-34, pau=-18, w=40, rf=(-9, -8, -18))
+    keys = [(0.0, {}, "s"), (0.06, REEL, "o"), (0.14, dict(REEL, pel=(36, 0, 9), sun=(-22, 4, 0), hand=(42, -66)), "l"), (0.25, SWAY, "s"), (0.35, HEAVE, "s"), (0.44, DROP, "i"), (0.51, LAND, "i"), (0.61, dict(KNEEL, pel=(12, 87, 1), tor=-6, sun=(-1, 2, 0)), "o"),
+            (0.7, wind, "s"), (0.705, dict(reach, pel=(9, 90, 0), tor=-13, fa=(30, 38, 10)), "l"), (0.84, reach, "o"), (0.945, dict(reach, tor=5), "s"), (0.95, dict(grip, fa=(-2, 4, 0)), "l"), (1.08, grip, "s"), (g, drag, "i"), (g + 0.002, dict(drag, gone=1), "l"), (d, dict(drag, gone=1), "l")]
     def shake(t: float, s: dict) -> dict:
-        if 1.1 < t < 2.0: q = math.sin(t * 95) * min(1.0, (t - 1.1) / 0.3); s["tor"] += 0.7 * q; s["fa"] = (s["fa"][0], s["fa"][1] + 1.4 * q, s["fa"][2] - 2.0 * q)
+        if 0.9 < t < g: q = math.sin(t * 118) * min(1.0, (t - 0.9) / 0.4); s["tor"] += 1.0 * q; s["fa"] = (s["fa"][0], s["fa"][1] + 1.6 * q, s["fa"][2] - 2.2 * q); s["pel"] = (s["pel"][0] + 1.6 * q, *s["pel"][1:])
         return s
-    fx = {**full(d, (0.58, d)), "chips": pulse(d, (0.015, 0.08)), "crack": pulse(d, (0.5, 0.57)), "dust": pulse(d, (0.6, 0.66), (2.26, 2.32)), "sunout": pulse(d, (1.505, 1.57)),
-          "smoke": pulse(d, (2.3, 3.0)), "fade": [[0.0, 0.0, "l"], [2.35, 0.0, "l"], [3.05, 1.0, "l"], [d, 1.0, "l"]]}
-    fx["gutter"] = [[0.0, 0.0, "l"], [0.579, 0.0, "l"], [0.58, 1.0, "l"], [1.504, 1.0, "l"], [1.505, 0.0, "l"], [d, 0.0, "l"]]
-    fx.update(stuck(d, 0.44, d)); fx["blazedown"] = fx["blazedown"][:-1] + [[2.05, 1.0, "l"], [2.051, 0.0, "l"], [d, 0.0, "l"]]   # the sword goes out with the sun
-    q = lambda t: t if t <= 0.6 else round(0.6 + (t - 0.6) * (2.4 - 0.6) / (d - 0.6), 4)   # the owner wanted it quicker: 2.4 s
-    inv = lambda t: t if t <= 0.6 else 0.6 + (t - 0.6) * (d - 0.6) / (2.4 - 0.6)
-    return clip(rig, "defeated", [(q(k[0]), *k[1:]) for k in keys], {n: [[q(k[0]), *k[1:]] for k in ks] for n, ks in fx.items()}, tweak=lambda t, s: shake(inv(t), s))
+    fx = {**full(d, (0.49, d)), "chips": pulse(d, (0.015, 0.08)), "skid": pulse(d, (0.12, 0.18)), "crack": pulse(d, (0.44, 0.51)), "dust": pulse(d, (0.51, 0.57)), "sunout": pulse(d, (0.95, 1.01)), "swallow": pulse(d, (g, g + 0.06))}
+    fx["gutter"] = [[0.0, 0.0, "l"], [0.489, 0.0, "l"], [0.49, 1.0, "l"], [0.949, 1.0, "l"], [0.95, 0.0, "l"], [d, 0.0, "l"]]
+    fx.update(stuck(d, 0.37, d)); fx["blazedown"] = fx["blazedown"][:-1] + [[g, 1.0, "l"], [g + 0.001, 0.0, "l"], [d, 0.0, "l"]]
+    return clip(rig, "defeated", keys, fx, tweak=shake)
 
 
 def build(rig) -> dict: return {f.__name__: f(rig) for f in (hurt, stagger, stunned, hurt_stunned, recover, defeated)}
 
 
 V = "res://assets/sprites/vfx/enemy_eclipsed_knight/"
-META = {"loops": [{"param": "gutter", "sheet": V + "corona_low", "at": "sun", "loop": True, "level": True, "z": 8}, {"param": "sunout", "sheet": V + "sun_out", "at": "sun_place", "loop": False, "level": True, "z": 9},
+META = {"loops": [{"param": "gutter", "sheet": V + "corona_low", "at": "sun", "loop": True, "level": True, "z": 8}, {"param": "sunout", "sheet": V + "sun_out", "at": "sun_hold", "loop": False, "level": True, "z": 9}, {"param": "swallow", "sheet": V + "swallow", "at": "sun_hold", "loop": False, "level": True},
                   {"param": "chips", "sheet": V + "chips", "at": "core", "loop": False, "level": True}, {"param": "dust", "sheet": V + "knee_dust", "at": "kneel", "loop": False, "level": True},
+                  {"param": "skid", "sheet": V + "heel_skid", "at": "heels", "loop": False, "level": True},
+                  {"param": "relit", "sheet": V + "sun_relit", "at": "sun", "loop": False, "level": True, "z": 7}, {"param": "rip", "sheet": V + "rip_stones", "at": "stab", "loop": False, "level": True},
+                  {"param": "settle", "sheet": V + "knee_dust", "at": "plant", "loop": False, "level": True},
                   {"param": "crack", "sheet": V + "stab_crack", "at": "stab", "loop": False, "level": True}],
-        "fx_points": {"sun_place": ["torso", [-4.0, -180.0]], "kneel": ["ground", [16.0, 6.0]], "stab": ["ground", [STAB[0] - 480.0, 6.0]]}}
+        "fx_points": {"sun_hold": ["ground", list(SUN_HOLD)], "plant": ["ground", [-240.0, 6.0]], "heels": ["ground", [30.0, 6.0]], "kneel": ["ground", [16.0, 6.0]], "stab": ["ground", [STAB[0] - 480.0, 6.0]]}}

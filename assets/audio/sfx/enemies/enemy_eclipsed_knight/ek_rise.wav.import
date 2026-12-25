@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/ek_rise.wav-280c1a1fb4c06b1e1193a30997dbb36d.
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

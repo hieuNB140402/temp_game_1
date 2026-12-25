@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/vv_cross.wav-b0dee219f83f0336666ef423011144c0
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

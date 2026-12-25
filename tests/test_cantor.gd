@@ -1,6 +1,6 @@
 extends SceneTree
-## Headless tests for the Eclipse Cantor (data/enemies.json "enemy_eclipse_cantor", approved 2026-12-24): a normal B enemy cut from the owner's two 64x64 pictures, a priest who
-## stays where he stands and reads a broken verse. His data (stats from a sim, three attacks, which hits can be parried), clips, sheets and points, his Vietnamese, his page in the
+## Headless tests for the Black Tide Caller (data/enemies.json "enemy_eclipse_cantor", reworked 2026-12-24): a normal B enemy cut from the owner's two 64x64 pictures, who floats
+## over his own pool and calls black water (Rising Tide, Undertow, Moontide). His data (stats from a sim, three attacks, which hits can be parried), clips, sheets and points, his Vietnamese, his page in the
 ## ARCHIVE, his sounds, his place (every normal node of chapters 1 to 3, the lead of chapter 4 and every mode's NORMAL pool), real enemy turns, and in a real battle scene the moon behind him.
 ##   godot --headless --path . -s tests/test_cantor.gd        (prints CANTORTEST pass=N fail=M)
 var ok: int = 0
@@ -92,6 +92,7 @@ func test_data() -> void:
 	var parry: Array = []
 	var ok_all: Array = [true, true, true, true, true]   # clips, sheets, points, stays put, both layers
 	var used: Dictionary = {}
+	var events: Dictionary = {}
 	for a: Variant in e["attacks"]:
 		if str((a as Dictionary).get("approach", "")) != "none": ok_all[3] = false
 		for h: Variant in (a as Dictionary)["hits"]:
@@ -103,13 +104,14 @@ func test_data() -> void:
 				var fx: Dictionary = f as Dictionary
 				if fx.has("id"):
 					used[str(fx["id"]).get_file()] = true
+					if fx.has("event"): events[str(fx["event"])] = true
 					ok_all[1] = ok_all[1] and FileAccess.file_exists(str(fx["id"]) + "/sheet.json")
 				if fx.has("at"): ok_all[2] = ok_all[2] and (str(fx["at"]).begins_with("hero_") or pts.has(str(fx["at"])))
 	chk("multipliers 0.5 + 0.7, 1.1, 0.4 + 0.4 + 1.0", mults == [0.5, 0.7, 1.1, 0.4, 0.4, 1.0])
-	chk("the falling moon and the pouring dark can only be dodged, the rest parried too", parry == [true, true, false, true, true, false])
+	chk("the undertow and the wall of water can only be dodged, the rest parried too", parry == [true, true, false, true, true, false])
 	chk("every hit has a clip with a hit time and can be dodged", ok_all[0])
 	chk("every effect sheet and rig point exists", ok_all[1] and ok_all[2])
-	chk("he never leaves his place", ok_all[3])
+	chk("he casts from afar: no approach", ok_all[3])
 	for l: Variant in (rig.get("loops", []) as Array) + (rig.get("fx_loops", []) as Array):
 		if l is Dictionary: used[str((l as Dictionary).get("sheet", "")).get_file()] = true
 	var raw: String = JSON.stringify(rig)
@@ -118,11 +120,11 @@ func test_data() -> void:
 	chk("the states are there", ["idle", "hurt", "stagger", "stunned", "hurt_stunned", "recover", "defeated"].all(func(n: String) -> bool: return anims.has(n)))
 	chk("on the hero's pixel: 6 rig px an art pixel at 0.8271", int(rig.get("grid", 6)) == 6 and is_equal_approx(float(rig.get("display", 0.0)), 0.8271))
 	var vi: Dictionary = _json("res://data/i18n/vi_battle.json")
-	chk("his name and moves have their Vietnamese", vi.has("Broken Verse") and vi.has("Fallen Moon") and vi.has("Total Eclipse") and _json("res://data/i18n/vi_data_b.json").has("Eclipse Cantor"))
+	chk("his name and moves have their Vietnamese", vi.has("Rising Tide") and vi.has("Undertow") and vi.has("Moontide") and _json("res://data/i18n/vi_data_b.json").has("Black Tide Caller"))
 	var snd: Dictionary = (_json("res://data/audio.json")["enemies"] as Dictionary).get(ID, {}) as Dictionary
-	chk("every attack clip and the death have sounds, the stagger too", ["atk_cfall", "atk_cverse_1", "atk_cverse_2", "atk_cecl_1", "atk_cecl_2", "atk_cecl_3", "defeated"].all(
+	chk("every attack clip and the death have sounds, the stagger too", ["atk_cunder", "atk_ctide_1", "atk_ctide_2", "atk_cmoon_1", "atk_cmoon_2", "atk_cmoon_3", "recover", "defeated"].all(
 			func(c: String) -> bool: return (snd.get("clips", {}) as Dictionary).has(c)) and (snd.get("clips", {}) as Dictionary).has("stagger"))
-
+	chk("a wave has its sound as it breaks (%s)" % str(events.keys()), events.size() == 2 and events.has("wave_break") and events.has("wave_break_big") and (snd.get("events", {}) as Dictionary).has_all(["waveBreak", "waveBreakBig"]))
 	var page: Array = (_json("res://data/archive.json")["monsters"] as Array).filter(func(x: Variant) -> bool: return str((x as Dictionary)["id"]) == ID)
 	var story: Dictionary = _json("res://data/i18n/vi_archive.json")
 	var told: bool = page.size() == 1 and ((page[0] as Dictionary)["parts"] as Array).size() == 3
@@ -169,22 +171,22 @@ func _all(r: Array, n: int, what: String) -> bool:
 func test_turns() -> void:
 	var r: Array = turn(FALL, ["NONE"])
 	var fall: int = int(r[1])
-	chk("the moon falls on the hero (%d)" % fall, fall > 0)
+	chk("the wave falls on the hero (%d)" % fall, fall > 0)
 	chk("a parry does not stop it", int(turn(FALL, ["PARRY"])[1]) > 0)
 	r = turn(FALL, ["DODGE"])
 	chk("a dodge does", _all(r, 1, "DODGE") and int(r[1]) == 0)
 	r = turn(VERSE, ["PARRY"])
-	chk("both crescents can be parried (%s)" % str(r[0]), _all(r, 2, "PARRY") and int(r[1]) == 0)
+	chk("both waves can be parried (%s)" % str(r[0]), _all(r, 2, "PARRY") and int(r[1]) == 0)
 	r = turn(VERSE, ["DODGE"])
 	chk("or dodged", _all(r, 2, "DODGE") and int(r[1]) == 0)
 	r = turn(ECLIPSE, ["NONE"])
-	chk("the eclipse's three hits hurt most (%d)" % int(r[1]), int(r[1]) > fall)
+	chk("the moontide's three hits hurt most (%d)" % int(r[1]), int(r[1]) > fall)
 	r = turn(ECLIPSE, ["PARRY", "PARRY", "DODGE"])
-	chk("two shards parried, the dark dodged: no damage (%s)" % str(r[0]), (r[0] as Array).size() == 3 and int(r[1]) == 0)
-	chk("the dark cannot be parried", int(turn(ECLIPSE, ["PARRY"])[1]) > 0)
+	chk("two waves parried, the wall dodged: no damage (%s)" % str(r[0]), (r[0] as Array).size() == 3 and int(r[1]) == 0)
+	chk("the wall cannot be parried", int(turn(ECLIPSE, ["PARRY"])[1]) > 0)
 
 
-## A real battle scene: he stays put through the eclipse; a parry takes the shard away at once and leaves the moon behind him; a Break puts it out.
+## A real battle scene: he glides a little and comes home; a parry takes the wave away at once and leaves the moon behind him; a Break puts it out.
 func test_scene() -> void:
 	var em: Node = root.get_node("ExpeditionManager")
 	em.call("start_stage_expedition", 1, 1)
@@ -227,9 +229,10 @@ func test_scene() -> void:
 				tapped[f.hit_index] = true
 				f.submit_defense_tap("DODGE" if f.hit_index == 2 else "PARRY")
 		if f.current_state == BattleFSM.State.PLAYER_DECISION and g > 10: break
-	chk("the shard is in the air before the blow", shard)
-	chk("a parry takes the shard away and leaves the moon standing", shard_gone and moon_up)
-	chk("he stays where he stands (%.0f px)" % away, away < 60.0)
+	chk("the wave is on its way before the blow", shard)
+	chk("a parry takes the wave away and leaves the moon standing", shard_gone and moon_up)
+	for i: int in range(60): await process_frame
+	chk("he keeps his distance and floats home (%.0f px, %.0f off)" % [away, absf(him.position.x - home)], away < 130.0 and absf(him.position.x - home) < 4.0)
 	var s: AnimatedSprite2D = AnimatedSprite2D.new()
 	sc.add_child(s)
 	director._cut = [[98, s]]

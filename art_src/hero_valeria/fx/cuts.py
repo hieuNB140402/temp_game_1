@@ -3,7 +3,8 @@ import math, sys
 from pathlib import Path
 import numpy as np
 sys.path.insert(0, str(Path(__file__).parent))
-from fxkit import Frame, save  # noqa: E402
+import fxkit
+from fxkit import Frame, cells, grain_of, save  # noqa: E402
 from states import WHITE, STEEL, GREY, GOLD, EMBER, HOT, RED, CRIM, WINE  # noqa: E402
 SILVER, PALE = (206, 212, 226), (150, 156, 180)
 
@@ -66,7 +67,7 @@ def splinter(f, t, group, cols, fall=60.0, drag=2.6):
 
 def strike_cut():
     """Veyr Strike: a silver sickle whose outer edge bleeds crimson thorns; it falls apart in a few splinters. The origin is the hub of the swing."""
-    rng = np.random.default_rng(5); W, H, cx, cy = 136, 136, 58.0, 70.0; out = []; grain = rng.random((H, W))
+    rng = np.random.default_rng(5); W, H, cx, cy = 136, 136, 58.0, 70.0; out = []; grain = grain_of(rng, H, W)
     bits = shards(rng, cx, cy, -80, 48, 40, 46, 14, (0.05, 0.12), (50, 150), (0.18, 0.42))
     for i in range(34):
         t = i / 60; f = Frame(W, H); head = -122 + 168 * min(1.0, (t + 0.006) / 0.040); tail = -122 + 156 * max(0.0, min(1.0, (t - 0.05) / 0.13)) ** 1.2
@@ -103,10 +104,10 @@ def steel_hit():
 def rush_shades():
     """The dash: three dark red shades of her along the way, each crumbling toward where she came from, and the thread of light her point draws."""
     from PIL import Image
-    here = Path(__file__).parent; rng = np.random.default_rng(17); W, H, ox, gy = 172, 106, 48.0, 102.0; out = []; grain = rng.random((H, W)); S = []
+    here = Path(__file__).parent; rng = np.random.default_rng(17); W, H, ox, gy = 172, 106, 48.0, 102.0; out = []; grain = grain_of(rng, H, W); S = []
     for k, (dx, born, life) in enumerate(((10.0, 0.10, 0.22), (38.0, 0.145, 0.22), (64.0, 0.19, 0.22))):
-        a = np.asarray(Image.open(here / f"rush_{k}.png")); h, w = a.shape[:2]; y0, x0 = int(gy) - 78 - 24, int(ox + dx) - 37 - 8; on = np.zeros((H, W), bool); tone = np.zeros((H, W)); y1 = max(0, y0); x1 = max(0, x0)
-        part = a[y1 - y0:min(h, H - y0), x1 - x0:min(w, W - x0)]; on[y1:y1 + part.shape[0], x1:x1 + part.shape[1]] = part[..., 3] > 0; tone[y1:y1 + part.shape[0], x1:x1 + part.shape[1]] = part[..., :3].mean(2) / 255
+        a = np.asarray(Image.open(here / f"rush_{k}.png")); h, w = a.shape[:2]; y0, x0 = round((gy - 102) / fxkit.Z), round((ox + dx - 45) / fxkit.Z); on = np.zeros((cells(H), cells(W)), bool); tone = np.zeros(on.shape); y1 = max(0, y0); x1 = max(0, x0)
+        part = a[y1 - y0:min(h, on.shape[0] - y0), x1 - x0:min(w, on.shape[1] - x0)]; on[y1:y1 + part.shape[0], x1:x1 + part.shape[1]] = part[..., 3] > 0; tone[y1:y1 + part.shape[0], x1:x1 + part.shape[1]] = part[..., :3].mean(2) / 255
         S.append((born, life, on, on & np.roll(on, 1, 0) & np.roll(on, -1, 0) & np.roll(on, 1, 1) & np.roll(on, -1, 1), tone, ox + dx))
     for i in range(30):
         t = i / 60; f = Frame(W, H)
@@ -123,7 +124,7 @@ def rush_shades():
 def counter_cut():
     """The counter: one flat cut across, seen edge-on: a long thin sickle of silver with a gold rim (the parry's light still on the steel),
     opening from her side to beyond the enemy and closing the same way. The origin is the hub of the swing."""
-    rng = np.random.default_rng(23); W, H, cx, cy = 160, 74, 62.0, 34.0; out = []; grain = rng.random((H, W)); sx, sy = 1.32, 0.40
+    rng = np.random.default_rng(23); W, H, cx, cy = 160, 74, 62.0, 34.0; out = []; grain = grain_of(rng, H, W); sx, sy = 1.32, 0.40
     bits = [(0.03 + 0.05 * rng.random(), cx + rng.uniform(20, 66), cy + rng.uniform(-6, 13), rng.uniform(40, 150), rng.uniform(-46, 24), rng.uniform(0.18, 0.4), rng.uniform(1.6, 4.0), rng.uniform(1.0, 2.0)) for _ in range(16)]
     for i in range(30):
         t = i / 60; f = Frame(W, H); head = -92 + 186 * min(1.0, (t + 0.036) / 0.052); tail = -92 + 170 * max(0.0, min(1.0, (t - 0.055) / 0.12)) ** 1.15; u = max(0.0, (t - 0.075) / 0.19)
@@ -143,7 +144,7 @@ def nib_point():
     """Crimson Nib: the thrust bursts off the sword's point as a lance of light with the head of a pen nib and goes clean through the enemy in two
     pictures. A ring of pressure stands at the point, a bigger one where it bites; it holds while the blow stops, then is torn out from the tail.
     The origin is the enemy's middle, at the blade's height; the sword's point is 47 cells before it."""
-    rng = np.random.default_rng(31); W, H, cx, cy = 164, 84, 86.0, 42.0; out = []; grain = rng.random((H, W))
+    rng = np.random.default_rng(31); W, H, cx, cy = 164, 84, 86.0, 42.0; out = []; grain = grain_of(rng, H, W)
     bits = [(0.09 + 0.10 * k, cx - 56 + 90 * k, cy + rng.uniform(-4, 4), rng.uniform(80, 230), rng.uniform(-60, 60), rng.uniform(0.16, 0.36), rng.uniform(3.0, 8.0), rng.uniform(1.2, 2.4)) for k in rng.random(26)]
     wind = [(rng.uniform(-52, 6), rng.choice((-1, 1)) * rng.uniform(8, 19), rng.uniform(12, 30), rng.uniform(0.0, 0.05)) for _ in range(11)]
     for i in range(36):
@@ -198,7 +199,7 @@ def nib_scratch():
 def riposte_cut(gold=False):
     """Riposte Cut: one great level sweep of silver through the enemy, and in him the cut on the same curve, which splits along its length. gold: right after a parry, the light is gold.
     The origin is the enemy's middle at the height of the cut; she stands 45 cells before it."""
-    rng = np.random.default_rng(43); W, H, cx, cy = 196, 92, 104.0, 46.0; out = []; grain = rng.random((H, W))
+    rng = np.random.default_rng(43); W, H, cx, cy = 196, 92, 104.0, 46.0; out = []; grain = grain_of(rng, H, W)
     edge, rim, mid = ((EMBER, GOLD, (255, 226, 150)) if gold else (CRIM, RED, PALE))
     bits = [(0.08 + 0.10 * abs(k), cx + 30 + 48 * k, cy + rng.uniform(-16, 16), rng.uniform(60, 220), rng.uniform(-90, 90), rng.uniform(0.18, 0.40), rng.uniform(3.0, 8.0), rng.uniform(1.2, 2.4)) for k in rng.uniform(-0.9, 0.95, 34)]
     steel = [(a, v, l) for a, v, l in ((-24, 260, 0.26), (-9, 320, 0.28), (12, 300, 0.27), (30, 230, 0.24), (-48, 190, 0.22))]
@@ -227,7 +228,7 @@ def riposte_gold(): return riposte_cut(True)
 def rip_arc():
     """The rising cut that lets the wave go: a sickle from the stones behind her, under and up in front, and the sparks her point strikes on the floor.
     The origin is the hub of the swing."""
-    rng = np.random.default_rng(51); W, H, cx, cy = 150, 130, 62.0, 66.0; out = []; grain = rng.random((H, W)); fl = [(rng.uniform(-62, -8), rng.uniform(60, 190), rng.uniform(0.18, 0.40)) for _ in range(18)]
+    rng = np.random.default_rng(51); W, H, cx, cy = 150, 130, 62.0, 66.0; out = []; grain = grain_of(rng, H, W); fl = [(rng.uniform(-62, -8), rng.uniform(60, 190), rng.uniform(0.18, 0.40)) for _ in range(18)]
     for i in range(24):
         t = i / 60; f = Frame(W, H); head = 150 - 200 * min(1.0, (t + 0.006) / 0.052); tail = 150 - 196 * max(0.0, min(1.0, (t - 0.035) / 0.10)); u = max(0.0, (t - 0.06) / 0.14)
         if tail - head > 4 and u < 1: barbed(f, cx, cy, tail, head, 44, 50, 11.0 * (1 - u) ** 0.8 + 0.5, 6.0 * (1 - u), ((CRIM, 1.06, 1.0), (RED, 0.95, 0.45), (PALE, 0.74, 0.0), (SILVER, 0.55, 0.0), (WHITE, 0.32, 0.0)), 33, 1.05, 0.94, grain > 1.3 * (u - 0.4), 8.0)
@@ -241,7 +242,7 @@ WAVE_FLY = 0.17   # seconds from the sword to the enemy
 def scarlet_wave():
     """The wave itself: a standing sickle of crimson with a silver core that swells as it flies, two torn echoes behind it, embers streaming off its
     back and dust ripped from the stones under it. It goes through the enemy and flies to pieces behind him. The origin is the enemy's middle."""
-    rng = np.random.default_rng(53); W, H, cx, cy = 210, 150, 130.0, 84.0; out = []; grain = rng.random((H, W)); X0, gy = cx - 78, cy + 45.0; floor = np.mgrid[:H, :W][0] < gy + 2
+    rng = np.random.default_rng(53); W, H, cx, cy = 210, 150, 130.0, 84.0; out = []; grain = grain_of(rng, H, W); X0, gy = cx - 78, cy + 45.0; floor = Frame(W, H).y < gy + 2
     where = lambda t: X0 + (cx - X0) * (max(0.0, t) / WAVE_FLY) ** 1.15
     emb = [(rng.uniform(0.0, 0.26), rng.uniform(-42, 30), -rng.uniform(20, 110), rng.uniform(-50, 10), rng.uniform(0.18, 0.42), rng.uniform(1.5, 3.4)) for _ in range(110)]
     dust = [(rng.uniform(0.0, 0.24), rng.uniform(8, 34), rng.uniform(0.7, 2.2), rng.uniform(0.22, 0.42)) for _ in range(30)]
@@ -326,7 +327,7 @@ def bow(f, p0, p1, sag, lo, hi, fat, spike, cols, seed, keep=None):
 def tendon_cut(second=False):
     """Tendon Slice, one arm of the V each: the graze runs from the stones up past the enemy's shins, the chop comes down from high in front
     of her to the same point. Bright red, bent, thorned; steel and grit fly where they meet the floor. The origin is that point."""
-    rng = np.random.default_rng(67 + second); W, H, cx, cy = 200, 128, 100.0, 104.0; out = []; grain = rng.random((H, W)); red = (255, 74, 62)
+    rng = np.random.default_rng(67 + second); W, H, cx, cy = 200, 128, 100.0, 104.0; out = []; grain = grain_of(rng, H, W); red = (255, 74, 62)
     path = ((cx - 38, cy - 99), (cx + 1, cy + 3), 9.0) if second else ((cx - 15, cy + 3), (cx + 48, cy - 99), -13.0)
     cone, big = ((-175, -100), 1.25) if second else ((-80, -5), 1.0)
     steel = sparks(rng, int(16 * big), cone, (110, 330 * big), (0.14, 0.34)); drops = sparks(rng, int(20 * big), cone, (50, 210 * big), (0.24, 0.5))
@@ -375,7 +376,7 @@ def tendon_crack(tones=((CRIM, CRIM, WINE), (HOT, RED, CRIM), (WHITE, HOT, RED))
 def fang_down(second=False):
     """Twin Fang, one stroke of the X each: steel white with a dark crimson twin trailing it, long and thin. The first waits for the second; where they
     cross gold bursts, then both tear open from the crossing outward. The origin is the crossing, on the enemy's chest."""
-    rng = np.random.default_rng(83 + second); W, H, cx, cy = 176, 150, 88.0, 75.0; out = []; grain = rng.random((H, W)); steel, lilac = (222, 222, 236), (150, 146, 170)
+    rng = np.random.default_rng(83 + second); W, H, cx, cy = 176, 150, 88.0, 75.0; out = []; grain = grain_of(rng, H, W); steel, lilac = (222, 222, 236), (150, 146, 170)
     P = ((cx - 62, cy + 58), (cx + 40, cy - 62), -11.0) if second else ((cx - 60, cy - 62), (cx + 38, cy + 58), 11.0)
     stay = 0.07 if second else 0.275; run = 0.04; cone = (-75, -15) if second else (20, 80)
     drops = sparks(rng, 26 if second else 14, cone, (90, 330), (0.2, 0.46)); hot = sparks(rng, 34 if second else 10, (0, 360) if second else cone, (110, 360), (0.14, 0.36))
@@ -406,7 +407,7 @@ AMBER, STRAW = (150, 74, 26), (255, 226, 140)
 def iron_charge():
     """Iron Breaker, the air round the blade while it heats: small flames licking up off the edge behind the climbing light, embers curling in to the hilt.
     Drawn behind her, so the sword itself stays in sight. The origin is the hilt."""
-    rng = np.random.default_rng(91); W, H, cx, cy = 100, 104, 50.0, 78.0; out = []; L = 33.0
+    rng = np.random.default_rng(91); W, H, cx, cy = 100, 104, 50.0, 78.0; out = []; L = 42.0
     lick = []
     for _ in range(64):
         s = rng.uniform(1, L); lick.append((s, 0.02 + s / L * 0.15 + rng.uniform(0, 0.13), rng.choice((-1, 1)), rng.uniform(4, 10), rng.uniform(0.09, 0.17), rng.uniform(0, 6.283)))
@@ -444,13 +445,18 @@ def iron_lift():
     return out, (cx, gy)
 
 
-def swept(clip, a, b, stop, times, room=8, blade=39.6, wide=lambda u: 0.04 + 0.39 * u ** 1.25):
+def size_of(S):
+    """A surface's height and width in units."""
+    return S.shape[0] * fxkit.Z, S.shape[1] * fxkit.Z
+
+
+def swept(clip, a, b, stop, times, room=8, blade=None, wide=lambda u: 0.04 + 0.39 * u ** 1.25):
     """The surface a sword sweeps in a clip between the times a and b, taken from the rig itself, on her own ground: for every cell when the edge passed (s) and how
     far in from the point it lies (v, 0 = the point's path, 1 = the inner rim). wide = the ribbon's share of the blade, from the start (0) to the end (1)."""
     sys.path.insert(0, str(Path(__file__).parents[1] / "rig" / "tools"))
     import valeria_anims as A
     from valeria_pose import solve
-    k = 4.254 / 4.254; pts = []; n = 900; fn = A.CLIPS[clip][2]
+    blade = blade or A.LONG; k = 1.0; pts = []; n = 900; fn = A.CLIPS[clip][2]
     for i in range(n + 1):
         t = a + (b - a) * i / n; p = fn(t); x, y, r = solve({q: (v[0] * A.GROWN, v[1] * A.GROWN, *v[2:]) if isinstance(v, tuple) else v for q, v in p.items()}).w["blade"]
         go = A.road(t, *times) * (560.0 - stop) / 4.254; pts.append((t, (x - 37 + go) * k, (y - 78) * k, r - 49.9))
@@ -461,20 +467,20 @@ def swept(clip, a, b, stop, times, room=8, blade=39.6, wide=lambda u: 0.04 + 0.3
         m = int(max(abs(q[1] - p[1]), abs(q[2] - p[2]), abs(q[3] - p[3]) * 0.7) * 3) + 1; full += [p + (q - p) * (e + 1) / m for e in range(m)]
     pts = [(t, x, y, math.cos(math.radians(r)) * k, math.sin(math.radians(r)) * k) for t, x, y, r in full]
     tx = [q[1] + q[3] * blade for q in pts]; ty = [q[2] + q[4] * blade for q in pts]
-    x0, y0 = min(tx + [q[1] for q in pts]) - room, min(ty) - room; W, H = int(max(tx) - x0 + room), int(max(max(ty), 0) - y0 + room); S = np.full((H, W), 9.0); V = np.zeros((H, W))
+    x0, y0 = min(tx + [q[1] for q in pts]) - room, min(ty) - room; W, H = int(max(tx) - x0 + room), int(max(max(ty), 0) - y0 + room); S = np.full((cells(H), cells(W)), 9.0); V = np.zeros(S.shape)
     for (t, x, y, c, d), px, py in zip(pts, tx, ty):
         w = wide((t - a) / (b - a)) * blade
         for j in range(int(w * 2.5) + 2):
-            m = min(w, j / 2.5); cx, cy = int(px - c * m - x0), int(py - d * m - y0)
-            if 0 <= cx < W and 0 <= cy < H: S[cy, cx] = t - a; V[cy, cx] = m / w
+            m = min(w, j / 2.5); cx, cy = int((px - c * m - x0) / fxkit.Z), int((py - d * m - y0) / fxkit.Z)
+            if 0 <= cx < S.shape[1] and 0 <= cy < S.shape[0]: S[cy, cx] = t - a; V[cy, cx] = m / w
     return S, V, (-x0, -y0)
 
 
 def iron_trail():
     """Iron Breaker's stroke: it starts only when the sword starts to fall, over her head, and comes round and down to the stones with it, thin at its
     beginning and broad at the end. It stands whole until the blow has landed, then burns away from its beginning. The origin is her ground at home."""
-    a, b = 0.446, 0.514; S, V, o = swept("iron_breaker", a, b, 200.0, (0.33, 0.45, 0.82, 1.04), wide=lambda u: 0.03 + 0.40 * u ** 0.8); L = b - a
-    H, W = S.shape; rng = np.random.default_rng(99); grain = rng.random((H, W)); out = []; tint = (WHITE, STRAW, GOLD, EMBER, AMBER)
+    a, b = 0.446, 0.514; S, V, o = swept("iron_breaker", a, b, 234.0, (0.33, 0.45, 0.82, 1.04), wide=lambda u: 0.03 + 0.40 * u ** 0.8); L = b - a
+    H, W = size_of(S); rng = np.random.default_rng(99); grain = grain_of(rng, H, W); out = []; tint = (WHITE, STRAW, GOLD, EMBER, AMBER)
     ember = [(rng.uniform(0.02, L), rng.uniform(0, 0.8), rng.uniform(-30, 10), rng.uniform(-50, 10), rng.uniform(0.18, 0.4)) for _ in range(46)]
     on = np.argwhere(S < 9)
     for i in range(28):
@@ -484,7 +490,7 @@ def iron_trail():
         for born, v, vx, vy, life in ember:
             q = (t - born) / life
             if 0 <= q < 1:
-                j = on[(np.abs(S[on[:, 0], on[:, 1]] - born) + np.abs(V[on[:, 0], on[:, 1]] - v) * 0.05).argmin()]; f.disc(j[1] + vx * (t - born), j[0] + vy * (t - born) + 60 * (t - born) ** 2, 1.2 * (1 - q) + 0.4, (STRAW, GOLD, EMBER, AMBER)[min(3, int(q * 4))])
+                j = on[(np.abs(S[on[:, 0], on[:, 1]] - born) + np.abs(V[on[:, 0], on[:, 1]] - v) * 0.05).argmin()]; f.disc((j[1] + 0.5) * fxkit.Z + vx * (t - born), (j[0] + 0.5) * fxkit.Z + vy * (t - born) + 60 * (t - born) ** 2, 1.2 * (1 - q) + 0.4, (STRAW, GOLD, EMBER, AMBER)[min(3, int(q * 4))])
         out.append(f)
     return out, o
 
@@ -492,7 +498,7 @@ def iron_trail():
 def iron_cut():
     """Iron Breaker's blow, where iron_trail comes down: a shock ring that snaps in two and drifts apart, ten long gold sparks, slabs thrown up.
     The origin is where the edge meets the floor."""
-    rng = np.random.default_rng(93); W, H, cx, cy = 230, 176, 110.0, 146.0; out = []; grain = rng.random((H, W)); oy = cy - 42
+    rng = np.random.default_rng(93); W, H, cx, cy = 230, 176, 110.0, 146.0; out = []; grain = grain_of(rng, H, W); oy = cy - 42
     ray = [(math.radians(-172 + 164 * (k + 0.5) / 10 + rng.uniform(-5, 5)), rng.uniform(300, 430), rng.uniform(0.26, 0.40), rng.uniform(13, 20)) for k in range(10)]
     hot = sparks(rng, 34, (-175, -5), (90, 330), (0.18, 0.5)); rock = [(rng.uniform(-150, 150), rng.uniform(90, 270), rng.uniform(1.4, 4.0), rng.uniform(0.4, 0.75), rng.uniform(-14, 18)) for _ in range(26)]
     for i in range(54):
@@ -539,7 +545,7 @@ def rain(f, cx, cy, t, group, fall=620.0):
 def barrage_stab(PULL=0.185, seed=111, tones=((WINE, 1.25), (CRIM, 1.0), (RED, 0.72), (WHITE, 0.42)), gold=0):
     """Bleeding Barrage, first: the steel goes in at the chest and its force comes out behind the enemy as a short spear of light and blood. When she tears the
     sword out, the blood comes after it, toward her. The origin is the enemy's chest at the sword's height."""
-    rng = np.random.default_rng(seed); W, H, cx, cy = 160, 100, 76.0, 52.0; out = []; grain = rng.random((H, W))
+    rng = np.random.default_rng(seed); W, H, cx, cy = 160, 100, 76.0, 52.0; out = []; grain = grain_of(rng, H, W)
     back = spatter(rng, 22, (-50, 14), (150, 360), (0.22, 0.46)); after = spatter(rng, 11, (-150, -100), (90, 210), (0.20, 0.36))
     bits = [(0.0, cx + rng.uniform(8, 18), cy + rng.uniform(-3, 3), rng.uniform(140, 340), rng.uniform(-60, 60), rng.uniform(0.12, 0.26), rng.uniform(4.0, 10.0), rng.uniform(1.0, 2.2)) for _ in range(18)]
     rays = sparks(rng, gold, (-46, 40), (180, 460), (0.10, 0.24))
@@ -563,7 +569,7 @@ def barrage_stab(PULL=0.185, seed=111, tones=((WINE, 1.25), (CRIM, 1.0), (RED, 0
 def barrage_cut():
     """Bleeding Barrage, second: the level cut, drawn the way the sword goes: from her right hip, round in front of her and through the enemy to the far side. A flat
     ring seen from a little above, thin at the hip, broad where it bites. The origin is her own middle at the height of the hips; the enemy stands 56 cells on."""
-    rng = np.random.default_rng(113); W, H, cx, cy = 190, 96, 62.0, 52.0; ex = cx + 56; out = []; grain = rng.random((H, W)); drops = spatter(rng, 40, (-75, 12), (150, 400), (0.26, 0.56))
+    rng = np.random.default_rng(113); W, H, cx, cy = 190, 96, 62.0, 52.0; ex = cx + 56; out = []; grain = grain_of(rng, H, W); drops = spatter(rng, 40, (-75, 12), (150, 400), (0.26, 0.56))
     bits = [(0.035, ex + rng.uniform(4, 22), cy + rng.uniform(-6, 8), rng.uniform(140, 360), rng.uniform(-130, 20), rng.uniform(0.14, 0.32), rng.uniform(4.0, 10.0), rng.uniform(1.2, 2.4)) for _ in range(28)]
     for i in range(38):
         t = i / 60; f = Frame(W, H); a0, a1 = 158.0, -52.0; go = min(1.0, (t + 0.018) / 0.046); head = a0 + (a1 - a0) * go; tail = a0 + (a1 - a0) * max(0.0, min(1.0, (t - 0.06) / 0.17)) ** 1.1; k = max(0.0, (t - 0.10) / 0.16)
@@ -584,7 +590,7 @@ def barrage_cut():
 def barrage_wave():
     """Bleeding Barrage, third: the blade's own arc, from over her head down to the stones; when the sword stops, the arc goes on without it, through the enemy, and
     breaks up behind. The origin is her right shoulder (the middle of the swing); the enemy stands 50 cells on."""
-    rng = np.random.default_rng(117); W, H, cx, cy = 206, 156, 46.0, 88.0; ex, ey = cx + 52, cy + 8.0; out = []; grain = rng.random((H, W)); drops = spatter(rng, 56, (-85, 25), (170, 470), (0.32, 0.70)); FREE = 0.045
+    rng = np.random.default_rng(117); W, H, cx, cy = 206, 156, 46.0, 88.0; ex, ey = cx + 52, cy + 8.0; out = []; grain = grain_of(rng, H, W); drops = spatter(rng, 56, (-85, 25), (170, 470), (0.32, 0.70)); FREE = 0.045
     bits = [(FREE + 0.055 + 0.05 * abs(k), cx + 60 * math.cos(1.1 * k) + 46, cy + 60 * math.sin(1.1 * k), rng.uniform(140, 380), 110 * k + rng.uniform(-50, 50), rng.uniform(0.18, 0.40), rng.uniform(4.0, 11.0), rng.uniform(1.4, 2.8)) for k in rng.uniform(-1, 1, 46)]
     for i in range(50):
         t = i / 60; f = Frame(W, H); s = max(0.0, t - FREE); off = 54 * min(1.0, s / 0.16) ** 0.75; k = max(0.0, (s - 0.06) / 0.16); a0 = -98.0; head = a0 + 142 * min(1.0, (t + 0.012) / (FREE + 0.006)) ** 1.15; tail = a0 + 40 * min(1.0, s / 0.06)
@@ -625,7 +631,7 @@ LANCE_T2 = 0.255
 def lance_cast():
     """Crimson Lance: a long spear of silver light with dark crimson edges leaves the sword's point, runs through the enemy and stands there from her sword to behind his
     back, gold rays breaking off its head; then the whole shaft is drawn into the head. The origin is the enemy's middle at the sword's height; her point is 50 cells before it."""
-    rng = np.random.default_rng(123); W, H, cx, cy = 196, 92, 90.0, 46.0; out = []; grain = rng.random((H, W)); X0, X1 = -52.0, 42.0
+    rng = np.random.default_rng(123); W, H, cx, cy = 196, 92, 90.0, 46.0; out = []; grain = grain_of(rng, H, W); X0, X1 = -52.0, 42.0
     wind = [(rng.uniform(-50, 30), rng.choice((-1, 1)) * rng.uniform(7, 20), rng.uniform(16, 40), rng.uniform(0.0, 0.06)) for _ in range(16)]; drops = spatter(rng, 22, (-60, 20), (150, 360), (0.22, 0.46))
     bits = [(0.02 + rng.uniform(0, 0.02), cx + rng.uniform(-8, 6), cy + rng.uniform(-5, 5), rng.uniform(-260, -90) if rng.random() < 0.5 else rng.uniform(140, 320), rng.uniform(-150, 150), rng.uniform(0.14, 0.32), rng.uniform(4.0, 9.0), rng.uniform(1.0, 2.2)) for _ in range(30)]
     for i in range(30):
@@ -655,7 +661,7 @@ def lance_cast():
 
 def lance_burst():
     """Crimson Lance, second: what the head has drawn in goes off right behind the enemy's back, so he stands dark before it. Drawn behind him. The origin is his middle."""
-    rng = np.random.default_rng(127); W, H, cx, cy = 200, 160, 74.0, 82.0; bx = cx + 25; out = []; grain = rng.random((H, W))
+    rng = np.random.default_rng(127); W, H, cx, cy = 200, 160, 74.0, 82.0; bx = cx + 25; out = []; grain = grain_of(rng, H, W)
     rays = [(rng.uniform(0, 360), rng.uniform(34, 74), rng.uniform(3.0, 8.0), rng.uniform(0, 0.02), rng.uniform(0.16, 0.30)) for _ in range(30)]; drops = spatter(rng, 50, (-170, 0), (150, 430), (0.3, 0.68)); gold = sparks(rng, 44, (0, 360), (140, 420), (0.18, 0.46))
     puff = [(rng.uniform(0, 360), rng.uniform(16, 44), rng.uniform(2.0, 5.5), rng.uniform(0.0, 0.06), rng.uniform(0.28, 0.50)) for _ in range(30)]
     for i in range(48):
@@ -683,7 +689,7 @@ PITCH = (30, 10, 22)
 def harvest_fell():
     """Blood Harvest, first: one wide arc from over her head to the stones, black at its back, red within, white only at the edge. It stays where the blade went and
     burns away from its beginning. The origin is her right shoulder, the middle of the swing; the enemy stands 43 cells on."""
-    rng = np.random.default_rng(131); W, H, cx, cy = 150, 156, 40.0, 82.0; ex = cx + 44; out = []; grain = rng.random((H, W)); drops = spatter(rng, 40, (-80, 20), (150, 400), (0.28, 0.6))
+    rng = np.random.default_rng(131); W, H, cx, cy = 150, 156, 40.0, 82.0; ex = cx + 44; out = []; grain = grain_of(rng, H, W); drops = spatter(rng, 40, (-80, 20), (150, 400), (0.28, 0.6))
     bits = [(0.05, ex + rng.uniform(-4, 6), cy + 10 + rng.uniform(-5, 5), 260 * math.cos(a) * rng.uniform(0.5, 1.2), 260 * math.sin(a) * rng.uniform(0.5, 1.2), rng.uniform(0.14, 0.30), rng.uniform(3.0, 7.0), rng.uniform(1.0, 2.0)) for a in rng.uniform(-1.1, 0.9, 20)]
     for i in range(38):
         t = i / 60; f = Frame(W, H); a0 = -112.0; head = a0 + 158 * min(1.0, (t + 0.012) / 0.052) ** 1.15; k = max(0.0, (t - 0.13) / 0.20); tail = a0 + 120 * k; e = (t - 0.045) / 0.26
@@ -701,7 +707,7 @@ def harvest_fell():
 def harvest_reap():
     """Blood Harvest, second: the hooked blade is hauled home: a sickle opens behind the enemy, hollow side to her, and is drawn through him to her side, the blood
     after it. The origin is the enemy's middle at the height of the waist."""
-    rng = np.random.default_rng(133); W, H, cx, cy = 150, 96, 92.0, 50.0; out = []; grain = rng.random((H, W)); drops = spatter(rng, 26, (-205, -140), (150, 430), (0.24, 0.56))
+    rng = np.random.default_rng(133); W, H, cx, cy = 150, 96, 92.0, 50.0; out = []; grain = grain_of(rng, H, W); drops = spatter(rng, 26, (-205, -140), (150, 430), (0.24, 0.56))
     wind = [(rng.uniform(-16, 16), rng.uniform(20, 46), rng.uniform(0.0, 0.05), rng.uniform(-22, 10)) for _ in range(15)]
     for i in range(34):
         t = i / 60; f = Frame(W, H); go = min(1.0, max(0.0, (t - 0.014) / 0.075)); x = 16 - 62 * go ** 1.3; k = max(0.0, (t - 0.095) / 0.14); wide = min(1.0, (t + 0.02) / 0.03)
@@ -739,7 +745,7 @@ def harvest_motes():
 
 def guill_hang():
     """Guillotine Edge, the hang: small flames lick back along the burning sword and embers are pulled up after her from the floor. Drawn behind her. The origin is the hilt."""
-    rng = np.random.default_rng(141); W, H, cx, cy = 120, 150, 60.0, 62.0; out = []; L = 33.0
+    rng = np.random.default_rng(141); W, H, cx, cy = 120, 150, 60.0, 62.0; out = []; L = 42.0
     lick = [(rng.uniform(1, L), 0.03 + rng.uniform(0, 0.22), rng.choice((-1, 1)), rng.uniform(5, 12), rng.uniform(0.09, 0.17), rng.uniform(0, 6.283)) for _ in range(80)]
     P = [(rng.uniform(0, 0.2), rng.uniform(-34, 34), rng.uniform(50, 86), rng.uniform(0.14, 0.24), rng.uniform(0.8, 1.8)) for _ in range(30)]
     for i in range(12):
@@ -759,8 +765,8 @@ def guill_hang():
 def guill_arc():
     """Guillotine Edge's stroke along the sword's real way, from over her head in the air down to the stones: dark crimson, its outer edge on fire. The flames run on
     for a moment after the steel has passed. The origin is her ground at home."""
-    a, b = 0.605, 0.674; S, V, o = swept("guillotine_edge", a, b, 206.0, (0.06, 0.22, 1.08, 1.29), room=20, wide=lambda u: 0.04 + 0.38 * min(1.0, u * 1.15) ** 0.8); L = b - a
-    H, W = S.shape; rng = np.random.default_rng(143); grain = rng.random((H, W)); out = []; all_ = np.argwhere(S < 9)
+    a, b = 0.605, 0.674; S, V, o = swept("guillotine_edge", a, b, 240.0, (0.06, 0.22, 1.08, 1.29), room=20, wide=lambda u: 0.04 + 0.38 * min(1.0, u * 1.15) ** 0.8); L = b - a
+    H, W = size_of(S); rng = np.random.default_rng(143); grain = grain_of(rng, H, W); out = []; all_ = np.argwhere(S < 9)
     ember = [(all_[rng.integers(len(all_))], rng.uniform(0.0, 0.14), rng.uniform(-26, 40), rng.uniform(-110, -20), rng.uniform(0.2, 0.5)) for _ in range(54)]
     for i in range(38):
         t = i / 60; f = Frame(W, H); u = max(0.0, (t - L - 0.07) / 0.24); lit = (S <= t) & (grain > 1.5 * (u * 1.9 - 0.9 * S / L - 0.05)) & (V <= 1 - 0.5 * u); cold = min(2, int(2.6 * u))
@@ -770,7 +776,7 @@ def guill_arc():
         for k, col in enumerate((WHITE, HOT, RED, CRIM, WINE)): f.put(lit & (idx == k), col)
         for (y, x), late, vx, vy, life in ember:
             q = (t - S[y, x] - late) / life
-            if 0 <= q < 1: d = q * life; f.disc(x + vx * d, y + vy * d, 1.3 * (1 - q) + 0.4, (GOLD, HOT, RED, CRIM)[min(3, int(q * 4))])
+            if 0 <= q < 1: d = q * life; f.disc((x + 0.5) * fxkit.Z + vx * d, (y + 0.5) * fxkit.Z + vy * d, 1.3 * (1 - q) + 0.4, (GOLD, HOT, RED, CRIM)[min(3, int(q * 4))])
         out.append(f)
     return out, o
 
@@ -778,7 +784,7 @@ def guill_arc():
 def guill_slam():
     """Guillotine Edge comes down: a narrow fountain of gold sparks straight up out of the floor, a low wall of dust and slabs running out both ways, two flat rings
     over the stones, one ring in the air. The origin is on the floor under the enemy."""
-    rng = np.random.default_rng(147); W, H, cx, cy = 236, 206, 112.0, 178.0; out = []; grain = rng.random((H, W))
+    rng = np.random.default_rng(147); W, H, cx, cy = 236, 206, 112.0, 178.0; out = []; grain = grain_of(rng, H, W)
     jet = [(rng.uniform(-0.02, 0.06), rng.uniform(-104, -76), rng.uniform(240, 620), rng.uniform(0.24, 0.52), rng.uniform(8, 22), rng.uniform(1.4, 3.6), rng.uniform(-6, 6)) for _ in range(74)]
     rock = [(sd * rng.uniform(20, 190), rng.uniform(90, 300), rng.uniform(1.4, 4.4), rng.uniform(0.4, 0.8), sd * rng.uniform(2, 24)) for sd in (-1, 1, 1) for _ in range(6)]; hot = sparks(rng, 36, (-168, -12), (90, 330), (0.18, 0.5))
     dust = [(rng.choice((-1, 1)), rng.uniform(0, 12), rng.uniform(50, 100), rng.uniform(0, 0.06), rng.uniform(2.5, 7.5), rng.uniform(2, 13)) for _ in range(44)]
@@ -822,8 +828,8 @@ def storm_stab2(): return barrage_stab(0.065, 152, STEEL_RED, 16)
 def storm_rise():
     """Scarlet Storm, third: the ribbon the sword leaves on its way from the stones up through the enemy to over her head, silver at the edge and dark red within; blood,
     gold and chips are carried up with it. The origin is her ground at home."""
-    a, b = 0.487, 0.572; S, V, o = swept("scarlet_storm", a, b, 232.0, (0.08, 0.195, 0.98, 1.20), room=26, wide=lambda u: 0.015 + 0.25 * math.sin(math.pi * u ** 0.9) ** 0.85); L = b - a
-    H, W = S.shape; rng = np.random.default_rng(153); grain = rng.random((H, W)); out = []; ex, ey = o[0] + (560.0 / 4.254) - 4, o[1] - 34
+    a, b = 0.487, 0.572; S, V, o = swept("scarlet_storm", a, b, 266.0, (0.08, 0.195, 0.98, 1.20), room=26, wide=lambda u: 0.015 + 0.25 * math.sin(math.pi * u ** 0.9) ** 0.85); L = b - a
+    H, W = size_of(S); rng = np.random.default_rng(153); grain = grain_of(rng, H, W); out = []; ex, ey = o[0] + (560.0 / 4.254) - 4, o[1] - 34
     up = spatter(rng, 40, (-118, -58), (210, 480), (0.30, 0.62)); ray = sparks(rng, 26, (-112, -56), (200, 520), (0.14, 0.34)); rock = [(rng.uniform(-60, 90), rng.uniform(110, 280), rng.uniform(1.2, 3.2), rng.uniform(0.35, 0.6), rng.uniform(-10, 14)) for _ in range(12)]
     bits = [(0.02 + 0.05 * k, ex + rng.uniform(-6, 12), ey + 18 - 60 * k, rng.uniform(-30, 120), rng.uniform(-420, -170), rng.uniform(0.14, 0.32), rng.uniform(4.0, 10.0), rng.uniform(1.2, 2.4)) for k in rng.uniform(0, 1, 26)]
     for i in range(38):
@@ -843,9 +849,9 @@ def storm_rise():
 def storm_wave():
     """Scarlet Storm, last: the level cut goes round from her right hip as the sword does, and where the steel stops the ring does not: it runs on outward over half
     the field, thin and bright, through the enemy, with a darker one after it. The origin is her middle at the height of the hips; the enemy stands 54 cells on."""
-    rng = np.random.default_rng(157); W, H, cx, cy = 310, 150, 92.0, 66.0; ex = cx + 54; out = []; grain = rng.random((H, W)); drops = spatter(rng, 60, (-80, 20), (180, 500), (0.30, 0.70)); a0, a1 = 160.0, -58.0
+    rng = np.random.default_rng(157); W, H, cx, cy = 310, 150, 92.0, 66.0; ex = cx + 54; out = []; grain = grain_of(rng, H, W); drops = spatter(rng, 60, (-80, 20), (180, 500), (0.30, 0.70)); a0, a1 = 160.0, -58.0
     ray = sparks(rng, 44, (-48, 30), (220, 620), (0.16, 0.42)); bits = [(0.04 + rng.uniform(0, 0.07), ex + rng.uniform(0, 26), cy + rng.uniform(-10, 12), rng.uniform(200, 520), rng.uniform(-150, 60), rng.uniform(0.18, 0.40), rng.uniform(4.0, 12.0), rng.uniform(1.2, 2.8)) for _ in range(46)]
-    x, y = np.meshgrid(np.arange(W) + 0.5 - cx, (np.arange(H) + 0.5 - cy) / 0.235); R = np.hypot(x, y); TH = np.degrees(np.arctan2(y, x)); tall = np.maximum(0.235, np.abs(np.cos(np.radians(TH))) ** 0.7); Q = np.clip((a0 - TH) / (a0 - a1), 0, 1)
+    x, y = np.meshgrid((np.arange(cells(W)) + 0.5) * fxkit.Z - cx, ((np.arange(cells(H)) + 0.5) * fxkit.Z - cy) / 0.235); R = np.hypot(x, y); TH = np.degrees(np.arctan2(y, x)); tall = np.maximum(0.235, np.abs(np.cos(np.radians(TH))) ** 0.7); Q = np.clip((a0 - TH) / (a0 - a1), 0, 1)
     for i in range(48):
         t = i / 60; f = Frame(W, H); go = min(1.0, (t + 0.016) / 0.048); head = a0 + (a1 - a0) * go
         for born, r, life, fat in ((0.03, 58, 0.30, 9.0), (0.065, 36, 0.24, 5.0)):
@@ -876,7 +882,7 @@ def judge_gather():
             if 0 <= q < 1:
                 d0, d1 = r * (1 - q ** 1.7), r * (1 - max(0.0, q - 0.22) ** 1.7); x, y = cx + ux * s, cy + uy * s; cols = (AMBER, EMBER, GOLD, STRAW) if gold else (WINE, CRIM, RED, HOT)
                 f.line(x + math.cos(b) * d0, y + math.sin(b) * d0 * 0.6, x + math.cos(b) * d1, y + math.sin(b) * d1 * 0.6, w * (0.4 + q), 0.3, cols[min(3, int(q * 4))])
-        if i in (9, 11): z = 17; f.cross(cx + ux * 38, cy + uy * 38, z, GOLD); f.cross(cx + ux * 38, cy + uy * 38, z * 0.66, WHITE)
+        if i in (9, 11): z = 17; f.cross(cx + ux * 45, cy + uy * 45, z, GOLD); f.cross(cx + ux * 45, cy + uy * 45, z * 0.66, WHITE)
         out.append(f)
     return out, (cx, cy)
 
@@ -884,8 +890,8 @@ def judge_gather():
 def judge_level():
     """Veyr's Judgment, first: the level cut goes round with the sword; what it left across the enemy does not fade: it hangs there, a hair of silver with a red rim,
     a glint running on it, until the verdict. The origin is her middle at the hips; the enemy stands 54 cells on."""
-    rng = np.random.default_rng(163); W, H, cx, cy = 172, 96, 70.0, 50.0; ex = cx + 54; out = []; grain = rng.random((H, W)); a0, a1 = 160.0, -56.0; N = 46
-    x, y = np.meshgrid(np.arange(W) + 0.5 - cx, (np.arange(H) + 0.5 - cy) / 0.235); R = np.hypot(x, y); TH = np.degrees(np.arctan2(y, x)); tall = np.maximum(0.235, np.abs(np.cos(np.radians(TH))) ** 0.7)
+    rng = np.random.default_rng(163); W, H, cx, cy = 172, 96, 70.0, 50.0; ex = cx + 54; out = []; grain = grain_of(rng, H, W); a0, a1 = 160.0, -56.0; N = 46
+    x, y = np.meshgrid((np.arange(cells(W)) + 0.5) * fxkit.Z - cx, ((np.arange(cells(H)) + 0.5) * fxkit.Z - cy) / 0.235); R = np.hypot(x, y); TH = np.degrees(np.arctan2(y, x)); tall = np.maximum(0.235, np.abs(np.cos(np.radians(TH))) ** 0.7)
     drops = spatter(rng, 24, (-70, 10), (140, 360), (0.22, 0.46)); bits = [(0.035, ex + rng.uniform(4, 22), cy + rng.uniform(-6, 8), rng.uniform(140, 360), rng.uniform(-120, 20), rng.uniform(0.12, 0.26), rng.uniform(4.0, 9.0), rng.uniform(1.0, 2.0)) for _ in range(20)]
     for i in range(N):
         t = i / 60; f = Frame(W, H); go = min(1.0, (t + 0.018) / 0.044); head = a0 + (a1 - a0) * go; tail = a0 - 64 *max(0.0, min(1.0, (t - 0.05) / 0.12)) ** 1.1; hang = max(0.0, min(1.0, (t - 0.07) / 0.11)); e = (t - 0.03) / 0.22
@@ -902,8 +908,8 @@ def judge_level():
 
 def judge_slant():
     """Veyr's Judgment, second: the sword's own way down from over her head. The part that crossed the enemy hangs there like the first one. The origin is her ground at home."""
-    a, b = 0.650, 0.697; S, V, o = swept("veyrs_judgment", a, b, 232.0, (0.335, 0.408, 0.85, 1.01), room=22, wide=lambda u: 0.015 + 0.27 * math.sin(math.pi * u ** 0.9) ** 0.85); L = b - a; H, W = S.shape; N = 32
-    rng = np.random.default_rng(167); grain = rng.random((H, W)); out = []; ex, ey = o[0] + 560.0 / 4.254, o[1] - 36; drops = spatter(rng, 28, (-60, 30), (140, 380), (0.24, 0.50)); u = S / L
+    a, b = 0.650, 0.697; S, V, o = swept("veyrs_judgment", a, b, 266.0, (0.335, 0.408, 0.85, 1.01), room=22, wide=lambda u: 0.015 + 0.27 * math.sin(math.pi * u ** 0.9) ** 0.85); L = b - a; H, W = size_of(S); N = 32
+    rng = np.random.default_rng(167); grain = grain_of(rng, H, W); out = []; ex, ey = o[0] + 560.0 / 4.254, o[1] - 36; drops = spatter(rng, 28, (-60, 30), (140, 380), (0.24, 0.50)); u = S / L
     bits = [(0.03, ex + rng.uniform(-8, 12), ey + rng.uniform(-14, 18), rng.uniform(80, 260), rng.uniform(-60, 240), rng.uniform(0.12, 0.28), rng.uniform(4.0, 9.0), rng.uniform(1.0, 2.0)) for _ in range(22)]
     for i in range(N):
         t = i / 60; f = Frame(W, H); hang = max(0.0, min(1.0, (t - L - 0.02) / 0.11)); swell = max(0.0, (i - N + 6) / 6); e = (t - 0.035) / 0.24
@@ -921,7 +927,7 @@ def judge_slant():
 def judge_bloom():
     """Veyr's Judgment, the verdict: both cuts go off at once. A flower of light opens round the enemy, dark red with gold inside, petals rounded, and breaks into falling
     petals; a ring runs before it, and gold flies. The origin is the enemy's middle."""
-    rng = np.random.default_rng(173); W, H, cx, cy = 260, 216, 130.0, 112.0; out = []; grain = rng.random((H, W)); x, y = np.meshgrid(np.arange(W) + 0.5 - cx, np.arange(H) + 0.5 - cy); R = np.hypot(x, y); TH = np.arctan2(y, x)
+    rng = np.random.default_rng(173); W, H, cx, cy = 260, 216, 130.0, 112.0; out = []; grain = grain_of(rng, H, W); x, y = np.meshgrid((np.arange(cells(W)) + 0.5) * fxkit.Z - cx, (np.arange(cells(H)) + 0.5) * fxkit.Z - cy); R = np.hypot(x, y); TH = np.arctan2(y, x)
     ray = sparks(rng, 60, (-180, 180), (160, 560), (0.18, 0.52)); drops = spatter(rng, 60, (-170, -10), (180, 460), (0.34, 0.74))
     leaf = [(rng.uniform(0, 6.283), rng.uniform(60, 250), rng.uniform(0.40, 0.80), rng.uniform(2.0, 4.6), rng.uniform(-9, 9), rng.uniform(0, 6.283), rng.choice(3)) for _ in range(42)]
     for i in range(52):
@@ -947,7 +953,7 @@ def judge_bloom():
 def judge_white():
     """One pale picture over the field, see-through, and the ghost of one. Drawn ten times as coarse as the rest: it has no detail."""
     out = []
-    for alpha in (105, 36): f = Frame(28, 32); f.put(np.ones((32, 28), bool), WHITE, alpha); out.append(f)
+    for alpha in (105, 36): f = Frame(28, 32); f.put(np.ones(f.x.shape, bool), WHITE, alpha); out.append(f)
     return out, (14, 16)
 
 
@@ -957,7 +963,7 @@ REIGN_ROAD = (0.375, 0.445, 1.66, 1.88)
 def reign_line():
     """Sovereign Execution, first: one level line, red and white, from where she stood to past the edge of the screen: the air itself parts along it and closes again.
     The origin is the enemy's chest at the sword's height."""
-    rng = np.random.default_rng(181); W, H, cx, cy = 262, 96, 158.0, 48.0; out = []; grain = rng.random((H, W)); back = spatter(rng, 34, (-46, 14), (170, 460), (0.26, 0.56)); ray = sparks(rng, 26, (-26, 26), (240, 620), (0.12, 0.32))
+    rng = np.random.default_rng(181); W, H, cx, cy = 262, 96, 158.0, 48.0; out = []; grain = grain_of(rng, H, W); back = spatter(rng, 34, (-46, 14), (170, 460), (0.26, 0.56)); ray = sparks(rng, 26, (-26, 26), (240, 620), (0.12, 0.32))
     for i in range(42):
         t = i / 60; f = Frame(W, H); x0, x1 = 2.0, 260.0; head = x0 + (x1 - x0) * min(1.0, (t + 0.02) / 0.048); k = max(0.0, (t - 0.16) / 0.36); tail = x0 + 120 * max(0.0, (t - 0.10) / 0.42) ** 1.3
         for x, born, r, life, fat in ((-8, 0.020, 44, 0.26, 9.0), (16, 0.040, 26, 0.22, 6.0)):
@@ -965,7 +971,7 @@ def reign_line():
             if 0 <= e < 1: z = 1 - (1 - e) ** 3; w = fat * (1 - e); hoop(f, cx + x, cy, 4 + r * z, 0.28, w + 1.6, CRIM, grain, 1.5 * (e - 0.35)); hoop(f, cx + x, cy, 4 + r * z, 0.28, w * 0.6, WHITE if e < 0.3 else HOT, grain, 1.5 * (e - 0.35))
         if k < 1:
             q = np.clip((f.x - tail) / (cx + 10 - tail), 0, 1) ** 1.6 * np.clip((x1 + 14 - f.x) / 90.0, 0, 1) ** 0.7; w = (7.0 if t < 0.05 else 5.4) * q * (1 - k) ** 0.8 + 0.5 * (q > 0.02); on = (f.x <= head) & (f.x >= tail) & (grain > 1.4 * (k - 0.4)); d = np.abs(f.y - cy)
-            for col, share in ((WINE, 1.35), (CRIM, 1.05), (RED, 0.78), (HOT, 0.55), (WHITE, 0.36)): f.put(on & (d <= np.maximum(share * w, 0.51 * (share > 0.7))), col)
+            for col, share in ((WINE, 1.35), (CRIM, 1.05), (RED, 0.78), (HOT, 0.55), (WHITE, 0.36)): f.put(on & (d <= np.maximum(share * w, 0.6 * (share > 0.7))), col)
         rain(f, cx + 12, cy, t - 0.03, back); fly(f, cx + 8, cy, t - 0.03, ray, (WHITE, HOT, GOLD, EMBER), 60, 2.2)
         if 0.012 < t < 0.13: z = 1 - (t - 0.012) / 0.118; f.cross(cx - 4, cy, 30 * z, HOT); f.cross(cx - 4, cy, 21 * z, WHITE)
         out.append(f)
@@ -974,9 +980,9 @@ def reign_line():
 
 def ribbon(clip, a, b, stop, times, tones, wide, frames, room=24, stay=0.09, fade=0.22, seed=0):
     """The sword's own way between a and b as a burning ribbon, one colour set (edge, core, then inward); extra(f, t, o) may add more before and after it."""
-    S, V, o = swept(clip, a, b, stop, times, room=room, wide=wide); L = b - a; grain = np.random.default_rng(seed).random(S.shape); out = []
+    S, V, o = swept(clip, a, b, stop, times, room=room, wide=wide); L = b - a; grain = grain_of(np.random.default_rng(seed), *size_of(S)); out = []
     for i in range(frames):
-        t = i / 60; f = Frame(S.shape[1], S.shape[0]); u = max(0.0, (t - L - stay) / fade); lit = (S <= t) & (grain > 1.5 * (u * 1.9 - 0.9 * S / L - 0.05)) & (V <= 1 - 0.5 * u)
+        t = i / 60; f = Frame(*size_of(S)[::-1]); u = max(0.0, (t - L - stay) / fade); lit = (S <= t) & (grain > 1.5 * (u * 1.9 - 0.9 * S / L - 0.05)) & (V <= 1 - 0.5 * u)
         idx = np.minimum(4, np.select([V < 0.08, V < 0.22, V < 0.42, V < 0.74], [0, 1, 2, 3], 4) + min(2, int(2.6 * u)))
         for k, col in enumerate(tones): f.put(lit & (idx == k), col)
         out.append(f)
@@ -985,13 +991,13 @@ def ribbon(clip, a, b, stop, times, tones, wide, frames, room=24, stay=0.09, fad
 
 def reign_rise():
     """Sovereign Execution, second: the sword's way up, dark red with a gold edge. The origin is her ground at home."""
-    return ribbon("sovereign_execution", 0.732, 0.817, 220.0, REIGN_ROAD, (GOLD, WHITE, RED, CRIM, WINE), lambda u: 0.015 + 0.30 * math.sin(math.pi * u ** 0.9) ** 0.85, 30, seed=183)
+    return ribbon("sovereign_execution", 0.732, 0.817, 254.0, REIGN_ROAD, (GOLD, WHITE, RED, CRIM, WINE), lambda u: 0.015 + 0.30 * math.sin(math.pi * u ** 0.9) ** 0.85, 30, seed=183)
 
 
 def reign_moon():
     """... and what leaves the sword at the top of that stroke: a half moon, dark red, rimmed with gold, that climbs through the enemy and out of the top of the screen,
     blood and gold drawn up after it. The origin is the enemy's middle."""
-    rng = np.random.default_rng(185); W, H, cx, cy = 170, 260, 85.0, 214.0; out = []; grain = rng.random((H, W)); up = spatter(rng, 50, (-116, -60), (260, 620), (0.30, 0.66)); ray = sparks(rng, 34, (-108, -72), (300, 760), (0.16, 0.42))
+    rng = np.random.default_rng(185); W, H, cx, cy = 170, 260, 85.0, 214.0; out = []; grain = grain_of(rng, H, W); up = spatter(rng, 50, (-116, -60), (260, 620), (0.30, 0.66)); ray = sparks(rng, 34, (-108, -72), (300, 760), (0.16, 0.42))
     for i in range(40):
         t = i / 60; f = Frame(W, H); e = (t - 0.01) / 0.26
         if 0 <= e < 1: z = 1 - (1 - e) ** 3; w = 8.0 * (1 - e) ** 0.8; q = np.hypot(f.x - cx, (f.y - cy) / 0.34); f.put((np.abs(q - 8 - 50 * z) <= w * 0.9) & (grain > 1.5 * (e - 0.35)), CRIM); f.put((np.abs(q - 8 - 50 * z) <= w * 0.5) & (grain > 1.5 * (e - 0.35)), GOLD if e < 0.4 else EMBER)
@@ -1008,13 +1014,13 @@ def reign_moon():
 
 def reign_fall():
     """Sovereign Execution, third: the sword's way down out of the leap. The origin is her ground at home."""
-    return ribbon("sovereign_execution", 1.285, 1.354, 220.0, REIGN_ROAD, (GOLD, WHITE, GOLD, RED, CRIM), lambda u: 0.03 + 0.34 * min(1.0, u * 1.15) ** 0.8, 32, seed=187)
+    return ribbon("sovereign_execution", 1.285, 1.354, 254.0, REIGN_ROAD, (GOLD, WHITE, GOLD, RED, CRIM), lambda u: 0.03 + 0.34 * min(1.0, u * 1.15) ** 0.8, 32, seed=187)
 
 
 def reign_pillar():
     """... and the sky after it: a shaft of light as slim as a blade, down on the enemy from above the screen, gold lightning running round it into the floor. It narrows to a thread and goes out.
     The origin is on the floor under the enemy."""
-    rng = np.random.default_rng(189); W, H, cx, cy = 180, 330, 90.0, 306.0; out = []; grain = rng.random((H, W)); ray = sparks(rng, 40, (-172, -8), (120, 420), (0.18, 0.5)); mote = [(rng.uniform(0, 0.2), rng.uniform(-16, 16), rng.uniform(20, 280), rng.uniform(60, 170), rng.uniform(0.2, 0.42), rng.uniform(0.8, 1.9)) for _ in range(46)]
+    rng = np.random.default_rng(189); W, H, cx, cy = 180, 330, 90.0, 306.0; out = []; grain = grain_of(rng, H, W); ray = sparks(rng, 40, (-172, -8), (120, 420), (0.18, 0.5)); mote = [(rng.uniform(0, 0.2), rng.uniform(-16, 16), rng.uniform(20, 280), rng.uniform(60, 170), rng.uniform(0.2, 0.42), rng.uniform(0.8, 1.9)) for _ in range(46)]
     def bolt(seed, spread):
         g = np.random.default_rng(seed); x = cx + g.uniform(-14, 14); y = -4.0; pts = [(x, y)]
         while y < cy: y = min(cy, y + g.uniform(13, 30)); x = cx + (x - cx) * 0.55 + g.uniform(-spread, spread) * (0.35 + 0.65 * (1 - y / cy)); pts.append((x if y < cy else cx + g.uniform(-34, 34), y))
@@ -1065,10 +1071,10 @@ def great_sword(f, x, y, slope, L, w, t, burn=0.0, grain=None):
 def reign_aura():
     """Sovereign Execution, fourth, the gather: her sword over her head in both hands, light and blood drawn in from the whole field, and the glow on the blade grows until
     it is a sword three times as long, on fire. Rings run in over the stones to her feet. Drawn behind her. The origin is her ground at home."""
-    A0, N = 1.985, 39; at = sword_at("sovereign_execution", 220.0, REIGN_ROAD); rng = np.random.default_rng(193); W, H, ox, oy = 316, 236, 158.0, 204.0; out = []; grain = rng.random((H, W))
+    A0, N = 1.985, 39; at = sword_at("sovereign_execution", 254.0, REIGN_ROAD); rng = np.random.default_rng(193); W, H, ox, oy = 316, 236, 158.0, 204.0; out = []; grain = grain_of(rng, H, W)
     P = [(rng.uniform(0, 0.48), rng.uniform(0.1, 1.0), rng.uniform(0, 6.283), rng.uniform(72, 168), rng.uniform(0.14, 0.26), rng.uniform(1.3, 3.0), rng.random() < 0.3) for _ in range(210)]; E = [(rng.uniform(0, 0.5), rng.uniform(-120, 120), rng.uniform(140, 380), rng.uniform(0.28, 0.55), rng.uniform(1.4, 3.8)) for _ in range(110)]
     for i in range(N):
-        t = i / 60; f = Frame(W, H); x, y, sl = at(A0 + t); x += ox; y += oy; g = min(1.0, t / 0.56); L = 42 + (GREAT - 42) * (1 - (1 - g) ** 2.2); a = math.radians(sl)
+        t = i / 60; f = Frame(W, H); x, y, sl = at(A0 + t); x += ox; y += oy; g = min(1.0, t / 0.56); L = 55 + (GREAT - 55) * (1 - (1 - g) ** 2.2); a = math.radians(sl)
         for n in range(4):
             m = (t - 0.13 * n) / 0.30
             if 0 <= m < 1: r = 146 * (1 - m ** 1.5) + 8; q = np.hypot(f.x - ox, (f.y - oy) / 0.18); wd = 2.4 + 6.4 * m; f.put((np.abs(q - r) <= wd) & (grain > 0.55 - m), CRIM); f.put((np.abs(q - r) <= wd * 0.5) & (grain > 0.55 - m), RED if m < 0.6 else HOT)
@@ -1098,16 +1104,16 @@ def reign_aura():
 def reign_crush():
     """... and the blow: the great sword comes over and down across the whole field onto the enemy, the sky torn open behind it; it lies on the stones from her knee to past his feet,
     and a wall of fire, slabs and gold goes up along its whole length. The origin is her ground at home; the enemy stands 132 cells on."""
-    A0, HIT = 2.655, 2.745; at = sword_at("sovereign_execution", 220.0, REIGN_ROAD); rng = np.random.default_rng(197); W, H, ox, oy = 262, 226, 44.0, 200.0; out = []; grain = rng.random((H, W)); D = HIT - A0
+    A0, HIT = 2.655, 2.745; at = sword_at("sovereign_execution", 254.0, REIGN_ROAD); rng = np.random.default_rng(197); W, H, ox, oy = 262, 226, 44.0, 200.0; out = []; grain = grain_of(rng, H, W); D = HIT - A0
     path = [at(A0 + D * k / 60) for k in range(61)]; lay = lambda x, y, sl: min(sl, math.degrees(math.asin(max(-1.0, min(1.0, (4.0 - y) / GREAT)))))   # it does not go into the floor
-    S = np.full((H, W), 9.0); V = np.zeros((H, W)); full = []
+    S = np.full((cells(H), cells(W)), 9.0); V = np.zeros(S.shape); full = []
     for k in range(60):
         (xa, ya, sa), (xb, yb, sb) = path[k], path[k + 1]; m = int(abs(sb - sa) * 2.2 + abs(xb - xa) + abs(yb - ya)) + 1; full += [((k + j / m) / 60 * D, xa + (xb - xa) * j / m, ya + (yb - ya) * j / m, sa + (sb - sa) * j / m) for j in range(m)]
     for tt, x, y, sl in full:
         a = math.radians(lay(x, y, sl)); wide = GREAT * (0.03 + 0.20 * min(1.0, tt / D * 1.2))
         for j in range(int(wide * 2)):
-            px, py = int(ox + x + math.cos(a) * (GREAT - j / 2)), int(oy + y + math.sin(a) * (GREAT - j / 2))
-            if 0 <= px < W and 0 <= py < H: S[py, px] = tt; V[py, px] = j / 2 / wide
+            px, py = int((ox + x + math.cos(a) * (GREAT - j / 2)) / fxkit.Z), int((oy + y + math.sin(a) * (GREAT - j / 2)) / fxkit.Z)
+            if 0 <= px < S.shape[1] and 0 <= py < S.shape[0]: S[py, px] = tt; V[py, px] = j / 2 / wide
     ex = ox + 132.0; wall = [(rng.uniform(26, 168), rng.uniform(0, 0.05), rng.uniform(30, 78), rng.uniform(0.20, 0.42), rng.uniform(4.0, 9.0), rng.uniform(-6, 9), rng.random() < 0.3) for _ in range(76)]
     rock = [(rng.uniform(30, 170), rng.uniform(-70, 120), rng.uniform(120, 420), rng.uniform(1.4, 5.0), rng.uniform(0.4, 0.85)) for _ in range(44)]; ray = sparks(rng, 80, (-165, -15), (160, 640), (0.2, 0.6)); drops = spatter(rng, 60, (-120, -20), (200, 520), (0.34, 0.7))
     for i in range(44):
@@ -1153,7 +1159,7 @@ def reign_marks():
 def reign_cross():
     """Sovereign Execution, the end: every Mark goes off in two huge strokes across the enemy, black at the heart, red at the edge; they stand for a breath, then the
     halves of each part, and all of it goes up in blood, embers and gold. The origin is the enemy's middle."""
-    rng = np.random.default_rng(191); W, H, cx, cy = 300, 280, 150.0, 146.0; out = []; grain = rng.random((H, W)); ray = sparks(rng, 90, (-180, 180), (180, 760), (0.18, 0.60)); drops = spatter(rng, 110, (-175, -5), (200, 640), (0.36, 0.86))
+    rng = np.random.default_rng(191); W, H, cx, cy = 300, 280, 150.0, 146.0; out = []; grain = grain_of(rng, H, W); ray = sparks(rng, 90, (-180, 180), (180, 760), (0.18, 0.60)); drops = spatter(rng, 110, (-175, -5), (200, 640), (0.36, 0.86))
     ash = [(rng.uniform(0, 6.283), rng.uniform(20, 120), rng.uniform(0.02, 0.22), rng.uniform(0.35, 0.75), rng.uniform(1.0, 3.2), rng.uniform(30, 110)) for _ in range(90)]
     strokes = ((math.radians(43), 0.0, 128.0), (math.radians(137), 0.045, 128.0))
     for i in range(60):
@@ -1218,7 +1224,7 @@ def awake_veins():
 def awake_pillar():
     """... and the turn: black fire goes up from the stones round her to the top of the screen, white at its heart for the moment she changes in it, then torn open from the
     middle; rings run out over the floor, slabs, embers and violet ash hang in the air. Before her. The origin is her ground at home."""
-    rng = np.random.default_rng(213); W, H, ox, gy = 220, 236, 110.0, 214.0; out = []; grain = rng.random((H, W)); ray = sparks(rng, 54, (-158, -22), (160, 560), (0.18, 0.5)); rock = [(rng.uniform(-26, 26), rng.uniform(-150, 150), rng.uniform(110, 360), rng.uniform(1.4, 4.4), rng.uniform(0.4, 0.8)) for _ in range(30)]
+    rng = np.random.default_rng(213); W, H, ox, gy = 220, 236, 110.0, 214.0; out = []; grain = grain_of(rng, H, W); ray = sparks(rng, 54, (-158, -22), (160, 560), (0.18, 0.5)); rock = [(rng.uniform(-26, 26), rng.uniform(-150, 150), rng.uniform(110, 360), rng.uniform(1.4, 4.4), rng.uniform(0.4, 0.8)) for _ in range(30)]
     edge = [(sd, rng.uniform(0, 0.06), rng.uniform(18, 40), rng.uniform(44, 128), rng.uniform(4.5, 8.0), rng.uniform(0.30, 0.52), rng.uniform(0, 6)) for sd in (-1, 1) for _ in range(8)]
     ash = [(rng.uniform(0.02, 0.24), rng.uniform(-60, 60), rng.uniform(-150, -6), rng.uniform(-24, 24), rng.uniform(-46, 6), rng.uniform(0.4, 0.85), rng.uniform(0.8, 2.2), rng.random()) for _ in range(80)]
     for i in range(58):
@@ -1267,8 +1273,11 @@ def dash_dust():
     return out, (cx, gy)
 
 
+# Drawn one unit a cell: their radius or length is the sword's, which is a third longer than the one they were first drawn for (judge_white has no pixel of its own).
+LARGER = ("strike_cut", "counter_cut", "barrage_cut", "barrage_wave", "storm_wave", "judge_level", "harvest_fell", "iron_charge", "guill_hang", "judge_gather", "rip_arc", "wave_charge", "lance_gather", "judge_white")
+
 if __name__ == "__main__":
     o = Path(sys.argv[1])
     for make in (strike_cut, steel_hit, rush_shades, counter_cut, nib_point, nib_burst, nib_scratch, riposte_cut, riposte_gold, rip_arc, scarlet_wave, wave_furrow, wave_charge, tendon_cut, tendon_hook, tendon_crack, fang_down, fang_up, iron_charge, iron_lift, iron_trail, iron_cut, iron_crack, barrage_stab, barrage_cut, barrage_wave, lance_gather, lance_cast, lance_burst, harvest_fell, harvest_reap, harvest_motes, guill_hang, guill_arc, guill_slam, guill_crack, storm_stab1, storm_stab2, storm_rise, storm_wave, judge_gather, judge_level, judge_slant, judge_bloom, judge_white, reign_line, reign_rise, reign_moon, reign_fall, reign_pillar, reign_aura, reign_crush, reign_marks, reign_cross, awake_lash, dash_dust):
         if sys.argv[2:] and make.__name__ not in sys.argv[2:]: continue   # only the named sheets
-        f, p = make(); save(o, make.__name__, f, 60, p)
+        fxkit.Z = 1.0 if make.__name__ in LARGER else 7.0 / 6.0; f, p = make(); save(o, make.__name__, f, 60, p)

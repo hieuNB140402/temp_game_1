@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/ac_pop.wav-6f6a81879e2af4bf8f0d1c0e33b02aac.s
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

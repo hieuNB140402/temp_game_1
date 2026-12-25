@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/rend_daze.wav-7d5c3f2797fd66817129e4aad74beee
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

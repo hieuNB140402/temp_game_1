@@ -48,9 +48,15 @@ window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 window/handheld/orientation=1
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/game_export/plugin.cfg")
+
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0
 renderer/rendering_method="mobile"
 rendering_device/staging_buffer/max_size_mb=16
 textures/vram_compression/import_etc2_astc=true
+textures/webp_compression/compression_method=6
+textures/webp_compression/lossless_compression_factor=75.0

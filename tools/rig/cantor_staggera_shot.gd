@@ -1,5 +1,5 @@
 extends SceneTree
-## Demo capture (copy only): chapter 1-6 ELITE node with the Eclipse Cantor. His Break gauge is set one blow short of full, the hero's basic attack
+## Demo capture (copy only): chapter 1-6 ELITE node with the Black Tide Caller. His Break gauge is set one blow short of full, the hero's basic attack
 ## breaks it: stagger -> stunned (he loses his turn) -> the hero hits him again inside the stagger (hurt_stunned) -> the turn ends -> recover.
 ## godot --path <copy> --resolution 1080x1920 --fixed-fps 30 -s <this> -- <out dir>
 
@@ -26,7 +26,7 @@ func _initialize() -> void:
 	var em: Node = root.get_node("ExpeditionManager")
 	em.call("start_stage_expedition", 1, 1)
 	em.set("node_index", 0); em.set("contract_prompted_for_node", 0); em.set("battles_cleared", 0)
-	(em.get("nodes") as Array)[0]["enemyId"] = "enemy_eclipse_cantor"   # a normal node, forced to the Eclipse Cantor   # force the Eclipse Cantor at the 1-6 elite node
+	(em.get("nodes") as Array)[0]["enemyId"] = "enemy_eclipse_cantor"   # a normal node, forced to the Black Tide Caller   # force the Black Tide Caller at the 1-6 elite node
 	var sc: Node = load("res://scenes/battle/BattleScene.tscn").instantiate()
 	root.add_child(sc); current_scene = sc
 	for i: int in range(45): await process_frame

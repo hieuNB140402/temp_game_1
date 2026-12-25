@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/garg_fall.wav-280708652dc27e99545c9cac39e87cc
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/al_bash.wav-956aaf5e66ec968f6c713d9e539ffb1d.
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

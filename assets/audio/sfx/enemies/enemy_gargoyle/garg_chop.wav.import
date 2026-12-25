@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/garg_chop.wav-b122c39fbf0c352c629c238d247c3dd
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

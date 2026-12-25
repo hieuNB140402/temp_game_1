@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/horn_snort.wav-8096794e38dc74470a8a5a308b6d02
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

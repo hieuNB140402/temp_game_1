@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/al_heave.wav-35399910ce494674a5e88680b26848d9
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

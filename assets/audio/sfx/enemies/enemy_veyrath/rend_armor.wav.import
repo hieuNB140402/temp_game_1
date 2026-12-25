@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/rend_armor.wav-3f81e0c192c8a81d1acb015697425d
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

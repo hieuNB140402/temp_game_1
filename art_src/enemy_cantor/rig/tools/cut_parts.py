@@ -1,4 +1,4 @@
-"""Cut the Eclipse Cantor into rig parts from the owner's two pictures (2048 px, an exact 64 x 64 grid of 32 px cells). They are the same drawing but for the front robe and
+"""Cut the Black Tide Caller into rig parts from the owner's two pictures (2048 px, an exact 64 x 64 grid of 32 px cells). They are the same drawing but for the front robe and
 the free arm: source/legs.png has no robe (so it shows the trousers, the boots and the lining of the cape) and the arm hangs; source/robe.png has the robe and the arm is
 held out. Each picture gives what the other hides; only what neither shows (the cape behind the body, the ends inside the joints) is continued by hand (UNDER, _cape).
 Usage: python -I cut_parts.py <source dir> <out dir>   -> <part>.png on the 64 x 64 canvas, _down.png and _out.png (the parts stacked again), and what is off

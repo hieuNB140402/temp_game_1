@@ -182,6 +182,43 @@ func _initialize() -> void:
 	chk("the status row shows it", StatusBook.hero(fsm).any(func(x: Dictionary) -> bool: return str(x["kind"]) == "corrupted"))
 	c.add_marks(fsm, 3)
 	chk("and the Marks on the enemy", StatusBook.enemy(fsm).any(func(x: Dictionary) -> bool: return str(x["kind"]) == "crimson_mark") and not StatusBook.enemy(fsm).any(func(x: Dictionary) -> bool: return str(x["kind"]) == "bleed"))
+	fsm.player_hp = 100; c.dealt = 0.41
+	var bag: Dictionary = RunCarry.capture(fsm)
+	c = fresh(); bag["hp"] = fsm.player_max_hp; fsm.player_hp = fsm.player_max_hp
+	RunCarry.restore(fsm, bag)
+	chk("the form goes on in the next fight of the run", c.dark and c.dealt >= 0.41 and RunRules.skill_locked(fsm, sk("awaken")))
+	chk("with her HP still held at half, what she was healed on the way made damage", fsm.player_hp == c.edge(fsm) and is_equal_approx(c.dealt, 0.5))
+	c = fresh(); RunCarry.restore(fsm, {"hp": 100})
+	chk("a run in which she has not changed starts without it", not c.dark)
+	await _next_fight()
 	fsm.queue_free()
 	print("VALERIATEST pass=%d fail=%d" % [ok, bad])
 	quit(0 if bad == 0 else 1)
+
+
+## Two fights of a run in the real battle scene: she changes in the first (or comes into the second at half HP) and must look and count as changed in the second.
+func _next_fight() -> void:
+	var em: Node = root.get_node("ExpeditionManager")
+	(root.get_node("SaveManager").data["roster"]["unlockedHeroes"] as Array).append(HERO)
+	root.get_node("SaveManager").data["roster"]["selectedHeroId"] = HERO
+	for changed: bool in [true, false]:
+		em.call("start_stage_expedition", 1, 1)
+		var sc: Node = (load("res://scenes/battle/BattleScene.tscn") as PackedScene).instantiate()
+		root.add_child(sc)
+		for i: int in range(5): await process_frame
+		var f: BattleFSM = sc.get_node("BattleFSM") as BattleFSM
+		var actor: UnitActor = sc.get_node("HeroActor") as UnitActor
+		if changed: (f.mech.hero as CrimsonCombat).dark = true
+		f.player_hp = int(float(f.player_max_hp) * 0.4)
+		em.call("record_battle_clear", f.player_hp, f.player_ap, RunCarry.capture(f), 0)
+		(sc.get_node("HUD").get("_exp_overlay") as Node).call("_launch_battle_node", (em.get("nodes") as Array)[0])
+		if changed:
+			await process_frame
+			chk("in the next fight she still looks it, and acts at once", RigForm.worn(actor.rig_view().rig) == "dark" and actor.rig_view().view.has_node("AbyssAura") and f.current_state == BattleFSM.State.PLAYER_DECISION)
+		else:
+			await process_frame
+			await process_frame
+			chk("coming in at half HP the change is played on her", actor.rig_view().rig.current == "ashen_awakening" and f.current_state == BattleFSM.State.PLAYER_ACTION)
+		sc.queue_free()
+		await process_frame
+	em.set("active_run", false)

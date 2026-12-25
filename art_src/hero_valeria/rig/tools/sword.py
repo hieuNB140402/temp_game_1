@@ -1,47 +1,39 @@
-"""Her sword, drawn dead straight: pommel, grip, gem and point on one 45 degree line, so that both edges are even one cell steps (the owner's pictures bent it).
-s = x + y runs across the sword (83 and 88 its outlines), t = x - y along it (22 the guard, 71 the point). The colours are the owner's own.
-TIP is the point in cells; TURN is how much flatter than the old drawing it lies: valeria_pose.py turns it back in every pose but the guard."""
+"""Her sword, dead straight on one 45 degree line, in the owner's own colours: every row of the blade is s = x + y (67 and 72 the outlines), t = x - y runs along it
+(12 the gem, 70 the point). The blade is 10 cells longer than the picture's: the owner wants its point higher than her head.
+TIP is the point in units; TURN is how much flatter the picture holds it than the line the clips count from (valeria_pose.py)."""
 import numpy as np
 
-TIP, TURN = (78.6, 7.4), -4.9
-END = {87: 65, 84: 68, 86: 69, 85: 71}   # where each row of the blade stops: a short, sharp point
-LOOK = {False: {"out": "1b1324", "rim": "433749", "hi": "f9f7f5", "lit": "dad4d4", "mid": "695c6f", "low": "b1a6ad", "low2": "9f959e", "gold": "f2d079", "gold2": "d4a556", "gold3": "a46f40", "gem": "e63b3e", "gem2": "882431",
-                "grip": "6b4526", "grip2": "3c2620", "pommel": "c79a48"},
-        True: {"out": "110d18", "rim": "201224", "hi": "b4a7ba", "lit": "887289", "mid": "241926", "low": "4b3951", "low2": "3f2f43", "gold": "7d2334", "gold2": "711828", "gold3": "4e1a2b", "gem": "b24047", "gem2": "a71b31",
-               "grip": "4a2030", "grip2": "24141f", "pommel": "8a2a34"}}
-SHARDS = {  # the corrupted blade sheds dark fire: (x, y) of the owner's loose cells, moved with the blade
-    "4d1d3f": [(66, 14), (64, 15), (65, 15)], "2e112d": [(64, 16), (63, 17), (63, 18), (74, 18), (70, 23), (68, 26)], "471122": [(63, 19), (62, 26)], "711828": [(63, 20), (57, 25)], "91323d": [(63, 21)],
-    "371539": [(59, 20), (69, 25), (64, 31), (62, 32)], "3d1628": [(71, 20), (67, 27), (66, 27)], "5e1527": [(57, 24)], "201224": [(57, 23), (58, 22)], "7d2334": [(57, 27)]}
+from cells64 import OX, OY, U
+
+TIP, TURN = U(70.5, 0.5), -4.9
+END = {67: 65, 68: 64, 69: 69, 70: 70, 71: 69, 72: 66}   # where each row stops: a short, sharp point
+LOOK = {False: {67: "655c66", 68: "e8e4dd", 69: "dedbd2", 70: "f8cfaf", 71: "d2bfaf", 72: "5e525b", "core": "c6905c", "core2": "b78652", "edge": "fffaf0", "gold": "f2c27a", "gold2": "c6905c", "gold3": "8f6038", "rim": "5a3c2a",
+                "gem": "8c0a22", "grip": "4e3735", "grip2": "271b1f", "pommel": "b78652", "out": "1a121b"},
+        True: {67: "240a11", 68: "7b1220", 69: "a21a25", 70: "841221", 71: "4b1620", 72: "1a0e13", "core": "3e0c18", "core2": "2c101a", "edge": "e0303a", "gold": "4b1620", "gold2": "33131c", "gold3": "240f16", "rim": "150b11",
+               "gem": "ff1b34", "grip": "38171f", "grip2": "1a0e13", "pommel": "4b1620", "out": "150b11"}}
 
 
-def _hex(c): return [int(c[i:i + 2], 16) for i in (0, 2, 4)]
+LONG = ((70.5 - 38.3) ** 2 + (32.6 - 0.5) ** 2) ** 0.5 * 7 / 6   # grip to point, in units
 
 
-def draw(dark, size=80):
+def draw(dark, source=None, size=80):
     k = LOOK[dark]; g = np.zeros((size, size, 4), np.uint8)
-    def put(x, y, c): g[y, x] = (*_hex(k.get(c, c)), 255)
-    for y in range(size):
-        for x in range(size):
+    def put(x, y, c): h = k.get(c, c); g[y + OY, x + OX] = (*[int(h[i:i + 2], 16) for i in (0, 2, 4)], 255)
+    for y in range(-2, 40):
+        for x in range(28, 72):
             s, t = x + y, x - y
-            if 23 <= t <= END.get(s, 0):   # the blade
-                c = {84: "hi", 85: "lit", 86: "mid", 87: "low" if t % 4 == 1 else "low2"}[s]
-                if t > END[87]: c = {84: "hi", 85: "lit" if t <= END[84] else "hi", 86: "low"}[s]
-                if dark:
-                    c = {84: "hi" if t % 14 < 7 else "lit", 85: "mid", 86: "gem2", 87: "low" if t % 6 < 3 else "low2"}[s]
-                    if s == 84 and t < 40: c = "644e66" if t % 12 < 8 else "low2"
-                    if s == 86 and t % 16 == 12: c = "gold"
-                    if s == 86 and t > 62: c = "low"
-                    if s == 85 and t > END[84]: c = "hi"
-                elif s in (85, 86) and t <= (31 if s == 85 else 28): c = {85: "gold" if t < 29 else "gold2", 86: "gold3"}[s]   # the gold tongue over the gem
+            if 17 <= t <= END.get(s, 0):   # the blade: white edge, the gold line down its middle, the shaded edge
+                c = s
+                if s == 70: c = "core" if t < 62 else 68
+                if s == 69 and t % 10 == 1: c = 70
+                if s == 71 and t < 22: c = "core2"
+                if s in (68, 69, 70, 71) and t >= 64: c = (67 if s == 69 else 72) if t == 69 else "edge" if s < 71 else 71
+                if s == 68 and t == 64: c = 68
+                if s in (69, 70) and t < 20: c = "gold"
                 put(x, y, c)
-            elif t == 22 and 78 <= s <= 92: put(x, y, "gold" if s <= 84 else "gold2")   # the guard
-            elif 10 <= t <= 19 and 84 <= s <= 86: put(x, y, "grip2" if s == 85 else "grip")
-            elif t in (8, 9) and 84 <= s <= 86: put(x, y, "pommel")
-    for x, y, c in ((53, 31, "gem"), (54, 31, "gem2"), (53, 32, "gem2"), (54, 32, "gem2"), (52, 32, "gold3"), (53, 33, "gold3")): put(x, y, c)
-    on = g[..., 3] > 0; p = np.pad(on, 1); near = p[:-2, 1:-1] | p[2:, 1:-1] | p[1:-1, :-2] | p[1:-1, 2:]
-    for y, x in np.argwhere(near & ~on): put(x, y, "rim" if x - y > 24 and x + y < 86 else "out")
-    if dark:
-        for c, at in SHARDS.items():
-            for x, y in at:
-                if not g[y, x, 3]: put(x, y, c)
+            elif t in (1, 2, 3) and 69 <= s <= 71: put(x, y, "pommel" if t != 1 else "rim")
+            elif 4 <= t <= 10 and 69 <= s <= 71: put(x, y, "grip2" if s != 70 else "grip")
+    for r in ("25 37 rrr", "26 37 rgr", "27 38 rgr", "28 39 oGG33o", "29 39 o2X2o", "30 39 r2223", "31 42 r233", "32 43 rGr", "33 44 rr", "27 41 oo2", "28 44 o", "27 44 3o", "26 43 G"):   # guard and gem, the picture's own
+        y, x, q = r.split(" ")
+        for i, c in enumerate(q): put(int(x) + i, int(y), {"r": "rim", "g": "gold", "G": "gold", "2": "gold2", "3": "gold3", "X": "gem", "o": "out"}[c])
     return g

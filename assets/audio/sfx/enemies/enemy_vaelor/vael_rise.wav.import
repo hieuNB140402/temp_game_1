@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/vael_rise.wav-75184fe042ab27e677d2e2a7f51827f
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

@@ -1492,6 +1492,12 @@
       "delayMs": 0,
       "pitchVariance": 0.0
     },
+    "hs_ultimate_gather": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/ultimate_gather.wav",
+      "volumeDb": -4.0,
+      "delayMs": 0,
+      "pitchVariance": 0.0
+    },
     "hs_ultimate_draw": {
       "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/ultimate_draw.wav",
       "volumeDb": 1.5,
@@ -1632,9 +1638,15 @@
     },
     "vv_pit": {
       "file": "res://assets/audio/sfx/heroes/hero_valeria_veyr/vv_pit.wav",
-      "volumeDb": 0.0,
+      "volumeDb": -3.0,
       "delayMs": 0,
       "pitchVariance": 0.04
+    },
+    "vv_howl": {
+      "file": "res://assets/audio/sfx/heroes/hero_valeria_veyr/vv_howl.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.02
     },
     "vv_crack": {
       "file": "res://assets/audio/sfx/heroes/hero_valeria_veyr/vv_crack.wav",
@@ -2224,18 +2236,6 @@
       "delayMs": 0,
       "pitchVariance": 0.04
     },
-    "eclipsed_knight_ek_drag": {
-      "file": "res://assets/audio/sfx/enemies/enemy_eclipsed_knight/ek_drag.wav",
-      "volumeDb": -6,
-      "delayMs": 0,
-      "pitchVariance": 0.04
-    },
-    "eclipsed_knight_ek_rip": {
-      "file": "res://assets/audio/sfx/enemies/enemy_eclipsed_knight/ek_rip.wav",
-      "volumeDb": 0,
-      "delayMs": 0,
-      "pitchVariance": 0.04
-    },
     "eclipsed_knight_ek_land": {
       "file": "res://assets/audio/sfx/enemies/enemy_eclipsed_knight/ek_land.wav",
       "volumeDb": -9,
@@ -2332,131 +2332,287 @@
       "delayMs": 0,
       "pitchVariance": 0.04
     },
-    "eclipsed_knight_ek_ash": {
-      "file": "res://assets/audio/sfx/enemies/enemy_eclipsed_knight/ek_ash.wav",
+    "eclipsed_knight_ek_coil": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipsed_knight/ek_coil.wav",
+      "volumeDb": -6,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "eclipsed_knight_ek_pierce": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipsed_knight/ek_pierce.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "eclipsed_knight_ek_plant": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipsed_knight/ek_plant.wav",
+      "volumeDb": -6,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "eclipsed_knight_ek_eaten": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipsed_knight/ek_eaten.wav",
       "volumeDb": -3,
       "delayMs": 0,
       "pitchVariance": 0.04
     },
-    "eclipse_cantor_ec_verse": {
-      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/ec_verse.wav",
-      "volumeDb": -5,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "eclipse_cantor_ec_misread": {
-      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/ec_misread.wav",
+    "eclipse_cantor_bt_lift": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/bt_lift.wav",
       "volumeDb": -6,
       "delayMs": 0,
       "pitchVariance": 0.05
     },
-    "eclipse_cantor_ec_throw": {
-      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/ec_throw.wav",
-      "volumeDb": -6,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "eclipse_cantor_ec_moonblade": {
-      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/ec_moonblade.wav",
-      "volumeDb": -1,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "eclipse_cantor_ec_moonblade_big": {
-      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/ec_moonblade_big.wav",
-      "volumeDb": 0,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "eclipse_cantor_ec_open": {
-      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/ec_open.wav",
-      "volumeDb": -4,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "eclipse_cantor_ec_crack": {
-      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/ec_crack.wav",
-      "volumeDb": -4,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "eclipse_cantor_ec_descent": {
-      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/ec_descent.wav",
-      "volumeDb": -4,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "eclipse_cantor_ec_moonfall": {
-      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/ec_moonfall.wav",
-      "volumeDb": 0,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "eclipse_cantor_ec_rise": {
-      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/ec_rise.wav",
+    "eclipse_cantor_bt_heave": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/bt_heave.wav",
       "volumeDb": -3,
       "delayMs": 0,
       "pitchVariance": 0.05
     },
-    "eclipse_cantor_ec_snap": {
-      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/ec_snap.wav",
-      "volumeDb": -4,
+    "eclipse_cantor_bt_break": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/bt_break.wav",
+      "volumeDb": 0,
       "delayMs": 0,
       "pitchVariance": 0.05
     },
-    "eclipse_cantor_ec_shard": {
-      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/ec_shard.wav",
-      "volumeDb": -1,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "eclipse_cantor_ec_hush": {
-      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/ec_hush.wav",
-      "volumeDb": -6,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "eclipse_cantor_ec_staff": {
-      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/ec_staff.wav",
+    "eclipse_cantor_bt_heave_big": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/bt_heave_big.wav",
       "volumeDb": -2,
       "delayMs": 0,
       "pitchVariance": 0.05
     },
-    "eclipse_cantor_ec_pour": {
-      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/ec_pour.wav",
+    "eclipse_cantor_bt_break_big": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/bt_break_big.wav",
       "volumeDb": 0,
       "delayMs": 0,
       "pitchVariance": 0.05
     },
-    "eclipse_cantor_ec_hurt": {
-      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/ec_hurt.wav",
-      "volumeDb": -8,
-      "delayMs": 0,
-      "pitchVariance": 0.08
-    },
-    "eclipse_cantor_ec_brace": {
-      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/ec_brace.wav",
-      "volumeDb": -4,
-      "delayMs": 0,
-      "pitchVariance": 0.05
-    },
-    "eclipse_cantor_ec_rekindle": {
-      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/ec_rekindle.wav",
+    "eclipse_cantor_bt_spill": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/bt_spill.wav",
       "volumeDb": -6,
       "delayMs": 0,
       "pitchVariance": 0.05
     },
-    "eclipse_cantor_ec_lastverse": {
-      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/ec_lastverse.wav",
+    "eclipse_cantor_bt_ebb": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/bt_ebb.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "eclipse_cantor_bt_behind": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/bt_behind.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "eclipse_cantor_bt_crash": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/bt_crash.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "eclipse_cantor_bt_moonrise": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/bt_moonrise.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "eclipse_cantor_bt_still": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/bt_still.wav",
+      "volumeDb": -6,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "eclipse_cantor_bt_drop": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/bt_drop.wav",
       "volumeDb": -4,
       "delayMs": 0,
       "pitchVariance": 0.05
     },
-    "eclipse_cantor_ec_devour": {
-      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/ec_devour.wav",
+    "eclipse_cantor_bt_wall": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/bt_wall.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "eclipse_cantor_bt_wallfall": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/bt_wallfall.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "eclipse_cantor_bt_hurt": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/bt_hurt.wav",
+      "volumeDb": -8,
+      "delayMs": 0,
+      "pitchVariance": 0.08
+    },
+    "eclipse_cantor_bt_fall": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/bt_fall.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "eclipse_cantor_bt_return": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/bt_return.wav",
+      "volumeDb": -5,
+      "delayMs": 0,
+      "pitchVariance": 0.05
+    },
+    "eclipse_cantor_bt_taken": {
+      "file": "res://assets/audio/sfx/enemies/enemy_eclipse_cantor/bt_taken.wav",
       "volumeDb": -3,
       "delayMs": 0,
       "pitchVariance": 0.05
+    },
+    "sunpiercer_sp_plant": {
+      "file": "res://assets/audio/sfx/enemies/enemy_sunpiercer/sp_plant.wav",
+      "volumeDb": -9,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "sunpiercer_sp_draw": {
+      "file": "res://assets/audio/sfx/enemies/enemy_sunpiercer/sp_draw.wav",
+      "volumeDb": -7,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "sunpiercer_sp_nock": {
+      "file": "res://assets/audio/sfx/enemies/enemy_sunpiercer/sp_nock.wav",
+      "volumeDb": -9,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "sunpiercer_sp_loose": {
+      "file": "res://assets/audio/sfx/enemies/enemy_sunpiercer/sp_loose.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "sunpiercer_sp_sky": {
+      "file": "res://assets/audio/sfx/enemies/enemy_sunpiercer/sp_sky.wav",
+      "volumeDb": -5,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "sunpiercer_sp_bolt": {
+      "file": "res://assets/audio/sfx/enemies/enemy_sunpiercer/sp_bolt.wav",
+      "volumeDb": -2,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "sunpiercer_sp_rain": {
+      "file": "res://assets/audio/sfx/enemies/enemy_sunpiercer/sp_rain.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "sunpiercer_sp_burst": {
+      "file": "res://assets/audio/sfx/enemies/enemy_sunpiercer/sp_burst.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "sunpiercer_sp_stone": {
+      "file": "res://assets/audio/sfx/enemies/enemy_sunpiercer/sp_stone.wav",
+      "volumeDb": -6,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "sunpiercer_sp_spring": {
+      "file": "res://assets/audio/sfx/enemies/enemy_sunpiercer/sp_spring.wav",
+      "volumeDb": -8,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "sunpiercer_sp_land": {
+      "file": "res://assets/audio/sfx/enemies/enemy_sunpiercer/sp_land.wav",
+      "volumeDb": -8,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "sunpiercer_sp_thread": {
+      "file": "res://assets/audio/sfx/enemies/enemy_sunpiercer/sp_thread.wav",
+      "volumeDb": -12,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "sunpiercer_sp_haul": {
+      "file": "res://assets/audio/sfx/enemies/enemy_sunpiercer/sp_haul.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "sunpiercer_sp_return": {
+      "file": "res://assets/audio/sfx/enemies/enemy_sunpiercer/sp_return.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "sunpiercer_sp_home": {
+      "file": "res://assets/audio/sfx/enemies/enemy_sunpiercer/sp_home.wav",
+      "volumeDb": -5,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "sunpiercer_sp_tear": {
+      "file": "res://assets/audio/sfx/enemies/enemy_sunpiercer/sp_tear.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "sunpiercer_sp_eclipse": {
+      "file": "res://assets/audio/sfx/enemies/enemy_sunpiercer/sp_eclipse.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "sunpiercer_sp_sun": {
+      "file": "res://assets/audio/sfx/enemies/enemy_sunpiercer/sp_sun.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "sunpiercer_sp_day": {
+      "file": "res://assets/audio/sfx/enemies/enemy_sunpiercer/sp_day.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "sunpiercer_sp_relight": {
+      "file": "res://assets/audio/sfx/enemies/enemy_sunpiercer/sp_relight.wav",
+      "volumeDb": -8,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "sunpiercer_sp_hurt": {
+      "file": "res://assets/audio/sfx/enemies/enemy_sunpiercer/sp_hurt.wav",
+      "volumeDb": -6,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "sunpiercer_sp_gutter": {
+      "file": "res://assets/audio/sfx/enemies/enemy_sunpiercer/sp_gutter.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "sunpiercer_sp_rise": {
+      "file": "res://assets/audio/sfx/enemies/enemy_sunpiercer/sp_rise.wav",
+      "volumeDb": -5,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "sunpiercer_sp_death": {
+      "file": "res://assets/audio/sfx/enemies/enemy_sunpiercer/sp_death.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "sunpiercer_sp_ash": {
+      "file": "res://assets/audio/sfx/enemies/enemy_sunpiercer/sp_ash.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.04
     },
     "syzareth_sy_wake": {
       "file": "res://assets/audio/sfx/enemies/enemy_syzareth/sy_wake.wav",
@@ -2710,6 +2866,138 @@
       "delayMs": 0,
       "pitchVariance": 0.0
     },
+    "bloodmail_bm_strain": {
+      "file": "res://assets/audio/sfx/enemies/enemy_bloodmail/bm_strain.wav",
+      "volumeDb": -6,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "bloodmail_bm_loose": {
+      "file": "res://assets/audio/sfx/enemies/enemy_bloodmail/bm_loose.wav",
+      "volumeDb": -2,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "bloodmail_bm_hang": {
+      "file": "res://assets/audio/sfx/enemies/enemy_bloodmail/bm_hang.wav",
+      "volumeDb": -7,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "bloodmail_bm_home": {
+      "file": "res://assets/audio/sfx/enemies/enemy_bloodmail/bm_home.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "bloodmail_bm_plant": {
+      "file": "res://assets/audio/sfx/enemies/enemy_bloodmail/bm_plant.wav",
+      "volumeDb": -6,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "bloodmail_bm_open": {
+      "file": "res://assets/audio/sfx/enemies/enemy_bloodmail/bm_open.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "bloodmail_bm_shut": {
+      "file": "res://assets/audio/sfx/enemies/enemy_bloodmail/bm_shut.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "bloodmail_bm_unfit": {
+      "file": "res://assets/audio/sfx/enemies/enemy_bloodmail/bm_unfit.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "bloodmail_bm_pour": {
+      "file": "res://assets/audio/sfx/enemies/enemy_bloodmail/bm_pour.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "bloodmail_bm_giant": {
+      "file": "res://assets/audio/sfx/enemies/enemy_bloodmail/bm_giant.wav",
+      "volumeDb": -2,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "bloodmail_bm_great_1": {
+      "file": "res://assets/audio/sfx/enemies/enemy_bloodmail/bm_great_1.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "bloodmail_bm_great_2": {
+      "file": "res://assets/audio/sfx/enemies/enemy_bloodmail/bm_great_2.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "bloodmail_bm_raise": {
+      "file": "res://assets/audio/sfx/enemies/enemy_bloodmail/bm_raise.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "bloodmail_bm_chop": {
+      "file": "res://assets/audio/sfx/enemies/enemy_bloodmail/bm_chop.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "bloodmail_bm_sink": {
+      "file": "res://assets/audio/sfx/enemies/enemy_bloodmail/bm_sink.wav",
+      "volumeDb": -7,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "bloodmail_bm_cut": {
+      "file": "res://assets/audio/sfx/enemies/enemy_bloodmail/bm_cut.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "bloodmail_bm_through": {
+      "file": "res://assets/audio/sfx/enemies/enemy_bloodmail/bm_through.wav",
+      "volumeDb": -2,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "bloodmail_bm_hurt": {
+      "file": "res://assets/audio/sfx/enemies/enemy_bloodmail/bm_hurt.wav",
+      "volumeDb": -6,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "bloodmail_bm_kneel": {
+      "file": "res://assets/audio/sfx/enemies/enemy_bloodmail/bm_kneel.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "bloodmail_bm_rise": {
+      "file": "res://assets/audio/sfx/enemies/enemy_bloodmail/bm_rise.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "bloodmail_bm_last": {
+      "file": "res://assets/audio/sfx/enemies/enemy_bloodmail/bm_last.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "bloodmail_bm_heap": {
+      "file": "res://assets/audio/sfx/enemies/enemy_bloodmail/bm_heap.wav",
+      "volumeDb": -2,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
     "ac_parry": {
       "file": "res://assets/audio/sfx/heroes/hero_althea_cineris/ac_parry.wav",
       "volumeDb": 0.0,
@@ -2919,6 +3207,10 @@
         "sk_hellfire_execute": {
           "start": {
             "layers": [
+              {
+                "key": "hs_ultimate_gather",
+                "delayMs": 60
+              },
               {
                 "key": "hs_ultimate_draw",
                 "delayMs": 1450
@@ -4649,6 +4941,10 @@
               {
                 "key": "vv_whisper",
                 "delayMs": 433
+              },
+              {
+                "key": "vv_howl",
+                "delayMs": 977
               },
               {
                 "key": "vv_pit",
@@ -6421,6 +6717,10 @@
               "delayMs": 740
             },
             {
+              "key": "eclipsed_knight_ek_plant",
+              "delayMs": 850
+            },
+            {
               "key": "eclipsed_knight_ek_rend",
               "delayMs": 1000
             }
@@ -6457,12 +6757,12 @@
         "atk_vanguard_2": {
           "layers": [
             {
-              "key": "eclipsed_knight_ek_drag",
+              "key": "eclipsed_knight_ek_coil",
               "delayMs": 50
             },
             {
-              "key": "eclipsed_knight_ek_rip",
-              "delayMs": 320
+              "key": "eclipsed_knight_ek_pierce",
+              "delayMs": 340
             },
             {
               "key": "eclipsed_knight_ek_land",
@@ -6474,7 +6774,7 @@
           "layers": [
             {
               "key": "eclipsed_knight_ek_draw",
-              "delayMs": 80
+              "delayMs": 70
             },
             {
               "key": "eclipsed_knight_ek_thrust",
@@ -6554,11 +6854,11 @@
             },
             {
               "key": "eclipsed_knight_ek_out",
-              "delayMs": 805
+              "delayMs": 930
             },
             {
-              "key": "eclipsed_knight_ek_ash",
-              "delayMs": 1640
+              "key": "eclipsed_knight_ek_eaten",
+              "delayMs": 1360
             }
           ]
         }
@@ -6566,106 +6866,106 @@
     },
     "enemy_eclipse_cantor": {
       "clips": {
-        "atk_cverse_1": {
+        "atk_ctide_1": {
           "layers": [
             {
-              "key": "eclipse_cantor_ec_verse",
+              "key": "eclipse_cantor_bt_lift",
               "delayMs": 60
             },
             {
-              "key": "eclipse_cantor_ec_misread",
-              "delayMs": 470
+              "key": "eclipse_cantor_bt_heave",
+              "delayMs": 560
+            }
+          ]
+        },
+        "atk_cmoon_1": {
+          "layers": [
+            {
+              "key": "eclipse_cantor_bt_moonrise",
+              "delayMs": 140
             },
             {
-              "key": "eclipse_cantor_ec_throw",
+              "key": "eclipse_cantor_bt_heave",
+              "delayMs": 930
+            }
+          ]
+        },
+        "atk_cmoon_2": {
+          "layers": [
+            {
+              "key": "eclipse_cantor_bt_heave",
+              "delayMs": 200
+            }
+          ]
+        },
+        "atk_ctide_2": {
+          "layers": [
+            {
+              "key": "eclipse_cantor_bt_heave_big",
+              "delayMs": 200
+            }
+          ]
+        },
+        "atk_cunder": {
+          "layers": [
+            {
+              "key": "eclipse_cantor_bt_spill",
+              "delayMs": 250
+            },
+            {
+              "key": "eclipse_cantor_bt_ebb",
+              "delayMs": 620
+            },
+            {
+              "key": "eclipse_cantor_bt_behind",
+              "delayMs": 900
+            },
+            {
+              "key": "eclipse_cantor_bt_crash",
+              "delayMs": 1600
+            }
+          ]
+        },
+        "atk_cmoon_3": {
+          "layers": [
+            {
+              "key": "eclipse_cantor_bt_still",
+              "delayMs": 20
+            },
+            {
+              "key": "eclipse_cantor_bt_drop",
               "delayMs": 520
             },
             {
-              "key": "eclipse_cantor_ec_moonblade",
-              "delayMs": 770
+              "key": "eclipse_cantor_bt_wall",
+              "delayMs": 830
+            },
+            {
+              "key": "eclipse_cantor_bt_wallfall",
+              "delayMs": 1520
             }
           ]
         },
-        "atk_cverse_2": {
+        "defeated": {
           "layers": [
             {
-              "key": "eclipse_cantor_ec_throw",
-              "delayMs": 200
+              "key": "eclipse_cantor_bt_fall",
+              "delayMs": 20
             },
             {
-              "key": "eclipse_cantor_ec_moonblade_big",
-              "delayMs": 440
-            }
-          ]
-        },
-        "atk_cfall": {
-          "layers": [
-            {
-              "key": "eclipse_cantor_ec_open",
-              "delayMs": 260
-            },
-            {
-              "key": "eclipse_cantor_ec_crack",
-              "delayMs": 770
-            },
-            {
-              "key": "eclipse_cantor_ec_descent",
+              "key": "eclipse_cantor_bt_taken",
               "delayMs": 1000
             },
             {
-              "key": "eclipse_cantor_ec_moonfall",
-              "delayMs": 1200
-            }
-          ]
-        },
-        "atk_cecl_1": {
-          "layers": [
-            {
-              "key": "eclipse_cantor_ec_rise",
-              "delayMs": 220
-            },
-            {
-              "key": "eclipse_cantor_ec_snap",
-              "delayMs": 1060
-            },
-            {
-              "key": "eclipse_cantor_ec_shard",
-              "delayMs": 1350
-            }
-          ]
-        },
-        "atk_cecl_2": {
-          "layers": [
-            {
-              "key": "eclipse_cantor_ec_snap",
-              "delayMs": 10
-            },
-            {
-              "key": "eclipse_cantor_ec_shard",
-              "delayMs": 300
-            }
-          ]
-        },
-        "atk_cecl_3": {
-          "layers": [
-            {
-              "key": "eclipse_cantor_ec_hush",
-              "delayMs": 40
-            },
-            {
-              "key": "eclipse_cantor_ec_staff",
-              "delayMs": 980
-            },
-            {
-              "key": "eclipse_cantor_ec_pour",
-              "delayMs": 1040
+              "key": "eclipse_cantor_bt_drop",
+              "delayMs": 2830
             }
           ]
         },
         "hurt": {
           "layers": [
             {
-              "key": "eclipse_cantor_ec_hurt",
+              "key": "eclipse_cantor_bt_hurt",
               "delayMs": 0
             }
           ]
@@ -6673,7 +6973,7 @@
         "hurt_stunned": {
           "layers": [
             {
-              "key": "eclipse_cantor_ec_hurt",
+              "key": "eclipse_cantor_bt_hurt",
               "delayMs": 0
             }
           ]
@@ -6681,28 +6981,34 @@
         "stagger": {
           "layers": [
             {
-              "key": "eclipse_cantor_ec_brace",
-              "delayMs": 40
+              "key": "eclipse_cantor_bt_fall",
+              "delayMs": 20
             }
           ]
         },
         "recover": {
           "layers": [
             {
-              "key": "eclipse_cantor_ec_rekindle",
-              "delayMs": 40
+              "key": "eclipse_cantor_bt_return",
+              "delayMs": 80
+            }
+          ]
+        }
+      },
+      "events": {
+        "waveBreak": {
+          "layers": [
+            {
+              "key": "eclipse_cantor_bt_break",
+              "delayMs": 0
             }
           ]
         },
-        "defeated": {
+        "waveBreakBig": {
           "layers": [
             {
-              "key": "eclipse_cantor_ec_lastverse",
-              "delayMs": 40
-            },
-            {
-              "key": "eclipse_cantor_ec_devour",
-              "delayMs": 1455
+              "key": "eclipse_cantor_bt_break_big",
+              "delayMs": 0
             }
           ]
         }
@@ -7098,6 +7404,374 @@
       "silences": [
         "hurt"
       ]
+    },
+    "enemy_sunpiercer": {
+      "clips": {
+        "atk_sshot": {
+          "layers": [
+            {
+              "key": "sunpiercer_sp_plant",
+              "delayMs": 340
+            },
+            {
+              "key": "sunpiercer_sp_draw",
+              "delayMs": 440
+            },
+            {
+              "key": "sunpiercer_sp_loose",
+              "delayMs": 926
+            },
+            {
+              "key": "sunpiercer_sp_bolt",
+              "delayMs": 950
+            }
+          ]
+        },
+        "atk_ssky_1": {
+          "layers": [
+            {
+              "key": "sunpiercer_sp_plant",
+              "delayMs": 330
+            },
+            {
+              "key": "sunpiercer_sp_nock",
+              "delayMs": 380
+            },
+            {
+              "key": "sunpiercer_sp_sky",
+              "delayMs": 616
+            },
+            {
+              "key": "sunpiercer_sp_nock",
+              "delayMs": 770
+            },
+            {
+              "key": "sunpiercer_sp_plant",
+              "delayMs": 840
+            },
+            {
+              "key": "sunpiercer_sp_sky",
+              "delayMs": 896
+            },
+            {
+              "key": "sunpiercer_sp_spring",
+              "delayMs": 1000
+            },
+            {
+              "key": "sunpiercer_sp_nock",
+              "delayMs": 1080
+            },
+            {
+              "key": "sunpiercer_sp_sky",
+              "delayMs": 1236
+            },
+            {
+              "key": "sunpiercer_sp_rain",
+              "delayMs": 1350
+            },
+            {
+              "key": "sunpiercer_sp_land",
+              "delayMs": 1390
+            },
+            {
+              "key": "sunpiercer_sp_rain",
+              "delayMs": 1800
+            },
+            {
+              "key": "sunpiercer_sp_rain",
+              "delayMs": 2400
+            }
+          ]
+        },
+        "atk_shome_1": {
+          "layers": [
+            {
+              "key": "sunpiercer_sp_spring",
+              "delayMs": 250
+            },
+            {
+              "key": "sunpiercer_sp_draw",
+              "delayMs": 450
+            },
+            {
+              "key": "sunpiercer_sp_loose",
+              "delayMs": 926
+            },
+            {
+              "key": "sunpiercer_sp_bolt",
+              "delayMs": 950
+            },
+            {
+              "key": "sunpiercer_sp_land",
+              "delayMs": 1050
+            },
+            {
+              "key": "sunpiercer_sp_thread",
+              "delayMs": 1180
+            }
+          ]
+        },
+        "atk_ssky_2": {
+          "layers": [
+            {
+              "key": "sunpiercer_sp_tear",
+              "delayMs": 60
+            },
+            {
+              "key": "sunpiercer_sp_eclipse",
+              "delayMs": 510
+            },
+            {
+              "key": "sunpiercer_sp_sun",
+              "delayMs": 856
+            },
+            {
+              "key": "sunpiercer_sp_land",
+              "delayMs": 930
+            },
+            {
+              "key": "sunpiercer_sp_relight",
+              "delayMs": 1420
+            }
+          ]
+        },
+        "atk_shome_2": {
+          "layers": [
+            {
+              "key": "sunpiercer_sp_haul",
+              "delayMs": 130
+            },
+            {
+              "key": "sunpiercer_sp_return",
+              "delayMs": 350
+            },
+            {
+              "key": "sunpiercer_sp_home",
+              "delayMs": 835
+            }
+          ]
+        },
+        "hurt": {
+          "layers": [
+            {
+              "key": "sunpiercer_sp_hurt",
+              "delayMs": 0
+            }
+          ]
+        },
+        "hurt_stunned": {
+          "layers": [
+            {
+              "key": "sunpiercer_sp_hurt",
+              "delayMs": 0
+            }
+          ]
+        },
+        "stagger": {
+          "layers": [
+            {
+              "key": "sunpiercer_sp_gutter",
+              "delayMs": 10
+            }
+          ]
+        },
+        "recover": {
+          "layers": [
+            {
+              "key": "sunpiercer_sp_rise",
+              "delayMs": 0
+            }
+          ]
+        },
+        "defeated": {
+          "layers": [
+            {
+              "key": "sunpiercer_sp_death",
+              "delayMs": 10
+            },
+            {
+              "key": "sunpiercer_sp_ash",
+              "delayMs": 1230
+            }
+          ]
+        }
+      },
+      "events": {
+        "arrowBurst": {
+          "layers": [
+            {
+              "key": "sunpiercer_sp_burst",
+              "delayMs": 0
+            }
+          ]
+        },
+        "arrowStone": {
+          "layers": [
+            {
+              "key": "sunpiercer_sp_stone",
+              "delayMs": 0
+            }
+          ]
+        },
+        "sunBurst": {
+          "layers": [
+            {
+              "key": "sunpiercer_sp_day",
+              "delayMs": 0
+            }
+          ]
+        }
+      }
+    },
+    "enemy_bloodmail": {
+      "clips": {
+        "atk_loose_1": {
+          "layers": [
+            {
+              "key": "bloodmail_bm_strain",
+              "delayMs": 180
+            },
+            {
+              "key": "bloodmail_bm_loose",
+              "delayMs": 950
+            }
+          ]
+        },
+        "atk_loose_2": {
+          "layers": [
+            {
+              "key": "bloodmail_bm_hang",
+              "delayMs": 100
+            },
+            {
+              "key": "bloodmail_bm_home",
+              "delayMs": 400
+            }
+          ]
+        },
+        "atk_fitting": {
+          "layers": [
+            {
+              "key": "bloodmail_bm_plant",
+              "delayMs": 290
+            },
+            {
+              "key": "bloodmail_bm_open",
+              "delayMs": 520
+            },
+            {
+              "key": "bloodmail_bm_shut",
+              "delayMs": 1150
+            },
+            {
+              "key": "bloodmail_bm_unfit",
+              "delayMs": 1520
+            }
+          ]
+        },
+        "atk_filled_1": {
+          "layers": [
+            {
+              "key": "bloodmail_bm_pour",
+              "delayMs": 370
+            },
+            {
+              "key": "bloodmail_bm_giant",
+              "delayMs": 560
+            },
+            {
+              "key": "bloodmail_bm_great_1",
+              "delayMs": 1000
+            }
+          ]
+        },
+        "atk_filled_2": {
+          "layers": [
+            {
+              "key": "bloodmail_bm_great_2",
+              "delayMs": 160
+            }
+          ]
+        },
+        "atk_filled_3": {
+          "layers": [
+            {
+              "key": "bloodmail_bm_raise",
+              "delayMs": 150
+            },
+            {
+              "key": "bloodmail_bm_chop",
+              "delayMs": 1200
+            },
+            {
+              "key": "bloodmail_bm_sink",
+              "delayMs": 1710
+            }
+          ]
+        },
+        "hurt": {
+          "layers": [
+            {
+              "key": "bloodmail_bm_hurt",
+              "delayMs": 10
+            }
+          ]
+        },
+        "hurt_stunned": {
+          "layers": [
+            {
+              "key": "bloodmail_bm_hurt",
+              "delayMs": 10
+            }
+          ]
+        },
+        "stagger": {
+          "layers": [
+            {
+              "key": "bloodmail_bm_kneel",
+              "delayMs": 10
+            }
+          ]
+        },
+        "recover": {
+          "layers": [
+            {
+              "key": "bloodmail_bm_rise",
+              "delayMs": 10
+            }
+          ]
+        },
+        "defeated": {
+          "layers": [
+            {
+              "key": "bloodmail_bm_last",
+              "delayMs": 10
+            },
+            {
+              "key": "bloodmail_bm_heap",
+              "delayMs": 850
+            }
+          ]
+        }
+      },
+      "events": {
+        "bloodCut": {
+          "layers": [
+            {
+              "key": "bloodmail_bm_cut",
+              "delayMs": 0
+            }
+          ]
+        },
+        "bloodThrough": {
+          "layers": [
+            {
+              "key": "bloodmail_bm_through",
+              "delayMs": 0
+            }
+          ]
+        }
+      }
     },
     "enemy_azkarn": {
       "clips": {

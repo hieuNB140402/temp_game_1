@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/step_vanish.wav-7771276f6e549fd8520449b1c7a3c
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

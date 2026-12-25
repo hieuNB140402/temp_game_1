@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/vey_rise.wav-59cd7585cbec9173ada1a84c769f7a4d
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

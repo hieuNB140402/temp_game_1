@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/tail_spear.wav-07aaf43b1bd3399ca22be888043056
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

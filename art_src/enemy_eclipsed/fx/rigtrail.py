@@ -9,6 +9,7 @@ import numpy as np
 import fxkit as fk
 
 CELL = 4.96 / 0.745
+UMBRA = (9, 6, 12)   # the dark of an eclipse: what his blade leaves is a hole in the light, only its rim burns
 EMBER = [(20, 10, 16), (74, 10, 24), (150, 16, 26), (220, 48, 28), (255, 128, 54), (255, 214, 150)]
 
 
@@ -34,9 +35,20 @@ class Rig:
         n, loc = self.d["fx_points"][point]; x, y, _ = self.world(pose, n) @ (loc[0] * inner, loc[1] * inner, 1); g = self.d["ground"]; return (x - g[0]) / CELL, (y - g[1]) / CELL
 
 
-def trail(rig: Rig, out: Path, name: str, clip_id: str, edges: list, t0: float, t1: float, lead: float, life: float, size: tuple, pivot: tuple, seed: int, ramp: list = EMBER, climb: float = 9.0, sparks: int = 26, floor: bool = True, belly: bool = False) -> None:
+def umbra(v: np.ndarray, ramp: list = EMBER, hot: float = 0.8, vein: bool = True) -> np.ndarray:
+    """A heat field drawn as an eclipse: black inside, a one-cell rim of fire (bright where it is young), a white-hot leading edge, a few red veins in the dark."""
+    m = v > 0.0; p = np.pad(m, 1); inner = m & p[:-2, 1:-1] & p[2:, 1:-1] & p[1:-1, :-2] & p[1:-1, 2:]; a = np.zeros((*v.shape, 4), np.uint8); a[m] = (*UMBRA, 255); rim = m & ~inner
+    if vein: a[inner & (np.abs(v - 0.30) < 0.022)] = (*ramp[1], 255); a[inner & (np.abs(v - 0.52) < 0.03)] = (*ramp[2], 255)
+    for c, lo in zip(ramp[1:], (0.0, 0.1, 0.24, 0.46, 0.72)): a[rim & (v > lo)] = (*c, 255)
+    a[v > hot - 0.16] = (*ramp[3], 255); a[v > hot - 0.07] = (*ramp[4], 255); a[v > hot + 0.05] = (*ramp[5], 255); return a
+
+
+def trail(rig: Rig, out: Path, name: str, clip_id: str, edges: list, t0: float, t1: float, lead: float, life: float, size: tuple, pivot: tuple, seed: int, ramp: list = EMBER, climb: float = 9.0, sparks: int = 26, floor: bool = True, belly: bool = False, dark: bool = False, smooth: float = 0.0) -> None:
     clip = rig.d["anims"][clip_id]; N = 160; tm = np.linspace(t0, t1, N + 1); poses = [rig.pose(clip, clip["hit"] + t) for t in tm]; W, H = size; PX, PY = pivot; rng = np.random.default_rng(seed); rag = rng.random(90).repeat(2); fr = []
-    lines = [[(rig.at(q, p, o), rig.at(q, p, i)) for q in poses] for p, o, i in edges]; sp = [(int(rng.integers(N // 5, N)), rng.uniform(25, 110), rng.uniform(-.5, .5), rng.uniform(.14, .42)) for _ in range(sparks)]
+    lines = [[(rig.at(q, p, o), rig.at(q, p, i)) for q in poses] for p, o, i in edges]
+    if smooth:   # a blow of two or three frames has corners in it: the trail follows the arc the eye makes of them
+        k = np.arange(-60, 61); g = np.exp(-k * k / (2 * smooth * smooth)); g /= g.sum(); lines = [[tuple(map(tuple, m)) for m in np.apply_along_axis(lambda c: np.convolve(np.concatenate([2 * c[0] - c[60:0:-1], c, 2 * c[-1] - c[-2:-62:-1]]), g, "valid"), 0, np.array(ln, float))] for ln in lines]
+    sp = [(int(rng.integers(N // 5, N)), rng.uniform(25, 110), rng.uniform(-.5, .5), rng.uniform(.14, .42)) for _ in range(sparks)]
     for k in range(int((lead + t1 + life) * 60) + 2):
         now = -lead + k / 60; v = np.full((H, W), -1.0)
         for ln in lines:
@@ -50,7 +62,9 @@ def trail(rig: Rig, out: Path, name: str, clip_id: str, edges: list, t0: float, 
                     if d > 1.2 and g > 0.3 + 1.05 * w - 0.62 * s: continue
                     x, y = (PX + tx + (cx - tx) * d / L).astype(int), (PY + ty + (cy - ty) * d / L - up).astype(int); ok = (x >= 0) & (x < W) & (y >= 0) & (y < H); np.maximum.at(v, (y[ok], x[ok]), (w ** 0.9 * (1 - 0.8 * s ** 0.7) + (g - 0.55) * 0.42 * (d > 1.2)) * (0.8 + 0.2 * tp))
         a = np.zeros((H, W, 4), np.uint8)
-        for c, lo in zip(ramp, (0.0, 0.14, 0.3, 0.48, 0.66, 0.83)): a[v > lo] = (*c, 255)
+        if dark: a = umbra(v, ramp)
+        else:
+            for c, lo in zip(ramp, (0.0, 0.14, 0.3, 0.48, 0.66, 0.83)): a[v > lo] = (*c, 255)
         for i, vel, an, ln in sp:
             age = now - tm[i]
             if not 0 <= age <= ln: continue

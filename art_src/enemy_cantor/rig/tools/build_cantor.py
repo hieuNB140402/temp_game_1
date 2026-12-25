@@ -1,5 +1,5 @@
-"""Build the Eclipse Cantor's cut-out rig from the owner's two pictures (../../source): 64 x 64 art px at the hero's pixel (G = 6 rig px per art px at display 0.8271 = 4.96
-pt). cut_parts.py cuts the 27 parts, the joints below are ours; clips: cantor_anims.py. The black moon on the staff is a looped sheet (../../fx/moon.py), so it is not a part.
+"""Build the Black Tide Caller's cut-out rig from the owner's two pictures (../../source): 64 x 64 art px at the hero's pixel (G = 6 rig px per art px at display 0.8271 = 4.96
+pt). cut_parts.py cuts the 27 parts, the joints below are ours; clips: cantor_anims.py. The black moon on the staff is a looped sheet (../../fx/tide.py), so it is not a part.
 Usage: python -I build_cantor.py <source dir> <out dir>   (copy <out> to assets/sprites/units/enemy_eclipse_cantor/rig/)"""
 import json
 import sys
@@ -26,9 +26,12 @@ JOINTS = {"ground": ("", FEET), "hip": ("", (35.0, 38.0)), "hips": ("hip", (35.0
           "cast_upper": ("torso", (43.5, 28.5)), "cast_fore": ("cast_upper", (49.0, 30.0)), "cast_hand": ("cast_fore", (54.5, 30.0))}
 POINTS = {"chest": ("torso", (34.0, 30.0)), "head_top": ("head", (35.0, 4.0)), "halo": ("head", (36.0, 3.5)), "moon": ("staff", (10.0, 14.5)), "palm": ("cast_hand", (62.0, 29.0)), "base": ("ground", FEET),
           "staff_foot": ("staff", (17.0, 60.5)), "knee": ("ground", (34.0, 61.0)), "back": ("torso", (38.0, 22.0))}
-LOOPS = [{"param": p, "sheet": VFX + n, "at": at, "loop": loop, "level": lev} for p, n, at, loop, lev in (("moon", "staff_moon", "moon", True, False), ("flare", "moon_flare", "moon", True, False), ("spark", "verse_hit", "chest", False, True),
-         ("daze", "stun_moons", "halo", True, True), ("dust", "robe_dust", "knee", False, True), ("feast", "moon_feast", "moon", False, True),
-         ("call", "verse_call", "moon", False, True), ("sw1", "swing_1", "base", False, True), ("sw2", "swing_2", "base", False, True), ("palm", "palm_moon", "palm", True, True))]
+LOOPS = [{"param": p, "sheet": VFX + n, "at": at, "loop": loop, "level": True, **({"z": z} if z else {})} for p, n, at, loop, z in (
+    ("pool", "tide_pool", "base", True, -20), ("still", "tide_still", "base", True, -20), ("drain", "tide_drain", "base", False, -20), ("rise", "tide_rise", "base", False, -20), ("drip", "tide_drop", "moon", True, -19), ("lift", "tide_lift_b", "base", False, -19),
+    ("moon", "staff_moon", "moon", True, 0), ("flare", "moon_flare", "moon", True, 0), ("dry", "moon_dry", "moon", True, 0), ("lift", "tide_lift_f", "base", False, 0), ("spark", "tide_hit", "chest", False, 0), ("splash", "tide_splash", "base", False, 0), ("daze", "tide_daze", "halo", True, 0),
+    ("take", "tide_take", "base", False, 0), ("sw1", "swing_1", "base", False, 0), ("sw2", "swing_2", "base", False, 0))]
+PAD = 9   # empty cells round a cloth part, for its waves to move into
+CLOTH = {"cape_l": (4, 27, 1.5, 0.9, 2.5, 0.0), "cape_r": (4, 27, 1.8, 1.1, 2.5, 0.9), "robe_l": (3, 17, 0.8, 0.5, 2.9, 1.6), "robe_m": (3, 17, 0.8, 0.4, 2.9, 2.4), "robe_r": (3, 17, 0.9, 0.6, 2.9, 3.1)}   # top, rows, sway, lift, speed, phase
 
 
 def to_rig(x: float, y: float) -> list: return [round(ANCHOR[0] + (x - FEET[0]) * G, 1), round(ANCHOR[1] + (y - FEET[1]) * G, 1)]
@@ -44,6 +47,7 @@ def main() -> None:
         par, joint = JOINTS[n]
         if n not in pics: parts.append({"name": n, "texture": "_empty.png", "z": 0, "parent": par, "pivot": to_rig(*joint), "origin": to_rig(*joint)}); continue
         a = pics[n]; ys, xs = np.nonzero(a[..., 3]); x0, y0 = int(xs.min()), int(ys.min()); c = a[y0:ys.max() + 1, x0:xs.max() + 1]
+        if n in CLOTH: c = np.pad(c, ((PAD, PAD), (PAD, PAD), (0, 0))); x0 -= PAD; y0 -= PAD
         Image.fromarray(c).resize((c.shape[1] * G, c.shape[0] * G), 0).save(out / f"{n}.png")
         parts.append({"name": n, "texture": f"{n}.png", "z": len(parts) - 14, "parent": par, "pivot": to_rig(*joint), "origin": to_rig(x0, y0)})
     pt = {k: [p, [round((x - JOINTS[p][1][0]) * G, 1), round((y - JOINTS[p][1][1]) * G, 1)]] for k, (p, (x, y)) in POINTS.items()}
@@ -52,7 +56,7 @@ def main() -> None:
     while left: nxt = next(p for p in left if not p["parent"] or p["parent"] in {q["name"] for q in done}); done.append(nxt); left.remove(nxt)
     rig = {"size": SIZE, "scale": 1, "display": 0.8271, "filter": "linear", "offset": [-ANCHOR[0], -ANCHOR[1]], "ground": list(ANCHOR), "grid": G, "parts": done,
            "weapon": {"joint": "staff", "tip": pt["moon"][1]}, "reach": 0, "swaps": {"free_" + b: ["free_" + b, "cast_" + b] for b in ("upper", "fore", "hand")}, "anims": cantor_anims.build(cp.Rig({p["name"]: p for p in done})),
-           "eyes": [eye(32.0), eye(35.0)], "fx_points": pt, "eye_colors": ["a03cff", "f4e8ff", "5a1c9c"], "ash_colors": {"ember": "a04ce8", "fade": "2c1048", "ash": "100c18"}, "dissolve_h": 370, "smears": [], "bursts": {}, "loops": LOOPS}
+           "eyes": [eye(32.0), eye(35.0)], "fx_points": pt, "eye_colors": ["a03cff", "f4e8ff", "5a1c9c"], "ash_colors": {"ember": "a04ce8", "fade": "2c1048", "ash": "100c18"}, "dissolve_h": 370, "smears": [], "bursts": {}, "loops": LOOPS, "cloth": {n: dict(zip(("top", "rows", "sway", "lift", "speed", "phase"), (v[0] + PAD, *v[1:]))) for n, v in CLOTH.items()}}
     rig["anims"]["rest"] = {"duration": 1.0, "loop": True, "tracks": [], "fx": {"moon": cp.on(1.0)}}
     (out / "rig.json").write_text(json.dumps(rig, ensure_ascii=False)); root = next((p for p in Path(__file__).resolve().parents if (p / "tools/rig/slim_rig.py").exists()), None)
     if root: sys.path.insert(0, str(root / "tools" / "rig")); import slim_rig; slim_rig.slim_file(out / "rig.json")

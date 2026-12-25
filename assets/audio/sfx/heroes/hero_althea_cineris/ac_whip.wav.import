@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/ac_whip.wav-0ae3b03e25f9b974c0c87bff57c53273.
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

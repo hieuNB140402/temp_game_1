@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/ek_swallow.wav-aca4e74ef7e0a85ddc84dcf36683cd
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

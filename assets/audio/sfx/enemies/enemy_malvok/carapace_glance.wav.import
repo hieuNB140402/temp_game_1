@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/carapace_glance.wav-fcfc2da3829d099a6d61bb117
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

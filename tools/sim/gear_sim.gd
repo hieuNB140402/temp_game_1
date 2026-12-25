@@ -8,6 +8,7 @@ const SOUND: Dictionary = {"WEAPON": "sword", "ARMOR": "plate", "RING": "ruby_ri
 const LOAD: Dictionary = {"R": [1.0, 1.0], "SR": [1.0, 1.0], "S": [1.0, 1.0], "SS": [1.0, 1.0], "SSS": [1.0, 1.0]}
 
 var spec: Dictionary = {}
+var procs: int = 0   # how often a passive said it acted
 
 
 func _template(kind: String, rank: String) -> Dictionary:
@@ -19,6 +20,11 @@ func _template(kind: String, rank: String) -> Dictionary:
 		var w: float = float((k["stat"] as Dictionary).get(s, 1.0)) * m
 		(t["baseStats"] as Dictionary)[s] = float(sl["base"][s]) * w
 		(t["statGrowthPerLevel"] as Dictionary)[s] = float(sl["grow"][s]) * w
+	var sg: Dictionary = k.get("signature", {}) as Dictionary   # env SIG=0: without the passives of S and up; SIG=<kind>: only that one
+	if OS.get_environment("SIG") in ["", kind] and not sg.is_empty() and (sg["byRank"] as Dictionary).has(rank):
+		t["signature"] = {"id": sg["id"], "name": sg["name"], "desc": sg["desc"], "value": sg["byRank"][rank]}
+		(t["signature"] as Dictionary).merge(sg["fixed"] as Dictionary)
+	t["kind"] = kind
 	t["passives"] = ((k["byRank"] as Dictionary)[rank] as Dictionary).duplicate()
 	return t
 
@@ -40,6 +46,7 @@ func _initialize() -> void:
 	hero_id = str(HEROES[args[4]])
 	dm = root.get_node("DataManager"); im = root.get_node("InventoryManager"); sm = root.get_node("SaveManager")
 	spec = JSON.parse_string(FileAccess.get_file_as_string("res://tools/sim/gear_kinds.json")) as Dictionary
+	root.get_node("EventBus").connect("gear_triggered", func(_i: String, _k: String, _w: String) -> void: procs += 1)
 	root.get_node("EventBus").connect("enemy_staggered", func(on: bool) -> void: if on: staggers += 1)
 	sm.save_path = "user://gear_%d.dat" % OS.get_process_id()
 	sm.reset_save()
@@ -57,6 +64,7 @@ func _initialize() -> void:
 	var hk: float = float(OS.get_environment("HPK")) if OS.get_environment("HPK") != "" else 1.0
 	var ak: float = float(OS.get_environment("ATKK")) if OS.get_environment("ATKK") != "" else 1.0
 	for kind: String in args[0].split(","):
+		procs = 0
 		seed(int(OS.get_environment("SIMSEED")) if OS.get_environment("SIMSEED") != "" else 7)
 		var ids: Array = []
 		if kind.contains("+"):   # a whole set, e.g. "katana+plate+pendant+seal"
@@ -82,6 +90,6 @@ func _initialize() -> void:
 				await process_frame
 				t["loss"] += 1.0 - float(r["hp"]); t["act"] += float(r["actions"]); t["win"] += 1.0 if bool(r["won"]) else 0.0; t["stag"] += float(r["staggers"]); t["n"] += 1
 		var c: float = float(t["n"])
-		print("G %s %s %s loss %.4f act %.2f win %.3f stag %.2f" % [args[4], rank, kind, t["loss"] / c, t["act"] / c, t["win"] / c, t["stag"] / c])
+		print("G %s %s %s loss %.4f act %.2f win %.3f stag %.2f proc %.2f" % [args[4], rank, kind, t["loss"] / c, t["act"] / c, t["win"] / c, t["stag"] / c, float(procs) / c])
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(sm.save_path))
 	quit()

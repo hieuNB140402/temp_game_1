@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/cleave_wrench.wav-822f59d2d7824d92bc34319066c
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

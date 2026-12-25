@@ -86,19 +86,47 @@ Hắn tỉnh dậy bên dưới những người đã không được che. Bộ 
 
 Hắn nhìn quá lâu. Nó chui xuống qua khe mũ trụ và ở lại nơi từng là gương mặt hắn. Cánh tay trái, phía không còn ai để che, mọc thành một thứ khác. Hắn vẫn bước lên trước tiên như đã được dạy, và chờ lệnh rút quân. Không ai ra lệnh ấy. Những lúc dừng lại nghỉ, hắn chừa một khoảng trống bên phải mình, vừa đủ cho một người và một tấm khiên.
 
-## Kẻ Xướng Nguyệt Thực
+## Kẻ Gọi Triều Đen
 
-**Người đọc thành tiếng**
+**Người giữ giờ nước**
 
-Ở Thánh Vực Tàn Nguyệt, một câu chú cần hai người. Althea viết, còn ông đọc thành tiếng, vì chữ viết tự nó không làm được gì. Cô chưa từng khen ông. Cô chỉ chừa một khoảng ngắn ở cuối dòng cuối cùng, và trong khoảng ấy, cô đọc chữ kết cùng với ông. Dần dần, ông sống chỉ vì một chữ đó.
+Thánh Vực Tàn Nguyệt đứng trên một vịnh biển. Althea đọc cổ tự, còn ông đo thủy triều. Mỗi đêm ông nói cho cô biết nước sẽ lên tới bậc đá thứ mấy, và chưa lần nào sai. Ông bảo biển không có ý muốn gì. Nó chỉ đi theo mặt trăng, như người mù đi theo một bàn tay.
 
-**Một nét**
+**Đêm nước đi tìm**
 
-Đêm Nguyệt Thực Đen, những bức tường bốc cháy, và những người từng thề giữ ánh sáng đang giết lẫn nhau. Phải có ai đó đọc nốt câu chú giữ mặt trăng ở lại chỗ của nó. Cô không ở bên cạnh. Ông đọc một mình, quá nhanh, nhờ ánh sáng từ những người đang cháy, và ông đọc sai một nét. Mặt trăng rơi xuống chỗ người đã gọi nó. Nó chìm vào đầu trượng của ông rồi tắt.
+Đêm Nguyệt Thực Đen, bàn tay ấy buông ra. Biển đứng yên. Rồi nó đi tìm. Nước vào qua cửa lớn, qua cửa sổ, lên tới những căn phòng có người đang trốn lửa. Ông đứng trên bậc đá cao nhất và gọi tên từng người. Họ trả lời ông từ dưới nước, mỗi lần gọi lại ít tiếng trả lời hơn.
 
-**Khoảng lặng cuối câu**
+**Bàn tay mới**
 
-Câu chú không sai. Chỉ có người đọc sai. Vì thế ông đọc lại, và ai đứng trước mặt ông sẽ chết ở đúng chỗ đáng lẽ là của mặt trăng. Lần nào ông cũng thấy có lỗi, rồi lại bắt đầu từ dòng đầu tiên. Đọc đến cuối, ông cúi đầu, chừa khoảng lặng cho giọng của cô. Giọng ấy chưa bao giờ cất lên. Ông tin như thế nghĩa là cô vẫn đang viết.
+Ông vớt xác mặt trăng, gắn nó lên đầu trượng, và biển đi theo ông. Nước ấy đen vì những gì nó đã mang đi mà không trả lại. Đêm nào ông cũng gọi triều lên, đúng giờ. Khi nước rút, ông cúi xuống xem nó có để lại ai không. Chưa bao giờ có ai. Vì thế ông lại gọi.
+
+## Kẻ Bắn Mặt Trời
+
+**Sinh sau mặt trời**
+
+Hắn chưa bao giờ là người. Đêm Nhật Thực Đen, mặt trời chết nhỏ xuống Vết Nứt một giọt lửa cuối cùng, và tro người bám quanh giọt lửa ấy cho tới khi nó có tay, có chân, có mũ trùm. Trong ngực hắn không có tim. Chỉ có một vòng lửa quanh một lỗ đen, bản sao nhỏ của thứ đang treo trên trời.
+
+**Việc được giao**
+
+Thứ ở sau Vết Nứt cần bầu trời tối. Nó trao cho hắn một cây cung và một công việc. Mỗi khi phía đông xám lên, hắn trèo lên chỗ cao nhất, rút một mũi tên ra khỏi ngực và bắn. Ánh sáng tắt. Người dưới kia bảo nhau rằng bình minh đến chậm. Nó không đến chậm. Đêm nào nó cũng bị bắn rơi.
+
+**Những mặt trời nhỏ**
+
+Khi trời không còn gì để bắn, hắn tìm thứ khác biết sáng: ngọn nến sau khe cửa, bếp lửa có người ngồi quanh, hơi ấm trong một lồng ngực. Mũi tên của hắn tự tìm lấy chỗ ấm. Trượt thì nó quay lại. Hắn không căm ghét ai. Hắn được làm ra để dập tắt, và người còn sống thì vẫn còn sáng.
+
+## Huyết Giáp Vô Chủ
+
+**Rãnh Thoát**
+
+Bàn thờ của Dòng Tu có một cái rãnh khắc vào đá để nền nhà luôn sạch. Không ai hỏi rãnh ấy chảy đi đâu. Nó chảy xuống một tầng, lọt qua khe nứt trên trần kho vũ khí, nhỏ xuống cái giá nơi một bộ giáp đang đợi vị hiệp sĩ chưa bao giờ tuyên thệ. Suốt nhiều năm, mỗi lần nó chỉ được một giọt.
+
+**Đêm Được Rót Đầy**
+
+Đêm Nhật Thực Đen, cái rãnh chảy không ngừng, hết người đồng đội này đến người khác. Đến cái tên cuối cùng, bộ giáp đã đầy tới cổ. Có thứ gì đó bên trong bắt đầu gõ, hai nhịp rồi nghỉ, đúng như những trái tim nó từng nghe qua trần nhà. Nó lấy cây giáo trên tường và bước xuống khỏi giá. Trong mũ không có gương mặt nào.
+
+**Ướm Thử**
+
+Nó biết giáp sinh ra để làm gì. Bên trong phải có một người. Vì thế nó đi, và khi gặp ai, nó nghiêng mũ đo bề ngang đôi vai. Chỉ có một cách để biết chắc: mở người ấy ra và ướm thử. Chưa ai vừa cả. Người thì thấp quá, người thì ấm quá, người thì không chịu nằm yên. Nó không oán giận ai. Nó nhỏ giọt, lắng nghe trái tim đi mượn của mình, rồi tìm đến người kế tiếp.
 
 ## Malvok
 

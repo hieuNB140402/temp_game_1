@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/ac_doom.wav-25a0fb32a969164da98f09c727c61499.
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

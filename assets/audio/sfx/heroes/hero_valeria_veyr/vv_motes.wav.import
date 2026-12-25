@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/vv_motes.wav-ca97eea12b9d24c8933086a9e0e415ba
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

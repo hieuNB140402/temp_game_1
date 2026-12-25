@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/vv_scrape.wav-38113103343a22f075c7a2c4e53a5f1
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

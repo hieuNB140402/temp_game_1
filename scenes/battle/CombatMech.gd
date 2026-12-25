@@ -72,6 +72,7 @@ func stagger(fsm: BattleFSM) -> void:
 	stagger_turn = false
 	execute_used = false
 	fsm._strip_enemy_shield(fsm.enemy_shield)
+	fsm.relics.gear.on_stagger(fsm)   # the Breaker Scroll's passive
 	fsm.affixes.on_break(fsm)   # a Survival enemy's Guard breaks with it
 	_bus().emit_signal("enemy_staggered", true)
 

@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/rust_heal_choke.wav-9182f6804c415c94c04877fa3
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

@@ -108,6 +108,29 @@ def clean_blade(p: np.ndarray) -> np.ndarray:
     return q
 
 
+BLADE = (np.array([34.5, 86.5]), np.array([-5.2, 121.2]))   # the new greatsword, from the guard to the point (the picture's own point is at 3, 114)
+OFF = {"sword": (24, 4)}   # a part that leaves the 128 canvas lies this far in on a larger one
+
+
+def forge() -> np.ndarray:
+    """The owner found the drawn blade short and blunt (42 px, one width to the end, under its fire), so the sword is forged anew, in the picture's own steel: a long straight greatsword that narrows
+    evenly into a keen point; the upper bevel takes the light, the lower one is in shadow; a black fuller with a crack of fire; a hooked iron guard with an ember in it, a wrapped grip, a pommel."""
+    ox, oy = OFF["sword"]; q = np.zeros((N + 24, N + 24, 4), np.uint8); a, b = BLADE; L = np.linalg.norm(b - a); u = (b - a) / L; v = np.array([-u[1], u[0]]); v = -v if v[1] > 0 else v   # v: towards the upper edge
+    yy, xx = np.mgrid[0:N + 24, 0:N + 24]; d = np.stack([xx - ox + 0.5 - a[0], yy - oy + 0.5 - a[1]], -1); s, w = d @ u, d @ v
+    half = np.where(s < L - 19, 4.3 - 0.9 * np.clip(s / (L - 19), 0, 1), 3.4 * np.clip((L - s) / 19, 0, 1) ** 0.92); cut = np.floor(s); low = half - 1.2 * np.isin(cut, (18, 19, 33)) - 0.6 * np.isin(cut, (17, 20, 32, 34))
+    def put(k, c): q[k] = (*c, 255)
+    m = (s >= 0) & (s <= L) & (w <= half) & (w >= -low); grain = np.sin(s * 1.9 + w) + np.sin(s * 0.7 + 1) > 0.7
+    put(m & (w >= 0), (98, 80, 98)); put(m & (w >= 0) & grain, (118, 98, 114)); put(m & (w < 0), (50, 35, 48)); put(m & (w < 0) & grain, (64, 44, 58))
+    up = m & (w > half - 1.0); put(up, (156, 136, 146)); put(up & (s > L - 20), (212, 192, 192)); put(up & (s > L - 9), (246, 226, 214)); put(m & (w < -low + 0.9), (92, 28, 36)); put(m & (w < -low + 0.9) & (s > L - 16), (150, 42, 38))
+    full = m & (np.abs(w + 0.2) < 1.35 - 0.5 * s / L) & (s > 1) & (s < L - 15); put(full, (16, 9, 15)); glow = np.sin(s * 0.42 + 0.5); crack = full & (np.abs(w + 0.2) < 0.5) & (glow > -0.35); put(crack, (206, 54, 28)); put(crack & (glow > 0.45), (255, 132, 58))
+    # the guard: a bar square to the blade whose ends hook towards the point
+    g = (s > -3.0) & (s <= 0.2) & (np.abs(w) < 8.4); put(g, (42, 32, 40)); put(g & (s > -0.9) & (w > -2), (108, 94, 104)); put(g & (s < -2.0), (24, 16, 22))
+    hook = (np.abs(w) >= 6.6) & (np.abs(w) < 8.9) & (s > -2.2) & (s < 3.4 - 1.2 * np.abs(np.abs(w) - 6.9)); put(hook, (58, 44, 54)); put(hook & (s > 1.4), (150, 132, 138)); put(hook & (w < 0) & (s <= 1.4), (30, 20, 28))
+    gem = np.hypot(s + 1.3, w) < 1.5; put(gem, (214, 52, 30)); put(np.hypot(s + 1.5, w - 0.5) < 0.75, (255, 170, 96))
+    grip = (s <= -3.0) & (s > -15.5) & (np.abs(w) < 1.35); put(grip, (52, 34, 34)); put(grip & (np.floor(s * 0.5 + w * 0.4) % 2 == 0), (30, 18, 22)); pom = np.hypot(s + 16.4, w) < 2.0; put(pom, (62, 50, 58)); put(pom & (w > 0.6), (128, 112, 118))
+    return q
+
+
 def _solid(m: np.ndarray, least: int) -> np.ndarray:
     k, n = ndimage.label(m, np.ones((3, 3))); size = ndimage.sum(m, k, range(n + 1)); return m & (size[k] >= least)
 
@@ -195,13 +218,12 @@ def cut(src: Path) -> tuple:
     on = back[..., 3] > 0
     r = np.hypot(xx + 0.5 - SUN[0], yy + 0.5 - SUN[1]); sun = np.zeros_like(back); m = on & (r <= SUN[2]) & (yy < 45); sun[m] = back[m]; pics["sun"] = sun
     for n, poly in CAPES.items(): p = np.zeros_like(back); m = mask(poly) & on; p[m] = back[m]; pics[n] = p
+    # behind the loincloth and the thighs the pictures show nothing: dark cloth hangs there, or the stones shine through beside the loincloth when the hips move
+    c = pics["cape_in"]; hem = 93.5 + 2.6 * np.sin(xx * 1.9) + 1.4 * np.sin(xx * 0.8 + 1); m = mask([(53, 70), (82, 70), (86, 86), (84, 98), (74, 98), (60, 98), (55, 86)]) & (yy < hem) & (c[..., 3] == 0)
+    c[m] = (26, 19, 26, 255); c[m & ((xx + (yy // 5)) % 6 < 2)] = (36, 25, 32, 255); c[m & ((xx + (yy // 7)) % 9 == 4)] = (52, 28, 32, 255)
+    _fill(pics["cape"], mask([(80, 48), (92, 50), (99, 58), (101, 66), (88, 68), (78, 62)]), 0.7)   # and under the shoulder's dark flames
     pics.update(stride(load(src, "walk"), back))
-    # the grip goes on inside the fist
-    s = pics["sword"]
-    for i in range(0, 12):
-        x, y = 34 + i, round(87 - i * 0.82)
-        for k in (0, 1):
-            if s[y + k, x, 3] == 0: s[y + k, x] = (44, 30, 38, 255) if k == 0 else (28, 20, 28, 255)
+    pics["sword"] = forge()
     return {"up": up, "down": down, "back": back}, lab, labd, pics, lost
 
 
@@ -209,7 +231,7 @@ def stack(pics: dict, order: list) -> np.ndarray:
     o = np.zeros((N, N, 4), np.uint8)
     for n in order:
         if n == "tabard_k" or n in WALK: continue
-        m = pics[n][..., 3] > 0; o[m] = pics[n][m]
+        p = pics[n]; ox, oy = OFF.get(n, (0, 0)); p = p[oy:oy + N, ox:ox + N]; m = p[..., 3] > 0; o[m] = p[m]
     return o
 
 

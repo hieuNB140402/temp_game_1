@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/self_gone.wav-3de8307d6c8a9e7e54f4aaf423f475b
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

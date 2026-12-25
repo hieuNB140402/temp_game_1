@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/al_rip_armour.wav-81be508dad9a51fe3d00ebeddd2
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

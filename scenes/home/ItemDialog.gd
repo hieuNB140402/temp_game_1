@@ -1,7 +1,7 @@
 class_name ItemDialog
 extends GearBoard
-## One piece of gear (a tap on a bag cell or on a worn slot; PLAN Task 20.106): a GearBoard with the piece beside what is worn in its slot (GearDuel)
-## and EQUIP / UNEQUIP. The hammer goes to the upgrade screen on this item.
+## One piece of gear (a tap on a bag cell or on a worn slot; PLAN Task 20.106): a GearBoard with the piece beside what is worn in its slot (GearDuel), its own
+## passive and EQUIP / UNEQUIP. The hammer goes to the upgrade screen on this item.
 
 signal changed
 signal upgrade_requested(instance_id: String)
@@ -24,7 +24,18 @@ func open_for(new_instance_id: String) -> void:
 	var other: Dictionary = im.call("get_item_instance", other_id) if not worn and not other_id.is_empty() else {}
 	_build_board()
 	body.add_child(GearDuel.new().setup(item, other, worn, tall))
+	var sig: VBoxContainer = GearSignature.box(item)
+	if sig != null: body.add_child(_inset(sig))
 	_buttons(slot, worn)
+
+
+## The words of the passive keep clear of the board's rim.
+func _inset(c: Control) -> MarginContainer:
+	var m := MarginContainer.new()
+	m.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for side: String in ["margin_left", "margin_right"]: m.add_theme_constant_override(side, 14)
+	m.add_child(c)
+	return m
 
 
 func _buttons(slot: String, worn: bool) -> void:

@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/sever_cut.wav-125838f5c49934ab0e525abd5b7c001
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

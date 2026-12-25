@@ -84,11 +84,11 @@ func test_floors() -> void:
 		prev = str(n["enemyId"])
 		if str(n["role"]) == "BOSS": bosses.append(str(n["enemyId"]))
 		if str(n["role"]) == "ELITE" and not str(n["enemyId"]) in ["enemy_malvok", "enemy_vaelor"]: elite_ok = false
-		if str(n["role"]) == "NORMAL" and not str(n["enemyId"]) in ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor", "enemy_eclipsed_knight"]: normal_ok = false
+		if str(n["role"]) == "NORMAL" and not str(n["enemyId"]) in ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor", "enemy_eclipsed_knight", "enemy_sunpiercer", "enemy_bloodmail"]: normal_ok = false
 		if int(n["floor"]) != f: chk("node floor %d" % f, false)
 	chk("never the same enemy twice in a row", not repeat)
 	chk("elite floors are Malvok or Vaelor", elite_ok)
-	chk("normal floors are the seven B enemies (Gargoyle, Kobold Mage, Spearman, Skullbeak, Lantern Warlock, Eclipse Cantor, Eclipsed Knight)", normal_ok)
+	chk("normal floors are the nine B enemies (Gargoyle, Kobold Mage, Spearman, Skullbeak, Lantern Warlock, Black Tide Caller, Eclipsed Knight, Sunpiercer, Bloodmail)", normal_ok)
 	chk("the boss floors (10, 20, 30) are Veyrath alone (%s)" % ",".join(bosses), bosses == ["enemy_veyrath", "enemy_veyrath", "enemy_veyrath"])
 
 

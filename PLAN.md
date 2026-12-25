@@ -915,7 +915,7 @@
   - `EnemyRigFx`: a rig without a "head" joint leaked one node a fight (found by the bot); fixed.
   - DoD: every suite, two bots, data and text validation in a copy that has chapters 4 and 5. Not played on a phone; the modes were not simmed again.
 
-- [x] **Task 20.59: the Eclipse Cantor, a normal enemy who reads a broken verse** DONE 2026-12-24
+- [x] **Task 20.59: the Eclipse Cantor, a normal enemy who reads a broken verse** DONE 2026-12-24 (reworked the same day: Task 20.68)
   - Owner: a new normal enemy from two 64 x 64 pictures, once a fellow of Althea, corrupted, a caster; a name, layers and a rig (one picture fills what the other hides), three skills, medium difficulty. Reviewed step by step.
   - Named Eclipse Cantor ("Kẻ Xướng Nguyệt Thực"), rank B, 230 / 38 / 10 / Break 80 from a sim (spec 11 section 4). He shares every normal node of chapters 1 to 3 and the modes' NORMAL pools, and leads chapter 4 (the first normal fight of every stage and the last one of 4-5 are his alone): the owner chose both.
   - Broken Verse 0.5 + 0.7 (parry or dodge), Fallen Moon 1.1 (dodge), Total Eclipse 0.4 + 0.4 (parry or dodge), a silence, 1.0 (dodge). Stunned or dying he stands upright with his head bowed; he never kneels.
@@ -958,6 +958,8 @@
   - **Colours:** `karma_fx.json` `tones` (spec 05). **The change:** `fx/abyss.py`, clip track `creep`, `landMs`. **The dark:** `AbyssAura` and `abyss_aura.gdshader`, drawn behind her.
   - `awake_veins` and `awake_pillar` are no longer drawn by anything; their files are still in the project.
   - DoD: every suite but `test_stand_home`, `test_archive_more`, `test_scroll` and `test_button_roles*`; `test_fight_space` with her; layout in both languages, bot, data and i18n validation, on a copy of the ported project. Not seen on a phone: the FPS of the new shader is not measured.
+  - **Fixed the same day (owner's bug):** in the next fight of a stage she looked mortal again and could not change. The form was not in `RunCarry`; at half HP the new fight then changed her by itself before her figure was rebuilt, so the scene was lost while the rules counted her as changed. Now the form goes on through the run, and a change at the start of a fight plays on the new figure (its signal is deferred). `test_valeria` plays both cases in the real scene.
+  - **Her scream (same day):** "1 âm thanh như gào lên", then "âm thanh của nữ, gào hóa quỷ"; the owner chose the demon woman (3 of the second round; the first round had a man's roar in it). `vv_howl` starts in the hush (977 ms) and breaks out with the fire (1117 ms); `vv_pit` is 3 dB lower. Recipe `tools/audio/synth_valeria_howl.py`, two CC0 recordings in `art_src/hero_valeria/sound/`; demo `build/demo/valeria_roar/`. `test_audio`, `test_valeria`, bot. Not heard on a phone.
 
 - [x] **Task 20.66: the two torches of Home** DONE 2026-12-24
   - Owner: "sửa lại 2 đèn lửa ở 2 cột thật hơn", then "Hạ mật độ pixel cho đồng bộ với background".
@@ -970,17 +972,31 @@
   - `RetentionSystem` (calendar, picks, milestones), `DailyTasks`, `DailyLoginPopup`, `DailyPickDialog`, `DailyTaskPage`, `QuestsPopup` with two pages; numbers in `economy.json`, specs 02, 03, 12. An older save goes on from its day.
   - DoD: `test_daily` (new), every suite, data and i18n validation, captures. Not seen on a phone.
 
+- [x] **Task 20.68: the Black Tide Caller, the Eclipse Cantor made anew** DONE 2026-12-24
+  - Owner: "Bắt đầu sửa lại toàn bộ về nhân vật này": stiff, effects not beautiful, no character. Concept, name, story, motion, effects, attacks and sounds redone and approved one by one; the pictures, the id (`enemy_eclipse_cantor`), stats, multipliers, timings and places are the old ones, so nothing was simmed again.
+  - Black Tide Caller ("Kẻ Gọi Triều Đen"): he measured the tides beside Althea; the moon died and the sea follows him. He floats over a pool that lives with him, cloak and robe wave (`RigCloth`), and he glides back and forth as he casts.
+  - Rising Tide 0.5 + 0.7 (parry or dodge); Undertow 1.1 (the water runs out from under the hero and falls on him from behind; dodge, forwards); Moontide 0.4 + 0.4 (parry or dodge), a dead calm, a wall of water 1.0 (dodge, over the crest). Stunned he loses his water but stands; dying he is drawn into the moon, which falls as one drop.
+  - Engine: `RigCloth`, `graveDodge` "fore" and "over", `event` on an effect row (spec 04). 18 sounds, nine new CC0 recordings of water (`art_src/enemy_cantor/sound/`). The effects take 6 MB open instead of 79 (packed).
+  - How to build him: `art_src/enemy_cantor/design_turns.md`. DoD: every suite, layout in both languages, three bots and data validation in a merged copy (`test_fight_space` now lets a caster swing for the next wave while one is on its way). Not played on a phone.
+
 - [x] **Task 20.69: the Black Eclipse over Home and the plinth under the hero** DONE 2026-12-24
   - Owner: "Làm lại mặt trăng, bục đứng để phù hợp với context". The plinth was approved at once; of an ash moon, a black eclipse and a blood moon he took the eclipse.
   - The sky: `art_src/ui_home/make_moon.py` paints a patch of `bg_home.png` again (`ui/home_moon.png`): a dead disc with an uneven ring behind the edges of the ruin, its light on the clouds and the stones. A small shader drifts thin mist over the disc.
   - The plinth: `make_dais.py` (`ui/home_dais.png`, `HomeDais`): slate flagstones over a blind arcade, runes that smoulder in a groove, seven clusters of candles for the ten fires. The HERO screen and the ARCHIVE stand on it too. `HomeScenery` draws no shapes any more except the embers.
   - DoD: home, hero, archive, relics, roles, scroll, layout in both languages, bot, on the merged tree; seen at 1920 and 2400 high. Not seen on a phone.
 
-- [x] **Task 20.74: one CHANGE HERO button, and gear that belongs to no hero** DONE 2026-12-24
-  - Owner: "Màn Hero, bỏ lựa chọn hero, thay bằng 1 nút nổi bật [...] đồ không phải trang bị riêng cho nhân vật nào hết". The row of heroes gave way to a CHANGE HERO button over the hero; it opens the list (`HeroPicker`). A locked hero cannot be picked: UNLOCK and FREE TRIAL (AD) are in his row, and a hero on trial can be bought there too.
-  - One worn set of gear and Relics for all heroes: `roster.worn` (slot -> instance id) and `relics.worn` replace the maps per hero; `InventoryManager.equip_item(id)`, `get_equipped_map()`, `RelicVault.equipped()` and the rest take no hero any more. Skills, levels and points stay each hero's own.
-  - Old saves (`SaveMigration._share_worn`): the selected hero's set stays; a slot he left free takes the best piece another hero wore.
-  - DoD: 60 runs of all suites (without `test_stand_home` and `test_fight_space`), layout 648 states in both languages, bot. Not run on a phone.
+- [x] **Task 20.70: the Eclipsed Knight's sword, motion, effects and sounds redone** DONE 2026-12-24
+  - Owner: "Bắt đầu sửa lại toàn bộ về nhân vật này", one item at a time, the design kept: a short blunt sword, motion without force, plain effects. Name, story, stats, multipliers, timings and places are those of Task 20.58, so nothing was simmed again.
+  - A longer greatsword (`forge()`); idle, hurt, stagger, recover and all three attacks have new clips. When he dies the eclipse swallows him (`fx/swallow.py`), no body is left. The holes at the thighs are closed.
+  - Vanguard Cuts is now **Vanguard Cut and Pierce** ("Trảm Kích Tiên Phong"): the second blow is the claw through the chest. The id stays `atk_eclipsed_vanguard`.
+  - Effects have one look, `umbra`: black inside, a thin burning rim, light drawn in. Sounds retimed, four new cues (`ek_coil`, `ek_pierce`, `ek_plant`, `ek_eaten`), three removed. New ARCHIVE portrait.
+  - Fixed on the way: his sword spun a full circle between the stagger and the kneeling loop; `rig/tools/check_joins.py` now looks for that at every join.
+  - DoD: every suite, two bots, data and language validation in a merged copy; the build from source gives the files in the game. Not played on a phone.
+
+- [x] **Task 20.71: a sound for the gathering of Yama's Slash** DONE 2026-12-24
+  - Owner: "Thêm âm thanh vào lúc tụ lực tại chiêu ultimate của Hellfire samurai". Of two versions he took A, fire alone; B had a demon's breath in it.
+  - Three breaths of fire drawn into the scabbard on the picture's beats, each deeper and louder, a rising rumble, the armour trembling at the end; swallowed when the thumb breaks the scabbard, then silence until the slash. His own draw and slash are untouched.
+  - `tools/audio/synth_samurai.py`, `ultimate_gather.wav`, one layer in `data/audio.json` (spec 04). DoD: `test_audio` and the other audio, hero and battle suites, a bot, data validation in a merged copy. Not heard on a phone.
 
 - [x] **Task 20.72: Syzareth, the Joined Eclipse, the last boss** DONE 2026-12-24
   - Owner: a new rank S boss from two pictures, hard, with a story, two states and seven moves, some of them only in one state. Reviewed step by step (layers, rig, idle, four states, each move, sounds, story, numbers).
@@ -990,6 +1006,20 @@
   - Numbers from sims (spec 11 section 7b); in Bounty he is a Hard target on a third of the days after 5-5 (spec 09). The passage of 5-5 in the chronicle is rewritten.
   - DoD: `test_syzareth` (new), every suite, layout in both languages, two bots, data and language validation in a merged copy; the build from source gives the files in the game. Not played on a phone.
 
+- [x] **Task 20.73: the Sunpiercer, a new normal enemy** DONE 2026-12-24
+  - Owner: a rank B monster of medium difficulty with three moves of rising difficulty, from two pictures of an archer; reviewed part by part (layers, idle, hurt, stagger, death, each move, sounds, size, numbers, ARCHIVE page).
+  - A drop of the dead sun with ash gathered round it, made after the Black Eclipse to shoot down every dawn. Two pictures (128 grid, kept) on one rig, 8% taller than the Samurai; `art_src/enemy_sunpiercer/design_turns.md`.
+  - Emberstring Shot (one arrow), Homing Shaft (the arrow comes back from behind, dodge only), Shoot Down the Sun (three arrows straight down in an uneven rhythm, then the arrow out of his chest, dodge only). He shoots from his place.
+  - 25 sounds mixed from the CC0 recordings already in the project (`synth_sunpiercer.py`); three of them play when a blow is settled, by an effect `event`.
+  - 250 / 38 / 10 / Break 100 from a sim on the approved scales of chapter 5 (spec 11 section 7b). Chapter 5's own normal fights draw the Eclipsed Knight or him; the modes' NORMAL pools now list eight.
+  - DoD: `test_sunpiercer` (new), every suite, layout in both languages, two bots, data and language validation in a merged copy. Not played on a phone.
+
+- [x] **Task 20.74: one CHANGE HERO button, and gear that belongs to no hero** DONE 2026-12-24
+  - Owner: "Màn Hero, bỏ lựa chọn hero, thay bằng 1 nút nổi bật [...] đồ không phải trang bị riêng cho nhân vật nào hết". The row of heroes gave way to a CHANGE HERO button over the hero; it opens the list (`HeroPicker`). A locked hero cannot be picked: UNLOCK and FREE TRIAL (AD) are in his row, and a hero on trial can be bought there too.
+  - One worn set of gear and Relics for all heroes: `roster.worn` (slot -> instance id) and `relics.worn` replace the maps per hero; `InventoryManager.equip_item(id)`, `get_equipped_map()`, `RelicVault.equipped()` and the rest take no hero any more. Skills, levels and points stay each hero's own.
+  - Old saves (`SaveMigration._share_worn`): the selected hero's set stays; a slot he left free takes the best piece another hero wore.
+  - DoD: 60 runs of all suites (without `test_stand_home` and `test_fight_space`), layout 648 states in both languages, bot. Not run on a phone.
+
 - [x] **Task 20.75: Syzareth remade** DONE 2026-12-24
   - Owner: "Bắt đầu sửa lại toàn bộ Syzareth": flat repeated effects, weak motion, moves not worthy of a last boss, sounds. Kept: pictures, name, two states, gold is parried and silver dodged, his numbers. Reviewed one by one.
   - Darkness that swallows light. Idle: dead still, a living shadow round him in the colours of his state. New hurt, stagger, end (the eclipse in his chest swallows him, the moon slides off the sun, one breath of dawn) and change of state (he curls up, sinks into the void, bursts out of it).
@@ -998,11 +1028,41 @@
   - Story: his third part is The Joining (it was The Eye), the passage of 5-5 follows it. Numbers measured again and kept (spec 11 section 7b).
   - DoD: `test_syzareth`, every suite, layout in both languages, two bots, data and language validation in a merged copy; the build from source gives the files in the game. Not played on a phone.
 
+- [x] **Task 20.76: Bloodmail, a new normal enemy** DONE 2026-12-24
+  - Owner: a new B enemy, medium, story free, three moves, from one sheet of six views on the 64 grid. "Huyết Giáp Vô Chủ": an armour nobody wore, filled by the altar's gutter, looking for a body that fits.
+  - The first three moves (ported nowhere) were refused as a set ("Sửa lại toàn bộ kĩ năng của nhân vật này") and made anew from one idea, the armour that takes itself apart: The Loose Arm, A Fitting, Night of the Filling.
+  - New in the engine: a rig drawn on one pixel grid (`rig.json` `snap`). 22 sounds, the attacks from 16 new CC0 recordings.
+  - 230 / 38 / 12 / Break 90 from a sim, measured again with the new moves; it shares chapter 5's own normal fights with the Eclipsed Knight and the Sunpiercer and is the ninth in the modes' NORMAL pools. ARCHIVE page and portrait.
+  - DoD: `test_bloodmail`, every suite, layout in both languages, three bots (none met it), data and language validation in a merged copy. Not played on a phone.
+
+- [x] **Task 20.77: The warning cues, Althea's and Valeria's parries** DONE 2026-12-24
+  - Owner: find, try or download sounds for the dodge and parry warnings and for the two heroes' parries. Three versions of each were laid over the same real fight; he chose cue pair B (a tap of steel for PARRY, a short growl with low iron for DODGE)
+    and Valeria's B (steel grinding). Althea's first three (hiss and glass) were refused; of four deeper ones he chose D, the hole that swallows the blow.
+  - `tools/audio/synth_parry.py`, 5 new CC0 recordings in `art_src/parry_sounds/`; `heroes.<id>.parry` in `data/audio.json`; nothing in the code changed.
+  - DoD: `test_audio` (own parry of three heroes, the two cues differ), `test_enemy_audio`, `test_music`, `test_althea`, `test_valeria`, `test_battle_read`, `test_wire_cues`, data validation and one bot, all clean in a copy. Not heard on a phone.
+
 - [x] **Task 20.78: The skill pictures of the four heroes redrawn** DONE 2026-12-24
   - Owner: "Làm lại tranh chiêu của 4 nhân vật [...] Không khiến người dùng rối mắt". All 53 skills filmed again with their new moves and effects (`tools/rig/skill_art_shot.gd`) and cut by `art_src/ui_skill_tree/calm.py` (`calm_spec.py`: frame and crops).
   - Calm: no enemy, no loose sparks, one plain dark colour of the branch behind, the hero and one main shape. Undying Flame Body, Unseal: Asura Realm and Veyr's Judgment show the shape alone. 1.3 MB of files instead of 4.0.
   - `tools/rig/skill_deck_shot.gd` films the skill buttons and one held card in a fight.
   - DoD: `test_skill_screen`, `test_skill_levels`, `test_battle_read`, `test_battle_hud`, `test_layout` clean in a copy; looked at in the tree and in a fight of each hero. Not seen on a phone.
+- [x] **Task 20.79: a passive for every kind of gear from rank S up** DONE 2026-12-24
+  - The owner's request: gear of rank S and up gets an extra passive. He chose: one of its own for each of the 16 kinds, the same at S, SS and SSS with a bigger number,
+    added to the old stat passives; in battle the item's icon on the status row and small pixel effects, no words. Numbers and look approved on the demo (`build/demo/gear_passives/`).
+  - `signature` in `data/equipment.json` (source `tools/sim/gear_kinds.json`, `build_gear.py`), `GearPassives` (held by `RelicEffects.gear`), `GearHud`, `GearSignature` (item dialog, upgrade, merge,
+    EFFECT DICTIONARY); effects `art_src/gear_passives/gear_fx.py`. Spec 10 section 3.
+  - Numbers from `gear_sim.gd` (env `SIG`): a full SSS set is about 13 to 27% stronger (four sets, Aldric and the Samurai), S 4 to 7%, SS 5 to 17%, a few % of error. Lingering Flame, Broken Guard and
+    Bloodthirst show almost nothing alone in the sim: the bot has AP to spare and is seldom under half HP.
+  - DoD: `test_gear_passives` (each passive at its event, the number on a skill counts them, the screens), all suites, both bots clean, data and i18n valid. Not seen on the Pixel 3.
+- [x] **Task 20.80: size and performance, second pass** DONE 2026-12-24
+  - Owner: "Tối ưu hóa dung lượng, hiệu năng game toàn bộ". Nothing may look or sound different. Approved on the before / after numbers; the 32-bit ARM library is left out of the two test presets only (he chose this).
+  - Debug APK 108.1 > 100.3 MB with both chips, about 71 MB with arm64 alone ("Android Debug", "Android Autoplay"; "Android" keeps both, for Google Play export an AAB).
+  - Poses: `RigPose` (a clip laid out once in packed arrays, still joints skipped) replaces the walk through dictionaries in `CutoutRig`: Samurai 260 > 53 us, Veyrath 332 > 79, Aldric 395 > 92, Valeria 546 > 171 (desktop). Every joint and draw order of all 17 rigs compared at 28 times a clip, with and without blending: identical.
+  - The hero of the hidden HERO screen stands still (`HeroStage`).
+  - 149 effect sheets packed with `pack.py` (4,566 frames, each identical). Textures in a fight: Aldric against Vaelor 130 > 63 MB, Samurai against Malvok 87 > 42, Valeria against Syzareth 164 > 161; Godot's own memory 21 to 36 MB less.
+  - `addons/game_export`: `rig.json` goes into the APK packed (`RigPack`), pictures nothing names stay out; tools and test suites are out by the presets' `exclude_filter`.
+  - 484 sounds whose two channels were equal are imported as mono (`tools/audio/mono_import.py`); lossless WebP at effort 6 / 75.
+  - DoD: all suites, data checks and both bots clean in a fresh copy; three fights filmed old and new (two identical, one with 36 edge pixels in one frame); the bot also played the exported pack clean. NOT measured on a phone.
 
 - [x] **Task 20.81: rank SS, Syzareth alone** DONE 2026-12-25
   - Owner: "Đẩy Syzareth lên 1 rank mới là rank SS". Red frame and badge (chosen over violet), above the gold S; `RankStyle.UNIT`, `gaugeMultByRank`, the targets in `balance.json`, the validator and the sims know it.
@@ -1020,6 +1080,11 @@
   - The four screens are wide posters (`HomeTile`, `home_posters.png` from `art_src/ui_modes/home_posters.py`). The stage, PLAY and CURSED (a square button, only on a cleared stage) share one card. `HomeSlab`: the waiting gold, the filled skill slots.
   - The TODAY strip is gone; its sum stands on the MODES poster (`DayModes`). The next goal lies between DAILY and QUESTS.
   - DoD: every suite, layout in both languages, a bot and data validation in a copy; captures at 1080 x 1920, 1080 x 2340 and 1200 x 1920 (`tools/rig/home_shot.gd`). Not seen on a phone.
+
+- [x] **Task 20.84: a strong counter no longer kills the enemy in practice** DONE 2026-12-25
+  - Owner: in practice, a counter with too much damage killed the enemy, the fight went to the victory and broke. Reproduced with all four heroes.
+  - `BattleFSM.enemy_hp_floor` (0; 1 in practice, set by `PracticeCoach`): whatever hits it, the enemy keeps 1 HP, then stands whole again for the next attack. Other fights are unchanged.
+  - DoD: `test_archive_more` `_too_strong` (12 failures on the old code, 0 now), practice against all 13 enemies, 18 combat, mode and HUD suites and a bot in a copy. Not played on a phone.
 
 - [x] **Task 20.85: the HERO screen rebuilt as a hall** DONE 2026-12-25
   - The second screen of the owner's change of structure. Of three layouts he took C: the hero large in the middle, the four worn pieces of gear down the left, the three Relics and the story down the right, STATS and SKILLS under his name.
@@ -1054,6 +1119,13 @@
   - The merge rules are unchanged (Task 20.24). `GearCell` gained `picture`, `picture_rect` and `show_picture`.
   - DoD: every suite, layout in both languages, a bot and data validation in a copy; captures at 16:9 and 19.5:9 in both languages (`tools/rig/merge_shot.gd`, the effect with `merge_rite_shot.gd`). Not seen on a phone.
   - Fixed 2026-12-25: while the pieces burn no other piece, tab or kept kind can be picked (the bot pressed a spent piece and the screen read an item that was gone); `test_hero` checks it.
+
+- [x] **Task 20.90: Valeria redrawn on the 64 grid, at every hero's pixel** DONE 2026-12-25
+  - Owner request: the same pixel density as the other characters. His two new 64 x 64 pictures (guard and Corrupted) replace the 80 x 80 ones, so her pixel is 4.96 pt instead of 14% finer. All 21 moves are kept.
+  - Owner, round by round: the sword longer, its point above her head; the scarf at her back gone, the skirt tails stay; the belly one picture in every pose and joined to the hips; hips and armpits filled when the arms go up; the Corrupted effects stay violet.
+  - All her effects are drawn again at that pixel, on the way of the longer sword (14 sheets that circle her are about 17% larger). Because of the longer sword 11 skills stop 34 pt farther from the enemy (`stopPx`). No damage, cost or hit time changed.
+  - New avatar, card in the list of heroes, HERO poster on Home, heroes poster in the ARCHIVE (the other three stand a little wider) and 14 skill pictures; same compositions.
+  - DoD: in copies of the real tree `test_valeria`, `test_battle_hud`, `test_battle_read`, `test_levels`, `test_skill_levels`, `test_archive`, `test_defense_rhythm`, `test_late_calls`, `test_home`, `test_hero`, `test_skill_screen`, `test_redesign`, `test_fight_space` against seven enemies, layout in both languages, a bot run, data and cue validation. One check of `test_battle_hud` (time scale back to 1) failed once under load and passed on the repeat. Not seen on a phone.
 
 - [x] **Task 20.91: the Relic screen rebuilt as an altar** DONE 2026-12-25
   - The next screen of the owner's change of structure. Of three layouts he took A: the Relic on show large over the candle plinth, its name and level (five studs), the three slots down the left (`RelicAltar`); under it what it does and the numbers its next level brings, then EQUIP or TAKE OUT and UPGRADE with its price.
@@ -1136,6 +1208,12 @@
   - The owner refused the first things (icons drawn large: too big, like toys). They are painted now in the ruins' own stone, oak and iron at the backgrounds' pixel (4 pt), and take the light of each place (`TONES`): `art_src/ui_modes/event_props.py`. Every chest now opens in view; a Curse that comes out of one stands on the panel instead of over the flying loot.
   - The old modal shell of `ExpeditionModalBuilder` (its dark dialog and long buttons) is gone: nothing used it any more. No rule, price or reward changed.
   - DoD: on the merged tree every suite, `test_stand_home` and `test_fight_space` too, layout in both languages, bots on the whole game and on each of the two modes, data and i18n validation; captures at 16:9 and 20:9 in both languages (`tools/rig/event_shot.gd`). Not seen on a phone.
+- [x] **Task 20.106: the dialogs of the HERO screen (gear, stats, story)** DONE 2026-12-25
+  - Gear (approved, in the game): `ItemDialog` is a board that rises from the foot of the screen, the worn piece on the left and this one on the right (`GearDuel`), one row a stat or passive with both numbers, green or red and the difference; a worn piece stands alone. EQUIP, a picture button to the upgrade screen, X; a tap above it and the phone's Back close it too.
+  - STATS (approved, in the game): the same board (`GearBoard`), a row a stat with a mark for every point in it (`PipRail`: burning = spent, green = set aside), the points left large on a light, RESET with its price as a `CostChip`. No number changed.
+  - The hammer and anvil (`UiKit.icon("upgrade")`, `art_src/ui_icons/make_upgrade.py`) replaces the bolt on every UPGRADE button of the gear, the owner's choice of three.
+  - Story (approved, in the game): `StoryDialog` is an old paper (`ArchivePaper`) with one part at a time and a wax seal for each; a shut part shows a lock and what opens it; the paper is as long as the longest part of that hero, so nothing scrolls. The texts and milestones are unchanged.
+  - DoD: on the merged tree every suite (layout in both languages), a bot (seed 106), data and i18n validation; captures at 16:9, 19.5:9, a tablet and an open fold (`tools/rig/item_shot.gd`). Not seen on a phone.
 - [x] **Task 20.104: the ARCHIVE's monsters, heroes and practice on hunter's papers** DONE 2026-12-25
   - The next pages of the owner's change of structure. Of three layouts they took C: the lists, the page of one enemy or hero and the choice of an attack to train are parchment pinned on the wooden wall, full pages with BACK instead of the X.
   - The lists (`ArchiveShelf`): a paper each with the likeness, the rank, the kills or wins and the name in ink; a red gem while a reward waits; an enemy not met yet is a black shape. The heroes have large papers, two to a row.
@@ -1151,28 +1229,11 @@
   - Relics (`ArchiveRelics`): the one picked over the candle plinth with its origin, all twelve under it. Dictionary (`ArchiveLexicon`): every icon as a grid, the one tapped explained on a card that stays.
   - Shared pieces in `ArchiveKit`. The pages follow the screen (rows, pictures, cells and columns), as the owner asked. No reward, number or story text changed.
   - DoD: every suite, layout in both languages with a long life of big numbers, a bot, data and i18n validation; captures on a fold, a tablet, 16:9 and 19.5:9 with a notch, 21:9 and cut-outs at both sides (`tools/rig/archive_books_shot.gd`). Not seen on a phone.
-- [x] **Task 20.106: the dialogs of the HERO screen (gear, stats, story)** DONE 2026-12-25
-  - Gear (approved, in the game): `ItemDialog` is a board that rises from the foot of the screen, the worn piece on the left and this one on the right (`GearDuel`), one row a stat or passive with both numbers, green or red and the difference; a worn piece stands alone. EQUIP, a picture button to the upgrade screen, X; a tap above it and the phone's Back close it too.
-  - STATS (approved, in the game): the same board (`GearBoard`), a row a stat with a mark for every point in it (`PipRail`: burning = spent, green = set aside), the points left large on a light, RESET with its price as a `CostChip`. No number changed.
-  - The hammer and anvil (`UiKit.icon("upgrade")`, `art_src/ui_icons/make_upgrade.py`) replaces the bolt on every UPGRADE button of the gear, the owner's choice of three.
-  - Story (approved, in the game): `StoryDialog` is an old paper (`ArchivePaper`) with one part at a time and a wax seal for each; a shut part shows a lock and what opens it; the paper is as long as the longest part of that hero, so nothing scrolls. The texts and milestones are unchanged.
-  - DoD: on the merged tree every suite (layout in both languages), a bot (seed 106), data and i18n validation; captures at 16:9, 19.5:9, a tablet and an open fold (`tools/rig/item_shot.gd`). Not seen on a phone.
 - [x] **Task 20.107: the AFK chest, the "+" of the wallet and the boards of a fight** DONE 2026-12-25
   - The last small dialogs of the owner's change of structure. Of three layouts for Home they took A, a board in the middle: the chest, the gold or the gems stand on the candle plinth (`PlinthBoard`, `PlinthPicture`), with the X in the corner; X, a tap beside it and the phone's Back close it.
   - AFK chest: the bar, the hours as 5:00 / 12:00, the two amounts in frames, CLAIM and the Gold ad as two buttons of one size. The fuller the chest, the stronger its glow. The ads left today are gems that go out (`AdPips`), in the ad's button and over WATCH AD. The sentences are gone; no rate, reward or limit changed.
   - The rules and the Perfect chain (`RunSheet`) keep their old layout, the owner's choice over three new ones; CLOSE at the foot became the X in the corner. The status sheet stays as it was: a tap anywhere closes it.
   - DoD: on the merged tree every suite (`test_stand_home` and `test_fight_space` too; `test_music` and `test_battle_hud` at real speed), layout in both languages, a bot of 20 minutes, data and i18n validation; captures at 16:9 and 19.5:9 (`tools/rig/small_boards_shot.gd`). Not seen on a phone.
-
-- [x] **Task 20.77: The warning cues, Althea's and Valeria's parries** DONE 2026-12-24
-  - Owner: find, try or download sounds for the dodge and parry warnings and for the two heroes' parries. Three versions of each were laid over the same real fight; he chose cue pair B (a tap of steel for PARRY, a short growl with low iron for DODGE)
-    and Valeria's B (steel grinding). Althea's first three (hiss and glass) were refused; of four deeper ones he chose D, the hole that swallows the blow.
-  - `tools/audio/synth_parry.py`, 5 new CC0 recordings in `art_src/parry_sounds/`; `heroes.<id>.parry` in `data/audio.json`; nothing in the code changed.
-  - DoD: `test_audio` (own parry of three heroes, the two cues differ), `test_enemy_audio`, `test_music`, `test_althea`, `test_valeria`, `test_battle_read`, `test_wire_cues`, data validation and one bot, all clean in a copy. Not heard on a phone.
-
-- [x] **Task 20.84: a strong counter no longer kills the enemy in practice** DONE 2026-12-25
-  - Owner: in practice, a counter with too much damage killed the enemy, the fight went to the victory and broke. Reproduced with all four heroes.
-  - `BattleFSM.enemy_hp_floor` (0; 1 in practice, set by `PracticeCoach`): whatever hits it, the enemy keeps 1 HP, then stands whole again for the next attack. Other fights are unchanged.
-  - DoD: `test_archive_more` `_too_strong` (12 failures on the old code, 0 now), practice against all 13 enemies, 18 combat, mode and HUD suites and a bot in a copy. Not played on a phone.
 
 - [x] **Task 20.108: every blow can be dodged, and a dodge is easier than a parry** DONE 2026-12-25
   - The owner's rule: outside the modes whose own rule forbids it, a player can dodge everything, to learn an enemy's moves before parrying them. The only blows that could not be dodged were Syzareth's gold hand (4 hits) and the blow after Veyrath's soul chain; both can be now, so the chain no longer punishes beyond its damage. Parry Only and Perfect keep their rules.

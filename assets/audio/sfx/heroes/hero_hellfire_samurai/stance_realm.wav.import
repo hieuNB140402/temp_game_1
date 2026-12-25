@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/stance_realm.wav-dbcd32681faa5453b2e0aa3b4cb4
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

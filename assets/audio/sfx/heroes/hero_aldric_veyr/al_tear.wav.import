@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/al_tear.wav-7a5f3e50aba7b794509432f9c61f2b23.
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

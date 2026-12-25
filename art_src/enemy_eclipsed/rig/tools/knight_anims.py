@@ -4,7 +4,8 @@ import math
 
 import knight_pose as kp
 
-IDLE_SEC = 3.2
+IDLE_SEC = 3.6
+PLANT = (480.0 + (-2.2 - 68.0) * 4, 760.0 + 1.0)   # where the sword's point stands (rig px): on the stones, before his front foot
 MODULES = ("knight_states", "knight_attacks")
 META: list = []
 
@@ -13,12 +14,12 @@ def wave(t: float, late: float = 0.0, harm: int = 1) -> float: return math.sin(2
 
 
 def breathe(t: float, s: dict) -> dict:
-    """A heavy, slow breath in dead armour: the hips sink, the chest lifts, the eclipse floats a beat behind it, the claw hangs and sways, rags and shoulder flames stream."""
-    b = wave(t)
-    s["pel"] = (0.8 * wave(t, 0.1), 3.0 - 3.0 * b, 0.0); s["tor"] = 1.3 * wave(t, 0.03); s["sun"] = (1.2 * wave(t, 0.3), -1.6 * wave(t, 0.16), 0.0); s["pau"] = -1.8 * wave(t, 0.06)
-    s["hand"] = (1.6 * wave(t, 0.12), 2.0 - 3.0 * wave(t, 0.1)); s["bw"] = 2.2 * wave(t, 0.2); s["fa"] = (1.4 * wave(t, 0.08), -2.4 * wave(t, 0.18), 5.0 * wave(t, 0.3))
-    s["cape"] = 1.8 * wave(t, 0.15); s["rags"] = 3.2 * wave(t, 0.3) + 1.2 * wave(t, 0.1, 2); s["talon"] = 3.6 * wave(t, 0.38) + 1.4 * wave(t, 0.2, 2); s["tab"] = 2.2 * wave(t, 0.25)
-    s["w1"] = 7.0 * wave(t, 0.1, 2); s["w2"] = 6.0 * wave(t, 0.35, 2); s["w3"] = 5.0 * wave(t, 0.6, 2)
+    """A heavy, slow breath in dead armour. The greatsword is too heavy to hold up: its point stands on the stones and the fist leans on it. The hips sink and roll from leg to leg, the chest lifts,
+    the eclipse floats a beat behind and lags as he sinks, the claw's fingers close and open, rags and shoulder flames stream."""
+    b = wave(t); s["pel"] = (3.2 * wave(t, 0.12), 5.0 - 5.0 * b, 0.9 * wave(t, 0.2)); s["tor"] = 2.2 * wave(t, 0.04) - 0.6; s["sun"] = (2.0 * wave(t, 0.34), -3.4 * wave(t, 0.2), 0.0); s["pau"] = -3.0 * wave(t, 0.08)
+    s["bw"] = -3.0 + 1.5 * wave(t, 0.1); s["tip"] = PLANT; s["fa"] = (2.2 * wave(t, 0.1), -4.0 * wave(t, 0.2), 9.0 * wave(t, 0.34) + 3.0 * wave(t, 0.1, 2))
+    s["cape"] = 2.6 * wave(t, 0.18); s["rags"] = 4.6 * wave(t, 0.32) + 1.6 * wave(t, 0.1, 2); s["talon"] = 5.0 * wave(t, 0.4) + 1.8 * wave(t, 0.2, 2); s["tab"] = 3.0 * wave(t, 0.28)
+    s["w1"] = 8.0 * wave(t, 0.1, 2); s["w2"] = 7.0 * wave(t, 0.35, 2); s["w3"] = 6.0 * wave(t, 0.6, 2)
     return s
 
 

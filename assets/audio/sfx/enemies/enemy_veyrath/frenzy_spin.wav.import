@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/frenzy_spin.wav-b8d2b7aa5c84399efeceaf04f84d0
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

@@ -507,8 +507,23 @@
    "moment": "Ashen Awakening: cột lửa đen",
    "length": "1.1 s",
    "feel": "lửa đen gầm, nổ trầm",
-   "volumeDb": 0.0,
+   "volumeDb": -3.0,
    "pitchVariance": 0.04
+  },
+  {
+   "id": "vv_howl",
+   "source": "synth_valeria_howl.py",
+   "skill": "sk_valeria_awaken",
+   "event": "start",
+   "delays": [
+    977
+   ],
+   "priority": 2,
+   "moment": "Ashen Awakening: gào lên khi lửa nổ (tiếng gào bật ở 1117)",
+   "length": "1.6 s",
+   "feel": "hít vào rồi gào, giọng nữ hóa quỷ, dày và rách",
+   "volumeDb": 0.0,
+   "pitchVariance": 0.02
   },
   {
    "id": "vv_crack",

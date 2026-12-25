@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/rend_spin.wav-6627bf1fe94249c4ce510c53af143b4
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

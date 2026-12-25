@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/sk_ash.wav-c683d0352b13f73d39fd5893184bf8a8.s
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

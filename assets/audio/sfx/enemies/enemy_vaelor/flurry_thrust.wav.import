@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/flurry_thrust.wav-7a9201fd887660d03f4d8b0558f
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

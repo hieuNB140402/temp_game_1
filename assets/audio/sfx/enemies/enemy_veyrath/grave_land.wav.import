@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/grave_land.wav-d861e92277fb7ad7847ee9b619361a
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/al_hammer.wav-9197b8ac870d0619188a3365ea7302d
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

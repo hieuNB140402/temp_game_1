@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/spear_fall.wav-021166d1a5cb588d148aaed729e387
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/ek_death.wav-f751c62ed9abc4b68471f439280a94d0
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

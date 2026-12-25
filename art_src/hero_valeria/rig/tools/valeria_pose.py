@@ -4,19 +4,22 @@
 The feet and the grip lead: legs and arms are solved to them (two bones, bent to the side of the rest pose, stretched when too short)."""
 import math
 
-from sword import TURN
+from cells64 import CELL, SOLE, UNIT, U
+from sword import LONG, TURN
 
-JOINTS = {   # part: (parent, pivot in cells)
-    "hips": ("", (38.5, 42)), "torso": ("hips", (38.5, 38)), "head": ("torso", (40, 20.5)), "hair_back": ("head", (33.5, 17)), "hair_tips": ("hair_back", (22.5, 20)),
-    "hair_a": ("hair_back", (24.5, 15.8)), "hair_b": ("hair_tips", (18, 20)), "hair_c": ("hair_tips", (19.5, 24.5)), "hair_d": ("hair_back", (28, 28)),
-    "skirt_up": ("skirt_n", (19.5, 44.5)), "skirt_end": ("skirt_tip", (9.8, 56)), "skirt_fend": ("skirt_f", (44, 59)), "tabard_end": ("tabard", (38.5, 48)),
-    "blade": ("torso", (50, 35.3)), "hand_n": ("blade", (48.5, 36.7)), "hand_f": ("blade", (51.3, 34)),
-    "upper_n": ("torso", (35, 23.5)), "fore_n": ("upper_n", (36.5, 32)), "pauldron_n": ("upper_n", (33.5, 21)), "upper_f": ("torso", (45, 24)), "fore_f": ("upper_f", (47, 30.5)),
-    "pauldron_f": ("upper_f", (44, 22)), "raise_n": ("torso", (35, 23.5)), "raise_f": ("torso", (45, 24)), "tabard": ("hips", (38.5, 41.5)), "tasset_n": ("hips", (34, 38)), "tasset_f": ("hips", (45, 40)),
-    "skirt_n": ("hips", (29, 44)), "skirt_tip": ("skirt_n", (17.5, 47)), "skirt_c": ("hips", (37, 46)), "skirt_f": ("hips", (44, 48)),
-    "thigh_n": ("hips", (31.5, 44)), "shin_n": ("thigh_n", (27.5, 54)), "foot_n": ("shin_n", (14.5, 71.5)),
-    "thigh_f": ("hips", (45, 44)), "shin_f": ("thigh_f", (52, 52.5)), "foot_f": ("shin_f", (57, 66.5)),
+JOINTS = {   # part: (parent, pivot in picture cells); turned into units below
+    "hips": ("", (28.5, 37.5)), "torso": ("hips", (28.5, 34)), "head": ("torso", (28.5, 19)), "hair_back": ("head", (22, 15)), "hair_tips": ("hair_back", (15.5, 17.5)),
+    "hair_a": ("hair_back", (14.5, 14)), "hair_b": ("hair_tips", (12.5, 18)), "hair_c": ("hair_tips", (13, 20)), "hair_d": ("hair_back", (18, 20)),
+    "skirt_up": ("skirt_n", (17, 39.5)), "skirt_end": ("skirt_tip", (7.5, 47)), "skirt_fend": ("skirt_f", (32.3, 50)), "tabard_end": ("tabard", (28.5, 43)),
+    "blade": ("torso", (38.3, 32.6)), "hand_n": ("blade", (35.6, 34.4)), "hand_f": ("blade", (38.8, 31.8)),
+    "upper_n": ("torso", (22.6, 22)), "fore_n": ("upper_n", (24.2, 30.6)), "pauldron_n": ("upper_n", (22.5, 20.5)), "upper_f": ("torso", (33.4, 22.4)), "fore_f": ("upper_f", (35, 28.2)),
+    "pauldron_f": ("upper_f", (32.8, 20.8)), "raise_n": ("torso", (22.6, 22)), "raise_f": ("torso", (33.4, 22.4)), "tabard": ("hips", (28.5, 37)), "tasset_n": ("hips", (24, 35)), "tasset_f": ("hips", (33, 36.5)),
+    "skirt_n": ("hips", (20.5, 40.5)), "skirt_tip": ("skirt_n", (15.5, 42)), "skirt_c": ("hips", (27, 42)), "skirt_f": ("hips", (32.5, 43)),
+    "thigh_n": ("hips", (23.4, 39)), "shin_n": ("thigh_n", (19.6, 46.8)), "foot_n": ("shin_n", (12.2, 57)),
+    "thigh_f": ("hips", (33.8, 39.5)), "shin_f": ("thigh_f", (39, 46)), "foot_f": ("shin_f", (42.6, 57)),
 }
+JOINTS = {n: (p, U(*at)) for n, (p, at) in JOINTS.items()}
+LEG = (SOLE - 39.2) * CELL / UNIT / 34.0   # her legs against those the crouches were written for
 LIMBS = {"n": ("thigh_n", "shin_n", "foot_n"), "f": ("thigh_f", "shin_f", "foot_f")}
 ARMS = {"n": ("upper_n", "fore_n", "hand_n"), "f": ("upper_f", "fore_f", "hand_f")}
 
@@ -75,17 +78,26 @@ class Solver:
         return k
 
 
+def _stones(gy, ba, floor=80.0):
+    """The point does not go through the floor: a blade that would is laid flatter, but for one swinging past straight down."""
+    a = math.radians(ba - 49.9); sn, cs = math.sin(a), math.cos(a)
+    if gy + LONG * sn <= floor or sn <= 0: return ba
+    k = max(0.0, min(1.0, (abs(cs) - 0.30) / 0.30)); k = k * k * (3 - 2 * k); b = math.asin(max(-1.0, min(1.0, (floor - gy) / LONG)))
+    b = b if cs > 0 else math.pi - b; return ba + k * wrap(math.degrees(b - a))
+
+
 def solve(p: dict) -> dict:
     s = Solver()
     g = lambda n, k=3: tuple(p.get(n, (0.0,) * k))
     r = lambda n: float(p.get(n, 0.0))
-    s.put("hips", *g("hips"))
+    hx, hy, hr = g("hips"); s.put("hips", hx, hy * LEG if hy > 0 else hy, hr)
     s.put("torso", rot=r("torso"))
     s.put("head", rot=r("head"))
     for n in ("hair_back", "hair_tips", "hair_a", "hair_b", "hair_c", "hair_d", "tabard", "tabard_end", "tasset_n", "tasset_f", "skirt_n", "skirt_tip", "skirt_up", "skirt_end", "skirt_c", "skirt_f", "skirt_fend"):
         s.put(n, rot=r(n))
     bx, by, ba = g("blade")
     P = JOINTS["blade"][1]
+    ba = _stones(P[1] + by, ba)
     s.put_world("blade", P[0] + bx, P[1] + by, ba)
     u = min(1.0, abs(wrap(ba)) / 16.0); s.out["blade"] = (*s.out["blade"][:2], s.out["blade"][2] + TURN * u * u * (3 - 2 * u), 1.0)   # w keeps the sword's true line for the clips and the effects
     s.put("raise_n"); s.put("raise_f")

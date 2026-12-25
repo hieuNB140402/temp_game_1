@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/shield_break.wav-7dcabae063e892419b0fc4123d64
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

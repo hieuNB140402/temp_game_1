@@ -56,7 +56,9 @@ func _initialize() -> void:
 			if str((l as Dictionary)["key"]) == "hs_sheathe": n_home += 1
 		chk("%s: the katana goes home with its sound, once" % sid, n_home == 1)
 	var ult_keys: Array = SfxBank.layers(real, "hero_hellfire_samurai", "sk_hellfire_execute", "start").map(func(l: Dictionary) -> String: return str(l["key"]))
-	chk("Yama's Slash: the thumb's short draw, the slash, the sheathing", ult_keys == ["hs_ultimate_draw", "hs_ultimate_slash", "hs_sheathe"])
+	chk("Yama's Slash: the fire gathered, the thumb's short draw, the slash, the sheathing", ult_keys == ["hs_ultimate_gather", "hs_ultimate_draw", "hs_ultimate_slash", "hs_sheathe"])
+	var gather: AudioStream = load("res://assets/audio/sfx/heroes/hero_hellfire_samurai/ultimate_gather.wav") as AudioStream
+	chk("the gathering is swallowed as the thumb breaks the scabbard: silence before the slash", absf(0.06 + gather.get_length() - 1.47) < 0.02)
 	var light: AudioStream = am._sfx_streams["sfx_hit_light"]
 	var heavy: AudioStream = am._sfx_streams["sfx_hit_heavy"]
 	sm.data["roster"]["selectedHeroId"] = "hero_hellfire_samurai"
@@ -117,7 +119,7 @@ func _initialize() -> void:
 	var wired: int = 0
 	for ckey: String in am._custom:
 		if ckey.begins_with("hs_"): wired += 1
-	chk("every cue's sound is loaded (53, the owner's ultimate draw and slash, hit and sheathing sounds among them)", wired == 53)
+	chk("every cue's sound is loaded (54, the owner's ultimate draw and slash, hit and sheathing sounds among them)", wired == 54)
 	var pyre_layers: Array = SfxBank.layers(real, "hero_hellfire_samurai", "sk_karma_pyre", "start")
 	chk("Heavenfire Pyre: the plant, five pillars, five hits and the sheathing on one timeline", pyre_layers.size() == 12 and int((pyre_layers[11] as Dictionary)["delayMs"]) == 1590)
 	var hero_map: Dictionary = (real["heroes"] as Dictionary)["hero_hellfire_samurai"] as Dictionary

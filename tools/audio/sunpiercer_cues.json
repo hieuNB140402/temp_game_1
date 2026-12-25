@@ -1,0 +1,375 @@
+{
+ "_doc": "Sound cues of the Sunpiercer: one file per id. tools/audio/wire_enemy_cues.py wire <folder> --manifest tools/audio/sunpiercer_cues.json converts what is there and wires data/audio.json \"enemies\" (tools/audio/synth_sunpiercer.py mixes them from recordings). clips: rig clip -> ms from the clip start (the blow is the clip's `hit`); event: an fx \"event\" of data/enemies.json. priority 1 = core, 2 = optional.",
+ "enemy": "enemy_sunpiercer",
+ "cues": [
+  {
+   "id": "sp_plant",
+   "clips": {
+    "atk_sshot": [
+     340
+    ],
+    "atk_ssky_1": [
+     330,
+     840
+    ]
+   },
+   "priority": 2,
+   "moment": "Chân sau cắm xuống",
+   "length": "0.35 s",
+   "feel": "than nện đá, cụt",
+   "volumeDb": -9,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "sp_draw",
+   "clips": {
+    "atk_sshot": [
+     440
+    ],
+    "atk_shome_1": [
+     450
+    ]
+   },
+   "priority": 1,
+   "moment": "Kéo dây",
+   "length": "0.48 s",
+   "feel": "sừng cháy kẽo kẹt, căng dần rồi im",
+   "volumeDb": -7,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "sp_nock",
+   "clips": {
+    "atk_ssky_1": [
+     380,
+     770,
+     1080
+    ]
+   },
+   "priority": 2,
+   "moment": "Kéo gấp ba lần",
+   "length": "0.2 s",
+   "feel": "kẽo kẹt ngắn",
+   "volumeDb": -9,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "sp_loose",
+   "clips": {
+    "atk_sshot": [
+     926
+    ],
+    "atk_shome_1": [
+     926
+    ]
+   },
+   "priority": 1,
+   "moment": "Thả dây",
+   "length": "0.45 s",
+   "feel": "dây quất, tên rít đi",
+   "volumeDb": -3,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "sp_sky",
+   "clips": {
+    "atk_ssky_1": [
+     616,
+     896,
+     1236
+    ]
+   },
+   "priority": 1,
+   "moment": "Ba mũi lên trời",
+   "length": "0.5 s",
+   "feel": "dây quất, tiếng rít cao dần",
+   "volumeDb": -5,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "sp_bolt",
+   "clips": {
+    "atk_sshot": [
+     950
+    ],
+    "atk_shome_1": [
+     950
+    ]
+   },
+   "priority": 1,
+   "moment": "Mũi tên cắm vào, trúng ở 200 ms",
+   "length": "0.42 s",
+   "feel": "rít tới, đâm gọn, hút sáng",
+   "volumeDb": -2,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "sp_rain",
+   "clips": {
+    "atk_ssky_1": [
+     1350,
+     1800,
+     2400
+    ]
+   },
+   "priority": 1,
+   "moment": "Mũi tên rơi thẳng xuống, trúng ở 300 ms",
+   "length": "0.5 s",
+   "feel": "rít xuống, đâm gọn",
+   "volumeDb": -3,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "sp_burst",
+   "event": "arrowBurst",
+   "priority": 1,
+   "moment": "Trúng đòn: lửa bung ra",
+   "length": "0.5 s",
+   "feel": "lửa mở, xé, tàn",
+   "volumeDb": -3,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "sp_stone",
+   "event": "arrowStone",
+   "priority": 2,
+   "moment": "Né: tên cắm vào đá",
+   "length": "0.45 s",
+   "feel": "đá nứt, khô",
+   "volumeDb": -6,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "sp_spring",
+   "clips": {
+    "atk_shome_1": [
+     250
+    ],
+    "atk_ssky_1": [
+     1000
+    ]
+   },
+   "priority": 2,
+   "moment": "Bật khỏi đất",
+   "length": "0.45 s",
+   "feel": "hơi lò, gió",
+   "volumeDb": -8,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "sp_land",
+   "clips": {
+    "atk_shome_1": [
+     1050
+    ],
+    "atk_ssky_1": [
+     1390
+    ],
+    "atk_ssky_2": [
+     930
+    ]
+   },
+   "priority": 2,
+   "moment": "Đáp thấp, trượt",
+   "length": "0.4 s",
+   "feel": "nặng, gót cày đá",
+   "volumeDb": -8,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "sp_thread",
+   "clips": {
+    "atk_shome_1": [
+     1180
+    ]
+   },
+   "priority": 2,
+   "moment": "Sợi lửa treo trong không khí",
+   "length": "0.4 s",
+   "feel": "xèo xèo mỏng",
+   "volumeDb": -12,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "sp_haul",
+   "clips": {
+    "atk_shome_2": [
+     130
+    ]
+   },
+   "priority": 1,
+   "moment": "Nắm sợi, giật ở 160 ms",
+   "length": "0.6 s",
+   "feel": "sợi căng quất, hơi lò",
+   "volumeDb": -4,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "sp_return",
+   "clips": {
+    "atk_shome_2": [
+     350
+    ]
+   },
+   "priority": 1,
+   "moment": "Mũi tên về từ sau lưng, trúng ở 250 ms",
+   "length": "0.47 s",
+   "feel": "gió kéo ngược, đâm sâu",
+   "volumeDb": -1,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "sp_home",
+   "clips": {
+    "atk_shome_2": [
+     835
+    ]
+   },
+   "priority": 2,
+   "moment": "Tên nhập lại vào vòng lửa",
+   "length": "0.5 s",
+   "feel": "than nứt, hơi lò",
+   "volumeDb": -5,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "sp_tear",
+   "clips": {
+    "atk_ssky_2": [
+     60
+    ]
+   },
+   "priority": 1,
+   "moment": "Rút tên khỏi ngực, bật ra ở 110 ms",
+   "length": "0.5 s",
+   "feel": "than vỡ, lò rú",
+   "volumeDb": -3,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "sp_eclipse",
+   "clips": {
+    "atk_ssky_2": [
+     510
+    ]
+   },
+   "priority": 1,
+   "moment": "Mặt trời đen lớn dần, tắt ngay trước khi thả",
+   "length": "0.34 s",
+   "feel": "cung rên, hút hết",
+   "volumeDb": -3,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "sp_sun",
+   "clips": {
+    "atk_ssky_2": [
+     856
+    ]
+   },
+   "priority": 1,
+   "moment": "Thả mặt trời đen, trúng ở 210 ms",
+   "length": "0.4 s",
+   "feel": "quất nặng, đâm, rồi lặng",
+   "volumeDb": 0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "sp_day",
+   "event": "sunBurst",
+   "priority": 1,
+   "moment": "Trúng đòn cuối: ánh ngày bung ra",
+   "length": "1.1 s",
+   "feel": "lửa lớn, than, không nổ súng",
+   "volumeDb": 0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "sp_relight",
+   "clips": {
+    "atk_ssky_2": [
+     1420
+    ]
+   },
+   "priority": 2,
+   "moment": "Ngực cháy lại, bắt lửa ở 260 ms",
+   "length": "0.7 s",
+   "feel": "tia lửa về, bắt lửa",
+   "volumeDb": -8,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "sp_hurt",
+   "clips": {
+    "hurt": [
+     0
+    ],
+    "hurt_stunned": [
+     0
+    ]
+   },
+   "priority": 1,
+   "moment": "Trúng đòn",
+   "length": "0.4 s",
+   "feel": "than nứt, lửa bị đánh bật",
+   "volumeDb": -6,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "sp_gutter",
+   "clips": {
+    "stagger": [
+     10
+    ]
+   },
+   "priority": 1,
+   "moment": "Break: lửa tắt, gối đập ở 550 ms",
+   "length": "1.0 s",
+   "feel": "lò tắt, gối nện đá",
+   "volumeDb": -3,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "sp_rise",
+   "clips": {
+    "recover": [
+     0
+    ]
+   },
+   "priority": 1,
+   "moment": "Gượng dậy, bắt lửa ở 350 ms",
+   "length": "0.9 s",
+   "feel": "hút sáng, bùng",
+   "volumeDb": -5,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "sp_death",
+   "clips": {
+    "defeated": [
+     10
+    ]
+   },
+   "priority": 1,
+   "moment": "Đổ xuống, gối đập ở 520 ms",
+   "length": "1.2 s",
+   "feel": "lò tắt dần",
+   "volumeDb": -3,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "sp_ash",
+   "clips": {
+    "defeated": [
+     1230
+    ]
+   },
+   "priority": 1,
+   "moment": "Thân tro đổ",
+   "length": "1.7 s",
+   "feel": "tro chảy, than rơi",
+   "volumeDb": -4,
+   "pitchVariance": 0.04
+  }
+ ]
+}

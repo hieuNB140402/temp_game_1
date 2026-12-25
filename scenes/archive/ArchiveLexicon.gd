@@ -1,7 +1,7 @@
 class_name ArchiveLexicon
 extends ArchivePage
-## The EFFECT DICTIONARY of the ARCHIVE (data/archive.json `lexicon`): every icon a fight shows, group by group.
-## A tap on one explains it on the card that stays over the list.
+## The EFFECT DICTIONARY of the ARCHIVE (data/archive.json `lexicon`): every icon a fight shows, group by group, and last the passives of the gear
+## (GearSignature.entries). A tap on one explains it on the card that stays over the list.
 
 const CELL: float = 132.0
 const GAP: float = 10.0
@@ -28,6 +28,7 @@ func open_for(_section: String) -> void:
 	body.add_child(StoneScroll.make(list))
 	list.resized.connect(_columns.bind(list))
 	for g: Variant in ArchiveBook.cfg().get("lexicon", []) as Array: _group(list, str((g as Dictionary)["title"]), (g as Dictionary)["entries"] as Array)
+	_group(list, "Gear passives (S / SS / SSS)", GearSignature.entries())
 	pick(0)
 
 
@@ -98,4 +99,5 @@ func _group(list: VBoxContainer, caption: String, rows: Array) -> void:
 
 
 static func _picture(e: Dictionary) -> Texture2D:
+	if e.has("item"): return load("res://assets/sprites/items/eq_%s.png" % e["item"]) as Texture2D
 	return ArchiveArt.picture(str(e.get("kind", e.get("icon", "star"))))

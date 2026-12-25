@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/wl_whisper.wav-16f2db7eb2319d6abfa00e6d94100a
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

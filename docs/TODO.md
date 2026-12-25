@@ -7,7 +7,6 @@ Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đ�
 - [ ] Trên Pixel 3: đánh vài chiêu nhiều nhát, xem số trên đầu có dễ đọc, khựng 0,1 giây khi chí mạng có vừa tay và có tụt khung hình không (Task 20.113).
 - [ ] Trên Pixel 3: xem thanh chặng, cảnh qua chặng, icon nhật thực / nguyệt thực và bảng LƯỢT CỦA ĐỊCH (Task 20.109).
 - [ ] Trên Pixel 3: đánh thử cách né mới (Task 20.108): né sớm 0,08 giây có dễ vừa ý không, đòn vàng sáng cả hai nút có rõ không.
-- [ ] Nghe trên loa Pixel 3: âm báo đỡ, né có đủ rõ khi bật nhạc không, và tiếng đỡ trầm của Althea có bị chìm không (Task 20.77).
 
 **Đổi cấu trúc UI từng màn (Home xong: Task 20.83; Anh hùng xong: Task 20.85; danh sách nhân vật xong: Task 20.86, nâng cấp trang bị xong: Task 20.87; Cửa hàng xong: Task 20.88; Gộp trang bị xong: Task 20.89; Thánh Vật xong: Task 20.91; Trong trận xong: Task 20.92; Kỹ năng xong: Task 20.93; Chế độ xong: Task 20.94; Chọn thưởng xong: Task 20.95; Thư Khố xong: Task 20.96; Thắng, thua xong: Task 20.97; Nhiệm vụ xong: Task 20.98; Điểm danh xong: Task 20.99; Cài đặt, Tạm dừng xong: Task 20.100, 2026-12-25).** Việc còn lại:
 - [ ] Trên Pixel 3: trong Săn Kho Báu gặp rương bị xích, thương nhân và tế đàn, trong Vực Thẳm tới mốc tầng 5; xem đồ vật đứng đúng chỗ địch, bảng dưới dễ bấm không (Task 20.103).
@@ -19,10 +18,10 @@ Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đ�
 - [ ] Trên Pixel 3: mở Cài đặt và Tạm dừng, chạm icon để tắt tiếng, xổ danh sách ngôn ngữ (Task 20.100).
 - [ ] Trên Pixel 3: xem trang Điểm danh cả tháng, chữ và số ở ô nhỏ có dễ đọc không (Task 20.99).
 - [ ] Trên Pixel 3: mở màn Nhiệm vụ, nhận một rương, xem chữ trên năm thẻ việc có dễ đọc không (Task 20.98).
+- [ ] Trên Pixel 3: đánh một trận với bảng chiêu mới, xem nút KẾT LIỄU, nút né và đỡ có vừa ngón cái không. Hình riêng cho NÉ và ĐỠ: đang mượn lông vũ và khiên vàng.
 - [ ] Trên Pixel 3: thắng một ải, thua một ải, xem ô phần thưởng và ba lối tắt có dễ bấm không (Task 20.97).
 - [ ] Trên Pixel 3: đánh một ải có Ngã rẽ và Huyết ước, xem thẻ có dễ bấm và dễ đọc không (Task 20.95).
 - [ ] Trên Pixel 3: xem màn Kỹ năng mới, mở bảng Nội tại, đặt chiêu vào chỗ trống, đóng bằng phím Back (Task 20.93).
-- [ ] Trên Pixel 3: đánh một trận với bảng chiêu mới, xem nút KẾT LIỄU, nút né và đỡ có vừa ngón cái không.
 - [ ] Trên Pixel 3: xem Home mới, bấm bốn thẻ tranh và nút NGUYỀN RỦA cạnh CHƠI.
 - [ ] Trên Pixel 3: xem màn Anh hùng, kéo Kho đồ ra, đóng bằng phím Back.
 - [ ] Trên Pixel 3: xem màn Gộp trang bị, gộp một lần, xem hiệu ứng có mượt không. Âm thanh riêng cho lúc gộp: chưa có.
@@ -33,8 +32,27 @@ Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đ�
 - [ ] Trên Pixel 3: xem danh sách nhân vật mới, vuốt trên thẻ, bấm Back để về màn Anh hùng.
 - [ ] Trên Pixel 3: xem Cửa hàng mới, đổi rương bằng mũi tên, mở ×1 và ×10, vào ba trang con rồi bấm Back.
 
+**Tối ưu dung lượng và hiệu năng, lượt hai (Task 20.80, 2026-12-24): đã duyệt, đã vào game.** Việc còn lại:
+- [ ] Đo trên Pixel 3: FPS, bộ nhớ, số lần khựng, so với lượt đo ngày 2026-12-22 (mới đo trên máy tính).
+- [ ] Khi lên Google Play: xuất dạng AAB để mỗi máy chỉ tải thư viện của chip mình.
+- [ ] Vẫn chưa xử lý: mở game mất khoảng 1,2 giây trên máy tính, gần hết là nạp script; các lần khựng khi mở SHOP, UPGRADE, đổi hero lần đầu.
+
+**Nội tại riêng cho trang bị từ hạng S (Task 20.79, 2026-12-24): đã duyệt, đã vào game.** Việc còn lại:
+- [ ] Trên Pixel 3: xem icon món đồ ở hàng trạng thái, gai và tường gai trong trận.
+- [ ] Khi chơi thật: xem Dư Hỏa, Phá Thế, Khát Huyết có đáng dùng không (mô phỏng gần như không thấy lợi vì máy chơi dư AP, ít khi dưới nửa máu); nếu yếu thì tăng.
+
 **Tranh của 53 chiêu làm lại cho đỡ rối (Task 20.78, 2026-12-24): đã duyệt, đã vào game.** Việc còn lại:
 - [ ] Trên Pixel 3: xem tranh nhỏ trên nút chiêu trong trận có đủ rõ không.
+
+**Âm báo đỡ, né và tiếng đỡ của Althea, Valeria (Task 20.77, 2026-12-24): đã duyệt, đã vào game.** Việc còn lại:
+- [ ] Nghe trên loa Pixel 3: âm báo có đủ rõ khi bật nhạc không, và tiếng đỡ trầm của Althea có bị chìm không.
+- [ ] Samurai vẫn dùng tiếng kiếm chạm chung khi đỡ.
+
+**Quái thường Huyết Giáp Vô Chủ (Bloodmail, Task 20.76, 2026-12-24): đã duyệt, đã vào game.** Việc còn lại:
+- [ ] Trên Pixel 3: xem và nghe cả ba chiêu, đo FPS ở Đêm Rót Đầy.
+
+**Quái thường Kẻ Bắn Mặt Trời (Sunpiercer, Task 20.73, 2026-12-24): đã duyệt, đã vào game.** Việc còn lại:
+- [ ] Trên Pixel 3: xem và nghe cả ba chiêu, đo FPS ở Bắn Rơi Mặt Trời.
 
 **Trùm 4-5 Azkarn (Task 20.110, 2026-12-25): đã duyệt, đã vào game.** Việc còn lại:
 - [ ] Trên Pixel 3: đánh thử 4-5, xem năm chiêu, nghe 30 âm mới (chuông trầm có nghe rõ trên loa điện thoại không), đo khung hình ở Nhịp Thứ Chín Mươi.
@@ -45,8 +63,13 @@ Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đ�
 **Tinh chỉnh màn trận (Task 20.61, 20.62, 2026-12-24): đã duyệt, đã vào game.** Việc còn lại:
 - [ ] Trên Pixel 3: cảm nhận nhịp nghỉ 0,25 giây, xem thanh PERFECT, ảnh chiêu và thanh tên chiêu của địch.
 
-**Quái thường Eclipse Cantor, Kẻ Xướng Nguyệt Thực (Task 20.59, 2026-12-24): đã duyệt, đã vào game.** Việc còn lại:
-- [ ] Trên Pixel 3: nghe 20 âm mới, xem Nguyệt Thực Toàn Phần (nền tối, trăng lớn), đo khung hình.
+**Quái thường Kẻ Gọi Triều Đen (Black Tide Caller, Task 20.59 và 20.68, 2026-12-24): làm lại toàn bộ, đã duyệt, đã vào game.** Việc còn lại:
+- [ ] Trên Pixel 3: nghe 18 âm nước mới, xem Nguyệt Triều (biển, trăng, tường nước), đo khung hình.
+- [ ] Lỗi shader ở `AbyssAura` (vùng tối của Valeria) do bot thấy khi kiểm tra: "custom_samplers ... Continuing", `scenes/battle/AbyssAura.gd:36`; cần xem ở phiên của Valeria.
+
+**Kỵ Sĩ Nhật Thực làm lại (Task 20.70, 2026-12-24): đã duyệt, đã vào game.** Việc còn lại:
+- [ ] Trên Pixel 3: xem và nghe cả ba chiêu, đo FPS lúc Nhật Thực Giáng.
+- [ ] Malvok: khi bị choáng, hai khớp tay trước (`fore_front`, `claw_front`) lệch đúng một vòng giữa hai clip, có thể bị xoay tròn; chưa xem trên hình, chưa sửa.
 
 **Chương 4 Nguyệt Thực và chương 5 Nhật Thực (Task 20.57, 2026-12-24): đã duyệt, đã vào game.** Việc còn lại:
 - [x] Trùm của 4-5: Azkarn thay Ysmera (Task 20.110, 2026-12-25). Ysmera và Morvane chỉ còn trong truyện, không cần vẽ.
@@ -116,8 +139,8 @@ Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đ�
 - [ ] Trên điện thoại: nút ba chấm, mở 10 lần, thanh máu mới và số máu có dễ đọc không, FPS trong trận.
 
 **Hero Valeria Veyr (Task 20.26, 2026-12-23): đã duyệt, đã vào game.** Việc còn lại:
-- Xem Hắc Hóa mới trên Pixel 3 (Task 20.65): cảnh chuyển dạng, hắc khí và FPS khi có hắc khí.
-- Chụp lại ảnh chiêu với kiếm mới (Task 20.60, bạn bảo để sau).
+- Xem Hắc Hóa mới trên Pixel 3 (Task 20.65): cảnh chuyển dạng, hắc khí và FPS khi có hắc khí; nghe thử tiếng gào trên loa điện thoại.
+- [ ] Trên Pixel 3: xem Valeria mới trên lưới 64 (Task 20.90): kiếm dài, hiệu ứng, avatar và tranh kỹ năng.
 - [ ] Chạy thử trên Pixel 3: khung hình và bộ nhớ khi tung tuyệt kỹ, độ khựng lúc Hắc Hóa.
 - [ ] Nghe lại tiếng chém và tiếng nổ trên loa điện thoại.
 
@@ -270,6 +293,7 @@ Không nới ngân sách để báo cáo đạt; muốn đổi thì hỏi chủ 
 ## 3. Chặn phát hành (chi tiết trong checklist)
 
 - Chưa có mua hàng và quảng cáo thật (plugin Google Play Billing, AdMob chưa cài), nên shop và nút xem quảng cáo thất bại trên điện thoại.
+- Nghe tiếng tụ lực của Yama's Slash trên loa Pixel 3 (Task 20.71).
 - App icon, splash và 48 âm thanh của samurai (trừ tuyệt kỹ) là đồ tạm (âm tổng hợp bằng code).
 - Chưa có chính sách bảo mật, Data safety, phân loại nội dung, trang cửa hàng.
 - Chưa build bản release: preset còn xuất APK (Play cần AAB), chưa ký bằng keystore release, versionCode vẫn là 1.

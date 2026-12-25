@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/roar_wave.wav-ce0cf520981489de1d4e8461e34d3bc
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

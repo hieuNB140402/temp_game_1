@@ -1,6 +1,6 @@
 """Lightswallow Claw: python -I atk_claw.py <out dir>   (cells of 4.96 pt)
-  light_in  pale light torn out of the air into a hole in his palm     claw_fall  the talons' own trails, night edged with blood     rend  the four rents on the hero, and the light leaving through them
-  rake_stone  the talons in the floor     stab_fire  the fire that goes on through the hero ahead of the point"""
+  light_in  the light of the place goes into a hole in his claw     claw_fall  the talons' own trails     rend  the four gashes on the hero     rake_stone  the talons in the floor
+  stab_drive  the air behind the point     stab_out  the blade's dark and a ring of fire come out of the hero's back"""
 import math
 import sys
 from pathlib import Path
@@ -8,9 +8,10 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent)); import fxkit as fk  # noqa: E402
-from rigtrail import EMBER, F, Rig, trail  # noqa: E402
+from rigtrail import EMBER, UMBRA, F, Rig, trail, umbra  # noqa: E402
 
 OUT = Path(sys.argv[1]); HERE = Path(__file__).resolve(); RIG = Rig(next(p for p in HERE.parents if (p / "project.godot").exists()) / "assets/sprites/units/enemy_eclipsed_knight/rig/rig.json")
+DEVIL = [(20, 9, 26), (66, 22, 80), (126, 36, 112), (212, 46, 62), (255, 124, 74), (255, 220, 180)]   # the claw: violet flesh, red veins
 NIGHT = [(12, 8, 18), (40, 16, 48), (86, 26, 76), (150, 34, 72), (226, 70, 74), (255, 206, 176)]; PALE = [(120, 96, 110), (196, 168, 160), (255, 244, 220)]; STONE = [(30, 32, 38), (64, 68, 74), (112, 118, 124)]
 
 
@@ -20,42 +21,42 @@ def put(a, x, y, c) -> None:
 
 
 def light_in() -> None:
-    """Once, 0.28 s: threads of light bend round and are gone into a hole that grows in the palm, then the hole shuts with a last spark."""
-    W, n = 74, 20; c = W / 2; rng = np.random.default_rng(3); fr = []; st = [(rng.uniform(-.25, .6), rng.uniform(0, 6.283), rng.uniform(20, 36), rng.uniform(.7, 1.3), rng.integers(9, 18)) for _ in range(40)]; yy, xx = np.mgrid[0:W, 0:W]
+    """0.34 s: the light of the whole place is drawn over the claw in long tapering ribbons and goes into a black hole that swells between the fingers, a thin crown of fire on its rim; at the end the fist
+    shuts on it: it is crushed to a line and gone. Pivot = the palm."""
+    W, H, px, py, n = 150, 124, 75, 74, 22; rng = np.random.default_rng(5); fr = []; yy, xx = np.mgrid[0:H, 0:W]; X, Y = xx + .5 - px, yy + .5 - py; th = np.arctan2(Y, X)
+    st = [(rng.uniform(-.12, .42), g + rng.uniform(-.16, .16), rng.uniform(52, 84), rng.uniform(.75, 1.25), rng.uniform(.24, .4)) for g in np.linspace(0, 6.283, 17)[:-1]]
     for i in range(n):
-        t = i / (n - 1); a = np.zeros((W, W, 4), np.uint8)
+        t = i / (n - 1); a = np.zeros((H, W, 4), np.uint8); shut = min(1., max(0., (t - .82) / .18)); R = 11.5 * min(1., t / .62) ** .7 * (1 - shut) ** .5
         for s0, an, r0, tw, ln in st:
-            for k in range(ln * 2):
-                u = (t - s0) / .42 - k * .011
+            h = (t - s0) / .44
+            for k in range(150):
+                u = h - k / 150 * ln
                 if not 0 < u < 1: continue
-                r = r0 * (1 - u ** 2); g = an + tw * u * u; col = PALE[2] if k < ln * .6 else PALE[1] if k < ln * 1.2 else PALE[0]; put(a, c + r * math.cos(g), c + r * math.sin(g) * .92, col)
-                if k < ln * .8: put(a, c + r * math.cos(g), c + r * math.sin(g) * .92 + 1, col)
-        w = 5.6 * min(1, t / .3) * (1 if t < .7 else (1 - t) / .3); r = np.hypot(xx + .5 - c, yy + .5 - c) + .45 * np.sin(np.arctan2(yy - c, xx - c) * 3 + t * 9)
-        if w > .4: a[r < w + 1] = (*NIGHT[4], 255); a[r < w] = (6, 4, 10, 255)
+                rr = R + (r0 - R) * (1 - u ** 1.8); g = an + tw * u ** 1.6; f = k / 150; wd = 2.1 * (1 - f) ** .8 * (.4 + .6 * u) + .2; c = PALE[2] if f < .3 else PALE[1] if f < .62 else PALE[0]
+                for d in np.arange(-wd / 2, wd / 2 + .1, .5): put(a, px + rr * math.cos(g) - d * math.sin(g), py + rr * math.sin(g) * .9 + d * math.cos(g), c)
+        if R > .8:
+            sq = 1 + 2.2 * shut; r = np.hypot(X / sq, Y * sq); lick = R + 1.3 + np.maximum(0, 3.4 * np.sin(5 * th + 11 * t) * np.sin(3 * th - 7 * t)) * (1 - shut); a[r < lick] = (*DEVIL[3], 255); a[r < R + 1.2] = (*DEVIL[4], 255); a[r < R + .3] = (*UMBRA, 255); a[(np.abs(r - R * .62) < .5) & (np.sin(th * 2 - 16 * t) > .72)] = (*DEVIL[2], 255)
         fr.append(F(a))
-    fk.save(OUT, "light_in", fr, 72, (c, c))
+    fk.save(OUT, "light_in", fr, 64, (px, py))
 
 
 def rend() -> None:
-    """Four thin rents fall one after another from high right to low left: a white edge, then black gaps with blood on one lip, and the last light of the wound pulled out of them."""
-    W, H, px, py, n = 66, 62, 33, 31, 26; fr = []; rng = np.random.default_rng(8); cuts = [(-13, -3, .78, 0), (-4, -1, 1.0, .01), (5, 1, 1.0, .02), (13, 4, .72, .03)]; out = [(rng.integers(0, 4), rng.uniform(-.7, .7), rng.uniform(.03, .12), rng.uniform(.14, .26), rng.uniform(-10, 10)) for _ in range(26)]
-    path = lambda j, u: (px + cuts[j][0] - 11 * u * cuts[j][2] + 3.5 * (1 - u * u), py + cuts[j][1] + 26 * u * cuts[j][2])
+    """Four long black gashes, one a hair after another, from high right to low left: a white edge, then holes in the light with burning lips; the light round the hero runs into them, and they close from the top."""
+    W, H, px, py, n = 96, 88, 50, 44, 30; fr = []; rng = np.random.default_rng(8); yy, xx = np.mgrid[0:H, 0:W]; X, Y = xx + .5 - px, yy + .5 - py; cuts = [(-16, -4, .78, 0), (-5, -1, 1.0, .008), (6, 1, .96, .016), (16, 5, .68, .026)]; thr = [(rng.integers(0, 4), rng.uniform(-.7, .7), rng.choice([-1, 1]), rng.uniform(12, 24), rng.uniform(.02, .12), rng.uniform(5, 10)) for _ in range(22)]; em = [(rng.integers(0, 4), rng.uniform(-150, 40), rng.uniform(20, 190), rng.uniform(.16, .42)) for _ in range(30)]
+    cx = lambda j, u: cuts[j][0] - 15 * u * cuts[j][2] + 6.5 * (1 - u * u)
     for i in range(n):
-        t = i / 60; a = np.zeros((H, W, 4), np.uint8)
-        for j, (_, _, ln, late) in enumerate(cuts):
-            q = t - late; grow = min(1.0, (q + .017) / .04); top = -1 + 2 * max(0.0, (q - .13) / .2) ** 1.3
-            if q < -.017: continue
-            for k in range(-170, 171):
-                u = k / 170
-                if u > -1 + 2 * grow or u < top: continue
-                x, y = path(j, u); w = 1.7 * (1 - abs(u) ** 2.2) * (1 - max(0, q - .1) * 2.4)
-                put(a, x + w + .6, y, NIGHT[4] if q < .1 else NIGHT[3] if q < .2 else NIGHT[2])
-                for d in np.arange(-w, w + .1, .5): put(a, x + d, y, NIGHT[5] if q < .04 else (8, 5, 12))
-        for j, u, s0, life, dy in out:
-            q = (t - s0) / life
+        t = i / 60; v = np.zeros((H, W)); wh = np.zeros((H, W), bool)
+        for j, (_, oy, ln, late) in enumerate(cuts):
+            q = t - late; u = (Y - oy) / (38 * ln); bot = -1 + 2 * min(1., (q + .017) / .04); top = -1 + 2 * max(0., (q - .2) / .24) ** 1.4; w = 4.3 * np.clip(1 - np.abs(u) ** 2.3, 0, 1) * (1 - max(0., q - .08) * 1.7) * (1 + .15 * np.sin(Y * .9 + j * 2)); d = np.abs(X - cx(j, u)); m = (u >= -1) & (u < bot) & (u > top) & (d < w * .5 + .35); v[m] = np.maximum(v[m], .62 - 1.0 * max(0., q)); wh |= m & (q < .035)
+        a = umbra(v, DEVIL); a[wh] = (*DEVIL[5], 255)
+        for j, u0, sd, L, s0, ln in thr:
+            q = (t - s0) / .2
             if not 0 < q < 1: continue
-            x, y = path(j, u)
-            for k in range(6): v = max(0, q - k * .035); put(a, x + 30 * v ** 1.8, y + dy * v - 8 * v * v, PALE[2] if k < 2 else PALE[1] if k < 4 else PALE[0])
+            tx = px + cx(j, u0); ty = py + cuts[j][1] + 38 * cuts[j][2] * u0
+            for k in np.arange(0, ln, .6): d = L * (1 - q ** 1.5) + k; put(a, tx + sd * d, ty - .35 * d, PALE[2] if k < ln * .3 else PALE[1] if k < ln * .6 else PALE[0])
+        for j, vx, vy, life in em:
+            q = t / life
+            if q < 1 and i: put(a, px + cx(j, .5) + vx * t, py + 14 + vy * t + 120 * t * t, DEVIL[5 - min(3, int(4 * q))])
         fr.append(F(a))
     fk.save(OUT, "rend", fr, 60, (px, py))
 
@@ -76,32 +77,41 @@ def rake_stone() -> None:
     fk.save(OUT, "rake_stone", fr, 60, (px, py))
 
 
-def stab_fire() -> None:
-    """The fire of the blade does not stop where the point does: it runs off it in one torn spearhead, splits and curls away."""
-    W, H, px, py, n = 78, 44, 60, 22, 28; rng = np.random.default_rng(21); fr = []; to = [(rng.uniform(-10, 26), s * rng.uniform(.15, .55), rng.uniform(9, 22), rng.uniform(0, 6)) for s in (-1, 1) for _ in range(8)]; em = [(rng.uniform(100, 280), rng.uniform(-.55, .55), rng.uniform(.14, .36)) for _ in range(24)]; rag = rng.random(200)
+def stab_drive() -> None:
+    """The air the sword goes through: thin threads of ember run back along it. Pivot = the point at the hit."""
+    W, H, px, py, n = 130, 34, 10, 17, 16; fr = []; th = [(-8, 26, 40, 0), (-4, 8, 74, .006), (0, 0, 88, 0), (4, 14, 62, .012), (8, 34, 36, .004)]
     for i in range(n):
-        t = i / 60; v = np.full((H, W), -1.0); a = np.zeros((H, W, 4), np.uint8); L = -14 + 58 * min(1, (t + .017) / .05) ** .8; tail = -14 + 52 * max(0, (t - .05) / .17); heat = 1 - max(0, t - .04) * 3.4
-        for s in np.arange(tail, L, .5):
-            f = (s + 14) / 58; w = 4.2 * (1 - f) ** .75 * min(1, (s - tail) / 9 + .12) * (.7 + .5 * rag[int(s * 2 + 40 - i * 3) % 200])
-            for d in np.arange(-w, w + .1, .5):
-                x, y = int(px - s), int(py + d + .9 * math.sin(s * .28 - 26 * t))
-                if 0 <= x < W and 0 <= y < H: v[y, x] = max(v[y, x], heat * (1 - .8 * (abs(d) / max(.5, w)) ** 1.2) * (1 - .35 * f))
-        for s0, an, ln, ph in to:
-            q = (t - .012 - max(0, s0) / 1300) / .3
-            if not 0 < q < 1: continue
-            l = ln * min(1, q / .25) * (1 - max(0, (q - .4) / .6) ** 1.5); foot = l * max(0, (q - .35) / .65)
-            for s in np.arange(foot, l, .5):
-                f = s / ln; wd = 1.7 * (1 - f) ** .8 + .25; x, y = px - s0 - 14 * q - s * math.cos(an), py + s * math.sin(an) * (1 + f) - 6 * q * f + 1.3 * math.sin(s * .45 + ph - 14 * t)
-                for d in np.arange(-wd, wd + .1, .5):
-                    xx, yy = int(x), int(y + d)
-                    if 0 <= xx < W and 0 <= yy < H: v[yy, xx] = max(v[yy, xx], (.9 - f * .7) * (1 - .8 * q))
-        for c, lo in zip(EMBER[1:], (0.0, .22, .42, .6, .8)): a[v > lo] = (*c, 255)
-        for sp, an, life in em:
-            q = t / life
-            if q < 1 and i: put(a, px - 14 - sp * t * (1 - .5 * q) * math.cos(an), py + sp * t * math.sin(an) + 50 * t * t, EMBER[5 - min(3, int(4 * q))])
+        t = i / 60 - .05; a = np.zeros((H, W, 4), np.uint8); head = 80 * max(0., -t / .05) ** 1.3
+        for y0, x0, L, dl in th:
+            q = max(0., (t - dl) / .16)
+            if q >= 1: continue
+            for k in np.arange(0, L * min(1., (t + .066) / .05) * (1 - q), 1):
+                x, y = px + head + x0 + k + 28 * q, py + y0 + .9 * math.sin(k * .07 + y0); put(a, x, y, EMBER[max(1, int(4.8 - 3.8 * k / L - 1.6 * q))]); put(a, x, y + 1, UMBRA) if k < L * .6 else None
         fr.append(F(a))
-    fk.save(OUT, "stab_fire", fr, 60, (px, py))
+    fk.save(OUT, "stab_drive", fr, 60, (px, py))
 
 
-trail(RIG, OUT, "claw_fall", "atk_claw_1", [("talon_2", 1.92, 1.3), ("talon_2", 1.4, .8), ("talon_2", .9, .36), ("talon_2", .42, -.02)], -.06, .07, .07, .28, (104, 130), (78, 116), 9, NIGHT, climb=5, sparks=20, belly=True)
-for f in (light_in, rend, rake_stone, stab_fire): f()
+def stab_out() -> None:
+    """Out of the hero's back: one black lance of the blade's dark, a ring of fire snapping open round it like the sun's rim at an eclipse, seen from the side; the light runs in through the ring, it shuts, and the
+    lance is dragged back. Pivot = where the point went in."""
+    W, H, px, py, n = 126, 100, 92, 50, 30; rng = np.random.default_rng(31); fr = []; yy, xx = np.mgrid[0:H, 0:W]; X, Y = xx + .5 - px, yy + .5 - py; thr = [(rng.uniform(0, 6.28), rng.uniform(26, 44), rng.uniform(7, 14), rng.uniform(0, .05)) for _ in range(20)]; em = [(rng.uniform(-.4, .4), rng.uniform(110, 330), rng.uniform(.14, .4)) for _ in range(34)]; RX = -20
+    for i in range(n):
+        t = i / 60; v = np.zeros((H, W)); back = max(0., (t - .15) / .15); g = 1 - (1 - min(1., (t + .02) / .045)) ** 2; ln = 84 * g * (1 - min(1., back) ** 1.5); f = np.clip(-X / max(1., ln), 0, 1)
+        if back < 1: rg = np.repeat(np.random.default_rng(4).random(W // 3 + 2), 3)[:W][None, :]; wd = 6.4 * (1 - f) ** .8 * np.clip(.25 + f * 5, 0, 1) * (.72 + .45 * rg) * (1 - .4 * back); m = (X < 6) & (-X < ln) & (np.abs(Y - .06 * X) < wd); v[m] = np.clip(.64 - .42 * f - .4 * back, .03, 1)[m]
+        a = umbra(v, EMBER, vein=False); vn = (v > 0) & (np.abs(Y - 1.4 * np.sin(X * .3)) < .6) & (np.sin(X * .22 + 26 * t) > -.2) & (f < .7); a[vn] = (*EMBER[3 if t < .1 else 2], 255); q = min(1., (t + .012) / .07); shut = max(0., (t - .16) / .15); ry = 25 * (1 - (1 - q) ** 2.4) * (1 - min(1., shut) ** 1.6)
+        if ry > 2 and shut < 1:
+            e = np.hypot((X - RX) / .36, Y); ang = np.arctan2(Y, (X - RX) / .36); th = (3.4 * (1 - .6 * q) + 1.1) * np.clip(.25 + 1.1 * np.abs(np.sin(ang * 1.5 + 5 * t)) - .5 * q * np.abs(np.sin(ang * 4 - 6 * t)), 0, 1); near = X < RX; e = e + 1.5 * np.sin(9 * ang + 12 * t); ring = (np.abs(e - ry) < th) & (near | (v <= 0)); a[ring] = (*EMBER[3], 255); a[(np.abs(e - ry + .4) < th * .55) & (near | (v <= 0))] = (*EMBER[4], 255); a[(np.abs(e - ry + .4) < th * .28) & (near | (v <= 0)) & (t < .1)] = (*EMBER[5], 255)
+            fl = (e > ry) & (e < ry + 10 * np.maximum(0, np.sin(7 * ang + 9 * t) * np.sin(4 * ang - 13 * t))) & (v <= 0); a[fl] = (*EMBER[2], 255)
+        for an, r0, l, s0 in thr:
+            u = (t - s0) / .17
+            if not 0 < u < 1: continue
+            for k in np.arange(0, l, .6): rr = r0 * (1 - u ** 1.6) + k; put(a, px + RX + .5 * rr * math.cos(an + .5 * u), py + rr * math.sin(an + .5 * u), PALE[2] if k < l * .3 else PALE[1] if k < l * .65 else PALE[0])
+        for an, vel, life in em:
+            u = t / life
+            if u < 1 and i: x, y = px - 24 - vel * t * (1 - .4 * t) * math.cos(an), py + vel * t * math.sin(an) + 80 * t * t; c = EMBER[5 - min(3, int(4 * u))]; put(a, x, y, c); put(a, x + 1, y, c) if u < .5 else None
+        fr.append(F(a))
+    fk.save(OUT, "stab_out", fr, 60, (px, py))
+
+
+trail(RIG, OUT, "claw_fall", "atk_claw_1", [("talon_2", 2.08, 1.3), ("talon_2", 1.46, .72), ("talon_2", .88, .2), ("talon_2", .34, -.24)], -.06, .07, .07, .28, (110, 140), (84, 126), 9, DEVIL, climb=5, sparks=26, belly=True, dark=True)
+for f in (light_in, rend, rake_stone, stab_drive, stab_out): f()

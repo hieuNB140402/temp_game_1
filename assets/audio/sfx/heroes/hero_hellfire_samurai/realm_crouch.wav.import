@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/realm_crouch.wav-061eca8c10d6a0e1be1042d3a556
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

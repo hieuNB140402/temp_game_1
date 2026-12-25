@@ -2,7 +2,7 @@ extends SceneTree
 ## Headless tests for the Gargoyle Spearman, Crypt Lancer (data/enemies.json "enemy_spearman", approved 2026-12-20): a normal enemy from
 ## the owner's 64x64 kit at the hero's x1.5, the Gargoyle's equal with a longer reach. His data (stats, two attacks, multipliers, every hit
 ## parryable and dodgeable, each hit's clip in his rig with a hit time, the kit's states), his place (since the 2026-12-21 redesign every
-## normal node draws one of the six B enemies, him, the Gargoyle, the Kobold Mage the Skullbeak, the Lantern Warlock or the Eclipse Cantor; the modes' NORMAL pools the same six and the Eclipsed Knight; a 1-1
+## normal node draws one of the six B enemies, him, the Gargoyle, the Kobold Mage the Skullbeak, the Lantern Warlock or the Black Tide Caller; the modes' NORMAL pools the same six and the Eclipsed Knight; a 1-1
 ## expedition meets him about a sixth of the time) and real enemy turns (the thrust lands, the combo's two hits land, a parry and a dodge each take a hit away).
 ##   godot --headless --path . -s tests/test_spearman.gd        (prints SPEARTEST pass=N fail=M)
 var ok: int = 0
@@ -131,7 +131,7 @@ func test_placement() -> void:
 	var lists: Array = [modes["trial"]["pools"]["NORMAL"], modes["abyss"]["pools"]["NORMAL"]]
 	for t: Variant in modes["treasure"]["tiers"]: lists.append((t as Dictionary)["pools"]["NORMAL"])
 	var listed: int = lists.filter(func(l: Variant) -> bool: return (l as Array).has("enemy_spearman")).size()
-	var same: int = lists.filter(func(l: Variant) -> bool: return (l as Array) == six + ["enemy_eclipsed_knight"]).size()
+	var same: int = lists.filter(func(l: Variant) -> bool: return (l as Array) == six + ["enemy_eclipsed_knight", "enemy_sunpiercer", "enemy_bloodmail"]).size()
 	chk("the modes' normal pools (Trial, Abyss, three Treasure tiers) are the seven B enemies, him among them (%d, %d lists)" % [listed, same], listed == 5 and same == 5)
 	var em: Node = root.get_node("ExpeditionManager")
 	var seen: int = 0

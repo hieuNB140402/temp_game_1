@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/gale_gust.wav-237935e445537645cf20bd7bb54cfd9
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

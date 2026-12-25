@@ -1,28 +1,28 @@
-# Eclipse Cantor (Kẻ Xướng Nguyệt Thực): hồ sơ theo lượt
+# Black Tide Caller (Kẻ Gọi Triều Đen), id `enemy_eclipse_cantor`: hồ sơ theo lượt
 
 Dữ liệu của chủ dự án: hai ảnh 64 x 64 (`source/robe.png`, `source/legs.png`, gốc `~/Downloads/quai vat 2`) của cùng một nhân vật, trùng nhau từng điểm trừ vạt áo trước
 và tay trái. Ảnh `legs` cho đủ chân và lót áo choàng, ảnh `robe` cho vạt áo và tay giơ; chỉ phải vẽ thêm lưng áo choàng và các đầu khớp.
 
 ## Quyết định của chủ dự án (2026-12-24)
 
-- Quái thường hạng B, đồng môn cũ của Althea, đứng tại chỗ niệm phép. Tím đen viền trắng. Đêm của ông là Nguyệt Thực Đen (Hollow Eclipse), không phải Nhật Thực Đen.
-- Chỉ số đã duyệt sau mô phỏng: 230 máu, 38 công, 10 thủ, Break 80. Mọi nút thường chương 1 đến 3 và nhóm quái thường của các chế độ, chia đều với các quái thường khác.
-  Ông cũng là quái chính của chương 4: trận thường đầu của 4-1 đến 4-5 và trận thường cuối của 4-5 là của riêng ông, `atkScale` riêng 7.25 / 7.95 / 8.65 / 9.30 / 9.90 (`tools_port/ch4_atk.py`, chạy lại sau `ch45_ramp.py`).
-- Choáng và chết: "Đứng thẳng, đầu cúi xuống, không chịu khuất phục", không bao giờ quỳ. Khi chết, ông bị hút vào vầng trăng trên trượng.
-- Broken Verse (Câu Chú Gãy): 0.5 + 0.7, đỡ hoặc né. Fallen Moon (Trăng Rơi): 1.1, chỉ né. Total Eclipse (Nguyệt Thực Toàn Phần): 0.4 + 0.4 (đỡ hoặc né), im lặng, 1.0 (chỉ né).
-- Âm thanh: hợp xướng tối ép vào mũ sắt, chữ cuối luôn lạc giọng; duyệt ngay bản đầu.
+- Bản đầu là Eclipse Cantor (Kẻ Xướng Nguyệt Thực), đứng tại chỗ đọc chú. Vào game rồi thì bị bỏ: động tác cứng, hiệu ứng chưa đẹp, chưa ra chất. Bản cũ còn trong git (Task 20.59) và `build/demo/black_tide/v1_backup.tgz`.
+- Bản mới: người đo thủy triều, biển đen đi theo ông. Lơ lửng trên vũng nước, lướt tới lui khi niệm phép, áo choàng gợn sóng thật.
+- Hạng B, 230 máu, 38 công, 10 thủ, Break 80. Mọi nút thường chương 1 đến 3 và nhóm quái thường của các chế độ; quái chính của chương 4 (trận thường đầu của 4-1 đến 4-5, trận thường cuối của 4-5), `atkScale` riêng 7.25 / 7.95 / 8.65 / 9.30 / 9.90 (`tools_port/ch4_atk.py`, chạy lại sau `ch45_ramp.py`).
+- Choáng và chết: "Đứng thẳng, đầu cúi xuống, không chịu khuất phục", không bao giờ quỳ. Choáng thì rơi xuống đá, nước chảy hết. Chết thì bị hút vào vầng trăng, trăng thành một giọt nước.
+- Rising Tide (Triều Dâng) 0.5 + 0.7, đỡ hoặc né. Undertow (Sóng Rút) 1.1, chỉ né, hero nhảy tới trước. Moontide (Nguyệt Triều) 0.4 + 0.4 (đỡ hoặc né), biển lặng, tường nước 1.0 (chỉ né, hero nhảy qua đỉnh sóng).
+- Xích hay nước đều không được giống ống: mép rách không đều, ngọn sáng, đuôi mảnh dần.
 
 ## Rig
 
-- `<venv python> -I rig/tools/build_cantor.py source <out>` ("parts 28 anims 14"), chép vào `assets/sprites/units/enemy_eclipse_cantor/rig/` trừ `_*.png`.
-  `cut_parts.py` cắt lớp, `cantor_pose.py` giải tư thế (tay giơ cao thì vai nhấc theo), `cantor_anims.py` các trạng thái, `cantor_attacks.py` các chiêu. Có hai bộ tay trái: buông và giơ.
-- `rig/tools/attacks_data.py <project>/data/enemies.json`: ghi khối `attacks`.
+- `<venv python> -I rig/tools/build_cantor.py source <out>` ("parts 28 anims 14"), chép vào `assets/sprites/units/enemy_eclipse_cantor/rig/` trừ `_rest*`.
+  `cut_parts.py` cắt lớp, `cantor_pose.py` giải tư thế, `cantor_anims.py` các trạng thái (`hover(t)` là nhịp trôi), `cantor_attacks.py` các chiêu. Có hai bộ tay trái: buông và giơ.
+- `CLOTH` và `PAD` trong `build_cantor.py`: phần áo gợn sóng (`scenes/battle/RigCloth.gd`).
+- `tools_port/wire.py <project>/data/enemies.json`: ghi khối `attacks` (đường lướt của ông là `path`).
 
 ## Hiệu ứng (60 khung/giây, một ô là một điểm ảnh của hero, `px` 4.96)
 
-- `<venv python> -I fx/<tên>.py`: `moon.py <source> <out>` (trăng trên trượng, tia, trăng trong tay), `states.py <out>`, `verse.py <source> <out>`, `fall.py <out>`, `eclipse.py <out>`.
-- Rồi nén: `<venv python> -I fx/pack.py <out>` (47 MB còn 2 MB khi mở). Đổi cỡ một tấm thì phải `--import` lại, không thì khung bị cắt sai.
-- `EnemyMoveDirector` học thêm: `at: "hero_home"` (chỗ hero đứng, dù hero đang bị đẩy lùi), `behind: "enemy"` (vẽ sau lưng địch), `dim: [độ tối, vào, giữ, ra]` (nền tối đi).
+- `<venv python> -I fx/<tên>.py source <vfx dir> [tên tấm]`: `tide.py` (trăng trên trượng, vũng nước, giọt nước), `tide_states.py` (trúng đòn, choáng, đứng dậy, chết), `tide_wave.py` (Triều Dâng), `undertow.py` (Sóng Rút), `moontide.py` (Nguyệt Triều; trăng và biển 30 khung/giây).
+- Rồi nén: `<venv python> -I fx/pack.py <vfx dir>` (79 MB còn 6 MB khi mở). Đổi cỡ một tấm thì phải `--import` lại, không thì khung bị cắt sai.
+- Đòn không đỡ được phân định trễ khoảng 0,17 giây sau `impactTimeMs`: ngọn sóng treo trên đầu hero tới lúc đó, tiếng vỡ đi theo `event`.
 
-Âm: `tools/audio/cantor_cues.json` + `synth_cantor.py` (20 âm, từ các bản thu CC0 đã có). Quay demo: `tools/rig/cantor_*_shot.gd`. Demo đã duyệt: `build/demo/eclipse_cantor/`.
-`tools_port/`: các script đã ghép ông vào game.
+Âm: `tools/audio/cantor_cues.json` + `synth_cantor.py` (18 âm, nước CC0 ở `sound/`). Quay demo: `tools/rig/cantor_*_shot.gd`, phim có tiếng `tools/rig/enemy_sound.gd`. Demo đã duyệt: `build/demo/black_tide/`.

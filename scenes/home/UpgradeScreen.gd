@@ -159,6 +159,14 @@ func _refresh() -> void:
 
 func _fill_card(item: Dictionary, cost: Dictionary) -> void:
 	var maxed: bool = bool(cost["maxed"])
+	var sig: VBoxContainer = GearSignature.box(item)
+	if sig != null:
+		var plate := PanelContainer.new()
+		plate.add_theme_stylebox_override("panel", HomeChrome.make("plate"))
+		plate.custom_minimum_size = Vector2(0.0, PASSIVE_H)
+		_card.add_child(plate)
+		sig.alignment = BoxContainer.ALIGNMENT_CENTER
+		plate.add_child(sig)
 	var relief: Dictionary = get_tree().root.get_node("RetentionSystem").call("evaluate_upgrade_relief", instance_id)
 	var short_gold: bool = int(relief["missingGold"]) > 0
 	var short_stones: bool = int(relief["missingStones"]) > 0

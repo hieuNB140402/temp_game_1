@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/spear_rise.wav-29374bd074b8c25fd2bd3cc45f2fb5
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

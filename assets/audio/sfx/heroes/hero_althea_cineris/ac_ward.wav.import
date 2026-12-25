@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/ac_ward.wav-1b0a8978f81d0691f5093d8ec0720fd5.
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

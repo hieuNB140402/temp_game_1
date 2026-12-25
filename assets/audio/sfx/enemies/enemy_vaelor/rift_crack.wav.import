@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/rift_crack.wav-9f9706a094a0a9763dd6505f306ac4
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

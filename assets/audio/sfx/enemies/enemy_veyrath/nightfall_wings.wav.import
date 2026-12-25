@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/nightfall_wings.wav-085dbf0783e1c6bbe1e7cc130
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

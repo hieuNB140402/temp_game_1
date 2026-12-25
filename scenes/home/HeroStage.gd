@@ -63,6 +63,16 @@ func _ready() -> void:
 	_build_words()
 	resized.connect(_relayout)
 	_relayout()
+	_rest_unseen()
+
+
+## The screen is built with Home and stays hidden until it is opened: its hero does not move meanwhile.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_VISIBILITY_CHANGED: _rest_unseen()
+
+
+func _rest_unseen() -> void:
+	if preview != null: preview.process_mode = Node.PROCESS_MODE_INHERIT if is_visible_in_tree() else Node.PROCESS_MODE_DISABLED
 
 
 func _build_words() -> void:

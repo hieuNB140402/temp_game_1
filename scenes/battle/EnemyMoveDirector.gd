@@ -137,6 +137,7 @@ func _fx(serial: int, idx: int, d: Dictionary) -> void:
 	var pos: Vector2 = _place(at) + Vector2(float(d.get("dx", 0.0)), float(d.get("dy", 0.0)))
 	if d.has("shake"): EnemyFxKit.shake(hud, float((d["shake"] as Array)[0]), float((d["shake"] as Array)[1]), float(d.get("stop", 0.0)))   # "stop": a hit-stop (s)
 	if d.has("dim"): FxLayers._dim(hud.enemy_actor.get_parent(), d["dim"] as Array)   # [alpha, in, hold, out]: the background goes dark behind the fighters
+	if d.has("event"): hud.fsm._autoload("EventBus").emit_signal("enemy_passive", str(d["event"]), 0)   # its sound, the moment the hit is settled (EnemySfx)
 	if d.has("flare"): VfxKit.flare(hud.enemy_actor.get_parent(), pos, HudCues.FOG if hud.fsm.mech.blind < 1.0 else Color(str(d["flare"])), float(d.get("size", 80.0)), 0.35, deg_to_rad(float(d.get("rot", 20.0))))
 	if d.has("ghosts"): hud.enemy_actor.spawn_afterimage_trail(int(d["ghosts"]), 0.03, Color(0.55, 0.16, 0.14, 0.6))
 	if not d.has("id"): return

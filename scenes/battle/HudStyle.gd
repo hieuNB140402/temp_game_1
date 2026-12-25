@@ -87,7 +87,7 @@ static func _status_row(vb: VBoxContainer, align: BoxContainer.AlignmentMode) ->
 
 ## The enemy's rank (B, A, S, SS) as a framed letter badge at the end of its name row; "" shows none.
 static func enemy_rank(hud: Node, rank: String) -> void:
-	UiKit.fit_font(hud.get("enemy_name_lbl") as Label, NAME_ROOM, 38, 30)   # a long name (the Eclipse Cantor in Vietnamese) gets a smaller face, never an ellipsis
+	UiKit.fit_font(hud.get("enemy_name_lbl") as Label, NAME_ROOM, 38, 30)   # a long name (the Black Tide Caller) gets a smaller face, never an ellipsis
 	var row: Node = (hud.get("enemy_name_lbl") as Label).get_parent()
 	var old: Node = row.get_node_or_null("RankBadge")
 	if old != null:

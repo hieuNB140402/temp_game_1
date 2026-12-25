@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/gale_takeoff.wav-c75cb5188af40d5dcb2820612fab
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

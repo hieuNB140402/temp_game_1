@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/ac_links.wav-5849372c277654a301e12e8546ba0385
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

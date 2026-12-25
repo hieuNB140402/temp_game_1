@@ -3,7 +3,7 @@ extends BastionCombat
 ## Valeria Veyr's mechanic (heroes.json mechanic "crimson", art_src/hero_valeria/source/design.md), in the same slot and hooks as Aldric's (fsm.mech.hero):
 ##   CRIMSON MARK (on the enemy, at most markMax): each one bleeds markPctAtk of ATK as the enemy's turn starts; it never fades, only her heavy skills
 ##       spend it. A Mark is a BLEED status with source "crimson". Every parry puts on parryMarks and adds parryBreak to the gauge.
-##   CORRUPTED FORM ("dark"): she deals +dealt, every attack heals steal of her max HP, and she takes +taken, to the end of the fight. She enters it with Ashen Awakening, or by
+##   CORRUPTED FORM ("dark"): she deals +dealt, every attack heals steal of her max HP, and she takes +taken, to the end of the run. She enters it with Ashen Awakening, or by
 ##       herself (the same scene, then her turn goes on) once her HP is at atHp of its maximum; once in it the skill is locked (locks).
 ##       The change takes her HP down to atHp of its maximum, and no heal lifts it over that again (heal_room), nor while she waits at that edge to change;
 ##       what a heal has left over adds to the form's damage, up to dealtMax (take_heal).
@@ -104,6 +104,18 @@ func after_skill(fsm: BattleFSM, skill: Dictionary) -> void:
 			_paying = false
 
 
+## The form lasts to the end of the run: RunCarry takes it into the next fight. What she was healed on the way over the edge counts as any other heal.
+func carried() -> Dictionary: return {"dark": dark, "dealt": dealt}
+
+
+func carry_on(fsm: BattleFSM, was: Dictionary) -> void:
+	if not bool(was.get("dark", false)): return
+	dark = true; dealt = float(was.get("dealt", form("dealt")))
+	var spare: int = fsm.player_hp - edge(fsm)
+	if spare > 0:
+		fsm.player_hp = edge(fsm); take_heal(fsm, spare)
+
+
 func pays_hp() -> bool: return _paying
 func edge(fsm: BattleFSM) -> int: return maxi(1, int(float(fsm.player_max_hp) * form("atHp")))
 
@@ -152,7 +164,7 @@ func turn_scene(fsm: BattleFSM) -> bool:
 	fsm._active_skill = SkillLevels.of(str(fsm.hero_data.get("id", "")), AWAKEN)
 	fsm._flags["impactDone"] = false
 	fsm.change_state(BattleFSM.State.PLAYER_ACTION)
-	fsm._autoload("EventBus").emit_signal("player_action_started", str(fsm._active_skill.get("name", "")), false)
+	fsm._autoload("EventBus").emit_signal.call_deferred("player_action_started", str(fsm._active_skill.get("name", "")), false)   # a new fight builds her figure after its first turn has begun: the scene is played on that one
 	return true
 
 

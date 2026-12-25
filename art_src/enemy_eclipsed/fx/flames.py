@@ -49,21 +49,21 @@ def corona(out: Path, n: int = 48, low: bool = False) -> None:
 
 
 def blade_fire(out: Path, n: int = 32, name: str = "blade_fire", turn: float = 0.0) -> None:   # turn: the blade's turn in the world the sheet is for (fire goes up whatever way the sword points)
-    W, H, ox, oy = 62, 64, -6, 58; fr = []; a, b = np.array([34.5, 86.5]), np.array([3.0, 114.0]); L = np.linalg.norm(b - a); u = (b - a) / L; side = np.array([-0.656, -0.755])   # square to the blade, up; the licks start on its upper edge
-    licks = [(0.30, 5, .1, 1), (0.42, 8, .55, 2.2), (0.52, 13, .3, .4), (0.60, 18, .8, 3.1), (0.66, 14, .05, 5), (0.73, 19, .5, 1.6), (0.79, 11, .25, 4), (0.86, 8, .7, 2.6), (0.93, 5, .4, .9)]
+    W, H, ox, oy = 72, 72, -14, 56; fr = []; a, b = np.array([34.5, 86.5]), np.array([-5.2, 121.2]); L = np.linalg.norm(b - a); u = (b - a) / L; side = np.array([u[1], -u[0]]); side = -side if side[1] > 0 else side   # square to the blade, up
+    half = lambda s: 4.3 - 0.9 * s / (L - 19) if s < L - 19 else 3.4 * max(0.0, (L - s) / 19) ** 0.92
+    licks = [(0.34, 4, .1, 1), (0.46, 6, .55, 2.2), (0.56, 9, .3, .4), (0.64, 12, .8, 3.1), (0.71, 8, .05, 5), (0.78, 13, .5, 1.6), (0.85, 7, .25, 4), (0.91, 5, .7, 2.6)]   # few and thin: the steel stays in view
     for i in range(n):
         T = 2 * math.pi * i / n; v = np.zeros((H, W))
-        for s in np.arange(4, L - 2, 0.4):   # the edge itself glows
-            p = a + u * s + side * (3.6 if s < L - 10 else 3.6 * (L - s) / 10); v[int(p[1] - oy), int(p[0] - ox)] = 1.7 + 1.1 * math.sin(s * 0.7 - 2 * T)
         for f, h, ph, seed in licks:
             z = (i / n + ph) % 1.0
             if z > 0.92: continue
-            g = min(1.0, z / 0.3); g = g * (2 - g); off = max(0.0, (z - 0.55) / 0.37); p = a + u * (f * L) + side * 2.6
-            tongue(v, p[0] - ox, p[1] - oy, math.radians(-98 - turn), h * g, 1.9 if h > 10 else 1.35, 2 * T, seed, 4.4 if h > 10 else 3.0, 0.2, off * 0.9, 0.8)
-        for f, h, ph, seed in ((0.45, 4, .2, 1), (0.58, 5, .6, 2), (0.70, 4, .9, 4)):   # thin ones under the lower edge
-            z = (i / n + ph) % 1.0
-            if z > 0.8: continue
-            p = a + u * (f * L) - side * 3.4; tongue(v, p[0] - ox, p[1] - oy, math.radians(160 if not turn else -98 - turn), h * min(1.0, z / 0.3), 0.8, 2 * T, seed, 2.4, 0.2, max(0.0, (z - 0.5) / 0.3) * 0.9, 0.6)
+            g = min(1.0, z / 0.3); g = g * (2 - g); off = max(0.0, (z - 0.5) / 0.42); p = a + u * (f * L) + side * (half(f * L) + 0.3)
+            tongue(v, p[0] - ox, p[1] - oy, math.radians(-98 - turn), h * g, 1.3 if h > 8 else 0.95, 2 * T, seed, 3.9 if h > 8 else 2.8, 0.2, off * 0.95, 0.8)
+        for k in range(3):   # a bead of fire that runs up the edge to the point and leaves it
+            z = (i / n + k / 3.0) % 1.0; s = (0.2 + 0.86 * z) * L; p = a + u * s + side * (half(s) + 0.2)
+            for q, hot in ((0, 5.2), (1, 3.6), (2, 2.2), (3, 1.2)):
+                e = p - u * q * 1.1; x, y = int(e[0] - ox), int(e[1] - oy)
+                if 0 <= x < W and 0 <= y < H: v[y, x] = max(v[y, x], hot)
         fr.append(paint(v))
     fk.save(out, name, fr, 15, (38.0 - ox, 84.0 - oy), True)
 

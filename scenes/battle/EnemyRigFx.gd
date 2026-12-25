@@ -23,6 +23,7 @@ var bursts: EnemyRigBursts
 var glow: EnemyRigGlow = null
 var rim: EnemyRigRim = null
 var loops: EnemyRigLoops = null   # rig.json "loops": looping sheets at a point while a param is up (Vaelor's stun wisps)
+var cloth: RigCloth = null   # rig.json "cloth": waves on a cloak
 var frenzy: bool = false:
 	set(v):
 		frenzy = v
@@ -170,6 +171,7 @@ func setup(owner_rig: CutoutRig) -> void:
 		for n: CanvasItem in [rig.joint(pn), rig.sprite(pn)]:
 			if n != null:
 				n.use_parent_material = true
+	cloth = RigCloth.attach(rig, _mat)
 
 
 func _add_smear(param: String, tj: Node2D, tip: Vector2, mj: Node2D, mid: Vector2, off: Vector2, length: int, outer: Color, inner: Color) -> void:
@@ -218,3 +220,4 @@ func apply(p: Dictionary) -> void:
 	_smoke.emitting = sm
 	_embers.emitting = sm
 	_mat.set_shader_parameter("fade", float(p.get("fade", 0.0)))
+	if cloth != null: cloth.apply(p)

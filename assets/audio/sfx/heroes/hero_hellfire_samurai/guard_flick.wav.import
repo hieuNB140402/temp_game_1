@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/guard_flick.wav-3b4b703c4d2b9adc5d8269793a01a
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

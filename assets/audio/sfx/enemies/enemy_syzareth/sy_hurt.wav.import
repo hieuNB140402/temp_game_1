@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/sy_hurt.wav-82ff3debf97a56475f1df3dd3264cc0b.
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

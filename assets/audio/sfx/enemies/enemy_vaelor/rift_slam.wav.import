@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/rift_slam.wav-36fc4586cf5d36558373d5a92e2000b
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

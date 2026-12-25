@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/tail_coil.wav-dc9ceb70e37042d9be95030be4e51bf
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

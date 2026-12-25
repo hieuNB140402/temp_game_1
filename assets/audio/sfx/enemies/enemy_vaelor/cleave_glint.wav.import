@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/cleave_glint.wav-e5243579b430fbe7ce4c8cb213fd
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

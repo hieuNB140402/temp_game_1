@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/nightfall_hook.wav-3c1a27b5082ce01cc6225da2b0
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

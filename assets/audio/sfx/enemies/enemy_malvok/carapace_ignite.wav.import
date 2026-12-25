@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/carapace_ignite.wav-55eb20d5f792b6e6f034d2d27
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

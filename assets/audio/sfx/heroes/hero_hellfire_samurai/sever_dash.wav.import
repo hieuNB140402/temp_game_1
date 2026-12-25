@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/sever_dash.wav-40ca1d70d0361e6367da53a1463972
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

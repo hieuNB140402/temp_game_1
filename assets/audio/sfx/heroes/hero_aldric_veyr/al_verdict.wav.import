@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/al_verdict.wav-a57f390d2628c5e70f409a933d5d71
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

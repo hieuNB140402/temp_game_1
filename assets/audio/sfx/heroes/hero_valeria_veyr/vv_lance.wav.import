@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/vv_lance.wav-d3789ecb92f4ca1aa2b28add4bc68abb
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

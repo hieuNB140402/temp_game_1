@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/al_city.wav-71468ffbee684e0eec4efe85f147cd0a.
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

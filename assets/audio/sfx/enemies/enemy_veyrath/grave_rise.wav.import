@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/grave_rise.wav-0d07085db3538d36b5e4aedfcbb424
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

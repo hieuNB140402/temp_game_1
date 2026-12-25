@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/wl_imp_big.wav-02ffa21078b27a5454dfae134440b7
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

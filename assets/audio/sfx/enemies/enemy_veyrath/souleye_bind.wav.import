@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/souleye_bind.wav-b94dd097a8bf5b2393effa910543
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

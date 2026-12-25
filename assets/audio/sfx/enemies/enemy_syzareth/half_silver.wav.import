@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/half_silver.wav-7d6fe4c5f710ea7091974ef792714
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

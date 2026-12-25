@@ -1,5 +1,5 @@
 extends SceneTree
-## Demo capture (copy only): chapter 1-1, the first (NORMAL) node forced to the Eclipse Cantor. The hero skips his turns; each enemy turn the Eclipse Cantor is forced
+## Demo capture (copy only): chapter 1-1, the first (NORMAL) node forced to the Black Tide Caller. The hero skips his turns; each enemy turn the Black Tide Caller is forced
 ## to use `attack` and the hero answers its hits by the plan of that turn (NONE / PARRY / DODGE per hit, comma separated). One frame per
 ## tick from the first skip to the end, plus a log of every hit, defence result and status.
 ## godot --path <copy> --resolution 1080x1920 --fixed-fps 30 -s res://tools/rig/cantor_attack_shot.gd -- <out dir> <attack id> <plan1> [plan2 ...]

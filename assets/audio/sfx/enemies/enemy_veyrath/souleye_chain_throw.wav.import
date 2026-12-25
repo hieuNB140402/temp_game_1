@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/souleye_chain_throw.wav-842893d8791dcb15138b0
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

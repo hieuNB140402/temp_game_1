@@ -6,7 +6,7 @@ import numpy as np
 from PIL import Image
 
 SRC, OUT = sys.argv[1], sys.argv[2] + "/assets/sprites/ui/archive/"
-CELL = {"enemy_gargoyle": 6, "enemy_spearman": 6, "enemy_kobold_mage": 6, "enemy_eclipsed_knight": 4, "enemy_lantern_warlock": 6, "enemy_eclipse_cantor": 6, "enemy_skullbeak": 4, "enemy_malvok": 4, "enemy_vaelor": 4, "enemy_veyrath": 4, "enemy_azkarn": 4}
+CELL = {"enemy_gargoyle": 6, "enemy_spearman": 6, "enemy_kobold_mage": 6, "enemy_eclipsed_knight": 4, "enemy_sunpiercer": 4, "enemy_bloodmail": 6, "enemy_lantern_warlock": 6, "enemy_eclipse_cantor": 6, "enemy_skullbeak": 4, "enemy_malvok": 4, "enemy_vaelor": 4, "enemy_veyrath": 4, "enemy_azkarn": 4}
 for name, g in CELL.items():
     a = np.asarray(Image.open("%s/%s.png" % (SRC, name)).convert("RGBA"))
     best = None

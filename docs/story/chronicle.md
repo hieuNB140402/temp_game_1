@@ -136,7 +136,7 @@ Thanh kiếm Valeria đặt xuống vẫn nằm ở đây. Nó sạch bong. Quan
 
 **5-5 Nhật Thực Đen**
 
-Morvane vẫn còn đang đếm, vẫn thiếu một người, thì cánh cửa mở ra. Người còn thiếu là ông, và con số cuối cùng cũng khớp. Thứ bước ra cầm mặt trời ở một tay, mặt trăng ở tay kia, và giữa ngực nó, nơi hai thứ gặp nhau, là Nhật Thực Đen. Khi nó gục xuống, mặt trăng buông mặt trời ra, và đã có một buổi bình minh. Nó dài đúng một hơi thở, và rất đẹp. Tiếng gõ đã dừng. Không ai gõ một cánh cửa đang mở.
+Morvane vẫn còn đang đếm, vẫn thiếu một người, thì cánh cửa mở ra. Người còn thiếu là ông, và con số cuối cùng cũng khớp. Thứ bước ra cầm mặt trời ở một tay, mặt trăng ở tay kia, và giữa ngực nó, nơi hai thứ gặp nhau, Nhật Thực Đen hóa ra là một con mắt. Khi con mắt khép lại, đã có một buổi bình minh. Nó dài đúng một hơi thở, và rất đẹp. Tiếng gõ đã dừng. Không ai gõ một cánh cửa đang mở.
 
 ## Mười hai Thánh vật
 

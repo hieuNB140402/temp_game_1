@@ -101,7 +101,7 @@ func submit_player_action(skill_id: String) -> bool:
 	_set_player_ap(player_ap - ap_cost + RunRules.skill_ap_gain(self, int(skill.get("apGain", 0))) + (karma.ap_gain_bonus(skill) if karma != null else 0))
 	var blood: int = RunRules.skill_hp_cost(self, ap_cost)   # Blood Sacrifice
 	if blood > 0: player_hp -= blood; _autoload("EventBus").emit_signal("unit_hp_changed", true, player_hp, player_max_hp)
-	_apply_cast_effects(skill); _active_skill = skill; _flags["impactDone"] = false; moves.on_hero_skill(self, skill); change_state(State.PLAYER_ACTION)
+	_apply_cast_effects(skill); relics.gear.on_cast(self, ap_cost); _active_skill = skill; _flags["impactDone"] = false; moves.on_hero_skill(self, skill); change_state(State.PLAYER_ACTION)
 	_autoload("EventBus").emit_signal("player_action_started", str(skill.get("name", "")), false)
 	return true
 
@@ -129,7 +129,7 @@ func submit_defense_tap(action: String) -> Dictionary:
 	if current_state != State.ENEMY_HIT_RESOLVE or hit_index >= hits.size() or not RunRules.defense_allowed(self, action): return {"accepted": false}
 	var hit: Dictionary = hits[hit_index]
 	var res: Dictionary = timing.submit_defense_tap(action, hit, _state_elapsed_ms, int((hits[hit_index + 1] as Dictionary).get("impactTimeMs", -1)) if hit_index + 1 < hits.size() else -1, int((hits[hit_index - 1] as Dictionary).get("impactTimeMs", -1)) if hit_index > 0 else -1)
-	var outcome: String = RunRules.strict(self, res); mech.on_defense(self, outcome)   # the Perfect Chain; Boss Rush's Perfect makes a plain parry or dodge a hit
+	var outcome: String = RunRules.strict(self, res); mech.on_defense(self, outcome); relics.gear.on_defense(self, outcome)   # the Perfect Chain; Boss Rush's Perfect makes a plain parry or dodge a hit
 	if not bool(res.get("accepted", false)) or outcome == "MISS_WINDOW": return res
 	var bus: Node = _autoload("EventBus")
 	if outcome == "PERFECT_PARRY" or outcome == "PARRY":
@@ -171,7 +171,7 @@ func step_combat(delta_ms: int) -> void:
 func _enter_turn_start() -> void:
 	_flags["rest"] = false; change_state(State.TURN_START); _tick_active_statuses()
 	if karma != null: karma.on_turn_start(is_player_turn)
-	relics.on_turn_start(is_player_turn)
+	relics.on_turn_start(is_player_turn); relics.gear.on_turn_start(self, is_player_turn)
 	if is_player_turn: SkillEffects.tick_buffs(player_stats, _buffs); mech.on_player_turn(self)
 	if not bool(_flags.get("reviveGrace", false)): run_fx.fire("turn_start", self, {"player": is_player_turn})   # the turn right after a revive is spared
 	_flags["reviveGrace"] = false
@@ -220,7 +220,7 @@ func _advance_enemy_hit_or_finish() -> void:
 	_enter_post_action_check()
 
 func _enter_post_action_check() -> void:
-	change_state(State.POST_ACTION_CHECK); moves.finish(self)   # back from a reaction: the hero's turn goes on
+	change_state(State.POST_ACTION_CHECK); moves.finish(self); relics.gear.on_check(self)   # back from a reaction: the hero's turn goes on
 	if enemy_hp > 0 and enemy_break >= enemy_max_break: mech.stagger(self)
 	if moves.react(self): return   # the enemy answers the hero's skill at once (Malvok's Tail Whip after U Minh Bộ)
 	if enemy_hp <= 0:
@@ -237,9 +237,9 @@ func _enter_post_action_check() -> void:
 func _resolve_skill_against_enemy(skill_in: Dictionary, extra_ap: int) -> void: PlayerActionResolver.resolve(self, skill_in, extra_ap)
 
 func _apply_enemy_hit_to_player(hit: Dictionary) -> void:
-	all_hits_parried = false; mech.on_defense(self, "HIT")
+	all_hits_parried = false; mech.on_defense(self, "HIT"); relics.gear.on_defense(self, "HIT")
 	var res: Dictionary = CombatFormula.resolve_enemy_hit(enemy_data, passives.shape_hit(self, hit), player_stats, player_hp, enemy_atk_scale * affixes.atk_mult * run_fx.foe_mult())
-	res = mech.incoming(karma.modify_incoming(res, player_hp) if karma != null else res, player_hp)   # Aldric's Weak and Shield
+	res = relics.gear.incoming(mech.incoming(karma.modify_incoming(res, player_hp) if karma != null else res, player_hp), self)   # Aldric's Weak and Shield
 	player_hp = int(res["hp"])
 	if not (res["status"] as Dictionary).is_empty(): (_statuses["player"] as Array).append(res["status"])
 	passives.on_hit_landed(self, hit, int(res["damage"])); relics.on_hit_taken(self, int(res["damage"])); affixes.on_hit_landed(self, int(res["damage"]))   # Serrated Rust leaves a Bleed stack; Soul Mirror sends some back; Hexing

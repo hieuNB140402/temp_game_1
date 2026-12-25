@@ -1,0 +1,309 @@
+{
+ "_doc": "Sound cues of Bloodmail: one file per id. tools/audio/wire_enemy_cues.py wire <folder> --manifest tools/audio/bloodmail_cues.json converts what is there and wires data/audio.json \"enemies\" (tools/audio/synth_bloodmail.py mixes them from recordings). clips: rig clip -> ms from the clip start (the blow is the clip's `hit`); event: an fx \"event\" of data/enemies.json. priority 1 = core, 2 = optional.",
+ "enemy": "enemy_bloodmail",
+ "cues": [
+  {
+   "id": "bm_strain",
+   "clips": {
+    "atk_loose_1": [
+     180
+    ]
+   },
+   "priority": 1,
+   "moment": "Vặn người tới khi vai bật khớp",
+   "length": "0.78 s",
+   "feel": "sắt oằn, gân máu căng, tim dồn",
+   "volumeDb": -6,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "bm_loose",
+   "clips": {
+    "atk_loose_1": [
+     950
+    ]
+   },
+   "priority": 1,
+   "moment": "Cánh tay rời vai, chém trúng ở 150 ms",
+   "length": "0.60 s",
+   "feel": "bứt ướt, gió nặng, sắt cắn",
+   "volumeDb": -2,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "bm_hang",
+   "clips": {
+    "atk_loose_2": [
+     100
+    ]
+   },
+   "priority": 2,
+   "moment": "Nắm sợi máu, kéo căng",
+   "length": "0.40 s",
+   "feel": "dây ướt nghiến",
+   "volumeDb": -7,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "bm_home",
+   "clips": {
+    "atk_loose_2": [
+     400
+    ]
+   },
+   "priority": 1,
+   "moment": "Giật về, trúng ở 150 ms, đóng vào vai ở 300 ms",
+   "length": "0.75 s",
+   "feel": "gió ngược, sắt đóng sập",
+   "volumeDb": -1,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "bm_plant",
+   "clips": {
+    "atk_fitting": [
+     290
+    ]
+   },
+   "priority": 2,
+   "moment": "Cắm giáo xuống đá",
+   "length": "0.50 s",
+   "feel": "đá nứt",
+   "volumeDb": -6,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "bm_open",
+   "clips": {
+    "atk_fitting": [
+     520
+    ]
+   },
+   "priority": 1,
+   "moment": "Giáp bung từng mảnh, bay qua sân",
+   "length": "0.70 s",
+   "feel": "khóa bật, mảnh xoay trong gió, hơi hút",
+   "volumeDb": -3,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "bm_shut",
+   "clips": {
+    "atk_fitting": [
+     1150
+    ]
+   },
+   "priority": 1,
+   "moment": "Giáp sập quanh hero ở 100 ms",
+   "length": "0.65 s",
+   "feel": "năm tấm sắt sập, gai",
+   "volumeDb": 0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "bm_unfit",
+   "clips": {
+    "atk_fitting": [
+     1520
+    ]
+   },
+   "priority": 1,
+   "moment": "Bung ra, bay về lắp lại, mũ sau cùng ở 530 ms",
+   "length": "0.80 s",
+   "feel": "khóa vào từng tấm, thở ra",
+   "volumeDb": -4,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "bm_pour",
+   "clips": {
+    "atk_filled_1": [
+     370
+    ]
+   },
+   "priority": 1,
+   "moment": "Trút máu ra",
+   "length": "0.55 s",
+   "feel": "hơi cạn, máu đổ",
+   "volumeDb": -4,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "bm_giant",
+   "clips": {
+    "atk_filled_1": [
+     560
+    ]
+   },
+   "priority": 1,
+   "moment": "Hiệp sĩ máu trồi lên",
+   "length": "0.62 s",
+   "feel": "tim khổng lồ, gầm trong sắt",
+   "volumeDb": -2,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "bm_great_1",
+   "clips": {
+    "atk_filled_1": [
+     1000
+    ]
+   },
+   "priority": 1,
+   "moment": "Chém xuống, trúng ở 200 ms",
+   "length": "0.65 s",
+   "feel": "gió rất nặng, sắt cắn trầm",
+   "volumeDb": -1,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "bm_great_2",
+   "clips": {
+    "atk_filled_2": [
+     160
+    ]
+   },
+   "priority": 1,
+   "moment": "Hất lên, trúng ở 200 ms",
+   "length": "0.65 s",
+   "feel": "gắt hơn nhát một",
+   "volumeDb": -1,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "bm_raise",
+   "clips": {
+    "atk_filled_3": [
+     150
+    ]
+   },
+   "priority": 1,
+   "moment": "Nâng giáo hai tay, tim dồn, tắt trước khi bổ",
+   "length": "1.05 s",
+   "feel": "lò lửa hút vào, năm nhịp tim",
+   "volumeDb": -4,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "bm_chop",
+   "clips": {
+    "atk_filled_3": [
+     1200
+    ]
+   },
+   "priority": 1,
+   "moment": "Bổ xuống ở 160 ms",
+   "length": "1.10 s",
+   "feel": "đá tách, gai máu dựng",
+   "volumeDb": 0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "bm_sink",
+   "clips": {
+    "atk_filled_3": [
+     1710
+    ]
+   },
+   "priority": 2,
+   "moment": "Chìm vào vũng máu, máu về giáp",
+   "length": "0.75 s",
+   "feel": "đổ, ục ngược, một nhịp tim",
+   "volumeDb": -7,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "bm_cut",
+   "event": "bloodCut",
+   "priority": 1,
+   "moment": "Trúng đòn",
+   "length": "0.45 s",
+   "feel": "thịt mở, ướt, gọn",
+   "volumeDb": -3,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "bm_through",
+   "event": "bloodThrough",
+   "priority": 1,
+   "moment": "Xuyên qua hero",
+   "length": "0.60 s",
+   "feel": "đâm sâu, máu bắn",
+   "volumeDb": -2,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "bm_hurt",
+   "clips": {
+    "hurt": [
+     10
+    ],
+    "hurt_stunned": [
+     10
+    ]
+   },
+   "priority": 1,
+   "moment": "Trúng đòn",
+   "length": "0.42 s",
+   "feel": "giáp rỗng bị nện, hơi hút",
+   "volumeDb": -6,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "bm_kneel",
+   "clips": {
+    "stagger": [
+     10
+    ]
+   },
+   "priority": 1,
+   "moment": "Break: cắm giáo ở 420, quỵ ở 540 ms",
+   "length": "1.00 s",
+   "feel": "tim hụt, gối nện",
+   "volumeDb": -3,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "bm_rise",
+   "clips": {
+    "recover": [
+     10
+    ]
+   },
+   "priority": 1,
+   "moment": "Máu về, tim đập, bật dậy ở 520 ms",
+   "length": "1.05 s",
+   "feel": "ục ngược, tim, giáp siết",
+   "volumeDb": -4,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "bm_last",
+   "clips": {
+    "defeated": [
+     10
+    ]
+   },
+   "priority": 1,
+   "moment": "Bước cuối, tim ngừng",
+   "length": "0.80 s",
+   "feel": "hơi cạn, hai nhịp tim",
+   "volumeDb": -3,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "bm_heap",
+   "clips": {
+    "defeated": [
+     850
+    ]
+   },
+   "priority": 1,
+   "moment": "Giáp rã thành đống",
+   "length": "1.50 s",
+   "feel": "mảnh rơi, mũ rơi sau cùng",
+   "volumeDb": -2,
+   "pitchVariance": 0.04
+  }
+ ]
+}

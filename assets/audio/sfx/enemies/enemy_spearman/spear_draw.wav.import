@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/spear_draw.wav-cdc822de618bd4b10785ee092193c3
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

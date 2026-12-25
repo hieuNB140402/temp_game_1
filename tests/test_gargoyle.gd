@@ -2,7 +2,7 @@ extends SceneTree
 ## Headless tests for the Gargoyle, Crypt Sentinel (data/enemies.json "enemy_gargoyle", approved 2026-12-20): a normal enemy from the
 ## owner's 64x64 kit at the hero's x1.5. His data (stats, two attacks, multipliers, every hit parryable and dodgeable, each hit's clip in
 ## his rig with a hit time, the kit's states), his place (since the 2026-12-21 redesign every NORMAL node of the campaign draws one of the
-## six B enemies, him, the Kobold Mage, the Spearman the Skullbeak, the Lantern Warlock or the Eclipse Cantor; the modes' NORMAL pools the same six and the Eclipsed Knight; a 1-1 expedition meets him about a sixth of the time) and real enemy turns (the thrust lands, the combo's two hits
+## six B enemies, him, the Kobold Mage, the Spearman the Skullbeak, the Lantern Warlock or the Black Tide Caller; the modes' NORMAL pools the same six and the Eclipsed Knight; a 1-1 expedition meets him about a sixth of the time) and real enemy turns (the thrust lands, the combo's two hits
 ## land, a parry and a dodge each take a hit away).
 ##   godot --headless --path . -s tests/test_gargoyle.gd        (prints GARGTEST pass=N fail=M)
 var ok: int = 0
@@ -126,7 +126,7 @@ func test_placement() -> void:
 	var modes: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/modes.json")) as Dictionary
 	var lists: Array = [modes["trial"]["pools"]["NORMAL"], modes["abyss"]["pools"]["NORMAL"]]
 	for t: Variant in modes["treasure"]["tiers"]: lists.append((t as Dictionary)["pools"]["NORMAL"])
-	chk("the modes' normal pools list him (the seven B enemies)", lists.all(func(l: Variant) -> bool: return (l as Array) == ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor", "enemy_eclipsed_knight"]))
+	chk("the modes' normal pools list him (the nine B enemies)", lists.all(func(l: Variant) -> bool: return (l as Array) == ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor", "enemy_eclipsed_knight", "enemy_sunpiercer", "enemy_bloodmail"]))
 	var em: Node = root.get_node("ExpeditionManager")
 	var seen: int = 0
 	for i: int in range(200):

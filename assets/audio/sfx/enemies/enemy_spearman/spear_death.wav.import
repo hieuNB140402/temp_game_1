@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/spear_death.wav-dc37a713b209efcd4c6b6226ff8d3
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

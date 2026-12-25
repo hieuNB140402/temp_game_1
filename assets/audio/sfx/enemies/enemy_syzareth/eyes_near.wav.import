@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/eyes_near.wav-399f2bc68820257c88f05b0e4f3e946
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

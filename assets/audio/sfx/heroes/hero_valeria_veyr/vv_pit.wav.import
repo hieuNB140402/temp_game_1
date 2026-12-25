@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/vv_pit.wav-dc85e788d2ccb66aab49d48ee4312bf1.s
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

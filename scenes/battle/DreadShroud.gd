@@ -70,7 +70,7 @@ func _ready() -> void:
 func _param(key: String, rest: float) -> float:
 	var a: Dictionary = (_rv.rig.meta.get("anims", {}) as Dictionary).get(_rv.rig.current, {}) as Dictionary
 	var ks: Array = (a.get("fx", {}) as Dictionary).get(key, []) as Array
-	return rest if ks.is_empty() else float(_rv.rig._sample(ks, _rv.rig.time, float(a.get("duration", 1.0)), bool(a.get("loop", false)), [])[0])
+	return rest if ks.is_empty() else RigPose.value(ks, _rv.rig.time, float(a.get("duration", 1.0)), bool(a.get("loop", false)))
 
 
 ## The arena rows of the clip whose moment came since the last frame.

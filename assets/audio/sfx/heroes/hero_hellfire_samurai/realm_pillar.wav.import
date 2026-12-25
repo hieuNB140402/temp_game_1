@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/realm_pillar.wav-3dab5c8a8bf0f5a3c58dd2ad693e
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

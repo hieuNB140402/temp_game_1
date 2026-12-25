@@ -1,5 +1,6 @@
-"""Pixel tools for the Skullbeak's effects: everything is drawn on the art grid with hard edges (1 px = 1 art px, 3.31 pt in battle), in
-the bird's own colours. save() writes an FxFlip sheet: <out>/<name>/sheet.png + sheet.json."""
+"""Pixel tools for Valeria's effects: hard edges, flat tones, one cell = 1 art px = 4.963 pt in battle, the same as every hero.
+The effects are written in units of 4.254 pt (6 rig px, like the clips); Frame lays them on the cells. Z = units a cell is wide: 7/6 keeps an effect's size,
+1 draws one unit a cell, so that it comes out a sixth larger (the cuts whose radius is her longer sword). save() writes an FxFlip sheet."""
 import json
 import math
 from pathlib import Path
@@ -7,41 +8,31 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-INK, NIGHT, SLATE, STEEL, MIST = (12, 11, 18), (34, 34, 48), (58, 61, 84), (96, 102, 134), (164, 172, 204)
-WINE, ROSE, BLOOD, EMBER, HOT = (72, 34, 56), (132, 62, 88), (176, 20, 34), (238, 70, 60), (255, 196, 168)
-BONE, PALE = (206, 184, 146), (242, 232, 204)
+
+
+Z = 7.0 / 6.0
+
+
+def cells(n: float) -> int: return int(math.ceil(n / Z - 1e-6))
+
+
+def grain_of(rng, h: float, w: float) -> np.ndarray:
+    """Noise, one value a cell."""
+    return rng.random((int(math.ceil(h)), int(math.ceil(w))))[:cells(h), :cells(w)]
 
 
 class Frame:
-    def __init__(self, w: int, h: int):
+    def __init__(self, w: float, h: float):
+        w, h = cells(w), cells(h)
         self.a = np.zeros((h, w, 4), np.uint8)
         yy, xx = np.mgrid[0:h, 0:w]
-        self.x, self.y = xx + 0.5, yy + 0.5
+        self.x, self.y = (xx + 0.5) * Z, (yy + 0.5) * Z
 
     def put(self, m: np.ndarray, col: tuple, alpha: int = 255) -> None:
         self.a[m] = (*col, alpha)
 
-    def feather(self, cx: float, cy: float, ang: float, length: float, width: float, bright: bool = False, curve: float = 0.0, outline: bool = True) -> None:
-        """A feather centred on (cx, cy), its tip pointing along ang (deg, 0 = right, 90 = down)."""
-        c, s = math.cos(math.radians(ang)), math.sin(math.radians(ang))
-        dx, dy = self.x - cx, self.y - cy
-        u = (dx * c + dy * s) / (length / 2.0)
-        v = -dx * s + dy * c - curve * (u * u - 0.4)
-        inside = np.abs(u) < 1.0
-        hw = np.where(inside, width / 2.0 * np.sqrt(np.clip(1 - np.clip(u, -1, 1) ** 2, 0, 1)) * (0.75 + 0.35 * np.clip(-u, -1, 1)), -9)
-        quill = (u < -0.62) & (u > -1.25)
-        hw = np.where(quill, 0.55, hw)
-        body = np.abs(v) <= hw
-        if outline:
-            m = (np.abs(v) <= hw + 1.0) & (np.abs(u) < 1.0 + 1.6 / length) | quill & (np.abs(v) < 1.3)
-            self.put(m & ~body & (self.a[..., 3] == 0), INK)
-        self.put(body & (v >= 0), SLATE if bright else (44, 45, 64))
-        self.put(body & (v < 0), STEEL if bright else (78, 83, 112))
-        self.put(body & (u > 0.5), ROSE if bright else WINE)
-        self.put(body & (u > 0.5) & (v < 0) & (hw > 1.2), EMBER if bright else ROSE)
-        self.put((np.abs(v) < 0.55) & (np.abs(u) < 1.05) & (u < (0.72 if bright else -0.45)), PALE if bright else BONE)
-
     def disc(self, cx: float, cy: float, r: float, col: tuple, sy: float = 1.0) -> None:
+        r = min(r * Z, r + 0.25)   # a small one still finds a cell
         self.put((self.x - cx) ** 2 + ((self.y - cy) / sy) ** 2 <= r * r, col)
 
     def line(self, x0: float, y0: float, x1: float, y1: float, w0: float, w1: float, col: tuple) -> None:
@@ -51,10 +42,11 @@ class Frame:
         ux, uy = (x1 - x0) / d, (y1 - y0) / d
         t = ((self.x - x0) * ux + (self.y - y0) * uy) / d
         v = np.abs(-(self.x - x0) * uy + (self.y - y0) * ux)
-        self.put((t >= 0) & (t <= 1) & (v <= (w0 + (w1 - w0) * t) / 2.0), col)
+        half = (w0 + (w1 - w0) * t) / 2.0
+        self.put((t >= 0) & (t <= 1) & (v <= np.minimum(half * Z, half + 0.25)), col)   # a hair stays one cell wide
 
     def cross(self, cx: float, cy: float, r: float, col: tuple) -> None:
-        cx, cy = math.floor(cx) + 0.5, math.floor(cy) + 0.5
+        cx, cy = (math.floor(cx / Z) + 0.5) * Z, (math.floor(cy / Z) + 0.5) * Z
         self.put((np.abs(self.x - cx) + 2.2 * np.minimum(np.abs(self.x - cx), np.abs(self.y - cy)) * 1.4 + np.abs(self.y - cy)) <= r, col)
 
 
@@ -69,6 +61,6 @@ def save(out: Path, name: str, frames: list, fps: float, pivot: tuple, loop: boo
     Image.fromarray(im).save(d / "sheet.png")
     ms = int(round(1000.0 / fps))
     fr = [{"filename": "%s %d" % (name, k), "frame": {"x": k % cols * w, "y": k // cols * h, "w": w, "h": h}, "duration": ms} for k in range(len(a))]
-    m = {"image": "sheet.png", "size": {"w": w * cols, "h": h * rows}, "loop": loop, "pivot": list(pivot)}
+    m = {"image": "sheet.png", "size": {"w": w * cols, "h": h * rows}, "loop": loop, "pivot": [round(v / Z, 3) for v in pivot]}
     (d / "sheet.json").write_text(json.dumps({"frames": fr, "meta": m}, indent=1))
     print(name, len(a), "frames", (w, h), "%.2f s" % (len(a) / fps), "loop" if loop else "")

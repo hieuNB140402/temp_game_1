@@ -2,7 +2,7 @@ extends SceneTree
 ## Headless tests for the Kobold Mage (data/enemies.json "enemy_kobold_mage", approved 2026-12-20): a normal enemy that fires from where
 ## it stands, from the owner's 64x64 kit at the hero's x1.5. His data (stats, two attacks, multipliers, which hits can be parried, his
 ## clips with hit times, the fireballs flying as projectiles, the kit's states, the eye overlays and the staff's flame), his place (every
-## normal node draws one of the six B enemies, him, the Gargoyle, the Spearman the Skullbeak, the Lantern Warlock or the Eclipse Cantor; the Obsidian Arbalest is gone from the data, every
+## normal node draws one of the six B enemies, him, the Gargoyle, the Spearman the Skullbeak, the Lantern Warlock or the Black Tide Caller; the Obsidian Arbalest is gone from the data, every
 ## elite node draws Malvok or Vaelor, the modes the same six and the Eclipsed Knight) and real enemy turns (the fireball lands or is parried, the volley's
 ## three shots land, the last one cannot be parried, all three can be dodged).
 ##   godot --headless --path . -s tests/test_kobold.gd        (prints KOBOLDTEST pass=N fail=M)

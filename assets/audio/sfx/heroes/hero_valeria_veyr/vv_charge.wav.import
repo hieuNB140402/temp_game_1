@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/vv_charge.wav-bf7bf642aca245950c43a77320bfce7
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

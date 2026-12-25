@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/sk_groan.wav-79beb4cdd0d5f9a7311821c9caa91d2a
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

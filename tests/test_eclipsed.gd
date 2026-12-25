@@ -117,7 +117,7 @@ func test_data() -> void:
 	chk("the states are there", ["idle", "hurt", "stagger", "stunned", "hurt_stunned", "recover", "defeated"].all(func(n: String) -> bool: return anims.has(n)))
 	chk("a tenth smaller than the other enemies: display 0.745", is_equal_approx(float(rig.get("display", 0.0)), 0.745))
 	var vi: Dictionary = _json("res://data/i18n/vi_battle.json")
-	chk("his name and moves have their Vietnamese", vi.has("Vanguard Cuts") and vi.has("Lightswallow Claw") and vi.has("Eclipse Fall") and _json("res://data/i18n/vi_data_b.json").has("Eclipsed Knight"))
+	chk("his name and moves have their Vietnamese", vi.has("Vanguard Cut and Pierce") and vi.has("Lightswallow Claw") and vi.has("Eclipse Fall") and _json("res://data/i18n/vi_data_b.json").has("Eclipsed Knight"))
 	var snd: Dictionary = (_json("res://data/audio.json")["enemies"] as Dictionary).get(ID, {}) as Dictionary
 	chk("every attack clip and the death have sounds, the stagger too", ["atk_vanguard_1", "atk_vanguard_2", "atk_claw_1", "atk_claw_2", "atk_eclipse_1", "atk_eclipse_2", "atk_eclipse_3", "defeated"].all(
 			func(c: String) -> bool: return (snd.get("clips", {}) as Dictionary).has(c)) and (snd.get("clips", {}) as Dictionary).has("stagger"))
@@ -137,13 +137,13 @@ func test_pools() -> void:
 			if not EnemyPool.fields(n as Dictionary, ID): continue
 			if int(st["chapter"]) != 5: early += 1
 			elif str((n as Dictionary).get("role", "")) != "NORMAL": others += 1
-		if int(st["chapter"]) == 5 and str((normals[0] as Dictionary)["enemyId"]) == ID and not (normals[0] as Dictionary).has("enemyPool"): firsts += 1
-	chk("he leads chapter 5: the first normal fight of all five stages is his (%d)" % firsts, firsts == 5)
+		if int(st["chapter"]) == 5 and (normals[0] as Dictionary).get("enemyPool", []) == [ID, "enemy_sunpiercer", "enemy_bloodmail"]: firsts += 1
+	chk("he leads chapter 5: the first normal fight of all five stages draws him, the Sunpiercer or Bloodmail (%d)" % firsts, firsts == 5)
 	chk("no earlier chapter and no elite or boss node fields him", early == 0 and others == 0)
 	var modes: Dictionary = _json("res://data/modes.json")
 	var lists: Array = [modes["trial"]["pools"]["NORMAL"], modes["abyss"]["pools"]["NORMAL"]]
 	for t: Variant in modes["treasure"]["tiers"]: lists.append((t as Dictionary)["pools"]["NORMAL"])
-	chk("the modes' normal pools draw him with the other six", lists.size() == 5 and lists.all(func(l: Variant) -> bool: return (l as Array).size() == 7 and (l as Array).has(ID)))
+	chk("the modes' normal pools draw him with the other eight", lists.size() == 5 and lists.all(func(l: Variant) -> bool: return (l as Array).size() == 9 and (l as Array).has(ID)))
 
 
 func _all(r: Array, n: int, what: String) -> bool:

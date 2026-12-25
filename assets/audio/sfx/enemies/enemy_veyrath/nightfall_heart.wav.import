@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/nightfall_heart.wav-28a0af96891c6b9d65f642f6f
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

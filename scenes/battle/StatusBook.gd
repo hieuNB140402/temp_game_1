@@ -40,7 +40,7 @@ const TEXTS: Dictionary = {
 	"hexburn": ["Hexburn", "Loses HP at the start of each turn. Stacks: %s."],
 	"moonmark": ["Moonmark", "Rift Execution and Sovereign Crescent shatter it for more damage. Turns left: %s."],
 	"crimson_mark": ["Crimson Mark", "Loses HP at the start of each turn. It never fades: the heavy skills spend it. Stacks: %s."],
-	"corrupted": ["Corrupted form", "Deals %s more damage and heals with every attack, but takes more damage and cannot heal above half HP. Lasts to the end of the fight."],
+	"corrupted": ["Corrupted form", "Deals %s more damage and heals with every attack, but takes more damage and cannot heal above half HP. Lasts to the end of the run."],
 	"enfeeble": ["Enfeeble", "Deals 15% less damage. Turns left: %s."],
 	"fracture": ["Fracture", "Takes 15% more damage. Turns left: %s."],
 	"layers": ["Shield layers", "Each layer cuts most of a hit. Left: %s. A Perfect Parry breaks one."],
@@ -65,7 +65,12 @@ static func icon(kind: String) -> Texture2D:
 
 
 ## The icon of a row: a status's own, or the HD icon of a Relic / an affix.
-static func picture(it: Dictionary) -> Texture2D: return UiKit.icon(str(it["art"])) if it.has("art") else icon(str(it["kind"]))
+static func picture(it: Dictionary) -> Texture2D: 
+	if it.has("item"):
+		var id: String = "eq_" + str(it["item"])
+		if not _tex.has(id): _tex[id] = load("res://assets/sprites/items/%s.png" % id) as Texture2D   # kept: a picture nobody holds is gone when the row is drawn
+		return _tex[id] as Texture2D
+	return UiKit.icon(str(it["art"])) if it.has("art") else icon(str(it["kind"]))
 
 
 static func _row(out: Array[Dictionary], kind: String, good: bool, n: int = 0, shown: String = "") -> void:
@@ -89,6 +94,7 @@ static func _pct(v: float) -> String: return "%d%%" % roundi(v * 100.0)
 static func hero(fsm: BattleFSM) -> Array[Dictionary]:
 	if fsm == null or fsm.mech == null: return []
 	var out: Array[Dictionary] = _hero(fsm)
+	out.append_array(fsm.relics.gear.rows(fsm))
 	for id: String in fsm.relics.ids:
 		var d: Dictionary = RelicVault.def(id)
 		out.append({"kind": id, "good": true, "kept": "relic", "n": 0, "art": str(d.get("icon", "star")), "tint": Color.WHITE, "name": Loc.t(str(d.get("name", ""))), "desc": RelicVault.describe(id, maxi(1, RelicVault.level(id)))})

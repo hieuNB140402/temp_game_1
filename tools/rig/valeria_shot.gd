@@ -3,6 +3,7 @@ extends SceneTree
 ##   ui      Home, the Hero tab, the Shop, her skill tree, her story (<out>/ui_*.png)
 ##   half    a fight at half HP: her turn opens with the change, "YOUR TURN", then Crimson Nib and Bleeding Barrage in the corrupted form
 ##   skill   Ashen Awakening by the skill, then Riposte Cut and Scarlet Storm; the skill stays locked. With PICK=<ids> these skills instead
+##   next    two fights of a run: she comes into the second already changed (f), and at half HP not yet changed (g)
 ##   sound   for --write-movie <file>.avi: PICK=<short names>, one fight each, the sounds the game plays
 ##   hold    a skill held: its card, with Marks on the enemy
 ## Frames in <out>/<scene>/f_####.png. BLADE_LANG=vi for Vietnamese.
@@ -95,6 +96,7 @@ func _initialize() -> void:
 				for b: Node in sc.find_children("*", "Button", true, false):
 					if (b as Button).is_visible_in_tree() and b.find_parent("SkillButtons") != null:
 						(b as Button).button_down.emit(); await _run(dir, 70); (b as Button).button_up.emit(); await _run(dir, 4)
+		elif s == "next": await _next(dir)
 		elif s == "sound": await _sound()
 		if sc != null: sc.queue_free(); sc = null; await process_frame
 	print("ALL DONE")
@@ -155,3 +157,21 @@ func _ui(sm: Node) -> void:
 	for i: int in range(25): await process_frame
 	_snap(out + "/ui_story.png")
 	d.queue_free(); home.queue_free()
+
+
+func _next(dir: String) -> void:
+	for changed: bool in [true, false]:
+		if sc != null: sc.queue_free(); await process_frame
+		await _fight(BUILD)
+		var keep: int = 0 if changed else 500
+		await _until_decision(out, 0)
+		while fsm.current_state != BattleFSM.State.PLAYER_DECISION: await process_frame
+		if changed:
+			fsm._set_player_ap(9); fsm.submit_player_action("sk_valeria_awaken")
+			for i: int in range(90): await process_frame
+		fsm.player_hp = int(float(fsm.player_max_hp) * 0.45)
+		var em: Node = root.get_node("ExpeditionManager")
+		em.call("record_battle_clear", fsm.player_hp, fsm.player_ap, RunCarry.capture(fsm), 0)
+		(sc.get_node("HUD").get("_exp_overlay") as Node).call("_launch_battle_node", (em.get("nodes") as Array)[0])
+		k = keep
+		await _run(dir, 110)

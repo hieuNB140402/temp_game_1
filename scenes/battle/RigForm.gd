@@ -82,7 +82,7 @@ static func _dress(rig: CutoutRig, f: Dictionary, p: Dictionary) -> void:
 static func _creep(rig: CutoutRig, clip: Dictionary, t: float) -> void:
 	var keys: Array = clip["creep"] as Array
 	if t < float((keys[0] as Array)[0]): return
-	var line: float = float(rig._sample(keys, t, 0.0, false, [])[0])
+	var line: float = RigPose.value(keys, t, 0.0, false)
 	var f: Dictionary = (rig.meta.get("forms", {}) as Dictionary).get(str(((clip["form"] as Array)[0] as Array)[1]), {}) as Dictionary
 	var done: Dictionary = rig.get_meta("form_parts", {}) as Dictionary
 	for v: Variant in rig.meta.get("parts", []) as Array:

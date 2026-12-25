@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/mark_thrust.wav-3eed60f702bccb551aa4cda2c83c0
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

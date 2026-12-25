@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/al_slam.wav-c285f5ef3c64ec2bc7a6e699d40595b8.
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

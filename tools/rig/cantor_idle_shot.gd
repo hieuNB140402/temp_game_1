@@ -1,5 +1,5 @@
 extends SceneTree
-## Demo capture (copy only): the chapter 1-6 ELITE node forced to the Eclipse Cantor, one frame per tick through his idle (3.0 s at 30 fps), plus the rest frame.
+## Demo capture (copy only): the chapter 1-6 ELITE node forced to the Black Tide Caller, one frame per tick through his idle (3.0 s at 30 fps), plus the rest frame.
 ## godot --path <copy> --resolution 1080x1920 --fixed-fps 30 -s res://tools/rig/cantor_idle_shot.gd -- <out dir> [frames]
 
 func _snap(out: String, name: String) -> void:
@@ -19,7 +19,7 @@ func _initialize() -> void:
 	var em: Node = root.get_node("ExpeditionManager")
 	em.call("start_stage_expedition", 1, 1)
 	em.set("node_index", 0); em.set("contract_prompted_for_node", 0); em.set("battles_cleared", 0)
-	(em.get("nodes") as Array)[0]["enemyId"] = "enemy_eclipse_cantor"   # a normal node, forced to the Eclipse Cantor   # the 1-6 elite node draws Malvok or Veyrath in the game: force the Eclipse Cantor
+	(em.get("nodes") as Array)[0]["enemyId"] = "enemy_eclipse_cantor"   # a normal node, forced to the Black Tide Caller   # the 1-6 elite node draws Malvok or Veyrath in the game: force the Black Tide Caller
 	var sc: Node = load("res://scenes/battle/BattleScene.tscn").instantiate()
 	root.add_child(sc); current_scene = sc
 	var fsm: BattleFSM = null

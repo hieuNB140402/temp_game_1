@@ -1,10 +1,10 @@
-"""Valeria's state effects, on her own pixel (4.25 pt), 60 pictures a second: python -I states.py <out dir>"""
+"""Valeria's state effects, on the heroes' pixel (4.963 pt; units and cells: fxkit.py), 60 pictures a second: python -I states.py <out dir>"""
 import math, sys
 from pathlib import Path
 import numpy as np
 from PIL import Image
 sys.path.insert(0, str(Path(__file__).parent))
-from fxkit import Frame, save  # noqa: E402
+from fxkit import Frame, Z, cells, grain_of, save  # noqa: E402
 WHITE, STEEL, GREY = (255, 250, 244), (196, 200, 214), (120, 122, 142)
 GOLD, EMBER = (255, 214, 120), (190, 110, 44)
 HOT, RED, CRIM, WINE = (255, 170, 150), (226, 40, 52), (160, 20, 36), (84, 12, 28)
@@ -54,11 +54,11 @@ def glide_dust():
         u = k / 16; P.append((ox + 21 - back * u + rng.uniform(-1, 1), 0.012 + 0.16 * u, rng.uniform(-3, 6), rng.uniform(2, 6), rng.uniform(0.55, 1.2)))
     P += [(ox - 22 - back + rng.uniform(-3, 2), 0.085, -rng.uniform(5, 18), rng.uniform(2, 7), rng.uniform(0.7, 1.4)) for _ in range(8)]
     S = [(0.03 + 0.012 * k, rng.uniform(18, 46), rng.uniform(26, 52)) for k in range(6)]
-    grain = rng.random((H, W)); shades = []
+    grain = grain_of(rng, H, W); shades = []
     for k, (dx, born, life, dim, lit, alpha) in enumerate(((0.0, 0.0, 0.30, (58, 52, 66), (150, 146, 160), 150), (-9.0, 0.03, 0.32, (92, 18, 34), (222, 66, 72), 170))):
-        a = np.asarray(Image.open(Path(__file__).parent / f"shade_{k}.png")); on = np.zeros((H, W), bool); tone = np.zeros((H, W))
-        y0, x0 = int(gy) - 78 - 2, int(ox + dx) - 37 - 8; h, w = a.shape[:2]; h = min(h, H - y0)
-        on[y0:y0 + h, x0:x0 + w] = a[:h, :, 3] > 0; tone[y0:y0 + h, x0:x0 + w] = a[:h, :, :3].mean(2) / 255
+        a = np.asarray(Image.open(Path(__file__).parent / f"shade_{k}.png")); on = np.zeros((cells(H), cells(W)), bool); tone = np.zeros(on.shape)
+        y0, x0 = round((gy - 102) / Z), round((ox + dx - 45) / Z); a = a[max(0, -y0):]; y0 = max(0, y0); h, w = a.shape[:2]; h = min(h, on.shape[0] - y0); w = min(w, on.shape[1] - x0)
+        on[y0:y0 + h, x0:x0 + w] = a[:h, :w, 3] > 0; tone[y0:y0 + h, x0:x0 + w] = a[:h, :w, :3].mean(2) / 255
         inner = on & np.roll(on, 1, 0) & np.roll(on, -1, 0) & np.roll(on, 1, 1) & np.roll(on, -1, 1)
         shades.append((born, life, on, inner, tone, dim, lit, alpha, ox + dx))
     for i in range(33):
@@ -156,14 +156,14 @@ def knee_dust():
 def ember_fall():
     """From the moment the sword is planted a few red embers drip from the blade to the floor; when she comes apart, from the feet up, they pour off
     her, are carried up and back, and go out."""
-    rng = np.random.default_rng(47); W, H, ox, gy = 110, 110, 62.0, 104.0; out = []; T0 = 0.34; P = []
-    for k in range(16):   # along the blade: (12, -34) at the guard to (26, 0) at the point
-        u = rng.random(); P.append((rng.uniform(0.05, 1.0), ox + 11 + 15 * u, gy - 34 + 34 * u, rng.uniform(-3, 3), rng.uniform(4, 10), rng.uniform(0.5, 0.9), 0.62, 1))
+    rng = np.random.default_rng(47); W, H, ox, gy = 126, 110, 62.0, 104.0; out = []; T0 = 0.34; P = []
+    for k in range(16):   # along the blade: (12, -26) at the guard to (57, 0) at the point
+        u = rng.random(); P.append((rng.uniform(0.05, 1.0), ox + 12 + 44 * u, gy - 26 + 26 * u, rng.uniform(-3, 3), rng.uniform(4, 10), rng.uniform(0.5, 0.9), 0.62, 1))
     for k in range(230):
         y = rng.random() ** 0.9 * 50; x = rng.normal(0, 9) - 3 + (rng.uniform(-22, 16) if y < 14 else 0); born = 0.98 - T0 + 0.60 * (y / 52) + rng.uniform(-0.03, 0.10)
         P.append((born, ox + x, gy - y, rng.uniform(-34, -4), -rng.uniform(16, 62), rng.uniform(0.3, 0.75), rng.choice((0.5, 0.62, 0.9, 1.15)), 0))
     for k in range(12):   # a few off the sword, which stays behind (RigFx keeps the blade out of the ash)
-        u = rng.random(); P.append((1.02 - T0 + 0.42 * (1 - u) + rng.uniform(0, 0.08), ox + 11 + 15 * u, gy - 34 + 34 * u, rng.uniform(-24, 2), -rng.uniform(10, 48), rng.uniform(0.3, 0.6), 0.62, 0))
+        u = rng.random(); P.append((1.02 - T0 + 0.42 * (1 - u) + rng.uniform(0, 0.08), ox + 12 + 44 * u, gy - 26 + 26 * u, rng.uniform(-24, 2), -rng.uniform(10, 48), rng.uniform(0.3, 0.6), 0.62, 0))
     for i in range(116):
         t = i / 60; f = Frame(W, H)
         for born, x, y, vx, vy, life, r, drip in P:

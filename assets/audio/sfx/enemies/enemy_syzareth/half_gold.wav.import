@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/half_gold.wav-62c73bdc44a55c4a8c429e40f65406e
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

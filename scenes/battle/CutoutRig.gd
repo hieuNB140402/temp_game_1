@@ -28,9 +28,7 @@ var _carry: String = ""   # look carried from a skill clip into the telegraph / 
 var _anims: Dictionary = {}
 var _joints: Dictionary = {}
 var _sprites: Dictionary = {}
-var _rest: Dictionary = {}
-var _cur: Dictionary = {}    # part -> last applied [dx, dy, rot, sx, sy]
-var _from: Dictionary = {}   # pose captured when the current animation started
+var _pose: RigPose = null    # where the joints are at a time of a clip
 var _blend_dur: float = 0.0
 var _blend_t: float = 0.0
 
@@ -45,8 +43,8 @@ func load_rig(json_path: String) -> bool:
 	var pivots: Dictionary = {}
 	for p: Variant in parts:
 		pivots[str((p as Dictionary)["name"])] = _v2((p as Dictionary)["pivot"])
+	var rests: Dictionary = {"": Vector2.ZERO}
 	_joints[""] = self
-	_rest[""] = Vector2.ZERO
 	for _pass: int in range(4):   # parents may be listed after their children: create joints until all exist
 		for p: Variant in parts:
 			var d: Dictionary = p as Dictionary
@@ -68,9 +66,10 @@ func load_rig(json_path: String) -> bool:
 			_joints[pname] = joint
 			_sprites[pname] = spr
 			_z_rest[pname] = spr.z_index
-			_rest[pname] = rest
+			rests[pname] = rest
 	if _joints.size() != parts.size() + 1:
 		return false
+	_pose = RigPose.new(_joints, rests, meta.get("hidden", []) as Array)
 	if meta.has("blade") and _joints.has("blade"):
 		fx = RigFx.new()
 		add_child(fx)
@@ -124,8 +123,7 @@ func play(anim_name: String, blend: float = 0.1) -> void:
 		_carry = str(prev["carry"])
 	elif anim_name == "idle":
 		_carry = ""
-	_from = _cur.duplicate(true)
-	_blend_dur = blend if not _from.is_empty() else 0.0
+	_blend_dur = blend if _pose.start() else 0.0
 	_blend_t = 0.0
 	current = anim_name
 	time = 0.0
@@ -190,45 +188,17 @@ func evaluate(t: float) -> void:
 	var a: Dictionary = _anims.get(current, {}) as Dictionary
 	var dur: float = maxf(0.001, float(a.get("duration", 1.0)))
 	var looped: bool = bool(a.get("loop", false))
-	var xf: Dictionary = {}   # part -> [dx, dy, rot_deg, sx, sy]
-	for tr: Variant in a.get("tracks", []):
-		var track: Dictionary = tr as Dictionary
-		var part: String = str(track.get("part", ""))
-		var v: Array = xf.get(part, [0.0, 0.0, 0.0, 1.0, 1.0]) as Array
-		if track.has("keys"):
-			v = _sample(track["keys"] as Array, t, dur, looped, v)
-		if track.has("wave"):
-			var w: Dictionary = track["wave"] as Dictionary
-			var s: float = sin(TAU * (t / dur * float(w.get("harm", 1.0)) + float(w.get("phase", 0.0))))
-			v[0] = float(v[0]) + float(w.get("dx", 0.0)) * s
-			v[1] = float(v[1]) + float(w.get("dy", 0.0)) * s
-			v[2] = float(v[2]) + float(w.get("rot", 0.0)) * s
-			v[3] = float(v[3]) + float(w.get("sx", 0.0)) * s
-			v[4] = float(v[4]) + float(w.get("sy", 0.0)) * s
-		xf[part] = v
 	var w: float = 1.0
 	if _blend_dur > 0.0 and _blend_t < _blend_dur:
 		var u: float = _blend_t / _blend_dur
 		w = u * u * (3.0 - 2.0 * u)
-	for part: Variant in _joints.keys():
-		var j: Node2D = _joints[part] as Node2D
-		var v: Array = xf.get(part, [0.0, 0.0, 0.0, 1.0, 1.0]) as Array
-		if w < 1.0 and _from.has(part):
-			var f: Array = _from[part] as Array
-			var m: Array = []
-			for c: int in range(5):
-				m.append(lerpf(float(f[c]), float(v[c]), w))
-			v = m
-		_cur[part] = v
-		j.position = (_rest[part] as Vector2) + Vector2(float(v[0]), float(v[1]))
-		j.rotation = deg_to_rad(float(v[2]))
-		j.scale = Vector2(float(v[3]), float(v[4]))
+	_pose.put(current, a, t, dur, looped, w)
 	RigZ.apply(self, a, t)   # timed draw order ("zt") and default-hidden parts (rig.json "hidden")
 	if efx != null:
 		var ep: Dictionary = {}
 		var et: Dictionary = a.get("fx", {}) as Dictionary
 		for k: Variant in et.keys():
-			ep[k] = float(_sample(et[k] as Array, t, dur, looped, [])[0])
+			ep[k] = RigPose.value(et[k] as Array, t, dur, looped)
 		efx.apply(ep)
 	if fx != null:
 		var tracks: Dictionary = a.get("fx", {}) as Dictionary
@@ -236,58 +206,9 @@ func evaluate(t: float) -> void:
 		var lk: Dictionary = RigFx.LOOKS.get(look, {}) as Dictionary
 		var params: Dictionary = (lk.get("p", {}) as Dictionary).duplicate()   # the buff / carried look first, the clip's own fx on top
 		for k: Variant in tracks.keys():
-			params[k] = float(_sample(tracks[k] as Array, t, dur, looped, [])[0])
+			params[k] = RigPose.value(tracks[k] as Array, t, dur, looped)
 		var ramp: String = str(a.get("ramp", "fire")) if (tracks.has("heat") or lk.is_empty()) else str(lk["ramp"])   # a clip without `heat` keeps the katana's look
 		fx.apply(params, ramp, not params.is_empty())
-
-
-func _sample(keys: Array, t: float, dur: float, looped: bool, base: Array) -> Array:
-	var n: int = keys.size()
-	var i: int = 0
-	while i < n - 1 and t >= float((keys[i + 1] as Array)[0]):
-		i += 1
-	var k0: Array = _fill(keys[i] as Array)
-	var k1: Array
-	var t1: float
-	if i >= n - 1:
-		if not looped:
-			return k0.slice(1, 6)
-		k1 = _fill(keys[0] as Array)
-		t1 = float(k1[0]) + dur
-	else:
-		k1 = _fill(keys[i + 1] as Array)
-		t1 = float(k1[0])
-	var t0: float = float(k0[0])
-	var u: float = clampf((t - t0) / maxf(0.0001, t1 - t0), 0.0, 1.0)
-	u = _ease(u, str(k1[6]))
-	var out: Array = []
-	for c: int in range(1, 6):
-		out.append(lerpf(float(k0[c]), float(k1[c]), u))
-	return out
-
-
-func _fill(k: Array) -> Array:
-	var out: Array = [0.0, 0.0, 0.0, 0.0, 1.0, 1.0, "s"]
-	var slot: int = 0
-	for v: Variant in k:   # numbers fill t, dx, dy, rot, sx, sy in order; a string anywhere is the ease
-		if typeof(v) == TYPE_STRING:
-			out[6] = v
-		elif slot < 6:
-			out[slot] = float(v)
-			slot += 1
-	return out
-
-
-func _ease(u: float, kind: String) -> float:
-	match kind:
-		"l": return u
-		"i": return u * u * u
-		"o": return 1.0 - pow(1.0 - u, 3.0)
-		"b":
-			var c1: float = 1.70158
-			var c3: float = c1 + 1.0
-			return 1.0 + c3 * pow(u - 1.0, 3.0) + c1 * pow(u - 1.0, 2.0)
-	return u * u * (3.0 - 2.0 * u)
 
 
 func _v2(a: Variant) -> Vector2:

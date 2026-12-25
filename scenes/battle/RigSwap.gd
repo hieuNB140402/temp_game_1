@@ -19,7 +19,9 @@ static func apply(rig: CutoutRig, clip: Dictionary, t: float) -> void:
 			if t + 0.0001 < float((k as Array)[0]): break
 			shown = str((k as Array)[1])
 		for part: Variant in swaps[slot] as Array:
-			rig.sprite(str(part)).self_modulate.a = 1.0 if str(part) == shown else 0.0   # not "visible": an effect may ride on the slot's own picture
+			var spr: Sprite2D = rig.sprite(str(part))
+			var a: float = 1.0 if str(part) == shown else 0.0
+			if spr.self_modulate.a != a: spr.self_modulate.a = a   # not "visible": an effect may ride on the slot's own picture
 	if rig.meta.has("ash"): _ash(rig, clip, t)
 
 
@@ -36,7 +38,7 @@ static func _ash(rig: CutoutRig, clip: Dictionary, t: float) -> void:
 		mat.set_shader_parameter("bottom", float(a["bottom"]))
 		for i: int in range(3): mat.set_shader_parameter("edge_%d" % i, Color(str((a["edge"] as Array)[i])))
 		rig.set_meta("ash_mat", mat)
-	var amount: float = float(rig._sample(keys, t, 1.0, false, [])[0]) if not keys.is_empty() else 0.0
+	var amount: float = RigPose.value(keys, t, 1.0, false) if not keys.is_empty() else 0.0
 	mat.set_shader_parameter("amount", amount)
 	for p: Variant in rig.meta.get("parts", []) as Array:
 		rig.sprite(str((p as Dictionary)["name"])).material = mat if amount > 0.0 else null

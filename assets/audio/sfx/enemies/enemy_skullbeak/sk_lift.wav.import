@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/sk_lift.wav-70b1d13e48ef7865d9ec0c373487a550.
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

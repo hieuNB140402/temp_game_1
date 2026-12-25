@@ -3,4 +3,5 @@
 set -e; PY=$1; W=$2; H=$(cd "$(dirname "$0")" && pwd); P=$3; N=enemy_eclipsed_knight; mkdir -p "$W/vfx" "$P/assets/sprites/units/$N/rig" "$P/assets/sprites/vfx/$N"
 $PY -I "$H/rig/tools/build_knight.py" "$H/source" "$P/assets/sprites/units/$N/rig"; rm -f "$P/assets/sprites/units/$N/rig/"_*
 for f in flames state_fx atk_vanguard atk_claw atk_eclipse; do $PY -I "$H/fx/$f.py" "$W/vfx" > /dev/null; done
+$PY -I "$H/fx/swallow.py" "$W/vfx" "$P/assets/sprites/units/$N/rig" > /dev/null   # needs the rig just built
 $PY -I "$H/fx/pack.py" "$W/vfx"; cp -r "$W/vfx/." "$P/assets/sprites/vfx/$N/"

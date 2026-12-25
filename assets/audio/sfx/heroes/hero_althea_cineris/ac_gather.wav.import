@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/ac_gather.wav-31a9ca0aca9e987332cd9e1d60cd873
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

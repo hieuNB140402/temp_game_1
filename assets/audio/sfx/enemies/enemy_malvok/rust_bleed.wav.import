@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/rust_bleed.wav-b519affab9fdae1f55aafc8b797aa9
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/sk_deathcry.wav-6ed24e27acffff7d22fba83112408
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

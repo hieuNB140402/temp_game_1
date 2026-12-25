@@ -48,7 +48,7 @@ func _turn(atk: Dictionary, plan: String, sid: String = "") -> Array[int]:
 		var at_blow: bool = not hit.has("clip") or rv.rig.current == str(hit["clip"])
 		if not at_blow and fsm.hit_index + 1 < (atk["hits"] as Array).size():   # the next blow's clip may take over right after this one (the Skullbeak's third dive, 20 ms)
 			var nx: Dictionary = (fsm.active_attack["hits"] as Array)[fsm.hit_index + 1] as Dictionary
-			at_blow = nx.has("clip") and rv.rig.current == str(nx["clip"]) and absf(float(nx["impactTimeMs"]) - rv.hit_time(str(nx["clip"])) * 1000.0 - float(hit["impactTimeMs"])) <= 34.0
+			at_blow = nx.has("clip") and rv.rig.current == str(nx["clip"]) and (str(atk.get("approach", "")) == "none" or absf(float(nx["impactTimeMs"]) - rv.hit_time(str(nx["clip"])) * 1000.0 - float(hit["impactTimeMs"])) <= 34.0)   # a caster whose wave is on its way may already swing for the next one (the Black Tide Caller)
 		out.append(roundi(hud.enemy_actor.position.x - hud.hero_actor._home_pos.x) if at_blow else NOT_AT_IT)
 		var c: String = plan[mini(done, plan.length() - 1)]
 		if c in ["P", "R"] and not bool(hit.get("canParry", true)): c = "D"

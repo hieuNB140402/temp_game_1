@@ -1,7 +1,12 @@
 """Valeria's clips: each is (seconds, loop, pose at time t); build_valeria.py solves and bakes them at 60 keys a second."""
 import math
 
-from valeria_pose import solve
+from cells64 import U
+from edits import HANDS_UP
+from sword import LONG
+from valeria_pose import JOINTS, solve
+
+(GX, GY), (TX, TY), (HX, HY) = JOINTS["blade"][1], JOINTS["torso"][1], U(*HANDS_UP)   # grip, waist, and the grip with both arms up
 
 
 def wave(t, period, lag=0.0):
@@ -189,14 +194,14 @@ def _track(t, keys):
 
 
 def _planted(t):
-    lean = _track(t, ((PLANT, 82.0), (0.42, 79.0), (0.58, 80.5), (KNEEL, 63.0), (0.92, 65.0), (END, 64.0)))
-    q = math.radians(lean); grip = (63.5 - 39.6 * math.cos(q), 78.6 - 39.6 * math.sin(q))
+    lean = _track(t, ((PLANT, 50.0), (0.42, 47.0), (0.58, 48.5), (KNEEL, 27.0), (0.92, 29.0), (END, 28.0)))
+    q = math.radians(lean); grip = (94.0 - LONG * math.cos(q), 78.6 - LONG * math.sin(q))
     if t < PLANT:   # the swing: from the guard, thrown back by the blow, over the front and down
         u = _smooth(t, 0.09, PLANT) ** 1.5; jolt = math.sin(math.pi * min(1.0, t / 0.2))
-        start = (50 - 6.0 * jolt * (1 - u), 35.3 + 1.0 * jolt * (1 - u)); lift = 5.0 * math.sin(math.pi * u)
-        return ((start[0] + (grip[0] - start[0]) * u - 50) / _R, (start[1] + (grip[1] - start[1]) * u - lift - 35.3) / _R, 16.0 * jolt * (1 - u) + (lean + 49.9) * u)
+        start = (GX - 6.0 * jolt * (1 - u), GY + 1.0 * jolt * (1 - u)); lift = 5.0 * math.sin(math.pi * u)
+        return ((start[0] + (grip[0] - start[0]) * u - GX) / _R, (start[1] + (grip[1] - start[1]) * u - lift - GY) / _R, 16.0 * jolt * (1 - u) + (lean + 49.9) * u)
     s = t - PLANT; shake = 2.2 * math.sin(s * 95) * math.exp(-12 * s)
-    return ((grip[0] - 50) / _R, (grip[1] - 35.3) / _R, lean + 49.9 + shake)
+    return ((grip[0] - GX) / _R, (grip[1] - GY) / _R, lean + 49.9 + shake)
 
 
 def _fall(t):
@@ -265,7 +270,7 @@ def _wave(t, beats, end):
 
 
 # Veyr Strike, the basic attack: half a step in, a two-handed cut from high over the right shoulder down across the front, and back to the guard.
-STRIKE, STRIKE_RUN, STRIKE_STOP = 0.98, (0.07, 0.29, 0.53, 0.74), 188.0
+STRIKE, STRIKE_RUN, STRIKE_STOP = 0.98, (0.07, 0.29, 0.53, 0.74), 222.0
 
 
 def _strike_loose(t):
@@ -275,8 +280,8 @@ def _strike_loose(t):
 
 
 _COIL = {"hips": (-0.8, 1.4, 2.0), "torso": 5.0, "blade": (-2.0, 1.0, -12.0)}
-_RUSH = {"hips": (1.4, 1.4, 4.0), "torso": 9.0, "head": -5.0, "blade": (-0.6, -8.4, -58.0), "shrug_n": (-0.4, -1.0), "shrug_f": (0.3, -1.0), "tasset_n": 6.0, "tasset_f": -8.0}
-_HIGH = {"hips": (0.4, 0.4, 2.0), "torso": -1.5, "head": 2.0, "blade": (0.4, -13.2, -82.0), "shrug_n": (-0.6, -1.8), "shrug_f": (0.2, -1.8), "tasset_f": -6.0}
+_RUSH = {"hips": (1.4, 1.4, 4.0), "torso": 9.0, "head": -5.0, "blade": (3.8, -7.4, -54.0), "shrug_n": (-0.4, -1.0), "shrug_f": (0.3, -1.0), "tasset_n": 6.0, "tasset_f": -8.0}
+_HIGH = {"hips": (0.4, 0.4, 2.0), "torso": -1.5, "head": 2.0, "blade": (4.4, -12.4, -80.0), "shrug_n": (-0.6, -1.8), "shrug_f": (0.2, -1.8), "tasset_f": -6.0}
 _LAND = {"hips": (1.6, 1.8, 5.0), "torso": 13.0, "head": -4.0, "blade": (7.4, -0.6, 48.0), "shrug_n": (1.2, 0.2), "shrug_f": (1.2, 0.2), "tasset_f": -10.0, "tasset_n": 4.0}
 _THRU = {"hips": (1.8, 2.6, 6.0), "torso": 17.0, "head": -6.0, "blade": (5.2, 6.2, 92.0), "shrug_n": (1.4, 0.8), "shrug_f": (1.2, 0.8), "tasset_f": -10.0, "tasset_n": 4.0}
 _AWAY = {"hips": (-0.6, 2.0, 0.0), "torso": 4.0, "blade": (-1.8, 4.6, 38.0), "tasset_n": 4.0, "tasset_f": -3.0}
@@ -286,7 +291,7 @@ strike = keyed([(0.0, {}, ""), (0.07, _COIL, "out"), (0.20, _RUSH, ""), (0.30, _
 
 # The counter, right after a parry: the sword is already thrown out, she draws it flat to her right shoulder, steps in and cuts across.
 # BattleThemeHelper._rig_counter moves the body: COUNTER_STEP = (start, secs, how far from the enemy she stops), then 0.30 s, then home in 0.22 s.
-COUNTER, COUNTER_STEP, COUNTER_WAY = 0.80, (0.07, 0.14, 196.0), 173.0 / 4.254 * 60 / 70
+COUNTER, COUNTER_STEP, COUNTER_WAY = 0.80, (0.07, 0.14, 230.0), 139.0 / 4.254 * 60 / 70
 
 
 def _inroad(t):
@@ -334,7 +339,7 @@ nib = keyed([(0.0, {}, ""), (0.13, _AIM, "out"), (0.19, {**_AIM, "hips": (-2.4, 
 
 
 # Riposte Cut, 1 AP: the sword laid back over the right shoulder while she darts in, then one flat cut too quick to see, the skirts thrown behind her.
-RIPOSTE, RIPOSTE_RUN, RIPOSTE_STOP = 0.88, (0.06, 0.24, 0.48, 0.70), 192.0
+RIPOSTE, RIPOSTE_RUN, RIPOSTE_STOP = 0.88, (0.06, 0.24, 0.48, 0.70), 226.0
 RIPOSTE_FOLD = (0.09, 0.225)   # the left forearm lies across the chest while the hilt is at the right shoulder
 
 
@@ -376,7 +381,7 @@ scarlet = keyed([(0.0, {}, ""), (0.15, _TRAIL, "out"), (0.245, _TRAIL_IN, ""), (
 
 # Tendon Slice, 2 AP: a low dash to the enemy's feet, the sword trailing; one graze up from the stones, then the edge is hooked and dragged home as she
 # springs away. The second cut is the blow (impactMs).
-TENDON, TENDON_RUN, TENDON_STOP = 1.12, (0.06, 0.24, 0.60, 0.83), 196.0
+TENDON, TENDON_RUN, TENDON_STOP = 1.12, (0.06, 0.24, 0.60, 0.83), 230.0
 TENDON_FOLD = (0.08, 0.232)
 
 
@@ -399,13 +404,13 @@ def reached(base, arm, blade=None, out=23.3):
     """`base` with her right arm held straight at `arm` degrees on the screen (0 = level toward the enemy, + = down) and the sword at `blade` degrees;
     no `blade` = the sword goes on in the arm's own line."""
     x, y, _ = _solved(base)["upper_n"]; a = math.radians(arm)
-    return {**base, "blade": ((x + math.cos(a) * out - 50) / GROWN, (y + math.sin(a) * out - 35.3) / GROWN, (arm if blade is None else blade) + 49.9)}
+    return {**base, "blade": ((x + math.cos(a) * out - GX) / GROWN, (y + math.sin(a) * out - GY) / GROWN, (arm if blade is None else blade) + 49.9)}
 
 
 def overhead(base, blade):
     """`base` with both hands over her head, where the pictures raise_n_up / raise_f_up end."""
-    x, y, a = _solved(base)["torso"]; a = math.radians(a); u, v = 39.6 - 38.5, 1.6 - 38
-    return {**base, "blade": ((x + u * math.cos(a) - v * math.sin(a) - 50) / GROWN, (y + u * math.sin(a) + v * math.cos(a) - 35.3) / GROWN, blade + 49.9)}
+    x, y, a = _solved(base)["torso"]; a = math.radians(a); u, v = HX - TX, HY - TY
+    return {**base, "blade": ((x + u * math.cos(a) - v * math.sin(a) - GX) / GROWN, (y + u * math.sin(a) + v * math.cos(a) - GY) / GROWN, blade + 49.9)}
 
 
 # the graze goes on up until the sword stands high over the enemy, then arm and sword come down together as one straight line
@@ -444,7 +449,7 @@ def lifted(up, a, b, start=0.0, end=0.0):
 
 # Twin Fang, 3 AP: she runs in with the sword over her head, brings it down across the enemy and, before it is drawn back, whips the point up again on the
 # other slant. The rising cut is the blow (impactMs).
-FANG, FANG_RUN, FANG_STOP = 1.10, (0.06, 0.25, 0.68, 0.90), 200.0
+FANG, FANG_RUN, FANG_STOP = 1.10, (0.06, 0.25, 0.68, 0.90), 234.0
 FANG_UP, FANG_LONG = ((0.075, 0.2645), (0.5425, 0.66)), 0.78
 
 
@@ -466,7 +471,7 @@ twin = keyed([(0.0, {}, ""), (0.074, {"hips": (0.0, 1.2, 0.0), "torso": 2.0, "bl
 
 # Iron Breaker, 3 AP: the hilt gripped over her head while the blade takes light, half a breath of stillness, then a lunge and one heavy chop straight
 # down in front of her; the sword stays in the stones before she pulls it free.
-IRON, IRON_RUN, IRON_STOP = 1.20, (0.33, 0.45, 0.82, 1.04), 200.0
+IRON, IRON_RUN, IRON_STOP = 1.20, (0.33, 0.45, 0.82, 1.04), 234.0
 IRON_UP, IRON_LONG = ((0.0855, 0.4685),), 0.94
 
 
@@ -487,8 +492,8 @@ _DOWN = {"hips": (2.6, 18.8, 0.0), "torso": 38.0, "head": -26.0, "cap_n": 1.0, "
 
 def laid(base, slope, out=24.6, floor=78.2):
     """`base` with the whole sword down on the stones, sloping `slope` degrees from the hilt to the point, her right arm straight to it."""
-    x, y, _ = _solved(base)["upper_n"]; a = math.radians(slope); gy = floor - 39.6 * math.sin(a); dy = min(out - 1.0, gy - y)
-    return {**base, "blade": ((x + math.sqrt(out * out - dy * dy) - 50) / GROWN, (gy - 35.3) / GROWN, slope + 49.9)}
+    x, y, _ = _solved(base)["upper_n"]; a = math.radians(slope); gy = floor - LONG * math.sin(a); dy = min(out - 1.0, gy - y)
+    return {**base, "blade": ((x + math.sqrt(out * out - dy * dy) - GX) / GROWN, (gy - GY) / GROWN, slope + 49.9)}
 
 
 iron = keyed([(0.0, {}, ""), (0.084, {"hips": (0.0, 1.4, 0.0), "torso": 2.0, "blade": (-1.0, -5.0, -22.0)}, "in"), (0.088, overhead(_HEAVE, -72.0), "line"), (0.17, overhead(_HEAVE, -98.0), "out"),
@@ -499,7 +504,7 @@ iron = keyed([(0.0, {}, ""), (0.084, {"hips": (0.0, 1.4, 0.0), "torso": 2.0, "bl
 
 # Bleeding Barrage, 4 AP: she sinks back, shoots in and drives the stab home with her whole weight; tears the sword out to the hip and rips it round level; stretches
 # up over her head and brings the third down so hard that the cut leaves the blade. Long gathers, strikes of two or three pictures, and a dead stop after each.
-BARRAGE, BARRAGE_RUN, BARRAGE_STOP = 1.42, (0.115, 0.235, 1.05, 1.27), 238.0
+BARRAGE, BARRAGE_RUN, BARRAGE_STOP = 1.42, (0.115, 0.235, 1.05, 1.27), 272.0
 BARRAGE_FOLD, BARRAGE_UP, BARRAGE_LONG = (0.395, 0.513), ((0.673, 0.8045),), 1.12
 
 
@@ -550,7 +555,7 @@ lance = keyed([(0.0, {}, ""), (0.11, _CHARGE, "out"), (0.36, {**_CHARGE, "hips":
 
 # Blood Harvest, 5 AP: up against the enemy one wide cut from over her head to the stones, the sword laid out past him like a scythe, then hauled back to her hip
 # through his body as she springs away. At home the red light she has reaped comes to the raised blade.
-REAP, REAP_RUN, REAP_STOP = 1.50, (0.07, 0.25, 0.655, 0.85), 206.0
+REAP, REAP_RUN, REAP_STOP = 1.50, (0.07, 0.25, 0.655, 0.85), 240.0
 REAP_UP, REAP_LONG = ((0.0855, 0.3645),), 0.612
 
 
@@ -572,7 +577,7 @@ reap = keyed([(0.0, {}, ""), (0.084, {"hips": (0.0, 1.6, 0.0), "torso": 2.0, "bl
 
 # Guillotine Edge, 5 AP: close in, a deep crouch, then straight up off the ground before the enemy, sword over her head; she hangs there while the edge catches fire,
 # and comes down with everything, on one knee, the whole blade on the stones.
-GUILL, GUILL_RUN, GUILL_STOP = 1.46, (0.06, 0.22, 1.08, 1.29), 206.0
+GUILL, GUILL_RUN, GUILL_STOP = 1.46, (0.06, 0.22, 1.08, 1.29), 240.0
 GUILL_UP, GUILL_LONG, GUILL_HIGH = ((0.2655, 0.6325),), 1.16, 22.0 / GROWN
 
 
@@ -606,7 +611,7 @@ guill = keyed([(0.0, {}, ""), (0.08, _SKULK, "out"), (0.20, {**_SKULK, "hips": (
 
 # Scarlet Storm, 6 AP: she shoots in and never lets go: two stabs, one high and one low; sinks and tears the sword up through the enemy until it stands over her head;
 # lets it fall behind her hip, where it drinks light, and rips it round level so hard that the ring leaves the blade.
-STORM, STORM_RUN, STORM_STOP = 1.35, (0.08, 0.195, 0.98, 1.2), 232.0
+STORM, STORM_RUN, STORM_STOP = 1.35, (0.08, 0.195, 0.98, 1.2), 266.0
 STORM_FOLDS, STORM_UP, STORM_LONG = ((0.394, 0.482), (0.651, 0.747)), ((0.538, 0.651),), 1.04
 
 
@@ -634,7 +639,7 @@ storm = keyed([(0., {}, ""), (0.06, _SINK, "out"), (0.09, {**_SINK, "torso": -5.
 
 # Veyr's Judgment, 7 AP: on the spot she draws the sword behind her hip until it flashes red and gold; one shot forward ends in the level cut; half a step back
 # with the second, from over her head; then home, the sword upright before her, and only there do the cuts go off.
-JUDGE, JUDGE_RUN, JUDGE_STOP = 1.66, (0.335, 0.408, 0.85, 1.01), 232.0
+JUDGE, JUDGE_RUN, JUDGE_STOP = 1.66, (0.335, 0.408, 0.85, 1.01), 266.0
 JUDGE_FOLD, JUDGE_UP, JUDGE_LONG, JUDGE_AT = (0.08, 0.385), ((0.549, 0.6585),), 0.90, 1.20
 
 
@@ -657,7 +662,7 @@ judge = keyed([(0.0, {}, ""), (0.13, _WAIT, "out"), (0.325, {**_WAIT, "hips": (-
 
 # Sovereign Execution, the ultimate: she sinks and shoots through on one level line; tears the sword up until it stands over her head; goes up after it and brings the
 # sky down with it; then far back home, the point set lightly into the air and jerked aside: every Mark on the enemy goes off.
-REIGN, REIGN_RUN, REIGN_STOP = 4.02, (0.375, 0.445, 1.66, 1.88), 220.0
+REIGN, REIGN_RUN, REIGN_STOP = 4.02, (0.375, 0.445, 1.66, 1.88), 254.0
 REIGN_FOLDS, REIGN_UP, REIGN_LONG, REIGN_AT, REIGN_LAG = ((0.605, 0.727), (3.229, 3.84)), ((0.783, 1.3125), (1.9515, 2.6615)), ((0.727, 1.86), (2.6615, 3.06)), 3.24, 0.68   # LAG: the leap is Guillotine Edge's, that much later
 
 
@@ -737,7 +742,7 @@ CLIPS = {
     "parry_dodge": (DODGE, False, dodge, {"blend": 0.0, "swap": whole(0.02, 0.44)}),
     "parry": (PARRY, False, parry, {"blend": 0.0, "swap": whole(0.02, 0.43)}),
     "defeated": (END, False, defeat, {"blend": 0.03, "swap": {**{n: [[0.0, n], [0.02, n + "_w"]] for n in ("torso", "hips", "upper_n")}, "head": [[0.0, "head_hurt"], [0.62, "head_shut"]], "thigh_f": [[0.0, "thigh_f"], [0.02, "thigh_f_w"], [0.775, "thigh_f_up"]], "shin_f": [[0.0, "shin_f"], [0.775, "shin_f_up"]],
-                                               "thigh_n": [[0.0, "thigh_n"], [0.02, "thigh_n_w"], [0.68, "thigh_n_down"]], "shin_n": [[0.0, "shin_n"], [0.02, "shin_n_w"], [0.68, "shin_n_down"]]}, "upright": {"thigh_f_up": 115.6},
+                                               "thigh_n": [[0.0, "thigh_n"], [0.02, "thigh_n_w"], [0.68, "thigh_n_down"]], "shin_n": [[0.0, "shin_n"], [0.02, "shin_n_w"], [0.68, "shin_n_down"]]}, "upright": {},
                                       "fx": {"fade": [[0.0, 0.0, "l"], [ASH[0], 0.0, "l"], [ASH[1], 1.0, "l"]]}}),
     "counter": (COUNTER, False, counter, {"blend": 0.0, "swap": whole(0.0, 0.72, fore_f=[[0.0, "fore_f"], [ACROSS[0], "fore_f_across"], [ACROSS[1], "fore_f"]])}),
     "veyr_strike": (STRIKE, False, strike, {"blend": 0.03, "swap": whole(0.04, 0.84)}),
@@ -749,14 +754,14 @@ CLIPS = {
         upper_n=[[0.0, "upper_n"], [0.04, "upper_n_w"], [TENDON_UP[0], "upper_n_none"], [TENDON_UP[1], "upper_n_w"], [1.00, "upper_n"]],
         **{n: [[0.0, n], [TENDON_UP[0], n + "_none"], [TENDON_UP[1], n]] for n in ("fore_n", "pauldron_n", "upper_f", "pauldron_f")}, **{n: [[0.0, n], [TENDON_UP[0], n + "_up"], [TENDON_UP[1], n]] for n in ("raise_n", "raise_f")})}),
     "twin_fang": (FANG, False, twin, {"blend": 0.03, "swap": whole(0.04, 0.98, **lifted(FANG_UP, 0.26, FANG_LONG, 0.04, 0.98))}),
-    "iron_breaker": (IRON, False, iron, {"blend": 0.03, "swap": whole(0.04, 1.10, blade=[[0.0, "blade"], [0.12, "blade_heat1"], [0.16, "blade_heat2"], [0.20, "blade_heat3"], [0.24, "blade_heat4"], [0.28, "blade_heat5"], [0.31, "blade_heat6"], [0.34, "blade_gold"], [0.37, "blade_heat5"], [0.40, "blade_heat6"], [0.43, "blade_gold"], [0.70, "blade_heat4"], [0.75, "blade_heat2"], [0.79, "blade"]], **{n: [[0.0, n], [0.04, n + "_w"], [0.5075, up], [0.85, n + "_w"], [1.10, n]] for n, up in (("thigh_f", "thigh_f_up"), ("thigh_n", "thigh_n_down"), ("shin_n", "shin_n_down"))}, shin_f=[[0.0, "shin_f"], [0.5075, "shin_f_up"], [0.85, "shin_f"]], **lifted(IRON_UP, 0.47, IRON_LONG, 0.04, 1.10)), "upright": {"thigh_f_up": None}}),
+    "iron_breaker": (IRON, False, iron, {"blend": 0.03, "swap": whole(0.04, 1.10, blade=[[0.0, "blade"], [0.12, "blade_heat1"], [0.16, "blade_heat2"], [0.20, "blade_heat3"], [0.24, "blade_heat4"], [0.28, "blade_heat5"], [0.31, "blade_heat6"], [0.34, "blade_gold"], [0.37, "blade_heat5"], [0.40, "blade_heat6"], [0.43, "blade_gold"], [0.70, "blade_heat4"], [0.75, "blade_heat2"], [0.79, "blade"]], **{n: [[0.0, n], [0.04, n + "_w"], [0.5075, up], [0.85, n + "_w"], [1.10, n]] for n, up in (("thigh_f", "thigh_f_up"), ("thigh_n", "thigh_n_down"), ("shin_n", "shin_n_down"))}, shin_f=[[0.0, "shin_f"], [0.5075, "shin_f_up"], [0.85, "shin_f"]], **lifted(IRON_UP, 0.47, IRON_LONG, 0.04, 1.10)), "upright": {}}),
     "crimson_lance": (LANCE, False, lance, {"blend": 0.03, "swap": whole(0.04, 1.12, blade=[[0.0, "blade"], [0.12, "blade_lit1"], [0.17, "blade_lit2"], [0.22, "blade_lit3"], [0.27, "blade_lit4"], [0.31, "blade_lit5"], [0.34, "blade_lit6"], [0.37, "blade_red"],
         [0.40, "blade_lit6"], [0.455, "blade_red"], [0.52, "blade_lit3"], [0.60, "blade_lit2"], [0.70, "blade_lit1"], [0.76, "blade"]])}),
     "blood_harvest": (REAP, False, reap, {"blend": 0.03, "swap": whole(0.04, 0.93, **lifted(REAP_UP, 0.36, REAP_LONG, 0.04, 0.93), blade=[[0.0, "blade"], [0.93, "blade_lit1"], [0.97, "blade_lit2"], [1.01, "blade_lit3"], [1.05, "blade_lit4"],
         [1.09, "blade_lit5"], [1.13, "blade_red"], [1.18, "blade_lit6"], [1.22, "blade_red"], [1.28, "blade_lit3"], [1.33, "blade_lit2"], [1.38, "blade_lit1"], [1.43, "blade"]])}),
     "guillotine_edge": (GUILL, False, guill, {"blend": 0.03, "swap": whole(0.04, 1.34, blade=[[0.0, "blade"], [0.36, "blade_lit1"], [0.39, "blade_lit2"], [0.42, "blade_lit3"], [0.45, "blade_lit4"], [0.48, "blade_lit5"], [0.51, "blade_lit6"], [0.54, "blade_red"], [0.57, "blade_lit6"],
         [0.60, "blade_red"], [0.90, "blade_lit4"], [0.96, "blade_lit2"], [1.02, "blade"]], **{n: [[0.0, n], [0.04, n + "_w"], [0.665, up], [1.10, n + "_w"], [1.34, n]] for n, up in (("thigh_f", "thigh_f_up"), ("thigh_n", "thigh_n_down"), ("shin_n", "shin_n_down"))},
-        shin_f=[[0.0, "shin_f"], [0.665, "shin_f_up"], [1.10, "shin_f"]], **lifted(GUILL_UP, 0.632, GUILL_LONG, 0.04, 1.34)), "upright": {"thigh_f_up": None}}),
+        shin_f=[[0.0, "shin_f"], [0.665, "shin_f_up"], [1.10, "shin_f"]], **lifted(GUILL_UP, 0.632, GUILL_LONG, 0.04, 1.34)), "upright": {}}),
     "scarlet_storm": (STORM, False, storm, {"blend": 0.03, "swap": whole(0.04, 1.21, blade=[[0.0, "blade"], [0.6677, "blade_lit1"], [0.6813, "blade_lit2"], [0.695, "blade_lit3"], [0.7087, "blade_lit4"], [0.7223, "blade_lit5"], [0.736, "blade_red"], [0.8, "blade_lit4"], [0.8343, "blade_lit2"], [0.8748, "blade"]],
         **{**lifted(STORM_UP, 0.482, STORM_LONG, 0.04, 1.21), "fore_f": [[0.0, "fore_f"], [STORM_FOLDS[0][0], "fore_f_across"], [STORM_FOLDS[0][1], "fore_f_long"], [STORM_UP[0][0], "fore_f_none"], [STORM_FOLDS[1][0], "fore_f_across"], [STORM_FOLDS[1][1], "fore_f_long"], [STORM_LONG, "fore_f"]]})}),
     "veyrs_judgment": (JUDGE, False, judge, {"blend": 0.03, "swap": whole(0.04, 1.03, blade=[[0.0, "blade"], [0.13, "blade_lit1"], [0.152, "blade_lit2"], [0.174, "blade_lit3"], [0.196, "blade_lit4"], [0.218, "blade_lit5"], [0.24, "blade_red"], [0.262, "blade_gold"], [0.284, "blade_red"], [0.306, "blade_gold"], [0.328, "blade_red"],
@@ -765,8 +770,8 @@ CLIPS = {
     "sovereign_execution": (REIGN, False, reign, {"blend": 0.03, "swap": whole(0.04, 3.92, blade=[[0.0, "blade"], [0.12, "blade_lit1"], [0.155, "blade_lit2"], [0.19, "blade_lit3"], [0.225, "blade_lit4"], [0.26, "blade_lit5"], [0.295, "blade_red"], [0.325, "blade_lit6"], [0.355, "blade_red"],
         [1.17, "blade_gold"], [1.20, "blade_red"], [1.23, "blade_gold"], [1.26, "blade_red"], [1.28, "blade_gold"], [1.42, "blade_red"], [1.60, "blade_lit4"], [1.66, "blade_lit2"], [1.72, "blade"], [1.97, "blade_lit1"], [2.00, "blade_lit2"], [2.03, "blade_lit3"], [2.06, "blade_lit4"], [2.09, "blade_lit5"], [2.12, "blade_red"], [3.48, "blade_lit4"], [3.56, "blade_lit2"], [3.64, "blade"]],
         **{n: [[0.0, n], [0.04, n + "_w"], [_g(0.665), up], [_g(1.08), n + "_w"], [2.735, up], [3.04, n + "_w"], [3.92, n]] for n, up in (("thigh_f", "thigh_f_up"), ("thigh_n", "thigh_n_down"), ("shin_n", "shin_n_down"))}, shin_f=[[0.0, "shin_f"], [_g(0.665), "shin_f_up"], [_g(1.08), "shin_f"], [2.735, "shin_f_up"], [3.04, "shin_f"]],
-        **{**lifted(REIGN_UP, 0.727, REIGN_LONG[1][1], 0.04, 3.92), "fore_f": [[0.0, "fore_f"], [REIGN_FOLDS[0][0], "fore_f_across"], [REIGN_FOLDS[0][1], "fore_f_long"], [REIGN_UP[0][0], "fore_f_none"], [REIGN_UP[0][1], "fore_f_long"], [REIGN_LONG[0][1], "fore_f"], [REIGN_UP[1][0], "fore_f_none"], [REIGN_UP[1][1], "fore_f_long"], [REIGN_LONG[1][1], "fore_f"], [REIGN_FOLDS[1][0], "fore_f_across"], [REIGN_FOLDS[1][1], "fore_f"]]}), "upright": {"thigh_f_up": None}}),
-    "ashen_awakening": (AWAKE, False, awake, {"blend": 0.03, "creep": [[0.52, 866], [0.66, 800], [0.84, 711], [1.02, 579]], "form": [[TURN, "dark"]], "upright": {"thigh_f_up": 115.6}, "swap": whole(0.02, 1.96, **lifted((AWAKE_UP,), 1.5745, 1.80, 0.02, 1.96), head=[[0.0, "head"], [0.62, "head_shut"], [TURN, "head_hurt"], [1.34, "head"]],
+        **{**lifted(REIGN_UP, 0.727, REIGN_LONG[1][1], 0.04, 3.92), "fore_f": [[0.0, "fore_f"], [REIGN_FOLDS[0][0], "fore_f_across"], [REIGN_FOLDS[0][1], "fore_f_long"], [REIGN_UP[0][0], "fore_f_none"], [REIGN_UP[0][1], "fore_f_long"], [REIGN_LONG[0][1], "fore_f"], [REIGN_UP[1][0], "fore_f_none"], [REIGN_UP[1][1], "fore_f_long"], [REIGN_LONG[1][1], "fore_f"], [REIGN_FOLDS[1][0], "fore_f_across"], [REIGN_FOLDS[1][1], "fore_f"]]}), "upright": {}}),
+    "ashen_awakening": (AWAKE, False, awake, {"blend": 0.03, "creep": [[0.52, 864], [0.66, 771], [0.84, 686], [1.02, 534]], "form": [[TURN, "dark"]], "upright": {}, "swap": whole(0.02, 1.96, **lifted((AWAKE_UP,), 1.5745, 1.80, 0.02, 1.96), head=[[0.0, "head"], [0.62, "head_shut"], [TURN, "head_hurt"], [1.34, "head"]],
         blade=[[0.0, "blade"], [0.50, "blade_lit1"], [0.60, "blade_lit2"], [0.70, "blade_lit3"], [0.80, "blade_lit4"], [0.90, "blade_lit5"], [1.00, "blade_lit6"], [1.06, "blade_red"], [1.70, "blade_lit4"], [1.80, "blade_lit2"], [1.90, "blade"]],
         thigh_f=[[0.0, "thigh_f"], [0.02, "thigh_f_w"], [0.735, "thigh_f_up"], [TURN, "thigh_f_w"], [1.96, "thigh_f"]], shin_f=[[0.0, "shin_f"], [0.735, "shin_f_up"], [TURN, "shin_f"]],
         thigh_n=[[0.0, "thigh_n"], [0.02, "thigh_n_w"], [0.645, "thigh_n_down"], [TURN, "thigh_n_w"], [1.96, "thigh_n"]], shin_n=[[0.0, "shin_n"], [0.02, "shin_n_w"], [0.645, "shin_n_down"], [TURN, "shin_n_w"], [1.96, "shin_n"]])}),
