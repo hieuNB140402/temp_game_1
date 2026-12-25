@@ -28,6 +28,7 @@ var _plate: Panel
 var _exp_slot: VBoxContainer        # stays through a second `open` (an ad paid): the experience is told once
 var _body: VBoxContainer
 var _moved: Tween
+var _room: float = 0.0              # the height the column may take: down to the safe area
 
 
 static func attach(hud: BattleHUD) -> EndScreen:
@@ -157,17 +158,21 @@ func _build_top() -> void:
 	bar.add_child(pct)
 
 
-## The result, for the room there is: the buttons one under the other, or HOME beside the last one; the road of the run when a long phone has room over.
+## The result, for the room there is: the buttons one under the other, or HOME beside the last one, then the loot in smaller tiles; the road of the run when
+## a long phone has room over.
 func _build_body() -> void:
-	var room: float = _plate.size.y - PAD * 2.0 - (_exp_slot.get_combined_minimum_size().y + GAP if _exp_slot.get_child_count() > 0 else 0.0)
+	var room: float = _room - (_exp_slot.get_combined_minimum_size().y + GAP if _exp_slot.get_child_count() > 0 else 0.0)
 	_exp_slot.visible = _exp_slot.get_child_count() > 0
 	_fill(false, false)
 	var need: float = _body.get_combined_minimum_size().y
-	if need > room: _fill(true, false)
+	if need > room:
+		_fill(true, false)
+		var over: float = _body.get_combined_minimum_size().y - room
+		if over > 0.0 and loot != null: _fill(true, false, loot.get_combined_minimum_size().y - over)
 	elif need + ROAD_ROOM < room and EndRoad.fits(_hud.fsm.get_node("/root/ExpeditionManager")): _fill(false, true)
 
 
-func _fill(beside: bool, road: bool) -> void:
+func _fill(beside: bool, road: bool, loot_h: float = INF) -> void:
 	_clear(_body)
 	note_lbl = null; loot = null
 	if road: _body.add_child(EndRoad.make(_hud.get_tree().root.get_node("ExpeditionManager"), bool(spec.get("won", false))))
@@ -181,7 +186,7 @@ func _fill(beside: bool, road: bool) -> void:
 	var items: Array = spec.get("items", []) as Array
 	_space()
 	if EndLoot.count(pay, items) > 0:
-		loot = EndLoot.make(pay, items, _width())
+		loot = EndLoot.make(pay, items, _width(), loot_h)
 		_body.add_child(loot)
 	if EndLoot.count(spec.get("lost", {}) as Dictionary, []) > 0: _body.add_child(EndLoot.lost_row(spec["lost"] as Dictionary))
 	if bool(spec.get("grow", false)): _body.add_child(EndGrow.make(_hud))
@@ -271,4 +276,5 @@ func _lay_out() -> void:
 	_plate.size = Vector2(vp.x - float(m["left"]) - float(m["right"]), vp.y - y + 12.0)   # its lower rim is off the screen
 	var col: Control = _plate.get_node("Column") as Control
 	col.position = Vector2(SIDE, PAD)
-	col.size = Vector2(_width(), _plate.size.y - 12.0 - PAD * 1.6 - float(m["bottom"]))
+	_room = _plate.size.y - 12.0 - PAD * 1.6 - float(m["bottom"])
+	col.size = Vector2(_width(), _room)

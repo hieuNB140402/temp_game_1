@@ -9,6 +9,7 @@ Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đ�
   - Lần đổi màn lâu nhất 1,6 giây (mức 1,5), khi thua rồi bấm CHỈ SỐ.
   - Splash khoảng 6 giây vì phải đọc toàn bộ code; chưa đo bản release.
 - [ ] Trên Pixel 3: icon Luật, ba biểu tượng bản đồ Kho Báu, dấu pha trăng và băng tiêu đề có rõ không (Task 20.133).
+- [ ] Trên Pixel 3: màn chiến thắng có từ 6 phần thưởng, ô thưởng nhỏ có dễ nhìn không (Task 20.132).
 - [ ] Trên Pixel 3: số % của Hắc Hóa cạnh icon có đủ rõ không, thẻ trên đầu Valeria hiện mỗi đòn có rối không (Task 20.131).
 - [ ] Trên Pixel 3: nút tuyệt kỹ mới có mượt không (lửa sau nút), chữ và tranh có rõ không (Task 20.125).
 - [ ] Trên Pixel 3: bỏ lượt lúc địch choáng, đỡ khi mặc Chiến Giáp Gai Quỷ, rời trận giữa đòn địch xem còn tiếng không (Task 20.124).
