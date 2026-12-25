@@ -1137,6 +1137,14 @@
   - Practice (`ArchiveDrill`): a line for every attack, ALL ATTACKS under the paper.
   - New shared pieces: `ArchivePage` (a page with the title, BACK and the phone's Back) and `ArchivePaper` (a sheet of any size, the window, writing in ink), painted by `art_src/ui_modes/archive_papers.py` at 4 pt a pixel. No reward, milestone or story text changed.
   - DoD: every suite, `test_stand_home` and `test_fight_space` too, layout in both languages, a bot, data and i18n validation; captures at 16:9 and 19.5:9 (`tools/rig/archive_foes_shot.gd`). Not seen on a phone.
+- [x] **Task 20.105: the ARCHIVE's reading pages** DONE 2026-12-25
+  - Achievements, records, chronicle, Relics and dictionary, the last pages of the ARCHIVE with the old stone frame and the red X. Each was shown in three layouts; the owner took F, C, B, B, B.
+  - Achievements (`ArchiveFeats`, `FeatRow`): made for many more than ten. A tab for each group (`archive.json` `featGroups`, `group` of a feat), wide rows that scroll, a waiting reward first and the finished ones last; one CLAIM takes the rewards of all groups and is there only while something waits.
+  - Records (`ArchiveRecords`): four war banners for the bests of the modes, bars for fights won, perfect parries and perfect dodges, plaques for the rest; nothing scrolls.
+  - Chronicle (`ArchiveChronicle`, `ChapterStrip`): a picture of its place for the prologue and each chapter; a tap opens its stages and the passage on old paper. A chapter not reached is dark, with the stage that opens it. Opens on the newest passage.
+  - Relics (`ArchiveRelics`): the one picked over the candle plinth with its origin, all twelve under it. Dictionary (`ArchiveLexicon`): every icon as a grid, the one tapped explained on a card that stays.
+  - Shared pieces in `ArchiveKit`. The pages follow the screen (rows, pictures, cells and columns), as the owner asked. No reward, number or story text changed.
+  - DoD: every suite, layout in both languages with a long life of big numbers, a bot, data and i18n validation; captures on a fold, a tablet, 16:9 and 19.5:9 with a notch, 21:9 and cut-outs at both sides (`tools/rig/archive_books_shot.gd`). Not seen on a phone.
 - [x] **Task 20.107: the AFK chest, the "+" of the wallet and the boards of a fight** DONE 2026-12-25
   - The last small dialogs of the owner's change of structure. Of three layouts for Home they took A, a board in the middle: the chest, the gold or the gems stand on the candle plinth (`PlinthBoard`, `PlinthPicture`), with the X in the corner; X, a tap beside it and the phone's Back close it.
   - AFK chest: the bar, the hours as 5:00 / 12:00, the two amounts in frames, CLAIM and the Gold ad as two buttons of one size. The fuller the chest, the stronger its glow. The ads left today are gems that go out (`AdPips`), in the ad's button and over WATCH AD. The sentences are gone; no rate, reward or limit changed.

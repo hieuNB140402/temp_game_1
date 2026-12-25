@@ -389,7 +389,8 @@ func t_modes() -> void:
 		home._open_archive(section)
 		await a.wait(8)
 		var top: GearSheet = home.popup_host.get_child(home.popup_host.get_child_count() - 1) as GearSheet
-		a.screen("Archive: %s" % section, top, true)
+		a.screen("Archive: %s" % section, top, false)
+		a.chk("Archive: %s: BACK stands beside the title" % section, top.find_child("BackBtn", true, false) != null)
 		if section == "PRACTICE":
 			(top as ArchiveShelf).read("enemy_malvok")
 			await a.wait(8)

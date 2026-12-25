@@ -186,7 +186,10 @@ func g_modes() -> void:
 
 
 func g_archive() -> void:
-	rich_save(); await make_home("ARCHIVE"); await probe("archive")
+	rich_save({"all_cleared": true}); var home: MainHome = await make_home("ARCHIVE"); await probe("archive")
+	for sec: String in ["CHRONICLE", "LEXICON"]:
+		home._open_archive(sec); await _wait(16); await probe("archive " + sec.to_lower())
+		(home.popup_host.get_child(home.popup_host.get_child_count() - 1) as GearSheet).close(); await _wait(2)
 
 
 func g_sheets() -> void:

@@ -92,6 +92,7 @@ func _screens() -> void:
 		await process_frame
 		var top: GearSheet = home.popup_host.get_child(home.popup_host.get_child_count() - 1) as GearSheet
 		chk("%s opens" % s, top != null and top.find_children("*", "Label", true, false).size() > 6)
+		await _reads(s, top)
 		if s == "PRACTICE":
 			(top as ArchiveShelf).read("enemy_malvok")
 			await process_frame
@@ -100,6 +101,45 @@ func _screens() -> void:
 		await process_frame
 	home.queue_free()
 	await process_frame
+
+
+## The reading pages do what they show: tabs and CLAIM, every record, chapters and stages, Relics, the dictionary.
+func _reads(section: String, page: GearSheet) -> void:
+	match section:
+		"FEATS":
+			var p: ArchiveFeats = page as ArchiveFeats
+			var known: Array = (ArchiveBook.cfg()["featGroups"] as Array).map(func(g: Variant) -> String: return str((g as Dictionary)["id"]))
+			for id: String in ArchiveBook.ids("FEATS"): chk("%s has a group" % id, known.has(str(ArchiveBook.feat(id).get("group", ""))))
+			ArchiveBook.note_stats({"stagger": 12}, {})
+			p.refresh()
+			(p.tabs["BATTLE"] as Button).pressed.emit()
+			await process_frame
+			var rows: Array[Node] = p.find_children("Row_*", "FeatRow", true, false)
+			chk("the tab lists its group, the reward first", rows.size() == ArchiveFeats.of_group("BATTLE").size() and rows[0].name == "Row_feat_stagger" and p.claim_btn.visible)
+			p.claim_btn.pressed.emit()
+			chk("CLAIM takes all and goes", not ArchiveBook.has_waiting("FEATS") and not p.claim_btn.visible and p.group == "BATTLE")
+		"RECORDS":
+			for g: Array in [ArchiveRecords.MODES, ArchiveRecords.FIGHTS, ArchiveRecords.COLLECTION]:
+				for r: Array in g: chk("record %s is shown" % r[2], page.find_child("Record_%s" % r[2], true, false) != null)
+			chk("three shares", page.find_children("Share_*", "Panel", true, false).size() == 3)
+		"CHRONICLE":
+			var p: ArchiveChronicle = page as ArchiveChronicle
+			chk("it opens on the newest passage", p.chapter == 1 and (p.find_child("PassageTitle", true, false) as Label).text.begins_with("1-2"))
+			chk("told stages can be read, the others are shut", not p.stage_btns[0].disabled and not p.stage_btns[1].disabled and p.stage_btns[2].disabled and p.strips[2].disabled and not p.strips[0].disabled)
+			p.stage_btns[0].pressed.emit()
+			chk("a stage shows its passage", (p.find_child("PassageTitle", true, false) as Label).text.begins_with("1-1"))
+			p.strips[0].pressed.emit()
+			chk("the prologue has no stages", p.chapter == 0 and p.stage_btns.is_empty())
+		"RELICS":
+			var p: ArchiveRelics = page as ArchiveRelics
+			chk("it opens on a found Relic", p.picked == "rl_soul_mirror" and p._story.text == ArchiveBook.relic_story("rl_soul_mirror"))
+			(p.cells["rl_flaying_hook"] as Button).pressed.emit()
+			chk("a Relic not found has no name", p._name.text == "???")
+		"LEXICON":
+			var p: ArchiveLexicon = page as ArchiveLexicon
+			for i: int in p.cells.size():
+				p.pick(i)
+				chk("entry %d fits its card" % i, p._text.get_minimum_size().y <= 190.0 and p._pic.texture != null)
 
 
 ## Every enemy, every attack, a player who presses at random, some hits taken: the fight never ends and nothing is counted.

@@ -116,9 +116,9 @@ func g_archive() -> void:
 		home._open_archive(sec)
 		await _wait(10)
 		var tale: GearSheet = home.popup_host.get_child(home.popup_host.get_child_count() - 1) as GearSheet
-		var bar: ScrollContainer = tale.find_children("*", "ScrollContainer", true, false)[0] as ScrollContainer
 		snap(n + 10, "archive_" + sec.to_lower())
-		bar.scroll_vertical = 0
+		if tale is ArchiveChronicle: (tale as ArchiveChronicle).open_chapter(0)
+		else: (tale as ArchiveRelics).pick(str((tale as ArchiveRelics).cells.keys()[-1]))
 		await _wait(6)
 		snap(n + 11, "archive_" + sec.to_lower() + "_top")
 		tale.queue_free()

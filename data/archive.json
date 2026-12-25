@@ -364,9 +364,15 @@
    ]
   }
  ],
+ "featGroups": [
+  {"id": "DEFENCE", "title": "DEFENCE", "icon": "parry_up"},
+  {"id": "BATTLE", "title": "COMBAT", "icon": "swords"},
+  {"id": "JOURNEY", "title": "JOURNEY", "icon": "scroll"}
+ ],
  "feats": [
   {
    "id": "feat_perfectParry",
+   "group": "DEFENCE",
    "icon": "parry_up",
    "title": "Steel Answers Steel",
    "text": "Land %d Perfect Parries.",
@@ -393,6 +399,7 @@
   },
   {
    "id": "feat_perfectDodge",
+   "group": "DEFENCE",
    "icon": "bolt",
    "title": "Never There",
    "text": "Land %d Perfect Dodges.",
@@ -419,6 +426,7 @@
   },
   {
    "id": "feat_bestChain",
+   "group": "DEFENCE",
    "icon": "reverse_scale",
    "title": "Unbroken",
    "text": "%d Perfects in a row without being hit.",
@@ -445,6 +453,7 @@
   },
   {
    "id": "feat_wins",
+   "group": "BATTLE",
    "icon": "swords",
    "title": "Survivor of the Ash",
    "text": "Win %d fights.",
@@ -471,6 +480,7 @@
   },
   {
    "id": "feat_stagger",
+   "group": "BATTLE",
    "icon": "break",
    "title": "Breaker of Guards",
    "text": "Stagger %d enemies.",
@@ -497,6 +507,7 @@
   },
   {
    "id": "feat_execute",
+   "group": "BATTLE",
    "icon": "skull",
    "title": "The Last Word",
    "text": "Finish %d enemies with EXECUTE.",
@@ -523,6 +534,7 @@
   },
   {
    "id": "feat_flawless",
+   "group": "BATTLE",
    "icon": "star",
    "title": "Not a Scratch",
    "text": "Win %d fights without being hit.",
@@ -549,6 +561,7 @@
   },
   {
    "id": "feat_flawlessElite",
+   "group": "BATTLE",
    "icon": "helmet",
    "title": "Cold Blood",
    "text": "Beat %d elites or bosses without being hit.",
@@ -575,6 +588,7 @@
   },
   {
    "id": "feat_stages",
+   "group": "JOURNEY",
    "icon": "scroll",
    "title": "The Long Road",
    "text": "Clear %d stages.",
@@ -601,6 +615,7 @@
   },
   {
    "id": "feat_abyss",
+   "group": "JOURNEY",
    "icon": "hourglass",
    "title": "Into the Deep",
    "text": "Reach floor %d of the Endless Abyss.",

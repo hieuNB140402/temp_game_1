@@ -409,6 +409,12 @@ func _archive_states(tag: String, sc: Node, safe: Rect2) -> void:
 		_check(shelf.get_child(shelf.get_child_count() - 1), safe, "%s archive/%s" % [tag, row[1]])
 		shelf.queue_free()
 		await _wait(2)
+	var data: Dictionary = root.get_node("SaveManager").get("data") as Dictionary   # a long life: big numbers, rewards waiting, every passage told
+	var was: Array = [(data["archive"] as Dictionary).duplicate(true), (data["progression"] as Dictionary)["clearedStages"]]
+	ArchiveBook.note_stats({"parry": 88888, "perfectParry": 1200, "dodge": 77777, "perfectDodge": 900, "stagger": 480, "execute": 460, "flawless": 88, "losses": 1234}, {"bestHit": 1234567, "bestChain": 188})
+	var told: Dictionary = {}
+	for part: Variant in ArchiveBook.cfg()["chronicle"] as Array: told[str((part as Dictionary).get("stage", "")).replace("-", ":")] = true
+	(data["progression"] as Dictionary)["clearedStages"] = told
 	for section: String in ["FEATS", "RECORDS", "LEXICON", "CHRONICLE", "RELICS", "PRACTICE"]:
 		sc.call("_open_archive", section)
 		await _wait(8)
@@ -421,3 +427,5 @@ func _archive_states(tag: String, sc: Node, safe: Rect2) -> void:
 			_check(screen.get_child(screen.get_child_count() - 1), safe, "%s archive/drill" % tag)
 		screen.queue_free()
 		await _wait(2)
+	data["archive"] = was[0]
+	(data["progression"] as Dictionary)["clearedStages"] = was[1]
