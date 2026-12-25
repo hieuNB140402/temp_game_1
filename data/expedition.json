@@ -157,7 +157,7 @@
     {
       "id": "HOLLOW_MOON",
       "name": "Hollow Eclipse",
-      "desc": "The moon turns with every round. It wanes for two, goes out on the third (enemies hit 25% harder) and comes back bright on the fourth (you deal 25% more damage).",
+      "desc": "The sky keeps remembering the last moon. It wanes for two rounds, goes out on the third (enemies hit 25% harder) and comes back bright on the fourth (you deal 25% more damage).",
       "bonuses": {},
       "triggers": [],
       "sky": {"kind": "moon", "cycle": ["wane", "wane", "dark", "bright"], "foeDmgPct": 0.25, "heroDmgPct": 0.25}

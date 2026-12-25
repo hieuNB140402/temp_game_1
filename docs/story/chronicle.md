@@ -106,7 +106,7 @@ Sách cháy mãi mà không hết. Các học giả vẫn ngồi đúng chỗ đ
 
 **4-3 Hồ Gương Tàn**
 
-Mặt hồ còn giữ vầng trăng của đêm cuối cùng, vừa qua độ tròn. Đó là vầng trăng duy nhất còn lại, nên người ta tìm đến ngắm. Ai cúi xuống sẽ thấy chính mình nằm dưới nước, mặt ngửa lên, rất kiên nhẫn. Trên bờ đầy những đôi giày, xếp ngay ngắn từng cặp.
+Mặt hồ còn giữ cái bóng của vầng trăng cuối cùng, vừa qua độ tròn. Vầng trăng trên trời chỉ còn là ký ức, nên người ta tìm đến ngắm cái bóng này. Ai cúi xuống sẽ thấy chính mình nằm dưới nước, mặt ngửa lên, rất kiên nhẫn. Trên bờ đầy những đôi giày, xếp ngay ngắn từng cặp.
 
 **4-4 Dàn Xướng Câm**
 
@@ -114,7 +114,7 @@ Dàn xướng bị cấm dừng lại trước khi câu chú được đọc tr�
 
 **4-5 Thánh Vực Tàn Nguyệt**
 
-Khi trăng tắt, Ysmera cho khóa cửa, rồi rút ánh sáng của các học giả, hết người này đến người khác, cất vào sau xương sườn mình. Bà gọi đó là giữ họ an toàn. Azkarn không phá cửa. Giờ của ông không trôi, nên ông đứng đợi, cho tới khi bà mở cửa xem trời đã sáng chưa. Khi ông gục, ánh sáng ông gặt được thoát ra, nhưng không trở về nhà. Nó bay lên, và trong một khoảnh khắc soi rõ thứ đang treo phía trên Thánh Vực. Đó là một bàn thờ.
+Khi trăng tắt, Ysmera cho khóa cửa, rồi rút ánh sáng của các học giả, hết người này đến người khác, cất vào sau xương sườn mình. Bà gọi đó là giữ họ an toàn. Azkarn thấy nó sáng qua những bức tường và tìm đến để gặt. Giờ của ông không trôi, nên ông đứng đợi, cho tới khi bà mở cửa xem trời đã sáng chưa. Khi ông gục, tất cả ánh sáng ấy thoát ra, nhưng không trở về nhà. Nó bay lên, và trong một khoảnh khắc soi rõ thứ đang treo phía trên Thánh Vực. Đó là một bàn thờ.
 
 ## Chương 5 (Nhật Thực)
 
@@ -136,7 +136,7 @@ Thanh kiếm Valeria đặt xuống vẫn nằm ở đây. Nó sạch bong. Quan
 
 **5-5 Nhật Thực Đen**
 
-Morvane vẫn còn đang đếm, vẫn thiếu một người, thì cánh cửa mở ra. Người còn thiếu là ông, và con số cuối cùng cũng khớp. Thứ bước ra cầm mặt trời ở một tay, mặt trăng ở tay kia, và giữa ngực nó, nơi hai thứ gặp nhau, Nhật Thực Đen hóa ra là một con mắt. Khi con mắt khép lại, đã có một buổi bình minh. Nó dài đúng một hơi thở, và rất đẹp. Tiếng gõ đã dừng. Không ai gõ một cánh cửa đang mở.
+Morvane vẫn còn đang đếm, vẫn thiếu một người, thì cánh cửa mở ra. Người còn thiếu là ông, và con số cuối cùng cũng khớp. Thứ bước ra cầm mặt trời ở một tay, mặt trăng ở tay kia, và giữa ngực nó, nơi hai thứ gặp nhau, là Nhật Thực Đen. Khi nó gục xuống, mặt trăng buông mặt trời ra, và đã có một buổi bình minh. Nó dài đúng một hơi thở, và rất đẹp. Tiếng gõ đã dừng. Không ai gõ một cánh cửa đang mở.
 
 ## Mười hai Thánh vật
 

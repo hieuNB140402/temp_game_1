@@ -98,7 +98,7 @@ Thánh Vực Tàn Nguyệt đứng trên một vịnh biển. Althea đọc cổ
 
 **Bàn tay mới**
 
-Ông vớt xác mặt trăng, gắn nó lên đầu trượng, và biển đi theo ông. Nước ấy đen vì những gì nó đã mang đi mà không trả lại. Đêm nào ông cũng gọi triều lên, đúng giờ. Khi nước rút, ông cúi xuống xem nó có để lại ai không. Chưa bao giờ có ai. Vì thế ông lại gọi.
+Ông vớt cái bóng của mặt trăng đã chết lên khỏi biển, gắn nó lên đầu trượng. Biển mù, không biết đó chỉ là cái bóng, nên đi theo ông. Nước ấy đen vì những gì nó đã mang đi mà không trả lại. Đêm nào ông cũng gọi triều lên, đúng giờ. Khi nước rút, ông cúi xuống xem nó có để lại ai không. Chưa bao giờ có ai. Vì thế ông lại gọi.
 
 ## Kẻ Bắn Mặt Trời
 
