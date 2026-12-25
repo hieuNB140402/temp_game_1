@@ -3,12 +3,12 @@ extends Node
 ## The battle screen's side of Veyrath's Đêm Tàn Cánh Rách (VeyrathNightfall; data/enemies.json atk_veyrath_nightfall). From the attack's data:
 ##   attack "darkSky": b      while it runs the sky goes dark: the arena's background and atmosphere dim to violet black (brightness b)
 ##   hit "heartbeat": [t...]  a red pulse of the dark sky t s from the hit's impact (the opener's heavy heartbeat)
-##                            and a black sun opens over the arena, behind the fighters; it closes when the attack is over
+##                            and with "skyWings": true his own wings grow over the arena, behind the fighters (VeyrathWings), and shrink back when it is over
 ##   hit "blaze": {"at", "from", "to"}   a star burns on that rig point (the scythe's gem) from..to s around the impact
 ##   hit "shots": [{"id", "from": [points], "arrive", "travel", "px", "n", "gap", "spread", "aim"}]   kit sheets flying from rig points to
-##                            the hero's chest, the last arriving `arrive` s from the impact: the little sun the gem throws
+##                            the hero's chest, the last arriving `arrive` s from the impact: the knot of souls the gem throws
 ##                            (n volleys `gap` s apart, alternating the points; "aim": turned to fly head first)
-##   hit "skySplit": t        the black sun is cut in two t s from the impact, and the screen flashes
+##   hit "skySplit": t        the dead he swallowed burst out of the great wings t s from the impact, and the screen flashes
 ##   hit "toss": px           a landed hit throws the hero that high (the hook's toss; the hit's "push" throws him back)
 ## From VeyrathNightfall's events: soul motes stream from the hero into Veyrath on Hút Hồn (BattleHUD shows "+N HP"); the eaten Tử Khí
 ## ("MIASMA x3 CONSUMED"); "FEARED" and a FEAR n row under the hero's feet while it lasts, "-1 AP" as his turn comes; "ARMOR IGNORED".
@@ -16,7 +16,6 @@ extends Node
 
 const CHEST: Vector2 = Vector2(0.0, -190.0)
 const SKY_TINT: Color = Color(0.62, 0.5, 0.82)
-const SUN: Vector2 = Vector2(560.0, 610.0)
 const MARK: String = "res://assets/sprites/vfx/enemy_veyrath/tu_khi_mark"
 
 var hud: BattleHUD
@@ -25,7 +24,7 @@ var _serial: int = 0
 var _dark: bool = false
 var _tint: Color = Color.WHITE
 var _sky_tw: Tween
-var _sun: VeyrathNightfallFx.Sun
+var _wings: VeyrathWings
 
 
 static func attach(h: BattleHUD, f: BattleFSM) -> VeyrathNightfallHud:
@@ -54,7 +53,7 @@ func _on_state(st: int) -> void:
 	elif _dark and not st in [BattleFSM.State.ENEMY_TELEGRAPH, BattleFSM.State.ENEMY_HIT_RESOLVE]:
 		_dark = false
 		_sky(Color.WHITE, 0.6)
-		_end_sun(false)
+		_end_wings(false)
 
 
 ## The attack starts: the sky darkens and every hit's effects are timed from its impact (as EnemyMoveDirector times the clips).
@@ -66,8 +65,8 @@ func _begin() -> void:
 	_tint = Color(SKY_TINT.r * b, SKY_TINT.g * b, SKY_TINT.b * b)
 	_dark = true
 	_sky(_tint, 0.45)
-	_end_sun(false)
-	if bool(atk.get("skySun", true)): VfxKit.later(self, 0.3, _raise_sun.bind(_serial), false)   # false: the Eclipsed Knight wears his own
+	_end_wings(false)
+	if bool(atk.get("skyWings", false)): VfxKit.later(self, 0.3, _raise_wings.bind(_serial), false)   # the Eclipsed Knight only darkens the sky
 	var hold: float = float(fsm.moves.hold_ms(fsm)) / 1000.0
 	var spd: float = maxf(0.1, float(atk.get("speed", 1.0)))
 	var hits: Array = atk.get("hits", []) as Array
@@ -141,19 +140,20 @@ func _shot(d: Dictionary, k: int, travel: float) -> void:
 
 
 func _split() -> void:
-	_end_sun(true)
+	if is_instance_valid(_wings): FxFlip.play(_world(), "res://assets/sprites/vfx/enemy_veyrath/night_souls", _wings.global_position, {"px": 4.96, "z": 34})
+	_end_wings(true)
 	_pulse(_tint.lerp(Color(1.0, 0.6, 0.9), 0.5), 0.04, 0.4)   # the sky lights up as it splits
 	get_tree().create_timer(0.05).timeout.connect(func() -> void: VfxKit.flash(hud, Color(0.98, 0.8, 0.92, 0.3), 0.14))
 
 
-func _raise_sun(serial: int) -> void:
-	if serial == _serial and _dark and not is_instance_valid(_sun):
-		_sun = VeyrathNightfallFx.Sun.rise(_world(), SUN, _world().get_child(mini(hud.hero_actor.get_index(), hud.enemy_actor.get_index())))
+func _raise_wings(serial: int) -> void:
+	if serial == _serial and _dark and not is_instance_valid(_wings):
+		_wings = VeyrathWings.rise(_world(), hud.enemy_actor.rig_view(), _world().get_child(mini(hud.hero_actor.get_index(), hud.enemy_actor.get_index())))
 
 
-func _end_sun(cut: bool) -> void:
-	if is_instance_valid(_sun): _sun.go(cut)
-	_sun = null
+func _end_wings(cut: bool) -> void:
+	if is_instance_valid(_wings): _wings.go(cut)
+	_wings = null
 
 
 func _on_passive(kind: String, value: int) -> void:

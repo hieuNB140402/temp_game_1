@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b6p3f8a3w6egj"
-path="res://.godot/imported/sheet.png-ca72ee634796416d44e7f5bd7fcb3f3a.ctex"
+uid="uid://dttiwmmhru4av"
+path="res://.godot/imported/sheet.png-63efe9ac2f68752ee1b164b1c66ba014.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/vfx/enemy_veyrath/night_moon_shut/sheet.png"
-dest_files=["res://.godot/imported/sheet.png-ca72ee634796416d44e7f5bd7fcb3f3a.ctex"]
+source_file="res://assets/sprites/vfx/enemy_veyrath/night_souls/sheet.png"
+dest_files=["res://.godot/imported/sheet.png-63efe9ac2f68752ee1b164b1c66ba014.ctex"]
 
 [params]
 

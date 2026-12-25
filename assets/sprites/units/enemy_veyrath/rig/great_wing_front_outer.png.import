@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dumb3x7kngrp2"
-path="res://.godot/imported/sheet.png-5ec9bba7b661046dce1184ed600fd16a.ctex"
+uid="uid://d0mvahttbumgg"
+path="res://.godot/imported/great_wing_front_outer.png-2222c0a78cec577bf1c8e76577e50597.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/vfx/enemy_veyrath/night_orb/sheet.png"
-dest_files=["res://.godot/imported/sheet.png-5ec9bba7b661046dce1184ed600fd16a.ctex"]
+source_file="res://assets/sprites/units/enemy_veyrath/rig/great_wing_front_outer.png"
+dest_files=["res://.godot/imported/great_wing_front_outer.png-2222c0a78cec577bf1c8e76577e50597.ctex"]
 
 [params]
 

@@ -1,12 +1,10 @@
 class_name VeyrathNightfallFx
 extends Node2D
 ## The drawn effects of Đêm Tàn Cánh Rách (VeyrathNightfallHud plays them in the battle world), in blocks of the hero's pixel, hard edges:
-##   Sun                             the black sun over the arena, behind the fighters: it opens, burns, is cut in two (split) or closes (shut)
 ##   blaze(world, rig, point, sec)   a four-point star burning on a rig point (the scythe's gem), flickering, following the rig
 ##   motes(world, from, to)          Hút Hồn: little souls stream from the hero into Veyrath along an arc
 
 const PX: float = 4.96
-const DIR: String = "res://assets/sprites/vfx/enemy_veyrath/"
 const INK: Color = Color("0c0810")
 const DEEP: Color = Color("341448")
 const MID: Color = Color("7c2268")
@@ -23,35 +21,6 @@ var _point: String = ""
 var _motes: Array[Vector4] = []   # delay, arc height, x jitter, size
 var _from: Vector2
 var _to: Vector2
-
-
-class Sun extends Node2D:
-	var _shot: Node2D
-	var _turn: int = 0   # counts the sheets: a call that waits knows by it whether its own is still the last (the sheet itself frees itself when it ends)
-
-	static func rise(world: Node, at: Vector2, before: Node) -> Sun:
-		var n := Sun.new()
-		world.add_child(n)
-		world.move_child(n, before.get_index())   # over the arena, behind both fighters
-		n.global_position = at
-		n._play("night_moon_rise", 0.5, "night_moon")
-		return n
-
-	func _play(id: String, sec: float, then: String = "") -> void:
-		if is_instance_valid(_shot): _shot.queue_free()
-		_turn += 1
-		_shot = FxFlip.play(self, DIR + id, global_position, {"px": PX, "z": 0, "loop": then.is_empty() and sec <= 0.0, "life": 30.0 if sec <= 0.0 else sec + 0.05}) as Node2D
-		if not then.is_empty(): _after(sec, _play.bind(then, 0.0))
-
-	func _after(sec: float, what: Callable) -> void:
-		var mine: int = _turn
-		get_tree().create_timer(sec).timeout.connect(func() -> void:
-			if is_inside_tree() and _turn == mine: what.call())
-
-	## It ends: cut in two by the finisher, or just closed.
-	func go(cut: bool) -> void:
-		_play("night_moon_split" if cut else "night_moon_shut", 1.2 if cut else 0.36)
-		VfxKit.expire(get_parent(), self, 1.4)
 
 
 static func blaze(world: Node, rig: RigView, point: String, sec: float) -> void:

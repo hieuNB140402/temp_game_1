@@ -415,7 +415,7 @@ PERCHED = dict(BACK, pel=(8, -72, 3), tor=2, head=2, jaw=-14, fa=(-10, -6, -2), 
 
 
 def night_1(rig) -> dict:
-    """Torn-Wing Nightfall 1: he folds up in his own wings while the light goes out; two heartbeats, and he rears up under the black sun with everything open and
+    """Torn-Wing Nightfall 1: he folds up in his own wings while the light goes out; two heartbeats, and he rears up under his grown wings with everything open and
     the gem held up to it (the tell); then the scythe comes down level at the hero and throws a little sun of its own."""
     fold = dict(BACK, pel=(6, 44, -3), tor=-22, head=12, jaw=0, fa=(24, 20, 10), wing=-46, wt=-24, tail=(8, 12), loin=-4)
     swell = {"pel": (4, 24, 1), "tor": -4, "head": 2, "jaw": -10, "arm": (-66, -10), "bw": 40, "fa": (-10, -8, -4), "wing": 20, "wt": 8, "tail": (-2, -8), "loin": -8}
@@ -480,7 +480,7 @@ def night_5(rig) -> dict:
 
 
 def night_6(rig) -> dict:
-    """6: he folds down, climbs on two beats until he hangs before the black sun with the scythe over his head (the long tell), and comes down with the night
+    """6: he folds down, climbs on two beats until he hangs before his grown wings with the scythe over his head (the long tell), and comes down with the night
     itself: sun, sky and floor are cut through. He stays bowed over the blade a moment; home on the wings, the light comes back."""
     c = frenzy_5_keys()
     top = dict(c["top"], pel=(-4, -74, 7)); hold = dict(c["hold"], pel=(-2, -80, 10), wing=47)

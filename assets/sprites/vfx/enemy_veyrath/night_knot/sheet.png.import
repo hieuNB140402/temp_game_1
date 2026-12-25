@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://denwxc7a5pnnk"
-path="res://.godot/imported/sheet.png-b934252baed29135d26995c2cc3906e4.ctex"
+uid="uid://bigtogy6gpoad"
+path="res://.godot/imported/sheet.png-fbc1463fde7731acdfaee960840ace91.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/vfx/enemy_veyrath/night_moon_split/sheet.png"
-dest_files=["res://.godot/imported/sheet.png-b934252baed29135d26995c2cc3906e4.ctex"]
+source_file="res://assets/sprites/vfx/enemy_veyrath/night_knot/sheet.png"
+dest_files=["res://.godot/imported/sheet.png-fbc1463fde7731acdfaee960840ace91.ctex"]
 
 [params]
 

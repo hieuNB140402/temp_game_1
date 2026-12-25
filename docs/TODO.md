@@ -8,6 +8,7 @@ Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đ�
   - Đo lại bản cuối (lượt chơi khác, chủ yếu ở Vực Thẳm): 452 MB, bộ nhớ hình 253 MB, khựng 1,1 lần/phút, p95 22,5 ms, đổi màn lâu nhất 0,5 giây. Khựng 0,3 giây sau EXECUTE của Aldric và khi chọn Phước Lành.
   - Lần đổi màn lâu nhất 1,6 giây (mức 1,5), khi thua rồi bấm CHỈ SỐ.
   - Splash khoảng 6 giây vì phải đọc toàn bộ code; chưa đo bản release.
+- [ ] Trên Pixel 3: đôi cánh phóng to của Veyrath trong Đêm Tàn Cánh Rách, xem hình và FPS (thêm một khung vẽ nhỏ 248 x 210; Task 20.138).
 - [ ] Trên Pixel 3: trăng máu của Lò Luyện Nguyệt Thực và đoạn cuối tuyệt kỹ của Althea, xem hình và FPS (Task 20.136).
 - [ ] Trên Pixel 3: icon Luật, ba biểu tượng bản đồ Kho Báu, dấu pha trăng và băng tiêu đề có rõ không (Task 20.133).
 - [ ] Trên Pixel 3: màn chiến thắng có từ 6 phần thưởng, ô thưởng nhỏ có dễ nhìn không (Task 20.132).

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d1vloaj3xo3u5"
-path="res://.godot/imported/sheet.png-c586b13d3b9aaaa12b657a057310c56a.ctex"
+uid="uid://dgm5tt7glm2i0"
+path="res://.godot/imported/great_wing_back.png-56c73c46486c2ed5cfe709ca7487c5ec.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/vfx/enemy_veyrath/night_moon_rise/sheet.png"
-dest_files=["res://.godot/imported/sheet.png-c586b13d3b9aaaa12b657a057310c56a.ctex"]
+source_file="res://assets/sprites/units/enemy_veyrath/rig/great_wing_back.png"
+dest_files=["res://.godot/imported/great_wing_back.png-56c73c46486c2ed5cfe709ca7487c5ec.ctex"]
 
 [params]
 

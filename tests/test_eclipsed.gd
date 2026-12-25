@@ -2,7 +2,7 @@ extends SceneTree
 ## Headless tests for the Eclipsed Knight (data/enemies.json "enemy_eclipsed_knight", approved 2026-12-24): a normal B enemy, the man who stood on Aldric's left, with a dead sun where his face
 ## was. His data (stats from a sim, three attacks, which hits can only be dodged), clips, sheets and points, his Vietnamese, his sounds, his ARCHIVE page, his place (the first
 ## normal fight of every stage of chapter 5, and one of the seven in every mode's NORMAL pool), real enemy turns, and in a real battle scene his Eclipse Fall: he throws from his place, leaps only for the last blow, the sky is dark
-## without Veyrath's sun in it ("skySun": false), his own sun is gone while the sword wears it, and he is home with it afterwards.
+## without Veyrath's wings in it (no "skyWings"), his own sun is gone while the sword wears it, and he is home with it afterwards.
 ##   godot --headless --path . -s tests/test_eclipsed.gd        (prints ECLIPSEDTEST pass=N fail=M)
 var ok: int = 0
 var bad: int = 0

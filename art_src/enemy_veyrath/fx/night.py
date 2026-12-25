@@ -1,8 +1,8 @@
 """Torn-Wing Nightfall: python -I night.py <out dir> [names]. Made for the hero's own pixel (4.96 pt), few flat tones, a one pixel outline, 30 fps (like grave.py).
-  night_moon_rise / night_moon / night_moon_shut   the black sun over the arena opens like an eye, burns (loop), closes (pivot = its middle)
-  night_moon_split          the finisher cuts it in two; the halves slide apart and crumble
-  night_orb                 the small black sun the gem throws, flying left (loop)
-  night_burst_back/_front   it bursts where he stood: two torn rings round him, black spikes, smoke (0.8 s; pivot = the hero's feet, as below)
+  (the night itself is his own wings grown over the arena: great.py. He did not put the sun out, docs/story/canon.md: nothing here may look like a sun)
+  night_knot                what the gem throws: a knot of screaming souls, flying left (loop; pivot = its middle)
+  night_souls               the finisher shakes the dead out of the great wings, with shreds of hide (1.1 s; pivot = his back)
+  night_burst_back/_front   the knot bursts where he stood: the souls fly apart, a torn ring on the floor, black thorns, smoke (0.8 s; pivot = the hero's feet, as below)
   night_cut2_*, night_cut3_*, night_prick_*, night_hook_*   the wounds of hits 2, 3, 4 and 5
   night_quills_back/_front  wing quills rain in from the right, stand in the floor round him and crumble (they land LEAD s in)
   night_spout_back/_front   the hook throws him up on a gush of black smoke
@@ -24,67 +24,17 @@ BONE, BONE_D = (214, 196, 214), (138, 112, 156)
 LEAD = 0.3
 
 
-# --- the black sun ---------------------------------------------------------------------------------------------------------------------
-def sun(f, cx, cy, R, ph, open_=1.0, flame=1.0, keep=None):
-    """A black disc in a crown of torn fire; open_: how far the eye is open."""
-    X, Y = f.x - cx, (f.y - cy) / max(0.05, open_); th, d = np.arctan2(Y, X), np.hypot(X, Y)
-    lick = 0.5 + 0.28 * np.sin(5 * th + ph) + 0.2 * np.sin(9 * th - 2 * ph + 1) + 0.14 * np.sin(14 * th + 3 * ph)
-    m = np.ones(d.shape, bool) if keep is None else keep
-    for a, b, col in ((2.2, 0.36, INK), (1.4, 0.33, DEEP), (1.0, 0.18, MID), (0.8, 0.07, HOT)): f.put(m & (d < R + a + b * R * flame * np.clip(lick, 0.1, 1.3)), col)
-    f.put(m & (d < R + 1.0) & (np.cos(th + 2.3) > 0.1), PALE)
-    f.put(m & (d < R), INK); f.put(m & (d < R - 1.5), NIGHT)
-    for x, y, r in ((-0.35, -0.2, 0.24), (0.3, 0.35, 0.2), (0.25, -0.45, 0.13), (-0.2, 0.5, 0.1)):
-        f.put(m & (np.hypot(X - x * R, Y - y * R) < r * R), (26, 13, 38)); f.put(m & (np.hypot(X - x * R - 1, Y - y * R - 1) < r * R - 1), NIGHT)
-
-
-def moon():
-    W, R = 92, 25
-    def shot(ph, o, fl):
-        f = fxkit.Frame(W, W); sun(f, W / 2, W / 2, R, ph, o, fl); return f
-    fxkit.save(OUT, "night_moon", [shot(2 * math.pi * k / 12, 1, 1) for k in range(12)], 12.0, (W / 2, W / 2), True)
-    fxkit.save(OUT, "night_moon_rise", [shot(k * 0.3 - 4.5, ease((k + 1) / 13), 0.4 + 0.6 * k / 14) for k in range(15)], FPS, (W / 2, W / 2))
-    fxkit.save(OUT, "night_moon_shut", [shot(k * 0.3, 1 - clamp((k + 1) / 11) ** 2, 1 - k / 12) for k in range(11)], FPS, (W / 2, W / 2))
-    r = np.random.default_rng(611); w, h = 130, 150; cx, cy = 65, 50; fr = []
-    base = fxkit.Frame(w, h); sun(base, cx, cy, R, 1.0)
-    n = (base.x - cx) * 0.97 + (base.y - cy) * 0.24 + 1.2 * np.sin((base.y - cy) * 0.55) + 0.8 * np.sin((base.y - cy) * 1.3)              # the cut, not quite straight
-    ys, xs = np.nonzero(base.a[..., 3]); side = np.where(n[ys, xs] < 0, -1, 1)
-    cell = (ys // 6) * 100 + (xs + 3 * (ys // 6 % 2)) // 7; mv = {c: (r.uniform(0.28, 0.72), r.uniform(-9, 9), r.uniform(0.3, 0.55)) for c in np.unique(cell)}
-    t0, vx, life = (np.array([mv[c][i] for c in cell]) for i in range(3))
-    for k in range(36):
-        t = (k + 1) / FPS; f = fxkit.Frame(w, h); tt = np.maximum(0, t - t0)
-        slide = 13 * ease(t / 0.55)
-        xx, yy = np.round(xs + side * slide + vx * tt * 2).astype(int), np.round(ys + side * slide * 0.5 + 150 * tt * tt).astype(int)
-        inside = np.maximum(np.abs(ys % 6 - 2.5) / 3, np.abs((xs + 3 * (ys // 6 % 2)) % 7 - 3) / 3.5) < 1.05 - tt / life
-        on = (tt < life) & inside & (xx >= 0) & (xx < w) & (yy >= 0) & (yy < h); f.a[yy[on], xx[on]] = base.a[ys[on], xs[on]]
-        if t < 0.2:
-            for m, col in ((2.4, INK), (1.4, HOT), (0.4, PALE)):
-                f.line(cx + 11, cy - 46, cx - 11, cy + 46, m + 2.5 * (1 - t / 0.2), m + 0.5, col)
-        fr.append(f)
-    fxkit.save(OUT, "night_moon_split", fr, FPS, (cx, cy))
-
-
-def orb():
-    fr = []
-    for k in range(8):
-        f = fxkit.Frame(56, 40); ph = 2 * math.pi * k / 8
-        for m, col in ((1.4, INK), (0.2, DEEP), (-1.6, MID)):                                                             # the fire it drags behind
-            for n, (y, L) in enumerate(((-6, 20), (-2, 30), (3, 26), (7, 17))):
-                for i in range(8):
-                    u = i / 8; w = (6.5 - n % 2) * (1 - u) + m
-                    if w > 0.4: f.line(18 + L * u, 20 + y * (1 - 0.3 * u) + 2.4 * u * math.sin(ph + n * 1.7 - 5 * u), 18 + L * (u + 0.13), 20 + y * (1 - 0.3 * u) + 2.4 * u * math.sin(ph + n * 1.7 - 5 * u - 0.6), w, max(0.4, w - 0.9), col)
-        sun(f, 17, 20, 8.5, ph); fr.append(f)
-    fxkit.save(OUT, "night_orb", fr, 20.0, (17, 20), True)
-
-
+# --- the knot of souls bursts ---------------------------------------------------------------------------------------------------------
 def burst():
     r = np.random.default_rng(621); w, h, cx, gy = 200, 170, 100.0, 138.0; END = 0.85
     noise = gr.grains(r, h, w); nick = r.uniform(-1, 1, 24)
     puffs = [(r.uniform(0, 6.28), r.uniform(0.7, 1.2), r.uniform(5, 12), r.uniform(0, 0.12), r.uniform(-60, 0)) for _ in range(34)]
     spikes = [(2 * math.pi * i / 13 + r.uniform(-0.14, 0.14), r.uniform(34, 74)) for i in range(13)]
+    flee = [(math.radians(d), L, dl) for d, L, dl in ((-118, 66, 0.04), (-28, 72, 0.02), (14, 74, 0.0), (-160, 78, 0.0), (-66, 60, 0.0), (172, 70, 0.05))]
     bk, ft = [], []
     for k in range(int(END * FPS)):
         t = (k + 1) / FPS; b, f = gr.Frame(w, h), gr.Frame(w, h); e = ease(t / 0.4)
-        for y0, R, tilt, w0, dl in ((-46, 64, 0.34, 9, 0.0), (0, 84, 0.24, 7, 0.05)):
+        for y0, R, tilt, w0, dl in ((0, 84, 0.24, 7, 0.05),):
             u = clamp((t - dl) / 0.62)
             if u <= 0: continue
             X, Y = b.x - cx, (b.y - gy - y0) / tilt; d, th = np.hypot(X, Y), np.arctan2(Y, X)
@@ -96,6 +46,11 @@ def burst():
                     if wd + m > 0.5: F.put(half & keep & (np.abs(d - rad - tear) < (wd + m) * (0.75 + 0.35 * np.sin(5 * th))), col)
         cl = [(cx + (14 + 56 * e) * q * math.cos(a), gy + 0.5 * y0 + 0.4 * (14 + 56 * e) * q * math.sin(a) - 18 * t, R * min(1, (t - t0) * 12), (t - t0) / 0.7 if t > t0 else -1) for a, q, R, t0, y0 in puffs]
         s.smoke(b, cl[:24], noise); s.smoke(f, cl[24:], noise)
+        for i, (a, L, dl) in enumerate(flee):                                                                             # the dead it was made of, each its own way
+            u = (t - dl) / 0.62
+            if 0 < u < 1:
+                x, y = cx + (12 + L * ease(u)) * math.cos(a), gy - 50 + (8 + 0.62 * L * ease(u)) * math.sin(a) - 10 * u; F = f if i % 2 else b; T = gr.Frame(w, h)
+                s.wraith(T, x, y, 0.8, 0.6 * t + i, 1 if math.cos(a) > 0 else -1, 0.4 * u, not i % 2, i); m = (T.a[..., 3] > 0) & (noise > (u - 0.5) * 2.1); F.a[m] = T.a[m]
         if t < 0.3:                                                                                                       # it goes off: a star of black thorns
             thin = 1 - t / 0.3
             for m, col in ((2.0, INK), (0.4, MID), (-1.2, NIGHT)):
@@ -104,6 +59,43 @@ def burst():
                     if 7 * thin + m > 0.5: F.line(cx, gy - 52, cx + l * math.cos(a), gy - 52 + 0.8 * l * math.sin(a), 7 * thin + m, max(0.5, m), col)
         bk.append(b); ft.append(f)
     gr.save(OUT, "night_burst_back", bk, FPS, (cx, gy)); gr.save(OUT, "night_burst_front", ft, FPS, (cx, gy))
+
+
+def knot():
+    fr = []
+    for k in range(8):
+        f = fxkit.Frame(74, 48); ph = 2 * math.pi * k / 8
+        for m, col in ((2.0, INK), (0.6, DEEP), (-1.4, MID), (-3.6, INK)):                                          # the shroud they share, in rags behind them
+            for n, (y, L) in enumerate(((-12, 30), (-5, 45), (3, 40), (10, 34), (14, 20))):
+                for i in range(9):
+                    u, v = i / 9, (i + 1) / 9; w = 9 * (1 - u) ** 0.8 * (0.55 if (i + n) % 4 == 3 else 1) + m
+                    if w > 0.4: f.line(20 + L * u, 24 + y * (1 - 0.2 * u) + 3 * u * math.sin(ph + n * 1.7 - 5 * u), 20 + L * v, 24 + y * (1 - 0.2 * v) + 3 * v * math.sin(ph + n * 1.7 - 5 * v), w, max(0.4, w - 0.9), col)
+        for n, (x, y, dim) in enumerate(((27, 14, True), (28, 35, True), (17, 24, False))): s.ghoul(f, x + math.cos(ph + 2 * n), y + 1.2 * math.sin(ph + 2 * n), True, dim)
+        fr.append(f)
+    fxkit.save(OUT, "night_knot", fr, 20.0, (20, 24), True)
+
+
+def souls():
+    """The finisher shakes the dead out of the great wings (pivot = his back)."""
+    r = np.random.default_rng(919); w, h, cx, cy = 300, 200, 150, 120; NOISE = np.repeat(np.repeat(r.uniform(0, 1, (h // 2, w // 2)), 2, 0), 2, 1)
+    free = [(-88, 6, -120, -40, 0.0, 0.8), (-66, 18, -70, -90, 0.05, 0.9), (-36, -20, -40, -120, 0.12, 0.8), (-20, 14, -110, 10, 0.16, 0.75), (30, -22, 24, -124, 0.08, 0.85), (58, 14, 80, -86, 0.02, 0.9), (88, 4, 130, -30, 0.0, 0.8), (74, -16, 60, -120, 0.18, 0.7)]
+    rags = [(r.uniform(-96, 96), r.uniform(-34, 30), r.uniform(-34, 34), r.uniform(-46, 6), r.uniform(1.6, 3.6), r.uniform(0, 6.3), r.uniform(0.55, 1.05)) for _ in range(46)]
+    fr = []
+    for k in range(33):
+        t = (k + 1) / FPS; f = fxkit.Frame(w, h)
+        for x, y, vx, vy, R, ph, L in rags:                                                                               # shreds of hide, turning over as they fall
+            if t > L: continue
+            a = ph + 7 * t; X, Y = cx + x + vx * t, cy + y + vy * t + 120 * t * t; l = R * (1 - 0.5 * t / L); c, q = math.cos(a) * l, math.sin(a) * l * 0.7
+            for m, col in ((1.6, INK), (0, DEEP if ph < 4 else MID)): f.line(X - c, Y - q, X + c, Y + q, l * 0.9 + m, 0.8 + m, col)
+        for i, (x, y, dx, dy, a, L) in enumerate(free):
+            u = (t - a) / L
+            if not 0 < u < 1: continue
+            T = fxkit.Frame(w, h); s.wraith(T, cx + x + dx * u * 0.6, cy + y + dy * ease(u) * 0.8, 0.66, t * 0.6 + i, 1 if dx > 0 else -1, 0.35 * u, False, i)
+            m = T.a[..., 3] > 0
+            if u > 0.55: m &= NOISE > (u - 0.55) / 0.45
+            f.a[m] = T.a[m]
+        fr.append(f)
+    fxkit.save(OUT, "night_souls", fr, FPS, (cx, cy))
 
 
 # --- wounds ----------------------------------------------------------------------------------------------------------------------------
@@ -217,6 +209,6 @@ def cleft():
     z.cleft()
 
 
-JOBS = {n: globals()[n] for n in ("moon", "orb", "burst", "rents", "quills", "spout", "pillar", "rent", "cleft")}
+JOBS = {n: globals()[n] for n in ("knot", "souls", "burst", "rents", "quills", "spout", "pillar", "rent", "cleft")}
 if __name__ == "__main__":
     for n in sys.argv[2:] or JOBS: JOBS[n]()

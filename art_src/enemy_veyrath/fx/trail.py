@@ -116,7 +116,7 @@ trail("fz_5", "atk_frenzy_5", HEW, -0.1, 0.045, 0.11, DARK, 0.24, 41, 44)
 trail("gr_1", "atk_grave_1", HEW, -0.5, -0.35, 0.5, DARK, 0.24, 43, 40)
 trail("gr_3", "atk_grave_3", HEW, -0.2, -0.08, 0.21, DARK, 0.22, 47, 34)
 trail("gr_4", "atk_grave_4", HEW, -0.27, -0.1, 0.28, DARK, 0.24, 53, 40)
-SUNFIRE = [(16, 8, 24), (52, 20, 72), (124, 34, 104), (250, 206, 236)]      # the black sun's own colours
+SUNFIRE = [(16, 8, 24), (52, 20, 72), (124, 34, 104), (250, 206, 236)]      # the night's own colours
 trail("nf_2", "atk_nightfall_2", HEW, -0.07, 0.05, 0.08, SUNFIRE, 0.22, 59, 34)
 trail("nf_3", "atk_nightfall_3", HEW, -0.05, 0.11, 0.06, SUNFIRE, 0.24, 61, 36)
 trail("nf_5", "atk_nightfall_5", HEW, -0.085, 0.1, 0.09, SUNFIRE, 0.24, 67, 36)

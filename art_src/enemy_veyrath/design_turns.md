@@ -160,3 +160,11 @@ tương đối, kéo dài khoảng 2 đến 2.5 lần (Malvok: nhát đầu 0.8 
 `veyrath_fly.py` cú lướt bằng một nhịp cánh, `veyrath_tail.py` đuôi liền một dải (không gai), `veyrath_hand.py` bàn tay vuốt, `veyrath_clean.py` vá khớp.
 Hiệu ứng (`fx/`): `states`, `ground` và `trail` (chiêu 1 và vệt hái chung), `rend` (2), `gale` (3), `soul` (4), `frenzy` (5), `grave` (6), `night` (7). Vẽ xong phải chạy `pack.py <thư mục vfx>`: 518 MB khi mở còn 38 MB.
 Hắn là boss nên được vẽ to hơn 1,16 lần. Gu của chủ dự án cho hắn: khói đen, viền tím sẫm, sọ gào, tay người chết, hồng chỉ là điểm nhấn; từ chiêu 6 dùng điểm ảnh cỡ hero (4,96), 3 đến 4 tông phẳng. Demo `build/demo/enemy_review/veyrath/`.
+
+## Đêm Tàn Cánh Rách, không còn mặt trời đen (duyệt 2026-12-25, Task 20.138)
+
+Veyrath không gây ra Nhật Thực (`docs/story/canon.md`), nên chiêu này không vẽ mặt trời hay nhật thực nữa. Màn đêm là **chính đôi cánh gốc của hắn** lớn lên 2,6 lần và ngả tím, linh hồn hắn đã nuốt nhìn ra từ các lỗ rách; xong chiêu cánh thu về đôi cánh cũ.
+- Hình: `python -I fx/great.py <thư mục rig> <thư mục rig>` phóng to ba tấm cánh của rig (nửa trái màu tím, nửa phải màu gốc) thành `great_<tấm>.png`. Đổi tấm cánh của rig thì chạy lại.
+- Trong trận: `VeyrathWings.gd` vẽ chúng bằng chính khớp của rig, nên cánh to đập đúng theo clip; cánh thường ẩn trong lúc đó. `"skyWings": true` ở chiêu bật nó.
+- `night.py`: `night_knot` (khối linh hồn viên ngọc ném, thay mặt trời nhỏ), `night_souls` (nhát cuối linh hồn văng ra), `night_burst` (linh hồn bắn tứ phía).
+- Chủ dự án không nhận: đôi cánh vẽ mới, dù chi tiết ("muốn đôi cánh gốc được phóng to"); và hai đôi cánh cùng lúc. Demo ở `build/demo/veyrath_story/`.

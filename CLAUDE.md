@@ -7,7 +7,7 @@ Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
   encryption, safe area). It also says which spec in `docs/ai_specs/` to read for each feature.
 - `.claude/rules/scene-files.md`: before hand-editing `.tscn`, `.tres`, `.uid`, `project.godot` or `export_presets.cfg`.
-- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.137).
+- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.138).
 - `docs/TODO.md`: what is still open, in Vietnamese.
 
 ## Working with the owner
@@ -324,6 +324,9 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
   The achievements, records, chronicle, Relics and dictionary (Task 20.105, 2026-12-25) share `ArchiveKit` (gothic title, stone card, `Tap`, tier stones, `Banner`, `Paper`) on `ArchivePage`; a new achievement needs its `group` (a tab, `featGroups`), a new record its row in `ArchiveRecords`.
   Captures: `tools/rig/archive_books_shot.gd`; it saves the true size, while the `snap` of `buttons_screens_base.gd` presses a long screen into 16:9 (the owner took that for a broken page). Show pages on a fold, a tablet, a notch and 21:9.
   A new enemy or hero needs its row, story and portrait there, a new status its entry in the dictionary (`archive.json` `lexicon`), a new stage its chronicle passage and a new Relic its origin. Every new story follows `docs/story/canon.md`: dark, no harmed children, the voice of `docs/story/monsters.md`.
+
+**Veyrath's night (PLAN Task 20.138, 2026-12-25):** Torn-Wing Nightfall has no black sun (he did not cause the Eclipse): `VeyrathWings` grows his own wings (`rig/great_*.png` from `art_src/enemy_veyrath/fx/great.py`: run it again if a wing of the rig changes) with the joints of the rig.
+  The owner refused wings drawn anew, however detailed: a giant part is the figure's own part enlarged and dyed.
 
 **Valeria Veyr (PLAN Task 20.26, 2026-12-23), the second rank S hero, 3,600 Gems:** mechanic `crimson` (`CrimsonCombat`, spec 01: Crimson Marks that never fade, the Corrupted form at 50% HP or by Ashen Awakening), 13 skills, two sets of pictures on one rig (`RigForm`).
   Read `art_src/hero_valeria/design_turns.md` first; everything is rebuilt with `<venv python> -I art_src/hero_valeria/build.py <work dir> <project> [rig|fx]`. Since Task 20.90 (2026-12-25) she is the owner's 64 x 64 pictures at every hero's pixel, with a long sword (in guard its point is above her head) and no scarf. Left and right are the character's own.

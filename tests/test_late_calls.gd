@@ -44,7 +44,7 @@ func _initialize() -> void:
 
 func _effects() -> void:
 	var world := Node2D.new(); root.add_child(world)
-	var id: String = "res://assets/sprites/vfx/enemy_veyrath/night_moon_rise"
+	var id: String = "res://assets/sprites/vfx/enemy_veyrath/night_burst_back"
 	var spr: AnimatedSprite2D = FxFlip.play(world, id, Vector2.ZERO, {"delay": 0.2})
 	spr.queue_free()
 	await quiet("a delayed sheet freed before it starts", 0.5)
@@ -55,20 +55,23 @@ func _effects() -> void:
 	chk("a delayed sheet starts", is_instance_valid(spr) and spr.visible and spr.is_playing())
 	await wait(1.0)
 	var fighter := Node2D.new(); world.add_child(fighter)
-	var suns: Array[Node] = []
-	for i: int in range(20):   # the opening sheet ends about when the burning one takes over: one frame apart, either may be first
-		suns.append(VeyrathNightfallFx.Sun.rise(world, Vector2.ZERO, fighter))
-		await process_frame
-	for sun: Node in suns:   # the opening sheet gone early
-		if suns.find(sun) % 2 == 0: (sun.get("_shot") as Node).queue_free()
-	await quiet("the black sun opens", 1.2)
-	var burning: int = 0
-	for sun: Node in suns:
-		for c: Node in sun.get_children():
-			if c is AnimatedSprite2D and (c as AnimatedSprite2D).visible and (c as AnimatedSprite2D).is_playing(): burning += 1
-	chk("every black sun burns after it opened (%d of 20)" % burning, burning == 20)
-	for sun: Node in suns: sun.call("go", true)
-	await quiet("the black suns end", 1.8)
+	var wings: Array[VeyrathWings] = []
+	for i: int in range(20): wings.append(VeyrathWings.rise(world, null, fighter))
+	await quiet("the great wings grow", 1.0)
+	chk("every pair of wings stands once it has grown", wings.all(func(w: VeyrathWings) -> bool: return w.step == VeyrathWings.Step.STAND and w.grown() == 1.0))
+	for w: VeyrathWings in wings: w.go(true)
+	await quiet("the great wings shrink", 1.2)
+	chk("nothing is left of them", wings.all(func(w: Variant) -> bool: return not is_instance_valid(w)))
+	var rv: RigView = RigView.attach(world, "res://assets/sprites/units/enemy_veyrath/rig/rig.json")
+	var shown: Callable = func() -> int: return VeyrathWings.OWN.filter(func(p: String) -> bool: return rv.rig.sprite(p).self_modulate.a > 0.5).size()
+	for how: String in ["over", "cut short"]:   # his own wings are away only while the great ones stand
+		var great: VeyrathWings = VeyrathWings.rise(world, rv, fighter)
+		await quiet("his great wings grow", 0.7)
+		chk("his own wings are away", int(shown.call()) == 0 and great.grown() == 1.0)
+		if how == "over": great.go(true)
+		else: great.queue_free()
+		await quiet("his great wings end (%s)" % how, 0.8)
+		chk("his own wings are back (%s)" % how, int(shown.call()) == 3 and not is_instance_valid(great))
 	world.queue_free()
 	await process_frame
 
