@@ -238,7 +238,7 @@ def luna_burst(n=44):
 
 def ward(front, n=62):
     W, H, c = 140, 118, (62, 98)
-    rx, ry, O = 34.0, 41.0, (62, 56)
+    rx, ry, O = 30.0, 37.0, (62, 61)
     tap, shut = 2, 29
     ys, xs = np.mgrid[0:H, 0:W]
     px, py = (xs + 0.5 - O[0]), (ys + 0.5 - O[1])
@@ -252,7 +252,7 @@ def ward(front, n=62):
         im = ground(W, H)
         g, off = ease((i - tap + 1) / 9), ease((i - 42) / 16)
         if not front and i >= tap - 1 and off < 1:                                  # the circle on the stones, under her feet
-            r = 33 * max(g, 0.12) + 5 * ease((i - shut) / 5) * (1 - ease((i - shut - 5) / 8))
+            r = 30 * max(g, 0.12) + 5 * ease((i - shut) / 5) * (1 - ease((i - shut - 5) / 8))
             circle(im, *c, r, r * 0.3, 2.6 * i, LUNA, 1 - off)
         if not front and tap <= i < tap + 12:
             u = (i - tap) / 12
@@ -266,13 +266,13 @@ def ward(front, n=62):
                     if (math.sin(b) >= 0) != front:
                         continue
                     x = O[0] + (rx * 0.98) * math.cos(b) * (1 - run) + run * (O[0] + rx * 0.9 - O[0])
-                    y = c[1] - 5 - 38 * up + 8 * math.sin(b) * (1 - run) + run * (j - 1.5) * 14
+                    y = c[1] - 5 - 33 * up + 7 * math.sin(b) * (1 - run) + run * (j - 1.5) * 12
                     if q:
                         k = 1 - q / 19
                         z = 1.7 * k * up + 0.3
                         over(im, np.hypot(xs + 0.5 - x, ys + 0.5 - y) < z, (*(FIRE_G if j % 2 else FIRE_V)[1 + int(3 * k)], 255))
                     else:
-                        crescent(im, x, y, 3 + 6.5 * g, t * 9, 1, burn=2.5, turn=0 if math.cos(b) > 0 else math.pi, body=BODY_G if j % 2 else BODY, fire=FIRE_G if j % 2 else FIRE_V)
+                        crescent(im, x, y, 3 + 5.7 * g, t * 9, 1, burn=2.5, turn=0 if math.cos(b) > 0 else math.pi, body=BODY_G if j % 2 else BODY, fire=FIRE_G if j % 2 else FIRE_V)
         if i >= shut - 1:                                                           # the moon it makes
             v = ease((i - shut + 2) / 5)
             gone = ease((i - 41) / 18)
@@ -319,11 +319,11 @@ def edge_on(im, x, y, R, turn, spin, gold, t, k=1.0):
 def bolt(gold):
     """In art pixels from where the crescent wheels before it leaves. born, go, land: sheet frames."""
     if gold:
-        a, b, arc, born, go, land, stop, n = (0, 0), ((550 - 114) / 4.963, (-205 + 280) / 4.963), -6.0, 1, 13, 23, 18, 38
-        start = (0, 10)
+        a, b, arc, born, go, land, stop, n = (0, 0), ((550 - 100) / 4.963, (-205 + 246) / 4.963), -6.0, 1, 13, 23, 18, 38
+        start = (0, 9)
     else:
-        a, b, arc, born, go, land, stop, n = (0, 0), ((550 + 117) / 4.963, (-205 + 405) / 4.963), 10.0, 1, 14, 24, 99, 40
-        start = (0, 17.5)
+        a, b, arc, born, go, land, stop, n = (0, 0), ((550 + 103) / 4.963, (-205 + 356) / 4.963), 10.0, 1, 14, 24, 99, 40
+        start = (0, 15.5)
     c = (24, 30 if not gold else 22)
     W, H = int(b[0] + 48), int(c[1] + b[1] + 24)
     way = lambda u: np.array((c[0] + b[0] * u, c[1] + b[1] * u - 4 * arc * u * (1 - u)))
@@ -464,10 +464,10 @@ def moonmark_hold(n=20):
 
 
 def whip(side, n=26, hit=6):
-    """side -1 swung over, 1 swung under. The palm is the pivot, the enemy's chest 88 px off and 9 down."""
-    W, H, c = 200, 168, (42, 84 if side < 0 else 74)
+    """side -1 swung over, 1 swung under. The palm is the pivot, the enemy's chest 90 px off, 3 down."""
+    W, H, c = 204, 168, (42, 86 if side < 0 else 78)
     pal, oth = (FIRE_G, FIRE_V) if side < 0 else (FIRE_V, FIRE_G)
-    tip1 = np.array((88.0, 9.0))
+    tip1 = np.array((90.5, 3.0))
     ys, xs = np.mgrid[0:H, 0:W]
     rg = np.random.default_rng(31 + side)
     emb = [(rg.uniform(0.05, 1), rg.uniform(-14, 14), rg.uniform(-10, 14), rg.uniform(0.4, 1)) for _ in range(46)]
@@ -476,8 +476,8 @@ def whip(side, n=26, hit=6):
         """g: 0 thrown back .. 1 cracked .. on, sagging; q along it."""
         s = clamp(g)
         a = (2.25 * (1 - s) ** 1.15) * side                                        # the tip comes round from behind her
-        L = 46 + 42.5 * s ** 0.8
-        end = np.array((math.cos(a), math.sin(a))) * L + np.array((0, 9 * s))
+        L = 47 + 43.8 * s ** 0.8
+        end = np.array((math.cos(a), math.sin(a))) * L + np.array((0, 3 * s))
         lag = side * 46 * (1 - s) ** 0.55 * s ** 0.3 + side * 7 * (g > 1) * math.sin(min(3.0, (g - 1) * 9)) * (1 - min(1, (g - 1) / 1.4))
         p1 = np.array((22.0, 0.62 * lag + 13 * side * max(0, 1 - s)))
         p2 = end * 0.66 + np.array((4.0, 0.95 * lag))
@@ -795,8 +795,8 @@ def luna_bind_back():
 
 
 def luna_leash(n=46, held=6, taut=10, snap=23):
-    W, H, c = 124, 84, (14, 24)
-    a, end = np.array(c, float), np.array(c, float) + np.array((87.0, 13.0))
+    W, H, c = 126, 84, (14, 26)
+    a, end = np.array(c, float), np.array(c, float) + np.array((89.5, 7.0))
     N = 17
     tip = lambda f: a + (end - a) * clamp(f / held) ** 0.8 + np.array((0, -9 * math.sin(math.pi * clamp(f / held))))
 
@@ -904,19 +904,19 @@ def mend(front, n=72, land=49):
     ys, xs = np.mgrid[0:H, 0:W]
     grain = 0.6 * noise(xs / 11 + 5, ys / 11 + 2) + 0.4 * noise(xs / 4.4 + 8, ys / 4.4 + 5)
     rg = np.random.default_rng(12)
-    leaves = [(TAU * j / 13 + rg.uniform(-0.2, 0.2), rg.uniform(0, 12), rg.uniform(30, 39), rg.uniform(4.6, 7), rg.uniform(0.8, 1.2)) for j in range(13)]
+    leaves = [(TAU * j / 13 + rg.uniform(-0.2, 0.2), rg.uniform(0, 12), rg.uniform(27, 35), rg.uniform(4.4, 6.5), rg.uniform(0.8, 1.2)) for j in range(13)]
     fr = []
     for i in range(n):
         t = i / 60
         im = ground(W, H)
         g, out = ease((i + 1) / 10), ease((i - land - 5) / 15)
-        chest = np.array((c[0] - 1.0, c[1] - 45 - 5.5 * ease((i - 5) / 12) * (1 - ease((i - 41) / 8))))
+        chest = np.array((c[0] - 1.0, c[1] - 40 - 4.8 * ease((i - 5) / 12) * (1 - ease((i - 41) / 8))))
         pour = ease((i - 32) / 15)                                                   # the moon gives itself up
         if not front:
             if i >= 4 and pour < 1:
                 up = ease((i - 4) / 20)
-                R = 37.0 * (0.55 + 0.45 * up) * (1 - pour) ** 0.7
-                m = np.array((c[0] - 1.0, c[1] + 26 - 74 * up)) * (1 - pour) + chest * pour
+                R = 34.0 * (0.55 + 0.45 * up) * (1 - pour) ** 0.7
+                m = np.array((c[0] - 1.0, c[1] + 24 - 66 * up)) * (1 - pour) + chest * pour
                 px, py = xs + 0.5 - m[0], ys + 0.5 - m[1]
                 d = np.hypot(px, py)
                 lay_ = ground(W, H)
@@ -935,7 +935,7 @@ def mend(front, n=72, land=49):
                 k = lay_[..., 3] > 0
                 im[k] = lay_[k]
             if out < 1:
-                r = 36 * max(g, 0.12) + 4 * ease((i - land) / 4) * (1 - ease((i - land - 4) / 8))
+                r = 32 * max(g, 0.12) + 4 * ease((i - land) / 4) * (1 - ease((i - land - 4) / 8))
                 circle(im, *c, r, r * 0.3, 2.2 * i, LUNAR_R, 1 - out)
             for s0, col in ((1, FIRE_G[4]), (land, FIRE_R[4])):
                 u = (i - s0) / 15
@@ -948,7 +948,7 @@ def mend(front, n=72, land=49):
                 continue
             a = a0 + 0.115 * k * sp
             rise = ease(k / 34)
-            y = c[1] - 3 - 78 * rise + 0.29 * r * math.sin(a)
+            y = c[1] - 3 - 68 * rise + 0.29 * r * math.sin(a)
             x = c[0] + r * math.cos(a) * (1 - 0.25 * rise)
             q = ease((i - 34 - 0.4 * z0) / 12)
             x, y = x + (chest[0] - x) * q, y + (chest[1] - y) * q
@@ -958,7 +958,7 @@ def mend(front, n=72, land=49):
             if q < 0.98:
                 for w in range(1, 6):                                                # the light it draws behind it
                     b = a - 0.1 * w
-                    x2, y2 = c[0] + r * math.cos(b) * (1 - 0.25 * rise), c[1] - 3 - 78 * ease((k - 1.1 * w) / 34) + 0.29 * r * math.sin(b)
+                    x2, y2 = c[0] + r * math.cos(b) * (1 - 0.25 * rise), c[1] - 3 - 68 * ease((k - 1.1 * w) / 34) + 0.29 * r * math.sin(b)
                     x2, y2 = x2 + (chest[0] - x2) * q, y2 + (chest[1] - y2) * q
                     line(im, x2, y2, x2, y2, (*(FIRE_G if j % 3 == 0 else FIRE_R)[5 - w if w < 5 else 1], 255))
                 petal(im, x, y, a + 1.9, sz * (1 - 0.45 * q), math.cos(0.33 * k + j), FIRE_G if j % 3 == 0 else FIRE_R)
@@ -980,7 +980,7 @@ def mend(front, n=72, land=49):
                 band(im, *chest, 6 + 36 * v, 6 + 36 * v, 3 * (1 - u) + 0.6, (*FIRE_R[4], 255 * (1 - u)))
             rng = np.random.default_rng(5)
             for q in range(34):                                                      # dust going up all the while
-                x, ph, sp, h = rng.uniform(-35, 35), rng.uniform(0, 1), rng.uniform(0.9, 1.5), rng.uniform(40, 86)
+                x, ph, sp, h = rng.uniform(-35, 35), rng.uniform(0, 1), rng.uniform(0.9, 1.5), rng.uniform(36, 76)
                 f = (t * sp + ph) % 1
                 if i > 4 and out < 0.6 and i / 60 > ph * 0.2:
                     y = c[1] - h * f
@@ -1063,7 +1063,7 @@ def mirror_hold(n=40):
 
 def luna_glass(n=64, push=15):
     W, H, c = 104, 96, (56, 48)
-    palm = np.array((c[0] - 20.0, c[1] + 0.0))
+    palm = np.array((c[0] - 19.0, c[1] - 2.0))
     fr = []
     for i in range(n):
         t = i / 60
@@ -1218,7 +1218,7 @@ def luna_shrine(n=82):
         g = 1 - (1 - min(1, (i + 1) / 13)) ** 3
         push = math.exp(-((i - 11) / 3.5) ** 2)                                       # it kicks as the wave leaves
         out = ease((i - 72) / 10)
-        R = 45 * g + 2.5 * push
+        R = 41 * g + 2.5 * push
         k = 1 - out
         lit = [ease((t + 0.31 - (HOME[2] + HOME[0] + HOME[1] * 1.5 * q)) / 0.05) for q in range(8)]
         turn = 0.35 * t
@@ -1335,8 +1335,8 @@ def luna_wash(n=56):
     return fr, c
 
 
-def tithe(n=54, m=13, floats=5.5, pals=(FIRE_R, FIRE_G, FIRE_V), seed=19, home=HOME):
-    """Pivot: her breast. His is 107 px to the right and 4 down. She floats while they come."""
+def tithe(n=54, m=13, floats=4.8, pals=(FIRE_R, FIRE_G, FIRE_V), seed=19, home=HOME):
+    """Pivot: her breast. His is 107 px to the right and 1 up. She floats while they come."""
     W, H, c = 176, 132, (34, 74)
     rg = np.random.default_rng(seed)
     ways = [(rg.uniform(-14, 14), rg.uniform(-20, 20), (-1 if j % 2 else 1) * rg.uniform(18, 46), rg.uniform(-0.12, 0.12)) for j in range(m)]
@@ -1349,7 +1349,7 @@ def tithe(n=54, m=13, floats=5.5, pals=(FIRE_R, FIRE_G, FIRE_V), seed=19, home=H
         for j, (sx, sy, bend, sk) in enumerate(ways):
             T0 = home[1] * j * 0.86
             pal = pals[j % len(pals)]
-            a = np.array((c[0] + 107 + sx, c[1] + 4 + sy))
+            a = np.array((c[0] + 107 + sx, c[1] - 1 + sy))
 
             def at(u):
                 b = np.array((c[0], c[1] - lift(T0 + home[0] * min(u, 1))))
@@ -1394,7 +1394,7 @@ def luna_alms():
         if 0 <= u < 1:
             g = ease(u * 3)
             k = 1 - ease((u - 0.45) / 0.55)
-            crescent(im, c[0] + 2, c[1] + 4, 24 + 16 * g, i / 7, k, burn=2, body=BODY_G, fire=FIRE_G)
+            crescent(im, c[0] + 2, c[1] + 3, 22 + 14 * g, i / 7, k, burn=2, body=BODY_G, fire=FIRE_G)
     return fr, c
 
 
@@ -2033,16 +2033,16 @@ def luna_orrery(n=78):
         im = ground(W, W)
         g = ease((i + 1) / 12)
         out = ease((i - n + 18) / 17)
-        circle(im, *c, 40 * g, 40 * g, 1.6 * i, LUNA, 1 - out)
+        circle(im, *c, 37 * g, 37 * g, 1.6 * i, LUNA, 1 - out)
         for j in range(8):                                                            # eight small moons ride the rim, waxing one after the other
             on = ease((i - 4 - 3 * j) / 8)
             if on > 0 and out < 0.8:
                 a = -math.pi / 2 + TAU * j / 8 + 0.012 * i
-                ball(im, c[0] + 51 * g * math.cos(a), c[1] + 51 * g * math.sin(a), 4.2 * on, 0.15 + 0.85 * j / 7, 0, 1 - out)
+                ball(im, c[0] + 47 * g * math.cos(a), c[1] + 47 * g * math.sin(a), 4.2 * on, 0.15 + 0.85 * j / 7, 0, 1 - out)
         u = (i - 31) / 16                                                             # the push throws a ring back past her
         if 0 <= u < 1:
             v = 1 - (1 - u) ** 2.4
-            band(im, *c, 26 + 34 * v, 26 + 34 * v, 6 * (1 - u) + 0.6, (*FIRE_V[4], 255 * (1 - u)))
+            band(im, *c, 24 + 33 * v, 24 + 33 * v, 6 * (1 - u) + 0.6, (*FIRE_V[4], 255 * (1 - u)))
         fr.append(im)
     return fr, c
 

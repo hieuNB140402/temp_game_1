@@ -1197,3 +1197,8 @@
   - The ARCHIVE's dictionary made a `TextureRect` for every entry only to read its picture, and never freed it: 53 each time the page opened, 100 to 320 in a bot run. `ArchiveArt.picture(kind)` now gives the picture alone. `HeroCard` made the words ON TRIAL for a hero who is not the active one and dropped them.
   - `test_layout` (every screen, 732 states) and `test_hero` now fail when a node is left outside the tree; both failed on the old code (636 and 1).
   - DoD: the UI suites, layout in both languages, seven bot seeds with 0 orphan nodes (175 to 278 on the old code for 45, 46, 47).
+- [x] **Task 20.112: Althea as tall as the other heroes** DONE 2026-12-25
+  - She was 72 art px tall with the hat, the others 58 or 59 at the same pixel. Now shown at 88% (`DISPLAY` 0.7278 in `build_althea.py`): the hat's brim is level with their heads, its tip stands above. Her pictures and clips are untouched. The owner turned down a redrawn 64 grid version (her pixels are to be kept, only scaled) and an 81% one (a little too small).
+  - What starts at her hand, her staff or her body moved with her: 28 layers of `karma_fx.json`, the standing mirror (`WardenHud`), and 14 sheets drawn again (`moonlit.py`: ward, mend, bolts, whips, leash, glass, shrine, tithe, alms, orrery). Where and when a blow lands, damage and sounds are unchanged. `showcaseScale` 0.96 (Home, HERO).
+  - Not changed: her still pictures (posters, the list of heroes, portraits, skill pictures).
+  - DoD: on a copy of the project all suites (`test_fight_space` with each of the four heroes), layout in both languages, two bot runs, data validation. Not seen on a phone.

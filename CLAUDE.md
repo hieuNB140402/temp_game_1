@@ -7,7 +7,7 @@ Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
   encryption, safe area). It also says which spec in `docs/ai_specs/` to read for each feature.
 - `.claude/rules/scene-files.md`: before hand-editing `.tscn`, `.tres`, `.uid`, `project.godot` or `export_presets.cfg`.
-- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.111).
+- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.112).
 - `docs/TODO.md`: what is still open, in Vietnamese.
 
 ## Working with the owner
@@ -79,8 +79,8 @@ Read before coding:
   comes from the rows filled; the display scale only fine-tunes it. Details are in spec 04, under "Pixel character size".
   - Check new assets with `art_src/asset_prompt/check_asset.py`.
   - Prompts for the owner's image AI are in `art_src/asset_prompt/PROMPT.md`.
-- **Exception:** the heroes are the owner's 64 x 64 kits at x1.5 (the chibi samurai, Aldric Veyr) and Althea's 80 x 80 kit at the same pixel (about 20% taller, the hat). One art pixel is 6 rig px at
-  display 0.8271, which is 4.96 pt.
+- **Exception:** the heroes are the owner's 64 x 64 kits at x1.5 (the chibi samurai, Aldric Veyr) and Althea's 80 x 80 kit. One art pixel is 6 rig px at
+  display 0.8271, which is 4.96 pt; only Althea is shown smaller (display 0.7278, 4.37 pt, Task 20.112): the owner wanted her as tall as the others with every pixel of her kit kept, so scale her, never redraw her.
 - **Skill effects:**
   - The layers are data in `data/karma_fx.json`, drawn by `scenes/battle/FxLayers.gd`. The sheets are in
     `assets/sprites/vfx/karma/*64_*`, the effect art sources in `art_src/hero_samurai64/fx/`, and each skill's clip in

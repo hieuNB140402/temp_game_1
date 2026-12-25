@@ -111,7 +111,7 @@ Every pixel character is drawn on one 128 x 128 art grid (a 2048 x 2048 source, 
 `UnitActor` 1.16 for bosses): normal enemies 90-100 rows at 0.83 (one art pixel = 3.3 pt), elites about 108 rows at 0.83 (Malvok; Veyrath's body is 93 rows, his wings make up the rest), bosses 113-120 rows at
 0.96-1.1 total (3.8-4.4 pt). Never above 1.1 (pixels would look coarser than the hero's and the 4 pt VFX grid) or below about 0.7 (claws and eyes vanish); a boss
 about twice the hero's height gets its own 256 grid instead of scaling a 128 picture. A pixel hero, if ever, uses the same grid at about 85 rows. Exception chosen by the owner (2026-12-19): the 64 x 64 chibi samurai is drawn at x1.5,
-one art pixel = 6 rig px at display 0.8271 = 4.96 pt (60 rows, about 300 pt), built by `art_src/hero_samurai64/rig/tools/build_rig64.py <src> <out> 6`.
+one art pixel = 6 rig px at display 0.8271 = 4.96 pt (60 rows, about 300 pt), built by `art_src/hero_samurai64/rig/tools/build_rig64.py <src> <out> 6`. Althea (80 grid, 72 rows with the hat) is shown at 0.7278 (4.37 pt a pixel, about 315 pt): an effect that starts at her must follow that scale, its sheet keeps 4.963.
 Prompts for the owner's image AI: `art_src/asset_prompt/PROMPT.md`.
 
 ### Enemy attack clips and effects (2026-12-23)

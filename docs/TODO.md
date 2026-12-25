@@ -95,6 +95,7 @@ Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đ�
 - [ ] Trên điện thoại: bảng kinh nghiệm cuối màn, màn cộng điểm (nút cộng, trừ có dễ bấm không), sáu ô quà ở trang nhân vật trong Thư Khố.
 
 **Hiệu ứng của Althea (Task 20.43, 2026-12-24): đủ 15 chiêu, đã duyệt, đã vào game.** Việc còn lại:
+- [ ] Xem trên Pixel 3 cỡ mới của Althea, còn 88% (Task 20.112): chi tiết còn rõ không, hiệu ứng có khớp tay và gậy không.
 - [ ] Xem trên Pixel 3 (bản mới đã cài): hiệu ứng lớn có che địch quá không.
 - [x] FPS trên Pixel 3, đo 2026-12-24 (cả 15 chiêu, mỗi chiêu 2 lần, 60 Hz): trung bình 59,5 FPS, 95% khung hình dưới 17,7 ms (đích 18), draw call tối đa 296, bộ nhớ hình 156 MB. Cú khựng khi tung chiêu lần đầu đã sửa cùng ngày cho mọi hero (Sovereign Crescent 89 còn 40 ms).
 - [ ] Sanctum Renewal: lúc sóng chạm địch vẫn rớt 1 đến 2 khung hình (95% khung dưới khoảng 21 ms), vì số sát thương, hồi máu và hiệu ứng hút máu ra cùng lúc.

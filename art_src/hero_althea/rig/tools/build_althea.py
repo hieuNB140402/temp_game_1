@@ -5,7 +5,7 @@ python -I build_althea.py <source dir> <out rig dir>      (copy <out> to assets/
 The kit (source/atlas/althea_skeleton.json): 21 bones (rest_canvas_px, no rest rotation), 21 slots (picture, z, offset from the bone),
 swaps (the face, the staff's orb, the six Cinderfire frames) and 19 clips at 12 fps, linear between keys. Every bone is a joint; a bone
 with one picture carries it, the others (hat, right hand, and the slots that swap) have a child part per picture. rig.json "swaps":
-{slot: [every picture of it]}; a clip's "swap" {slot: [[t, picture], ...]} says which one shows (RigSwap). Same pixel as the other heroes.
+{slot: [every picture of it]}; a clip's "swap" {slot: [[t, picture], ...]} says which one shows (RigSwap).
 """
 import json
 import sys
@@ -19,7 +19,7 @@ import althea_anims  # noqa: E402
 import althea_arms  # noqa: E402
 
 SRC, OUT = Path(sys.argv[1]), Path(sys.argv[2])
-G, DISPLAY, OX, OY, SIZE = 6, 0.8271, 32 * 6, 32 * 6, 144 * 6
+G, DISPLAY, OX, OY, SIZE = 6, 0.7278, 32 * 6, 32 * 6, 144 * 6      # shown at 0.88 of the pixel the other heroes have: her body is as tall as theirs, the tip of the hat stands above
 FLOOR_ART = 77.0       # the soles' last row (76) ends here
 
 
@@ -103,7 +103,7 @@ def main():
     for k, s in kit["sockets"].items():
         if s["bone"] != "root":
             sockets[k] = [s["bone"], [s["local_px"][0] * G, s["local_px"][1] * G]]
-    rig = {"size": SIZE, "scale": DISPLAY, "filter": "linear", "grid": G, "offset": [-ground[0], -ground[1]], "ground": ground,
+    rig = {"size": SIZE, "scale": round(DISPLAY, 6), "filter": "linear", "grid": G, "offset": [-ground[0], -ground[1]], "ground": ground,
            "ranged": True, "parry_front": True, "ghost": "#54128Ab0", "swaps": swaps, "ash": {"edge": kit["animations"]["die"]["dissolve_effect"]["edge_colors"], "top": to_rig(0, 0)[1], "bottom": to_rig(0, FLOOR_ART)[1]},
            "fx_points": dict(sockets, contact=["fx_shield", [2 * G, 4 * G]], palm=["arm_l_hand", [3 * G, -2 * G]]), "parts": parts}
     althea_anims.setup(kit["animations"], G, {s["name"]: "s_" + s["name"] if "s_" + s["name"] in {p["name"] for p in parts} else s["name"] for s in kit["slots"]})
