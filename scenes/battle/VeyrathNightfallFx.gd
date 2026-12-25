@@ -27,6 +27,7 @@ var _to: Vector2
 
 class Sun extends Node2D:
 	var _shot: Node2D
+	var _turn: int = 0   # counts the sheets: a call that waits knows by it whether its own is still the last (the sheet itself frees itself when it ends)
 
 	static func rise(world: Node, at: Vector2, before: Node) -> Sun:
 		var n := Sun.new()
@@ -38,13 +39,14 @@ class Sun extends Node2D:
 
 	func _play(id: String, sec: float, then: String = "") -> void:
 		if is_instance_valid(_shot): _shot.queue_free()
+		_turn += 1
 		_shot = FxFlip.play(self, DIR + id, global_position, {"px": PX, "z": 0, "loop": then.is_empty() and sec <= 0.0, "life": 30.0 if sec <= 0.0 else sec + 0.05}) as Node2D
 		if not then.is_empty(): _after(sec, _play.bind(then, 0.0))
 
 	func _after(sec: float, what: Callable) -> void:
-		var shot: Node2D = _shot
+		var mine: int = _turn
 		get_tree().create_timer(sec).timeout.connect(func() -> void:
-			if is_inside_tree() and _shot == shot: what.call())
+			if is_inside_tree() and _turn == mine: what.call())
 
 	## It ends: cut in two by the finisher, or just closed.
 	func go(cut: bool) -> void:

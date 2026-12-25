@@ -36,8 +36,8 @@ func _initialize() -> void:
 
 func test_files() -> void:
 	var t: Dictionary = bal["targets"] as Dictionary
-	chk("the owner's targets: actions B 5-7, A 9-12, S 18-24", (t["actions"] as Dictionary) == {"B": [5.0, 7.0], "A": [9.0, 12.0], "S": [18.0, 24.0]})
-	chk("hits to kill B 8, A 7, S 6; a hit at most 18%, an ordinary one 8%", is_equal_approx(float((t["hitsToKill"] as Dictionary)["B"]), 8.0) and is_equal_approx(float((t["hitsToKill"] as Dictionary)["A"]), 7.0) and is_equal_approx(float((t["hitsToKill"] as Dictionary)["S"]), 6.0) and is_equal_approx(float(t["maxHitPct"]), 0.18) and is_equal_approx(float(t["ordinaryHitPct"]), 0.08))
+	chk("the owner's targets: actions B 5-7, A 9-12, S 18-24, SS 18-26", (t["actions"] as Dictionary) == {"B": [5.0, 7.0], "A": [9.0, 12.0], "S": [18.0, 24.0], "SS": [18.0, 26.0]})
+	chk("hits to kill B 8, A 7, S 6, SS 4.7; a hit at most 18%, an ordinary one 8%", is_equal_approx(float((t["hitsToKill"] as Dictionary)["B"]), 8.0) and is_equal_approx(float((t["hitsToKill"] as Dictionary)["A"]), 7.0) and is_equal_approx(float((t["hitsToKill"] as Dictionary)["S"]), 6.0) and is_equal_approx(float((t["hitsToKill"] as Dictionary)["SS"]), 4.7) and is_equal_approx(float(t["maxHitPct"]), 0.18) and is_equal_approx(float(t["ordinaryHitPct"]), 0.08))
 	var levels: Array = bal["gearLevels"] as Array
 	var rising: bool = levels.size() == dm.call("get_all_stages").size()
 	for i: int in range(1, levels.size()):
@@ -47,7 +47,7 @@ func test_files() -> void:
 		var aim: Dictionary = (bal["aims"] as Dictionary)[role] as Dictionary
 		chk("aim %s lies inside its rank's target range" % role, float(aim["actions"]) >= float(((t["actions"] as Dictionary)["B" if role == "NORMAL" else ("S" if role == "BOSS" else "A")] as Array)[0]) and float(aim["actions"]) <= float(((t["actions"] as Dictionary)["B" if role == "NORMAL" else ("S" if role == "BOSS" else "A")] as Array)[1]))
 	var gm: Dictionary = (CombatMech.cfg()["stagger"] as Dictionary)["gaugeMultByRank"] as Dictionary
-	chk("Break gauge multipliers exist for each rank", gm.has("B") and gm.has("A") and gm.has("S"))
+	chk("Break gauge multipliers exist for each rank", gm.has("B") and gm.has("A") and gm.has("S") and gm.has("SS"))
 
 
 func _set_gear(hero_id: String, level: int) -> void:
@@ -108,10 +108,10 @@ func test_ladder_and_hits(hero_id: String, strict: bool) -> void:
 			var pool: Array = node.get("enemyPool", [node["enemyId"]]) as Array
 			var rank_key: String = "NORMAL"
 			var first: Dictionary = dm.call("get_enemy", str(pool[0]))
-			if str(first["rank"]) == "S" or key == "4:5" and bi == battles.size() - 1: rank_key = "BOSS"   # Vaelor holds the place of 4-5's boss
+			if str(first["rank"]) in ["S", "SS"] or key == "4:5" and bi == battles.size() - 1: rank_key = "BOSS"   # Vaelor holds the place of 4-5's boss
 			elif str(node["role"]) != "NORMAL": rank_key = "FINAL" if bi == battles.size() - 1 else "ELITE"
 			var aim: float = float((aims[rank_key] as Dictionary)["hits"])
-			if str(pool[0]) == "enemy_syzareth": aim = 5.2   # the last boss alone hits harder: approved on his own sims (spec 11 section 7b)
+			if str(first["rank"]) == "SS": aim = float((targets["hitsToKill"] as Dictionary)["SS"])   # the last boss alone hits harder: approved on his own sims (spec 11 section 7b)
 			var mean_hits: float = 0.0
 			for pid: Variant in pool:
 				var inc: Dictionary = _incoming(dm.call("get_enemy", str(pid)), float(node["atkScale"]), hero)
@@ -123,6 +123,6 @@ func test_ladder_and_hits(hero_id: String, strict: bool) -> void:
 			if absf(mean_hits - aim) > (0.12 if strict else 0.3) * aim:
 				bad_hits.append("%s/%d %s: %.1f attacks to kill (aim %.1f)" % [key, bi, rank_key, mean_hits, aim])
 	chk("%s: every node has hpScale, atkScale and statScale = their mean (%s)" % [hero_id, ", ".join(bad_fields)], bad_fields.is_empty())
-	chk("%s: an undefended hero falls to about 8 / 7 / 6 attacks (B / A / S), within %s (%s)" % [hero_id, "12%" if strict else "30% (a squishier A hero)", ", ".join(bad_hits)], bad_hits.is_empty())
+	chk("%s: an undefended hero falls to about 8 / 7 / 6 / 4.7 attacks (B / A / S / SS), within %s (%s)" % [hero_id, "12%" if strict else "30% (a squishier A hero)", ", ".join(bad_hits)], bad_hits.is_empty())
 	chk("%s: no hit takes more than 18%% of Max HP and the mean hit stays at 8%% or less (%s)" % [hero_id, ", ".join(bad_cap)], bad_cap.is_empty())
 	chk("%s: the largest single hit anywhere is under 18%% (%.1f%%)" % [hero_id, 100.0 * worst_all], worst_all <= float(targets["maxHitPct"]) + (0.0005 if strict else 0.06))

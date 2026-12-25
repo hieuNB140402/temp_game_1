@@ -1,6 +1,6 @@
 # Syzareth, Kẻ Khép Hai Vầng: hồ sơ trùm cuối (5-5)
 
-Bản đầu: PLAN Task 20.72. **Làm lại toàn bộ: Task 20.75**, duyệt từng phần cùng chủ dự án ngày 2026-12-24. id `enemy_syzareth`, rank S, tier BOSS. Truyện: `docs/story/monsters.md`.
+Bản đầu: PLAN Task 20.72. **Làm lại toàn bộ: Task 20.75**, duyệt từng phần cùng chủ dự án ngày 2026-12-24. id `enemy_syzareth`, **rank SS** (hạng riêng của hắn, khung đỏ, từ 2026-12-25), tier BOSS. Truyện: `docs/story/monsters.md`.
 Nguồn: hai ảnh của chủ dự án, `source/total.png` (Toàn Thực, thân đen) và `source/twin.png` (Song Thực, nửa vàng nửa bạc).
 
 ## Ảnh và rig
@@ -26,7 +26,7 @@ Nguồn: hai ảnh của chủ dự án, `source/total.png` (Toàn Thực, thân
 
 ## Số (mô phỏng, đã duyệt lại sau khi đổi chiêu)
 
-- Gốc 816 / 52 / 24, Break 200. 5-5: `hpScale` 85, `atkScale` 15. Không đỡ thì khoảng 5 chiêu là gục, nặng tay hơn mọi trùm khác (ngoại lệ riêng trong `test_balance`). Bảng đo: spec 11 mục 7b. Bounty: 75% sức ở 5-5, spec 09.
+- Gốc 816 / 52 / 24, Break 200. 5-5: `hpScale` 90, `atkScale` 16.5 (mạnh hơn khi lên SS; trước là 85 và 15). Không đỡ thì khoảng 4,5 chiêu là gục, nặng tay hơn mọi trùm khác (mục tiêu riêng của hạng SS trong `data/balance.json`). Bảng đo: spec 11 mục 7b. Bounty: 75% sức ở 5-5, spec 09.
 
 ## Gu của chủ dự án về hắn
 

@@ -59,7 +59,7 @@ static func on_won(ov: ExpeditionOverlay, before: Dictionary) -> void:
 	var rew: Dictionary = lc.get("reward", {}) as Dictionary
 	if ov._hud != null: ThemeHelper.set_banner(ov._hud.get("state_banner_bg"), ov._hud.get("state_banner"), Loc.t("FLOOR %d CLEARED") % f, Color(1.0, 0.88, 0.5), Color(0.78, 0.58, 0.24), true)
 	ov._fly_loot(before, ov._em().call("bag_totals"), 0, [rew["relicId"]] if rew.has("relicId") else [])
-	ov.get_tree().create_timer(1.2).timeout.connect(func() -> void: _result(ov, f, bool(lc.get("first", false)), rew))
+	VfxKit.later(ov, 1.2, func() -> void: _result(ov, f, bool(lc.get("first", false)), rew), false)   # on the overlay: gone with the scene
 
 
 static func _result(ov: ExpeditionOverlay, f: int, first: bool, rew: Dictionary) -> void:

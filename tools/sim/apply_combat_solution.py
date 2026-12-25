@@ -72,7 +72,7 @@ mt = open(W + 'data/mechanics.json').read()
 if '_gauge' not in sol:   # a refine run keeps the gauge
     print('applied', len(stages['stages']), 'stages (gauge untouched)'); sys.exit(0)
 g = sol['_gauge']
-line = '    "gaugeMultByRank": {"A": %s, "B": %s, "S": %s},' % (g['A'], g['B'], g['S'])
+line = '    "gaugeMultByRank": {"A": %s, "B": %s, "S": %s, "SS": %s},' % (g['A'], g['B'], g['S'], g.get('SS', g['S']))
 if '"gaugeMultByRank"' in mt: mt = re.sub(r'    "gaugeMultByRank":[^\n]*', line, mt)
 else: mt = mt.replace('    "gaugeMult": 2.3,', '    "gaugeMult": 2.3,\n' + line)
 open(W + 'data/mechanics.json', 'w').write(mt)

@@ -1,11 +1,11 @@
 class_name RankStyle
 extends RefCounted
 ## Rank colours, frames and letter badges (the redesign of 2026-12-21, docs/ai_specs/10_redesign.md section 2 and 3).
-## Heroes and enemies have a rank B, A or S (blue, orange, gold); gear has R, SR, S, SS or SSS (white, blue, orange, gold, red).
+## Heroes and enemies have a rank B, A or S (blue, orange, gold), the last boss alone SS (red); gear has R, SR, S, SS or SSS (white, blue, orange, gold, red).
 ## A rank is shown as a frame in its colour plus a letter badge: the avatar cards of the Hero tab, the enemy's name plate in battle,
 ## the gear cells and dialogs.
 
-const UNIT: Dictionary = {"B": Color("4a9bff"), "A": Color("ff8a2a"), "S": Color("f2c44a")}
+const UNIT: Dictionary = {"B": Color("4a9bff"), "A": Color("ff8a2a"), "S": Color("f2c44a"), "SS": Color("ff3b30")}
 const GEAR: Dictionary = {"R": Color("d7dbe6"), "SR": Color("4a9bff"), "S": Color("ff8a2a"), "SS": Color("f2c44a"), "SSS": Color("ff3b30")}
 const GEAR_ORDER: Array[String] = ["R", "SR", "S", "SS", "SSS"]
 const NONE: Color = Color("596073")
@@ -41,7 +41,7 @@ static func frame(col: Color, cut: float = 10.0, rim_w: float = 3.0) -> ChamferB
 
 
 ## The letter badge: the rank's letters on a small plate with a rim in the rank's colour. `gear` picks the gear palette (R to SSS),
-## otherwise the hero / enemy one (B, A, S). `side` is the height; a long rank (SSS) is wider.
+## otherwise the hero / enemy one (B, A, S, SS). `side` is the height; a long rank (SSS) is wider.
 static func badge(rank: String, gear: bool, side: float = 34.0) -> PanelContainer:
 	var col: Color = gear_color(rank) if gear else unit_color(rank)
 	var p := PanelContainer.new()

@@ -1003,3 +1003,14 @@
   - Calm: no enemy, no loose sparks, one plain dark colour of the branch behind, the hero and one main shape. Undying Flame Body, Unseal: Asura Realm and Veyr's Judgment show the shape alone. 1.3 MB of files instead of 4.0.
   - `tools/rig/skill_deck_shot.gd` films the skill buttons and one held card in a fight.
   - DoD: `test_skill_screen`, `test_skill_levels`, `test_battle_read`, `test_battle_hud`, `test_layout` clean in a copy; looked at in the tree and in a fight of each hero. Not seen on a phone.
+
+- [x] **Task 20.81: rank SS, Syzareth alone** DONE 2026-12-25
+  - Owner: "Đẩy Syzareth lên 1 rank mới là rank SS". Red frame and badge (chosen over violet), above the gold S; `RankStyle.UNIT`, `gaugeMultByRank`, the targets in `balance.json`, the validator and the sims know it.
+  - Stronger at 5-5: `hpScale` 90, `atkScale` 16.5, from sims of three levels (spec 11 section 7b); Bounty stays at 75% of that (sigma 130: Aldric 47%, the Samurai 51%).
+  - ARCHIVE milestones of SS: 1,000 Gold and 25 Gems, 2,500 and 50, 5,000 and 80.
+  - DoD: every suite, two bots and data validation in a merged copy. Not played on a phone.
+
+- [x] **Task 20.82: delayed calls that outlived their node** DONE 2026-12-25
+  - The engine logged "Lambda capture at index 0 was freed" now and then (a bot run; every opening of Veyrath's black sun). A waiting lambda held a node that was gone first: `VeyrathNightfallFx.Sun` (the opening sheet frees itself just before the burning one takes over), `FxFlip.play` with a delay, `EyeFire`.
+  - Abyss and Trial: the result after a won floor ran on a SceneTree timer, so leaving the battle within about a second called it on the freed screen (a script error). These timers are now children of what they act on (`VfxKit.later`) and go with it.
+  - DoD: `tests/test_late_calls.gd` (25 errors and 2 script errors on the old code, 0 now), every suite, bots 21 and 11 clean in a copy.

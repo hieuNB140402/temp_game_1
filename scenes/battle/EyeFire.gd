@@ -24,7 +24,7 @@ static func light(actor: UnitActor, cfg: Dictionary) -> void:
 	e.grid = float(rv.rig.meta.get("grid", 6))
 	e.position = head.offset
 	head.add_child(e)
-	actor.get_tree().create_timer(float(cfg.get("secs", 1.0))).timeout.connect(func() -> void: if is_instance_valid(e): e.queue_free())
+	VfxKit.later(e, float(cfg.get("secs", 1.0)), e.queue_free, false)   # on the fire itself: a battle that is left takes the call with it
 
 
 func _process(delta: float) -> void:

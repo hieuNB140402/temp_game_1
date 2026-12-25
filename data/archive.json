@@ -110,6 +110,26 @@
     "gold": 3000,
     "gems": 50
    }
+  ],
+  "SS": [
+   {
+    "type": "met",
+    "need": 1,
+    "gold": 1000,
+    "gems": 25
+   },
+   {
+    "type": "kills",
+    "need": 5,
+    "gold": 2500,
+    "gems": 50
+   },
+   {
+    "type": "kills",
+    "need": 25,
+    "gold": 5000,
+    "gems": 80
+   }
   ]
  },
  "heroGoals": [

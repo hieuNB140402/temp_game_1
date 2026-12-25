@@ -2227,10 +2227,10 @@
           "type": "BATTLE",
           "role": "BOSS",
           "enemyId": "enemy_syzareth",
-          "statScale": 35.71,
+          "statScale": 38.54,
           "shieldLayers": 3,
-          "hpScale": 85.0,
-          "atkScale": 15.0
+          "hpScale": 90.0,
+          "atkScale": 16.5
         }
       ],
       "rewards": {

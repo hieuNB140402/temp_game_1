@@ -208,7 +208,7 @@ static func play(host: Node, id: String, pos: Vector2, opts: Dictionary = {}) ->
 			spr.create_tween().tween_method(func(u: float) -> void: spr.global_position = a.lerp(b, u) - Vector2(0.0, lift * 4.0 * u * (1.0 - u)), 0.0, 1.0, float(opts.get("travel", 0.2)))
 	var delay: float = float(opts.get("delay", 0.0))
 	if delay > 0.0:
-		VfxKit.later(host, delay, go)
+		VfxKit.later(spr, delay, go)   # on the sheet itself: freed before its time, it takes the call with it
 	else:
 		go.call()
 	if not looping:

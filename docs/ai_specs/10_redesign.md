@@ -23,6 +23,7 @@ game is not released); there is no migration.
 |---|---|---|---|
 | B | blue | Aldric Veyr, **the default hero** (the only one unlocked at the start) | normal: `enemy_gargoyle`, `enemy_kobold_mage`, `enemy_spearman`, `enemy_skullbeak`, `enemy_lantern_warlock` (both since 2026-12-23), `enemy_eclipse_cantor` (since 2026-12-24) |
 | A | orange | Hellfire Samurai (bought in the Shop) | elite: `enemy_malvok`, `enemy_vaelor` |
+| SS | red | none | the last boss alone: `enemy_syzareth` (since 2026-12-25) |
 | S | gold | Althea Cineris (bought in the Shop, 3,600 Gems; since 2026-12-22, she took the coming-soon place); Valeria Veyr (3,600 Gems, since 2026-12-23) | boss: `enemy_veyrath` |
 
 - A hero's rank is **rarity only** (frame colour, price, how late he can be bought); his stats and kit are balanced one by one so

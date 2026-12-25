@@ -229,7 +229,7 @@ func _solve_atk(enemy: Dictionary, hero: Dictionary, hits: float) -> float:
 
 
 func _role_key(node: Dictionary, is_last: bool, pool_enemy: Dictionary) -> String:
-	if str(pool_enemy.get("rank", "")) == "S" or (is_last and not node.has("enemyPool")): return "BOSS"   # 4-5 and 5-5: an A enemy stands in for the boss
+	if str(pool_enemy.get("rank", "")) in ["S", "SS"] or (is_last and not node.has("enemyPool")): return "BOSS"   # 4-5 and 5-5: an A enemy stands in for the boss
 	if str(node.get("role", "")) == "NORMAL": return "NORMAL"
 	return "FINAL" if is_last else "ELITE"
 
@@ -310,7 +310,7 @@ func _solve(fights: int, sigma: float, only: PackedStringArray, gauge: Dictionar
 	for outer: int in range(3):
 		_set_gauge(gauge)
 		await _pass(fights, sigma, cal, "solve", hp_scale, false)
-		for rk: String in ["B", "A", "S"]:
+		for rk: String in ["B", "A", "S", "SS"]:
 			var lo: float = 0.6
 			var hi: float = 40.0
 			for _step: int in range(9):
@@ -334,7 +334,7 @@ func _pass(fights: int, sigma: float, only: PackedStringArray, mode: String, hp_
 	var levels: Array = bal["gearLevels"] as Array
 	var aims: Dictionary = bal["aims"] as Dictionary
 	var result: Dictionary = {}
-	var stag: Dictionary = {"B": [0.0, 0], "A": [0.0, 0], "S": [0.0, 0]}
+	var stag: Dictionary = {"B": [0.0, 0], "A": [0.0, 0], "S": [0.0, 0], "SS": [0.0, 0]}
 	if show: print("stage  gear | node  enemy          hpScale atkScale | hero HP/ATK/DEF | actions (aim) | stagger/fight | win  hpLeft | hits to kill  worst%  hit%")
 	var idx: int = -1
 	for st: Dictionary in dm.get_all_stages():

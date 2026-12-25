@@ -24,10 +24,10 @@ static func on_floor_won(ov: ExpeditionOverlay, before: Dictionary) -> void:
 	ov._fly_loot(before, after, int(after.get("hellEmber", 0)) - int(before.get("hellEmber", 0)), relics)
 	var delay: float = 0.0
 	for fc: Variant in lc.get("firstClear", []) as Array:
-		ov.get_tree().create_timer(0.5 + delay).timeout.connect(func() -> void: toast(ov, Loc.t("FIRST TIME: FLOOR %d") % int((fc as Dictionary).get("floor", 0)), _first_clear_text(fc as Dictionary), GOLD))
+		VfxKit.later(ov, 0.5 + delay, func() -> void: toast(ov, Loc.t("FIRST TIME: FLOOR %d") % int((fc as Dictionary).get("floor", 0)), _first_clear_text(fc as Dictionary), GOLD), false)   # on the overlay: gone with the scene
 		delay += 1.6
-	if bool(lc.get("milestone", false)): ov.get_tree().create_timer(0.7 + delay).timeout.connect(func() -> void: milestone(ov))
-	else: ov.get_tree().create_timer(1.0 + delay).timeout.connect(func() -> void: ov._step_to_next_node())
+	if bool(lc.get("milestone", false)): VfxKit.later(ov, 0.7 + delay, func() -> void: milestone(ov), false)
+	else: VfxKit.later(ov, 1.0 + delay, func() -> void: ov._step_to_next_node(), false)
 
 
 static func _first_clear_text(fc: Dictionary) -> String:

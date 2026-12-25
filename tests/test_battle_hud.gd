@@ -32,7 +32,7 @@ func _initialize() -> void:
 	var plate: Node = hud.get_node("TopBars/EnemyCard/VBox/HeaderRow")
 	var rank_badge: Node = plate.get_node_or_null("RankBadge")
 	var enemy_rank: String = str(fsm.enemy_data.get("rank", ""))
-	chk("the enemy's name plate shows its rank as a framed letter badge (B blue, A orange, S gold)", rank_badge != null and enemy_rank in ["B", "A", "S"] and (rank_badge.get_child(0) as Label).text == enemy_rank and ((rank_badge as PanelContainer).get_theme_stylebox("panel") as ChamferBox).rim == RankStyle.unit_color(enemy_rank))
+	chk("the enemy's name plate shows its rank as a framed letter badge (B blue, A orange, S gold)", rank_badge != null and enemy_rank in ["B", "A", "S", "SS"] and (rank_badge.get_child(0) as Label).text == enemy_rank and ((rank_badge as PanelContainer).get_theme_stylebox("panel") as ChamferBox).rim == RankStyle.unit_color(enemy_rank))
 	HudStyle.enemy_rank(hud, "S")
 	chk("a new enemy replaces the badge, never stacks them", plate.find_children("RankBadge", "", true, false).size() == 1 and ((plate.get_node("RankBadge").get_child(0)) as Label).text == "S")
 	HudStyle.enemy_rank(hud, enemy_rank)

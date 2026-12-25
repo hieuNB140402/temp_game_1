@@ -83,7 +83,7 @@ func test_data() -> void:
 	fresh()
 	var e: Dictionary = fsm.enemy_data
 	var bs: Dictionary = e["baseStats"] as Dictionary
-	chk("an S boss, 816 / 52 / 24 / Break 200, two phases", str(e["tier"]) == "BOSS" and str(e["rank"]) == "S" and int(bs["maxHp"]) == 816 and int(bs["attack"]) == 52
+	chk("the one SS boss, 816 / 52 / 24 / Break 200, two phases", str(e["tier"]) == "BOSS" and str(e["rank"]) == "SS" and int(bs["maxHp"]) == 816 and int(bs["attack"]) == 52
 			and int(bs["defense"]) == 24 and int(bs["maxBreakGauge"]) == 200 and is_equal_approx(float(e["phase2ThresholdHpRatio"]), 0.5))
 	var mults: Dictionary = {"hunt": [0.55, 0.7], "through": [0.4, 0.45, 0.7], "devour": [0.4, 0.4, 0.75], "closing": [0.35, 0.35, 0.45, 0.8], "hands": [0.35, 0.35, 0.4, 0.5, 0.7], "halves": [0.35, 0.35, 0.4, 0.45, 0.75],
 		"syzygy": [0.25, 0.25, 0.25, 0.25, 0.25, 0.35, 1.2]}
@@ -150,7 +150,7 @@ func test_place() -> void:
 	for v: Variant in _json("res://data/stages.json")["stages"]:
 		for n: Variant in (v as Dictionary)["nodes"]:
 			if EnemyPool.fields(n as Dictionary, ID): where.append([int((v as Dictionary)["chapter"]), int((v as Dictionary)["stage"]), str((n as Dictionary)["role"]), float((n as Dictionary)["hpScale"]), float((n as Dictionary)["atkScale"])])
-	chk("he ends 5-5 and stands nowhere else, x85 / x15 %s" % str(where), where == [[5, 5, "BOSS", 85.0, 15.0]])
+	chk("he ends 5-5 and stands nowhere else, x90 / x16.5 %s" % str(where), where == [[5, 5, "BOSS", 90.0, 16.5]])
 	var dm: Node = root.get_node("DataManager")
 	var last: Dictionary = dm.call("get_stage", 5, 5); var before: Dictionary = dm.call("get_stage", 5, 4)
 	var met: int = 0; var early: int = 0; var misplaced: int = 0; var unfair: int = 0; var changed: int = 0
@@ -161,7 +161,7 @@ func test_place() -> void:
 			if str(b["enemyId"]) != ID: continue
 			met += 1
 			if str(b["tier"]) != "HARD": misplaced += 1
-			if not is_equal_approx(float(b["hpScale"]), snappedf(85.0 * 0.75, 0.01)) or (b["conditions"] as Array).size() != 2: changed += 1
+			if not is_equal_approx(float(b["hpScale"]), snappedf(90.0 * 0.75, 0.01)) or (b["conditions"] as Array).size() != 2: changed += 1
 			for c: Variant in b["conditions"]: if str((c as Dictionary)["id"]) in ["dodge_only", "parry_only", "turns", "hits"]: unfair += 1
 	chk("Bounty: about a third of the days, for the Hard one, only after 5-5 (%d of 90)" % met, met > 18 and met < 45 and early == 0 and misplaced == 0)
 	chk("Bounty: three quarters of his strength, two conditions he leaves room for", unfair == 0 and changed == 0)

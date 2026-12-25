@@ -1,13 +1,13 @@
 {
   "_doc": "Combat balance of the redesign (docs/ai_specs/10_redesign.md section 5, 11_combat_balance.md). Read by tools/sim/combat_sim.gd, tests/test_balance.gd and the data validator; the game does not read it. TEMPORARY until the economy phase: gear is the reference for the enemy numbers, not a promise of how fast a player gets it.",
   "targets": {
-    "actions": {"B": [5, 7], "A": [9, 12], "S": [18, 24]},
-    "hitsToKill": {"B": 8, "A": 7, "S": 6},
+    "actions": {"B": [5, 7], "A": [9, 12], "S": [18, 24], "SS": [18, 26]},
+    "hitsToKill": {"B": 8, "A": 7, "S": 6, "SS": 4.7},
     "maxHitPct": 0.18,
     "ordinaryHitPct": 0.08,
     "ordinaryHitPctByRank": {"A": 0.09},
     "ordinaryHitNote": "Malvok's mean hit is 8.7% of the hero's Max HP at 7 attacks to kill (his attacks have 1 to 3 hits): the 8% cap and the 7-attack target cannot both hold for him without changing his moves. Proposed to the owner: keep 7 attacks, allow 9% for A.",
-    "staggerPerFight": {"B": 0.5, "A": 1.0, "S": 2.0}
+    "staggerPerFight": {"B": 0.5, "A": 1.0, "S": 2.0, "SS": 2.0}
   },
   "aims": {
     "NORMAL": {"actions": 6.0, "hits": 8.0},

@@ -2,7 +2,7 @@ extends SceneTree
 ## Phase 1 of the redesign of 2026-12-21 (docs/ai_specs/10_redesign.md, PLAN Task 19.1): ranks on heroes, enemies and gear; the six removed
 ## enemies; the 20-item gear set and its fixed merge chain; the two chests (odds, pity); the save reset; no IAP.
 ##   godot --headless --path . -s tests/test_redesign.gd        (prints REDESIGNTEST pass=N fail=M)
-const KEPT: Dictionary = {"enemy_gargoyle": "B", "enemy_kobold_mage": "B", "enemy_spearman": "B", "enemy_skullbeak": "B", "enemy_lantern_warlock": "B", "enemy_eclipse_cantor": "B", "enemy_eclipsed_knight": "B", "enemy_malvok": "A", "enemy_vaelor": "A", "enemy_veyrath": "S", "enemy_syzareth": "S"}
+const KEPT: Dictionary = {"enemy_gargoyle": "B", "enemy_kobold_mage": "B", "enemy_spearman": "B", "enemy_skullbeak": "B", "enemy_lantern_warlock": "B", "enemy_eclipse_cantor": "B", "enemy_eclipsed_knight": "B", "enemy_malvok": "A", "enemy_vaelor": "A", "enemy_veyrath": "S", "enemy_syzareth": "SS"}
 const REMOVED: Array[String] = ["enemy_hollow_footman", "enemy_plague_acolyte", "enemy_crypt_hound", "enemy_iron_flagellant", "enemy_choir_inquisitor", "enemy_cathedral_warden"]
 const VEYRATH_STAGES: Array[String] = ["1:10", "2:5", "3:5"]
 const RANKS: Array[String] = ["R", "SR", "S", "SS", "SSS"]
@@ -48,7 +48,7 @@ func _initialize() -> void:
 
 
 func test_ranks_ui() -> void:
-	chk("hero and enemy ranks: B blue, A orange, S gold, all different", RankStyle.unit_color("B") != RankStyle.unit_color("A") and RankStyle.unit_color("A") != RankStyle.unit_color("S") and RankStyle.unit_color("B").b > RankStyle.unit_color("B").r and RankStyle.unit_color("A").r > RankStyle.unit_color("A").b)
+	chk("hero and enemy ranks: B blue, A orange, S gold, SS (the last boss) its own colour", RankStyle.UNIT.size() == 4 and not [RankStyle.unit_color("B"), RankStyle.unit_color("A"), RankStyle.unit_color("S")].has(RankStyle.unit_color("SS")) and RankStyle.unit_color("B") != RankStyle.unit_color("A") and RankStyle.unit_color("A") != RankStyle.unit_color("S") and RankStyle.unit_color("B").b > RankStyle.unit_color("B").r and RankStyle.unit_color("A").r > RankStyle.unit_color("A").b)
 	chk("gear ranks: five different colours, R white-ish, SSS red", RankStyle.GEAR.size() == 5 and RankStyle.GEAR.values().size() == 5 and RankStyle.gear_color("R").get_luminance() > 0.7 and RankStyle.gear_color("SSS").r > 0.9 and RankStyle.gear_color("SSS").g < 0.3)
 	var colours: Dictionary = {}
 	for r: String in RANKS: colours[RankStyle.gear_color(r)] = true

@@ -101,7 +101,7 @@ Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đ�
 - [ ] Chơi thử trên Pixel 3, nhất là Veyrath (hiệu ứng nhiều, file khung xương 3,4 MB): đo khung hình, độ khựng lúc vào trận, bộ nhớ.
 - [ ] Bạn nghe lại tiếng đập cánh mới thêm ở đầu Twin Black Scythes, Death Claw and Tail Spike, Vengeful Frenzy.
 - [ ] Âm thanh thật cho cả dàn quái (đang là âm tạm, đã chỉnh nhịp theo động tác mới).
-- [ ] Lỗi ghi trong log, chưa thấy ảnh hưởng khi chơi: "Lambda capture at index 0 was freed". `STAND=enemy_veyrath tests/test_stand_home.gd` lặp lại được (12 lần). Nghi ở `_after` của `VeyrathNightfallFx.gd` (hẹn giờ giữ mặt trời đen đã bị xoá); lần bot gặp lỗi này chưa rõ có cùng nguồn không.
+- [x] Lỗi "Lambda capture at index 0 was freed" trong log: đã sửa (Task 20.82, 2026-12-25), bốn chỗ hẹn giờ giữ một node đã mất: mặt trời đen của Veyrath, hiệu ứng có độ trễ (`FxFlip`), `EyeFire`, kết quả Abyss và Trial. Test: `tests/test_late_calls.gd`.
 - [ ] Theo dõi: bot báo một lần "Viewport Texture must be set to use it" lúc chơi lại Survival Arena (1 trong 10 lượt, chạy lại cùng seed không gặp nữa); chưa rõ nguyên nhân.
 
 **Thanh đếm PERFECT và +1 năng lượng (Task 20.20, 2026-12-23): đã duyệt, đã vào game.** Việc còn lại:

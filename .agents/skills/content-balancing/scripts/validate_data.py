@@ -26,7 +26,7 @@ MANDATORY_SFX = (
 )
 VALID_SLOTS = {"WEAPON", "ARMOR", "RING", "TALISMAN"}
 VALID_RARITIES = {"COMMON", "RARE", "EPIC"}   # blessings and Relics
-UNIT_RANKS = {"B", "A", "S"}   # heroes and enemies (docs/ai_specs/10_redesign.md section 2)
+UNIT_RANKS = {"B", "A", "S", "SS"}   # heroes and enemies (SS: the last boss) (docs/ai_specs/10_redesign.md section 2)
 GEAR_RANKS = ["R", "SR", "S", "SS", "SSS"]   # gear: the rank belongs to the item
 VALID_MUTATORS = {"NONE", "POISON_MIASMA", "BLIND_FOG", "INFERNAL_GROUND", "BLOOD_SACRIFICE", "FROZEN_SOUL", "VOID_CURSE", "HOLLOW_MOON", "BLACK_FLAME"}
 # RunEffects (scenes/battle/RunEffects.gd): the events a trigger can listen to, and the actions it can take.
@@ -321,7 +321,7 @@ def validate_mechanics(data_dir: Path, errors: List[str]) -> None:
             errors.append(f"{mctx} gives nothing")
     sg = doc.get("stagger", {})
     gm = sg.get("gaugeMultByRank", {})
-    for rank in ("B", "A", "S"):
+    for rank in ("B", "A", "S", "SS"):
         if not isinstance(gm.get(rank), (int, float)) or not 1.0 <= gm.get(rank, 0) <= 12.0:
             errors.append(f"[mechanics] stagger.gaugeMultByRank.{rank} must be a number 1..12 (the enemy Break gauge is its data times this)")
     if not isinstance(sg.get("decayPct"), (int, float)) or not 0.0 <= sg.get("decayPct", -1) <= 0.5:

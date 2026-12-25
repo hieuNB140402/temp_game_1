@@ -137,7 +137,7 @@ func test_stagger_mid_combo() -> void:
 func test_break_rules() -> void:
 	var st: Dictionary = CombatMech.cfg()["stagger"] as Dictionary
 	var by_rank: Dictionary = st["gaugeMultByRank"] as Dictionary
-	chk("a gauge multiplier for B, A and S, all above 1", by_rank.has("B") and by_rank.has("A") and by_rank.has("S") and float(by_rank["B"]) > 1.0 and float(by_rank["A"]) > 1.0 and float(by_rank["S"]) > 1.0)
+	chk("a gauge multiplier for B, A, S and SS, all above 1", float(by_rank.get("SS", 0.0)) > 1.0 and by_rank.has("B") and by_rank.has("A") and by_rank.has("S") and float(by_rank["B"]) > 1.0 and float(by_rank["A"]) > 1.0 and float(by_rank["S"]) > 1.0)
 	chk("the decay is 20% and the immunity 2 enemy turns", is_equal_approx(CombatMech.decay_pct(), 0.2) and CombatMech.immune_turns() == 2)
 	chk("an unknown rank takes the plain gaugeMult", is_equal_approx(CombatMech.gauge_mult("X"), float(st["gaugeMult"])) and is_equal_approx(CombatMech.gauge_mult("A"), float(by_rank["A"])))
 	var dm: Node = root.get_node("DataManager")
