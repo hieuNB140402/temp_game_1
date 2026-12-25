@@ -220,7 +220,7 @@ func test_heroes() -> void:
 	var hero_tab: HeroGearTab = home.hero_tab_host.get_child(0) as HeroGearTab
 	hero_tab.call("_open_picker")
 	await _wait(6)
-	var unlock: SlateButton = home.popup_host.find_child("Hero_%s" % HELL, true, false).find_child("UnlockBtn", true, false) as SlateButton
+	var unlock: SlateButton = (hero_tab.get("_picker") as HeroPicker).find_child("Hero_%s" % HELL, true, false).find_child("UnlockBtn", true, false) as SlateButton
 	chk("the Hero tab offers UNLOCK for the same price", (unlock.find_children("*", "CostChip", true, false)[0] as CostChip).value_label.text == UiKit.fmt_int(cost) and not unlock.disabled and HeroUnlock.can_buy(hell))
 	unlock.pressed.emit()
 	await _wait(6)

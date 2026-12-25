@@ -69,7 +69,7 @@ func _ready() -> void:
 	bus.connect("ad_reward_granted", _on_ad_rewarded)
 	bus.connect("currencies_updated", func(_c: Dictionary) -> void: _queue_refresh())
 	visibility_changed.connect(func() -> void:
-		if not is_visible_in_tree(): _drawer.close()
+		if not is_visible_in_tree(): go_back()
 		elif _column.visible: refresh())
 	_page.resized.connect(_relayout)
 	_viewed_hero_id = str(_root("SaveManager").get("data").get("roster", {}).get("selectedHeroId", SaveMigration.DEFAULT_HERO))
@@ -150,11 +150,23 @@ func _fill_drawer() -> void:
 	if _drawer.visible: _drawer.set_items(_root("InventoryManager").call("get_inventory"), GearInfo.worn(), _in_slots)
 
 
-## The list of heroes: a pick replaces the hero on show, UNLOCK buys one with Gems (the Shop's BUY: HeroUnlock), FREE TRIAL plays an ad.
+## The phone's Back: the list of heroes or the bag is put away first; false when neither was open.
+func go_back() -> bool:
+	if not is_instance_valid(_picker) or _picker.is_queued_for_deletion(): return put_bag_away()
+	_picker.close()
+	return true
+
+
+## The list of heroes, a page in place of this one: a pick replaces the hero on show, UNLOCK buys one with Gems (the Shop's BUY: HeroUnlock),
+## FREE TRIAL plays an ad.
 func _open_picker() -> void:
 	var dm: Node = _root("DataManager")
 	_picker = HeroPicker.new()
-	GearInfo.popup_host(self).add_child(_picker)
+	add_child(_picker)
+	_column.visible = false
+	_picker.closed.connect(func() -> void:
+		_column.visible = true
+		refresh())
 	_picker.open_for(dm.call("get_all_heroes"), _viewed_hero_id, dm.call("get_coming_soon_heroes"))
 	_picker.picked.connect(_on_hero_picked)
 	_picker.unlock_pressed.connect(_on_unlock_pressed)

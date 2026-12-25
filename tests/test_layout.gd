@@ -225,7 +225,7 @@ func _hero_states(tag: String, sc: Node, safe: Rect2) -> void:
 	tab.put_bag_away()
 	var host: Node = sc.get("popup_host")
 	var opens: Dictionary = {"item dialog": func() -> void: tab.call("_open_item", ids[1]), "worn item dialog": func() -> void: tab.call("_open_item", ids[3]),
-			"stats dialog": func() -> void: tab.call("_on_stats_pressed"), "story dialog": func() -> void: tab.set("_viewed_hero_id", "hero_hellfire_samurai"); tab.call("_on_story_pressed"), "upgrade screen": func() -> void: tab.call("_open_upgrade", ids[3]), "hero list": func() -> void: tab.call("_open_picker"),
+			"stats dialog": func() -> void: tab.call("_on_stats_pressed"), "story dialog": func() -> void: tab.set("_viewed_hero_id", "hero_hellfire_samurai"); tab.call("_on_story_pressed"), "upgrade screen": func() -> void: tab.call("_open_upgrade", ids[3]),
 			"merge screen": func() -> void: tab.call("_open_merge"), "relic list": func() -> void: tab.call("open_relic_slot", 0)}
 	for k: String in opens:
 		(opens[k] as Callable).call()
@@ -237,19 +237,23 @@ func _hero_states(tag: String, sc: Node, safe: Rect2) -> void:
 		_check(top, safe, "%s hero/%s" % [tag, k])
 		top.queue_free()
 		await _wait(3)
+	tab.call("_open_picker")
+	await _wait(15)
+	_check(tab.get("_picker"), safe, "%s hero/list" % tag)
+	tab.go_back()
 	(sm.data["roster"] as Dictionary)["unlockedHeroes"] = ["hero_aldric_veyr"]
 	tab.refresh()
 	tab.call("_open_picker")   # three heroes locked: UNLOCK and FREE TRIAL in their rows
 	await _wait(12)
-	_check(host.get_child(host.get_child_count() - 1), safe, "%s hero/list, locked heroes" % tag)
-	host.get_child(host.get_child_count() - 1).queue_free()
+	_check(tab.get("_picker"), safe, "%s hero/list, locked heroes" % tag)
+	tab.go_back()
 	tab.call("_activate_trial_hero", "hero_hellfire_samurai")
 	await _wait(12)
 	_check(sc, safe, "%s hero/on trial" % tag)
 	tab.call("_open_picker")
 	await _wait(12)
-	_check(host.get_child(host.get_child_count() - 1), safe, "%s hero/list on trial" % tag)
-	host.get_child(host.get_child_count() - 1).queue_free()
+	_check(tab.get("_picker"), safe, "%s hero/list on trial" % tag)
+	tab.go_back()
 	(sm.data["roster"] as Dictionary)["heroTrial"] = {"heroId": "", "expiresAt": 0}
 	(sm.data["roster"] as Dictionary)["unlockedHeroes"] = ["hero_aldric_veyr", "hero_hellfire_samurai"]
 	tab.call("_on_hero_picked", "hero_hellfire_samurai")

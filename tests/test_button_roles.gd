@@ -210,18 +210,18 @@ func t_hero() -> void:
 	tab.put_bag_away()
 	tab.call("_open_picker")
 	await a.wait(14)
-	var pick: HeroPicker = home.popup_host.find_children("*", "HeroPicker", true, false)[0] as HeroPicker
+	var pick: HeroPicker = tab.get("_picker") as HeroPicker
 	a.screen("CHOOSE A HERO", pick, true)
 	a.expect("CHOOSE A HERO", pick, "UNLOCK", "secondary")
 	a.expect("CHOOSE A HERO", pick, "FREE TRIAL", "reward")
-	a.chk("CHOOSE A HERO: the active hero's row is the selected face", (pick.find_child("Hero_hero_aldric_veyr", true, false) as Button).get_theme_stylebox("normal") == ButtonKit.box("secondary", "selected"))
+	a.chk("CHOOSE A HERO: only the hero in use has the gold frame", ["hero_aldric_veyr", "hero_hellfire_samurai"].map(func(h: String) -> bool: return (pick.find_child("Hero_%s" % h, true, false).get("_frame") as Control).self_modulate == HeroCard.IN_USE) == [true, false])
 	pick.close()
 	await a.wait(3)
 	a.mon.set("simulate_offline", true)
 	a.sm.data["currencies"]["gems"] = 3000
 	tab.call("_open_picker")
 	await a.wait(14)
-	a.screen("CHOOSE A HERO, Gems for one, offline (the trial ad locked)", home.popup_host.find_children("*", "HeroPicker", true, false)[0], true)
+	a.screen("CHOOSE A HERO, Gems for one, offline (the trial ad locked)", tab.get("_picker"), true)
 	await a.clean()
 
 

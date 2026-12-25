@@ -67,6 +67,12 @@ func _top(kind: String) -> Node:
 	return null
 
 
+## The list of heroes while it is open.
+func _list() -> HeroPicker:
+	var p: Variant = tab.get("_picker")
+	return p as HeroPicker if is_instance_valid(p) and not (p as Node).is_queued_for_deletion() else null
+
+
 func _close_all() -> void:
 	for c: Node in home.popup_host.get_children():
 		if c is GearSheet: c.queue_free()
@@ -137,7 +143,7 @@ func test_drawer() -> void:
 func _pick(hero_id: String) -> void:
 	(tab.get("_stage") as HeroStage).change_btn.pressed.emit()
 	await _wait(6)
-	((_top("HeroPicker") as HeroPicker).find_child("Hero_%s" % hero_id, true, false) as Button).pressed.emit()
+	(_list().find_child("Hero_%s" % hero_id, true, false) as HeroCard).tap.pressed.emit()
 	await _wait(6)
 
 
@@ -145,21 +151,36 @@ func test_picker() -> void:
 	var stage: HeroStage = tab.get("_stage") as HeroStage
 	stage.change_btn.pressed.emit()
 	await _wait(6)
-	var dlg: HeroPicker = _top("HeroPicker") as HeroPicker
+	var dlg: HeroPicker = _list()
 	var rows: Array[Node] = dlg.find_children("Hero_*", "Control", true, false)
 	chk("CHANGE HERO opens the list: four heroes", rows.size() == 4)
 	for pair: Array in [[ALD, "B"], [HELL, "A"], ["hero_althea_cineris", "S"]]:
 		var row: Control = dlg.find_child("Hero_%s" % str(pair[0]), true, false) as Control
-		chk("%s shows his rank %s, on a badge and in the colour of his frame" % pair, ((row.find_child("RankBadge", true, false) as Node).get_child(0) as Label).text == str(pair[1])
-			and (pair[0] == "hero_althea_cineris" or ((row.find_child("Picture", true, false) as Panel).get_theme_stylebox("panel") as ChamferBox).rim == RankStyle.unit_color(str(pair[1]))))
+		chk("%s shows his rank %s on a badge" % pair, ((row.find_child("RankBadge", true, false) as Node).get_child(0) as Label).text == str(pair[1]))
+	chk("the four cards are one size and fill the width in two columns", rows.all(func(c: Control) -> bool: return c.size == (rows[0] as Control).size) and (rows[1] as Control).position.x > (rows[0] as Control).size.x)
+	chk("the HERO screen is out of sight under the list", not (tab.get("_column") as Control).visible)
+	chk("Back closes the list first", tab.go_back() and _list() == null and (tab.get("_column") as Control).visible and not tab.go_back())
+	stage.change_btn.pressed.emit()
+	await _wait(6)
+	dlg = _list()
+	var other: HeroCard = dlg.find_child("Hero_%s" % ALD, true, false) as HeroCard
+	chk("the tap on a card ends over its buttons", other.tap.size.y > 400.0 and not other.tap.get_global_rect().intersects((other.find_child("ChooseBtn", true, false) as Control).get_global_rect()))
+	(other.find_child("ChooseBtn", true, false) as SlateButton).pressed.emit()
+	await _wait(6)
+	chk("CHOOSE picks him", str(sm.data["roster"]["selectedHeroId"]) == ALD and _list() == null)
+	await _pick(HELL)
+	stage.change_btn.pressed.emit()
+	await _wait(6)
+	dlg = _list()
+	chk("the hero in use has no CHOOSE, another open one has", dlg.find_child("Hero_%s" % HELL, true, false).find_child("ChooseBtn", true, false) == null and dlg.find_child("Hero_%s" % ALD, true, false).find_child("ChooseBtn", true, false) != null)
 	dlg.close()
 	await _wait(3)
-	chk("closing it changes nothing", str(sm.data["roster"]["selectedHeroId"]) == HELL and _top("HeroPicker") == null)
+	chk("closing it changes nothing", str(sm.data["roster"]["selectedHeroId"]) == HELL and _list() == null)
 	RelicVault.grant("rl_broken_bell"); sm.data["progression"]["clearedStages"]["1:10"] = 1
 	RelicVault.equip("rl_broken_bell", 0)
 	var worn: Dictionary = im.call("get_equipped_map")
 	await _pick(ALD)
-	chk("the hero picked is the active hero and the list closes", str(sm.data["roster"]["selectedHeroId"]) == ALD and _top("HeroPicker") == null)
+	chk("the hero picked is the active hero and the list closes", str(sm.data["roster"]["selectedHeroId"]) == ALD and _list() == null)
 	chk("the plate shows him and the gear and Relic stay on", stage.find_child("HeroNameLbl", true, false).text == "ALDRIC VEYR" and (stage.gear["WEAPON"] as GearCell).instance_id == ids[3] and im.call("get_equipped_map") == worn and RelicVault.equipped()[0] == "rl_broken_bell")
 	await _pick(HELL)
 	chk("and back", str(sm.data["roster"]["selectedHeroId"]) == HELL and im.call("get_equipped_map") == worn)
@@ -172,32 +193,35 @@ func test_picker() -> void:
 	tab.refresh()
 	stage.change_btn.pressed.emit()
 	await _wait(6)
-	dlg = _top("HeroPicker") as HeroPicker
+	dlg = _list()
 	var row: Control = dlg.find_child("Hero_%s" % HELL, true, false) as Control
 	var unlock: SlateButton = row.find_child("UnlockBtn", true, false) as SlateButton
-	chk("a locked hero cannot be picked: his row is no button", not row is Button)
-	chk("his row has UNLOCK with the price, shut with too few Gems, and FREE TRIAL", unlock.disabled and row.find_children("*", "CostChip", true, false).size() == 1 and (row.find_children("*", "CostChip", true, false)[0] as CostChip).value_label.text == UiKit.fmt_int(cost) and not (row.find_child("TrialBtn", true, false) as SlateButton).disabled)
+	chk("a locked hero cannot be picked: his card takes no tap", (row as HeroCard).tap == null and row.find_child("ChooseBtn", true, false) == null)
+	chk("his card has UNLOCK with the price, shut with too few Gems, and FREE TRIAL", unlock.disabled and row.find_children("*", "CostChip", true, false).size() == 1 and (row.find_children("*", "CostChip", true, false)[0] as CostChip).value_label.text == UiKit.fmt_int(cost) and not (row.find_child("TrialBtn", true, false) as SlateButton).disabled)
+	sm.call("add_currency", "gems", cost)
+	await _wait(4)
+	chk("Gems got while the list is open open UNLOCK at once", not (dlg.find_child("Hero_%s" % HELL, true, false).find_child("UnlockBtn", true, false) as SlateButton).disabled)
 	tab.call("_on_trial_ad_pressed", HELL)   # what TrialBtn does; the ad itself is the game's stub
 	await _wait(3)
 	tab.call("_on_ad_rewarded", "hero_trial")
 	await _wait(6)
-	chk("after the ad he is played on trial, still locked, and the list closes", str(sm.data["roster"]["selectedHeroId"]) == HELL and not HeroUnlock.is_open(hell) and HeroUnlock.on_trial(hell) and _top("HeroPicker") == null and stage.find_child("HeroNameLbl", true, false).text == "HELLFIRE SAMURAI")
+	chk("after the ad he is played on trial, still locked, and the list closes", str(sm.data["roster"]["selectedHeroId"]) == HELL and not HeroUnlock.is_open(hell) and HeroUnlock.on_trial(hell) and _list() == null and stage.find_child("HeroNameLbl", true, false).text == "HELLFIRE SAMURAI")
 	chk("SKILLS is dimmed for a hero on trial", stage.skills_btn.disabled)
 	await _pick(ALD)
 	await _pick(HELL)
 	chk("while the trial runs he can be left and picked again", str(sm.data["roster"]["selectedHeroId"]) == HELL)
 	stage.change_btn.pressed.emit()
 	await _wait(6)
-	chk("the hero on trial can be bought from his row too", (_top("HeroPicker") as HeroPicker).find_child("Hero_%s" % HELL, true, false).find_child("UnlockBtn", true, false) != null)
-	(_top("HeroPicker") as HeroPicker).close()
+	chk("the hero on trial can be bought from his card too", _list().find_child("Hero_%s" % HELL, true, false).find_child("UnlockBtn", true, false) != null)
+	_list().close()
 	await _pick(ALD)
 	sm.data["roster"]["heroTrial"] = {"heroId": "", "expiresAt": 0}
 	sm.data["currencies"]["gems"] = cost + 100
 	stage.change_btn.pressed.emit()
 	await _wait(6)
-	((_top("HeroPicker") as HeroPicker).find_child("Hero_%s" % HELL, true, false).find_child("UnlockBtn", true, false) as SlateButton).pressed.emit()
+	(_list().find_child("Hero_%s" % HELL, true, false).find_child("UnlockBtn", true, false) as SlateButton).pressed.emit()
 	await _wait(6)
-	chk("UNLOCK spends the gems, unlocks and makes him active (the Shop's BUY is the same HeroUnlock purchase)", int(sm.call("get_currency", "gems")) == 100 and str(sm.data["roster"]["selectedHeroId"]) == HELL and _top("HeroPicker") == null and HeroUnlock.is_open(hell) and not HeroUnlock.for_sale(hell))
+	chk("UNLOCK spends the gems, unlocks and makes him active (the Shop's BUY is the same HeroUnlock purchase)", int(sm.call("get_currency", "gems")) == 100 and str(sm.data["roster"]["selectedHeroId"]) == HELL and _list() == null and HeroUnlock.is_open(hell) and not HeroUnlock.for_sale(hell))
 	await _pick(ALD)
 	await _pick(HELL)
 

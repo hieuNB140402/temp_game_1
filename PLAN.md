@@ -1027,3 +1027,10 @@
   - Owner: on a long phone the bag gets the extra height (2 to 5 rows), so that the hero stays between his gear and his Relics (`HeroGearTab.HALL`).
   - STATS shows HP and ATK, or the points to spend on a gold face; SKILLS the filled slots. `RelicRow` became `RelicSlots`.
   - DoD: every suite, layout in both languages, a bot and data validation in a copy; captures at 16:9, 18:9, 19.5:9, 21:9 and 1200 x 1920 (`tools/rig/hero_shot.gd`). Not seen on a phone.
+
+- [x] **Task 20.86: the list of heroes rebuilt as four cards** DONE 2026-12-25
+  - The next screen of the owner's change of structure (the Shop is done apart). Of three layouts he took A: a page over the HERO screen in place of a dialog, BACK beside the title, a standing card for each hero, two in a row.
+  - Each hero has a still picture with a scene of his own (`hero_cards.png` from `art_src/ui_modes/hero_cards.py`, in the hero's pixel), so that no four rigs load. An open hero is picked by a tap on his card or CHOOSE; the one in use has the gold frame.
+  - A locked hero has UNLOCK and FREE TRIAL, one on trial can be picked and bought. New Gems open UNLOCK while the list is out. Back closes the list first (`HeroGearTab.go_back`).
+  - On a long phone the cards grow and show more of the picture's top; with more heroes the page scrolls.
+  - DoD: every suite, layout in both languages, a bot and data validation in a copy; captures at 16:9 and 19.5:9 (`tools/rig/hero_list_shot.gd`). Not seen on a phone.
