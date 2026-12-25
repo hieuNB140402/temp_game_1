@@ -7,7 +7,7 @@ Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
   encryption, safe area). It also says which spec in `docs/ai_specs/` to read for each feature.
 - `.claude/rules/scene-files.md`: before hand-editing `.tscn`, `.tres`, `.uid`, `project.godot` or `export_presets.cfg`.
-- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.125).
+- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.126).
 - `docs/TODO.md`: what is still open, in Vietnamese.
 
 ## Working with the owner
@@ -366,7 +366,7 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
   for a voice: deep, thick, torn, dark, never a plain animal. A cue starts before its contact (its lead is in the manifest's `moment`): after changing a clip, retime it and look at the frame it lands on.
 
 **The Samurai's effects (PLAN Task 20.52, 2026-12-24):** 13 skills redrawn in ink and hellfire (`art_src/hero_samurai64/fx/ink/`, its README says which script draws what; pack the sheets after drawing), Twin Slash kept. His taste: black strokes edged with deep dark red fire (orange only in the core), solid rolling fire,
-  figures carved in faceted blocks in the hero's 3/4 view (`oni3d.py`), never tubes, the weight thrown forward in a blow. The sheathing of every clip is made by `noto()` in `build_rig64.py` (table `NOTO`: the click of each clip; the `hs_sheathe` cue goes 170 ms before it). A clip must end with every joint near 0 degrees, or the arm spins while the game blends to idle.
+  figures carved in faceted blocks in the hero's 3/4 view (`oni3d.py`), never tubes, the weight thrown forward in a blow. The sheathing of every clip is made by `noto()` in `build_rig64.py` (table `NOTO`: the click of each clip; the `hs_sheathe` cue goes 170 ms before it). A clip must end with every joint near 0 degrees, or the arm spins while the game blends to idle. A clip with the sword in the scabbard hides both `blade` and `blade_in` (Task 20.126); the scabbard stays still while he stands (a swaying one was refused).
   A sheet that no effect layer names must be written in the skill's own data (`warm` for those the code plays), or it is not loaded with the battle.
 
 **Chapters 4 and 5 (PLAN Task 20.57, 2026-12-24):** the lunar and the solar eclipse, 5 stages each (30 in all), after 3-5; each has a rule of its own (`SkyRule`, `SkyHud`, spec 06: the moon's phases, the black flames) and a stage `background`.

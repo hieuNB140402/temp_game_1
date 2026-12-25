@@ -1341,3 +1341,7 @@
   - It takes two thirds of the row; the basic attack stands back in plain stone meanwhile (`SkillDeck.step_back`). No card moves, no name is covered, nothing in the rules changed.
   - Pictures and fire: `art_src/ui_skill_tree/ultimate.py`. A new hero needs `<ultimate id>_w.png`.
   - DoD: `test_battle_hud`, `test_button_roles_battle`, layout in both languages, two bots. Frame rate not measured on a phone. Captures: `tools/rig/ult_shot.gd`.
+- [x] **Task 20.126: No steel under the Samurai's scabbard** DONE 2026-12-25
+  - `blade_in` (the blade that goes home, Task 20.52) had no track in `idle`, so it hung under the scabbard and showed in mid breath. `idle` now hides both blades (`build_rig64.py`); no other clip had the fault.
+  - A scabbard that sways with the breath was tried twice (turned, then moved by whole pixels) and refused: the owner kept it still.
+  - DoD: `test_karma` checks that both blades are hidden in the clips where the sword stays in the scabbard; hero, home, archive, battle suites.

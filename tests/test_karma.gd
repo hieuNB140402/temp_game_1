@@ -296,6 +296,12 @@ func _initialize() -> void:
 	act("sk_karma_step")
 	chk("Netherworld Step records how many stacks it blasted (the effect needs it)", int(fsm.karma.snapshot()["last_blast"]) == 6 and fsm.karma.stacks == 0)
 	var rig: Dictionary = (JSON.parse_string(FileAccess.get_file_as_string("res://assets/sprites/units/hero_hellfire_samurai/rig/rig.json")) as Dictionary)["anims"] as Dictionary
+	for nm: String in ["idle", "telegraph", "hurt", "parry_dodge"]:   # the katana is in the scabbard: both of its blades ("blade", "blade_in") must be hidden the whole clip
+		var gone: bool = true
+		for part: String in ["blade", "blade_in"]:
+			var tr: Array = ((rig[nm] as Dictionary)["tracks"] as Array).filter(func(x: Dictionary) -> bool: return x["part"] == part and x.has("keys"))
+			gone = gone and tr.size() == 1 and ((tr[0] as Dictionary)["keys"] as Array).all(func(k: Array) -> bool: return float(k[4]) == 0.0)
+		chk("standing still, clip %s: no steel shows under the scabbard" % nm, gone)
 	for sid: String in ["sk_karma_chain", "sk_karma_rush", "sk_karma_guard", "sk_karma_step"]:
 		var sk: Dictionary = dm.call("get_skill", sid) as Dictionary
 		var clip: String = str(sk.get("windupAnim", sk.get("anim", "")))

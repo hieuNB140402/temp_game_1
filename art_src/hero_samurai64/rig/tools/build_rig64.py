@@ -341,7 +341,7 @@ def cut(pelvis, torso, hand, kat, hair=0.0, two=False, head=None, feet=None, roo
 def anims():
     A = {}
     A["idle"] = {"duration": 2.0, "loop": True, "tracks": [
-        {"part": "blade", "keys": [[0.0, 0, 0, 0, 0.0, 0.0, "l"], [2.0, 0, 0, 0, 0.0, 0.0, "l"]]},      # in the scabbard: it showed under it in mid breath
+        *({"part": n, "keys": [[0.0, 0, 0, 0, 0.0, 0.0, "l"], [2.0, 0, 0, 0, 0.0, 0.0, "l"]]} for n in ("blade", "blade_in")),      # both blades are in the scabbard: they showed under it in mid breath
         {"part": "torso", "wave": {"dy": 0.5 * G, "rot": -0.8, "phase": 0.0}},
         {"part": "head", "wave": {"rot": 1.5, "dy": 0.25 * G, "phase": 0.08}},
         {"part": "ponytail", "wave": {"rot": 6.0, "phase": 0.18}},
