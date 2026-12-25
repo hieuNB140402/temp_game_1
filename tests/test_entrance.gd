@@ -33,12 +33,14 @@ func _enters(id: String, tap: bool) -> void:
 	var has: bool = who.rig_view().rig.has_anim(UnitEntrance.CLIP)
 	var e: UnitEntrance = UnitEntrance.of(who)
 	ok((e != null) == has, "%s: comes in only with a clip of his own" % id)
+	if (who.rig_view().rig.meta.get("enter", {}) as Dictionary).has("shakes"):
+		for l: Variant in FxLayers.layers("state_%s_enter" % id): ok((l as Dictionary).has("fx") and not str((l as Dictionary).get("anchor", "")).begins_with("point:"), "%s: a layer that a tap can end" % id)
 	if e != null:
 		ok(who.visual_root.modulate.a == 0.0, "%s: not seen before he comes" % id)
 		var secs: float = who.rig_view().rig.duration(UnitEntrance.CLIP)
 		ok(secs <= MAX_SECS, "%s: %.2f s is not too long" % [id, secs])
 		var shadow: Node2D = who.get_node("VisualRoot/Shadow") as Node2D
-		var rest: Vector2 = e._rest[0]
+		var rest: Vector2 = shadow.position if e._rest.is_empty() else e._rest[0]
 		var n: int = 0
 		while UnitEntrance.of(who) != null and n < 400:
 			ok(not hud.decision_box.visible, "%s: no skills while he comes in" % id) if n % 20 == 0 else null

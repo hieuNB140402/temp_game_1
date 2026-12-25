@@ -28,7 +28,7 @@ FLOOR_ART = 62.0       # the soles' last row (61) ends here
 FACES = {"shield_back": 1, "shield_front_angled": 24, "shield_front": 26}   # the shield's faces and their draw order
 
 
-CLIP_OF = {"basic_cut": "aldric_iron", "counter": "aldric_counter", "counter_air": "aldric_counter_air", "skill_ultimate": "aldric_bastion", "skill_judgment": "aldric_judgment"}
+CLIP_OF = {"basic_cut": "aldric_iron", "counter": "aldric_counter", "counter_air": "aldric_counter_air", "enter": "aldric_enter", "skill_ultimate": "aldric_bastion", "skill_judgment": "aldric_judgment"}
 CLIP_OF.update({"skill_" + n: "aldric_" + n for n in ("rend", "pierce", "ram", "combo", "quake", "bulwark", "ironwall", "warcry", "collapse", "triple")}, skill_shieldslam="aldric_edge", skill_ram="aldric_charge", skill_combo="aldric_threefold", skill_quake="aldric_sunder", skill_bulwark="aldric_fortress", skill_ironwall="aldric_phalanx", skill_warcry="aldric_host", skill_collapse="aldric_ruin", skill_triple="aldric_forge", skill_judgment="aldric_heaven", skill_rend="aldric_rip", skill_pierce="aldric_spit")
 
 
@@ -148,6 +148,8 @@ def main() -> None:
     for clip, mod in CLIP_OF.items():
         m = importlib.import_module(mod)
         if hasattr(m, "march"): marches[clip] = m.march()
+    import aldric_enter
+    rig["enter"] = {"path": aldric_enter.path(), "hidden": aldric_enter.HIDDEN, "walks": True, "shakes": [[aldric_enter.STEP1, 7, 0.12], [aldric_enter.STEP2, 9, 0.13], [aldric_enter.POUND, 26, 0.3]]}   # UnitEntrance
     aldric_dress.dress(rig, SRC, OUT, marches)
     for a in rig["anims"].values():
         for t in a["tracks"]:

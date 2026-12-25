@@ -7,7 +7,7 @@ Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
   encryption, safe area). It also says which spec in `docs/ai_specs/` to read for each feature.
 - `.claude/rules/scene-files.md`: before hand-editing `.tscn`, `.tres`, `.uid`, `project.godot` or `export_presets.cfg`.
-- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.140).
+- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.141).
 - `docs/TODO.md`: what is still open, in Vietnamese.
 
 ## Working with the owner
@@ -272,6 +272,7 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
 
 **A hero comes in (PLAN Task 20.140, 2026-12-25, spec 04):** `UnitEntrance` plays the rig clip `enter` once as a battle opens (not at later nodes); layers `state_<hero id>_enter`, sounds `heroes.<id>.enter`, at most 2.6 s, a tap ends it. Anchor its layers to `hero_ground`, never `point:`, or a tap leaves them behind.
   Althea steps out of a lunar eclipse (`luna_dusk` and four more in `moonlit.py`). Captures: `tools/rig/enter_shot.gd` (`HERO=<id>`), with sound `enter_sound.gd`.
+  Aldric walks out of a rank of his fallen (Task 20.141: `aldric_enter.py`, `fx/muster.py`); a screen shake goes into `rig.json` `enter.shakes`, not into the layers. The owner's taste: the sword arm never goes round, the sword stays low.
 
 **The splash and Loading screens (PLAN Task 20.114, 2026-12-25, spec 04):** the main scene is `scenes/boot/Splash.tscn`: it reads what the menus share, the sounds and the hero in use; `LoadingScreen` (by `UiRouter.go` to a fight) reads the units and effects of the run.
   New pictures under `ui/` or `items/` are read by themselves; what only one hero or one screen needs and is large must stay out (`Splash._wanted`), since `AssetLoad.kept` is never let go.

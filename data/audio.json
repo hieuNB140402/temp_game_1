@@ -3715,6 +3715,45 @@
       "counter": "none"
     },
     "hero_aldric_veyr": {
+      "enter": {
+        "layers": [
+          {
+            "key": "al_dim",
+            "delayMs": 0,
+            "volumeDb": -5.0
+          },
+          {
+            "key": "al_gather",
+            "delayMs": 0,
+            "volumeDb": -7.0
+          },
+          {
+            "key": "al_land",
+            "delayMs": 815,
+            "volumeDb": -9.0
+          },
+          {
+            "key": "al_land",
+            "delayMs": 1175,
+            "volumeDb": -7.0
+          },
+          {
+            "key": "al_wall",
+            "delayMs": 1345,
+            "volumeDb": -6.0
+          },
+          {
+            "key": "al_slam",
+            "delayMs": 1435,
+            "volumeDb": 0.0
+          },
+          {
+            "key": "al_pillar",
+            "delayMs": 1540,
+            "volumeDb": -10.0
+          }
+        ]
+      },
       "skills": {
         "sk_aldric_basic": {
           "start": {

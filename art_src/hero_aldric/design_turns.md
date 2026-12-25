@@ -146,3 +146,11 @@ Demo `build/demo/aldric_story/` (số lớn nhất của mỗi chiêu là bản 
 - `sky.py`: `blades` (kiếm mọc lên như bia mộ, lính cúi nắm chuôi), `heaven_sword`. `bastion.py`: `ash_snow`, `bastion` (thành, người trèo chồng lên nhau rồi thành khổng lồ; `CROWD` là người trong thân), `bastion_near`, `verdict_fall`. `greatsword.py`: kiếm của khổng lồ, vẽ từng điểm theo trục của nó nên góc nào cũng sạch.
 - Vẽ xong: `python -I art_src/hero_althea/fx/few.py <vfx/hero_aldric> <tên...>` (256 màu), rồi `pack.py`.
 - Tranh kỹ năng: `calm_spec.py` có thêm `back` (làm dịu mọi thứ không phải hero; cần phim SOLO=1) và `own` (bỏ hạt rời).
+
+## Màn ra sân (duyệt 2026-12-25, PLAN Task 20.141)
+
+Demo `build/demo/entrance/aldric/` (v3 là bản duyệt). Clip `enter`, 2,12 giây: tro lắng thành hàng lính khiên, hai người giữa tách ra, ông bước hai bước nặng, cả hàng dộng khiên cùng lúc với ông rồi vỡ thành tro bay về giáp.
+
+- `rig/tools/aldric_enter.py`: động tác, đường đi (`X`, `Y`), `march` cho vải; các mốc `OPEN, STEP1, STEP2, POUND, DUR`. Đổi mốc thì vẽ lại `muster.py` và sửa `t` của lớp `state_hero_aldric_veyr_enter`, `delayMs` của tiếng.
+- `fx/muster.py`: `muster` (mọi người đứng sau ông), `muster_gate` (hai người che trước ông tới `PASS`). Vẽ xong chạy `few.py` rồi `pack.py` như trên.
+- Gu: tay cầm kiếm không bao giờ xoay vòng; không giơ kiếm chào, kiếm thấp bên hông suốt.

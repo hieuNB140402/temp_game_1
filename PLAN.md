@@ -1402,3 +1402,9 @@
   - Althea (the owner's choice of three ideas): a silver moon rises behind her place, the shadow eats it, the dark of the dead moon tears open and she hangs in it with closed eyes; she lands, her tap breaks the moon, and a piece of it comes home to her palm as the flame. 2.2 s, five sheets (`luna_dusk`, `luna_shroud`, `luna_waking`, `luna_tread`, `luna_brand`, `moonlit.py`), sounds out of her own.
   - No rule or number of the fight changed.
   - DoD: approved on its first demo; entrance, althea, fight flow, fight answers, audio, late calls suites 0 failures on a fresh copy, data 0 errors. Not seen on a phone.
+- [x] **Task 20.141: Aldric walks out of his fallen legion** DONE 2026-12-25
+  - The entrance of Aldric (the owner's choice of three ideas), clip `enter`, 2.1 s: violet ash comes in on the wind and settles into a rank of shield bearers; the two in the middle part, he takes two heavy steps out between them, the whole rank lifts its shields with him and strikes the stones in the same breath, then breaks into ash that goes home to his plate while he straightens up into his guard.
+  - `aldric_enter.py` (clip and way), `muster.py` (sheets `muster`, `muster_gate`), sounds out of his own. `UnitEntrance` gained `walks` (the way is a depth in the field: the shadow goes with him) and `shakes` (on the clip's clock, so a tap leaves none behind).
+  - The owner's corrections: the sword arm must never go round; no salute, the sword stays low beside him all the way.
+  - No rule or number of the fight changed.
+  - DoD: approved on its third demo; entrance, aldric, fight flow, fight answers, audio, late calls suites 0 failures on a fresh copy, data 0 errors. Not seen on a phone.

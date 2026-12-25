@@ -4,7 +4,7 @@ extends Node
 ## A unit whose rig has no such clip stands ready as before. "YOUR TURN" waits for it (TurnPlate), so no turn and no number of the fight changes;
 ## a tap on the panel below ends it at once.
 ## rig.json "enter": {"path": [[s, dx, dy], ...] (screen px from his place, straight lines between, the last one is held), "hidden": s (nothing of him is seen before)};
-## both may be left out. Its sheets are the layers "state_<unit id>_enter" (anchors count from his place), its sounds data/audio.json heroes.<id>.enter {"layers": [{"key", "delayMs", "volumeDb"}]}.
+## "walks": true: dy is how deep in the field he is, not a height, so his shadow goes with him; "shakes": [[s, px, secs], ...] (never as layers: those would still shake after a tap); all may be left out. Its sheets are the layers "state_<unit id>_enter" (anchors count from his place), its sounds data/audio.json heroes.<id>.enter {"layers": [{"key", "delayMs", "volumeDb"}]}.
 
 const CLIP: String = "enter"
 static var off: bool = false   # for sims and tests that only want the fight
@@ -19,6 +19,7 @@ var _shadow: Node2D
 var _rest: Array = []
 var _cues: Array = []
 var _mine: Array = []
+var _shakes: Array = []
 
 
 static func of(actor: UnitActor) -> UnitEntrance:
@@ -39,8 +40,9 @@ static func play(actor: UnitActor, fsm: BattleFSM) -> bool:
 	var d: Dictionary = actor.rig_view().rig.meta.get("enter", {}) as Dictionary
 	e._path = d.get("path", []) as Array
 	e._hidden = float(d.get("hidden", 0.0))
+	e._shakes = (d.get("shakes", []) as Array).duplicate()
 	e._secs = actor.rig_view().rig.duration(CLIP)
-	e._shadow = actor.get_node_or_null("VisualRoot/Shadow") as Node2D
+	e._shadow = null if bool(d.get("walks", false)) else actor.get_node_or_null("VisualRoot/Shadow") as Node2D
 	if e._shadow != null: e._rest = [e._shadow.position, e._shadow.scale]
 	actor.visual_root.modulate.a = 0.0
 	actor.add_child(e)
@@ -73,8 +75,11 @@ func _begin() -> void:
 	_place()
 
 
-## Each on the clip's own clock, so a pause holds them and a tap leaves out those still to come.
+## Shakes and sounds, each on the clip's own clock, so a pause holds them and a tap leaves out those still to come.
 func _sound() -> void:
+	while not _shakes.is_empty() and _t >= float((_shakes[0] as Array)[0]):
+		var q: Array = _shakes.pop_front() as Array
+		VfxKit.shake(_actor, float(q[1]), float(q[2]))
 	var am: Node = get_tree().root.get_node_or_null("AudioManager")
 	for c: Variant in _cues.duplicate():
 		if _t * 1000.0 < float((c as Dictionary)["delayMs"]): continue

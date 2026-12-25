@@ -409,6 +409,14 @@
    {"fx": "res://assets/sprites/vfx/hero_aldric/riposte", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 0.2, "px": 4.963, "z": 35},
    {"fx": "res://assets/sprites/vfx/hero_aldric/iron_bite", "anchor": "enemy_ground", "dx": -20, "dy": -130, "t": 0.26, "px": 4.963, "z": 37}
   ],
+  "state_hero_aldric_veyr_enter": [
+   {"fx": "res://assets/sprites/vfx/hero_aldric/muster", "anchor": "hero_ground", "dx": 0, "dy": 0, "t": 0.0, "px": 4.963, "behind": "hero"},
+   {"fx": "res://assets/sprites/vfx/hero_aldric/muster_gate", "anchor": "hero_ground", "dx": 0, "dy": 0, "t": 0.0, "px": 4.963, "z": 34},
+   {"fx": "res://assets/sprites/vfx/hero_aldric/stamp", "anchor": "hero_ground", "dx": -62, "dy": -10, "t": 0.83, "px": 4.963, "z": 2},
+   {"fx": "res://assets/sprites/vfx/hero_aldric/stamp", "anchor": "hero_ground", "dx": 22, "dy": 4, "t": 1.19, "px": 4.963, "z": 2},
+   {"fx": "res://assets/sprites/vfx/hero_aldric/thud", "anchor": "hero_ground", "dx": 125, "dy": 8, "t": 1.455, "px": 4.963, "z": 2},
+   {"fx": "res://assets/sprites/vfx/hero_aldric/slam_up", "anchor": "hero_ground", "dx": 128, "dy": 10, "t": 1.45, "px": 4.963, "behind": "hero"}
+  ],
   "state_hero_aldric_veyr_defeated": [
    {"fx": "res://assets/sprites/vfx/hero_aldric/plate_hit", "anchor": "hero_ground", "dx": -14, "dy": -176, "t": 0.0, "px": 4.963, "z": 36},
    {"fx": "res://assets/sprites/vfx/hero_aldric/thud", "anchor": "hero_ground", "dx": 110, "dy": 10, "t": 0.385, "px": 4.963, "z": 36},
