@@ -1,7 +1,7 @@
 class_name SkillDeck
 extends RefCounted
 ## The skill area of the battle screen (the owner's pick of 2026-12-25, a hand of cards): SKIP TURN in the corner beside the AP row, the skills as
-## picture cards, at most three in a row, and the basic attack as a wide bar under them; while the enemy is staggered it gives the right half to EXECUTE
+## picture cards, at most three in a row, and the basic attack as a wide bar under them; while the enemy is staggered it stands back in plain stone and gives two thirds of its row to EXECUTE
 ## (CombatMechHud lays its button on "ExecSlot"). Tap casts; holding a skill for HOLD_SEC shows its details instead (the card closes on release and that
 ## press casts nothing). The faces are SkillPlate's.
 
@@ -83,7 +83,7 @@ static func rebuild(decision_box: VBoxContainer, box: VBoxContainer, dm: Node, h
 	var slot := Control.new()   # EXECUTE's place, taken only while the enemy is staggered
 	slot.name = "ExecSlot"
 	slot.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	slot.size_flags_stretch_ratio = 1.15
+	slot.size_flags_stretch_ratio = 2.0
 	slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	slot.visible = false
 	foot.add_child(slot)
@@ -104,6 +104,16 @@ static func fit(decision_box: VBoxContainer, avail: float) -> void:
 	(decision_box.get_node("SkillButtons/BasicRow") as Control).custom_minimum_size.y = floorf(basic_h)
 	for c: Node in grid.get_children():
 		(c as Control).custom_minimum_size.y = floorf(row_h)
+
+
+## While the ultimate is up the basic attack stands back in plain stone: one button burns, not two.
+static func step_back(box: VBoxContainer, on: bool) -> void:
+	var foot: Node = box.get_node_or_null("BasicRow")
+	if foot == null or foot.get_child_count() < 2: return
+	var btn: Button = foot.get_child(0) as Button
+	if btn == null or bool(btn.get_meta(&"back", false)) == on: return
+	btn.set_meta(&"back", on)
+	HudChrome.states(btn, "btn" if on else "primary")
 
 
 ## Dims what the current AP cannot pay (still holdable, so its details can be read) and re-prices skills a hero

@@ -68,7 +68,7 @@ static func bar(sk: Dictionary) -> Button:
 	btn.resized.connect(func() -> void:   # beside EXECUTE there is no room for the picture
 		tile.visible = btn.size.x > 600.0
 		nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT if tile.visible else HORIZONTAL_ALIGNMENT_CENTER
-		nm.add_theme_font_size_override("font_size", 42 if tile.visible else 34))
+		nm.add_theme_font_size_override("font_size", 42 if tile.visible else (34 if btn.size.x > 420.0 else 27)))
 	row.add_child(nm)
 	var chip: PanelContainer = _cost()
 	chip.size_flags_vertical = Control.SIZE_SHRINK_CENTER

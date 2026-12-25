@@ -23,6 +23,7 @@ var _pool_idx: int = 0
 var _last_parry_idx: int = -1
 var _break_sfx_armed: bool = true
 var muted: bool = false
+var _fight: int = 0   # one more each time a fight is left: a sound still waiting for its moment belongs to the old one
 var _loaded: bool = false   # the sound effects are in memory (load_sounds)
 var music_volume: float = 1.0   # 0..1, SaveManager settings.musicVolume (the theme / background music)
 var sfx_volume: float = 1.0     # 0..1, settings.sfxVolume (every sound effect)
@@ -100,8 +101,7 @@ func _preload_custom() -> void:
 func _preload_parry_sfx() -> void:
 	_parry_streams.clear()
 	var dir: DirAccess = DirAccess.open(PARRY_SFX_DIR)
-	if dir == null:
-		return
+	if dir == null: return
 	var seen: Dictionary = {}
 	var files: PackedStringArray = dir.get_files()
 	files.sort()
@@ -120,8 +120,7 @@ func _preload_parry_sfx() -> void:
 
 func _connect_bus() -> void:
 	var bus: Node = get_tree().root.get_node_or_null("EventBus")
-	if bus == null:
-		return
+	if bus == null: return
 	bus.connect("enemy_telegraph_cue", _on_telegraph_cue)
 	bus.connect("enemy_feint_cue", func(_ms: int) -> void: play_sfx("sfx_dodge_whoosh"))
 	bus.connect("defense_resolved", _on_defense_resolved)
@@ -139,31 +138,25 @@ func _connect_bus() -> void:
 
 
 func play_sfx(sfx_name: String, volume_db: float = 0.0) -> void:
-	if sfx_name == "sfx_parry_clang" and not _parry_streams.is_empty():
-		play_random_parry_sfx()
-		return
-	if muted or not _sfx_streams.has(sfx_name) or _sfx_pool.is_empty():
-		return
+	if sfx_name == "sfx_parry_clang" and not _parry_streams.is_empty(): play_random_parry_sfx(); return
+	if muted or not _sfx_streams.has(sfx_name) or _sfx_pool.is_empty(): return
 	_play_stream(_sfx_streams[sfx_name] as AudioStream, volume_db)
 
 
 ## Plays a key resolved from data/audio.json: a custom sound (with its volume, delay and pitch variance) or a built-in SFX name; "none" is silence.
 ## `extra_delay` (s) and `extra_db` come from a layer of the event (SfxBank.layers); the delay runs in real time, so hit-stop does not stretch it.
 func play_key(key: String, extra_delay: float = 0.0, extra_db: float = 0.0) -> void:
-	if muted or SfxBank.is_silent(key):
-		return
+	if muted or SfxBank.is_silent(key): return
 	if key.begins_with("hush:"):   # "hush:<ms>": the music falls silent for that long
 		music.hush(float(key.get_slice(":", 1)) / 1000.0)
 		return
 	var sound: Dictionary = _custom.get(key, {}) as Dictionary
 	var delay: float = extra_delay + (float(sound["delay"]) if not sound.is_empty() else 0.0)
 	if delay > 0.0:
+		var of: int = _fight
 		await get_tree().create_timer(delay, true, false, true).timeout
-		if muted:
-			return
-	if sound.is_empty():
-		play_sfx(key, extra_db)
-		return
+		if muted or of != _fight: return
+	if sound.is_empty(): play_sfx(key, extra_db); return
 	var jitter: float = float(sound["pitch"])
 	_play_stream(sound["stream"] as AudioStream, float(sound["volume_db"]) + extra_db, 1.0 + randf_range(-jitter, jitter))
 
@@ -177,8 +170,7 @@ func play_event(event: String, skill_name: String = "") -> void:
 
 
 func play_random_parry_sfx() -> void:
-	if muted or _sfx_pool.is_empty():
-		return
+	if muted or _sfx_pool.is_empty(): return
 	if _parry_streams.is_empty():
 		if _sfx_streams.has("sfx_parry_clang"):
 			_play_stream(_sfx_streams["sfx_parry_clang"] as AudioStream)
@@ -192,14 +184,24 @@ func play_random_parry_sfx() -> void:
 
 
 func _play_stream(stream: AudioStream, volume_db: float = 0.0, pitch: float = 1.0) -> void:
-	if stream == null:
-		return
+	if stream == null: return
 	var player: AudioStreamPlayer = _sfx_pool[_pool_idx]
 	_pool_idx = (_pool_idx + 1) % _sfx_pool.size()
 	player.stream = stream
 	player.volume_db = volume_db + _db(sfx_volume)
 	player.pitch_scale = pitch
 	player.play()
+
+
+## The fight's scene goes (BattleHUD): the sounds it still had to play are dropped and those being heard die away at once; only the tap on the button rings out.
+func leave_fight() -> void:
+	_fight += 1; _enemy_sfx.drop()
+	for i: int in range(_sfx_pool.size()):
+		var old: AudioStreamPlayer = _sfx_pool[i]
+		if not old.playing or old.stream == _sfx_streams.get("sfx_ui_click"): continue
+		_sfx_pool[i] = AudioStreamPlayer.new(); add_child(_sfx_pool[i])
+		var tw: Tween = create_tween().set_ignore_time_scale(true)
+		tw.tween_property(old, "volume_db", -60.0, 0.15); tw.tween_callback(old.queue_free)
 
 
 ## A track of data/audio.json `music`: crossfaded in; the one already playing goes on without a restart.
@@ -237,8 +239,7 @@ func save_volumes() -> void:
 
 func set_muted(value: bool) -> void:
 	muted = value
-	if muted:
-		music.stop()
+	if muted: music.stop()
 	elif not _music_key.is_empty():
 		play_music(_music_key)
 
@@ -279,8 +280,7 @@ func _on_player_action_impact(skill_name: String, _damage_dealt: int, is_crit: b
 func _on_karma_changed(state: Dictionary) -> void:
 	var prev: Dictionary = _karma_prev
 	_karma_prev = state.duplicate()
-	if prev.is_empty() or bool(state.get("reset", false)):
-		return
+	if prev.is_empty() or bool(state.get("reset", false)): return
 	if str(state.get("stance_name", "")) != str(prev.get("stance_name", "")):
 		play_event("stance" + str(state.get("stance_name", "")).capitalize())
 	var shield_now: int = int(state.get("shield", 0))

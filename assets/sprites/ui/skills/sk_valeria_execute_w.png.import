@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bbnjc2n7rvogp"
-path="res://.godot/imported/sheet.png-77abbfab70a61943c2ba36a4ef77bcbe.ctex"
+uid="uid://bxm38eo1tq15p"
+path="res://.godot/imported/sk_valeria_execute_w.png-a12a8286fba074cfe031ec60985c2ff7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/vfx/gear/thorns_red/sheet.png"
-dest_files=["res://.godot/imported/sheet.png-77abbfab70a61943c2ba36a4ef77bcbe.ctex"]
+source_file="res://assets/sprites/ui/skills/sk_valeria_execute_w.png"
+dest_files=["res://.godot/imported/sk_valeria_execute_w.png-a12a8286fba074cfe031ec60985c2ff7.ctex"]
 
 [params]
 

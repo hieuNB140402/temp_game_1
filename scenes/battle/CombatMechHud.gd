@@ -1,6 +1,6 @@
 class_name CombatMechHud
 extends Node
-## The battle screen's side of CombatMech (data/mechanics.json): the EXECUTE button beside the basic attack while the enemy is staggered, the STAGGERED call over
+## The battle screen's side of CombatMech (data/mechanics.json): the EXECUTE button (UltimateFace) beside the basic attack while the enemy is staggered, the STAGGERED call over
 ## the enemy (a cold tint and small cross glints over its head, never a ring), the Perfect Chain counter under the hero's feet, over the AP row (PerfectChainBar), the EXECUTED card and the ash on a kill by Execution, and the fog over the field when a run effect hides the strike cues (Blind Fog).
 ## BattleHUD attaches it once per fight (sync_combat_actors); a second attach only rebinds the FSM.
 
@@ -11,6 +11,7 @@ const PIPS: int = 9
 var hud: BattleHUD
 var fsm: BattleFSM
 var _exec_btn: Button
+var _face: UltimateFace
 var _stagger_lbl: Label
 var _chain: PerfectChainBar
 var _fog: Node2D
@@ -72,53 +73,24 @@ func _on_immune(turns: int) -> void:
 func _build_execute() -> void:
 	_exec_btn = Button.new()
 	_exec_btn.name = "ExecuteBtn"
-	HudChrome.states(_exec_btn, "primary")   # an attack: primary; blood red stays for abandon and give up
 	_exec_btn.custom_minimum_size = Vector2(0.0, 96.0)
 	_exec_btn.focus_mode = Control.FOCUS_NONE
 	_exec_btn.top_level = true   # over the panel: the deck keeps a place for it (SkillDeck's ExecSlot)
-	var hb := HBoxContainer.new()
-	hb.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	hb.alignment = BoxContainer.ALIGNMENT_CENTER
-	hb.add_theme_constant_override("separation", 14)
-	hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_exec_btn.add_child(hb)
-	var skull: TextureRect = UiKit.icon_rect("skull", 58)
-	skull.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	hb.add_child(skull)
-	var col := VBoxContainer.new()
-	col.alignment = BoxContainer.ALIGNMENT_CENTER
-	col.add_theme_constant_override("separation", -6)
-	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	hb.add_child(col)
-	var big := Label.new()
-	big.text = "EXECUTE"
-	UiTokens.style(big, "title", UiTokens.GOLD_LIGHT)
-	big.add_theme_font_size_override("font_size", 46)
-	col.add_child(big)
-	var small := Label.new()
-	var sk: Dictionary = fsm.mech.execution_skill(fsm)
-	small.text = "%s  ·  0 AP" % Loc.t(str(sk.get("name", "")))
-	UiTokens.style(small, "caption", UiTokens.TEXT)
-	col.add_child(small)
-	for l: Label in [big, small]:
-		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_face = UltimateFace.dress(_exec_btn, fsm.mech.execution_skill(fsm))
 	_exec_btn.pressed.connect(func() -> void: fsm.mech.try_execute(fsm))
 	_exec_btn.visible = false
 	hud.decision_box.add_child(_exec_btn)   # in the deck's tree: it hides with the deck (and the bot finds it there)
 	UiLive.shine(_exec_btn, 0.0)
-	var tw: Tween = _exec_btn.create_tween().set_loops()   # it breathes while it is up
-	tw.tween_property(_exec_btn, "modulate", Color(1.25, 1.12, 1.08), 0.42).set_trans(Tween.TRANS_SINE)
-	tw.tween_property(_exec_btn, "modulate", Color.WHITE, 0.42).set_trans(Tween.TRANS_SINE)
 
 
-## On the right half of the basic attack's row. The deck is built again for each fight, so the slot is looked up each time.
+## On the right two thirds of the basic attack's row. The deck is built again for each fight, so the slot is looked up each time.
 func _slot() -> Control: return hud.skill_buttons_box.get_node_or_null("BasicRow/ExecSlot") as Control
 
 
 func _place_execute() -> void:
 	var r: Rect2 = _slot().get_global_rect()
 	_exec_btn.size = r.size
-	_exec_btn.global_position = r.position.round()
+	_exec_btn.position = r.position.round()   # top level: the screen's own; set as global_position while it swells, it would land beside its place
 
 
 func _refresh_execute() -> void:
@@ -127,10 +99,11 @@ func _refresh_execute() -> void:
 	if slot == null: return
 	if not slot.item_rect_changed.is_connected(_place_execute): slot.item_rect_changed.connect(_place_execute)
 	slot.visible = on
+	SkillDeck.step_back(hud.skill_buttons_box, on)
 	if on and not _exec_btn.visible:
 		_place_execute()
 		_exec_btn.visible = true
-		UiMotion.fade_in(_exec_btn)
+		_face.enter()
 	elif not on:
 		_exec_btn.visible = false
 

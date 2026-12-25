@@ -69,8 +69,11 @@ func _on_passive(kind: String, value: int) -> void:
 
 func _on_state(state: int) -> void:
 	if state == BattleFSM.State.BATTLE_INIT or state == BattleFSM.State.BATTLE_DEFEAT:
-		_serial += 1
-		_last.clear()
+		drop()
+
+
+## The fight is left: nothing it still had to play is heard.
+func drop() -> void: _serial += 1; _last.clear()
 
 
 func _event(event: String) -> void:

@@ -132,7 +132,7 @@ func _initialize() -> void:
 	chk("tapping it casts nothing", fsm.current_state == st0)
 	fsm._set_player_ap(5)
 	await process_frame
-	# --- EXECUTE on a staggered enemy: the right half of the basic attack's row, no card moves
+	# --- EXECUTE on a staggered enemy: the right two thirds of the basic attack's row, no card moves
 	var before_basic: Rect2 = basic_btn.get_global_rect()
 	var before_grid: Rect2 = deck_grid.get_global_rect()
 	var before_skip: Rect2 = skip_btn.get_global_rect()

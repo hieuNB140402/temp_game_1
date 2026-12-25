@@ -15,6 +15,7 @@ const HOME_MAX_SECS: float = 1.5   # the longest it waits for them
 
 var _due: bool = true   # the enemy acted (or the fight just began) since the last plate
 var _on: bool = false   # up, or about to be
+var _foe: bool = false   # whose plate that is
 var _tw: Tween
 var _halted: bool = false   # stopped with the fight (stop): the skills stay off until the next fight begins
 var _plate: PanelContainer
@@ -61,11 +62,15 @@ func holds(state: int, foe: bool = false) -> bool:
 	if state in [BattleFSM.State.BATTLE_INIT, BattleFSM.State.ENEMY_TELEGRAPH, BattleFSM.State.ENEMY_HIT_RESOLVE]: _due = true
 	if state != BattleFSM.State.PLAYER_DECISION:
 		if _tw != null: _tw.kill(); _tw = null
-		_on = foe and state == BattleFSM.State.TURN_START; visible = false
+		_on = foe and state == BattleFSM.State.TURN_START; _foe = _on; visible = false
 		if _on: _run.call_deferred(true)   # a staggered enemy loses his turn in the same breath: no plate then
 		return false
-	if _due: _due = false; _on = true; _run()
+	if _due: _due = false; _on = true; _foe = false; _run()
 	return _on
+
+
+## The turn was given up: the plate comes with the next one, also when the enemy had none in between.
+func again() -> void: _due = true
 
 
 ## The fight stopped on its own (a broken bounty): no turn comes, so the plate goes at once and the skills stay hidden.
@@ -75,7 +80,7 @@ func stop() -> void:
 
 
 func _run(foe: bool = false) -> void:
-	if not _on: return
+	if not _on or foe != _foe: return   # a staggered enemy's plate, put off a moment, must not come over the hero's
 	visible = true; _plate.visible = false
 	if not foe:
 		for i: int in range(2):

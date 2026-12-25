@@ -1,5 +1,5 @@
 """The small effects of the gear passives (GearPassives, GearHud): python -I gear_fx.py <vfx dir>/gear [check.png], then ../traps/pack.py on that folder.
-thorns_red / thorns_violet: barbed spikes that shoot into the enemy from the hero's side, hold a beat and break. ward_up: blood hardens into a wall of blades in
+thorns_violet (the red ones were taken out, 2026-12-25): barbed spikes that shoot into the enemy from the hero's side, hold a beat and break. ward_up: blood hardens into a wall of blades in
 front of the hero. ward_soak: the same wall takes a blow. One pixel is the hero's (GearHud plays them at 4.96), hard edges, few tones."""
 import math
 import sys
@@ -108,9 +108,8 @@ def ward(out, name, up):
 
 def main():
     out = Path(sys.argv[1]); d = math.radians
-    red = [(-34, 6, d(2), 50, 7.0, 0, 0.5), (-24, 24, d(-30), 46, 6.4, 1, -0.7), (-30, -14, d(-8), 44, 5.8, 2, 0.9), (-10, 31, d(-66), 34, 5.0, 3, -0.6)]
     vio = [(-36, 14, d(-22), 56, 5.4, 0, -0.6), (-32, -12, d(6), 50, 5.2, 2, 0.8), (-22, 30, d(-52), 46, 4.8, 4, 0.7)]
-    all_ = [thorns(out, "thorns_red", RED, red, 3), thorns(out, "thorns_violet", VIO, vio, 4), ward(out, "ward_up", True), ward(out, "ward_soak", False)]
+    all_ = [thorns(out, "thorns_violet", VIO, vio, 4), ward(out, "ward_up", True), ward(out, "ward_soak", False)]
     if len(sys.argv) > 2:
         im = Image.new("RGB", (8 * 258, 4 * 258), (70, 70, 82))
         for r_, fr in enumerate(all_):

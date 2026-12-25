@@ -1331,3 +1331,13 @@
 - [x] **Task 20.123: The name of the hero on the skill screen** DONE 2026-12-25
   - Owner request: the title ribbon of the skill screen shows whose tree it is instead of SKILLS (`SkillTreeHead.setup(name)`); a long name is made smaller to stay clear of BACK. The passive's bar under it keeps the hero's epithet.
   - DoD: new checks in `test_skill_screen` for all four heroes, every suite and a bot run, layout in both languages. Captures: `tools/rig/skill_tree_shot.gd -- <out dir> rich`.
+- [x] **Task 20.124: Three faults of the fight: skip, red thorns, sounds after leaving** DONE 2026-12-25
+  - SKIP TURN showed nothing while the enemy was staggered (he loses his turn in the same breath). Now it clicks, an hourglass turns over on a tag over the hero (`ActTag`), and YOUR TURN glides by again (`TurnPlate.again`).
+  - The red thorns after a parry were Demon Thorns of the Dreadspike Warplate, with nothing to say so. The owner had the thorns taken out: a tag with the armour and the passive's name, and the damage. Violet Thorns and the Blood Ward keep their pictures and get the tag. No number changed.
+  - A fight that is left takes its sounds with it: `BattleHUD._exit_tree` calls `AudioManager.leave_fight()` (sounds still waiting are dropped, those playing fade in 0.15 s, the button's click rings out).
+  - DoD: `test_fight_answers` (new), the fight, gear and audio suites, layout in both languages, three bots. Not played on a phone. Captures: `tools/rig/answers_shot.gd`.
+- [x] **Task 20.125: The ultimate's button stands out** DONE 2026-12-25
+  - EXECUTE was the same orange slab as the basic attack beside it. `UltimateFace` gives it the hero's own ultimate as a wide picture on coal, a rim of hot gold that glows and dims, and a fire behind it; as it comes up the fire leaps and the button flashes.
+  - It takes two thirds of the row; the basic attack stands back in plain stone meanwhile (`SkillDeck.step_back`). No card moves, no name is covered, nothing in the rules changed.
+  - Pictures and fire: `art_src/ui_skill_tree/ultimate.py`. A new hero needs `<ultimate id>_w.png`.
+  - DoD: `test_battle_hud`, `test_button_roles_battle`, layout in both languages, two bots. Frame rate not measured on a phone. Captures: `tools/rig/ult_shot.gd`.

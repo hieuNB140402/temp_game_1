@@ -116,7 +116,7 @@ func sync_combat_actors() -> void:
 	hero_actor.setup_unit(str(fsm.hero_data.get("id", SaveMigration.DEFAULT_HERO)), true, false); FxWarm.hero(fsm.hero_data)
 	if fsm.mech.hero is CrimsonCombat and (fsm.mech.hero as CrimsonCombat).dark and hero_actor.rig_view() != null: RigForm.wear(hero_actor.rig_view().rig, "dark")   # she changed in an earlier fight of the run
 	_sync_enemy_header(); _refresh_enemy_hp_text()
-	_skill_btn_map = SkillDeck.rebuild(decision_box, skill_buttons_box, get_tree().root.get_node("DataManager"), fsm.hero_data, fsm, func(sid: String) -> void: fsm.submit_player_action(sid), fsm.skip_turn)
+	_skill_btn_map = SkillDeck.rebuild(decision_box, skill_buttons_box, get_tree().root.get_node("DataManager"), fsm.hero_data, fsm, func(sid: String) -> void: fsm.submit_player_action(sid), func() -> void: ActTag.skip(self))
 	_refresh_skill_buttons(fsm.player_ap); StatusStrip.attach(self); KarmaHud.attach(self, fsm)
 	CombatMechHud.attach(self, fsm); PassiveHud.attach(self, fsm); RelicHud.attach(self, fsm); GearHud.attach(self, fsm); AffixHud.attach(self, fsm); SkyHud.attach(self)   # EXECUTE, STAGGERED, Perfect Chain, fog; enemy passives; the hero's Relics; a Survival enemy's affixes
 
@@ -264,6 +264,9 @@ func _on_retry_pressed() -> void:
 	if em != null and bool(em.get("active_run")) and str(em.get("mode")) == "STAGE":
 		em.call("start_stage_expedition", int(em.get("chapter")), int(em.get("stage")))
 	_start_configured_battle()
+func _exit_tree() -> void:
+	var am: Node = get_tree().root.get_node_or_null("AudioManager")
+	if am != null: am.call("leave_fight")   # home, another try or the next stage: no blow of this fight is heard there
 func _on_home_pressed() -> void:
 	var em: Node = get_tree().root.get_node_or_null("ExpeditionManager")
 	if em != null: em.set("active_run", false)
