@@ -1053,6 +1053,7 @@
   - Owner: an effect when merging (`MergeRite`, about 2.5 s, a tap skips it): the pieces burn from the foot up, their embers flow into the plinth, the new piece forms out of embers and cools. The merge is done before the picture starts. No sound of its own.
   - The merge rules are unchanged (Task 20.24). `GearCell` gained `picture`, `picture_rect` and `show_picture`.
   - DoD: every suite, layout in both languages, a bot and data validation in a copy; captures at 16:9 and 19.5:9 in both languages (`tools/rig/merge_shot.gd`, the effect with `merge_rite_shot.gd`). Not seen on a phone.
+  - Fixed 2026-12-25: while the pieces burn no other piece, tab or kept kind can be picked (the bot pressed a spent piece and the screen read an item that was gone); `test_hero` checks it.
 
 - [x] **Task 20.91: the Relic screen rebuilt as an altar** DONE 2026-12-25
   - The next screen of the owner's change of structure. Of three layouts he took A: the Relic on show large over the candle plinth, its name and level (five studs), the three slots down the left (`RelicAltar`); under it what it does and the numbers its next level brings, then EQUIP or TAKE OUT and UPGRADE with its price.

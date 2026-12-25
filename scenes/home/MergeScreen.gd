@@ -56,6 +56,7 @@ func open() -> void:
 	frame.add_child(_page)
 	altar = MergeAltar.new()
 	altar.keep_pressed.connect(func(iid: String) -> void:
+		if altar.rite != null: return
 		keep_id = iid
 		_show_pick())
 	_page.add_child(altar)
@@ -148,6 +149,7 @@ func _refresh() -> void:
 
 ## Opens a group's tab: its pieces, the first three of them on the altar.
 func show_group(key: String) -> void:
+	if altar.rite != null: return   # the pieces are burning: nothing can be picked until the new one is there
 	_offer(key)
 	_make_tabs()
 	_clear(_grid)
@@ -227,6 +229,7 @@ func _process(_delta: float) -> void: _make_cells(NEXT_CELLS)
 
 
 func _on_pick(iid: String, key: String) -> void:
+	if altar.rite != null: return
 	if key != group_key:
 		show_group(key)
 		_offer(key, iid)
