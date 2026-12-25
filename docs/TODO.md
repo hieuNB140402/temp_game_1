@@ -3,11 +3,12 @@
 Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đến 15.7, 16.1, 16.2 đang làm). Việc phát hành chi tiết nằm ở
 `docs/release_checklist_android.md`. Ở đây chỉ gom những việc còn dở, theo thứ tự nên làm.
 
-**Đổi cấu trúc UI từng màn (Home xong: Task 20.83; Anh hùng xong: Task 20.85; danh sách nhân vật xong: Task 20.86, nâng cấp trang bị xong: Task 20.87; Cửa hàng xong: Task 20.88; Gộp trang bị xong: Task 20.89, 2026-12-25).** Việc còn lại:
-- [ ] Các màn sau, mỗi lần một màn: Cây kỹ năng, Thánh Vật, Chế độ, Thư Khố, trong trận, chọn thưởng, thắng/thua, Điểm danh, Nhiệm vụ, Cài đặt.
+**Đổi cấu trúc UI từng màn (Home xong: Task 20.83; Anh hùng xong: Task 20.85; danh sách nhân vật xong: Task 20.86, nâng cấp trang bị xong: Task 20.87; Cửa hàng xong: Task 20.88; Gộp trang bị xong: Task 20.89; Thánh Vật xong: Task 20.91, 2026-12-25).** Việc còn lại:
+- [ ] Các màn sau, mỗi lần một màn: Cây kỹ năng, Chế độ, Thư Khố, trong trận, chọn thưởng, thắng/thua, Điểm danh, Nhiệm vụ, Cài đặt.
 - [ ] Trên Pixel 3: xem Home mới, bấm bốn thẻ tranh và nút NGUYỀN RỦA cạnh CHƠI.
 - [ ] Trên Pixel 3: xem màn Anh hùng, kéo Kho đồ ra, đóng bằng phím Back.
 - [ ] Trên Pixel 3: xem màn Gộp trang bị, gộp một lần, xem hiệu ứng có mượt không. Âm thanh riêng cho lúc gộp: chưa có.
+- [ ] Trên Pixel 3: xem màn Thánh Vật, đặt một món vào ô, nâng cấp, đóng bằng phím Back.
 - [ ] Trên Pixel 3: xem màn Nâng cấp trang bị, nâng một món, mở XEM HẾT, đóng bằng phím Back.
 - [ ] Trên Pixel 3: xem danh sách nhân vật mới, vuốt trên thẻ, bấm Back để về màn Anh hùng.
 - [ ] Trên Pixel 3: xem Cửa hàng mới, đổi rương bằng mũi tên, mở ×1 và ×10, vào ba trang con rồi bấm Back.

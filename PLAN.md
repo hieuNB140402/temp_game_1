@@ -1053,3 +1053,9 @@
   - Owner: an effect when merging (`MergeRite`, about 2.5 s, a tap skips it): the pieces burn from the foot up, their embers flow into the plinth, the new piece forms out of embers and cools. The merge is done before the picture starts. No sound of its own.
   - The merge rules are unchanged (Task 20.24). `GearCell` gained `picture`, `picture_rect` and `show_picture`.
   - DoD: every suite, layout in both languages, a bot and data validation in a copy; captures at 16:9 and 19.5:9 in both languages (`tools/rig/merge_shot.gd`, the effect with `merge_rite_shot.gd`). Not seen on a phone.
+
+- [x] **Task 20.91: the Relic screen rebuilt as an altar** DONE 2026-12-25
+  - The next screen of the owner's change of structure. Of three layouts he took A: the Relic on show large over the candle plinth, its name and level (five studs), the three slots down the left (`RelicAltar`); under it what it does and the numbers its next level brings, then EQUIP or TAKE OUT and UPGRADE with its price.
+  - At the foot all twelve Relics at once (`RelicCell`), a dark shape for one not found yet; no long list, no buttons repeated on each row. A long phone shows them larger, four to a row. BACK beside the title or the phone's Back closes it.
+  - EQUIP fills the slot that is lit and takes the place of what is there. MOVE HERE is gone: the order of the slots changes nothing in a fight. Rules, prices and numbers are unchanged.
+  - DoD: every suite except `test_stand_home` and `test_fight_space`, layout in both languages, a bot and data validation in a copy; captures at 16:9, 19.5:9 and 21:9 (`tools/rig/relic_shot.gd`). Not seen on a phone.

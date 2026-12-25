@@ -173,10 +173,29 @@ static func describe(id: String, lvl: int) -> String:
 	var flat: Dictionary = {}
 	_flatten(resolved_effect(id, lvl), flat)
 	for k: String in flat:
-		var val: float = float(flat[k])
-		text = text.replace("{%s%%}" % k, ("%+d%%" if k in ["atkPct", "maxHpPct"] else "%d%%") % roundi(val * 100.0))
-		text = text.replace("{%s}" % k, str(roundi(val)) if is_equal_approx(val, roundf(val)) else str(snappedf(val, 0.01)))
+		text = text.replace("{%s%%}" % k, _number(k, float(flat[k]), true))
+		text = text.replace("{%s}" % k, _number(k, float(flat[k]), false))
 	return text
+
+
+static func _number(k: String, val: float, pct: bool) -> String:
+	if pct: return ("%+d%%" if k in ["atkPct", "maxHpPct"] else "%d%%") % roundi(val * 100.0)
+	return str(roundi(val)) if is_equal_approx(val, roundf(val)) else str(snappedf(val, 0.01))
+
+
+## What the next level changes, in the order the description names it: [[number now, number then], ...]; empty at the top level.
+static func next_numbers(id: String, lvl: int) -> Array:
+	var out: Array = []
+	if lvl >= max_level(): return out
+	var now: Dictionary = {}
+	var then: Dictionary = {}
+	_flatten(resolved_effect(id, lvl), now)
+	_flatten(resolved_effect(id, lvl + 1), then)
+	for m: RegExMatch in RegEx.create_from_string("\\{(\\w+)(%?)\\}").search_all(Loc.t(str(def(id).get("desc", "")))):
+		var k: String = m.get_string(1)
+		var pair: Array = [_number(k, float(now.get(k, 0.0)), m.get_string(2) == "%"), _number(k, float(then.get(k, 0.0)), m.get_string(2) == "%")]
+		if pair[0] != pair[1]: out.append(pair)
+	return out
 
 
 static func _flatten(d: Dictionary, out: Dictionary) -> void:

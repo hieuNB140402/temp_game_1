@@ -274,11 +274,27 @@ func test_ui() -> void:
 	var popup := RelicPopup.new()
 	root.add_child(popup)
 	popup.open_for(1)
-	var cards: Array[Node] = popup.find_children("*", "PanelContainer", true, false).filter(func(n: Node) -> bool: return (n as PanelContainer).theme_type_variation == "Card")
-	chk("the list shows every Relic (%d)" % cards.size(), cards.size() == 12)
-	var equip: Button = null
-	for b: Node in popup.find_children("*", "Button", true, false):
-		if (b as Button).text == "EQUIP" and equip == null: equip = b as Button
-	if equip != null: equip.pressed.emit()
+	chk("the screen shows every Relic (%d)" % popup.cells.size(), popup.cells.size() == 12)
+	chk("an empty slot lights up, with an owned Relic that is not worn on the plinth", popup.slot == 1 and popup.pick == "rl_cursed_crown")
+	chk("EQUIP and UPGRADE stand under it", popup.equip_btn.label.text == "EQUIP" and popup.upgrade_btn != null)
+	popup.equip_btn.pressed.emit()
 	chk("EQUIP puts the Relic in slot 2", RelicVault.equipped()[1] == "rl_cursed_crown")
+	chk("... and the button takes it out now", popup.equip_btn.label.text == "TAKE OUT")
+	(popup.cells["rl_broken_bell"] as Button).pressed.emit()
+	chk("a worn Relic lights its own slot", popup.slot == 0 and popup.pick == "rl_broken_bell")
+	popup.equip_btn.pressed.emit()
+	chk("TAKE OUT empties that slot only", RelicVault.equipped()[0] == "" and RelicVault.equipped()[1] == "rl_cursed_crown")
+	chk("the next level's numbers: Break 10, then 12", RelicVault.next_numbers("rl_broken_bell", 2) == [["10", "12"]] and RelicVault.next_numbers("rl_broken_bell", 5).is_empty())
+	chk("a number that no level changes is not listed", RelicVault.next_numbers("rl_cursed_crown", 1) == [["+18%", "+21%"]])
+	var sm: Node = root.get_node("SaveManager")
+	sm.data["currencies"]["gold"] = 100000; sm.data["currencies"]["upgradeStones"] = 500
+	popup._on_pick("rl_broken_bell")
+	popup.upgrade_btn.pressed.emit()
+	chk("UPGRADE raises the Relic on the plinth", RelicVault.level("rl_broken_bell") == 3)
+	sm.data["currencies"]["gold"] = 0
+	popup._on_pick("rl_broken_bell")
+	chk("short of Gold: UPGRADE is locked", popup.upgrade_btn.disabled)
+	popup._on_pick("rl_soul_mirror")
+	chk("a Relic not found has no buttons", popup.equip_btn == null and popup.upgrade_btn == null)
+	chk("a closed slot takes no tap", popup.altar.slots[2].disabled)
 	popup.queue_free(); row.queue_free()

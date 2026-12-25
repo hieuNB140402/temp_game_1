@@ -62,9 +62,10 @@ const CELL_TONES: Dictionary = {   # gear rank -> [face top, face bottom, rim, r
 	"S": [Color("4a2a14"), Color("2a1608"), Color("ff8a2a"), Color("ffc58a"), Color("3a1a06")],
 	"SS": [Color("4a3a12"), Color("2a2008"), Color("f2c44a"), Color("fff0a8"), Color("4a3405")],
 	"SSS": [Color("4d1414"), Color("2a0a0a"), Color("ff3b30"), Color("ffb0a8"), Color("3a0806")],
+	"EPIC": [Color("3a2352"), Color("1c0f2c"), Color("a868f0"), Color("dcb8ff"), Color("200c34")],   # an EPIC Relic: gear has no violet
 	"EMPTY": [Color("1c1e21"), Color("121315"), Color("3f4347"), Color("565d70"), Color("0b0c11")],
 }
-const CELL_GLOW: Dictionary = {"SR": [Color("4a9bff", 0.2), 5.0], "S": [Color("ff8a2a", 0.26), 6.0], "SS": [Color("f2c44a", 0.3), 7.0], "SSS": [Color("ff3b30", 0.4), 9.0]}
+const CELL_GLOW: Dictionary = {"SR": [Color("4a9bff", 0.2), 5.0], "S": [Color("ff8a2a", 0.26), 6.0], "SS": [Color("f2c44a", 0.3), 7.0], "SSS": [Color("ff3b30", 0.4), 9.0], "EPIC": [Color("a868f0", 0.26), 6.0]}
 
 
 ## A gear cell's frame: a dark face, a rim in the item's rank colour (EMPTY for a free slot), a gold glow when `selected`.

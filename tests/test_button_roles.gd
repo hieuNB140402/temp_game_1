@@ -327,12 +327,14 @@ func t_skills() -> void:
 	await a.wait(22)
 	var rp: Node = _dialog(tab, "RelicPopup")
 	a.screen("Relic popup", rp, false)
-	a.chk("Relic popup: the corner X is danger", Audit.role_of(a.find_x(rp)) == "danger")
-	a.per_card("Relic popup", rp.find_children("*", "PanelContainer", true, false).filter(func(n: Node) -> bool: return (n as PanelContainer).theme_type_variation == "Card"))
+	a.chk("Relic popup: BACK is secondary", Audit.role_of(rp.find_child("BackBtn", true, false) as Button) == "secondary")
 	a.expect("Relic popup", rp, "TAKE OUT", "secondary")
-	a.expect("Relic popup", rp, "MOVE HERE", "primary")
 	a.expect("Relic popup", rp, "UPGRADE", "reward")
-	rp.call("_on_close")
+	for id: String in RelicVault.owned_ids():
+		if not RelicVault.equipped().has(id): rp.call("_on_pick", id)
+	await a.wait(4)
+	a.expect("Relic popup", rp, "EQUIP", "primary")
+	rp.call("close")
 	await a.clean()
 
 

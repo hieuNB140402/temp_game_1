@@ -165,10 +165,8 @@ func g_skills() -> void:
 	await _wait(22)
 	snap(41, "relic_popup")
 	var rp: Node = _dialog_of(tab, "RelicPopup")
-	var sc: Array[Node] = rp.find_children("*", "ScrollContainer", true, false)
-	if sc.is_empty(): missing("relic popup scroll")
-	else: (sc[0] as ScrollContainer).scroll_vertical = 100000
+	rp.call("_on_pick", "rl_ashen_heart")
 	await _wait(8)
-	snap(42, "relic_popup_end")
-	rp.call("_on_close")
+	snap(42, "relic_not_found")
+	rp.call("close")
 	await _wait(6)

@@ -28,7 +28,7 @@ func _initialize() -> void:
 
 
 func _tag() -> String: return "scroll"
-func _groups() -> Array[String]: return ["bag", "skills", "merge", "story", "relic", "shop", "modes", "archive", "sheets"]
+func _groups() -> Array[String]: return ["bag", "skills", "merge", "story", "shop", "modes", "archive", "sheets"]
 
 
 func _touch(p: Vector2, down: bool) -> void:
@@ -171,13 +171,6 @@ func g_story() -> void:
 	var home: MainHome = await make_home("HERO")
 	if not hero_tab(home).has_method("_on_story_pressed"): return
 	hero_tab(home).call("_on_story_pressed"); await _wait(24); await probe("story")
-
-
-func g_relic() -> void:
-	rich_save()
-	var home: MainHome = await make_home("HERO")
-	home.find_children("*", "RelicSlots", true, false)[0].call("open_slot", 0)
-	await _wait(24); await probe("relic")
 
 
 func g_shop() -> void:

@@ -3,7 +3,7 @@
 Task 17.1, the first piece of the endgame (Relics, then Endless Abyss, then Trial Tower), decided with the owner on 2026-12-18.
 Relics are kept items that change how a fight plays, apart from the 4 gear slots. The numbers live in `data/relics.json`; the save
 side in `autoload/RelicVault.gd` (static, not an autoload); the fight side in `scenes/battle/RelicEffects.gd` (`BattleFSM.relics`,
-rebuilt every fight); the screens in `scenes/home/RelicSlots.gd`, `RelicPopup.gd` (Hero tab) and `scenes/battle/RelicHud.gd`.
+rebuilt every fight); the screens in `scenes/home/RelicSlots.gd`, `RelicPopup.gd`, `RelicAltar.gd`, `RelicCell.gd` (Hero tab) and `scenes/battle/RelicHud.gd`.
 Tests: `tests/test_relics.gd`. Data checks: `.agents/skills/content-balancing/scripts/validate_relics.py`.
 
 ## 1. Slots
@@ -47,8 +47,10 @@ Tests: `tests/test_relics.gd`. Data checks: `.agents/skills/content-balancing/sc
 
 ## 4. Screens
 
-- HERO screen: a column of 3 Relic slots at the hero's right (picture and level; a closed slot shows its unlock text). A tap opens the Relic list for that slot: owned Relics first (level, rarity,
-  slot, what it does, the next level in green, EQUIP / MOVE HERE / TAKE OUT, UPGRADE with its cost), then the ones not found yet, dimmed.
+- HERO screen: a column of 3 Relic slots at the hero's right (picture and level; a closed slot shows its unlock text). A tap opens the Relic screen with that slot lit.
+- Relic screen (`RelicPopup`, an altar since PLAN Task 20.91): the Relic on show over the candle plinth with its name and its level as five studs, the three slots down the left (`RelicAltar`); what it does, and each number the next
+  level changes (`RelicVault.next_numbers`); EQUIP (into the lit slot, taking the place of what is there) or TAKE OUT, and UPGRADE with its price, locked with the red number when short; at the foot all twelve Relics (`RelicCell`), the owned
+  ones first, one not found yet as a dark shape that says where Relics come from. A long phone shows them larger, four to a row. The number on a cell is the slot it is worn in.
 - Battle: the equipped Relics' icons sit at the right of the stance line on the hero's card. When one acts, its icon pops and its
   name (rarity colour) and what it did rise above the hero or the enemy, above the combat words.
 - Expedition: a Relic won flies into the bag with the loot (`+1 BROKEN BELL`); the victory card names it, NEW! or the Hell Ember it became.
