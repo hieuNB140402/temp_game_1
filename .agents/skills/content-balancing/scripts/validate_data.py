@@ -77,6 +77,10 @@ def validate(data_dir: Path, assets_dir: Path | None) -> List[str]:
     for sk in skills_doc.get("skills", []):
         ctx = f"skills:{sk.get('id', '?')}"
         check_keys(sk, ["id", "name", "type", "apCost", "apGain", "damageMultiplier", "breakDamage"], ctx, errors)
+        if int(sk.get("hits", 1)) > 1:   # each blow lands by itself (HitChain)
+            at = sk.get("hitMs", [])
+            if len(at) != sk["hits"] or any(b <= x for x, b in zip(at, at[1:])):
+                errors.append(f"{ctx}: hitMs needs one rising time (ms) for each of its {sk['hits']} hits")
         if "id" in sk:
             skill_ids.add(sk["id"])
             skill_by_id[sk["id"]] = sk

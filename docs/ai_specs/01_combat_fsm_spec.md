@@ -67,6 +67,13 @@ Optional fields on a `skills.json` entry (all resolved by `SkillEffects`, never 
   the damage (with the Samurai's `mult` bonuses, `lostHpMult`, `stackMult`), else the heal, Ward or Shield; for the Samurai's own kinds the blast per Karma Fire, the Mark's bonus and Undying Flame Body's counter-blast (`blastK`, `markK`, `bodyK` in `KarmaCombat`), and Purgatory Guard's wider Parry (its fire shield is whole layers).
   Raise the Bulwark grows its Shield and its damage. AP, Break, turns and stacks never change; the basic attack, the counter and the ultimate have no level. `textNumbers` lists the numbers in a skill's own text that follow its level. Test: `tests/test_skill_levels.gd`.
 
+### Every blow by itself (`HitChain.gd`, 2026-12-25)
+- `BattleFSM` steps the chain on the clip's clock (`PlayerActionResolver.resolve` runs it at once, for sims and tests). Blow i lands at `hitMs[i]`; the turn holds until the last one + 250 ms. One `hits` or none: everything at `impactMs`, as before.
+- Settled at the first blow and shared out: the skill's bonuses and what it spends. Per blow: its share of the damage and Break (the parts add up), its critical roll (`forceCrit`: all of them), the enemy's shield layers, Stagger and Guard as they stand, gear that waits for low HP or a Stagger.
+- `firstHit` (a multiplier in the shaped skill) is for what is promised to "the next hit": the Perfect milestone at 3, the Hellfire Mark. "The next skill" goes into `damageMultiplier`.
+- After the last blow: statuses, AP, wards, marks, the lifesteal (one heal), EXECUTE's kill, a phase change with its new shield. An enemy at 0 HP stays up until then; the blows left show their number and take nothing.
+- `player_hit_landed` once a blow, `player_action_impact` once a skill. The hero's critical blow holds the battle scene (`HitNumbers.hold`, `PROCESS_MODE_DISABLED`), so clock, clips and effects stop together.
+
 ### Self-only skills with a clip
 A `selfOnly` skill that declares `windupAnim` / `windupMs` plays that clip in place (no dash). The PLAYER_ACTION timeline is extended by `windupMs - 600` ms (never below 0); skills with a clip that dash and strike are extended by the full `windupMs`.
 

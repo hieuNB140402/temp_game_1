@@ -115,10 +115,8 @@ func parry_ap_bonus() -> int:
 
 # ------------------------------------------------------------------ numbers
 
-func dealt_mult(attack: bool) -> float:
+func dealt_mult() -> float:
 	var m: float = float(_stance_cfg().get("dealt", 1.0))
-	if attack and mark_turns > 0:
-		m *= 1.0 + (float(cfg.get("markDealt", 1.5)) - 1.0) * mark_k
 	if brittle_turns > 0:
 		m *= float(cfg.get("brittleTaken", 1.25))
 	return m
@@ -156,7 +154,8 @@ func shape_skill(skill: Dictionary, plan_dict: Dictionary, ctx: Dictionary) -> D
 	var mult: float = float(out.get("damageMultiplier", 1.0)) + float(plan_dict.get("mult", 0.0))
 	mult *= 1.0 + float(block.get("perStackMult", 0.0)) * float(stacks)
 	mult += float(block.get("lostHpMult", 0.0)) * (1.0 - float(ctx.get("enemy_ratio", 1.0))) + float(block.get("stackMult", 0.0)) * float(stacks)
-	out["damageMultiplier"] = mult * dealt_mult(true)
+	out["damageMultiplier"] = mult * dealt_mult()
+	if mark_turns > 0: out["firstHit"] = float(out.get("firstHit", 1.0)) * (1.0 + (float(cfg.get("markDealt", 1.5)) - 1.0) * mark_k)   # the Mark: the next hit, so one blow (HitChain)
 	out["ignoreDefRatio"] = maxf(float(out.get("ignoreDefRatio", 0.0)), float(plan_dict.get("ignoreDef", 0.0)))
 	return out
 

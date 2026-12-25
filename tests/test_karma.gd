@@ -63,6 +63,7 @@ func _initialize() -> void:
 	sm.reset_save()
 	var dm: Node = root.get_node("DataManager")
 	root.get_node("EventBus").connect("player_action_impact", func(_n: String, dmg: int, _c: bool) -> void: last_impact = dmg)
+	root.get_node("EventBus").connect("player_hit_landed", func(_d: int, _c: bool, _i: int, _n: int, total: int) -> void: last_impact = total)
 
 	# ---------------------------------------------------------------- data
 	var hero: Dictionary = dm.get_hero("hero_hellfire_samurai")

@@ -44,7 +44,7 @@ var _prev_player_hp: int = -1
 var _prev_enemy_hp: int = -1
 var _prev_ap: int = -1
 var _ap_won: int = 0   # AP won by a defence, shown as one "+n" with the energy icon
-var _crit: bool = false
+var _crit: bool = false; var _hits: HitNumbers   # the numbers of a string of blows
 var _last_wave_idx: int = -1
 var _double_loot_claimed: bool = false
 var _pending_ad_purpose: String = ""
@@ -71,7 +71,7 @@ func _ready() -> void:
 	_pause = PauseMenu.attach(self); _pause.exit_confirmed.connect(_on_home_pressed)
 	_apply_responsive_layout()
 	if get_viewport() != null: get_viewport().size_changed.connect(_apply_responsive_layout); Responsive.on_safe_area_changed(self, _apply_responsive_layout)
-	_turn_plate = TurnPlate.attach(self); _turn_plate.done.connect(func() -> void: decision_box.visible = fsm.current_state == BattleFSM.State.PLAYER_DECISION; UiMotion.fade_in(decision_box, 0.12))
+	_hits = HitNumbers.attach(self); _turn_plate = TurnPlate.attach(self); _turn_plate.done.connect(func() -> void: decision_box.visible = fsm.current_state == BattleFSM.State.PLAYER_DECISION; UiMotion.fade_in(decision_box, 0.12))
 	DefenseGuard.attach(dodge_btn, fsm, Color("5fe3ff")); DefenseGuard.attach(parry_btn, fsm, Color("ffd35a"))
 	_connect_signals(); moves = EnemyMoveDirector.new(); add_child(moves); moves.setup(self); _start_configured_battle()
 
@@ -166,11 +166,11 @@ func _on_player_action_started(skill_name: String, is_counter: bool) -> void:
 	elif is_counter: ThemeHelper.play_counter_dash(hero_actor, enemy_actor, float(BattleFSM.COUNTER_LEAD_MS) / 1000.0)
 	else: SkillMotion.play(hero_actor, enemy_actor, fsm.get_active_skill(), moves.holds_hero_behind())
 func _on_unit_healed(is_player: bool, heal_amount: int) -> void:
-	_spawn_floating_text("+%d HP" % heal_amount, (hero_actor.position if is_player else enemy_actor.position) + Vector2(0, -295), Color(0.35, 1.0, 0.72), 40)
+	_hits.healed(is_player, heal_amount)
 func _on_status_detonated(_status_type: String, _burst_damage: int) -> void:
 	pass   # the damage number says it
 func _on_player_action_impact(_skill_name: String, _dmg: int, is_crit: bool) -> void:
-	_crit = is_crit   # its number is bigger and burns
+	_crit = is_crit and int(fsm.get_active_skill().get("hits", 1)) <= 1   # its number is bigger and burns (a string of blows has its own numbers, HitNumbers)
 func _enemy_hp_text(hp: int) -> String: return "%d / %d" % [hp, fsm.enemy_max_hp]
 func _refresh_enemy_hp_text() -> void: enemy_hp_lbl.text = _enemy_hp_text(fsm.enemy_hp)
 func _on_enemy_shield_changed(cur: int, _max_s: int) -> void:
@@ -194,13 +194,14 @@ func _on_unit_hp_changed(is_player: bool, current_hp: int, max_hp: int) -> void:
 		if _prev_player_hp >= 0 and _prev_player_hp < current_hp: HudFx.pulse(hero_card, Color(0.8, 1.3, 0.95))
 		if _prev_player_hp > current_hp:
 			if fsm.mech.hero == null or not fsm.mech.hero.pays_hp(): hero_actor.play_hurt()   # the awakening goes on while it takes her HP
-			HudFx.shake(hero_card); _spawn_floating_text("-%d" % (_prev_player_hp - current_hp), hero_actor.position + Vector2(0, -245), Color(1.0, 0.30, 0.35), 40)
+			HudFx.shake(hero_card); _hits.lost(true, _prev_player_hp - current_hp)
 		_prev_player_hp = current_hp
 	else:
 		HudFx.set_bar(_enemy_fx, current_hp, max_hp); HudFx.count_label(enemy_hp_lbl, _prev_enemy_hp if _prev_enemy_hp >= 0 else current_hp, current_hp, _enemy_hp_text)
 		if _prev_enemy_hp > current_hp:
-			HudFx.shake(enemy_card, 7.0); UnitStance.wounded(enemy_actor, fsm.current_state); _spawn_floating_text(("-%d!" if _crit else "-%d") % (_prev_enemy_hp - current_hp), enemy_actor.position + Vector2(0, -255), Color(1.0, 0.56, 0.18) if _crit else Color(1.0, 0.90, 0.42), 64 if _crit else 44); _crit = false
-		_prev_enemy_hp = current_hp
+			HudFx.shake(enemy_card, 7.0)
+			if not _hits.struck: UnitStance.wounded(enemy_actor, fsm.current_state); _hits.lost(false, _prev_enemy_hp - current_hp, _crit); _crit = false
+		_prev_enemy_hp = current_hp; _hits.struck = false
 
 func _unhandled_input(event: InputEvent) -> void:
 	if fsm.current_state in [BattleFSM.State.ENEMY_HIT_RESOLVE, BattleFSM.State.ENEMY_TELEGRAPH]:

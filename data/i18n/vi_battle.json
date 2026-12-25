@@ -229,7 +229,7 @@
  "Enough roars that land will daze. Landed: %s.": "Trúng đủ số tiếng gầm sẽ bị choáng váng. Đã trúng %s.",
  "Karma Fire": "Nghiệp Hỏa",
  "Burns every turn and feeds the great skills. Stacks: %s.": "Thiêu đốt mỗi lượt và tiếp sức cho các đại chiêu. Đang có %s tầng.",
- "The next skill hits much harder. Turns left: %s.": "Chiêu kế tiếp đánh mạnh hơn nhiều. Còn %s lượt.",
+ "The next hit lands much harder: the first blow of the next skill. Turns left: %s.": "Nhát kế tiếp mạnh hơn nhiều: nhát đầu của chiêu sau. Còn %s lượt.",
  "Hexburn": "Lửa Nguyền",
  "Rift Execution and Sovereign Crescent shatter it for more damage. Turns left: %s.": "Liệt Không Trảm và Nguyệt Đế Trảm phá vỡ ấn để gây thêm sát thương. Còn %s lượt.",
  "Enfeeble": "Suy Yếu",

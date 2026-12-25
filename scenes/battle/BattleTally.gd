@@ -19,6 +19,7 @@ func _ready() -> void:
 	var bus: Node = get_tree().root.get_node("EventBus")
 	bus.connect("defense_resolved", _on_defense)
 	bus.connect("player_action_impact", _on_impact)
+	bus.connect("player_hit_landed", func(_d: int, _c: bool, _i: int, _n: int, total: int) -> void: _best("bestHit", total))   # a skill of several blows counts whole, as it always has
 	bus.connect("enemy_staggered", _on_stagger)
 	bus.connect("execution_landed", _on_execution)
 

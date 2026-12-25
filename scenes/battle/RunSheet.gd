@@ -31,7 +31,7 @@ static func open_perfect(hud: BattleHUD) -> void:
 	for m: Variant in CombatMech.cfg().get("perfectChain", {}).get("milestones", []) as Array:
 		var d: Dictionary = m as Dictionary; var at: int = int(d["at"])
 		var name_txt: String = Loc.t("%d in a row") % at + ("  •  " + Loc.t("%d more") % (at - now) if at > now else "")
-		if d.has("nextHitDamagePct"): s._row(StatusBook.icon("atk_up"), name_txt, Loc.t("Your next damaging skill hits %d%% harder.") % roundi(float(d["nextHitDamagePct"]) * 100.0), UiTokens.GOLD_LIGHT)
+		if d.has("nextHitDamagePct"): s._row(StatusBook.icon("atk_up"), name_txt, Loc.t("The next hit lands %d%% harder: the first blow of your next skill.") % roundi(float(d["nextHitDamagePct"]) * 100.0), UiTokens.GOLD_LIGHT)
 		if d.has("gainAp"): s._row(StatusBook.icon("energy"), name_txt, Loc.t("You gain %d AP at once.") % int(d["gainAp"]), UiTokens.GOLD_LIGHT)
 		if d.has("breakDamage"): s._row(StatusBook.icon("break"), name_txt, Loc.t("The enemy takes %d Break damage, then the count starts again.") % int(d["breakDamage"]), UiTokens.GOLD_LIGHT)
 

@@ -20,7 +20,7 @@ Tests: `tests/test_karma.gd`, `tests/fuzz_karma.gd`, `tests/test_audio.gd`; bala
   - *Hỏa Ngục*: +35% damage dealt, +20% damage taken, every damaging action engraves +1 more (per action, not per hit).
   - *Luyện Ngục*: -30% damage taken; a Counterattack doubles the enemy's stacks (cap 9).
   - *A Tu La* (skill 12): both of the above for 3 of the player's turns (damage taken x0.84); stance changes are ignored while it lasts; ends in Tàn Tro.
-- **Dấu Ấn** (mark, 2 player turns): the next attack that hits gets +50% damage and doubles what it engraves. **Vỡ Giáp**: the enemy takes +25% damage for 2 player turns.
+- **Dấu Ấn** (mark, 2 player turns): the next hit (the first blow of a skill with several, `firstHit`) gets +50% damage and doubles what it engraves. **Vỡ Giáp**: the enemy takes +25% damage for 2 player turns.
 - **Fire shield** (hero): a layer blocks one enemy hit completely; it lasts until the end of the next enemy turn. **Counter flag**: set when a Counterattack lands in an enemy turn, readable during the next player turn.
 - **Extra action** (skill 9 on a clean target): the enemy turn is skipped once; it cannot chain (a second Dấu Ấn on a clean target in the same turn ends the turn).
 

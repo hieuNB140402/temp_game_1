@@ -3,6 +3,7 @@
 Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đến 15.7, 16.1, 16.2 đang làm). Việc phát hành chi tiết nằm ở
 `docs/release_checklist_android.md`. Ở đây chỉ gom những việc còn dở, theo thứ tự nên làm.
 
+- [ ] Trên Pixel 3: đánh vài chiêu nhiều nhát, xem số trên đầu có dễ đọc, khựng 0,1 giây khi chí mạng có vừa tay và có tụt khung hình không (Task 20.113).
 - [ ] Trên Pixel 3: xem thanh chặng, cảnh qua chặng, icon nhật thực / nguyệt thực và bảng LƯỢT CỦA ĐỊCH (Task 20.109).
 - [ ] Trên Pixel 3: đánh thử cách né mới (Task 20.108): né sớm 0,08 giây có dễ vừa ý không, đòn vàng sáng cả hai nút có rõ không.
 - [ ] Nghe trên loa Pixel 3: âm báo đỡ, né có đủ rõ khi bật nhạc không, và tiếng đỡ trầm của Althea có bị chìm không (Task 20.77).

@@ -37,6 +37,7 @@ signal player_turn_skipped()   # SKIP TURN: no action, no AP
 # Combat Timing & Feedback
 signal player_action_started(skill_name: String, is_counter: bool)
 signal player_action_impact(skill_name: String, damage_dealt: int, is_crit: bool)
+signal player_hit_landed(damage: int, is_crit: bool, index: int, count: int, total: int)   # each blow of a skill with several; `total` so far
 signal skill_vfx_requested(vfx_id: String, from_player: bool)
 signal status_detonated(status_type: String, burst_damage: int)   # also BLOODFIRE (CombatMech)
 signal enemy_staggered(on: bool)

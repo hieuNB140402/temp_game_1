@@ -13,7 +13,7 @@ const PATH: String = "res://data/mechanics.json"
 static var _cfg: Dictionary = {}
 
 var chain: int = 0
-var hit_bonus: float = 0.0   # extra damage of the next damaging action (a chain milestone)
+var hit_bonus: float = 0.0   # extra damage of the next hit (a chain milestone)
 var role: String = "NORMAL"   # NORMAL | ELITE | BOSS: picks the Execution's kill threshold
 var stagger_turn: bool = false   # the hero's turn inside the Stagger has begun
 var break_immune: int = 0   # enemy turns left in which the Break gauge takes nothing (the Stagger just ended)
@@ -204,13 +204,13 @@ static func milestone_text(at: int) -> String:
 	return " ".join(parts)
 
 
-## The next damaging action after a chain milestone hits harder (once); Aldric's Armor Break and Atk Up on top.
+## The next hit after a chain milestone lands harder: "firstHit", the first blow of the skill only (HitChain); Aldric's Armor Break and Atk Up on top.
 func boost(skill: Dictionary) -> Dictionary:
 	if hero != null: skill = hero.boost(skill)
 	if hit_bonus <= 0.0:
 		return skill
 	var s: Dictionary = skill.duplicate()
-	s["damageMultiplier"] = float(s.get("damageMultiplier", 1.0)) * (1.0 + hit_bonus)
+	s["firstHit"] = float(s.get("firstHit", 1.0)) * (1.0 + hit_bonus)
 	hit_bonus = 0.0
 	return s
 

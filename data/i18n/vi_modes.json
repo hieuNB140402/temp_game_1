@@ -256,7 +256,7 @@
  "Press PARRY or DODGE at the very last moment for a Perfect: each one adds 1. A plain parry or dodge keeps the count. A hit taken, or a press that misses, sets it back to 0. It goes on from turn to turn and from fight to fight.": "Bấm PARRY hoặc DODGE đúng khoảnh khắc cuối cùng để đạt Perfect: mỗi lần cộng 1. Đỡ hoặc né thường giữ nguyên số đếm. Trúng đòn hoặc bấm hụt thì về 0. Chuỗi được giữ qua các lượt và các trận.",
  "%d in a row": "%d lần liên tiếp",
  "%d more": "còn %d lần",
- "Your next damaging skill hits %d%% harder.": "Chiêu gây sát thương kế tiếp mạnh hơn %d%%.",
+ "The next hit lands %d%% harder: the first blow of your next skill.": "Nhát trúng kế tiếp mạnh hơn %d%%: nhát đầu của chiêu sau.",
  "You gain %d AP at once.": "Nhận ngay %d AP.",
  "The enemy takes %d Break damage, then the count starts again.": "Địch chịu %d sát thương Break, rồi đếm lại từ đầu.",
  "At %d: %s": "Mốc %d: %s",

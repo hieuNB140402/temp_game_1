@@ -36,7 +36,7 @@ const TEXTS: Dictionary = {
 	"fear": ["Fear", "Takes more damage and loses AP. Turns left: %s."],
 	"roar": ["Dragon Roar", "Enough roars that land will daze. Landed: %s."],
 	"karma_fire": ["Karma Fire", "Burns every turn and feeds the great skills. Stacks: %s."],
-	"mark": ["Hellfire Mark", "The next skill hits much harder. Turns left: %s."],
+	"mark": ["Hellfire Mark", "The next hit lands much harder: the first blow of the next skill. Turns left: %s."],
 	"hexburn": ["Hexburn", "Loses HP at the start of each turn. Stacks: %s."],
 	"moonmark": ["Moonmark", "Rift Execution and Sovereign Crescent shatter it for more damage. Turns left: %s."],
 	"crimson_mark": ["Crimson Mark", "Loses HP at the start of each turn. It never fades: the heavy skills spend it. Stacks: %s."],

@@ -1202,3 +1202,11 @@
   - What starts at her hand, her staff or her body moved with her: 28 layers of `karma_fx.json`, the standing mirror (`WardenHud`), and 14 sheets drawn again (`moonlit.py`: ward, mend, bolts, whips, leash, glass, shrine, tithe, alms, orrery). Where and when a blow lands, damage and sounds are unchanged. `showcaseScale` 0.96 (Home, HERO).
   - Not changed: her still pictures (posters, the list of heroes, portraits, skill pictures).
   - DoD: on a copy of the project all suites (`test_fight_space` with each of the four heroes), layout in both languages, two bot runs, data validation. Not seen on a phone.
+
+- [x] **Task 20.113: Damage blow by blow** DONE 2026-12-25
+  - A hero's skill with several `hits` lands them one by one (`HitChain`): `hitMs` in `skills.json` says when (29 skills, set on the effects' own shakes). Each blow has its share of the damage and of the Break, its own critical roll, and meets the enemy as it is then (shield layers, a Stagger in the middle, a broken Guard). Statuses, AP, wards, the lifesteal and a phase change wait for the last blow; an enemy that falls early stays up to the end of the skill. The enemies' blows were separate already. The owner chose each of these rules.
+  - "The next hit" is one blow, "the next skill" is every blow: the Perfect milestone at 3 (+20%) and the Hellfire Mark (+50%) went to the whole skill, now to its first blow (`firstHit`). Phantom Feather and Blood Oath say "skill" and stay on every blow.
+  - Numbers (`HitNumbers`, `DamageNumber`): digits of their own in pixels of the fighters' size (`art_src/ui_numbers/`), over the head, each blow 3 to 5 pixels off the common place; the new one bursts out over the old one, which darkens and goes. A critical one tears a dark star open behind it. Heals use the same digits, green.
+  - The hero's critical blow holds the whole fight still for 0.1 s on the contact (0.06, 0.04, 0.02 for the next ones of the same skill), then a shake. Never an enemy's blow.
+  - Balance: no number changed. Simulated against the old code on 1-8, 2-5 and 3-4 with Aldric and the Samurai: a fight differs by at most about 1 action. Some of Aldric's skills last longer, since the turn waits for the last blow (Heaven's Iron Judgment about 0.7 s).
+  - DoD: `test_hit_chain`, the suites, layout in both languages, bot runs, data validation. Not seen on a phone.

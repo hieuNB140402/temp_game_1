@@ -872,7 +872,7 @@
     },
     {
      "name": "Hellfire Mark",
-     "text": "The next skill hits much harder.",
+     "text": "The next hit lands much harder: the first blow of the next skill.",
      "kind": "mark"
     },
     {

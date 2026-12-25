@@ -62,9 +62,12 @@ static func estimate(fsm: BattleFSM, sk: Dictionary) -> Dictionary:
 		if fsm.passives.braced and bool(s.get("leap", false)): m *= 1.0 - clampf(float(fsm.passives.carapace.get("reduction", 0.3)), 0.0, 0.95)
 		if fsm.affixes.guard_up: m *= 1.0 - clampf(fsm.affixes.num("GUARD", "cut", 0.6), 0.0, 0.95)
 		s = RunRules.shape_skill(fsm, s, fsm.skill_cost(sk)).duplicate()
-		s["damageMultiplier"] = float(s.get("damageMultiplier", 1.0)) * m
+		var n: int = maxi(1, int(sk.get("hits", 1)))   # each blow is rounded by itself, as it lands (HitChain)
+		s["damageMultiplier"] = float(s.get("damageMultiplier", 1.0)) * m / float(n)
 		var layers: int = 0 if bool(plan.get("ignoreShield", false)) else fsm.enemy_shield
-		total = int(CombatFormula.resolve_skill_hit(fsm.player_stats, s, fsm.enemy_data, 9999999, fsm.enemy_max_hp, 2, bool(fsm._stunned["enemy"]), 1 if bool(plan.get("forceCrit", false)) else 0, layers, 0.0)["damage"])
+		var a_blow: Callable = func(sk_: Dictionary) -> int: return int(CombatFormula.resolve_skill_hit(fsm.player_stats, sk_, fsm.enemy_data, 9999999, fsm.enemy_max_hp, 2, bool(fsm._stunned["enemy"]), 1 if bool(plan.get("forceCrit", false)) else 0, layers, 0.0)["damage"])
+		var one: Dictionary = s.duplicate(); one["damageMultiplier"] = float(s["damageMultiplier"]) * float(s.get("firstHit", 1.0))
+		total = int(a_blow.call(one)) + (n - 1) * int(a_blow.call(s))
 	if k != null and bool(plan.get("blast", false)):   # Netherworld Step sets every Karma Fire off
 		total += roundi(float(k.stacks) * float(k.cfg.get("blastTrueDmgPerStackAtk", 0.6)) * float(plan.get("blastK", 1.0)) * float(fsm.player_stats["attack"]))
 	if total <= 0: return {}

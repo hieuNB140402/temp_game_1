@@ -58,7 +58,7 @@ var moves: EnemyMoves = EnemyMoves.new()   # the enemy's attack choice, phase op
 var passives: EnemyPassives = EnemyPassives.new()   # the enemy's passives: Serrated Rust, Spined Carapace (data/enemies.json)
 var affixes: EnemyAffixes = EnemyAffixes.new()   # Survival Arena: the enemy's affixes (none elsewhere)
 var relics: RelicEffects = RelicEffects.new()   # the hero's equipped Relics: stat bonuses through run_fx, battle hooks (data/relics.json)
-var _buffs: Array = []
+var _buffs: Array = []; var _chain: HitChain   # the hero's action as it lands
 var _flags: Dictionary = {"impactDone": false, "hitCue": false, "feintCue": false, "strikeCue": false, "anyParry": false, "reviveGrace": false, "committed": false}
 
 func _process(delta: float) -> void:
@@ -193,10 +193,9 @@ func _begin_enemy_hit_resolve() -> void:
 	timing.begin_enemy_combo(int(player_stats["parryWindowMs"]), int(player_stats["dodgeWindowMs"]), 0); change_state(State.ENEMY_HIT_RESOLVE); _state_elapsed_ms = over
 
 func _step_action_timeline(skill: Dictionary, impact_ms: int, duration_ms: int) -> void:
-	if not bool(_flags["impactDone"]) and _state_elapsed_ms >= impact_ms:
-		_flags["impactDone"] = true
-		_resolve_skill_against_enemy(skill, int(skill.get("apGain", 0)) if current_state == State.PLAYER_COUNTERATTACK else 0)
-	if _state_elapsed_ms >= duration_ms: _enter_post_action_check()
+	if not bool(_flags["impactDone"]):   # a new action: its blows land one by one (HitChain)
+		_flags["impactDone"] = true; _chain = HitChain.new(self, skill, int(skill.get("apGain", 0)) if current_state == State.PLAYER_COUNTERATTACK else 0, impact_ms)
+	if _chain.step(_state_elapsed_ms, impact_ms) and _state_elapsed_ms >= maxi(duration_ms, _chain.last_ms() + (HitChain.TAIL_MS if _chain.count > 1 else 0)): _enter_post_action_check()
 
 func _process_enemy_hit_timeline() -> void:
 	var p: Dictionary = timing.poll_enemy_hit(mech.cue_hits(active_attack), hit_index, bool(_flags["hitCue"]), bool(_flags["strikeCue"]), _state_elapsed_ms, int(player_stats["parryWindowMs"]), int(player_stats["dodgeWindowMs"]), bool(_flags["feintCue"]))

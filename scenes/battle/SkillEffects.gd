@@ -29,6 +29,15 @@ static func land_ms(skill: Dictionary, usual: int) -> int:
 	return int(skill["landMs"]) if skill.has("landMs") else usual + timeline_extra_ms(skill)
 
 
+## When each blow of a skill lands, ms from its start: "hitMs" in the data (one a blow, on the fight's own clock), else all of them at the impact.
+static func hit_times(skill: Dictionary, impact_ms: int) -> Array[int]:
+	var out: Array[int] = []
+	var own: Array = skill.get("hitMs", []) as Array
+	var n: int = maxi(1, int(skill.get("hits", 1)))
+	for i: int in range(n): out.append(int(own[i]) if own.size() == n and n > 1 else impact_ms)
+	return out
+
+
 static func hp_cost(skill: Dictionary, hp: int) -> int:
 	var pct: float = float(skill.get("hpCostPct", 0.0))
 	if pct <= 0.0 or hp <= 1:

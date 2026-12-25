@@ -16,6 +16,7 @@ signal enemy_intent_updated(intent_icon: String, hit_count: int)
 # Combat Timing & Feedback (Drives VFX, SFX, Floating Text)
 signal player_action_started(skill_name: String, is_counter: bool)
 signal player_action_impact(skill_name: String, damage_dealt: int, is_crit: bool)
+signal player_hit_landed(damage: int, is_crit: bool, index: int, count: int, total: int)   # one blow of a skill with several (HitChain); total: this one and those before
 signal skill_vfx_requested(vfx_id: String, from_player: bool)
 signal status_detonated(status_type: String, burst_damage: int)
 signal enemy_clip_started(enemy_id: String, clip: String, speed: float)   # a rig clip of the enemy began (UnitActor): EnemySfx plays its sounds

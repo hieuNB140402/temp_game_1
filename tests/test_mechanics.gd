@@ -225,8 +225,8 @@ func test_chain() -> void:
 	m.on_defense(fsm, "PERFECT_PARRY")
 	chk("milestone 3: next hit bonus", m.chain == 3 and m.hit_bonus > 0.0 and events.has("chain:3:3"))
 	var s: Dictionary = m.boost({"damageMultiplier": 1.0})
-	chk("the bonus applies once", is_equal_approx(float(s["damageMultiplier"]), 1.0 + float(CombatMech.cfg()["perfectChain"]["milestones"][0]["nextHitDamagePct"])) and m.hit_bonus == 0.0)
-	chk("then it is gone", float(m.boost({"damageMultiplier": 1.0})["damageMultiplier"]) == 1.0)
+	chk("the bonus applies once", float(s["damageMultiplier"]) == 1.0 and is_equal_approx(float(s["firstHit"]), 1.0 + float(CombatMech.cfg()["perfectChain"]["milestones"][0]["nextHitDamagePct"])) and m.hit_bonus == 0.0)
+	chk("then it is gone", not m.boost({"damageMultiplier": 1.0}).has("firstHit"))
 	fsm.player_ap = 2
 	m.on_defense(fsm, "PERFECT_PARRY"); m.on_defense(fsm, "PERFECT_PARRY"); m.on_defense(fsm, "PERFECT_PARRY")
 	chk("milestone 6: +1 AP", m.chain == 6 and fsm.player_ap == 3)
