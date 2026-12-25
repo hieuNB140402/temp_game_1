@@ -56,6 +56,7 @@ static func _shrink(l: Label) -> void:
 	var base: int = int(l.get_meta("fit_base"))
 	var fit: int = base
 	var f: Font = l.get_theme_font("font")
+	if l.size.x > 0.0: fit = UiKit.near_px(f, l.atr(l.text), l.size.x, base, 20)
 	while l.size.x > 0.0 and fit > 20 and f.get_string_size(l.atr(l.text), HORIZONTAL_ALIGNMENT_LEFT, -1, fit).x > l.size.x: fit -= 1
 	if fit != l.get_theme_font_size("font_size") and l.size.x > 0.0: l.add_theme_font_size_override("font_size", fit)
 

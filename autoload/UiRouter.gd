@@ -3,6 +3,7 @@ extends CanvasLayer
 ## (squash, click sound, a short buzz on phones) and fade transitions between scenes.
 ## A button opts out of the feedback with the group "no_press_fx" (the time-critical DODGE / PARRY buttons).
 
+const BATTLE: String = "res://scenes/battle/BattleScene.tscn"
 const PRESS_SCALE: float = 0.93
 const FADE_OUT_SEC: float = 0.18
 const FADE_IN_SEC: float = 0.26
@@ -97,13 +98,15 @@ func go(scene_path: String) -> void:
 	tw.tween_property(_fade, "modulate:a", 1.0, FADE_OUT_SEC).set_ease(Tween.EASE_IN)
 	await tw.finished
 	get_tree().paused = false
-	var cover: LoadingScreen = null
-	if scene_path == LoadingScreen.BATTLE:   # a fight: the Loading screen stands while everything the run needs is read
-		cover = LoadingScreen.new()
+	var cover: Control = null
+	if scene_path == BATTLE:   # a fight: the Loading screen stands while everything the run needs is read
+		if get_tree().current_scene is CanvasItem: (get_tree().current_scene as CanvasItem).hide()
+		UiTokens.forget_letters()   # Home's
+		cover = (load("res://scenes/boot/LoadingScreen.gd") as GDScript).new() as Control   # by its path: its code is the whole battle, too much to read before the splash
 		add_child(cover)
 		move_child(cover, 0)
 		_fade.modulate.a = 0.0
-		await cover.fill()
+		await cover.call("fill")
 	while early and ResourceLoader.load_threaded_get_status(scene_path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS: await get_tree().process_frame
 	var packed: PackedScene = ResourceLoader.load_threaded_get(scene_path) as PackedScene if early else null
 	if packed != null: get_tree().change_scene_to_packed(packed)
@@ -111,7 +114,7 @@ func go(scene_path: String) -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
 	if cover != null:
-		await cover.leave()
+		await cover.call("leave")
 		_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_busy = false
 		return

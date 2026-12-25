@@ -112,6 +112,7 @@ func handle_battle_victory() -> bool:
 	var em: Node = _em()
 	if em == null or not bool(em.get("active_run")): return false
 	if _tally != null: _tally.finish(true, str((em.call("get_current_node") as Dictionary).get("role", "NORMAL")))
+	FxWarm.ahead(em)
 	HeroLevels.win(em, _hero_id)   # experience for the hero, in every mode; shown when the run ends (ExpCard)
 	if str(em.get("mode")) == "BOUNTY": return BountyOverlay.on_victory(self)   # the kill may still break a condition
 	var before: Dictionary = em.call("bag_totals"); var ember0: int = int((em.get("bonus_loot") as Dictionary).get("hellEmber", 0))

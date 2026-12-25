@@ -25,7 +25,8 @@ var _popups: Dictionary = {}
 
 
 func _ready() -> void:
-	FxFlip.release()   # the battle's effect sheets
+	FxFlip.release(); RigForm.release()   # the battle's effect sheets
+	UiTokens.forget_letters()   # and its letters
 	HomeModals.setup(self, settings_modal)
 	_load_home_background(); AssetLoad.run.clear()   # the last run's fighters
 	_apply_responsive_layout()

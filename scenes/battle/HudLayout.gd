@@ -171,7 +171,7 @@ static func _fit_two(lbl: Label, room: float, most: int) -> void:
 	var f: Font = lbl.get_theme_font("font")
 	var txt: String = lbl.atr(lbl.text)
 	var w: float = 0.0
-	var fs: int = most
+	var fs: int = UiKit.near_px(f, txt, room, most, 22)
 	while fs > 22 and f.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > room: fs -= 1
 	w = f.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 	var two: bool = w > room

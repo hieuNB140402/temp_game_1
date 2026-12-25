@@ -70,7 +70,8 @@ func _fit_label() -> void:
 	if label == null or size.x < 40.0: return
 	var room: float = size.x - SIDE * 2.0 - (44.0 + GAP if _icon.visible else 0.0) - (float(GAP) if caption.visible else 0.0)
 	if _lead.visible: room -= 64.0 + GAP * 2
-	var px: int = _base_size
+	var full: float = _wide(label, _base_size) + (_wide(caption, _base_size) if caption.visible else 0.0)
+	var px: int = _base_size if full <= room else clampi(ceili(float(_base_size) * room / full) + 1, mini(18, _base_size), _base_size)   # as UiKit.near_px: a size that is only tried stays in memory
 	while px > 18 and _wide(label, px) + (_wide(caption, px) if caption.visible else 0.0) > room: px -= 1
 	for l: Label in [caption, label]: l.add_theme_font_size_override("font_size", px)
 

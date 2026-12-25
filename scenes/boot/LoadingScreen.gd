@@ -1,14 +1,13 @@
 class_name LoadingScreen
 extends Control
 ## The screen between Home and a fight (UiRouter): the place he is going to, the hero in front of it and, far off in the mist, the shadow of the last enemy of the run.
-## Meanwhile it reads the enemies of the run, their effects and the hero's, and builds them (FxWarm, FxFlip), so nothing is left to read in the first fight.
+## Meanwhile it reads the first enemy of the run, his effects and the hero's, and builds them (FxWarm, FxFlip), so nothing is left to read in the first fight.
 
 const BATTLE: String = "res://scenes/battle/BattleScene.tscn"
 const ACTOR: PackedScene = preload("res://scenes/battle/UnitActor.tscn")
 const Responsive = preload("res://scenes/ui/ResponsiveLayout.gd")
 const LEAST_SEC: float = 1.3
 const GROUND: float = 0.545       # the front edge of the floor in every place's picture, of its height
-const RIGS: int = 4            # RigFile keeps six: the hero, the last enemy and the first ones he meets
 const TIPS: Array[String] = [
 	"Parry on the flash of gold: a perfect one gives AP.",
 	"A dodge is the easy answer. A parry pays more.",
@@ -154,18 +153,18 @@ func fill() -> void:
 	await get_tree().process_frame
 	var ids: Array[String] = foes()
 	_last = "" if ids.is_empty() else ids[-1]
-	var first := AssetLoad.new(AssetLoad.run)   # his shadow first
+	var first := AssetLoad.new({})   # his shadow first; it goes with this screen
 	if not _last.is_empty(): first.add(AssetLoad.unit(_last))
 	while not first.step(): await get_tree().process_frame
 	_raise_shadow()
+	first = null
 	var units := AssetLoad.new(AssetLoad.run)
-	for i: int in ids.size():
-		var files: Array[String] = AssetLoad.unit(ids[i])
-		units.add(files if i < RIGS else files.slice(1))
+	if not ids.is_empty(): units.add(AssetLoad.unit(ids[0]))   # the others one by one, as he gets to them (FxWarm.ahead)
+	if not _last.is_empty() and _last != ids[0]: FxFlip.drop(FxWarm.VFX_DIR + _last + "/")   # what his shadow has read of them
 	units.add(AssetLoad.unit(_hero_id()))
 	FxFlip.hurry = true
 	FxWarm.hero(SkillEffects.hero_with_loadout(_root("DataManager").call("get_hero", _hero_id()) as Dictionary, _hero_id()))
-	for id: String in ids: FxWarm.enemy(id)
+	if not ids.is_empty(): FxWarm.enemy(ids[0])
 	var fx: int = maxi(1, FxFlip.left())
 	var all: bool = false
 	while not all or _shown < 0.94:

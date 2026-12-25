@@ -115,6 +115,13 @@ static func release() -> void:
 	_colours.clear()
 
 
+## Lets go of the sheets in one folder (an enemy who is beaten): what still plays keeps its own.
+static func drop(dir: String) -> void:
+	for d: Dictionary in [_cache, _pivot, _ink, _colours] as Array[Dictionary]:
+		for id: String in d.keys():
+			if id.begins_with(dir): d.erase(id)
+
+
 static func _sheet(path: String) -> Texture2D:
 	return (ResourceLoader.load_threaded_get(path) if _coming.erase(path) else load(path)) as Texture2D
 

@@ -11,6 +11,7 @@ const ART: Vector2 = Vector2(270.0, 600.0)
 const SUN: Vector2 = Vector2(135.0, 212.0)   # on that picture; and the radius of its disc
 const DISC: float = 58.0
 const SHARED: Array[String] = ["res://assets/sprites/ui/", "res://assets/sprites/items/"]
+const CODE_MS: float = 2600.0   # about how the code of the game comes in on the Pixel 3 (5 s)
 const LEAST_SEC: float = 1.4     # it stands at least that long, so it is not a flash
 
 var _picture: TextureRect
@@ -90,12 +91,17 @@ func _load() -> void:
 	var tree: String = str(_root("DataManager").call("get_skill_tree", hero))
 	for d: String in SHARED: job.add(AssetLoad.pictures(d).filter(func(p: String) -> bool: return _wanted(p, tree)))
 	job.add(_root("AudioManager").call("sound_files") as Array[String])
-	job.add(AssetLoad.unit(hero))
+	job.add([BATTLE] as Array[String])   # with its code, the longest of all: beside the pictures
+	var own := AssetLoad.new(AssetLoad.run)   # until Home shows him
+	own.add(AssetLoad.unit(hero))
 	var ready_all: bool = false
 	var least: float = 1.0 if DisplayServer.get_name() == "headless" else LEAST_SEC * 1000.0
 	while not ready_all or _shown < 0.9:
-		ready_all = job.step()
-		_shown = move_toward(_shown, 0.9 * minf(job.part(), float(Time.get_ticks_msec() - t0) / least), get_process_delta_time() * 1.6)
+		var mine: bool = own.step()
+		ready_all = job.step() and mine
+		var t: float = float(Time.get_ticks_msec() - t0)
+		var code: float = 1.0 if AssetLoad.kept.has(BATTLE) else 1.0 - exp(-t / CODE_MS)   # one file, most of the time: nobody can say how far it is
+		_shown = move_toward(_shown, 0.9 * minf(0.3 * job.part() + 0.7 * code, t / least), get_process_delta_time() * 1.6)
 		show_part(_shown)
 		await get_tree().process_frame
 	print_verbose("Splash: files read, %d ms" % (Time.get_ticks_msec() - t0))

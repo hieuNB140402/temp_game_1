@@ -180,12 +180,12 @@ func _initialize() -> void:
 	roster["selectedHeroId"] = "hero_althea_cineris"
 	await create_timer(2.0).timeout   # the delayed layers of the checks above are over
 	for n: int in [0, 2]:
-		_stop_all(); WardenHud.fx_ctx = {"stacks": n}
+		_stop_all(); FxCtx.now = {"stacks": n}
 		var at: int = am._pool_idx
 		am.call("play_event", "start", "Astral Judgement")
 		await create_timer(2.2).timeout
 		heard.append(posmod(am._pool_idx - at, am._sfx_pool.size()))
-	WardenHud.fx_ctx = {}; roster["selectedHeroId"] = was
+	FxCtx.now = {}; roster["selectedHeroId"] = was
 	chk("Althea: the shards are silent without Moonwick, two with two (%s)" % [heard], posmod(int(heard[1]) - int(heard[0]), am._sfx_pool.size()) == 2)
 	print("AUDIOTEST pass=%d fail=%d" % [ok, bad])
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://test_save_tmp.dat"))

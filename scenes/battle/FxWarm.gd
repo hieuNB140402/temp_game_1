@@ -4,6 +4,8 @@ extends RefCounted
 ## The hero's sheets come from his loadout (data/karma_fx.json layers), the enemy's from his folder of effects.
 
 const VFX_DIR: String = "res://assets/sprites/vfx/"
+static var _held: String = ""   # the enemy whose sheets are in memory
+static var _job: AssetLoad
 
 
 static func hero(hero_data: Dictionary) -> void:
@@ -38,9 +40,38 @@ static func _sheets_in(v: Variant, ids: Array[String]) -> void:
 
 
 static func enemy(enemy_id: String) -> void:
+	if _held != enemy_id: _forget(_held)   # one enemy at a time: together those of a run took 100 MB on the phone
+	_held = enemy_id
 	var ids: Array[String] = []
 	var dir: String = VFX_DIR + enemy_id
 	if DirAccess.dir_exists_absolute(dir):
 		for d: String in DirAccess.get_directories_at(dir): ids.append(dir + "/" + d)
 	RigForm.hold("res://assets/sprites/units/%s/rig/rig.json" % enemy_id, true)   # Syzareth: his second state
 	FxFlip.warm(ids)
+
+
+static func _forget(id: String) -> void:
+	if id.is_empty(): return
+	FxFlip.drop(VFX_DIR + id + "/")
+	for p: String in AssetLoad.run.keys():
+		if p.begins_with("res://assets/sprites/units/%s/" % id): AssetLoad.run.erase(p)
+
+
+## A fight is won: the next enemy of the run is read while the player looks at what he has won, the beaten one is let go.
+static func ahead(em: Node) -> void:
+	var nodes: Array = em.get("nodes") as Array
+	for i: int in range(int(em.get("node_index")) + 1, nodes.size()):
+		var id: String = str((nodes[i] as Dictionary).get("enemyId", ""))
+		if id.is_empty(): continue
+		if id == _held: return
+		enemy(id)
+		if _job == null: (Engine.get_main_loop() as SceneTree).process_frame.connect(_read_on)
+		_job = AssetLoad.new(AssetLoad.run)
+		_job.add(AssetLoad.unit(id))
+		return
+
+
+static func _read_on() -> void:
+	if not _job.step(): return
+	(Engine.get_main_loop() as SceneTree).process_frame.disconnect(_read_on)
+	_job = null

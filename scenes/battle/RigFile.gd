@@ -2,7 +2,7 @@ class_name RigFile
 extends RefCounted
 ## rig.json files as data, read once and shared by every actor of that unit (nobody changes them). See RigPack for the form their keyframes have in memory.
 
-const KEEP: int = 6
+const KEEP: int = 4   # the hero, this enemy, the next one, and a second state
 static var _read: Dictionary = {}   # json path -> the rig, the last one used at the end
 
 

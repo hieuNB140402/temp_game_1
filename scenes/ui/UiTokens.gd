@@ -96,6 +96,14 @@ static func _font(key: String, path: String, weight: int) -> Font:
 	return f
 
 
+## Lets go of the letters drawn so far, each size and outline a sheet of its own: 79 MB after a fight on the phone, and as much again beside it. Those a screen
+## shows are drawn anew. Only while no text is on the screen (between Home and a fight).
+static func forget_letters() -> void:
+	for path: String in [FONT_BODY, FONT_BODY_BOLD, FONT_TITLE, FONT_NUMBER]:
+		var f: FontFile = load(path) as FontFile
+		for i: int in f.get_cache_count(): f.clear_size_cache(i)
+
+
 ## A Label in one of the type roles: "display", "title", "heading", "body", "small", "caption", "number".
 static func style(lbl: Control, role: String, col: Color = TEXT) -> void:
 	var size: int = FS_BODY

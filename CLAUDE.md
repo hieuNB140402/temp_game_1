@@ -7,7 +7,7 @@ Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
   encryption, safe area). It also says which spec in `docs/ai_specs/` to read for each feature.
 - `.claude/rules/scene-files.md`: before hand-editing `.tscn`, `.tres`, `.uid`, `project.godot` or `export_presets.cfg`.
-- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.114).
+- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.115).
 - `docs/TODO.md`: what is still open, in Vietnamese.
 
 ## Working with the owner
@@ -257,8 +257,11 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
   The numbers stand over the head (`HitNumbers.HEAD`: a new or resized fighter needs his height there, `tools/rig/heads_shot.gd`). The owner's taste: one place, a few pixels of play, the new over the old, no sum; `HitNumbers.hold` freezes the fight for the hero's critical blow only.
 
 **The splash and Loading screens (PLAN Task 20.114, 2026-12-25, spec 04):** the main scene is `scenes/boot/Splash.tscn`: it reads what the menus share, the sounds and the hero in use; `LoadingScreen` (by `UiRouter.go` to a fight) reads the units and effects of the run.
-  New pictures under `ui/` or `items/` are read by themselves; what only one hero or one screen needs and is large must stay out (`Splash._wanted`), since `AssetLoad.kept` is never let go. Stage 5-5 opens with 256 MB of video memory, the whole budget.
+  New pictures under `ui/` or `items/` are read by themselves; what only one hero or one screen needs and is large must stay out (`Splash._wanted`), since `AssetLoad.kept` is never let go.
   The scripts of `scenes/boot/` name no autoload directly (tests compile them before the autoloads exist). Captures: `tools/rig/boot_shot.gd`, times: `tools/rig/boot_time.gd`.
+
+**Memory and start-up (PLAN Task 20.115, 2026-12-25, spec 04):** a run holds one enemy at a time (`FxWarm.ahead`), letters are dropped between Home and a fight (`UiTokens.forget_letters`), and an autoload must not name a battle class: all of that code would be read before the splash shows.
+  Never find a font size by trying one after the other: each tried size keeps a sheet of letters in memory; start from `UiKit.near_px`.
 
 **The Shop around one chest (PLAN Task 20.88, 2026-12-25):** `ShopShrine` (the chest on the plinth, x1 and x10, keys used first), `ShopStage`, `ShopDoor`; the store's three pages lie behind the doors (`ShopLootboxTab.open_page`).
   The owner's rules for every screen from now on: no word on a button's rim or a card's frame (one line inside a button, a side word above it, card margins of about 40), and as few words as possible (an icon, a number or a rank badge says it).

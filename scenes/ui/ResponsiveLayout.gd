@@ -115,4 +115,4 @@ static func apply_battle_scene_layout(scene_root: Node, hud: CanvasLayer, hero_a
 	if enemy_actor != null:
 		enemy_actor.call("update_home_position", Vector2(float(m["enemy_x"]), ground_y))
 
-	HudLayout.apply(hud, vp, insets)   # cards, pause button, banner and the bottom panel, symmetric about the centre line
+	load("res://scenes/battle/HudLayout.gd").call("apply", hud, vp, insets)   # by its path: every menu uses this file, and naming HudLayout would read the whole battle code as the game starts

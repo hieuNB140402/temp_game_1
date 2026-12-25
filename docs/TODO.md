@@ -3,7 +3,10 @@
 Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đến 15.7, 16.1, 16.2 đang làm). Việc phát hành chi tiết nằm ở
 `docs/release_checklist_android.md`. Ở đây chỉ gom những việc còn dở, theo thứ tự nên làm.
 
-- [ ] Trên Pixel 3: mở game từ đầu, xem màn splash có mượt không và mất bao lâu, có còn thấy logo Godot không; bấm CHƠI ở ải 1-1 và 5-5, xem màn Loading mất bao lâu và bộ nhớ hình ở 5-5 (trên máy tính là 256 MB, đúng bằng mức cho phép) (Task 20.114).
+- [ ] Hiệu năng trên Pixel 3 sau Task 20.115 (bot 15 phút, 2026-12-25): bộ nhớ cả game 459 MB (mức 450; trước đó 631), bộ nhớ hình 231 MB (mức 256). Còn mở:
+  - Khựng từ 100 ms: 3,9 lần/phút (mức 0,5), chủ yếu khi bấm ở Home và mở các bảng; p95 24,2 ms (mức 18).
+  - Lần đổi màn lâu nhất 1,6 giây (mức 1,5), khi thua rồi bấm CHỈ SỐ.
+  - Splash khoảng 6 giây vì phải đọc toàn bộ code; chưa đo bản release.
 - [ ] Trên Pixel 3: đánh vài chiêu nhiều nhát, xem số trên đầu có dễ đọc, khựng 0,1 giây khi chí mạng có vừa tay và có tụt khung hình không (Task 20.113).
 - [ ] Trên Pixel 3: xem thanh chặng, cảnh qua chặng, icon nhật thực / nguyệt thực và bảng LƯỢT CỦA ĐỊCH (Task 20.109).
 - [ ] Trên Pixel 3: đánh thử cách né mới (Task 20.108): né sớm 0,08 giây có dễ vừa ý không, đòn vàng sáng cả hai nút có rõ không.

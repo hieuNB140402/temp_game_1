@@ -1,61 +1,8 @@
 extends Node
-## On-device autoplay. Registered as an autoload but inert unless the build has the "autoplay" feature tag
-## (export preset "Android Autoplay": its own package, so the real game and its save are never touched).
-## It runs the same bot as tests/autoplay/autoplay.gd in real time, prints the report to logcat (tag "godot")
-## every 2 minutes and at the end, writes it to user://autoplay_report.txt, then quits.
-
-const ErrLog = preload("res://tests/autoplay/ErrLog.gd")
-const Bot = preload("res://tests/autoplay/Bot.gd")
-const Report = preload("res://tests/autoplay/Report.gd")
-const PerfProbe = preload("res://tests/autoplay/PerfProbe.gd")
-const BUDGET_SEC: float = 900.0
-
-var _log: ErrLog
-var _bot: Bot
-var _perf: PerfProbe
-var _next_report: float = 120.0
-var _seed: int = 0
+## Registered as an autoload, but it does nothing unless the build has the "autoplay" feature tag (export preset "Android Autoplay": its own package, so the real
+## game and its save are never touched). The bot is loaded by its path: naming it here would read the whole battle code as the real game starts.
 
 
 func _ready() -> void:
-	if not OS.has_feature("autoplay"):
-		queue_free()
-		return
-	process_mode = Node.PROCESS_MODE_ALWAYS
-	_seed = int(Time.get_unix_time_from_system()) % 100000
-	_log = ErrLog.new()
-	OS.add_logger(_log)
-	await get_tree().process_frame
-	_bot = Bot.new(get_tree(), _seed)
-	_bot.setup_save()
-	FrameRate.lock(60, get_node("/root/SaveManager").get("data") as Dictionary)   # the budgets were set at 60 fps
-	_perf = PerfProbe.new()
-	_log.context = func() -> String: return " | ".join(_bot.recent)
-	get_tree().change_scene_to_file("res://scenes/home/MainHome.tscn")
-	print("AUTOPLAY_START seed=%d budget=%.0fs" % [_seed, BUDGET_SEC])
-
-
-func _process(delta: float) -> void:
-	if _bot == null:
-		return
-	var dt: float = delta / maxf(0.01, Engine.time_scale)   # the bot's clock is real time, like a player's
-	_log.now_s = _bot.t
-	_bot.tick(dt)
-	_perf.sample(_bot.t, str(_bot.recent.back()) if not _bot.recent.is_empty() else "")
-	var sc: Node = get_tree().current_scene
-	if sc != null and sc.name == &"MainHome" and int(_bot.checks.node_marks.size()) < 400 and not sc.has_meta(&"ap_marked"):
-		sc.set_meta(&"ap_marked", true)
-		_bot.checks.mark_nodes()
-	if _bot.t >= _next_report or _bot.t >= BUDGET_SEC:
-		_next_report += 120.0
-		var txt: String = Report.text(_log, _bot, _seed, _bot.t, _perf)
-		for line: String in txt.split("\n"):
-			print(line)
-		var f := FileAccess.open("user://autoplay_report.txt", FileAccess.WRITE)
-		if f != null:
-			f.store_string(txt)
-			f.close()
-		if _bot.t >= BUDGET_SEC:
-			set_process(false)
-			print("AUTOPLAY_FINISHED")
-			get_tree().quit()
+	if OS.has_feature("autoplay"): get_tree().root.add_child.call_deferred((load("res://tests/autoplay/AutoplayGame.gd") as GDScript).new() as Node)
+	queue_free()

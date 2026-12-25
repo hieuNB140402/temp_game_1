@@ -133,7 +133,9 @@ func _number(icon: Control, value: String, col: Color, after: String = "") -> Co
 func _fit_name(l: Label) -> void:
 	var room: float = 1080.0 - 36.0 - tall - 56.0
 	var f: Font = l.get_theme_font("font")
-	for fs: int in range(46, 27, -1):
+	var most: int = 46
+	for w: String in l.text.split(" "): most = mini(most, UiKit.near_px(f, w, room - 8.0, 46, 28))
+	for fs: int in range(most, 27, -1):
 		l.add_theme_font_size_override("font_size", fs)
 		var words_fit: bool = true
 		for w: String in l.text.split(" "): words_fit = words_fit and f.get_string_size(w, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x <= room - 8.0

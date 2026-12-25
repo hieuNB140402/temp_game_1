@@ -18,6 +18,9 @@ static func hold(json_path: String, foe: bool = false) -> void:
 		for p: Variant in data.get("parts", []) as Array: pics.append(load(json_path.get_base_dir() + "/" + str((f as Dictionary)["dir"]) + str((p as Dictionary)["texture"])) as Texture2D)
 
 
+static func release() -> void: _held.clear()
+
+
 static func turn(rig: CutoutRig, clip: Dictionary, t: float) -> void:
 	if clip.has("creep") and worn(rig).is_empty(): _creep(rig, clip, t)
 	for k: Variant in clip.get("form", []) as Array:

@@ -49,7 +49,7 @@ static func icon(icon_name: String) -> AtlasTexture:
 		_icons[icon_name] = tex
 		return tex
 	if icon_name.begins_with("st_"):   # a status's picture (StatusBook), "st_moon_dark"
-		tex.atlas = load(StatusBook.DIR + icon_name.substr(3) + ".png") as Texture2D
+		tex.atlas = load("res://assets/sprites/ui/status/" + icon_name.substr(3) + ".png") as Texture2D
 		tex.region = Rect2(Vector2.ZERO, tex.atlas.get_size())
 		_icons[icon_name] = tex
 		return tex
@@ -161,10 +161,17 @@ static func build_theme() -> Theme:
 ## Sets the font size of a one-line label so its text fits `room` px: the largest size from `max_size` down to `min_size` that does (a long Vietnamese name).
 static func fit_font(lbl: Label, room: float, max_size: int, min_size: int = 20) -> void:
 	var font: Font = lbl.get_theme_font(&"font")
-	var fs: int = max_size
+	var fs: int = near_px(font, lbl.atr(lbl.text), room, max_size, min_size)
 	while fs > min_size and font.get_string_size(lbl.atr(lbl.text), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > room:
 		fs -= 1
 	lbl.add_theme_font_size_override("font_size", fs)
+
+
+## The size to start from when a text has to fit `room`: just above the one that will do, from its width at the largest. Every size that is only tried
+## leaves a sheet of letters in memory (up to 2 MB), so going down one by one from the largest cost some 20 MB.
+static func near_px(font: Font, text: String, room: float, most: int, least: int) -> int:
+	var w: float = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, most).x
+	return most if w <= room else clampi(ceili(float(most) * room / w) + 1, least, most)
 
 
 ## Old helper kept for the existing screens: sizes >= 44 get the gothic title face, the rest the body face.

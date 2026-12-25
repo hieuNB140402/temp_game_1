@@ -9,7 +9,6 @@ const DIR: String = "res://assets/sprites/vfx/hero_althea/"
 const PX: float = 4.963
 const HEX_AT: Array[Vector2] = [Vector2(-70.0, -34.0), Vector2(52.0, -34.0), Vector2(-46.0, -214.0)]
 
-static var fx_ctx: Dictionary = {}   # what her layers ask about (FxLayers "minStacks", "needs"); empty for the other heroes
 
 var hud: BattleHUD
 var _wisps: Array[AnimatedSprite2D] = []
@@ -28,7 +27,7 @@ static func attach(h: BattleHUD) -> void:
 
 
 func _exit_tree() -> void:
-	fx_ctx = {}
+	FxCtx.now = {}
 
 
 func _make(id: String, z: int) -> AnimatedSprite2D:
@@ -53,7 +52,7 @@ func _process(delta: float) -> void:
 	for i: int in range(3):
 		_hexes[i].visible = i < hx
 		_hexes[i].global_position = hud.enemy_actor.global_position + HEX_AT[i]
-	fx_ctx = {"stacks": w.moonwick, "hexburn": hx > 0, "moonmark": w.has("MOONMARK")}
+	FxCtx.now = {"stacks": w.moonwick, "hexburn": hx > 0, "moonmark": w.has("MOONMARK")}
 	_mirror.visible = w.mirror_left > 0 and not dead
 	_mirror.modulate.a = 0.75 + 0.25 * sin(_t * 3.0)
 	_mirror.global_position = hud.hero_actor.global_position + Vector2(190.0, -198.0)

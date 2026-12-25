@@ -31,7 +31,7 @@ static func attach(h: BattleHUD, f: BattleFSM) -> BastionHud:
 
 
 func _exit_tree() -> void:
-	WardenHud.fx_ctx = {}
+	FxCtx.now = {}
 
 
 func _process(delta: float) -> void:
@@ -39,7 +39,7 @@ func _process(delta: float) -> void:
 	if b == null: return
 	b.applied.clear()
 	b.weak_cut = 0
-	if not (b is WardenCombat): WardenHud.fx_ctx = {"bleed": b.bleed_stacks(fsm) > 0, "shield": b.shield, "armorBreak": b.has("ARMOR_BREAK"), "weak": b.has("WEAK"), "atkUp": b.atk_up > 0.0, "parried": b.parried_last, "unparried": not b.parried_last}   # what his layers ask about (FxLayers "needs")
+	if not (b is WardenCombat): FxCtx.now = {"bleed": b.bleed_stacks(fsm) > 0, "shield": b.shield, "armorBreak": b.has("ARMOR_BREAK"), "weak": b.has("WEAK"), "atkUp": b.atk_up > 0.0, "parried": b.parried_last, "unparried": not b.parried_last}   # what his layers ask about (FxLayers "needs")
 	if b.counters != _counters:
 		_counters = b.counters
 		if b is WardenCombat: WardenHud.answer(hud)   # the mirror's beam

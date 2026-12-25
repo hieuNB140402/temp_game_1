@@ -18,9 +18,9 @@ var _flying: Array[String] = []
 var _rigs: Dictionary = {}   # rig.json path -> [task, the rig]
 
 
-## True when this start goes through the splash screen: not in the tests and tools (-s), nor in the autoplay build.
+## True when this start goes through the splash screen: not in the tests and tools (-s).
 static func by_splash(tree: SceneTree) -> bool:
-	return tree.get_script() == null and not OS.has_feature("autoplay") and str(ProjectSettings.get_setting("application/run/main_scene")).contains("Splash")
+	return tree.get_script() == null and str(ProjectSettings.get_setting("application/run/main_scene")).contains("Splash")
 
 
 func _init(into: Dictionary) -> void: _into = into

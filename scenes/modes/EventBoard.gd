@@ -221,7 +221,7 @@ func _main(id: String, t: Dictionary, r: Rect2) -> void:
 	var b: Button = ScenePage.go(_panel, id, str(t.get("text", "")), str(t.get("role", "primary")), r, 48, _act.bind(t.get("act", Callable())))
 	b.disabled = bool(t.get("off", false))
 	var f: Font = b.get_theme_font("font")
-	var px: int = 48
+	var px: int = UiKit.near_px(f, b.atr(b.text), r.size.x - 96.0, 48, 26)
 	while px > 26 and f.get_string_size(b.atr(b.text), HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > r.size.x - 96.0: px -= 1
 	b.add_theme_font_size_override("font_size", px)
 
