@@ -263,7 +263,7 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
   A wrong defence is a slip and never settles a blow before it lands. "YOUR TURN" waits for both fighters to be home. A won stage has NEXT STAGE, and a first win moves Home to the stage it opened. Captures: `tools/rig/five_shot.gd`.
 
 **What a fight answers (PLAN Task 20.124, 2026-12-25):** what acts by itself says whose it is with an `ActTag` over the hero (picture and name); SKIP TURN always shows its hourglass. A sound that outlives the fight's scene must stop in `AudioManager.leave_fight`:
-  play fight sounds through `play_key` / `EnemySfx`, never with a timer of their own. The owner had the red thorns of Demon Thorns taken out: do not draw them again. Captures: `tools/rig/answers_shot.gd`.
+  play fight sounds through `play_key` / `EnemySfx`, never with a timer of their own. Test a button with a touch at its middle, not `pressed.emit()`: the AP row once covered SKIP TURN (`test_fight_answers` sweeps every button of a fight). The owner had the red thorns of Demon Thorns taken out: do not draw them again. Captures: `tools/rig/answers_shot.gd`.
 
 **The counter from the air (PLAN Task 20.119, 2026-12-25):** the last blow dodged with a leap (`graveDodge`) and the counter earned: all four heroes strike from above (the rig clip `counter_air`, `AirCounter`, layers `counter_air_<hero id>`, spec 04); Althea stays up there and throws, the owner refused her rushing in. The clip starts at the press and its blow falls at 0.56 s, the FSM's own moment. Test: `test_air_counter`.
 

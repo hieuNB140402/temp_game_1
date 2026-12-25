@@ -1336,6 +1336,7 @@
   - The red thorns after a parry were Demon Thorns of the Dreadspike Warplate, with nothing to say so. The owner had the thorns taken out: a tag with the armour and the passive's name, and the damage. Violet Thorns and the Blood Ward keep their pictures and get the tag. No number changed.
   - A fight that is left takes its sounds with it: `BattleHUD._exit_tree` calls `AudioManager.leave_fight()` (sounds still waiting are dropped, those playing fade in 0.15 s, the button's click rings out).
   - DoD: `test_fight_answers` (new), the fight, gear and audio suites, layout in both languages, three bots. Not played on a phone. Captures: `tools/rig/answers_shot.gd`.
+  - Follow-up the same day: a real finger never reached SKIP TURN. The AP row is as wide as the panel, lies over it and swallowed the taps (since the panel became a hand of cards, 20.92); it lets them through now. The first check had sent the button's signal by hand. `test_fight_answers` now taps with a touch and sweeps every button of a fight on four screen shapes.
 - [x] **Task 20.125: The ultimate's button stands out** DONE 2026-12-25
   - EXECUTE was the same orange slab as the basic attack beside it. `UltimateFace` gives it the hero's own ultimate as a wide picture on coal, a rim of hot gold that glows and dims, and a fire behind it; as it comes up the fire leaps and the button flashes.
   - It takes two thirds of the row; the basic attack stands back in plain stone meanwhile (`SkillDeck.step_back`). No card moves, no name is covered, nothing in the rules changed.

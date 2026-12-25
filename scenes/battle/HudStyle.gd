@@ -117,6 +117,7 @@ static func _ap_row(hud: Node) -> void:
 		ap.reparent(row)
 	row.move_child(ap, 0)
 	row.name = "ApRow"
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE   # it is as wide as the panel and lies over SKIP TURN: it must let the taps through
 	row.add_theme_constant_override("separation", 2)   # one point is 50 wide: nine of them end before SKIP TURN
 	row.alignment = BoxContainer.ALIGNMENT_BEGIN
 	ap.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN

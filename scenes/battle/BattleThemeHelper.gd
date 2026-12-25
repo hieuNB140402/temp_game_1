@@ -197,7 +197,7 @@ static func build_ap_orbs(container: HBoxContainer, max_ap: int) -> Array[Panel]
 	var orbs: Array[Panel] = []
 	for i: int in range(max_ap):
 		var orb := Panel.new()
-		orb.custom_minimum_size = HudStyle.GEM
+		orb.custom_minimum_size = HudStyle.GEM; orb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		orb.pivot_offset = HudStyle.GEM * 0.5
 		orb.size_flags_vertical = Control.SIZE_SHRINK_CENTER   # the row is taller than the icon
 		orb.add_theme_stylebox_override("panel", HudStyle.gem(false))

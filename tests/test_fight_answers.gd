@@ -12,6 +12,7 @@ func _initialize() -> void: _go.call_deferred()
 func _go() -> void:
 	sm = root.get_node("SaveManager"); em = root.get_node("ExpeditionManager")
 	await _skips()
+	await _reach()
 	await _thorns()
 	for eid: String in ["enemy_malvok", "enemy_veyrath", "enemy_vaelor", "enemy_syzareth"]: await _leaves(eid)
 	print("ANSWERTEST pass=%d fail=%d" % [checks - fails, fails])
@@ -30,6 +31,59 @@ func _fresh(eid: String, gear: String = "") -> void:
 	ok(await _ready_to_act(), "%s: the first turn comes" % eid)
 
 
+## A finger on the middle of `b`: what lies over it would swallow the tap, a signal sent by hand never shows that.
+func _tap(b: Button) -> void:
+	var at: Vector2 = root.get_final_transform() * b.get_global_rect().get_center()
+	_touch(0, at, true); await _frames(3)
+	_touch(0, at, false); await _frames(1)
+
+
+## Every button of the fight that can be seen gets a tap of its own middle, on four shapes of screen.
+func _reach() -> void:
+	for sz: Vector2i in [Vector2i(540, 960), Vector2i(540, 1080), Vector2i(540, 1260), Vector2i(800, 1000)]:
+		root.size = sz
+		await _fresh("enemy_gargoyle")
+		await _frames(20)
+		await _sweep("%s, his turn" % sz)
+		fsm.enemy_break = fsm.enemy_max_break; fsm.mech.stagger(fsm); fsm.change_state(BattleFSM.State.PLAYER_DECISION)
+		ok(await _ready_to_act(), "%s: he can act" % sz)
+		await _frames(40)
+		await _sweep("%s, EXECUTE up" % sz)
+		fsm._stunned["enemy"] = false; fsm.skip_turn()
+		for g: int in range(600):
+			if hud.parry_btn.is_visible_in_tree(): break
+			await process_frame
+		await _frames(4)
+		await _sweep("%s, the enemy's turn" % sz)
+		hud._pause.open(); await _frames(20)
+		await _sweep("%s, paused" % sz, hud._pause)
+		hud._pause.close()
+	root.size = Vector2i(540, 960)
+	em.call("start_practice", PracticeCoach.node("enemy_gargoyle", ""))
+	await _battle(0)
+	for g: int in range(600):
+		if hud.parry_btn.is_visible_in_tree(): break
+		await process_frame
+	await _frames(4)
+	await _sweep("practice")
+
+
+func _sweep(when: String, from: Node = null) -> void:
+	var n: int = 0
+	for b: Node in (from if from != null else hud as Node).find_children("*", "Button", true, false):
+		var btn: Button = b as Button
+		if not btn.is_visible_in_tree() or btn.disabled or btn.mouse_filter == Control.MOUSE_FILTER_IGNORE or btn.get_global_rect().size.x < 8.0: continue
+		if from != null and btn.name == &"PauseBtn": continue   # under its own menu
+		if from == null and hud._pause.is_ancestor_of(btn): continue
+		n += 1
+		var mv := InputEventMouseMotion.new()
+		mv.position = root.get_final_transform() * btn.get_global_rect().get_center(); mv.global_position = mv.position
+		root.push_input(mv); await process_frame
+		var got: Control = root.gui_get_hovered_control()
+		ok(got != null and (got == btn or btn.is_ancestor_of(got)), "%s: %s is covered by %s" % [when, btn.name, got.get_path().get_concatenated_names().right(70) if got != null else "nothing"])
+	ok(n > 0, "%s: buttons to reach" % when)
+
+
 func _tag() -> ActTag: return hud.floating_layer.get_node_or_null("ActTag") as ActTag
 
 
@@ -44,20 +98,20 @@ func _plate(n: int) -> String:
 func _skips() -> void:
 	await _fresh("enemy_gargoyle")
 	var btn: Button = hud.decision_box.find_child("SkipTurnBtn", true, false) as Button
-	btn.pressed.emit()
+	await _tap(btn)
 	ok(_tag() != null, "skip: the hourglass is over the hero")
 	ok(await _plate(20) == "ENEMY TURN", "skip: ENEMY TURN comes")
 	ok(await _ready_to_act(), "skip: the next turn comes")
 	ok(_tag() == null, "the tag is gone by then")
 	fsm.enemy_break = fsm.enemy_max_break; fsm.mech.stagger(fsm)
-	btn.pressed.emit()
+	await _tap(btn)
 	ok(_tag() != null, "skip before a staggered enemy: the hourglass")
 	ok(not hud.decision_box.visible, "skip before a staggered enemy: the skills go")
 	ok(await _plate(20) == "YOUR TURN", "skip before a staggered enemy: YOUR TURN")
 	await _frames(20)
 	ok(hud._turn_plate._word.text == "YOUR TURN", "no ENEMY TURN over it")
 	ok(await _ready_to_act(), "and the skills come back")
-	btn.pressed.emit()   # he gets up now
+	await _tap(btn)   # he gets up now
 	ok(await _plate(20) == "ENEMY TURN", "skip again: he is up and it is his turn")
 	await _ready_to_act()
 	fsm.change_state(BattleFSM.State.ENEMY_TELEGRAPH)
