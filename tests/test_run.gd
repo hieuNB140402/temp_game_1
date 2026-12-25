@@ -235,7 +235,7 @@ func _initialize() -> void:
 		if n is TextureRect: flying += 1
 	chk("loot icons fly from the enemy", flying >= 2)
 	await _wait(0.5)
-	chk("the Blessing cards are up (no full-screen dialog)", sheet.visible and not (ov.get("_backdrop") as Control).visible)
+	chk("the Blessing cards are up (no full-screen dialog)", sheet.visible and not (ov.get("_board") as EventBoard).is_open())
 	var cards: Array[Button] = []
 	for n: Node in sheet.find_children("Bless_*", "Button", true, false):
 		cards.append(n as Button)
@@ -293,7 +293,7 @@ func _initialize() -> void:
 	await _wait(0.5)
 	var said: Array[String] = _said(sheet)
 	chk("the Crossroads: Campfire +10%, Bonfire +20% and +3 AP, Altar -20%, Merchant 80 Gold and +2 AP", said.size() == 4 and said[0].contains("Campfire") and said[0].contains("+10% HP") and said[1].contains("+20% HP") and said[1].contains("+3 AP") and said[1].contains("AD") and said[2].contains("-20% HP") and said[2].contains("EPIC") and said[3].contains("80") and said[3].contains("RARE") and said[3].contains("+2 AP"))
-	chk("... in the battle's panel, the field in view", sheet.visible and not (ov.get("_backdrop") as Control).visible)
+	chk("... in the battle's panel, the field in view", sheet.visible and not (ov.get("_board") as EventBoard).is_open())
 	ov.call("_show_event_modal", true)
 	await _wait(0.5)
 	said = _said(sheet)

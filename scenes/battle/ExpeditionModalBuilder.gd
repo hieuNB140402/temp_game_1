@@ -1,6 +1,6 @@
 class_name ExpeditionModalBuilder
 extends RefCounted
-## Pure UI construction helper for the ExpeditionOverlay strip (the Abyss's big floor number included), the modal shell and its choice buttons.
+## Pure UI construction helper for the ExpeditionOverlay strip (the Abyss's big floor number included).
 
 const ThemeHelper = preload("res://scenes/battle/BattleThemeHelper.gd")
 const RARITY_COLORS: Dictionary = {
@@ -93,44 +93,7 @@ static func build_shell(host: Control) -> Dictionary:
 	bag["bagIcon"] = bag["coinIcon"]
 	host.add_child(strip_panel)
 
-	var backdrop := ColorRect.new()
-	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	backdrop.color = Color(0.02, 0.02, 0.04, 0.86)
-	backdrop.visible = false
-	host.add_child(backdrop)
-
-	var card := PanelContainer.new()
-	card.anchor_left = 0.5; card.anchor_right = 0.5; card.anchor_top = 0.5; card.anchor_bottom = 0.5
-	card.offset_left = -480.0; card.offset_right = 480.0; card.offset_top = -510.0; card.offset_bottom = 510.0
-	var frame: PixelBox = PixelBox.make("panel"); PixelKinds.margins(frame, 0, 0); card.add_theme_stylebox_override("panel", frame); UiLive.glints(card)
-	backdrop.add_child(card)
-
-	var margin := MarginContainer.new()
-	for side: String in ["margin_left", "margin_right", "margin_top", "margin_bottom"]:
-		margin.add_theme_constant_override(side, 58)
-	card.add_child(margin)
-	var root_vbox := VBoxContainer.new()
-	root_vbox.add_theme_constant_override("separation", 16)
-	margin.add_child(root_vbox)
-
-	var title_lbl := Label.new()
-	title_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	UiTokens.style(title_lbl, "title", UiTokens.GOLD_LIGHT)
-	UiLive.plaque(title_lbl)
-	root_vbox.add_child(title_lbl)
-
-	var sub_lbl := Label.new()
-	sub_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	sub_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	UiTokens.style(sub_lbl, "small", UiTokens.TEXT_MUTED)
-	root_vbox.add_child(sub_lbl)
-
-	var btn_box := VBoxContainer.new()
-	btn_box.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	btn_box.alignment = BoxContainer.ALIGNMENT_CENTER
-	btn_box.add_theme_constant_override("separation", 14)
-	root_vbox.add_child(btn_box)
-	return {"stripPanel": strip_panel, "rules": rules, "stripLbl": strip_lbl, "floorLbl": floor_lbl, "bag": bag, "backdrop": backdrop, "title": title_lbl, "sub": sub_lbl, "btnBox": btn_box}
+	return {"stripPanel": strip_panel, "rules": rules, "stripLbl": strip_lbl, "floorLbl": floor_lbl, "bag": bag}
 
 
 static func format_strip_text(em: Node) -> String:
@@ -179,12 +142,3 @@ static func refresh_bag(bag: Dictionary, em: Node) -> void:
 	var abyss: bool = str(em.get("mode")) in ["ABYSS", "TRIAL", "TREASURE", "BOUNTY", "BOSSRUSH", "SURVIVAL"]
 	(bag["gemChip"] as Control).visible = abyss
 	(bag["stoneChip"] as Control).visible = not abyss or int(t.get("upgradeStones", 0)) > 0
-
-
-## One choice of a modal: `role` is a ButtonKit role (primary: the main pick, only one per modal; reward: a [WATCH AD] pick; secondary: RETURN HOME,
-## LEAVE, MOVE ON, a lesser pick; danger: abandon; special: a Curse).
-static func add_choice_btn(box: VBoxContainer, txt: String, role: String, min_h: float, disabled: bool, cb: Callable) -> void:
-	var b: Button = ThemeHelper.make_modal_button(txt, Color.WHITE, maxf(min_h, 132.0) if Loc.t(txt).length() > 96 else min_h, 23, role)
-	b.disabled = disabled
-	b.pressed.connect(cb)
-	box.add_child(b)

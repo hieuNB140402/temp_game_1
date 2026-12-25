@@ -301,6 +301,9 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
 **The pages before a mode starts (PLAN Task 20.102, 2026-12-25):** each is a scene of its own on `ScenePage` (`BountySheet` papers on a wall, `TrialSheet` a tower, `BossRushSheet` war banners, `TreasureSheet` three gates, `CursedPicker` stone tablets): laid out by hand in `_lay(size)`, no scroll, long rules only in `SceneNote` after a tap.
   Scenery: `art_src/ui_modes/scenes.py` (usage in the header), its cells in `ScenePage.CELLS`. Captures: `tools/rig/prep_shot.gd`.
 
+**The events of a run (PLAN Task 20.103, 2026-12-25):** the cursed chest, the merchant, the altar and the Abyss's milestone are an `EventBoard` (`ov.open_board(spec)`; the spec is in its header): the thing stands in the fight where the foe stood, tiles and one plate lie on the bottom panel.
+  A new event needs its thing in `art_src/ui_modes/event_props.py` and its name in `EventBoard.PROPS`. The owner's taste there: things of the ruins (cut stone, oak, iron, candles) at the backgrounds' pixel, about as tall as the hero or less; never an icon drawn large. Captures: `tools/rig/event_shot.gd`.
+
 **Hero levels (PLAN Task 20.40, 2026-12-24, spec 14):** level 30 at most, a point a level for ATK / HP / DEF / crit on the STATS screen, gifts on the hero's ARCHIVE page. Experience is shown only at the end of a run:
   a new result screen goes through `ExpeditionOverlay.end_run(spec)` (Task 20.97), which shows it. Any code that builds a hero's fight stats goes through `CombatFormula.load_hero_combat_stats`, which adds the points.
   The owner wants such effects natural: light that grows and dies, fire that flows; no rings, turning rays, white flashes or shakes there.

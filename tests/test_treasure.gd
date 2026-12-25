@@ -301,9 +301,22 @@ func test_events() -> void:
 	em.set("persistent_hp", 400)
 	TreasureEvents.altar(ov, tr, {"id": "2:1", "type": "ALTAR"})
 	var b0: int = (em.get("active_blessings") as Array).size()
-	for bt: Node in ov._btn_box.get_children():
-		if (bt as Button).text.begins_with("OFFER BLOOD"): (bt as Button).pressed.emit()
+	chk("the altar's board says the price", ov._board.is_open() and ov._board.find_children("*", "Label", true, false).any(func(l: Node) -> bool: return (l as Label).text == "-100 HP"))
+	(ov._board.find_child("EventMain0", true, false) as Button).pressed.emit()
 	chk("blood at the altar: 25% of HP for a RARE Blessing", int(em.get("persistent_hp")) == 300 and (em.get("active_blessings") as Array).size() == b0 + 1)
+	var tall: Array[String] = []   # the longest Curse still fits half a board, in both languages
+	for lang: String in ["en", "vi"]:
+		TranslationServer.set_locale(lang)
+		for cu: Dictionary in ModeCatalog.curses():
+			var host := Control.new(); root.add_child(host)
+			EventTile.note(host, TreasureEvents._curse_note(cu), Rect2(0, 0, 493, 140))
+			var words: Array[Node] = host.find_children("*", "Label", true, false)
+			await process_frame
+			var last: Label = words[words.size() - 1] as Label
+			if last.position.y + last.get_minimum_size().y > 146.0: tall.append("%s %s %d" % [lang, str(cu["id"]), roundi(last.position.y + last.get_minimum_size().y)])
+			host.free()
+	TranslationServer.set_locale("en")
+	chk("every Curse fits the altar's plate %s" % [tall], tall.is_empty())
 	ov.queue_free()
 	em.set("active_run", false)
 	TreasureRun.store()["run"] = {}

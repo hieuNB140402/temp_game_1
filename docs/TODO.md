@@ -4,7 +4,7 @@ Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đ�
 `docs/release_checklist_android.md`. Ở đây chỉ gom những việc còn dở, theo thứ tự nên làm.
 
 **Đổi cấu trúc UI từng màn (Home xong: Task 20.83; Anh hùng xong: Task 20.85; danh sách nhân vật xong: Task 20.86, nâng cấp trang bị xong: Task 20.87; Cửa hàng xong: Task 20.88; Gộp trang bị xong: Task 20.89; Thánh Vật xong: Task 20.91; Trong trận xong: Task 20.92; Kỹ năng xong: Task 20.93; Chế độ xong: Task 20.94; Chọn thưởng xong: Task 20.95; Thư Khố xong: Task 20.96; Thắng, thua xong: Task 20.97; Nhiệm vụ xong: Task 20.98; Điểm danh xong: Task 20.99; Cài đặt, Tạm dừng xong: Task 20.100, 2026-12-25).** Việc còn lại:
-- [ ] Các màn sau, mỗi lần một màn: bảng mốc tầng Vực Thẳm.
+- [ ] Trên Pixel 3: trong Săn Kho Báu gặp rương bị xích, thương nhân và tế đàn, trong Vực Thẳm tới mốc tầng 5; xem đồ vật đứng đúng chỗ địch, bảng dưới dễ bấm không (Task 20.103).
 - [ ] Trên Pixel 3: mở Thành tựu, Kỷ lục, Biên niên sử, Thánh Vật và Từ điển trong Thư Khố, vuốt danh sách, xem chữ nhỏ ở Kỷ lục có dễ đọc không (Task 20.105).
 - [ ] Trên Pixel 3: mở Quái vật, Nhân vật và Luyện tập trong Thư Khố, lật truyện bằng con dấu sáp, xem chữ trên giấy có dễ đọc không (Task 20.104).
 - [ ] Trên Pixel 3: mở rương AFK, bấm dấu + ở Vàng và Đá quý, đóng bằng phím Back; trong trận mở bảng luật rồi đóng bằng X (Task 20.107).

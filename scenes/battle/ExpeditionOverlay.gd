@@ -18,10 +18,7 @@ var _bag: Dictionary = {}
 var _sheet: RewardSheet
 var _tally: BattleTally   # counts what the ARCHIVE's achievements and records need (not in practice)
 var _entered: bool = false   # a node was fought this run: the next enemy walks in
-var _backdrop: ColorRect
-var _title_lbl: Label
-var _sub_lbl: Label
-var _btn_box: VBoxContainer
+var _board: EventBoard   # the events of a run: the merchant, the altar, the cursed chest, the Abyss's milestone
 
 var _rules_btn: Button   # the scroll on the top band: the rules of this run, to read again at any time
 var _blessing_choices: Array[Dictionary] = []
@@ -34,11 +31,10 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var shell: Dictionary = Builder.build_shell(self)
-	_strip_panel = shell["stripPanel"]; _strip_lbl = shell["stripLbl"]; _floor_lbl = shell["floorLbl"]; _bag = shell["bag"]; _backdrop = shell["backdrop"]
-	_backdrop.visibility_changed.connect(func() -> void: if _backdrop.visible: AbyssOverlay.clear_toasts(self))   # a dialog opens: no call over its title
-	_title_lbl = shell["title"]; _sub_lbl = shell["sub"]; _btn_box = shell["btnBox"]
+	_strip_panel = shell["stripPanel"]; _strip_lbl = shell["stripLbl"]; _floor_lbl = shell["floorLbl"]; _bag = shell["bag"]
 	_rules_btn = shell["rules"]; _rules_btn.pressed.connect(func() -> void: RunSheet.open_rules(_hud as BattleHUD, _em()))
 	_strip_panel.z_index = 10   # the bag stays bright above the sheet's dim
+	_board = EventBoard.new(); _board.name = "EventBoard"; add_child(_board)
 	_sheet = RewardSheet.new(); _sheet.name = "RewardSheet"; add_child(_sheet)
 	_sheet.picked.connect(_on_pick_blessing); _sheet.ad_requested.connect(_request_ad)
 	var bus: Node = get_tree().root.get_node_or_null("EventBus")
@@ -51,7 +47,7 @@ func _ready() -> void:
 func _on_defense_resolved(result: String, _damage: int) -> void: TreasureOverlay.on_defense(self, result); BossRushOverlay.on_defense(self, result); SurvivalOverlay.on_defense(self, result)
 
 func setup(hud: CanvasLayer, fsm: BattleFSM) -> void:
-	_hud = hud; _fsm = fsm; _sheet.field = hud.get_node_or_null("BottomPanel") as Control
+	_hud = hud; _fsm = fsm; _sheet.field = hud.get_node_or_null("BottomPanel") as Control; _board.field = _sheet.field
 
 func begin_or_resume_expedition(hero_id: String) -> void:
 	_hero_id = hero_id; _entered = false; HeroLevels.begin_run(); refresh_strip()
@@ -87,7 +83,7 @@ func _enter_current_node() -> void:
 		else: _launch_battle_node(node)
 
 func _launch_battle_node(node: Dictionary) -> void:
-	_backdrop.visible = false; _sheet.dismiss()
+	_board.dismiss(); _sheet.dismiss()
 	ArchiveBook.note_met(str(node.get("enemyId", "")))
 	var em: Node = _em()
 	_fsm.start_expedition_node(_hero_id, em.get("stage_data"), node, em.call("run_effects"), em.call("carry_for_next_node"), bool(em.get("second_wind_used")))
@@ -168,7 +164,7 @@ func handle_battle_defeat() -> bool:
 
 ## The run is over, or a node that ends one: `spec` goes to the EndScreen; after a death worth seeing it waits for the hero's fall.
 func end_run(spec: Dictionary) -> void:
-	_clear_buttons(); _backdrop.visible = false; _sheet.dismiss()
+	_board.dismiss(); _sheet.dismiss()
 	(_hud as BattleHUD).end_screen.open(spec, _fall_secs); _fall_secs = 0.0
 
 func _open_blessing_picker(role: String, force_epic: bool, min_rarity: String = "") -> void:
@@ -178,7 +174,7 @@ func _open_blessing_picker(role: String, force_epic: bool, min_rarity: String = 
 	_render_blessing_modal()
 
 func _render_blessing_modal(fresh: bool = true) -> void:
-	_backdrop.visible = false
+	_board.dismiss()
 	_sheet.open("CHOOSE A BLESSING", _blessing_choices, not _reroll_used_this_popup, _is_online(), fresh)
 
 func _on_pick_blessing(blessing_id: String) -> void:
@@ -193,7 +189,6 @@ func _on_pick_blessing(blessing_id: String) -> void:
 
 ## The Ashen Crossroads or the pre-boss sanctuary: cards in the panel (PickBook.roads); the numbers are data/expedition.json `crossroads`.
 func _show_event_modal(is_rest_only: bool) -> void:
-	_backdrop.visible = false
 	var st: Dictionary = _current_hero_stats()
 	var max_hp: int = int(st["maxHp"]); var max_ap: int = int(st["maxAp"]); var em: Node = _em()
 	var cur_ap: int = int(st["startAp"]) if int(em.get("persistent_ap")) < 0 else int(em.get("persistent_ap"))
@@ -211,13 +206,12 @@ func _show_event_modal(is_rest_only: bool) -> void:
 		RewardSheet.purse(cur_ap, max_ap, gold), true)
 
 func _show_contract_modal(_role: String) -> void:
-	_backdrop.visible = false
 	var sign_it: Callable = func(cid: String) -> void: _em().call("set_active_contract", cid); _launch_battle_node(_em().call("get_current_node"))
 	_sheet.deal("BLOOD CONTRACT", PickBook.contracts(get_tree().root.get_node("DataManager").call("get_expedition_contracts"), sign_it), [] as Array[Control], true)
 
 func _step_to_next_node() -> void:
 	if _pending_ad.begins_with("blessing_"): _pending_ad = ""   # a late reroll reward must not reopen the cards on the next node
-	_backdrop.visible = false; _sheet.dismiss(); _em().call("advance_to_next_node"); _enter_current_node()
+	_board.dismiss(); _sheet.dismiss(); _em().call("advance_to_next_node"); _enter_current_node()
 	if str(_em().get("mode")) == "ABYSS": AbyssOverlay.announce(self)
 	BossRushOverlay.announce(self); SurvivalOverlay.announce(self)
 
@@ -245,8 +239,11 @@ func _current_hero_stats() -> Dictionary:
 	var loaded: Dictionary = CombatFormula.load_hero_combat_stats(get_tree().root.get_node("DataManager"), get_tree().root.get_node("InventoryManager"), _hero_id)
 	return CombatFormula.apply_blessing_modifiers(loaded["stats"], _em().call("compute_blessing_modifiers"))
 
-func _clear_buttons() -> void:
-	for c: Node in _btn_box.get_children(): c.queue_free()
+## An event's board, in the panel; the last fight's bars of the foe go away under it.
+func open_board(spec: Dictionary) -> void:
+	if not _board.is_open(): AbyssOverlay.clear_toasts(self)
+	_sheet.dismiss()
+	_board.open(spec, _hud.get("enemy_actor") as Node2D if _hud != null else null, _hud.get("enemy_card") as CanvasItem if _hud != null else null)
 
 func _is_online() -> bool:
 	var mon: Node = get_tree().root.get_node_or_null("MonetizationManager")

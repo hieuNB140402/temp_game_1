@@ -275,12 +275,9 @@ func test_cursed_words() -> void:
 	chk("a tap on it explains the three rewards", sheet != null and ["3 in a row", "6 in a row", "9 in a row"].all(func(x: String) -> bool: return _texts(sheet).contains(x)))
 	if sheet != null: (sheet.find_child("CloseBtn", true, false) as Button).pressed.emit()
 	chk("CLOSE: the fight goes on", not paused)
-	ov._backdrop.visible = true
-	chk("a dialog clears the call", ov.get_children().filter(func(c: Node) -> bool: return c.has_meta(&"toast")).is_empty())
-	ExpeditionOverlay.ThemeHelper.fit_title(ov._title_lbl, "VƯỢT DỒN BOSS NGUYỀN RỦA  •  HOÀN HẢO", ExpeditionOverlay.TITLE_W)
-	for i: int in 3: await process_frame
-	chk("the longest title stays inside its card", ov._title_lbl.size.x <= 844.0)
-	ov._backdrop.visible = false
+	ov.open_board({"title": "WANDERING MERCHANT", "prop": "STALL", "tiles": [{"id": "x", "icon": "star", "big": "1", "sub": "HP"}], "main": {"text": "BUY"}, "leave": {"text": "MOVE ON", "act": Callable()}})
+	chk("a board clears the call", ov.get_children().filter(func(c: Node) -> bool: return c.has_meta(&"toast")).is_empty())
+	ov._board.dismiss()
 	ov._sheet.open("TAKE A CURSE", [ModeCatalog.card(cs[0]), ModeCatalog.card(cs[1])] as Array[Dictionary], false, false, true, "BACK", func() -> void: pass)
 	for i: int in 3: await process_frame
 	var row: Rect2 = ov._sheet._row.get_global_rect(); var mid: float = ov.get_viewport_rect().size.x * 0.5

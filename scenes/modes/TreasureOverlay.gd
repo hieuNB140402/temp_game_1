@@ -37,7 +37,7 @@ static func on_defense(ov: ExpeditionOverlay, result: String) -> void:
 
 
 static func show_map(ov: ExpeditionOverlay) -> void:
-	ov._backdrop.visible = false; ov._sheet.dismiss(); ov._clear_buttons()
+	ov._board.dismiss(); ov._sheet.dismiss()
 	var m: TreasureMap = ov.get_node_or_null("TreasureMap") as TreasureMap
 	if m == null:
 		m = TreasureMap.new(); m.name = "TreasureMap"; m.avoid = ov._strip_panel; ov.add_child(m)

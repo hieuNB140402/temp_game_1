@@ -110,6 +110,7 @@ the deepest floor cleared) and `DESCEND`. Greed Dungeon was merged in (its Retre
 - **Milestones** (every 5 floors): the stretch is banked (kept even after a fall), then one choice:
   BLESSING (1 of 3, COMMON or better from floor 5, RARE from 15, EPIC from 30), REST (heal 50% Max HP, clear ailments),
   TAKE A CURSE (2 offers, the same ones if the player goes BACK and returns; up to 5 Curses), RETREAT (leave with everything).
+  The four stand on an `EventBoard` (Task 20.103): three tiles to pick from, one button for the picked one, RETREAT under it; the banked loot over them.
   A hero holds at most 4 Blessings in the Abyss: a 5th pushes out the oldest (`AbyssRun.trim_blessings`).
 - **First clears** (paid at once, once per save): floor 5 60 gems; 10 120 + a Relic; 15 120 + a Golden Key; 20 180 + Relic;
   25 180 + Relic; 30 240 + Relic; 40 300 + Relic; 50 400 + Relic. Called out as `FIRST TIME: FLOOR N`.
@@ -229,7 +230,8 @@ pays 750 gold and 35 stones). A replay pays 20% of the floor's gold.
   (`chest.cursedChance`) is chained: BREAK THE CHAINS takes one of its Curse (until the map ends) for `cursedMult` x2 loot, or
   LEAVE IT SEALED. MERCHANT: wares bought with the bag's gold, each once (`merchant[]`: Healing Draught +40% Max HP, Votive
   Candle a RARE Blessing, Iron Key +1 Standard Key, and at tier 3 a Sealed Reliquary, a Relic); prices scale with the tier's
-  loot and with the modes' gold multiplier (`ModePay.price`, in fives: the bag's gold is scaled, so a ware stays as dear against it; the price shown is the price paid). ALTAR: OFFER BLOOD (25% of current HP for a RARE Blessing), ACCEPT A CURSE (+X% loot), or WALK ON. Battles give no
+  loot and with the modes' gold multiplier (`ModePay.price`, in fives: the bag's gold is scaled, so a ware stays as dear against it; the price shown is the price paid). ALTAR: OFFER BLOOD (25% of current HP for a RARE Blessing), TAKE THE CURSE (+X% loot), or WALK ON. All three are
+  an `EventBoard` (Task 20.103): the thing stands in the fight where the foe stood, tiles and a plate say what is won and what it costs. Battles give no
   Blessing pick here; Blessings come from the merchant and the altar.
 - **Loot** (`loot[kind]`, rolled per node from the map's seed): gold and stones (gems, keys and gear by chance), times the
   tier's loot and the Curses' extra (keys only by a cursed chest's mult). Gold, stones, gems and keys go into the bag; gear and

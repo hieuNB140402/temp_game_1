@@ -36,7 +36,7 @@ func _choices(sc: Node) -> Node:
 	var ov: ExpeditionOverlay = _overlay(sc)
 	var es: EndScreen = (sc.get_node("HUD") as BattleHUD).end_screen
 	if es.is_visible_in_tree(): return es
-	return ov.get("_btn_box") as Node if ov != null else sc
+	return ov.get("_board") as Node if ov != null else sc
 
 
 func _stage_battle(node: int = 0) -> Node:
@@ -165,9 +165,12 @@ func t_abyss() -> void:
 	a.kill_enemy(a.battle_fsm(sc))
 	await a.wait(130)
 	a.screen("Abyss milestone", _choices(sc))
-	a.expect("Abyss milestone", sc, "BLESSING", "primary")
-	a.expect("Abyss milestone", sc, "REST", "secondary")
-	a.expect("Abyss milestone", sc, "TAKE A CURSE", "special")
+	a.expect("Abyss milestone", sc, "CHOOSE", "primary")
+	var board: EventBoard = _overlay(sc)._board
+	(board.find_child("EventTile_rest", true, false) as Button).pressed.emit()
+	a.expect_exact("Abyss milestone, rest picked", sc, "REST", "primary")
+	(board.find_child("EventTile_curse", true, false) as Button).pressed.emit()
+	a.expect("Abyss milestone, a Curse picked", sc, "TAKE A CURSE", "special")
 	a.expect("Abyss milestone", sc, "RETREAT", "secondary")
 	a.press(sc, "TAKE A CURSE")
 	await a.wait(44)

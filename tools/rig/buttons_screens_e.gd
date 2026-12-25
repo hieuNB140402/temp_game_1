@@ -1,7 +1,7 @@
 extends "res://tools/rig/buttons_screens_base.gd"
 ## Phase 4A captures, part E: the Endless Abyss, Trial Tower and Bounty Hunt overlays inside the battle scene (81..89).
 ##   godot --path <copy> --resolution 1080x1920 --fixed-fps 30 -s tools/rig/buttons_screens_e.gd -- <out dir> [abyss trial bounty]
-##   81 abyss_milestone (floor 5 won: BLESSING / REST / TAKE A CURSE / RETREAT), 82 abyss_curses (the Curse cards), 83 abyss_fall (KEEP IT ALL [AD] / LEAVE),
+##   81 abyss_milestone (floor 5 won: the board with three tiles, RETREAT), 82 abyss_curses (the Curse cards), 83 abyss_fall (KEEP IT ALL [AD] / LEAVE),
 ##   84 abyss_summary (RETURN HOME), 85 trial_won (NEXT: FLOOR / RETURN HOME), 86 trial_fall (RETRY FLOOR), 87 trial_fall_no_tries (+1 TRY [AD]),
 ##   88 bounty_won (NEXT / RETURN HOME), 89 bounty_failed (RETRY / RETURN HOME)
 
@@ -41,6 +41,7 @@ func g_abyss() -> void:
 	_kill(battle_fsm(sc))
 	await _wait(130)
 	snap(81, "abyss_milestone")
+	(sc.find_child("EventTile_curse", true, false) as Button).pressed.emit()
 	if not press(sc, "TAKE A CURSE"): missing("TAKE A CURSE")
 	await _wait(44)
 	snap(82, "abyss_curses")

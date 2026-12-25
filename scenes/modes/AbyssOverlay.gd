@@ -1,10 +1,9 @@
 class_name AbyssOverlay
 extends RefCounted
-## The Endless Abyss's screens on top of ExpeditionOverlay (its modal shell, RewardSheet and loot fly are reused): a won floor
+## The Endless Abyss's screens on top of ExpeditionOverlay (its EventBoard, RewardSheet and loot fly are reused): a won floor
 ## (loot into the bag, first-clear rewards, then the next floor or a milestone), the milestone choice (Blessing, rest, Curse,
 ## retreat), the fall, the end of the run, and the call when a floor brings new rules. The rules live in AbyssRun.
 
-const Builder = preload("res://scenes/battle/ExpeditionModalBuilder.gd")
 const ThemeHelper = preload("res://scenes/battle/BattleThemeHelper.gd")
 const GOLD := Color(1.0, 0.84, 0.32)
 const BLOOD := Color(0.88, 0.28, 0.30)
@@ -41,26 +40,34 @@ static func _first_clear_text(fc: Dictionary) -> String:
 ## Every few floors: the stretch is banked (AbyssRun.on_clear), then one choice.
 static func milestone(ov: ExpeditionOverlay) -> void:
 	var em: Node = ov._em(); var ab: AbyssRun = _ab(ov)
-	ov._clear_buttons(); ov._backdrop.visible = true
-	var st: Dictionary = ov._current_hero_stats(); var max_hp: int = int(st["maxHp"])
-	var hp: int = max_hp if int(em.get("persistent_hp")) < 0 else mini(max_hp, int(em.get("persistent_hp")))
-	var b: Dictionary = ab.banked
-	ThemeHelper.fit_title(ov._title_lbl, Loc.t("FLOOR %d  •  MILESTONE") % ab.cleared, ExpeditionOverlay.TITLE_W)
-	ov._sub_lbl.text = Loc.t("Banked, safe even if you fall: %d Gold  •  %d Stones  •  %d Gems%s\nHP %d / %d  •  Curses %d (+%d%% loot)") % [int(b.get("gold", 0)), int(b.get("upgradeStones", 0)),
-		int(b.get("gems", 0)), "" if (b.get("relics", []) as Array).is_empty() else Loc.t("  •  %d Relic") % (b["relics"] as Array).size(), hp, max_hp, ab.curses.size(), roundi(ab.reward_pct() * 100.0)]
-	var rar: String = ab.blessing_rarity()
-	Builder.add_choice_btn(ov._btn_box, Loc.t("BLESSING — Choose 1 of 3 (%s or better)") % Loc.t(rar), "primary", 100.0, false, func() -> void: ov._open_blessing_picker("NORMAL", false, rar))
-	Builder.add_choice_btn(ov._btn_box, Loc.t("REST — Heal %d%% Max HP and shake off your ailments") % roundi(ab.heal_pct() * 100.0), "secondary", 100.0, false, func() -> void:
-		em.call("apply_abyss_rest", max_hp); ov._step_to_next_node())
-	var offers: Array[Dictionary] = ab.offer_curses()
-	Builder.add_choice_btn(ov._btn_box, "TAKE A CURSE — Harder floors, more loot for the rest of the run" if not offers.is_empty() else "NO CURSE LEFT TO TAKE", "special", 100.0, offers.is_empty(), func() -> void: _open_curses(ov, offers))
-	Builder.add_choice_btn(ov._btn_box, "RETREAT — Leave the Abyss with everything banked", "secondary", 100.0, false, func() -> void: finish(ov, true, false))
+	var max_hp: int = int(ov._current_hero_stats()["maxHp"])
+	var b: Dictionary = ab.banked; var rar: String = ab.blessing_rarity(); var offers: Array[Dictionary] = ab.offer_curses()
+	var tiles: Array[Dictionary] = [
+		{"id": "blessing", "icon": "star", "big": "1 / 3", "sub": Loc.t("Blessing"), "col": Color("5fc4ff"), "text": "CHOOSE", "note": {"icon": "star", "text": Loc.t("Choose 1 of 3, %s or better") % Loc.t(rar)},
+			"act": func() -> void: ov._open_blessing_picker("NORMAL", false, rar)},
+		{"id": "rest", "icon": "heart", "big": "+%d%% HP" % roundi(ab.heal_pct() * 100.0), "sub": Loc.t("Rest"), "col": Color("6fd38a"), "text": "REST", "note": {"icon": "heart", "text": Loc.t("Heals you and shakes off your ailments")},
+			"act": func() -> void: em.call("apply_abyss_rest", max_hp); ov._step_to_next_node()},
+		{"id": "curse", "icon": "skull", "big": "1 / %d" % offers.size() if not offers.is_empty() else "0", "sub": Loc.t("Curse"), "col": Color("c79bff"), "text": "TAKE A CURSE", "role": "special", "off": offers.is_empty(),
+			"note": {"icon": "skull", "text": Loc.t("Harder floors, more loot for the rest of the run")}, "act": func() -> void: _open_curses(ov, offers)}]
+	ov.open_board({"title": Loc.t("FLOOR %d") % ab.cleared, "prop": "SHAFT", "pick": true, "tiles": tiles, "facts": func() -> Array: return _bank(b),
+		"leave": {"text": "RETREAT", "act": func() -> void: finish(ov, true, false)}})
+
+
+## What a fall can no longer take, as chips.
+static func _bank(b: Dictionary) -> Array:
+	var word: Label = ArchiveArt.text(Loc.t("Banked"), 32, UiTokens.GOLD_LIGHT, true)
+	word.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	var out: Array = [word]
+	for k: String in ["gold", "upgradeStones", "gems"]:
+		if int(b.get(k, 0)) > 0 or k == "gold": out.append(CostChip.new().setup(k, int(b.get(k, 0))))
+	for rid: Variant in (b.get("relics", []) as Array).slice(0, 3): out.append(UiKit.icon_rect(str(RelicVault.def(str(rid)).get("icon", "star")), 60))
+	return out
 
 
 static func _open_curses(ov: ExpeditionOverlay, offers: Array[Dictionary]) -> void:
-	ov._backdrop.visible = false
 	var cards: Array[Dictionary] = []
 	for c: Dictionary in offers: cards.append(ModeCatalog.card(c))
+	ov._board.dismiss()
 	ov._sheet.open("TAKE A CURSE", cards, false, ov._is_online(), true, "BACK", func() -> void: ov._sheet.dismiss(); milestone(ov))
 
 

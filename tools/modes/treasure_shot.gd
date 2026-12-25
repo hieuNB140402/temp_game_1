@@ -179,7 +179,7 @@ func _tt_merchant(dir: String) -> void:
 	var f: int = await _walk_to(dir, tr, _first(tr, "MERCHANT"), 0)
 	f = await _frames(dir, 8, f)
 	_snap(dir + "/merchant.png")
-	_press("HEALING DRAUGHT")
+	_press("BUY")
 	f = await _frames(dir, 16, f)
 	_snap(dir + "/bought.png")
 	_press("MOVE ON")
