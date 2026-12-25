@@ -172,13 +172,16 @@ func _shop_states(tag: String, sc: Node, safe: Rect2) -> void:
 	var tab: ShopLootboxTab = (sc.get("shop_tab_host") as Control).get_child(0) as ShopLootboxTab
 	tab.call("_open_box", "box_golden", "PRIMARY")   # the strip shows an item
 	await _wait(8)
-	var far: int = int(tab.scroll.get_v_scroll_bar().max_value)
-	if far < 100: fails.append("%s shop page does not scroll (%d)" % [tag, far])
-	for at: int in [0, far / 2, far]:
-		tab.scroll.scroll_vertical = at
+	for p: String in ["strip", "box_golden", "box_standard", "HEROES", "KEYS", "REWARDS"]:
+		if p.begins_with("box"): tab.shrine.show_box(p)
+		elif p != "strip": tab.open_page(p)
 		await _wait(4)
-		_check(sc, safe, "%s shop/scrolled to %d" % [tag, at])
-	tab.scroll.scroll_vertical = 0
+		var far: int = int(tab.scroll.get_v_scroll_bar().max_value) if tab.scroll.visible else 0
+		for at: int in ([0, far] if far > tab.scroll.size.y else [0]):
+			tab.scroll.scroll_vertical = at
+			await _wait(3)
+			_check(sc, safe, "%s shop/%s at %d" % [tag, p, at])
+	tab.open_page("CHESTS")
 	tab.call("_show_rates", "box_golden")
 	await _wait(8)
 	_check(sc.find_child("ChestRatesDialog", true, false) as Control, safe, "%s shop/drop rates" % tag)

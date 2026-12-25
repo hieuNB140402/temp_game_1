@@ -6,7 +6,7 @@ extends GearSheet
 
 func open_for(box: Dictionary) -> void:
 	name = "ChestRatesDialog"
-	_build_dialog(Loc.t("%s  DROP RATES") % Loc.up(str(box.get("name", ""))), 960.0)
+	_build_dialog(Loc.t("%s  DROP RATES") % Loc.up(str(box.get("name", ""))), 1010.0)
 	var weights: Dictionary = box.get("dropWeights", {}) as Dictionary
 	for i: int in range(RankStyle.GEAR_ORDER.size() - 1, -1, -1):
 		var rank: String = RankStyle.GEAR_ORDER[i]
@@ -14,7 +14,7 @@ func open_for(box: Dictionary) -> void:
 			body.add_child(_row(rank, float(weights[rank])))
 	var pity: Dictionary = box.get("pityConfig", {}) as Dictionary
 	if int(pity.get("maxPulls", 0)) > 0:
-		var note: Label = _label(Loc.t("At %d openings without an %s you get one of these at random.") % [int(pity["maxPulls"]), str(pity["guaranteedRank"])], 28, UiTokens.TEXT_MUTED)
+		var note: Label = _label(Loc.t("%d openings: 1 %s for sure") % [int(pity["maxPulls"]), str(pity["guaranteedRank"])], 28, UiTokens.TEXT_MUTED)
 		note.name = "PityNote"
 		note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -35,7 +35,7 @@ func _add_items(rank: String) -> void:
 	grid.add_theme_constant_override("v_separation", 8)
 	grid.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	body.add_child(grid)
-	var picked: Label = _label("Tap an item to see its name.", 28, RankStyle.gear_color(rank).lightened(0.25))
+	var picked: Label = _label("", 28, RankStyle.gear_color(rank).lightened(0.25))
 	picked.name = "PickedName"
 	picked.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	body.add_child(picked)
@@ -56,6 +56,8 @@ func _row(rank: String, pct: float) -> Control:
 	var col: Color = RankStyle.gear_color(rank)
 	var hb := HBoxContainer.new()
 	hb.name = "Rate_%s" % rank
+	hb.custom_minimum_size.x = 824.0   # as wide as the items below: clear of the dialog's rim
+	hb.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	hb.add_theme_constant_override("separation", 22)
 	var holder := CenterContainer.new()
 	holder.custom_minimum_size = Vector2(110.0, 64.0)

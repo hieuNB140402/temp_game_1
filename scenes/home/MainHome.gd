@@ -119,6 +119,7 @@ func switch_tab(tab_name: String) -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST and _active_tab != "HOME" and popup_host.get_children().all(func(p: Node) -> bool: return not (p as Control).visible):
 		if _active_tab == "HERO" and (hero_tab_host.get_child(0) as HeroGearTab).go_back(): return
+		if _active_tab == "SHOP" and (shop_tab_host.get_child(0) as ShopLootboxTab).step_back(): return
 		switch_tab("HOME")
 
 

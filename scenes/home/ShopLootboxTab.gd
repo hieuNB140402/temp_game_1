@@ -1,19 +1,21 @@
 class_name ShopLootboxTab
 extends Control
-## The Shop tab (owner, 2026-12-21): ONE scrolling page of two parts.
-##   THE CHESTS: the A chest card (box_standard, pale) and the S chest card (box_golden, violet), then the strip with what the last opening
-##     gave (ShopChestCard, ShopResultStrip).
-##   THE STORE: HEROES (BUY for Gems, ShopHeroes), KEYS (a normal and a special key, singles and bundles from data/shop.json, ShopKeys), FREE
-##     REWARDS (a rewarded ad per daily ad offer, ShopRewards).
-## The content sits in the tab's column; a short screen scrolls. Spec: docs/ai_specs/02_economy_monetization.md section 1.
+## The Shop tab (owner, 2026-12-25), four pages under one head. CHESTS is the first (ShopShrine: one chest on the plinth, its two buttons, and
+## the doors). Behind the doors, one at a time in the same scroll: HEROES (BUY for Gems, ShopHeroes), KEYS (singles and bundles from
+## data/shop.json, ShopKeys), REWARDS (a rewarded ad per daily offer and the weekly bonus, ShopRewards). BACK goes to the chests first, then
+## Home (`step_back`, the phone's Back key too). Spec: docs/ai_specs/02_economy_monetization.md section 1.
 
 signal back_pressed
 
+const TITLES: Dictionary = {"CHESTS": "RELIQUARY", "HEROES": "HEROES", "KEYS": "KEYS", "REWARDS": "FREE REWARDS"}
+
+var shrine: ShopShrine
 var scroll: ScrollContainer
 var strip: ShopResultStrip
+var page: String = ""
 
-var _page: VBoxContainer
-var _cards: Dictionary = {}   # box id -> ShopChestCard
+var _title: Label
+var _blocks: Dictionary = {}   # page -> its block
 var _heroes: ShopHeroes
 var _keys: ShopKeys
 var _rewards: ShopRewards
@@ -28,45 +30,45 @@ func _ready() -> void:
 	column.offset_left = 28.0; column.offset_right = -28.0; column.offset_top = 24.0; column.offset_bottom = -8.0
 	column.add_theme_constant_override("separation", 26)
 	add_child(column)
-	column.add_child(TabHeader.with_back("RELIQUARY", back_pressed.emit))
+	var head: Control = TabHeader.with_back("RELIQUARY", func() -> void:
+		if not step_back(): back_pressed.emit()
+	)
+	_title = head.find_children("*", "Label", true, false)[0] as Label
+	column.add_child(head)
+	var boxes: Array[Dictionary] = []
+	boxes.assign(_root("DataManager").call("get_all_lootboxes") as Array)
+	shrine = ShopShrine.new().build(boxes)
+	shrine.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	shrine.open_requested.connect(_on_open_requested)
+	shrine.ten_requested.connect(_open_ten)
+	shrine.rates_requested.connect(_show_rates)
+	shrine.door_pressed.connect(open_page)
+	column.add_child(shrine)
+	strip = shrine.stage.strip
 	scroll = ScrollContainer.new()
 	scroll.name = "ShopScroll"
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	column.add_child(scroll)
-	_page = VBoxContainer.new()
-	_page.name = "ShopPage"
-	_page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_page.add_theme_constant_override("separation", 22)
-	scroll.add_child(_page)
-	_page.add_child(ShopStyle.part_title("THE CHESTS", "PartChests"))
-	for box: Dictionary in (_root("DataManager").call("get_all_lootboxes") as Array):
-		var card: ShopChestCard = ShopChestCard.new().build(box)
-		card.open_requested.connect(_on_open_requested)
-		card.ten_requested.connect(_open_ten)
-		card.rates_requested.connect(_show_rates)
-		_cards[card.box_id] = card
-		_page.add_child(card)
-	strip = ShopResultStrip.new()
-	_page.add_child(strip)
-	_page.add_child(ShopStyle.part_title("THE STORE", "PartStore"))
+	var pages := VBoxContainer.new()
+	pages.name = "ShopPage"
+	pages.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(pages)
 	_heroes = ShopHeroes.new()
 	_heroes.buy_requested.connect(_on_buy_hero)
-	_page.add_child(_heroes)
 	_keys = ShopKeys.new()
 	_keys.buy_requested.connect(_on_buy_keys)
-	_page.add_child(_keys)
 	_rewards = ShopRewards.new()
-	_page.add_child(_rewards)
-	var tail := Control.new()   # a little air under the last block
-	tail.custom_minimum_size = Vector2(0.0, 12.0)
-	_page.add_child(tail)
+	_blocks = {"HEROES": _heroes, "KEYS": _keys, "REWARDS": _rewards}
+	for b: Variant in _blocks.values(): pages.add_child(b as Control)
+	open_page("CHESTS")
 	var bus: Node = _root("EventBus")
 	bus.connect("ad_reward_granted", _on_ad_rewarded)
 	bus.connect("ad_failed_or_closed", _on_ad_failed)
 	bus.connect("currencies_updated", func(_c: Dictionary) -> void: _queue_refresh())
 	visibility_changed.connect(func() -> void:
 		if visible:
+			open_page("CHESTS")
 			refresh()
 	)
 	refresh()
@@ -78,10 +80,24 @@ func _process(delta: float) -> void:
 	_tick += delta
 	if _tick >= 1.0:   # the free ad's countdown
 		_tick = 0.0
-		for v: Variant in _cards.values():
-			var c: ShopChestCard = v as ShopChestCard
-			if c.counting_down():
-				c.refresh(_online())
+		if shrine.visible and shrine.counting_down(): shrine.refresh(_online())
+
+
+## CHESTS, HEROES, KEYS or REWARDS: the head carries the page's name.
+func open_page(id: String) -> void:
+	page = id
+	_title.text = str(TITLES[id])
+	shrine.visible = id == "CHESTS"
+	scroll.visible = id != "CHESTS"
+	scroll.scroll_vertical = 0
+	for k: String in _blocks: (_blocks[k] as Control).visible = k == id
+
+
+## Back inside the Shop: from a page to the chests. False when the chests already show (then the Shop itself closes).
+func step_back() -> bool:
+	if page == "CHESTS": return false
+	open_page("CHESTS")
+	return true
 
 
 ## Everything shown, brought up to date with the wallet, the keys, the pity counts, the heroes and today's ads.
@@ -90,8 +106,8 @@ func refresh() -> void:
 	if _heroes == null:
 		return
 	var online: bool = _online()
-	for v: Variant in _cards.values():
-		(v as ShopChestCard).refresh(online)
+	shrine.refresh(online)
+	for d: Variant in shrine.doors.values(): (d as ShopDoor).refresh(online)
 	_heroes.refresh()
 	_keys.refresh()
 	_rewards.refresh()
@@ -114,9 +130,7 @@ func _on_open_requested(box_id: String, mode: String) -> void:
 
 func _open_box(box_id: String, mode: String) -> void:
 	var res: Dictionary = _root("InventoryManager").call("open_lootbox", box_id, mode)
-	strip.show_result(res, str((_root("DataManager").call("get_lootbox", box_id) as Dictionary).get("name", "")))
-	if bool(res.get("opened", false)):
-		scroll.ensure_control_visible.call_deferred(strip)
+	shrine.stage.show_result(res)
 	refresh()
 
 
@@ -128,12 +142,12 @@ func _open_ten(box_id: String, mode: String) -> void:
 		var results: Array[Dictionary] = res["results"]
 		var top: Dictionary = ChestTen.best(results).duplicate()
 		top["opened"] = true
-		strip.show_result(top, box_name, results.size())
+		shrine.stage.show_result(top)
 		var dlg := ChestTenDialog.new()
 		GearInfo.popup_host(self).add_child(dlg)
 		dlg.open_for(results, box_name)
 	else:
-		strip.show_result(res, box_name)
+		shrine.stage.show_result(res)
 	refresh()
 
 

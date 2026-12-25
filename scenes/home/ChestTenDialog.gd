@@ -1,11 +1,13 @@
 class_name ChestTenDialog
 extends GearSheet
-## What ten openings gave: ten cells in two rows, best rank first, each framed in its rank's colour with the item's name under it; a pull the
-## pity paid says PITY!. The cells land one after the other.
+## What ten openings gave: ten cells in two rows, best rank first, each with its rank badge under it; a tap on one names it.
+## The cells land one after the other.
 
 const COLS: int = 5
 const CELL: float = 146.0
 const STEP_SEC: float = 0.05
+
+var _picked: Label
 
 
 func open_for(results: Array[Dictionary], box_name: String) -> void:
@@ -22,6 +24,10 @@ func open_for(results: Array[Dictionary], box_name: String) -> void:
 	body.add_child(grid)
 	for i: int in sorted.size():
 		grid.add_child(_item(sorted[i], i))
+	_picked = _label("", 30, UiKit.CREAM)
+	_picked.name = "PickedName"
+	_picked.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	body.add_child(_picked)
 	var btn: SlateButton = _button("CONTINUE", "play", 104)
 	btn.name = "ContinueBtn"
 	btn.pressed.connect(close)
@@ -31,23 +37,21 @@ func open_for(results: Array[Dictionary], box_name: String) -> void:
 func _item(res: Dictionary, index: int) -> Control:
 	var vb := VBoxContainer.new()
 	vb.custom_minimum_size.x = CELL
-	vb.add_theme_constant_override("separation", 4)
+	vb.add_theme_constant_override("separation", 10)
 	var cell := GearCell.new()
 	cell.name = "Cell"
+	cell.inked = true   # the rank stands over the name, not on the frame
 	cell.custom_minimum_size = Vector2(CELL, CELL)
-	cell.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cell.pressed.connect(func() -> void:
+		for c: Node in body.find_children("Cell*", "GearCell", true, false): (c as GearCell).set_selected(c == cell)
+		_picked.text = str(GearInfo.template(res["item"] as Dictionary).get("name", "")))
 	vb.add_child(cell)
 	var item: Dictionary = res["item"] as Dictionary
 	cell.set_item(item)
 	var rank: String = str(res["rank"])
-	var l: Label = _label("", 22, RankStyle.gear_color(rank).lightened(0.25))
-	l.name = "ItemName"
-	l.text = Loc.t(str(GearInfo.template(item).get("name", ""))) + ("\n" + Loc.t("PITY!") if bool(res.get("wasPity", false)) else "")
-	l.custom_minimum_size = Vector2(CELL, 62.0)
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.vertical_alignment = VERTICAL_ALIGNMENT_TOP
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	vb.add_child(l)
+	var hold := CenterContainer.new()
+	hold.add_child(RankStyle.badge(rank, true, 40.0))
+	vb.add_child(hold)
 	vb.modulate.a = 0.0
 	var tw: Tween = vb.create_tween()
 	tw.tween_interval(0.1 + STEP_SEC * float(index))

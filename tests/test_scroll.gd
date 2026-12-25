@@ -181,7 +181,11 @@ func g_relic() -> void:
 
 
 func g_shop() -> void:
-	rich_save(); await make_home("SHOP"); await probe("shop")
+	rich_save()
+	var tab: ShopLootboxTab = (await make_home("SHOP")).shop_tab_host.get_child(0) as ShopLootboxTab
+	(tab.get_child(0) as Control).offset_bottom = -900.0   # the pages fit a phone: a low window, so that they scroll
+	for p: String in ["HEROES", "KEYS", "REWARDS"]:
+		tab.open_page(p); await _wait(6); await probe("shop " + p.to_lower())
 
 
 func g_modes() -> void:

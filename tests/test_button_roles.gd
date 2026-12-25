@@ -159,12 +159,16 @@ func t_shop() -> void:
 	var home: MainHome = await a.make_home("SHOP")
 	var tab: ShopLootboxTab = home.shop_tab_host.get_child(0) as ShopLootboxTab
 	a.screen("Shop tab (rich)", tab, false)
-	a.per_card("Shop chest cards", tab.find_children("*", "ShopChestCard", true, false))
-	var key_btn: Button = tab.find_child("Pay_standardKeys", true, false) as Button
-	var cur_btn: Button = tab.find_child("Pay_gold", true, false) as Button
-	a.chk("Shop: the A chest key OPEN is primary, paying with Gold (the fallback) secondary", Audit.role_of(key_btn) == "primary" and Audit.role_of(cur_btn) == "secondary")
-	a.chk("Shop: the S chest buttons are special (violet) and its fallback secondary", Audit.role_of(tab.find_child("Pay_goldenKeys", true, false) as Button) == "special" and Audit.role_of(tab.find_child("Pay_gems", true, false) as Button) == "secondary")
-	a.chk("Shop: the chest FREE ad is reward", Audit.role_of(tab.find_child("ChestAdBtn", true, false) as Button) == "reward")
+	var shr: ShopShrine = tab.shrine
+	a.chk("Shop: the S chest's OPEN x1 is special (violet), OPEN x10 secondary", shr.box_id == "box_golden" and Audit.role_of(shr.one_btn) == "special" and Audit.role_of(shr.ten_btn) == "secondary")
+	shr.show_box("box_standard")
+	await a.wait(4)
+	a.screen("Shop tab, the A chest", tab, false)
+	a.chk("Shop: the A chest's OPEN x1 is primary, OPEN x10 secondary, the FREE ad reward", Audit.role_of(shr.one_btn) == "primary" and Audit.role_of(shr.ten_btn) == "secondary" and Audit.role_of(shr.ad_btn) == "reward")
+	for p: String in ["HEROES", "KEYS", "REWARDS"]:
+		tab.open_page(p)
+		await a.wait(4)
+		a.screen("Shop page " + p, tab, false)
 	tab.call("_show_rates", "box_golden")
 	await a.wait(4)
 	var rates: Node = home.find_child("ChestRatesDialog", true, false)

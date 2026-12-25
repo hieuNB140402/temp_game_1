@@ -7,7 +7,7 @@ Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
   encryption, safe area). It also says which spec in `docs/ai_specs/` to read for each feature.
 - `.claude/rules/scene-files.md`: before hand-editing `.tscn`, `.tres`, `.uid`, `project.godot` or `export_presets.cfg`.
-- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.86).
+- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.88).
 - `docs/TODO.md`: what is still open, in Vietnamese.
 
 ## Working with the owner
@@ -151,8 +151,8 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
   `lootboxes.json`, `heroes.json`, `quests.json`) and `tools/sim/economy_sim.py` runs a player of N minutes a day on it. "Everything" (both trees, the Samurai, one SSS set at level 30,
   12 Relics at level 5) is about 46 play hours: 31 days at 90 minutes without ads, 29 with 5 ads a day (the owner approved this on 2026-12-21, but the sim stopped two tree nodes early: it was 37; see the Althea entry).
   Prices: A chest 1,500 Gold, S chest 200 Gems, keys the same with bundles of 5 (-10%) and 10 (-20%), Samurai 2,400 Gems, upgrade `110 x L` Gold. AFK is about a quarter of play income
-  (12 h window); the AFK Fast Forward is the Gold ad offer; the modes pay Gold x0.5, Stones x0.1, Gems x0.4 (`economy.json modeRewards`, `ModePay`). The Shop tab is one scrolling page
-  (THE CHESTS, THE STORE: heroes, keys, free rewards, weekly bonus). Trial, Abyss and Treasure take their enemies from campaign nodes (`ModeScale`). Retune with the sim and show the owner the
+  (12 h window); the AFK Fast Forward is the Gold ad offer; the modes pay Gold x0.5, Stones x0.1, Gems x0.4 (`economy.json modeRewards`, `ModePay`). The Shop opens on one chest
+  with three doors to heroes, keys and free rewards (Task 20.88). Trial, Abyss and Treasure take their enemies from campaign nodes (`ModeScale`). Retune with the sim and show the owner the
   sheet first. Open: the sim player is an optimizer; Temper Blade is a 200 Gold sink with no effect; Pixel 3 not run.
 - **Phase 4A, buttons (PLAN Task 19.4a, `10_redesign.md` section 7):** one `ButtonKit` (`scenes/ui/ButtonKit.gd`, `ButtonKitFaces.gd`): 5 roles (primary, reward, secondary, danger, special) x the states normal / hover / pressed /
   locked plus one shared `selected` face; every old kit (`HomeChrome`, `HudChrome`, `ShopStyle`, `UiTheme` types, `make_modal_button`...) draws it; a locked button is clearly dead and dims its content. Every button carries `btn_role`
@@ -231,6 +231,9 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
 **The enemies reworked one by one (PLAN Task 20.21, 2026-12-23):** all have new states, attacks and effects (the Skullbeak since Task 20.56) (idles kept, no number changed); how to build and what each file does is in each enemy's `design_turns.md` (Malvok: `rig/README.md`).
 **The HERO screen as a hall (PLAN Task 20.85, 2026-12-25):** `HeroStage` (the hero between his gear and his Relics, STATS and SKILLS), `BagStrip` (the best pieces not worn) and `BagDrawer` (the whole bag, a `GearBag`, filled only while it is out). On a long phone the hall keeps its height (`HeroGearTab.HALL`) and the bag gets more rows: the owner wants the hero always between the two columns.
   CHANGE HERO opens the list of heroes as a page of its own (Task 20.86): `HeroPicker` with a `HeroCard` each, still pictures from `art_src/ui_modes/hero_cards.py`. A new hero needs his scene there and his id in `HeroCard.ORDER`.
+
+**The Shop around one chest (PLAN Task 20.88, 2026-12-25):** `ShopShrine` (the chest on the plinth, x1 and x10, keys used first), `ShopStage`, `ShopDoor`; the store's three pages lie behind the doors (`ShopLootboxTab.open_page`).
+  The owner's rules for every screen from now on: no word on a button's rim or a card's frame (one line inside a button, a side word above it, card margins of about 40), and as few words as possible (an icon, a number or a rank badge says it).
 
   The owner's rules: the weapon arm is drawn under the body and behind the head; an empty hand rises from below in front of the face, over the head, and strikes straight down; never flip, squash or spin the whole picture; no gaps at the joints; a rock or blade touches the hero in the frame the hit is settled, and a dodge clears it.
   New effects use the hero's pixel (4.96 pt), 3 or 4 flat tones, no translucent copies. After changing a clip: run that enemy's `fx/trail.py` again and retime its cues (`tools/audio/<enemy>_cues.json` and `data/audio.json`). After drawing a Veyrath sheet: `fx/pack.py` (spec 04, "Enemy attack clips and effects").

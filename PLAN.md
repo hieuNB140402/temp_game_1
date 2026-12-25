@@ -1034,3 +1034,9 @@
   - A locked hero has UNLOCK and FREE TRIAL, one on trial can be picked and bought. New Gems open UNLOCK while the list is out. Back closes the list first (`HeroGearTab.go_back`).
   - On a long phone the cards grow and show more of the picture's top; with more heroes the page scrolls.
   - DoD: every suite, layout in both languages, a bot and data validation in a copy; captures at 16:9 and 19.5:9 (`tools/rig/hero_list_shot.gd`). Not seen on a phone.
+
+- [x] **Task 20.88: the Shop rebuilt around one chest on the plinth** DONE 2026-12-25
+  - Of three layouts the owner took B. The Shop opens on `ShopShrine`: the chest on the candle plinth of Home (`ShopStage`), arrows to the other chest (a red dot above them while its free opening waits), a plate with the pity bar (S) or FREE (A) and two buttons, x1 and x10, and three doors (`ShopDoor`) to the pages HEROES, KEYS and FREE REWARDS. No page scrolls on a phone. BACK, the phone's too, goes to the chests first.
+  - Owner: a button pays with keys when there are enough of them, else with Gold or Gems (`mode_for`). No price, odd or reward changed.
+  - Owner, two rules for every later screen: no word lies on a button's rim or a card's frame, and as few words as can be: pictures, numbers and rank badges instead. So a `ShopButton` is one line inside its face, a word that belongs to it stands above it (`ShopStyle.under`), the Shop's cards have margins of 42 and 34, and OPEN, BUY, WATCH AD, HELD, OWNED and the notes are gone. In the ten openings a tap on an item names it.
+  - DoD: `test_shop` checks both payments, the doors, BACK and that no word lies on a rim; every suite but `test_stand_home` and `test_fight_space`, layout in both languages, a bot and data validation in a copy of the final tree; captures at 16:9 and 20:9 (`tools/rig/shop_views.gd`). Not seen on a phone.

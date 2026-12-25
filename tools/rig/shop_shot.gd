@@ -54,14 +54,10 @@ func _shop() -> MainHome:
 	return home
 
 
-## `at` scrolls to a block: "top", "middle" (heroes), "bottom" (the end).
+## `at` is a page: "top" (the chests), "middle" (HEROES), "bottom" (FREE REWARDS).
 func _scroll_to(home: MainHome, at: String) -> void:
 	var tab: ShopLootboxTab = home.shop_tab_host.get_child(0) as ShopLootboxTab
-	var sc: ScrollContainer = tab.scroll
-	match at:
-		"top": sc.scroll_vertical = 0
-		"middle": sc.scroll_vertical = int((tab.find_child("HeroesBlock", true, false) as Control).position.y + (sc.get_child(0) as Control).position.y) - 10
-		"bottom": sc.scroll_vertical = 100000
+	tab.open_page({"top": "CHESTS", "middle": "HEROES", "bottom": "REWARDS"}[at])
 	await _wait(6)
 
 

@@ -1,7 +1,7 @@
 class_name ShopStyle
 extends RefCounted
-## The Shop page's look, on the Home hub's kit (HomeChrome): slate cards, the violet card of the S chest, the part and block titles,
-## and the pity bar. Its buttons are ButtonKit's (the S chest's are the "special" role).
+## The Shop page's look, on the Home hub's kit (HomeChrome): slate cards, the violet card of the S chest and
+## the pity bar. Its buttons are ButtonKit's (the S chest's are the "special" role).
 
 const VIOLET: Color = Color("a060ff")
 const VIOLET_LIGHT: Color = Color("d9bcff")
@@ -17,7 +17,7 @@ static func card_box(kind: String = "slate") -> ChamferBox:
 		b.fill_top = Color("34205a"); b.fill_bottom = Color("1b1033")
 	else:
 		b = HomeChrome.make("banner")
-	b.content_margin_left = 24.0; b.content_margin_right = 24.0; b.content_margin_top = 20.0; b.content_margin_bottom = 20.0
+	b.content_margin_left = 42.0; b.content_margin_right = 42.0; b.content_margin_top = 34.0; b.content_margin_bottom = 34.0   # clear of the stone rim
 	return b
 
 
@@ -37,47 +37,21 @@ static func states(btn: Button, family: String) -> void:
 	ButtonKit.set_faces(btn, family)
 
 
-## A title between two rules, centred: "THE CHESTS", "THE STORE" (a part of the page).
-static func part_title(text: String, node_name: String, col: Color = UiTokens.GOLD_LIGHT) -> Control:
-	var hb := HBoxContainer.new()
-	hb.name = node_name
-	hb.add_theme_constant_override("separation", 18)
-	hb.alignment = BoxContainer.ALIGNMENT_CENTER
-	hb.add_child(_rule())
-	var l := Label.new()
-	l.text = text
-	l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	UiKit.style_label(l, 44, col, 8)
-	hb.add_child(l)
-	hb.add_child(_rule())
-	return hb
-
-
-## A block's title, left aligned with its icon ("HEROES", "KEYS", "FREE REWARDS"); `info` fills the right end (a note or chips).
-static func block_title(icon_name: String, text: String, node_name: String) -> HBoxContainer:
-	var hb := HBoxContainer.new()
-	hb.name = node_name
-	hb.add_theme_constant_override("separation", 14)
-	hb.add_child(UiKit.icon_rect(icon_name, 56))
-	var l := Label.new()
-	l.text = text
-	l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	UiKit.style_label(l, 38, UiKit.GOLD, 7)
-	hb.add_child(l)
-	var rule: Control = _rule()
-	rule.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hb.add_child(rule)
-	return hb
-
-
-static func _rule() -> Control:
-	var c := ColorRect.new()
-	c.color = Color(UiTokens.GOLD_DARK, 0.9)
-	c.custom_minimum_size = Vector2(40.0, 4.0)
-	c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	c.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	return c
+## A button with a word over it, outside its frame.
+static func under(text: String, btn: Control, node_name: String, col: Color = UiKit.CREAM, icon_name: String = "") -> VBoxContainer:
+	var vb := VBoxContainer.new()
+	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	vb.add_theme_constant_override("separation", 8)
+	var l: Label = ArchiveArt.text(text, 30, col, true)
+	l.name = node_name
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 8)
+	if not icon_name.is_empty(): row.add_child(UiKit.icon_rect(icon_name, 40))
+	row.add_child(l)
+	vb.add_child(row)
+	vb.add_child(btn)
+	return vb
 
 
 ## The pity bar: the framed bar (StoneBar) with a fill in the rank's colour.

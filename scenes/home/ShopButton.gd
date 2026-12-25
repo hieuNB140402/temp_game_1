@@ -1,13 +1,18 @@
 class_name ShopButton
 extends Button
-## A button of the Shop (OPEN, BUY, WATCH AD): a small caption over an icon and a text, in a ButtonKit face ("play" ember for the
+## A button of the Shop (OPEN, BUY, WATCH AD): one line, a word, an icon and a text (OPEN x1, a key, 3/1), in a ButtonKit face ("play" ember for the
 ## primary actions, "gold" for a reward, "violet" for the S chest, "slate", or a role name). When it cannot be used (`disabled`) it
 ## shows the locked face and ButtonKit dims its caption, icon and text, so a price the wallet cannot pay reads as greyed.
+
+const SIDE: float = 34.0   # the stone rim at each end
+const GAP: int = 10
 
 var caption: Label
 var label: Label
 
 var _icon: TextureRect
+var _lead: TextureRect
+var _apart: Control
 var _base_size: int = 32
 
 
@@ -18,23 +23,25 @@ func setup(caption_text: String, icon_name: String, text_: String, family: Strin
 	custom_minimum_size = Vector2(0.0, UiTokens.TOUCH)
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	ShopStyle.states(self, family)
-	var vb := VBoxContainer.new()
-	vb.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	vb.offset_left = 10.0; vb.offset_right = -10.0; vb.offset_top = 4.0; vb.offset_bottom = -4.0
-	vb.alignment = BoxContainer.ALIGNMENT_CENTER
-	vb.add_theme_constant_override("separation", -2)
-	vb.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(vb)
-	caption = Label.new()
-	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	UiKit.style_label(caption, 22, Color(1.0, 0.93, 0.78, 0.9), 4)
-	vb.add_child(caption)
-	var row := HBoxContainer.new()
+	var row := HBoxContainer.new()   # one line: the face inside the stone rim has no room for a second
+	row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	row.offset_left = SIDE; row.offset_right = -SIDE; row.offset_top = 4.0; row.offset_bottom = -4.0
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_theme_constant_override("separation", 8)
+	row.add_theme_constant_override("separation", GAP)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	vb.add_child(row)
+	add_child(row)
+	_lead = UiKit.icon_rect("chest", 52)
+	_lead.visible = false
+	row.add_child(_lead)
+	caption = Label.new()
+	caption.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UiKit.style_label(caption, font_size, Color(1.0, 0.93, 0.78), 6)
+	row.add_child(caption)
+	_apart = Control.new()   # what is opened, then its price
+	_apart.custom_minimum_size.x = 12.0
+	_apart.visible = false
+	row.add_child(_apart)
 	_icon = UiKit.icon_rect("coin", 44)
 	row.add_child(_icon)
 	label = Label.new()
@@ -60,8 +67,26 @@ func set_content(caption_text: String, icon_name: String, text_: String) -> void
 
 ## A text that is wider than the button (a long Vietnamese word) is set smaller; one that fits keeps the size it was made with.
 func _fit_label() -> void:
-	if label != null and size.x > 40.0:
-		UiKit.fit_font(label, size.x - 20.0 - (52.0 if _icon.visible else 0.0), _base_size, 18)
+	if label == null or size.x < 40.0: return
+	var room: float = size.x - SIDE * 2.0 - (44.0 + GAP if _icon.visible else 0.0) - (float(GAP) if caption.visible else 0.0)
+	if _lead.visible: room -= 64.0 + GAP * 2
+	var px: int = _base_size
+	while px > 18 and _wide(label, px) + (_wide(caption, px) if caption.visible else 0.0) > room: px -= 1
+	for l: Label in [caption, label]: l.add_theme_font_size_override("font_size", px)
+
+
+static func _wide(l: Label, px: int) -> float:
+	return l.get_theme_font("font").get_string_size(l.tr(l.text), HORIZONTAL_ALIGNMENT_LEFT, -1, px).x + 8.0
+
+
+## "chest x10" before the price: a picture and a count instead of words.
+func set_lead(picture: String, text_: String) -> void:
+	_lead.texture = UiKit.icon(picture)
+	_lead.visible = true
+	_apart.visible = true
+	caption.text = text_
+	caption.visible = true
+	_fit_label()
 
 
 ## A currency icon with its own tint (the special key is gold-tinted).

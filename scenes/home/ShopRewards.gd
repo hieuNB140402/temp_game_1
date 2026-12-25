@@ -1,10 +1,10 @@
 class_name ShopRewards
 extends VBoxContainer
-## The store's FREE REWARDS block: one row per daily ad offer the ad economy lists (ShopAds.offers: a currency, an amount, a daily limit),
-## each with the currency's icon, "+amount CURRENCY", "used/limit today" and a WATCH AD button. WATCH AD plays a rewarded ad
+## The Shop's FREE REWARDS page: one row per daily ad offer the ad economy lists (ShopAds.offers: a currency, an amount, a daily limit),
+## each with the currency's icon, "+amount" and a button with the ad sign and "used/limit". It plays a rewarded ad
 ## (placement = the offer id) and on its reward claims the offer; it is disabled when the day's limit is reached, when offline, or while
 ## an ad plays. The Shop only lists what the data holds. At the end, the WEEKLY BONUS: this week's ad count and one button per weekly tier
-## (Economy.weekly_ad_tiers), shut until the count reaches the tier, CLAIMED once taken (RetentionSystem.claim_weekly_ad_milestone).
+## (Economy.weekly_ad_tiers), shut until the count reaches the tier, a tick once taken (RetentionSystem.claim_weekly_ad_milestone).
 
 signal claimed(offer_id: String, got: Dictionary)
 
@@ -16,7 +16,6 @@ var _pending: String = ""
 func _init() -> void:
 	name = "RewardsBlock"
 	add_theme_constant_override("separation", 14)
-	add_child(ShopStyle.block_title("ad", "FREE REWARDS", "RewardsTitle"))
 	_rows = VBoxContainer.new()
 	_rows.name = "AdRows"
 	_rows.add_theme_constant_override("separation", 14)
@@ -62,18 +61,10 @@ func _row(o: Dictionary, online: bool) -> PanelContainer:
 	hb.add_child(vb)
 	var amount := Label.new()
 	amount.name = "Amount"
-	var cname: String = str(ShopData.CURRENCY_NAMES.get(cur, cur.to_upper()))
-	if int(o["amount"]) > 1 and cname.ends_with("KEY"):
-		cname += "S"
-	amount.text = "+%s %s" % [UiKit.fmt_int(int(o["amount"])), Loc.t(cname)]
-	UiKit.style_label(amount, 36, ShopStyle.VIOLET_LIGHT if cur == "goldenKeys" else UiKit.GOLD, 7)
+	amount.text = "+%s" % UiKit.fmt_int(int(o["amount"]))
+	UiKit.style_label(amount, 38, ShopStyle.VIOLET_LIGHT if cur == "goldenKeys" else UiKit.GOLD, 7)
 	vb.add_child(amount)
-	var used := Label.new()
-	used.name = "Used"
-	used.text = Loc.t("%d/%d today") % [int(o["used"]), int(o["limit"])]
-	UiKit.style_label(used, 26, UiTokens.TEXT_MUTED, 4)
-	vb.add_child(used)
-	var b: ShopButton = ShopButton.new().setup("", "ad", _watch_text(online, left), "gold", 30)
+	var b: ShopButton = ShopButton.new().setup("", "ad", "%d/%d" % [int(o["used"]), int(o["limit"])] if online else "OFFLINE", "gold", 38)
 	b.name = "WatchBtn_%s" % oid
 	b.size_flags_horizontal = Control.SIZE_SHRINK_END
 	b.custom_minimum_size = Vector2(320.0, UiTokens.TOUCH)
@@ -100,7 +91,7 @@ func _refresh_weekly() -> void:
 	card.name = "WeeklyBlock"
 	_weekly.add_child(card)
 	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 12)
+	vb.add_theme_constant_override("separation", 22)
 	card.add_child(vb)
 	var head := Label.new()
 	head.text = "WEEKLY BONUS"
@@ -113,8 +104,8 @@ func _refresh_weekly() -> void:
 	line.add_child(bar)
 	var prog := Label.new()
 	prog.name = "WeeklyProgress"
-	prog.text = Loc.t("ADS WATCHED THIS WEEK  %d") % watched
-	UiKit.style_label(prog, 24, UiKit.CREAM, 4)
+	prog.text = "%d/%d" % [watched, top]
+	UiKit.style_label(prog, 30, UiKit.CREAM, 4)
 	line.add_child(prog)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 14)
@@ -123,25 +114,18 @@ func _refresh_weekly() -> void:
 		row.add_child(_tier_button(t as Dictionary, watched, (w["claimed"] as Array).has(int((t as Dictionary)["ads"]))))
 
 
-func _tier_button(tier: Dictionary, watched: int, taken: bool) -> ShopButton:
+## A tier: the ad sign and 3 over its button, which shows the reward (its icon and x2), or a tick. Locked until reached, locked again once claimed.
+func _tier_button(tier: Dictionary, watched: int, taken: bool) -> Control:
 	var ads: int = int(tier["ads"])
-	var reached: bool = watched >= ads
-	var b: ShopButton = ShopButton.new().setup(Loc.t("%d ADS") % ads, "", Economy.label(str(tier["currency"]), int(tier["amount"])), "gold", 28)   # a reward tier: locked until reached, locked again once claimed
+	var b: ShopButton = ShopButton.new().setup("", "check" if taken else "", "" if taken else "×%d" % int(tier["amount"]), "gold", 34)
 	b.name = "WeeklyBtn_%d" % ads
-	if taken:
-		b.set_content(Loc.t("%d ADS") % ads, "check", "CLAIMED")
-	else:
-		b.set_currency_icon(str(tier["currency"]))
-	b.disabled = taken or not reached
+	if not taken: b.set_currency_icon(str(tier["currency"]))
+	b.disabled = taken or watched < ads
 	b.pressed.connect(func() -> void:
 		ShopAds.claim_weekly(ads)
 		refresh()
 	)
-	return b
-
-
-static func _watch_text(online: bool, left: int) -> String:
-	return "OFFLINE" if not online else ("WATCH AD" if left > 0 else "NO ADS LEFT")
+	return ShopStyle.under("%d" % ads, b, "Tier_%d" % ads, UiKit.CREAM, "ad")
 
 
 func _on_watch(offer_id: String) -> void:

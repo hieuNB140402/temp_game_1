@@ -98,15 +98,15 @@ func test_shop_ads() -> void:
 	chk("no FREE ADS button on the Home view", home.home_view.find_child("FreeAdsBtn", true, false) == null)
 	home.switch_tab("SHOP")
 	await _wait(4)
-	chk("the Shop has no FREE ADS card any more: its free rewards are rows of the page (tests/test_shop.gd)", home.shop_tab_host.find_child("FreeAdsBtn", true, false) == null and not (home.shop_tab_host.get_child(0) as ShopLootboxTab).has_signal("ads_pressed")
+	chk("the Shop has no FREE ADS card any more: its free rewards are a page of their own (tests/test_shop.gd)", home.shop_tab_host.find_child("FreeAdsBtn", true, false) == null and not (home.shop_tab_host.get_child(0) as ShopLootboxTab).has_signal("ads_pressed")
 		and not (home.get("_popups") as Dictionary).has("ads") and home.shop_tab_host.find_children("AdRow_*", "PanelContainer", true, false).size() == (rs.call("daily_ad_offers") as Array).size())
 	sm.data["currencies"]["standardKeys"] = 3; sm.data["currencies"]["goldenKeys"] = 0
 	(home.shop_tab_host.get_child(0) as ShopLootboxTab).refresh()
 	await _wait(3)
-	var std: ShopButton = home.shop_tab_host.find_child("Pay_standardKeys", true, false) as ShopButton
-	var gold_key: ShopButton = home.shop_tab_host.find_child("Pay_goldenKeys", true, false) as ShopButton
-	chk("the Shop shows the keys held on a key button: 3/1, open", std != null and std.label.text == "3/1" and not std.disabled)
-	chk("... and 0/1, shut, with no golden key", gold_key != null and gold_key.label.text == "0/1" and gold_key.disabled)
+	var shr: ShopShrine = (home.shop_tab_host.get_child(0) as ShopLootboxTab).shrine
+	chk("the S chest with no special key asks Gems", shr.box_id == "box_golden" and shr.mode_for(1) == "FALLBACK")
+	shr.turn(1)
+	chk("the A chest shows the keys held on its button: 3/1, open", shr.one_btn.label.text == "3/1" and not shr.one_btn.disabled)
 	home.switch_tab("HOME")
 	await _wait(4)
 

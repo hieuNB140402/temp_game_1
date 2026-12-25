@@ -335,6 +335,11 @@ func test_no_iap() -> void:
 	chk("the Home screen has no IAP dialog, no RESTORE PURCHASES and no PACKS button", home.get_node_or_null("IAPModal") == null and home.find_child("RestoreBtn", true, false) == null and home.find_child("IapBtn", true, false) == null)
 	home.switch_tab("SHOP")
 	await _wait(10)
-	chk("the Shop shows the A chest and the S chest each with a rates button, the S chest with a 50-pull pity bar", home.find_children("RatesBtn", "Button", true, false).size() == 2 and home.find_children("PityRow", "HBoxContainer", true, false).size() == 1)
+	var shr: ShopShrine = (home.shop_tab_host.get_child(0) as ShopLootboxTab).shrine
+	var shown: Dictionary = {}
+	for i: int in 2:
+		shown[shr.box_id] = [shr.find_child("RatesBtn", true, false) != null, shr.pity_bar.is_visible_in_tree(), int(shr.pity_bar.max_value)]
+		shr.turn(1)
+	chk("the Shop shows the A chest and the S chest each with a rates button, the S chest with a 50-pull pity bar", shown.size() == 2 and shown["box_standard"][0] and not shown["box_standard"][1] and shown["box_golden"] == [true, true, 50])
 	home.queue_free()
 	await _wait(3)
