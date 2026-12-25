@@ -7,7 +7,7 @@ Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
   encryption, safe area). It also says which spec in `docs/ai_specs/` to read for each feature.
 - `.claude/rules/scene-files.md`: before hand-editing `.tscn`, `.tres`, `.uid`, `project.godot` or `export_presets.cfg`.
-- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.101).
+- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.102).
 - `docs/TODO.md`: what is still open, in Vietnamese.
 
 ## Working with the owner
@@ -291,6 +291,9 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
 
 **The MODES screen (PLAN Tasks 20.53 and 20.94, 2026-12-25):** posters in three groups, TODAY, THIS WEEK and NO LIMIT (`ModesTab`, `ModeTile`): the whole poster is the button, an emblem and a number in its corner, a red gem (`call_out`) when something waits; the rules are behind the three dots (`MoreButton`, `ModeInfoDialog`; spec 09).
   Posters grow with the width and the page scrolls; never fit them to the height. A new mode needs a poster: `art_src/ui_modes/posters.py`, painted from the game's own figures, and its cell in `ModePoster.CELLS`.
+
+**The pages before a mode starts (PLAN Task 20.102, 2026-12-25):** each is a scene of its own on `ScenePage` (`BountySheet` papers on a wall, `TrialSheet` a tower, `BossRushSheet` war banners, `TreasureSheet` three gates, `CursedPicker` stone tablets): laid out by hand in `_lay(size)`, no scroll, long rules only in `SceneNote` after a tap.
+  Scenery: `art_src/ui_modes/scenes.py` (usage in the header), its cells in `ScenePage.CELLS`. Captures: `tools/rig/prep_shot.gd`.
 
 **Hero levels (PLAN Task 20.40, 2026-12-24, spec 14):** level 30 at most, a point a level for ATK / HP / DEF / crit on the STATS screen, gifts on the hero's ARCHIVE page. Experience is shown only at the end of a run:
   a new result screen goes through `ExpeditionOverlay.end_run(spec)` (Task 20.97), which shows it. Any code that builds a hero's fight stats goes through `CombatFormula.load_hero_combat_stats`, which adds the points.

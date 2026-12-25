@@ -1123,3 +1123,10 @@
   - Redrawn from the new body: his tail and its flame, the great wings, the giant forearms (`claw.py`, `forearm`), his shadows. The giant skull of The Closing Night keeps the finer skull of the first pictures (`source/skull_256/`), now with the corona behind it.
   - Code: the seam of `rig_half.gdshader` follows the new figure, `RigHalves` tears the corona too, the drips of `DreadShroud` count in fixed cells. New ARCHIVE portrait.
   - DoD: on a fresh copy `test_syzareth`, `test_stand_home` and `test_fight_space` (him), `test_archive`, `test_archive_more`, layout in both languages, balance, redesign, bounty, audio, data validation and a bot. Not seen on a phone.
+- [x] **Task 20.102: the pages before a mode starts, each a scene of its own** DONE 2026-12-25
+  - The next screens of the owner's change of structure. Of three layouts they took B, for the five sheets that opened over MODES and Home: they are full pages now, with BACK, and nothing scrolls (`ScenePage`).
+  - Bounty Hunt: three wanted papers on a wall and a scrap with the bonus for all three. Trial Tower: a tower climbed tier by tier, the foes ahead only black shapes. Boss Rush: the bosses over four war banners. Treasure Hunt: three gates, the hero before the picked one. Cursed Expedition: nine stone tablets that burn violet when taken.
+  - The three cards that opened by holding a row (`BountyCard`, `TrialFloorCard`, `BossRushCard`) are gone; a tap opens `SceneNote` with every rule in full. No rule, price or reward changed.
+  - Fixed on the way: the emblems of the MODES posters showed through every page opened over them (`ModeTile.mark` had a z_index).
+  - Scenery painted by `art_src/ui_modes/scenes.py` at 4 pt a pixel.
+  - DoD: on the merged tree every suite except `test_stand_home` and `test_fight_space`, layout in both languages (the tower is checked now too), a bot, data and i18n validation; captures at 16:9 and 19.5:9 (`tools/rig/prep_shot.gd`). Not seen on a phone.

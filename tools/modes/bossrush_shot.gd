@@ -94,14 +94,14 @@ func _rs_board(dir: String) -> void:
 	var sheet: BossRushSheet = home.find_children("*", "BossRushSheet", true, false)[0] as BossRushSheet
 	var s2: Dictionary = BossRushRun.store()
 	(s2["first"] as Array).append("NORMAL"); (s2["best"] as Dictionary)["NORMAL"] = 4
-	sheet._refresh()
+	sheet.refresh()
 	f = await _frames(dir, 20, f)
 	_snap(dir + "/board_open.png")
-	var row: Button = sheet._list.get_node("Rush_BRUTAL") as Button
-	row.button_down.emit()
+	var row: Button = sheet.banners["BRUTAL"] as Button
+	row.pressed.emit(); sheet._tell()
 	f = await _frames(dir, 34, f)
 	_snap(dir + "/hold_brutal.png")
-	row.button_up.emit()
+	sheet.note.close()
 	f = await _frames(dir, 12, f)
 	(sheet.find_child("RushGo_NORMAL", true, false) as Button).pressed.emit()
 	var g: int = 0

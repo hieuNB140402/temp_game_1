@@ -146,9 +146,9 @@ static func mark(icon: String, text_: String, side: float = 68.0) -> Control:
 	hb.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	hb.add_theme_constant_override("separation", roundi(side * -0.45))   # the plate starts behind the emblem
 	var pic: TextureRect = UiKit.icon_rect(icon, roundi(side))
-	pic.z_index = 1
 	hb.add_child(pic)
 	var p := PanelContainer.new()
+	p.show_behind_parent = true   # under the emblem; a z_index would show through the pages opened over it
 	p.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var s := StyleBoxFlat.new()

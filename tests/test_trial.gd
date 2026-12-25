@@ -248,36 +248,28 @@ func test_sheet() -> void:
 	root.add_child(sh)
 	sh.open()
 	await process_frame
-	chk("10 floors listed, the top first", sh._list.get_child_count() == 10 and sh._list.get_child(0).name == &"Floor_10")
+	chk("10 tiers, the top first, each lower than the one before", sh.tiers.size() == 10 and sh.tiers[0].name == &"Floor_10" and range(1, 10).all(func(i: int) -> bool: return sh.tiers[i].position.y >= sh.tiers[i - 1].position.y + sh.tiers[i - 1].size.y - 1.0))
+	chk("the tower fits the page", sh.tiers[0].position.y >= ScenePage.TOP and sh.tiers[9].position.y + sh.tiers[9].size.y <= sh.page.size.y + 1.0)
 	chk("FIGHT on floor 1, the rest locked", sh.find_child("TrialFight_1", true, false) != null and sh.find_child("TrialFight_2", true, false) == null)
-	var hs: Array = []
-	for c: Node in sh._list.get_children(): hs.append((c as Control).size.y)
-	chk("every floor's row has the same height", hs.max() == hs.min() and float(hs[0]) >= TrialSheet.ROW_H)
-	var row: Button = sh._list.get_node("Floor_5") as Button
-	row.button_down.emit()
-	await create_timer(SkillDeck.HOLD_SEC + 0.15).timeout
+	sh.tiers[5].pressed.emit()
 	await process_frame
-	chk("holding a row opens its card", sh._card.shown_floor == 5 and sh._card.visible)
-	chk("... with the rules in full and the reward", _card_text(sh._card).contains(str((TrialRun.effects(5)[0] as Dictionary)["desc"])) and _card_text(sh._card).contains("FIRST CLEAR"))
-	row.button_up.emit()
-	chk("release closes it", sh._card.shown_floor == 0)
-	row.button_down.emit(); row.button_up.emit()
-	await create_timer(SkillDeck.HOLD_SEC + 0.15).timeout
-	chk("a short tap opens nothing", sh._card.shown_floor == 0)
+	chk("a tap on a tier tells its rules in full, not yet who waits there", _card_text(sh.note).contains(str((TrialRun.effects(5)[0] as Dictionary)["desc"])) and _card_text(sh.note).contains("First clear") and not _card_text(sh.note).contains("Enemy:"))
+	sh.note.close()
 	var got: Array = []
 	sh.started.connect(func(f: int) -> void: got.append(f))
 	(sh.find_child("TrialFight_1", true, false) as Button).pressed.emit()
 	chk("FIGHT hands over its floor", got == [1])
 	TrialRun.begin(1); TrialRun.on_clear(1)
-	sh._refresh()
+	sh.refresh()
 	await process_frame
 	chk("a cleared floor has REPLAY, the next FIGHT", sh.find_child("TrialReplay_1", true, false) != null and sh.find_child("TrialFight_2", true, false) != null)
-	chk("no ad button while tries are left", not sh._ad.visible)
+	chk("no ad button while tries are left", sh._ad == null)
 	for i: int in range(5): TrialRun.begin(2)
-	sh._refresh()
+	sh.refresh()
 	await process_frame
-	chk("no tries: FIGHT shut, the ad button shows", (sh.find_child("TrialFight_2", true, false) as Button).disabled and sh._ad.visible and not sh._ad.disabled)
+	chk("no tries: FIGHT shut, the ad button shows", (sh.find_child("TrialFight_2", true, false) as Button).disabled and sh._ad != null and not sh._ad.disabled)
 	sh._on_ad("trial_retry")
+	await process_frame
 	await process_frame
 	chk("an ad try opens FIGHT again", TrialRun.tries_left() == 1 and not (sh.find_child("TrialFight_2", true, false) as Button).disabled)
 	sh.queue_free()

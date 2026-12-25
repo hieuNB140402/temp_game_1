@@ -171,18 +171,18 @@ func test_sheet() -> void:
 	sh.open()
 	await process_frame
 	await process_frame
-	chk("four rows, Normal first", sh._list.get_child_count() == 4 and sh._list.get_child(0).name == &"Rush_NORMAL")
-	chk("CHALLENGE on Normal, the others locked", sh.find_child("RushGo_NORMAL", true, false) != null and sh.find_child("RushGo_BRUTAL", true, false) == null and _texts(sh._list.get_node("Rush_BRUTAL")).contains("CLEAR BOSS RUSH FIRST"))
-	var hs: Array = []
-	for c: Node in sh._list.get_children(): hs.append((c as Control).size.y)
-	chk("every row has the same height (to the pixel the split rounds)", float(hs.max()) - float(hs.min()) <= 1.0 and float(hs[0]) >= BossRushSheet.ROW_MIN)
-	var row: Button = sh._list.get_node("Rush_NORMAL") as Button
-	row.button_down.emit()
-	await create_timer(SkillDeck.HOLD_SEC + 0.15).timeout
+	chk("four banners, Normal first and in hand", sh.banners.size() == 4 and str(sh.banners.keys()[0]) == "NORMAL" and sh.picked == "NORMAL")
+	chk("CHALLENGE on Normal", not (sh.find_child("RushGo_NORMAL", true, false) as Button).disabled)
+	sh.banners["BRUTAL"].pressed.emit()
 	await process_frame
-	chk("holding a row opens its card: the bosses and the reward", sh._card.shown == "NORMAL" and _texts(sh._card).contains("FINALE: Veyrath, Abyssal Reaper") and _texts(sh._card).contains("THIS WEEK, ON A CLEAR"))
-	row.button_up.emit()
-	chk("release closes it", sh._card.shown == "")
+	chk("a shut variant tells what opens it, CHALLENGE is shut", (sh.find_child("RushGo_BRUTAL", true, false) as Button).disabled and _texts(sh._foot).contains("CLEAR BOSS RUSH FIRST"))
+	sh.banners["NORMAL"].pressed.emit()
+	await process_frame
+	chk("the pay is the week's reward and the first clear's Relic", sh.find_child("RelicChip", true, false) != null and _texts(sh._foot).contains(UiKit.fmt_int(int(BossRushRun.reward("NORMAL")["gold"]))))
+	sh._tell()
+	await process_frame
+	chk("the note names the bosses in order", _texts(sh.note).contains("3. Veyrath"))
+	sh.note.close()
 	var got: Array = []
 	sh.started.connect(func(v: String) -> void: got.append(v))
 	(sh.find_child("RushGo_NORMAL", true, false) as Button).pressed.emit()
@@ -190,9 +190,11 @@ func test_sheet() -> void:
 	var r: BossRushRun = BossRushRun.new("NORMAL")
 	r.hits = 2
 	for i: int in r.count(): r.on_clear(i)
-	sh._refresh()
+	sh.refresh()
 	await process_frame
-	chk("after a clear: claimed, the record, the variants open", _texts(sh._list.get_node("Rush_NORMAL")).contains("CLAIMED THIS WEEK") and _texts(sh._list.get_node("Rush_NORMAL")).contains("BEST: 2 HITS") and sh.find_child("RushGo_CURSED", true, false) != null)
+	chk("after a clear: claimed, the record, the variants open", _texts(sh._foot).contains("CLAIMED THIS WEEK") and _texts(sh.banners["NORMAL"]).contains("2") and sh.find_child("RelicChip", true, false) == null)
+	sh.pick("CURSED")
+	chk("... and CURSED can start", not (sh.find_child("RushGo_CURSED", true, false) as Button).disabled)
 	sh.queue_free()
 
 

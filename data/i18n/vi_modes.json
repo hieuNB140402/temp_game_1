@@ -273,5 +273,10 @@
  "Your next damaging skill hits %d%% harder.": "Chiêu gây sát thương kế tiếp mạnh hơn %d%%.",
  "You gain %d AP at once.": "Nhận ngay %d AP.",
  "The enemy takes %d Break damage, then the count starts again.": "Địch chịu %d sát thương Break, rồi đếm lại từ đầu.",
- "At %d: %s": "Mốc %d: %s"
+ "At %d: %s": "Mốc %d: %s",
+ "START": "BẮT ĐẦU",
+ "Tries are free.": "Thử lại miễn phí.",
+ "First clear of the week. A win gives the try back.": "Lần vượt đầu trong tuần. Thắng sẽ được hoàn lượt thử.",
+ "Replay: a loss still costs a try.": "Chơi lại: thua vẫn mất một lượt thử.",
+ "Battles, traps, chests, a merchant and an altar lie between you and its keeper; his chest is the richest. A fall keeps half the bag.": "Trận chiến, bẫy, rương, thương nhân và tế đàn nằm giữa bạn và người giữ kho; rương của hắn giàu nhất. Gục ngã vẫn giữ được nửa túi."
 }

@@ -68,7 +68,7 @@ func _cs_sheet(dir: String) -> void:
 	var host: Node = home.get("popup_host")
 	var pick: CursedPicker = host.get_child(host.get_child_count() - 1) as CursedPicker
 	for id: String in ["cu_wrath", "cu_hastened", "cu_burning_floor"]:
-		(pick._list.get_node("Curse_" + id) as Button).pressed.emit()
+		(pick.slabs[id] as Button).pressed.emit()
 		f = await _frames(dir, 14, f)
 	_snap(dir + "/sheet_three.png")
 	pick._start.pressed.emit()

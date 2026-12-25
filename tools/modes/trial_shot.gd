@@ -100,19 +100,18 @@ func _ts_sheet(dir: String) -> void:
 	f = await _frames(dir, 30, f)
 	_snap(dir + "/sheet.png")
 	var sheet: TrialSheet = home.find_children("*", "TrialSheet", true, false)[0] as TrialSheet
-	var row: Button = sheet._list.get_node("Floor_6") as Button
-	row.button_down.emit()   # hold a row: its card opens
+	var row: Button = sheet.find_child("Floor_6", true, false) as Button
+	row.pressed.emit()   # hold a row: its card opens
 	f = await _frames(dir, 30, f)
 	_snap(dir + "/hold.png")
-	row.button_up.emit()
+	sheet.note.close()
 	f = await _frames(dir, 10, f)
-	var top: Button = sheet._list.get_node("Floor_10") as Button
-	sheet._scroll.scroll_vertical = 0
+	var top: Button = sheet.find_child("Floor_10", true, false) as Button
 	f = await _frames(dir, 6, f)
-	top.button_down.emit()
+	top.pressed.emit()
 	f = await _frames(dir, 30, f)
 	_snap(dir + "/hold_top.png")
-	top.button_up.emit()
+	sheet.note.close()
 	f = await _frames(dir, 10, f)
 	_snap(dir + "/sheet_top.png")
 	(sheet.find_child("TrialFight_4", true, false) as Button).pressed.emit()

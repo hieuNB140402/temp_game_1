@@ -351,7 +351,7 @@ func test_screens() -> void:
 	fresh_save(10)
 	var sh := TreasureSheet.new(); root.add_child(sh); sh.open()
 	await process_frame
-	chk("the sheet: three vaults, tier 3 locked, tier 2 picked, START live", sh._rows.get_child_count() == 3 and (sh.find_child("TreasureTier_3", true, false) as Button).disabled and sh._tier == 2 and not sh._start.disabled)
+	chk("the sheet: three vaults, tier 3 locked, tier 2 picked, START live", sh.gates.size() == 3 and (sh.find_child("TreasureTier_3", true, false) as Button).disabled and sh._tier == 2 and not sh._start.disabled)
 	var got: Array[int] = []
 	sh.started.connect(func(t: int) -> void: got.append(t))
 	(sh.find_child("TreasureTier_1", true, false) as Button).pressed.emit()

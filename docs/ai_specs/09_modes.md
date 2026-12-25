@@ -7,8 +7,8 @@ Data: `data/modes.json`. Code: `scenes/modes/` (`ModeCatalog`, `ModeScale`, `Mod
 `CursedOverlay`, `TrialRun`, `TrialOverlay`, `TreasureRun`, `TreasureMapGen`, `TreasureMap`, `TreasureOverlay`, `TreasureEvents`,
 `TrapFx`, `BountyRun`, `BountyWatch`, `BountyOverlay`, `BossRushRun`, `BossRushOverlay`, `SurvivalRun`, `SurvivalOverlay`),
 `scenes/home/CursedButton.gd`,
-`scenes/home/CursedPicker.gd`, `scenes/home/TrialSheet.gd`, `scenes/home/TrialFloorCard.gd`, `scenes/home/TreasureSheet.gd`,
-`scenes/home/BountySheet.gd`, `scenes/home/BountyCard.gd`, `scenes/home/BossRushSheet.gd`, `scenes/home/BossRushCard.gd`,
+`scenes/home/ScenePage.gd`, `scenes/home/SceneNote.gd`, `scenes/home/CursedPicker.gd`, `scenes/home/TrialSheet.gd`, `scenes/home/TreasureSheet.gd`,
+`scenes/home/BountySheet.gd`, `scenes/home/BossRushSheet.gd`,
 `scenes/battle/RunRules.gd`, `scenes/battle/HazardFx.gd`, `scenes/battle/EnemyAffixes.gd`, `scenes/battle/AffixHud.gd`,
 `scenes/battle/AffixFx.gd`.
 Tests: `tests/test_abyss.gd`, `tests/test_cursed.gd`, `tests/test_trial.gd`, `tests/test_treasure.gd`, `tests/test_bounty.gd`,
@@ -22,6 +22,8 @@ Tests: `tests/test_abyss.gd`, `tests/test_cursed.gd`, `tests/test_trial.gd`, `te
 **Payout multiplier (phase 3).** The Gold, Upgrade Stones and Gems every mode pays are the tables of `modes.json` (and the stage's rewards for Bounty, Boss Rush and Survival) times
 `data/economy.json` `modeRewards` {`goldMult`, `stonesMult`, `gemsMult`}, applied by `scenes/modes/ModePay.gd` where a mode builds the amount it shows and pays (the number on screen is the number
 paid; a missing key is 1.0). Keys, Hell Ember, Relics and gear are untouched. See `11_combat_balance.md` section 8.
+
+**The pages before a mode starts (PLAN Task 20.102):** `ScenePage` is the shell of five full pages, each a scene of its own: BACK and title, a line of marks, a backdrop and a free `page` that each lays out in `_lay(size)` whenever the size changes; nothing scrolls. The scenery is `assets/sprites/ui/mode_scenes.png` with `scene_wall`, `scene_crypt` and `scene_floor`, painted by `art_src/ui_modes/scenes.py` (`ScenePage.CELLS` holds the places). What needs more words is told by `tell()` in a `SceneNote`; the phone's Back closes that first. Captures: `tools/rig/prep_shot.gd` (TALL=1 for a long phone).
 
 **The MODES screen (PLAN Task 20.94):** a scrolling page of posters in three groups, TODAY, THIS WEEK and NO LIMIT, the time left on the line of the group. A `ModeTile` is one button: the still poster (`ModePoster`; `art_src/ui_modes/posters.py` paints the sheet), the name, and `set_marks`: the mode's emblem and a number.
 `can_start` false (shut, or nothing left) means a tap only opens `ModeInfoDialog` with the rules, and the +1 MAP offer if there is one. `call_out` hangs the red gem on it. Tiles keep their proportions and follow the width (`set_zoom`). A new mode needs a cell in `ModePoster.CELLS`, a line in `ModesTab.MODES` and a place in a group.
@@ -129,9 +131,9 @@ Without the 4-Blessing cap and the Surge, strong builds passed floor 100 in over
 
 - **Where:** Home, on a stage already cleared, once the mode is open (after 1-10): a square violet **CURSED** button stands beside PLAY, under the
   stage banner (2026-12-25, Task 20.83); PLAY gives it room and fills the card when it is not there. A tap opens the sheet. PLAY itself stays a plain run, one tap.
-- **The sheet** (`CursedPicker`): every Curse of the library (§1) as a row (icon, name, effect, `+N%`); tap to take or drop one,
-  at most `cursed.maxCurses` (3), the other rows shut at 3; the total and `START  +N% LOOT` at the bottom (`PICK A CURSE`,
-  disabled, with none). It opens with the last pick (save `cursed.last`). START: `ExpeditionManager.start_stage_expedition(ch,
+- **The page** (`CursedPicker`, a `ScenePage`): the Curses of the library (§1) as stone tablets on a crypt wall (icon, name, `+N%`). A tap
+  wakes one, it burns violet, or lets it sleep; at most `cursed.maxCurses` (3), the others go dark at 3. Under them what the last one touched
+  does, a skull per Curse taken, the total and START (`PICK A CURSE`, disabled, with none). It opens with the last pick (save `cursed.last`). START: `ExpeditionManager.start_stage_expedition(ch,
   st, ids)`, which keeps the Curses only if `CursedRun.available(ch, st)`.
 - **The run** is the stage's own expedition with the Curses as `RunEffects` (`source` CURSE). The first node calls
   `CURSED EXPEDITION  +N% LOOT` with the Curse names; the strip ends with `[CURSED xN +N%]`.
@@ -154,10 +156,9 @@ stage's first-clear gems (approved by the owner).
 ## 5. Trial Tower (17.4)
 
 - **Where:** a TRIAL TOWER card in the Modes tab (open after 1-10; the card shows the next floor, the tries left and the time to
-  the next tower). CLIMB opens the tower sheet (`TrialSheet`): the 10 floors from the top down, every row the same height, each
-  with its rules' icons and names and its first-clear reward (or CLEARED). The next floor has FIGHT, a cleared one REPLAY, the
-  rest a lock. Holding a row (`SkillDeck.HOLD_SEC`) opens the floor's card (`TrialFloorCard`: role, enemy, each rule in full,
-  the reward or the replay gold); release closes it, a scroll cancels the hold.
+  the next tower). A tap opens the tower (`TrialSheet`, a `ScenePage`): the 10 floors as its tiers, the first at the foot, each with its
+  rules' icons and its foe, a black shape until it is reached. The next floor stands out as a balcony: rule names, first-clear reward, FIGHT
+  (with no tries left `+1` for an ad). A cleared one has REPLAY, the rest a lock. A tap on a tier tells its rules and reward in full (`SceneNote`).
 - **The week** (`TrialRun`, `trial` block): a new tower every Monday 00:00 device time (`week_index` counts weeks from a Monday;
   the UTC offset comes from the system). The tower is drawn from the week's number (`hash("trial_tower:<week>")`), so it is the
   same all week. Rules come from the library (`rules[]`: a Curse by `curse`, a mutator by `mutator` (id `tr_<mutator>`), or an
@@ -200,8 +201,8 @@ pays 750 gold and 35 stones). A replay pays 20% of the floor's gold.
   of the switch a player may claim one Daily Login early.
 - **Where:** a TREASURE HUNT card first in the Modes tab (open after 1-5). Its button: HUNT (a map left today), CONTINUE (a map
   in progress, `MAP IN PROGRESS • ROW r/8`), `+1 MAP [AD]` (none left and the ad not used), or `NEW MAP IN 5H 12M`. HUNT opens the
-  vault sheet (`TreasureSheet`): one row per tier with its name, the stage its foes match and its loot; a locked tier shows its
-  lock label (CLEAR 1-10, CLEAR 2-5). START HUNT starts the picked tier (the highest open one is picked first).
+  vaults (`TreasureSheet`, a `ScenePage`): three gates in a crypt wall, the hero before the picked one, under it its name, the stage its foes match
+  and its loot; a locked gate shows its lock label (CLEAR 1-10, CLEAR 2-5). START HUNT starts the picked tier (the highest open one is picked first).
 - **Maps a day** (`treasure` block): `mapsPerDay` 1 free; with none left and no map in progress, a rewarded ad (`treasure_map`)
   gives `adMapsPerDay` 1 more. A map counts when it starts. A map left half-way (RETURN HOME (MAP KEPT), or closing the game) is
   kept in the save and goes on at CONTINUE, even on a later day.
@@ -253,12 +254,10 @@ the boss. A trap node costs a strong player 0-1% HP, an average one 2-8%, a weak
 ## 7. Bounty Hunt (17.6)
 
 - **Where:** a BOUNTY HUNT card in the Modes tab (open after 1-5; it replaced the Daily Boss card). The card shows
-  `n/3 CLAIMED TODAY • NEW BOUNTIES IN 5H 12M`; TRACK opens the board (`BountySheet`): the day's three posters, Easy (green),
-  Medium (gold) and Hard (red), sharing the screen's height (a short screen scrolls). A poster holds the target's portrait in the
-  tier's frame, tinted by its trait, its full name (`Malvok the Wrathful`), the trait, the conditions and the reward, and FIGHT
-  (or CLAIMED TODAY and a check). Above them: the time to new bounties, `claimed today: n/3`, a skull per bounty (lit when
-  claimed) and the all-three bonus. Holding a poster opens its card (`BountyCard`: the tier and how strong the target is, the
-  trait and each condition in full, the reward); release closes it, a scroll cancels the hold.
+  `n/3 CLAIMED TODAY • NEW BOUNTIES IN 5H 12M`; a tap opens the board (`BountySheet`, a `ScenePage`): the day's three wanted papers on a wall, Easy, Medium and Hard, always
+  in one view. A paper holds the target's portrait tinted by its trait, its full name (`Malvok the Wrathful`), the trait, the conditions in
+  words, the reward and FIGHT; a claimed one is dark under a check. A scrap of paper beside them shows a skull or a check per bounty and the
+  all-three bonus. A tap on a paper tells all of it in full (`SceneNote`).
 - **The day** (`GameClock`): the board is drawn from the day key (`hash("bounty:<day>")`), so it is the same all day; it changes
   at 00:00 device time. Targets (`targets`: Malvok, Vaelor, Veyrath; a new rigged boss joins the list) are
   shuffled so none comes twice in a day. Each bounty takes one trait (`traits[]`, shuffled): the Swift (Hastened Dead), the
@@ -308,12 +307,10 @@ game's largest gem source (the owner accepted it).
 ## 8. Boss Rush (17.7)
 
 - **Where:** a BOSS RUSH card at the end of the Modes tab (open after 2-5; the tab scrolls). It shows
-  `n/4 CLAIMED THIS WEEK • NEW WEEK IN 2D 5H`; CHALLENGE opens the board (`BossRushSheet`): four rows of equal height (a short
-  screen scrolls), BOSS RUSH, BRUTAL RUSH, PERFECT RUSH and CURSED RUSH, each with its icon and colour, the rule, the week's reward
-  (or CLAIMED THIS WEEK • for the record), the record (`BEST: N HITS`, FLAWLESS) or the first-clear reward, and CHALLENGE. The three
-  variants are locked (lock and CLEAR BOSS RUSH FIRST) until the first Normal clear. Above the rows: the bosses in order, how strong
-  they are (as at stage X) and the time to the new week. Holding a row opens its card (`BossRushCard`: the rules, each boss with
-  its strength and shields, the week's reward, the first clear, the record); release closes it.
+  `n/4 CLAIMED THIS WEEK • NEW WEEK IN 2D 5H`; a tap opens the board (`BossRushSheet`, a `ScenePage`): the bosses stand over four war banners, BOSS RUSH, BRUTAL RUSH,
+  PERFECT RUSH and CURSED RUSH, each with its colour, a check when claimed and the fewest hits taken. A tap takes a banner: under it stand its rule,
+  the week's reward with the first clear's extra (or CLAIMED THIS WEEK) and CHALLENGE. The three variants are locked (CLEAR BOSS RUSH FIRST) until
+  the first Normal clear. The three dots tell the bosses in order with their strength and shields.
 - **The run** (`ExpeditionManager.start_bossrush`, mode BOSSRUSH): the bosses back to back (`bosses`: Malvok, Vaelor since the redesign of
   2026-12-21), then the finale (`finale`): Veyrath (role BOSS, its BOSS badge, no stat or Frenzy override; the roster is Malvok, Vaelor, Veyrath). New rigged bosses go before the finale, up to
   `maxBosses` 5. Each is as strong as it has been as an Elite or Boss up to the highest stage cleared (`BountyRun.target_node`),

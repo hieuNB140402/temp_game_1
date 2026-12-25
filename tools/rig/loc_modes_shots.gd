@@ -18,7 +18,7 @@ func g_cards() -> void:
 	modes.open_bounty()
 	await _wait(26)
 	var bs: BountySheet = last_of(home.popup_host, "BountySheet") as BountySheet
-	bs._card.open(bs._list.get_child(2), BountyRun.today()[2])
+	bs._tell(BountyRun.today()[2])
 	await _wait(14)
 	snap(71, "bounty_card")
 	bs._on_close()
@@ -26,7 +26,7 @@ func g_cards() -> void:
 	modes.open_bossrush()
 	await _wait(26)
 	var rs: BossRushSheet = last_of(home.popup_host, "BossRushSheet") as BossRushSheet
-	rs._card.open(rs._list.get_child(3), "CURSED")
+	rs.pick("CURSED"); rs._tell()
 	await _wait(14)
 	snap(72, "bossrush_card")
 	rs._on_close()
@@ -37,7 +37,7 @@ func g_cards() -> void:
 	modes.open_trial()
 	await _wait(26)
 	var ts: TrialSheet = last_of(home.popup_host, "TrialSheet") as TrialSheet
-	ts._card.open(ts._list.get_child(ts._list.get_child_count() - 1), 1)
+	ts._tell(1)
 	await _wait(14)
 	snap(73, "trial_card")
 	ts._on_close()

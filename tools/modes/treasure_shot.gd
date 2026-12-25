@@ -114,7 +114,7 @@ func _tt_sheet(dir: String) -> void:
 	f = await _frames(dir, 24, f)
 	_snap(dir + "/sheet.png")
 	var sheet: TreasureSheet = home.find_children("*", "TreasureSheet", true, false)[0] as TreasureSheet
-	print("  sheet rows ", sheet._rows.get_children().map(func(n: Node) -> String: return str(n.name)))
+	print("  sheet rows ", sheet.gates.map(func(n: Node) -> String: return str(n.name)))
 	(sheet.find_child("TreasureTier_1", true, false) as Button).pressed.emit()
 	f = await _frames(dir, 12, f)
 	_snap(dir + "/sheet_t1.png")

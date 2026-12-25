@@ -151,6 +151,11 @@ func _home(tag: String, vp: Vector2, safe: Rect2) -> void:
 	var rushes: Array[Node] = sc.find_children("*", "BossRushSheet", true, false)
 	if rushes.is_empty(): fails.append("%s boss rush board did not open" % tag)
 	else: _check(rushes[0], safe, "%s boss rush board" % tag); rushes[0].queue_free()
+	modes.call("open_trial")
+	await _wait(15)
+	var towers: Array[Node] = sc.find_children("*", "TrialSheet", true, false)
+	if towers.is_empty(): fails.append("%s trial tower did not open" % tag)
+	else: _check(towers[0], safe, "%s trial tower" % tag); towers[0].queue_free()
 	prog["clearedStages"] = {}; prog["selectedStage"] = 1; CursedRun.store()["marks"] = {}
 	sv.queue_free()
 	await _wait(2)

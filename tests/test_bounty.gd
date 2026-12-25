@@ -231,29 +231,27 @@ func test_sheet() -> void:
 	root.add_child(sh)
 	sh.open()
 	await process_frame
-	chk("three posters, Easy first", sh._list.get_child_count() == 3 and sh._list.get_child(0).name == &"Bounty_0")
+	chk("three papers, Easy first, apart from each other", sh.papers.size() == 3 and sh.papers[0].name == &"Bounty_0" and not sh.papers[0].get_global_rect().intersects(sh.papers[1].get_global_rect()) and not sh.papers[2].get_global_rect().intersects(sh.papers[0].get_global_rect()))
 	chk("FIGHT on each", sh.find_child("BountyFight_0", true, false) != null and sh.find_child("BountyFight_2", true, false) != null)
-	var hs: Array = []
-	for c: Node in sh._list.get_children(): hs.append((c as Control).size.y)
-	chk("every poster has the same height (a pixel of rounding apart)  %s" % str(hs), hs.max() - hs.min() <= 1.0 and float(hs[0]) >= BountySheet.ROW_H)
-	chk("the bonus line (the amounts as paid)", sh._bonus.text == "ALL THREE TODAY: " + BountyRun.reward_text(BountyRun.all_clear()) and sh._bonus.text.ends_with("+1 SPECIAL KEY"))
-	var row: Button = sh._list.get_node("Bounty_2") as Button
-	row.button_down.emit()
-	await create_timer(SkillDeck.HOLD_SEC + 0.15).timeout
-	await process_frame
 	var b: Dictionary = BountyRun.bounty(2)
-	chk("holding a poster opens its card", sh._card.shown == 2 and sh._card.visible)
-	chk("... with the trait and conditions in full, and the reward", _texts(sh._card).contains(str((b["trait"] as Dictionary)["desc"])) and _texts(sh._card).contains(str((b["conditions"] as Array)[0]["desc"])) and _texts(sh._card).contains("REWARD (ONCE TODAY)"))
-	row.button_up.emit()
-	chk("release closes it", sh._card.shown == -1)
+	chk("the conditions stand on the paper in words", (b["conditions"] as Array).all(func(c: Dictionary) -> bool: return _texts(sh.papers[2]).contains(str(c["name"] if c.has("rule") else c.get("short", c["desc"])))))
+	chk("the scrap shows the bonus for all three", _texts(sh.scrap).contains(str(int(BountyRun.all_clear()["gems"]))))
+	sh.papers[2].pressed.emit()
+	await process_frame
+	chk("a tap on a paper tells the trait and the conditions in full", _texts(sh.note).contains(str((b["trait"] as Dictionary)["desc"])) and _texts(sh.note).contains(str((b["conditions"] as Array)[0]["desc"])))
+	sh.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	await process_frame
+	chk("Back closes the note, not the board", not is_instance_valid(sh.note) and not sh.is_queued_for_deletion())
 	var got: Array = []
 	sh.started.connect(func(i: int) -> void: got.append(i))
 	(sh.find_child("BountyFight_1", true, false) as Button).pressed.emit()
 	chk("FIGHT hands over its bounty", got == [1])
 	BountyRun.on_clear(1)
-	sh._refresh()
+	sh.refresh()
 	await process_frame
-	chk("a claimed bounty: no FIGHT, CLAIMED TODAY", sh.find_child("BountyFight_1", true, false) == null and _texts(sh._list.get_node("Bounty_1")).contains("CLAIMED TODAY"))
+	chk("a claimed bounty: no FIGHT, a mark over it", sh.find_child("BountyFight_1", true, false) == null and sh.papers[1].modulate.r < 0.8)
+	sh.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	chk("Back closes the board", sh.is_queued_for_deletion())
 	sh.queue_free()
 
 

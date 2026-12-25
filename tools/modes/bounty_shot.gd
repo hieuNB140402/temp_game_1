@@ -108,11 +108,11 @@ func _bs_board(dir: String) -> void:
 	f = await _frames(dir, 30, f)
 	_snap(dir + "/board.png")
 	var sheet: BountySheet = home.find_children("*", "BountySheet", true, false)[0] as BountySheet
-	var row: Button = sheet._list.get_node("Bounty_2") as Button
-	row.button_down.emit()
+	var row: Button = sheet.papers[2]
+	row.pressed.emit()
 	f = await _frames(dir, 34, f)
 	_snap(dir + "/hold_hard.png")
-	row.button_up.emit()
+	sheet.note.close()
 	f = await _frames(dir, 12, f)
 	(sheet.find_child("BountyFight_0", true, false) as Button).pressed.emit()
 	var g: int = 0

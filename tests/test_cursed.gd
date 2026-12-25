@@ -149,21 +149,21 @@ func test_picker() -> void:
 	pick.open_for(1, 3)
 	await process_frame
 	chk("the sheet opens with the last pick", Array(pick.picked) == ["cu_void"])
-	chk("it lists every Curse", pick._list.get_child_count() == ModeCatalog.curses().size())
+	chk("it lists every Curse", pick.slabs.size() == ModeCatalog.curses().size())
 	var got: Array = []
 	pick.started.connect(func(ids: Array) -> void: got.append_array(ids))   # a lambda captures by value: fill, never reassign
 	for id: String in ["cu_wrath", "cu_iron_hide", "cu_hastened"]:
 		await process_frame
-		(pick._list.get_node("Curse_" + id) as Button).pressed.emit()
+		(pick.slabs[id] as Button).pressed.emit()
 	await process_frame
 	chk("at most 3: the 4th tap is refused", pick.picked.size() == 3 and not pick.picked.has("cu_hastened"))
-	chk("the other rows are shut at 3", (pick._list.get_node("Curse_cu_hastened") as Button).disabled)
-	chk("START shows the total (25+20+15)", pick._start.text == "START  +60% LOOT" and not pick._start.disabled)
-	(pick._list.get_node("Curse_cu_void") as Button).pressed.emit()
+	chk("the other rows are shut at 3", (pick.slabs["cu_hastened"] as Button).disabled)
+	chk("START shows the total (25+20+15)", pick.pct() == 60 and pick._start.text == "START" and not pick._start.disabled)
+	(pick.slabs["cu_void"] as Button).pressed.emit()
 	await process_frame
 	chk("a tap drops a Curse", not pick.picked.has("cu_void") and pick.picked.size() == 2)
 	pick._start.pressed.emit()
 	chk("START hands over the pick", got == ["cu_wrath", "cu_iron_hide"])
-	for id: String in pick.picked.duplicate(): (pick._list.get_node("Curse_" + id) as Button).pressed.emit(); await process_frame
+	for id: String in pick.picked.duplicate(): (pick.slabs[id] as Button).pressed.emit(); await process_frame
 	chk("no Curse: START is shut", pick._start.disabled and pick._start.text == "PICK A CURSE")
 	pick.queue_free()

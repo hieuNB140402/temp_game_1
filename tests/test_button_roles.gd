@@ -406,19 +406,24 @@ func _sheet(home: MainHome, cls: String, opener: Callable) -> Node:
 	return a.last_of(home.popup_host, cls)
 
 
+func _picked(sh: BossRushSheet, id: String) -> Button:
+	sh.pick(id)
+	return sh.find_child("RushGo_" + id, true, false) as Button
+
+
 func t_sheets() -> void:
 	a.rich_save({"all_cleared": true})
 	var home: MainHome = await a.make_home("MODES")
 	var modes: ModesTab = home.modes_view
 	var sh: Node = await _sheet(home, "BountySheet", modes.open_bounty)
 	a.screen("Bounty sheet", sh, false)
-	a.chk("Bounty sheet: the corner X is danger", Audit.role_of(a.find_x(sh)) == "danger")
+	a.chk("Bounty sheet: BACK stands beside the title", sh.find_child("BackBtn", true, false) != null)
 	a.expect("Bounty sheet", sh, "FIGHT", "primary")
 	sh.call("_on_close")
 	await a.wait(6)
 	sh = await _sheet(home, "BossRushSheet", modes.open_bossrush)
 	a.screen("Boss Rush sheet", sh, false)
-	a.chk("Boss Rush sheet: the corner X is danger", Audit.role_of(a.find_x(sh)) == "danger")
+	a.chk("Boss Rush sheet: BACK stands beside the title", sh.find_child("BackBtn", true, false) != null)
 	a.expect("Boss Rush sheet", sh, "CHALLENGE", "primary")
 	var st: Dictionary = BossRushRun.store()
 	(st["first"] as Array).append("NORMAL"); (st["claimed"] as Array).append("NORMAL"); (st["best"] as Dictionary)["NORMAL"] = 4
@@ -427,12 +432,12 @@ func t_sheets() -> void:
 	modes.refresh()
 	sh = await _sheet(home, "BossRushSheet", modes.open_bossrush)
 	a.screen("Boss Rush sheet, a week claimed (that CHALLENGE is the plain secondary)", sh, false)
-	a.chk("Boss Rush sheet: a claimed week keeps a secondary CHALLENGE, an open one stays primary", Audit.role_of(sh.find_child("RushGo_NORMAL", true, false) as Button) == "secondary")
+	a.chk("Boss Rush sheet: a claimed week keeps a secondary CHALLENGE, an open one stays primary", Audit.role_of(_picked(sh as BossRushSheet, "NORMAL")) == "secondary" and Audit.role_of(_picked(sh as BossRushSheet, "BRUTAL")) == "primary")
 	sh.call("_on_close")
 	await a.wait(6)
 	sh = await _sheet(home, "TrialSheet", modes.open_trial)
 	a.screen("Trial sheet", sh, false)
-	a.chk("Trial sheet: the corner X is danger", Audit.role_of(a.find_x(sh)) == "danger")
+	a.chk("Trial sheet: BACK stands beside the title", sh.find_child("BackBtn", true, false) != null)
 	a.expect("Trial sheet", sh, "FIGHT", "primary")
 	sh.call("_on_close")
 	await a.wait(6)
@@ -441,14 +446,14 @@ func t_sheets() -> void:
 	modes.refresh()
 	sh = await _sheet(home, "TrialSheet", modes.open_trial)
 	a.screen("Trial sheet, no tries left", sh, false)
-	a.expect("Trial sheet", sh, "TRY", "reward")
+	a.chk("Trial sheet: one more try is reward", Audit.role_of(sh.find_child("TrialAdBtn", true, false) as Button) == "reward")
 	sh.call("_on_close")
 	await a.wait(6)
 	modes.call("_on_treasure")
 	await a.wait(26)
 	sh = a.last_of(home.popup_host, "TreasureSheet")
 	a.screen("Treasure sheet", sh)
-	a.chk("Treasure sheet: the corner X is danger", Audit.role_of(a.find_x(sh)) == "danger")
+	a.chk("Treasure sheet: BACK stands beside the title", sh.find_child("BackBtn", true, false) != null)
 	a.expect("Treasure sheet", sh, "START HUNT", "primary")
 	sh.call("_on_close" if sh.has_method("_on_close") else "queue_free")
 	await a.wait(6)
@@ -460,7 +465,7 @@ func t_sheets() -> void:
 	await a.wait(24)
 	sh = a.last_of(home.popup_host, "CursedPicker")
 	a.screen("Cursed picker", sh)
-	a.chk("Cursed picker: the corner X is danger", Audit.role_of(a.find_x(sh)) == "danger")
+	a.chk("Cursed picker: BACK stands beside the title", sh.find_child("BackBtn", true, false) != null)
 	a.expect("Cursed picker", sh, "PICK A CURSE", "special")
 	sh.call("_on_close")
 	await a.clean()
