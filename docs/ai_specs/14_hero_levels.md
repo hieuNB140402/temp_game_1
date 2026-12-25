@@ -1,7 +1,7 @@
 # 14 — Hero levels (2026-12-24)
 
 Each hero has a level of his own, 1 to 30, and one point a level (29 in all) for ATK, HP, DEF or crit rate. Data: `data/hero_levels.json`; code: `autoload/HeroLevels.gd`
-(static, like `ArchiveBook`); screen: `scenes/home/StatsDialog.gd` (the STATS button); the card at the end of a run: `scenes/battle/ExpCard.gd`, its light `ExpCardFx.gd`; the bar: `scenes/ui/LevelBar.gd`.
+(static, like `ArchiveBook`); screen: `scenes/home/StatsDialog.gd` (the STATS button; a board from the foot since Task 20.106, `PipRail` marks each point); the card at the end of a run: `scenes/battle/ExpCard.gd`, its light `ExpCardFx.gd`; the bar: `scenes/ui/LevelBar.gd`.
 
 ## Rules
 - **Experience:** every won fight pays the hero who fought, in the campaign and all modes: `roleXp` (NORMAL 10, ELITE 20, BOSS 40) x (1 + `perStage` x (position - 1)). Position is

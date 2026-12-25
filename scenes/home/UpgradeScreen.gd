@@ -162,7 +162,7 @@ func _fill_card(item: Dictionary, cost: Dictionary) -> void:
 	var relief: Dictionary = get_tree().root.get_node("RetentionSystem").call("evaluate_upgrade_relief", instance_id)
 	var short_gold: bool = int(relief["missingGold"]) > 0
 	var short_stones: bool = int(relief["missingStones"]) > 0
-	upgrade_btn = _button("MAXED" if maxed else "UPGRADE", "gold", UPGRADE_H, "bolt")
+	upgrade_btn = _button("MAXED" if maxed else "UPGRADE", "gold", UPGRADE_H, "upgrade")
 	upgrade_btn.name = "UpgradeBtn"
 	upgrade_btn.disabled = maxed or short_gold or short_stones
 	upgrade_btn.pressed.connect(_on_upgrade)

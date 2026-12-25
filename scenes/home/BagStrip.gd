@@ -67,7 +67,7 @@ func _ready() -> void:
 ## UPGRADE and MERGE, the same two here and at the foot of the drawer.
 static func make_tools(on_upgrade: Signal, on_merge: Signal) -> Array[SlateButton]:
 	var out: Array[SlateButton] = []
-	for t: Array in [["UpgradeBtn", "UPGRADE", "bolt", "reward", on_upgrade], ["MergeBtn", "MERGE", "star", "primary", on_merge]]:
+	for t: Array in [["UpgradeBtn", "UPGRADE", "upgrade", "reward", on_upgrade], ["MergeBtn", "MERGE", "star", "primary", on_merge]]:
 		var b: SlateButton = SlateButton.new().setup(str(t[1]), str(t[2]), str(t[3]), 28)
 		b.name = str(t[0])
 		b.pressed.connect(func() -> void: (t[4] as Signal).emit())

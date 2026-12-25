@@ -268,8 +268,23 @@ func test_item_dialog() -> void:
 	tab.call("_open_item", ids[3])
 	await _wait(8)
 	dlg = _top("ItemDialog") as ItemDialog
-	var deltas: Array[Node] = dlg.find_children("*", "Label", true, false).filter(func(l: Node) -> bool: return (l as Label).text.begins_with("+") or (l as Label).text.begins_with("-"))
-	chk("a dialog compares with the worn item in the same slot (some +/- rows)", deltas.size() > 0)
+	chk("a dialog shows the worn piece beside this one", dlg.find_child("WornPic", true, false) != null and dlg.find_child("ItemPic", true, false) != null)
+	var worn_now: Dictionary = im.call("get_item_instance", ids[8])
+	var this_one: Dictionary = im.call("get_item_instance", ids[3])
+	var right: bool = true
+	for p: Dictionary in GearDuel.pairs(this_one, worn_now):
+		var line: Node = dlg.find_child("Row_%s" % str((p["row"] as Dictionary)["id"]), true, false)
+		var d: float = float(p["mine"]) - float(p["theirs"])
+		var ink: Color = (line.find_child("Mine", true, false) as Label).get_theme_color("font_color")
+		if GearInfo.delta_text(str((p["row"] as Dictionary)["kind"]), d).is_empty(): right = right and ink == UiKit.CREAM
+		else: right = right and (ink.g > ink.r) == (d > 0.0)
+	chk("every stat of both has a row, green where this one is better and red where it is worse", right)
+	dlg.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	await _wait(4)
+	chk("the phone's Back closes it", _top("ItemDialog") == null)
+	tab.call("_open_item", ids[3])
+	await _wait(8)
+	dlg = _top("ItemDialog") as ItemDialog
 	dlg.upgrade_btn.pressed.emit()
 	await _wait(10)
 	var up: UpgradeScreen = _top("UpgradeScreen") as UpgradeScreen
@@ -412,6 +427,7 @@ func test_story() -> void:
 	await _wait(8)
 	var dlg: StoryDialog = _top("StoryDialog") as StoryDialog
 	var second: Dictionary = ((hero["story"] as Dictionary)["parts"] as Array)[1] as Dictionary
+	if dlg != null: dlg.read_part(1)
 	chk("a part whose milestone is not reached stays shut", dlg != null and dlg.find_children("*", "Label", true, false).all(func(l: Label) -> bool: return l.text != str(second["text"])))
 	_close_all()
 	await _wait(3)
@@ -425,13 +441,18 @@ func test_story() -> void:
 	stage.story_btn.pressed.emit()
 	await _wait(8)
 	dlg = _top("StoryDialog") as StoryDialog
-	var shown: Array = [] if dlg == null else dlg.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)
-	for v: Variant in (hero["story"] as Dictionary)["parts"] as Array:
-		chk("the dialog tells: %s" % str((v as Dictionary)["title"]), shown.has(str((v as Dictionary)["title"])) and shown.has(str((v as Dictionary)["text"])))
+	chk("the story opens", dlg != null)
 	if dlg != null:
-		var s: ScrollContainer = dlg.find_children("*", "ScrollContainer", true, false)[0] as ScrollContainer
+		var parts: Array = (hero["story"] as Dictionary)["parts"] as Array
+		for i: int in range(parts.size()):
+			(dlg.find_child("Part%d" % (i + 1), true, false) as Button).pressed.emit()
+			await _wait(2)
+			var shown: Array = dlg.find_children("*", "Label", true, false).filter(func(l: Label) -> bool: return not l.is_queued_for_deletion()).map(func(l: Label) -> String: return l.text)
+			chk("the paper tells: %s" % str((parts[i] as Dictionary)["title"]), shown.has(str((parts[i] as Dictionary)["title"])) and shown.has(str((parts[i] as Dictionary)["text"])))
+			var words: Label = dlg.find_child("Passage", true, false) as Label
+			chk("all its words are on it (%d lines, %d seen)" % [words.get_line_count(), words.get_visible_line_count()], words.get_visible_line_count() == words.get_line_count())
 		var card: Rect2 = (dlg.find_child("Card", true, false) as Control).get_global_rect()
-		chk("the story scrolls and the card stays on the screen (%s in %s, bar %s)" % [card, dlg.get_global_rect(), s.get_v_scroll_bar().visible], s.get_v_scroll_bar().visible and dlg.get_global_rect().encloses(card))
+		chk("the paper stays on the screen (%s in %s)" % [card, dlg.get_global_rect()], dlg.get_global_rect().encloses(card))
 	_close_all()
 	sm.data = kept
 	await _wait(3)

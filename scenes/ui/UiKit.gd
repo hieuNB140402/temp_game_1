@@ -18,6 +18,7 @@ static var _crisp: ShaderMaterial
 const CHEVRON_PATH: String = "res://assets/sprites/ui/icon_chevron.png"
 const PAUSE_PATH: String = "res://assets/sprites/ui/icon_pause.png"
 const RULES_PATH: String = "res://assets/sprites/ui/icon_rules.png"   # the scroll on the top band
+const UPGRADE_PATH: String = "res://assets/sprites/ui/icon_upgrade.png"   # "upgrade", what an UPGRADE button shows (art_src/ui_icons/make_upgrade.py)
 const FRAME_PATH: String = "res://assets/sprites/ui/ui_%s.png"
 const TOP_H: float = 124.0
 const GOLD: Color = Color(1.0, 0.83, 0.38)
@@ -49,6 +50,11 @@ static func icon(icon_name: String) -> AtlasTexture:
 		return tex
 	if icon_name.begins_with("st_"):   # a status's picture (StatusBook), "st_moon_dark"
 		tex.atlas = load(StatusBook.DIR + icon_name.substr(3) + ".png") as Texture2D
+		tex.region = Rect2(Vector2.ZERO, tex.atlas.get_size())
+		_icons[icon_name] = tex
+		return tex
+	if icon_name == "upgrade":
+		tex.atlas = load(UPGRADE_PATH) as Texture2D
 		tex.region = Rect2(Vector2.ZERO, tex.atlas.get_size())
 		_icons[icon_name] = tex
 		return tex
