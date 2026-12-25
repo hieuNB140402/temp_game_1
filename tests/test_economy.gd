@@ -355,7 +355,7 @@ func test_popups() -> void:
 	root.add_child(q)
 	await process_frame
 	q.call("open_page", "MILESTONES")
-	chk("the quests come from data/quests.json (6) and no 4-quest fallback is left", (q.get("quest_list") as VBoxContainer).get_child_count() == 7 and not (q.get_script() as Script).get_script_constant_map().has("DEFAULT_QUESTS"))
+	chk("the quests come from data/quests.json (6) and no 4-quest fallback is left", (q.get("miles") as Array).size() == 6 and not (q.get_script() as Script).get_script_constant_map().has("DEFAULT_QUESTS"))
 	q.queue_free()
 	var ads: Control = load("res://scenes/home/AdRewardsPopup.tscn").instantiate() as Control
 	root.add_child(ads)

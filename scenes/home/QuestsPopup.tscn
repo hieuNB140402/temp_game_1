@@ -1,18 +1,6 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=2 format=3]
 
 [ext_resource type="Script" path="res://scenes/home/QuestsPopup.gd" id="1_q"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q"]
-bg_color = Color(0.11, 0.1, 0.16, 0.96)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.55, 0.44, 0.62, 1)
-corner_radius_top_left = 14
-corner_radius_top_right = 14
-corner_radius_bottom_right = 14
-corner_radius_bottom_left = 14
 
 [node name="QuestsPopup" type="Control"]
 layout_mode = 3
@@ -22,48 +10,3 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_q")
-
-[node name="Dim" type="ColorRect" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.02, 0.02, 0.04, 0.78)
-
-[node name="Card" type="PanelContainer" parent="."]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -460.0
-offset_top = -530.0
-offset_right = 460.0
-offset_bottom = 530.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="VBox" type="VBoxContainer" parent="Card"]
-layout_mode = 2
-theme_override_constants/separation = 24
-
-[node name="Title" type="Label" parent="Card/VBox"]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.91, 0.54, 1)
-theme_override_font_sizes/font_size = 40
-text = "QUESTS & BOONS"
-horizontal_alignment = 1
-
-[node name="QuestList" type="VBoxContainer" parent="Card/VBox"]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_constants/separation = 20
-
-[node name="CloseBtn" type="Button" parent="Card/VBox"]
-custom_minimum_size = Vector2(0, 96)
-layout_mode = 2
-theme_override_font_sizes/font_size = 28
-text = "CLOSE"

@@ -1090,6 +1090,11 @@
   - `PosterPage` is the page both screens stand on: title and BACK stay, the posters grow with the width and scroll. `ModePoster.ARCHIVE_CELLS` holds the places on the sheet.
   - The eight posters are painted again at 4 pt a pixel (`archive_posters.py`); the monsters' one gained Malvok and the Lantern Warlock.
   - DoD: on the ported tree every suite except `test_stand_home` and `test_fight_space`, layout in both languages, a bot, data and i18n validation; captures at 16:9, 19.5:9 and a tablet (`tools/rig/archive_shot.gd`). Not seen on a phone.
+- [x] **Task 20.98: the QUESTS screen as an altar of chests** DONE 2026-12-25
+  - The next screen of the owner's change of structure. Of three layouts he took C; then he had the chest and its plinth made 20% smaller, and the room went to the task cards.
+  - `QuestsPopup` is a page of its own over Home (BACK beside the title, the phone's Back closes it), without tabs. `QuestAltar`: the day's chest on the candle plinth (the first that can be opened, else the next one with the number of tasks missing), the three gifts at its side, CLAIM only when there is something to take. Under it the five daily tasks as cards that turn gold when done, then the six milestones (`QuestCard`), the gift inside the CLAIM button.
+  - On a long phone the cards and the altar grow; a short screen scrolls. `DailyTaskPage` is gone. No task, point or reward changed. The Vietnamese of the gear milestone no longer speaks of Relics.
+  - DoD: on the merged tree every suite except `test_stand_home` and `test_fight_space`, layout in both languages, a bot, data and i18n validation; captures at 16:9 and 19.5:9 (`tools/rig/quests_shot.gd`). `test_daily` claims through the screen and checks that every task of the pool fits its card. Not seen on a phone.
 - [x] **Task 20.99: the Daily Login, the whole month on one page** DONE 2026-12-25
   - The next screen of the owner's change of structure. Of three layouts he took B: a full page with BACK, all 28 days at once, a row a week with the week's great gift large at its right (`DayCell`). The week buttons, the calendar number, the line of text and CLOSE are gone.
   - Taken days are dark with a tick, today's glows, and once it was taken tomorrow's has a gold line and the buttons give way to the time until the next gift. The phone's Back closes the page.

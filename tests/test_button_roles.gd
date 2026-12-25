@@ -117,9 +117,9 @@ func t_popups() -> void:
 	pop.visible = false
 	pop = await _popup(home, "quests", "res://scenes/home/QuestsPopup.tscn")
 	a.screen("Quests", pop, false)
-	a.expect("Quests", pop, "CLOSE", "secondary")
-	a.chk("Quests: every row button (CLAIM, CLAIMED, LOCKED) is reward", pop.find_children("*", "Button", true, false).filter(func(b: Node) -> bool: return (b as Button).text in ["CLAIM", "CLAIMED", "LOCKED"] and Audit.role_of(b as Button) != "reward").is_empty())
-	a.per_card("Quests", pop.find_children("*", "PanelContainer", true, false).filter(func(n: Node) -> bool: return (n as PanelContainer).theme_type_variation == "Card"))
+	a.chk("Quests: BACK beside the title", pop.find_child("BackBtn", true, false) != null)
+	a.chk("Quests: every CLAIM is reward", pop.find_children("Claim*", "Button", true, false).size() > 1 and pop.find_children("Claim*", "Button", true, false).all(func(b: Node) -> bool: return Audit.role_of(b as Button) == "reward"))
+	a.per_card("Quests", pop.find_children("*", "QuestCard", true, false))
 	pop.visible = false
 	pop = await _popup(home, "afk", "res://scenes/home/AFKChestPopup.tscn")
 	a.screen("AFK chest", pop)

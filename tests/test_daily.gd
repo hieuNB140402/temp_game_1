@@ -31,6 +31,7 @@ func _run() -> void:
 	milestones(t0)
 	tasks()
 	await screens()
+	await quests_screen()
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://test_daily_tmp.dat"))
 	print("DAILYTEST pass=%d fail=%d" % [ok, bad])
 	quit(1 if bad > 0 else 0)
@@ -154,5 +155,51 @@ func screens() -> void:
 	chk("a tap only lights a card: nothing is taken yet", int(sm.get("data")["dailyLogin"]["total"]) == 27 and not (dialog as DailyPickDialog).take_btn.disabled)
 	(dialog as DailyPickDialog).take_btn.pressed.emit()
 	chk("the choice pays and is named", int(sm.get("data")["dailyLogin"]["calendars"]) == 1 and (pop.get("status_lbl") as Label).text.contains("(SS)"))
+	pop.queue_free()
+	await process_frame
+
+
+## The QUESTS screen: what stands on the plinth, what has a CLAIM, and that a claim pays once.
+func quests_screen() -> void:
+	sm.call("reset_save", int(Time.get_unix_time_from_system()))
+	tasks_of(["win_fights", "parry", "stagger", "clear_stage", "chest"])
+	var pop: Control = (load("res://scenes/home/QuestsPopup.tscn") as PackedScene).instantiate() as Control
+	root.add_child(pop)
+	await process_frame
+	var altar: QuestAltar = pop.get("altar") as QuestAltar
+	chk("a new day: the first chest on the plinth, one task missing, no CLAIM anywhere", altar.at == 0 and not altar.claim_btn.visible and altar.hint.text == Loc.n("%d MORE TASK TO OPEN IT", "%d MORE TASKS TO OPEN IT", 1) and (pop.get("miles") as Array).all(func(c: QuestCard) -> bool: return c.claim_btn == null))
+	chk("five task cards and six milestones", (pop.get("tasks") as Array).size() == 5 and (pop.get("miles") as Array).size() == 6)
+	for id: String in ["win_fights", "parry"]: DailyTasks.note(id, 99)
+	pop.call("refresh")
+	var gold: int = int(sm.call("get_currency", "gold"))
+	altar.claim_btn.pressed.emit()
+	chk("CLAIM pays the first chest and brings the second, ready too", int(sm.call("get_currency", "gold")) == gold + int((DailyTasks.chests()[0] as Dictionary)["amount"]) and altar.at == 1 and altar.claim_btn.visible)
+	altar.claim_btn.pressed.emit()
+	chk("the last chest asks for two more tasks", altar.at == 2 and not altar.claim_btn.visible and altar.hint.text == Loc.n("%d MORE TASK TO OPEN IT", "%d MORE TASKS TO OPEN IT", 2))
+	for id: String in ["stagger", "clear_stage"]: DailyTasks.note(id, 99)
+	pop.call("refresh")
+	altar.claim_btn.pressed.emit()
+	chk("after the last one the day is over", altar.hint.visible and altar.hint.text == "COME BACK TOMORROW" and not DailyTasks.has_waiting())
+	sm.get("data")["progression"]["clearedStages"]["1:1"] = 1
+	pop.call("refresh")
+	gold = int(sm.call("get_currency", "gold"))
+	var mile: QuestCard = (pop.get("miles") as Array)[0] as QuestCard
+	mile.claim_btn.pressed.emit()
+	mile.claim_pressed.emit()
+	chk("a milestone pays once and shuts", int(sm.call("get_currency", "gold")) == gold + 1500 and ((pop.get("miles") as Array)[0] as QuestCard).claim_btn == null)
+	pop.size = Vector2(1080.0, 1920.0)
+	Loc.apply_env()   # BLADE_LANG=vi: the longer words
+	var tight: Array[String] = []
+	var pool: Array = DailyTasks.cfg()["pool"] as Array
+	for i: int in range(0, pool.size(), 5):
+		tasks_of(pool.slice(mini(i, pool.size() - 5)).slice(0, 5).map(func(t: Dictionary) -> String: return str(t["id"])))
+		pop.call("refresh")
+		for f: int in 4: await process_frame
+		for c: QuestCard in (pop.get("tasks") as Array) + (pop.get("miles") as Array):
+			var box: Control = c.get("_text") as Control
+			if (box.get_child(0) as Label).get_minimum_size().y > box.size.y + 0.5: tight.append(str(c.name))
+	chk("every task of the pool and every milestone fits its card %s" % str(tight), tight.is_empty())
+	pop.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	chk("the phone's Back closes it", not pop.visible)
 	pop.queue_free()
 	await process_frame

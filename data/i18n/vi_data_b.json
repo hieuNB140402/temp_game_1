@@ -74,7 +74,7 @@
  "EXECUTE kills under {executeThreshold%} more HP, and each kill by EXECUTE pays {executeGoldPct%} more gold.": "Ngưỡng EXECUTE cao thêm {executeThreshold%} HP, và mỗi lần EXECUTE hạ gục nhận thêm {executeGoldPct%} vàng.",
  "When a hit gets through, {pct%} of its damage goes back to the attacker.": "Khi bị đánh trúng, {pct%} sát thương dội ngược về kẻ tấn công.",
  "{atkPct%} ATK, but {maxHpPct%} Max HP.": "{atkPct%} ATK, nhưng {maxHpPct%} HP tối đa.",
- "Armory Collector (Own 3+ Gear)": "Nhà Sưu Tập Binh Khí (Sở hữu 3+ trang bị Thánh Vật)",
+ "Armory Collector (Own 3+ Gear)": "Nhà Sưu Tập Binh Khí (Sở hữu 3 trang bị trở lên)",
  "Gargoyle Spearman": "Lính Giáo Gargoyle",
  "Kobold Mage": "Pháp Sư Kobold",
  "Skullbeak": "Quạ Mỏ Sọ",

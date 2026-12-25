@@ -225,6 +225,8 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
 **Home rebuilt around posters (PLAN Task 20.83, 2026-12-25):** the four screens are wide posters (`HomeTile`, painted by `art_src/ui_modes/home_posters.py`), AFK CHEST and SKILLS wide buttons beside the name (`HomeSlab`), the stage, PLAY and CURSED one card. The TODAY strip is gone: `DayModes` counts what is left of the modes that renew, on the MODES poster. `NextGoalBar` (a waiting quest reward, the next stage that opens something, or the next level) lies between DAILY and QUESTS.
   They store nothing. A new mode that renews needs a line in `DayModes`; a new mode needs its name in `NextGoalBar.MODE_NAMES`; a new quest type goes into `NextGoalBar.done`. The owner is changing the structure of the screens one by one: for each, propose 2 or 3 layouts, build the one he takes, port after "Duyệt".
 
+**The QUESTS screen as an altar (PLAN Task 20.98, 2026-12-25):** `QuestsPopup` puts together `QuestAltar` (the day's chest on the plinth, the three gifts, CLAIM) and `QuestCard` (a daily task or a milestone). A new daily task's words must fit a narrow card in both languages (`test_daily` checks); a new milestone is titled "Name (what to do)", which the card splits. Captures: `tools/rig/quests_shot.gd`.
+
 **The gear, 16 items in five ranks (PLAN Task 20.24, 2026-12-23):** 4 kinds a slot, one picture each, 80 items (`eq_<kind>_<rank>`; spec 10 section 3). `data/equipment.json` is generated: edit `tools/sim/gear_kinds.json`, run `tools/sim/build_gear.py`, measure with `tools/sim/gear_sim.gd`.
   Any 3 of one slot and rank merge and the player keeps one of the three kinds. This replaces the "20 items" and "3 identical items" of Phase 1 above. The RING slot reads ACCESSORY on screen.
 
@@ -303,7 +305,7 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
   Vaelor (4-5) holds the place of the boss Ysmera, Syzareth ends 5-5, the Eclipse Cantor leads chapter 4 (and also meets the hero in chapters 1 to 3), the Eclipsed Knight chapter 5 (Task 20.58). After any of them comes in, solve the numbers again (`tools/sim/ch45_ramp.py`, spec 11 section 7b).
   A new chapter needs nothing for old saves: `SaveMigration.open_next_stage` opens the stage after the last cleared one.
 
-**The daily login (PLAN Task 20.67, 2026-12-24):** a 28-day calendar (`RetentionSystem`, `DailyLoginPopup`), gifts for total days, a pick-one gift on day 28 and five daily tasks (`DailyTasks`, the TODAY page of QUESTS; spec 02). No streaks: a missed day is never lost.
+**The daily login (PLAN Task 20.67, 2026-12-24):** a 28-day calendar (`RetentionSystem`, `DailyLoginPopup`), gifts for total days, a pick-one gift on day 28 and five daily tasks (`DailyTasks`, on the QUESTS screen; spec 02). No streaks: a missed day is never lost.
   The owner's goal: a player of 30 minutes a day who watches every ad earns about 2,500 Gems in the first 5 days; check it with `tools/sim/gems_first_days.py 30 20` after any change to Gems. A new daily task needs a row in `economy.json` `dailyTasks.pool`, its Vietnamese title and a `DailyTasks.note`.
   Since Task 20.99 (2026-12-25) the calendar is one page: a `DayCell` a day, a row a week, the great gift at its right; day 28 deals three cards (`DailyPickDialog`); a calendar of more than four weeks needs new heights in `DailyLoginPopup._place`.
 
