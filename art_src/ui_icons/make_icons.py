@@ -141,16 +141,6 @@ os.makedirs(GAME + "ui/big", exist_ok=True)
 for name in ["chest", "chest_gold", "coin", "gem", "nav_home", "nav_hero", "nav_shop", "nav_modes", "nav_talents", "daily", "quests", "skills_up"]:
     fit(master(name), 176, 2).save(GAME + "ui/big/%s.png" % name, optimize=True)
 
-# Hell Ember: a still, and 4 frames where the fire glows up and down (EmberIcon plays them back and forth).
-ember = np.asarray(Image.open(MASTERS + "/ember.png").convert("RGBA")).astype(np.float32)
-fire = (ember[..., 0] > 150) & (ember[..., 0] > ember[..., 2] * 1.6)
-sheet = Image.new("RGBA", (2 + 4 * 68, 68))
-for i, gain in enumerate([0.94, 1.0, 1.1, 1.22]):
-    f = ember.copy()
-    f[..., :3][fire] = np.clip(ember[..., :3][fire] * gain + (gain - 1.0) * 60.0, 0, 255)
-    im = fit(Image.fromarray(f.round().astype(np.uint8), "RGBA"), 64, 1)
-    sheet.paste(im, (2 + i * 68, 2))
-    if i == 1:
-        im.save(GAME + "items/icon_hell_ember.png", optimize=True)
-sheet.save(GAME + "items/icon_hell_ember_idle.png", optimize=True)
+# Hell Ember: a still picture of its own (the flickering sheet is gone, owner, 2026-12-25).
+fit(Image.open(MASTERS + "/ember.png").convert("RGBA"), 64, 1).save(GAME + "items/icon_hell_ember.png", optimize=True)
 print("atlas", atlas.size)

@@ -90,13 +90,15 @@ static func icon_rect(icon_name: String, px: int) -> TextureRect:
 	return r
 
 
-## Icon for a save-file currency id; Hell Ember returns the animated EmberIcon.
+## The picture of a save-file currency id. Hell Ember has a file of its own, a still picture like the others (owner, 2026-12-25).
+static func currency_tex(currency: String) -> Texture2D:
+	return load("res://assets/sprites/items/icon_hell_ember.png") as Texture2D if currency == "hellEmber" else icon(str(CURRENCY_ICONS.get(currency, "coin")))
+
+
 static func currency_icon(currency: String, px: int) -> Control:
-	if currency == "hellEmber":
-		var e := EmberIcon.new()
-		e.custom_minimum_size = Vector2(float(px), float(px))
-		return e
-	return icon_rect(str(CURRENCY_ICONS.get(currency, "coin")), px)
+	var r: TextureRect = icon_rect(str(CURRENCY_ICONS.get(currency, "coin")), px)
+	if currency == "hellEmber": r.texture = currency_tex(currency)
+	return r
 
 
 ## Popup card: shrinks to its content (centred) and gets a gothic gold title.

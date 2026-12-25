@@ -85,8 +85,8 @@ The owner lifted this rule on 2026-12-20: rings, circles, shockwaves, halos and 
 - New clips follow the same recipe: end on the first pose of the next clip (here cell 4 = start of `strike`), keep feet at the shared ground line and the 512x512 cell with offset (-256, -488).
 
 ## Hell Ember Icon (pixel-art-mcp)
-- `assets/sprites/items/icon_hell_ember.png` (static 32x32) and `icon_hell_ember_idle.png` (4-frame flicker sheet) were drawn with the pixel-art-mcp server on the samurai's 11-colour palette; the editable source is `art_src/pixel-art-mcp/` (`_source/draw_hell_ember.py`).
-- `scenes/ui/EmberIcon.gd` (`EmberIcon`) plays the sheet; it currently sits beside the Hell Ember balance in `SkillTreePopup`. Use it anywhere the currency is shown.
+- `assets/sprites/items/icon_hell_ember.png` (64 x 64): a still picture everywhere since Task 20.127 (2026-12-25, the owner); the flickering sheet and `EmberIcon` are gone. It is cut by `art_src/ui_icons/make_icons.py`.
+- Show it with `UiKit.currency_icon("hellEmber", px)`, or `UiKit.currency_tex` for the bare picture.
 
 ## Home UI Kit (pixel-art-mcp)
 - `assets/sprites/ui/home_icons.png` (18 icons, 24x24 cells at origin 2 / step 26, order in `UiKit.ICON_NAMES`) and six 9-slice frames `ui_panel/btn/btn_press/btn_hot/nav_active/chip.png` were drawn with pixel-art-mcp on the 29-colour `ui_dark` palette; sources in `art_src/pixel-art-mcp/_source/`.

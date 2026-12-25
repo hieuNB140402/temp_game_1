@@ -52,7 +52,6 @@ Thứ tự icon trong atlas theo `UiKit.ICON_NAMES`. Lỗ giữa của icon `rin
 | Tên | Mục đích |
 |---|---|
 | `icon_hell_ember.png` (64×64) | Hòn than Hell Ember, bản tĩnh |
-| `icon_hell_ember_idle.png` (4 frame 64×64, bước 68 px, phát xuôi rồi ngược; sheet chỉ có 1 hình than đang cháy, 4 frame được tạo bằng cách tăng độ sáng và đẩy lửa lên 1–2 px) | Icon động có lửa lập loè (`scenes/ui/EmberIcon.gd`): top bar, ví trong Skill Tree, `UiKit.currency_icon("hellEmber")` |
 
 ## 3. Icon trang bị: `assets/sprites/items/eq_<kind>.png` (16 icon, 128×128)
 

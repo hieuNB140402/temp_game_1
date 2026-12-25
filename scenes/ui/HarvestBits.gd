@@ -53,7 +53,7 @@ func count_of(cur: String) -> int: return _bits.filter(func(b: Bit) -> bool: ret
 
 ## `n` icons of a currency, worth `amount` together, out of `from`.
 func burst(cur: String, amount: int, n: int, from: Rect2) -> void:
-	var tex: Texture2D = (load(EmberIcon.SHEET_PATH) as Texture2D) if cur == "hellEmber" else UiKit.icon(str(UiKit.CURRENCY_ICONS.get(cur, "coin")))
+	var tex: Texture2D = UiKit.currency_tex(cur)
 	var late: float = 0.06 * float(aim_order(cur))
 	for i: int in range(n):
 		var b := Bit.new()
@@ -167,8 +167,7 @@ func _draw() -> void:
 		if b.cell != null: continue
 		draw_set_transform(b.p, b.turn, Vector2(b.k, b.k))
 		var box := Rect2(Vector2(-PX, -PX) * 0.5, Vector2(PX, PX))
-		if b.cur == "hellEmber": draw_texture_rect_region(b.tex, box, Rect2(2.0, 2.0, 64.0, 64.0))
-		else: draw_texture_rect(b.tex, box, false)
+		draw_texture_rect(b.tex, box, false)
 	draw_set_transform(Vector2.ZERO)
 	for s: Array in _sparks:
 		var px: float = 8.0 if float(s[2]) < 0.2 else 4.0

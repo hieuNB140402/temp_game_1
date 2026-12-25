@@ -1345,3 +1345,6 @@
   - `blade_in` (the blade that goes home, Task 20.52) had no track in `idle`, so it hung under the scabbard and showed in mid breath. `idle` now hides both blades (`build_rig64.py`); no other clip had the fault.
   - A scabbard that sways with the breath was tried twice (turned, then moved by whole pixels) and refused: the owner kept it still.
   - DoD: `test_karma` checks that both blades are hidden in the clips where the sword stays in the scabbard; hero, home, archive, battle suites.
+- [x] **Task 20.127: A still Hell Ember** DONE 2026-12-25
+  - The owner asked for it: the icon no longer flickers anywhere (wallet, skill tree, rewards, the harvest). `UiKit.currency_icon` gives the still picture, `UiKit.currency_tex` the bare texture; `EmberIcon` and its sheet are gone.
+  - DoD: the suites, a bot run, data validation. Captured on Home and the skill screen.

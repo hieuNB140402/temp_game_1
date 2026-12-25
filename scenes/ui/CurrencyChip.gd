@@ -1,6 +1,6 @@
 class_name CurrencyChip
 extends PanelContainer
-## Top-bar currency chip: a pixel icon (or any Control, e.g. EmberIcon), a value label and, when `plus`, the green "+" badge
+## Top-bar currency chip: a pixel icon (or any Control), a value label and, when `plus`, the green "+" badge
 ## at its end (HomeTopBar lays the touch target over the whole chip).
 
 var value_label: Label
