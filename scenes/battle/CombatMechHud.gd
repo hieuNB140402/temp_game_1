@@ -1,13 +1,12 @@
 class_name CombatMechHud
 extends Node
-## The battle screen's side of CombatMech (data/mechanics.json): the EXECUTE button beside the AP crystals while the enemy is staggered, the STAGGERED call over
+## The battle screen's side of CombatMech (data/mechanics.json): the EXECUTE button beside the basic attack while the enemy is staggered, the STAGGERED call over
 ## the enemy (a cold tint and small cross glints over its head, never a ring), the Perfect Chain counter under the hero's feet, over the AP row (PerfectChainBar), the EXECUTED card and the ash on a kill by Execution, and the fog over the field when a run effect hides the strike cues (Blind Fog).
 ## BattleHUD attaches it once per fight (sync_combat_actors); a second attach only rebinds the FSM.
 
 const FOG_SHADER: Shader = preload("res://assets/shaders/fog.gdshader")
 const STAGGER_TINT: Color = Color(0.70, 0.76, 1.0)
 const PIPS: int = 9
-const EXEC_SIZE: Vector2 = Vector2(470.0, 96.0)   # in the free half of the AP row, right-aligned with the skills
 
 var hud: BattleHUD
 var fsm: BattleFSM
@@ -74,9 +73,9 @@ func _build_execute() -> void:
 	_exec_btn = Button.new()
 	_exec_btn.name = "ExecuteBtn"
 	HudChrome.states(_exec_btn, "primary")   # an attack: primary; blood red stays for abandon and give up
-	_exec_btn.custom_minimum_size = EXEC_SIZE
+	_exec_btn.custom_minimum_size = Vector2(0.0, 96.0)
 	_exec_btn.focus_mode = Control.FOCUS_NONE
-	_exec_btn.top_level = true   # over the panel, outside the deck's layout: nothing moves when it shows
+	_exec_btn.top_level = true   # over the panel: the deck keeps a place for it (SkillDeck's ExecSlot)
 	var hb := HBoxContainer.new()
 	hb.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	hb.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -106,28 +105,32 @@ func _build_execute() -> void:
 	_exec_btn.pressed.connect(func() -> void: fsm.mech.try_execute(fsm))
 	_exec_btn.visible = false
 	hud.decision_box.add_child(_exec_btn)   # in the deck's tree: it hides with the deck (and the bot finds it there)
-	for c: Control in [hud.ap_orbs_row, hud.decision_box]:
-		c.item_rect_changed.connect(_place_execute)
 	UiLive.shine(_exec_btn, 0.0)
 	var tw: Tween = _exec_btn.create_tween().set_loops()   # it breathes while it is up
 	tw.tween_property(_exec_btn, "modulate", Color(1.25, 1.12, 1.08), 0.42).set_trans(Tween.TRANS_SINE)
 	tw.tween_property(_exec_btn, "modulate", Color.WHITE, 0.42).set_trans(Tween.TRANS_SINE)
 
 
-## Level with the AP crystals, its right edge on the skills' right edge.
+## On the right half of the basic attack's row. The deck is built again for each fight, so the slot is looked up each time.
+func _slot() -> Control: return hud.skill_buttons_box.get_node_or_null("BasicRow/ExecSlot") as Control
+
+
 func _place_execute() -> void:
-	var ap: Rect2 = hud.ap_orbs_row.get_global_rect()
-	var deck: Rect2 = hud.decision_box.get_global_rect()
-	_exec_btn.size = EXEC_SIZE
-	_exec_btn.global_position = Vector2(deck.end.x - EXEC_SIZE.x, ap.get_center().y - EXEC_SIZE.y * 0.5).round()
+	var r: Rect2 = _slot().get_global_rect()
+	_exec_btn.size = r.size
+	_exec_btn.global_position = r.position.round()
 
 
 func _refresh_execute() -> void:
 	var on: bool = fsm.mech.can_execute(fsm)
+	var slot: Control = _slot()
+	if slot == null: return
+	if not slot.item_rect_changed.is_connected(_place_execute): slot.item_rect_changed.connect(_place_execute)
+	slot.visible = on
 	if on and not _exec_btn.visible:
 		_place_execute()
 		_exec_btn.visible = true
-		UiMotion.pop_in(_exec_btn)
+		UiMotion.fade_in(_exec_btn)
 	elif not on:
 		_exec_btn.visible = false
 
@@ -194,7 +197,7 @@ func _build_chain() -> void:
 
 ## Under the hero's feet, on the top edge of the bottom panel, in line with the AP row.
 func _place_chain() -> void:
-	_chain.position = Vector2(hud.ap_orbs_row.get_global_rect().position.x - 12.0, (hud.get_node("BottomPanel") as Control).get_global_rect().position.y - PerfectChainBar.H - 6.0).round()
+	_chain.position = Vector2(hud.ap_orbs_row.get_global_rect().position.x, (hud.get_node("BottomPanel") as Control).get_global_rect().position.y - PerfectChainBar.H - 6.0).round()
 
 
 func _milestone_ats() -> Array[int]:

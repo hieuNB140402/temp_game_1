@@ -1,6 +1,7 @@
 """The energy (AP) icon from the owner's picture: <venv python> -I make_energy.py source/energy.png <out dir>   (needs numpy and Pillow)
 energy.png  the whole picture, 60 px high (the skill screen's Energy Cost)
 orb.png     the swirl without its sparks, one art pixel = one pixel (the AP row, the cost chips, the hold card)
+point.png   the swirl 61 px high (a point of the AP row)
 small.png   the swirl 28 px high (inside a line of text)
 badge.png   the swirl in a 48 px square (the effect rows and the badges, beside the status icons)"""
 import sys
@@ -50,5 +51,5 @@ def smooth(img, box, h):
 
 body = swirl()
 sq = Image.new("RGBA", (48, 48)); s46 = smooth(body, BODY, 46); sq.paste(s46, ((48 - s46.width) // 2, 1))
-for name, im in (("energy", smooth(a, (452, 440, 839, 854), 60)), ("orb", cells(body, 32)), ("small", smooth(body, BODY, 28)), ("badge", sq)):
+for name, im in (("energy", smooth(a, (452, 440, 839, 854), 60)), ("orb", cells(body, 32)), ("point", smooth(body, BODY, 61)), ("small", smooth(body, BODY, 28)), ("badge", sq)):
     im.save(f"{sys.argv[2]}/{name}.png"); print(name, im.size)

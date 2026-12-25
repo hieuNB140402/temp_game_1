@@ -194,7 +194,7 @@ func _on_enemy_shield_changed(cur: int, _max_s: int) -> void:
 func _on_enemy_break_changed(current_break: int, max_break: int) -> void:
 	HudFx.set_bar(_break_fx, current_break, max_break)
 func _on_player_ap_changed(current_ap: int, max_ap: int) -> void:
-	ap_lbl.text = "AP %d/%d" % [current_ap, max_ap]
+	ap_lbl.text = "%d/%d" % [current_ap, max_ap]
 	if _ap_orbs.size() != max_ap: _ap_orbs = ThemeHelper.build_ap_orbs(ap_orbs_row, max_ap)
 	ThemeHelper.update_ap_orbs(_ap_orbs, current_ap, _prev_ap)
 	HudFx.ap_changed(floating_layer, _ap_orbs, ap_lbl, _prev_ap, current_ap)   # orbs pop with sparks as they fill, flash as they are spent

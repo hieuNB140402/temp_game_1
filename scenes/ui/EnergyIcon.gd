@@ -1,10 +1,11 @@
 class_name EnergyIcon
 extends TextureRect
-## The energy (AP) icon, the owner's blue swirl, wherever AP is shown (art_src/ui_energy): "energy" the big one with its sparks, "orb" one point of AP,
-## "small" for a line of text.
+## The energy (AP) icon, the owner's blue swirl, wherever AP is shown (art_src/ui_energy): "energy" the big one with its sparks, "point" one point of
+## the AP row, "orb" beside a cost, "small" for a line of text.
 
 const DIR: String = "res://assets/sprites/ui/energy/"
 const ORB: Vector2 = Vector2(32.0, 41.0)
+const POINT: Vector2 = Vector2(48.0, 61.0)
 const SPENT: Color = Color(0.30, 0.31, 0.42, 0.75)   # an empty point of AP
 const DEAR: Color = Color(0.55, 0.52, 0.62)          # a cost the hero cannot pay
 const SPARK: Color = Color(0.45, 0.85, 1.0)
@@ -31,7 +32,7 @@ static func make(kind: String = "orb") -> EnergyIcon:
 static func orb(lit: bool) -> StyleBoxTexture:
 	if not _boxes.has(lit):
 		var b := StyleBoxTexture.new()
-		b.texture = load(DIR + "orb.png") as Texture2D
+		b.texture = load(DIR + "point.png") as Texture2D
 		b.modulate_color = Color.WHITE if lit else SPENT
 		_boxes[lit] = b
 	return _boxes[lit] as StyleBoxTexture

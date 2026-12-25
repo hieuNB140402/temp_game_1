@@ -2,13 +2,14 @@ class_name HudStyle
 extends RefCounted
 ## The battle HUD's sides as in the owner's mock-up (2026-12-21): no card frames, the name over a long bevelled HP bar with the
 ## number on it (the hero on the left, the enemy on the right, mirrored), a thin break bar under the enemy's, and a status row
-## under each bar (every buff and debuff as icons with counts: StatusStrip; then the hero's Relics, the enemy's affixes). AP moves to the top of the bottom panel: "AP n/m" and nine ember crystals.
+## under each bar (every buff and debuff as icons with counts: StatusStrip; then the hero's Relics, the enemy's affixes). AP moves to the top of the bottom panel:
+## "n/m" and nine points of energy; DODGE and PARRY get a picture and the gothic letters (DefenseFace).
 
 const NAME_ROOM: float = 420.0   # the enemy's name beside its rank badge
 const HP_H: float = 52.0
 const BREAK_H: float = 12.0
 const STATUS_H: float = 58.0
-const GEM: Vector2 = EnergyIcon.ORB
+const GEM: Vector2 = EnergyIcon.POINT
 
 
 static func apply(hud: Node) -> void:
@@ -39,6 +40,9 @@ static func apply(hud: Node) -> void:
 		lh.hero = side[1] == hero_card
 		(side[1] as Node).add_child(lh)
 	_ap_row(hud)
+	(hud.get_node("BottomPanel/StoneInnerFrame") as Control).visible = false   # the cards reach the screen's sides
+	DefenseFace.dress(hud.get("dodge_btn") as Button, "DODGE", "rl_phantom_feather", UiTokens.ICE_LIGHT)
+	DefenseFace.dress(hud.get("parry_btn") as Button, "PARRY", "st_parry_up", UiTokens.GOLD_LIGHT)
 	(hud.get_node("BottomPanel") as ColorRect).color = Color("141618")
 	(hud.get_node("BottomPanel/StoneLedgeTop") as ColorRect).color = Color("1e2123")
 	(hud.get_node("BottomPanel/BrassTrim") as ColorRect).color = Color("4a4a49")
@@ -102,7 +106,7 @@ static func enemy_title(hud: Node, text: String) -> void:
 		lbl.text = text
 
 
-## "AP n/m" and the energy icons, out of the hero's card into the bottom panel (HudLayout places the row).
+## "n/m" and the energy icons, out of the hero's card into the bottom panel (HudLayout places the row).
 static func _ap_row(hud: Node) -> void:
 	var ap: Label = hud.get("ap_lbl") as Label
 	var row: HBoxContainer = hud.get("ap_orbs_row") as HBoxContainer
@@ -113,11 +117,11 @@ static func _ap_row(hud: Node) -> void:
 		ap.reparent(row)
 	row.move_child(ap, 0)
 	row.name = "ApRow"
-	row.add_theme_constant_override("separation", 2)   # one point is 34 wide: nine of them end before EXECUTE
+	row.add_theme_constant_override("separation", 2)   # one point is 50 wide: nine of them end before SKIP TURN
 	row.alignment = BoxContainer.ALIGNMENT_BEGIN
 	ap.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	ap.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-	ap.custom_minimum_size = Vector2(150.0, 0.0)
+	ap.custom_minimum_size = Vector2(112.0, 0.0)
 	UiTokens.style(ap, "number", UiTokens.TEXT)
 	ap.add_theme_font_size_override("font_size", 52)
 	if row.get_node_or_null("Shimmer") == null:

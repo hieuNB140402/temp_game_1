@@ -92,17 +92,18 @@ func _initialize() -> void:
 	HudLayout.place_banner(hud)
 
 	await _wait(TurnPlate.SECS + 0.3)   # "YOUR TURN" glides off first
-	# --- skill deck: the basic attack across the width, the rest in a two-column grid, SKIP TURN on its own at the bottom, hold to inspect
-	var deck_grid: GridContainer = hud.skill_buttons_box.get_node_or_null("Grid") as GridContainer
-	var basic_btn: Button = hud.skill_buttons_box.get_child(0) as Button
+	# --- skill deck: the skills as cards, at most three in a row, the basic attack across the width under them, SKIP TURN beside the AP row, hold to inspect
+	var deck_grid: VBoxContainer = hud.skill_buttons_box.get_node_or_null("Grid") as VBoxContainer
+	var basic_btn: Button = hud.skill_buttons_box.get_node("BasicRow").get_child(0) as Button
 	chk("the basic attack spans the skill area", basic_btn != null and deck_grid != null and absf(basic_btn.size.x - deck_grid.size.x) < 1.0)
-	chk("the other skills sit in a two-column grid", deck_grid != null and deck_grid.columns == 2 and deck_grid.get_child_count() >= 1)
+	chk("the other skills are cards, at most three in a row, over it", deck_grid != null and deck_grid.get_child_count() >= 1 and deck_grid.get_children().all(func(l: Node) -> bool: return l.get_child_count() <= 3) and deck_grid.get_global_rect().end.y < basic_btn.get_global_rect().position.y)
 	var skip_btn: Button = hud.decision_box.find_child("SkipTurnBtn", true, false) as Button
 	chk("SKIP TURN is its own button, outside the skill grid", skip_btn != null and not hud.skill_buttons_box.is_ancestor_of(skip_btn))
 	chk("the skip button says SKIP TURN", skip_btn != null and (skip_btn.find_child("*", true, false) != null) and str(skip_btn.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)).to_upper().contains("SKIP TURN"))
-	chk("SKIP TURN sits at the bottom right of the skills", skip_btn != null and skip_btn.get_global_rect().position.y > deck_grid.get_global_rect().end.y and skip_btn.get_global_rect().end.x > deck_grid.get_global_rect().end.x - 2.0)
+	chk("SKIP TURN sits level with the AP row, clear of its points, at the right end", skip_btn != null and absf(skip_btn.get_global_rect().get_center().y - hud.ap_orbs_row.get_global_rect().get_center().y) < 1.0 and hud._ap_orbs.back().get_global_rect().end.x < skip_btn.get_global_rect().position.x and skip_btn.get_global_rect().end.x > deck_grid.get_global_rect().end.x - 2.0)
 	var sk_btns: Array[Button] = [basic_btn]
-	for c: Node in deck_grid.get_children(): sk_btns.append(c as Button)
+	for l: Node in deck_grid.get_children():
+		for c: Node in l.get_children(): sk_btns.append(c as Button)
 	var names_ok: bool = true
 	for b: Button in sk_btns:
 		var nl: Label = b.get_node_or_null("Row/Name") as Label
@@ -131,8 +132,9 @@ func _initialize() -> void:
 	chk("tapping it casts nothing", fsm.current_state == st0)
 	fsm._set_player_ap(5)
 	await process_frame
-	# --- EXECUTE on a staggered enemy: beside the AP crystals, nothing in the deck moves
+	# --- EXECUTE on a staggered enemy: the right half of the basic attack's row, no card moves
 	var before_basic: Rect2 = basic_btn.get_global_rect()
+	var before_grid: Rect2 = deck_grid.get_global_rect()
 	var before_skip: Rect2 = skip_btn.get_global_rect()
 	fsm._stunned["enemy"] = true
 	var mh: CombatMechHud = hud.get_node("CombatMechHud") as CombatMechHud
@@ -140,12 +142,12 @@ func _initialize() -> void:
 	await _wait(0.4)
 	var ex: Button = hud.decision_box.find_child("ExecuteBtn", true, false) as Button
 	chk("EXECUTE shows on a staggered enemy", ex != null and ex.is_visible_in_tree())
-	chk("EXECUTE moves no skill button", basic_btn.get_global_rect().is_equal_approx(before_basic) and skip_btn.get_global_rect().is_equal_approx(before_skip))
+	chk("EXECUTE moves no card, the basic attack only gets narrower", basic_btn.get_global_rect().position.is_equal_approx(before_basic.position) and basic_btn.size.x > 300.0 and deck_grid.get_global_rect().is_equal_approx(before_grid) and skip_btn.get_global_rect().is_equal_approx(before_skip))
 	var ex_r: Rect2 = ex.get_global_rect() if ex != null else Rect2()
 	var clear: bool = ex != null and not ex_r.intersects(hud.ap_orbs_row.get_child(hud.ap_orbs_row.get_child_count() - 2).get_global_rect())
 	for b: Button in sk_btns + [skip_btn]: clear = clear and not ex_r.intersects(b.get_global_rect())
 	chk("EXECUTE covers no AP crystal and no button", clear)
-	chk("EXECUTE sits level with the AP row, inside the panel", ex != null and absf(ex_r.get_center().y - hud.ap_orbs_row.get_global_rect().get_center().y) < 1.0 and hud.get_node("BottomPanel/StoneInnerFrame").get_global_rect().encloses(ex_r))
+	chk("EXECUTE ends where the basic attack ended, as high as it", ex != null and absf(ex_r.end.x - before_basic.end.x) < 2.0 and absf(ex_r.size.y - before_basic.size.y) < 2.0)
 	fsm._stunned["enemy"] = false
 	mh._refresh_execute()
 	chk("EXECUTE hides once the stagger ends", ex != null and not ex.visible)

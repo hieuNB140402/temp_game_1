@@ -3,8 +3,7 @@ extends RefCounted
 ## The battle HUD as in the owner's mock-up (2026-12-21), for every portrait-ish aspect ratio: a dark band across the top with
 ## the run's chip on the left, the bag's chips on the right and the pause button in the corner; under it the two sides (name,
 ## HP bar, status row), the same size and mirrored about the vertical centre line; the turn banner under them. The bottom
-## panel: "AP n/m" and the crystals, a rule, then the skills (the basic attack across the width, the rest two by two) and
-## SKIP TURN at the bottom right. On a wide viewport (a tablet) the HUD keeps 1080 units of width instead of stretching.
+## panel: the AP row at its top with SKIP TURN beside it, then the skills as cards and the basic attack (SkillDeck), or DODGE and PARRY. On a wide viewport (a tablet) the HUD keeps 1080 units of width instead of stretching.
 
 const MAX_W: float = 1080.0
 const MARGIN: float = 36.0
@@ -15,10 +14,10 @@ const GAP: float = 64.0        # between the hero's side and the enemy's
 const CARD_H: float = 196.0
 const BANNER_H: float = 62.0
 const BANNER_GAP: float = 12.0   # from the last line of buffs to the banner
-const AP_TOP: float = 80.0     # the AP row, from the bottom panel's top
-const AP_H: float = 64.0
-const DECK_TOP: float = 184.0
-const DECK_BOTTOM: float = 40.0
+const SIDE: float = 18.0         # of everything in the bottom panel
+const AP_TOP: float = 26.0       # the AP row, from the bottom panel's top
+const AP_H: float = 96.0
+const DECK_BOTTOM: float = 20.0
 
 
 ## The content column: symmetric about the centre line, clear of a side cutout on either side, at most MAX_W wide.
@@ -90,46 +89,28 @@ static func place_banner(hud: CanvasLayer) -> void:
 	banner.offset_bottom = banner.offset_top + BANNER_H
 
 
-## The bottom panel: the frame full bleed, its content in the column.
+## The bottom panel, its content in the column.
 static func _panel(hud: CanvasLayer, vp: Vector2, pad: float, cw: float, bottom: float) -> void:
-	var frame: Control = hud.get_node_or_null("BottomPanel/StoneInnerFrame") as Control
-	if frame != null:
-		frame.offset_left = 24.0
-		frame.offset_right = -24.0
-		frame.offset_top = 20.0
-		frame.offset_bottom = -24.0 - bottom
 	var ap: Control = hud.get_node_or_null("BottomPanel/ApRow") as Control
 	if ap != null:
-		_span(ap, pad + 56.0, AP_TOP, AP_TOP + AP_H)
-	var panel: Control = hud.get_node_or_null("BottomPanel") as Control
-	var rule: Control = hud.get_node_or_null("BottomPanel/ApRule") as Control
-	if rule == null and panel != null:
-		rule = HudChrome.Rule.new()
-		rule.name = "ApRule"
-		panel.add_child(rule)
-		panel.move_child(rule, ap.get_index() + 1 if ap != null else 0)
-	if rule != null:
-		_span(rule, pad + 44.0, AP_TOP + AP_H + 16.0, AP_TOP + AP_H + 20.0)
+		_span(ap, pad + SIDE + 6.0, AP_TOP, AP_TOP + AP_H)
 	var deck: Control = hud.get_node_or_null("BottomPanel/PlayerDecisionBox") as Control
 	if deck != null:
-		_span(deck, pad + 52.0, DECK_TOP, 0.0)
+		_span(deck, pad + SIDE, AP_TOP, 0.0)
 		deck.anchor_bottom = 1.0
 		deck.offset_bottom = -DECK_BOTTOM - bottom
-		var panel_h: float = vp.y * 0.45
-		SkillDeck.fit(deck as VBoxContainer, panel_h - DECK_TOP - DECK_BOTTOM - bottom)
-	for path: String in ["BottomPanel/DefenseButtons", "BottomPanel/ActionHintLabel"]:
-		var c: Control = hud.get_node_or_null(path) as Control
-		if c != null:
-			c.anchor_left = 0.0
-			c.anchor_right = 1.0
-			c.offset_left = pad + cw * 0.05
-			c.offset_right = -(pad + cw * 0.05)
+		SkillDeck.fit(deck as VBoxContainer, vp.y * 0.45 - AP_TOP - DECK_BOTTOM - bottom)
+	var hint: Control = hud.get_node_or_null("BottomPanel/ActionHintLabel") as Control
+	if hint != null:
+		hint.anchor_left = 0.0
+		hint.anchor_right = 1.0
+		hint.offset_left = pad + cw * 0.05
+		hint.offset_right = -(pad + cw * 0.05)
 	var dfn: Control = hud.get_node_or_null("BottomPanel/DefenseButtons") as Control
 	if dfn != null:
-		dfn.anchor_top = 0.0
+		_span(dfn, pad + SIDE, AP_TOP + AP_H + SkillDeck.GAP, 0.0)
 		dfn.anchor_bottom = 1.0
-		dfn.offset_top = DECK_TOP + 14.0
-		dfn.offset_bottom = -110.0 - bottom
+		dfn.offset_bottom = -DECK_BOTTOM - bottom
 
 
 ## A control spanning the column (left / right `side` in from the edges), from `top` to `bot` below the parent's top.

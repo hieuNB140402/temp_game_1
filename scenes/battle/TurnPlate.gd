@@ -26,7 +26,7 @@ static func attach(hud: BattleHUD) -> TurnPlate:
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	offset_left = 34.0; offset_right = -34.0; offset_top = 170.0; offset_bottom = -34.0   # inside the stone frame, under the AP line
+	offset_left = 18.0; offset_right = -18.0; offset_top = 130.0; offset_bottom = -20.0   # under the AP row
 	clip_contents = true
 	mouse_filter = Control.MOUSE_FILTER_STOP   # swallows the taps meant for PARRY
 	visible = false

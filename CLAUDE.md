@@ -235,6 +235,8 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
   The MERGE screen is an altar (Task 20.89): `MergeScreen` (a tab a group, `show_group(key)`), `MergeAltar` (the three pieces, the result on the plinth) and `MergeRite` (the burning; a tap or `altar.skip()` ends it, and tests must do so before they read the screen again).
   The Relic screen is an altar too (Task 20.91): `RelicPopup` (`_on_pick(id)`, `equip_btn`, `upgrade_btn`), `RelicAltar` (the Relic on the plinth, the three slots) and `RelicCell`. EQUIP fills the slot that is lit; twelve Relics fit without a scroll, a thirteenth needs a new row in `_place`.
 
+**The battle panel as a hand of cards (PLAN Task 20.92, 2026-12-25):** `SkillDeck` lays out (cards three to a row, the basic attack under them, SKIP TURN beside the AP row), `SkillPlate` draws a skill's button, `DefenseFace` what stands on DODGE and PARRY; EXECUTE takes the right half of the basic attack's row. Captures: `tools/rig/deck_shot.gd`.
+
 **The Shop around one chest (PLAN Task 20.88, 2026-12-25):** `ShopShrine` (the chest on the plinth, x1 and x10, keys used first), `ShopStage`, `ShopDoor`; the store's three pages lie behind the doors (`ShopLootboxTab.open_page`).
   The owner's rules for every screen from now on: no word on a button's rim or a card's frame (one line inside a button, a side word above it, card margins of about 40), and as few words as possible (an icon, a number or a rank badge says it).
 

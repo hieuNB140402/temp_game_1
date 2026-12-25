@@ -91,15 +91,16 @@ func _build() -> void:
 	Responsive.on_safe_area_changed(self, _place)
 
 
-## The counters stand where a run's chips are; the speed button is at the end of the AP row.
+## The counters stand where a run's chips are; the speed button is at the end of the AP row, where SKIP TURN
+## would be (the hero never acts here).
 func _place() -> void:
 	var strip: Control = _hud._exp_overlay._strip_panel
 	var row: Control = get_node("Counters") as Control
 	row.position = Vector2(strip.offset_left, strip.offset_top)
 	row.size = Vector2(strip.offset_right - strip.offset_left, strip.offset_bottom - strip.offset_top)
-	var ap: Rect2 = (_hud.get_node("BottomPanel/ApRow") as Control).get_global_rect()   # over the empty right end of the AP row
-	_slow_btn.size = Vector2(320.0, 84.0)
-	_slow_btn.global_position = Vector2(ap.end.x - 320.0, ap.get_center().y - 42.0)
+	var ap: Rect2 = (_hud.get_node("BottomPanel/ApRow") as Control).get_global_rect()
+	_slow_btn.size = Vector2(320.0, 96.0)
+	_slow_btn.global_position = Vector2(ap.end.x + 6.0 - 320.0, ap.get_center().y - 48.0)
 
 
 func toggle_slow() -> void:
