@@ -1035,6 +1035,12 @@
   - On a long phone the cards grow and show more of the picture's top; with more heroes the page scrolls.
   - DoD: every suite, layout in both languages, a bot and data validation in a copy; captures at 16:9 and 19.5:9 (`tools/rig/hero_list_shot.gd`). Not seen on a phone.
 
+- [x] **Task 20.87: the UPGRADE screen rebuilt as a forge** DONE 2026-12-25
+  - The next screen of the owner's change of structure. Of three layouts he took A: the piece large on the dais (`ForgeStage`), what is worn down the left, what the next level brings down the right (each stat now and after; the item's fixed passives in gold), then its own passive, UPGRADE with its cost, the watch-an-ad relief.
+  - The bag is `BagStrip` and `BagDrawer` as pickers (`with_tools = false`: no UPGRADE and MERGE in them). A tap on a worn piece brings it on the dais, a free slot pulls out the bag with that kind. BACK beside the title in place of the X; the phone's Back puts the bag away first, then leaves.
+  - The strip keeps its rows for every piece (the relief button is taken from the stage); a long phone gives it up to 5 rows. After an upgrade the piece glows like hot iron for half a second.
+  - No number changed. DoD: every suite, layout in both languages, a bot and data validation in a copy; captures at 16:9, 19.5:9, 20:9 and 3:4 (`tools/rig/upgrade_shot.gd`). Not seen on a phone.
+
 - [x] **Task 20.88: the Shop rebuilt around one chest on the plinth** DONE 2026-12-25
   - Of three layouts the owner took B. The Shop opens on `ShopShrine`: the chest on the candle plinth of Home (`ShopStage`), arrows to the other chest (a red dot above them while its free opening waits), a plate with the pity bar (S) or FREE (A) and two buttons, x1 and x10, and three doors (`ShopDoor`) to the pages HEROES, KEYS and FREE REWARDS. No page scrolls on a phone. BACK, the phone's too, goes to the chests first.
   - Owner: a button pays with keys when there are enough of them, else with Gold or Gems (`mode_for`). No price, odd or reward changed.

@@ -251,7 +251,7 @@ func t_items() -> void:
 	await a.wait(22)
 	var up: Node = _dialog(tab, "UpgradeScreen")
 	a.screen("Upgrade screen", up)
-	a.chk("Upgrade screen: the corner X is danger", Audit.role_of(up.find_child("CloseBtn", true, false) as Button) == "danger")
+	a.chk("Upgrade screen: the back arrow is secondary", Audit.role_of(up.find_child("BackBtn", true, false) as Button) == "secondary")
 	a.expect("Upgrade screen", up, "UPGRADE", "reward")
 	up.call("_select", a.ids["haori_s"])
 	await a.wait(10)

@@ -10,12 +10,15 @@ signal upgrade_pressed
 signal merge_pressed
 
 const BARE: float = 234.0      # the card without its rows
+const TOOLS: float = 106.0     # what UPGRADE and MERGE take of that
 const COLUMNS: int = 6
 const MAX_ROWS: int = 5
 const EDGE: float = 22.0
 const CELL_H: Vector2 = Vector2(144.0, 166.0)   # smallest, largest
 const GAP: float = 14.0
 
+var with_tools: bool = true   # false on the UPGRADE screen: a picker only, no UPGRADE and MERGE
+var selected: String = ""      # the piece with the bright rim
 var merge_btn: SlateButton
 var _count: Label
 var _view: SlateButton
@@ -53,9 +56,10 @@ func _ready() -> void:
 		_cells.append(cell)
 	_none = ArchiveArt.text("", 26, UiTokens.TEXT_MUTED)
 	add_child(_none)
-	var tools: Array[SlateButton] = make_tools(upgrade_pressed, merge_pressed)
-	merge_btn = tools[1]
-	for b: SlateButton in tools: add_child(b)
+	if with_tools:
+		var tools: Array[SlateButton] = make_tools(upgrade_pressed, merge_pressed)
+		merge_btn = tools[1]
+		for b: SlateButton in tools: add_child(b)
 	resized.connect(_place)
 	_place()
 
@@ -82,13 +86,16 @@ func set_items(items: Array, worn: Dictionary) -> void:
 func _fill() -> void:
 	for i: int in range(_cells.size()):
 		_cells[i].visible = i < mini(_spare.size(), _rows * COLUMNS)
-		if _cells[i].visible: _cells[i].set_item(_spare[i])
+		if not _cells[i].visible: continue
+		_cells[i].set_item(_spare[i])
+		_cells[i].set_selected(_cells[i].instance_id == selected)
 
 
 ## The card's height when `room` is free for it: as many rows as go in, each as tall as it may be.
-static func tall_for(room: float) -> float:
+static func tall_for(room_: float, tools: bool = true) -> float:
+	var room: float = room_ if tools else room_ + TOOLS   # counted as if they were there
 	var rows: int = rows_in(room)
-	return BARE + float(rows - 1) * GAP + float(rows) * clampf((room - BARE - float(rows - 1) * GAP) / float(rows), CELL_H.x, CELL_H.y)
+	return (0.0 if tools else -TOOLS) + BARE + float(rows - 1) * GAP + float(rows) * clampf((room - BARE - float(rows - 1) * GAP) / float(rows), CELL_H.x, CELL_H.y)
 
 
 static func rows_in(room: float) -> int: return clampi(floori((room - BARE + GAP) / (CELL_H.x + GAP)), 1, MAX_ROWS)
@@ -99,13 +106,14 @@ func _place() -> void:
 	var w: float = size.x - EDGE * 2.0
 	var head: Control = get_node("Head") as Control
 	head.position = Vector2(EDGE + 4.0, 10.0); head.size = Vector2(w - 4.0, 96.0)
-	_rows = rows_in(size.y + 1.0)
-	var cell := Vector2((w - GAP * float(COLUMNS - 1)) / float(COLUMNS), (size.y - BARE - float(_rows - 1) * GAP) / float(_rows))
+	var foot: float = 0.0 if with_tools else TOOLS
+	_rows = rows_in(size.y + foot + 1.0)
+	var cell := Vector2((w - GAP * float(COLUMNS - 1)) / float(COLUMNS), (size.y + foot - BARE - float(_rows - 1) * GAP) / float(_rows))
 	for i: int in range(_cells.size()):
 		_cells[i].position = Vector2(EDGE + float(i % COLUMNS) * (cell.x + GAP), 112.0 + floorf(float(i) / float(COLUMNS)) * (cell.y + GAP)); _cells[i].size = cell
 	_fill()
-	_none.position = Vector2(EDGE, 112.0); _none.size = Vector2(w, size.y - BARE)
-	place_tools(self, Rect2(EDGE, size.y - 114.0, w, 96.0))
+	_none.position = Vector2(EDGE, 112.0); _none.size = Vector2(w, size.y + foot - BARE)
+	if with_tools: place_tools(self, Rect2(EDGE, size.y - 114.0, w, 96.0))
 
 
 ## Both tools side by side in `at`.

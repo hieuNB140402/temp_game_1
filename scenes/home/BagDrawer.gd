@@ -12,6 +12,7 @@ const PAD: float = 30.0
 const WORN: float = 128.0
 const TOOLS_H: float = 100.0
 
+var with_tools: bool = true   # false on the UPGRADE screen: a picker only, no UPGRADE and MERGE
 var bag: GearBag
 var merge_btn: SlateButton
 var _card: Panel
@@ -48,9 +49,10 @@ func _ready() -> void:
 	_card.add_child(_close_btn)
 	bag = GearBag.new("INVENTORY")
 	_card.add_child(bag)
-	var tools: Array[SlateButton] = BagStrip.make_tools(upgrade_pressed, merge_pressed)
-	merge_btn = tools[1]
-	for b: SlateButton in tools: _card.add_child(b)
+	if with_tools:
+		var tools: Array[SlateButton] = BagStrip.make_tools(upgrade_pressed, merge_pressed)
+		merge_btn = tools[1]
+		for b: SlateButton in tools: _card.add_child(b)
 	resized.connect(_place)
 
 
@@ -76,7 +78,7 @@ func set_items(items: Array, worn_ids: Dictionary, in_slots: Dictionary) -> void
 
 
 func _place() -> void:
-	if merge_btn == null or size.x < 300.0: return
+	if bag == null or size.x < 300.0: return
 	var top: float = roundf(size.y * TOP)
 	_card.position = Vector2(8.0, top); _card.size = Vector2(size.x - 16.0, size.y - top - 8.0)
 	var w: float = _card.size.x - PAD * 2.0
@@ -86,6 +88,6 @@ func _place() -> void:
 		cell.position = Vector2(PAD + 196.0 + float(i) * (WORN + 16.0), 24.0); cell.size = Vector2(WORN, WORN)
 		i += 1
 	_close_btn.position = Vector2(PAD + w - 96.0, 24.0); _close_btn.size = Vector2(96.0, 96.0)
-	var foot: float = _card.size.y - TOOLS_H - 24.0
+	var foot: float = _card.size.y - (TOOLS_H + 24.0 if with_tools else 10.0)
 	bag.position = Vector2(PAD, WORN + 38.0); bag.size = Vector2(w, foot - WORN - 52.0)
-	BagStrip.place_tools(_card, Rect2(PAD, foot, w, TOOLS_H))
+	if with_tools: BagStrip.place_tools(_card, Rect2(PAD, foot, w, TOOLS_H))

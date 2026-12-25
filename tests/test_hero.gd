@@ -297,8 +297,45 @@ func test_upgrade() -> void:
 	up._select(ids[6])
 	await _wait(4)
 	chk("picking another item in the bag moves the card to it", up.instance_id == ids[6])
+	await _forge(up)
 	_close_all()
 	await _wait(3)
+
+
+## The forge itself: the numbers beside the dais, the pieces at its sides and in the strip, the whole bag, Back.
+func _forge(up: UpgradeScreen) -> void:
+	var stage: ForgeStage = up.get("_stage") as ForgeStage
+	var strip: BagStrip = up.get("_strip") as BagStrip
+	var drawer: BagDrawer = up.get("_drawer") as BagDrawer
+	var item: Dictionary = im.call("get_item_instance", ids[6])
+	var tiles: Array = (stage.get("_tiles") as Array).filter(func(p: Panel) -> bool: return p.visible)
+	var rows: Array[Dictionary] = GearInfo.rows(item)
+	var after: Array[Dictionary] = GearInfo.rows(item, int(item["level"]) + 1)
+	chk("a tile for each stat and passive, a stat with its value now and at the next level", tiles.size() == rows.size() and range(rows.size()).all(func(i: int) -> bool:
+		var now: Label = tiles[i].get_node("Now"); var next: Label = tiles[i].get_node("Next"); var kind: String = str(rows[i]["kind"])
+		return next.text == "+" + GearInfo.fmt(kind, rows[i]["value"]) and not now.visible if rows[i]["passive"] else now.text == GearInfo.fmt(kind, rows[i]["value"]) and next.text == GearInfo.fmt(kind, after[i]["value"])))
+	var tall: float = strip.size.y
+	var map: Dictionary = im.call("get_equipped_map")
+	chk("the strip is a picker: no UPGRADE or MERGE in it", strip.find_child("MergeBtn", true, false) == null and drawer.find_child("MergeBtn", true, false) == null)
+	(stage.find_child("Slot_ARMOR", true, false) as Button).pressed.emit()
+	await _wait(4)
+	chk("a tap on a worn piece brings it on the dais, the strip keeps its height", up.instance_id == str(map["ARMOR"]) and is_equal_approx(strip.size.y, tall))
+	var free: String = ""
+	for slot: String in GearInfo.SLOTS:
+		if str(map.get(slot, "")).is_empty(): free = slot
+	(stage.find_child("Slot_" + free, true, false) as Button).pressed.emit()
+	await _wait(14)
+	chk("a free slot pulls out the bag with that kind of gear (%s)" % free, not free.is_empty() and drawer.visible and drawer.bag.filter == free)
+	drawer.bag.set_filter("ALL")
+	drawer.bag.cell_for(ids[3]).pressed.emit()
+	await _wait(4)
+	chk("a pick in the bag puts it away and moves to the piece", not drawer.visible and up.instance_id == ids[3])
+	(strip.find_child("ViewAllBtn", true, false) as Button).pressed.emit()
+	await _wait(2)
+	root.propagate_notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	chk("Back puts the bag away first", not drawer.visible and not up.is_queued_for_deletion())
+	root.propagate_notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	chk("the next Back closes the screen and stays on HERO", up.is_queued_for_deletion() and home.hero_tab_host.visible)
 
 
 func test_merge() -> void:

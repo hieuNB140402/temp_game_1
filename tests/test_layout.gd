@@ -244,6 +244,12 @@ func _hero_states(tag: String, sc: Node, safe: Rect2) -> void:
 	await _wait(15)
 	_check(tab.get("_picker"), safe, "%s hero/list" % tag)
 	tab.go_back()
+	tab.call("_open_upgrade", ids[3])
+	(host.get_child(-1) as UpgradeScreen).call("_open_bag")
+	await _wait(15)
+	_check(host.get_child(-1).get("_drawer"), safe, "%s hero/upgrade screen, the whole bag" % tag)
+	host.get_child(-1).queue_free()
+	await _wait(3)
 	(sm.data["roster"] as Dictionary)["unlockedHeroes"] = ["hero_aldric_veyr"]
 	tab.refresh()
 	tab.call("_open_picker")   # three heroes locked: UNLOCK and FREE TRIAL in their rows

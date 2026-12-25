@@ -1,32 +1,99 @@
 class_name UpgradeScreen
 extends GearSheet
-## The upgrade screen (the bag's UPGRADE button, or UPGRADE in an item dialog): a card for the item being upgraded (each stat now and
-## after the next level, the cost against the wallet, UPGRADE, and the watch-an-ad relief when the wallet falls short), over the bag
-## as an item picker. Costs and the level cap are data/economy.json `upgrade`, read by InventoryManager.get_upgrade_cost.
+## The upgrade screen (UPGRADE on the HERO screen or in an item dialog; PLAN Task 20.87), a forge: the piece being upgraded on the dais between what is
+## worn and what the next level brings (ForgeStage), its passive, UPGRADE with its cost, the watch-an-ad relief when the wallet falls short, and
+## the bag as a picker (BagStrip, and BagDrawer for all of it). Costs and the level cap are data/economy.json `upgrade`, read by
+## InventoryManager.get_upgrade_cost.
+
+const EDGE: float = 18.0
+const STAGE_H: float = 800.0   # the least the stage gets; the strip under it takes its rows out of the rest
+const GAP: int = 14
+const PASSIVE_H: float = 156.0   # a name and two lines: the same for every piece
+const UPGRADE_H: float = 124.0
 
 var instance_id: String = ""
 var upgrade_btn: SlateButton
 var relief_btn: SlateButton
 
 var _wallet: Dictionary = {}   # currency id -> its CostChip
-var _card: VBoxContainer
-var _bag: GearBag
+var _stage: ForgeStage
+var _card: VBoxContainer       # the passive, UPGRADE and the relief: rebuilt for each piece
+var _strip: BagStrip
+var _drawer: BagDrawer
 var _pending_relief: String = ""
 
 
 func open_for(new_instance_id: String = "") -> void:
-	_build_screen("UPGRADE GEAR")
-	_wallet = CostChip.wallet(body, ["upgradeStones", "gold"])
-	_card = VBoxContainer.new()
-	_card.add_theme_constant_override("separation", 12)
-	body.add_child(_card)
-	_bag = GearBag.new("YOUR GEAR")
-	_bag.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_bag.item_pressed.connect(_select)
-	body.add_child(_bag)
+	_build_forge()
 	instance_id = new_instance_id if not new_instance_id.is_empty() else _first_item()
 	get_tree().root.get_node("EventBus").connect("ad_reward_granted", _on_ad_rewarded)
 	_refresh()
+
+
+func _build_forge() -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	var wall := TextureRect.new()
+	wall.texture = load("res://assets/sprites/backgrounds/bg_home.png") as Texture2D
+	wall.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	wall.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	wall.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	wall.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	wall.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(wall)
+	_make_dim()
+	dim.color.a = 0.62
+	var frame := SafeFrame.new()   # clear of the notch and the bars, centred, at most 1080 wide
+	frame.pad = Vector4(EDGE, 24.0, EDGE, 14.0)
+	add_child(frame)
+	body = VBoxContainer.new()
+	body.add_theme_constant_override("separation", GAP)
+	frame.add_child(body)
+	body.add_child(TabHeader.with_back("UPGRADE GEAR", close))
+	var purse := MarginContainer.new()
+	for side: String in ["margin_left", "margin_right"]: purse.add_theme_constant_override(side, 170)
+	purse.add_theme_constant_override("margin_top", 8)
+	body.add_child(purse)
+	_wallet = CostChip.wallet(purse, ["upgradeStones", "gold"])
+	_stage = ForgeStage.new()
+	_stage.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_stage.slot_pressed.connect(_on_slot)
+	body.add_child(_stage)
+	_card = VBoxContainer.new()
+	_card.add_theme_constant_override("separation", GAP)
+	body.add_child(_card)
+	_strip = BagStrip.new()
+	_strip.with_tools = false
+	_strip.open_pressed.connect(_open_bag)
+	_strip.item_pressed.connect(_select)
+	body.add_child(_strip)
+	var over := SafeFrame.new()
+	add_child(over)
+	var room := Control.new()   # the drawer slides: it needs a parent that does not lay it out
+	room.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	over.add_child(room)
+	_drawer = BagDrawer.new()
+	_drawer.with_tools = false
+	room.add_child(_drawer)
+	_drawer.slot_pressed.connect(_on_slot)
+	_drawer.bag.item_pressed.connect(_select)
+	body.resized.connect(_share)
+	UiMotion.fade_in(self, 0.15)
+
+
+## Back on the phone puts the bag away, then leaves the screen.
+func _notification(what: int) -> void:
+	if what != NOTIFICATION_WM_GO_BACK_REQUEST or _drawer == null: return
+	if _drawer.visible: _drawer.close()
+	else: close()
+
+
+## The strip gets the rows that go in under a stage of STAGE_H; the stage takes what is left. The relief button is taken from the stage, so
+## the strip looks the same for every piece.
+func _share() -> void:
+	var used: float = STAGE_H + PASSIVE_H + UPGRADE_H + float(GAP * body.get_child_count())
+	for i: int in range(2): used += (body.get_child(i) as Control).get_combined_minimum_size().y   # the title and the wallet
+	_strip.custom_minimum_size.y = BagStrip.tall_for(body.size.y - used, false)
 
 
 ## The worn weapon, else any worn piece, else the best item in the bag.
@@ -40,67 +107,62 @@ func _first_item() -> String:
 	return str(items[0]["instanceId"]) if not items.is_empty() else ""
 
 
+## A piece from the stage, the strip or the whole bag comes on the dais.
 func _select(iid: String) -> void:
 	instance_id = iid
+	_drawer.close()
 	_refresh()
+
+
+## A worn piece comes on the dais; a free slot pulls out the bag with that kind of gear.
+func _on_slot(slot: String) -> void:
+	var iid: String = str((get_tree().root.get_node("InventoryManager").call("get_equipped_map") as Dictionary).get(slot, ""))
+	if iid.is_empty(): _open_bag(slot)
+	else: _select(iid)
+
+
+func _open_bag(slot: String = "") -> void:
+	_drawer.open(slot)
+	_fill_bag()
+
+
+func _fill_bag() -> void:
+	var im: Node = get_tree().root.get_node("InventoryManager")
+	var items: Array = im.call("get_inventory")
+	var on: Dictionary = GearInfo.worn()
+	var map: Dictionary = im.call("get_equipped_map")
+	var in_slots: Dictionary = {}
+	for slot: String in GearInfo.SLOTS:
+		in_slots[slot] = im.call("get_item_instance", str(map.get(slot, "")))
+	_stage.set_worn(in_slots, instance_id)
+	_strip.selected = instance_id
+	_strip.set_items(items, on)
+	if _drawer.visible:
+		_drawer.set_items(items, on, in_slots)
+		_drawer.bag.set_selected(instance_id)
 
 
 func _refresh() -> void:
 	var sm: Node = get_tree().root.get_node("SaveManager")
 	var im: Node = get_tree().root.get_node("InventoryManager")
 	for cur: String in _wallet: (_wallet[cur] as CostChip).set_amount(int(sm.call("get_currency", cur)))
-	_bag.set_items(im.call("get_inventory"), GearInfo.worn())
-	_bag.set_selected(instance_id)
+	_fill_bag()
 	for c: Node in _card.get_children():
 		_card.remove_child(c)
 		c.queue_free()
 	upgrade_btn = null
 	relief_btn = null
 	var item: Dictionary = im.call("get_item_instance", instance_id)
-	if item.is_empty():
-		_card.add_child(_label("No gear yet. Open chests in the SHOP tab.", 28, UiTokens.TEXT_MUTED))
-		return
-	var level: int = int(item["level"])
-	var cost: Dictionary = im.call("get_upgrade_cost", instance_id)
+	_stage.set_piece(item)
+	if not item.is_empty(): _fill_card(item, im.call("get_upgrade_cost", instance_id) as Dictionary)
+
+
+func _fill_card(item: Dictionary, cost: Dictionary) -> void:
 	var maxed: bool = bool(cost["maxed"])
-	var head := HBoxContainer.new()
-	head.add_theme_constant_override("separation", 20)
-	_card.add_child(head)
-	var pic := GearCell.new()
-	pic.custom_minimum_size = Vector2(150.0, 150.0)
-	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	pic.set_item(item, GearInfo.worn().has(instance_id))
-	head.add_child(pic)
-	var info := VBoxContainer.new()
-	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	info.alignment = BoxContainer.ALIGNMENT_CENTER
-	head.add_child(info)
-	info.add_child(_label(GearInfo.item_name(item), 36, GearInfo.RANK_COL.get(GearInfo.rank(item), UiKit.CREAM) as Color))
-	info.add_child(_label("%s  ·  Lv.%d%s" % [GearInfo.rank(item), level, Loc.t("  MAX") if maxed else "  >  Lv.%d" % (level + 1)], 28, UiKit.CREAM))
-	var now: Array[Dictionary] = GearInfo.rows(item)
-	var nxt: Dictionary = {}
-	if not maxed:
-		for r: Dictionary in GearInfo.rows(item, level + 1):
-			nxt[str(r["id"])] = r
-	for r: Dictionary in now:
-		if bool(r["passive"]):
-			continue
-		var hb := HBoxContainer.new()
-		var name_lbl: Label = _label(str(r["label"]), 30, UiKit.CREAM)
-		name_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		hb.add_child(name_lbl)
-		var kind: String = str(r["kind"])
-		var v: float = float(r["value"])
-		var after: float = float((nxt.get(str(r["id"]), r) as Dictionary)["value"])
-		hb.add_child(_label(GearInfo.fmt(kind, v), 30, UiKit.GOLD))
-		if not maxed:
-			hb.add_child(_label("  >  ", 28, UiTokens.TEXT_MUTED))
-			hb.add_child(_label(GearInfo.fmt(kind, after), 30, UiTokens.JADE_LIGHT))
-		_card.add_child(hb)
 	var relief: Dictionary = get_tree().root.get_node("RetentionSystem").call("evaluate_upgrade_relief", instance_id)
 	var short_gold: bool = int(relief["missingGold"]) > 0
 	var short_stones: bool = int(relief["missingStones"]) > 0
-	upgrade_btn = _button("MAXED" if maxed else "UPGRADE", "gold", 104, "bolt")
+	upgrade_btn = _button("MAXED" if maxed else "UPGRADE", "gold", UPGRADE_H, "bolt")
 	upgrade_btn.name = "UpgradeBtn"
 	upgrade_btn.disabled = maxed or short_gold or short_stones
 	upgrade_btn.pressed.connect(_on_upgrade)
@@ -130,6 +192,7 @@ func _chip(btn: SlateButton, currency: String, amount: int, short: bool, plus: b
 func _on_upgrade() -> void:
 	if bool((get_tree().root.get_node("InventoryManager").call("upgrade_item", instance_id) as Dictionary).get("upgraded", false)):
 		_refresh()
+		_stage.flash()
 
 
 func _on_relief() -> void:
