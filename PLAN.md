@@ -1090,3 +1090,10 @@
   - `PosterPage` is the page both screens stand on: title and BACK stay, the posters grow with the width and scroll. `ModePoster.ARCHIVE_CELLS` holds the places on the sheet.
   - The eight posters are painted again at 4 pt a pixel (`archive_posters.py`); the monsters' one gained Malvok and the Lantern Warlock.
   - DoD: on the ported tree every suite except `test_stand_home` and `test_fight_space`, layout in both languages, a bot, data and i18n validation; captures at 16:9, 19.5:9 and a tablet (`tools/rig/archive_shot.gd`). Not seen on a phone.
+- [x] **Task 20.99: the Daily Login, the whole month on one page** DONE 2026-12-25
+  - The next screen of the owner's change of structure. Of three layouts he took B: a full page with BACK, all 28 days at once, a row a week with the week's great gift large at its right (`DayCell`). The week buttons, the calendar number, the line of text and CLOSE are gone.
+  - Taken days are dark with a tick, today's glows, and once it was taken tomorrow's has a gold line and the buttons give way to the time until the next gift. The phone's Back closes the page.
+  - A long phone keeps the calendar's size and shows today's gift on the plinth over it (`DailyLoginPopup._set_stage`). `LoginTotal` is the band of the days claimed ever, with its CLAIM.
+  - Day 28 deals three cards (`DailyPickDialog` with the `PickCard` of Task 20.95): a tap lights one, TAKE gives it, because it comes once a month. With every Relic owned that card is shut.
+  - No gift or amount changed.
+  - DoD: on the merged tree every suite except `test_stand_home` and `test_fight_space`, layout in both languages, a bot, data and i18n validation; captures at 16:9, 20:9 and a tablet (`tools/rig/daily_shot.gd`). Not seen on a phone.

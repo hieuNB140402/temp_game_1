@@ -7,7 +7,7 @@ Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
   encryption, safe area). It also says which spec in `docs/ai_specs/` to read for each feature.
 - `.claude/rules/scene-files.md`: before hand-editing `.tscn`, `.tres`, `.uid`, `project.godot` or `export_presets.cfg`.
-- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.96).
+- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.99).
 - `docs/TODO.md`: what is still open, in Vietnamese.
 
 ## Working with the owner
@@ -305,6 +305,7 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
 
 **The daily login (PLAN Task 20.67, 2026-12-24):** a 28-day calendar (`RetentionSystem`, `DailyLoginPopup`), gifts for total days, a pick-one gift on day 28 and five daily tasks (`DailyTasks`, the TODAY page of QUESTS; spec 02). No streaks: a missed day is never lost.
   The owner's goal: a player of 30 minutes a day who watches every ad earns about 2,500 Gems in the first 5 days; check it with `tools/sim/gems_first_days.py 30 20` after any change to Gems. A new daily task needs a row in `economy.json` `dailyTasks.pool`, its Vietnamese title and a `DailyTasks.note`.
+  Since Task 20.99 (2026-12-25) the calendar is one page: a `DayCell` a day, a row a week, the great gift at its right; day 28 deals three cards (`DailyPickDialog`); a calendar of more than four weeks needs new heights in `DailyLoginPopup._place`.
 
 **Open, in the owner's order:**
 1. **Pixel 3:** the bot ran clean there on 2026-12-22 at 60 fps; the 30 fps setting and a Samurai fight are not measured yet.

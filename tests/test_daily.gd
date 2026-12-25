@@ -128,13 +128,31 @@ func screens() -> void:
 	await process_frame
 	pop.get("claim_btn").pressed.emit()
 	chk("CLAIM takes day 1 and locks", int(sm.get("data")["dailyLogin"]["currentDay"]) == 2 and (pop.get("claim_btn") as Button).disabled)
+	chk("28 days on one page, then the time until the next gift instead of the buttons", (pop.get("_cells") as Array).size() == 28 and not (pop.get("claim_btn") as Button).is_visible_in_tree() and (pop.get("time_lbl") as Label).is_visible_in_tree() and not (pop.get("time_lbl") as Label).text.is_empty())
+	chk("day 1 is ticked, day 2 is next", (pop.get("_cells")[0] as DayCell).state == DayCell.PAST and (pop.get("_cells")[1] as DayCell).state == DayCell.NEXT)
+	pop.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	chk("the phone's Back closes the page", not pop.visible)
+	pop.visible = true
 	sm.get("data")["dailyLogin"] = {"currentDay": 28, "lastClaimDayKey": "", "lastClaimTimestamp": 0, "total": 27, "calendars": 0, "milestones": 2}
 	pop.call("refresh")
 	pop.get("claim_btn").pressed.emit()
 	await process_frame
 	var dialog: Node = pop.get_child(-1)
 	chk("day 28 asks first and hides the ad", dialog is DailyPickDialog and not (pop.get("double_btn") as Button).visible and int(sm.get("data")["dailyLogin"]["total"]) == 27)
+	chk("three cards, TAKE is shut until one is lit", dialog.find_children("*", "PickCard", true, false).size() == 3 and (dialog as DailyPickDialog).take_btn.disabled)
+	var full: DailyPickDialog = DailyPickDialog.make({"currency": "gems", "amount": 300}, ["GEAR", "CURRENCY"])
+	pop.add_child(full)
+	await process_frame
+	chk("with every Relic owned its card is shut", (full.find_child("RELIC", true, false) as PickCard).disabled and not (full.find_child("GEAR", true, false) as PickCard).disabled)
+	pop.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)   # Back closes the choice first, not the page
+	chk("Back over the choice leaves the page open", pop.visible)
+	full.queue_free()
+	(pop.get("claim_btn") as Button).pressed.emit()
+	await process_frame
+	dialog = pop.get_child(-1) as Control
 	(dialog.find_child("GEAR", true, false) as Button).pressed.emit()
+	chk("a tap only lights a card: nothing is taken yet", int(sm.get("data")["dailyLogin"]["total"]) == 27 and not (dialog as DailyPickDialog).take_btn.disabled)
+	(dialog as DailyPickDialog).take_btn.pressed.emit()
 	chk("the choice pays and is named", int(sm.get("data")["dailyLogin"]["calendars"]) == 1 and (pop.get("status_lbl") as Label).text.contains("(SS)"))
 	pop.queue_free()
 	await process_frame

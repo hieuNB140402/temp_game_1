@@ -113,7 +113,7 @@ Faces: normal keeps the approved looks (primary = PLAY, reward = the gold frame,
 |---|---|---|
 | Home hub | PLAY | DAILY (reward while a gift waits), QUESTS, SKILLS, AFK (reward while gold waits), CURSED (special): secondary; stage arrows lock at the first / last open stage |
 | Settings | none | CLOSE secondary; the picked FPS choice wears the selected face |
-| Daily login | CLAIM (primary, owner 2026-12-21) | x2 AD reward, the total-days CLAIM and TAKE reward; week buttons and CLOSE secondary |
+| Daily login | CLAIM (primary, owner 2026-12-21) | x2 AD reward, the total-days CLAIM reward; in the day 28 choice TAKE is primary, BACK secondary |
 | Quests | per row: CLAIM is reward (CLAIMED / LOCKED = the same button, locked) | CLOSE secondary |
 | AFK chest | CLAIM (primary, owner 2026-12-21) | bonus AD reward; CLOSE secondary |
 | "+" ad dialog | none (WATCH AD reward) | CLOSE secondary |

@@ -110,11 +110,10 @@ func t_popups() -> void:
 	a.screen("Daily login", pop)
 	a.expect("Daily login", pop, "CLAIM", "primary")   # owner 2026-12-21: CLAIM is the main button, the x2 ad stays a reward
 	a.expect("Daily login", pop, "x2", "reward")
-	a.expect("Daily login", pop, "CLOSE", "secondary")
 	(a.sm.data["dailyLogin"] as Dictionary)["lastClaimDayKey"] = str(a.sm.call("get_day_key", int(a.sm.call("get_now_unix"))))
 	pop.call("refresh")
 	await a.wait(8)
-	a.screen("Daily login, claimed (CLAIM and x2 locked)", pop)
+	a.screen("Daily login, claimed (the time until the next one)", pop)
 	pop.visible = false
 	pop = await _popup(home, "quests", "res://scenes/home/QuestsPopup.tscn")
 	a.screen("Quests", pop, false)

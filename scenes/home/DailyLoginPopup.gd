@@ -1,200 +1,217 @@
 extends Control
-## The Daily Login calendar: four weeks of seven gifts, one page a week, then the next calendar. Under the page stands the gift for the total of days claimed
-## ever. Day 28 lets the player choose (DailyPickDialog). Every number is data/economy.json dailyLogin; RetentionSystem pays.
+## The Daily Login calendar as a page: the days claimed ever with the gift they bring next, all 28 days at once (a row a week, the week's great gift at its
+## right, DayCell), and CLAIM with the ad that doubles it; once today's gift was taken, the time until the next one. A long phone has room for today's gift
+## on the plinth over the calendar (`_set_stage`). Day 28 lets the player choose (DailyPickDialog). Every number is data/economy.json dailyLogin; RetentionSystem pays.
 
-@onready var day_list: VBoxContainer = $Card/VBox/DayList
-@onready var status_lbl: Label = $Card/VBox/StatusLbl
-@onready var claim_btn: Button = $Card/VBox/Btns/ClaimBtn
-@onready var double_btn: Button = $Card/VBox/Btns/DoubleBtn
-
+const WALL: String = "res://assets/sprites/backgrounds/bg_home.png"
 const WEEK: int = 7
+const GAP: float = 14.0
+const INNER: float = 6.0
+const TOTAL_H: float = 124.0
+const FOOT_H: float = 146.0
+const WEEK_H: float = 352.0      # on a long phone; a short one gives the weeks what there is
+const STAGE_H: float = 330.0     # the least room today's gift needs to stand on the plinth
+
+var claim_btn: SlateButton
+var double_btn: SlateButton
+var status_lbl: Label            # what the last claim gave, when it is a thing with a name
+var time_lbl: Label
 
 var _waiting_ad: bool = false
-var _page: int = -1   # the week on show; -1: today's
-var _got: String = ""   # what the last claim gave, when it is a thing with a name
+var _got: String = ""
 var _rs: Node
+var _page: Control
+var _head: Control
+var _total: Control
+var _cells: Array[DayCell] = []
+var _foot: HBoxContainer
+var _later: Panel
+var _back: HomeScenery
+var _front: HomeScenery
+var _today: TextureRect
+var _today_lbl: Label
 
 
 func _ready() -> void:
 	_rs = get_tree().root.get_node("RetentionSystem")
-	UiKit.setup_popup($Card, $Card/VBox/Title as Label)
-	$Card/VBox/CloseBtn.pressed.connect(func() -> void: visible = false)
-	ButtonKit.assign($Card/VBox/CloseBtn as Button, "secondary")
-	ButtonKit.assign(claim_btn, "primary")   # the owner (2026-12-21): CLAIM is the main button, the x2 ad is a reward
-	ButtonKit.assign(double_btn, "reward")
-	status_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	var wall := TextureRect.new()
+	wall.texture = load(WALL) as Texture2D
+	wall.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	wall.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	wall.modulate = Color(0.55, 0.55, 0.58)
+	wall.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(wall)
+	wall.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var frame := SafeFrame.new()
+	frame.pad = Vector4(8.0, 8.0, 8.0, 8.0)
+	add_child(frame)
+	_page = Control.new()
+	_page.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	frame.add_child(_page)
+	_make_stage()
+	_head = TabHeader.with_back("DAILY GIFTS", close)
+	_page.add_child(_head)
+	_foot = HBoxContainer.new()
+	_foot.add_theme_constant_override("separation", 14)
+	_page.add_child(_foot)
+	claim_btn = SlateButton.new().setup("CLAIM", "", "primary", 42)   # the owner (2026-12-21): CLAIM is the main button, the x2 ad is a reward
+	double_btn = SlateButton.new().setup("x2", "ad", "reward", 40)
+	for b: SlateButton in [claim_btn, double_btn]:
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_foot.add_child(b)
+	claim_btn.size_flags_stretch_ratio = 1.55
 	UiLive.shine(claim_btn)
 	claim_btn.pressed.connect(_on_claim.bind(false))
 	double_btn.pressed.connect(_on_claim.bind(true))
-	visibility_changed.connect(func() -> void: if not visible: _page = -1; _got = "")
+	_make_later()
+	visibility_changed.connect(func() -> void: if not visible: _got = "")
+	var clock := Timer.new()   # the time left, and the new day
+	clock.wait_time = 20.0
+	clock.autostart = true
+	clock.timeout.connect(func() -> void: if is_visible_in_tree(): refresh())
+	add_child(clock)
 	var bus: Node = get_tree().root.get_node("EventBus")
 	bus.connect("ad_reward_granted", _on_ad_rewarded)
 	bus.connect("ad_failed_or_closed", _on_ad_failed)
+	_page.resized.connect(_place)
 	refresh()
 
 
+func _make_stage() -> void:
+	_back = HomeScenery.new()
+	_page.add_child(_back)
+	_today = TextureRect.new()
+	_today.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_today.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_today.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UiKit.crisp(_today)
+	_page.add_child(_today)
+	_front = HomeScenery.new()
+	_front.front = true
+	_page.add_child(_front)
+	_today_lbl = ArchiveArt.text("", 56, UiKit.CREAM, false)
+	UiTokens.style(_today_lbl, "title", UiKit.CREAM)
+	_today_lbl.add_theme_font_size_override("font_size", 60)
+	_page.add_child(_today_lbl)
+
+
+## The foot once today's gift was taken.
+func _make_later() -> void:
+	_later = Panel.new()
+	_later.add_theme_stylebox_override("panel", HomeChrome.make("plate"))
+	_page.add_child(_later)
+	var v := VBoxContainer.new()
+	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.add_theme_constant_override("separation", 2)
+	_later.add_child(v)
+	v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	status_lbl = ArchiveArt.text("", 28, UiTokens.GOLD_LIGHT)
+	v.add_child(status_lbl)
+	var line := HBoxContainer.new()
+	line.alignment = BoxContainer.ALIGNMENT_CENTER
+	line.add_theme_constant_override("separation", 14)
+	v.add_child(line)
+	line.add_child(UiKit.icon_rect("hourglass", 60))
+	time_lbl = ArchiveArt.text("", 40, UiKit.CREAM)
+	line.add_child(time_lbl)
+
+
+func close() -> void:
+	visible = false
+
+
+func _notification(what: int) -> void:
+	if what != NOTIFICATION_WM_GO_BACK_REQUEST or not is_inside_tree() or not is_visible_in_tree(): return
+	for c: Node in get_children():
+		if c is DailyPickDialog: c.queue_free(); return
+	close()   # the phone's Back
+
+
 func refresh() -> void:
-	for child: Node in day_list.get_children():
-		day_list.remove_child(child)
-		child.queue_free()
 	var info: Dictionary = _rs.call("get_daily_login_status")
 	var table: Array = info["table"]
 	var cur_day: int = int(info["currentDay"])
 	var can_claim: bool = bool(info["canClaim"])
-	var weeks: int = ceili(float(table.size()) / float(WEEK))
-	# Right after day 28 the save already stands on day 1 of the next calendar: that page opens tomorrow's gift.
-	var page: int = clampi(_page if _page >= 0 else floori(float(cur_day - 1) / float(WEEK)), 0, weeks - 1)
-	day_list.add_child(_head(int(info["calendar"]), weeks, page))
-	var row: HBoxContainer = null
-	for i: int in range(page * WEEK, mini((page + 1) * WEEK, table.size())):
-		if (i - page * WEEK) % 4 == 0:
-			row = HBoxContainer.new()
-			row.add_theme_constant_override("separation", 12)
-			day_list.add_child(row)
-		row.add_child(_day_tile(table[i] as Dictionary, cur_day, can_claim))
-	day_list.add_child(_total_row(info))
+	for c: DayCell in _cells:
+		_page.remove_child(c)
+		c.queue_free()
+	_cells.clear()
+	for entry: Dictionary in table:   # right after day 28 the save already stands on day 1 of the next calendar: its page opens
+		var d: int = int(entry["day"])
+		var c: DayCell = DayCell.new().setup(entry, DayCell.PAST if d < cur_day else (DayCell.AHEAD if d > cur_day else (DayCell.TODAY if can_claim else DayCell.NEXT)))
+		_page.add_child(c)
+		_cells.append(c)
+	if _total != null:
+		_page.remove_child(_total)
+		_total.queue_free()
+	_total = LoginTotal.make(info, _on_milestone)
+	_page.add_child(_total)
 
+	var entry: Dictionary = table[cur_day - 1]
+	var is_pick: bool = bool(entry.get("pick", false))
+	_today.texture = UiKit.big_icon("gift" if is_pick else str(UiKit.CURRENCY_ICONS.get(str(entry["currency"]), "coin")))
+	_today_lbl.text = "" if is_pick else UiKit.fmt_int(int(entry["amount"]))
+	for c: CanvasItem in [_today, _today_lbl]: c.modulate = Color.WHITE if can_claim else Color(0.5, 0.5, 0.56)
 	var mon: Node = get_tree().root.get_node_or_null("MonetizationManager")
 	var is_online: bool = true if mon == null else bool(mon.call("is_online"))
-	var is_pick: bool = bool((table[cur_day - 1] as Dictionary).get("pick", false))
 	claim_btn.disabled = not can_claim
-	claim_btn.text = "CHOOSE A GIFT" if is_pick and can_claim else "CLAIM"
+	claim_btn.label.text = "CHOOSE A GIFT" if is_pick and can_claim else "CLAIM"
 	double_btn.visible = not (is_pick and can_claim)   # a chosen gift is not doubled
 	double_btn.disabled = not can_claim or not is_online
-	var mult: int = Economy.daily_login_multiplier()   # data/economy.json dailyLogin.adMultiplier
-	double_btn.text = Loc.t("x%d (OFFLINE)") % mult if not is_online else Loc.t("x%d REWARD (AD)") % mult
-	if not _got.is_empty(): status_lbl.text = Loc.t("You received: %s") % _got
-	elif can_claim: status_lbl.text = Loc.t("Ready to Claim Day %d!") % cur_day
-	else: status_lbl.text = Loc.t("Come back tomorrow for day %d. A missed day is never lost.") % cur_day
+	double_btn.label.text = "x%d" % Economy.daily_login_multiplier() if is_online else Loc.t("OFFLINE")   # data/economy.json dailyLogin.adMultiplier
+	double_btn.label.add_theme_font_size_override("font_size", 40 if is_online else 26)
+	_foot.visible = can_claim
+	_later.visible = not can_claim
+	status_lbl.visible = not _got.is_empty()
+	status_lbl.text = Loc.t("You received: %s") % _got
+	time_lbl.text = TreasureRun.new_day_text()
+	_place()
 
 
-## "CALENDAR 2" over the four week buttons.
-func _head(calendar: int, weeks: int, page: int) -> Control:
-	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 12)
-	var lbl := Label.new()
-	lbl.text = Loc.t("CALENDAR %d") % calendar
-	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	UiKit.style_label(lbl, 28, UiKit.CREAM, 5)
-	vb.add_child(lbl)
-	var tabs := HBoxContainer.new()
-	tabs.add_theme_constant_override("separation", 10)
-	vb.add_child(tabs)
-	for w: int in range(weeks):
-		var b := Button.new()
-		b.text = Loc.t("WEEK %d") % (w + 1)
-		b.custom_minimum_size = Vector2(0.0, UiTokens.TOUCH)
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.add_theme_font_size_override("font_size", 24)
-		b.focus_mode = Control.FOCUS_NONE
-		ButtonKit.assign(b, "secondary", w == page)
-		b.pressed.connect(func() -> void: _page = w; refresh())
-		tabs.add_child(b)
-	return vb
+func _place() -> void:
+	var s: Vector2 = _page.size
+	if s.x < 300.0 or _cells.is_empty(): return
+	_head.position = Vector2(8.0, 14.0); _head.size = Vector2(s.x - 16.0, 130.0)
+	var y: float = 158.0
+	_total.position = Vector2(0.0, y); _total.size = Vector2(s.x, TOTAL_H)
+	y += TOTAL_H + GAP
+	var foot := Rect2(0.0, s.y - FOOT_H, s.x, FOOT_H)
+	for c: Control in [_foot, _later]: c.position = foot.position; c.size = foot.size
+	var weeks: int = ceili(float(_cells.size()) / float(WEEK))
+	var room: float = foot.position.y - GAP - y
+	var h: float = floorf((room - GAP * float(weeks - 1)) / float(weeks))
+	var stage: float = room - (WEEK_H + GAP) * float(weeks)
+	var tall: bool = stage >= STAGE_H
+	for c: CanvasItem in [_back, _today, _front, _today_lbl]: c.visible = tall
+	if tall:
+		h = WEEK_H
+		_set_stage(Rect2(0.0, y, s.x, stage))
+		y += stage + GAP
+	var great: float = floorf(s.x * 0.3)
+	var cell := Vector2(floorf((s.x - great - INNER * 3.0) / 3.0), floorf((h - INNER) * 0.5))
+	for i: int in range(_cells.size()):
+		var k: int = i % WEEK
+		var top: float = y + floorf(float(i) / float(WEEK)) * (h + GAP)
+		var c: DayCell = _cells[i]
+		if k == WEEK - 1:
+			c.position = Vector2(s.x - great, top); c.size = Vector2(great, h)
+		else:
+			c.position = Vector2(float(k % 3) * (cell.x + INNER), top + floorf(float(k) / 3.0) * (cell.y + INNER)); c.size = cell
 
 
-func _day_tile(entry: Dictionary, cur_day: int, can_claim: bool) -> Control:
-	var d: int = int(entry["day"])
-	var big: bool = bool(entry.get("big", false))
-	var tile := PanelContainer.new()
-	tile.theme_type_variation = "Card"
-	if d == cur_day or big:
-		var hot: PixelBox = PixelBox.make("card")
-		hot.band = UiTokens.GOLD; hot.band_light = UiTokens.GOLD_LIGHT; hot.band_dark = UiTokens.GOLD_DARK; hot.band_px = 2
-		hot.fill_top = UiTokens.STONE_600
-		tile.add_theme_stylebox_override("panel", hot)
-		if d == cur_day: UiLive.twinkle(tile)
-	tile.custom_minimum_size = Vector2(180.0, 216.0)
-	tile.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	tile.size_flags_stretch_ratio = 2.0 if big else 1.0
-	var vb := VBoxContainer.new()
-	vb.alignment = BoxContainer.ALIGNMENT_CENTER
-	vb.add_theme_constant_override("separation", 6)
-	tile.add_child(vb)
-	var day_lbl := Label.new()
-	day_lbl.text = Loc.t("DAY %d") % d
-	day_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	UiKit.style_label(day_lbl, 24, UiKit.GOLD if d == cur_day or big else UiKit.CREAM, 5)
-	vb.add_child(day_lbl)
-	var gifts := HBoxContainer.new()
-	gifts.alignment = BoxContainer.ALIGNMENT_CENTER
-	var px: int = 72 if big or not entry.has("extra") else 56   # two gifts share a narrow tile
-	gifts.add_theme_constant_override("separation", 26 if big else 10)
-	vb.add_child(gifts)
-	if bool(entry.get("pick", false)):
-		gifts.add_child(_gift(UiKit.icon_rect("gift", 84), Loc.t("CHOOSE 1 OF 3")))
-	else:
-		gifts.add_child(_gift(UiKit.currency_icon(str(entry["currency"]), px), UiKit.fmt_int(int(entry["amount"]))))
-		if entry.has("extra"):
-			var x: Dictionary = entry["extra"]
-			gifts.add_child(_gift(UiKit.currency_icon(str(x["currency"]), px), UiKit.fmt_int(int(x["amount"]))))
-	if d < cur_day:
-		vb.modulate = Color(1.0, 1.0, 1.0, 0.45)
-		tile.self_modulate = Color(0.6, 0.6, 0.65)
-		var ck: TextureRect = UiKit.icon_rect("check", 40)
-		ck.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-		vb.add_child(ck)
-	elif d == cur_day:
-		tile.self_modulate = Color(1.0, 0.72, 0.35) if can_claim else Color(0.8, 0.8, 0.85)
-	return tile
-
-
-func _gift(icon: Control, text: String) -> Control:
-	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 2)
-	icon.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	vb.add_child(icon)
-	var lbl := Label.new()
-	lbl.text = text
-	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	UiKit.style_label(lbl, 26, UiKit.CREAM, 4)
-	vb.add_child(lbl)
-	return vb
-
-
-## The days claimed ever and the next gift for them.
-func _total_row(info: Dictionary) -> Control:
-	var m: Dictionary = info["milestone"]
-	var card := PanelContainer.new()
-	card.theme_type_variation = "Card"
-	card.visible = not m.is_empty()
-	if m.is_empty(): return card
-	var hb := HBoxContainer.new()
-	hb.add_theme_constant_override("separation", 18)
-	card.add_child(hb)
-	var mid := VBoxContainer.new()
-	mid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	mid.alignment = BoxContainer.ALIGNMENT_CENTER
-	mid.add_theme_constant_override("separation", 10)
-	hb.add_child(mid)
-	var lbl := Label.new()
-	lbl.text = Loc.t("TOTAL DAYS: %d / %d") % [mini(int(info["total"]), int(m["days"])), int(m["days"])]
-	UiKit.style_label(lbl, 26, UiKit.CREAM, 5)
-	mid.add_child(lbl)
-	var bar := ProgressBar.new()
-	bar.show_percentage = false
-	bar.custom_minimum_size = Vector2(0.0, 18.0)
-	bar.max_value = float(m["days"])
-	bar.value = float(info["total"])
-	StoneBar.dress(bar, UiTokens.EMBER_LIGHT, UiTokens.EMBER, 2.0)
-	mid.add_child(bar)
-	hb.add_child(CostChip.new().setup(str(m["currency"]), int(m["amount"]), 28, false, true))
-	if m.has("gear"):
-		var g := Label.new()
-		g.text = Loc.t("+ %s GEAR") % str(m["gear"])
-		g.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		UiKit.style_label(g, 26, RankStyle.gear_color(str(m["gear"])), 5)
-		hb.add_child(g)
-	if bool(info["milestoneReady"]):
-		var b := Button.new()
-		b.name = "MilestoneBtn"
-		b.text = "CLAIM"
-		b.custom_minimum_size = Vector2(190.0, UiTokens.TOUCH)
-		ButtonKit.assign(b, "reward")
-		UiLive.shine(b)
-		b.pressed.connect(_on_milestone)
-		hb.add_child(b)
-	return card
+## Today's gift over the candles, its amount beside it.
+func _set_stage(r: Rect2) -> void:
+	var none: Array[Vector2] = []
+	var feet := Vector2(r.get_center().x, r.end.y - 96.0)
+	for sc: HomeScenery in [_back, _front]:
+		sc.position = Vector2.ZERO; sc.size = _page.size
+		sc.place(feet, 1.05, none)
+	var px: float = minf(230.0, r.size.y - 130.0)
+	_today.size = Vector2(px, px)
+	_today.position = Vector2(feet.x - px * 0.5, feet.y - px - 6.0)
+	_today_lbl.size = Vector2(260.0, 80.0)
+	_today_lbl.position = Vector2(feet.x + px * 0.5 + 26.0, feet.y - px * 0.5 - 46.0)
 
 
 func _item_name(res: Dictionary) -> String:
@@ -208,12 +225,15 @@ func _item_name(res: Dictionary) -> String:
 func _on_milestone() -> void:
 	_got = _item_name(_rs.call("claim_login_milestone") as Dictionary)
 	refresh()
+	UiMotion.pulse(_total, 0.04)
 
 
 func _claim(double: bool, pick: String = "") -> void:
-	_page = -1
-	_got = _item_name(_rs.call("claim_daily_login", double, -1, pick) as Dictionary)
+	var res: Dictionary = _rs.call("claim_daily_login", double, -1, pick)
+	_got = _item_name(res)
 	refresh()
+	var d: int = int(res.get("claimedDay", 0))
+	if d > 0 and d < _cells.size(): UiMotion.pulse(_cells[d - 1], 0.1)
 
 
 func _on_claim(double_ad: bool) -> void:
