@@ -52,14 +52,15 @@ static func counter_layers(actor: UnitActor, enemy: UnitActor, kind: String = "c
 static func push_enemy(enemy: UnitActor, skill: Dictionary) -> void:
 	var road: Array = skill.get("push", []) as Array
 	if road.size() < 2: return
+	EnemyBow.open(enemy, skill)
 	var home: float = enemy._home_pos.x
 	var secs: float = float((road[-1] as Array)[0])
-	UnitStance.slide(enemy, func(t: float) -> void: enemy.position.x = home + SkillMotion._along(road, t), secs)
+	UnitStance.slide(enemy, func(t: float) -> void: enemy.position.x = home + SkillMotion._along(road, t) + EnemyBow.shift(enemy).x, secs)
 	var sink: Array = skill.get("sink", []) as Array
 	if sink.size() < 2: return
 	var floor_y: float = enemy._home_pos.y
 	var last: float = float((sink[-1] as Array)[0])
-	UnitStance.slide(enemy, func(t: float) -> void: enemy.position.y = floor_y + SkillMotion._along(sink, t), last)
+	UnitStance.slide(enemy, func(t: float) -> void: enemy.position.y = floor_y + SkillMotion._along(sink, t) + EnemyBow.shift(enemy).y, last)
 
 
 ## A sheet drawn on one of the rig's own pictures ("part": blade, shield_front, shield_back), on its art pixels: it turns and moves with that part.
@@ -69,6 +70,25 @@ static func on_part(actor: UnitActor, part: String, id: String, delay: float = 0
 	if pic == null or not FxFlip.available(id): return
 	var spr: AnimatedSprite2D = FxFlip.play(pic, id, Vector2.ZERO, {"px": 6.0, "z": 0, "delay": delay})
 	if spr != null: spr.position = pic.offset; spr.rotation = 0.0
+
+
+## Not to be seen from ... to ... of the clip (skills.json "gone": Five-Point Gale, she is only wind and afterimages then). On its own tween: whatever stops the action, she is seen again.
+## "front": [from, to] = over the split picture of the arena (WorldCut) and the light of the cut: he who cuts the world in two is not cut (The Last Heartbeat).
+static func unseen(actor: UnitActor, skill: Dictionary) -> void:
+	var front: Array = skill.get("front", []) as Array
+	if front.size() == 2:
+		var up: Tween = actor.create_tween()
+		up.tween_interval(float(front[0]))
+		up.tween_callback(actor.set.bind("z_index", 39))
+		up.tween_interval(float(front[1]) - float(front[0]))
+		up.tween_callback(actor.set.bind("z_index", 1))
+	var span: Array = skill.get("gone", []) as Array
+	if span.size() < 2: return
+	var tw: Tween = actor.create_tween()
+	tw.tween_interval(float(span[0]))
+	tw.tween_callback(actor.visual_root.set_indexed.bind("modulate:a", 0.0))
+	tw.tween_interval(float(span[1]) - float(span[0]))
+	tw.tween_callback(actor.visual_root.set_indexed.bind("modulate:a", 1.0))
 
 
 ## Gone from there, back at home `secs` later (Hellrend: the skill's "pierce" {"blink": secs}); the flare on both spots is in the skill's layers.

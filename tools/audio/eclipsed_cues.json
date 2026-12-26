@@ -1,38 +1,12 @@
 {
- "_doc": "Sound cues of the Eclipsed Knight: one file per id. tools/audio/wire_enemy_cues.py wire <folder> --manifest tools/audio/eclipsed_cues.json converts what is there and wires data/audio.json \"enemies\" (tools/audio/synth_eclipsed.py mixes them from recordings). clips: rig clip -> ms from the clip's start (the blow is the clip's `hit`). priority 1 = core, 2 = optional.",
+ "_doc": "Sound cues of the Eclipsed Knight: one file per id. tools/audio/wire_enemy_cues.py wire <folder> --manifest tools/audio/eclipsed_cues.json converts what is there and wires data/audio.json \"enemies\" (tools/audio/synth_eclipsed.py mixes them from recordings). clips: rig clip -> ms from the clip's start (the blow is the clip's `hit`). priority 1 = core, 2 = optional. His three attacks have their own set since Task 20.183 (tools/audio/synth_eclipsed_skills.py); \"wire\" here rebuilds his whole entry, so run that script with \"wire\" again after it.",
  "enemy": "enemy_eclipsed_knight",
  "cues": [
   {
-   "id": "ek_gather",
-   "clips": {
-    "atk_vanguard_1": [
-     60
-    ],
-    "atk_claw_1": [
-     60
-    ],
-    "atk_eclipse_3": [
-     500
-    ]
-   },
-   "priority": 2,
-   "moment": "Khuỵu lấy đà",
-   "length": "0.5 s",
-   "feel": "giáp rỗng, hơi thở trong mũ trụ",
-   "volumeDb": -7,
-   "pitchVariance": 0.04
-  },
-  {
    "id": "ek_leap",
    "clips": {
-    "atk_vanguard_1": [
-     610
-    ],
-    "atk_claw_1": [
-     510
-    ],
-    "atk_eclipse_3": [
-     620
+    "enter": [
+     0
     ]
    },
    "priority": 2,
@@ -45,8 +19,8 @@
   {
    "id": "ek_cut",
    "clips": {
-    "atk_vanguard_1": [
-     900
+    "enter": [
+     200
     ]
    },
    "priority": 1,
@@ -57,44 +31,10 @@
    "pitchVariance": 0.04
   },
   {
-   "id": "ek_coil",
-   "clips": {
-    "atk_vanguard_2": [
-     50
-    ]
-   },
-   "priority": 2,
-   "moment": "Tì lên kiếm, co khuỷu tay quỷ",
-   "length": "0.36 s",
-   "feel": "giáp nghiến, hít vào",
-   "volumeDb": -6,
-   "pitchVariance": 0.04
-  },
-  {
-   "id": "ek_pierce",
-   "clips": {
-    "atk_vanguard_2": [
-     340
-    ]
-   },
-   "priority": 1,
-   "moment": "Vanguard Cut and Pierce nhát 2: tay quỷ đâm xuyên, trúng ở 180 ms, giật ra ở 380 ms",
-   "length": "0.95 s",
-   "feel": "xương thịt, gọn, sâu",
-   "volumeDb": 0,
-   "pitchVariance": 0.04
-  },
-  {
    "id": "ek_land",
    "clips": {
-    "atk_vanguard_2": [
+    "enter": [
      1000
-    ],
-    "atk_claw_2": [
-     1100
-    ],
-    "atk_eclipse_3": [
-     1580
     ]
    },
    "priority": 2,
@@ -105,24 +45,10 @@
    "pitchVariance": 0.04
   },
   {
-   "id": "ek_swallow",
-   "clips": {
-    "atk_claw_1": [
-     740
-    ]
-   },
-   "priority": 1,
-   "moment": "Lightswallow Claw: lòng bàn tay hút sáng",
-   "length": "0.36 s",
-   "feel": "hút vào rồi tắt phụt",
-   "volumeDb": -3,
-   "pitchVariance": 0.04
-  },
-  {
    "id": "ek_plant",
    "clips": {
-    "atk_claw_1": [
-     850
+    "enter": [
+     395
     ]
    },
    "priority": 2,
@@ -133,128 +59,10 @@
    "pitchVariance": 0.04
   },
   {
-   "id": "ek_rend",
-   "clips": {
-    "atk_claw_1": [
-     1000
-    ]
-   },
-   "priority": 1,
-   "moment": "Vuốt bổ xuống, trúng ở 150 ms",
-   "length": "0.9 s",
-   "feel": "xé, u ám",
-   "volumeDb": 0,
-   "pitchVariance": 0.04
-  },
-  {
-   "id": "ek_draw",
-   "clips": {
-    "atk_claw_2": [
-     70
-    ]
-   },
-   "priority": 2,
-   "moment": "Giật kiếm khỏi đá, thu về hông",
-   "length": "0.36 s",
-   "feel": "thép cạ, hít vào",
-   "volumeDb": -6,
-   "pitchVariance": 0.04
-  },
-  {
-   "id": "ek_thrust",
-   "clips": {
-    "atk_claw_2": [
-     440
-    ]
-   },
-   "priority": 1,
-   "moment": "Đâm xuyên, trúng ở 180 ms",
-   "length": "0.95 s",
-   "feel": "cứng, gọn, lửa",
-   "volumeDb": 0,
-   "pitchVariance": 0.04
-  },
-  {
-   "id": "ek_sun",
-   "clips": {
-    "atk_eclipse_1": [
-     230
-    ]
-   },
-   "priority": 1,
-   "moment": "Eclipse Fall: áp tay lên mặt trời đen, nó phình ra",
-   "length": "0.84 s",
-   "feel": "dàn giọng trầm dâng lên",
-   "volumeDb": -3,
-   "pitchVariance": 0.04
-  },
-  {
-   "id": "ek_throw",
-   "clips": {
-    "atk_eclipse_1": [
-     1050
-    ],
-    "atk_eclipse_2": [
-     200
-    ]
-   },
-   "priority": 1,
-   "moment": "Hất một mảnh lửa của mặt trời, văng ở 50 ms",
-   "length": "0.5 s",
-   "feel": "lửa xé gió",
-   "volumeDb": -3,
-   "pitchVariance": 0.04
-  },
-  {
-   "id": "ek_burst",
-   "clips": {
-    "atk_eclipse_1": [
-     1310
-    ],
-    "atk_eclipse_2": [
-     460
-    ]
-   },
-   "priority": 1,
-   "moment": "Mảnh lửa vỡ trên người hero, trúng ở 40 ms",
-   "length": "0.65 s",
-   "feel": "trầm, bùng, khô",
-   "volumeDb": -1,
-   "pitchVariance": 0.04
-  },
-  {
-   "id": "ek_pour",
-   "clips": {
-    "atk_eclipse_3": [
-     150
-    ]
-   },
-   "priority": 1,
-   "moment": "Rót mặt trời vào kiếm, kiếm bắt lửa ở 270 ms",
-   "length": "0.75 s",
-   "feel": "hút xuống rồi bùng",
-   "volumeDb": -2,
-   "pitchVariance": 0.04
-  },
-  {
-   "id": "ek_fall",
-   "clips": {
-    "atk_eclipse_3": [
-     700
-    ]
-   },
-   "priority": 1,
-   "moment": "Bổ cả nhật thực xuống: im bặt 0,1 s rồi nổ, trúng ở 400 ms; mặt trời sụp lại sau 0,45 s",
-   "length": "1.9 s",
-   "feel": "nặng nhất của hắn",
-   "volumeDb": 2,
-   "pitchVariance": 0.04
-  },
-  {
    "id": "ek_return",
    "clips": {
-    "atk_eclipse_3": [
-     1720
+    "enter": [
+     545
     ]
    },
    "priority": 2,

@@ -9,7 +9,7 @@ const SFX_NAMES: Array[String] = [
 ]
 const PARRY_SFX_DIR: String = "res://assets/audio/sfx/parry/"
 const AUDIO_EXTS: Array[String] = [".wav", ".ogg", ".mp3"]
-const SFX_POOL_SIZE: int = 8   # a long character sound (up to ~1 s) must not be cut by the next effects
+const SFX_POOL_SIZE: int = 12   # a long character sound (up to ~1 s) must not be cut by the next effects
 
 var _sfx_streams: Dictionary = {}
 var _parry_streams: Array[AudioStream] = []
@@ -23,7 +23,7 @@ var _pool_idx: int = 0
 var _last_parry_idx: int = -1
 var _break_sfx_armed: bool = true
 var muted: bool = false
-var _fight: int = 0   # one more each time a fight is left: a sound still waiting for its moment belongs to the old one
+var _fight: int = 0; var held: bool = false   # one more each time a fight is left: a sound still waiting for its moment belongs to the old one; held: a critical blow holds the picture (HitNumbers), what still has to sound waits with it
 var _loaded: bool = false   # the sound effects are in memory (load_sounds)
 var music_volume: float = 1.0   # 0..1, SaveManager settings.musicVolume (the theme / background music)
 var sfx_volume: float = 1.0     # 0..1, settings.sfxVolume (every sound effect)
@@ -146,14 +146,14 @@ func play_sfx(sfx_name: String, volume_db: float = 0.0) -> void:
 ## `extra_delay` (s) and `extra_db` come from a layer of the event (SfxBank.layers); the delay runs in real time, so hit-stop does not stretch it.
 func play_key(key: String, extra_delay: float = 0.0, extra_db: float = 0.0) -> void:
 	if muted or SfxBank.is_silent(key): return
-	if key.begins_with("hush:"):   # "hush:<ms>": the music falls silent for that long
-		music.hush(float(key.get_slice(":", 1)) / 1000.0)
-		return
+	if key.begins_with("hush:"): music.hush(float(key.get_slice(":", 1)) / 1000.0); return   # "hush:<ms>": the music falls silent for that long
 	var sound: Dictionary = _custom.get(key, {}) as Dictionary
 	var delay: float = extra_delay + (float(sound["delay"]) if not sound.is_empty() else 0.0)
 	if delay > 0.0:
 		var of: int = _fight
-		await get_tree().create_timer(delay, true, false, true).timeout
+		while delay > 0.0:   # real time, but it stands still while the fight is held
+			await get_tree().process_frame
+			if not held: delay -= get_process_delta_time() / maxf(0.01, Engine.time_scale)
 		if muted or of != _fight: return
 	if sound.is_empty(): play_sfx(key, extra_db); return
 	var jitter: float = float(sound["pitch"])
@@ -196,7 +196,7 @@ func _play_stream(stream: AudioStream, volume_db: float = 0.0, pitch: float = 1.
 
 ## The fight's scene goes (BattleHUD): the sounds it still had to play are dropped and those being heard die away at once; only the tap on the button rings out.
 func leave_fight() -> void:
-	_fight += 1; _enemy_sfx.drop()
+	_fight += 1; held = false; _enemy_sfx.drop()
 	for i: int in range(_sfx_pool.size()):
 		var old: AudioStreamPlayer = _sfx_pool[i]
 		if not old.playing or old.stream == _sfx_streams.get("sfx_ui_click"): continue

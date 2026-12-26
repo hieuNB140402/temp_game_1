@@ -10,7 +10,9 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).parent)); sys.path.insert(0, str(Path(__file__).parents[1] / "rig/tools"))
 import blood as B  # noqa: E402
 import bm_pose as bp  # noqa: E402
+import gore  # noqa: E402
 import iron as I  # noqa: E402
+from rag import Rag  # noqa: E402
 import loose as L  # noqa: E402
 from flesh import Flesh  # noqa: E402
 from fxkit import save  # noqa: E402
@@ -91,39 +93,49 @@ def pour(f, a, t, J):
     F.paint(a)
 
 
-def strings(f, a, t, J):
-    """the empty armour hangs from the knight's ribs by three sinews: it is one body still"""
-    k = float(I.path([(0.8, 0.0, "l"), (1.05, 1.0, "o"), (3.95, 1.0, "l"), (4.1, 0.0, "q")], t))
-    if k < 0.05: return
-    F = Flesh(f)
-    for n, (p, q) in enumerate(zip(J, (at(t, "torso", 27, 30), at(t, "torso", 25, 33), at(t, "torso", 38, 33)))): e = (p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k); F.strand([(*p, 1), ((p[0] + e[0]) / 2 + 0.6 * math.sin(t * 7 + n), (p[1] + e[1]) / 2 + 2.2, 1.4), (*e, 1)], [1.5, 0.8, 1.4], wet=0.6)
-    F.paint(a)
+def strings(ropes, ink, a, t, dt, J, rng):
+    """the empty armour hangs from the knight's ribs by three ropes of blood: it is one body still. They sag, whip when it strikes, and drip."""
+    k = float(I.path([(0.8, 0.0, "l"), (1.05, 1.0, "o"), (3.95, 1.0, "l"), (4.1, 0.0, "q")], t)); ink.clear()
+    if k > 0.05:
+        for n, (p, q) in enumerate(zip(J, (at(t, "torso", 27, 30), at(t, "torso", 25, 33), at(t, "torso", 38, 33)))):
+            e = (p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k)
+            if n not in ropes: ropes[n] = gore.Rope(rng, p, e, n=18, r=(1.25, 1.05), home=0.0, drip=1.2)
+            m = max(1, round(dt * 240)); [ropes[n].step(t - (m - 1 - j) / 240, 1 / 240, p, e, (.14, .20, .10)[n]) for j in range(m)]; ropes[n].draw(ink, t, .1, min(1, k * 1.2))
+    ink.paint(a)
 
 
 def main() -> None:
     ar = I.Armour(Path(sys.argv[1]).parent); ready(ar); o = Path(sys.argv[2]); P = L.Pose(ar); C = "atk_filled_1"; h = ar.d["anims"][C]["hit"]; q = lambda n, x, y: P.point(C, h, n, (x, y)); J = [(q("head", 28.5, 19), -1.5), (q("torso", 25, 27), -3), (q("torso", 40, 27), 3), (q("torso", 32, 34), 0.5)]; JS = [q("head", 32, 8), q("pad_far", 25, 18), q("pad_near", 41, 17)]
     ox, oy, W, H = 134, 118, 186, 126; F, K, D = [], [], []; t = START
-    wakes = []
-    for lo, hi, wd in ((H1 - 0.1, H1 + 0.075, 1.0), (H2 - 0.11, H2 + 0.09, 1.0), (H3 - 0.125, H3 + 0.012, 1.15)): s = np.linspace(lo, hi, 70); b = [blade(v) for v in s]; wakes.append((np.array([p[0] for p in b]), np.array([p[1] for p in b]), s, wd))
+    rng = np.random.default_rng(2); ink = gore.Ink(W, H, ox, oy); ropes, wakes, fl = {}, [], []
+    for n, (lo, hi, wd, life) in enumerate(((H1 - 0.1, H1 + 0.075, 11, .22), (H2 - 0.11, H2 + 0.09, 11, .22), (H3 - 0.125, H3 + 0.012, 14, .26))):
+        s = np.linspace(lo, hi, 260); b = [blade(v) for v in s]; tp, nk = np.array([p[0] for p in b]), np.array([p[1] for p in b]); d = nk - tp; d /= np.hypot(*d.T)[:, None]; wakes.append((Rag(tp + (ox, oy), d, s, wd, life, 40 + 3 * n, (H, W), thin=.5, climb=(0, 14)), s)); vel = np.gradient(tp, s, axis=0)
+        for k in rng.integers(70, 250, 4): v = vel[k] * rng.uniform(.10, .30); fl.append(gore.Fling(rng, 1, *tp[k], math.atan2(v[1], v[0]), 0, (np.hypot(*v), np.hypot(*v) + 1), s[k], (.9, 1.8), 5, .02, home=0.0))
+    last = 1 / 60
     while t < END:
-        fast = any(a <= t < b for a, b in ((1.08, 1.34), (1.62, 1.9), (3.42, 3.72))); f = I.Sheet(W, H, ox, oy); a, z = f.new(), f.new(); pool(f, z, t); knight(f, a, z, t); arm = a.copy(); a[:] = 0
-        for n, (tp, nk, s, wd) in enumerate(wakes):
-            if s[0] < t < s[-1] + 0.3: I.swath(f, a, tp, nk, s, t, 0.3, wd, 40 + n)
-        on = arm[..., 3] > 0; a[on] = arm[on]; pour(f, a, t, J); strings(f, a, t, JS); F.append(B.F(a)); K.append(B.F(z)); D.append(1 / 60 if fast else 1 / 30); t += D[-1]
+        fast = any(a <= t < b for a, b in ((1.08, 1.50), (1.62, 2.02), (3.42, 3.95))); f = I.Sheet(W, H, ox, oy); a, z = f.new(), f.new(); pool(f, z, t); knight(f, a, z, t); arm = a.copy(); a[:] = 0
+        for w, s in wakes: w.draw(a, t)
+        on = arm[..., 3] > 0; a[on] = arm[on]; pour(f, a, t, J); strings(ropes, ink, a, t, last, JS, rng); m = max(1, round(last * 240)); ink.clear(); [q.step(t - (m - 1 - j) / 240, 1 / 240) for j in range(m) for q in fl]; [q.draw(ink, t, .02, gather=True) for q in fl]; ink.paint(a)
+        F.append(B.F(a)); K.append(B.F(z)); D.append(1 / 60 if fast else 1 / 30); last = D[-1]; t += D[-1]
     for n, fr in (("filled", F), ("filled_back", K)):
         save(o, n, fr, 60, (ox, oy)); j = json.loads((o / n / "sheet.json").read_text())
         for q, d in zip(j["frames"], D): q["duration"] = round(d * 1000, 3)
         (o / n / "sheet.json").write_text(json.dumps(j))
-    F = []
-    for k in range(46):                                                                  # where the chop lands: the floor opens along the blade and what is under it stands up
-        f = I.Sheet(130, 84, 70, 72); a = f.new(); t = k / 60; m = np.zeros((84, 130), bool)
-        for n, (x, g, ln, wd, t0) in enumerate(((-3, -100, 44, 5.0, 0.0), (7, -72, 36, 4.6, 0.012), (-13, -118, 34, 4.4, 0.02), (17, -56, 28, 4.0, 0.035), (-24, -128, 26, 3.8, 0.045), (28, -48, 20, 3.4, 0.06), (-35, -138, 17, 3.0, 0.075), (38, -40, 13, 2.6, 0.09))):
-            u = t - t0
-            if u < 0: continue
-            up = 1 - (1 - min(1, u / 0.07)) ** 3; dn = max(0.0, min(1.0, (u - 0.3 + 0.02 * n) / 0.3)); l = ln * up * (1 - dn ** 1.5)
-            if l > 1.5: m |= I.spike(f, (x, 2), g, l, wd * (1 - 0.4 * dn), 0.07 * (1 if n % 2 else -1))
-        m &= f.Y < 1.6; I.skin(a, m, 1.0 - max(0, t - 0.25) * 2); cr = (np.abs(f.Y - 1.6 - 0.5 * np.sin(f.X * 0.9)) < 0.9) & (np.abs(f.X) < min(1, t / 0.08) * 48 * (1 - max(0, t - 0.45) * 2)); a[cr] = (*(I.WHITE if t < 0.06 else I.GLOW if t < 0.2 else I.RIM), 255); F.append(B.F(a))
-    save(o, "filled_floor", F, 60, (70, 72))
+    F, K = [], []; ink = gore.Ink(210, 120, 110, 106); f = I.Sheet(210, 120, 110, 106); rng = np.random.default_rng(77); ru = gore.Rubble(rng, 64, 2, 40, (110, 430), 20); up = gore.Fling(rng, 4, 0, -1, -math.pi / 2, .8, (240, 520), .0, (.9, 1.9), 9, .05, home=112.0, drag=3.4)
+    x0 = np.linspace(-52, 46, 40); y0 = 1.0 + np.cumsum(rng.normal(0, .55, 40)) * .4                                       # where the chop lands: the floor splits along the blade, stones jump, a little of what is under it comes up
+    for k in range(66):
+        t = k / 60; a = f.new(); reach = min(1, t / .05); shut = max(0, (t - .55) / .5)
+        for n in range(39):
+            c = abs(x0[n]) / 52
+            if c < reach and c < 1 - shut: w = (2.4 * (1 - c) + .5) * (1 - shut); m = (f.X >= x0[n]) & (f.X < x0[n + 1]) & (np.abs(f.Y - y0[n]) < w); a[m] = (*gore.PIT, 255); a[m & (f.Y < y0[n] - w + 1.1)] = (*(I.WHITE if t < .04 else gore.THIN if t < .16 else gore.BODY), 255)
+        ru.draw(a, ink, t); [up.step(t - (3 - j) / 240, 1 / 240) for j in range(4)]; ink.clear(); up.draw(ink, t, .1, gather=True); ink.paint(a); F.append(B.F(a))
+    save(o, "filled_floor", F, 60, (110, 106)); rng = np.random.default_rng(78)
+    jets = [gore.Fling(rng, 3, 0, -36, 2.6, .5, (320, 780), .0, (.9, 1.9), 10, .05, home=112.0, drag=4.2), gore.Fling(rng, 3, 2, -30, -.5, .5, (320, 760), .012, (.9, 1.9), 10, .05, home=112.0, drag=4.2)]      # cut from the helm to the belt: it goes out on both sides
+    for k in range(66):
+        t = k / 60; a = f.new(); [q.step(t - (3 - j) / 240, 1 / 240) for j in range(4) for q in jets]; ink.clear(); [q.draw(ink, t, .02, gather=True) for q in jets]
+        if .02 < t < .32: w = 2.4 * (1 - (t - .02) / .3) ** .7; ink.cap((3, -54), (0, -32), .2, w); ink.cap((0, -32), (-3, -10), w, .2)
+        ink.paint(a); gore.flash(a, ink, 0, -32, math.radians(97), 46, k, 2.0); K.append(B.F(a))
+    save(o, "chop_wound", K, 60, (110, 106))
 
 
 if __name__ == "__main__": main()

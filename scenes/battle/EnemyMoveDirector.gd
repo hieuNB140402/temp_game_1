@@ -151,21 +151,22 @@ func _fx(serial: int, idx: int, d: Dictionary) -> void:
 		if str(d["to"]) == "hero_chest" and not d.has("to_dx"): to = _met.throw_at(serial, idx, hero, pos, to)   # it meets his body's edge, not his middle
 		opts["to"] = to; opts["travel"] = float(d.get("travel", 0.3)); opts["arc"] = float(d.get("arc", 0.0))   # "arc": the way bends so far up in its middle (pt)
 		if bool(d.get("aim", false)): opts["rot"] = rad_to_deg((to - pos).angle()) - 180.0
-	if bool(d.get("loop", false)):
-		opts["loop"] = true
-		opts["life"] = float(d.get("life", 0.5))
+		HeroEdge.past(d, pos, opts)   # "past": it flies on; "at": "cut" (+ "go") takes it over where the settled blow cut it
+	if at == "cut": _met.carry(d, pos, opts)
+	if bool(d.get("loop", false)): opts["loop"] = true; opts["life"] = float(opts.get("life", d.get("life", 0.5)))
 	var until: String = str(d.get("until", "")); if until == "relay": _cut_until(49 + idx)   # "relay": it stays until the next hit's own relay layer takes over (a parry holds the next hit back)
-	var spr: AnimatedSprite2D = RigForm.throw(hud.enemy_actor, d, pos, opts); if until != "" and spr != null: _cut.append([idx if until == "defence" else 50 + idx if until == "relay" else 98, spr])   # "stagger": only a Break takes it away (the gate)
+	var spr: AnimatedSprite2D = RigForm.throw(hud.enemy_actor, d, pos, opts); HeroEdge.mark(spr, pos, opts); if until != "" and spr != null: _cut.append([idx if until in ["defence", "parry"] else 50 + idx if until == "relay" else 98, spr, until == "parry"])   # "stagger": only a Break takes it away (the gate)
 
 
-func _cut_until(idx: int) -> void:
+func _cut_until(idx: int, parried: bool = true) -> void:   # "until": "parry" lets it fly on when the blow lands or is dodged
 	for c: Array in _cut:
-		if int(c[0]) <= idx and is_instance_valid(c[1]): (c[1] as Node).queue_free()
+		if int(c[0]) <= idx and is_instance_valid(c[1]) and (parried or not bool(c[2])): _met.cut(c[1] as Node2D); (c[1] as Node).queue_free()
 	_cut = _cut.filter(func(c: Array) -> bool: return int(c[0]) > idx and is_instance_valid(c[1]))
 
 
 func _place(at: String) -> Vector2:
 	var hero: UnitActor = hud.hero_actor
+	if at == "cut": return _met.cut_at
 	if at == "hero_home": return hero.global_position + hero._home_pos - hero.position   # where he stands, though a blow or a dodge has him elsewhere
 	if at.begins_with("hero"): return hero.global_position + (Vector2(0.0, -190.0) if at == "hero_chest" else Vector2.ZERO)
 	return hud.enemy_actor.rig_view().point_world(at)
@@ -246,7 +247,7 @@ func _has_clips(atk: Dictionary) -> bool:
 func _on_defense(result: String, _dmg: int) -> void:
 	var hero: UnitActor = hud.hero_actor
 	var atk: Dictionary = hud.fsm.active_attack
-	_cut_until(hud.fsm.hit_index)
+	_cut_until(hud.fsm.hit_index, result.contains("PARRY"))
 	for fx: Variant in _hit(atk).get("fx", []):   # "on": "HIT" (or "PARRY" / "DODGE", perfect ones too): what bursts out of the blow only when it lands, as the HP goes
 		if (fx as Dictionary).has("on") and result.trim_prefix("PERFECT_") == str(fx["on"]): _fx(_serial, hud.fsm.hit_index, fx as Dictionary)
 	if _behind:

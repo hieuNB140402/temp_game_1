@@ -44,7 +44,8 @@ Preset **Android** dùng Gradle (để sau này gắn plugin AdMob / Billing). T
 
 ## Credits
 
-- Althea Cineris's sounds are mixed from recordings on [Freesound](https://freesound.org) released under CC0 1.0 (list: `art_src/hero_althea/sound/README.md`).
+- Althea Cineris's sounds are mixed from recordings on [Freesound](https://freesound.org) released under CC0 1.0 (list: `art_src/hero_althea/sound/README.md`), her skills since 2026-12-26 from sound effects of [Mixkit](https://mixkit.co) under the Mixkit Sound Effects Free License (list: `art_src/hero_althea/sound/mixkit/README.md`).
+- Aldric Veyr's skills since 2026-12-26 are mixed from sound effects of [Mixkit](https://mixkit.co) under the Mixkit Sound Effects Free License (list: `art_src/hero_aldric/sound/mixkit/README.md`; the files themselves are not in this repository) and one CC0 recording from Freesound.
 - Valeria Veyr's scream as she changes is mixed from two recordings on [Freesound](https://freesound.org) released under CC0 1.0 (list: `art_src/hero_valeria/sound/README.md`).
 - The parry and dodge warnings and the parries of Althea and Valeria are mixed from recordings on [Freesound](https://freesound.org) released under CC0 1.0 (list: `art_src/parry_sounds/README.md`).
 - Aldric Veyr's sounds are mixed from recordings on [Freesound](https://freesound.org) released under CC0 1.0 (list: `art_src/hero_aldric/sound/README.md`).

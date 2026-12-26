@@ -8,7 +8,7 @@ from given_pose import clip, plus, pulse, span
 
 HIT_1, HIT_2, HIT_3, G2, G3 = 1.10, 0.38, 0.62, 0.70, 1.00
 IN_1, IN_2, OUT_3 = HIT_1 - 0.07, HIT_2 - 0.07, HIT_3 - 0.13               # it goes in, and the point is there a moment later
-FEET = {"fl": (-10.0, 0, 0), "fr": (13.0, -1.5, 44), "kr": -1, "wl": 1, "wr": 1}
+FEET = {"fl": (-10.0, 0, 0), "fr": (13.0, 0, 0), "kr": -1, "wl": 1, "wr": 1}
 UP = dict(FEET, hip=(1.0, 8.0, 0), tor=-6, head=14, pl=(-12.0, -26.0, 14), sw=8, pr=(8.0, 0.0, -50), padl=10, padr=2, hot=1, front=1)
 AIM = dict(FEET, hip=(4.0, 5.0, 5), tor=8, head=-14, pl=(-8.0, -31.0, 74), sw=36, pr=(12.0, -5.0, -78), padl=16, padr=-6, hot=2, heat=5, front=1)
 RAM = dict(FEET, hip=(-1.0, 13.0, -8), tor=-14, head=4, pl=(3.0, -13.0, 74), sw=40, pr=(8.0, 6.0, -64), padl=0, padr=6, hot=2, heat=10, front=1)

@@ -1,7 +1,7 @@
 """Valeria Veyr, everything from the owner's pictures to the game's files (needs numpy, scipy and Pillow):
 <venv python> -I build.py <work dir> <project dir> [rig|fx]
 rig: both forms from source/ > one rig.json; the Corrupted form keeps only its own pictures (rig/dark/) and origins ("forms", RigForm.gd).
-fx: the 60 fps sheets (fx/states.py, fx/cuts.py, fx/rim.py, fx/abyss.py), then packed (art_src/enemy_veyrath/fx/pack.py)."""
+fx: the 60 fps sheets (fx/states.py, fx/cuts.py, fx/trial.py, fx/abyss.py), then packed (art_src/enemy_veyrath/fx/pack.py)."""
 import json
 import os
 import shutil
@@ -10,7 +10,6 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-RIM = "harvest_rim blood_harvest 1.00 1.40"
 
 
 def run(script, *args):
@@ -38,7 +37,7 @@ def fx(work, game):
     raw.mkdir(parents=True)
     run("fx/states.py", raw)
     run("fx/cuts.py", raw)
-    run("fx/rim.py", work / "rig", raw, *RIM.split())
+    run("fx/trial.py", raw)
     run("fx/abyss.py", work / "rig", raw)
     shutil.rmtree(raw / "mask")
     out = game / "assets/sprites/vfx/hero_valeria"

@@ -22,7 +22,7 @@ def draw(dark, source=None, size=80):
     for y in range(-2, 40):
         for x in range(28, 72):
             s, t = x + y, x - y
-            if 17 <= t <= END.get(s, 0):   # the blade: white edge, the gold line down its middle, the shaded edge
+            if 13 <= t <= END.get(s, 0):   # the blade, its full width down to the guard: white edge, the gold line down its middle, the shaded edge
                 c = s
                 if s == 70: c = "core" if t < 62 else 68
                 if s == 69 and t % 10 == 1: c = 70
@@ -33,7 +33,7 @@ def draw(dark, source=None, size=80):
                 put(x, y, c)
             elif t in (1, 2, 3) and 69 <= s <= 71: put(x, y, "pommel" if t != 1 else "rim")
             elif 4 <= t <= 10 and 69 <= s <= 71: put(x, y, "grip2" if s != 70 else "grip")
-    for r in ("25 37 rrr", "26 37 rgr", "27 38 rgr", "28 39 oGG33o", "29 39 o2X2o", "30 39 r2223", "31 42 r233", "32 43 rGr", "33 44 rr", "27 41 oo2", "28 44 o", "27 44 3o", "26 43 G"):   # guard and gem, the picture's own
+    for r in ("25 37 rrr", "26 37 rgr", "27 38 rgr", "28 39 oGG33o", "29 39 o2X2o", "30 39 r2223", "31 42 r233", "32 43 rGr", "33 44 rr"):   # guard and gem, the picture's own
         y, x, q = r.split(" ")
         for i, c in enumerate(q): put(int(x) + i, int(y), {"r": "rim", "g": "gold", "G": "gold", "2": "gold2", "3": "gold3", "X": "gem", "o": "out"}[c])
     return g

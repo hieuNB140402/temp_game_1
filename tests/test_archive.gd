@@ -8,6 +8,10 @@ var bad: int = 0
 var sm: Node
 
 
+## The red dots that are lit on a page.
+func _dots(page: Node) -> Array[Node]: return page.find_children("Dot", "TextureRect", true, false).filter(func(d: Node) -> bool: return (d as Control).visible)
+
+
 func chk(what: String, cond: bool) -> void:
 	if cond: ok += 1
 	else: bad += 1; print("FAIL ", what)
@@ -96,21 +100,22 @@ func _heroes(home: MainHome) -> void:
 	var icon: Rect2 = (tally.find_child("Icon", true, false) as Control).get_global_rect()
 	var count: Rect2 = (tally.find_child("Count", true, false) as Control).get_global_rect()
 	chk("a large count lies beside its picture, both on the plate inside the paper", not icon.intersects(count) and tally.get_global_rect().encloses(icon) and tally.get_global_rect().encloses(count) and cell.get_global_rect().encloses(tally.get_global_rect()))
-	chk("the gem of a hero who waits is seen", (cell.get_node("Gem") as Control).is_visible_in_tree())
+	chk("the red dot of a hero who waits is seen", (cell.get_node("Dot") as Control).is_visible_in_tree())
+	chk("... on the corner of his paper, not cut by the scroll", (cell.get_node("Dot") as Control).get_global_rect().has_point(cell.get_global_rect().position + Vector2(cell.size.x, 0.0)) and (shelf.find_child("ShelfScroll", true, false) as Control).get_global_rect().encloses((cell.get_node("Dot") as Control).get_global_rect()))
 	shelf.read(ALDRIC)
 	await process_frame
 	await process_frame
 	var page: ArchiveEntry = shelf.get_child(shelf.get_child_count() - 1) as ArchiveEntry
 	chk("a light behind every milestone and gift that waits (levels 10 and 15)", page.find_children("*", "WarmLight", true, false).size() == ArchiveBook.waiting("HEROES", ALDRIC).size() + 2)
-	chk("... and a red dot on its corner", page.find_children("Dot", "TextureRect", true, false).size() == ArchiveBook.waiting("HEROES", ALDRIC).size() + 2)
+	chk("... and a red dot on its corner", _dots(page).size() == ArchiveBook.waiting("HEROES", ALDRIC).size() + 2)
 	page.claim_btn.pressed.emit()
 	await process_frame
-	chk("... and none once they are taken", page.find_children("*", "WarmLight", true, false).is_empty() and page.find_children("Dot", "TextureRect", true, false).is_empty() and page.claim_btn.disabled)
+	chk("... and none once they are taken", page.find_children("*", "WarmLight", true, false).is_empty() and _dots(page).is_empty() and page.claim_btn.disabled)
 	(ArchiveBook._store()["wins"] as Dictionary)[ALDRIC] = won   # so many wins would open achievements too
 	page.close()
 	await process_frame
 	await process_frame
-	chk("no gem on his paper after that", not shelf.find_child("Cell_" + ALDRIC, true, false).has_node("Gem"))
+	chk("no dot on his paper after that", not shelf.find_child("Cell_" + ALDRIC, true, false).has_node("Dot"))
 	shelf.close()
 	await process_frame
 
@@ -133,7 +138,7 @@ func _screens() -> void:
 	await process_frame
 	var shelf: ArchiveShelf = home.popup_host.get_child(home.popup_host.get_child_count() - 1) as ArchiveShelf
 	chk("BACK beside the title, no X", shelf.find_child("BackBtn", true, false) != null and shelf.find_child("CloseBtn", true, false) == null)
-	chk("a gem on the paper that waits", shelf.find_child("Cell_enemy_malvok", true, false).has_node("Gem") and (shelf.find_child("Cell_enemy_malvok", true, false).get_node("Gem") as Control).is_visible_in_tree() and not shelf.find_child("Cell_enemy_gargoyle", true, false).has_node("Gem"))
+	chk("a dot on the paper that waits", shelf.find_child("Cell_enemy_malvok", true, false).has_node("Dot") and (shelf.find_child("Cell_enemy_malvok", true, false).get_node("Dot") as Control).is_visible_in_tree() and not shelf.find_child("Cell_enemy_gargoyle", true, false).has_node("Dot"))
 	chk("an unmet enemy is shut", (shelf.find_child("Cell_enemy_vaelor", true, false) as Button).disabled)
 	(shelf.find_child("Cell_enemy_malvok", true, false) as Button).pressed.emit()
 	await process_frame
@@ -143,10 +148,10 @@ func _screens() -> void:
 	page._read_part(2)
 	chk("... until its milestone", page.part == 2 and page.find_child("Passage", true, false) == null)
 	var due: int = ArchiveBook.waiting("MONSTERS", "enemy_malvok").size()
-	chk("a light and a red dot on every milestone of an enemy that waits (%d)" % due, due > 0 and page.find_children("*", "WarmLight", true, false).size() == due and page.find_children("Dot", "TextureRect", true, false).size() == due)
+	chk("a light and a red dot on every milestone of an enemy that waits (%d)" % due, due > 0 and page.find_children("*", "WarmLight", true, false).size() == due and _dots(page).size() == due)
 	page.claim_btn.pressed.emit()
 	await process_frame
-	chk("... and none once they are taken", page.find_children("*", "WarmLight", true, false).is_empty() and page.find_children("Dot", "TextureRect", true, false).is_empty())
+	chk("... and none once they are taken", page.find_children("*", "WarmLight", true, false).is_empty() and _dots(page).is_empty())
 	chk("claimed: the button is dead", page.claim_btn.disabled and ArchiveBook.waiting("MONSTERS", "enemy_malvok").is_empty())
 	shelf.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
 	chk("the phone Back leaves the page on top first", not shelf.is_queued_for_deletion())
@@ -154,7 +159,7 @@ func _screens() -> void:
 	chk("... which closes", page.is_queued_for_deletion() and not shelf.is_queued_for_deletion())
 	await process_frame
 	await process_frame
-	chk("no gem is left on the enemy's paper, nor on the poster of the MONSTERS", not shelf.find_child("Cell_enemy_malvok", true, false).has_node("Gem") and not ArchiveBook.has_waiting("MONSTERS"))
+	chk("no gem is left on the enemy's paper, nor on the poster of the MONSTERS", not shelf.find_child("Cell_enemy_malvok", true, false).has_node("Dot") and not ArchiveBook.has_waiting("MONSTERS"))
 	await _heroes(home)
 	for section: String in ["HEROES"]:
 		for id: String in ArchiveBook.ids(section): ArchiveBook.claim(section, id)

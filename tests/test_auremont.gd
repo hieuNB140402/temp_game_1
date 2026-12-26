@@ -113,6 +113,21 @@ func test_data() -> void:
 	var raw: String = JSON.stringify(rig) + _scenes() + FileAccess.get_file_as_string("res://data/karma_fx.json")   # his entrance is drawn by the layers "state_<id>_enter"
 	var idle: Array = Array(DirAccess.get_directories_at(FX)).filter(func(n: String) -> bool: return not used.has(n) and not raw.contains("/" + n) and not raw.contains("\"" + n + "\""))
 	chk("no sheet in his folder is unused %s" % str(idle), idle.is_empty())
+	var gold: Dictionary = (_json("res://data/audio.json")["enemies"] as Dictionary)[ID]["events"] as Dictionary
+	var heard: Dictionary = (load("res://autoload/EnemySfx.gd") as GDScript).get_script_constant_map()["PASSIVE_EVENTS"] as Dictionary
+	var mute: Array = []
+	var bright: Array = []
+	for v: Variant in e["attacks"]:   # his molten gold (Task 20.187)
+		var hits: Array = (v as Dictionary)["hits"]
+		if not (hits[0]["fx"] as Array).any(func(f: Variant) -> bool: return bool((f as Dictionary).get("sky", false))): bright.append(v["id"])
+		for h: Variant in hits:
+			for f: Variant in (h as Dictionary)["fx"]:
+				var ev: String = str((f as Dictionary).get("event", ""))
+				if ev != "" and not gold.has(str(heard.get(ev, ""))): mute.append(ev)
+	chk("the chapter's black sun leaves the sky for each of his moves %s" % str(bright), bright.is_empty())
+	chk("the gold that lands on the hero is heard %s" % str(mute), mute.is_empty())
+	var shell: Array = (attack("nights")["hits"][5]["fx"] as Array).filter(func(f: Variant) -> bool: return str((f as Dictionary).get("id", "")).ends_with("nights_shell"))
+	chk("only a blow that lands shuts the hero in the two metals", shell.size() == 1 and str(shell[0].get("on", "")) == "HIT")
 	chk("the states are there", ["idle", "hurt", "stagger", "stunned", "hurt_stunned", "recover", "defeated"].all(func(n: String) -> bool: return anims.has(n)))
 
 

@@ -267,7 +267,7 @@ static func _march(actor: UnitActor, enemy: UnitActor, skill: Dictionary) -> voi
 	var road: Array = skill.get("march", []) as Array
 	if road.is_empty(): return
 	actor.set_pose(str(skill.get("anim", "strike")))
-	actor.z_index = 1; HeroStateFx.push_enemy(enemy, skill)   # over the enemy while the blade is across it
+	actor.z_index = 1; HeroStateFx.push_enemy(enemy, skill); HeroStateFx.unseen(actor, skill)   # over the enemy while the blade is across it
 	var from: float = actor._home_pos.x
 	var way: float = enemy.position.x - float(skill.get("stopPx", 200)) - from; var trail := DashTrail.new(actor, skill, enemy, from + way)   # "dashGhost": the samurai runs out of his own afterimages
 	var tw: Tween = actor.create_tween()

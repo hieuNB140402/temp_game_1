@@ -5,7 +5,7 @@
 
 sfx_cue_parryable    PARRY: a short clean tap of steel, bright (over 1.5 kHz)
 sfx_cue_unblockable  DODGE: a beast's short growl with one low blow of iron, dark (under 4 kHz). Under the Blind Fog only these two tell a parry from a dodge: keep them far apart.
-ac_parry             Althea's ward: the hole swallows the blow; her spell blooms, growls deep, then everything is sucked back in
+(Althea's ac_parry: synth_althea_parry.py)
 vv_parry             Valeria: two blades meet and grind past each other; heavy, dry, no ring
 The files go to the game as they are (no to_wav.sh): assets/audio/sfx/ and assets/audio/sfx/heroes/<hero>/. Deterministic.
 """
@@ -54,13 +54,6 @@ def dodge_cue(o, _r):
     place(o, take(IRON, 3.875, 4.1, 0.6, 250, 2500, 0.0005, 0.06, 0.05) * 0.7, 0)
 
 
-def ward(o, r):
-    place(o, althea.voidblast(len(o) / SR, r, 0.8) * 0.9, 0)
-    place(o, take(BLOCK, 0.085, 0.32, 0.7, 90, 1600, 0.001, 0.08, 0.07) * 0.8, 0)   # something heavy stopped dead
-    place(o, althea.back(althea.voidfire(0.05, 0.5, 1.0, 0.03, 0.35)) * 0.9, 0.1)
-    o[:] = band(o, 85, 0) * 0.55 + band(o, 350, 6500) * 1.3   # opened up for a phone's speaker
-
-
 def grind(o, _r):
     place(o, take(CLASH, 0.012, 0.5, 0.88, 300, 8000, 0.0005, 0.1, 0.075), 0)
     place(o, take(althea.SCRAPE, 0.3, 0.75, 0.75, 500, 6500, 0.01, 0.12, 0.1) * 0.6, 0.045)
@@ -71,7 +64,7 @@ def grind(o, _r):
 
 # file: (recipe, seconds, level of its loudest 50 ms, seed)
 SOUNDS = {"sfx_cue_parryable": (parry_cue, 0.42, 0.16, "cue_parry_B"), "sfx_cue_unblockable": (dodge_cue, 0.46, 0.2, "cue_dodge_B"),
-          "ac_parry": (ward, 0.8, 0.3, "althea_D"), "vv_parry": (grind, 0.65, 0.3, "valeria_B")}
+          "vv_parry": (grind, 0.65, 0.3, "valeria_B")}
 
 
 def make(name: str) -> np.ndarray:

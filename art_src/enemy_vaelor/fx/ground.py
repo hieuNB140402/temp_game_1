@@ -169,4 +169,4 @@ def lava_pierce():
 
 
 if __name__ == "__main__":
-    lava_drag(); iron_step(); lava_rip(); lava_pierce()
+    iron_step()                           # lava_drag: pull.py since Task 20.182; lava_rip and lava_pierce are gone

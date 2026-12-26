@@ -252,11 +252,11 @@ def enter_glare():
     from valeria_pose import solve
     W, H, ox, gy = 110, 74, 44.0, 68.0; out = []; T0 = va.ENTER_LOOK
     def eye(t, dx):
-        x, y, a = solve(grown(va.enter(t))).w["head"]; a = math.radians(a); return ox + x + dx * math.cos(a) + 5.3 * math.sin(a) - STAND_X, gy + y - FLOOR + dx * math.sin(a) - 5.3 * math.cos(a)
+        x, y, a = solve(grown(va.enter(t))).w["head"]; a = math.radians(a); return ox + x + dx * math.cos(a) + 4.13 * math.sin(a) - STAND_X, gy + y - FLOOR + dx * math.sin(a) - 4.13 * math.cos(a)
     for i in range(26):
         t = T0 + i / 60; f = Frame(W, H); s = i / 60; g = min(1.0, s / 0.05) * (1.0 if s < 0.20 else max(0.0, 1 - (s - 0.20) / 0.20))
         if g > 0.05:
-            for dx in (3.4, -1.6):
+            for dx in (3.4, -0.4):
                 x, y = eye(t, dx); x, y = (math.floor(x / Z) + 0.5) * Z, (math.floor(y / Z) + 0.5) * Z
                 if dx < 0:   # one thin streak, from the near eye back past her temple
                     n = int(9 * g * min(1.0, s / 0.10))

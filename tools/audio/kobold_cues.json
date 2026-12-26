@@ -54,9 +54,9 @@
     ]
    },
    "priority": 1,
-   "moment": "Phóng cầu lửa",
+   "moment": "Nhổ một cục than",
    "length": "0.42 s",
-   "feel": "lửa phụt đi, gầm nhẹ",
+   "feel": "gió lò phụt một hơi, than bén lửa",
    "volumeDb": -3,
    "pitchVariance": 0.05
   },
@@ -64,13 +64,13 @@
    "id": "kob_orb",
    "clips": {
     "atk_kvolley_1": [
-     820
+     555
     ]
    },
    "priority": 2,
-   "moment": "Quả cầu lửa treo trên trời",
-   "length": "1.2 s",
-   "feel": "cháy, phập phồng",
+   "moment": "Than và muội bị cuốn lại thành mặt trời than",
+   "length": "1.45 s",
+   "feel": "than nghiến dồn dần, khép lại, lửa bén",
    "volumeDb": -9,
    "pitchVariance": 0.05
   },
@@ -88,9 +88,9 @@
     ]
    },
    "priority": 1,
-   "moment": "Cầu lửa bùng trên người hero (90 ms hút vào)",
+   "moment": "Cục than vỡ trên người hero (90 ms hút vào)",
    "length": "0.7 s",
-   "feel": "bùng, gầm, khô",
+   "feel": "than vỡ vụn, lửa bùng, than rơi; không chói",
    "volumeDb": 0,
    "pitchVariance": 0.05
   },
@@ -105,9 +105,9 @@
     ]
    },
    "priority": 1,
-   "moment": "Quả cuối: sao lửa lao xuống, nó rít lên",
+   "moment": "Phát cuối: mặt trời than nứt toác rồi lao xuống",
    "length": "0.55 s",
-   "feel": "lửa lớn, tiếng rít",
+   "feel": "than gãy, lửa kéo dài dồn tới",
    "volumeDb": -2,
    "pitchVariance": 0.05
   },
@@ -119,9 +119,9 @@
     ]
    },
    "priority": 1,
-   "moment": "Sao lửa nổ, đá vỡ (90 ms hút vào)",
+   "moment": "Mặt trời than vỡ trên hero (90 ms hút vào)",
    "length": "1 s",
-   "feel": "bùng lớn, gầm sâu, đá",
+   "feel": "khối than lớn vỡ, nặng nhất, than đổ quanh chân",
    "volumeDb": 1,
    "pitchVariance": 0.05
   },

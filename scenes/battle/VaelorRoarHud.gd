@@ -90,8 +90,8 @@ func _ring(idx: int, r: Dictionary, grow: float, travel: float) -> void:
 	var opts: Dictionary = {"grow": grow, "travel": travel, "px": float(r.get("px", 4.2)), "past": float(r.get("past", 90.0)), "from": str(r.get("from", "mouth")),
 			"behind": hud.hero_actor, "floor": hud.hero_actor.global_position.y + 4.0}
 	var feet: Vector2 = Vector2(hud.enemy_actor.rig_view().point_world("base").x, hud.enemy_actor.global_position.y + 2.0)
-	FxFlip.play(_world(), QUAKE + "_back", feet, {"px": 3.31, "z": 0, "behind": hud.hero_actor})
-	FxFlip.play(_world(), QUAKE + "_front", feet, {"px": 3.31, "z": 34})
+	FxFlip.play(_world(), QUAKE + "_back", feet, {"px": VaelorRoarFx.FX_PX, "z": 0, "behind": hud.hero_actor})
+	FxFlip.play(_world(), QUAKE + "_front", feet, {"px": VaelorRoarFx.FX_PX, "z": 34})
 	_rings[idx] = VaelorRoarFx.ring(_world(), hud.enemy_actor.rig_view(), str(r.get("id", RING)), hud.hero_actor.to_global(CHEST), opts)
 	if is_instance_valid(_rune): _rune.pulse()
 
@@ -107,4 +107,4 @@ func _on_defense(result: String, _dmg: int) -> void:
 		return
 	if ring != null: ring.burst()
 	VaelorRoarFx.glitch(hud, hud.hero_actor, GLITCH_SEC)
-	FxFlip.play(_world(), ASH, hud.hero_actor.to_global(CHEST) + Vector2(-40.0, 0.0), {"px": 3.31, "z": 40})
+	FxFlip.play(_world(), ASH, hud.hero_actor.to_global(CHEST) + Vector2(-40.0, 0.0), {"px": VaelorRoarFx.FX_PX, "z": 40})

@@ -221,7 +221,7 @@ func _dark() -> void:
 	_night.color = Color(0.012, 0.008, 0.014); _night.z_index = 60
 	_arena().add_child(_night)
 	FxWarm.enemy(ID)   # in the dark: Syzareth is let go, the king's moves are built
-	_king.global_position = _hud.enemy_actor.global_position   # unseen, he draws himself up in his own place
+	_king.global_position = _hud.enemy_actor.global_position + StandLine.drop(ID, 1.16)   # unseen, he draws himself up in his own place
 	for d: Variant in _sky: if is_instance_valid(d): (d as CanvasItem).modulate.a = 1.0
 	_day.queue_free()
 	_ember = _fx("king_ember", _king.point_world("core"), PX, 61)

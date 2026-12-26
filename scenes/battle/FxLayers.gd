@@ -72,6 +72,8 @@ static func play(host: Node, vfx_id: String, ctx: Dictionary) -> void:
 			continue
 		if not wanted(d, int(ctx.get("stacks", 0))) or (d.has("big") and bool(d["big"]) != bool(ctx.get("big", false))):
 			continue
+		if d.has("not") and _tone_of({}, ctx).ends_with(":" + str(d["not"])): continue
+		if d.has("only") and not _tone_of({}, ctx).ends_with(":" + str(d["only"])): continue   # "only": the form the hero must wear
 		if d.has("needs") and not bool(ctx.get(str(d["needs"]), false)): continue
 		if int(ctx.get("shield", 0)) < int(d.get("minShield", 0)):
 			continue
@@ -140,7 +142,7 @@ static func _anchor(name: String, ctx: Dictionary) -> Vector2:
 
 
 ## A layer may be a screen beat instead of a sheet, at its "t": "flash" [r, g, b, a, secs] (an impact frame: a full-screen flash),
-## "shake" [intensity, secs], "hitStop" [secs, time scale], "dim" [alpha, in, hold, out] (the background darkens behind the fighters:
+## "shake" [intensity, secs], "hitStop" [secs, time scale], "dim" [alpha, in, hold, out, colour (black)] (the background darkens behind the fighters:
 ## a black sheet in the arena under them, faded in, held, faded out). Returns true when the layer was one.
 static func _beat(host: Node, d: Dictionary, ctx: Dictionary = {}) -> bool:
 	if d.has("fx"): return false   # a sheet (the samurai's sheets carry their own "shake" / "hitStop" numbers, read elsewhere)
@@ -148,6 +150,16 @@ static func _beat(host: Node, d: Dictionary, ctx: Dictionary = {}) -> bool:
 	if d.has("dim"):
 		var hn: Variant = ctx.get("hero_node", null)
 		if hn is Node2D and is_instance_valid(hn): VfxKit.later(host, t, _dim.bind((hn as Node2D).get_parent(), d["dim"] as Array))
+		return true
+	if d.has("worldCut"):   # the picture of the arena slips along a line through the enemy (WorldCut), dx / dy off his ground
+		var who: Variant = ctx.get("hero_node", null)
+		if who is Node2D and is_instance_valid(who):
+			VfxKit.later(host, t, WorldCut.open.bind((who as Node2D).get_parent(), (ctx.get("enemy", Vector2.ZERO) as Vector2) + Vector2(float(d.get("dx", 0.0)), float(d.get("dy", 0.0))), d["worldCut"] as Dictionary))
+		return true
+	if d.has("stark"):   # an impact frame: two colours, the fighters black (StarkFx)
+		var her: Variant = ctx.get("hero_node", null)
+		if her is Node2D and is_instance_valid(her):
+			VfxKit.later(host, t, StarkFx.open.bind((her as Node2D).get_parent(), (ctx.get("enemy", Vector2.ZERO) as Vector2) + Vector2(float(d.get("dx", 0.0)), float(d.get("dy", 0.0))), d["stark"] as Dictionary, not _tone_of({}, ctx).is_empty()))
 		return true
 	if d.has("form"):   # the samurai's oni head (OniHead), at the roar of its cast
 		var aura: Node = host.get_parent().get_node_or_null("KarmaAura")
@@ -173,8 +185,9 @@ static func _dim(arena: Node, a: Array) -> Polygon2D:
 	if arena == null or not is_instance_valid(arena): return null
 	var sheet := Polygon2D.new()
 	sheet.polygon = PackedVector2Array([Vector2(-800, -800), Vector2(1900, -800), Vector2(1900, 2800), Vector2(-800, 2800)])
-	sheet.color = Color(0.0, 0.0, 0.0, 0.0)
-	arena.add_child(sheet)
+	sheet.color = Color(Color(str(a[4])) if a.size() > 4 else Color.BLACK, 0.0)
+	sheet.name = "Dim"
+	arena.add_child(sheet, true)
 	var after: Node = arena.get_node_or_null("BattleAtmosphere")   # as ExecutionVfx's dim: just after the stage's atmosphere, under the units
 	if after != null: arena.move_child(sheet, after.get_index() + 1)
 	var tw: Tween = sheet.create_tween()

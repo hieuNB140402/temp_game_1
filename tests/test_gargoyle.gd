@@ -106,6 +106,15 @@ func test_data() -> void:
 			for f: Variant in (h as Dictionary).get("fx", []):
 				if (f as Dictionary).has("id"): sheets.append(str((f as Dictionary)["id"]))
 	chk("every effect sheet he names is there (%d)" % sheets.size(), sheets.all(func(s: String) -> bool: return FileAccess.file_exists(s + "/sheet.json") and ResourceLoader.exists(s + "/sheet.png")))
+	var stone: bool = true; var bursts: int = 0   # the effects of ground stone: what bursts out of him shows only when the blow lands, the floor splits however it is answered
+	for a: Variant in e["attacks"]:
+		for h: Variant in (a as Dictionary)["hits"]:
+			for f: Variant in (h as Dictionary).get("fx", []):
+				var id: String = str((f as Dictionary).get("id", "")).get_file()
+				if id != "" and not id.begins_with("grit_"): stone = false
+				if id in ["grit_out", "grit_gash_up", "grit_gash_down"]: bursts += int(str((f as Dictionary).get("on", "")) == "HIT")
+				if id == "grit_split" and not bool((f as Dictionary).get("stays", false)): stone = false
+	chk("his blows are stone on stone, a burst for each only when it lands (%d)" % bursts, stone and bursts == 3)
 	chk("the kit's states are there", ["idle", "hurt", "stagger", "stunned", "hurt_stunned", "recover", "defeated"].all(func(n: String) -> bool: return anims.has(n)))
 	chk("the hero's pixel size: 6 rig px an art pixel at 0.8271", int(rig.get("grid", 0)) == 6 and is_equal_approx(float(rig.get("display", 0.0)), 0.8271))
 

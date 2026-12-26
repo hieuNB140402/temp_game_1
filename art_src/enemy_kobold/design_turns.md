@@ -45,3 +45,13 @@ Choáng: ngồi sụp trong vạt áo; gục: trượng đổ tắt lửa, lửa
 
 Nền lộ qua khe giữa mũ trùm và cổ áo khi hắn cúi đầu, và dưới mũi cổ áo trước ngực (thân áo của gói thiếu hai hàng ô ở đó). `FILL` trong `build_kobold.py` vẽ bù phần vải nằm khuất dưới cổ áo (gấu mũ, ngực áo, lòng cổ, vai),
 màu của gói; script dừng lại nếu có ô nào lộ ra lúc đứng yên. Không clip nào đổi. Demo `build/demo/kobold_collar/`.
+
+## Hiệu ứng và tiếng hai chiêu, đợt 2 (duyệt 2026-12-27, Task 20.182)
+
+"Than lò thiêu", đúng truyện kẻ giữ lò, thay cầu lửa cam tròn. Clip, nhịp và chỉ số không đổi.
+- `fx/coal.py <out> [tên]`, rồi `pack.py`: `coal_spit` (trượng phụt), `coal_lump` / `coal_bit` (cục than bay), `coal_break` (vỡ, than rơi rồi nguội), `coal_heap` (cả khối vỡ, than phủ chân rồi thành tro);
+  mặt trời than của Liên Hoàn Hỏa Cầu: `sun_gather` (40 khung, khung cuối nối đúng khung đầu của `sun_coal`), `sun_coal`, `sun_worn` (khuyết hai mảnh), `sun_split`, `sun_drop` (rơi).
+- Trong `data/enemies.json`, cục than được nhổ phải đứng TRƯỚC `sun_coal` / `sun_worn` trong danh sách, cùng `t`: nó chui ra từ sau mặt trời, không chớp lên giữa mặt.
+- Tiếng `kob_cast`, `kob_orb`, `kob_burst`, `kob_burst_big`, `kob_comet` trong `tools/audio/synth_kobold.py` (`draught` gió lò, `coals` than nghiến, `breaks` than vỡ).
+- Chủ dự án bỏ bản đầu (một miệng lò gang mở trên không) và bản mặt trời tụ quá nhanh ("giật cục"). `fx/fire.py` còn vẽ các tấm `fire_ball/burst/cast/comet/dart/orb` cũ: đã xóa khỏi game, đừng chép lại.
+Demo `build/demo/foe_fx_1/kobold/`.

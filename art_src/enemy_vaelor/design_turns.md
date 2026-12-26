@@ -72,3 +72,12 @@ và GIF demo). Hiệp sĩ rồng, kiếm lớn tay trái (phía hero), áo choà
 từ lưỡi kiếm ra xa và khe khép lại. `rig/tools/vaelor_enter.py` (`RIFT` giữ các mốc, `DEPTH` độ sâu), `fx/enter.py` (`enter_rift_back`, `enter_rift_front`; lưỡi lửa là `fire()`, dung nham là `lava()`), `fx/trail.py` (`enter_arc`). Tiếng của chính hắn.
 Ba bản: lửa phải chi tiết, cú bổ phải nặng, tay không được xoay tròn. Hai lỗi tay: bàn tay kiếm đi sát vai thì cả tay vòng ra sau lưng (giữ nó ở phía trước); khớp kết thúc ở 360 độ thì game quay ngược cả vòng khi nối sang thế đứng (trừ đi cho về 0).
 Demo `build/demo/entrance/vaelor/`.
+
+## Hiệu ứng và âm thanh, đợt hai (duyệt 2026-12-27, Task 20.182): "Sức hút của Vết Nứt"
+
+Lưỡi kiếm đã ngấm sức hút của Vết Nứt, càng vung càng nặng. Không còn lửa, không trăng khuyết trơn, không vòng tròn: khe rách đen mảnh viền sáng lạnh, gạch đá của sàn bị kéo theo rồi buông rơi. Clip, thời điểm trúng và chỉ số không đổi.
+- `fx/pull.py <thư mục rig> <out> [tên]`, rồi `art_src/enemy_veyrath/fx/pack.py <out>` (ô 4,96 điểm; riêng `lava_drag` giữ 3,31). Đầu file ghi từng tấm. Vệt kiếm vẽ theo rig: đổi clip thì chạy lại.
+- Cái bung ra từ hero (`crush_s`, `crush_l`, `claw_shut`, `void_out`) là `"on": "HIT"`: 0,06 giây đầu hút vào, đúng lúc mất máu thì bung ra. Mảng sàn (`slab_rip_*`) và chỗ cắm kiếm có `"stays": true`, nên né sớm vẫn thấy.
+- Void Wave: `VaelorRiftFx.RUN` phải bằng `RUN` trong `pull.py` (mép vực chạy bao nhiêu ô một giây), `STRIKE_FRAME` bằng `STRIKE` x 60. Viền sáng lạnh dưới chân hero là dấu báo né.
+- Dragon Roar: `roar_draw` hít vào trước mỗi tiếng; `roar_ring_*` vẫn giữ tên và 8 chặng nhưng là bức tường bụi đá. `rift.py`, `roar.py` đã bị thay, không có `--old` thì tự dừng; `trail.py` chỉ còn `enter_arc`.
+- 19 tiếng mới trong `tools/audio/synth_vaelor.py` (`drawn`: hút vào; `heavy`: khối sắt cùn; `raining`: đá rơi; `split`: đá tách từ sâu; `tone`). Test: `tests/test_vaelor.gd` (`test_pull`). Demo: `build/demo/foe_fx_1/vaelor/`.

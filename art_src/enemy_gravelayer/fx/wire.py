@@ -1,4 +1,5 @@
-"""Writes the Gravelayer into <project>/data/enemies.json: his numbers and his attacks (times, ways and effects come from the clips). Usage: python -I wire.py <project> <rig.json>"""
+"""Writes the Gravelayer into <project>/data/enemies.json: his numbers and his attacks (times, ways and effects come from the clips). The effect rows below are the first ones (2026-12-26): run tools_port/wire_fx.py <project> rest tamp stone after it.
+Usage: python -I wire.py <project> <rig.json>"""
 import json
 import sys
 from pathlib import Path

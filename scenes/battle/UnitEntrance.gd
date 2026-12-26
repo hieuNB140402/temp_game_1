@@ -90,7 +90,7 @@ static func hurry(hud: BattleHUD) -> void:
 func _process(delta: float) -> void:
 	if _stands.size() >= 3 and _wait > 0:   # not in foe(): the arena is still taking its children in then
 		if _still == null: _still = FxFlip.play(_actor.get_parent(), str(_stands[0]), _actor.global_position, {"px": float(_stands[3]) if _stands.size() > 3 else 4.963, "z": 0, "loop": true})
-		if _still != null: _still.position = _actor._home_pos + Vector2(float(_stands[1]), float(_stands[2]))   # the first frames still lay the arena out
+		if _still != null: _still.position = _actor._home_pos + Vector2(float(_stands[1]), float(_stands[2])) + StandLine.drop(_actor.unit_id)   # the first frames still lay the arena out
 	if is_instance_valid(_lead) and _lead._secs - _lead._t > OVERLAP and not _lead.is_queued_for_deletion(): return
 	if _wait > 0:
 		_wait -= 1

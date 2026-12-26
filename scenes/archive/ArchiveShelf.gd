@@ -1,7 +1,7 @@
 class_name ArchiveShelf
 extends ArchivePage
 ## The monsters or the heroes of the ARCHIVE, each on a paper pinned to the wall: the likeness, the rank, how often beaten or how many wins, the name in ink, a red
-## gem while a reward waits. An enemy not met yet is a black shape, a hero not unlocked a dark one. A tap opens the page (ArchiveEntry), in PRACTICE the
+## dot while a reward waits. An enemy not met yet is a black shape, a hero not unlocked a dark one. A tap opens the page (ArchiveEntry), in PRACTICE the
 ## attacks to train (ArchiveDrill).
 
 const GAP: float = 8.0
@@ -21,7 +21,7 @@ func open_for(new_section: String) -> void:
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER   # the cut paper at the edge shows there is more
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	body.add_child(scroll)
+	body.add_child(RedDot.room(scroll))
 	_grid = GridContainer.new()
 	_grid.columns = 3 if section == "MONSTERS" else 2
 	_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -61,13 +61,7 @@ func _cell(id: String, at: int) -> Button:
 	b.add_child(n)
 	n.position = Vector2(view.position.x + 12.0, view.end.y - n.get_combined_minimum_size().y - 16.0)
 	if ArchiveBook.is_waiting(section, id):
-		var gem: Control = ModeTile.Gem.new()
-		gem.name = "Gem"
-		gem.visible = true   # it is made hidden
-		b.add_child(gem)
-		var k: float = 1.0 if hero else 0.72
-		gem.scale = Vector2(k, k)
-		gem.position = Vector2(view.end.x - ModeTile.Gem.SIDE * k - 10.0, view.position.y + 10.0)
+		RedDot.on(b, true)
 	return b
 
 

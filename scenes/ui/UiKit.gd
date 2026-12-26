@@ -19,6 +19,8 @@ const CHEVRON_PATH: String = "res://assets/sprites/ui/icon_chevron.png"
 const PAUSE_PATH: String = "res://assets/sprites/ui/icon_pause.png"
 const RULES_PATH: String = "res://assets/sprites/ui/icon_rules.png"   # the scroll on the top band
 const UPGRADE_PATH: String = "res://assets/sprites/ui/icon_upgrade.png"   # "upgrade", what an UPGRADE button shows (art_src/ui_icons/make_upgrade.py)
+const TORCH_BOX: Vector2 = Vector2(37.0, 65.0)   # the Torch in a button: slim, whole inside the stone rim
+const TORCH_PATH: String = "res://assets/sprites/ui/torch/lit_s.png"
 const FRAME_PATH: String = "res://assets/sprites/ui/ui_%s.png"
 const TOP_H: float = 124.0
 const GOLD: Color = Color(1.0, 0.83, 0.38)
@@ -58,8 +60,8 @@ static func icon(icon_name: String) -> AtlasTexture:
 		tex.region = Rect2(Vector2.ZERO, tex.atlas.get_size())
 		_icons[icon_name] = tex
 		return tex
-	if icon_name == "upgrade":
-		tex.atlas = load(UPGRADE_PATH) as Texture2D
+	if icon_name in ["upgrade", "torch"]:   # files of their own; "torch": what a run of the campaign costs (art_src/ui_icons/make_torches.py)
+		tex.atlas = load(UPGRADE_PATH if icon_name == "upgrade" else TORCH_PATH) as Texture2D
 		tex.region = Rect2(Vector2.ZERO, tex.atlas.get_size())
 		_icons[icon_name] = tex
 		return tex
@@ -127,6 +129,16 @@ static func fmt_int(n: int) -> String:
 		out = sep + s.right(3) + out
 		s = s.left(s.length() - 3)
 	return ("-" if n < 0 else "") + s + out
+
+
+## An amount in a narrow place: 999, then 2.3K, 12.3K, 123K, 1.2M (owner, 2026-12-26); cut off, never rounded up: nobody reads more than he has.
+static func fmt_short(n: int) -> String:
+	if absi(n) < 1000: return fmt_int(n)
+	var unit: int = 1000 if absi(n) < 1000000 else (1000000 if absi(n) < 1000000000 else 1000000000)
+	var tenths: int = floori(float(absi(n)) * 10.0 / float(unit))
+	var out: String = str(floori(float(tenths) / 10.0))
+	if tenths < 1000 and tenths % 10 > 0: out += ("," if Loc.is_vi() else ".") + str(tenths % 10)
+	return ("-" if n < 0 else "") + out + str({1000: "K", 1000000: "M", 1000000000: "B"}[unit])
 
 
 static func dot_texture() -> Texture2D:

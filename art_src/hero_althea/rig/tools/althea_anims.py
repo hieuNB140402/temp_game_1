@@ -47,10 +47,14 @@ def clip(name, remap, dur, loop=False, drop_root_x=True, blend=None, flame=True)
     a = KIT[name]
     g = G[0]
     tr = {b: [dict(k) for k in ks] for b, ks in a["tracks"].items()}
+    tr.pop("skirt_front", None); tr.pop("skirt_back", None)            # one with the gown (RigDrape)
     planted = "leg_back_upper" not in tr
-    if planted and "hips" in tr:
-        for leg in LEGS:
-            tr[leg] = [{"f": k["f"], "pos": [-k["pos"][0], -k["pos"][1]] if k["pos"][1] >= 0 else [0, 0]} for k in tr["hips"]]   # hips up: she floats, legs and all
+    if planted and "hips" in tr:                                   # the crossed legs of the gown: the hips' way is taken up by the knees; standing she floats, so down is up
+        if name == "idle":
+            tr["hips"] = [dict(k, pos=[k["pos"][0], -k["pos"][1]]) for k in tr["hips"]]
+        else:
+            for bone in ("leg_back_upper", "leg_back_lower", "leg_front_upper", "leg_front_lower"):
+                tr[bone] = [{"f": k["f"], "rot": althea_moves.pose({"hx": k["pos"][0], "hy": k["pos"][1]})[bone][2]} for k in tr["hips"]]
     f_lo, f_hi = remap[0][0], remap[-1][0]
     tracks = []
     for bone, ks in tr.items():

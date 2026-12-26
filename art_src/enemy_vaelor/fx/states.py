@@ -139,4 +139,4 @@ def soul_flames():
 
 
 if __name__ == "__main__":
-    armor_chips(); knee_dust(); stab_crack(); soul_flames()
+    armor_chips(); knee_dust(); soul_flames()      # stab_crack: pull.py since Task 20.182

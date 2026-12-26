@@ -1,4 +1,4 @@
-"""Writes the Welltaster into a project's data/enemies.json: python -I wire.py <project>. His attacks as data, timed from their clips."""
+"""Writes the Welltaster into a project's data/enemies.json: python -I wire.py <project>. His attacks as data, timed from their clips. The effect rows here are the first ones (2026-12-26): run tools_port/wire_fx.py <project> sip rope well after it."""
 import json
 import sys
 from pathlib import Path

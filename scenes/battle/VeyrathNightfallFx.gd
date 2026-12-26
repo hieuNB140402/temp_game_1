@@ -1,15 +1,15 @@
 class_name VeyrathNightfallFx
 extends Node2D
 ## The drawn effects of Đêm Tàn Cánh Rách (VeyrathNightfallHud plays them in the battle world), in blocks of the hero's pixel, hard edges:
-##   blaze(world, rig, point, sec)   a four-point star burning on a rig point (the scythe's gem), flickering, following the rig
+##   blaze(world, rig, point, sec)   shreds of the dark spiralling into a rig point (the scythe's gem), following the rig
 ##   motes(world, from, to)          Hút Hồn: little souls stream from the hero into Veyrath along an arc
 
 const PX: float = 4.96
 const INK: Color = Color("0c0810")
-const DEEP: Color = Color("341448")
-const MID: Color = Color("7c2268")
-const HOT: Color = Color("d0549e")
-const PALE: Color = Color("faceec")
+const DEEP: Color = Color("211729")
+const MID: Color = Color("4c2c60")
+const HOT: Color = Color("aa968a")
+const PALE: Color = Color("e0d0b8")
 
 enum Kind { BLAZE, MOTES }
 
@@ -73,15 +73,17 @@ func _block(p: Vector2, s: float, c: Color) -> void:
 
 func _draw_blaze() -> void:
 	var u: float = _t / life
-	var arm: int = 4 + int(2.0 * absf(sin(_t * 22.0))) + (3 if u > 0.75 else 0)   # flickers, swells before it bursts
 	var o: Vector2 = -global_position.posmod(PX)   # stay on the screen's pixel grid
-	for i: int in range(-arm - 1, arm + 2):   # the outline first
-		for d: Vector2 in [Vector2(i, 1), Vector2(i, -1), Vector2(1, i), Vector2(-1, i), Vector2(i, 0), Vector2(0, i)]: _block(o + d * PX, 1.0, INK)
-	for i: int in range(-arm, arm + 1):
-		var c: Color = PALE if absi(i) <= 1 else (HOT if absi(i) * 2 <= arm + 1 else MID)
-		_block(o + Vector2(float(i) * PX, 0.0), 1.0, c)
-		_block(o + Vector2(0.0, float(i) * PX), 1.0, c)
-	for d: Vector2 in [Vector2(1, 1), Vector2(-1, 1), Vector2(1, -1), Vector2(-1, -1)]: _block(o + d * PX, 1.0, HOT)
+	for i: int in range(14):   # shreds of the dark on their way in, each on its own spiral
+		var k: float = fposmod(_t * 2.6 + float(i) * 0.381, 1.0)
+		var a: float = float(i) * 2.4 + k * 3.4
+		var r: float = (1.0 - k * k) * 13.0 * PX
+		var p: Vector2 = o + Vector2(cos(a), sin(a) * 0.8) * r
+		_block(p, 2.0 if k < 0.6 else 1.0, INK)
+		_block(p, 1.0, MID if i % 3 else HOT)
+	var core: float = 2.0 + floorf(2.0 * u)
+	_block(o - Vector2(core, core) * 0.5 * PX, core + 1.0, INK)
+	_block(o, 1.0, Color("e860b0") if int(_t * 18.0) % 3 else Color("78225a"))
 
 
 func _draw_motes() -> void:

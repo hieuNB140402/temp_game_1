@@ -50,3 +50,10 @@ Spear Thrust kiểu kỵ thương, Twin Spear đâm chếch rồi bổ. Hiệu �
 
 "Cổng sập sau lưng", 1,3 giây: clip `enter` trong `rig/tools/wip/attacks.py` (`GATE` quãng đường, `WALK` nhịp bước, `SLAM` lúc song sắt chạm ngưỡng), hiệu ứng `fx/gate.py <out dir>`
 (`gate_waits` cổng đứng sẵn, `gate` sau lưng hắn, `gate_dark` bóng tối trong lòng cổng phủ trước hắn), rồi `pack.py`. Demo `build/demo/entrance/beasts/2_cam_thuong*`.
+
+## Hiệu ứng và tiếng hai chiêu, đợt 2 (duyệt 2026-12-27, Task 20.182)
+
+"Sắt cổng gỉ", đúng truyện kẻ gác cổng, thay ánh kiếm xanh và vệt cam. Clip, nhịp và chỉ số không đổi.
+- `fx/iron.py <rig dir> <out> [tên]`: `iron_drive` (vệt đâm), `iron_out` (năm thanh song ló sau lưng hero, chỉ khi trúng, vẽ phía sau: `"on": "HIT"`, `"behind": true`), `iron_sweep` (đường bổ, vẽ theo rig:
+  chạy lại khi đổi clip), `iron_gate` (hàng song cao sau hero) và `iron_fence` (hàng thấp trước mặt), khung 6 là lúc chạm sàn; rồi `pack.py`. Bụi chân dùng chung `enemy_gargoyle/grit_kick`.
+- Tiếng `spear_thrust`, `spear_cut`: `punch` (sắt cùn), `grate` (cổng sập), `flakes` (gỉ rơi) trong `tools/audio/synth_spearman.py`. Demo `build/demo/foe_fx_1/spearman/`.

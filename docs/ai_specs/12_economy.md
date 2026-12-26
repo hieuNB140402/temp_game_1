@@ -59,7 +59,7 @@ Income per play hour (90 min a day, no ads, one sample): Gold about 9,800 (campa
 | Skill trees | Hell Ember x4.675 rounded to 5 (Samurai 640, Aldric 520, Althea 570; 15 to 125 a node), Gold x3 (40,920 for the three). The first skill of the first 3 branches of every hero is free (owner, 2026-12-22); of Aldric the whole branch of Tempo Ram (owner, 2026-12-25: everything about a day sooner) |
 | Relics | drop chances x0.5 (2.5% elite, 5% boss, 17.5% chapter boss); upgrade costs unchanged (30,750 Gold and 495 Stones for all 12 to level 5); drop-only, a duplicate is Hell Ember |
 | Daily login (Task 20.67) | 28 days: 24,500 Gold, 110 Stones, 1,010 Gems (300 of them the day 28 pick), 12 normal and 4 special keys; calendar 1 adds 480 Gems on days 1 to 5; the ad doubles a day. Total days: 7 3 normal keys, 14 5 normal keys, 30 2 special keys, 60 300 Gems, 100 5 special keys, 180 600 Gems, 365 1,000 Gems and an SSS item, then 3 special keys every 100 days |
-| Daily tasks (Task 20.67) | 5 a day; 400 Gold, 5 Stones, 10 Gems at 20, 40, 80 points |
+| Daily tasks (Task 20.67) | 5 a day; 400 Gold, 8 Hell Ember (5 Stones until Task 20.181), 10 Gems at 20, 40, 80 points |
 | The first 5 days | the owner's goal (2026-12-24): about 2,500 Gems from every source with every ad watched. 30 minutes a day 2,512 (1,242 without ads), 60 minutes 3,997, 90 minutes 4,204 (`tools/sim/gems_first_days.py <minutes> 20`). After that the long run holds: at 90 minutes without ads "everything" stays day 56, the four heroes come on day 43 instead of 55 |
 | Free reward ads | Gold 1,000 x3, Gems 20 x3, one special key x1 a day; the A chest has 2 free ads a day (4 h apart); upgrade relief pays up to 500 missing Gold; weekly tiers (3 ads 60 Gems, 5 ads 2 keys, 10 ads 1 special key) stay |
 | Quests (6, one time) | 1,500 Gold, 15 Stones, 100 Gems, 2 special keys, 15 Stones, 2 keys |
@@ -82,6 +82,34 @@ already were; `scenes/modes/ModeScale.gd`, tables in `11_combat_balance.md` sect
 
 Gold a win 930 to 1,360, Stones 7 to 10, first-clear Gems 70 a stage (180 more at 4-5) and 75 (250 more at 5-5); AFK keeps growing by stage position, now to 30. At 90 minutes a day without ads the campaign is cleared on day 12
 (was 7), at 30 minutes on day 27 (was 17); "everything" with four heroes is day 56 (was 63), with every skill at level 5 day 58 (was 66). Run with `--set 'heroes_wanted=[the three bought heroes]'`.
+
+## 4c. First win and repeats (PLAN Task 20.181, approved 2026-12-26)
+
+The owner: a stage is played again for the feeling, not to farm. This replaces the per-win lines of section 2 (campaign gold, stones, gear chance, Hell Ember).
+
+| | First win | Every later win |
+|---|---|---|
+| Gold | x4 of `stages.json` | 10% |
+| Upgrade Stones, the elite's too | x4 | none |
+| Hell Ember | x5 | none |
+| Gems | `firstClearGems`, as before | none |
+| Gear | one piece for sure | none |
+| Relic | rolls as before; sure at 1-10, 2-5, 3-5, 4-5, 5-5 | none |
+| Hero experience | full | full |
+
+What was farmed moved: the middle chest of the daily tasks pays 8 Hell Ember (was 5 Stones), a Bounty adds 2 / 3 / 4, a boss floor of the Abyss 3 (was 2). A run costs a Torch (`02_economy_monetization.md` section 2b); the sim finds they rarely bind.
+
+| `economy_sim.py` | Before | Now |
+|---|---|---|
+| 90 minutes, no ads: everything | day 54 | day 50 |
+| ... an SSS set at level 30 | day 20 | day 27 |
+| ... all 12 Relics | day 20 | day 34 |
+| ... all heroes | day 41 | day 31 |
+| 90 minutes, every ad: everything | day 33 | day 40 |
+| 30 minutes: everything | over 140 | about 94 |
+| Gems in the first 5 days, 30 minutes, every ad | 2,513 | 2,533 |
+
+Gold a day (90 minutes, no ads) 24,800, now 20,200; Hell Ember 44, now 47 (Abyss 21, other modes 9, campaign 9, tasks 8). A newcomer who goes straight on is stronger (2-5 won 45% of the time, was 8%).
 
 ## 5. Open (owner, later)
 

@@ -77,4 +77,4 @@ def rush_wake():
 
 
 if __name__ == "__main__":
-    lunge_pierce(); rush_wake()
+    rush_wake()                           # lunge_pierce: molten.py since Task 20.182

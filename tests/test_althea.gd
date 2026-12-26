@@ -153,5 +153,25 @@ func _initialize() -> void:
 	var tree: Dictionary = ((JSON.parse_string(FileAccess.get_file_as_string("res://data/skill_tree.json")) as Dictionary)["trees"] as Dictionary)[HERO] as Dictionary
 	var free: Array = (tree["nodes"] as Array).filter(func(n: Variant) -> bool: return int((n as Dictionary)["cost"]["hellEmber"]) == 0)
 	chk("her tree: 4 branches of 3, the first skill of the first 3 branches free, 6 slots", (tree["branches"] as Array).size() == 4 and (tree["nodes"] as Array).size() == 12 and free.map(func(n: Variant) -> String: return str((n as Dictionary)["skillId"])) == ["sk_althea_spark", "sk_althea_moonmark", "sk_althea_aegis"] and int(tree["maxLoadout"]) == 6)
+	_gown()
 	print("ALTHEATEST pass=%d fail=%d" % [ok, bad])
 	quit(1 if bad > 0 else 0)
+
+
+## The gown (RigDrape): the short skirt is one with the long cloth, which waves only from below their seam; both legs keep together.
+func _gown() -> void:
+	var rig := CutoutRig.new()
+	root.add_child(rig)
+	chk("her rig loads", rig.load_rig("res://assets/sprites/units/hero_althea_cineris/rig/rig.json"))
+	var turned: Array[String] = []
+	var apart: Array[String] = []
+	for clip: String in rig.meta["anims"] as Dictionary:
+		for i: int in range(41):
+			rig.seek(clip, rig.duration(clip) * float(i) / 40.0)
+			if rig.joint("skirt_front").transform.get_rotation() != 0.0 or rig.joint("gown").transform.get_rotation() != 0.0: turned.append(clip)
+			if maxf(absf(rig.joint("leg_back_lower").rotation_degrees), absf(rig.joint("leg_front_lower").rotation_degrees)) > 26.0: apart.append(clip)
+	chk("the short skirt never turns against the gown %s" % str(turned.slice(0, 3)), turned.is_empty())
+	chk("the crossed legs never come apart %s" % str(apart.slice(0, 3)), apart.is_empty())
+	var hang: Dictionary = (rig.meta["drape"] as Dictionary)["gown"] as Dictionary
+	chk("the gown hangs still down to the seam and waves in its own shader", float(hang["top"]) >= 6.0 and rig.sprite("gown").material is ShaderMaterial and rig.sprite("gown").has_meta("drape"))
+	rig.free()

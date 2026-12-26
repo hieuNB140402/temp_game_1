@@ -50,20 +50,6 @@ static func text(txt: String, size: int, col: Color, centred: bool = true, wraps
 	return l
 
 
-static func dot(parent: Control, on: bool) -> TextureRect:
-	var d := TextureRect.new()
-	d.name = "Dot"
-	d.texture = UiKit.dot_texture()
-	d.texture_filter = UiKit.ICON_FILTER
-	d.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	d.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	d.offset_left = -50.0; d.offset_top = 10.0; d.offset_right = -10.0; d.offset_bottom = 50.0
-	d.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	d.visible = on
-	parent.add_child(d)
-	return d
-
-
 ## Coin 500 over gem 20.
 static func reward(goal: Dictionary, faded: bool) -> VBoxContainer:
 	var vb := VBoxContainer.new()

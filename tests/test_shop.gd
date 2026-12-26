@@ -492,7 +492,7 @@ func test_layout() -> void:
 		var stray: Array[String] = []
 		for n: Node in tab.find_children("*", "Control", true, false):
 			var c: Control = n as Control
-			if not c.is_visible_in_tree() or c is ScrollBar or c.name.begins_with("@TextureRect"): continue   # the glow may reach past the stage
+			if not c.is_visible_in_tree() or c is ScrollBar or c.name.begins_with("@TextureRect") or c.get_parent() is RedDot: continue   # the glow may reach past the stage
 			if c is BaseButton and minf(c.size.x, c.size.y) < 95.0: small.append(str(c.name))
 			if not column.grow(1.0).encloses(c.get_global_rect()): stray.append(str(c.name))
 			if c is Label and _button_of(c) != null and not _button_of(c).get_global_rect().grow(2.0).encloses(c.get_global_rect()): stray.append("%s outside its button" % c.name)

@@ -1,7 +1,7 @@
 extends SceneTree
 ## Phase 3 (economy): every economy number is data/economy.json (docs/ai_specs/03_data_and_signals.md). The file loads, the start wallet,
 ## the AFK rate by the stage's place in the campaign list, the Daily Login table, the ad offers and tiers (a data-added golden key offer
-## pays), the gear upgrade cost and cap, the gear roll by the stage's equipmentDropChance, the chest-ad gate and the hero trial's end.
+## pays), the gear upgrade cost and cap, the gear of a first win, the chest-ad gate and the hero trial's end.
 ##   godot --headless --path . -s tests/test_economy.gd        (prints ECONOMYTEST pass=N fail=M)
 const ALD: String = "hero_aldric_veyr"
 const HELL: String = "hero_hellfire_samurai"
@@ -78,7 +78,7 @@ func test_pinned() -> void:
 	chk("weekly tiers: 3 ads 60 Gems, 5 ads 2 keys, 10 ads 1 golden key, a 7 day window", tiers == ["3 gems 60", "5 standardKeys 2", "10 goldenKeys 1"] and Economy.weekly_window_seconds() == 604800)
 	var up: Dictionary = e["upgrade"]
 	chk("upgrade: 110 x level Gold, 2 + level Stones, cap 30 (no per-rank cap); relief 3 a day within 500 Gold and 10 Stones", int(up["goldPerLevel"]) == 110 and int(up["stonesBase"]) == 2 and int(up["stonesPerLevel"]) == 1 and int(up["maxLevel"]) == 30 and not up.has("maxLevelByRank") and Economy.relief() == {"perDay": 3, "maxMissingGold": 500, "maxMissingStones": 10})
-	chk("stage run: fallback chance 0.45, 1 boss roll, 1 elite Stone, Blood Pact base 150 Gold and 8 Stones; hero trial 3600 s; the modes pay x0.5 Gold, x0.1 Stones, x0.4 Gems", near(float(e["stageRun"]["gearRollChance"]), 0.45) and int(e["stageRun"]["bossGearRolls"]) == 1 and Economy.elite_stones() == 1 and near(float(e["modeRewards"]["goldMult"]), 0.5) and near(float(e["modeRewards"]["stonesMult"]), 0.1) and near(float(e["modeRewards"]["gemsMult"]), 0.4) and Economy.blood_pact_fallback() == {"gold": 150, "upgradeStones": 8} and Economy.hero_trial_seconds() == 3600)
+	chk("stage run: a first win x4 Gold and Stones, x5 Hell Ember, 1 piece of gear, a sure Relic at a chapter end, a later one 10% Gold; 1 elite Stone, Blood Pact base 150 Gold and 8 Stones; hero trial 3600 s; the modes pay x0.5 Gold, x0.1 Stones, x0.4 Gems", e["stageRun"]["firstWin"].hash() == {"goldMult": 4.0, "stonesMult": 4.0, "emberMult": 5.0, "gear": 1.0, "bossRelic": 1.0}.hash() and near(float(e["stageRun"]["repeat"]["goldPct"]), 0.1) and Economy.elite_stones() == 1 and near(float(e["modeRewards"]["goldMult"]), 0.5) and near(float(e["modeRewards"]["stonesMult"]), 0.1) and near(float(e["modeRewards"]["gemsMult"]), 0.4) and Economy.blood_pact_fallback() == {"gold": 150, "upgradeStones": 8} and Economy.hero_trial_seconds() == 3600)
 
 
 func test_data() -> void:
@@ -251,42 +251,13 @@ func test_upgrade() -> void:
 
 func test_gear_roll() -> void:
 	fresh()
-	seed(20261221)
-	var worst: float = 0.0
-	var mean_all: float = 0.0
-	var n: int = 6000
-	for st: Dictionary in dm.call("get_all_stages"):
-		var want: float = float(st["rewards"]["equipmentDropChance"])
-		var hits: int = 0
-		for _i: int in range(n):
-			hits += CombatFormula.gear_roll_count(st, false)
-		worst = maxf(worst, absf(float(hits) / float(n) - want))
-		mean_all += want / 20.0
-	chk("each stage drops gear at its equipmentDropChance over %d seeded runs (worst gap %.3f)" % [n, worst], worst < 0.025)
-	chk("the 20 stages drop %.4f gear a run on average from the data (the old code: 0.56)" % mean_all, mean_all > 0.0 and mean_all < 1.0)
+	chk("a first win drops one piece for sure, the ad adds one; a later win none, with or without it", StagePay.gear(true, false) == 1 and StagePay.gear(true, true) == 2 and StagePay.gear(false, false) == 0 and StagePay.gear(false, true) == 0)
 	var sure: Dictionary = dm.call("get_stage", 1, 10)
-	var all_one: bool = true
-	var all_two: bool = true
-	for _i: int in range(500):
-		all_one = all_one and CombatFormula.gear_roll_count(sure, false) == 1
-		all_two = all_two and CombatFormula.gear_roll_count(sure, true) == 2
-	chk("a chance of 1.0 is a sure roll, and the double-loot ad adds one more", all_one and all_two)
-	var bare: Dictionary = {"rewards": {"dropPool": ["eq_spear_s"]}}
-	var hits_bare: int = 0
-	for _i: int in range(n):
-		hits_bare += CombatFormula.gear_roll_count(bare, false)
-	chk("a stage without equipmentDropChance uses stageRun.gearRollChance", absf(float(hits_bare) / float(n) - float(dm.call("get_economy")["stageRun"]["gearRollChance"])) < 0.025)
-	dm.call("get_economy")["stageRun"]["bossGearRolls"] = 3
-	var boss_hits: int = 0
-	var boss: Dictionary = {"isBoss": true, "rewards": {"equipmentDropChance": 0.5}}
-	for _i: int in range(n):
-		boss_hits += CombatFormula.gear_roll_count(boss, false)
-	chk("an isBoss stage rolls bossGearRolls times (3 x 0.5 = 1.5 a run)", absf(float(boss_hits) / float(n) - 1.5) < 0.04)
 	fresh()
 	sm.data["inventory"] = []
 	var rew: Dictionary = CombatFormula.commit_victory_to_save(sm, sure, true, {}, im)
 	var dropped: Array = rew["droppedItems"]
-	chk("a victory drops from the stage's pool: a sure roll + the ad = 2 items, saved to the bag", dropped.size() == 2 and (sm.data["inventory"] as Array).size() == 2 and (sure["rewards"]["dropPool"] as Array).has(dropped[0]))
+	chk("a first victory drops from the stage's pool: one + the ad = 2 items, saved to the bag", dropped.size() == 2 and (sm.data["inventory"] as Array).size() == 2 and (sure["rewards"]["dropPool"] as Array).has(dropped[0]))
 	var e: Dictionary = dm.call("get_economy")["stageRun"]
 	e["eliteStones"] = 9; e["bloodPactFallback"]["gold"] = 1
 	chk("elite stones and the Blood Pact fallback are data", Economy.elite_stones() == 9 and int(Economy.blood_pact_fallback()["gold"]) == 1)

@@ -69,7 +69,7 @@
     "draw": {"battle": 1, "defence": 1, "offence": 1, "goal": 1, "errand": 1},
     "chests": [
       {"points": 20, "currency": "gold", "amount": 400},
-      {"points": 40, "currency": "upgradeStones", "amount": 5},
+      {"points": 40, "currency": "hellEmber", "amount": 8},
       {"points": 80, "currency": "gems", "amount": 10}
     ],
     "pool": [
@@ -108,12 +108,13 @@
     "relief": {"perDay": 3, "maxMissingGold": 500, "maxMissingStones": 10}
   },
   "stageRun": {
-    "_doc": "A stage victory rolls the stage's rewards.equipmentDropChance for a gear piece (gearRollChance is the fallback for a stage without it); an isBoss stage rolls bossGearRolls times. The double-loot ad adds one sure roll. eliteStones: the Upgrade Stones an ELITE node adds to the run's bag. bloodPactFallback: the base Gold and Stones a Blood Pact bonus multiplies when a stage lists no rewards.",
-    "gearRollChance": 0.45,
-    "bossGearRolls": 1,
+    "_doc": "What a campaign stage pays (scenes/battle/StagePay.gd). firstWin: the stage's Gold, Upgrade Stones and Hell Ember (stages.json) times these at its first win, `gear` pieces for sure out of its dropPool (the double-loot ad adds one) and, at the end of a chapter with a boss, a sure Relic (bossRelic 1). repeat: a later win pays only goldPct of the Gold. eliteStones: the Upgrade Stones an ELITE node adds to the bag of a first run. bloodPactFallback: the base Gold and Stones a Blood Pact bonus multiplies when a stage lists no rewards.",
     "eliteStones": 1,
-    "bloodPactFallback": {"gold": 150, "upgradeStones": 8}
+    "bloodPactFallback": {"gold": 150, "upgradeStones": 8},
+    "firstWin": {"goldMult": 4, "stonesMult": 4, "emberMult": 5, "gear": 1, "bossRelic": 1},
+    "repeat": {"goldPct": 0.1}
   },
+  "torches": {"max": 5, "minutesEach": 30, "adsPerDay": 2},
   "modeRewards": {"_doc": "What the seven endgame modes pay in Gold, Upgrade Stones and Gems is the mode table times these (keys, Hell Ember, Relics and gear are untouched); scenes/modes/ModePay.gd applies it where a mode builds the amount it shows and pays.", "goldMult": 0.5, "stonesMult": 0.1, "gemsMult": 0.4},
   "heroTrialSeconds": 3600
 }

@@ -86,5 +86,10 @@ The hero is now the owner's 64 x 64 chibi samurai on a cut-out rig at x1.5 (`art
 - Sounds per skill (only from files the user supplies; `data/audio.json`).
 - A sound of its own for Diêm La Trảm (it plays the hero's default sounds).
 
+### Fields of Valeria's skills (Task 20.185)
+- `skills.json`: `"gone": [from, to]` hides her for that part of the clip (she is wind and afterimages), `"front": [from, to]` puts her over the split picture of the arena, `"bow"` bends a tall enemy at the waist until his neck reaches her hand (`EnemyBow`, worked out from each rig).
+- `karma_fx.json`: `"stark"` shows the arena in two colours with both fighters as black shapes for a moment (`StarkFx`; great blows only), `"worldCut"` splits the picture of the arena, `"not": "dark"` leaves a layer out in the Corrupted form.
+- One `hitStop` a skill at most, on its last blow: the sheets do not stop with the clip.
+
 ### Colours of a second form
 `data/karma_fx.json` `tones`: `"<hero id>:<form>"` maps palette colours of the sheets to others. While the hero wears that form every layer of theirs is drawn in them (`FxLayers._tone_of`, `FxFlip.ink`); a layer with its own `"tone"` always is, and a colour that is not in the map stays. Valeria: red, white and gold in the mortal form, violet in the Corrupted one.

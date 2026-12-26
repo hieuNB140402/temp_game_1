@@ -13,7 +13,7 @@ const CELLS: Dictionary = {   # CELLS of scenes.py
 	"PAPER": Rect2(0, 0, 124, 196), "BANNER": Rect2(124, 0, 60, 150), "TIER": Rect2(184, 0, 48, 40), "ROOF": Rect2(184, 40, 120, 50), "SCRAP": Rect2(184, 90, 66, 60),
 	"GATE_1": Rect2(0, 196, 82, 190), "GATE_2": Rect2(82, 196, 82, 190), "GATE_3": Rect2(164, 196, 82, 190), "SLAB": Rect2(246, 196, 78, 66), "SLAB_ON": Rect2(246, 262, 78, 66),
 }
-const PAY: Array[String] = ["gold", "upgradeStones", "gems", "standardKeys", "goldenKeys"]
+const PAY: Array[String] = ["gold", "upgradeStones", "hellEmber", "gems", "standardKeys", "goldenKeys"]
 
 var page: Control
 var note: SceneNote

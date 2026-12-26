@@ -35,3 +35,13 @@ Demo đã duyệt: `build/demo/lantern_warlock/`.
 ## His entrance (Task 20.145, approved 2026-12-25)
 Clip `enter`, 1.3 s, `rig/tools/warlock_enter.py` (steps, path, moment of the flare). Build the rig first: it writes `_enter.json` (where the flame is each frame), which `fx/procession.py <source/full.png> <_enter.json> <vfx dir>` needs; then `pack.py`.
 Sheets `enter_mist` (in front) and `enter_dead` (behind him). The owner wants the dead all but lost in the dark (`GHOST`, `FAINT`) until the fire leaps up.
+
+## Skill effects and sounds, second round (Task 20.182, approved 2026-12-27, each skill at the first showing)
+His fire is the dead who follow the lantern. `fx/dead.py` holds it: the palette `SOUL` (cold, in one family with the blue of the lantern in the owner's picture; a greyer one sank into the background), a flame eaten
+into rags (`heat`), starved screaming faces (`FACES`), hands hooked over an edge (`HANDS`), `ghost` (one of them flying), `wound` (a claw mark). `grasp.py`, `imps.py` and `gate.py` import it after `soulfire.py`, so
+everything they draw burns with it; `lamp.py`, `states.py` and `procession.py` keep the old fire. The demons, clips, hit times and numbers did not change.
+- Demon Grasp: faces in the fire that runs over the floor, a pit with the hands of the dead round its lip instead of the magic circle, four souls wrung out when the hand shuts.
+- Imp Rush: three torn marks, black inside, instead of the shiny ones. Hellgate: the dead climb out past the horns; the breath is a river of them that breaks on the hero.
+- First faces were round and pale like cartoon ghosts: they must be gaunt, long in the jaw, without an outline, and end in threads.
+- Draw: `<venv python> -I fx/grasp.py <out>`, the same with `imps.py` and `gate.py`, then `fx/pack.py <out>`.
+- Sounds: `synth_warlock.py` (`dead`: a crowd dragged down and heard through a wall; `cold`, `flesh`); nearly nothing over 3 kHz. A cue leads its blow as before (crush 120 ms, claw 150, quake 100, breath 240).

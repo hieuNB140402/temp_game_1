@@ -8,6 +8,7 @@ from PIL import Image
 
 DEEP, DARK, MID, LIGHT, HOT = (12, 40, 18), (26, 92, 28), (62, 176, 42), (138, 236, 84), (224, 255, 176)
 TONES = (DEEP, DARK, MID, LIGHT, HOT)
+WATER = ((9, 14, 20), (20, 34, 44), (40, 66, 76), (88, 126, 130), (134, 204, 104))      # the well's water where it drips off his tail (murk.py)
 
 
 class Sheet:
@@ -19,8 +20,8 @@ class Sheet:
     def dot(self, k: int, x: float, y: float, c: tuple, w: int = 1, h: int = 1) -> None:
         x, y = int(math.floor(x)), int(math.floor(y)); self.f[k][max(0, y):max(0, y + h), max(0, x):max(0, x + w)] = (*c, 255)
 
-    def heat(self, k: int, H: np.ndarray, at: tuple = (0.12, 0.26, 0.44, 0.66, 0.86)) -> None:
-        for v, c in zip(at, TONES): self.put(k, H > v, c)
+    def heat(self, k: int, H: np.ndarray, at: tuple = (0.12, 0.26, 0.44, 0.66, 0.86), tones: tuple = TONES) -> None:
+        for v, c in zip(at, tones): self.put(k, H > v, c)
 
 
 _L = np.random.default_rng(5).random((64, 64))

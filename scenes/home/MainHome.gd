@@ -202,6 +202,7 @@ func _on_goal(goal: Dictionary) -> void:
 
 ## A "+" on the top bar: the watch-an-ad dialog of that currency (one dialog, kept for the next time).
 func _open_boost(currency: String) -> void:
+	if currency == "torches": TorchBoard.open_on(popup_host); return
 	if not _popups.has("boost"):
 		_popups["boost"] = AdBoostPopup.new()
 		popup_host.add_child(_popups["boost"] as Control)
@@ -249,8 +250,9 @@ func _shift_stage(delta: int) -> void:
 func _on_play_pressed() -> void:
 	if TutorialFlow.opens_gate(): return
 	var prog: Dictionary = _root_node("SaveManager").get("data").get("progression", {})
-	var em: Node = _root_node("ExpeditionManager")
-	if em != null: em.call("start_stage_expedition", int(prog.get("selectedChapter", 1)), int(prog.get("selectedStage", 1)))
+	var ch: int = int(prog.get("selectedChapter", 1)); var st: int = int(prog.get("selectedStage", 1))
+	if not TorchBoard.enter(popup_host, ch, st): return
+	_root_node("ExpeditionManager").call("start_stage_expedition", ch, st)
 	_root_node("UiRouter").call("go", BATTLE_SCENE_PATH)
 
 
@@ -264,6 +266,7 @@ func _open_cursed_picker() -> void:
 	pick.open_for(ch, st)
 	pick.started.connect(func(ids: Array) -> void:
 		CursedRun.remember(ids); _root_node("SaveManager").call("save_game")
+		if not TorchBoard.enter(popup_host, ch, st): return
 		_root_node("ExpeditionManager").call("start_stage_expedition", ch, st, ids)
 		_root_node("UiRouter").call("go", BATTLE_SCENE_PATH))
 

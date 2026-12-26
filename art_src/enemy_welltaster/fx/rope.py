@@ -135,33 +135,15 @@ def film(rp, tail: Tail, o) -> None:
         if -0.62 < t < -0.12:
             for _ in range(3): x = -10 - (t + 0.62) / 0.5 * 165 + q.normal() * 8; f.add(k, x + CX, CY, q.normal() * 1.2, -q.uniform(0.2, 1.4), q.uniform(0.6, 1.4), q.uniform(3, 8))
     F = f.film(0.12, 0.88, 0.7, 1.8, floor=CY + 1)
-    for k in range(n1): (front if k / FPS + T0 > -0.12 else back).heat(k, F[k], (0.18, 0.45, 0.95, 1.8, 3.2))
+    for k in range(n1): (front if k / FPS + T0 > -0.12 else back).heat(k, F[k], (0.18, 0.45, 0.95, 1.8, 3.2), fel.WATER)
     fel.save(o, "rope_1", back, (CX, CY)); fel.save(o, "rope_1_front", front, (CX, CY))
     T2 = wa.JOIN_2; hit = wa.LEAD_2; n2 = int(round((hit + wa.BACK_2) * FPS)) + 1; s = fel.Sheet(W, H, n2, FPS); f = fel.Spray(W, H, n2, 6); q = f.q; prev = None; shift = wa.LEAD_2 + wa.JOIN_2
     K2 = [(a - shift, b, e) for a, b, e in K1 if a <= 0.31] + [(-0.34, over, "s"), (-0.13, high, "s"), (-0.045, whip, "q"), (0.0, laid, "l"), (0.2, [(x, y + 1) for x, y in laid], "o"), (0.42, lax, "s"), (wa.BACK_2, own_line(rp, c2, hit + wa.BACK_2), "s")]
     for k in range(n2): t = -hit + k / FPS; step(k, t, c2, hit + t, K2, 0.05 * min(1.0, max(0.0, (wa.BACK_2 - t) / 0.2)), s, None, 0, f)
     F = f.film(0.14, 0.88, 0.7, 1.8, floor=CY + 1)
-    for k in range(n2): s.heat(k, F[k], (0.18, 0.45, 0.95, 1.8, 3.2))
+    for k in range(n2): s.heat(k, F[k], (0.18, 0.45, 0.95, 1.8, 3.2), fel.WATER)
     fel.save(o, "rope_2", s, (CX, CY))
 
 
-def splashes(o) -> None:
-    """What the blows do to the hero, on his own pixel: caught by the calves (from behind and below), and the lash across the shoulder that ends in the stones."""
-    n = 16; s = fel.Sheet(110, 80, n, FPS); cx, cy = 48, 66; f = fel.Spray(110, 80, n, 31); q = f.q
-    for a0, v0, m in ((-25, 7.0, 34), (-52, 5.5, 24), (-8, 6.0, 20), (-100, 3.4, 12)):
-        for _ in range(m): a = math.radians(a0 + q.normal() * 8); v = v0 * q.uniform(0.25, 1); f.add(q.uniform(0, 1.5), cx + q.normal() * 4, cy - 4 + q.normal() * 2, v * math.cos(a), v * math.sin(a), q.uniform(0.9, 2.6), q.uniform(6, 14))
-    F = f.film(0.4, 0.9, 0.6, 2.0, floor=cy + 1)
-    for k in range(n): s.heat(k, F[k], (0.15, 0.42, 1.0, 2.1, 4.2))
-    fel.save(o, "rope_hook", s, (cx, cy))
-    n = 20
-    for name, seed, share in (("rope_slam_back", 32, 1.0), ("rope_slam", 33, 0.45)):
-        s = fel.Sheet(150, 110, n, FPS); cx, cy = 75, 96; f = fel.Spray(150, 110, n, seed); q = f.q
-        for a0, v0, m in ((-90, 9.5, 40), (-62, 8.0, 34), (-118, 8.0, 34), (-28, 8.5, 34), (-152, 8.5, 34)):
-            for _ in range(int(m * share)): a = math.radians(a0 + q.normal() * 9); v = v0 * q.uniform(0.2, 1); f.add(q.uniform(0, 1.8), cx + q.normal() * 5, cy - 1, v * math.cos(a), v * math.sin(a), q.uniform(1.0, 3.2), q.uniform(7, 18))
-        F = f.film(0.42, 0.9, 0.8, 1.9, floor=cy + 1)
-        for k in range(n): s.heat(k, F[k], (0.15, 0.45, 1.2, 2.6, 5.0))
-        fel.save(o, name, s, (cx, cy))
-
-
 if __name__ == "__main__":
-    R = RigPath(sys.argv[1]); film(R, Tail(str(Path(sys.argv[1]).parents[1] / "matte.png")), sys.argv[2]); splashes(sys.argv[2])
+    R = RigPath(sys.argv[1]); film(R, Tail(str(Path(sys.argv[1]).parents[1] / "matte.png")), sys.argv[2])

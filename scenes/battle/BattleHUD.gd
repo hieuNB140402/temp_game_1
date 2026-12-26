@@ -252,7 +252,7 @@ func _on_next_stage() -> void:
 	var nx: Vector2i = RunEnd.next_of(self)
 	var em: Node = get_tree().root.get_node_or_null("ExpeditionManager")
 	var router: Node = get_tree().root.get_node("UiRouter")
-	if bool(router.get("_busy")): return
+	if not TorchBoard.enter(modal_overlay, nx.x, nx.y): return
 	var sm: Node = get_tree().root.get_node("SaveManager")
 	var prog: Dictionary = (sm.get("data") as Dictionary)["progression"]
 	prog["selectedChapter"] = nx.x; prog["selectedStage"] = nx.y; sm.call("save_game")
@@ -262,6 +262,7 @@ func _on_next_stage() -> void:
 func _on_retry_pressed() -> void:
 	var em: Node = get_tree().root.get_node_or_null("ExpeditionManager")
 	if em != null and bool(em.get("active_run")) and str(em.get("mode")) == "STAGE":
+		if fsm.current_state != BattleFSM.State.BATTLE_DEFEAT or not TorchBoard.enter(modal_overlay, int(em.get("chapter")), int(em.get("stage"))): return   # a second tap finds the fight begun
 		em.call("start_stage_expedition", int(em.get("chapter")), int(em.get("stage")))
 	_start_configured_battle()
 func _exit_tree() -> void:

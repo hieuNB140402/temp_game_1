@@ -12,6 +12,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
 from soulfire import *  # noqa: E402,F403
+from dead import *  # noqa: E402,F403
 
 OUT = Path(sys.argv[1])
 W, H, CX, GY = 128, 84, 26.0, 78.0
@@ -154,11 +155,7 @@ def endings() -> None:
     for k in range(36):
         t = k / FPS; f = Frame(W, H); u = min(1.0, t / 0.34)                                                                       # torn at: marks over the chest, it springs off to the right
         imp(f, CX + 9 + 24 * ease(u, 1.6), GY - (15 * (1 - u) + 15 * 4 * u * (1 - u)), s, mix(mix(CLING, STRIKE, t / 0.05), LEAP if t < 0.2 else CROUCH, (t - 0.05) / 0.15), k); burn(f, k, (t - 0.2) / 0.3)
-        g = [0.5, 1, 1, 1, 1, 0.95, 0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2, 0.1][k] if k < 15 else 0
-        if g:
-            for i in range(3):
-                x0, y0 = CX + 15 - i * 1.5, GY - 47 + i * 9; pts = [(x0, y0), (x0 - 9, y0 + 7), (x0 - 20, y0 + 17), (x0 - 27, y0 + 27)][:2 + min(2, k)]
-                for w, col in ((5.4, FIRE[1]), (3.6, RED), (1.8, FIRE[4])): n = len(pts); [f.line(*pts[j], *pts[j + 1], w * g * (0.35 + 0.65 * math.sin(math.pi * (j + 0.4) / 3.4)), w * g * (0.35 + 0.65 * max(0, math.sin(math.pi * (j + 1.3) / 4.4))), col) for j in range(n - 1)]
+        for i in range(3): x0, y0 = CX + 1 + i * 7, GY - 48 + i * 5; wound(f, [(x0, y0), (x0 - 5, y0 + 6), (x0 - 11, y0 + 15), (x0 - 14, y0 + 24)], (2.6, 3.2, 2.6)[i], t - 0.012 * i, 4 + i)
         fly(f, s1, CX, GY - 34, t); f.put(f.y > GY + 1.5, (0, 0, 0), 0); a.append(f)
         f = Frame(W, H); u = min(1.0, t / 0.42); X, Y = CX + 9 + 44 * ease(u, 1.7), GY - (18 * (1 - u) + 24 * 4 * u * (1 - u))                    # parried
         imp(f, X, Y, s, mix(CLING, FLUNG, t / 0.06), k); burn(f, k, (t - 0.16) / 0.34)

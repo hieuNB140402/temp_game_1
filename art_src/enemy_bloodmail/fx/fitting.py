@@ -7,6 +7,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent)); sys.path.insert(0, str(Path(__file__).parents[1] / "rig/tools"))
 import blood as B  # noqa: E402
+import gore  # noqa: E402
 import iron as I  # noqa: E402
 from flesh import Flesh  # noqa: E402
 import loose as L  # noqa: E402
@@ -105,7 +106,7 @@ def main() -> None:
         if t < b0: return out, tilt, True
         if t < b1: u = I.ease((t - b0) / (b1 - b0), "s"); c = (home + out) / 2 + np.array([0, -16 - 4 * (i % 3)]); return out * (1 - u) ** 2 + c * 2 * u * (1 - u) + home * u * u, tilt + (SPIN[k] - tilt) * u, u < 0.5
         return home, 0.0, False
-    J = joints_of(P, C, h); ox, oy, W, H = 170, 96, 204, 104; F, K = [], []; order = ("fa", "pf", "torso", "na", "pn", "head"); hands = []
+    J = joints_of(P, C, h); ox, oy, W, H = 170, 96, 204, 104; F, K = [], []; order = ("fa", "pf", "torso", "na", "pn", "head"); rng = np.random.default_rng(12); ropes = {}; ink = gore.Ink(W, H, ox, oy); fl = []
     for i in range(int(round((SHUT - OPEN + 0.02) * 60))):
         t = OPEN + i / 60; f = I.Sheet(W, H, ox, oy); a, z = f.new(), f.new(); hold = float(I.path([(-0.12, 0.0, "l"), (0.0, 1.0, "q"), (BURST, 1.0, "l"), (BURST + 0.08, 0.0, "o")], t))
         free = float(I.path([(OPEN + 0.08, 0.0, "l"), (OPEN + 0.3, 1.0, "o"), (BURST + 0.3, 1.0, "l"), (BURST + 0.42, 0.0, "s")], t)); tips = heart(f, a, t, free, hold, J)
@@ -119,27 +120,32 @@ def main() -> None:
                     for sd in ((-1.7, 0.2, 1.9) if sg > 0 else (0.0,)): b0, b2 = ref[k] + nv * sd * 1.5, e + nv * sd * 0.6; b1 = (b0 + b2) / 2 - nv * sd * 0.5 + np.array([0, 1.2 * (1 - u)]); T2.strand([(*b0, 0), (*b1, 0.4 * sd), (*b2, 0)], [1.5 * (1 - u * 0.5), 0.75 * (1 - u * 0.4), 0.9 * (1 - u * 0.5)], wet=0.8)
                     T2.paint(a)
         ar.put(f, a, "glaive_h2", np.eye(3), gl)
-        if -0.34 < t < BURST + 0.3 and free > 0.5:                                       # threads from its fingers to the pieces
-            tight = float(I.path([(-0.34, 0.2, "l"), (-0.17, 0.85, "s"), (0.0, 1.0, "q"), (BURST, 0.9, "l"), (BURST + 0.1, 0.3, "o")], t))
-            for q, k in zip(tips, ("torso", "head", "pn")): I.cord(f, a if k == "torso" else z, [q, s[k][0]], 0.95, 0.8, t, tight, thorn=False)
+        if -0.36 < t < 0.20 and free > 0.5:                                      # ropes of blood from its fingers to the pieces: they hang, are pulled tight, and let go
+            slack = float(I.path([(-0.36, 0.16, "l"), (-0.17, 0.05, "s"), (-0.02, 0.0, "q"), (0.05, 0.0, "l"), (0.2, 0.12, "o")], t)); thin = float(I.path([(-0.36, 0.3, "l"), (-0.24, 1.0, "s"), (0.06, 1.0, "l"), (0.19, 0.0, "q")], t))
+            for q, k in ((tips[1], "torso"),):                                           # one, thin (the owner: less of it)
+                if k not in ropes: ropes[k] = gore.Rope(rng, q, s[k][0], n=34, r=(1.0, 0.85), home=0.0, drip=0.0)
+                for j in range(4): ropes[k].step(t - (3 - j) / 240, 1 / 240, q, s[k][0], slack, 1.0 if -0.05 < t < 0.12 else 0.0)
+                ink.clear(); ropes[k].draw(ink, t, .02, thin, wound=False); ink.paint(a if k == "torso" else z)
         shell = np.zeros((H, W), bool)
         for k in order:
             _, n, d, _, back = PIECES[k]; c = z if back and s[k][2] else a; p0 = state(k, t - 1 / 60)[0]; v = s[k][0] - p0; sp = float(np.hypot(*v))
-            if sp > 3.2 and (t < 0.02 or t > BURST): q = math.degrees(math.atan2(-v[1], -v[0])); I.skin(c, I.spike(f, s[k][0], q, min(26, sp * 2.4), 3.6, 0.1), 0.8)            # what a piece in flight drags behind it
+            if sp > 3.0 and rng.random() < .10: vv = v * 60 * rng.uniform(.25, .5); fl.append(gore.Fling(rng, 1, *s[k][0], math.atan2(vv[1], vv[0]), .2, (np.hypot(*vv), np.hypot(*vv) + 1), t, (.7, 1.5), 4, .02, home=0.0))            # what a piece in flight loses
             on = np.zeros((H, W), bool)
             for nm in PIECES[k][0]: on |= ar.put(f, c, nm, Gm[k], (worn if s[k][2] else own)[nm])
             if c is a: shell |= on
         if 0 <= t < BURST:                                                               # shut: the seams glow and go out
-            m = shell; e, r = I.near(m); q = t / BURST; a[e] = (*(I.WHITE if q < 0.2 else I.GLOW if q < 0.5 else I.RIM), 255)
-            if q < 0.3: a[r] = (*I.GLOW, 255)
+            m = shell; e, r = I.near(m); q = t / BURST; a[e] = (*(I.WHITE if q < 0.10 else gore.THIN if q < 0.45 else gore.WET), 255)       # it is squeezed out of the seams
+            if q < 0.2: a[r] = (*gore.WET, 255)
+        ink.clear(); [q.step(t - (3 - j) / 240, 1 / 240) for j in range(4) for q in fl]; [q.draw(ink, t, .02, gather=True) for q in fl]; ink.paint(a)
         if i < 1: a[:] = 0
         F.append(B.F(a)); K.append(B.F(z))
     save(o, "suit", F, 60, (ox, oy)); save(o, "suit_back", K, 60, (ox, oy)); F = []
-    for k in range(28):                                                                  # out of every joint of the suit
-        f = I.Sheet(110, 96, 55, 80); a = f.new(); q = k / 27
-        for j, (x, y, g, fan, n, size) in enumerate(((-5, -40, -146, 24, 4, 40), (8, -36, -20, 22, 4, 34), (-2, -24, 118, 14, 3, 24))): I.torn(f, a, (x, y), q, g, fan, n, size, 31 + j, 4.4)
-        F.append(B.F(a))
-    save(o, "suit_wound", F, 60, (55, 80))
+    ink = gore.Ink(190, 116, 95, 100); rng = np.random.default_rng(31); f = I.Sheet(190, 116, 95, 100)                     # squeezed out of its seams, at the collar, under the arms and at the belt
+    jets = [gore.Fling(rng, n, x, y, math.radians(g), .30, v, .012 * i, rr, 9, .05, home=113.0, drag=4.2) for i, (n, x, y, g, v, rr) in enumerate(((2, -2, -45, -118, (300, 620), (.9, 1.8)), (1, 9, -36, -24, (300, 640), (.8, 1.6)), (1, -10, -34, -160, (300, 600), (.8, 1.6)), (1, 6, -23, 20, (220, 420), (.8, 1.4))))]
+    for k in range(66):
+        t = k / 60; [q.step(t - (3 - j) / 240, 1 / 240) for j in range(4) for q in jets]; a = f.new(); ink.clear(); [q.draw(ink, t, .02, gather=True) for q in jets]; ink.paint(a)
+        gore.flash(a, ink, 0, -44, 0.05, 17, k, 1.3); gore.flash(a, ink, 0, -23, -0.05, 20, k, 1.5); F.append(B.F(a))
+    save(o, "suit_wound", F, 60, (95, 100))
 
 
 if __name__ == "__main__": main()

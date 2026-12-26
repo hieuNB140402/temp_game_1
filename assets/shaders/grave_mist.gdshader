@@ -11,10 +11,10 @@ uniform float front = 999.0;       // the mist covers the columns >= front (it c
 uniform float crest = 1.0;         // the billow on the front edge (0: flattened)
 uniform float dens = 1.0;          // 1..0: the billows shrink away
 uniform float layer = 0.0;
-uniform vec4 c_dark : source_color = vec4(0.045, 0.022, 0.075, 1.0);
-uniform vec4 c_mid : source_color = vec4(0.10, 0.05, 0.145, 1.0);
-uniform vec4 c_light : source_color = vec4(0.18, 0.09, 0.25, 1.0);
-uniform vec4 c_rim : source_color = vec4(0.32, 0.18, 0.43, 1.0);
+uniform vec4 c_dark : source_color = vec4(0.035, 0.024, 0.051, 1.0);
+uniform vec4 c_mid : source_color = vec4(0.075, 0.051, 0.098, 1.0);
+uniform vec4 c_light : source_color = vec4(0.129, 0.090, 0.161, 1.0);
+uniform vec4 c_rim : source_color = vec4(0.298, 0.173, 0.376, 1.0);
 
 float hash(float p) { return fract(sin(p * 127.1) * 43758.5453); }
 

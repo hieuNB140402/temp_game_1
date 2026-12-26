@@ -70,4 +70,5 @@ def stomp_quake():
 
 
 if __name__ == "__main__":
+    if "--old" not in sys.argv: sys.exit("replaced by molten.py (Task 20.182); --old draws the old sheets anyway")
     stomp_quake()

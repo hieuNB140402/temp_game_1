@@ -150,16 +150,16 @@ func _initialize() -> void:
 	em.call("advance_to_next_node")   # ELITE
 	f.start_expedition_node("hero_hellfire_samurai", em.get("stage_data"), em.call("get_current_node"), em.call("run_effects"), em.call("carry_for_next_node"), false)
 	chk("a carried buff is applied once, not stacked", int(f.player_stats["attack"]) == buffed_atk and f._buffs.size() == 1)
-	chk("the bag: 2 of 4 battles' share of the stage loot", (em.call("bag_totals") as Dictionary)["gold"] == roundi(float((em.get("stage_data")["rewards"] as Dictionary)["gold"]) * 0.5))
+	chk("the bag: 2 of 4 battles' share of the stage loot", (em.call("bag_totals") as Dictionary)["gold"] == roundi(float((em.get("stage_data")["rewards"] as Dictionary)["gold"]) * StagePay.mult("gold", true) * 0.5))
 	em.call("record_battle_clear", f.player_hp, f.player_ap, RunCarry.capture(f))
-	chk("an elite's stones (data) and Hell Ember go into the bag", int((em.get("bonus_loot") as Dictionary)["upgradeStones"]) == Economy.elite_stones() and int((em.get("bonus_loot") as Dictionary).get("hellEmber", 0)) > 0)
+	chk("an elite's stones (data) and Hell Ember go into the bag", int((em.get("bonus_loot") as Dictionary)["upgradeStones"]) == roundi(float(Economy.elite_stones()) * StagePay.mult("stones", true)) and int((em.get("bonus_loot") as Dictionary).get("hellEmber", 0)) > 0)
 	em.call("start_stage_expedition", 1, 3)
 	chk("a new run drops the carry and the bag", (em.call("carry_for_next_node") as Dictionary).is_empty() and int((em.call("bag_totals") as Dictionary)["gold"]) == 0)
 	f.queue_free()
 
 	# ---------------------------------------------------------------- Gilded Hand: +8% Gold on the battles won after the pick (a stage run)
 	em.call("start_stage_expedition", 1, 3)
-	var stage_gold: float = float(((em.get("stage_data") as Dictionary)["rewards"] as Dictionary)["gold"])
+	var stage_gold: float = float(((em.get("stage_data") as Dictionary)["rewards"] as Dictionary)["gold"]) * StagePay.mult("gold", true)   # a first win
 	var shares: float = float(em.call("battle_node_count"))
 	em.call("record_battle_clear", 100, 3, {})
 	chk("no Gilded Hand: a cleared battle adds nothing to the bag's bonus gold", int((em.get("bonus_loot") as Dictionary)["gold"]) == 0)

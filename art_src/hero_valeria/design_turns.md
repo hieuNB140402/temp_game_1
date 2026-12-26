@@ -6,6 +6,7 @@ Hero thứ 4, hạng S, hai dạng. Dữ liệu của chủ dự án (`source/`)
 
 - Giữ từng ô pixel của ảnh. Từ 2026-12-25 (Task 20.90) một ô bằng ô của mọi hero (4,963 pt); trước đó nhỏ hơn 14%.
 - Kiếm dài, mũi vượt đỉnh đầu khi đứng thủ; không áo choàng, giữ tà quần. Bụng, eo, hông dùng chung một hình cho mọi dáng và liền nhau; giơ tay không hở nách.
+- Đầu và tóc thu còn 13 ô (ảnh gốc 15 ô, Task 20.173, 2026-12-26): `rig/tools/small_head.py` bớt nguyên hàng và cột, không phóng thu. Lưỡi kiếm giữ đủ bề rộng xuống tận chắn tay.
 - Trái, phải tính theo mắt nhân vật. Tay trái sau ngực vẽ đủ, không hở khi duỗi hay thu. Thân, eo và hông phải liền.
 - Động tác dứt khoát, có lực. Nhát bổ thường: tay và kiếm thẳng hàng; riêng nhát bổ khổng lồ của tuyệt kỹ thì kiếm trễ theo tay.
 - Hiệu ứng: lưỡi liềm mảnh và rõ, đi đúng đường kiếm, chỉ bắt đầu khi bắt đầu chém; không có "xương cá" trên người địch; chiêu thường không tối nền, tuyệt kỹ thì tối.
@@ -20,15 +21,15 @@ Hero thứ 4, hạng S, hai dạng. Dữ liệu của chủ dự án (`source/`)
 - Tất cả: `<venv python> -I art_src/hero_valeria/build.py <thư mục tạm> <project> [rig|fx]` ("parts 83 anims 21", 0 px lệch; cần numpy, scipy, Pillow).
 - `rig/tools/`: `figure.py` đọc ảnh từng ô, `cut_plan.py` chỗ cắt, `under.py` phần vẽ tiếp dưới bộ phận bên cạnh, `edits.py` phần vẽ thêm (tay giơ cao, `BODY`: bụng, eo, hông), `cells64.py` đọc ảnh lưới 64, `valeria_pose.py` bộ giải tư thế, `valeria_anims.py` các clip, `preview.py` xem thử không cần game.
 - `rig/tools/sword.py` vẽ kiếm cho cả hai dạng (`END`: chỗ dừng của từng hàng lưỡi). Trong thế thủ kiếm thấp hơn hình cũ 4,9 độ; `valeria_pose.py` tự xoay bù ở các tư thế khác,
-  nên clip và hiệu ứng vẫn tính theo đường kiếm cũ. Đổi kiếm thì chạy lại `fx/shades.py`, `fx/states.py`, `fx/rim.py`.
+  nên clip và hiệu ứng vẫn tính theo đường kiếm cũ. Đổi kiếm thì chạy lại `fx/shades.py`, `fx/states.py`.
 - Đơn vị: clip và hiệu ứng tính theo đơn vị 4,254 pt, một ô pixel là 7/6 đơn vị (`Z` trong `fx/fxkit.py`). `LARGER` trong `cuts.py`: 14 sheet vẽ to hơn 17% cho kiếm dài.
 - Avatar và hình cho poster: `portraits/make.py <avatar.png>`, rồi `art_src/ui_modes/{hero_cards,home_posters,archive_posters}.py`.
-- `fx/`: `states.py`, `cuts.py`, `rim.py` (60 khung/giây), `shades.py` nướng bóng né (chạy lại khi hình đổi).
+- `fx/`: `states.py`, `cuts.py`, `trial.py`, `ash.py` (60 khung/giây), `shades.py` nướng bóng né (chạy lại khi hình đổi).
 - Dạng Hắc Hóa: cùng khớp và clip, khác ảnh (`rig/dark/`, `forms` trong `rig.json`, `RigForm.gd`). Hiệu ứng đổi sang tím (`tones` trong `karma_fx.json`), hắc khí bốc sau lưng (`AbyssAura.gd`).
 - Cảnh chuyển dạng: `fx/abyss.py` (`<rig dựng xong> <out> [rise|burst]`): máu bị hút vào ngực, lửa liếm từ chân lên (giáp đổi theo rãnh `creep` của clip, phải khớp `LINE` trong `abyss.py`), lặng, nổ lúc 1,12 giây. `awake_veins` và `awake_pillar` không còn dùng.
 - Ảnh chiêu: `tools/rig/skill_art_shot.gd` rồi `art_src/ui_skill_tree/calm.py`. Icon trạng thái: `art_src/ui_icons/make_small.py`.
-- Âm thanh: `sound/owner_slash.py`, rồi `tools/audio/synth_valeria.py <out>`, rồi `tools/audio/wire_cues.py wire <out> --manifest tools/audio/valeria_cues.json`.
-  Mốc trong `valeria_cues.json` là thời gian thật, đã cộng các nhịp khựng khung. Mỗi chiêu có `"impact": "none"` để tắt tiếng trúng chung.
+- Âm thanh chiêu, đỡ và hét: `tools/audio/synth_valeria_skills.py` (Task 20.185). Bộ cũ `synth_valeria.py` cùng `valeria_cues.json` chỉ còn cho màn ra sân; không wire lại.
+  Mỗi chiêu có `"impact": "none"` để tắt tiếng trúng chung.
 - Quay thử: `tools/rig/valeria_shot.gd` (ui, half, skill, hold, sound).
 
 ## Màn ra sân (2026-12-25, Task 20.143)

@@ -21,13 +21,13 @@ Bản đầu: PLAN Task 20.72. **Làm lại toàn bộ: Task 20.75**, duyệt t�
 
 | Chiêu | Trạng thái | Hệ số | Trả lời (B: cả hai, P: chỉ đỡ, D: chỉ né) | Clip `rig/tools/`, hiệu ứng `fx/` |
 |---|---|---|---|---|
-| Bóng Săn, Hunting Shadow | Toàn Thực | 0.55 + 0.7 | B B | `syzareth_hunt.py`, `hunt.py` |
-| Đuôi Xuyên Bóng, Tail Through the Dark | cả hai | 0.4 + 0.45 + 0.7 | B B D | `syzareth_through.py`, `through.py` |
-| Nuốt Sáng, Devour the Light | cả hai | 0.4 + 0.4 + 0.75 | B B D | `syzareth_devour.py`, `devour.py` |
-| Đêm Khép Cánh, The Closing Night | Toàn Thực | 0.35 + 0.35 + 0.45 + 0.8 | B B B D | `syzareth_closing.py`, `closing.py` |
-| Hai Bàn Tay, The Two Hands | Song Thực | 0.35 + 0.35 + 0.4 + 0.5 + 0.7 | B D D B D | `syzareth_hands.py`, `hands.py`, `giant.py`, `claw.py` |
-| Hai Nửa, Two Halves | Song Thực | 0.35 + 0.35 + 0.4 + 0.45 + 0.75 | D B D B D | `syzareth_halves.py`, `halves.py`, `RigHalves` |
-| Nhật Nguyệt Hợp Thực, Syzygy | Song Thực | 0.25 x 5 + 0.35 + 1.2 | B x 6, D | `syzareth_eclipse.py`, `eclipse.py`, `skies.py`, `umbral.py`, `ending.py` |
+| Bóng Săn, Hunting Shadow | Toàn Thực | 0.55 + 0.7 | B B | `syzareth_hunt.py`, `shadow.py` |
+| Đuôi Xuyên Bóng, Tail Through the Dark | cả hai | 0.4 + 0.45 + 0.7 | B B D | `syzareth_through.py`, `pierce.py` |
+| Nuốt Sáng, Devour the Light | cả hai | 0.4 + 0.4 + 0.75 | B B D | `syzareth_devour.py`, `swallow_light.py` |
+| Đêm Khép Cánh, The Closing Night | Toàn Thực | 0.35 + 0.35 + 0.45 + 0.8 | B B B D | `syzareth_closing.py`, `fold_night.py` |
+| Hai Bàn Tay, The Two Hands | Song Thực | 0.35 + 0.35 + 0.4 + 0.5 + 0.7 | B D D B D | `syzareth_hands.py`, `grasp.py` |
+| Hai Nửa, Two Halves | Song Thực | 0.35 + 0.35 + 0.4 + 0.45 + 0.75 | D B D B D | `syzareth_halves.py`, `split_world.py`, `RigHalves` |
+| Nhật Nguyệt Hợp Thực, Syzygy | Song Thực | 0.25 x 5 + 0.35 + 1.2 | B x 6, D | `syzareth_eclipse.py`, `drain.py` |
 
 ## Số (mô phỏng, đã duyệt lại sau khi đổi chiêu)
 
@@ -37,6 +37,9 @@ Bản đầu: PLAN Task 20.72. **Làm lại toàn bộ: Task 20.75**, duyệt t�
 
 - Uy nghi: đứng thở thì hông và chân **không nhúc nhích**; trúng đòn chân không lùi; chết không ngã mà bị vầng hợp thực ở ngực nuốt, rồi mặt trăng rời mặt trời thành một hơi bình minh.
 - Không đi bộ. Đáng sợ nhờ tối và im lặng rồi vọt tới bất ngờ.
+- **Bảy chiêu từ Task 20.188 (2026-12-27):** chất cũ ở dòng dưới bị chê rối và giống nhau. Giờ chỗ hắn đánh là đen tuyệt đối với một đường sáng mảnh, còn chính khung cảnh bị kéo, xé, gập (`fx/bend.py`). Mỗi chiêu làm đúng một việc với nơi này; đòn lớn có hai khung hình không còn chút ánh sáng nào, rồi giữ lực khoảng một phần tư giây. Bóng khổng lồ là chính hình hắn nhuộm tối, không phải mảng phẳng.
+  Bẫy đã gặp: dòng hiệu ứng bắt đầu sau đòn sẽ mất nếu đòn bị đỡ; lớp `"over"` phải nằm trên hero (`RigForm._over`); vệt ngang qua khe trông như cái thang; nét vẽ dài bằng không đổ màu kín bảng.
+  `hunt.py`, `through.py`, `devour.py`, `closing.py`, `hands.py`, `halves.py`, `eclipse.py` nay chỉ còn là đồ nghề cho bảy file mới; `umbral.py` và `skies.py` còn vẽ cảnh gục. Tiếng: `tools/audio/synth_syzareth_skills.py`.
 - Chất hiệu ứng: **bóng tối nuốt ánh sáng** (`umbra.py`): khoảng hư không có sao và tinh vân, viền cháy một phía. Mỗi trạng thái một màu. Không bị cắt bởi cạnh khung vuông.
 - Đề tài là nhật thực và nguyệt thực, **không phải con mắt** (đã bỏ hết mắt lớn mắt nhỏ ở Syzygy, lúc gục và trong truyện; chỉ còn mắt của chính cái sọ hắn trong Đêm Khép Cánh).
 - Phần thân phải giống ảnh (đuôi trong Đuôi Xuyên Bóng dùng da và ngọn lửa của ảnh) và không bao giờ rời thân (cánh lớn mọc từ vai, mỗi bên một cánh).
@@ -47,7 +50,7 @@ Bản đầu: PLAN Task 20.72. **Làm lại toàn bộ: Task 20.75**, duyệt t�
 - `build.sh <python có numpy, scipy, Pillow> <thư mục nháp> [project]`: cắt, rig, mọi tấm hiệu ứng, nén, chép vào game, ghi `attacks` vào `data/enemies.json` (`fx/wire.py`, nơi giữ nhịp, hệ số và hiệu ứng của từng đòn).
 - Đổi hình thì chạy `clean.py` rồi `twin.py` trước. Đường xé đôi của Hai Nửa nằm trong `assets/shaders/rig_half.gdshader` (`seam`), phải khớp với `twin.py`.
 - Tấm nào có `forms: true` thì có bản thứ hai `<tên>_twin`.
-- Âm: `tools/audio/synth_syzareth.py` với `syzareth_cues.json`; bản thu ở `sound/` và `art_src/enemy_sounds/`. Đổi clip thì chỉnh lại cue.
+- Âm bảy chiêu: `tools/audio/synth_syzareth_skills.py <out> wire <project> [only <chiêu>]`; dáng, đổi dạng, ra sân: `synth_syzareth.py`. Đừng nối lại `syzareth_cues.json`, nó đưa tiếng chiêu cũ về. Bản thu ở `sound/` và `art_src/enemy_sounds/`. Đổi clip thì chỉnh lại cue.
 - Chụp: `tools/rig/syzareth_attack_shot.gd` và các script cùng tên. Test: `tests/test_syzareth.gd`.
 
 ## Ra sân (Task 20.149, 2026-12-25): Hai lần bước qua nhật thực, 4,8 giây

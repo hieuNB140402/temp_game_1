@@ -106,6 +106,14 @@ func test_data() -> void:
 			for f: Variant in (h as Dictionary).get("fx", []):
 				if (f as Dictionary).has("id"): sheets.append(str((f as Dictionary)["id"]))
 	chk("every effect sheet he names is there (%d)" % sheets.size(), sheets.all(func(s: String) -> bool: return FileAccess.file_exists(s + "/sheet.json") and ResourceLoader.exists(s + "/sheet.png")))
+	var iron: Array = []   # the iron of his gate: the bars behind the hero only when a thrust lands, the gate comes down however the chop is answered
+	for a: Variant in e["attacks"]:
+		for h: Variant in (a as Dictionary)["hits"]:
+			for f: Variant in (h as Dictionary).get("fx", []):
+				var id: String = str((f as Dictionary).get("id", "")).get_file()
+				if id == "iron_out": iron.append(str((f as Dictionary).get("on", "")) == "HIT" and bool((f as Dictionary).get("behind", false)))
+				elif id == "iron_gate" or id == "iron_fence": iron.append(bool((f as Dictionary).get("stays", false)))
+	chk("his blows are the iron of his gate %s" % str(iron), iron == [true, true, true, true])
 	chk("the kit's states are there", ["idle", "hurt", "stagger", "stunned", "hurt_stunned", "recover", "defeated"].all(func(n: String) -> bool: return anims.has(n)))
 	chk("the hero's pixel size: 6 rig px an art pixel at 0.8271", int(rig.get("grid", 0)) == 6 and is_equal_approx(float(rig.get("display", 0.0)), 0.8271))
 	var reach_ok: bool = (e["attacks"] as Array).all(func(a: Variant) -> bool: return int((a as Dictionary).get("reach", 0)) == 320)

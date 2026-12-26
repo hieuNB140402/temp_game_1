@@ -34,7 +34,9 @@ class Frame:
     def disc(self, cx, cy, r, col, sy=1.0) -> None: self.put((self.x - cx) ** 2 + ((self.y - cy) / sy) ** 2 <= r * r, col)
 
     def line(self, x0, y0, x1, y1, w0, w1, col) -> None:
-        d = max(1e-6, math.hypot(x1 - x0, y1 - y0)); ux, uy = (x1 - x0) / d, (y1 - y0) / d; t = ((self.x - x0) * ux + (self.y - y0) * uy) / d
+        d = math.hypot(x1 - x0, y1 - y0)
+        if d < 0.01: return   # a stroke with no length has no side: it would fill the whole frame
+        ux, uy = (x1 - x0) / d, (y1 - y0) / d; t = ((self.x - x0) * ux + (self.y - y0) * uy) / d
         self.put((t >= 0) & (t <= 1) & (np.abs(-(self.x - x0) * uy + (self.y - y0) * ux) <= (w0 + (w1 - w0) * t) / 2.0), col)
 
     def poly(self, pts, col) -> None:

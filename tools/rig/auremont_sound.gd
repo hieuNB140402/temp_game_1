@@ -85,7 +85,7 @@ func _run() -> void:
 				await _wait(520 if p[0] == "death" else 500)
 			_:
 				await _attack(p[0], p[1].split("/") if p.size() > 1 else PackedStringArray(["HIT"]))
-				await _wait(42)
+				await _wait(80)
 		print("CUT ", pick, " ", a, " ", Engine.get_process_frames())
 		sc.queue_free()
 		await _wait(3)

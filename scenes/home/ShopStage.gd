@@ -59,10 +59,7 @@ func _init() -> void:
 		a.pressed.connect(turned.emit.bind(dir))
 		add_child(a)
 		_arrows.append(a)
-		var d: TextureRect = ArchiveArt.dot(a, false)
-		d.set_anchors_preset(Control.PRESET_CENTER_TOP)   # above the arrow, not on it
-		d.offset_left = -20.0; d.offset_top = -46.0; d.offset_right = 20.0; d.offset_bottom = -6.0
-		dots.append(d)
+		dots.append(RedDot.on(a, false))
 	strip = ShopResultStrip.new()
 	strip.visible = false
 	add_child(strip)

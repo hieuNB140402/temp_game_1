@@ -58,7 +58,7 @@ func _ready() -> void:
 		cell.set_empty(slot)
 		add_child(cell)
 		gear[slot] = cell
-		gear_dots[slot] = corner_dot(cell, false)
+		gear_dots[slot] = RedDot.on(cell, false)
 	relics = RelicSlots.new()
 	relics.add_theme_constant_override("separation", int(GAP))
 	add_child(relics)
@@ -138,13 +138,6 @@ func set_hero(hero: Dictionary, locked: bool, stats: Dictionary = {}, skills: in
 	skills_btn.sub_label.text = "%d / %d" % [skills, slots]
 	if not locked: _level_bar.show_xp(HeroLevels.progress(hid))
 	_relayout()
-
-
-## The red dot on the corner of a slot: free, though the player owns something for it.
-static func corner_dot(on: Control, lit: bool) -> TextureRect:
-	var d: TextureRect = ArchiveArt.dot(on, lit)
-	d.offset_left = -38.0; d.offset_top = -6.0; d.offset_right = 6.0; d.offset_bottom = 38.0
-	return d
 
 
 ## `items` maps a slot to the item in it ({} when free); `bag` is everything the player owns.

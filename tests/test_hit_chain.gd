@@ -90,6 +90,8 @@ func _every_skill() -> void:
 			fresh(hero)
 			cast(sk, 4000)
 			chk("%s: one long step lands them all" % id, hits.size() == int(sk["hits"]) and hp - int(hits.back()[6]) == sum)
+	var uneven: Dictionary = {"hits": 2, "hitShare": [40, 100]}
+	chk("a blow's weight: hitShare, else even shares", is_equal_approx(SkillEffects.part(uneven, 0), 40.0 / 140.0) and is_equal_approx(SkillEffects.part(uneven, 1), 100.0 / 140.0) and is_equal_approx(SkillEffects.part({"hits": 4}, 2), 0.25))
 	chk("29 skills of several blows (%d)" % seen, seen == 29)
 
 

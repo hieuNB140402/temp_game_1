@@ -1,4 +1,4 @@
-"""The Half-Given's data, written into <project>/data (enemies.json, karma_fx.json). Usage: python wire.py <project>"""
+"""The Half-Given's data, written into <project>/data (enemies.json, karma_fx.json). Usage: python wire.py <project> The effect rows of the attacks here are the first ones (2026-12-26): run tools_port/wire_fx.py <project> loose blood finish after it."""
 import json
 import sys
 from pathlib import Path

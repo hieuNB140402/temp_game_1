@@ -4,6 +4,8 @@ extends Control
 
 const REST: float = 0.08   # how far the picture's foot stands below the middle of the plinth's top
 
+var wide: float = 0.6   # the picture and its plinth, as a share of the width
+
 var _glow: TextureRect
 var _back: HomeScenery
 var _pic: TextureRect
@@ -42,7 +44,7 @@ func _rect(tex: Texture2D) -> TextureRect:
 
 ## `glow`: its colour and strength (the alpha).
 func show_picture(icon: String, glow: Color) -> void:
-	_pic.texture = UiKit.big_icon(icon)
+	_pic.texture = null if icon.is_empty() else UiKit.big_icon(icon)   # "": the board stands something of its own there
 	_glow.modulate = glow
 
 
@@ -53,7 +55,7 @@ func _place() -> void:
 	if not is_node_ready() or size.y < 60.0: return   # the plinth builds itself in the tree
 	var foot: float = size.y * 0.26                   # the plinth's body below the middle of its top
 	var feet := Vector2(size.x * 0.5, size.y - foot)
-	var side: float = minf(feet.y / (1.0 - REST), size.x * 0.6)
+	var side: float = minf(feet.y / (1.0 - REST), size.x * wide)
 	var none: Array[Vector2] = []
 	for s: HomeScenery in [_back, _front]: s.place(feet, side / 220.0, none)
 	_set_box(_pic, Rect2(feet.x - side * 0.5, feet.y - side * (1.0 - REST), side, side))

@@ -227,6 +227,7 @@ func _prepare_run() -> void:
 	var heroes: Array = d["roster"]["unlockedHeroes"]
 	d["roster"]["selectedHeroId"] = str(heroes[rng.randi() % heroes.size()])
 	d["progression"]["selectedChapter"] = 1 + rng.randi() % 5
+	if rng.randf() < 0.75: d["torches"] = Torches.fresh()   # else a run may find none left: the board of the Torches, its ad or its X
 	d["progression"]["selectedStage"] = 1 + rng.randi() % (10 if int(d["progression"]["selectedChapter"]) == 1 else 5)
 	var stm: Node = _n("SkillTreeManager")
 	var hid: String = str(d["roster"]["selectedHeroId"])

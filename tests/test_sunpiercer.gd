@@ -104,11 +104,25 @@ func test_data() -> void:
 			for f: Variant in hit["fx"]:
 				var fx: Dictionary = f as Dictionary
 				if fx.has("id"): sheets_ok = sheets_ok and FileAccess.file_exists(str(fx["id"]) + "/sheet.json")
-				if fx.has("at"): points_ok = points_ok and (str(fx["at"]).begins_with("hero_") or pts.has(str(fx["at"])))
+				if fx.has("at"): points_ok = points_ok and (str(fx["at"]).begins_with("hero_") or str(fx["at"]) == "cut" or pts.has(str(fx["at"])))
 	chk("multipliers 1.0, 0.5 + 0.7, 3 x 0.3 + 1.0 %s" % str(mults), mults == [1.0, 0.5, 0.7, 0.3, 0.3, 0.3, 1.0])
 	chk("the returning arrow and the black sun can only be dodged", parry == [true, true, false, true, true, true, false])
 	chk("every clip has a hit time, every hit can be dodged", clips_ok)
 	chk("every effect sheet and rig point exists", sheets_ok and points_ok)
+	# one arrow from the bow to its end: past the hero, and taken over where the blow was settled, it keeps its way, its speed and its angle
+	var opts: Dictionary = {"to": Vector2(-100, 20), "travel": 0.2, "rot": 7.0}
+	HeroEdge.past({"past": 0.1}, Vector2.ZERO, opts)
+	chk("a throw flies on as fast as it came", (opts["to"] as Vector2).is_equal_approx(Vector2(-150, 30)) and is_equal_approx(float(opts["travel"]), 0.3))
+	var arrow: Node2D = Node2D.new()
+	root.add_child(arrow)
+	var edge: HeroEdge = HeroEdge.new()
+	HeroEdge.mark(arrow, Vector2.ZERO, opts)
+	arrow.global_position = Vector2(-120, 24)
+	edge.cut(arrow)
+	var on: Dictionary = {}
+	edge.carry({"go": 0.4}, edge.cut_at, on)
+	chk("and what takes it over starts there, same speed, same angle", edge.cut_at.is_equal_approx(Vector2(-120, 24)) and (on["to"] as Vector2).is_equal_approx(Vector2(-320, 64)) and is_equal_approx(float(on["rot"]), 7.0))
+	arrow.free()
 	var raw: String = JSON.stringify(rig) + FileAccess.get_file_as_string("res://data/karma_fx.json") + JSON.stringify(e)
 	var idle_sheets: Array = Array(DirAccess.get_directories_at("res://assets/sprites/vfx/" + ID)).filter(func(n: String) -> bool: return not raw.contains(n))
 	chk("no sheet in his folder is unused (FxWarm opens them all) %s" % str(idle_sheets), idle_sheets.is_empty())
@@ -123,7 +137,7 @@ func test_words() -> void:
 	var clips: Dictionary = snd.get("clips", {}) as Dictionary
 	chk("every clip but the still ones has sounds", ["atk_sshot", "atk_shome_1", "atk_shome_2", "atk_ssky_1", "atk_ssky_2", "hurt", "hurt_stunned", "stagger", "recover", "defeated"].all(func(c: String) -> bool: return clips.has(c)))
 	var events: Dictionary = snd.get("events", {}) as Dictionary
-	chk("so has an arrow that burns in him, one in the stone, and the black sun", events.has("arrowBurst") and events.has("arrowStone") and events.has("sunBurst"))
+	chk("so has an arrow that burns in him, one in the stone, and the black sun", ["arrowBurst", "arrowStone", "arrowThrough", "arrowDrawn", "sunBurst"].all(func(k: String) -> bool: return events.has(k)))
 	var table: Dictionary = _json("res://data/i18n/vi_archive.json")
 	var parts: Array = (ArchiveBook.monster(ID) as Dictionary).get("parts", []) as Array
 	chk("his ARCHIVE page: three parts, all in Vietnamese, and a portrait", parts.size() == 3 and parts.all(func(p: Variant) -> bool:

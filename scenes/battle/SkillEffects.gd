@@ -65,6 +65,16 @@ static func prepare(skill: Dictionary, hp: int, max_hp: int, enemy_hp: int, enem
 	return out
 
 
+## Blow i's part (0 to 1) of what a skill is worth: even, or by its "hitShare" weights ([40, 100]: the second blow is the heavy one).
+static func part(skill: Dictionary, i: int) -> float:
+	var n: int = maxi(1, int(skill.get("hits", 1)))
+	var w: Array = skill.get("hitShare", []) as Array
+	if w.size() != n: return 1.0 / float(n)
+	var sum: float = 0.0
+	for v: Variant in w: sum += float(v)
+	return float(w[i]) / sum
+
+
 ## Applies self buff and self statuses of a cast skill. Mutates `stats`, `buffs` and `player_statuses`.
 static func on_cast(skill: Dictionary, stats: Dictionary, buffs: Array, player_statuses: Array) -> void:
 	for st: Variant in skill.get("selfStatus", []):

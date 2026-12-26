@@ -260,7 +260,7 @@ static func earned() -> Dictionary: return (store()["earned"] as Dictionary).dup
 ## "+300 GOLD  •  +12 STONES  •  +40 GEMS  •  +1 SPECIAL KEY  •  RELIC"
 static func reward_text(rew: Dictionary) -> String:
 	var parts: Array[String] = []
-	for it: Array in [["gold", "GOLD"], ["upgradeStones", "STONES"], ["gems", "GEMS"], ["goldenKeys", "SPECIAL KEY"]]:
+	for it: Array in [["gold", "GOLD"], ["upgradeStones", "STONES"], ["hellEmber", "HELL EMBER"], ["gems", "GEMS"], ["goldenKeys", "SPECIAL KEY"]]:
 		if int(rew.get(it[0], 0)) > 0: parts.append("+%d %s" % [int(rew[it[0]]), Loc.t(str(it[1]))])
 	if rew.has("relicId"): parts.append(Loc.t("RELIC: %s") % Loc.up(str(RelicVault.def(str(rew["relicId"])).get("name", ""))))
 	elif bool(rew.get("relic", false)): parts.append(Loc.t("A RELIC"))

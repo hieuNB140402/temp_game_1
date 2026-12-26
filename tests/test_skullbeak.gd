@@ -118,6 +118,17 @@ func test_data() -> void:
 	chk("every hit has its own clip with a hit time", clips_ok)
 	chk("the clips of a combo follow each other without a gap", chain_ok)
 	chk("every effect sheet and rig point exists", sheets_ok and points_ok)
+	var far: Array = []   # Feather Fan is thrown from the air, far off, so that he sees the feather come (Task 20.182): the bird's place as it leaves, and how long it flies
+	var seen: Array = []
+	for at: Variant in (e["attacks"] as Array):
+		if str((at as Dictionary)["id"]) != "atk_skullbeak_fan": continue
+		for h: Variant in (at as Dictionary)["hits"]:
+			for f: Variant in (h as Dictionary)["fx"]:
+				if not str((f as Dictionary).get("id", "")).ends_with("_front"): continue
+				seen.append(-float((f as Dictionary)["t"]))
+				for q: Variant in (h as Dictionary).get("path", []):
+					if float((q as Array)[0]) >= float((f as Dictionary)["t"]): far.append(float((q as Array)[1])); break
+	chk("the feather leaves from far off %s and is seen coming %s" % [far, seen], far.size() == 2 and far.min() > 640.0 and seen.min() > 0.4)
 	chk("a blow that lands and a blow that is parried look different on every hit", outcomes)
 	test_path(attack(fsm, DIVE)["hits"] as Array)
 	chk("the states are there", ["idle", "hurt", "stagger", "stunned", "hurt_stunned", "recover", "defeated"].all(func(n: String) -> bool: return anims.has(n)))

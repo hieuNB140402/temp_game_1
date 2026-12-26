@@ -12,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import cut_parts as cp  # noqa: E402
 import given_anims  # noqa: E402
 import given_pose as pp  # noqa: E402
+import matte  # noqa: E402
 
 G, SIZE, DISPLAY = 4, 1000, 0.775           # 300 pt from the soles to the crown, 340 to the horns
 ANCHOR, FEET = (500, 860), (63.0, 119.0)
@@ -30,9 +31,9 @@ JOINTS = {"ground": ("", FEET), "hip": ("", (61.0, 78.0)), **{n: (p, j) for n, (
 GONE = np.zeros((128, 128, 4), np.uint8)                                                      # heat 4: the sword is no more (it falls apart as he dies)
 
 
-def drawings(n: str, z: int, a: np.ndarray) -> list:
+def drawings(n: str, z: int, a: np.ndarray, raw: np.ndarray) -> list:
     """(name, z, picture) of every drawing of a part: as drawn, glowing, the blade out of the fire, and the sword arm again in front of him."""
-    o = [(n, z, a)] + [(f"{n}_h{k}", z, cp.lit(a, k, n)) for k in (1, 2, 3) if n in cp.HOT] + [(f"{n}_t{k}", z, cp.hot_blade(a, k)) for k in (1, 2, 3) if n == "sword"] + [("sword_t4", z, GONE)] * (n == "sword") + [(f"sword_t{k}", z, cp.in_him(a, v)) for k, v in cp.IN_HIM if n == "sword"]
+    o = [(n, z, a)] + [(f"{n}_h{k}", z, cp.lit(a, k, n)) for k in (1, 2, 3) if n in cp.HOT] + [(f"{n}_t{k}", z, cp.hot_blade(raw, k)) for k in (1, 2, 3) if n == "sword"] + [("sword_t4", z, GONE)] * (n == "sword") + [(f"sword_t{k}", z, cp.in_him(raw if v else a, v)) for k, v in cp.IN_HIM if n == "sword"]
     return o + [(m + "_f", z + (70 if m[:7] == "sword_t" and int(m[7:]) > 4 else 40), p) for m, _, p in o if n in cp.FRONT]      # turned on himself it lies over his own arm
 
 
@@ -44,13 +45,13 @@ def solver(pics: dict, parts: dict) -> pp.Rig:
 
 def main() -> None:
     src, out = Path(sys.argv[1]), Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True)
-    a = cp.load(src); pics = cp.cut(a)[1]; print("rest pose vs the owner's picture: %d px off" % int((np.abs(cp.rest(pics).astype(int) - a).max(-1) > 0).sum()))
+    a = cp.load(src); lab, was, _ = cp.cut(a); a = matte.grade(a, lab == cp.NAMES.index("sword")); pics = cp.cut(a)[1]; print("rest pose vs the owner's picture: %d px off" % int((np.abs(cp.rest(pics).astype(int) - a).max(-1) > 0).sum()))
     Image.new("RGBA", (4, 4)).save(out / "ground.png"); parts = []
     for i, n in enumerate(["ground", "hip"] + cp.Z):
         par, joint = JOINTS[n]; z = i * 2 - 26
         if n not in pics: parts.append({"name": n, "texture": "ground.png", "z": 0, "parent": par, "pivot": to_rig(*joint), "origin": to_rig(*joint)}); continue
         ys, xs = np.nonzero(pics[n][..., 3]); box = (slice(ys.min(), ys.max() + 1), slice(xs.min(), xs.max() + 1)); org = to_rig(int(xs.min()), int(ys.min()))
-        for m, z, whole in drawings(n, i * 2 - 26, pics[n]):
+        for m, z, whole in drawings(n, i * 2 - 26, pics[n], was[n]):
             c = whole[box]; k = m != n; m.endswith("_f") or Image.fromarray(np.repeat(np.repeat(c, G, 0), G, 1)).save(out / f"{m}.png")
             parts.append({"name": m, "texture": f"{m.removesuffix('_f')}.png", "z": z, "parent": n if k else par, "pivot": to_rig(*joint), "origin": org})
     done, left = [], list(parts)   # parents first (CutoutRig joins them in four passes only); z stays the drawing order

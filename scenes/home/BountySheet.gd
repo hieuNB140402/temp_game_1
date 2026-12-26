@@ -77,7 +77,8 @@ func _paper(b: Dictionary) -> Button:
 		pic(p, "check", 220.0, Vector2(138.0, 160.0))
 		tone(p, Color(0.5, 0.47, 0.46))
 	else:
-		pay_row(p, b["reward"] as Dictionary, 26, Rect2(70.0, 354.0, 350.0, 60.0))
+		var many: bool = (b["reward"] as Dictionary).size() > 3   # Hard pays four things: smaller chips, closer together
+		pay_row(p, b["reward"] as Dictionary, 20 if many else 26, Rect2(70.0, 354.0, 350.0, 60.0)).add_theme_constant_override("separation", 4 if many else 10)
 		go(p, "BountyFight_%d" % i, "FIGHT", "primary", Rect2(74.0, 654.0, 348.0, 104.0), 40, func() -> void: started.emit(i)).disabled = not BountyRun.can_start(i)
 	return p
 

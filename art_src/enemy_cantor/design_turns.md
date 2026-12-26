@@ -22,11 +22,13 @@ và tay trái. Ảnh `legs` cho đủ chân và lót áo choàng, ảnh `robe` c
 
 ## Hiệu ứng (60 khung/giây, một ô là một điểm ảnh của hero, `px` 4.96)
 
-- `<venv python> -I fx/<tên>.py source <vfx dir> [tên tấm]`: `tide.py` (trăng trên trượng, vũng nước, giọt nước), `tide_states.py` (trúng đòn, choáng, đứng dậy, chết), `tide_wave.py` (Triều Dâng), `undertow.py` (Sóng Rút), `moontide.py` (Nguyệt Triều; trăng và biển 30 khung/giây).
-- Rồi nén: `<venv python> -I fx/pack.py <vfx dir>` (79 MB còn 6 MB khi mở). Đổi cỡ một tấm thì phải `--import` lại, không thì khung bị cắt sai.
-- Đòn không đỡ được phân định trễ khoảng 0,17 giây sau `impactTimeMs`: ngọn sóng treo trên đầu hero tới lúc đó, tiếng vỡ đi theo `event`.
+- Ba chiêu (Task 20.183, 2026-12-27) là nước mô phỏng: `sea.py` (hạt nước và cách vẽ), `breaker.py` (con sóng: dáng vẽ tay tới lúc đổ, rồi thả cho mô phỏng). `<venv python> -I fx/<tên>.py <vfx dir> [tên tấm]`: `waves.py` (Triều Dâng, hai sóng nhỏ của Nguyệt Triều), `ebbing.py` (Sóng Rút), `moonfall.py` (Nguyệt Triều). Mỗi con sóng mất vài giây.
+- Trạng thái: `<venv python> -I fx/<tên>.py source <vfx dir> [tên tấm]`: `tide.py` (trăng trên trượng, vũng nước, giọt nước), `tide_states.py` (trúng đòn, choáng, đứng dậy, chết). `tide_wave.py` chỉ còn phục vụ `flood.py`.
+- Rồi nén: `<venv python> -I fx/pack.py <vfx dir>`. Đổi cỡ một tấm thì phải `--import` lại, không thì khung bị cắt sai.
+- Nước đổ xuống hero 0,06 giây sau `impactTimeMs`, đúng lúc mất máu (`test_cantor` giữ điều này). Tấm phải tan hết trước mép của nó: xem lại trên màn 900 x 960 (`fade` trong `breaker.py`).
+- Gu của chủ dự án: biển đêm thật, nặng, bạc ánh trăng; bụng sóng tối, bọt rách; trăng là khối cầu có vành bạc mờ, không phải đĩa phẳng gắn gai.
 
-Âm: `tools/audio/cantor_cues.json` + `synth_cantor.py` (18 âm, nước CC0 ở `sound/`). Quay demo: `tools/rig/cantor_*_shot.gd`, phim có tiếng `tools/rig/enemy_sound.gd`. Demo đã duyệt: `build/demo/black_tide/`.
+Âm: `tools/audio/cantor_cues.json` + `synth_cantor.py` (trạng thái và lúc xuất hiện, nước CC0 ở `sound/`); ba chiêu: `synth_cantor_skills.py` (`btv_*`). Quay demo: `tools/rig/cantor_*_shot.gd`, phim có tiếng `tools/rig/enemy_sound.gd`. Demo đã duyệt: `build/demo/black_tide/`.
 
 ## His entrance (Task 20.145, approved 2026-12-25)
 Clip `enter`, 1.3 s, `rig/tools/cantor_enter.py`: `far(t)`, `tall(t)` say where the wave is and how high; the clip, the path and the sheets all read them. `fx/flood.py <source dir> <vfx dir>`, then `pack.py`: `enter_wave` (in front of him, he stands on it) and `enter_wall` (behind him, a tone darker).

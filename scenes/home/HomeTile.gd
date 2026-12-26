@@ -18,7 +18,6 @@ var _at: int = 0
 func _init(id: String) -> void:
 	name = "%sBtn" % id.capitalize()
 	focus_mode = Control.FOCUS_NONE
-	clip_contents = true
 	_at = ORDER.find(id)
 	ButtonKit.set_faces(self, "slate")
 	_poster = ModePoster.new().cut(SHEET, CELL, 2, _at)
@@ -36,7 +35,7 @@ func _init(id: String) -> void:
 	note.position = Vector2(14.0, 14.0)
 	note.visible = false
 	add_child(note)
-	dot = ArchiveArt.dot(self, false)
+	dot = RedDot.on(self, false)
 
 
 func _ready() -> void:

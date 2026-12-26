@@ -2,9 +2,9 @@ class_name VeyrathNightfallHud
 extends Node
 ## The battle screen's side of Veyrath's Đêm Tàn Cánh Rách (VeyrathNightfall; data/enemies.json atk_veyrath_nightfall). From the attack's data:
 ##   attack "darkSky": b      while it runs the sky goes dark: the arena's background and atmosphere dim to violet black (brightness b)
-##   hit "heartbeat": [t...]  a red pulse of the dark sky t s from the hit's impact (the opener's heavy heartbeat)
+##   hit "heartbeat": [t...]  a dark red pulse of the dark sky t s from the hit's impact (the opener's heavy heartbeat)
 ##                            and with "skyWings": true his own wings grow over the arena, behind the fighters (VeyrathWings), and shrink back when it is over
-##   hit "blaze": {"at", "from", "to"}   a star burns on that rig point (the scythe's gem) from..to s around the impact
+##   hit "blaze": {"at", "from", "to"}   the dark winds itself up on that rig point (the scythe's gem) from..to s around the impact
 ##   hit "shots": [{"id", "from": [points], "arrive", "travel", "px", "n", "gap", "spread", "aim"}]   kit sheets flying from rig points to
 ##                            the hero's chest, the last arriving `arrive` s from the impact: the knot of souls the gem throws
 ##                            (n volleys `gap` s apart, alternating the points; "aim": turned to fly head first)
@@ -16,7 +16,7 @@ extends Node
 
 const CHEST: Vector2 = Vector2(0.0, -190.0)
 const SKY_TINT: Color = Color(0.62, 0.5, 0.82)
-const MARK: String = "res://assets/sprites/vfx/enemy_veyrath/tu_khi_mark"
+const MARK: String = "res://assets/sprites/vfx/enemy_veyrath/gy_mark"
 
 var hud: BattleHUD
 var fsm: BattleFSM
@@ -116,7 +116,7 @@ func _pulse(col: Color, up: float, down: float) -> void:
 
 
 func _beat() -> void:
-	_pulse(_tint.lerp(Color(0.62, 0.16, 0.5), 0.45), 0.05, 0.24)
+	_pulse(_tint.lerp(Color(0.40, 0.10, 0.22), 0.5), 0.05, 0.24)
 	EnemyFxKit.shake(hud, 4.0, 0.1)
 
 
@@ -140,10 +140,10 @@ func _shot(d: Dictionary, k: int, travel: float) -> void:
 
 
 func _split() -> void:
-	if is_instance_valid(_wings): FxFlip.play(_world(), "res://assets/sprites/vfx/enemy_veyrath/night_souls", _wings.global_position, {"px": 4.96, "z": 34})
+	if is_instance_valid(_wings): FxFlip.play(_world(), "res://assets/sprites/vfx/enemy_veyrath/ne_souls", _wings.global_position, {"px": 4.96, "z": 34})
 	_end_wings(true)
-	_pulse(_tint.lerp(Color(1.0, 0.6, 0.9), 0.5), 0.04, 0.4)   # the sky lights up as it splits
-	get_tree().create_timer(0.05).timeout.connect(func() -> void: VfxKit.flash(hud, Color(0.98, 0.8, 0.92, 0.3), 0.14))
+	_pulse(_tint.lerp(Color(0.72, 0.64, 0.78), 0.5), 0.04, 0.4)   # the sky lights up as it splits
+	get_tree().create_timer(0.05).timeout.connect(func() -> void: VfxKit.flash(hud, Color(0.86, 0.80, 0.88, 0.26), 0.14))
 
 
 func _raise_wings(serial: int) -> void:

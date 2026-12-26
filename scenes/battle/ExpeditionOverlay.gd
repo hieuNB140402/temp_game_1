@@ -215,7 +215,7 @@ func _show_event_modal(is_rest_only: bool) -> void:
 
 func _show_contract_modal(_role: String) -> void:
 	var sign_it: Callable = func(cid: String) -> void: _em().call("set_active_contract", cid); _launch_battle_node(_em().call("get_current_node"))
-	_sheet.deal("BLOOD CONTRACT", PickBook.contracts(get_tree().root.get_node("DataManager").call("get_expedition_contracts"), sign_it), [] as Array[Control], true)
+	_sheet.deal("BLOOD CONTRACT", PickBook.contracts(StagePay.contracts(get_tree().root.get_node("DataManager").call("get_expedition_contracts") as Array, bool(_em().call("pays_first"))), sign_it), [] as Array[Control], true)
 
 func _step_to_next_node() -> void:
 	if _pending_ad.begins_with("blessing_"): _pending_ad = ""   # a late reroll reward must not reopen the cards on the next node

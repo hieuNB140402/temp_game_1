@@ -1,10 +1,11 @@
 """Skyfall Dive's effects: python -I dive.py <rig dir> <out dir> [names]. Every sheet's origin is the hero's chest; the bird is where
 skyfall_dive.cross() has carried it, so a streak lies on the claw's real way.
-  dive1_wake, dive2_wake     the air torn by the claws as they come through
-  dive1_hit, dive2_hit       three tears and dark blood (only when it lands); dive1_parry, dive2_parry: feathers beaten out of it
-  dive_fall                  three long threads of air behind the stab
+  dive1_wake, dive2_wake     long threads behind the claws, on their real way, as they come through
+  dive1_hit, dive2_hit       ragged claw marks, down and dark blood (only when it lands); dive1_parry, dive2_parry: feathers beaten out of it
+  dive_fall                  the stab's wake: threads of air, and a long band of black feathers it sheds on its way, which sinks slowly
+  ring_back, ring_front      feathers driven into the stones round the hero like nails, behind him and before him; they shiver, stand, and fall to scraps
   dive_crack, dive_stones    the stones split where the beak goes in; slabs jump
-  dive3_hit, dive3_parry"""
+  dive3_hit, dive3_out       the beak goes in: one deep tear; behind him down and blood burst out of his back; dive3_parry"""
 import math
 import sys
 from pathlib import Path
@@ -17,6 +18,7 @@ import flight as fl  # noqa: E402
 import skullbeak_pose as vp  # noqa: E402
 import skyfall_dive as sd  # noqa: E402
 from flight import FLOOR, FPS, PX, Body  # noqa: E402
+from nail import Down, nail, tear, threads  # noqa: E402
 from plume import COAL, DUST, INK, NIGHT, SHEEN, SLATE, Pic, save, smoke_tex  # noqa: E402
 
 OUT = Path(sys.argv[2])
@@ -40,29 +42,43 @@ class World(Body):
 BIRD = World(sys.argv[1])
 
 
+TOES = ((-54, 27), (-44, 2), (-30, -15))
+
+
 def wake(k: int) -> None:
-    hit, fr = sd.IMPACT[k], []
-    for i in range(int(0.36 * FPS)):
-        p, t = Pic(130, 110), hit - 0.10 + i / FPS
-        for n, (a, b) in enumerate((("l0", "l1"),) if k == 0 else (("l0", "l1"), ("r0", "r1"))):
-            fl.wake(p, BIRD, str(k), t, a, b, (50, 60), tail=0.10, seed=5 + 2 * n + k, lo=-0.5, since=hit - 0.10, until=hit + 0.14)
-        fr.append(p)
-    save(OUT, "dive%d_wake" % (k + 1), fr, FPS, (50, 60))
+    """Each talon draws its own thread, from the height it came from through him and out."""
+    h, fr = sd.IMPACT[k], []; feet = ("foot_l",) if k == 0 else ("foot_l", "foot_r"); dn = Down(24 + k, 5 + 2 * k, (-60, 60), (10, 70), (3.5, 7.0), (0.4, 0.7), (0.02, 0.14), 8)
+    for i in range(int(0.62 * FPS)):
+        p, t = Pic(150, 130), h - 0.10 + i / FPS; e = min(t - 0.004, h + 0.10)
+        for f, foot in enumerate(feet):
+            for n, toe in enumerate(TOES):
+                b = max(h - 0.17, t - 0.13 + 0.012 * n + max(0.0, t - h - 0.1) * 0.3)
+                if e - b > 0.015: threads(p, [([(60 + x, 70 + y) for x, y in (BIRD.at(k, b + (e - b) * m / 15, foot, toe) for m in range(16))], (2.0, 1.6, 1.2)[n])])
+        x, y = BIRD.at(k, h, "torso", (0.0, 0.0)); dn.draw(p, 60 + x, 70 + y, i / FPS, 70 + FLOOR); fr.append(p)
+    save(OUT, "dive%d_wake" % (k + 1), fr, FPS, (60, 70))
+
+
+MARKS = {0: (((13, -20), (4, -9), (-11, 1)), ((17, -10), (6, 2), (-9, 11)), ((18, 1), (8, 12), (-4, 19))), 1: (((-8, -21), (-2, -8), (11, 2)), ((-13, -10), (-4, 4), (9, 13)), ((-15, 3), (-6, 14), (5, 22))), 2: (((13, -30), (4, -8), (-7, 24)),)}
 
 
 def hit(k: int) -> None:
-    big = k == 2
-    cuts = {0: [(11, -17, -8, 4), (15, -8, -5, 14), (17, 2, 0, 21)], 1: [(-6, -19, 10, 5), (-11, -9, 7, 15), (-14, 2, 2, 22)], 2: [(10, -30, -6, 26)]}[k]
-    fr = []
-    for i in range(int(0.6 * FPS)):
-        p, t = Pic(110, 120), i / FPS
-        cx, cy = 56, 58
-        for n, c in enumerate(cuts):
-            v = (t - 0.022 * n) / (0.36 if big else 0.28)
-            if 0 < v < 1: fl.rip(p, cx + c[0], cy + c[1], cx + c[2], cy + c[3], 5.2 if big else 2.7, v)
-        fl.spray(p, 40 + k, 30 if big else 14 + 4 * k, (cx - 2, cy + 2), t, (100, 250) if not big else (170, 330), (60, 240 if big else 190), life=0.5 if big else 0.42, size=(1.4, 3.6 if big else 2.9), floor=cy + FLOOR)
-        fr.append(p)
-    save(OUT, "dive%d_hit" % (k + 1), fr, FPS, (56, 58))
+    big = k == 2; dn = Down(60 + k, (9, 13, 18)[k], (120, 330) if big else (100, 250), (60, 300 if big else 230), (3.0, 8.0), (0.4, 0.95)); fr = []
+    for i in range(int(0.95 * FPS)):
+        p, t = Pic(124, 124), i / FPS; cx, cy = 62, 58
+        for n, c in enumerate(MARKS[k]): tear(p, [(cx + x, cy + y) for x, y in c], 7.0 if big else (4.4, 5.2, 3.8)[n], t - 0.016 * n + 0.012, 0.055, 7 * k + n + 3, 0.30 if big else 0.2)
+        fl.spray(p, 40 + k, 20 if big else 9 + 3 * k, (cx - 2, cy + 2), t, (100, 250) if not big else (170, 330), (60, 240 if big else 190), life=0.5 if big else 0.42, size=(1.4, 3.0), floor=cy + FLOOR); dn.draw(p, cx, cy, t, cy + FLOOR); fr.append(p)
+    save(OUT, "dive%d_hit" % (k + 1), fr, FPS, (62, 58))
+
+
+def out3() -> None:
+    dn = Down(71, 26, (125, 215), (140, 460), (3.5, 9.0), (0.5, 1.05), (0.0, 0.04), 9); fr = []
+    for i in range(int(1.1 * FPS)):
+        p, t = Pic(140, 130), i / FPS; cx, cy = 100, 62
+        for q, ln in ((158, 58), (171, 44), (147, 40), (184, 30)):
+            u = t / 0.12
+            if u < 1: c, s = math.cos(math.radians(q)), -math.sin(math.radians(q)) * -1; a, b = 8 + ln * max(0.0, u * 1.5 - 0.5), 8 + ln * min(1.0, u * 2.2 + 0.25); p.stroke([(cx + c * r, cy + s * r * 0.8, 3.0 * math.sin(math.pi * (m + 0.6) / 9)) for m, r in enumerate(np.linspace(a, b, 9))], INK if q != 158 else SLATE)
+        fl.spray(p, 97, 16, (cx - 8, cy + 3), t, (135, 225), (110, 280), life=0.5, size=(1.4, 3.2), floor=cy + FLOOR); dn.draw(p, cx - 6, cy, t, cy + FLOOR); fr.append(p)
+    save(OUT, "dive3_out", fr, FPS, (100, 62))
 
 
 def parry(k: int) -> None:
@@ -85,26 +101,54 @@ TRAIL = (("tail", (93.0, 80.0), 2.3, 0.16, SLATE), ("wing_r_tips", (11.0, 144.0)
 
 
 def fall() -> None:
-    """The stab's wake: three long threads of torn air, each let go by a real point of the bird (the tail, the wing tip, the back) and lying on
-    the very way that point has come; thick at the bird, thinning to nothing towards the corner it left. Once it has struck they run in after it."""
-    t0, go, end, fr = 2.93, 2.925, 3.085, []
-    for i in range(int(0.34 * FPS)):
-        p, g = Pic(190, 150), t0 + i / FPS
+    """The stab's wake: three long threads, each let go by a real point of the bird; and the band: feathers torn off it all the way down, still
+    flying after it for a moment, then stopped by the air, sinking and swinging."""
+    t0, go, end, fr = 2.93, 2.925, 3.085, []; r = np.random.default_rng(31); band = []
+    for n in range(19):
+        g = go + (end - go) * (n + r.uniform(0.0, 0.9)) / 19; pt = ("tail", (93.0, 80.0)) if n % 3 else ("wing_r_tips", (11.0, 144.0)); x, y = BIRD.at(2, g, *pt); x1, y1 = BIRD.at(2, min(end, g + 0.01), *pt); x0, y0 = BIRD.at(2, max(go, g - 0.01), *pt); d = math.hypot(x1 - x0, y1 - y0) + 1e-6
+        band.append((g, x + r.uniform(-4, 4), y + r.uniform(-6, 5), (x1 - x0) / d, (y1 - y0) / d, r.uniform(60, 170), r.uniform(8, 15), r.uniform(0.5, 0.85), r.uniform(0, 6.28), n))
+    for i in range(int(1.05 * FPS)):
+        p, g = Pic(236, 176), t0 + i / FPS
         for part, local, w, L, tone in TRAIL:
-            b = min(g - 0.012, end)
-            a = max(go, g - L + max(0.0, g - end) * 0.9)
+            b = min(g - 0.012, end); a = max(go, g - L + max(0.0, g - end) * 0.9)
             if b - a < 0.012: continue
             pts = []
-            for j in range(15):
-                u = j / 14
-                x, y = BIRD.at(2, a + (b - a) * u, part, local or (0.0, 0.0))
+            for m in range(16):
+                x, y = BIRD.at(2, a + (b - a) * m / 15, part, local or (0.0, 0.0))
                 if local is None: x, y = x + 9.0, y - 15.0
-                pts.append((50 + x, 115 + y, w * u ** 0.8 * min(1.0, (1.0 - u) * 9 + 0.35)))
-            p.stroke([(x, y, q + 1.0 * min(1.0, 2 * q)) for x, y, q in pts], INK)
-            p.stroke(pts, tone)
-            if part == "tail": p.stroke([(x, y - 0.6, 0.7) for x, y, q in pts[7:13]], SHEEN)
+                pts.append((50 + x, 141 + y))
+            threads(p, [(pts, w + 0.3)])
+        for g0, x, y, c, s, v, z, lf, ph, n in band:
+            q = g - g0 - 0.012
+            if q < 0 or q > lf: continue
+            d = v * (1 - math.exp(-6 * q)) / 6; k = min(1.0, (lf - q) / 0.22); sway = min(1.0, q / 0.25); a = math.degrees(math.atan2(s, c)) + 46 * sway * math.sin(5 * q + ph)
+            X, Y = 50 + x + c * d + 3 * sway * math.sin(5 * q + ph), min(139 + FLOOR - 4, 141 + y + s * d + 26 * q * q + 4 * q)
+            if q < 0.1 and n % 2: nail(p, X + c * z / 2, Y + s * z / 2, a, z, n % 4 == 1, n)
+            else: p.feather(X, Y, a, max(3.0, z * (0.5 + 0.5 * k)), max(1.7, z * 0.34 * k), 1.6 * sway * math.sin(6 * q + ph), 0.35 + 0.65 * math.cos(5 * q + ph) if q > 0.12 else 0.9, n % 2, seed=n)
         fr.append(p)
-    save(OUT, "dive_fall", fr, FPS, (50, 115))
+    save(OUT, "dive_fall", fr, FPS, (50, 141))
+
+
+def rings() -> None:
+    """The last of the band comes down as nails: they strike the stones round him within 0.06 s, shiver, stand 0.55 s, and wear away."""
+    r = np.random.default_rng(29); allof = []
+    for a in (-172, -148, -122, -96, -66, -36, -10, 14, 42, 74, 108, 142, 168): allof.append((math.radians(a + r.uniform(-6, 6)), r.uniform(0.86, 1.14), r.uniform(26, 41), r.uniform(0.0, 0.07), r.uniform(-9, 9), int(r.integers(1, 90))))
+    tex = smoke_tex(120, 200, 7, 23)
+    for name, sel in (("ring_back", lambda a: math.sin(a) < 0), ("ring_front", lambda a: math.sin(a) >= 0)):
+        fr, f = [], sorted((q for q in allof if sel(q[0])), key=lambda q: math.sin(q[0]))
+        for i in range(int(1.05 * FPS)):
+            p, t = Pic(140, 98), i / FPS; cx, cy = 70, 82
+            for n, (a, R, L, t0, lean, seed) in enumerate(f):
+                if name == "ring_front": L *= 0.56                                                             # the near ones are low: he stays in sight
+                x, y, q = cx + 34 * R * math.cos(a), cy + 7.5 * R * math.sin(a), t - t0; ang = 90 + 24 * math.cos(a) + lean           # leaning outwards, quills up
+                if q < 0: continue
+                c, s = math.cos(math.radians(ang)), math.sin(math.radians(ang)); u = min(1.0, q / 0.035); w = max(0.0, (q - 0.55 - 0.02 * (seed % 9)) / 0.24)
+                if u < 1: p.stroke([(x - c * (L * 1.0 + 44 * (1 - u)) * e, y - s * (L * 1.0 + 44 * (1 - u)) * e, 1.8 * e) for e in (0.2, 0.5, 0.8, 1.0)], NIGHT); continue
+                if w >= 1: continue
+                qv = (q - 0.035); nail(p, x + c * L * 0.22, y + s * L * 0.22, ang + 9 * math.exp(-9 * qv) * math.sin(55 * qv + seed), L, seed % 2, seed, (0.22, 1.0), w); p.stroke([(x - 2.5, y, 1.2), (x, y + 0.5, 2.0), (x + 2.5, y, 1.2)], INK)
+                if qv < 0.22: v = qv / 0.22; p.puff([(x + e * (3 + 6 * v), y - 2 - 4 * v, 3.2 * (0.7 + 0.5 * v)) for e in (-1, 1)], tex, (qv * 60, n * 9), 0.25 + 0.7 * v, (DUST[0], DUST[1], DUST[2]))
+            fr.append(p)
+        save(OUT, name, fr, FPS, (70, 82))
 
 
 def slab(p: Pic, x: float, y: float, w: float, turn: float, seed: int) -> None:
@@ -172,7 +216,7 @@ def stones() -> None:
 
 
 if __name__ == "__main__":
-    jobs = {"dive_fall": fall, "dive_crack": crack, "dive_stones": stones}
+    jobs = {"dive_fall": fall, "rings": rings, "dive3_out": out3, "dive_crack": crack, "dive_stones": stones}
     for k in range(3):
         if k < 2: jobs["dive%d_wake" % (k + 1)] = lambda k=k: wake(k)
         jobs["dive%d_hit" % (k + 1)] = lambda k=k: hit(k)

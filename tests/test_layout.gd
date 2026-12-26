@@ -122,6 +122,12 @@ func _home(tag: String, vp: Vector2, safe: Rect2) -> void:
 		var boost: Control = (sc.get("_popups") as Dictionary)["boost"]
 		_check(boost, safe, "%s boost/%s" % [tag, cur])
 		boost.visible = false
+	for left: int in [0, 3, 5]:   # the board of the Torches: none, some, all
+		Torches.store()["left"] = left
+		var torches: TorchBoard = TorchBoard.open_on(sc.get("popup_host") as Control)
+		await _wait(15)
+		_check(torches, safe, "%s torches/%d" % [tag, left])
+		torches.visible = false
 	sc.call("_open_skill_tree")
 	await _wait(15)
 	var host: Node = sc.get("popup_host")

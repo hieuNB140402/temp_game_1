@@ -136,8 +136,8 @@ def skull(f: Frame, at, sc: float, gape: float, only_eyes: bool = False, tilt: f
         keep = TEX["head"]; g = keep.copy(); l = np.clip((_r - 105) / 95.0 + _g / 160.0, 0, 1); g[..., :3] = np.where(l[..., None] > 0.62, TOTAL[5], np.where(l[..., None] > 0.30, TOTAL[4], TOTAL[3])); g[~EYES, 3] = 0; TEX["head"] = g; lay(f, "head", M, up); TEX["head"] = keep; return
     cx, cy = up + M @ np.array([5.0, -34.0]); r = np.hypot(f.x - cx, f.y - cy) / sc; th = np.arctan2(f.y - cy, f.x - cx)      # the corona that burns behind him
     if lower:
-        s = 25.4 + 7.5 * (noise(th * 5.1 + 20, r * 0.10 - T * 3.0) - 0.35) + 4.0 * (noise(th * 13.0 + 60, r * 0.2 - T * 6.0) - 0.5) - r; ring = r > 21.6
-        for w, c in ((0.0, TOTAL[1]), (1.2, TOTAL[2]), (2.6, TOTAL[3]), (3.9, TOTAL[4]), (4.8, TOTAL[5])): f.put(ring & (s > w), c)
+        lit_ = 0.5 + 0.5 * np.cos(th + 0.7); b_ = np.abs(r - 23.0) * sc      # one thin ring, hotter on one side
+        for w, l, c in ((2.6, 0.0, TOTAL[2]), (2.0, 0.25, TOTAL[3]), (1.6, 0.55, TOTAL[5])): f.put((b_ < w * (0.4 + 0.8 * lit_)) & (lit_ > l), c)
     horn = (np.array(PP["horn_l"]["pivot"]) - H0["pivot"]) / 2; lay(f, "horn_l", M, up + M @ horn); jaw = (np.array(PP["jaw"]["pivot"]) - H0["pivot"]) / 2
     if lower: lay(f, "jaw", rot(-gape * 0.16) @ M, up + M @ jaw + np.array([0, gape]))
     if lower and gape > 6:

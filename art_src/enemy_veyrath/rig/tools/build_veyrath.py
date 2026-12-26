@@ -16,6 +16,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import veyrath_anims  # noqa: E402
 import veyrath_clean  # noqa: E402
 import veyrath_hand  # noqa: E402
+import veyrath_matte  # noqa: E402
 import veyrath_pose  # noqa: E402
 import veyrath_tail  # noqa: E402
 
@@ -46,7 +47,7 @@ def main() -> None:
         if name not in SOFT:
             a[..., 3] = np.where(a[..., 3] > 128, 255, 0)
         cells[name] = a
-    veyrath_clean.fix(cells)
+    veyrath_clean.fix(cells); veyrath_matte.fix(cells)
     Image.new("RGBA", (4, 4), (0, 0, 0, 0)).save(OUT / "_empty.png")
     parts.append({"name": "ground", "texture": "_empty.png", "z": 0, "parent": "", "pivot": list(ANCHOR), "origin": list(ANCHOR)})   # never moves: ground effects sit on it
     for z, name in enumerate(sk["draw_order"]):

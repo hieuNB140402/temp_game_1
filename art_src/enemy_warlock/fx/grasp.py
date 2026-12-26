@@ -13,6 +13,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
 from soulfire import *  # noqa: E402,F403
+from dead import *  # noqa: E402,F403
 
 OUT = Path(sys.argv[1])
 SHUT = 0.44
@@ -26,32 +27,44 @@ def soul_spill():
         heat(f, np.where(up > -1, h, -1))
         for sx, vx, vy, z in dr:
             y = vy * t - 330 * t * t
-            if y > 0: f.disc(cx + sx * (4 + vx * t), gy - y, z, FIRE[2]); f.disc(cx + sx * (4 + vx * t), gy - y, z * 0.5, FIRE[4])
+            if y > 0: f.disc(cx + sx * (4 + vx * t), gy - y, z, FIRE[1]); f.disc(cx + sx * (4 + vx * t), gy - y, z * 0.5, FIRE[3])
+        if 0.05 < t < 0.4: u = (t - 0.05) / 0.35; ghost(f, cx - 6 - 18 * u, gy - 14 - 9 * math.sin(math.pi * u), 196 - 40 * u, 1, k, u, 14)
         f.put(f.y > gy + 1, (0, 0, 0), 0); fr.append(f)
     save(OUT, "soul_spill", fr, FPS, (cx, gy))
 
 
 def soul_run():
-    no, fr, N = Noise(15, 8, 8), [], 24
+    fr, N = [], 24
     for k in range(N):
-        f = Frame(46, 22); q = k // 2 * 2 / N; u = (f.x - 5) / 38; up = 19 - f.y; tall = 13 * np.clip(1 - u, 0, 1) ** 0.8 * (0.65 + 0.7 * no.at(f.x / 5.0 - q * 8, np.full(f.x.shape, 2.0))) + 1.5
-        h = np.where((u > -0.12) & (u < 1), 1.15 - up / np.maximum(tall, 1) - np.clip(-u * 9, 0, 2) - u * 0.35 + (no.at(f.x / 4.75 - q * 8, f.y / 5.0) - 0.5) * 0.8, -1); heat(f, np.where(up > 0, h, -1)); fr.append(f)
-    save(OUT, "soul_run", fr, FPS, (8, 19), True)
+        f = Frame(72, 30); f.rag = False; q = k / N * 6.2832; gy = 26
+        u = (f.x - 10) / 58; tall = 15 * np.clip(1 - u, 0, 1) ** 0.7 * (0.55 + 0.9 * RAG.at(f.x / 4.0 - k * 0.9, np.full(f.x.shape, 2.0))) + 1; up = gy - f.y
+        h = np.where((u > -0.1) & (u < 1), 0.95 - up / np.maximum(tall, 1) - np.clip(-u * 9, 0, 2) - u * 0.3 + (RAG.at(f.x / 4.2 - k * 0.9, f.y / 5.0) - 0.5) * 1.3, -1); heat(f, np.where(up > 0, h, -1))
+        ghost(f, 45, 16 + 1.2 * math.sin(q + 2), 177, 2, k, 0, 15); ghost(f, 29, 18 + 1.2 * math.sin(q + 4), 183, 1, k + 9, 0, 17); ghost(f, 13, 15 + 1.0 * math.sin(q), 180, 0, k + 17, 0, 20)
+        f.put(f.y > gy + 1, (0, 0, 0), 0); fr.append(f)
+    save(OUT, "soul_run", fr, FPS, (10, 26), True)
 
 
 def hell_seal():
-    no = Noise(21, 12, 6); r = np.random.default_rng(2); fr = []; W, H, cx, cy = 92, 34, 46.0, 20.0; mo = [(r.uniform(0, 6.28), r.uniform(0.2, 1.2), r.uniform(12, 30), r.uniform(0.5, 1)) for _ in range(26)]
+    """The floor gives way under him: a black hole with a torn lip that glows like cold ash, the hands of the dead over its edge, faces turned up in it."""
+    r = np.random.default_rng(2); fr = []; W, H, cx, cy = 108, 44, 54.0, 26.0
+    hold = [(a, r.uniform(0.16, 0.34), r.uniform(1.2, 1.38), i % 2, bool(i % 3)) for i, a in enumerate((186, 226, 253, 296, 322, 356, 34, 149))]
+    up = [(-24, 0.20, 1), (-9, 0.30, 2), (12, 0.24, 1), (27, 0.34, 2)]; mo = [(r.uniform(-34, 34), r.uniform(0.15, 1.2), r.uniform(14, 30), r.uniform(-3, 3)) for _ in range(20)]
     for k in range(102):
-        f, t = Frame(W, H), k / FPS; dx, dy = (f.x - cx), (f.y - cy) / 0.29; d = np.hypot(dx, dy); a = np.arctan2(dy, dx); R = 39 * ease(t / 0.22, 3); gone = max(0.0, (t - 1.3) / 0.4); ink = no.at((a / 6.2832 % 1) * 12, d / 8) > gone * 1.25 - 0.12
+        f, t = Frame(W, H), k / FPS; R = 37 * ease(t / 0.24, 2.6) * (1 - max(0.0, (t - 1.36) / 0.33) ** 1.6)
         if R < 3: fr.append(f); continue
-        hot = 1.0 if 0.5 < t < 0.75 else 0.0; turn = t * 0.9
-        pit = d < R * 0.66; f.put(pit & ink, INK); f.put(pit & ink & (d > R * 0.5), (10, 24, 58)); f.put(pit & ink & (d > R * 0.58), FIRE[0])
-        for rad, w in ((0.7, 1.7), (0.98, 1.9)): f.put((np.abs(d - R * rad) < w + 1.4) & ink, FIRE[0]); f.put((np.abs(d - R * rad) < w) & ink, FIRE[2] if not hot else FIRE[3])
-        band = (d > R * 0.76) & (d < R * 0.92) & ink; m = ((a + turn) / (2 * math.pi) * 16) % 1; g = (((a + turn) / (2 * math.pi) * 16) // 1).astype(int) % 16; v = (d / R - 0.76) / 0.16
-        rune = ((m > 0.38) & (m < 0.6)) | ((g % 3 == 0) & (np.abs(v - 0.5) < 0.24) & (m > 0.2) & (m < 0.8)) | ((g % 3 == 1) & (v > 0.6) & (m > 0.2) & (m < 0.8)); f.put(band & rune, FIRE[3] if not hot else FIRE[4])
-        for q, t0, v0, z in mo:
-            u = t - t0
-            if 0 < u < 0.4 and t < 1.45: x, y = cx + math.cos(q) * R * 0.86, cy + math.sin(q) * R * 0.25 - v0 * u * 1.4; f.put((np.abs(f.x - x) < 0.8) & (np.abs(f.y - y) < 0.8 + (u < 0.2)), FIRE[3] if u < 0.2 else FIRE[1])
+        dx, dy = f.x - cx, (f.y - cy) / 0.30; a = np.arctan2(dy, dx); jag = RAG.at(a * 5.0 + 20, 3.0 * np.ones(f.x.shape)) - 0.5; d = np.hypot(dx, dy) / (R * (1 + 0.24 * jag)); lick = RAG.at(a * 4 + 9, f.y / 5 + t * 9)
+        for lim, col in ((1.13 + 0.10 * lick, INK), (1.05 + 0.10 * lick, SOUL[1]), (1.02 + 0.05 * lick, SOUL[2]), (0.99, SOUL[3] if 0.4 < t < 0.7 else SOUL[2]), (0.94, SOUL[0]), (0.87, (7, 9, 16))): f.put(d < lim, col)
+        for i in range(8):                                                                                              # the stones round it have cracked
+            q = i * 0.785 + 0.3 + 0.25 * math.sin(i * 5); x0, y0 = cx + math.cos(q) * R, cy + math.sin(q) * R * 0.30; L = 7 * ease(t / 0.3); f.line(x0, y0, x0 + math.cos(q + 0.4) * L, y0 + math.sin(q + 0.4) * L * 0.4, 1.4, 0.6, INK)
+        for x, t0, z in up:                                                                                             # they look up out of the dark
+            u = ease((t - t0) / 0.3); u > 0 and t < 1.35 and abs(x) < R * 0.8 and stamp(f, FACES[z], cx + x * 0.9, cy + 6 - 5 * u, 0.45 if (k // 5 + int(t0 * 50)) % 3 else 0.2, 1 - u, flip=x < 0)
+        f.put((d > 1.1) & (f.y > cy) & (f.a[..., 3] > 0) & (f.y > cy + 0.31 * R * 1.16), (0, 0, 0), 0)
+        for q, t0, t1, z, fl in hold:
+            on = min(ease((t - t0) / 0.09), 1 - max(0.0, (t - t1) / 0.12)); g = math.radians(q); x, y = cx + math.cos(g) * R * 0.98, cy + math.sin(g) * R * 0.30
+            if on > 0.05: art = HANDS[z] if math.sin(g) < 0 else HANDS[z][::-1]; stamp(f, art, x, y + (3 if math.sin(g) < 0 else -2) * (1 - on) * 2, 1.0, 1 - on, flip=fl)
+        for x, t0, v, w in mo:
+            u = (t - t0) / 0.45
+            if 0 < u < 1 and t < 1.5: X, Y = cx + x + w * math.sin(u * 5), cy - 4 - v * u; f.line(X, Y, X, Y - 3 * (1 - u), 1.0, 0.6, SOUL[3] if u < 0.4 else SOUL[1])
         fr.append(f)
     save(OUT, "hell_seal", fr, FPS, (cx, cy))
 
@@ -95,14 +108,16 @@ def grasp():
 
 
 def grasp_crush():
-    r = np.random.default_rng(9); fr = []; cx, cy = 48.0, 46.0; sp = [(r.uniform(0, 360), r.uniform(70, 210), r.uniform(0.2, 0.48), r.uniform(0.9, 2.0), i % 3) for i in range(30)]
-    for k in range(30):
-        f, t = Frame(96, 88), k / FPS; g = [0.7, 1.0, 1.0, 0.9, 0.75, 0.6, 0.45, 0.32, 0.2, 0.1][k] if k < 10 else 0
-        for i in range(9):
-            q = math.radians(i * 40 + 12); L = (34 if i % 2 else 24) * g
-            if g: f.line(cx + 5 * math.cos(q), cy + 5 * math.sin(q), cx + L * math.cos(q), cy + L * math.sin(q), 5.5 * g, 0.5, RED if i % 3 == 0 else FIRE[2]); f.line(cx, cy, cx + L * 0.7 * math.cos(q), cy + L * 0.7 * math.sin(q), 2.4 * g, 0.4, FIRE[4])
-        for a, v, life, z, c in sp:
-            if t < life: q, d, e = math.radians(a), 8 + v * t * (1 - 0.8 * t), 1 - t / life; x, y = cx + d * math.cos(q), cy + d * math.sin(q) + 60 * t * t; f.put((np.abs(f.x - x) < z * e + 0.6) & (np.abs(f.y - y) < z * e + 0.6), (FIRE[1], FIRE[1], RED_D)[c]); f.put((np.abs(f.x - x) < z * e) & (np.abs(f.y - y) < z * e), (FIRE[3], FIRE[4], RED)[c])
+    """What the grip wrings out of him: three of the dead are torn loose with it, rags of cold fire round them."""
+    r = np.random.default_rng(9); fr = []; cx, cy = 66.0, 78.0; bits = rags(r, 26, 175, 365, 80, 230); go = [(214, 150, 0), (262, 175, 1), (318, 140, 2), (188, 110, 2)]
+    for k in range(38):
+        f, t = Frame(132, 118), k / FPS; g = [1.0, 1.0, 0.85, 0.6, 0.35, 0.15][k] if k < 6 else 0
+        if g:
+            for i in range(7): q = math.radians(180 + i * 30 + 9 * math.sin(i * 7)); L = (26, 17, 31, 20, 28, 16, 24)[i] * (0.5 + 0.5 * min(1, k / 2)); f.line(cx, cy, cx + L * math.cos(q), cy + L * math.sin(q), 4.6 * g, 0.6, SOUL[2]); f.line(cx, cy, cx + L * 0.75 * math.cos(q), cy + L * 0.75 * math.sin(q), 2.4 * g, 0.6, SOUL[4])
+        blow(f, bits, cx, cy, t)
+        for a, v, z in go:
+            u = t / 0.6; q = math.radians(a); d = 6 + v * t * (1 - 0.7 * t); y = cy + d * math.sin(q) - 26 * t * t
+            if u < 1: ghost(f, cx + d * math.cos(q), y, a + (270 - a) * 0.5 * u, z, k + z * 5, max(0.0, (u - 0.35) / 0.65), 20)
         fr.append(f)
     save(OUT, "grasp_crush", fr, FPS, (cx, cy))
 

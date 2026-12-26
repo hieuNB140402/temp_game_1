@@ -1,6 +1,6 @@
 """Winding the Light, 3 blows. He throws the hook over his head into the hero and leans back: light comes out on it, a whole skein. He goes away turning the scythe a full round, the skein winds on
 the shaft, and at its end he yanks. Then he takes it over his shoulder and heaves with all of him, until it tears. Clock: 0 = the blow lands. Every clip runs 0.85 s up to its blow, so the
-skein (drawn from the blade's own way, fx/wind.py) can be handed from one to the next."""
+skein (drawn from the blade's own way, fx/skein.py) can be handed from one to the next."""
 from azkarn_solve import clip, from_hit, hours, track
 
 HOME = 561.6; D1, D2, D3 = 176, 372, 452; PRE = 0.85

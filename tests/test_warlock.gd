@@ -67,6 +67,7 @@ func _initialize() -> void:
 	root.get_node("SaveManager").call("reset_save")
 	test_data()
 	test_pools()
+	test_fire()
 	test_turns()
 	if fsm != null: fsm.queue_free()
 	await test_scene()
@@ -221,3 +222,11 @@ func test_scene() -> void:
 	chk("a Break shuts the gate", not is_instance_valid(s) and director._cut.is_empty())
 	sc.queue_free()
 	await process_frame
+
+
+## His fire is the dead themselves (Task 20.182): cold, one family with his lantern, never the neon blue of before, and no sheet of his attacks is cut by the left edge of its frame.
+func test_fire() -> void:
+	for n: String in ["soul_spill", "soul_run", "hell_seal", "grasp_back", "grasp_front", "grasp_crush", "palm_fire", "imp_one", "imp_two", "imp_rake", "imp_cut", "imp_miss", "hellgate", "gate_arm1", "gate_arm2_on", "gate_crater", "hell_breath", "hell_breath_far"]:
+		var j: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/sprites/vfx/%s/%s/sheet.json" % [ID, n])) as Dictionary
+		var neon: Array = ((j["meta"] as Dictionary)["palette"] as Array).filter(func(c: Variant) -> bool: return Color(str(c)).s > 0.75 and Color(str(c)).b > 0.6 and Color(str(c)).b > Color(str(c)).r)
+		chk("%s: no neon blue left %s" % [n, str(neon)], neon.is_empty())

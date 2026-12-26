@@ -36,3 +36,6 @@ He shares the 22 normal nodes of chapters 2 and 3 (eight enemies there, seven in
 - The skin less shiny.
 - Whoever breathes fire stands in his place; the fire begins in the mouth and lies over it, not behind the head; the arms braced and bent, not stretched out behind.
 - The entrance: first a burning pyre he climbed out of and trod to pieces; the owner wanted him to come down from the sky.
+
+## A solid square over the hero (fixed 2026-12-27, Task 20.183)
+`Frame.line` in `fx/kit.py` filled the whole frame when a stroke had no length: one frame each of `gash` (two pictures of a cream square over the hero at every claw), `drink` and `swallow`. A stroke under 0.01 is not drawn now; only those three frames changed. The owner kept his effects and sounds as they are.

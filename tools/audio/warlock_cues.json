@@ -46,7 +46,7 @@
    "priority": 2,
    "moment": "Lửa hồn tràn ra, chạy trên sàn",
    "length": "0.75 s",
-   "feel": "rít, có tiếng người",
+   "feel": "lửa tối, đám đông rên trong đó",
    "volumeDb": -7,
    "pitchVariance": 0.05
   },
@@ -60,7 +60,7 @@
    "priority": 1,
    "moment": "Tay quỷ trồi lên",
    "length": "0.5 s",
-   "feel": "đá nứt, gầm từ dưới",
+   "feel": "đá sụp, người dưới hố kêu, gầm trầm",
    "volumeDb": -5,
    "pitchVariance": 0.05
   },
@@ -74,7 +74,7 @@
    "priority": 1,
    "moment": "Tay quỷ bóp chặt, chạm ở 120 ms",
    "length": "0.75 s",
-   "feel": "xương gãy, đanh, gió ma",
+   "feel": "xương gãy trầm và ướt, hồn thét văng ra",
    "volumeDb": 0,
    "pitchVariance": 0.05
   },
@@ -133,7 +133,7 @@
    "priority": 1,
    "moment": "Tiểu quỷ cào, chạm ở 150 ms",
    "length": "0.55 s",
-   "feel": "vuốt đanh, rách, gió ma",
+   "feel": "thịt rách trầm, ba nhát liền",
    "volumeDb": -1,
    "pitchVariance": 0.05
   },
@@ -195,7 +195,7 @@
    "priority": 1,
    "moment": "Tay quỷ đập vỡ sàn, chạm ở 100 ms",
    "length": "0.9 s",
-   "feel": "đanh, đá vỡ, trầm sâu",
+   "feel": "khối nặng, đá vỡ trầm",
    "volumeDb": 0,
    "pitchVariance": 0.05
   },
@@ -209,7 +209,7 @@
    "priority": 2,
    "moment": "Quỷ hút lửa vào họng",
    "length": "0.45 s",
-   "feel": "lửa chạy ngược",
+   "feel": "người bị hút ngược vào họng",
    "volumeDb": -6,
    "pitchVariance": 0.05
   },
@@ -223,7 +223,7 @@
    "priority": 1,
    "moment": "Phun luồng lửa hồn, trúng ở 240 ms",
    "length": "1.15 s",
-   "feel": "lửa gầm, tiếng quỷ",
+   "feel": "đám đông thét dồn lên rồi vỡ, lửa gầm",
    "volumeDb": -1,
    "pitchVariance": 0.05
   },

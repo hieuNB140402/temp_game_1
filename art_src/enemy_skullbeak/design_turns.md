@@ -47,3 +47,13 @@ có tiếng: `enemy_sound.gd`. Demo đã duyệt: `build/demo/enemy_review/skull
 
 "Lướt xuống, đập cánh phanh", 1,3 giây: clip `enter` trong `rig/tools/wip/landing.py` (`WAY` đường bay, `TOUCH` lúc chạm đá, `CLAP` lúc hàm gõ), lông rơi `fx/landing.py <out dir>`, gió dùng lại
 `lift_gust`. Demo `build/demo/entrance/beasts/4_qua_v2*`.
+
+## Hiệu ứng và tiếng hai chiêu, đợt 2 (duyệt 2026-12-27, Task 20.182)
+
+"Lông đen nặng như đinh", "chim lớn thật". Nhịp trúng và chỉ số không đổi; động tác Quạt Lông Vũ làm lại theo ý chủ dự án: lông bắn từ mặt đất quá gần, người chơi không kịp thấy.
+- Quạt Lông Vũ (`wip/feather_fan.py`): đạp đất bay lên, lùi về góc phải, ngả người ra sau rồi vỗ hai cánh chéo xuống, hai lần, rồi đáp. Quãng ngang là `X` / `path(k)` (approach "path" như Lao Từ Trời). Lông bay 512 đến 533 điểm trong 0,47 giây.
+  Lúc trúng quạ dạt vào một chút (`X` ở 1,14 s): bị đỡ sẽ bị đẩy lùi, để xa hơn thì nó văng khỏi mép màn hình.
+- `fx/nail.py` là bộ vẽ chung: `nail` (lông cứng, cuống xương), `Down` (lông tơ bung), `tear` (vết cào rách), `threads` (vài sợi gió dài trên đường thật của cánh, vuốt). `fan.py`, `dive.py` vẽ lại đè lên tên cũ; tấm mới:
+  `fan1_out`, `fan2_out`, `dive3_out` (ló ra sau lưng hero, chỉ khi trúng, vẽ phía sau), `ring_back`, `ring_front` (vòng lông cắm quanh hero, cả khi đỡ hay né được). Cả hai đọc clip: dựng rig trước, vẽ sau, `pack.py`, rồi `fx/wire.py`.
+- Đốm sáng ở mắt khi bay đã bỏ: nó đứng yên một chỗ trong lúc chim bay đi.
+- Tiếng (`synth_skullbeak.py`): `nail`, `rake`, `plunge`, `flap`; gần như không còn gì trên 3 kHz. Demo `build/demo/foe_fx_1/skullbeak/`.

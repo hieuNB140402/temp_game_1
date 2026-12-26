@@ -232,6 +232,7 @@ func _button(d: Dictionary) -> ShopButton:
 	b.setup("", str(d.get("icon", "")), str(d["text"]), str(d["role"]), 46 if main else 36)
 	ButtonKit.assign(b, str(d["role"]))
 	if d.has("lead"): b.set_lead(str(d["lead"]), str(d.get("lead_text", "")))
+	if str(d.get("icon", "")) == "torch": b._icon.custom_minimum_size = UiKit.TORCH_BOX
 	b.custom_minimum_size.y = 144.0 if main else (128.0 if str(d["role"]) == "reward" else 108.0)
 	b.disabled = bool(d.get("off", false))
 	b.pressed.connect(d["press"] as Callable)

@@ -32,3 +32,12 @@ Quái thường, pixel art 64×64 (cao 58 ô), 16 bộ phận đã vẽ bù, khu
 
 "Tượng đá vỡ tại chỗ", 1,2 giây: clip `enter` trong `gargoyle_anims.py` (`STATUE`, `WAKES` 0,52 s là lúc vỏ vỡ), hiệu ứng `fx/waking.py <rig dir> <out dir>` (tượng, vết nứt và mảnh vỡ
 vẽ từ chính rig bằng `fx/rigpic.py`: chạy lại khi đổi `STATUE`, rồi `pack.py`). `rig.json` `enter.still`: tượng đứng sẵn từ khung hình đầu cho tới lượt nó. Demo `build/demo/entrance/beasts/1_gargoyle*`.
+
+## Hiệu ứng và tiếng hai chiêu, đợt 2 (duyệt 2026-12-27, Task 20.182)
+
+Chủ dự án chê ánh kiếm xanh và cam, vệt trăng khuyết dày trơn, tiếng chém chói; chọn "đá mài đá" và "nặng, đúng chất đá". Clip, nhịp và chỉ số không đổi.
+- `fx/gritkit.py` (sợi đá rách, mảnh đá nảy, bụi, tia đá lửa), `fx/grit.py <out> [tên]` (`grit_drive`, `grit_out`, `grit_kick`, `grit_gash_up`, `grit_gash_down`, `grit_split`),
+  `fx/grit_trail.py <rig dir> <out>` (`grit_rise`, `grit_fall`: vẽ theo đường lưỡi dao, chạy lại khi đổi clip), rồi `art_src/enemy_veyrath/fx/pack.py` trên thư mục chỉ có các sheet này.
+- Mảnh đá bung trên người hero chỉ hiện khi trúng (`"on": "HIT"`); sàn nứt cả khi đỡ hoặc né (`"stays": true`).
+- Tiếng `garg_stab`, `garg_rip`, `garg_chop`: `bite` (đá cắn), `mass` (khối đá), `crumbs` (vụn) trong `tools/audio/synth_gargoyle.py`.
+- `fx/blade.py` và phần Gargoyle của `fx/trail.py` là bản cũ, không còn dùng. Demo `build/demo/foe_fx_1/gargoyle/`.

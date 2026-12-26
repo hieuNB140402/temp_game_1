@@ -9,8 +9,8 @@ One picture of the owner (`source/owner.png`), taken off its ground onto its nat
 
 ## Files
 - `rig/tools/`: `cut_parts.py`, `wt_pose.py` (the solver; its header explains a pose), `wt_anims.py` (idle and the states), `wt_attacks.py`, `wt_enter.py`, `build_welltaster.py`. `hot` 0 / 1 / 2: the green in his veins as drawn, flared, out.
-- `fx/`: `fel.py` (burning water: `Spray` is a small simulation of many drops, `Sheet`, tones), `states_fx.py`, `sip.py`, `rope.py` (his own tail, longer: the picture's tail laid straight and bent along a line, tapered, with thorns and a hook of
-  the bone of his claws), `well.py`, `enter.py`, `pose.py` (any pose as pixels, without Godot), `wire.py` (his data).
+- `fx/`: `fel.py` (burning water: `Spray` is a small simulation of many drops, `Sheet`, tones), `states_fx.py`, `murk.py` (well water), `gulp.py`, `lash.py`, `deep.py` (his three attacks since Task 20.183), `rope.py` (his own tail, longer: the picture's tail laid straight and bent along a line, tapered, with thorns and a hook of
+  the bone of his claws), `well.py` (only the curb `enter.py` draws), `enter.py`, `pose.py` (any pose as pixels, without Godot), `wire.py` (his data).
 - `build.sh <python> <work dir> <project>` rebuilds rig and sheets (the same bytes). `tools_port/`: `port.py` (his lines in the shared files), `tests.py` (the other suites' lists), `story.json`, `portrait.py`.
 - Sounds: `tools/audio/synth_welltaster.py`, `welltaster_cues.json`; every recording was in the project already. His voice is a deep throat with water standing in it; the only clear water is the last mouthful.
 - Shots: `tools/rig/wt_attack_shot.gd` (`<out> <attack> NONE,PARRY,DODGE`), `wt_idle_shot.gd`, `wt_hurt_shot.gd`, `wt_stagger_shot.gd`, `wt_death_shot.gd`, `enter_shot.gd`; with sound `enemy_sound.gd`, `enter_sound.gd`.
@@ -38,3 +38,10 @@ He shares the 22 normal nodes of chapters 2 and 3 (nine enemies there, seven in 
 - Wings that move in time: "one beat, one flight straight to the player", and a beat for each blow.
 - The tail like a whip: thick at the root, thin at the end, waves running along it; a hook and thorns that can be seen; as dark as his body.
 - The entrance heavier: he must work to get out.
+
+## The effects and sounds of his attacks (Task 20.183, approved 2026-12-27)
+The owner had found the water neon green and flat, the wing gusts like saw blades, the well and its column small, and the tail's lash weak. He chose black well water with green fire on its skin only; the tail stays as it was.
+- `fx/murk.py`: water as thick as moss and ink (`Ink`, `Fling`, `stream`), `Burn` the fire on it, `Rubble`. `fx/gulp.py` A Sip, `fx/lash.py` The Well Rope (it needs the Gravelayer's stones), `fx/deep.py` The Bottom of the Well (real blocks of `enemy_gravelayer/fx/earth.py`, spouts pressed together in the shaft).
+- The fire dies early and only on thick bodies: more of it and the water looks like leaves. Gusts are rags of water and curls of air, no blade in front. A column is several torn spouts, never one tube.
+- `tools_port/wire_fx.py <project> sip rope well` writes the rows (after `fx/wire.py`). Events `well_scooped`, `well_drunk`, `rope_hooked`, `rope_lashed`, `wind_struck`, `well_up`.
+- Sounds: `tools/audio/synth_welltaster_skills.py <out> wire <project>` (`wtv_*`). `synth_welltaster.py` with "wire" rebuilds his whole entry: run the new script again after it.

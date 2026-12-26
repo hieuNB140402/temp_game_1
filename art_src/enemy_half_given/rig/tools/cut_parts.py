@@ -32,14 +32,14 @@ CUT = [
     ("torso", [(49.9, 40), (62, 41), (69, 46), (70, 52), (76, 55), (77, 60), (73, 70), (51, 70), (50, 63)]),
 ]
 CUT += [("knee_l", []), ("knee_r", [])]                                                         # painted (KNEE), not cut
-Z = ["hair_b", "hair_a", "sword", "hand_l", "arm_l", "forearm_l", "pad_l", "shin_l", "foot_l", "shin_r", "foot_r", "hips", "thigh_l", "knee_l", "thigh_r", "knee_r", "torso", "head", "arm_r", "forearm_r", "hand_r", "pad_r"]   # back to front
+Z = ["hair_b", "hair_a", "sword", "hand_l", "arm_l", "forearm_l", "pad_l", "shin_l", "toe_l", "foot_l", "shin_r", "toe_r", "foot_r", "hips", "thigh_l", "knee_l", "thigh_r", "knee_r", "torso", "head", "arm_r", "forearm_r", "hand_r", "pad_r"]   # back to front
 NAMES = [c[0] for c in CUT]
 JOINTS = {   # part: (parent, joint in art px, radius of the disc painted under the neighbour)
     "hips": ("hip", (61.0, 78.0), 0), "torso": ("hip", (61.5, 70.0), 6), "head": ("torso", (58.0, 44.0), 4), "hair_a": ("head", (64.0, 34.0), 4), "hair_b": ("hair_a", (81.0, 37.0), 3),
     "pad_l": ("torso", (49.0, 47.0), 4), "arm_l": ("torso", (47.0, 51.0), 4), "forearm_l": ("arm_l", (46.5, 65.0), 4), "hand_l": ("forearm_l", (34.0, 73.0), 3), "sword": ("hand_l", (32.0, 74.0), 0),
     "pad_r": ("torso", (77.0, 45.0), 5), "arm_r": ("torso", (79.0, 50.0), 5), "forearm_r": ("arm_r", (84.5, 61.0), 4), "hand_r": ("forearm_r", (87.0, 75.0), 3),
-    "thigh_l": ("hip", (55.0, 79.0), 6), "shin_l": ("thigh_l", (49.5, 94.0), 4.6), "knee_l": ("thigh_l", (49.5, 94.0), 0), "foot_l": ("shin_l", (50.5, 110.0), 4.2),
-    "thigh_r": ("hip", (68.5, 79.0), 6), "shin_r": ("thigh_r", (74.5, 95.0), 5), "knee_r": ("thigh_r", (74.5, 95.0), 0), "foot_r": ("shin_r", (80.0, 111.0), 4.2),
+    "thigh_l": ("hip", (55.0, 79.0), 6), "shin_l": ("thigh_l", (49.5, 94.0), 4.6), "knee_l": ("thigh_l", (49.5, 94.0), 0), "foot_l": ("shin_l", (50.5, 110.0), 4.2), "toe_l": ("foot_l", (45.0, 117.0), 0),
+    "thigh_r": ("hip", (68.5, 79.0), 6), "shin_r": ("thigh_r", (74.5, 95.0), 5), "knee_r": ("thigh_r", (74.5, 95.0), 0), "foot_r": ("shin_r", (80.0, 111.0), 4.2), "toe_r": ("foot_r", (74.0, 118.0), 0),
 }
 UNDER = {
     "sword": [[(28, 66), (33, 66), (38, 79), (35, 82), (31, 76)]],
@@ -143,6 +143,14 @@ def in_him(a: np.ndarray, long: float) -> np.ndarray:
     k = np.where(al > 5, 5 + (al - 5) * 50.0 / (LONG - 5), al); sx = np.floor(29.0 + k * ux - ov * uy).astype(int); sy = np.floor(66.0 + k * uy + ov * ux).astype(int); ok = (sx >= 0) & (sy >= 0) & (sx < W) & (sy < H); o[:] = 0; o[ok] = a[sy[ok], sx[ok]]; return o
 
 
+def feet(parts: dict) -> None:
+    """The near foot is painted from the front: turned with a leg stretched behind him it stood on one corner of its sole, the toes backwards. He gets the picture's other foot there, seen from the side, and on both the toes are a part
+    of their own, so that a heel can rise while they hold the stone (the owner, 2026-12-26)."""
+    f = parts["foot_l"]; n = np.zeros_like(f); n[1:, 29:] = f[:-1, :-29]; parts["foot_r"] = n
+    for k, (x, y) in (("l", JOINTS["toe_l"][1]), ("r", JOINTS["toe_r"][1])):
+        whole = parts["foot_" + k]; xx = np.mgrid[0:H, 0:W][1] + 0.5; ball = disc((x, y), 2.4); toe, foot = whole.copy(), whole.copy(); toe[~((xx < x) | ball)] = 0; foot[~((xx >= x) | ball)] = 0; parts["toe_" + k] = toe; parts["foot_" + k] = foot
+
+
 def cut(a: np.ndarray) -> tuple:
     parts = {}; solid = a[..., 3] > 0; lab = np.full((H, W), -1)
     for n, m in plates(a.copy()).items(): lab[m] = NAMES.index(n)
@@ -164,7 +172,7 @@ def cut(a: np.ndarray) -> tuple:
             if not (0 <= r[0] < H and 0 <= r[1] < W and m[r[0], r[1]] and not hot[r[0], r[1]] and lum[r[0], r[1]] <= np.percentile(lm, 75)): r = dim[(np.abs(dim - (y, x)).sum(1) + (x * 7 + y * 13) % 3).argmin()]
             p[y, x] = a[r[0], r[1]]
         parts[n] = p
-    return lab, parts, left
+    feet(parts); return lab, parts, left
 
 
 def rest(parts: dict) -> np.ndarray:

@@ -22,10 +22,10 @@ def bleed(w: str) -> None:
     for k in range(N):
         a = k / N; f = Frame(W, H); d = (f.x - cx) * sg; y = f.y - cy; tau = math.tau
         lp = lambda sx, sy, s0: noise(f.x * sx * 1.0 + 40 + 2.2 * math.cos(tau * a) * 1.0 + s0, f.y * sy + 2.2 * math.sin(tau * a) + s0)
-        ends = np.clip(1 - (np.abs(y + 1) / 34) ** 2.2, 0, 1); tongue = lp(0.015, 0.20, 3); fine = lp(0.05, 0.46, 60); reach = (3 + 40 * np.clip(tongue - 0.30, 0, 1) ** 1.25 + 9 * (fine - 0.5)) * ends
+        ends = np.clip(1 - (np.abs(y + 1) / 34) ** 2.2, 0, 1); tongue = lp(0.015, 0.20, 3); fine = lp(0.05, 0.46, 60); reach = (3 + 27 * np.clip(tongue - 0.30, 0, 1) ** 1.25 + 9 * (fine - 0.5)) * ends
         s = np.minimum((reach - d) * 0.55, (d + 14) * 0.8)
         abyss(f, s, tn, 1.0 + 0.6 * math.sin(tau * a), 0.25, 5.0, light=(-0.8 * sg, -0.4), stars=0.03); f.a[d < -1 + 3 * noise(f.x * 0 + 7, f.y * 0.35)] = 0
-        for i in range(7):      # sparks of the thread, drawn off
+        for i in range(3):      # sparks of the thread, drawn off
             u = (a + i * 0.37) % 1; yy = cy - 28 + i * 9 + 3 * math.sin(tau * a + i); x = cx + sg * (4 + 30 * u); f.line(x, yy - 3 * u, x - sg * 4 * (1 - u), yy - 2 * u, 1.3 * (1 - u) + 0.3, 0.5, tn[3 + (i % 2)])
         fr.append(f)
     save(OUT, "bleed_" + w, fr, (cx, cy), loop=True)
@@ -33,7 +33,7 @@ def bleed(w: str) -> None:
 
 def rend() -> None:
     """The seam bursts: a column of torn light, the night thrown out on both sides, each in its colour."""
-    W, H, cx, cy = 200, 150, 100, 88; fr = []; r = np.random.default_rng(4); rag = [(r.choice([-1, 1]), r.uniform(-62, 44), r.uniform(120, 330), r.uniform(3, 7), r.uniform(-60, 30)) for _ in range(34)]
+    W, H, cx, cy = 200, 150, 100, 88; fr = []; r = np.random.default_rng(4); rag = [(r.choice([-1, 1]), r.uniform(-62, 44), r.uniform(120, 330), r.uniform(3, 7), r.uniform(-60, 30)) for _ in range(16)]
     for k in range(36):
         t = (k + 1) / 60; f = Frame(W, H); s = np.full_like(f.x, -9.0)
         for sg, y0, v, z, vy in rag:
@@ -76,7 +76,7 @@ def slash(name: str) -> None:
         for j, (P, wd) in enumerate(cl):
             u1 = min(1, (t + 0.012 - j * 0.008) / way); u0 = 0.92 * sm((t - way * 0.75 - j * 0.02) / 0.34)
             if u1 <= u0 + 0.02: continue
-            n = len(P) - 1; Q = lambda u: np.array(P[min(n, int(u * n))]) * (1 - (u * n) % 1 if u < 1 else 1) + (np.array(P[min(n, int(u * n) + 1)]) * ((u * n) % 1) if u < 1 else 0); m = 22; us = np.linspace(u0, u1, m); g = lambda u: wd * (math.sin(math.pi * min(1, 0.06 + 0.94 * ((u - u0) / (u1 - u0 + 1e-6)) ** 1.5)) ** 0.7) * (1 - 0.75 * er)
+            n = len(P) - 1; Q = lambda u: np.array(P[min(n, int(u * n))]) * (1 - (u * n) % 1 if u < 1 else 1) + (np.array(P[min(n, int(u * n) + 1)]) * ((u * n) % 1) if u < 1 else 0); m = 22; us = np.linspace(u0, u1, m); g = lambda u: wd * (math.sin(math.pi * min(1, 0.06 + 0.94 * ((u - u0) / (u1 - u0 + 1e-6)) ** 1.5)) ** 0.7) * (1 - 0.75 * er) * min(1, (u1 - u0) / 0.45)
             for a, b in zip(us, us[1:]): s = np.maximum(s, capsule(f, *(Q(a) + (cx, cy)), *(Q(b) + (cx, cy)), g(a), g(b)))
             tips.append(Q(u1) + (cx, cy))
         s = np.where(s > -7, s + (1.6 + 4 * er) * (noise(f.x * 0.16, f.y * 0.16 + t * 3) - 0.55), s); abyss(f, s, tn, t, hot, 4.0, stars=0.04, flow=(20, 0), glow=1.5)
@@ -88,7 +88,7 @@ def slash(name: str) -> None:
 
 def strain() -> None:
     """Clock 0 = 0.86 s before they close. The two open sides reach for each other through the hero: threads, more and tighter, shaking; the room's light runs along them."""
-    W, H, cx, cy = 100, 104, 50, 96; fr = []; r = np.random.default_rng(9); T = [(r.uniform(-86, -12), r.uniform(-86, -12), r.uniform(0, 0.5), r.uniform(0.5, 1.3), r.uniform(0, 6)) for _ in range(12)]
+    W, H, cx, cy = 100, 104, 50, 96; fr = []; r = np.random.default_rng(9); T = [(r.uniform(-86, -12), r.uniform(-86, -12), r.uniform(0, 0.5), r.uniform(0.5, 1.3), r.uniform(0, 6)) for _ in range(5)]
     for k in range(int((0.86 + 0.34) * 60)):
         t = (k + 1) / 60; f = Frame(W, H); gx = -27 - 5 * sm((t - 0.5) / 0.24) + 34 * max(0, (t - 0.74) / 0.12) ** 2; sx = 29 + 4 * sm((t - 0.5) / 0.24) - 34 * max(0, (t - 0.74) / 0.12) ** 2
         if t > 0.84: fr.append(f); continue
@@ -106,7 +106,7 @@ def strain() -> None:
 
 def shut() -> None:
     """They meet: all the light there is goes into one upright line, then the night bursts out of it, amber to the left, indigo to the right, and tears off."""
-    W, H, cx, cy = 230, 180, 115, 152; fr = []; r = np.random.default_rng(12); rag = [(math.radians(q + r.uniform(-7, 7)), r.uniform(200, 460), r.uniform(4, 10), r.uniform(0.32, 0.62)) for q in np.linspace(-172, -8, 30)]
+    W, H, cx, cy = 230, 180, 115, 152; fr = []; r = np.random.default_rng(12); rag = [(math.radians(q + r.uniform(-7, 7)), r.uniform(200, 460), r.uniform(4, 10), r.uniform(0.32, 0.62)) for q in np.linspace(-172, -8, 15)]
     for k in range(46):
         t = (k + 1) / 60; f = Frame(W, H); s = np.full_like(f.x, -9.0)
         for q, v, z, life in rag:

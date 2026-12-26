@@ -131,9 +131,7 @@ func _stud(node_name: String, ready_now: bool, claimed: bool, r: Rect2) -> Panel
 	box.fill_top = Color("a8621a") if ready_now else (Color("16261a") if claimed else Color("1d1f26")); box.fill_bottom = Color("4a2208") if ready_now else Color("0c0d11")
 	p.add_theme_stylebox_override("panel", box)
 	ScenePage.put(_lines, p, r)
-	if ready_now:   # a red dot half over the corner
-		var d: TextureRect = ArchiveArt.dot(p, true)
-		d.offset_left = -30.0; d.offset_top = -16.0; d.offset_right = 16.0; d.offset_bottom = 30.0
+	if ready_now: RedDot.on(p, true)
 	return p
 
 

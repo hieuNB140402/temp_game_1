@@ -149,12 +149,13 @@ func test_tree_and_sound() -> void:
 	var hs: Dictionary = (audio.get("heroes", {}) as Dictionary).get(HERO, {}).get("skills", {})
 	for sid: Variant in ids + ["sk_aldric_basic", "sk_aldric_counter", "sk_aldric_execute"]:
 		chk("%s has sounds" % sid, (hs.get(sid, {}) as Dictionary).has("impact" if sid == "sk_aldric_counter" else "start"))
+		chk("%s has a sound for each blow of its own" % sid, not JSON.stringify(hs.get(sid, {})).contains("\"al_") and JSON.stringify(hs.get(sid, {})).contains("ad_%s_" % str(sid).trim_prefix("sk_aldric_")))
 	var own: Dictionary = (audio["heroes"] as Dictionary)[HERO] as Dictionary
 	chk("his parry is the owner's shield sound", JSON.stringify(own.get("parry", "")).contains("al_parry"))
-	chk("a critical counter keeps its cut", JSON.stringify((hs["sk_aldric_counter"] as Dictionary).get("impactCrit", "")).contains("al_counter_hit"))
+	chk("a critical counter keeps its cut", JSON.stringify((hs["sk_aldric_counter"] as Dictionary).get("impactCrit", "")).contains("ad_counter_1"))
 	var sounds: Dictionary = audio.get("sounds", {})
 	for k: Variant in sounds:
-		if str(k).begins_with("al_"):
+		if str(k).begins_with("al_") or str(k).begins_with("ad_"):
 			chk("sound %s file" % k, FileAccess.file_exists(str((sounds[k] as Dictionary)["file"])))
 
 

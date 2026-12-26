@@ -1,6 +1,6 @@
 """The Ash Throne: python -I throne.py <out dir> [seat|pillar]. The seat is made of loose blocks (BLOCKS), each with its own place, so that it can come up out of the floor block by block and go to pieces
-again. throne_rise, throne_idle (a loop), throne_break_b (it shakes itself loose; behind him) and throne_break_f (the blocks in the air and on the hero; before both). throne_pillar_1..4: black fire that
-stands up under the hero; throne_run_1..4: the crack that runs to him from the foot of the throne. Pivot of everything: the hero's place on the floor; the hero's pixel; 0 = the blow."""
+again. throne_rise, throne_idle (a loop), throne_break_b (it shakes itself loose; behind him) and throne_break_f (the blocks in the air and on the hero; before both). throne_pillar_1..4: molten gold that
+spouts up under the hero; throne_run_1..4: the crack that runs to him from the foot of the throne, full of it. Gold also holds the blocks together (aurum.py). Pivot of everything: the hero's place on the floor; the hero's pixel; 0 = the blow."""
 import math
 import sys
 from pathlib import Path
@@ -8,10 +8,11 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent)); sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "rig/tools"))
-from fluid import Fluid, drift  # noqa: E402
-from kit import FIRE, GOLD, INK, LIGHT, RED, WINE, save  # noqa: E402
+import aurum as au  # noqa: E402
+from aurum import Gold  # noqa: E402
+from kit import INK, save  # noqa: E402
 
-PX = 4.963; W, H, CX, CY = 206, 128, 46, 112; KX = 561.0 / PX      # KX: where he sits, cells from the hero
+RED, FIRE, GOLD = au.TONES[3], au.TONES[4], au.TONES[6]; PX = 4.963; W, H, CX, CY = 206, 128, 46, 112; KX = 561.0 / PX      # KX: where he sits, cells from the hero
 STONE = ((22, 18, 21), (40, 34, 38), (62, 53, 54), (92, 79, 74), (128, 110, 96))
 # name, corners (cells from the middle of his feet on the floor, up = minus), how light its face is, when it comes up
 L = lambda *p: list(p)
@@ -127,14 +128,18 @@ def seat(o: Path) -> None:
             if 0 < d < life: x, y = x0 + vx * d + 1.6 * math.sin(5 * d + x0), y0 - vy * d; a[(np.abs(X - x) < 0.8) & (np.abs(Y - y) < 0.8)] = (*(GOLD if d < life * 0.3 else FIRE if d < life * 0.6 else c), 255)
 
     # up out of the floor: each block shoved up through the stones, a jolt too far, and settling
-    bits = [(KX + r.uniform(-38, 42), -1, r.uniform(-34, 34), r.uniform(60, 170), r.uniform(0.9, 2.8), r.uniform(0, 6), r.uniform(0.0, 0.42), r.uniform(0.4, 0.8)) for _ in range(70)]; emb = [(KX + r.uniform(-36, 40), r.uniform(-70, -2), r.uniform(-9, 9), r.uniform(12, 46), r.uniform(0.1, 0.8), r.uniform(0.3, 0.8), RED) for _ in range(60)]; fr = []
+    bits = [(KX + r.uniform(-38, 42), -1, r.uniform(-34, 34), r.uniform(60, 170), r.uniform(0.9, 2.8), r.uniform(0, 6), r.uniform(0.0, 0.42), r.uniform(0.4, 0.8)) for _ in range(70)]; emb = [(KX + r.uniform(-36, 40), r.uniform(-70, -2), r.uniform(-9, 9), r.uniform(12, 46), r.uniform(0.1, 0.8), r.uniform(0.3, 0.8), RED) for _ in range(60)]; fr = []; g = Gold(-CX, W - CX, H + 10, seed=8, cool=0.8, g=900, soak=14)
     for k in range(60):
-        t = k / 60; a = np.zeros((H, W, 4), np.uint8); done = max(0.0, min(1.0, (t - 0.46) / 0.22)); 
+        t = k / 60; a = np.zeros((H, W, 4), np.uint8)
+        if t < 0.42:
+            for _ in range(3): g.blob(KX + r.uniform(-40, 44), 1.5, 1.5, 1.6, (r.uniform(-30, 30), r.uniform(60, 280) * (1 - t)))
+        for _ in range(2): g.step(1 / 120)
+        done = max(0.0, min(1.0, (t - 0.46) / 0.22)); 
         for i, b in enumerate(order):
             u = (t - b.late) / 0.20; far = 118.0; e = -1.0 if u <= 0 else (-(1 - min(1, u)) ** 2.4); over = 4.5 * math.exp(-max(0, u - 0.8) * 5) * math.sin(max(0, u - 0.8) * 7) if u > 0.8 else 0.0; dy = -e * far * 0.9 - over
             if u > 0: b.draw(a, KX + b.cx + 0.8 * math.sin(t * 90 + i) * (u < 1), b.cy + dy, 0.0, 0.75 * max(0.0, 1 - max(0, u - 1) / 2.5) + 0.22, k)
             if b.name == "back_r": halo(a, k / 7.5, 0.0, done)
-        dust(a, bits, t); ash(a, emb, t); on = (np.abs(X - KX - 2) < 42 * min(1, t / 0.1)) & (np.abs(Y + 0.4 * np.sin(X)) < 1.6); a[on & (a[..., 3] == 0)] = (*(FIRE if t < 0.4 else RED if t < 0.7 else INK), 255); fr.append(a)
+        dust(a, bits, t); ash(a, emb, t); on = (np.abs(X - KX - 2) < 42 * min(1, t / 0.1)) & (np.abs(Y + 0.4 * np.sin(X)) < 1.6); a[on & (a[..., 3] == 0)] = (*(FIRE if t < 0.4 else RED if t < 0.7 else INK), 255); au.over(a, au.flow(g, t, W, H, CX, CY, max(0.0, (t - 0.75) / 0.24))); fr.append(a)
     save(o, "throne_rise", fr, (CX, CY))
     fr = []
     for k in range(16):
@@ -148,37 +153,35 @@ def seat(o: Path) -> None:
     # it comes loose under his pull, hangs, and goes over to the hero: -0.55 to 1.05 round the blow
     back, front = [], []; go = {b.name: -0.21 + 0.13 * i / len(order) for i, b in enumerate(sorted(order, key=lambda b: b.cx))}; to = {b.name: (r.uniform(-24, 22), r.uniform(-34, -4), r.uniform(-5, 5), r.uniform(0.13, 0.17)) for b in order}; spin = {b.name: r.uniform(-0.5, 0.5) for b in order}
     crumbs = [(r.uniform(-26, 24), r.uniform(-40, -4), r.uniform(-110, 60), r.uniform(20, 190), r.uniform(0.9, 3.4), r.uniform(0, 6), r.uniform(0.0, 0.10), r.uniform(0.4, 0.95)) for _ in range(110)]; emb = [(r.uniform(-28, 28), r.uniform(-50, -2), r.uniform(-60, 40), r.uniform(10, 80), r.uniform(0, 0.25), r.uniform(0.25, 0.8), RED) for _ in range(90)]; loose = [(KX + r.uniform(-36, 40), r.uniform(-70, -4), r.uniform(-8, 8), r.uniform(-10, 40), r.uniform(0.9, 2.2), r.uniform(0, 6), r.uniform(-0.5, -0.1), r.uniform(0.3, 0.6)) for _ in range(40)]
-    f = Fluid(W, H, 5, cool=8.5, lift=60, curl=40); fx, fy = f.x + 0.5 - CX, f.y + 0.5 - CY; pos = {}
+    g_ = Gold(-CX, W - CX, H + 10, seed=5, cool=1.0, g=900, soak=11); pos = {}
     for k in range(96):
         t = -0.55 + k / 60; bk, ft = np.zeros((H, W, 4), np.uint8), np.zeros((H, W, 4), np.uint8); halo(bk, k / 6, 0.0, 1.0 if t < -0.30 else 0.0, 1.0 if t < -0.42 else max(0.1, 1 - (t + 0.42) / 0.14)); u0 = max(0.0, min(1.0, (t + 0.55) / 0.30)); u0 = u0 * u0 * (3 - 2 * u0)
         for i, b in enumerate(order):
             g = go[b.name]; tx, ty, ro, fly = to[b.name]; hx, hy, ha = KX + b.cx * (1 + 0.22 * u0) + 0.9 * math.sin(t * 80 + i * 2) * (t < -0.2), b.cy * (1 + 0.05 * u0) - (6 + 7 * abs(spin[b.name])) * u0, spin[b.name] * u0; u = (t - g) / fly
             if u <= 0: b.draw(bk, hx, hy, ha, 0.3 + 0.7 * u0, k); pos[b.name] = (hx, hy); continue
             if u < 1:
-                e = u ** 1.35; x, y = hx + (tx - hx) * e, hy + (ty - hy) * e - 16 * math.sin(math.pi * e); b.draw(ft, x, y, ha + ro * e, 1.0, k, size=0.92); ox, oy = pos[b.name]; pos[b.name] = (x, y); seg = max(1.0, math.hypot(x - ox, y - oy)); ax_, ay_ = (x - ox) / seg, (y - oy) / seg; al = np.clip((fx - ox) * ax_ + (fy - oy) * ay_, 0, seg); q = np.exp(-(((fx - ox - al * ax_) ** 2 + (fy - oy - al * ay_) ** 2) / (0.9 + b.n * 0.07) ** 2)); f.q = np.maximum(f.q, 0.9 * q * (0.55 + 0.45 * np.sin(fx * 0.9 + fy * 0.5 + i))); f.u += q * 40 * math.sin(i * 2.1 + fy.mean()); f.v += q * 30 * np.sin(fx * 0.4 + i); continue
+                e = u ** 1.35; x, y = hx + (tx - hx) * e, hy + (ty - hy) * e - 16 * math.sin(math.pi * e); b.draw(ft, x, y, ha + ro * e, 1.0, k, size=0.92); ox, oy = pos[b.name]; pos[b.name] = (x, y); vx, vy = (x - ox) * 60, -(y - oy) * 60; [g_.blob(ox + (x - ox) * q, -(oy + (y - oy) * q), 0.8 + b.n * 0.02, 0.8 + b.n * 0.02, (vx * 0.30, vy * 0.30)) for q in (0.0, 0.5) if i % 2 == 0]; continue
             # on him: it breaks; what is left lies there and goes to ash
-            v = (t - g - fly); sh = max(0.0, 0.72 - v * 0.95)
+            v = (t - g - fly)
+            if v < 1 / 60 and b.name in pos: pos.pop(b.name); [g_.blob(tx + r.uniform(-3, 3), max(1.0, -ty), 1.7, 1.7, (r.uniform(-230, 190), r.uniform(20, 300))) for _ in range(2)]
+            sh = max(0.0, 0.72 - v * 0.95)
             if sh > 0.12 and i % 2 == 0: b.draw(ft, tx * (1 + 0.6 * min(1, v * 4)), min(-2.0, ty + 180 * v * v), ha + ro + v * 1.5 * (1 if tx > 0 else -1) * (v < 0.25), max(0, 1 - v * 1.6), k, size=sh)
-        if -0.05 < t < 0.10: q = np.exp(-(fx / 22) ** 2 - ((fy + 6) / 6) ** 2) * np.clip(0.2 + 1.1 * np.sin(fx * 0.7 + 9 * t) * np.sin(fy * 0.6 + 2), 0, 1.1); f.q = np.maximum(f.q, q); f.u += q * fx * 9; f.v -= q * 90
-        for _ in range(2): f.step(1 / 120); f.q[fy > 1] = 0
-        p = f.paint(); m = (p[..., 3] > 0) & (ft[..., 3] == 0); ft[m] = p[m]; dust(ft, crumbs, t); ash(ft, emb, t); dust(bk, loose, t, 200.0); back.append(bk); front.append(ft)
+        for _ in range(2): g_.step(1 / 120)
+        p = au.flow(g_, t, W, H, CX, CY, max(0.0, (t - 0.78) / 0.26)); m = (p[..., 3] > 0) & (ft[..., 3] == 0) if t < 0 else p[..., 3] > 0; ft[m] = p[m]; dust(ft, crumbs, t); ash(ft, emb, t); dust(bk, loose, t, 200.0); back.append(bk); front.append(ft)
     save(o, "throne_break_b", back[:42], (CX, CY)); save(o, "throne_break_f", front[18:], (CX, CY))
 
 
-BLACK = ((0.02, WINE), (0.10, RED), (0.19, FIRE), (0.28, GOLD), (0.36, INK))      # black fire: the heart of it is dark, only its skin burns
-
-
 def pillar(o: Path) -> None:
-    for n, (x0, wide, high, lean, last) in enumerate(((-5, 16.0, 78.0, -0.05, 0.20), (6, 16.0, 78.0, 0.06, 0.20), (0, 19.0, 86.0, 0.0, 0.28), (0, 27.0, 98.0, 0.0, 0.40)), 1):
-        w, h, cx, cy = 112, 128, 56, 112; Y, X = np.mgrid[0:h, 0:w] + 0.5; X, Y = X - cx, Y - cy; r = np.random.default_rng(n); out = []; st = [(x0 + r.uniform(-wide, wide), r.uniform(110, 260), r.uniform(-70, 70), r.uniform(0.9, 3.0), r.uniform(0, 6), r.uniform(0, 0.08)) for _ in range(20 + 14 * (n == 4))]
-        big, fine = drift(512, w, r, 5.0), drift(512, w, r, 2.0); rows, cols = np.mgrid[0:h, 0:w]; run = []; far = KX - 34; ends = last + 0.36; UP = -Y
-        for k in range(round(ends * 60) + 6):
-            t = k / 60; top = high * min(1.0, (t / 0.055) ** 0.7 if t > 0 else 0.12) * (1 + 0.10 * math.sin(t * 38)); gone = max(0.0, (t - last) / 0.36); base = gone ** 1.5 * high * 0.55 + (gone > 0) * 5 * np.sin(X * 0.45 + n) * np.sin(X * 0.17 + 2)      # it is let go from below and tears as it climbs
-            sc = ((rows * 0.62 + t * 330) % 511).astype(int); N = big[sc, cols] * 0.55 + fine[((rows * 0.8 + t * 420) % 511).astype(int), cols] * 0.45; v = np.clip((UP - base) / np.maximum(4.0, top * (1 + 0.25 * gone) - base), 0, 1.2); mid = x0 + lean * UP + np.sin(UP * 0.075 - t * 26) * 5.0 * v
-            half = wide * (0.72 + 0.5 * np.exp(-((UP - base) / 7) ** 2) * (gone == 0)) * np.clip(1 - v, 0, 1) ** 0.55 * (1 - 0.55 * gone) * (np.clip((UP - base) / 16, 0.0, 1) ** 0.5 if gone > 0 else 1.0); heat = 1 - np.abs(X - mid) / np.maximum(0.5, half) - (0.10 + 0.60 * v + 0.95 * gone) * (0.35 + 0.55 * N) - np.clip((UP - 92) / 16, 0, 1); heat[(UP < base) | (Y > 0.5) | (v >= 1)] = -1
-            a = np.zeros((h, w, 4), np.uint8); skin = heat * half / 7.0
-            for lim, col in BLACK: a[skin > lim] = (*col, 255)
-            split = (skin > 0.62) & (np.sin(X * 0.8 + 2.0 * np.sin(UP * 0.09 - t * 30)) > 0.93) & (gone < 0.4); a[split] = (*FIRE, 255)      # threads of light run up through the dark
+    for n, (x0, wide, high, lean, last) in enumerate(((-4, 8.5, 74.0, -0.10, 0.13), (5, 8.5, 74.0, 0.10, 0.13), (0, 11.0, 84.0, 0.0, 0.17), (0, 16.0, 100.0, 0.0, 0.26)), 1):
+        w, h, cx, cy = 112, 128, 56, 112; Y, X = np.mgrid[0:h, 0:w] + 0.5; X, Y = X - cx, Y - cy; r = np.random.default_rng(n); out = []; run = []; st = [(x0 + r.uniform(-wide, wide), r.uniform(110, 260), r.uniform(-70, 70), r.uniform(0.9, 3.0), r.uniform(0, 6), r.uniform(0, 0.08)) for _ in range(20 + 14 * (n == 4))]
+        far = KX - 34; G = 2300.0; g = Gold(-cx, w - cx, h + 60, seed=20 + n, cool=0.9, g=G, soak=9.0); V = math.sqrt(2 * G * high); ends = 0.86 if n < 4 else 1.0
+        for k in range(round(ends * 60)):
+            t = k / 60      # a thick spout, pressed up through the crack; its foot is wide, it tears as it falls
+            if t < last:
+                e = 1 - 0.50 * t / last; g.blob(x0 + 1.2 * math.sin(k * 1.3), 5.0 if k else 9.0, wide * (0.62 - 0.22 * t / last), 5.2 if k else 9.5, (V * lean, V * e))
+                for _ in range(2): sd = r.choice((-1, 1)); g.blob(x0 + sd * wide * 0.7, 2.5, 1.5, 1.8, (sd * r.uniform(40, 130), V * r.uniform(0.25, 0.60)))
+            for _ in range(2): g.step(1 / 120)
+            a = au.flow(g, t, w, h, cx, cy, max(0.0, (t - ends + 0.26) / 0.25))
             for sx, vy, vx, z, sp, t0 in st:
                 d = t - t0
                 if d > 0: y = -vy * d + 380 * d * d; q = np.abs(X - sx - vx * d) + np.abs(Y - y) * (0.8 + 0.4 * math.sin(sp + 10 * d)); m = (q < z) & (Y < 1); a[m] = (*STONE[1], 255); a[m & (Y < y - z * 0.2)] = (*STONE[3], 255)
@@ -187,7 +190,7 @@ def pillar(o: Path) -> None:
         # the crack: from the foot of the throne to him in 0.14 s, then it opens round him and goes out
         gw, gh = int(far) + 40, 26; gx, gy = 30, 14; YY, XX = np.mgrid[0:gh, 0:gw] + 0.5; XX, YY = XX - gx, YY - gy; jag = 1.8 * np.sin(XX * 0.23 + n) + 1.1 * np.sin(XX * 0.61 + 2 * n) + np.sin(XX * 1.3) * 0.5; R = 24 if n == 4 else 17
         for k in range(54):
-            t = -0.14 + k / 60; head = far * (1 - min(1.0, (t + 0.14) / 0.13)); a = np.zeros((gh, gw, 4), np.uint8); old = max(0.0, t) / 0.72; line = (XX > head) & (XX < far); thick = 1.5 * (1 - old) * np.clip((XX - head) / 6, 0.3, 1); q = np.abs(YY - jag * np.clip(XX / 14, 0, 1))
+            t = -0.14 + k / 60; head = far * (1 - min(1.0, (t + 0.14) / 0.13)); a = np.zeros((gh, gw, 4), np.uint8); old = max(0.0, t) / 0.72; line = (XX > head) & (XX < far); thick = 2.1 * (1 - old) * np.clip((XX - head) / 6, 0.3, 1); q = np.abs(YY - jag * np.clip(XX / 14, 0, 1))
             if old < 1: a[line & (q < thick + 0.9)] = (*INK, 255); hot = np.exp(-(XX - head) / 26) if t < 0.03 else np.full(XX.shape, 0.5 * (1 - old * 2)); a[line & (q < thick) & (hot > 0.08)] = (*RED, 255); a[line & (q < thick) & (hot > 0.3)] = (*FIRE, 255); a[line & (q < thick * 0.8) & (hot > 0.65)] = (*GOLD, 255)
             if t > -0.03 and old < 1:
                 e = min(1, (t + 0.03) / 0.05) * R; an = np.arctan2(YY / 0.3, XX - x0 * 0.6); rr = np.hypot(XX - x0 * 0.6, YY / 0.3)

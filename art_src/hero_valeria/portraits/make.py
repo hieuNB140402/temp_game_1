@@ -1,5 +1,5 @@
 """Her pictures for the posters, the cards and the avatar, from the figure the rig is built of (long sword, no scarf): <venv python> make.py <avatar out png>
-mortal.png, corrupted.png: the guard, one pixel a cell. The avatar: head and shoulders without the sword, six pixels a cell."""
+mortal.png, corrupted.png: the guard, one pixel a cell. The avatar: head and shoulders without the sword, seven pixels a cell."""
 import sys
 from pathlib import Path
 
@@ -12,5 +12,5 @@ for dark, name in ((False, "mortal"), (True, "corrupted")):
     im = Image.fromarray(f.build(HERE.parent / "source", dark)[0]); im.crop(im.getbbox()).save(HERE / (name + ".png"))
 parts = f.build(HERE.parent / "source", False)[1]
 for n in ("blade", "hand_f", "hand_n", "fore_f"): parts[n] = parts[n] * 0
-bust = Image.fromarray(f.stack(parts)[0]).crop((14 + f.OX, 4 + f.OY, 39 + f.OX, 29 + f.OY)).resize((150, 150), 0)
-out = Image.new("RGBA", (152, 152)); out.paste(bust, (1, 1)); out.save(sys.argv[1], optimize=True)
+bust = Image.fromarray(f.stack(parts)[0]).crop((16 + f.OX, 6 + f.OY, 37 + f.OX, 27 + f.OY)).resize((147, 147), 0)
+out = Image.new("RGBA", (152, 152)); out.paste(bust, (2, 3)); out.save(sys.argv[1], optimize=True)

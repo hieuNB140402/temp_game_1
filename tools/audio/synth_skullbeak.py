@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Sounds of the Skullbeak: a carrion bird the size of a man. A vulture's rasp and a raven's croak bent far down, an eagle's scream torn open on top. Its wings are
-heavy leather and air; its plumes are thrown knives, one hard edge each; its claws tear three edges at a time; its beak is bone, and falls out of the sky. Recordings and tools: beast_kit.py.
+heavy leather and air. Since Task 20.182 nothing of it is steel: a plume goes into flesh like a nail (a thick, wet stroke, its barbs dragged in after it), the claws rip cloth and hide, the beak is
+bone that goes through him into the stones. Little above 3 kHz. Recordings and tools: beast_kit.py.
 
   python3 tools/audio/synth_skullbeak.py <out folder> [cue id ...]     (needs numpy and GStreamer)
   then  python3 tools/audio/wire_enemy_cues.py wire <out folder> --manifest tools/audio/skullbeak_cues.json
@@ -8,11 +9,12 @@ heavy leather and air; its plumes are thrown knives, one hard edge each; its cla
 import sys
 
 import numpy as np
-from beast_kit import N, armour, bare, blade, dried, edge, fit, haunt, level, main, place, rock, shape, strike, swell, take, throat, under, weight
+from beast_kit import N, bare, dried, fit, haunt, level, main, place, shape, swell, take, throat, under, weight
 
 VULTURE, RAVEN, EAGLE = 188041, 716962, 583615
 WINGS, FLUTTER, BONE, RATTLE = 596541, 651753, 574752, 202102
 ROCK, DEBRIS, FALL = 524312, 703247, 109360
+STAB, GUT, RIP, CARCASS, THUD, SLAM, CREAK = 385966, 522168, 530919, 234236, 640204, 591380, 664929
 
 
 def croak(L, r, a=0.0, pitch=(0.62, 0.48), rough=0.7, dark=0.6):
@@ -35,30 +37,43 @@ def beat(L, size=1.0, pitch=0.7, a=0.24):
     return bare(o, 2.6, 0.6)
 
 
-def quills(L, r, at, n, size=1.0):
-    """Plumes thrown like knives: small edges one after the other, the hardest at second `at`."""
-    o = np.zeros(N(L))
-    place(o, armour(min(L - at, 0.3), r, 1.0 * size, 0.35), at, 0.8)
-    place(o, weight(min(L - at, 0.3), 0.8 * size), at, 0.75)
-    o = dried(o, at + 0.08, 0.07)
-    place(o, haunt(L, at, r, 1.15, 0.16, 0.6), 0, 0.7)
-    for i in range(n):
-        t = at - 0.022 * (n - 1 - i) + (0.0 if i == n - 1 else float(r.uniform(-0.004, 0.004)))
-        g = (0.35 + 0.3 * i / n) if i < n - 1 else 1.25
-        o = strike(o, edge(0.16 if i < n - 1 else 0.25, 0.4 if i < n - 1 else 1.0 * size, float(r.uniform(0.95, 1.2)) if i < n - 1 else 1.0), max(0.0, t), g, 0.1 if i < n - 1 else 0.4)
-    return o
+def tone(x, k=1.7): return np.tanh(k * x) * 0.6
+
+
+def flap(L, size=1.0, pitch=0.62, a=0.24):
+    """A whole wing, thick as a sail: the skin fills, one deep clap of air, the plumes rattle after it."""
+    o = np.zeros(N(L)); place(o, level(fit(take(WINGS, a, a + L * pitch, pitch, 90, 2600, 0.02, 0.1), L)) * swell(L, L * 0.22, L * 0.6), 0, 1.0); place(o, take(475135, 0.04, 0.7, 0.55, 90, 1500, 0.04, 0.18), 0.02, 0.9 * size)
+    place(o, shape(take(THUD, 0.17, 0.6, 0.62, 70, 700, 0.02), 0.05 * size, 0.06, 0.02), L * 0.24, 0.5 * size); place(o, level(fit(take(FLUTTER, 1.1, 1.1 + L * 0.7, 0.7, 260, 2600, 0.05, 0.1), L)) * swell(L, L * 0.5, L * 0.4), 0, 0.35)
+    return bare(o, 1.7, 0.8)
+
+
+def nail(L, r, at, size=1.0):
+    """A plume like a nail: a short thick whirr of air, then it goes in. No click in front: the stroke opens within 4 ms, deep and wet, the barbs drag through, the quill hums dully and stops."""
+    o = np.zeros(N(L)); air = fit(take(475135, 0.0, at * 1.1 + 0.02, 1.0, 180, 2400, 0.02, 0.01), at); place(o, level(air) * swell(at, at * 0.9, 0.012, 2.0), 0, 0.5)
+    b = np.zeros(N(0.32)); place(b, shape(take(STAB, 0.24, 0.6, 0.62, 140, 2900, 0.004), 0.03 * size, 0.04 * size, 0.004), 0, 1.1); place(b, shape(take(CARCASS, 20.95, 21.4, 0.8, 200, 3000, 0.004), 0.035 * size, 0.05 * size, 0.004), 0.004, 0.8)
+    place(b, shape(take(THUD, 0.17, 0.6, 0.85, 60, 1100, 0.003), 0.05 * size, 0.05 * size, 0.003), 0.002, 1.0 * size); place(b, shape(take(GUT, 0.05, 0.5, 0.8, 220, 2600, 0.01), 0.05, 0.05, 0.01), 0.03, 0.55)
+    place(o, tone(b, 2.0), at, 1.5); t = np.arange(N(0.22)) / 44100; q = level(fit(take(CREAK, 1.0, 1.25, 0.8, 200, 1500, 0.01, 0.05), 0.22)) * (0.5 + 0.5 * np.sin(2 * np.pi * 27 * t)) * np.exp(-t / 0.05); place(o, q, at + 0.05, 0.5)
+    fl = level(fit(take(FLUTTER, 1.35, 1.75, 0.9, 400, 3000, 0.02, 0.15), 0.3)) * swell(0.3, 0.05, 0.2); place(o, fl, at + 0.06, 0.35); return o
 
 
 def rake(L, r, at, tears, size=1.0):
-    """The claws come through: the air drawn in ahead of them, one tear hard on the other as the talons bite, the weight of the bird behind them."""
-    o = np.zeros(N(L))
-    place(o, armour(min(L - at, 0.3), r, 0.9 * size, 0.3), at, 0.7)
-    place(o, weight(min(L - at, 0.34), 1.0 * size), at, 0.9)
-    o = dried(o, at + 0.1, 0.08)
-    place(o, haunt(L, at, r, 1.0, 0.16, 0.7), 0, 0.85)
+    """The claws: the wind of the whole bird in front of them, then cloth and hide torn, long, rip on rip, its weight on top."""
+    o = np.zeros(N(L)); air = fit(take(475135, 0.0, at + 0.03, 0.8, 120, 2000, 0.02, 0.01), at + 0.02); place(o, level(air) * swell(at + 0.02, at * 0.9, 0.03, 1.6), 0, 0.75)
+    b = np.zeros(N(L - at))
     for i, t in enumerate(tears):
-        o = strike(o, edge(0.24, 1.0 * size, 1.06 - 0.07 * i), at + t, 1.25 - 0.18 * i, 0.4 if i == 0 else 0.15)
-    return o
+        x = level(fit(take(RIP if i % 2 else GUT, 0.02 + 0.05 * i, 0.02 + 0.05 * i + 0.2, 0.86 - 0.05 * i, 240, 3300, 0.003, 0.03), 0.2)); e = np.arange(len(x)) / 44100; place(b, x * np.minimum(e / 0.004, 1) * np.exp(-np.maximum(e - 0.05 * size, 0) / 0.035), t, 1.0 - 0.1 * i)
+    place(b, shape(take(CARCASS, 20.95, 21.5, 0.7, 180, 2800, 0.004), 0.08 * size, 0.06, 0.004), 0.0, 0.8); place(b, shape(take(THUD, 0.17, 0.7, 0.72, 55, 1000, 0.003), 0.06 * size, 0.06 * size, 0.003), 0.004, 1.0 * size); place(b, weight(min(L - at, 0.3), 0.7 * size), 0, 0.4)
+    place(o, tone(b, 2.0), at, 1.45); return o
+
+
+def plunge(L, r, at):
+    """Out of the sky: a falling rush that thickens, a blink of nothing, bone through him and on into the paving; the slabs jump, the shed plumes strike all round."""
+    o = np.zeros(N(L)); t = np.arange(N(at)) / 44100; w = level(fit(take(475135, 0.0, 0.5, 0.62, 80, 1800, 0.01, 0.02), at)) + 0.7 * level(fit(take(WINGS, 0.95, 1.4, 0.8, 150, 2400, 0.01, 0.02), at)); place(o, w * (t / at) ** 1.8 * np.clip((at - 0.012 - t) / 0.01, 0, 1), 0, 0.9)
+    b = np.zeros(N(L - at)); place(b, shape(take(STAB, 0.24, 0.6, 0.5, 110, 2600, 0.003), 0.04, 0.05, 0.003), 0, 1.0); place(b, shape(take(BONE, 0.33, 0.8, 0.5, 130, 2400, 0.004), 0.05, 0.06, 0.004), 0.004, 0.7); place(b, shape(take(CARCASS, 20.95, 21.5, 0.65, 180, 2600, 0.004), 0.06, 0.07, 0.004), 0.004, 0.7)
+    place(b, shape(take(THUD, 0.17, 0.9, 0.55, 45, 900, 0.003), 0.1, 0.09, 0.003), 0.0, 1.2); place(b, weight(0.5, 1.4), 0, 0.7); place(b, shape(take(ROCK, 0.0, 0.7, 0.62, 110, 2800, 0.004), 0.12, 0.1, 0.004), 0.04, 0.85); place(b, shape(take(FALL, 0.0, 1.0, 0.6, 70, 2200, 0.01), 0.14, 0.12, 0.01), 0.05, 0.6)
+    place(o, tone(b, 2.2), at, 1.6)
+    for i in range(7): place(o, shape(take(STAB, 0.24, 0.5, float(r.uniform(0.7, 0.95)), 220, 2800, 0.003), 0.012, 0.018, 0.003), at + 0.06 + 0.017 * i + float(r.uniform(0, 0.008)), 0.34)                 # the ring of nails
+    k = L - at - 0.16; place(o, level(fit(take(DEBRIS, 0.4, 0.4 + k, 1.0, 300, 3200, 0.02, 0.2), k)) * np.exp(-np.arange(N(k)) / 44100 / 0.14), at + 0.16, 0.45); return o
 
 
 def build(cid: str, L: float, r) -> np.ndarray:
@@ -69,27 +84,24 @@ def build(cid: str, L: float, r) -> np.ndarray:
     elif cid == "sk_rustle":   # the wings folded in, plume over plume
         place(o, level(fit(take(FLUTTER, 1.1, 1.6, 0.8, 180, 4500, 0.05, 0.12), L)) * swell(L, 0.1, 0.15), 0)
     elif cid == "sk_flick":
-        o = beat(L, 0.8, 1.0)
-        place(o, take(475135, 0.04, 0.6, 1.25, 200, 5000, 0.02, 0.1), 0.02, 0.7)
+        o = flap(L, 1.0, 0.8)
     elif cid == "sk_quills":
-        o = quills(L, r, 0.12, 1, 0.95)
+        o = nail(L, r, 0.16, 1.0)
     elif cid == "sk_quills_down":   # thrown from the air, with the whole bird behind it
-        o = quills(L, r, 0.14, 1, 1.25)
+        o = nail(L, r, 0.18, 1.3)
     elif cid == "sk_rake":
-        o = rake(L, r, 0.16, (0.0, 0.028, 0.056))
+        o = rake(L, r, 0.16, (0.0, 0.035, 0.07))
     elif cid == "sk_rake_both":
-        o = rake(L, r, 0.16, (0.0, 0.026, 0.07, 0.096), 1.25)
+        o = rake(L, r, 0.16, (0.0, 0.03, 0.085, 0.12), 1.3)
     elif cid == "sk_lift":   # it throws itself off the stones
-        o = beat(L, 1.6, 0.6)
+        o = flap(L, 1.5, 0.55)
         place(o, take(DEBRIS, 0.1, 0.6, 0.9, 200, 3000, 0.02, 0.25), 0.05, 0.35)
     elif cid == "sk_wing":
-        o = beat(L, 1.0, 0.72, 0.9)
+        o = flap(L, 1.0, 0.66, 0.9)
     elif cid == "sk_screech":   # high over him, before it drops
-        place(o, scream(L, r) * swell(L, 0.03, 0.12), 0)
+        place(o, (0.45 * scream(L, r, 2.4, (0.6, 0.42), 0.6) + croak(L, r, 0.0, (0.72, 0.5), 0.8, 0.8)) * swell(L, 0.03, 0.12), 0)
     elif cid == "sk_pierce":   # out of the sky, beak first; it arrives 200 ms in
-        b = rock(0.7, r, 1.4)
-        place(b, shape(take(BONE, 0.05, 0.4, 0.6, 150, 4000), 0.02, 0.04), 0, 0.8)
-        o = blade(L, r, 0.2, 0.75, 1.5, 0.95, 1.9, 1.0, 0.34, 1.1, b, 0.22)
+        o = plunge(L, r, 0.2)
     elif cid == "sk_hurt":
         place(o, (0.45 * scream(L, r, 2.4, (0.72, 0.5), 0.3) + croak(L, r, 0.0, (0.85, 0.6), 0.6, 0.4)) * swell(L, 0.01, L * 0.7), 0, 1.0)
         place(o, take(FLUTTER, 1.5, 1.8, 1.0, 250, 4500, 0.01, 0.12), 0.02, 0.6)

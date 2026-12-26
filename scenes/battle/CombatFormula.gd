@@ -179,27 +179,18 @@ static func compute_victory_rewards(stage_data: Dictionary, cleared: Dictionary,
 	var ch: int = int(stage_data.get("chapter", 1))
 	var st: int = int(stage_data.get("stage", 1))
 	var key: String = "%d:%d" % [ch, st]
+	var first: bool = bool(bonus_loot.get("first", not cleared.has(key)))   # StagePay: the first win pays much, every other one a little Gold
+	var own: Dictionary = StagePay.base(stage_data, first)
 	var first_gems: int = int(r.get("firstClearGems", 0)) if not cleared.has(key) else 0
 	var cp: float = 1.0 + float(bonus_loot.get("cursePct", 0.0))   # Cursed Expedition: the Curses' extra on gold, stones and Hell Ember
 	return {
-		"gold": roundi(float(int(r.get("gold", 0)) + int(bonus_loot.get("gold", 0))) * cp) * mult,
-		"upgradeStones": roundi(float(int(r.get("upgradeStones", 0)) + int(bonus_loot.get("upgradeStones", 0))) * cp) * mult,
-		"gems": int(r.get("gems", 0)) * mult + first_gems + int(bonus_loot.get("markGems", 0)),   # markGems: the first clear with 3 Curses
+		"gold": roundi((float(own["gold"]) + float(bonus_loot.get("gold", 0))) * cp) * mult,
+		"upgradeStones": roundi((float(own["upgradeStones"]) + float(bonus_loot.get("upgradeStones", 0))) * cp) * mult,
+		"gems": (int(r.get("gems", 0)) * mult if first else 0) + first_gems + int(bonus_loot.get("markGems", 0)),   # markGems: the first clear with 3 Curses
 		"standardKeys": int(bonus_loot.get("standardKeys", 0)),
-		"hellEmber": roundi(float(ember_drop(stage_data) + int(bonus_loot.get("hellEmber", 0))) * cp) * mult,
-		"stageKey": key, "chapter": ch, "stage": st,
+		"hellEmber": roundi((float(ember_drop(stage_data)) * StagePay.mult("ember", first) + float(bonus_loot.get("hellEmber", 0))) * cp) * mult,
+		"stageKey": key, "chapter": ch, "stage": st, "first": first,
 	}
-
-
-## How many gear pieces a stage victory drops: the stage's rewards.equipmentDropChance (data/stages.json) rolled once, or stageRun.bossGearRolls
-## times on an isBoss stage (data/economy.json), plus one sure roll with the double-loot ad. Each roll is a uniform pick from the stage's dropPool.
-static func gear_roll_count(stage_data: Dictionary, double_loot: bool) -> int:
-	var chance: float = Economy.gear_roll_chance(stage_data)
-	var count: int = 1 if double_loot else 0
-	for _i: int in range(Economy.gear_rolls(stage_data)):
-		if randf() < chance:
-			count += 1
-	return count
 
 
 ## `count` pieces out of the stage's dropPool.
@@ -238,7 +229,7 @@ static func commit_victory_to_save(sm: Node, stage_data: Dictionary, double_loot
 			sm.call("add_currency", key, int(rew[key]), false)
 	var dropped: Array[String] = []
 	if im != null:
-		dropped.assign(drops as Array if drops != null else roll_drops(stage_data, gear_roll_count(stage_data, double_loot)))   # `drops`: rolled when the fight was won, to be shown
+		dropped.assign(drops as Array if drops != null else roll_drops(stage_data, StagePay.gear(bool(rew["first"]), double_loot)))   # `drops`: rolled when the fight was won, to be shown
 		for tid: String in dropped: im.call("add_equipment_instance", tid, 1, false)
 	rew["droppedItems"] = dropped
 	var won: Array = []   # Relics from the run's bag: new ones, or Hell Ember for a duplicate

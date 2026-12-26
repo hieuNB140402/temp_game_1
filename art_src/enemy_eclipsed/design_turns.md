@@ -41,3 +41,13 @@ He leads chapter 5 (the first normal fight of each stage) and is one of six in t
 ## No shine (approved 2026-12-26, Task 20.170)
 The owner: "bớt độ bóng". `rig/tools/matte.py` (called at the end of `cut()`) takes the near white spots off plate and sword: greys end at 98 (they went to 229) in seven flat steps; whatever glows and the sun's own picture are left alone. `KNEE, CAP, SPOT, STEPS` set the level:
 he was shown 124 (light), 98 (chosen) and 78 (dull). After a change: `build.sh`, or only the rig and `fx/swallow.py` + `pack.py`; then the ARCHIVE portrait (`tools/rig/archive_portraits.gd`, `art_src/ui_archive/make_portraits.py`). `swallow.py` lights the plate from 78 up (it was 92), so that as much of it takes fire as before.
+
+## Effects and sounds, second round (approved 2026-12-27, Task 20.183)
+What the owner disliked: thick, even, flat trails; a touch without satisfaction; an eclipse like a sticker. He chose "torn darkness with a thin burning rim" and sounds that are literal and hardly processed. Clips, hit times and numbers are the old ones.
+- `fx/torn.py`: `Rag` (a trail that is a slender rag of night: only its front lip burns, it splits into strands and lets go), `Ash` (what it becomes), `edge` (the way of a rig point). `fx/umbral.py <out> <rig dir> [names]` draws `van_*`, `claw_*` and
+  `fall_*` with them (it replaces `atk_claw.py` and most of `atk_vanguard.py` and `atk_eclipse.py`); `eclipse()` is the living corona, `gash` / `Tear` a wound (one white line for a frame, then black with torn lips).
+- A trail stands at `hero_home` + his reach (240; 205 in the claw), not at `base`: he is still on his way when it begins, and it lay beside the blade. It starts 0.108 s before the blow, so that its lip is on the sword's tip in every frame.
+- Wounds are `"on": "HIT"`; the broken floor and the black sun `"stays"`. In Eclipse Fall the freeze comes at 0.085 s, just after the HP goes, so that cut, wound, number and sound fall in one frame; a `dim` keeps the sky dark until the sun's light
+  runs to one bead (the diamond ring) and the day is back.
+- Sounds `ekv_*` (`tools/audio/synth_eclipsed_skills.py <out> wire <project>`): two files a clip, what leads up to the blow and the blow. `synth_eclipsed.py` keeps his states and his entrance; its `wire` rebuilds his whole entry, so run the other after it.
+- Demos `build/demo/foe_fx2/ky_si/`.

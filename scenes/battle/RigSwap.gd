@@ -41,4 +41,6 @@ static func _ash(rig: CutoutRig, clip: Dictionary, t: float) -> void:
 	var amount: float = RigPose.value(keys, t, 1.0, false) if not keys.is_empty() else 0.0
 	mat.set_shader_parameter("amount", amount)
 	for p: Variant in rig.meta.get("parts", []) as Array:
-		rig.sprite(str((p as Dictionary)["name"])).material = mat if amount > 0.0 else null
+		var spr: Sprite2D = rig.sprite(str((p as Dictionary)["name"]))
+		if spr.has_meta("drape"): (spr.get_meta("drape") as ShaderMaterial).set_shader_parameter("amount", amount)   # RigDrape: waving cloth has the ash in its own shader
+		else: spr.material = mat if amount > 0.0 else null

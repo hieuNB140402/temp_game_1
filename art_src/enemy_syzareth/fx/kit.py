@@ -58,9 +58,19 @@ def flame(f: Frame, x, y, ang, length, width, tones, wob=0.0) -> None:
         f.put((np.abs(v) <= prof * width / 2 * k) & (prof > 0) & (u <= 0.35 + 0.65 * k), t)
 
 
+THIN = False      # bend.py turns it on: sheets as wide as the field are made light
+L_, R_ = 62, 308      # of a sheet 404 cells wide, the columns a phone can see, and 10 more for a shake
+
+
 def save(out: Path, name: str, frames: list, pivot: tuple, loop: bool = False, fps: float = FPS) -> None:
     a = [f.a if isinstance(f, Frame) else f for f in frames]
     h, w = a[0].shape[:2]
+    if THIN and h * w >= 100000 and fps > 45: a, fps = a[::2], fps / 2      # a sheet as wide as the screen: 30 pictures a second, or an attack takes 30 MB
+    if THIN and w == 404 and pivot[0] == 128.0:      # what only a fold or a tablet shows goes into a sheet of its own, <name>_wide, which a phone never reads (RigForm.wide)
+        rest = [f.copy() for f in a]
+        for f in rest: f[:, L_:R_] = 0
+        a = [f[:, L_:R_] for f in a]; pivot = (pivot[0] - L_, pivot[1]); w = R_ - L_
+        if any(f[..., 3].any() for f in rest): save(out, name + "_wide", rest, (128.001, pivot[1]), loop, fps)
     d = Path(out) / name; d.mkdir(parents=True, exist_ok=True)
     cols = max(1, min(len(a), 4096 // w))
     rows = [np.concatenate(a[i:i + cols] + [np.zeros_like(a[0])] * (cols - len(a[i:i + cols])), 1) for i in range(0, len(a), cols)]

@@ -8,6 +8,7 @@ extends RefCounted
 ## A sheet whose meta has a "palette" holds colour numbers, one byte a pixel (art_src/enemy_veyrath/fx/pack.py): ink() is the material that gives them their colours.
 
 const PALETTE: Shader = preload("res://assets/shaders/fx_palette.gdshader")
+const BEND: Shader = preload("res://assets/shaders/fx_bend.gdshader")   # meta "bend": the sheet pulls the arena's own picture out of place
 const ROOT: String = "res://assets/sprites/vfx/karma/"
 static var _cache: Dictionary = {}
 static var _pivot: Dictionary = {}
@@ -171,17 +172,17 @@ static func frames(id: String) -> SpriteFrames:
 	var pal: Array = info.get("palette", []) as Array
 	if not pal.is_empty():
 		_colours[id] = pal
-		_ink[id] = _dye(pal, {})
+		_ink[id] = _dye(pal, {}, BEND if bool(info.get("bend", false)) else PALETTE)
 	return sf
 
 
-static func _dye(pal: Array, map: Dictionary) -> ShaderMaterial:
+static func _dye(pal: Array, map: Dictionary, look: Shader = PALETTE) -> ShaderMaterial:
 	var strip: Image = Image.create_empty(256, 1, false, Image.FORMAT_RGBA8)
 	for i: int in range(pal.size()):
 		var c: String = str(pal[i])
 		strip.set_pixel(i, 0, Color(str(map.get(c.left(6), c.left(6))) + c.substr(6)))
 	var mat := ShaderMaterial.new()
-	mat.shader = PALETTE
+	mat.shader = look
 	mat.set_shader_parameter("palette", ImageTexture.create_from_image(strip))
 	return mat
 

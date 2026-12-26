@@ -333,27 +333,58 @@ class Player:
     def run_stage(self, si, double=False):
         self.src = 'stages'
         st = STAGES[si]; r = st['rewards']; first = si >= self.stage
+        self.log['first' if first else 'again'] = self.log.get('first' if first else 'again', 0) + 1
+        fw = ECON['stageRun'].get('firstWin')     # the first win pays much, a win again only a little Gold (2026-12-26); without the block: the old rule
         m = 2 if double else 1
-        self.add('gold', r['gold'] * m * self.S['stage_gold_mult'])
-        self.add('upgradeStones', (r['upgradeStones'] + ECON['stageRun']['eliteStones']) * m * self.S['stage_stone_mult'])
+        if fw and not first:
+            self.add('gold', r['gold'] * ECON['stageRun']['repeat']['goldPct'])
+            self.log['runs'] += 1; self.archive_fights(st); self.level_fights(st, si, first)
+            return
+        gm, sm_, em_ = (fw['goldMult'], fw['stonesMult'], fw['emberMult']) if fw else (1, 1, 1)
+        self.add('gold', r['gold'] * m * gm * self.S['stage_gold_mult'])
+        self.add('upgradeStones', (r['upgradeStones'] + ECON['stageRun']['eliteStones']) * m * sm_ * self.S['stage_stone_mult'])
         ed = self.S.get('ember_drops') or [TREES['emberDrops']['stageClear'], TREES['emberDrops']['bossClear'], TREES['emberDrops']['eliteNode']]
         ember = (ed[1] if st.get('isBoss') else ed[0]) + ed[2]
-        self.add('hellEmber', ember * m * self.S['ember_mult'])
+        self.add('hellEmber', ember * m * em_ * self.S['ember_mult'])
         self.add('gems', r['gems'] * m * self.S['stage_gems_mult'] + (r['firstClearGems'] * self.S['first_clear_gems_mult'] if first else 0))
         sr = ECON['stageRun']
-        ch = r.get('equipmentDropChance', sr['gearRollChance'])
+        ch = r.get('equipmentDropChance', sr.get('gearRollChance', 0.0))   # the old roll; since Task 20.181 a first win drops firstWin.gear pieces
         ch = 1.0 if ch >= 1.0 else min(1.0, ch * self.S['drop_mult'])      # the game rolls the data's chance; a sure drop (1.0) stays sure
-        rolls = (1 if self.rng.random() < ch else 0) + (1 if double else 0)
+        rolls = (fw['gear'] if fw else 1 if self.rng.random() < ch else 0) + (1 if double else 0)
         for _ in range(rolls):
             pool = r['dropPool']
             if pool: self.drop(self.rng.choice(pool))
         if self.cleared(1, 10) or si >= 9:
             self.relic_roll('ELITE')
-            self.relic_roll('CHAPTER_BOSS' if st.get('isBoss') else 'BOSS')
+            self.relic_roll('CHAPTER_BOSS' if st.get('isBoss') else 'BOSS', RELICS['drops']['CHAPTER_BOSS']['weights'] if fw and fw.get('bossRelic') and st.get('isBoss') and st['stage'] in (5, 10) else None)
         if first: self.stage = si + 1
         self.log['runs'] += 1
         self.archive_fights(st)
         self.level_fights(st, si, first)
+
+    # The Endless Abyss, where a player goes once no stage pays any more: he takes his loot home at a milestone. Its fights count for the ARCHIVE and the hero's level.
+    def run_abyss(self, n):
+        src, self.src = self.src, 'abyss'
+        A = MODES['abyss']; R = A['rewards']
+        for f in range(1, n + 1):
+            role = 'BOSS' if f % A['bossEvery'] == 0 else 'ELITE' if f % A['eliteEvery'] == 0 else 'NORMAL'
+            k = R['roleMult'][role]
+            self.add('gold', (R['gold'][0] + R['gold'][1] * f) * k * self.S['mode_mult']); self.add('upgradeStones', (R['upgradeStones'][0] + R['upgradeStones'][1] * f) * k * self.S['mode_stone_mult'])
+            self.add('gems', R['gems'].get(role, 0) * self.S['mode_gems_mult']); self.add('hellEmber', R['hellEmber'].get(role, 0))
+            if role in R['relicRoll']: self.relic_roll(R['relicRoll'][role])
+        for fc in A['firstClear']:
+            if self.abyss_floor < fc['floor'] <= n:
+                self.add('gems', fc.get('gems', 0) * self.S['mode_gems_mult']); self.add('goldenKeys', fc.get('goldenKeys', 0))
+                if fc.get('relic'): self.relic_roll('CHAPTER_BOSS', RELICS['drops']['CHAPTER_BOSS']['weights'])
+        self.abyss_floor = max(self.abyss_floor, n); self.log['abyss'] = self.log.get('abyss', 0) + 1
+        P = A['pools']
+        for f in range(1, n + 1):
+            role = 'BOSS' if f % A['bossEvery'] == 0 else 'ELITE' if f % A['eliteEvery'] == 0 else 'NORMAL'
+            node = {'type': 'BATTLE', 'role': role, 'enemyId': self.arch_rng.choice(P[role])}
+            self.archive_fights({'nodes': [node]}); self.level_fights({'nodes': [node]}, f, False)
+        self.src = src
+
+    def abyss_depth(self): return next(n for at, n in ((30, 20), (20, 15), (0, 10)) if self.stage >= at)
 
     # hero levels (data/hero_levels.json): campaign fights only, one hero after the other to the last level; the points' power is left out (combat_sim.gd measures it)
     def level_fights(self, st, si, first):
@@ -449,7 +480,7 @@ class Player:
         L = STAGES[max(0, self.stage - 1)]['rewards'] if self.stage > 0 else None
         if L is not None and S['modes']:
             if self.unlocked('BOUNTY') and time_left >= 9:
-                self.add('gold', 4.5 * L['gold'] * S['mode_mult']); self.add('upgradeStones', 4.5 * L['upgradeStones'] * S['mode_stone_mult']); self.add('gems', 65 * S['mode_gems_mult']); self.add('goldenKeys', S['bounty_golden']); time_left -= 9
+                self.add('gold', 4.5 * L['gold'] * S['mode_mult']); self.add('upgradeStones', 4.5 * L['upgradeStones'] * S['mode_stone_mult']); self.add('gems', 65 * S['mode_gems_mult']); self.add('goldenKeys', S['bounty_golden']); self.add('hellEmber', sum(t.get('hellEmber', 0) for t in MODES['bounty']['tiers'])); time_left -= 9
             if self.unlocked('TREASURE') and time_left >= 8:
                 tier = 3 if self.cleared(2, 5) else (2 if self.cleared(1, 10) else 1)
                 t = {1: (1220, 59, 42, 1.6, 1.2, 0.0), 2: (1860, 94, 65, 1.7, 1.4, 0.36), 3: (2800, 133, 95, 1.7, 1.2, 0.31)}[tier]
@@ -479,6 +510,7 @@ class Player:
             if ok: self.claimed_quests.add(q['id']); self.add(q['currency'], q['amount'])
         self.src = 'stages'
         run_min = ECON['stageRun']['runMinutes']
+        if ECON['stageRun'].get('firstWin'): self.campaign(time_left, doubles); self.merge_all(); self.after_run(final=True); return
         while time_left >= run_min:
             self.merge_all(); self.equip_best()
             nxt = self.stage
@@ -488,6 +520,29 @@ class Player:
             time_left -= run_min
             self.after_run()
         self.merge_all(); self.after_run(final=True)
+
+    def campaign(self, time_left, doubles):
+        """The rule of 2026-12-26: a stage pays once, a try costs a torch (5 at most, one back every 30 minutes; the day's play is `afk_claims` sittings, each begun full)."""
+        T, S = ECON['torches'], self.S; run_min = ECON['stageRun']['runMinutes']
+        sit = S['afk_claims']; torches = sit * (T['max'] + int(S['minutes'] / sit / T['minutesEach'])); fills = min(T['adsPerDay'], S['ads'])
+        while time_left >= run_min:
+            self.merge_all(); self.equip_best()
+            nxt = self.stage; go = nxt < len(STAGES) and self.power() >= self.ladder_power(nxt) * S['gate']
+            if go or not self.unlocked('ABYSS'):
+                if torches <= 0 and fills > 0: fills -= 1; torches += T['max']; self.log['fills'] = self.log.get('fills', 0) + 1
+                if torches <= 0:
+                    self.log['dry'] = self.log.get('dry', 0) + 1
+                    if not self.unlocked('ABYSS'): break
+                    go = False
+                else: torches -= 1; self.log['torches'] = self.log.get('torches', 0) + 1
+            if go and self.rng.random() < S['loss']: time_left -= run_min; continue
+            if go or not self.unlocked('ABYSS'):
+                self.run_stage(nxt if go else max(0, min(nxt, len(STAGES)) - 1), double=go and doubles > 0 and (doubles := doubles - 1) >= 0); time_left -= run_min
+            else:
+                step = MODES['abyss']['milestoneEvery']; n = min(self.abyss_depth(), int(time_left / S['abyss_floor_min']) // step * step)   # as deep as he can, or as the time left allows
+                if n <= 0: break
+                self.run_abyss(n); time_left -= n * S['abyss_floor_min']
+            self.after_run()
 
     def after_run(self, final=False):
         self.src = 'stages'
@@ -543,7 +598,7 @@ class Player:
         if 'with_skills' not in d and 'everything' in d and 'skills' in d: d['with_skills'] = self.day
 
 
-DEFAULT_S = {'levels': 1, 'level_gifts': 1.0, 'archive': 1, 'feats': 1, 'feat_skill': 1.0, 'heroes_wanted': ['hero_hellfire_samurai', 'hero_althea_cineris'], 'save_for_third': True, 'relic_smart': False, 'drop_mult': 1.0, 'mode_stone_mult': 1.0, 'bounty_golden': 1.0, 'ember_drops': None, 'minutes': 90, 'ads': 0, 'afk_claims': 2, 'gate': 0.92, 'afk_mult': 1.0, 'stage_gold_mult': 1.0, 'stage_stone_mult': 1.0, 'stage_gems_mult': 1.0, 'first_clear_gems_mult': 1.0,
+DEFAULT_S = {'loss': 0.0, 'abyss_floor_min': 1.1, 'levels': 1, 'level_gifts': 1.0, 'archive': 1, 'feats': 1, 'feat_skill': 1.0, 'heroes_wanted': ['hero_hellfire_samurai', 'hero_althea_cineris'], 'save_for_third': True, 'relic_smart': False, 'drop_mult': 1.0, 'mode_stone_mult': 1.0, 'bounty_golden': 1.0, 'ember_drops': None, 'minutes': 90, 'ads': 0, 'afk_claims': 2, 'gate': 0.92, 'afk_mult': 1.0, 'stage_gold_mult': 1.0, 'stage_stone_mult': 1.0, 'stage_gems_mult': 1.0, 'first_clear_gems_mult': 1.0,
              'ember_mult': 1.0, 'tree_ember_mult': 1.0, 'tree_gold_mult': 1.0, 'upgrade_gold_mult': 1.0, 'upgrade_stone_mult': 1.0, 'relic_cost_mult': 1.0, 'relic_chance_mult': 1.0,
              'mode_mult': 1.0, 'mode_gems_mult': 1.0, 'offer_mult': 1.0, 'login_mult': 1.0, 'tasks': 1.0, 'hero_price_mult': 1.0, 'chest_gold_mult': 1.0, 'chest_gem_mult': 1.0, 'reserve_gold': 1500,
              'reserve_gems_hero': 0, 'max_gold_chests': 4, 'max_gem_chests': 4, 'buy_a_chests': True, 'treasure_rank': 'S', 'modes': True, 'skill_gold': None, 'skill_patience': 3.0, 'skill_first': True, 'skill_heroes': 3, 'ads_login': True, 'ads_chest': True}
@@ -591,7 +646,7 @@ def main():
     p = last[0]
     if p.level_day: print('  hero levels (day of 5/10/15/20/25/30): %s | level when a stage is first cleared: %s' % ('; '.join('%s %s' % (h.split('_')[1], ' '.join(str(p.level_day.get((h, l), '-')) for l in (5, 10, 15, 20, 25, 30))) for h in p.xp), [p.level_stage.get(i) for i in range(20)]))
     if p.arch_paid: print('  archive milestones paid %d (gold %d, gems %d), days: %s' % (len(p.arch_paid), p.inc['archive']['gold'], p.inc['archive']['gems'], ' '.join('%s.%d:%d' % (k[0].split('_', 1)[1], k[1] + 1, d) for k, d in sorted(p.arch_paid.items(), key=lambda kv: kv[1]))))
-    print('  last run: runs %d, A chests %d, S chests %d, merges %d, ads %d, upgrade gold %d, wallet %s' % (p.log['runs'], p.log['chests_a'], p.log['chests_s'], p.log['merges'], p.log['ads'], p.log['upgrade_gold'], {k: round(v) for k, v in p.w.items()}))
+    print('  last run: campaign %s,' % {k: p.log.get(k, 0) for k in ('first', 'again', 'abyss', 'torches', 'fills', 'dry')}, 'runs %d, A chests %d, S chests %d, merges %d, ads %d, upgrade gold %d, wallet %s' % (p.log['runs'], p.log['chests_a'], p.log['chests_s'], p.log['merges'], p.log['ads'], p.log['upgrade_gold'], {k: round(v) for k, v in p.w.items()}))
     if a.report:
         print('  income per day (average of the first %d days of the last run), by source:' % a.report)
         D = max(1, min(a.report, p.day))

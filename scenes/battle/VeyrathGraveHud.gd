@@ -4,15 +4,15 @@ extends Node
 ## (EnemyMoveDirector ignores these keys), timed like EnemyMoveDirector's (t s from the hit's impact, divided by the attack's speed):
 ##   {"mist": "roll", "t", "travel"}   mist pours off the blade and the grave mist (VeyrathGraveFx.Mist) rolls from under Veyrath to the
 ##       hero in `travel` s (it reaches him on the impact) and on across the floor; it stays until the attack is over, then dithers away.
-##   {"phantom": 1, "t", "travel"}   the reaper (grave_reaper) leaves the blade level at the hero's chest
+##   {"phantom": 1, "t", "travel"}   the reaper (gy_reaper) leaves the blade level at the hero's chest
 ##       height, its scythe's point crosses him `travel` s later, and it flies on across the arena.
 ## The defence: a hit's "graveDodge" says how the hero gets clear of it when he dodges: "hop" (straight up, the mist's billow and the
 ## level sweep pass under him), "leap" (up and back, out of the spikes) or "clear" (farther back, and he waits there until the rocks
 ## crumble: Vaelor's Void Wave) or "fore" ("clear", but towards the enemy: the wave comes from behind) or "over" (high over a wall of water as it breaks). A parried phantom bursts on his blade. "grave_buffs" (VeyrathGrave): "BUFFS -1 TURN", each buff's turns, and a ring of its colour closing on him.
 ## Attached by PassiveHud for every fight; it shows nothing unless the enemy's attacks use it. A second attach only rebinds the FSM.
 
-const PHANTOM: String = "res://assets/sprites/vfx/enemy_veyrath/grave_reaper"
-const BREAK: String = "res://assets/sprites/vfx/enemy_veyrath/reaper_break"
+const PHANTOM: String = "res://assets/sprites/vfx/enemy_veyrath/gy_reaper"
+const BREAK: String = "res://assets/sprites/vfx/enemy_veyrath/gy_burst"
 const PX: float = 4.96   # the hero's pixel
 const CHEST: Vector2 = Vector2(0.0, -190.0)
 
@@ -94,12 +94,11 @@ func _fx(serial: int, idx: int, d: Dictionary, spd: float) -> void:
 func _phantom(world: Node2D, hero: UnitActor, rv: RigView, sec: float) -> void:
 	var y: float = hero.global_position.y + CHEST.y
 	var x0: float = rv.point_world("scythe_tip").x if rv != null else hud.enemy_actor.global_position.x - 260.0
-	var x1: float = -260.0 - 150.0 * PX   # its shroud is long
+	var x1: float = -260.0 - 236.0 * PX   # its shroud is long
 	var total: float = sec * (x0 - x1) / maxf(1.0, x0 - hero.global_position.x)   # its blade's tip meets the hero on the impact
 	_phantoms.clear()
 	var main: AnimatedSprite2D = FxFlip.play(world, PHANTOM, Vector2(x0, y), {"px": PX, "to": Vector2(x1, y), "travel": total, "z": 36, "loop": true, "life": total})
 	if main != null: _phantoms.append(main)
-	VfxKit.flare(world, Vector2(x0, y), Color("f4d6ff"), 90.0, 0.25, deg_to_rad(10.0))
 
 
 func _hit() -> Dictionary:
@@ -157,7 +156,6 @@ func _shatter(hero: UnitActor) -> void:
 		if is_instance_valid(p): p.queue_free()
 	_phantoms.clear()
 	FxFlip.play(_world(), BREAK, at, {"px": PX, "z": 37})
-	VfxKit.flare(_world(), at, Color("f4d6ff"), 150.0, 0.3, deg_to_rad(18.0))
 
 
 func _on_passive(kind: String, value: int) -> void:

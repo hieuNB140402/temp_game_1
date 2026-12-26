@@ -5,6 +5,7 @@ The feet and the grip lead: legs and arms are solved to them (two bones, bent to
 import math
 
 from cells64 import CELL, SOLE, UNIT, U
+from small_head import GROUP, at as small  # noqa: E402
 from sword import LONG, TURN
 
 JOINTS = {   # part: (parent, pivot in picture cells); turned into units below
@@ -18,7 +19,7 @@ JOINTS = {   # part: (parent, pivot in picture cells); turned into units below
     "thigh_n": ("hips", (23.4, 39)), "shin_n": ("thigh_n", (19.6, 46.8)), "foot_n": ("shin_n", (12.2, 57)),
     "thigh_f": ("hips", (33.8, 39.5)), "shin_f": ("thigh_f", (39, 46)), "foot_f": ("shin_f", (42.6, 57)),
 }
-JOINTS = {n: (p, U(*at)) for n, (p, at) in JOINTS.items()}
+JOINTS = {n: (p, U(*(small(*at) if n in GROUP else at))) for n, (p, at) in JOINTS.items()}
 LEG = (SOLE - 39.2) * CELL / UNIT / 34.0   # her legs against those the crouches were written for
 LIMBS = {"n": ("thigh_n", "shin_n", "foot_n"), "f": ("thigh_f", "shin_f", "foot_f")}
 ARMS = {"n": ("upper_n", "fore_n", "hand_n"), "f": ("upper_f", "fore_f", "hand_f")}
@@ -101,7 +102,14 @@ def solve(p: dict) -> dict:
     s.put_world("blade", P[0] + bx, P[1] + by, ba)
     u = min(1.0, abs(wrap(ba)) / 16.0); s.out["blade"] = (*s.out["blade"][:2], s.out["blade"][2] + TURN * u * u * (3 - 2 * u), 1.0)   # w keeps the sword's true line for the clips and the effects
     s.put("raise_n"); s.put("raise_f")
-    s.put("hand_n", rot=r("hand_n")); s.put("hand_f", rot=r("hand_f"))
+    line = _rot((7 / 6, 0.0), -44.9); turned = s.out["blade"][2] - s.w["blade"][2] + s.w["torso"][2]
+    for k in "nf":   # free: (x, y, 1) lets go of the sword and holds the hand that far from its place in the guard; slide: cells up the blade
+        fx, fy, free = g("free_" + k); d = r("slide_" + k); (x, y), (a, b) = JOINTS["hand_" + k][1], P; dx, dy = line[0] * d, line[1] * d; full = s.w["blade"][2] + turned
+        v = _rot((x - a + dx, y - b + dy), full); hx_, hy_ = s.w["blade"][0] + v[0], s.w["blade"][1] + v[1]
+        if free:
+            hx_, hy_ = hx_ + (x + fx - hx_) * free, hy_ + (y + fy - hy_) * free; v = _rot((hx_ - s.w["blade"][0], hy_ - s.w["blade"][1]), -full); dx, dy = v[0] - (x - a), v[1] - (y - b)
+        s.put("hand_" + k, dx, dy, rot=r("hand_" + k) + (wrap(-full) * free if free else 0.0))
+        if d or free: s.w["hand_" + k] = (hx_, hy_, s.w["hand_" + k][2])
     s.stretch = {}
     for k in "nf":
         a, b, e = ARMS[k]

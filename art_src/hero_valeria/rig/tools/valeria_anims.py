@@ -609,6 +609,409 @@ guill = keyed([(0.0, {}, ""), (0.08, _SKULK, "out"), (0.20, {**_SKULK, "hips": (
                (1.02, laid({**_DOWN, "hips": (2.6, 19.0, 0.0)}, 6.0), ""), (1.15, {**_SET, "hips": (-0.4, 4.0, 0.0), "torso": 6.0, "blade": (-1.0, 4.0, 26.0)}, ""), (1.29, _SET, ""), (GUILL, {}, "")], _guill_loose)
 
 
+# Guillotine Edge, the measured cut (2026-12-26): she closes in and drives the hilt into him, lifts the sword over her head and stands dead still for two heartbeats while the
+# line is measured; one stroke straight down, on one knee; nothing moves; then the cut opens (MEASURED_OPEN, the blow) along the line.
+MEASURED, MEASURED_RUN, MEASURED_STOP = 1.72, (0.05, 0.19, 1.36, 1.58), 240.0
+MEASURED_UP, MEASURED_LONG, MEASURED_FALL, MEASURED_OPEN = ((0.3155, 0.8045),), 1.44, 0.80, 0.98
+_HILT = {"hips": (2.6, 1.6, 2.0), "torso": 12.0, "head": -7.0, "cap_n": 1.0, "blade": (5.0, -5.4, 218.0), "shrug_n": (2.4, 0.2), "shrug_f": (1.4, 0.0), "tasset_f": -8.0, "tasset_n": 5.0}
+_STILL = {**_ALOFT, "hips": (-1.4, 1.4, -1.0), "torso": -8.0, "head": 3.0}
+
+
+def _measured_loose(t):
+    k = _track(t, ((0.0, 0.0), (0.803, 0.0), (0.845, 1.0), (1.32, 1.0), (1.42, 0.0))); feet = _dash_feet(t, MEASURED_RUN, WAY(MEASURED_STOP), (3.0, 0.2)); a, b = feet["foot_n"], feet["foot_f"]
+    feet["foot_n"], feet["foot_f"] = (a[0] - 7.6 * k, a[1] + 2.2 * k, a[2] + 62.0 * k), (b[0] + 2.0 * k, b[1], b[2])
+    r = t - 0.215; jar = 0.8 * math.sin(r * 80) * math.exp(-16 * r) if 0 < r < 0.09 else 0.0; r = t - 0.845; jar += 0.5 * math.sin(r * 80) * math.exp(-22 * r) if r > 0 else 0.0
+    cloth = _wave(t, ((0.03, -7), (0.09, 17, 0.10), (0.21, -16), (0.33, 12), (0.82, 30, 0.04), (0.87, -18), (1.00, 16), (1.38, -9)), MEASURED)
+    for n, v in (("hair_back", -8), ("hair_tips", -8), ("hair_a", -10), ("hair_b", -12), ("hair_c", -10), ("skirt_n", 14), ("skirt_tip", 16), ("skirt_up", 8), ("skirt_end", 30), ("skirt_c", 30), ("skirt_f", -52), ("skirt_fend", -34), ("tabard", -8), ("tabard_end", -10)):
+        cloth[n] = cloth.get(n, 0.0) + v * k
+    return {**feet, "blade": (0.8 * jar, 0.4 * jar, 1.4 * jar), "reach_f": 10.3 if 0.8045 <= t < MEASURED_LONG else 0.0, **cloth}
+
+
+measured = keyed([(0.0, {}, ""), (0.07, _SKULK, "out"), (0.17, _SKULK_IN, ""), (0.215, _HILT, "in"), (0.265, {**_HILT, "hips": (3.0, 1.8, 2.0), "torso": 13.0}, "out"), (0.314, {"hips": (0.6, 0.6, 0.0), "torso": 0.0, "blade": (-1.0, -5.0, -22.0)}, ""),
+                  (0.317, overhead(_ALOFT, -70.0), "line"), (0.40, overhead(_STILL, -98.0), "out"), (0.78, overhead({**_STILL, "hips": (-1.7, 1.8, -1.0), "torso": -9.0}, -102.0), ""), (0.802, overhead(_ALOFT, -74.0), "in"), (0.806, reached(_ALOFT, -24.0), "line"),
+                  (0.818, reached(_between(_ALOFT, _DOWN, 0.28), 2.0), "line"), (0.831, reached(_between(_ALOFT, _DOWN, 0.66), 34.0), "line"), (0.845, laid(_DOWN, 7.0), "line"), (0.88, laid({**_DOWN, "hips": (2.6, 19.2, 0.0), "torso": 39.0}, 6.0), "out"),
+                  (1.30, laid({**_DOWN, "hips": (2.6, 19.0, 0.0)}, 6.0), ""), (1.42, {**_SET, "hips": (-0.4, 4.0, 0.0), "torso": 6.0, "blade": (-1.0, 4.0, 26.0)}, ""), (1.58, _SET, ""), (MEASURED, {}, "")], _measured_loose)
+
+
+# Crimson Nib as a measured cut, 1 AP: she sinks far back over her right leg, the sword drawn back level, and shakes with it for a moment; then she is let go like a bolt, one long stride in
+# three pictures, arms and sword in one line, the point through the measured spot, and she drives on, him before her on the point (the march goes on past its end). One thrust and nothing
+# else (the owner): a beat, the sword is torn straight back out, and she is away again.
+QUILL, QUILL_RUN, QUILL_STOP, QUILL_HIT = 1.16, (0.340, 0.398, 0.70, 0.94), 296.0, 0.40
+_COILED = {"hips": (-5.4, 7.4, -5.0), "torso": -4.0, "head": 2.0, "cap_n": 1.0, "blade": (-13.4, 3.4, 50.0), "shrug_n": (-1.6, 0.8), "shrug_f": (0.6, 0.6), "tasset_f": -9.0, "tasset_n": 7.0}
+_COILS_ON = {**_COILED, "hips": (-7.4, 9.4, -7.0), "torso": -9.0, "head": 6.0, "blade": (-15.2, 4.0, 49.0)}
+_LUNGE = {"hips": (6.2, 6.6, 4.0), "torso": 19.0, "head": -13.0, "cap_n": 1.0, "shrug_n": (2.8, 0.4), "shrug_f": (1.8, 0.4), "tasset_f": -14.0, "tasset_n": 9.0}
+_TEARS = {"hips": (0.4, 4.4, -2.0), "torso": 2.0, "head": -2.0, "cap_n": 1.0, "blade": (-11.0, 1.0, 50.0), "shrug_n": (-0.8, 0.4), "shrug_f": (0.4, 0.3), "tasset_f": -8.0, "tasset_n": 6.0}
+
+
+def _quill_loose(t):
+    q = t - QUILL_HIT; jar = math.sin(q * 92) * math.exp(-15 * q) if 0 < q < 0.11 else 0.0; tense = _track(t, ((0.0, 0.0), (0.14, 0.0), (0.33, 1.0), (0.34, 0.0))); shiver = 0.42 * tense * math.sin(t * 165)
+    d = _dash_feet(t, QUILL_RUN, WAY(QUILL_STOP), (7.0, -2.8)); wide = _track(t, ((0.0, 0.0), (0.03, 0.0), (0.14, 1.0), (0.34, 1.0), (0.38, 0.0))); n = d["foot_n"]; d["foot_n"] = (n[0] - 4.6 * wide, n[1], n[2])
+    return {**d, "hips": (shiver * 0.5, 0.0, 0.0), "blade": (-1.1 * jar + shiver * 0.6, 0.3 * jar, 1.5 * jar + shiver), **_wave(t, ((0.03, -8), (0.15, 7), (0.345, 38, 0.08), (0.405, 24, 0.10), (0.51, -26), (0.63, 13), (0.75, 11, 0.12), (0.98, -5)), QUILL)}
+
+
+quill = keyed([(0.0, {}, ""), (0.14, _COILED, "out"), (0.336, _COILS_ON, ""), (0.368, {**_LUNGE, "hips": (3.0, 5.4, 2.0), "torso": 23.0, "blade": (-7.0, -0.6, 52.0)}, "in"), (0.398, reached(_LUNGE, -2.0), "in"),
+               (0.50, reached({**_LUNGE, "hips": (7.6, 7.4, 4.0), "torso": 20.0, "head": -14.0}, -2.0), "out"), (0.60, reached({**_LUNGE, "hips": (7.6, 7.4, 4.0), "torso": 20.0, "head": -14.0}, -2.0), ""),
+               (0.68, _TEARS, "out"), (0.84, _AWAY, ""), (1.00, _SET, "out"), (QUILL, {}, "")], _quill_loose)
+
+
+# Tendon Slice as a measured cut, 2 AP: everything happens at the height of his ankles. She steps back to take her run (the march goes below 0), sinks with the sword far behind her, throws herself forward on one knee and skids over the
+# stones, leaning back; the sword comes round her flat over the floor through the first ankle, waits, and is torn back the way it came through the other.
+HAMSTRING, HAM_RUN, HAM_STOP, HAM_KNEEL = 1.42, (0.285, 0.365, 0.96, 1.18), 262.0, (0.300, 1.00)
+_HAM_SET = {"hips": (-3.6, 6.4, -3.0), "torso": 12.0, "head": -9.0, "cap_n": 1.0, "blade": (-18.6, 9.4, 216.0), "shrug_n": (-0.6, 0.9), "shrug_f": (-1.6, 1.0), "tasset_n": 6.0, "tasset_f": -8.0}
+_SKID = {"hips": (-1.0, 18.4, -2.0), "torso": -7.0, "head": 5.0, "cap_n": 1.0, "blade": (-18.4, 16.4, 227.0), "shrug_n": (-0.6, 0.6), "shrug_f": (-1.4, 0.8), "tasset_n": 8.0, "tasset_f": -14.0}
+_SCYTHE = {"hips": (2.0, 18.8, 2.0), "torso": 26.0, "head": -18.0, "cap_n": 1.0, "shrug_n": (2.6, 0.8), "shrug_f": (1.8, 0.6), "tasset_n": 8.0, "tasset_f": -14.0}
+_TORN = {**_SKID, "hips": (-3.0, 18.6, -4.0), "torso": -15.0, "head": 11.0, "blade": (-20.0, 13.6, 236.0)}
+
+
+def _ham_loose(t):
+    k = _track(t, ((0.0, 0.0), (0.285, 0.0), (0.315, 1.0), (0.96, 1.0), (1.05, 0.0))); back = _track(t, ((0.0, 0.0), (0.03, 0.0), (0.09, 1.0), (0.15, 0.0))); feet = _dash_feet(t, HAM_RUN, WAY(HAM_STOP), (3.4, 0.2)); a, b = feet["foot_n"], feet["foot_f"]
+    feet["foot_n"], feet["foot_f"] = (a[0] * (1 - k) - 7.6 * k, a[1] * (1 - k) + 2.2 * k, a[2] + 62.0 * k), (b[0] * (1 - k) + 5.0 * k, b[1] * (1 - k), b[2])
+    feet["foot_n"] = (feet["foot_n"][0], feet["foot_n"][1] - 1.6 * back, feet["foot_n"][2]); shiver = 0.4 * math.sin(t * 160) * _track(t, ((0.0, 0.0), (0.16, 0.0), (0.27, 1.0), (0.285, 0.0)))
+    jar = shiver + sum(g * math.sin((t - q) * 85) * math.exp(-17 * (t - q)) for q, g in ((0.385, 1.0), (0.645, 1.3)) if t > q)
+    cloth = _wave(t, ((0.04, -12), (0.16, 8), (0.295, 40, 0.08), (0.385, -30), (0.50, 14), (0.63, 28, 0.10), (0.76, -14), (1.00, -8)), HAMSTRING)
+    for n, v in (("hair_back", -4), ("hair_tips", -4), ("hair_a", -5), ("hair_b", -6), ("hair_c", -5), ("skirt_n", 14), ("skirt_tip", 16), ("skirt_up", 8), ("skirt_end", 30), ("skirt_c", 30), ("skirt_f", -52), ("skirt_fend", -34), ("tabard", -8), ("tabard_end", -10)):
+        cloth[n] = cloth.get(n, 0.0) + v * k
+    return {**feet, "blade": (-0.6 * jar, 0.2 * jar, 1.0 * jar), "reach_f": 10.3 if 0.374 <= t < 0.622 else 0.0, **cloth}
+
+
+hamstring = keyed([(0.0, {}, ""), (0.15, _HAM_SET, "out"), (0.278, {**_HAM_SET, "hips": (-5.6, 9.2, -5.0), "torso": 17.0, "head": -13.0}, ""), (0.312, {**_SKID, "torso": -3.0}, "in"), (0.366, {**_SKID, "torso": -13.0, "head": 9.0}, ""), (0.374, reached(_SCYTHE, 74.0, 60.0), "line"),
+                   (0.382, reached(_SCYTHE, 50.0, 3.0), "line"), (0.45, reached({**_SCYTHE, "hips": (2.6, 19.0, 3.0), "torso": 30.0, "head": -21.0}, 47.0, 0.0), "out"), (0.605, reached({**_SCYTHE, "hips": (2.8, 19.2, 3.0), "torso": 31.0, "head": -22.0}, 47.0, 1.0), ""),
+                   (0.622, reached(_SCYTHE, 74.0, 62.0), "in"), (0.632, _SKID, "line"), (0.70, _TORN, "out"), (0.92, {**_TORN, "torso": -12.0}, ""), (1.05, {**_SKULK, "hips": (-1.0, 5.0, 0.0), "blade": (-15.0, 7.0, 190.0)}, ""), (1.085, {**_AWAY, "hips": (-1.0, 4.0, 0.0), "blade": (-3.0, 6.0, 60.0)}, "line"), (1.22, _SET, "out"), (HAMSTRING, {}, "")], _ham_loose)
+
+
+# Bleeding Barrage as measured cuts, 4 AP: three steps into him, three strokes, none like another. The sword comes up from behind her through the thigh; is torn down and back through the hip as
+# she steps in again; then everything is gathered low behind her for a breath, and one great stride carries a level cut through the shoulders. The three lines open only after the last.
+RAIN, RAIN_RUN, RAIN_STOP, RAIN_LONG = 1.46, (0.17, 0.245, 1.02, 1.24), 256.0, ((0.244, 0.456), (0.752, 1.06))
+_RAIN_SET = {**_HAM_SET, "hips": (-4.4, 7.6, -4.0), "torso": 13.0}
+_REAPS = {"hips": (1.8, 3.4, 2.0), "torso": 6.0, "head": -4.0, "cap_n": 1.0, "shrug_n": (2.4, 0.0), "shrug_f": (1.2, 0.0), "tasset_f": -8.0, "tasset_n": 5.0}
+_DRAGS = {"hips": (-3.4, 7.6, -3.0), "torso": 10.0, "head": -7.0, "cap_n": 1.0, "blade": (-18.8, 9.0, 220.0), "shrug_n": (-0.6, 0.9), "shrug_f": (-1.6, 1.0), "tasset_n": 6.0, "tasset_f": -8.0}
+_LEVEL = {"hips": (6.4, 6.2, 4.0), "torso": 15.0, "head": -11.0, "cap_n": 1.0, "shrug_n": (2.8, 0.2), "shrug_f": (1.8, 0.2), "tasset_f": -13.0, "tasset_n": 9.0}
+
+
+def _rain_loose(t):
+    feet = _dash_feet(t, RAIN_RUN, WAY(RAIN_STOP), (4.4, -1.6)); a, b = feet["foot_n"], feet["foot_f"]
+    for go, there in ((0.385, 0.445), (0.665, 0.745)):   # the two steps after the dash: the left foot is thrown forward, the right one drags after it
+        u = min(1.0, max(0.0, (t - go) / (there - go))); hop = math.sin(math.pi * u); a, b = (a[0] - 2.4 * hop, a[1] - 0.6 * hop, a[2] + 5.0 * hop), (b[0] + 1.8 * hop, b[1] - 3.2 * hop, b[2] - 7.0 * hop)
+    wide = _track(t, ((0.0, 0.0), (0.60, 0.0), (0.745, 1.0), (1.02, 1.0), (1.12, 0.0))); feet = {"foot_n": (a[0] - 3.6 * wide, a[1], a[2]), "foot_f": (b[0] + 1.6 * wide, b[1], b[2])}
+    jar = sum(k * math.sin((t - at) * 85) * math.exp(-17 * (t - at)) for at, k in ((0.262, 0.8), (0.76, 1.2)) if t > at); shiver = 0.4 * math.sin(t * 160) * _track(t, ((0.0, 0.0), (0.10, 0.0), (0.16, 0.8), (0.17, 0.0), (0.52, 0.0), (0.655, 1.0), (0.665, 0.0)))
+    return {**feet, "blade": (-0.7 * jar, 0.3 * jar, 1.2 * jar + shiver), "reach_f": 10.3 if any(q <= t < r for q, r in RAIN_LONG) else 0.0,
+            **_wave(t, ((0.04, -9), (0.175, 30, 0.09), (0.25, -22), (0.43, 24, 0.10), (0.56, -9), (0.675, 36, 0.09), (0.76, -28), (0.90, 12), (1.05, 12, 0.10), (1.25, -5)), RAIN)}
+
+
+rain = keyed([(0.0, {}, ""), (0.10, _RAIN_SET, "out"), (0.166, {**_RAIN_SET, "hips": (-5.0, 8.4, -4.0), "torso": 15.0}, ""), (0.228, {**_SKULK_IN, "hips": (1.0, 4.6, 2.0)}, "in"), (0.244, reached({**_REAPS, "torso": 10.0}, 62.0, 66.0), "line"), (0.254, reached(_REAPS, 26.0, 12.0), "line"),
+              (0.264, reached(_REAPS, -2.0, -24.0), "line"), (0.30, reached({**_REAPS, "torso": 1.0, "hips": (1.6, 2.4, 2.0)}, -17.0, -47.0), "out"), (0.40, reached({**_REAPS, "torso": 0.0, "hips": (1.6, 2.2, 2.0)}, -18.0, -50.0), ""),
+              (0.434, reached({**_REAPS, "torso": 5.0}, 2.0, -14.0), "in"), (0.445, reached({**_REAPS, "torso": 9.0}, 34.0, 26.0), "line"), (0.456, reached({**_REAPS, "torso": 11.0}, 68.0, 76.0), "line"), (0.466, _DRAGS, "line"), (0.54, {**_DRAGS, "hips": (-4.4, 8.6, -4.0), "torso": 12.0}, "out"),
+              (0.662, {**_DRAGS, "hips": (-6.0, 10.2, -5.0), "torso": 15.0, "head": -11.0, "blade": (-20.0, 9.0, 217.0)}, ""), (0.725, {**_SKULK_IN, "hips": (3.4, 6.6, 2.0), "blade": (-15.0, 3.0, 224.0)}, "in"), (0.735, reached(_LEVEL, 58.0, 78.0), "line"), (0.744, reached(_LEVEL, 18.0, 14.0), "line"),
+              (0.752, reached(_LEVEL, -7.0, -7.0), "line"), (0.84, reached({**_LEVEL, "hips": (7.6, 6.8, 4.0), "torso": 17.0}, -9.0, -12.0), "out"), (1.00, reached({**_LEVEL, "hips": (7.6, 6.8, 4.0), "torso": 17.0}, -8.0, -11.0), ""), (1.14, _AWAY, ""), (1.30, _SET, "out"), (RAIN, {}, "")], _rain_loose)
+# the clip's own clock against the one it was written in: the first gathering and the two holds between the strokes are drawn out (the owner wanted the beats apart)
+_RAIN_SRC, _RAIN_OUT = (0.0, 0.10, 0.166, 0.30, 0.40, 0.54, 0.66, 1.46), (0.0, 0.10, 0.236, 0.37, 0.57, 0.71, 0.92, 1.72)
+
+
+def _along(x, a, b):
+    k = next((k for k in range(1, len(a)) if x <= a[k]), len(a) - 1); return b[k - 1] + (b[k] - b[k - 1]) * (x - a[k - 1]) / (a[k] - a[k - 1])
+
+
+_rain_at = lambda t: _along(min(t, _RAIN_OUT[-1]), _RAIN_OUT, _RAIN_SRC); _rain_then = lambda t: round(_along(t, _RAIN_SRC, _RAIN_OUT), 4)
+rain_late = lambda t: rain(_rain_at(t))
+
+
+# Riposte Cut as a measured cut, 1 AP (a pass through him was the Samurai's; the owner chose this): she steps in close and lays the sword on his shoulder, and both stand still, eye to eye,
+# while she sinks behind it; then she is thrown back the whole way home in one bound, and the length of the blade is drawn through him as she goes (the march runs back past 0). One cut.
+LAY, LAY_RUN, LAY_STOP, LAY_HIT = 1.34, (0.125, 0.195, 0.500, 0.565), 208.0, 0.535
+_LAID = {"hips": (1.6, 2.6, 2.0), "torso": 9.0, "head": -5.0, "cap_n": 1.0, "blade": (3.6, -7.0, 45.0), "shrug_n": (0.4, -0.8), "shrug_f": (0.4, -0.8), "tasset_f": -8.0, "tasset_n": 5.0}
+_LOADS = {**_LAID, "hips": (3.4, 6.8, 3.0), "torso": 12.0, "head": -8.0, "blade": (4.4, -3.2, 41.0), "shrug_n": (0.8, -0.2), "shrug_f": (0.8, -0.2), "tasset_f": -12.0, "tasset_n": 8.0}
+_HURLED = {"hips": (-5.6, 4.2, -6.0), "torso": -15.0, "head": 10.0, "cap_n": 1.0, "shrug_n": (2.4, 0.0), "shrug_f": (1.4, 0.0), "tasset_f": -10.0, "tasset_n": 4.0}
+_BRAKES = {**_HAM_SET, "hips": (-3.6, 11.4, -4.0), "torso": 24.0, "head": -18.0, "blade": (-18.0, 9.0, 214.0)}
+
+
+def _lay_loose(t):
+    feet = _dash_feet(t, LAY_RUN, WAY(LAY_STOP), (3.2, -0.6)); a, b = feet["foot_n"], feet["foot_f"]; air = _track(t, ((0.0, 0.0), (0.50, 0.0), (0.53, 1.6), (0.565, 1.0), (0.60, 0.0))); wide = _track(t, ((0.0, 0.0), (0.55, 0.0), (0.60, 1.5), (0.90, 1.5), (1.04, 0.0)))
+    feet = {"foot_n": (a[0] - 4.4 * wide, a[1] - 1.5 * air, a[2] + 12.0 * air), "foot_f": (b[0] + 2.0 * wide, b[1] - 3.0 * air, b[2] - 10.0 * air)}
+    tense = _track(t, ((0.0, 0.0), (0.30, 0.0), (0.488, 1.0), (0.50, 0.0))); shiver = 0.4 * tense * math.sin(t * 165); jar = sum(k * math.sin((t - q) * 88) * math.exp(-24 * (t - q)) for q, k in ((0.20, 0.5), (0.61, 0.8)) if t > q)
+    return {**feet, "blade": (-0.3 * jar, 0.4 * jar + shiver * 0.5, 0.8 * jar + shiver), "reach_f": 10.3 if 0.512 <= t < 0.560 else 0.0,
+            **_wave(t, ((0.03, -8), (0.135, 26, 0.09), (0.20, -20), (0.32, 8), (0.505, -64, 0.08), (0.60, 42), (0.72, -10), (1.02, -5)), LAY)}
+
+
+lay = keyed([(0.0, {}, ""), (0.085, _HAM_SET, "out"), (0.120, {**_HAM_SET, "torso": 14.0}, ""), (0.165, {**_LAID, "hips": (1.0, 2.0, 2.0), "blade": (0.0, -8.0, -10.0)}, "in"), (0.198, _LAID, "in"), (0.27, {**_LAID, "hips": (1.8, 3.4, 2.0)}, "out"), (0.49, _LOADS, ""),
+             (0.512, reached({**_HURLED, "torso": 4.0, "hips": (1.0, 3.0, 0.0)}, -8.0, -8.0), "in"), (0.538, reached(_HURLED, 2.0, 2.0), "line"), (0.550, reached(_HURLED, 36.0, 40.0), "line"), (0.560, reached({**_HURLED, "torso": 0.0}, 74.0, 84.0), "line"), (0.575, {**_BRAKES, "hips": (-3.0, 5.0, -3.0), "torso": 8.0}, "line"),
+             (0.63, _BRAKES, "out"), (0.88, {**_BRAKES, "hips": (-2.4, 8.0, -2.0), "torso": 15.0}, ""), (1.02, {**_SKULK, "blade": (-14.0, 7.0, 188.0)}, ""), (1.06, {**_AWAY, "blade": (-3.0, 6.0, 60.0)}, "line"), (1.20, _SET, "out"), (LAY, {}, "")], _lay_loose)
+
+
+# Twin Fang as measured cuts, 3 AP: a bite and a tear. She comes in with both hands over her head and the point turned down at him, hangs there for a breath, and drives it in from above with
+# her whole weight; leans on it while he is held; then rips it back out upward by the way it went in, from her knees to her toes.
+BITE, BITE_RUN, BITE_STOP, BITE_UP, BITE_LONG = 1.50, (0.115, 0.195, 1.06, 1.28), 226.0, ((0.162, 0.372), (0.752, 1.02)), 1.12
+_HANGS = {"hips": (-2.4, -1.8, -3.0), "torso": -15.0, "head": 5.0, "cap_n": 1.0, "shrug_n": (2.0, 0.0), "shrug_f": (0.6, 0.0), "tasset_f": -6.0, "tasset_n": 3.0}
+_BITES = {"hips": (5.4, 11.0, 5.0), "torso": 31.0, "head": -21.0, "cap_n": 1.0, "shrug_n": (2.6, 0.8), "shrug_f": (1.6, 0.6), "tasset_f": -13.0, "tasset_n": 9.0}
+_RENDS = {"hips": (0.4, -1.4, -1.0), "torso": -9.0, "head": 3.0, "cap_n": 1.0, "shrug_n": (2.2, 0.0), "shrug_f": (0.8, 0.0), "tasset_f": -8.0, "tasset_n": 4.0}
+
+
+def _bite_loose(t):
+    feet = _dash_feet(t, BITE_RUN, WAY(BITE_STOP), (4.0, -1.4)); a, b = feet["foot_n"], feet["foot_f"]; wide = _track(t, ((0.0, 0.0), (0.34, 0.0), (0.39, 1.0), (0.69, 1.2), (0.76, 0.3), (1.02, 0.2), (1.12, 0.0))); hop = math.sin(math.pi * min(1.0, max(0.0, (t - 0.335) / 0.05)))
+    feet = {"foot_n": (a[0] - 4.2 * wide, a[1], a[2]), "foot_f": (b[0] + 2.0 * wide + 1.0 * hop, b[1] - 3.4 * hop, b[2] - 7.0 * hop)}
+    tense = _track(t, ((0.0, 0.0), (0.50, 0.0), (0.68, 1.0), (0.692, 0.0))); shiver = 0.8 * tense * math.sin(t * 170); jar = sum(k * math.sin((t - q) * 86) * math.exp(-18 * (t - q)) for q, k in ((0.392, 1.7), (0.765, 1.4)) if t > q)
+    return {**feet, "blade": (0.2 * jar, 0.7 * jar + shiver, 0.7 * jar + 0.6 * shiver), "reach_f": 10.3 if 0.372 <= t < 0.752 or 1.02 <= t < BITE_LONG else 0.0,
+            **_wave(t, ((0.03, -8), (0.125, 28, 0.09), (0.20, -16), (0.345, 48, 0.08), (0.392, -40), (0.52, 9), (0.70, -58, 0.09), (0.77, 38), (0.90, -8), (1.08, 12, 0.10)), BITE)}
+
+
+bite = keyed([(0.0, {}, ""), (0.075, _HAM_SET, "out"), (0.112, {**_HAM_SET, "torso": 14.0}, ""), (0.155, {**_AWAY, "hips": (1.0, 3.0, 2.0), "torso": 8.0, "blade": (0.0, -6.0, 20.0)}, "in"), (0.164, overhead(_ALOFT, -30.0), "line"), (0.215, overhead(_HANGS, 34.0), "out"),
+              (0.335, overhead({**_HANGS, "hips": (-2.2, -2.0, -3.0), "torso": -14.0, "head": 8.0}, 30.0), ""), (0.370, overhead({**_ALOFT, "torso": 4.0, "hips": (2.0, 1.0, 2.0)}, 52.0), "in"), (0.374, reached({**_BITES, "hips": (3.0, 5.0, 3.0), "torso": 15.0}, -12.0, 58.0), "line"),
+              (0.394, reached(_BITES, 26.0, 63.0), "line"), (0.46, reached({**_BITES, "hips": (4.6, 10.2, 4.0), "torso": 28.0}, 28.0, 63.0), "out"), (0.690, reached({**_BITES, "hips": (4.0, 12.0, 3.0), "torso": 27.0, "head": -17.0}, 28.0, 61.0), ""),
+              (0.716, reached({**_between(_BITES, _RENDS, 0.45)}, 14.0, 24.0), "in"), (0.735, reached({**_between(_BITES, _RENDS, 0.75)}, -6.0, -14.0), "line"), (0.750, reached(_RENDS, -24.0, -46.0), "line"), (0.754, overhead(_RENDS, -62.0), "line"),
+              (0.80, overhead({**_RENDS, "hips": (0.6, -2.2, -1.0), "torso": -12.0, "head": 5.0}, -92.0), "out"), (1.018, overhead({**_RENDS, "torso": -10.0}, -88.0), ""), (1.024, reached(_ALOFT, -22.0, -46.0), "line"), (1.24, _SET, ""), (BITE, {}, "")], _bite_loose)
+
+
+# Scarlet Storm, 6 AP (vanishing between the beats would have been the Samurai's; the owner chose this): she plants her feet before him and calls the storm up with the sword. Three wide level
+# sweeps, out, back and out again, each winding another layer of red wind about him; then both hands over her head, a long breath while it turns, and one blow that splits it from top to bottom.
+GALE, GALE_RUN, GALE_STOP = 2.40, (0.21, 0.285, 1.94, 2.16), 262.0
+GALE_HITS, GALE_UP, GALE_LONG = (0.318, 0.612, 0.884, 1.450), ((1.100, 1.432),), ((0.292, 0.622), (0.860, 1.100), (1.432, 1.98))
+_GALE_LOW = {**_DRAGS, "hips": (-6.0, 10.4, -5.0), "torso": 16.0, "head": -12.0, "blade": (-20.0, 9.0, 217.0)}
+_CLEFT = {"hips": (5.8, 11.4, 5.0), "torso": 33.0, "head": -23.0, "cap_n": 1.0, "shrug_n": (2.8, 0.8), "shrug_f": (1.6, 0.6), "tasset_f": -13.0, "tasset_n": 9.0}
+_SUMMON = {**_ALOFT, "hips": (-2.8, -2.2, -4.0), "torso": -17.0, "head": 9.0}
+
+
+def _gale_loose(t):
+    feet = _dash_feet(t, GALE_RUN, WAY(GALE_STOP), (4.2, -1.6)); a, b = feet["foot_n"], feet["foot_f"]
+    for go, there in ((0.545, 0.605), (0.815, 0.875), (1.375, 1.440)):   # she stamps into every stroke
+        u = min(1.0, max(0.0, (t - go) / (there - go))); hop = math.sin(math.pi * u); b = (b[0] + 1.6 * hop, b[1] - 3.4 * hop, b[2] - 7.0 * hop)
+    wide = _track(t, ((0.0, 0.0), (0.29, 0.0), (0.34, 1.0), (1.06, 1.0), (1.14, 0.3), (1.40, 0.3), (1.45, 1.3), (1.88, 1.3), (2.00, 0.0))); feet = {"foot_n": (a[0] - 4.0 * wide, a[1], a[2]), "foot_f": (b[0] + 1.8 * wide, b[1], b[2])}
+    jar = sum(k * math.sin((t - at) * 85) * math.exp(-17 * (t - at)) for at, k in zip(GALE_HITS, (1.2, 1.4, 1.7, 2.6)) if t > at)
+    shiver = 0.5 * math.sin(t * 165) * _track(t, ((0.0, 0.0), (0.12, 0.0), (0.20, 0.8), (0.21, 0.0), (1.16, 0.0), (1.36, 2.0), (1.37, 0.0)))
+    return {**feet, "blade": (-0.6 * jar, 0.4 * jar, 1.1 * jar + shiver), "reach_f": 10.3 if any(q <= t < r for q, r in GALE_LONG) else 0.0,
+            **_wave(t, ((0.04, -9), (0.21, 32, 0.09), (0.30, -26), (0.45, 12), (0.60, 34, 0.08), (0.72, -10), (0.87, -32), (1.00, 16), (1.12, 40, 0.10), (1.26, 56, 0.14), (1.43, -74, 0.09), (1.54, 26), (1.72, -9), (1.98, 12, 0.10), (2.18, -5)), GALE)}
+
+
+gale = keyed([(0.0, {}, ""), (0.10, _RAIN_SET, "out"), (0.205, {**_RAIN_SET, "hips": (-5.4, 9.2, -5.0), "torso": 16.0}, ""), (0.272, {**_SKULK_IN, "hips": (1.4, 5.0, 2.0)}, "in"), (0.292, reached({**_LEVEL, "torso": 9.0}, 58.0, 78.0), "line"), (0.302, reached(_LEVEL, 18.0, 14.0), "line"),
+              (0.312, reached(_LEVEL, -7.0, -7.0), "line"), (0.37, reached({**_LEVEL, "hips": (7.0, 6.8, 4.0), "torso": 18.0}, -10.0, -13.0), "out"), (0.562, reached({**_LEVEL, "hips": (7.0, 7.2, 4.0), "torso": 18.0}, -9.0, -11.0), ""),
+              (0.592, reached({**_REAPS, "torso": 6.0}, 6.0, -6.0), "in"), (0.603, reached({**_REAPS, "torso": 10.0}, 36.0, 30.0), "line"), (0.613, reached({**_REAPS, "torso": 12.0}, 70.0, 80.0), "line"), (0.622, _DRAGS, "line"), (0.68, {**_DRAGS, "hips": (-5.0, 9.4, -4.0), "torso": 14.0}, "out"),
+              (0.815, _GALE_LOW, ""), (0.850, {**_SKULK_IN, "hips": (3.4, 6.6, 2.0), "blade": (-15.0, 3.0, 224.0)}, "in"), (0.860, reached(_LEVEL, 58.0, 78.0), "line"), (0.869, reached(_LEVEL, 18.0, 14.0), "line"), (0.878, reached(_LEVEL, -9.0, -10.0), "line"),
+              (0.94, reached({**_LEVEL, "hips": (7.8, 6.8, 4.0), "torso": 19.0}, -14.0, -18.0), "out"), (1.045, reached({**_LEVEL, "hips": (7.4, 6.6, 4.0), "torso": 17.0}, -13.0, -17.0), ""), (1.098, reached(_ALOFT, -26.0, -48.0), "in"), (1.102, overhead(_ALOFT, -62.0), "line"),
+              (1.19, overhead(_SUMMON, -104.0), "out"), (1.375, overhead({**_SUMMON, "hips": (-3.6, -2.8, -5.0), "torso": -20.0, "head": 11.0}, -112.0), ""), (1.424, overhead({**_ALOFT, "torso": 2.0, "hips": (2.0, 1.0, 2.0)}, -52.0), "in"), (1.432, reached({**_between(_ALOFT, _CLEFT, 0.4)}, -24.0), "line"),
+              (1.441, reached(_between(_ALOFT, _CLEFT, 0.75), 8.0), "line"), (1.450, reached(_CLEFT, 40.0), "line"), (1.52, reached({**_CLEFT, "hips": (6.4, 13.0, 5.0), "torso": 36.0}, 44.0), "out"), (1.86, reached({**_CLEFT, "hips": (6.2, 12.4, 5.0), "torso": 34.0}, 43.0), ""),
+              (2.05, _AWAY, ""), (2.22, _SET, "out"), (GALE, {}, "")], _gale_loose)
+
+
+# Scarlet Wave, 2 AP (a cut swept up was the Samurai's, the slam with the flat looked forced, a sea called up was sorcery, and she believes in none; the owner chose this): a trick of the Pit of Ash.
+# She comes in short of him and kicks the ash off the stones into his face; it goes over him as a wave; she sinks behind it, and comes out through it with one stroke that parts it.
+SOOT, SOOT_RUN, SOOT_STOP, SOOT_UP, SOOT_LONG = 1.620, (0.100, 0.170, 1.180, 1.400), 236.0, ((0.600, 0.674),), (0.674, 1.160)
+_BOOT = {"hips": (-2.4, 1.6, -5.0), "torso": -7.0, "head": 4.0, "cap_n": 1.0, "blade": (-17.0, 6.4, 206.0), "shrug_n": (-0.4, 0.6), "shrug_f": (-1.2, 0.6), "tasset_f": -16.0, "tasset_n": 2.0}
+_LURKS = {**_HAM_SET, "hips": (-4.6, 11.6, -4.0), "torso": 20.0, "head": -15.0, "blade": (-19.0, 8.0, 208.0)}
+
+
+def _soot_loose(t):
+    feet = _dash_feet(t, SOOT_RUN, WAY(SOOT_STOP) * 0.70, (4.4, -1.6)); a, b = feet["foot_n"], feet["foot_f"]
+    back = _track(t, ((0.0, 0.0), (0.185, 0.0), (0.228, 1.0), (0.252, 0.6), (0.268, 0.0))); swing = _track(t, ((0.0, 0.0), (0.240, 0.0), (0.268, 0.5), (0.290, 1.0), (0.315, 0.9), (0.380, 0.0)))
+    b = (b[0] - 8.0 * back + 2.6 * swing, b[1] - 1.6 * back - 6.4 * swing, b[2] + 16.0 * back - 30.0 * swing); hop = math.sin(math.pi * min(1.0, max(0.0, (t - 0.600) / 0.075))); b = (b[0] + 1.8 * hop, b[1] - 3.4 * hop, b[2] - 7.0 * hop)
+    wide = _track(t, ((0.0, 0.0), (0.34, 0.0), (0.42, 1.0), (0.600, 1.0), (0.685, 1.4), (1.140, 1.4), (1.240, 0.0))); a, b = (a[0] - 4.0 * wide, a[1], a[2]), (b[0] + 1.4 * wide, b[1], b[2]); jar = 2.0 * math.sin((t - 0.690) * 86) * math.exp(-15 * (t - 0.690)) if t > 0.690 else 0.0
+    tense = _track(t, ((0.0, 0.0), (0.40, 0.0), (0.595, 0.9), (0.600, 0.0)))
+    return {"foot_n": a, "foot_f": b, "blade": (-0.6 * jar, 0.5 * jar + 0.4 * tense * math.sin(t * 165), 1.0 * jar + 0.6 * tense * math.sin(t * 165)), "reach_f": 10.3 if SOOT_LONG[0] <= t < SOOT_LONG[1] else 0.0,
+            **_wave(t, ((0.02, -8), (0.11, 30, 0.08), (0.18, -20), (0.27, 22), (0.40, -10), (0.610, 60, 0.07), (0.700, -44), (0.880, 12), (1.180, 12, 0.10), (1.380, -5)), SOOT)}
+
+
+soot = keyed([(0.0, {}, ""), (0.065, _HAM_SET, "out"), (0.10, {**_HAM_SET, "torso": 14.0}, ""), (0.165, {**_SKULK_IN, "hips": (1.0, 4.0, 2.0)}, "in"), (0.225, {**_SKULK, "hips": (1.2, 3.6, 2.0), "torso": 12.0}, "out"), (0.288, _BOOT, "in"), (0.325, {**_BOOT, "hips": (-2.8, 1.8, -5.0), "torso": -8.0}, ""),
+              (0.42, _LURKS, "out"), (0.53, {**_LURKS, "hips": (-6.4, 13.2, -6.0), "torso": 25.0}, ""), (0.594, {**_LURKS, "hips": (-9.0, 15.4, -9.0), "torso": 31.0}, ""), (0.600, overhead({**_ALOFT, "hips": (0.0, 4.0, 1.0), "torso": 6.0}, -146.0), "line"), (0.645, overhead({**_ALOFT, "hips": (1.0, 2.0, 2.0), "torso": 4.0}, -84.0), "out"), (0.674, reached(_between(_ALOFT, _CLEFT, 0.45), -24.0), "in"),
+              (0.682, reached(_between(_ALOFT, _CLEFT, 0.8), 10.0), "line"), (0.690, reached(_CLEFT, 42.0), "line"), (0.770, reached({**_CLEFT, "hips": (8.0, 14.4, 6.0), "torso": 41.0}, 49.0), "out"), (1.120, reached({**_CLEFT, "hips": (7.4, 13.6, 6.0), "torso": 38.0}, 48.0), ""), (1.280, _AWAY, ""), (1.460, _SET, "out"), (SOOT, {}, "")], _soot_loose)
+
+
+# Iron Breaker, 3 AP (the owner's own words: she hurls the sword into him, then gathers way and drives it through him with all her might). She takes aim with her left hand, throws the sword like a
+# spear, and it stands fast in his plate; she sinks into the start of a run, is gone from there, takes the hilt in both hands at full speed and runs it in up to the guard. The plates burst.
+HURL, HURL_RUN, HURL_STOP, HURL_HIT = 1.745, (0.705, 0.780, 1.245, 1.465), 312.0, 0.805
+HURL_FLY = (0.262, 0.335)      # the sword leaves her hand, stands in him
+_AIMS = {"hips": (-4.4, 4.0, -5.0), "torso": -12.0, "head": 8.0, "cap_n": 1.0, "blade": (-17.0, -9.0, 43.0), "free_f": (5.0, -10.0, 1.0), "shrug_n": (-1.4, -0.8), "shrug_f": (1.0, -0.6), "tasset_f": -10.0, "tasset_n": 4.0}
+_HURLS = {"hips": (5.6, 5.0, 4.0), "torso": 19.0, "head": -14.0, "cap_n": 1.0, "blade": (13.0, -11.0, 45.0), "free_f": (-15.0, -1.0, 1.0), "shrug_n": (3.0, 0.0), "tasset_f": -14.0, "tasset_n": 9.0}
+_CROUCH = {"hips": (-6.4, 12.4, -4.0), "torso": 31.0, "head": -23.0, "cap_n": 1.0, "blade": (4.0, -1.6, 39.9), "free_n": (-25.0, -3.0, 1.0), "free_f": (-2.0, 9.0, 1.0), "tasset_f": -20.0, "tasset_n": 8.0}
+_FLIES = {"hips": (4.0, 7.6, 6.0), "torso": 32.0, "head": -23.0, "cap_n": 1.0, "blade": (4.0, -1.6, 39.9), "free_n": (-12.0, 0.0, 1.0), "free_f": (-2.0, 0.0, 1.0), "tasset_f": -18.0, "tasset_n": 12.0}
+_RAMS = {"hips": (7.6, 8.4, 6.0), "torso": 27.0, "head": -20.0, "cap_n": 1.0, "blade": (6.0, 0.4, 41.0), "shrug_n": (2.0, 0.4), "shrug_f": (1.6, 0.4), "tasset_f": -18.0, "tasset_n": 11.0}
+
+
+def hurl_road(t):
+    """Her way as a part of the whole: well back to load, gone, on into him after she has the hilt, and on again with him on the sword until his plates burst."""
+    go, there, leave, home = HURL_RUN; e = lambda u: u * u * (3 - 2 * u)
+    if t < 0.42: return 0.0
+    if t < 0.62: return -0.24 * e((t - 0.42) / 0.20)
+    if t < go: return -0.24 - 0.03 * (t - 0.62) / (go - 0.62)
+    if t < there: u = (t - go) / (there - go); return -0.27 + 1.27 * u ** 1.3
+    if t < 0.825: return 1.0 + 0.56 * (1 - (1 - (t - there) / (0.825 - there)) ** 1.5)
+    if t <= leave: return 1.56 + 0.25 * (1 - (1 - min(1.0, (t - 0.825) / 0.25)) ** 1.6)
+    return 1.81 * (1 - (t - leave) / (home - leave)) ** 2.4 if t < home else 0.0
+
+
+def _hurl_loose(t):
+    way = WAY(HURL_STOP); feet = _dash_feet(t, HURL_RUN, way * 1.5, (4.6, -2.2)); a, b = feet["foot_n"], feet["foot_f"]; on = lambda p, q, u: tuple(x + (y - x) * u for x, y in zip(p, q))
+    step = _track(t, ((0.0, 0.0), (0.10, 0.0), (0.16, 1.0), (0.225, 1.0), (0.268, 0.0))); b = (b[0] - 2.0 * step + 3.0 * _track(t, ((0.0, 0.0), (0.225, 0.0), (0.27, 1.0), (0.42, 1.0), (0.52, 0.0))), b[1] - 5.0 * step, b[2] - 12.0 * step)   # the front foot lifted for the throw and stamped down
+    low = _track(t, ((0.0, 0.0), (0.42, 0.0), (0.54, 1.0), (0.70, 1.0), (0.730, 0.0))); a = on(a, (a[0] - 6.0, a[1] - 1.4, a[2] + 16.0), low); b = on(b, (b[0] + 1.0, b[1], b[2]), low)
+    fly = _track(t, ((0.0, 0.0), (HURL_FLY[0], 0.0), (HURL_FLY[1], 1.0), (0.778, 1.0), (0.782, 0.0))); far = (1.0 - hurl_road(t)) * way * fly
+    ring = 3.2 * math.sin((t - HURL_FLY[1]) * 105) * math.exp(-9 * (t - HURL_FLY[1])) if HURL_FLY[1] < t < 0.77 else 0.0; jar = 2.2 * math.sin((t - HURL_HIT) * 95) * math.exp(-13 * (t - HURL_HIT)) if t > HURL_HIT else 0.0
+    tense = math.sin(t * 165) * (_track(t, ((0.0, 0.0), (0.14, 0.0), (0.22, 0.7), (0.225, 0.0))) + _track(t, ((0.0, 0.0), (0.52, 0.0), (0.698, 1.1), (0.702, 0.0))))
+    return {"foot_n": a, "foot_f": b, "blade": (far - 0.4 * jar, 0.3 * jar + (0.4 * tense if t < 0.25 else 0.0), ring + 0.8 * jar), "torso": 0.8 * tense if t > 0.4 else 0.0,
+            **_wave(t, ((0.02, -8), (0.14, 14), (0.24, 34, 0.07), (0.32, -30), (0.46, 10), (0.62, 24), (0.71, 74, 0.08), (0.815, -62), (0.90, 34), (1.06, -14), (1.24, 14, 0.10), (1.46, -5)), HURL)}
+
+
+hurl = keyed([(0.0, {}, ""), (0.075, {**_AIMS, "blade": (-9.0, -4.0, 36.0), "free_f": (2.0, -5.0, 0.7), "hips": (-2.0, 3.0, -2.0), "torso": -5.0}, ""), (0.150, _AIMS, "out"), (0.225, {**_AIMS, "hips": (-6.0, 5.0, -7.0), "torso": -18.0, "head": 12.0, "blade": (-20.0, -8.6, 42.0)}, ""),
+              (0.250, {**_between(_AIMS, _HURLS, 0.55), "blade": (-1.0, -13.0, 43.0)}, "in"), (0.262, {**_HURLS, "free_n": (13.0, -11.0, 0.0)}, "line"), (0.2625, {**_HURLS, "free_n": (13.0, -11.0, 1.0)}, "line"),
+              (0.335, {**_HURLS, "hips": (6.4, 6.4, 4.0), "torso": 25.0, "head": -18.0, "blade": (4.0, -1.6, 39.9), "free_n": (5.0, 1.0, 1.0)}, "line"), (0.420, {**_HURLS, "hips": (5.0, 5.4, 3.0), "torso": 19.0, "blade": (4.0, -1.6, 39.9), "free_n": (1.0, 0.0, 1.0)}, ""),
+              (0.545, _CROUCH, "out"), (0.700, {**_CROUCH, "hips": (-9.6, 15.4, -7.0), "torso": 39.0, "head": -30.0, "free_f": (-4.0, 10.0, 1.0)}, ""), (0.730, _FLIES, "in"), (0.765, {**_FLIES, "free_n": (0.0, 0.0, 1.0)}, ""), (0.780, {**_FLIES, "free_n": (0.0, 0.0, 0.0), "free_f": (0.0, 0.0, 0.0)}, "line"),
+              (HURL_HIT, _RAMS, "line"), (0.855, {**_RAMS, "hips": (9.6, 10.2, 8.0), "torso": 34.0, "head": -26.0, "blade": (8.4, 1.0, 41.0)}, "out"), (1.06, {**_RAMS, "hips": (9.0, 10.0, 8.0), "torso": 33.0, "head": -25.0, "blade": (8.4, 1.0, 41.0)}, ""), (1.10, {**_RAMS, "hips": (6.0, 8.0, 4.0), "torso": 23.0, "blade": (6.0, 0.4, 42.0)}, "out"),
+              (1.245, {**_RAMS, "hips": (3.0, 6.0, 3.0), "torso": 14.0, "head": -10.0, "blade": (0.0, 0.0, 44.0)}, "in"), (1.385, {**_SET, "blade": (-2.0, 2.0, 44.0)}, ""), (1.525, _SET, "out"), (HURL, {}, "")], _hurl_loose)
+
+
+# Crimson Lance, 4 AP (the owner's own words: from far off five thrusts, very hard and very fast, each leaves an edge of driven air standing; the sixth drives them all into him, one blow). She springs back
+# to have room, thrusts high, low, level, low, high, faster and faster; sinks, all her weight behind the sword, while the five tremble before her; and stamps down into the sixth.
+STAB, STAB_RUN, STAB_STOP, STAB_HIT = 1.58, (0.02, 0.12, 1.22, 1.46), 530.0, 0.880
+STAB_JABS = ((0.170, -6.0), (0.275, 7.0), (0.370, 0.5), (0.455, 12.5), (0.535, -13.0))   # when each thrust is out, the slope of arm and sword
+_DRAWS = {"hips": (-3.0, 5.2, -3.0), "torso": -6.0, "head": 5.0, "cap_n": 1.0, "blade": (-11.0, -3.4, 45.4), "shrug_n": (-1.8, 0.0), "shrug_f": (0.4, 0.4), "tasset_f": -8.0, "tasset_n": 5.0}
+_STABS = {"hips": (5.4, 6.0, 3.0), "torso": 16.0, "head": -11.0, "cap_n": 1.0, "shrug_n": (3.0, 0.0), "shrug_f": (1.8, 0.2), "tasset_f": -12.0, "tasset_n": 8.0}
+_DEEPS = {"hips": (-8.4, 11.2, -7.0), "torso": -13.0, "head": 10.0, "cap_n": 1.0, "blade": (-16.4, -3.6, 45.0), "shrug_n": (-2.2, 0.2), "shrug_f": (0.4, 0.6), "tasset_f": -13.0, "tasset_n": 8.0}
+_RAMMED = {"hips": (9.4, 9.8, 7.0), "torso": 26.0, "head": -19.0, "cap_n": 1.0, "shrug_n": (3.2, 0.4), "shrug_f": (2.2, 0.4), "tasset_f": -18.0, "tasset_n": 12.0}
+
+
+def stab_road(t):
+    """Her way in shares of the short step it is measured by: back out of reach first, held there, a little farther back to load, then carried on over the stones by the sixth."""
+    go, there, leave, home = STAB_RUN; e = lambda u: u * u * (3 - 2 * u)
+    if t < there: return -1.3 * e(max(0.0, (t - go) / (there - go)))
+    if t < 0.58: return -1.3
+    if t < 0.76: return -1.3 - 0.8 * e((t - 0.58) / 0.18)
+    if t < 0.846: return -2.1
+    if t <= leave: return -2.1 + 5.0 * (1 - (1 - min(1.0, (t - 0.846) / 0.15)) ** 2.4)
+    return 2.9 * (1 - (t - leave) / (home - leave)) ** 2.4 if t < home else 0.0
+
+
+def _stab_loose(t):
+    jar = math.sin((t - STAB_HIT) * 92) * math.exp(-13 * (t - STAB_HIT)) if t > STAB_HIT else 0.0; tense = 0.4 * math.sin(t * 165) * _track(t, ((0.0, 0.0), (0.64, 0.0), (0.842, 1.4), (0.846, 0.0)))
+    hop = _track(t, ((0.0, 0.0), (0.02, 0.0), (0.07, 1.0), (0.12, 0.0))); two = _track(t, ((0.0, 0.0), (0.840, 0.0), (0.876, 1.0), (1.22, 1.0), (1.32, 0.0))); deep = _track(t, ((0.0, 0.0), (0.58, 0.0), (0.70, 1.0), (0.846, 1.0), (0.876, 0.0))); wide = _track(t, ((0.0, 0.0), (0.06, 0.0), (0.13, 1.0), (1.24, 1.0), (1.36, 0.0)))
+    lift = _track(t, ((0.0, 0.0), (0.77, 0.0), (0.838, 1.0), (0.854, 1.0), (0.878, 0.0))) * 4.8
+    d = {"foot_f": (3.4 * wide + 3.4 * two, -lift - 1.6 * hop, -2.6 * lift), "foot_n": (-3.0 * wide - 4.6 * deep - 3.0 * two, -2.4 * hop, 8.0 * two)}
+    return {**d, "blade": (-1.2 * jar + 0.7 * tense, 0.3 * jar + tense, 1.3 * jar), "torso": tense, **_wave(t, ((0.02, -10), (0.17, 16), (0.275, -12), (0.37, 16), (0.455, -12), (0.535, 18), (0.66, 10), (0.845, 60, 0.08), (0.905, -48), (1.06, 18), (1.22, 12, 0.10), (1.44, -5)), STAB)}
+
+
+def _jabs():
+    out = []
+    for n, (at, a) in enumerate(STAB_JABS):
+        back = 0.062 if n == 0 else (at - STAB_JABS[n - 1][0]) * 0.46; draw = {**_DRAWS, "blade": (-11.0, -3.4 + 0.10 * a, 45.4 + 0.8 * a)}
+        out += [(round(at - back, 4), draw, "out"), (at, reached({**_STABS, "torso": 16.0 + 0.25 * a}, a), "in"), (round(at + 0.016, 4), reached({**_STABS, "hips": (6.0, 6.2, 3.0), "torso": 17.0 + 0.25 * a}, a), "")]
+    return out
+
+
+stab = keyed([(0.0, {}, "")] + _jabs() + [(0.60, reached({**_STABS, "hips": (4.4, 5.6, 2.0), "torso": 13.0}, -9.0), ""), (0.70, _DEEPS, "out"), (0.842, {**_DEEPS, "hips": (-10.0, 12.8, -8.0), "torso": -17.0, "head": 13.0, "blade": (-18.0, -3.8, 45.0)}, ""),
+              (0.874, reached(_RAMMED, -1.0), "in"), (0.955, reached({**_RAMMED, "hips": (10.6, 10.8, 8.0), "torso": 29.0, "head": -22.0}, -1.0), "out"), (1.13, reached({**_RAMMED, "hips": (10.0, 10.4, 7.0), "torso": 27.0, "head": -20.0}, -1.0), ""), (1.25, {**_AWAY, "hips": (0.0, 5.0, 0.0), "torso": 8.0}, ""), (1.41, _SET, "out"), (STAB, {}, "")], _stab_loose)
+
+
+# Blood Harvest, 5 AP: her left hand takes him by the throat, holds him a beat off his feet, and tears him towards her onto the sword. Face to face, the hilt against him, she waits while what she marked
+# in him comes to her down the blade, heartbeat after heartbeat; then her heel throws him off it.
+REAPS, REAPS_RUN, REAPS_STOP, REAPS_HITS = 2.04, (0.195, 0.280, 1.54, 1.78), 150.0, (0.470, 1.150)
+_CLAWS = {"hips": (-5.4, 7.6, -5.0), "torso": 4.0, "head": -2.0, "cap_n": 1.0, "blade": (-17.0, 5.0, 196.0), "free_f": (4.0, -7.0, 1.0), "shrug_n": (-1.6, 0.8), "shrug_f": (1.6, 0.0), "tasset_f": -10.0, "tasset_n": 7.0}
+_SEIZE = {"hips": (5.0, 5.4, 4.0), "torso": 17.0, "head": -13.0, "cap_n": 1.0, "blade": (-18.0, 4.0, 200.0), "free_f": (15.5, -11.5, 1.0), "shrug_n": (-1.8, 0.8), "shrug_f": (3.4, -0.4), "tasset_f": -14.0, "tasset_n": 9.0}
+_GORES = {"hips": (3.4, 6.6, 3.0), "torso": 9.0, "head": -5.0, "cap_n": 1.0, "blade": (1.0, 1.0, 40.0), "free_f": (9.0, -13.5, 1.0), "shrug_n": (2.0, 0.4), "shrug_f": (0.6, -0.4), "tasset_f": -12.0, "tasset_n": 8.0}
+_KNEES = {"hips": (-0.6, 3.0, -4.0), "torso": -6.0, "head": 6.0, "cap_n": 1.0, "blade": (1.0, 0.0, 40.0), "free_f": (4.0, -14.0, 1.0), "tasset_n": 4.0, "tasset_f": -34.0, "tabard": -14.0}
+_BOOTS = {"hips": (3.6, 2.4, -10.0), "torso": -24.0, "head": 18.0, "cap_n": 1.0, "blade": (-18.0, -7.0, -30.0), "free_f": (-10.0, -8.0, 1.0), "tasset_n": 8.0, "tasset_f": -52.0, "tabard": -26.0}
+_FLICKS = {"hips": (3.0, 7.0, 3.0), "torso": 12.0, "head": -8.0, "cap_n": 1.0, "blade": (2.0, 8.0, 96.0), "shrug_n": (1.4, 0.8), "shrug_f": (0.4, 0.4), "tasset_f": -10.0, "tasset_n": 8.0}
+
+
+def reaps_road(t):
+    """Her way as a part of the whole: a short step back to load, and there; pressed a little closer as he comes onto the sword."""
+    go, there, leave, home = REAPS_RUN; e = lambda u: u * u * (3 - 2 * u)
+    if t < 0.04: return 0.0
+    if t < 0.15: return -0.07 * e((t - 0.04) / 0.11)
+    if t < go: return -0.07
+    if t < there: return -0.07 + 1.07 * ((t - go) / (there - go)) ** 1.25
+    if t < 0.42: return 1.0
+    if t < 0.47: return 1.0 + 0.03 * e((t - 0.42) / 0.05)
+    return 1.03 if t <= leave else 1.03 * (1 - (t - leave) / (home - leave)) ** 2.4 if t < home else 0.0
+
+
+def _reaps_loose(t):
+    way = WAY(REAPS_STOP); d = _dash_feet(t, REAPS_RUN, way, (3.6, -2.4)); a, b = d["foot_n"], d["foot_f"]; on = lambda p, q, u: tuple(x + (y - x) * u for x, y in zip(p, q))
+    up = _track(t, ((0.0, 0.0), (1.03, 0.0), (1.11, 1.0), (1.30, 1.0), (1.41, 0.0))); out = _track(t, ((0.0, 0.0), (1.122, 0.0), (1.150, 1.0), (1.28, 1.0), (1.36, 0.0))); drive = _track(t, ((0.0, 0.0), (1.150, 0.0), (1.19, 1.0)))
+    b = on(b, on((-3.0, -17.0, -24.0), (10.0 + 5.0 * drive, -15.5 - 1.0 * drive, -70.0), out), up); a = on(a, (4.0 + 2.0 * drive, 0.0, 6.0 * drive), up); held = _track(t, ((0.0, 0.0), (0.44, 0.0), (0.48, 1.0), (1.06, 1.0), (1.10, 0.0)))
+    jar = sum(k * math.sin((t - h) * 92) * math.exp(-13 * (t - h)) for h, k in ((0.305, 0.7), (0.470, 1.2), (1.150, 1.3)) if 0 < t - h < 0.25); beat = sum(math.exp(-((t - h) / 0.03) ** 2) for h in HARVEST_BEATS); strain = 0.35 * math.sin(t * 150) * _track(t, ((0.0, 0.0), (0.31, 0.0), (0.33, 1.0), (0.41, 1.2), (0.43, 0.0)))
+    return {"foot_n": a, "foot_f": b, "hips": (0.5 * beat, 0.6 * beat, 0.0), "torso": strain + 1.4 * beat, "head": -1.0 * beat, "blade": (-0.8 * jar + 0.4 * beat, 0.4 * jar, 1.2 * jar), **({"free_f": (jar + strain, 0.5 * strain, 0.0)} if False else {}),
+            **_wave(t, ((0.03, -8), (0.15, 9), (0.20, 40, 0.07), (0.30, -26), (0.44, -18), (0.48, 24), (0.62, 10 * held), (0.80, -8), (0.98, 8), (1.13, 30, 0.08), (1.18, -40), (1.36, 20), (1.54, 13, 0.10), (1.76, -5)), REAPS)}
+
+
+HARVEST_BEATS = (0.560, 0.690, 0.820)
+reaps = keyed([(0.0, {}, ""), (0.13, _CLAWS, "out"), (0.190, {**_CLAWS, "hips": (-6.6, 8.6, -6.0), "torso": 2.0}, ""), (0.245, {**_CLAWS, "hips": (3.0, 6.0, 4.0), "torso": 20.0, "head": -14.0, "free_f": (13.5, -9.0, 1.0)}, "in"), (0.295, _SEIZE, "in"),
+               (0.40, {**_SEIZE, "hips": (4.6, 4.6, 3.0), "torso": 13.0, "head": -10.0, "blade": (-17.0, 4.0, 170.0), "free_f": (14.5, -13.5, 1.0)}, ""), (0.425, {**_SEIZE, "hips": (4.0, 5.0, 3.0), "free_f": (12.0, -13.0, 1.0), "blade": (-15.0, 5.0, 74.0)}, "in"), (0.468, _GORES, "in"),
+               (0.55, {**_GORES, "hips": (4.6, 7.8, 4.0), "torso": 12.0, "head": -8.0}, "out"), (1.02, {**_GORES, "hips": (4.2, 7.4, 4.0), "torso": 11.0, "head": -7.0}, ""), (1.108, _KNEES, "out"), (1.128, {**_KNEES, "hips": (-1.4, 3.2, -5.0), "torso": -9.0}, ""), (1.152, _BOOTS, "in"),
+               (1.20, {**_BOOTS, "hips": (5.0, 2.0, -11.0), "torso": -27.0, "blade": (-21.0, -9.0, -44.0)}, "out"), (1.30, {**_BOOTS, "torso": -22.0, "blade": (-20.0, -10.0, -40.0)}, ""), (1.405, _FLICKS, "in"), (1.52, {**_FLICKS, "hips": (2.6, 6.4, 3.0), "torso": 10.0, "blade": (1.0, 8.0, 100.0)}, "out"), (1.62, _AWAY, ""), (1.84, _SET, "out"), (REAPS, {}, "")], _reaps_loose)
+
+
+# Veyr's Judgment, 7 AP (the owner: "lao tới chém từ dưới lên đẩy kẻ địch lên không rồi lướt như 1 cơn gió, chỉ để lại tàn ảnh và vệt chém"): she sinks, shoots in and cuts him off the floor from
+# below; then she is gone, only wind. The poses between ZEPH_GONE are never seen on her: they are what her afterimages are drawn from (fx/trial.py jud_ghosts), one a cut. She is seen
+# again on one knee under the last cut, the whole blade on the stones.
+ZEPH, ZEPH_RUN, ZEPH_STOP = 2.10, (0.200, 0.285, 1.66, 1.88), 158.0
+ZEPH_HITS, ZEPH_GONE, ZEPH_KNEEL = (0.325, 0.570, 0.720, 0.860, 0.990, 1.330), (0.425, 1.345), (1.30, 1.65)
+_CROUCH_Z = {"hips": (-4.6, 9.0, -5.0), "torso": 22.0, "head": -16.0, "cap_n": 1.0, "blade": (-18.6, 9.0, 204.0), "shrug_n": (-0.8, 1.0), "shrug_f": (-1.0, 0.8), "tasset_n": 8.0, "tasset_f": -10.0}
+_HEAVE_Z = {"hips": (3.0, -1.0, 4.0), "torso": -7.0, "head": -4.0, "cap_n": 1.0, "shrug_n": (2.4, -0.6), "shrug_f": (0.6, 0.0), "tasset_f": -12.0, "tasset_n": 8.0}
+_FLY_Z = {"hips": (2.0, -3.0, 8.0), "torso": 24.0, "head": -18.0, "cap_n": 1.0, "shrug_n": (2.6, 0.0), "shrug_f": (-0.6, 0.4), "tasset_f": 12.0, "tasset_n": 18.0}
+_SWOOP_Z = {**_FLY_Z, "torso": 38.0, "head": -28.0, "hips": (2.0, -2.0, 12.0)}
+
+
+JUD_LAND = 0.43   # share of her way: the star's lower left point
+
+
+def zeph_road(t):
+    go, there, leave, home = ZEPH_RUN; e = lambda u: u * u * (3 - 2 * u)
+    if t < 0.04: return 0.0
+    if t < 0.16: return -0.09 * e((t - 0.04) / 0.12)
+    if t < go: return -0.09
+    if t < there: return -0.09 + 1.09 * ((t - go) / (there - go)) ** 1.3
+    if t >= 1.10: return JUD_LAND if t <= leave else JUD_LAND * (1 - (t - leave) / (home - leave)) ** 2.4 if t < home else 0.0   # unseen, she has crossed the field: she lands where the star closes
+    return 1.0 if t <= leave else (1 - (t - leave) / (home - leave)) ** 2.4 if t < home else 0.0
+
+
+def _zeph_loose(t):
+    way = WAY(ZEPH_STOP); d = _dash_feet(t, ZEPH_RUN, way, (3.6, -2.4)); n, f = d["foot_n"], d["foot_f"]; air = _track(t, ((0.0, 0.0), (0.44, 0.0), (0.50, 1.0), (1.28, 1.0), (1.296, 0.0))); k = _track(t, ((0.0, 0.0), (1.296, 0.0), (1.30, 1.0), (1.58, 1.0), (1.68, 0.0)))
+    kick = _track(t, ((0.0, 0.0), (0.54, 0.0), (0.66, 1.0), (0.78, 0.6), (0.88, -0.4), (1.0, 0.0))); q = max(0.0, t - 1.345); jar = 0.8 * math.sin(q * 76) * math.exp(-11 * q); j1 = 0.9 * math.sin((t - 0.325) * 90) * math.exp(-14 * (t - 0.325)) if 0.325 < t < 0.6 else 0.0
+    cloth = _wave(t, ((0.03, -8), (0.15, 10), (0.21, 42, 0.07), (0.32, -34), (0.42, 20), (0.56, -40), (0.69, -46), (0.80, -34), (0.90, -40), (1.10, -30), (1.29, 24), (1.40, -13), (1.62, 11, 0.12), (1.88, -5)), ZEPH)
+    for m, v in (("hair_back", -8), ("hair_tips", -8), ("hair_a", -10), ("hair_b", -12), ("hair_c", -10), ("skirt_n", 14), ("skirt_tip", 16), ("skirt_up", 8), ("skirt_end", 30), ("skirt_c", 30), ("skirt_f", -52), ("skirt_fend", -34), ("tabard", -8), ("tabard_end", -10)): cloth[m] = cloth.get(m, 0.0) + v * k
+    return {"foot_n": (n[0] - 7.6 * k - 7.0 * air, n[1] + 2.2 * k - (8.0 + 2.0 * kick) * air, n[2] + 62.0 * k + 58.0 * air), "foot_f": (f[0] + 1.4 * k - (4.0 + 3.0 * kick) * air, f[1] - (3.0 + 3.0 * kick) * air, f[2] + (30.0 + 18.0 * kick) * air),
+            "blade": (-0.5 * jar - j1, 0.7 * jar + j1, 1.6 * jar + 1.5 * j1), "reach_f": 10.3 if 1.296 <= t < 1.67 else 0.0, **cloth}
+
+
+zeph = keyed([(0.0, {}, ""), (0.13, _CROUCH_Z, "out"), (0.198, {**_CROUCH_Z, "hips": (-5.8, 10.0, -6.0), "torso": 25.0}, ""), (0.262, {**_CROUCH_Z, "hips": (2.0, 8.0, 4.0), "torso": 27.0, "blade": (-15.0, 11.0, 176.0)}, "in"), (0.298, reached({**_HEAVE_Z, "hips": (3.0, 6.0, 4.0), "torso": 17.0, "head": -12.0}, 58.0), "line"),
+              (0.325, reached({**_HEAVE_Z, "hips": (3.4, 2.0, 4.0), "torso": 3.0, "head": -8.0}, 2.0), "line"), (0.352, reached(_HEAVE_Z, -62.0), "line"), (0.40, reached({**_HEAVE_Z, "hips": (3.0, -2.0, 4.0), "torso": -11.0}, -84.0), "out"), (0.44, reached({**_HEAVE_Z, "hips": (3.0, -2.6, 4.0), "torso": -12.0}, -88.0), ""),
+              (0.53, reached(_FLY_Z, -30.0), ""), (0.585, reached(_FLY_Z, -60.0), "line"), (0.62, reached(_FLY_Z, -64.0), ""), (0.68, reached(_SWOOP_Z, 20.0), ""), (0.735, reached(_SWOOP_Z, 56.0), "line"), (0.77, reached(_SWOOP_Z, 60.0), ""), (0.82, reached(_FLY_Z, 0.0), ""), (0.875, reached(_FLY_Z, -34.0), "line"), (0.91, reached(_FLY_Z, -38.0), ""),
+              (0.95, reached(_SWOOP_Z, 18.0), ""), (1.005, reached(_SWOOP_Z, 0.0), "line"), (1.06, reached(_SWOOP_Z, -4.0), ""), (1.16, reached(_SWOOP_Z, 32.0), ""), (1.28, reached(_SWOOP_Z, 40.0), ""),
+              (1.30, laid(_DOWN, 7.0), "line"), (1.41, laid({**_DOWN, "hips": (2.6, 19.4, 0.0), "torso": 41.0}, 6.0), "out"), (1.58, laid({**_DOWN, "hips": (2.6, 19.0, 0.0)}, 6.0), ""), (1.70, {**_SET, "hips": (-0.4, 4.0, 0.0), "torso": 6.0, "blade": (-1.0, 4.0, 26.0)}, ""), (1.88, _SET, "out"), (ZEPH, {}, "")], _zeph_loose)
+
+
+# Sovereign Execution, the ultimate: the last heartbeat. She trusts nothing but the pulse: in the dark she listens to his, and on every beat, and only then, she moves: one cut a beat, from his ankles up,
+# dead still between them. The beats come slower. She steps back, lays the sword level with the line of his heart and waits; when the line goes flat she cuts along it, once, and stands. It opens after.
+PULSE, PULSE_BEATS, PULSE_LAST, PULSE_OPEN, PULSE_STOP = 4.85, (0.70, 1.10, 1.60, 2.25), 3.30, 3.88, 206.0
+_HARKS = {"hips": (-1.0, 2.6, -1.0), "torso": 5.0, "head": 9.0, "cap_n": 1.0, "blade": (-4.0, 7.6, 112.0), "shrug_n": (-0.4, 0.8), "shrug_f": (-0.4, 0.8), "tasset_f": -3.0}
+_LOADS = {"hips": (-3.6, 8.0, -4.0), "torso": 18.0, "head": -13.0, "cap_n": 1.0, "blade": (-17.6, 8.0, 206.0), "shrug_n": (-0.8, 1.0), "shrug_f": (-1.0, 0.8), "tasset_n": 7.0, "tasset_f": -10.0}
+_ANKLE = {"hips": (4.4, 12.6, 4.0), "torso": 33.0, "head": -24.0, "cap_n": 1.0, "shrug_n": (2.4, 0.6), "shrug_f": (0.4, 0.4), "tasset_f": -16.0, "tasset_n": 10.0}
+_TOWS = {"hips": (-1.6, 7.0, -3.0), "torso": -4.0, "head": 2.0, "cap_n": 1.0, "blade": (-19.0, 0.0, 214.0), "shrug_n": (-1.8, 0.2), "shrug_f": (1.0, 0.0), "tasset_f": -14.0, "tasset_n": 6.0}
+_WAIST = {"hips": (4.6, 6.6, 4.0), "torso": 19.0, "head": -14.0, "cap_n": 1.0, "shrug_n": (2.8, 0.0), "shrug_f": (0.2, 0.2), "tasset_f": -15.0, "tasset_n": 10.0}
+_BREASTS = {"hips": (3.6, -0.4, 4.0), "torso": -7.0, "head": -3.0, "cap_n": 1.0, "shrug_n": (2.4, -0.6), "shrug_f": (0.6, 0.0), "tasset_f": -13.0, "tasset_n": 8.0}
+_WEIGHS = {"hips": (-2.4, 4.6, -3.0), "torso": -4.0, "head": 3.0, "cap_n": 1.0, "blade": (-11.0, -10.6, 49.0), "shrug_n": (-1.8, -0.4), "shrug_f": (1.4, 0.0), "tasset_f": -8.0, "tasset_n": 5.0}
+_ENDS = {"hips": (6.2, 10.4, 5.0), "torso": 25.0, "head": -20.0, "cap_n": 1.0, "shrug_n": (3.0, 0.2), "shrug_f": (-0.6, 0.4), "tasset_f": -18.0, "tasset_n": 12.0}
+_PULSE_WAY = ((0.0, 0.0), (0.52, 0.0), (0.60, -0.05), (0.615, -0.05), (0.690, 1.0), (1.04, 1.0), (1.10, 0.93), (1.54, 0.93), (1.60, 1.10), (2.19, 1.10), (2.25, 1.16), (2.44, 1.16), (2.92, 0.60), (3.262, 0.58), (3.30, 1.08), (4.34, 1.08), (4.62, 0.0), (4.85, 0.0))
+
+
+def pulse_road(t):
+    if 2.44 <= t <= 2.92: u = (t - 2.44) / 0.48; return 1.16 + (0.60 - 1.16) * u * u * (3 - 2 * u)   # backwards, slowly, her eyes on him
+    if 4.34 < t < 4.62: return 1.08 * (1 - (t - 4.34) / 0.28) ** 2.2
+    for (a, x), (b, y) in zip(_PULSE_WAY, _PULSE_WAY[1:]):
+        if t <= b: return x + (y - x) * (t - a) / (b - a)
+    return 0.0
+
+
+def _pulse_loose(t):
+    way = WAY(PULSE_STOP); d = _dash_feet(t, (0.60, 0.692, 4.34, 4.62), way, (3.6, -2.4)); n, f = d["foot_n"], d["foot_f"]; jar = sum(1.2 * math.sin((t - h) * 95) * math.exp(-15 * (t - h)) for h in (*PULSE_BEATS, PULSE_LAST) if 0 < t - h < 0.3)
+    back = max(0.0, math.sin((t - 2.44) / 0.48 * math.pi * 3)) * _track(t, ((0.0, 0.0), (2.44, 0.0), (2.50, 1.0), (2.88, 1.0), (2.94, 0.0))); other = max(0.0, -math.sin((t - 2.44) / 0.48 * math.pi * 3)) * _track(t, ((0.0, 0.0), (2.44, 0.0), (2.50, 1.0), (2.88, 1.0), (2.94, 0.0)))
+    beats = [(0.05, -4), (0.40, 4)]
+    for h, a in zip((*PULSE_BEATS, PULSE_LAST), (38, 34, 40, 36, 52)): beats += [(h - 0.03, a, 0.07), (h + 0.05, -a * 0.6), (h + 0.24, 8)]
+    return {"foot_n": (n[0], n[1] - 1.8 * back, n[2] + 6 * back), "foot_f": (f[0], f[1] - 1.8 * other, f[2] - 5 * other), "blade": (-0.7 * jar, 0.7 * jar, 1.4 * jar), **_wave(t, tuple(beats) + ((3.88, 26, 0.08), (3.98, -14), (4.36, 20), (4.62, -9)), PULSE)}
+
+
+pulse = keyed([(0.0, {}, ""), (0.26, _HARKS, "out"), (0.50, {**_HARKS, "hips": (-1.2, 3.0, -1.0)}, ""), (0.600, _LOADS, "in"), (0.655, {**_LOADS, "hips": (1.0, 9.0, 2.0), "torso": 26.0, "blade": (-14.0, 10.0, 176.0)}, ""), (0.685, reached(_ANKLE, 58.0, 74.0), "line"), (0.703, reached(_ANKLE, 27.0, 10.0), "line"), (0.76, reached({**_ANKLE, "torso": 35.0}, 22.0, 2.0), "out"),
+               (1.050, reached({**_ANKLE, "torso": 34.0}, 22.0, 3.0), ""), (1.075, reached({**_ANKLE, "hips": (2.0, 10.0, 1.0), "torso": 16.0, "head": -12.0}, 44.0, 90.0), "line"), (1.102, {**_TOWS, "blade": (-15.0, 5.0, 188.0)}, "line"), (1.16, _TOWS, "out"), (1.545, {**_TOWS, "hips": (-2.0, 7.4, -3.4)}, ""),
+               (1.572, {**_WAIST, "hips": (2.0, 8.0, 2.0), "blade": (-12.0, 6.0, 150.0)}, "line"), (1.588, reached(_WAIST, 34.0, 60.0), "line"), (1.604, reached(_WAIST, 3.0), "line"), (1.67, reached({**_WAIST, "torso": 21.0}, -3.0), "out"), (2.195, reached({**_WAIST, "torso": 20.0}, -2.0), ""),
+               (2.215, reached({**_WAIST, "hips": (3.0, 9.0, 3.0), "torso": 23.0}, 40.0), "line"), (2.252, reached(_BREASTS, -34.0), "line"), (2.275, reached(_BREASTS, -76.0), "line"), (2.33, reached({**_BREASTS, "torso": -10.0}, -84.0), "out"), (2.44, reached({**_BREASTS, "torso": -10.0}, -84.0), ""),
+               (2.92, _WEIGHS, ""), (3.18, {**_WEIGHS, "hips": (-3.4, 5.6, -4.0), "torso": -6.0}, ""), (3.262, {**_WEIGHS, "hips": (-3.8, 6.0, -4.4), "torso": -7.0}, ""), (3.285, {**_ENDS, "hips": (3.0, 8.0, 2.0), "torso": 14.0, "blade": (-2.0, -6.0, 60.0)}, "line"), (3.302, reached(_ENDS, -2.0), "line"), (3.40, reached({**_ENDS, "torso": 27.0}, -3.0), "out"),
+               (3.86, reached({**_ENDS, "torso": 26.5}, -3.0), ""), (3.96, reached({**_ENDS, "hips": (5.0, 9.0, 4.0), "torso": 22.0}, 6.0), ""), (4.10, _FLICKS, "in"), (4.32, {**_FLICKS, "hips": (2.6, 6.4, 3.0), "torso": 10.0}, ""), (4.44, _AWAY, ""), (4.66, _SET, "out"), (PULSE, {}, "")], _pulse_loose)
+
+
 # The counter from the air (the owner, 2026-12-25): a leaping dodge ended the combo, so she answers from above, moved like Guillotine Edge. The clip starts at the press; AirCounter
 # carries her (up to 0.20 s, down 0.475-0.54): the sword goes over her head as she rises, she hangs looking down at the enemy, arches back and falls into one straight chop, the
 # blow at 0.56; deep on the front foot, then home on the counter's own steps (AIR_LATE after it).
@@ -829,35 +1232,31 @@ CLIPS = {
         **{n: [[0.0, n + "_w"], [ENTER_KNEEL[0], up], [ENTER_KNEEL[1], n + "_w"], [ENTER - 0.10, n]] for n, up in (("thigh_f", "thigh_f_up"), ("thigh_n", "thigh_n_down"), ("shin_n", "shin_n_down"))},
         shin_f=[[0.0, "shin_f"], [ENTER_KNEEL[0], "shin_f_up"], [ENTER_KNEEL[1], "shin_f"]])}),
     "veyr_strike": (STRIKE, False, strike, {"blend": 0.03, "swap": whole(0.04, 0.84)}),
-    "crimson_nib": (NIB, False, nib, {"blend": 0.03, "swap": whole(0.04, 0.72)}),
-    "riposte_cut": (RIPOSTE, False, riposte, {"blend": 0.03, "swap": whole(0.04, 0.78, fore_f=[[0.0, "fore_f"], [RIPOSTE_FOLD[0], "fore_f_across"], [RIPOSTE_FOLD[1], "fore_f"]])}),
-    "scarlet_wave": (WAVE, False, scarlet, {"blend": 0.03, "swap": whole(0.04, 0.90, fore_f=[[0.0, "fore_f"], [WAVE_FOLD[0], "fore_f_across"], [WAVE_FOLD[1], "fore_f"]])}),
-    "tendon_slice": (TENDON, False, tendon, {"blend": 0.03, "swap": whole(0.04, 1.00, fore_f=[[0.0, "fore_f"], [TENDON_FOLD[0], "fore_f_across"], [TENDON_FOLD[1], "fore_f_long"], [TENDON_UP[0], "fore_f_none"], [TENDON_UP[1], "fore_f_long"], [0.76, "fore_f"]],
-        torso=[[0.0, "torso"], [0.04, "torso_w"], [TENDON_UP[0], "torso_up"], [TENDON_UP[1], "torso_w"], [1.00, "torso"]],
-        upper_n=[[0.0, "upper_n"], [0.04, "upper_n_w"], [TENDON_UP[0], "upper_n_none"], [TENDON_UP[1], "upper_n_w"], [1.00, "upper_n"]],
-        **{n: [[0.0, n], [TENDON_UP[0], n + "_none"], [TENDON_UP[1], n]] for n in ("fore_n", "pauldron_n", "upper_f", "pauldron_f")}, **{n: [[0.0, n], [TENDON_UP[0], n + "_up"], [TENDON_UP[1], n]] for n in ("raise_n", "raise_f")})}),
-    "twin_fang": (FANG, False, twin, {"blend": 0.03, "swap": whole(0.04, 0.98, **lifted(FANG_UP, 0.26, FANG_LONG, 0.04, 0.98))}),
-    "iron_breaker": (IRON, False, iron, {"blend": 0.03, "swap": whole(0.04, 1.10, blade=[[0.0, "blade"], [0.12, "blade_heat1"], [0.16, "blade_heat2"], [0.20, "blade_heat3"], [0.24, "blade_heat4"], [0.28, "blade_heat5"], [0.31, "blade_heat6"], [0.34, "blade_gold"], [0.37, "blade_heat5"], [0.40, "blade_heat6"], [0.43, "blade_gold"], [0.70, "blade_heat4"], [0.75, "blade_heat2"], [0.79, "blade"]], **{n: [[0.0, n], [0.04, n + "_w"], [0.5075, up], [0.85, n + "_w"], [1.10, n]] for n, up in (("thigh_f", "thigh_f_up"), ("thigh_n", "thigh_n_down"), ("shin_n", "shin_n_down"))}, shin_f=[[0.0, "shin_f"], [0.5075, "shin_f_up"], [0.85, "shin_f"]], **lifted(IRON_UP, 0.47, IRON_LONG, 0.04, 1.10)), "upright": {}}),
-    "crimson_lance": (LANCE, False, lance, {"blend": 0.03, "swap": whole(0.04, 1.12, blade=[[0.0, "blade"], [0.12, "blade_lit1"], [0.17, "blade_lit2"], [0.22, "blade_lit3"], [0.27, "blade_lit4"], [0.31, "blade_lit5"], [0.34, "blade_lit6"], [0.37, "blade_red"],
-        [0.40, "blade_lit6"], [0.455, "blade_red"], [0.52, "blade_lit3"], [0.60, "blade_lit2"], [0.70, "blade_lit1"], [0.76, "blade"]])}),
-    "blood_harvest": (REAP, False, reap, {"blend": 0.03, "swap": whole(0.04, 0.93, **lifted(REAP_UP, 0.36, REAP_LONG, 0.04, 0.93), blade=[[0.0, "blade"], [0.93, "blade_lit1"], [0.97, "blade_lit2"], [1.01, "blade_lit3"], [1.05, "blade_lit4"],
-        [1.09, "blade_lit5"], [1.13, "blade_red"], [1.18, "blade_lit6"], [1.22, "blade_red"], [1.28, "blade_lit3"], [1.33, "blade_lit2"], [1.38, "blade_lit1"], [1.43, "blade"]])}),
-    "guillotine_edge": (GUILL, False, guill, {"blend": 0.03, "swap": whole(0.04, 1.34, blade=[[0.0, "blade"], [0.36, "blade_lit1"], [0.39, "blade_lit2"], [0.42, "blade_lit3"], [0.45, "blade_lit4"], [0.48, "blade_lit5"], [0.51, "blade_lit6"], [0.54, "blade_red"], [0.57, "blade_lit6"],
-        [0.60, "blade_red"], [0.90, "blade_lit4"], [0.96, "blade_lit2"], [1.02, "blade"]], **{n: [[0.0, n], [0.04, n + "_w"], [0.665, up], [1.10, n + "_w"], [1.34, n]] for n, up in (("thigh_f", "thigh_f_up"), ("thigh_n", "thigh_n_down"), ("shin_n", "shin_n_down"))},
-        shin_f=[[0.0, "shin_f"], [0.665, "shin_f_up"], [1.10, "shin_f"]], **lifted(GUILL_UP, 0.632, GUILL_LONG, 0.04, 1.34)), "upright": {}}),
-    "scarlet_storm": (STORM, False, storm, {"blend": 0.03, "swap": whole(0.04, 1.21, blade=[[0.0, "blade"], [0.6677, "blade_lit1"], [0.6813, "blade_lit2"], [0.695, "blade_lit3"], [0.7087, "blade_lit4"], [0.7223, "blade_lit5"], [0.736, "blade_red"], [0.8, "blade_lit4"], [0.8343, "blade_lit2"], [0.8748, "blade"]],
-        **{**lifted(STORM_UP, 0.482, STORM_LONG, 0.04, 1.21), "fore_f": [[0.0, "fore_f"], [STORM_FOLDS[0][0], "fore_f_across"], [STORM_FOLDS[0][1], "fore_f_long"], [STORM_UP[0][0], "fore_f_none"], [STORM_FOLDS[1][0], "fore_f_across"], [STORM_FOLDS[1][1], "fore_f_long"], [STORM_LONG, "fore_f"]]})}),
-    "veyrs_judgment": (JUDGE, False, judge, {"blend": 0.03, "swap": whole(0.04, 1.03, blade=[[0.0, "blade"], [0.13, "blade_lit1"], [0.152, "blade_lit2"], [0.174, "blade_lit3"], [0.196, "blade_lit4"], [0.218, "blade_lit5"], [0.24, "blade_red"], [0.262, "blade_gold"], [0.284, "blade_red"], [0.306, "blade_gold"], [0.328, "blade_red"],
-        [0.74, "blade_lit4"], [0.78, "blade_lit2"], [0.82, "blade"], [1.12, "blade_lit1"], [1.135, "blade_lit3"], [1.15, "blade_lit5"], [1.165, "blade_red"], [1.20, "blade_gold"], [1.26, "blade_red"], [1.34, "blade_lit4"], [1.38, "blade_lit2"], [1.42, "blade"]],
-        **{**lifted(JUDGE_UP, 0.385, JUDGE_LONG, 0.04, 1.03), "fore_f": [[0.0, "fore_f"], [JUDGE_FOLD[0], "fore_f_across"], [JUDGE_FOLD[1], "fore_f_long"], [JUDGE_UP[0][0], "fore_f_none"], [JUDGE_UP[0][1], "fore_f_long"], [JUDGE_LONG, "fore_f"]]})}),
-    "sovereign_execution": (REIGN, False, reign, {"blend": 0.03, "swap": whole(0.04, 3.92, blade=[[0.0, "blade"], [0.12, "blade_lit1"], [0.155, "blade_lit2"], [0.19, "blade_lit3"], [0.225, "blade_lit4"], [0.26, "blade_lit5"], [0.295, "blade_red"], [0.325, "blade_lit6"], [0.355, "blade_red"],
-        [1.17, "blade_gold"], [1.20, "blade_red"], [1.23, "blade_gold"], [1.26, "blade_red"], [1.28, "blade_gold"], [1.42, "blade_red"], [1.60, "blade_lit4"], [1.66, "blade_lit2"], [1.72, "blade"], [1.97, "blade_lit1"], [2.00, "blade_lit2"], [2.03, "blade_lit3"], [2.06, "blade_lit4"], [2.09, "blade_lit5"], [2.12, "blade_red"], [3.48, "blade_lit4"], [3.56, "blade_lit2"], [3.64, "blade"]],
-        **{n: [[0.0, n], [0.04, n + "_w"], [_g(0.665), up], [_g(1.08), n + "_w"], [2.735, up], [3.04, n + "_w"], [3.92, n]] for n, up in (("thigh_f", "thigh_f_up"), ("thigh_n", "thigh_n_down"), ("shin_n", "shin_n_down"))}, shin_f=[[0.0, "shin_f"], [_g(0.665), "shin_f_up"], [_g(1.08), "shin_f"], [2.735, "shin_f_up"], [3.04, "shin_f"]],
-        **{**lifted(REIGN_UP, 0.727, REIGN_LONG[1][1], 0.04, 3.92), "fore_f": [[0.0, "fore_f"], [REIGN_FOLDS[0][0], "fore_f_across"], [REIGN_FOLDS[0][1], "fore_f_long"], [REIGN_UP[0][0], "fore_f_none"], [REIGN_UP[0][1], "fore_f_long"], [REIGN_LONG[0][1], "fore_f"], [REIGN_UP[1][0], "fore_f_none"], [REIGN_UP[1][1], "fore_f_long"], [REIGN_LONG[1][1], "fore_f"], [REIGN_FOLDS[1][0], "fore_f_across"], [REIGN_FOLDS[1][1], "fore_f"]]}), "upright": {}}),
+    "crimson_nib": (QUILL, False, quill, {"blend": 0.03, "swap": whole(0.04, 1.02, fore_f=[[0.0, "fore_f"], [0.375, "fore_f_long"], [0.66, "fore_f"]], blade=[[0.0, "blade"], [0.14, "blade_lit1"], [0.18, "blade_lit2"], [0.22, "blade_lit3"], [0.26, "blade_lit4"], [0.295, "blade_lit5"], [0.325, "blade_red"], [0.64, "blade_lit5"], [0.69, "blade_lit3"], [0.74, "blade_lit1"], [0.79, "blade"]])}),
+    "riposte_cut": (LAY, False, lay, {"blend": 0.03, "swap": whole(0.04, 1.24, fore_f=[[0.0, "fore_f"], [0.512, "fore_f_long"], [0.560, "fore_f"]], blade=[[0.0, "blade"], [0.24, "blade_lit1"], [0.29, "blade_lit2"], [0.34, "blade_lit3"], [0.39, "blade_lit4"], [0.44, "blade_lit5"], [0.475, "blade_red"], [0.68, "blade_lit5"], [0.76, "blade_lit3"], [0.84, "blade_lit1"], [0.92, "blade"]])}),
+    "scarlet_wave": (SOOT, False, soot, {"blend": 0.03, "swap": whole(0.04, 1.500, **{**lifted(SOOT_UP, 0.674, 1.160, 0.04, 1.500), "fore_f": [[0.0, "fore_f"], [0.600, "fore_f_none"], [0.674, "fore_f_long"], [1.160, "fore_f"]]}, blade=[[0.0, "blade"], [0.34, "blade_lit1"], [0.38, "blade_lit3"], [0.42, "blade_lit4"], [0.46, "blade_lit5"], [0.600, "blade_red"], [0.900, "blade_lit5"], [0.980, "blade_lit3"], [1.060, "blade_lit1"], [1.140, "blade"]])}),
+    "tendon_slice": (HAMSTRING, False, hamstring, {"blend": 0.03, "swap": whole(0.04, 1.26, **{n: [[0.0, n], [0.04, n + "_w"], [HAM_KNEEL[0], up], [HAM_KNEEL[1], n + "_w"], [1.26, n]] for n, up in (("thigh_f", "thigh_f_up"), ("thigh_n", "thigh_n_down"), ("shin_n", "shin_n_down"))},
+        shin_f=[[0.0, "shin_f"], [HAM_KNEEL[0], "shin_f_up"], [HAM_KNEEL[1], "shin_f"]], fore_f=[[0.0, "fore_f"], [0.374, "fore_f_long"], [0.622, "fore_f"]],
+        blade=[[0.0, "blade"], [0.10, "blade_lit1"], [0.14, "blade_lit2"], [0.18, "blade_lit3"], [0.22, "blade_lit4"], [0.26, "blade_red"], [0.47, "blade_lit5"], [0.53, "blade_lit4"], [0.58, "blade_red"], [0.76, "blade_lit5"], [0.84, "blade_lit3"], [0.92, "blade_lit1"], [0.98, "blade"]])}),
+    "twin_fang": (BITE, False, bite, {"blend": 0.03, "swap": whole(0.04, 1.36, **lifted(BITE_UP, 0.372, BITE_LONG, 0.04, 1.36), blade=[[0.0, "blade"], [0.20, "blade_lit1"], [0.24, "blade_lit2"], [0.28, "blade_lit3"], [0.32, "blade_lit4"], [0.35, "blade_red"], [0.46, "blade_lit4"], [0.54, "blade_lit5"], [0.62, "blade_red"], [0.90, "blade_lit5"], [0.96, "blade_lit3"], [1.02, "blade_lit1"], [1.08, "blade"]])}),
+    "iron_breaker": (HURL, False, hurl, {"blend": 0.03, "swap": whole(0.04, 1.565,
+        blade=[[0.0, "blade"], [0.10, "blade_heat1"], [0.13, "blade_heat2"], [0.16, "blade_heat3"], [0.19, "blade_heat4"], [0.215, "blade_gold"], [HURL_FLY[0], "blade_away"], [0.777, "blade"], [0.789, "blade_sunk_gold"], [0.93, "blade_sunk"], [1.255, "blade"]])}),
+    "crimson_lance": (STAB, False, stab, {"blend": 0.03, "swap": whole(0.04, 1.43, blade=[[0.0, "blade"], [0.11, "blade_lit3"], [0.15, "blade_red"], [0.20, "blade_lit4"], [0.255, "blade_red"], [0.30, "blade_lit4"], [0.35, "blade_red"], [0.395, "blade_lit4"], [0.435, "blade_red"], [0.475, "blade_lit4"], [0.515, "blade_red"], [0.57, "blade_lit2"],
+        [0.63, "blade_lit1"], [0.67, "blade_lit2"], [0.71, "blade_lit3"], [0.75, "blade_lit4"], [0.79, "blade_lit5"], [0.82, "blade_lit6"], [0.85, "blade_red"], [1.02, "blade_lit5"], [1.08, "blade_lit3"], [1.15, "blade_lit1"], [1.22, "blade"]])}),
+    "blood_harvest": (REAPS, False, reaps, {"blend": 0.03, "swap": whole(0.04, 1.86, blade=[[0.0, "blade"], [0.462, "blade_deep"], [0.545, "blade_deep_red"], [0.615, "blade_deep"], [0.675, "blade_deep_red"], [0.745, "blade_deep"], [0.805, "blade_deep_red"], [1.150, "blade_red"], [1.34, "blade_lit5"], [1.40, "blade_red"], [1.48, "blade_lit3"], [1.55, "blade_lit1"], [1.62, "blade"]])}),
+    "guillotine_edge": (MEASURED, False, measured, {"blend": 0.03, "swap": whole(0.04, 1.62, **{n: [[0.0, n], [0.04, n + "_w"], [0.838, up], [1.37, n + "_w"], [1.62, n]] for n, up in (("thigh_f", "thigh_f_up"), ("thigh_n", "thigh_n_down"), ("shin_n", "shin_n_down"))},
+        shin_f=[[0.0, "shin_f"], [0.838, "shin_f_up"], [1.37, "shin_f"]], head=[[0.0, "head"], [0.46, "head_shut"], [0.70, "head"]], blade=[[0.0, "blade"], [0.555, "blade_lit3"], [0.575, "blade_lit5"], [0.60, "blade_lit3"], [0.625, "blade_lit4"], [0.66, "blade_lit2"], [0.715, "blade_lit4"], [0.735, "blade_red"], [0.96, "blade_lit5"], [1.06, "blade_lit4"], [1.16, "blade_lit2"], [1.26, "blade"]], **lifted(MEASURED_UP, 0.8045, MEASURED_LONG, 0.04, 1.62)), "upright": {}}),
+    "scarlet_storm": (GALE, False, gale, {"blend": 0.03, "swap": whole(0.04, 2.26, **{**lifted(GALE_UP, 0.292, 1.98, 0.04, 2.26), "fore_f": [[0.0, "fore_f"], [0.292, "fore_f_long"], [0.622, "fore_f"], [0.860, "fore_f_long"], [1.100, "fore_f_none"], [1.432, "fore_f_long"], [1.98, "fore_f"]]},
+        blade=[[0.0, "blade"], [0.10, "blade_lit1"], [0.15, "blade_lit3"], [0.20, "blade_lit5"], [0.28, "blade_red"], [0.42, "blade_lit4"], [0.52, "blade_lit5"], [0.58, "blade_red"], [0.70, "blade_lit4"], [0.80, "blade_lit5"], [0.85, "blade_red"], [1.00, "blade_lit3"], [1.14, "blade_lit4"], [1.22, "blade_lit5"], [1.30, "blade_red"], [1.72, "blade_lit5"], [1.82, "blade_lit3"], [1.92, "blade_lit1"], [2.02, "blade"]])}),
+    "veyrs_judgment": (ZEPH, False, zeph, {"blend": 0.03, "swap": whole(0.04, 1.90,
+        **{n: [[0.0, n], [0.04, n + "_w"], [ZEPH_KNEEL[0], up], [ZEPH_KNEEL[1], n + "_w"], [1.90, n]] for n, up in (("thigh_f", "thigh_f_up"), ("thigh_n", "thigh_n_down"), ("shin_n", "shin_n_down"))},
+        shin_f=[[0.0, "shin_f"], [ZEPH_KNEEL[0], "shin_f_up"], [ZEPH_KNEEL[1], "shin_f"]], **lifted(((9.0, 9.1),), 1.297, 1.67, 0.04, 1.90),
+        blade=[[0.0, "blade"], [0.10, "blade_lit1"], [0.125, "blade_lit2"], [0.15, "blade_lit3"], [0.175, "blade_lit4"], [0.20, "blade_red"], [0.40, "blade_lit5"], [1.30, "blade_red"], [1.48, "blade_lit4"], [1.55, "blade_lit2"], [1.62, "blade"]])}),
+    "sovereign_execution": (PULSE, False, pulse, {"blend": 0.03, "swap": whole(0.04, 4.68, head=[[0.0, "head"], [0.24, "head_shut"], [0.56, "head"], [3.02, "head_shut"], [3.24, "head"]], blade=[[0.0, "blade"], [0.67, "blade_red"], [0.8, "blade_lit5"], [0.86, "blade_lit3"], [0.92, "blade_lit1"], [0.98, "blade"], [1.07, "blade_red"], [1.2, "blade_lit5"], [1.26, "blade_lit3"], [1.32, "blade_lit1"], [1.38, "blade"], [1.57, "blade_red"], [1.7, "blade_lit5"], [1.76, "blade_lit3"], [1.82, "blade_lit1"], [1.88, "blade"], [2.22, "blade_red"], [2.35, "blade_lit5"], [2.41, "blade_lit3"], [2.47, "blade_lit1"], [2.53, "blade"], [2.96, "blade_lit1"], [3.02, "blade_lit2"], [3.08, "blade_lit3"], [3.14, "blade_lit4"], [3.2, "blade_red"], [3.98, "blade_lit4"], [4.08, "blade_lit2"], [4.16, "blade"]])}),
     "ashen_awakening": (AWAKE, False, awake, {"blend": 0.03, "creep": [[0.52, 864], [0.66, 771], [0.84, 686], [1.02, 534]], "form": [[TURN, "dark"]], "upright": {}, "swap": whole(0.02, 1.96, **lifted((AWAKE_UP,), 1.5745, 1.80, 0.02, 1.96), head=[[0.0, "head"], [0.62, "head_shut"], [TURN, "head_hurt"], [1.34, "head"]],
         blade=[[0.0, "blade"], [0.50, "blade_lit1"], [0.60, "blade_lit2"], [0.70, "blade_lit3"], [0.80, "blade_lit4"], [0.90, "blade_lit5"], [1.00, "blade_lit6"], [1.06, "blade_red"], [1.70, "blade_lit4"], [1.80, "blade_lit2"], [1.90, "blade"]],
         thigh_f=[[0.0, "thigh_f"], [0.02, "thigh_f_w"], [0.735, "thigh_f_up"], [TURN, "thigh_f_w"], [1.96, "thigh_f"]], shin_f=[[0.0, "shin_f"], [0.735, "shin_f_up"], [TURN, "shin_f"]],
         thigh_n=[[0.0, "thigh_n"], [0.02, "thigh_n_w"], [0.645, "thigh_n_down"], [TURN, "thigh_n_w"], [1.96, "thigh_n"]], shin_n=[[0.0, "shin_n"], [0.02, "shin_n_w"], [0.645, "shin_n_down"], [TURN, "shin_n_w"], [1.96, "shin_n"]])}),
-    "bleeding_barrage": (BARRAGE, False, barrage, {"blend": 0.03, "swap": whole(0.04, 1.28, **{**lifted(BARRAGE_UP, 0.513, BARRAGE_LONG, 0.04, 1.28),
-        "fore_f": [[0.0, "fore_f"], [BARRAGE_FOLD[0], "fore_f_across"], [BARRAGE_FOLD[1], "fore_f_long"], [BARRAGE_UP[0][0], "fore_f_none"], [BARRAGE_UP[0][1], "fore_f_long"], [BARRAGE_LONG, "fore_f"]]})}),
+    "bleeding_barrage": (_RAIN_OUT[-1], False, rain_late, {"blend": 0.03, "swap": whole(0.04, 1.58, fore_f=[[0.0, "fore_f"]] + [q for g, h in RAIN_LONG for q in ([_rain_then(g), "fore_f_long"], [_rain_then(h), "fore_f"])],
+        blade=[[0.000, "blade"], [0.100, "blade_lit2"], [0.180, "blade_lit4"], [0.300, "blade_red"], [0.410, "blade_lit4"], [0.530, "blade_lit5"], [0.590, "blade_red"], [0.670, "blade_lit3"], [0.745, "blade_lit4"], [0.833, "blade_lit5"], [0.902, "blade_red"], [1.200, "blade_lit5"], [1.260, "blade_lit3"], [1.320, "blade_lit1"], [1.380, "blade"]])}),
 }

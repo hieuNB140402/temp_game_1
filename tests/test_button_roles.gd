@@ -155,6 +155,16 @@ func t_popups() -> void:
 	a.screen("Ad boost, no ads left (WATCH AD locked)", boost)
 	a.chk("Ad boost: its own hand dimming is gone, the kit dims the content once", ButtonKit.is_dimmed(a.find(boost, "NO ADS LEFT")))
 	boost.visible = false
+	Torches.store()["left"] = 0
+	var torches: TorchBoard = TorchBoard.open_on(home.popup_host)
+	await a.wait(24)
+	a.screen("Torches, none left", torches)
+	a.chk("Torches: the ad is Reward, X is danger", Audit.role_of(torches.watch) == "reward" and Audit.role_of(a.find_x(torches)) == "danger")
+	Torches.store()["left"] = 5
+	torches.refresh()
+	await a.wait(8)
+	a.screen("Torches, all burning (the ad locked)", torches)
+	torches.visible = false
 	var orphan: Control = (load("res://scenes/home/AdRewardsPopup.tscn") as PackedScene).instantiate() as Control
 	home.popup_host.add_child(orphan)
 	await a.wait(24)

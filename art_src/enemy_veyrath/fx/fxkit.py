@@ -46,7 +46,8 @@ class Frame:
 
     def line(self, x0: float, y0: float, x1: float, y1: float, w0: float, w1: float, col: tuple) -> None:
         """A tapering stroke from width w0 to w1."""
-        d = max(1e-6, math.hypot(x1 - x0, y1 - y0))
+        d = math.hypot(x1 - x0, y1 - y0)
+        if d < 0.05: self.disc(x0, y0, w0 / 2.0, col); return          # a stroke of no length would cover the whole sheet
         ux, uy = (x1 - x0) / d, (y1 - y0) / d
         t = ((self.x - x0) * ux + (self.y - y0) * uy) / d
         v = np.abs(-(self.x - x0) * uy + (self.y - y0) * ux)

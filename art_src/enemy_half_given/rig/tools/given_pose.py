@@ -3,7 +3,8 @@ A spec (all from rest; art px for places, degrees for turns, + = clockwise on th
   hip (dx, dy, turn)       the body on its two legs     tor, head   turns
   al, ar (upper, fore, hand)   an arm by its turns      pl, pr (dx, dy, hand turn in the world) with wl, wr 0..1: the wrist put at a place of the world (l is the sword hand)
   bl, br  1 or -1: the elbow bends as drawn, or the other way (with pl, pr)      sw   the sword turned in the hand
-  fl, fr (dx, dy, turn)    the feet                     kl, kr      -1: that knee bends the other way
+  fl, fr (dx, dy, turn)    the feet; the ankle finds its own bend (foot()), turn is added to it (+ = toes up)      kl, kr      -1: that knee bends the other way
+  fly 0..1                 off the ground: 0 the toes hold the stone, 1 they hang and point on along the shin
   stiff 0..1               how much of the hair's swinging is held back          front 1: the sword arm is drawn in front of him (else behind)
   hot 0..3                 brand, scars, eyes, horns: as drawn, awake, burning, gone out (a drawn swap)      heat 0..3   the blade: black steel, dull red, orange, white
 At rest the blade points up and to the left, 114.5 degrees from level (from the grip: -26.5, -58)."""
@@ -11,7 +12,7 @@ import math
 
 G, FPS = 4, 60
 KEYS = {"hip": 3, "al": 3, "ar": 3, "pl": 3, "pr": 3, "fl": 3, "fr": 3}
-SCALARS = ("tor", "head", "sw", "wl", "wr", "stiff", "padl", "padr")
+SCALARS = ("tor", "head", "sw", "wl", "wr", "stiff", "padl", "padr", "fly")
 SIDES = ("kl", "kr", "bl", "br")
 STEPS = ("hot", "heat", "front")
 SWING = {"hair_a": (70.0, 9.0, -0.007, 0.006, 11.0), "hair_b": (60.0, 6.5, -0.013, 0.012, 22.0), "pad_l": (260.0, 16.0, 0.003, 0.004, 5.0), "pad_r": (240.0, 15.0, 0.003, -0.004, 5.0)}   # stiffness, damping, push of sideways movement, of falling, limit
@@ -84,14 +85,26 @@ def _arm(r: Rig, s: dict, p: dict, k: str) -> None:
     p[up], p[fo], p[ha] = free
 
 
+BALL = (-5.5, 7.0)                                                          # from the ankle to the ball of the foot, flat on the ground
+TIGHT, HANGS = 82.0, 134.0                                                 # between shin and foot: as far as an ankle closes, and how it hangs in the air
+
+
+def foot(shin: float, fly: float) -> tuple:
+    """How a foot stands under a shin that rises towards `shin` (degrees over the horizon, 0 = ahead to the hero, 90 = upright, 180 = behind him): (turn of the foot, turn of the toes in the world, how far the ankle is lifted by it).
+    Flat while the ankle can close that far; past it the heel comes up and the toes stay on the stone."""
+    down = min(0.0, shin - TIGHT); hang = min(0.0, shin - HANGS); t = down + (hang - down) * fly; a = math.radians(-t)
+    return t, t * fly, BALL[1] * (math.cos(a) - 1) - BALL[0] * math.sin(a)
+
+
 def solve(r: Rig, s: dict, sw: dict) -> dict:
     p = {"hip": (s["hip"][0] * G, s["hip"][1] * G, s["hip"][2]), "torso": (0, 0, s["tor"]), "head": (0, 0, s["head"]), "sword": (0, 0, s["sw"])}
     for k in ("l", "r"):
-        th, sh, ft, h0, k0, f0 = LEGS[k]; f = s["f" + k]; H, K, F = r.at(*h0), r.at(*k0), r.at(*f0); hx, hy, par = r.world(p, th); goal = [F[0] + f[0] * G, F[1] + f[1] * G]; L = math.dist(H, K) + math.dist(K, F) - 0.4; heel = 0.0
-        if math.dist((hx, hy), goal) > L:                                  # too far: the heel lifts, and what that cannot give the foot slides in; no jump between the two
-            gx = hx + (goal[0] - hx) * min(1.0, 0.97 * L / max(1e-6, abs(goal[0] - hx))); y = hy + math.sqrt(max(0.0, L * L - (gx - hx) ** 2)); heel = max(0.0, goal[1] - y); goal = [gx, y]
-        r1, r2, _, miss = bones((hx, hy), H, K, F, tuple(goal), side_of(H, K, F) * s["k" + k]); p[th] = (0, 0, wrap(r1 - par)); p[sh] = (0, 0, wrap(r2 - r1)); p["knee_" + k] = (0, 0, wrap(r2 - r1) * 0.5); p[ft] = (0, 0, wrap(f[2] - r2))
-        if miss > 3 or heel > 3 * G: r.short["leg " + k] = max(r.short.get("leg " + k, 0), miss + heel)
+        th, sh, ft, h0, k0, f0 = LEGS[k]; f = s["f" + k]; H, K, F = r.at(*h0), r.at(*k0), r.at(*f0); hx, hy, par = r.world(p, th); L = math.dist(H, K) + math.dist(K, F) - 0.4; up = 0.0; slid = 0.0
+        for _ in range(12):                                                # the bend of the ankle lifts it, and that turns the shin again
+            y = F[1] + (f[1] - up * (1 - s["fly"])) * G; x = F[0] + f[0] * G; tuck = hy + math.sqrt(max(0.0, L * L - min(abs(x - hx), 0.97 * L) ** 2)); y += (min(y, tuck) - y) * s["fly"]; far = math.sqrt(max(0.0, L * L - (y - hy) ** 2)); gx = hx + max(-far, min(far, x - hx)); slid = abs(x - gx)      # out of reach: in the air the leg is drawn up, on the ground the foot slides in
+            r1, r2, _, miss = bones((hx, hy), H, K, F, (gx, y), side_of(H, K, F) * s["k" + k]); vx, vy = rot(K[0] - F[0], K[1] - F[1], r2); t, toe, lift = foot((math.degrees(math.atan2(-vy, -vx)) + 90.0) % 360.0 - 90.0, s["fly"]); up += (lift - up) * 0.5
+        p[th] = (0, 0, wrap(r1 - par)); p[sh] = (0, 0, wrap(r2 - r1)); p["knee_" + k] = (0, 0, wrap(r2 - r1) * 0.5); p[ft] = (0, 0, wrap(t + f[2] - r2)); p["toe_" + k] = (0, 0, toe - t)
+        if miss > 3 or slid > 3 * G: r.short["leg " + k] = max(r.short.get("leg " + k, 0), miss + slid)
     for k in ("l", "r"): _arm(r, s, p, k)
     for n in ("hair_a", "hair_b"): p[n] = (0, 0, sw.get(n, 0.0) - (s["head"] * 0.6 if n == "hair_a" else 0.0))
     for k in ("l", "r"): p["pad_" + k] = (0, 0, s["pad" + k] + sw.get("pad_" + k, 0.0) + max(-26.0, min(26.0, p["arm_" + k][2] * 0.24)))

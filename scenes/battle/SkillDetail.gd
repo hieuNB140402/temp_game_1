@@ -135,7 +135,8 @@ func _numbers(row: HBoxContainer, sk: Dictionary, cost: int, fsm: BattleFSM) -> 
 	if not est.is_empty():
 		var hits: int = int(est["hits"])
 		var sub: String = "%d%%" % int(est["percent"]) if int(est["percent"]) > 0 else ""
-		if hits > 1: sub = "%d x %d" % [hits, int(est["per_hit"])] + "  ·  " + sub
+		if sk.has("hitShare"): sub = _blows(est["each"] as Array) + "  ·  " + sub   # blows of unlike weight, one by one
+		elif hits > 1: sub = "%d x %d" % [hits, int(est["per_hit"])] + "  ·  " + sub
 		row.add_child(_number("Damage", str(int(est["total"])), sub, Color("ff8a70"), 1.5, "DamageValue"))
 	else:
 		var main: Array = SkillTreeDetail.main_number(sk, fsm.hero_data.get("mechanicConfig", {}) as Dictionary if fsm != null else {})
@@ -202,3 +203,15 @@ func _text(txt: String, fs: int, col: Color) -> Label:
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	UiKit.style_label(l, fs, col, 4)
 	return l
+
+
+## [20, 20, 20, 58] as "3 x 20 + 58".
+static func _blows(each: Array) -> String:
+	var out: PackedStringArray = []
+	var i: int = 0
+	while i < each.size():
+		var n: int = 1
+		while i + n < each.size() and int(each[i + n]) == int(each[i]): n += 1
+		out.append(str(each[i]) if n == 1 else "%d x %d" % [n, int(each[i])])
+		i += n
+	return " + ".join(out)

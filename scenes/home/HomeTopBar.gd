@@ -1,7 +1,7 @@
 class_name HomeTopBar
 extends Control
-## Home top bar: Gold / Gems / Hell Ember chips and the settings gear (on Home only: every other screen has BACK beside its title, TabHeader.with_back) on a riveted band (keys are not shown here: the owner took
-## that chip off, 2026-12-21). Gold and Gems carry a green "+": the whole chip is its touch target (`plus_pressed`, the
+## Home top bar: Gold / Gems / Hell Ember chips with short numbers (1.2M), the Torches (TorchChip, owner 2026-12-26) and the settings gear (on Home only: every other screen has BACK beside its title, TabHeader.with_back) on a riveted band (keys are not shown here: the owner took
+## that chip off, 2026-12-21). Gold, Gems and the Torches carry a green "+": the whole chip is its touch target (`plus_pressed`, the
 ## watch-an-ad dialog of that currency).
 
 signal settings_pressed
@@ -12,6 +12,7 @@ const PLUS_H: float = 100.0
 var gold_chip: CurrencyChip
 var gems_chip: CurrencyChip
 var ember_chip: CurrencyChip
+var torch_chip: TorchChip
 var settings_btn: HomeIconButton
 var _row: HBoxContainer
 var _taps: Dictionary = {}   # currency -> the chip's touch target
@@ -26,13 +27,15 @@ func _ready() -> void:
 	add_child(band)
 	_row = HBoxContainer.new()
 	_row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_row.add_theme_constant_override("separation", 10)
+	_row.add_theme_constant_override("separation", 8)
 	add_child(_row)
 	gold_chip = CurrencyChip.new().setup(UiKit.icon_rect("coin", 48), Color(1.0, 0.88, 0.45), true)
 	gems_chip = CurrencyChip.new().setup(UiKit.icon_rect("gem", 48), UiKit.CYAN, true)
 	ember_chip = CurrencyChip.new().setup(UiKit.currency_icon("hellEmber", 48), UiKit.EMBER)
-	for pair: Array in [[gold_chip, 1.4], [gems_chip, 1.2], [ember_chip, 0.9]]:
+	torch_chip = TorchChip.new()
+	for pair: Array in [[gold_chip, 1.16], [gems_chip, 1.18], [ember_chip, 0.92], [torch_chip, 1.26]]:
 		var chip: CurrencyChip = pair[0] as CurrencyChip
+		chip.short = true
 		chip.custom_minimum_size = Vector2(0.0, 76.0)
 		chip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		chip.size_flags_stretch_ratio = float(pair[1])
@@ -40,6 +43,7 @@ func _ready() -> void:
 	settings_btn = _corner("SettingsBtn", "gear", 56, settings_pressed)
 	_plus_target(gold_chip, "gold", "GoldPlusBtn")
 	_plus_target(gems_chip, "gems", "GemsPlusBtn")
+	_plus_target(torch_chip, "torches", "TorchesPlusBtn")
 	apply_insets(0.0, 0.0, 0.0)
 
 
@@ -81,7 +85,7 @@ func _plus_target(chip: CurrencyChip, currency: String, node_name: String) -> vo
 
 
 func _place_taps() -> void:
-	for pair: Array in [[gold_chip, "gold"], [gems_chip, "gems"]]:
+	for pair: Array in [[gold_chip, "gold"], [gems_chip, "gems"], [torch_chip, "torches"]]:
 		var chip: CurrencyChip = pair[0] as CurrencyChip
 		var b: Button = _taps.get(pair[1]) as Button
 		if b == null:
@@ -101,6 +105,6 @@ func apply_insets(top: float, left: float, right: float) -> void:
 
 
 func set_currencies(c: Dictionary) -> void:
-	gold_chip.set_value(UiKit.fmt_int(Harvest.shown("gold", int(c.get("gold", 0)))))
-	gems_chip.set_value(UiKit.fmt_int(Harvest.shown("gems", int(c.get("gems", 0)))))
-	ember_chip.set_value(UiKit.fmt_int(Harvest.shown("hellEmber", int(c.get("hellEmber", 0)))))
+	gold_chip.show_amount(Harvest.shown("gold", int(c.get("gold", 0))))
+	gems_chip.show_amount(Harvest.shown("gems", int(c.get("gems", 0))))
+	ember_chip.show_amount(Harvest.shown("hellEmber", int(c.get("hellEmber", 0))))

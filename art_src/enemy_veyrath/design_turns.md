@@ -174,3 +174,11 @@ Một linh hồn chạy ngang trời; hắn bổ nhào từ góc phải (0,26 s)
 - `rig/tools/veyrath_enter.py` (mọi mốc giờ, đường bay), `fx/hunt.py` (sheet `hunt_*`), `tools/audio/synth_veyrath_enter.py` (`enter_roar.wav`).
 - Chủ dự án không nhận: kén cánh đứng yên ("có cánh" thì phải bay lượn); hơi gầm chỉ hướng về phía trước. Tiếng gầm phải vang, ma mị, đáng sợ.
 - Vòng sóng trơn trông như cái vành: phải rách và có gai.
+
+## Bớt bóng, bảy chiêu bằng khói đen và người chết (duyệt 2026-12-27, Task 20.184)
+**Phần này thay các hiệu ứng và âm thanh chiêu ghi ở trên; động tác, nhịp đánh, chỉ số và tên giữ nguyên.** Các script cũ (`ground trail rend gale soul frenzy grave night states`) chỉ còn giữ làm tư liệu, trừ `pit_*`, `chain_parts`, `rend_claw` và `hunt_*` vẫn dùng.
+- **Bớt bóng:** `rig/tools/veyrath_matte.py`, `LEVEL = 1` (mức nhẹ, chủ dự án chọn trong ba mức). Sau khi dựng lại rig: `fx/great.py`, chân dung THƯ KHỐ (`tools/rig/archive_portraits.gd`, `art_src/ui_archive/make_portraits.py`), rồi `art_src/ui_modes/home_posters.py` và `posters.py`.
+- **Chất chung:** `fx/shroud.py` (`Air`: khói bằng mô phỏng chất lưu nhỏ; `face`: sọ gào; `arm`: tay xương có khớp), `fx/solid.py` (khối đặc: quan tài, bia mộ, tử thần). 60 khung một giây, ô 4,96.
+- **Script theo chiêu:** 1 `reaper` (sh_, rp_), 2 `talon` (rc_), 3 `blackwind` (bw_), 4 `souleye` (se_), 5 `wronged` và `coffin` (vf_), 6 `graveyard`, `tomb`, `death` (gy_), 7 `nightwing` (ne_). Chạy: `python -I fx/<script>.py <thư mục rig> <ra> [tên sheet]`, rồi `pack.py`, rồi `wire_shroud.py` (cách dùng ở đầu file).
+- **Âm thanh:** `tools/audio/synth_veyrath_skills.py`, mỗi clip một file `vn_*`. Đừng nối lại `veyrath_cues.json`: nó mang tiếng chiêu cũ về.
+- **Chủ dự án không nhận:** tay xương vẽ sơ sài; nhiều tay che hero; hồn hero dang hai tay (phải cụp vào thân); cái sọ khổng lồ ở chiêu 5, cả khi vẽ kỹ (đổi thành quan tài sắt).

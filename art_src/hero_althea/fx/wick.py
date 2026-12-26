@@ -3,7 +3,7 @@
   wick_flash   a fan of flame thrown off the finger tips
   wick_comet   the bolt: a burning drop, white hot in front, tongues streaming off it and embers falling behind (17 frames, its whole flight)
   glide_wisp   (the dodge) a thin wake of flame on the stones where she glided back
-  ward_pane    (the parry) the shield her flame throws up: a tall pane of violet fire in a gold rim, a moon in it; struck at 0.085 s, it rings and burns away
+  (the parry: luna_guard.py since Task 20.177; the old ward_pane is gone)
   moon_form    (the counter) embers of the burnt shield run together into a crescent blade before her palm
   moon_fly     the blade on its way, a sheaf of flame dragged behind it
   moon_cut     it goes through the enemy: a bright edge, then flame and embers thrown on
@@ -183,61 +183,6 @@ def wisp(n=30):
 
 
 GOLD = [(120, 62, 20), (201, 137, 70), (232, 180, 87), (251, 221, 144), (255, 250, 226)]
-
-
-def ward(n=33):
-    W, H, c = 72, 84, (28, 42)
-    x, y = grid(W, H, c)
-    hit = (2, 4)                                       # where the blade comes in
-    fr = []
-    for i in range(n):
-        s = i / 60
-        up = 1 - (1 - min(1, (s + 0.017) / 0.08)) ** 2.4   # it opens out of her palm
-        k = max(0.0, s - 0.085)                         # since the blow
-        out = float(sm(0.2, 0.52, np.float64(s)))
-        rx, ry = 9.5 * up * (1 + 0.1 * math.exp(-k * 14) * (k > 0)), 25 * up
-        dx = -2.2 * math.exp(-k * 11) * (k > 0)         # it gives under the blow
-        X, Y = x - dx * (1 - (Y0(y) / 26) ** 2), y + 9 * (1 - up)
-        e = np.hypot(X / rx, Y / ry)
-        o = np.zeros((H, W, 4), np.uint8)
-        fire = 0.5 + 0.25 * np.sin(Y * 0.55 + s * 30 + X * 0.5) + 0.25 * np.sin(Y * 0.23 - X * 0.9 + s * 21)
-        burnt = fire * 0.6 + 0.4 * (Y / ry * 0.5 + 0.5) < out * 1.25      # it goes from the top down, in licks
-        body = (e < 0.96) & ~burnt
-        wave = X + 1.5 * np.sin(Y * 0.3 + s * 24) * np.clip(1 - np.abs(X) / rx, 0, 1)
-        vein = np.abs(np.sin(wave * 0.62 + 0.8)) < 0.16
-        rise = np.sin(Y * 0.36 + s * 34 + np.round(wave / 5) * 2.1)
-        gx, gy = (x - c[0] - 0.5).astype(int), (y - c[1] - 0.5).astype(int)
-        net, thick = (gx + gy) % 2 == 0, ~((gx % 2 == 0) & (gy % 2 == 0))       # solid pixels only (the rig's own layer knows no half transparency): a net to see through
-        o[body & net & (e > 0.35)] = INK[0] + (255,)
-        o[body & (e > 0.6) & net] = INK[1] + (255,)
-        o[body & (e > 0.76) & thick] = INK[2] + (255,)
-        o[body & vein & (rise > 0.35)] = INK[3] + (255,)
-        o[body & vein & (rise > 0.8)] = INK[5] + (255,)
-        R = 9.5 * up
-        moon = (np.hypot(X / 0.5, Y + 2) < R) & (np.hypot((X - 2.1) / 0.5, Y + 3.4) > R * 0.93) & ~burnt     # the crescent in the pane
-        o[moon] = GOLD[3] + (255,)
-        o[moon & (np.hypot((X - 2.1) / 0.5, Y + 3.4) < R * 1.12)] = GOLD[4] + (255,)
-        d = (e - 1) * rx * np.where(np.abs(Y) > ry * 0.8, 2.0, 1.0)
-        rim = (np.abs(d) < 0.62) & ~burnt
-        o[rim] = GOLD[2] + (255,)
-        o[rim & (X < 0)] = GOLD[1] + (255,)
-        o[(d >= 0.62) & (d < 1.5) & (e < 1.4) & ~burnt] = INK[0] + (255,)
-        run = np.arctan2(Y / ry, X / rx)
-        o[rim & (np.cos(run * 1 - s * 26) > 0.86)] = GOLD[4] + (255,)                                   # a light runs round the rim
-        if k > 0 and k < 0.3:                            # the blow rings through the pane and out into the air
-            r = np.hypot((x - hit[0]) / 0.5, y - hit[1])
-            a = r - (4 + 95 * k)
-            o[(np.abs(a) < 1.6 - 3 * k) & (e < 0.9) & ~burnt] = INK[7] + (255,)
-            f = np.hypot((x - hit[0]) / 0.62, y - hit[1]) - (8 + 30 * (1 - math.exp(-k * 9)))
-            o[(np.abs(f) < 1.1 - 3.6 * k) & (x > hit[0] + 3) & (e > 1.12)] = INK[5] + (255,)
-        for q in range(16):                              # what is left goes up as embers
-            t0 = 0.2 + 0.017 * q
-            u = (s - t0) / 0.2
-            if 0 < u < 1:
-                a = q * 2.4
-                dot(o, c[0] + 8.5 * math.cos(a) + 5 * u, c[1] + 21 * math.sin(a) * 0.9 - 9 * u, 0.95 * (1 - u))
-        fr.append(o)
-    return fr, c
 
 
 def Y0(y):
@@ -580,7 +525,7 @@ def mirror_form(n=17):
 
 if __name__ == "__main__":
     out = sys.argv[1]
-    for name, f, loop in (("wick_draw", draw, False), ("wick_flash", flash, False), ("wick_comet", comet, False), ("wick_burst", burst, False), ("glide_wisp", wisp, False), ("ward_pane", ward, False),
+    for name, f, loop in (("wick_draw", draw, False), ("wick_flash", flash, False), ("wick_comet", comet, False), ("wick_burst", burst, False), ("glide_wisp", wisp, False),
                           ("moon_form", moon_form, False), ("moon_fly", moon_fly, False), ("moon_cut", moon_cut, False), ("ash_wind", ash_wind, False), ("charm_trail_high", trail_high, False), ("whip_over", whip_over, False), ("whip_under", whip_under, False), ("leash", leash, False), ("mirror_form", mirror_form, False), ("charm_trail_low", trail_low, False)):
         fr, pv = f()
         edge = [i for i, a in enumerate(fr) if max(a[0, :, 3].max(), a[-1, :, 3].max(), a[:, 0, 3].max(), a[:, -1, 3].max())]

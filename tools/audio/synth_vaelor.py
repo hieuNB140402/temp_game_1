@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Sounds of Vaelor, the dragon knight, the elite's equal of Malvok: where the beast is ragged, he is one long column of breath. A dragon's roar with another an octave
-under it, kept behind the visor until the Dragon Roar. His greatsword is good steel, the largest edge but the boss's, with lava following it out of the floor; what he
-drives into the ground comes up as rock and void. Recordings and tools: beast_kit.py.
+under it, kept behind the visor until the Dragon Roar. Since Task 20.182 his sword is the pull of the Rift: the air is drawn in ahead of every blow, the blade lands blunt and very
+heavy, paving stones are dragged after it, are let go and fall; what he drives into the ground splits it from far below. Little over 3 kHz, no ringing. Recordings and tools: beast_kit.py.
 
   python3 tools/audio/synth_vaelor.py <out folder> [cue id ...]     (needs numpy and GStreamer)
   then  python3 tools/audio/wire_enemy_cues.py wire <out folder> --manifest tools/audio/vaelor_cues.json
@@ -15,6 +15,36 @@ from beast_kit import N, back, band, bare, blade, bloom, cross, dried, edge, fit
 DRAGON, WYRM, GROAN = 85568, 559953, 435149
 IRON, CLANK, GRANITE, RIP, WET, BONE = 589621, 616492, 347149, 522168, 521958, 574752
 FALL, DEBRIS, QUAKE, FIRE = 109360, 703247, 222521, 157616
+THUD, SLAM, CARCASS, GUT = 640204, 591380, 234236, 530919
+
+
+def tone(x, k=1.7): return np.tanh(k * x) * 0.6
+
+
+def drawn(at, size=1.0):
+    """The air goes in, faster and faster, and is shut off as it lands."""
+    o = np.zeros(N(at)); x = level(fit(back(take(475135, 0.04, 0.9, 0.55, 60, 1900, 0.01, 0.02)), at)); place(o, x * swell(at, at * 0.94, 0.012, 2.0), 0, 1.0 * size)
+    place(o, level(fit(back(take(DEBRIS, 0.3, 0.75, 0.9, 220, 2600, 0.01, 0.02)), at)) * swell(at, at * 0.9, 0.015, 2.4), 0, 0.45 * size); return o
+
+
+def raining(L, r, n=9, at=0.16, size=1.0):
+    """What was dragged along is let go: stones come down one after another."""
+    o = np.zeros(N(L))
+    for i in range(n):
+        t = at + 0.045 * i * float(r.uniform(0.7, 1.3)); a = float(r.uniform(0.1, 1.2)); z = float(r.uniform(0.5, 1.0)) * size
+        if t < L - 0.08: place(o, shape(take(GRANITE if i % 2 else FALL, a % 0.5, a % 0.5 + 0.35, float(r.uniform(0.55, 0.85)), 140, 2500, 0.003), 0.02 * z + 0.006, 0.04 * z, 0.003), t, 0.75 * z * (1 - 0.05 * i))
+    return o
+
+
+def heavy(L, r, size=1.0, flesh=0.8):
+    """The blunt side of a great weight: a thud, the slab of iron behind it, what it goes through."""
+    o = np.zeros(N(L)); place(o, shape(take(THUD, 0.17, 0.9, 0.55, 50, 900, 0.003), 0.1 * size, 0.09 * size, 0.003), 0, 1.25 * size); place(o, shape(take(SLAM, 1.455, 2.1, 0.5, 90, 2000, 0.003), 0.05 * size, 0.07 * size, 0.003), 0.003, 0.85)
+    place(o, shape(take(CARCASS, 20.95, 21.5, 0.6, 170, 2500, 0.004), 0.06, 0.06, 0.004), 0.003, flesh); place(o, shape(take(BONE, 0.33, 0.8, 0.5, 130, 2300, 0.004), 0.025, 0.05, 0.004), 0.008, 0.5 * flesh); place(o, weight(min(L, 0.6), 1.5 * size), 0, 0.65); return o
+
+
+def split(L, r, a=0.1, pitch=0.5):
+    """Rock parting far down."""
+    x = level(fit(take(QUAKE, a, a + L * pitch + 0.05, pitch, 60, 1700, 0.02, 0.1), L)) + 0.7 * level(fit(take(GRANITE, a, a + L * pitch + 0.05, pitch, 120, 2200, 0.02, 0.1), L)); return x + 0.6 * level(under(L, r, 40, 1.1, 0.7))
 
 
 def dragon(L, r, a=0.1, pitch=(0.66, 0.54), rough=0.4, dark=0.8):
@@ -87,38 +117,33 @@ def build(cid: str, L: float, r) -> np.ndarray:
     if cid == "cleave_lower":   # the point bites into the stones
         place(o, plate(0.8), 0, 0.7)
         place(o, rumble(L, r) * swell(L, 0.1, 0.2), 0, 0.9)
-    elif cid == "cleave_plough":   # dragged behind him over two strides
-        place(o, scrape(L) * swell(L, 0.2, 0.2), 0, 0.8)
-        place(o, lava(L, 0.2) * swell(L, 0.4, 0.2), 0, 0.35)
-    elif cid == "cleave_glint":   # he holds; the breath is held with him
-        place(o, back(lava(L, 0.1, 0.9)) * swell(L, L * 0.8, 0.05, 1.6), 0, 0.7)
-        place(o, rumble(L, r, 0.8, (0.6, 0.8)) * swell(L, L * 0.75, 0.06, 1.4), 0, 0.9)
-    elif cid == "cleave_impact":   # torn out of the floor through him, the lava after it; 200 ms in
-        b = rock(L - 0.2, r, 1.6)
-        place(b, plate(1.3), 0, 0.8)
-        o = greatsword(L, r, 0.2, 0.7, 1.7, 0.98, b, 1.0, 0.3)
+    elif cid == "cleave_plough":   # dragged behind him over two strides; the paving comes after it
+        place(o, split(L, r, 0.3, 0.6) * swell(L, 0.25, 0.25), 0, 0.8); place(o, raining(L, r, 12, 0.1, 0.8), 0, 0.5); o = tone(o, 1.5)
+    elif cid == "cleave_glint":   # he holds; everything leans towards the blade
+        place(o, drawn(L * 0.96, 1.0), 0, 1.0); place(o, rumble(L, r, 0.8, (0.6, 0.8)) * swell(L, L * 0.75, 0.06, 1.4), 0, 0.7); o = tone(o, 1.6)
+    elif cid == "cleave_impact":   # torn out of the floor through him, 200 ms in; the slabs hang, then come down (0.33 s after)
+        b = np.zeros(N(L - 0.2)); place(b, heavy(L - 0.2, r, 1.5), 0, 1.1); place(b, rock(L - 0.2, r, 1.7), 0.008, 0.8); b = dried(b, 0.42, 0.12); place(b, raining(L - 0.2, r, 12, 0.3, 1.3), 0, 0.75)
+        place(b, shape(take(FALL, 0.0, 0.6, 0.5, 50, 1500), 0.05, 0.1), 0.36, 0.6); place(o, drawn(0.195, 1.0), 0, 0.85); place(o, tone(b, 1.8), 0.2, 1.5)
     elif cid == "flurry_raise":
         place(o, rumble(L, r, 0.5, (0.6, 0.78)) * swell(L, L * 0.75, 0.08, 1.3), 0, 0.9)
         place(o, plate(0.6), 0.04, 0.4)
     elif cid == "flurry_cut1":   # up through the chest, 150 ms in
-        o = greatsword(L, r, 0.15, 1.0, 1.1, 1.08, plate(0.8), 0.8, 0.15)
+        b = np.zeros(N(L - 0.15)); place(b, heavy(L - 0.15, r, 0.95), 0, 1.0); place(b, raining(L - 0.15, r, 5, 0.12, 0.8), 0, 0.5); place(o, drawn(0.146), 0, 0.7); place(o, tone(dried(b, 0.34, 0.12), 1.9), 0.15, 1.4)
     elif cid == "flurry_cut2":   # down into the floor, 150 ms in
-        b = rock(L - 0.15, r, 1.1) * 0.8
-        place(b, plate(1.1), 0, 0.8)
-        o = greatsword(L, r, 0.15, 0.82, 1.35, 0.96, b, 0.85, 0.2)
-    elif cid == "flurry_coil":   # the empty hand comes up, void in the talons
-        place(o, back(level(fit(take(567241, 0.2, 0.2 + L * 0.7, 0.7, 60, 3500), L))) * swell(L, L * 0.85, 0.05, 1.5), 0, 0.8)
-        place(o, rumble(L, r, 1.0, (0.7, 0.85)) * swell(L, L * 0.7, 0.08), 0, 0.6)
-    elif cid == "flurry_claw":   # talons and torn plate, 150 ms in
-        o = greatsword(L, r, 0.15, 0.92, 1.1, 1.05, 1.3 * fit(shape(take(RIP, 0.0, 0.4, 0.62, 140, 4000), 0.04, 0.06), 0.35), 0.25, 0.15)
-        for t in (0.0, 0.028, 0.055):
-            place(o, edge(0.15, 0.4, 1.2), 0.07 + t, 0.4)
+        b = np.zeros(N(L - 0.15)); place(b, heavy(L - 0.15, r, 1.1, 0.7), 0, 1.0); place(b, rock(L - 0.15, r, 1.4), 0.03, 0.9); place(b, raining(L - 0.15, r, 6, 0.14, 0.9), 0, 0.5); place(o, drawn(0.146), 0, 0.7); place(o, tone(dried(b, 0.4, 0.12), 1.9), 0.15, 1.4)
+    elif cid == "flurry_coil":   # the empty hand comes up and the air goes to it
+        place(o, drawn(L * 0.95), 0, 0.8); place(o, rumble(L, r, 1.0, (0.7, 0.85)) * swell(L, L * 0.7, 0.08), 0, 0.6); o = tone(o, 1.6)
+    elif cid == "flurry_claw":   # talons through hide, 150 ms in, and the four wounds pulled shut (0.14 s after)
+        b = np.zeros(N(L - 0.15)); place(b, heavy(L - 0.15, r, 0.65, 0.9), 0, 0.75)
+        for i, t in enumerate((0.0, 0.035, 0.07)): place(b, shape(take(RIP if i % 2 == 0 else GUT, 0.02 + 0.05 * i, 0.32 + 0.05 * i, 0.62, 180, 2700, 0.003), 0.055, 0.05, 0.003), t, 0.95)
+        place(b, drawn(0.16), 0.12, 0.45); place(o, drawn(0.146), 0, 0.55); place(o, tone(dried(b, 0.34, 0.1), 2.0), 0.15, 1.4)
     elif cid == "flurry_draw":   # he leaps back, the point is levelled
         place(o, take(475135, 0.04, 0.6, 0.8, 60, 2200, 0.03, 0.2), 0, 0.7)
         place(o, plate(1.0), 0.27, 0.5)
         place(o, rumble(L, r, 0.2, (0.6, 0.85)) * swell(L, L * 0.85, 0.05, 1.5), 0, 0.9)
-    elif cid == "flurry_thrust":   # clean through and out the other side, 200 ms in
-        o = greatsword(L, r, 0.2, 0.9, 1.5, 1.05, plate(1.3), 0.95, 0.2)
+    elif cid == "flurry_thrust":   # clean through, 200 ms in, and all that followed it comes out of his back
+        b = np.zeros(N(L - 0.2)); place(b, heavy(L - 0.2, r, 1.25), 0, 1.05); place(b, shape(take(GUT, 0.05, 0.5, 0.55, 150, 2300, 0.004), 0.07, 0.08, 0.004), 0.012, 0.7); place(b, bloom(take(DEBRIS, 0.3, 0.9, 0.85, 200, 2600, 0.01, 0.2), 0.02, 0.08, 0.14), 0.03, 0.6); place(b, raining(L - 0.2, r, 8, 0.14), 0, 0.55)
+        place(o, drawn(0.195, 1.1), 0, 0.9); place(o, tone(dried(b, 0.42, 0.12), 1.9), 0.2, 1.5)
     elif cid == "flurry_bleed":
         place(o, shape(take(RIP, 0.0, 0.3, 0.75, 220, 4200), 0.02, 0.04), 0, 0.8)
         place(o, shape(take(WET, 0.0, 0.3, 0.75, 110, 2600), 0.02, 0.06), 0.02, 0.9)
@@ -126,44 +151,33 @@ def build(cid: str, L: float, r) -> np.ndarray:
         place(o, take(475135, 0.04, 0.6, 0.65, 50, 1800, 0.05, 0.2), 0, 0.8)
         place(o, rumble(L, r, 0.4, (0.55, 0.7)) * swell(L, 0.2, 0.15), 0, 0.9)
         o = bare(o, 1.4, 0.85)
-    elif cid == "rift_charge":   # the blade glows
-        place(o, back(lava(L, 0.2, 0.8)) * swell(L, L * 0.85, 0.04, 1.6), 0, 1.0)
-        place(o, haunt(L, L - 0.05, r, 0.8, 0.08, 0.8), 0, 0.5)
+    elif cid == "rift_charge":   # the blade drinks
+        place(o, drawn(L * 0.96, 1.2), 0, 1.0); place(o, level(under(L, r, 46, 1.0, 0.7)) * swell(L, L * 0.9, 0.03, 1.8), 0, 0.6); o = tone(o, 1.6)
     elif cid in ("rift_slam", "rift_drive"):   # driven into the floor to the guard, 60 ms in
-        k = 1.4 if cid == "rift_slam" else 1.0
-        place(o, plate(1.3 * k), 0.06, 0.9)
-        place(o, rock(L - 0.06, r, 1.2 * k), 0.06, 0.8)
-        place(o, weight(L - 0.06, 1.2 * k), 0.06, 0.8)
-        o = strike(bare(dried(o, 0.3 * k, 0.1), 1.5, 0.85), edge(0.25, 1.1 * k, 0.95), 0.06, 1.3, 0.3)
-    elif cid == "rift_crack":   # the crack runs along the floor to him, splitting as it goes
-        x = level(fit(take(QUAKE, 0.1, 0.1 + L, 1.0, 120, 4200, 0.03, 0.15), L)) + 0.7 * scrape(L, 0.5, 0.95)
-        place(o, x * swell(L, L * 0.6, 0.12, 0.8), 0, 0.8)
-        place(o, level(under(L, r, 44, 1.3, 0.7)) * swell(L, L * 0.7, 0.1), 0, 0.6)
-        place(o, haunt(L, L - 0.12, r, 0.7, 0.1, 1.0), 0, 0.5)
-    elif cid == "rift_spike":   # 60 ms in
-        o = spikes(L, r, 0.06, 1.3, 3)
-    elif cid == "rift_spike_big":
-        o = spikes(L, r, 0.06, 2.0, 5)
-        place(o, bloom(lava(L - 0.1), 0.05, 0.3, 0.18), 0.1, 0.45)
+        k = 1.4 if cid == "rift_slam" else 1.15; b = np.zeros(N(L - 0.06)); place(b, heavy(L - 0.06, r, k, 0.15), 0, 1.0); place(b, rock(L - 0.06, r, 1.4 * k), 0.004, 1.0); place(b, split(L - 0.06, r, 0.4, 0.45) * swell(L - 0.06, 0.08, 0.2), 0.02, 0.5); place(o, tone(dried(b, 0.42, 0.13), 1.8), 0.06, 1.4)
+    elif cid == "rift_crack":   # the floor parts all the way to him, from far below, and its slabs lift
+        place(o, split(L, r, 0.1, 0.48) * swell(L, L * 0.55, 0.14, 0.9), 0, 1.0); place(o, raining(L, r, int(L / 0.05), 0.04, 0.8) * swell(L, L * 0.6, 0.12), 0, 0.6); o = tone(o, 1.7)
+    elif cid in ("rift_spike", "rift_spike_big"):   # stones as tall as he is, up out of the depth, 60 ms in; the second time more of them
+        k = 1.7 if cid == "rift_spike_big" else 1.15; b = np.zeros(N(L - 0.06)); place(b, heavy(L - 0.06, r, k, 0.5), 0, 1.0)
+        for i in range(5 if k > 1.5 else 3): place(b, rock(L - 0.06 - 0.03 * i, r, k), 0.03 * i, 0.8 - 0.1 * i)
+        b = dried(b, 0.34 + 0.08 * k, 0.13); place(b, split(L - 0.06, r, 0.7, 0.5) * swell(L - 0.06, 0.1, 0.3), 0, 0.45); place(b, raining(L - 0.06, r, int(6 * k), 0.24, k), 0, 0.6); place(o, tone(b, 1.8), 0.06, 1.45)
     elif cid == "rift_wrench":
         place(o, scrape(L, 0.4, 0.9) * swell(L, 0.06, 0.25), 0, 0.9)
         place(o, plate(0.8), 0.1, 0.5)
         place(o, rumble(L, r, 0.9, (0.65, 0.55)) * swell(L, 0.08, 0.2), 0, 0.5)
-    elif cid == "roar_breath":   # the chest fills; the runes kindle
-        place(o, back(level(fit(take(532156, 0.1, 0.1 + L * 0.6, 0.6, 80, 3500), L))) * swell(L, L * 0.88, 0.04, 1.4), 0, 1.0)
-        place(o, rumble(L, r, 0.2, (0.45, 0.62)) * swell(L, L * 0.8, 0.06, 1.2), 0, 0.7)
+    elif cid == "roar_breath":   # the chest fills, and what is loose on the floor goes to him
+        place(o, back(level(fit(take(532156, 0.1, 0.1 + L * 0.5, 0.5, 70, 2600), L))) * swell(L, L * 0.9, 0.03, 1.5), 0, 1.0); place(o, drawn(L * 0.95), 0, 0.7); place(o, rumble(L, r, 0.2, (0.45, 0.62)) * swell(L, L * 0.8, 0.06, 1.2), 0, 0.6); o = tone(o, 1.6)
     elif cid == "roar_roar":   # the visor opens
         place(o, dragon(L, r, 0.05, (0.68, 0.56)) * swell(L, 0.05, 0.45), 0)
+        place(o, dragon(L, r, 0.5, (0.46, 0.38), 0.6, 1.0) * swell(L, 0.06, 0.4), 0, 0.7); place(o, level(fit(take(475135, 0.04, 0.8, 0.42, 45, 1300, 0.02, 0.2), L)) * swell(L, 0.05, 0.3), 0, 0.5); o = tone(o, 1.5)
     elif cid == "roar_bark":   # again, shorter
         place(o, dragon(L, r, 0.35, (0.74, 0.58)) * swell(L, 0.03, 0.3), 0)
+        place(o, dragon(L, r, 0.5, (0.46, 0.38), 0.6, 1.0) * swell(L, 0.06, 0.4), 0, 0.7); place(o, level(fit(take(475135, 0.04, 0.8, 0.42, 45, 1300, 0.02, 0.2), L)) * swell(L, 0.05, 0.3), 0, 0.5); o = tone(o, 1.5)
     elif cid == "roar_bark_last":   # the last is the largest
-        place(o, dragon(L, r, 0.1, (0.62, 0.46), 0.5) * swell(L, 0.03, 0.55), 0)
-        place(o, bloom(lava(L), 0.05, 0.4, 0.25), 0, 0.3)
-    elif cid == "roar_ring":   # the ring of it reaches him 460 to 520 ms after it leaves the mouth
-        place(o, level(fit(take(475135, 0.04, 0.6, 0.5, 40, 2000, 0.1, 0.2), L)) * swell(L, 0.42, 0.15, 1.3), 0, 0.8)
-        place(o, weight(L - 0.48, 1.0), 0.48, 0.9)
-        o = bare(o, 4.0, 0.5)
-        place(o, haunt(L, 0.48, r, 0.65, 0.16, 1.2), 0, 0.7)
+        place(o, dragon(L, r, 0.1, (0.62, 0.46), 0.5) * swell(L, 0.03, 0.55), 0); place(o, dragon(L, r, 0.6, (0.42, 0.32), 0.7, 1.0) * swell(L, 0.05, 0.55), 0, 0.9); place(o, split(L, r, 0.2, 0.45) * swell(L, 0.1, 0.4), 0, 0.5); o = tone(o, 1.5)
+    elif cid == "roar_ring":   # the wall of it reaches him 480 ms after it leaves the mouth: air, dust and stones, and it goes by
+        place(o, level(fit(take(475135, 0.04, 0.6, 0.48, 45, 1700, 0.1, 0.2), L)) * swell(L, 0.45, 0.14, 1.6), 0, 0.9); place(o, level(fit(take(DEBRIS, 0.2, 0.2 + L * 0.9, 0.9, 200, 2700, 0.05, 0.2), L)) * swell(L, 0.47, 0.15, 1.8), 0, 0.7)
+        place(o, heavy(L - 0.48, r, 0.9, 0.35), 0.48, 0.9); place(o, raining(L - 0.48, r, 7, 0.02, 0.9), 0.48, 0.7); o = tone(o, 1.7)
     elif cid == "roar_glitch":   # it goes through him
         place(o, shape(take(WET, 0.0, 0.3, 0.6, 90, 2600), 0.02, 0.04), 0, 0.9)
         place(o, weight(L, 0.8), 0, 0.6)

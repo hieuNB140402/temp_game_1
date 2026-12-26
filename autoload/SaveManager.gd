@@ -80,6 +80,7 @@ func create_default_save(now_ts: int = -1) -> Dictionary:
 			"lastClaimTimestamp": 0, "total": -1, "calendars": 0, "milestones": 0,   # days claimed ever (-1: an older save, counted from currentDay), calendars finished, milestone gifts taken
 		},
 		"dailyTasks": {"day": "", "ids": [], "counts": {}, "claimed": []},   # DailyTasks: today's tasks, how far they are, the chests opened
+		"torches": Torches.fresh(),   # Torches: how many burn, the seconds the next one has burned in, today's ads
 		"adMilestones": {
 			"dailyDayKey": "", "dailyShopClaims": {},
 			"weeklyAdsWatched": 0, "weeklyResetTimestamp": now,

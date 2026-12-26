@@ -1,5 +1,5 @@
 {
- "_doc": "Sound cues of Valeria Veyr (the Scarlet Executioner): one file per id; tools/audio/wire_cues.py wire <folder> --manifest tools/audio/valeria_cues.json converts what is there and wires data/audio.json \"heroes\" (tools/audio/synth_valeria.py makes placeholder wavs for every cue). delays = real ms from the start of the action, the hit-stops before it counted in (event \"impact\": from the moment the blow lands); \"also\": the same file in other skills.",
+ "_doc": "OLD SET, do not wire again (Task 20.185: tools/audio/synth_valeria_skills.py). Sound cues of Valeria Veyr (the Scarlet Executioner): one file per id; tools/audio/wire_cues.py wire <folder> --manifest tools/audio/valeria_cues.json converts what is there and wires data/audio.json \"heroes\" (tools/audio/synth_valeria.py makes placeholder wavs for every cue). delays = real ms from the start of the action, the hit-stops before it counted in (event \"impact\": from the moment the blow lands); \"also\": the same file in other skills.",
  "hero": "hero_valeria_veyr",
  "prefix": "vv_",
  "title": "Valeria Veyr",

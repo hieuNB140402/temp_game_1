@@ -3,7 +3,7 @@ extends SceneTree
 ## was. His data (stats from a sim, three attacks, which hits can only be dodged), clips, sheets and points, his Vietnamese, his sounds, his ARCHIVE page, his place (the first
 ## normal fight of every stage of chapter 5, and one of the seven in every mode's NORMAL pool), real enemy turns, and in a real battle scene his Eclipse Fall: he throws from his place, leaps only for the last blow, the sky is dark
 ## without Veyrath's wings in it (no "skyWings"), his own sun is gone while the sword wears it, and he is home with it afterwards.
-##   godot --headless --path . -s tests/test_eclipsed.gd        (prints ECLIPSEDTEST pass=N fail=M)
+##   godot --headless --fixed-fps 60 --path . -s tests/test_eclipsed.gd        (prints ECLIPSEDTEST pass=N fail=M)
 var ok: int = 0
 var bad: int = 0
 var fsm: BattleFSM
@@ -109,6 +109,13 @@ func test_data() -> void:
 	chk("the claw and the last blow can only be dodged, the rest parried too", parry == [true, true, false, true, true, true, false])
 	chk("every hit has a clip with a hit time and can be dodged", ok_all[0])
 	chk("every effect sheet and rig point exists", ok_all[1] and ok_all[2])
+	var wounds: Array = ["van_gash", "van_through", "van_nails", "claw_rend", "claw_out", "fall_gash"]   # Task 20.183: torn into the hero, so never shown when he parries or dodges
+	var only_hit: bool = wounds.all(func(n: String) -> bool: return used.has(n))
+	for a: Variant in e["attacks"]:
+		for h: Variant in (a as Dictionary)["hits"]:
+			for f: Variant in (h as Dictionary)["fx"]:
+				if str((f as Dictionary).get("id", "")).get_file() in wounds: only_hit = only_hit and str((f as Dictionary).get("on", "")) == "HIT"
+	chk("his six wounds show on a hit only", only_hit)
 	for l: Variant in (rig.get("loops", []) as Array) + (rig.get("fx_loops", []) as Array):
 		if l is Dictionary: used[str((l as Dictionary).get("sheet", "")).get_file()] = true
 	var raw: String = JSON.stringify(rig) + FileAccess.get_file_as_string("res://data/karma_fx.json")   # there: how he comes in

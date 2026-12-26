@@ -64,7 +64,7 @@ def althea():   # the pale moon through the smoke
     f = .10 + .42 * np.exp(-np.maximum(r - 34, 0) / 20) + .10 * (noise(31, 12, .4) - .5)
     f = np.where(r < 34, .64 + .12 * (noise(32, 7) - .5) - .16 * (np.hypot(X - CX - 9, Y - 100) < 6) - .12 * (np.hypot(X - CX + 14, Y - 74) < 5), f)
     f = np.where((noise(33, 16, .2) > .66) & (Y > 84), f * .62, f)
-    return scene(ground(f), "09070f 140f20 231937 382854 543f76 775f98 a08aba cfc0dc"), stand(pic("art_src/hero_althea/source/reconstructed/althea_clean_80x80.png"), "d8b4ff", "09070f", 1.2)
+    return scene(ground(f), "09070f 140f20 231937 382854 543f76 775f98 a08aba cfc0dc"), stand(pic("art_src/hero_althea/source/gown/althea_gown_80x80.png"), "d8b4ff", "09070f", 1.2)
 
 
 def valeria():   # a broken church window over a red sky

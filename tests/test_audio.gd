@@ -78,6 +78,8 @@ func _initialize() -> void:
 		sm.data["roster"]["selectedHeroId"] = own[0]
 		_stop_all(); bus.emit_signal("defense_resolved", "PARRY", 0)
 		chk("%s parries with a sound of their own" % own[0], _playing(load(str((am._custom[own[1]] as Dictionary)["file"])) as AudioStream))
+		_stop_all(); bus.emit_signal("defense_resolved", "PERFECT_PARRY", 0)
+		chk("%s: the Perfect chime is heard, only not over Althea's ringing parry" % own[0], _playing(am._sfx_streams["sfx_qte_perfect"]) == (own[0] != "hero_althea_cineris"))
 	sm.data["roster"]["selectedHeroId"] = "hero_hellfire_samurai"
 	_stop_all(); bus.emit_signal("enemy_telegraph_cue", true, 500)
 	chk("the parry cue", _playing(am._sfx_streams["sfx_cue_parryable"]) and not _playing(am._sfx_streams["sfx_cue_unblockable"]))
@@ -194,6 +196,14 @@ func _initialize() -> void:
 		heard.append(posmod(am._pool_idx - at, am._sfx_pool.size()))
 	FxCtx.now = {}; roster["selectedHeroId"] = was
 	chk("Althea: the shards are silent without Moonwick, two with two (%s)" % [heard], posmod(int(heard[1]) - int(heard[0]), am._sfx_pool.size()) == 2)
+	am.held = true   # a critical blow holds the picture: a sound still to come waits with it
+	var at_hold: int = am._pool_idx
+	am.play_key("lu_shard", 0.05)
+	await create_timer(0.4).timeout
+	var kept: bool = am._pool_idx == at_hold
+	am.held = false
+	await create_timer(0.4).timeout
+	chk("a sound to come waits while the fight is held", kept and am._pool_idx != at_hold)
 	print("AUDIOTEST pass=%d fail=%d" % [ok, bad])
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://test_save_tmp.dat"))
 	quit()

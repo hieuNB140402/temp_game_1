@@ -5,7 +5,7 @@ extends Node
 
 ## How high each fighter's head (horns, hat, corona) stands over the floor, in points: read off their idle pictures (tools/rig/heads_shot.gd). A new or resized fighter needs his line.
 const HEAD: Dictionary = {
-	"hero_aldric_veyr": 296, "hero_hellfire_samurai": 292, "hero_althea_cineris": 319, "hero_valeria_veyr": 288,
+	"hero_aldric_veyr": 296, "hero_hellfire_samurai": 292, "hero_althea_cineris": 319, "hero_valeria_veyr": 278,
 	"enemy_malvok": 350, "enemy_vaelor": 344, "enemy_veyrath": 342, "enemy_syzareth": 376, "enemy_azkarn": 380, "enemy_auremont": 316,
 	"enemy_gargoyle": 288, "enemy_spearman": 294, "enemy_kobold_mage": 290, "enemy_skullbeak": 304, "enemy_lantern_warlock": 284,
 	"enemy_eclipsed_knight": 362, "enemy_eclipse_cantor": 318, "enemy_sunpiercer": 310, "enemy_bloodmail": 284, "enemy_gravelayer": 357, "enemy_pyre_eater": 356, "enemy_welltaster": 378,
@@ -103,14 +103,20 @@ func _over(n: DamageNumber) -> Vector2:
 	return Vector2(clampf(x, half, maxf(half, hud.get_viewport().get_visible_rect().size.x - half)), who._home_pos.y - float(HEAD.get(who.unit_id, 300)) - GAP).round() + n.off
 
 
+## The fight and the sounds it still has to play stand still together.
+func _still(field: Node, on: bool) -> void:
+	field.process_mode = Node.PROCESS_MODE_DISABLED if on else Node.PROCESS_MODE_INHERIT
+	get_tree().root.get_node("AudioManager").set("held", on)
+
+
 func _process(delta: float) -> void:
 	if _held > 0.0:
 		var field: Node = hud.fsm.get_parent()
 		if _wait > 0.0:
 			_wait -= delta / maxf(0.01, Engine.time_scale)
-			if _wait <= 0.0: field.process_mode = Node.PROCESS_MODE_DISABLED
+			if _wait <= 0.0: _still(field, true)
 		else:
 			_held -= delta / maxf(0.01, Engine.time_scale)
-			if _held <= 0.0: field.process_mode = Node.PROCESS_MODE_INHERIT
+			if _held <= 0.0: _still(field, false)
 	for c: Node in hud.floating_layer.get_children():
 		if c is DamageNumber: (c as DamageNumber).position = _over(c as DamageNumber)

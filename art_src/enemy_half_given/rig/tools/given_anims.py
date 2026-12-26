@@ -7,7 +7,7 @@ import given_pose as pp
 from given_pose import clip
 
 # How he stands: a beast that has been hurt. Low, the back leg driven into the stone, the sword's point resting on the floor, the claw open behind him, the head down and the eyes up.
-STAND = {"hip": (-2.0, 12.0, -11), "tor": -28, "head": 28, "wl": 1, "pl": (-7.0, 16.0, -47), "sw": -40, "wr": 1, "pr": (5.0, 5.0, -38), "fl": (-10.0, 0, 0), "fr": (13.0, -1.5, 44), "kr": -1, "padl": 4, "padr": 6}
+STAND = {"hip": (-2.0, 12.0, -11), "tor": -28, "head": 28, "wl": 1, "pl": (-7.0, 16.0, -47), "sw": -40, "wr": 1, "pr": (5.0, 5.0, -38), "fl": (-10.0, 0, 0), "fr": (13.0, 0, 0), "kr": -1, "padl": 4, "padr": 6}
 
 
 def idle(r) -> dict:

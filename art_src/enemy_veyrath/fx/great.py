@@ -1,5 +1,5 @@
 """Torn-Wing Nightfall: his own wings grown to 2.6 times their size and the colour of the night (python -I great.py <rig dir> <out dir>).
-Every picture of a wing is doubled (Scale2x, twice the pixels, so that one of them is the hero's 4.96 pt), then coloured by its light: the hide in violet, the worn
+Every picture of a wing is doubled (Scale2x, twice the pixels, so that one of them is the hero's 4.96 pt), then coloured by its light: the hide nearly black with a breath of violet, the worn
 hem in wine, claws and horn as they are. VeyrathWings.gd draws them with the joints of the rig, so they beat as his own do.
 The souls he has swallowed look out of the holes of the violet wings; their eyes are written as (255, 0, phase) and lit by the shader, which lets them blink.
   great_<part>.png   the violet picture on the left half, his own colours on the right half (the shader goes from one to the other)"""
@@ -9,10 +9,10 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-HIDE = [(10, 5, 17), (20, 10, 32), (33, 15, 48), (48, 23, 66), (66, 33, 86), (92, 52, 114), (128, 84, 146)]
-WORN = [(18, 7, 24), (36, 11, 36), (58, 18, 48), (84, 28, 60), (110, 42, 76), (140, 62, 92), (166, 88, 112)]
+HIDE = [(8, 6, 12), (14, 10, 19), (24, 17, 31), (36, 26, 45), (52, 38, 63), (72, 54, 85), (98, 78, 111)]
+WORN = [(14, 8, 17), (27, 13, 25), (43, 19, 33), (61, 27, 41), (82, 38, 51), (106, 56, 66), (134, 84, 90)]
 GRID = 4
-VOID, RIM = (9, 5, 15), (84, 28, 60)
+VOID, RIM = (9, 6, 13), (76, 44, 96)
 FACE = (".sssss.", "sSSSSSs", "sS.S.Ss", "s.eSe.s", "sSS.SSs", ".s.s.s.", ".s.s.s.", "..sss..")                                    # a skull in the dark, dim: only its eyes are bright
 SOULS = {"wing_front_outer": [(31, 47, 6.5, 6.5, 1), (53, 38, 6, 6.5, 1), (41, 20, 5, 3.4, 0), (15, 51, 3.4, 5, 0)],               # x, y, half width, half height, a face or only eyes
          "wing_front_inner": [(36, 25, 5.6, 7, 1), (43, 56, 4.6, 4.4, 0), (35, 44, 3.6, 3.4, 0)], "wing_back": [(38, 25, 6, 6.5, 1), (32, 46, 3.2, 5, 0)]}
@@ -45,7 +45,7 @@ def haunt(a, part):
         if face:
             for i, row in enumerate(FACE):
                 for j_, ch in enumerate(row):
-                    if ch != ".": a[y - 4 + i, x - 3 + j_] = {"s": (58, 38, 74, 255), "S": (92, 68, 108, 255), "e": (255, 0, ph, 255)}[ch]
+                    if ch != ".": a[y - 4 + i, x - 3 + j_] = {"s": (78, 60, 66, 255), "S": (140, 120, 112, 255), "e": (255, 0, ph, 255)}[ch]
         else:
             for dx in (-1, 1): a[y, x + dx] = (255, 0, ph, 255)
     return a

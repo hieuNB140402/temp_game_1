@@ -1,5 +1,5 @@
 extends SceneTree
-## (tools/audio/althea_cues.json holds the delays in real ms, the hit-stops counted in: they are measured with the CLOCK lines this prints.)
+## (the CLOCK lines count the hit-stops in; the effect layers do not: they run on real time)
 ## Althea with her sounds, for a movie: PICK=<short names, basic, counter, execute> godot --path <copy> --resolution 540x960 --fixed-fps 60 --write-movie <file>.avi
 ##   -s res://tools/rig/althea_sound.gd . One fight each, no music. CUT = the movie frames of a skill, CLOCK = real ms at every 10 ms of the picture (hit-stops).
 const HERO: String = "hero_althea_cineris"
@@ -44,8 +44,9 @@ func _sound() -> void:
 		await _fight(BUILD)
 		fsm.hero_data["skillIds"] = ["sk_althea_" + n]
 		while fsm.current_state != BattleFSM.State.PLAYER_DECISION: await process_frame
+		while UnitEntrance.busy(sc.find_children("*", "BattleHUD", true, false)[0] as BattleHUD): await process_frame   # both have come in
 		for i: int in range(75): await process_frame
-		fsm._set_player_ap(9); fsm.force_crit_override = 0
+		fsm._set_player_ap(9); fsm.force_crit_override = int(OS.get_environment("CRIT"))   # CRIT=1: every blow critical
 		var a: int = Engine.get_process_frames()
 		if n == "answer":   # the standing mirror answers a parry
 			(fsm.mech.hero as WardenCombat).mirror_left = 2; (fsm.mech.hero as WardenCombat).mirror_turns = 2

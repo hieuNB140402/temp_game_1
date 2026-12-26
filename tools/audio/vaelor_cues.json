@@ -26,7 +26,7 @@
    "priority": 2,
    "moment": "Mũi kiếm rạch đá theo hai bước",
    "length": "0.95 s",
-   "feel": "đá nghiến, dung nham",
+   "feel": "đá nghiến từ sâu, gạch bị kéo theo",
    "volumeDb": -6,
    "pitchVariance": 0.05
   },
@@ -40,7 +40,7 @@
    "priority": 2,
    "moment": "Ghìm người trước bước lao",
    "length": "0.36 s",
-   "feel": "lửa hút ngược, gằn dâng",
+   "feel": "không khí và sạn bị hút về lưỡi kiếm, gằn dâng",
    "volumeDb": -6,
    "pitchVariance": 0.05
   },
@@ -54,7 +54,7 @@
    "priority": 1,
    "moment": "Xé kiếm từ sàn lên, trúng ở 200 ms",
    "length": "1.3 s",
-   "feel": "đanh, giáp, đá vỡ, dung nham, gió ma",
+   "feel": "hút vào rồi nện, khối sắt cùn, đá vỡ, mảng sàn rơi xuống sau",
    "volumeDb": 1,
    "pitchVariance": 0.05
   },
@@ -82,7 +82,7 @@
    "priority": 1,
    "moment": "Nhát 1: quét lên qua ngực, trúng ở 150 ms",
    "length": "0.8 s",
-   "feel": "đanh, gió ma",
+   "feel": "hút vào, nện trầm, vài viên đá rơi",
    "volumeDb": -1,
    "pitchVariance": 0.05
   },
@@ -96,7 +96,7 @@
    "priority": 1,
    "moment": "Nhát 2: bổ xuống cắm sàn, trúng ở 150 ms",
    "length": "0.85 s",
-   "feel": "đanh, đá",
+   "feel": "hút vào, nện xuống sàn, đá vỡ",
    "volumeDb": -1,
    "pitchVariance": 0.05
   },
@@ -110,7 +110,7 @@
    "priority": 2,
    "moment": "Nhát 3: giơ vuốt, hư không tụ lại",
    "length": "0.38 s",
-   "feel": "hút vào, gằn",
+   "feel": "không khí dồn về tay, gằn",
    "volumeDb": -6,
    "pitchVariance": 0.05
   },
@@ -124,7 +124,7 @@
    "priority": 1,
    "moment": "Nhát 3: vuốt cào, trúng ở 150 ms",
    "length": "0.75 s",
-   "feel": "rách, bốn vuốt, tiếng gào",
+   "feel": "xé thịt trầm, bốn vết rách bị hút khép lại",
    "volumeDb": -1,
    "pitchVariance": 0.05
   },
@@ -152,7 +152,7 @@
    "priority": 1,
    "moment": "Nhát 4: đâm xuyên, trúng ở 200 ms",
    "length": "1.15 s",
-   "feel": "thép sạch, dung nham, gió ma",
+   "feel": "hút dài, đâm xuyên nặng, đá vụn tuôn ra sau lưng",
    "volumeDb": 1,
    "pitchVariance": 0.05
   },
@@ -190,7 +190,7 @@
    "priority": 2,
    "moment": "Lưỡi kiếm nóng rực",
    "length": "0.38 s",
-   "feel": "lửa hút vào",
+   "feel": "lưỡi kiếm hút khô không khí",
    "volumeDb": -6,
    "pitchVariance": 0.05
   },
@@ -204,7 +204,7 @@
    "priority": 1,
    "moment": "Cắm kiếm xuống sàn, chạm ở 60 ms",
    "length": "0.7 s",
-   "feel": "thép, đá, trầm",
+   "feel": "khối sắt cắm xuống, đá vỡ, nền rạn từ sâu",
    "volumeDb": -1,
    "pitchVariance": 0.05
   },
@@ -221,7 +221,7 @@
    "priority": 1,
    "moment": "Vết nứt chạy tới hero",
    "length": "0.72 s",
-   "feel": "đá tách, dâng dần",
+   "feel": "đá lớn tách ra từ sâu bên dưới, gạch bật lên",
    "volumeDb": -5,
    "pitchVariance": 0.05
   },
@@ -235,7 +235,7 @@
    "priority": 1,
    "moment": "Gai đá khép quanh chân, trúng ở 60 ms",
    "length": "0.8 s",
-   "feel": "ba gai đá, đanh, tiếng gào",
+   "feel": "cột đá trồi lên, trầm, đá rơi",
    "volumeDb": 0,
    "pitchVariance": 0.05
   },
@@ -249,7 +249,7 @@
    "priority": 1,
    "moment": "Ấn kiếm xuống lần nữa",
    "length": "0.45 s",
-   "feel": "thép, đá",
+   "feel": "khối sắt cắm xuống, đá vỡ",
    "volumeDb": -3,
    "pitchVariance": 0.05
   },
@@ -263,7 +263,7 @@
    "priority": 1,
    "moment": "Cụm gai lớn đâm lên, trúng ở 60 ms",
    "length": "1.15 s",
-   "feel": "năm gai đá, trầm sâu, dung nham",
+   "feel": "năm cột đá, trầm sâu, đá rơi lâu hơn",
    "volumeDb": 1,
    "pitchVariance": 0.05
   },
@@ -291,7 +291,7 @@
    "priority": 2,
    "moment": "Dragon Roar: hít một hơi sâu",
    "length": "0.6 s",
-   "feel": "hơi thở chạy ngược",
+   "feel": "hít vào, bụi và sạn chạy về miệng",
    "volumeDb": -5,
    "pitchVariance": 0.05
   },
@@ -305,7 +305,7 @@
    "priority": 1,
    "moment": "Tiếng gầm thứ nhất",
    "length": "0.85 s",
-   "feel": "rồng gầm, có quãng tám dưới",
+   "feel": "rồng gầm dày, có hai quãng tám dưới",
    "volumeDb": 0,
    "pitchVariance": 0.05
   },
@@ -319,7 +319,7 @@
    "priority": 1,
    "moment": "Tiếng gầm thứ hai",
    "length": "0.75 s",
-   "feel": "ngắn hơn, gắt hơn",
+   "feel": "ngắn hơn, gắt hơn, dày",
    "volumeDb": 0,
    "pitchVariance": 0.05
   },
@@ -333,7 +333,7 @@
    "priority": 1,
    "moment": "Tiếng gầm cuối, lớn nhất",
    "length": "1.3 s",
-   "feel": "trầm nhất, dung nham",
+   "feel": "trầm nhất, nền đá rạn theo",
    "volumeDb": 1,
    "pitchVariance": 0.05
   },
@@ -353,7 +353,7 @@
    "priority": 2,
    "moment": "Vòng gầm bay tới, chạm hero ở 480 ms",
    "length": "0.75 s",
-   "feel": "không khí dồn tới rồi đập",
+   "feel": "bức tường gió và đá dồn tới, đập rồi lướt qua",
    "volumeDb": -4,
    "pitchVariance": 0.05
   },

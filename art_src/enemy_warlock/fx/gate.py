@@ -12,6 +12,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
 from soulfire import *  # noqa: E402,F403
+from dead import *  # noqa: E402,F403
 from sculpt import PLATE as PL, RAMS, SKIN, Clay, plate, rag, talon, vein  # noqa: E402
 
 OUT = Path(sys.argv[1])
@@ -79,7 +80,7 @@ def hellgate() -> None:
         edge = 1 + 0.10 * (NO.at(np.arctan2(dy, dx) * 3.82 + 12, np.full(f.x.shape, t * 6.0)) - 0.5) * 2; b = max(b, 0.5); d = np.sqrt((dx / a) ** 2 + (dy / b) ** 2) / edge
         if b > 3:
             f.put(d < 1 + 5.0 / max(4, a), FIRE[0]); f.put(d < 1 + 3.2 / max(3, a), FIRE[1]); f.put(d < 1 + 1.6 / max(2, a), FIRE[3]); inside = d < 1; f.put(inside, (5, 6, 18))
-            sw = NO.at((np.arctan2(dy, dx) / 6.2832 % 1) * 24 + d * 7 - t * 2.0, d * 9 - t * 5.0); f.put(inside & (sw > 0.60) & (d > 0.22), (10, 26, 64)); f.put(inside & (sw > 0.70) & (d > 0.3), FIRE[0]); f.put(inside & (sw > 0.80) & (d > 0.45), FIRE[1])
+            sw = NO.at((np.arctan2(dy, dx) / 6.2832 % 1) * 24 + d * 7 - t * 2.0, d * 9 - t * 5.0); f.put(inside & (sw > 0.60) & (d > 0.22), (14, 20, 34)); f.put(inside & (sw > 0.70) & (d > 0.3), FIRE[0]); f.put(inside & (sw > 0.80) & (d > 0.45), FIRE[1])
         for sg in (-1, 1):                                                                                                        # the two horns of the gate
             L = 98 * grow
             if L > 6:
@@ -101,6 +102,9 @@ def hellgate() -> None:
         for x, t0, v, w in emb:
             u = t - t0
             if 0 < u < 0.7 and op > 0.3: X2, Y2 = cx + x + 3 * math.sin(w + u * 7), gy - 8 - v * u * 1.5; f.put((np.abs(f.x - X2) < 0.9) & (np.abs(f.y - Y2) < 0.9), FIRE[4] if u < 0.2 else FIRE[2] if u < 0.45 else FIRE[1])
+        for x, t0, z in ((-30, 0.42, 1), (28, 0.55, 0), (-22, 1.5, 2), (31, 1.75, 1), (-27, 2.45, 1), (30, 2.8, 2), (24, 3.5, 1)):                      # those who were behind it climb out past the horns
+            u = (t - t0) / 0.75
+            if 0 < u < 1: ghost(f, cx + x + 5 * math.sin(u * 5 + x), gy - 6 - 62 * u, 270 + 14 * math.sin(u * 5 + x), z, k + int(x), max(0.0, (u - 0.45) / 0.55), 17)
         for sx, vx, vy, z in gem:
             y = vy * t - 300 * t * t
             if y > -1: x = cx + sx * (24 + vx * t); f.disc(x, gy - y, z + 0.8, INK); f.disc(x, gy - y, z, ASH)
@@ -208,21 +212,27 @@ def crater() -> None:
 
 
 def breath() -> None:
-    W, H, gy = 142, 112, 102.0; no = Noise(71, 30, 24); r = np.random.default_rng(7); near, far = [], []; mx, my = CX + MOUTH[0] + 8, gy - MOUTH[1]; tx, ty = CX - 2, gy - 16
+    CX = 54.0; W, H, gy = 162, 112, 102.0; no = Noise(71, 30, 24); r = np.random.default_rng(7); near, far = [], []; mx, my = CX + MOUTH[0] + 8, gy - MOUTH[1]; tx, ty = CX - 2, gy - 16
     L = math.hypot(tx - mx, ty - my); ux, uy = (tx - mx) / L, (ty - my) / L; sp = [(r.uniform(0, 0.75), r.uniform(-1, 1), r.uniform(30, 120), r.uniform(40, 130), r.uniform(0.8, 1.8)) for _ in range(60)]
     for k in range(60):
         F, B, t = Frame(W, H), Frame(W, H), k / FPS; head = min(1.0, t / 0.22) ** 1.4 * (L + 6); tail = max(0.0, (t - 0.76) / 0.2) ** 1.5 * (L + 10); dx, dy = F.x - mx, F.y - my; u = dx * ux + dy * uy; v = -dx * uy + dy * ux; q = np.clip(u / L, 0, 1.2)
         wide = 3.0 + 13.5 * q ** 0.9; n = no.at(u / 7.0 - t * 34 + 60, v / 5.0 + 12); wav = 1.6 * np.sin(u / 9.0 - t * 26)
-        h = 1.35 - (np.abs(v + wav) / wide) ** 2.2 + (n - 0.5) * (0.75 + 0.7 * q) - np.clip((u - head + 7) / 7, 0, 3) - np.clip((tail - u + 7) / 9, 0, 3); heat(F, np.where((u > 0) & (F.y < gy + 2), h, -1), (0.12, 0.32, 0.56, 0.86, 1.2))
+        h = 1.35 - (np.abs(v + wav) / wide) ** 2.2 + (n - 0.5) * (0.75 + 0.7 * q) - np.clip((u - head + 7) / 7, 0, 3) - np.clip((tail - u + 7) / 9, 0, 3); heat(F, np.where((u > 0) & (F.y < gy + 2), h, -1), (0.08, 0.34, 0.66, 1.0, 1.38))
+        for i in range(13):                                                                                                     # the river is made of them
+            z = (0, 1, 0, 2, 1)[i % 5]; q0 = (t - 0.01 - i * 0.058) / 0.25; side = (0.0, -0.75, 0.55, 0.9, -0.3)[i % 5]
+            if 0.05 < q0 < 1 and t < 0.92: d = L * q0 ** 1.2; o = side * (2 + 10 * q0); ghost(F, mx + ux * d - uy * o, my + uy * d + ux * o, math.degrees(math.atan2(uy, ux)), z if q0 > 0.35 else 2, k + i * 7, max(0.0, (q0 - 0.86) / 0.2), 24 if q0 > 0.3 else 10)
         hit = max(0.0, min(1.0, (t - 0.2) / 0.12)) * (1 - max(0.0, (t - 0.76) / 0.22) ** 1.3)
         for f, gain, w, seed in ((B, 54, 34, 0), (F, 20, 40, 7)):
             if hit <= 0.03: continue
             X, up = f.x - CX, gy - f.y + (3 if seed == 0 else -1); tall = 3 + gain * hit * (0.5 + 0.95 * no.at(f.x / 7.0 + seed, np.full(f.x.shape, t * 7 + seed))); s = np.clip(up / tall, 0, 2)
             h2 = 1.04 - s - (np.abs(X + 2) / w) ** 4 + (no.at(f.x / 5.0 + seed, f.y / 6.0 + t * 15) - 0.5) * (0.65 + 0.7 * s) - 0.6 * (1 - hit); keep = f.a.copy(); heat(f, np.where(up > -2, h2, -1)); over = keep[..., 3] > 0
             if seed: hot = over & (keep[..., 0] >= 90); f.a[hot] = keep[hot]
+        for i in range(9):                                                                                                      # they break on him and are flung up behind him
+            u3 = (t - 0.25 - i * 0.055) / 0.36; sd = (-1, 0.5, -0.4, 1, -0.75, 0.2, 0.8, -0.1, -0.9)[i]
+            if 0 < u3 < 1: ghost(B, CX + sd * (10 + 22 * u3), gy - 22 - 58 * u3, 270 + sd * 34, (1, 0, 2)[i % 3], k + i * 5, max(0.0, (u3 - 0.4) / 0.6), 20)
         for t0, sx, vx, vy, z in sp:
             u2 = t - 0.22 - t0
-            if 0 < u2 < 0.4: x, y = CX + sx * (10 + vx * u2), gy - 10 - vy * u2 + 120 * u2 * u2; e = 1 - u2 / 0.4; F.put((np.abs(F.x - x) < z * e + 0.6) & (np.abs(F.y - y) < z * e + 0.6), FIRE[1]); F.put((np.abs(F.x - x) < z * e) & (np.abs(F.y - y) < z * e), FIRE[4])
+            if 0 < u2 < 0.4: x, y = CX + sx * (10 + vx * u2), gy - 10 - vy * u2 + 120 * u2 * u2; e = 1 - u2 / 0.4; x2, y2 = x - sx * vx * 0.05, y + (vy - 240 * u2) * 0.05; F.line(x, y, x2, y2, 1.6 * z * e + 0.6, 0.6, FIRE[1]); F.line(x, y, x2, y2, 0.8 * z * e + 0.4, 0.4, FIRE[3])
         for f in (F, B): f.put(f.y > gy + 3, (0, 0, 0), 0)
         near.append(F); far.append(B)
     save(OUT, "hell_breath", near, FPS, (CX, gy)); save(OUT, "hell_breath_far", far, FPS, (CX, gy))

@@ -1,8 +1,8 @@
 extends SceneTree
 ## Captures of Valeria Veyr in the real screens: godot --path <copy> --resolution 540x960 --fixed-fps 30 -s res://tools/rig/valeria_shot.gd -- <out dir> <scene...>
 ##   ui      Home, the Hero tab, the Shop, her skill tree, her story (<out>/ui_*.png)
-##   half    a fight at half HP: her turn opens with the change, "YOUR TURN", then Crimson Nib and Bleeding Barrage in the corrupted form
-##   skill   Ashen Awakening by the skill, then Riposte Cut and Scarlet Storm; the skill stays locked. With PICK=<ids> these skills instead
+##   half    a fight at half HP: her turn opens with the change, "YOUR TURN", then Heartseeker and Threefold Sever in the corrupted form
+##   skill   Ashen Awakening by the skill, then Parting Cut and Scarlet Storm; the skill stays locked. With PICK=<ids> these skills instead
 ##   next    two fights of a run: she comes into the second already changed (f), and at half HP not yet changed (g)
 ##   sound   for --write-movie <file>.avi: PICK=<short names>, one fight each, the sounds the game plays
 ##   hold    a skill held: its card, with Marks on the enemy
@@ -50,7 +50,7 @@ func _fight(skills: Array) -> void:
 	var em: Node = root.get_node("ExpeditionManager")
 	em.call("start_stage_expedition", 1, 1)
 	em.set("node_index", 0); em.set("contract_prompted_for_node", 0); em.set("battles_cleared", 0)
-	(em.get("nodes") as Array)[0]["enemyId"] = "enemy_gargoyle"
+	(em.get("nodes") as Array)[0]["enemyId"] = OS.get_environment("FOE") if OS.has_environment("FOE") else "enemy_gargoyle"
 	_equip(skills)
 	sc = load("res://scenes/battle/BattleScene.tscn").instantiate()
 	root.add_child(sc); current_scene = sc

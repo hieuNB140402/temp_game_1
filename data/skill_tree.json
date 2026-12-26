@@ -781,7 +781,7 @@
             "gold": 0
           },
           "pos": [0, 0],
-          "desc": "A thrust whose light pierces the enemy and leaves a Crimson Mark. Each Mark bleeds it every turn and never fades (up to 5)."
+          "desc": "She gathers herself and drives one thrust straight through the enemy, leaving a Crimson Mark. Each Mark bleeds it every turn and never fades (up to 5)."
         },
         {
           "id": "n_vv_tendon",
@@ -794,7 +794,7 @@
             "gold": 660
           },
           "pos": [0, 1],
-          "desc": "Two cuts at the legs: a Crimson Mark, and Weak for 1 turn (the enemy deals 15% less damage)."
+          "desc": "She slides in on one knee and cuts at both ankles: a Crimson Mark, and Weak for 1 turn (the enemy deals 15% less damage)."
         },
         {
           "id": "n_vv_barrage",
@@ -807,7 +807,7 @@
             "gold": 1320
           },
           "pos": [0, 2],
-          "desc": "A stab, a level cut and a chop, one after another, that leave 2 Crimson Marks."
+          "desc": "Three steps, three heavy strokes, each tearing stone out of the floor. They leave 2 Crimson Marks."
         },
         {
           "id": "n_vv_riposte",
@@ -820,7 +820,7 @@
             "gold": 0
           },
           "pos": [1, 0],
-          "desc": "A fast level cut. Used right after a parry it does double Break and leaves a Crimson Mark."
+          "desc": "She lays the blade on the shoulder of the enemy, then springs back and draws it through. Used right after a parry it does double Break and leaves a Crimson Mark."
         },
         {
           "id": "n_vv_fang",
@@ -833,7 +833,7 @@
             "gold": 990
           },
           "pos": [1, 1],
-          "desc": "Down and up again in one breath. Gives 1 AP back if the enemy has a Crimson Mark."
+          "desc": "She drives the sword down through the enemy, then tears it upward. Gives 1 AP back if the enemy has a Crimson Mark."
         },
         {
           "id": "n_vv_storm",
@@ -846,7 +846,7 @@
             "gold": 1980
           },
           "pos": [1, 2],
-          "desc": "Four cuts without a pause: +5% damage for each Crimson Mark, and none is spent."
+          "desc": "Three sweeps raise a red whirlwind round the enemy, the fourth splits it: +5% damage for each Crimson Mark, and none is spent."
         },
         {
           "id": "n_vv_wave",
@@ -859,7 +859,7 @@
             "gold": 0
           },
           "pos": [2, 0],
-          "desc": "A wave of the sword that crosses the field: +15% Break on an enemy with 2 or more Crimson Marks."
+          "desc": "She kicks up the ash and cuts through it in one great stroke: +15% Break on an enemy with 2 or more Crimson Marks."
         },
         {
           "id": "n_vv_breaker",
@@ -872,7 +872,7 @@
             "gold": 990
           },
           "pos": [2, 1],
-          "desc": "One heavy blow with the blade glowing hot, made to break the guard: very high Break."
+          "desc": "She throws the sword into the armor, then charges and drives it through. The second blow is the heavier: very high Break."
         },
         {
           "id": "n_vv_guillotine",
@@ -885,7 +885,7 @@
             "gold": 1650
           },
           "pos": [2, 2],
-          "desc": "She leaps and comes down with the sword: with 3 or more Crimson Marks on the enemy, 60 more Break."
+          "desc": "Two heartbeats to measure, one stroke straight down: with 3 or more Crimson Marks on the enemy, 60 more Break."
         },
         {
           "id": "n_vv_lance",
@@ -898,7 +898,7 @@
             "gold": 990
           },
           "pos": [3, 0],
-          "desc": "A lance of light grows from the sword and bursts behind the enemy. Spends 1 Crimson Mark to ignore 50% of its armor and do 20 more Break."
+          "desc": "Five thrusts leave five edges in the air, the sixth drives them all into one point. Spends 1 Crimson Mark to ignore 50% of its armor and do 20 more Break."
         },
         {
           "id": "n_vv_harvest",
@@ -911,7 +911,7 @@
             "gold": 1320
           },
           "pos": [3, 1],
-          "desc": "She reaps what she has sown: spends up to 3 Crimson Marks, each for +12% damage and 2% of her HP healed."
+          "desc": "She drags the enemy onto her sword, draws the Marks out and kicks it away: spends up to 3 Crimson Marks, each for +12% damage and 2% of her HP healed."
         },
         {
           "id": "n_vv_judgment",
@@ -924,7 +924,7 @@
             "gold": 2310
           },
           "pos": [3, 2],
-          "desc": "Two cuts hang in the air, then go off together with every Crimson Mark: +10% damage and 14 Break for each one spent."
+          "desc": "She throws the enemy up and turns to wind: five cuts draw a star, the last one the heaviest. Spends every Crimson Mark: +10% damage and 14 Break for each."
         },
         {
           "id": "n_vv_awaken",

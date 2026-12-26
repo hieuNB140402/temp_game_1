@@ -44,7 +44,7 @@ func _initialize() -> void:
 
 func _effects() -> void:
 	var world := Node2D.new(); root.add_child(world)
-	var id: String = "res://assets/sprites/vfx/enemy_veyrath/night_burst_back"
+	var id: String = "res://assets/sprites/vfx/enemy_veyrath/ne_burst_back"
 	var spr: AnimatedSprite2D = FxFlip.play(world, id, Vector2.ZERO, {"delay": 0.2})
 	spr.queue_free()
 	await quiet("a delayed sheet freed before it starts", 0.5)

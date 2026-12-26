@@ -19,8 +19,8 @@ const PASSIVE_EVENTS: Dictionary = {"bleed": "bleed", "rust": "rust", "rust_heal
 	"nightfall_drain": "nightfallDrain", "nightfall_fear": "nightfallFear",   # VeyrathNightfall
 	"roar_ring": "roarRing",   # Vaelor: VaelorRoar (a sonic ring landed)
 	"wave_break": "waveBreak", "wave_break_big": "waveBreakBig",
-	"arrow_burst": "arrowBurst", "arrow_stone": "arrowStone", "sun_burst": "sunBurst",
-	"tribute_drain": "tributeDrain",   # King Auremont
+	"arrow_burst": "arrowBurst", "arrow_stone": "arrowStone", "arrow_through": "arrowThrough", "arrow_drawn": "arrowDrawn", "blood_torn": "bloodTorn", "blood_great": "bloodGreat", "blood_chop": "bloodChop", "blood_spat": "bloodSpat", "grave_laid": "graveLaid", "grave_tamped": "graveTamped", "well_scooped": "wellScooped", "well_drunk": "wellDrunk", "rope_hooked": "ropeHooked", "rope_lashed": "ropeLashed", "wind_struck": "windStruck", "well_up": "wellUp", "flesh_cloven": "fleshCloven", "flesh_ripped": "fleshRipped", "blood_pierced": "bloodPierced", "blood_impaled": "bloodImpaled", "knife_through": "knifeThrough", "knife_fallen": "knifeFallen", "knife_severed": "knifeSevered", "sun_burst": "sunBurst",
+	"tribute_drain": "tributeDrain", "gold_on": "goldOn", "gold_coat": "goldCoat", "gold_through": "goldThrough", "gold_shell": "goldShell",   # King Auremont
 	"blood_cut": "bloodCut", "blood_through": "bloodThrough",   # Bloodmail
 	"stone_break": "stoneBreak", "stone_split": "stoneSplit", "stone_past_by": "stonePast"}   # the Gravelayer; the Sunpiercer in the line above Bloodmail, the line above the Black Tide Caller: an "event" of his effect rows (EnemyMoveDirector._fx)
 

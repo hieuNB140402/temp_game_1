@@ -52,7 +52,7 @@
    "priority": 1,
    "moment": "Nhát đâm giáo dài, chạm ở 200 ms",
    "length": "0.7 s",
-   "feel": "gió dài, mũi thép hẹp và gắt, gió ma",
+   "feel": "mũi sắt cùn đâm phập, cán cọ thấp, gỉ rơi",
    "volumeDb": -1,
    "pitchVariance": 0.05
   },
@@ -80,7 +80,7 @@
    "priority": 1,
    "moment": "Combo: bổ giáo xuống sàn, chạm ở 200 ms",
    "length": "0.95 s",
-   "feel": "thép đanh, đá vỡ, gió ma",
+   "feel": "sắt cùn chém, cổng sắt sập xuống đá, khung lắng lại",
    "volumeDb": 0,
    "pitchVariance": 0.05
   },

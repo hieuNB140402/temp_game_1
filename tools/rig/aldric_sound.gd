@@ -1,5 +1,5 @@
 extends SceneTree
-## (tools/audio/aldric_cues.json holds the delays in real ms, the hit-stops counted in: they are measured with the CLOCK lines this prints.)
+## (The delays are real ms of the picture, tools/audio/synth_aldric_skills.py; add no hit-stop: the effect layers run on real time.)
 ## Aldric with his sounds, for a movie: PICK=<short names, basic, counter, execute> godot --path <copy> --resolution 540x960 --fixed-fps 60 --write-movie <file>.avi
 ##   -s res://tools/rig/aldric_sound.gd . One fight each, no music. CUT = the movie frames of a skill, CLOCK = real ms at every 10 ms of the picture (hit-stops).
 const HERO: String = "hero_aldric_veyr"
@@ -45,6 +45,7 @@ func _sound() -> void:
 		await _fight(BUILD)
 		fsm.hero_data["skillIds"] = ["sk_aldric_" + n]
 		while fsm.current_state != BattleFSM.State.PLAYER_DECISION: await process_frame
+		while UnitEntrance.busy(sc.find_children("*", "BattleHUD", true, false)[0] as BattleHUD): await process_frame   # both have come in
 		for i: int in range(75): await process_frame
 		fsm._set_player_ap(9); fsm.force_crit_override = 0
 		var a: int = Engine.get_process_frames()

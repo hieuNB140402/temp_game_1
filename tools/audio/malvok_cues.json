@@ -12,7 +12,7 @@
    "priority": 2,
    "moment": "Heavy Cleave: hạ người, kéo lê đao",
    "length": "1.1 s",
-   "feel": "gầm trong ngực, sắt gỉ kéo trên đá",
+   "feel": "gầm trong ngực, sắt gỉ kéo trên đá, trầm",
    "volumeDb": -5,
    "pitchVariance": 0.05
   },
@@ -69,7 +69,7 @@
    "priority": 1,
    "moment": "Đao bổ tận sàn, chạm ở 200 ms",
    "length": "1.15 s",
-   "feel": "đanh, tấm sắt dày, đá vỡ, gió ma",
+   "feel": "đao cùn bổ phập vào thịt xương rồi xuống đá, chìa khóa nảy, sắt nóng xèo",
    "volumeDb": 1,
    "pitchVariance": 0.05
   },
@@ -83,7 +83,7 @@
    "priority": 2,
    "moment": "Giật đao khỏi đá",
    "length": "0.4 s",
-   "feel": "sắt nghiến, sỏi",
+   "feel": "sắt nghiến, sỏi, trầm",
    "volumeDb": -7,
    "pitchVariance": 0.05
   },
@@ -117,7 +117,7 @@
    "priority": 1,
    "moment": "Móng vuốt cào, chạm ở 180 ms",
    "length": "0.65 s",
-   "feel": "bốn vuốt, rách, đanh",
+   "feel": "da thịt bị xé, cả cánh tay nặng, xèo",
    "volumeDb": -1,
    "pitchVariance": 0.05
   },
@@ -131,7 +131,7 @@
    "priority": 2,
    "moment": "Lưỡi răng cưa kéo lê trên đất",
    "length": "0.4 s",
-   "feel": "sắt gỉ trên đá",
+   "feel": "sắt gỉ trên đá, trầm",
    "volumeDb": -6,
    "pitchVariance": 0.05
   },
@@ -145,7 +145,7 @@
    "priority": 1,
    "moment": "Đao xé ngược lên, chạm ở 200 ms",
    "length": "0.8 s",
-   "feel": "đanh, sắt, gió ma",
+   "feel": "xé từ dưới lên, một sợi xích theo ra rồi đứt",
    "volumeDb": -1,
    "pitchVariance": 0.05
   },
@@ -193,7 +193,7 @@
    "priority": 1,
    "moment": "Lao tới đâm, chạm ở 200 ms",
    "length": "0.85 s",
-   "feel": "gió hút, đanh, tấm sắt",
+   "feel": "cả thân nặng sau mũi đao, chìa xoay trong ổ, khóa sập",
    "volumeDb": 0,
    "pitchVariance": 0.05
   },
@@ -221,7 +221,7 @@
    "priority": 1,
    "moment": "Sừng húc, chạm ở 160 ms",
    "length": "0.75 s",
-   "feel": "xương sọ, sắt, gằn",
+   "feel": "xương sọ, thịt, chùm chìa văng ra",
    "volumeDb": -1,
    "pitchVariance": 0.05
   },
@@ -235,7 +235,7 @@
    "priority": 1,
    "moment": "Dậm nứt sàn, chạm ở 80 ms",
    "length": "0.95 s",
-   "feel": "trầm sâu, đá vỡ",
+   "feel": "trầm sâu, đá vỡ, xích bật lên rồi căng",
    "volumeDb": 1,
    "pitchVariance": 0.05
   },
@@ -263,7 +263,7 @@
    "priority": 1,
    "moment": "Đuôi quất, chạm ở 120 ms",
    "length": "0.6 s",
-   "feel": "roi da dày, đanh",
+   "feel": "xích phóng ra, ổ khóa đập, quấn lại",
    "volumeDb": 0,
    "pitchVariance": 0.05
   },
@@ -277,7 +277,7 @@
    "priority": 1,
    "moment": "Frenzied Howl, mở pha 2",
    "length": "1.35 s",
-   "feel": "sư tử và gấu gầm, hạ một quãng tám",
+   "feel": "họng dày hết cỡ, sư tử và gấu hạ một quãng tám",
    "volumeDb": 1,
    "pitchVariance": 0.05
   },
@@ -291,7 +291,7 @@
    "priority": 1,
    "moment": "Sóng gầm quét tới hero",
    "length": "0.6 s",
-   "feel": "không khí đập, bụi đá",
+   "feel": "xích, chìa và gỉ bị thổi qua hero",
    "volumeDb": -3,
    "pitchVariance": 0.05
   },

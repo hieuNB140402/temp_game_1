@@ -171,4 +171,5 @@ def ash() -> None:
 
 
 if __name__ == "__main__":
+    if "--old" not in sys.argv: sys.exit("replaced by pull.py (Task 20.182); --old draws the old sheets anyway")
     ring("m", 1.0); ring("l", 1.18); wake(); quake(); ash()

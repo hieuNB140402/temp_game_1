@@ -27,6 +27,8 @@ func _fight(enemy: String) -> void:
 	fsm = sc.get_node("BattleFSM") as BattleFSM
 	await _wait(45)
 	await _until(BattleFSM.State.PLAYER_DECISION, 900)
+	var g: int = 0
+	while g < 500 and root.find_children("*", "UnitActor", true, false).any(func(u: Node) -> bool: return UnitEntrance.of(u) != null): g += 1; await process_frame   # both have come in
 	await _wait(80)
 	fsm.player_max_hp = 9000; fsm.player_hp = 9000
 	root.get_node("EventBus").connect("unit_hp_changed", func(who: bool, hp: int, _m: int) -> void: print("HP ", who, " ", hp, " f ", Engine.get_process_frames()))

@@ -7,7 +7,7 @@ import numpy as np
 from PIL import Image
 
 INK, DARK, MID, LIT = (17, 15, 20), (40, 31, 38), (72, 54, 60), (108, 86, 90)
-HORN = [(104, 74, 44), (170, 138, 90), (226, 204, 154)]
+HORN = [(76, 55, 35), (112, 91, 61), (144, 126, 94)]           # matte since 2026-12-27, like the horns of the kit (veyrath_matte.py)
 S = 6                       # drawing samples a cell
 
 # wrist, then palm outline points, then fingers: [knuckle, joint, talon root, talon tip], cells; the far ones first

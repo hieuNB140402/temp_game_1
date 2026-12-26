@@ -49,6 +49,7 @@ func _shoot(dir: String, hero: String, sid: String, tint: Color) -> void:
 	var fsm: BattleFSM = sc.get_node("BattleFSM") as BattleFSM
 	fsm.hero_data["skillIds"] = [sid]
 	fsm.enemy_max_hp = 9000; fsm.enemy_hp = 9000
+	fsm.force_crit_override = 0   # a critical blow holds the fight for 0.1 s: the frames of calm_spec.py would drift
 	var g: int = 0
 	while fsm.current_state != BattleFSM.State.PLAYER_DECISION and g < 600: await process_frame; g += 1
 	for n: String in ["Background", "ArenaBackdrop", "ArenaFloor", "BattleAtmosphere"]: (sc.get_node(n) as CanvasItem).visible = false
@@ -57,7 +58,9 @@ func _shoot(dir: String, hero: String, sid: String, tint: Color) -> void:
 	for n: Node in sc.find_children("*", "CanvasLayer", true, false): (n as CanvasLayer).visible = false
 	if fsm.karma != null:
 		fsm.karma.engrave(5); fsm.player_hp = int(fsm.player_max_hp * 0.5)
-	for i: int in range(40): await process_frame   # past "YOUR TURN"
+	g = 0
+	while g < 400 and (UnitEntrance.of(sc.get_node("HeroActor")) != null or UnitEntrance.of(sc.get_node("EnemyActor")) != null): await process_frame; g += 1
+	for i: int in range(120): await process_frame   # past "YOUR TURN" and the stones and dust of the enemy's entrance
 	fsm._set_player_ap(fsm.player_max_ap)
 	var ha: Node2D = sc.get_node("HeroActor") as Node2D
 	var ea: Node2D = sc.get_node("EnemyActor") as Node2D
@@ -66,7 +69,7 @@ func _shoot(dir: String, hero: String, sid: String, tint: Color) -> void:
 	var ok: bool = fsm.submit_player_action(sid)
 	print(sid, " ", ok, " ", ha.global_position, " ", ea.global_position)
 	var solo: bool = OS.get_environment("SOLO") == "1"   # the effects alone, without the hero
-	for i: int in range(100):
+	for i: int in range(150):
 		if ea.call("rig_view") != null: (ea.call("rig_view") as CanvasItem).visible = false   # one figure at most in a picture
 		if solo and ha.call("rig_view") != null: (ha.call("rig_view") as CanvasItem).visible = false
 		await process_frame

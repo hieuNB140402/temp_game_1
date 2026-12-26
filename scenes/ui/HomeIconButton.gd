@@ -52,19 +52,7 @@ func _ready() -> void:
 	sub_label.visible = false
 	UiKit.style_label(sub_label, maxi(16, font_size - 4), UiKit.GOLD, 4)
 	words.add_child(sub_label)
-	dot = TextureRect.new()
-	dot.texture = UiKit.dot_texture()
-	dot.texture_filter = UiKit.ICON_FILTER
-	dot.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	dot.custom_minimum_size = Vector2(36.0, 36.0)
-	dot.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	dot.offset_left = -40.0
-	dot.offset_top = 4.0
-	dot.offset_right = -4.0
-	dot.offset_bottom = 40.0
-	dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	dot.visible = false
-	add_child(dot)
+	dot = RedDot.on(self, false)
 
 
 func set_selected(on: bool) -> void:

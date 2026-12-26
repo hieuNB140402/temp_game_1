@@ -73,6 +73,7 @@ func _initialize() -> void:
 	test_placement()
 	test_flurry_bleed()
 	test_roar_daze()
+	test_pull()
 	if fsm != null: fsm.queue_free()
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://vaelor_test_tmp.dat"))
 	print("VAELORTEST pass=%d fail=%d" % [ok, bad])
@@ -144,3 +145,33 @@ func test_roar_daze() -> void:
 	fresh()
 	var r: Array = turn("atk_vaelor_roar", ["NONE", "DODGE", "NONE"])
 	chk("a ring dodged: no Daze", r.size() == 1 and str(r[0]).ends_with("DODGE") and has("DAZE") == 0)
+
+
+## Task 20.182, "the pull of the Rift": what bursts out of the hero waits for the hit, the torn floor comes after an early dodge too, the code and
+## the sheets agree on how fast the abyss runs and when the stones strike, and no fire is left in his attacks.
+func test_pull() -> void:
+	fresh()
+	var out: Dictionary = {"atk_cleave_1": "crush_l", "atk_flurry_1": "crush_s", "atk_flurry_2": "crush_s", "atk_flurry_3": "claw_shut", "atk_flurry_4": "void_out"}
+	var dir: String = "res://assets/sprites/vfx/enemy_vaelor/"
+	for a: Variant in fsm.enemy_data.get("attacks", []):
+		for h: Variant in (a as Dictionary)["hits"] as Array:
+			var hit: Dictionary = h as Dictionary
+			var clip: String = str(hit["clip"])
+			var rows: Dictionary = {}
+			for r: Variant in hit["fx"] as Array:
+				if (r as Dictionary).has("id"): rows[str((r as Dictionary)["id"]).get_file()] = r
+			for n: String in rows: chk("%s: the sheet of %s is there" % [clip, n], FileAccess.file_exists(dir + n + "/sheet.json"))
+			if out.has(clip): chk("%s: %s waits for a hit" % [clip, out[clip]], rows.has(out[clip]) and str((rows[out[clip]] as Dictionary).get("on", "")) == "HIT")
+			if clip == "atk_cleave_1": chk("the slabs come after an early dodge too", bool((rows["slab_rip_back"] as Dictionary).get("stays", false)) and bool((rows["slab_rip_front"] as Dictionary).get("stays", false)))
+			if hit.has("ring"): chk("%s: he breathes in before it leaves his mouth" % clip, float((rows["roar_draw"] as Dictionary)["t"]) < float((hit["ring"] as Dictionary)["born"]))
+	var gulf: Dictionary = _sheet("abyssal_fissure")
+	chk("the abyss reaches the hero while its sheet runs", (gulf["frames"] as Array).size() / 60.0 > 90.0 / VaelorRiftFx.RUN)
+	chk("the stones have frames left when they strike", (_sheet("abyssal_spike_s_back")["frames"] as Array).size() > VaelorRiftFx.STRIKE_FRAME + 20)
+	for n: String in ["gravity_arc", "rain_rise", "rain_claw", "slab_rip_back", "crush_l", "void_out", "abyssal_fissure", "abyssal_swell_s_front", "abyssal_spike_l_back", "roar_ring_m_front", "lava_drag"]:
+		var fire: Array = ((_sheet(n)["meta"] as Dictionary)["palette"] as Array).filter(func(c: Variant) -> bool: return Color(str(c)).r > Color(str(c)).b + 0.25)
+		chk("%s: no fire in it %s" % [n, str(fire)], fire.is_empty())
+	for n: String in ["lava_rip", "lava_pierce"]: chk("%s: the old sheet is gone" % n, not DirAccess.dir_exists_absolute(dir + n))
+
+
+func _sheet(n: String) -> Dictionary:
+	return JSON.parse_string(FileAccess.get_file_as_string("res://assets/sprites/vfx/enemy_vaelor/%s/sheet.json" % n)) as Dictionary

@@ -48,6 +48,8 @@ def validate_bounty(doc: Dict[str, Any], icons: set, enemy_ids: set, errors: Lis
             errors.append(f"{tc} conditions must be an integer 1..3")
         if not _num(t.get("rewardMult"), 0.1, 5.0):
             errors.append(f"{tc} rewardMult must be 0.1..5")
+        if not isinstance(t.get("hellEmber", 0), int) or not 0 <= t.get("hellEmber", 0) <= 50:
+            errors.append(f"{tc} hellEmber must be a whole number 0..50")
         if "gems" in t and not (isinstance(t["gems"], int) and 0 <= t["gems"] <= 500):
             errors.append(f"{tc} gems must be an integer 0..500")
         if not HEX.match(str(t.get("color", ""))):

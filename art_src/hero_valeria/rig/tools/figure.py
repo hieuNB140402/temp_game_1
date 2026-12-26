@@ -9,6 +9,7 @@ from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).parent))
 import edits  # noqa: E402
+import small_head  # noqa: E402
 import sword  # noqa: E402
 from cells64 import OX, OY  # noqa: E402
 from cut_plan import CUT, DROP  # noqa: E402
@@ -119,6 +120,9 @@ def build(folder, dark):
     heads = {f: paint(full["head"].copy(), runs, edits.PAL[form]) for f, runs in edits.FACES[form].items()}
     for f, (slot, base, runs) in edits.KNEEL.items():
         heads[f] = paint({"cut": parts, "full": full}[base][slot].copy() if base else np.zeros_like(full[slot]), runs, edits.PAL[form])
+    for d in (parts, full, heads):   # the head, once everything under and over it is drawn
+        for n in d:
+            if small_head.member(n): d[n] = small_head.shrink(d[n], n.startswith("head"), LINE[dark])
     # the light that runs up the blade: her steel flashes, the corrupted cracks burn
     steel = full["blade"]; on = steel[..., 3] > 0; yy, xx = np.mgrid[:H, :W]; along = ((xx - OX) - (yy - OY)) - 12; c = steel[..., :3].astype(int)
     lit = on & (along > 3) & ((c[..., 0] > c[..., 1] + 80) if dark else (c.min(2) > 75))
@@ -133,6 +137,9 @@ def build(folder, dark):
         heads[lit_all] = gold
         for k in range(1, 7):   # the light on its way up from the hilt: a white front, the colour behind it, bare steel ahead; the last two are the full blade shimmering
             g = steel.copy(); top = 4 + 13 * k if k < 5 else 99; m = up & (along <= top); g[m] = gold[m]; front = lit & (abs(along - (top if k < 5 else (16, 42)[k - 5])) <= (3 if k < 5 else 5)); g[front, :3] = rim_c; heads[lit_step % k] = g
+    heads["blade_away"] = np.zeros_like(steel)   # out of her hands: the sword is drawn by the effects (brk_spear)
+    for n, of in (("blade_sunk", "blade"), ("blade_sunk_gold", "blade_gold"), ("blade_deep", "blade"), ("blade_deep_red", "blade_red")):   # Iron Breaker: driven into him, the end of the blade is not to be seen
+        g = (steel if of == "blade" else heads[of]).copy(); g[on & (along > (12 if "deep" in n else 28))] = 0; heads[n] = g
     return a, full, heads, int((a != b).any(2).sum())
 
 

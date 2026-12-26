@@ -1,4 +1,4 @@
-"""The Sunpiercer's attacks for data/enemies.json (wire.py). t: s from the impact; the clips are in rig/tools/archer_attacks.py, the sheets in fx/."""
+"""OLD since Task 20.183 (the effect rows are wire_fx.py's now; the numbers still hold). The Sunpiercer's attacks for data/enemies.json (wire.py). t: s from the impact; the clips are in rig/tools/archer_attacks.py, the sheets in fx/."""
 V = "res://assets/sprites/vfx/enemy_sunpiercer/"; PX = 4.96
 
 

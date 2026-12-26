@@ -134,17 +134,6 @@ static func relief() -> Dictionary: return _ints(_sec("upgrade").get("relief", {
 
 
 # ---- Stage run ----
-## The chance of one gear roll after a stage victory: the stage's rewards.equipmentDropChance, else stageRun.gearRollChance.
-static func gear_roll_chance(stage_data: Dictionary) -> float:
-	var rewards: Dictionary = stage_data.get("rewards", {}) as Dictionary
-	return clampf(float(rewards.get("equipmentDropChance", _sec("stageRun").get("gearRollChance", 0.0))), 0.0, 1.0)
-
-
-## How many times a stage victory rolls that chance: stageRun.bossGearRolls on an isBoss stage, else once.
-static func gear_rolls(stage_data: Dictionary) -> int:
-	return maxi(1, int(_sec("stageRun").get("bossGearRolls", 1))) if bool(stage_data.get("isBoss", false)) else 1
-
-
 static func elite_stones() -> int: return int(_sec("stageRun").get("eliteStones", 0))
 
 

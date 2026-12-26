@@ -1,10 +1,8 @@
 """Vaelor's weapon trails, painted from the rig itself: python -I trail.py <rig dir> <out dir> [names]
 Every frame (60 fps) shows where the edge has been in the last moments, so the trail sits on the blade whatever the clip does. One cell = 4 rig px.
 Pivot = the rig point "base" (on the stones under him). Frame 0 is LEAD s before the blow. Run it again after changing a clip.
-  gravity_arc  Gravity Cleave: out of the floor behind him, up through the hero, over his own head
-  rain_rise / rain_fall  Red Blade Rain 1 and 2: the sweep out of the floor, the drop from overhead
-  enter_arc              he comes in: the greatsword down from behind his head into the crack
-  rain_claw              Red Blade Rain 3: four talons straight down (void violet)"""
+His attacks are drawn by pull.py since Task 20.182; what is left here:
+  enter_arc    he comes in: the greatsword down from behind his head into the crack"""
 import json
 import math
 import sys
@@ -103,10 +101,4 @@ def trail(name: str, clip_id: str, edge: tuple, t0: float, t1: float, lead: floa
 
 
 BLADE = (("edge", 1.0), ("edge", 0.68))
-trail("gravity_arc", "atk_cleave_1", BLADE, -0.075, 0.1, 0.08, LAVA, 0.22, 5, 34)
-trail("rain_rise", "atk_flurry_1", BLADE, -0.06, 0.06, 0.07, LAVA, 0.18, 7, 22)
-trail("rain_fall", "atk_flurry_2", BLADE, -0.07, 0.035, 0.08, LAVA, 0.18, 9, 26)
-VOID = [(44, 14, 70), (122, 44, 182), (206, 128, 246), (250, 236, 255)]
-TALONS = [(("claw", r, o), ("claw", r - 0.27, o)) for r, o in ((2.15, -16), (1.72, -4), (1.29, 6), (0.86, 16))]
-trail("rain_claw", "atk_flurry_3", TALONS, -0.06, 0.045, 0.06, VOID, 0.2, 13, 18)
 trail("enter_arc", "enter", BLADE, -0.09, 0.0, 0.1, LAVA, 0.2, 15, 34, hit=0.95)

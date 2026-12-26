@@ -112,6 +112,11 @@ func test_data() -> void:
 	chk("every effect sheet and rig point exists", sheets_ok and points_ok)
 	var raw: String = JSON.stringify(rig) + JSON.stringify(e) + FileAccess.get_file_as_string("res://data/karma_fx.json")   # there: how it comes in
 	var idle_sheets: Array = Array(DirAccess.get_directories_at("res://assets/sprites/vfx/" + ID)).filter(func(n: String) -> bool: return not raw.contains(n))
+	var wounds: Array = []
+	for a: Variant in e["attacks"]:
+		for h: Variant in (a as Dictionary)["hits"]:
+			wounds.append_array((h as Dictionary)["fx"].filter(func(r: Variant) -> bool: return str((r as Dictionary).get("id", "")).contains("wound")))
+	chk("what bleeds out of the hero waits for the hit (%d)" % wounds.size(), wounds.size() == 6 and wounds.all(func(r: Variant) -> bool: return str((r as Dictionary).get("on", "")) == "HIT"))
 	chk("no sheet in its folder is unused (FxWarm opens them all) %s" % str(idle_sheets), idle_sheets.is_empty())
 	chk("the states are there", ["idle", "hurt", "stagger", "stunned", "hurt_stunned", "recover", "defeated"].all(func(n: String) -> bool: return anims.has(n)))
 	chk("the hero's pixel: display 0.8271, a 6 px grid, the whole figure on it", is_equal_approx(float(rig.get("display", 0.0)), 0.8271) and int(rig.get("grid", 0)) == 6 and bool(rig.get("snap", false)))
@@ -124,7 +129,7 @@ func test_words() -> void:
 	var clips: Dictionary = snd.get("clips", {}) as Dictionary
 	chk("every clip but the still ones has sounds", ["atk_loose_1", "atk_loose_2", "atk_fitting", "atk_filled_1", "atk_filled_2", "atk_filled_3", "hurt", "hurt_stunned", "stagger", "recover", "defeated"].all(func(c: String) -> bool: return clips.has(c)))
 	var events: Dictionary = snd.get("events", {}) as Dictionary
-	chk("so has a cut that lands, and one that goes through", events.has("bloodCut") and events.has("bloodThrough"))
+	chk("so has each kind of blow it lands, and blood on a shield", ["bloodCut", "bloodTorn", "bloodThrough", "bloodGreat", "bloodChop", "bloodSpat"].all(func(k: String) -> bool: return events.has(k)))
 	var table: Dictionary = _json("res://data/i18n/vi_archive.json")
 	var parts: Array = (ArchiveBook.monster(ID) as Dictionary).get("parts", []) as Array
 	chk("its ARCHIVE page: three parts, all in Vietnamese, and a portrait", parts.size() == 3 and parts.all(func(p: Variant) -> bool:
@@ -188,7 +193,7 @@ func test_scene() -> void:
 	root.get_node("EventBus").connect("enemy_passive", func(kind: String, _v: int) -> void: heard[kind] = int(heard.get(kind, 0)) + 1)
 	var walk: Vector2 = await _watch(f, foe, FILLED)
 	chk("it does not leave its place while the knight of blood fights (%.0f to %.0f px)" % [walk.x - home, walk.y - home], walk.y - walk.x < 40.0)
-	chk("two cuts land, then the chop goes through (%s)" % str(heard), int(heard.get("blood_cut", 0)) == 2 and int(heard.get("blood_through", 0)) == 1)
+	chk("the giant cuts twice, then chops (%s)" % str(heard), int(heard.get("blood_great", 0)) == 2 and int(heard.get("blood_chop", 0)) == 1)
 	walk = await _watch(f, foe, LOOSE)
 	chk("it walks in to throw its arm (%.0f px)" % (home - walk.x), home - walk.x > 100.0)
 	chk("and it stands at home afterwards, with both its arms", absf(foe.position.x - home) < 3.0 and _arm_scale(foe) > 0.9)

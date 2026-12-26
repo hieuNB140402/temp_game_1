@@ -72,6 +72,7 @@ Optional fields on a `skills.json` entry (all resolved by `SkillEffects`, never 
 ### Every blow by itself (`HitChain.gd`, 2026-12-25)
 - `BattleFSM` steps the chain on the clip's clock (`PlayerActionResolver.resolve` runs it at once, for sims and tests). Blow i lands at `hitMs[i]`; the turn holds until the last one + 250 ms. One `hits` or none: everything at `impactMs`, as before.
 - Settled at the first blow and shared out: the skill's bonuses and what it spends. Per blow: its share of the damage and Break (the parts add up), its critical roll (`forceCrit`: all of them), the enemy's shield layers, Stagger and Guard as they stand, gear that waits for low HP or a Stagger.
+- `hitShare` (a list as long as `hits`, whole numbers) shares a skill's damage and Break unevenly: blow i does `share[i] / sum` of the total. Without it the blows are equal. `HitChain`, `SkillFacts.estimate` and `SkillDetail` read it; the validator checks the length.
 - `firstHit` (a multiplier in the shaped skill) is for what is promised to "the next hit": the Perfect milestone at 3, the Karma Brand. "The next skill" goes into `damageMultiplier`.
 - After the last blow: statuses, AP, wards, marks, the lifesteal (one heal), EXECUTE's kill, a phase change with its new shield. An enemy at 0 HP stays up until then; the blows left show their number and take nothing.
 - `player_hit_landed` once a blow, `player_action_impact` once a skill. The hero's critical blow holds the battle scene (`HitNumbers.hold`, `PROCESS_MODE_DISABLED`), so clock, clips and effects stop together.

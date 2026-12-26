@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Sounds of the Kobold Mage: a small, spiteful throat with something large behind it, and a fire that is alive. He mutters, the flame is drawn into the staff out of a
 hole in the world, leaves with a rush and opens on the hero with a growl (never struck like a drum, never swelling again like a bubble).
+His two spells (Task 20.182) are coal from the burner: the draught of a furnace, coal ground together, coal that breaks with fire opening in it and drops. Little above 3 kHz.
 Recordings and tools: beast_kit.py.
 
   python3 tools/audio/synth_kobold.py <out folder> [cue id ...]     (needs numpy and GStreamer)
@@ -48,6 +49,24 @@ def burst(L, r, size):
     return bare(o, 3.2, 0.6)
 
 
+def draught(L, r, a=0.1, pitch=0.7, hi=2600):
+    """The breath of a furnace: a broad, low fire that pulls, uneven, without hiss."""
+    f = fit(np.concatenate([take(157616, a, a + 1.0, pitch, 240, hi, 0.05, 0.15), take(260555, 0.1, 0.9, pitch, 220, hi, 0.05, 0.15)]), L)
+    low = fit(take(186932, 0.2, 1.4, pitch, 60, 240, 0.05, 0.2), L); return level(level(level(f) + 0.45 * level(low)) * grain(L, r, 6, 19, 0.45))
+
+
+def coals(L, r, tau=0.2, a=0.6, pitch=0.7):
+    """Pieces of coal dropping and rolling: thick, dry, many, never one clean knock."""
+    x = level(fit(take(DEBRIS, a, a + L * pitch + 0.05, pitch, 160, 3400, 0.01, 0.1), L)) + 0.7 * level(fit(take(109360, 0.9 + a * 0.3, 0.9 + a * 0.3 + L * 0.6 + 0.05, 0.62, 110, 2600, 0.01, 0.1), L))
+    return level(x) * np.exp(-np.arange(N(L)) / 44100 / tau)
+
+
+def breaks(L, r, size=1.0):
+    """A coal bursts on him: it is crushed (a broad, crumbling stroke, some 0.05 s long), the fire that was in it opens, the pieces drop."""
+    o = np.zeros(N(L)); c = np.zeros(N(0.6)); place(c, shape(take(524312, 0.0, 0.7, 0.82, 180, 3800, 0.003), 0.045 * size, 0.045 * size, 0.003), 0, 1.0); place(c, shape(take(166118, 2.86, 3.3, 0.7, 150, 3200, 0.003), 0.04 * size, 0.05 * size, 0.004), 0, 0.8)
+    place(o, np.tanh(2.0 * c) * 0.7, 0, 1.1); place(o, bloom(fit(take(539972, 0.02, 0.9, 0.62, 70, 3200, 0.004, 0.1), L), 0.03, 0.09 * size, 0.09 * size), 0.012, 1.0); place(o, weight(min(L, 0.5), 1.0 * size), 0.002, 0.55); place(o, coals(L - 0.1, r, 0.16 * size), 0.1, 0.5 * size ** 0.5); return o
+
+
 def build(cid: str, L: float, r) -> np.ndarray:
     o = np.zeros(N(L))
     if cid == "kob_chant":   # he mutters to the staff
@@ -55,26 +74,33 @@ def build(cid: str, L: float, r) -> np.ndarray:
     elif cid == "kob_charge":   # the flame drawn out of the air into the staff
         place(o, back(flame(L, 0.1, 1.0)) * swell(L, L * 0.9, 0.03, 1.8), 0, 1.0)
         place(o, back(under(L, r, 60, 0.7, 0.8)) * swell(L, L * 0.9, 0.04, 1.4), 0, 0.5)
-    elif cid == "kob_cast":   # it leaves: a rush with a growl in it
-        place(o, bloom(flame(L, 0.2, 1.0), 0.02, 0.07, 0.09), 0, 1.0)
-        place(o, take(475135, 0.05, 0.6, 1.1, 110, 3000, 0.015, 0.2), 0, 0.8)
-        place(o, mix.push(L, r, 1.3), 0, 0.6)
-        place(o, haunt(L, 0.05, r, 0.9, 0.12, 0.5), 0, 0.4)
-    elif cid == "kob_orb":   # it hangs in the air and burns, breathing
-        x = flame(L, 0.2, 0.7) * grain(L, r, 5, 14, 0.5) + 0.6 * level(under(L, r, 50, 1.0, 0.9))
-        place(o, x * swell(L, 0.2, 0.3), 0)
-    elif cid == "kob_burst":
-        o = dried(burst(L, r, 1.0), LEAD + 0.16, 0.1)
-    elif cid == "kob_burst_big":   # the comet: the floor goes with it
-        o = burst(L, r, 1.8)
-        place(o, rock(L - LEAD, r, 1.4), LEAD, 0.6)
-        o = dried(o, LEAD + 0.28, 0.14)
-    elif cid == "kob_comet":   # the last one tears loose, larger, and he screeches it on
-        place(o, bloom(flame(L, 0.1, 0.75), 0.03, 0.14, 0.12), 0, 1.0)
-        place(o, take(475135, 0.05, 0.7, 0.8, 80, 2600, 0.02, 0.25), 0, 0.9)
-        place(o, mix.push(L, r, 2.2), 0, 0.7)
-        place(o, voice(0.3, r, SHRIEK, 0.62, (0.8, 0.95), 0.4, 0.3) * swell(0.3, 0.02, 0.15), 0.0, 0.55)
-        o = bare(o, 2.2, 0.75)
+    elif cid == "kob_cast":   # the draught pulls once and throws: a gulp of fire with soot in it, its body where a phone can still play it
+        f = fit(take(260555, 0.05, 0.75, 0.72, 260, 3000, 0.01, 0.12), L); g = fit(take(539972, 0.02, 0.8, 0.6, 240, 2600, 0.01, 0.12), L)
+        place(o, bloom(level(f) + 0.7 * level(g), 0.03, 0.09, 0.08), 0, 1.4)
+        place(o, take(475135, 0.05, 0.6, 0.85, 220, 2600, 0.015, 0.2), 0, 0.9)
+        place(o, mix.push(L, r, 1.0), 0, 0.16)
+    elif cid == "kob_orb":   # coal and soot are wound together out of the air, faster and thicker for 0.55 s; the mass closes with one soft crush, and the seams begin to burn
+        t = np.arange(N(0.62)) / 44100; up = np.clip(t / 0.52, 0, 1) ** 1.8 * np.clip((0.62 - t) / 0.1, 0, 1)
+        grind = level(fit(take(DEBRIS, 0.5, 1.1, 0.85, 200, 3200, 0.02, 0.05), 0.62)) + 0.8 * level(fit(take(222521, 1.4, 2.0, 0.9, 180, 2600, 0.02, 0.05), 0.62))
+        place(o, grind * up, 0, 0.75); place(o, draught(0.62, r, 0.1, 0.8, 2400) * up, 0, 0.55)
+        c = np.zeros(N(0.6)); place(c, shape(take(524312, 0.0, 0.6, 0.6, 130, 2400, 0.02), 0.07, 0.09, 0.02), 0, 1.0); place(c, shape(take(109360, 0.0, 0.8, 0.55, 80, 1900, 0.02), 0.07, 0.1, 0.02), 0, 0.9)
+        place(o, c, 0.5, 0.75)
+        place(o, draught(L - 0.5, r, 0.1, 0.6) * swell(L - 0.5, 0.18, 0.4), 0.5, 0.7)
+    elif cid == "kob_burst":   # the coal meets him LEAD s in
+        place(o, swell(LEAD, LEAD * 0.9, 0.008, 1.6) * draught(LEAD, r, 0.3, 0.9), 0, 0.35)
+        place(o, breaks(L - LEAD, r, 1.0), LEAD, 1.0)
+        o = dried(o, LEAD + 0.3, 0.12)
+    elif cid == "kob_burst_big":   # the whole load: crushed, a wall of fire, and coals that go on dropping and rolling
+        place(o, swell(LEAD, LEAD * 0.9, 0.008, 1.6) * draught(LEAD, r, 0.3, 0.8), 0, 0.4)
+        place(o, breaks(L - LEAD, r, 1.7), LEAD, 1.0)
+        place(o, rock(L - LEAD, r, 1.3), LEAD, 0.45)
+        place(o, breaks(L - LEAD - 0.07, r, 0.9), LEAD + 0.07, 0.5)
+        place(o, coals(L - LEAD - 0.14, r, 0.34, 0.2, 0.6), LEAD + 0.14, 0.75)
+    elif cid == "kob_comet":   # he shrieks it on: the mass cracks through, tears loose 0.1 s in and comes down with all its fire behind it
+        place(o, shape(take(222521, 1.6, 2.2, 0.85, 160, 3000, 0.004), 0.08, 0.07, 0.004), 0.0, 0.9)
+        place(o, shape(take(524312, 0.0, 0.6, 0.7, 160, 3000, 0.003), 0.05, 0.06, 0.003), 0.09, 0.8)
+        x = draught(L - 0.08, r, 0.2, 0.62, 3000); t = np.arange(len(x)) / 44100; place(o, x * (t / t[-1]) ** 0.7 * np.where(t > t[-1] - 0.04, (t[-1] - t) / 0.04, 1), 0.08, 1.2)
+        place(o, voice(0.3, r, SHRIEK, 0.62, (0.8, 0.95), 0.4, 0.3) * swell(0.3, 0.02, 0.15), 0.0, 0.4)
     elif cid == "kob_hurt":
         place(o, voice(L, r, SHRIEK, 0.62, (1.0, 0.72), 0.4, 0.4) * swell(L, 0.01, L * 0.75), 0, 1.0)
         place(o, shape(take(WOOD, 0.18, 0.5, 0.85, 150, 3000), 0.015, 0.03), 0, 0.4)

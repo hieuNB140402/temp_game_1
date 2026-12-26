@@ -44,10 +44,11 @@ def alone(a, sid, frame):
     print(sid, 'laid on frame', best[4], 'shift', best[1:3], 'rest', round(best[0], 2)); return np.roll(best[3], best[1:3], (0, 1))
 
 
-def layer(sid, frame, keep, solo, holes, own=0, back=1.0):
+def layer(sid, frame, keep, solo, holes, own=0, back=1.0, shadow=0):
     a = np.asarray(Image.open('%s/sk_%s/f_%03d.png' % (RAW + ('_solo' if solo else ''), sid, frame)).convert('RGB')).astype(int)
     g = np.median(a[-60:, :200].reshape(-1, 3), 0)   # a dimmed screen has its own black
     m = np.abs(a - g).sum(2) > 7
+    if shadow: m &= a.max(2) > 14   # her shadow on a darkened floor goes
     lab, n = nd.label(nd.binary_dilation(m, iterations=5))   # pieces that nearly touch belong together
     size = nd.sum(m, lab, range(n + 1)); big = size >= keep
     m &= big[lab]
@@ -67,7 +68,7 @@ def cut(img, cx, cy, w, h, tw, th):
 
 def one(job):
     sid, tint = job; sp = SPEC[sid]; keep = sp.get('keep', KEEP)
-    a, m = layer(sid, sp['f'], keep, sp.get('solo'), sp.get('holes', 1500), sp.get('own', 0), sp.get('back', 1.0)); tint = sp.get('tint', tint)
+    a, m = layer(sid, sp['f'], keep, sp.get('solo'), sp.get('holes', 1500), sp.get('own', 0), sp.get('back', 1.0), sp.get('shadow', 0)); tint = sp.get('tint', tint)
     ys, xs = np.nonzero(m); x0, x1 = np.percentile(xs, [.3, 99.7]); y0, y1 = np.percentile(ys, [.3, 99.7])
     big = sp.get('big') or ((x0 + x1) / 2, (y0 + y1) / 2, min(860, max(340, max(x1 - x0, y1 - y0) * 1.12)))
     sm = sp.get('small') or (big[0], big[1], min(1000, max(big[2] * 1.02, min(y1 - y0, big[2]) * 1.35)))

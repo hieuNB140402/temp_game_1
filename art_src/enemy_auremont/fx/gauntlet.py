@@ -5,12 +5,12 @@ import math
 import numpy as np
 from PIL import Image, ImageDraw
 
-from kit import FIRE, INK, RED, WINE
+INK, WINE, RED, FIRE = (20, 12, 10), (102, 62, 20), (212, 160, 52), (255, 240, 180)      # cast in the king's gold (aurum.py)
 
 W, H, CX, CY = 132, 112, 62, 98
-D, M, L, HI = (27, 22, 27), (51, 43, 48), (88, 75, 74), (136, 118, 106)      # his armour, dark to lit
-LD, LM, LL = (30, 17, 20), (52, 28, 30), (78, 44, 40)                          # the leather inside the glove
-TR, TH = (120, 84, 48), (182, 136, 78)                                          # worn gold
+D, M, L, HI = (62, 36, 15), (118, 74, 22), (186, 130, 38), (246, 214, 112)      # gold, dark to lit
+LD, LM, LL = (34, 16, 15), (60, 27, 22), (92, 46, 32)                          # the leather inside the glove
+TR, TH = (246, 214, 112), (255, 248, 212)                                       # its edges, polished
 FINGERS = [(-13.2, -3.4, 0.84, -9, 0.90), (-4.7, -0.6, 1.02, -3, 1.0), (4.3, -0.2, 1.08, 2, 1.0), (12.6, -2.6, 0.92, 9, 0.92)]      # knuckle (u, v), length, spread, thickness: little finger to forefinger... mirrored by Place
 SEGS = (15.5, 12.0, 10.5)
 

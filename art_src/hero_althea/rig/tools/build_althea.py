@@ -17,9 +17,11 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).parent))
 import althea_anims  # noqa: E402
 import althea_arms  # noqa: E402
+import althea_gown  # noqa: E402
 
 SRC, OUT = Path(sys.argv[1]), Path(sys.argv[2])
 G, DISPLAY, OX, OY, SIZE = 6, 0.7278, 32 * 6, 32 * 6, 144 * 6      # shown at 0.88 of the pixel the other heroes have: her body is as tall as theirs, the tip of the hat stands above
+PAD = 12               # empty cells round a waving cloth
 FLOOR_ART = 77.0       # the soles' last row (76) ends here
 
 
@@ -90,13 +92,39 @@ def main():
     for bone, slot in (("arm_l_hand", "s_arm_l_forearm_hand"), ("cinderfire", "s_cinderfire")):
         add(slot + "_none", bone, pos[bone])
         swaps.setdefault(slot, [slot]).append(slot + "_none")
+    # the owner's gown (althea_gown): the parts below the waist, the hair and the sparks round the orb come from his picture
+    def laid(name):
+        q = next(q for q in parts if q["name"] == name); im = Image.open(OUT / q["texture"]).convert("RGBA"); im = im.resize((im.width // G, im.height // G), Image.NEAREST)
+        c = Image.new("RGBA", (80, 80)); c.paste(im, (round((q["origin"][0] - OX) / G), round((q["origin"][1] - OY) / G))); return np.asarray(c)
+    gown = np.asarray(Image.open(SRC / "gown/althea_gown_80x80.png").convert("RGBA"))
+    kit80 = np.asarray(Image.open(SRC / "reconstructed/althea_clean_80x80.png").convert("RGBA"))
+    cloth = althea_gown.cut(gown, kit80, laid("hair_back"), laid("staff")); drape = {}
+    def put(name, cells, pad=0):
+        ys, xs = np.nonzero(cells[..., 3]); x0, y0 = int(xs.min()) - pad, int(ys.min())
+        im = Image.new("RGBA", (int(xs.max()) + 1 + pad - x0, int(ys.max()) + 1 + pad - y0)); im.paste(Image.fromarray(cells), (-x0, -y0))
+        im.resize((im.width * G, im.height * G), Image.NEAREST).save(OUT / (name + ".png"))
+        return to_rig(x0, y0), x0
+    sparks = Image.fromarray(cloth.pop("sparks"))
+    for key in ("s_staff_orb", "s_staff_orb_bright"):
+        c = sparks.copy(); c.alpha_composite(Image.fromarray(laid(key)))
+        q = next(q for q in parts if q["name"] == key); q["origin"], _ = put(key, np.asarray(c)); q["texture"] = key + ".png"
+    for name, cells in cloth.items():
+        pad = PAD if name in althea_gown.HANG else 0
+        o, x0 = put(name, cells, pad)
+        q = next((q for q in parts if q["name"] == name), None)
+        if q is None: q = {"name": name, "z": 1, "parent": "hips", "pivot": to_rig(41, 42)}; parts.append(q)
+        q.update(texture=name + ".png", origin=o)
+        if name in althea_gown.HANG: drape[name] = dict(althea_gown.HANG[name], mid=41 - x0)
+        for side in ("front", "back"):
+            if name == "leg_%s_upper" % side: q["pivot"] = to_rig(*althea_gown.HIP[side])
+            if name == "leg_%s_lower" % side: q["pivot"] = to_rig(*althea_gown.KNEE[side])
+    next(q for q in parts if q["name"] == "skirt_back")["texture"] = "_empty.png"
     add("fx_shield", "hips", (62, 42), None, (0, 0), 26)    # nothing to see: the parry's shield is drawn on it, in front of her and of the enemy's blade
-    rest = Image.new("RGBA", (80, 80))
-    for _, (im, o) in sorted(stack, key=lambda s: s[0]):
-        rest.alpha_composite(im, (int(o[0]), int(o[1])))
-    ref = np.asarray(Image.open(SRC / "reconstructed/althea_clean_80x80.png").convert("RGBA")).astype(int)
-    a = np.asarray(rest).astype(int)
-    print("rest pose vs althea_clean_80x80.png: %d px off" % int(((a[..., 3] != ref[..., 3]) | ((ref[..., 3] > 0) & (np.abs(a - ref).max(-1) > 0))).sum()))
+    rest, off = Image.new("RGBA", (80, 80)), {v for k in swaps.values() for v in k[1:]}
+    for q in sorted((q for q in parts if q["name"] not in off and q["texture"] != "_empty.png"), key=lambda q: q["z"]):
+        rest.alpha_composite(Image.fromarray(laid(q["name"])))
+    a, ref = np.asarray(rest).astype(int), gown.astype(int); bad = (a[..., 3] > 0) != (ref[..., 3] > 0); far = (a[..., 3] > 0) & (ref[..., 3] > 0) & (np.abs(a - ref).sum(-1) > 90)
+    print("rest pose vs the owner's picture: %d cells of outline, %d of colour off" % (bad.sum(), far.sum()), [(int(x), int(y)) for y, x in np.argwhere(bad | far)][:40])
     rest.save(OUT / "_rest_art.png")
     ground = [round(c * DISPLAY, 4) for c in to_rig(pos["root"][0], FLOOR_ART)]
     sockets = {}
@@ -105,9 +133,11 @@ def main():
             sockets[k] = [s["bone"], [s["local_px"][0] * G, s["local_px"][1] * G]]
     rig = {"size": SIZE, "scale": round(DISPLAY, 6), "filter": "linear", "grid": G, "offset": [-ground[0], -ground[1]], "ground": ground,
            "ranged": True, "counter_air": {"height": 340, "leave": 0.66, "home": 0.98}, "enter": {"hidden": 0.8}, "parry_front": True, "ghost": "#54128Ab0", "swaps": swaps, "ash": {"edge": kit["animations"]["die"]["dissolve_effect"]["edge_colors"], "top": to_rig(0, 0)[1], "bottom": to_rig(0, FLOOR_ART)[1]},
-           "fx_points": dict(sockets, contact=["fx_shield", [2 * G, 4 * G]], palm=["arm_l_hand", [3 * G, -2 * G]]), "parts": parts}
+           "fx_points": dict(sockets, contact=["fx_shield", [2 * G, 4 * G]], palm=["arm_l_hand", [3 * G, -2 * G]]), "parts": parts, "drape": drape, "drape_floor": althea_gown.FLOOR}
     althea_anims.setup(kit["animations"], G, {s["name"]: "s_" + s["name"] if "s_" + s["name"] in {p["name"] for p in parts} else s["name"] for s in kit["slots"]})
     rig["anims"] = althea_anims.build()
+    for f in ("skirt_back", "staff_orb", "staff_orb_bright"):           # the kit's own, replaced by the gown and the orb with its sparks
+        (OUT / (f + ".png")).unlink(missing_ok=True)
     (OUT / "rig.json").write_text(json.dumps(rig, indent=1, ensure_ascii=False))
     print("parts", len(parts), "anims", len(rig["anims"]), "ground", ground)
 

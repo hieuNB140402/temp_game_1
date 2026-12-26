@@ -10,7 +10,7 @@ One cell is the hero's pixel (G = 6, display 0.8271). A few blue-black cells at 
 ## Files
 - `rig/tools/gl_pose.py`: the pose solver (its header explains a spec); `gl_anims.py`: idle, states, `enter`; `gl_attacks.py`: the attacks, their ways across and times; `build_gravelayer.py` writes the rig (`"snap": true`).
   The names cut into it come as drawn, awake, in full light and dark: a clip's `hot`.
-- `fx/`: `stone.py` (tones, slabs, dust), `states_fx.py`, one script an attack (`rest.py`, `tamp.py`, `headstone.py`), `cairn.py` (the entrance), `pose.py` (any pose of the rig as clean pixels), `rigpath.py` (where a part is),
+- `fx/`: `stone.py` (tones, slabs, dust), `states_fx.py`, `headstone.py` (the stone itself), and since Task 20.183 `earth.py` with one script an attack (`lay.py`, `ram.py`, `tomb.py`, below), `cairn.py` (the entrance), `pose.py` (any pose of the rig as clean pixels), `rigpath.py` (where a part is),
   `wire.py` (its attacks as data), `pack.py`.
 - `build.sh <python> <work dir> <project>` rebuilds rig and sheets (the same bytes). `tools_port/`: `story.py`, `pools.py`, `port.py` (its lines in the shared files).
 - Sounds: `tools/audio/synth_gravelayer.py`, `gravelayer_cues.json`; every recording was in the project already (`hero_aldric/sound`, `hero_althea/sound`, `enemy_sounds`, `enemy_bloodmail/sound`).
@@ -39,3 +39,10 @@ It opens 1-1 alone, then shares the 41 other normal nodes of chapters 1 to 3 and
 - A normal enemy's death is short (3.5, then 2.5, then 1.8 s).
 - Natural legs: knees always bent, feet planted and near each other, no straight leg spread out in front.
 - The headstone breaks heavily: a second mass under the crack, the force held longer, two large pieces that come down.
+
+## The effects and sounds of its attacks (Task 20.183, approved 2026-12-27)
+The owner had found the wake of its fists like sword blades, the hits white stars and the headstone breaking into spikes. He chose grave earth and heavy stone.
+- `fx/earth.py`: `Solid` is a real block (a convex body cut by planes, seen a little from above) that turns and falls; `Fall` a handful of them, `Grains` thrown earth that lies where it fell, `puffs` dust, `pit` a grave let into the floor, `heap` earth lying.
+- `fx/lay.py`: slabs tip up round the hero, hang a beat and fall flat (0.6 s after the blow, with a second shake), earth covers his feet. `fx/ram.py`: half a grave driven in, then all of it, and the paving hops. `fx/tomb.py`: the stone cracks, holds, parts, and two halves come down.
+- Nothing shines but the names cut into it, faintly. `tools_port/wire_fx.py <project> rest tamp stone` writes the rows (after `fx/wire.py`, whose rows are the first ones).
+- Sounds: `tools/audio/synth_gravelayer_skills.py` (`glv_*`): stone dragged on stone, masses, slabs that clap down, running earth. The breath of the dead is gone from its attacks. New events `grave_laid`, `grave_tamped`.

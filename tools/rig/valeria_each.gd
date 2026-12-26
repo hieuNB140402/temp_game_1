@@ -27,11 +27,14 @@ func _each() -> void:
 		await _fight(BUILD)
 		fsm.hero_data["skillIds"] = ["sk_valeria_" + n, "sk_valeria_awaken"]
 		await _wait_state(BattleFSM.State.PLAYER_DECISION)
-		if OS.has_environment("DARK"):
+		if OS.has_environment("FOE"):   # his entrance over first
+			for i: int in range(220): await process_frame
+		if OS.get_environment("DARK") == "1":
+			for i: int in range(40): await process_frame   # a skill sent in the turn's first frame loses its clip
 			fsm._set_player_ap(9); fsm.submit_player_action("sk_valeria_awaken")
 			for i: int in range(5): await process_frame
 			await _wait_state(BattleFSM.State.PLAYER_DECISION)
-		for i: int in range(40): await process_frame
+		for i: int in range(130): await process_frame   # the entrances' last stones are gone
 		DirAccess.make_dir_recursive_absolute(out + "/" + n); k = 0
 		fsm._set_player_ap(9); fsm.force_crit_override = 0
 		if n == "execute":

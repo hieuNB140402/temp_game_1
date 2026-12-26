@@ -10,7 +10,7 @@ from PIL import Image
 
 N = 30                                   # lengths, root to tip; then the blade
 INK, D, M, L, H_ = (17, 15, 20), (36, 28, 36), (52, 41, 48), (70, 58, 64), (92, 78, 82)
-B0, B1, B2 = (92, 66, 50), (160, 128, 92), (222, 200, 154)
+B0, B1, B2 = (76, 55, 43), (110, 89, 65), (144, 126, 94)
 VEIN, HOT = (132, 34, 120), (232, 96, 206)
 NAMES = ["whip_%02d" % i for i in range(N)] + ["whip_spike"]
 TAIL = ("tail_base", "tail_tip")

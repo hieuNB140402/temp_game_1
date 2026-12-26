@@ -1,4 +1,5 @@
-"""wire.py <enemies.json>: the Black Tide Caller (enemy_eclipse_cantor): writes his attacks"""
+"""wire.py <enemies.json>: the Black Tide Caller (enemy_eclipse_cantor): writes his attacks.
+OLD since Task 20.183: the effects of his attacks were changed in enemies.json itself; running this brings back sheets that are gone."""
 import json,sys
 V="res://assets/sprites/vfx/enemy_eclipse_cantor/"; PX=4.96
 def fx(i,at,t,**k): return dict({"id":V+i,"at":at,"t":t,"px":PX},**k)

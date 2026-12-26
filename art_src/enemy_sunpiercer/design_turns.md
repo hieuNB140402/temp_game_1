@@ -11,7 +11,7 @@ the shoulder, the armpit, the drawing arm and what lay behind the bow are painte
   the elbow slides level behind the shoulder. `aim` turns bow, arrow and arm together. `grab` puts the free hand on the ring in his chest.
 - `archer_anims.py` (idle: legs and pelvis dead still), `archer_states.py` (hurt, stagger, stunned, recover, defeated 3 s), `archer_attacks.py` (the attacks and the points their effects use), `build_archer.py`.
 - `rig/tools/matte.py`: takes the shine off every part at the end of `cut_parts.cut`. `LEVEL` 2 is the approved one; `MATTE=0..3` in the environment shows another (0 = as painted).
-- `fx/`: `fires.py` (his own fires), `states.py`, `death.py`, `shot.py` (arrow and wound), `thread.py` (the burning thread; it holds the display scale, change both), `sun.py` (the sky arrows, the black sun). `pack.py` packs them.
+- `fx/`: `fires.py` (his own fires), `states.py`, `death.py`, `shot.py` (nock, loose, foot), `sun.py` (the fires on the bow), and since Task 20.183 `cinder.py`, `tether.py`, `sunfall.py` (all three attacks, below). `pack.py` packs them.
 - `tools_port/`: `attacks.py` (his attack data), `wire.py` (writes his block of `enemies.json`), `port.py` (how he was put into the game, line by line at anchors).
 - `build.sh` rebuilds rig and sheets. Sounds: `tools/audio/synth_sunpiercer.py`, `sunpiercer_cues.json`. Shots: `tools/rig/archer_*_shot.gd`. The portrait needs `archive_portraits.gd` with DISPLAY 0.70, or its cells are not 4 px.
 
@@ -34,3 +34,13 @@ An arrow says how it ended through an effect `event` (`arrow_burst`, `arrow_ston
 ## His entrance (Task 20.145, approved 2026-12-25)
 Clip `enter`, 1.3 s, `rig/tools/archer_enter.py`: nothing of the rig is seen before `THERE` (0.90 s), until then he is the sheet `enter_ash` (`fx/gather.py <vfx dir> <source dir> <rig dir>`, run by `build.sh`), made from the clip's pose at `THERE`.
 The whirl is `ribbons()`: a turning skin with a front and a back. Drawn as dots it was dust, as lines it was twigs. Its colour is `SOOT`, as dark as his armour (the owner).
+
+## The effects and sounds of his attacks (Task 20.183, approved 2026-12-27)
+Live coal and ash, and a real sun that falls. The owner had found the arrows not arrows, every hit the same smooth burst of flame, and the last sun too small.
+- `fx/cinder.py`: the arrow is a splinter of coal, white at the point, feathers of ash. It goes in, stops in him, the red cracks run out, a quarter of a second later it breaks into coals and ash. Parried, it is split lengthwise.
+- `fx/tether.py` (Homing Shaft): it goes right through him on a live cord, which hangs and smoulders, is torn straight, and brings it back through him from behind into the ring. It holds the display scale (`SHOW`) and reads the clips: draw it again after changing them.
+- `fx/sunfall.py` (Shoot Down the Sun): ash gathers into a dead sun, three arrows tear it, the last one carries the ring of his chest into the hero and the sun is dragged after it. It lands as the HP goes, hit or dodged.
+- `tools_port/wire_fx.py <project> homing sky` writes the rows of those two attacks. All sheets 60 fps (the hanging sun 30), 4.96 pt.
+- **His rule: one arrow for the whole flight.** Before and after the hit it has the same speed, the same angle and the same shape. The rows do it with `past`, `at: cut`, `go` and `until: parry` (spec 04).
+- Sounds: `tools/audio/synth_sunpiercer_skills.py` (`spv_*`): the bow strains, the string cracks, the shaft whistles, a short thud through plate, then the coal splits and patters. New events `arrow_through`, `arrow_drawn`.
+- A first burst of three pointed stars was thrown away: it looked like a comic.

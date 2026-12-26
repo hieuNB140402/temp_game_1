@@ -11,7 +11,7 @@ One sheet of the owner (`source/sheet.png`): six views on the 64 grid, the hero'
 - `rig/tools/bm_pose.py`: the pose solver (its header explains a spec). Hands and feet stay where they are put; elbows bend backwards, knees forwards. `gone(part, a, b)`: a part is not drawn from a to b s, because a sheet shows it somewhere else.
 - `bm_anims.py` (idle), `bm_states.py` (hurt, stagger, stunned, recover, defeated: it falls apart), `bm_attacks.py`, `build_bloodmail.py`.
 - `rig.json` `"snap": true`: the whole figure is shown on one pixel grid of `size / grid` cells (`RigView`, `telegraph_glow.gdshader` `cells`), so turned parts keep clean pixels. Only this rig uses it.
-- `fx/`: `iron.py` (blood as thick as hot iron, and `Armour`: the rig's own parts drawn anywhere), `flesh.py` (what stood inside it, sculpted), `loose.py`, `fitting.py`, `filled.py` (one per move), `states_fx.py`. `pack.py` packs the sheets.
+- `fx/`: `iron.py` (blood as thick as hot iron, and `Armour`: the rig's own parts drawn anywhere), `flesh.py` (what stood inside it, sculpted), `loose.py`, `fitting.py`, `filled.py` (one per move; since Task 20.183 on `gore.py` and `rag.py`, below), `states_fx.py`. `pack.py` packs the sheets.
 - `sound/`: 16 CC0 recordings (README there); `tools/audio/synth_bloodmail.py`, `bloodmail_cues.json`. Shots: `tools/rig/bm_*_shot.gd`.
 - `tools_port/`: `attacks.py` (its attack data), `wire.py`, `port.py`. `build.sh <python> <work dir> <project>` rebuilds rig and sheets.
 
@@ -38,3 +38,12 @@ In 2 and 3 it never leaves its place (`approach` "none"): give such a hit no `"e
 ## It comes in (approved 2026-12-25, Task 20.148)
 1.3 s. Blood runs in along the joints of the floor and stands up as a man; the plates slide in over the stones and close on it from the feet up, the helmet rolls in, the glaive flies into the hand last; the cracks burn twice and dim.
 `rig/tools/bm_enter.py` (`assemble()` carries every part on its own), `fx/enter.py` (`enter_blood`). Its own recordings. Demo `build/demo/entrance/huyet_giap/`.
+
+## The effects and sounds of its attacks (Task 20.183, approved 2026-12-27)
+The owner had found the glaive's wake thick and flat, every hit a cluster of red thorns, and the cords like threads. He chose old altar blood: dark, thick as oil, with weight.
+- `fx/gore.py`: `Ink` melts strokes into one wet body lit from the upper left (no glowing outline); `Fling` throws strands that stretch, neck and break into drops; `Rope` is a hanging rope that sags, whips and drips; `Rubble` is stone and dust; `flash` the white line of a cut.
+- `fx/rag.py`: the glaive's thin torn wake (the Eclipsed Knight's `Rag`, in blood).
+- **Little of it.** Three times he said "bớt máu": three or four thin strands a hit, a few drops, a floor almost clean, one thin rope in A Fitting. Strands must leave the body and break, or they look like branches; thick straight ones look like tubes.
+- The giant is unchanged. Its chop splits the floor and throws stones instead of growing red spikes.
+- `tools_port/wire_fx.py <project> loose fitting filled` writes the effect rows. What bleeds waits for the hit (`"on": "HIT"`); a parry leaves a little on the shield (`arm_spat`).
+- Sounds: `tools/audio/synth_bloodmail_skills.py` (`bmv_*`): empty plates, a glide and a clean cut, wet blood, a heavy tread. New events `blood_torn`, `blood_great`, `blood_chop`, `blood_spat`.

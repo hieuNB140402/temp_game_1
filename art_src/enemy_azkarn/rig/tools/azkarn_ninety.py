@@ -1,4 +1,4 @@
-"""The Ninetieth Beat, 6 blows, from half his HP. He lets go of the ring: it goes up and is the eclipse, as large as the sky. In front of it stands his shadow (fx/ninety.py draws it from these same
+"""The Ninetieth Beat, 6 blows, from half his HP. He lets go of the ring: it goes up and is the eclipse, as large as the sky. In front of it stands his shadow (fx/sun.py draws it from these same
 clips); he swings his scythe to and fro like the weight of a clock, and the shadow with him, on a heart that beats quicker and quicker. Then it stops. He hangs before the black sun with the scythe
 over his head, nothing moves; and he comes down through it. Clock: 0 = the blow lands."""
 from azkarn_solve import clip, from_hit, hours, track

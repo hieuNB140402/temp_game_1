@@ -66,9 +66,9 @@ func _open() -> void:
 
 
 ## This blow's part of the skill, against the enemy as it stands now.
-func _share(first: bool) -> Dictionary:
-	var m: float = float(_skill.get("damageMultiplier", 1.0)) / float(count)
-	if first: m *= float(_skill.get("firstHit", 1.0))   # what is promised to "the next hit" (a Perfect milestone, the Karma Brand); "the next skill" is in every blow
+func _share(i: int) -> Dictionary:
+	var m: float = float(_skill.get("damageMultiplier", 1.0)) * SkillEffects.part(_in, i)
+	if i == 0: m *= float(_skill.get("firstHit", 1.0))   # what is promised to "the next hit" (a Perfect milestone, the Karma Brand); "the next skill" is in every blow
 	if _guarded and not _fsm.affixes.guard_up: m /= 1.0 - clampf(_fsm.affixes.num("GUARD", "cut", 0.6), 0.0, 0.95)   # the Guard broke under an earlier blow
 	var now: float = _fsm.relics.gear.dealt(_fsm, _counter)   # a gear passive that waits for a Stagger or for low HP wakes up in the middle
 	if _dealt > 0.0 and not is_equal_approx(now, _dealt): m *= now / _dealt
@@ -89,7 +89,7 @@ func _blow() -> void:
 	var last: bool = i == count - 1
 	var alive: bool = _fsm.enemy_hp > 0
 	var res: Dictionary = {"damage": 0, "isCrit": false}
-	if _damaging: res = _strike(alive, i == 0)
+	if _damaging: res = _strike(alive, i)
 	if last and bool(_in.get("execution", false)): _fsm.mech.finish_execution(_fsm)   # EXECUTE: an enemy left low dies outright
 	if last: _close(alive)
 	elif alive: _take_break(i)
@@ -99,9 +99,9 @@ func _blow() -> void:
 	if last: _steal()
 
 
-func _strike(alive: bool, first: bool) -> Dictionary:
+func _strike(alive: bool, i: int) -> Dictionary:
 	var layers: int = 0 if bool(_plan.get("ignoreShield", false)) else _fsm.enemy_shield
-	var res: Dictionary = CombatFormula.resolve_skill_hit(_fsm.player_stats, _share(first), _fsm.enemy_data, _fsm.enemy_hp, _fsm.enemy_max_hp, _fsm.enemy_phase, bool(_fsm._stunned["enemy"]), 1 if bool(_plan.get("forceCrit", false)) else _fsm.force_crit_override, layers, _fsm._enemy_p2_ratio)
+	var res: Dictionary = CombatFormula.resolve_skill_hit(_fsm.player_stats, _share(i), _fsm.enemy_data, _fsm.enemy_hp, _fsm.enemy_max_hp, _fsm.enemy_phase, bool(_fsm._stunned["enemy"]), 1 if bool(_plan.get("forceCrit", false)) else _fsm.force_crit_override, layers, _fsm._enemy_p2_ratio)
 	if alive:
 		res = VeyrathFrenzy.absorb(_fsm, res)   # Lá Chắn Hồn Cốt takes the hit before HP
 		_fsm.enemy_hp = int(res["hp"])
@@ -114,7 +114,9 @@ func _strike(alive: bool, first: bool) -> Dictionary:
 ## Blow i's part of the Break: the parts add up to the skill's own number.
 func _take_break(i: int) -> void:
 	var all: int = int(_skill.get("breakDamage", 0))
-	var part: int = roundi(float(all * (i + 1)) / float(count)) - roundi(float(all * i) / float(count))
+	var before: float = 0.0
+	for j: int in i: before += SkillEffects.part(_in, j)
+	var part: int = roundi(float(all) * (before + SkillEffects.part(_in, i))) - roundi(float(all) * before)
 	if part > 0: _fsm._damage_enemy_break(part)
 
 

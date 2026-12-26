@@ -7,7 +7,7 @@ var n: int = 0
 
 
 func _tag() -> String: return "end"
-func _groups() -> Array[String]: return ["campaign", "modes"]
+func _groups() -> Array[String]: return ["campaign", "modes"] if not OS.has_environment("CAMPAIGN") else ["campaign"]
 
 
 func shoot(shot_name: String) -> void:
@@ -54,6 +54,15 @@ func g_campaign() -> void:
 	await _wait(60)
 	shoot("won_doubled")
 	await _clean()
+	last_node(2, 2, "enemy_malvok")   # won before: a little Gold and the experience
+	hud = await fight()
+	kill(hud)
+	await _wait(120)
+	shoot("won_again")
+	(hud.end_screen.find_child("DoubleLootBtn", true, false) as Button).pressed.emit()
+	await _wait(60)
+	shoot("won_again_doubled")
+	await _clean()
 	rich_save()
 	last_node(2, 2, "enemy_malvok")
 	hud = await fight()
@@ -65,6 +74,10 @@ func g_campaign() -> void:
 	hud.fsm.resolve_revive(false)
 	await _wait(110)
 	shoot("lost")
+	Torches.store(); (sm.data["torches"] as Dictionary).merge({"left": 0, "part": 700}, true)
+	(hud.end_screen.find_child("RetryBtn", true, false) as Button).pressed.emit()
+	await _wait(30)
+	shoot("lost_no_torch")
 
 
 func g_modes() -> void:

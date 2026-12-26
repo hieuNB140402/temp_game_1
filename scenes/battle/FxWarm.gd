@@ -78,7 +78,8 @@ static func enemy(enemy_id: String) -> void:
 	var ids: Array[String] = []
 	var dir: String = VFX_DIR + enemy_id
 	if DirAccess.dir_exists_absolute(dir):
-		for d: String in DirAccess.get_directories_at(dir): ids.append(dir + "/" + d)
+		for d: String in DirAccess.get_directories_at(dir):
+			if not d.ends_with("_wide") or RigForm.wide(): ids.append(dir + "/" + d)
 	RigForm.hold("res://assets/sprites/units/%s/rig/rig.json" % enemy_id, true)   # Syzareth: his second state
 	FxFlip.warm(ids)
 

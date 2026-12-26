@@ -24,3 +24,32 @@ func throw_at(serial: int, idx: int, hero: UnitActor, from: Vector2, chest: Vect
 
 func short_of(serial: int, idx: int) -> Vector2:
 	return _blow[2] as Vector2 if _blow.size() == 3 and int(_blow[0]) == serial and int(_blow[1]) == idx else Vector2.ZERO
+
+
+## One arrow from the bow to its end (the Sunpiercer, Task 20.183): "past": s lets a throw fly on for s seconds beyond its place, as fast as before. When the blow is settled and the throw is cut, an "on" effect with
+## "at": "cut" takes over exactly where it was, turned as it was, and "go": s carries it on along the same line at the same speed.
+var cut_at: Vector2 = Vector2.ZERO
+var _way: Vector2 = Vector2.ZERO   # pt a second
+var _turn: float = 0.0
+
+
+static func past(d: Dictionary, pos: Vector2, opts: Dictionary) -> void:
+	var sec: float = float(d.get("past", 0.0))
+	if sec <= 0.0: return
+	var travel: float = float(opts["travel"])
+	opts["to"] = pos + ((opts["to"] as Vector2) - pos) * (travel + sec) / travel
+	opts["travel"] = travel + sec
+	opts["life"] = travel + sec
+
+
+static func mark(spr: Node2D, pos: Vector2, opts: Dictionary) -> void:
+	if spr != null and opts.has("to"): spr.set_meta("way", ((opts["to"] as Vector2) - pos) / float(opts["travel"])); spr.set_meta("turn", float(opts["rot"]))
+
+
+func cut(spr: Node2D) -> void:
+	if spr.has_meta("way"): cut_at = spr.global_position; _way = spr.get_meta("way") as Vector2; _turn = float(spr.get_meta("turn"))
+
+
+func carry(d: Dictionary, pos: Vector2, opts: Dictionary) -> void:
+	opts["rot"] = _turn
+	if d.has("go"): opts["to"] = pos + _way * float(d["go"]); opts["travel"] = float(d["go"]); opts["life"] = float(d["go"])

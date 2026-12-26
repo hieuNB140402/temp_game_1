@@ -59,7 +59,7 @@ func _ready() -> void:
 	_frame.add_child(_head)
 	_purse = VBoxContainer.new()
 	_frame.add_child(_purse)
-	_wallet = CostChip.wallet(_purse, ["gold", "upgradeStones", "gems"])
+	_wallet = CostChip.wallet(_purse, ["gold", "upgradeStones", "hellEmber", "gems"])
 	_frame.resized.connect(_place)
 	refresh()
 

@@ -87,7 +87,7 @@ func setup_unit(new_unit_id: String, is_player_unit: bool, is_boss: bool = false
 			visual_root.scale = Vector2(us if is_player else -us, us)
 	if _rig != null: _rig.queue_free()
 	_rig = RigView.attach(visual_root, base_dir + "rig/rig.json")
-	if _rig != null: _rig.view.material = anim_sprite.material
+	if _rig != null: _rig.view.material = anim_sprite.material; StandLine.place(_rig, unit_id)
 	if _rig != null and not _using_textures:   # a rig-only unit (its own skeleton, no sprites); "display" sizes a rig cut 1:1 from its art
 		placeholder_body.visible = false
 		_using_textures = true

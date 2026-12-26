@@ -135,7 +135,7 @@ static func on_victory(ov: ExpeditionOverlay) -> bool:
 	em.call("record_battle_clear", ov._fsm.player_hp, ov._fsm.player_ap, {}, ov._fsm.mech.execution_kills)
 	var lc: Dictionary = em.get("last_clear") as Dictionary
 	if ov._hud != null: ThemeHelper.set_banner(ov._hud.get("state_banner_bg"), ov._hud.get("state_banner"), "BOUNTY CLAIMED", Color(1.0, 0.88, 0.5), Color(0.78, 0.58, 0.24), true)
-	ov._fly_loot(before, em.call("bag_totals"), 0)
+	ov._fly_loot(before, em.call("bag_totals"), int((lc.get("reward", {}) as Dictionary).get("hellEmber", 0)))
 	VfxKit.later(ov, 1.2, func() -> void: _won(ov, lc))
 	return true
 

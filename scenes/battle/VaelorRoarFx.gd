@@ -1,9 +1,9 @@
 class_name VaelorRoarFx
 extends Node2D
 ## The pieces of Vaelor's Gầm Thét Long Tộc in the battle world (VaelorRoarHud places them). Pixel art, hard edges, no blur:
-##   ring(world, rig, sheet, hero chest, opts)   a thick tube of sound in two sheets, <sheet>_front (its near limb, over the hero) and
-##        <sheet>_back (its far limb, drawn behind the "behind" node: he stands inside the ring), with the furrow of dust it tears along the
-##        floor under it (roar_wake, on the height "floor"). art_src/enemy_vaelor/fx/roar.py. It is born on the mouth and swells there ("grow" s,
+##   ring(world, rig, sheet, hero chest, opts)   a bowed wall of air, dust and stones in two sheets, <sheet>_front (over the hero) and
+##        <sheet>_back (drawn behind the "behind" node: he stands in the middle of it), with the furrow of dust it tears along the
+##        floor under it (roar_wake, on the height "floor"). art_src/enemy_vaelor/fx/pull.py. It is born on the mouth and swells there ("grow" s,
 ##        stage 0 popping from half size: the launch), flies to the hero's chest over "travel" s (stages 1..4 of the sheet, it meets him at the hit).
 ##        Then it waits on him, creeping on, for the defence: burst() (the ring landed) breaks it up on him (stages 5..7); miss() (dodged)
 ##        lets it run on "past" px through where he stood as it breaks up. Neither within WAIT s: it breaks up anyway.
@@ -18,7 +18,8 @@ const RED: Color = Color("ff3b2a")
 const CORE: Color = Color("ffd0a0")
 const DEEP: Color = Color("6a1410")
 const WAKE: String = "res://assets/sprites/vfx/enemy_vaelor/roar_wake"
-const PX: float = 3.31   # Vaelor's art pixel on screen (4 rig px x display 0.8271)
+const PX: float = 3.31   # Vaelor's art pixel on screen (4 rig px x display 0.8271): the rune
+const FX_PX: float = 4.96   # the hero's: his effects
 const WAIT: float = 0.34   # a ring waits this long on the hero for the defence (it resolves up to a dodge window after the impact)
 const CREEP: float = 26.0  # how far it creeps on while it waits (px)
 const GLITCH: String = """shader_type canvas_item;
@@ -195,7 +196,7 @@ func _place() -> void:
 	elif _t < arrive:
 		var v: float = (_t - _grow) / _travel
 		global_position = _from.lerp(_to, v)
-		if _wake == null: _wake = FxFlip.play(get_parent(), WAKE, Vector2(global_position.x, _floor), {"px": PX, "z": 0, "behind": _behind})
+		if _wake == null: _wake = FxFlip.play(get_parent(), WAKE, Vector2(global_position.x, _floor), {"px": FX_PX, "z": 0, "behind": _behind})
 		fi = 1.0 + v * 3.6
 	elif _end < 0.0:
 		if _missed or _t >= arrive + WAIT:

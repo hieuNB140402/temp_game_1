@@ -122,7 +122,7 @@ func _shine() -> void:
 
 
 func _turn_to_ash() -> void:
-	_old = _fx("end_sleep", _hud.enemy_actor.global_position, KING_PX, 2)
+	_old = _fx("end_sleep", _hud.enemy_actor.global_position + StandLine.drop(_hud.enemy_actor.unit_id, 1.16), KING_PX, 2)
 	_hud.enemy_actor.visual_root.modulate.a = 0.0
 
 

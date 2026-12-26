@@ -5,6 +5,8 @@
   python3 tools/audio/synth_aldric.py <out folder> [cue id ...]     (needs numpy and GStreamer)
   then  python3 tools/audio/wire_cues.py wire <out folder> --manifest tools/audio/aldric_cues.json
 
+Since Task 20.178 only 14 of these are still in the game: his parry, his entrance and the cutscenes. His moves are synth_aldric_skills.py: do not wire aldric_cues.json again.
+
 The owner's taste: deep, heavy, bursting, dry. Steel is short and dull (it never rings), a cut ends softly, a blow has one stroke and no hall behind it.
 Deterministic.
 """

@@ -46,6 +46,7 @@ static func estimate(fsm: BattleFSM, sk: Dictionary) -> Dictionary:
 	var k: KarmaCombat = fsm.karma
 	var plan: Dictionary = k.plan(sk, c) if k != null else {}
 	var total: int = 0
+	var each: Array[int] = []
 	var s: Dictionary = sk
 	if not bool(sk.get("noDamage", false)) and float(sk.get("damageMultiplier", 0.0)) > 0.0:
 		s = SkillEffects.prepare(sk, fsm.player_hp, fsm.player_max_hp, fsm.enemy_hp, fsm.enemy_max_hp)
@@ -63,14 +64,15 @@ static func estimate(fsm: BattleFSM, sk: Dictionary) -> Dictionary:
 		if fsm.affixes.guard_up: m *= 1.0 - clampf(fsm.affixes.num("GUARD", "cut", 0.6), 0.0, 0.95)
 		s = RunRules.shape_skill(fsm, s, fsm.skill_cost(sk)).duplicate()
 		var n: int = maxi(1, int(sk.get("hits", 1)))   # each blow is rounded by itself, as it lands (HitChain)
-		s["damageMultiplier"] = float(s.get("damageMultiplier", 1.0)) * m / float(n)
+		s["damageMultiplier"] = float(s.get("damageMultiplier", 1.0)) * m
 		var layers: int = 0 if bool(plan.get("ignoreShield", false)) else fsm.enemy_shield
 		var a_blow: Callable = func(sk_: Dictionary) -> int: return int(CombatFormula.resolve_skill_hit(fsm.player_stats, sk_, fsm.enemy_data, 9999999, fsm.enemy_max_hp, 2, bool(fsm._stunned["enemy"]), 1 if bool(plan.get("forceCrit", false)) else 0, layers, 0.0)["damage"])
-		var one: Dictionary = s.duplicate(); one["damageMultiplier"] = float(s["damageMultiplier"]) * float(s.get("firstHit", 1.0))
-		total = int(a_blow.call(one)) + (n - 1) * int(a_blow.call(s))
+		for i: int in n:
+			var one: Dictionary = s.duplicate(); one["damageMultiplier"] = float(s["damageMultiplier"]) * SkillEffects.part(sk, i) * (float(s.get("firstHit", 1.0)) if i == 0 else 1.0)
+			each.append(int(a_blow.call(one))); total += each[i]
 	if k != null and bool(plan.get("blast", false)):   # Netherworld Step sets every Karma Fire off
 		total += roundi(float(k.stacks) * float(k.cfg.get("blastTrueDmgPerStackAtk", 0.6)) * float(plan.get("blastK", 1.0)) * float(fsm.player_stats["attack"]))
 	if fsm.mech.hero != null: total += fsm.mech.hero.extra_damage(fsm, sk)
 	if total <= 0: return {}
 	var hits: int = maxi(1, int(sk.get("hits", 1)))
-	return {"total": total, "hits": hits, "per_hit": roundi(float(total) / float(hits)), "percent": roundi(100.0 * float(sk.get("damageMultiplier", 0.0)) * float(hits))}
+	return {"total": total, "hits": hits, "per_hit": roundi(float(total) / float(hits)), "each": each, "percent": roundi(100.0 * float(sk.get("damageMultiplier", 0.0)) * float(hits))}

@@ -86,6 +86,10 @@ func test_data() -> void:
 	chk("a normal B enemy, 250 / 38 / 12 / Break 100", str(e.get("tier", "")) == "NORMAL" and str(e.get("rank", "")) == "B" and int(bs["maxHp"]) == 250
 			and int(bs["attack"]) == 38 and int(bs["defense"]) == 12 and int(bs["maxBreakGauge"]) == 100)
 	chk("three attacks", (e["attacks"] as Array).map(func(a: Variant) -> String: return str((a as Dictionary)["id"])) == [LOOSE, BLOOD, FINISH])
+	var named: Dictionary = (load("res://autoload/EnemySfx.gd") as GDScript).get_script_constant_map()["PASSIVE_EVENTS"] as Dictionary   # by path: the autoloads are not there yet when a test is compiled
+	var struck: Array = (e["attacks"] as Array).map(func(a: Variant) -> bool: return ((a as Dictionary)["hits"] as Array).all(func(h: Variant) -> bool:
+		return ((h as Dictionary)["fx"] as Array).any(func(r: Variant) -> bool: return str((r as Dictionary).get("on", "")) == "HIT" and named.has(str((r as Dictionary).get("event", ""))))))
+	chk("every blow that lands is heard on the hero (%s)" % str(struck), struck == [true, true, true])
 	var rig: Dictionary = _json("res://assets/sprites/units/%s/rig/rig.json" % ID)
 	var anims: Dictionary = rig.get("anims", {}) as Dictionary
 	var pts: Dictionary = rig.get("fx_points", {}) as Dictionary

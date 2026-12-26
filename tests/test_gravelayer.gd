@@ -113,6 +113,8 @@ func test_data() -> void:
 	chk("every hit can be parried and dodged", both)
 	chk("no first blow before 1.4 s, 0.7 s and more between two", slow)
 	chk("every clip has a hit time", clips_ok)
+	var struck: Array = (e["attacks"] as Array).map(func(a: Variant) -> bool: return ((a as Dictionary)["hits"] as Array).all(func(h: Variant) -> bool: return ((h as Dictionary)["fx"] as Array).any(func(r: Variant) -> bool: return (r as Dictionary).has("event") and str((r as Dictionary).get("on", "")) == "HIT")))
+	chk("every blow that lands is heard on him (%s)" % str(struck), not struck.has(false))
 	chk("every effect sheet and rig point exists", sheets_ok and points_ok)
 	var raw: String = JSON.stringify(rig) + JSON.stringify(e) + FileAccess.get_file_as_string("res://data/karma_fx.json")
 	var idle_sheets: Array = Array(DirAccess.get_directories_at("res://assets/sprites/vfx/" + ID)).filter(func(n: String) -> bool: return not raw.contains(n))
@@ -129,7 +131,7 @@ func test_words() -> void:
 	chk("every clip but the still ones has sounds", ["enter", "atk_rest_1", "atk_tamp_1", "atk_tamp_2", "atk_stone_1", "hurt", "hurt_stunned", "stagger", "recover", "defeated"].all(func(n: String) -> bool: return clips.has(n)))
 	var events: Dictionary = snd.get("events", {}) as Dictionary
 	var named: Dictionary = (load("res://autoload/EnemySfx.gd") as GDScript).get_script_constant_map()["PASSIVE_EVENTS"] as Dictionary   # by path: the autoloads are not there yet when a test is compiled
-	chk("so has a headstone that breaks, is split or flies past, and the game hands them on", ["stone_break", "stone_split", "stone_past_by"].all(func(n: String) -> bool: return events.has(str(named.get(n, "")))))
+	chk("so has a headstone that breaks, is split or flies past, and the game hands them on", ["stone_break", "stone_split", "stone_past_by", "grave_laid", "grave_tamped"].all(func(n: String) -> bool: return events.has(str(named.get(n, "")))))
 	var table: Dictionary = _json("res://data/i18n/vi_archive.json")
 	var parts: Array = (ArchiveBook.monster(ID) as Dictionary).get("parts", []) as Array
 	chk("its ARCHIVE page: three parts, all in Vietnamese, and a portrait", parts.size() == 3 and parts.all(func(p: Variant) -> bool:

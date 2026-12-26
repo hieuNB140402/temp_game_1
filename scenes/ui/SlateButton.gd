@@ -30,15 +30,7 @@ func setup(text_: String, icon_name: String = "", family: String = "slate", font
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	UiKit.style_label(label, font_size, UiKit.CREAM, 5)
 	hb.add_child(label)
-	_dot = TextureRect.new()
-	_dot.texture = UiKit.dot_texture()
-	_dot.texture_filter = UiKit.ICON_FILTER
-	_dot.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_dot.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	_dot.offset_left = -38.0; _dot.offset_top = 2.0; _dot.offset_right = -2.0; _dot.offset_bottom = 38.0
-	_dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_dot.visible = false
-	add_child(_dot)
+	_dot = RedDot.on(self, false)
 	return self
 
 

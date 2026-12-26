@@ -129,4 +129,4 @@ def cleave_burst():
 
 
 if __name__ == "__main__":
-    drag_sparks(); heavy_step(); cleave_burst()
+    drag_sparks(); heavy_step()          # cleave_burst: molten.py since Task 20.182

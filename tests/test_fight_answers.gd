@@ -156,5 +156,5 @@ func _leaves(eid: String) -> void:
 	ok(current_scene != null and current_scene.name == "MainHome", "%s: Home is open" % eid)
 	ok(heard.is_empty(), "%s: no blow is heard at Home %s" % [eid, heard])
 	ok(on.is_empty(), "%s: nothing of the fight plays on %s" % [eid, on.slice(0, 3)])
-	ok((am._sfx_pool as Array).size() == 8 and (am._sfx_pool as Array).all(func(p: Node) -> bool: return is_instance_valid(p) and p.is_inside_tree()), "%s: the players are whole" % eid)
+	ok((am._sfx_pool as Array).size() == int(am.SFX_POOL_SIZE) and (am._sfx_pool as Array).all(func(p: Node) -> bool: return is_instance_valid(p) and p.is_inside_tree()), "%s: the players are whole" % eid)
 	am._enemy_sfx.play = was

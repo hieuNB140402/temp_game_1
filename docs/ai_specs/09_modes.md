@@ -26,7 +26,7 @@ paid; a missing key is 1.0). Keys, Hell Ember, Relics and gear are untouched. Se
 **The pages before a mode starts (PLAN Task 20.102):** `ScenePage` is the shell of five full pages, each a scene of its own: BACK and title, a line of marks, a backdrop and a free `page` that each lays out in `_lay(size)` whenever the size changes; nothing scrolls. The scenery is `assets/sprites/ui/mode_scenes.png` with `scene_wall`, `scene_crypt` and `scene_floor`, painted by `art_src/ui_modes/scenes.py` (`ScenePage.CELLS` holds the places). What needs more words is told by `tell()` in a `SceneNote`; the phone's Back closes that first. Captures: `tools/rig/prep_shot.gd` (TALL=1 for a long phone).
 
 **The MODES screen (PLAN Task 20.94):** a scrolling page of posters in three groups, TODAY, THIS WEEK and NO LIMIT, the time left on the line of the group. A `ModeTile` is one button: the still poster (`ModePoster`; `art_src/ui_modes/posters.py` paints the sheet), the name, and `set_marks`: the mode's emblem and a number.
-`can_start` false (shut, or nothing left) means a tap only opens `ModeInfoDialog` with the rules, and the +1 MAP offer if there is one. `call_out` hangs the red gem on it. Tiles keep their proportions and follow the width (`set_zoom`). A new mode needs a cell in `ModePoster.CELLS`, a line in `ModesTab.MODES` and a place in a group.
+`can_start` false (shut, or nothing left) means a tap only opens `ModeInfoDialog` with the rules, and the +1 MAP offer if there is one. `call_out` lights its red dot (`RedDot`). Tiles keep their proportions and follow the width (`set_zoom`). A new mode needs a cell in `ModePoster.CELLS`, a line in `ModesTab.MODES` and a place in a group.
 
 ## 1. Shared base
 
@@ -105,7 +105,7 @@ the deepest floor cleared) and `DESCEND`. Greed Dungeon was merged in (its Retre
   Frozen Soul, Void Curse, Blood Sacrifice (never one already in force). From floor 51 Abyssal Surge (+4% tempo) joins every 5
   floors. A floor that brings a rule shows `THE ABYSS DEEPENS: <NAME>` with its description.
 - **Loot per floor**: gold 70 + 8 x floor, stones 3 + 0.25 x floor, x role (NORMAL 1, ELITE 1.6, BOSS 2.5) x (1 + Curses' %);
-  gems ELITE 5 / BOSS 15; Hell Ember ELITE 1 / BOSS 2; ELITE and BOSS floors roll the Relic drop table of that role. Execution kills
+  gems ELITE 5 / BOSS 15; Hell Ember ELITE 1 / BOSS 3 (2 until Task 20.181); ELITE and BOSS floors roll the Relic drop table of that role. Execution kills
   add `killBonusGoldPct`. Loot goes into the run's stretch; it flies into the bag on the strip.
 - **Milestones** (every 5 floors): the stretch is banked (kept even after a fall), then one choice:
   BLESSING (1 of 3, COMMON or better from floor 5, RARE from 15, EPIC from 30), REST (heal 50% Max HP, clear ailments),
@@ -138,6 +138,7 @@ Without the 4-Blessing cap and the Surge, strong builds passed floor 100 in over
   st, ids)`, which keeps the Curses only if `CursedRun.available(ch, st)`.
 - **The run** is the stage's own expedition with the Curses as `RunEffects` (`source` CURSE). The first node calls
   `CURSED EXPEDITION  +N% LOOT` with the Curse names; the strip ends with `[CURSED xN +N%]`.
+- **Cost and pay since Task 20.181:** a Torch, and the small pay of a stage won before (`StagePay`: a tenth of its Gold), times the Curses.
 - **Loot:** the Curses' sum multiplies gold, Upgrade Stones and Hell Ember: the stage reward, the run's bonus loot and the bag
   (`bonus_loot.cursePct`; `CombatFormula.compute_victory_rewards`, `ExpeditionManager.bag_totals`). Gems, keys, gear and
   Relic drops are not multiplied. x2 loot (ad) doubles after the Curses. A defeat loses it all, as in any stage.
@@ -288,7 +289,7 @@ the boss. A trap node costs a strong player 0-1% HP, an average one 2-8%, a weak
   from the start) and RETURN HOME. A kill that misses Headsman or Flawless Form fails the same way. A fall is FALLEN with RETRY.
   Tries are free and unlimited.
 - **Rewards** (`BountyRun.on_clear`, paid at once, each bounty once a day): the highest cleared stage's gold and stones times the
-  tier's `rewardMult` (gold rounded to 10), Hard adds `gems`. The third claim of the day adds `allClear`. A win shows BOUNTY
+  tier's `rewardMult` (gold rounded to 10), each adds its `hellEmber` (2 / 3 / 4, Task 20.181), Hard adds `gems`. The third claim of the day adds `allClear`. A win shows BOUNTY
   CLAIMED with the reward (and `ALL THREE TODAY: ...`), `Bounties today: n/3`, NEXT (the next open bounty, started in place) and
   RETURN HOME. The strip's bag shows the day's earnings.
 - **Save** `bounty`: `day`, `claimed` (indices paid today), `bonus` (all-three paid), `earned` (today's gold, stones, gems),

@@ -31,7 +31,7 @@ func _init(node_name: String, icon: String, title: String) -> void:
 	words.add_child(ArchiveArt.text(title, 24, UiKit.CREAM, false))
 	sub_label = ArchiveArt.text("", 28, UiKit.GOLD, false)
 	words.add_child(sub_label)
-	dot = ArchiveArt.dot(self, false)
+	dot = RedDot.on(self, false)
 
 
 ## The gold face: something waits.

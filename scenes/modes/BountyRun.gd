@@ -10,7 +10,7 @@ extends RefCounted
 ## multiplier (Hard adds gems). All three in a day: `allClear` more. Save `bounty` {day, claimed, bonus, earned, total}.
 ## Spec: docs/ai_specs/09_modes.md.
 
-const LOOT: Array[String] = ["gold", "upgradeStones", "gems", "goldenKeys"]
+const LOOT: Array[String] = ["gold", "upgradeStones", "hellEmber", "gems", "goldenKeys"]
 
 static var _cache_key: String = ""
 static var _cache: Array[Dictionary] = []
@@ -197,7 +197,7 @@ static func _reward(tier: Dictionary, lv: Dictionary) -> Dictionary:
 	var r: Dictionary = lv.get("rewards", {}) as Dictionary
 	var m: float = float(tier.get("rewardMult", 1.0))
 	var out: Dictionary = {"gold": roundi(float(r.get("gold", 0)) * m / 10.0) * 10, "upgradeStones": roundi(float(r.get("upgradeStones", 0)) * m)}
-	if int(tier.get("gems", 0)) > 0: out["gems"] = int(tier["gems"])
+	for k: String in ["hellEmber", "gems"]: if int(tier.get(k, 0)) > 0: out[k] = int(tier[k])
 	return ModePay.scale(out)   # the modes' payout multiplier (economy.json modeRewards): what the poster shows is what is paid
 
 

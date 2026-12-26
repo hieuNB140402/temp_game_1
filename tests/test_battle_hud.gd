@@ -294,6 +294,9 @@ func _initialize() -> void:
 		if not orb.scale.is_equal_approx(Vector2.ONE) or not orb.modulate.is_equal_approx(Color.WHITE): orbs_ok = false
 	chk("AP orbs come back to rest after spending / gaining", orbs_ok)
 	chk("the AP label shows the AP", hud.ap_lbl.text.contains("6"))
+	var all_units: Array = root.get_node("DataManager").get("_enemies").keys() + root.get_node("DataManager").get("_heroes").keys()
+	chk("every fighter has its feet measured (StandLine)", all_units.size() > 20 and all_units.all(func(id: Variant) -> bool: return StandLine.DROP.has(str(id))))
+	chk("both sides stand on one line, their figures let down to it", hud.hero_actor._home_pos.y == hud.enemy_actor._home_pos.y and is_equal_approx(hud.hero_actor.rig_view().position.y, float(StandLine.DROP[hud.hero_actor.unit_id])))
 	print("HUDTEST pass=%d fail=%d" % [ok, bad])
 	sm.save_path = "user://save.dat"
 	quit(1 if bad > 0 else 0)

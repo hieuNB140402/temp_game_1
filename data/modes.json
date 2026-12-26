@@ -83,7 +83,7 @@
       "upgradeStones": [3, 0.25],
       "roleMult": {"NORMAL": 1.0, "ELITE": 1.6, "BOSS": 2.5},
       "gems": {"ELITE": 5, "BOSS": 15},
-      "hellEmber": {"ELITE": 1, "BOSS": 2},
+      "hellEmber": {"ELITE": 1, "BOSS": 3},
       "relicRoll": {"ELITE": "ELITE", "BOSS": "BOSS"}
     },
     "milestone": {"healPct": 0.5, "curseOffers": 2, "maxCurses": 5, "maxBlessings": 4, "blessingRarity": [[5, "COMMON"], [15, "RARE"], [30, "EPIC"]]},
@@ -163,9 +163,9 @@
       {"enemyId": "enemy_azkarn", "after": "4:5", "tier": "HARD", "chance": 0.25, "statScale": 0.85, "without": ["dodge_only", "parry_only", "turns", "hits"]}
     ],
     "tiers": [
-      {"id": "EASY", "name": "Easy", "statScale": 0.8, "conditions": 1, "rewardMult": 1.0, "color": "#8fd48a"},
-      {"id": "MEDIUM", "name": "Medium", "statScale": 0.9, "conditions": 1, "rewardMult": 1.5, "color": "#f2c14e"},
-      {"id": "HARD", "name": "Hard", "statScale": 1.0, "conditions": 2, "rewardMult": 2.0, "gems": 25, "color": "#e8606a"}
+      {"id": "EASY", "name": "Easy", "statScale": 0.8, "conditions": 1, "hellEmber": 2, "rewardMult": 1.0, "color": "#8fd48a"},
+      {"id": "MEDIUM", "name": "Medium", "statScale": 0.9, "conditions": 1, "hellEmber": 3, "rewardMult": 1.5, "color": "#f2c14e"},
+      {"id": "HARD", "name": "Hard", "statScale": 1.0, "conditions": 2, "hellEmber": 4, "rewardMult": 2.0, "gems": 25, "color": "#e8606a"}
     ],
     "traits": [
       {"id": "bt_swift", "epithet": "the Swift", "curse": "cu_hastened", "tint": "#ffd870"},

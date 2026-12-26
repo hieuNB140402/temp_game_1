@@ -1,8 +1,7 @@
 """data/economy.json checks for validate_data.py (Economy.gd, RetentionSystem.gd, InventoryManager.gd; docs/ai_specs/03_data_and_signals.md).
 
 Every economy number that is not in stages / skill_tree / lootboxes / heroes / relics / modes / equipment lives in this file; the game reads it
-through DataManager.get_economy() and tools/sim/economy_sim.py reads the same file. Also: the quests' rewards and the stages'
-equipmentDropChance (the gear roll reads it)."""
+through DataManager.get_economy() and tools/sim/economy_sim.py reads the same file. Also: the quests' rewards."""
 
 from __future__ import annotations
 
@@ -16,7 +15,7 @@ SECTIONS = ("startWallet", "afk", "dailyLogin", "dailyAdOffers", "weeklyAdTiers"
 AFK_KEYS = ("maxSeconds", "goldPerMinBase", "goldPerMinPerStage", "stonesPerMinBase", "stonesPerMinPerStage")
 UPGRADE_KEYS = ("goldPerLevel", "stonesBase", "stonesPerLevel", "maxLevel", "relief")
 RELIEF_KEYS = ("perDay", "maxMissingGold", "maxMissingStones")
-STAGE_RUN_KEYS = ("gearRollChance", "bossGearRolls", "eliteStones", "bloodPactFallback")
+STAGE_RUN_KEYS = ("eliteStones", "bloodPactFallback", "firstWin", "repeat")
 
 
 def _num(v: Any) -> bool:
@@ -175,10 +174,20 @@ def validate_economy(data_dir: Path, errors: List[str]) -> None:
     for key in STAGE_RUN_KEYS:
         if key not in run:
             errors.append(f"[economy.stageRun] missing required key '{key}'")
-    if not _num(run.get("gearRollChance")) or not 0.0 <= run.get("gearRollChance", -1) <= 1.0:
-        errors.append("[economy.stageRun] gearRollChance must be 0..1")
-    if not _int(run.get("bossGearRolls")) or run.get("bossGearRolls", 0) < 1:
-        errors.append("[economy.stageRun] bossGearRolls must be a whole number >= 1")
+    first = run.get("firstWin") or {}
+    for key in ("goldMult", "stonesMult", "emberMult"):
+        if not _num(first.get(key)) or first.get(key, 0) < 1:
+            errors.append(f"[economy.stageRun.firstWin] {key} must be a number >= 1")
+    for key in ("gear", "bossRelic"):
+        if not _int(first.get(key)):
+            errors.append(f"[economy.stageRun.firstWin] {key} must be a whole number >= 0")
+    pct = (run.get("repeat") or {}).get("goldPct")
+    if not _num(pct) or not 0.0 <= pct <= 1.0:
+        errors.append("[economy.stageRun.repeat] goldPct must be 0..1")
+    torches = doc.get("torches") or {}
+    for key, least in (("max", 1), ("minutesEach", 1), ("adsPerDay", 0)):
+        if not _int(torches.get(key)) or torches.get(key, -1) < least:
+            errors.append(f"[economy.torches] {key} must be a whole number >= {least}")
     if not _int(run.get("eliteStones")):
         errors.append("[economy.stageRun] eliteStones must be a whole number >= 0")
     fb = run.get("bloodPactFallback") or {}
@@ -205,6 +214,5 @@ def validate_economy(data_dir: Path, errors: List[str]) -> None:
     stages_path = data_dir / "stages.json"
     if stages_path.exists():
         for st in json.loads(stages_path.read_text(encoding="utf-8")).get("stages", []):
-            chance = (st.get("rewards") or {}).get("equipmentDropChance")
-            if chance is not None and (not _num(chance) or not 0.0 <= chance <= 1.0):
-                errors.append(f"[stages {st.get('chapter')}-{st.get('stage')}] rewards.equipmentDropChance must be 0..1 (the chance of a gear roll)")
+            if "equipmentDropChance" in (st.get("rewards") or {}):
+                errors.append(f"[stages {st.get('chapter')}-{st.get('stage')}] rewards.equipmentDropChance is gone: a first win drops economy.json stageRun.firstWin.gear pieces")

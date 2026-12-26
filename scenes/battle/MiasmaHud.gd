@@ -1,13 +1,13 @@
 class_name MiasmaHud
 extends Node
 ## The battle screen's side of Tử Khí (EnemyPassives "deathMiasma", Veyrath): under the hero's feet "MIASMA" and one skull mark per stack
-## (the kit's tu_khi_mark sheet, lit marks flickering through its frames, the rest dark), stacked with the other rows (HeroRows); violet
+## (the gy_mark sheet, lit marks flickering through its frames, the rest dark), stacked with the other rows (HeroRows); violet
 ## wisps rising off the hero while stacks run (more stacks, more wisps); per new stack a mark flares on the hero's chest and
 ## "MIASMA n/5". Attached by PassiveHud (only when the enemy has the passive); a second attach only rebinds the FSM.
 
-const COL: Color = Color("c84bff")
-const DARK: Color = Color("5a1f6e")
-const SHEET: String = "res://assets/sprites/vfx/enemy_veyrath/tu_khi_mark"
+const COL: Color = Color("6a4880")
+const DARK: Color = Color("211729")
+const SHEET: String = "res://assets/sprites/vfx/enemy_veyrath/gy_mark"
 const CHEST: Vector2 = Vector2(0.0, -190.0)
 
 var hud: BattleHUD
@@ -39,7 +39,7 @@ func _build() -> void:
 func _build_fx() -> void:
 	var world: Node = hud.hero_actor.get_parent()
 	_wisps = EnemyFxKit.emitter(world, EnemyFxKit.pixel(), 14, 1.4, Vector2(0, -60), Vector2.UP, 25.0, 20.0, 60.0, 5.0, 8.0,
-			EnemyFxKit.fade([Color("f4d6ff"), COL, DARK, Color(DARK, 0.0)]))
+			EnemyFxKit.fade([Color("8c76a0"), COL, DARK, Color(DARK, 0.0)]))
 	_wisps.z_as_relative = false
 	_wisps.z_index = 40
 	_wisps.one_shot = false
@@ -51,7 +51,7 @@ func _build_fx() -> void:
 
 func _on_passive(kind: String, value: int) -> void:
 	if kind != "miasma" or fsm == null or fsm.passives.miasma.is_empty(): return
-	FxFlip.play(hud.hero_actor.get_parent(), SHEET, hud.hero_actor.to_global(CHEST), {"px": 4.0, "z": 40, "loop": true, "life": 0.5})   # the mark lands on the chest (its sheet loops: two turns of it)
+	FxFlip.play(hud.hero_actor.get_parent(), SHEET, hud.hero_actor.to_global(CHEST), {"px": 4.96, "z": 40, "loop": true, "life": 0.5})   # the mark lands on the chest (its sheet loops: two turns of it)
 	_poll = 0.0
 
 

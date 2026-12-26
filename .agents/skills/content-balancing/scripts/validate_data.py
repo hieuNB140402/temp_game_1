@@ -83,6 +83,8 @@ def validate(data_dir: Path, assets_dir: Path | None) -> List[str]:
             at = sk.get("hitMs", [])
             if len(at) != sk["hits"] or any(b <= x for x, b in zip(at, at[1:])):
                 errors.append(f"{ctx}: hitMs needs one rising time (ms) for each of its {sk['hits']} hits")
+        if "hitShare" in sk and (len(sk["hitShare"]) != sk.get("hits", 1) or any(not isinstance(v, (int, float)) or v <= 0 for v in sk["hitShare"])):
+            errors.append(f"{ctx}: hitShare needs one weight above 0 for each hit")
         if "id" in sk:
             skill_ids.add(sk["id"])
             skill_by_id[sk["id"]] = sk
@@ -567,7 +569,7 @@ AUDIO_ENEMY_EVENTS = {"staggered", "bleed", "rust", "rustHeal", "carapaceOn", "c
                       "miasma", "daze", "bleedBurst", "armorBreak", "blind", "buffTorn",   # Veyrath
                       "souleyeBind", "souleyeBreak", "souleyeDrain", "souleyeHealBlock", "souleyeWeaken",
                       "frenzyShield", "frenzyAbsorb", "frenzyBreak", "frenzyRend", "graveBuffs", "nightfallDrain", "nightfallFear",
-                      "roarRing", "waveBreak", "waveBreakBig", "arrowBurst", "arrowStone", "sunBurst", "bloodCut", "bloodThrough", "stoneBreak", "stoneSplit", "stonePast", "tributeDrain"}   # Vaelor
+                      "roarRing", "waveBreak", "waveBreakBig", "arrowBurst", "arrowStone", "arrowThrough", "arrowDrawn", "sunBurst", "bloodCut", "bloodTorn", "bloodGreat", "bloodChop", "bloodSpat", "graveLaid", "graveTamped", "wellScooped", "wellDrunk", "ropeHooked", "ropeLashed", "windStruck", "wellUp", "fleshCloven", "fleshRipped", "bloodPierced", "bloodImpaled", "knifeThrough", "knifeFallen", "knifeSevered", "bloodThrough", "stoneBreak", "stoneSplit", "stonePast", "tributeDrain", "goldOn", "goldCoat", "goldThrough", "goldShell"}   # Vaelor
 AUDIO_HERO_EVENTS = {"counter", "enter", "parry", "perfectParry", "dodge", "hurt",
                      "stanceAsh", "stanceInferno", "stancePurgatory", "stanceRealm", "karmaBurn", "shieldBlock", "shieldBreak", "bodyReflect"}
 

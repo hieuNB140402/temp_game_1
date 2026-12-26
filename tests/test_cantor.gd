@@ -93,6 +93,7 @@ func test_data() -> void:
 	var ok_all: Array = [true, true, true, true, true]   # clips, sheets, points, stays put, both layers
 	var used: Dictionary = {}
 	var events: Dictionary = {}
+	var falls: bool = true
 	for a: Variant in e["attacks"]:
 		if str((a as Dictionary).get("approach", "")) != "none": ok_all[3] = false
 		for h: Variant in (a as Dictionary)["hits"]:
@@ -106,10 +107,12 @@ func test_data() -> void:
 					used[str(fx["id"]).get_file()] = true
 					if fx.has("event"): events[str(fx["event"])] = true
 					ok_all[1] = ok_all[1] and FileAccess.file_exists(str(fx["id"]) + "/sheet.json")
+				if fx.has("shake") and float(fx["t"]) > 0.1: falls = false
 				if fx.has("at"): ok_all[2] = ok_all[2] and (str(fx["at"]).begins_with("hero_") or pts.has(str(fx["at"])))
 	chk("multipliers 0.5 + 0.7, 1.1, 0.4 + 0.4 + 1.0", mults == [0.5, 0.7, 1.1, 0.4, 0.4, 1.0])
 	chk("the undertow and the wall of water can only be dodged, the rest parried too", parry == [true, true, false, true, true, false])
 	chk("every hit has a clip with a hit time and can be dodged", ok_all[0])
+	chk("the water comes down as the HP goes, not after it", falls)
 	chk("every effect sheet and rig point exists", ok_all[1] and ok_all[2])
 	chk("he casts from afar: no approach", ok_all[3])
 	for l: Variant in (rig.get("loops", []) as Array) + (rig.get("fx_loops", []) as Array):

@@ -1,10 +1,7 @@
 """Malvok's weapon trails, painted from the rig itself: python -I trail.py <rig dir> <out dir> [names]
 Every frame (60 fps) shows where the edge has been in the last moments, so the trail sits on the blade whatever the clip does. One cell = 4 rig px.
 Pivot = the rig point "knee" (on the stones under him). Frame 0 is LEAD s before the blow. Run it again after changing a clip.
-  cleave_arc  Heavy Cleave: over the head and down into the stones
-  claw_rake   Quick Claw and the Ripper Combo's first blow: four fingers straight down from over his shoulder
-  rip_arc     Ripper Combo 2: the cleaver ripped along the floor and up over his head
-  fall_arc    Ripper Combo 3: the leaping chop
+His attacks are drawn by molten.py since Task 20.182; what is left here:
   enter_arc   the chop that opens his own door (rig clip "enter")"""
 import json
 import math
@@ -105,16 +102,5 @@ def trail(name: str, clip_id: str, edge: tuple, t0: float, t1: float, lead: floa
 
 
 BLADE = (("tip", 1.0), ("tip", 0.5))
-trail("cleave_arc", "atk_cleave", BLADE, -0.11, 0.005, 0.1, GORE, 0.2, 5)
-CLAWS = [(("claw", 1.12, o), ("claw", 0.9, o)) for o in (-30, -10, 10, 30)]
-BONE = [(82, 18, 28), (166, 40, 42), (226, 150, 112), (255, 246, 228)]
-trail("claw_rake", "atk_claw", CLAWS, -0.075, 0.03, 0.08, BONE, 0.18, 9, 16)
-trail("rip_arc", "atk_ripper_2", BLADE, -0.085, 0.075, 0.09, GORE, 0.2, 11)
 
-trail("fall_arc", "atk_ripper_3", BLADE, -0.1, 0.005, 0.1, GORE, 0.2, 13)
 trail("enter_arc", "enter", BLADE, -0.11, 0.005, 0.1, GORE, 0.2, 21) if "enter" in rig["anims"] else None   # through the door he comes out of (enter.py)
-HORNS = [(("horn", 1.06, o), ("horn", 0.72, o)) for o in (-14, 14)]
-trail("horn_arc", "atk_horn", HORNS, -0.03, 0.12, 0.03, BONE, 0.18, 17, 18)
-W, PX = 130, 24.0                            # behind him: the sheet lies to the right
-TAIL = (("tail", 1.4, 0), ("tail_mid", 0.6, 0))
-trail("tail_arc", "atk_tailwhip", TAIL, -0.09, 0.05, 0.1, GORE, 0.18, 19, 18)

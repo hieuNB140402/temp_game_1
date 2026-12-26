@@ -42,10 +42,10 @@ func _initialize() -> void:
 func test_top_bar() -> void:
 	var bar: HomeTopBar = home.top_bar
 	chk("thousands separators (50,431)", UiKit.fmt_int(50431) == "50,431" and UiKit.fmt_int(999) == "999" and UiKit.fmt_int(1234567) == "1,234,567" and UiKit.fmt_int(0) == "0")
-	chk("the gold chip shows 50,431", bar.gold_chip.value_label.text == "50,431")
-	chk("three chips: gold, gems, Hell Ember (no keys chip)", bar.find_children("*", "CurrencyChip", true, false).size() == 3 and bar.ember_chip.is_visible_in_tree() and bar.get("keys_chip") == null)
-	chk("a + on gold and gems only", bar.gold_chip.plus_badge != null and bar.gems_chip.plus_badge != null and bar.ember_chip.plus_badge == null)
-	for pair: Array in [["GoldPlusBtn", bar.gold_chip], ["GemsPlusBtn", bar.gems_chip]]:
+	chk("the gold chip shows 50.4K", bar.gold_chip.value_label.text == UiKit.fmt_short(50431))
+	chk("four chips: gold, gems, Hell Ember, Torches (no keys chip)", bar.find_children("*", "CurrencyChip", true, false).size() == 4 and bar.torch_chip.is_visible_in_tree() and bar.ember_chip.is_visible_in_tree() and bar.get("keys_chip") == null)
+	chk("a + on gold, gems and Torches", bar.torch_chip.plus_badge != null and bar.gold_chip.plus_badge != null and bar.gems_chip.plus_badge != null and bar.ember_chip.plus_badge == null)
+	for pair: Array in [["GoldPlusBtn", bar.gold_chip], ["GemsPlusBtn", bar.gems_chip], ["TorchesPlusBtn", bar.torch_chip]]:
 		var tap: Button = bar.get_node(str(pair[0]))
 		var chip: Control = pair[1] as Control
 		chk("%s covers its whole chip and is a full touch target" % str(pair[0]), tap.size.y >= 96.0 and is_equal_approx(tap.size.x, chip.size.x)
@@ -80,7 +80,7 @@ func test_boost() -> void:
 	watch.pressed.emit()
 	await create_timer(0.2).timeout
 	Harvest.finish()   # the number counts up as the icons arrive (test_harvest)
-	chk("watching the ad pays its gold", int(sm.call("get_currency", "gold")) == 50431 + g_amt and home.top_bar.gold_chip.value_label.text == UiKit.fmt_int(50431 + g_amt))
+	chk("watching the ad pays its gold", int(sm.call("get_currency", "gold")) == 50431 + g_amt and home.top_bar.gold_chip.value_label.text == UiKit.fmt_short(50431 + g_amt))
 	chk("... and spends one of the day's two (shared with FREE ADS)", int(rs.call("get_daily_ad_offer_remaining", "ad_daily_gold")) == g_lim - 1 and left.left == g_lim - 1)
 	for _i: int in range(g_lim - 1):
 		watch.pressed.emit()

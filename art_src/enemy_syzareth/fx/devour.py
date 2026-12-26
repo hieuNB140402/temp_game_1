@@ -104,7 +104,7 @@ def tongues(n: int, what: int, sfx: str) -> None:
             for j in range(m): wj = lambda q: g * (1 - 0.62 * q) + 1.3 * math.sin(q * 9 - t * 26 + i) * (1 - q); s = np.maximum(s, capsule(f, *P[j], *P[j + 1], max(0.8, 1.15 * wj(j / m)), max(0.8, 1.15 * wj((j + 1) / m))))
             if reach > 0.12:      # its end: two hooked jaws that close as it bites
                 v = P[-1] - P[-3]; v /= np.hypot(*v) + 1e-6; nn = np.array([-v[1], v[0]]); gape = (4.6 if what == 0 else 3) * (1 - sm((t + 0.05) / 0.05) if what == 0 else 1) + 1.2
-                for sg in (-1, 1): q1 = P[-1] + nn * sg * gape + v * 3.0; q2 = P[-1] + nn * sg * gape * 0.35 + v * 9.5; s = np.maximum(s, np.maximum(capsule(f, *P[-2], *q1, g * 0.5, g * 0.42), capsule(f, *q1, *q2, g * 0.42, 0.5)))
+                for sg in (-1, 1): q1 = P[-1] + nn * sg * gape * (0.95 if sg < 0 else 0.7) + v * (4.5 if sg < 0 else 2.5); q2 = P[-1] + nn * sg * (gape * 0.55 - 1.2) + v * (17 if sg < 0 else 11); s = np.maximum(s, np.maximum(capsule(f, *P[-3], *q1, g * 0.62, g * 0.40), capsule(f, *q1, *q2, g * 0.40, 0.2)))      # two fangs, the upper one longer
             glow.append(P)
             if what == 2:      # the parts that were cut off fall and burn away
                 for p in range(3): z = 0.45 + 0.19 * p; o = c + (e - c) * z + np.array([-40 * t * (p - 1) - 26 * t, (3 * z * (1 - z) ** 2 * b1 + 3 * z * z * (1 - z) * b2) * 0.5 + 250 * t * t - 40 * t * (p + 1)]); an = 5 * t * (p - 1.5) + 0.6; q = np.array([math.cos(an), math.sin(an)]) * 8 * (1 - t / 0.42); s = np.maximum(s, capsule(f, *(o - q), *(o + q), g * 0.7 * (1 - t / 0.4), g * 0.4 * (1 - t / 0.4)) + 2 * (noise(f.x * 0.3, f.y * 0.3 + t * 8) - 0.5))

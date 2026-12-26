@@ -47,9 +47,7 @@ def _thin(keys):
     return out
 
 
-HIP = {"front": (44, 47), "back": (36, 47)}
-KNEE = {"front": (47, 60), "back": (36, 60)}
-SOLE = {"front": (49, 76), "back": (35, 76)}
+from althea_gown import HIP, KNEE, SOLE  # noqa: E402
 
 
 def _leg(side, hx, hy, foot):
@@ -61,8 +59,7 @@ def _leg(side, hx, hy, foot):
     l1, l2, n0 = math.dist(h, k), math.dist(k, s), math.dist(h, s)
     n = min(math.dist(o, f), l1 + l2 - 0.001)
     a = math.degrees(math.acos(max(-1, min(1, (l1 * l1 + n * n - l2 * l2) / (2 * l1 * n)))))
-    u = max(0.0, min(1.0, (n0 - n) / 0.4))
-    th = math.degrees(math.atan2(f[1] - o[1], f[0] - o[0])) + a * (2 * u * u * (3 - 2 * u) - 1)
+    th = math.degrees(math.atan2(f[1] - o[1], f[0] - o[0])) + a       # the knee towards the left edge of the screen, as drawn
     kn = (o[0] + l1 * math.cos(math.radians(th)), o[1] + l1 * math.sin(math.radians(th)))
     r1 = th - math.degrees(math.atan2(k[1] - h[1], k[0] - h[0]))
     return r1, math.degrees(math.atan2(f[1] - kn[1], f[0] - kn[0]) - math.atan2(s[1] - k[1], s[0] - k[0])) - r1
@@ -82,8 +79,10 @@ def pose(c):
     g = lambda n, d=0.0: c.get(n, d)
     hx, hy, to = g("hx"), g("hy"), g("torso")
     p = {"": (round(g("rootx")), 0, 0), "hips": (hx, hy, 0), "torso": (0, g("rise"), to), "neck_head": (0, 0, g("head")), "hat": (0, 0, g("hat")), "hat_charm": (0, 0, g("charm")),
-         "hair_back": (g("hairx"), 0, g("hair")), "hair_front": (0, 0, g("hairf")), "skirt_front": (0, 0, g("skirt")), "skirt_back": (0, 0, g("skirtb", g("skirt")))}
-    for s, f in (("front", g("lf", (0, 0))), ("back", g("bf", (0, 0)))):
+         "hair_back": (g("hairx"), 0, g("hair")), "hair_front": (0, 0, g("hairf")), "skirt_front": (0, 0, 0)}   # one with the gown behind it: only the gown waves, from below their seam (the owner)
+    lf, bf = g("lf", (0, 0)), g("bf", (0, 0))          # the straight leg stands (the gown's back leg), the other stays crossed over it and is drawn up a little more in the air
+    lf = (lf[0] * 0.4, min(0.0, max(lf[1], hy - 0.6)))                    # never bent so far that the legs come apart
+    for s, f in (("back", lf), ("front", (hx * 0.5 + lf[0] * 0.5 + (bf[0] - lf[0]) * 0.12, hy * 0.5 + lf[1] * 0.5 + (bf[1] - lf[1]) * 0.22))):
         r1, r2 = _leg(s, hx, hy, f)
         p["leg_%s_upper" % s], p["leg_%s_lower" % s] = (0, 0, r1), (0, 0, r2)
     at0 = (TORSO[0] + hx, TORSO[1] + hy + g("rise"))
@@ -137,6 +136,11 @@ def bake(fn, dur, grid, blend=None, flames=(), fade=None):
         out["blend"] = blend
     if fade is not None:                               # the ash (RigSwap): from .. to, seconds
         out["fx"] = {"fade": [[0.0, 0.0, "l"], [fade[0], 0.0, "l"], [fade[1], 1.0, "l"]]}
+    cloth = [(t, max(0.0, (c.get("skirtb", c.get("skirt", 0.0)) - c.get("skirt", 0.0)) / 20.0), -0.21 * (c.get("skirtb", c.get("skirt", 0.0)) + c.get("skirt", 0.0))) for t, c in chans]
+    for name, i, tol in (("drape", 1, 0.03), ("drape_x", 2, 0.15)):       # the long skirt (RigDrape): what the kit's skirt does, it does too
+        if max(abs(k[i]) for k in cloth) > tol:
+            ks = [(k[0], k[i], 0, 0, 0, 0) for k in cloth]
+            out.setdefault("fx", {})[name] = [[round(k[0], 4), round(k[1], 3), "l"] for k in _thin(ks)]
     return out
 
 

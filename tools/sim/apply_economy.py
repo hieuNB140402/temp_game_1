@@ -16,7 +16,6 @@ from stages_emit import emit
 # ---------------------------------------------------------------- the numbers
 STAGE_GOLD_MULT = 0.75          # x of the old gold of each stage, rounded to 10
 STAGE_STONE_MULT = 0.12         # x of the old stones, at least 1
-DROP_CHANCE_MULT = 0.5          # x of a stage's equipmentDropChance below 1.0 (a sure drop stays sure)
 REPEAT_GEMS = 0                 # the repeating `gems` of the four isBoss stages (the first-clear gems stay)
 EMBER_DROPS = {"stageClear": 1, "bossClear": 3, "eliteNode": 2}
 TREE_EMBER_MULT = 5.5           # rounded to 5, a paid node at least 15
@@ -52,8 +51,6 @@ def stages():
         r['gold'] = r10(r['gold'] * STAGE_GOLD_MULT)
         r['upgradeStones'] = max(1, round(r['upgradeStones'] * STAGE_STONE_MULT))
         if r.get('gems', 0) > 0: r['gems'] = REPEAT_GEMS
-        ch = r.get('equipmentDropChance')
-        if ch is not None and ch < 1.0: r['equipmentDropChance'] = round(ch * DROP_CHANCE_MULT, 2)
     wr('stages.json', d, 'emit')
 
 

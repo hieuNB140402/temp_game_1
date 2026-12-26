@@ -399,6 +399,7 @@ def spike(tag: str, k0: float, seed: int, tall: list) -> None:
 
 
 if __name__ == "__main__":
+    if "--old" not in sys.argv: sys.exit("replaced by pull.py (Task 20.182); --old draws the old sheets anyway")
     fissure()
     swell("s", 23.0, 3); swell("l", 31.0, 8)
     # the "mid" rocks before him (z > 0) go through him: from his feet up across the chest

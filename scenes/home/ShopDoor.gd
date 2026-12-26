@@ -38,8 +38,7 @@ func _init(page: String) -> void:
 	UiTokens.style(title, "title", UiTokens.GOLD_LIGHT)
 	title.add_theme_font_size_override("font_size", 38)
 	vb.add_child(title)
-	dot = ArchiveArt.dot(self, false)
-	dot.offset_left = -68.0; dot.offset_top = 28.0; dot.offset_right = -28.0; dot.offset_bottom = 68.0   # clear of the rim
+	dot = RedDot.on(self, false)
 
 
 func _ready() -> void:

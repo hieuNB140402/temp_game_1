@@ -230,7 +230,7 @@ func _write(s: Slot) -> void:
 	var v: int = roundi(s.n)
 	if v == s.wrote and s.hung: return   # nobody else writes on a hanging chip
 	s.wrote = v
-	if s.chip is CurrencyChip: (s.chip as CurrencyChip).set_value(UiKit.fmt_int(v))
+	if s.chip is CurrencyChip: (s.chip as CurrencyChip).show_amount(v)
 	elif s.chip is CostChip: (s.chip as CostChip).set_amount(v)
 	elif s.chip is Label: (s.chip as Label).text = "×%s" % UiKit.fmt_int(v)
 

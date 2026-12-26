@@ -77,6 +77,17 @@ Effects, 60 fps: `../fx/` (`states.py`, `ground.py`, `trail.py`, `lunge.py`, `qu
 1.6 s. A rusted prison door full of keys rises out of the floor, his eyes behind the bars; the cleaver splits it from above, he steps through, the broken iron hangs for a beat and is drawn back into him, the spines take fire and he roars.
 `tools/malvok_enter.py`, `../fx/enter.py` (`enter_door`), `../fx/trail.py` (`enter_arc`), `../fx/trail_points.py` (where a point of the rig is during a clip). Demo `build/demo/entrance/malvok/`.
 
+## Effects and sounds, second round (approved 2026-12-27, Task 20.182)
+
+"The iron he melted down": he melted his keys and drove them into his bones, so every attack is that iron. Clips, hit times and numbers did not change.
+- `../fx/molten.py <rig dir> <out dir> [names]`, then `art_src/enemy_veyrath/fx/pack.py <out dir>` (cells of 4.96 pt, 60 fps; the header says what each sheet is). The wakes are laid on the rig's own way: run it again after changing a clip.
+  Torn black iron with a red heart that drips and cools; four glowing furrows; a chain torn out of the floor (Ripper 2); one great key through the hero that turns as in a lock (the lunge); three keys out of his back (the horns);
+  chains out of the paving that bind him and break (the stomp); a lock on a chain thrown by the tail; two waves of keys, links and rust for the howl.
+- What bursts out of the hero is `"on": "HIT"`. The broken floor (`cleave_burst`, `stomp_quake`, `stomp_back`) has `"stays": true`, so it comes after an early dodge too.
+- `trail.py`, `ground.py` and `lunge.py` keep only his steps, his walk, the rush and the entrance; `quake.py` and `howl.py` are replaced and stop without `--old`.
+- Twelve new sounds in `tools/audio/synth_malvok.py` (`chop`, `tear`, `links`, `hiss`, `tone`): blunt iron into meat and bone, dull chain and keys, little over 3 kHz, a fuller howl. The recordings strike late: `SLAM` at 1.48 s, `DOOR` at 1.48 s.
+- Test: `tests/test_malvok.gd`. Demo: `build/demo/foe_fx_1/malvok/`.
+
 ## The arm that spun (fixed 2026-12-26, Task 20.156)
 
 `atk_ripper_3`, `atk_cleave_chain` and `recover` end with arm joints at 360 or -360 degrees (the solver's angles run on), and the game blended them to 0 by the numbers: the arm went once round. The clips are as they were;

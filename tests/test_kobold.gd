@@ -113,6 +113,16 @@ func test_data() -> void:
 			for f: Variant in (h as Dictionary).get("fx", []):
 				if (f as Dictionary).has("id"): sheets.append(str((f as Dictionary)["id"]))
 	chk("every effect sheet he names is there (%d)" % sheets.size(), sheets.all(func(s: String) -> bool: return FileAccess.file_exists(s + "/sheet.json") and ResourceLoader.exists(s + "/sheet.png")))
+	var coal: Dictionary = {}   # coal from the burner: the sun of the volley is wound together, burns until the next throw and falls whole; no gap where one sheet takes over from the other
+	for a: Variant in e["attacks"]:
+		for h: Variant in (a as Dictionary)["hits"]:
+			for f: Variant in (h as Dictionary).get("fx", []): coal["%s %s" % [(h as Dictionary).get("clip", ""), str((f as Dictionary).get("id", "")).get_file()]] = f
+	var woven: Dictionary = coal.get("atk_kvolley_1 sun_gather", {}); var burns: Dictionary = coal.get("atk_kvolley_1 sun_coal", {})
+	var frames: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/sprites/vfx/enemy_kobold_mage/sun_gather/sheet.json")) as Dictionary
+	var ends: float = float(woven.get("t", 0.0)) + (frames["frames"] as Array).size() / 60.0
+	chk("the sun of coal is whole as its fire takes over (%.3f, %.3f)" % [ends, float(burns.get("t", 9.0))], absf(ends - float(burns.get("t", 9.0))) < 0.01)
+	chk("it hangs until the next throw", str(burns.get("until", "")) == "relay" and str((coal.get("atk_kvolley_2 sun_worn", {}) as Dictionary).get("until", "")) == "relay")
+	chk("the last throw is the sun itself", coal.has("atk_kvolley_3 sun_drop") and coal.has("atk_kvolley_3 coal_heap"))
 	chk("the sky point for the orb", (rig.get("fx_points", {}) as Dictionary).has("sky"))
 	chk("the flame burns in his idle and goes out as he dies",
 		float((((anims["idle"] as Dictionary)["fx"] as Dictionary)["flame"] as Array)[0][1]) > 0.5

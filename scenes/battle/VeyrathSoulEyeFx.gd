@@ -1,18 +1,19 @@
 class_name VeyrathSoulEyeFx
 extends Node2D
 ## The arena side of Nhãn Hồn Phệ Mệnh (VeyrathSoulEye), owned by VeyrathSoulEyeHud (the eye in the floor, the torn souls are the hits' "fx"):
-## - the gaze: the soul_beam sheet from his near eye to the hero's chest where he stands; a parry glances it off the katana into the sky;
+## - the gaze: the se_beam sheet from his near eye to the hero's chest where he stands; a parry glances it off the katana into the sky;
 ## - the soul chain, drawn here link by link (chain_parts) from the scythe's gem: its hook flies, latches on and winds round the hero (the
 ##   far half of the coils is drawn behind him, _back), slips off a dodge onto the floor, or snaps shut on air and drops short of a perfect
 ##   dodge and crumbles; it is wrenched taut, bursts as the hit is settled, and the stolen soul flies back into Veyrath. A parry cuts it.
 ## Drawn in arena space (top_level, z over the units, like the enemies' FxFlip sheets).
 
-const PX: float = 3.31   # the hero's effects' pixel
+const PX: float = 3.31   # the chain's pixel
+const SMOKE: float = 4.96   # the smoke's (se_* sheets): the hero's own
 const DIR: String = "res://assets/sprites/vfx/enemy_veyrath/"
 const PARTS: Texture2D = preload("res://assets/sprites/vfx/enemy_veyrath/chain_parts/parts.png")
 const CELL: Vector2 = Vector2(24.0, 18.0)
 const PITCH: float = 6.4 * PX   # link to link
-const BEAM_LEN: float = 120.0   # soul_beam: its pivot to where it strikes, in sheet px
+const BEAM_LEN: float = 96.0   # se_beam: its pivot to where it strikes, in sheet px
 const PINK: Color = Color("76428e")
 const SOOT: Array[Color] = [Color("140a1c"), Color("28123a"), Color("482662")]
 const VIOLET: Color = Color("c84bff")
@@ -64,14 +65,14 @@ func beam() -> void:
 	if rv == null: return
 	var at: Vector2 = rv.point_world("eye_glow_near")
 	var v: Vector2 = ground() + CHEST - at
-	FxFlip.play(_world(), DIR + "soul_beam", at, {"px": clampf(v.length() / BEAM_LEN, 3.2, 5.0), "rot": rad_to_deg(atan2(-v.y, -v.x)), "z": 36})
+	FxFlip.play(_world(), DIR + "se_beam", at, {"px": clampf(v.length() / BEAM_LEN, 4.4, 6.4), "rot": rad_to_deg(atan2(-v.y, -v.x)), "z": 36})
 	EnemyFxKit.shake(hud, 6.0, 0.16)
 
 
 ## The katana bats the gaze away: it glances off the blade at `at` and shoots up into the sky.
 func deflect(at: Vector2) -> void:
 	var dir: Vector2 = Vector2(0.55, -0.84).normalized()
-	FxFlip.play(_world(), DIR + "soul_beam", at, {"px": PX, "rot": rad_to_deg(atan2(-dir.y, -dir.x)), "z": 37})
+	FxFlip.play(_world(), DIR + "se_beam", at, {"px": SMOKE, "rot": rad_to_deg(atan2(-dir.y, -dir.x)), "z": 37})
 	VfxKit.flare(_world(), at, PALE, 210.0, 0.24)
 	ClashVfx.streaks(_world(), at, 16, 50.0, 140.0, 230.0, VIOLET, 0.3, -PI * 0.3, PI * 0.8)
 
@@ -81,7 +82,6 @@ func throw(pending: String = "") -> void:
 	_to("fly")
 	taut = false
 	_pending = pending
-	VfxKit.flare(_world(), gem(), PINK, 150.0, 0.2)
 
 
 ## The chain hit's outcome: HIT binds, DODGE leaves it on the floor at the hero's feet, PERFECT_DODGE sends it on past him.
@@ -98,8 +98,8 @@ func burst() -> void:
 	if not state in ["bound", "anchor", "latched"]: return
 	var p: Vector2 = _tip()
 	var at: Vector2 = ground() if state == "bound" else Vector2(p.x, ground().y)
-	FxFlip.play(_world(), DIR + "soul_burst_back", at, {"px": PX, "z": 0, "behind": hud.hero_actor})
-	FxFlip.play(_world(), DIR + "soul_burst_front", at, {"px": PX, "z": 34})
+	FxFlip.play(_world(), DIR + "se_burst_back", at, {"px": SMOKE, "z": 0, "behind": hud.hero_actor})
+	FxFlip.play(_world(), DIR + "se_burst_front", at, {"px": SMOKE, "z": 34})
 	EnemyFxKit.shake(hud, 14.0, 0.28, 0.06)
 	_from_end = p
 	_to("burst")
@@ -108,10 +108,10 @@ func burst() -> void:
 ## The soul flies back into Veyrath (Hút Hồn landed).
 func drain() -> void:
 	var a: Vector2 = target()
-	for k: int in range(3):
+	for k: int in range(2):
 		var to: Vector2 = _rv().point_world("eye_glow_near") + Vector2(20.0, 60.0) if _rv() != null else hud.enemy_actor.global_position
-		var spr: AnimatedSprite2D = FxFlip.play(_world(), DIR + "soul_wraith", a + Vector2(0.0, float(k - 1) * 44.0), {"px": PX * (1.15 if k == 1 else 0.85), "z": 37,
-				"to": to, "travel": 0.42, "arc": float(1 - k) * 60.0, "delay": 0.06 * float(k), "loop": true, "life": 0.42})
+		var spr: AnimatedSprite2D = FxFlip.play(_world(), DIR + "se_soul", a + Vector2(0.0, float(k - 1) * 62.0), {"px": SMOKE, "z": 37,
+				"to": to, "travel": 0.42, "arc": float(1 - 2 * k) * 60.0, "delay": 0.06 * float(k), "loop": true, "life": 0.42})
 		if spr != null: spr.speed_scale = 1.3
 	VfxKit.later(self, 0.46, _arrive, false)
 
@@ -244,10 +244,8 @@ func _links(on: Node2D, pts: Array[Vector2], dark: bool) -> void:
 			on.draw_rect(Rect2((p / PX).round() * PX, Vector2(s, s)), Color(SOOT[(i / 2 + k) % 3], 0.85 - 0.5 * u))
 
 
-## The stolen soul reaches him: a violet flare on the gem and his body flushed violet.
+## The stolen soul reaches him: his body flushes violet.
 func _arrive() -> void:
-	VfxKit.flare(_world(), gem(), VIOLET, 200.0, 0.3)
-	VfxKit.flare(_world(), gem(), PALE, 120.0, 0.24, deg_to_rad(45.0))
 	var vr: Node2D = hud.enemy_actor.visual_root
 	var tw: Tween = vr.create_tween()
 	tw.tween_property(vr, "modulate", Color(1.35, 0.8, 1.6), 0.08)

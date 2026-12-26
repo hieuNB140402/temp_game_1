@@ -49,7 +49,7 @@ def heroes():
     f = 0.92 * np.exp(-r / 52) + 0.08 + 0.10 * (noise(121, 16, .4) - .5) + 0.22 * rays(127, 66, 22, 9, 190)
     s = scene(f, "0f0a08 24140c 442410 6e3c14 9c5c1a c98529 ecb54a ffe08c")
     figs = empty()
-    team = [(pic("art_src/hero_valeria/portraits/mortal.png"), 46, 14), (pic("art_src/hero_althea/source/reconstructed/althea_clean_80x80.png"), 212, 4),
+    team = [(pic("art_src/hero_valeria/portraits/mortal.png"), 46, 14), (pic("art_src/hero_althea/source/gown/althea_gown_80x80.png"), 212, 4),
             (pic("art_src/hero_samurai64/source/source/samurai_original.png"), 156, 14), (pic("art_src/hero_aldric/source/original_64x64.png"), 102, 16)]
     for a, x, y in team: put(figs, rim(rim(shade(a, 1.15), "ffe08c", 1, -1, .55), "ffe08c", -1, -1, .55), middle(a, x), y)
     return s, glow(127, 50, 44, "ffb84a", .35), dark(figs, "0f0a08")

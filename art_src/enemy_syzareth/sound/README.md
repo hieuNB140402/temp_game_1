@@ -34,3 +34,5 @@ From [Freesound](https://freesound.org), all released under CC0 1.0 (checked on 
 | 721363.mp3 | LargeGlassHobSplashSheildSmashedByHammer01 | butt.chiara17 | https://freesound.org/s/721363/ |
 | 840628.mp3 | Closeup Thunder Strike 01 | loganzsound | https://freesound.org/s/840628/ |
 | 268862.mp3 | Slow Cracking Ice | PhilllChabbb | https://freesound.org/s/268862/ |
+
+Since Task 20.188 (2026-12-27) his seven attacks are mixed by `tools/audio/synth_syzareth_skills.py` from these recordings and from the Mixkit files listed for Aldric and Althea (their raw files are never in git); the states, the change of form and the entrance still come from `synth_syzareth.py`.

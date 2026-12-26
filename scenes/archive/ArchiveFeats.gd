@@ -111,7 +111,7 @@ func _tab(g: Dictionary) -> ArchiveKit.Tap:
 	var count: Label = ArchiveArt.text("", 27, UiKit.CREAM, false)
 	count.name = "Count"
 	for c: Control in [pic, word, count]: t.add_child(c)
-	ArchiveArt.dot(t, false)
+	RedDot.on(t, false)
 	t.resized.connect(func() -> void:
 		var room: float = t.size.x - 126.0
 		if room < 60.0: return

@@ -49,7 +49,7 @@ func _slot(i: int, id: String, open: bool) -> Button:
 	foot.add_theme_constant_override("line_spacing", -4)
 	b.add_child(foot)
 	if worn: b.self_modulate = RARITY_TINT.get(str(d.get("rarity", "COMMON")), Color.WHITE) as Color
-	if open and not worn and RelicVault.owned_ids().any(func(o: String) -> bool: return not RelicVault.equipped().has(o)): HeroStage.corner_dot(b, true)
+	if open and not worn and RelicVault.owned_ids().any(func(o: String) -> bool: return not RelicVault.equipped().has(o)): RedDot.on(b, true)
 	b.pressed.connect(open_slot.bind(i))
 	return b
 

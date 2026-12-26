@@ -83,7 +83,7 @@ Trước đây ba icon này được vẽ bằng code, giờ là file ảnh.
 | File | Ở đâu | Mục đích |
 |---|---|---|
 | `icon_pause.png` | `PauseMenu` (`UiKit.PAUSE_PATH`) | Nút tạm dừng trong trận |
-| `icon_dot.png` | `UiKit.dot_texture()` | Chấm thông báo trên `HomeIconButton` |
+| `icon_dot.png` | `UiKit.dot_texture()` | Viên đỏ báo có thưởng hoặc việc chờ, vẽ bởi `RedDot` ở mọi màn |
 | `icon_chevron.png` (hướng phải) | `UiKit.chevron(dir)`, hướng trái lật ảnh | Mũi tên trái/phải |
 
 ## 5. Icon app

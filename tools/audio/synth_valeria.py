@@ -4,6 +4,7 @@
   python3 tools/audio/synth_valeria.py <out folder> [cue id ...]
   then  python3 tools/audio/wire_cues.py wire <out folder> --manifest tools/audio/valeria_cues.json
 
+Her skills, parry and scream come from synth_valeria_skills.py since Task 20.185: do NOT wire valeria_cues.json again, it would bring the old sounds back.
 Built on synth_cues.py and synth_malvok.py. Every cut is the owner's own recording (vv_slash, never made here); these are
 the effects round it: sword waves, blasts, breaking stone, heat and black fire. Stand-ins until real recordings with the same cue ids replace them. Deterministic.
 """

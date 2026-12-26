@@ -37,6 +37,10 @@ static func sheet(rv: RigView, d: Dictionary) -> String:
 ## only the latest blow's ("turn") is kept.
 static func throw(unit: UnitActor, d: Dictionary, pos: Vector2, opts: Dictionary) -> AnimatedSprite2D:
 	var spr: AnimatedSprite2D = FxFlip.play(unit.get_parent(), sheet(unit.rig_view(), d), pos, opts)
+	if spr != null and str(d.get("behind", "")) == "field":
+		_under(spr)
+		_aside(spr, sheet(unit.rig_view(), d) + "_wide", opts)
+	if spr != null and str(d.get("behind", "")) == "over": _over(spr)
 	var dark: DreadShroud = unit.rig_view().get_node_or_null("DreadShroud") as DreadShroud
 	if spr == null or dark == null or not (d.has("tie") or d.has("slot")): return spr
 	var slot: String = str(d.get("slot", d["at"]))
@@ -48,6 +52,61 @@ static func throw(unit: UnitActor, d: Dictionary, pos: Vector2, opts: Dictionary
 		(t[0] as Node).queue_free()
 	dark.ties.append([spr, str(d["at"]) if d.has("tie") else "", int(d.get("turn", 0)), slot])
 	return spr
+
+
+## A stage wider than a phone's: the sheets as wide as the field have their two sides in <id>_wide, read only here (a phone saves 25 MB).
+static func wide() -> bool: return (Engine.get_main_loop() as SceneTree).root.get_visible_rect().size.x > 1100.0
+
+
+static func _aside(spr: AnimatedSprite2D, id: String, opts: Dictionary) -> void:
+	if not wide() or not FxFlip.available(id): return
+	var o: Dictionary = {"px": 1.0, "z": 0, "speed": opts.get("speed", 1.0), "delay": opts.get("delay", 0.0)}
+	var side: AnimatedSprite2D = FxFlip.play(spr, id, spr.global_position, o)
+	if side != null: side.position = Vector2.ZERO
+
+
+## "behind": "field": over the stage and its darkness, under both fighters: what bends the arena never bends them.
+static func _under(spr: Node) -> void:
+	var host: Node = spr.get_parent()
+	var copy: Node = host.get_node_or_null(^"FieldCopy")
+	if copy == null:   # the picture they bend, copied by a node of its own: left to the shader alone, the engine now and then copies an empty (grey) screen
+		copy = BackBufferCopy.new()
+		copy.name = &"FieldCopy"
+		(copy as BackBufferCopy).copy_mode = BackBufferCopy.COPY_MODE_VIEWPORT
+		host.add_child(copy)
+		_on_field(copy)
+	_on_field(spr)
+	spr.tree_exited.connect(_cleared.bind(copy))
+
+
+## "behind": "over": it bends what stands on the field too (the hero's own picture is drawn out of him), so the screen is copied once more, right before it.
+static func _over(spr: AnimatedSprite2D) -> void:
+	spr.get_parent().move_child(spr, -1)   # the director has put it behind the hero, as every "behind"
+	spr.z_index = 2                         # over an attacker (1), under the other effects (34)
+	var copy := BackBufferCopy.new()
+	copy.copy_mode = BackBufferCopy.COPY_MODE_VIEWPORT
+	copy.z_index = spr.z_index
+	copy.z_as_relative = spr.z_as_relative
+	spr.get_parent().add_child(copy)
+	spr.get_parent().move_child(copy, spr.get_index())
+	spr.tree_exited.connect(copy.queue_free)
+
+
+static func _on_field(n: Node) -> void:
+	var row: int = 0
+	for c: Node in n.get_parent().get_children():
+		if c != n and (c.name == &"BattleAtmosphere" or str(c.name).begins_with("Dim") or c.has_meta(&"field")): row = c.get_index()
+	n.set_meta(&"field", true)
+	n.get_parent().move_child(n, row if n.get_index() < row else row + 1)
+
+
+## The last of them is gone: no copy of the screen is made any more.
+static func _cleared(copy: Node) -> void:
+	if not is_instance_valid(copy) or not copy.is_inside_tree(): return
+	for c: Node in copy.get_parent().get_children():
+		if c != copy and c.has_meta(&"field") and not c.is_queued_for_deletion(): return
+	copy.queue_free()
+	copy.name = &"FieldCopyDone"
 
 
 static func worn(rig: CutoutRig) -> String:

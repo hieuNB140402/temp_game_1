@@ -35,7 +35,8 @@ static func card(sk: Dictionary) -> Button:
 		dusk.position = Vector2(0.0, maxf(0.0, tile.size.y - 190.0))
 		dusk.size = Vector2(row.size.x, row.size.y - dusk.position.y)
 		nm.position = Vector2(6.0, minf(row.size.y - FOOT, tile.size.y - 10.0))
-		nm.size = Vector2(row.size.x - 12.0, row.size.y - nm.position.y - 4.0))
+		nm.size = Vector2(row.size.x - 12.0, row.size.y - nm.position.y - 4.0)
+		nm.add_theme_font_size_override("font_size", UiKit.near_px(UiTokens.bold_font(), nm.tr(nm.text), nm.size.x - 44.0, 28, 24)))   # a long name keeps off the frame
 	row.add_child(nm)
 	var x: float = 6.0
 	for kind: String in SkillFacts.badges(sk):

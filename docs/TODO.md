@@ -3,9 +3,26 @@
 Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đến 15.7, 16.1, 16.2 đang làm). Việc phát hành chi tiết nằm ở
 `docs/release_checklist_android.md`. Ở đây chỉ gom những việc còn dở, theo thứ tự nên làm.
 
+- [ ] Trên điện thoại: Gargoyle với hiệu ứng và tiếng đá mới (Task 20.182): nghe ba nhát có đủ nặng qua loa máy không, đá vụn và bụi của nhát cuối có che hero quá lâu không. Gargoyle cầm thương: cổng sắt sập có rõ không, có che nút hay chữ không. Kobold Mage: mặt trời than cuộn lại và rơi có mượt không, tiếng than vỡ có đủ rõ qua loa máy không. Quạ Mỏ Sọ: có kịp thấy chiếc lông bay tới không, vòng lông quanh hero có che quá lâu không. Thầy Tà Lồng Đèn: mặt người trong lửa có đọc ra trên màn nhỏ không, tiếng đám đông có rè không. Malvok (chìa khóa nung chảy): xích của cú dậm và hai đợt chìa của tiếng hú có che hero quá lâu không, tiếng hú to hơn có rè qua loa máy không. Vaelor (sức hút của Vết Nứt): viền sáng lạnh báo né của Sóng Hư Không có đủ rõ trên màn nhỏ không, tiếng hút trước mỗi nhát có nghe được không.
+- [ ] `test_fight_space` thỉnh thoảng lỗi ở đòn nắm của Vua Auremont (cú cuối lệch 7 đến 11 điểm, ngưỡng 6), có từ trước Task 20.180: xem do đòn hay do bài đo.
+- [ ] Trên điện thoại: đuốc và thưởng thắng đầu (Task 20.181): hàng tài nguyên bốn ô có dễ đọc, dễ bấm không; tắt game nửa giờ rồi mở lại xem có thêm một cây; xem quảng cáo thật ở bảng đuốc; chơi thử vài ngày xem Vàng, Đá và Tro Địa Ngục có đủ dùng không.
+- [ ] Trên điện thoại: chấm đỏ mới (Task 20.180) có dễ thấy không, và FPS ở danh sách QUÁI VẬT khi nhiều chấm cùng lấp lánh.
+- [ ] Trên điện thoại: chân quái và nhân vật đã ngang nhau (Task 20.179), xem lại Veyrath, Malvok, Vaelor và Kẻ Thử Nước.
+- [ ] Trên điện thoại: bộ tiếng mới của Aldric (Task 20.178): nghe búa của Triple Ironbreaker và nhát cuối tuyệt kỹ có đủ trầm qua loa máy không, phản đòn ngân có lấn tiếng đỡ không.
+- [ ] Trên điện thoại: parry mới của Althea (Task 20.177): nghe tiếng ngân qua loa máy có chói không, đỡ liên tiếp có bị dồn tiếng không, khiên trăng có che địch không.
+- [ ] Trên điện thoại: Althea mặc váy dài (Task 20.176): xem váy và tóc gợn có mượt không, chân có rõ trên nền tối không, FPS lúc cô đứng ở Home và trong trận.
 - [ ] Trên điện thoại: chữ PARRY, DODGE, PERFECT PARRY, PERFECT DODGE và +1 năng lượng (Task 20.174) có rõ không, có che địch lúc đánh liên tiếp không.
+- [ ] Trên điện thoại: Kẻ Hiến Dở đã bớt bóng và sửa bàn chân (Task 20.172), ải 5-1 và 5-4: xem hắn có còn nổi rõ trên nền tối không, chân có vững không.
 - [ ] Trên điện thoại: Kẻ Bắn Mặt Trời đã bớt bóng (Task 20.171), ải 5-1 và 5-5: xem hắn có còn nổi rõ trên nền tối không.
 - [ ] Trên điện thoại: Kỵ Sĩ Nhật Thực đã bớt bóng (Task 20.170), ải 5-2 và 5-5: xem trên màn hình nhỏ hắn có còn nổi rõ trên nền tối không.
+- [ ] Trên điện thoại: hiệu ứng và âm thanh mới của Syzareth (Task 20.188), ải 5-5: đo FPS lúc cả khung cảnh bị bẻ cong (Nuốt Sáng, Hai Nửa, Nhật Nguyệt Hợp Thực vẽ lại cả đấu trường mỗi khung hình), đo bộ nhớ (trận nặng thêm khoảng 20 MB), nghe bảy chiêu qua loa máy.
+- [ ] Trên điện thoại: hiệu ứng và âm thanh mới của Kỵ Sĩ Nhật Thực (Task 20.183), ải 5-2 và 5-5: nghe ba chiêu, xem mặt trời đen cuối Nhật Thực Giáng có làm giảm FPS không.
+- [ ] Trên điện thoại: hiệu ứng và âm thanh mới của Kẻ Gọi Triều Đen (Task 20.183), ải 4-1, 4-3, 4-5: nghe ba chiêu, xem Nguyệt Triều (mặt trăng và biển phủ sàn) có làm giảm FPS không.
+- [ ] Trên điện thoại: hiệu ứng và âm thanh mới của Kẻ Bắn Mặt Trời (Task 20.183), ải 5-1 và 5-5: nghe ba chiêu, xem mặt trời rơi của Bắn Rơi Mặt Trời có làm giảm FPS không.
+- [ ] Trên điện thoại: hiệu ứng và âm thanh mới của Kẻ Đắp Mộ (Task 20.183), ngay ải 1-1: nghe ba chiêu, xem đất đá có che hero không và FPS.
+- [ ] Trên điện thoại: hiệu ứng và âm thanh mới của Huyết Giáp Vô Chủ (Task 20.183), từ ải 1-4: nghe ba chiêu, xem lượng máu trên màn nhỏ và FPS của Đêm Rót Đầy.
+- [ ] Trên điện thoại: hiệu ứng và âm thanh mới của Kẻ Thử Nước (Task 20.183), từ ải 2-1: nghe ba chiêu, xem nước đen có đủ rõ trên nền tối không và FPS lúc giếng phụt nước.
+- [ ] Trên điện thoại: hiệu ứng và âm thanh mới của Kẻ Hiến Dở (Task 20.183), ải 5-1 và 5-4: nghe ba chiêu, xem vết cắt và lưỡi máu có che hero không, FPS ở Máu Đứng Dậy.
 - [ ] Trên điện thoại: nhìn lại tay cầm trượng của Kẻ Gọi Triều Đen khi đứng yên (Task 20.169), xem khuỷu và cổ tay đã liền.
 - [ ] Trên điện thoại: xem cổ áo Kobold Mage lúc bắn, choáng và gục (Task 20.168).
 - [ ] Trên điện thoại: thử nhịp đỡ, né mới (Task 20.167): máu trừ ngay khi vũ khí chạm người, bấm trễ không còn cứu được. Xem NÉ có quá khó cho tay chậm không, nhất là 1-6, 3-1, 4-2; nếu khó thì giảm sức đánh của địch, đừng kéo dài lúc trừ máu.
@@ -16,6 +33,8 @@ Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đ�
 - [ ] Trên điện thoại: chơi thật chương 1 và 2 với số mới (Task 20.163), xem độ khó có dốc đều không, nhất là 2-4, 2-5 và 3-1; chơi Aldric ở chương 3 khi khiên Thành Lũy chỉ còn giữ tới lượt sau.
 - [ ] Cân bằng để sau (`build/playtest/tong_hop.md`, phần C): sương mù chương 3, độ chênh bốn hero ở 5-5, độ khó khi đủ đồ, Đá Nâng Cấp thừa; Althea và Valeria chưa mô phỏng ở chương 1 và 2.
 - [ ] Phát hiện khi chơi thử, chưa sửa: chỉnh lùi đồng hồ máy khóa phần thưởng ngày; save từ bản rất cũ bị thay mới; Khát Huyết không chạy ở đúng 50% máu; thua Vua Auremont rồi RETRY phải đánh lại từ đầu ải.
+- [ ] Trên Pixel 3: sáu chiêu mới của vua Auremont bằng vàng nấu chảy (Task 20.187): xem vàng có che hero quá lâu không, FPS của Hai Đêm và Mặt Trời Không Lặn, nghe sáu chiêu trên loa máy.
+- [ ] Trên màn hình rộng, ánh ngày của Mặt Trời Không Lặn (`FalseDawn`) dừng thành một vạch gần mép phải, có từ trước Task 20.187.
 - [ ] Trên Pixel 3: vua Auremont (Task 20.160), cuối ải 5-5: xem cảnh lộ diện có khựng không (lúc màn hình tối), FPS của Mặt Trời Không Lặn, cảnh vua gục, nghe tiếng trên loa điện thoại, và chơi thật xem độ khó mức C có quá tay không.
 - [ ] Cái chết cũ của Syzareth (chỉ còn thấy ở Truy Nã) có mặt trăng, mặt trời bị cắt cạnh trong các sheet `parting_*`; vẽ lại nếu bạn muốn.
 - [ ] Trên Pixel 3: Kẻ Đắp Mộ (Task 20.157), trận đầu của 1-1: xem hình, FPS, nghe tiếng nện và tiếng bia vỡ; xem người mới có đỡ kịp cú ném bia không.
@@ -44,6 +63,7 @@ Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đ�
 - [ ] Trên Pixel 3: màn ra sân của Veyrath (săn linh hồn, gầm), Azkarn (đèn tắt), Syzareth (qua nhật thực hai lần, hét), xem hình, FPS lúc mở trận (các sheet phủ cả sân của Syzareth) và nghe tiếng gầm, tiếng hét (Task 20.149).
 - [ ] `test_misses` với Kỵ Sĩ Nhật Thực thỉnh thoảng báo "atk_eclipsed_fall: blow 2 without its clip" (khoảng 3 trên 10 lần, có từ trước Task 20.148): tìm nguyên nhân.
 - [ ] Màn ra sân của Althea: chạm bỏ qua sớm thì nhịp rung ở 1,417 s vẫn rung; chuyển lớp `shake` sang `"shakes"` trong `rig.json` `enter` như Aldric (Task 20.141).
+- [ ] Trên Pixel 3: Veyrath bớt bóng và bảy chiêu mới (khói đen, người chết), xem hình, FPS ở đòn cuối của Đêm Tàn Cánh Rách, và nghe tiếng chiêu (Task 20.184).
 - [ ] Trên Pixel 3: đôi cánh phóng to của Veyrath trong Đêm Tàn Cánh Rách, xem hình và FPS (thêm một khung vẽ nhỏ 248 x 210; Task 20.138).
 - [ ] Trên Pixel 3: trăng máu của Lò Luyện Nguyệt Thực và đoạn cuối tuyệt kỹ của Althea, xem hình và FPS (Task 20.136).
 - [ ] Trên Pixel 3: icon Luật, ba biểu tượng bản đồ Kho Báu, dấu pha trăng và băng tiêu đề có rõ không (Task 20.133).
@@ -109,6 +129,7 @@ Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đ�
 
 **Trùm 4-5 Azkarn (Task 20.110, 2026-12-25): đã duyệt, đã vào game.** Việc còn lại:
 - [ ] Trên Pixel 3: đánh thử 4-5, xem năm chiêu, nghe 30 âm mới (chuông trầm có nghe rõ trên loa điện thoại không), đo khung hình ở Nhịp Thứ Chín Mươi.
+- [ ] Trên Pixel 3: năm chiêu làm lại bằng than, tro và lửa mô phỏng (Task 20.186): xem hình, nghe tiếng tim và chuông, đo khung hình lúc mặt trời than cháy.
 
 **Trùm cuối Syzareth (Task 20.72, làm lại toàn bộ ở 20.75, hình mới 124x124 ở 20.101, 2026-12-25): đã duyệt, đã vào game.** Việc còn lại:
 - [ ] Trên Pixel 3: đánh thử 5-5, xem hình mới (vầng sau đầu, nửa bạc) và lúc biến hình (nay là cảnh riêng trước lượt của hắn, Task 20.150), nghe 42 âm mới (nhạc tắt hẳn trước đòn lớn), đo khung hình ở Syzygy (chiêu nặng nhất).
@@ -178,6 +199,7 @@ Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đ�
 - [ ] Sanctum Renewal: lúc sóng chạm địch vẫn rớt 1 đến 2 khung hình (95% khung dưới khoảng 21 ms), vì số sát thương, hồi máu và hiệu ứng hút máu ra cùng lúc.
 
 **Âm thanh của Althea (Task 20.36, 2026-12-24): đủ 15 mục, đã duyệt, đã vào game.** Việc còn lại:
+- [ ] Nghe trên loa Pixel 3 bộ tiếng mới của Althea (Task 20.175): tiếng trăng và tiếng trầm có đủ rõ không, tiếng có khớp hình khi chí mạng không.
 - [ ] Nghe trên loa điện thoại: tiếng gầm trầm có đủ rõ không, chuỗi đòn của tuyệt kỹ có bị dồn không.
 
 **THƯ KHỐ (Task 20.27, 20.29, 20.30, 2026-12-23): đủ 8 mục, đã duyệt, đã vào game.** Việc còn lại:
@@ -192,8 +214,9 @@ Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đ�
 
 **Hero Valeria Veyr (Task 20.26, 2026-12-23): đã duyệt, đã vào game.** Việc còn lại:
 - Xem Hắc Hóa mới trên Pixel 3 (Task 20.65): cảnh chuyển dạng, hắc khí và FPS khi có hắc khí; nghe thử tiếng gào trên loa điện thoại.
-- [ ] Trên Pixel 3: xem Valeria mới trên lưới 64 (Task 20.90): kiếm dài, hiệu ứng, avatar và tranh kỹ năng.
+- [ ] Trên Pixel 3: xem Valeria mới trên lưới 64 (Task 20.90 và 20.173): đầu nhỏ hơn, kiếm dài, hiệu ứng, avatar và tranh kỹ năng.
 - [ ] Chạy thử trên Pixel 3: khung hình và bộ nhớ khi tung tuyệt kỹ, độ khựng lúc Hắc Hóa.
+- [ ] Trên Pixel 3: 12 chiêu và tuyệt kỹ mới (Task 20.185): FPS khi gạch đá bay và khung hai màu, độ rung, nghe bộ tiếng mới, tiếng đỡ và tiếng hét.
 - [ ] Nghe lại tiếng chém và tiếng nổ trên loa điện thoại.
 
 **Bộ icon mới và 16 trang bị (Task 20.23 và 20.24, 2026-12-23): đã duyệt, đã vào game.** Việc còn lại:

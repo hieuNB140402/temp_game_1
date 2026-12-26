@@ -43,8 +43,8 @@ func _wait(n: int) -> void:
 func _live() -> Harvest: return Harvest._live if is_instance_valid(Harvest._live) else null
 func _have(cur: String) -> int: return int(sm.call("get_currency", cur))
 func _digits(t: String) -> int: return int(t.replace(",", "").replace(".", "").replace("×", "").replace("+", ""))
-func _gold_shown() -> int: return _digits(home.top_bar.gold_chip.value_label.text)
-func _gems_shown() -> int: return _digits(home.top_bar.gems_chip.value_label.text)
+func _gold_reads(n: int) -> bool: return home.top_bar.gold_chip.value_label.text == UiKit.fmt_short(n)   # the top bar writes 12,345 as 12.3K
+func _gems_reads(n: int) -> bool: return home.top_bar.gems_chip.value_label.text == UiKit.fmt_short(n)
 
 
 ## A harvest runs for `want` and nothing else; it ends by itself with every chip right.
@@ -75,7 +75,7 @@ func _follow(what: String, want: Array[String], was: Dictionary) -> void:
 	for cur: String in chips:
 		if is_instance_valid(chips[cur]): _check((chips[cur] as Control).z_index == 0 and (chips[cur] as Control).scale == Vector2.ONE, "%s: the %s chip is put back" % [what, cur])
 	await _wait(2)
-	_check(_gold_shown() == _have("gold") and _gems_shown() == _have("gems"), what + ": the top bar is right")
+	_check(_gold_reads(_have("gold")) and _gems_reads(_have("gems")), what + ": the top bar is right")
 
 
 func _popup(key: String, path: String) -> Control:
@@ -90,7 +90,7 @@ func _afk() -> void:
 	ago.call()
 	var was: Dictionary = Harvest.purse()
 	pop.call("_on_claim")
-	_check(_gold_shown() == int(was["gold"]), "the top bar still shows the old gold as the icons leave")
+	_check(_gold_reads(int(was["gold"])), "the top bar still shows the old gold as the icons leave")
 	await _follow("AFK", ["gold", "upgradeStones"], was)
 	was = Harvest.purse()
 	pop.set("_waiting_ad", true)
@@ -102,16 +102,16 @@ func _afk() -> void:
 	pop.visible = false
 	await _wait(3)
 	_check(_live() == null, "closing the board ends the harvest")
-	_check(_gold_shown() == _have("gold"), "closed in the middle: the gold is right")
+	_check(_gold_reads(_have("gold")), "closed in the middle: the gold is right")
 	pop.visible = true
 	ago.call()   # gold spent in the middle
 	pop.call("_on_claim")
 	await _wait(10)
 	sm.call("spend_currency", "gold", _have("gold"))
 	await _wait(3)
-	_check(_gold_shown() == 0, "spent in the middle: never more than the save (%d)" % _gold_shown())
+	_check(_gold_reads(0), "spent in the middle: never more than the save (%s)" % home.top_bar.gold_chip.value_label.text)
 	await _wait(120)
-	_check(_gold_shown() == _have("gold"), "spent in the middle: right at the end")
+	_check(_gold_reads(_have("gold")), "spent in the middle: right at the end")
 	pop.call("_on_claim")   # nothing gathered: nothing plays
 	_check(_live() == null, "nothing paid, nothing plays")
 	pop.visible = false
@@ -157,7 +157,7 @@ func _quests() -> void:
 	var pop: Control = await _popup("quests", "res://scenes/home/QuestsPopup.tscn")
 	var was: Dictionary = Harvest.purse()
 	for i: int in range(3): pop.call("_claim_chest", i)   # three at once, faster than any finger
-	await _follow("three chests at once", ["gems", "gold", "upgradeStones"], was)
+	await _follow("three chests at once", ["gems", "gold", "hellEmber"], was)
 	for q: Dictionary in NextGoalBar.quests():
 		if not str(q["id"]) in ["q_clear_1", "q_clear_10"]: continue
 		was = Harvest.purse()
@@ -190,7 +190,7 @@ func _archive() -> void:
 	await _wait(8)
 	feats.close()   # the page itself goes
 	await _wait(3)
-	_check(_live() == null and _gold_shown() == _have("gold") and _gems_shown() == _have("gems"), "the page closed in the middle: all is right")
+	_check(_live() == null and _gold_reads(_have("gold")) and _gems_reads(_have("gems")), "the page closed in the middle: all is right")
 
 
 func _shop() -> void:
@@ -232,7 +232,7 @@ func _shop() -> void:
 	for i: int in range(3): tab.call("_open_box", tab.shrine.box_id, "FALLBACK"); await _wait(4)   # fast taps
 	home.switch_tab("HOME")
 	await _wait(3)
-	_check(_live() == null and _gems_shown() == _have("gems"), "leaving the Shop in the middle: the gems are right")
+	_check(_live() == null and _gems_reads(_have("gems")), "leaving the Shop in the middle: the gems are right")
 
 
 func _relief() -> void:

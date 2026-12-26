@@ -1,14 +1,14 @@
 class_name VeyrathGraveFx
 extends RefCounted
-## The arena effects of Mưa Khí Mộ Địa that are drawn in code (VeyrathGraveHud plays them); the graves, the rain, the wave, the bones, the hand
-## and the reaper are sheets (art_src/enemy_veyrath/fx/grave.py) played from the attack's "fx":
+## The arena effects of Mưa Khí Mộ Địa that are drawn in code (VeyrathGraveHud plays them); the graves, the rain, the wave, the bones, the buried
+## and the reaper are sheets (art_src/enemy_veyrath/fx/graveyard.py) played from the attack's "fx":
 ##   Mist   the grave mist: two banks of the grave_mist shader (behind the fighters, and a thin skin in front of their feet) that roll in
 ##          from Veyrath's side with a billow on the front, cover the floor through the attack and dither away after it.
 ##   pour   mist falling off the blade.   drain  a buff losing a turn: a ring of its colour closing on him, motes falling.
 
 const CELL: float = 5.0
-const PALE: Color = Color("f4d6ff")
-const MIST: Array[Color] = [Color("683a8a"), Color("28123a"), Color("16081f")]
+const PALE: Color = Color("b4a0be")
+const MIST: Array[Color] = [Color("4c2c60"), Color("211729"), Color("130d19")]
 const BAYER: Array[int] = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]
 
 
