@@ -9,7 +9,7 @@ from scipy.ndimage import gaussian_filter, label
 PX = 4
 AT, SIZE = (440, 280), (420, 520)           # the patch, in the background's points
 MX, MY, R = 654.0, 556.0, 78.0              # the moon
-bg = np.array(Image.open(sys.argv[1]).convert("RGB")).astype(float)[::PX, ::PX]
+bg = np.array(Image.open(sys.argv[1]).convert("RGB").resize((270, 480), 0)).astype(float)   # stored at its own pixels since Task 20.154
 lum = bg @ [.3, .59, .11]
 h, w = lum.shape
 X, Y = np.meshgrid(np.arange(w) * PX + 2, np.arange(h) * PX + 2)

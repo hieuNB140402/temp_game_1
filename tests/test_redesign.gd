@@ -2,7 +2,7 @@ extends SceneTree
 ## Phase 1 of the redesign of 2026-12-21 (docs/ai_specs/10_redesign.md, PLAN Task 19.1): ranks on heroes, enemies and gear; the six removed
 ## enemies; the 20-item gear set and its fixed merge chain; the two chests (odds, pity); the save reset; no IAP.
 ##   godot --headless --path . -s tests/test_redesign.gd        (prints REDESIGNTEST pass=N fail=M)
-const KEPT: Dictionary = {"enemy_gargoyle": "B", "enemy_kobold_mage": "B", "enemy_spearman": "B", "enemy_skullbeak": "B", "enemy_lantern_warlock": "B", "enemy_eclipse_cantor": "B", "enemy_eclipsed_knight": "B", "enemy_sunpiercer": "B", "enemy_bloodmail": "B", "enemy_malvok": "A", "enemy_vaelor": "A", "enemy_veyrath": "S", "enemy_azkarn": "S", "enemy_syzareth": "SS"}
+const KEPT: Dictionary = {"enemy_gargoyle": "B", "enemy_kobold_mage": "B", "enemy_spearman": "B", "enemy_skullbeak": "B", "enemy_lantern_warlock": "B", "enemy_eclipse_cantor": "B", "enemy_gravelayer": "B", "enemy_pyre_eater": "B", "enemy_welltaster": "B", "enemy_eclipsed_knight": "B", "enemy_sunpiercer": "B", "enemy_bloodmail": "B", "enemy_half_given": "B", "enemy_malvok": "A", "enemy_vaelor": "A", "enemy_veyrath": "S", "enemy_azkarn": "S", "enemy_syzareth": "SS", "enemy_auremont": "SS"}
 const REMOVED: Array[String] = ["enemy_hollow_footman", "enemy_plague_acolyte", "enemy_crypt_hound", "enemy_iron_flagellant", "enemy_choir_inquisitor", "enemy_cathedral_warden"]
 const VEYRATH_STAGES: Array[String] = ["1:10", "2:5", "3:5"]
 const RANKS: Array[String] = ["R", "SR", "S", "SS", "SSS"]
@@ -107,7 +107,7 @@ func test_stages() -> void:
 		var last: Dictionary = battles[battles.size() - 1] as Dictionary
 		for n: Variant in battles:
 			var nd: Dictionary = n as Dictionary
-			var pool: Array = nd.get("enemyPool", [nd.get("enemyId", "")]) as Array
+			var pool: Array = [nd.get("enemyId", "")]
 			var ranks: Dictionary = {}
 			for eid: Variant in pool:
 				ranks[str(KEPT.get(str(eid), "?"))] = true
@@ -121,14 +121,14 @@ func test_stages() -> void:
 				elif key == "4:5":
 					chk("4:5 ends with Azkarn", role == "BOSS" and pool == ["enemy_azkarn"])
 				else:
-					chk("%s ends with a stronger A elite (Malvok or Vaelor)" % key, role == "BOSS" and pool == ["enemy_malvok", "enemy_vaelor"])
+					chk("%s ends with a stronger A elite (Malvok or Vaelor)" % key, role == "BOSS" and str(pool[0]) in ["enemy_malvok", "enemy_vaelor"])
 			elif role == "ELITE":
-				chk("%s elite node draws Malvok or Vaelor" % key, pool == ["enemy_malvok", "enemy_vaelor"])
+				chk("%s: a stronger B enemy is the elite, a rank A one before a boss" % key, ranks.keys() == (["B"] if str(last["enemyId"]) in ["enemy_malvok", "enemy_vaelor"] else ["A"]))
 			else:
-				chk("%s normal node draws B enemies: the six up to 3-5, three after, or the lead of chapter 4 or 5 alone" % key, ranks.keys() == ["B"] and (pool.size() == (6 if int(st["chapter"]) <= 3 else 3) or (int(st["chapter"]) == 4 and pool == ["enemy_eclipse_cantor"]) or (int(st["chapter"]) == 5 and pool == ["enemy_eclipsed_knight", "enemy_sunpiercer", "enemy_bloodmail"])))
+				chk("%s: a normal fight is a B enemy" % key, ranks.keys() == ["B"])
 		var mid: float = 0.0
 		for n2: Variant in battles:
-			if str((n2 as Dictionary)["role"]) == "ELITE": mid = float((n2 as Dictionary)["statScale"])
+			if str((n2 as Dictionary)["role"]) == "ELITE": mid = float(ModeScale.pack(n2 as Dictionary)["statScale"])
 		if not VEYRATH_STAGES.has(key):
 			chk("%s: the final A elite is stronger than the mid elite" % key, float(last["statScale"]) > mid)
 		for w: Variant in st.get("waves", []):
@@ -144,7 +144,7 @@ func test_stages() -> void:
 	for m: RegExMatch in rx.search_all(modes_text):
 		found[m.get_string()] = true
 	chk("the mode pools name only the six kept enemies (%s)" % ", ".join(found.keys()), found.keys().all(func(k: Variant) -> bool: return KEPT.has(str(k))))
-	chk("every kept enemy is in some mode", KEPT.keys().all(func(k: Variant) -> bool: return found.has(str(k))))
+	chk("every kept enemy is in some mode, but the king inside Syzareth", KEPT.keys().all(func(k: Variant) -> bool: return found.has(str(k)) != (str(k) == "enemy_auremont")))
 
 
 func test_gear_data() -> void:

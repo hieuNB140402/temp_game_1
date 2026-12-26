@@ -1,5 +1,5 @@
 extends SceneTree
-## Thế Thủ Luyện Ngục in a battle: godot --path <proj> --resolution 540x960 --fixed-fps 30 -s guard_shot.gd -- <out dir> sk_karma_guard[@low]
+## Quỷ Diện Thủ in a battle: godot --path <proj> --resolution 540x960 --fixed-fps 30 -s guard_shot.gd -- <out dir> sk_karma_guard[@low]
 ## Casts the skill with full AP and records 60 frames; "@low" first takes the hero to 50% HP (the 2-layer case). A copy of shogun_shot.gd's skill mode.
 
 var _hud: Node

@@ -30,7 +30,6 @@ var _actions: SkillActions
 
 
 func open_for(new_hero_id: String) -> void:
-	get_tree().set_deferred("quit_on_go_back", false)   # Back closes this screen; Home takes the flag back (MainHome)
 	hero_id = new_hero_id
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP

@@ -11,7 +11,7 @@ const FIRST_CELLS: int = 24   # made at once; the rest a few a frame
 const NEXT_CELLS: int = 6
 const FOOT_MIN: float = 700.0 # the lower card on a short screen: the altar shrinks for it
 const EDGE: float = 24.0
-const REST: float = 0.45      # MERGE stays locked this long after the burning, so that quick taps do not spend the next three
+const REST: float = 0.45      # MERGE stays locked this long after the screen opens (its button lies where the one that opened it was) and after the burning: quick taps spend nothing
 
 var group_key: String = ""
 var keep_id: String = ""
@@ -38,6 +38,7 @@ var _cells: Dictionary = {}      # instance id -> its GearCell in the list
 var _todo: Array = []            # pieces still to get their cell
 var _hush: Control               # over everything while the pieces burn: a tap ends it, but not one on MERGE
 var _resting: bool = false
+var _sure: bool = false          # an item with levels would be spent: MERGE was tapped once and asks again
 var _board: MergeAllDialog
 
 
@@ -69,6 +70,7 @@ func open() -> void:
 	_build_foot()
 	_page.resized.connect(_place)
 	_place()
+	_rest()
 	_refresh()
 	UiMotion.fade_in(self, 0.15)
 
@@ -245,13 +247,35 @@ func _show_pick() -> void:
 	_hint.visible = not _groups.is_empty()
 	_hint.text = "A worn item is used here: it comes off when you merge." if any_worn else "Tap one of the three above to keep its kind."
 	_hint.add_theme_color_override("font_color", UiKit.CYAN if any_worn else UiTokens.TEXT_MUTED)
+	_sure = false; _ask()
+
+
+## The button, and the line over it when an upgraded piece would be spent.
+func _ask() -> void:
 	var ready_: bool = picked.size() == 3
+	if _sure:
+		_hint.text = "An upgraded item is used here: its levels are lost."
+		_hint.add_theme_color_override("font_color", UiTokens.GOLD_LIGHT)
 	_go.disabled = not ready_ or _resting
 	all_btn.disabled = _resting or not GearMerge.any()
-	_go.label.text = "MERGE" if ready_ else "PICK 3 ITEMS"
+	_go.label.text = "PICK 3 ITEMS" if not ready_ else ("MERGE ANYWAY" if _sure else "MERGE")
+
+
+## MERGE takes no tap for a moment.
+func _rest() -> void:
+	_resting = true
+	create_tween().tween_callback(func() -> void: _resting = false; _ask()).set_delay(REST)
+
+
+## An upgraded piece among the three (the result starts at level 1).
+func _has_levels() -> bool:
+	var im: Node = get_tree().root.get_node("InventoryManager")
+	return picked.any(func(iid: String) -> bool: return int((im.call("get_item_instance", iid) as Dictionary).get("level", 1)) > 1)
 
 
 func _on_merge() -> void:
+	if _has_levels() and not _sure:   # asked once more, in place
+		_sure = true; _rest(); _ask(); return
 	if altar.rite != null or not bool((get_tree().root.get_node("InventoryManager").call("merge_items", picked, keep_id) as Dictionary).get("merged", false)): return
 	for iid: String in picked:
 		if _cells.has(iid): (_cells[iid] as GearCell).modulate.a = 0.25   # spent
@@ -264,13 +288,8 @@ func _on_merge() -> void:
 	add_child(_hush)
 	altar.burn(func() -> void:
 		_hush.queue_free()
-		_resting = true
-		_refresh()
-		var tw: Tween = create_tween()
-		tw.tween_interval(REST)
-		tw.tween_callback(func() -> void:
-			_resting = false
-			_show_pick()))
+		_rest()
+		_refresh())
 
 
 func _on_merge_all() -> void:

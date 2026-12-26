@@ -130,20 +130,21 @@ func test_words() -> void:
 		return table.has(str((p as Dictionary)["title"])) and table.has(str((p as Dictionary)["text"]))) and ResourceLoader.exists("res://assets/sprites/ui/archive/%s.png" % ID))
 
 
+## The stages of the campaign he stands in (data/stages.json, written by tools/sim/stage_foes.py).
+func _places() -> Array:
+	var out: Array = []
+	for st: Dictionary in root.get_node("DataManager").call("get_all_stages"):
+		for n: Dictionary in st["nodes"]: if str(n.get("enemyId", "")) == "enemy_sunpiercer": out.append("%d-%d" % [int(st["chapter"]), int(st["stage"])])
+	return out
+
+
 func test_pools() -> void:
-	var shared: int = 0
-	var others: int = 0
-	for v: Variant in _json("res://data/stages.json")["stages"]:
-		for n: Variant in (v as Dictionary)["nodes"]:
-			var nd: Dictionary = n as Dictionary
-			if not EnemyPool.fields(nd, ID): continue
-			if int((v as Dictionary)["chapter"]) == 5 and str(nd.get("role", "")) == "NORMAL" and nd.get("enemyPool", []) == [KNIGHT, ID, "enemy_bloodmail"]: shared += 1
-			else: others += 1
-	chk("six normal fights of chapter 5 draw him, the Eclipsed Knight or Bloodmail (%d), no other fight of the campaign" % shared, shared == 6 and others == 0)
+	var places: Array = _places()
+	chk("the campaign fields him where the table says %s" % str(places), places == ["5-1", "5-5"])
 	var modes: Dictionary = _json("res://data/modes.json")
 	var lists: Array = [modes["trial"]["pools"]["NORMAL"], modes["abyss"]["pools"]["NORMAL"]]
 	for t: Variant in modes["treasure"]["tiers"]: lists.append((t as Dictionary)["pools"]["NORMAL"])
-	chk("the modes' normal pools draw him with the other eight", lists.size() == 5 and lists.all(func(l: Variant) -> bool: return (l as Array).size() == 9 and (l as Array).has(ID)))
+	chk("the modes' normal pools draw him with the other twelve", lists.size() == 5 and lists.all(func(l: Variant) -> bool: return (l as Array).size() == 13 and (l as Array).has(ID)))
 
 
 func test_turns() -> void:

@@ -10,6 +10,7 @@ extends SceneTree
 ## Env SIMSTATS=<hp,attack,defense,gauge>: that enemy with these base stats instead of the data.
 ## Env BUILD=starter: the hero has only his free skills (skill_tree.json nodes that cost nothing), plus the ones in PLUS=<skill id,...>; GEAR=<level a stage, comma separated>
 ## wears those levels instead of the reference gear (tools/sim/newcomer_gear.py gives what a new player really has); BYMOVE=1 prints the casts per fight.
+## Env RULES=1: the miasma of chapter 2 and the fog of chapter 3 count too (a whole stage with its HP carried: stage_run_sim.gd).
 ## Env DODGE=all: a player who dodges everything (a beginner learning the moves).
 ## Parry model: every enemy hit is answered with a tap offset from its impact by N(0, sigma) ms (Dodge for unblockable hits).
 
@@ -138,7 +139,7 @@ func _fight(stage: Dictionary, node: Dictionary, sigma: float) -> Dictionary:
 	var fsm := BattleFSM.new()
 	fsm.auto_process = false
 	root.add_child(fsm)
-	fsm.start_expedition_node(hero_id, stage, node, RunEffects.build([], {}, str(stage.get("mutator", "NONE")) if not ((dm.get_mutator(str(stage.get("mutator", "NONE"))) as Dictionary).get("sky", {}) as Dictionary).is_empty() else "NONE"), {})   # the skies of chapters 4 and 5 count; miasma and fog never did
+	fsm.start_expedition_node(hero_id, stage, node, RunEffects.build([], {}, str(stage.get("mutator", "NONE")) if OS.get_environment("RULES") == "1" or not ((dm.get_mutator(str(stage.get("mutator", "NONE"))) as Dictionary).get("sky", {}) as Dictionary).is_empty() else "NONE"), {})   # the skies of chapters 4 and 5 count; miasma and fog never did
 	fsm.hero_data["skillIds"] = ({"aldric": ALDRIC_BUILD, "samurai": SAMURAI_BUILD, "althea": ALTHEA_BURST if OS.get_environment("ALTHEA") == "burst" else ALTHEA_BUILD, "valeria": VALERIA_STORM if OS.get_environment("VALERIA") == "storm" else VALERIA_BUILD}[HEROES.find_key(hero_id)] as Array).duplicate()
 	if OS.get_environment("BUILD") == "starter": fsm.hero_data["skillIds"] = _starter_build()
 	staggers = 0
@@ -168,7 +169,7 @@ func _fight(stage: Dictionary, node: Dictionary, sigma: float) -> Dictionary:
 					tapped = fsm.hit_index
 					offset = _gauss(sigma)
 					act = "PARRY" if bool(hit.get("canParry", true)) and not dodge_only else "DODGE"
-				if float(fsm._state_elapsed_ms) >= float(hit.get("impactTimeMs", 0)) + offset and offset > -9999.0:
+				if float(fsm._state_elapsed_ms) >= float(hit.get("impactTimeMs", 0)) + float(TimingController.AIM_MS[act]) + offset and offset > -9999.0:
 					fsm.submit_defense_tap(act)
 					offset = -99999.0
 		else:
@@ -187,6 +188,9 @@ func _set_gear(level: int) -> void:
 	var pts: Dictionary = {}   # env POINTS=attack:10,maxHp:5: the hero's level points (HeroLevels)
 	for part: String in OS.get_environment("POINTS").split(",", false): pts[part.get_slice(":", 0)] = int(part.get_slice(":", 1))
 	sm.data["roster"]["levels"] = {hero_id: {"xp": HeroLevels.xp_at(30), "spent": pts, "resets": 0, "gifts": []}} if not pts.is_empty() else {}
+	if OS.get_environment("WEAR") != "":   # only these items, at level 1 (the sword of the tutorial)
+		for tid: String in OS.get_environment("WEAR").split(","): im.call("equip_item", str((im.call("add_equipment_instance", tid, 1, false) as Dictionary)["instanceId"]))
+		return
 	if level > 0:
 		for tid: String in GEAR_ITEMS:
 			im.call("equip_item", str((im.call("add_equipment_instance", tid, level, false) as Dictionary)["instanceId"]))
@@ -231,7 +235,7 @@ func _solve_atk(enemy: Dictionary, hero: Dictionary, hits: float) -> float:
 
 
 func _role_key(node: Dictionary, is_last: bool, pool_enemy: Dictionary) -> String:
-	if str(pool_enemy.get("rank", "")) in ["S", "SS"] or (is_last and not node.has("enemyPool")): return "BOSS"   # 4-5 and 5-5: an A enemy stands in for the boss
+	if str(pool_enemy.get("rank", "")) in ["S", "SS"]: return "BOSS"
 	if str(node.get("role", "")) == "NORMAL": return "NORMAL"
 	return "FINAL" if is_last else "ELITE"
 
@@ -245,7 +249,7 @@ func _groups(battles: Array) -> Dictionary:
 	var g: Dictionary = {}
 	for bi: int in range(battles.size()):
 		var node: Dictionary = battles[bi] as Dictionary
-		var pool: Array = node.get("enemyPool", [node["enemyId"]]) as Array
+		var pool: Array = [node["enemyId"]]
 		var rk: String = _role_key(node, bi == battles.size() - 1, dm.get_enemy(str(pool[0])))
 		if not g.has(rk): g[rk] = []
 		(g[rk] as Array).append(bi)
@@ -354,8 +358,8 @@ func _pass(fights: int, sigma: float, only: PackedStringArray, mode: String, hp_
 		for rk: String in groups:
 			var members: Array = groups[rk] as Array
 			var node: Dictionary = (battles[int(members[0])] as Dictionary).duplicate(true)
-			var pool: Array = node.get("enemyPool", [node["enemyId"]]) as Array
-			var alone: String = OS.get_environment("SIMENEMY")   # only the nodes that field this enemy, against it alone (to compare the enemies of one pool)
+			var pool: Array = [node["enemyId"]]
+			var alone: String = OS.get_environment("SIMENEMY")   # only the nodes that field this enemy, against it alone (to look at one enemy)
 			if alone != "":
 				if not pool.has(alone): continue
 				pool = [alone]
@@ -415,6 +419,9 @@ func _measure(st: Dictionary, node: Dictionary, pool: Array, fights: int, sigma:
 	for i: int in range(fights):
 		var nd: Dictionary = node.duplicate(true)
 		nd["enemyId"] = str(pool[i % pool.size()])
+		if OS.get_environment("KING") != "" and nd.has("becomes"):   # KING=hpScale,atkScale,shieldLayers,heal: other numbers for the one who comes out of the last boss
+			var kg: PackedStringArray = OS.get_environment("KING").split(",")
+			(nd["becomes"] as Dictionary).merge({"hpScale": float(kg[0]), "atkScale": float(kg[1]), "shieldLayers": int(kg[2]), "heal": float(kg[3])}, true)
 		var r: Dictionary = _fight(st, nd, sigma)
 		await process_frame   # the fight's queued free runs, as in the game (else memory piles up)
 		won += 1.0 if bool(r["won"]) else 0.0

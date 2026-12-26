@@ -328,6 +328,78 @@
    ]
   },
   {
+   "id": "enemy_gravelayer",
+   "show": 1.0,
+   "parts": [
+    {
+     "title": "The Gentle Hands",
+     "text": "The masons who dug the graveyard under the cathedral were tired of seeing the dead dropped. So they carved two hands broad enough to hold a grown man the way one holds a sleeper. Then, because hands need something to carry them, they carved the rest. It took the dead down the steps one at a time and set them in the ground so softly that the earth made no sound."
+    },
+    {
+     "title": "The Names",
+     "text": "It could not read, and it was afraid of forgetting. After each burial it knelt in front of the mason, and he cut the name into its stone. Thumb, wrist, shoulder, chest. When there was no room left on it, he cut them smaller. On quiet nights the names gave a little light, and it stood very still so as not to wake them."
+    },
+    {
+     "title": "Lying Down Again",
+     "text": "Since the ash fell, the dead do not stay down. It finds them standing with their hands held out, and it thinks it must have laid them badly. So it takes them up, lays them down again, beats the earth flat and sets a stone on top. They get up. It begins again. When something comes toward it on two feet, it does not ask whether it is alive. It has already made room for one more name."
+    }
+   ]
+  },
+  {
+   "id": "enemy_pyre_eater",
+   "show": 1.0,
+   "parts": [
+    {
+     "title": "The Dry Hill",
+     "text": "Nobody can be buried in the marsh. Every grave fills with water. So the villages kept one dry hill, and on it one man who burned the dead. He stacked the wood straight, he closed the eyes himself, and he sent the family home before the fire reached the face. In all his years no one had ever called out of a pyre of his."
+    },
+    {
+     "title": "Nine Pyres",
+     "text": "Then the ash came down into the low land and into the wells, and the dead no longer died all the way. He did not know. That night there were nine pyres. The first one called for his wife. The second asked him, by name, to stop. Water would not put that fire out. So he knelt, took the embers in both hands and swallowed them, one pyre after another, until the hill was quiet."
+    },
+    {
+     "title": "A Shut Mouth",
+     "text": "They had not gone quiet. They had only gone somewhere else. The heat split his skin and grew horns out of him, and still he keeps his jaws shut, because whenever they open the fire comes out, and so do the nine. Wherever something burns he goes to it, in case there is someone inside. The living are warm too. He can no longer tell the difference."
+    }
+   ]
+  },
+  {
+   "id": "enemy_welltaster",
+   "show": 1.0,
+   "parts": [
+    {
+     "title": "The First Mouthful",
+     "text": "A marsh well can go bad in a single night, and the water looks no different. So the village kept one man to drink before anyone else. He took the first mouthful at dawn. If he was still standing at noon he rang the bell, and the buckets went down. In thirty years he was sick eleven times. The village never was."
+    },
+    {
+     "title": "The Noon Bell",
+     "text": "The morning after the ash he drank, and it tasted of iron. He sat down beside the well and waited, sure that this time he would not see noon. Noon came. Nothing hurt. Nothing had hurt since dawn, and he took that for good news. Nobody had told him that since that night no one could die of anything. He rang the bell. They drank to his health."
+    },
+    {
+     "title": "An Open Hand",
+     "text": "They rotted on their feet, and some of them still thanked him for the water. He climbed down to find what was in it, and it found him first. It burns green in his chest now. When he hears steps he comes up and holds out his hand, full. There is no malice in it. If one person could drink and simply die, the way people used to, he would know the well was clean. Then he could ring the bell again."
+    }
+   ]
+  },
+  {
+   "id": "enemy_half_given",
+   "show": 1.0,
+   "parts": [
+    {
+     "title": "The Cut",
+     "text": "They tied him to the altar like the ones before him. He had been told that it would be quick. The blade was half way through when he got his teeth into the hand that held it, and the hand let go. He pulled the blade out of his own chest, because it was in the way, and ran. He still has it. It is the only thing they ever gave him."
+    },
+    {
+     "title": "Already Counted",
+     "text": "Nobody came after him. There was a mark beside his name on the list; it had been made beforehand, to save time. But what waits behind the Rift does not read lists. It counts. It had been given a half, and it has been pulling at the other half ever since. Where the lost part used to be, the horns came in."
+    },
+    {
+     "title": "The Way Back Up",
+     "text": "The cut will not close. It is a door left ajar, and every night it draws him up the road towards the altar. He holds on to whatever is there, and when that is not enough he hurts himself, since pain is at least his own. Whoever comes along that road has a knife, he is sure of it, and has been sent to finish. He has decided that they will not."
+    }
+   ]
+  },
+  {
    "id": "enemy_malvok",
    "show": 0.95,
    "parts": [
@@ -405,7 +477,7 @@
    "parts": [
     {
      "title": "Two Doors",
-     "text": "The sky broke twice, on two different nights. People buried the dead of the first, and then the dead of the second, and believed that these were two disasters. There was only one thing. It was too large for a door, so it used two. One half swallowed the sun over the vanguard of Aldric. The other half swallowed the moon over the roof of Althea."
+     "text": "The sky broke twice, on two different nights. People buried the dead of the first, and then the dead of the second, and believed that these were two disasters. There was only one hunger. It had no body, and what has no body cannot use a door. On the first night it swallowed the sun over the vanguard of Aldric. On the second it swallowed the moon over the roof of Althea."
     },
     {
      "title": "The Knocking",
@@ -413,7 +485,25 @@
     },
     {
      "title": "The Joining",
-     "text": "The hole in its chest is where the halves closed on each other. There the moon lies on the sun and does not move on. It is not angry, and it hates nobody. It has only just woken, and it has been hungry since before the first day. When the last thread of light goes out between them, the shadow falls. Nothing that it has fallen on is still where it was."
+     "text": "The hole in its chest is where the halves closed on each other. There the moon lies on the sun and does not move on. Something stands between them and holds them together, about as tall as a man. When the last thread of light goes out, the shadow falls, and nothing that it has fallen on is still where it was. The hunger hates nobody. What stands inside it wants more than to eat."
+    }
+   ]
+  },
+  {
+   "id": "enemy_auremont",
+   "show": 0.9,
+   "parts": [
+    {
+     "title": "The One Who Paid",
+     "text": "Auremont ruled longer than any king before him, and he was growing old. Every evening he stood at the window and watched the sun go down on something that was his. The Order told him that a sun could be kept. They told him the price, in gold and in names. He paid the gold the same day. He asked them not to read him the names."
+    },
+    {
+     "title": "The Vessel",
+     "text": "On the night of the rite the sky opened, and what waited behind it had no body to come in. Others prayed or ran. He took off his crown, stepped up to the altar and told it that it could have his. That night it brought him the sun. Later it brought him the moon. The two halves closed round him like a door, and the world gave the shell a name. Nobody asked who was wearing it."
+    },
+    {
+     "title": "The Morning",
+     "text": "He has not slept since, and he has not been cold. When the shell broke there was a dawn, and he closed his hand on it, because he had paid for it. He looked like a man again. He had only stopped needing the rest. In the end it was the light that let go of him. An old man in a burnt shirt sat down on the stones, turned his face to the sun and felt that it was warm. Then he slept."
     }
    ]
   }
@@ -787,7 +877,7 @@
      "kind": "fire_shield"
     },
     {
-     "name": "Undying Flame Body",
+     "name": "Oni Possession",
      "text": "A parry burns the enemy back.",
      "kind": "flame_body"
     },
@@ -907,7 +997,7 @@
      "kind": "karma_fire"
     },
     {
-     "name": "Hellfire Mark",
+     "name": "Karma Brand",
      "text": "The next hit lands much harder: the first blow of the next skill.",
      "kind": "mark"
     },
@@ -1111,7 +1201,7 @@
    "stage": "5-4"
   },
   {
-   "text": "Morvane was still counting, one short, when the door opened. He was the one, and the count came right at last. What stepped through held the sun in one hand and the moon in the other, and in its chest, where the two met, was the Black Eclipse. When it fell, the moon let go of the sun, and there was a dawn. It lasted for one breath, and it was very beautiful. The knocking has stopped. Nobody knocks at a door that is open.",
+   "text": "Morvane was still one short when the door opened. He was the one. What stepped through held the sun in one hand and the moon in the other. When it fell there was a dawn, one breath long, and then a hand closed on it from the inside. It was the hand of the king who had paid for the rite. When he fell too, the moon let go of the sun, and this time the morning stayed. The knocking has stopped. Nobody knocks at a door that is open.",
    "stage": "5-5"
   }
  ],
@@ -1126,7 +1216,7 @@
   "rl_phantom_feather": "The Skullbeak sheds one of these for every name it has learned. Hold it to your ear and you will hear a last breath. Hold it a little longer and it will be drawn in again, as if to speak.",
   "rl_headsman_seal": "It was pressed on the sentence of everyone who refused. There was never any ink in the house. They used what the last one had left behind, so each warrant is signed by the one before it.",
   "rl_soul_mirror": "A looking glass from the Sanctum of the Waning Moon. The one inside blinks a moment later than you do. Lately the delay has been getting shorter. It is nearly ready.",
-  "rl_cursed_crown": "A king paid for the rite. He asked for a sun that would never set, and he was given one. It burns inside the skull. He has not slept or been cold since, and he would like very much to be both.",
+  "rl_cursed_crown": "A king paid for the rite. He asked for a sun that would never set, and he was given one. He took this off to receive it. He has not slept or been cold since, and he would like very much to be both.",
   "rl_branding_iron": "It marked those who had been chosen for the altar. In one village the smith was told to choose. He heated the iron and branded everybody, himself last, so that he would not have to. The Order thanked him and sent more carts."
  }
 }

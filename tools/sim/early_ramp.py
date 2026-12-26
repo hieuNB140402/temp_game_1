@@ -2,6 +2,9 @@
 Chapter 1 is fitted for a player with only the three free skills and the gear he really has there (newcomer_gear.py); chapter 2 bridges to chapter 3, which stays.
 hpScale is the smoothed result of `combat_sim.gd -- refine` with BUILD=starter; atkScale is solved for GEAR (SOLVEATK=1) and read from the json files it wrote."""
 import json, math, os, sys
+if '--old' not in sys.argv:
+    sys.exit('The numbers of 1-1 to 2-5 were fitted again on 2026-12-26 over whole stages (stage_run_sim.gd, spec 11 section 0). --old writes those of 2026-12-23 back.')
+sys.argv.remove('--old')
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from stages_emit import emit
 W = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')) + '/'

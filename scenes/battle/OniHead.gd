@@ -1,6 +1,6 @@
 class_name OniHead
 extends Node
-## The oni head the samurai wears while Undying Flame Body lasts (KarmaAura owns this): his rig's head picture is changed for the owner's
+## The oni head the samurai wears while Oni Possession lasts (KarmaAura owns this): his rig's head picture is changed for the owner's
 ## (rig/head_oni.png, the same 23 x 20 art px), the ponytail goes, and a mane of fire burns on it. The fire hangs on the head joint inside the rig,
 ## so every clip, afterimage and flash has it, but it always burns upwards. Data: data/karma_fx.json layers of vfx_karma_body with "role"
 ## "head" (the lasting fire), "head_in" and "head_out" (the change; the picture changes "swap" s into it), "z" = the draw order in the rig (the head is 20).

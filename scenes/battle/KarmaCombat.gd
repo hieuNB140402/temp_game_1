@@ -15,7 +15,7 @@ var brittle_turns: int = 0
 var shield: int = 0
 var shield_turns: int = 0
 var realm_turns: int = 0
-var body_k: float = 1.0                       # the level of the skill that set each: Undying Flame Body, Hellfire Mark
+var body_k: float = 1.0                       # the level of the skill that set each: Oni Possession, Karma Brand
 var mark_k: float = 1.0
 var body_turns: int = 0
 var counter_last: bool = false   # a Counterattack landed in the enemy turn just before this one
@@ -46,7 +46,7 @@ func max_stacks() -> int:
 
 
 ## A new enemy: what sat on the old one (Nghiệp Hỏa, the mark, Vỡ Giáp) is gone. What is on the hero (stance, fire shield,
-## A Tu La turns, Bất Diệt Hỏa Thân) stays; across expedition nodes RunCarry puts it back on the new fight.
+## A Tu La turns, Quỷ Thần Nhập Thể) stays; across expedition nodes RunCarry puts it back on the new fight.
 func reset_for_enemy() -> void:
 	stacks = 0; mark_turns = 0; brittle_turns = 0
 	counter_last = false; _counter_now = false; extra_ready = false; _extra_used = false
@@ -223,7 +223,7 @@ func _change_stance(to: String, realm_len: int) -> void:
 		realm_turns = maxi(realm_turns, realm_len)
 
 
-## Bất Diệt Hỏa Thân: a parry sets the blade off against the attacker. Returns the damage dealt (0 if the buff is not active).
+## Quỷ Thần Nhập Thể: a parry sets the blade off against the attacker. Returns the damage dealt (0 if the buff is not active).
 func on_parry(fsm: BattleFSM) -> int:
 	if body_turns <= 0:
 		return 0

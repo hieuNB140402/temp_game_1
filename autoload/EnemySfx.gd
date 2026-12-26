@@ -20,7 +20,9 @@ const PASSIVE_EVENTS: Dictionary = {"bleed": "bleed", "rust": "rust", "rust_heal
 	"roar_ring": "roarRing",   # Vaelor: VaelorRoar (a sonic ring landed)
 	"wave_break": "waveBreak", "wave_break_big": "waveBreakBig",
 	"arrow_burst": "arrowBurst", "arrow_stone": "arrowStone", "sun_burst": "sunBurst",
-	"blood_cut": "bloodCut", "blood_through": "bloodThrough"}   # Bloodmail; the Sunpiercer before it, the line above the Black Tide Caller: an "event" of his effect rows (EnemyMoveDirector._fx)
+	"tribute_drain": "tributeDrain",   # King Auremont
+	"blood_cut": "bloodCut", "blood_through": "bloodThrough",   # Bloodmail
+	"stone_break": "stoneBreak", "stone_split": "stoneSplit", "stone_past_by": "stonePast"}   # the Gravelayer; the Sunpiercer in the line above Bloodmail, the line above the Black Tide Caller: an "event" of his effect rows (EnemyMoveDirector._fx)
 
 var play: Callable   # AudioManager.play_key(key, extra_delay, extra_db)
 var enemy_id: String = ""   # the enemy whose clips were heard last: its events are looked up under it

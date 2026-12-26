@@ -1,6 +1,6 @@
 extends SceneTree
 ## A string of blows defended badly (2026-12-25): parries pressed too early, too late, twice, or on a blow that can only be dodged. Whatever the hero presses, every blow of
-## the enemy keeps its own clip and its distance, costs HP exactly once unless it was defended, at the blow and not before it, and the enemy ends at home.
+## the enemy keeps its own clip and its distance, costs HP exactly once unless it was defended, as it touches him (TimingController.TOUCH_MS) and not before it, and the enemy ends at home.
 ## Env MISS=<enemy id,...> plays only those, TRIES=<n> random strings an attack. Needs --fixed-fps 60.
 
 const NOT_AT_IT: int = -9999
@@ -95,11 +95,12 @@ func _initialize() -> void:
 			pause_at = int((hits[0] as Dictionary)["impactTimeMs"]) - 250
 			var after_pause: Array[int] = await _turn(atk, [])
 			ok(after_pause == still or range(still.size()).all(func(i: int) -> bool: return absi(after_pause[i] - still[i]) <= 8), "%s after a pause: the blows land from %s, otherwise %s" % [atk["id"], after_pause, still])
-			for n: int in range(tries + 2):
+			for n: int in range(tries + 3):
 				var presses: Array = []
 				for i: int in hits.size():
 					if n == 0: presses.append([i, -400, "PARRY"])          # always too early
 					elif n == 1: presses.append([i, -60, "PARRY"])         # well timed, the red ones too
+					elif n == 2: presses.append([i, -215, "PARRY"])        # as early as a parry counts, while he still walks in
 					elif randf() < 0.85:
 						presses.append([i, randi_range(-520, 170), "PARRY" if randf() < 0.8 else "DODGE"])
 						if randf() < 0.25: presses.append([i, int(presses[-1][1]) + randi_range(40, 200), "PARRY"])
@@ -113,7 +114,10 @@ func _initialize() -> void:
 				for i: int in hits.size():
 					var mine: Array = hurts.filter(func(h: Dictionary) -> bool: return int(h["i"]) == i)
 					if i < got.size() or not good.has(hits.size()): ok(mine.size() + good.count(i) == 1 or i >= got.size(), "%s: blow %d settled %d times" % [tag, i, mine.size() + good.count(i)])
-					for h: Dictionary in mine: ok(int(h["at"]) >= -17, "%s: blow %d costs HP %d ms before it lands" % [tag, i, -int(h["at"])])
+					var due: int = int((hits[i] as Dictionary).get("lateMs", TimingController.TOUCH_MS))
+					for h: Dictionary in mine:
+						ok(int(h["at"]) >= -17, "%s: blow %d costs HP %d ms before it lands" % [tag, i, -int(h["at"])])
+						ok(int(h["at"]) <= due + 34, "%s: blow %d costs HP %d ms after it lands" % [tag, i, int(h["at"])])
 				ok(absf(foe.position.x - foe._home_pos.x) < 3.0, "%s: the enemy ends %d px from home" % [tag, roundi(foe.position.x - foe._home_pos.x)])
 	print("MISSTEST pass=%d fail=%d" % [checks - fails, fails])
 	quit(1 if fails > 0 else 0)

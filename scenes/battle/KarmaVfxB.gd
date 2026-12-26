@@ -1,8 +1,8 @@
 class_name KarmaVfxB
 extends RefCounted
-## Effects of Bất Diệt Hỏa Thân, Hỏa Ngục Dấu Ấn, Đoạn Hồn Trảm and Khai Mở: A Tu La Giới (the rest of the kit's second half is in KarmaVfxEx, which calls these). Never circles or rings.
+## Effects of Quỷ Thần Nhập Thể, Nghiệp Hỏa Ấn, Đoạn Hồn Trảm and Khai Mở: A Tu La Giới (the rest of the kit's second half is in KarmaVfxEx, which calls these). Never circles or rings.
 
-# ---------------------------------------------------------------- Bất Diệt Hỏa Thân: the fire takes his body (lava cracks across the armour, a gust of flame off him); KarmaAura keeps embers on him while it lasts
+# ---------------------------------------------------------------- Quỷ Thần Nhập Thể: the fire takes his body (lava cracks across the armour, a gust of flame off him); KarmaAura keeps embers on him while it lasts
 
 static func body(host: Node, h: Vector2) -> void:
 	if not is_instance_valid(host):
@@ -14,7 +14,7 @@ static func body(host: Node, h: Vector2) -> void:
 	VfxKit.shake(host, 8.0, 0.16)
 
 
-# ---------------------------------------------------------------- Hỏa Ngục Dấu Ấn: the brand flicked off the katana's point sears into his chest and its fire climbs over his head,
+# ---------------------------------------------------------------- Nghiệp Hỏa Ấn: the brand flicked off the katana's point sears into his chest and its fire climbs over his head,
 # where the mark ignites as the tsuba clicks home (pixel sheets mark64_*, data/karma_fx.json; the lasting mark is KarmaAura's). Here only the layers' "shakes"
 # ([[t, strength], ...]) and "stop" ([t, secs], a hit-stop); the old thread and drawn sigil come back when "drop" no longer lists them.
 

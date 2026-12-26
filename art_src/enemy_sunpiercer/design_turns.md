@@ -10,6 +10,7 @@ the shoulder, the armpit, the drawing arm and what lay behind the bow are painte
 - `rig/tools/archer_pose.py`: the pose solver (`clip`). `set` s / d swaps the pictures (never half way: `at()` keeps A until the swap). `pull` 0 to 1 draws the string; the forearm lies along the arrow while drawing and
   the elbow slides level behind the shoulder. `aim` turns bow, arrow and arm together. `grab` puts the free hand on the ring in his chest.
 - `archer_anims.py` (idle: legs and pelvis dead still), `archer_states.py` (hurt, stagger, stunned, recover, defeated 3 s), `archer_attacks.py` (the attacks and the points their effects use), `build_archer.py`.
+- `rig/tools/matte.py`: takes the shine off every part at the end of `cut_parts.cut`. `LEVEL` 2 is the approved one; `MATTE=0..3` in the environment shows another (0 = as painted).
 - `fx/`: `fires.py` (his own fires), `states.py`, `death.py`, `shot.py` (arrow and wound), `thread.py` (the burning thread; it holds the display scale, change both), `sun.py` (the sky arrows, the black sun). `pack.py` packs them.
 - `tools_port/`: `attacks.py` (his attack data), `wire.py` (writes his block of `enemies.json`), `port.py` (how he was put into the game, line by line at anchors).
 - `build.sh` rebuilds rig and sheets. Sounds: `tools/audio/synth_sunpiercer.py`, `sunpiercer_cues.json`. Shots: `tools/rig/archer_*_shot.gd`. The portrait needs `archive_portraits.gd` with DISPLAY 0.70, or its cells are not 4 px.
@@ -27,6 +28,7 @@ An arrow says how it ended through an effect `event` (`arrow_burst`, `arrow_ston
 - Legs still while he stands; a slim upper arm, only the armpit patched.
 - Real joints: "chỉnh lại các khớp tay, gối cho thật hơn", then the arm while drawing (no V folded in front of the chest). The knee plates turn with the knee.
 - Arrows out of the sky fall straight down.
+- "Bớt độ bóng" (Task 20.171): dry ash, no light of polished metal; only what burns is bright.
 - Sounds: a bow that creaks and a string that cracks, a short dead stab, only then fire. No human voice: a furnace drawing breath, charcoal splitting.
 
 ## His entrance (Task 20.145, approved 2026-12-25)

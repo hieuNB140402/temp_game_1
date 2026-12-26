@@ -86,56 +86,36 @@ func create_default_save(now_ts: int = -1) -> Dictionary:
 			"claimedWeeklyTiers": [], "boxAdHistory": {},
 			"upgradeReliefDayKey": "", "upgradeReliefUsedToday": 0,
 		},
+		"tutorial": {"step": "LANG", "gift": false, "sword": "", "seen": []},   # TutorialFlow: where the new player is, the sword he was given, the screens introduced
 		"settings": {"musicVolume": 1.0, "sfxVolume": 1.0, "fps": FrameRate.DEFAULT, "language": "en"},
 	}
 
 
 func load_game(now_ts: int = -1) -> bool:
 	_is_loaded = true
-	if not FileAccess.file_exists(save_path):
+	var got: Dictionary = SaveFile.read(save_path, _get_passphrase())   # the save, or the one before it when the game was killed while writing
+	if not got.has("payload"):
+		var none: bool = not FileAccess.file_exists(save_path)
+		if not none:
+			push_warning("SaveManager: %s; resetting default." % str(got["error"]))
+			SaveFile.set_aside(save_path)
 		data = create_default_save(now_ts)
-		save_game(now_ts)
-		return true
+		if none: save_game(now_ts)
+		return none
+	var saved: Dictionary = got["payload"] as Dictionary
+	if not str(got["from"]).is_empty(): push_warning("SaveManager: the save was read from its %s copy." % str(got["from"]))
 
-	var file: FileAccess = FileAccess.open_encrypted_with_pass(save_path, FileAccess.READ, _get_passphrase())
-	if file == null:
-		push_warning("SaveManager: failed to open encrypted save (%s); resetting default." % error_string(FileAccess.get_open_error()))
-		data = create_default_save(now_ts)
-		save_game(now_ts)
-		return false
-
-	var raw_text: String = file.get_as_text()
-	file.close()
-
-	var outer_json: JSON = JSON.new()
-	if outer_json.parse(raw_text) != OK or typeof(outer_json.data) != TYPE_DICTIONARY:
-		push_warning("SaveManager: corrupted envelope JSON; resetting default.")
-		data = create_default_save(now_ts)
-		return false
-
-	var envelope: Dictionary = outer_json.data
-	var payload_str: String = str(envelope.get("payload_json", ""))
-	var stored_hash: String = str(envelope.get("sha256", ""))
-	if payload_str.is_empty() or payload_str.sha256_text() != stored_hash:
-		push_warning("SaveManager: SHA-256 checksum mismatch; resetting default.")
-		data = create_default_save(now_ts)
-		return false
-
-	var inner_json: JSON = JSON.new()
-	if inner_json.parse(payload_str) != OK or typeof(inner_json.data) != TYPE_DICTIONARY:
-		push_warning("SaveManager: inner payload invalid; resetting default.")
-		data = create_default_save(now_ts)
-		return false
-
-	if int((inner_json.data as Dictionary).get("schemaVersion", 0)) != SCHEMA_VERSION:
-		push_warning("SaveManager: save schema %s is not %d; starting a fresh save (no migration)." % [str((inner_json.data as Dictionary).get("schemaVersion", 0)), SCHEMA_VERSION])
+	if int(saved.get("schemaVersion", 0)) != SCHEMA_VERSION:
+		push_warning("SaveManager: save schema %s is not %d; starting a fresh save (no migration)." % [str(saved.get("schemaVersion", 0)), SCHEMA_VERSION])
 		data = create_default_save(now_ts)
 		save_game(now_ts)
 		return false
-	SaveMigration.keep_old_starters(inner_json.data as Dictionary)   # before the defaults, which carry its mark
-	data = SaveMigration.rename_gear(_merge_defaults(inner_json.data, create_default_save(now_ts))) as Dictionary
+	SaveMigration.no_tutorial(saved)
+	SaveMigration.keep_old_starters(saved)   # before the defaults, which carry its mark
+	data = SaveMigration.rename_gear(_merge_defaults(saved, create_default_save(now_ts))) as Dictionary
 	_sync_free_heroes(now_ts)
 	evaluate_clock_integrity(now_ts)
+	if not str(got["from"]).is_empty(): SaveFile.write(save_path, _get_passphrase(), data, false)   # whole again, the good copy kept
 	return true
 
 
@@ -159,18 +139,7 @@ func expire_hero_trial(now_ts: int = -1) -> bool:
 func save_game(now_ts: int = -1) -> bool:
 	_ensure_loaded()
 	evaluate_clock_integrity(now_ts)
-	var payload_str: String = JSON.stringify(data, "", true)
-	var envelope: Dictionary = {
-		"payload_json": payload_str,
-		"sha256": payload_str.sha256_text(),
-	}
-	var file: FileAccess = FileAccess.open_encrypted_with_pass(save_path, FileAccess.WRITE, _get_passphrase())
-	if file == null:
-		push_error("SaveManager: unable to write encrypted save (%s)" % error_string(FileAccess.get_open_error()))
-		return false
-	file.store_string(JSON.stringify(envelope))
-	file.close()
-	return true
+	return SaveFile.write(save_path, _get_passphrase(), data)
 
 
 func reset_save(now_ts: int = -1) -> void:

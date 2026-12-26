@@ -80,6 +80,7 @@ func read(index: int) -> void:
 	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(head)
 	col.add_child(ArchiveKit.ink(str(part.get("text", "")), 36))
+	if str(part.get("stage", "")) == "%d-%d" % [Ending.LAST.x, Ending.LAST.y]: col.add_child(_ending_button())
 	_inside.add_child(paper)
 
 
@@ -90,6 +91,18 @@ static func title_of(part: Dictionary) -> String:
 	var dm: Node = (Engine.get_main_loop() as SceneTree).root.get_node("DataManager")
 	var data: Dictionary = dm.call("get_stage", int(stage.get_slice("-", 0)), int(stage.get_slice("-", 1))) as Dictionary
 	return "%s  %s" % [stage, Loc.t(str(data.get("name", "")))]
+
+
+## The ending again, with the hero he plays now.
+func _ending_button() -> SlateButton:
+	var b: SlateButton = SlateButton.new().setup("WATCH THE ENDING", "", "primary", 34)
+	b.name = "EndingButton"
+	b.custom_minimum_size = Vector2(0.0, 104.0)
+	b.pressed.connect(func() -> void:
+		if has_node("Ending"): return
+		var hero: String = str((((get_node("/root/SaveManager").get("data") as Dictionary)["roster"]) as Dictionary).get("selectedHeroId", ""))
+		Ending.play(self, hero))
+	return b
 
 
 func _stages() -> GridContainer:

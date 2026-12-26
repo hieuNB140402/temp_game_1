@@ -1,0 +1,349 @@
+{
+ "_doc": "Sound cues of the Welltaster: one file per id. tools/audio/wire_enemy_cues.py wire <folder> --manifest tools/audio/welltaster_cues.json converts what is there and wires data/audio.json \"enemies\" (tools/audio/synth_welltaster.py mixes them from recordings). clips: rig clip -> ms from the clip start.",
+ "enemy": "enemy_welltaster",
+ "cues": [
+  {
+   "id": "wt_clap",
+   "clips": {
+    "enter": [
+     50,
+     170
+    ]
+   },
+   "priority": 1,
+   "moment": "Tay bám miệng giếng",
+   "length": "0.40 s",
+   "feel": "tay ướt đập lên đá, không khô",
+   "volumeDb": -5,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "wt_pull",
+   "clips": {
+    "enter": [
+     340
+    ]
+   },
+   "priority": 1,
+   "moment": "Gồng lần đầu, tuột tay ở 290 ms, chộp lại ở 410 ms",
+   "length": "0.80 s",
+   "feel": "rên qua nước, đá cọ",
+   "volumeDb": -4,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "wt_haul",
+   "clips": {
+    "enter": [
+     790
+    ]
+   },
+   "priority": 1,
+   "moment": "Kéo người lên chậm",
+   "length": "0.30 s",
+   "feel": "gồng, tiếng lên dần",
+   "volumeDb": -5,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "wt_out",
+   "clips": {
+    "enter": [
+     1030
+    ]
+   },
+   "priority": 1,
+   "moment": "Một cú đập cánh vọt ra",
+   "length": "1.00 s",
+   "feel": "cánh da lớn, khối nước vỡ",
+   "volumeDb": -2,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "wt_sink",
+   "clips": {
+    "enter": [
+     1240
+    ]
+   },
+   "priority": 1,
+   "moment": "Giếng chìm xuống",
+   "length": "0.55 s",
+   "feel": "đá nghiến, nước rút",
+   "volumeDb": -8,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "wt_hurt",
+   "clips": {
+    "hurt": [
+     10
+    ],
+    "hurt_stunned": [
+     10
+    ]
+   },
+   "priority": 1,
+   "moment": "Trúng đòn",
+   "length": "0.45 s",
+   "feel": "giọng sặc nước",
+   "volumeDb": -5,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "wt_drop",
+   "clips": {
+    "stagger": [
+     10
+    ]
+   },
+   "priority": 1,
+   "moment": "Hụt cánh, rơi xuống ở 550 ms, nước chảy ra",
+   "length": "1.15 s",
+   "feel": "giọng tụt, nặng, nước đổ",
+   "volumeDb": -4,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "wt_lift",
+   "clips": {
+    "recover": [
+     10
+    ]
+   },
+   "priority": 1,
+   "moment": "Nước chảy ngược về, đập cánh ở 520 ms",
+   "length": "1.05 s",
+   "feel": "hút vào, cánh da",
+   "volumeDb": -5,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "wt_fall",
+   "clips": {
+    "defeated": [
+     10
+    ]
+   },
+   "priority": 1,
+   "moment": "Rơi xuống sàn ở 310 ms, lửa tắt",
+   "length": "0.80 s",
+   "feel": "giọng tắt dần, nặng",
+   "volumeDb": -4,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "wt_drink",
+   "clips": {
+    "defeated": [
+     700
+    ]
+   },
+   "priority": 1,
+   "moment": "Uống ngụm nước trong, thở ra",
+   "length": "1.15 s",
+   "feel": "nước sạch, một hơi thở",
+   "volumeDb": -5,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "wt_look",
+   "clips": {
+    "atk_sip_1": [
+     180
+    ]
+   },
+   "priority": 1,
+   "moment": "Nhìn nước trong tay",
+   "length": "0.60 s",
+   "feel": "lửa trầm, giọng nhỏ",
+   "volumeDb": -8,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "wt_fly",
+   "clips": {
+    "atk_sip_1": [
+     840
+    ]
+   },
+   "priority": 1,
+   "moment": "Một cú đập bay thẳng tới",
+   "length": "0.50 s",
+   "feel": "cánh da, gió dồn",
+   "volumeDb": -4,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "wt_scoop",
+   "clips": {
+    "atk_sip_1": [
+     1280
+    ]
+   },
+   "priority": 1,
+   "moment": "Múc lên, chạm ở 120 ms",
+   "length": "0.65 s",
+   "feel": "khối nước cháy",
+   "volumeDb": -3,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "wt_draw",
+   "clips": {
+    "atk_sip_2": [
+     60
+    ]
+   },
+   "priority": 1,
+   "moment": "Thu nước về ngực",
+   "length": "0.46 s",
+   "feel": "hút vào",
+   "volumeDb": -7,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "wt_press",
+   "clips": {
+    "atk_sip_2": [
+     500
+    ]
+   },
+   "priority": 1,
+   "moment": "Ấn lòng bàn tay, chạm ở 120 ms",
+   "length": "0.95 s",
+   "feel": "nặng, cháy bung ra",
+   "volumeDb": -1,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "wt_coil",
+   "clips": {
+    "atk_rope_1": [
+     0
+    ]
+   },
+   "priority": 1,
+   "moment": "Cuộn đuôi",
+   "length": "0.32 s",
+   "feel": "da căng, gai cọ",
+   "volumeDb": -8,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "wt_pay",
+   "clips": {
+    "atk_rope_1": [
+     190
+    ]
+   },
+   "priority": 1,
+   "moment": "Đập cánh, đuôi tuôn ra sát sàn",
+   "length": "0.85 s",
+   "feel": "cánh, da trườn trên đá",
+   "volumeDb": -4,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "wt_yank",
+   "clips": {
+    "atk_rope_1": [
+     1380
+    ]
+   },
+   "priority": 1,
+   "moment": "Giật móc về, chạm ở 120 ms",
+   "length": "0.65 s",
+   "feel": "rạch thịt, có sức nặng",
+   "volumeDb": -3,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "wt_swing",
+   "clips": {
+    "atk_rope_2": [
+     30
+    ]
+   },
+   "priority": 1,
+   "moment": "Đuôi vung qua vai",
+   "length": "0.48 s",
+   "feel": "gió nặng",
+   "volumeDb": -7,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "wt_lash",
+   "clips": {
+    "atk_rope_2": [
+     490
+    ]
+   },
+   "priority": 1,
+   "moment": "Quất xuống, chạm ở 130 ms",
+   "length": "0.90 s",
+   "feel": "nặng nhất của đuôi, đá nứt",
+   "volumeDb": -1,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "wt_rise",
+   "clips": {
+    "atk_well_1": [
+     450
+    ]
+   },
+   "priority": 1,
+   "moment": "Đập cánh bay vút lên",
+   "length": "0.60 s",
+   "feel": "cánh da, gầm nhỏ",
+   "volumeDb": -5,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "wt_gale",
+   "clips": {
+    "atk_well_1": [
+     1200
+    ],
+    "atk_well_2": [
+     90
+    ]
+   },
+   "priority": 1,
+   "moment": "Quạt gió cháy, tới nơi ở 350 ms",
+   "length": "0.75 s",
+   "feel": "cánh, lửa trầm lao đi",
+   "volumeDb": -3,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "wt_open",
+   "clips": {
+    "atk_well_3": [
+     190
+    ]
+   },
+   "priority": 1,
+   "moment": "Giếng trồi lên, nước dâng",
+   "length": "0.80 s",
+   "feel": "đá nghiến, ầm từ dưới đáy",
+   "volumeDb": -5,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "wt_well",
+   "clips": {
+    "atk_well_3": [
+     960
+    ]
+   },
+   "priority": 1,
+   "moment": "Cột nước trào lên, chạm ở 160 ms",
+   "length": "1.45 s",
+   "feel": "lặng một thoáng rồi cả khối nước",
+   "volumeDb": 0,
+   "pitchVariance": 0.04
+  }
+ ]
+}

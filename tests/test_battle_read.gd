@@ -78,6 +78,7 @@ func _estimates() -> void:
 				var sk: Dictionary = SkillLevels.of(hero, sid)
 				var est: Dictionary = SkillFacts.estimate(fsm, sk)
 				chk("%s: reading twice says the same" % sid, est == SkillFacts.estimate(fsm, sk))
+				var own: int = fsm.mech.hero.extra_damage(fsm, sk) if fsm.mech.hero != null else 0
 				var told: Array[int] = [-1]
 				var hear: Callable = func(_n: String, dmg: int, _c: bool) -> void: told[0] = maxi(told[0], dmg)
 				var whole: Callable = func(_d: int, _c: bool, _i: int, _n: int, total: int) -> void: told[0] = maxi(told[0], total)
@@ -88,6 +89,7 @@ func _estimates() -> void:
 				while fsm.current_state == BattleFSM.State.PLAYER_ACTION and g < 500:
 					fsm.step_combat(20); g += 1
 				root.get_node("EventBus").disconnect("player_action_impact", hear); root.get_node("EventBus").disconnect("player_hit_landed", whole)
+				if fsm.mech.hero != null and told[0] >= 0 and own > 0: told[0] += own   # the Bleed set off and the Shield given up strike by themselves
 				chk("%s (%s): the card says %d, the hit does %d" % [sid, "dressed" if dressed else "bare", int(est.get("total", 0)), told[0]], int(est.get("total", 0)) == maxi(0, told[0]))
 				chk("%s: art and small art" % sid, SkillTreeArt.picture(sid, false) != null and SkillTreeArt.picture(sid, true) != null)
 				if sid == "sk_aldric_ram": chk("Shield Ram's AP wears the energy icon", SkillFacts.badges(sk) == (["energy"] as Array[String]))

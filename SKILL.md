@@ -13,7 +13,7 @@
 3. **File Size & Modularity:** Keep every `.gd` script under 300 lines. One script = one clear responsibility.
 4. **GDScript 4 Standards:** Always use static types (`var hp: int = 100`, `func calc_dmg() -> int:`). Use `@export` for scene references, `@onready` for child nodes, and `Tween` for procedural animation.
 5. **Monetization Mock Mode:** `MonetizationManager.gd` MUST check `OS.has_feature("mobile")`. When running in Godot Editor/PC, simulate Rewarded Ads (1s delay -> emit `ad_reward_granted`) so all loops are testable without an Android device. There is no IAP and no interstitial ad (owner, 2026-12-21): the game earns only from rewarded ads.
-6. **Offline Save Security:** Always persist player data via `FileAccess.open_encrypted_with_pass()` to `user://save_data.dat` with SHA-256 checksum validation.
+6. **Offline Save Security:** Always persist player data via `FileAccess.open_encrypted_with_pass()` to `user://save_data.dat` with SHA-256 checksum validation, through `SaveFile` (never write over the only good save).
 7. **Hand-editing `.tscn` / `.tres` / `.uid` / `project.godot` / `export_presets.cfg`:** follow `.claude/rules/scene-files.md` (format, ids, uids, the user's open editor, re-import and load check).
 8. **Screen layout:** read the notch and system bars from the `SafeArea` autoload (never `DisplayServer` directly) and keep a screen's content in its centred column (at most 1080 wide; `SafeFrame`, or `ResponsiveLayout.get_column_margins`); backgrounds and dims stay full bleed. Buttons are at least 96 units on their short side. Run `tests/test_layout.gd` after any UI change.
 9. **Language:** every player-visible string is English source text with a Vietnamese entry in `data/i18n/vi_*.json`; a text the code builds is translated with `Loc.t()` BEFORE the `%` (see `docs/ai_specs/13_language.md`). New strings run `python3 tools/i18n/validate_code.py scenes autoload` and `validate_i18n.py`, and `BLADE_LANG=vi` `tests/test_layout.gd`.
@@ -40,4 +40,5 @@ Before modifying or creating any feature, ALWAYS read the corresponding spec fil
 - Economy numbers: the 1 month target, income per source, prices, costs, ads, `economy.json`, the sim -> `docs/ai_specs/12_economy.md`
 - Language: English source texts, the Vietnamese tables, `Loc`, the Settings choice, the checking tools -> `docs/ai_specs/13_language.md`
 - Hero levels: experience, points, reset, gifts, the card at the end of a run -> `docs/ai_specs/14_hero_levels.md`
+- The tutorial of a new player, its cutscenes and narrator -> `docs/ai_specs/15_tutorial.md`
 - What is still not done (overhaul phases, open questions, performance, stubs) -> `docs/TODO.md`

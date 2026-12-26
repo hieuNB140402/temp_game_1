@@ -181,7 +181,12 @@ static func rule_names(f: int) -> String:
 static func _has(a: Variant, f: int) -> bool: return (a as Array).any(func(x: Variant) -> bool: return int(x) == f)   # JSON gives floats
 
 
-static func next_floor() -> int: return mini(floors() + 1, (store()["cleared"] as Array).size() + 1)
+static var _begun: Dictionary = {}   # the floor being fought: {week, first}; a fight may run past Monday 00:00
+
+
+static func next_floor() -> int:
+	for f: int in range(1, floors() + 1): if not is_cleared(f): return f
+	return floors() + 1
 static func is_cleared(f: int) -> bool: return _has(store()["cleared"], f)
 static func is_claimed(f: int) -> bool: return _has(store()["claimed"], f)
 static func tries_left() -> int: return int(cfg().get("lossesPerWeek", 5)) + int(store()["ads"]) - int(store()["losses"])
@@ -195,7 +200,8 @@ static func can_start(f: int) -> bool:
 
 
 ## A fight starts: it takes a try (given back on a win).
-static func begin(_f: int) -> void:
+static func begin(f: int) -> void:
+	_begun = {"week": int(store()["week"]), "first": not is_claimed(f)}
 	store()["losses"] = int(store()["losses"]) + 1
 	ModeCatalog._sm().call("save_game")
 
@@ -223,8 +229,11 @@ static func reward(f: int) -> Dictionary:
 ## Paid at once. Returns {floor, first, reward}.
 static func on_clear(f: int) -> Dictionary:
 	var s: Dictionary = store()
+	var late: bool = not _begun.is_empty() and int(_begun["week"]) != int(s["week"])   # begun last week: paid as it was then, and this week's tower stays untouched
+	var first: bool = bool(_begun["first"]) if late else not _has(s["claimed"], f)
+	_begun = {}
+	if late: s = s.duplicate(true)
 	s["losses"] = maxi(0, int(s["losses"]) - 1)
-	var first: bool = not _has(s["claimed"], f)
 	var rew: Dictionary = reward(f) if first else {"gold": roundi(float(reward(f).get("gold", 0)) * float(cfg().get("replayGoldPct", 0.2)))}
 	if first:
 		(s["claimed"] as Array).append(f)

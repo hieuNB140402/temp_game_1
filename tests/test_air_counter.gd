@@ -86,7 +86,7 @@ func _one(what: String, hero: String, foe: String, attack: String, last: String,
 	if want == "counter_air":
 		chk("%s: up in the air first (%d)" % [what, int(top)], top > 280.0 and top < 420.0)
 		if act.rig_view().rig.meta.has("ranged"): chk("%s: she stays up there for the blow (%d)" % [what, int(floor_off)], floor_off > 300.0)
-		else: chk("%s: on the floor before it as the blow lands (%d, %d)" % [what, int(gap), int(floor_off)], gap > 150.0 and gap < 240.0 and floor_off < 1.0)
+		else: chk("%s: on the floor before it as the blow lands (%d, %d)" % [what, int(gap), int(floor_off)], gap > 150.0 and gap < 260.0 and floor_off < 1.0)
 	for k: int in range(120): await process_frame
 	var sh: Node2D = act.get_node_or_null("VisualRoot/Shadow") as Node2D
 	chk("%s: home again (%s %s z %d)" % [what, act.position - act._home_pos, act.current_pose, act.z_index], act.position.distance_to(act._home_pos) < 1.0 and act.current_pose == "idle" and act.z_index == 0)

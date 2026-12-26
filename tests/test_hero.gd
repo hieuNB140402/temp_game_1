@@ -387,7 +387,11 @@ func test_merge() -> void:
 	screen._on_pick(ids[1], "WEAPON|R")
 	chk("an item taken out leaves two: MERGE is locked", screen.picked.size() == 2 and screen.merge_btn.disabled)
 	screen._on_pick(ids[1], "WEAPON|R")
+	await create_timer(MergeScreen.REST).timeout   # locked for a moment as the screen opens
 	chk("put back: MERGE is open", screen.picked.size() == 3 and not screen.merge_btn.disabled)
+	screen.merge_btn.pressed.emit()   # one of them has levels: it asks first
+	chk("... an upgraded piece is asked about", screen.altar.rite == null and screen._sure)
+	await create_timer(MergeScreen.REST + 0.1).timeout
 	screen.merge_btn.pressed.emit()
 	await _wait(4)
 	chk("the pieces burn on the altar and MERGE is locked meanwhile", screen.altar.rite != null and screen.merge_btn.disabled)

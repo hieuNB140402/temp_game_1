@@ -20,7 +20,7 @@ func _initialize() -> void:
 	var sm: Node = root.get_node("SaveManager")
 	sm.set("save_path", "user://test_layout_tmp.dat")
 	sm.call("reset_save")
-	Loc.apply_env()   # BLADE_LANG=vi: the same 444 states with Vietnamese text (longer words)
+	Loc.apply_env()   # BLADE_LANG=vi: the same states with Vietnamese text (longer words)
 	(sm.get("data") as Dictionary)["roster"]["selectedHeroId"] = "hero_aldric_veyr"
 	await _self_check()
 	var sa: Node = root.get_node("SafeArea")
@@ -278,6 +278,14 @@ func _hero_states(tag: String, sc: Node, safe: Rect2) -> void:
 	await _wait(12)
 	_check(tab.get("_picker"), safe, "%s hero/list, locked heroes" % tag)
 	tab.go_back()
+	HeroUnlock.present(tab, "hero_valeria_veyr", tab.get_global_rect(), tab.refresh)   # a hero just bought, at the end of her entrance
+	var bought: HeroUnlockShow = host.get_child(-1) as HeroUnlockShow
+	bought.set("_hurry", true)
+	for i: int in range(90): if bought.plate == null: await process_frame
+	await _wait(40)
+	_check(bought, safe, "%s hero/just bought" % tag)
+	bought.continue_btn.pressed.emit()
+	await _wait(3)
 	tab.call("_activate_trial_hero", "hero_hellfire_samurai")
 	await _wait(12)
 	_check(sc, safe, "%s hero/on trial" % tag)

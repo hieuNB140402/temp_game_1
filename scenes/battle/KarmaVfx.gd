@@ -107,7 +107,7 @@ static func _stacks_blasted(host: Node) -> int:
 	return int(aura.call("last_blast")) if aura != null else 3
 
 
-# ---------------------------------------------------------------- Địa Ngục Xung Kích: the pierce, one long level cut through the armour
+# ---------------------------------------------------------------- Liệt Ngục Trảm: the pierce, one long level cut through the armour
 
 static func _rush(host: Node, e: Vector2) -> void:
 	if FxLayers.dropped("vfx_karma_rush", "slash"):   # the pixel cut and burning ground (data/karma_fx.json layers) replace the drawn slash
@@ -152,7 +152,7 @@ static func _shards(fx: Node2D) -> void:
 		tw.chain().tween_callback(shard.queue_free)
 
 
-# ---------------------------------------------------------------- Thế Thủ Luyện Ngục: the cold fire is set on the katana (nothing round him or in front of him: the layers are the HUD badge's)
+# ---------------------------------------------------------------- Quỷ Diện Thủ: the cold fire is set on the katana (nothing round him or in front of him: the layers are the HUD badge's)
 
 ## [time into the clip, how far along the blade the cold fire has run]: it leads the free hand and reaches the tip as the hand lifts off (see skill_guard's heat track).
 const GUARD_FRONT: Array = [[0.42, 0.4], [0.5, 0.58], [0.6, 0.68], [0.7, 0.8], [0.8, 0.88], [0.9, 0.96], [1.0, 1.0]]

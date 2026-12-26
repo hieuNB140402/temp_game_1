@@ -1,0 +1,7 @@
+- [x] **Task 20.159: The Welltaster, a normal enemy of chapters 2 and 3** DONE 2026-12-26
+  - The owner: a new enemy from one picture, rank B, medium; name, story and moves free.
+  - `art_src/enemy_welltaster/` (67 parts, native 128 grid at 3.31 pt): the man who drank first from the village well. A Sip (2 hits), The Well Rope (2, from his place), The Bottom of the Well (3, from the air); every hit can be parried or dodged. States, entrance (out of his own well), 24 sound cues from recordings already in the project, ARCHIVE page in both languages.
+  - 250 / 36 / 12 / Break 120 from a sim beside the Skullbeak: its level.
+  - He shares the 22 normal nodes of chapters 2 and 3 (nine enemies now) and the modes' NORMAL pools (twelve now). No engine change.
+  - Asked for again: a matte skin, then lighter; wings that beat in time, one stroke to the hero and one a blow; a tail like a whip with a real hook; an entrance that costs him more (1.62 s, over rank B's 1.3, approved).
+  - DoD: every part approved on its demo (`build/demo/foe_fea4280d/`); 109 runs of every suite in a fresh copy (layout on six shapes; `test_air_counter` missed one known check once with the machine loaded, then passed 3 of 3 alone), data 0 errors, four bots of 12.5 game minutes without an error. Not seen on a phone.

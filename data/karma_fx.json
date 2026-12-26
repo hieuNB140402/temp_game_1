@@ -17,6 +17,27 @@
    {"fx": "res://assets/sprites/vfx/enemy_malvok/heavy_step", "anchor": "enemy_ground", "dx": -59, "dy": 2, "t": 0.945, "px": 3.31, "z": 2},
    {"fx": "res://assets/sprites/vfx/enemy_malvok/heavy_step", "anchor": "enemy_ground", "dx": 61, "dy": 0, "t": 1.055, "px": 3.31, "z": 2}
   ],
+  "state_enemy_gravelayer_enter": [
+   {"fx": "res://assets/sprites/vfx/enemy_gravelayer/cairn_stone", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 0.0, "px": 4.963, "behind": "enemy"},
+   {"fx": "res://assets/sprites/vfx/enemy_gravelayer/cairn_dust", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 0.0, "px": 4.963, "between": true}
+  ],
+  "state_enemy_pyre_eater_enter": [
+   {"fx": "res://assets/sprites/vfx/enemy_pyre_eater/fall_back", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 0.0, "px": 4.963, "behind": "enemy"},
+   {"fx": "res://assets/sprites/vfx/enemy_pyre_eater/fall_front", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 0.0, "px": 4.963, "between": true},
+   {"fx": "res://assets/sprites/vfx/enemy_pyre_eater/crash_back", "anchor": "enemy_ground", "dx": -16, "dy": 4, "t": 0.3, "px": 4.963, "behind": "enemy"},
+   {"fx": "res://assets/sprites/vfx/enemy_pyre_eater/crash_front", "anchor": "enemy_ground", "dx": -16, "dy": 4, "t": 0.3, "px": 4.963, "between": true},
+   {"fx": "res://assets/sprites/vfx/enemy_pyre_eater/left", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 0.3, "px": 4.963, "between": true},
+   {"fx": "res://assets/sprites/vfx/enemy_pyre_eater/drink", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 0.58, "px": 4.963}
+  ],
+  "state_enemy_welltaster_enter": [
+   {"fx": "res://assets/sprites/vfx/enemy_welltaster/home_back", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 0.0, "px": 4.963, "behind": "enemy"},
+   {"fx": "res://assets/sprites/vfx/enemy_welltaster/home_front", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 0.0, "px": 4.963, "between": true}
+  ],
+  "state_enemy_half_given_enter": [
+   {"fx": "res://assets/sprites/vfx/enemy_half_given/gate_back", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 0.0, "px": 3.1, "behind": "enemy"},
+   {"fx": "res://assets/sprites/vfx/enemy_half_given/gate_front", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 0.0, "px": 3.1, "between": true},
+   {"fx": "res://assets/sprites/vfx/enemy_half_given/loosed", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 0.61, "px": 3.1, "between": true}
+  ],
   "state_enemy_bloodmail_enter": [
    {"fx": "res://assets/sprites/vfx/enemy_bloodmail/enter_blood", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 0.0, "px": 4.963, "behind": "enemy"}
   ],

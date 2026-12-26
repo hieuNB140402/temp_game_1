@@ -3,15 +3,37 @@
 Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đến 15.7, 16.1, 16.2 đang làm). Việc phát hành chi tiết nằm ở
 `docs/release_checklist_android.md`. Ở đây chỉ gom những việc còn dở, theo thứ tự nên làm.
 
+- [ ] Trên điện thoại: Kẻ Bắn Mặt Trời đã bớt bóng (Task 20.171), ải 5-1 và 5-5: xem hắn có còn nổi rõ trên nền tối không.
+- [ ] Trên điện thoại: Kỵ Sĩ Nhật Thực đã bớt bóng (Task 20.170), ải 5-2 và 5-5: xem trên màn hình nhỏ hắn có còn nổi rõ trên nền tối không.
+- [ ] Trên điện thoại: nhìn lại tay cầm trượng của Kẻ Gọi Triều Đen khi đứng yên (Task 20.169), xem khuỷu và cổ tay đã liền.
+- [ ] Trên điện thoại: xem cổ áo Kobold Mage lúc bắn, choáng và gục (Task 20.168).
+- [ ] Trên điện thoại: thử nhịp đỡ, né mới (Task 20.167): máu trừ ngay khi vũ khí chạm người, bấm trễ không còn cứu được. Xem NÉ có quá khó cho tay chậm không, nhất là 1-6, 3-1, 4-2; nếu khó thì giảm sức đánh của địch, đừng kéo dài lúc trừ máu.
+- [ ] Hai quái bậc S mới cho các trận cuối màn (Task 20.166): chờ hình của bạn. Có hai con này thì Malvok và Vaelor khoảng 4 màn mới gặp lại; thêm vào `TABLE` của `tools/sim/stage_foes.py`.
+- [ ] Trên điện thoại: chơi thử bảng quái cố định (Task 20.166), nhất là tinh anh ở 3-1, 4-3, 5-2 và trận 2-5, 4-5; ba hero ngoài Aldric và ải 5-5 chưa mô phỏng với bảng mới.
+- [ ] Trên điện thoại: cutscene kết game (Task 20.164): THƯ KHỐ > Biên niên sử > 5-5 > XEM ĐOẠN KẾT với cả bốn hero, xem FPS lúc đội quân tro tan, nghe giọng đọc.
+- [ ] Trên điện thoại: thử lại các lỗi đã sửa (Task 20.162): nút Back ở từng bảng, chạm nhanh MERGE và Shop, tắt game ở bảng CHIẾN THẮNG rồi mở lại, trận dạy chơi khi cố bấm sai nút.
+- [ ] Trên điện thoại: chơi thật chương 1 và 2 với số mới (Task 20.163), xem độ khó có dốc đều không, nhất là 2-4, 2-5 và 3-1; chơi Aldric ở chương 3 khi khiên Thành Lũy chỉ còn giữ tới lượt sau.
+- [ ] Cân bằng để sau (`build/playtest/tong_hop.md`, phần C): sương mù chương 3, độ chênh bốn hero ở 5-5, độ khó khi đủ đồ, Đá Nâng Cấp thừa; Althea và Valeria chưa mô phỏng ở chương 1 và 2.
+- [ ] Phát hiện khi chơi thử, chưa sửa: chỉnh lùi đồng hồ máy khóa phần thưởng ngày; save từ bản rất cũ bị thay mới; Khát Huyết không chạy ở đúng 50% máu; thua Vua Auremont rồi RETRY phải đánh lại từ đầu ải.
+- [ ] Trên Pixel 3: vua Auremont (Task 20.160), cuối ải 5-5: xem cảnh lộ diện có khựng không (lúc màn hình tối), FPS của Mặt Trời Không Lặn, cảnh vua gục, nghe tiếng trên loa điện thoại, và chơi thật xem độ khó mức C có quá tay không.
+- [ ] Cái chết cũ của Syzareth (chỉ còn thấy ở Truy Nã) có mặt trăng, mặt trời bị cắt cạnh trong các sheet `parting_*`; vẽ lại nếu bạn muốn.
+- [ ] Trên Pixel 3: Kẻ Đắp Mộ (Task 20.157), trận đầu của 1-1: xem hình, FPS, nghe tiếng nện và tiếng bia vỡ; xem người mới có đỡ kịp cú ném bia không.
+- [ ] Trên Pixel 3: Kẻ Hiến Dở (Task 20.161), ải 5-1 đến 5-5: xem hình, FPS lúc lưỡi máu lớn và lúc cả lưỡi kiếm quét qua (Cắt Cho Xong), nghe tiếng xé và tiếng máu dựng dậy.
+- [ ] Trên Pixel 3: Kẻ Thử Nước (Task 20.159), ải 2-1 đến 3-5: xem hình, FPS lúc cột nước Đáy Giếng trào lên, màn ra sân từ giếng, và nghe giọng nghẹn nước có rõ không.
+- [ ] Trên Pixel 3: Kẻ Nuốt Giàn Thiêu (Task 20.158), ải 2-1 đến 3-5: xem hình, FPS lúc phun lửa và lúc giàn lửa phụt lên, nghe tiếng gào nghẹt trong bụng có rõ không.
+- [ ] Trên Pixel 3: hướng dẫn lần đầu và ba cutscene (Task 20.155): cài mới rồi đi hết từ chọn ngôn ngữ tới ải 1-1, nghe giọng đọc, đo FPS và bộ nhớ lúc cutscene, thử tắt game giữa chừng.
 - [ ] Hiệu năng trên Pixel 3 sau Task 20.115 (bot 15 phút, 2026-12-25): bộ nhớ cả game 459 MB (mức 450; trước đó 631), bộ nhớ hình 231 MB (mức 256). Còn mở:
   - Khựng từ 100 ms: 3,9 lần/phút (mức 0,5), chủ yếu khi bấm ở Home và mở các bảng; p95 24,2 ms (mức 18).
   - Đo lại bản cuối (lượt chơi khác, chủ yếu ở Vực Thẳm): 452 MB, bộ nhớ hình 253 MB, khựng 1,1 lần/phút, p95 22,5 ms, đổi màn lâu nhất 0,5 giây. Khựng 0,3 giây sau EXECUTE của Aldric và khi chọn Phước Lành.
   - Lần đổi màn lâu nhất 1,6 giây (mức 1,5), khi thua rồi bấm CHỈ SỐ.
   - Splash khoảng 6 giây vì phải đọc toàn bộ code; chưa đo bản release.
+- [ ] Trên Pixel 3: đo lại bộ nhớ sau Task 20.154 (trên máy tính bộ nhớ hình giảm 22 đến 35 MB), xem có khựng khi về Home (tranh các trang được đọc lại) và khi tiếng của địch kế tiếp phát lần đầu không.
+- [ ] Bộ nhớ, còn có thể giảm: lưu các mảnh thân (rig) ở đúng pixel gốc thay vì phóng to 4 đến 6 lần (8 đến 14 MB mỗi hero); chỉ giữ một dạng của Syzareth (bớt khoảng 30 đến 50 MB, bạn đã chọn chưa làm).
 - [ ] Trên Pixel 3: bảy chiêu bằng tro của Aldric, nhất là tuyệt kỹ (tro rơi, thành trì, khổng lồ), xem hình, FPS và nghe tiếng vỡ tro (Task 20.139).
+- [ ] Trên Pixel 3: màn mở khóa khi mua tướng (Task 20.153): xem hình, nghe tiếng, đo FPS lúc tranh cháy và thời gian chờ đọc hiệu ứng trước khi cháy.
 - [ ] Trên Pixel 3: màn ra sân của Althea (nguyệt thực, trăng vỡ), xem hình, FPS lúc mở trận và nghe tiếng (Task 20.140).
 - [ ] Trên Pixel 3: màn ra sân của Hellfire Samurai (hố địa ngục, cú tiếp đất), xem hình, FPS lúc mở trận và nghe tiếng (Task 20.142).
-- [ ] Trên Pixel 3: Địa Ngục Xung Kích (nhịp khựng của vết chém, hố địa ngục và tay quỷ), xem hình và nghe tiếng chìm xuống hố, tiếng tra kiếm (Task 20.144).
+- [ ] Trên Pixel 3: Liệt Ngục Trảm (nhịp khựng của vết chém, hố địa ngục và tay quỷ), xem hình và nghe tiếng chìm xuống hố, tiếng tra kiếm (Task 20.144).
 - [ ] Trên điện thoại: nghe lại tiếng mới của 11 chiêu và tám tiếng phụ của Hellfire Samurai (Task 20.147).
 - [ ] Trên Pixel 3: màn ra sân của Aldric (hàng quân bằng tro), xem hình, FPS lúc mở trận và nghe tiếng (Task 20.141).
 - [ ] Trên Pixel 3: màn ra sân của Valeria (rơi xuống Vực Tro Tàn, kiếm vỡ), xem hình, FPS lúc mở trận và nghe tiếng (Task 20.143).
@@ -29,7 +51,7 @@ Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đ�
 - [ ] Trên Pixel 3: nút tuyệt kỹ mới có mượt không (lửa sau nút), chữ và tranh có rõ không (Task 20.125).
 - [ ] Trên Pixel 3: bỏ lượt lúc địch choáng, đỡ khi mặc Chiến Giáp Gai Quỷ, rời trận giữa đòn địch xem còn tiếng không (Task 20.124).
 - [ ] Trên Pixel 3: Thư Khố, màn Nhân vật và Quái vật: dấu đỏ, số trận, quà nhận được có nổi rõ không (Task 20.122).
-- [ ] Trên Pixel 3: nhận rương AFK, điểm danh, rương nhiệm vụ, mở ×10; xem icon bay có mượt không và ô thả xuống ở góc phải có dễ thấy không (Task 20.121). Tiếng riêng cho lúc icon vào ô: chưa có.
+- [ ] Trên Pixel 3: nhận rương AFK, điểm danh, rương nhiệm vụ, mở ×10; xem icon bay có mượt không và ô thả xuống ở góc phải có dễ thấy không (Task 20.121). Nghe cả tiếng tung lên, tiếng từng loại vào ô và tiếng xích trên loa điện thoại (Task 20.152).
 - [ ] `test_misses` với Hiệp Sĩ Nhật Thực thỉnh thoảng báo "blow 2 without its clip" ở Eclipse Fall khi bấm NÉ rất sớm rồi ĐỠ (1 trong 4 lần chạy): chưa tìm nguyên nhân.
 - [ ] Trên Pixel 3: chơi từ save mới bằng ba kỹ năng của nhánh Húc Thuẫn Đoạt Nhịp, xem Veyrath ở 1-10 có quá khó không (Task 20.120).
 - [ ] Trên Pixel 3: mở màn Gộp, bấm GỘP liên tục, thử GỘP NHANH (Task 20.118).
@@ -120,7 +142,7 @@ Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đ�
 - [ ] Trên Pixel 3: xem sáu tấm tranh, bấm nút ba chấm và nút back.
 
 **Hiệu ứng mới của Samurai và động tác tra kiếm (Task 20.52, 2026-12-24): đã duyệt, đã vào game.** Việc còn lại:
-- [ ] Nghe lại: tiếng tra kiếm ở mọi chiêu, tiếng của Hell Rush và Soulsever (đã dời theo động tác, chưa ai nghe).
+- [ ] Nghe lại: tiếng tra kiếm ở mọi chiêu, tiếng của Hellrend và Soulsever (đã dời theo động tác, chưa ai nghe).
 - [ ] Trên Pixel 3: xem 13 chiêu mới và đo FPS, nhất là Asura Realm và Yama's Slash.
 
 **Nhịp khung hình trên điện thoại (Task 20.51, 2026-12-24): mặc định nay là 60, đã vào game.** Trận đấu ở mức 60 đều 99 đến 100% số hình; mức 30 (vẫn chọn được) chỉ khoảng 77%. Việc còn lại:
@@ -323,7 +345,7 @@ Không nới ngân sách để báo cáo đạt; muốn đổi thì hỏi chủ 
 
 - Chưa có mua hàng và quảng cáo thật (plugin Google Play Billing, AdMob chưa cài), nên shop và nút xem quảng cáo thất bại trên điện thoại.
 - Nghe tiếng tụ lực của Yama's Slash trên loa Pixel 3 (Task 20.71).
-- Nghe tiếng Thiên Hỏa Phần Thành trên loa điện thoại (Task 20.117).
+- Nghe tiếng Thiên Hỏa Giáng Thế trên loa điện thoại (Task 20.117).
 - Trên điện thoại: né nhảy đòn cuối rồi xem cả bốn hero phản công từ trên không, và Valeria ở dạng Hắc Hóa (Task 20.119).
 - App icon, splash và 48 âm thanh của samurai (trừ tuyệt kỹ) là đồ tạm (âm tổng hợp bằng code).
 - Chưa có chính sách bảo mật, Data safety, phân loại nội dung, trang cửa hàng.

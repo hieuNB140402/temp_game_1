@@ -1,6 +1,6 @@
 class_name BodyBlaze
 extends Sprite2D
-## The whole samurai on fire while Undying Flame Body lasts (BodyFire owns it): assets/shaders/body_blaze.gdshader over his rig's own picture, on its art
+## The whole samurai on fire while Oni Possession lasts (BodyFire owns it): assets/shaders/body_blaze.gdshader over his rig's own picture, on its art
 ## pixels, so the flames leave the outline he has at that moment, in every clip. They lean back in the wind and against his speed, catch in FADE_IN s,
 ## die in FADE_OUT s, and flare up when a parry burns the attacker. The head has its own fire (OniHead). Colours: the bands of that fire.
 

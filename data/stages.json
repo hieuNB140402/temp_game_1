@@ -7,7 +7,7 @@
       "isBoss": false,
       "recommendedPower": 100,
       "waves": [
-        "enemy_gargoyle"
+        "enemy_gravelayer"
       ],
       "rewards": {
         "gold": 90,
@@ -25,12 +25,11 @@
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_gargoyle",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
-          "statScale": 1.47,
+          "enemyId": "enemy_gravelayer",
+          "statScale": 1.35,
           "shieldLayers": 0,
           "hpScale": 1.42,
-          "atkScale": 1.52
+          "atkScale": 1.29
         },
         {
           "type": "EVENT",
@@ -39,12 +38,12 @@
         {
           "type": "BATTLE",
           "role": "ELITE",
-          "enemyId": "enemy_malvok",
-          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
-          "statScale": 0.89,
+          "guard": {"statScale": 0.82, "hpScale": 0.56, "atkScale": 1.21},
+          "enemyId": "enemy_kobold_mage",
+          "statScale": 1.35,
           "shieldLayers": 1,
-          "hpScale": 0.56,
-          "atkScale": 1.42
+          "hpScale": 1.38,
+          "atkScale": 1.33
         },
         {
           "type": "REST"
@@ -52,12 +51,11 @@
         {
           "type": "BATTLE",
           "role": "BOSS",
-          "enemyId": "enemy_malvok",
-          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
-          "statScale": 1.09,
+          "enemyId": "enemy_vaelor",
+          "statScale": 1,
           "shieldLayers": 1,
           "hpScale": 0.83,
-          "atkScale": 1.42
+          "atkScale": 1.21
         }
       ]
     },
@@ -68,7 +66,7 @@
       "isBoss": false,
       "recommendedPower": 140,
       "waves": [
-        "enemy_kobold_mage"
+        "enemy_gargoyle"
       ],
       "rewards": {
         "gold": 120,
@@ -86,12 +84,11 @@
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_kobold_mage",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
-          "statScale": 2.01,
+          "enemyId": "enemy_gargoyle",
+          "statScale": 1.74,
           "shieldLayers": 0,
           "hpScale": 2.1,
-          "atkScale": 1.92
+          "atkScale": 1.45
         },
         {
           "type": "EVENT",
@@ -100,12 +97,12 @@
         {
           "type": "BATTLE",
           "role": "ELITE",
-          "enemyId": "enemy_malvok",
-          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
-          "statScale": 1.37,
+          "guard": {"statScale": 1.19, "hpScale": 1.05, "atkScale": 1.35},
+          "enemyId": "enemy_spearman",
+          "statScale": 1.89,
           "shieldLayers": 1,
-          "hpScale": 1.05,
-          "atkScale": 1.79
+          "hpScale": 2.28,
+          "atkScale": 1.56
         },
         {
           "type": "REST"
@@ -114,11 +111,10 @@
           "type": "BATTLE",
           "role": "BOSS",
           "enemyId": "enemy_malvok",
-          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
-          "statScale": 1.64,
+          "statScale": 1.42,
           "shieldLayers": 1,
           "hpScale": 1.5,
-          "atkScale": 1.79
+          "atkScale": 1.35
         }
       ]
     },
@@ -129,8 +125,8 @@
       "isBoss": false,
       "recommendedPower": 185,
       "waves": [
-        "enemy_spearman",
-        "enemy_gargoyle"
+        "enemy_gravelayer",
+        "enemy_skullbeak"
       ],
       "rewards": {
         "gold": 160,
@@ -148,22 +144,20 @@
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_spearman",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
-          "statScale": 2.21,
+          "enemyId": "enemy_gravelayer",
+          "statScale": 1.9,
           "shieldLayers": 0,
           "hpScale": 2.55,
-          "atkScale": 1.92
+          "atkScale": 1.42
         },
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_gargoyle",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
-          "statScale": 2.21,
+          "enemyId": "enemy_skullbeak",
+          "statScale": 1.9,
           "shieldLayers": 0,
           "hpScale": 2.55,
-          "atkScale": 1.92
+          "atkScale": 1.42
         },
         {
           "type": "EVENT",
@@ -172,12 +166,12 @@
         {
           "type": "BATTLE",
           "role": "ELITE",
-          "enemyId": "enemy_malvok",
-          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
-          "statScale": 1.51,
+          "guard": {"statScale": 1.29, "hpScale": 1.27, "atkScale": 1.32},
+          "enemyId": "enemy_lantern_warlock",
+          "statScale": 2.34,
           "shieldLayers": 1,
-          "hpScale": 1.27,
-          "atkScale": 1.79
+          "hpScale": 3.14,
+          "atkScale": 1.74
         },
         {
           "type": "REST"
@@ -185,12 +179,11 @@
         {
           "type": "BATTLE",
           "role": "BOSS",
-          "enemyId": "enemy_malvok",
-          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
-          "statScale": 1.72,
+          "enemyId": "enemy_vaelor",
+          "statScale": 1.48,
           "shieldLayers": 1,
           "hpScale": 1.65,
-          "atkScale": 1.79
+          "atkScale": 1.32
         }
       ]
     },
@@ -201,8 +194,8 @@
       "isBoss": false,
       "recommendedPower": 230,
       "waves": [
-        "enemy_kobold_mage",
-        "enemy_spearman"
+        "enemy_spearman",
+        "enemy_bloodmail"
       ],
       "rewards": {
         "gold": 200,
@@ -220,22 +213,20 @@
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_kobold_mage",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
-          "statScale": 2.34,
+          "enemyId": "enemy_spearman",
+          "statScale": 1.96,
           "shieldLayers": 0,
-          "hpScale": 2.85,
-          "atkScale": 1.92
+          "hpScale": 2.71,
+          "atkScale": 1.42
         },
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_spearman",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
-          "statScale": 2.34,
+          "enemyId": "enemy_bloodmail",
+          "statScale": 1.96,
           "shieldLayers": 0,
-          "hpScale": 2.85,
-          "atkScale": 1.92
+          "hpScale": 2.71,
+          "atkScale": 1.42
         },
         {
           "type": "EVENT",
@@ -244,12 +235,12 @@
         {
           "type": "BATTLE",
           "role": "ELITE",
-          "enemyId": "enemy_malvok",
-          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
-          "statScale": 1.55,
+          "guard": {"statScale": 1.3, "hpScale": 1.28, "atkScale": 1.32},
+          "enemyId": "enemy_gargoyle",
+          "statScale": 2.06,
           "shieldLayers": 1,
-          "hpScale": 1.35,
-          "atkScale": 1.79
+          "hpScale": 2.79,
+          "atkScale": 1.52
         },
         {
           "type": "REST"
@@ -258,11 +249,10 @@
           "type": "BATTLE",
           "role": "BOSS",
           "enemyId": "enemy_malvok",
-          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
-          "statScale": 1.79,
+          "statScale": 1.5,
           "shieldLayers": 1,
-          "hpScale": 1.8,
-          "atkScale": 1.79
+          "hpScale": 1.71,
+          "atkScale": 1.32
         }
       ]
     },
@@ -273,9 +263,9 @@
       "isBoss": true,
       "recommendedPower": 300,
       "waves": [
-        "enemy_gargoyle",
+        "enemy_skullbeak",
         "enemy_kobold_mage",
-        "enemy_spearman"
+        "enemy_gravelayer"
       ],
       "rewards": {
         "gold": 320,
@@ -293,22 +283,20 @@
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_gargoyle",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
-          "statScale": 2.57,
+          "enemyId": "enemy_skullbeak",
+          "statScale": 1.97,
           "shieldLayers": 0,
-          "hpScale": 3.22,
-          "atkScale": 2.05
+          "hpScale": 2.74,
+          "atkScale": 1.41
         },
         {
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_kobold_mage",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
-          "statScale": 2.57,
+          "statScale": 1.97,
           "shieldLayers": 0,
-          "hpScale": 3.22,
-          "atkScale": 2.05
+          "hpScale": 2.74,
+          "atkScale": 1.41
         },
         {
           "type": "EVENT",
@@ -317,22 +305,21 @@
         {
           "type": "BATTLE",
           "role": "ELITE",
-          "enemyId": "enemy_malvok",
-          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
-          "statScale": 1.69,
+          "guard": {"statScale": 1.29, "hpScale": 1.27, "atkScale": 1.31},
+          "enemyId": "enemy_eclipse_cantor",
+          "statScale": 2.18,
           "shieldLayers": 1,
-          "hpScale": 1.5,
-          "atkScale": 1.9
+          "hpScale": 3.0,
+          "atkScale": 1.59
         },
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_spearman",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
-          "statScale": 2.57,
+          "enemyId": "enemy_gravelayer",
+          "statScale": 1.97,
           "shieldLayers": 0,
-          "hpScale": 3.22,
-          "atkScale": 2.05
+          "hpScale": 2.74,
+          "atkScale": 1.41
         },
         {
           "type": "REST"
@@ -340,12 +327,11 @@
         {
           "type": "BATTLE",
           "role": "BOSS",
-          "enemyId": "enemy_malvok",
-          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
-          "statScale": 1.96,
+          "enemyId": "enemy_vaelor",
+          "statScale": 1.51,
           "shieldLayers": 1,
-          "hpScale": 2.03,
-          "atkScale": 1.9
+          "hpScale": 1.73,
+          "atkScale": 1.31
         }
       ]
     },
@@ -357,7 +343,7 @@
       "recommendedPower": 340,
       "waves": [
         "enemy_gargoyle",
-        "enemy_kobold_mage"
+        "enemy_lantern_warlock"
       ],
       "rewards": {
         "gold": 240,
@@ -376,21 +362,19 @@
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_gargoyle",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
-          "statScale": 3.11,
+          "statScale": 2.13,
           "shieldLayers": 0,
-          "hpScale": 4.25,
-          "atkScale": 2.28
+          "hpScale": 3.19,
+          "atkScale": 1.42
         },
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_kobold_mage",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
-          "statScale": 3.11,
+          "enemyId": "enemy_lantern_warlock",
+          "statScale": 2.13,
           "shieldLayers": 0,
-          "hpScale": 4.25,
-          "atkScale": 2.28
+          "hpScale": 3.19,
+          "atkScale": 1.42
         },
         {
           "type": "EVENT",
@@ -399,12 +383,12 @@
         {
           "type": "BATTLE",
           "role": "ELITE",
-          "enemyId": "enemy_malvok",
-          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
-          "statScale": 2.16,
+          "guard": {"statScale": 1.48, "hpScale": 1.66, "atkScale": 1.32},
+          "enemyId": "enemy_spearman",
+          "statScale": 2.34,
           "shieldLayers": 1,
-          "hpScale": 2.21,
-          "atkScale": 2.11
+          "hpScale": 3.61,
+          "atkScale": 1.52
         },
         {
           "type": "REST"
@@ -413,11 +397,10 @@
           "type": "BATTLE",
           "role": "BOSS",
           "enemyId": "enemy_malvok",
-          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
-          "statScale": 2.24,
+          "statScale": 1.53,
           "shieldLayers": 2,
-          "hpScale": 2.38,
-          "atkScale": 2.11
+          "hpScale": 1.78,
+          "atkScale": 1.32
         }
       ]
     },
@@ -428,8 +411,8 @@
       "isBoss": false,
       "recommendedPower": 390,
       "waves": [
-        "enemy_spearman",
-        "enemy_gargoyle"
+        "enemy_gravelayer",
+        "enemy_bloodmail"
       ],
       "rewards": {
         "gold": 280,
@@ -446,22 +429,20 @@
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_spearman",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
-          "statScale": 3.53,
+          "enemyId": "enemy_gravelayer",
+          "statScale": 2.35,
           "shieldLayers": 0,
-          "hpScale": 5.21,
-          "atkScale": 2.39
+          "hpScale": 3.8,
+          "atkScale": 1.45
         },
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_gargoyle",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
-          "statScale": 3.53,
+          "enemyId": "enemy_bloodmail",
+          "statScale": 2.35,
           "shieldLayers": 0,
-          "hpScale": 5.21,
-          "atkScale": 2.39
+          "hpScale": 3.8,
+          "atkScale": 1.45
         },
         {
           "type": "EVENT",
@@ -470,12 +451,12 @@
         {
           "type": "BATTLE",
           "role": "ELITE",
-          "enemyId": "enemy_malvok",
-          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
-          "statScale": 2.37,
+          "guard": {"statScale": 1.57, "hpScale": 1.83, "atkScale": 1.35},
+          "enemyId": "enemy_kobold_mage",
+          "statScale": 2.6,
           "shieldLayers": 1,
-          "hpScale": 2.51,
-          "atkScale": 2.23
+          "hpScale": 4.53,
+          "atkScale": 1.49
         },
         {
           "type": "REST"
@@ -483,12 +464,11 @@
         {
           "type": "BATTLE",
           "role": "BOSS",
-          "enemyId": "enemy_malvok",
-          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
-          "statScale": 2.47,
+          "enemyId": "enemy_vaelor",
+          "statScale": 1.64,
           "shieldLayers": 2,
-          "hpScale": 2.74,
-          "atkScale": 2.23
+          "hpScale": 2,
+          "atkScale": 1.35
         }
       ]
     },
@@ -499,7 +479,7 @@
       "isBoss": false,
       "recommendedPower": 440,
       "waves": [
-        "enemy_kobold_mage",
+        "enemy_eclipse_cantor",
         "enemy_spearman"
       ],
       "rewards": {
@@ -518,22 +498,20 @@
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_kobold_mage",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
-          "statScale": 4.0,
+          "enemyId": "enemy_eclipse_cantor",
+          "statScale": 2.51,
           "shieldLayers": 0,
-          "hpScale": 6.3,
-          "atkScale": 2.54
+          "hpScale": 4.28,
+          "atkScale": 1.47
         },
         {
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_spearman",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
-          "statScale": 4.0,
+          "statScale": 2.51,
           "shieldLayers": 0,
-          "hpScale": 6.3,
-          "atkScale": 2.54
+          "hpScale": 4.28,
+          "atkScale": 1.47
         },
         {
           "type": "EVENT",
@@ -542,12 +520,12 @@
         {
           "type": "BATTLE",
           "role": "ELITE",
-          "enemyId": "enemy_malvok",
-          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
-          "statScale": 2.6,
+          "guard": {"statScale": 1.63, "hpScale": 1.97, "atkScale": 1.35},
+          "enemyId": "enemy_lantern_warlock",
+          "statScale": 2.94,
           "shieldLayers": 1,
-          "hpScale": 2.9,
-          "atkScale": 2.33
+          "hpScale": 4.87,
+          "atkScale": 1.78
         },
         {
           "type": "REST"
@@ -556,11 +534,10 @@
           "type": "BATTLE",
           "role": "BOSS",
           "enemyId": "enemy_malvok",
-          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
-          "statScale": 2.71,
+          "statScale": 1.7,
           "shieldLayers": 2,
-          "hpScale": 3.15,
-          "atkScale": 2.33
+          "hpScale": 2.14,
+          "atkScale": 1.35
         }
       ]
     },
@@ -572,7 +549,7 @@
       "recommendedPower": 500,
       "waves": [
         "enemy_gargoyle",
-        "enemy_kobold_mage"
+        "enemy_skullbeak"
       ],
       "rewards": {
         "gold": 370,
@@ -591,21 +568,19 @@
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_gargoyle",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
-          "statScale": 4.32,
+          "statScale": 2.88,
           "shieldLayers": 0,
-          "hpScale": 7.0,
-          "atkScale": 2.66
+          "hpScale": 5.18,
+          "atkScale": 1.6
         },
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_kobold_mage",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
-          "statScale": 4.32,
+          "enemyId": "enemy_skullbeak",
+          "statScale": 2.88,
           "shieldLayers": 0,
-          "hpScale": 7.0,
-          "atkScale": 2.66
+          "hpScale": 5.18,
+          "atkScale": 1.6
         },
         {
           "type": "EVENT",
@@ -614,12 +589,12 @@
         {
           "type": "BATTLE",
           "role": "ELITE",
-          "enemyId": "enemy_malvok",
-          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
-          "statScale": 2.76,
+          "guard": {"statScale": 1.84, "hpScale": 2.29, "atkScale": 1.48},
+          "enemyId": "enemy_bloodmail",
+          "statScale": 3.12,
           "shieldLayers": 1,
-          "hpScale": 3.1,
-          "atkScale": 2.46
+          "hpScale": 5.42,
+          "atkScale": 1.8
         },
         {
           "type": "REST"
@@ -627,12 +602,11 @@
         {
           "type": "BATTLE",
           "role": "BOSS",
-          "enemyId": "enemy_malvok",
-          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
-          "statScale": 2.93,
+          "enemyId": "enemy_vaelor",
+          "statScale": 1.96,
           "shieldLayers": 2,
-          "hpScale": 3.5,
-          "atkScale": 2.46
+          "hpScale": 2.59,
+          "atkScale": 1.48
         }
       ]
     },
@@ -643,8 +617,8 @@
       "isBoss": true,
       "recommendedPower": 580,
       "waves": [
-        "enemy_spearman",
-        "enemy_gargoyle",
+        "enemy_gravelayer",
+        "enemy_lantern_warlock",
         "enemy_kobold_mage"
       ],
       "rewards": {
@@ -665,22 +639,20 @@
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_spearman",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
-          "statScale": 4.61,
+          "enemyId": "enemy_gravelayer",
+          "statScale": 3.2,
           "shieldLayers": 0,
-          "hpScale": 7.6,
-          "atkScale": 2.8
+          "hpScale": 6.4,
+          "atkScale": 1.6
         },
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_gargoyle",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
-          "statScale": 4.61,
+          "enemyId": "enemy_lantern_warlock",
+          "statScale": 3.2,
           "shieldLayers": 0,
-          "hpScale": 7.6,
-          "atkScale": 2.8
+          "hpScale": 6.4,
+          "atkScale": 1.6
         },
         {
           "type": "EVENT",
@@ -690,21 +662,19 @@
           "type": "BATTLE",
           "role": "ELITE",
           "enemyId": "enemy_malvok",
-          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
-          "statScale": 2.92,
+          "statScale": 1.93,
           "shieldLayers": 1,
-          "hpScale": 3.3,
-          "atkScale": 2.58
+          "hpScale": 2.4,
+          "atkScale": 1.55
         },
         {
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_kobold_mage",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
-          "statScale": 4.61,
+          "statScale": 3.2,
           "shieldLayers": 0,
-          "hpScale": 7.6,
-          "atkScale": 2.8
+          "hpScale": 6.4,
+          "atkScale": 1.6
         },
         {
           "type": "REST"
@@ -713,10 +683,10 @@
           "type": "BATTLE",
           "role": "BOSS",
           "enemyId": "enemy_veyrath",
-          "statScale": 4.26,
+          "statScale": 3,
           "shieldLayers": 3,
-          "hpScale": 7.6,
-          "atkScale": 2.39
+          "hpScale": 6.31,
+          "atkScale": 1.43
         }
       ]
     },
@@ -729,29 +699,27 @@
       "background": "bg_ch2",
       "recommendedPower": 650,
       "waves": [
-        "enemy_spearman",
-        "enemy_gargoyle"
+        "enemy_welltaster",
+        "enemy_bloodmail"
       ],
       "nodes": [
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_spearman",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
-          "statScale": 5.27,
+          "enemyId": "enemy_welltaster",
+          "statScale": 4.26,
           "shieldLayers": 0,
-          "hpScale": 9.1,
-          "atkScale": 3.05
+          "hpScale": 8.37,
+          "atkScale": 2.17
         },
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_gargoyle",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
-          "statScale": 5.27,
+          "enemyId": "enemy_bloodmail",
+          "statScale": 4.26,
           "shieldLayers": 0,
-          "hpScale": 9.1,
-          "atkScale": 3.05
+          "hpScale": 8.37,
+          "atkScale": 2.17
         },
         {
           "type": "EVENT",
@@ -760,12 +728,12 @@
         {
           "type": "BATTLE",
           "role": "ELITE",
-          "enemyId": "enemy_malvok",
-          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
-          "statScale": 3.57,
+          "guard": {"statScale": 2.88, "hpScale": 4.14, "atkScale": 2.01},
+          "enemyId": "enemy_eclipse_cantor",
+          "statScale": 4.99,
           "shieldLayers": 2,
-          "hpScale": 4.5,
-          "atkScale": 2.83
+          "hpScale": 8.57,
+          "atkScale": 2.91
         },
         {
           "type": "REST"
@@ -773,12 +741,11 @@
         {
           "type": "BATTLE",
           "role": "BOSS",
-          "enemyId": "enemy_malvok",
-          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
-          "statScale": 3.91,
+          "enemyId": "enemy_vaelor",
+          "statScale": 3.16,
           "shieldLayers": 2,
-          "hpScale": 5.4,
-          "atkScale": 2.83
+          "hpScale": 4.97,
+          "atkScale": 2.01
         }
       ],
       "rewards": {
@@ -804,29 +771,27 @@
       "background": "bg_ch2",
       "recommendedPower": 700,
       "waves": [
-        "enemy_kobold_mage",
+        "enemy_gargoyle",
         "enemy_spearman"
       ],
       "nodes": [
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_kobold_mage",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
-          "statScale": 6.04,
+          "enemyId": "enemy_gargoyle",
+          "statScale": 4.74,
           "shieldLayers": 0,
-          "hpScale": 10.9,
-          "atkScale": 3.35
+          "hpScale": 10.03,
+          "atkScale": 2.24
         },
         {
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_spearman",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
-          "statScale": 6.04,
+          "statScale": 4.74,
           "shieldLayers": 0,
-          "hpScale": 10.9,
-          "atkScale": 3.35
+          "hpScale": 10.03,
+          "atkScale": 2.24
         },
         {
           "type": "EVENT",
@@ -835,12 +800,12 @@
         {
           "type": "BATTLE",
           "role": "ELITE",
-          "enemyId": "enemy_malvok",
-          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
-          "statScale": 4.16,
+          "guard": {"statScale": 3.27, "hpScale": 5.15, "atkScale": 2.07},
+          "enemyId": "enemy_gravelayer",
+          "statScale": 5.57,
           "shieldLayers": 2,
-          "hpScale": 5.6,
-          "atkScale": 3.09
+          "hpScale": 9.81,
+          "atkScale": 3.16
         },
         {
           "type": "REST"
@@ -849,11 +814,10 @@
           "type": "BATTLE",
           "role": "BOSS",
           "enemyId": "enemy_malvok",
-          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
-          "statScale": 4.58,
+          "statScale": 3.6,
           "shieldLayers": 2,
-          "hpScale": 6.8,
-          "atkScale": 3.09
+          "hpScale": 6.26,
+          "atkScale": 2.07
         }
       ],
       "rewards": {
@@ -879,29 +843,27 @@
       "background": "bg_ch2",
       "recommendedPower": 750,
       "waves": [
-        "enemy_gargoyle",
-        "enemy_kobold_mage"
+        "enemy_skullbeak",
+        "enemy_pyre_eater"
       ],
       "nodes": [
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_gargoyle",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
-          "statScale": 7.01,
+          "enemyId": "enemy_skullbeak",
+          "statScale": 5.38,
           "shieldLayers": 0,
-          "hpScale": 13.1,
-          "atkScale": 3.75
+          "hpScale": 12.44,
+          "atkScale": 2.33
         },
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_kobold_mage",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
-          "statScale": 7.01,
+          "enemyId": "enemy_pyre_eater",
+          "statScale": 5.38,
           "shieldLayers": 0,
-          "hpScale": 13.1,
-          "atkScale": 3.75
+          "hpScale": 12.44,
+          "atkScale": 2.33
         },
         {
           "type": "EVENT",
@@ -910,12 +872,12 @@
         {
           "type": "BATTLE",
           "role": "ELITE",
-          "enemyId": "enemy_malvok",
-          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
-          "statScale": 5.03,
+          "guard": {"statScale": 3.86, "hpScale": 6.84, "atkScale": 2.18},
+          "enemyId": "enemy_lantern_warlock",
+          "statScale": 7.12,
           "shieldLayers": 2,
-          "hpScale": 7.2,
-          "atkScale": 3.51
+          "hpScale": 14.8,
+          "atkScale": 3.43
         },
         {
           "type": "REST"
@@ -923,12 +885,11 @@
         {
           "type": "BATTLE",
           "role": "BOSS",
-          "enemyId": "enemy_malvok",
-          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
-          "statScale": 5.56,
+          "enemyId": "enemy_vaelor",
+          "statScale": 4.27,
           "shieldLayers": 2,
-          "hpScale": 8.8,
-          "atkScale": 3.51
+          "hpScale": 8.36,
+          "atkScale": 2.18
         }
       ],
       "rewards": {
@@ -954,29 +915,27 @@
       "background": "bg_ch2",
       "recommendedPower": 800,
       "waves": [
-        "enemy_spearman",
-        "enemy_gargoyle"
+        "enemy_welltaster",
+        "enemy_bloodmail"
       ],
       "nodes": [
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_spearman",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
-          "statScale": 8.11,
+          "enemyId": "enemy_welltaster",
+          "statScale": 6.01,
           "shieldLayers": 0,
-          "hpScale": 15.7,
-          "atkScale": 4.19
+          "hpScale": 14.6,
+          "atkScale": 2.47
         },
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_gargoyle",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
-          "statScale": 8.11,
+          "enemyId": "enemy_bloodmail",
+          "statScale": 6.01,
           "shieldLayers": 0,
-          "hpScale": 15.7,
-          "atkScale": 4.19
+          "hpScale": 14.6,
+          "atkScale": 2.47
         },
         {
           "type": "EVENT",
@@ -985,12 +944,12 @@
         {
           "type": "BATTLE",
           "role": "ELITE",
-          "enemyId": "enemy_malvok",
-          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
-          "statScale": 5.92,
+          "guard": {"statScale": 4.39, "hpScale": 8.37, "atkScale": 2.3},
+          "enemyId": "enemy_spearman",
+          "statScale": 7.1,
           "shieldLayers": 3,
-          "hpScale": 9.0,
-          "atkScale": 3.9
+          "hpScale": 15.94,
+          "atkScale": 3.16
         },
         {
           "type": "REST"
@@ -999,11 +958,10 @@
           "type": "BATTLE",
           "role": "BOSS",
           "enemyId": "enemy_malvok",
-          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
-          "statScale": 6.67,
+          "statScale": 4.94,
           "shieldLayers": 3,
-          "hpScale": 11.4,
-          "atkScale": 3.9
+          "hpScale": 10.6,
+          "atkScale": 2.3
         }
       ],
       "rewards": {
@@ -1029,30 +987,28 @@
       "background": "bg_ch2",
       "recommendedPower": 850,
       "waves": [
-        "enemy_kobold_mage",
-        "enemy_spearman",
-        "enemy_gargoyle"
+        "enemy_gravelayer",
+        "enemy_pyre_eater",
+        "enemy_eclipse_cantor"
       ],
       "nodes": [
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_kobold_mage",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
-          "statScale": 9.3,
+          "enemyId": "enemy_gravelayer",
+          "statScale": 6.65,
           "shieldLayers": 0,
-          "hpScale": 18.9,
-          "atkScale": 4.58
+          "hpScale": 16.63,
+          "atkScale": 2.66
         },
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_spearman",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
-          "statScale": 9.3,
+          "enemyId": "enemy_pyre_eater",
+          "statScale": 6.65,
           "shieldLayers": 0,
-          "hpScale": 18.9,
-          "atkScale": 4.58
+          "hpScale": 16.63,
+          "atkScale": 2.66
         },
         {
           "type": "EVENT",
@@ -1061,22 +1017,21 @@
         {
           "type": "BATTLE",
           "role": "ELITE",
-          "enemyId": "enemy_malvok",
-          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
-          "statScale": 6.97,
+          "guard": {"statScale": 4.98, "hpScale": 10.12, "atkScale": 2.45},
+          "enemyId": "enemy_vaelor",
+          "statScale": 3.55,
           "shieldLayers": 3,
-          "hpScale": 11.5,
-          "atkScale": 4.22
+          "hpScale": 6.07,
+          "atkScale": 2.08
         },
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_gargoyle",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
-          "statScale": 9.3,
+          "enemyId": "enemy_eclipse_cantor",
+          "statScale": 6.65,
           "shieldLayers": 0,
-          "hpScale": 18.9,
-          "atkScale": 4.58
+          "hpScale": 16.63,
+          "atkScale": 2.66
         },
         {
           "type": "REST"
@@ -1085,10 +1040,10 @@
           "type": "BATTLE",
           "role": "BOSS",
           "enemyId": "enemy_veyrath",
-          "statScale": 8.18,
+          "statScale": 5.85,
           "shieldLayers": 3,
-          "hpScale": 17.0,
-          "atkScale": 3.94
+          "hpScale": 14.96,
+          "atkScale": 2.29
         }
       ],
       "rewards": {
@@ -1122,7 +1077,6 @@
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_kobold_mage",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
           "statScale": 10.99,
           "shieldLayers": 0,
           "hpScale": 22.7,
@@ -1132,7 +1086,6 @@
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_spearman",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
           "statScale": 10.99,
           "shieldLayers": 0,
           "hpScale": 22.7,
@@ -1145,12 +1098,12 @@
         {
           "type": "BATTLE",
           "role": "ELITE",
-          "enemyId": "enemy_malvok",
-          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
-          "statScale": 8.85,
+          "guard": {"statScale": 8.85, "hpScale": 16.8, "atkScale": 4.66},
+          "enemyId": "enemy_skullbeak",
+          "statScale": 15.8,
           "shieldLayers": 3,
-          "hpScale": 16.8,
-          "atkScale": 4.66
+          "hpScale": 36.56,
+          "atkScale": 6.83
         },
         {
           "type": "REST"
@@ -1159,7 +1112,6 @@
           "type": "BATTLE",
           "role": "BOSS",
           "enemyId": "enemy_malvok",
-          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
           "statScale": 9.18,
           "shieldLayers": 3,
           "hpScale": 18.1,
@@ -1190,14 +1142,13 @@
       "recommendedPower": 950,
       "waves": [
         "enemy_gargoyle",
-        "enemy_kobold_mage"
+        "enemy_lantern_warlock"
       ],
       "nodes": [
         {
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_gargoyle",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
           "statScale": 11.56,
           "shieldLayers": 0,
           "hpScale": 23.7,
@@ -1206,8 +1157,7 @@
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_kobold_mage",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
+          "enemyId": "enemy_lantern_warlock",
           "statScale": 11.56,
           "shieldLayers": 0,
           "hpScale": 23.7,
@@ -1220,12 +1170,12 @@
         {
           "type": "BATTLE",
           "role": "ELITE",
-          "enemyId": "enemy_malvok",
-          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
-          "statScale": 8.74,
+          "guard": {"statScale": 8.74, "hpScale": 15.2, "atkScale": 5.02},
+          "enemyId": "enemy_welltaster",
+          "statScale": 15.6,
           "shieldLayers": 3,
-          "hpScale": 15.2,
-          "atkScale": 5.02
+          "hpScale": 33.08,
+          "atkScale": 7.36
         },
         {
           "type": "REST"
@@ -1233,8 +1183,7 @@
         {
           "type": "BATTLE",
           "role": "BOSS",
-          "enemyId": "enemy_malvok",
-          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
+          "enemyId": "enemy_vaelor",
           "statScale": 10.19,
           "shieldLayers": 3,
           "hpScale": 20.7,
@@ -1264,15 +1213,14 @@
       "background": "bg_ch3",
       "recommendedPower": 1000,
       "waves": [
-        "enemy_spearman",
-        "enemy_gargoyle"
+        "enemy_gravelayer",
+        "enemy_skullbeak"
       ],
       "nodes": [
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_spearman",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
+          "enemyId": "enemy_gravelayer",
           "statScale": 11.81,
           "shieldLayers": 0,
           "hpScale": 24.2,
@@ -1281,8 +1229,7 @@
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_gargoyle",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
+          "enemyId": "enemy_skullbeak",
           "statScale": 11.81,
           "shieldLayers": 0,
           "hpScale": 24.2,
@@ -1295,12 +1242,12 @@
         {
           "type": "BATTLE",
           "role": "ELITE",
-          "enemyId": "enemy_malvok",
-          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
-          "statScale": 9.11,
+          "guard": {"statScale": 9.11, "hpScale": 16.1, "atkScale": 5.15},
+          "enemyId": "enemy_bloodmail",
+          "statScale": 16.51,
           "shieldLayers": 3,
-          "hpScale": 16.1,
-          "atkScale": 5.15
+          "hpScale": 38.08,
+          "atkScale": 7.16
         },
         {
           "type": "REST"
@@ -1309,7 +1256,6 @@
           "type": "BATTLE",
           "role": "BOSS",
           "enemyId": "enemy_malvok",
-          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
           "statScale": 10.25,
           "shieldLayers": 3,
           "hpScale": 20.4,
@@ -1339,15 +1285,14 @@
       "background": "bg_ch3",
       "recommendedPower": 1050,
       "waves": [
-        "enemy_kobold_mage",
-        "enemy_spearman"
+        "enemy_spearman",
+        "enemy_pyre_eater"
       ],
       "nodes": [
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_kobold_mage",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
+          "enemyId": "enemy_spearman",
           "statScale": 12.6,
           "shieldLayers": 0,
           "hpScale": 25.7,
@@ -1356,8 +1301,7 @@
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_spearman",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
+          "enemyId": "enemy_pyre_eater",
           "statScale": 12.6,
           "shieldLayers": 0,
           "hpScale": 25.7,
@@ -1370,12 +1314,12 @@
         {
           "type": "BATTLE",
           "role": "ELITE",
-          "enemyId": "enemy_malvok",
-          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
-          "statScale": 9.39,
+          "guard": {"statScale": 9.39, "hpScale": 16.0, "atkScale": 5.51},
+          "enemyId": "enemy_gargoyle",
+          "statScale": 15.91,
           "shieldLayers": 3,
-          "hpScale": 16.0,
-          "atkScale": 5.51
+          "hpScale": 34.82,
+          "atkScale": 7.27
         },
         {
           "type": "REST"
@@ -1383,8 +1327,7 @@
         {
           "type": "BATTLE",
           "role": "BOSS",
-          "enemyId": "enemy_malvok",
-          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
+          "enemyId": "enemy_vaelor",
           "statScale": 10.81,
           "shieldLayers": 3,
           "hpScale": 21.2,
@@ -1414,16 +1357,15 @@
       "background": "bg_ch3",
       "recommendedPower": 1100,
       "waves": [
-        "enemy_gargoyle",
-        "enemy_kobold_mage",
-        "enemy_spearman"
+        "enemy_gravelayer",
+        "enemy_welltaster",
+        "enemy_kobold_mage"
       ],
       "nodes": [
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_gargoyle",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
+          "enemyId": "enemy_gravelayer",
           "statScale": 13.24,
           "shieldLayers": 0,
           "hpScale": 26.5,
@@ -1432,8 +1374,7 @@
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_kobold_mage",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
+          "enemyId": "enemy_welltaster",
           "statScale": 13.24,
           "shieldLayers": 0,
           "hpScale": 26.5,
@@ -1447,7 +1388,6 @@
           "type": "BATTLE",
           "role": "ELITE",
           "enemyId": "enemy_malvok",
-          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
           "statScale": 10.24,
           "shieldLayers": 3,
           "hpScale": 18.0,
@@ -1456,8 +1396,7 @@
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_spearman",
-          "enemyPool": ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"],
+          "enemyId": "enemy_kobold_mage",
           "statScale": 13.24,
           "shieldLayers": 0,
           "hpScale": 26.5,
@@ -1498,8 +1437,8 @@
       "mutator": "HOLLOW_MOON",
       "recommendedPower": 1160,
       "waves": [
-        "enemy_lantern_warlock",
-        "enemy_skullbeak"
+        "enemy_eclipse_cantor",
+        "enemy_lantern_warlock"
       ],
       "nodes": [
         {
@@ -1514,8 +1453,7 @@
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_skullbeak",
-          "enemyPool": ["enemy_lantern_warlock", "enemy_skullbeak", "enemy_kobold_mage"],
+          "enemyId": "enemy_lantern_warlock",
           "statScale": 14.57,
           "shieldLayers": 0,
           "hpScale": 34.5,
@@ -1528,12 +1466,12 @@
         {
           "type": "BATTLE",
           "role": "ELITE",
-          "enemyId": "enemy_malvok",
-          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
-          "statScale": 10.92,
+          "guard": {"statScale": 10.92, "hpScale": 18.8, "atkScale": 6.34},
+          "enemyId": "enemy_spearman",
+          "statScale": 19.47,
           "shieldLayers": 3,
-          "hpScale": 18.8,
-          "atkScale": 6.34
+          "hpScale": 43.47,
+          "atkScale": 8.72
         },
         {
           "type": "REST"
@@ -1541,8 +1479,7 @@
         {
           "type": "BATTLE",
           "role": "BOSS",
-          "enemyId": "enemy_malvok",
-          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
+          "enemyId": "enemy_vaelor",
           "statScale": 12.59,
           "shieldLayers": 3,
           "hpScale": 25.0,
@@ -1572,24 +1509,23 @@
       "mutator": "HOLLOW_MOON",
       "recommendedPower": 1220,
       "waves": [
-        "enemy_lantern_warlock",
-        "enemy_skullbeak"
+        "enemy_kobold_mage",
+        "enemy_bloodmail"
       ],
       "nodes": [
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_eclipse_cantor",
-          "statScale": 17.27,
+          "enemyId": "enemy_kobold_mage",
+          "statScale": 16.1,
           "shieldLayers": 0,
           "hpScale": 37.5,
-          "atkScale": 7.95
+          "atkScale": 6.91
         },
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_skullbeak",
-          "enemyPool": ["enemy_lantern_warlock", "enemy_skullbeak", "enemy_kobold_mage"],
+          "enemyId": "enemy_bloodmail",
           "statScale": 16.1,
           "shieldLayers": 0,
           "hpScale": 37.5,
@@ -1602,12 +1538,12 @@
         {
           "type": "BATTLE",
           "role": "ELITE",
-          "enemyId": "enemy_malvok",
-          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
-          "statScale": 11.74,
+          "guard": {"statScale": 11.74, "hpScale": 20.0, "atkScale": 6.89},
+          "enemyId": "enemy_pyre_eater",
+          "statScale": 22.07,
           "shieldLayers": 3,
-          "hpScale": 20.0,
-          "atkScale": 6.89
+          "hpScale": 46.24,
+          "atkScale": 10.53
         },
         {
           "type": "REST"
@@ -1616,7 +1552,6 @@
           "type": "BATTLE",
           "role": "BOSS",
           "enemyId": "enemy_malvok",
-          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
           "statScale": 13.51,
           "shieldLayers": 3,
           "hpScale": 26.5,
@@ -1646,7 +1581,7 @@
       "mutator": "HOLLOW_MOON",
       "recommendedPower": 1280,
       "waves": [
-        "enemy_lantern_warlock",
+        "enemy_eclipse_cantor",
         "enemy_skullbeak"
       ],
       "nodes": [
@@ -1663,7 +1598,6 @@
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_skullbeak",
-          "enemyPool": ["enemy_lantern_warlock", "enemy_skullbeak", "enemy_kobold_mage"],
           "statScale": 17.1,
           "shieldLayers": 0,
           "hpScale": 40.0,
@@ -1676,12 +1610,12 @@
         {
           "type": "BATTLE",
           "role": "ELITE",
-          "enemyId": "enemy_malvok",
-          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
-          "statScale": 12.61,
+          "guard": {"statScale": 12.61, "hpScale": 21.2, "atkScale": 7.5},
+          "enemyId": "enemy_welltaster",
+          "statScale": 23.7,
           "shieldLayers": 3,
-          "hpScale": 21.2,
-          "atkScale": 7.5
+          "hpScale": 49.01,
+          "atkScale": 11.46
         },
         {
           "type": "REST"
@@ -1689,8 +1623,7 @@
         {
           "type": "BATTLE",
           "role": "BOSS",
-          "enemyId": "enemy_malvok",
-          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
+          "enemyId": "enemy_vaelor",
           "statScale": 14.49,
           "shieldLayers": 3,
           "hpScale": 28.0,
@@ -1720,24 +1653,23 @@
       "mutator": "HOLLOW_MOON",
       "recommendedPower": 1340,
       "waves": [
-        "enemy_lantern_warlock",
-        "enemy_skullbeak"
+        "enemy_gravelayer",
+        "enemy_pyre_eater"
       ],
       "nodes": [
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_eclipse_cantor",
-          "statScale": 19.88,
+          "enemyId": "enemy_gravelayer",
+          "statScale": 18.28,
           "shieldLayers": 0,
           "hpScale": 42.5,
-          "atkScale": 9.3
+          "atkScale": 7.86
         },
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_skullbeak",
-          "enemyPool": ["enemy_lantern_warlock", "enemy_skullbeak", "enemy_kobold_mage"],
+          "enemyId": "enemy_pyre_eater",
           "statScale": 18.28,
           "shieldLayers": 0,
           "hpScale": 42.5,
@@ -1750,12 +1682,12 @@
         {
           "type": "BATTLE",
           "role": "ELITE",
-          "enemyId": "enemy_malvok",
-          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
-          "statScale": 13.56,
+          "guard": {"statScale": 13.56, "hpScale": 22.6, "atkScale": 8.14},
+          "enemyId": "enemy_lantern_warlock",
+          "statScale": 27.56,
           "shieldLayers": 3,
-          "hpScale": 22.6,
-          "atkScale": 8.14
+          "hpScale": 59.38,
+          "atkScale": 12.79
         },
         {
           "type": "REST"
@@ -1764,7 +1696,6 @@
           "type": "BATTLE",
           "role": "BOSS",
           "enemyId": "enemy_malvok",
-          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
           "statScale": 15.63,
           "shieldLayers": 3,
           "hpScale": 30.0,
@@ -1794,9 +1725,9 @@
       "mutator": "HOLLOW_MOON",
       "recommendedPower": 1400,
       "waves": [
-        "enemy_lantern_warlock",
-        "enemy_skullbeak",
-        "enemy_kobold_mage"
+        "enemy_eclipse_cantor",
+        "enemy_bloodmail",
+        "enemy_gargoyle"
       ],
       "nodes": [
         {
@@ -1811,8 +1742,7 @@
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_skullbeak",
-          "enemyPool": ["enemy_lantern_warlock", "enemy_skullbeak", "enemy_kobold_mage"],
+          "enemyId": "enemy_bloodmail",
           "statScale": 19.35,
           "shieldLayers": 0,
           "hpScale": 44.5,
@@ -1825,21 +1755,21 @@
         {
           "type": "BATTLE",
           "role": "ELITE",
-          "enemyId": "enemy_malvok",
-          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
-          "statScale": 14.32,
+          "guard": {"statScale": 14.32, "hpScale": 24.0, "atkScale": 8.54},
+          "enemyId": "enemy_vaelor",
+          "statScale": 10.22,
           "shieldLayers": 3,
-          "hpScale": 24.0,
-          "atkScale": 8.54
+          "hpScale": 14.4,
+          "atkScale": 7.26
         },
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_eclipse_cantor",
-          "statScale": 20.99,
+          "enemyId": "enemy_gargoyle",
+          "statScale": 19.35,
           "shieldLayers": 0,
           "hpScale": 44.5,
-          "atkScale": 9.9
+          "atkScale": 8.41
         },
         {
           "type": "REST"
@@ -1877,15 +1807,14 @@
       "mutator": "BLACK_FLAME",
       "recommendedPower": 1470,
       "waves": [
-        "enemy_gargoyle",
-        "enemy_spearman"
+        "enemy_sunpiercer",
+        "enemy_half_given"
       ],
       "nodes": [
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_eclipsed_knight",
-          "enemyPool": ["enemy_eclipsed_knight", "enemy_sunpiercer", "enemy_bloodmail"],
+          "enemyId": "enemy_sunpiercer",
           "statScale": 22.23,
           "shieldLayers": 0,
           "hpScale": 44.0,
@@ -1894,8 +1823,7 @@
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_spearman",
-          "enemyPool": ["enemy_gargoyle", "enemy_spearman", "enemy_skullbeak"],
+          "enemyId": "enemy_half_given",
           "statScale": 22.23,
           "shieldLayers": 0,
           "hpScale": 44.0,
@@ -1908,12 +1836,12 @@
         {
           "type": "BATTLE",
           "role": "ELITE",
-          "enemyId": "enemy_malvok",
-          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
-          "statScale": 15.99,
+          "guard": {"statScale": 15.99, "hpScale": 26.0, "atkScale": 9.83},
+          "enemyId": "enemy_kobold_mage",
+          "statScale": 28.42,
           "shieldLayers": 3,
-          "hpScale": 26.0,
-          "atkScale": 9.83
+          "hpScale": 64.29,
+          "atkScale": 12.56
         },
         {
           "type": "REST"
@@ -1922,7 +1850,6 @@
           "type": "BATTLE",
           "role": "BOSS",
           "enemyId": "enemy_malvok",
-          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
           "statScale": 18.55,
           "shieldLayers": 3,
           "hpScale": 35.0,
@@ -1952,15 +1879,14 @@
       "mutator": "BLACK_FLAME",
       "recommendedPower": 1540,
       "waves": [
-        "enemy_gargoyle",
-        "enemy_spearman"
+        "enemy_eclipsed_knight",
+        "enemy_skullbeak"
       ],
       "nodes": [
         {
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_eclipsed_knight",
-          "enemyPool": ["enemy_eclipsed_knight", "enemy_sunpiercer", "enemy_bloodmail"],
           "statScale": 24.46,
           "shieldLayers": 0,
           "hpScale": 48.0,
@@ -1969,8 +1895,7 @@
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_spearman",
-          "enemyPool": ["enemy_gargoyle", "enemy_spearman", "enemy_skullbeak"],
+          "enemyId": "enemy_skullbeak",
           "statScale": 24.46,
           "shieldLayers": 0,
           "hpScale": 48.0,
@@ -1983,12 +1908,12 @@
         {
           "type": "BATTLE",
           "role": "ELITE",
-          "enemyId": "enemy_malvok",
-          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
-          "statScale": 17.82,
+          "guard": {"statScale": 17.82, "hpScale": 29.0, "atkScale": 10.95},
+          "enemyId": "enemy_spearman",
+          "statScale": 30.45,
           "shieldLayers": 3,
-          "hpScale": 29.0,
-          "atkScale": 10.95
+          "hpScale": 63.1,
+          "atkScale": 14.69
         },
         {
           "type": "REST"
@@ -1996,8 +1921,7 @@
         {
           "type": "BATTLE",
           "role": "BOSS",
-          "enemyId": "enemy_malvok",
-          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
+          "enemyId": "enemy_vaelor",
           "statScale": 20.4,
           "shieldLayers": 3,
           "hpScale": 38.0,
@@ -2027,15 +1951,14 @@
       "mutator": "BLACK_FLAME",
       "recommendedPower": 1610,
       "waves": [
-        "enemy_gargoyle",
-        "enemy_spearman"
+        "enemy_kobold_mage",
+        "enemy_lantern_warlock"
       ],
       "nodes": [
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_eclipsed_knight",
-          "enemyPool": ["enemy_eclipsed_knight", "enemy_sunpiercer", "enemy_bloodmail"],
+          "enemyId": "enemy_kobold_mage",
           "statScale": 26.78,
           "shieldLayers": 0,
           "hpScale": 52.5,
@@ -2044,8 +1967,7 @@
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_spearman",
-          "enemyPool": ["enemy_gargoyle", "enemy_spearman", "enemy_skullbeak"],
+          "enemyId": "enemy_lantern_warlock",
           "statScale": 26.78,
           "shieldLayers": 0,
           "hpScale": 52.5,
@@ -2058,12 +1980,12 @@
         {
           "type": "BATTLE",
           "role": "ELITE",
-          "enemyId": "enemy_malvok",
-          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
-          "statScale": 19.54,
+          "guard": {"statScale": 19.54, "hpScale": 31.5, "atkScale": 12.12},
+          "enemyId": "enemy_bloodmail",
+          "statScale": 35.71,
           "shieldLayers": 3,
-          "hpScale": 31.5,
-          "atkScale": 12.12
+          "hpScale": 74.5,
+          "atkScale": 17.12
         },
         {
           "type": "REST"
@@ -2072,7 +1994,6 @@
           "type": "BATTLE",
           "role": "BOSS",
           "enemyId": "enemy_malvok",
-          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
           "statScale": 22.43,
           "shieldLayers": 3,
           "hpScale": 41.5,
@@ -2102,15 +2023,14 @@
       "mutator": "BLACK_FLAME",
       "recommendedPower": 1680,
       "waves": [
-        "enemy_gargoyle",
-        "enemy_spearman"
+        "enemy_half_given",
+        "enemy_gravelayer"
       ],
       "nodes": [
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_eclipsed_knight",
-          "enemyPool": ["enemy_eclipsed_knight", "enemy_sunpiercer", "enemy_bloodmail"],
+          "enemyId": "enemy_half_given",
           "statScale": 29.69,
           "shieldLayers": 0,
           "hpScale": 57.5,
@@ -2119,8 +2039,7 @@
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_spearman",
-          "enemyPool": ["enemy_gargoyle", "enemy_spearman", "enemy_skullbeak"],
+          "enemyId": "enemy_gravelayer",
           "statScale": 29.69,
           "shieldLayers": 0,
           "hpScale": 57.5,
@@ -2133,12 +2052,12 @@
         {
           "type": "BATTLE",
           "role": "ELITE",
-          "enemyId": "enemy_malvok",
-          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
-          "statScale": 21.4,
+          "guard": {"statScale": 21.4, "hpScale": 34.5, "atkScale": 13.27},
+          "enemyId": "enemy_gargoyle",
+          "statScale": 36.56,
           "shieldLayers": 3,
-          "hpScale": 34.5,
-          "atkScale": 13.27
+          "hpScale": 75.07,
+          "atkScale": 17.81
         },
         {
           "type": "REST"
@@ -2146,8 +2065,7 @@
         {
           "type": "BATTLE",
           "role": "BOSS",
-          "enemyId": "enemy_malvok",
-          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
+          "enemyId": "enemy_vaelor",
           "statScale": 24.57,
           "shieldLayers": 3,
           "hpScale": 45.5,
@@ -2177,16 +2095,15 @@
       "mutator": "BLACK_FLAME",
       "recommendedPower": 1760,
       "waves": [
-        "enemy_gargoyle",
-        "enemy_spearman",
-        "enemy_skullbeak"
+        "enemy_eclipsed_knight",
+        "enemy_sunpiercer",
+        "enemy_bloodmail"
       ],
       "nodes": [
         {
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_eclipsed_knight",
-          "enemyPool": ["enemy_eclipsed_knight", "enemy_sunpiercer", "enemy_bloodmail"],
           "statScale": 31.93,
           "shieldLayers": 0,
           "hpScale": 62.5,
@@ -2195,8 +2112,7 @@
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_spearman",
-          "enemyPool": ["enemy_gargoyle", "enemy_spearman", "enemy_skullbeak"],
+          "enemyId": "enemy_sunpiercer",
           "statScale": 31.93,
           "shieldLayers": 0,
           "hpScale": 62.5,
@@ -2210,7 +2126,6 @@
           "type": "BATTLE",
           "role": "ELITE",
           "enemyId": "enemy_malvok",
-          "enemyPool": ["enemy_malvok", "enemy_vaelor"],
           "statScale": 23.64,
           "shieldLayers": 3,
           "hpScale": 38.0,
@@ -2219,8 +2134,7 @@
         {
           "type": "BATTLE",
           "role": "NORMAL",
-          "enemyId": "enemy_eclipsed_knight",
-          "enemyPool": ["enemy_eclipsed_knight", "enemy_sunpiercer", "enemy_bloodmail"],
+          "enemyId": "enemy_bloodmail",
           "statScale": 31.93,
           "shieldLayers": 0,
           "hpScale": 62.5,
@@ -2235,6 +2149,7 @@
           "enemyId": "enemy_syzareth",
           "statScale": 38.54,
           "shieldLayers": 3,
+          "becomes": {"enemyId": "enemy_auremont", "hpScale": 55.0, "atkScale": 15.0, "shieldLayers": 2, "heal": 0.3},
           "hpScale": 90.0,
           "atkScale": 16.5
         }

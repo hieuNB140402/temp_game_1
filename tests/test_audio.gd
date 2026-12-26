@@ -42,7 +42,7 @@ func _initialize() -> void:
 	var real: Dictionary = dm.get_audio_map()
 	chk("audio.json loaded", (real.get("heroes", {}) as Dictionary).has("hero_hellfire_samurai") and (real.get("sounds", {}) as Dictionary).has("samurai_basic_attack"))
 	# --- AudioManager with the real map
-	var hit: AudioStream = (am._custom.get("hs_hit_slash", {}) as Dictionary).get("stream") as AudioStream
+	var hit: AudioStream = load(str((am._custom.get("hs_hit_slash", {}) as Dictionary).get("file"))) as AudioStream
 	chk("the samurai's hit sound loaded (%s)" % str(hit), hit != null and absf(hit.get_length() - 0.538) < 0.03)
 	# the owner's rule (2026-12-22): one hit sound a hit, as many as the skill's "hits"; the ultimate keeps its own sound
 	for sid: String in ["sk_hellfire_basic", "sk_karma_chain", "sk_karma_wave", "sk_karma_rush", "sk_karma_riposte", "sk_karma_step", "sk_karma_sever", "sk_karma_realm"]:
@@ -69,7 +69,7 @@ func _initialize() -> void:
 	_stop_all(); bus.emit_signal("player_action_impact", n_basic, 200, true)
 	chk("... nor on a crit", not _any_playing())
 	_stop_all(); bus.emit_signal("player_action_started", n_chain, false)
-	chk("a samurai skill with cues plays its first sound at the start (the placeholder wind-up of Crimson Chain Slash)", _playing((am._custom["hs_chain_wind"] as Dictionary)["stream"] as AudioStream))
+	chk("a samurai skill with cues plays its first sound at the start (the placeholder wind-up of Hellchain Slash)", _playing(load(str((am._custom["hs_chain_wind"] as Dictionary)["file"])) as AudioStream))
 	_stop_all(); bus.emit_signal("player_action_impact", n_chain, 100, false)
 	chk("... and no generic hit", not _any_playing())
 	_stop_all(); bus.emit_signal("defense_resolved", "PARRY", 0)
@@ -77,7 +77,7 @@ func _initialize() -> void:
 	for own: Array in [["hero_althea_cineris", "ac_parry"], ["hero_valeria_veyr", "vv_parry"], ["hero_aldric_veyr", "al_parry"]]:
 		sm.data["roster"]["selectedHeroId"] = own[0]
 		_stop_all(); bus.emit_signal("defense_resolved", "PARRY", 0)
-		chk("%s parries with a sound of their own" % own[0], _playing((am._custom[own[1]] as Dictionary)["stream"] as AudioStream))
+		chk("%s parries with a sound of their own" % own[0], _playing(load(str((am._custom[own[1]] as Dictionary)["file"])) as AudioStream))
 	sm.data["roster"]["selectedHeroId"] = "hero_hellfire_samurai"
 	_stop_all(); bus.emit_signal("enemy_telegraph_cue", true, 500)
 	chk("the parry cue", _playing(am._sfx_streams["sfx_cue_parryable"]) and not _playing(am._sfx_streams["sfx_cue_unblockable"]))
@@ -88,7 +88,7 @@ func _initialize() -> void:
 	_stop_all(); bus.emit_signal("counterattack_triggered")
 	chk("samurai counter: silent until the blade lands", not _any_playing())
 	_stop_all(); bus.emit_signal("player_action_impact", str(dm.get_skill("sk_hellfire_counter")["name"]), 100, true)
-	chk("... then his hit sound, once", _playing((am._custom["hs_hit_slash_now"] as Dictionary)["stream"] as AudioStream) and not _playing(heavy))
+	chk("... then his hit sound, once", _playing(load(str((am._custom["hs_hit_slash_now"] as Dictionary)["file"])) as AudioStream) and not _playing(heavy))
 	sm.data["roster"]["selectedHeroId"] = "hero_no_sounds"   # a hero with no entry in audio.json
 	_stop_all(); bus.emit_signal("player_action_started", n_basic, false)
 	chk("a hero with no sounds of its own has no start sound", not _any_playing())
@@ -124,9 +124,9 @@ func _initialize() -> void:
 	chk("Netherworld Step: a burst for each Karma Fire up to five, the Oni's from six", fires == [1, 2, 3, 4, 5, 6])
 	for sid: String in ["chain", "wave", "rush", "guard", "mark", "step", "absorb", "riposte", "body", "sever", "realm"]:
 		var ls: Array = SfxBank.layers(real, "hero_hellfire_samurai", "sk_karma_" + sid, "start")
-		chk("%s: every sound it names is loaded" % sid, ls.size() >= 3 and ls.all(func(l: Dictionary) -> bool: return (am._custom.get(str(l["key"]), {}) as Dictionary).get("stream") != null))
+		chk("%s: every sound it names is loaded" % sid, ls.size() >= 3 and ls.all(func(l: Dictionary) -> bool: return (am._custom.get(str(l["key"]), {}) as Dictionary).has("file")))
 	var pyre_layers: Array = SfxBank.layers(real, "hero_hellfire_samurai", "sk_karma_pyre", "start")
-	chk("Heavenfire Pyre: fire and stone alone, no blade (the owner, 2026-12-25), and the sheathing", pyre_layers.map(func(l: Dictionary) -> String: return str(l["key"])) == ["hs_pyre_torch", "hs_pyre_plant", "hs_pyre_crack", "hs_pyre_burst1", "hs_pyre_burst2", "hs_pyre_burst3", "hs_pyre_burst4", "hs_pyre_sky", "hs_sheathe"])
+	chk("Heavenfire Descent: fire and stone alone, no blade (the owner, 2026-12-25), and the sheathing", pyre_layers.map(func(l: Dictionary) -> String: return str(l["key"])) == ["hs_pyre_torch", "hs_pyre_plant", "hs_pyre_crack", "hs_pyre_burst1", "hs_pyre_burst2", "hs_pyre_burst3", "hs_pyre_burst4", "hs_pyre_sky", "hs_sheathe"])
 	var beats: Array = dm.get_skill("sk_karma_pyre")["hitMs"] as Array
 	chk("... each fire opens on its hit", range(5).all(func(i: int) -> bool: return absi(int((pyre_layers[3 + i] as Dictionary)["delayMs"]) + (160 if i == 4 else 30) - int(beats[i])) <= 5))
 	var hero_map: Dictionary = (real["heroes"] as Dictionary)["hero_hellfire_samurai"] as Dictionary
@@ -164,7 +164,7 @@ func _initialize() -> void:
 	_stop_all(); bus.emit_signal("karma_burn", 4, 30)
 	chk("karma: the burn at the start of the enemy turn", _playing(am._sfx_streams["sfx_cue_parryable"]))
 	_stop_all(); bus.emit_signal("karma_reflect", 120)
-	chk("karma: the reflect of Undying Flame Body", _playing(am._sfx_streams["sfx_qte_perfect"]))
+	chk("karma: the reflect of Oni Possession", _playing(am._sfx_streams["sfx_qte_perfect"]))
 	skills_map["sk_karma_chain"] = saved_chain
 	for ev: String in hero_events:
 		hero_map[ev] = saved_events[ev]
@@ -178,7 +178,7 @@ func _initialize() -> void:
 	chk("setting it up again adds no second limiter", AudioServer.get_bus_effect_count(0) == lims.size() and AudioServer.is_bus_effect_enabled(0, 0))
 	# --- Althea's sounds (PLAN Task 20.36): her blows carry their own hit, and a shard is heard for each Moonwick she has
 	var alt: Dictionary = ((real["heroes"] as Dictionary)["hero_althea_cineris"] as Dictionary)["skills"] as Dictionary
-	chk("Althea: all 15 actions have layers whose files load, and no generic hit over them", alt.size() == 15 and alt.keys().all(func(id: Variant) -> bool: return SfxBank.layers(real, "hero_althea_cineris", str(id), "impact").is_empty() and not SfxBank.layers(real, "hero_althea_cineris", str(id), "start").is_empty() and SfxBank.layers(real, "hero_althea_cineris", str(id), "start").all(func(l: Dictionary) -> bool: return am._custom.has(str(l["key"])) and am._custom[str(l["key"])]["stream"] is AudioStream)))
+	chk("Althea: all 15 actions have layers whose files load, and no generic hit over them", alt.size() == 15 and alt.keys().all(func(id: Variant) -> bool: return SfxBank.layers(real, "hero_althea_cineris", str(id), "impact").is_empty() and not SfxBank.layers(real, "hero_althea_cineris", str(id), "start").is_empty() and SfxBank.layers(real, "hero_althea_cineris", str(id), "start").all(func(l: Dictionary) -> bool: return am._custom.has(str(l["key"])) and load(str((am._custom[str(l["key"])] as Dictionary)["file"])) is AudioStream)))
 	var jl: Array = SfxBank.layers(real, "hero_althea_cineris", "sk_althea_judgement", "start")
 	chk("Althea: Astral Judgement has a shard for 1, 2 and 3 Moonwick", jl.filter(func(l: Dictionary) -> bool: return int(l["minStacks"]) > 0).map(func(l: Dictionary) -> int: return int(l["minStacks"])) == [1, 2, 3])
 	var roster: Dictionary = root.get_node("SaveManager").data["roster"] as Dictionary

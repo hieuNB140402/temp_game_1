@@ -84,11 +84,11 @@ func test_floors() -> void:
 		prev = str(n["enemyId"])
 		if str(n["role"]) == "BOSS": bosses.append(str(n["enemyId"]))
 		if str(n["role"]) == "ELITE" and not str(n["enemyId"]) in ["enemy_malvok", "enemy_vaelor"]: elite_ok = false
-		if str(n["role"]) == "NORMAL" and not str(n["enemyId"]) in ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor", "enemy_eclipsed_knight", "enemy_sunpiercer", "enemy_bloodmail"]: normal_ok = false
+		if str(n["role"]) == "NORMAL" and not str(n["enemyId"]) in ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor", "enemy_gravelayer", "enemy_pyre_eater", "enemy_welltaster", "enemy_eclipsed_knight", "enemy_sunpiercer", "enemy_bloodmail", "enemy_half_given"]: normal_ok = false
 		if int(n["floor"]) != f: chk("node floor %d" % f, false)
 	chk("never the same enemy twice in a row", not repeat)
 	chk("elite floors are Malvok or Vaelor", elite_ok)
-	chk("normal floors are the nine B enemies (Gargoyle, Kobold Mage, Spearman, Skullbeak, Lantern Warlock, Black Tide Caller, Eclipsed Knight, Sunpiercer, Bloodmail)", normal_ok)
+	chk("normal floors are the thirteen B enemies (Gargoyle, Kobold Mage, Spearman, Skullbeak, Lantern Warlock, Black Tide Caller, Eclipsed Knight, Sunpiercer, Bloodmail, Gravelayer and the rest)", normal_ok)
 	chk("the boss floors (10, 20, 30) are Veyrath alone (%s)" % ",".join(bosses), bosses == ["enemy_veyrath", "enemy_veyrath", "enemy_veyrath"])
 
 
@@ -103,12 +103,12 @@ func test_scales() -> void:
 	var s1: Dictionary = AbyssRun.scales(1, "NORMAL")
 	chk("floor 1: stage 1-10's normal node times 0.85 (HP and attack)", is_equal_approx(float(s1["hpScale"]), snappedf(float(n1["hpScale"]) * mult, 0.01)) and is_equal_approx(float(s1["atkScale"]), snappedf(float(n1["atkScale"]) * mult, 0.01)))
 	chk("statScale is the mean of the two (what scale_of shows)", absf(float(s1["statScale"]) - sqrt(float(s1["hpScale"]) * float(s1["atkScale"]))) <= 0.02 * float(s1["statScale"]) and is_equal_approx(AbyssRun.scale_of(1, "NORMAL"), float(s1["statScale"])))
-	var e5: Dictionary = ModeScale.role_node(all[10] as Dictionary, "ELITE")
+	var e5: Dictionary = ModeScale.pack(ModeScale.role_node(all[10] as Dictionary, "ELITE"))
 	chk("floor 5: 2-1's Elite node times 0.85 times the Elite's 1.12", is_equal_approx(float(AbyssRun.scales(5, "ELITE")["hpScale"]), snappedf(float(e5["hpScale"]) * mult * 1.12, 0.01)))
 	var v110: Dictionary = ModeScale.role_node(all[9] as Dictionary, "BOSS")
 	var v25: Dictionary = ModeScale.role_node(all[14] as Dictionary, "BOSS")
 	var v35: Dictionary = ModeScale.role_node(all[19] as Dictionary, "BOSS")
-	chk("the Veyrath nodes are the three chapter finales", EnemyPool.fields(v110, "enemy_veyrath") and EnemyPool.fields(v25, "enemy_veyrath") and EnemyPool.fields(v35, "enemy_veyrath"))
+	chk("the Veyrath nodes are the three chapter finales", ModeScale.fields(v110, "enemy_veyrath") and ModeScale.fields(v25, "enemy_veyrath") and ModeScale.fields(v35, "enemy_veyrath"))
 	chk("floors 10 and 20 (2-2, 2-4 have no Veyrath): the nearest before, 1-10's Veyrath", is_equal_approx(float(AbyssRun.scales(10, "BOSS")["hpScale"]), snappedf(float(v110["hpScale"]) * mult, 0.01)) and is_equal_approx(float(AbyssRun.scales(20, "BOSS")["atkScale"]), snappedf(float(v110["atkScale"]) * mult, 0.01)))
 	chk("floors 30 and 40: 2-5's Veyrath", is_equal_approx(float(AbyssRun.scales(30, "BOSS")["hpScale"]), snappedf(float(v25["hpScale"]) * mult, 0.01)) and is_equal_approx(float(AbyssRun.scales(40, "BOSS")["hpScale"]), snappedf(float(v25["hpScale"]) * mult, 0.01)))
 	chk("floor 41 (a normal floor): 3-5's normal node times 0.85, no growth yet", is_equal_approx(float(AbyssRun.scales(41, "NORMAL")["hpScale"]), snappedf(float(ModeScale.role_node(all[19] as Dictionary, "NORMAL")["hpScale"]) * mult, 0.01)))

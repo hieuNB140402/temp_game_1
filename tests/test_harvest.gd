@@ -30,6 +30,7 @@ func _initialize() -> void:
 	await _archive()
 	await _shop()
 	await _relief()
+	await _sounds()
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(sm.save_path))
 	print("test_harvest: %d checks, %d failures" % [checks, fails])
 	quit(1 if fails > 0 else 0)
@@ -247,3 +248,43 @@ func _relief() -> void:
 	up.call("_on_ad_rewarded", "upgrade_relief_pack")
 	await _follow("the relief pack", ["upgradeStones"], was)
 	up.close()
+
+
+## Each kind is heard as itself, a heap does not pile up, and the sounds go with the harvest and with the volume (HarvestSound).
+func _sounds() -> void:
+	Harvest.finish()
+	var am: Node = root.get_node("AudioManager")
+	var map: Dictionary = (root.get_node("DataManager").call("get_audio_map") as Dictionary)["harvest"] as Dictionary
+	var land: Dictionary = map["land"] as Dictionary
+	for cur: String in HarvestBits.SPARK: _check(land.has(cur), "sound: %s has one" % cur)
+	var keys: Array = [map["leave"], map["chainDown"], map["chainUp"]]
+	for l: Array in land.values(): keys.append_array(l)
+	for k: String in keys: _check(not (am.call("sound", k) as Dictionary).is_empty(), "sound: %s is loaded" % k)
+	am.set("muted", false)
+	am.call("set_sfx_volume", 0.8)
+	home.switch_tab("HOME")
+	await _wait(4)
+	var middle := Rect2(400.0, 900.0, 200.0, 100.0)
+	for cur: String in ["gold", "gems", "upgradeStones", "standardKeys", "goldenKeys", "hellEmber"]:
+		var was: Dictionary = Harvest.purse()
+		sm.call("add_currency", cur, 40)
+		Harvest.play(home, middle, was, {"gold": home.top_bar.gold_chip, "gems": home.top_bar.gems_chip})
+		var snd: HarvestSound = _live().sound
+		_check(snd.played == ([map["leave"]] if cur in ["gold", "gems"] else [map["leave"], map["chainDown"]]) or snd.played == [map["chainDown"], map["leave"]], "sound: %s leaves (%s)" % [cur, snd.played])
+		for i: int in range(80): await process_frame
+		var heard: Array = snd.played.filter(func(k: String) -> bool: return (land[cur] as Array).has(k))
+		_check(heard.size() >= 2 and heard.size() <= 7, "sound: eight %s are heard %d times" % [cur, heard.size()])
+		_check(snd.played.all(func(k: String) -> bool: return k in land[cur] or k in [map["leave"], map["chainDown"], map["chainUp"]]), "sound: nothing else with %s" % cur)
+		_check(snd.get_child_count() == HarvestSound.VOICES, "sound: a set number of voices")
+		Harvest.finish()
+		await _wait(2)
+		_check(not is_instance_valid(snd), "sound: gone with the harvest")
+	am.call("set_sfx_volume", 0.0)
+	var before: Dictionary = Harvest.purse()
+	sm.call("add_currency", "gold", 40)
+	Harvest.play(home, middle, before, {"gold": home.top_bar.gold_chip})
+	var quiet: HarvestSound = _live().sound
+	await _wait(60)
+	_check(quiet.played.is_empty(), "sound: silent at volume 0")
+	Harvest.finish()
+	am.call("set_sfx_volume", 0.8)

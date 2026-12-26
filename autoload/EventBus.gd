@@ -29,13 +29,14 @@ signal defense_resolved(result: String, damage_taken: int) # "PERFECT_PARRY" | "
 signal counterattack_triggered()
 signal enemy_reaction(started: bool, attack_id: String)   # an extra attack the enemy answers a hero skill with (Malvok's Tail Whip after U Minh Bộ): starts / ends
 signal enemy_form_changing(clip: String)   # an enemy turns into his second form before his turn: no attack and no turn of his (EnemyMoves "change")
+signal enemy_becoming   # an enemy fell and another comes out of him (SecondLife, KingReveal)
 signal enemy_phase_changed(phase: int)   # the enemy entered a new phase (Malvok: his Roar comes next and Frenzy follows)
 signal enemy_staggered(on: bool)   # a full Break gauge dropped the enemy (true) / it got up when the hero's turn ended (false)
 signal execution_landed(killed: bool)   # EXECUTE hit; killed = the enemy died to it (the threshold or the damage)
 signal perfect_chain_changed(count: int, milestone: int)   # Perfect Chain count; milestone = the count just reached when it paid out, else 0
 signal player_turn_skipped   # the player gave up the turn (no action, no AP)
 signal karma_burn(stacks: int, damage: int)   # Nghiệp Hỏa burned the enemy at the start of its turn
-signal karma_reflect(damage: int)   # Bất Diệt Hỏa Thân: a parry set the blade off against the attacker
+signal karma_reflect(damage: int)   # Quỷ Thần Nhập Thể: a parry set the blade off against the attacker
 signal relic_triggered(relic_id: String, text: String, on_enemy: bool)   # an equipped Relic acted in battle (RelicEffects); the HUD shows its name and what it did
 signal gear_triggered(id: String, kind: String, what: String)   # a passive of the worn S+ gear acted (GearPassives); what: "", "thorns", "shield", "soak"
 signal relics_changed   # a Relic was won, equipped, moved or upgraded (RelicVault)

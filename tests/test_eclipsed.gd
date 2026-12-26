@@ -126,24 +126,21 @@ func test_data() -> void:
 		return _json("res://data/i18n/vi_archive.json").has(str((p as Dictionary)["title"])) and _json("res://data/i18n/vi_archive.json").has(str((p as Dictionary)["text"]))) and ResourceLoader.exists("res://assets/sprites/ui/archive/%s.png" % ID))
 
 
+## The stages of the campaign he stands in (data/stages.json, written by tools/sim/stage_foes.py).
+func _places() -> Array:
+	var out: Array = []
+	for st: Dictionary in root.get_node("DataManager").call("get_all_stages"):
+		for n: Dictionary in st["nodes"]: if str(n.get("enemyId", "")) == "enemy_eclipsed_knight": out.append("%d-%d" % [int(st["chapter"]), int(st["stage"])])
+	return out
+
+
 func test_pools() -> void:
-	var early: int = 0
-	var firsts: int = 0
-	var others: int = 0
-	for v: Variant in _json("res://data/stages.json")["stages"]:
-		var st: Dictionary = v as Dictionary
-		var normals: Array = (st["nodes"] as Array).filter(func(n: Variant) -> bool: return str((n as Dictionary).get("role", "")) == "NORMAL")
-		for n: Variant in st["nodes"]:
-			if not EnemyPool.fields(n as Dictionary, ID): continue
-			if int(st["chapter"]) != 5: early += 1
-			elif str((n as Dictionary).get("role", "")) != "NORMAL": others += 1
-		if int(st["chapter"]) == 5 and (normals[0] as Dictionary).get("enemyPool", []) == [ID, "enemy_sunpiercer", "enemy_bloodmail"]: firsts += 1
-	chk("he leads chapter 5: the first normal fight of all five stages draws him, the Sunpiercer or Bloodmail (%d)" % firsts, firsts == 5)
-	chk("no earlier chapter and no elite or boss node fields him", early == 0 and others == 0)
+	var places: Array = _places()
+	chk("the campaign fields him where the table says %s" % str(places), places == ["5-2", "5-5"])
 	var modes: Dictionary = _json("res://data/modes.json")
 	var lists: Array = [modes["trial"]["pools"]["NORMAL"], modes["abyss"]["pools"]["NORMAL"]]
 	for t: Variant in modes["treasure"]["tiers"]: lists.append((t as Dictionary)["pools"]["NORMAL"])
-	chk("the modes' normal pools draw him with the other eight", lists.size() == 5 and lists.all(func(l: Variant) -> bool: return (l as Array).size() == 9 and (l as Array).has(ID)))
+	chk("the modes' normal pools draw him with the other twelve", lists.size() == 5 and lists.all(func(l: Variant) -> bool: return (l as Array).size() == 13 and (l as Array).has(ID)))
 
 
 func _all(r: Array, n: int, what: String) -> bool:

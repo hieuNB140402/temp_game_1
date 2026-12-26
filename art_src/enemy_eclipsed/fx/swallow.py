@@ -40,7 +40,7 @@ def main() -> None:
         o[(uu > .30) & (rho < 4 + 11 * np.clip((uu - .3) / .5, 0, 1) + 1.6 * np.sin(5 * phi - 14 * t))] = 0; m = o[..., 3] > 0; c = o[..., :3].astype(float); lum = c.max(-1)   # what has fallen to the middle is gone
         solid = m & np.roll(m, 1, 0) & np.roll(m, -1, 0) & np.roll(m, 1, 1) & np.roll(m, -1, 1); edge = m & ~solid & (rho > DISC)
         deep = m & (rho <= DISC) & (uu > .22); c[deep] *= np.where(uu[deep] > .5, .38, .66)[:, None]   # over the disc it sinks into the dark
-        c[edge & (uu > .3)] = (150, 26, 24); c[edge & (uu > .5)] = (228, 62, 28); c[edge & (uu > .68)] = (255, 150, 66); gl = solid & (uu > .55) & (rho > DISC) & (lum > 92); c[gl] = (214, 78, 40)   # its rim takes fire, the plate keeps its own colour
+        c[edge & (uu > .3)] = (150, 26, 24); c[edge & (uu > .5)] = (228, 62, 28); c[edge & (uu > .68)] = (255, 150, 66); gl = solid & (uu > .55) & (rho > DISC) & (lum > 78); c[gl] = (214, 78, 40)   # its rim takes fire, the plate keeps its own colour
         o[..., :3] = np.clip(np.round(c / 5) * 5, 0, 255); fr.append(F(o))
     fk.save(out, "swallow", fr, FPS, (CX, CY))
 

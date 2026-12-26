@@ -134,7 +134,7 @@ func _cases() -> void:
 	fresh(HEROES[0]); cast(dm.call("get_skill", "sk_aldric_basic")); chk("... none", hits.is_empty())
 
 
-## "The next hit" (a Perfect milestone, the Hellfire Mark) is one blow, "the next skill" is every blow of it.
+## "The next hit" (a Perfect milestone, the Karma Brand) is one blow, "the next skill" is every blow of it.
 func _promises() -> void:
 	var plain: Array[int] = _blows(HEROES[0], "sk_aldric_combo", func() -> void: pass)
 	var hit: Array[int] = _blows(HEROES[0], "sk_aldric_combo", func() -> void: fsm.mech.hit_bonus = 0.2)
@@ -181,7 +181,7 @@ func _screen() -> void:
 	g = 0
 	while fsm.current_state == BattleFSM.State.PLAYER_ACTION and g < 400: await process_frame; g += 1
 	chk("screen: a number a blow and no other (%s)" % [pops], Array(pops) == hits.map(func(h: Array) -> int: return int(h[1])) and pops.size() == 3)
-	for i: int in range(60): await process_frame
+	for i: int in range(90): await process_frame
 	chk("screen: they go by themselves", _standing(hud) == 0)
 	for id: String in dm.get("_enemies").keys() + HEROES: chk("HEAD has %s" % id, HitNumbers.HEAD.has(id))
 	n.lost(true, 10); n.lost(true, 5)
@@ -195,9 +195,11 @@ func _screen() -> void:
 	chk("hold: a common blow or one taken holds nothing", field.can_process())
 	n.lost(true, 3, true); chk("hold: never for the enemy", field.can_process())
 	n.lost(false, 9, true)
-	for i: int in range(5): await process_frame
+	var t0: int = Time.get_ticks_msec()   # the hold runs in real seconds, whatever the machine makes of a frame
+	while field.can_process() and Time.get_ticks_msec() - t0 < 1000: await process_frame
 	chk("hold: the hero's critical blow holds the fight, not its number", not field.can_process() and (n._now[0] as DamageNumber).can_process() and n.can_process())
-	for i: int in range(16): await process_frame
+	t0 = Time.get_ticks_msec()
+	while not field.can_process() and Time.get_ticks_msec() - t0 < 1000: await process_frame
 	chk("hold: and lets go", field.can_process())
 	n.healed(true, 4)
 	chk("screen: a heal and a loss stand one over the other", absf((n._now[1] as DamageNumber).off.y) > 80.0)

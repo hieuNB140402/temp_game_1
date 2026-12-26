@@ -14,7 +14,7 @@ const SFX_POOL_SIZE: int = 8   # a long character sound (up to ~1 s) must not be
 var _sfx_streams: Dictionary = {}
 var _parry_streams: Array[AudioStream] = []
 var _karma_prev: Dictionary = {}   # the last karma_changed state of this fight ({} at its start)
-var _custom: Dictionary = {}   # data/audio.json `sounds`: key -> {stream, volume_db, delay (s), pitch (variance)}
+var _custom: Dictionary = {}   # data/audio.json `sounds`: key -> {file, volume_db, delay (s), pitch (variance)}
 var _sfx_pool: Array[AudioStreamPlayer] = []
 var music: MusicPlayer
 var _music_key: String = ""   # the track that should play, also while muted
@@ -66,12 +66,14 @@ func load_sounds() -> void:
 	_preload_audio()
 
 
-## The files load_sounds() opens.
+## The files load_sounds() opens. A fighter's own are read with his run (AssetLoad.sounds), or as they are first played.
 func sound_files() -> Array[String]:
 	var out: Array[String] = []
 	for sname: String in SFX_NAMES: out.append("res://assets/audio/sfx/%s.wav" % sname)
 	for f: String in ResourceLoader.list_directory(PARRY_SFX_DIR): out.append(PARRY_SFX_DIR + f)
-	for v: Variant in (DataManager.get_audio_map().get("sounds", {}) as Dictionary).values(): out.append(str((v as Dictionary).get("file", "")))
+	for v: Variant in (DataManager.get_audio_map().get("sounds", {}) as Dictionary).values():
+		var f: String = str((v as Dictionary).get("file", ""))
+		if not f.contains("/sfx/heroes/") and not f.contains("/sfx/enemies/"): out.append(f)
 	return out
 
 
@@ -84,18 +86,15 @@ func _preload_audio() -> void:
 	_preload_custom()
 
 
-## Character / skill sounds declared in data/audio.json (see SfxBank): loaded once, played by key through play_key().
+## Character / skill sounds declared in data/audio.json (see SfxBank), played by key through play_key().
 func _preload_custom() -> void:
 	_custom.clear()
 	var sounds: Dictionary = DataManager.get_audio_map().get("sounds", {}) as Dictionary
 	for key: String in sounds:
 		var sound: Dictionary = sounds[key] as Dictionary
 		var path: String = str(sound.get("file", ""))
-		var stream: AudioStream = load(path) as AudioStream if ResourceLoader.exists(path) else null
-		if stream == null:
-			push_warning("AudioManager: sound '%s' has no loadable file '%s'" % [key, path])
-			continue
-		_custom[key] = {"stream": stream, "volume_db": float(sound.get("volumeDb", 0.0)), "delay": float(sound.get("delayMs", 0)) / 1000.0, "pitch": float(sound.get("pitchVariance", 0.0))}
+		if not ResourceLoader.exists(path): push_warning("AudioManager: sound '%s' has no loadable file '%s'" % [key, path]); continue
+		_custom[key] = {"file": path, "volume_db": float(sound.get("volumeDb", 0.0)), "delay": float(sound.get("delayMs", 0)) / 1000.0, "pitch": float(sound.get("pitchVariance", 0.0))}
 
 
 func _preload_parry_sfx() -> void:
@@ -158,7 +157,10 @@ func play_key(key: String, extra_delay: float = 0.0, extra_db: float = 0.0) -> v
 		if muted or of != _fight: return
 	if sound.is_empty(): play_sfx(key, extra_db); return
 	var jitter: float = float(sound["pitch"])
-	_play_stream(sound["stream"] as AudioStream, float(sound["volume_db"]) + extra_db, 1.0 + randf_range(-jitter, jitter))
+	_play_stream(load(str(sound["file"])) as AudioStream, float(sound["volume_db"]) + extra_db, 1.0 + randf_range(-jitter, jitter))
+
+
+func sound(key: String) -> Dictionary: return _custom.get(key, {}) as Dictionary   # for a player of its own (HarvestSound)
 
 
 ## Plays everything the selected hero's map gives an event (hero event, or skill event of `skill_name`): one sound or a timeline of layers.
@@ -172,8 +174,7 @@ func play_event(event: String, skill_name: String = "") -> void:
 func play_random_parry_sfx() -> void:
 	if muted or _sfx_pool.is_empty(): return
 	if _parry_streams.is_empty():
-		if _sfx_streams.has("sfx_parry_clang"):
-			_play_stream(_sfx_streams["sfx_parry_clang"] as AudioStream)
+		if _sfx_streams.has("sfx_parry_clang"): _play_stream(_sfx_streams["sfx_parry_clang"] as AudioStream)
 		return
 	var count: int = _parry_streams.size()
 	var idx: int = randi() % count
@@ -240,8 +241,7 @@ func save_volumes() -> void:
 func set_muted(value: bool) -> void:
 	muted = value
 	if muted: music.stop()
-	elif not _music_key.is_empty():
-		play_music(_music_key)
+	elif not _music_key.is_empty(): play_music(_music_key)
 
 
 func _on_telegraph_cue(can_parry: bool, _time_to_impact_ms: int) -> void:
@@ -251,8 +251,7 @@ func _on_telegraph_cue(can_parry: bool, _time_to_impact_ms: int) -> void:
 func _on_defense_resolved(result: String, _damage_taken: int) -> void:
 	if result == "PARRY" or result == "PERFECT_PARRY":
 		play_event("parry")
-		if result == "PERFECT_PARRY":
-			play_event("perfectParry")
+		if result == "PERFECT_PARRY": play_event("perfectParry")
 	elif result == "DODGE" or result == "PERFECT_DODGE":
 		play_event("dodge")
 	elif result == "HIT" and not _enemy_sfx.silences("hurt"):   # the last boss brings the whole sound of his blows himself

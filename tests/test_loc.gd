@@ -48,7 +48,7 @@ func _label_text(s: String) -> String:
 func test_real() -> void:
 	Loc.reset_for_tests()
 	Loc.set_language("vi")
-	chk("a skill name is in the real table", Loc.t("Twin Slash") == "Song Trảm Vô Vỏ" and Loc.t("Iron Cut") == "Trảm Thiết Căn Bản")
+	chk("a skill name is in the real table", Loc.t("Twin Slash") == "Song Viêm Trảm" and Loc.t("Iron Cut") == "Trảm Thiết Căn Bản")
 	chk("a built template is in the real table", Loc.t("%d openings: 1 %s for sure") % [50, "SSS"] != "50 openings: 1 SSS for sure")
 	chk("big numbers use a dot in Vietnamese", UiKit.fmt_int(12000) == "12.000" and UiKit.fmt_int(-1234567) == "-1.234.567" and UiKit.fmt_int(999) == "999")
 	Loc.set_language("en")

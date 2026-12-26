@@ -22,6 +22,11 @@ static func read(json_path: String) -> Dictionary:
 static func fetch(json_path: String, got: Array) -> void: got[1] = RigPack.from_bytes(FileAccess.get_file_as_bytes(json_path))
 
 
+## Home needs only the hero's: the last run's go.
+static func trim() -> void:
+	while _read.size() > 1: _read.erase(_read.keys()[0])
+
+
 static func has(json_path: String) -> bool: return _read.has(json_path)
 
 

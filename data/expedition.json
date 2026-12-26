@@ -139,10 +139,10 @@
     {
       "id": "POISON_MIASMA",
       "name": "Poison Miasma",
-      "desc": "Lose 5% Max HP at the start of each of your turns (never below 1). A Perfect Parry clears your statuses and heals 5% Max HP.",
+      "desc": "Lose 3% Max HP at the start of each of your turns (never below 1). A Perfect Parry clears your statuses and heals 5% Max HP.",
       "bonuses": {},
       "triggers": [
-        {"on": "turn_start", "side": "player", "loseMaxHpPct": 0.05},
+        {"on": "turn_start", "side": "player", "loseMaxHpPct": 0.03},
         {"on": "parry", "perfect": true, "cleanse": true, "healMaxHpPct": 0.05}
       ]
     },

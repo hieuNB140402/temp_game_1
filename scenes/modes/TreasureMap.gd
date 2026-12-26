@@ -145,7 +145,7 @@ func _layout() -> void:
 	for row: Variant in rows:
 		for nd: Variant in row as Array:
 			var d: Dictionary = nd as Dictionary
-			var c := Vector2(_box.position.x + 96.0 + float(d["x"]) * (_box.size.x - 192.0), bottom - float(d["row"]) * step)
+			var c := Vector2(_box.position.x + 108.0 + float(d["x"]) * (_box.size.x - 216.0), bottom - float(d["row"]) * step)
 			_at[str(d["id"])] = c
 			var b: Button = _btns.get(str(d["id"])) as Button
 			var hs: float = _hs(str(d["type"]))

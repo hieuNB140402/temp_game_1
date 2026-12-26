@@ -26,6 +26,18 @@ var _t: float = 0.0
 var _tw: Tween
 
 
+## An attack that takes the sun out of the sky ("sky": true beside its "dim"): it is gone for as long as the field is dark.
+static func leave(h: BattleHUD, d: Dictionary) -> void:
+	if d.has("dawn"): FalseDawn.turn(h, d["dawn"] as Array)
+	var sky: SkyHud = h.hero_actor.get_parent().find_child("SkyHud", true, false) as SkyHud
+	if not bool(d.get("sky", false)) or sky == null or not is_instance_valid(sky._disc): return
+	var a: Array = d["dim"] as Array
+	var tw: Tween = sky._disc.create_tween()
+	tw.tween_property(sky._disc, "modulate:a", 0.0, float(a[1]))
+	tw.tween_interval(float(a[2]))
+	tw.tween_property(sky._disc, "modulate:a", 1.0, float(a[3]))
+
+
 static func attach(h: BattleHUD) -> void:
 	var world: Node = h.hero_actor.get_parent()
 	var node: SkyHud = world.get_node_or_null("SkyHud") as SkyHud

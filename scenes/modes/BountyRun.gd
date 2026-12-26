@@ -218,17 +218,29 @@ static func next_open(i: int) -> int:
 	return -1
 
 
+static var _begun: Dictionary = {}   # the bounty being fought: {day, first, reward}; a fight may run past midnight
+
+
+## A bounty's fight starts: its battle node.
+static func begin(i: int) -> Dictionary:
+	_begun = {"day": str(store()["day"]), "first": not is_claimed(i), "reward": (bounty(i)["reward"] as Dictionary).duplicate()}
+	return node(i)
+
+
 ## Bounty `i` is won with its conditions met: its reward is paid at once; the third claim of the day pays `allClear` too.
 ## Returns {index, first, reward, bonus}.
 static func on_clear(i: int) -> Dictionary:
 	var s: Dictionary = store()
-	var first: bool = not is_claimed(i)
-	var rew: Dictionary = (bounty(i)["reward"] as Dictionary).duplicate() if first else {}
+	var late: bool = not _begun.is_empty() and str(_begun["day"]) != str(s["day"])   # begun before midnight: yesterday's order is paid, today's three stay open
+	var first: bool = bool(_begun["first"]) if late else not is_claimed(i)
+	var rew: Dictionary = {} if not first else ((_begun["reward"] if late else bounty(i)["reward"]) as Dictionary).duplicate()
+	_begun = {}
+	if late: s = s.duplicate(true)
 	var bonus: Dictionary = {}
 	if first:
 		(s["claimed"] as Array).append(i)
 		s["total"] = int(s["total"]) + 1
-		if claimed_count() >= count() and not bool(s["bonus"]):
+		if not late and claimed_count() >= count() and not bool(s["bonus"]):
 			s["bonus"] = true; bonus = all_clear()
 	var sm: Node = ModeCatalog._sm()
 	var earned: Dictionary = s["earned"] as Dictionary

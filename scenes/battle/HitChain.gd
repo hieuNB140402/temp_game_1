@@ -68,7 +68,7 @@ func _open() -> void:
 ## This blow's part of the skill, against the enemy as it stands now.
 func _share(first: bool) -> Dictionary:
 	var m: float = float(_skill.get("damageMultiplier", 1.0)) / float(count)
-	if first: m *= float(_skill.get("firstHit", 1.0))   # what is promised to "the next hit" (a Perfect milestone, the Hellfire Mark); "the next skill" is in every blow
+	if first: m *= float(_skill.get("firstHit", 1.0))   # what is promised to "the next hit" (a Perfect milestone, the Karma Brand); "the next skill" is in every blow
 	if _guarded and not _fsm.affixes.guard_up: m /= 1.0 - clampf(_fsm.affixes.num("GUARD", "cut", 0.6), 0.0, 0.95)   # the Guard broke under an earlier blow
 	var now: float = _fsm.relics.gear.dealt(_fsm, _counter)   # a gear passive that waits for a Stagger or for low HP wakes up in the middle
 	if _dealt > 0.0 and not is_equal_approx(now, _dealt): m *= now / _dealt

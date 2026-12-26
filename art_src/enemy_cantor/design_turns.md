@@ -16,6 +16,7 @@ và tay trái. Ảnh `legs` cho đủ chân và lót áo choàng, ảnh `robe` c
 
 - `<venv python> -I rig/tools/build_cantor.py source <out>` ("parts 28 anims 14"), chép vào `assets/sprites/units/enemy_eclipse_cantor/rig/` trừ `_rest*`.
   `cut_parts.py` cắt lớp, `cantor_pose.py` giải tư thế, `cantor_anims.py` các trạng thái (`hover(t)` là nhịp trôi), `cantor_attacks.py` các chiêu. Có hai bộ tay trái: buông và giơ.
+- `CAPS` trong `cut_parts.py` (Task 20.169, 2026-12-26): đầu tròn của bắp tay và cẳng tay cầm trượng, nằm khuất trong mảnh kế tiếp, để khuỷu và cổ tay gập tới đâu cũng không hở nền; kèm ô bị giáp vai bỏ trống. Đổi dáng tay thì xem lại hai chỗ này ở idle.
 - `CLOTH` và `PAD` trong `build_cantor.py`: phần áo gợn sóng (`scenes/battle/RigCloth.gd`).
 - `tools_port/wire.py <project>/data/enemies.json`: ghi khối `attacks` (đường lướt của ông là `path`).
 

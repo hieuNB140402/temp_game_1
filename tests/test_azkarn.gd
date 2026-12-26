@@ -136,7 +136,7 @@ func test_place() -> void:
 	for v: Variant in _json("res://data/stages.json")["stages"]:
 		for n: Variant in (v as Dictionary)["nodes"]:
 			var nd: Dictionary = n as Dictionary
-			if EnemyPool.fields(nd, ID): where.append([int((v as Dictionary)["chapter"]), int((v as Dictionary)["stage"]), str(nd["role"]), float(nd["hpScale"]), float(nd["atkScale"])])
+			if str((n as Dictionary)["enemyId"] if (n as Dictionary).has("enemyId") else "") == ID: where.append([int((v as Dictionary)["chapter"]), int((v as Dictionary)["stage"]), str(nd["role"]), float(nd["hpScale"]), float(nd["atkScale"])])
 	chk("he ends 4-5 and stands nowhere else, x44 / x9.35 %s" % str(where), where == [[4, 5, "BOSS", 44.0, 9.35]])
 	var dm: Node = root.get_node("DataManager")
 	var mult: float = 0.0

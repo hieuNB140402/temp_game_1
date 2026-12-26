@@ -12,7 +12,7 @@ Mặt trời tắt. Thứ rơi xuống như tuyết là tro người. Đó là *
 
 **Veyrath** đến vì mùi của họ. Hắn không gây ra Nhật Thực. Hắn chỉ thấy bàn tiệc đã dọn sẵn.
 
-Còn thứ ở sau Vết Nứt thì chưa ai nhìn thấy mà kể lại được.
+Còn thứ ở sau Vết Nứt là một cơn đói không có thân xác. Nó chỉ bước ra được vì có người cho nó mượn thân mình: **vua Auremont**, người đã trả vàng cho nghi lễ (duyệt 2026-12-26, xem chương 5).
 
 ## 2. Ba chương
 
@@ -36,7 +36,9 @@ Còn thứ ở sau Vết Nứt thì chưa ai nhìn thấy mà kể lại đượ
   - Veyrath không gây ra Nhật Thực, nên chiêu của hắn không có mặt trời hay nhật thực: Đêm Tàn Cánh Rách là đôi cánh hắn lớn lên che trời, linh hồn hắn đã nuốt nhìn ra từ các lỗ rách.
 - **Chương 5, Nhật Thực: bàn thờ trong Vết Nứt.** Nơi Dòng Tu làm nghi lễ. Morvane, người chủ lễ từng ra lệnh cho Valeria cầm kiếm, đã bước vào khi trời nứt; thứ bên kia không có miệng nên giữ lại miệng của ông. Ông tin nghi lễ thất bại vì còn thiếu một người.
 - **Syzareth, Kẻ Khép Hai Vầng, trùm cuối 5-5** (duyệt 2026-12-24, thay Morvane trong trận). Hai lần trời nứt là một sinh vật đi qua hai cửa: nửa nuốt mặt trời đêm của Aldric, nửa nuốt mặt trăng đêm của Althea. Tiếng gõ là hai nửa gọi nhau, và mỗi trùm hero hạ lại thả linh hồn về phía đó. Morvane chỉ còn trong truyện: người còn thiếu chính là ông.
-- **Kết.** Nhật Thực Đen nằm giữa ngực Syzareth, ở chỗ hai nửa khép vào nhau: mặt trăng đè lên mặt trời và không chịu đi tiếp (2026-12-24, trước đó là một con mắt). Hero thắng, mặt trăng buông mặt trời ra, có một buổi bình minh dài một hơi thở. Tiếng gõ ở 3-4 dừng lại, vì cánh cửa đã mở.
+- **Auremont, Vị Vua Không Ngủ, trạng thái cuối của 5-5** (duyệt 2026-12-26). Kẻ đứng sau mọi chuyện. Ông trả vàng cho Dòng Tu để có một mặt trời không bao giờ lặn, và bảo họ đừng đọc cho ông nghe những cái tên. Đêm làm lễ ông gỡ vương miện (Thánh vật Vương Miện Bị Nguyền), bước lên bàn thờ và cho cơn đói mượn thân xác. Đêm đầu ông nhận mặt trời, đêm sau nhận mặt trăng; hai nửa khép quanh ông, người đời gọi cái vỏ ấy là Syzareth. Ông không thành người trở lại vì thua: ông không cần cái vỏ nữa.
+- **Kết của kết.** Ông bóp tắt buổi bình minh đầu tiên. Khi ông gục, chính ánh sáng buông ông ra; một ông lão áo cháy xém ngồi xuống, thấy nắng ấm, và ngủ. Lần này buổi sáng ở lại.
+- **Kết của Syzareth.** Nhật Thực Đen nằm giữa ngực Syzareth, ở chỗ hai nửa khép vào nhau: mặt trăng đè lên mặt trời và không chịu đi tiếp (2026-12-24, trước đó là một con mắt). Hero thắng, mặt trăng buông mặt trời ra, có một buổi bình minh dài một hơi thở. Tiếng gõ ở 3-4 dừng lại, vì cánh cửa đã mở.
 - Bộ chiêu của hai trùm: `build/demo/chapters45/de_xuat_chuong_4_5.md`, mô tả vẽ: `art_src/asset_prompt/BOSS_CH45_PROMPT.md`. 4-5 là Azkarn, 5-5 là Syzareth; không cần vẽ Ysmera và Morvane nữa.
 
 ## 3. Chín kẻ địch là ai
@@ -50,6 +52,10 @@ Còn thứ ở sau Vết Nứt thì chưa ai nhìn thấy mà kể lại đượ
 - **Kẻ Gọi Triều Đen** (2026-12-24, thay Kẻ Xướng Nguyệt Thực). Người đo thủy triều của Thánh Vực Tàn Nguyệt, làm việc bên Althea. Mặt trăng chết, biển mất bàn tay dẫn nên tràn vào đi tìm. Ông vớt cái bóng của mặt trăng đã chết gắn lên trượng (biển mù, không biết đó chỉ là cái bóng), đêm nào cũng gọi triều lên rồi xem khi rút nó có để lại ai không.
 - **Kẻ Bắn Mặt Trời** (thêm 2026-12-24). Chưa bao giờ là người: giọt lửa cuối của mặt trời chết rơi xuống Vết Nứt, tro người bám quanh thành hình. Thứ sau Vết Nứt giao cho hắn cây cung để đêm nào cũng bắn rơi bình minh. Hết thứ để bắn trên trời, hắn săn những gì còn sáng và còn ấm.
 - **Huyết Giáp Vô Chủ** (thêm 2026-12-24). Chưa bao giờ là người: bộ giáp trong kho vũ khí của Dòng Tu, đợi một hiệp sĩ chưa kịp tuyên thệ. Máu từ rãnh bàn thờ nhỏ vào nó nhiều năm; đêm Nhật Thực Đen nó đầy tới cổ và bước xuống khỏi giá. Nó tìm một cơ thể mặc vừa mình, chưa ai vừa. Trong mũ không có gương mặt.
+- **Kẻ Đắp Mộ** (thêm 2026-12-26). Chưa bao giờ là người: thợ đá tạc ra để bế người chết xuống huyệt cho nhẹ, tên từng người khắc lên thân nó. Từ khi tro rơi, người chết cứ đứng dậy, nên nó đặt họ nằm lại, và tưởng hero cũng là một người như thế.
+- **Kẻ Nuốt Giàn Thiêu** (thêm 2026-12-26). Người đốt xác của vùng đầm (chương 2). Tro làm người chết không chết hẳn, họ gọi ông từ trong chín giàn thiêu; ông nuốt than hồng để dập lửa. Giờ chín người ấy gào trong bụng, và ông nghiến chặt hàm để họ không trào ra.
+- **Kẻ Thử Nước** (thêm 2026-12-26). Người uống ngụm nước giếng đầu tiên mỗi sáng thay cho cả làng (chương 2); trưa còn sống thì rung chuông. Tro ngấm vào giếng, ông không chết vì không ai còn chết được, và ông đã rung chuông. Giờ nước giếng cháy xanh trong ngực ông; ông chìa tay mời từng người, mong có một người uống xong mà chết, để biết giếng đã sạch.
+- **Kẻ Hiến Dở** (thêm 2026-12-26). Một vật tế trên bàn thờ chương 5: dao đi được nửa đường thì hắn cắn bàn tay cầm nó, rút dao khỏi ngực rồi chạy; thanh đại kiếm là con dao đó. Trong sổ, tên hắn đã được đánh dấu sẵn nên không ai đuổi. Thứ sau Vết Nứt nhận được một nửa và vẫn kéo nửa còn lại; vết cắt là cánh cửa hé, đêm nào cũng lôi hắn về bàn thờ.
 - **Malvok, Người Canh Giữ Xương Gỉ.** Hắn cầm chìa khóa khu giam vật tế và nghe họ gọi suốt bảy đêm. Hắn không mở cửa, vì đã thề. Sau Nhật Thực, lời thề không cho hắn chết. Hắn đóng sắt vào xương mình để khỏi nghe thấy, nhưng tiếng gọi vẫn ở bên trong. Khi hú lên, hắn đang cố át nó đi.
 - **Vaelor, Người Giữ Khe Nứt.** Đến chặn Vết Nứt trong đêm đầu tiên. Thứ đi ra đầu tiên mang gương mặt vợ hắn. Thứ thứ hai mang gương mặt anh trai hắn. Hắn chém cả hai. Đến giờ hắn vẫn không chắc cả hai đều là giả, nên hắn không thể cho phép mình dừng lại.
 - **Veyrath, Tử Thần Vực Thẳm.** Từng là kẻ đưa tiễn, mỗi linh hồn một nhát hái. Đêm Nhật Thực hắn nếm thử một linh hồn, chỉ một. Từ đó không gì khác còn có vị. Hắn giữ con mồi sống thật lâu, vì sợ hãi làm linh hồn đậm hơn.
@@ -68,7 +74,7 @@ Còn thứ ở sau Vết Nứt thì chưa ai nhìn thấy mà kể lại đượ
 | Lông Vũ Bóng Ma | Lông rụng của Quạ Mỏ Sọ. Áp vào tai, nghe được hơi thở cuối của ai đó. |
 | Ấn Đao Phủ | Dấu đóng lên bản án của những người từ chối. Mực là máu của người bị xử trước đó. |
 | Gương Linh Hồn | Gương của Thánh Vực Tàn Nguyệt. Người trong gương nhắm mắt chậm hơn người soi. |
-| Vương Miện Bị Nguyền | Vị vua trả tiền cho nghi lễ để có một mặt trời không bao giờ lặn. Ông được toại nguyện: nó cháy bên trong hộp sọ. |
+| Vương Miện Bị Nguyền | Vị vua trả tiền cho nghi lễ để có một mặt trời không bao giờ lặn. Ông gỡ vương miện ra để đón nó. Ông là Auremont. |
 | Sắt Nung Đóng Dấu | Đánh dấu người được chọn làm vật tế. Người thợ rèn đóng dấu mọi người trong làng, để khỏi phải chọn. |
 
 ## 5. Mẫu giọng kể: truyện đầy đủ của Malvok

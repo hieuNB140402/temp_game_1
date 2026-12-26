@@ -1,6 +1,6 @@
 class_name SkillMotion
 extends RefCounted
-## How the hero's body moves for skills that are not "dash to the enemy and strike": a pierce through the enemy (`motion: "pierce"`, Địa Ngục Xung Kích), a shadow step to the
+## How the hero's body moves for skills that are not "dash to the enemy and strike": a pierce through the enemy (`motion: "pierce"`, Liệt Ngục Trảm), a shadow step to the
 ## enemy's back (`motion: "shadow_step"`, U Minh Bộ) and a leap onto it (`motion: "leap"`, Khai Mở: A Tu La Giới). Anything else (including no `motion`) is the usual dash and strike. One tween owned by the actor (adopt_action_tween), the pose comes
 ## from the skill's rig clip (`anim`). The FSM's impact lands 0.34 s into the action; both sequences put the blow there.
 

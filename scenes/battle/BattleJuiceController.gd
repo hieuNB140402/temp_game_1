@@ -204,7 +204,7 @@ func _on_status_detonated(_status_type: String, _burst_damage: int) -> void:
 func _on_unit_healed(is_player: bool, _heal_amount: int) -> void:
 	var actor: UnitActor = hero_actor if is_player else enemy_actor
 	var pos: Vector2 = (actor.global_position if actor != null else _fallback_pos(is_player)) + Vector2(0, -135)
-	var own: bool = is_player and KarmaVfxEx.own_heal   # the skill draws its own heal (Tàn Tro Hấp Thụ's gold fire): no motes over it
+	var own: bool = is_player and KarmaVfxEx.own_heal   # the skill draws its own heal (Phệ Hỏa Hồi Nguyên's gold fire): no motes over it
 	KarmaVfxEx.own_heal = false
 	if not own:
 		var motes: Node2D = VfxKit.root(self, pos, 1.0, 31)   # a heal is soft green motes rising, not a ring

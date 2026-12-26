@@ -76,16 +76,17 @@ static func wear(rig: CutoutRig, form: String, only: Array = []) -> void:
 	rig.set_meta("form", form)
 	for v: Variant in rig.meta.get("parts", []) as Array:
 		if not done.has(str((v as Dictionary)["name"])): _dress(rig, f, v as Dictionary)
+	if rig.has_meta("form_parts"): rig.remove_meta("form_parts")   # all of him is it now: he may turn back (practice)
 	if rig.has_meta("ash_mat"): rig.remove_meta("ash_mat")
 	if f.has("aura"): AbyssAura.light(rig, f["aura"] as Array)
 
 
 static func _dress(rig: CutoutRig, f: Dictionary, p: Dictionary) -> void:
 	var spr: Sprite2D = rig.sprite(str(p["name"]))
-	spr.texture = load(spr.texture.resource_path.get_base_dir() + "/" + str(f["dir"]) + str(p["texture"])) as Texture2D
-	var from: Array = p["origin"] as Array
-	var to: Array = (f.get("origins", {}) as Dictionary).get(str(p["name"]), from) as Array
-	spr.offset += Vector2(float(to[0]) - float(from[0]), float(to[1]) - float(from[1]))
+	spr.texture = load(str(rig.get_meta("dir")) + str(f["dir"]) + str(p["texture"])) as Texture2D
+	var at: Array = (f.get("origins", {}) as Dictionary).get(str(p["name"]), p["origin"]) as Array
+	var pivot: Array = p["pivot"] as Array
+	spr.offset = Vector2(float(at[0]) - float(pivot[0]), float(at[1]) - float(pivot[1]))
 
 
 static func _creep(rig: CutoutRig, clip: Dictionary, t: float) -> void:

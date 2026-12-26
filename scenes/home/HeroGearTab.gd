@@ -186,8 +186,11 @@ func _on_hero_picked(hero_id: String) -> void:
 
 
 func _on_unlock_pressed(hero_id: String) -> void:
+	var card: Control = _picker.find_child("Hero_%s" % hero_id, true, false) as Control if is_instance_valid(_picker) else null
+	var at: Rect2 = card.get_global_rect() if card != null else get_global_rect()
 	if HeroUnlock.unlock(hero_id):
 		_close_picker()
+		HeroUnlock.present(self, hero_id, at, refresh)
 	refresh()
 
 

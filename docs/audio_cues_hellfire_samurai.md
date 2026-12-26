@@ -7,7 +7,7 @@ Mỗi dòng là một file. Đặt tên file đúng **id** (đuôi tuỳ ý: wav
 - Âm đòn trúng chung của game (hit nhẹ/nặng) vẫn phát như cũ; nếu muốn tắt cho chiêu nào thì báo.
 - Độ dài chỉ là gợi ý: file dài hơn vẫn phát hết.
 
-## Crimson Chain Slash (`sk_karma_chain`)
+## Hellchain Slash (`sk_karma_chain`)
 
 | | id | Thời điểm (ms) | Khoảnh khắc | Dài | Cảm giác |
 |---|---|---|---|---|---|
@@ -17,7 +17,7 @@ Mỗi dòng là một file. Đặt tên file đúng **id** (đuôi tuỳ ý: wav
 | ★ | `chain_lash3` | 780 | Xích quấn địch sau nhát 3 | 0.34 s | nặng nhất |
 | ★ | `chain_snap` | 840 | Xích siết lại rồi nổ tung (1,00 s) | 0.95 s | sắt rên dâng dần, lặng, nổ, mắt xích rơi |
 
-## Bloodfire Wave (`sk_karma_wave`)
+## Bloodfire Cross (`sk_karma_wave`)
 
 | | id | Thời điểm (ms) | Khoảnh khắc | Dài | Cảm giác |
 |---|---|---|---|---|---|
@@ -25,7 +25,7 @@ Mỗi dòng là một file. Đặt tên file đúng **id** (đuôi tuỳ ý: wav
 | ★ | `wave_burn` | 300 | Chữ X cháy treo trong không khí | 0.40 s | lửa âm ỉ |
 | ★ | `wave_fly` | 560 | Đao khí xuyên qua địch (0,70 s) rồi bay đi | 1.05 s | hút, khối lực, gầm trầm dần |
 
-## Hell Rush (`sk_karma_rush`)
+## Hellrend (`sk_karma_rush`)
 
 | | id | Thời điểm (ms) | Khoảnh khắc | Dài | Cảm giác |
 |---|---|---|---|---|---|
@@ -35,7 +35,7 @@ Mỗi dòng là một file. Đặt tên file đúng **id** (đuôi tuỳ ý: wav
 | ★ | `rush_pit` | 1270 | Hố địa ngục mở, tay quỷ ghì, kéo xuống | 0.72 s | trầm sâu, thì thầm, xương, nuốt |
 | ★ | `rush_rise` | 1930 | Trồi lên ở chỗ cũ | 0.50 s | hơi trầm thở ra |
 
-## Heavenfire Pyre (`sk_karma_pyre`)
+## Heavenfire Descent (`sk_karma_pyre`)
 
 | | id | Thời điểm (ms) | Khoảnh khắc | Dài | Cảm giác |
 |---|---|---|---|---|---|
@@ -48,7 +48,7 @@ Mỗi dòng là một file. Đặt tên file đúng **id** (đuôi tuỳ ý: wav
 | ★ | `pyre_burst4` | 870 | Cột lửa thứ 4 phụt lên (0.90 s; tiếng mở trước 30 ms) | 0.68 s | lửa phụt, cột sau to và trầm hơn cột trước, tắt nhanh |
 | ★ | `pyre_sky` | 920 | Gió bị hút lên mây, rồi cột lửa trời giáng xuống (1,08 s; chạm ở giây 0,16 của file) | 1.30 s | to nhất đúng lúc chạm, rồi cháy tàn dần |
 
-## Purgatory Guard (`sk_karma_guard`)
+## Oni Guard (`sk_karma_guard`)
 
 | | id | Thời điểm (ms) | Khoảnh khắc | Dài | Cảm giác |
 |---|---|---|---|---|---|
@@ -56,7 +56,7 @@ Mỗi dòng là một file. Đặt tên file đúng **id** (đuôi tuỳ ý: wav
 | ★ | `guard_stroke` | 300 | Tay vuốt dọc lưỡi, lửa lạnh chạy theo | 0.50 s | lửa lạnh, thì thầm |
 | ★ | `guard_oni` | 680 | Oni hiện sau lưng, mở mắt (0,89 s) | 1.05 s | hít vào rồi gầm trầm |
 
-## Hellfire Mark (`sk_karma_mark`)
+## Karma Brand (`sk_karma_mark`)
 
 | | id | Thời điểm (ms) | Khoảnh khắc | Dài | Cảm giác |
 |---|---|---|---|---|---|
@@ -75,21 +75,21 @@ Mỗi dòng là một file. Đặt tên file đúng **id** (đuôi tuỳ ý: wav
 | ★ | `step_big` | 930 | Từ 6 Nghiệp Hỏa: cú nổ có Oni (0,955 s) | 0.90 s | nặng, Oni gầm |
 | ★ | `step_back` | 830 | Hố kéo anh về | 0.46 s | như lúc đi |
 
-## Ash Absorption (`sk_karma_absorb`)
+## Ember Devour (`sk_karma_absorb`)
 
 | | id | Thời điểm (ms) | Khoảnh khắc | Dài | Cảm giác |
 |---|---|---|---|---|---|
 | ★ | `absorb_pull` | 160 | Ba cú giật lửa khỏi địch, rút vào kiếm (0,605 s) | 0.52 s | xé, rít, im bặt |
 | ★ | `absorb_heal` | 600 | Lửa bừng trong người, hồi máu (0,86 s) | 1.00 s | ấm, trầm |
 
-## Reverse Scale Riposte (`sk_karma_riposte`)
+## Reverse Scale (`sk_karma_riposte`)
 
 | | id | Thời điểm (ms) | Khoảnh khắc | Dài | Cảm giác |
 |---|---|---|---|---|---|
 | ★ | `riposte_sink` | 0 | Giáp nén, lửa bật dưới chân (0,26 s) | 0.42 s | giáp, lửa |
 | ★ | `riposte_burst` | 420 | Cột lửa sau nhát hất (0,445 s) | 0.95 s | nặng, lửa vút cao, vảy sắt |
 
-## Undying Flame Body (`sk_karma_body`)
+## Oni Possession (`sk_karma_body`)
 
 | | id | Thời điểm (ms) | Khoảnh khắc | Dài | Cảm giác |
 |---|---|---|---|---|---|

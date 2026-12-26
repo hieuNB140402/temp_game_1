@@ -127,6 +127,17 @@ func show_box(id: String) -> void:
 	if is_inside_tree(): refresh(_online())
 
 
+## The chest the Shop opens on: one the player has a key for, else one the wallet can pay, the best chest first.
+func show_best() -> void:
+	for paid_by: String in ["PRIMARY", "FALLBACK"]:
+		for i: int in range(_boxes.size() - 1, -1, -1):
+			var cost: Dictionary = _boxes[i]["cost" if paid_by == "PRIMARY" else "fallbackCost"] as Dictionary
+			if _have(str(cost["currency"])) < int(cost["amount"]): continue
+			show_box(str(_boxes[i]["id"]))
+			return
+	show_box(str(_boxes.back()["id"]))
+
+
 func is_special() -> bool:
 	return str((_box["cost"] as Dictionary)["currency"]) == "goldenKeys"
 

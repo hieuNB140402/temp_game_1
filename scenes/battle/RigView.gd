@@ -53,7 +53,9 @@ func setup(json_path: String) -> bool:
 ## A rig nobody sees (a hidden tab) is not drawn; its clip still runs.
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_VISIBILITY_CHANGED and _vp != null:
-		_vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS if is_visible_in_tree() else SubViewport.UPDATE_DISABLED
+		var seen: bool = is_visible_in_tree()
+		_vp.size = Vector2i.ONE * (int(rig.meta.get("size", 256)) if seen else 2)   # nor does its picture take memory (3 MB)
+		_vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS if seen else SubViewport.UPDATE_DISABLED
 
 
 ## A point of the blade (0 = hilt, 1 = tip) in world coordinates.

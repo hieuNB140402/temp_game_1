@@ -27,7 +27,7 @@ var _popups: Dictionary = {}
 func _ready() -> void:
 	FxFlip.release(); RigForm.release()   # the battle's effect sheets
 	UiTokens.forget_letters()   # and its letters
-	HomeModals.setup(self, settings_modal)
+	HomeModals.setup(self, settings_modal); HomeBack.attach(self)
 	_load_home_background(); AssetLoad.run.clear()   # the last run's fighters
 	_apply_responsive_layout()
 	if get_viewport() != null:
@@ -35,10 +35,9 @@ func _ready() -> void:
 	Responsive.on_safe_area_changed(self, _apply_responsive_layout)
 	_connect_ui()
 	_mount_optional_tabs()
-	_refresh_all()
-	var bus: Node = _root_node("EventBus")
+	_refresh_all(); var bus: Node = _root_node("EventBus")
 	bus.connect("currencies_updated", func(_c: Dictionary) -> void: _refresh_currencies())
-	bus.emit_signal("home_entered")
+	bus.emit_signal("home_entered"); RigFile.trim(); MenuPics.back()
 	if not open_first.is_empty():
 		var to: String = open_first
 		open_first = ""
@@ -46,6 +45,7 @@ func _ready() -> void:
 		if to == "SKILLS": _open_skill_tree()
 		elif to == "STATS": (hero_tab_host.get_child(0) as HeroGearTab)._on_stats_pressed()
 	if PracticeCoach.came_back(): switch_tab("ARCHIVE"); _open_archive("PRACTICE")
+	HomeGuide.attach(self)
 
 
 func _apply_responsive_layout() -> void:
@@ -67,8 +67,7 @@ func _apply_responsive_layout() -> void:
 func _load_home_background() -> void:
 	bg_rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	bg_rect.texture = load(HomeScenery.WALL)
-	bg_rect.visible = true
-	home_view.bg = bg_rect   # it lays the picture so that the moon stays in view
+	bg_rect.visible = true; home_view.bg = bg_rect   # it lays the picture so that the moon stays in view
 
 
 func _connect_ui() -> void:
@@ -109,7 +108,6 @@ func _mount_child_scene(scene_path: String, host: Control) -> void:
 func switch_tab(tab_name: String) -> void:
 	_active_tab = tab_name
 	top_bar.settings_btn.visible = tab_name == "HOME"
-	get_tree().set_deferred("quit_on_go_back", tab_name == "HOME")   # Back leaves a screen first, the game only from Home; deferred: the engine reads this right after telling us of Back
 	home_view.visible = tab_name == "HOME"
 	shop_tab_host.visible = tab_name == "SHOP"
 	hero_tab_host.visible = tab_name == "HERO"
@@ -128,9 +126,6 @@ func _notification(what: int) -> void:
 		if _active_tab == "HERO" and (hero_tab_host.get_child(0) as HeroGearTab).go_back(): return
 		if _active_tab == "SHOP" and (shop_tab_host.get_child(0) as ShopLootboxTab).step_back(): return
 		switch_tab("HOME")
-
-
-func _exit_tree() -> void: get_tree().quit_on_go_back = true
 
 
 func _open_popup(key: String, scene_path: String) -> void:
@@ -219,7 +214,6 @@ func _open_skill_tree() -> void:
 		return
 	var popup := SkillTreePopup.new()
 	popup.closed.connect(_refresh_hero_and_stage)   # SKILLS counts the filled slots
-	popup.closed.connect(func() -> void: get_tree().set_deferred("quit_on_go_back", _active_tab == "HOME"))
 	popup_host.add_child(popup)
 	popup.open_for(hero_id)
 
@@ -253,6 +247,7 @@ func _shift_stage(delta: int) -> void:
 
 
 func _on_play_pressed() -> void:
+	if TutorialFlow.opens_gate(): return
 	var prog: Dictionary = _root_node("SaveManager").get("data").get("progression", {})
 	var em: Node = _root_node("ExpeditionManager")
 	if em != null: em.call("start_stage_expedition", int(prog.get("selectedChapter", 1)), int(prog.get("selectedStage", 1)))

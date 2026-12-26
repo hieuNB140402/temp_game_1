@@ -198,7 +198,7 @@ func _fight(dir: String, plan: Array, enemy: String = "enemy_gargoyle", enemy_hp
 			act = act.substr(4); fsm._set_player_ap(fsm.player_max_ap)
 		if act.begins_with("KF:"):   # a demo: three Karma Fires on the enemy and half his health gone, for the skills that feed on them
 			act = act.substr(3); fsm.karma.engrave(3); fsm._autoload("EventBus").emit_signal("karma_changed", fsm.karma.snapshot()); fsm.player_hp = int(fsm.player_max_hp * 0.5); fsm._autoload("EventBus").emit_signal("unit_hp_changed", true, fsm.player_hp, fsm.player_max_hp); f = await _frames(dir, 90, f)
-		if act.begins_with("FORM:"):   # a demo: Undying Flame Body already on
+		if act.begins_with("FORM:"):   # a demo: Oni Possession already on
 			act = act.substr(5); fsm.karma.body_turns = 3; fsm._autoload("EventBus").emit_signal("karma_changed", fsm.karma.snapshot()); f = await _frames(dir, 40, f)
 		if act.begins_with("BREAK:"):   # a demo: the gauge one short of full, so this skill breaks it
 			act = act.substr(6); fsm.enemy_break = fsm.enemy_max_break - 1

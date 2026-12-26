@@ -133,6 +133,7 @@ func _root(node_name: String) -> Node: return get_tree().root.get_node(node_name
 
 
 func _hero_id() -> String:
+	if TutorialCoach.on(): return str(TutorialCoach.cfg()["hero"])
 	return str(((_root("SaveManager").get("data") as Dictionary).get("roster", {}) as Dictionary).get("selectedHeroId", SaveMigration.DEFAULT_HERO))
 
 
@@ -159,9 +160,9 @@ func fill() -> void:
 	_raise_shadow()
 	first = null
 	var units := AssetLoad.new(AssetLoad.run)
-	if not ids.is_empty(): units.add(AssetLoad.unit(ids[0]))   # the others one by one, as he gets to them (FxWarm.ahead)
+	if not ids.is_empty(): units.add(AssetLoad.unit(ids[0]) + AssetLoad.sounds(ids[0]))   # the others one by one, as he gets to them (FxWarm.ahead)
 	if not _last.is_empty() and _last != ids[0]: FxFlip.drop(FxWarm.VFX_DIR + _last + "/")   # what his shadow has read of them
-	units.add(AssetLoad.unit(_hero_id()))
+	units.add(AssetLoad.unit(_hero_id()) + AssetLoad.sounds(_hero_id()))
 	FxFlip.hurry = true
 	FxWarm.hero(SkillEffects.hero_with_loadout(_root("DataManager").call("get_hero", _hero_id()) as Dictionary, _hero_id()))
 	if not ids.is_empty(): FxWarm.enemy(ids[0])

@@ -61,7 +61,6 @@ func _ready() -> void:
 	_frame.add_child(_purse)
 	_wallet = CostChip.wallet(_purse, ["gold", "upgradeStones", "gems"])
 	_frame.resized.connect(_place)
-	visibility_changed.connect(func() -> void: get_tree().set_deferred("quit_on_go_back", not visible))   # Back leaves this screen, not the game
 	refresh()
 
 

@@ -126,15 +126,15 @@ func test_nodes() -> void:
 	var boss: Dictionary = tr.battle_cfg({"id": "8:0", "type": "BOSS"})
 	chk("the boss: BOSS role, tier 2's keeper (Veyrath), shields", str(boss["role"]) == "BOSS" and str(boss["enemyId"]) == "enemy_veyrath" and int(boss["shieldLayers"]) == 2)
 	var tiers: Array = (TreasureRun.cfg()["tiers"] as Array)
-	var kept: PackedStringArray = ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor", "enemy_eclipsed_knight", "enemy_sunpiercer", "enemy_bloodmail", "enemy_malvok", "enemy_vaelor", "enemy_veyrath"]
+	var kept: PackedStringArray = ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor", "enemy_gravelayer", "enemy_pyre_eater", "enemy_welltaster", "enemy_eclipsed_knight", "enemy_sunpiercer", "enemy_bloodmail", "enemy_half_given", "enemy_malvok", "enemy_vaelor", "enemy_veyrath"]
 	var b_only: bool = true; var a_only: bool = true; var no_gone: bool = true; var gear_ok: bool = true
 	for t: Variant in tiers:
 		var pl: Dictionary = (t as Dictionary)["pools"] as Dictionary
-		b_only = b_only and (pl["NORMAL"] as Array) == ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor", "enemy_eclipsed_knight", "enemy_sunpiercer", "enemy_bloodmail"]
+		b_only = b_only and (pl["NORMAL"] as Array) == ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor", "enemy_gravelayer", "enemy_pyre_eater", "enemy_welltaster", "enemy_eclipsed_knight", "enemy_sunpiercer", "enemy_bloodmail", "enemy_half_given"]
 		a_only = a_only and (pl["ELITE"] as Array) == ["enemy_malvok", "enemy_vaelor"]
 		for role: String in pl: for eid: Variant in pl[role] as Array: no_gone = no_gone and kept.has(str(eid))
 		for g: Variant in (t as Dictionary)["gear"] as Array: gear_ok = gear_ok and str((dm.call("get_equipment", str(g)) as Dictionary).get("rank", "")) == "S"
-	chk("every tier's pools: the nine B enemies, Malvok or Vaelor as Elite, no removed enemy", tiers.size() == 3 and b_only and a_only and no_gone)
+	chk("every tier's pools: the thirteen B enemies, Malvok or Vaelor as Elite, no removed enemy", tiers.size() == 3 and b_only and a_only and no_gone)
 	chk("the tier bosses: Malvok or Vaelor at tier 1, Veyrath alone at tiers 2 and 3", ((tiers[0] as Dictionary)["pools"]["BOSS"] as Array) == ["enemy_malvok", "enemy_vaelor"] and ((tiers[1] as Dictionary)["pools"]["BOSS"] as Array) == ["enemy_veyrath"] and ((tiers[2] as Dictionary)["pools"]["BOSS"] as Array) == ["enemy_veyrath"])
 	chk("the tiers' gear is rank S at most (the S items, no repeat)", gear_ok)
 	var trap: Dictionary = tr.trap_cfg({"id": "3:1", "type": "TRAP"})
@@ -158,16 +158,16 @@ func test_scales() -> void:
 		var st: Dictionary = all[ModeScale.stage_index(refs[t - 1])] as Dictionary
 		var mm: Dictionary = (tiers[t - 1] as Dictionary)["scaleMult"] as Dictionary
 		for role: String in ["NORMAL", "ELITE", "BOSS"]:
-			var nd: Dictionary = ModeScale.role_node(st, role)
+			var nd: Dictionary = ModeScale.pack(ModeScale.role_node(st, role))
 			var sc: Dictionary = TreasureRun.scales(t, role, "enemy_veyrath" if role == "BOSS" and t > 1 else ("enemy_malvok" if role != "NORMAL" else "enemy_gargoyle"))
 			if not (is_equal_approx(float(sc["hpScale"]), snappedf(float(nd["hpScale"]) * float(mm[role]), 0.01)) and is_equal_approx(float(sc["atkScale"]), snappedf(float(nd["atkScale"]) * float(mm[role]), 0.01))): good = false
 			if absf(float(sc["statScale"]) - sqrt(float(sc["hpScale"]) * float(sc["atkScale"]))) > 0.02 * float(sc["statScale"]): mean_ok = false
 		var boss_node: Dictionary = ModeScale.role_node(st, "BOSS")
-		bosses = bosses and EnemyPool.fields(boss_node, "enemy_veyrath" if t > 1 else "enemy_malvok")
+		bosses = bosses and ModeScale.fields(boss_node, "enemy_veyrath" if t > 1 else "enemy_malvok")
 	chk("every tier and role: the campaign node at the tier's reference stage times scaleMult (HP and attack)", good)
 	chk("... statScale is the mean of the two", mean_ok)
 	chk("the tier bosses stand as 1-5's Malvok finale, 1-10's and 2-5's Veyrath", bosses)
-	chk("normal foes are lighter than their node (0.85), elites and bosses as they are", is_equal_approx(float(TreasureRun.scales(2, "NORMAL")["hpScale"]) / float(ModeScale.role_node(all[9] as Dictionary, "NORMAL")["hpScale"]), 0.85) and is_equal_approx(float(TreasureRun.scales(2, "ELITE", "enemy_malvok")["hpScale"]), float(ModeScale.role_node(all[9] as Dictionary, "ELITE")["hpScale"])))
+	chk("normal foes are lighter than their node (0.85), elites and bosses as they are", is_equal_approx(float(TreasureRun.scales(2, "NORMAL")["hpScale"]) / float(ModeScale.role_node(all[9] as Dictionary, "NORMAL")["hpScale"]), 0.85) and is_equal_approx(float(TreasureRun.scales(2, "ELITE", "enemy_malvok")["hpScale"]), float(ModeScale.pack(ModeScale.role_node(all[9] as Dictionary, "ELITE"))["hpScale"])))
 	var tr: TreasureRun = TreasureRun.begin(3, 41)
 	var bc: Dictionary = tr.battle_cfg({"id": "8:0", "type": "BOSS"})
 	var sc3: Dictionary = TreasureRun.scales(3, "BOSS", "enemy_veyrath")

@@ -44,12 +44,13 @@ static func knock(enemy: UnitActor, met: String) -> void:
 		return
 	var rig: CutoutRig = enemy.rig_view().rig if enemy.rig_view() != null else null
 	var from: float = enemy.position.x
+	var back: float = minf(from, float(enemy.get_meta(&"goal", from)))   # parried while still walking in: he ends where the walk led
 	var tw: Tween = enemy.create_tween()
 	enemy.adopt_action_tween(tw)
 	if rig == null or rig.hold.is_empty() or not rig.playing or rig.current == met: enemy.set_pose("hurt")
 	enemy.trigger_hit_flash()
 	tw.tween_property(enemy, "position:x", minf(from + KNOCK_PX, maxf(from, enemy._home_pos.x)), KNOCK_OUT_SEC).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
-	tw.tween_property(enemy, "position:x", from, KNOCK_BACK_SEC).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+	tw.tween_property(enemy, "position:x", back, KNOCK_BACK_SEC).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
 	tw.tween_callback(enemy.set_pose.bind("telegraph"))
 
 

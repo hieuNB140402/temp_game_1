@@ -1,5 +1,5 @@
 extends "res://tools/rig/shogun_shot.gd"
-## shogun_shot.gd's skill mode for Tàn Tro Hấp Thụ: the same command line, with Nghiệp Hỏa already on the enemy and the hero hurt, so the
+## shogun_shot.gd's skill mode for Phệ Hỏa Hồi Nguyên: the same command line, with Nghiệp Hỏa already on the enemy and the hero hurt, so the
 ## absorb and the heal show. Environment: ABSORB_STACKS (default 3) = stacks put on the enemy before the cast, ABSORB_HP (default 0.5) = the
 ## hero's HP share, ABSORB_STANCE (ASH, INFERNO, PURGATORY) = his stance before the cast, ABSORB_FRAMES (default 60) = frames recorded.
 

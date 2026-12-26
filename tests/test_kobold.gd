@@ -2,7 +2,7 @@ extends SceneTree
 ## Headless tests for the Kobold Mage (data/enemies.json "enemy_kobold_mage", approved 2026-12-20): a normal enemy that fires from where
 ## it stands, from the owner's 64x64 kit at the hero's x1.5. His data (stats, two attacks, multipliers, which hits can be parried, his
 ## clips with hit times, the fireballs flying as projectiles, the kit's states, the eye overlays and the staff's flame), his place (every
-## normal node draws one of the six B enemies, him, the Gargoyle, the Spearman the Skullbeak, the Lantern Warlock or the Black Tide Caller; the Obsidian Arbalest is gone from the data, every
+## normal node draws one of the seven B enemies, him, the Gargoyle, the Spearman the Skullbeak, the Lantern Warlock the Black Tide Caller or the Gravelayer; the Obsidian Arbalest is gone from the data, every
 ## elite node draws Malvok or Vaelor, the modes the same six and the Eclipsed Knight) and real enemy turns (the fireball lands or is parried, the volley's
 ## three shots land, the last one cannot be parried, all three can be dodged).
 ##   godot --headless --path . -s tests/test_kobold.gd        (prints KOBOLDTEST pass=N fail=M)
@@ -119,25 +119,19 @@ func test_data() -> void:
 		and float(((((anims["defeated"] as Dictionary)["fx"] as Dictionary)["flame"] as Array).back() as Array)[1]) < 0.5)
 
 
+## The stages of the campaign he stands in (data/stages.json, written by tools/sim/stage_foes.py).
+func _places() -> Array:
+	var out: Array = []
+	for st: Dictionary in root.get_node("DataManager").call("get_all_stages"):
+		for n: Dictionary in st["nodes"]: if str(n.get("enemyId", "")) == "enemy_kobold_mage": out.append("%d-%d" % [int(st["chapter"]), int(st["stage"])])
+	return out
+
+
 func test_placement() -> void:
-	var dm: Node = root.get_node("DataManager")
-	chk("the Obsidian Arbalest is gone from the data", (dm.call("get_enemy", GONE) as Dictionary).is_empty())
-	var six: Array = ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"]
-	var his: int = 0
-	var gone_refs: int = 0
-	var elite_pairs: int = 0
-	for v: Variant in dm.call("get_all_stages") as Array:
-		if int((v as Dictionary).get("chapter", 1)) > 3: continue   # chapters 4 and 5 have pools of their own (test_sky)
-		var st: Dictionary = v as Dictionary
-		if JSON.stringify(st).contains(GONE): gone_refs += 1
-		for n: Variant in st.get("nodes", []):
-			var nd: Dictionary = n as Dictionary
-			if str(nd.get("role", "")) == "NORMAL" and (nd.get("enemyPool", []) as Array).has(ID) and nd.get("enemyPool", []) == six: his += 1
-			if str(nd.get("role", "")) == "ELITE" and nd.get("enemyPool", []) == ["enemy_malvok", "enemy_vaelor"]:
-				elite_pairs += 1
-	chk("all 42 normal nodes can draw him, with the Gargoyle and the Spearman (%d)" % his, his == 42)
+	var gone_refs: int = JSON.stringify(root.get_node("DataManager").call("get_all_stages")).count(GONE)
 	chk("no stage names the Arbalest (%d)" % gone_refs, gone_refs == 0)
-	chk("all 20 elite nodes draw Malvok or Vaelor (%d)" % elite_pairs, elite_pairs == 20)
+	var places: Array = _places()
+	chk("the campaign fields him where the table says %s" % str(places), places == ["1-1", "1-5", "1-7", "1-10", "3-1", "3-5", "4-2", "5-1", "5-3"])
 	var modes_text: String = FileAccess.get_file_as_string("res://data/modes.json")
 	chk("no mode names the Arbalest", not modes_text.contains(GONE))
 	var modes: Dictionary = JSON.parse_string(modes_text) as Dictionary
@@ -145,21 +139,18 @@ func test_placement() -> void:
 	for t: Variant in modes["treasure"]["tiers"]: lists.append((t as Dictionary)["pools"]["NORMAL"])
 	var listed: int = lists.filter(func(l: Variant) -> bool: return (l as Array).has(ID) and (l as Array).has("enemy_eclipsed_knight")).size()
 	chk("the modes' normal pools list him (%d lists, all of them)" % listed, listed == 5)
-	var em: Node = root.get_node("ExpeditionManager")
-	var seen: int = 0
-	var tries: int = 0
-	for i: int in range(120):
-		em.call("start_stage_expedition", 1, 4)
-		for n: Variant in em.get("nodes") as Array:
-			var nd: Dictionary = n as Dictionary
-			if str(nd.get("role", "")) == "NORMAL":
-				tries += 1
-				if str(nd.get("enemyId", "")) == ID: seen += 1
-	em.set("active_run", false)
-	chk("1-4's normal nodes meet him about a sixth of the time (%d / %d)" % [seen, tries], tries >= 120 and seen >= tries / 16 and seen <= tries / 3)
+
+
+## Under the collar there is cloth, not the background (build_kobold.py FILL): cells of the 64 grid, `at` the grid cell of the picture's first pixel.
+func test_collar() -> void:
+	for c: Array in [["torso", Vector2i(23, 22), [Vector2i(31, 28), Vector2i(32, 29), Vector2i(30, 22), Vector2i(39, 26)]], ["head", Vector2i(21, 4), [Vector2i(38, 21), Vector2i(38, 23), Vector2i(36, 24)]]]:
+		var im: Image = (load("res://assets/sprites/units/enemy_kobold_mage/rig/%s.png" % c[0]) as Texture2D).get_image()
+		if im.is_compressed(): im.decompress()
+		for q: Vector2i in c[2]: chk("%s: no hole at %s" % [c[0], q], im.get_pixelv((q - (c[1] as Vector2i)) * 6 + Vector2i(3, 3)).a > 0.9)
 
 
 func test_turns() -> void:
+	test_collar()
 	fresh()
 	var r: Array = turn("atk_kobold_fireball", ["NONE"])
 	chk("the fireball lands (%d)" % int(r[1]), int(r[1]) > 0 and (r[0] as Array).is_empty())

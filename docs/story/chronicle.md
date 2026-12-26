@@ -136,7 +136,7 @@ Thanh kiếm Valeria đặt xuống vẫn nằm ở đây. Nó sạch bong. Quan
 
 **5-5 Nhật Thực Đen**
 
-Morvane vẫn còn đang đếm, vẫn thiếu một người, thì cánh cửa mở ra. Người còn thiếu là ông, và con số cuối cùng cũng khớp. Thứ bước ra cầm mặt trời ở một tay, mặt trăng ở tay kia, và giữa ngực nó, nơi hai thứ gặp nhau, là Nhật Thực Đen. Khi nó gục xuống, mặt trăng buông mặt trời ra, và đã có một buổi bình minh. Nó dài đúng một hơi thở, và rất đẹp. Tiếng gõ đã dừng. Không ai gõ một cánh cửa đang mở.
+Morvane vẫn còn thiếu một người thì cánh cửa mở ra. Người còn thiếu là ông. Thứ bước ra cầm mặt trời ở một tay, mặt trăng ở tay kia. Khi nó gục xuống, đã có một buổi bình minh dài đúng một hơi thở, rồi một bàn tay từ bên trong nắm lấy và bóp tắt. Đó là tay của vị vua đã trả tiền cho nghi lễ. Khi ông cũng gục xuống, mặt trăng buông mặt trời ra, và lần này buổi sáng ở lại. Tiếng gõ đã dừng. Không ai gõ một cánh cửa đang mở.
 
 ## Mười hai Thánh vật
 
@@ -182,7 +182,7 @@ Chiếc gương của Thánh Vực Tàn Nguyệt. Người trong gương chớp 
 
 **Vương Miện Bị Nguyền**
 
-Một vị vua đã trả tiền cho nghi lễ. Ông xin một mặt trời không bao giờ lặn, và ông được ban cho một cái. Nó cháy bên trong hộp sọ. Từ đó ông không còn ngủ, không còn thấy lạnh, và ông thèm được cả hai điều ấy vô cùng.
+Một vị vua đã trả tiền cho nghi lễ. Ông xin một mặt trời không bao giờ lặn, và ông được ban cho một cái. Ông gỡ chiếc vương miện này ra để đón nó. Từ đó ông không còn ngủ, không còn thấy lạnh, và ông thèm được cả hai điều ấy vô cùng.
 
 **Sắt Nung Đóng Dấu**
 

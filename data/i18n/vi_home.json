@@ -110,6 +110,8 @@
  "PICK 3 ITEMS": "CHỌN ĐỦ 3 MÓN",
  "CHOOSE THREE ITEMS": "CHỌN BA MÓN",
  "Nothing to merge yet.\nCollect three items of one slot and rank.": "Chưa có gì để gộp.\nHãy gom ba món cùng loại, cùng hạng.",
+ "An upgraded item is used here: its levels are lost.": "Có món đã nâng cấp ở đây: gộp thì mất hết cấp của nó.",
+ "MERGE ANYWAY": "VẪN GỘP",
  "A worn item is used here: it comes off when you merge.": "Một món đang mặc được dùng ở đây: nó sẽ được tháo ra khi gộp.",
  "Found on Elites, Bosses and in the Abyss.": "Tìm thấy từ tinh anh, Boss và trong Vực Thẳm.",
  "TAKE OUT": "LẤY RA",

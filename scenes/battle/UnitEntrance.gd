@@ -9,7 +9,7 @@ extends Node
 ## "walks": true: dy is how deep in the field he is, not a height, so his shadow goes with him; "shakes": [[s, px, secs], ...] and "dim": [alpha, in, hold, out], the field dark from the start (never as layers: those would go on after a tap); all may be left out. Its sheets are the layers "state_<unit id>_enter" (anchors count from his place), its sounds data/audio.json heroes.<id>.enter {"layers": [{"key", "delayMs", "volumeDb"}]}.
 
 ## An enemy comes in at every fight (foe): once the hero is nearly in place, or at once when he stands there already. His layers are "state_<enemy id>_enter" too (anchor "enemy_ground"),
-## his sheets lie in his own effects folder, his sounds are enemies.<id>.clips.enter. "still": [sheet, dx, dy]: a picture that stands in his place from the first frame until he begins (the Gargoyle's statue).
+## his sheets lie in his own effects folder, his sounds are enemies.<id>.clips.enter. "still": [sheet, dx, dy, px]: a picture that stands in his place from the first frame until he begins (the Gargoyle's statue; px: a cell of it, the hero's pixel if left out).
 
 const CLIP: String = "enter"
 const OVERLAP: float = 0.5   # the enemy begins this long before the hero is ready
@@ -47,6 +47,11 @@ static func play(actor: UnitActor, fsm: BattleFSM) -> bool:
 	if actor.is_player:
 		if actor.has_meta(&"entered"): return false
 		actor.set_meta(&"entered", true)
+	return come(actor)
+
+
+## The entrance itself, wherever the unit stands (EntranceStage: outside a fight); false when his rig has no such clip.
+static func come(actor: UnitActor) -> bool:
 	if actor.rig_view() == null or not actor.rig_view().rig.has_anim(CLIP): return false
 	var e := UnitEntrance.new()
 	e.name = "Entrance"
@@ -83,8 +88,8 @@ static func hurry(hud: BattleHUD) -> void:
 
 
 func _process(delta: float) -> void:
-	if _stands.size() == 3 and _wait > 0:   # not in foe(): the arena is still taking its children in then
-		if _still == null: _still = FxFlip.play(_actor.get_parent(), str(_stands[0]), _actor.global_position, {"px": 4.963, "z": 0, "loop": true})
+	if _stands.size() >= 3 and _wait > 0:   # not in foe(): the arena is still taking its children in then
+		if _still == null: _still = FxFlip.play(_actor.get_parent(), str(_stands[0]), _actor.global_position, {"px": float(_stands[3]) if _stands.size() > 3 else 4.963, "z": 0, "loop": true})
 		if _still != null: _still.position = _actor._home_pos + Vector2(float(_stands[1]), float(_stands[2]))   # the first frames still lay the arena out
 	if is_instance_valid(_lead) and _lead._secs - _lead._t > OVERLAP and not _lead.is_queued_for_deletion(): return
 	if _wait > 0:
@@ -188,6 +193,7 @@ func _end() -> void:
 	if _pit < INF: _cut(0.0)
 	if _shadow != null: _shadow.position = _rest[0]; _shadow.scale = _rest[1]
 	if is_instance_valid(_still): _still.queue_free()
+	FxWarm.came_in(_actor.unit_id, not _actor.is_player)
 	set_process(false)
 	name = "EntranceDone"
 	queue_free()

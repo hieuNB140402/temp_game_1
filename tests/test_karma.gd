@@ -113,7 +113,7 @@ func _initialize() -> void:
 	chk("incoming: Inferno +20%%, Purgatory -30%% (%d / %d / %d)" % [taken_inferno, taken_ash, taken_purg], float(taken_inferno) > float(taken_ash) * 1.1 and float(taken_purg) < float(taken_ash) * 0.8)
 	fsm.player_hp = hp0
 
-	# ---------------------------------------------------------------- Build 1: Mark -> Crimson Chain Slash -> Hell Rush -> Netherworld Step
+	# ---------------------------------------------------------------- Build 1: Mark -> Hellchain Slash -> Hellrend -> Netherworld Step
 	fresh()
 	fsm.player_ap = 4
 	chk("Mark costs 2", fsm.skill_cost(dm.get_skill("sk_karma_mark")) == 2)
@@ -121,14 +121,14 @@ func _initialize() -> void:
 	chk("Mark on a clean target: still the player's decision (extra action), AP 2", fsm.current_state == BattleFSM.State.PLAYER_DECISION and fsm.player_ap == 2 and fsm.karma.mark_turns == 2)
 	var hp_pre_chain: int = fsm.enemy_hp
 	act("sk_karma_chain")
-	chk("Crimson Chain Slash from Ash with the mark: (2+1) x2 = 6 Karma Fire, Inferno stance, 0 AP", fsm.karma.stacks == 6 and fsm.karma.stance == KarmaCombat.Stance.INFERNO and fsm.player_ap == 0)
+	chk("Hellchain Slash from Ash with the mark: (2+1) x2 = 6 Karma Fire, Inferno stance, 0 AP", fsm.karma.stacks == 6 and fsm.karma.stance == KarmaCombat.Stance.INFERNO and fsm.player_ap == 0)
 	chk("the mark is spent and the turn really ended (enemy turn)", fsm.karma.mark_turns == 0 and fsm.current_state != BattleFSM.State.PLAYER_DECISION)
 	var per_stack: int = maxi(1, roundi(float(fsm.karma.cfg["burnPctAtk"]) * float(fsm.player_stats["attack"])))
 	chk("Karma Fire burned the enemy at the start of its turn (6 stacks x %d)" % per_stack, hp_pre_chain - fsm.enemy_hp - last_impact == 6 * per_stack)
 	player_turn()
 	fsm.player_ap = 4
 	var rush_dmg: int = act("sk_karma_rush")
-	chk("Hell Rush on 6 stacks refunds 2 AP (4 - 4 + 2)", fsm.player_ap == 2 and rush_dmg > 0)
+	chk("Hellrend on 6 stacks refunds 2 AP (4 - 4 + 2)", fsm.player_ap == 2 and rush_dmg > 0)
 	player_turn()
 	fsm.player_ap = 4
 	fsm.karma.stacks = 6
@@ -147,7 +147,7 @@ func _initialize() -> void:
 	# ---------------------------------------------------------------- stacks, bonuses, conditions
 	fresh()
 	act("sk_karma_wave")
-	chk("Bloodfire Wave on 0 stacks: 2 Karma Fire, Ash", fsm.karma.stacks == 2 and fsm.karma.stance == KarmaCombat.Stance.ASH)
+	chk("Bloodfire Cross on 0 stacks: 2 Karma Fire, Ash", fsm.karma.stacks == 2 and fsm.karma.stance == KarmaCombat.Stance.ASH)
 	player_turn()
 	fsm.karma.stacks = 3
 	act("sk_karma_wave")
@@ -155,7 +155,7 @@ func _initialize() -> void:
 	fresh()
 	fsm.karma.stacks = 8
 	act("sk_karma_pyre")
-	chk("Heavenfire Pyre: 5 stacks (capped at 9), Inferno, 7 AP spent", fsm.karma.stacks == 9 and fsm.karma.stance == KarmaCombat.Stance.INFERNO and fsm.player_ap == 2 and fsm.karma.brittle_turns == 0)
+	chk("Heavenfire Descent: 5 stacks (capped at 9), Inferno, 7 AP spent", fsm.karma.stacks == 9 and fsm.karma.stance == KarmaCombat.Stance.INFERNO and fsm.player_ap == 2 and fsm.karma.brittle_turns == 0)
 	player_turn()
 	fsm.player_ap = 9
 	var normal: int = act("sk_hellfire_basic")
@@ -163,7 +163,7 @@ func _initialize() -> void:
 	fsm.player_ap = 9
 	fsm.karma.stacks = 0
 	act("sk_karma_pyre")
-	chk("Heavenfire Pyre in Inferno: Armor Break for 2 turns", fsm.karma.brittle_turns == 2)
+	chk("Heavenfire Descent in Inferno: Armor Break for 2 turns", fsm.karma.brittle_turns == 2)
 	fresh()
 	fsm.karma.stance = KarmaCombat.Stance.INFERNO
 	var plain: int = act("sk_hellfire_basic")
@@ -190,7 +190,7 @@ func _initialize() -> void:
 	# ---------------------------------------------------------------- Purgatory: shield, absorb, riposte, body
 	fresh()
 	act("sk_karma_guard")
-	chk("Purgatory Guard: Purgatory, 1 shield layer, parry window widened", fsm.karma.stance == KarmaCombat.Stance.PURGATORY and fsm.karma.shield == 1 and int(fsm.player_stats["parryWindowMs"]) > 125)
+	chk("Oni Guard: Purgatory, 1 shield layer, parry window widened", fsm.karma.stance == KarmaCombat.Stance.PURGATORY and fsm.karma.shield == 1 and int(fsm.player_stats["parryWindowMs"]) > 125)
 	var php: int = fsm.player_hp
 	hit_player()
 	chk("the shield eats one hit", fsm.player_hp == php and fsm.karma.shield == 0)
@@ -200,12 +200,12 @@ func _initialize() -> void:
 	fsm.player_hp = int(float(fsm.player_max_hp) * 0.4)
 	var ap_before: int = fsm.player_ap
 	act("sk_karma_guard")
-	chk("Purgatory Guard below 60%% HP: +1 AP and a double shield", fsm.player_ap == ap_before - 2 + 1 and fsm.karma.shield == 2)
+	chk("Oni Guard below 60%% HP: +1 AP and a double shield", fsm.player_ap == ap_before - 2 + 1 and fsm.karma.shield == 2)
 	fresh()
 	fsm.karma.stacks = 5
 	fsm.player_hp = 100
 	act("sk_karma_absorb")
-	chk("Ash Absorption: 3 stacks absorbed, 25%% max HP healed", fsm.karma.stacks == 2 and fsm.player_hp == 100 + roundi(float(fsm.player_max_hp) * 0.0833 * 3.0))
+	chk("Ember Devour: 3 stacks absorbed, 25%% max HP healed", fsm.karma.stacks == 2 and fsm.player_hp == 100 + roundi(float(fsm.player_max_hp) * 0.0833 * 3.0))
 	fresh()
 	fsm.karma.stance = KarmaCombat.Stance.INFERNO
 	fsm.karma.stacks = 4
@@ -217,14 +217,14 @@ func _initialize() -> void:
 	var riposte_cost_plain: int = fsm.skill_cost(dm.get_skill("sk_karma_riposte"))
 	fsm.karma._counter_now = true
 	fsm.karma.on_turn_start(true)
-	chk("Reverse Scale Riposte after a Counterattack: 1 AP instead of 4 (%d)" % riposte_cost_plain, riposte_cost_plain == 4 and fsm.skill_cost(dm.get_skill("sk_karma_riposte")) == 1)
+	chk("Reverse Scale after a Counterattack: 1 AP instead of 4 (%d)" % riposte_cost_plain, riposte_cost_plain == 4 and fsm.skill_cost(dm.get_skill("sk_karma_riposte")) == 1)
 	act("sk_karma_riposte")
 	chk("... engraves 3 and goes to Inferno", fsm.karma.stacks == 3 and fsm.karma.stance == KarmaCombat.Stance.INFERNO)
 	fresh()
 	act("sk_karma_body")
 	var ehp: int = fsm.enemy_hp
 	PlayerActionResolver.on_parry(fsm, "PARRY")
-	chk("Undying Flame Body: a parry burns the enemy back and engraves 1", fsm.enemy_hp < ehp and fsm.karma.stacks == 1 and fsm.karma.stance == KarmaCombat.Stance.PURGATORY)
+	chk("Oni Possession: a parry burns the enemy back and engraves 1", fsm.enemy_hp < ehp and fsm.karma.stacks == 1 and fsm.karma.stance == KarmaCombat.Stance.PURGATORY)
 
 	# ---------------------------------------------------------------- Counterattack in Purgatory, realm
 	fresh()
@@ -278,7 +278,7 @@ func _initialize() -> void:
 	chk("migration runs once", stm.migrate("hero_hellfire_samurai").is_empty())
 	sm.add_currency("hellEmber", 200, false)
 	sm.add_currency("gold", 9000, false)
-	chk("tree order: Hell Rush needs Bloodfire Wave first", not bool(stm.can_unlock("hero_hellfire_samurai", "n_rush")["ok"]) and stm.unlock("hero_hellfire_samurai", "n_wave") and bool(stm.can_unlock("hero_hellfire_samurai", "n_rush")["ok"]))
+	chk("tree order: Hellrend needs Bloodfire Cross first", not bool(stm.can_unlock("hero_hellfire_samurai", "n_rush")["ok"]) and stm.unlock("hero_hellfire_samurai", "n_wave") and bool(stm.can_unlock("hero_hellfire_samurai", "n_rush")["ok"]))
 
 	# ---------------------------------------------------------------- effects wiring: karma_burn / last_blast, and the pilot skills' clips (docs/ai_specs/04)
 	fresh()
@@ -308,7 +308,7 @@ func _initialize() -> void:
 		chk("%s plays an own rig clip (%s) and an own VFX" % [sid, clip], rig.has(clip) and clip.begins_with("skill_") and (KarmaVfx.has_vfx(str(sk.get("vfxId", ""))) or not FxLayers.layers(str(sk.get("vfxId", ""))).is_empty()))
 	var guard_clip: Dictionary = rig["skill_guard"] as Dictionary
 	var guard_ms: int = int((dm.call("get_skill", "sk_karma_guard") as Dictionary)["windupMs"])
-	chk("Purgatory Guard's clip is as long as its action (850 ms + windupMs - 600)", absf(float(guard_clip["duration"]) * 1000.0 - float(guard_ms + 250)) < 1.0)
+	chk("Oni Guard's clip is as long as its action (850 ms + windupMs - 600)", absf(float(guard_clip["duration"]) * 1000.0 - float(guard_ms + 250)) < 1.0)
 	var sheathed: bool = false
 	var drawn: bool = false
 	for tr: Variant in guard_clip["tracks"]:
@@ -316,7 +316,7 @@ func _initialize() -> void:
 			for key: Variant in (tr as Dictionary)["keys"]:
 				sheathed = sheathed or float((key as Array)[4]) <= 0.0
 				drawn = drawn or float((key as Array)[4]) >= 1.0
-	chk("Purgatory Guard draws the katana from the scabbard and puts it back (the blade grows from nothing), drawn over the body while the fingers wipe it", sheathed and drawn and (guard_clip["z"] as Dictionary).has("blade"))
+	chk("Oni Guard draws the katana from the scabbard and puts it back (the blade grows from nothing), drawn over the body while the fingers wipe it", sheathed and drawn and (guard_clip["z"] as Dictionary).has("blade"))
 
 	# ---------------------------------------------------------------- the second half of the kit: clips, effects, pixelfx layers, reflect signal (docs/ai_specs/04, 05)
 	var rig2: Dictionary = (JSON.parse_string(FileAccess.get_file_as_string("res://assets/sprites/units/hero_hellfire_samurai/rig/rig.json")) as Dictionary)["anims"] as Dictionary
@@ -334,7 +334,7 @@ func _initialize() -> void:
 			fits2 = road2.size() > 1 and absf(float((road2[-1] as Array)[0]) - dur2) < 0.02 and is_zero_approx(float((road2[-1] as Array)[1])) and dur2 <= act2 + 0.45
 		chk("%s: its clip fits its action (0.85 s + the blow's delay, its stayMs on the spot, or its road)" % sid2, fits2)
 	var body2: Dictionary = dm.call("get_skill", "sk_karma_body") as Dictionary
-	chk("Undying Flame Body: its clip is as long as its action (850 ms + windupMs - 600)", absf(float((rig2["skill_body"] as Dictionary)["duration"]) * 1000.0 - float(int(body2["windupMs"]) + 250)) < 1.0 and KarmaVfx.has_vfx(str(body2["vfxId"])))
+	chk("Oni Possession: its clip is as long as its action (850 ms + windupMs - 600)", absf(float((rig2["skill_body"] as Dictionary)["duration"]) * 1000.0 - float(int(body2["windupMs"]) + 250)) < 1.0 and KarmaVfx.has_vfx(str(body2["vfxId"])))
 	var exe: Dictionary = dm.call("get_skill", "sk_hellfire_execute") as Dictionary
 	var exe_clip: float = float((rig2[str(exe["anim"])] as Dictionary)["duration"]) * 1000.0
 	chk("Yama's Slash: its own clip lasts executeStayMs and the blow lands inside it", str(exe["anim"]) == "skill_execute" and str(exe.get("motion", "")) == "execute" and absf(exe_clip - float(exe["executeStayMs"])) < 1.0 and int(exe["impactMs"]) < int(exe["executeStayMs"]))
@@ -349,12 +349,12 @@ func _initialize() -> void:
 	bus.connect("karma_reflect", func(dmg: int) -> void: reflects.append(dmg))
 	fresh()
 	var none: int = fsm.karma.on_parry(fsm)
-	chk("a parry without Undying Flame Body reflects nothing and announces nothing", none == 0 and reflects.is_empty())
+	chk("a parry without Oni Possession reflects nothing and announces nothing", none == 0 and reflects.is_empty())
 	fsm.karma.body_turns = 2
 	var refl: int = fsm.karma.on_parry(fsm)
-	chk("a parry under Undying Flame Body reflects fire and announces it with the damage", refl > 0 and reflects.size() == 1 and int(reflects[0]) == refl)
+	chk("a parry under Oni Possession reflects fire and announces it with the damage", refl > 0 and reflects.size() == 1 and int(reflects[0]) == refl)
 
-	# --- the oni head of Undying Flame Body
+	# --- the oni head of Oni Possession
 	var act: UnitActor = (load("res://scenes/battle/UnitActor.tscn") as PackedScene).instantiate() as UnitActor if ResourceLoader.exists("res://scenes/battle/UnitActor.tscn") else UnitActor.new()
 	root.add_child(act)
 	act.setup_unit("hero_hellfire_samurai", true)
@@ -368,7 +368,7 @@ func _initialize() -> void:
 	oni.set_on(act, false, false)
 	chk("without the buff he wears his own head", oni_rig.sprite("head").texture == own and oni_rig.sprite("ponytail").visible and OniHead.sheet(act, shade) == shade)
 	oni.set_on(act, true, false)
-	chk("under Undying Flame Body he wears the oni head, no ponytail, the fire on it", oni_rig.sprite("head").texture.resource_path == OniHead.PICTURE and not oni_rig.sprite("ponytail").visible and oni._fire.size() == 1)
+	chk("under Oni Possession he wears the oni head, no ponytail, the fire on it", oni_rig.sprite("head").texture.resource_path == OniHead.PICTURE and not oni_rig.sprite("ponytail").visible and oni._fire.size() == 1)
 	act.set_pose("skill_chain")
 	await process_frame
 	chk("a skill keeps it, and the sheets of his picture have it too", oni_rig.sprite("head").texture.resource_path == OniHead.PICTURE and OniHead.sheet(act, shade) == shade + "_oni")

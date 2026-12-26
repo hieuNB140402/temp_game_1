@@ -48,6 +48,11 @@ static func rename_gear(v: Variant) -> Variant:
 	return v
 
 
+## A save from before the tutorial belongs to someone who knows the game: he is not taught, only the settings offer it.
+static func no_tutorial(data: Dictionary) -> void:
+	if not data.has("tutorial"): data["tutorial"] = {"step": "DONE", "gift": true, "sword": "", "seen": ["SHOP", "QUESTS", "ARCHIVE", "UPGRADE"]}
+
+
 ## A save from before Aldric's free skills became the three of Tempo Ram's branch keeps the two he had for nothing (once: the mark says it is done).
 static func keep_old_starters(data: Dictionary) -> void:
 	var mig: Dictionary = data.get("migrations", {}) as Dictionary

@@ -96,8 +96,8 @@ func test_tower() -> void:
 		var tw: Array[Dictionary] = TrialRun.tower(wk)
 		elites[str(tw[4]["enemyId"])] = true
 		if str(tw[9]["enemyId"]) != "enemy_veyrath": foes_ok = false
-		for d: Dictionary in tw: if str(d["role"]) == "NORMAL" and not str(d["enemyId"]) in ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor", "enemy_eclipsed_knight", "enemy_sunpiercer", "enemy_bloodmail"]: foes_ok = false
-	chk("the 2026-12-21 pools: floor 10 is Veyrath alone every week, the normal floors the nine B enemies", foes_ok)
+		for d: Dictionary in tw: if str(d["role"]) == "NORMAL" and not str(d["enemyId"]) in ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor", "enemy_gravelayer", "enemy_pyre_eater", "enemy_welltaster", "enemy_eclipsed_knight", "enemy_sunpiercer", "enemy_bloodmail", "enemy_half_given"]: foes_ok = false
+	chk("the 2026-12-21 pools: floor 10 is Veyrath alone every week, the normal floors the thirteen B enemies", foes_ok)
 	chk("floor 5 takes Malvok or Vaelor, turn and turn about by week", elites.size() == 2 and elites.keys().all(func(e: Variant) -> bool: return str(e) in ["enemy_malvok", "enemy_vaelor"]) and str(TrialRun.tower(w)[4]["enemyId"]) != str(TrialRun.tower(w + 1)[4]["enemyId"]))
 	test_scales(a)
 	var fx: RunEffects = RunEffects.build([], {}, "NONE", TrialRun.effects(1, w))
@@ -118,7 +118,7 @@ func test_scales(a: Array[Dictionary]) -> void:
 	for f: int in range(1, 11):
 		var d: Dictionary = a[f - 1]
 		var st: Dictionary = all[ModeScale.stage_index(str(refs[f - 1]))] as Dictionary
-		var nd: Dictionary = ModeScale.role_node(st, str(d["role"]))
+		var nd: Dictionary = ModeScale.pack(ModeScale.role_node(st, str(d["role"])))
 		if not (is_equal_approx(float(d["hpScale"]), snappedf(float(nd["hpScale"]) * mult, 0.01)) and is_equal_approx(float(d["atkScale"]), snappedf(float(nd["atkScale"]) * mult, 0.01))): good = false
 		if absf(float(d["statScale"]) - sqrt(float(d["hpScale"]) * float(d["atkScale"]))) > 0.02 * float(d["statScale"]): mean_ok = false
 		if not (TrialRun.node(f).has("hpScale") and TrialRun.node(f).has("atkScale") and is_equal_approx(float(TrialRun.node(f)["hpScale"]), float(d["hpScale"]))): snaps = false

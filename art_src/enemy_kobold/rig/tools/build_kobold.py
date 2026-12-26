@@ -32,6 +32,26 @@ EYES = ("eye_blink", "eye_hurt", "eye_stun", "eye_dead")
 FX_POINTS = {"chest": ["torso", (33.0, 31.0)], "head_top": ["head", (31.0, 4.0)], "mouth": ["head", (24.0, 16.0)],
              "hand": ["hand_back_fingers", (19.0, 33.0)]}
 
+# Cells the kit left empty under other parts: nothing shows of them at rest, but the background came through at the collar as the head and the collar moved
+# (2026-12-26). part: [(first col, row, a letter a cell)], letters in FILL_INK; every cell must lie under a part drawn later (`fill` checks).
+FILL = {
+    # the shirt goes on up under the collar's point (a hole of two rows); the neck inside the collar; the shoulder under the front arm
+    "torso": [(29, 28, "bccbg"), (29, 29, "abcbag"),
+              (28, 22, "kkkkkkkk"), (27, 23, "kkkkkkkddd"), (36, 24, "ddd"), (37, 25, "dro"), (38, 26, "rmo"), (39, 27, "rmo"), (39, 28, "dro")],
+    # the hood's hem goes down into the collar
+    "head": [(38, 21, "rdro"), (36, 22, "mrdrrdo"), (34, 23, "rmmrdrrdo"), (33, 24, "ooooooooo")],
+}
+FILL_INK = {"a": "503c36", "b": "554037", "c": "422d27", "g": "b8854a", "k": "26181e", "o": "1d1217", "d": "55252b", "r": "622a2d", "m": "733333"}
+
+
+def fill(name: str, a: np.ndarray, above: np.ndarray) -> None:
+    """Draws FILL[name] into the part's 64 x 64 picture; `above`: what the parts over it cover at rest."""
+    for x0, y, cells in FILL.get(name, []):
+        for i, c in enumerate(cells):
+            if a[y, x0 + i, 3] > 0: continue
+            assert above[y, x0 + i], f"{name}: the cell {(x0 + i, y)} would show at rest"
+            a[y, x0 + i] = (*bytes.fromhex(FILL_INK[c]), 255)
+
 
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
@@ -72,6 +92,12 @@ def main() -> None:
     def add(name: str, bone: str, png: Path, parent: str) -> None:
         a = np.asarray(Image.open(png).convert("RGBA")).copy()
         a[..., 3] = np.where(a[..., 3] > 128, 255, 0)
+        above = np.zeros((64, 64), bool)
+        after = [s["name"] for s in slots]
+        for n in after[after.index(name) + 1:] if name in FILL else []:
+            q = SRC / "parts_aligned_64x64" / f"{n}.png"
+            if q.exists() and not n.startswith("staff"): above |= np.asarray(Image.open(q).convert("RGBA"))[..., 3] > 128
+        fill(name, a, above)
         ys, xs = np.nonzero(a[..., 3])
         y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
         Image.fromarray(a[y0:y1, x0:x1], "RGBA").resize(((x1 - x0) * G, (y1 - y0) * G), Image.NEAREST).save(OUT / f"{name}.png")

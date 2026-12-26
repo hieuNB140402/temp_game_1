@@ -1,7 +1,7 @@
 extends SceneTree
 ## Malvok's two passives in a real battle, for review: godot --path <proj> --resolution 540x960 --fixed-fps 30 -s malvok_passives_shot.gd -- <out dir> [scene...]
 ##   rust      one Bleed stack already on the hero; his Dash then Cleave both land (stack 2, stack 3: the burst and Rust); next turn the
-##             hero's Tàn Tro Hấp Thụ heals, halved
+##             hero's Phệ Hỏa Hồi Nguyên heals, halved
 ##   carapace  his Cleave, dodged: he braces (glowing spines, the call); next turn the hero's Khai Mở: A Tu La Giới glances off them
 ## Every frame is saved to <out>/<scene>/f_###.png.
 
@@ -89,7 +89,7 @@ func _scene(out: String, spec: Array) -> void:
 		if st == BattleFSM.State.PLAYER_DECISION and phase == 0 and tapped.size() > 0:   # his turn is over: the hero acts again
 			phase = 1
 			fsm.player_ap = 9
-			if name == "rust": fsm.karma.stacks = 3   # Nghiệp Hỏa for Tàn Tro Hấp Thụ to draw in: its heal
+			if name == "rust": fsm.karma.stacks = 3   # Nghiệp Hỏa for Phệ Hỏa Hồi Nguyên to draw in: its heal
 			print("  second action ", spec[3], " ok ", fsm.submit_player_action(str(spec[3])), " braced ", fsm.passives.braced, " at ", f)
 			continue
 		if phase == 1 and st == BattleFSM.State.ENEMY_TELEGRAPH: break

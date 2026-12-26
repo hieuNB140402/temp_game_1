@@ -8,7 +8,7 @@ ultimate_gather: Yama's Slash gathers its power. Three breaths, as the picture h
 action, the cue starts at START, its "delayMs" in data/audio.json): each one drags more fire in, deeper and nearer than the last, the armour starts to tremble, and at 1.45 s, when the thumb
 breaks the scabbard, all of it is swallowed at once: silence until the cut. Dry; nothing rings, nothing falls in pitch.
 
-pyre_*: Heavenfire Pyre (sk_karma_pyre), a sound for each thing the picture shows, no blade in any of them. The blow of each lies `at` seconds into its file, so its "delayMs"
+pyre_*: Heavenfire Descent (sk_karma_pyre), a sound for each thing the picture shows, no blade in any of them. The blow of each lies `at` seconds into its file, so its "delayMs"
 is the picture's beat less that: pyre_torch (the sword lit, 0.21), pyre_plant (driven into the stones, 0.40), pyre_crack (the crack runs to the enemy, 0.40 to 0.54),
 pyre_burst1..4 (the four pillars, 0.54 0.66 0.78 0.90, each deeper and larger), pyre_sky (the air drawn up, then the fire out of the sky, 1.08)."""
 import sys

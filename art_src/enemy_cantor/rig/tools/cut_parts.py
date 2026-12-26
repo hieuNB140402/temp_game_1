@@ -104,6 +104,12 @@ UNDER = [("staff", [(10, 27), (13, 27), (15, 34), (12, 34)]), ("arm_hand", [(14,
          ("shin_l", [(28, 48), (33, 48), (33, 56), (28, 56)]), ("shin_r", [(40, 48), (45, 48), (45, 56), (40, 56)]), ("pad_l", [(24, 21), (30, 21), (30, 26), (25, 26)]), ("pad_r", [(38, 21), (44, 21), (44, 26), (39, 26)])]
 
 
+# the staff arm's joints: a round end inside the next part, so that no background shows when it bends (row: first cell, tones; "#" outline, "d" leather)
+CAPS = {"arm_upper": {27: (22, "d"), 28: (19, "##"), 29: (18, "#dd"), 30: (18, "#dd"), 31: (18, "#dd"), 32: (19, "##")},     # the elbow, and the cell the shoulder plate leaves bare
+        "arm_fore": {28: (14, "##"), 29: (13, "#dd"), 30: (13, "#dd"), 31: (13, "#dd"), 32: (15, "#")}}                     # the wrist, up into the fist
+CAP_TONES = {"#": (13, 10, 20), "d": (29, 21, 37)}
+
+
 def mask(poly: list) -> np.ndarray:
     im = Image.new("1", (N * 10, N * 10)); ImageDraw.Draw(im).polygon([(x * 10, y * 10) for x, y in poly], fill=1)
     return np.asarray(im)[5::10, 5::10]
@@ -142,6 +148,10 @@ def cut(src: Path) -> tuple:
         if n.startswith("foot"): front |= A[..., 3] > 0
         for y, x in np.argwhere(mask(poly) & ~m & front):
             q = own[(np.abs(own - (y, x)) * (1.0, wx)).sum(1).argmin()]; p[y, x] = p[q[0], q[1]]
+    for n, rows in CAPS.items():
+        for y, (x0, tones) in rows.items():
+            for x, c in enumerate(tones, x0):
+                if parts[n][y, x, 3] == 0: parts[n][y, x] = (*CAP_TONES[c], 255)
     return A, B, parts, pal
 
 

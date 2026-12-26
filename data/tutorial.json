@@ -1,0 +1,17 @@
+{
+ "_doc": "The teaching fight of a new player (scenes/tutorial/TutorialCoach.gd): Aldric against one Gargoyle who cannot win. `steps` in order. turn HERO: only `press` can be pressed (skill ids, SKILLS for any card, EXECUTE), `light` stays lit beside it (ap, break). turn FOE: `attack` comes; with `stop` the fight halts just before the blow until `press` is pressed; `red`: it cannot be parried; `alone`: at full speed, it comes again until every blow is answered, and after `help` failures the fight halts for it. `after`: the line that stays while the fight goes on. hpPerAtk: his HP in blows of the hero; maxBreak: his gauge; breakAt: how full it stands at least before the blow that breaks him.",
+ "fight": {
+  "hero": "hero_aldric_veyr", "skills": ["sk_aldric_ram", "sk_aldric_combo", "sk_aldric_quake"], "enemy": "enemy_gargoyle", "atkScale": 0.7,
+  "hpPerAtk": 16.0, "maxBreak": 300, "breakAt": 0.72, "help": 2,
+  "steps": [
+   {"id": "strike", "turn": "HERO", "press": ["sk_aldric_basic"], "light": ["ap"], "text": "Strike. Every Iron Cut gives 1 AP."},
+   {"id": "parry", "turn": "FOE", "attack": "atk_gargoyle_thrust", "stop": true, "press": ["PARRY"], "text": "Gold light: PARRY as the blade lands.", "after": "Parry every blow and you strike back."},
+   {"id": "skill", "turn": "HERO", "press": ["sk_aldric_ram"], "light": ["ap"], "text": "Skills cost AP. Try this one."},
+   {"id": "dodge", "turn": "FOE", "attack": "atk_gargoyle_thrust", "red": true, "stop": true, "press": ["DODGE"], "text": "Red light cannot be parried: DODGE."},
+   {"id": "break", "turn": "HERO", "press": ["sk_aldric_combo"], "light": ["break"], "text": "Heavy blows fill his Break bar."},
+   {"id": "alone", "turn": "FOE", "attack": "atk_gargoyle_combo", "alone": true, "press": ["PARRY", "DODGE"], "text": "Two blows. Now on your own.", "again": "Wait for the light, then press."},
+   {"id": "stagger", "turn": "HERO", "press": ["SKILLS"], "light": ["break"], "breaks": true, "text": "One more skill fills the Break bar."},
+   {"id": "execute", "turn": "HERO", "press": ["EXECUTE"], "text": "He is stunned. End it."}
+  ]
+ }
+}

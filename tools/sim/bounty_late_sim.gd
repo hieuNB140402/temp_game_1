@@ -40,7 +40,7 @@ func _fight(stage: Dictionary, node: Dictionary, sigma: float) -> Dictionary:
 					tapped = fsm.hit_index
 					offset = _gauss(sigma)
 					act = "PARRY" if bool(hit.get("canParry", true)) and not dodge_only else "DODGE"
-				if float(fsm._state_elapsed_ms) >= float(hit.get("impactTimeMs", 0)) + offset and offset > -9999.0:
+				if float(fsm._state_elapsed_ms) >= float(hit.get("impactTimeMs", 0)) + float(TimingController.AIM_MS[act]) + offset and offset > -9999.0:
 					fsm.submit_defense_tap(act)
 					offset = -99999.0
 		else:

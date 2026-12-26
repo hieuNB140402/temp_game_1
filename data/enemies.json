@@ -1332,6 +1332,7 @@
                   "id": "res://assets/sprites/vfx/enemy_lantern_warlock/gate_crater",
                   "at": "hero_home",
                   "t": 0.12,
+                  "stays": true,
                   "px": 4.96,
                   "behind": true
                 },
@@ -1340,7 +1341,8 @@
                     14,
                     0.28
                   ],
-                  "t": 0.12
+                  "t": 0.12,
+                  "stays": true
                 },
                 {
                   "shake": [
@@ -1441,6 +1443,7 @@
                   "id": "res://assets/sprites/vfx/enemy_lantern_warlock/gate_crater",
                   "at": "hero_home",
                   "t": 0.12,
+                  "stays": true,
                   "px": 4.96,
                   "behind": true
                 },
@@ -1449,7 +1452,8 @@
                     14,
                     0.28
                   ],
-                  "t": 0.12
+                  "t": 0.12,
+                  "stays": true
                 },
                 {
                   "shake": [
@@ -1652,6 +1656,7 @@
                   "id": "res://assets/sprites/vfx/enemy_eclipsed_knight/slam_stones",
                   "at": "slam",
                   "t": 0.06,
+                  "stays": true,
                   "px": 4.96
                 },
                 {
@@ -1795,6 +1800,7 @@
                   "id": "res://assets/sprites/vfx/enemy_eclipsed_knight/rake_stone",
                   "at": "palm",
                   "t": 0.07,
+                  "stays": true,
                   "px": 4.96
                 },
                 {
@@ -5853,6 +5859,1817 @@
       ]
     },
     {
+      "id": "enemy_gravelayer",
+      "name": "Gravelayer",
+      "tier": "NORMAL",
+      "rank": "B",
+      "baseStats": {
+        "maxHp": 250,
+        "attack": 36,
+        "defense": 12,
+        "maxBreakGauge": 90
+      },
+      "phase2ThresholdHpRatio": 0.0,
+      "attacks": [
+        {
+          "id": "atk_gravelayer_rest",
+          "name": "Lay to Rest",
+          "intentIcon": "HEAVY",
+          "phase": 1,
+          "weight": 20,
+          "reach": 268,
+          "hits": [
+            {
+              "telegraphCueMs": 900,
+              "impactTimeMs": 1620,
+              "damageMultiplier": 1.2,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_rest_1",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_gravelayer/fist_dust",
+                  "at": "base",
+                  "t": -1.36,
+                  "px": 4.96
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_gravelayer/land",
+                  "at": "base",
+                  "t": -0.96,
+                  "px": 4.96
+                },
+                {
+                  "shake": [
+                    12,
+                    0.2
+                  ],
+                  "t": -0.96
+                },
+                {
+                  "flare": "9beefc",
+                  "at": "fist_far",
+                  "t": -0.4,
+                  "size": 90
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_gravelayer/rest_fall",
+                  "at": "base",
+                  "t": -0.16,
+                  "px": 4.96
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_gravelayer/rest_back",
+                  "at": "hero_home",
+                  "t": 0.045,
+                  "px": 4.96,
+                  "behind": true,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_gravelayer/rest_front",
+                  "at": "hero_home",
+                  "t": 0.045,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    17,
+                    0.28
+                  ],
+                  "t": 0.045,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_gravelayer/rest_hit",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT"
+                },
+                {
+                  "shake": [
+                    6,
+                    0.12
+                  ],
+                  "t": 0.48,
+                  "stays": true
+                }
+              ],
+              "approach": "march",
+              "early": true,
+              "march": [
+                [
+                  -1.36,
+                  0.0
+                ],
+                [
+                  -0.96,
+                  1.0
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "atk_gravelayer_tamp",
+          "name": "Tamp the Earth",
+          "intentIcon": "COMBO_2",
+          "phase": 1,
+          "weight": 20,
+          "reach": 262,
+          "hits": [
+            {
+              "telegraphCueMs": 700,
+              "impactTimeMs": 1440,
+              "damageMultiplier": 0.55,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_tamp_1",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_gravelayer/fist_dust",
+                  "at": "base",
+                  "t": -1.2,
+                  "px": 4.96
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_gravelayer/land",
+                  "at": "base",
+                  "t": -0.86,
+                  "px": 4.96
+                },
+                {
+                  "shake": [
+                    8,
+                    0.15
+                  ],
+                  "t": -0.86
+                },
+                {
+                  "flare": "9beefc",
+                  "at": "fist_near",
+                  "t": -0.34,
+                  "size": 80
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_gravelayer/tamp_fall_1",
+                  "at": "base",
+                  "t": -0.14,
+                  "px": 4.96
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_gravelayer/tamp_1_back",
+                  "at": "hero_home",
+                  "t": 0.03,
+                  "px": 4.96,
+                  "behind": true,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_gravelayer/tamp_1_front",
+                  "at": "hero_home",
+                  "t": 0.03,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    10,
+                    0.18
+                  ],
+                  "t": 0.03,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_gravelayer/tamp_hit",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT"
+                }
+              ],
+              "approach": "march",
+              "early": true,
+              "march": [
+                [
+                  -1.2,
+                  0.0
+                ],
+                [
+                  -0.86,
+                  1.0
+                ]
+              ]
+            },
+            {
+              "telegraphCueMs": 1780,
+              "impactTimeMs": 2200,
+              "damageMultiplier": 0.7,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_tamp_2",
+              "fx": [
+                {
+                  "flare": "9beefc",
+                  "at": "fist_far",
+                  "t": -0.21,
+                  "size": 95
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_gravelayer/tamp_fall_2",
+                  "at": "base",
+                  "t": -0.14,
+                  "px": 4.96
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_gravelayer/tamp_2_back",
+                  "at": "hero_home",
+                  "t": 0.03,
+                  "px": 4.96,
+                  "behind": true,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_gravelayer/tamp_2_front",
+                  "at": "hero_home",
+                  "t": 0.03,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    19,
+                    0.3
+                  ],
+                  "t": 0.03,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_gravelayer/tamp_hit",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT"
+                },
+                {
+                  "shake": [
+                    6,
+                    0.12
+                  ],
+                  "t": 0.48,
+                  "stays": true
+                }
+              ],
+              "approach": "none"
+            }
+          ]
+        },
+        {
+          "id": "atk_gravelayer_stone",
+          "name": "Headstone",
+          "intentIcon": "SNIPE",
+          "phase": 1,
+          "weight": 20,
+          "approach": "none",
+          "hits": [
+            {
+              "telegraphCueMs": 900,
+              "impactTimeMs": 1770,
+              "damageMultiplier": 1.1,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_stone_1",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_gravelayer/stone_hole_back",
+                  "at": "base",
+                  "t": -1.4,
+                  "px": 4.96,
+                  "behind": "enemy"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_gravelayer/stone_held",
+                  "at": "base",
+                  "t": -1.4,
+                  "px": 4.96
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_gravelayer/stone_hole_front",
+                  "at": "base",
+                  "t": -1.4,
+                  "px": 4.96
+                },
+                {
+                  "shake": [
+                    8,
+                    0.15
+                  ],
+                  "t": -1.4
+                },
+                {
+                  "shake": [
+                    5,
+                    0.12
+                  ],
+                  "t": -1.06
+                },
+                {
+                  "flare": "9beefc",
+                  "at": "head_top",
+                  "dy": -90,
+                  "t": -0.62,
+                  "size": 90
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_gravelayer/stone_fly",
+                  "at": "base",
+                  "t": -0.42,
+                  "px": 4.96,
+                  "dx": -169.0,
+                  "dy": -370.7,
+                  "to": "hero_chest",
+                  "travel": 0.42,
+                  "arc": 46,
+                  "loop": true,
+                  "life": 0.42,
+                  "until": "defence"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_gravelayer/stone_bite",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "until": "defence"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_gravelayer/stone_burst",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT"
+                },
+                {
+                  "event": "stone_break",
+                  "t": 0.0,
+                  "on": "HIT"
+                },
+                {
+                  "event": "stone_split",
+                  "t": 0.0,
+                  "on": "PARRY"
+                },
+                {
+                  "event": "stone_past_by",
+                  "t": 0.0,
+                  "on": "DODGE"
+                },
+                {
+                  "shake": [
+                    15,
+                    0.25
+                  ],
+                  "t": 0.0,
+                  "on": "HIT"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_gravelayer/stone_cut",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "PARRY"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_gravelayer/stone_past",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "DODGE",
+                  "dy": -190
+                },
+                {
+                  "shake": [
+                    9,
+                    0.18
+                  ],
+                  "t": 0.13,
+                  "on": "DODGE"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enemy_pyre_eater",
+      "name": "Pyre Eater",
+      "tier": "NORMAL",
+      "rank": "B",
+      "baseStats": {
+        "maxHp": 250,
+        "attack": 36,
+        "defense": 12,
+        "maxBreakGauge": 120
+      },
+      "phase2ThresholdHpRatio": 0.0,
+      "attacks": [
+        {
+          "id": "atk_pyre_leap",
+          "name": "Falling Pyre",
+          "intentIcon": "COMBO_2",
+          "phase": 1,
+          "weight": 20,
+          "reach": 146,
+          "hits": [
+            {
+              "telegraphCueMs": 850,
+              "impactTimeMs": 1400,
+              "damageMultiplier": 1.0,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_leap_1",
+              "approach": "march",
+              "early": true,
+              "march": [
+                [
+                  -1.05,
+                  0.0
+                ],
+                [
+                  -0.5,
+                  1.0
+                ]
+              ],
+              "fx": [
+                {
+                  "shake": [
+                    3,
+                    0.16
+                  ],
+                  "t": -1.36
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_pyre_eater/kick",
+                  "at": "base",
+                  "t": -1.17,
+                  "px": 4.96
+                },
+                {
+                  "shake": [
+                    9,
+                    0.16
+                  ],
+                  "t": -1.17
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_pyre_eater/leap_up",
+                  "at": "base",
+                  "t": -1.12,
+                  "px": 3.1
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_pyre_eater/doom",
+                  "at": "hero_home",
+                  "t": -1.0,
+                  "px": 4.96,
+                  "behind": true,
+                  "dy": 2
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_pyre_eater/leap_fall",
+                  "at": "hero_home",
+                  "t": -0.32,
+                  "px": 3.1,
+                  "dx": 146,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_pyre_eater/crash_back",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "dx": 18,
+                  "dy": 4,
+                  "behind": true,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_pyre_eater/crash_front",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "dx": 18,
+                  "dy": 4,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    24,
+                    0.42
+                  ],
+                  "t": 0.0,
+                  "stop": 0.07
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 2050,
+              "impactTimeMs": 2500,
+              "damageMultiplier": 0.8,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_leap_2",
+              "approach": "none",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_pyre_eater/seams",
+                  "at": "hero_home",
+                  "t": -0.58,
+                  "px": 4.96,
+                  "dx": 18,
+                  "dy": 4,
+                  "behind": true
+                },
+                {
+                  "shake": [
+                    5,
+                    0.5
+                  ],
+                  "t": -0.45
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_pyre_eater/pyres_back",
+                  "at": "hero_home",
+                  "t": -0.04,
+                  "px": 4.96,
+                  "dx": 18,
+                  "dy": 4,
+                  "behind": true,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_pyre_eater/pyres_front",
+                  "at": "hero_home",
+                  "t": -0.04,
+                  "px": 4.96,
+                  "dx": 18,
+                  "dy": 4,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    16,
+                    0.4
+                  ],
+                  "t": 0.0
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_pyre_eater/scorch",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "atk_pyre_breath",
+          "name": "Open Mouth",
+          "intentIcon": "COMBO_3",
+          "phase": 1,
+          "weight": 20,
+          "approach": "none",
+          "hits": [
+            {
+              "telegraphCueMs": 560,
+              "impactTimeMs": 1080,
+              "damageMultiplier": 0.6,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_breath_1",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_pyre_eater/draw_in",
+                  "at": "base",
+                  "t": -0.94,
+                  "px": 4.96
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_pyre_eater/stream_1",
+                  "at": "base",
+                  "t": -0.24,
+                  "px": 4.96,
+                  "behind": true,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_pyre_eater/root_1",
+                  "at": "base",
+                  "t": -0.24,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_pyre_eater/part_1",
+                  "at": "base",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    6,
+                    0.42
+                  ],
+                  "t": -0.14
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_pyre_eater/scorch",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "dy": 70,
+                  "on": "HIT"
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 1340,
+              "impactTimeMs": 1830,
+              "damageMultiplier": 0.6,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_breath_2",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_pyre_eater/stream_2",
+                  "at": "base",
+                  "t": -0.5,
+                  "px": 4.96,
+                  "behind": true,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_pyre_eater/root_2",
+                  "at": "base",
+                  "t": -0.5,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_pyre_eater/part_2",
+                  "at": "base",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    6,
+                    0.5
+                  ],
+                  "t": -0.4
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_pyre_eater/scorch",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT"
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 2630,
+              "impactTimeMs": 3190,
+              "damageMultiplier": 1.0,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_breath_3",
+              "fx": [
+                {
+                  "shake": [
+                    3,
+                    0.4
+                  ],
+                  "t": -0.72
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_pyre_eater/choke",
+                  "at": "base",
+                  "t": -0.84,
+                  "px": 4.96
+                },
+                {
+                  "dim": [
+                    0.45,
+                    0.2,
+                    0.14,
+                    0.1
+                  ],
+                  "t": -0.42
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_pyre_eater/stream_3",
+                  "at": "base",
+                  "t": -0.08,
+                  "px": 4.96,
+                  "behind": true,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_pyre_eater/root_3",
+                  "at": "base",
+                  "t": -0.08,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_pyre_eater/part_3",
+                  "at": "base",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    24,
+                    0.5
+                  ],
+                  "t": -0.02,
+                  "stop": 0.06
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_pyre_eater/scorch",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "atk_pyre_rake",
+          "name": "Rake the Coals",
+          "intentIcon": "COMBO_2",
+          "phase": 1,
+          "weight": 20,
+          "reach": 146,
+          "hits": [
+            {
+              "telegraphCueMs": 420,
+              "impactTimeMs": 900,
+              "damageMultiplier": 0.8,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_rake_1",
+              "approach": "march",
+              "early": true,
+              "march": [
+                [
+                  -0.46,
+                  0.0
+                ],
+                [
+                  -0.16,
+                  1.0
+                ]
+              ],
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_pyre_eater/dig",
+                  "at": "base",
+                  "t": -0.69,
+                  "px": 4.96,
+                  "dx": -136,
+                  "dy": 2
+                },
+                {
+                  "shake": [
+                    7,
+                    0.14
+                  ],
+                  "t": -0.69
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_pyre_eater/furrow",
+                  "at": "hero_home",
+                  "t": -0.46,
+                  "px": 4.96,
+                  "dy": 6,
+                  "behind": true,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_pyre_eater/spray",
+                  "at": "hero_home",
+                  "t": -0.46,
+                  "px": 4.96,
+                  "dy": 6,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    4,
+                    0.3
+                  ],
+                  "t": -0.42
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_pyre_eater/rip_back",
+                  "at": "hero_home",
+                  "t": -0.1,
+                  "px": 4.96,
+                  "dy": 4,
+                  "behind": true,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_pyre_eater/rip_front",
+                  "at": "hero_home",
+                  "t": -0.1,
+                  "px": 4.96,
+                  "dy": 4,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_pyre_eater/embers",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "dy": 4,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    13,
+                    0.24
+                  ],
+                  "t": 0.0
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_pyre_eater/gash",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "dy": 20,
+                  "on": "HIT"
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 1130,
+              "impactTimeMs": 1620,
+              "damageMultiplier": 1.0,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_rake_2",
+              "approach": "none",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_pyre_eater/smite_back",
+                  "at": "hero_home",
+                  "t": -0.1,
+                  "px": 4.96,
+                  "dy": 4,
+                  "behind": true,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_pyre_eater/smite_front",
+                  "at": "hero_home",
+                  "t": -0.1,
+                  "px": 4.96,
+                  "dy": 4,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    20,
+                    0.36
+                  ],
+                  "t": 0.0,
+                  "stop": 0.06
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_pyre_eater/gash",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "dy": 30,
+                  "flip": true,
+                  "on": "HIT"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enemy_welltaster",
+      "name": "Welltaster",
+      "tier": "NORMAL",
+      "rank": "B",
+      "baseStats": {
+        "maxHp": 250,
+        "attack": 36,
+        "defense": 12,
+        "maxBreakGauge": 120
+      },
+      "phase2ThresholdHpRatio": 0.0,
+      "attacks": [
+        {
+          "id": "atk_welltaster_sip",
+          "name": "A Sip",
+          "intentIcon": "COMBO_2",
+          "phase": 1,
+          "weight": 20,
+          "reach": 222,
+          "hits": [
+            {
+              "telegraphCueMs": 760,
+              "impactTimeMs": 1410,
+              "damageMultiplier": 0.7,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_sip_1",
+              "fx": [
+                {
+                  "flare": "8aec54",
+                  "at": "palm",
+                  "t": -0.98,
+                  "size": 90
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_welltaster/gust",
+                  "at": "base",
+                  "t": -0.47,
+                  "px": 3.31
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_welltaster/gust",
+                  "at": "base",
+                  "t": 0.0,
+                  "px": 3.31,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_welltaster/sip_skim",
+                  "at": "hero_home",
+                  "t": -0.42,
+                  "px": 4.96
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_welltaster/sip_rise",
+                  "at": "hero_home",
+                  "t": -0.1,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_welltaster/sip_hit",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT"
+                },
+                {
+                  "shake": [
+                    9,
+                    0.16
+                  ],
+                  "t": 0.0,
+                  "on": "HIT"
+                }
+              ],
+              "approach": "march",
+              "early": true,
+              "march": [
+                [
+                  -0.52,
+                  0.0
+                ],
+                [
+                  -0.45,
+                  0.16
+                ],
+                [
+                  -0.24,
+                  0.88
+                ],
+                [
+                  -0.13,
+                  1.0
+                ]
+              ]
+            },
+            {
+              "telegraphCueMs": 1830,
+              "impactTimeMs": 2230,
+              "damageMultiplier": 0.9,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_sip_2",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_welltaster/sip_draw",
+                  "at": "palm",
+                  "t": -0.36,
+                  "px": 4.96
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_welltaster/sip_back",
+                  "at": "hero_home",
+                  "t": -0.02,
+                  "px": 4.96,
+                  "behind": true,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_welltaster/sip_front",
+                  "at": "hero_home",
+                  "t": -0.02,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    14,
+                    0.24
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                }
+              ],
+              "approach": "none"
+            }
+          ]
+        },
+        {
+          "id": "atk_welltaster_rope",
+          "name": "The Well Rope",
+          "intentIcon": "COMBO_2",
+          "phase": 1,
+          "weight": 20,
+          "approach": "none",
+          "hits": [
+            {
+              "telegraphCueMs": 820,
+              "impactTimeMs": 1510,
+              "damageMultiplier": 0.7,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_rope_1",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_welltaster/rope_1",
+                  "at": "base",
+                  "t": -1.3,
+                  "px": 3.31,
+                  "stays": true,
+                  "until": "stagger",
+                  "behind": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_welltaster/rope_1_front",
+                  "at": "base",
+                  "t": -1.3,
+                  "px": 3.31,
+                  "stays": true,
+                  "until": "stagger",
+                  "behind": "enemy"
+                },
+                {
+                  "flare": "8aec54",
+                  "at": "tail_tip",
+                  "t": -1.4000000000000001,
+                  "size": 80
+                },
+                {
+                  "shake": [
+                    4,
+                    0.3
+                  ],
+                  "t": -0.5
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_welltaster/rope_hook",
+                  "at": "hero_ground",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT"
+                },
+                {
+                  "shake": [
+                    9,
+                    0.16
+                  ],
+                  "t": 0.0,
+                  "on": "HIT"
+                }
+              ],
+              "push": -40
+            },
+            {
+              "telegraphCueMs": 1930,
+              "impactTimeMs": 2330,
+              "damageMultiplier": 0.9,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_rope_2",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_welltaster/rope_2",
+                  "at": "base",
+                  "t": -0.6199999999999999,
+                  "px": 3.31,
+                  "stays": true,
+                  "until": "stagger",
+                  "behind": "enemy"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_welltaster/rope_slam_back",
+                  "at": "hero_home",
+                  "t": 0.02,
+                  "px": 4.96,
+                  "behind": true,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_welltaster/rope_slam",
+                  "at": "hero_home",
+                  "t": 0.02,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    14,
+                    0.24
+                  ],
+                  "t": 0.02,
+                  "stays": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "atk_welltaster_well",
+          "name": "The Bottom of the Well",
+          "intentIcon": "COMBO_3",
+          "phase": 1,
+          "weight": 20,
+          "approach": "none",
+          "hits": [
+            {
+              "telegraphCueMs": 860,
+              "impactTimeMs": 1560,
+              "damageMultiplier": 0.55,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_well_1",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_welltaster/gust",
+                  "at": "base",
+                  "t": -1.0,
+                  "px": 3.31
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_welltaster/well_wind",
+                  "at": "chest",
+                  "t": -0.27,
+                  "px": 4.96,
+                  "to": "hero_chest",
+                  "travel": 0.27,
+                  "aim": true,
+                  "loop": true,
+                  "life": 0.27,
+                  "until": "defence"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_welltaster/well_struck",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT"
+                },
+                {
+                  "shake": [
+                    8,
+                    0.15
+                  ],
+                  "t": 0.0,
+                  "on": "HIT"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_welltaster/well_wind",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "dy": -190,
+                  "to": "hero_home",
+                  "to_dx": -330,
+                  "to_dy": -150,
+                  "travel": 0.18,
+                  "loop": true,
+                  "life": 0.18,
+                  "on": "DODGE",
+                  "behind": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_welltaster/well_struck",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "PARRY",
+                  "behind": true
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 1820,
+              "impactTimeMs": 2200,
+              "damageMultiplier": 0.55,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_well_2",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_welltaster/well_wind",
+                  "at": "chest",
+                  "t": -0.27,
+                  "px": 4.96,
+                  "to": "hero_chest",
+                  "travel": 0.27,
+                  "aim": true,
+                  "loop": true,
+                  "life": 0.27,
+                  "until": "defence"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_welltaster/well_struck",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT"
+                },
+                {
+                  "shake": [
+                    8,
+                    0.15
+                  ],
+                  "t": 0.0,
+                  "on": "HIT"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_welltaster/well_wind",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "dy": -190,
+                  "to": "hero_home",
+                  "to_dx": -330,
+                  "to_dy": -150,
+                  "travel": 0.18,
+                  "loop": true,
+                  "life": 0.18,
+                  "on": "DODGE",
+                  "behind": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_welltaster/well_struck",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "PARRY",
+                  "behind": true
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 2760,
+              "impactTimeMs": 3520,
+              "damageMultiplier": 1.0,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_well_3",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_welltaster/spill",
+                  "at": "palm",
+                  "t": -0.84,
+                  "px": 3.31,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_welltaster/well_back",
+                  "at": "hero_home",
+                  "t": -0.92,
+                  "px": 4.96,
+                  "behind": true,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_welltaster/well_front",
+                  "at": "hero_home",
+                  "t": -0.92,
+                  "px": 4.96,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_welltaster/well_over",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.96,
+                  "on": "HIT"
+                },
+                {
+                  "shake": [
+                    5,
+                    0.35
+                  ],
+                  "t": -0.8
+                },
+                {
+                  "shake": [
+                    4,
+                    0.3
+                  ],
+                  "t": -0.35
+                },
+                {
+                  "shake": [
+                    17,
+                    0.3
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enemy_half_given",
+      "name": "Half-Given",
+      "tier": "NORMAL",
+      "rank": "B",
+      "baseStats": {
+        "maxHp": 250,
+        "attack": 38,
+        "defense": 12,
+        "maxBreakGauge": 100
+      },
+      "phase2ThresholdHpRatio": 0.0,
+      "attacks": [
+        {
+          "id": "atk_half_loose",
+          "name": "Broken Loose",
+          "intentIcon": "COMBO_2",
+          "phase": 1,
+          "weight": 20,
+          "reach": 235,
+          "hits": [
+            {
+              "telegraphCueMs": 600,
+              "impactTimeMs": 1100,
+              "damageMultiplier": 0.8,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_loose_1",
+              "approach": "march",
+              "early": true,
+              "march": [
+                [
+                  -0.6000000000000001,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0
+                ]
+              ],
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_half_given/kick",
+                  "at": "base",
+                  "t": -0.6000000000000001,
+                  "px": 4.963
+                },
+                {
+                  "shake": [
+                    6,
+                    0.14
+                  ],
+                  "t": -0.6000000000000001
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_half_given/hew_back",
+                  "at": "hero_home",
+                  "t": -0.135,
+                  "px": 4.963,
+                  "behind": true,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_half_given/hew_front",
+                  "at": "hero_home",
+                  "t": -0.135,
+                  "px": 4.963,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    22,
+                    0.36
+                  ],
+                  "t": 0.0,
+                  "stop": 0.06
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_half_given/cloven",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.963,
+                  "dy": 10,
+                  "on": "HIT"
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 1380,
+              "impactTimeMs": 1800,
+              "damageMultiplier": 0.5,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_loose_2",
+              "approach": "none",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_half_given/rip_back",
+                  "at": "hero_home",
+                  "t": -0.14,
+                  "px": 4.963,
+                  "behind": true,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_half_given/rip_front",
+                  "at": "hero_home",
+                  "t": -0.14,
+                  "px": 4.963,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    15,
+                    0.26
+                  ],
+                  "t": 0.0,
+                  "stop": 0.05
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_half_given/ripped",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.963,
+                  "dy": 10,
+                  "on": "HIT"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "atk_half_blood",
+          "name": "Blood Stands Up",
+          "intentIcon": "COMBO_3",
+          "phase": 1,
+          "weight": 20,
+          "approach": "none",
+          "hits": [
+            {
+              "telegraphCueMs": 1020,
+              "impactTimeMs": 1500,
+              "damageMultiplier": 0.35,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_blood_1",
+              "fx": [
+                {
+                  "shake": [
+                    3,
+                    0.14
+                  ],
+                  "t": -0.7
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_half_given/fling_front",
+                  "at": "hero_home",
+                  "t": -0.74,
+                  "px": 4.963
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_half_given/pool",
+                  "at": "hero_home",
+                  "t": -0.5399999999999999,
+                  "px": 4.963,
+                  "behind": true,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_half_given/row1_back",
+                  "at": "hero_home",
+                  "t": -0.09,
+                  "px": 4.963,
+                  "behind": true,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_half_given/row1_front",
+                  "at": "hero_home",
+                  "t": -0.09,
+                  "px": 4.963,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    12,
+                    0.24
+                  ],
+                  "t": 0.0,
+                  "stop": 0.04
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_half_given/pierced",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.963,
+                  "dy": 20,
+                  "on": "HIT"
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 1720,
+              "impactTimeMs": 2140,
+              "damageMultiplier": 0.35,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_blood_2",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_half_given/row2_back",
+                  "at": "hero_home",
+                  "t": -0.09,
+                  "px": 4.963,
+                  "behind": true,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_half_given/row2_front",
+                  "at": "hero_home",
+                  "t": -0.09,
+                  "px": 4.963,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    12,
+                    0.24
+                  ],
+                  "t": 0.0,
+                  "stop": 0.04
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_half_given/pierced",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.963,
+                  "dy": 20,
+                  "flip": true,
+                  "on": "HIT"
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 2600,
+              "impactTimeMs": 3100,
+              "damageMultiplier": 0.6,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_blood_3",
+              "fx": [
+                {
+                  "dim": [
+                    0.34,
+                    0.24,
+                    0.1,
+                    0.2
+                  ],
+                  "t": -0.36
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_half_given/great_back",
+                  "at": "hero_home",
+                  "t": -0.09,
+                  "px": 4.963,
+                  "behind": true,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_half_given/great_front",
+                  "at": "hero_home",
+                  "t": -0.09,
+                  "px": 4.963,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    22,
+                    0.4
+                  ],
+                  "t": 0.0,
+                  "stop": 0.06
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_half_given/impaled",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.963,
+                  "dy": 10,
+                  "on": "HIT"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "atk_half_finish",
+          "name": "Finish It",
+          "intentIcon": "COMBO_3",
+          "phase": 1,
+          "weight": 20,
+          "approach": "none",
+          "hits": [
+            {
+              "telegraphCueMs": 620,
+              "impactTimeMs": 1100,
+              "damageMultiplier": 0.4,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_finish_1",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_half_given/door1_back",
+                  "at": "hero_home",
+                  "t": -0.46,
+                  "px": 4.963,
+                  "behind": true,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_half_given/door1_front",
+                  "at": "hero_home",
+                  "t": -0.46,
+                  "px": 4.963,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    14,
+                    0.24
+                  ],
+                  "t": 0.0,
+                  "stop": 0.05
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_half_given/run_through",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.963,
+                  "dy": 10,
+                  "on": "HIT"
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 1340,
+              "impactTimeMs": 1800,
+              "damageMultiplier": 0.4,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_finish_2",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_half_given/door2",
+                  "at": "hero_home",
+                  "t": -0.42,
+                  "px": 4.963,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    14,
+                    0.24
+                  ],
+                  "t": 0.0,
+                  "stop": 0.05
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_half_given/impaled",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.963,
+                  "dy": 0,
+                  "on": "HIT"
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 2280,
+              "impactTimeMs": 2800,
+              "damageMultiplier": 0.7,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_finish_3",
+              "fx": [
+                {
+                  "dim": [
+                    0.4,
+                    0.26,
+                    0.12,
+                    0.24
+                  ],
+                  "t": -0.42
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_half_given/door3",
+                  "at": "hero_home",
+                  "t": -0.5,
+                  "px": 4.963,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    24,
+                    0.42
+                  ],
+                  "t": 0.0,
+                  "stop": 0.06
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_half_given/severed",
+                  "at": "hero_chest",
+                  "t": 0.0,
+                  "px": 4.963,
+                  "dy": 10,
+                  "on": "HIT"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "enemy_azkarn",
       "name": "Azkarn",
       "title": "Keeper of the Dead Hour",
@@ -7304,6 +9121,2960 @@
                   "px": 4.96,
                   "on": "HIT",
                   "stays": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enemy_auremont",
+      "name": "Auremont",
+      "title": "The Sleepless King",
+      "tier": "BOSS",
+      "rank": "SS",
+      "baseStats": {
+        "maxHp": 816,
+        "attack": 52,
+        "defense": 24,
+        "maxBreakGauge": 200
+      },
+      "phase2ThresholdHpRatio": 0.5,
+      "attacks": [
+        {
+          "id": "atk_auremont_decree",
+          "name": "Royal Decree",
+          "intentIcon": "COMBO_3",
+          "phase": 1,
+          "weight": 26,
+          "hits": [
+            {
+              "telegraphCueMs": 1050,
+              "impactTimeMs": 1650,
+              "damageMultiplier": 0.45,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_decree_1",
+              "approach": "none",
+              "lateMs": 100,
+              "fx": [
+                {
+                  "dim": [
+                    0.45,
+                    0.4,
+                    3.3,
+                    0.6
+                  ],
+                  "t": -1.3,
+                  "sky": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/decree_floor_1",
+                  "at": "hero_home",
+                  "t": -1.15,
+                  "px": 4.963,
+                  "behind": true,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/decree_1",
+                  "at": "hero_home",
+                  "t": -1.15,
+                  "px": 4.963,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    16,
+                    0.24
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 1750,
+              "impactTimeMs": 2250,
+              "damageMultiplier": 0.5,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_decree_2",
+              "approach": "none",
+              "lateMs": 100,
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/decree_floor_2",
+                  "at": "hero_home",
+                  "t": -0.15,
+                  "px": 4.963,
+                  "behind": true,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/decree_2",
+                  "at": "hero_home",
+                  "t": -0.15,
+                  "px": 4.963,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    20,
+                    0.28
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 3100,
+              "impactTimeMs": 3700,
+              "damageMultiplier": 0.85,
+              "canParry": false,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_decree_3",
+              "approach": "none",
+              "lateMs": 100,
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/decree_floor_hold",
+                  "at": "hero_home",
+                  "t": -1.0,
+                  "px": 4.963,
+                  "behind": true,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/decree_hold",
+                  "at": "hero_home",
+                  "t": -1.0,
+                  "px": 4.963,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    4,
+                    0.5
+                  ],
+                  "t": -0.75,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/decree_floor_3",
+                  "at": "hero_home",
+                  "t": -0.3,
+                  "px": 4.963,
+                  "behind": true,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/decree_3",
+                  "at": "hero_home",
+                  "t": -0.3,
+                  "px": 4.963,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    34,
+                    0.55
+                  ],
+                  "t": 0.0,
+                  "stays": true,
+                  "stop": 0.06
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "atk_auremont_grasp",
+          "name": "The Hand That Holds the Sun",
+          "intentIcon": "COMBO_4",
+          "phase": 1,
+          "weight": 24,
+          "hits": [
+            {
+              "telegraphCueMs": 1050,
+              "impactTimeMs": 1650,
+              "damageMultiplier": 0.38,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_grasp_1",
+              "approach": "path",
+              "lateMs": 100,
+              "path": [
+                [
+                  -1.6,
+                  561.0
+                ],
+                [
+                  -1.0,
+                  561.0
+                ],
+                [
+                  -0.5,
+                  575.0
+                ],
+                [
+                  -0.4,
+                  537.0
+                ],
+                [
+                  -0.1,
+                  285.0
+                ],
+                [
+                  0.0,
+                  243.0
+                ],
+                [
+                  0.02,
+                  243.0
+                ],
+                [
+                  0.07,
+                  225.0
+                ],
+                [
+                  0.26,
+                  223.0
+                ],
+                [
+                  0.4,
+                  255.0
+                ],
+                [
+                  0.55,
+                  251.0
+                ],
+                [
+                  0.62,
+                  229.0
+                ]
+              ],
+              "early": true,
+              "fx": [
+                {
+                  "dim": [
+                    0.45,
+                    0.4,
+                    4.4,
+                    0.5
+                  ],
+                  "t": -1.15,
+                  "sky": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/grasp_1",
+                  "at": "hero_home",
+                  "t": -1.15,
+                  "px": 4.963,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/grasp_bite",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.963,
+                  "dx": 16,
+                  "dy": -150,
+                  "on": "HIT",
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    16,
+                    0.24
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 1700,
+              "impactTimeMs": 2200,
+              "damageMultiplier": 0.38,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_grasp_2",
+              "approach": "path",
+              "lateMs": 100,
+              "path": [
+                [
+                  -0.5,
+                  230.1
+                ],
+                [
+                  -0.48,
+                  225.0
+                ],
+                [
+                  -0.29,
+                  223.0
+                ],
+                [
+                  -0.15,
+                  255.0
+                ],
+                [
+                  0.0,
+                  251.0
+                ],
+                [
+                  0.02,
+                  251.0
+                ],
+                [
+                  0.07,
+                  229.0
+                ],
+                [
+                  0.22,
+                  229.0
+                ],
+                [
+                  0.38,
+                  245.0
+                ],
+                [
+                  0.48,
+                  245.0
+                ],
+                [
+                  0.6,
+                  215.0
+                ],
+                [
+                  0.67,
+                  201.0
+                ]
+              ],
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/grasp_2",
+                  "at": "hero_home",
+                  "t": -0.14,
+                  "px": 4.963,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/grasp_bite",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.963,
+                  "dx": 8,
+                  "dy": -214,
+                  "on": "HIT",
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    16,
+                    0.24
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 2250,
+              "impactTimeMs": 2800,
+              "damageMultiplier": 0.45,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_grasp_3",
+              "approach": "path",
+              "lateMs": 100,
+              "path": [
+                [
+                  -0.55,
+                  235.3
+                ],
+                [
+                  -0.53,
+                  229.0
+                ],
+                [
+                  -0.38,
+                  229.0
+                ],
+                [
+                  -0.22,
+                  245.0
+                ],
+                [
+                  -0.12,
+                  245.0
+                ],
+                [
+                  0.0,
+                  215.0
+                ],
+                [
+                  0.02,
+                  215.0
+                ],
+                [
+                  0.07,
+                  201.0
+                ],
+                [
+                  0.3,
+                  207.0
+                ],
+                [
+                  0.65,
+                  249.0
+                ],
+                [
+                  1.05,
+                  291.0
+                ],
+                [
+                  1.46,
+                  301.0
+                ],
+                [
+                  1.6,
+                  255.0
+                ],
+                [
+                  1.645,
+                  227.0
+                ]
+              ],
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/grasp_3",
+                  "at": "hero_home",
+                  "t": -0.2,
+                  "px": 4.963,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/grasp_bite",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.963,
+                  "dx": 12,
+                  "dy": -122,
+                  "on": "HIT",
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    20,
+                    0.28
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 3800,
+              "impactTimeMs": 4400,
+              "damageMultiplier": 0.9,
+              "canParry": false,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_grasp_4",
+              "approach": "path",
+              "lateMs": 100,
+              "path": [
+                [
+                  -1.55,
+                  205.0
+                ],
+                [
+                  -1.53,
+                  201.0
+                ],
+                [
+                  -1.3,
+                  207.0
+                ],
+                [
+                  -0.95,
+                  249.0
+                ],
+                [
+                  -0.55,
+                  291.0
+                ],
+                [
+                  -0.14,
+                  301.0
+                ],
+                [
+                  0.0,
+                  255.0
+                ],
+                [
+                  0.02,
+                  255.0
+                ],
+                [
+                  0.045,
+                  227.0
+                ],
+                [
+                  0.125,
+                  171.0
+                ],
+                [
+                  0.45,
+                  175.0
+                ],
+                [
+                  0.8,
+                  219.0
+                ]
+              ],
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/grasp_hold",
+                  "at": "hero_home",
+                  "t": -1.13,
+                  "px": 4.963,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    4,
+                    0.6
+                  ],
+                  "t": -0.8,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/grasp_4",
+                  "at": "hero_home",
+                  "t": -0.14,
+                  "px": 4.963,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/grasp_bite_big",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.963,
+                  "dx": -20,
+                  "dy": -145,
+                  "on": "HIT",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/grasp_floor",
+                  "at": "hero_home",
+                  "t": -0.05,
+                  "px": 4.963,
+                  "behind": true,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    34,
+                    0.55
+                  ],
+                  "t": 0.0,
+                  "stays": true,
+                  "stop": 0.06
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "atk_auremont_tribute",
+          "name": "Tribute",
+          "intentIcon": "COMBO_4",
+          "phase": 1,
+          "weight": 22,
+          "hits": [
+            {
+              "telegraphCueMs": 1050,
+              "impactTimeMs": 1650,
+              "damageMultiplier": 0.36,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_tribute_1",
+              "approach": "path",
+              "lateMs": 100,
+              "path": [
+                [
+                  -1.6,
+                  561.0
+                ],
+                [
+                  -1.56,
+                  561.0
+                ],
+                [
+                  -1.52,
+                  561.0
+                ],
+                [
+                  -1.481,
+                  561.0
+                ],
+                [
+                  -1.441,
+                  561.0
+                ],
+                [
+                  -1.401,
+                  561.0
+                ],
+                [
+                  -1.361,
+                  561.0
+                ],
+                [
+                  -1.321,
+                  561.0
+                ],
+                [
+                  -1.281,
+                  561.0
+                ],
+                [
+                  -1.242,
+                  561.0
+                ],
+                [
+                  -1.202,
+                  561.0
+                ],
+                [
+                  -1.162,
+                  561.0
+                ],
+                [
+                  -1.122,
+                  561.0
+                ],
+                [
+                  -1.082,
+                  561.0
+                ],
+                [
+                  -1.042,
+                  560.7
+                ],
+                [
+                  -1.003,
+                  559.4
+                ],
+                [
+                  -0.963,
+                  557.3
+                ],
+                [
+                  -0.923,
+                  554.5
+                ],
+                [
+                  -0.883,
+                  551.3
+                ],
+                [
+                  -0.843,
+                  547.8
+                ],
+                [
+                  -0.803,
+                  544.2
+                ],
+                [
+                  -0.764,
+                  540.5
+                ],
+                [
+                  -0.724,
+                  536.7
+                ],
+                [
+                  -0.684,
+                  533.0
+                ],
+                [
+                  -0.644,
+                  529.2
+                ],
+                [
+                  -0.604,
+                  525.4
+                ],
+                [
+                  -0.564,
+                  521.7
+                ],
+                [
+                  -0.525,
+                  517.9
+                ],
+                [
+                  -0.485,
+                  514.4
+                ],
+                [
+                  -0.445,
+                  511.6
+                ],
+                [
+                  -0.405,
+                  509.6
+                ],
+                [
+                  -0.365,
+                  508.2
+                ],
+                [
+                  -0.325,
+                  507.1
+                ],
+                [
+                  -0.286,
+                  506.3
+                ],
+                [
+                  -0.246,
+                  505.6
+                ],
+                [
+                  -0.206,
+                  505.3
+                ],
+                [
+                  -0.166,
+                  505.9
+                ],
+                [
+                  -0.126,
+                  507.5
+                ],
+                [
+                  -0.086,
+                  509.8
+                ],
+                [
+                  -0.047,
+                  512.4
+                ],
+                [
+                  -0.007,
+                  515.1
+                ],
+                [
+                  0.033,
+                  517.5
+                ],
+                [
+                  0.073,
+                  519.3
+                ],
+                [
+                  0.113,
+                  520.3
+                ],
+                [
+                  0.153,
+                  520.8
+                ],
+                [
+                  0.192,
+                  521.0
+                ],
+                [
+                  0.232,
+                  521.0
+                ],
+                [
+                  0.272,
+                  520.9
+                ],
+                [
+                  0.312,
+                  520.7
+                ],
+                [
+                  0.352,
+                  520.5
+                ],
+                [
+                  0.392,
+                  520.4
+                ],
+                [
+                  0.431,
+                  520.4
+                ],
+                [
+                  0.471,
+                  520.6
+                ],
+                [
+                  0.511,
+                  521.0
+                ],
+                [
+                  0.551,
+                  521.0
+                ],
+                [
+                  0.591,
+                  520.0
+                ],
+                [
+                  0.631,
+                  518.2
+                ],
+                [
+                  0.67,
+                  515.9
+                ],
+                [
+                  0.71,
+                  513.9
+                ],
+                [
+                  0.75,
+                  512.9
+                ]
+              ],
+              "drain": 0.4,
+              "drainEvent": "tribute_drain",
+              "early": true,
+              "fx": [
+                {
+                  "dim": [
+                    0.38,
+                    0.4,
+                    4.55,
+                    0.5
+                  ],
+                  "t": -1.1
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/tribute_open_1_b",
+                  "at": "hero_home",
+                  "t": -0.95,
+                  "px": 4.963,
+                  "behind": true,
+                  "until": "defence"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/tribute_open_1_f",
+                  "at": "hero_home",
+                  "t": -0.95,
+                  "px": 4.963,
+                  "until": "defence"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/tribute_hit_1_b",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.963,
+                  "behind": true,
+                  "on": "HIT",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/tribute_hit_1_f",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.963,
+                  "on": "HIT",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/tribute_parry_1_b",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.963,
+                  "behind": true,
+                  "on": "PARRY",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/tribute_parry_1_f",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.963,
+                  "on": "PARRY",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/tribute_dodge_1_b",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.963,
+                  "behind": true,
+                  "on": "DODGE",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/tribute_dodge_1_f",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.963,
+                  "on": "DODGE",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/tribute_river_1",
+                  "at": "hero_home",
+                  "t": 0.02,
+                  "px": 4.963,
+                  "on": "HIT",
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    17,
+                    0.25
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 1850,
+              "impactTimeMs": 2400,
+              "damageMultiplier": 0.4,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_tribute_2",
+              "approach": "path",
+              "lateMs": 100,
+              "path": [
+                [
+                  -0.7,
+                  518.3
+                ],
+                [
+                  -0.659,
+                  519.8
+                ],
+                [
+                  -0.619,
+                  520.6
+                ],
+                [
+                  -0.578,
+                  521.0
+                ],
+                [
+                  -0.537,
+                  521.0
+                ],
+                [
+                  -0.497,
+                  521.0
+                ],
+                [
+                  -0.456,
+                  520.8
+                ],
+                [
+                  -0.416,
+                  520.6
+                ],
+                [
+                  -0.375,
+                  520.4
+                ],
+                [
+                  -0.334,
+                  520.4
+                ],
+                [
+                  -0.294,
+                  520.5
+                ],
+                [
+                  -0.253,
+                  520.8
+                ],
+                [
+                  -0.212,
+                  521.0
+                ],
+                [
+                  -0.172,
+                  520.4
+                ],
+                [
+                  -0.131,
+                  518.8
+                ],
+                [
+                  -0.091,
+                  516.5
+                ],
+                [
+                  -0.05,
+                  514.3
+                ],
+                [
+                  -0.009,
+                  513.0
+                ],
+                [
+                  0.031,
+                  512.6
+                ],
+                [
+                  0.072,
+                  512.7
+                ],
+                [
+                  0.113,
+                  513.2
+                ],
+                [
+                  0.153,
+                  514.0
+                ],
+                [
+                  0.194,
+                  514.8
+                ],
+                [
+                  0.234,
+                  515.8
+                ],
+                [
+                  0.275,
+                  516.7
+                ],
+                [
+                  0.316,
+                  517.7
+                ],
+                [
+                  0.356,
+                  518.6
+                ],
+                [
+                  0.397,
+                  519.2
+                ],
+                [
+                  0.438,
+                  518.7
+                ],
+                [
+                  0.478,
+                  515.4
+                ],
+                [
+                  0.519,
+                  509.6
+                ],
+                [
+                  0.559,
+                  503.5
+                ],
+                [
+                  0.6,
+                  498.2
+                ]
+              ],
+              "drain": 0.4,
+              "drainEvent": "tribute_drain",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/tribute_open_2_b",
+                  "at": "hero_home",
+                  "t": -0.6,
+                  "px": 4.963,
+                  "behind": true,
+                  "until": "defence"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/tribute_open_2_f",
+                  "at": "hero_home",
+                  "t": -0.6,
+                  "px": 4.963,
+                  "until": "defence"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/tribute_hit_2_b",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.963,
+                  "behind": true,
+                  "on": "HIT",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/tribute_hit_2_f",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.963,
+                  "on": "HIT",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/tribute_parry_2_b",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.963,
+                  "behind": true,
+                  "on": "PARRY",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/tribute_parry_2_f",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.963,
+                  "on": "PARRY",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/tribute_dodge_2_b",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.963,
+                  "behind": true,
+                  "on": "DODGE",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/tribute_dodge_2_f",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.963,
+                  "on": "DODGE",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/tribute_river_2",
+                  "at": "hero_home",
+                  "t": 0.02,
+                  "px": 4.963,
+                  "on": "HIT",
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    17,
+                    0.25
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 2520,
+              "impactTimeMs": 3000,
+              "damageMultiplier": 0.45,
+              "canParry": false,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_tribute_3",
+              "approach": "path",
+              "lateMs": 100,
+              "path": [
+                [
+                  -0.55,
+                  512.6
+                ],
+                [
+                  -0.51,
+                  512.9
+                ],
+                [
+                  -0.47,
+                  513.5
+                ],
+                [
+                  -0.431,
+                  514.3
+                ],
+                [
+                  -0.391,
+                  515.2
+                ],
+                [
+                  -0.351,
+                  516.1
+                ],
+                [
+                  -0.311,
+                  517.1
+                ],
+                [
+                  -0.271,
+                  518.0
+                ],
+                [
+                  -0.231,
+                  518.8
+                ],
+                [
+                  -0.192,
+                  519.2
+                ],
+                [
+                  -0.152,
+                  518.1
+                ],
+                [
+                  -0.112,
+                  514.2
+                ],
+                [
+                  -0.072,
+                  508.2
+                ],
+                [
+                  -0.032,
+                  502.3
+                ],
+                [
+                  0.007,
+                  497.3
+                ],
+                [
+                  0.047,
+                  493.7
+                ],
+                [
+                  0.087,
+                  491.4
+                ],
+                [
+                  0.127,
+                  490.3
+                ],
+                [
+                  0.167,
+                  489.8
+                ],
+                [
+                  0.206,
+                  490.2
+                ],
+                [
+                  0.246,
+                  491.6
+                ],
+                [
+                  0.286,
+                  493.8
+                ],
+                [
+                  0.326,
+                  496.6
+                ],
+                [
+                  0.366,
+                  499.7
+                ],
+                [
+                  0.406,
+                  503.0
+                ],
+                [
+                  0.445,
+                  506.4
+                ],
+                [
+                  0.485,
+                  509.9
+                ],
+                [
+                  0.525,
+                  513.3
+                ],
+                [
+                  0.565,
+                  515.8
+                ],
+                [
+                  0.605,
+                  517.4
+                ],
+                [
+                  0.644,
+                  518.2
+                ],
+                [
+                  0.684,
+                  518.5
+                ],
+                [
+                  0.724,
+                  518.5
+                ],
+                [
+                  0.764,
+                  518.3
+                ],
+                [
+                  0.804,
+                  518.0
+                ],
+                [
+                  0.844,
+                  517.7
+                ],
+                [
+                  0.883,
+                  517.3
+                ],
+                [
+                  0.923,
+                  516.9
+                ],
+                [
+                  0.963,
+                  516.5
+                ],
+                [
+                  1.003,
+                  516.2
+                ],
+                [
+                  1.043,
+                  515.8
+                ],
+                [
+                  1.082,
+                  515.4
+                ],
+                [
+                  1.122,
+                  515.0
+                ],
+                [
+                  1.162,
+                  514.6
+                ],
+                [
+                  1.202,
+                  514.3
+                ],
+                [
+                  1.242,
+                  513.9
+                ],
+                [
+                  1.281,
+                  513.5
+                ],
+                [
+                  1.321,
+                  513.1
+                ],
+                [
+                  1.361,
+                  512.9
+                ],
+                [
+                  1.401,
+                  513.7
+                ],
+                [
+                  1.441,
+                  515.9
+                ],
+                [
+                  1.481,
+                  519.1
+                ],
+                [
+                  1.52,
+                  523.1
+                ],
+                [
+                  1.56,
+                  527.1
+                ],
+                [
+                  1.6,
+                  531.0
+                ]
+              ],
+              "drain": 0.4,
+              "drainEvent": "tribute_drain",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/tribute_open_3_b",
+                  "at": "hero_home",
+                  "t": -0.5,
+                  "px": 4.963,
+                  "behind": true,
+                  "until": "defence"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/tribute_open_3_f",
+                  "at": "hero_home",
+                  "t": -0.5,
+                  "px": 4.963,
+                  "until": "defence"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/tribute_hit_3_b",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.963,
+                  "behind": true,
+                  "on": "HIT",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/tribute_hit_3_f",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.963,
+                  "on": "HIT",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/tribute_parry_3_b",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.963,
+                  "behind": true,
+                  "on": "PARRY",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/tribute_parry_3_f",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.963,
+                  "on": "PARRY",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/tribute_dodge_3_b",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.963,
+                  "behind": true,
+                  "on": "DODGE",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/tribute_dodge_3_f",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.963,
+                  "on": "DODGE",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/tribute_river_3",
+                  "at": "hero_home",
+                  "t": 0.02,
+                  "px": 4.963,
+                  "on": "HIT",
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    17,
+                    0.25
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 3950,
+              "impactTimeMs": 4600,
+              "damageMultiplier": 0.85,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_tribute_4",
+              "approach": "path",
+              "lateMs": 100,
+              "path": [
+                [
+                  -1.55,
+                  493.5
+                ],
+                [
+                  -1.51,
+                  491.3
+                ],
+                [
+                  -1.47,
+                  490.2
+                ],
+                [
+                  -1.43,
+                  489.8
+                ],
+                [
+                  -1.39,
+                  490.3
+                ],
+                [
+                  -1.35,
+                  491.8
+                ],
+                [
+                  -1.31,
+                  494.1
+                ],
+                [
+                  -1.27,
+                  496.9
+                ],
+                [
+                  -1.23,
+                  500.1
+                ],
+                [
+                  -1.19,
+                  503.4
+                ],
+                [
+                  -1.15,
+                  506.8
+                ],
+                [
+                  -1.11,
+                  510.3
+                ],
+                [
+                  -1.07,
+                  513.6
+                ],
+                [
+                  -1.03,
+                  516.1
+                ],
+                [
+                  -0.99,
+                  517.5
+                ],
+                [
+                  -0.95,
+                  518.2
+                ],
+                [
+                  -0.91,
+                  518.5
+                ],
+                [
+                  -0.87,
+                  518.4
+                ],
+                [
+                  -0.83,
+                  518.2
+                ],
+                [
+                  -0.79,
+                  517.9
+                ],
+                [
+                  -0.75,
+                  517.6
+                ],
+                [
+                  -0.71,
+                  517.2
+                ],
+                [
+                  -0.67,
+                  516.9
+                ],
+                [
+                  -0.63,
+                  516.5
+                ],
+                [
+                  -0.59,
+                  516.1
+                ],
+                [
+                  -0.55,
+                  515.7
+                ],
+                [
+                  -0.51,
+                  515.3
+                ],
+                [
+                  -0.47,
+                  515.0
+                ],
+                [
+                  -0.43,
+                  514.6
+                ],
+                [
+                  -0.39,
+                  514.2
+                ],
+                [
+                  -0.35,
+                  513.8
+                ],
+                [
+                  -0.31,
+                  513.4
+                ],
+                [
+                  -0.27,
+                  513.0
+                ],
+                [
+                  -0.23,
+                  513.0
+                ],
+                [
+                  -0.19,
+                  514.1
+                ],
+                [
+                  -0.15,
+                  516.5
+                ],
+                [
+                  -0.11,
+                  520.0
+                ],
+                [
+                  -0.07,
+                  524.1
+                ],
+                [
+                  -0.03,
+                  528.1
+                ],
+                [
+                  0.01,
+                  531.9
+                ],
+                [
+                  0.05,
+                  535.0
+                ],
+                [
+                  0.09,
+                  537.1
+                ],
+                [
+                  0.13,
+                  538.4
+                ],
+                [
+                  0.17,
+                  539.2
+                ],
+                [
+                  0.21,
+                  539.6
+                ],
+                [
+                  0.25,
+                  539.8
+                ],
+                [
+                  0.29,
+                  539.9
+                ],
+                [
+                  0.33,
+                  540.0
+                ],
+                [
+                  0.37,
+                  540.0
+                ],
+                [
+                  0.41,
+                  540.0
+                ],
+                [
+                  0.45,
+                  540.0
+                ],
+                [
+                  0.49,
+                  540.0
+                ],
+                [
+                  0.53,
+                  540.0
+                ],
+                [
+                  0.57,
+                  540.3
+                ],
+                [
+                  0.61,
+                  541.1
+                ],
+                [
+                  0.65,
+                  542.3
+                ],
+                [
+                  0.69,
+                  543.9
+                ],
+                [
+                  0.73,
+                  545.6
+                ],
+                [
+                  0.77,
+                  547.4
+                ],
+                [
+                  0.81,
+                  549.3
+                ],
+                [
+                  0.85,
+                  551.3
+                ],
+                [
+                  0.89,
+                  553.2
+                ],
+                [
+                  0.93,
+                  555.1
+                ],
+                [
+                  0.97,
+                  557.0
+                ],
+                [
+                  1.01,
+                  558.6
+                ],
+                [
+                  1.05,
+                  559.6
+                ],
+                [
+                  1.09,
+                  560.3
+                ],
+                [
+                  1.13,
+                  560.6
+                ],
+                [
+                  1.17,
+                  560.8
+                ],
+                [
+                  1.21,
+                  560.9
+                ],
+                [
+                  1.25,
+                  561.0
+                ]
+              ],
+              "drain": 0.6,
+              "drainEvent": "tribute_drain",
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/tribute_pit",
+                  "at": "hero_home",
+                  "t": -1.42,
+                  "px": 4.963,
+                  "behind": true,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    4,
+                    0.7
+                  ],
+                  "t": -0.85,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/tribute_open_4_b",
+                  "at": "hero_home",
+                  "t": -1.3,
+                  "px": 4.963,
+                  "behind": true,
+                  "until": "defence"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/tribute_open_4_f",
+                  "at": "hero_home",
+                  "t": -1.3,
+                  "px": 4.963,
+                  "until": "defence"
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/tribute_hit_4_b",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.963,
+                  "behind": true,
+                  "on": "HIT",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/tribute_hit_4_f",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.963,
+                  "on": "HIT",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/tribute_parry_4_b",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.963,
+                  "behind": true,
+                  "on": "PARRY",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/tribute_parry_4_f",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.963,
+                  "on": "PARRY",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/tribute_dodge_4_b",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.963,
+                  "behind": true,
+                  "on": "DODGE",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/tribute_dodge_4_f",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.963,
+                  "on": "DODGE",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/tribute_river_4",
+                  "at": "hero_home",
+                  "t": 0.02,
+                  "px": 4.963,
+                  "on": "HIT",
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    30,
+                    0.5
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "atk_auremont_throne",
+          "name": "The Ash Throne",
+          "intentIcon": "COMBO_5",
+          "phase": 1,
+          "weight": 20,
+          "hits": [
+            {
+              "telegraphCueMs": 2130,
+              "impactTimeMs": 2750,
+              "damageMultiplier": 0.36,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_throne_1",
+              "approach": "none",
+              "lateMs": 100,
+              "early": true,
+              "fx": [
+                {
+                  "dim": [
+                    0.4,
+                    0.5,
+                    6.85,
+                    0.6
+                  ],
+                  "t": -2.1,
+                  "sky": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/throne_rise",
+                  "at": "hero_home",
+                  "t": -2.1,
+                  "px": 4.963,
+                  "behind": true,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    12,
+                    0.55
+                  ],
+                  "t": -2.05,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/throne_idle",
+                  "at": "hero_home",
+                  "t": -1.12,
+                  "px": 4.963,
+                  "behind": true,
+                  "loop": true,
+                  "life": 1.57,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/throne_run_1",
+                  "at": "hero_home",
+                  "t": -0.14,
+                  "px": 4.963,
+                  "behind": true,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/throne_pillar_1",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.963,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    5,
+                    0.12
+                  ],
+                  "t": -0.14,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    17,
+                    0.25
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 2780,
+              "impactTimeMs": 3200,
+              "damageMultiplier": 0.36,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_throne_2",
+              "approach": "none",
+              "lateMs": 100,
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/throne_idle",
+                  "at": "hero_home",
+                  "t": -0.42,
+                  "px": 4.963,
+                  "behind": true,
+                  "loop": true,
+                  "life": 0.9,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/throne_run_2",
+                  "at": "hero_home",
+                  "t": -0.14,
+                  "px": 4.963,
+                  "behind": true,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/throne_pillar_2",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.963,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    5,
+                    0.12
+                  ],
+                  "t": -0.14,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    17,
+                    0.25
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 3400,
+              "impactTimeMs": 4000,
+              "damageMultiplier": 0.45,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_throne_3",
+              "approach": "none",
+              "lateMs": 100,
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/throne_idle",
+                  "at": "hero_home",
+                  "t": -0.77,
+                  "px": 4.963,
+                  "behind": true,
+                  "loop": true,
+                  "life": 1.25,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/throne_run_3",
+                  "at": "hero_home",
+                  "t": -0.14,
+                  "px": 4.963,
+                  "behind": true,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/throne_pillar_3",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.963,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    5,
+                    0.12
+                  ],
+                  "t": -0.14,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    17,
+                    0.25
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 4950,
+              "impactTimeMs": 5650,
+              "damageMultiplier": 0.7,
+              "canParry": false,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_throne_4",
+              "approach": "none",
+              "lateMs": 100,
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/throne_idle",
+                  "at": "hero_home",
+                  "t": -1.62,
+                  "px": 4.963,
+                  "behind": true,
+                  "loop": true,
+                  "life": 2.1,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/throne_run_4",
+                  "at": "hero_home",
+                  "t": -0.14,
+                  "px": 4.963,
+                  "behind": true,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/throne_pillar_4",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.963,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    5,
+                    0.12
+                  ],
+                  "t": -0.14,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    30,
+                    0.5
+                  ],
+                  "t": 0.0,
+                  "stays": true,
+                  "stop": 0.05
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 6100,
+              "impactTimeMs": 6900,
+              "damageMultiplier": 0.85,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_throne_5",
+              "approach": "none",
+              "lateMs": 100,
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/throne_idle",
+                  "at": "hero_home",
+                  "t": -1.22,
+                  "px": 4.963,
+                  "behind": true,
+                  "loop": true,
+                  "life": 0.67,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/throne_break_b",
+                  "at": "hero_home",
+                  "t": -0.55,
+                  "px": 4.963,
+                  "behind": true,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    6,
+                    0.45
+                  ],
+                  "t": -0.6,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/throne_break_f",
+                  "at": "hero_home",
+                  "t": -0.25,
+                  "px": 4.963,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    38,
+                    0.6
+                  ],
+                  "t": 0.0,
+                  "stays": true,
+                  "stop": 0.06
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "atk_auremont_nights",
+          "name": "Two Nights",
+          "intentIcon": "COMBO_6",
+          "phase": 1,
+          "weight": 18,
+          "hits": [
+            {
+              "telegraphCueMs": 1480,
+              "impactTimeMs": 2100,
+              "damageMultiplier": 0.32,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_nights_1",
+              "approach": "none",
+              "lateMs": 100,
+              "early": true,
+              "fx": [
+                {
+                  "dim": [
+                    0.45,
+                    0.5,
+                    6.05,
+                    0.6
+                  ],
+                  "t": -1.6,
+                  "sky": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/nights_1_f",
+                  "at": "hero_home",
+                  "t": -1.6,
+                  "px": 4.963,
+                  "until": "relay",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/grasp_bite",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.963,
+                  "dx": 0,
+                  "dy": -158,
+                  "on": "HIT",
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    16,
+                    0.22
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 2280,
+              "impactTimeMs": 2700,
+              "damageMultiplier": 0.32,
+              "canParry": false,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_nights_2",
+              "approach": "none",
+              "lateMs": 100,
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/nights_2_f",
+                  "at": "hero_home",
+                  "t": -0.3,
+                  "px": 4.963,
+                  "until": "relay",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/nights_2_b",
+                  "at": "hero_home",
+                  "t": -0.3,
+                  "px": 4.963,
+                  "behind": true,
+                  "until": "relay",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/nights_bite",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.963,
+                  "dx": 0,
+                  "dy": -158,
+                  "on": "HIT",
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    16,
+                    0.22
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 2980,
+              "impactTimeMs": 3500,
+              "damageMultiplier": 0.36,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_nights_3",
+              "approach": "none",
+              "lateMs": 100,
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/nights_3_f",
+                  "at": "hero_home",
+                  "t": -0.22,
+                  "px": 4.963,
+                  "until": "relay",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/grasp_bite",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.963,
+                  "dx": 0,
+                  "dy": -158,
+                  "on": "HIT",
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    16,
+                    0.22
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 3550,
+              "impactTimeMs": 3880,
+              "damageMultiplier": 0.36,
+              "canParry": false,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_nights_4",
+              "approach": "none",
+              "lateMs": 100,
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/nights_4_f",
+                  "at": "hero_home",
+                  "t": -0.18,
+                  "px": 4.963,
+                  "until": "relay",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/nights_4_b",
+                  "at": "hero_home",
+                  "t": -0.18,
+                  "px": 4.963,
+                  "behind": true,
+                  "until": "relay",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/nights_bite",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.963,
+                  "dx": 0,
+                  "dy": -158,
+                  "on": "HIT",
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    16,
+                    0.22
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 4800,
+              "impactTimeMs": 5400,
+              "damageMultiplier": 0.45,
+              "canParry": false,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_nights_5",
+              "approach": "none",
+              "lateMs": 100,
+              "fx": [
+                {
+                  "shake": [
+                    4,
+                    0.7
+                  ],
+                  "t": -0.9,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/nights_5_f",
+                  "at": "hero_home",
+                  "t": -0.3,
+                  "px": 4.963,
+                  "until": "relay",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/nights_5_b",
+                  "at": "hero_home",
+                  "t": -0.3,
+                  "px": 4.963,
+                  "behind": true,
+                  "until": "relay",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/nights_bite",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.963,
+                  "dx": 0,
+                  "dy": -158,
+                  "on": "HIT",
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    16,
+                    0.22
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 5550,
+              "impactTimeMs": 6050,
+              "damageMultiplier": 0.8,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_nights_6",
+              "approach": "none",
+              "lateMs": 100,
+              "fx": [
+                {
+                  "shake": [
+                    6,
+                    0.25
+                  ],
+                  "t": -0.3,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/nights_6_f",
+                  "at": "hero_home",
+                  "t": -0.26,
+                  "px": 4.963,
+                  "until": "relay",
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    36,
+                    0.6
+                  ],
+                  "t": 0.0,
+                  "stays": true,
+                  "stop": 0.06
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "atk_auremont_noon",
+          "name": "The Sun That Never Sets",
+          "intentIcon": "COMBO_9",
+          "phase": 2,
+          "weight": 34,
+          "hits": [
+            {
+              "telegraphCueMs": 2510,
+              "impactTimeMs": 3150,
+              "damageMultiplier": 0.28,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_noon_1",
+              "approach": "none",
+              "lateMs": 100,
+              "early": true,
+              "fx": [
+                {
+                  "dim": [
+                    0.0,
+                    0.5,
+                    10.95,
+                    0.7
+                  ],
+                  "t": -2.7,
+                  "sky": true,
+                  "dawn": [
+                    1.0,
+                    2.3
+                  ]
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/noon_rise",
+                  "at": "hero_home",
+                  "t": -2.65,
+                  "px": 4.963,
+                  "dx": 282.891,
+                  "dy": 0,
+                  "behind": "enemy",
+                  "until": "relay",
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    7,
+                    1.4
+                  ],
+                  "t": -2.6,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/noon_day",
+                  "at": "hero_home",
+                  "t": -0.02,
+                  "px": 4.963,
+                  "loop": true,
+                  "life": 2.4,
+                  "dx": 282.891,
+                  "dy": -287.854,
+                  "behind": "enemy",
+                  "until": "relay",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/noon_lash_1",
+                  "at": "hero_home",
+                  "t": -0.26,
+                  "px": 4.963,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    15,
+                    0.2
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 3280,
+              "impactTimeMs": 3700,
+              "damageMultiplier": 0.28,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_noon_2",
+              "approach": "none",
+              "lateMs": 100,
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/noon_day",
+                  "at": "hero_home",
+                  "t": -0.3,
+                  "px": 4.963,
+                  "loop": true,
+                  "life": 2.4,
+                  "dx": 282.891,
+                  "dy": -287.854,
+                  "behind": "enemy",
+                  "until": "relay",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/noon_lash_2",
+                  "at": "hero_home",
+                  "t": -0.26,
+                  "px": 4.963,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    15,
+                    0.2
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 3940,
+              "impactTimeMs": 4500,
+              "damageMultiplier": 0.34,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_noon_3",
+              "approach": "none",
+              "lateMs": 100,
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/noon_day",
+                  "at": "hero_home",
+                  "t": -0.3,
+                  "px": 4.963,
+                  "loop": true,
+                  "life": 2.9,
+                  "dx": 282.891,
+                  "dy": -287.854,
+                  "behind": "enemy",
+                  "until": "relay",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/noon_lash_3",
+                  "at": "hero_home",
+                  "t": -0.26,
+                  "px": 4.963,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    15,
+                    0.2
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 4950,
+              "impactTimeMs": 5600,
+              "damageMultiplier": 0.55,
+              "canParry": false,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_noon_4",
+              "approach": "none",
+              "lateMs": 100,
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/noon_day",
+                  "at": "hero_home",
+                  "t": -0.3,
+                  "px": 4.963,
+                  "loop": true,
+                  "life": 2.4,
+                  "dx": 282.891,
+                  "dy": -287.854,
+                  "behind": "enemy",
+                  "until": "relay",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/noon_lash_4",
+                  "at": "hero_home",
+                  "t": -0.26,
+                  "px": 4.963,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    26,
+                    0.4
+                  ],
+                  "t": 0.0,
+                  "stays": true,
+                  "stop": 0.05
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 6780,
+              "impactTimeMs": 7400,
+              "damageMultiplier": 0.32,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_noon_5",
+              "approach": "none",
+              "lateMs": 100,
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/noon_close",
+                  "at": "hero_home",
+                  "t": -1.55,
+                  "px": 4.963,
+                  "dx": 282.891,
+                  "dy": -287.854,
+                  "behind": "enemy",
+                  "until": "relay",
+                  "stays": true
+                },
+                {
+                  "dim": [
+                    0.62,
+                    0.9,
+                    3.75,
+                    0.35
+                  ],
+                  "t": -1.5,
+                  "dawn": [
+                    0.0,
+                    0.9
+                  ]
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/noon_dark",
+                  "at": "hero_home",
+                  "t": -0.46,
+                  "px": 4.963,
+                  "loop": true,
+                  "life": 2.2,
+                  "dx": 282.891,
+                  "dy": -287.854,
+                  "behind": "enemy",
+                  "until": "relay",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/noon_lash_5",
+                  "at": "hero_home",
+                  "t": -0.26,
+                  "px": 4.963,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    15,
+                    0.2
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 7450,
+              "impactTimeMs": 7850,
+              "damageMultiplier": 0.32,
+              "canParry": false,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_noon_6",
+              "approach": "none",
+              "lateMs": 100,
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/noon_dark",
+                  "at": "hero_home",
+                  "t": -0.27,
+                  "px": 4.963,
+                  "loop": true,
+                  "life": 2.0,
+                  "dx": 282.891,
+                  "dy": -287.854,
+                  "behind": "enemy",
+                  "until": "relay",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/noon_lash_6",
+                  "at": "hero_home",
+                  "t": -0.26,
+                  "px": 4.963,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    15,
+                    0.2
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 7890,
+              "impactTimeMs": 8230,
+              "damageMultiplier": 0.32,
+              "canParry": true,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_noon_7",
+              "approach": "none",
+              "lateMs": 100,
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/noon_dark",
+                  "at": "hero_home",
+                  "t": -0.27,
+                  "px": 4.963,
+                  "loop": true,
+                  "life": 2.0,
+                  "dx": 282.891,
+                  "dy": -287.854,
+                  "behind": "enemy",
+                  "until": "relay",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/noon_lash_7",
+                  "at": "hero_home",
+                  "t": -0.26,
+                  "px": 4.963,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    15,
+                    0.2
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 8260,
+              "impactTimeMs": 8570,
+              "damageMultiplier": 0.36,
+              "canParry": false,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_noon_8",
+              "approach": "none",
+              "lateMs": 100,
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/noon_dark",
+                  "at": "hero_home",
+                  "t": -0.27,
+                  "px": 4.963,
+                  "loop": true,
+                  "life": 3.4,
+                  "dx": 282.891,
+                  "dy": -287.854,
+                  "behind": "enemy",
+                  "until": "relay",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/noon_lash_8",
+                  "at": "hero_home",
+                  "t": -0.26,
+                  "px": 4.963,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    15,
+                    0.2
+                  ],
+                  "t": 0.0,
+                  "stays": true
+                }
+              ]
+            },
+            {
+              "telegraphCueMs": 9750,
+              "impactTimeMs": 10500,
+              "damageMultiplier": 1.1,
+              "canParry": false,
+              "canDodge": true,
+              "statusEffect": null,
+              "clip": "atk_noon_9",
+              "approach": "none",
+              "lateMs": 100,
+              "fx": [
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/noon_draw",
+                  "at": "hero_home",
+                  "t": -1.35,
+                  "px": 4.963,
+                  "behind": true,
+                  "loop": true,
+                  "life": 1.05,
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    5,
+                    1.0
+                  ],
+                  "t": -1.3,
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/noon_fall",
+                  "at": "hero_home",
+                  "t": -0.3,
+                  "px": 4.963,
+                  "until": "relay",
+                  "stays": true
+                },
+                {
+                  "id": "res://assets/sprites/vfx/enemy_auremont/noon_floor",
+                  "at": "hero_home",
+                  "t": 0.0,
+                  "px": 4.963,
+                  "behind": true,
+                  "stays": true
+                },
+                {
+                  "dim": [
+                    0.0,
+                    0.1,
+                    0.1,
+                    0.1
+                  ],
+                  "t": 0.0,
+                  "dawn": [
+                    1.25,
+                    0.05
+                  ],
+                  "stays": true
+                },
+                {
+                  "dim": [
+                    0.0,
+                    0.1,
+                    0.1,
+                    0.1
+                  ],
+                  "t": 0.22,
+                  "dawn": [
+                    0.0,
+                    0.7
+                  ],
+                  "stays": true
+                },
+                {
+                  "shake": [
+                    44,
+                    0.8
+                  ],
+                  "t": 0.0,
+                  "stays": true,
+                  "stop": 0.08
                 }
               ]
             }

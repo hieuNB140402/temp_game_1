@@ -94,7 +94,7 @@
             0,
             3
           ],
-          "desc": "A pillar of fire in 5 waves, each engraving 1 Karma Fire. In Inferno stance: Armor Break (the enemy takes +25% damage for 2 turns)."
+          "desc": "A pillar of fire in 5 waves, each engraving 1 Karma Fire. In Inferno stance: Armor Break (the enemy takes +25% damage until your next turn ends)."
         },
         {
           "id": "n_guard",
@@ -180,7 +180,7 @@
             2,
             0
           ],
-          "desc": "Places a Mark on the enemy for 2 turns: your next hit deals +50% damage and doubles the Karma Fire it engraves. If the enemy has no Karma Fire: take an extra action."
+          "desc": "Places a Mark on the enemy until your next turn ends: your next hit deals +50% damage and doubles the Karma Fire it engraves. If the enemy has no Karma Fire: take an extra action."
         },
         {
           "id": "n_step",
@@ -312,7 +312,7 @@
             0,
             0
           ],
-          "desc": "A rising diagonal cut that tears armor: Armor Break for 2 turns (the enemy takes 20% more damage)."
+          "desc": "A rising diagonal cut that tears armor: Armor Break until your next turn ends (the enemy takes 20% more damage)."
         },
         {
           "id": "n_pierce",
@@ -416,7 +416,7 @@
             2,
             0
           ],
-          "desc": "Shoves with the shield, then pins down: Shield worth 30% of max HP for 2 turns (+15% if you just parried), Atk Up 20% next turn."
+          "desc": "Shoves with the shield, then pins down: Shield worth 30% of max HP until your next turn (+15% if you just parried), Atk Up 20% next turn."
         },
         {
           "id": "n_ironwall",
@@ -704,7 +704,7 @@
             3,
             0
           ],
-          "desc": "Burning chains: Enfeeble (the enemy deals 15% less) and Fracture (it takes 15% more) for 2 turns."
+          "desc": "Burning chains: Enfeeble for 2 enemy turns (it deals 15% less) and Fracture until your next turn ends (it takes 15% more)."
         },
         {
           "id": "n_ac_mirror",

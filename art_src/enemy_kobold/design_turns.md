@@ -40,3 +40,8 @@ Choáng: ngồi sụp trong vạt áo; gục: trượng đổ tắt lửa, lửa
 
 "Leo lên từ miệng lò", 1,3 giây: clip `enter` trong `kobold_anims.py` (`CLIMB` đường kéo người lên, `_grip` giữ bàn tay trên mép lò, `OUT` / `SLAM` / `LIGHT` các mốc), hiệu ứng `fx/hatch.py <out dir>`
 (lấy mốc từ clip: vẽ lại khi đổi), rồi `pack.py`. `rig.json` `enter.pit`: phần dưới mép lò không được vẽ. Tiếng nắp lò: `tools/audio/make_hatch.py`. Demo `build/demo/entrance/beasts/3_kobold_v2*`.
+
+## Vá cổ áo (duyệt 2026-12-26, Task 20.168)
+
+Nền lộ qua khe giữa mũ trùm và cổ áo khi hắn cúi đầu, và dưới mũi cổ áo trước ngực (thân áo của gói thiếu hai hàng ô ở đó). `FILL` trong `build_kobold.py` vẽ bù phần vải nằm khuất dưới cổ áo (gấu mũ, ngực áo, lòng cổ, vai),
+màu của gói; script dừng lại nếu có ô nào lộ ra lúc đứng yên. Không clip nào đổi. Demo `build/demo/kobold_collar/`.

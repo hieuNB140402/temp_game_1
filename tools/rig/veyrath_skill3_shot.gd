@@ -1,6 +1,6 @@
 extends SceneTree
 ## Demo capture (copy only): chapter 1-6 ELITE node with Veyrath, who answers both hero turns with Vũ Dực Hắc Phong.
-## Turn 1: the hero casts Bất Diệt Hỏa Thân (a buff), then every hit lands: the gusts blind him (Mù Mờ), the dive tears the buff off.
+## Turn 1: the hero casts Quỷ Thần Nhập Thể (a buff), then every hit lands: the gusts blind him (Mù Mờ), the dive tears the buff off.
 ## Turn 2: the hero skips; Veyrath's cues come late and colourless (blinded), the hero still dodges both gusts and parries the dive by timing.
 ## One frame per tick, the arena only (0, 470, 1080 x 790), as JPG. godot --path <copy> --resolution 1080x1920 --fixed-fps 30 -s <this> -- <out dir> [movie]
 ## "movie": no frames saved (run with --write-movie instead).

@@ -3,7 +3,7 @@ extends Node
 ## records) are AbyssRun's; this keeps what every run shares (HP / AP / state carried between nodes, Blessings, the bag).
 
 var active_run: bool = false
-var mode: String = "STAGE" # "STAGE" | "ABYSS" | "TRIAL" (a Trial Tower floor: `stage` is the floor) | "TREASURE" (a Treasure Hunt map) | "BOUNTY" (`stage`: the bounty) | "BOSSRUSH" | "SURVIVAL" | "PRACTICE"
+var mode: String = "STAGE" # "STAGE" | "ABYSS" | "TRIAL" (a Trial Tower floor: `stage` is the floor) | "TREASURE" (a Treasure Hunt map) | "BOUNTY" (`stage`: the bounty) | "BOSSRUSH" | "SURVIVAL" | "PRACTICE" | "TUTORIAL"
 var chapter: int = 1
 var stage: int = 1
 var mutator: String = "NONE"
@@ -39,7 +39,7 @@ func start_stage_expedition(ch: int, st: int, curse_ids: Array = []) -> void:
 	chapter = ch
 	stage = st
 	mutator = str(stage_data.get("mutator", "NONE"))
-	nodes = EnemyPool.roll(stage_data.get("nodes", []))   # a node's "enemyPool" is drawn now (four B enemies, Malvok or Vaelor)
+	nodes = (stage_data.get("nodes", []) as Array).duplicate(true)   # who stands where is fixed: tools/sim/stage_foes.py
 	if nodes.is_empty():
 		for w: Variant in stage_data.get("waves", ["enemy_gargoyle"]):
 			nodes.append({"type": "BATTLE", "role": "NORMAL", "enemyId": str(w), "statScale": 1.0, "shieldLayers": 0})
@@ -68,14 +68,14 @@ func start_trial(f: int) -> void:
 
 
 ## Bounty Hunt: bounty `i` of today (BountyRun), one duel.
-func start_bounty(i: int) -> void: _start_duel("BOUNTY", i, "Bounty Hunt", BountyRun.node(i))
+func start_bounty(i: int) -> void: _start_duel("BOUNTY", i, "Bounty Hunt", BountyRun.begin(i))
 func start_practice(node: Dictionary) -> void: _start_duel("PRACTICE", 0, "Practice", node)   # the ARCHIVE's practice: PracticeCoach
+func start_tutorial(node: Dictionary) -> void: _start_duel("TUTORIAL", 0, "Ashbound Gate", node)   # a new player's teaching fight: TutorialCoach
 
 
 ## One fight at full HP, no Blessings, no Second Wind (a Trial floor, a bounty); `stage` holds `n`.
 func _start_duel(m: String, n: int, title: String, node: Dictionary) -> void:
-	_begin_mode(m, title); stage = n; stage_data["stage"] = n
-	nodes = [node]; node_index = 0; second_wind_used = true
+	_begin_mode(m, title); stage = n; stage_data["stage"] = n; nodes = [node]; node_index = 0; second_wind_used = true
 	_emit_node_changed()
 
 
@@ -138,7 +138,7 @@ func record_battle_clear(saved_hp: int, saved_ap: int, carry: Dictionary = {}, e
 	var relic: String = RelicVault.roll_for_node(str(get_current_node().get("role", "")), stage_data) if mode == "STAGE" else ""
 	if not relic.is_empty(): bonus_loot["relics"] = (bonus_loot.get("relics", []) as Array) + [relic]   # into the bag, like the Elite's stones
 	var hero: String = str(get_tree().root.get_node("SaveManager").get("data").get("roster", {}).get("selectedHeroId", ""))
-	ArchiveBook.note_win(str(get_current_node().get("enemyId", "")), hero)
+	for foe: Variant in [get_current_node(), get_current_node().get("becomes")]: if foe != null: ArchiveBook.note_win(str((foe as Dictionary).get("enemyId", "")), hero if foe == get_current_node() else "")   # Syzareth and the king inside him: one fight, two fallen
 	var exec_pct: float = (float(CombatMech.cfg().get("execution", {}).get("killBonusGoldPct", 0.0)) + RelicVault.bonus("executeGoldPct")) * float(execution_kills)   # kills by EXECUTE: extra gold (Headsman's Seal adds)
 	var gold_pct: float = float(run_effects().mods().get("goldPct", 0.0)) if mode == "STAGE" else 0.0   # Gilded Hand: pays for the battles won after the pick
 	if mode == "STAGE": bonus_loot["gold"] = int(bonus_loot["gold"]) + roundi(float((stage_data.get("rewards", {}) as Dictionary).get("gold", 0)) * (exec_pct + gold_pct) / float(maxi(1, battle_node_count())))

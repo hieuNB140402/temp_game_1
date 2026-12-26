@@ -56,7 +56,7 @@ with tempfile.TemporaryDirectory() as tmp:
     audio = json.loads((root / "data" / "audio.json").read_text(encoding="utf-8"))
     hero = audio["heroes"]["hero_hellfire_samurai"]
     chk("a cue with two delays becomes two layers of one sound", [l["delayMs"] for l in hero["skills"]["sk_karma_step"]["start"]["layers"]] == [675, 805])
-    chk("a pillar of Heavenfire Pyre has a file of its own", [l["key"] for l in hero["skills"]["sk_karma_pyre"]["start"]["layers"]] == ["hs_pyre_burst2"])
+    chk("a pillar of Heavenfire Descent has a file of its own", [l["key"] for l in hero["skills"]["sk_karma_pyre"]["start"]["layers"]] == ["hs_pyre_burst2"])
     chk("a hero-level cue lands on the hero", hero["stanceInferno"]["layers"][0]["key"] == "hs_stance_inferno")
     chk("the basic attack entry is untouched", [l["key"] for l in hero["skills"]["sk_hellfire_basic"]["start"]["layers"]] == ["hs_hit_slash", "hs_hit_slash", "hs_sheathe"])
     chk("files that are not cues are ignored", not any("not_a_cue" in k for k in audio["sounds"]))

@@ -172,6 +172,8 @@ static func juice(host: Node) -> Node:
 		return null
 	if host.has_method("request_shake"):
 		return host
+	var near: Node = host.get_parent().get_node_or_null("BattleJuiceController")   # beside a fighter, also outside a fight (EntranceStage)
+	if near != null: return near
 	var sc: Node = host.get_tree().current_scene
 	return sc.get_node_or_null("BattleJuiceController") if sc != null else null
 

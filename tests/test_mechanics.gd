@@ -268,7 +268,7 @@ func test_bloodfire() -> void:
 	chk("Karma Fire stacks count as burn", fsm.mech.interactions(fsm, [{"type": "BLEED"}]) == 3 * per and events.has("det:BLOODFIRE:%d" % (3 * per)))
 
 
-## A parry under Undying Flame Body whose reflected fire kills the enemy ends its attack there: no next blow of the combo, no counter on a corpse.
+## A parry under Oni Possession whose reflected fire kills the enemy ends its attack there: no next blow of the combo, no counter on a corpse.
 func test_reflect_kill() -> void:
 	for hits: int in [3, 1]:
 		fresh()

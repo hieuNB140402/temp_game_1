@@ -37,3 +37,7 @@ He leads chapter 5 (the first normal fight of each stage) and is one of six in t
 ## He comes in (approved 2026-12-25, Task 20.148)
 1.25 s. He leaps in from the right as in a charge, the sword over his head and down before the rank, its point in the stone; the dead sun flares once, black spikes with a thin burning rim; one step back leaves room beside him for a man and a shield, and he holds it.
 `rig/tools/knight_enter.py`, `fx/enter.py` (`enter_cut`, `enter_flare`). His own sounds. Demo `build/demo/entrance/ky_si/`.
+
+## No shine (approved 2026-12-26, Task 20.170)
+The owner: "bớt độ bóng". `rig/tools/matte.py` (called at the end of `cut()`) takes the near white spots off plate and sword: greys end at 98 (they went to 229) in seven flat steps; whatever glows and the sun's own picture are left alone. `KNEE, CAP, SPOT, STEPS` set the level:
+he was shown 124 (light), 98 (chosen) and 78 (dull). After a change: `build.sh`, or only the rig and `fx/swallow.py` + `pack.py`; then the ARCHIVE portrait (`tools/rig/archive_portraits.gd`, `art_src/ui_archive/make_portraits.py`). `swallow.py` lights the plate from 78 up (it was 92), so that as much of it takes fire as before.

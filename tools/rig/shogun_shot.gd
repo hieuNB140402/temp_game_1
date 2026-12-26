@@ -1,6 +1,6 @@
 extends SceneTree
 ## The pixel samurai demo in a battle: godot --path <proj> --resolution 540x960 --fixed-fps 30 -s shogun_shot.gd -- <out dir>
-## idle -> basic attack, Malvok's turn parried (counter) and dodged -> Xích Hỏa Liên Trảm, Malvok's turn taken (hurt).
+## idle -> basic attack, Malvok's turn parried (counter) and dodged -> Xích Ngục Liên Trảm, Malvok's turn taken (hurt).
 
 var _hud: Node
 var _fsm: BattleFSM

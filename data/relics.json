@@ -47,7 +47,7 @@
     },
     {
       "id": "rl_crimson_chalice", "name": "Crimson Chalice", "rarity": "RARE", "icon": "rl_crimson_chalice", "tint": "#d8323c",
-      "desc": "Each time your Bleed bites, heal {heal%} of your Max HP.",
+      "desc": "When your Bleed bites, heal {heal%} of your Max HP, once a turn.",
       "effect": {"bleedHeal": {"heal": [0.01, 0.015, 0.02, 0.025, 0.03]}}
     },
     {

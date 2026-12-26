@@ -56,9 +56,17 @@ func _initialize() -> void:
 		ok(absi(f._state_elapsed_ms - 6000) <= 2, "6 s of fight at %d Hz are 6 s (%d ms)" % [hz, f._state_elapsed_ms]); f.free()
 	# a dodge is the easy answer: every hit of every enemy takes one, from earlier than a parry; a late press gains nothing, a fast combo keeps the plain window
 	tc.begin_enemy_combo(140, 200, 0)
-	for row: Array in [[280, "DODGE", -1], [290, "MISS_WINDOW", -1], [-200, "DODGE", -1], [-210, "MISS_WINDOW", -1], [280, "DODGE", 1000], [240, "DODGE", 1520], [250, "MISS_WINDOW", 1520], [200, "DODGE", 1660], [210, "MISS_WINDOW", 1660]]:
+	for row: Array in [[320, "DODGE", -1], [330, "MISS_WINDOW", -1], [-60, "PERFECT_DODGE", -1], [-70, "MISS_WINDOW", -1], [280, "DODGE", 1000], [240, "DODGE", 1520], [250, "MISS_WINDOW", 1520], [200, "DODGE", 1660], [210, "MISS_WINDOW", 1660]]:
 		tc.begin_enemy_combo(140, 200, 0)
 		ok(str(tc.submit_defense_tap("DODGE", {"impactTimeMs": 2000}, 2000 - int(row[0]), -1, int(row[2]))["result"]) == str(row[1]), "a dodge so long before the blow, its answer, the impact before it: %s" % [row])
+	for row: Array in [[220, "PARRY"], [230, "MISS_WINDOW"], [60, "PERFECT_PARRY"], [70, "PARRY"], [-60, "PERFECT_PARRY"], [-70, "MISS_WINDOW"]]:   # as wide as before, over as the blow counts
+		tc.begin_enemy_combo(140, 200, 0)
+		ok(str(tc.submit_defense_tap("PARRY", {"impactTimeMs": 2000}, 2000 - int(row[0]))["result"]) == str(row[1]), "a parry so long before the blow, its answer: %s" % [row])
+	var from := Vector2(800, 700)   # what is thrown meets the edge of his body, not his middle
+	for id: String in HeroEdge.EDGE:
+		var who := UnitActor.new(); who.unit_id = id
+		var end: Vector2 = HeroEdge.stop(who, from, Vector2(260, 765))
+		ok(end.x > 300.0 and end.x < 360.0, "a throw stops at the edge of %s (%d)" % [id, roundi(end.x)]); who.free()
 	var shut: Array[String] = []
 	for e: Dictionary in (root.get_node("DataManager").get("_enemies") as Dictionary).values():
 		for a: Dictionary in e.get("attacks", []):

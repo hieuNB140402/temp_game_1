@@ -1,0 +1,328 @@
+{
+ "_doc": "Sound cues of the Gravelayer: one file per id. tools/audio/wire_enemy_cues.py wire <folder> --manifest tools/audio/gravelayer_cues.json converts what is there and wires data/audio.json \"enemies\" (tools/audio/synth_gravelayer.py mixes them from recordings). clips: rig clip -> ms from the clip start; event: an fx \"event\" of data/enemies.json.",
+ "enemy": "enemy_gravelayer",
+ "cues": [
+  {
+   "id": "gl_wake",
+   "clips": {
+    "enter": [
+     0
+    ]
+   },
+   "priority": 1,
+   "moment": "Tên khắc sáng lên, đá rung",
+   "length": "0.42 s",
+   "feel": "nhiều hơi thở hít vào, đá cựa",
+   "volumeDb": -5,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "gl_gather",
+   "clips": {
+    "enter": [
+     190
+    ]
+   },
+   "priority": 1,
+   "moment": "Từng tảng đá về chỗ",
+   "length": "0.62 s",
+   "feel": "đá trượt dày, liền nhau",
+   "volumeDb": -4,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "gl_head",
+   "clips": {
+    "enter": [
+     710
+    ]
+   },
+   "priority": 1,
+   "moment": "Cái đầu rơi xuống vai",
+   "length": "0.45 s",
+   "feel": "khối đá đặt xuống",
+   "volumeDb": -4,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "gl_settle",
+   "clips": {
+    "enter": [
+     960
+    ]
+   },
+   "priority": 1,
+   "moment": "Nén cả người xuống",
+   "length": "0.55 s",
+   "feel": "nặng, đất rung",
+   "volumeDb": -5,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "gl_hurt",
+   "clips": {
+    "hurt": [
+     10
+    ],
+    "hurt_stunned": [
+     10
+    ]
+   },
+   "priority": 1,
+   "moment": "Trúng đòn",
+   "length": "0.45 s",
+   "feel": "đá mẻ, tiếng nghiến",
+   "volumeDb": -5,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "gl_kneel",
+   "clips": {
+    "stagger": [
+     10
+    ]
+   },
+   "priority": 1,
+   "moment": "Tên tắt, sụp xuống, nắm tay chạm sàn ở 590 ms",
+   "length": "1.10 s",
+   "feel": "hơi thở lùi, nghiến, nện",
+   "volumeDb": -4,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "gl_rise",
+   "clips": {
+    "recover": [
+     10
+    ]
+   },
+   "priority": 1,
+   "moment": "Đứng dậy",
+   "length": "0.95 s",
+   "feel": "nghiến lên dần",
+   "volumeDb": -6,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "gl_leave",
+   "clips": {
+    "defeated": [
+     300
+    ]
+   },
+   "priority": 1,
+   "moment": "Những cái tên bay đi",
+   "length": "1.10 s",
+   "feel": "hơi thở thả ra",
+   "volumeDb": -5,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "gl_heap",
+   "clips": {
+    "defeated": [
+     790
+    ]
+   },
+   "priority": 1,
+   "moment": "Đá buông nhau, xếp thành gò",
+   "length": "1.00 s",
+   "feel": "đá nặng đổ dồn",
+   "volumeDb": -3,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "gl_leap",
+   "clips": {
+    "atk_rest_1": [
+     0
+    ],
+    "atk_tamp_1": [
+     0
+    ]
+   },
+   "priority": 1,
+   "moment": "Nhún rồi bật khỏi sàn ở 240 ms",
+   "length": "0.58 s",
+   "feel": "nghiến, sàn vỡ, gió",
+   "volumeDb": -6,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "gl_land",
+   "clips": {
+    "atk_rest_1": [
+     630
+    ],
+    "atk_tamp_1": [
+     550
+    ]
+   },
+   "priority": 1,
+   "moment": "Đáp trước mặt hero",
+   "length": "0.50 s",
+   "feel": "khối đá rơi",
+   "volumeDb": -4,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "gl_raise",
+   "clips": {
+    "atk_rest_1": [
+     860
+    ],
+    "atk_tamp_1": [
+     760
+    ]
+   },
+   "priority": 1,
+   "moment": "Giơ nắm đá, tên sáng",
+   "length": "0.52 s",
+   "feel": "nghiến lên, hơi thở hít vào",
+   "volumeDb": -7,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "gl_rest",
+   "clips": {
+    "atk_rest_1": [
+     1480
+    ]
+   },
+   "priority": 1,
+   "moment": "Nện hai nắm tay, chạm ở 120 ms",
+   "length": "0.85 s",
+   "feel": "nặng nhất, sàn vỡ",
+   "volumeDb": -1,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "gl_tamp_1",
+   "clips": {
+    "atk_tamp_1": [
+     1320
+    ]
+   },
+   "priority": 1,
+   "moment": "Nện một tay, chạm ở 100 ms",
+   "length": "0.60 s",
+   "feel": "đất lún",
+   "volumeDb": -3,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "gl_turn",
+   "clips": {
+    "atk_tamp_2": [
+     60
+    ]
+   },
+   "priority": 1,
+   "moment": "Vặn người giơ tay kia",
+   "length": "0.46 s",
+   "feel": "nghiến",
+   "volumeDb": -8,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "gl_tamp_2",
+   "clips": {
+    "atk_tamp_2": [
+     500
+    ]
+   },
+   "priority": 1,
+   "moment": "Dồn cả người, chạm ở 120 ms",
+   "length": "0.80 s",
+   "feel": "nặng, đất lún sâu",
+   "volumeDb": -1,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "gl_dig",
+   "clips": {
+    "atk_stone_1": [
+     330
+    ]
+   },
+   "priority": 1,
+   "moment": "Đấm hai tay xuống sàn",
+   "length": "0.50 s",
+   "feel": "sàn vỡ, đất văng",
+   "volumeDb": -4,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "gl_drag",
+   "clips": {
+    "atk_stone_1": [
+     420
+    ]
+   },
+   "priority": 1,
+   "moment": "Nhổ tấm bia lên",
+   "length": "0.50 s",
+   "feel": "phiến đá kéo khỏi đất",
+   "volumeDb": -4,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "gl_heave",
+   "clips": {
+    "atk_stone_1": [
+     900
+    ]
+   },
+   "priority": 1,
+   "moment": "Vác qua đầu, tên sáng",
+   "length": "0.42 s",
+   "feel": "hơi thở hít vào",
+   "volumeDb": -7,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "gl_throw",
+   "clips": {
+    "atk_stone_1": [
+     1230
+    ]
+   },
+   "priority": 1,
+   "moment": "Ném, bia lộn vòng",
+   "length": "0.55 s",
+   "feel": "gió nặng, phập phù",
+   "volumeDb": -4,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "gl_break",
+   "event": "stoneBreak",
+   "priority": 1,
+   "moment": "Bia vỡ trên người hero",
+   "length": "0.85 s",
+   "feel": "đá vỡ tung",
+   "volumeDb": 1,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "gl_split",
+   "event": "stoneSplit",
+   "priority": 1,
+   "moment": "Bia bị chém đôi, hai nửa rơi",
+   "length": "0.80 s",
+   "feel": "đá toác, hai khối rơi",
+   "volumeDb": -2,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "gl_past",
+   "event": "stonePast",
+   "priority": 1,
+   "moment": "Bia bay qua, vỡ trên sàn ở 130 ms",
+   "length": "0.75 s",
+   "feel": "gió, đá vỡ",
+   "volumeDb": -1,
+   "pitchVariance": 0.04
+  }
+ ]
+}

@@ -223,6 +223,7 @@ def validate(data_dir: Path, assets_dir: Path | None) -> List[str]:
         if pity and (pity.get("guaranteedRank") not in GEAR_RANKS or int(pity.get("maxPulls", 0)) < 1):
             errors.append(f"[{ctx}] pityConfig needs a guaranteedRank (R..SSS) and maxPulls >= 1")
 
+    stage_before = set()   # the owner: two stages in a row share no enemy
     for st in stages_doc.get("stages", []):
         ctx = f"stages:ch{st.get('chapter', '?')}_st{st.get('stage', '?')}"
         check_keys(st, ["chapter", "stage", "waves", "rewards"], ctx, errors)
@@ -245,9 +246,15 @@ def validate(data_dir: Path, assets_dir: Path | None) -> List[str]:
                     neid = nd.get("enemyId", "")
                     if neid not in enemy_ids:
                         errors.append(f"[{ctx}.node[{n_idx}]] enemyId '{neid}' not found in enemies.json")
-                    pool = nd.get("enemyPool")   # EnemyPool.gd: drawn at the start of the expedition; enemyId stays the default
-                    if pool is not None and (not isinstance(pool, list) or len(pool) < 2 or neid not in pool or any(e not in enemy_ids for e in pool)):
-                        errors.append(f"[{ctx}.node[{n_idx}]] enemyPool must list 2+ enemies of enemies.json, its enemyId among them")
+                    if "enemyPool" in nd:
+                        errors.append(f"[{ctx}.node[{n_idx}]] enemyPool is gone: who stands where is fixed (tools/sim/stage_foes.py)")
+            here = [nd.get("enemyId") for nd in nodes if nd.get("type") == "BATTLE"]
+            if len(set(here)) < len(here):
+                errors.append(f"[{ctx}] an enemy stands twice in the stage: {here}")
+            shared = set(here) & stage_before
+            if shared:
+                errors.append(f"[{ctx}] met in the stage before too: {sorted(shared)}")
+            stage_before = set(here)
 
     for bl in exp_doc.get("blessings", []):
         bctx = f"expedition.blessing:{bl.get('id', '?')}"
@@ -372,6 +379,9 @@ def validate_balance(data_dir: Path, errors: List[str]) -> None:
                 errors.append(f"[{ctx}] node {i}: hpScale, atkScale and statScale must all be positive numbers")
             elif abs(sc - (hp * atk) ** 0.5) > 0.02 * max(1.0, sc):
                 errors.append(f"[{ctx}] node {i}: statScale {sc} must be the geometric mean of hpScale and atkScale ({(hp * atk) ** 0.5:.2f})")
+            to = n.get("becomes")   # an enemy who comes out of this one (SecondLife)
+            if to is not None and not (str(to.get("enemyId", "")).startswith("enemy_") and all(isinstance(to.get(k), (int, float)) and to[k] > 0 for k in ("hpScale", "atkScale")) and 0 <= to.get("heal", 0) <= 1):
+                errors.append(f"[{ctx}] node {i}: becomes needs an enemyId, hpScale and atkScale above 0, heal 0 to 1")
 
 
 def validate_blessing(bl, ctx, errors):
@@ -552,11 +562,12 @@ def validate_karma(heroes_doc: Dict[str, Any], skills_doc: Dict[str, Any], error
 
 
 AUDIO_SKILL_EVENTS = {"start", "impact", "impactCrit"}
+AUDIO_SCENES = {"enemy_auremont": {"reveal", "reveal_shell"}}   # timelines of a scene, no clip of the rig (KingReveal)
 AUDIO_ENEMY_EVENTS = {"staggered", "bleed", "rust", "rustHeal", "carapaceOn", "carapaceHit",   # EnemySfx
                       "miasma", "daze", "bleedBurst", "armorBreak", "blind", "buffTorn",   # Veyrath
                       "souleyeBind", "souleyeBreak", "souleyeDrain", "souleyeHealBlock", "souleyeWeaken",
                       "frenzyShield", "frenzyAbsorb", "frenzyBreak", "frenzyRend", "graveBuffs", "nightfallDrain", "nightfallFear",
-                      "roarRing", "waveBreak", "waveBreakBig", "arrowBurst", "arrowStone", "sunBurst", "bloodCut", "bloodThrough"}   # Vaelor
+                      "roarRing", "waveBreak", "waveBreakBig", "arrowBurst", "arrowStone", "sunBurst", "bloodCut", "bloodThrough", "stoneBreak", "stoneSplit", "stonePast", "tributeDrain"}   # Vaelor
 AUDIO_HERO_EVENTS = {"counter", "enter", "parry", "perfectParry", "dodge", "hurt",
                      "stanceAsh", "stanceInferno", "stancePurgatory", "stanceRealm", "karmaBurn", "shieldBlock", "shieldBreak", "bodyReflect"}
 
@@ -618,7 +629,7 @@ def validate_audio(data_dir: Path, hero_ids: Set[str], skill_ids: Set[str], erro
     def check_keys(value: Any, ctx: str) -> None:
         for key in value if isinstance(value, list) else [value]:
             if str(key).startswith("hush:"):   # not a sound: the music falls silent for that many ms (AudioManager.play_key)
-                if not str(key)[5:].isdigit() or not 0 < int(str(key)[5:]) <= 5000: errors.append(f"[{ctx}] '{key}': hush:<ms>, 1 to 5000")
+                if not str(key)[5:].isdigit() or not 0 < int(str(key)[5:]) <= 8000: errors.append(f"[{ctx}] '{key}': hush:<ms>, 1 to 8000")
             elif key != "none" and key not in sounds and key not in builtin:
                 errors.append(f"[{ctx}] unknown sound key '{key}' (declare it in `sounds` or use a built-in SFX / \"none\")")
 
@@ -697,7 +708,7 @@ def validate_audio(data_dir: Path, hero_ids: Set[str], skill_ids: Set[str], erro
             if group not in ("clips", "events"):
                 errors.append(f"[{ectx}] unknown group '{group}' (clips, events)")
         for clip, value in enemy.get("clips", {}).items():
-            if clip not in anims:
+            if clip not in anims and clip not in AUDIO_SCENES.get(eid, set()):
                 errors.append(f"[{ectx}.clips] '{clip}' is not a clip of the enemy's rig")
             check_value(value, f"{ectx}.clips.{clip}")
         for event, value in enemy.get("events", {}).items():

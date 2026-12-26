@@ -70,6 +70,7 @@ static func estimate(fsm: BattleFSM, sk: Dictionary) -> Dictionary:
 		total = int(a_blow.call(one)) + (n - 1) * int(a_blow.call(s))
 	if k != null and bool(plan.get("blast", false)):   # Netherworld Step sets every Karma Fire off
 		total += roundi(float(k.stacks) * float(k.cfg.get("blastTrueDmgPerStackAtk", 0.6)) * float(plan.get("blastK", 1.0)) * float(fsm.player_stats["attack"]))
+	if fsm.mech.hero != null: total += fsm.mech.hero.extra_damage(fsm, sk)
 	if total <= 0: return {}
 	var hits: int = maxi(1, int(sk.get("hits", 1)))
 	return {"total": total, "hits": hits, "per_hit": roundi(float(total) / float(hits)), "percent": roundi(100.0 * float(sk.get("damageMultiplier", 0.0)) * float(hits))}

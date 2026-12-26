@@ -18,10 +18,7 @@ func chk(name: String, cond: bool) -> void:
 
 
 func node_cfg() -> Dictionary:
-	var st: Dictionary = root.get_node("DataManager").call("get_stage", 1, 1)
-	for n: Variant in st.get("nodes", []):
-		if str((n as Dictionary).get("enemyId", "")) == "enemy_malvok": return n as Dictionary
-	return {}
+	return {"type": "BATTLE", "role": "ELITE", "enemyId": "enemy_malvok", "statScale": 0.82, "shieldLayers": 1, "hpScale": 0.56, "atkScale": 1.21}   # 1-1's rank A elite (its `guard`)
 
 
 func fresh(carry: Dictionary = {}) -> void:

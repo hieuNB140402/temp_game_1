@@ -376,7 +376,7 @@ class Player:
         hero = next((h for h in HEROES if h in self.heroes and self.arch_wins.get(h, 0) < max(g['need'] for g in ARCHIVE['heroGoals'] if g['type'] == 'wins')), 'hero_aldric_veyr')   # he plays the hero that still has a goal
         for n in st['nodes']:
             if n.get('type') != 'BATTLE': continue
-            e = self.arch_rng.choice(n.get('enemyPool') or [n['enemyId']])
+            e = n['enemyId']
             self.arch_kills[e] = self.arch_kills.get(e, 0) + 1
             self.arch_wins[hero] = self.arch_wins.get(hero, 0) + 1
         self.archive_claim()

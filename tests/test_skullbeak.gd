@@ -1,7 +1,7 @@
 extends SceneTree
 ## Headless tests for the Skullbeak (data/enemies.json "enemy_skullbeak", approved 2026-12-23): a normal enemy, a giant crow with a skull for
 ## a head, cut from the owner's one flat picture. Its data (stats from a sim, approved 2026-12-23, two attacks, multipliers, every hit parried or dodged, the clips
-## with hit times, the effects of each outcome, the way across written out), its Vietnamese, its sounds, its place (one of the six B enemies every normal
+## with hit times, the effects of each outcome, the way across written out), its Vietnamese, its sounds, its place (one of the seven B enemies every normal
 ## node and every mode's NORMAL pool draws from, since the owner's word of 2026-12-23) and real enemy turns, the "path" approach of EnemyMoveDirector among them (a real battle scene).
 ##   godot --headless --path . -s tests/test_skullbeak.gd        (prints SKULLBEAKTEST pass=N fail=M)
 var ok: int = 0
@@ -150,32 +150,23 @@ func _on(way: Array, t: float) -> float:
 	return float(way[-1][1])
 
 
+## The stages of the campaign he stands in (data/stages.json, written by tools/sim/stage_foes.py).
+func _places() -> Array:
+	var out: Array = []
+	for st: Dictionary in root.get_node("DataManager").call("get_all_stages"):
+		for n: Dictionary in st["nodes"]: if str(n.get("enemyId", "")) == "enemy_skullbeak": out.append("%d-%d" % [int(st["chapter"]), int(st["stage"])])
+	return out
+
+
 func test_pools() -> void:
-	var six: Array = ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", ID, "enemy_lantern_warlock", "enemy_eclipse_cantor"]
-	var normals: int = 0
-	var off: int = 0
-	var others: int = 0
-	for v: Variant in _json("res://data/stages.json")["stages"]:
-		if int((v as Dictionary).get("chapter", 1)) > 3: continue   # chapters 4 and 5 have pools of their own (test_sky)
-		for n: Variant in (v as Dictionary).get("nodes", []):
-			var nd: Dictionary = n as Dictionary
-			if str(nd.get("role", "")) == "NORMAL":
-				normals += 1
-				if nd.get("enemyPool", []) != six: off += 1
-			elif EnemyPool.fields(nd, ID): others += 1
-	chk("it shares all 42 normal nodes with the other five B enemies (%d, %d off)" % [normals, off], normals == 42 and off == 0)
-	chk("no elite or boss node fields it", others == 0)
+	var six: Array = ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", ID, "enemy_lantern_warlock", "enemy_eclipse_cantor", "enemy_gravelayer"]
+	var late: Array = six + ["enemy_pyre_eater", "enemy_welltaster"]   # chapters 2 and 3
+	var places: Array = _places()
+	chk("the campaign fields him where the table says %s" % str(places), places == ["1-3", "1-5", "1-9", "2-3", "3-1", "3-3", "4-3", "5-2"])
 	var modes: Dictionary = _json("res://data/modes.json")
 	var lists: Array = [modes["trial"]["pools"]["NORMAL"], modes["abyss"]["pools"]["NORMAL"]]
 	for t: Variant in modes["treasure"]["tiers"]: lists.append((t as Dictionary)["pools"]["NORMAL"])
-	chk("so do the modes' normal pools, with the Eclipsed Knight", lists.size() == 5 and lists.all(func(l: Variant) -> bool: return (l as Array) == six + ["enemy_eclipsed_knight", "enemy_sunpiercer", "enemy_bloodmail"]))
-	var em: Node = root.get_node("ExpeditionManager")
-	var seen: int = 0
-	for i: int in range(80):
-		em.call("start_stage_expedition", 1, 1)
-		if str(((em.get("nodes") as Array)[0] as Dictionary).get("enemyId", "")) == ID: seen += 1
-	em.set("active_run", false)
-	chk("1-1's first node meets it about a quarter of the time (%d / 80)" % seen, seen >= 6 and seen <= 40)
+	chk("so do the modes' normal pools, with the Eclipsed Knight", lists.size() == 5 and lists.all(func(l: Variant) -> bool: return (l as Array) == late + ["enemy_eclipsed_knight", "enemy_sunpiercer", "enemy_bloodmail", "enemy_half_given"]))
 
 
 func test_turns() -> void:

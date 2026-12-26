@@ -26,6 +26,7 @@ const CATCH_SEC: float = 0.28
 const HOME_AFTER_SEC: float = 0.45   # the hero's hop clear of the reaction (_on_defense) plays out before he steps home through the shadows
 
 var hud: BattleHUD
+var _met: HeroEdge = HeroEdge.new()   # where thrown things meet the hero
 var _serial: int = 0
 var _hits: Array = []   # the hits of the attack that began last (the FSM already holds the next one once the last is settled)
 var _cut: Array = []   # [hit index, sprite]: effects with "until": "defence" (the Lantern Warlock's imps) go the moment their hit is settled, an "on" effect takes over
@@ -56,7 +57,7 @@ func begin() -> bool:
 	var hold: float = float(fsm.moves.hold_ms(fsm))
 	var hits: Array = atk.get("hits", [])
 	_hits = hits
-	hud.enemy_actor.remove_meta(&"regain")
+	hud.enemy_actor.remove_meta(&"regain"); hud.enemy_actor.remove_meta(&"goal")
 	var any: bool = false
 	for i: int in range(hits.size()):
 		var hit: Dictionary = hits[i] as Dictionary
@@ -78,16 +79,16 @@ func begin() -> bool:
 			_clock.after(maxf(0.01, t_imp - wave), _wave.bind(_serial, i, str(hit.get("waveFrom", "mouth")), wave))
 	var first: Dictionary = hits[0] as Dictionary if not hits.is_empty() else {}
 	if any and bool(first.get("early", false)):   # the walk starts with the wind-up, not at the cue
-		var actor: UnitActor = hud.enemy_actor
-		var tw: Tween = actor.create_tween()
-		actor.adopt_action_tween(tw)
-		UnitStance.stop_slide(actor)
-		if first.has("path"): _path(first, -(hold + float(first.get("impactTimeMs", 0))) / 1000.0)
+		var actor: UnitActor = hud.enemy_actor; var tw: Tween = actor.create_tween()
+		actor.adopt_action_tween(tw); UnitStance.stop_slide(actor)
+		if str(first.get("approach", atk.get("approach", "walk"))) == "none": tw.tween_property(actor, "position", actor._home_pos, 0.25)   # he strikes from his place: the hero's skill may have pushed him off it
+		elif first.has("path"): _path(first, -(hold + float(first.get("impactTimeMs", 0))) / 1000.0)
 		else: _march(tw, actor, first, _hero_x() + float(first.get("reach", atk.get("reach", rv.rig.meta.get("reach", 145.0)))), (hold + float(first.get("impactTimeMs", 0))) / 1000.0)
 	return any
 
 
 func _march(tw: Tween, actor: UnitActor, hit: Dictionary, target: float, tti: float) -> void:
+	actor.set_meta(&"goal", target)   # parried while still on his way, he ends there (UnitStance.knock)
 	var from: float = actor.position.x
 	var clock: float = -tti
 	for v: Variant in hit.get("march", []):
@@ -134,9 +135,9 @@ func _fx(serial: int, idx: int, d: Dictionary) -> void:
 		if not (bool(d.get("stays", false)) and _still_swinging(idx)): return
 	var at: String = str(d.get("at", "hero_chest"))
 	var hero: UnitActor = hud.hero_actor
-	var pos: Vector2 = _place(at) + Vector2(float(d.get("dx", 0.0)), float(d.get("dy", 0.0)))
+	var pos: Vector2 = _place(at) + Vector2(float(d.get("dx", 0.0)), float(d.get("dy", 0.0))) + (_met.short_of(serial, idx) if at == "hero_chest" else Vector2.ZERO)
 	if d.has("shake"): EnemyFxKit.shake(hud, float((d["shake"] as Array)[0]), float((d["shake"] as Array)[1]), float(d.get("stop", 0.0)))   # "stop": a hit-stop (s)
-	if d.has("dim"): FxLayers._dim(hud.enemy_actor.get_parent(), d["dim"] as Array)   # [alpha, in, hold, out]: the background goes dark behind the fighters
+	if d.has("dim"): FxLayers._dim(hud.enemy_actor.get_parent(), d["dim"] as Array); SkyHud.leave(hud, d)   # [alpha, in, hold, out]: the background goes dark behind the fighters
 	if d.has("event"): hud.fsm._autoload("EventBus").emit_signal("enemy_passive", str(d["event"]), 0)   # its sound, the moment the hit is settled (EnemySfx)
 	if d.has("flare"): VfxKit.flare(hud.enemy_actor.get_parent(), pos, HudCues.FOG if hud.fsm.mech.blind < 1.0 else Color(str(d["flare"])), float(d.get("size", 80.0)), 0.35, deg_to_rad(float(d.get("rot", 20.0))))
 	if d.has("ghosts"): hud.enemy_actor.spawn_afterimage_trail(int(d["ghosts"]), 0.03, Color(0.55, 0.16, 0.14, 0.6))
@@ -147,14 +148,14 @@ func _fx(serial: int, idx: int, d: Dictionary) -> void:
 		opts["z"] = 0
 	if d.has("to"):   # a projectile: from `at` to `to` in `travel` s
 		var to: Vector2 = _place(str(d["to"])) + Vector2(float(d.get("to_dx", 0.0)), float(d.get("to_dy", 0.0)))
-		opts["to"] = to
-		opts["travel"] = float(d.get("travel", 0.3))
+		if str(d["to"]) == "hero_chest" and not d.has("to_dx"): to = _met.throw_at(serial, idx, hero, pos, to)   # it meets his body's edge, not his middle
+		opts["to"] = to; opts["travel"] = float(d.get("travel", 0.3)); opts["arc"] = float(d.get("arc", 0.0))   # "arc": the way bends so far up in its middle (pt)
 		if bool(d.get("aim", false)): opts["rot"] = rad_to_deg((to - pos).angle()) - 180.0
 	if bool(d.get("loop", false)):
 		opts["loop"] = true
 		opts["life"] = float(d.get("life", 0.5))
-	var spr: AnimatedSprite2D = RigForm.throw(hud.enemy_actor, d, pos, opts)
-	if d.has("until") and spr != null: _cut.append([idx if str(d["until"]) == "defence" else 98, spr])   # "stagger": only a Break takes it away (the gate)
+	var until: String = str(d.get("until", "")); if until == "relay": _cut_until(49 + idx)   # "relay": it stays until the next hit's own relay layer takes over (a parry holds the next hit back)
+	var spr: AnimatedSprite2D = RigForm.throw(hud.enemy_actor, d, pos, opts); if until != "" and spr != null: _cut.append([idx if until == "defence" else 50 + idx if until == "relay" else 98, spr])   # "stagger": only a Break takes it away (the gate)
 
 
 func _cut_until(idx: int) -> void:
@@ -207,11 +208,9 @@ func approach(sec: float, tti: float) -> void:
 	var tw: Tween = actor.create_tween()
 	actor.adopt_action_tween(tw)
 	if mode == "walk":
-		tw.tween_property(actor, "position:x", target, clampf(sec, 0.08, 1.2)).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+		actor.set_meta(&"goal", target); tw.tween_property(actor, "position:x", target, clampf(sec, 0.08, 1.2)).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
 		return
-	if mode == "march":
-		_march(tw, actor, hit, target, tti)
-		return
+	if mode == "march": _march(tw, actor, hit, target, tti); return
 	var feint: float = float(hit.get("feintOffsetMs", 0)) / 1000.0
 	var wait: float = maxf(0.0, sec - DASH_SEC)
 	if feint > 0.0 and tti - feint > 0.0 and tti - feint < wait:   # the fake start: a jerk forward and a stop

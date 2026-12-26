@@ -105,7 +105,7 @@ func _parry(perfect: bool) -> void:
 	if hero_actor == null or enemy_actor == null:
 		return
 	var cues: int = _cues
-	var met: String = enemy_actor.current_pose   # the clip whose blow was parried
+	var met: String = _parried_clip()
 	# The scoop plays at full speed first (UnitActor.CLASH_LEAD_SEC); the beat starts when the blades meet, so the frame that freezes shows the katana at the contact.
 	await get_tree().create_timer(UnitActor.CLASH_LEAD_SEC, true, false, true).timeout
 	if not is_inside_tree():
@@ -136,6 +136,16 @@ func _parry(perfect: bool) -> void:
 	if enemy_actor == null or _steady() or enemy_actor.current_pose == "defeated" or _cues != cues: return   # already closing in for the next hit: that move stands
 	if _state == BattleFSM.State.ENEMY_HIT_RESOLVE and enemy_actor.rig_view() != null: UnitStance.knock(enemy_actor, met); return   # the combo goes on
 	enemy_actor.play_clash_recoil(not _state in [BattleFSM.State.ENEMY_HIT_RESOLVE, BattleFSM.State.PLAYER_COUNTERATTACK])
+
+
+## The clip whose blow was parried: the hit's own, for a late parry finds the enemy already swinging the next one. A blow without one: what he plays.
+func _parried_clip() -> String:
+	var hud: BattleHUD = get_parent().get_node_or_null("HUD") as BattleHUD
+	if hud == null or hud.fsm == null: return enemy_actor.current_pose
+	var hits: Array = hud.fsm.active_attack.get("hits", []) as Array
+	var i: int = hud.fsm.hit_index
+	var clip: String = str((hits[i] as Dictionary).get("clip", hud.fsm.active_attack.get("clip", "") if i == 0 else "")) if i < hits.size() else ""
+	return clip if not clip.is_empty() else enemy_actor.current_pose
 
 
 ## A caster in the middle of a volley (rig.json clip "steady": the Kobold Mage): only his fire met the blade, so he keeps casting.

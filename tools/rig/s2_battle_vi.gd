@@ -89,7 +89,7 @@ func g_karma() -> void:
 	await _wait(8)
 	snap(103, "karma_purgatory")
 	# a long banner with a skill name, as a counter shows it
-	BattleThemeHelper.set_banner(hud.state_banner_bg, hud.state_banner, Loc.t("COUNTERATTACK! %s") % Loc.up("Reverse Scale Riposte"), Color(1.0, 0.86, 0.42), Color(0.95, 0.26, 0.28), true)
+	BattleThemeHelper.set_banner(hud.state_banner_bg, hud.state_banner, Loc.t("COUNTERATTACK! %s") % Loc.up("Reverse Scale"), Color(1.0, 0.86, 0.42), Color(0.95, 0.26, 0.28), true)
 	await _wait(6)
 	snap(104, "banner_counter")
 	for key: String in ["KHÔNG CHẶN ĐƯỢC: CHUẨN BỊ DODGE", "UNBLOCKABLE: PREPARE DODGE", "TELEGRAPH: PREPARE PARRY"]:

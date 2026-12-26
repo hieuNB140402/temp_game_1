@@ -58,7 +58,7 @@ func _initialize() -> void:
 	for n: Variant in stage["nodes"] as Array:
 		var nd: Dictionary = n as Dictionary
 		if str(nd.get("type", "")) != "BATTLE": continue
-		var pool: Array = nd.get("enemyPool", [nd["enemyId"]]) as Array
+		var pool: Array = [nd["enemyId"]]
 		var rk: String = str(dm.get_enemy(str(pool[0])).get("rank", ""))
 		if rk != "S" and not nodes.any(func(o: Dictionary) -> bool: return o["rk"] == rk): nodes.append({"rk": rk, "node": nd, "pool": pool})
 	var hk: float = float(OS.get_environment("HPK")) if OS.get_environment("HPK") != "" else 1.0

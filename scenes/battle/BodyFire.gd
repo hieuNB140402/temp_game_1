@@ -1,6 +1,6 @@
 class_name BodyFire
 extends Node
-## Bất Diệt Hỏa Thân in the world while it lasts (KarmaAura owns it): the fire over his whole body (BodyBlaze), and the burn a parry sets off
+## Quỷ Thần Nhập Thể in the world while it lasts (KarmaAura owns it): the fire over his whole body (BodyBlaze), and the burn a parry sets off
 ## (EventBus.karma_reflect): that fire flares, a lash of fire leaves the blade and goes off in the attacker's face. Data: data/karma_fx.json layers of
 ## vfx_karma_body with "persistent": true and "role": "reflect" (the lash: from "blade" at frac to the enemy + dx / dy, leaving t s after the parry,
 ## travel s; the burst: the enemy + dx / dy, t s after the parry, follow = it rides on him as he is thrown back, shake). The t of the reflect layers is

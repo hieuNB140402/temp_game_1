@@ -113,7 +113,7 @@ func on_hit(fsm: BattleFSM, skill: Dictionary, crit: bool = false, is_counter: b
 	_say("basicBleed", Loc.t("BLEED %d") % per, true)
 
 
-## The enemy's statuses ticked (`before` is the list as it was): each Bleed takes Break and heals the hero.
+## The enemy's statuses ticked (`before` is the list as it was): each Bleed takes Break; the hero is healed once.
 func on_enemy_tick(fsm: BattleFSM, before: Array) -> void:
 	var bleeds: int = 0
 	for st: Variant in before:
@@ -123,7 +123,7 @@ func on_enemy_tick(fsm: BattleFSM, before: Array) -> void:
 		var b: int = roundi(val("bleedBreak", "break")) * bleeds
 		fsm._damage_enemy_break(b); _say("bleedBreak", "+%d BREAK" % b, true)
 	if has("bleedHeal") and fsm.player_hp > 0:
-		var h: int = maxi(1, roundi(float(fsm.player_max_hp) * val("bleedHeal", "heal"))) * bleeds
+		var h: int = maxi(1, roundi(float(fsm.player_max_hp) * val("bleedHeal", "heal")))   # once a turn, however many Bleeds: Valeria's Marks never fade
 		fsm._heal_player(h); _say("bleedHeal", "", false)   # the heal shows its own number
 
 

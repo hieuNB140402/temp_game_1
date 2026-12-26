@@ -3,7 +3,7 @@ extends "res://tests/test_fight_flow.gd"
 ## one without the clip stands ready as before.   godot --headless --fixed-fps 60 --path . -s tests/test_enemy_entrance.gd   (FOE=<id,...> for some; prints FOETEST pass=N fail=M)
 
 const MAX_SECS: Dictionary = {"B": 1.3, "A": 1.6, "S": 2.3, "SS": 2.6}
-const LONGER: Dictionary = {"enemy_veyrath": 3.1, "enemy_azkarn": 2.6, "enemy_syzareth": 4.8}   # approved at this length by the owner
+const LONGER: Dictionary = {"enemy_veyrath": 3.1, "enemy_azkarn": 2.6, "enemy_syzareth": 4.8, "enemy_welltaster": 1.65}   # approved at this length by the owner
 
 
 func _initialize() -> void: _go.call_deferred()
@@ -41,7 +41,7 @@ func _enters(id: String, rank: String) -> void:
 			ok(who.visual_root.modulate.a == 0.0, "%s: not seen before he comes" % id)
 			if not tap: ok(_spun(id) == "", "%s: no joint ends a whole turn away from the idle, or it spins back (%s)" % [id, _spun(id)])
 			var stands: Array = (who.rig_view().rig.meta["enter"] as Dictionary).get("still", []) as Array if who.rig_view().rig.meta.has("enter") else []
-			if stands.size() > 0: ok(FxFlip.available(str(stands[0])) and e._stands.size() == 3, "%s: the picture that stands in his place" % id)
+			if stands.size() > 0: ok(FxFlip.available(str(stands[0])) and e._stands.size() in [3, 4], "%s: the picture that stands in his place" % id)
 			for l: Variant in FxLayers.layers("state_%s_enter" % id): ok((l as Dictionary).has("fx") and not str((l as Dictionary).get("anchor", "")).begins_with("point:"), "%s: a layer that a tap can end" % id)
 			var n: int = 0
 			while UnitEntrance.of(who) != null and n < 400:

@@ -26,6 +26,7 @@ var _at: PackedInt32Array = []                   # track -> the key it was at
 var _still: PackedFloat64Array = []              # the pose of a rig no track moves
 var _cur: PackedFloat64Array = []                # last pose worked out
 var _from: PackedFloat64Array = []               # the pose when the clip started
+var _fresh: bool = false                         # it still has to be brought within half a turn of the clip (_unwind)
 var _shown: PackedFloat64Array = []              # what the nodes were last given
 var _faded: PackedByteArray = []                 # and which were hidden then
 
@@ -42,6 +43,7 @@ func _init(joints: Dictionary, rest: Dictionary, hidden: Array) -> void:
 ## The clip about to play blends from the pose the rig is in; false when there is none yet.
 func start() -> bool:
 	_from = _cur.duplicate()
+	_fresh = true
 	return not _from.is_empty()
 
 
@@ -100,9 +102,19 @@ func put(name: String, a: Dictionary, t: float, dur: float, looped: bool, w: flo
 			var s: float = sin(TAU * (t / dur * v[5] + v[6]))
 			for c: int in range(N): p[b + c] += v[c] * s
 	if w < 1.0 and _from.size() == p.size():
+		if _fresh: _unwind(p)
 		for c: int in range(p.size()): p[c] = lerpf(_from[c], p[c], w)
 	_cur = p
 	_give(p)
+
+
+## A joint at -360 degrees looks as it does at 0, but blended by the numbers it would spin once round on its way there: whole turns are taken out before the blend, so
+## that every joint goes the short way. A joint within half a turn of the clip is left as it is.
+func _unwind(to: PackedFloat64Array) -> void:
+	_fresh = false
+	for r: int in range(2, to.size(), N):
+		var d: float = to[r] - _from[r]
+		if absf(d) > 180.0: _from[r] += 360.0 * roundf(d / 360.0)
 
 
 func _give(p: PackedFloat64Array) -> void:

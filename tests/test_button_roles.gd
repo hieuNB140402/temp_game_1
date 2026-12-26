@@ -234,6 +234,16 @@ func t_hero() -> void:
 	tab.call("_open_picker")
 	await a.wait(14)
 	a.screen("CHOOSE A HERO, Gems for one, offline (the trial ad locked)", tab.get("_picker"), true)
+	HeroUnlock.present(tab, "hero_hellfire_samurai", tab.get_global_rect(), tab.refresh)
+	var bought: HeroUnlockShow = home.popup_host.get_child(-1) as HeroUnlockShow
+	bought.set("_hurry", true)
+	for i: int in range(90): if bought.plate == null: await a.wait(1)
+	await a.wait(40)
+	a.screen("a hero just bought", bought, true)
+	a.expect("a hero just bought", bought, "CONTINUE", "primary")
+	a.expect("a hero just bought", bought, "SKILLS", "secondary")
+	bought.continue_btn.pressed.emit()
+	await a.wait(2)
 	await a.clean()
 
 

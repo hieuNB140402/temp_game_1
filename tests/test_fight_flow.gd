@@ -49,7 +49,7 @@ func _ready_to_act() -> bool:
 
 
 func _turns() -> void:
-	for eid: String in ["enemy_malvok", "enemy_gargoyle", "enemy_azkarn", "enemy_syzareth", "enemy_skullbeak"]:
+	for eid: String in ["enemy_malvok", "enemy_gargoyle", "enemy_azkarn", "enemy_syzareth", "enemy_auremont", "enemy_skullbeak"]:
 		fsm.start_expedition_node("hero_aldric_veyr", {"chapter": 0, "stage": 0, "rewards": {}}, {"type": "BATTLE", "role": "NORMAL", "enemyId": eid}, RunEffects.build([], {}, "NONE"), {})
 		hud.sync_combat_actors()
 		ok(await _ready_to_act(), "%s: the first turn comes" % eid)
@@ -142,7 +142,29 @@ func _win(ch: int, st: int, curse: Array = []) -> void:
 	em.call("start_stage_expedition", ch, st, curse)
 	await _battle((em.get("nodes") as Array).size() - 1)
 	fsm.enemy_hp = 0; fsm._enter_post_action_check()
+	if not SecondLife.next(fsm).is_empty(): await _king()
 	await _frames(40)
+
+
+## 5-5: Syzareth has fallen, the scene plays (KingReveal), the king stands there and falls in his turn (KingDawn), the ending of the campaign (Ending): only then the result.
+func _king() -> void:
+	ok(not hud.end_screen.is_visible_in_tree(), "Syzareth falls: no result yet")
+	var g: int = 0
+	while (str(fsm.enemy_data["id"]) != "enemy_auremont" or not hud.decision_box.visible) and g < 900: await process_frame; g += 1
+	ok(g > 380 and g < 700, "the king comes out of him, then the hero has the turn (%d frames)" % g)
+	ok(hud.enemy_actor.unit_id == "enemy_auremont" and hud.enemy_actor.visual_root.modulate.a == 1.0 and FxWarm._held == "enemy_auremont", "he is seen, and only his art is held")
+	fsm.enemy_hp = 0; fsm._enter_post_action_check()
+	await _frames(60)
+	ok(not hud.end_screen.is_visible_in_tree(), "his end is a scene of its own")
+	g = 0
+	while not hud.end_screen.is_visible_in_tree() and not hud.has_node("Ending") and g < 900: await process_frame; g += 1
+	if hud.has_node("Ending"):      # the first win of the campaign's last stage: its ending comes between (test_ending), skipped here
+		ok(not hud.end_screen.is_visible_in_tree(), "the ending first, the result after it")
+		var e: Ending = hud.get_node("Ending") as Ending
+		while e.scene == null or e.scene.beat < 0: await process_frame
+		e.scene.skip_pressed.emit(); await _frames(3)
+		e.board.buttons[1].pressed.emit(); await _frames(60)
+	ok(g < 700 and hud.end_screen.is_visible_in_tree(), "then the result (%d frames)" % (g + 60))
 
 
 func _on() -> void:
@@ -169,6 +191,10 @@ func _on() -> void:
 	ok(int(_prog()["selectedStage"]) == 1 and int(_prog()["highestStage"]) == 3, "an old stage played again leaves Home where it was")
 	await _win(1, 10)
 	ok(RunEnd.next_of(hud) == Vector2i(2, 1), "after 1-10 comes 2-1")
+	var won: int = ArchiveBook.wins("hero_aldric_veyr")
+	await _win(5, 5)
+	hud._on_victory_continue(); await _frames(30)
+	ok(ArchiveBook.kills("enemy_syzareth") == 1 and ArchiveBook.kills("enemy_auremont") == 1 and ArchiveBook.wins("hero_aldric_veyr") == won + 1, "one fight, two fallen in the ARCHIVE, one win for the hero")
 	await _win(5, 5)
 	ok(hud.end_screen.find_child("NextStageBtn", true, false) == null and hud.end_screen.find_child("ContinueBtn", true, false) != null, "nothing after 5-5")
 

@@ -12,7 +12,7 @@ func _groups() -> Array[String]: return ["foes"]
 func g_foes() -> void:
 	rich_save({"all_cleared": true})
 	var n: int = 14
-	for id: String in ["enemy_gargoyle", "enemy_spearman", "enemy_kobold_mage", "enemy_lantern_warlock", "enemy_malvok", "enemy_veyrath", "enemy_syzareth"]:
+	for id: String in ["enemy_gargoyle", "enemy_spearman", "enemy_kobold_mage", "enemy_lantern_warlock", "enemy_malvok", "enemy_veyrath", "enemy_syzareth", "enemy_auremont"]:
 		for i: int in range(n): ArchiveBook.note_win(id, ALDRIC)
 		n = maxi(2, n - 2)
 	ArchiveBook.note_met("enemy_skullbeak")
@@ -20,7 +20,7 @@ func g_foes() -> void:
 	(ArchiveBook._store()["claimed"] as Dictionary)["enemy_malvok"] = [0]
 	HeroLevels.grant(ALDRIC, HeroLevels.xp_at(12) + 40)
 	var home: MainHome = await make_home("ARCHIVE")
-	await _page(home, "MONSTERS", ["enemy_malvok", "enemy_gargoyle", "enemy_syzareth", "enemy_skullbeak"], 1)
+	await _page(home, "MONSTERS", ["enemy_malvok", "enemy_gargoyle", "enemy_syzareth", "enemy_auremont", "enemy_skullbeak"], 1)
 	await _page(home, "HEROES", [ALDRIC], 11)
 	await _page(home, "PRACTICE", ["enemy_malvok", "enemy_gargoyle", "enemy_syzareth"], 21)
 

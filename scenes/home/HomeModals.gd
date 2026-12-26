@@ -1,7 +1,7 @@
 class_name HomeModals
 extends RefCounted
 ## Behaviour shared by the Home hub's dialogs: a dim backdrop that closes on tap, pop-in / pop-out motion,
-## the Settings content (two VolumeRow, the 30 / 60 fps as PickTiles, the language as a DropPick; the QA offline toggle only in builds with the "qa" feature)
+## the Settings content (two VolumeRow, the 30 / 60 fps as PickTiles, the language as a DropPick, the tutorial again; the QA offline toggle only in builds with the "qa" feature)
 ## and styling of the Settings dialog.
 
 
@@ -38,6 +38,12 @@ static func setup(main: Control, settings: PanelContainer) -> void:
 		var row: Control = rows[row_name] as Control
 		row.name = row_name
 		vb.add_child(row)
+	if TutorialFlow.step() == "DONE":
+		var again: SlateButton = SlateButton.new().setup("REPLAY THE TUTORIAL", "scroll", "slate", 34)
+		again.name = "TutorialBtn"
+		again.custom_minimum_size = Vector2(0.0, 112.0)
+		again.pressed.connect(TutorialFlow.replay)
+		vb.add_child(again)
 	var offline: Control = settings.get_node("VBox/OfflineToggle") as Control
 	vb.move_child(offline, -1)
 	offline.visible = OS.has_feature("qa")

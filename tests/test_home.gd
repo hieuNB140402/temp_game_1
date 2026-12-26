@@ -143,6 +143,7 @@ func test_shop_ads() -> void:
 	(home.shop_tab_host.get_child(0) as ShopLootboxTab).refresh()
 	await _wait(3)
 	var shr: ShopShrine = (home.shop_tab_host.get_child(0) as ShopLootboxTab).shrine
+	shr.show_box("box_golden")
 	chk("the S chest with no special key asks Gems", shr.box_id == "box_golden" and shr.mode_for(1) == "FALLBACK")
 	shr.turn(1)
 	chk("the A chest shows the keys held on its button: 3/1, open", shr.one_btn.label.text == "3/1" and not shr.one_btn.disabled)

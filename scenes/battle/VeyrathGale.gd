@@ -7,7 +7,7 @@ extends RefCounted
 ##       dodge. A second blinding hit renews it; it does nothing against another enemy (an expedition carries statuses to the next node).
 ##   hit "tearBuff": n   a hit that lands (not parried or dodged; a fire shield that soaks it all is torn too) takes n of the hero's buffs
 ##       from his own skills away, the strongest first: the A Tu La realm,
-##       Bất Diệt Hỏa Thân, the fire shield, then a skill's self buff (Thế Thủ Luyện Ngục's wider parry window).
+##       Quỷ Thần Nhập Thể, the fire shield, then a skill's self buff (Quỷ Diện Thủ's wider parry window).
 ## Hooks: EnemyPassives.on_hit_landed and on_turn_end. The HUD side is VeyrathGaleHud (EventBus.enemy_passive "blind" / "buff_torn").
 
 const TYPE: String = "BLIND"

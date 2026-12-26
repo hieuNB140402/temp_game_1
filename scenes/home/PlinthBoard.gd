@@ -11,7 +11,6 @@ var title: Label
 var close_btn: Button
 var body: VBoxContainer
 var stage: PlinthPicture
-var _back_quits: bool = true   # what Back did before the board came up
 
 
 func _shell(width: float, stage_h: float = STAGE_H) -> void:
@@ -57,9 +56,6 @@ func _shell(width: float, stage_h: float = STAGE_H) -> void:
 	stage = PlinthPicture.new()
 	stage.custom_minimum_size = Vector2(0.0, stage_h)
 	body.add_child(stage)
-	_back_quits = get_tree().quit_on_go_back
-	visibility_changed.connect(_on_shown)
-	_on_shown()
 
 
 ## The day's ads of an offer that are left, as gems under a WATCH AD button.
@@ -67,14 +63,6 @@ func _pips() -> AdPips:
 	var p := AdPips.new()
 	p.name = "AdsLeft"
 	return p
-
-
-func _on_shown() -> void:
-	if not is_inside_tree(): return
-	if visible:
-		_back_quits = get_tree().quit_on_go_back
-		get_tree().set_deferred("quit_on_go_back", false)
-	else: get_tree().set_deferred("quit_on_go_back", _back_quits)
 
 
 func _notification(what: int) -> void:

@@ -3,6 +3,22 @@
  "number": "ffe9a0",
  "groups": [
   {
+   "color": "ffd35a",
+   "words": [
+    "PARRY",
+    "Gold light",
+    "Ánh vàng"
+   ]
+  },
+  {
+   "color": "ff6a6a",
+   "words": [
+    "DODGE",
+    "Red light",
+    "Ánh đỏ"
+   ]
+  },
+  {
    "color": "ff5a68",
    "words": [
     "Crimson Marks",
@@ -126,6 +142,7 @@
   {
    "color": "ffd24a",
    "words": [
+    "Phá Thế",
     "Break"
    ]
   },

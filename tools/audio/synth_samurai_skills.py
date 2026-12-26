@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """What the Hellfire Samurai's skills sound like around the owner's own slash (hs_hit_slash) and sheathe (hs_sheathe), which stay as they are: fire, chains, the
-pit and its hands, mixed from the CC0 recordings already in the project (beast_kit.py finds them). The ultimate and Heavenfire Pyre are in synth_samurai.py.
+pit and its hands, mixed from the CC0 recordings already in the project (beast_kit.py finds them). The ultimate and Heavenfire Descent are in synth_samurai.py.
 
   <venv python> -I tools/audio/synth_samurai_skills.py <out folder> [cue id ...]     (needs numpy and GStreamer)
 

@@ -1,0 +1,387 @@
+{
+ "_doc": "Sound cues of the Half-Given: one file per id. tools/audio/wire_enemy_cues.py wire <folder> --manifest tools/audio/half_given_cues.json converts what is there and wires data/audio.json \"enemies\" (tools/audio/synth_half_given.py mixes them from recordings). clips: rig clip -> ms from the clip start (the blow is the clip's `hit`). priority 1 = core, 2 = optional.",
+ "enemy": "enemy_half_given",
+ "cues": [
+  {
+   "id": "hg_sink",
+   "clips": {
+    "atk_loose_1": [
+     100
+    ]
+   },
+   "priority": 1,
+   "moment": "Chùng người, bật lên ở 400 ms",
+   "length": "0.72 s",
+   "feel": "hụt hơi, chân đạp đá",
+   "volumeDb": -8,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "hg_hew",
+   "clips": {
+    "atk_loose_1": [
+     940
+    ]
+   },
+   "priority": 1,
+   "moment": "Chém xuống qua người ở 160 ms, vào đá ở 210 ms",
+   "length": "1.05 s",
+   "feel": "đường cắt đều, khối nặng, đá vỡ",
+   "volumeDb": -1,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "hg_wrench",
+   "clips": {
+    "atk_loose_2": [
+     40
+    ]
+   },
+   "priority": 1,
+   "moment": "Ghì người giật kiếm khỏi đá",
+   "length": "0.28 s",
+   "feel": "gồng, đá nghiến",
+   "volumeDb": -11,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "hg_rip",
+   "clips": {
+    "atk_loose_2": [
+     260
+    ]
+   },
+   "priority": 1,
+   "moment": "Kiếm rời đá ở 50 ms, qua người ở 140 ms",
+   "length": "0.80 s",
+   "feel": "đá bật, cắt ngược lên",
+   "volumeDb": -2,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "hg_land",
+   "clips": {
+    "atk_loose_2": [
+     960
+    ]
+   },
+   "priority": 2,
+   "moment": "Đáp về chỗ",
+   "length": "0.50 s",
+   "feel": "hai bàn chân, thở gấp",
+   "volumeDb": -9,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "hg_draw",
+   "clips": {
+    "atk_blood_1": [
+     300
+    ]
+   },
+   "priority": 1,
+   "moment": "Kéo lưỡi kiếm qua vết cắt",
+   "length": "0.38 s",
+   "feel": "ướt, họng nghiến",
+   "volumeDb": -7,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "hg_fling",
+   "clips": {
+    "atk_blood_1": [
+     680
+    ]
+   },
+   "priority": 1,
+   "moment": "Vẩy máu ở 120 ms, rơi từ 300 ms",
+   "length": "0.72 s",
+   "feel": "gió, roi ướt, giọt nặng trên đá",
+   "volumeDb": -5,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "hg_rise",
+   "clips": {
+    "atk_blood_1": [
+     1370
+    ]
+   },
+   "priority": 1,
+   "moment": "Máu dựng từ phía trước ở 130 ms",
+   "length": "0.72 s",
+   "feel": "máu dâng, đâm liên tiếp",
+   "volumeDb": -3,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "hg_turn_up",
+   "clips": {
+    "atk_blood_2": [
+     210
+    ]
+   },
+   "priority": 1,
+   "moment": "Máu dựng từ sau lưng ở 130 ms",
+   "length": "0.72 s",
+   "feel": "như trên, trầm hơn",
+   "volumeDb": -3,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "hg_gather",
+   "clips": {
+    "atk_blood_3": [
+     60
+    ]
+   },
+   "priority": 1,
+   "moment": "Sụp người dồn sức",
+   "length": "0.40 s",
+   "feel": "máu chảy ngược, không khí bị hút",
+   "volumeDb": -9,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "hg_great",
+   "clips": {
+    "atk_blood_3": [
+     440
+    ]
+   },
+   "priority": 1,
+   "moment": "Lưỡi lớn trồi ở 140 ms",
+   "length": "1.15 s",
+   "feel": "nặng nhất, sàn vỡ, máu rơi",
+   "volumeDb": -1,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "hg_whirl",
+   "clips": {
+    "atk_finish_1": [
+     150
+    ]
+   },
+   "priority": 1,
+   "moment": "Xoay lưỡi về phía mình",
+   "length": "0.42 s",
+   "feel": "gió, hít sâu",
+   "volumeDb": -9,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "hg_scratch",
+   "clips": {
+    "atk_finish_1": [
+     640
+    ]
+   },
+   "priority": 2,
+   "moment": "Vết rạch hiện ra",
+   "length": "0.34 s",
+   "feel": "sợi rách từng chút",
+   "volumeDb": -12,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "hg_in",
+   "clips": {
+    "atk_finish_1": [
+     960
+    ]
+   },
+   "priority": 1,
+   "moment": "Đâm vào mình ở 70 ms, mũi ra ở 140 ms",
+   "length": "0.85 s",
+   "feel": "phập, rách, cắt",
+   "volumeDb": -1,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "hg_out_half",
+   "clips": {
+    "atk_finish_2": [
+     50
+    ]
+   },
+   "priority": 1,
+   "moment": "Rút nửa lưỡi",
+   "length": "0.20 s",
+   "feel": "ướt, họng nghiến",
+   "volumeDb": -10,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "hg_in_again",
+   "clips": {
+    "atk_finish_2": [
+     240
+    ]
+   },
+   "priority": 1,
+   "moment": "Đâm lại từ trên",
+   "length": "0.85 s",
+   "feel": "như trên, trầm hơn",
+   "volumeDb": -1,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "hg_bow",
+   "clips": {
+    "atk_finish_3": [
+     60
+    ]
+   },
+   "priority": 1,
+   "moment": "Gục xuống, cửa lớn nhất lấy hơi",
+   "length": "0.38 s",
+   "feel": "không khí bị hút, im một nhịp",
+   "volumeDb": -9,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "hg_sever",
+   "clips": {
+    "atk_finish_3": [
+     440
+    ]
+   },
+   "priority": 1,
+   "moment": "Giật kiếm ra ở 50 ms, cả lưỡi quét ở 180 ms",
+   "length": "1.20 s",
+   "feel": "rách lớn, cắt lớn, khối trầm",
+   "volumeDb": 0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "hg_shut",
+   "clips": {
+    "atk_finish_3": [
+     950
+    ]
+   },
+   "priority": 2,
+   "moment": "Vết rạch khép lại",
+   "length": "0.30 s",
+   "feel": "hút vào, chạm môi",
+   "volumeDb": -11,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "hg_hurt",
+   "clips": {
+    "hurt": [
+     10
+    ],
+    "hurt_stunned": [
+     10
+    ]
+   },
+   "priority": 1,
+   "moment": "Trúng đòn",
+   "length": "0.45 s",
+   "feel": "ướt, tiếng gằn",
+   "volumeDb": -5,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "hg_fall",
+   "clips": {
+    "stagger": [
+     10
+    ]
+   },
+   "priority": 1,
+   "moment": "Choáng, xuống bốn chi ở 410 ms",
+   "length": "0.95 s",
+   "feel": "rách, giọng vỡ, đập đá",
+   "volumeDb": -3,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "hg_stand",
+   "clips": {
+    "recover": [
+     10
+    ]
+   },
+   "priority": 1,
+   "moment": "Giật tay ra và gầm ở 520 ms",
+   "length": "1.00 s",
+   "feel": "gồng, rách, gầm",
+   "volumeDb": -3,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "hg_let_go",
+   "clips": {
+    "defeated": [
+     10
+    ]
+   },
+   "priority": 1,
+   "moment": "Đòn cuối, buông tay",
+   "length": "0.65 s",
+   "feel": "tiếng cuối, hơi thoát",
+   "volumeDb": -3,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "hg_taken",
+   "clips": {
+    "defeated": [
+     610
+    ]
+   },
+   "priority": 1,
+   "moment": "Cửa mở, kéo hắn vào, sập lại ở 670 ms",
+   "length": "1.15 s",
+   "feel": "rách lớn, hút, khép, giọt máu",
+   "volumeDb": -2,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "hg_burst",
+   "clips": {
+    "enter": [
+     0
+    ]
+   },
+   "priority": 1,
+   "moment": "Vết rạch toác, hắn lao ra",
+   "length": "0.62 s",
+   "feel": "rách lớn, gầm, chân",
+   "volumeDb": -2,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "hg_taut",
+   "clips": {
+    "enter": [
+     340
+    ]
+   },
+   "priority": 1,
+   "moment": "Sợi đỏ căng, gót cày đá",
+   "length": "0.24 s",
+   "feel": "da căng, đá nghiến",
+   "volumeDb": -6,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "hg_loose",
+   "clips": {
+    "enter": [
+     510
+    ]
+   },
+   "priority": 1,
+   "moment": "Chém đứt ở 150 ms, đổ xuống ở 330 ms",
+   "length": "0.95 s",
+   "feel": "cắt, đứt, chân, thở",
+   "volumeDb": -1,
+   "pitchVariance": 0.04
+  }
+ ]
+}

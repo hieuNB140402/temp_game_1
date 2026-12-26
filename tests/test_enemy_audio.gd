@@ -14,7 +14,7 @@ func chk(name: String, cond: bool) -> void:
 	else: bad += 1; print("FAIL ", name)
 
 
-func _stream(key: String) -> AudioStream: return (am._custom.get(key, {}) as Dictionary).get("stream") as AudioStream
+func _stream(key: String) -> AudioStream: return load(str((am._custom[key] as Dictionary)["file"])) as AudioStream if am._custom.has(key) else null
 
 
 func _playing(key: String) -> bool:

@@ -36,7 +36,7 @@ func _build_page(title: String, backdrop: String = "", shade: Color = SHADE) -> 
 
 ## No page of the ARCHIVE lies over this one.
 func _is_top() -> bool:
-	return get_children().all(func(c: Node) -> bool: return not (c is GearSheet) or c.is_queued_for_deletion())
+	return get_children().all(func(c: Node) -> bool: return not (c is GearSheet or c is Ending) or c.is_queued_for_deletion())
 
 
 func _notification(what: int) -> void:

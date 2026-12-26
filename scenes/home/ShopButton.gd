@@ -40,6 +40,7 @@ func setup(caption_text: String, icon_name: String, text_: String, family: Strin
 	row.add_child(caption)
 	_apart = Control.new()   # what is opened, then its price
 	_apart.custom_minimum_size.x = 12.0
+	_apart.mouse_filter = Control.MOUSE_FILTER_IGNORE   # or a strip in the middle of the button took no tap
 	_apart.visible = false
 	row.add_child(_apart)
 	_icon = UiKit.icon_rect("coin", 44)

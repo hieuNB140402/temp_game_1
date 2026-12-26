@@ -1,0 +1,392 @@
+{
+ "_doc": "The cutscenes of the tutorial and, end_*, the ending of the campaign (scenes/tutorial/Cutscene.gd plays them on CutsceneStage; Ending.gd puts the end_* ones together, PARTS). A scene: place (background), sun [x, y], gate x, men, start (numbers) and beats {secs, say, words (where the line begins, of the height), cues}. A cue at its second t: set/to/in (a number of the stage), who/clip/stay/speed, fx/x/down/wait/id/behind/front/dye, go (id), bolt (who), shake, sound/db, on (a held clip goes on), title (the name of the game, Ending only). Of a morning: morning [x, y] of the sun, moon [x, y], props {name, art, x, down}, the numbers dawn, night, glow, fall and ash (the ash stops falling), climb (the light on the gate). The narrator reads each line: assets/audio/voice/vo_<scene>_<number of the beat, from 1>.wav (tools/audio/narrate.py); change a line and it must be read again.",
+ "scenes": {
+  "night": {
+   "place": "bg_ch5_sky",
+   "sun": [
+    694,
+    222
+   ],
+   "men": [
+    {"name": "m1", "unit": "hero_aldric_veyr", "x": 150, "down": -14, "beat": 0.4, "dye": "8f96a6"},
+    {"name": "m2", "unit": "hero_aldric_veyr", "x": 290, "down": 4, "beat": 1.3, "dye": "8f96a6"},
+    {"name": "m3", "unit": "hero_aldric_veyr", "x": 425, "down": -14, "beat": 2.0, "dye": "8f96a6"},
+    {"name": "m4", "unit": "hero_aldric_veyr", "x": 560, "down": 4, "beat": 0.9, "dye": "8f96a6"},
+    {"name": "aldric", "unit": "hero_aldric_veyr", "x": 760}
+   ],
+   "start": {"zoom": 1.15, "look": 540, "feet": 0.7},
+   "beats": [
+    {
+     "secs": 5.5,
+     "say": "The Order fed its altar one life after another.",
+     "cues": [
+      {"t": 0, "set": "light", "to": 1, "in": 1.4},
+      {"t": 0, "set": "zoom", "to": 1.32, "in": 9},
+      {"t": 0.6, "set": "cover", "to": 0.62, "in": 4.6},
+      {"t": 1.5, "set": "night", "to": 0.35, "in": 3.7},
+      {"t": 2.2, "sound": "al_gather", "db": -8}
+     ]
+    },
+    {
+     "secs": 5.6,
+     "say": "At the last one, the sky cracked and the sun went out.",
+     "cues": [
+      {"t": 0, "set": "cover", "to": 1, "in": 2.0},
+      {"t": 0.3, "set": "night", "to": 1, "in": 2.0},
+      {"t": 1.9, "sound": "al_dim"},
+      {"t": 1.9, "set": "crown", "to": 1, "in": 0.5},
+      {"t": 1.95, "shake": [ 10, 0.6 ]},
+      {"t": 2.4, "set": "ash", "to": 0.5, "in": 2.6}
+     ]
+    },
+    {
+     "secs": 5.2,
+     "say": "What fell like snow was ash. It was still warm.",
+     "cues": [
+      {"t": 0, "set": "ash", "to": 1, "in": 2.5},
+      {"t": 0, "set": "zoom", "to": 1.32, "in": 4.2},
+      {"t": 0, "set": "look", "to": 560, "in": 4.2},
+      {"t": 1.6, "who": "m2", "clip": "hurt", "speed": 0.7},
+      {"t": 2.3, "who": "m4", "clip": "hurt", "speed": 0.7},
+      {"t": 3.0, "who": "m1", "clip": "hurt", "speed": 0.7}
+     ]
+    },
+    {
+     "secs": 8.6,
+     "say": "Aldric took the black lightning on his shield.",
+     "cues": [
+      {"t": 1.9, "who": "aldric", "clip": "skill_ironwall", "stay": 1.3, "speed": 1.7},
+      {"t": 2.2, "sound": "al_wall"},
+      {"t": 2.6, "set": "light", "to": 0.5, "in": 0.4},
+      {"t": 3.2, "sound": "hush:3300"},
+      {"t": 3.55, "bolt": [ 250, -60 ], "size": 0.9, "secs": 0.42},
+      {"t": 3.55, "sound": "al_slam", "db": -3},
+      {"t": 3.55, "shake": [ 22, 0.4 ]},
+      {"t": 3.55, "fx": "hero_aldric/slam_up", "x": 250, "down": -40, "dye": "b99ae6"},
+      {"t": 3.56, "set": "light", "to": 1.35, "in": 0.04},
+      {"t": 3.62, "set": "light", "to": 0.45, "in": 0.3},
+      {"t": 4.2, "bolt": [ 1000, -30 ], "size": 1.15, "secs": 0.45},
+      {"t": 4.2, "sound": "al_slam", "db": 0},
+      {"t": 4.2, "shake": [ 32, 0.45 ]},
+      {"t": 4.2, "fx": "hero_aldric/slam_up", "x": 1000, "down": -20, "dye": "b99ae6"},
+      {"t": 4.21, "set": "light", "to": 1.5, "in": 0.04},
+      {"t": 4.27, "set": "light", "to": 0.4, "in": 0.3},
+      {"t": 4.95, "bolt": "aldric", "size": 1.75, "secs": 1.0},
+      {"t": 4.95, "sound": "al_verdict"},
+      {"t": 4.95, "shake": [ 62, 1.1 ]},
+      {"t": 4.95, "set": "light", "to": 1.9, "in": 0.05},
+      {"t": 4.96, "fx": "hero_aldric/quake_up", "x": 800, "down": 10, "front": true, "dye": "c9aef2"},
+      {"t": 4.97, "fx": "hero_aldric/plate_hit", "x": 815, "down": -215, "front": true, "dye": "b99ae6"},
+      {"t": 5.0, "fx": "hero_aldric/slam_up", "x": 815, "down": 6, "front": true, "dye": "b99ae6"},
+      {"t": 5.0, "set": "aldric.x", "to": 722, "in": 0.35},
+      {"t": 5.1, "set": "light", "to": 1.0, "in": 1.0},
+      {"t": 5.3, "who": "m4", "clip": "defeated", "stay": 1.45},
+      {"t": 5.35, "sound": "al_crush", "db": -4},
+      {"t": 5.6, "who": "m3", "clip": "defeated", "stay": 1.45},
+      {"t": 5.7, "sound": "al_land", "db": -4},
+      {"t": 5.85, "who": "m1", "clip": "defeated", "stay": 1.45},
+      {"t": 6.05, "sound": "al_land", "db": -5},
+      {"t": 6.15, "who": "m2", "clip": "defeated", "stay": 1.45},
+      {"t": 6.3, "sound": "al_land", "db": -6},
+      {"t": 6.6, "sound": "al_land", "db": -7}
+     ]
+    },
+    {
+     "secs": 5.6,
+     "say": "It was not enough.",
+     "cues": [
+      {"t": 0.2, "set": "m4.grey", "to": 1, "in": 2.6},
+      {"t": 0.5, "set": "m3.grey", "to": 1, "in": 2.6},
+      {"t": 0.8, "set": "m2.grey", "to": 1, "in": 2.6},
+      {"t": 1.0, "set": "m1.grey", "to": 1, "in": 2.6},
+      {"t": 0.6, "who": "aldric", "clip": "defeated", "stay": 1.45, "speed": 0.8},
+      {"t": 1.75, "sound": "al_land", "db": -3},
+      {"t": 0.5, "set": "zoom", "to": 1.25, "in": 4.5},
+      {"t": 0.5, "set": "look", "to": 480, "in": 4.5},
+      {"t": 4.2, "set": "light", "to": 0, "in": 1.3}
+     ]
+    }
+   ],
+   "day": "fff0d6",
+   "bright": 1.1
+  },
+  "legion": {
+   "place": "bg_battle",
+   "men": [
+    {"name": "aldric", "unit": "hero_aldric_veyr", "x": 640}
+   ],
+   "start": {"zoom": 1.7, "look": 600, "ash": 0.5, "night": 0.35},
+   "beats": [
+    {
+     "secs": 4.0,
+     "say": "They say he walked out alone.",
+     "cues": [
+      {"t": 0, "set": "light", "to": 1, "in": 1.2},
+      {"t": 0, "set": "zoom", "to": 1.5, "in": 3.8}
+     ]
+    },
+    {
+     "secs": 5.6,
+     "say": "His vanguard walks in the ash on his armour.",
+     "cues": [
+      {"t": 0, "set": "zoom", "to": 1.2, "in": 4.6},
+      {"t": 0.2, "sound": "al_gather", "db": -4},
+      {"t": 0.3, "fx": "hero_aldric/iron_far", "x": 640, "down": -26, "wait": 25, "id": "far", "behind": "aldric", "dye": "9a90ac", "speed": 0.6},
+      {"t": 0.9, "fx": "hero_aldric/iron_far", "x": 330, "down": -26, "wait": 25, "id": "far2", "behind": "aldric", "dye": "9a90ac", "speed": 0.6},
+      {"t": 1.6, "sound": "al_wall", "db": -3},
+      {"t": 1.5, "fx": "hero_aldric/muster", "x": 470, "down": 0, "wait": 50, "id": "near", "behind": "aldric", "speed": 0.7},
+      {"t": 2.6, "sound": "al_spears", "db": -5},
+      {"t": 2.7, "shake": [ 9, 0.3 ]}
+     ]
+    },
+    {
+     "secs": 4.6,
+     "say": "He never calls them. They come.",
+     "cues": [
+      {"t": 0.2, "who": "aldric", "clip": "skill_bulwark", "stay": 1.12, "speed": 0.9},
+      {"t": 1.35, "sound": "al_roar", "db": -3},
+      {"t": 1.35, "shake": [ 12, 0.4 ]},
+      {"t": 3.0, "go": "near"},
+      {"t": 3.2, "go": "far"},
+      {"t": 3.3, "go": "far2"},
+      {"t": 3.9, "set": "light", "to": 0, "in": 0.7}
+     ]
+    }
+   ]
+  },
+  "gate": {
+   "place": "bg_battle",
+   "gate": 790,
+   "men": [
+    {"name": "aldric", "unit": "hero_aldric_veyr", "x": 330}
+   ],
+   "start": {"zoom": 1.04, "look": 590, "ash": 0.35, "night": 0.15, "feet": 0.68},
+   "beats": [
+    {
+     "secs": 4.9,
+     "say": "The gate of the sanctuary was barred from outside.",
+     "cues": [
+      {"t": 0, "set": "light", "to": 1, "in": 1.0},
+      {"t": 0, "set": "zoom", "to": 1.16, "in": 4.0},
+      {"t": 0, "set": "look", "to": 600, "in": 4.0}
+     ]
+    },
+    {
+     "secs": 3.6,
+     "cues": [
+      {"t": 0.1, "who": "aldric", "clip": "basic_cut"},
+      {"t": 0.42, "sound": "al_cut"},
+      {"t": 0.52, "set": "bar", "to": 1, "in": 0.7},
+      {"t": 0.52, "shake": [ 14, 0.3 ]},
+      {"t": 0.55, "sound": "al_hit", "db": -4},
+      {"t": 1.0, "sound": "al_land", "db": -2},
+      {"t": 1.7, "sound": "al_drag", "db": -4},
+      {"t": 1.7, "set": "doors", "to": 0.62, "in": 1.7},
+      {"t": 1.7, "set": "zoom", "to": 1.34, "in": 1.8},
+      {"t": 1.7, "set": "look", "to": 700, "in": 1.8},
+      {"t": 1.9, "sound": "al_dim", "db": -6},
+      {"t": 2.7, "set": "light", "to": 0, "in": 0.7}
+     ]
+    },
+    {
+     "secs": 6.2,
+     "say": "Inside, the scratches begin at the shoulder and end at the ground.",
+     "cues": [
+      {"t": 0, "set": "inside", "to": 1},
+      {"t": 0, "set": "doors", "to": 0.12},
+      {"t": 0, "set": "aldric.a", "to": 0},
+      {"t": 0, "set": "aldric.x", "to": 540},
+      {"t": 0, "set": "ash", "to": 0.12},
+      {"t": 0, "set": "look", "to": 540},
+      {"t": 0, "set": "zoom", "to": 1.9},
+      {"t": 0, "set": "feet", "to": 0.76},
+      {"t": 0.05, "set": "light", "to": 1, "in": 0.5},
+      {"t": 0.1, "set": "doors", "to": 0.5, "in": 5.6},
+      {"t": 0.1, "sound": "al_drag", "db": -8},
+      {"t": 0.1, "set": "zoom", "to": 2.12, "in": 5.6},
+      {"t": 0.4, "set": "seen", "to": 0.42, "in": 2.1},
+      {"t": 0.8, "set": "feet", "to": 0.74, "in": 4.4},
+      {"t": 2.6, "set": "seen", "to": 1, "in": 2.4}
+     ],
+     "words": 0.8
+    },
+    {
+     "secs": 2.9,
+     "cues": [
+      {"t": 0, "set": "zoom", "to": 1.45, "in": 1.7},
+      {"t": 0, "set": "doors", "to": 1, "in": 1.2},
+      {"t": 0, "sound": "al_drag", "db": -4},
+      {"t": 0.45, "set": "aldric.a", "to": 1, "in": 0.5},
+      {"t": 1.0, "sound": "al_dim", "db": -7},
+      {"t": 2.1, "set": "light", "to": 0, "in": 0.75}
+     ]
+    }
+   ]
+  },
+  "end_morning": {"place": "bg_battle", "morning": [716, 226], "day": "ffeedd", "bright": 1.08, "start": {"zoom": 1.12, "look": 540, "feet": 0.64, "night": 1, "ash": 1}, "beats": [
+    {"secs": 5.8, "say": "Morning came late, but it came.", "cues": [
+     {"t": 0, "set": "light", "to": 1, "in": 0.7},
+     {"t": 0, "set": "zoom", "to": 1.24, "in": 6.4},
+     {"t": 0.6, "set": "fall", "to": 0, "in": 1.0},
+     {"t": 1.5, "set": "dawn", "to": 0.8, "in": 3.0},
+     {"t": 1.5, "set": "night", "to": 0, "in": 2.8},
+     {"t": 2.4, "set": "ash", "to": 0, "in": 2.2}
+    ]}
+   ]},
+  "end_gate": {"place": "bg_battle", "gate": 540, "start": {"zoom": 1.98, "look": 540, "feet": 0.75, "inside": 1, "doors": 0.52, "ash": 0.12, "fall": 0.3}, "beats": [
+    {"secs": 5.0, "words": 0.8, "say": "It came through the gate they had barred.", "cues": [
+     {"t": 0, "set": "light", "to": 1, "in": 0.6},
+     {"t": 0, "set": "zoom", "to": 2.12, "in": 5.4},
+     {"t": 0.1, "set": "dawn", "to": 1, "in": 2.4},
+     {"t": 0.2, "set": "doors", "to": 0.6, "in": 4.8},
+     {"t": 0.2, "sound": "al_drag", "db": -13},
+     {"t": 1.0, "set": "climb", "to": 1, "in": 3.2}
+    ]}
+   ]},
+  "end_rest": {"place": "bg_ch5_sky", "morning": [700, 216], "day": "fff0d6", "bright": 1.1, "start": {"zoom": 1.12, "look": 540, "feet": 0.66, "light": 1, "night": 0.5, "dawn": 0.3}, "beats": [
+    {"secs": 6.7, "say": "One by one, they were allowed to sleep.", "cues": [
+     {"t": 0, "fx": "ending/fallen_0", "x": 110, "down": -36, "wait": 0, "id": "m0", "near": true},
+     {"t": 0, "fx": "ending/fallen_0", "x": 235, "down": -36, "wait": 0, "id": "m1", "near": true},
+     {"t": 0, "fx": "ending/fallen_0", "x": 360, "down": -36, "wait": 0, "id": "m2", "near": true},
+     {"t": 0, "fx": "ending/fallen_0", "x": 485, "down": -36, "wait": 0, "id": "m3", "near": true},
+     {"t": 0, "fx": "ending/fallen_0", "x": 610, "down": -36, "wait": 0, "id": "m4", "near": true},
+     {"t": 0, "fx": "ending/fallen_0", "x": 735, "down": -36, "wait": 0, "id": "m5", "near": true},
+     {"t": 0, "fx": "ending/fallen_0", "x": 860, "down": -36, "wait": 0, "id": "m6", "near": true},
+     {"t": 0, "fx": "ending/fallen_0", "x": 985, "down": -36, "wait": 0, "id": "m7", "near": true},
+     {"t": 0, "fx": "ending/fallen_1", "x": 170, "down": -10, "wait": 0, "id": "m8", "near": true},
+     {"t": 0, "fx": "ending/fallen_1", "x": 320, "down": -10, "wait": 0, "id": "m9", "near": true},
+     {"t": 0, "fx": "ending/fallen_1", "x": 470, "down": -10, "wait": 0, "id": "m10", "near": true},
+     {"t": 0, "fx": "ending/fallen_1", "x": 620, "down": -10, "wait": 0, "id": "m11", "near": true},
+     {"t": 0, "fx": "ending/fallen_1", "x": 770, "down": -10, "wait": 0, "id": "m12", "near": true},
+     {"t": 0, "fx": "ending/fallen_1", "x": 920, "down": -10, "wait": 0, "id": "m13", "near": true},
+     {"t": 0, "fx": "ending/fallen_2", "x": 90, "down": 22, "wait": 0, "id": "m14", "near": true},
+     {"t": 0, "fx": "ending/fallen_2", "x": 260, "down": 22, "wait": 0, "id": "m15", "near": true},
+     {"t": 0, "fx": "ending/fallen_2", "x": 430, "down": 22, "wait": 0, "id": "m16", "near": true},
+     {"t": 0, "fx": "ending/fallen_2", "x": 600, "down": 22, "wait": 0, "id": "m17", "near": true},
+     {"t": 0, "fx": "ending/fallen_2", "x": 770, "down": 22, "wait": 0, "id": "m18", "near": true},
+     {"t": 0, "set": "dawn", "to": 0.8, "in": 2.6},
+     {"t": 0, "set": "night", "to": 0, "in": 2.6},
+     {"t": 0, "set": "zoom", "to": 1.24, "in": 7},
+     {"t": 3.0, "set": "look", "to": 480, "in": 2.6},
+     {"t": 1.0, "sound": "al_gather", "db": -9},
+     {"t": 2.6, "sound": "al_gather", "db": -10},
+     {"t": 0.6, "go": "m4"},
+     {"t": 0.84, "go": "m17"},
+     {"t": 0.94, "go": "m9"},
+     {"t": 1.18, "go": "m0"},
+     {"t": 1.28, "go": "m12"},
+     {"t": 1.52, "go": "m6"},
+     {"t": 1.62, "go": "m15"},
+     {"t": 1.86, "go": "m2"},
+     {"t": 1.96, "go": "m10"},
+     {"t": 2.2, "go": "m18"},
+     {"t": 2.3, "go": "m7"},
+     {"t": 2.54, "go": "m13"},
+     {"t": 2.64, "go": "m1"},
+     {"t": 2.88, "go": "m11"},
+     {"t": 2.98, "go": "m5"},
+     {"t": 3.22, "go": "m14"},
+     {"t": 3.32, "go": "m8"},
+     {"t": 3.56, "go": "m3"},
+     {"t": 4.0, "go": "m16"}
+    ]}
+   ]},
+  "end_aldric": {"place": "bg_ch5_sky", "morning": [700, 216], "day": "fff0d6", "bright": 1.1, "men": [{"name": "aldric", "unit": "hero_aldric_veyr", "x": 735}], "start": {"zoom": 1.12, "look": 540, "feet": 0.66, "light": 1, "night": 0.5, "dawn": 0.3, "glow": 0.2}, "beats": [
+    {"secs": 4.7, "say": "They held, for no one had told them to fall back.", "cues": [
+     {"t": 0, "fx": "ending/fallen_0", "x": 60, "down": -36, "wait": 0, "id": "m0", "near": true},
+     {"t": 0, "fx": "ending/fallen_0", "x": 180, "down": -36, "wait": 0, "id": "m1", "near": true},
+     {"t": 0, "fx": "ending/fallen_0", "x": 300, "down": -36, "wait": 0, "id": "m2", "near": true},
+     {"t": 0, "fx": "ending/fallen_0", "x": 420, "down": -36, "wait": 0, "id": "m3", "near": true},
+     {"t": 0, "fx": "ending/fallen_0", "x": 530, "down": -36, "wait": 0, "id": "m4", "near": true},
+     {"t": 0, "fx": "ending/fallen_1", "x": 120, "down": -10, "wait": 0, "id": "m5", "near": true},
+     {"t": 0, "fx": "ending/fallen_1", "x": 255, "down": -10, "wait": 0, "id": "m6", "near": true},
+     {"t": 0, "fx": "ending/fallen_1", "x": 385, "down": -10, "wait": 0, "id": "m7", "near": true},
+     {"t": 0, "fx": "ending/fallen_2", "x": 70, "down": 20, "wait": 0, "id": "m8", "near": true},
+     {"t": 0, "fx": "ending/fallen_2", "x": 215, "down": 20, "wait": 0, "id": "m9", "near": true},
+     {"t": 0, "fx": "ending/fallen_2", "x": 350, "down": 20, "wait": 0, "id": "m10", "near": true},
+     {"t": 0, "set": "dawn", "to": 0.8, "in": 3},
+     {"t": 0, "set": "night", "to": 0, "in": 3},
+     {"t": 0, "set": "glow", "to": 1, "in": 3},
+     {"t": 0, "set": "zoom", "to": 1.24, "in": 14}
+    ]},
+    {"secs": 7.0, "say": "At last, someone did.", "cues": [
+     {"t": 0.1, "who": "aldric", "clip": "defeated", "stay": 1.42, "speed": 0.9},
+     {"t": 1.1, "sound": "al_land", "db": -10},
+     {"t": 1.5, "sound": "al_gather", "db": -8},
+     {"t": 1.4, "go": "m2"},
+     {"t": 1.71, "go": "m8"},
+     {"t": 1.88, "go": "m5"},
+     {"t": 2.19, "go": "m0"},
+     {"t": 2.36, "go": "m10"},
+     {"t": 2.67, "go": "m3"},
+     {"t": 2.84, "go": "m6"},
+     {"t": 3.15, "go": "m1"},
+     {"t": 3.32, "go": "m7"},
+     {"t": 3.63, "go": "m4"},
+     {"t": 4.3, "go": "m9"}
+    ]},
+    {"secs": 3.7, "cues": [
+     {"t": 0.15, "title": 1},
+     {"t": 0, "set": "dawn", "to": 0.86, "in": 3}
+    ]}
+   ]},
+  "end_homura": {"place": "bg_ch3", "morning": [702, 200], "day": "fff0dc", "bright": 1.08, "men": [{"name": "homura", "unit": "hero_hellfire_samurai", "x": 470}], "start": {"zoom": 1.2, "look": 540, "feet": 0.65, "night": 0.6, "dawn": 0.2}, "beats": [
+    {"secs": 3.4, "say": "The fire was not out.", "cues": [
+     {"t": 0, "who": "homura", "clip": "morning"},
+     {"t": 0.3, "set": "light", "to": 1, "in": 0.8},
+     {"t": 0, "set": "zoom", "to": 1.36, "in": 12},
+     {"t": 0.3, "set": "dawn", "to": 0.8, "in": 3},
+     {"t": 0.5, "set": "night", "to": 0, "in": 3},
+     {"t": 0.5, "set": "glow", "to": 1, "in": 3}
+    ]},
+    {"secs": 3.7, "say": "But that morning, it was quiet.", "cues": [
+     {"t": 1.3, "sound": "hs_sheathe", "db": -6}
+    ]},
+    {"secs": 3.7, "cues": [
+     {"t": 0.15, "title": 1},
+     {"t": 0, "set": "dawn", "to": 0.86, "in": 3}
+    ]}
+   ]},
+  "end_althea": {"place": "bg_ch4_sky", "morning": [690, 232], "day": "fff0dc", "bright": 1.08, "men": [{"name": "althea", "unit": "hero_althea_cineris", "x": 470}], "start": {"zoom": 1.2, "look": 540, "feet": 0.65, "night": 0.6, "dawn": 0.2}, "moon": [316, 300], "beats": [
+    {"secs": 3.8, "say": "She gave the light back to the sky.", "cues": [
+     {"t": 0, "set": "light", "to": 1, "in": 0.9},
+     {"t": 0, "set": "zoom", "to": 1.36, "in": 12},
+     {"t": 0, "set": "dawn", "to": 0.8, "in": 3},
+     {"t": 0, "set": "night", "to": 0, "in": 3},
+     {"t": 0, "set": "glow", "to": 1, "in": 3},
+     {"t": 0.4, "who": "althea", "clip": "enter", "stay": 0.95, "speed": 0.9},
+     {"t": 1.1, "set": "moon", "to": 0.85, "in": 2.6}
+    ]},
+    {"secs": 4.0, "say": "She kept one small flame for herself.", "cues": [
+     {"t": 0.4, "on": "althea"}
+    ]},
+    {"secs": 3.7, "cues": [
+     {"t": 0.15, "title": 1},
+     {"t": 0, "set": "dawn", "to": 0.86, "in": 3}
+    ]}
+   ]},
+  "end_valeria": {"place": "bg_ch5_sky", "morning": [700, 216], "day": "fff0dc", "bright": 1.08, "men": [{"name": "valeria", "unit": "hero_valeria_veyr", "x": 300}], "props": [{"name": "altar", "x": 740, "down": -26}], "start": {"zoom": 1.2, "look": 540, "feet": 0.65, "night": 0.6, "dawn": 0.2}, "beats": [
+    {"secs": 4.3, "say": "The sword she had laid down was still clean.", "cues": [
+     {"t": 0, "set": "light", "to": 1, "in": 0.9},
+     {"t": 0, "set": "dawn", "to": 0.8, "in": 3},
+     {"t": 0, "set": "night", "to": 0, "in": 3},
+     {"t": 0, "set": "glow", "to": 1, "in": 3},
+     {"t": 0.5, "set": "zoom", "to": 1.95, "in": 3.0},
+     {"t": 0.5, "set": "look", "to": 716, "in": 3.0},
+     {"t": 3.9, "set": "light", "to": 0, "in": 0.38}
+    ]},
+    {"secs": 3.0, "say": "She left it there.", "cues": [
+     {"t": 0, "set": "altar.x", "to": 250},
+     {"t": 0, "set": "valeria.x", "to": 720},
+     {"t": 0, "set": "zoom", "to": 1.2},
+     {"t": 0, "set": "look", "to": 540},
+     {"t": 0.02, "set": "zoom", "to": 1.34, "in": 10},
+     {"t": 0.05, "set": "light", "to": 1, "in": 0.4}
+    ]},
+    {"secs": 3.7, "cues": [
+     {"t": 0.15, "title": 1},
+     {"t": 0, "set": "dawn", "to": 0.86, "in": 3}
+    ]}
+   ]}
+ }
+}

@@ -25,23 +25,33 @@ Veyrath at 1-10 took 50.
 Rebuild: `python3 tools/sim/early_ramp.py` (writes both data files). Measure: `BUILD=starter GEAR=0,1,1,1,2,4,5,6,7,8 ... combat_sim.gd -- measure 48 130 aldric 1:1`; `PLUS=<skill ids>` adds unlocked skills.
 Do not run `apply_combat_solution.py` over the campaign without `early_ramp.py` after it: it would bring the old numbers back.
 
+**Since 2026-12-26 (PLAN Task 20.163) the numbers below hold.** The fits above fought single nodes without the stage's rule; `tools/sim/stage_run_sim.gd` plays a whole stage: HP carried from node to node, the
+miasma of chapter 2, the fog of chapter 3, a random Blessing, the campfires, the gear a player of 60 minutes a day really has. With the old numbers a casual hand (sigma 130) won 2-1 20% of the time and 2-5 never, 3-1 right after it 31%.
+- Enemies of 1-1 to 2-5 hit 15 to 42% softer; from 1-4 on they have 5 to 32% less HP; layers unchanged. The miasma takes 3% of Max HP a turn (was 5%).
+- Runs won, before > after: sigma 90: 2-1 90 > 100%, 2-5 63 > 99%; sigma 130: 1-8 63 > 100%, 2-1 20 > 85%, 2-3 12 > 71%, 2-5 0 > 39%; sigma 180: 1-5 27 > 79%, 1-10 3 > 72%, chapter 2 0 to 15%.
+- `test_balance` lets the enemies of chapters 1 and 2 need up to 2.4 times the attacks of the target: they are softer on purpose.
+- Side effects at sigma 90 (6 to 20 runs each): Treasure tier 2 17 > 75%, Hard Bounty at 1-10 45 > 90%, Abyss floor 8 > 9.
+- Two near immortal things: the Crimson Chalice heals once a turn, not once a Bleed (Valeria at 5-5, sigma 100: 100 > 83%, 37% without it); the Shield of Raise the Bulwark lasts until the next turn, not two (Aldric at 3-5: sigma 95 100 > 97%, sigma 130 100 > 5%).
+- The fog of chapter 3 was not changed: how much it spoils a real player's timing is not known.
+`early_ramp.py` writes the numbers of 2026-12-23 and stops unless it is given `--old`.
+
 | Stage | Normal hpScale / atkScale / layers | Elite | Finale |
 |---|---|---|---|
-| 1-1 | 1.42 / 1.52 / 0 | 0.56 / 1.42 / 1 | 0.83 / 1.42 / 1 |
-| 1-2 | 2.1 / 1.92 / 0 | 1.05 / 1.79 / 1 | 1.5 / 1.79 / 1 |
-| 1-3 | 2.55 / 1.92 / 0 | 1.27 / 1.79 / 1 | 1.65 / 1.79 / 1 |
-| 1-4 | 2.85 / 1.92 / 0 | 1.35 / 1.79 / 1 | 1.8 / 1.79 / 1 |
-| 1-5 | 3.22 / 2.05 / 0 | 1.5 / 1.9 / 1 | 2.03 / 1.9 / 1 |
-| 1-6 | 4.25 / 2.28 / 0 | 2.21 / 2.11 / 1 | 2.38 / 2.11 / 2 |
-| 1-7 | 5.21 / 2.39 / 0 | 2.51 / 2.23 / 1 | 2.74 / 2.23 / 2 |
-| 1-8 | 6.3 / 2.54 / 0 | 2.9 / 2.33 / 1 | 3.15 / 2.33 / 2 |
-| 1-9 | 7.0 / 2.66 / 0 | 3.1 / 2.46 / 1 | 3.5 / 2.46 / 2 |
-| 1-10 | 7.6 / 2.8 / 0 | 3.3 / 2.58 / 1 | 7.6 / 2.39 / 3 |
-| 2-1 | 9.1 / 3.05 / 0 | 4.5 / 2.83 / 2 | 5.4 / 2.83 / 2 |
-| 2-2 | 10.9 / 3.35 / 0 | 5.6 / 3.09 / 2 | 6.8 / 3.09 / 2 |
-| 2-3 | 13.1 / 3.75 / 0 | 7.2 / 3.51 / 2 | 8.8 / 3.51 / 2 |
-| 2-4 | 15.7 / 4.19 / 0 | 9.0 / 3.9 / 3 | 11.4 / 3.9 / 3 |
-| 2-5 | 18.9 / 4.58 / 0 | 11.5 / 4.22 / 3 | 17.0 / 3.94 / 3 |
+| 1-1 | 1.42 / 1.29 / 0 | 0.56 / 1.21 / 1 | 0.83 / 1.21 / 1 |
+| 1-2 | 2.1 / 1.45 / 0 | 1.05 / 1.35 / 1 | 1.5 / 1.35 / 1 |
+| 1-3 | 2.55 / 1.42 / 0 | 1.27 / 1.32 / 1 | 1.65 / 1.32 / 1 |
+| 1-4 | 2.71 / 1.42 / 0 | 1.28 / 1.32 / 1 | 1.71 / 1.32 / 1 |
+| 1-5 | 2.74 / 1.41 / 0 | 1.27 / 1.31 / 1 | 1.73 / 1.31 / 1 |
+| 1-6 | 3.19 / 1.42 / 0 | 1.66 / 1.32 / 1 | 1.78 / 1.32 / 2 |
+| 1-7 | 3.8 / 1.45 / 0 | 1.83 / 1.35 / 1 | 2 / 1.35 / 2 |
+| 1-8 | 4.28 / 1.47 / 0 | 1.97 / 1.35 / 1 | 2.14 / 1.35 / 2 |
+| 1-9 | 5.18 / 1.6 / 0 | 2.29 / 1.48 / 1 | 2.59 / 1.48 / 2 |
+| 1-10 | 6.4 / 1.6 / 0 | 2.4 / 1.55 / 1 | 6.31 / 1.43 / 3 |
+| 2-1 | 8.37 / 2.17 / 0 | 4.14 / 2.01 / 2 | 4.97 / 2.01 / 2 |
+| 2-2 | 10.03 / 2.24 / 0 | 5.15 / 2.07 / 2 | 6.26 / 2.07 / 2 |
+| 2-3 | 12.44 / 2.33 / 0 | 6.84 / 2.18 / 2 | 8.36 / 2.18 / 2 |
+| 2-4 | 14.6 / 2.47 / 0 | 8.37 / 2.3 / 3 | 10.6 / 2.3 / 3 |
+| 2-5 | 16.63 / 2.66 / 0 | 10.12 / 2.45 / 3 | 14.96 / 2.29 / 3 |
 
 ## 1. The targets (owner, 2026-12-21)
 
@@ -66,7 +76,7 @@ amount the gear is short or long. The ladder is linear in gear level on purpose;
 ## 3. How the numbers were found
 
 `godot --headless --path . -s tools/sim/combat_sim.gd -- <measure|solve|refine> <fights> <sigma> <aldric|samurai> [stages|all] [out json] [gauge "B=..,A=..,S=.."] [hp override]`
-(env `SIMSEED`): the real `BattleFSM` without a scene; a bot picks skills and answers every enemy hit with a tap offset from the impact by N(0, sigma) ms (Dodge for
+(env `SIMSEED`): the real `BattleFSM` without a scene; a bot picks skills and answers every enemy hit with a tap offset by N(0, sigma) ms from the middle of its window (`TimingController.AIM_MS`: 80 ms before the impact for a parry, 120 for a dodge, since Task 20.167; it was the impact itself) (Dodge for
 hits that cannot be parried; the FSM's own timing decides; env `DODGE=all`: a player who dodges everything). **sigma 90 is the reference player** (about 9 hits in 10 parried), 60 an expert, 130 a casual player.
 Aldric's bot fights with Lưỡi Cắt Rách Giáp, Liên Kích Cán & Mũi, Song Trảm Đổ Sập and Vong Binh Thiết Trảm, spending AP as it comes; the samurai's with the 6-skill
 build of `karma_sim.gd`; both take EXECUTE when it is offered. "Actions" are the hero's decisions in a fight won (EXECUTE counts; the counterattack after a fully
@@ -219,16 +229,24 @@ The Hellfire Samurai builds less Break (his basic attack and his skills give les
 
 ## 7b. Chapters 4 and 5 (PLAN Task 20.57, approved 2026-12-24)
 
+Who stands at which node below is the state before 2026-12-26; since then section 9 holds. The numbers of the enemies themselves are unchanged.
+
 - `gearLevels` goes on past 3-5: 33, 36, 39, 42, 45, 50, 55, 60, 65, 70. No R item reaches a level over 30: the number stands for the same power in higher ranks (the economy sim gets there by day 12).
 - `atkScale` is solved (`refine`, `SOLVEATK=1`, sigma 90, Aldric), `hpScale` smoothed to an even rise by `tools/sim/ch45_ramp.py tools/sim/ch45_solution.json`. The sim plays these stages under their sky; `SKY=foe,hero,burn` tries other strengths.
 - Measured (50 fights a node, sigma 90): normals 5.5 to 6.4 actions, elites 8.5 to 9.7, finales 10.8 to 12.3, bosses 21. Sigma 130, boss wins: Aldric 74% (4-5) and 42% (5-5), the Samurai 100% and 34%; 3-5's Veyrath is 42% and 20%.
 - **Azkarn ends 4-5** (Task 20.110, approved 2026-12-25; Vaelor stood in for Ysmera before): base 816 / 52 / 24 / Break 200, `hpScale` 44, `atkScale` 9.35, 3 shields, set by hand from fights; `ch45_ramp.py` leaves that node alone. 120 fights at sigma 130, with the easier dodge of Task 20.108: Aldric 86%, the Samurai 67%, Valeria 26%, Althea 93% (before that dodge, 200 fights: 80 / 60 / 21 / 89, the figures the owner approved; sigma 90: 96 to 100%). 20 to 21 actions (Valeria 14, Althea 32); with no defence 5.0 to 5.4 attacks kill. Bounty at 85% of it (approved; 80% had become too easy): sigma 130, 80 days, Aldric 63%, the Samurai 68%; the usual Hard is 61 / 68%. The boss figures for 4-5 above are the old stand-in's.
 - **Syzareth ends 5-5** (Task 20.72, approved 2026-12-24): base 816 / 52 / 24 / Break 200, `hpScale` 85, `atkScale` 15, set by hand from fights in both of his states; `ch45_ramp.py` leaves that node alone. His seven moves were replaced the same day (Task 20.75) and the numbers kept, approved again: 200 / 400 fights, sigma 90 / 130 wins: Aldric 100 / 62%, the Samurai 100 / 39%, Valeria 96 / 18%, Althea 100 / 94%; 20 to 25 actions (Valeria 15 to 17, Althea 40 at 130); with no defence 4.9 to 5.2 attacks kill. In Bounty at 75%, sigma 130: Aldric 63%, the Samurai 68%. The boss figures for 5-5 above are the old stand-in's. **Rank SS since 2026-12-25 (Task 20.81), and stronger: `hpScale` 90, `atkScale` 16.5** (the owner chose the first of three levels; the others were 95 / 18 and 100 / 20): 120 / 250 fights, sigma 90 / 130 wins: Aldric 100 / 38%, the Samurai 100 / 22%, Valeria 95 / 12%, Althea 100 / 85%; 21 to 26 actions (Valeria 15 to 17, Althea 43 at 130); with no defence 4.4 to 4.7 attacks kill (target SS 4.7). Bounty stays at 75% of it: sigma 130, Aldric 47%, the Samurai 51%. **Since Task 20.150 (2026-12-25) Syzygy is rolled, 40% of his turns in the second form** (before, once a fight, as the opener), and the change of form is no attack; the owner kept the numbers and took the harder fight: 300 fights at sigma 130, with today's easier dodge, wins before / after: Aldric 50 / 43%, the Samurai 34 / 21%, Valeria 20 / 14%, Althea 93 / 89%. Bounty at 75% (120 fights): Aldric 61 / 43%, the Samurai 67 / 48%, Althea 59 / 38%, Valeria 39 / 39%, about the 47 and 51% approved with rank SS.
+- **King Auremont comes out of Syzareth at 5-5** (Task 20.160, approved 2026-12-26, "extremely hard"): base 816 / 52 / 24 / Break 200, `hpScale` 55, `atkScale` 15, 2 shield layers, a full bar of his own; the hero gets 30% of his HP back. Syzareth keeps 90 / 16.5.
+  The whole fight, 120 fights, wins at sigma 130 / 90: Aldric 3 / 93%, the Samurai 0 / 60%, Valeria 0 / 53%, Althea 3 / 100%; 37 to 48 actions (Valeria 24). Refused as easier: 35 / 12 (11 / 100, 3 / 88, 4 / 86, 54 / 100) and 45 / 13. Other numbers: `KING=<hpScale,atkScale,shields,heal>` with `combat_sim.gd -- measure 120 130 aldric 5:5`.
 - The Black Tide Caller is the first normal fight of 4-1 to 4-5 and the last one of 4-5, on the `hpScale` above and an `atkScale` of his own (7.25 / 7.95 / 8.65 / 9.30 / 9.90, approved 2026-12-24: on the shared scale he took 9.5 attacks to kill, the aim is 8). At sigma 90: 6.7 to 7.1 actions (Aldric), 5.5 to 5.9 (the Samurai), 100% won, worst hit 10.0 / 10.8%. `ch45_ramp.py` writes the shared scale: run `art_src/enemy_cantor/tools_port/ch4_atk.py <project>` after it.
 - The Eclipsed Knight (Task 20.58) is the first normal fight of 5-1 to 5-5 and the last one of 5-5, on the scales above: 5.4 to 5.8 actions (Aldric), 5.2 to 5.6 (the Samurai) at sigma 90, 100% won, worst hit 9.0 to 9.5%. An `atkScale` solved for him alone is 11.62 / 12.62 / 14.45 / 15.50 / 16.67, within 6%, so the approved numbers stay.
 - The Sunpiercer (Task 20.73, 250 / 38 / 10 / 100, approved 2026-12-24) shares those six fights with the Knight (`enemyPool`), on the same scales. 150 fights on 5-1 and 5-5, sigma 90: Aldric 5.6 to 5.9 actions and 0.6 Staggers, the Samurai 5.5 and 0.7, Althea 5.2 and 0.2 to 0.4, Valeria 5.0 and 0.6; 100% won,
   94 to 95% HP left, worst hit 8.8 to 9.8%, about 8 attacks to kill. At sigma 130 Aldric needs 7.3 actions and keeps 78% (the Knight 7.0 and 81%).
 - Bloodmail (Task 20.76, 230 / 38 / 12 / 90, approved 2026-12-24) is the third in those six fights, on the same scales. With 250 HP and Break 100 Aldric needed about 7.2 turns in chapter 5 (goal 6), so the owner took 230 and 90: about 6.5, the Samurai 5.6, dead after some 8 undefended moves.
+- The Gravelayer (Task 20.157, 250 / 36 / 12 / 90, approved 2026-12-26) opens 1-1 and shares the normal nodes of chapters 1 to 3 on the same scales. It is meant to be the easiest: Aldric needs 2.9 actions at 1-2 and 6.0 at 3-3 (the six others 2.7 to 3.4 and 5.3 to 6.3), a newcomer dies after 10.4 undefended moves (6.6 to 9.3), and it staggers most (0.88 a fight at 3-3).
+- The Pyre Eater (Task 20.158, 250 / 36 / 12 / 120, approved 2026-12-26) shares the normal nodes of chapters 2 and 3 on the same scales. Sigma 130, 2-2 / 3-3: Aldric keeps 77% / 71% of his HP, the Samurai 75% / 71%, as against the Skullbeak (77% / 73%, 77% / 71%); 6.1 / 7.4 actions, 6.2 to 6.4 undefended moves.
+- The Welltaster (Task 20.159, 250 / 36 / 12 / 120, approved 2026-12-26) shares the normal nodes of chapters 2 and 3 on the same scales. Sigma 130, 2-2 / 3-3: Aldric keeps 81% / 75% of his HP, the Samurai 78% / 76%, as against the Skullbeak (79% / 72%, 77% / 72%); 6.0 / 7.4 actions, 6.2 to 7.0 undefended moves.
+- The Half-Given (Task 20.161, 250 / 38 / 12 / 100, approved 2026-12-26) is the fourth in chapter 5's six shared fights, on the same scales. 150 fights on 5-1 and 5-5, sigma 130: 5.8 to 7.0 actions, 76 to 83% HP left, 7.4 to 8.3 attacks to kill an undefended hero; the three others 5.9 to 8.4, 77 to 86% and 7.4 to 8.4.
   Over the 20 stages of chapters 1 to 3 (40 fights each, the moves of today): 5.2 / 4.4 turns, 8.5 / 7.5 undefended moves, the worst hit 9.5 / 10.8% of HP (Aldric / Samurai).
 - The modes do not read these stages; their reference stages end at 3-5.
 
@@ -299,3 +317,15 @@ elite 18.0 / 5.82 (10.24), finale Veyrath 35.5 / 5.43 (13.88). The campaign's ow
 `reward(f)` (a replay's gold is a share of that, so it follows), Boss Rush `reward` and `first_reward`, Survival `reward` and `first_reward`, Abyss `floor_loot` and the first-clear rewards,
 Treasure `roll_loot` (battle, elite, boss, chest, perfect trap; the bag and the end-of-map payout are sums of it and are not scaled again), the Cursed Expedition's mark gems. Keys, Hell Ember,
 Relics and gear are untouched; the Curses' `rewardPct` stays on top; a positive amount never rounds below 1; the merchant's prices (Treasure) stay. Test: `tests/test_mode_pay.gd`.
+
+## 9. Who stands where (PLAN Task 20.166, approved 2026-12-26)
+
+The owner: nothing random, no enemy twice in a stage, and stages close to each other must not repeat much. `tools/sim/stage_foes.py` holds the table (`TABLE`) and writes `data/stages.json`; `--check` only checks it, and so do `validate_data.py` and `tests/test_stage_foes.gd`.
+- Two stages in a row share no enemy at all. Chapter 1 has eight rank B enemies for 29 places, so many come back after two stages. Bloodmail is met from 1-4 on for that reason (it was chapter 5's).
+- **Elites:** 25 ordinary stages field a rank B enemy with the shields of the place. HP = the rank A elite's HP there x `HP_X` (1.6 / 1.4 / 1.6 / 1.7 / 1.6 by chapter), blow = his attack x `ATK_X` (1.05 / 1.25 / 1.2 / 1.25 / 1.22): a rank B enemy staggers and falls sooner. They cost the hero as much HP as Malvok or Vaelor did in chapters 3 to 5, in 15 to 27% fewer actions.
+- **Malvok and Vaelor** take turns, 15 stages each: the finale of an ordinary stage, the elite before a boss. At 2-5 and 4-5 the elite Vaelor has x0.6 HP and x0.85 attack (`EASE`), or those stages were clearly harder than before.
+- The Black Tide Caller keeps his own `atkScale` in the normal fights of chapter 4 (7.25 ... 9.9); whoever took another of those places has the shared one (6.15 ... 8.41).
+- `guard` in an elite node keeps the rank A numbers. `ModeScale` reads them and takes Malvok and Vaelor for each other, so every mode is exactly as hard as before (compared for all enemies at all 30 stages).
+- Measured with `stage_run_sim.gd` (Aldric, whole stages, sigma 130, drawn > fixed): 2-1 to 2-5 about 82, 78, 71, 64, 41 > 79 to 89, 90, 78, 71, 37%; the ordinary stages of chapter 3 66 > 62, of chapter 4 63 > 65, of chapter 5 54 > 60%; 3-5 24 > 22, 4-5 about 42 > 39%. Sigma 90 wins 97 to 100%. Not measured: 5-5, the other three heroes.
+- `balance.json` `targets.eliteB`: a strong B elite kills an undefended hero in about 5.9 attacks (4.1 to 7.6), a mean hit of 10% of Max HP at most (9.5% now). A single B enemy may differ 30% from the 8 attacks of his rank; the normal fights of a chapter together stay within 12%.
+- `early_ramp.py`, `ch45_ramp.py` and `apply_combat_solution.py` write an elite node without knowing `guard`: do not run them over the campaign; change `HP_X` / `ATK_X` instead.

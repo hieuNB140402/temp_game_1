@@ -54,13 +54,14 @@ func setup(hud: CanvasLayer, fsm: BattleFSM) -> void:
 func begin_or_resume_expedition(hero_id: String) -> void:
 	_hero_id = hero_id; _entered = false; HeroLevels.begin_run(); refresh_strip()
 	if str(_em().get("mode")) == "PRACTICE": _launch_battle_node(_em().call("get_current_node")); PracticeCoach.attach(_hud as BattleHUD); return
+	if str(_em().get("mode")) == "TUTORIAL": _hero_id = str(TutorialCoach.cfg()["hero"]); _launch_battle_node(_em().call("get_current_node")); TutorialCoach.attach(_hud as BattleHUD); return
 	if _tally == null: _tally = BattleTally.attach(_hud as BattleHUD)
 	if not TreasureOverlay.begin(self): _enter_current_node()   # a Treasure map opens on the map
 	CursedOverlay.announce(self); TrialOverlay.announce(self); BountyOverlay.announce(self); BossRushOverlay.announce(self); SurvivalOverlay.announce(self)
 
 func refresh_strip() -> void:
 	var em: Node = _em()
-	if em == null or not bool(em.get("active_run")) or str(em.get("mode")) == "PRACTICE": _strip_panel.visible = false; return
+	if em == null or not bool(em.get("active_run")) or str(em.get("mode")) in ["PRACTICE", "TUTORIAL"]: _strip_panel.visible = false; return
 	_strip_panel.visible = true; _rules_btn.visible = RunBook.has_rules(em)
 	_strip_lbl.text = Builder.format_strip_text(em)
 	var fl: String = Builder.format_floor(em)
@@ -111,6 +112,7 @@ func _enemy_walks_in() -> void:
 func handle_battle_victory() -> bool:
 	var em: Node = _em()
 	if em == null or not bool(em.get("active_run")): return false
+	if str(em.get("mode")) == "TUTORIAL": return true   # TutorialCoach goes on from here
 	if _tally != null: _tally.finish(true, str((em.call("get_current_node") as Dictionary).get("role", "NORMAL")))
 	FxWarm.ahead(em)
 	HeroLevels.win(em, _hero_id)   # experience for the hero, in every mode; shown when the run ends (ExpCard)

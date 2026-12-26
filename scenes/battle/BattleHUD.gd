@@ -40,6 +40,7 @@ const ExpOverlayScript = preload("res://scenes/battle/ExpeditionOverlay.gd")
 
 var end_screen: EndScreen   # won, lost, or the Second Wind; the modes use it too
 var _drops: Array[String] = []   # the gear of the won stage, rolled as the fight ends
+var _won: Dictionary = {}   # what the won run paid (RunEnd): {pay, items}, already in the save
 var _prev_player_hp: int = -1
 var _prev_enemy_hp: int = -1
 var _prev_ap: int = -1
@@ -73,7 +74,7 @@ func _ready() -> void:
 	if get_viewport() != null: get_viewport().size_changed.connect(_apply_responsive_layout); Responsive.on_safe_area_changed(self, _apply_responsive_layout)
 	_hits = HitNumbers.attach(self); _turn_plate = TurnPlate.attach(self); _turn_plate.done.connect(func() -> void: decision_box.visible = fsm.current_state == BattleFSM.State.PLAYER_DECISION; UiMotion.fade_in(decision_box, 0.12))
 	DefenseGuard.attach(dodge_btn, fsm, Color("5fe3ff")); DefenseGuard.attach(parry_btn, fsm, Color("ffd35a"))
-	_connect_signals(); moves = EnemyMoveDirector.new(); add_child(moves); moves.setup(self); _start_configured_battle()
+	_connect_signals(); moves = EnemyMoveDirector.new(); add_child(moves); moves.setup(self); KingReveal.attach(self); _start_configured_battle()
 
 func _apply_responsive_layout() -> void:
 	Responsive.apply_battle_scene_layout(get_parent(), self, hero_actor, enemy_actor)
@@ -93,7 +94,7 @@ func _connect_signals() -> void:
 	dodge_btn.pressed.connect(_submit_defense.bind("DODGE")); parry_btn.pressed.connect(_submit_defense.bind("PARRY"))
 
 func _start_configured_battle() -> void:
-	_double_loot_claimed = false; _pending_ad_purpose = ""
+	_double_loot_claimed = false; _pending_ad_purpose = ""; _won = {}
 	var data: Dictionary = get_tree().root.get_node("SaveManager").get("data")
 	var prog: Dictionary = data.get("progression", {})
 	var hero_id: String = str(data.get("roster", {}).get("selectedHeroId", SaveMigration.DEFAULT_HERO))
@@ -113,7 +114,7 @@ func sync_combat_actors() -> void:
 	_ap_orbs = ThemeHelper.build_ap_orbs(ap_orbs_row, fsm.player_max_ap)
 	ThemeHelper.update_ap_orbs(_ap_orbs, fsm.player_ap, -1)
 	hero_actor.place_home()
-	hero_actor.setup_unit(str(fsm.hero_data.get("id", SaveMigration.DEFAULT_HERO)), true, false); FxWarm.hero(fsm.hero_data)
+	hero_actor.setup_unit(str(fsm.hero_data.get("id", SaveMigration.DEFAULT_HERO)), true, false); FxWarm.hero(fsm.hero_data, hero_actor.has_meta(&"entered"))
 	if fsm.mech.hero is CrimsonCombat and (fsm.mech.hero as CrimsonCombat).dark and hero_actor.rig_view() != null: RigForm.wear(hero_actor.rig_view().rig, "dark")   # she changed in an earlier fight of the run
 	_sync_enemy_header(); _refresh_enemy_hp_text()
 	_skill_btn_map = SkillDeck.rebuild(decision_box, skill_buttons_box, get_tree().root.get_node("DataManager"), fsm.hero_data, fsm, func(sid: String) -> void: fsm.submit_player_action(sid), func() -> void: ActTag.skip(self))
@@ -144,13 +145,14 @@ func _on_battle_state_changed(new_state: int) -> void:
 	defense_box.visible = new_state in [BattleFSM.State.ENEMY_TELEGRAPH, BattleFSM.State.ENEMY_HIT_RESOLVE]; HudCues.point(self, "")
 	modal_overlay.visible = false; _pause.set_available(not new_state in [BattleFSM.State.REVIVE_PROMPT, BattleFSM.State.BATTLE_VICTORY, BattleFSM.State.BATTLE_DEFEAT])   # no pause over the end of a fight
 	if new_state == BattleFSM.State.BATTLE_VICTORY:
-		enemy_actor.play_defeated()
+		if KingDawn.holds(self): return   # King Auremont: his end is a scene of its own, then this again
+		if enemy_actor.current_pose != "defeated": enemy_actor.play_defeated()
 		if _exp_overlay != null and _exp_overlay.handle_battle_victory(): return
-		_drops = CombatFormula.roll_drops(fsm.stage_data, CombatFormula.gear_roll_count(fsm.stage_data, false)); RunEnd.victory(self)
+		RunEnd.victory(self)
 	elif new_state == BattleFSM.State.BATTLE_DEFEAT:
 		hero_actor.play_defeated()
 		if _exp_overlay != null and _exp_overlay.handle_battle_defeat(): return
-		RunEnd.defeat(self)
+		RunEnd.defeat(self); FxWarm.enemy(SecondLife.first(fsm) if not SecondLife.first(fsm).is_empty() else str(fsm.enemy_data.get("id", "")))   # for another try: his entrance
 	elif new_state == BattleFSM.State.REVIVE_PROMPT: RunEnd.revive(self)
 	elif new_state == BattleFSM.State.PLAYER_DECISION:
 		_sync_enemy_header(); enemy_actor.return_to_home(0.28)
@@ -238,12 +240,11 @@ func _on_ad_reward_granted(placement_id: String) -> void:
 	if placement_id != _pending_ad_purpose: return
 	_pending_ad_purpose = ""
 	if placement_id in ["expedition_second_wind", "revive"]: fsm.resolve_revive(true)
-	elif placement_id in ["boss_double_loot", "double_loot"]: _double_loot_claimed = true; _drops.append_array(CombatFormula.roll_drops(fsm.stage_data, 1)); RunEnd.victory(self)
+	elif placement_id in ["boss_double_loot", "double_loot"]: _double_loot_claimed = true; RunEnd.double(self)
 func _on_ad_failed_or_closed(placement_id: String) -> void:
 	if placement_id == _pending_ad_purpose: _pending_ad_purpose = ""
 func _on_victory_continue() -> void:
 	var em: Node = get_tree().root.get_node_or_null("ExpeditionManager")
-	fsm.commit_victory_rewards(_double_loot_claimed, RunEnd.bonus_of(em), _drops)
 	if em != null: em.set("active_run", false)
 	_return_home_or_restart()
 ## Straight on: what was won is banked, and the Loading screen covers the way into the next stage.
@@ -252,7 +253,6 @@ func _on_next_stage() -> void:
 	var em: Node = get_tree().root.get_node_or_null("ExpeditionManager")
 	var router: Node = get_tree().root.get_node("UiRouter")
 	if bool(router.get("_busy")): return
-	fsm.commit_victory_rewards(_double_loot_claimed, RunEnd.bonus_of(em), _drops)
 	var sm: Node = get_tree().root.get_node("SaveManager")
 	var prog: Dictionary = (sm.get("data") as Dictionary)["progression"]
 	prog["selectedChapter"] = nx.x; prog["selectedStage"] = nx.y; sm.call("save_game")

@@ -280,7 +280,7 @@ func _defend() -> void:
 		var roll: float = rng.randf()
 		if roll < 0.08: act = ""                                   # no tap at all
 		elif roll < 0.16: act = "DODGE" if act == "PARRY" else "PARRY"   # the wrong button
-		var at: float = impact + rng.randfn(0.0, _sigma)
+		var at: float = impact + float(TimingController.AIM_MS.get(act, 0.0)) + rng.randfn(0.0, _sigma)
 		if rng.randf() < 0.06 and int(hit.get("feintOffsetMs", 0)) > 0:
 			at = impact - float(hit.get("feintOffsetMs", 0))         # bitten by the feint
 		_planned[key] = {"at": at, "act": act, "done": false}

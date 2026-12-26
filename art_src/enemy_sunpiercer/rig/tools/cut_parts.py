@@ -9,6 +9,9 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage
 
+sys.path.insert(0, str(Path(__file__).parent))
+import matte  # noqa: E402
+
 N = 128
 POLY = {
     "s": [
@@ -185,6 +188,7 @@ def cut(src: Path) -> tuple:
     pics["d_upper_s"] = upper_arm(); pics["d_paul_s"] = shoulder()
     h = pics["d_hand_s"]; ys, xs = np.nonzero(h[..., 3]); h[[ys.min(), ys.max()], xs.min()] = 0   # a fist, not a box
     for n, (c, r) in KNEES.items(): knee(pics, n, c, r)
+    for n in pics: pics[n] = matte.grade(pics[n], art[n[0]]) if n != "d_arrow" and "_str" not in n else pics[n]
     return art, pics
 
 

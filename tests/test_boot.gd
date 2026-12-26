@@ -33,6 +33,7 @@ func _splash() -> void:
 	var am: Node = root.get_node("AudioManager")
 	chk("a test loads its sounds at once", bool(am.get("_loaded")))
 	chk("every sound file is there", (am.call("sound_files") as Array).all(func(p: String) -> bool: return p.is_empty() or ResourceLoader.exists(p)))
+	((root.get_node("SaveManager").get("data") as Dictionary)["tutorial"] as Dictionary)["step"] = "DONE"   # a new player goes to the tutorial: test_tutorial_flow
 	change_scene_to_file("res://scenes/boot/Splash.tscn")
 	await _until(func() -> bool: return current_scene != null and current_scene.name == &"Splash")
 	var sp: Splash = current_scene as Splash

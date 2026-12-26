@@ -37,10 +37,12 @@ static func role_node(st: Dictionary, role: String) -> Dictionary:
 	return nodes[0]
 
 
+## An elite node of the campaign fields a rank B enemy made stronger; `guard` in it holds the numbers of the rank A elite of that place, which is what the modes read.
 ## The numbers of a campaign node as a mode reads them: {role, stage, statScale, hpScale, atkScale, shieldLayers}; hpScale and atkScale
 ## default to statScale (a node without them), and an empty node is neutral.
 static func pack(n: Dictionary, stage_key: String = "") -> Dictionary:
 	if n.is_empty(): return NONE.duplicate()
+	if n.has("guard"): n = n.merged(n["guard"] as Dictionary, true)
 	var sc: float = float(n.get("statScale", 1.0))
 	return {"role": str(n.get("role", "BOSS")), "stage": stage_key, "statScale": sc, "hpScale": float(n.get("hpScale", sc)), "atkScale": float(n.get("atkScale", sc)), "shieldLayers": int(n.get("shieldLayers", 2))}
 
@@ -48,6 +50,15 @@ static func pack(n: Dictionary, stage_key: String = "") -> Dictionary:
 ## `pack`'s scales times `mult`, to the hundredth: {statScale, hpScale, atkScale}.
 static func times(tn: Dictionary, mult: float) -> Dictionary:
 	return {"statScale": snappedf(float(tn["statScale"]) * mult, 0.01), "hpScale": snappedf(float(tn["hpScale"]) * mult, 0.01), "atkScale": snappedf(float(tn["atkScale"]) * mult, 0.01)}
+
+
+## True when the modes may take `eid`'s numbers from this node: his own, and for Malvok or Vaelor (rank A, the same strength) any node of either and every elite place (`guard`).
+static func fields(n: Dictionary, eid: String) -> bool:
+	if n.has("guard"): return _rank(eid) == "A"
+	return str(n.get("enemyId", "")) == eid or (_rank(eid) == "A" and _rank(str(n.get("enemyId", ""))) == "A")
+
+
+static func _rank(eid: String) -> String: return str((ModeCatalog._dm().call("get_enemy", eid) as Dictionary).get("rank", "")) if not eid.is_empty() else ""
 
 
 ## The node an enemy `enemy_id` of `role` stands as at campaign stage `ref` (its place in stages.json): the stage's own node of that role,
@@ -58,10 +69,10 @@ static func node_at(role: String, enemy_id: String, ref: int) -> Dictionary:
 	if all.is_empty(): return NONE.duplicate()
 	var at: int = clampi(ref, 0, all.size() - 1)
 	var own: Dictionary = role_node(all[at] as Dictionary, role)
-	if role != "BOSS" or enemy_id.is_empty() or EnemyPool.fields(own, enemy_id): return pack(own, key_of(all[at] as Dictionary))
+	if role != "BOSS" or enemy_id.is_empty() or fields(own, enemy_id): return pack(own, key_of(all[at] as Dictionary))
 	for i: int in range(at - 1, -1, -1):
 		var fin: Dictionary = role_node(all[i] as Dictionary, "BOSS")
-		if EnemyPool.fields(fin, enemy_id): return pack(fin, key_of(all[i] as Dictionary))
+		if fields(fin, enemy_id): return pack(fin, key_of(all[i] as Dictionary))
 	return pack(own, key_of(all[at] as Dictionary))
 
 
@@ -77,8 +88,8 @@ static func best_node(eid: String, lv: Dictionary) -> Dictionary:
 		var st: Dictionary = v as Dictionary
 		for nv: Variant in st.get("nodes", []) as Array:
 			var n: Dictionary = nv as Dictionary
-			if not EnemyPool.fields(n, eid) or not str(n.get("role", "")) in ["ELITE", "BOSS"]: continue
+			if not fields(n, eid) or not str(n.get("role", "")) in ["ELITE", "BOSS"]: continue
 			if first.is_empty(): first = n; first_key = key_of(st)
-			if not passed and (best.is_empty() or float(n.get("statScale", 1.0)) > float(best.get("statScale", 1.0))): best = n; best_key = key_of(st)
+			if not passed and (best.is_empty() or float(pack(n)["statScale"]) > float(pack(best)["statScale"])): best = n; best_key = key_of(st)
 		if int(st.get("chapter", 0)) == int(lv.get("chapter", -1)) and int(st.get("stage", 0)) == int(lv.get("stage", -1)): passed = true
 	return pack(best, best_key) if not best.is_empty() else pack(first, first_key)

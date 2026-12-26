@@ -5,7 +5,7 @@
     "hitsToKill": {"B": 8, "A": 7, "S": 6, "SS": 4.7},
     "maxHitPct": 0.18,
     "ordinaryHitPct": 0.08,
-    "ordinaryHitPctByRank": {"A": 0.09},
+    "eliteB": {"hits": 5.9, "ordinaryHitPct": 0.1, "note": "A strong rank B elite (approved 2026-12-26 on stage_run_sim): he falls sooner than Malvok or Vaelor did, so he hits harder and the fight costs the same HP."}, "ordinaryHitPctByRank": {"A": 0.09},
     "ordinaryHitNote": "Malvok's mean hit is 8.7% of the hero's Max HP at 7 attacks to kill (his attacks have 1 to 3 hits): the 8% cap and the 7-attack target cannot both hold for him without changing his moves. Proposed to the owner: keep 7 attacks, allow 9% for A.",
     "staggerPerFight": {"B": 0.5, "A": 1.0, "S": 2.0, "SS": 2.0}
   },

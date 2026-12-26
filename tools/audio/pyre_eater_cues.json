@@ -1,0 +1,348 @@
+{
+ "_doc": "Sound cues of the Pyre Eater: one file per id. tools/audio/wire_enemy_cues.py wire <folder> --manifest tools/audio/pyre_eater_cues.json converts what is there and wires data/audio.json \"enemies\" (tools/audio/synth_pyre_eater.py mixes them from recordings). clips: rig clip -> ms from the clip start (the blow is the clip's `hit`). priority 1 = core, 2 = optional.",
+ "enemy": "enemy_pyre_eater",
+ "cues": [
+  {
+   "id": "pe_crouch",
+   "clips": {
+    "atk_leap_1": [
+     60
+    ]
+   },
+   "priority": 1,
+   "moment": "Nhún xuống lấy đà",
+   "length": "0.60 s",
+   "feel": "họng trầm nén lại, tiếng gào nghẹt trong bụng",
+   "volumeDb": -8,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "pe_jump",
+   "clips": {
+    "atk_leap_1": [
+     640
+    ]
+   },
+   "priority": 1,
+   "moment": "Bật khỏi sàn",
+   "length": "0.60 s",
+   "feel": "đá vỡ, lửa phụt, gió vút lên",
+   "volumeDb": -4,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "pe_fall",
+   "clips": {
+    "atk_leap_1": [
+     1130
+    ]
+   },
+   "priority": 1,
+   "moment": "Rơi từ trên cao xuống",
+   "length": "0.68 s",
+   "feel": "gió và tiếng gào dâng nhanh",
+   "volumeDb": -4,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "pe_crash",
+   "clips": {
+    "atk_leap_1": [
+     1760
+    ]
+   },
+   "priority": 1,
+   "moment": "Hai nắm đấm chạm sàn ở 60 ms",
+   "length": "1.00 s",
+   "feel": "khối nặng, đá nứt dài",
+   "volumeDb": -1,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "pe_seams",
+   "clips": {
+    "atk_leap_2": [
+     0
+    ]
+   },
+   "priority": 2,
+   "moment": "Lửa chạy theo vết nứt",
+   "length": "0.46 s",
+   "feel": "lửa trầm luồn dưới đá",
+   "volumeDb": -6,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "pe_pyres",
+   "clips": {
+    "atk_leap_2": [
+     400
+    ]
+   },
+   "priority": 1,
+   "moment": "Giàn lửa phụt lên ở 60 ms",
+   "length": "1.00 s",
+   "feel": "lửa bùng, đám đông gào, hắn gầm",
+   "volumeDb": -1,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "pe_land",
+   "clips": {
+    "atk_leap_2": [
+     940
+    ],
+    "atk_rake_2": [
+     920
+    ]
+   },
+   "priority": 2,
+   "moment": "Đáp về chỗ",
+   "length": "0.40 s",
+   "feel": "hai bàn chân nặng",
+   "volumeDb": -9,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "pe_draw",
+   "clips": {
+    "atk_breath_1": [
+     320
+    ]
+   },
+   "priority": 1,
+   "moment": "Hít tàn lửa vào ngực",
+   "length": "0.74 s",
+   "feel": "lửa chạy ngược, gió hút",
+   "volumeDb": -5,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "pe_stream",
+   "clips": {
+    "atk_breath_1": [
+     1060
+    ]
+   },
+   "priority": 1,
+   "moment": "Luồng lửa của đòn 1 (240 ms) và đòn 2 (990 ms)",
+   "length": "1.30 s",
+   "feel": "lửa đặc gầm trầm, tiếng gào lẫn trong đó",
+   "volumeDb": -2,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "pe_choke",
+   "clips": {
+    "atk_breath_3": [
+     160
+    ]
+   },
+   "priority": 1,
+   "moment": "Tự bịt miệng",
+   "length": "0.77 s",
+   "feel": "tiếng gào nghẹt, đẩy mạnh dần",
+   "volumeDb": -5,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "pe_burst",
+   "clips": {
+    "atk_breath_3": [
+     860
+    ]
+   },
+   "priority": 1,
+   "moment": "Buông tay phun hết ở 80 ms",
+   "length": "1.00 s",
+   "feel": "lửa nổ bùng, người chết ùa ra",
+   "volumeDb": -1,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "pe_shut",
+   "clips": {
+    "atk_breath_3": [
+     1420
+    ]
+   },
+   "priority": 2,
+   "moment": "Ngậm lại",
+   "length": "0.42 s",
+   "feel": "hàm khép, tiếng gào lùi vào trong",
+   "volumeDb": -8,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "pe_dig",
+   "clips": {
+    "atk_rake_1": [
+     260
+    ]
+   },
+   "priority": 1,
+   "moment": "Cắm vuốt vào sàn",
+   "length": "0.40 s",
+   "feel": "đá nứt sâu",
+   "volumeDb": -5,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "pe_furrow",
+   "clips": {
+    "atk_rake_1": [
+     490
+    ]
+   },
+   "priority": 1,
+   "moment": "Kéo vuốt cày qua đá",
+   "length": "0.44 s",
+   "feel": "nghiến nặng, dâng dần",
+   "volumeDb": -4,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "pe_rip",
+   "clips": {
+    "atk_rake_1": [
+     860
+    ]
+   },
+   "priority": 1,
+   "moment": "Giật vuốt lên qua hero ở 100 ms",
+   "length": "0.70 s",
+   "feel": "gió, rách, than phụt",
+   "volumeDb": -2,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "pe_smite",
+   "clips": {
+    "atk_rake_2": [
+     340
+    ]
+   },
+   "priority": 1,
+   "moment": "Bổ xuống ở 120 ms",
+   "length": "0.95 s",
+   "feel": "gió nặng, sàn vỡ, than rơi",
+   "volumeDb": -1,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "pe_hurt",
+   "clips": {
+    "hurt": [
+     10
+    ],
+    "hurt_stunned": [
+     10
+    ]
+   },
+   "priority": 1,
+   "moment": "Trúng đòn",
+   "length": "0.45 s",
+   "feel": "hàm bật mở, tiếng gào lọt ra một thoáng",
+   "volumeDb": -5,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "pe_kneel",
+   "clips": {
+    "stagger": [
+     10
+    ]
+   },
+   "priority": 1,
+   "moment": "Quỵ xuống, bịt miệng",
+   "length": "1.25 s",
+   "feel": "tiếng gào thoát ra rồi bị chặn",
+   "volumeDb": -3,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "pe_swallow",
+   "clips": {
+    "recover": [
+     10
+    ]
+   },
+   "priority": 1,
+   "moment": "Nuốt xuống ở 300 ms, vùng dậy",
+   "length": "1.05 s",
+   "feel": "ực, rồi gầm",
+   "volumeDb": -3,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "pe_last",
+   "clips": {
+    "defeated": [
+     10
+    ]
+   },
+   "priority": 1,
+   "moment": "Cố giữ lần cuối",
+   "length": "0.84 s",
+   "feel": "rên, tiếng gào dồn trong bụng",
+   "volumeDb": -3,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "pe_free",
+   "clips": {
+    "defeated": [
+     840
+    ]
+   },
+   "priority": 1,
+   "moment": "Há miệng thả họ đi",
+   "length": "1.80 s",
+   "feel": "lửa bốc lên, tiếng gào hoá thành hơi thở",
+   "volumeDb": -2,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "pe_ash",
+   "clips": {
+    "defeated": [
+     2150
+    ]
+   },
+   "priority": 2,
+   "moment": "Tan thành tro",
+   "length": "1.10 s",
+   "feel": "đá vụn sụp, trầm",
+   "volumeDb": -8,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "pe_meteor",
+   "clips": {
+    "enter": [
+     0
+    ]
+   },
+   "priority": 1,
+   "moment": "Rơi từ trên trời, chạm đất ở 300 ms",
+   "length": "1.10 s",
+   "feel": "lửa gầm lao xuống, sàn vỡ",
+   "volumeDb": -1,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "pe_drink",
+   "clips": {
+    "enter": [
+     560
+    ]
+   },
+   "priority": 1,
+   "moment": "Hút lửa về, ngậm chặt ở 430 ms",
+   "length": "0.86 s",
+   "feel": "lửa chạy ngược, hàm khép, tiếng gào nghẹt lại",
+   "volumeDb": -3,
+   "pitchVariance": 0.04
+  }
+ ]
+}

@@ -88,7 +88,7 @@ func _initialize() -> void:
 	f.player_hp = f.player_max_hp
 	var hp0: int = f.player_hp
 	f.run_fx.fire("turn_start", f, {"player": true})
-	chk("miasma: -5% Max HP at the hero's turn start", f.player_hp == hp0 - maxi(1, roundi(float(f.player_max_hp) * 0.05)))
+	chk("miasma: -3% Max HP at the hero's turn start", f.player_hp == hp0 - maxi(1, roundi(float(f.player_max_hp) * 0.03)))
 	var hp1: int = f.player_hp
 	f.run_fx.fire("turn_start", f, {"player": false})
 	chk("miasma: nothing on the enemy's turn", f.player_hp == hp1)
@@ -345,7 +345,6 @@ func _initialize() -> void:
 	hud._on_ad_reward_granted("boss_double_loot")
 	chk("the ad doubles the loot and adds a piece of gear that is shown", hud._drops.size() == 1 and hud.end_screen.loot.find_child("Loot_" + hud._drops[0], true, false) != null and (hud.end_screen.find_child("DoubleLootBtn", true, false) as Button).disabled)
 	var won: Array[String] = hud._drops.duplicate()
-	fsm.commit_victory_rewards(true, em.get("bonus_loot"), hud._drops)
 	var inv: Array = im.call("get_inventory") as Array
 	chk("... and what was shown is what is paid", inv.size() == had + 1 and str((inv[-1] as Dictionary)["templateId"]) == won[0])
 

@@ -70,12 +70,12 @@ func _initialize() -> void:
 			and not bool(hits[2]["canParry"]) and bool(hits[3]["canParry"]) and bool(hits[3]["canDodge"]))
 	chk("multipliers 0.35 / 0.4 / 0.42 / 0.68", is_equal_approx(float(hits[0]["damageMultiplier"]), 0.35) and is_equal_approx(float(hits[1]["damageMultiplier"]), 0.4)
 			and is_equal_approx(float(hits[2]["damageMultiplier"]), 0.42) and is_equal_approx(float(hits[3]["damageMultiplier"]), 0.68))
-	# a turn that all lands, with Undying Flame Body up (2 turns)
+	# a turn that all lands, with Oni Possession up (2 turns)
 	fsm.karma.body_turns = 2
 	var res: Array = turn(["NONE", "NONE", "NONE", "NONE"])
 	chk("all four landed", res == ["HIT", "HIT", "HIT", "HIT"])
 	chk("Tử Khí 3 after the turn", EnemyPassives.miasma_stacks(fsm._statuses["player"]) == 3)
-	chk("the second spikes took a turn off Undying Flame Body, the hero's turn start the other", fsm.karma.body_turns == 0)
+	chk("the second spikes took a turn off Oni Possession, the hero's turn start the other", fsm.karma.body_turns == 0)
 	chk("one grave_buffs event with one buff", events.count("grave_buffs:1") == 1)
 	chk("its entry: FLAME BODY 2 > 1", VeyrathGrave.last.size() == 1 and int(VeyrathGrave.last[0]["before"]) == 2 and int(VeyrathGrave.last[0]["after"]) == 1)
 	# every kind of buff at once

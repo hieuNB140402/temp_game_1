@@ -47,6 +47,7 @@ class Hang:
 
 var slots: Dictionary = {}   # currency id (or "gear", "relic") -> Slot
 var bits: HarvestBits
+var sound: HarvestSound
 
 var _host: Control
 var _room: Control           # clips the hanging chips at the edge they come from
@@ -105,10 +106,13 @@ func _init() -> void:
 	bits = HarvestBits.new()
 	bits.landed.connect(_on_landed)
 	add_child(bits)
+	sound = HarvestSound.new()
+	add_child(sound)
 
 
 func _take(from: Rect2, got: Dictionary, was: Dictionary, wallet: Dictionary, things: Array[Dictionary]) -> void:
 	_rest = 0.0
+	sound.leave()
 	var money: Array = got.keys().filter(func(c: String) -> bool: return not ITEMS.has(c))
 	var most: int = [8, 8, 6, 4][mini(money.size(), 3)]
 	for cur: String in got:
@@ -150,6 +154,7 @@ func _seat(s: Slot, chip: Control, wallet: Dictionary) -> void:
 			if w is CurrencyChip and (w as Control).is_visible_in_tree(): edge = maxf(edge, rect_of(w as Control).end.y + 24.0)
 		_room.position = Vector2(0.0, edge)
 	_room.add_child(hang)
+	sound.chain(true)
 	hang.size = c.get_combined_minimum_size()
 	hang.position = Vector2(0.0, -hang.size.y - 20.0)
 	s.chip = c
@@ -202,6 +207,7 @@ func _process(delta: float) -> void:
 	_rest += delta
 	if not _leaving and _rest > HOLD:
 		_leaving = true
+		if _room.get_child_count() > 0: sound.chain(false)
 		for h: Node in _room.get_children(): h.create_tween().tween_property(h, "position:y", (h as Control).position.y - 300.0, RISE).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	elif _leaving and _rest > HOLD + RISE + 0.05: stop()
 
@@ -217,6 +223,7 @@ func _on_landed(cur: String, worth: int) -> void:
 	if s == null: return
 	s.flying = maxi(0, s.flying - worth)
 	s.nod = 1.0
+	sound.land(cur, s.flying == 0)
 
 
 func _write(s: Slot) -> void:

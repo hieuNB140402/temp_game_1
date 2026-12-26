@@ -27,7 +27,156 @@
       }
     }
   },
+  "harvest": {
+    "_doc": "The harvest of a claim outside a fight (Harvest, HarvestSound; spec 04): `leave` as the icons jump up, `land` for each kind as one goes into its chip (a list: takes that take turns), `chainDown` / `chainUp` for a chip the screen lacks.",
+    "leave": "hv_leave",
+    "chainDown": "hv_chain_down",
+    "chainUp": "hv_chain_up",
+    "land": {
+      "gold": [
+        "hv_gold1",
+        "hv_gold2",
+        "hv_gold3",
+        "hv_gold4"
+      ],
+      "gems": [
+        "hv_gem1",
+        "hv_gem2",
+        "hv_gem3"
+      ],
+      "upgradeStones": [
+        "hv_stone1",
+        "hv_stone2"
+      ],
+      "standardKeys": [
+        "hv_key1",
+        "hv_key2"
+      ],
+      "goldenKeys": [
+        "hv_key1",
+        "hv_key2"
+      ],
+      "hellEmber": [
+        "hv_ember1",
+        "hv_ember2"
+      ],
+      "gear": [
+        "hv_gear"
+      ],
+      "relic": [
+        "hv_relic"
+      ]
+    }
+  },
   "sounds": {
+    "hv_leave": {
+      "file": "res://assets/audio/sfx/harvest/hv_leave.wav",
+      "volumeDb": -7.0,
+      "delayMs": 0,
+      "pitchVariance": 0.0
+    },
+    "hv_gold1": {
+      "file": "res://assets/audio/sfx/harvest/hv_gold1.wav",
+      "volumeDb": -6.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "hv_gold2": {
+      "file": "res://assets/audio/sfx/harvest/hv_gold2.wav",
+      "volumeDb": -6.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "hv_gold3": {
+      "file": "res://assets/audio/sfx/harvest/hv_gold3.wav",
+      "volumeDb": -6.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "hv_gold4": {
+      "file": "res://assets/audio/sfx/harvest/hv_gold4.wav",
+      "volumeDb": -6.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "hv_gem1": {
+      "file": "res://assets/audio/sfx/harvest/hv_gem1.wav",
+      "volumeDb": -6.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "hv_gem2": {
+      "file": "res://assets/audio/sfx/harvest/hv_gem2.wav",
+      "volumeDb": -6.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "hv_gem3": {
+      "file": "res://assets/audio/sfx/harvest/hv_gem3.wav",
+      "volumeDb": -6.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "hv_stone1": {
+      "file": "res://assets/audio/sfx/harvest/hv_stone1.wav",
+      "volumeDb": -6.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "hv_stone2": {
+      "file": "res://assets/audio/sfx/harvest/hv_stone2.wav",
+      "volumeDb": -6.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "hv_key1": {
+      "file": "res://assets/audio/sfx/harvest/hv_key1.wav",
+      "volumeDb": -6.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "hv_key2": {
+      "file": "res://assets/audio/sfx/harvest/hv_key2.wav",
+      "volumeDb": -6.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "hv_ember1": {
+      "file": "res://assets/audio/sfx/harvest/hv_ember1.wav",
+      "volumeDb": -5.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "hv_ember2": {
+      "file": "res://assets/audio/sfx/harvest/hv_ember2.wav",
+      "volumeDb": -5.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "hv_gear": {
+      "file": "res://assets/audio/sfx/harvest/hv_gear.wav",
+      "volumeDb": -4.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "hv_relic": {
+      "file": "res://assets/audio/sfx/harvest/hv_relic.wav",
+      "volumeDb": -3.0,
+      "delayMs": 0,
+      "pitchVariance": 0.0
+    },
+    "hv_chain_down": {
+      "file": "res://assets/audio/sfx/harvest/hv_chain_down.wav",
+      "volumeDb": -8.0,
+      "delayMs": 0,
+      "pitchVariance": 0.0
+    },
+    "hv_chain_up": {
+      "file": "res://assets/audio/sfx/harvest/hv_chain_up.wav",
+      "volumeDb": -8.0,
+      "delayMs": 0,
+      "pitchVariance": 0.0
+    },
     "samurai_basic_attack": {
       "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/basic_attack.wav",
       "volumeDb": 0.0,
@@ -3285,6 +3434,936 @@
       "volumeDb": 2,
       "delayMs": 0,
       "pitchVariance": 0.03
+    },
+    "gravelayer_gl_wake": {
+      "file": "res://assets/audio/sfx/enemies/enemy_gravelayer/gl_wake.wav",
+      "volumeDb": -5,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "gravelayer_gl_gather": {
+      "file": "res://assets/audio/sfx/enemies/enemy_gravelayer/gl_gather.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "gravelayer_gl_head": {
+      "file": "res://assets/audio/sfx/enemies/enemy_gravelayer/gl_head.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "gravelayer_gl_settle": {
+      "file": "res://assets/audio/sfx/enemies/enemy_gravelayer/gl_settle.wav",
+      "volumeDb": -5,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "gravelayer_gl_hurt": {
+      "file": "res://assets/audio/sfx/enemies/enemy_gravelayer/gl_hurt.wav",
+      "volumeDb": -5,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "gravelayer_gl_kneel": {
+      "file": "res://assets/audio/sfx/enemies/enemy_gravelayer/gl_kneel.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "gravelayer_gl_rise": {
+      "file": "res://assets/audio/sfx/enemies/enemy_gravelayer/gl_rise.wav",
+      "volumeDb": -6,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "gravelayer_gl_leave": {
+      "file": "res://assets/audio/sfx/enemies/enemy_gravelayer/gl_leave.wav",
+      "volumeDb": -5,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "gravelayer_gl_heap": {
+      "file": "res://assets/audio/sfx/enemies/enemy_gravelayer/gl_heap.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "gravelayer_gl_leap": {
+      "file": "res://assets/audio/sfx/enemies/enemy_gravelayer/gl_leap.wav",
+      "volumeDb": -6,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "gravelayer_gl_land": {
+      "file": "res://assets/audio/sfx/enemies/enemy_gravelayer/gl_land.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "gravelayer_gl_raise": {
+      "file": "res://assets/audio/sfx/enemies/enemy_gravelayer/gl_raise.wav",
+      "volumeDb": -7,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "gravelayer_gl_rest": {
+      "file": "res://assets/audio/sfx/enemies/enemy_gravelayer/gl_rest.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "gravelayer_gl_tamp_1": {
+      "file": "res://assets/audio/sfx/enemies/enemy_gravelayer/gl_tamp_1.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "gravelayer_gl_turn": {
+      "file": "res://assets/audio/sfx/enemies/enemy_gravelayer/gl_turn.wav",
+      "volumeDb": -8,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "gravelayer_gl_tamp_2": {
+      "file": "res://assets/audio/sfx/enemies/enemy_gravelayer/gl_tamp_2.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "gravelayer_gl_dig": {
+      "file": "res://assets/audio/sfx/enemies/enemy_gravelayer/gl_dig.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "gravelayer_gl_drag": {
+      "file": "res://assets/audio/sfx/enemies/enemy_gravelayer/gl_drag.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "gravelayer_gl_heave": {
+      "file": "res://assets/audio/sfx/enemies/enemy_gravelayer/gl_heave.wav",
+      "volumeDb": -7,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "gravelayer_gl_throw": {
+      "file": "res://assets/audio/sfx/enemies/enemy_gravelayer/gl_throw.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "gravelayer_gl_break": {
+      "file": "res://assets/audio/sfx/enemies/enemy_gravelayer/gl_break.wav",
+      "volumeDb": 1,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "gravelayer_gl_split": {
+      "file": "res://assets/audio/sfx/enemies/enemy_gravelayer/gl_split.wav",
+      "volumeDb": -2,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "gravelayer_gl_past": {
+      "file": "res://assets/audio/sfx/enemies/enemy_gravelayer/gl_past.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "pyre_eater_pe_crouch": {
+      "file": "res://assets/audio/sfx/enemies/enemy_pyre_eater/pe_crouch.wav",
+      "volumeDb": -8,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "pyre_eater_pe_jump": {
+      "file": "res://assets/audio/sfx/enemies/enemy_pyre_eater/pe_jump.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "pyre_eater_pe_fall": {
+      "file": "res://assets/audio/sfx/enemies/enemy_pyre_eater/pe_fall.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "pyre_eater_pe_crash": {
+      "file": "res://assets/audio/sfx/enemies/enemy_pyre_eater/pe_crash.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "pyre_eater_pe_seams": {
+      "file": "res://assets/audio/sfx/enemies/enemy_pyre_eater/pe_seams.wav",
+      "volumeDb": -6,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "pyre_eater_pe_pyres": {
+      "file": "res://assets/audio/sfx/enemies/enemy_pyre_eater/pe_pyres.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "pyre_eater_pe_land": {
+      "file": "res://assets/audio/sfx/enemies/enemy_pyre_eater/pe_land.wav",
+      "volumeDb": -9,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "pyre_eater_pe_draw": {
+      "file": "res://assets/audio/sfx/enemies/enemy_pyre_eater/pe_draw.wav",
+      "volumeDb": -5,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "pyre_eater_pe_stream": {
+      "file": "res://assets/audio/sfx/enemies/enemy_pyre_eater/pe_stream.wav",
+      "volumeDb": -2,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "pyre_eater_pe_choke": {
+      "file": "res://assets/audio/sfx/enemies/enemy_pyre_eater/pe_choke.wav",
+      "volumeDb": -5,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "pyre_eater_pe_burst": {
+      "file": "res://assets/audio/sfx/enemies/enemy_pyre_eater/pe_burst.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "pyre_eater_pe_shut": {
+      "file": "res://assets/audio/sfx/enemies/enemy_pyre_eater/pe_shut.wav",
+      "volumeDb": -8,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "pyre_eater_pe_dig": {
+      "file": "res://assets/audio/sfx/enemies/enemy_pyre_eater/pe_dig.wav",
+      "volumeDb": -5,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "pyre_eater_pe_furrow": {
+      "file": "res://assets/audio/sfx/enemies/enemy_pyre_eater/pe_furrow.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "pyre_eater_pe_rip": {
+      "file": "res://assets/audio/sfx/enemies/enemy_pyre_eater/pe_rip.wav",
+      "volumeDb": -2,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "pyre_eater_pe_smite": {
+      "file": "res://assets/audio/sfx/enemies/enemy_pyre_eater/pe_smite.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "pyre_eater_pe_hurt": {
+      "file": "res://assets/audio/sfx/enemies/enemy_pyre_eater/pe_hurt.wav",
+      "volumeDb": -5,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "pyre_eater_pe_kneel": {
+      "file": "res://assets/audio/sfx/enemies/enemy_pyre_eater/pe_kneel.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "pyre_eater_pe_swallow": {
+      "file": "res://assets/audio/sfx/enemies/enemy_pyre_eater/pe_swallow.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "pyre_eater_pe_last": {
+      "file": "res://assets/audio/sfx/enemies/enemy_pyre_eater/pe_last.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "pyre_eater_pe_free": {
+      "file": "res://assets/audio/sfx/enemies/enemy_pyre_eater/pe_free.wav",
+      "volumeDb": -2,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "pyre_eater_pe_ash": {
+      "file": "res://assets/audio/sfx/enemies/enemy_pyre_eater/pe_ash.wav",
+      "volumeDb": -8,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "pyre_eater_pe_meteor": {
+      "file": "res://assets/audio/sfx/enemies/enemy_pyre_eater/pe_meteor.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "pyre_eater_pe_drink": {
+      "file": "res://assets/audio/sfx/enemies/enemy_pyre_eater/pe_drink.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "welltaster_wt_clap": {
+      "file": "res://assets/audio/sfx/enemies/enemy_welltaster/wt_clap.wav",
+      "volumeDb": -5,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "welltaster_wt_pull": {
+      "file": "res://assets/audio/sfx/enemies/enemy_welltaster/wt_pull.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "welltaster_wt_haul": {
+      "file": "res://assets/audio/sfx/enemies/enemy_welltaster/wt_haul.wav",
+      "volumeDb": -5,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "welltaster_wt_out": {
+      "file": "res://assets/audio/sfx/enemies/enemy_welltaster/wt_out.wav",
+      "volumeDb": -2,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "welltaster_wt_sink": {
+      "file": "res://assets/audio/sfx/enemies/enemy_welltaster/wt_sink.wav",
+      "volumeDb": -8,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "welltaster_wt_hurt": {
+      "file": "res://assets/audio/sfx/enemies/enemy_welltaster/wt_hurt.wav",
+      "volumeDb": -5,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "welltaster_wt_drop": {
+      "file": "res://assets/audio/sfx/enemies/enemy_welltaster/wt_drop.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "welltaster_wt_lift": {
+      "file": "res://assets/audio/sfx/enemies/enemy_welltaster/wt_lift.wav",
+      "volumeDb": -5,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "welltaster_wt_fall": {
+      "file": "res://assets/audio/sfx/enemies/enemy_welltaster/wt_fall.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "welltaster_wt_drink": {
+      "file": "res://assets/audio/sfx/enemies/enemy_welltaster/wt_drink.wav",
+      "volumeDb": -5,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "welltaster_wt_look": {
+      "file": "res://assets/audio/sfx/enemies/enemy_welltaster/wt_look.wav",
+      "volumeDb": -8,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "welltaster_wt_fly": {
+      "file": "res://assets/audio/sfx/enemies/enemy_welltaster/wt_fly.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "welltaster_wt_scoop": {
+      "file": "res://assets/audio/sfx/enemies/enemy_welltaster/wt_scoop.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "welltaster_wt_draw": {
+      "file": "res://assets/audio/sfx/enemies/enemy_welltaster/wt_draw.wav",
+      "volumeDb": -7,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "welltaster_wt_press": {
+      "file": "res://assets/audio/sfx/enemies/enemy_welltaster/wt_press.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "welltaster_wt_coil": {
+      "file": "res://assets/audio/sfx/enemies/enemy_welltaster/wt_coil.wav",
+      "volumeDb": -8,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "welltaster_wt_pay": {
+      "file": "res://assets/audio/sfx/enemies/enemy_welltaster/wt_pay.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "welltaster_wt_yank": {
+      "file": "res://assets/audio/sfx/enemies/enemy_welltaster/wt_yank.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "welltaster_wt_swing": {
+      "file": "res://assets/audio/sfx/enemies/enemy_welltaster/wt_swing.wav",
+      "volumeDb": -7,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "welltaster_wt_lash": {
+      "file": "res://assets/audio/sfx/enemies/enemy_welltaster/wt_lash.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "welltaster_wt_rise": {
+      "file": "res://assets/audio/sfx/enemies/enemy_welltaster/wt_rise.wav",
+      "volumeDb": -5,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "welltaster_wt_gale": {
+      "file": "res://assets/audio/sfx/enemies/enemy_welltaster/wt_gale.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "welltaster_wt_open": {
+      "file": "res://assets/audio/sfx/enemies/enemy_welltaster/wt_open.wav",
+      "volumeDb": -5,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "welltaster_wt_well": {
+      "file": "res://assets/audio/sfx/enemies/enemy_welltaster/wt_well.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "auremont_wake": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/wake.wav",
+      "volumeDb": -9,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "auremont_hurt": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/hurt.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "auremont_stagger": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/stagger.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "auremont_rise": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/rise.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "auremont_take": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/take.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "auremont_press": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/press.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "auremont_lift": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/lift.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "auremont_fall": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/fall.wav",
+      "volumeDb": 1,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "auremont_light": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/light.wav",
+      "volumeDb": -6,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "auremont_palm": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/palm.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "auremont_down": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/down.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "auremont_clench": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/clench.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "auremont_through": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/through.wav",
+      "volumeDb": 1,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "auremont_ask": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/ask.wav",
+      "volumeDb": -8,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "auremont_hand": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/hand.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "auremont_snatch": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/snatch.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "auremont_pit": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/pit.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "auremont_crush": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/crush.wav",
+      "volumeDb": 1,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "auremont_throne": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/throne.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "auremont_tap_two": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/tap_two.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "auremont_tap_three": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/tap_three.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "auremont_tap": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/tap.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "auremont_tap_big": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/tap_big.wav",
+      "volumeDb": 1,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "auremont_shatter": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/shatter.wav",
+      "volumeDb": 1,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "auremont_weigh": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/weigh.wav",
+      "volumeDb": -5,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "auremont_sun_blow": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/sun_blow.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "auremont_moon_two": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/moon_two.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "auremont_moon_three": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/moon_three.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "auremont_moon_blow": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/moon_blow.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "auremont_spin": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/spin.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "auremont_close": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/close.wav",
+      "volumeDb": 1,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "auremont_sunrise": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/sunrise.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "auremont_lash_two": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/lash_two.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "auremont_lash_hard": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/lash_hard.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "auremont_lash": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/lash.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "auremont_lash_three": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/lash_three.wav",
+      "volumeDb": 1,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "auremont_eclipsed": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/eclipsed.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "auremont_dark_lash": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/dark_lash.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "auremont_draw": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/draw.wav",
+      "volumeDb": -2,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "auremont_end_all": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/end_all.wav",
+      "volumeDb": 2,
+      "delayMs": 0,
+      "pitchVariance": 0.0
+    },
+    "auremont_end_kneel": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/end_kneel.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.0
+    },
+    "auremont_end_leak": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/end_leak.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.0
+    },
+    "auremont_end_free": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/end_free.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.0
+    },
+    "auremont_end_moon": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/end_moon.wav",
+      "volumeDb": -6,
+      "delayMs": 0,
+      "pitchVariance": 0.0
+    },
+    "auremont_end_dawn": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/end_dawn.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.0
+    },
+    "auremont_end_ash": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/end_ash.wav",
+      "volumeDb": -5,
+      "delayMs": 0,
+      "pitchVariance": 0.0
+    },
+    "auremont_end_sigh": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/end_sigh.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.0
+    },
+    "auremont_end_wind": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/end_wind.wav",
+      "volumeDb": -7,
+      "delayMs": 0,
+      "pitchVariance": 0.0
+    },
+    "auremont_rv_torn": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/rv_torn.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.0
+    },
+    "auremont_rv_burn": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/rv_burn.wav",
+      "volumeDb": -5,
+      "delayMs": 0,
+      "pitchVariance": 0.0
+    },
+    "auremont_rv_dawn": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/rv_dawn.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.0
+    },
+    "auremont_rv_knock": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/rv_knock.wav",
+      "volumeDb": -2,
+      "delayMs": 0,
+      "pitchVariance": 0.0
+    },
+    "auremont_rv_fist": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/rv_fist.wav",
+      "volumeDb": 1,
+      "delayMs": 0,
+      "pitchVariance": 0.0
+    },
+    "auremont_rv_grip": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/rv_grip.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.0
+    },
+    "auremont_rv_beat": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/rv_beat.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.0
+    },
+    "auremont_rv_shell": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/rv_shell.wav",
+      "volumeDb": 1,
+      "delayMs": 0,
+      "pitchVariance": 0.0
+    },
+    "auremont_drain": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/drain.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "half_given_hg_sink": {
+      "file": "res://assets/audio/sfx/enemies/enemy_half_given/hg_sink.wav",
+      "volumeDb": -8,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "half_given_hg_hew": {
+      "file": "res://assets/audio/sfx/enemies/enemy_half_given/hg_hew.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "half_given_hg_wrench": {
+      "file": "res://assets/audio/sfx/enemies/enemy_half_given/hg_wrench.wav",
+      "volumeDb": -11,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "half_given_hg_rip": {
+      "file": "res://assets/audio/sfx/enemies/enemy_half_given/hg_rip.wav",
+      "volumeDb": -2,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "half_given_hg_land": {
+      "file": "res://assets/audio/sfx/enemies/enemy_half_given/hg_land.wav",
+      "volumeDb": -9,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "half_given_hg_draw": {
+      "file": "res://assets/audio/sfx/enemies/enemy_half_given/hg_draw.wav",
+      "volumeDb": -7,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "half_given_hg_fling": {
+      "file": "res://assets/audio/sfx/enemies/enemy_half_given/hg_fling.wav",
+      "volumeDb": -5,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "half_given_hg_rise": {
+      "file": "res://assets/audio/sfx/enemies/enemy_half_given/hg_rise.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "half_given_hg_turn_up": {
+      "file": "res://assets/audio/sfx/enemies/enemy_half_given/hg_turn_up.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "half_given_hg_gather": {
+      "file": "res://assets/audio/sfx/enemies/enemy_half_given/hg_gather.wav",
+      "volumeDb": -9,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "half_given_hg_great": {
+      "file": "res://assets/audio/sfx/enemies/enemy_half_given/hg_great.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "half_given_hg_whirl": {
+      "file": "res://assets/audio/sfx/enemies/enemy_half_given/hg_whirl.wav",
+      "volumeDb": -9,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "half_given_hg_scratch": {
+      "file": "res://assets/audio/sfx/enemies/enemy_half_given/hg_scratch.wav",
+      "volumeDb": -12,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "half_given_hg_in": {
+      "file": "res://assets/audio/sfx/enemies/enemy_half_given/hg_in.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "half_given_hg_out_half": {
+      "file": "res://assets/audio/sfx/enemies/enemy_half_given/hg_out_half.wav",
+      "volumeDb": -10,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "half_given_hg_in_again": {
+      "file": "res://assets/audio/sfx/enemies/enemy_half_given/hg_in_again.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "half_given_hg_bow": {
+      "file": "res://assets/audio/sfx/enemies/enemy_half_given/hg_bow.wav",
+      "volumeDb": -9,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "half_given_hg_sever": {
+      "file": "res://assets/audio/sfx/enemies/enemy_half_given/hg_sever.wav",
+      "volumeDb": 0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "half_given_hg_shut": {
+      "file": "res://assets/audio/sfx/enemies/enemy_half_given/hg_shut.wav",
+      "volumeDb": -11,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "half_given_hg_hurt": {
+      "file": "res://assets/audio/sfx/enemies/enemy_half_given/hg_hurt.wav",
+      "volumeDb": -5,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "half_given_hg_fall": {
+      "file": "res://assets/audio/sfx/enemies/enemy_half_given/hg_fall.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "half_given_hg_stand": {
+      "file": "res://assets/audio/sfx/enemies/enemy_half_given/hg_stand.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "half_given_hg_let_go": {
+      "file": "res://assets/audio/sfx/enemies/enemy_half_given/hg_let_go.wav",
+      "volumeDb": -3,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "half_given_hg_taken": {
+      "file": "res://assets/audio/sfx/enemies/enemy_half_given/hg_taken.wav",
+      "volumeDb": -2,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "half_given_hg_burst": {
+      "file": "res://assets/audio/sfx/enemies/enemy_half_given/hg_burst.wav",
+      "volumeDb": -2,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "half_given_hg_taut": {
+      "file": "res://assets/audio/sfx/enemies/enemy_half_given/hg_taut.wav",
+      "volumeDb": -6,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "half_given_hg_loose": {
+      "file": "res://assets/audio/sfx/enemies/enemy_half_given/hg_loose.wav",
+      "volumeDb": -1,
+      "delayMs": 0,
+      "pitchVariance": 0.04
     }
   },
   "defaults": {
@@ -8760,6 +9839,1141 @@
       "silences": [
         "hurt"
       ]
+    },
+    "enemy_gravelayer": {
+      "clips": {
+        "enter": {
+          "layers": [
+            {
+              "key": "gravelayer_gl_wake",
+              "delayMs": 0
+            },
+            {
+              "key": "gravelayer_gl_gather",
+              "delayMs": 190
+            },
+            {
+              "key": "gravelayer_gl_head",
+              "delayMs": 710
+            },
+            {
+              "key": "gravelayer_gl_settle",
+              "delayMs": 960
+            }
+          ]
+        },
+        "hurt": {
+          "layers": [
+            {
+              "key": "gravelayer_gl_hurt",
+              "delayMs": 10
+            }
+          ]
+        },
+        "hurt_stunned": {
+          "layers": [
+            {
+              "key": "gravelayer_gl_hurt",
+              "delayMs": 10
+            }
+          ]
+        },
+        "stagger": {
+          "layers": [
+            {
+              "key": "gravelayer_gl_kneel",
+              "delayMs": 10
+            }
+          ]
+        },
+        "recover": {
+          "layers": [
+            {
+              "key": "gravelayer_gl_rise",
+              "delayMs": 10
+            }
+          ]
+        },
+        "defeated": {
+          "layers": [
+            {
+              "key": "gravelayer_gl_leave",
+              "delayMs": 300
+            },
+            {
+              "key": "gravelayer_gl_heap",
+              "delayMs": 790
+            }
+          ]
+        },
+        "atk_rest_1": {
+          "layers": [
+            {
+              "key": "gravelayer_gl_leap",
+              "delayMs": 0
+            },
+            {
+              "key": "gravelayer_gl_land",
+              "delayMs": 630
+            },
+            {
+              "key": "gravelayer_gl_raise",
+              "delayMs": 860
+            },
+            {
+              "key": "gravelayer_gl_rest",
+              "delayMs": 1480
+            }
+          ]
+        },
+        "atk_tamp_1": {
+          "layers": [
+            {
+              "key": "gravelayer_gl_leap",
+              "delayMs": 0
+            },
+            {
+              "key": "gravelayer_gl_land",
+              "delayMs": 550
+            },
+            {
+              "key": "gravelayer_gl_raise",
+              "delayMs": 760
+            },
+            {
+              "key": "gravelayer_gl_tamp_1",
+              "delayMs": 1320
+            }
+          ]
+        },
+        "atk_tamp_2": {
+          "layers": [
+            {
+              "key": "gravelayer_gl_turn",
+              "delayMs": 60
+            },
+            {
+              "key": "gravelayer_gl_tamp_2",
+              "delayMs": 500
+            }
+          ]
+        },
+        "atk_stone_1": {
+          "layers": [
+            {
+              "key": "gravelayer_gl_dig",
+              "delayMs": 330
+            },
+            {
+              "key": "gravelayer_gl_drag",
+              "delayMs": 420
+            },
+            {
+              "key": "gravelayer_gl_heave",
+              "delayMs": 900
+            },
+            {
+              "key": "gravelayer_gl_throw",
+              "delayMs": 1230
+            }
+          ]
+        }
+      },
+      "events": {
+        "stoneBreak": {
+          "layers": [
+            {
+              "key": "gravelayer_gl_break",
+              "delayMs": 0
+            }
+          ]
+        },
+        "stoneSplit": {
+          "layers": [
+            {
+              "key": "gravelayer_gl_split",
+              "delayMs": 0
+            }
+          ]
+        },
+        "stonePast": {
+          "layers": [
+            {
+              "key": "gravelayer_gl_past",
+              "delayMs": 0
+            }
+          ]
+        }
+      }
+    },
+    "enemy_pyre_eater": {
+      "clips": {
+        "atk_leap_1": {
+          "layers": [
+            {
+              "key": "pyre_eater_pe_crouch",
+              "delayMs": 60
+            },
+            {
+              "key": "pyre_eater_pe_jump",
+              "delayMs": 640
+            },
+            {
+              "key": "pyre_eater_pe_fall",
+              "delayMs": 1130
+            },
+            {
+              "key": "pyre_eater_pe_crash",
+              "delayMs": 1760
+            }
+          ]
+        },
+        "atk_leap_2": {
+          "layers": [
+            {
+              "key": "pyre_eater_pe_seams",
+              "delayMs": 0
+            },
+            {
+              "key": "pyre_eater_pe_pyres",
+              "delayMs": 400
+            },
+            {
+              "key": "pyre_eater_pe_land",
+              "delayMs": 940
+            }
+          ]
+        },
+        "atk_rake_2": {
+          "layers": [
+            {
+              "key": "pyre_eater_pe_smite",
+              "delayMs": 340
+            },
+            {
+              "key": "pyre_eater_pe_land",
+              "delayMs": 920
+            }
+          ]
+        },
+        "atk_breath_1": {
+          "layers": [
+            {
+              "key": "pyre_eater_pe_draw",
+              "delayMs": 320
+            },
+            {
+              "key": "pyre_eater_pe_stream",
+              "delayMs": 1060
+            }
+          ]
+        },
+        "atk_breath_3": {
+          "layers": [
+            {
+              "key": "pyre_eater_pe_choke",
+              "delayMs": 160
+            },
+            {
+              "key": "pyre_eater_pe_burst",
+              "delayMs": 860
+            },
+            {
+              "key": "pyre_eater_pe_shut",
+              "delayMs": 1420
+            }
+          ]
+        },
+        "atk_rake_1": {
+          "layers": [
+            {
+              "key": "pyre_eater_pe_dig",
+              "delayMs": 260
+            },
+            {
+              "key": "pyre_eater_pe_furrow",
+              "delayMs": 490
+            },
+            {
+              "key": "pyre_eater_pe_rip",
+              "delayMs": 860
+            }
+          ]
+        },
+        "hurt": {
+          "layers": [
+            {
+              "key": "pyre_eater_pe_hurt",
+              "delayMs": 10
+            }
+          ]
+        },
+        "hurt_stunned": {
+          "layers": [
+            {
+              "key": "pyre_eater_pe_hurt",
+              "delayMs": 10
+            }
+          ]
+        },
+        "stagger": {
+          "layers": [
+            {
+              "key": "pyre_eater_pe_kneel",
+              "delayMs": 10
+            }
+          ]
+        },
+        "recover": {
+          "layers": [
+            {
+              "key": "pyre_eater_pe_swallow",
+              "delayMs": 10
+            }
+          ]
+        },
+        "defeated": {
+          "layers": [
+            {
+              "key": "pyre_eater_pe_last",
+              "delayMs": 10
+            },
+            {
+              "key": "pyre_eater_pe_free",
+              "delayMs": 840
+            },
+            {
+              "key": "pyre_eater_pe_ash",
+              "delayMs": 2150
+            }
+          ]
+        },
+        "enter": {
+          "layers": [
+            {
+              "key": "pyre_eater_pe_meteor",
+              "delayMs": 0
+            },
+            {
+              "key": "pyre_eater_pe_drink",
+              "delayMs": 560
+            }
+          ]
+        }
+      }
+    },
+    "enemy_welltaster": {
+      "clips": {
+        "enter": {
+          "layers": [
+            {
+              "key": "welltaster_wt_clap",
+              "delayMs": 50
+            },
+            {
+              "key": "welltaster_wt_clap",
+              "delayMs": 170
+            },
+            {
+              "key": "welltaster_wt_pull",
+              "delayMs": 340
+            },
+            {
+              "key": "welltaster_wt_haul",
+              "delayMs": 790
+            },
+            {
+              "key": "welltaster_wt_out",
+              "delayMs": 1030
+            },
+            {
+              "key": "welltaster_wt_sink",
+              "delayMs": 1240
+            }
+          ]
+        },
+        "hurt": {
+          "layers": [
+            {
+              "key": "welltaster_wt_hurt",
+              "delayMs": 10
+            }
+          ]
+        },
+        "hurt_stunned": {
+          "layers": [
+            {
+              "key": "welltaster_wt_hurt",
+              "delayMs": 10
+            }
+          ]
+        },
+        "stagger": {
+          "layers": [
+            {
+              "key": "welltaster_wt_drop",
+              "delayMs": 10
+            }
+          ]
+        },
+        "recover": {
+          "layers": [
+            {
+              "key": "welltaster_wt_lift",
+              "delayMs": 10
+            }
+          ]
+        },
+        "defeated": {
+          "layers": [
+            {
+              "key": "welltaster_wt_fall",
+              "delayMs": 10
+            },
+            {
+              "key": "welltaster_wt_drink",
+              "delayMs": 700
+            }
+          ]
+        },
+        "atk_sip_1": {
+          "layers": [
+            {
+              "key": "welltaster_wt_look",
+              "delayMs": 180
+            },
+            {
+              "key": "welltaster_wt_fly",
+              "delayMs": 840
+            },
+            {
+              "key": "welltaster_wt_scoop",
+              "delayMs": 1280
+            }
+          ]
+        },
+        "atk_sip_2": {
+          "layers": [
+            {
+              "key": "welltaster_wt_draw",
+              "delayMs": 60
+            },
+            {
+              "key": "welltaster_wt_press",
+              "delayMs": 500
+            }
+          ]
+        },
+        "atk_rope_1": {
+          "layers": [
+            {
+              "key": "welltaster_wt_coil",
+              "delayMs": 0
+            },
+            {
+              "key": "welltaster_wt_pay",
+              "delayMs": 190
+            },
+            {
+              "key": "welltaster_wt_yank",
+              "delayMs": 1380
+            }
+          ]
+        },
+        "atk_rope_2": {
+          "layers": [
+            {
+              "key": "welltaster_wt_swing",
+              "delayMs": 30
+            },
+            {
+              "key": "welltaster_wt_lash",
+              "delayMs": 490
+            }
+          ]
+        },
+        "atk_well_1": {
+          "layers": [
+            {
+              "key": "welltaster_wt_rise",
+              "delayMs": 450
+            },
+            {
+              "key": "welltaster_wt_gale",
+              "delayMs": 1200
+            }
+          ]
+        },
+        "atk_well_2": {
+          "layers": [
+            {
+              "key": "welltaster_wt_gale",
+              "delayMs": 90
+            }
+          ]
+        },
+        "atk_well_3": {
+          "layers": [
+            {
+              "key": "welltaster_wt_open",
+              "delayMs": 190
+            },
+            {
+              "key": "welltaster_wt_well",
+              "delayMs": 960
+            }
+          ]
+        }
+      }
+    },
+    "enemy_auremont": {
+      "clips": {
+        "atk_decree_1": {
+          "layers": [
+            {
+              "key": "auremont_wake",
+              "delayMs": 20
+            },
+            {
+              "key": "auremont_take",
+              "delayMs": 200
+            },
+            {
+              "key": "auremont_press",
+              "delayMs": 1370
+            }
+          ]
+        },
+        "atk_grasp_1": {
+          "layers": [
+            {
+              "key": "auremont_wake",
+              "delayMs": 20
+            },
+            {
+              "key": "auremont_light",
+              "delayMs": 430
+            },
+            {
+              "key": "auremont_palm",
+              "delayMs": 1440
+            }
+          ]
+        },
+        "atk_tribute_1": {
+          "layers": [
+            {
+              "key": "auremont_wake",
+              "delayMs": 20
+            },
+            {
+              "key": "auremont_ask",
+              "delayMs": 230
+            },
+            {
+              "key": "auremont_hand",
+              "delayMs": 750
+            }
+          ]
+        },
+        "atk_nights_1": {
+          "layers": [
+            {
+              "key": "auremont_wake",
+              "delayMs": 20
+            },
+            {
+              "key": "auremont_weigh",
+              "delayMs": 350
+            },
+            {
+              "key": "auremont_sun_blow",
+              "delayMs": 1710
+            }
+          ]
+        },
+        "hurt": {
+          "layers": [
+            {
+              "key": "auremont_hurt",
+              "delayMs": 0
+            }
+          ]
+        },
+        "hurt_stunned": {
+          "layers": [
+            {
+              "key": "auremont_hurt",
+              "delayMs": 0
+            }
+          ]
+        },
+        "stagger": {
+          "layers": [
+            {
+              "key": "auremont_stagger",
+              "delayMs": 10
+            }
+          ]
+        },
+        "recover": {
+          "layers": [
+            {
+              "key": "auremont_rise",
+              "delayMs": 20
+            }
+          ]
+        },
+        "atk_decree_2": {
+          "layers": [
+            {
+              "key": "auremont_press",
+              "delayMs": 320
+            }
+          ]
+        },
+        "atk_decree_3": {
+          "layers": [
+            {
+              "key": "auremont_lift",
+              "delayMs": 380
+            },
+            {
+              "key": "hush:1000",
+              "delayMs": 600
+            },
+            {
+              "key": "auremont_fall",
+              "delayMs": 1100
+            }
+          ]
+        },
+        "atk_grasp_2": {
+          "layers": [
+            {
+              "key": "auremont_palm",
+              "delayMs": 140
+            }
+          ]
+        },
+        "atk_grasp_3": {
+          "layers": [
+            {
+              "key": "auremont_down",
+              "delayMs": 180
+            }
+          ]
+        },
+        "atk_grasp_4": {
+          "layers": [
+            {
+              "key": "auremont_clench",
+              "delayMs": 270
+            },
+            {
+              "key": "hush:1000",
+              "delayMs": 500
+            },
+            {
+              "key": "auremont_through",
+              "delayMs": 1280
+            }
+          ]
+        },
+        "atk_tribute_2": {
+          "layers": [
+            {
+              "key": "auremont_snatch",
+              "delayMs": 180
+            }
+          ]
+        },
+        "atk_tribute_3": {
+          "layers": [
+            {
+              "key": "auremont_snatch",
+              "delayMs": 30
+            }
+          ]
+        },
+        "atk_tribute_4": {
+          "layers": [
+            {
+              "key": "auremont_pit",
+              "delayMs": 10
+            },
+            {
+              "key": "auremont_crush",
+              "delayMs": 1210
+            }
+          ]
+        },
+        "atk_throne_1": {
+          "layers": [
+            {
+              "key": "auremont_throne",
+              "delayMs": 580
+            },
+            {
+              "key": "auremont_tap",
+              "delayMs": 2520
+            }
+          ]
+        },
+        "atk_throne_2": {
+          "layers": [
+            {
+              "key": "auremont_tap_two",
+              "delayMs": 110
+            }
+          ]
+        },
+        "atk_throne_3": {
+          "layers": [
+            {
+              "key": "auremont_tap_three",
+              "delayMs": 450
+            }
+          ]
+        },
+        "atk_throne_4": {
+          "layers": [
+            {
+              "key": "hush:1500",
+              "delayMs": 100
+            },
+            {
+              "key": "auremont_tap_big",
+              "delayMs": 1300
+            }
+          ]
+        },
+        "atk_throne_5": {
+          "layers": [
+            {
+              "key": "auremont_shatter",
+              "delayMs": 430
+            }
+          ]
+        },
+        "atk_nights_3": {
+          "layers": [
+            {
+              "key": "auremont_sun_blow",
+              "delayMs": 360
+            }
+          ]
+        },
+        "atk_nights_4": {
+          "layers": [
+            {
+              "key": "auremont_moon_two",
+              "delayMs": 50
+            }
+          ]
+        },
+        "atk_nights_5": {
+          "layers": [
+            {
+              "key": "auremont_spin",
+              "delayMs": 140
+            },
+            {
+              "key": "hush:1200",
+              "delayMs": 200
+            },
+            {
+              "key": "auremont_moon_three",
+              "delayMs": 1150
+            }
+          ]
+        },
+        "atk_nights_2": {
+          "layers": [
+            {
+              "key": "auremont_moon_blow",
+              "delayMs": 250
+            }
+          ]
+        },
+        "atk_nights_6": {
+          "layers": [
+            {
+              "key": "auremont_close",
+              "delayMs": 170
+            }
+          ]
+        },
+        "atk_noon_1": {
+          "layers": [
+            {
+              "key": "auremont_sunrise",
+              "delayMs": 330
+            },
+            {
+              "key": "auremont_lash",
+              "delayMs": 2760
+            }
+          ]
+        },
+        "atk_noon_2": {
+          "layers": [
+            {
+              "key": "auremont_lash_two",
+              "delayMs": 110
+            }
+          ]
+        },
+        "atk_noon_3": {
+          "layers": [
+            {
+              "key": "auremont_lash_hard",
+              "delayMs": 260
+            }
+          ]
+        },
+        "atk_noon_4": {
+          "layers": [
+            {
+              "key": "auremont_lash_three",
+              "delayMs": 460
+            }
+          ]
+        },
+        "atk_noon_5": {
+          "layers": [
+            {
+              "key": "auremont_eclipsed",
+              "delayMs": 0
+            },
+            {
+              "key": "hush:1500",
+              "delayMs": 100
+            },
+            {
+              "key": "auremont_dark_lash",
+              "delayMs": 1200
+            }
+          ]
+        },
+        "atk_noon_6": {
+          "layers": [
+            {
+              "key": "auremont_dark_lash",
+              "delayMs": 80
+            }
+          ]
+        },
+        "atk_noon_7": {
+          "layers": [
+            {
+              "key": "auremont_dark_lash",
+              "delayMs": 20
+            }
+          ]
+        },
+        "atk_noon_8": {
+          "layers": [
+            {
+              "key": "auremont_dark_lash",
+              "delayMs": 0
+            }
+          ]
+        },
+        "atk_noon_9": {
+          "layers": [
+            {
+              "key": "hush:1900",
+              "delayMs": 100
+            },
+            {
+              "key": "auremont_draw",
+              "delayMs": 380
+            },
+            {
+              "key": "auremont_end_all",
+              "delayMs": 1430
+            }
+          ]
+        },
+        "defeated": {
+          "layers": [
+            {
+              "key": "auremont_end_kneel",
+              "delayMs": 0
+            },
+            {
+              "key": "hush:7600",
+              "delayMs": 700
+            },
+            {
+              "key": "auremont_end_leak",
+              "delayMs": 810
+            },
+            {
+              "key": "auremont_end_free",
+              "delayMs": 1540
+            },
+            {
+              "key": "auremont_end_moon",
+              "delayMs": 2500
+            },
+            {
+              "key": "auremont_end_dawn",
+              "delayMs": 2560
+            },
+            {
+              "key": "auremont_end_ash",
+              "delayMs": 2640
+            },
+            {
+              "key": "auremont_end_sigh",
+              "delayMs": 4560
+            },
+            {
+              "key": "auremont_end_wind",
+              "delayMs": 5800
+            }
+          ]
+        },
+        "reveal": {
+          "layers": [
+            {
+              "key": "auremont_rv_torn",
+              "delayMs": 0
+            },
+            {
+              "key": "auremont_rv_burn",
+              "delayMs": 1080
+            },
+            {
+              "key": "hush:4400",
+              "delayMs": 2000
+            },
+            {
+              "key": "auremont_rv_dawn",
+              "delayMs": 2050
+            },
+            {
+              "key": "auremont_rv_knock",
+              "delayMs": 3260
+            },
+            {
+              "key": "auremont_rv_knock",
+              "delayMs": 3600
+            },
+            {
+              "key": "auremont_rv_fist",
+              "delayMs": 3880
+            },
+            {
+              "key": "auremont_rv_grip",
+              "delayMs": 4340
+            },
+            {
+              "key": "auremont_rv_beat",
+              "delayMs": 5390
+            },
+            {
+              "key": "auremont_rv_beat",
+              "delayMs": 5790
+            }
+          ]
+        },
+        "reveal_shell": {
+          "layers": [
+            {
+              "key": "auremont_rv_shell",
+              "delayMs": 0
+            }
+          ]
+        }
+      },
+      "events": {
+        "tributeDrain": {
+          "layers": [
+            {
+              "key": "auremont_drain",
+              "delayMs": 0
+            }
+          ]
+        }
+      },
+      "silences": [
+        "hurt"
+      ]
+    },
+    "enemy_half_given": {
+      "clips": {
+        "atk_loose_1": {
+          "layers": [
+            {
+              "key": "half_given_hg_sink",
+              "delayMs": 100
+            },
+            {
+              "key": "half_given_hg_hew",
+              "delayMs": 940
+            }
+          ]
+        },
+        "atk_loose_2": {
+          "layers": [
+            {
+              "key": "half_given_hg_wrench",
+              "delayMs": 40
+            },
+            {
+              "key": "half_given_hg_rip",
+              "delayMs": 260
+            },
+            {
+              "key": "half_given_hg_land",
+              "delayMs": 960
+            }
+          ]
+        },
+        "atk_blood_1": {
+          "layers": [
+            {
+              "key": "half_given_hg_draw",
+              "delayMs": 300
+            },
+            {
+              "key": "half_given_hg_fling",
+              "delayMs": 680
+            },
+            {
+              "key": "half_given_hg_rise",
+              "delayMs": 1370
+            }
+          ]
+        },
+        "atk_blood_2": {
+          "layers": [
+            {
+              "key": "half_given_hg_turn_up",
+              "delayMs": 210
+            }
+          ]
+        },
+        "atk_blood_3": {
+          "layers": [
+            {
+              "key": "half_given_hg_gather",
+              "delayMs": 60
+            },
+            {
+              "key": "half_given_hg_great",
+              "delayMs": 440
+            }
+          ]
+        },
+        "atk_finish_1": {
+          "layers": [
+            {
+              "key": "half_given_hg_whirl",
+              "delayMs": 150
+            },
+            {
+              "key": "half_given_hg_scratch",
+              "delayMs": 640
+            },
+            {
+              "key": "half_given_hg_in",
+              "delayMs": 960
+            }
+          ]
+        },
+        "atk_finish_2": {
+          "layers": [
+            {
+              "key": "half_given_hg_out_half",
+              "delayMs": 50
+            },
+            {
+              "key": "half_given_hg_in_again",
+              "delayMs": 240
+            }
+          ]
+        },
+        "atk_finish_3": {
+          "layers": [
+            {
+              "key": "half_given_hg_bow",
+              "delayMs": 60
+            },
+            {
+              "key": "half_given_hg_sever",
+              "delayMs": 440
+            },
+            {
+              "key": "half_given_hg_shut",
+              "delayMs": 950
+            }
+          ]
+        },
+        "hurt": {
+          "layers": [
+            {
+              "key": "half_given_hg_hurt",
+              "delayMs": 10
+            }
+          ]
+        },
+        "hurt_stunned": {
+          "layers": [
+            {
+              "key": "half_given_hg_hurt",
+              "delayMs": 10
+            }
+          ]
+        },
+        "stagger": {
+          "layers": [
+            {
+              "key": "half_given_hg_fall",
+              "delayMs": 10
+            }
+          ]
+        },
+        "recover": {
+          "layers": [
+            {
+              "key": "half_given_hg_stand",
+              "delayMs": 10
+            }
+          ]
+        },
+        "defeated": {
+          "layers": [
+            {
+              "key": "half_given_hg_let_go",
+              "delayMs": 10
+            },
+            {
+              "key": "half_given_hg_taken",
+              "delayMs": 610
+            }
+          ]
+        },
+        "enter": {
+          "layers": [
+            {
+              "key": "half_given_hg_burst",
+              "delayMs": 0
+            },
+            {
+              "key": "half_given_hg_taut",
+              "delayMs": 340
+            },
+            {
+              "key": "half_given_hg_loose",
+              "delayMs": 510
+            }
+          ]
+        }
+      }
     }
   }
 }

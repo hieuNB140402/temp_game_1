@@ -190,6 +190,17 @@ func _show_main() -> void:
 func _show_confirm() -> void:
 	_main.visible = false
 	_confirm.visible = true
+	var em: Node = get_tree().root.get_node_or_null("ExpeditionManager")
+	if em != null and bool(em.get("active_run")) and str(em.get("mode")) == "ABYSS": (_confirm.get_child(1) as Label).text = "This counts as giving up: everything won in the Abyss is lost, also what the milestones banked."
+
+
+## Other words where leaving is no defeat (the tutorial): the question, what it means, the two answers.
+func say_leave(title: String, note: String, leave: String, stay: String) -> void:
+	(_confirm.get_child(0) as Label).text = title
+	(_confirm.get_child(1) as Label).text = note
+	(_confirm.get_child(2) as SlateButton).label.text = leave
+	(_confirm.get_child(3) as SlateButton).label.text = stay
+	(_main.get_child(4) as SlateButton).label.text = title.trim_suffix("?")
 
 
 static func _title(txt: String) -> Label:

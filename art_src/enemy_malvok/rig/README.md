@@ -76,3 +76,8 @@ Effects, 60 fps: `../fx/` (`states.py`, `ground.py`, `trail.py`, `lunge.py`, `qu
 
 1.6 s. A rusted prison door full of keys rises out of the floor, his eyes behind the bars; the cleaver splits it from above, he steps through, the broken iron hangs for a beat and is drawn back into him, the spines take fire and he roars.
 `tools/malvok_enter.py`, `../fx/enter.py` (`enter_door`), `../fx/trail.py` (`enter_arc`), `../fx/trail_points.py` (where a point of the rig is during a clip). Demo `build/demo/entrance/malvok/`.
+
+## The arm that spun (fixed 2026-12-26, Task 20.156)
+
+`atk_ripper_3`, `atk_cleave_chain` and `recover` end with arm joints at 360 or -360 degrees (the solver's angles run on), and the game blended them to 0 by the numbers: the arm went once round. The clips are as they were;
+`RigPose._unwind` now takes whole turns out before a blend. Check with `RIG=enemy_malvok` and `tests/test_arm_turns.gd`. Demo `build/demo/malvok_arm_spin/`.

@@ -2,7 +2,7 @@ extends SceneTree
 ## Headless tests for the Gargoyle Spearman, Crypt Lancer (data/enemies.json "enemy_spearman", approved 2026-12-20): a normal enemy from
 ## the owner's 64x64 kit at the hero's x1.5, the Gargoyle's equal with a longer reach. His data (stats, two attacks, multipliers, every hit
 ## parryable and dodgeable, each hit's clip in his rig with a hit time, the kit's states), his place (since the 2026-12-21 redesign every
-## normal node draws one of the six B enemies, him, the Gargoyle, the Kobold Mage the Skullbeak, the Lantern Warlock or the Black Tide Caller; the modes' NORMAL pools the same six and the Eclipsed Knight; a 1-1
+## normal node draws one of the seven B enemies, him, the Gargoyle, the Kobold Mage the Skullbeak, the Lantern Warlock the Black Tide Caller or the Gravelayer; the modes' NORMAL pools the same six and the Eclipsed Knight; a 1-1
 ## expedition meets him about a sixth of the time) and real enemy turns (the thrust lands, the combo's two hits land, a parry and a dodge each take a hit away).
 ##   godot --headless --path . -s tests/test_spearman.gd        (prints SPEARTEST pass=N fail=M)
 var ok: int = 0
@@ -112,34 +112,25 @@ func test_data() -> void:
 	chk("the spear's reach: both attacks stand off 320 (the Gargoyle 250)", reach_ok and int(rig.get("reach", 0)) == 320)
 
 
+## The stages of the campaign he stands in (data/stages.json, written by tools/sim/stage_foes.py).
+func _places() -> Array:
+	var out: Array = []
+	for st: Dictionary in root.get_node("DataManager").call("get_all_stages"):
+		for n: Dictionary in st["nodes"]: if str(n.get("enemyId", "")) == "enemy_spearman": out.append("%d-%d" % [int(st["chapter"]), int(st["stage"])])
+	return out
+
+
 func test_placement() -> void:
-	var dm: Node = root.get_node("DataManager")
-	var six: Array = ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor"]
-	var normals: int = 0
-	var his: int = 0
-	var bad_pool: int = 0
-	for v: Variant in dm.call("get_all_stages") as Array:
-		if int((v as Dictionary).get("chapter", 1)) > 3: continue   # chapters 4 and 5 have pools of their own (test_sky)
-		for n: Variant in (v as Dictionary).get("nodes", []):
-			var nd: Dictionary = n as Dictionary
-			if str(nd.get("role", "")) != "NORMAL": continue
-			normals += 1
-			if nd.get("enemyPool", []) != six or not six.has(str(nd.get("enemyId", ""))): bad_pool += 1
-			if str(nd.get("enemyId", "")) == "enemy_spearman": his += 1
-	chk("every normal node draws one of the six B enemies, and he is the default of some (%d nodes, %d his, %d off)" % [normals, his, bad_pool], normals == 42 and bad_pool == 0 and his >= 10)
+	var six: Array = ["enemy_gargoyle", "enemy_kobold_mage", "enemy_spearman", "enemy_skullbeak", "enemy_lantern_warlock", "enemy_eclipse_cantor", "enemy_gravelayer"]
+	var late: Array = six + ["enemy_pyre_eater", "enemy_welltaster"]   # chapters 2 and 3
+	var places: Array = _places()
+	chk("the campaign fields him where the table says %s" % str(places), places == ["1-2", "1-4", "1-6", "1-8", "2-2", "2-4", "3-1", "3-4", "4-1", "5-2"])
 	var modes: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/modes.json")) as Dictionary
 	var lists: Array = [modes["trial"]["pools"]["NORMAL"], modes["abyss"]["pools"]["NORMAL"]]
 	for t: Variant in modes["treasure"]["tiers"]: lists.append((t as Dictionary)["pools"]["NORMAL"])
 	var listed: int = lists.filter(func(l: Variant) -> bool: return (l as Array).has("enemy_spearman")).size()
-	var same: int = lists.filter(func(l: Variant) -> bool: return (l as Array) == six + ["enemy_eclipsed_knight", "enemy_sunpiercer", "enemy_bloodmail"]).size()
-	chk("the modes' normal pools (Trial, Abyss, three Treasure tiers) are the seven B enemies, him among them (%d, %d lists)" % [listed, same], listed == 5 and same == 5)
-	var em: Node = root.get_node("ExpeditionManager")
-	var seen: int = 0
-	for i: int in range(200):
-		em.call("start_stage_expedition", 1, 1)
-		if str(((em.get("nodes") as Array)[0] as Dictionary).get("enemyId", "")) == "enemy_spearman": seen += 1
-	em.set("active_run", false)
-	chk("1-1's first node meets him about a sixth of the time (%d / 200)" % seen, seen >= 15 and seen <= 70)
+	var same: int = lists.filter(func(l: Variant) -> bool: return (l as Array) == late + ["enemy_eclipsed_knight", "enemy_sunpiercer", "enemy_bloodmail", "enemy_half_given"]).size()
+	chk("the modes' normal pools (Trial, Abyss, three Treasure tiers) are the thirteen B enemies, him among them (%d, %d lists)" % [listed, same], listed == 5 and same == 5)
 
 
 func test_turns() -> void:

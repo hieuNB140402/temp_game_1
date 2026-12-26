@@ -132,36 +132,21 @@ func test_data() -> void:
 	chk("his ARCHIVE page: three parts in both languages and a portrait", told and ResourceLoader.exists("res://assets/sprites/ui/archive/enemy_eclipse_cantor.png"))
 
 
+## The stages of the campaign he stands in (data/stages.json, written by tools/sim/stage_foes.py).
+func _places() -> Array:
+	var out: Array = []
+	for st: Dictionary in root.get_node("DataManager").call("get_all_stages"):
+		for n: Dictionary in st["nodes"]: if str(n.get("enemyId", "")) == "enemy_eclipse_cantor": out.append("%d-%d" % [int(st["chapter"]), int(st["stage"])])
+	return out
+
+
 func test_pools() -> void:
-	var normals: int = 0
-	var off: int = 0
-	var others: int = 0
-	var leads: int = 0
-	for v: Variant in _json("res://data/stages.json")["stages"]:
-		if int((v as Dictionary).get("chapter", 1)) == 4:
-			var own: Array = ((v as Dictionary)["nodes"] as Array).filter(func(n: Variant) -> bool: return str((n as Dictionary).get("role", "")) == "NORMAL")
-			if str((own[0] as Dictionary)["enemyId"]) == ID and not (own[0] as Dictionary).has("enemyPool"): leads += 1
-		if int((v as Dictionary).get("chapter", 1)) > 3: continue   # chapters 4 and 5 have pools of their own
-		for n: Variant in (v as Dictionary).get("nodes", []):
-			var nd: Dictionary = n as Dictionary
-			if str(nd.get("role", "")) == "NORMAL":
-				normals += 1
-				if not (nd.get("enemyPool", []) as Array).has(ID): off += 1
-			elif EnemyPool.fields(nd, ID): others += 1
-	chk("he is in the pool of all 42 normal nodes (%d, %d off)" % [normals, off], normals == 42 and off == 0)
-	chk("he leads chapter 4: the first normal fight of all five stages is his (%d)" % leads, leads == 5)
-	chk("no elite or boss node fields him", others == 0)
+	var places: Array = _places()
+	chk("the campaign fields him where the table says %s" % str(places), places == ["1-5", "1-8", "2-1", "2-5", "4-1", "4-3", "4-5"])
 	var modes: Dictionary = _json("res://data/modes.json")
 	var lists: Array = [modes["trial"]["pools"]["NORMAL"], modes["abyss"]["pools"]["NORMAL"]]
 	for t: Variant in modes["treasure"]["tiers"]: lists.append((t as Dictionary)["pools"]["NORMAL"])
 	chk("and in the modes' normal pools", lists.size() == 5 and lists.all(func(l: Variant) -> bool: return (l as Array).has(ID)))
-	var em: Node = root.get_node("ExpeditionManager")
-	var seen: int = 0
-	for i: int in range(200):
-		em.call("start_stage_expedition", 1, 1)
-		if str(((em.get("nodes") as Array)[0] as Dictionary).get("enemyId", "")) == ID: seen += 1
-	em.set("active_run", false)
-	chk("1-1's first node meets him about as often as the others (%d / 200)" % seen, seen >= 12 and seen <= 62)
 
 
 func _all(r: Array, n: int, what: String) -> bool:

@@ -71,7 +71,7 @@ static func on_part(actor: UnitActor, part: String, id: String, delay: float = 0
 	if spr != null: spr.position = pic.offset; spr.rotation = 0.0
 
 
-## Gone from there, back at home `secs` later (Hell Rush: the skill's "pierce" {"blink": secs}); the flare on both spots is in the skill's layers.
+## Gone from there, back at home `secs` later (Hellrend: the skill's "pierce" {"blink": secs}); the flare on both spots is in the skill's layers.
 static func blink_home(actor: UnitActor, tw: Tween, secs: float, gone_at: float) -> void:
 	tw.tween_callback(func() -> void:
 		actor.visual_root.modulate.a = 0.0
@@ -86,7 +86,7 @@ static func blink_home(actor: UnitActor, tw: Tween, secs: float, gone_at: float)
 	tw.tween_callback(actor.set_pose.bind("idle"))
 
 
-## Home through the gate of hell (Hell Rush: "pierce" {"gate": secs}): the pit opens and the hands take hold `leadOut` before he goes down (at the end of
+## Home through the gate of hell (Hellrend: "pierce" {"gate": secs}): the pit opens and the hands take hold `leadOut` before he goes down (at the end of
 ## `hold`), he comes up out of the pit at home `gate` seconds after he began to sink, the sword still out, and sheathes it there (`home_pose`). The gate is Netherworld Step's ("shadowStep"), with the fields of `other` instead (Soulsever's burns blue).
 static func gate_home(actor: UnitActor, tw: Tween, hold: float, up_after: float, home_pose: String, other: Dictionary = {}) -> void:
 	var st: Dictionary = StepFx.cfg("shadowStep").merged(other, true)

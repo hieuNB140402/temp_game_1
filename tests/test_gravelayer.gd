@@ -1,0 +1,216 @@
+extends SceneTree
+## Headless tests for the Gravelayer (data/enemies.json "enemy_gravelayer", approved 2026-12-26): a normal B enemy, the easiest of them, a stone golem that lays the dead to rest. Its data (stats
+## from a sim, three attacks, every hit parried or dodged, no wind-up under a second), clips, sheets and points, its Vietnamese, sounds, ARCHIVE page, its places (the first fight of 1-1 for certain,
+## then the normal nodes of chapters 1 to 3 and the modes' NORMAL pools), real enemy turns, and in a real battle scene: Lay to Rest leaps to a spot in front of the hero, and Headstone
+## is thrown from its own place, with a sound for a stone that lands, is cut in two or flies past.
+##   godot --headless --path . -s tests/test_gravelayer.gd        (prints GRAVELAYERTEST pass=N fail=M)
+var ok: int = 0
+var bad: int = 0
+var fsm: BattleFSM
+const ID: String = "enemy_gravelayer"
+const REST: String = "atk_gravelayer_rest"
+const TAMP: String = "atk_gravelayer_tamp"
+const STONE: String = "atk_gravelayer_stone"
+
+
+func chk(name: String, cond: bool) -> void:
+	if cond: ok += 1
+	else:
+		bad += 1
+		print("FAIL ", name)
+
+
+func fresh() -> void:
+	if fsm != null: fsm.queue_free()
+	fsm = BattleFSM.new()
+	fsm.auto_process = false
+	root.add_child(fsm)
+	var st: Dictionary = root.get_node("DataManager").call("get_stage", 1, 4)
+	fsm.start_expedition_node("hero_hellfire_samurai", st, {"enemyId": ID, "role": "NORMAL"}, RunEffects.build([], {}, "NONE"))
+	fsm.force_crit_override = 0
+	fsm.karma.shield = 0
+
+
+func attack(f: BattleFSM, id: String) -> Dictionary:
+	for a: Variant in f.enemy_data.get("attacks", []):
+		if str((a as Dictionary).get("id", "")) == id: return a as Dictionary
+	return {}
+
+
+## One enemy turn of attack `id`; plan[i] = "NONE", "PARRY" or "DODGE" for hit i. Returns [results, hp lost].
+func turn(id: String, plan: Array) -> Array:
+	fresh()
+	while fsm.current_state != BattleFSM.State.PLAYER_DECISION: fsm.step_combat(10)
+	fsm.active_attack = fsm.moves.shaped(fsm, attack(fsm, id))
+	var hp0: int = fsm.player_hp
+	fsm.skip_turn()
+	var results: Array = []
+	var tapped: Dictionary = {}
+	var guard: int = 0
+	while fsm.current_state != BattleFSM.State.PLAYER_DECISION and guard < 4000:
+		guard += 1
+		if fsm.current_state == BattleFSM.State.ENEMY_HIT_RESOLVE and not tapped.has(fsm.hit_index):
+			var hit: Dictionary = (fsm.active_attack["hits"] as Array)[fsm.hit_index]
+			var want: String = str(plan[mini(fsm.hit_index, plan.size() - 1)])
+			if want != "NONE" and fsm._state_elapsed_ms >= int(hit["impactTimeMs"]) - 20:
+				tapped[fsm.hit_index] = true
+				results.append(str(fsm.submit_defense_tap(want).get("result", "")))
+				continue
+		fsm.step_combat(10)
+	return [results, hp0 - fsm.player_hp]
+
+
+func _initialize() -> void:
+	await process_frame
+	await process_frame
+	root.get_node("SaveManager").set("save_path", "user://gravelayer_test_tmp.dat")
+	root.get_node("SaveManager").call("reset_save")
+	test_data()
+	test_words()
+	test_pools()
+	test_turns()
+	if fsm != null: fsm.queue_free()
+	await test_scene()
+	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://gravelayer_test_tmp.dat"))
+	print("GRAVELAYERTEST pass=%d fail=%d" % [ok, bad])
+	quit(1 if bad > 0 else 0)
+
+
+func _json(path: String) -> Dictionary:
+	return JSON.parse_string(FileAccess.get_file_as_string(path)) as Dictionary
+
+
+func test_data() -> void:
+	fresh()
+	var e: Dictionary = fsm.enemy_data
+	var bs: Dictionary = e["baseStats"] as Dictionary
+	chk("a normal B enemy, 250 / 36 / 12 / Break 90", str(e.get("tier", "")) == "NORMAL" and str(e.get("rank", "")) == "B" and int(bs["maxHp"]) == 250
+			and int(bs["attack"]) == 36 and int(bs["defense"]) == 12 and int(bs["maxBreakGauge"]) == 90)
+	chk("three attacks", (e["attacks"] as Array).map(func(a: Variant) -> String: return str((a as Dictionary)["id"])) == [REST, TAMP, STONE])
+	var rig: Dictionary = _json("res://assets/sprites/units/%s/rig/rig.json" % ID)
+	var anims: Dictionary = rig.get("anims", {}) as Dictionary
+	var pts: Dictionary = rig.get("fx_points", {}) as Dictionary
+	var mults: Array = []
+	var both: bool = true
+	var slow: bool = true
+	var clips_ok: bool = true
+	var sheets_ok: bool = true
+	var points_ok: bool = true
+	for a: Variant in e["attacks"]:
+		var before: int = 0
+		for h: Variant in (a as Dictionary)["hits"]:
+			var hit: Dictionary = h as Dictionary
+			mults.append(float(hit["damageMultiplier"]))
+			both = both and bool(hit["canParry"]) and bool(hit["canDodge"])
+			slow = slow and int(hit["impactTimeMs"]) - before >= (1400 if before == 0 else 700)
+			before = int(hit["impactTimeMs"])
+			clips_ok = clips_ok and (anims.get(str(hit.get("clip", "")), {}) as Dictionary).has("hit")
+			for f: Variant in hit["fx"]:
+				var fx: Dictionary = f as Dictionary
+				if fx.has("id"): sheets_ok = sheets_ok and FileAccess.file_exists(str(fx["id"]) + "/sheet.json")
+				if fx.has("at"): points_ok = points_ok and (str(fx["at"]).begins_with("hero_") or str(fx["at"]) == "base" or pts.has(str(fx["at"])))
+	chk("multipliers 1.2, 0.55 + 0.7, 1.1 %s" % str(mults), mults == [1.2, 0.55, 0.7, 1.1])
+	chk("every hit can be parried and dodged", both)
+	chk("no first blow before 1.4 s, 0.7 s and more between two", slow)
+	chk("every clip has a hit time", clips_ok)
+	chk("every effect sheet and rig point exists", sheets_ok and points_ok)
+	var raw: String = JSON.stringify(rig) + JSON.stringify(e) + FileAccess.get_file_as_string("res://data/karma_fx.json")
+	var idle_sheets: Array = Array(DirAccess.get_directories_at("res://assets/sprites/vfx/" + ID)).filter(func(n: String) -> bool: return not raw.contains(n))
+	chk("no sheet in its folder is unused (FxWarm opens them all) %s" % str(idle_sheets), idle_sheets.is_empty())
+	chk("the states are there", ["idle", "hurt", "stagger", "stunned", "hurt_stunned", "recover", "defeated", "enter"].all(func(n: String) -> bool: return anims.has(n)))
+	chk("the hero's pixel: display 0.8271, a 6 px grid, the whole figure on it", is_equal_approx(float(rig.get("display", 0.0)), 0.8271) and int(rig.get("grid", 0)) == 6 and bool(rig.get("snap", false)))
+
+
+func test_words() -> void:
+	var vi: Dictionary = _json("res://data/i18n/vi_battle.json")
+	chk("its name and moves have their Vietnamese", vi.has("Lay to Rest") and vi.has("Tamp the Earth") and vi.has("Headstone") and _json("res://data/i18n/vi_data_b.json").has("Gravelayer"))
+	var snd: Dictionary = (_json("res://data/audio.json")["enemies"] as Dictionary).get(ID, {}) as Dictionary
+	var clips: Dictionary = snd.get("clips", {}) as Dictionary
+	chk("every clip but the still ones has sounds", ["enter", "atk_rest_1", "atk_tamp_1", "atk_tamp_2", "atk_stone_1", "hurt", "hurt_stunned", "stagger", "recover", "defeated"].all(func(n: String) -> bool: return clips.has(n)))
+	var events: Dictionary = snd.get("events", {}) as Dictionary
+	var named: Dictionary = (load("res://autoload/EnemySfx.gd") as GDScript).get_script_constant_map()["PASSIVE_EVENTS"] as Dictionary   # by path: the autoloads are not there yet when a test is compiled
+	chk("so has a headstone that breaks, is split or flies past, and the game hands them on", ["stone_break", "stone_split", "stone_past_by"].all(func(n: String) -> bool: return events.has(str(named.get(n, "")))))
+	var table: Dictionary = _json("res://data/i18n/vi_archive.json")
+	var parts: Array = (ArchiveBook.monster(ID) as Dictionary).get("parts", []) as Array
+	chk("its ARCHIVE page: three parts, all in Vietnamese, and a portrait", parts.size() == 3 and parts.all(func(p: Variant) -> bool:
+		return table.has(str((p as Dictionary)["title"])) and table.has(str((p as Dictionary)["text"]))) and ResourceLoader.exists("res://assets/sprites/ui/archive/%s.png" % ID))
+
+
+## The stages of the campaign he stands in (data/stages.json, written by tools/sim/stage_foes.py).
+func _places() -> Array:
+	var out: Array = []
+	for st: Dictionary in root.get_node("DataManager").call("get_all_stages"):
+		for n: Dictionary in st["nodes"]: if str(n.get("enemyId", "")) == "enemy_gravelayer": out.append("%d-%d" % [int(st["chapter"]), int(st["stage"])])
+	return out
+
+
+func test_pools() -> void:
+	var places: Array = _places()
+	chk("the campaign fields him where the table says %s" % str(places), places == ["1-1", "1-3", "1-5", "1-7", "1-10", "2-2", "2-5", "3-3", "3-5", "4-4", "5-4"])
+	var modes: Dictionary = _json("res://data/modes.json")
+	var lists: Array = [modes["trial"]["pools"]["NORMAL"], modes["abyss"]["pools"]["NORMAL"]]
+	for t: Variant in modes["treasure"]["tiers"]: lists.append((t as Dictionary)["pools"]["NORMAL"])
+	chk("the modes' normal pools draw it with the other twelve", lists.size() == 5 and lists.all(func(l: Variant) -> bool: return (l as Array).size() == 13 and (l as Array).has(ID)))
+
+
+func test_turns() -> void:
+	var r: Array
+	for id: String in [REST, TAMP, STONE]:
+		for how: String in ["PARRY", "DODGE"]:
+			r = turn(id, [how])
+			chk("%s can be answered with %s (%s)" % [id, how, str(r[0])], (r[0] as Array).size() == (2 if id == TAMP else 1) and int(r[1]) == 0)
+		chk("%s hurts when nothing is done" % id, int(turn(id, ["NONE"])[1]) > 0)
+
+
+func test_scene() -> void:
+	var em: Node = root.get_node("ExpeditionManager")
+	em.call("start_stage_expedition", 1, 1)
+	em.set("node_index", 0)
+	em.set("contract_prompted_for_node", 0)
+	var sc: Node = (load("res://scenes/battle/BattleScene.tscn") as PackedScene).instantiate()
+	root.add_child(sc)
+	current_scene = sc
+	for i: int in range(30): await process_frame
+	var f: BattleFSM = sc.find_children("*", "BattleFSM", true, false)[0] as BattleFSM
+	var foe: UnitActor = null
+	var hero: UnitActor = null
+	for n: Node in sc.find_children("*", "UnitActor", true, false):
+		if (n as UnitActor).is_player: hero = n as UnitActor
+		else: foe = n as UnitActor
+	var g: int = 0
+	while f.current_state != BattleFSM.State.PLAYER_DECISION and g < 3000:
+		await process_frame
+		g += 1
+	while UnitEntrance.of(foe) != null or UnitEntrance.of(hero) != null: await process_frame
+	f.player_max_hp = 9000; f.player_hp = 9000
+	var home: float = foe.position.x
+	var heard: Dictionary = {}
+	root.get_node("EventBus").connect("enemy_passive", func(kind: String, _v: int) -> void: heard[kind] = int(heard.get(kind, 0)) + 1)
+	for how: String in ["NONE", "PARRY", "DODGE"]:
+		heard.clear()
+		var stay: Vector2 = await _watch(f, foe, STONE, how)
+		var want: String = {"NONE": "stone_break", "PARRY": "stone_split", "DODGE": "stone_past_by"}[how]
+		chk("Headstone from its own place (%.0f to %.0f px), %s: %s" % [stay.x - home, stay.y - home, how, str(heard)], stay.y - stay.x < 40.0 and int(heard.get(want, 0)) == 1 and heard.keys().filter(func(k: Variant) -> bool: return str(k).begins_with("stone_")).size() == 1)
+	for id: String in [REST, TAMP]:
+		var walk: Vector2 = await _watch(f, foe, id)
+		chk("%s leaps in (%.0f px) and stops in front of the hero (%.0f px short of him)" % [id, home - walk.x, walk.x - hero.position.x], home - walk.x > 100.0 and walk.x - hero.position.x > 100.0)
+		chk("and it stands at home afterwards", absf(foe.position.x - home) < 3.0)
+	sc.queue_free()
+	await process_frame
+
+
+## Plays attack `id`, answered with `how` as the first blow lands; the smallest and the largest x it stood at.
+func _watch(f: BattleFSM, foe: UnitActor, id: String, how: String = "NONE") -> Vector2:
+	while f.current_state != BattleFSM.State.PLAYER_DECISION: await process_frame
+	f.moves.pending = {}
+	f.active_attack = f.moves.shaped(f, attack(f, id))
+	f.skip_turn()
+	var span: Vector2 = Vector2(foe.position.x, foe.position.x)
+	for g: int in range(6000):
+		await process_frame
+		if how != "NONE" and f.current_state == BattleFSM.State.ENEMY_HIT_RESOLVE and f._state_elapsed_ms >= int(((f.active_attack["hits"] as Array)[f.hit_index] as Dictionary)["impactTimeMs"]) - 20:
+			f.submit_defense_tap(how); how = "NONE"
+		span = Vector2(minf(span.x, foe.position.x), maxf(span.y, foe.position.x))
+		if f.current_state == BattleFSM.State.PLAYER_DECISION and g > 10: break
+	for i: int in range(60): await process_frame
+	return span

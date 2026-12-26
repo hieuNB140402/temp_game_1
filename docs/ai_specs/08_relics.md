@@ -32,7 +32,7 @@ Tests: `tests/test_relics.gd`. Data checks: `.agents/skills/content-balancing/sc
 | Oathkeeper's Guard | COMMON | Counterattacks +15% → +40% damage and +5 → +12 Break |
 | Infernal Mask | COMMON | In Hỏa Ngục or A Tu La Giới, skills +10% → +20% damage |
 | Serrated Tsuba | RARE | The basic attack makes the enemy Bleed 10% → 20% ATK for 2 turns (with Nghiệp Hỏa it sets off Bloodfire) |
-| Crimson Chalice | RARE | Each Bleed tick heals 1% → 3% Max HP |
+| Crimson Chalice | RARE | When a Bleed ticks, heals 1% → 3% Max HP, once a turn |
 | Ashen Heart | RARE | Nghiệp Hỏa burns +20% → +45% |
 | Phantom Feather | RARE | A Perfect Dodge gives +1 AP (once per enemy turn) and the next skill +10% → +30% |
 | Headsman's Seal | RARE | Execution kills at +4% → +8% more HP, and its gold +10% → +30% |

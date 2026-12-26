@@ -38,6 +38,7 @@ func load_rig(json_path: String) -> bool:
 	if meta.is_empty():
 		return false
 	_anims = meta.get("anims", {}) as Dictionary
+	set_meta("dir", json_path.get_base_dir() + "/")   # RigForm
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR if str(meta.get("filter", "nearest")) == "linear" else CanvasItem.TEXTURE_FILTER_NEAREST
 	var parts: Array = meta.get("parts", [])
 	var pivots: Dictionary = {}

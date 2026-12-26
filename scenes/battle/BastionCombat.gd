@@ -133,6 +133,18 @@ func after_skill(fsm: BattleFSM, skill: Dictionary) -> void:
 		counter_turns = maxi(counter_turns, int(b["counter"])); applied.append("COUNTER")   # enemy turns: it goes as his turn starts
 
 
+## What `after_skill` will add to the damage of `skill` by itself (for SkillFacts.estimate): the Bleed it sets off and the Shield it gives up.
+func extra_damage(fsm: BattleFSM, skill: Dictionary) -> int:
+	var b: Dictionary = skill.get("bastion", {}) as Dictionary
+	var out: int = roundi(float(shield) * float(b.get("shieldToDamage", 0.0)))
+	var n: int = int(b.get("detonateBleed", 0))
+	var list: Array = fsm._statuses["enemy"] as Array
+	for i: int in range(list.size() - 1, -1, -1):
+		if n <= 0 or not list[i] is Dictionary or str((list[i] as Dictionary).get("type", "")) != "BLEED": continue
+		out += int((list[i] as Dictionary).get("damagePerTurn", 0)) * maxi(1, int((list[i] as Dictionary).get("duration", 1))); n -= 1
+	return out
+
+
 func _debuff(kind: String, turns: int) -> void:
 	debuffs[kind] = maxi(int(debuffs.get(kind, 0)), turns)
 	applied.append(kind)
@@ -150,7 +162,7 @@ func add_bleed(fsm: BattleFSM, stacks: int) -> void:
 func detonate_bleed(fsm: BattleFSM, n: int) -> void:
 	var list: Array = fsm._statuses["enemy"] as Array
 	var dmg: int = 0
-	for i: int in range(list.size() - 1, -1, -1):
+	for i: int in range(list.size() - 1, -1, -1):   # `extra_damage` counts the same way
 		var st: Variant = list[i]
 		if n > 0 and st is Dictionary and str((st as Dictionary).get("type", "")) == "BLEED":
 			dmg += int((st as Dictionary).get("damagePerTurn", 0)) * maxi(1, int((st as Dictionary).get("duration", 1)))

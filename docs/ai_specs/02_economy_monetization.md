@@ -35,6 +35,7 @@ All home panels and modals use Godot `Control` anchors + Safe-Area insets (`Resp
 - Up to 8 icons for one resource (6 each for two, 4 for three), never more than the amount: 2 keys are 2 icons. A piece of gear or a Relic is its own cell and stands a moment before it goes into the bag, whose number is the pieces in the bag (for a Relic: the Relics owned).
 - `wallet` maps currency ids to the chips of the screen (`HomeTopBar.purse` for the boards over Home and the Shop). A currency without a chip in sight gets one on chains at the right edge, under the top bar where there is one. A chip under a dialog's dim is lifted out of it while it counts.
 - The save is right at once. The number shown is the save less what still flies, never more than the save; it is put right when the host screen hides or goes. `Harvest.shown(cur, real)` is for screens that write their chips meanwhile.
+- Its sounds: `HarvestSound`, spec 04 (Task 20.152).
 - About 1.2 s until the last icon is in; it takes no touches, so a player can go on tapping, and several claims join one harvest.
 
 ## 3. Natural High-Intent Rewarded Ad Map & Monetization Guardrails

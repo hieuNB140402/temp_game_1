@@ -4,14 +4,21 @@ extends RefCounted
 ## (TrialOverlay, AbyssOverlay, BountyOverlay, TreasureOverlay, BossRushOverlay, SurvivalOverlay).
 
 
+## The run is won: everything it gives and the stage itself go into the save now, before the screen is read, so a game closed here has lost nothing.
 static func victory(hud: BattleHUD) -> void:
 	var em: Node = hud.get_tree().root.get_node_or_null("ExpeditionManager")
-	var cleared: Dictionary = hud.get_tree().root.get_node("SaveManager").get("data").get("progression", {}).get("clearedStages", {})
-	var bonus: Dictionary = bonus_of(em)
-	var pay: Dictionary = CombatFormula.compute_victory_rewards(hud.fsm.stage_data, cleared, hud._double_loot_claimed, bonus)
+	if hud._won.is_empty():
+		var last: bool = Ending.due(hud.fsm.stage_data, hud.get_tree().root.get_node("SaveManager").get("data")["progression"]["clearedStages"] as Dictionary)
+		hud._drops = CombatFormula.roll_drops(hud.fsm.stage_data, CombatFormula.gear_roll_count(hud.fsm.stage_data, false))
+		var found: Array = relics(bonus_of(em).get("relics", []) as Array)   # before they are granted: which are new
+		hud._won = {"pay": hud.fsm.commit_victory_rewards(false, bonus_of(em), hud._drops), "relics": found}
+		if last:   # the first win of the last stage: its ending, then the result
+			Ending.play(hud, str(hud.fsm.hero_data.get("id", "")), hud.enemy_actor.get_parent() as CanvasItem).over.connect(victory.bind(hud))
+			return
+	var pay: Dictionary = hud._won["pay"] as Dictionary
 	var items: Array = []
 	items.append_array(hud._drops)
-	items.append_array(relics(bonus.get("relics", []) as Array))
+	items.append_array(hud._won["relics"] as Array)
 	var online: bool = hud._is_online()
 	var on: bool = em != null and str(em.get("mode")) == "STAGE" and (em.get("curses") as Array).is_empty() and next_of(hud) != Vector2i.ZERO   # a stage played under Curses is a visit: back Home
 	var go: Array = [EndScreen.btn("NextStageBtn", "primary", "NEXT STAGE", hud._on_next_stage), EndScreen.btn("ContinueBtn", "secondary", "RETURN HOME", hud._on_victory_continue)] if on \
@@ -19,6 +26,25 @@ static func victory(hud: BattleHUD) -> void:
 	hud.end_screen.open({"won": true, "title": "VICTORY", "loot": pay, "items": items, "buttons": [
 		EndScreen.btn("DoubleLootBtn", "reward", "+1", hud._trigger_rewarded_ad.bind("boss_double_loot"), {"lead": "ad" if not hud._double_loot_claimed else "check", "lead_text": "x2", "icon": "chest", "off": hud._double_loot_claimed or not online})] + go})
 	if hud._double_loot_claimed and hud.end_screen.loot != null: UiMotion.pulse(hud.end_screen.loot, 0.05)
+
+
+## The ad was watched: the same again of what it doubles, and one more piece of gear, paid at once.
+static func double(hud: BattleHUD) -> void:
+	var sm: Node = hud.get_tree().root.get_node("SaveManager")
+	var bonus: Dictionary = hud.fsm.mech.victory_loot(hud.fsm, bonus_of(hud.get_tree().root.get_node_or_null("ExpeditionManager")))
+	var cleared: Dictionary = sm.get("data")["progression"]["clearedStages"]
+	var once: Dictionary = CombatFormula.compute_victory_rewards(hud.fsm.stage_data, cleared, false, bonus)
+	var twice: Dictionary = CombatFormula.compute_victory_rewards(hud.fsm.stage_data, cleared, true, bonus)
+	var pay: Dictionary = hud._won["pay"] as Dictionary
+	for k: String in ["gold", "upgradeStones", "gems", "hellEmber"]:
+		var more: int = int(twice[k]) - int(once[k])
+		if more > 0: sm.call("add_currency", k, more, false)
+		pay[k] = int(pay.get(k, 0)) + more
+	for tid: String in CombatFormula.roll_drops(hud.fsm.stage_data, 1):
+		hud.get_tree().root.get_node("InventoryManager").call("add_equipment_instance", tid, 1, false)
+		hud._drops.append(tid)
+	sm.call("save_game")
+	victory(hud)
 
 
 ## The stage after `ch`-`st`, or zero after the last one.
@@ -40,7 +66,7 @@ static func defeat(hud: BattleHUD) -> void:
 
 static func revive(hud: BattleHUD) -> void:
 	var em: Node = hud.get_tree().root.get_node_or_null("ExpeditionManager")
-	var facts: Array = [{"cap": "HP", "text": "60%"}]
+	var facts: Array = [{"cap": "HP", "text": "%d%%" % roundi(100.0 * float(hud.fsm.revive_hp()) / float(maxi(1, hud.fsm.player_max_hp)))}]
 	if em != null and bool(em.get("active_run")): facts.append({"cap": "BLESSINGS KEPT", "text": str((em.get("active_blessings") as Array).size())})
 	hud.end_screen.open({"won": false, "exp": false, "title": "DEFEATED?", "facts": facts, "buttons": [
 		EndScreen.btn("ReviveAdBtn", "reward", "REVIVE", hud._trigger_rewarded_ad.bind("expedition_second_wind"), {"icon": "ad", "off": not hud._is_online()}),

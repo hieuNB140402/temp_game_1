@@ -75,3 +75,7 @@ func _row(rank: String, pct: float) -> Control:
 ## "19.2%", "3%".
 static func percent(pct: float) -> String:
 	return "%s%%" % String.num(pct, 1).trim_suffix(".0")
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST and is_inside_tree() and not is_queued_for_deletion(): close()   # the phone's Back

@@ -1,5 +1,5 @@
 extends "res://tools/rig/shogun_shot.gd"
-## shogun_shot.gd's skill mode for Hỏa Ngục Dấu Ấn: the same command line. Environment: MARK_STACKS (default 0) = Nghiệp Hỏa put on the enemy
+## shogun_shot.gd's skill mode for Nghiệp Hỏa Ấn: the same command line. Environment: MARK_STACKS (default 0) = Nghiệp Hỏa put on the enemy
 ## before the cast (0 = a clean target: the extra action), MARK_FRAMES (default 75) = frames recorded.
 
 

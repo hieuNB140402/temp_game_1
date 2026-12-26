@@ -138,7 +138,7 @@ static func play_self_cast(actor: UnitActor, skill: Dictionary) -> void:
 	actor.return_to_home(0.12, false)
 	actor.set_pose(clip)
 	SkillVfx.windup_fx(actor, str(skill.get("windupAnim", "")))
-	KarmaVfxEx.start_self(actor, skill)   # Thế Thủ / Bất Diệt Hỏa Thân time their effects from here (no-op for other skills)
+	KarmaVfxEx.start_self(actor, skill)   # Thế Thủ / Quỷ Thần Nhập Thể time their effects from here (no-op for other skills)
 	var secs: float = float(SkillEffects.windup_ms(skill)) / 1000.0 if skill.has("windupAnim") else 0.75
 	VfxKit.later(actor, secs, func() -> void: actor.set_pose("idle"), false)
 

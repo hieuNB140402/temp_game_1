@@ -1,0 +1,888 @@
+{
+ "silences": [
+  "hurt"
+ ],
+ "hush": {
+  "reveal": [
+   [
+    2000,
+    4400
+   ]
+  ],
+  "defeated": [
+   [
+    700,
+    7600
+   ]
+  ],
+  "atk_decree_3": [
+   [
+    600,
+    1000
+   ]
+  ],
+  "atk_grasp_4": [
+   [
+    500,
+    1000
+   ]
+  ],
+  "atk_throne_4": [
+   [
+    100,
+    1500
+   ]
+  ],
+  "atk_nights_5": [
+   [
+    200,
+    1200
+   ]
+  ],
+  "atk_noon_5": [
+   [
+    100,
+    1500
+   ]
+  ],
+  "atk_noon_9": [
+   [
+    100,
+    1900
+   ]
+  ]
+ },
+ "_doc": "Written by tools/audio/make_auremont_cues.py. Sounds of King Auremont, The Sleepless King: tools/audio/synth_auremont.py mixes them, wire_enemy_cues.py wires them.",
+ "enemy": "enemy_auremont",
+ "cues": [
+  {
+   "id": "wake",
+   "clips": {
+    "atk_decree_1": [
+     20
+    ],
+    "atk_grasp_1": [
+     20
+    ],
+    "atk_tribute_1": [
+     20
+    ],
+    "atk_nights_1": [
+     20
+    ]
+   },
+   "priority": 2,
+   "moment": "Ông bắt đầu cử động: áo choàng, giáp, một hơi thở",
+   "length": "0.7 s",
+   "feel": "trầm, bình thản",
+   "volumeDb": -9,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "hurt",
+   "clips": {
+    "hurt": [
+     0
+    ],
+    "hurt_stunned": [
+     0
+    ]
+   },
+   "priority": 1,
+   "moment": "Trúng đòn: giáp rung, hơi nén lại",
+   "length": "0.5 s",
+   "feel": "ngắn, cứng",
+   "volumeDb": -4,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "stagger",
+   "clips": {
+    "stagger": [
+     10
+    ]
+   },
+   "priority": 1,
+   "moment": "Vỡ thế rồi quỳ xuống ở 0,62 giây",
+   "length": "1.4 s",
+   "feel": "nặng, hụt hơi",
+   "volumeDb": -1,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "rise",
+   "clips": {
+    "recover": [
+     20
+    ]
+   },
+   "priority": 1,
+   "moment": "Đứng dậy",
+   "length": "1.1 s",
+   "feel": "giáp siết lại, lửa bùng",
+   "volumeDb": -4,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "take",
+   "clips": {
+    "atk_decree_1": [
+     200
+    ]
+   },
+   "priority": 1,
+   "moment": "Lấy mặt trời khỏi trời",
+   "length": "1.24 s",
+   "feel": "lò lửa hạ xuống",
+   "volumeDb": -4,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "press",
+   "clips": {
+    "atk_decree_1": [
+     1370
+    ],
+    "atk_decree_2": [
+     320
+    ]
+   },
+   "priority": 1,
+   "moment": "Mặt trời đè xuống",
+   "length": "0.95 s",
+   "feel": "khối nặng ấn, đá nứt",
+   "volumeDb": 0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "lift",
+   "clips": {
+    "atk_decree_3": [
+     380
+    ]
+   },
+   "priority": 1,
+   "moment": "Nâng nó lên cao",
+   "length": "0.92 s",
+   "feel": "gồng, hút vào rồi tắt",
+   "volumeDb": -4,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "fall",
+   "clips": {
+    "atk_decree_3": [
+     1100
+    ]
+   },
+   "priority": 1,
+   "moment": "Kéo nó xuyên qua nền",
+   "length": "1.9 s",
+   "feel": "rơi, nổ sâu, lửa phun",
+   "volumeDb": 1,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "light",
+   "clips": {
+    "atk_grasp_1": [
+     430
+    ]
+   },
+   "priority": 2,
+   "moment": "Mặt trời nhỏ sáng lên trong lòng tay",
+   "length": "0.8 s",
+   "feel": "bùng, cuộn",
+   "volumeDb": -6,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "palm",
+   "clips": {
+    "atk_grasp_1": [
+     1440
+    ],
+    "atk_grasp_2": [
+     140
+    ]
+   },
+   "priority": 1,
+   "moment": "Lòng bàn tay đánh trúng",
+   "length": "0.65 s",
+   "feel": "lửa vút, đập dày",
+   "volumeDb": 0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "down",
+   "clips": {
+    "atk_grasp_3": [
+     180
+    ]
+   },
+   "priority": 1,
+   "moment": "Nắm đấm giáng xuống",
+   "length": "0.8 s",
+   "feel": "nặng hơn",
+   "volumeDb": 0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "clench",
+   "clips": {
+    "atk_grasp_4": [
+     270
+    ]
+   },
+   "priority": 1,
+   "moment": "Siết mặt trời trong nắm tay",
+   "length": "1.02 s",
+   "feel": "sắt rít, ánh sáng bị hút",
+   "volumeDb": -3,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "through",
+   "clips": {
+    "atk_grasp_4": [
+     1280
+    ]
+   },
+   "priority": 1,
+   "moment": "Đấm xuyên qua",
+   "length": "1.6 s",
+   "feel": "nổ sâu, dài",
+   "volumeDb": 1,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "ask",
+   "clips": {
+    "atk_tribute_1": [
+     230
+    ]
+   },
+   "priority": 2,
+   "moment": "Ngửa bàn tay đòi",
+   "length": "0.6 s",
+   "feel": "giáp xoay, hơi gió",
+   "volumeDb": -8,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "hand",
+   "clips": {
+    "atk_tribute_1": [
+     750
+    ]
+   },
+   "priority": 1,
+   "moment": "Bàn tay khổng lồ tới và nắm lại",
+   "length": "1.45 s",
+   "feel": "sắt trượt, khép sập",
+   "volumeDb": -1,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "snatch",
+   "clips": {
+    "atk_tribute_2": [
+     180
+    ],
+    "atk_tribute_3": [
+     30
+    ]
+   },
+   "priority": 1,
+   "moment": "Chộp nhanh",
+   "length": "0.85 s",
+   "feel": "sắt trượt gấp, khép sập",
+   "volumeDb": -1,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "pit",
+   "clips": {
+    "atk_tribute_4": [
+     10
+    ]
+   },
+   "priority": 1,
+   "moment": "Hố mở, bàn tay trồi lên",
+   "length": "1.15 s",
+   "feel": "đá nứt, sắt kéo",
+   "volumeDb": -3,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "crush",
+   "clips": {
+    "atk_tribute_4": [
+     1210
+    ]
+   },
+   "priority": 1,
+   "moment": "Bóp nát",
+   "length": "1.4 s",
+   "feel": "khối sắt siết, nổ trầm",
+   "volumeDb": 1,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "throne",
+   "clips": {
+    "atk_throne_1": [
+     580
+    ]
+   },
+   "priority": 1,
+   "moment": "Ngai trồi lên từng khối, ông ngồi xuống",
+   "length": "1.7 s",
+   "feel": "đá nghiến, sập khớp",
+   "volumeDb": -1,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "tap_two",
+   "clips": {
+    "atk_throne_2": [
+     110
+    ]
+   },
+   "priority": 1,
+   "moment": "Gõ lần hai, nốt thấp hơn",
+   "length": "1.0 s",
+   "feel": "phiến đá và một nốt phong cầm",
+   "volumeDb": 0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "tap_three",
+   "clips": {
+    "atk_throne_3": [
+     450
+    ]
+   },
+   "priority": 1,
+   "moment": "Gõ lần ba, thấp nữa",
+   "length": "1.1 s",
+   "feel": "phiến đá và một nốt phong cầm",
+   "volumeDb": 0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "tap",
+   "clips": {
+    "atk_throne_1": [
+     2520
+    ]
+   },
+   "priority": 1,
+   "moment": "Gõ tay: vết nứt chạy, cột lửa dựng lên",
+   "length": "1.0 s",
+   "feel": "tiếng đá trầm rồi lửa phụt",
+   "volumeDb": 0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "tap_big",
+   "clips": {
+    "atk_throne_4": [
+     1300
+    ]
+   },
+   "priority": 1,
+   "moment": "Nhịp gõ lớn nhất",
+   "length": "1.5 s",
+   "feel": "sâu, dài",
+   "volumeDb": 1,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "shatter",
+   "clips": {
+    "atk_throne_5": [
+     430
+    ]
+   },
+   "priority": 1,
+   "moment": "Ngai vỡ và lao tới",
+   "length": "2.1 s",
+   "feel": "đá vỡ, sụp, nổ",
+   "volumeDb": 1,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "weigh",
+   "clips": {
+    "atk_nights_1": [
+     350
+    ]
+   },
+   "priority": 1,
+   "moment": "Hai bàn tay cân hai vầng",
+   "length": "1.3 s",
+   "feel": "lửa một bên, đá lạnh một bên",
+   "volumeDb": -5,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "sun_blow",
+   "clips": {
+    "atk_nights_1": [
+     1710
+    ],
+    "atk_nights_3": [
+     360
+    ]
+   },
+   "priority": 1,
+   "moment": "Mặt trời đánh trúng",
+   "length": "0.75 s",
+   "feel": "lửa dày",
+   "volumeDb": 0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "moon_two",
+   "clips": {
+    "atk_nights_4": [
+     50
+    ]
+   },
+   "priority": 1,
+   "moment": "Mặt trăng đánh lần hai",
+   "length": "0.75 s",
+   "feel": "băng hồ nứt",
+   "volumeDb": 0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "moon_three",
+   "clips": {
+    "atk_nights_5": [
+     1150
+    ]
+   },
+   "priority": 1,
+   "moment": "Mặt trăng đánh lần ba",
+   "length": "0.9 s",
+   "feel": "băng hồ nứt dài",
+   "volumeDb": 0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "moon_blow",
+   "clips": {
+    "atk_nights_2": [
+     250
+    ]
+   },
+   "priority": 1,
+   "moment": "Mặt trăng đánh trúng",
+   "length": "0.75 s",
+   "feel": "đá lạnh nứt",
+   "volumeDb": 0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "spin",
+   "clips": {
+    "atk_nights_5": [
+     140
+    ]
+   },
+   "priority": 1,
+   "moment": "Hai vầng xoay nhanh dần",
+   "length": "1.0 s",
+   "feel": "vòng gió gấp dần",
+   "volumeDb": -4,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "close",
+   "clips": {
+    "atk_nights_6": [
+     170
+    ]
+   },
+   "priority": 1,
+   "moment": "Hai vầng khép lại",
+   "length": "1.7 s",
+   "feel": "nghiến, chập, nổ sâu",
+   "volumeDb": 1,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "sunrise",
+   "clips": {
+    "atk_noon_1": [
+     330
+    ]
+   },
+   "priority": 1,
+   "moment": "Mặt trời phá nền mọc lên",
+   "length": "2.4 s",
+   "feel": "đá vỡ, lò lửa lớn dần",
+   "volumeDb": -1,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "lash_two",
+   "clips": {
+    "atk_noon_2": [
+     110
+    ]
+   },
+   "priority": 1,
+   "moment": "Roi thứ hai",
+   "length": "0.7 s",
+   "feel": "sét khô",
+   "volumeDb": 0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "lash_hard",
+   "clips": {
+    "atk_noon_3": [
+     260
+    ]
+   },
+   "priority": 1,
+   "moment": "Roi thứ ba",
+   "length": "0.8 s",
+   "feel": "sét gần",
+   "volumeDb": 0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "lash",
+   "clips": {
+    "atk_noon_1": [
+     2760
+    ]
+   },
+   "priority": 1,
+   "moment": "Roi lửa quất xuống",
+   "length": "0.7 s",
+   "feel": "vút dày, cháy",
+   "volumeDb": 0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "lash_three",
+   "clips": {
+    "atk_noon_4": [
+     460
+    ]
+   },
+   "priority": 1,
+   "moment": "Ba roi cùng lúc",
+   "length": "1.1 s",
+   "feel": "ba lớp chồng nhau",
+   "volumeDb": 1,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "eclipsed",
+   "clips": {
+    "atk_noon_5": [
+     0
+    ]
+   },
+   "priority": 1,
+   "moment": "Mặt trời bị che",
+   "length": "0.85 s",
+   "feel": "bị bóp tắt rồi im",
+   "volumeDb": -3,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "dark_lash",
+   "clips": {
+    "atk_noon_5": [
+     1200
+    ],
+    "atk_noon_6": [
+     80
+    ],
+    "atk_noon_7": [
+     20
+    ],
+    "atk_noon_8": [
+     0
+    ]
+   },
+   "priority": 1,
+   "moment": "Roi lửa đen",
+   "length": "0.6 s",
+   "feel": "trầm, rỗng, gấp",
+   "volumeDb": 0,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "draw",
+   "clips": {
+    "atk_noon_9": [
+     380
+    ]
+   },
+   "priority": 1,
+   "moment": "Túm mặt trời, gồng giữ",
+   "length": "1.02 s",
+   "feel": "rên của sắt và lửa, rồi tắt",
+   "volumeDb": -2,
+   "pitchVariance": 0.04
+  },
+  {
+   "id": "end_all",
+   "clips": {
+    "atk_noon_9": [
+     1430
+    ]
+   },
+   "priority": 1,
+   "moment": "Kéo cả mặt trời đen xuống",
+   "length": "2.4 s",
+   "feel": "lớn nhất, sụp cả sân",
+   "volumeDb": 2,
+   "pitchVariance": 0.0
+  },
+  {
+   "id": "end_kneel",
+   "clips": {
+    "defeated": [
+     0
+    ]
+   },
+   "priority": 1,
+   "moment": "Trúng đòn cuối, sụp xuống ở 0,5 giây",
+   "length": "1.0 s",
+   "feel": "nặng, hết hơi",
+   "volumeDb": -1,
+   "pitchVariance": 0.0
+  },
+  {
+   "id": "end_leak",
+   "clips": {
+    "defeated": [
+     810
+    ]
+   },
+   "priority": 1,
+   "moment": "Ánh sáng lọt qua kẽ tay",
+   "length": "0.78 s",
+   "feel": "từng tia xé, căng dần",
+   "volumeDb": -3,
+   "pitchVariance": 0.0
+  },
+  {
+   "id": "end_free",
+   "clips": {
+    "defeated": [
+     1540
+    ]
+   },
+   "priority": 1,
+   "moment": "Hai tay bung ra, mặt trời bay lên",
+   "length": "1.5 s",
+   "feel": "mở bung rồi xa dần",
+   "volumeDb": 0,
+   "pitchVariance": 0.0
+  },
+  {
+   "id": "end_moon",
+   "clips": {
+    "defeated": [
+     2500
+    ]
+   },
+   "priority": 2,
+   "moment": "Mặt trăng trượt khỏi mặt trời, tan",
+   "length": "1.5 s",
+   "feel": "đá nhẹ, bụi",
+   "volumeDb": -6,
+   "pitchVariance": 0.0
+  },
+  {
+   "id": "end_dawn",
+   "clips": {
+    "defeated": [
+     2560
+    ]
+   },
+   "priority": 1,
+   "moment": "Bình minh thật",
+   "length": "5.4 s",
+   "feel": "ấm, rộng, người thở phào ở xa",
+   "volumeDb": -4,
+   "pitchVariance": 0.0
+  },
+  {
+   "id": "end_ash",
+   "clips": {
+    "defeated": [
+     2640
+    ]
+   },
+   "priority": 1,
+   "moment": "Giáp hoá tro",
+   "length": "1.8 s",
+   "feel": "than nứt, bay",
+   "volumeDb": -5,
+   "pitchVariance": 0.0
+  },
+  {
+   "id": "end_sigh",
+   "clips": {
+    "defeated": [
+     4560
+    ]
+   },
+   "priority": 1,
+   "moment": "Ông lão thở ra",
+   "length": "1.2 s",
+   "feel": "một hơi người, nhẹ",
+   "volumeDb": -3,
+   "pitchVariance": 0.0
+  },
+  {
+   "id": "end_wind",
+   "clips": {
+    "defeated": [
+     5800
+    ]
+   },
+   "priority": 2,
+   "moment": "Ông tan theo gió",
+   "length": "1.7 s",
+   "feel": "tro khô, gió êm",
+   "volumeDb": -7,
+   "pitchVariance": 0.0
+  },
+  {
+   "id": "rv_torn",
+   "clips": {
+    "reveal": [
+     0
+    ]
+   },
+   "priority": 1,
+   "moment": "Syzareth gục, ánh sáng phá ngực ở 0,84 giây",
+   "length": "1.7 s",
+   "feel": "hai cổ họng gãy, nổ lửa",
+   "volumeDb": -1,
+   "pitchVariance": 0.0
+  },
+  {
+   "id": "rv_burn",
+   "clips": {
+    "reveal": [
+     1080
+    ]
+   },
+   "priority": 1,
+   "moment": "Nó cháy thành than",
+   "length": "1.5 s",
+   "feel": "lửa dữ rồi nguội",
+   "volumeDb": -5,
+   "pitchVariance": 0.0
+  },
+  {
+   "id": "rv_dawn",
+   "clips": {
+    "reveal": [
+     2050
+    ]
+   },
+   "priority": 1,
+   "moment": "Bình minh giả",
+   "length": "1.9 s",
+   "feel": "ấm, rộng, ngắn",
+   "volumeDb": -4,
+   "pitchVariance": 0.0
+  },
+  {
+   "id": "rv_knock",
+   "clips": {
+    "reveal": [
+     3260,
+     3600
+    ]
+   },
+   "priority": 1,
+   "moment": "Đấm từ bên trong",
+   "length": "0.45 s",
+   "feel": "trầm, rỗng",
+   "volumeDb": -2,
+   "pitchVariance": 0.0
+  },
+  {
+   "id": "rv_fist",
+   "clips": {
+    "reveal": [
+     3880
+    ]
+   },
+   "priority": 1,
+   "moment": "Nắm đấm phá ngực",
+   "length": "0.8 s",
+   "feel": "than vỡ, sắt",
+   "volumeDb": 1,
+   "pitchVariance": 0.0
+  },
+  {
+   "id": "rv_grip",
+   "clips": {
+    "reveal": [
+     4340
+    ]
+   },
+   "priority": 1,
+   "moment": "Nắm lấy mặt trời, siết",
+   "length": "0.72 s",
+   "feel": "lửa bị bóp, rít rồi tắt",
+   "volumeDb": -1,
+   "pitchVariance": 0.0
+  },
+  {
+   "id": "rv_beat",
+   "clips": {
+    "reveal": [
+     5390,
+     5790
+    ]
+   },
+   "priority": 1,
+   "moment": "Đốm lửa đập",
+   "length": "0.45 s",
+   "feel": "nhịp tim sâu",
+   "volumeDb": 0,
+   "pitchVariance": 0.0
+  },
+  {
+   "id": "rv_shell",
+   "clips": {
+    "reveal_shell": [
+     0
+    ]
+   },
+   "priority": 1,
+   "moment": "Vỏ than nứt rơi, vua đứng đó",
+   "length": "2.2 s",
+   "feel": "vỡ, sụp, một hơi thở",
+   "volumeDb": 1,
+   "pitchVariance": 0.0
+  },
+  {
+   "id": "drain",
+   "event": "tributeDrain",
+   "priority": 1,
+   "moment": "Ánh sáng bị rút khỏi hero",
+   "length": "1.1 s",
+   "feel": "sáng, bị kéo đi",
+   "volumeDb": -3,
+   "pitchVariance": 0.04
+  }
+ ]
+}

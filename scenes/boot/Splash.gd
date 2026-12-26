@@ -3,6 +3,8 @@ extends Control
 ## The first screen of the game: the Black Eclipse over the ruins, its fire running round as far as the loading is. It reads all that the menus share (pictures, icons,
 ## sounds), the hero in use and the two scenes; what a single fight needs is read by the LoadingScreen before it. Picture: art_src/ui_splash/make_splash.py.
 
+const STORY: String = "res://scenes/tutorial/Story.tscn"   # a new player begins there (TutorialFlow)
+const STORY_STEPS: Array[String] = ["LANG", "NIGHT", "FIGHT", "LEGION", "GATE"]
 const HOME: String = "res://scenes/home/MainHome.tscn"
 const BATTLE: String = "res://scenes/battle/BattleScene.tscn"
 const PICTURE: String = "res://assets/sprites/ui/splash.png"
@@ -120,4 +122,4 @@ func _load() -> void:
 	tw.tween_property(_ring, "flare", 1.0, 0.16).set_ease(Tween.EASE_OUT)
 	tw.tween_property(_ring, "flare", 0.25, 0.22)
 	await tw.finished
-	_root("UiRouter").call("go", HOME)
+	_root("UiRouter").call("go", STORY if STORY_STEPS.has(str(((_root("SaveManager").get("data") as Dictionary).get("tutorial", {}) as Dictionary).get("step", "DONE"))) else HOME)

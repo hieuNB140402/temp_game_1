@@ -105,14 +105,14 @@ func submit_player_action(skill_id: String) -> bool:
 	_autoload("EventBus").emit_signal("player_action_started", str(skill.get("name", "")), false)
 	return true
 
-## "Skip turn": no action and no AP; the turn passes to the enemy (an extra action from Hỏa Ngục Dấu Ấn is given up with it).
+## "Skip turn": no action and no AP; the turn passes to the enemy (an extra action from Nghiệp Hỏa Ấn is given up with it).
 func skip_turn() -> bool:
 	if current_state != State.PLAYER_DECISION: return false
 	if karma != null: karma.extra_ready = false
 	_autoload("EventBus").emit_signal("player_turn_skipped"); _enter_post_action_check()
 	return true
 
-## AP a skill costs right now (a hero mechanic can change it: Tàn Tro Hấp Thụ in Hỏa Ngục, Nghịch Lân after a Counterattack).
+## AP a skill costs right now (a hero mechanic can change it: Phệ Hỏa Hồi Nguyên in Hỏa Ngục, Nghịch Lân after a Counterattack).
 func skill_cost(skill: Dictionary) -> int: return int(skill.get("apCost", 0)) if karma == null else karma.cost(skill, PlayerActionResolver.ctx(self))
 
 func get_active_skill() -> Dictionary: return _active_skill
@@ -142,14 +142,14 @@ func submit_defense_tap(action: String) -> Dictionary:
 	_advance_enemy_hit_or_finish()
 	return res
 
+func revive_hp() -> int: return clampi(roundi(float(player_max_hp) * 0.60), 1, mech.heal_room(self))   # Valeria in her Corrupted form: her ceiling
 func resolve_revive(accepted: bool) -> void:
 	if current_state != State.REVIVE_PROMPT: return
 	if not accepted: change_state(State.BATTLE_DEFEAT); return
-	revive_used = true; _flags["reviveGrace"] = true; player_hp = clampi(roundi(float(player_max_hp) * 0.60), 1, mech.heal_room(self))
+	revive_used = true; _flags["reviveGrace"] = true; player_hp = revive_hp()
 	var em: Node = (Engine.get_main_loop() as SceneTree).root.get_node_or_null("ExpeditionManager")
 	if em != null and bool(em.get("active_run")): em.set("second_wind_used", true)
-	(_statuses["player"] as Array).clear(); is_player_turn = true
-	_autoload("EventBus").emit_signal("unit_hp_changed", true, player_hp, player_max_hp)
+	(_statuses["player"] as Array).clear(); is_player_turn = true; _autoload("EventBus").emit_signal("unit_hp_changed", true, player_hp, player_max_hp)
 	_enter_turn_start()
 
 func commit_victory_rewards(double_loot: bool, bonus_loot: Dictionary = {}, drops: Variant = null) -> Dictionary:
@@ -207,7 +207,7 @@ func _process_enemy_hit_timeline() -> void:
 	if bool(p["timedOut"]) or timing.given_up(int((p["hit"] as Dictionary).get("impactTimeMs", 0)), _state_elapsed_ms): _apply_enemy_hit_to_player(p["hit"]); _advance_enemy_hit_or_finish()
 
 func _advance_enemy_hit_or_finish() -> void:
-	var both_up: bool = player_hp > 0 and enemy_hp > 0   # a parry's reflected fire (Bất Diệt Hỏa Thân) can kill the enemy mid-combo
+	var both_up: bool = player_hp > 0 and enemy_hp > 0   # a parry's reflected fire (Quỷ Thần Nhập Thể) can kill the enemy mid-combo
 	if both_up and hit_index + 1 < active_attack.get("hits", []).size() and not bool(_stunned["enemy"]):   # a stagger cuts the combo short
 		hit_index += 1; _flags["hitCue"] = false; _flags["feintCue"] = false; _flags["strikeCue"] = false; return
 	if both_up and all_hits_parried and bool(_flags["anyParry"]):
@@ -223,12 +223,13 @@ func _enter_post_action_check() -> void:
 	change_state(State.POST_ACTION_CHECK); moves.finish(self); relics.gear.on_check(self)   # back from a reaction: the hero's turn goes on
 	if enemy_hp > 0 and enemy_break >= enemy_max_break: mech.stagger(self)
 	if moves.react(self): return   # the enemy answers the hero's skill at once (Malvok's Tail Whip after U Minh Bộ)
+	if enemy_hp <= 0 and SecondLife.begins(self): return   # Syzareth: the king comes out of him
 	if enemy_hp <= 0:
 		if wave_index + 1 < waves.size(): wave_index += 1; _spawn_wave(wave_index); is_player_turn = true; _enter_turn_start()
 		else: change_state(State.BATTLE_VICTORY)
 		return
 	if player_hp <= 0: change_state(State.REVIVE_PROMPT if not revive_used else State.BATTLE_DEFEAT); return
-	if is_player_turn and ((karma != null and karma.consume_extra_action()) or (mech.hero != null and mech.hero.consume_extra_action())):   # Hỏa Ngục Dấu Ấn on a clean target: act again, the enemy turn is skipped once
+	if is_player_turn and ((karma != null and karma.consume_extra_action()) or (mech.hero != null and mech.hero.consume_extra_action())):   # Nghiệp Hỏa Ấn on a clean target: act again, the enemy turn is skipped once
 		change_state(State.PLAYER_DECISION); _autoload("EventBus").emit_signal("enemy_intent_updated", str(active_attack.get("intentIcon", "SLASH")), active_attack.get("hits", []).size()); return
 	mech.on_turn_end(self, is_player_turn); passives.on_turn_end(self, is_player_turn); is_player_turn = not is_player_turn
 	if is_player_turn: active_attack = moves.next(self)

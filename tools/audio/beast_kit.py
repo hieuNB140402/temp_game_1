@@ -20,7 +20,7 @@ from synth_althea import back, bloom, cross, darken, shape, take, tilt  # noqa: 
 from synth_cues import N, SR, band, finish, length_of, noise, place, write_wav  # noqa: E402,F401
 from synth_valeria import soft_end  # noqa: E402,F401
 
-FOLDERS = [HERE.parents[1] / "art_src" / f / "" for f in ("enemy_azkarn/sound", "enemy_syzareth/sound", "enemy_sounds", "enemy_cantor/sound", "enemy_bloodmail/sound", "hero_aldric/sound", "hero_althea/sound")]
+FOLDERS = [HERE.parents[1] / "art_src" / f / "" for f in ("enemy_auremont/sound", "enemy_azkarn/sound", "enemy_syzareth/sound", "enemy_sounds", "enemy_cantor/sound", "enemy_bloodmail/sound", "hero_aldric/sound", "hero_althea/sound")]
 _recording = mix.recording
 
 

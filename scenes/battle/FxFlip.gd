@@ -122,6 +122,13 @@ static func drop(dir: String) -> void:
 			if id.begins_with(dir): d.erase(id)
 
 
+## Lets go of these sheets (an entrance that has been seen): asked for again, they are read again.
+static func forget(ids: Array[String]) -> void:
+	for id: String in ids:
+		for d: Dictionary in [_cache, _pivot, _ink, _colours] as Array[Dictionary]: d.erase(id)
+		for key: String in _ink.keys(): if key.begins_with(id + "|"): _ink.erase(key)
+
+
 static func _sheet(path: String) -> Texture2D:
 	return (ResourceLoader.load_threaded_get(path) if _coming.erase(path) else load(path)) as Texture2D
 

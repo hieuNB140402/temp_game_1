@@ -188,7 +188,7 @@ Từ đó ông đi gặt những gì còn sáng: đèn, bếp lửa, những đ�
 
 **Hai Cánh Cửa**
 
-Bầu trời nứt hai lần, vào hai đêm khác nhau. Người ta chôn người chết của đêm thứ nhất, rồi của đêm thứ hai, và tin rằng đó là hai tai họa. Chỉ có một thứ. Nó quá lớn so với một cánh cửa, nên nó đi bằng hai cửa. Nửa thứ nhất nuốt mặt trời trên đầu đội tiên phong của Aldric. Nửa thứ hai nuốt mặt trăng trên mái nhà của Althea.
+Bầu trời nứt hai lần, vào hai đêm khác nhau. Người ta chôn người chết của đêm thứ nhất, rồi của đêm thứ hai, và tin rằng đó là hai tai họa. Chỉ có một thứ, và nó là một cơn đói. Nó không có thân xác, mà thứ không có thân xác thì không bước qua cửa được. Đêm thứ nhất, nó nuốt mặt trời trên đầu đội tiên phong của Aldric. Đêm thứ hai, nó nuốt mặt trăng trên mái nhà của Althea.
 
 **Tiếng Gõ**
 
@@ -196,4 +196,74 @@ Từ đó hai nửa nằm ở hai phía của cùng một bức tường, gõ ch
 
 **Chỗ Khép**
 
-Cái lỗ giữa ngực nó là chỗ hai nửa khép vào nhau. Ở đó, mặt trăng nằm đè lên mặt trời và không chịu đi tiếp. Nó không giận, và không ghét ai. Nó chỉ mới thức dậy, và nó đói từ trước khi có ngày đầu tiên. Khi sợi sáng cuối cùng giữa hai vầng tắt đi, cái bóng đổ xuống. Chưa có thứ gì bị bóng ấy phủ lên mà còn ở nguyên chỗ cũ.
+Cái lỗ giữa ngực nó là chỗ hai nửa khép vào nhau. Ở đó, mặt trăng nằm đè lên mặt trời và không chịu đi tiếp. Có thứ gì đó đứng ở giữa, giữ cho hai nửa dính vào nhau, cao chừng bằng một con người. Khi sợi sáng cuối cùng tắt đi, cái bóng đổ xuống, và chưa có thứ gì bị bóng ấy phủ lên mà còn ở nguyên chỗ cũ. Cơn đói không ghét ai. Kẻ đứng bên trong nó thì muốn nhiều hơn là ăn.
+
+## Auremont, Vị Vua Không Ngủ (duyệt 2026-12-26)
+
+**Người Trả Tiền**
+
+Auremont trị vì lâu hơn mọi vị vua trước ông, và ông đang già đi. Chiều nào ông cũng đứng bên cửa sổ, nhìn mặt trời lặn xuống một thứ thuộc về mình. Dòng Tu bảo ông rằng có thể giữ mặt trời lại. Họ nói cho ông biết cái giá, tính bằng vàng và bằng những cái tên. Ông trả vàng ngay trong ngày. Ông bảo họ đừng đọc cho ông nghe những cái tên.
+
+**Vật Chứa**
+
+Đêm làm lễ, bầu trời mở ra, và thứ chờ ở phía sau không có thân xác để bước vào. Kẻ thì cầu nguyện, kẻ thì bỏ chạy. Ông gỡ vương miện, bước lên bàn thờ và bảo nó cứ lấy thân xác của ông. Đêm ấy nó mang đến cho ông mặt trời. Sau đó nó mang đến mặt trăng. Hai nửa khép lại quanh ông như một cánh cửa, và người đời đặt tên cho cái vỏ. Không ai hỏi kẻ mặc nó là ai.
+
+**Buổi Sáng**
+
+Từ đêm đó ông không ngủ, cũng không còn thấy lạnh. Khi cái vỏ vỡ ra, đã có một buổi bình minh, và ông nắm tay lại bóp tắt nó, vì ông đã trả tiền cho nó. Nhìn ông lại giống con người. Chỉ là ông không còn cần tới phần kia nữa. Đến cuối cùng, chính ánh sáng buông ông ra. Một ông lão mặc chiếc áo cháy xém ngồi xuống nền đá, quay mặt về phía mặt trời và thấy nó ấm. Rồi ông ngủ.
+
+## Kẻ Đắp Mộ (Gravelayer, duyệt 2026-12-26)
+
+**Đôi Tay Nhẹ**
+
+Những người thợ đá đào khu mộ dưới thánh điện đã chán cảnh người chết bị thả rơi xuống huyệt. Họ tạc một đôi tay đủ rộng để bế một người lớn như bế người đang ngủ. Rồi vì đôi tay cần có thứ mang đi, họ tạc nốt phần còn lại. Nó bế từng người chết xuống bậc thang và đặt họ vào lòng đất, nhẹ tới mức đất không kêu một tiếng.
+
+**Những Cái Tên**
+
+Nó không biết chữ, và nó sợ mình quên. Sau mỗi lần chôn, nó quỳ xuống trước người thợ, và ông khắc cái tên ấy lên đá của nó. Ngón cái, cổ tay, vai, ngực. Khi trên mình nó không còn chỗ, ông khắc nhỏ lại. Những đêm yên tĩnh, các cái tên phát ra chút ánh sáng, và nó đứng thật im để không đánh thức họ.
+
+**Nằm Xuống Lần Nữa**
+
+Từ khi tro rơi, người chết không chịu nằm yên. Nó thấy họ đứng đó, chìa tay ra, và nghĩ rằng mình đã đặt họ không khéo. Nó bế họ lên, đặt xuống lần nữa, nện đất cho phẳng rồi dựng bia lên trên. Họ lại đứng dậy. Nó lại bắt đầu. Khi có thứ gì đi hai chân về phía nó, nó không hỏi thứ đó còn sống hay không. Nó đã chừa sẵn chỗ cho thêm một cái tên.
+
+## Kẻ Nuốt Giàn Thiêu (Pyre Eater, duyệt 2026-12-26)
+
+**Gò Khô**
+
+Vùng đầm không chôn được ai, vì huyệt nào đào lên cũng đầy nước. Nên các làng giữ lại một gò đất khô, và trên gò có một người đốt xác. Ông xếp củi ngay ngắn, tự tay vuốt mắt cho từng người, và bảo gia đình về trước khi lửa chạm tới gương mặt. Suốt bao năm, chưa một ai lên tiếng từ trong giàn thiêu của ông.
+
+**Chín Giàn**
+
+Rồi tro trôi xuống vùng thấp, ngấm vào giếng, và người chết không còn chết hẳn nữa. Ông không biết. Đêm ấy có chín giàn. Giàn thứ nhất gọi tên vợ. Giàn thứ hai gọi đúng tên ông, xin ông dừng tay. Nước không dập nổi thứ lửa ấy. Ông quỳ xuống, bốc than hồng bằng hai tay rồi nuốt, hết giàn này tới giàn khác, cho tới khi cả cái gò lặng im.
+
+**Ngậm Miệng**
+
+Họ không lặng im. Họ chỉ đổi chỗ. Sức nóng làm da ông nứt toác và mọc thành sừng, vậy mà ông vẫn nghiến chặt hàm, vì hễ há ra thì lửa trào, và chín người ấy trào ra theo. Ở đâu có gì đang cháy, ông tìm tới đó, phòng khi có người ở bên trong. Người sống cũng ấm. Ông không còn phân biệt được nữa.
+
+## Kẻ Thử Nước (Welltaster, duyệt 2026-12-26)
+
+**Ngụm Đầu Tiên**
+
+Giếng vùng đầm có thể hỏng chỉ sau một đêm, mà nhìn nước thì chẳng khác gì. Nên cả làng giữ một người để uống trước mọi người. Ông uống ngụm đầu tiên lúc trời vừa rạng. Nếu tới trưa ông còn đứng được, ông rung chuông, và những chiếc gàu mới thả xuống. Ba mươi năm, ông ngã bệnh mười một lần. Cả làng thì chưa một lần nào.
+
+**Chuông Trưa**
+
+Sáng hôm sau đêm tro rơi, ông uống, và nước có vị sắt. Ông ngồi xuống cạnh giếng mà chờ, chắc mẩm lần này mình không thấy được buổi trưa. Trưa tới. Không đau ở đâu cả. Từ sáng tới giờ chẳng còn chỗ nào đau, và ông tưởng đó là tin lành. Chưa ai nói cho ông biết rằng từ đêm ấy, không ai còn chết được vì bất cứ thứ gì. Ông rung chuông. Họ nâng gáo, uống mừng ông khỏe.
+
+**Bàn Tay Chìa Ra**
+
+Họ mục ra khi vẫn còn đứng, và có người vẫn cảm ơn ông vì gáo nước. Ông trèo xuống giếng để tìm xem trong nước có gì, và thứ đó tìm thấy ông trước. Giờ nó cháy xanh trong lồng ngực ông. Hễ nghe tiếng bước chân, ông lại trèo lên, chìa ra một bàn tay đầy nước. Ông không có ác ý. Chỉ cần một người uống xong rồi chết, chết như người ta vẫn từng chết, là ông biết giếng đã sạch. Khi đó ông sẽ lại được rung chuông.
+
+## Kẻ Hiến Dở (Half-Given, duyệt 2026-12-26)
+
+**Nhát Cắt**
+
+Họ trói hắn lên bàn thờ như những người trước. Người ta đã bảo hắn rằng sẽ nhanh thôi. Lưỡi dao đi được nửa đường thì hắn cắn ngập răng vào bàn tay cầm nó, và bàn tay ấy buông ra. Hắn rút lưỡi dao khỏi ngực mình, vì nó vướng, rồi chạy. Hắn vẫn giữ nó. Đó là thứ duy nhất họ từng cho hắn.
+
+**Đã Tính**
+
+Không ai đuổi theo hắn. Trong cuốn sổ, cạnh tên hắn đã có một dấu; họ đánh sẵn từ trước cho đỡ mất thời gian. Nhưng thứ đợi sau Vết Nứt không đọc sổ. Nó đếm. Nó đã được cho một nửa, và từ đó tới nay nó cứ kéo nửa còn lại. Ở chỗ của phần đã mất, sừng mọc ra.
+
+**Đường Trở Lên**
+
+Vết cắt không chịu khép. Nó là một cánh cửa còn hé, và đêm nào nó cũng lôi hắn ngược con đường lên bàn thờ. Hắn bám vào bất cứ thứ gì có ở đó, và khi thế vẫn chưa đủ thì hắn tự làm mình đau, vì ít ra cơn đau là của hắn. Ai đi trên con đường ấy cũng mang theo dao, hắn chắc như vậy, và được sai tới để cắt cho xong. Hắn đã quyết là họ sẽ không làm được.

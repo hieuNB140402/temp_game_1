@@ -1,9 +1,9 @@
 class_name KarmaVfxEx
 extends RefCounted
-## Effects of the second half of the "Vô Vỏ Chi Kiếm" kit (the first four skills are in KarmaVfx): Huyết Hỏa Đao Khí, Thiên Hỏa Phần Thành, Tàn Tro Hấp Thụ, Nghịch Lân Phản Trảm,
-## Bất Diệt Hỏa Thân, Hỏa Ngục Dấu Ấn, Đoạn Hồn Trảm and Khai Mở: A Tu La Giới. Never circles or rings; each effect says what its skill does.
+## Effects of the second half of the "Vô Vỏ Chi Kiếm" kit (the first four skills are in KarmaVfx): Huyết Viêm Thập Tự, Thiên Hỏa Giáng Thế, Phệ Hỏa Hồi Nguyên, Nghịch Lân Trảm,
+## Quỷ Thần Nhập Thể, Nghiệp Hỏa Ấn, Đoạn Hồn Trảm and Khai Mở: A Tu La Giới. Never circles or rings; each effect says what its skill does.
 ## The attack skills are timed from the START of their action (SkillMotion.play calls start(); the FSM's impact is at 0.34 s and the rig clips are built around it); the self-only
-## Bất Diệt Hỏa Thân starts from start_self (its lasting fire and the burn a parry sets off are BodyFire's, through KarmaAura).
+## Quỷ Thần Nhập Thể starts from start_self (its lasting fire and the burn a parry sets off are BodyFire's, through KarmaAura).
 
 const IDS: Array[String] = ["vfx_karma_wave", "vfx_karma_pyre", "vfx_karma_absorb", "vfx_karma_riposte", "vfx_karma_body", "vfx_karma_mark", "vfx_karma_sever", "vfx_karma_realm"]
 const IMPACT: float = 0.34
@@ -12,7 +12,7 @@ const PALE: Color = Color(0.86, 0.92, 1.0)
 const BLOOD: Color = Color(0.72, 0.08, 0.10)
 const GAIN: float = 1.35   # this half of the kit is drawn bigger and clearer: particle counts and sizes go through burst() below
 const FIRE_RAMP: Array[Color] = [Color(1.0, 0.97, 0.82), Color(1.0, 0.82, 0.34), Color(1.0, 0.46, 0.10), Color(0.45, 0.06, 0.10), Color(0.2, 0.02, 0.04, 0.0)]
-static var own_heal: bool = false   # set while Tàn Tro Hấp Thụ's pixel heal plays: BattleJuiceController then skips its generic heal motes
+static var own_heal: bool = false   # set while Phệ Hỏa Hồi Nguyên's pixel heal plays: BattleJuiceController then skips its generic heal motes
 
 
 static func burst(parent: Node, pos: Vector2, count: int, speed: Vector2, life: float, size: Vector2, cols: Array[Color], dir: Vector2 = Vector2.UP, spread: float = 180.0, gravity: Vector2 = Vector2(0.0, -40.0), extents: Vector2 = Vector2.ZERO, explosive: float = 0.92) -> void:
@@ -96,7 +96,7 @@ static func tip(host: Node, frac: float, fallback: Vector2) -> Vector2:
 	return p if p != Vector2.ZERO else fallback
 
 
-# ---------------------------------------------------------------- Huyết Hỏa Đao Khí: a flat sliver of black-red fire leaves the sweep and runs along the ground through the enemy
+# ---------------------------------------------------------------- Huyết Viêm Thập Tự: a flat sliver of black-red fire leaves the sweep and runs along the ground through the enemy
 
 static func _wave(host: Node, h: Vector2, e: Vector2, hits: int = 1) -> void:
 	if not is_instance_valid(host):
@@ -155,7 +155,7 @@ static func _wave_hit(host: Node, at: Vector2) -> void:
 	VfxKit.hit_stop(host, 0.05, 0.06)
 
 
-# ---------------------------------------------------------------- Thiên Hỏa Phần Thành: the katana is driven into the stones, a burning crack runs to the enemy and five eruptions
+# ---------------------------------------------------------------- Thiên Hỏa Giáng Thế: the katana is driven into the stones, a burning crack runs to the enemy and five eruptions
 # of fire rise under it, each bigger than the last (pixel sheets, data/karma_fx.json); here only the floor shakes with the strike and with each eruption (the layers' "shake")
 
 static func _pyre(host: Node) -> void:
@@ -165,7 +165,7 @@ static func _pyre(host: Node) -> void:
 			VfxKit.later(host, float(d.get("shakeT", d.get("t", 0.0))), VfxKit.shake.bind(host, float(d["shake"]), 0.12))
 
 
-## The katana planted (Bất Diệt Hỏa Thân): sparks and dust at the point.
+## The katana planted (Quỷ Thần Nhập Thể): sparks and dust at the point.
 static func _plant_dust(host: Node, fallback: Vector2) -> void:
 	if not is_instance_valid(host):
 		return
@@ -179,7 +179,7 @@ static func _plant_dust(host: Node, fallback: Vector2) -> void:
 	VfxKit.shake(host, 7.0, 0.12)
 
 
-# ---------------------------------------------------------------- Tàn Tro Hấp Thụ: the Nghiệp Hỏa is torn out of him in one stream of fire per stack, runs in along the held-out
+# ---------------------------------------------------------------- Phệ Hỏa Hồi Nguyên: the Nghiệp Hỏa is torn out of him in one stream of fire per stack, runs in along the held-out
 # katana, stands on the upright blade, is drunk into the chest and flares up his body as the heal (pixel sheets, data/karma_fx.json, played by FxLayers with the stack count);
 # here only the shakes of those layers. The old threads and gold flare come back when "drop" no longer lists them.
 
@@ -225,7 +225,7 @@ static func _drink(host: Node, h: Vector2, n: int) -> void:
 	VfxKit.flare(fx, Vector2.ZERO, KarmaVfx.GOLD, 90.0, 0.22)
 
 
-# ---------------------------------------------------------------- Nghịch Lân Phản Trảm: one violent cut UP against the grain, three scars rising with it
+# ---------------------------------------------------------------- Nghịch Lân Trảm: one violent cut UP against the grain, three scars rising with it
 
 static func _riposte(host: Node, e: Vector2) -> void:
 	if not is_instance_valid(host):

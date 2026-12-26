@@ -11,6 +11,9 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage
 
+sys.path.insert(0, str(Path(__file__).parent))
+from matte import matte  # noqa: E402
+
 N = 128
 SUN = (64.0, 24.0, 16.6)   # centre and radius (art px) of the disc with its ring
 CUT_UP = [
@@ -224,6 +227,7 @@ def cut(src: Path) -> tuple:
     _fill(pics["cape"], mask([(80, 48), (92, 50), (99, 58), (101, 66), (88, 68), (78, 62)]), 0.7)   # and under the shoulder's dark flames
     pics.update(stride(load(src, "walk"), back))
     pics["sword"] = forge()
+    pics = {n: p if n == "sun" else matte(p) for n, p in pics.items()}   # old iron, no shine
     return {"up": up, "down": down, "back": back}, lab, labd, pics, lost
 
 

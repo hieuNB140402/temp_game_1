@@ -53,6 +53,21 @@ static func unlock(hero_id: String) -> bool:
 	return bool(sm.call("spend_currency", "gems", cost(hero)))
 
 
+## The hero just bought comes in, over everything (HeroUnlockShow; read by its path: Home must not pull the battle's code in). `at`: where his picture was
+## on the screen. `back` is called once the player has seen it.
+static func present(from: Control, hero_id: String, at: Rect2, back: Callable) -> void:
+	var show: Control = (load("res://scenes/home/HeroUnlockShow.gd") as GDScript).new() as Control
+	var host: Node = GearInfo.popup_host(from)
+	host.add_child(show)
+	show.connect("closed", back)
+	show.connect("skills_pressed", func() -> void:
+		var tree := SkillTreePopup.new()
+		host.add_child(tree)
+		tree.open_for(hero_id)
+		tree.closed.connect(back))
+	show.call("open_for", hero_id, at)
+
+
 static func _roster() -> Dictionary:
 	return (_sm().get("data") as Dictionary).get("roster", {}) as Dictionary
 

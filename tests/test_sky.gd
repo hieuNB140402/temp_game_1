@@ -63,7 +63,7 @@ func test_stages() -> void:
 			chk(key + " has its chapter's rule and background", str(s["mutator"]) == ("HOLLOW_MOON" if ch == 4 else "BLACK_FLAME") and ResourceLoader.exists("res://assets/sprites/backgrounds/%s.png" % str(s["background"])))
 			chk(key + " has its passage in the chronicle", told.has(key))
 			for n: Dictionary in s["nodes"]:
-				for e: Variant in n.get("enemyPool", [n["enemyId"]] if n.has("enemyId") else []) as Array:
+				for e: Variant in [n["enemyId"]] if n.has("enemyId") else []:
 					chk("%s: %s exists and is not Veyrath" % [key, str(e)], not (dm.call("get_enemy", str(e)) as Dictionary).is_empty() and str(e) != "enemy_veyrath")
 
 

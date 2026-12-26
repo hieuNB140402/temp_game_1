@@ -69,7 +69,7 @@
  "A Perfect Parry deals {break} more Break.": "Perfect Parry gây thêm {break} Break.",
  "Each time your Bleed bites, the enemy loses {break} Break.": "Mỗi lần Chảy máu phát tác, địch mất {break} Break.",
  "Your Counterattack deals {dmg%} more damage and {break} more Break.": "Counterattack gây thêm {dmg%} sát thương và {break} Break.",
- "Each time your Bleed bites, heal {heal%} of your Max HP.": "Mỗi lần Chảy máu phát tác, hồi {heal%} HP tối đa.",
+ "When your Bleed bites, heal {heal%} of your Max HP, once a turn.": "Khi Chảy máu phát tác, hồi {heal%} HP tối đa, mỗi lượt một lần.",
  "A Perfect Dodge gives {ap} AP (once per enemy turn) and your next skill deals {dmg%} more damage.": "Perfect Dodge cho {ap} AP (mỗi lượt địch một lần) và kỹ năng kế tiếp gây thêm {dmg%} sát thương.",
  "EXECUTE kills under {executeThreshold%} more HP, and each kill by EXECUTE pays {executeGoldPct%} more gold.": "Ngưỡng EXECUTE cao thêm {executeThreshold%} HP, và mỗi lần EXECUTE hạ gục nhận thêm {executeGoldPct%} vàng.",
  "When a hit gets through, {pct%} of its damage goes back to the attacker.": "Khi bị đánh trúng, {pct%} sát thương dội ngược về kẻ tấn công.",
@@ -83,6 +83,10 @@
  "Eclipsed Knight": "Kỵ Sĩ Nhật Thực",
  "Sunpiercer": "Kẻ Bắn Mặt Trời",
  "Bloodmail": "Huyết Giáp Vô Chủ",
+ "Half-Given": "Kẻ Hiến Dở",
+ "Gravelayer": "Kẻ Đắp Mộ",
+ "Pyre Eater": "Kẻ Nuốt Giàn Thiêu",
+ "Welltaster": "Kẻ Thử Nước",
  "Moonless Stair": "Cầu Thang Không Trăng",
  "Library of False Fire": "Thư Viện Lửa Tà",
  "The Waning Mirror": "Hồ Gương Tàn",
@@ -125,5 +129,6 @@
  "When an enemy falls, heal {v} of your Max HP and carry 1 more AP into the next fight.": "Khi hạ địch, hồi {v} HP tối đa và mang thêm 1 AP sang trận sau.",
  "Yin and Yang": "Thái Cực",
  "Every {v} hits you parry or dodge give 1 AP.": "Cứ đỡ hoặc né được {v} đòn thì nhận 1 AP.",
- "Keeper of the Dead Hour": "Người Giữ Giờ Chết"
+ "Keeper of the Dead Hour": "Người Giữ Giờ Chết",
+ "The Sleepless King": "Vị Vua Không Ngủ"
 }

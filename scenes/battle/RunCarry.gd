@@ -1,7 +1,7 @@
 class_name RunCarry
 extends RefCounted
 ## What the hero takes from one expedition node to the next: HP, AP, statuses (burn, bleed...) and self buffs with the turns
-## they have left, a stun, for the Hellfire Samurai the stance, fire shield, A Tu La turns and Bất Diệt Hỏa Thân, and for
+## they have left, a stun, for the Hellfire Samurai the stance, fire shield, A Tu La turns and Quỷ Thần Nhập Thể, and for
 ## Valeria Veyr the Corrupted form with the damage it has gathered.
 ## What sits on the enemy (Nghiệp Hỏa, Dấu Ấn, Vỡ Giáp) dies with that enemy. ExpeditionManager keeps the dictionary between
 ## nodes and drops it on a new run or a defeat.

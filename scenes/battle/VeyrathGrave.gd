@@ -3,7 +3,7 @@ extends RefCounted
 ## Mưa Khí Mộ Địa (Veyrath's skill 6, data/enemies.json "atk_veyrath_grave"): the mechanics of its hits, out of BattleFSM.
 ##   hit "miasma": n   Tử Khí as every Veyrath hit (EnemyPassives); the mist (Ăn Mòn, Cách A) is just one more stack.
 ##   hit "shortenBuffs": n   a hit that lands (not parried or dodged; a fire shield that soaks it counts) takes n turns off every buff the
-##       hero has from his own skills: the A Tu La realm, Bất Diệt Hỏa Thân, the fire shield, a skill's self buff (Thế Thủ Luyện Ngục).
+##       hero has from his own skills: the A Tu La realm, Quỷ Thần Nhập Thể, the fire shield, a skill's self buff (Quỷ Diện Thủ).
 ##       A buff that reaches 0 ends at once (the realm drops him back to Tàn Tro, the shield's layers go, the self buff's stats come off).
 ##       Every buff ticks at the start of the hero's turn as usual, so "2 turns left" becomes 1 here and 0 when his turn begins.
 ## Hook: EnemyPassives.on_hit_landed. The HUD side is VeyrathGraveHud (EventBus.enemy_passive "grave_buffs", value = buffs shortened;

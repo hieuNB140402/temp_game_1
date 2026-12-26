@@ -1,6 +1,6 @@
 extends SceneTree
 ## Demo capture (copy only): chapter 1-6 ELITE node with Veyrath, who answers both hero turns with Mưa Khí Mộ Địa.
-## Turn 1: the hero casts Bất Diệt Hỏa Thân (a 2-turn buff), then every hit lands: the mist and the spikes stack Tử Khí, the second
+## Turn 1: the hero casts Quỷ Thần Nhập Thể (a 2-turn buff), then every hit lands: the mist and the spikes stack Tử Khí, the second
 ## burst of spikes takes a turn off the buff, the phantom scythe adds the third stack. Turn 2: the hero skips; he dodges the mist and both
 ## bursts of spikes and parries the phantom scythe. One frame per tick, the arena only (0, 470, 1080 x 790), as JPG.
 ## godot --path <copy> --resolution 1080x1920 --fixed-fps 30 -s <this> -- <out dir> [movie]   ("movie": no frames, run with --write-movie)

@@ -83,12 +83,14 @@ func _show() -> void:
 ## Puts a chest on the plinth with these keys and this wallet.
 func _chest(id: String, cur: Dictionary = {}) -> ShopShrine:
 	for k: String in cur: sm.data["currencies"][k] = cur[k]
+	tab._rest = 0.0
 	tab.shrine.show_box(id)
 	tab.refresh()
 	return tab.shrine
 
 
 func _btn(node_name: String) -> ShopButton:
+	tab._rest = 0.0   # a finger that takes its time
 	return tab.find_child(node_name, true, false) as ShopButton
 
 

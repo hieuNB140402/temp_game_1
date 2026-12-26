@@ -66,3 +66,7 @@ func _item(res: Dictionary, index: int) -> Control:
 	tw.tween_interval(0.1 + STEP_SEC * float(index))
 	tw.tween_property(vb, "modulate:a", 1.0, 0.12)
 	return vb
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST and is_inside_tree() and not is_queued_for_deletion(): close()   # the phone's Back

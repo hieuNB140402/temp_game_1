@@ -73,7 +73,7 @@
     },
     {
       "id": "sk_karma_chain",
-      "name": "Crimson Chain Slash",
+      "name": "Hellchain Slash",
       "type": "SKILL",
       "apCost": 2,
       "apGain": 0,
@@ -95,7 +95,7 @@
     },
     {
       "id": "sk_karma_wave",
-      "name": "Bloodfire Wave",
+      "name": "Bloodfire Cross",
       "type": "SKILL",
       "apCost": 3,
       "apGain": 0,
@@ -125,7 +125,7 @@
     },
     {
       "id": "sk_karma_rush",
-      "name": "Hell Rush",
+      "name": "Hellrend",
       "type": "SKILL",
       "apCost": 4,
       "apGain": 0,
@@ -157,7 +157,7 @@
     },
     {
       "id": "sk_karma_pyre",
-      "name": "Heavenfire Pyre",
+      "name": "Heavenfire Descent",
       "type": "SKILL",
       "apCost": 7,
       "apGain": 0,
@@ -187,7 +187,7 @@
     },
     {
       "id": "sk_karma_guard",
-      "name": "Purgatory Guard",
+      "name": "Oni Guard",
       "type": "SKILL",
       "apCost": 2,
       "apGain": 0,
@@ -228,7 +228,7 @@
     },
     {
       "id": "sk_karma_absorb",
-      "name": "Ash Absorption",
+      "name": "Ember Devour",
       "type": "SKILL",
       "apCost": 3,
       "apGain": 0,
@@ -260,7 +260,7 @@
     },
     {
       "id": "sk_karma_riposte",
-      "name": "Reverse Scale Riposte",
+      "name": "Reverse Scale",
       "type": "SKILL",
       "apCost": 4,
       "apGain": 0,
@@ -281,7 +281,7 @@
     },
     {
       "id": "sk_karma_body",
-      "name": "Undying Flame Body",
+      "name": "Oni Possession",
       "type": "SKILL",
       "apCost": 6,
       "apGain": 0,
@@ -303,7 +303,7 @@
     {
       "id": "sk_karma_mark",
       "warm": ["res://assets/sprites/vfx/hero_samurai/mark_ink_oni", "res://assets/sprites/vfx/hero_samurai/mark_ink_wrap_b", "res://assets/sprites/vfx/hero_samurai/mark_ink_wrap_f"],
-      "name": "Hellfire Mark",
+      "name": "Karma Brand",
       "type": "SKILL",
       "apCost": 2,
       "apGain": 0,
@@ -323,7 +323,7 @@
           }
         ]
       },
-      "info": "Mark 2 turns",
+      "info": "Mark until your next turn ends",
       "anim": "skill_mark",
       "motion": "stay",
       "vfxId": "vfx_karma_mark",
@@ -444,7 +444,7 @@
     {"id": "sk_althea_aegis", "name": "Gilded Aegis", "type": "SKILL", "apCost": 2, "apGain": 0, "damageMultiplier": 0, "hits": 1, "breakDamage": 0, "ignoreDefRatio": 0.0, "statusEffects": [], "info": "Ward 14% | Iron Veil 2 turns | +1 Moonwick", "anim": "s02", "motion": "stay", "impactMs": 340, "stayMs": 900, "vfxId": "vfx_althea_s02", "warden": {"ward": [0.14, 2], "ironVeil": 2, "moonwick": 1}, "selfOnly": true, "windupAnim": "s02", "windupMs": 1080},
     {"id": "sk_althea_moonmark", "name": "Moonmark Bolt", "type": "SKILL", "apCost": 2, "apGain": 0, "damageMultiplier": 0.75, "hits": 2, "hitMs": [503, 554], "breakDamage": 32, "ignoreDefRatio": 0.0, "statusEffects": [], "info": "2 hits | Moonmark 3 turns", "anim": "s03", "motion": "stay", "impactMs": 590, "stayMs": 1050, "vfxId": "vfx_althea_s03", "warden": {"moonmark": 3}},
     {"id": "sk_althea_lash", "name": "Cinder Lash", "type": "SKILL", "apCost": 3, "apGain": 0, "damageMultiplier": 0.6, "hits": 3, "hitMs": [500, 634, 850], "breakDamage": 34, "ignoreDefRatio": 0.0, "statusEffects": [], "info": "3 hits | Hexburn: +25% and renewed", "anim": "s04", "motion": "stay", "impactMs": 920, "stayMs": 1250, "vfxId": "vfx_althea_s04", "warden": {"dmgIfHexburn": 0.25, "refreshHexburn": true}},
-    {"id": "sk_althea_shackle", "name": "Searing Shackle", "type": "SKILL", "apCost": 3, "apGain": 0, "damageMultiplier": 0.8, "hits": 2, "hitMs": [667, 865], "breakDamage": 40, "ignoreDefRatio": 0.0, "statusEffects": [], "info": "2 hits | Enfeeble and Fracture 2 turns", "anim": "s05", "motion": "stay", "impactMs": 920, "stayMs": 1250, "vfxId": "vfx_althea_s05", "warden": {"enfeeble": 2, "fracture": 2}},
+    {"id": "sk_althea_shackle", "name": "Searing Shackle", "type": "SKILL", "apCost": 3, "apGain": 0, "damageMultiplier": 0.8, "hits": 2, "hitMs": [667, 865], "breakDamage": 40, "ignoreDefRatio": 0.0, "statusEffects": [], "info": "2 hits | Enfeeble 2 turns | Fracture until your next turn ends", "anim": "s05", "motion": "stay", "impactMs": 920, "stayMs": 1250, "vfxId": "vfx_althea_s05", "warden": {"enfeeble": 2, "fracture": 2}},
     {"id": "sk_althea_mend", "name": "Crimson Mend", "type": "SKILL", "apCost": 4, "apGain": 0, "damageMultiplier": 0, "hits": 1, "breakDamage": 0, "ignoreDefRatio": 0.0, "statusEffects": [], "info": "Heal 6% | up to 2 Moonwick: more heal and Ward", "anim": "s06", "motion": "stay", "impactMs": 340, "stayMs": 900, "vfxId": "vfx_althea_s06", "warden": {"heal": [0.06, 0.02, 2, 0.02]}, "selfOnly": true, "windupAnim": "s06", "windupMs": 1080},
     {"id": "sk_althea_mirror", "name": "Mirror of the Vigil", "type": "SKILL", "apCost": 4, "apGain": 0, "damageMultiplier": 1.7, "hits": 1, "breakDamage": 24, "ignoreDefRatio": 0.0, "statusEffects": [], "info": "1 hit | Spellmirror 2 turns | +1 Moonwick", "anim": "s07", "motion": "stay", "impactMs": 510, "stayMs": 950, "vfxId": "vfx_althea_s07", "warden": {"mirror": true, "moonwick": 1}},
     {"id": "sk_althea_rift", "name": "Rift Execution", "type": "SKILL", "apCost": 5, "apGain": 0, "damageMultiplier": 0.72, "hits": 4, "hitMs": [583, 634, 766, 808], "breakDamage": 40, "ignoreDefRatio": 0.0, "statusEffects": [], "info": "4 hits | shatters Moonmark: +60%, +1 AP", "anim": "s08", "motion": "stay", "impactMs": 925, "stayMs": 1400, "vfxId": "vfx_althea_s08", "warden": {"detonateMark": [0.6, 40, 1]}},
@@ -530,7 +530,7 @@
       "bastion": {
         "armorBreak": 2
       },
-      "info": "1 hit | Armor Break 2 turns"
+      "info": "1 hit | Armor Break until your next turn ends"
     },
     {
       "id": "sk_aldric_pierce",
@@ -656,14 +656,14 @@
       "stopPx": 212, "vfxId": "vfx_aldric_bulwark",
       "bastion": {
         "shieldPct": 0.3,
-        "shieldTurns": 2,
+        "shieldTurns": 1,
         "shieldPctIfParried": 0.15,
         "atkUp": [
           0.2,
           1
         ]
       },
-      "info": "1 hit | Shield 30% (2 turns) | Atk Up 20%"
+      "info": "1 hit | Shield 30% (until your next turn) | Atk Up 20%"
     },
     {
       "id": "sk_aldric_ironwall",

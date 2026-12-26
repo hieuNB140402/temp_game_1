@@ -2,7 +2,7 @@ class_name SkillLevels
 extends RefCounted
 ## What a skill's level does (data/skill_tree.json `levels`): each level above 1 adds `effectPerLevel` of the skill's main effect. A blow: its
 ## damage. A heal or a guard: the heal, the Ward or the Shield. The Samurai's own: the blast of Netherworld Step, the bonus of the Mark, the
-## counter-blast of Undying Flame Body, the wider Parry of Purgatory Guard (its fire shield is whole layers). AP, turns and stacks never change.
+## counter-blast of Oni Possession, the wider Parry of Oni Guard (its fire shield is whole layers). AP, turns and stacks never change.
 
 static var sim_level: int = 0                 # tools/sim: every skill at this level, whatever the save says
 

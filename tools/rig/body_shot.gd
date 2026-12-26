@@ -1,5 +1,5 @@
 extends "res://tools/rig/shogun_shot.gd"
-## shogun_shot.gd's skill mode for Bất Diệt Hỏa Thân: the same command line; the cast and then the enemy's whole turn are recorded frame by frame
+## shogun_shot.gd's skill mode for Quỷ Thần Nhập Thể: the same command line; the cast and then the enemy's whole turn are recorded frame by frame
 ## (one numbering, <id>_000 ...), the hero parrying the hits, so the lasting fire and the burn a parry sets off (EventBus.karma_reflect) show.
 ## Environment: BODY_ATTACK (default atk_malvok_claw) = the enemy's next attack, BODY_PLAN (default "parry", comma separated per hit: parry,
 ## perfect, dodge, or empty = taken).

@@ -44,12 +44,36 @@ static func pictures(dir: String) -> Array[String]:
 	return out
 
 
+## The sounds of a hero or an enemy (data/audio.json): only those of the fight at hand are in memory.
+static func sounds(id: String) -> Array[String]:
+	var map: Dictionary = ((Engine.get_main_loop() as SceneTree).root.get_node("DataManager").call("get_audio_map")) as Dictionary
+	var out: Array[String] = []
+	_files_in(((map.get("heroes", {}) as Dictionary).get(id, (map.get("enemies", {}) as Dictionary).get(id, {}))), map.get("sounds", {}) as Dictionary, out)
+	return out
+
+
+static func _files_in(v: Variant, sounds_of: Dictionary, out: Array[String]) -> void:
+	if v is String:
+		if sounds_of.has(v): out.append(str((sounds_of[v] as Dictionary).get("file", "")))
+	elif v is Array:
+		for x: Variant in v as Array: _files_in(x, sounds_of, out)
+	elif v is Dictionary:
+		for x: Variant in (v as Dictionary).values(): _files_in(x, sounds_of, out)
+
+
 ## What a fighter is drawn from: his rig and its pictures.
 static func unit(id: String) -> Array[String]:
 	var dir: String = "res://assets/sprites/units/%s/rig/" % id
 	var out: Array[String] = [dir + "rig.json"]
 	out.append_array(pictures(dir))
 	return out
+
+
+## Reads nothing more: what is on its way is waited for and let go.
+func stop() -> void:
+	_todo.clear()
+	for p: String in _flying: ResourceLoader.load_threaded_get(p)
+	_flying.clear()
 
 
 func part() -> float: return 1.0 if total == 0 else float(done) / float(total)

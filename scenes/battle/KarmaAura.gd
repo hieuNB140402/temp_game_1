@@ -2,7 +2,7 @@ class_name KarmaAura
 extends Node2D
 ## What "Vô Vỏ Chi Kiếm" looks like in the world, besides each skill's own VFX (no circles or rings): the katana's colour follows the stance (rig look), a burst and a floating name when the
 ## stance changes, flames licking the enemy that grow with its Nghiệp Hỏa (and flare when they burn it), diamond / crack glyphs over its head for Dấu Ấn and Vỡ Giáp, and a wall of cold fire
-## in front of the hero for each fire-shield layer, and Bất Diệt Hỏa Thân's fire on him (BodyFire). Driven by EventBus.karma_changed / karma_burn / karma_reflect; heroes without the mechanic never create it.
+## in front of the hero for each fire-shield layer, and Quỷ Thần Nhập Thể's fire on him (BodyFire). Driven by EventBus.karma_changed / karma_burn / karma_reflect; heroes without the mechanic never create it.
 ## Dấu Ấn is the samurai's pixel brand (FxFlip "mark64_glyph", looping, on his 4.963 pt grid) when rendered, else the line glyph; an extra action (Dấu Ấn on a clean
 ## target) sends the brand's fire back to him in gold and floats EXTRA TURN.
 
@@ -21,8 +21,8 @@ var _last: Dictionary = {}
 var _fire: CPUParticles2D
 var _mark: Node2D
 var _brittle: Node2D
-var _body_fire: CPUParticles2D   # embers rising off the hero while Bất Diệt Hỏa Thân lasts
-var _body: BodyFire              # Bất Diệt Hỏa Thân's fire on his whole body (BodyBlaze) while it lasts, and the burn a parry sets off
+var _body_fire: CPUParticles2D   # embers rising off the hero while Quỷ Thần Nhập Thể lasts
+var _body: BodyFire              # Quỷ Thần Nhập Thể's fire on his whole body (BodyBlaze) while it lasts, and the burn a parry sets off
 var _head: OniHead               # the oni head he wears while it lasts
 var _t: float = 0.0
 
@@ -84,7 +84,7 @@ func _build() -> void:
 	_fire.lifetime = 0.8
 	_fire.color_ramp = _ramp([Color(1.0, 0.96, 0.7, 1.0), Color(1.0, 0.62, 0.14, 0.95), Color(0.85, 0.2, 0.08, 0.7), Color(0.3, 0.04, 0.04, 0.0)])
 	add_child(_fire)
-	_body_fire = CPUParticles2D.new()   # Bất Diệt Hỏa Thân: embers rise off his body while the buff lasts
+	_body_fire = CPUParticles2D.new()   # Quỷ Thần Nhập Thể: embers rise off his body while the buff lasts
 	_body_fire.texture = VfxKit.pixel_tex()
 	_body_fire.local_coords = false
 	_body_fire.emitting = false
@@ -183,7 +183,7 @@ func _on_changed(s: Dictionary) -> void:
 	_prev = s.duplicate()
 
 
-## Hỏa Ngục Dấu Ấn on a clean target: an Oni mask of ink and hellfire flies from the brand back into the samurai's hilt, thick fire wraps him and EXTRA TURN floats over him.
+## Nghiệp Hỏa Ấn on a clean target: an Oni mask of ink and hellfire flies from the brand back into the samurai's hilt, thick fire wraps him and EXTRA TURN floats over him.
 func _extra_turn() -> void:
 	const INK: String = "res://assets/sprites/vfx/hero_samurai/mark_ink_"
 	FxFlip.play(self, INK + "oni", hero.global_position, {"px": PX, "z": 7, "delay": 0.04})
@@ -196,7 +196,7 @@ func _extra_turn() -> void:
 		VfxKit.shake(self, 4.0, 0.1))
 
 
-## A parry set the blade off against the attacker (Bất Diệt Hỏa Thân): the katana's fire goes off in his face.
+## A parry set the blade off against the attacker (Quỷ Thần Nhập Thể): the katana's fire goes off in his face.
 func _on_reflect(_damage: int) -> void:
 	if enemy == null or hero == null:
 		return

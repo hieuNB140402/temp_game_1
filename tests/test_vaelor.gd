@@ -115,10 +115,8 @@ func test_placement() -> void:
 			if s.is_empty(): continue
 			for n: Variant in s.get("nodes", []):
 				var nd: Dictionary = n as Dictionary
-				var pool: Array = nd.get("enemyPool", []) as Array
-				if str(nd.get("role", "")) == "ELITE" and (ch > 1 or st >= 6) and str(nd.get("enemyId", "")) in ["enemy_malvok", "enemy_vaelor"]:
-					if pool != ["enemy_malvok", "enemy_vaelor"]: pools_ok = false
-	chk("from 1-6 on the elite nodes draw Malvok or Vaelor", pools_ok)
+				if str(nd.get("role", "")) == "BOSS" and not bool(s.get("isBoss", false)) and not str(nd.get("enemyId", "")) in ["enemy_malvok", "enemy_vaelor"]: pools_ok = false
+	chk("an ordinary stage ends with Malvok or Vaelor", pools_ok)
 	var bosses: Array = []
 	for cs: Array in [[1, 10], [2, 5], [3, 5]]:
 		for n: Variant in (dm.call("get_stage", cs[0], cs[1]) as Dictionary).get("nodes", []):

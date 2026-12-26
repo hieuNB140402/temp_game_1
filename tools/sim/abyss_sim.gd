@@ -14,7 +14,7 @@ var fooled: float = 0.3
 func _tap_offset(fsm: BattleFSM, hit: Dictionary, sigma: float) -> float:
 	var s: float = sigma * pow(maxf(1.0, float(fsm.active_attack.get("speed", 1.0))), 1.5)
 	if hit.has("feintOffsetMs") and randf() < fooled: return -float(hit["feintOffsetMs"]) + _gauss(s)
-	return _gauss(s)
+	return float(TimingController.AIM_MS["PARRY" if bool(hit.get("canParry", true)) else "DODGE"]) + _gauss(s)
 
 
 func _initialize() -> void:

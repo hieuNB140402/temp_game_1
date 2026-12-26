@@ -8,6 +8,7 @@ extends Control
 signal back_pressed
 
 const TITLES: Dictionary = {"CHESTS": "RELIQUARY", "HEROES": "HEROES", "KEYS": "KEYS", "REWARDS": "FREE REWARDS"}
+const BUY_REST: float = 0.4
 
 var shrine: ShopShrine
 var scroll: ScrollContainer
@@ -21,6 +22,7 @@ var _keys: ShopKeys
 var _rewards: ShopRewards
 var _pending_ad_box: String = ""
 var _tick: float = 0.0
+var _rest: float = 0.0        # seconds until the next purchase is taken
 var _dirty: bool = false
 
 
@@ -69,6 +71,7 @@ func _ready() -> void:
 	visibility_changed.connect(func() -> void:
 		if visible:
 			open_page("CHESTS")
+			shrine.show_best()
 			refresh()
 	)
 	refresh()
@@ -77,7 +80,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if not is_visible_in_tree():
 		return
-	_tick += delta
+	_tick += delta; _rest -= delta
 	if _tick >= 1.0:   # the free ad's countdown
 		_tick = 0.0
 		if shrine.visible and shrine.counting_down(): shrine.refresh(_online())
@@ -128,7 +131,15 @@ func _on_open_requested(box_id: String, mode: String) -> void:
 		_open_box(box_id, mode)
 
 
+## A purchase was made a moment ago: a finger that taps on does not buy again (a playtest spent 16,000 Gems in a second).
+func _too_soon() -> bool:
+	if _rest > 0.0: return true
+	_rest = BUY_REST
+	return false
+
+
 func _open_box(box_id: String, mode: String) -> void:
+	if mode == "FALLBACK" and _too_soon(): return
 	var was: Dictionary = Harvest.purse()
 	var res: Dictionary = _root("InventoryManager").call("open_lootbox", box_id, mode)
 	shrine.stage.show_result(res)
@@ -140,6 +151,7 @@ func _open_box(box_id: String, mode: String) -> void:
 
 ## Ten at once: a dialog shows all ten, the strip keeps the best.
 func _open_ten(box_id: String, mode: String) -> void:
+	if mode == "FALLBACK" and _too_soon(): return
 	var was: Dictionary = Harvest.purse()
 	var res: Dictionary = ChestTen.open(box_id, mode)
 	var box_name: String = str((_root("DataManager").call("get_lootbox", box_id) as Dictionary).get("name", ""))
@@ -164,11 +176,14 @@ func _show_rates(box_id: String) -> void:
 
 
 func _on_buy_hero(hero_id: String) -> void:
-	HeroUnlock.unlock(hero_id)
+	var pic: Control = _heroes.find_child("HeroCard_%s" % hero_id, true, false).find_child("Picture", true, false) as Control
+	var at: Rect2 = pic.get_global_rect()
+	if HeroUnlock.unlock(hero_id): HeroUnlock.present(self, hero_id, at, refresh)
 	refresh()
 
 
 func _on_buy_keys(block: String, count: int) -> void:
+	if _too_soon(): return
 	var was: Dictionary = Harvest.purse()
 	ShopData.buy_keys(block, count)
 	refresh()

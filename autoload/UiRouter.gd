@@ -102,6 +102,7 @@ func go(scene_path: String) -> void:
 	if scene_path == BATTLE:   # a fight: the Loading screen stands while everything the run needs is read
 		if get_tree().current_scene is CanvasItem: (get_tree().current_scene as CanvasItem).hide()
 		UiTokens.forget_letters()   # Home's
+		MenuPics.away()
 		cover = (load("res://scenes/boot/LoadingScreen.gd") as GDScript).new() as Control   # by its path: its code is the whole battle, too much to read before the splash
 		add_child(cover)
 		move_child(cover, 0)

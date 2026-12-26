@@ -132,8 +132,8 @@ func _fight(policy: String, chapter: int, stage: int, sigma: float, dm: Node, no
 
 
 ## When the bot taps, relative to the hit's impact (ms). Here: N(0, sigma); abyss_sim.gd models feints and faster enemies.
-func _tap_offset(_fsm: BattleFSM, _hit: Dictionary, sigma: float) -> float:
-	return _gauss(sigma)
+func _tap_offset(_fsm: BattleFSM, hit: Dictionary, sigma: float) -> float:
+	return float(TimingController.AIM_MS["PARRY" if bool(hit.get("canParry", true)) else "DODGE"]) + _gauss(sigma)
 
 
 func _count(key: String, n: int = 1) -> void:

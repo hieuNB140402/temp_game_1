@@ -13,9 +13,9 @@ config_version=5
 config/name="Blade Pulse"
 run/main_scene="res://scenes/boot/Splash.tscn"
 config/features=PackedStringArray("4.7", "Mobile")
-config/icon="res://assets/sprites/app_icon.png"
 boot_splash/bg_color=Color(0.039216, 0.035294, 0.05098, 1)
 boot_splash/show_image=false
+config/icon="res://assets/sprites/app_icon.png"
 
 [autoload]
 
@@ -54,9 +54,9 @@ enabled=PackedStringArray("res://addons/game_export/plugin.cfg")
 
 [rendering]
 
+rendering_device/staging_buffer/max_size_mb=8
 textures/canvas_textures/default_texture_filter=0
 renderer/rendering_method="mobile"
-rendering_device/staging_buffer/max_size_mb=16
 textures/vram_compression/import_etc2_astc=true
 textures/webp_compression/compression_method=6
 textures/webp_compression/lossless_compression_factor=75.0
