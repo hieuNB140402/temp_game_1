@@ -64,15 +64,16 @@ def paint(m, tone, foot):
 SIZES = [(.60, 1.02), (.80, 1.0), (.60, 1.02), (.60, 1.02)]
 TONES.append([(8,26,16),(30,112,62),(74,190,96),(170,240,140),(236,255,214)])
 CW, CH = 19, 26
-sheet = np.zeros((CH*4, CW*11, 4), np.uint8)
 G['+'] = [[(3.0,17.0,3.4),(15.0,17.0,3.4)],[(9.0,10.6,3.4),(9.0,23.4,3.4)]]
-for r, (k, fat) in enumerate(SIZES):
-    adv = []
-    for i, c in enumerate('0123456789+'):
-        m = glyph(G[c], k, fat, CH, CW); x = np.where(m.any(0))[0]; m = np.roll(m, 1-x[0], 1); adv.append(int(x[-1]-x[0]+1))
-        foot = int(np.where(m.any(1))[0].max()) if c != '+' else foot
-        sheet[r*CH:(r+1)*CH, i*CW:(i+1)*CW] = paint(m, TONES[r], foot)
-    print('row', r, 'WIDTH', adv, 'foot', foot)
-im = Image.fromarray(sheet); im.save(sys.argv[1]); print(im.size)
-if len(sys.argv) > 2:
-    bg = Image.new('RGBA', im.size, (70, 78, 84, 255)); bg.alpha_composite(im); bg.resize((im.width*7, im.height*7), 0).save(sys.argv[2])
+if __name__ == '__main__':
+    sheet = np.zeros((CH*4, CW*11, 4), np.uint8)
+    for r, (k, fat) in enumerate(SIZES):
+        adv = []
+        for i, c in enumerate('0123456789+'):
+            m = glyph(G[c], k, fat, CH, CW); x = np.where(m.any(0))[0]; m = np.roll(m, 1-x[0], 1); adv.append(int(x[-1]-x[0]+1))
+            foot = int(np.where(m.any(1))[0].max()) if c != '+' else foot
+            sheet[r*CH:(r+1)*CH, i*CW:(i+1)*CW] = paint(m, TONES[r], foot)
+        print('row', r, 'WIDTH', adv, 'foot', foot)
+    im = Image.fromarray(sheet); im.save(sys.argv[1]); print(im.size)
+    if len(sys.argv) > 2:
+        bg = Image.new('RGBA', im.size, (70, 78, 84, 255)); bg.alpha_composite(im); bg.resize((im.width*7, im.height*7), 0).save(sys.argv[2])

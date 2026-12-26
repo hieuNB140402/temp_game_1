@@ -5,14 +5,6 @@ extends Control
 @onready var label: Label = $Label
 
 
-## An energy icon after the text ("+1" and the swirl: AP won).
-func add_energy() -> void:
-	var icon: EnergyIcon = EnergyIcon.make()
-	label.add_child(icon)
-	icon.set_anchors_and_offsets_preset(Control.PRESET_CENTER, Control.PRESET_MODE_MINSIZE)
-	icon.position.x += label.get_theme_font("font").get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, label.get_theme_font_size("font_size")).x * 0.5 + icon.size.x * 0.5 + 6.0
-
-
 func popup(text_value: String, color: Color, font_size: int = 34) -> void:
 	label.text = text_value
 	label.add_theme_color_override("font_color", color)

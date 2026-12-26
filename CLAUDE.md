@@ -7,7 +7,7 @@ Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
   encryption, safe area). It also says which spec in `docs/ai_specs/` to read for each feature.
 - `.claude/rules/scene-files.md`: before hand-editing `.tscn`, `.tres`, `.uid`, `project.godot` or `export_presets.cfg`.
-- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.171).
+- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.174).
 - `docs/TODO.md`: what is still open, in Vietnamese.
 
 ## Working with the owner
@@ -187,7 +187,7 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
   A new skill needs its picture (`assets/sprites/ui/skills/`: film it with `tools/rig/skill_art_shot.gd`, cut it with `art_src/ui_skill_tree/calm.py`, Task 20.78: one figure, one clear shape, plain ground, no enemy), and a new status word its colour in `data/skill_terms.json`. `SkillLevels.sim_level` is for sims and tests only.
   Scrolls: use a plain `ScrollContainer` or `StoneScroll.make(child)`; the bar's look comes from `UiTheme`. `UiRouter` makes everything inside a scroll `MOUSE_FILTER_PASS` as it enters the tree (a STOP would swallow the swipe) and sets the 12 px slop; do not set STOP on it later. `test_scroll` swipes every list (`--fixed-fps 60`). Cut text: run `tools/rig/buttons_screens_[a-f].gd` headless with `BLADE_LANG=en` and `vi` and read the CUT lines (the 4 "Lv." ones of merge_screen are normal).
 
-**The battle rework (PLAN Tasks 20.10 and 20.11, 2026-12-23):** a missed PARRY / DODGE costs 600 ms of recovery that another press restarts, and the "YOUR TURN" plate runs 1 s before the skills show. No status words float any more:
+**The battle rework (PLAN Tasks 20.10 and 20.11, 2026-12-23):** a missed PARRY / DODGE costs 600 ms of recovery that another press restarts, and the "YOUR TURN" plate runs 1 s before the skills show. No status words float any more (only PARRY, DODGE and their Perfects, Task 20.174):
   a new buff or debuff needs a row in `StatusBook` (kind, name, text) and a 64 x 64 icon in `art_src/ui_icons/source64/` (`make_small.py`; mipmaps on in its `.import`); a new enemy attack needs a `name`; a new skill's `info` pieces take their icons from `SkillFacts.WORDS`; a new damage modifier must also go into `SkillFacts.estimate` (`test_battle_read` compares it with the real hit).
   Every enemy hit can be dodged (Task 20.108, 2026-12-25), only a mode's own rule seals it, and a dodge takes a press 120 ms earlier than its window (`DODGE_EARLY_MS`): a new attack keeps `canDodge` true (the validator checks) and gold lights both buttons.
   Parry is gold and dodge is red everywhere. Backgrounds (Task 20.63, 2026-12-24): the owner's pictures for chapters 2 to 5, chosen by `BattleBackdrop` (stage `background`, or the mode); a new one goes through `art_src/backgrounds/make_bg.py` and needs its lamps in `LAMPS`. Chapter 1 and the boss fights have none of their own yet.
@@ -264,6 +264,7 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
 **Damage blow by blow (PLAN Task 20.113, 2026-12-25, spec 01 section 5):** `HitChain` lands each of a skill's `hits` by itself; a skill with several needs `hitMs` in `skills.json` (the validator checks), read off its effects with `QUIET=1 tools/rig/hits_shot.gd`. Anything that listens for a blow uses `player_hit_landed`, not `player_action_impact` (once a skill).
   "The next hit" means one blow (put the bonus in the skill's `firstHit`), "the next skill" every blow (`damageMultiplier`); word the text to match, and `SkillFacts.estimate` must know it.
   The numbers stand over the head (`HitNumbers.HEAD`: a new or resized fighter needs his height there, `tools/rig/heads_shot.gd`). The owner's taste: one place, a few pixels of play, the new over the old, no sum; `HitNumbers.hold` freezes the fight for the hero's critical blow only.
+  The words of a defence and the energy it pays are in the same letters (Task 20.174: `DefenseWord`, `EnergyGain`, `DefenseFace`; `art_src/ui_numbers/make_words.py`): small for a plain one, PERFECT PARRY / PERFECT DODGE on two lines. Captures: `tools/rig/words_shot.gd`.
 
 **Five faults of the fight (PLAN Task 20.116, 2026-12-25, spec 01):** anything timed with an enemy's attack waits on `FightClock` (`EnemyMoveDirector`) or `VfxKit.later(<node>, s, what, false)`, never a SceneTree timer: it runs on through the pause menu.
   A wrong defence is a slip and never settles a blow before it lands. "YOUR TURN" waits for both fighters to be home. A won stage has NEXT STAGE, and a first win moves Home to the stage it opened. Captures: `tools/rig/five_shot.gd`.

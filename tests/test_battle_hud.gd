@@ -237,11 +237,25 @@ func _initialize() -> void:
 	# --- the clash zoom punch brings the camera back to where the layout put it (18:9 phones: 1080x2160)
 	var cam: Camera2D = sc.get_node("Camera2D") as Camera2D
 	cam.set_meta(&"home", Vector2(540.0, 1080.0)); cam.position = Vector2(540.0, 1080.0)
-	bus.emit_signal("defense_resolved", "PERFECT_PARRY", 0)
+	var words: Callable = func() -> Array: return hud.floating_layer.get_children().filter(func(c: Node) -> bool: return c is DefenseWord and not c.is_queued_for_deletion())
+	for r: String in ["PARRY", "DODGE", "PERFECT_DODGE", "PERFECT_PARRY"]:
+		bus.emit_signal("defense_resolved", r, 0)
+		var dw: DefenseWord = (words.call() as Array)[0] as DefenseWord
+		chk("%s: its own word, alone" % r, (words.call() as Array).size() == 1 and dw.result == r and dw.perfect() == r.begins_with("PERFECT"))
+		chk("%s: over his head, on the screen" % r, dw.position.y < hud.hero_actor._home_pos.y - float(HitNumbers.HEAD[hud.hero_actor.unit_id]) and dw.position.x >= dw.half())
+	bus.emit_signal("defense_resolved", "HIT", 5)
+	chk("a hit taken has none of its own", ((words.call() as Array)[0] as DefenseWord).result == "PERFECT_PARRY")
+	var gain: EnergyGain = EnergyGain.burst(hud, 2, DefenseWord.beside(hud, Vector2.ZERO))
+	chk("the energy it paid stands beside the word", gain.amount == 2 and gain.position.x >= ((words.call() as Array)[0] as DefenseWord).position.x + ((words.call() as Array)[0] as DefenseWord).half() and gain.position.x + gain.size.x < hud.get_viewport().get_visible_rect().size.x)
+	EnergyGain.burst(hud, 1, Vector2(300, 300))
+	chk("the next one takes its place", hud.floating_layer.get_children().filter(func(c: Node) -> bool: return c is EnergyGain and not c.is_queued_for_deletion()).size() == 1)
+	chk("PARRY and DODGE are drawn words", [hud.parry_btn, hud.dodge_btn].all(func(b: Button) -> bool: return (b.get_node("Face/Word") as TextureRect).texture != null))
 	await _wait(0.25)
 	bus.emit_signal("defense_resolved", "PERFECT_PARRY", 0)   # a second punch while the first eases out
 	await _wait(2.0)
 	chk("after parry punches the camera is back at the layout home (%s)" % str(cam.position), cam.position.distance_to(Vector2(540.0, 1080.0)) < 0.5 and cam.zoom.is_equal_approx(Vector2.ONE))
+	chk("the point of energy on PARRY stays", hud.parry_btn.find_children("*", "Control", true, false).any(func(c: Node) -> bool: return c is EnergyGain))
+	chk("and the word is gone", (words.call() as Array).is_empty())
 	chk("time scale is back to 1 after the clash beats", is_equal_approx(Engine.time_scale, 1.0))
 	hud._apply_responsive_layout()
 

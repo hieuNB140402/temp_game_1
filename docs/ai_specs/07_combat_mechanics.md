@@ -44,7 +44,7 @@ the battle screen's side in `scenes/battle/CombatMechHud.gd` and `HudCues.gd`. T
 - Milestones (`perfectChain.milestones`): at 3 the next hit (the first blow of the next damaging action, `firstHit`) lands `+20%` (once, `boost`), at 6 `+1 AP`, at 9 `+40`
   break damage and the chain wraps to 0. `perfect_chain_changed(count, milestone)`.
 - Screen: under the hero's feet, right above the bottom panel and in line with the AP row: `PerfectChainBar`, `PERFECT xN` and nine cut stones on a dark band (the milestones bigger and gold, an unlit one an empty socket, the newest flashes). It is always up, at 0 too, and names the next reward ("At 6: +1 AP"); a tap on it (92 px tall) opens `RunSheet.open_perfect`: how the chain grows, when it falls to 0, the three rewards. The fight is paused while a `RunSheet` is open.
-- AP won by a parry or a Perfect Dodge rises over the hero as `+n` and the energy icon (`FloatingText.add_energy`), the amount he really got; nothing shows at full AP.
+- AP won by a parry or a Perfect Dodge rises over the hero as `+n` and the energy icon (`EnergyGain`, beside the word of the defence, `DefenseWord`), the amount he really got; nothing shows at full AP.
 - Sim (12 fights per stage, every stage, tap spread 70 / 40 ms): milestone 3 about once a fight, 6 about 0.1-0.6, 9 under 0.25.
 
 ## 4. Blind Fog (chapter 3 mutator)
@@ -85,4 +85,4 @@ the battle screen's side in `scenes/battle/CombatMechHud.gd` and `HudCues.gd`. T
 - **Statuses**: `StatusBook.hero(fsm)` / `enemy(fsm)` read every status from the FSM as `{kind, good, n, name, desc}`; `StatusStrip` draws them under each HP bar (the banner with the enemy's move sits right under them: `HudLayout.place_banner`) and pops what is new or grown, or a Relic / affix that acts (`StatusStrip.pop`); `StatusSheet` explains them on a tap and closes when the hero's decision ends.
   A row may carry `show` (text drawn beside the icon instead of the corner number, two places wide) and `full` (it can grow no more: gold): the Corrupted form's damage. When its `n` rises in a fight, `ActTag.grown` shows it over the hero.
 - **The hold card** (`SkillDetail`) shows `SkillFacts.estimate`: the same steps as `PlayerActionResolver.resolve` without a critical hit and without side effects.
-- **Floating texts left**: damage, heals, PERFECT, NOT PERFECT (Boss Rush), REGENERATES, EXTRA TURN, what a shield took, STAGGERED.
+- **Floating texts left**: damage, heals, PARRY and DODGE (small, 0.5 s), PERFECT PARRY and PERFECT DODGE (two lines, 0.85 s; `DefenseWord`), NOT PERFECT (Boss Rush), REGENERATES, EXTRA TURN, what a shield took, STAGGERED.

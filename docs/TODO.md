@@ -3,6 +3,7 @@
 Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đến 15.7, 16.1, 16.2 đang làm). Việc phát hành chi tiết nằm ở
 `docs/release_checklist_android.md`. Ở đây chỉ gom những việc còn dở, theo thứ tự nên làm.
 
+- [ ] Trên điện thoại: chữ PARRY, DODGE, PERFECT PARRY, PERFECT DODGE và +1 năng lượng (Task 20.174) có rõ không, có che địch lúc đánh liên tiếp không.
 - [ ] Trên điện thoại: Kẻ Bắn Mặt Trời đã bớt bóng (Task 20.171), ải 5-1 và 5-5: xem hắn có còn nổi rõ trên nền tối không.
 - [ ] Trên điện thoại: Kỵ Sĩ Nhật Thực đã bớt bóng (Task 20.170), ải 5-2 và 5-5: xem trên màn hình nhỏ hắn có còn nổi rõ trên nền tối không.
 - [ ] Trên điện thoại: nhìn lại tay cầm trượng của Kẻ Gọi Triều Đen khi đứng yên (Task 20.169), xem khuỷu và cổ tay đã liền.

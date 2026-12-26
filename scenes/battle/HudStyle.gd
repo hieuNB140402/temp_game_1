@@ -41,8 +41,8 @@ static func apply(hud: Node) -> void:
 		(side[1] as Node).add_child(lh)
 	_ap_row(hud)
 	(hud.get_node("BottomPanel/StoneInnerFrame") as Control).visible = false   # the cards reach the screen's sides
-	DefenseFace.dress(hud.get("dodge_btn") as Button, "DODGE", "act_dodge", UiTokens.ICE_LIGHT)
-	DefenseFace.dress(hud.get("parry_btn") as Button, "PARRY", "act_parry", UiTokens.GOLD_LIGHT)
+	DefenseFace.dress(hud.get("dodge_btn") as Button, "DODGE", "act_dodge")
+	DefenseFace.dress(hud.get("parry_btn") as Button, "PARRY", "act_parry")
 	(hud.get_node("BottomPanel") as ColorRect).color = Color("141618")
 	(hud.get_node("BottomPanel/StoneLedgeTop") as ColorRect).color = Color("1e2123")
 	(hud.get_node("BottomPanel/BrassTrim") as ColorRect).color = Color("4a4a49")

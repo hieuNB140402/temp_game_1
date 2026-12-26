@@ -1,13 +1,15 @@
 class_name DefenseFace
 extends RefCounted
-## What stands on DODGE and PARRY: a big picture over the word in gothic letters, and under PARRY the point of energy it pays. The button's own text
+## What stands on DODGE and PARRY: a big picture over the word in the fight's own letters (art_src/ui_numbers/make_words.py), and under PARRY the point of energy it pays. The button's own text
 ## goes; its colours, cues and locks stay as they are (BattleThemeHelper.style_thumb_button, HudCues, DefenseGuard).
 
 const PIC: float = 256.0       # a 64 pixel icon four times
-const WORD: int = 64
+const WORD: float = 4.0        # points a pixel of the word, as the picture's
+
+const PAY: float = 64.0        # the row of the energy it pays
 
 
-static func dress(btn: Button, word: String, icon: String, col: Color) -> void:
+static func dress(btn: Button, word: String, icon: String) -> void:
 	if btn.get_node_or_null("Face") != null: return
 	btn.text = ""
 	var hint: Control = btn.get_node_or_null("SubHint") as Control
@@ -24,29 +26,25 @@ static func dress(btn: Button, word: String, icon: String, col: Color) -> void:
 	pic.custom_minimum_size = Vector2.ZERO
 	pic.name = "Pic"
 	box.add_child(pic)
-	var l := Label.new()
+	var l := TextureRect.new()
 	l.name = "Word"
-	l.text = word
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.texture = load("res://assets/sprites/ui/words/%s.png" % word.to_lower()) as Texture2D
+	l.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	l.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	l.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	l.custom_minimum_size = l.texture.get_size() * WORD
+	l.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	UiTokens.style(l, "title", col)
-	l.add_theme_font_size_override("font_size", WORD)
 	box.add_child(l)
 	var pay := HBoxContainer.new()   # the same height under both words
 	pay.alignment = BoxContainer.ALIGNMENT_CENTER
-	pay.custom_minimum_size.y = 44.0
+	pay.custom_minimum_size.y = PAY
 	pay.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.add_child(pay)
 	if word == "PARRY":
-		var one := Label.new()
-		one.text = "+1"
-		one.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		UiTokens.style(one, "number", UiTokens.TEXT)
-		one.add_theme_font_size_override("font_size", 44)
-		pay.add_child(one)
-		pay.add_child(EnergyIcon.make())
+		pay.add_child(EnergyGain.make(1))
 	var fit: Callable = func() -> void:   # a low screen gets a smaller picture, never a cut word
-		var room: float = btn.size.y - 48.0 - l.get_combined_minimum_size().y - 44.0 - 20.0
+		var room: float = btn.size.y - 48.0 - l.get_combined_minimum_size().y - PAY - 20.0
 		var px: float = clampf(room, 64.0, minf(PIC, btn.size.x * 0.7))
 		pic.custom_minimum_size = Vector2(0.0, floorf(px))
 	btn.resized.connect(fit)

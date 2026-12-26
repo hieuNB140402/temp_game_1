@@ -190,7 +190,7 @@ func _on_player_ap_changed(current_ap: int, max_ap: int) -> void:
 		_ap_won += current_ap - _prev_ap
 	_prev_ap = current_ap; _refresh_skill_buttons(current_ap)
 func _show_ap_won() -> void:
-	_spawn_floating_text("+%d" % _ap_won, hero_actor.position + Vector2(20, -350), EnergyIcon.SPARK, 48).add_energy(); _ap_won = 0
+	EnergyGain.burst(self, _ap_won, DefenseWord.beside(self, hero_actor.position + Vector2(-60, -350))); _ap_won = 0
 func _on_unit_hp_changed(is_player: bool, current_hp: int, max_hp: int) -> void:
 	if is_player:
 		HudFx.set_bar(_hero_fx, current_hp, max_hp); HudFx.count_label(hero_hp_lbl, _prev_player_hp if _prev_player_hp >= 0 else current_hp, current_hp, func(v: int) -> String: return "%d / %d" % [v, max_hp])
@@ -218,13 +218,13 @@ func _submit_defense(action: String) -> void:
 	elif outcome == "IMPERFECT": _spawn_floating_text("NOT PERFECT!", hero_actor.position + Vector2(-20, -380), Color(1.0, 0.42, 0.40), 40)   # Boss Rush, Perfect
 
 func _on_defense_resolved(result: String, _damage_taken: int) -> void:
+	DefenseWord.show_on(self, result)
 	if result == "PERFECT_PARRY":
 		hero_actor.play_parry_dodge(true, true)   # the enemy recoils after the freeze (ClashFx)
-		_spawn_floating_text("PERFECT", hero_actor.position + Vector2(36, -290), Color(0.42, 1.0, 0.92), 42)
 	elif result == "PARRY":
 		hero_actor.play_parry_dodge(true, false)
 	elif result == "PERFECT_DODGE":
-		hero_actor.play_parry_dodge(false, true); _spawn_floating_text("PERFECT", hero_actor.position + Vector2(-18, -280), Color(0.40, 0.95, 1.0), 38)
+		hero_actor.play_parry_dodge(false, true)
 	elif result == "DODGE":
 		hero_actor.play_parry_dodge(false, false, maxf(0.20, float(fsm.timing.good_lead_ms) / 1000.0 - 0.05))
 
