@@ -29,4 +29,4 @@ func setup(hero_name: String) -> void:
 
 
 func set_wallet(have: Dictionary) -> void:
-	for c: String in _chips: (_chips[c] as CurrencyChip).set_value(UiKit.fmt_int(int(have.get(c, 0))))
+	for c: String in _chips: (_chips[c] as CurrencyChip).show_amount(int(have.get(c, 0)))

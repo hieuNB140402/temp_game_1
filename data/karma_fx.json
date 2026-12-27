@@ -1160,8 +1160,8 @@
    {"fx": "res://assets/sprites/vfx/enemy_veyrath/hunt_gust", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 1.32, "px": 4.963, "behind": "enemy"},
    {"fx": "res://assets/sprites/vfx/enemy_veyrath/hunt_land_back", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 1.56, "px": 4.963, "behind": "enemy"},
    {"fx": "res://assets/sprites/vfx/enemy_veyrath/hunt_land_front", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 1.56, "px": 4.963, "z": 36},
-   {"fx": "res://assets/sprites/vfx/enemy_veyrath/hunt_roar_back", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 1.86, "px": 4.963, "behind": "enemy"},
-   {"fx": "res://assets/sprites/vfx/enemy_veyrath/hunt_roar_front", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 1.86, "px": 4.963, "z": 36}
+   {"fx": "res://assets/sprites/vfx/enemy_veyrath/hunt_roar_back", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 2.36, "px": 4.963, "behind": "enemy"},
+   {"fx": "res://assets/sprites/vfx/enemy_veyrath/hunt_roar_front", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 2.36, "px": 4.963, "z": 36}
   ],
   "state_enemy_azkarn_enter": [
    {"fx": "res://assets/sprites/vfx/enemy_azkarn/enter_lamps", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 0.0, "px": 4.963, "behind": "enemy"},

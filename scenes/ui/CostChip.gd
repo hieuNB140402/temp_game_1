@@ -7,6 +7,8 @@ const SHORT_COL: Color = Color("ff8a78")
 
 var value_label: Label
 var _sign: String = ""
+var _amount: int = 0
+var _price: bool = false
 
 
 ## `currency` is a save-file currency id (UiKit.CURRENCY_ICONS). `text_size`: 32 for a wallet, 28 in a wide button, 22 in a narrow one; the
@@ -38,7 +40,15 @@ func setup(currency: String, amount: int, text_size: int = 32, short: bool = fal
 
 
 func set_amount(amount: int) -> void:
-	value_label.text = _sign + UiKit.fmt_int(amount)
+	_amount = amount
+	value_label.text = _sign + UiKit.fmt_short(amount, _price)
+
+
+## What something costs: rounded up, never down.
+func as_price() -> CostChip:
+	_price = true
+	set_amount(_amount)
+	return self
 
 
 ## The row over a dialog with what the player has: one wide chip for each of `currencies`. Returns currency id -> its chip.

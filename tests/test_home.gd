@@ -76,7 +76,7 @@ func test_boost() -> void:
 	var left: AdPips = pop.pips
 	var g_amt: int = int(Economy.daily_ad_offer("ad_daily_gold")["amount"])   # data/economy.json dailyAdOffers
 	var g_lim: int = int(Economy.daily_ad_offer("ad_daily_gold")["limitPerDay"])
-	chk("it offers FREE ADS' daily gold (%d, %d left)" % [g_amt, g_lim], gain.text == "+" + UiKit.fmt_int(g_amt) and left.left == g_lim and left.limit == g_lim and not watch.disabled)
+	chk("it offers FREE ADS' daily gold (%d, %d left)" % [g_amt, g_lim], gain.text == "+" + UiKit.fmt_short(g_amt) and left.left == g_lim and left.limit == g_lim and not watch.disabled)
 	watch.pressed.emit()
 	await create_timer(0.2).timeout
 	Harvest.finish()   # the number counts up as the icons arrive (test_harvest)
@@ -101,7 +101,7 @@ func test_boost() -> void:
 	(bar.get_node("GemsPlusBtn") as Button).pressed.emit()
 	await _wait(6)
 	var m_amt: int = int(Economy.daily_ad_offer("ad_daily_gems")["amount"])
-	chk("+ on gems opens the same dialog for gems (+%d)" % m_amt, pop.visible and pop.currency == "gems" and gain.text == "+" + UiKit.fmt_int(m_amt) and not watch.disabled)
+	chk("+ on gems opens the same dialog for gems (+%d)" % m_amt, pop.visible and pop.currency == "gems" and gain.text == "+" + UiKit.fmt_short(m_amt) and not watch.disabled)
 	mon.set("simulate_offline", true)
 	pop.refresh()
 	chk("offline: no ad to watch", watch.disabled)
@@ -123,7 +123,7 @@ func test_afk_board() -> void:
 	var due: Dictionary = rs.call("preview_afk_rewards")
 	var gold: CostChip = (pop.get("gains") as Dictionary)["gold"] as CostChip
 	chk("the AFK chest reads 5:02 of 12:00", (pop.get("time_lbl") as Label).text == "5:02 / 12:00")
-	chk("... and what lies in it", gold.value_label.text == "+" + UiKit.fmt_int(int(due["gold"])) and int(due["gold"]) > 0)
+	chk("... and what lies in it", gold.value_label.text == "+" + UiKit.fmt_short(int(due["gold"])) and int(due["gold"]) > 0)
 	var g0: int = int(sm.call("get_currency", "gold"))
 	(pop.get("claim_btn") as Button).pressed.emit()
 	await _wait(2)
@@ -239,7 +239,7 @@ func test_afk() -> void:
 	hv.set_afk(0)
 	chk("nothing waiting: a dim +0", amount.text == "+0" and amount.modulate != Color.WHITE)
 	hv.set_afk(28800)
-	chk("a reward waits: a bright +28,800 on the tab", amount.text == "+28,800" and amount.modulate == Color.WHITE)
+	chk("a reward waits: a bright +28.8K on the tab", amount.text == "+28.8K" and amount.modulate == Color.WHITE)
 	hv.set_afk(0)
 	chk("claimed: dim again", amount.modulate != Color.WHITE)
 	chk("SKILLS counts the filled slots", (hv.get("_skills_btn") as HomeSlab).sub_label.text == "3 / 6")

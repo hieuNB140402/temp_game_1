@@ -90,7 +90,10 @@ func _words(d: Dictionary, wide: bool) -> void:
 	var col: Color = d.get("col", UiTokens.GOLD_LIGHT) as Color
 	var nm: Label = _label(str(d.get("name", "")), "title", col, 40 if scene and not wide else 34, true)
 	if scene: v.add_child(nm)
-	if d.has("big"): v.add_child(_label(str(d["big"]), "title", UiKit.CREAM, 48 if wide else (64 if scene else 80), true))
+	if d.has("big"):
+		var big: Label = _label(str(d["big"]), "title", UiKit.CREAM, 48 if wide else (64 if scene else 80), true)
+		if big.text.right(1) in ["K", "M"] and big.text[-2].is_valid_int(): big.add_theme_font_override("font", UiTokens.bold_font())   # 1.5K: the K like its digits
+		v.add_child(big)
 	if d.has("sub"): v.add_child(_label(str(d["sub"]), "body", UiKit.CREAM, 26 if wide else 28, true))
 	if d.has("rows"):
 		if not wide: v.add_child(_gap(14.0))
@@ -126,7 +129,7 @@ func _price(c: Dictionary) -> void:
 	if c.is_empty(): return
 	var chip: PanelContainer
 	if c.has("gold"):
-		chip = CostChip.new().setup("gold", int(c["gold"]), 28, bool(c.get("short", false)))
+		chip = CostChip.new().setup("gold", int(c["gold"]), 28, bool(c.get("short", false))).as_price()
 	else:
 		chip = PanelContainer.new()
 		chip.mouse_filter = Control.MOUSE_FILTER_IGNORE

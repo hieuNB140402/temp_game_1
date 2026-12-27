@@ -332,3 +332,19 @@ The owner: nothing random, no enemy twice in a stage, and stages close to each o
 - Measured with `stage_run_sim.gd` (Aldric, whole stages, sigma 130, drawn > fixed): 2-1 to 2-5 about 82, 78, 71, 64, 41 > 79 to 89, 90, 78, 71, 37%; the ordinary stages of chapter 3 66 > 62, of chapter 4 63 > 65, of chapter 5 54 > 60%; 3-5 24 > 22, 4-5 about 42 > 39%. Sigma 90 wins 97 to 100%. Not measured: 5-5, the other three heroes.
 - `balance.json` `targets.eliteB`: a strong B elite kills an undefended hero in about 5.9 attacks (4.1 to 7.6), a mean hit of 10% of Max HP at most (9.5% now). A single B enemy may differ 30% from the 8 attacks of his rank; the normal fights of a chapter together stay within 12%.
 - `early_ramp.py`, `ch45_ramp.py` and `apply_combat_solution.py` write an elite node without knowing `guard`: do not run them over the campaign; change `HP_X` / `ATK_X` instead.
+
+## 10. The parry rule and the difficulty (PLAN Task 20.196, 2026-12-27)
+Spec 01, "What can be parried": 43 of 202 hits changed (28 red to gold, 15 gold to red), 156 can be parried (143 before). No number was changed for it. The bots parry whatever is gold:
+| Aldric (or as named), wins out of 100 | before | after |
+|---|---|---|
+| chapter 1, a sloppy beginner (130 ms, three free skills), mean of 10 stages | 63 | 75 |
+| chapter 2, the same | 3 | 10 |
+| chapter 3, full build, 90 ms | 95 | 94 |
+| chapter 4 | 93 | 96 |
+| chapter 5 without 5-5 | 54 | 61 |
+| 5-5 at 60 ms: Aldric / Samurai / Valeria / Althea | 96 / 77 / 87 / 100 | 98 / 71 / 78 / 98 |
+| 4-5 at 90 ms, the same four | 85 / 71 / 66 / 100 | 88 / 58 / 52 / 100 |
+| 5-2 at 90 ms | 40 / 65 / 61 / 85 | 60 / 43 / 59 / 81 |
+
+50 runs a stage in the first five rows, 100 in the others: a difference under some 10 points is chance (the Samurai also lost more to the Spearman of 5-2, whose hits did not change). A parry is harder than a
+dodge, so a bot that parries everything gold gets hit a little more by the last blows and breaks the enemy sooner. Whoever dodges them is as safe as before.

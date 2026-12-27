@@ -51,7 +51,7 @@ func _ready() -> void:
 	_card("RELIC", relic)
 	_card("GEAR", {"icon": "sword", "col": RankStyle.gear_color(rank), "big": rank, "sub": Loc.t("Gear"), "name": Loc.t("Random")})
 	var cur: String = str(_entry["currency"])
-	_card("CURRENCY", {"icon": str(UiKit.CURRENCY_ICONS.get(cur, "gem")), "col": Color("5fc4ff"), "big": UiKit.fmt_int(int(_entry["amount"])), "sub": Loc.t({"gold": "Gold", "gems": "Gems", "upgradeStones": "Stones"}.get(cur, "Gems") as String), "name": Loc.t("Yours to spend")})
+	_card("CURRENCY", {"icon": str(UiKit.CURRENCY_ICONS.get(cur, "gem")), "col": Color("5fc4ff"), "big": UiKit.fmt_short(int(_entry["amount"])), "sub": Loc.t({"gold": "Gold", "gems": "Gems", "upgradeStones": "Stones"}.get(cur, "Gems") as String), "name": Loc.t("Yours to spend")})
 	_foot = HBoxContainer.new()
 	_foot.add_theme_constant_override("separation", int(GAP))
 	_page.add_child(_foot)

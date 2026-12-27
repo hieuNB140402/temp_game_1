@@ -55,10 +55,11 @@ func test_tempo_and_variants() -> void:
 		{"telegraphCueMs": 1500, "impactTimeMs": 2200, "damageMultiplier": 0.8, "canParry": true, "canDodge": true}]}
 	fight([{"source": "CURSE", "enemyTempo": 1.25}])
 	var sh: Dictionary = fsm.moves.shaped(fsm, atk)
-	chk("tempo brings every hit sooner (1200 -> 960)", int((sh["hits"] as Array)[0]["impactTimeMs"]) == 960 and is_equal_approx(float(sh["speed"]), 1.25))
-	chk("the first attack of a fight is shaped too", float(fsm.active_attack.get("speed", 1.0)) > 1.2)
+	chk("tempo brings every hit sooner (1200 -> 960 at full pace)", int((sh["hits"] as Array)[0]["impactTimeMs"]) == roundi(960.0 / EnemyMoves.PACE) and is_equal_approx(float(sh["speed"]), 1.25 * EnemyMoves.PACE))
+	chk("the first attack of a fight is shaped too", is_equal_approx(float(fsm.active_attack.get("speed", 1.0)), 1.25 * EnemyMoves.PACE))
 	fight([])
-	chk("no rule, no change", fsm.moves.shaped(fsm, atk) == atk and RunRules.vary(fsm, atk, 3) == atk)
+	var plain: Dictionary = fsm.moves.shaped(fsm, atk)
+	chk("no rule: only the pace of every enemy, and never twice", is_equal_approx(float(plain["speed"]), EnemyMoves.PACE) and int((plain["hits"] as Array)[1]["impactTimeMs"]) == roundi(2200.0 / EnemyMoves.PACE) and fsm.moves.shaped(fsm, plain) == plain and RunRules.vary(fsm, atk, 3) == atk)
 	fight([{"source": "CURSE", "variants": {"feintChance": 1.0}}])
 	var r := RandomNumberGenerator.new(); r.seed = 3
 	var varied: int = 0

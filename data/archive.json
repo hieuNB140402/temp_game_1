@@ -808,12 +808,12 @@
     },
     {
      "name": "Parry",
-     "text": "Press as a gold hit lands. It takes no damage, gives AP and fills the enemy Break bar. Parry a whole attack to strike back.",
+     "text": "Press as a gold hit lands: blade, claw, arrow, wave, spell, all that comes at you. No damage, some AP, and it fills the Break bar. Parry a whole attack to strike back.",
      "icon": "parry_up"
     },
     {
      "name": "Dodge",
-     "text": "Works on every hit and has far more time than a parry: press as the enemy strikes. Learn the moves with it, then parry. Red hits can only be dodged.",
+     "text": "Works on every hit and has far more time than a parry. Red hits can only be dodged: a roar, a grab, a breath of fire, what rises under your feet, what fills the whole field.",
      "icon": "bolt"
     },
     {
@@ -973,7 +973,7 @@
     },
     {
      "name": "Bound",
-     "text": "The soul chain holds you: dodge or parry the next hit to break free.",
+     "text": "The soul chain holds you: dodge the next hit to break free.",
      "kind": "bind"
     },
     {

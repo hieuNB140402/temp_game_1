@@ -208,8 +208,9 @@ func _attack(s: Dictionary) -> Dictionary:
 		if str((a as Dictionary).get("id", "")) != str(s["attack"]): continue
 		var out: Dictionary = (a as Dictionary).duplicate(true)
 		if bool(s.get("red", false)):
-			for h: Variant in out["hits"]: (h as Dictionary)["canParry"] = false
-		return out
+			out["name"] = "THE GROUND BURNS!"
+			out["hits"] = [{"telegraphCueMs": 500, "impactTimeMs": 1500, "damageMultiplier": 0.9, "canParry": false, "canDodge": true, "statusEffect": null, "hazard": true}]   # the floor burns under him (HazardFx): what comes from below cannot be parried
+		return fsm.moves.shaped(fsm, out)
 	return fsm.active_attack
 
 

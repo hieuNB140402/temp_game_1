@@ -56,7 +56,7 @@ func _block(block: String) -> PanelContainer:
 		var count: int = int(o["count"])
 		var save: int = ShopData.saving_pct(block, count)
 		var cap: String = "×%d" % count if count == 1 else "×%d  -%d%%" % [count, save]
-		var b: ShopButton = ShopButton.new().setup("", "", UiKit.fmt_int(int(o["price"])), "violet" if special else "play", 38)
+		var b: ShopButton = ShopButton.new().setup("", "", UiKit.fmt_short(int(o["price"]), true), "violet" if special else "play", 38)
 		b.custom_minimum_size.y = 128.0
 		b.name = "KeyBuy_%s_%d" % [block, count]
 		b.set_currency_icon(ShopData.currency(block))
@@ -75,6 +75,6 @@ func harvest(block: String, count: int, was: Dictionary) -> void:
 func refresh() -> void:
 	var sm: Node = (Engine.get_main_loop() as SceneTree).root.get_node("SaveManager")
 	for block: String in ShopData.blocks():
-		(_held[block] as Label).text = "×%s" % UiKit.fmt_int(Harvest.shown(ShopData.item(block), int(sm.call("get_currency", ShopData.item(block)))))
+		(_held[block] as Label).text = "×%s" % UiKit.fmt_short(Harvest.shown(ShopData.item(block), int(sm.call("get_currency", ShopData.item(block)))))
 		for o: Dictionary in ShopData.offers(block):
 			(_buttons["%s:%d" % [block, int(o["count"])]] as ShopButton).disabled = not ShopData.can_afford(block, int(o["count"]))

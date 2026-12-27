@@ -93,7 +93,7 @@ func test_data() -> void:
 			if not bool((h as Dictionary)["canDodge"]): dodge_all = false
 			if ((h as Dictionary).get("fx", []) as Array).any(func(f: Variant) -> bool: return str((f as Dictionary).get("to", "")) == "hero_chest"): flying += 1
 	chk("multipliers 1.0 / 0.6 + 0.6 + 1.0", mults == [1.0, 0.6, 0.6, 1.0])
-	chk("the volley's big last shot cannot be parried", parry == [true, true, true, false])
+	chk("every ball of coal can be parried", parry == [true, true, true, true])
 	chk("every hit can be dodged", dodge_all)
 	chk("every hit's fireball flies to the hero", flying == 4)
 	var rig: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/sprites/units/enemy_kobold_mage/rig/rig.json")) as Dictionary
@@ -173,7 +173,7 @@ func test_turns() -> void:
 	chk("the volley's three shots land (%d)" % all3, all3 > 0)
 	fresh()
 	r = turn("atk_kobold_volley", ["NONE", "NONE", "PARRY"])
-	chk("a parry does not stop the big last shot (%s, %d)" % [str(r[0]), int(r[1])], not str((r[0] as Array)[0]).ends_with("PARRY") and int(r[1]) >= all3 - 2)
+	chk("a parry stops the big last shot too (%s, %d)" % [str(r[0]), int(r[1])], str((r[0] as Array)[0]).ends_with("PARRY") and int(r[1]) < all3)
 	fresh()
 	r = turn("atk_kobold_volley", ["DODGE", "DODGE", "DODGE"])
 	chk("all three dodged: no damage", int(r[1]) == 0 and (r[0] as Array).size() == 3)

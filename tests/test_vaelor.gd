@@ -93,7 +93,7 @@ func test_data() -> void:
 	for a: Variant in fsm.enemy_data["attacks"]:
 		for h: Variant in (a as Dictionary)["hits"]:
 			if not bool((h as Dictionary)["canParry"]): dodge_only.append(str((a as Dictionary)["id"]))
-	chk("dodge only: the cleave, the thrust, both spikes, the three rings", dodge_only == ["atk_vaelor_cleave", "atk_vaelor_flurry", "atk_vaelor_rift", "atk_vaelor_rift",
+	chk("dodge only: both spikes and the three rings, every cut of the sword parried too", dodge_only == ["atk_vaelor_rift", "atk_vaelor_rift",
 			"atk_vaelor_roar", "atk_vaelor_roar", "atk_vaelor_roar"])
 	var rig: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/sprites/units/enemy_vaelor/rig/rig.json")) as Dictionary
 	var anims: Dictionary = rig.get("anims", {}) as Dictionary

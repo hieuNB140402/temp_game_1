@@ -100,8 +100,8 @@ func _initialize() -> void:
 	ok(fsm.current_state == BattleFSM.State.PLAYER_DECISION and not hud.decision_box.visible and hud._turn_plate.visible, "the enemy done, the plate again")
 	await create_timer(0.6).timeout
 	ok(not hud.decision_box.visible, "still no skills at 0.6 s")
-	await create_timer(0.7).timeout
-	ok(hud.decision_box.visible, "the skills after a second")
+	await create_timer(TurnPlate.SECS - 0.3).timeout
+	ok(hud.decision_box.visible, "the skills once the plate has gone")
 	fsm.change_state(BattleFSM.State.PLAYER_ACTION); fsm.change_state(BattleFSM.State.PLAYER_DECISION)
 	ok(hud.decision_box.visible, "an extra action has no plate")
 	print("RHYTHM: ", "PASS" if fails == 0 else "FAILURES %d" % fails)

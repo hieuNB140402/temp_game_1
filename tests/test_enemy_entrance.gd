@@ -3,7 +3,7 @@ extends "res://tests/test_fight_flow.gd"
 ## one without the clip stands ready as before.   godot --headless --fixed-fps 60 --path . -s tests/test_enemy_entrance.gd   (FOE=<id,...> for some; prints FOETEST pass=N fail=M)
 
 const MAX_SECS: Dictionary = {"B": 1.3, "A": 1.6, "S": 2.3, "SS": 2.6}
-const LONGER: Dictionary = {"enemy_veyrath": 3.1, "enemy_azkarn": 2.6, "enemy_syzareth": 4.8, "enemy_welltaster": 1.65}   # approved at this length by the owner
+const LONGER: Dictionary = {"enemy_veyrath": 3.6, "enemy_azkarn": 2.6, "enemy_syzareth": 4.8, "enemy_welltaster": 1.65}   # approved at this length by the owner
 
 
 func _initialize() -> void: _go.call_deferred()

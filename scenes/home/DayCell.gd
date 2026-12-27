@@ -38,10 +38,10 @@ func setup(entry: Dictionary, new_state: int) -> DayCell:
 		gifts.add_child(_gift(UiKit.icon_rect("gift", 150), Loc.t("CHOOSE 1 OF 3"), 25))
 	else:
 		var px: int = (104 if two else 150) if big else (64 if two else 80)
-		gifts.add_child(_gift(UiKit.currency_icon(str(entry["currency"]), px), UiKit.fmt_int(int(entry["amount"])), 36 if big else 28))
+		gifts.add_child(_gift(UiKit.currency_icon(str(entry["currency"]), px), UiKit.fmt_short(int(entry["amount"])), 36 if big else 28))
 		if two:
 			var x: Dictionary = entry["extra"]
-			gifts.add_child(_gift(UiKit.currency_icon(str(x["currency"]), px), UiKit.fmt_int(int(x["amount"])), 36 if big else 28))
+			gifts.add_child(_gift(UiKit.currency_icon(str(x["currency"]), px), UiKit.fmt_short(int(x["amount"])), 36 if big else 28))
 	if state == PAST: gifts.modulate = Color(0.5, 0.5, 0.55)
 	var num: Label = ArchiveArt.text(str(day), 26, UiTokens.GOLD_LIGHT if state in [TODAY, NEXT] or (big and state != PAST) else UiTokens.TEXT_MUTED, false)
 	var framed: bool = state in [TODAY, NEXT] or (big and state != PAST)   # a gold line runs inside the stone

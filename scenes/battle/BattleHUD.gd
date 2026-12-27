@@ -134,7 +134,7 @@ func _sync_enemy_header() -> void:
 	else: wave_lbl.text = Loc.t("Wave %d/%d") % [fsm.wave_index + 1, maxi(1, fsm.waves.size())]; wave_lbl.visible = true
 	enemy_actor.place_home()
 	enemy_actor.setup_unit(str(fsm.enemy_data.get("id", "enemy_gargoyle")), false, tier == "BOSS"); FxWarm.enemy(str(fsm.enemy_data.get("id", ""))); RigHalves.attach(enemy_actor)
-	if not fsm.run_fx.first("hazard").is_empty(): TrapFx.warm(TrapFx.GROUND)
+	if not fsm.run_fx.first("hazard").is_empty() or TutorialCoach.on(): TrapFx.warm(TrapFx.GROUND)
 
 func _refresh_skill_buttons(current_ap: int) -> void:
 	SkillDeck.refresh(_skill_btn_map, fsm, current_ap)
@@ -190,7 +190,7 @@ func _on_player_ap_changed(current_ap: int, max_ap: int) -> void:
 		_ap_won += current_ap - _prev_ap
 	_prev_ap = current_ap; _refresh_skill_buttons(current_ap)
 func _show_ap_won() -> void:
-	EnergyGain.burst(self, _ap_won, DefenseWord.beside(self, hero_actor.position + Vector2(-60, -350))); _ap_won = 0
+	EnergyGain.burst(self, _ap_won, DefenseWord.beside(self)); _ap_won = 0
 func _on_unit_hp_changed(is_player: bool, current_hp: int, max_hp: int) -> void:
 	if is_player:
 		HudFx.set_bar(_hero_fx, current_hp, max_hp); HudFx.count_label(hero_hp_lbl, _prev_player_hp if _prev_player_hp >= 0 else current_hp, current_hp, func(v: int) -> String: return "%d / %d" % [v, max_hp])

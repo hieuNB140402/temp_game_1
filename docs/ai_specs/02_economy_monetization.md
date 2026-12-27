@@ -44,7 +44,7 @@ What a run of the campaign costs. The owner's rule: five at most, one comes back
 - **Every door** goes through `TorchBoard.enter(host, chapter, stage)`: it takes the Torch, or opens the board and says no. A new way into a stage must ask it too. A button that costs one shows it with `TorchBoard.sign_of(ch, st)`.
 - **Counting** (`autoload/Torches.gd`, save `torches` {`left`, `part`, `seen`, `day`, `ads`, `owed`}): the time since it was last looked at, also with the game closed. `seen` never goes back, so a clock set back and right again pays nothing twice; while the clock is behind, only the time the game is open counts. Without a server a clock set forward can still give one full set.
 - **On screen:** a chip on the top bar beside Gold, Gems and Hell Ember (`TorchChip`: `3/5` and the time to the next), and the board (`TorchBoard`, a `PlinthBoard`: one Torch on the plinth, burning or out, the number, the time, WATCH AD with the ads left as gems).
-- The top bar writes amounts short from 1,000 on (`UiKit.fmt_short`: 2.3K, 1M, rounded down, so it never shows more than there is); prices and every other place keep the whole number.
+- Every screen writes an amount of a resource short from 1,000 on (`UiKit.fmt_short`: 2.3K, 1M; Task 20.193). What the player has or gets is rounded down, so it never shows more than there is; a price is rounded up (6,750 is 6.8K), so it never looks cheaper than it is. Whether he can pay is always told by the button (red price, shut), from the exact numbers. HP, damage, experience and records keep the whole number.
 - `tests/test_torches.gd`; captures `tools/rig/torch_shot.gd`.
 
 ## 3. Natural High-Intent Rewarded Ad Map & Monetization Guardrails

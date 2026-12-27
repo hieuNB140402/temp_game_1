@@ -17,7 +17,7 @@ static func play(layer: Control, from: Vector2, to: Vector2, items: Array[Dictio
 		var amt: int = int(it.get("amount", 0))
 		if amt <= 0:
 			continue
-		parts.append("+%d %s" % [amt, str(it.get("label", ""))])
+		parts.append("+%s %s" % [UiKit.fmt_short(amt), str(it.get("label", ""))])
 		if str(it.get("icon", "")).is_empty():
 			continue   # text only (Hell Ember: no flat icon in the sheet)
 		for _i: int in range(clampi(ceili(float(amt) / 10.0), 2, PER_ITEM_MAX)):

@@ -78,29 +78,29 @@ def wake():
 
 
 def land():
-    w, h, cx, gy = 230, 92, 115.0, 70.0; r = np.random.default_rng(71); noise = gr.grains(r, h * 2, w * 2)[:h, :w]; bk = []; ft = []
-    puffs = [(2 * math.pi * i / 34 + r.uniform(-0.1, 0.1), r.uniform(0.5, 1.1), r.uniform(4, 10), r.uniform(0, 0.08), r.uniform(4, 16)) for i in range(34)]
-    slabs = [(x, r.uniform(-1, 1), H) for x, H in ((-46, 9), (-34, 15), (-21, 10), (-9, 6), (12, 7), (24, 12), (37, 17), (49, 8))]
-    chips = [(r.uniform(-34, 34), r.uniform(60, 150), r.uniform(1.6, 3.6)) for _ in range(22)]
-    cracks = [[(cx, gy)] for _ in range(8)]
+    w, h, cx, gy = 280, 124, 140.0, 98.0; r = np.random.default_rng(71); noise = gr.grains(r, h * 2, w * 2)[:h, :w]; bk = []; ft = []
+    puffs = [(2 * math.pi * i / 34 + r.uniform(-0.1, 0.1), r.uniform(0.6, 1.2), r.uniform(4, 11), r.uniform(0, 0.05), r.uniform(4, 20)) for i in range(40)]
+    slabs = [(x, r.uniform(-1, 1), H) for x, H in ((-64, 8), (-49, 16), (-36, 24), (-22, 13), (-9, 7), (12, 8), (25, 15), (39, 27), (53, 14), (67, 8))]
+    chips = [(math.copysign(r.uniform(17, 52), i % 2 - 0.5), r.uniform(80, 205), r.uniform(1.4, 3.8), r.uniform(0.45, 1.5), r.uniform(-0.7, 0.7)) for i in range(22)]
+    cracks = [[(cx, gy)] for _ in range(10)]
     for i, c in enumerate(cracks):
-        a = 2 * math.pi * (i + 0.5) / 8 + r.uniform(-0.2, 0.2)
-        for j in range(7): x, y = c[-1]; a += r.uniform(-0.5, 0.5); c.append((x + 9 * math.cos(a), y + 2.6 * math.sin(a)))
-    for k in range(int(0.95 * FPS)):
-        t = (k + 0.5) / FPS; b, f = fxkit.Frame(w, h), fxkit.Frame(w, h); out = clamp((t - 0.6) / 0.35)
+        a = 2 * math.pi * (i + 0.5) / 10 + r.uniform(-0.2, 0.2)
+        for j in range(10): x, y = c[-1]; a += r.uniform(-0.5, 0.5); c.append((x + 10 * math.cos(a), y + 2.4 * math.sin(a)))
+    for k in range(int(1.3 * FPS)):
+        t = (k + 0.5) / FPS; b, f = fxkit.Frame(w, h), fxkit.Frame(w, h); out = clamp((t - 0.85) / 0.45)
         for c in cracks:
-            for i in range(min(6, int(1 + 60 * t))): ww = (2.6 - 0.35 * i) * (1 - out); (ww > 0.5) and b.line(*c[i], *c[i + 1], ww + 1, ww + 0.6, INK)
-            for i in range(min(5, int(60 * t))): (t < 0.3) and b.line(*c[i], *c[i + 1], 1, 1, HOT if t < 0.12 else MID)
+            for i in range(min(9, int(2 + 110 * t))): ww = (2.7 - 0.24 * i) * (1 - out); (ww > 0.5) and b.line(*c[i], *c[i + 1], ww + 1, ww + 0.6, INK)
+            for i in range(min(7, int(2 + 110 * t))): (t < 0.34) and b.line(*c[i], *c[i + 1], 1, 1, HOT if t < 0.12 else MID)
         for x, lean, H in slabs:                                                                                                        # slabs stood on end by the blow, falling back
-            up = ease(t / 0.08) * (1 - clamp((t - 0.34 - 0.004 * abs(x)) / 0.26) ** 2); hh = H * up; F = b if H > 9 else f; y = gy - 2 if H > 9 else gy + 5; tip = x + (0.45 * np.sign(x) + 0.12 * lean) * hh
+            up = ease((t + 0.012) / 0.055) * (1 - clamp((t - 0.36 - 0.004 * abs(x)) / 0.24) ** 2); hh = H * up; F = b if H > 13 else f; y = gy - 2 if H > 13 else gy + 5; tip = x + (0.45 * np.sign(x) + 0.12 * lean) * hh
             if hh > 1.5:
-                for m, c3 in ((1.0, INK), (0, STONE[1])): F.put((F.y > y - hh - m) & (F.y < y + m) & (np.abs(F.x - cx - x - (tip - x) * (y - F.y) / max(1, hh)) < 5.0 * (1 - 0.45 * np.clip((y - F.y) / max(1, hh), 0, 1)) + m), c3)
+                for m, c3 in ((1.0, INK), (0, STONE[1])): F.put((F.y > y - hh - m) & (F.y < y + m) & (np.abs(F.x - cx - x - (tip - x) * (y - F.y) / max(1, hh)) < (5.0 + 0.09 * H) * (1 - 0.45 * np.clip((y - F.y) / max(1, hh), 0, 1)) + m), c3)
                 F.put((F.y > y - hh) & (F.y < y - hh + 1.6) & (np.abs(F.x - cx - tip) < 2.6), STONE[3]); F.put((F.y > y - hh + 1) & (F.y < y) & (np.abs(F.x - cx - x - (tip - x) * (y - F.y) / max(1, hh) + 3) < 1.1), STONE[2])
         for F, near in ((b, False), (f, True)):
-            s.smoke(F, [(cx + (18 + 78 * d * ease(u)) * math.cos(a), gy + 0.17 * (18 + 78 * d * ease(u)) * math.sin(a) - 3 - rise * u, R * clamp(u * 6 + 0.2), u if u > 0 else -1) for a, d, R, t0, rise in puffs if (math.sin(a) > 0) == near for u in ((t - t0) / 0.66,)], noise)
-        for x, v, R in chips:
+            s.smoke(F, [(cx + (20 + 82 * d * ease(u)) * math.cos(a), gy + 0.17 * (20 + 82 * d * ease(u)) * math.sin(a) - 3 - rise * u, R * clamp(u * 6 + 0.2), u if u > 0 else -1) for a, d, R, t0, rise in puffs if (math.sin(a) > 0) == near for u in ((t - t0) / 0.78,)], noise)
+        for x, v, R, wide, lean in chips:
             y = v * t - 260 * t * t; X = cx + x * (1 + 2.2 * t)
-            if y > 0: f.put((np.abs(f.x - X) + np.abs(f.y - gy + y) < R), STONE[0]); f.put((np.abs(f.x - X) + np.abs(f.y - gy + y) < R - 1), STONE[2])
+            if y > 0: D = np.abs(f.x - X + lean * (f.y - gy + y)) * wide + np.abs(f.y - gy + y) / wide ** 0.5; f.put(D < R, STONE[0]); f.put(D < R - 1, STONE[2] if lean > 0 else STONE[1])
         bk.append(b); ft.append(f)
     fxkit.save(OUT, "hunt_land_back", bk, FPS, (cx, gy)); fxkit.save(OUT, "hunt_land_front", ft, FPS, (cx, gy))
 

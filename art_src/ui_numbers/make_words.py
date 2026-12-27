@@ -1,7 +1,7 @@
 """The words of the defence in the game's own letters (the damage digits' hand: tall, thick and thin strokes, blade ends): PARRY and DODGE on their buttons (DefenseFace),
-PARRY, DODGE and PERFECT over the hero (DefenseWord). One picture a word; a swept cut runs out of the last letter and under the word.
+PERFECT over the hero, gold for a parry and ice for a dodge (DefenseWord). One picture a word; a swept cut runs out of the last letter and under the word.
   python3 -I art_src/ui_numbers/make_words.py assets/sprites/ui/words [preview.png]
-The files: parry.png, dodge.png (buttons), perfect_parry.png (gold), perfect_dodge.png (ice), small_parry.png, small_dodge.png (a plain defence), gain.png (+1 to +9, a cell each, set to the right: the energy icon follows)."""
+The files: parry.png, dodge.png (buttons), perfect_parry.png (gold), perfect_dodge.png (ice), gain.png (+1 to +9, a cell each, set to the right: the energy icon follows)."""
 import os
 import sys
 import numpy as np
@@ -99,23 +99,13 @@ def paint(m, top, base, tone):
 
 
 WORDS = {'parry': ('PARRY', .80, (.10, 1.02), 1.14, GOLD), 'dodge': ('DODGE', .80, (.10, 1.02), 1.14, ICE),
-         'perfect_parry': (('PERFECT', .43), ('PARRY', .54, (.08, 1.04, 1.4), 1.14), GOLD), 'perfect_dodge': (('PERFECT', .43), ('DODGE', .54, (.08, 1.04, 1.4), 1.14), ICE),   # two lines
-         'small_parry': ('PARRY', .43, None, 1.12, GOLD), 'small_dodge': ('DODGE', .43, None, 1.12, ICE)}
-
-
-def picture(spec):
-    if isinstance(spec[0], str): return paint(*word(*spec[:4]), spec[4])
-    a = paint(*word(*spec[0], None, 1.1), spec[2]); b = paint(*word(*spec[1]), spec[2])
-    lap = 1; w = max(a.shape[1], b.shape[1]); out = np.zeros((a.shape[0]+b.shape[0]-lap, w, 4), np.uint8)
-    for im, y in ((b, a.shape[0]-lap), (a, 0)):
-        x = (w-im.shape[1])//2; part = out[y:y+im.shape[0], x:x+im.shape[1]]; on = im[..., 3] > 0; part[on] = im[on]
-    return out
+         'perfect_parry': ('PERFECT', .50, (.08, 1.03, 1.0), 1.14, GOLD), 'perfect_dodge': ('PERFECT', .50, (.08, 1.03, 1.0), 1.14, ICE)}
 
 
 if __name__ == '__main__':
     ims = []
     for n, spec in WORDS.items():
-        im = Image.fromarray(picture(spec)); im.save(f'{sys.argv[1]}/{n}.png'); print(n, im.size); ims.append(im)
+        im = Image.fromarray(paint(*word(*spec[:4]), spec[4])); im.save(f'{sys.argv[1]}/{n}.png'); print(n, im.size); ims.append(im)
     nine = [Image.fromarray(paint(*word(f'+{n}', .52, None), POWER)) for n in range(1, 10)]
     w, h = max(i.width for i in nine), max(i.height for i in nine); im = Image.new('RGBA', (w*9, h))
     for n, i in enumerate(nine): im.paste(i, (w*(n+1)-i.width, h-i.height))

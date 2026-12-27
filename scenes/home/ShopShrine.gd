@@ -159,7 +159,7 @@ func refresh(online: bool) -> void:
 		var b: ShopButton = pair[0] as ShopButton
 		var mode: String = mode_for(int(pair[1]))
 		var c: Dictionary = _price(int(pair[1]), mode)
-		b.label.text = "%d/%d" % [_have(keys), int(c["amount"])] if mode == "PRIMARY" else UiKit.fmt_int(int(c["amount"]))
+		b.label.text = "%s/%d" % [UiKit.fmt_short(_have(keys)), int(c["amount"])] if mode == "PRIMARY" else UiKit.fmt_short(int(c["amount"]), true)
 		b.set_currency_icon(str(c["currency"]))
 		b.disabled = _have(str(c["currency"])) < int(c["amount"])
 	if _pity.visible:

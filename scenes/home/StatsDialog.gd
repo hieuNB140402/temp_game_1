@@ -43,7 +43,7 @@ func open_for(hero: Dictionary, locked: bool = false) -> void:
 	_reset_btn = SlateButton.new().setup("RESET", "", "slate", 30)
 	_reset_btn.name = "ResetBtn"
 	_reset_btn.pressed.connect(_on_reset)
-	_reset_cost = CostChip.new().setup("gold", 0, 24)
+	_reset_cost = CostChip.new().setup("gold", 0, 24).as_price()
 	_reset_btn.label.get_parent().add_child(_reset_cost)
 	var foot: HBoxContainer = _add_foot([_confirm_btn, _reset_btn] as Array[SlateButton])
 	if locked: foot.alignment = BoxContainer.ALIGNMENT_END

@@ -28,6 +28,7 @@ func short_of(serial: int, idx: int) -> Vector2:
 
 ## One arrow from the bow to its end (the Sunpiercer, Task 20.183): "past": s lets a throw fly on for s seconds beyond its place, as fast as before. When the blow is settled and the throw is cut, an "on" effect with
 ## "at": "cut" takes over exactly where it was, turned as it was, and "go": s carries it on along the same line at the same speed.
+var parried: Array = []   # [serial, hit index] of the last blow he parried
 var cut_at: Vector2 = Vector2.ZERO
 var _way: Vector2 = Vector2.ZERO   # pt a second
 var _turn: float = 0.0
@@ -44,6 +45,12 @@ static func past(d: Dictionary, pos: Vector2, opts: Dictionary) -> void:
 
 static func mark(spr: Node2D, pos: Vector2, opts: Dictionary) -> void:
 	if spr != null and opts.has("to"): spr.set_meta("way", ((opts["to"] as Vector2) - pos) / float(opts["travel"])); spr.set_meta("turn", float(opts["rot"]))
+
+
+## The blow is settled; true when he parried it.
+func answered(serial: int, idx: int, result: String) -> bool:
+	if result.contains("PARRY"): parried = [serial, idx]
+	return result.contains("PARRY")
 
 
 func cut(spr: Node2D) -> void:

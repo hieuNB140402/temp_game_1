@@ -110,7 +110,7 @@ func _buy(hero: Dictionary) -> SlateButton:
 	b.name = "UnlockBtn"
 	b.disabled = not HeroUnlock.can_buy(hero)
 	b.pressed.connect(unlock_pressed.emit)
-	b.label.get_parent().add_child(CostChip.new().setup("gems", HeroUnlock.cost(hero), 26, b.disabled))
+	b.label.get_parent().add_child(CostChip.new().setup("gems", HeroUnlock.cost(hero), 26, b.disabled).as_price())
 	ButtonKit.sync_lock_dim(b)
 	return b
 

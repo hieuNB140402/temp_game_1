@@ -92,6 +92,7 @@ func _make_stage() -> void:
 	_page.add_child(_front)
 	_today_lbl = ArchiveArt.text("", 56, UiKit.CREAM, false)
 	UiTokens.style(_today_lbl, "title", UiKit.CREAM)
+	_today_lbl.add_theme_font_override("font", UiTokens.bold_font())   # the K of 1.5K like its digits
 	_today_lbl.add_theme_font_size_override("font_size", 60)
 	_page.add_child(_today_lbl)
 
@@ -151,7 +152,7 @@ func refresh() -> void:
 	var entry: Dictionary = table[cur_day - 1]
 	var is_pick: bool = bool(entry.get("pick", false))
 	_today.texture = UiKit.big_icon("gift" if is_pick else str(UiKit.CURRENCY_ICONS.get(str(entry["currency"]), "coin")))
-	_today_lbl.text = "" if is_pick else UiKit.fmt_int(int(entry["amount"]))
+	_today_lbl.text = "" if is_pick else UiKit.fmt_short(int(entry["amount"]))
 	for c: CanvasItem in [_today, _today_lbl]: c.modulate = Color.WHITE if can_claim else Color(0.5, 0.5, 0.56)
 	var mon: Node = get_tree().root.get_node_or_null("MonetizationManager")
 	var is_online: bool = true if mon == null else bool(mon.call("is_online"))

@@ -131,10 +131,13 @@ static func fmt_int(n: int) -> String:
 	return ("-" if n < 0 else "") + s + out
 
 
-## An amount in a narrow place: 999, then 2.3K, 12.3K, 123K, 1.2M (owner, 2026-12-26); cut off, never rounded up: nobody reads more than he has.
-static func fmt_short(n: int) -> String:
+## An amount of a resource, on every screen: 999, then 2.3K, 12.3K, 123K, 1.2M (owner, 2026-12-26 and 27); cut off, never rounded up: nobody reads more than he has.
+## `price`: what something costs is rounded up instead (1,250 is 1.3K), so that it never reads cheaper than it is.
+static func fmt_short(n: int, price: bool = false) -> String:
 	if absi(n) < 1000: return fmt_int(n)
 	var unit: int = 1000 if absi(n) < 1000000 else (1000000 if absi(n) < 1000000000 else 1000000000)
+	var step: int = roundi(float(unit) / (10.0 if absi(n) < unit * 100 else 1.0))   # what is shown: tenths up to 99.9, whole ones above
+	if price and absi(n) % step > 0: return fmt_short((absi(n) + step - absi(n) % step) * signi(n))
 	var tenths: int = floori(float(absi(n)) * 10.0 / float(unit))
 	var out: String = str(floori(float(tenths) / 10.0))
 	if tenths < 1000 and tenths % 10 > 0: out += ("," if Loc.is_vi() else ".") + str(tenths % 10)

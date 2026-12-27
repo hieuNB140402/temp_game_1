@@ -1,7 +1,7 @@
 class_name EnergyGain
 extends Control
-## "+1" and the energy icon in the fight's own letters (art_src/ui_numbers/make_words.py, gain.png). On PARRY it stands still; over the hero (burst) it leaps out beside the word of his
-## defence, the swirl a beat after the number (both grow to the right, away from the word), then rises and goes, by whole points a pixel.
+## "+1" and the energy icon in the fight's own letters (art_src/ui_numbers/make_words.py, gain.png). On PARRY it stands still; over the hero (burst) it leaps out beside PERFECT, or alone
+## after a plain parry, the swirl a beat after the number (both grow to the right, away from the word), then rises and goes, by whole points a pixel.
 
 const SHEET: Texture2D = preload("res://assets/sprites/ui/words/gain.png")
 const ICON: Texture2D = preload("res://assets/sprites/ui/energy/point.png")
@@ -19,11 +19,12 @@ static func make(n: int) -> EnergyGain:
 	g.amount = clampi(n, 1, 9)
 	g.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	g.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	g.custom_minimum_size = Vector2(cell().x * PX + ICON.get_width(), maxf(cell().y * PX, ICON.get_height()))
+	g.custom_minimum_size = Vector2(wide(), maxf(cell().y * PX, ICON.get_height()))
 	g.size = g.custom_minimum_size
 	return g
 
 
+static func wide() -> float: return cell().x * PX + ICON.get_width()
 static func cell() -> Vector2: return Vector2(floorf(SHEET.get_width() / 9.0), SHEET.get_height())
 
 

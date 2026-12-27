@@ -25,7 +25,7 @@ func open_for(ch: int, st: int) -> void:
 	_shell("CURSED EXPEDITION", "res://assets/sprites/ui/scene_crypt.png", Color(0.95, 0.8, 1.05))
 	var mark: int = CursedRun.mark(ch, st)
 	var gems: int = CursedRun.mark_gems(get_tree().root.get_node("DataManager").call("get_stage", ch, st) as Dictionary, CursedRun.full_mark())
-	set_marks([["torii", "%d-%d" % [ch, st]]] + ([["st_corrupted", "x%d" % mark]] if mark > 0 else []) + ([["gem", "x%d: +%d" % [CursedRun.full_mark(), gems]]] if gems > 0 else []))
+	set_marks([["torii", "%d-%d" % [ch, st]]] + ([["st_corrupted", "x%d" % mark]] if mark > 0 else []) + ([["gem", "x%d: +%s" % [CursedRun.full_mark(), UiKit.fmt_short(gems)]]] if gems > 0 else []))
 	_foot = Control.new()
 	_foot.name = "Foot"
 	_foot.mouse_filter = Control.MOUSE_FILTER_IGNORE

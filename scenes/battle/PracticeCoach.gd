@@ -136,7 +136,7 @@ func _reset() -> void:
 	var bus: Node = get_tree().root.get_node("EventBus")
 	bus.emit_signal("unit_hp_changed", false, fsm.enemy_hp, fsm.enemy_max_hp)
 	bus.emit_signal("enemy_break_changed", 0, fsm.enemy_max_break)
-	fsm.active_attack = (_attacks[randi() % _attacks.size()] as Dictionary).duplicate(true)
+	fsm.active_attack = fsm.moves.shaped(fsm, _attacks[randi() % _attacks.size()] as Dictionary)
 	_dress()
 
 

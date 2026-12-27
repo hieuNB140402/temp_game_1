@@ -178,7 +178,7 @@ func test_sheet() -> void:
 	chk("a shut variant tells what opens it, CHALLENGE is shut", (sh.find_child("RushGo_BRUTAL", true, false) as Button).disabled and _texts(sh._foot).contains("CLEAR BOSS RUSH FIRST"))
 	sh.banners["NORMAL"].pressed.emit()
 	await process_frame
-	chk("the pay is the week's reward and the first clear's Relic", sh.find_child("RelicChip", true, false) != null and _texts(sh._foot).contains(UiKit.fmt_int(int(BossRushRun.reward("NORMAL")["gold"]))))
+	chk("the pay is the week's reward and the first clear's Relic", sh.find_child("RelicChip", true, false) != null and _texts(sh._foot).contains(UiKit.fmt_short(int(BossRushRun.reward("NORMAL")["gold"]))))
 	sh._tell()
 	await process_frame
 	chk("the note names the bosses in order", _texts(sh.note).contains("3. Veyrath"))

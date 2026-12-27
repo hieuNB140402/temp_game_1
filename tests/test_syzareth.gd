@@ -73,6 +73,7 @@ func _initialize() -> void:
 	test_phase()
 	await test_forms()
 	await test_let_go()
+	await test_whole()
 	await test_practice()
 	if fsm != null: fsm.queue_free()
 	await process_frame
@@ -92,7 +93,7 @@ func test_data() -> void:
 	chk("seven attacks", (e["attacks"] as Array).size() == 7)
 	chk("their multipliers", mults.keys().all(func(k: String) -> bool: return (attack(k)["hits"] as Array).map(func(h: Variant) -> float: return float((h as Dictionary)["damageMultiplier"])) == mults[k]))
 	# D dodge only, B both: every hit can be dodged
-	var answers: Dictionary = {"hunt": "BB", "through": "BBD", "devour": "BBD", "closing": "BBBD", "hands": "BDDBD", "halves": "DBDBD", "syzygy": "BBBBBBD"}
+	var answers: Dictionary = {"hunt": "BB", "through": "BBD", "devour": "BBD", "closing": "BBBB", "hands": "BDDBD", "halves": "DBDBD", "syzygy": "BBBBBBD"}
 	for k: String in answers:
 		var got: String = ""
 		for h: Variant in attack(k)["hits"]:
@@ -284,6 +285,53 @@ func test_let_go() -> void:
 	var left: Array = arena.filter(func(i: Variant) -> bool: return FxFlip._cache.has(i))
 	var used: String = JSON.stringify(_json("res://data/enemies.json")) + JSON.stringify((_json(RIG)["anims"] as Dictionary)["defeated"]) + JSON.stringify((_json(RIG)["anims"] as Dictionary)["enter"])
 	chk("of the change's own sheets only those another move uses stay %s" % str(left), left.size() < arena.size() and left.all(func(i: Variant) -> bool: return used.contains(str(i))))
+
+
+## No sheet that hangs on him is cut by the edge of his picture (RigView is a square): drawn for a pixel half as large, his end and four more once stood twice their size in it (Task 20.191).
+## What is "free" hangs on the picture instead of in it. Every clip, frame by frame.
+func test_whole() -> void:
+	var rv := RigView.attach(root, RIG)
+	var side: float = float(rv.rig.meta["size"])
+	var pts: Dictionary = rv.rig.meta["fx_points"] as Dictionary
+	var cut: Array[String] = []
+	var seen: int = 0
+	for form: String in ["total", "twin"]:
+		RigForm.wear(rv.rig, form)
+		for v: Variant in rv.rig.meta["loops"] as Array:
+			var d: Dictionary = v as Dictionary
+			if bool(d.get("free", false)) or (d.has("form") and str(d["form"]) != ("" if form == "total" else form)): continue
+			var id: String = str(d["sheet"])
+			var sf: SpriteFrames = FxFlip.frames(id)
+			var at: Array = pts[str(d["at"])] as Array
+			var cell: float = float(d.get("cell", rv.rig.meta["grid"]))
+			for clip: String in rv.rig.meta["anims"] as Dictionary:
+				if not rv.rig.has_fx(clip, str(d["param"])): continue
+				var a: Dictionary = (rv.rig.meta["anims"] as Dictionary)[clip] as Dictionary
+				var up: float = -1.0
+				for i: int in range(int(float(a["duration"]) * 30.0)):
+					var t: float = float(i) / 30.0
+					if RigPose.value((a["fx"] as Dictionary)[str(d["param"])] as Array, t, float(a["duration"]), bool(a.get("loop", false))) > 0.5:
+						if up < 0.0: up = t
+					elif bool(d.get("loop", true)): up = -1.0
+					var f: int = int((t - up) * 60.0)
+					if up < 0.0 or f >= sf.get_frame_count("default"): continue
+					rv.rig.seek(clip, t)
+					var j: Node2D = rv.rig.joint(str(at[0]))
+					var tex: AtlasTexture = sf.get_frame_texture("default", f) as AtlasTexture
+					var k: Vector2 = j.global_scale.abs() * cell
+					var box := Rect2(j.to_global(Vector2(float(at[1][0]), float(at[1][1]))) + (tex.margin.position - (FxFlip._pivot[id] as Vector2)) * k, tex.region.size * k)
+					seen += 1
+					var what: String = "%s in %s" % [id.get_file(), clip]
+					if not Rect2(-0.5, -0.5, side + 1.0, side + 1.0).encloses(box) and not cut.has(what): cut.append(what)
+	chk("no sheet on him is cut by the edge of his picture (%d pictures) %s" % [seen, str(cut)], seen > 200 and cut.is_empty())
+	var free: Array = rv.rig.efx.loops._free
+	chk("his end hangs on the picture, not in it, in both forms", free.size() == 2 and free.all(func(f: Array) -> bool: return (f[0] as Node).get_parent() == rv.view))
+	rv.rig.play("defeated", 0.0)
+	for i: int in range(70): rv.rig._process(1.0 / 30.0)
+	var spr: AnimatedSprite2D = free.filter(func(f: Array) -> bool: return (f[0] as AnimatedSprite2D).visible).map(func(f: Array) -> AnimatedSprite2D: return f[0])[0]
+	chk("on the ring in his chest", spr.global_position.distance_to(rv.point_world("core")) < 1.0)
+	rv.queue_free()
+	await process_frame
 
 
 ## In practice nothing takes him to his second form, so each attack comes in the form that has it.

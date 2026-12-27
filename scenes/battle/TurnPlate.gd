@@ -7,7 +7,7 @@ extends Control
 
 signal done
 
-const SECS: float = 1.0
+const SECS: float = 1.2
 const IN_SECS: float = 0.28
 const OUT_SECS: float = 0.26
 const PLATE_H: float = 150.0      # the ribbon at four times its art (StoneSkin.ribbon_rect)

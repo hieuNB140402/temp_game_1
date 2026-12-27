@@ -61,8 +61,7 @@ func test_data() -> void:
 	chk("five hits", hits.size() == 5)
 	var mults: Array = hits.map(func(h: Variant) -> float: return float((h as Dictionary)["damageMultiplier"]))
 	chk("rising damage 0.3 / 0.34 / 0.4 / 0.44 / 0.72", mults == [0.3, 0.34, 0.4, 0.44, 0.72])
-	chk("hits 1 to 4 parry and dodge, the leap dodge only", hits.slice(0, 4).all(func(h: Variant) -> bool: return bool((h as Dictionary)["canParry"]) and bool((h as Dictionary)["canDodge"])) \
-			and not bool((hits[4] as Dictionary)["canParry"]) and bool((hits[4] as Dictionary)["canDodge"]))
+	chk("all five cuts parry and dodge", hits.all(func(h: Variant) -> bool: return bool((h as Dictionary)["canParry"]) and bool((h as Dictionary)["canDodge"])))
 	var gaps: Array[int] = []
 	for i: int in range(1, 5): gaps.append(int((hits[i] as Dictionary)["impactTimeMs"]) - int((hits[i - 1] as Dictionary)["impactTimeMs"]))
 	chk("at least 0.45 s between impacts", gaps.all(func(g: int) -> bool: return g >= 450))

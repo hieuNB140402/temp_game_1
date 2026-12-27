@@ -62,7 +62,7 @@ func _row(o: Dictionary, online: bool) -> PanelContainer:
 	hb.add_child(vb)
 	var amount := Label.new()
 	amount.name = "Amount"
-	amount.text = "+%s" % UiKit.fmt_int(int(o["amount"]))
+	amount.text = "+%s" % UiKit.fmt_short(int(o["amount"]))
 	UiKit.style_label(amount, 38, ShopStyle.VIOLET_LIGHT if cur == "goldenKeys" else UiKit.GOLD, 7)
 	vb.add_child(amount)
 	var b: ShopButton = ShopButton.new().setup("", "ad", "%d/%d" % [int(o["used"]), int(o["limit"])] if online else "OFFLINE", "gold", 38)

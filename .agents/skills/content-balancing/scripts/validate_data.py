@@ -185,6 +185,10 @@ def validate(data_dir: Path, assets_dir: Path | None) -> List[str]:
             for idx, hit in enumerate(atk.get("hits", [])):
                 hctx = f"{actx}.hit[{idx}]"
                 check_keys(hit, ["telegraphCueMs", "impactTimeMs", "damageMultiplier", "canParry", "canDodge"], hctx, errors)
+                if hit.get("kind") not in ("at", "roar", "grab", "breath", "below", "field", "silver"):
+                    errors.append(f"[{hctx}] kind must say what the blow is: at (it comes at the hero), roar, grab, breath, below, field or silver (spec 01, 'What can be parried')")
+                elif hit.get("canParry") is not (hit["kind"] == "at"):
+                    errors.append(f"[{hctx}] a blow of the kind '{hit['kind']}' has canParry {str(hit['kind'] == 'at').lower()}: only what comes at the hero can be parried")
                 if hit.get("canDodge") is not True:
                     errors.append(f"[{hctx}] canDodge must be true: every blow can be dodged (only a mode's own rule seals the dodge)")
                 if not isinstance(hit.get("rend", False), bool):

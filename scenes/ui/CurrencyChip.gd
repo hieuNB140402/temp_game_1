@@ -5,7 +5,6 @@ extends PanelContainer
 
 var value_label: Label
 var plus_badge: Control
-var short: bool = false   # 1.2M instead of 1,234,567 (the top bar)
 
 
 func setup(icon_control: Control, value_color: Color, plus: bool = false) -> CurrencyChip:
@@ -32,4 +31,4 @@ func set_value(txt: String) -> void:
 	value_label.text = txt
 
 
-func show_amount(n: int) -> void: set_value(UiKit.fmt_short(n) if short else UiKit.fmt_int(n))
+func show_amount(n: int) -> void: set_value(UiKit.fmt_short(n))

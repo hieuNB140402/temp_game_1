@@ -95,6 +95,7 @@ func test_data() -> void:
 	var pts: Dictionary = rig.get("fx_points", {}) as Dictionary
 	var mults: Array = []
 	var both: bool = true
+	var parry: Array = []
 	var slow: bool = true
 	var clips_ok: bool = true
 	var sheets_ok: bool = true
@@ -104,7 +105,7 @@ func test_data() -> void:
 		for h: Variant in (a as Dictionary)["hits"]:
 			var hit: Dictionary = h as Dictionary
 			mults.append(float(hit["damageMultiplier"]))
-			both = both and bool(hit["canParry"]) and bool(hit["canDodge"])
+			both = both and bool(hit["canDodge"]); parry.append(bool(hit["canParry"]))
 			slow = slow and int(hit["impactTimeMs"]) - before >= (900 if before == 0 else 600)
 			before = int(hit["impactTimeMs"])
 			clips_ok = clips_ok and (anims.get(str(hit.get("clip", "")), {}) as Dictionary).has("hit")
@@ -113,7 +114,8 @@ func test_data() -> void:
 				if fx.has("id"): sheets_ok = sheets_ok and FileAccess.file_exists(str(fx["id"]) + "/sheet.json")
 				if fx.has("at"): points_ok = points_ok and (str(fx["at"]).begins_with("hero_") or str(fx["at"]) == "base" or pts.has(str(fx["at"])))
 	chk("multipliers 0.7 + 0.9, 0.7 + 0.9, 0.55 + 0.55 + 1.0 %s" % str(mults), mults == [0.7, 0.9, 0.7, 0.9, 0.55, 0.55, 1.0])
-	chk("every hit can be parried and dodged", both)
+	chk("every hit can be dodged", both)
+	chk("the water out of the well under him can only be dodged, the rest parried too", parry == [true, true, true, true, true, true, false])
 	chk("no first blow before 0.9 s, 0.6 s and more between two", slow)
 	chk("every clip has a hit time", clips_ok)
 	chk("every effect sheet and rig point exists", sheets_ok and points_ok)
@@ -157,9 +159,10 @@ func test_pools() -> void:
 func test_turns() -> void:
 	var r: Array
 	for id: String in [SIP, ROPE, WELL]:
-		for how: String in ["PARRY", "DODGE"]:
+		for how: String in ["DODGE"] if id == WELL else ["PARRY", "DODGE"]:
 			r = turn(id, [how])
 			chk("%s can be answered with %s (%s)" % [id, how, str(r[0])], (r[0] as Array).size() == (3 if id == WELL else 2) and int(r[1]) == 0)
+		if id == WELL: chk("%s: parries alone do not hold it" % id, int(turn(id, ["PARRY"])[1]) > 0)
 		chk("%s hurts when nothing is done" % id, int(turn(id, ["NONE"])[1]) > 0)
 
 

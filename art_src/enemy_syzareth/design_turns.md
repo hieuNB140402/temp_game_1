@@ -7,7 +7,7 @@ Bản đầu: PLAN Task 20.72. **Làm lại toàn bộ: Task 20.75**, duyệt t�
 
 - Nguồn: `source/redraw_2026_12_25/owner_128.png` (ảnh gốc, vốn đã là pixel art 128 x 128, hình 108 x 121). `clean.py` cắt còn **124 x 124** (không thu nhỏ), dọn nền trắng sót, gom còn 28 màu: `syzareth_124.png`, bản được duyệt.
 - `rig/tools/twin.py` đặt nó lên khung 128 thành `source/total.png` (Toàn Thực) và tô lại thành `source/twin.png` (Song Thực): bên hero vàng, bên kia bạc, lửa bên bạc là ánh trăng, sọ luôn màu xương. Chỉ đổi màu, không dời điểm ảnh nào.
-- Lưới 128, G 4, một điểm ảnh 3,84 pt trên màn hình, cao như trước. `snap` vẽ cả người trên một lưới dù bộ phận xoay.
+- Lưới 128, G 4, một điểm ảnh 3,84 pt trên màn hình, cao như trước. Năm loại sheet gắn trên người (`splash`, `leak`, `crown`, `shell`, `parting`) vẽ từ trước cho điểm ảnh 2, nên trong `META` của `syzareth_states.py` phải ghi `cell: 2`, nếu không chúng to gấp đôi và bị xén ở mép khung (Task 20.192); `parting` còn có `free`: vẽ ngoài khung. `snap` vẽ cả người trên một lưới dù bộ phận xoay.
 - 35 bộ phận, cùng đường cắt và cùng khớp cho cả hai dạng (`rig/tools/cut_parts.py`): `forms` trong rig.json, `form` trong clip `awaken` (`RigForm.wear`). Bộ ảnh thứ hai ở `rig/twin/`, nạp cùng trận (`FxWarm.enemy`).
 - `corona`: vầng nhật thực sau đầu, con của `head`; phần bị đầu che được vẽ bù thành đĩa trọn (`whole_disc`).
 - Hai ảnh đầu tiên (lưới 256) ở `source/v1_256/`. Từ chúng chỉ còn dùng cái sọ khổng lồ của Đêm Khép Cánh (`source/skull_256/`), vì mặt mới chỉ rộng 10 điểm ảnh, phóng lên là vỡ khối.

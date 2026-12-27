@@ -84,7 +84,7 @@ func _status(hero: Dictionary, hid: String, open: bool, soon: bool) -> Control:
 		UiKit.style_label(l, 30, Color(0.72, 0.72, 0.8), 5)
 		hb.add_child(l)
 		return plate
-	var b: ShopButton = ShopButton.new().setup("", "gem", UiKit.fmt_int(HeroUnlock.cost(hero)), "play", 38)
+	var b: ShopButton = ShopButton.new().setup("", "gem", UiKit.fmt_short(HeroUnlock.cost(hero), true), "play", 38)
 	b.custom_minimum_size.y = 116.0
 	b.name = "BuyBtn_%s" % hid
 	b.disabled = not HeroUnlock.can_buy(hero)

@@ -31,7 +31,7 @@ static func telegraph(hud: BattleHUD, can_parry: bool, time_to_impact_ms: int) -
 	if HazardFx.is_hazard(hud.fsm):
 		var k: String = HazardFx.kind(hud)   # a Treasure Hunt trap ("fire" / "blade") or Infernal Ground ("")
 		HazardFx.warn(hud, float(time_to_impact_ms) / 1000.0)
-		VfxKit.later(hud, float(time_to_impact_ms) / 1000.0, func() -> void: HazardFx.erupt(hud, k))
+		VfxKit.later(hud, float(time_to_impact_ms) / 1000.0, func() -> void: HazardFx.erupt(hud, k), false)   # on the fight's own clock: the teaching fight halts before the blow
 		_banner(hud, {"blade": "BLADE TRAP!", "fire": "FIRE TRAP!"}.get(k, "THE GROUND BURNS!") as String, DODGE, false)
 		point(hud, "DODGE")
 		return

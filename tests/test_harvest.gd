@@ -164,7 +164,7 @@ func _quests() -> void:
 		pop.call("_claim_quest", q)
 		await _follow("milestone " + str(q["id"]), [str(q["currency"])], was)
 	var wallet: Dictionary = pop.get("_wallet") as Dictionary
-	for cur: String in wallet: _check(_digits((wallet[cur] as CostChip).value_label.text) == _have(cur), "QUESTS shows the save's " + cur)
+	for cur: String in wallet: _check((wallet[cur] as CostChip).value_label.text == UiKit.fmt_short(_have(cur)), "QUESTS shows the save's " + cur)
 	pop.visible = false
 
 

@@ -107,7 +107,7 @@ func test_data() -> void:
 				if fx.has("id"): sheets_ok = sheets_ok and FileAccess.file_exists(str(fx["id"]) + "/sheet.json")
 				if fx.has("at"): points_ok = points_ok and (str(fx["at"]).begins_with("hero_") or pts.has(str(fx["at"])))
 	chk("multipliers 0.5 + 0.7, 1.1, 0.4 + 0.4 + 1.0 %s" % str(mults), mults == [0.5, 0.7, 1.1, 0.4, 0.4, 1.0])
-	chk("the armour that shuts and the last chop can only be dodged", parry == [true, true, false, true, true, false])
+	chk("the armour that shuts on him can only be dodged, the rest parried too", parry == [true, true, false, true, true, true])
 	chk("every clip has a hit time, every hit can be dodged", clips_ok)
 	chk("every effect sheet and rig point exists", sheets_ok and points_ok)
 	var raw: String = JSON.stringify(rig) + JSON.stringify(e) + FileAccess.get_file_as_string("res://data/karma_fx.json")   # there: how it comes in
@@ -163,7 +163,7 @@ func test_turns() -> void:
 	chk("and cannot be parried", int(turn(FITTING, ["PARRY"])[1]) > 0)
 	r = turn(FILLED, ["PARRY", "DODGE", "DODGE"])
 	chk("two cuts parried or dodged, the chop dodged (%s)" % str(r[0]), (r[0] as Array).size() == 3 and int(r[1]) == 0)
-	chk("the chop cannot be parried", int(turn(FILLED, ["PARRY"])[1]) > 0)
+	chk("the chop can be parried too", int(turn(FILLED, ["PARRY"])[1]) == 0)
 	var one: int = int(turn(FITTING, ["NONE"])[1])
 	var all: int = int(turn(FILLED, ["NONE"])[1])
 	chk("undefended, the last move hurts the most (%d > %d)" % [all, one], one > 0 and all > one)

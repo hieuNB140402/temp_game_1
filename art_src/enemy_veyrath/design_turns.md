@@ -169,6 +169,11 @@ Veyrath không gây ra Nhật Thực (`docs/story/canon.md`), nên chiêu này k
 - `night.py`: `night_knot` (khối linh hồn viên ngọc ném, thay mặt trời nhỏ), `night_souls` (nhát cuối linh hồn văng ra), `night_burst` (linh hồn bắn tứ phía).
 - Chủ dự án không nhận: đôi cánh vẽ mới, dù chi tiết ("muốn đôi cánh gốc được phóng to"); và hai đôi cánh cùng lúc. Demo ở `build/demo/veyrath_story/`.
 
+## Ra sân, sửa nhịp (Task 20.194, 2026-12-27): 3,6 giây
+Thay phần đáp và gầm của mục dưới, bố cục giữ nguyên. Chủ dự án: đáp nhanh và lực hơn, chờ một chút mới gầm.
+- Bật cao thêm một chút (1,47), cắm xuống trong 0,07 s, chạm đất ở 1,56 như cũ; sụp sâu, ngẩng nhìn hero, thở một nhịp, gầm ở 2,38. `WAIT = 0.5` trong `veyrath_enter.py` là độ dài nhịp chờ: đổi nó thì phải đổi `t` của `hunt_roar_*` (gầm trừ 0,02) và `delayMs` của `veyrath_enter_roar` (gầm trừ 250 ms).
+- `hunt_land_*` vẽ lại: phiến đá cao hơn, vết nứt dài nằm tới lúc gầm. Tiếng đáp riêng `enter_land.wav`: `synth_veyrath_enter.py <thư mục> land` (chạm ở 0,15 s trong file).
+
 ## Ra sân (Task 20.149, 2026-12-25): Săn mồi trên không, 3,1 giây
 Một linh hồn chạy ngang trời; hắn bổ nhào từ góc phải (0,26 s), đớp gọn (0,56), lượn một vòng, rơi xuống (1,56), lấy hơi rồi gầm (1,88, khoảng 0,8 s), sóng khói rách có gai tỏa ra mọi phía.
 - `rig/tools/veyrath_enter.py` (mọi mốc giờ, đường bay), `fx/hunt.py` (sheet `hunt_*`), `tools/audio/synth_veyrath_enter.py` (`enter_roar.wav`).

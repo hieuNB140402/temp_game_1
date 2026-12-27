@@ -110,7 +110,7 @@ func test_data() -> void:
 				if fx.has("shake") and float(fx["t"]) > 0.1: falls = false
 				if fx.has("at"): ok_all[2] = ok_all[2] and (str(fx["at"]).begins_with("hero_") or pts.has(str(fx["at"])))
 	chk("multipliers 0.5 + 0.7, 1.1, 0.4 + 0.4 + 1.0", mults == [0.5, 0.7, 1.1, 0.4, 0.4, 1.0])
-	chk("the undertow and the wall of water can only be dodged, the rest parried too", parry == [true, true, false, true, true, false])
+	chk("every wave comes at the hero, so each can be parried", parry == [true, true, true, true, true, true])
 	chk("every hit has a clip with a hit time and can be dodged", ok_all[0])
 	chk("the water comes down as the HP goes, not after it", falls)
 	chk("every effect sheet and rig point exists", ok_all[1] and ok_all[2])
@@ -160,7 +160,7 @@ func test_turns() -> void:
 	var r: Array = turn(FALL, ["NONE"])
 	var fall: int = int(r[1])
 	chk("the wave falls on the hero (%d)" % fall, fall > 0)
-	chk("a parry does not stop it", int(turn(FALL, ["PARRY"])[1]) > 0)
+	chk("a parry stops it", int(turn(FALL, ["PARRY"])[1]) == 0)
 	r = turn(FALL, ["DODGE"])
 	chk("a dodge does", _all(r, 1, "DODGE") and int(r[1]) == 0)
 	r = turn(VERSE, ["PARRY"])
@@ -171,7 +171,7 @@ func test_turns() -> void:
 	chk("the moontide's three hits hurt most (%d)" % int(r[1]), int(r[1]) > fall)
 	r = turn(ECLIPSE, ["PARRY", "PARRY", "DODGE"])
 	chk("two waves parried, the wall dodged: no damage (%s)" % str(r[0]), (r[0] as Array).size() == 3 and int(r[1]) == 0)
-	chk("the wall cannot be parried", int(turn(ECLIPSE, ["PARRY"])[1]) > 0)
+	chk("the wall can be parried too", int(turn(ECLIPSE, ["PARRY"])[1]) == 0)
 
 
 ## A real battle scene: he glides a little and comes home; a parry takes the wave away at once and leaves the moon behind him; a Break puts it out.

@@ -82,8 +82,8 @@ static func pick(ov: ExpeditionOverlay, i: int) -> void:
 	var heal: int = mini(max_hp - hp, maxi(1, roundi(float(max_hp) * float(p.get("healPct", 0.35)))))
 	cards.append({"id": "br_rest", "name": "Rest", "rarity": "REST", "icon": "heart", "big": "+%d%% HP" % roundi(float(p.get("healPct", 0.35)) * 100.0), "sub": "%d → %d" % [hp, hp + heal], "note": "Ailments cleared",
 		"desc": Loc.t("Heal %d%% of Max HP (%d → %d) and shake off your ailments.") % [roundi(float(p.get("healPct", 0.35)) * 100.0), hp, hp + heal]})
-	var sp: Dictionary = {"id": "br_spoils", "name": "Spoils", "rarity": "SPOILS", "icon": "coin", "big": "+%s" % UiKit.fmt_int(r.spoils_gold(i)), "sub": Loc.t("Gold"), "note": "Paid when you clear the rush",
-		"desc": Loc.t("+%d Gold into the pot, paid when you clear the rush.") % r.spoils_gold(i)}
+	var sp: Dictionary = {"id": "br_spoils", "name": "Spoils", "rarity": "SPOILS", "icon": "coin", "big": "+%s" % UiKit.fmt_short(r.spoils_gold(i)), "sub": Loc.t("Gold"), "note": "Paid when you clear the rush",
+		"desc": Loc.t("+%s Gold into the pot, paid when you clear the rush.") % UiKit.fmt_short(r.spoils_gold(i))}
 	if not r.claimable: sp["locked"] = "Weekly reward already claimed: no spoils left to take."
 	cards.append(sp)
 	ov._sheet.open(Loc.t("BOSS %d DOWN: CHOOSE ONE") % (i + 1), cards, false, ov._is_online(), true, "", Callable(), true)
@@ -105,7 +105,7 @@ static func on_pick(ov: ExpeditionOverlay, id: String) -> void:
 		var before: Dictionary = em.call("bag_totals")
 		var g: int = r.take_spoils(i)
 		ov._fly_loot(before, em.call("bag_totals"), 0)   # from the fallen boss, still there
-		_float(ov, Loc.t("+%d GOLD") % g, GOLD)
+		_float(ov, Loc.t("+%s GOLD") % UiKit.fmt_short(g), GOLD)
 	VfxKit.later(ov, 1.0, func() -> void: ov._step_to_next_node())
 
 

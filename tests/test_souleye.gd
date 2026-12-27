@@ -93,6 +93,7 @@ func test_data() -> void:
 	var hits: Array = a.get("hits", [])
 	chk("four hits", hits.size() == 4)
 	chk("multipliers 0.3 0.32 0.38 0.65", hits.map(func(h: Variant) -> float: return float((h as Dictionary)["damageMultiplier"])) == [0.3, 0.32, 0.38, 0.65])
+	chk("the squeeze after it is dodge only too", not bool(hits[3]["canParry"]) and bool(hits[3]["canDodge"]))
 	chk("the chain is dodge only", not bool(hits[2]["canParry"]) and bool(hits[2]["canDodge"]) and bool(hits[2]["bind"]) and bool(hits[2]["breakOnPerfectDodge"]))
 	chk("the burst drains 35%", is_equal_approx(float(hits[3]["drain"]), 0.35))
 	chk("hit timings chain the clips", hits.map(func(h: Variant) -> int: return int((h as Dictionary)["impactTimeMs"])) == [900, 1590, 2560, 3560])
@@ -176,5 +177,5 @@ func test_parry_burst() -> void:
 	fresh()
 	fsm.enemy_hp = 200
 	var o: Dictionary = turn(["NONE", "NONE", "NONE", "PARRY"])
-	chk("bound, the burst can still be parried", (o["results"] as Array) == ["PARRY"])
-	chk("a parried burst heals nothing", fsm.enemy_hp <= 200 and not events.any(func(e: String) -> bool: return e.begins_with("souleye_drain")))
+	chk("bound, a parry does not hold the burst: it squeezes him", not (o["results"] as Array).any(func(x: Variant) -> bool: return str(x).ends_with("PARRY")))
+	chk("so it drains him", events.any(func(e: String) -> bool: return e.begins_with("souleye_drain")))

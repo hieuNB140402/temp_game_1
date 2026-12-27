@@ -38,7 +38,7 @@ static func make(pay: Dictionary, items: Array, width: float, height: float = IN
 			if fit > side: side = fit; per = across
 	var tiles: Array[Control] = []
 	for k: String in ORDER:
-		if int(pay.get(k, 0)) > 0: tiles.append(_tile(UiKit.currency_icon(k, _art(side, 0.64)), "+" + UiKit.fmt_int(int(pay[k])), UiKit.CREAM, side, k))
+		if int(pay.get(k, 0)) > 0: tiles.append(_tile(UiKit.currency_icon(k, _art(side, 0.64)), "+" + UiKit.fmt_short(int(pay[k])), UiKit.CREAM, side, k))
 	for it: Variant in items: tiles.append(box._item(it, side))
 	var row: HBoxContainer = null
 	for i: int in tiles.size():
@@ -65,7 +65,7 @@ static func lost_row(lost: Dictionary) -> HBoxContainer:
 	for k: String in ORDER:
 		if int(lost.get(k, 0)) <= 0: continue
 		var chip: CostChip = CostChip.new().setup(k, int(lost[k]), 30, true)
-		chip.value_label.text = "-" + UiKit.fmt_int(int(lost[k]))
+		chip.value_label.text = "-" + UiKit.fmt_short(int(lost[k]))
 		row.add_child(chip)
 	return row
 
@@ -107,7 +107,7 @@ func _item(it: Variant, side: float) -> Control:
 			var row := HBoxContainer.new()
 			row.alignment = BoxContainer.ALIGNMENT_CENTER
 			row.add_child(UiKit.currency_icon("hellEmber", 34 if side >= SMALL else 26))
-			row.add_child(ArchiveArt.text("+%d" % ember, 32, UiKit.CREAM))
+			row.add_child(ArchiveArt.text("+%s" % UiKit.fmt_short(ember), 32, UiKit.CREAM))
 			t.add_child(row)
 		t.mouse_filter = Control.MOUSE_FILTER_STOP
 		t.gui_input.connect(func(e: InputEvent) -> void: if e is InputEventMouseButton and (e as InputEventMouseButton).pressed: _tell(str(d.get("name", ""))))

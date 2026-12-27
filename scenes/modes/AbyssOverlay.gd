@@ -31,7 +31,7 @@ static func on_floor_won(ov: ExpeditionOverlay, before: Dictionary) -> void:
 
 static func _first_clear_text(fc: Dictionary) -> String:
 	var parts: Array[String] = []
-	if int(fc.get("gems", 0)) > 0: parts.append(Loc.t("+%d GEMS") % int(fc["gems"]))
+	if int(fc.get("gems", 0)) > 0: parts.append(Loc.t("+%s GEMS") % UiKit.fmt_short(int(fc["gems"])))
 	if int(fc.get("goldenKeys", 0)) > 0: parts.append(Loc.t("+%d SPECIAL KEY") % int(fc["goldenKeys"]))
 	if fc.has("relicId"): parts.append(Loc.t("RELIC: %s") % Loc.up(str(RelicVault.def(str(fc["relicId"])).get("name", ""))))
 	return "  •  ".join(parts)

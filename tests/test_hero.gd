@@ -223,7 +223,7 @@ func test_picker() -> void:
 	var row: Control = dlg.find_child("Hero_%s" % HELL, true, false) as Control
 	var unlock: SlateButton = row.find_child("UnlockBtn", true, false) as SlateButton
 	chk("a locked hero cannot be picked: his card takes no tap", (row as HeroCard).tap == null and row.find_child("ChooseBtn", true, false) == null)
-	chk("his card has UNLOCK with the price, shut with too few Gems, and FREE TRIAL", unlock.disabled and row.find_children("*", "CostChip", true, false).size() == 1 and (row.find_children("*", "CostChip", true, false)[0] as CostChip).value_label.text == UiKit.fmt_int(cost) and not (row.find_child("TrialBtn", true, false) as SlateButton).disabled)
+	chk("his card has UNLOCK with the price, shut with too few Gems, and FREE TRIAL", unlock.disabled and row.find_children("*", "CostChip", true, false).size() == 1 and (row.find_children("*", "CostChip", true, false)[0] as CostChip).value_label.text == UiKit.fmt_short(cost, true) and not (row.find_child("TrialBtn", true, false) as SlateButton).disabled)
 	sm.call("add_currency", "gems", cost)
 	await _wait(4)
 	chk("Gems got while the list is open open UNLOCK at once", not (dlg.find_child("Hero_%s" % HELL, true, false).find_child("UnlockBtn", true, false) as SlateButton).disabled)

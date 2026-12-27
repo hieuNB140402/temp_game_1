@@ -21,7 +21,7 @@
           "phase": 1,
           "weight": 22,
           "hits": [
-            {"telegraphCueMs": 620, "impactTimeMs": 1400, "damageMultiplier": 1.4, "canParry": false, "canDodge": true, "statusEffect": null, "clip": "atk_cleave", "rend": true, "approach": "march", "early": true, "march": [[-1.58, 0.0], [-1.46, 0.1], [-1.3, 0.34], [-1.18, 0.42], [-1.02, 0.7], [-0.92, 0.77], [-0.76, 1.0]], "fx": [{"id": "res://assets/sprites/vfx/enemy_malvok/heavy_step", "at": "sole", "t": -1.3, "px": 3.31}, {"shake": [3, 0.1], "t": -1.3}, {"id": "res://assets/sprites/vfx/enemy_malvok/heavy_step", "at": "sole_back", "t": -1.03, "px": 3.31}, {"shake": [3, 0.1], "t": -1.03}, {"id": "res://assets/sprites/vfx/enemy_malvok/heavy_step", "at": "sole", "t": -0.76, "px": 3.31}, {"shake": [4, 0.12], "t": -0.76}, {"flare": "ffd9a0", "at": "tip", "t": -0.3, "size": 70}, {"id": "res://assets/sprites/vfx/enemy_malvok/cleave_arc", "at": "knee", "t": -0.145, "px": 4.96}, {"id": "res://assets/sprites/vfx/enemy_malvok/cleave_burst", "at": "tip", "t": 0.0, "px": 4.96, "stays": true}, {"shake": [14, 0.26], "stop": 0.05}]}
+            {"telegraphCueMs": 620, "impactTimeMs": 1400, "damageMultiplier": 1.4, "canParry": true, "kind": "at", "canDodge": true, "statusEffect": null, "clip": "atk_cleave", "rend": true, "approach": "march", "early": true, "march": [[-1.58, 0.0], [-1.46, 0.1], [-1.3, 0.34], [-1.18, 0.42], [-1.02, 0.7], [-0.92, 0.77], [-0.76, 1.0]], "fx": [{"id": "res://assets/sprites/vfx/enemy_malvok/heavy_step", "at": "sole", "t": -1.3, "px": 3.31}, {"shake": [3, 0.1], "t": -1.3}, {"id": "res://assets/sprites/vfx/enemy_malvok/heavy_step", "at": "sole_back", "t": -1.03, "px": 3.31}, {"shake": [3, 0.1], "t": -1.03}, {"id": "res://assets/sprites/vfx/enemy_malvok/heavy_step", "at": "sole", "t": -0.76, "px": 3.31}, {"shake": [4, 0.12], "t": -0.76}, {"flare": "ffd9a0", "at": "tip", "t": -0.3, "size": 70}, {"id": "res://assets/sprites/vfx/enemy_malvok/cleave_arc", "at": "knee", "t": -0.145, "px": 4.96}, {"id": "res://assets/sprites/vfx/enemy_malvok/cleave_burst", "at": "tip", "t": 0.0, "px": 4.96, "stays": true}, {"shake": [14, 0.26], "stop": 0.05}]}
           ]
         },
         {
@@ -31,7 +31,7 @@
           "weight": 20,
           "reach": 190,
           "hits": [
-            {"telegraphCueMs": 380, "impactTimeMs": 820, "damageMultiplier": 0.8, "canParry": true, "canDodge": true, "statusEffect": null, "clip": "atk_claw", "approach": "march", "early": true, "march": [[-1.12, 0.0], [-1.0, 0.12], [-0.86, 0.45], [-0.76, 0.53], [-0.6, 0.92], [-0.48, 1.0]], "fx": [{"id": "res://assets/sprites/vfx/enemy_malvok/heavy_step", "at": "sole", "t": -0.86, "px": 3.31}, {"shake": [3, 0.1], "t": -0.86}, {"id": "res://assets/sprites/vfx/enemy_malvok/heavy_step", "at": "sole_back", "t": -0.6, "px": 3.31}, {"shake": [3, 0.1], "t": -0.6}, {"id": "res://assets/sprites/vfx/enemy_malvok/heavy_step", "at": "sole", "t": -0.36, "px": 3.31}, {"shake": [3, 0.1], "t": -0.36}, {"id": "res://assets/sprites/vfx/enemy_malvok/claw_rake", "at": "knee", "t": -0.135, "px": 4.96}, {"id": "res://assets/sprites/vfx/enemy_malvok/claw_out", "at": "hero_chest", "t": 0.0, "px": 4.96, "on": "HIT"}, {"shake": [7, 0.16]}]}
+            {"telegraphCueMs": 380, "impactTimeMs": 820, "damageMultiplier": 0.8, "canParry": true, "kind": "at", "canDodge": true, "statusEffect": null, "clip": "atk_claw", "approach": "march", "early": true, "march": [[-1.12, 0.0], [-1.0, 0.12], [-0.86, 0.45], [-0.76, 0.53], [-0.6, 0.92], [-0.48, 1.0]], "fx": [{"id": "res://assets/sprites/vfx/enemy_malvok/heavy_step", "at": "sole", "t": -0.86, "px": 3.31}, {"shake": [3, 0.1], "t": -0.86}, {"id": "res://assets/sprites/vfx/enemy_malvok/heavy_step", "at": "sole_back", "t": -0.6, "px": 3.31}, {"shake": [3, 0.1], "t": -0.6}, {"id": "res://assets/sprites/vfx/enemy_malvok/heavy_step", "at": "sole", "t": -0.36, "px": 3.31}, {"shake": [3, 0.1], "t": -0.36}, {"id": "res://assets/sprites/vfx/enemy_malvok/claw_rake", "at": "knee", "t": -0.135, "px": 4.96}, {"id": "res://assets/sprites/vfx/enemy_malvok/claw_out", "at": "hero_chest", "t": 0.0, "px": 4.96, "on": "HIT"}, {"shake": [7, 0.16]}]}
           ]
         },
         {
@@ -41,9 +41,9 @@
           "weight": 22,
           "reach": 190,
           "hits": [
-            {"telegraphCueMs": 520, "impactTimeMs": 1100, "damageMultiplier": 0.6, "canParry": true, "canDodge": true, "statusEffect": null, "clip": "atk_ripper_1", "approach": "march", "early": true, "march": [[-1.36, 0.0], [-1.22, 0.12], [-1.04, 0.45], [-0.92, 0.53], [-0.72, 0.92], [-0.58, 1.0]], "fx": [{"id": "res://assets/sprites/vfx/enemy_malvok/heavy_step", "at": "sole", "t": -1.04, "px": 3.31}, {"shake": [3, 0.1], "t": -1.04}, {"id": "res://assets/sprites/vfx/enemy_malvok/heavy_step", "at": "sole_back", "t": -0.72, "px": 3.31}, {"shake": [3, 0.1], "t": -0.72}, {"id": "res://assets/sprites/vfx/enemy_malvok/heavy_step", "at": "sole", "t": -0.45999999999999996, "px": 3.31}, {"shake": [3, 0.1], "t": -0.45999999999999996}, {"id": "res://assets/sprites/vfx/enemy_malvok/claw_rake", "at": "knee", "t": -0.135, "px": 4.96}, {"id": "res://assets/sprites/vfx/enemy_malvok/claw_out", "at": "hero_chest", "t": 0.0, "px": 4.96, "on": "HIT"}, {"shake": [7, 0.16]}]},
-            {"telegraphCueMs": 1480, "impactTimeMs": 2060, "damageMultiplier": 0.7, "canParry": true, "canDodge": true, "statusEffect": null, "clip": "atk_ripper_2", "rend": true, "fx": [{"id": "res://assets/sprites/vfx/enemy_malvok/heavy_step", "at": "sole", "t": 0.0, "px": 3.31}, {"id": "res://assets/sprites/vfx/enemy_malvok/rip_arc", "at": "knee", "t": -0.135, "px": 4.96}, {"id": "res://assets/sprites/vfx/enemy_malvok/chain_out", "at": "hero_ground", "t": 0.0, "px": 4.96, "on": "HIT"}, {"shake": [8, 0.18]}]},
-            {"telegraphCueMs": 2400, "impactTimeMs": 3080, "damageMultiplier": 0.95, "canParry": false, "canDodge": true, "statusEffect": null, "clip": "atk_ripper_3", "fx": [{"id": "res://assets/sprites/vfx/enemy_malvok/heavy_step", "at": "sole", "t": -0.18, "px": 3.31}, {"id": "res://assets/sprites/vfx/enemy_malvok/fall_arc", "at": "knee", "t": -0.145, "px": 4.96}, {"id": "res://assets/sprites/vfx/enemy_malvok/cleave_burst", "at": "tip", "t": 0.03, "px": 4.96, "stays": true}, {"shake": [12, 0.24], "stop": 0.04}]}
+            {"telegraphCueMs": 520, "impactTimeMs": 1100, "damageMultiplier": 0.6, "canParry": true, "kind": "at", "canDodge": true, "statusEffect": null, "clip": "atk_ripper_1", "approach": "march", "early": true, "march": [[-1.36, 0.0], [-1.22, 0.12], [-1.04, 0.45], [-0.92, 0.53], [-0.72, 0.92], [-0.58, 1.0]], "fx": [{"id": "res://assets/sprites/vfx/enemy_malvok/heavy_step", "at": "sole", "t": -1.04, "px": 3.31}, {"shake": [3, 0.1], "t": -1.04}, {"id": "res://assets/sprites/vfx/enemy_malvok/heavy_step", "at": "sole_back", "t": -0.72, "px": 3.31}, {"shake": [3, 0.1], "t": -0.72}, {"id": "res://assets/sprites/vfx/enemy_malvok/heavy_step", "at": "sole", "t": -0.45999999999999996, "px": 3.31}, {"shake": [3, 0.1], "t": -0.45999999999999996}, {"id": "res://assets/sprites/vfx/enemy_malvok/claw_rake", "at": "knee", "t": -0.135, "px": 4.96}, {"id": "res://assets/sprites/vfx/enemy_malvok/claw_out", "at": "hero_chest", "t": 0.0, "px": 4.96, "on": "HIT"}, {"shake": [7, 0.16]}]},
+            {"telegraphCueMs": 1480, "impactTimeMs": 2060, "damageMultiplier": 0.7, "canParry": true, "kind": "at", "canDodge": true, "statusEffect": null, "clip": "atk_ripper_2", "rend": true, "fx": [{"id": "res://assets/sprites/vfx/enemy_malvok/heavy_step", "at": "sole", "t": 0.0, "px": 3.31}, {"id": "res://assets/sprites/vfx/enemy_malvok/rip_arc", "at": "knee", "t": -0.135, "px": 4.96}, {"id": "res://assets/sprites/vfx/enemy_malvok/chain_out", "at": "hero_ground", "t": 0.0, "px": 4.96, "on": "HIT"}, {"shake": [8, 0.18]}]},
+            {"telegraphCueMs": 2400, "impactTimeMs": 3080, "damageMultiplier": 0.95, "canParry": true, "kind": "at", "canDodge": true, "statusEffect": null, "clip": "atk_ripper_3", "fx": [{"id": "res://assets/sprites/vfx/enemy_malvok/heavy_step", "at": "sole", "t": -0.18, "px": 3.31}, {"id": "res://assets/sprites/vfx/enemy_malvok/fall_arc", "at": "knee", "t": -0.145, "px": 4.96}, {"id": "res://assets/sprites/vfx/enemy_malvok/cleave_burst", "at": "tip", "t": 0.03, "px": 4.96, "stays": true}, {"shake": [12, 0.24], "stop": 0.04}]}
           ]
         },
         {
@@ -55,7 +55,7 @@
           "weight": 14,
           "approach": "dash",
           "hits": [
-            {"telegraphCueMs": 700, "impactTimeMs": 1600, "damageMultiplier": 1.15, "canParry": true, "canDodge": true, "statusEffect": null, "clip": "atk_dash", "rend": true, "approach": "march", "march": [[-0.2, 0.0], [-0.15, 0.09], [-0.1, 0.34], [-0.05, 0.7], [0.0, 1.0]], "fx": [{"flare": "ffd9a0", "at": "tip", "t": -0.38, "size": 70}, {"ghosts": 4, "t": -0.16}, {"id": "res://assets/sprites/vfx/enemy_malvok/heavy_step", "at": "sole_back", "t": -0.18, "px": 3.31}, {"id": "res://assets/sprites/vfx/enemy_malvok/rush_wake", "at": "hero_ground", "t": -0.14, "px": 3.31, "dx": 230}, {"id": "res://assets/sprites/vfx/enemy_malvok/heavy_step", "at": "sole", "t": 0.0, "px": 3.31}, {"id": "res://assets/sprites/vfx/enemy_malvok/lunge_pierce", "at": "hero_ground", "t": -0.1, "px": 4.96, "dx": -82, "dy": -164}, {"id": "res://assets/sprites/vfx/enemy_malvok/key_back", "at": "hero_chest", "t": 0.0, "px": 4.96, "on": "HIT", "behind": true}, {"id": "res://assets/sprites/vfx/enemy_malvok/key_front", "at": "hero_chest", "t": 0.0, "px": 4.96, "on": "HIT"}, {"shake": [10, 0.2], "stop": 0.03, "t": 0.0}]}
+            {"telegraphCueMs": 700, "impactTimeMs": 1600, "damageMultiplier": 1.15, "canParry": true, "kind": "at", "canDodge": true, "statusEffect": null, "clip": "atk_dash", "rend": true, "approach": "march", "march": [[-0.2, 0.0], [-0.15, 0.09], [-0.1, 0.34], [-0.05, 0.7], [0.0, 1.0]], "fx": [{"flare": "ffd9a0", "at": "tip", "t": -0.38, "size": 70}, {"ghosts": 4, "t": -0.16}, {"id": "res://assets/sprites/vfx/enemy_malvok/heavy_step", "at": "sole_back", "t": -0.18, "px": 3.31}, {"id": "res://assets/sprites/vfx/enemy_malvok/rush_wake", "at": "hero_ground", "t": -0.14, "px": 3.31, "dx": 230}, {"id": "res://assets/sprites/vfx/enemy_malvok/heavy_step", "at": "sole", "t": 0.0, "px": 3.31}, {"id": "res://assets/sprites/vfx/enemy_malvok/lunge_pierce", "at": "hero_ground", "t": -0.1, "px": 4.96, "dx": -82, "dy": -164}, {"id": "res://assets/sprites/vfx/enemy_malvok/key_back", "at": "hero_chest", "t": 0.0, "px": 4.96, "on": "HIT", "behind": true}, {"id": "res://assets/sprites/vfx/enemy_malvok/key_front", "at": "hero_chest", "t": 0.0, "px": 4.96, "on": "HIT"}, {"shake": [10, 0.2], "stop": 0.03, "t": 0.0}]}
           ]
         },
         {
@@ -67,7 +67,7 @@
           "weight": 10,
           "approach": "dash",
           "hits": [
-            {"telegraphCueMs": 520, "impactTimeMs": 1900, "damageMultiplier": 1.15, "canParry": true, "canDodge": true, "statusEffect": null, "clip": "atk_dash_feint", "rend": true, "feintOffsetMs": 600, "approach": "march", "march": [[-0.6, 0.0], [-0.53, 0.1], [-0.2, 0.1], [-0.15, 0.18], [-0.1, 0.41], [-0.05, 0.73], [0.0, 1.0]], "fx": [{"id": "res://assets/sprites/vfx/enemy_malvok/heavy_step", "at": "sole", "t": -0.52, "px": 3.31}, {"shake": [4, 0.1], "t": -0.52}, {"flare": "ffd9a0", "at": "tip", "t": -0.38, "size": 70}, {"ghosts": 4, "t": -0.16}, {"id": "res://assets/sprites/vfx/enemy_malvok/heavy_step", "at": "sole_back", "t": -0.18, "px": 3.31}, {"id": "res://assets/sprites/vfx/enemy_malvok/rush_wake", "at": "hero_ground", "t": -0.14, "px": 3.31, "dx": 230}, {"id": "res://assets/sprites/vfx/enemy_malvok/heavy_step", "at": "sole", "t": 0.0, "px": 3.31}, {"id": "res://assets/sprites/vfx/enemy_malvok/lunge_pierce", "at": "hero_ground", "t": -0.1, "px": 4.96, "dx": -82, "dy": -164}, {"id": "res://assets/sprites/vfx/enemy_malvok/key_back", "at": "hero_chest", "t": 0.0, "px": 4.96, "on": "HIT", "behind": true}, {"id": "res://assets/sprites/vfx/enemy_malvok/key_front", "at": "hero_chest", "t": 0.0, "px": 4.96, "on": "HIT"}, {"shake": [10, 0.2], "stop": 0.03, "t": 0.0}]}
+            {"telegraphCueMs": 520, "impactTimeMs": 1900, "damageMultiplier": 1.15, "canParry": true, "kind": "at", "canDodge": true, "statusEffect": null, "clip": "atk_dash_feint", "rend": true, "feintOffsetMs": 600, "approach": "march", "march": [[-0.6, 0.0], [-0.53, 0.1], [-0.2, 0.1], [-0.15, 0.18], [-0.1, 0.41], [-0.05, 0.73], [0.0, 1.0]], "fx": [{"id": "res://assets/sprites/vfx/enemy_malvok/heavy_step", "at": "sole", "t": -0.52, "px": 3.31}, {"shake": [4, 0.1], "t": -0.52}, {"flare": "ffd9a0", "at": "tip", "t": -0.38, "size": 70}, {"ghosts": 4, "t": -0.16}, {"id": "res://assets/sprites/vfx/enemy_malvok/heavy_step", "at": "sole_back", "t": -0.18, "px": 3.31}, {"id": "res://assets/sprites/vfx/enemy_malvok/rush_wake", "at": "hero_ground", "t": -0.14, "px": 3.31, "dx": 230}, {"id": "res://assets/sprites/vfx/enemy_malvok/heavy_step", "at": "sole", "t": 0.0, "px": 3.31}, {"id": "res://assets/sprites/vfx/enemy_malvok/lunge_pierce", "at": "hero_ground", "t": -0.1, "px": 4.96, "dx": -82, "dy": -164}, {"id": "res://assets/sprites/vfx/enemy_malvok/key_back", "at": "hero_chest", "t": 0.0, "px": 4.96, "on": "HIT", "behind": true}, {"id": "res://assets/sprites/vfx/enemy_malvok/key_front", "at": "hero_chest", "t": 0.0, "px": 4.96, "on": "HIT"}, {"shake": [10, 0.2], "stop": 0.03, "t": 0.0}]}
           ]
         },
         {
@@ -78,8 +78,8 @@
           "weight": 24,
           "approach": "dash",
           "hits": [
-            {"telegraphCueMs": 700, "impactTimeMs": 1600, "damageMultiplier": 1.15, "canParry": true, "canDodge": true, "statusEffect": null, "clip": "atk_dash", "rend": true, "approach": "march", "march": [[-0.2, 0.0], [-0.15, 0.09], [-0.1, 0.34], [-0.05, 0.7], [0.0, 1.0]], "fx": [{"flare": "ffd9a0", "at": "tip", "t": -0.38, "size": 70}, {"ghosts": 4, "t": -0.16}, {"id": "res://assets/sprites/vfx/enemy_malvok/heavy_step", "at": "sole_back", "t": -0.18, "px": 3.31}, {"id": "res://assets/sprites/vfx/enemy_malvok/rush_wake", "at": "hero_ground", "t": -0.14, "px": 3.31, "dx": 230}, {"id": "res://assets/sprites/vfx/enemy_malvok/heavy_step", "at": "sole", "t": 0.0, "px": 3.31}, {"id": "res://assets/sprites/vfx/enemy_malvok/lunge_pierce", "at": "hero_ground", "t": -0.1, "px": 4.96, "dx": -82, "dy": -164}, {"id": "res://assets/sprites/vfx/enemy_malvok/key_back", "at": "hero_chest", "t": 0.0, "px": 4.96, "on": "HIT", "behind": true}, {"id": "res://assets/sprites/vfx/enemy_malvok/key_front", "at": "hero_chest", "t": 0.0, "px": 4.96, "on": "HIT"}, {"shake": [10, 0.2], "stop": 0.03, "t": 0.0}]},
-            {"telegraphCueMs": 2250, "impactTimeMs": 3000, "damageMultiplier": 1.4, "canParry": false, "canDodge": true, "statusEffect": null, "clip": "atk_cleave_chain", "rend": true, "approach": "walk", "fx": [{"flare": "ff5a4a", "at": "tip", "t": -0.3, "size": 90}, {"id": "res://assets/sprites/vfx/enemy_malvok/cleave_arc", "at": "knee", "t": -0.145, "px": 4.96}, {"id": "res://assets/sprites/vfx/enemy_malvok/cleave_burst", "at": "tip", "t": 0.0, "px": 4.96, "stays": true}, {"shake": [14, 0.26], "stop": 0.05}]}
+            {"telegraphCueMs": 700, "impactTimeMs": 1600, "damageMultiplier": 1.15, "canParry": true, "kind": "at", "canDodge": true, "statusEffect": null, "clip": "atk_dash", "rend": true, "approach": "march", "march": [[-0.2, 0.0], [-0.15, 0.09], [-0.1, 0.34], [-0.05, 0.7], [0.0, 1.0]], "fx": [{"flare": "ffd9a0", "at": "tip", "t": -0.38, "size": 70}, {"ghosts": 4, "t": -0.16}, {"id": "res://assets/sprites/vfx/enemy_malvok/heavy_step", "at": "sole_back", "t": -0.18, "px": 3.31}, {"id": "res://assets/sprites/vfx/enemy_malvok/rush_wake", "at": "hero_ground", "t": -0.14, "px": 3.31, "dx": 230}, {"id": "res://assets/sprites/vfx/enemy_malvok/heavy_step", "at": "sole", "t": 0.0, "px": 3.31}, {"id": "res://assets/sprites/vfx/enemy_malvok/lunge_pierce", "at": "hero_ground", "t": -0.1, "px": 4.96, "dx": -82, "dy": -164}, {"id": "res://assets/sprites/vfx/enemy_malvok/key_back", "at": "hero_chest", "t": 0.0, "px": 4.96, "on": "HIT", "behind": true}, {"id": "res://assets/sprites/vfx/enemy_malvok/key_front", "at": "hero_chest", "t": 0.0, "px": 4.96, "on": "HIT"}, {"shake": [10, 0.2], "stop": 0.03, "t": 0.0}]},
+            {"telegraphCueMs": 2250, "impactTimeMs": 3000, "damageMultiplier": 1.4, "canParry": true, "kind": "at", "canDodge": true, "statusEffect": null, "clip": "atk_cleave_chain", "rend": true, "approach": "walk", "fx": [{"flare": "ff5a4a", "at": "tip", "t": -0.3, "size": 90}, {"id": "res://assets/sprites/vfx/enemy_malvok/cleave_arc", "at": "knee", "t": -0.145, "px": 4.96}, {"id": "res://assets/sprites/vfx/enemy_malvok/cleave_burst", "at": "tip", "t": 0.0, "px": 4.96, "stays": true}, {"shake": [14, 0.26], "stop": 0.05}]}
           ]
         },
         {
@@ -90,8 +90,8 @@
           "weight": 12,
           "reach": 190,
           "hits": [
-            {"telegraphCueMs": 480, "impactTimeMs": 1060, "damageMultiplier": 0.7, "canParry": true, "canDodge": true, "statusEffect": null, "clip": "atk_horn", "approach": "march", "early": true, "march": [[-0.68, 0.0], [-0.52, 0.15], [-0.36, 0.4], [-0.18, 0.72], [-0.05, 0.96], [0.0, 1.0]], "fx": [{"id": "res://assets/sprites/vfx/enemy_malvok/heavy_step", "at": "sole", "t": -0.96, "px": 3.31}, {"id": "res://assets/sprites/vfx/enemy_malvok/heavy_step", "at": "sole_back", "t": -0.66, "px": 3.31}, {"id": "res://assets/sprites/vfx/enemy_malvok/heavy_step", "at": "sole", "t": -0.46, "px": 3.31}, {"shake": [4, 0.1], "t": -0.46}, {"id": "res://assets/sprites/vfx/enemy_malvok/heavy_step", "at": "sole_back", "t": -0.26, "px": 3.31}, {"shake": [5, 0.1], "t": -0.26}, {"id": "res://assets/sprites/vfx/enemy_malvok/heavy_step", "at": "sole", "t": -0.03, "px": 3.31}, {"shake": [3, 0.1], "t": -0.03}, {"id": "res://assets/sprites/vfx/enemy_malvok/horn_arc", "at": "knee", "t": -0.1, "px": 4.96}, {"id": "res://assets/sprites/vfx/enemy_malvok/horn_out", "at": "hero_chest", "t": 0.0, "px": 4.96, "on": "HIT", "behind": true}, {"shake": [9, 0.18], "stop": 0.03}]},
-            {"telegraphCueMs": 1380, "impactTimeMs": 1980, "damageMultiplier": 0.9, "canParry": false, "canDodge": true, "statusEffect": null, "clip": "atk_stomp", "approach": "none", "fx": [{"flare": "ff5a4a", "at": "sole", "t": -0.34, "size": 80}, {"id": "res://assets/sprites/vfx/enemy_malvok/stomp_quake", "at": "sole", "t": 0.0, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_malvok/stomp_back", "at": "hero_home", "t": 0.0, "px": 4.96, "behind": true, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_malvok/stomp_front", "at": "hero_home", "t": 0.0, "px": 4.96, "on": "HIT"}, {"shake": [16, 0.32], "stop": 0.05}]}
+            {"telegraphCueMs": 480, "impactTimeMs": 1060, "damageMultiplier": 0.7, "canParry": true, "kind": "at", "canDodge": true, "statusEffect": null, "clip": "atk_horn", "approach": "march", "early": true, "march": [[-0.68, 0.0], [-0.52, 0.15], [-0.36, 0.4], [-0.18, 0.72], [-0.05, 0.96], [0.0, 1.0]], "fx": [{"id": "res://assets/sprites/vfx/enemy_malvok/heavy_step", "at": "sole", "t": -0.96, "px": 3.31}, {"id": "res://assets/sprites/vfx/enemy_malvok/heavy_step", "at": "sole_back", "t": -0.66, "px": 3.31}, {"id": "res://assets/sprites/vfx/enemy_malvok/heavy_step", "at": "sole", "t": -0.46, "px": 3.31}, {"shake": [4, 0.1], "t": -0.46}, {"id": "res://assets/sprites/vfx/enemy_malvok/heavy_step", "at": "sole_back", "t": -0.26, "px": 3.31}, {"shake": [5, 0.1], "t": -0.26}, {"id": "res://assets/sprites/vfx/enemy_malvok/heavy_step", "at": "sole", "t": -0.03, "px": 3.31}, {"shake": [3, 0.1], "t": -0.03}, {"id": "res://assets/sprites/vfx/enemy_malvok/horn_arc", "at": "knee", "t": -0.1, "px": 4.96}, {"id": "res://assets/sprites/vfx/enemy_malvok/horn_out", "at": "hero_chest", "t": 0.0, "px": 4.96, "on": "HIT", "behind": true}, {"shake": [9, 0.18], "stop": 0.03}]},
+            {"telegraphCueMs": 1380, "impactTimeMs": 1980, "damageMultiplier": 0.9, "canParry": false, "kind": "grab", "canDodge": true, "statusEffect": null, "clip": "atk_stomp", "approach": "none", "fx": [{"flare": "ff5a4a", "at": "sole", "t": -0.34, "size": 80}, {"id": "res://assets/sprites/vfx/enemy_malvok/stomp_quake", "at": "sole", "t": 0.0, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_malvok/stomp_back", "at": "hero_home", "t": 0.0, "px": 4.96, "behind": true, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_malvok/stomp_front", "at": "hero_home", "t": 0.0, "px": 4.96, "on": "HIT"}, {"shake": [16, 0.32], "stop": 0.05}]}
           ]
         },
         {
@@ -102,7 +102,7 @@
           "holdMs": 150,
           "approach": "none",
           "hits": [
-            {"telegraphCueMs": 120, "impactTimeMs": 560, "damageMultiplier": 0.8, "canParry": false, "canDodge": true, "statusEffect": null, "clip": "atk_tailwhip", "fx": [{"id": "res://assets/sprites/vfx/enemy_malvok/heavy_step", "at": "sole_back", "t": 0.0, "px": 3.31}, {"id": "res://assets/sprites/vfx/enemy_malvok/heavy_step", "at": "tail", "t": 0.05, "px": 3.31}, {"id": "res://assets/sprites/vfx/enemy_malvok/tail_chain", "at": "tail", "t": -0.13, "px": 4.96, "to": "hero_chest", "travel": 0.18, "aim": true, "loop": true, "life": 0.2, "until": "defence"}, {"id": "res://assets/sprites/vfx/enemy_malvok/chain_lash", "at": "hero_chest", "t": 0.0, "px": 4.96, "on": "HIT"}, {"shake": [8, 0.18]}]}
+            {"telegraphCueMs": 120, "impactTimeMs": 560, "damageMultiplier": 0.8, "canParry": true, "kind": "at", "canDodge": true, "statusEffect": null, "clip": "atk_tailwhip", "fx": [{"id": "res://assets/sprites/vfx/enemy_malvok/heavy_step", "at": "sole_back", "t": 0.0, "px": 3.31}, {"id": "res://assets/sprites/vfx/enemy_malvok/heavy_step", "at": "tail", "t": 0.05, "px": 3.31}, {"id": "res://assets/sprites/vfx/enemy_malvok/tail_chain", "at": "tail", "t": -0.13, "px": 4.96, "to": "hero_chest", "travel": 0.18, "aim": true, "loop": true, "life": 0.2, "until": "defence"}, {"id": "res://assets/sprites/vfx/enemy_malvok/chain_lash", "at": "hero_chest", "t": 0.0, "px": 4.96, "on": "HIT"}, {"shake": [8, 0.18]}]}
           ]
         },
         {
@@ -113,7 +113,7 @@
           "approach": "none",
           "push": 70,
           "hits": [
-            {"telegraphCueMs": 650, "impactTimeMs": 1450, "damageMultiplier": 0.5, "canParry": false, "canDodge": true, "statusEffect": null, "clip": "atk_roar", "fx": [{"id": "res://assets/sprites/vfx/enemy_malvok/heavy_step", "at": "sole", "t": -0.22, "px": 3.31}, {"id": "res://assets/sprites/vfx/enemy_malvok/howl_breath", "at": "mouth", "t": -0.26, "px": 4.96}, {"id": "res://assets/sprites/vfx/enemy_malvok/howl_gust", "at": "knee", "t": -0.26, "px": 4.96}, {"id": "res://assets/sprites/vfx/enemy_malvok/howl_storm", "at": "mouth", "t": -0.32, "px": 4.96, "to": "hero_chest", "to_dx": -120, "to_dy": 0, "travel": 0.42}, {"id": "res://assets/sprites/vfx/enemy_malvok/howl_storm", "at": "mouth", "t": -0.12, "px": 4.96, "to": "hero_chest", "to_dx": -120, "to_dy": -16, "travel": 0.42}, {"shake": [12, 0.5]}]}
+            {"telegraphCueMs": 650, "impactTimeMs": 1450, "damageMultiplier": 0.5, "canParry": false, "kind": "roar", "canDodge": true, "statusEffect": null, "clip": "atk_roar", "fx": [{"id": "res://assets/sprites/vfx/enemy_malvok/heavy_step", "at": "sole", "t": -0.22, "px": 3.31}, {"id": "res://assets/sprites/vfx/enemy_malvok/howl_breath", "at": "mouth", "t": -0.26, "px": 4.96}, {"id": "res://assets/sprites/vfx/enemy_malvok/howl_gust", "at": "knee", "t": -0.26, "px": 4.96}, {"id": "res://assets/sprites/vfx/enemy_malvok/howl_storm", "at": "mouth", "t": -0.32, "px": 4.96, "to": "hero_chest", "to_dx": -120, "to_dy": 0, "travel": 0.42}, {"id": "res://assets/sprites/vfx/enemy_malvok/howl_storm", "at": "mouth", "t": -0.12, "px": 4.96, "to": "hero_chest", "to_dx": -120, "to_dy": -16, "travel": 0.42}, {"shake": [12, 0.5]}]}
           ]
         }
       ]
@@ -139,8 +139,8 @@
           "weight": 30,
           "reach": 240,
           "hits": [
-            {"telegraphCueMs": 420, "impactTimeMs": 950, "damageMultiplier": 0.55, "canParry": true, "canDodge": true, "statusEffect": null, "clip": "atk_scythe_1", "miasma": 1, "approach": "march", "early": true, "march": [[-1.36, 0.0], [-1.0, 0.0], [-0.9, 0.09], [-0.78, 0.26], [-0.34, 0.85], [-0.16, 1.0]], "fx": [{"id": "res://assets/sprites/vfx/enemy_veyrath/sh_gust", "at": "base", "t": -0.98, "px": 4.96, "stays": true}, {"shake": [5, 0.12], "t": -0.96, "stays": true}, {"ghosts": 4, "t": -0.86, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/sh_wake", "at": "under", "t": -0.8, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/sh_wake", "at": "under", "t": -0.62, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/sh_wake", "at": "under", "t": -0.45, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/rp_fall", "at": "base", "t": -0.13, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/sh_knee", "at": "sole", "t": -0.02, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/rp_pit_back", "at": "hero_ground", "t": 0.0, "px": 4.96, "stays": true, "behind": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/rp_pit_front", "at": "hero_ground", "t": 0.0, "px": 4.96, "stays": true}, {"shake": [14, 0.28], "t": 0.02, "stop": 0.06, "stays": true}]},
-            {"telegraphCueMs": 1310, "impactTimeMs": 1820, "damageMultiplier": 0.65, "canParry": true, "canDodge": true, "statusEffect": null, "clip": "atk_scythe_2", "miasma": 1, "fx": [{"id": "res://assets/sprites/vfx/enemy_veyrath/sh_gust", "at": "base", "t": -0.02, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/rp_rip", "at": "base", "t": -0.085, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/rp_torn_back", "at": "hero_ground", "t": 0.0, "px": 4.96, "behind": true, "on": "HIT"}, {"id": "res://assets/sprites/vfx/enemy_veyrath/rp_torn_front", "at": "hero_ground", "t": 0.0, "px": 4.96, "on": "HIT"}, {"shake": [12, 0.26], "t": 0.0, "stop": 0.05, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/sh_knee", "at": "sole", "t": 0.5, "px": 4.96, "stays": true}]}
+            {"telegraphCueMs": 420, "impactTimeMs": 950, "damageMultiplier": 0.55, "canParry": true, "kind": "at", "canDodge": true, "statusEffect": null, "clip": "atk_scythe_1", "miasma": 1, "approach": "march", "early": true, "march": [[-1.36, 0.0], [-1.0, 0.0], [-0.9, 0.09], [-0.78, 0.26], [-0.34, 0.85], [-0.16, 1.0]], "fx": [{"id": "res://assets/sprites/vfx/enemy_veyrath/sh_gust", "at": "base", "t": -0.98, "px": 4.96, "stays": true}, {"shake": [5, 0.12], "t": -0.96, "stays": true}, {"ghosts": 4, "t": -0.86, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/sh_wake", "at": "under", "t": -0.8, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/sh_wake", "at": "under", "t": -0.62, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/sh_wake", "at": "under", "t": -0.45, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/rp_fall", "at": "base", "t": -0.13, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/sh_knee", "at": "sole", "t": -0.02, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/rp_pit_back", "at": "hero_ground", "t": 0.0, "px": 4.96, "stays": true, "behind": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/rp_pit_front", "at": "hero_ground", "t": 0.0, "px": 4.96, "stays": true}, {"shake": [14, 0.28], "t": 0.02, "stop": 0.06, "stays": true}]},
+            {"telegraphCueMs": 1310, "impactTimeMs": 1820, "damageMultiplier": 0.65, "canParry": true, "kind": "at", "canDodge": true, "statusEffect": null, "clip": "atk_scythe_2", "miasma": 1, "fx": [{"id": "res://assets/sprites/vfx/enemy_veyrath/sh_gust", "at": "base", "t": -0.02, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/rp_rip", "at": "base", "t": -0.085, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/rp_torn_back", "at": "hero_ground", "t": 0.0, "px": 4.96, "behind": true, "on": "HIT"}, {"id": "res://assets/sprites/vfx/enemy_veyrath/rp_torn_front", "at": "hero_ground", "t": 0.0, "px": 4.96, "on": "HIT"}, {"shake": [12, 0.26], "t": 0.0, "stop": 0.05, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/sh_knee", "at": "sole", "t": 0.5, "px": 4.96, "stays": true}]}
           ]
         },
         {
@@ -151,9 +151,9 @@
           "reach": 230,
           "heavy": true,
           "hits": [
-            {"telegraphCueMs": 300, "impactTimeMs": 1000, "damageMultiplier": 0.45, "canParry": true, "canDodge": true, "statusEffect": null, "clip": "atk_rend_1", "bleed": {"atk": 0.14, "turns": 2}, "approach": "march", "early": true, "reach": 200, "march": [[-1.36, 0.0], [-1.0, 0.0], [-0.9, 0.09], [-0.78, 0.26], [-0.34, 0.85], [-0.16, 1.0]], "fx": [{"id": "res://assets/sprites/vfx/enemy_veyrath/sh_gust", "at": "base", "t": -0.98, "px": 4.96, "stays": true}, {"shake": [5, 0.12], "t": -0.96, "stays": true}, {"ghosts": 4, "t": -0.86, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/sh_wake", "at": "under", "t": -0.8, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/sh_wake", "at": "under", "t": -0.62, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/sh_wake", "at": "under", "t": -0.45, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/rc_claw", "at": "base", "t": -0.08, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/sh_knee", "at": "sole", "t": -0.02, "px": 4.96, "stays": true}, {"shake": [8, 0.14], "t": 0.0, "stop": 0.04, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/rc_wound_back", "at": "hero_chest", "t": 0.0, "px": 4.96, "behind": true, "on": "HIT"}, {"id": "res://assets/sprites/vfx/enemy_veyrath/rc_wound_front", "at": "hero_chest", "t": 0.0, "px": 4.96, "on": "HIT"}]},
-            {"telegraphCueMs": 1400, "impactTimeMs": 1880, "damageMultiplier": 0.5, "canParry": true, "canDodge": true, "statusEffect": null, "clip": "atk_rend_2", "daze": {"ap": 1, "turns": 1}, "reach": 200, "fx": [{"id": "res://assets/sprites/vfx/enemy_veyrath/rc_stab", "at": "base", "t": -0.085, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/rc_furrow", "at": "hero_ground", "t": -0.09, "px": 4.96, "stays": true, "behind": true}, {"shake": [11, 0.2], "t": 0.0, "stop": 0.05, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/rc_soul", "at": "hero_chest", "t": 0.0, "px": 4.96, "behind": true, "on": "HIT"}]},
-            {"telegraphCueMs": 2400, "impactTimeMs": 2950, "damageMultiplier": 0.7, "canParry": false, "canDodge": true, "statusEffect": null, "clip": "atk_rend_3", "detonate": "BLEED", "armorBreak": {"dmgTaken": 0.15, "turns": 2}, "reach": 200, "fx": [{"id": "res://assets/sprites/vfx/enemy_veyrath/rc_slam", "at": "base", "t": -0.14, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/rc_ribs_back", "at": "hero_ground", "t": 0.0, "px": 4.96, "stays": true, "behind": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/rc_ribs_front", "at": "hero_ground", "t": 0.0, "px": 4.96, "stays": true}, {"shake": [17, 0.32], "t": 0.0, "stop": 0.07, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/sh_gust", "at": "base", "t": 0.14, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/sh_knee", "at": "sole", "t": 0.5, "px": 4.96, "stays": true}]}
+            {"telegraphCueMs": 300, "impactTimeMs": 1000, "damageMultiplier": 0.45, "canParry": true, "kind": "at", "canDodge": true, "statusEffect": null, "clip": "atk_rend_1", "bleed": {"atk": 0.14, "turns": 2}, "approach": "march", "early": true, "reach": 200, "march": [[-1.36, 0.0], [-1.0, 0.0], [-0.9, 0.09], [-0.78, 0.26], [-0.34, 0.85], [-0.16, 1.0]], "fx": [{"id": "res://assets/sprites/vfx/enemy_veyrath/sh_gust", "at": "base", "t": -0.98, "px": 4.96, "stays": true}, {"shake": [5, 0.12], "t": -0.96, "stays": true}, {"ghosts": 4, "t": -0.86, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/sh_wake", "at": "under", "t": -0.8, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/sh_wake", "at": "under", "t": -0.62, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/sh_wake", "at": "under", "t": -0.45, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/rc_claw", "at": "base", "t": -0.08, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/sh_knee", "at": "sole", "t": -0.02, "px": 4.96, "stays": true}, {"shake": [8, 0.14], "t": 0.0, "stop": 0.04, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/rc_wound_back", "at": "hero_chest", "t": 0.0, "px": 4.96, "behind": true, "on": "HIT"}, {"id": "res://assets/sprites/vfx/enemy_veyrath/rc_wound_front", "at": "hero_chest", "t": 0.0, "px": 4.96, "on": "HIT"}]},
+            {"telegraphCueMs": 1400, "impactTimeMs": 1880, "damageMultiplier": 0.5, "canParry": true, "kind": "at", "canDodge": true, "statusEffect": null, "clip": "atk_rend_2", "daze": {"ap": 1, "turns": 1}, "reach": 200, "fx": [{"id": "res://assets/sprites/vfx/enemy_veyrath/rc_stab", "at": "base", "t": -0.085, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/rc_furrow", "at": "hero_ground", "t": -0.09, "px": 4.96, "stays": true, "behind": true}, {"shake": [11, 0.2], "t": 0.0, "stop": 0.05, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/rc_soul", "at": "hero_chest", "t": 0.0, "px": 4.96, "behind": true, "on": "HIT"}]},
+            {"telegraphCueMs": 2400, "impactTimeMs": 2950, "damageMultiplier": 0.7, "canParry": true, "kind": "at", "canDodge": true, "statusEffect": null, "clip": "atk_rend_3", "detonate": "BLEED", "armorBreak": {"dmgTaken": 0.15, "turns": 2}, "reach": 200, "fx": [{"id": "res://assets/sprites/vfx/enemy_veyrath/rc_slam", "at": "base", "t": -0.14, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/rc_ribs_back", "at": "hero_ground", "t": 0.0, "px": 4.96, "stays": true, "behind": true, "until": "parry"}, {"id": "res://assets/sprites/vfx/enemy_veyrath/rc_ribs_front", "at": "hero_ground", "t": 0.0, "px": 4.96, "stays": true, "until": "parry"}, {"shake": [17, 0.32], "t": 0.0, "stop": 0.07, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/sh_gust", "at": "base", "t": 0.14, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/sh_knee", "at": "sole", "t": 0.5, "px": 4.96, "stays": true}]}
           ]
         },
         {
@@ -164,9 +164,9 @@
           "reach": 240,
           "approach": "none",
           "hits": [
-            {"telegraphCueMs": 420, "impactTimeMs": 1000, "damageMultiplier": 0.45, "canParry": false, "canDodge": true, "statusEffect": null, "clip": "atk_gale_1", "blind": {"cueLeadMult": 0.6, "turns": 1}, "push": 90, "fx": [{"id": "res://assets/sprites/vfx/enemy_veyrath/bw_gather", "at": "base", "t": -1.05, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/sh_gust", "at": "base", "t": -0.17, "px": 4.96, "stays": true}, {"shake": [8, 0.2], "t": -0.12, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/bw_wave_back", "at": "hero_ground", "t": -0.16, "px": 4.96, "stays": true, "behind": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/bw_wave_front", "at": "hero_ground", "t": -0.16, "px": 4.96, "stays": true}, {"shake": [10, 0.18], "t": 0.02, "stays": true}]},
-            {"telegraphCueMs": 1490, "impactTimeMs": 2000, "damageMultiplier": 0.5, "canParry": false, "canDodge": true, "statusEffect": null, "clip": "atk_gale_2", "blind": {"cueLeadMult": 0.6, "turns": 1}, "push": -70, "graveDodge": "clear", "fx": [{"id": "res://assets/sprites/vfx/enemy_veyrath/bw_twist_back", "at": "hero_home", "t": -0.42, "px": 4.96, "stays": true, "behind": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/bw_twist_front", "at": "hero_home", "t": -0.42, "px": 4.96, "stays": true}, {"shake": [6, 0.3], "t": -0.2, "stays": true}, {"shake": [10, 0.18], "t": 0.0, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/bw_haul", "at": "hero_ground", "t": 0.0, "px": 4.96, "on": "HIT"}, {"id": "res://assets/sprites/vfx/enemy_veyrath/sh_gust", "at": "base", "t": 0.33, "px": 4.96, "stays": true}]},
-            {"telegraphCueMs": 2590, "impactTimeMs": 3160, "damageMultiplier": 0.75, "canParry": true, "canDodge": true, "statusEffect": null, "clip": "atk_gale_3", "tearBuff": 1, "push": 40, "approach": "march", "march": [[-0.7, 0.0], [-0.27, 0.0], [-0.2, 0.3], [-0.12, 1.0]], "reach": 240, "fx": [{"id": "res://assets/sprites/vfx/enemy_veyrath/sh_gust", "at": "base", "t": -0.52, "px": 4.96, "stays": true}, {"ghosts": 5, "t": -0.22, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/bw_cut", "at": "base", "t": -0.13, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/bw_fall_back", "at": "hero_ground", "t": 0.0, "px": 4.96, "stays": true, "behind": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/bw_fall_front", "at": "hero_ground", "t": 0.0, "px": 4.96, "stays": true}, {"shake": [16, 0.3], "t": 0.0, "stop": 0.07, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/sh_gust", "at": "base", "t": 0.29, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/sh_knee", "at": "sole", "t": 0.58, "px": 4.96, "stays": true}]}
+            {"telegraphCueMs": 420, "impactTimeMs": 1000, "damageMultiplier": 0.45, "canParry": true, "kind": "at", "canDodge": true, "statusEffect": null, "clip": "atk_gale_1", "blind": {"cueLeadMult": 0.6, "turns": 1}, "push": 90, "fx": [{"id": "res://assets/sprites/vfx/enemy_veyrath/bw_gather", "at": "base", "t": -1.05, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/sh_gust", "at": "base", "t": -0.17, "px": 4.96, "stays": true}, {"shake": [8, 0.2], "t": -0.12, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/bw_wave_back", "at": "hero_ground", "t": -0.16, "px": 4.96, "stays": true, "behind": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/bw_wave_front", "at": "hero_ground", "t": -0.16, "px": 4.96, "stays": true}, {"shake": [10, 0.18], "t": 0.02, "stays": true}]},
+            {"telegraphCueMs": 1490, "impactTimeMs": 2000, "damageMultiplier": 0.5, "canParry": false, "kind": "grab", "canDodge": true, "statusEffect": null, "clip": "atk_gale_2", "blind": {"cueLeadMult": 0.6, "turns": 1}, "push": -70, "graveDodge": "clear", "fx": [{"id": "res://assets/sprites/vfx/enemy_veyrath/bw_twist_back", "at": "hero_home", "t": -0.42, "px": 4.96, "stays": true, "behind": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/bw_twist_front", "at": "hero_home", "t": -0.42, "px": 4.96, "stays": true}, {"shake": [6, 0.3], "t": -0.2, "stays": true}, {"shake": [10, 0.18], "t": 0.0, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/bw_haul", "at": "hero_ground", "t": 0.0, "px": 4.96, "on": "HIT"}, {"id": "res://assets/sprites/vfx/enemy_veyrath/sh_gust", "at": "base", "t": 0.33, "px": 4.96, "stays": true}]},
+            {"telegraphCueMs": 2590, "impactTimeMs": 3160, "damageMultiplier": 0.75, "canParry": true, "kind": "at", "canDodge": true, "statusEffect": null, "clip": "atk_gale_3", "tearBuff": 1, "push": 40, "approach": "march", "march": [[-0.7, 0.0], [-0.27, 0.0], [-0.2, 0.3], [-0.12, 1.0]], "reach": 240, "fx": [{"id": "res://assets/sprites/vfx/enemy_veyrath/sh_gust", "at": "base", "t": -0.52, "px": 4.96, "stays": true}, {"ghosts": 5, "t": -0.22, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/bw_cut", "at": "base", "t": -0.13, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/bw_fall_back", "at": "hero_ground", "t": 0.0, "px": 4.96, "stays": true, "behind": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/bw_fall_front", "at": "hero_ground", "t": 0.0, "px": 4.96, "stays": true}, {"shake": [16, 0.3], "t": 0.0, "stop": 0.07, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/sh_gust", "at": "base", "t": 0.29, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/sh_knee", "at": "sole", "t": 0.58, "px": 4.96, "stays": true}]}
           ]
         },
         {
@@ -176,10 +176,10 @@
           "weight": 20,
           "approach": "none",
           "hits": [
-            {"telegraphCueMs": 380, "impactTimeMs": 900, "damageMultiplier": 0.3, "canParry": true, "canDodge": true, "statusEffect": null, "clip": "atk_souleye_1", "souleye": "beam", "curse": {"type": "HEAL_BLOCK", "healMult": 0.15, "turns": 2}, "graveDodge": "leap", "fx": [{"id": "res://assets/sprites/vfx/enemy_veyrath/se_well", "at": "hero_home", "t": -0.9, "px": 4.96, "stays": true, "behind": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/se_draw", "at": "eye_glow_near", "t": -0.42, "px": 4.96, "stays": true, "speed": 1.6}, {"id": "res://assets/sprites/vfx/enemy_veyrath/se_rend_back", "at": "hero_ground", "t": 0.0, "px": 4.96, "behind": true, "on": "HIT"}, {"id": "res://assets/sprites/vfx/enemy_veyrath/se_rend_front", "at": "hero_ground", "t": 0.0, "px": 4.96, "on": "HIT"}, {"shake": [8, 0.16], "t": 0.0, "on": "HIT"}]},
-            {"telegraphCueMs": 1150, "impactTimeMs": 1590, "damageMultiplier": 0.32, "canParry": true, "canDodge": true, "statusEffect": null, "clip": "atk_souleye_2", "souleye": "beam", "curse": {"type": "WEAKEN", "dmgMult": 0.8, "turns": 2}, "graveDodge": "leap", "fx": [{"id": "res://assets/sprites/vfx/enemy_veyrath/se_draw", "at": "eye_glow_near", "t": -0.21, "px": 4.96, "stays": true, "speed": 3.2}, {"id": "res://assets/sprites/vfx/enemy_veyrath/se_rend_back", "at": "hero_ground", "t": 0.0, "px": 4.96, "behind": true, "on": "HIT"}, {"id": "res://assets/sprites/vfx/enemy_veyrath/se_rend_front", "at": "hero_ground", "t": 0.0, "px": 4.96, "on": "HIT"}, {"shake": [8, 0.16], "t": 0.0, "on": "HIT"}]},
-            {"telegraphCueMs": 2040, "impactTimeMs": 2560, "damageMultiplier": 0.38, "canParry": false, "canDodge": true, "statusEffect": null, "clip": "atk_souleye_3", "souleye": "chain", "bind": true, "breakOnPerfectDodge": true, "graveDodge": "leap", "fx": [{"id": "res://assets/sprites/vfx/enemy_veyrath/se_well", "at": "hero_home", "t": -0.6, "px": 4.96, "stays": true, "behind": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/se_draw", "at": "scythe_gem", "t": -0.31, "px": 4.96, "stays": true, "speed": 2.4}, {"shake": [7, 0.14], "t": 0.0, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/se_hold_back", "at": "hero_home", "t": 0.0, "px": 4.96, "behind": true, "on": "HIT"}, {"id": "res://assets/sprites/vfx/enemy_veyrath/se_hold_front", "at": "hero_home", "t": 0.0, "px": 4.96, "on": "HIT"}]},
-            {"telegraphCueMs": 3040, "impactTimeMs": 3560, "damageMultiplier": 0.65, "canParry": true, "canDodge": true, "statusEffect": null, "clip": "atk_souleye_4", "souleye": "burst", "drain": 0.35, "drainEvent": "souleye_drain", "graveDodge": "leap", "fx": [{"shake": [7, 0.24], "t": 0.0, "stays": true}]}
+            {"telegraphCueMs": 380, "impactTimeMs": 900, "damageMultiplier": 0.3, "canParry": true, "kind": "at", "canDodge": true, "statusEffect": null, "clip": "atk_souleye_1", "souleye": "beam", "curse": {"type": "HEAL_BLOCK", "healMult": 0.15, "turns": 2}, "graveDodge": "leap", "fx": [{"id": "res://assets/sprites/vfx/enemy_veyrath/se_well", "at": "hero_home", "t": -0.9, "px": 4.96, "stays": true, "behind": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/se_draw", "at": "eye_glow_near", "t": -0.42, "px": 4.96, "stays": true, "speed": 1.6}, {"id": "res://assets/sprites/vfx/enemy_veyrath/se_rend_back", "at": "hero_ground", "t": 0.0, "px": 4.96, "behind": true, "on": "HIT"}, {"id": "res://assets/sprites/vfx/enemy_veyrath/se_rend_front", "at": "hero_ground", "t": 0.0, "px": 4.96, "on": "HIT"}, {"shake": [8, 0.16], "t": 0.0, "on": "HIT"}]},
+            {"telegraphCueMs": 1150, "impactTimeMs": 1590, "damageMultiplier": 0.32, "canParry": true, "kind": "at", "canDodge": true, "statusEffect": null, "clip": "atk_souleye_2", "souleye": "beam", "curse": {"type": "WEAKEN", "dmgMult": 0.8, "turns": 2}, "graveDodge": "leap", "fx": [{"id": "res://assets/sprites/vfx/enemy_veyrath/se_draw", "at": "eye_glow_near", "t": -0.21, "px": 4.96, "stays": true, "speed": 3.2}, {"id": "res://assets/sprites/vfx/enemy_veyrath/se_rend_back", "at": "hero_ground", "t": 0.0, "px": 4.96, "behind": true, "on": "HIT"}, {"id": "res://assets/sprites/vfx/enemy_veyrath/se_rend_front", "at": "hero_ground", "t": 0.0, "px": 4.96, "on": "HIT"}, {"shake": [8, 0.16], "t": 0.0, "on": "HIT"}]},
+            {"telegraphCueMs": 2040, "impactTimeMs": 2560, "damageMultiplier": 0.38, "canParry": false, "kind": "grab", "canDodge": true, "statusEffect": null, "clip": "atk_souleye_3", "souleye": "chain", "bind": true, "breakOnPerfectDodge": true, "graveDodge": "leap", "fx": [{"id": "res://assets/sprites/vfx/enemy_veyrath/se_well", "at": "hero_home", "t": -0.6, "px": 4.96, "stays": true, "behind": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/se_draw", "at": "scythe_gem", "t": -0.31, "px": 4.96, "stays": true, "speed": 2.4}, {"shake": [7, 0.14], "t": 0.0, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/se_hold_back", "at": "hero_home", "t": 0.0, "px": 4.96, "behind": true, "on": "HIT"}, {"id": "res://assets/sprites/vfx/enemy_veyrath/se_hold_front", "at": "hero_home", "t": 0.0, "px": 4.96, "on": "HIT"}]},
+            {"telegraphCueMs": 3040, "impactTimeMs": 3560, "damageMultiplier": 0.65, "canParry": false, "kind": "grab", "canDodge": true, "statusEffect": null, "clip": "atk_souleye_4", "souleye": "burst", "drain": 0.35, "drainEvent": "souleye_drain", "graveDodge": "leap", "fx": [{"shake": [7, 0.24], "t": 0.0, "stays": true}]}
           ]
         },
         {
@@ -193,11 +193,11 @@
             "turns": 2
           },
           "hits": [
-            {"telegraphCueMs": 250, "impactTimeMs": 800, "damageMultiplier": 0.3, "canParry": true, "canDodge": true, "statusEffect": null, "clip": "atk_frenzy_1", "approach": "march", "early": true, "march": [[-1.25, 0.0], [-0.95, 0.0], [-0.86, 0.09], [-0.74, 0.26], [-0.34, 0.85], [-0.18, 1.0]], "fx": [{"id": "res://assets/sprites/vfx/enemy_veyrath/sh_gust", "at": "base", "t": -0.94, "px": 4.96, "stays": true}, {"shake": [5, 0.12], "t": -0.92, "stays": true}, {"ghosts": 4, "t": -0.82, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/sh_wake", "at": "under", "t": -0.76, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/sh_wake", "at": "under", "t": -0.58, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/sh_wake", "at": "under", "t": -0.41, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/vf_1", "at": "base", "t": -0.09, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/vf_hit1_back", "at": "hero_ground", "t": 0.0, "px": 4.96, "behind": true, "on": "HIT"}, {"id": "res://assets/sprites/vfx/enemy_veyrath/vf_hit1_front", "at": "hero_ground", "t": 0.0, "px": 4.96, "on": "HIT"}, {"shake": [7, 0.14], "t": 0.0, "stop": 0.03, "stays": true}]},
-            {"telegraphCueMs": 1010, "impactTimeMs": 1280, "damageMultiplier": 0.34, "canParry": true, "canDodge": true, "statusEffect": null, "clip": "atk_frenzy_2", "fx": [{"id": "res://assets/sprites/vfx/enemy_veyrath/vf_2", "at": "base", "t": -0.08, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/vf_hit2_back", "at": "hero_ground", "t": 0.0, "px": 4.96, "behind": true, "on": "HIT"}, {"id": "res://assets/sprites/vfx/enemy_veyrath/vf_hit2_front", "at": "hero_ground", "t": 0.0, "px": 4.96, "on": "HIT"}, {"shake": [8, 0.15], "t": 0.0, "stop": 0.03, "stays": true}]},
-            {"telegraphCueMs": 1490, "impactTimeMs": 1860, "damageMultiplier": 0.4, "canParry": true, "canDodge": true, "statusEffect": null, "clip": "atk_frenzy_3", "fx": [{"id": "res://assets/sprites/vfx/enemy_veyrath/vf_3", "at": "base", "t": -0.08, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/vf_hit3_back", "at": "hero_ground", "t": 0.0, "px": 4.96, "behind": true, "on": "HIT"}, {"id": "res://assets/sprites/vfx/enemy_veyrath/vf_hit3_front", "at": "hero_ground", "t": 0.0, "px": 4.96, "on": "HIT"}, {"id": "res://assets/sprites/vfx/enemy_veyrath/sh_knee", "at": "base", "t": -0.02, "px": 4.96, "stays": true}, {"shake": [9, 0.16], "t": 0.0, "stop": 0.04, "stays": true}]},
-            {"telegraphCueMs": 2070, "impactTimeMs": 2340, "damageMultiplier": 0.44, "canParry": true, "canDodge": true, "statusEffect": null, "clip": "atk_frenzy_4", "fx": [{"id": "res://assets/sprites/vfx/enemy_veyrath/vf_4", "at": "base", "t": -0.06, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/vf_hit4_back", "at": "hero_ground", "t": 0.0, "px": 4.96, "behind": true, "on": "HIT"}, {"id": "res://assets/sprites/vfx/enemy_veyrath/vf_hit4_front", "at": "hero_ground", "t": 0.0, "px": 4.96, "on": "HIT"}, {"shake": [10, 0.18], "t": 0.0, "stop": 0.04, "stays": true}]},
-            {"telegraphCueMs": 2550, "impactTimeMs": 3320, "damageMultiplier": 0.72, "canParry": false, "canDodge": true, "statusEffect": null, "clip": "atk_frenzy_5", "rendDef": {"minMiasma": 2, "dmgBonus": 0.15}, "graveDodge": "clear", "fx": [{"id": "res://assets/sprites/vfx/enemy_veyrath/sh_gust", "at": "base", "t": -0.47, "px": 4.96, "stays": true}, {"ghosts": 4, "t": -0.44, "stays": true}, {"ghosts": 4, "t": -0.07, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/vf_5", "at": "base", "t": -0.11, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/vf_floor_back", "at": "hero_home", "t": 0.0, "px": 4.96, "stays": true, "behind": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/vf_floor_front", "at": "hero_home", "t": 0.0, "px": 4.96, "stays": true}, {"shake": [16, 0.3], "t": 0.0, "stop": 0.08, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/vf_coffin_back", "at": "hero_ground", "t": 0.0, "px": 4.96, "behind": true, "on": "HIT"}, {"id": "res://assets/sprites/vfx/enemy_veyrath/vf_coffin_front", "at": "hero_ground", "t": 0.0, "px": 4.96, "on": "HIT"}, {"shake": [15, 0.26], "t": 0.18, "on": "HIT"}, {"shake": [11, 0.24], "t": 0.52, "on": "HIT"}, {"id": "res://assets/sprites/vfx/enemy_veyrath/sh_gust", "at": "base", "t": 0.31, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/sh_knee", "at": "sole", "t": 0.6, "px": 4.96, "stays": true}]}
+            {"telegraphCueMs": 250, "impactTimeMs": 800, "damageMultiplier": 0.3, "canParry": true, "kind": "at", "canDodge": true, "statusEffect": null, "clip": "atk_frenzy_1", "approach": "march", "early": true, "march": [[-1.25, 0.0], [-0.95, 0.0], [-0.86, 0.09], [-0.74, 0.26], [-0.34, 0.85], [-0.18, 1.0]], "fx": [{"id": "res://assets/sprites/vfx/enemy_veyrath/sh_gust", "at": "base", "t": -0.94, "px": 4.96, "stays": true}, {"shake": [5, 0.12], "t": -0.92, "stays": true}, {"ghosts": 4, "t": -0.82, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/sh_wake", "at": "under", "t": -0.76, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/sh_wake", "at": "under", "t": -0.58, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/sh_wake", "at": "under", "t": -0.41, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/vf_1", "at": "base", "t": -0.09, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/vf_hit1_back", "at": "hero_ground", "t": 0.0, "px": 4.96, "behind": true, "on": "HIT"}, {"id": "res://assets/sprites/vfx/enemy_veyrath/vf_hit1_front", "at": "hero_ground", "t": 0.0, "px": 4.96, "on": "HIT"}, {"shake": [7, 0.14], "t": 0.0, "stop": 0.03, "stays": true}]},
+            {"telegraphCueMs": 1010, "impactTimeMs": 1280, "damageMultiplier": 0.34, "canParry": true, "kind": "at", "canDodge": true, "statusEffect": null, "clip": "atk_frenzy_2", "fx": [{"id": "res://assets/sprites/vfx/enemy_veyrath/vf_2", "at": "base", "t": -0.08, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/vf_hit2_back", "at": "hero_ground", "t": 0.0, "px": 4.96, "behind": true, "on": "HIT"}, {"id": "res://assets/sprites/vfx/enemy_veyrath/vf_hit2_front", "at": "hero_ground", "t": 0.0, "px": 4.96, "on": "HIT"}, {"shake": [8, 0.15], "t": 0.0, "stop": 0.03, "stays": true}]},
+            {"telegraphCueMs": 1490, "impactTimeMs": 1860, "damageMultiplier": 0.4, "canParry": true, "kind": "at", "canDodge": true, "statusEffect": null, "clip": "atk_frenzy_3", "fx": [{"id": "res://assets/sprites/vfx/enemy_veyrath/vf_3", "at": "base", "t": -0.08, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/vf_hit3_back", "at": "hero_ground", "t": 0.0, "px": 4.96, "behind": true, "on": "HIT"}, {"id": "res://assets/sprites/vfx/enemy_veyrath/vf_hit3_front", "at": "hero_ground", "t": 0.0, "px": 4.96, "on": "HIT"}, {"id": "res://assets/sprites/vfx/enemy_veyrath/sh_knee", "at": "base", "t": -0.02, "px": 4.96, "stays": true}, {"shake": [9, 0.16], "t": 0.0, "stop": 0.04, "stays": true}]},
+            {"telegraphCueMs": 2070, "impactTimeMs": 2340, "damageMultiplier": 0.44, "canParry": true, "kind": "at", "canDodge": true, "statusEffect": null, "clip": "atk_frenzy_4", "fx": [{"id": "res://assets/sprites/vfx/enemy_veyrath/vf_4", "at": "base", "t": -0.06, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/vf_hit4_back", "at": "hero_ground", "t": 0.0, "px": 4.96, "behind": true, "on": "HIT"}, {"id": "res://assets/sprites/vfx/enemy_veyrath/vf_hit4_front", "at": "hero_ground", "t": 0.0, "px": 4.96, "on": "HIT"}, {"shake": [10, 0.18], "t": 0.0, "stop": 0.04, "stays": true}]},
+            {"telegraphCueMs": 2550, "impactTimeMs": 3320, "damageMultiplier": 0.72, "canParry": true, "kind": "at", "canDodge": true, "statusEffect": null, "clip": "atk_frenzy_5", "rendDef": {"minMiasma": 2, "dmgBonus": 0.15}, "graveDodge": "clear", "fx": [{"id": "res://assets/sprites/vfx/enemy_veyrath/sh_gust", "at": "base", "t": -0.47, "px": 4.96, "stays": true}, {"ghosts": 4, "t": -0.44, "stays": true}, {"ghosts": 4, "t": -0.07, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/vf_5", "at": "base", "t": -0.11, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/vf_floor_back", "at": "hero_home", "t": 0.0, "px": 4.96, "stays": true, "behind": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/vf_floor_front", "at": "hero_home", "t": 0.0, "px": 4.96, "stays": true}, {"shake": [16, 0.3], "t": 0.0, "stop": 0.08, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/vf_coffin_back", "at": "hero_ground", "t": 0.0, "px": 4.96, "behind": true, "on": "HIT"}, {"id": "res://assets/sprites/vfx/enemy_veyrath/vf_coffin_front", "at": "hero_ground", "t": 0.0, "px": 4.96, "on": "HIT"}, {"shake": [15, 0.26], "t": 0.18, "on": "HIT"}, {"shake": [11, 0.24], "t": 0.52, "on": "HIT"}, {"id": "res://assets/sprites/vfx/enemy_veyrath/sh_gust", "at": "base", "t": 0.31, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/sh_knee", "at": "sole", "t": 0.6, "px": 4.96, "stays": true}]}
           ]
         },
         {
@@ -207,10 +207,10 @@
           "weight": 20,
           "approach": "none",
           "hits": [
-            {"telegraphCueMs": 480, "impactTimeMs": 1000, "damageMultiplier": 0.35, "canParry": false, "canDodge": true, "statusEffect": null, "clip": "atk_grave_1", "miasma": 1, "graveDodge": "hop", "fx": [{"id": "res://assets/sprites/vfx/enemy_veyrath/sh_gust", "at": "base", "t": -1.06, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/gy_1", "at": "base", "t": -0.5, "px": 4.96, "stays": true}, {"shake": [6, 0.16], "t": -0.4, "stays": true}, {"mist": "roll", "t": -0.4, "travel": 0.4, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/gy_field_back", "at": "hero_home", "t": -0.3, "px": 4.96, "stays": true, "behind": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/gy_field_front", "at": "hero_home", "t": -0.3, "px": 4.96, "stays": true}, {"shake": [6, 0.3], "t": -0.28, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/gy_rain", "at": "hero_home", "t": -0.36, "px": 4.96, "stays": true, "loop": true, "life": 4.1}, {"id": "res://assets/sprites/vfx/enemy_veyrath/gy_tide_back", "at": "base", "t": -0.4, "px": 4.96, "stays": true, "behind": true, "to": "hero_ground", "travel": 0.4, "dx": -150, "to_dx": 40}, {"id": "res://assets/sprites/vfx/enemy_veyrath/gy_tide_front", "at": "base", "t": -0.4, "px": 4.96, "stays": true, "to": "hero_ground", "travel": 0.4, "dx": -150, "to_dx": 40}, {"id": "res://assets/sprites/vfx/enemy_veyrath/gy_choke_back", "at": "hero_ground", "t": 0.0, "px": 4.96, "behind": true, "on": "HIT"}, {"id": "res://assets/sprites/vfx/enemy_veyrath/gy_choke_front", "at": "hero_ground", "t": 0.0, "px": 4.96, "on": "HIT"}, {"shake": [8, 0.2], "t": -0.02, "stays": true}]},
-            {"telegraphCueMs": 1380, "impactTimeMs": 1920, "damageMultiplier": 0.4, "canParry": false, "canDodge": true, "statusEffect": null, "clip": "atk_grave_2", "miasma": 1, "graveDodge": "clear", "fx": [{"id": "res://assets/sprites/vfx/enemy_veyrath/gy_spears_back", "at": "hero_home", "t": -0.54, "px": 4.96, "stays": true, "behind": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/gy_spears_front", "at": "hero_home", "t": -0.54, "px": 4.96, "stays": true}, {"shake": [5, 0.4], "t": -0.42, "stays": true}, {"shake": [13, 0.24], "t": 0.0, "stop": 0.05, "stays": true}]},
-            {"telegraphCueMs": 2350, "impactTimeMs": 2890, "damageMultiplier": 0.42, "canParry": false, "canDodge": true, "statusEffect": null, "clip": "atk_grave_3", "shortenBuffs": 1, "graveDodge": "clear", "fx": [{"id": "res://assets/sprites/vfx/enemy_veyrath/gy_3", "at": "base", "t": -0.21, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/gy_run", "at": "hero_home", "t": -0.45, "px": 4.96, "stays": true, "dx": 330, "dy": 6}, {"id": "res://assets/sprites/vfx/enemy_veyrath/gy_run", "at": "hero_home", "t": -0.38, "px": 4.96, "stays": true, "dx": 170, "dy": 6}, {"shake": [7, 0.14], "t": -0.25, "stays": true}, {"shake": [8, 0.16], "t": -0.18, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/gy_spears_back", "at": "hero_home", "t": -0.54, "px": 4.96, "stays": true, "behind": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/gy_spears_front", "at": "hero_home", "t": -0.54, "px": 4.96, "stays": true}, {"shake": [14, 0.26], "t": 0.0, "stop": 0.06, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/gy_risen_back", "at": "hero_ground", "t": 0.0, "px": 4.96, "behind": true, "on": "HIT"}, {"id": "res://assets/sprites/vfx/enemy_veyrath/gy_risen_front", "at": "hero_ground", "t": 0.0, "px": 4.96, "on": "HIT"}, {"shake": [9, 0.2], "t": 0.2, "on": "HIT"}]},
-            {"telegraphCueMs": 3630, "impactTimeMs": 4150, "damageMultiplier": 0.68, "canParry": true, "canDodge": true, "statusEffect": null, "clip": "atk_grave_4", "miasma": 1, "graveDodge": "hop", "fx": [{"id": "res://assets/sprites/vfx/enemy_veyrath/sh_knee", "at": "sole", "t": -0.66, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/gy_4", "at": "base", "t": -0.28, "px": 4.96, "stays": true}, {"phantom": 1, "t": -0.2, "travel": 0.2, "stays": true}, {"shake": [11, 0.2], "t": 0.0, "stop": 0.04, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/gy_reap_back", "at": "hero_ground", "t": 0.0, "px": 4.96, "behind": true, "on": "HIT"}, {"id": "res://assets/sprites/vfx/enemy_veyrath/gy_reap_front", "at": "hero_ground", "t": 0.0, "px": 4.96, "on": "HIT"}]}
+            {"telegraphCueMs": 480, "impactTimeMs": 1000, "damageMultiplier": 0.35, "canParry": false, "kind": "field", "canDodge": true, "statusEffect": null, "clip": "atk_grave_1", "miasma": 1, "graveDodge": "hop", "fx": [{"id": "res://assets/sprites/vfx/enemy_veyrath/sh_gust", "at": "base", "t": -1.06, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/gy_1", "at": "base", "t": -0.5, "px": 4.96, "stays": true}, {"shake": [6, 0.16], "t": -0.4, "stays": true}, {"mist": "roll", "t": -0.4, "travel": 0.4, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/gy_field_back", "at": "hero_home", "t": -0.3, "px": 4.96, "stays": true, "behind": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/gy_field_front", "at": "hero_home", "t": -0.3, "px": 4.96, "stays": true}, {"shake": [6, 0.3], "t": -0.28, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/gy_rain", "at": "hero_home", "t": -0.36, "px": 4.96, "stays": true, "loop": true, "life": 4.1}, {"id": "res://assets/sprites/vfx/enemy_veyrath/gy_tide_back", "at": "base", "t": -0.4, "px": 4.96, "stays": true, "behind": true, "to": "hero_ground", "travel": 0.4, "dx": -150, "to_dx": 40}, {"id": "res://assets/sprites/vfx/enemy_veyrath/gy_tide_front", "at": "base", "t": -0.4, "px": 4.96, "stays": true, "to": "hero_ground", "travel": 0.4, "dx": -150, "to_dx": 40}, {"id": "res://assets/sprites/vfx/enemy_veyrath/gy_choke_back", "at": "hero_ground", "t": 0.0, "px": 4.96, "behind": true, "on": "HIT"}, {"id": "res://assets/sprites/vfx/enemy_veyrath/gy_choke_front", "at": "hero_ground", "t": 0.0, "px": 4.96, "on": "HIT"}, {"shake": [8, 0.2], "t": -0.02, "stays": true}]},
+            {"telegraphCueMs": 1380, "impactTimeMs": 1920, "damageMultiplier": 0.4, "canParry": false, "kind": "below", "canDodge": true, "statusEffect": null, "clip": "atk_grave_2", "miasma": 1, "graveDodge": "clear", "fx": [{"id": "res://assets/sprites/vfx/enemy_veyrath/gy_spears_back", "at": "hero_home", "t": -0.54, "px": 4.96, "stays": true, "behind": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/gy_spears_front", "at": "hero_home", "t": -0.54, "px": 4.96, "stays": true}, {"shake": [5, 0.4], "t": -0.42, "stays": true}, {"shake": [13, 0.24], "t": 0.0, "stop": 0.05, "stays": true}]},
+            {"telegraphCueMs": 2350, "impactTimeMs": 2890, "damageMultiplier": 0.42, "canParry": false, "kind": "below", "canDodge": true, "statusEffect": null, "clip": "atk_grave_3", "shortenBuffs": 1, "graveDodge": "clear", "fx": [{"id": "res://assets/sprites/vfx/enemy_veyrath/gy_3", "at": "base", "t": -0.21, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/gy_run", "at": "hero_home", "t": -0.45, "px": 4.96, "stays": true, "dx": 330, "dy": 6}, {"id": "res://assets/sprites/vfx/enemy_veyrath/gy_run", "at": "hero_home", "t": -0.38, "px": 4.96, "stays": true, "dx": 170, "dy": 6}, {"shake": [7, 0.14], "t": -0.25, "stays": true}, {"shake": [8, 0.16], "t": -0.18, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/gy_spears_back", "at": "hero_home", "t": -0.54, "px": 4.96, "stays": true, "behind": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/gy_spears_front", "at": "hero_home", "t": -0.54, "px": 4.96, "stays": true}, {"shake": [14, 0.26], "t": 0.0, "stop": 0.06, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/gy_risen_back", "at": "hero_ground", "t": 0.0, "px": 4.96, "behind": true, "on": "HIT"}, {"id": "res://assets/sprites/vfx/enemy_veyrath/gy_risen_front", "at": "hero_ground", "t": 0.0, "px": 4.96, "on": "HIT"}, {"shake": [9, 0.2], "t": 0.2, "on": "HIT"}]},
+            {"telegraphCueMs": 3630, "impactTimeMs": 4150, "damageMultiplier": 0.68, "canParry": true, "kind": "at", "canDodge": true, "statusEffect": null, "clip": "atk_grave_4", "miasma": 1, "graveDodge": "hop", "fx": [{"id": "res://assets/sprites/vfx/enemy_veyrath/sh_knee", "at": "sole", "t": -0.66, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/gy_4", "at": "base", "t": -0.28, "px": 4.96, "stays": true}, {"phantom": 1, "t": -0.2, "travel": 0.2, "stays": true}, {"shake": [11, 0.2], "t": 0.0, "stop": 0.04, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/gy_reap_back", "at": "hero_ground", "t": 0.0, "px": 4.96, "behind": true, "on": "HIT"}, {"id": "res://assets/sprites/vfx/enemy_veyrath/gy_reap_front", "at": "hero_ground", "t": 0.0, "px": 4.96, "on": "HIT"}]}
           ]
         },
         {
@@ -222,12 +222,12 @@
           "approach": "none",
           "darkSky": 0.4, "skyWings": true,
           "hits": [
-            {"telegraphCueMs": 700, "impactTimeMs": 1350, "damageMultiplier": 0.35, "canParry": false, "canDodge": true, "statusEffect": null, "clip": "atk_nightfall_1", "drain": 0.15, "heartbeat": [-0.66, -0.4], "blaze": {"at": "scythe_gem", "from": -0.72, "to": -0.2}, "shots": [{"id": "res://assets/sprites/vfx/enemy_veyrath/ne_knot", "from": ["scythe_gem"], "arrive": 0.0, "travel": 0.2, "px": 4.96, "aim": true, "loop": true}], "drainEvent": "nightfall_drain", "graveDodge": "clear", "fx": [{"id": "res://assets/sprites/vfx/enemy_veyrath/sh_gust", "at": "base", "t": -0.72, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/se_draw", "at": "scythe_gem", "t": -0.72, "px": 4.96, "stays": true, "speed": 1.2}, {"shake": [7, 0.2], "t": -0.2, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/ne_burst_back", "at": "hero_home", "t": 0.0, "px": 4.96, "stays": true, "behind": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/ne_burst_front", "at": "hero_home", "t": 0.0, "px": 4.96, "stays": true}, {"shake": [14, 0.28], "t": 0.0, "stop": 0.06, "stays": true}]},
-            {"telegraphCueMs": 1570, "impactTimeMs": 2120, "damageMultiplier": 0.45, "canParry": true, "canDodge": true, "statusEffect": null, "clip": "atk_nightfall_2", "drain": 0.15, "drainEvent": "nightfall_drain", "approach": "march", "march": [[-0.55, 0.0], [-0.3, 0.0], [-0.22, 0.3], [-0.11, 1.0]], "reach": 240, "fx": [{"id": "res://assets/sprites/vfx/enemy_veyrath/sh_gust", "at": "base", "t": -0.25, "px": 4.96, "stays": true}, {"ghosts": 5, "t": -0.24, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/ne_2", "at": "base", "t": -0.08, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/ne_hit2_back", "at": "hero_ground", "t": 0.0, "px": 4.96, "behind": true, "on": "HIT"}, {"id": "res://assets/sprites/vfx/enemy_veyrath/ne_hit2_front", "at": "hero_ground", "t": 0.0, "px": 4.96, "on": "HIT"}, {"shake": [9, 0.16], "t": 0.0, "stop": 0.03, "stays": true}]},
-            {"telegraphCueMs": 2400, "impactTimeMs": 2850, "damageMultiplier": 0.45, "canParry": true, "canDodge": true, "statusEffect": null, "clip": "atk_nightfall_3", "drain": 0.15, "drainEvent": "nightfall_drain", "fx": [{"id": "res://assets/sprites/vfx/enemy_veyrath/ne_3", "at": "base", "t": -0.06, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/sh_gust", "at": "base", "t": 0.0, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/ne_hit3_back", "at": "hero_ground", "t": 0.0, "px": 4.96, "behind": true, "on": "HIT"}, {"id": "res://assets/sprites/vfx/enemy_veyrath/ne_hit3_front", "at": "hero_ground", "t": 0.0, "px": 4.96, "on": "HIT"}, {"shake": [11, 0.2], "t": 0.0, "stop": 0.05, "stays": true}]},
-            {"telegraphCueMs": 3100, "impactTimeMs": 3700, "damageMultiplier": 0.5, "canParry": true, "canDodge": true, "statusEffect": null, "clip": "atk_nightfall_4", "drain": 0.15, "shots": [], "drainEvent": "nightfall_drain", "graveDodge": "clear", "approach": "march", "march": [[-0.6, 0.0], [-0.56, 0.0], [-0.34, 1.0]], "reach": 400, "fx": [{"ghosts": 3, "t": -0.5, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/sh_gust", "at": "base", "t": -0.13, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/ne_quills_back", "at": "hero_home", "t": -0.3, "px": 4.96, "stays": true, "behind": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/ne_quills_front", "at": "hero_home", "t": -0.3, "px": 4.96, "stays": true}, {"shake": [8, 0.26], "t": -0.04, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/ne_hit4_back", "at": "hero_ground", "t": 0.0, "px": 4.96, "behind": true, "on": "HIT"}, {"id": "res://assets/sprites/vfx/enemy_veyrath/ne_hit4_front", "at": "hero_ground", "t": 0.0, "px": 4.96, "on": "HIT"}]},
-            {"telegraphCueMs": 3950, "impactTimeMs": 4550, "damageMultiplier": 0.55, "canParry": true, "canDodge": true, "statusEffect": null, "clip": "atk_nightfall_5", "push": 60, "toss": 130, "drain": 0.15, "drainEvent": "nightfall_drain", "approach": "march", "march": [[-0.6, 0.0], [-0.36, 0.0], [-0.12, 1.0]], "reach": 240, "fx": [{"ghosts": 4, "t": -0.26, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/ne_5", "at": "base", "t": -0.09, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/rp_torn_back", "at": "hero_ground", "t": 0.0, "px": 4.96, "behind": true, "on": "HIT"}, {"id": "res://assets/sprites/vfx/enemy_veyrath/rp_torn_front", "at": "hero_ground", "t": 0.0, "px": 4.96, "on": "HIT"}, {"shake": [11, 0.2], "t": 0.0, "stop": 0.05, "stays": true}]},
-            {"telegraphCueMs": 4800, "impactTimeMs": 5660, "damageMultiplier": 1.15, "canParry": false, "canDodge": true, "statusEffect": null, "clip": "atk_nightfall_6", "drain": 0.15, "consumeMiasma": 0.25, "fear": {"vuln": 0.15, "turns": 2, "ap": 1}, "lowHpIgnoreDef": {"below": 0.3, "ratio": 1.0}, "blaze": {"at": "scythe_gem", "from": -0.4, "to": -0.08}, "skySplit": -0.02, "drainEvent": "nightfall_drain", "graveDodge": "clear", "fx": [{"id": "res://assets/sprites/vfx/enemy_veyrath/sh_gust", "at": "base", "t": -0.66, "px": 4.96, "stays": true}, {"ghosts": 4, "t": -0.62, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/sh_gust", "at": "base", "t": -0.48, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/se_draw", "at": "scythe_gem", "t": -0.42, "px": 4.96, "stays": true, "speed": 1.6}, {"ghosts": 5, "t": -0.07, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/ne_6", "at": "base", "t": -0.11, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/ne_rent_back", "at": "hero_home", "t": -0.03, "px": 4.96, "stays": true, "behind": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/ne_rent_front", "at": "hero_home", "t": -0.03, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/vf_floor_back", "at": "hero_home", "t": 0.0, "px": 4.96, "stays": true, "behind": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/vf_floor_front", "at": "hero_home", "t": 0.0, "px": 4.96, "stays": true}, {"shake": [20, 0.4], "t": 0.0, "stop": 0.1, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/ne_pillar_back", "at": "hero_ground", "t": 0.04, "px": 4.96, "behind": true, "on": "HIT"}, {"id": "res://assets/sprites/vfx/enemy_veyrath/ne_pillar_front", "at": "hero_ground", "t": 0.04, "px": 4.96, "on": "HIT"}, {"shake": [12, 0.4], "t": 0.2, "on": "HIT"}, {"id": "res://assets/sprites/vfx/enemy_veyrath/sh_gust", "at": "base", "t": 0.4, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/sh_knee", "at": "sole", "t": 0.69, "px": 4.96, "stays": true}]}
+            {"telegraphCueMs": 700, "impactTimeMs": 1350, "damageMultiplier": 0.35, "canParry": true, "kind": "at", "canDodge": true, "statusEffect": null, "clip": "atk_nightfall_1", "drain": 0.15, "heartbeat": [-0.66, -0.4], "blaze": {"at": "scythe_gem", "from": -0.72, "to": -0.2}, "shots": [{"id": "res://assets/sprites/vfx/enemy_veyrath/ne_knot", "from": ["scythe_gem"], "arrive": 0.0, "travel": 0.2, "px": 4.96, "aim": true, "loop": true}], "drainEvent": "nightfall_drain", "graveDodge": "clear", "fx": [{"id": "res://assets/sprites/vfx/enemy_veyrath/sh_gust", "at": "base", "t": -0.72, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/se_draw", "at": "scythe_gem", "t": -0.72, "px": 4.96, "stays": true, "speed": 1.2}, {"shake": [7, 0.2], "t": -0.2, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/ne_burst_back", "at": "hero_home", "t": 0.0, "px": 4.96, "stays": true, "behind": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/ne_burst_front", "at": "hero_home", "t": 0.0, "px": 4.96, "stays": true}, {"shake": [14, 0.28], "t": 0.0, "stop": 0.06, "stays": true}]},
+            {"telegraphCueMs": 1570, "impactTimeMs": 2120, "damageMultiplier": 0.45, "canParry": true, "kind": "at", "canDodge": true, "statusEffect": null, "clip": "atk_nightfall_2", "drain": 0.15, "drainEvent": "nightfall_drain", "approach": "march", "march": [[-0.55, 0.0], [-0.3, 0.0], [-0.22, 0.3], [-0.11, 1.0]], "reach": 240, "fx": [{"id": "res://assets/sprites/vfx/enemy_veyrath/sh_gust", "at": "base", "t": -0.25, "px": 4.96, "stays": true}, {"ghosts": 5, "t": -0.24, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/ne_2", "at": "base", "t": -0.08, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/ne_hit2_back", "at": "hero_ground", "t": 0.0, "px": 4.96, "behind": true, "on": "HIT"}, {"id": "res://assets/sprites/vfx/enemy_veyrath/ne_hit2_front", "at": "hero_ground", "t": 0.0, "px": 4.96, "on": "HIT"}, {"shake": [9, 0.16], "t": 0.0, "stop": 0.03, "stays": true}]},
+            {"telegraphCueMs": 2400, "impactTimeMs": 2850, "damageMultiplier": 0.45, "canParry": true, "kind": "at", "canDodge": true, "statusEffect": null, "clip": "atk_nightfall_3", "drain": 0.15, "drainEvent": "nightfall_drain", "fx": [{"id": "res://assets/sprites/vfx/enemy_veyrath/ne_3", "at": "base", "t": -0.06, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/sh_gust", "at": "base", "t": 0.0, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/ne_hit3_back", "at": "hero_ground", "t": 0.0, "px": 4.96, "behind": true, "on": "HIT"}, {"id": "res://assets/sprites/vfx/enemy_veyrath/ne_hit3_front", "at": "hero_ground", "t": 0.0, "px": 4.96, "on": "HIT"}, {"shake": [11, 0.2], "t": 0.0, "stop": 0.05, "stays": true}]},
+            {"telegraphCueMs": 3100, "impactTimeMs": 3700, "damageMultiplier": 0.5, "canParry": true, "kind": "at", "canDodge": true, "statusEffect": null, "clip": "atk_nightfall_4", "drain": 0.15, "shots": [], "drainEvent": "nightfall_drain", "graveDodge": "clear", "approach": "march", "march": [[-0.6, 0.0], [-0.56, 0.0], [-0.34, 1.0]], "reach": 400, "fx": [{"ghosts": 3, "t": -0.5, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/sh_gust", "at": "base", "t": -0.13, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/ne_quills_back", "at": "hero_home", "t": -0.3, "px": 4.96, "stays": true, "behind": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/ne_quills_front", "at": "hero_home", "t": -0.3, "px": 4.96, "stays": true}, {"shake": [8, 0.26], "t": -0.04, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/ne_hit4_back", "at": "hero_ground", "t": 0.0, "px": 4.96, "behind": true, "on": "HIT"}, {"id": "res://assets/sprites/vfx/enemy_veyrath/ne_hit4_front", "at": "hero_ground", "t": 0.0, "px": 4.96, "on": "HIT"}]},
+            {"telegraphCueMs": 3950, "impactTimeMs": 4550, "damageMultiplier": 0.55, "canParry": true, "kind": "at", "canDodge": true, "statusEffect": null, "clip": "atk_nightfall_5", "push": 60, "toss": 130, "drain": 0.15, "drainEvent": "nightfall_drain", "approach": "march", "march": [[-0.6, 0.0], [-0.36, 0.0], [-0.12, 1.0]], "reach": 240, "fx": [{"ghosts": 4, "t": -0.26, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/ne_5", "at": "base", "t": -0.09, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/rp_torn_back", "at": "hero_ground", "t": 0.0, "px": 4.96, "behind": true, "on": "HIT"}, {"id": "res://assets/sprites/vfx/enemy_veyrath/rp_torn_front", "at": "hero_ground", "t": 0.0, "px": 4.96, "on": "HIT"}, {"shake": [11, 0.2], "t": 0.0, "stop": 0.05, "stays": true}]},
+            {"telegraphCueMs": 4800, "impactTimeMs": 5660, "damageMultiplier": 1.15, "canParry": true, "kind": "at", "canDodge": true, "statusEffect": null, "clip": "atk_nightfall_6", "drain": 0.15, "consumeMiasma": 0.25, "fear": {"vuln": 0.15, "turns": 2, "ap": 1}, "lowHpIgnoreDef": {"below": 0.3, "ratio": 1.0}, "blaze": {"at": "scythe_gem", "from": -0.4, "to": -0.08}, "skySplit": -0.02, "drainEvent": "nightfall_drain", "graveDodge": "clear", "fx": [{"id": "res://assets/sprites/vfx/enemy_veyrath/sh_gust", "at": "base", "t": -0.66, "px": 4.96, "stays": true}, {"ghosts": 4, "t": -0.62, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/sh_gust", "at": "base", "t": -0.48, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/se_draw", "at": "scythe_gem", "t": -0.42, "px": 4.96, "stays": true, "speed": 1.6}, {"ghosts": 5, "t": -0.07, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/ne_6", "at": "base", "t": -0.11, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/ne_rent_back", "at": "hero_home", "t": -0.03, "px": 4.96, "stays": true, "behind": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/ne_rent_front", "at": "hero_home", "t": -0.03, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/vf_floor_back", "at": "hero_home", "t": 0.0, "px": 4.96, "stays": true, "behind": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/vf_floor_front", "at": "hero_home", "t": 0.0, "px": 4.96, "stays": true}, {"shake": [20, 0.4], "t": 0.0, "stop": 0.1, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/ne_pillar_back", "at": "hero_ground", "t": 0.04, "px": 4.96, "behind": true, "on": "HIT"}, {"id": "res://assets/sprites/vfx/enemy_veyrath/ne_pillar_front", "at": "hero_ground", "t": 0.04, "px": 4.96, "on": "HIT"}, {"shake": [12, 0.4], "t": 0.2, "on": "HIT"}, {"id": "res://assets/sprites/vfx/enemy_veyrath/sh_gust", "at": "base", "t": 0.4, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_veyrath/sh_knee", "at": "sole", "t": 0.69, "px": 4.96, "stays": true}]}
           ]
         }
       ],
@@ -261,7 +261,7 @@
           "reach": 240,
           "heavy": true,
           "hits": [
-            {"telegraphCueMs": 60, "impactTimeMs": 1180, "damageMultiplier": 1.4, "canParry": false, "canDodge": true, "statusEffect": null, "clip": "atk_cleave_1", "approach": "march", "early": true, "march": [[-1.5, 0.0], [-1.36, 0.06], [-1.14, 0.2], [-1.02, 0.25], [-0.72, 0.5], [-0.42, 0.53], [-0.32, 0.64], [-0.14, 0.96], [-0.06, 1.0]], "fx": [{"id": "res://assets/sprites/vfx/enemy_vaelor/iron_step", "at": "sole", "t": -1.12, "px": 3.31}, {"shake": [4, 0.1], "t": -1.12}, {"id": "res://assets/sprites/vfx/enemy_vaelor/iron_step", "at": "sole_far", "t": -0.68, "px": 3.31}, {"shake": [5, 0.1], "t": -0.68}, {"flare": "d4cee6", "at": "edge", "t": -0.5, "size": 100}, {"id": "res://assets/sprites/vfx/enemy_vaelor/iron_step", "at": "sole_far", "t": -0.28, "px": 3.31}, {"ghosts": 4, "t": -0.24}, {"id": "res://assets/sprites/vfx/enemy_vaelor/iron_step", "at": "sole", "t": -0.09, "px": 3.31}, {"id": "res://assets/sprites/vfx/enemy_vaelor/gravity_arc", "at": "base", "t": -0.12, "px": 4.96}, {"id": "res://assets/sprites/vfx/enemy_vaelor/slab_rip_back", "at": "hero_ground", "t": -0.04, "px": 4.96, "dx": 30, "behind": true, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_vaelor/slab_rip_front", "at": "hero_ground", "t": -0.04, "px": 4.96, "dx": 30, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_vaelor/crush_l", "at": "hero_chest", "t": 0.0, "px": 4.96, "on": "HIT"}, {"shake": [16, 0.32], "stop": 0.09, "t": 0.0}]}
+            {"telegraphCueMs": 60, "impactTimeMs": 1180, "damageMultiplier": 1.4, "canParry": true, "kind": "at", "canDodge": true, "statusEffect": null, "clip": "atk_cleave_1", "approach": "march", "early": true, "march": [[-1.5, 0.0], [-1.36, 0.06], [-1.14, 0.2], [-1.02, 0.25], [-0.72, 0.5], [-0.42, 0.53], [-0.32, 0.64], [-0.14, 0.96], [-0.06, 1.0]], "fx": [{"id": "res://assets/sprites/vfx/enemy_vaelor/iron_step", "at": "sole", "t": -1.12, "px": 3.31}, {"shake": [4, 0.1], "t": -1.12}, {"id": "res://assets/sprites/vfx/enemy_vaelor/iron_step", "at": "sole_far", "t": -0.68, "px": 3.31}, {"shake": [5, 0.1], "t": -0.68}, {"flare": "d4cee6", "at": "edge", "t": -0.5, "size": 100}, {"id": "res://assets/sprites/vfx/enemy_vaelor/iron_step", "at": "sole_far", "t": -0.28, "px": 3.31}, {"ghosts": 4, "t": -0.24}, {"id": "res://assets/sprites/vfx/enemy_vaelor/iron_step", "at": "sole", "t": -0.09, "px": 3.31}, {"id": "res://assets/sprites/vfx/enemy_vaelor/gravity_arc", "at": "base", "t": -0.12, "px": 4.96}, {"id": "res://assets/sprites/vfx/enemy_vaelor/slab_rip_back", "at": "hero_ground", "t": -0.04, "px": 4.96, "dx": 30, "behind": true, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_vaelor/slab_rip_front", "at": "hero_ground", "t": -0.04, "px": 4.96, "dx": 30, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_vaelor/crush_l", "at": "hero_chest", "t": 0.0, "px": 4.96, "on": "HIT"}, {"shake": [16, 0.32], "stop": 0.09, "t": 0.0}]}
           ]
         },
         {
@@ -271,10 +271,10 @@
           "weight": 25,
           "reach": 240,
           "hits": [
-            {"telegraphCueMs": 300, "impactTimeMs": 1000, "damageMultiplier": 0.45, "canParry": true, "canDodge": true, "statusEffect": null, "clip": "atk_flurry_1", "approach": "march", "early": true, "march": [[-1.36, 0.0], [-1.24, 0.06], [-1.04, 0.22], [-0.94, 0.26], [-0.66, 0.5], [-0.4, 0.53], [-0.3, 0.66], [-0.14, 0.96], [-0.06, 1.0]], "fx": [{"id": "res://assets/sprites/vfx/enemy_vaelor/iron_step", "at": "sole", "t": -1.0, "px": 3.31}, {"shake": [4, 0.1], "t": -1.0}, {"id": "res://assets/sprites/vfx/enemy_vaelor/iron_step", "at": "sole_far", "t": -0.62, "px": 3.31}, {"shake": [4, 0.1], "t": -0.62}, {"flare": "d4cee6", "at": "edge", "t": -0.44, "size": 72}, {"id": "res://assets/sprites/vfx/enemy_vaelor/iron_step", "at": "sole", "t": -0.08, "px": 3.31}, {"id": "res://assets/sprites/vfx/enemy_vaelor/rain_rise", "at": "base", "t": -0.12, "px": 4.96}, {"id": "res://assets/sprites/vfx/enemy_vaelor/crush_s", "at": "hero_chest", "t": 0.0, "px": 4.96, "on": "HIT"}, {"shake": [8, 0.14], "t": 0.0}]},
-            {"telegraphCueMs": 1220, "impactTimeMs": 1540, "damageMultiplier": 0.45, "canParry": true, "canDodge": true, "statusEffect": null, "clip": "atk_flurry_2", "fx": [{"flare": "d4cee6", "at": "edge", "t": -0.14, "size": 72}, {"id": "res://assets/sprites/vfx/enemy_vaelor/iron_step", "at": "sole", "t": -0.02, "px": 3.31}, {"id": "res://assets/sprites/vfx/enemy_vaelor/rain_fall", "at": "base", "t": -0.12, "px": 4.96}, {"id": "res://assets/sprites/vfx/enemy_vaelor/stab_crack", "at": "edge", "t": 0.05, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_vaelor/crush_s", "at": "hero_chest", "t": 0.0, "px": 4.96, "on": "HIT"}, {"shake": [9, 0.16], "t": 0.02}]},
-            {"telegraphCueMs": 1760, "impactTimeMs": 2220, "damageMultiplier": 0.5, "canParry": true, "canDodge": true, "statusEffect": null, "clip": "atk_flurry_3", "approach": "march", "reach": 160, "march": [[-0.24, 0.0], [-0.17, 0.2], [-0.08, 0.85], [-0.04, 1.0]], "fx": [{"flare": "d4cee6", "at": "claw", "t": -0.15, "size": 76}, {"id": "res://assets/sprites/vfx/enemy_vaelor/iron_step", "at": "sole", "t": -0.02, "px": 3.31}, {"id": "res://assets/sprites/vfx/enemy_vaelor/rain_claw", "at": "base", "t": -0.12, "px": 4.96}, {"id": "res://assets/sprites/vfx/enemy_vaelor/claw_shut", "at": "hero_chest", "t": 0.0, "px": 4.96, "on": "HIT"}, {"shake": [8, 0.14], "t": 0.0}]},
-            {"telegraphCueMs": 2440, "impactTimeMs": 3060, "damageMultiplier": 0.7, "canParry": false, "canDodge": true, "statusEffect": null, "clip": "atk_flurry_4", "bleed": {"atk": 0.14, "turns": 2}, "bleedFx": [{"id": "res://assets/sprites/vfx/enemy_vaelor/bleed_droplets", "dy": 30, "px": 4.4}], "approach": "march", "march": [[-0.56, 0.0], [-0.5, 0.25], [-0.4, 1.45], [-0.34, 1.7], [-0.07, 1.7], [-0.01, 1.0]], "fx": [{"id": "res://assets/sprites/vfx/enemy_vaelor/iron_step", "at": "sole_far", "t": -0.32, "px": 3.31}, {"flare": "d4cee6", "at": "edge", "t": -0.28, "size": 76}, {"flare": "d4cee6", "at": "edge", "t": -0.13, "size": 100}, {"ghosts": 3, "t": -0.05}, {"id": "res://assets/sprites/vfx/enemy_vaelor/iron_step", "at": "sole", "t": 0.0, "px": 3.31}, {"id": "res://assets/sprites/vfx/enemy_vaelor/void_pierce", "at": "hero_chest", "t": -0.05, "px": 4.96, "dy": 16}, {"id": "res://assets/sprites/vfx/enemy_vaelor/void_out", "at": "hero_chest", "t": 0.0, "px": 4.96, "dy": 16, "on": "HIT", "behind": true}, {"shake": [13, 0.22], "stop": 0.05, "t": 0.0}]}
+            {"telegraphCueMs": 300, "impactTimeMs": 1000, "damageMultiplier": 0.45, "canParry": true, "kind": "at", "canDodge": true, "statusEffect": null, "clip": "atk_flurry_1", "approach": "march", "early": true, "march": [[-1.36, 0.0], [-1.24, 0.06], [-1.04, 0.22], [-0.94, 0.26], [-0.66, 0.5], [-0.4, 0.53], [-0.3, 0.66], [-0.14, 0.96], [-0.06, 1.0]], "fx": [{"id": "res://assets/sprites/vfx/enemy_vaelor/iron_step", "at": "sole", "t": -1.0, "px": 3.31}, {"shake": [4, 0.1], "t": -1.0}, {"id": "res://assets/sprites/vfx/enemy_vaelor/iron_step", "at": "sole_far", "t": -0.62, "px": 3.31}, {"shake": [4, 0.1], "t": -0.62}, {"flare": "d4cee6", "at": "edge", "t": -0.44, "size": 72}, {"id": "res://assets/sprites/vfx/enemy_vaelor/iron_step", "at": "sole", "t": -0.08, "px": 3.31}, {"id": "res://assets/sprites/vfx/enemy_vaelor/rain_rise", "at": "base", "t": -0.12, "px": 4.96}, {"id": "res://assets/sprites/vfx/enemy_vaelor/crush_s", "at": "hero_chest", "t": 0.0, "px": 4.96, "on": "HIT"}, {"shake": [8, 0.14], "t": 0.0}]},
+            {"telegraphCueMs": 1220, "impactTimeMs": 1540, "damageMultiplier": 0.45, "canParry": true, "kind": "at", "canDodge": true, "statusEffect": null, "clip": "atk_flurry_2", "fx": [{"flare": "d4cee6", "at": "edge", "t": -0.14, "size": 72}, {"id": "res://assets/sprites/vfx/enemy_vaelor/iron_step", "at": "sole", "t": -0.02, "px": 3.31}, {"id": "res://assets/sprites/vfx/enemy_vaelor/rain_fall", "at": "base", "t": -0.12, "px": 4.96}, {"id": "res://assets/sprites/vfx/enemy_vaelor/stab_crack", "at": "edge", "t": 0.05, "px": 4.96, "stays": true}, {"id": "res://assets/sprites/vfx/enemy_vaelor/crush_s", "at": "hero_chest", "t": 0.0, "px": 4.96, "on": "HIT"}, {"shake": [9, 0.16], "t": 0.02}]},
+            {"telegraphCueMs": 1760, "impactTimeMs": 2220, "damageMultiplier": 0.5, "canParry": true, "kind": "at", "canDodge": true, "statusEffect": null, "clip": "atk_flurry_3", "approach": "march", "reach": 160, "march": [[-0.24, 0.0], [-0.17, 0.2], [-0.08, 0.85], [-0.04, 1.0]], "fx": [{"flare": "d4cee6", "at": "claw", "t": -0.15, "size": 76}, {"id": "res://assets/sprites/vfx/enemy_vaelor/iron_step", "at": "sole", "t": -0.02, "px": 3.31}, {"id": "res://assets/sprites/vfx/enemy_vaelor/rain_claw", "at": "base", "t": -0.12, "px": 4.96}, {"id": "res://assets/sprites/vfx/enemy_vaelor/claw_shut", "at": "hero_chest", "t": 0.0, "px": 4.96, "on": "HIT"}, {"shake": [8, 0.14], "t": 0.0}]},
+            {"telegraphCueMs": 2440, "impactTimeMs": 3060, "damageMultiplier": 0.7, "canParry": true, "kind": "at", "canDodge": true, "statusEffect": null, "clip": "atk_flurry_4", "bleed": {"atk": 0.14, "turns": 2}, "bleedFx": [{"id": "res://assets/sprites/vfx/enemy_vaelor/bleed_droplets", "dy": 30, "px": 4.4}], "approach": "march", "march": [[-0.56, 0.0], [-0.5, 0.25], [-0.4, 1.45], [-0.34, 1.7], [-0.07, 1.7], [-0.01, 1.0]], "fx": [{"id": "res://assets/sprites/vfx/enemy_vaelor/iron_step", "at": "sole_far", "t": -0.32, "px": 3.31}, {"flare": "d4cee6", "at": "edge", "t": -0.28, "size": 76}, {"flare": "d4cee6", "at": "edge", "t": -0.13, "size": 100}, {"ghosts": 3, "t": -0.05}, {"id": "res://assets/sprites/vfx/enemy_vaelor/iron_step", "at": "sole", "t": 0.0, "px": 3.31}, {"id": "res://assets/sprites/vfx/enemy_vaelor/void_pierce", "at": "hero_chest", "t": -0.05, "px": 4.96, "dy": 16, "until": "parry"}, {"id": "res://assets/sprites/vfx/enemy_vaelor/void_out", "at": "hero_chest", "t": 0.0, "px": 4.96, "dy": 16, "on": "HIT", "behind": true}, {"shake": [13, 0.22], "stop": 0.05, "t": 0.0}]}
           ]
         },
         {
@@ -284,8 +284,8 @@
           "weight": 20,
           "approach": "none",
           "hits": [
-            {"telegraphCueMs": 480, "impactTimeMs": 1500, "damageMultiplier": 0.6, "canParry": false, "canDodge": true, "statusEffect": null, "clip": "atk_rift_1", "graveDodge": "clear", "fx": [{"flare": "d4cee6", "at": "edge", "t": -1.08, "size": 110}, {"id": "res://assets/sprites/vfx/enemy_vaelor/iron_step", "at": "sole", "t": -0.86, "px": 3.31}, {"id": "res://assets/sprites/vfx/enemy_vaelor/stab_crack", "at": "edge", "t": -0.84, "px": 4.96}, {"shake": [7, 0.16], "t": -0.84}, {"rift": "crack", "t": -0.82, "travel": 0.38}, {"rift": "tell", "t": -0.44, "life": 0.44}, {"rift": "rocks", "t": -0.02, "shake": [10, 0.22]}, {"shake": [4, 0.12], "t": 0.0}]},
-            {"telegraphCueMs": 1900, "impactTimeMs": 2750, "damageMultiplier": 0.8, "canParry": false, "canDodge": true, "statusEffect": null, "clip": "atk_rift_2", "graveDodge": "clear", "fx": [{"flare": "d4cee6", "at": "edge", "t": -0.9, "size": 100}, {"id": "res://assets/sprites/vfx/enemy_vaelor/iron_step", "at": "sole", "t": -0.76, "px": 3.31}, {"id": "res://assets/sprites/vfx/enemy_vaelor/stab_crack", "at": "edge", "t": -0.77, "px": 4.96}, {"shake": [10, 0.2], "t": -0.77}, {"rift": "crack", "t": -0.75, "travel": 0.3}, {"rift": "tell", "t": -0.45, "life": 0.45, "big": true}, {"rift": "rocks", "t": -0.02, "big": true, "shake": [15, 0.3]}, {"shake": [6, 0.14], "t": 0.0}]}
+            {"telegraphCueMs": 480, "impactTimeMs": 1500, "damageMultiplier": 0.6, "canParry": false, "kind": "below", "canDodge": true, "statusEffect": null, "clip": "atk_rift_1", "graveDodge": "clear", "fx": [{"flare": "d4cee6", "at": "edge", "t": -1.08, "size": 110}, {"id": "res://assets/sprites/vfx/enemy_vaelor/iron_step", "at": "sole", "t": -0.86, "px": 3.31}, {"id": "res://assets/sprites/vfx/enemy_vaelor/stab_crack", "at": "edge", "t": -0.84, "px": 4.96}, {"shake": [7, 0.16], "t": -0.84}, {"rift": "crack", "t": -0.82, "travel": 0.38}, {"rift": "tell", "t": -0.44, "life": 0.44}, {"rift": "rocks", "t": -0.02, "shake": [10, 0.22]}, {"shake": [4, 0.12], "t": 0.0}]},
+            {"telegraphCueMs": 1900, "impactTimeMs": 2750, "damageMultiplier": 0.8, "canParry": false, "kind": "below", "canDodge": true, "statusEffect": null, "clip": "atk_rift_2", "graveDodge": "clear", "fx": [{"flare": "d4cee6", "at": "edge", "t": -0.9, "size": 100}, {"id": "res://assets/sprites/vfx/enemy_vaelor/iron_step", "at": "sole", "t": -0.76, "px": 3.31}, {"id": "res://assets/sprites/vfx/enemy_vaelor/stab_crack", "at": "edge", "t": -0.77, "px": 4.96}, {"shake": [10, 0.2], "t": -0.77}, {"rift": "crack", "t": -0.75, "travel": 0.3}, {"rift": "tell", "t": -0.45, "life": 0.45, "big": true}, {"rift": "rocks", "t": -0.02, "big": true, "shake": [15, 0.3]}, {"shake": [6, 0.14], "t": 0.0}]}
           ]
         },
         {
@@ -304,9 +304,9 @@
             "to": 0.25
           },
           "hits": [
-            {"telegraphCueMs": 590, "impactTimeMs": 1150, "damageMultiplier": 0.35, "canParry": false, "canDodge": true, "statusEffect": null, "clip": "atk_roar_1", "ring": {"from": "roar_mouth", "born": -0.52, "grow": 0.12, "id": "res://assets/sprites/vfx/enemy_vaelor/roar_ring_m", "px": 4.96, "past": 90}, "fx": [{"id": "res://assets/sprites/vfx/enemy_vaelor/roar_draw", "at": "mouth", "t": -0.88, "px": 4.96}, {"id": "res://assets/sprites/vfx/enemy_vaelor/stab_crack", "at": "edge", "t": -1.0, "px": 4.96}, {"shake": [4, 0.1], "t": -1.0}, {"flare": "d4cee6", "at": "mouth", "t": -0.68, "size": 70}, {"flare": "ff3b2a", "at": "chest_rune", "t": -0.62, "size": 60}, {"id": "res://assets/sprites/vfx/enemy_vaelor/ash_ember_burst", "at": "mouth", "t": -0.5, "px": 4.96, "dx": -20}, {"shake": [7, 0.3], "t": -0.52}]},
-            {"telegraphCueMs": 1470, "impactTimeMs": 2030, "damageMultiplier": 0.35, "canParry": false, "canDodge": true, "statusEffect": null, "clip": "atk_roar_2", "ring": {"from": "roar_mouth", "born": -0.52, "grow": 0.12, "id": "res://assets/sprites/vfx/enemy_vaelor/roar_ring_m", "px": 4.96, "past": 90}, "fx": [{"id": "res://assets/sprites/vfx/enemy_vaelor/roar_draw", "at": "mouth", "t": -0.88, "px": 4.96}, {"flare": "d4cee6", "at": "mouth", "t": -0.68, "size": 80}, {"flare": "ff3b2a", "at": "chest_rune", "t": -0.62, "size": 70}, {"id": "res://assets/sprites/vfx/enemy_vaelor/ash_ember_burst", "at": "mouth", "t": -0.5, "px": 4.96, "dx": -20}, {"shake": [9, 0.3], "t": -0.52}]},
-            {"telegraphCueMs": 2390, "impactTimeMs": 2950, "damageMultiplier": 0.35, "canParry": false, "canDodge": true, "statusEffect": null, "clip": "atk_roar_3", "ring": {"from": "roar_mouth", "born": -0.52, "grow": 0.12, "id": "res://assets/sprites/vfx/enemy_vaelor/roar_ring_l", "px": 4.96, "past": 90}, "fx": [{"id": "res://assets/sprites/vfx/enemy_vaelor/roar_draw", "at": "mouth", "t": -0.88, "px": 4.96}, {"flare": "d4cee6", "at": "mouth", "t": -0.68, "size": 100}, {"flare": "ff3b2a", "at": "chest_rune", "t": -0.62, "size": 90}, {"id": "res://assets/sprites/vfx/enemy_vaelor/ash_ember_burst", "at": "mouth", "t": -0.5, "px": 4.96, "dx": -20}, {"shake": [14, 0.3], "t": -0.52}]}
+            {"telegraphCueMs": 590, "impactTimeMs": 1150, "damageMultiplier": 0.35, "canParry": false, "kind": "roar", "canDodge": true, "statusEffect": null, "clip": "atk_roar_1", "ring": {"from": "roar_mouth", "born": -0.52, "grow": 0.12, "id": "res://assets/sprites/vfx/enemy_vaelor/roar_ring_m", "px": 4.96, "past": 90}, "fx": [{"id": "res://assets/sprites/vfx/enemy_vaelor/roar_draw", "at": "mouth", "t": -0.88, "px": 4.96}, {"id": "res://assets/sprites/vfx/enemy_vaelor/stab_crack", "at": "edge", "t": -1.0, "px": 4.96}, {"shake": [4, 0.1], "t": -1.0}, {"flare": "d4cee6", "at": "mouth", "t": -0.68, "size": 70}, {"flare": "ff3b2a", "at": "chest_rune", "t": -0.62, "size": 60}, {"id": "res://assets/sprites/vfx/enemy_vaelor/ash_ember_burst", "at": "mouth", "t": -0.5, "px": 4.96, "dx": -20}, {"shake": [7, 0.3], "t": -0.52}]},
+            {"telegraphCueMs": 1470, "impactTimeMs": 2030, "damageMultiplier": 0.35, "canParry": false, "kind": "roar", "canDodge": true, "statusEffect": null, "clip": "atk_roar_2", "ring": {"from": "roar_mouth", "born": -0.52, "grow": 0.12, "id": "res://assets/sprites/vfx/enemy_vaelor/roar_ring_m", "px": 4.96, "past": 90}, "fx": [{"id": "res://assets/sprites/vfx/enemy_vaelor/roar_draw", "at": "mouth", "t": -0.88, "px": 4.96}, {"flare": "d4cee6", "at": "mouth", "t": -0.68, "size": 80}, {"flare": "ff3b2a", "at": "chest_rune", "t": -0.62, "size": 70}, {"id": "res://assets/sprites/vfx/enemy_vaelor/ash_ember_burst", "at": "mouth", "t": -0.5, "px": 4.96, "dx": -20}, {"shake": [9, 0.3], "t": -0.52}]},
+            {"telegraphCueMs": 2390, "impactTimeMs": 2950, "damageMultiplier": 0.35, "canParry": false, "kind": "roar", "canDodge": true, "statusEffect": null, "clip": "atk_roar_3", "ring": {"from": "roar_mouth", "born": -0.52, "grow": 0.12, "id": "res://assets/sprites/vfx/enemy_vaelor/roar_ring_l", "px": 4.96, "past": 90}, "fx": [{"id": "res://assets/sprites/vfx/enemy_vaelor/roar_draw", "at": "mouth", "t": -0.88, "px": 4.96}, {"flare": "d4cee6", "at": "mouth", "t": -0.68, "size": 100}, {"flare": "ff3b2a", "at": "chest_rune", "t": -0.62, "size": 90}, {"id": "res://assets/sprites/vfx/enemy_vaelor/ash_ember_burst", "at": "mouth", "t": -0.5, "px": 4.96, "dx": -20}, {"shake": [14, 0.3], "t": -0.52}]}
           ]
         }
       ]
@@ -336,7 +336,7 @@
               "telegraphCueMs": 400,
               "impactTimeMs": 1150,
               "damageMultiplier": 1.0,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_gthrust_1",
@@ -425,7 +425,7 @@
               "telegraphCueMs": 400,
               "impactTimeMs": 1100,
               "damageMultiplier": 0.6,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_gcombo_1",
@@ -504,7 +504,7 @@
               "telegraphCueMs": 1487,
               "impactTimeMs": 2047,
               "damageMultiplier": 0.8,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_gcombo_2",
@@ -593,7 +593,7 @@
               "telegraphCueMs": 400,
               "impactTimeMs": 1150,
               "damageMultiplier": 1.0,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_sthrust_1",
@@ -683,7 +683,7 @@
               "telegraphCueMs": 400,
               "impactTimeMs": 1100,
               "damageMultiplier": 0.6,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_scombo_1",
@@ -766,7 +766,7 @@
               "telegraphCueMs": 1500,
               "impactTimeMs": 2060,
               "damageMultiplier": 0.8,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_scombo_2",
@@ -855,7 +855,7 @@
               "telegraphCueMs": 450,
               "impactTimeMs": 1150,
               "damageMultiplier": 1.0,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_kfire_1",
@@ -907,7 +907,7 @@
               "telegraphCueMs": 900,
               "impactTimeMs": 1500,
               "damageMultiplier": 0.6,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_kvolley_1",
@@ -988,7 +988,7 @@
               "telegraphCueMs": 1550,
               "impactTimeMs": 1950,
               "damageMultiplier": 0.6,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "fx": [
@@ -1042,7 +1042,7 @@
               "telegraphCueMs": 2000,
               "impactTimeMs": 2450,
               "damageMultiplier": 1.0,
-              "canParry": false,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "fx": [
@@ -1107,7 +1107,7 @@
           "weight": 20,
           "approach": "none",
           "hits": [
-            {"telegraphCueMs": 450, "impactTimeMs": 1150, "damageMultiplier": 0.6, "canParry": true, "canDodge": true, "statusEffect": null, "clip": "atk_fan_1", "approach": "path", "path": [[-1.15, 561.6], [-1.117, 561.9], [-1.083, 562.6], [-1.05, 563.5], [-1.017, 564.5], [-0.983, 565.3], [-0.95, 565.9], [-0.917, 566.7], [-0.883, 572.7], [-0.85, 581.8], [-0.817, 589.5], [-0.783, 592.2], [-0.75, 599.1], [-0.717, 612.7], [-0.683, 629.4], [-0.65, 645.3], [-0.617, 656.7], [-0.583, 661.7], [-0.55, 668.9], [-0.517, 673.6], [-0.483, 675.8], [-0.45, 675.0], [-0.417, 670.5], [-0.383, 666.5], [-0.35, 665.8], [-0.317, 665.0], [-0.283, 663.8], [-0.25, 662.6], [-0.217, 662.0], [-0.183, 660.3], [-0.15, 654.7], [-0.117, 646.7], [-0.083, 638.4], [-0.05, 631.5], [-0.017, 628.1], [0.017, 628.7], [0.05, 630.6], [0.083, 631.9], [0.117, 635.0], [0.15, 645.0], [0.183, 658.4], [0.217, 671.4], [0.25, 680.3], [0.283, 681.5]], "early": true, "fx": [
+            {"telegraphCueMs": 450, "impactTimeMs": 1150, "damageMultiplier": 0.6, "canParry": true, "kind": "at", "canDodge": true, "statusEffect": null, "clip": "atk_fan_1", "approach": "path", "path": [[-1.15, 561.6], [-1.117, 561.9], [-1.083, 562.6], [-1.05, 563.5], [-1.017, 564.5], [-0.983, 565.3], [-0.95, 565.9], [-0.917, 566.7], [-0.883, 572.7], [-0.85, 581.8], [-0.817, 589.5], [-0.783, 592.2], [-0.75, 599.1], [-0.717, 612.7], [-0.683, 629.4], [-0.65, 645.3], [-0.617, 656.7], [-0.583, 661.7], [-0.55, 668.9], [-0.517, 673.6], [-0.483, 675.8], [-0.45, 675.0], [-0.417, 670.5], [-0.383, 666.5], [-0.35, 665.8], [-0.317, 665.0], [-0.283, 663.8], [-0.25, 662.6], [-0.217, 662.0], [-0.183, 660.3], [-0.15, 654.7], [-0.117, 646.7], [-0.083, 638.4], [-0.05, 631.5], [-0.017, 628.1], [0.017, 628.7], [0.05, 630.6], [0.083, 631.9], [0.117, 635.0], [0.15, 645.0], [0.183, 658.4], [0.217, 671.4], [0.25, 680.3], [0.283, 681.5]], "early": true, "fx": [
                                                                                                                                                                     {
                                                                                                                                                                       "id": "res://assets/sprites/vfx/enemy_skullbeak/lift_gust",
                                                                                                                                                                       "at": "floor",
@@ -1167,7 +1167,7 @@
                                                                                                                                                                       "behind": true
                                                                                                                                                                     }
                                                                                                                                                                   ]},
-            {"telegraphCueMs": 1430, "impactTimeMs": 1910, "damageMultiplier": 0.8, "canParry": true, "canDodge": true, "statusEffect": null, "clip": "atk_fan_2", "approach": "path", "path": [[-0.48, 681.7], [-0.447, 677.9], [-0.413, 671.9], [-0.38, 667.0], [-0.347, 665.8], [-0.313, 664.3], [-0.28, 661.8], [-0.247, 658.8], [-0.213, 656.1], [-0.18, 654.3], [-0.147, 653.7], [-0.113, 650.5], [-0.08, 644.4], [-0.047, 636.1], [-0.013, 626.3], [0.02, 615.6], [0.053, 604.9], [0.087, 594.7], [0.12, 585.9], [0.153, 579.1], [0.187, 574.9], [0.22, 573.9], [0.253, 572.2], [0.287, 569.2], [0.32, 565.8], [0.353, 562.9], [0.387, 561.6], [0.42, 561.6], [0.453, 561.6], [0.487, 561.6], [0.52, 561.6], [0.553, 561.6], [0.587, 561.6]], "fx": [
+            {"telegraphCueMs": 1430, "impactTimeMs": 1910, "damageMultiplier": 0.8, "canParry": true, "kind": "at", "canDodge": true, "statusEffect": null, "clip": "atk_fan_2", "approach": "path", "path": [[-0.48, 681.7], [-0.447, 677.9], [-0.413, 671.9], [-0.38, 667.0], [-0.347, 665.8], [-0.313, 664.3], [-0.28, 661.8], [-0.247, 658.8], [-0.213, 656.1], [-0.18, 654.3], [-0.147, 653.7], [-0.113, 650.5], [-0.08, 644.4], [-0.047, 636.1], [-0.013, 626.3], [0.02, 615.6], [0.053, 604.9], [0.087, 594.7], [0.12, 585.9], [0.153, 579.1], [0.187, 574.9], [0.22, 573.9], [0.253, 572.2], [0.287, 569.2], [0.32, 565.8], [0.353, 562.9], [0.387, 561.6], [0.42, 561.6], [0.453, 561.6], [0.487, 561.6], [0.52, 561.6], [0.553, 561.6], [0.587, 561.6]], "fx": [
                                                                                                                                                                      {
                                                                                                                                                                        "id": "res://assets/sprites/vfx/enemy_skullbeak/dust_puff",
                                                                                                                                                                        "at": "floor",
@@ -1238,7 +1238,7 @@
           "weight": 20,
           "approach": "none",
           "hits": [
-            {"telegraphCueMs": 600, "impactTimeMs": 1300, "damageMultiplier": 0.6, "canParry": true, "canDodge": true, "statusEffect": null, "clip": "atk_dive_1", "fx": [
+            {"telegraphCueMs": 600, "impactTimeMs": 1300, "damageMultiplier": 0.6, "canParry": true, "kind": "at", "canDodge": true, "statusEffect": null, "clip": "atk_dive_1", "fx": [
                                                                                                                                                                      {
                                                                                                                                                                        "id": "res://assets/sprites/vfx/enemy_skullbeak/lift_gust",
                                                                                                                                                                        "at": "floor",
@@ -1276,7 +1276,7 @@
                                                                                                                                                                        "on": "PARRY"
                                                                                                                                                                      }
                                                                                                                                                                    ], "approach": "path", "path": [[-1.3, 561.6], [-1.267, 561.7], [-1.233, 562.0], [-1.2, 562.5], [-1.167, 563.1], [-1.133, 563.7], [-1.1, 564.4], [-1.067, 565.0], [-1.033, 565.5], [-1.0, 565.8], [-0.967, 566.0], [-0.933, 566.7], [-0.9, 568.8], [-0.867, 571.6], [-0.833, 574.0], [-0.8, 575.0], [-0.767, 576.1], [-0.733, 578.7], [-0.7, 582.3], [-0.667, 586.2], [-0.633, 589.5], [-0.6, 591.6], [-0.567, 592.1], [-0.533, 593.1], [-0.5, 594.8], [-0.467, 596.8], [-0.433, 598.6], [-0.4, 599.8], [-0.367, 599.6], [-0.333, 594.6], [-0.3, 584.0], [-0.267, 546.0], [-0.233, 508.0], [-0.2, 470.0], [-0.167, 410.7], [-0.133, 351.3], [-0.1, 292.0], [-0.067, 210.9], [-0.033, 162.2], [0.0, 146.0], [0.033, 140.7], [0.067, 138.2], [0.1, 138.7], [0.133, 142.2], [0.167, 146.1], [0.2, 148.0], [0.233, 156.6], [0.267, 182.9]], "early": true},
-            {"telegraphCueMs": 1560, "impactTimeMs": 2040, "damageMultiplier": 0.6, "canParry": true, "canDodge": true, "statusEffect": null, "clip": "atk_dive_2", "fx": [
+            {"telegraphCueMs": 1560, "impactTimeMs": 2040, "damageMultiplier": 0.6, "canParry": true, "kind": "at", "canDodge": true, "statusEffect": null, "clip": "atk_dive_2", "fx": [
                                                                                                                                                                       {
                                                                                                                                                                         "id": "res://assets/sprites/vfx/enemy_skullbeak/dive2_wake",
                                                                                                                                                                         "at": "hero_home",
@@ -1308,7 +1308,7 @@
                                                                                                                                                                         "on": "PARRY"
                                                                                                                                                                       }
                                                                                                                                                                     ], "approach": "path", "path": [[-0.48, 176.0], [-0.447, 210.4], [-0.413, 244.9], [-0.38, 279.3], [-0.347, 313.9], [-0.313, 340.1], [-0.28, 353.8], [-0.247, 355.6], [-0.213, 350.8], [-0.18, 322.7], [-0.147, 292.3], [-0.113, 259.1], [-0.08, 214.7], [-0.047, 170.6], [-0.013, 146.2], [0.02, 140.5], [0.053, 136.9], [0.087, 136.2], [0.12, 140.2], [0.153, 145.9], [0.187, 148.2], [0.22, 157.0], [0.253, 178.2], [0.287, 211.9], [0.32, 258.1], [0.353, 316.8], [0.387, 370.6], [0.42, 421.3], [0.453, 472.1]]},
-            {"telegraphCueMs": 2500, "impactTimeMs": 3100, "damageMultiplier": 1.0, "canParry": true, "canDodge": true, "statusEffect": null, "clip": "atk_dive_3", "approach": "path", "fx": [
+            {"telegraphCueMs": 2500, "impactTimeMs": 3100, "damageMultiplier": 1.0, "canParry": true, "kind": "at", "canDodge": true, "statusEffect": null, "clip": "atk_dive_3", "approach": "path", "fx": [
                                                                                                                                                                                           {
                                                                                                                                                                                             "id": "res://assets/sprites/vfx/enemy_skullbeak/dive_fall",
                                                                                                                                                                                             "at": "hero_home",
@@ -1417,7 +1417,7 @@
               "telegraphCueMs": 480,
               "impactTimeMs": 1500,
               "damageMultiplier": 1.2,
-              "canParry": false,
+              "canParry": false, "kind": "below",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_wgrasp",
@@ -1508,7 +1508,7 @@
               "telegraphCueMs": 500,
               "impactTimeMs": 1450,
               "damageMultiplier": 0.6,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_wimps_1",
@@ -1555,7 +1555,7 @@
               "telegraphCueMs": 1700,
               "impactTimeMs": 2200,
               "damageMultiplier": 0.8,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_wimps_2",
@@ -1612,7 +1612,7 @@
               "telegraphCueMs": 500,
               "impactTimeMs": 1750,
               "damageMultiplier": 0.5,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_wgate_1",
@@ -1738,7 +1738,7 @@
               "telegraphCueMs": 2050,
               "impactTimeMs": 2450,
               "damageMultiplier": 0.5,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_wgate_2",
@@ -1849,7 +1849,7 @@
               "telegraphCueMs": 2850,
               "impactTimeMs": 3550,
               "damageMultiplier": 1.0,
-              "canParry": false,
+              "canParry": false, "kind": "breath",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_wgate_3",
@@ -1918,7 +1918,7 @@
               "telegraphCueMs": 450,
               "impactTimeMs": 1150,
               "damageMultiplier": 0.5,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_vanguard_1",
@@ -2007,7 +2007,7 @@
               "telegraphCueMs": 1430,
               "impactTimeMs": 1920,
               "damageMultiplier": 0.7,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_vanguard_2",
@@ -2073,7 +2073,7 @@
               "telegraphCueMs": 450,
               "impactTimeMs": 1200,
               "damageMultiplier": 0.6,
-              "canParry": false,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_claw_1",
@@ -2162,7 +2162,7 @@
               "telegraphCueMs": 1480,
               "impactTimeMs": 2000,
               "damageMultiplier": 0.7,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_claw_2",
@@ -2224,7 +2224,7 @@
           "darkSky": 0.42,
           "hits": [
             {
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "damageMultiplier": 0.4,
@@ -2273,7 +2273,7 @@
               ]
             },
             {
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "damageMultiplier": 0.4,
@@ -2319,7 +2319,7 @@
               "telegraphCueMs": 2300,
               "impactTimeMs": 3150,
               "damageMultiplier": 1.0,
-              "canParry": false,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_eclipse_3",
@@ -2380,7 +2380,8 @@
                   "px": 4.96,
                   "behind": true,
                   "dy": 4,
-                  "stays": true
+                  "stays": true,
+                  "until": "parry"
                 },
                 {
                   "id": "res://assets/sprites/vfx/enemy_eclipsed_knight/slam_stones",
@@ -2454,7 +2455,7 @@
               "telegraphCueMs": 480,
               "impactTimeMs": 1400,
               "damageMultiplier": 0.5,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_ctide_1",
@@ -2539,7 +2540,7 @@
               "telegraphCueMs": 1650,
               "impactTimeMs": 2080,
               "damageMultiplier": 0.7,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_ctide_2",
@@ -2599,7 +2600,7 @@
               "telegraphCueMs": 500,
               "impactTimeMs": 1600,
               "damageMultiplier": 1.1,
-              "canParry": false,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_cunder",
@@ -2616,8 +2617,10 @@
                   "at": "hero_home",
                   "t": -0.5,
                   "px": 4.96,
-                  "stays": true
+                  "stays": true,
+                  "until": "parry"
                 },
+                {"id": "res://assets/sprites/vfx/enemy_eclipse_cantor/wave_split_1", "at": "hero_home", "t": 0.0, "event": "wave_break", "flip": true, "on": "PARRY", "px": 4.96},
                 {
                   "shake": [
                     14,
@@ -2678,7 +2681,7 @@
               "telegraphCueMs": 500,
               "impactTimeMs": 1600,
               "damageMultiplier": 0.4,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_cmoon_1",
@@ -2809,7 +2812,7 @@
               "telegraphCueMs": 1850,
               "impactTimeMs": 2280,
               "damageMultiplier": 0.4,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_cmoon_2",
@@ -2859,7 +2862,7 @@
               "telegraphCueMs": 2700,
               "impactTimeMs": 3700,
               "damageMultiplier": 1.0,
-              "canParry": false,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_cmoon_3",
@@ -2871,8 +2874,9 @@
                   "px": 4.96,
                   "behind": "enemy",
                   "stays": true,
-                  "until": "stagger"
+                  "until": "parry"
                 },
+                {"id": "res://assets/sprites/vfx/enemy_eclipse_cantor/wave_split_1", "at": "hero_home", "t": 0.0, "event": "wave_break", "on": "PARRY", "px": 4.96},
                 {
                   "shake": [
                     18,
@@ -2918,7 +2922,7 @@
               "telegraphCueMs": 900,
               "impactTimeMs": 1500,
               "damageMultiplier": 0.55,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_hunt_1",
@@ -3060,7 +3064,7 @@
               "telegraphCueMs": 1900,
               "impactTimeMs": 2650,
               "damageMultiplier": 0.7,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_hunt_2",
@@ -3196,7 +3200,7 @@
               "telegraphCueMs": 650,
               "impactTimeMs": 1350,
               "damageMultiplier": 0.4,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_through_1",
@@ -3329,7 +3333,7 @@
               "telegraphCueMs": 1620,
               "impactTimeMs": 1970,
               "damageMultiplier": 0.45,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_through_2",
@@ -3407,7 +3411,7 @@
               "telegraphCueMs": 2350,
               "impactTimeMs": 3050,
               "damageMultiplier": 0.7,
-              "canParry": false,
+              "canParry": false, "kind": "below",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_through_3",
@@ -3490,7 +3494,7 @@
               "telegraphCueMs": 760,
               "impactTimeMs": 1500,
               "damageMultiplier": 0.4,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_devour_1",
@@ -3588,7 +3592,7 @@
               "telegraphCueMs": 1740,
               "impactTimeMs": 2080,
               "damageMultiplier": 0.4,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_devour_2",
@@ -3660,7 +3664,7 @@
               "telegraphCueMs": 2650,
               "impactTimeMs": 3430,
               "damageMultiplier": 0.75,
-              "canParry": false,
+              "canParry": false, "kind": "roar",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_devour_3",
@@ -3742,7 +3746,7 @@
               "telegraphCueMs": 760,
               "impactTimeMs": 1450,
               "damageMultiplier": 0.35,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_closing_1",
@@ -3845,7 +3849,7 @@
               "telegraphCueMs": 1680,
               "impactTimeMs": 2050,
               "damageMultiplier": 0.35,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_closing_2",
@@ -3938,7 +3942,7 @@
               "telegraphCueMs": 2380,
               "impactTimeMs": 2850,
               "damageMultiplier": 0.45,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_closing_3",
@@ -4011,7 +4015,7 @@
               "telegraphCueMs": 3900,
               "impactTimeMs": 4750,
               "damageMultiplier": 0.8,
-              "canParry": false,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_closing_4",
@@ -4104,7 +4108,7 @@
               "telegraphCueMs": 820,
               "impactTimeMs": 1550,
               "damageMultiplier": 0.35,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_hands_1",
@@ -4253,7 +4257,7 @@
               "telegraphCueMs": 1790,
               "impactTimeMs": 2150,
               "damageMultiplier": 0.35,
-              "canParry": false,
+              "canParry": false, "kind": "silver",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_hands_2",
@@ -4305,7 +4309,7 @@
               "telegraphCueMs": 2330,
               "impactTimeMs": 2620,
               "damageMultiplier": 0.4,
-              "canParry": false,
+              "canParry": false, "kind": "silver",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_hands_3",
@@ -4357,7 +4361,7 @@
               "telegraphCueMs": 3000,
               "impactTimeMs": 3450,
               "damageMultiplier": 0.5,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_hands_4",
@@ -4440,7 +4444,7 @@
               "telegraphCueMs": 3860,
               "impactTimeMs": 4350,
               "damageMultiplier": 0.7,
-              "canParry": false,
+              "canParry": false, "kind": "grab",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_hands_5",
@@ -4552,7 +4556,7 @@
               "telegraphCueMs": 1080,
               "impactTimeMs": 1750,
               "damageMultiplier": 0.35,
-              "canParry": false,
+              "canParry": false, "kind": "silver",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_halves_1",
@@ -4650,7 +4654,7 @@
               "telegraphCueMs": 1960,
               "impactTimeMs": 2300,
               "damageMultiplier": 0.35,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_halves_2",
@@ -4695,7 +4699,7 @@
               "telegraphCueMs": 2480,
               "impactTimeMs": 2800,
               "damageMultiplier": 0.4,
-              "canParry": false,
+              "canParry": false, "kind": "silver",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_halves_3",
@@ -4740,7 +4744,7 @@
               "telegraphCueMs": 3000,
               "impactTimeMs": 3350,
               "damageMultiplier": 0.45,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_halves_4",
@@ -4785,7 +4789,7 @@
               "telegraphCueMs": 3950,
               "impactTimeMs": 4500,
               "damageMultiplier": 0.75,
-              "canParry": false,
+              "canParry": false, "kind": "grab",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_halves_5",
@@ -4856,7 +4860,7 @@
               "telegraphCueMs": 1300,
               "impactTimeMs": 1900,
               "damageMultiplier": 0.25,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_syzygy_1",
@@ -4922,7 +4926,7 @@
               "telegraphCueMs": 2140,
               "impactTimeMs": 2500,
               "damageMultiplier": 0.25,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_syzygy_2",
@@ -4968,7 +4972,7 @@
               "telegraphCueMs": 2740,
               "impactTimeMs": 3000,
               "damageMultiplier": 0.25,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_syzygy_3",
@@ -5014,7 +5018,7 @@
               "telegraphCueMs": 3240,
               "impactTimeMs": 3420,
               "damageMultiplier": 0.25,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_syzygy_4",
@@ -5060,7 +5064,7 @@
               "telegraphCueMs": 3660,
               "impactTimeMs": 3760,
               "damageMultiplier": 0.25,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_syzygy_5",
@@ -5106,7 +5110,7 @@
               "telegraphCueMs": 4000,
               "impactTimeMs": 4100,
               "damageMultiplier": 0.35,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_syzygy_6",
@@ -5152,7 +5156,7 @@
               "telegraphCueMs": 5400,
               "impactTimeMs": 6300,
               "damageMultiplier": 1.2,
-              "canParry": false,
+              "canParry": false, "kind": "field",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_syzygy_7",
@@ -5238,7 +5242,7 @@
               "telegraphCueMs": 450,
               "impactTimeMs": 1200,
               "damageMultiplier": 1.0,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_sshot",
@@ -5324,7 +5328,7 @@
               "telegraphCueMs": 450,
               "impactTimeMs": 1200,
               "damageMultiplier": 0.5,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_shome_1",
@@ -5364,7 +5368,8 @@
                   "go": 0.6,
                   "loop": true,
                   "behind": true,
-                  "on": "HIT"
+                  "on": "HIT",
+                  "until": "parry"
                 },
                 {
                   "id": "res://assets/sprites/vfx/enemy_sunpiercer/ember_pierced",
@@ -5425,7 +5430,7 @@
               "telegraphCueMs": 1680,
               "impactTimeMs": 2150,
               "damageMultiplier": 0.7,
-              "canParry": false,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_shome_2",
@@ -5463,7 +5468,8 @@
                   "px": 4.96,
                   "dx": 667.2,
                   "dy": -178.4,
-                  "stays": true
+                  "stays": true,
+                  "until": "parry"
                 },
                 {
                   "id": "res://assets/sprites/vfx/enemy_sunpiercer/ember_drawn",
@@ -5501,7 +5507,7 @@
               "telegraphCueMs": 1250,
               "impactTimeMs": 1700,
               "damageMultiplier": 0.3,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "fx": [
@@ -5600,7 +5606,7 @@
               "telegraphCueMs": 1700,
               "impactTimeMs": 2150,
               "damageMultiplier": 0.3,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "fx": [
@@ -5681,7 +5687,7 @@
               "telegraphCueMs": 2300,
               "impactTimeMs": 2750,
               "damageMultiplier": 0.3,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "fx": [
@@ -5762,7 +5768,7 @@
               "telegraphCueMs": 3430,
               "impactTimeMs": 3900,
               "damageMultiplier": 1.0,
-              "canParry": false,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_ssky_2",
@@ -5857,7 +5863,7 @@
               "telegraphCueMs": 450,
               "impactTimeMs": 1150,
               "damageMultiplier": 0.5,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_loose_1",
@@ -5941,7 +5947,7 @@
               "telegraphCueMs": 1450,
               "impactTimeMs": 1920,
               "damageMultiplier": 0.7,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_loose_2",
@@ -6010,7 +6016,7 @@
               "telegraphCueMs": 500,
               "impactTimeMs": 1300,
               "damageMultiplier": 1.1,
-              "canParry": false,
+              "canParry": false, "kind": "grab",
               "canDodge": true,
               "statusEffect": null,
               "graveDodge": "clear",
@@ -6082,7 +6088,7 @@
               "telegraphCueMs": 500,
               "impactTimeMs": 1250,
               "damageMultiplier": 0.4,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_filled_1",
@@ -6159,7 +6165,7 @@
               "telegraphCueMs": 1450,
               "impactTimeMs": 1750,
               "damageMultiplier": 0.4,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_filled_2",
@@ -6203,7 +6209,7 @@
               "telegraphCueMs": 2300,
               "impactTimeMs": 3600,
               "damageMultiplier": 1.0,
-              "canParry": false,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "graveDodge": "clear",
@@ -6275,7 +6281,7 @@
               "telegraphCueMs": 900,
               "impactTimeMs": 1620,
               "damageMultiplier": 1.2,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_rest_1",
@@ -6382,7 +6388,7 @@
               "telegraphCueMs": 700,
               "impactTimeMs": 1440,
               "damageMultiplier": 0.55,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_tamp_1",
@@ -6471,7 +6477,7 @@
               "telegraphCueMs": 1780,
               "impactTimeMs": 2200,
               "damageMultiplier": 0.7,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_tamp_2",
@@ -6548,7 +6554,7 @@
               "telegraphCueMs": 900,
               "impactTimeMs": 1770,
               "damageMultiplier": 1.1,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_stone_1",
@@ -6706,7 +6712,7 @@
               "telegraphCueMs": 850,
               "impactTimeMs": 1400,
               "damageMultiplier": 1.0,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_leap_1",
@@ -6798,7 +6804,7 @@
               "telegraphCueMs": 2050,
               "impactTimeMs": 2500,
               "damageMultiplier": 0.8,
-              "canParry": true,
+              "canParry": false, "kind": "below",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_leap_2",
@@ -6869,7 +6875,7 @@
               "telegraphCueMs": 560,
               "impactTimeMs": 1080,
               "damageMultiplier": 0.6,
-              "canParry": true,
+              "canParry": false, "kind": "breath",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_breath_1",
@@ -6923,7 +6929,7 @@
               "telegraphCueMs": 1340,
               "impactTimeMs": 1830,
               "damageMultiplier": 0.6,
-              "canParry": true,
+              "canParry": false, "kind": "breath",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_breath_2",
@@ -6970,7 +6976,7 @@
               "telegraphCueMs": 2630,
               "impactTimeMs": 3190,
               "damageMultiplier": 1.0,
-              "canParry": true,
+              "canParry": false, "kind": "breath",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_breath_3",
@@ -7050,7 +7056,7 @@
               "telegraphCueMs": 420,
               "impactTimeMs": 900,
               "damageMultiplier": 0.8,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_rake_1",
@@ -7152,7 +7158,7 @@
               "telegraphCueMs": 1130,
               "impactTimeMs": 1620,
               "damageMultiplier": 1.0,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_rake_2",
@@ -7223,7 +7229,7 @@
               "telegraphCueMs": 760,
               "impactTimeMs": 1410,
               "damageMultiplier": 0.7,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_sip_1",
@@ -7306,7 +7312,7 @@
               "telegraphCueMs": 1830,
               "impactTimeMs": 2230,
               "damageMultiplier": 0.9,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_sip_2",
@@ -7362,7 +7368,7 @@
               "telegraphCueMs": 820,
               "impactTimeMs": 1510,
               "damageMultiplier": 0.7,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_rope_1",
@@ -7425,7 +7431,7 @@
               "telegraphCueMs": 1930,
               "impactTimeMs": 2330,
               "damageMultiplier": 0.9,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_rope_2",
@@ -7490,7 +7496,7 @@
               "telegraphCueMs": 860,
               "impactTimeMs": 1560,
               "damageMultiplier": 0.55,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_well_1",
@@ -7560,7 +7566,7 @@
               "telegraphCueMs": 1820,
               "impactTimeMs": 2200,
               "damageMultiplier": 0.55,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_well_2",
@@ -7624,7 +7630,7 @@
               "telegraphCueMs": 2760,
               "impactTimeMs": 3520,
               "damageMultiplier": 1.0,
-              "canParry": true,
+              "canParry": false, "kind": "below",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_well_3",
@@ -7716,7 +7722,7 @@
               "telegraphCueMs": 600,
               "impactTimeMs": 1100,
               "damageMultiplier": 0.8,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_loose_1",
@@ -7796,7 +7802,7 @@
               "telegraphCueMs": 1380,
               "impactTimeMs": 1800,
               "damageMultiplier": 0.5,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_loose_2",
@@ -7862,7 +7868,7 @@
               "telegraphCueMs": 1020,
               "impactTimeMs": 1500,
               "damageMultiplier": 0.35,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_blood_1",
@@ -7938,7 +7944,7 @@
               "telegraphCueMs": 1720,
               "impactTimeMs": 2140,
               "damageMultiplier": 0.35,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_blood_2",
@@ -7994,7 +8000,7 @@
               "telegraphCueMs": 2600,
               "impactTimeMs": 3100,
               "damageMultiplier": 0.6,
-              "canParry": true,
+              "canParry": false, "kind": "below",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_blood_3",
@@ -8068,7 +8074,7 @@
               "telegraphCueMs": 620,
               "impactTimeMs": 1100,
               "damageMultiplier": 0.4,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_finish_1",
@@ -8123,7 +8129,7 @@
               "telegraphCueMs": 1340,
               "impactTimeMs": 1800,
               "damageMultiplier": 0.4,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_finish_2",
@@ -8170,7 +8176,7 @@
               "telegraphCueMs": 2280,
               "impactTimeMs": 2800,
               "damageMultiplier": 0.7,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_finish_3",
@@ -8251,7 +8257,7 @@
               "telegraphCueMs": 1050,
               "impactTimeMs": 1650,
               "damageMultiplier": 0.55,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_miss_1",
@@ -8280,7 +8286,7 @@
               "telegraphCueMs": 2150,
               "impactTimeMs": 2750,
               "damageMultiplier": 0.68,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_miss_2",
@@ -8323,7 +8329,7 @@
               "telegraphCueMs": 1050,
               "impactTimeMs": 1650,
               "damageMultiplier": 0.42,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_wind_1",
@@ -8368,7 +8374,7 @@
               "telegraphCueMs": 2350,
               "impactTimeMs": 2950,
               "damageMultiplier": 0.48,
-              "canParry": true,
+              "canParry": false, "kind": "grab",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_wind_2",
@@ -8406,7 +8412,7 @@
               "telegraphCueMs": 3650,
               "impactTimeMs": 4250,
               "damageMultiplier": 0.72,
-              "canParry": false,
+              "canParry": false, "kind": "grab",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_wind_3",
@@ -8452,7 +8458,7 @@
               "telegraphCueMs": 1950,
               "impactTimeMs": 2550,
               "damageMultiplier": 0.34,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_frost_1",
@@ -8506,7 +8512,7 @@
               "telegraphCueMs": 2650,
               "impactTimeMs": 3200,
               "damageMultiplier": 0.34,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_frost_2",
@@ -8517,7 +8523,7 @@
               "telegraphCueMs": 3250,
               "impactTimeMs": 3750,
               "damageMultiplier": 0.36,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_frost_3",
@@ -8528,7 +8534,7 @@
               "telegraphCueMs": 4450,
               "impactTimeMs": 5050,
               "damageMultiplier": 0.7,
-              "canParry": false,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_frost_4",
@@ -8562,7 +8568,7 @@
               "telegraphCueMs": 2450,
               "impactTimeMs": 3050,
               "damageMultiplier": 0.36,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_lamps_1",
@@ -8573,7 +8579,7 @@
               "telegraphCueMs": 3450,
               "impactTimeMs": 4050,
               "damageMultiplier": 0.36,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_lamps_2",
@@ -8584,7 +8590,7 @@
               "telegraphCueMs": 4300,
               "impactTimeMs": 4900,
               "damageMultiplier": 0.38,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_lamps_3",
@@ -8595,7 +8601,7 @@
               "telegraphCueMs": 5900,
               "impactTimeMs": 6500,
               "damageMultiplier": 0.75,
-              "canParry": false,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_lamps_4",
@@ -8650,7 +8656,7 @@
               "telegraphCueMs": 2500,
               "impactTimeMs": 3100,
               "damageMultiplier": 0.28,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_ninety_1",
@@ -8661,7 +8667,7 @@
               "telegraphCueMs": 3450,
               "impactTimeMs": 4050,
               "damageMultiplier": 0.28,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_ninety_2",
@@ -8672,7 +8678,7 @@
               "telegraphCueMs": 4250,
               "impactTimeMs": 4850,
               "damageMultiplier": 0.3,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_ninety_3",
@@ -8683,7 +8689,7 @@
               "telegraphCueMs": 4910,
               "impactTimeMs": 5510,
               "damageMultiplier": 0.3,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_ninety_4",
@@ -8694,7 +8700,7 @@
               "telegraphCueMs": 5560,
               "impactTimeMs": 6060,
               "damageMultiplier": 0.32,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_ninety_5",
@@ -8705,7 +8711,7 @@
               "telegraphCueMs": 7600,
               "impactTimeMs": 8200,
               "damageMultiplier": 0.85,
-              "canParry": false,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_ninety_6",
@@ -8779,7 +8785,7 @@
               "telegraphCueMs": 1050,
               "impactTimeMs": 1650,
               "damageMultiplier": 0.45,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_decree_1",
@@ -8858,7 +8864,7 @@
               "telegraphCueMs": 1750,
               "impactTimeMs": 2250,
               "damageMultiplier": 0.5,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_decree_2",
@@ -8927,7 +8933,7 @@
               "telegraphCueMs": 3100,
               "impactTimeMs": 3700,
               "damageMultiplier": 0.85,
-              "canParry": false,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_decree_3",
@@ -8970,15 +8976,18 @@
                   "at": "hero_home",
                   "t": -0.3,
                   "px": 4.963,
-                  "stays": true
+                  "stays": true,
+                  "until": "parry"
                 },
+                {"id": "res://assets/sprites/vfx/enemy_auremont/decree_parry_2", "at": "hero_home", "t": 0.0, "stays": true, "on": "PARRY", "px": 4.963},
                 {
                   "id": "res://assets/sprites/vfx/enemy_auremont/decree_crown",
                   "at": "hero_home",
                   "t": 0.0,
                   "px": 4.963,
                   "behind": true,
-                  "stays": true
+                  "stays": true,
+                  "until": "parry"
                 },
                 {
                   "id": "res://assets/sprites/vfx/enemy_auremont/decree_coat",
@@ -9013,7 +9022,7 @@
               "telegraphCueMs": 1050,
               "impactTimeMs": 1650,
               "damageMultiplier": 0.38,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_grasp_1",
@@ -9113,7 +9122,7 @@
               "telegraphCueMs": 1700,
               "impactTimeMs": 2200,
               "damageMultiplier": 0.38,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_grasp_2",
@@ -9202,7 +9211,7 @@
               "telegraphCueMs": 2250,
               "impactTimeMs": 2800,
               "damageMultiplier": 0.45,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_grasp_3",
@@ -9299,7 +9308,7 @@
               "telegraphCueMs": 3800,
               "impactTimeMs": 4400,
               "damageMultiplier": 0.9,
-              "canParry": false,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_grasp_4",
@@ -9422,7 +9431,7 @@
               "telegraphCueMs": 1050,
               "impactTimeMs": 1650,
               "damageMultiplier": 0.36,
-              "canParry": true,
+              "canParry": false, "kind": "grab",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_tribute_1",
@@ -9772,7 +9781,7 @@
               "telegraphCueMs": 1850,
               "impactTimeMs": 2400,
               "damageMultiplier": 0.4,
-              "canParry": true,
+              "canParry": false, "kind": "grab",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_tribute_2",
@@ -10003,7 +10012,7 @@
               "telegraphCueMs": 2520,
               "impactTimeMs": 3000,
               "damageMultiplier": 0.45,
-              "canParry": false,
+              "canParry": false, "kind": "grab",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_tribute_3",
@@ -10322,7 +10331,7 @@
               "telegraphCueMs": 3950,
               "impactTimeMs": 4600,
               "damageMultiplier": 0.85,
-              "canParry": true,
+              "canParry": false, "kind": "grab",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_tribute_4",
@@ -10730,7 +10739,7 @@
               "telegraphCueMs": 2130,
               "impactTimeMs": 2750,
               "damageMultiplier": 0.36,
-              "canParry": true,
+              "canParry": false, "kind": "below",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_throne_1",
@@ -10822,7 +10831,7 @@
               "telegraphCueMs": 2780,
               "impactTimeMs": 3200,
               "damageMultiplier": 0.36,
-              "canParry": true,
+              "canParry": false, "kind": "below",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_throne_2",
@@ -10887,7 +10896,7 @@
               "telegraphCueMs": 3400,
               "impactTimeMs": 4000,
               "damageMultiplier": 0.45,
-              "canParry": true,
+              "canParry": false, "kind": "below",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_throne_3",
@@ -10952,7 +10961,7 @@
               "telegraphCueMs": 4950,
               "impactTimeMs": 5650,
               "damageMultiplier": 0.7,
-              "canParry": false,
+              "canParry": false, "kind": "below",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_throne_4",
@@ -11018,7 +11027,7 @@
               "telegraphCueMs": 6100,
               "impactTimeMs": 6900,
               "damageMultiplier": 0.85,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_throne_5",
@@ -11082,7 +11091,7 @@
               "telegraphCueMs": 1480,
               "impactTimeMs": 2100,
               "damageMultiplier": 0.32,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_nights_1",
@@ -11133,7 +11142,7 @@
               "telegraphCueMs": 2280,
               "impactTimeMs": 2700,
               "damageMultiplier": 0.32,
-              "canParry": false,
+              "canParry": false, "kind": "silver",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_nights_2",
@@ -11182,7 +11191,7 @@
               "telegraphCueMs": 2980,
               "impactTimeMs": 3500,
               "damageMultiplier": 0.36,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_nights_3",
@@ -11222,7 +11231,7 @@
               "telegraphCueMs": 3550,
               "impactTimeMs": 3880,
               "damageMultiplier": 0.36,
-              "canParry": false,
+              "canParry": false, "kind": "silver",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_nights_4",
@@ -11271,7 +11280,7 @@
               "telegraphCueMs": 4800,
               "impactTimeMs": 5400,
               "damageMultiplier": 0.45,
-              "canParry": false,
+              "canParry": false, "kind": "silver",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_nights_5",
@@ -11328,7 +11337,7 @@
               "telegraphCueMs": 5550,
               "impactTimeMs": 6050,
               "damageMultiplier": 0.8,
-              "canParry": true,
+              "canParry": false, "kind": "grab",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_nights_6",
@@ -11407,7 +11416,7 @@
               "telegraphCueMs": 2510,
               "impactTimeMs": 3150,
               "damageMultiplier": 0.28,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_noon_1",
@@ -11493,7 +11502,7 @@
               "telegraphCueMs": 3280,
               "impactTimeMs": 3700,
               "damageMultiplier": 0.28,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_noon_2",
@@ -11545,7 +11554,7 @@
               "telegraphCueMs": 3940,
               "impactTimeMs": 4500,
               "damageMultiplier": 0.34,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_noon_3",
@@ -11597,7 +11606,7 @@
               "telegraphCueMs": 4950,
               "impactTimeMs": 5600,
               "damageMultiplier": 0.55,
-              "canParry": false,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_noon_4",
@@ -11650,7 +11659,7 @@
               "telegraphCueMs": 6780,
               "impactTimeMs": 7400,
               "damageMultiplier": 0.32,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_noon_5",
@@ -11726,7 +11735,7 @@
               "telegraphCueMs": 7450,
               "impactTimeMs": 7850,
               "damageMultiplier": 0.32,
-              "canParry": false,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_noon_6",
@@ -11778,7 +11787,7 @@
               "telegraphCueMs": 7890,
               "impactTimeMs": 8230,
               "damageMultiplier": 0.32,
-              "canParry": true,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_noon_7",
@@ -11830,7 +11839,7 @@
               "telegraphCueMs": 8260,
               "impactTimeMs": 8570,
               "damageMultiplier": 0.36,
-              "canParry": false,
+              "canParry": true, "kind": "at",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_noon_8",
@@ -11882,7 +11891,7 @@
               "telegraphCueMs": 9750,
               "impactTimeMs": 10500,
               "damageMultiplier": 1.1,
-              "canParry": false,
+              "canParry": false, "kind": "field",
               "canDodge": true,
               "statusEffect": null,
               "clip": "atk_noon_9",

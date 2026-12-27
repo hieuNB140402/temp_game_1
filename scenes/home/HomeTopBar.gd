@@ -35,7 +35,6 @@ func _ready() -> void:
 	torch_chip = TorchChip.new()
 	for pair: Array in [[gold_chip, 1.16], [gems_chip, 1.18], [ember_chip, 0.92], [torch_chip, 1.26]]:
 		var chip: CurrencyChip = pair[0] as CurrencyChip
-		chip.short = true
 		chip.custom_minimum_size = Vector2(0.0, 76.0)
 		chip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		chip.size_flags_stretch_ratio = float(pair[1])

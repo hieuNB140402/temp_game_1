@@ -135,7 +135,7 @@ func submit_defense_tap(action: String) -> Dictionary:
 	if outcome == "PERFECT_PARRY" or outcome == "PARRY":
 		PlayerActionResolver.on_parry(self, outcome)
 	elif outcome == "PERFECT_DODGE" or outcome == "DODGE":
-		if bool(hit.get("canParry", true)): all_hits_parried = false
+		if bool(hit.get("canParry", true)) and not (hit.has("graveDodge") and hit_index == hits.size() - 1): all_hits_parried = false   # leaping over the last blow keeps the counter: he strikes from the air (AirCounter)
 		if outcome == "PERFECT_DODGE": _set_player_ap(player_ap + 1); relics.on_dodge(self); VeyrathSoulEye.on_perfect_dodge(self, hit)   # the soul chain dodged: the combo ends
 		bus.emit_signal("defense_resolved", outcome, 0)
 	else: _apply_enemy_hit_to_player(hit)

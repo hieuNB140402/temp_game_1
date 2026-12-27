@@ -123,7 +123,7 @@ static func summary(ov: ExpeditionOverlay, won: bool) -> void:
 static func loot_text(d: Dictionary) -> String:
 	var parts: Array[String] = []
 	for it: Array in [["gold", "GOLD"], ["upgradeStones", "STONES"], ["gems", "GEMS"], ["standardKeys", "KEYS"]]:
-		if int(d.get(it[0], 0)) > 0: parts.append("+%d %s" % [int(d[it[0]]), Loc.t(str(it[1]))])
+		if int(d.get(it[0], 0)) > 0: parts.append("+%s %s" % [UiKit.fmt_short(int(d[it[0]])), Loc.t(str(it[1]))])
 	return "  •  ".join(parts) if not parts.is_empty() else Loc.t("nothing")
 
 

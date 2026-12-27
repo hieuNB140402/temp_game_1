@@ -337,7 +337,7 @@ func test_popups() -> void:
 	var data_offers: Array[Dictionary] = Economy.daily_ad_offers()
 	var listed: bool = texts.size() == data_offers.size()
 	for i: int in range(mini(texts.size(), data_offers.size())):
-		listed = listed and texts[i].begins_with("+" + UiKit.fmt_int(int(data_offers[i]["amount"])))
+		listed = listed and texts[i].begins_with("+" + UiKit.fmt_short(int(data_offers[i]["amount"])))
 	var tiers: Array[Dictionary] = Economy.weekly_ad_tiers()
 	chk("FREE ADS lists the offers of the data (no amount is written in the script)", listed and texts.size() >= 3)
 	chk("the weekly bar runs to the last tier and there is a button for each tier", (ads.get("weekly_lbl") as Label).text.ends_with("/ %d" % int(tiers[tiers.size() - 1]["ads"])) and (ads.get("tier_box") as Control).get_child_count() == tiers.size())

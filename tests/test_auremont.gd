@@ -105,7 +105,7 @@ func test_data() -> void:
 	fresh()
 	var e: Dictionary = fsm.enemy_data
 	chk("an SS boss, two phases", str(e["tier"]) == "BOSS" and str(e["rank"]) == "SS" and is_equal_approx(float(e["phase2ThresholdHpRatio"]), 0.5))
-	var answers: Dictionary = {"decree": "BBD", "grasp": "BBBD", "tribute": "BBDB", "throne": "BBBDB", "nights": "BDBDDB", "noon": "BBBDBDBDD"}   # B both, D dodge only
+	var answers: Dictionary = {"decree": "BBB", "grasp": "BBBB", "tribute": "DDDD", "throne": "DDDDB", "nights": "BDBDDD", "noon": "BBBBBBBBD"}   # B both, D dodge only
 	chk("six moves", (e["attacks"] as Array).size() == 6)
 	for k: String in answers:
 		var got: String = ""
@@ -184,7 +184,7 @@ func test_turns() -> void:
 		for h: Variant in attack(k)["hits"]: plan.append("PARRY" if bool((h as Dictionary)["canParry"]) else "DODGE")
 		var r: Array = turn(k, plan)
 		chk("%s answered right costs nothing %s" % [k, str(r)], int(r[1]) == 0 and (r[0] as Array).size() == plan.size())
-		chk("%s: no parry holds the silver and the last ones" % k, int(turn(k, ["PARRY"])[1]) > 0)
+		chk("%s: parries hold what comes at the hero, and only that" % k, (int(turn(k, ["PARRY"])[1]) > 0) == ("DODGE" in plan))
 	chk("The Sun That Never Sets undefended hurts most", int(turn("noon", ["NONE"])[1]) > int(turn("decree", ["NONE"])[1]))
 
 

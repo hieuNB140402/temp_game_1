@@ -23,6 +23,7 @@ func _ready() -> void:
 	_gain.name = "Gain"
 	_gain.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	UiTokens.style(_gain, "title")
+	_gain.add_theme_font_override("font", UiTokens.bold_font())   # the K of 1.5K like its digits
 	_gain.add_theme_font_size_override("font_size", 100)
 	body.add_child(_gain)
 	pips = _pips()
@@ -76,7 +77,7 @@ func refresh() -> void:
 	var online: bool = is_online(self)
 	var offer: Dictionary = _offer_for(currency)
 	var left: int = int(offer.get("left", 0))
-	_gain.text = "+%s" % UiKit.fmt_int(int(offer.get("amount", 0)))
+	_gain.text = "+%s" % UiKit.fmt_short(int(offer.get("amount", 0)))
 	_watch.disabled = left <= 0 or not online or _waiting
 	_watch_lbl.text = "OFFLINE" if not online else ("WATCH AD" if left > 0 else "NO ADS LEFT")
 	pips.show_left(left, int(offer.get("limit", 0)))

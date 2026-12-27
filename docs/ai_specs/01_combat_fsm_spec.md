@@ -21,13 +21,13 @@ All transitions go through `change_state(next_state: State)`. Combat pacing is *
   - Run effects fire `turn_start` (data, `RunEffects`): **`POISON_MIASMA`** drains `2% Max HP` on the Player's turn start (never below `1` HP). Not on the turn right after a revive.
   - A staggered enemy loses its turn; the stagger lasts through the hero's next turn (EXECUTE offered) and ends when that turn ends: gauge back to `0` (`CombatMech`, `07_combat_mechanics.md`). A stunned hero loses its turn as before.
   - Enemy affixes (Survival Arena, `EnemyAffixes` on `fsm.affixes`, empty elsewhere): on an enemy turn that is not lost to a stagger, `affixes.on_enemy_turn` runs before its moves (Regenerating heals once below half HP; a new attack may hex again). Its hits are scaled by `affixes.atk_mult` (Furious) and the first that lands in an attack hexes (Bleed, -1 AP); `affixes.guard` cuts the hero's skill damage until `CombatMech.stagger` calls `affixes.on_break` (Guarded); `affixes.tempo` speeds its attacks through `RunRules.tempo` (Swift). `09_modes.md` 9.
-  - Player turn -> `PLAYER_DECISION`. Enemy turn -> a rest of `EnemyMoves.REST_MS` (700 ms, still `TURN_START`: the red "ENEMY TURN" plate of `TurnPlate` glides by from the right, DODGE and PARRY show after it; 250 ms and no plate in practice), then `ENEMY_TELEGRAPH` (under `BLIND_FOG` each cue comes 40% later and does not show the hit's kind: `07_combat_mechanics.md` 4).
+  - Player turn -> `PLAYER_DECISION`. Enemy turn -> a rest of `EnemyMoves.REST_MS` (900 ms, still `TURN_START`: the red "ENEMY TURN" plate of `TurnPlate` glides by from the right, DODGE and PARRY show after it; 250 ms and no plate in practice), then `ENEMY_TELEGRAPH` (under `BLIND_FOG` each cue comes 40% later and does not show the hit's kind: `07_combat_mechanics.md` 4).
 - `PLAYER_DECISION` -> `PLAYER_ACTION`: Execute Basic Attack (`0 AP`, `+1 AP`) or Skill (`2..5 AP`), applying Damage (reduced by Mechanic Shield if active), Break Damage, Lifesteal, Status Effects, and Status Detonations.
 - `ENEMY_TELEGRAPH` -> `ENEMY_HIT_RESOLVE`:
   - Emit `enemy_telegraph_cue` at `telegraphCueMs`.
   - **Delayed Feint (`feintOffsetMs > 0`):** Emit `enemy_feint_cue` at `impactTimeMs - feintOffsetMs` (subtle fake shoulder twitch/glint before the real strike frame) to bait premature taps into the `250ms` lockout.
   - Open active clash window at `enemy_strike_frame_started` and evaluate taps via `TimingController.gd`.
-  - **Mixed Combo Counter Rule:** `all_hits_parried` starts `true`. For parryable yellow hits (`canParry == true`), `PARRY` / `PERFECT_PARRY` keeps `all_hits_parried = true` while `DODGE` or `HIT` sets it `false`. For unblockable red hits (`canParry == false`), a clean **`DODGE` or `PERFECT_DODGE` preserves `all_hits_parried`**! Completing the entire combo with `all_hits_parried == true` triggers `PLAYER_COUNTERATTACK`.
+  - **Mixed Combo Counter Rule:** `all_hits_parried` starts `true`. For parryable yellow hits (`canParry == true`), `PARRY` / `PERFECT_PARRY` keeps `all_hits_parried = true` while `DODGE` or `HIT` sets it `false`. For unblockable red hits (`canParry == false`), a clean **`DODGE` or `PERFECT_DODGE` preserves `all_hits_parried`**! So does a leap over the last blow (`graveDodge`), gold or red: it is what earns the counter from the air (Task 20.196). Completing the entire combo with `all_hits_parried == true` triggers `PLAYER_COUNTERATTACK`.
 - `PLAYER_COUNTERATTACK`: Automatic high-damage riposte + strips **1 Mechanic Shield layer**.
 - `POST_ACTION_CHECK`:
   - Guard Break (`enemy_break >= enemy_max_break`) staggers the enemy (`+30%` damage taken, it loses its turn, the hero gets EXECUTE on the next turn) and shatters **all remaining Mechanic Shield layers**. A break by a parry mid-combo cuts the combo. Perfect Chain and Execution: `07_combat_mechanics.md`.
@@ -42,7 +42,8 @@ Let `delta_ms = abs(tap_time_ms - impact_time_ms)`.
 - **The wrong answer is a slip too (Task 20.116):** PARRY on a red blow (or a defence a mode seals in the blow itself) gives `MISS_WINDOW` like any slip; the blow still comes and costs HP as it lands. Until 2026-12-25 it cost HP at the press, up to 0.4 s early, and the string jumped to the next blow while the enemy was still walking in. A blow given away by a slip counts at its impact (`TimingController.given_up`), one nobody answered `TOUCH_MS` later (below). The clips and effects of an attack wait on `FightClock`, which stops with the pause menu: never time them with a SceneTree timer. `tests/test_misses.gd` (`--fixed-fps 60`, `MISS=<enemy id,...>`) defends every attack badly and pauses in the middle.
 - **Where they stand (2026-12-23):** `UnitActor.place_home` puts both on the layout's spots at every new node; the parry recoil (`ClashFx`), which comes a beat late, sends the enemy home itself when his turn is over and is dropped when he already closes in for the next hit. `tests/test_stand_home.gd` (`--fixed-fps 60`, `STAND=<enemy id,...>` to split it) plays every attack of every enemy on three screen shapes.
 - **Recovery (anti-spam, 2026-12-23):** a dodge or a parry is a whole move, like in Clair Obscur: Expedition 33. A press outside the window plays the move and starts **`RECOVERY_MS = 600`** (`TimingController`), in which nothing can be defended; a press while recovering starts it again, so mashing never defends. DODGE and PARRY react to the touch (`ACTION_MODE_BUTTON_PRESS`) and show the recovery as a dark face the light climbs back over (`DefenseGuard`).
-- **Breather (2026-12-23):** after the enemy's turn (and as a fight begins) the "YOUR TURN" plate (`TurnPlate`, 1 s) glides over the skill area; it waits until both fighters stand in their places again (1.5 s at most, Task 20.116); the skills show, and can be pressed, only after it. No plate before an extra action. It is HUD only: the FSM is already in `PLAYER_DECISION`, so sims do not see it. Its twin after the hero's turn is "ENEMY TURN" (0.7 s, Task 20.109); a staggered enemy, who has no turn, gets none.
+- **Pace (2026-12-27, Task 20.191):** `EnemyMoves.shaped` divides every cue, impact, feint and hold of an attack by `PACE` 0.9 (times a Frenzy's or a mode's tempo) and hands the same `speed` to clips, effects and sound cues. The defence windows keep their ms.
+- **Breather (2026-12-23):** after the enemy's turn (and as a fight begins) the "YOUR TURN" plate (`TurnPlate`, 1.2 s) glides over the skill area; it waits until both fighters stand in their places again (1.5 s at most, Task 20.116); the skills show, and can be pressed, only after it. No plate before an extra action. It is HUD only: the FSM is already in `PLAYER_DECISION`, so sims do not see it. Its twin after the hero's turn is "ENEMY TURN" (0.7 s, Task 20.109); a staggered enemy, who has no turn, gets none.
 - **The road of a run (Task 20.109):** in a stage run (the Cursed ones too) the top band shows `RunRail`, a molten bar with a plate per node (`RunRail.ICONS`: swords, torii, helmet, heart, skull); the other modes keep the text chip. A win strikes the node's plate (`finish`); going on plays `NodeStep`, the road large over the arena while the next enemy walks in (about 1.4 s, nothing waits for it).
 - **`PERFECT_PARRY` (`canParry == true`, within 60 ms of the impact):**
   - `0` damage taken, **`+2 AP`**, `1.5x` Parry Break damage, strips **`1` Mechanic Shield layer**, and under **`POISON_MIASMA`** cleanses poison & heals **`5% Max HP`** (any parry heals 2%, `perfect: true` adds 3% and the cleanse; parry Blessings heal / give AP through `parry` triggers too).
@@ -53,6 +54,25 @@ Let `delta_ms = abs(tap_time_ms - impact_time_ms)`.
 - **`DODGE` / `PERFECT_DODGE` (from `hero.dodgeWindowMs` + 120 ms before the impact to 60 ms after it):**
   - `0` damage taken; `PERFECT_DODGE` (110 ms before to 60 ms after) grants **`+1 AP`**. Preserves `all_hits_parried` on `canParry == false` hits.
 - **Unblockable Attacks (`canParry == false`):** Red outline (`#FF2A3B`); pressing Parry always fails and triggers lockout.
+
+### What can be parried (Task 20.196, the owner's rule of 2026-12-27)
+One rule for every enemy: **what comes AT the hero can be parried or dodged, the rest can only be dodged.** Every hit in `enemies.json` says what it is in `kind`, and `canParry` follows from it (the
+validator and `tests/test_parry_rule.gd` check every hit):
+
+| `kind` | What it is | Answer |
+|---|---|---|
+| `at` | a blade, claw, tail, stone, arrow, wave, thrown fire, a spell or a giant double that rushes in, from any side or from the sky | parry or dodge (gold) |
+| `roar` | a voice, a shock wave out of a mouth | dodge (red) |
+| `grab` | a grasp, a squeeze, threads or an armour that shuts on him | dodge |
+| `breath` | a fire that keeps pouring out of a mouth or a gate | dodge |
+| `below` | what rises from under his feet: spikes, hands, a well, a pillar (traps and the burning floor too) | dodge |
+| `field` | what fills or bursts over the whole field | dodge |
+| `silver` | the silver hand of Syzareth's second form and of Auremont's Two Nights, the only exception by colour | dodge |
+
+- How heavy a blow is, or that it is the last of its string, never makes it red: until 2026-12-27 59 of 202 hits were red one enemy at a time, and moves that looked alike had different answers.
+- An effect that shuts the hero in or runs on over him as a hit would is a lie on a parry: give its row `"until": "parry"` (it goes, or never begins, once the blow is parried), or `"on": "HIT"` when a
+  dodge should not show it either; `"on": "PARRY"` puts something in its place (a wave that splits). Film it: `tools/rig/parried_shot.gd` (`FILM=1` for a film).
+- The teaching fight shows red with fire from the floor (`red` in `tutorial.json`), never with a blade.
 
 ## 4. Core Combat & Mechanic Shield Formulas (`CombatFormula.gd`)
 - **Defense Mitigation:** `mitigation = 100.0 / (100.0 + target_def * (1.0 - ignore_def_ratio))`

@@ -142,7 +142,7 @@ func _fly_loot(before: Dictionary, after: Dictionary, ember: int, relics: Array 
 	for it: Array in [["gold", "coin", "GOLD"], ["upgradeStones", "stone", "STONES"], ["gems", "gem", "GEMS"]]:
 		items.append({"icon": it[1], "label": Loc.t(str(it[2])), "amount": int(after.get(it[0], 0)) - int(before.get(it[0], 0))})
 	items.append({"icon": "", "label": Loc.t("HELL EMBER"), "amount": ember})
-	for k: String in ["gold", "upgradeStones", "gems"]: (_bag[k] as Label).text = str(int(before.get(k, 0)))
+	for k: String in ["gold", "upgradeStones", "gems"]: (_bag[k] as Label).text = UiKit.fmt_short(int(before.get(k, 0)))
 	var ea: Node2D = _hud.get("enemy_actor") as Node2D if _hud != null else null
 	var inv: Transform2D = get_global_transform_with_canvas().affine_inverse()
 	var from: Vector2 = inv * (ea.get_global_transform_with_canvas().origin + Vector2(0, -140)) if ea != null else size * 0.5
@@ -154,7 +154,7 @@ func _fly_loot(before: Dictionary, after: Dictionary, ember: int, relics: Array 
 	LootFly.play(self, from, to, items, func() -> void:
 		landed[0] += 1; LootFly.jolt(bag_icon)
 		var f: float = float(landed[0]) / float(maxi(1, total))
-		for k: String in ["gold", "upgradeStones", "gems"]: (_bag[k] as Label).text = str(roundi(lerpf(float(before.get(k, 0)), float(after.get(k, 0)), f))),
+		for k: String in ["gold", "upgradeStones", "gems"]: (_bag[k] as Label).text = UiKit.fmt_short(roundi(lerpf(float(before.get(k, 0)), float(after.get(k, 0)), f))),
 		func() -> void: refresh_strip())
 
 func handle_battle_defeat() -> bool:

@@ -141,7 +141,7 @@ func _fx(serial: int, idx: int, d: Dictionary) -> void:
 	if d.has("event"): hud.fsm._autoload("EventBus").emit_signal("enemy_passive", str(d["event"]), 0)   # its sound, the moment the hit is settled (EnemySfx)
 	if d.has("flare"): VfxKit.flare(hud.enemy_actor.get_parent(), pos, HudCues.FOG if hud.fsm.mech.blind < 1.0 else Color(str(d["flare"])), float(d.get("size", 80.0)), 0.35, deg_to_rad(float(d.get("rot", 20.0))))
 	if d.has("ghosts"): hud.enemy_actor.spawn_afterimage_trail(int(d["ghosts"]), 0.03, Color(0.55, 0.16, 0.14, 0.6))
-	if not d.has("id"): return
+	if not d.has("id") or str(d.get("until", "")) == "parry" and _met.parried == [serial, idx]: return   # what shuts the hero in never begins once the blow is parried
 	var opts: Dictionary = {"px": float(d.get("px", 3.3)), "rot": float(d.get("rot", 0.0)), "flip_x": bool(d.get("flip", false)), "additive": bool(d.get("additive", false)), "z": 34, "speed": float(d.get("speed", 1.0))}
 	if d.has("behind"):   # the far layer of an effect with depth: drawn behind the hero, or behind the "enemy"
 		opts["behind"] = hud.enemy_actor if str(d["behind"]) == "enemy" else hero
@@ -247,7 +247,7 @@ func _has_clips(atk: Dictionary) -> bool:
 func _on_defense(result: String, _dmg: int) -> void:
 	var hero: UnitActor = hud.hero_actor
 	var atk: Dictionary = hud.fsm.active_attack
-	_cut_until(hud.fsm.hit_index, result.contains("PARRY"))
+	_cut_until(hud.fsm.hit_index, _met.answered(_serial, hud.fsm.hit_index, result))
 	for fx: Variant in _hit(atk).get("fx", []):   # "on": "HIT" (or "PARRY" / "DODGE", perfect ones too): what bursts out of the blow only when it lands, as the HP goes
 		if (fx as Dictionary).has("on") and result.trim_prefix("PERFECT_") == str(fx["on"]): _fx(_serial, hud.fsm.hit_index, fx as Dictionary)
 	if _behind:

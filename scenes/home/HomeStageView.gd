@@ -234,7 +234,7 @@ func set_daily(waits: bool) -> void:
 
 ## The AFK chest's waiting gold: bright on a gold face, dim while there is none.
 func set_afk(gold: int) -> void:
-	_afk_tab.sub_label.text = "+%s" % UiKit.fmt_int(gold)
+	_afk_tab.sub_label.text = "+%s" % UiKit.fmt_short(gold)
 	_afk_tab.sub_label.modulate = Color.WHITE if gold > 0 else Color(0.62, 0.62, 0.68)
 	_afk_tab.set_ready(gold > 0)
 

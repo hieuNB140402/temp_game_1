@@ -30,5 +30,5 @@ static func victory_lines(bonus: Dictionary) -> String:
 	var n: int = int(bonus.get("curseCount", 0))
 	if n <= 0: return ""
 	var out: String = "\n" + Loc.t("Cursed x%d: +%d%% gold, stones, Hell Ember") % [n, roundi(float(bonus.get("cursePct", 0.0)) * 100.0)]
-	if int(bonus.get("markGems", 0)) > 0: out += "\n" + Loc.t("FIRST CLEAR WITH %d CURSES: +%d Gems") % [n, int(bonus["markGems"])]
+	if int(bonus.get("markGems", 0)) > 0: out += "\n" + Loc.t("FIRST CLEAR WITH %d CURSES: +%s Gems") % [n, UiKit.fmt_short(int(bonus["markGems"]))]
 	return out

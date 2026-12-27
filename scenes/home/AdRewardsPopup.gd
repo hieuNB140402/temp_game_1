@@ -46,7 +46,7 @@ func refresh() -> void:
 		h.add_child(UiKit.icon_rect("ad", 48))
 		h.add_child(UiKit.currency_icon(str(offer["currency"]), 48))
 		var l := Label.new()
-		var gain: String = UiKit.fmt_int(int(offer["amount"]))
+		var gain: String = UiKit.fmt_short(int(offer["amount"]))
 		l.text = (Loc.t("+%s   OFFLINE") % gain) if not online else (Loc.t("+%s   %d left") % [gain, rem])
 		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		l.mouse_filter = Control.MOUSE_FILTER_IGNORE

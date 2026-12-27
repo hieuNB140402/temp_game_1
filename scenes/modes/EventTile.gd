@@ -40,7 +40,7 @@ static func tile(panel: Control, t: Dictionary, r: Rect2, pick: bool, lit_up: bo
 	ScenePage.line(host, str(t["sub"]), 28, col, Rect2(20, y, r.size.x - 40, 38))
 	y += 40.0
 	if t.has("gold"):
-		var chip: CostChip = CostChip.new().setup("gold", int(t["gold"]), 28, bool(t.get("short", false)))
+		var chip: CostChip = CostChip.new().setup("gold", int(t["gold"]), 28, bool(t.get("short", false))).as_price()
 		if bool(t.get("sold", false)): chip.value_label.text = Loc.t("SOLD")
 		host.add_child(chip)
 		chip.reset_size()

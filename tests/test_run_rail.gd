@@ -43,7 +43,7 @@ func _initialize() -> void:
 	var plate: TurnPlate = hud._turn_plate
 	chk("after the hero's turn: the ENEMY TURN plate, no defence buttons yet", plate.visible and plate._word.text == "ENEMY TURN" and not hud.defense_box.visible and fsm.current_state == BattleFSM.State.TURN_START)
 	var took: int = await _until(func() -> bool: return fsm.current_state == BattleFSM.State.ENEMY_TELEGRAPH)
-	chk("it lasts 0.7 s (%d frames)" % took, took > 34 and took < 46)
+	chk("it lasts 0.9 s (%d frames)" % took, took > 46 and took < 60)
 	chk("then DODGE and PARRY, no plate", hud.defense_box.visible and not plate.visible)
 	await _until(func() -> bool: return fsm.current_state == BattleFSM.State.PLAYER_DECISION, 2400)
 	await process_frame; await process_frame; await process_frame

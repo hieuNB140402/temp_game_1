@@ -86,7 +86,7 @@ func test_data() -> void:
 	var mults: Dictionary = {"miss": [0.55, 0.68], "wind": [0.42, 0.48, 0.72], "frost": [0.34, 0.34, 0.36, 0.7], "lamps": [0.36, 0.36, 0.38, 0.75], "ninety": [0.28, 0.28, 0.3, 0.3, 0.32, 0.85]}
 	chk("five attacks", (e["attacks"] as Array).size() == 5)
 	chk("their multipliers", mults.keys().all(func(k: String) -> bool: return (attack(k)["hits"] as Array).map(func(h: Variant) -> float: return float((h as Dictionary)["damageMultiplier"])) == mults[k]))
-	var answers: Dictionary = {"miss": "BB", "wind": "BBD", "frost": "BBBD", "lamps": "BBBD", "ninety": "BBBBBD"}   # B both, D dodge only
+	var answers: Dictionary = {"miss": "BB", "wind": "BDD", "frost": "BBBB", "lamps": "BBBB", "ninety": "BBBBBB"}   # B both, D dodge only
 	for k: String in answers:
 		var got: String = ""
 		for h: Variant in attack(k)["hits"]: got += "B" if bool((h as Dictionary)["canParry"]) and bool((h as Dictionary)["canDodge"]) else "D"
@@ -160,10 +160,10 @@ func test_turns() -> void:
 	for k: String in ["miss", "wind", "frost", "lamps", "ninety"]:
 		var n: int = (attack(k)["hits"] as Array).size()
 		var plan: Array = []
-		for i: int in n: plan.append("PARRY" if i < n - 1 or k == "miss" else "DODGE")
+		for h: Variant in attack(k)["hits"]: plan.append("PARRY" if bool((h as Dictionary)["canParry"]) else "DODGE")
 		var r: Array = turn(k, plan)
 		chk("%s answered right costs nothing %s" % [k, str(r)], int(r[1]) == 0 and (r[0] as Array).size() == n)
-		if k != "miss": chk("%s: no parry holds the last blow" % k, int(turn(k, ["PARRY"])[1]) > 0)
+		chk("%s: parries hold what comes at the hero, not the threads that hold him" % k, (int(turn(k, ["PARRY"])[1]) > 0) == ("DODGE" in plan))
 	chk("the Ninetieth Beat undefended hurts", int(turn("ninety", ["NONE"])[1]) > int(turn("miss", ["NONE"])[1]))
 
 

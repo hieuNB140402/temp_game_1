@@ -132,9 +132,10 @@ def build(rig, warn: list) -> dict:
 V = "res://assets/sprites/vfx/enemy_syzareth/"
 
 
+# "cell": these sheets are drawn for a pixel of 2 rig px, not for the figure's 4; "free": on his picture, not in it, where its edge would cut it (EnemyRigLoops).
 def both(p: str, at: str, loop: bool = False, **k) -> list:
-    return [dict({"param": p, "sheet": V + "%s_%s" % (p, f), "form": "" if f == "total" else f, "at": at, "loop": loop, "level": True}, **k) for f in ("total", "twin")]
+    return [dict({"param": p, "sheet": V + "%s_%s" % (p, f), "form": "" if f == "total" else f, "at": at, "loop": loop, "level": True, "cell": 2}, **k) for f in ("total", "twin")]
 
 
-META = {"loops": both("splash", "core") + both("crown", "base", z=45) + both("leak", "core", True) + both("parting", "core", z=70) + [{"param": "shell", "sheet": V + "shell_" + n, "form": "", "at": "ball", "loop": False, "level": True, "z": z} for n, z in (("back", -1), ("front", 72))],
+META = {"loops": both("splash", "core") + both("crown", "base", z=45) + both("leak", "core", True) + both("parting", "core", z=70, free=True) + [{"param": "shell", "sheet": V + "shell_" + n, "form": "", "at": "ball", "loop": False, "level": True, "cell": 2, "z": z} for n, z in (("back", -1), ("front", 72))],
         "fx_points": {"ball": ["torso", [-0.9, 4.8]], "base": ["ground", [0.0, 6.0]], "sole_l": ["foot_l", [-14.0, 36.0]], "sole_r": ["foot_r", [6.0, 44.0]], "crown": ["head", [72.0, -102.0]], "claw_floor": ["ground", [-20.0, 4.0]]}}

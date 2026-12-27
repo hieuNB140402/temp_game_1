@@ -238,15 +238,21 @@ func _initialize() -> void:
 	var cam: Camera2D = sc.get_node("Camera2D") as Camera2D
 	cam.set_meta(&"home", Vector2(540.0, 1080.0)); cam.position = Vector2(540.0, 1080.0)
 	var words: Callable = func() -> Array: return hud.floating_layer.get_children().filter(func(c: Node) -> bool: return c is DefenseWord and not c.is_queued_for_deletion())
-	for r: String in ["PARRY", "DODGE", "PERFECT_DODGE", "PERFECT_PARRY"]:
+	for r: String in ["PERFECT_DODGE", "PERFECT_PARRY"]:
 		bus.emit_signal("defense_resolved", r, 0)
 		var dw: DefenseWord = (words.call() as Array)[0] as DefenseWord
-		chk("%s: its own word, alone" % r, (words.call() as Array).size() == 1 and dw.result == r and dw.perfect() == r.begins_with("PERFECT"))
+		chk("%s: one word, alone" % r, (words.call() as Array).size() == 1 and dw.result == r)
 		chk("%s: over his head, on the screen" % r, dw.position.y < hud.hero_actor._home_pos.y - float(HitNumbers.HEAD[hud.hero_actor.unit_id]) and dw.position.x >= dw.half())
 	bus.emit_signal("defense_resolved", "HIT", 5)
 	chk("a hit taken has none of its own", ((words.call() as Array)[0] as DefenseWord).result == "PERFECT_PARRY")
-	var gain: EnergyGain = EnergyGain.burst(hud, 2, DefenseWord.beside(hud, Vector2.ZERO))
-	chk("the energy it paid stands beside the word", gain.amount == 2 and gain.position.x >= ((words.call() as Array)[0] as DefenseWord).position.x + ((words.call() as Array)[0] as DefenseWord).half() and gain.position.x + gain.size.x < hud.get_viewport().get_visible_rect().size.x)
+	var said: DefenseWord = (words.call() as Array)[0] as DefenseWord
+	var gain: EnergyGain = EnergyGain.burst(hud, 2, DefenseWord.beside(hud))
+	chk("the energy it paid stands beside the word", gain.amount == 2 and gain.position.x >= said.position.x + said.half() and gain.position.x + gain.size.x < hud.get_viewport().get_visible_rect().size.x)
+	for r: String in ["PARRY", "DODGE"]:
+		bus.emit_signal("defense_resolved", r, 0)
+		chk("%s: a plain one has no word, nor the last one's" % r, (words.call() as Array).is_empty())
+	gain = EnergyGain.burst(hud, 1, DefenseWord.beside(hud))
+	chk("without a word the energy stands in the middle over his head", absf(gain.position.x + gain.size.x * 0.5 - hud.hero_actor._home_pos.x) < 2.0 and gain.position.y + gain.size.y < hud.hero_actor._home_pos.y - float(HitNumbers.HEAD[hud.hero_actor.unit_id]) + 8.0)
 	EnergyGain.burst(hud, 1, Vector2(300, 300))
 	chk("the next one takes its place", hud.floating_layer.get_children().filter(func(c: Node) -> bool: return c is EnergyGain and not c.is_queued_for_deletion()).size() == 1)
 	chk("PARRY and DODGE are drawn words", [hud.parry_btn, hud.dodge_btn].all(func(b: Button) -> bool: return (b.get_node("Face/Word") as TextureRect).texture != null))

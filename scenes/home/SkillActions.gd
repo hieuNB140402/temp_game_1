@@ -42,7 +42,7 @@ func show_for(st: Dictionary) -> void:
 	_level_btn.visible = level > 0
 	if level == 0:
 		var cost: Dictionary = st["cost"] as Dictionary
-		_unlock_btn.set_content(str(int(cost.get("hellEmber", 0))), "coin", UiKit.fmt_int(int(cost.get("gold", 0))))
+		_unlock_btn.set_content(UiKit.fmt_short(int(cost.get("hellEmber", 0)), true), "coin", UiKit.fmt_short(int(cost.get("gold", 0)), true))
 		_unlock_btn.disabled = not bool(st["ready"])
 		_price(_unlock_btn.caption, int(have.get("hellEmber", 0)) >= int(cost.get("hellEmber", 0)))
 		_price(_unlock_btn.label, int(have.get("gold", 0)) >= int(cost.get("gold", 0)))
@@ -53,7 +53,7 @@ func show_for(st: Dictionary) -> void:
 	_equip_btn.set_content("", "", "UNEQUIP" if on else ("LOADOUT FULL" if full else "EQUIP"))
 	_equip_btn.disabled = not on and full
 	var price: int = int(st["price"])
-	if price > 0: _level_btn.set_content(Loc.t("Lv.%d") % (level + 1), "coin", UiKit.fmt_int(price))
+	if price > 0: _level_btn.set_content(Loc.t("Lv.%d") % (level + 1), "coin", UiKit.fmt_short(price, true))
 	else: _level_btn.set_content("", "", "MAX LEVEL")
 	_level_btn.disabled = price <= 0 or int(have.get("gold", 0)) < price
 	_price(_level_btn.label, price <= 0 or int(have.get("gold", 0)) >= price)

@@ -141,7 +141,7 @@ static func refresh_bag(bag: Dictionary, em: Node) -> void:
 	var t: Dictionary = em.call("bag_totals")
 	(bag["blessings"] as Label).text = str((em.get("active_blessings") as Array).size())
 	for k: String in ["gold", "upgradeStones", "gems"]:
-		(bag[k] as Label).text = str(int(t.get(k, 0)))
+		(bag[k] as Label).text = UiKit.fmt_short(int(t.get(k, 0)))
 	var abyss: bool = str(em.get("mode")) in ["ABYSS", "TRIAL", "TREASURE", "BOUNTY", "BOSSRUSH", "SURVIVAL"]
 	(bag["gemChip"] as Control).visible = abyss
 	(bag["stoneChip"] as Control).visible = not abyss or int(t.get("upgradeStones", 0)) > 0

@@ -62,7 +62,7 @@ static func reward(goal: Dictionary, faded: bool) -> VBoxContainer:
 		hb.add_theme_constant_override("separation", 6)
 		hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		hb.add_child(UiKit.currency_icon(c, 34))
-		hb.add_child(text(UiKit.fmt_int(int(goal[c])), 24, UiKit.CREAM))
+		hb.add_child(text(UiKit.fmt_short(int(goal[c])), 24, UiKit.CREAM))
 		vb.add_child(hb)
 	if faded: vb.modulate = Color(0.55, 0.55, 0.6)
 	return vb

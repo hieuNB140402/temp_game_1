@@ -22,9 +22,10 @@ func _initialize() -> void:
 	await _one("Valeria, over an arrow", "hero_valeria_veyr", "enemy_sunpiercer", "atk_sunpiercer_homing", "DODGE", 0, "counter_air")
 	await _one("a leap clear of the gate", SAM, "enemy_lantern_warlock", "atk_warlock_gate", "DODGE", 0, "counter_air")
 	await _one("pressed early", SAM, "enemy_sunpiercer", "atk_sunpiercer_homing", "DODGE", 200, "counter_air")
-	await _one("a dodge on the ground keeps the run", SAM, "enemy_malvok", "atk_malvok_ripper", "DODGE", 0, "counter")
+	await _one("a dodge of a red blow on the ground keeps the run", SAM, "enemy_malvok", "atk_malvok_horn", "DODGE", 0, "counter")
 	await _one("a parry last keeps the run", SAM, "enemy_gargoyle", "atk_gargoyle_combo", "PARRY", 0, "counter")
-	await _one("a dodged blow that could be parried earns none", SAM, "enemy_lantern_warlock", "atk_warlock_imps", "DODGE", 0, "")
+	await _one("a gold blow dodged on the ground earns none", SAM, "enemy_malvok", "atk_malvok_ripper", "DODGE", 0, "")
+	await _one("a leap over the last imp, gold or not", SAM, "enemy_lantern_warlock", "atk_warlock_imps", "DODGE", 0, "counter_air")
 	await _one("Aldric, over an arrow", "hero_aldric_veyr", "enemy_sunpiercer", "atk_sunpiercer_homing", "DODGE", 0, "counter_air")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://test_air_counter.dat"))
 	print("RESULT pass=%d fail=%d" % [ok, bad])
@@ -48,6 +49,7 @@ func _one(what: String, hero: String, foe: String, attack: String, last: String,
 	var hud: BattleHUD = sc.find_children("*", "BattleHUD", true, false)[0] as BattleHUD
 	var guard: int = 0
 	while fsm.current_state != BattleFSM.State.PLAYER_DECISION and guard < 600: await process_frame; guard += 1
+	while (UnitEntrance.of(hud.hero_actor) != null or UnitEntrance.of(hud.enemy_actor) != null) and guard < 1200: await process_frame; guard += 1   # both have come in: nobody fights from where his entrance has him
 	fsm.enemy_max_hp = 90000; fsm.enemy_hp = 90000
 	fsm.moves.pending = {}
 	for a: Variant in fsm.enemy_data["attacks"]:

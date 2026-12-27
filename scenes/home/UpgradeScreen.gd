@@ -193,7 +193,8 @@ func _fill_card(item: Dictionary, cost: Dictionary) -> void:
 
 ## A resource inside a button: a small frame with its icon and number, after the label.
 func _chip(btn: SlateButton, currency: String, amount: int, short: bool, plus: bool = false) -> void:
-	btn.label.get_parent().add_child(CostChip.new().setup(currency, amount, 28, short, plus))
+	var chip: CostChip = CostChip.new().setup(currency, amount, 28, short, plus)
+	btn.label.get_parent().add_child(chip if plus else chip.as_price())
 	ButtonKit.sync_lock_dim(btn)
 
 

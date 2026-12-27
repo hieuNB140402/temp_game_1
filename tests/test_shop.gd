@@ -143,9 +143,9 @@ func test_page() -> void:
 	chk("... the other arrow brings the S chest back, a dot on the arrows for the free opening that waits", shr.box_id == "box_golden" and shr.stage.dots[0].visible and shr.stage.dots[1].visible)
 	# the payment: keys first, the currency without enough of them
 	_chest("box_golden", {"goldenKeys": 1, "gems": 900})
-	chk("one key: OPEN x1 takes the key (1/1), OPEN x10 asks Gems and is shut at 900", shr.mode_for(1) == "PRIMARY" and shr.one_btn.label.text == "1/1" and shr.mode_for(10) == "FALLBACK" and shr.ten_btn.label.text == UiKit.fmt_int(ShopData.price("specialKey", 10)) and shr.ten_btn.disabled)
+	chk("one key: OPEN x1 takes the key (1/1), OPEN x10 asks Gems and is shut at 900", shr.mode_for(1) == "PRIMARY" and shr.one_btn.label.text == "1/1" and shr.mode_for(10) == "FALLBACK" and shr.ten_btn.label.text == UiKit.fmt_short(ShopData.price("specialKey", 10), true) and shr.ten_btn.disabled)
 	_chest("box_golden", {"goldenKeys": 0})
-	chk("no key: OPEN x1 asks the Gem price", shr.mode_for(1) == "FALLBACK" and shr.one_btn.label.text == UiKit.fmt_int(_fb("box_golden")) and not shr.one_btn.disabled)
+	chk("no key: OPEN x1 asks the Gem price", shr.mode_for(1) == "FALLBACK" and shr.one_btn.label.text == UiKit.fmt_short(_fb("box_golden"), true) and not shr.one_btn.disabled)
 	_chest("box_standard", {"standardKeys": 10, "gold": 0})
 	chk("ten keys: OPEN x10 takes them (10/10) with no Gold at all", shr.mode_for(10) == "PRIMARY" and shr.ten_btn.label.text == "10/10" and not shr.ten_btn.disabled)
 
@@ -241,9 +241,9 @@ func test_heroes() -> void:
 	chk("the free hero carries the tick, with his rank badge B", tab.find_child("Status_%s" % ALD, true, false) != null and tab.find_child("BuyBtn_%s" % ALD, true, false) == null
 		and (tab.find_child("HeroCard_%s" % ALD, true, false).find_child("RankBadge", true, false).get_child(0) as Label).text == "B")
 	var buy: ShopButton = _btn("BuyBtn_%s" % HELL)
-	chk("the samurai (rank A) shows his Gem price on a BUY button, shut with one Gem too few", buy != null and buy.label.text == UiKit.fmt_int(cost) and buy.disabled and tab.find_child("HeroCard_%s" % HELL, true, false).find_child("RankBadge", true, false).get_child(0).text == "A")
+	chk("the samurai (rank A) shows his Gem price on a BUY button, shut with one Gem too few", buy != null and buy.label.text == UiKit.fmt_short(cost, true) and buy.disabled and tab.find_child("HeroCard_%s" % HELL, true, false).find_child("RankBadge", true, false).get_child(0).text == "A")
 	var alt_buy: ShopButton = _btn("BuyBtn_hero_althea_cineris")
-	chk("Althea (rank S) has a BUY button with her own price", alt_buy != null and alt_buy.label.text == UiKit.fmt_int(int(root.get_node("DataManager").call("get_hero", "hero_althea_cineris")["unlockCost"])) and alt_buy.disabled)
+	chk("Althea (rank S) has a BUY button with her own price", alt_buy != null and alt_buy.label.text == UiKit.fmt_short(int(root.get_node("DataManager").call("get_hero", "hero_althea_cineris")["unlockCost"]), true) and alt_buy.disabled)
 	buy.pressed.emit()
 	await _wait(3)
 	chk("a BUY with too few Gems changes nothing", _cur("gems") == cost - 1 and not (sm.data["roster"]["unlockedHeroes"] as Array).has(HELL))
@@ -265,7 +265,7 @@ func test_heroes() -> void:
 	hero_tab.call("_open_picker")
 	await _wait(6)
 	var unlock: SlateButton = (hero_tab.get("_picker") as HeroPicker).find_child("Hero_%s" % HELL, true, false).find_child("UnlockBtn", true, false) as SlateButton
-	chk("the Hero tab offers UNLOCK for the same price", (unlock.find_children("*", "CostChip", true, false)[0] as CostChip).value_label.text == UiKit.fmt_int(cost) and not unlock.disabled and HeroUnlock.can_buy(hell))
+	chk("the Hero tab offers UNLOCK for the same price", (unlock.find_children("*", "CostChip", true, false)[0] as CostChip).value_label.text == UiKit.fmt_short(cost, true) and not unlock.disabled and HeroUnlock.can_buy(hell))
 	unlock.pressed.emit()
 	await _wait(6)
 	chk("... and UNLOCK does what BUY does (Gems spent, hero unlocked and active)", _cur("gems") == 100 and (sm.data["roster"]["unlockedHeroes"] as Array).has(HELL) and str(sm.data["roster"]["selectedHeroId"]) == HELL and HeroUnlock.is_open(hell))

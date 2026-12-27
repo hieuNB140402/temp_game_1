@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Veyrath's roar as he comes into a fight (enter_roar.wav): python tools/audio/synth_veyrath_enter.py <assets/audio/sfx/enemies/enemy_veyrath>
+"""Veyrath's roar as he comes into a fight (enter_roar.wav): python tools/audio/synth_veyrath_enter.py <assets/audio/sfx/enemies/enemy_veyrath> [roar|land]
 The owner wanted it to ring out, uncanny and frightening (2026-12-25): the breath of the dead is drawn in for AT seconds; then a demon and a beast roar with one throat, a
 scream far above them, a choir that slides out of tune under it, all of it in the vault of a dead cathedral, where it goes on after the jaws have shut."""
 import sys
@@ -9,6 +9,7 @@ from pathlib import Path
 import numpy as np
 
 from beast_kit import N, SR, back, band, bend, fit, grain, level, noise, place, swell, take, throat, under
+from synth_gravelayer import air, crash, slam
 
 AT, HOLD, L = 0.24, 1.0, 2.7
 
@@ -44,8 +45,21 @@ def roar():
     o = np.fft.irfft(np.fft.rfft(o) * np.interp(np.log2(f), np.log2([45, 90, 160, 380, 750, 1400, 3000, 7000]), [0.8, 2.6, 3.4, 2.6, 0.95, 1.05, 1.25, 0.9]), len(o)); o = np.tanh(1.7 * o / np.abs(o).max()); o *= swell(L, 0.01, 0.35); return 0.95 * o / np.abs(o).max()
 
 
+TOUCH = 0.15
+
+
+def land():
+    """He comes down on the stones (enter_land.wav): the air he pushes in front of him, cut off dead, then all his weight at once TOUCH s in, the paving broken under it, one slab falling back late."""
+    r = np.random.default_rng(161); L = 1.25; o = np.zeros(N(L)); at = TOUCH
+    place(o, air(at + 0.08, at - 0.012, 0.8), 0, 0.75)
+    place(o, crash(L - at, r, 1.75, 0.46), at, 1.0); place(o, level(under(0.7, r, 38.0, 0.62, 0.3)) * swell(0.7, 0.012, 0.5), at, 0.55)
+    place(o, slam(0.4, r, 0.55, 0.6, 1.5), at + 0.34, 0.26); place(o, slam(0.4, r, 0.45, 0.7, 1.4), at + 0.47, 0.2)
+    o = np.tanh(1.5 * level(o, 0.36)); n = N(0.25); o[-n:] *= np.linspace(1, 0, n) ** 1.5; return 0.94 * o / np.abs(o).max()
+
+
 if __name__ == "__main__":
-    x = roar(); p = Path(sys.argv[1]) / "enter_roar.wav"
+    which = sys.argv[2] if len(sys.argv) > 2 else "roar"
+    x = land() if which == "land" else roar(); p = Path(sys.argv[1]) / ("enter_%s.wav" % which)
     with wave.open(str(p), "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x * 32767).astype("<i2").tobytes())
     e = [np.sqrt((x[i:i + N(0.1)] ** 2).mean()) for i in range(0, len(x), N(0.1))]; print("%.2f s, rms by 0.1 s:" % (len(x) / SR), " ".join("%.2f" % v for v in e))
     f = np.abs(np.fft.rfft(x)) ** 2; q = np.fft.rfftfreq(len(x), 1 / SR); print({b: round(float(f[(q >= b[0]) & (q < b[1])].sum() / f.sum()), 3) for b in ((20, 120), (120, 400), (400, 1000), (1000, 2500), (2500, 8000))})

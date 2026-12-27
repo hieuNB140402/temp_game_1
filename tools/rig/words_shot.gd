@@ -1,5 +1,5 @@
 extends "res://tools/rig/battle_read_shot.gd"
-## The words of the defence: PARRY and DODGE on their buttons, PERFECT over the hero, a frame each of the game: <group>_###.png.
+## The words of the defence: PARRY and DODGE on their buttons, PERFECT over the hero and the energy he gets, a frame each of the game: <group>_###.png.
 ##   godot --path <copy> --resolution 540x960 --fixed-fps 30 -s tools/rig/words_shot.gd -- <out dir> <PARRY|DODGE|pPARRY|pDODGE>      (HERO=<id>, FOE=<id>)
 func _tag() -> String: return "words"
 func _groups() -> Array[String]: return ["PARRY", "DODGE", "pPARRY", "pDODGE"]   # "p": a plain one, not a Perfect

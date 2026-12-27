@@ -211,7 +211,7 @@ func _show_buttons(worn: Array[String]) -> void:
 	var sm: Node = get_tree().root.get_node("SaveManager")
 	for cur: String in ["upgradeStones", "gold"]:
 		var short: bool = int(sm.call("get_currency", cur)) < int(cost[cur])
-		upgrade_btn.label.get_parent().add_child(CostChip.new().setup(cur, int(cost[cur]), 27, short))
+		upgrade_btn.label.get_parent().add_child(CostChip.new().setup(cur, int(cost[cur]), 27, short).as_price())
 		upgrade_btn.disabled = upgrade_btn.disabled or short
 	ButtonKit.sync_lock_dim(upgrade_btn)
 

@@ -232,7 +232,7 @@ func _write(s: Slot) -> void:
 	s.wrote = v
 	if s.chip is CurrencyChip: (s.chip as CurrencyChip).show_amount(v)
 	elif s.chip is CostChip: (s.chip as CostChip).set_amount(v)
-	elif s.chip is Label: (s.chip as Label).text = "×%s" % UiKit.fmt_int(v)
+	elif s.chip is Label: (s.chip as Label).text = "×%s" % UiKit.fmt_short(v)
 
 
 ## Ends it now, wherever things are: every chip stands at the save's number.

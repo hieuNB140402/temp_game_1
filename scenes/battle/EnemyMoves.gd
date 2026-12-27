@@ -11,7 +11,8 @@ extends RefCounted
 ##          "holdMs"               the telegraph hold before its hits (default BattleFSM.ENEMY_TELEGRAPH_HOLD_MS)
 ## The HUD side (clips, approach, the hero kept behind) is EnemyMoveDirector.
 
-const REST_MS: int = 700   # between the hero's turn and the enemy's: the "ENEMY TURN" plate (TurnPlate) glides by
+const PACE: float = 0.9     # every enemy strikes at this share of the speed its data and clips are written at: wind-ups and gaps last 1 / PACE as long
+const REST_MS: int = 900   # between the hero's turn and the enemy's: the "ENEMY TURN" plate (TurnPlate) glides by
 const DRILL_REST_MS: int = 250   # in practice, where nobody takes turns
 const CHANGE_BEAT_MS: int = 350   # the hero gets home before the enemy changes his form
 
@@ -37,7 +38,7 @@ func on_phase_change(fsm: BattleFSM) -> void:
 	change = (fsm.enemy_data.get("change", {}) as Dictionary).duplicate()
 	for atk: Variant in fsm.enemy_data.get("attacks", []):
 		if typeof(atk) == TYPE_DICTIONARY and int((atk as Dictionary).get("opener", 0)) == fsm.enemy_phase:
-			pending = (atk as Dictionary).duplicate(true)
+			pending = shaped(fsm, atk as Dictionary)
 	fsm.active_attack = pending if not pending.is_empty() else next(fsm)
 	fsm._autoload("EventBus").emit_signal("enemy_phase_changed", fsm.enemy_phase)
 
@@ -52,11 +53,10 @@ func on_enemy_turn(fsm: BattleFSM) -> void:
 ## Frenzy and a run's tempo (RunRules): every cue, feint and impact time divided by the speed; "speed" tells the HUD how fast to play
 ## the clips. An opener is never hurried.
 func shaped(fsm: BattleFSM, atk: Dictionary) -> Dictionary:
-	if atk.is_empty() or atk.has("opener"):
-		return atk
+	if atk.is_empty() or atk.has("speed"): return atk   # shaped already
 	var fr: Dictionary = fsm.enemy_data.get("frenzy", {}) as Dictionary
-	var spd: float = RunRules.tempo(fsm)
-	if not fr.is_empty() and fsm.enemy_phase >= int(fr.get("phase", 2)): spd *= maxf(0.1, float(fr.get("speed", 1.0)))
+	var spd: float = PACE * (1.0 if atk.has("opener") else RunRules.tempo(fsm))
+	if not atk.has("opener") and not fr.is_empty() and fsm.enemy_phase >= int(fr.get("phase", 2)): spd *= maxf(0.1, float(fr.get("speed", 1.0)))
 	if is_equal_approx(spd, 1.0):
 		return atk
 	var out: Dictionary = atk.duplicate(true)
