@@ -1,6 +1,6 @@
 class_name VaelorRiftHud
 extends Node
-## The battle screen's side of Sóng Hư Không (Vaelor's skill 3, data/enemies.json "atk_vaelor_rift"). The entries of its hits' "fx"
+## The battle screen's side of Opening Abyss (Vaelor's skill 3, data/enemies.json "atk_vaelor_rift"). The entries of its hits' "fx"
 ## that have a "rift" key are played here (EnemyMoveDirector ignores them), timed like EnemyMoveDirector's (t s from the hit's impact,
 ## divided by the attack's speed). They all happen on the hero's spot (his home position), so a hero already leaping clear does not
 ## carry the tell or the column with him:

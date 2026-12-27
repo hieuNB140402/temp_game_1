@@ -1,5 +1,5 @@
 {
- "_note": "Vietnamese for equipment, lootboxes, heroes (Coming soon), enemies (titles), stages, quests, relics (names, slot labels, the 8 English descriptions) and the modes unlock labels (worker L2a). Proper names (Aldric Veyr, Hellfire Samurai, Malvok, Vaelor, Veyrath, Gargoyle, Gargoyle Spearman, Kobold Mage) are in keep.json. Not here, L1 owns them: the 4 relic descriptions that mention Hoa Nguc / A Tu La Gioi / Nghiep Hoa (Infernal Mask, Serrated Tsuba, Ashen Heart, Branding Iron). Terms: Warden = Nguoi Canh Giu, Sanctum = Thanh Dien, Cathedral = Thanh Duong, Reliquary = Hom Thanh Vat (as L2b), Reaper = Tu Than, Eclipse = Nhat Thuc, Ashen = Tro Tan, Crimson = Do Tham.",
+ "_note": "Vietnamese for equipment, lootboxes, heroes (Coming soon), enemies (titles), stages, quests, relics (names, slot labels, the 8 English descriptions) and the modes unlock labels (worker L2a). Proper names (Aldric Veyr, Malvok, Vaelor, Veyrath, Gargoyle, Gargoyle Spearman, Kobold Mage) are in keep.json. Not here, L1 owns them: the 4 relic descriptions that mention Hoa Nguc / A Tu La Gioi / Nghiep Hoa (Infernal Mask, Serrated Tsuba, Ashen Heart, Branding Iron). Terms: Warden = Nguoi Canh Giu, Sanctum = Thanh Dien, Cathedral = Thanh Duong, Reliquary = Hom Thanh Vat (as L2b), Reaper = Tu Than, Eclipse = Nhat Thuc, Ashen = Tro Tan, Crimson = Do Tham.",
  "Bloodcore Longsword": "Trường Kiếm Huyết Tinh",
  "Crimson Moon Katana": "Katana Huyết Nguyệt",
  "Violet Flame Grimoire": "Ma Thư Tử Diễm",
@@ -21,7 +21,7 @@
  "Coming soon": "Sắp ra mắt",
  "Rustbone Warden": "Người Canh Giữ Xương Gỉ",
  "Abyssal Reaper": "Tử Thần Vực Thẳm",
- "Keeper of the Rift": "Người Giữ Khe Nứt",
+ "Keeper of the Rift": "Người Giữ Vết Nứt",
  "Crypt Sentinel": "Lính Gác Hầm Mộ",
  "Ashbound Gate": "Cổng Tro Phong Ấn",
  "Sunken Courtyard": "Sân Trong Sụt Lún",

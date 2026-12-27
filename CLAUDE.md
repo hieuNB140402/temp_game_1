@@ -7,13 +7,13 @@ Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
   encryption, safe area). It also says which spec in `docs/ai_specs/` to read for each feature.
 - `.claude/rules/scene-files.md`: before hand-editing `.tscn`, `.tres`, `.uid`, `project.godot` or `export_presets.cfg`.
-- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.196).
+- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.199).
 - `docs/TODO.md`: what is still open, in Vietnamese.
 
 ## Working with the owner
 
-- **Language:** the owner writes Vietnamese. Answer in Vietnamese. The game has two languages (since 2026-12-21, `docs/ai_specs/13_language.md`): the source text of every UI string and data text is
-  English with no apostrophes (the approved skill names keep theirs), the Vietnamese is a table entry in `data/i18n/vi_*.json`; a text the code builds goes through `Loc.t()` before the `%`. Skill names are English now in the data.
+- **Language:** the owner writes Vietnamese. Answer in Vietnamese. The game has five languages (English, Vietnamese, and since Task 20.199 Japanese, Korean, German; `docs/ai_specs/13_language.md`): the source text of every UI string and data text is
+  English with no apostrophes (the approved skill names keep theirs), each other language is a table entry in `data/i18n/<vi|ja|ko|de>_*.json` (check with `tools/i18n/validate_lang.py all`; after a change of a ja or ko text run `make_cjk_fonts.py`, spec 13); a text the code builds goes through `Loc.t()` before the `%`. Skill names are English now in the data.
 - **Demo first:**
   - Build any animation, VFX or UI change in a copy of the project (scratchpad), never straight in the game.
   - Send a GIF plus labelled key frames, then ask with AskUserQuestion: approve or adjust, with options.
@@ -440,6 +440,9 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
   chém tiếng chém"; the moon is a far choir under a silver shimmer. The raw Mixkit files must never go into git (their licence); the list is in `art_src/hero_althea/sound/mixkit/README.md`.
   Effect layers run on real time: a sound's delay is the layer's `t` in ms, no hit-stop added. A critical blow holds the picture, and `AudioManager` waits with it (`held`), so a long skill needs a file a blow, not one file. Check with the picture jumps of a film, not the CLOCK lines.
 
+**The voices of the ultimates (PLAN Task 20.198, 2026-12-27, spec 04):** each hero calls the ultimate's name as it begins (`callout_*`, `tools/audio/synth_callouts.py`, Kokoro): a woman in Japanese for the Samurai, Aldric with his legion answering, Althea with breath, Valeria out of the scream of her change, a voice for each of her forms (layer field `form`).
+  An ultimate renamed or a new hero needs its voice made again. The owner's taste: heroic means raised and shouted, never read.
+
 **The warning cues and parries (PLAN Task 20.77, 2026-12-24):** the PARRY cue is a bright tap of steel, the DODGE cue a dark growl with low iron; Althea and Valeria have parries of their own (`tools/audio/synth_parry.py`, spec 04).
   Althea's is new since Task 20.177 (2026-12-26): the shield is a full moon (`luna_guard.py`) that wanes into the counter's crescent, the sound rings and echoes (`synth_althea_parry.py`; the owner: "như parry của game Sekiro"), and the shared Perfect chime is off for her.
   He refused heavy stone, dry cracks and any sound before the touch there. Let him hear a parry without the counter behind it, and at the game's own loudness: a sound at 0 dB comes out at about 0.71 in a film.
@@ -495,6 +498,9 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
   Hellrend (Task 20.144): the cut catches half open for a beat (`pierce.catch`) before it bursts, and its own slow gate (`pierce.gateFx`) shows the pit and the hands; `tailMs` makes an action longer after its blow.
   Sounds (Task 20.147): `tools/audio/synth_samurai_skills.py`, each file placed by `AT` on the picture's beats; the slash, the sheathing and the ultimate are the owner's and stay. His taste: more force, iron chains clearly heard, near silence before a burst. Films with sound: `tools/rig/samurai_sound.gd`.
   His skills were renamed in Task 20.165 (the old | new list is there): ids, file names and older notes keep the old words (`rush` is Hellrend, `pyre` Heavenfire Descent, `body` Oni Possession).
+
+**Names that say what is seen (PLAN Task 20.197, 2026-12-27):** every name was held against its story and its move (old | new list there; ids kept). The Samurai is "Samurai Hỏa Ngục" in Vietnamese, his title The Last Seal Keeper; one status, one word: Shield is Khiên, Ward Màn Chắn, Counter Phản kích.
+  A new name fits the story and what the move shows, English first, and the Vietnamese says the same; when a move is redrawn, look at its name again. A name the code puts in capitals goes through `Loc.up`, never `.to_upper()`.
 
 **Chapters 4 and 5 (PLAN Task 20.57, 2026-12-24):** the lunar and the solar eclipse, 5 stages each (30 in all), after 3-5; each has a rule of its own (`SkyRule`, `SkyHud`, spec 06: the moon's phases, the black flames) and a stage `background`.
   Azkarn ends 4-5 (Task 20.110; Ysmera is only in the story), Syzareth ends 5-5, the Black Tide Caller leads chapter 4 (and also meets the hero in chapters 1 to 3), the Eclipsed Knight chapter 5 (Task 20.58; since Task 20.166 they open only some of its stages). After any of them comes in, solve the numbers again (`tools/sim/ch45_ramp.py`, spec 11 section 7b).

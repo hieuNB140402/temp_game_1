@@ -7,7 +7,7 @@ extends RefCounted
 ##   attack "phase" / "maxPhase"   the phases it is rolled in (weighted by "weight")
 ##          "opener": <phase>      not rolled: used once, as the next attack after the enemy enters that phase (Malvok's Roar)
 ##          "reactTo": [skill ids] not rolled: an EXTRA attack right after the hero uses one of these skills, before the turn
-##                                 passes (Malvok's Tail Whip after U Minh Bộ); the enemy's own turn still follows
+##                                 passes (Malvok's Thrown Lock after U Minh Bộ); the enemy's own turn still follows
 ##          "holdMs"               the telegraph hold before its hits (default BattleFSM.ENEMY_TELEGRAPH_HOLD_MS)
 ## The HUD side (clips, approach, the hero kept behind) is EnemyMoveDirector.
 

@@ -7,13 +7,14 @@ const DATA: String = "res://data/skill_terms.json"
 const NUM: String = "[+x]?\\d++(?:[.,]\\d++)?+%?+"
 
 static var _re: RegEx = null
+static var _lang: String = ""   # whose words `_re` knows
 static var _color: Dictionary = {}            # word -> colour
 static var _number: String = "ffffff"
 
 
 ## `icons`: the energy icon after every "AP" (not in a row that already wears it).
 static func bbcode(txt: String, icons: bool = true) -> String:
-	if _re == null: _load()
+	if _re == null or _lang != Loc.lang(): _load()
 	var out: String = ""
 	var at: int = 0
 	for m: RegExMatch in _re.search_all(txt):
@@ -45,12 +46,17 @@ static func label(txt: String, fs: int, icons: bool = true) -> RichTextLabel:
 static func _load() -> void:
 	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DATA)) as Dictionary
 	_number = str(d["number"])
+	_lang = Loc.lang()
+	_color = {}
 	var words: Array = []
 	for g: Dictionary in d["groups"]:
-		for w: String in g["words"]:
+		for w: String in (g["words"] as Array) + ((g.get(_lang, []) as Array)):
 			_color[w] = str(g["color"])
 			words.append(w)
 	words.sort_custom(func(a: String, b: String) -> bool: return a.length() > b.length())   # "Armor Break" before "Break"
 	var free: String = "(?<![\\p{L}\\d])"        # not inside a word (\\b does not know the accented letters)
-	var own: String = "(?: (?:tính )?%s(?! (?:AP|Break|damage|turn|lượt|stack|tầng|hit|đòn)))?" % NUM   # "Shield 15%", not "Weak +20 Break"
+	var own: String = "(?: (?:tính )?%s(?! (?:AP|Break|damage|turn|lượt|stack|tầng|hit|đòn|Schaden|Runde|Stapel|Treffer)))?" % NUM   # "Shield 15%", not "Weak +20 Break"
+	if Loc.is_cjk():   # no spaces round a word: "シールド15%", "출혈을"
+		_re = RegEx.create_from_string("(?<word>%s)(?: ?%s)?|%s%s" % ["|".join(PackedStringArray(words)), NUM, "(?<![\\d.,])", NUM])
+		return
 	_re = RegEx.create_from_string("(?:%s(?<!nhát )%s (?:more |less |max )?)?%s(?<word>%s)(?!\\p{L})%s|%s%s" % [free, NUM, free, "|".join(PackedStringArray(words)), own, free, NUM])

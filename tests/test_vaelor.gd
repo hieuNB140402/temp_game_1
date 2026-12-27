@@ -1,6 +1,6 @@
 extends SceneTree
 ## Headless tests for Vaelor, Keeper of the Rift (data/enemies.json "enemy_vaelor", approved 2026-12-20): his four attacks and their data
-## (multipliers, which hits can be parried, every hit's clip in his rig), Mưa Lưỡi Kiếm Đỏ's thrust leaving a Bleed (VeyrathRend's `bleed`
+## (multipliers, which hits can be parried, every hit's clip in his rig), Rift Flurry's thrust leaving a Bleed (VeyrathRend's `bleed`
 ## field, only when it lands), Gầm Thét Long Tộc's three rings Dazing the hero only when all three land (VaelorRoar), and his place:
 ## the chapter 1-6 on elite nodes draw Malvok or Vaelor, Veyrath is the boss of 1-10, 2-5 and 3-5. Real enemy turns through step_combat.
 ##   godot --headless --path . -s tests/test_vaelor.gd        (prints VAELORTEST pass=N fail=M)

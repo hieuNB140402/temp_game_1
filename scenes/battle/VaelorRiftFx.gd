@@ -1,6 +1,6 @@
 class_name VaelorRiftFx
 extends RefCounted
-## The arena effects of Sóng Hư Không (Vaelor's skill 3; VaelorRiftHud plays them). Everything lies on the tilted floor, and what stands
+## The arena effects of Opening Abyss (Vaelor's skill 3; VaelorRiftHud plays them). Everything lies on the tilted floor, and what stands
 ## where the hero stands comes in two sheets, one drawn behind him and one over him (art_src/enemy_vaelor/fx/pull.py):
 ##   crack  abyssal_fissure: a black gulf torn open from the blade's bite toward the hero, on the floor behind both fighters; its speed is
 ##          set so that its front reaches the hero's spot in `travel` s; it runs on a little past him and grinds shut.

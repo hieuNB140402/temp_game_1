@@ -27,7 +27,7 @@ signal enemy_feint_cue(time_to_impact_ms: int)
 signal enemy_strike_frame_started(can_parry: bool, active_window_ms: int)
 signal defense_resolved(result: String, damage_taken: int) # "PERFECT_PARRY" | "PARRY" | "PERFECT_DODGE" | "DODGE" | "HIT"
 signal counterattack_triggered()
-signal enemy_reaction(started: bool, attack_id: String)   # an extra attack the enemy answers a hero skill with (Malvok's Tail Whip after U Minh Bộ): starts / ends
+signal enemy_reaction(started: bool, attack_id: String)   # an extra attack the enemy answers a hero skill with (Malvok's Thrown Lock after U Minh Bộ): starts / ends
 signal enemy_form_changing(clip: String)   # an enemy turns into his second form before his turn: no attack and no turn of his (EnemyMoves "change")
 signal enemy_becoming   # an enemy fell and another comes out of him (SecondLife, KingReveal)
 signal enemy_phase_changed(phase: int)   # the enemy entered a new phase (Malvok: his Roar comes next and Frenzy follows)

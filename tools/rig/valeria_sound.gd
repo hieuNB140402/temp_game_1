@@ -52,6 +52,9 @@ func _sound() -> void:
 		var a: int = Engine.get_process_frames()
 		if n == "execute":
 			fsm._stunned["enemy"] = true
+			if OS.has_environment("CORRUPT"):   # in her Corrupted form, with its own voice
+				(fsm.mech.hero as CrimsonCombat).dark = true
+				for i: int in range(3): await process_frame
 			a = Engine.get_process_frames(); print("ult ", fsm.mech.try_execute(fsm))
 		elif n == "counter":
 			fsm.submit_player_action("sk_valeria_basic")

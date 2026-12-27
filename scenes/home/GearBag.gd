@@ -137,7 +137,7 @@ func _rebuild(to_top: bool = false) -> void:
 	_fill(FIRST_CELLS)
 	_count.text = "%d" % _items.size()
 	_empty.visible = _want.is_empty()
-	_empty.text = "Nothing here yet.\nOpen chests in the SHOP tab to find gear." if _items.is_empty() else Loc.t("No %s in the bag.") % Loc.t(GearInfo.slot_label(filter)).to_lower()
+	_empty.text = "Nothing here yet.\nOpen chests in the SHOP tab to find gear." if _items.is_empty() else Loc.t("No %s in the bag.") % Loc.noun(GearInfo.slot_label(filter))
 	_scroll.set_deferred("scroll_vertical", 0 if to_top else keep)
 
 

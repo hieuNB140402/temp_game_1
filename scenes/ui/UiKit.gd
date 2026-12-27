@@ -120,11 +120,11 @@ static func frame_box(frame_name: String, _scale: int = 3, _margin: int = 8) -> 
 	return PixelBox.make(kind)
 
 
-## 50431 -> "50,431" in English, "50.431" in Vietnamese (owner, 2026-12-21).
+## 50431 -> "50,431" in English, "50.431" in Vietnamese and German (owner, 2026-12-21).
 static func fmt_int(n: int) -> String:
 	var s: String = str(absi(n))
 	var out: String = ""
-	var sep: String = "." if Loc.is_vi() else ","
+	var sep: String = "." if Loc.comma_decimal() else ","
 	while s.length() > 3:
 		out = sep + s.right(3) + out
 		s = s.left(s.length() - 3)
@@ -140,7 +140,7 @@ static func fmt_short(n: int, price: bool = false) -> String:
 	if price and absi(n) % step > 0: return fmt_short((absi(n) + step - absi(n) % step) * signi(n))
 	var tenths: int = floori(float(absi(n)) * 10.0 / float(unit))
 	var out: String = str(floori(float(tenths) / 10.0))
-	if tenths < 1000 and tenths % 10 > 0: out += ("," if Loc.is_vi() else ".") + str(tenths % 10)
+	if tenths < 1000 and tenths % 10 > 0: out += ("," if Loc.comma_decimal() else ".") + str(tenths % 10)
 	return ("-" if n < 0 else "") + out + str({1000: "K", 1000000: "M", 1000000000: "B"}[unit])
 
 

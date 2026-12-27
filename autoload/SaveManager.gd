@@ -23,7 +23,7 @@ func _ready() -> void:
 	EventBus.battle_state_changed.connect(func(s: int) -> void: if s == BATTLE_WON or s == BATTLE_LOST: Torches.settle())
 	EventBus.home_entered.connect(Torches.settle)
 	FrameRate.apply(data)   # the player's 30 / 60 fps cap (settings.fps)
-	Loc.set_language(Loc.saved(data))   # settings.language ("en" or "vi"), before any screen is built
+	Loc.set_language(Loc.saved(data))   # settings.language (one of Loc.LANGS), before any screen is built
 
 
 func _ensure_loaded() -> void:

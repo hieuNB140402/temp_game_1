@@ -1,5 +1,5 @@
 extends SceneTree
-## Headless tests for the Hellfire Samurai's "Sheathless Blade" mechanic (stances, Karma Fire, 12 skills, skill-tree migration).
+## Headless tests for the Hellfire Samurai's "The Last Seal Keeper" mechanic (stances, Karma Fire, 12 skills, skill-tree migration).
 ##   godot --headless --path . -s tests/test_karma.gd        (prints KARMATEST pass=N fail=M)
 var ok: int = 0
 var bad: int = 0

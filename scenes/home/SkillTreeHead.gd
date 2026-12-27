@@ -21,7 +21,7 @@ func setup(hero_name: String) -> void:
 		var chip: CurrencyChip = CurrencyChip.new().setup(UiKit.currency_icon(str(c[0]), 46), c[1] as Color)
 		row.add_child(chip)
 		_chips[c[0]] = chip
-	var head: Control = TabHeader.with_back(hero_name.to_upper(), func() -> void: back_pressed.emit())
+	var head: Control = TabHeader.with_back(Loc.up(hero_name), func() -> void: back_pressed.emit())
 	var title: Label = head.find_children("*", "Label", true, false)[0]
 	title.name = "HeroName"
 	UiKit.fit_font(title, NAME_ROOM, title.get_theme_font_size("font_size"), 34)

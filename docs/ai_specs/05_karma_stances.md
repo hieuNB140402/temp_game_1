@@ -1,4 +1,4 @@
-# 05 — Hellfire Samurai: "Vô Vỏ Chi Kiếm" (stances, Nghiệp Hỏa, 12 skills)
+# 05 — Hellfire Samurai: "The Last Seal Keeper" (Thủ Ấn Cuối Cùng) (stances, Nghiệp Hỏa, 12 skills)
 
 Replaces the old Hellfire Samurai kit (BURN + 8 skills). Code: `scenes/battle/KarmaCombat.gd` (state and rules), `PlayerActionResolver.gd` (the hero's side of a turn, moved out of `BattleFSM`),
 `KarmaHud.gd` (HUD), `SkillTreeManager.migrate()`. Data: `data/heroes.json` (`mechanic`, `mechanicConfig`), `data/skills.json` (`karma` blocks), `data/skill_tree.json` (tree v2).
@@ -40,7 +40,7 @@ Tests: `tests/test_karma.gd`, `tests/fuzz_karma.gd`, `tests/test_audio.gd`; bala
 | 11 | Đoạn Hồn Trảm `sk_karma_sever` | 6 | Tàn Tro | 3.0 + 1.5 x enemy HP lost + 0.12 per stack, stacks kept; in Hỏa Ngục with 7+ stacks: ignores 100% armour and the mechanic shield |
 | 12 | Khai Mở: A Tu La Giới `sk_karma_realm` | 9 | A Tu La | 3.5x, engrave 4; inside the realm U Minh Bộ keeps the stacks and every Counterattack sets off a free blast (stacks x 0.5 ATK) |
 
-Tree (`data/skill_tree.json`, version 2): 3 branches x 4 tiers (Hỏa Ngục Trảm: 1-4, Vô Vỏ Phản Kích: 5-8, A Tu La Kết Giới: 9-12), loadout max 6, Xích Hỏa free, each other node needs the one before it in its branch.
+Tree (`data/skill_tree.json`, version 2): 3 branches x 4 tiers (Hỏa Ngục Trảm: 1-4, Khai Ấn Phản Kích: 5-8, A Tu La Đạo: 9-12), loadout max 6, Xích Hỏa free, each other node needs the one before it in its branch.
 Cost about 3 Hell Ember + 110 Gold per AP (total ~150 Ember, ~5.5k Gold).
 
 ## Data schema

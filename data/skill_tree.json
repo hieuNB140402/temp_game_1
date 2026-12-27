@@ -16,12 +16,12 @@
         },
         {
           "id": "PHANKICH",
-          "name": "Sheathless Counter",
+          "name": "Unsealing Counter",
           "color": "#D9304A"
         },
         {
           "id": "ASURA",
-          "name": "Asura Ward",
+          "name": "Asura Path",
           "color": "#B08CFF"
         }
       ],
@@ -765,7 +765,7 @@
         },
         {
           "id": "REAPER",
-          "name": "Reaper",
+          "name": "Sentence",
           "color": "#C86BFF"
         }
       ],

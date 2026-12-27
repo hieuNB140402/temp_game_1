@@ -70,7 +70,7 @@
     {
       "id": "hero_hellfire_samurai",
       "name": "Hellfire Samurai",
-      "archetype": "Sheathless Swordsman",
+      "archetype": "The Last Seal Keeper",
       "rank": "A",
       "unlockType": "GEMS",
       "unlockCost": 2400,
@@ -96,7 +96,7 @@
           {"title": "The Road", "text": "The fire within keeps growing. It cannot be put out, only poured out. Homura put on the war armour of the clan and walked into the rotting lands, to pour Karma Fire only on those who deserve to burn. When the flame wins, a demon face takes the place of the human one. Homura knows a day will come when their own face does not answer the call, and means to find a way to end the Karma Fire before that day."}
         ]
       },
-      "gimmick": "The Sheathless Blade: three stances (Ash / Inferno / Purgatory) and stacking Karma Fire that burns the foe every turn and is blasted by Netherworld Step.",
+      "gimmick": "The Last Seal Keeper: three stances (Ash / Inferno / Purgatory) and stacking Karma Fire that burns the foe every turn and is blasted by Netherworld Step.",
       "passive": [
         {"kind": "karma_fire", "name": "Karma Fire", "text": "Up to 9 on the enemy. Each burns for 15% of his ATK a turn and feeds the great skills."},
         {"kind": "ash", "name": "Ash stance", "text": "A parry gives 1 more AP."},
@@ -145,7 +145,7 @@
     {
       "id": "hero_althea_cineris",
       "name": "Althea Cineris",
-      "archetype": "Amethyst Warden",
+      "archetype": "Waning Moon Warden",
       "rank": "S",
       "unlockType": "GEMS",
       "unlockCost": 3600,
@@ -170,11 +170,11 @@
           {"title": "The Road", "text": "Alone, she keeps the border of a fallen sanctuary. She turns aside each deadly blow with the calm of a rite read aloud, and step by step gives the light back to a broken sky. She does not ask what will happen to the flame when the last corruption is gone, or to the hand that holds it."}
         ]
       },
-      "gimmick": "The Amethyst Warden: burns and marks the foe from afar, gathers Moonwick and spends it on moonlight.",
+      "gimmick": "The Waning Moon Warden: burns and marks the foe from afar, gathers Moonwick and spends it on moonlight.",
       "passive": [
         {"kind": "moonwick", "name": "Moonwick", "text": "Up to 5. Each one adds 4% damage; the great spells spend them."},
         {"kind": "hexburn", "name": "Hexburn", "text": "Up to 3 on the enemy. Each burns for 12% of her ATK a turn."},
-        {"kind": "moonmark", "name": "Moonmark", "text": "Rift Execution and Sovereign Crescent shatter it for more damage."},
+        {"kind": "moonmark", "name": "Moonmark", "text": "Moonbreak and Sovereign Crescent shatter it for more damage."},
         {"kind": "enfeeble", "name": "Enfeeble", "text": "The enemy deals 15% less damage."},
         {"kind": "fracture", "name": "Fracture", "text": "The enemy takes 15% more damage."},
         {"kind": "spellmirror", "name": "Spellmirror", "text": "The next 2 hits taken or parried are answered with a beam."}

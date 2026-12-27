@@ -1,6 +1,6 @@
 class_name BastionCombat
 extends RefCounted
-## Aldric Veyr's "Bức Tường Nhật Thực" (heroes.json mechanic "bastion", art_src/hero_aldric/design_turns.md): six statuses from his design,
+## Aldric Veyr's "Eclipse Bastion" (heroes.json mechanic "bastion", art_src/hero_aldric/design_turns.md): six statuses from his design,
 ## his energy being the game's AP. CombatMech owns one (fsm.mech.hero) and calls in from its own hooks, so BattleFSM and the samurai's
 ## KarmaCombat (fsm.karma) are left as they are.
 ##   on the enemy:  ARMOR_BREAK (it takes +armorBreakTaken from the hero), WEAK (it deals -weakDealt), BLEED (the shared BLEED status of
@@ -30,7 +30,7 @@ var debuffs: Dictionary = {}   # ARMOR_BREAK / WEAK -> enemy turns left
 var shield: int = 0
 var shield_max: int = 0
 var shield_turns: int = 0          # enemy turns the Shield lasts (it goes as they run out)
-var parried_last: bool = false     # a parry landed in the enemy's last turn (Lập Trận Thành Lũy's extra Shield)
+var parried_last: bool = false     # a parry landed in the enemy's last turn (Raise the Bulwark's extra Shield)
 var atk_up: float = 0.0
 var atk_turns: int = 0            # Aldric's turns Atk Up still covers (counted down as each of his turns ends, not the one it was cast in)
 var atk_fresh: bool = false

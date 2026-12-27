@@ -14,7 +14,7 @@ static func sound_key(map: Dictionary, hero_id: String, skill_id: String, event:
 
 
 ## Everything an event plays: [{key, delayMs, volumeDb}], empty for silence. A value is a key, a list of keys (one at random), "none", or {"layers": [{key | [keys], delayMs, volumeDb}, ...]}:
-## several sounds on one timeline (three cuts, five pillars...), each `delayMs` counted from the event.
+## several sounds on one timeline (three cuts, five pillars...), each `delayMs` counted from the event. "form": "own" / "dark": only in that form of hers (Valeria).
 static func layers(map: Dictionary, hero_id: String, skill_id: String, event: String) -> Array:
 	var heroes: Dictionary = map.get("heroes", {}) as Dictionary
 	var hero: Dictionary = heroes.get(hero_id, {}) as Dictionary
@@ -40,7 +40,7 @@ static func _parse(value: Variant) -> Array:
 		var layer: Dictionary = item as Dictionary
 		var key: String = _pick(layer.get("key", SILENT))
 		if not is_silent(key):
-			out.append({"key": key, "delayMs": maxi(0, int(layer.get("delayMs", 0))), "volumeDb": float(layer.get("volumeDb", 0.0)), "minStacks": int(layer.get("minStacks", 0))})
+			out.append({"key": key, "delayMs": maxi(0, int(layer.get("delayMs", 0))), "volumeDb": float(layer.get("volumeDb", 0.0)), "minStacks": int(layer.get("minStacks", 0)), "form": str(layer.get("form", ""))})
 	return out
 
 

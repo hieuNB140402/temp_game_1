@@ -46,9 +46,9 @@ static func resolved(c: Dictionary) -> Dictionary:
 	return out
 
 
-## A one-line label that keeps its text whole: in Vietnamese (about a quarter longer than English) its font steps down, never below 20, until the text fits its width.
+## A one-line label that keeps its text whole: in every language but English (Vietnamese and German are about a quarter longer) its font steps down, never below 20, until the text fits its width.
 static func fit_line(l: Label) -> void:
-	if Loc.is_vi(): l.resized.connect(_shrink.bind(l))
+	if not Loc.is_en(): l.resized.connect(_shrink.bind(l))
 
 
 static func _shrink(l: Label) -> void:

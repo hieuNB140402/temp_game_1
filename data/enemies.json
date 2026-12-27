@@ -47,7 +47,7 @@
           ]
         },
         {
-          "id": "atk_malvok_dash", "name": "Lunge",
+          "id": "atk_malvok_dash", "name": "Turn the Key",
           "heavy": true,
           "intentIcon": "HEAVY",
           "phase": 1,
@@ -59,7 +59,7 @@
           ]
         },
         {
-          "id": "atk_malvok_dash_feint", "name": "Lunge",
+          "id": "atk_malvok_dash_feint", "name": "Turn the Key",
           "heavy": true,
           "intentIcon": "HEAVY",
           "phase": 1,
@@ -95,7 +95,7 @@
           ]
         },
         {
-          "id": "atk_malvok_tailwhip", "name": "Tail Whip",
+          "id": "atk_malvok_tailwhip", "name": "The Thrown Lock",
           "intentIcon": "UNBLOCKABLE",
           "phase": 1,
           "reactTo": ["sk_karma_step"],
@@ -106,7 +106,7 @@
           ]
         },
         {
-          "id": "atk_malvok_roar", "name": "Frenzied Howl",
+          "id": "atk_malvok_roar", "name": "No Answer",
           "intentIcon": "UNBLOCKABLE",
           "phase": 2,
           "opener": 2,
@@ -265,7 +265,7 @@
           ]
         },
         {
-          "id": "atk_vaelor_flurry", "name": "Red Blade Rain",
+          "id": "atk_vaelor_flurry", "name": "Rift Flurry",
           "intentIcon": "COMBO_3",
           "phase": 1,
           "weight": 25,
@@ -278,7 +278,7 @@
           ]
         },
         {
-          "id": "atk_vaelor_rift", "name": "Void Wave",
+          "id": "atk_vaelor_rift", "name": "Opening Abyss",
           "intentIcon": "UNBLOCKABLE",
           "phase": 1,
           "weight": 20,
@@ -673,7 +673,7 @@
           ]
         },
         {
-          "id": "atk_spearman_combo", "name": "Twin Spear",
+          "id": "atk_spearman_combo", "name": "Shut the Gate",
           "intentIcon": "COMBO_2",
           "phase": 1,
           "weight": 20,
@@ -845,7 +845,7 @@
       "phase2ThresholdHpRatio": 0.0,
       "attacks": [
         {
-          "id": "atk_kobold_fireball", "name": "Fireball",
+          "id": "atk_kobold_fireball", "name": "Burning Coal",
           "intentIcon": "SNIPE",
           "phase": 1,
           "weight": 20,
@@ -897,7 +897,7 @@
           ]
         },
         {
-          "id": "atk_kobold_volley", "name": "Fire Volley",
+          "id": "atk_kobold_volley", "name": "Coal Sun",
           "intentIcon": "COMBO_3",
           "phase": 1,
           "weight": 20,

@@ -1,8 +1,8 @@
 # 13 — Language (redesign phase 4B, 2026-12-21)
 
-English is the default language; Vietnamese is chosen in Settings (the drop-down list under the frame-rate choice, `DropPick`, filled from `Loc.LANGS`) and saved (`settings.language`: "en" or "vi"). The choice rebuilds Home in the new language (it only exists on Home, never mid-fight).
+English is the default language; Vietnamese is chosen in Settings (the drop-down list under the frame-rate choice, `DropPick`, filled from `Loc.LANGS`) and saved (`settings.language`: "en", "vi", "ja", "ko" or "de"). The choice rebuilds Home in the new language (it only exists on Home, never mid-fight).
 The owner approved the English names of all 30 skills and the shared terms (Karma Fire, Ash / Inferno / Purgatory stance, Asura Realm, Mark, Armor Break, Bleed, Weak, Shield, Atk Up, Counter) on 2026-12-21; character names (Aldric Veyr, Malvok,
-Vaelor, Veyrath, Hellfire Samurai) stay the same in Vietnamese, everything else is translated.
+Vaelor, Veyrath) stay the same in Vietnamese, everything else is translated (Hellfire Samurai is Samurai Hỏa Ngục since Task 20.197).
 
 ## How it works
 - **English text is the key.** `data/i18n/vi_*.json` are flat tables `{"English text": "Vietnamese text"}` (keys starting with `_` are notes). `autoload/Loc.gd` (`class_name Loc`, static, no node) loads every `vi_*.json` once, installs them as a Godot `Translation`
@@ -21,6 +21,15 @@ Vaelor, Veyrath, Hellfire Samurai) stay the same in Vietnamese, everything else 
 Skills and the skill tree were Vietnamese; the JSON now holds the English and `vi_data_a.json` the old Vietnamese verbatim. The four relic descriptions that mixed languages are rewritten. English source fixes made on the way: "Standard Key" is "Normal Key" everywhere,
 stage 3-3 is "Lantern Grave", the quest "Own 3+ Reliquary Gear" is "Own 3+ Gear". Vietnamese words for the game's nouns are in the glossary of the phase (Gold = Vàng, Gems = Đá quý, Hell Ember = Tro Địa Ngục, Relic = Thánh vật, Blessing = Ân phước, Curse = Lời nguyền,
 chest = rương, Abyss = Vực Thẳm Vô Tận...); rarity tags are THƯỜNG / HIẾM / SỬ THI.
+
+## Japanese, Korean and German (Task 20.199, 2026-12-27)
+- **Languages:** `Loc.LANGS` = en, vi, ja, ko, de. `Loc` loads the table of the language in use only (`data/i18n/<lang>_*.json`, 13 files, 1,781 entries each: the 12 of Vietnamese and `<lang>_names.json`, the texts that Vietnamese leaves in English through `keep.json`).
+  A new or changed English text needs its entry in **all four** tables: run `python3 tools/i18n/validate_lang.py all` (missing entries, placeholders, their order) beside `validate_i18n.py`. A new player is offered the language of the phone (`Loc.of_system`).
+- **Fonts:** `CjkSans-Bold.otf` and `CjkSerif-Bold.otf` stand behind the Latin fonts as fallbacks (`UiTokens`) and hold only the letters the tables use. After any change of a ja or ko text run `<venv python with fontTools> tools/i18n/make_cjk_fonts.py`, then import; `tests/test_loc.gd` names a letter that is missing.
+- **Numbers:** `Loc.comma_decimal()` (vi, de: 12.000 and 0,8; the others 12,000 and 0.8). `Loc.is_cjk()`: no spaces between words. `Loc.noun(text)` keeps the capital of a German noun where the code lowers a word inside a sentence. `Loc.up` turns the German sharp s into SS.
+- **Colour words** of the skill texts: `data/skill_terms.json` has the words of each language; `SkillText` builds its patterns again when the language changes.
+- **Room:** German is the widest. The last row of the STATS board takes one smaller size for its three words; narrow cards got short German words ("Aussetzen", "NEU", "CRIT-DMG", "Exekutionen"). Look with `BLADE_LANG=<lang>`: `tests/test_layout.gd`, `tests/test_daily.gd`, `tools/rig/buttons_screens_[a-f].gd` (they print LOCMISS and CUT), `lang_board_shot.gd`.
+- **English everywhere (the owner):** the drawn words PARRY, DODGE and PERFECT of a fight, and the narrator. Not read by native speakers yet.
 
 ## Your area (the workers add a paragraph each)
 
@@ -46,4 +55,4 @@ Layout: `ModeCatalog.fit_line(label)` (Vietnamese only) steps the font of a one-
 Althea (2026-12-22, `data/i18n/vi_althea.json`): her English names are the design doc's, the Vietnamese ones approved as proposed (Moonwick = Đốm Trăng, Hexburn = Lửa Nguyền, Moonmark = Nguyệt Ấn, Ward = Màn Chắn).
 Valeria (2026-12-23, `data/i18n/vi_valeria.json`, her story too): Crimson Mark = Huyết Ấn, Corrupted form = Hắc Hóa, Ashen Awakening = Tro Tàn Thức Tỉnh, The Last Heartbeat = Tuyệt Mạch Nhất Trảm; the other skill names are in PLAN Task 20.185.
 The 30 English skill names and terms: approved as proposed. Character names stay; everything else is translated (Hell Ember = Tro Địa Ngục). A language change reloads Home. Numbers: English 12,000, Vietnamese 12.000 (`UiKit.fmt_int`). Two terms differ per hero on purpose, as the old texts had them:
-Armor Break is VỠ GIÁP (Hellfire Samurai) and GIẢM GIÁP (Aldric); Shield is KHIÊN (Samurai) and GIÁP ẢO (Aldric) (`Loc.tc("karma", ...)`).
+Armor Break is VỠ GIÁP (Hellfire Samurai) and GIẢM GIÁP (Aldric); Shield is KHIÊN for both, Ward is Màn Chắn and Counter is Phản kích everywhere (Task 20.197) (`Loc.tc("karma", ...)`).

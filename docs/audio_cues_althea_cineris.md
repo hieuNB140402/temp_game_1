@@ -30,7 +30,7 @@ Mỗi dòng là một file. Đặt tên file đúng **id** (đuôi tuỳ ý: wav
 
 | | id | Thời điểm (ms) | Khoảnh khắc | Dài | Cảm giác |
 |---|---|---|---|---|---|
-| ★ | `ac_bolt` | 330, 415; Astral Judgement: 1083, 1213, 1343 | S03: hai tia trăng bay đi | 0.35 s | vút cao, trong |
+| ★ | `ac_bolt` | 330, 415; Astral Judgment: 1083, 1213, 1343 | S03: hai tia trăng bay đi | 0.35 s | vút cao, trong |
 | ★ | `ac_mark` | 585 | S03: dấu trăng khắc lên địch | 0.7 s | chuông nhỏ, thủy tinh |
 
 ## Cinder Lash (`sk_althea_lash`)
@@ -59,11 +59,11 @@ Mỗi dòng là một file. Đặt tên file đúng **id** (đuôi tuỳ ý: wav
 | ★ | `ac_mirror` | 250 | S07: gương trăng mở ra | 0.7 s | thủy tinh miết, ngân |
 | ★ | `ac_beam` | 415; Sovereign Crescent: 1083 | S07: tia gương bắn thẳng | 0.5 s | tia sáng rít, gọn |
 
-## Rift Execution (`sk_althea_rift`)
+## Moonbreak (`sk_althea_rift`)
 
 | | id | Thời điểm (ms) | Khoảnh khắc | Dài | Cảm giác |
 |---|---|---|---|---|---|
-| ★ | `ac_rift` | 330; Astral Judgement: 333 | S08: bốn khe nứt mở quanh địch | 0.6 s | hút gió ngược, trầm |
+| ★ | `ac_rift` | 330; Astral Judgment: 333 | S08: bốn khe nứt mở quanh địch | 0.6 s | hút gió ngược, trầm |
 | ★ | `ac_cut` | 575, 660, 825; Sovereign Crescent: 575, 660, 825; Sanctum of the Waning Moon: 730, 860, 990, 1120 | S08: các nhát xé từ khe nứt | 0.25 s | xé vải, sắc |
 | ★ | `ac_shatter` | 915; Sovereign Crescent: 1000 | S08: dấu trăng vỡ tung | 0.8 s | vỡ pha lê lớn |
 
@@ -73,7 +73,7 @@ Mỗi dòng là một file. Đặt tên file đúng **id** (đuôi tuỳ ý: wav
 |---|---|---|---|---|---|
 | ★ | `ac_drain` | 415 | S09: vòng ma trận hút sinh lực | 0.9 s | luồng khí kéo về, thì thầm |
 
-## Astral Judgement (`sk_althea_judgement`)
+## Astral Judgment (`sk_althea_judgement`)
 
 | | id | Thời điểm (ms) | Khoảnh khắc | Dài | Cảm giác |
 |---|---|---|---|---|---|

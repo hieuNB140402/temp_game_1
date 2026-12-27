@@ -118,7 +118,9 @@ func _scale_audit(shot_name: String) -> void:
 func snap(num: int, shot_name: String) -> void:
 	_cut_audit(shot_name)
 	_scale_audit(shot_name)
-	if DisplayServer.get_name() == "headless": return
+	if DisplayServer.get_name() == "headless":
+		_loc_audit(shot_name)
+		return
 	var img: Image = root.get_viewport().get_texture().get_image()
 	if img.get_width() != OUT_W or img.get_height() != OUT_H:
 		print("NOTE window is ", img.get_width(), "x", img.get_height(), ", scaled to ", OUT_W, "x", OUT_H)
@@ -127,9 +129,14 @@ func snap(num: int, shot_name: String) -> void:
 	img.save_png(path)
 	written.append(path)
 	print("  shot ", path.get_file())
-	if Loc.is_vi():
-		for s: String in LocAudit.scan(root):
-			print("LOCMISS ", shot_name, " | ", s)
+	_loc_audit(shot_name)
+
+
+func _loc_audit(shot_name: String) -> void:
+	if Loc.is_en(): return
+	for s: String in LocAudit.scan(root): print("LOCMISS ", shot_name, " | ", s)
+	for s: String in Loc.missing: print("NOENTRY ", s.c_escape())
+	Loc.missing.clear()
 
 
 func missing(what: String) -> void:

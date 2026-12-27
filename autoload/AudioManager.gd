@@ -168,6 +168,7 @@ func play_event(event: String, skill_name: String = "") -> void:
 	var hero_id: String = str((SaveManager.data.get("roster", {}) as Dictionary).get("selectedHeroId", ""))
 	for layer: Variant in SfxBank.layers(DataManager.get_audio_map(), hero_id, DataManager.get_skill_id_by_name(skill_name), event):
 		if int((layer as Dictionary)["minStacks"]) > int(FxCtx.now.get("stacks", _karma_prev.get("stacks", 0))): continue   # as FxLayers: a shard for each Moonwick she has, a burst for each Karma Fire on the enemy
+		if not str((layer as Dictionary)["form"]).is_empty() and (str((layer as Dictionary)["form"]) == "dark") != bool(FxCtx.now.get("dark", false)): continue   # Valeria has a voice for each of her forms
 		play_key(str((layer as Dictionary)["key"]), float((layer as Dictionary)["delayMs"]) / 1000.0, float((layer as Dictionary)["volumeDb"]))
 
 

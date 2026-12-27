@@ -38,7 +38,7 @@ func _turn(atk: Dictionary, plan: String, sid: String = "") -> Array[int]:
 		if fsm.current_state == BattleFSM.State.PLAYER_DECISION:
 			if seen: break
 			fsm.skip_turn()   # the skill earned another action
-		if str(fsm.active_attack.get("id", "")) != str(atk["id"]): done = -1; continue   # a reaction (the Tail Whip)
+		if str(fsm.active_attack.get("id", "")) != str(atk["id"]): done = -1; continue   # a reaction (the Thrown Lock)
 		if fsm.current_state != BattleFSM.State.ENEMY_HIT_RESOLVE or fsm.hit_index == done or fsm.hit_index >= (atk["hits"] as Array).size(): continue
 		var hit: Dictionary = (fsm.active_attack["hits"] as Array)[fsm.hit_index] as Dictionary
 		if fsm._state_elapsed_ms < int(hit["impactTimeMs"]): continue

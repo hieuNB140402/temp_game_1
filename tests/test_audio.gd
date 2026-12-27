@@ -56,7 +56,7 @@ func _initialize() -> void:
 			if str((l as Dictionary)["key"]) == "hs_sheathe": n_home += 1
 		chk("%s: the katana goes home with its sound, once" % sid, n_home == 1)
 	var ult_keys: Array = SfxBank.layers(real, "hero_hellfire_samurai", "sk_hellfire_execute", "start").map(func(l: Dictionary) -> String: return str(l["key"]))
-	chk("Yama's Slash: the fire gathered, the thumb's short draw, the slash, the sheathing", ult_keys == ["hs_ultimate_gather", "hs_ultimate_draw", "hs_ultimate_slash", "hs_sheathe"])
+	chk("Yama's Slash: the fire gathered, the thumb's short draw, the slash, the sheathing", ult_keys == ["callout_samurai", "hs_ultimate_gather", "hs_ultimate_draw", "hs_ultimate_slash", "hs_sheathe"])
 	var gather: AudioStream = load("res://assets/audio/sfx/heroes/hero_hellfire_samurai/ultimate_gather.wav") as AudioStream
 	chk("the gathering is swallowed as the thumb breaks the scabbard: silence before the slash", absf(0.06 + gather.get_length() - 1.47) < 0.02)
 	var light: AudioStream = am._sfx_streams["sfx_hit_light"]
@@ -181,8 +181,24 @@ func _initialize() -> void:
 	# --- Althea's sounds (PLAN Task 20.36): her blows carry their own hit, and a shard is heard for each Moonwick she has
 	var alt: Dictionary = ((real["heroes"] as Dictionary)["hero_althea_cineris"] as Dictionary)["skills"] as Dictionary
 	chk("Althea: all 15 actions have layers whose files load, and no generic hit over them", alt.size() == 15 and alt.keys().all(func(id: Variant) -> bool: return SfxBank.layers(real, "hero_althea_cineris", str(id), "impact").is_empty() and not SfxBank.layers(real, "hero_althea_cineris", str(id), "start").is_empty() and SfxBank.layers(real, "hero_althea_cineris", str(id), "start").all(func(l: Dictionary) -> bool: return am._custom.has(str(l["key"])) and load(str((am._custom[str(l["key"])] as Dictionary)["file"])) is AudioStream)))
+	# --- the voices that call the ultimates (Task 20.198): one a hero, at once, and Valeria's by her form
+	for pair: Array in [["hero_hellfire_samurai", "sk_hellfire_execute", 1], ["hero_aldric_veyr", "sk_aldric_execute", 1], ["hero_althea_cineris", "sk_althea_execute", 1], ["hero_valeria_veyr", "sk_valeria_execute", 2]]:
+		var calls: Array = SfxBank.layers(real, str(pair[0]), str(pair[1]), "start").filter(func(l: Dictionary) -> bool: return str(l["key"]).begins_with("callout_"))
+		chk("%s calls the ultimate by name as it begins" % str(pair[0]), calls.size() == int(pair[2]) and calls.all(func(l: Dictionary) -> bool: return int(l["delayMs"]) <= 60 and load(str((am._custom[str(l["key"])] as Dictionary)["file"])) is AudioStream))
+	var ros: Dictionary = root.get_node("SaveManager").data["roster"] as Dictionary
+	var before: String = str(ros.get("selectedHeroId", ""))
+	ros["selectedHeroId"] = "hero_valeria_veyr"
+	for dark: bool in [false, true]:
+		_stop_all(); FxCtx.now = {"dark": dark}
+		am.call("play_event", "start", "The Last Heartbeat")
+		await create_timer(0.15).timeout
+		var own: AudioStream = load(str((am._custom["callout_valeria"] as Dictionary)["file"])) as AudioStream
+		var hers: AudioStream = load(str((am._custom["callout_valeria_dark"] as Dictionary)["file"])) as AudioStream
+		chk("Valeria speaks with the voice of her form (Corrupted: %s)" % dark, _playing(hers) == dark and _playing(own) != dark)
+		am.call("leave_fight")   # what she still had to sound is dropped
+	_stop_all(); FxCtx.now = {}; ros["selectedHeroId"] = before
 	var jl: Array = SfxBank.layers(real, "hero_althea_cineris", "sk_althea_judgement", "start")
-	chk("Althea: Astral Judgement has a shard for 1, 2 and 3 Moonwick", jl.filter(func(l: Dictionary) -> bool: return int(l["minStacks"]) > 0).map(func(l: Dictionary) -> int: return int(l["minStacks"])) == [1, 2, 3])
+	chk("Althea: Astral Judgment has a shard for 1, 2 and 3 Moonwick", jl.filter(func(l: Dictionary) -> bool: return int(l["minStacks"]) > 0).map(func(l: Dictionary) -> int: return int(l["minStacks"])) == [1, 2, 3])
 	var roster: Dictionary = root.get_node("SaveManager").data["roster"] as Dictionary
 	var was: String = str(roster.get("selectedHeroId", ""))
 	var heard: Array = []
@@ -191,7 +207,7 @@ func _initialize() -> void:
 	for n: int in [0, 2]:
 		_stop_all(); FxCtx.now = {"stacks": n}
 		var at: int = am._pool_idx
-		am.call("play_event", "start", "Astral Judgement")
+		am.call("play_event", "start", "Astral Judgment")
 		await create_timer(2.2).timeout
 		heard.append(posmod(am._pool_idx - at, am._sfx_pool.size()))
 	FxCtx.now = {}; roster["selectedHeroId"] = was

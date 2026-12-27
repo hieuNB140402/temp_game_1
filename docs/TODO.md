@@ -3,6 +3,7 @@
 Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đến 15.7, 16.1, 16.2 đang làm). Việc phát hành chi tiết nằm ở
 `docs/release_checklist_android.md`. Ở đây chỉ gom những việc còn dở, theo thứ tự nên làm.
 
+- [ ] Trên điện thoại: xem các tên mới (Task 20.197) có dễ đọc không, nhất là tên đòn của địch giữa trận (Vặn Chìa, Không Trả Lời, Mặt Trời Than).
 - [ ] Trên điện thoại: luật đỡ và né mới (Task 20.196): đỡ các đòn cuối vừa thành đỡ được (Malvok, Vaelor, Kẻ Gọi Triều Đen, Kỵ Sĩ Nhật Thực, Azkarn) xem có vừa tay không; xem Samurai và Valeria ở 4-5 có khó quá không; chơi lại bài dạy né.
 - [ ] Trên điện thoại: xem số tài nguyên rút gọn (1,2K, 1,2M; Task 20.193) có dễ đọc không, nhất là giá làm tròn lên trên các nút mua.
 - [ ] Trên điện thoại: chơi thử nhịp trận chậm hơn (Task 20.191): quái ra đòn chậm 10%, hai bảng lượt dài thêm 0,2 giây; xem đã vừa tay chưa.
@@ -37,6 +38,7 @@ Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đ�
 - [ ] Trên điện thoại: chơi thật chương 1 và 2 với số mới (Task 20.163), xem độ khó có dốc đều không, nhất là 2-4, 2-5 và 3-1; chơi Aldric ở chương 3 khi khiên Thành Lũy chỉ còn giữ tới lượt sau.
 - [ ] Cân bằng để sau (`build/playtest/tong_hop.md`, phần C): sương mù chương 3, độ chênh bốn hero ở 5-5, độ khó khi đủ đồ, Đá Nâng Cấp thừa; Althea và Valeria chưa mô phỏng ở chương 1 và 2.
 - [ ] Phát hiện khi chơi thử, chưa sửa: chỉnh lùi đồng hồ máy khóa phần thưởng ngày; save từ bản rất cũ bị thay mới; Khát Huyết không chạy ở đúng 50% máu; thua Vua Auremont rồi RETRY phải đánh lại từ đầu ải.
+- [ ] Trên Pixel 3: giọng đọc tên tuyệt kỹ của bốn nhân vật (Task 20.198): nghe loa máy có rõ lời không, nhất là Althea (tên dài, phép kêu cùng lúc) và Valeria lúc Hắc Hóa.
 - [ ] Trên Pixel 3: sáu chiêu mới của vua Auremont bằng vàng nấu chảy (Task 20.187): xem vàng có che hero quá lâu không, FPS của Hai Đêm và Mặt Trời Không Lặn, nghe sáu chiêu trên loa máy.
 - [ ] Trên Pixel 3: vua Auremont (Task 20.160), cuối ải 5-5: xem cảnh lộ diện có khựng không (lúc màn hình tối), FPS của Mặt Trời Không Lặn, cảnh vua gục, nghe tiếng trên loa điện thoại, và chơi thật xem độ khó mức C có quá tay không.
 - [ ] Trên Pixel 3: Kẻ Đắp Mộ (Task 20.157), trận đầu của 1-1: xem hình, FPS, nghe tiếng nện và tiếng bia vỡ; xem người mới có đỡ kịp cú ném bia không.
@@ -90,6 +92,7 @@ Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đ�
 - [ ] Trên Pixel 3: chạm một món trong Kho đồ, đổi đồ, bấm búa đe để sang Nâng cấp; giữ nút + ở Chỉ số; lật Cốt truyện bằng con dấu sáp; đóng cả ba bằng phím Back (Task 20.106).
 - [ ] Trên Pixel 3: mở rương AFK, bấm dấu + ở Vàng và Đá quý, đóng bằng phím Back; trong trận mở bảng luật rồi đóng bằng X (Task 20.107).
 - [ ] Trên Pixel 3: mở năm trang trước khi vào chế độ (Truy Nã, Tháp, Dồn Boss, Kho Báu, Nguyền Rủa), chạm tờ lệnh và tầng tháp, xem chữ trên giấy có dễ đọc không (Task 20.102).
+- [ ] Tiếng Nhật, Hàn, Đức (Task 20.199): nhờ người bản xứ đọc lại; trên Pixel 3 đổi qua từng ngôn ngữ, xem chữ và bộ nhớ.
 - [ ] Trên Pixel 3: mở Cài đặt và Tạm dừng, chạm icon để tắt tiếng, xổ danh sách ngôn ngữ (Task 20.100).
 - [ ] Trên Pixel 3: xem trang Điểm danh cả tháng, chữ và số ở ô nhỏ có dễ đọc không (Task 20.99).
 - [ ] Trên Pixel 3: mở màn Nhiệm vụ, nhận một rương, xem chữ trên năm thẻ việc có dễ đọc không (Task 20.98).

@@ -60,6 +60,10 @@ const FONT_BODY_BOLD: String = "res://assets/fonts/BeVietnamPro-Bold.ttf"
 const FONT_TITLE: String = "res://assets/fonts/GrenzeGotisch[wght].ttf"
 const FONT_NUMBER: String = "res://assets/fonts/VT323-Regular.ttf"
 
+## Japanese and Korean letters, only those the game's texts hold (tools/i18n/make_cjk_fonts.py: run it after changing a ja_ or ko_ table): the serif stands behind the gothic titles, the sans behind the rest.
+const CJK_SERIF: String = "res://assets/fonts/CjkSerif-Bold.otf"
+const CJK_SANS: String = "res://assets/fonts/CjkSans-Bold.otf"
+
 static var _fonts: Dictionary = {}
 
 
@@ -86,6 +90,7 @@ static func _font(key: String, path: String, weight: int) -> Font:
 	if _fonts.has(key):
 		return _fonts[key] as Font
 	var base: FontFile = load(path) as FontFile
+	base.fallbacks = [load(CJK_SERIF if path == FONT_TITLE else CJK_SANS) as Font]
 	var f: Font = base
 	if weight > 0:
 		var v := FontVariation.new()
@@ -99,7 +104,7 @@ static func _font(key: String, path: String, weight: int) -> Font:
 ## Lets go of the letters drawn so far, each size and outline a sheet of its own: 79 MB after a fight on the phone, and as much again beside it. Those a screen
 ## shows are drawn anew. Only while no text is on the screen (between Home and a fight).
 static func forget_letters() -> void:
-	for path: String in [FONT_BODY, FONT_BODY_BOLD, FONT_TITLE, FONT_NUMBER]:
+	for path: String in [FONT_BODY, FONT_BODY_BOLD, FONT_TITLE, FONT_NUMBER, CJK_SERIF, CJK_SANS]:
 		var f: FontFile = load(path) as FontFile
 		for i: int in f.get_cache_count(): f.clear_size_cache(i)
 

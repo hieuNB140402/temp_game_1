@@ -10,7 +10,7 @@ var buttons: Array[SlateButton] = []
 ## `first`: the language of the phone, the lit button.
 func languages(first: String) -> void:
 	var names: Array = Loc.LANGS.map(func(c: String) -> String: return str(Loc.NAMES[c]))
-	_ask("Language / Ngôn ngữ", names, Loc.LANGS.find(first))
+	_ask("Language", names, Loc.LANGS.find(first))
 	dim.color.a = 0.0
 
 

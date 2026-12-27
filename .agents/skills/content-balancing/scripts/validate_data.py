@@ -655,6 +655,7 @@ def validate_audio(data_dir: Path, hero_ids: Set[str], skill_ids: Set[str], erro
             check_keys(layer["key"], lctx)
             if float(layer.get("delayMs", 0)) < 0 or not -40.0 <= float(layer.get("volumeDb", 0)) <= 12.0:
                 errors.append(f"[{lctx}] delayMs must be >= 0 and volumeDb within -40..12")
+            if layer.get("form", "own") not in ("own", "dark"): errors.append(f"[{lctx}] form is own or dark (Valeria)")
 
     music = doc.get("music", {})   # the background music (MusicPlayer)
     for key in ("theme", "battle"):

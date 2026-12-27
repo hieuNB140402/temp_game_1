@@ -65,7 +65,7 @@ func _way() -> void:
 	await _start()
 	ok(await _until(func() -> bool: return _at("Story") and _story().board != null), "a new player: the language first")
 	for i: int in range(20): await process_frame
-	ok(_story().board.buttons.size() == 2, "two languages")
+	ok(_story().board.buttons.size() == Loc.LANGS.size(), "a button for every language")
 	await _tap(_mid(_story().board.buttons[1]))
 	ok(await _until(func() -> bool: return _story().scene != null and _story().scene.beat >= 0), "then the night")
 	ok(Loc.is_vi() and str(sm.get("data")["settings"]["language"]) == "vi", "in Vietnamese")

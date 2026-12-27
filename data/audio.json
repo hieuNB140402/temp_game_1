@@ -69,6 +69,36 @@
     }
   },
   "sounds": {
+    "callout_samurai": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/callout_samurai.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.0
+    },
+    "callout_aldric": {
+      "file": "res://assets/audio/sfx/heroes/hero_aldric_veyr/callout_aldric.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.0
+    },
+    "callout_althea": {
+      "file": "res://assets/audio/sfx/heroes/hero_althea_cineris/callout_althea.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.0
+    },
+    "callout_valeria": {
+      "file": "res://assets/audio/sfx/heroes/hero_valeria_veyr/callout_valeria.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.0
+    },
+    "callout_valeria_dark": {
+      "file": "res://assets/audio/sfx/heroes/hero_valeria_veyr/callout_valeria_dark.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.0
+    },
     "hv_leave": {
       "file": "res://assets/audio/sfx/harvest/hv_leave.wav",
       "volumeDb": -7.0,
@@ -4995,8 +5025,13 @@
           "start": {
             "layers": [
               {
+                "key": "callout_samurai",
+                "delayMs": 30
+              },
+              {
                 "key": "hs_ultimate_gather",
-                "delayMs": 60
+                "delayMs": 60,
+                "volumeDb": -0.9
               },
               {
                 "key": "hs_ultimate_draw",
@@ -5834,12 +5869,18 @@
           "start": {
             "layers": [
               {
+                "key": "callout_aldric",
+                "delayMs": 30
+              },
+              {
                 "key": "ad_execute_1",
-                "delayMs": 5
+                "delayMs": 5,
+                "volumeDb": -1.9
               },
               {
                 "key": "ad_execute_2",
-                "delayMs": 942
+                "delayMs": 942,
+                "volumeDb": -1.9
               },
               {
                 "key": "ad_execute_3",
@@ -6040,32 +6081,43 @@
           "start": {
             "layers": [
               {
+                "key": "callout_althea",
+                "delayMs": 30
+              },
+              {
                 "key": "lu_execute_1",
-                "delayMs": 185
+                "delayMs": 185,
+                "volumeDb": -3.3
               },
               {
                 "key": "lu_execute_2",
-                "delayMs": 523
+                "delayMs": 523,
+                "volumeDb": -3.3
               },
               {
                 "key": "lu_execute_3",
-                "delayMs": 673
+                "delayMs": 673,
+                "volumeDb": -3.3
               },
               {
                 "key": "lu_execute_4",
-                "delayMs": 803
+                "delayMs": 803,
+                "volumeDb": -3.3
               },
               {
                 "key": "lu_execute_5",
-                "delayMs": 933
+                "delayMs": 933,
+                "volumeDb": -3.3
               },
               {
                 "key": "lu_execute_6",
-                "delayMs": 1063
+                "delayMs": 1063,
+                "volumeDb": -3.3
               },
               {
                 "key": "lu_execute_7",
-                "delayMs": 1235
+                "delayMs": 1235,
+                "volumeDb": -3.3
               },
               {
                 "key": "lu_execute_8",
@@ -6543,12 +6595,24 @@
           "start": {
             "layers": [
               {
+                "key": "callout_valeria",
+                "delayMs": 30,
+                "form": "own"
+              },
+              {
+                "key": "callout_valeria_dark",
+                "delayMs": 30,
+                "form": "dark"
+              },
+              {
                 "key": "va_execute_1",
-                "delayMs": 15
+                "delayMs": 15,
+                "volumeDb": -1.9
               },
               {
                 "key": "va_execute_2",
-                "delayMs": 679
+                "delayMs": 679,
+                "volumeDb": -1.9
               },
               {
                 "key": "va_execute_3",

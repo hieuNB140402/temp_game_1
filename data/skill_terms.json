@@ -1,5 +1,5 @@
 {
- "_doc": "Words that stand out in a skill's text, by meaning: a colour and its words in both languages (case matters: the hero's own shield is not the Shield status). scenes/ui/SkillText.gd reads it; a number next to a word takes its colour.",
+ "_doc": "Words that stand out in a skill's text, by meaning: a colour and its words in English and Vietnamese (words), Japanese (ja), Korean (ko) and German (de) (case matters: the hero's own shield is not the Shield status). scenes/ui/SkillText.gd reads it; a number next to a word takes its colour.",
  "number": "ffe9a0",
  "groups": [
   {
@@ -8,6 +8,15 @@
     "PARRY",
     "Gold light",
     "Ánh vàng"
+   ],
+   "ja": [
+    "金の光"
+   ],
+   "ko": [
+    "금빛"
+   ],
+   "de": [
+    "Goldenes Licht"
    ]
   },
   {
@@ -16,6 +25,15 @@
     "DODGE",
     "Red light",
     "Ánh đỏ"
+   ],
+   "ja": [
+    "赤の光"
+   ],
+   "ko": [
+    "붉은빛"
+   ],
+   "de": [
+    "Rotes Licht"
    ]
   },
   {
@@ -24,6 +42,17 @@
     "Crimson Marks",
     "Crimson Mark",
     "Huyết Ấn"
+   ],
+   "ja": [
+    "血印"
+   ],
+   "ko": [
+    "혈흔"
+   ],
+   "de": [
+    "Blutmale",
+    "Blutmalen",
+    "Blutmal"
    ]
   },
   {
@@ -32,6 +61,15 @@
     "Corrupted form",
     "corrupted form",
     "Hắc Hóa"
+   ],
+   "ja": [
+    "黒化"
+   ],
+   "ko": [
+    "타락"
+   ],
+   "de": [
+    "Verderbnis"
    ]
   },
   {
@@ -41,6 +79,18 @@
     "Nghiệp Hỏa",
     "stacks",
     "stack"
+   ],
+   "ja": [
+    "業火",
+    "スタック"
+   ],
+   "ko": [
+    "업화"
+   ],
+   "de": [
+    "Karmafeuer",
+    "Stapeln",
+    "Stapel"
    ]
   },
   {
@@ -50,6 +100,18 @@
     "Lửa Nguyền",
     "burning enemy",
     "địch đang cháy"
+   ],
+   "ja": [
+    "呪炎",
+    "燃えている敵"
+   ],
+   "ko": [
+    "저주불",
+    "불타는 적"
+   ],
+   "de": [
+    "Hexenbrand",
+    "brennenden Gegner"
    ]
   },
   {
@@ -57,6 +119,16 @@
    "words": [
     "Moonwick",
     "Đốm Trăng"
+   ],
+   "ja": [
+    "月灯"
+   ],
+   "ko": [
+    "달심지"
+   ],
+   "de": [
+    "Monddochte",
+    "Monddocht"
    ]
   },
   {
@@ -66,6 +138,19 @@
     "Nguyệt Ấn",
     "Mark",
     "Dấu Ấn"
+   ],
+   "ja": [
+    "月印",
+    "刻印"
+   ],
+   "ko": [
+    "월흔",
+    "표식"
+   ],
+   "de": [
+    "Mondmal",
+    "Male",
+    "Mal"
    ]
   },
   {
@@ -79,6 +164,24 @@
     "chí mạng",
     "harder",
     "mạnh thêm",
+    "ATK"
+   ],
+   "ja": [
+    "確定ダメージ",
+    "被ダメージ",
+    "ダメージ",
+    "会心"
+   ],
+   "ko": [
+    "고정 피해",
+    "피해",
+    "치명타"
+   ],
+   "de": [
+    "echten Schaden",
+    "Schaden",
+    "kritisch",
+    "härter",
     "ATK"
    ]
   },
@@ -97,6 +200,27 @@
     "Suy Yếu",
     "Fracture",
     "Rạn Vỡ"
+   ],
+   "ja": [
+    "鎧砕き",
+    "出血",
+    "弱体",
+    "衰弱",
+    "亀裂"
+   ],
+   "ko": [
+    "갑옷 파괴",
+    "출혈",
+    "약화",
+    "쇠약",
+    "파열"
+   ],
+   "de": [
+    "Rüstungsbruch",
+    "Blutung",
+    "Schwäche",
+    "Entkräftung",
+    "Fraktur"
    ]
   },
   {
@@ -105,7 +229,7 @@
     "fire shield",
     "Khiên lửa",
     "Shield",
-    "Giáp ảo",
+    "Khiên",
     "Ward",
     "Màn Chắn",
     "barrier",
@@ -113,9 +237,37 @@
     "Thiết Mạc",
     "Counterattack",
     "Counter",
-    "Phản đòn",
+    "Phản kích",
     "Parry",
     "parry"
+   ],
+   "ja": [
+    "炎の盾",
+    "シールド",
+    "障壁",
+    "鉄の帳",
+    "カウンター",
+    "反撃",
+    "パリィ"
+   ],
+   "ko": [
+    "화염 보호막",
+    "보호막",
+    "결계",
+    "강철 장막",
+    "반격",
+    "카운터",
+    "패링"
+   ],
+   "de": [
+    "Feuerschild",
+    "Schild",
+    "Bannschild",
+    "Barriere",
+    "Eisenschleier",
+    "Gegenschlag",
+    "Konter",
+    "Parade"
    ]
   },
   {
@@ -131,11 +283,29 @@
     "hồi thêm",
     "cleanses debuffs",
     "giải trừ bất lợi"
+   ],
+   "ja": [
+    "回復",
+    "浄化"
+   ],
+   "ko": [
+    "회복",
+    "디버프를 해제"
+   ],
+   "de": [
+    "heilt HP",
+    "heilt",
+    "Heilt",
+    "Heilung",
+    "entfernt Debuffs"
    ]
   },
   {
    "color": "8fe6ff",
    "words": [
+    "AP"
+   ],
+   "de": [
     "AP"
    ]
   },
@@ -144,6 +314,15 @@
    "words": [
     "Phá Thế",
     "Break"
+   ],
+   "ja": [
+    "ブレイク"
+   ],
+   "ko": [
+    "브레이크"
+   ],
+   "de": [
+    "Bruch"
    ]
   },
   {
@@ -153,6 +332,18 @@
     "Tăng công",
     "Astral Might",
     "Tinh Lực"
+   ],
+   "ja": [
+    "攻撃UP",
+    "星辰の力"
+   ],
+   "ko": [
+    "공격 강화",
+    "별의 힘"
+   ],
+   "de": [
+    "ATK-Schub",
+    "Astralmacht"
    ]
   },
   {
@@ -160,6 +351,15 @@
    "words": [
     "Ash stance",
     "Thế Tàn Tro"
+   ],
+   "ja": [
+    "灰の構え"
+   ],
+   "ko": [
+    "잿빛 태세"
+   ],
+   "de": [
+    "Asche-Haltung"
    ]
   },
   {
@@ -169,6 +369,17 @@
     "Inferno",
     "Thế Hỏa Ngục",
     "Hỏa Ngục"
+   ],
+   "ja": [
+    "獄炎の構え",
+    "獄炎"
+   ],
+   "ko": [
+    "지옥 태세"
+   ],
+   "de": [
+    "Inferno-Haltung",
+    "Inferno"
    ]
   },
   {
@@ -178,6 +389,17 @@
     "Purgatory",
     "Thế Luyện Ngục",
     "Luyện Ngục"
+   ],
+   "ja": [
+    "煉獄の構え",
+    "煉獄"
+   ],
+   "ko": [
+    "연옥 태세"
+   ],
+   "de": [
+    "Fegefeuer-Haltung",
+    "Fegefeuer"
    ]
   }
  ]

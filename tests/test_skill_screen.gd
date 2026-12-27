@@ -64,7 +64,7 @@ func _texts(scope: Node, where: String) -> void:
 
 ## The ribbon carries the name of the hero whose tree this is, and that name stands nowhere else on the screen.
 func _title(pop: Control, hid: String) -> void:
-	var who: String = str((root.get_node("DataManager").call("get_hero", hid) as Dictionary)["name"]).to_upper()
+	var who: String = Loc.up(str((root.get_node("DataManager").call("get_hero", hid) as Dictionary)["name"]))   # in the language of the game
 	var l: Label = pop.find_child("HeroName", true, false) as Label
 	chk("%s: the title is the name of the hero" % hid, l != null and l.text == who)
 	chk("%s: the name stands once" % hid, pop.find_children("*", "Label", true, false).filter(func(x: Label) -> bool: return x.is_visible_in_tree() and x.atr(x.text).to_upper() == who).size() == 1)

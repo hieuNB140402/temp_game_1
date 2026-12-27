@@ -1,6 +1,6 @@
 class_name VaelorFlurryHud
 extends Node
-## The battle screen's side of a hit's own landing effect: a hit with "bleedFx" (Vaelor's Mưa Lưỡi Kiếm Đỏ, its thrust) plays those
+## The battle screen's side of a hit's own landing effect: a hit with "bleedFx" (Vaelor's Rift Flurry, its thrust) plays those
 ## pixel sheets on the hero when its Bleed takes hold (EventBus.enemy_passive "rend_bleed": VeyrathRend left the BLEED status, so the hit
 ## landed for damage; nothing on a parry, a dodge or a hit the hero's shields ate). Entries as in a hit's "fx" (EnemyMoveDirector):
 ## {"id", "at" ("hero_chest" default, "hero_ground"), "dx", "dy", "rot", "flip", "px", "additive"}.

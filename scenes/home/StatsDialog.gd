@@ -182,6 +182,9 @@ func _move(stat: String, dir: int) -> void:
 func _fixed_row() -> HBoxContainer:
 	var hb := HBoxContainer.new()
 	hb.add_theme_constant_override("separation", 14)
+	var words: String = ""
+	for f: Dictionary in FIXED: words += tr(str(f["label"]))
+	var px: int = UiKit.near_px(UiTokens.bold_font(), words, 300.0, 24, 16)   # one size for all three: long German words
 	for f: Dictionary in FIXED:
 		var chip := PanelContainer.new()
 		chip.add_theme_stylebox_override("panel", HomeChrome.make("chip"))
@@ -193,7 +196,7 @@ func _fixed_row() -> HBoxContainer:
 		line.add_theme_constant_override("separation", 10)
 		chip.add_child(line)
 		line.add_child(UiKit.icon_rect(str(f["icon"]), 48))
-		line.add_child(_label(str(f["label"]), 24, UiTokens.TEXT_MUTED))
+		line.add_child(_label(str(f["label"]), px, UiTokens.TEXT_MUTED))
 		var l: Label = _label("", 32, UiKit.CREAM)
 		l.name = "Val_%s" % str(f["key"])
 		_fixed[str(f["key"])] = l
@@ -246,7 +249,7 @@ func _show(stat: String, stats: Dictionary) -> String:
 
 static func _pct(v: float) -> String:
 	var t: String = ("%.1f%%" if absf(v * 100.0 - roundf(v * 100.0)) > 0.01 else "%.0f%%") % (v * 100.0)
-	return t.replace(".", ",") if Loc.is_vi() else t
+	return t.replace(".", ",") if Loc.comma_decimal() else t
 
 
 func _on_confirm() -> void:

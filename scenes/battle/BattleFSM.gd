@@ -222,7 +222,7 @@ func _advance_enemy_hit_or_finish() -> void:
 func _enter_post_action_check() -> void:
 	change_state(State.POST_ACTION_CHECK); moves.finish(self); relics.gear.on_check(self)   # back from a reaction: the hero's turn goes on
 	if enemy_hp > 0 and enemy_break >= enemy_max_break: mech.stagger(self)
-	if moves.react(self): return   # the enemy answers the hero's skill at once (Malvok's Tail Whip after U Minh Bộ)
+	if moves.react(self): return   # the enemy answers the hero's skill at once (Malvok's Thrown Lock after U Minh Bộ)
 	if enemy_hp <= 0 and SecondLife.begins(self): return   # Syzareth: the king comes out of him
 	if enemy_hp <= 0:
 		if wave_index + 1 < waves.size(): wave_index += 1; _spawn_wave(wave_index); is_player_turn = true; _enter_turn_start()

@@ -8,7 +8,7 @@ extends Node
 ##       height, its scythe's point crosses him `travel` s later, and it flies on across the arena.
 ## The defence: a hit's "graveDodge" says how the hero gets clear of it when he dodges: "hop" (straight up, the mist's billow and the
 ## level sweep pass under him), "leap" (up and back, out of the spikes) or "clear" (farther back, and he waits there until the rocks
-## crumble: Vaelor's Void Wave) or "fore" ("clear", but towards the enemy: the wave comes from behind) or "over" (high over a wall of water as it breaks). A parried phantom bursts on his blade. "grave_buffs" (VeyrathGrave): "BUFFS -1 TURN", each buff's turns, and a ring of its colour closing on him.
+## crumble: Vaelor's Opening Abyss) or "fore" ("clear", but towards the enemy: the wave comes from behind) or "over" (high over a wall of water as it breaks). A parried phantom bursts on his blade. "grave_buffs" (VeyrathGrave): "BUFFS -1 TURN", each buff's turns, and a ring of its colour closing on him.
 ## Attached by PassiveHud for every fight; it shows nothing unless the enemy's attacks use it. A second attach only rebinds the FSM.
 
 const PHANTOM: String = "res://assets/sprites/vfx/enemy_veyrath/gy_reaper"

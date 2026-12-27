@@ -53,7 +53,7 @@ static func text(txt: String, skill_id: String, level: int) -> String:
 	for n: String in ((_cfg().get("textNumbers", {}) as Dictionary).get(skill_id, []) as Array):
 		var v: float = n.trim_suffix("%").replace(",", ".").to_float() * factor(level)
 		var now: String = ("%.2f" % v) if not n.ends_with("%") else (str(roundi(v)) if v >= 20.0 else "%.1f" % v)
-		if n.contains(",") or TranslationServer.get_locale().begins_with("vi"): now = now.replace(".", ",")
+		if n.contains(",") or Loc.comma_decimal(): now = now.replace(".", ",")
 		txt = txt.replace(n, ("+" if n.begins_with("+") else "") + now + ("%" if n.ends_with("%") else ""))
 	return txt
 
