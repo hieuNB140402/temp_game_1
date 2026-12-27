@@ -93,7 +93,7 @@ func _side_button(node_name: String, icon: String, text: String, sig: Signal) ->
 
 
 ## A reward or a point to spend waits on that screen.
-func set_dot(id: String, on: bool) -> void: (tabs[id] as HomeTile).dot.visible = on
+func set_dot(id: String, on: bool) -> void: (_skills_btn.dot if id == "SKILLS" else (tabs[id] as HomeTile).dot).visible = on
 
 
 ## What the modes that renew still have today, on the MODES poster.

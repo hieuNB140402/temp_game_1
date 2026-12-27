@@ -7,7 +7,6 @@ extends Node
 
 const WHO: String = "enemy_auremont"
 const FX: String = "res://assets/sprites/vfx/enemy_auremont/"
-const DAY: Shader = preload("res://assets/shaders/dawn_light.gdshader")
 const LEAK: float = 0.82
 const FREE: float = 1.56
 const HOME: float = 2.42
@@ -16,7 +15,6 @@ const ASH: float = 2.62
 const END: float = 7.5
 const PX: float = 4.963
 const KING_PX: float = 3.2625     # his own pixel: 4 of the rig x 1.16 x display
-const FIELD: Rect2 = Rect2(-650.0, -350.0, 2382.24, 1588.16)
 const LEVEL: float = 0.92         # of the day, once it is there
 
 var _hud: BattleHUD
@@ -106,10 +104,7 @@ func _real_sun() -> void:
 func _dawn() -> void:
 	_day = ColorRect.new()
 	_day.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_day.position = FIELD.position; _day.size = FIELD.size
-	var m := ShaderMaterial.new()
-	m.shader = DAY
-	_day.material = m
+	FalseDawn.lay(_day)
 	_arena().add_child(_day)
 	_arena().move_child(_day, mini(_hud.hero_actor.get_index(), _hud.enemy_actor.get_index()))
 

@@ -7,7 +7,7 @@ Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
   encryption, safe area). It also says which spec in `docs/ai_specs/` to read for each feature.
 - `.claude/rules/scene-files.md`: before hand-editing `.tscn`, `.tres`, `.uid`, `project.godot` or `export_presets.cfg`.
-- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.188).
+- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.190).
 - `docs/TODO.md`: what is still open, in Vietnamese.
 
 ## Working with the owner
@@ -213,6 +213,9 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
 **Chapters 1 and 2 again (PLAN Task 20.163, 2026-12-26, spec 11 section 0):** fitted over whole stages with `tools/sim/stage_run_sim.gd` (HP carried, miasma, fog, real gear); measure any campaign change with it, not node by node.
   `early_ramp.py` would bring older numbers back and stops without `--old`. `test_balance` lets chapters 1 and 2 be softer than the target.
 
+**Played from an empty save (PLAN Task 20.189, 2026-12-27, spec 11 section 0):** 1-1 to 1-5 hit 28% softer (their finales keep the old numbers as `guard`, which the modes read), the miasma takes 2% a turn and any Parry gives 2% back.
+  `tests/autoplay/newcomer.gd` plays a new player with real touches (`HAND=<ms>[s]`, `MONKEY`, `KEEP=1` goes on with the same save; usage in the header). What lights HERO and SKILLS on Home is `HeroWaits`: free, at once and useful, never an upgrade that costs Gold.
+
 **The stories (PLAN Task 20.15, 2026-12-23):** each hero has a `story` (title and five parts) in `heroes.json`, Vietnamese in `vi_story.json`, read from the scroll button beside the hero on the Hero tab (`StoryDialog`). The approved texts are in `docs/story/`; the Samurai is Kurokawa Homura in his story only,
   and "Sheathless" means that Homura's own body is the sheath of the fire. Valeria Veyr (Task 20.26) has hers in `vi_valeria.json`.
 
@@ -386,6 +389,9 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
   An ordinary stage's elite is a rank B enemy made stronger; Malvok and Vaelor take turns as the finale (or as the elite before a boss). `guard` in an elite node keeps the rank A numbers, which the modes read (`ModeScale.pack`): never delete it. A new enemy of the campaign: change the table, run the script, measure with `stage_run_sim.gd`, show the owner the picture first.
   The owner wants two new rank S enemies for the finales, so that Malvok and Vaelor come back only every fourth stage: his pictures are awaited.
 
+**The second playtest, fights and modes (PLAN Task 20.190, 2026-12-27, spec 04):** once an enemy has changed for good, the sheets of his first form and of the change leave the memory (`EnemyRigLoops._let_go`, `FxWarm.changed`), never in practice, where he turns back.
+  A layer over the whole field must reach the right edge of a square screen (`FalseDawn.lay`; look with `tools/rig/dawn_field_shot.gd`). What shakes or darkens an entrance goes into `rig.json` `enter`, never into its layers. Scripts that play the modes with real taps: `build/playtest2/lau_nam/scripts/`.
+
 **Eighteen faults of the playtests (PLAN Task 20.162, 2026-12-26):** the save goes through `SaveFile` (whole beside the old one, `.bak` kept, `.bad` for what cannot be read); a list of whole numbers comes back as ints.
   A win is in the save as the VICTORY screen opens (`RunEnd.victory`); nothing may wait for CONTINUE. A mode that renews remembers when a fight was begun (`_begun` in `TrialRun`, `BountyRun`).
   Back: `HomeBack` alone sets `quit_on_go_back` on Home; a new page or board only closes itself on Back. A button that spends something takes no tap for a moment after its screen opened or it was last pressed. Test: `test_playtest`.
@@ -459,7 +465,7 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
   A new event needs its thing in `art_src/ui_modes/event_props.py` and its name in `EventBoard.PROPS`. The owner's taste there: things of the ruins (cut stone, oak, iron, candles) at the backgrounds' pixel, about as tall as the hero or less; never an icon drawn large. Captures: `tools/rig/event_shot.gd`.
 
 **First-win rewards and Torches (PLAN Task 20.181, 2026-12-26, specs 02 section 2b and 12 section 4c):** a stage pays much at its first win (`StagePay`, `economy.json` `stageRun`) and 10% of its Gold after it: the owner wants no farming in the campaign, so new income goes to the modes, the daily tasks or first wins.
-  A run costs a Torch (ĐUỐC, `Torches`; five, 30 minutes each, two ads a day): any new way into a stage asks `TorchBoard.enter(host, ch, st)` first. The top bar writes amounts short (`UiKit.fmt_short`); a test that reads a chip compares with that. Captures: `tools/rig/torch_shot.gd`.
+  A run from 1-5 on costs a Torch (ĐUỐC, `Torches`; five, 30 minutes each, two ads a day; 1-1 to 1-4 are free, `freeUpTo`): any new way into a stage asks `TorchBoard.enter(host, ch, st)` first. The top bar writes amounts short (`UiKit.fmt_short`); a test that reads a chip compares with that. A game closed in the first fight of a run gives the Torch back at the next start (`owed`, Task 20.189). Captures: `tools/rig/torch_shot.gd`.
   The owner's taste: a number instead of five pictures; an icon even on both sides and whole inside its button.
 
 **Hero levels (PLAN Task 20.40, 2026-12-24, spec 14):** level 30 at most, a point a level for ATK / HP / DEF / crit on the STATS screen, gifts on the hero's ARCHIVE page. Experience is shown only at the end of a run:

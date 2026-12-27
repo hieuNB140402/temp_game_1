@@ -71,11 +71,28 @@ func _initialize() -> void:
 	test_turns()
 	test_phase()
 	test_second_life()
+	await test_daylight()
 	if fsm != null: fsm.queue_free()
 	await process_frame
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://auremont_test_tmp.dat"))
 	print("AUREMONTTEST pass=%d fail=%d" % [ok, bad])
 	quit(1 if bad > 0 else 0)
+
+
+## His daylight reaches every edge of the field, on a long phone and on a wide screen, in whole pixels.
+func test_daylight() -> void:
+	var was: Vector2i = root.size
+	for s: Vector2i in [Vector2i(1080, 1920), Vector2i(1080, 2520), Vector2i(1800, 1920), Vector2i(2160, 1920)]:
+		root.size = s
+		await process_frame
+		var day := ColorRect.new()
+		root.add_child(day)
+		FalseDawn.lay(day)
+		var cells: Vector2 = (day.material as ShaderMaterial).get_shader_parameter("cells")
+		chk("the daylight covers all of %s" % s, Rect2(day.position, day.size).encloses(root.get_visible_rect()) and cells == cells.round() and day.size.is_equal_approx(cells * FalseDawn.PX))
+		day.free()
+	root.size = was
+	await process_frame
 
 
 func _scenes() -> String:

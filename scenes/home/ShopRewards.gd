@@ -32,6 +32,7 @@ func _ready() -> void:
 
 
 func refresh() -> void:
+	if not is_inside_tree(): return
 	for c: Node in _rows.get_children():
 		_rows.remove_child(c)
 		c.queue_free()

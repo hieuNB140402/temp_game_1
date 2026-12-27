@@ -124,7 +124,7 @@ static func drop(dir: String) -> void:
 
 
 ## Lets go of these sheets (an entrance that has been seen): asked for again, they are read again.
-static func forget(ids: Array[String]) -> void:
+static func forget(ids: Array) -> void:
 	for id: String in ids:
 		for d: Dictionary in [_cache, _pivot, _ink, _colours] as Array[Dictionary]: d.erase(id)
 		for key: String in _ink.keys(): if key.begins_with(id + "|"): _ink.erase(key)

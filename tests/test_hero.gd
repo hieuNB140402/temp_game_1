@@ -53,6 +53,7 @@ func _initialize() -> void:
 	await test_merge()
 	await test_stats()
 	await test_story()
+	await test_late()
 	home.queue_free()
 	await _wait(3)
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://test_hero_tmp.dat"))
@@ -111,7 +112,18 @@ func test_structure() -> void:
 	var all: Array = (sm.data as Dictionary)["inventory"]
 	(sm.data as Dictionary)["inventory"] = all.filter(func(it: Dictionary) -> bool: return str(it["instanceId"]) in [ids[3], ids[4]]); tab.refresh()
 	chk("... and stays away when the bag has nothing for the free slots", not GearInfo.SLOTS.any(lit))
+	var purse: Dictionary = ((sm.data as Dictionary)["currencies"] as Dictionary).duplicate()
+	for k: String in purse: ((sm.data as Dictionary)["currencies"] as Dictionary)[k] = 0
+	chk("after a fall GEAR has no dot when nothing can be bettered", not EndGrow._gear())
+	im.call("unequip_slot", "WEAPON")
+	chk("... and one when a slot is free and the bag has a piece for it", EndGrow._gear())
+	im.call("equip_item", ids[3])
+	((sm.data as Dictionary)["currencies"] as Dictionary).merge(purse, true)
 	(sm.data as Dictionary)["inventory"] = all; tab.refresh()
+	im.call("unequip_slot", "WEAPON")
+	chk("... Home says so too: a free slot lights HERO (HeroWaits), whatever else waits", HeroWaits.free_slots().has("WEAPON") and HeroWaits.any("hero_aldric_veyr"))
+	im.call("equip_item", ids[3])
+	chk("... and a worn slot does not", not HeroWaits.free_slots().has("WEAPON"))
 	chk("no such dot in the bag", (tab.get("_strip") as Node).find_children("Dot", "TextureRect", true, false).all(func(d: Node) -> bool: return not d.get_parent() is GearCell))
 	chk("STATS left and SKILLS right under the name, over the bag", stage.stats_btn.position.x < stage.skills_btn.position.x and stage.skills_btn.visible and not stage.skills_btn.disabled and stage.position.y + stage.size.y <= strip.position.y)
 	chk("STATS shows HP and ATK, SKILLS the filled slots", stage.stats_btn.sub_label.text.begins_with("HP ") and stage.skills_btn.sub_label.text == "3 / 6")
@@ -523,3 +535,26 @@ func test_stats() -> void:
 	var base: Dictionary = CombatFormula.load_hero_combat_stats(dm, im, HELL)
 	chk("HP is the hero's with his gear", hp != null and hp.text == str(int((base["stats"] as Dictionary)["maxHp"])))
 	_close_all()
+
+
+class Faults extends Logger:
+	var n: int = 0
+	func _log_error(_f: String, _file: String, _l: int, _c: String, _r: String, _e: bool, _t: int, _b: Array[ScriptBacktrace]) -> void: n += 1
+
+
+## A refresh put off by a frame comes when Home is already gone: it does nothing.
+func test_late() -> void:
+	var log := Faults.new()
+	OS.add_logger(log)
+	for page: Node in [tab, home.shop_tab_host.get_child(0) if home.shop_tab_host.get_child_count() > 0 else null]:
+		if page == null: continue
+		var host: Node = page.get_parent()
+		host.remove_child(page)
+		page.call("refresh")
+		host.add_child(page)
+	var rewards := ShopRewards.new()
+	rewards.refresh()
+	rewards.free()
+	await _wait(3)
+	OS.remove_logger(log)
+	chk("a refresh after its page left the tree does nothing (%d errors)" % log.n, log.n == 0)

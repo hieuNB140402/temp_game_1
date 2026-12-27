@@ -4,7 +4,7 @@ extends "res://tools/sim/combat_sim.gd"
 ##   godot --headless --path . -s tools/sim/stage_run_sim.gd -- <runs> <hero> <ch:st,...> <profile,...>
 ## profile: sigma in ms, with "s" for a sloppy player (10% forgets to tap, 12% parries a red hit, 55% dodges a gold one, 20% basic attacks when a skill is ready): 90,130,130s
 ## env GEAR: R level a stage (default REAL, what newcomer_gear.py says a player of 60 minutes a day has); SKILLS=<id@stage index,...>: tree skills owned from that stage on
-## env OVR=<json {"1:2": {"NORMAL|ELITE|FINAL": [hpScale, atkScale, shieldLayers]}}>, MIASMA=<share a turn>, HEAL=<share a Perfect Parry gives back in it>, REST=<campfire share> (REST2: only the stop before the finale), NOMUT=1, FOGHAND=<sigma factor in fog>
+## env OVR=<json {"1:2": {"NORMAL|ELITE|FINAL": [hpScale, atkScale, shieldLayers]}}>, MIASMA=<share a turn>, HEAL=<share a Perfect Parry gives back on top>, ANYPARRY=<share any Parry gives back>, REST=<campfire share> (REST2: only the stop before the finale), NOMUT=1, FOGHAND=<sigma factor in fog>
 const REAL: Array[int] = [0, 1, 1, 1, 1, 1, 2, 2, 5, 11, 11, 11, 12, 13, 14, 18, 18, 19, 20, 21, 24, 26, 27, 29, 30, 30, 30, 30, 30, 30]
 var slop: bool = false
 var foggy: bool = false
@@ -18,7 +18,9 @@ func _initialize() -> void:
 	sm.save_path = "user://sr.dat"; sm.reset_save(); sm.data["roster"]["selectedHeroId"] = hero_id
 	var env: Callable = func(k: String) -> String: return OS.get_environment(k)
 	if env.call("MIASMA") != "": ((dm.get_mutator("POISON_MIASMA") as Dictionary)["triggers"] as Array)[0]["loseMaxHpPct"] = float(env.call("MIASMA"))
-	if env.call("HEAL") != "": ((dm.get_mutator("POISON_MIASMA") as Dictionary)["triggers"] as Array)[1]["healMaxHpPct"] = float(env.call("HEAL"))
+	for h: Array in [["HEAL", true], ["ANYPARRY", false]]:
+		if env.call(h[0]) == "": continue
+		for t: Dictionary in (dm.get_mutator("POISON_MIASMA") as Dictionary)["triggers"]: if str(t["on"]) == "parry" and bool(t.get("perfect", false)) == bool(h[1]): t["healMaxHpPct"] = float(env.call(h[0]))
 	var cx: Dictionary = dm.call("get_expedition_crossroads"); var rest: float = float(env.call("REST")) if env.call("REST") != "" else float(cx["campfireHealPct"]); var rest2: float = float(env.call("REST2")) if env.call("REST2") != "" else rest
 	var ovr: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(env.call("OVR"))) as Dictionary if env.call("OVR") != "" else {}
 	var skills: String = env.call("SKILLS") if env.call("SKILLS") != "" else "sk_aldric_rend@5,sk_aldric_pierce@14"

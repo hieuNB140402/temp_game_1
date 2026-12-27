@@ -63,7 +63,7 @@ static func _shade(host: Node, actor: UnitActor, steps: Array, col: Color, z: in
 	if arena == null or steps.is_empty():
 		return
 	var shade := Polygon2D.new()
-	shade.polygon = PackedVector2Array([Vector2(-800, -800), Vector2(1900, -800), Vector2(1900, 2800), Vector2(-800, 2800)])
+	shade.polygon = PackedVector2Array([Vector2(-800, -800), Vector2(2700, -800), Vector2(2700, 2800), Vector2(-800, 2800)])
 	shade.color = Color(col.r, col.g, col.b, 0.0)
 	arena.add_child(shade)
 	if z <= 1:

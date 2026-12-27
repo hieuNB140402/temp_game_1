@@ -188,7 +188,9 @@ func _refresh_badges() -> void:
 	home_view.set_left(DayModes.all_left())
 	home_view.next_goal.refresh()
 	home_view.set_dot("ARCHIVE", ArchiveBook.has_waiting())
-	home_view.set_dot("HERO", HeroLevels.free_points(str((_root_node("SaveManager").get("data").get("roster", {}) as Dictionary).get("selectedHeroId", ""))) > 0)
+	var hero: String = str((_root_node("SaveManager").get("data").get("roster", {}) as Dictionary).get("selectedHeroId", ""))
+	home_view.set_dot("HERO", HeroWaits.any(hero))
+	home_view.set_dot("SKILLS", HeroWaits.skill(hero))
 
 
 func _on_goal(goal: Dictionary) -> void:

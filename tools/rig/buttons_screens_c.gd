@@ -29,7 +29,7 @@ func g_modes() -> void:
 	var home: MainHome = await make_home("MODES")
 	await _modes_scroll(home, 0)
 	snap(43, "modes_top")
-	(home.modes_view.treasure_card.find_child("MoreBtn", true, false) as Button).pressed.emit()
+	((home.modes_view.tiles["TREASURE"] as Node).find_child("MoreBtn", true, false) as Button).pressed.emit()
 	await _wait(12)
 	snap(42, "modes_more")
 	home.popup_host.get_node("ModeInfoDialog").free()
@@ -79,7 +79,6 @@ func _page(home: MainHome, section: String, id: String, num: int, shot: String, 
 		shelf.read(id)
 		await _wait(20)
 		var page: ArchiveEntry = shelf.get_child(shelf.get_child_count() - 1) as ArchiveEntry
-		page._scroll.scroll_vertical = scroll
 		await _wait(6)
 		snap(num, shot)
 	shelf.queue_free()

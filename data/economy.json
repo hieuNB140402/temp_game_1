@@ -114,7 +114,7 @@
     "firstWin": {"goldMult": 4, "stonesMult": 4, "emberMult": 5, "gear": 1, "bossRelic": 1},
     "repeat": {"goldPct": 0.1}
   },
-  "torches": {"max": 5, "minutesEach": 30, "adsPerDay": 2},
+  "torches": {"max": 5, "minutesEach": 30, "adsPerDay": 2, "freeUpTo": {"chapter": 1, "stage": 4}},
   "modeRewards": {"_doc": "What the seven endgame modes pay in Gold, Upgrade Stones and Gems is the mode table times these (keys, Hell Ember, Relics and gear are untouched); scenes/modes/ModePay.gd applies it where a mode builds the amount it shows and pays.", "goldMult": 0.5, "stonesMult": 0.1, "gemsMult": 0.4},
   "heroTrialSeconds": 3600
 }

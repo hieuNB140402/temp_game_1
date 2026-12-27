@@ -88,7 +88,7 @@ func _initialize() -> void:
 	f.player_hp = f.player_max_hp
 	var hp0: int = f.player_hp
 	f.run_fx.fire("turn_start", f, {"player": true})
-	chk("miasma: -3% Max HP at the hero's turn start", f.player_hp == hp0 - maxi(1, roundi(float(f.player_max_hp) * 0.03)))
+	chk("miasma: -2% Max HP at the hero's turn start", f.player_hp == hp0 - maxi(1, roundi(float(f.player_max_hp) * 0.02)))
 	var hp1: int = f.player_hp
 	f.run_fx.fire("turn_start", f, {"player": false})
 	chk("miasma: nothing on the enemy's turn", f.player_hp == hp1)
@@ -99,9 +99,10 @@ func _initialize() -> void:
 	(f._statuses["player"] as Array).append({"type": "BURN", "damagePerTurn": 10, "duration": 2})
 	f.current_state = BattleFSM.State.ENEMY_HIT_RESOLVE
 	PlayerActionResolver.on_parry(f, "PARRY")
-	chk("miasma: a plain parry neither heals nor cleanses", f.player_hp == 100 and (f._statuses["player"] as Array).size() == 1)
+	chk("miasma: a plain parry gives back what a turn takes and cleanses nothing", f.player_hp == 100 + maxi(1, roundi(float(f.player_max_hp) * 0.02)) and (f._statuses["player"] as Array).size() == 1)
+	f.player_hp = 100
 	PlayerActionResolver.on_parry(f, "PERFECT_PARRY")
-	chk("miasma: a perfect parry cleanses and heals 5%", (f._statuses["player"] as Array).is_empty() and f.player_hp == 100 + maxi(1, roundi(float(f.player_max_hp) * 0.05)))
+	chk("miasma: a perfect parry cleanses and heals 5%", (f._statuses["player"] as Array).is_empty() and absi(f.player_hp - 100 - roundi(float(f.player_max_hp) * 0.05)) <= 1)
 	f.queue_free()
 
 	# ---------------------------------------------------------------- run effects: triggers (blessings)

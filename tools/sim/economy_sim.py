@@ -524,11 +524,12 @@ class Player:
     def campaign(self, time_left, doubles):
         """The rule of 2026-12-26: a stage pays once, a try costs a torch (5 at most, one back every 30 minutes; the day's play is `afk_claims` sittings, each begun full)."""
         T, S = ECON['torches'], self.S; run_min = ECON['stageRun']['runMinutes']
+        upto = T.get('freeUpTo', {}); free = sum((x['chapter'], x['stage']) <= (upto.get('chapter', 0), upto.get('stage', 0)) for x in STAGES)
         sit = S['afk_claims']; torches = sit * (T['max'] + int(S['minutes'] / sit / T['minutesEach'])); fills = min(T['adsPerDay'], S['ads'])
         while time_left >= run_min:
             self.merge_all(); self.equip_best()
             nxt = self.stage; go = nxt < len(STAGES) and self.power() >= self.ladder_power(nxt) * S['gate']
-            if go or not self.unlocked('ABYSS'):
+            if (go or not self.unlocked('ABYSS')) and (nxt if go else max(0, min(nxt, len(STAGES)) - 1)) >= free:   # the first stages cost none
                 if torches <= 0 and fills > 0: fills -= 1; torches += T['max']; self.log['fills'] = self.log.get('fills', 0) + 1
                 if torches <= 0:
                     self.log['dry'] = self.log.get('dry', 0) + 1

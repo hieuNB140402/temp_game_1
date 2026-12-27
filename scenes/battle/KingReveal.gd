@@ -8,7 +8,6 @@ const ID: String = "enemy_auremont"
 const SHEETS: Array[String] = ["chest_burst", "burning", "blaze", "dawn_sun", "dawn_moon", "husk", "husk_break", "dawn_grip", "king_ember", "shell_fall"]
 const KING: String = "res://assets/sprites/units/enemy_auremont/rig/rig.json"
 const FX: String = "res://assets/sprites/vfx/enemy_auremont/"
-const DAY: Shader = preload("res://assets/shaders/dawn_light.gdshader")
 const CUT: Shader = preload("res://assets/shaders/rig_cut.gdshader")
 const TORN: float = 0.84
 const COAL: float = 1.0
@@ -26,7 +25,6 @@ const BITE: float = 13.0 * 4.963  # how far the sun's middle lies beyond his pal
 const ARM: Array[String] = ["arm_l", "arm_l_out", "elbow_l", "forearm_l", "forearm_l_out", "wrist_l", "wrist_l_out", "hand_l", "hand_l_open", "hand_l_fist"]
 const PX: float = 4.963
 const COAL_PX: float = 3.838      # Syzareth's own pixel
-const FIELD: Rect2 = Rect2(-650.0, -350.0, 2382.24, 1588.16)   # the day: 480 x 320 of the hero's pixels
 
 var _hud: BattleHUD
 var _t: float = -1.0
@@ -159,10 +157,7 @@ func _stand() -> void:
 	_hud.enemy_actor.visual_root.modulate.a = 0.0
 	_day = ColorRect.new()
 	_day.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_day.position = FIELD.position; _day.size = FIELD.size
-	var m := ShaderMaterial.new()
-	m.shader = DAY
-	_day.material = m
+	FalseDawn.lay(_day)
 	_arena().add_child(_day)
 	_arena().move_child(_day, mini(_hud.hero_actor.get_index(), _hud.enemy_actor.get_index()))   # behind the two of them
 
@@ -217,7 +212,7 @@ func _crush() -> void:
 
 func _dark() -> void:
 	_night = Polygon2D.new()
-	_night.polygon = PackedVector2Array([Vector2(-800, -800), Vector2(1900, -800), Vector2(1900, 2800), Vector2(-800, 2800)])
+	_night.polygon = PackedVector2Array([Vector2(-800, -800), Vector2(2700, -800), Vector2(2700, 2800), Vector2(-800, 2800)])
 	_night.color = Color(0.012, 0.008, 0.014); _night.z_index = 60
 	_arena().add_child(_night)
 	FxWarm.enemy(ID)   # in the dark: Syzareth is let go, the king's moves are built

@@ -129,7 +129,8 @@ func test_ladder_and_hits(hero_id: String, strict: bool) -> void:
 				if not by_chapter.has(int(key.get_slice(":", 0))): by_chapter[int(key.get_slice(":", 0))] = []
 				(by_chapter[int(key.get_slice(":", 0))] as Array).append(mean_hits / aim)
 			if int(key.get_slice(":", 0)) <= 2:   # chapters 1 and 2 hit softer on purpose: a new player wears far less than the reference gear (spec 11 section 0)
-				if mean_hits < aim * 0.88 or mean_hits > aim * 2.4: bad_hits.append("%s/%d %s: %.1f attacks to kill (aim %.1f to %.1f)" % [key, bi, rank_key, mean_hits, aim, aim * 2.4])
+				var most: float = 2.9 if int(key.get_slice(":", 0)) == 1 and int(key.get_slice(":", 1)) <= 5 else 2.4   # the first five softer still (Task 20.189)
+				if mean_hits < aim * 0.88 or mean_hits > aim * most: bad_hits.append("%s/%d %s: %.1f attacks to kill (aim %.1f to %.1f)" % [key, bi, rank_key, mean_hits, aim, aim * most])
 			elif absf(mean_hits - aim) > (0.12 if strict and str(first["rank"]) != "B" and not node.has("guard") else 0.3) * aim:   # one B enemy a node, each with his own hits: his chapter as a whole is held to 12% below
 				bad_hits.append("%s/%d %s: %.1f attacks to kill (aim %.1f)" % [key, bi, rank_key, mean_hits, aim])
 	if strict:

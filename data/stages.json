@@ -25,10 +25,10 @@
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_gravelayer",
-          "statScale": 1.35,
+          "statScale": 1.15,
           "shieldLayers": 0,
           "hpScale": 1.42,
-          "atkScale": 1.29
+          "atkScale": 0.93
         },
         {
           "type": "EVENT",
@@ -39,10 +39,10 @@
           "role": "ELITE",
           "guard": {"statScale": 0.82, "hpScale": 0.56, "atkScale": 1.21},
           "enemyId": "enemy_kobold_mage",
-          "statScale": 1.35,
+          "statScale": 1.15,
           "shieldLayers": 1,
           "hpScale": 1.38,
-          "atkScale": 1.33
+          "atkScale": 0.96
         },
         {
           "type": "REST"
@@ -50,11 +50,12 @@
         {
           "type": "BATTLE",
           "role": "BOSS",
+          "guard": {"statScale": 1, "hpScale": 0.83, "atkScale": 1.21},
           "enemyId": "enemy_vaelor",
-          "statScale": 1,
+          "statScale": 0.85,
           "shieldLayers": 1,
           "hpScale": 0.83,
-          "atkScale": 1.21
+          "atkScale": 0.87
         }
       ]
     },
@@ -83,10 +84,10 @@
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_gargoyle",
-          "statScale": 1.74,
+          "statScale": 1.48,
           "shieldLayers": 0,
           "hpScale": 2.1,
-          "atkScale": 1.45
+          "atkScale": 1.04
         },
         {
           "type": "EVENT",
@@ -97,10 +98,10 @@
           "role": "ELITE",
           "guard": {"statScale": 1.19, "hpScale": 1.05, "atkScale": 1.35},
           "enemyId": "enemy_spearman",
-          "statScale": 1.89,
+          "statScale": 1.6,
           "shieldLayers": 1,
           "hpScale": 2.28,
-          "atkScale": 1.56
+          "atkScale": 1.12
         },
         {
           "type": "REST"
@@ -108,11 +109,12 @@
         {
           "type": "BATTLE",
           "role": "BOSS",
+          "guard": {"statScale": 1.42, "hpScale": 1.5, "atkScale": 1.35},
           "enemyId": "enemy_malvok",
-          "statScale": 1.42,
+          "statScale": 1.21,
           "shieldLayers": 1,
           "hpScale": 1.5,
-          "atkScale": 1.35
+          "atkScale": 0.97
         }
       ]
     },
@@ -142,19 +144,19 @@
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_gravelayer",
-          "statScale": 1.9,
+          "statScale": 1.61,
           "shieldLayers": 0,
           "hpScale": 2.55,
-          "atkScale": 1.42
+          "atkScale": 1.02
         },
         {
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_skullbeak",
-          "statScale": 1.9,
+          "statScale": 1.61,
           "shieldLayers": 0,
           "hpScale": 2.55,
-          "atkScale": 1.42
+          "atkScale": 1.02
         },
         {
           "type": "EVENT",
@@ -165,10 +167,10 @@
           "role": "ELITE",
           "guard": {"statScale": 1.29, "hpScale": 1.27, "atkScale": 1.32},
           "enemyId": "enemy_lantern_warlock",
-          "statScale": 2.34,
+          "statScale": 1.98,
           "shieldLayers": 1,
           "hpScale": 3.14,
-          "atkScale": 1.74
+          "atkScale": 1.25
         },
         {
           "type": "REST"
@@ -176,11 +178,12 @@
         {
           "type": "BATTLE",
           "role": "BOSS",
+          "guard": {"statScale": 1.48, "hpScale": 1.65, "atkScale": 1.32},
           "enemyId": "enemy_vaelor",
-          "statScale": 1.48,
+          "statScale": 1.25,
           "shieldLayers": 1,
           "hpScale": 1.65,
-          "atkScale": 1.32
+          "atkScale": 0.95
         }
       ]
     },
@@ -210,19 +213,19 @@
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_spearman",
-          "statScale": 1.96,
+          "statScale": 1.66,
           "shieldLayers": 0,
           "hpScale": 2.71,
-          "atkScale": 1.42
+          "atkScale": 1.02
         },
         {
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_bloodmail",
-          "statScale": 1.96,
+          "statScale": 1.66,
           "shieldLayers": 0,
           "hpScale": 2.71,
-          "atkScale": 1.42
+          "atkScale": 1.02
         },
         {
           "type": "EVENT",
@@ -233,10 +236,10 @@
           "role": "ELITE",
           "guard": {"statScale": 1.3, "hpScale": 1.28, "atkScale": 1.32},
           "enemyId": "enemy_gargoyle",
-          "statScale": 2.06,
+          "statScale": 1.75,
           "shieldLayers": 1,
           "hpScale": 2.79,
-          "atkScale": 1.52
+          "atkScale": 1.1
         },
         {
           "type": "REST"
@@ -244,11 +247,12 @@
         {
           "type": "BATTLE",
           "role": "BOSS",
+          "guard": {"statScale": 1.5, "hpScale": 1.71, "atkScale": 1.32},
           "enemyId": "enemy_malvok",
-          "statScale": 1.5,
+          "statScale": 1.27,
           "shieldLayers": 1,
           "hpScale": 1.71,
-          "atkScale": 1.32
+          "atkScale": 0.95
         }
       ]
     },
@@ -279,19 +283,19 @@
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_skullbeak",
-          "statScale": 1.97,
+          "statScale": 1.67,
           "shieldLayers": 0,
           "hpScale": 2.74,
-          "atkScale": 1.41
+          "atkScale": 1.02
         },
         {
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_kobold_mage",
-          "statScale": 1.97,
+          "statScale": 1.67,
           "shieldLayers": 0,
           "hpScale": 2.74,
-          "atkScale": 1.41
+          "atkScale": 1.02
         },
         {
           "type": "EVENT",
@@ -302,19 +306,19 @@
           "role": "ELITE",
           "guard": {"statScale": 1.29, "hpScale": 1.27, "atkScale": 1.31},
           "enemyId": "enemy_eclipse_cantor",
-          "statScale": 2.18,
+          "statScale": 1.86,
           "shieldLayers": 1,
           "hpScale": 3.0,
-          "atkScale": 1.59
+          "atkScale": 1.15
         },
         {
           "type": "BATTLE",
           "role": "NORMAL",
           "enemyId": "enemy_gravelayer",
-          "statScale": 1.97,
+          "statScale": 1.67,
           "shieldLayers": 0,
           "hpScale": 2.74,
-          "atkScale": 1.41
+          "atkScale": 1.02
         },
         {
           "type": "REST"
@@ -322,11 +326,12 @@
         {
           "type": "BATTLE",
           "role": "BOSS",
+          "guard": {"statScale": 1.51, "hpScale": 1.73, "atkScale": 1.31},
           "enemyId": "enemy_vaelor",
-          "statScale": 1.51,
+          "statScale": 1.28,
           "shieldLayers": 1,
           "hpScale": 1.73,
-          "atkScale": 1.31
+          "atkScale": 0.94
         }
       ]
     },

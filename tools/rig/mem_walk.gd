@@ -100,6 +100,7 @@ func _initialize() -> void:
 	sm.set("save_path", "user://mem_walk.dat"); sm.call("reset_save"); Loc.apply_env()
 	var ros: Dictionary = (sm.get("data") as Dictionary)["roster"]
 	ros["unlockedHeroes"] = ["hero_aldric_veyr", "hero_hellfire_samurai", "hero_althea_cineris", "hero_valeria_veyr"]
+	(sm.get("data") as Dictionary)["tutorial"] = {"step": "DONE", "seen": TutorialFlow.LOOKS.duplicate()}   # a new save would stay at the choice of the language
 	await mark("engine up")
 	change_scene_to_file("res://scenes/boot/Splash.tscn")
 	await _at(&"MainHome")

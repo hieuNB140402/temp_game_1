@@ -97,6 +97,7 @@ func _cover(screen: GearSheet) -> void:
 
 func refresh() -> void:
 	_dirty = false
+	if not is_inside_tree(): return   # put off by a frame, and Home went meanwhile
 	var dm: Node = _root("DataManager")
 	_root("SaveManager").call("expire_hero_trial")   # a trial whose time is up ends: the selected hero goes back to the default hero
 	var roster: Dictionary = _root("SaveManager").get("data").get("roster", {})

@@ -58,7 +58,7 @@ func _initialize() -> void:
 	sm = root.get_node("SaveManager"); em = root.get_node("ExpeditionManager"); dm = root.get_node("DataManager")
 	sm.set("save_path", PATH)
 	root.get_node("MonetizationManager").set("mock_ad_delay_sec", 0.05)
-	counting(); clocks(); ads(); saves(); pays(); short_numbers()
+	counting(); clocks(); ads(); saves(); closed(); pays(); short_numbers()
 	await home(); print("home ", ok)
 	await cursed(); print("cursed ", ok)
 	await battle(); print("battle ", ok)
@@ -71,17 +71,21 @@ func counting() -> void:
 	fresh(T0)
 	chk("the rule: five, one every 30 minutes, two ads a day", Torches.most() == 5 and Torches.each_sec() == HALF and Torches.ads_limit() == 2)
 	chk("a new player has all five", Torches.left(T0) == 5 and Torches.next_in(T0) == 0)
-	chk("1-1 is free until it is won", Torches.enter(1, 1, T0) and Torches.left(T0) == 5)
-	(sm.get("data")["progression"]["clearedStages"] as Dictionary)["1:1"] = true
-	chk("... then it costs one like any stage", Torches.enter(1, 1, T0) and Torches.left(T0) == 4 and Torches.next_in(T0) == HALF)
+	var free: bool = true
+	for st: int in range(1, 5): free = free and Torches.is_free(1, st) and TorchBoard.sign_of(1, st).is_empty() and Torches.enter(1, st, T0)
+	chk("1-1 to 1-4 are free", free and Torches.left(T0) == 5)
+	(sm.get("data")["progression"]["clearedStages"] as Dictionary)["1:4"] = true
+	chk("... also once they are won", Torches.enter(1, 4, T0) and Torches.left(T0) == 5)
+	chk("... and nothing else", not Torches.is_free(2, 1) and not Torches.is_free(5, 4) and TorchBoard.sign_of(1, 5) == "torch")
+	chk("1-5 costs one", Torches.enter(1, 5, T0) and Torches.left(T0) == 4 and Torches.next_in(T0) == HALF)
 	chk("a second before the half hour nothing comes", Torches.left(T0 + HALF - 1) == 4 and Torches.next_in(T0 + HALF - 1) == 1)
 	chk("at the half hour one comes", Torches.left(T0 + HALF) == 5 and Torches.next_in(T0 + HALF) == 0)
 	var t: int = T0 + HALF
-	for i: int in 5: chk("run %d may start" % (i + 1), Torches.enter(1, 2, t))
-	chk("the sixth may not, and nothing is taken", not Torches.enter(1, 2, t) and Torches.left(t) == 0)
+	for i: int in 5: chk("run %d may start" % (i + 1), Torches.enter(1, 6, t))
+	chk("the sixth may not, and nothing is taken", not Torches.enter(1, 6, t) and Torches.left(t) == 0)
 	chk("two and a half torches later: two, and half of the next", Torches.left(t + HALF * 5 / 2) == 2 and Torches.next_in(t + HALF * 5 / 2) == HALF / 2)
 	chk("never more than five", Torches.left(t + 864000) == 5)
-	chk("a full set stores no time: the next one spent takes the whole half hour", Torches.enter(1, 2, t + 864000 + 1000) and Torches.next_in(t + 864000 + 1000) == HALF)
+	chk("a full set stores no time: the next one spent takes the whole half hour", Torches.enter(1, 6, t + 864000 + 1000) and Torches.next_in(t + 864000 + 1000) == HALF)
 	chk("the clock reads as minutes and seconds", Torches.clock_text(1781) == "29:41" and Torches.clock_text(9) == "0:09")
 
 
@@ -113,9 +117,9 @@ func ads() -> void:
 	chk("two ads are left", Torches.ads_left(T0) == 2 and Torches.can_refill(T0))
 	chk("the first lights all five", Torches.refill(T0) and Torches.left(T0) == 5 and Torches.ads_left(T0) == 1)
 	chk("with all five burning none is spent", not Torches.refill(T0) and Torches.ads_left(T0) == 1)
-	Torches.enter(1, 2, T0)
+	Torches.enter(1, 6, T0)
 	chk("the second", Torches.refill(T0) and Torches.ads_left(T0) == 0)
-	Torches.enter(1, 2, T0)
+	Torches.enter(1, 6, T0)
 	chk("no third today", not Torches.refill(T0) and Torches.left(T0) == 4)
 	sm.call("save_game", T0); sm.call("load_game", T0)
 	chk("... nor after a restart", Torches.ads_left(T0) == 0 and not Torches.refill(T0))
@@ -135,6 +139,30 @@ func saves() -> void:
 	chk("... and what it cleared counts as won", not StagePay.is_first(dm.call("get_stage", 1, 9)) and StagePay.is_first(dm.call("get_stage", 1, 10)))
 	d = sm.get("data"); d["torches"] = "broken"
 	chk("a broken record is a full one", Torches.left(T0) == 5)
+
+
+## A game that closes in the first fight of a run gives its Torch back at the next start, once (Task 20.189).
+func closed() -> void:
+	chk("the numbers of the FSM's two endings", sm.get("BATTLE_WON") == BattleFSM.State.BATTLE_VICTORY and sm.get("BATTLE_LOST") == BattleFSM.State.BATTLE_DEFEAT)
+	var bus: Node = root.get_node("EventBus")
+	for end: Array in [["closed in the first fight", -1, 3], ["won first", BattleFSM.State.BATTLE_VICTORY, 2], ["lost first", BattleFSM.State.BATTLE_DEFEAT, 2], ["only asked for the Second Wind", BattleFSM.State.REVIVE_PROMPT, 3], ["back on Home first", -2, 2]]:
+		clear(fresh(), 4); set_left(3)
+		chk("%s: it begins" % end[0], Torches.enter(1, 7) and have() == 2)
+		if int(end[1]) >= 0: bus.emit_signal("battle_state_changed", int(end[1]))
+		elif int(end[1]) == -2: bus.emit_signal("home_entered")
+		sm.call("load_game"); Torches.give_back()
+		chk("%s: %d after the start" % [end[0], end[2]], have() == int(end[2]))
+		sm.call("load_game"); Torches.give_back()
+		chk("%s: and no more at the next" % end[0], have() == int(end[2]))
+	clear(fresh(T0), 4)
+	Torches.enter(1, 7, T0); sm.call("load_game", T0 + HALF)
+	chk("a full set stays a full set", Torches.give_back(T0 + HALF) and Torches.left(T0 + HALF) == 5 and Torches.next_in(T0 + HALF) == 0)
+	var d: Dictionary = fresh(T0)
+	(d["torches"] as Dictionary).erase("owed"); sm.call("save_game", T0); sm.call("load_game", T0)
+	chk("a save from before owes nothing", not Torches.give_back(T0))
+	clear(fresh(), 0)
+	Torches.enter(1, 1); sm.call("load_game")
+	chk("a free stage gives none", not Torches.give_back() and have() == 5)
 
 
 func pays() -> void:
@@ -195,9 +223,9 @@ func to_battle() -> BattleHUD:
 
 
 func home() -> void:
-	clear(fresh(), 4)
+	clear(fresh(), 6)
 	set_left(3)
-	var h: MainHome = await open_home(1, 3)
+	var h: MainHome = await open_home(1, 7)
 	var chip: TorchChip = h.top_bar.torch_chip
 	chk("the chip says 3/5 and the time", chip.value_label.text == "3/5" and chip.clock.text.begins_with("29:") or chip.clock.text == "30:00")
 	await tap(chip)
@@ -234,15 +262,17 @@ func home() -> void:
 	await tap(h.home_view._play); await tap(h.home_view._play)
 	chk("three quick taps on PLAY take one", have() == 3)
 	var hud: BattleHUD = await to_battle()
-	chk("the stage begins, for one", hud != null and have() == 3 and int(em.get("stage")) == 3)
+	chk("the stage begins, for one", hud != null and have() == 3 and int(em.get("stage")) == 7)
 	sm.call("load_game")
-	chk("... which is in the save: closing the game gives nothing back", have() == 3)
+	chk("... which is in the save", have() == 3)
+	hud.fsm.change_state(BattleFSM.State.BATTLE_DEFEAT); sm.call("load_game")
+	chk("a real fight that is over leaves nothing to give back", not Torches.give_back() and have() == 3)
 
 
 func cursed() -> void:
 	clear(fresh(), 10)
 	set_left(0)
-	var h: MainHome = await open_home(1, 3)
+	var h: MainHome = await open_home(1, 7)
 	await tap(h.home_view._cursed); await frames(20)
 	var p: CursedPicker = h.popup_host.get_children().filter(func(n: Node) -> bool: return n is CursedPicker)[0] as CursedPicker
 	p.started.emit(["cu_wrath"]); await frames(3)
@@ -266,12 +296,12 @@ func win(hud: BattleHUD) -> void:
 
 
 func battle() -> void:
-	clear(fresh(), 1)
+	clear(fresh(), 5)
 	set_left(2)
-	var h: MainHome = await open_home(1, 2)
+	var h: MainHome = await open_home(1, 6)
 	await tap(h.home_view._play)
 	var hud: BattleHUD = await to_battle()
-	chk("1-2 begins, one is left", have() == 1)
+	chk("1-6 begins, one is left", have() == 1)
 	hud.fsm.player_hp = 0; hud.fsm.change_state(BattleFSM.State.BATTLE_DEFEAT)
 	await frames(240)
 	var retry: Button = hud.end_screen.find_child("RetryBtn", true, false) as Button
@@ -303,6 +333,32 @@ func battle() -> void:
 	await tap(next); await tap(next)
 	chk("NEXT STAGE takes one", have() == 2)
 	hud = await to_battle()
-	chk("1-3 begins", hud != null and int(em.get("stage")) == 3 and have() == 2)
+	chk("1-7 begins", hud != null and int(em.get("stage")) == 7 and have() == 2)
+	await free_play()
 	em.call("start_abyss", 1)
-	chk("a mode takes none", have() == 2)
+	chk("a mode takes none", have() == 0)
+
+
+## With none left a new player still plays 1-3, again after a defeat, and goes on to 1-4; 1-5 asks for one.
+func free_play() -> void:
+	clear(fresh(), 2)
+	set_left(0)
+	var h: MainHome = await open_home(1, 3)
+	await tap(h.home_view._play)
+	var hud: BattleHUD = await to_battle()
+	chk("1-3 begins with no Torch", hud != null and int(em.get("stage")) == 3 and have() == 0)
+	hud.fsm.player_hp = 0; hud.fsm.change_state(BattleFSM.State.BATTLE_DEFEAT)
+	await frames(240)
+	var retry: Button = hud.end_screen.find_child("RetryBtn", true, false) as Button
+	chk("RETRY shows no Torch there", not (retry as ShopButton)._icon.visible)
+	await tap(retry); await frames(10)
+	chk("... and begins", board(hud) == null and hud.fsm.current_state != BattleFSM.State.BATTLE_DEFEAT)
+	em.set("node_index", (em.get("nodes") as Array).size() - 1); em.set("contract_prompted_for_node", (em.get("nodes") as Array).size() - 1)
+	await win(hud)
+	await tap(hud.end_screen.find_child("NextStageBtn", true, false) as Control)
+	hud = await to_battle()
+	chk("NEXT STAGE goes to 1-4 with none", hud != null and int(em.get("stage")) == 4 and have() == 0)
+	em.set("node_index", (em.get("nodes") as Array).size() - 1); em.set("contract_prompted_for_node", (em.get("nodes") as Array).size() - 1)
+	await win(hud)
+	await tap(hud.end_screen.find_child("NextStageBtn", true, false) as Control); await frames(20)
+	chk("... and 1-5 asks for one", board(hud) != null and not bool(root.get_node("UiRouter").get("_busy")))

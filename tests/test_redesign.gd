@@ -130,7 +130,7 @@ func test_stages() -> void:
 		for n2: Variant in battles:
 			if str((n2 as Dictionary)["role"]) == "ELITE": mid = float(ModeScale.pack(n2 as Dictionary)["statScale"])
 		if not VEYRATH_STAGES.has(key):
-			chk("%s: the final A elite is stronger than the mid elite" % key, float(last["statScale"]) > mid)
+			chk("%s: the final A elite is stronger than the mid elite" % key, float(ModeScale.pack(last)["statScale"]) > mid)
 		for w: Variant in st.get("waves", []):
 			chk("%s: the legacy wave list names only kept enemies (%s)" % [key, str(w)], KEPT.has(str(w)))
 		for tid: Variant in (st["rewards"] as Dictionary).get("dropPool", []):

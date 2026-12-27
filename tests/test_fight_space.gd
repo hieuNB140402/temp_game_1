@@ -49,7 +49,7 @@ func _turn(atk: Dictionary, plan: String, sid: String = "") -> Array[int]:
 		if not at_blow and fsm.hit_index + 1 < (atk["hits"] as Array).size():   # the next blow's clip may take over right after this one (the Skullbeak's third dive, 20 ms)
 			var nx: Dictionary = (fsm.active_attack["hits"] as Array)[fsm.hit_index + 1] as Dictionary
 			at_blow = nx.has("clip") and rv.rig.current == str(nx["clip"]) and (str(atk.get("approach", "")) == "none" or absf(float(nx["impactTimeMs"]) - rv.hit_time(str(nx["clip"])) * 1000.0 - float(hit["impactTimeMs"])) <= 34.0)   # a caster whose wave is on its way may already swing for the next one (the Black Tide Caller)
-		out.append(roundi(hud.enemy_actor.position.x - hud.hero_actor._home_pos.x) if at_blow else NOT_AT_IT)
+		out.append(roundi(hud.enemy_actor.position.x - hud.hero_actor._home_pos.x - _since(hit)) if at_blow else NOT_AT_IT)
 		var c: String = plan[mini(done, plan.length() - 1)]
 		if c in ["P", "R"] and not bool(hit.get("canParry", true)): c = "D"
 		match c:
@@ -69,6 +69,20 @@ func _turn(atk: Dictionary, plan: String, sid: String = "") -> Array[int]:
 		await process_frame; g += 1
 		calm = calm + 1 if Engine.time_scale >= 1.0 else 0
 	return out
+
+
+## How far a written way ("path") has carried him since the blow: a picture falls up to 17 ms after it, and the king moves 28 pt within 25 ms of the last blow of his grab.
+func _since(hit: Dictionary) -> float:
+	if not hit.has("path"): return 0.0
+	var dir: EnemyMoveDirector = hud.find_children("*", "EnemyMoveDirector", true, false)[0]
+	var at: Array[float] = [0.0, dir._clock.now - dir._path_t0]
+	var x: Array[float] = []
+	for t: float in at:
+		var way: Array = hit["path"] as Array
+		var i: int = 0
+		while i < way.size() - 2 and float(way[i + 1][0]) <= t: i += 1
+		x.append(lerpf(float(way[i][1]), float(way[i + 1][1]), clampf(inverse_lerp(float(way[i][0]), float(way[i + 1][0]), t), 0.0, 1.0)))
+	return x[1] - x[0] if absf(at[1]) < 0.06 else 0.0
 
 
 ## Every hit dodged as early as it can be (TimingController.dodge_reach_ms): how far the hero is from his place as each blow comes through.

@@ -1,8 +1,10 @@
 class_name Torches
 extends RefCounted
 ## The Torches: what a run of the campaign costs (data/economy.json `torches`, spec 02). `max` at most, one comes back every `minutesEach` minutes, also while the
-## game is closed; an ad lights them all, `adsPerDay` times a day. Entering a stage takes one and nothing gives it back; 1-1 is free until it is won, and
-## everything that is not a campaign stage is free. Save `torches` {left, part, seen, day, ads}.
+## game is closed; an ad lights them all, `adsPerDay` times a day. Entering a stage takes one, and only a game that was closed before the first fight of the run was
+## over gives it back (`owed`, Task 20.189: a phone closes games by itself). The stages up to `freeUpTo` (1-4: no mode is open before 1-5) are always free, and so is everything
+## that is not a campaign stage.
+## Save `torches` {left, part, seen, day, ads, owed}.
 ##
 ## The clock: `seen` is the latest wall time already counted, `part` the seconds the next torch has burned in. A wall clock set back pays nothing for time that was
 ## counted before, and does not stop the torches either: until it has caught up they grow by the time the game is open (Time.get_ticks_msec).
@@ -20,7 +22,7 @@ static func _sm() -> Node: return (Engine.get_main_loop() as SceneTree).root.get
 
 
 ## A new player's, and an older save's: all of them burn.
-static func fresh() -> Dictionary: return {"left": -1, "part": 0, "seen": 0, "day": "", "ads": 0}
+static func fresh() -> Dictionary: return {"left": -1, "part": 0, "seen": 0, "day": "", "ads": 0, "owed": false}
 
 
 ## The save's record, counted up to now. `now` and `ticks` (ms): for tests.
@@ -64,9 +66,10 @@ static func clock_text(secs: int) -> String: return "%d:%02d" % [floori(float(se
 
 # ------------------------------------------------------------------ Entering a stage
 
-## 1-1 until its first win: a new player still has all of them after it.
+## The first stages, won or not: whoever is still there has no mode to play while the Torches burn again, and a stage won before pays next to nothing.
 static func is_free(ch: int, st: int) -> bool:
-	return ch == 1 and st == 1 and not (((_sm().get("data") as Dictionary)["progression"] as Dictionary)["clearedStages"] as Dictionary).has("1:1")
+	var upto: Dictionary = cfg().get("freeUpTo", {}) as Dictionary
+	return ch < int(upto.get("chapter", 0)) or (ch == int(upto.get("chapter", 0)) and st <= int(upto.get("stage", 0)))
 
 
 ## Takes the Torch a run of stage `ch`-`st` costs, and saves; false when none is left (nothing is taken then).
@@ -75,6 +78,26 @@ static func enter(ch: int, st: int, now: int = -1) -> bool:
 	var s: Dictionary = store(now)
 	if int(s["left"]) <= 0: return false
 	s["left"] = int(s["left"]) - 1
+	s["owed"] = true
+	_sm().call("save_game", now)
+	return true
+
+
+## The first fight of the run is over (won or lost), or the player is back on Home: from here on closing the game gives nothing back.
+static func settle() -> void:
+	var s: Dictionary = store()
+	if not bool(s.get("owed", false)): return
+	s["owed"] = false
+	_sm().call("save_game")
+
+
+## The game starts and the save still owes a Torch: it was closed in the middle of a run's first fight. Never more than all of them. True when one came back.
+static func give_back(now: int = -1) -> bool:
+	var s: Dictionary = store(now)
+	if not bool(s.get("owed", false)): return false
+	s["owed"] = false
+	if int(s["left"]) < most(): s["left"] = int(s["left"]) + 1
+	if int(s["left"]) >= most(): s["part"] = 0
 	_sm().call("save_game", now)
 	return true
 

@@ -25,7 +25,7 @@ void fragment() {
 	}
 	COLOR = vec4(c, 1.0);
 }"""
-const FIELD: Array[Vector2] = [Vector2(-800, -800), Vector2(1900, -800), Vector2(1900, 2800), Vector2(-800, 2800)]
+const FIELD: Array[Vector2] = [Vector2(-800, -800), Vector2(2700, -800), Vector2(2700, 2800), Vector2(-800, 2800)]
 static var _shader: Shader = null
 
 

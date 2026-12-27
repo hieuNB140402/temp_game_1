@@ -106,6 +106,7 @@ func step_back() -> bool:
 ## Everything shown, brought up to date with the wallet, the keys, the pity counts, the heroes and today's ads.
 func refresh() -> void:
 	_dirty = false
+	if not is_inside_tree(): return   # put off by a frame, and Home went meanwhile
 	if _heroes == null:
 		return
 	var online: bool = _online()

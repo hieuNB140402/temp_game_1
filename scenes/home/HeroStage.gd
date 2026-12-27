@@ -136,6 +136,7 @@ func set_hero(hero: Dictionary, locked: bool, stats: Dictionary = {}, skills: in
 	stats_btn.set_ready(points > 0)
 	stats_btn.sub_label.text = Loc.t("Points to spend: %d") % points if points > 0 else "HP %s  ATK %s" % [UiKit.fmt_int(int(stats.get("maxHp", 0))), UiKit.fmt_int(int(stats.get("attack", 0)))]
 	skills_btn.sub_label.text = "%d / %d" % [skills, slots]
+	skills_btn.dot.visible = not locked and HeroWaits.skill(hid)
 	if not locked: _level_bar.show_xp(HeroLevels.progress(hid))
 	_relayout()
 

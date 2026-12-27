@@ -89,6 +89,7 @@ func test_strength() -> void:
 	chk("the level is the highest stage cleared", BountyRun.level_name() == "1-5")
 	var lv: Dictionary = BountyRun.level()
 	var fin15: Dictionary = _finale(1, 5)
+	fin15 = fin15.merged(fin15.get("guard", {}) as Dictionary, true)   # the campaign hits softer there, the modes do not (Task 20.189)
 	var tn15: Dictionary = BountyRun.target_node("enemy_malvok", lv)
 	chk("Malvok at 1-5: his strongest node so far, 1-5's stronger A finale (role BOSS) over its mid Elite, with its HP and attack scales", is_equal_approx(float(tn15["statScale"]), float(fin15["statScale"])) and is_equal_approx(float(tn15["hpScale"]), float(fin15["hpScale"])) and is_equal_approx(float(tn15["atkScale"]), float(fin15["atkScale"])) and str(tn15["role"]) == "BOSS" and float(fin15["statScale"]) > float(ModeScale.pack(_elite(1, 5))["statScale"]))
 	chk("Vaelor is fielded by the same nodes, so he stands as strong", JSON.stringify(BountyRun.target_node("enemy_vaelor", lv)) == JSON.stringify(BountyRun.target_node("enemy_malvok", lv)))

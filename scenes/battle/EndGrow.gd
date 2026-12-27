@@ -25,9 +25,9 @@ static func make(hud: BattleHUD) -> EndGrow:
 	return r
 
 
-## Three alike to merge, or the next level of a worn piece is paid for.
+## A free slot the bag has a piece for, three alike to merge, or the next level of a worn piece is paid for.
 static func _gear() -> bool:
-	if not GearInfo.merge_groups().is_empty(): return true
+	if not HeroWaits.free_slots().is_empty() or not GearInfo.merge_groups().is_empty(): return true
 	var sm: Node = GearInfo._n("SaveManager")
 	for it: Dictionary in GearInfo._n("InventoryManager").call("get_equipped_items"):
 		if int(it.get("level", 1)) >= GearInfo.max_level(it): continue

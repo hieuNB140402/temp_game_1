@@ -376,6 +376,10 @@ func _treasure_map(tag: String, vp: Vector2, safe: Rect2) -> void:
 	else:
 		var m: TreasureMap = maps[0] as TreasureMap
 		_check(m, safe, "%s battle/treasure map" % tag)
+		for b: Button in m._btns.values():   # the plate of every name fits its button, and no button lies on the next one
+			var cap: Label = b.find_children("*", "Label", true, false)[0] as Label
+			if cap.get_minimum_size().x > b.size.x: fails.append("%s treasure map: %s is wider than its node" % [tag, cap.atr(cap.text)])
+			if m._btns.values().any(func(o: Button) -> bool: return o != b and o.position.y == b.position.y and o.get_rect().intersects(b.get_rect())): fails.append("%s treasure map: two nodes overlap" % tag)
 		var strip: Control = bs.find_child("ExpeditionStrip", true, false) as Control
 		if strip != null and strip.visible and strip.get_global_rect().intersects(Rect2(m.get_global_transform() * m._box.position, m._box.size).grow(10.0)):
 			fails.append("%s treasure map under the expedition strip" % tag)

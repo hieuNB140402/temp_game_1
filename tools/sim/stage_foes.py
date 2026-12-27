@@ -18,6 +18,7 @@ TIDE_ATK = {'4:1': 7.25, '4:2': 7.95, '4:3': 8.65, '4:4': 9.3, '4:5': 9.9}
 REST_ATK = {'4:1': 6.15, '4:2': 6.91, '4:3': 7.31, '4:4': 7.86, '4:5': 8.41}   # what the others hit with in chapter 4
 HP_X = {1: 1.6, 2: 1.4, 3: 1.6, 4: 1.7, 5: 1.6}
 ATK_X = {1: 1.05, 2: 1.25, 3: 1.2, 4: 1.25, 5: 1.22}
+SOFT = 0.72   # the first five stages hit softer (Task 20.189): their normals and finales hold it in the file, `guard` does not, so the modes keep their elites
 if os.environ.get('HPX'): HP_X = {c: float(os.environ['HPX']) for c in HP_X}
 if os.environ.get('ATKX'): ATK_X = {c: float(os.environ['ATKX']) for c in ATK_X}
 EASE = {'2:5': (0.6, 0.85), '4:5': (0.6, 0.85)}   # Vaelor before the boss cost more than the drawn elite did: his HP and his blows there
@@ -65,7 +66,7 @@ def main():
                 g = n.get('guard') or {'statScale': n['statScale'], 'hpScale': hp, 'atkScale': atk}
                 b = base['enemy_' + ID[c]]
                 hp = round(g['hpScale'] * RANK_A['hp'] / b['maxHp'] * HP_X[st['chapter']], 2)
-                atk = round(g['atkScale'] * RANK_A['atk'] / b['attack'] * ATK_X[st['chapter']], 2)
+                atk = round(g['atkScale'] * RANK_A['atk'] / b['attack'] * ATK_X[st['chapter']] * (SOFT if st['chapter'] == 1 and st['stage'] <= 5 else 1.0), 2)
                 p = re.sub(r'\n\s*"guard": \{[^}]*\},', '', p, count=1)
                 p = p.replace('"role": "ELITE",', '"role": "ELITE",\n          "guard": %s,' % json.dumps(g), 1)
             if key in EASE and n['role'] == 'ELITE':

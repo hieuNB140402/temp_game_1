@@ -27,11 +27,14 @@ Do not run `apply_combat_solution.py` over the campaign without `early_ramp.py` 
 
 **Since 2026-12-26 (PLAN Task 20.163) the numbers below hold.** The fits above fought single nodes without the stage's rule; `tools/sim/stage_run_sim.gd` plays a whole stage: HP carried from node to node, the
 miasma of chapter 2, the fog of chapter 3, a random Blessing, the campfires, the gear a player of 60 minutes a day really has. With the old numbers a casual hand (sigma 130) won 2-1 20% of the time and 2-5 never, 3-1 right after it 31%.
-- Enemies of 1-1 to 2-5 hit 15 to 42% softer; from 1-4 on they have 5 to 32% less HP; layers unchanged. The miasma takes 3% of Max HP a turn (was 5%).
+- Enemies of 1-1 to 2-5 hit 15 to 42% softer; from 1-4 on they have 5 to 32% less HP; layers unchanged. The miasma took 3% of Max HP a turn (was 5%), since Task 20.189 2%.
 - Runs won, before > after: sigma 90: 2-1 90 > 100%, 2-5 63 > 99%; sigma 130: 1-8 63 > 100%, 2-1 20 > 85%, 2-3 12 > 71%, 2-5 0 > 39%; sigma 180: 1-5 27 > 79%, 1-10 3 > 72%, chapter 2 0 to 15%.
 - `test_balance` lets the enemies of chapters 1 and 2 need up to 2.4 times the attacks of the target: they are softer on purpose.
 - Side effects at sigma 90 (6 to 20 runs each): Treasure tier 2 17 > 75%, Hard Bounty at 1-10 45 > 90%, Abyss floor 8 > 9.
 - Two near immortal things: the Crimson Chalice heals once a turn, not once a Bleed (Valeria at 5-5, sigma 100: 100 > 83%, 37% without it); the Shield of Raise the Bulwark lasts until the next turn, not two (Aldric at 3-5: sigma 95 100 > 97%, sigma 130 100 > 5%).
+- **Task 20.189 (2026-12-27), after the contact rule (20.167) and first-win pay (20.181):** enemies of 1-1 to 1-5 hit 28% softer (atkScale x 0.72; HP and layers as before; `SOFT` in `stage_foes.py`), their finales keep the old numbers
+  as `guard` for the modes. The miasma takes 2% of Max HP a turn and any Parry gives 2% back (a Perfect 5% in all, as before): at 3% it alone was the wall for a slow hand, whose fights last twice as long. Aldric, gear of a player of 60 minutes a day, runs won before > after
+  (s = sloppy): 1-1 180s 37 > 80%, 1-2 180s 60 > 77%, 1-3 130s 60 > 90%, 180s 3 > 40%, 1-4 180s 20 > 73%, 1-5 130s 43 > 87%, 180s 7 > 17%; 2-1 130s 3 > 25%, 2-3 130 83 > 100%, 2-5 130 37 > 100%. A sloppy hand still stops at 2-5 until he has better gear.
 - The fog of chapter 3 was not changed: how much it spoils a real player's timing is not known.
 `early_ramp.py` writes the numbers of 2026-12-23 and stops unless it is given `--old`.
 

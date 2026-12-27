@@ -97,6 +97,7 @@ func _changes(fsm: BattleFSM) -> bool:
 		change["on"] = true
 		fsm._autoload("EventBus").emit_signal("enemy_form_changing", str(change["clip"]))
 	if fsm._state_elapsed_ms < CHANGE_BEAT_MS + int(change["ms"]): return true
+	FxWarm.changed(str(fsm.enemy_data.get("id", "")), str(change["clip"]))
 	change = {}
 	fsm._state_elapsed_ms = 0
 	return true

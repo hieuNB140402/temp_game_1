@@ -184,7 +184,7 @@ static func _beat(host: Node, d: Dictionary, ctx: Dictionary = {}) -> bool:
 static func _dim(arena: Node, a: Array) -> Polygon2D:
 	if arena == null or not is_instance_valid(arena): return null
 	var sheet := Polygon2D.new()
-	sheet.polygon = PackedVector2Array([Vector2(-800, -800), Vector2(1900, -800), Vector2(1900, 2800), Vector2(-800, 2800)])
+	sheet.polygon = PackedVector2Array([Vector2(-800, -800), Vector2(2700, -800), Vector2(2700, 2800), Vector2(-800, 2800)])
 	sheet.color = Color(Color(str(a[4])) if a.size() > 4 else Color.BLACK, 0.0)
 	sheet.name = "Dim"
 	arena.add_child(sheet, true)

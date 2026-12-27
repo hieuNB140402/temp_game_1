@@ -71,6 +71,13 @@ func _way() -> void:
 	ok(Loc.is_vi() and str(sm.get("data")["settings"]["language"]) == "vi", "in Vietnamese")
 	ok(_step() == "NIGHT", "the step is saved")
 	Loc.set_language("en")
+	# the phone's Back asks the same (the whole tree is locked while it goes round), two in a row ask once
+	for i: int in range(2): root.propagate_notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	for i: int in range(20): await process_frame
+	ok(_story().board != null and _story().board.is_inside_tree() and _story().find_children("*", "StoryBoard", true, false).size() == 1, "Back asks, on the screen, once")
+	if _story().board != null and _story().board.is_inside_tree(): await _tap(_mid(_story().board.buttons[0]))
+	for i: int in range(5): await process_frame
+	ok(_story().board == null and _story().scene != null and _story().scene.is_processing(), "... and KEEP WATCHING goes on")
 	# SKIP asks, and the scene waits
 	for i: int in range(40): await process_frame
 	var c: Cutscene = _story().scene

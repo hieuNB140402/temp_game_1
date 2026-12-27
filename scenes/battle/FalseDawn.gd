@@ -4,8 +4,8 @@ extends ColorRect
 ## One sheet behind the two fighters, drawn by dawn_light.gdshader; it goes out by itself if the enemy's turn ends before the night comes back.
 
 const DAY: Shader = preload("res://assets/shaders/dawn_light.gdshader")
-const FIELD: Rect2 = Rect2(-650.0, -350.0, 2382.24, 1588.16)   # 480 x 320 of the hero's pixels
 const PX: float = 4.963
+const FROM: Vector2 = Vector2(-650.0, -350.0)                   # its corner in the arena; it reaches the far side of any screen (lay)
 const SUN: Vector2 = Vector2(57.0, -58.0) * PX                  # from the hero's place (art_src/enemy_auremont/fx/noon.py)
 
 var _hud: BattleHUD
@@ -29,13 +29,22 @@ static func turn(h: BattleHUD, a: Array) -> void:
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	position = FIELD.position; size = FIELD.size
-	var m := ShaderMaterial.new()
-	m.shader = DAY
+	lay(self)
+	var m: ShaderMaterial = material as ShaderMaterial
 	m.set_shader_parameter("level", 0.0)
-	material = m
 	var hero: UnitActor = _hud.hero_actor
 	m.set_shader_parameter("sun", (hero.global_position + hero._home_pos - hero.position + SUN - global_position) / PX)
+
+
+## Lays the daylight over all the arena, in whole pixels of the hero's (KingReveal and KingDawn use it too): a long phone shows more floor, a square screen more to the right.
+static func lay(day: ColorRect) -> void:
+	var seen: Vector2 = (Engine.get_main_loop() as SceneTree).root.get_visible_rect().size
+	var cells: Vector2 = ((seen - FROM) / PX).ceil().max(Vector2(480.0, 320.0))
+	day.position = FROM; day.size = cells * PX
+	var m := ShaderMaterial.new()
+	m.shader = DAY
+	m.set_shader_parameter("cells", cells)
+	day.material = m
 
 
 func _go(to: float, sec: float) -> void:

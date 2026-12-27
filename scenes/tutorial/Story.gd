@@ -73,6 +73,7 @@ func _show(id: String, then: String) -> void:
 
 ## SKIP asks once: this scene, or all of the tutorial (the last scene is its end).
 func _ask(id: String) -> void:
+	if board != null or scene == null: return
 	scene.hold(true)
 	board = StoryBoard.new()
 	add_child(board)
@@ -87,4 +88,4 @@ func _ask(id: String) -> void:
 
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_WM_GO_BACK_REQUEST and scene != null and board == null: scene.skip_pressed.emit()
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST and scene != null: _ask.call_deferred(_scene_id())   # not now: the tree takes no new child while a notification goes round

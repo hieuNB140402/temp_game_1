@@ -7,6 +7,10 @@ const SCHEMA_VERSION: int = 2
 const SECONDS_PER_DAY: int = 86400
 const _SALT_KEY: String = "BP_DF_2026_AES_KEY_V1_9f8e7d"
 
+## BattleFSM.State.BATTLE_VICTORY and BATTLE_DEFEAT, as numbers: an autoload must not name a battle class (Task 20.115). test_torches holds them to it.
+const BATTLE_WON: int = 9
+const BATTLE_LOST: int = 10
+
 var save_path: String = DEFAULT_SAVE_PATH
 var data: Dictionary = {}
 var _is_loaded: bool = false
@@ -15,6 +19,9 @@ var _last_tamper_detected: bool = false
 
 func _ready() -> void:
 	_ensure_loaded()
+	Torches.give_back()   # the game was closed in the first fight of a run
+	EventBus.battle_state_changed.connect(func(s: int) -> void: if s == BATTLE_WON or s == BATTLE_LOST: Torches.settle())
+	EventBus.home_entered.connect(Torches.settle)
 	FrameRate.apply(data)   # the player's 30 / 60 fps cap (settings.fps)
 	Loc.set_language(Loc.saved(data))   # settings.language ("en" or "vi"), before any screen is built
 

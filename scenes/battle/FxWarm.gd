@@ -48,6 +48,15 @@ static func came_in(id: String, foe: bool) -> void:
 	FxFlip.forget(_entrance(id).filter(func(s: String) -> bool: return not used.has(s)))
 
 
+## He has taken his second form (Syzareth): what only that scene threw into the arena goes. Fought again, it is read again with enemy().
+static func changed(id: String, clip: String) -> void:
+	var anims: Dictionary = RigFile.read("res://assets/sprites/units/%s/rig/rig.json" % id).get("anims", {}) as Dictionary
+	var kept: Dictionary = _named(_enemy_data(id).get("attacks", []))
+	for n: String in anims:
+		if n != clip: kept.merge(_named((anims[n] as Dictionary).get("arena", [])))
+	FxFlip.forget(_named((anims.get(clip, {}) as Dictionary).get("arena", [])).keys().filter(func(s: Variant) -> bool: return not kept.has(s)))
+
+
 ## The sheets a skill names itself (the gates of hell and their hands, the bursts of Karma Fire, the scar of the ultimate).
 static func _sheets_in(v: Variant, ids: Array[String]) -> void:
 	if v is String:

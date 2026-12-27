@@ -72,6 +72,7 @@ func _initialize() -> void:
 	test_turns()
 	test_phase()
 	await test_forms()
+	await test_let_go()
 	await test_practice()
 	if fsm != null: fsm.queue_free()
 	await process_frame
@@ -247,6 +248,42 @@ func test_forms() -> void:
 	var wrong: Array = (data["parts"] as Array).filter(func(p: Variant) -> bool: return not rig.sprite(str((p as Dictionary)["name"])).texture.resource_path.contains("twin"))
 	chk("then all of him, each part once", wrong.is_empty() and RigForm.worn(rig) == "twin")
 	rig.queue_free()
+
+
+## The sheets only his first form uses, and those of the change itself, leave the memory with the change (15 MB); in practice he turns back, so there they stay.
+func test_let_go() -> void:
+	var em: Node = root.get_node("ExpeditionManager")
+	var was: String = str(em.get("mode"))
+	for real: bool in [true, false]:
+		em.set("mode", "STAGE" if real else "PRACTICE")
+		var rv := RigView.new()
+		root.add_child(rv)
+		var rig := CutoutRig.new()
+		rv.add_child(rig); rig.load_rig(RIG)
+		var loops := EnemyRigLoops.new()
+		rig.add_child(loops); loops.setup(rig)
+		var own: Array = (rig.meta["loops"] as Array).filter(func(l: Variant) -> bool: return (l as Dictionary).get("form", "*") == "").map(func(l: Variant) -> String: return str((l as Dictionary)["sheet"]))
+		chk("the sheets of the first form are in memory", own.size() == 6 and own.all(func(i: Variant) -> bool: return FxFlip._cache.has(i)))
+		loops.apply({"splash": 1.0})
+		RigForm.wear(rig, "twin")
+		loops.apply({"splash": 1.0})
+		chk("one that still plays is not taken away", own.all(func(i: Variant) -> bool: return FxFlip._cache.has(i)))
+		for l: Array in loops._loops: (l[1] as AnimatedSprite2D).hide()
+		loops.apply({})
+		chk("%s: they %s" % [em.get("mode"), "are let go" if real else "stay"], own.all(func(i: Variant) -> bool: return FxFlip._cache.has(i) != real))
+		if not real:
+			RigForm.wear(rig, "total")
+			loops.apply({}); loops.apply({"splash": 1.0})
+			chk("back in the first form its own sheet plays, not the other's", loops._loops.filter(func(l: Array) -> bool: return (l[1] as AnimatedSprite2D).visible).map(func(l: Array) -> String: return str(l[5]).get_file()) == ["splash_total"])
+		rv.queue_free()
+		await process_frame
+	em.set("mode", was)
+	var arena: Array = FxWarm._named(((_json(RIG)["anims"] as Dictionary)["awaken"] as Dictionary)["arena"]).keys()
+	for i: Variant in arena: FxFlip.frames(str(i))
+	FxWarm.changed(ID, "awaken")
+	var left: Array = arena.filter(func(i: Variant) -> bool: return FxFlip._cache.has(i))
+	var used: String = JSON.stringify(_json("res://data/enemies.json")) + JSON.stringify((_json(RIG)["anims"] as Dictionary)["defeated"]) + JSON.stringify((_json(RIG)["anims"] as Dictionary)["enter"])
+	chk("of the change's own sheets only those another move uses stay %s" % str(left), left.size() < arena.size() and left.all(func(i: Variant) -> bool: return used.contains(str(i))))
 
 
 ## In practice nothing takes him to his second form, so each attack comes in the form that has it.

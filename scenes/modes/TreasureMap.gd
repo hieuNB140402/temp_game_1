@@ -149,7 +149,7 @@ func _layout() -> void:
 			_at[str(d["id"])] = c
 			var b: Button = _btns.get(str(d["id"])) as Button
 			var hs: float = _hs(str(d["type"]))
-			if b != null: b.size = Vector2(170.0, 2.0 * hs + 44.0); b.position = c - Vector2(85.0, hs + 8.0)   # the plate, the caption under it
+			if b != null: b.size = Vector2(194.0, 2.0 * hs + 44.0); b.position = c - Vector2(97.0, hs + 8.0)   # the plate, the caption under it
 	_way = _ways(); _lit.clear()
 	for id: Variant in _at:
 		if _light(str(id)) in ["lit", "here"]: _lit.append([_at[id], _room(str(id)), _light(str(id))])
