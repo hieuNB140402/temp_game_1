@@ -22,7 +22,7 @@ var _tally: BattleTally   # counts what the ARCHIVE's achievements and records n
 var _entered: bool = false   # a node was fought this run: the next enemy walks in
 var _board: EventBoard   # the events of a run: the merchant, the altar, the cursed chest, the Abyss's milestone
 
-var _rules_btn: Button   # the scroll on the top band: the rules of this run, to read again at any time
+var _rules_btn := RulesButton.new()   # the scroll beside the Perfect bar's "?": the rules of this run, to read again at any time
 var _blessing_choices: Array[Dictionary] = []
 var _blessing_min_rarity: String = "COMMON"
 var _reroll_used_this_popup: bool = false   # one pick a fight; the reroll ad once a popup
@@ -34,7 +34,7 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var shell: Dictionary = Builder.build_shell(self)
 	_strip_panel = shell["stripPanel"]; _strip_lbl = shell["stripLbl"]; _floor_lbl = shell["floorLbl"]; _bag = shell["bag"]; _rail = shell["rail"]; _chip = shell["chip"]
-	_rules_btn = shell["rules"]; _rules_btn.pressed.connect(func() -> void: RunSheet.open_rules(_hud as BattleHUD, _em()))
+	_rules_btn.pressed.connect(func() -> void: _rules_btn.open(_hud as BattleHUD, _em()))
 	_strip_panel.z_index = 10   # the bag stays bright above the sheet's dim
 	_board = EventBoard.new(); _board.name = "EventBoard"; add_child(_board)
 	_sheet = RewardSheet.new(); _sheet.name = "RewardSheet"; add_child(_sheet)
@@ -49,6 +49,7 @@ func _ready() -> void:
 func _on_defense_resolved(result: String, _damage: int) -> void: TreasureOverlay.on_defense(self, result); BossRushOverlay.on_defense(self, result); SurvivalOverlay.on_defense(self, result)
 
 func setup(hud: CanvasLayer, fsm: BattleFSM) -> void:
+	(hud as BattleHUD).floating_layer.add_child(_rules_btn)   # CombatMechHud places it with the Perfect bar
 	_hud = hud; _fsm = fsm; _sheet.field = hud.get_node_or_null("BottomPanel") as Control; _board.field = _sheet.field
 
 func begin_or_resume_expedition(hero_id: String) -> void:
@@ -61,21 +62,23 @@ func begin_or_resume_expedition(hero_id: String) -> void:
 
 func refresh_strip() -> void:
 	var em: Node = _em()
-	if em == null or not bool(em.get("active_run")) or str(em.get("mode")) in ["PRACTICE", "TUTORIAL"]: _strip_panel.visible = false; return
-	_strip_panel.visible = true; _rules_btn.visible = RunBook.has_rules(em)
+	if em == null or not bool(em.get("active_run")) or str(em.get("mode")) in ["PRACTICE", "TUTORIAL"]: _strip_panel.visible = false; _rules_btn.visible = false; return
+	_strip_panel.visible = true; _rules_btn.show_run(em)
 	_strip_lbl.text = Builder.format_strip_text(em)
 	var fl: String = Builder.format_floor(em)
 	_strip_lbl.add_theme_font_size_override("font_size", 26 if not fl.is_empty() else 28)
 	if not fl.is_empty() and fl != _floor_lbl.text and _floor_lbl.visible: AbyssOverlay.punch(_floor_lbl)   # a new floor: the number kicks
-	_floor_lbl.visible = not fl.is_empty(); _floor_lbl.text = fl
-	_rail.visible = str(em.get("mode")) == "STAGE"; _chip.visible = not _rail.visible
+	var road: Dictionary = ModeRoad.of(em)
+	_rail.visible = not (road["kinds"] as Array).is_empty(); _chip.visible = not str(road["chip"]).is_empty()
+	_floor_lbl.visible = not fl.is_empty() and (not _rail.visible or str(road["chip"]) == "floor"); _floor_lbl.text = fl
+	_strip_lbl.visible = not _rail.visible or str(road["chip"]) == "line"
 	if _rail.visible: _rail.show_run(em)
 	Builder.refresh_bag(_bag, em); HudLayout.fit_run_chip(_strip_panel)
 
 func _enter_current_node() -> void:
 	var em: Node = _em()
 	if em == null or not bool(em.get("active_run")): return
-	refresh_strip()
+	_rail.fresh(); refresh_strip()
 	var node: Dictionary = em.call("get_current_node")
 	var ntype: String = str(node.get("type", "BATTLE"))
 	if ntype == "EVENT": _show_event_modal(false)
@@ -219,9 +222,9 @@ func _show_contract_modal(_role: String) -> void:
 
 func _step_to_next_node() -> void:
 	if _pending_ad.begins_with("blessing_"): _pending_ad = ""   # a late reroll reward must not reopen the cards on the next node
-	var from: int = int(_em().get("node_index"))
+	var from: int = _rail.at
 	_board.dismiss(); _sheet.dismiss(); _rail.held = _rail.visible; _em().call("advance_to_next_node")
-	if _rail.held: NodeStep.play(self, _rail, from, int(_em().get("node_index")))
+	if _rail.held: var road: Dictionary = ModeRoad.of(_em()); NodeStep.play(self, _rail, from, int(road["at"]), str(road["word"]))
 	_enter_current_node()
 	if str(_em().get("mode")) == "ABYSS": AbyssOverlay.announce(self)
 	BossRushOverlay.announce(self); SurvivalOverlay.announce(self)

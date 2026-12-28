@@ -70,5 +70,25 @@ func _initialize() -> void:
 	chk("the small road stands on the next node", rail.at == 1 and not rail.won and not rail.held)
 	await _until(func() -> bool: return not rail.is_processing())
 	chk("and it stops redrawing", not rail.is_processing())
+	# --- the same road in the modes
+	var road: Callable = func() -> Dictionary: return ModeRoad.of(em)
+	em.call("start_bossrush", "NORMAL")
+	chk("a rush: a skull a boss, its hits beside it", (road.call()["kinds"] as Array).size() == (em.get("rush") as BossRushRun).count() and int(road.call()["at"]) == 0 and str(road.call()["chip"]) == "line")
+	em.call("start_abyss", 7); var ab: AbyssRun = em.get("abyss") as AbyssRun
+	for p: Array in [[1, 0], [5, 4], [6, 0], [47, 1]]:
+		ab.floor_num = int(p[0]); chk("Abyss floor %d stands on plate %d of 5" % p, int(road.call()["at"]) == int(p[1]) and (road.call()["kinds"] as Array).size() == 5)
+	chk("... and the stretch to 50 ends with its boss", str((road.call()["kinds"] as Array)[-1]) == AbyssRun.role_of(50))
+	em.call("start_survival", 41); (em.get("survival") as SurvivalRun).wave = 10
+	chk("Survival: wave 10 is the last plate, a boss", int(road.call()["at"]) == 4 and str((road.call()["kinds"] as Array)[4]) == "BOSS")
+	em.call("start_trial", 8)
+	chk("the Trial Tower: floor 8 is the third of 6 to 10", int(road.call()["at"]) == 2 and str(road.call()["chip"]) == "floor")
+	em.call("start_bounty", 0)
+	chk("a bounty is one fight: no road", (road.call()["kinds"] as Array).is_empty())
+	em.call("start_treasure", 1, 7); var tr: TreasureRun = em.get("treasure") as TreasureRun
+	chk("a Treasure map: from the gate to the keeper, the rest unknown", str((road.call()["kinds"] as Array)[0]) == "START" and str((road.call()["kinds"] as Array)[-1]) == "BOSS" and (road.call()["kinds"] as Array).count("UNKNOWN") == tr.rows().size() - 2)
+	tr.goto(tr.choices()[0])
+	chk("... a row walked shows its picture", int(road.call()["at"]) == 1 and str((road.call()["kinds"] as Array)[1]) != "UNKNOWN")
+	for k: String in road.call()["kinds"] as Array: chk("... %s can be drawn" % k, RunRail.ICONS.has(k) or RunRail.SIGNS.has(k) or k == "UNKNOWN")
+	em.set("active_run", false)
 	print("RAILTEST pass=%d fail=%d" % [checks - fails, fails])
 	quit(1 if fails > 0 else 0)

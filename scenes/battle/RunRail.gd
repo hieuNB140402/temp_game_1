@@ -6,7 +6,8 @@ extends Control
 
 signal arrived
 
-const ICONS: Dictionary = {"NORMAL": "swords", "EVENT": "torii", "ELITE": "helmet", "REST": "heart", "BOSS": "skull"}
+const ICONS: Dictionary = {"NORMAL": "swords", "EVENT": "torii", "ELITE": "helmet", "REST": "heart", "BOSS": "skull", "CHEST": "chest", "MERCHANT": "shop", "ALTAR": "drop"}
+const SIGNS: Dictionary = {"START": "gate", "TRAP": "trap"}   # drawn for the Treasure map (TreasureMapArt); UNKNOWN has no picture
 const COLD: Color = Color(0.86, 0.88, 1.0, 0.72)
 const SPENT: Color = Color(1.15, 0.86, 0.52)
 
@@ -36,9 +37,16 @@ func _init() -> void:
 
 
 func show_run(em: Node) -> void:
-	kinds.clear()
-	for n: Variant in em.get("nodes") as Array: kinds.append(kind_of(n as Dictionary))
-	if not held: put(int(em.get("node_index")))
+	var road: Dictionary = ModeRoad.of(em)
+	kinds = road["kinds"]
+	if held or _run != null: return
+	if str(em.get("mode")) == "TREASURE" and int(road["at"]) == at + 1: go(at + 1, 0.5)   # its map lies over the field: the small road burns on by itself
+	else: put(int(road["at"]))
+
+
+## A run or a floor begins again: nothing on it is won yet.
+func fresh() -> void:
+	if not held: won = false
 
 
 func put(i: int, is_won: bool = false) -> void:
@@ -100,7 +108,9 @@ func _draw() -> void:
 	tb.flush(get_canvas_item())
 	for i: int in range(kinds.size()):
 		var s: float = _side(i) * 0.70
-		draw_texture_rect(UiKit.icon(str(ICONS[kinds[i]])), Rect2((spot(float(i)) - Vector2(s, s) * 0.5).round(), Vector2(s, s)), false, Color.WHITE if _is_here(i) else (SPENT if _is_done(i) else COLD))
+		var tone: Color = Color.WHITE if _is_here(i) else (SPENT if _is_done(i) else COLD)
+		if SIGNS.has(kinds[i]): TreasureMapArt.put(self, str(SIGNS[kinds[i]]), spot(float(i)), s * 0.5 / maxf(1.0, TreasureMapArt.half(str(SIGNS[kinds[i]]), 1.0).y), tone)
+		elif ICONS.has(kinds[i]): draw_texture_rect(UiKit.icon(str(ICONS[kinds[i]])), Rect2((spot(float(i)) - Vector2(s, s) * 0.5).round(), Vector2(s, s)), false, tone)
 	if _run != null: _flame(tb, spot(_head))
 	var px: float = maxf(4.0, roundf(side / 14.0))
 	for b: Dictionary in _bits:

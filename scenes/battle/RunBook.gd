@@ -42,8 +42,14 @@ static func sections(em: Node) -> Array[Dictionary]:
 	return out
 
 
-## The button shows only where something rules the fight: a condition, a rule, a Curse or an affix. Blessings alone do not bring it.
-static func has_rules(em: Node) -> bool: return sections(em).any(func(s: Dictionary) -> bool: return str(s["head"]) != "YOUR BLESSINGS")
+## What rules the fight, in one line of names: another one means that there is something new to read. Empty: nothing
+## rules it, and the button does not show (Blessings alone do not bring it).
+static func key(em: Node) -> String:
+	var names: PackedStringArray = []
+	for s: Dictionary in sections(em):
+		if str(s["head"]) != "YOUR BLESSINGS":
+			for r: Dictionary in s["rows"] as Array: names.append(str(r["name"]))
+	return "|".join(names)
 
 
 static func title(em: Node) -> String:

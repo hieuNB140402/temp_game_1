@@ -86,7 +86,7 @@ func _initialize() -> void:
 	for step: Array in [[0, false], [3, true], [4, false], [7, false], [9, true]]:   # its reward in one line, whole, at once
 		chain.show_count(int(step[0]), bool(step[1]))
 		var told: RichTextLabel = chain._next
-		chk("the Perfect bar shows all of \"%s\"" % chain._told, told.get_line_count() == 1 and told.get_content_width() <= told.size.x and told.size.y <= PerfectChainBar.H and told.position.x + told.size.x <= PerfectChainBar.W - 72.0)
+		chk("the Perfect bar shows all of \"%s\"" % chain._told, told.get_line_count() == 1 and told.get_content_width() <= told.size.x and told.size.y <= PerfectChainBar.H and told.position.x + told.size.x <= chain._help.position.x)
 	chain.show_count(0, false)
 	strip.set_process(true)
 	HudLayout.place_banner(hud)

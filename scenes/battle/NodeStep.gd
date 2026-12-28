@@ -9,17 +9,17 @@ const STAY_SECS: float = 0.50
 const OUT_SECS: float = 0.24
 
 
-static func play(host: ExpeditionOverlay, small: RunRail, from: int, to: int) -> NodeStep:
+static func play(host: ExpeditionOverlay, small: RunRail, from: int, to: int, named: String) -> NodeStep:
 	var old: Node = host.get_node_or_null("NodeStep")
 	if old != null: old.name = "OldStep"; old.queue_free()
 	var s := NodeStep.new()
 	s.name = "NodeStep"
 	host.add_child(s)
-	s._show(host, small, from, to)
+	s._show(host, small, from if from <= to else to, to, named)   # a new stretch of the road begins at its first plate
 	return s
 
 
-func _show(host: ExpeditionOverlay, small: RunRail, from: int, to: int) -> void:
+func _show(host: ExpeditionOverlay, small: RunRail, from: int, to: int, named: String) -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	z_index = 5
 	small.held = true
@@ -27,7 +27,7 @@ func _show(host: ExpeditionOverlay, small: RunRail, from: int, to: int) -> void:
 	hud.state_banner_bg.visible = false
 	var n: int = small.kinds.size()
 	var wide: float = minf(minf(host.size.x, 1080.0) - 70.0, 150.0 * float(n) + 40.0)
-	size = Vector2(wide, 256.0)
+	size = Vector2(wide, 256.0 if not named.is_empty() else 158.0)
 	position = Vector2(roundf((host.size.x - wide) * 0.5), hud.state_banner_bg.get_global_rect().position.y + 18.0)
 	pivot_offset = Vector2.ZERO
 	var shade := FadeStrip.new()
@@ -42,7 +42,7 @@ func _show(host: ExpeditionOverlay, small: RunRail, from: int, to: int) -> void:
 	rail.at = from; rail.won = true; rail._head = float(from)
 	var word := Label.new()
 	word.name = "Word"
-	word.text = small.kinds[to]
+	word.text = named
 	UiTokens.style(word, "title", UiTokens.GOLD_LIGHT)
 	word.add_theme_font_size_override("font_size", 50)
 	word.add_theme_color_override("font_outline_color", Color("1a0a05")); word.add_theme_constant_override("outline_size", 12)

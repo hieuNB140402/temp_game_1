@@ -7,7 +7,7 @@ Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
   encryption, safe area). It also says which spec in `docs/ai_specs/` to read for each feature.
 - `.claude/rules/scene-files.md`: before hand-editing `.tscn`, `.tres`, `.uid`, `project.godot` or `export_presets.cfg`.
-- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.199).
+- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.201).
 - `docs/TODO.md`: what is still open, in Vietnamese.
 
 ## Working with the owner
@@ -269,6 +269,9 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
 **The road of a run and the turn plates (PLAN Task 20.109, 2026-12-25):** `RunRail` (the nodes as a progress bar on the top band, stage runs only) and `NodeStep` (the step to the next node); a new node type or role needs its picture in `RunRail.ICONS`. The red "ENEMY TURN" plate fills the FSM's 0.9 s rest.
   PARRY is a solar eclipse and DODGE a lunar one, the same for every hero (`act_parry`, `act_dodge`, drawn by `art_src/ui_icons/make_actions.py`): the owner's choice over pictures of the heroes. Captures: `tools/rig/node_gif.gd`.
 
+**The road in every mode, the rules button (PLAN Task 20.201, 2026-12-28, specs 01 and 09):** `ModeRoad.of(em)` gives `RunRail` its plates in every mode but the Bounty (one fight): a new mode needs a branch there, a new node type its picture in `RunRail.ICONS` or `SIGNS`.
+  The rules of a fight open from `RulesButton`, the twin of the "?" on the Perfect bar; its small dot blinks until it is pressed. That dot is the one exception to "one size" (the owner asked for it). Captures: `tools/rig/mode_road_shot.gd`, `rules_btn_shot.gd`.
+
 **The end of a run (PLAN Task 20.97, 2026-12-25):** `EndScreen` keeps the fight in view and lays the result over the bottom panel, one spec for every ending (title, facts, `EndLoot` tiles, `EndGrow` shortcuts, buttons made with `EndScreen.btn`); `RunEnd` writes the campaign's, each mode overlay its own through `end_run(spec)`.
   What drops is rolled as the screen opens and exactly that is granted (`BattleHUD._drops`): never roll again at CONTINUE. Captures: `tools/rig/end_shot.gd`.
   The loot tiles shrink to the height that is left (Task 20.132): a new row or button there needs a run of `test_end_room`.
@@ -454,7 +457,7 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
   A hero may have his own parry: `heroes.<id>.parry` in `data/audio.json`. A `hitStop` slows the clip but not the effect sheets: one short one at most, on the last blow. `RigSwap` hides a part by `self_modulate.a`, not `visible`.
   Since Task 20.139 (2026-12-25) nothing in his skills is magic: walls, ranks, forge, swords and the giant are his fallen legion, out of the violet ash on his plate (`art_src/hero_aldric/fx/ash.py`: `Body`, `still`, flakes that go home to him). No golden light, sky or sun for him; new sheets go through Althea's `few.py`, then `pack.py`.
 
-**The modes checked, a rules button (PLAN Task 20.39, 2026-12-24):** the scroll on the top band opens `RunSheet` (the rules from `RunBook`; only in fights that have some), a tap on the Perfect bar explains it; both pause the fight. Set a mode dialog's title with `ThemeHelper.fit_title`, never `.text`
+**The modes checked, a rules button (PLAN Task 20.39, 2026-12-24):** the scroll beside the "?" of the Perfect bar (Task 20.201) opens `RunSheet` (the rules from `RunBook`; only in fights that have some), a tap on the Perfect bar explains it; both pause the fight. Set a mode dialog's title with `ThemeHelper.fit_title`, never `.text`
   (spec 09 section 1). The modes' old smooth effects are all redone in pixels: the two Treasure traps, the Burning Floor, the five Survival auras and the Treasure map (Tasks 20.41, 20.42, 20.44, 20.45; `art_src/traps/`, drawn by `TrapFx`, `AffixFx` and `TreasureMapArt`). A sign over an enemy must show what it does (blood, energy running out), small and slow.
 
 **The one red dot (PLAN Task 20.180, 2026-12-26):** whatever waits is marked with `RedDot.on(<button or card>, lit)` and nothing else: a red stone that glitters, one size, lying over the top right corner, no "!" (the owner). Never move or resize it for one screen.

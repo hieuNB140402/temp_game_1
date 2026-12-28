@@ -153,7 +153,12 @@ static func fit_run_chip(strip: Control) -> void:
 		if cc != null and cc.visible and not cc.name in [&"RunChip", &"RunRail"]:
 			others += cc.get_combined_minimum_size().x + sep
 	var rail: RunRail = row.get_node_or_null("RunRail") as RunRail
-	if rail != null and rail.visible:
+	var line: Control = (lbl.get_parent() as Node).get_child(0) as Control
+	if rail != null and rail.visible:   # the mode's number (or its short text) in its own width, the road in what is left
+		var chip: Control = row.get_node("RunChip") as Control
+		if chip.visible:
+			line.visible = false; lbl.custom_minimum_size.x = 0.0; lbl.autowrap_mode = TextServer.AUTOWRAP_OFF; lbl.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
+			others += chip.get_combined_minimum_size().x + sep
 		rail.custom_minimum_size = Vector2(minf((strip.offset_right - strip.offset_left) - others - 4.0, float(rail.kinds.size()) * 84.0), PAUSE_SIZE)
 		rail.side = clampf(rail.custom_minimum_size.x / float(maxi(1, rail.kinds.size())) * 0.86, 40.0, 60.0)
 		return

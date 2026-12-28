@@ -1772,3 +1772,8 @@
   - Owner: "Hãy tạo 3 ngôn ngữ nữa cho game: Nhật bản, hàn quốc, đức". Approved on pictures of 20 screens a language; the drawn PARRY, DODGE and PERFECT stay English (his choice), as does the narrator.
   - 1,781 entries a language (`data/i18n/ja_*`, `ko_*`, `de_*`), two subset fonts (1.6 MB) for Japanese and Korean, only the language in use in memory, the language of the phone offered to a new player. How it works: spec 13.
   - Tools: `tools/i18n/validate_lang.py`, `make_cjk_fonts.py`, `tools/rig/lang_board_shot.gd`. Open: native speakers, the Pixel 3.
+- [x] **Task 20.201: The rules button beside the "?", the story's progress bar in every mode** DONE 2026-12-28
+  - Owner: "Đưa biểu tượng "mô tả chế độ chơi" trên góc phải xuống bên cạnh nút "hỏi chấm" và thêm dấu chấm đỏ nhấp nháy cho nổi bật"; after the first demo: a smaller icon and dot, blinking until it is pressed, the button in balance, and the modes' stage part like the campaign's.
+  - `RulesButton` (the face of the "?", under the pause button's right edge; the "?" moves there where nothing rules the fight), `RedDot.blink`; the dot comes back when the rules change (`RunBook.key`).
+  - `ModeRoad` feeds `RunRail` and `NodeStep` in the Boss Rush, Abyss, Survival, Trial Tower and Treasure Hunt; a bounty is one fight and keeps its conditions. The next milestone and the record of the Abyss and Survival are in the rules sheet. No number changed.
+  - DoD: approved on pictures and a GIF; on a copy the suites of the seven modes, `test_battle_hud`, `test_run_rail` (99), `test_fight_answers`, `test_end_room`, `test_tutorial`, `test_button_roles`, `test_layout` on six shapes, and a bot with 0 errors, 0 violations, 0 orphans. Not seen on a phone.

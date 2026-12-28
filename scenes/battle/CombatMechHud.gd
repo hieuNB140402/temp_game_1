@@ -171,6 +171,8 @@ func _build_chain() -> void:
 ## Under the hero's feet, on the top edge of the bottom panel, in line with the AP row.
 func _place_chain() -> void:
 	_chain.position = Vector2(hud.ap_orbs_row.get_global_rect().position.x, (hud.get_node("BottomPanel") as Control).get_global_rect().position.y - PerfectChainBar.H - 6.0).round()
+	var rules: RulesButton = hud.floating_layer.get_node_or_null("RulesBtn") as RulesButton
+	if rules != null: rules.place(_chain)
 
 
 func _milestone_ats() -> Array[int]:

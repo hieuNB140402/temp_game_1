@@ -10,6 +10,10 @@ const PX: float = 3.0
 const H: float = 48.0
 const TAP_H: float = 92.0
 const W: float = 940.0
+const SIGNS_END: float = 1020.0     # where the last sign ends: under the pause button's right edge
+const SIGN: Vector2 = Vector2(68.0, 62.0)   # the "?" and the RulesButton's face
+const SIGN_Y: float = -6.0
+const SIGN_GAP: float = 12.0
 const FIRST: float = 214.0     # the centre of the first stone
 const STEP: float = 30.0
 const BAND: Color = Color(0.03, 0.03, 0.05, 0.72)
@@ -21,6 +25,7 @@ var milestones: Array[int] = []
 var pips: int = 9
 var count: int = 0
 var _flash: float = 0.0        # 1 as the newest stone lights, back to 0
+var _help: Label
 var _word: Label
 var _num: Label
 var _next: RichTextLabel       # "At 3: next hit +20%"
@@ -36,19 +41,28 @@ func _init() -> void:
 	_word.text = "PERFECT"
 	_num = _label("number", UiTokens.TEXT, 138.0)
 	_num.add_theme_font_size_override("font_size", 46)
-	var help := Label.new()   # a sign, not a button: the whole bar takes the tap
-	help.name = "PerfectHelp"
-	help.text = "?"
-	help.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; help.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	help.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	help.add_theme_stylebox_override("normal", ButtonKit.box("secondary"))
-	help.add_theme_font_size_override("font_size", 32)
-	add_child(help)
-	help.position = Vector2(W - 72.0, -6.0); help.size = Vector2(64.0, H + 12.0)
+	_help = Label.new()   # a sign, not a button: the whole bar takes the tap
+	_help.name = "PerfectHelp"
+	_help.text = "?"
+	_help.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; _help.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_help.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_help.add_theme_stylebox_override("normal", ButtonKit.box("secondary"))
+	_help.add_theme_font_size_override("font_size", 32)
+	add_child(_help)
+	_help.size = SIGN
+	make_room(false)
+
+
+## The "?" is the last sign on the bar, or stands before the RulesButton.
+func make_room(rules: bool) -> void:
+	var x: float = SIGNS_END - SIGN.x - ((SIGN.x + SIGN_GAP) if rules else 0.0)
+	if is_equal_approx(_help.position.x, x): return
+	_help.position = Vector2(x, SIGN_Y)
+	if _next != null: _told = ""; _tell(count, false)   # its line has another width now
 
 
 ## A finger needs more than the band's 48 px: it takes taps up to TAP_H above its lower edge.
-func _has_point(at: Vector2) -> bool: return Rect2(-44.0, H - TAP_H, W + 44.0, TAP_H).has_point(at)
+func _has_point(at: Vector2) -> bool: return Rect2(-44.0, H - TAP_H, _help.position.x + SIGN.x + 44.0, TAP_H).has_point(at)
 
 
 func _gui_input(event: InputEvent) -> void:
@@ -71,7 +85,7 @@ func _tell(n: int, paid: bool) -> void:
 	_next.fit_content = false; _next.autowrap_mode = TextServer.AUTOWRAP_OFF   # one line: wrapped before it has its width, it broke after every letter ("At")
 	_next.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_next)
-	_next.position = Vector2(FIRST + STEP * float(pips - 1) + 34.0, 6.0); _next.size = Vector2(W - 80.0 - _next.position.x, H - 8.0)
+	_next.position = Vector2(FIRST + STEP * float(pips - 1) + 34.0, 6.0); _next.size = Vector2(minf(W, _help.position.x) - 8.0 - _next.position.x, H - 8.0)
 	for fs: int in range(26, 17, -1):   # a longer text gets a smaller face, never a cut
 		_next.add_theme_font_size_override("normal_font_size", fs); _next.add_theme_font_size_override("bold_font_size", fs + 1)
 		if _next.get_content_width() <= _next.size.x: break

@@ -138,7 +138,7 @@ func test_rules() -> void:
 	fsm.queue_free()
 	em.call("start_bossrush", "NORMAL")
 	chk("a rush: its mode, three nodes, a Second Wind", str(em.get("mode")) == "BOSSRUSH" and (em.get("nodes") as Array).size() == 3 and not bool(em.get("second_wind_used")))
-	chk("the big label and the strip", ExpeditionModalBuilder.format_floor(em) == "BOSS 1/3" and ExpeditionModalBuilder.format_strip_text(em) == "BOSS RUSH  •  0 HITS")
+	chk("the big label and the strip", ExpeditionModalBuilder.format_floor(em) == "BOSS 1/3" and ExpeditionModalBuilder.format_strip_text(em) == "0 HITS")
 	var fin: Dictionary = (em.get("nodes") as Array)[2] as Dictionary
 	var f2 := BattleFSM.new(); f2.auto_process = false; root.add_child(f2)
 	f2.start_expedition_node("hero_hellfire_samurai", em.get("stage_data"), fin, em.call("run_effects"), {}, false)
@@ -257,7 +257,8 @@ func test_cursed_words() -> void:
 	var calls: Array = ov.get_children().filter(func(c: Node) -> bool: return c.has_meta(&"toast"))
 	chk("one call, three lines at most", calls.size() == 1 and _texts(calls[0] as Node).strip_edges().split("\n").size() <= 3)
 	var hud: BattleHUD = ov._hud as BattleHUD
-	chk("the scroll button is on the top band", ov._rules_btn.is_visible_in_tree())
+	var help: Rect2 = (hud.find_child("PerfectHelp", true, false) as Control).get_global_rect(); var scroll: Rect2 = (ov._rules_btn.get_node("Face") as Control).get_global_rect()
+	chk("the scroll button stands beside the Perfect bar's ?, its red dot lit (%s, %s, %s)" % [help, scroll, ov._rules_btn._dot.visible], ov._rules_btn.is_visible_in_tree() and scroll.size == help.size and is_equal_approx(scroll.position.y, help.position.y) and is_equal_approx(scroll.position.x - help.end.x, PerfectChainBar.SIGN_GAP) and ov._rules_btn._dot.visible)
 	ov._rules_btn.pressed.emit()
 	var sheet: RunSheet = hud.get_node_or_null("RunSheet") as RunSheet
 	chk("it opens the rules, the fight waits", sheet != null and paused)
@@ -266,6 +267,10 @@ func test_cursed_words() -> void:
 	chk("leaving the app while reading keeps the sheet, no pause menu on it", paused and hud.get_node_or_null("RunSheet") == sheet and not (hud.find_child("PauseMenu", true, false) as PauseMenu)._overlay.visible)
 	(hud.find_child("PauseMenu", true, false) as PauseMenu)._back()
 	chk("Back closes it and the fight goes on, no pause menu", hud.get_node_or_null("RunSheet") == null and not paused and not (hud.find_child("PauseMenu", true, false) as PauseMenu)._overlay.visible)
+	ov.refresh_strip()
+	chk("the rules were read: the dot is out", not ov._rules_btn._dot.visible)
+	ov._rules_btn._key = ""; ov._rules_btn._read = "other rules"; ov.refresh_strip()
+	chk("... and lit again when they change", ov._rules_btn._dot.visible)
 	var bar: PerfectChainBar = hud.find_children("*", "PerfectChainBar", true, false)[0] as PerfectChainBar
 	bar.show_count(0, false); var t0: String = bar._told
 	bar.show_count(3, false); var t3: String = bar._told

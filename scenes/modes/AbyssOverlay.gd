@@ -135,7 +135,8 @@ static func toast(ov: ExpeditionOverlay, title: String, body: String, col: Color
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)   # across the overlay, whatever its width: the lines centre themselves
 	box.offset_left = 60.0; box.offset_right = -60.0
-	box.offset_top = ov.size.y * 0.30
+	var step: Control = ov.get_node_or_null("NodeStep") as Control   # the road to this node is on show: the call stands under it
+	box.offset_top = maxf(ov.size.y * 0.30, step.position.y + step.size.y + 40.0 if step != null else 0.0)
 	box.z_index = 20
 	box.set_meta(&"toast", true)
 	for t: Array in [[title, "heading", col], [body, "small", Color("efe6d2")]]:

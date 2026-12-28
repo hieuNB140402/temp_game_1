@@ -3,6 +3,7 @@
 Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đến 15.7, 16.1, 16.2 đang làm). Việc phát hành chi tiết nằm ở
 `docs/release_checklist_android.md`. Ở đây chỉ gom những việc còn dở, theo thứ tự nên làm.
 
+- [ ] Trên điện thoại: nút luật cạnh nút "?" (Task 20.201) có dễ bấm không, có bấm nhầm giữa hai nút không; thanh chặng của Kho Báu (9 ô) có đủ to để nhìn không.
 - [ ] Trên điện thoại: xem các tên mới (Task 20.197) có dễ đọc không, nhất là tên đòn của địch giữa trận (Vặn Chìa, Không Trả Lời, Mặt Trời Than).
 - [ ] Trên điện thoại: luật đỡ và né mới (Task 20.196): đỡ các đòn cuối vừa thành đỡ được (Malvok, Vaelor, Kẻ Gọi Triều Đen, Kỵ Sĩ Nhật Thực, Azkarn) xem có vừa tay không; xem Samurai và Valeria ở 4-5 có khó quá không; chơi lại bài dạy né.
 - [ ] Trên điện thoại: xem số tài nguyên rút gọn (1,2K, 1,2M; Task 20.193) có dễ đọc không, nhất là giá làm tròn lên trên các nút mua.

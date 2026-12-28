@@ -147,8 +147,7 @@ static func _start(ov: ExpeditionOverlay, variant: String) -> void:
 static func strip_text(em: Node) -> String:
 	var r: BossRushRun = em.get("rush") as BossRushRun
 	if r == null: return ""
-	var cur: String = Loc.t("CURSED x%d") % r.curses.size() if not r.curses.is_empty() else Loc.up(str(BossRushRun.variant_def(r.variant).get("name", "")))
-	return "%s  •  %s" % [cur, Loc.n("%d HIT", "%d HITS", r.hits)]
+	return Loc.n("%d HIT", "%d HITS", r.hits)   # beside the road; its Curses are icons under the hero's HP bar
 
 
 static func floor_text(em: Node) -> String:

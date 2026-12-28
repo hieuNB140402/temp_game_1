@@ -1,6 +1,6 @@
 class_name RunSheet
 extends ColorRect
-## A stone sheet to read in the middle of a fight, which waits meanwhile (the tree is paused): the rules of the run (the scroll button on the top band, RunBook)
+## A stone sheet to read in the middle of a fight, which waits meanwhile (the tree is paused): the rules of the run (the scroll beside the Perfect bar's "?", RunBook)
 ## or what the Perfect counter gives (a tap on it). X, a tap outside or Android's back closes it.
 
 const ThemeHelper = preload("res://scenes/battle/BattleThemeHelper.gd")
@@ -17,6 +17,7 @@ static func open_rules(hud: BattleHUD, em: Node) -> void:
 	var s: RunSheet = _open(hud, RunBook.title(em))
 	if s == null: return
 	if not RunBook.aim(em).is_empty(): s._list.add_child(SkillText.label(RunBook.aim(em), BODY_FS))
+	if str(em.get("mode")) in ["ABYSS", "SURVIVAL"]: s._list.add_child(SkillText.label("[b]%s[/b]" % ExpeditionOverlay.Builder.format_strip_text(em), BODY_FS))   # the next milestone, the record
 	for sec: Dictionary in RunBook.sections(em):
 		s._head(str(sec["head"]))
 		for r: Dictionary in sec["rows"] as Array: s._row(UiKit.icon(str(r["art"])), str(r["name"]), str(r["desc"]), r["col"] as Color)

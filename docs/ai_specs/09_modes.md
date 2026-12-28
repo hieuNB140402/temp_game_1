@@ -46,8 +46,9 @@ paid; a missing key is 1.0). Keys, Hell Ember, Relics and gear are untouched. Se
 
 ### Screens the modes share (Task 20.39)
 
-- **The rules, to read again:** the scroll button at the left end of the top band (`ExpeditionModalBuilder` `RulesBtn`, the pause button's size) opens `RunSheet.open_rules` (X in the corner): the mode's aim, then `RunBook.sections`
-  (a bounty's conditions, a wave's affixes, the rules, Curses, mutator and pact, the Blessings held). It shows only where something rules the fight (`RunBook.has_rules`); Blessings alone do not bring it. A new mode needs its aim and title in `RunBook`.
+- **The rules, to read again:** the scroll at the right end of the Perfect bar (`RulesButton`, the same face as the "?" beside it, 96 to touch; Task 20.201) opens `RunSheet.open_rules` (X in the corner): the mode's aim, then `RunBook.sections`
+  (a bounty's conditions, a wave's affixes, the rules, Curses, mutator and pact, the Blessings held). It shows only where something rules the fight (`RunBook.key`); Blessings alone do not bring it, and without it the "?" moves to the right end. Its red dot (0.6 of the game's) blinks until it is pressed, and again when the rules change.
+  In the Abyss and in Survival the sheet also tells the next milestone and the record. A new mode needs its aim and title in `RunBook`.
 - A dialog's title goes through `ThemeHelper.fit_title(ov._title_lbl, text, ExpeditionOverlay.TITLE_W)`, never `.text`: a long one would push the card off the screen.
 - `AbyssOverlay.toast` shows one call at a time, and an opening dialog clears it. `RewardSheet` gives two cards half the row each.
 - A fight that stops on its own (a broken bounty) calls `TurnPlate.stop()`: no plate and no skills until the next `BATTLE_INIT`.

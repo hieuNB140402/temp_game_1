@@ -39,6 +39,13 @@ static func on(parent: Control, lit: bool) -> RedDot:
 	return d
 
 
+## It goes out and comes back, about once a second, where it must be seen in the middle of a fight. Its place and size stay.
+func blink() -> void:
+	var t: Tween = create_tween().set_loops()
+	t.tween_property(self, "modulate:a", 0.1, 0.3).set_trans(Tween.TRANS_SINE).set_delay(0.4)
+	t.tween_property(self, "modulate:a", 1.0, 0.25).set_trans(Tween.TRANS_SINE)
+
+
 ## A scroll cuts what leaves it: this holds one that is OVER larger at the top and the right, its page where it was, so that the dots show whole.
 static func room(scroll: ScrollContainer) -> MarginContainer:
 	var m := MarginContainer.new()
