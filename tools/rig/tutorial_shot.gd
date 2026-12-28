@@ -32,4 +32,5 @@ func g_fight() -> void:
 		held = held + 1 if coach.veil.visible else 0
 		if held < hand: continue
 		held = 0
+		if s.has("tell"): coach.tell.tap(); continue
 		for b: Button in coach._buttons(str((s["press"] as Array)[0])): b.pressed.emit(); break

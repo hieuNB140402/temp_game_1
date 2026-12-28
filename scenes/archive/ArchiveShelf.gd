@@ -106,21 +106,14 @@ func _hero_likeness(b: Button, id: String, side: Vector2, open: bool) -> Rect2:
 	var hole: Control = ArchivePaper.window(frame)
 	var t := TextureRect.new()
 	t.name = "Foe"
-	var cell: int = HeroCard.ORDER.find(id)
-	if cell >= 0:
-		var part := AtlasTexture.new()
-		part.atlas = load(HeroCard.SHEET) as Texture2D
-		var room: Vector2 = view.size - Vector2(16.0, 16.0)
-		var tall: float = floorf(HeroCard.CELL.x * room.y / room.x)
-		part.region = Rect2(HeroCard.CELL.x * float(cell), floorf((HeroCard.CELL.y - tall) * 0.4), HeroCard.CELL.x, tall)
-		t.texture = part
-	else: t.texture = ArchiveArt.portrait_tex("HEROES", id)
-	UiKit.crisp(t)
+	t.texture = HeroCard.painting(id, view.size - Vector2(16.0, 16.0))
+	if t.texture == null: t.texture = ArchiveArt.portrait_tex("HEROES", id)
+	t.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	t.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	if not open: t.self_modulate = Color(0.3, 0.3, 0.36)
+	if not open: t.self_modulate = Color(0.42, 0.42, 0.48)
 	hole.add_child(t)
 	return view
 

@@ -124,6 +124,16 @@ func _home(tag: String, vp: Vector2, safe: Rect2) -> void:
 		boost.visible = false
 	for left: int in [0, 3, 5]:   # the board of the Torches: none, some, all
 		Torches.store()["left"] = left
+		for trial_of: String in ["", "hero_althea_cineris"]:   # the hero trial: the offer, then his time, CHOOSE and UNLOCK
+			if not trial_of.is_empty():
+				var mine: String = str(root.get_node("SaveManager").get("data")["roster"]["selectedHeroId"])
+				HeroTrial.start(trial_of); HeroUnlock.select(mine)
+			(sc.get("home_view") as HomeStageView).trial.pressed.emit()
+			for i: int in range(3): await process_frame
+			var tb: HeroTrialBoard = (sc.get("popup_host") as Control).get_node("HeroTrialBoard") as HeroTrialBoard
+			_check(tb, safe, "%s hero trial %s" % [tag, trial_of])
+			tb.visible = false
+		root.get_node("SaveManager").get("data")["roster"]["heroTrial"] = {"heroId": "", "expiresAt": 0}
 		var torches: TorchBoard = TorchBoard.open_on(sc.get("popup_host") as Control)
 		await _wait(15)
 		_check(torches, safe, "%s torches/%d" % [tag, left])

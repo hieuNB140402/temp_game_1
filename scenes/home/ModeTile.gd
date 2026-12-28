@@ -72,8 +72,6 @@ func setup(mode_id: String, icon: String, title: String, desc_text: String = "")
 func _ready() -> void:
 	for state: String in ["normal", "hover", "pressed", "disabled", "hover_pressed"]:   # the thin frame of a card, as on Home and in the ARCHIVE
 		add_theme_stylebox_override(state, get_theme_stylebox("panel", "Card"))
-	button_down.connect(func() -> void: modulate = Color(0.72, 0.72, 0.78))
-	button_up.connect(func() -> void: modulate = Color.WHITE)
 	resized.connect(_fit)
 	_fit()
 

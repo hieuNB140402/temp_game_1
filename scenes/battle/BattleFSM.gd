@@ -58,7 +58,7 @@ var moves: EnemyMoves = EnemyMoves.new()   # the enemy's attack choice, phase op
 var passives: EnemyPassives = EnemyPassives.new()   # the enemy's passives: Serrated Rust, Spined Carapace (data/enemies.json)
 var affixes: EnemyAffixes = EnemyAffixes.new()   # Survival Arena: the enemy's affixes (none elsewhere)
 var relics: RelicEffects = RelicEffects.new()   # the hero's equipped Relics: stat bonuses through run_fx, battle hooks (data/relics.json)
-var _buffs: Array = []; var _chain: HitChain   # the hero's action as it lands
+var toll := StageToll.new(); var _buffs: Array = []; var _chain: HitChain   # the hero's action as it lands
 var _flags: Dictionary = {"impactDone": false, "hitCue": false, "feintCue": false, "strikeCue": false, "anyParry": false, "reviveGrace": false, "committed": false}
 
 func _process(delta: float) -> void:
@@ -79,7 +79,7 @@ func start_expedition_node(hero_id: String, st_data: Dictionary, node_cfg: Dicti
 	_init_combat(hero_id, st_data, [node_cfg], fx, carry, float(node_cfg.get("atkScale", node_cfg.get("statScale", 1.0))) * maxf(0.1, fx.enemy_atk_mult()), used_revive)
 
 func _init_combat(hero_id: String, st_data: Dictionary, wave_list: Array, fx: RunEffects, carry: Dictionary, atk_sc: float, used_revive: bool) -> void:
-	change_state(State.BATTLE_INIT)
+	toll.clear(); change_state(State.BATTLE_INIT)
 	var loaded: Dictionary = CombatFormula.load_hero_combat_stats(_autoload("DataManager"), _autoload("InventoryManager"), hero_id)
 	relics = RelicEffects.attach(fx)   # before fx.mods(): the Relics' bonuses count in the stats
 	hero_data = SkillEffects.hero_with_loadout(loaded["hero"], hero_id); player_stats = CombatFormula.apply_blessing_modifiers(loaded["stats"], fx.mods())
@@ -162,7 +162,7 @@ func step_combat(delta_ms: int) -> void:
 	_state_elapsed_ms += delta_ms
 	match current_state:
 		State.PLAYER_ACTION: _step_action_timeline(_active_skill, SkillEffects.land_ms(_active_skill, PLAYER_IMPACT_MS), PLAYER_ACTION_DURATION_MS + SkillEffects.timeline_extra_ms(_active_skill) + int(_active_skill.get("tailMs", 0)))
-		State.TURN_START: moves.rest_over(self)
+		State.TURN_START: toll.step(self); moves.rest_over(self)
 		State.ENEMY_TELEGRAPH:
 			if _state_elapsed_ms >= moves.hold_ms(self): _begin_enemy_hit_resolve()
 		State.ENEMY_HIT_RESOLVE: _process_enemy_hit_timeline()
@@ -175,18 +175,18 @@ func _enter_turn_start() -> void:
 	if is_player_turn: SkillEffects.tick_buffs(player_stats, _buffs); mech.on_player_turn(self)
 	if not bool(_flags.get("reviveGrace", false)): run_fx.fire("turn_start", self, {"player": is_player_turn})   # the turn right after a revive is spared
 	_flags["reviveGrace"] = false
-	if player_hp <= 0 or enemy_hp <= 0: _enter_post_action_check(); return
-	var key: String = "player" if is_player_turn else "enemy"
-	if bool(_stunned[key]) and not is_player_turn:   # a staggered enemy loses its turn; it gets up when the hero's next turn ends (CombatMech)
-		is_player_turn = true; _enter_turn_start(); return
-	if bool(_stunned[key]):
-		_stunned[key] = false; is_player_turn = not is_player_turn; _enter_turn_start(); return
+	if player_hp <= 0 or enemy_hp <= 0: _enter_post_action_check()
+	elif not is_player_turn or not toll.begins(): open_turn()
+
+## The turn itself, once the place has taken its toll (StageToll).
+func open_turn() -> void:
+	if bool(_stunned["enemy"]) and not is_player_turn: is_player_turn = true; _enter_turn_start(); return   # a staggered enemy loses its turn; it gets up when the hero's next turn ends (CombatMech)
+	if bool(_stunned["player"]) and is_player_turn: _stunned["player"] = false; is_player_turn = false; _enter_turn_start(); return
 	if is_player_turn:
 		if mech.hero != null and mech.hero.turn_scene(self): return   # Valeria changes by herself, then acts
 		change_state(State.PLAYER_DECISION)
 		_autoload("EventBus").emit_signal("enemy_intent_updated", str(active_attack.get("intentIcon", "SLASH")), active_attack.get("hits", []).size()); return
-	hit_index = 0; all_hits_parried = true; _flags["anyParry"] = false; _flags["hitCue"] = false; _flags["feintCue"] = false; _flags["strikeCue"] = false
-	_flags["rest"] = true   # a short rest after the hero's turn, then EnemyMoves.rest_over starts the attack
+	hit_index = 0; all_hits_parried = true; _flags["anyParry"] = false; _flags["hitCue"] = false; _flags["feintCue"] = false; _flags["strikeCue"] = false; _flags["rest"] = true   # a short rest after the hero's turn, then EnemyMoves.rest_over starts the attack
 
 func _begin_enemy_hit_resolve() -> void:
 	var over: int = maxi(0, _state_elapsed_ms - moves.hold_ms(self))   # the last frame ran past the hold: the hits keep the clips' clock

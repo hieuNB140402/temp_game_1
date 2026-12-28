@@ -31,8 +31,15 @@ gear day 25, Althea day 34, trees day 40 (Hell Ember only, no ad pays it). The s
 **Correction (2026-12-22):** the table approved on 2026-12-21 (31 days at 90 minutes, 29 with 5 ads) was wrong: `check_done` counted the trees as done two nodes early. Counting every node, the first two
 heroes took 37 days (36 with ads). Every tree is 15% cheaper in Hell Ember since then, which puts the first two heroes at 33 days (31 with ads).
 
-**Skill levels (owner, 2026-12-22)** are on top of "everything", which does not get later: 5 levels, Gold only, `[100, 200, 350, 550]` x the skill's AP (1 AP: 1,200 Gold to level 5; 9 AP: 10,800; all 36 skills, 148 AP: 177,600). At 90 minutes without ads six skills reach level 3 on day 15,
-all of Aldric's tree level 5 on day 37, and all 36 skills on day 50 (41 with 5 ads a day; 67 at 60 minutes, 46 at 120). The gear set still ends on day 30 to 31. The sim buys the cheapest next level it can afford (`skill_levels`, settings `skill_gold`, `skill_patience`, `skill_first`).
+**Skill levels (owner, 2026-12-22; dearer since 2026-12-28, Task 20.212)** are on top of "everything", which does not get later: 5 levels, Gold only, `[100, 450, 1400, 3300]` x the skill's AP (1 AP: 5,250 Gold to level 5; 9 AP: 47,250; all four heroes, 194 AP: 1,018,500).
+The owner wants them slow, a reason to play on; level 2 is cheap for a newcomer. Before it was `[100, 200, 350, 550]`, and all Gold put into six skills had them at level 5 on day 3.
+| Without ads (sim, `tools/sim/skill_pace.py`) | 90 minutes, was > now | 30 minutes, was > now |
+|---|---|---|
+| Six skills at level 5, all Gold into them | day 3 > 12 | day 4 > 15 |
+| Six skills at level 5, gear first | day 28 > 54 | day 40 > 89 |
+| One hero, every skill at level 5 | day 33 > 75 | day 45 > 112 to 119 |
+| All four heroes at level 5 | day 44 > 78 to 80 | day 82 > 118 |
+
 Power: +8% a level. Level 5 on all six skills ends fights about 10% sooner (Samurai 11, Aldric 10, Althea 9; 40 fights a node on 6 stages, `SKLV=5 SKPCT=0.08` with `combat_sim.gd`); no enemy number changed.
 
 ## 2. What the numbers are
@@ -55,8 +62,8 @@ Income per play hour (90 min a day, no ads, one sample): Gold about 9,800 (campa
 | Keys (Shop, `shop.json`) | a normal key is priced as the A chest (1,500 Gold), a special key as the S chest (200 Gems); a bundle of 5 is 10% cheaper per key, a bundle of 10 is 20% cheaper |
 | Samurai | 2,400 Gems |
 | Althea Cineris | 3,600 Gems |
-| Valeria Veyr | 3,600 Gems (owner, 2026-12-23); her tree 640 Hell Ember and 15,180 Gold |
-| Skill trees | Hell Ember x4.675 rounded to 5 (Samurai 640, Aldric 520, Althea 570; 15 to 125 a node), Gold x3 (40,920 for the three). The first skill of the first 3 branches of every hero is free (owner, 2026-12-22); of Aldric the whole branch of Tempo Ram (owner, 2026-12-25: everything about a day sooner) |
+| Valeria Veyr | 3,600 Gems (owner, 2026-12-23); her tree 600 Hell Ember and 14,190 Gold |
+| Skill trees | Hell Ember x4.675 rounded to 5 (Samurai 505, Aldric 520, Althea 490 since Task 20.204; 15 to 125 a node), Gold x3 (35,640 for the three). One whole branch of every hero is free (the first; Aldric that of Tempo Ram) (owner, 2026-12-22); of Aldric the whole branch of Tempo Ram (owner, 2026-12-25: everything about a day sooner) |
 | Relics | drop chances x0.5 (2.5% elite, 5% boss, 17.5% chapter boss); upgrade costs unchanged (30,750 Gold and 495 Stones for all 12 to level 5); drop-only, a duplicate is Hell Ember |
 | Daily login (Task 20.67) | 28 days: 24,500 Gold, 110 Stones, 1,010 Gems (300 of them the day 28 pick), 12 normal and 4 special keys; calendar 1 adds 480 Gems on days 1 to 5; the ad doubles a day. Total days: 7 3 normal keys, 14 5 normal keys, 30 2 special keys, 60 300 Gems, 100 5 special keys, 180 600 Gems, 365 1,000 Gems and an SSS item, then 3 special keys every 100 days |
 | Daily tasks (Task 20.67) | 5 a day; 400 Gold, 8 Hell Ember (5 Stones until Task 20.181), 10 Gems at 20, 40, 80 points |
@@ -117,4 +124,4 @@ Gold a day (90 minutes, no ads) 24,800, now 20,200; Hell Ember 44, now 47 (Abyss
 - The sim assumes a player who uses every ad he is offered and spends Gold on A chests; a player who saves his Gold finishes the gear later.
 - `Temper Blade` (200 Gold, no effect) is still a sink with no effect.
 - The weekly ad tiers count placements (the A-chest ad, the login x2, relief and the free rewards); they are reached in two days at 5 ads a day.
-- Hero avatar art and the SSS icons are still placeholders.
+- The SSS icons are still placeholders.

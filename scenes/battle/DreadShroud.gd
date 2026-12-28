@@ -20,7 +20,9 @@ var side: int = -1:                       # 0 / 1: only that half of him is here
 var ties: Array = []                      # [effect, the point it hangs on]: RigForm.throw
 
 var _rv: RigView
-var _air: ColorRect
+var _air: Sprite2D
+var _air_ink: ShaderMaterial
+var _drip_ink: ShaderMaterial
 var _drip: Sprite2D
 var _t: float = 0.0
 var _now: Dictionary = {"dark": 0.0, "reach": 0.0, "aloft": 0.0, "dawn": 0.0}
@@ -41,27 +43,22 @@ static func attach(rv: RigView) -> void:
 
 
 func _ready() -> void:
-	_air = ColorRect.new()
-	_air.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_air.size = SIZE
+	_air = Sprite2D.new()
+	_air.centered = false
 	_air.position = -FEET
-	var m := ShaderMaterial.new()
-	m.shader = preload("res://assets/shaders/dread_shroud.gdshader")
+	_air_ink = CellPaint.on(_air, preload("res://assets/shaders/dread_shroud.gdshader"), SIZE).ink()
+	var m: ShaderMaterial = _air_ink
 	m.set_shader_parameter("cells", SIZE)
 	m.set_shader_parameter("feet", FEET)
-	_air.material = m
 	add_child(_air)
 	_drip = Sprite2D.new()
-	_drip.texture = _rv.view.texture
 	_drip.centered = false
-	_drip.offset = _rv.view.offset
-	_drip.scale = _rv.view.scale
-	_drip.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	var d := ShaderMaterial.new()
-	d.shader = preload("res://assets/shaders/dread_drip.gdshader")
 	var grid: float = 4.0   # rig px: the cells the numbers of the shader count in
-	d.set_shader_parameter("cells", float(_rv.rig.meta.get("size", 1000)) / grid)
-	_drip.material = d
+	var cells: float = float(_rv.rig.meta.get("size", 1000)) / grid
+	_drip.offset = _rv.view.offset / grid
+	_drip.scale = _rv.view.scale * grid
+	_drip_ink = CellPaint.on(_drip, preload("res://assets/shaders/dread_drip.gdshader"), Vector2(cells, cells), _rv.view.texture).ink()
+	_drip_ink.set_shader_parameter("cells", cells)
 	_rv.add_child(_drip)
 	_rv.move_child(_drip, _rv.view.get_index())
 	_process(0.0)
@@ -155,7 +152,7 @@ func _process(delta: float) -> void:
 	if g.x == 0.0 or g.y == 0.0: return
 	scale = Vector2(CELL / absf(g.x), CELL / absf(g.y))   # its cells stay the arena's, whatever the unit's scale
 	var spec: Dictionary = _rv.rig.meta["shroud"] as Dictionary
-	var m: ShaderMaterial = _air.material as ShaderMaterial
+	var m: ShaderMaterial = _air_ink
 	var at: Vector2 = to_local(_rv.view.to_global(_rv.rig.joint("torso").global_position + _rv.view.offset)) + FEET
 	m.set_shader_parameter("heart", Vector2(at.x, at.y))
 	m.set_shader_parameter("t", _t)
@@ -163,7 +160,7 @@ func _process(delta: float) -> void:
 	m.set_shader_parameter("reach", _now["reach"])
 	m.set_shader_parameter("dawn", _now["dawn"])
 	m.set_shader_parameter("ground", 1.0 - float(_now["aloft"]))
-	var d: ShaderMaterial = _drip.material as ShaderMaterial
+	var d: ShaderMaterial = _drip_ink
 	d.set_shader_parameter("t", _t)
 	d.set_shader_parameter("dark", minf(1.25, float(_now["dark"])))
 	var f: String = RigForm.worn(_rv.rig)

@@ -25,6 +25,7 @@ var _dark: bool = false
 var _tint: Color = Color.WHITE
 var _sky_tw: Tween
 var _wings: VeyrathWings
+var _ready_made: Array[Resource] = []   # the wings' pictures, read as the fight opens
 
 
 static func attach(h: BattleHUD, f: BattleFSM) -> VeyrathNightfallHud:
@@ -36,6 +37,7 @@ static func attach(h: BattleHUD, f: BattleFSM) -> VeyrathNightfallHud:
 	m.name = "VeyrathNightfallHud"
 	m.hud = h
 	m.fsm = f
+	m._ready_made = VeyrathWings.warm()
 	h.add_child(m)
 	var bus: Node = h.get_tree().root.get_node("EventBus")
 	bus.connect("battle_state_changed", m._on_state)

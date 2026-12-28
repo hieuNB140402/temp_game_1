@@ -12,6 +12,7 @@ var dark: float = 0.62
 var holes: Array[Rect2] = []
 var lights: Array[Rect2] = []
 var free: Array[Control] = []
+var framed: bool = false         # nothing to press: the corners stand round what is only shown
 var colour: Color = GOLD
 var _on: float = 0.0
 var _t: float = 0.0
@@ -38,6 +39,10 @@ func open(at: Array[Rect2], lit: Array[Rect2], how_dark: float, col: Color = GOL
 	if not visible: _on = 0.0; _t = 0.0
 	holes = at; lights = lit; dark = how_dark; colour = col; visible = true
 	queue_redraw()
+
+
+## A finger that was already tapping when the lesson came up must not answer it before its words are seen.
+func is_read() -> bool: return visible and _t >= 0.35
 
 
 func close() -> void:
@@ -71,6 +76,7 @@ func _draw() -> void:
 		if x < size.x: tb.rect(Rect2(x, ys[i], size.x - x, ys[i + 1] - ys[i]), Color(0.012, 0.01, 0.02, dark * _on))
 	var beat: float = roundf((0.5 + 0.5 * sin(_t * 5.2)) * 2.0) * PX
 	for r: Rect2 in holes: _corners(tb, r.grow(PX + beat))
+	if framed: for r: Rect2 in lights: _corners(tb, r.grow(PX + beat))
 	if holes.size() == 1: _arrow(tb, Vector2(holes[0].get_center().x, holes[0].position.y - PX * 5.0 - beat))
 	tb.flush(get_canvas_item())
 

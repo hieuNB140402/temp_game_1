@@ -7,9 +7,11 @@ extends RefCounted
 ## roster.heroTrial {heroId, expiresAt}) ends when its time is up (`expire_trial`). `rename_gear` turns the old 20 items into the new ones.
 
 const DEFAULT_HERO := "hero_aldric_veyr"
-const STARTERS_MARK := "aldricStarters"
-## Aldric's free skills until 2026-12-25 that cost something now.
-const OLD_STARTERS: Array[String] = ["n_rend", "n_bulwark"]
+## The free skills that cost something now, by the mark a save carries once it was given them: Aldric's until 2026-12-25, the others' until 2026-12-28.
+const OLD_STARTERS: Dictionary = {
+	"aldricStarters": {"hero_aldric_veyr": ["n_rend", "n_bulwark"]},
+	"branchStarters": {"hero_hellfire_samurai": ["n_guard", "n_mark"], "hero_althea_cineris": ["n_ac_moonmark", "n_ac_aegis"], "hero_valeria_veyr": ["n_vv_riposte", "n_vv_wave"]},
+}
 ## The 20 items before 2026-12-23 and the new item each became: the same slot and rank, the nearest leaning.
 const OLD_GEAR: Dictionary = {
 	"eq_iron_katana": "eq_katana_r",
@@ -53,17 +55,29 @@ static func no_tutorial(data: Dictionary) -> void:
 	if not data.has("tutorial"): data["tutorial"] = {"step": "DONE", "gift": true, "sword": "", "seen": ["SHOP", "QUESTS", "ARCHIVE", "UPGRADE"]}
 
 
-## A save from before Aldric's free skills became the three of Tempo Ram's branch keeps the two he had for nothing (once: the mark says it is done).
+## A save from before the free skills of a hero became one whole branch keeps the two that were free, for each hero the player owns (once: the mark says it is done).
 static func keep_old_starters(data: Dictionary) -> void:
 	var mig: Dictionary = data.get("migrations", {}) as Dictionary
-	if mig.has(STARTERS_MARK): return
-	mig[STARTERS_MARK] = true; data["migrations"] = mig
 	var trees: Dictionary = data.get("skillTree", {}) as Dictionary
-	var his: Dictionary = trees.get(DEFAULT_HERO, {}) as Dictionary
-	var open: Array = his.get("unlocked", []) as Array
-	for id: String in OLD_STARTERS:
-		if not open.has(id): open.append(id)
-	his["unlocked"] = open; trees[DEFAULT_HERO] = his; data["skillTree"] = trees
+	var owned: Array = (data.get("roster", {}) as Dictionary).get("unlockedHeroes", []) as Array
+	for mark: String in OLD_STARTERS:
+		if mig.has(mark): continue
+		mig[mark] = true
+		for hero: String in OLD_STARTERS[mark]:
+			if hero != DEFAULT_HERO and not owned.has(hero): continue
+			var his: Dictionary = trees.get(hero, {}) as Dictionary
+			var open: Array = his.get("unlocked", []) as Array
+			for id: String in OLD_STARTERS[mark][hero]:
+				if not open.has(id): open.append(id)
+			his["unlocked"] = open; trees[hero] = his
+	data["migrations"] = mig; data["skillTree"] = trees
+
+
+## The marks of a new save, which has nothing to keep.
+static func starter_marks() -> Dictionary:
+	var out: Dictionary = {}
+	for mark: String in OLD_STARTERS: out[mark] = true
+	return out
 
 
 ## A save that had cleared the last stage there was goes on when newer chapters were added: the stage after the last cleared one opens.

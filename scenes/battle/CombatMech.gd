@@ -9,9 +9,6 @@ extends RefCounted
 ## - Fog (a run effect's `timing`): strike cues come later, and their colour stops telling a parry from a dodge.
 ## - Status interactions (Bloodfire: a Bleed tick on an enemy that also burns deals extra per burn).
 
-const PATH: String = "res://data/mechanics.json"
-static var _cfg: Dictionary = {}
-
 var chain: int = 0
 var hit_bonus: float = 0.0   # extra damage of the next hit (a chain milestone)
 var role: String = "NORMAL"   # NORMAL | ELITE | BOSS: picks the Execution's kill threshold
@@ -41,11 +38,7 @@ static func immune_turns() -> int:
 	return maxi(0, int((cfg().get("stagger", {}) as Dictionary).get("immuneTurns", 0)))
 
 
-static func cfg() -> Dictionary:
-	if _cfg.is_empty():
-		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(PATH)) if FileAccess.file_exists(PATH) else null
-		_cfg = parsed as Dictionary if parsed is Dictionary else {"_": true}
-	return _cfg
+static func cfg() -> Dictionary: return MechCfg.cfg()
 
 
 func on_enemy(fsm: BattleFSM, new_role: String) -> void:

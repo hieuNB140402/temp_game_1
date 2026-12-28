@@ -157,9 +157,13 @@ func on_player_turn(fsm: BattleFSM) -> void:
 func locks(skill: Dictionary) -> bool: return dark and bool((skill.get("crimson", {}) as Dictionary).get("awaken", false))
 
 
+## With that much HP she changes as her turn begins.
+func wakes(fsm: BattleFSM, hp: int) -> bool: return not dark and not _again and hp > 0 and hp <= edge(fsm)
+
+
 ## Her HP is at the edge as her turn begins: she changes by herself. True = the turn starts with the scene (BattleFSM).
 func turn_scene(fsm: BattleFSM) -> bool:
-	if dark or _again or fsm.player_hp <= 0 or fsm.player_hp > edge(fsm): return false
+	if not wakes(fsm, fsm.player_hp): return false
 	_again = true
 	fsm._active_skill = SkillLevels.of(str(fsm.hero_data.get("id", "")), AWAKEN)
 	fsm._flags["impactDone"] = false

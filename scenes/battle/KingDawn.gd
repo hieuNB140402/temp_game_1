@@ -23,7 +23,7 @@ var _step: int = 0
 var _sun: AnimatedSprite2D
 var _moon: AnimatedSprite2D
 var _old: AnimatedSprite2D
-var _day: ColorRect
+var _day: TextureRect
 var _from: Vector2
 var _sky: Vector2
 var _gone: Array[CanvasItem] = []   # the black sun and its flames
@@ -102,7 +102,7 @@ func _real_sun() -> void:
 
 
 func _dawn() -> void:
-	_day = ColorRect.new()
+	_day = TextureRect.new()
 	_day.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	FalseDawn.lay(_day)
 	_arena().add_child(_day)
@@ -110,7 +110,7 @@ func _dawn() -> void:
 
 
 func _shine() -> void:
-	var m: ShaderMaterial = _day.material as ShaderMaterial
+	var m: ShaderMaterial = FalseDawn.ink(_day)
 	m.set_shader_parameter("t", _t)
 	m.set_shader_parameter("level", LEVEL * smoothstep(PART + 0.1, PART + 1.9, _t))
 	m.set_shader_parameter("sun", (_sky - _day.global_position) / PX)

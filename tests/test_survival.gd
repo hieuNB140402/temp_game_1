@@ -288,6 +288,7 @@ func test_scene() -> void:
 	var hp_half: int = f.player_hp
 	_win(f)
 	await create_timer(1.4).timeout
+	await _next_fight(f)
 	chk("wave 1 cleared: 20% of Max HP back, wave 2 walks in", int(em.get("persistent_hp")) == mini(f.player_max_hp, hp_half + roundi(float(f.player_max_hp) * 0.2)) and r.wave == 2 and ov._floor_lbl.text == "WAVE 2")
 	chk("... its enemy's affixes on the card", (on_card.call() as Array).size() == 1 and f.affixes.ids.size() == 1)
 	r.wave = 5
@@ -298,6 +299,7 @@ func test_scene() -> void:
 	chk("... the Blessing card is one RARE Blessing that pays in the Arena (never Gilded Hand), one pick, no ad button", bl_ids.size() == 1 and str(dm.get_blessing(str(bl_ids[0])).get("rarity", "")) == "RARE" and str(bl_ids[0]) != "bl_gilded_hand" and (ov._sheet.get("_ads") as Node).get_child_count() == 0)
 	ov._on_pick_blessing("sv_rest")
 	await create_timer(1.3).timeout
+	await _next_fight(f)
 	chk("rest: on to wave 6", r.wave == 6)
 	f.player_hp = 0
 	f.change_state(BattleFSM.State.BATTLE_DEFEAT)
@@ -313,3 +315,11 @@ func test_scene() -> void:
 func _win(f: BattleFSM) -> void:
 	f.enemy_hp = 0
 	f.change_state(BattleFSM.State.BATTLE_VICTORY)
+
+
+## The next fight begins once the fallen enemy is gone.
+func _next_fight(f: BattleFSM) -> void:
+	for i: int in range(50):
+		if f.current_state != BattleFSM.State.BATTLE_VICTORY: break
+		await create_timer(0.1).timeout
+	await process_frame; await process_frame   # the old marks on his card go with the frame

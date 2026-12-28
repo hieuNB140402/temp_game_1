@@ -22,6 +22,18 @@ static func all_left() -> int:
 	return n
 
 
+## While every mode is shut, the stage that opens the first of them ("1-5"); "" once one is open.
+static func first_lock() -> String:
+	var at: String = ""
+	var best: int = 0
+	for mode: String in (ModeCatalog.cfg().get("unlocks", {}) as Dictionary):
+		if ModeCatalog.is_open(mode): return ""
+		var s: String = stage_of(mode)
+		var n: int = int(s.get_slice("-", 0)) * 100 + int(s.get_slice("-", 1))
+		if at.is_empty() or n < best: at = s; best = n
+	return at
+
+
 ## The stage that opens a mode, "1-5".
 static func stage_of(mode: String) -> String:
 	return str(((ModeCatalog.cfg().get("unlocks", {}) as Dictionary).get(mode, {}) as Dictionary).get("stage", "")).replace(":", "-")

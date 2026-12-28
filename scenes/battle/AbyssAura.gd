@@ -11,6 +11,7 @@ const WIND: float = -0.30          # cells back for each cell up, standing still
 const DRAG: float = 0.00085        # ... and more for each pt/s she moves
 
 var _rv: RigView
+var _ink: ShaderMaterial
 var _t: float = 0.0
 var _power: float = 0.0
 var _lean: float = WIND
@@ -27,16 +28,16 @@ static func light(rig: CutoutRig, tones: Array) -> void:
 
 func _start(rv: RigView, tones: Array) -> void:
 	_rv = rv
-	texture = rv.view.texture
 	centered = false
-	offset = rv.view.offset
+	var grid: float = float(rv.rig.meta.get("grid", 6))
+	var cells: float = float(rv.rig.meta.get("size", 864)) / grid
+	scale = Vector2(grid, grid)
+	offset = rv.view.offset / grid
 	show_behind_parent = true
-	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	var m := ShaderMaterial.new()
-	m.shader = SHADER
-	m.set_shader_parameter("cells", float(rv.rig.meta.get("size", 864)) / float(rv.rig.meta.get("grid", 6)))
+	var m: ShaderMaterial = CellPaint.on(self, SHADER, Vector2(cells, cells), rv.view.texture).ink()
+	m.set_shader_parameter("cells", cells)
 	for i: int in tones.size(): m.set_shader_parameter("tone%d" % i, Color(str(tones[i])))
-	material = m
+	_ink = m
 	rv.view.add_child(self)
 	_was = global_position.x
 	_feed()
@@ -54,7 +55,7 @@ func _process(delta: float) -> void:
 
 
 func _feed() -> void:
-	var m: ShaderMaterial = material as ShaderMaterial
+	var m: ShaderMaterial = _ink
 	m.set_shader_parameter("t", _t)
 	m.set_shader_parameter("power", _power)
 	m.set_shader_parameter("lean", _lean)

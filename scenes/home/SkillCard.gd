@@ -7,7 +7,7 @@ var skill_id: String = ""
 var _st: Dictionary = {}
 
 
-## `state`: {name, level (0 = locked), equipped, ready (can be unlocked now), picked, call (it can go into the tapped slot), tint, skill}
+## `state`: {name, level (0 = locked), equipped, ready (can be unlocked now), picked, waits (a red dot), call (it can go into the tapped slot), tint, skill}
 static func make(state: Dictionary, sz: Vector2) -> SkillCard:
 	var c := SkillCard.new()
 	c.size = sz
@@ -31,6 +31,7 @@ func _build() -> void:
 		add_child(pic)
 	if level == 0:
 		_mark(UiKit.currency_icon("hellEmber", 60) if _st["ready"] else UiKit.icon_rect("lock", 60), Control.PRESET_CENTER, 60.0)
+		RedDot.on(self, bool(_st["waits"]))
 		return
 	var foot := ColorRect.new()   # a dark foot under the stones, so they burn on a bright picture too
 	foot.color = Color(SkillTreeArt.STONE[0], 0.72)

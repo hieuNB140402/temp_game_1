@@ -19,6 +19,7 @@ Veyrath at 1-10 took 50.
 - Result at sigma 130: normals 4 to 7 actions, elites 6 to 11, finales 9 to 13, Veyrath at 1-10 23. At sigma 90 about a quarter shorter. The bots won every measured fight with Aldric.
 - **Side effects:** the modes that read these stages are easier low down (Trial +2 to 3 floors for the test bots, Treasure tier 1 much easier). Break is rare for a newcomer in chapter 1: the fights are short.
 
+- **Since 2026-12-28 the other heroes start with their whole first branch** (Task 20.204), no enemy number changed. `BUILD=starter stage_run_sim.gd`, 1-6 to 3-1: about 20% fewer actions, wins about as before (Althea at 130 ms a little lower without Gilded Aegis).
 - **Since 2026-12-25 Aldric starts with Tempo Ram, Hilt and Point and Mountain-Breaking Quake** (Task 20.120), and no enemy number was changed. Same bot, 48 fights a node: normals 3 to 6 actions in chapter 1,
   finales 8 to 11, Veyrath at 1-10 23 > 19. Without the shield of Raise the Bulwark he loses more HP: Veyrath at 1-10 is won 90% of the time (was 100%), with 39% HP left; at 2-5 85%. Buying Raise the Bulwark (30 Hell Ember, 660 Gold) gives the shield back.
 

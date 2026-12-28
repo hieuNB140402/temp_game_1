@@ -4,13 +4,12 @@ extends Button
 ## ButtonKit family or role ("slate" is the Home hub's riveted frame): selected it is the ember nav tab, `set_ready` turns it gold;
 ## disabled, it shows the locked face and its icon and caption dim.
 
-const CAPTION_FOOT: float = 16.0   # the caption ends this far above the button's foot (the stone rim)
-
 @export var icon_name: String = "gift"
 @export var caption: String = ""
 @export var icon_px: int = 72
 @export var font_size: int = 22
 @export var frame_name: String = "btn"
+@export var caption_foot: float = 16.0   # the caption ends this far above the button's foot (the stone rim)
 
 var icon_view: TextureRect
 var sub_label: Label
@@ -34,7 +33,7 @@ func _ready() -> void:
 	add_child(ir)
 	var words := VBoxContainer.new()
 	words.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	words.offset_left = 4.0; words.offset_right = -4.0; words.offset_bottom = -CAPTION_FOOT
+	words.offset_left = 4.0; words.offset_right = -4.0; words.offset_bottom = -caption_foot
 	words.alignment = BoxContainer.ALIGNMENT_END
 	words.add_theme_constant_override("separation", -4)
 	words.mouse_filter = Control.MOUSE_FILTER_IGNORE

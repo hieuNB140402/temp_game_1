@@ -131,8 +131,7 @@
       {"fx": "res://assets/sprites/vfx/hero_samurai/asura_ink_split", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 1.04, "px": 4.963, "z": 0, "behind": "hero"},
       {"fx": "res://assets/sprites/vfx/hero_samurai/asura_ink_tear", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 1.07, "px": 4.963, "behind": "enemy", "shake": 7.0, "shakeT": 1.296, "shakeSecs": 0.14},
       {"fx": "res://assets/sprites/vfx/hero_samurai/asura_ink_cut", "anchor": "enemy_ground", "dx": 0, "dy": 0, "t": 0.985, "px": 4.963, "z": 36, "shake": 20.0, "shakeT": 1.04, "shakeSecs": 0.32, "hitStop": [0.1, 0.04], "hitStopT": 1.05},
-      {"fx": "res://assets/sprites/vfx/hero_samurai/asura_ink_floor", "anchor": "enemy_ground", "dx": 0, "dy": 0, "px": 4.963, "persistent": true, "role": "floor", "after": 1.02},
-      {"fx": "res://assets/sprites/vfx/hero_samurai/asura_ink_close", "anchor": "enemy_ground", "dx": 0, "dy": 0, "px": 4.963, "persistent": true, "role": "close"}
+      {"fx": "res://assets/sprites/vfx/hero_samurai/asura_ink_close", "anchor": "enemy_ground", "dx": 0, "dy": 0, "px": 4.963, "persistent": true, "role": "close", "after": 1.02}
     ],
   "vfx_karma_body": [
       {"form": true, "t": 0.84},

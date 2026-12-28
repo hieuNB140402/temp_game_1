@@ -44,6 +44,7 @@ func _drag(p: Vector2, rel: Vector2) -> void:
 
 
 func probe(what: String) -> void:
+	await _wait(20)   # a page that just opened takes no touch for 0.3 s (UiTap)
 	Input.emulate_touch_from_mouse = true   # headless: makes the engine think there is a touch screen, as on the phone
 	for b: Node in root.find_children("*", "BaseButton", true, false):
 		if not b.has_meta(&"probe"):

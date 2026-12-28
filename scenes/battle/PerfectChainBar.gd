@@ -12,7 +12,7 @@ const TAP_H: float = 92.0
 const W: float = 940.0
 const SIGNS_END: float = 1020.0     # where the last sign ends: under the pause button's right edge
 const SIGN: Vector2 = Vector2(68.0, 62.0)   # the "?" and the RulesButton's face
-const SIGN_Y: float = -6.0
+const SIGN_Y: float = (H - 62.0) * 0.5
 const SIGN_GAP: float = 12.0
 const FIRST: float = 214.0     # the centre of the first stone
 const STEP: float = 30.0
@@ -37,9 +37,9 @@ func _init() -> void:
 	size = custom_minimum_size
 	pivot_offset = Vector2(110.0, H * 0.5)
 	mouse_filter = Control.MOUSE_FILTER_STOP   # a tap anywhere on it
-	_word = _label("caption", UiTokens.ICE_LIGHT, 12.0)
+	_word = _label("caption", UiTokens.ICE_LIGHT)
 	_word.text = "PERFECT"
-	_num = _label("number", UiTokens.TEXT, 138.0)
+	_num = _label("number", UiTokens.TEXT)
 	_num.add_theme_font_size_override("font_size", 46)
 	_help = Label.new()   # a sign, not a button: the whole bar takes the tap
 	_help.name = "PerfectHelp"
@@ -86,26 +86,48 @@ func _tell(n: int, paid: bool) -> void:
 	_next.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_next)
 	_next.position = Vector2(FIRST + STEP * float(pips - 1) + 34.0, 6.0); _next.size = Vector2(minf(W, _help.position.x) - 8.0 - _next.position.x, H - 8.0)
-	for fs: int in range(26, 17, -1):   # a longer text gets a smaller face, never a cut
+	var wide: float = maxf(1.0, _next.get_content_width())
+	for fs: int in range(clampi(ceili(26.0 * _next.size.x / wide) + 1, 18, 26), 17, -1):   # a longer text gets a smaller face, never a cut
 		_next.add_theme_font_size_override("normal_font_size", fs); _next.add_theme_font_size_override("bold_font_size", fs + 1)
 		if _next.get_content_width() <= _next.size.x: break
 
 
-func _label(role: String, col: Color, x: float) -> Label:
+func _label(role: String, col: Color) -> Label:
 	var l := Label.new()
 	UiTokens.style(l, role, col)
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	add_child(l)
-	l.position = Vector2(x, 0.0)
-	l.size = Vector2(80.0, H)
 	return l
+
+
+## The word begins on the bar's edge, over the energy's number; the count stands half way between it and the first stone. Both have their letters, not their
+## boxes, on the stones' middle: the box of the large number is taller than the bar, so left to itself it hung 7 px too low.
+func _line_up() -> void:
+	for l: Label in [_word, _num]: l.reset_size()
+	var stone: float = FIRST - 4.5 * PX
+	_word.position = Vector2(0.0, _ink_y(_word, _word.text))
+	_num.position = Vector2(roundf((_word.size.x + stone - _num.size.x) * 0.5), _ink_y(_num, "0"))
+
+
+## Where a label stands for the letters of `like` to have their middle on the bar's.
+static func _ink_y(l: Label, like: String) -> float:
+	var t := TextLine.new()
+	t.add_string(l.atr(like), l.get_theme_font("font"), l.get_theme_font_size("font_size"))
+	var ts: TextServer = TextServerManager.get_primary_interface()
+	var top: float = INF; var low: float = -INF
+	for g: Dictionary in ts.shaped_text_get_glyphs(t.get_rid()):
+		if not (g["font_rid"] as RID).is_valid(): continue
+		var fs := Vector2i(int(g["font_size"]), 0)
+		var y: float = ts.font_get_glyph_offset(g["font_rid"], fs, int(g["index"])).y + (g["offset"] as Vector2).y
+		top = minf(top, y); low = maxf(low, y + ts.font_get_glyph_size(g["font_rid"], fs, int(g["index"])).y)
+	if top > low: return roundf((H - l.size.y) * 0.5)
+	return roundf(H * 0.5 - (l.size.y - t.get_line_ascent() - t.get_line_descent()) * 0.5 - t.get_line_ascent() - (top + low) * 0.5)   # a label keeps room for the taller spare fonts, half of it above
 
 
 func show_count(n: int, paid: bool) -> void:
 	var grew: bool = n > count
 	count = n
-	_num.text = "x%d" % n
+	_num.text = "x%d" % n; _line_up()
 	_tell(n, paid)
 	_num.add_theme_color_override("font_color", UiTokens.GOLD_LIGHT if paid else UiTokens.TEXT)
 	if grew:

@@ -7,16 +7,7 @@ const STUNNED_DAMAGE_MULTIPLIER: float = 1.30
 
 ## One piece of gear's stats at its level and its fixed passives. The rank belongs to the item (data/equipment.json); there is no
 ## drop-time multiplier any more.
-static func compute_equipment_bonus(item_instance: Dictionary, template: Dictionary) -> Dictionary:
-	if template.is_empty():
-		return {"stats": {}, "passives": {}}
-	var level: int = maxi(1, int(item_instance.get("level", 1)))
-	var base_stats: Dictionary = template.get("baseStats", {})
-	var growth: Dictionary = template.get("statGrowthPerLevel", {})
-	var stats: Dictionary = {}
-	for key: Variant in base_stats.keys():
-		stats[key] = float(base_stats[key]) + float(growth.get(key, 0.0)) * float(level - 1)
-	return {"stats": stats, "passives": template.get("passives", {})}
+static func compute_equipment_bonus(item_instance: Dictionary, template: Dictionary) -> Dictionary: return GearStats.of(item_instance, template)
 
 
 static func aggregate_hero_stats(hero_data: Dictionary, gear_bonuses: Array[Dictionary] = []) -> Dictionary:

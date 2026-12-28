@@ -88,7 +88,7 @@ func _process(delta: float) -> void:
 
 ## CHESTS, HEROES, KEYS or REWARDS: the head carries the page's name.
 func open_page(id: String) -> void:
-	page = id
+	page = id; UiTap.turn()
 	_title.text = str(TITLES[id])
 	shrine.visible = id == "CHESTS"
 	scroll.visible = id != "CHESTS"

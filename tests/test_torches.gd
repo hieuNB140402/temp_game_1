@@ -257,7 +257,7 @@ func home() -> void:
 	await tap(h.home_view._play); await frames(20)
 	chk("with today's ads used up the button is dead", board(h).watch.disabled)
 	board(h).visible = false
-	set_left(4)
+	set_left(4); UiTap.clock += 1.0   # a moment after the board
 	touch(h.home_view._play.get_global_rect().get_center(), true); await process_frame; touch(h.home_view._play.get_global_rect().get_center(), false)
 	await tap(h.home_view._play); await tap(h.home_view._play)
 	chk("three quick taps on PLAY take one", have() == 3)
@@ -328,8 +328,12 @@ func battle() -> void:
 	set_left(0)
 	await tap(next); await frames(20)
 	chk("NEXT STAGE with none left opens the board", board(hud) != null and not bool(root.get_node("UiRouter").get("_busy")))
+	var over: PackedStringArray = []   # drawn over the board, whatever its place in the tree
+	for c: Node in hud.end_screen.find_children("*", "CanvasItem", true, false) + [hud.end_screen]:
+		if (c as CanvasItem).z_index > 0 and (c as CanvasItem).is_visible_in_tree(): over.append(str(c.name))
+	chk("nothing of the end screen shows through it: %s" % ", ".join(over), over.is_empty() and hud.end_screen.find_child("ExpCard", true, false) != null)
 	board(hud).visible = false
-	set_left(3)
+	set_left(3); UiTap.clock += 1.0
 	await tap(next); await tap(next)
 	chk("NEXT STAGE takes one", have() == 2)
 	hud = await to_battle()

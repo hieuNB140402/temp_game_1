@@ -39,6 +39,9 @@ static func dress(world: Node, em: Node) -> void:
 	if str(bg.get_meta(&"place", "")) == id: return
 	bg.set_meta(&"place", id)
 	bg.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST; bg.texture = load(DIR + id + ".png") as Texture2D; bg.visible = true
+	for n: String in ["Background", "ArenaBackdrop"]:   # nothing of them is seen behind a picture that covers the screen, and the phone paints them all the same
+		var c: CanvasItem = world.get_node_or_null(n) as CanvasItem
+		if c != null: c.visible = false
 	place_lamps(world)
 
 

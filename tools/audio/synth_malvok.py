@@ -143,6 +143,13 @@ def build(cid: str, L: float, r) -> np.ndarray:
     elif cid == "roar_howl":   # the second half of the fight begins: as loud as he can, so that he need not answer
         place(o, chest(L, r, 0.1, (0.62, 0.5), 0.55, 1.0) * swell(L, 0.12, 0.45), 0, 1.0); place(o, chest(L - 0.05, r, 0.6, (0.44, 0.36), 0.8, 1.0) * swell(L - 0.05, 0.2, 0.5), 0.05, 0.8); place(o, bellow(L, r, 0.4, (0.62, 0.48)) * swell(L, 0.25, 0.5), 0, 0.7)
         o = tone(o, 1.6)
+    elif cid == "enter_roar":   # he is whole again and says so: the breath is drawn in, then it breaks out as the jaw opens (0.12 s in) and holds while it stays open
+        A, B = 0.12, 0.95; t = np.arange(N(B)) / 44100
+        env = np.interp(t, (0, 0.018, 0.09, 0.3, 0.42, 0.7, B), (0, 1.0, 0.85, 1.0, 0.72, 0.24, 0)) * (1 + 0.14 * np.sin(2 * np.pi * 10.0 * t))   # it shakes as his head does
+        place(o, back(level(fit(take(HUFF, 0.1, 0.34, 0.7, 90, 2400), A))) * swell(A, A * 0.9, 0.01, 1.6), 0, 0.45)
+        place(o, chest(B, r, 0.12, (0.86, 0.6), 0.5, 1.0) * env, A, 1.0); place(o, bellow(B, r, 0.4, (0.78, 0.55)) * env, A, 0.65); place(o, snarl(B, r, 0.15, (1.0, 0.8), 0.3) * env, A, 0.6)
+        place(o, weight(0.5, 1.5), A, 0.6); place(o, links(L - A, r, 9, 0.5, 0.66, 1.0), A + 0.02, 0.4)                    # the keys and chains on him jump with it
+        o = bare(tone(o, 1.7), 1.7, 0.85)
     elif cid == "roar_wave":   # everything loose on him is driven at the hero: chains, keys, rust; it strikes 100 ms in and rattles past
         place(o, level(fit(take(DRAG, 0.1, 0.1 + L * 0.7, 0.7, 180, 2500, 0.03, 0.2), L)) * swell(L, 0.1, 0.35), 0, 0.6); place(o, bloom(take(475135, 0.04, 0.7, 0.45, 60, 1800, 0.02, 0.2), 0.03, 0.15, 0.12), 0, 0.8)
         place(o, shape(take(THUD, 0.17, 0.9, 0.6, 55, 1000, 0.003), 0.07, 0.07, 0.003), 0.1, 1.0); place(o, weight(L - 0.1, 1.5), 0.1, 0.7); place(o, links(L - 0.1, r, 9, 0.34, 0.72, 0.9), 0.1, 0.75); place(o, level(fit(take(DEBRIS, 0.3, 0.8, 0.95, 220, 2800, 0.02, 0.2), L - 0.1)) * swell(L - 0.1, 0.03, 0.35), 0.1, 0.35)
@@ -199,5 +206,5 @@ def build(cid: str, L: float, r) -> np.ndarray:
 
 
 if __name__ == "__main__":
-    sys.exit(main("malvok", "malvok_cues.json", build, {"cleave_slam", "claw_rake", "ripper_rip", "dash_thrust", "horn_gore", "stomp_quake", "tail_crack", "roar_howl", "roar_wave", "death_knee"},
+    sys.exit(main("malvok", "malvok_cues.json", build, {"cleave_slam", "claw_rake", "ripper_rip", "dash_thrust", "horn_gore", "stomp_quake", "tail_crack", "roar_howl", "roar_wave", "enter_roar", "death_knee"},
                   {"malvok_growl", "cleave_wind", "cleave_wrench", "claw_snarl", "tail_swish", "hurt_grunt", "rust_bleed", "carapace_glance", "rust_heal_choke"}))

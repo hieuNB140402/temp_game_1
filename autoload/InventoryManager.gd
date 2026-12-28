@@ -140,7 +140,7 @@ func rank_of(item_or_template: Variant) -> String:
 
 
 func compute_item_stats(item_instance: Dictionary) -> Dictionary:
-	return CombatFormula.compute_equipment_bonus(item_instance, DataManager.get_equipment(str(item_instance.get("templateId", ""))))
+	return GearStats.of(item_instance, DataManager.get_equipment(str(item_instance.get("templateId", ""))))
 
 
 ## `template_id` one rank up, the same kind of item ("" for the top rank or an unknown item).

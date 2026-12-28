@@ -54,7 +54,7 @@ def stages():
     wr('stages.json', d, 'emit')
 
 
-STARTERS = {'n_chain', 'n_guard', 'n_mark', 'n_ram', 'n_combo', 'n_quake', 'n_ac_spark', 'n_ac_moonmark', 'n_ac_aegis'}   # the first skill of the first 3 branches is free (owner, 2026-12-22); Aldric: the whole branch of Tempo Ram (2026-12-25)
+STARTERS = {'n_chain', 'n_wave', 'n_rush', 'n_pyre', 'n_ram', 'n_combo', 'n_quake', 'n_ac_spark', 'n_ac_lash', 'n_ac_crucible', 'n_vv_nib', 'n_vv_tendon', 'n_vv_barrage'}   # a whole branch is free: the first one (owner, 2026-12-28); Aldric: that of Tempo Ram (2026-12-25)
 
 
 def tree():

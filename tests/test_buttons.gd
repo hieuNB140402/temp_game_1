@@ -59,7 +59,7 @@ func test_boxes() -> void:
 		chk("%s: locked has no glow and no studs" % r, lk.glow.a == 0.0 and lk.face_glow.a == 0.0 and lk.studs.a == 0.0)
 		chk("%s: selected differs from the normal face" % r, not _same_fill(ButtonKit.box(r, "selected"), n))
 		chk("%s: hover is lighter than normal" % r, _lum(ButtonKit.box(r, "hover")) > _lum(n))
-		chk("%s: pressed differs from normal and keeps its margins" % r, not _same_fill(ButtonKit.box(r, "pressed"), n) and ButtonKit.box(r, "pressed").content_margin_left == n.content_margin_left)
+		chk("%s: pressed is the normal face (UiPress lays the black over it)" % r, _same_fill(ButtonKit.box(r, "pressed"), n) and ButtonKit.box(r, "pressed").content_margin_left == n.content_margin_left)
 	var danger: ChamferBox = ButtonKit.box("danger", "normal")
 	chk("danger is red, not orange (hue %.2f)" % danger.fill_top.h, danger.fill_top.h > 0.94 or danger.fill_top.h < 0.02)
 	chk("primary is ember orange and reward gold (hues %.2f, %.2f)" % [ButtonKit.box("primary").fill_top.h, ButtonKit.box("reward").fill_top.h], ButtonKit.box("primary").fill_top.h < 0.08 and ButtonKit.box("reward").fill_top.h > 0.09 and ButtonKit.box("reward").fill_top.h < 0.14)

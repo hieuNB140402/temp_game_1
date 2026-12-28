@@ -17,7 +17,7 @@ an entry with their own `source`; BattleFSM and PlayerActionResolver only call `
 - **`enemyAtkMult`**: multiplied over all effects (`enemy_atk_mult()`), with the node's `statScale`.
 - **`triggers`**: `[{"on": <event>, <filters>, <actions>}]`. Matching triggers are summed and applied once (two heals show as one number).
   - Events: `turn_start` (info `player: bool`; filter `side: "player" | "enemy"`), `parry` (info `perfect: bool`; filter `perfect: true`).
-  - Actions: `loseMaxHpPct` (never below 1 HP), `healMaxHpPct`, `gainAp`, `cleanse` (the hero's statuses).
+  - Actions: `loseMaxHpPct` (never below 1 HP; on the turn start only, through `StageToll`, spec 01), `healMaxHpPct`, `gainAp`, `cleanse` (the hero's statuses).
   - FSM call sites: `_enter_turn_start` fires `turn_start` (not on the turn right after a revive), `PlayerActionResolver.on_parry` fires `parry`.
 - Data (`data/expedition.json`): the parry Blessings use triggers (`bl_surging_spirit` on a perfect parry, `bl_spirit_surge` on every parry; no Blessing heals any more, the `healMaxHpPct` action stays for `POISON_MIASMA`);
   `mutators[]` holds `POISON_MIASMA` (turn-start drain 2%, any parry heals 2%, a perfect parry 5% and it cleanses) and `BLIND_FOG` (`timing`: `cueLeadMult 0.6`, `hideCueType true`; `RunEffects.timing()` folds every effect's `timing`, see `07_combat_mechanics.md` 4).
@@ -53,7 +53,7 @@ A mutator with a `sky` block gets a `SkyRule` (`scenes/battle/SkyRule.gd`, held 
   - **Loot** (`LootFly.play`): coins / stones / gems burst from the enemy and fly into the bag icon on the expedition strip; the bag
     jolts and its numbers tick per landing; a `+N GOLD +N STONES (+N HELL EMBER)` text rises. Square pixel icons only.
   - **Cards** (`RewardSheet`, 0.35 s later): 3 Blessing cards come up over the bottom panel, where the skills lie (`PickCard`, Task 20.95; the field stays in view). A tap pops the card
-    and the next node starts at once (the next enemy walks in from the right). One pick a fight (there is no TAKE 2); REROLL [AD]
+    and the next node starts at once (the next enemy comes in as soon as the last one's death clip has ended, Task 20.213). One pick a fight (there is no TAKE 2); REROLL [AD]
     stays, once per popup; while an ad plays the cards take no tap, and a reward that comes back after the run moved on is dropped.
   - ABYSS: the loot flies, then the next floor; every 5 floors the milestone choice (Blessing, rest, Curse, retreat) (`09_modes.md`).
   - The last STAGE node goes straight to the end screen (`EndScreen`, Task 20.97), the run's one summary: the loot, gear and Relics as tiles, and the road of the run when there is room; many tiles shrink to the height that is left (Task 20.132). A won campaign stage offers NEXT STAGE (banks the loot, then the Loading screen of the next one) over RETURN HOME; a run under Curses and 5-5 have CONTINUE only. The first win of a stage moves Home's selected stage to the one it opened (`CombatFormula.commit_victory_to_save`, `RunEnd.next_stage`).
@@ -106,6 +106,8 @@ Removed: Blood Chalice, Sanctified Guard, Vampiric Covenant, Aegis of Cinders (t
 ## 6. The Ashen Crossroads and the pre-boss sanctuary (TEMPORARY numbers, `expedition.json` `crossroads`)
 
 Shown since Task 20.95 as cards in the battle's bottom panel (`PickBook.roads` / `contracts` -> `RewardSheet.deal`), each with an `act` a tap runs; AP and Gold stand beside the title.
+
+A refused Blood Contract may be mocked (Task 20.221, `ContractTaunt`, `taunts`): from `afterRefusals` in a row on, with `chance`, never twice running nor with the last line. The count (`contractRefusals`: `n`, `last`, `quiet`) lies in the save and a signed contract wipes it. JUST FIGHT, X, a tap outside and Back begin the fight; LOOK AGAIN deals the contracts again.
 
 No healing of note. `ExpeditionManager.apply_campfire / apply_cursed_altar / apply_merchant` read the block (`DataManager.get_expedition_crossroads()`);
 `ExpeditionOverlay._show_event_modal` builds the button texts from it; the `ev_crossroads` choice labels repeat the numbers and the validator checks they match.

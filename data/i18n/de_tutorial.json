@@ -1,4 +1,5 @@
 {
+ "This place has a rule of its own. Tap the scroll to read it.": "Dieser Ort hat seine eigene Regel. Tippe auf die Schriftrolle, um sie zu lesen.",
  "Strike. Every Iron Cut gives 1 AP.": "Schlag zu. Jeder Eisenhieb gibt 1 AP.",
  "Gold light: PARRY as the blade lands.": "Goldenes Licht: PARRY, wenn die Klinge trifft.",
  "Parry every blow and you strike back.": "Pariere jeden Hieb, und du schlägst zurück.",
@@ -8,7 +9,10 @@
  "Two blows. Now on your own.": "Zwei Hiebe. Jetzt du allein.",
  "Wait for the light, then press.": "Warte auf das Licht, dann drück.",
  "One more skill fills the Break bar.": "Noch eine Technik, und die Bruchleiste ist voll.",
- "He is stunned. End it.": "Er taumelt. Mach ein Ende.",
+ "Fill his BREAK bar and he is stunned: he loses a turn and your ULTIMATE is ready.": "Fülle seine BRUCHLEISTE, und er taumelt: Er verliert einen Zug, und deine ULTIMATIVE Technik ist bereit.",
+ "Tap to go on": "Tippe, um fortzufahren",
+ "bar|BREAK": "BRUCH",
+ "The BREAK bar is full: he is stunned. Finish him with your ULTIMATE.": "Die BRUCHLEISTE ist voll: Er taumelt. Mach ein Ende mit deiner ULTIMATIVEN Technik.",
  "SKIP THE TUTORIAL?": "EINFÜHRUNG ÜBERSPRINGEN?",
  "SKIP THE TUTORIAL": "EINFÜHRUNG ÜBERSPRINGEN",
  "You can play it again from the settings.": "In den Optionen kannst du sie erneut spielen.",

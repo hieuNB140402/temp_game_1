@@ -1,7 +1,8 @@
 class_name TutorialCoach
 extends Control
 ## The teaching fight (ExpeditionManager mode "TUTORIAL"; data/tutorial.json `fight`): one lesson after the other on a real fight that cannot be lost. In the hero's turn only the
-## button of the lesson can be pressed; the enemy's first blows halt just before they land until the right answer comes, then he strikes at full speed. Nothing is counted or paid.
+## button of the lesson can be pressed; the enemy's first blows halt just before they land until the right answer comes, then he strikes at full speed. Between them no touch
+## counts at all (TutorialGuard). A step with `tell` only shows something and goes on with a tap. Nothing is counted or paid.
 
 signal finished(skipped: bool)
 
@@ -20,6 +21,8 @@ var fsm: BattleFSM
 var veil: TutorialVeil
 var line: TutorialLine
 var skip_btn: SlateButton
+var guard: TutorialGuard
+var tell: TutorialTell
 var halted: bool = false
 var tries: int = 0                # failures of the lesson "alone"
 var _hud: BattleHUD
@@ -67,6 +70,9 @@ func _ready() -> void:
 	skip_btn.pressed.connect(func() -> void: _hud._pause.open(); _hud._pause._show_confirm())
 	add_child(skip_btn)
 	veil.free = [skip_btn, _hud._pause.button] as Array[Control]
+	guard = TutorialGuard.new(); guard.name = "Guard"; guard.coach = self; guard.free = veil.free
+	tell = TutorialTell.new(); tell.coach = self
+	add_child(guard); add_child(tell); guard.tapped.connect(tell.tap)
 	_hud._pause.say_leave("SKIP THE TUTORIAL?", "You can play it again from the settings.", "SKIP", "KEEP LEARNING")
 	_hud._pause.exit_confirmed.disconnect(_hud._on_home_pressed)
 	_hud._pause.exit_confirmed.connect(_leave.bind(true))
@@ -80,7 +86,7 @@ func _ready() -> void:
 	_place()
 
 
-func _exit_tree() -> void: Engine.time_scale = 1.0
+func _exit_tree() -> void: Engine.time_scale = 1.0; _sounds(1.0)
 
 
 ## The enemy is fitted to the hero as he is (a replay late in the game), the hero has his first three skills.
@@ -92,6 +98,12 @@ func _arm() -> void:
 	_hud.enemy_hp_bar.max_value = fsm.enemy_max_hp; _hud._prev_enemy_hp = fsm.enemy_hp
 	_hud._enemy_fx.reset(fsm.enemy_hp); _hud._refresh_enemy_hp_text()
 	_emit("enemy_break_changed", [0, fsm.enemy_max_break])
+
+
+## What is heard goes at the speed of the fight: a blow that halts halts with its sound, and lands with it.
+func _sounds(speed: float) -> void:
+	var am: Node = get_tree().root.get_node("AudioManager")
+	(am.get("pace") as SfxPace).run(am.get("_sfx_pool") as Array[AudioStreamPlayer], speed)
 
 
 func _place() -> void:
@@ -122,23 +134,44 @@ func _process(delta: float) -> void:
 		return
 	var s: Dictionary = step()
 	if s.is_empty(): return
-	if str(s["turn"]) == "HERO": _hero(s)
+	TutorialNeeds.hold_break(self)
+	if str(s["turn"]) == "HERO": _hero(s, real)
 	else: _foe(s)
 
 
 # ------------------------------------------------------------------ the hero's turn
 
-func _hero(s: Dictionary) -> void:
+func _hero(s: Dictionary, real: float) -> void:
 	if fsm.current_state != BattleFSM.State.PLAYER_DECISION or not _hud.decision_box.is_visible_in_tree(): _talk(_after); return
 	var at: Array[Rect2] = []
 	for k: Variant in s["press"]:
 		for b: Button in _buttons(str(k)): at.append(b.get_global_rect())
-	if at.is_empty(): return
+	var shows: bool = bool(s.get("tell", false))
+	if at.is_empty() and not shows: return
 	_after = ""
 	var lit: Array[Rect2] = []
 	for k: Variant in s.get("light", []): lit.append(_light(str(k)))
+	veil.framed = shows
 	veil.open(at, lit, 0.62)
 	_talk(str(s["text"]))
+	if shows: tell.step(real, line, size.x)
+
+
+## Where a finger may land now: the lesson's buttons once it has begun, and in the lesson "alone" both answers while the enemy strikes.
+func open_now() -> Array[Rect2]:
+	if veil.visible: return veil.holes if veil.is_read() else [] as Array[Rect2]
+	var out: Array[Rect2] = []
+	if _free_blow(): for k: Variant in step()["press"]: for b: Button in _buttons(str(k)): out.append(b.get_global_rect())
+	return out
+
+
+func defends(act: String) -> bool:
+	return (halted and veil.is_read() or _free_blow()) and act in (step().get("press", []) as Array)
+
+
+## The lesson "alone", at full speed: not when the fight is going to halt for him after all.
+func _free_blow() -> bool:
+	return bool(step().get("alone", false)) and tries < int(cfg()["help"]) and fsm.current_state in [BattleFSM.State.ENEMY_TELEGRAPH, BattleFSM.State.ENEMY_HIT_RESOLVE]
 
 
 func _buttons(key: String) -> Array[Button]:
@@ -157,7 +190,7 @@ func _buttons(key: String) -> Array[Button]:
 
 
 func _light(key: String) -> Rect2:
-	return ((_hud.get_node("BottomPanel/ApRow") as Control) if key == "ap" else (_hud.enemy_break_bar as Control)).get_global_rect().grow(8.0)
+	return ((_hud.get_node("BottomPanel/ApRow") as Control) if key == "ap" else (_hud.enemy_break_bar.get_parent() as Control)).get_global_rect().grow(8.0)
 
 
 func _on_action(_skill: String, counter: bool) -> void:
@@ -171,7 +204,7 @@ func _on_action(_skill: String, counter: bool) -> void:
 # ------------------------------------------------------------------ the enemy's turn
 
 func _on_state(state: int) -> void:
-	halted = false; _answered = -1
+	halted = false; _answered = -1; _sounds(1.0)
 	var s: Dictionary = step()
 	if state == BattleFSM.State.BATTLE_VICTORY:
 		veil.close(); _talk(""); skip_btn.visible = false; _over = END_SECS
@@ -186,21 +219,9 @@ func _on_state(state: int) -> void:
 			_hud._turn_plate.holds(-1); _hud.decision_box.visible = false
 			_repeat = true; fsm.skip_turn.call_deferred()
 			return
-		var least: int = roundi(float(fsm.enemy_max_break) * float(cfg()["breakAt"])) if bool(s.get("breaks", false)) else 0
-		if fsm.enemy_break < least and not fsm._stunned["enemy"]: fsm.enemy_break = least; _emit("enemy_break_changed", [least, fsm.enemy_max_break])
-		if fsm.enemy_hp < fsm.enemy_max_hp * 3 / 10: fsm.enemy_hp = fsm.enemy_max_hp * 3 / 10; _emit("unit_hp_changed", [false, fsm.enemy_hp, fsm.enemy_max_hp])
-		_afford(s)
+		TutorialNeeds.meet(self, s)
 	elif state in [BattleFSM.State.POST_ACTION_CHECK, BattleFSM.State.PLAYER_COUNTERATTACK] and str(s["turn"]) == "FOE" and not fsm.is_player_turn and fsm.hit_index >= 0:
 		_judge(state)
-
-
-## He can always pay for what the lesson asks.
-func _afford(s: Dictionary) -> void:
-	var need: int = 0
-	for k: Variant in s["press"]:
-		if _hud._skill_btn_map.has(str(k)): need = maxi(need, fsm.skill_cost((_hud._skill_btn_map[str(k)] as Dictionary)["skill"] as Dictionary))
-		elif str(k) == "SKILLS": need = 4
-	if fsm.player_ap < need: fsm._set_player_ap(need)
 
 
 func _attack(s: Dictionary) -> Dictionary:
@@ -228,20 +249,20 @@ func _foe(s: Dictionary) -> void:
 		var left: int = int((((fsm.active_attack["hits"] as Array)[fsm.hit_index]) as Dictionary)["impactTimeMs"]) - fsm._state_elapsed_ms
 		if left <= HALT_MS:
 			halted = true
-			Engine.time_scale = STILL
+			Engine.time_scale = STILL; _sounds(0.0)
 			var at: Array[Rect2] = []
 			for k: Variant in s["press"]:
 				for b: Button in _buttons(str(k)): at.append(b.get_global_rect())
 			veil.open(at, [_hud.state_banner_bg.get_global_rect()] as Array[Rect2], 0.4, COLOURS[str((s["press"] as Array)[0])] as Color)
 			_talk(str(s["text"]) if not alone else str(s["again"]))
 			return
-		if left <= SLOW_MS: Engine.time_scale = minf(Engine.time_scale, SLOW)
+		if left <= SLOW_MS: Engine.time_scale = minf(Engine.time_scale, SLOW); _sounds(SLOW)
 	if fsm.current_state in [BattleFSM.State.ENEMY_TELEGRAPH, BattleFSM.State.ENEMY_HIT_RESOLVE] and alone: _talk(str(s["again"]) if tries > 0 else str(s["text"]))
 	else: _talk(_after)
 
 
 func _on_defense(result: String, _damage: int) -> void:
-	_answered = fsm.hit_index
+	_answered = fsm.hit_index; _sounds(1.0)
 	if halted:
 		halted = false; veil.close()
 		if Engine.time_scale <= STILL * 2.0: Engine.time_scale = 1.0   # the clash may have set its own beat already
@@ -263,7 +284,7 @@ func _talk(txt: String) -> void: line.say(txt, _hud.state_banner_bg.get_global_r
 
 func _leave(skipped: bool) -> void:
 	set_process(false)
-	Engine.time_scale = 1.0
+	Engine.time_scale = 1.0; _sounds(1.0)
 	finished.emit(skipped)
 	get_tree().root.get_node("ExpeditionManager").set("active_run", false)
 	get_tree().change_scene_to_file(TutorialFlow.after_fight(skipped))

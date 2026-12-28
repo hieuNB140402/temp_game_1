@@ -1,4 +1,5 @@
-"""The four standing pictures behind the cards of the list of heroes (HeroPicker), painted from the heroes' own pictures (poster_kit.py).
+"""NOT USED since Task 20.207 (the cards are paintings now: art_src/hero_pictures/make.py). Kept with the pixel scenes.
+The four standing pictures behind the cards of the list of heroes (HeroPicker), painted from the heroes' own pictures (poster_kit.py).
 <venv python> -I art_src/ui_modes/hero_cards.py <project> <out png>
 One row of 100 x 200 cells in the order of HeroCard.ORDER. One art pixel is 5 px on screen, as large as the hero's own. The name and the buttons
 stand on the dark foot; a lower card shows fewer rows of the top."""

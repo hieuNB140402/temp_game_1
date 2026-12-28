@@ -25,6 +25,7 @@ func _initialize() -> void:
 	await _splash()
 	await _runs()
 	_settings()
+	chk("FightState has the numbers of BattleFSM.State", [FightState.BATTLE_INIT, FightState.BATTLE_VICTORY, FightState.BATTLE_DEFEAT] == [int(BattleFSM.State.BATTLE_INIT), int(BattleFSM.State.BATTLE_VICTORY), int(BattleFSM.State.BATTLE_DEFEAT)])
 	print("test_boot: %d passed, %d failed" % [ok, bad])
 	quit(1 if bad > 0 else 0)
 
@@ -81,7 +82,7 @@ func _runs() -> void:
 		chk(tag + ": it leaves", await _until(func() -> bool: return not is_instance_valid(seen[0]) and not bool(root.get_node("UiRouter").get("_busy"))))
 		chk(tag + ": nothing is left to build", FxFlip.left() == 0 and not FxFlip.hurry)
 		var ids: Array = (em.get("nodes") as Array).map(func(n: Dictionary) -> String: return str(n.get("enemyId", "")))
-		chk(tag + ": the first enemy is held, the others not yet", _held(ids))
+		chk(tag + ": every enemy is held", _held(ids))
 		em.set("active_run", false)
 		change_scene_to_file(Splash.HOME)
 		await _until(func() -> bool: return current_scene != null and current_scene.name == &"MainHome")
@@ -97,7 +98,6 @@ func _settings() -> void:
 	chk("the engine's first picture has the splash's ground", (ProjectSettings.get_setting("application/boot_splash/bg_color") as Color).is_equal_approx(LoadBar.DARK) or (ProjectSettings.get_setting("application/boot_splash/bg_color") as Color).to_html() == LoadBar.DARK.to_html())
 
 
-## Of a run's enemies only the first is in memory as the fight opens (FxWarm.ahead reads the next one).
+## Every enemy of the run is in memory as the fight opens: from one to the next nothing is read (RunFoes, FxWarm.run).
 func _held(ids: Array) -> bool:
-	var foes: Array = ids.filter(func(id: String) -> bool: return not id.is_empty())
-	return foes.all(func(id: String) -> bool: return (id == foes[0]) == AssetLoad.run.keys().any(func(p: String) -> bool: return p.contains("/%s/" % id)))
+	return ids.all(func(id: String) -> bool: return id.is_empty() or (id in FxWarm._kept and AssetLoad.run.keys().any(func(p: String) -> bool: return p.contains("/%s/" % id))))

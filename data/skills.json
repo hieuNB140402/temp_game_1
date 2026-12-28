@@ -336,8 +336,7 @@
       "type": "SKILL",
       "apCost": 4,
       "apGain": 0,
-      "noDamage": true,
-      "damageMultiplier": 0.0,
+      "damageMultiplier": 1.2,
       "breakDamage": 25,
       "ignoreDefRatio": 0.0,
       "statusEffects": [],
@@ -361,7 +360,7 @@
           }
         ]
       },
-      "info": "Detonate KF | Ash",
+      "info": "1 hit | Detonate KF | Ash",
       "anim": "skill_step",
       "motion": "shadow_step",
       "vfxId": "vfx_karma_step",

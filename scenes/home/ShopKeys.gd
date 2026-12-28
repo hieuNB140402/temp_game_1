@@ -2,7 +2,7 @@ class_name ShopKeys
 extends VBoxContainer
 ## The Shop's KEYS page: a card for the normal key (paid in Gold, opens the A chest) and one for the special key (paid in Gems, opens the
 ## S chest, violet). Each shows the keys held (the top bar has no keys chip), and one button per offer of data/shop.json: a single key and
-## the bundles, each bundle saying how much it saves. A button the wallet cannot pay is disabled and greyed. `buy_requested(block, count)`.
+## the bundles; over it the key with how many, and the coin or gem with how much less. A button the wallet cannot pay is disabled and greyed. `buy_requested(block, count)`.
 
 signal buy_requested(block: String, count: int)
 
@@ -47,7 +47,11 @@ func _block(block: String) -> PanelContainer:
 	held.name = "Held_%s" % block
 	held.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	UiKit.style_label(held, 38, UiKit.CREAM, 6)
-	head.add_child(held)
+	var own := HBoxContainer.new()
+	own.add_theme_constant_override("separation", 6)
+	own.add_child(_small(ShopData.item(block), 52))
+	own.add_child(held)
+	head.add_child(own)
 	_held[block] = held
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 14)
@@ -55,15 +59,31 @@ func _block(block: String) -> PanelContainer:
 	for o: Dictionary in ShopData.offers(block):
 		var count: int = int(o["count"])
 		var save: int = ShopData.saving_pct(block, count)
-		var cap: String = "×%d" % count if count == 1 else "×%d  -%d%%" % [count, save]
 		var b: ShopButton = ShopButton.new().setup("", "", UiKit.fmt_short(int(o["price"]), true), "violet" if special else "play", 38)
 		b.custom_minimum_size.y = 128.0
 		b.name = "KeyBuy_%s_%d" % [block, count]
 		b.set_currency_icon(ShopData.currency(block))
 		b.pressed.connect(func() -> void: buy_requested.emit(block, count))
-		row.add_child(ShopStyle.under(cap, b, "Offer_%s_%d" % [block, count]))
+		var offer: VBoxContainer = ShopStyle.under("×%d" % count, b, "Offer_%s_%d" % [block, count])
+		var cap: HBoxContainer = offer.get_child(0) as HBoxContainer   # the key and how many, then the coin and how much less
+		cap.add_child(_small(ShopData.item(block), 44))
+		cap.move_child(cap.get_child(-1), 0)
+		if save > 0:
+			var gap := Control.new()
+			gap.custom_minimum_size.x = 6.0
+			cap.add_child(gap)
+			cap.add_child(_small(ShopData.currency(block), 40))
+			cap.add_child(ArchiveArt.text("-%d%%" % save, 30, UiKit.CREAM, true))
+		row.add_child(offer)
 		_buttons["%s:%d" % [block, count]] = b
 	return card
+
+
+## The small picture of a currency beside its number.
+static func _small(currency: String, px: int) -> Control:
+	var ic: Control = UiKit.currency_icon(currency, px)
+	ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	return ic
 
 
 ## What was bought goes from its button to the keys held (Harvest).

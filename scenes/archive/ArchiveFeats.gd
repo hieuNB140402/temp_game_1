@@ -1,7 +1,7 @@
 class_name ArchiveFeats
 extends ArchivePage
 ## The ACHIEVEMENTS of the ARCHIVE: a tab for each group (data/archive.json `featGroups`, a feat names its own in `group`) and under it a row for each
-## achievement (FeatRow), those with a reward first and the finished ones last. One CLAIM, there only while something waits, takes the rewards of all groups.
+## achievement (FeatRow), those with a reward first and the finished ones last. One CLAIM ALL, there only while something waits, takes the rewards of all groups.
 
 const SECTION: String = "FEATS"
 
@@ -26,7 +26,7 @@ func open_for(_section: String) -> void:
 	_scroll = StoneScroll.make(_list)
 	body.add_child(_scroll)
 	_scroll.resized.connect(_heights)
-	claim_btn = _button("CLAIM", "gold", 108.0, "gift")
+	claim_btn = _button("CLAIM ALL", "gold", 108.0, "gift")
 	claim_btn.name = "ClaimBtn"
 	claim_btn.pressed.connect(_on_claim)
 	body.add_child(claim_btn)

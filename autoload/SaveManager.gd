@@ -48,7 +48,7 @@ func create_default_save(now_ts: int = -1) -> Dictionary:
 		},
 		"currencies": Economy.start_wallet(),   # data/economy.json startWallet
 		"skillTree": {},
-		"migrations": {SaveMigration.STARTERS_MARK: true},
+		"migrations": SaveMigration.starter_marks(),
 		"progression": {
 			"highestChapter": 1,
 			"highestStage": 1,
@@ -95,7 +95,7 @@ func create_default_save(now_ts: int = -1) -> Dictionary:
 			"upgradeReliefDayKey": "", "upgradeReliefUsedToday": 0,
 		},
 		"tutorial": {"step": "LANG", "gift": false, "sword": "", "seen": []},   # TutorialFlow: where the new player is, the sword he was given, the screens introduced
-		"settings": {"musicVolume": 1.0, "sfxVolume": 1.0, "fps": FrameRate.DEFAULT, "language": "en"},
+		"settings": {"musicVolume": 1.0, "sfxVolume": 1.0, "fps": FrameRate.DEFAULT, "language": "en", "heroArt": "pixel"},
 	}
 
 

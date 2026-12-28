@@ -1,7 +1,7 @@
 class_name NodeStep
 extends Control
-## Between two nodes: the road of the run comes up large over the arena while the next enemy walks in, the fire runs from the node just done to the next
-## one, whose plate is struck and named, then the road shrinks into the small one of the top band (RunRail). It takes no time of its own: the fight below begins meanwhile.
+## Between two nodes: the road of the run comes up large over the arena while the fallen enemy goes and the next one comes in, the fire runs from the node just done to the next
+## one, whose plate is struck and named, then the road shrinks into the small one of the top band (RunRail). It takes no time of its own: the fight below begins meanwhile (ExpeditionOverlay.once_fallen).
 
 const IN_SECS: float = 0.18
 const RUN_SECS: float = 0.50

@@ -71,6 +71,9 @@ func t_home() -> void:
 	for b: Node in home.home_view.find_children("*", "Button", true, false):
 		if Audit.role_of(b as Button) == "primary": prim += 1
 	a.chk("Home: PLAY is the one primary of the hub (%d)" % prim, prim == 1 and Audit.role_of(a.find(home.home_view, "PLAY")) == "primary")
+	a.chk("Home: a finished quest is the one gold face, DAILY waits with its dot", Audit.role_of(home.home_view.next_goal) == "reward" and Audit.role_of(home.home_view.daily_btn) == "secondary" and home.home_view.daily_btn.dot.visible)
+	while str(NextGoalBar.pick().get("kind", "")) == "QUEST": NextGoalBar.take(NextGoalBar.pick()["quest"])
+	home.call("_refresh_badges")
 	a.chk("Home: the gift waiting turns DAILY reward (gold), QUESTS stays secondary", Audit.role_of(home.home_view.daily_btn) == "reward" and Audit.role_of(a.find(home.home_view, "QUESTS")) == "secondary")
 	var prev: Button = home.home_view.find_child("PrevStageBtn", true, false) as Button
 	var nxt: Button = home.home_view.find_child("NextStageBtn", true, false) as Button
@@ -156,6 +159,18 @@ func t_popups() -> void:
 	a.chk("Ad boost: its own hand dimming is gone, the kit dims the content once", ButtonKit.is_dimmed(a.find(boost, "NO ADS LEFT")))
 	boost.visible = false
 	Torches.store()["left"] = 0
+	home.home_view.trial.pressed.emit()
+	await process_frame
+	var tb: HeroTrialBoard = home.popup_host.get_node("HeroTrialBoard") as HeroTrialBoard
+	a.screen("Hero trial", tb)
+	a.expect("Hero trial", tb, "WATCH AD", "reward")
+	var mine: String = str(root.get_node("SaveManager").get("data")["roster"]["selectedHeroId"])
+	HeroTrial.start("hero_althea_cineris"); HeroUnlock.select(mine)
+	tb.open()
+	a.screen("Hero trial, his time running", tb)
+	a.expect("Hero trial, his time running", tb, "CHOOSE", "primary")
+	tb.visible = false
+	root.get_node("SaveManager").get("data")["roster"]["heroTrial"] = {"heroId": "", "expiresAt": 0}
 	var torches: TorchBoard = TorchBoard.open_on(home.popup_host)
 	await a.wait(24)
 	a.screen("Torches, none left", torches)

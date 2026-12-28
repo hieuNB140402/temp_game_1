@@ -1,15 +1,11 @@
 class_name RealmFloor
 extends Node
-## Khai Mở: A Tu La Giới while it lasts: the crevasse the skill split across the floor stays open, a dark line between dim crimson lips with a pulse
-## running out along it and a few embers rising (the "persistent" layers of vfx_karma_realm in data/karma_fx.json: role "floor" loops on the floor
-## behind the fighters, role "close" plays once when the realm ends: it flares and seals). Nothing over the fighters or the HUD. KarmaAura feeds it
-## the realm's turns on every karma change.
+## Khai Mở: A Tu La Giới splits the ground, and the ground seals right after the blow (the owner, 2026-12-28: a crevasse that stayed open for the realm's turns read as a
+## fault). The "persistent" layer "close" of vfx_karma_realm in data/karma_fx.json takes over from the skill's own split "after" s after the blow: it flares and is gone.
+## That the realm still lasts is told by its icon under the HP bar and the blade's colour. KarmaAura feeds it the realm's turns on every karma change.
 
 const VFX: String = "vfx_karma_realm"
-var _loop: AnimatedSprite2D
-var _open: bool = false
-var _token: int = 0
-var _at: Vector2 = Vector2.ZERO   # the enemy's feet when the realm opened: the crevasse is laid out from the point he struck in front of them
+var _turns: int = 0
 
 
 ## The persistent layer of that role, or {} when it is not rendered.
@@ -21,35 +17,13 @@ static func layer(role: String) -> Dictionary:
 	return {}
 
 
-## turns = the realm's turns left; cast = it opens now under the skill (its own split plays first, the loop takes over "after" s later), else it was
-## already open (carried in from the last fight) and shows at once.
+## turns = the realm's turns left. Only the skill splits the floor (`cast`, and more turns than before), never the turns carried in from the last fight.
 func set_turns(turns: int, hero: Node2D, enemy: Node2D, cast: bool) -> void:
-	if turns > 0 and not _open:
-		_open = true
-		var d: Dictionary = layer("floor")
-		if d.is_empty() or hero == null or enemy == null:
-			return
-		_token += 1
-		var my: int = _token
-		_at = enemy.global_position   # now: by the time the loop takes over the enemy may be on its way to attack
-		var go: Callable = func() -> void:
-			if my == _token and _open and is_instance_valid(hero):
-				_loop = _play(d, hero, _at, true)
-		if cast:
-			VfxKit.later(self, float(d.get("after", 0.0)), go)
-		else:
-			go.call()
-	elif turns <= 0 and _open:
-		_open = false
-		_token += 1
-		if _loop != null and is_instance_valid(_loop):
-			_loop.queue_free()
-			var c: Dictionary = layer("close")
-			if not c.is_empty() and hero != null:
-				_play(c, hero, _at, false)
-		_loop = null
-
-
-func _play(d: Dictionary, hero: Node2D, feet: Vector2, loop: bool) -> AnimatedSprite2D:
-	var at: Vector2 = feet + Vector2(float(d.get("dx", 0.0)), float(d.get("dy", 0.0)))
-	return FxFlip.play(hero.get_parent(), str(d["fx"]), at, {"px": d.get("px", 4.963), "loop": loop, "z": 0, "behind": hero})   # on the floor, behind the fighters
+	var opens: bool = cast and turns > _turns
+	_turns = turns
+	var d: Dictionary = layer("close")
+	if not opens or d.is_empty() or hero == null or enemy == null: return
+	var at: Vector2 = enemy.global_position + Vector2(float(d.get("dx", 0.0)), float(d.get("dy", 0.0)))   # now: the enemy may be on its way to attack by then
+	VfxKit.later(self, float(d.get("after", 0.0)), func() -> void:
+		if is_instance_valid(hero):
+			FxFlip.play(hero.get_parent(), str(d["fx"]), at, {"px": d.get("px", 4.963), "loop": false, "z": 0, "behind": hero}))   # on the floor, behind the fighters

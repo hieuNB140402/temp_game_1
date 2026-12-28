@@ -47,8 +47,11 @@ static func show_map(ov: ExpeditionOverlay) -> void:
 	ov.refresh_strip()
 
 
-## The hero is on node `id`: its battle, trap gauntlet or event.
-static func enter(ov: ExpeditionOverlay, id: String) -> void:
+## The hero is on node `id`: its battle, trap gauntlet or event, once the last room's foe is gone.
+static func enter(ov: ExpeditionOverlay, id: String) -> void: ov.once_fallen(_enter.bind(ov, id))
+
+
+static func _enter(ov: ExpeditionOverlay, id: String) -> void:
 	var tr: TreasureRun = _tr(ov)
 	var nd: Dictionary = tr.node(id)
 	var t: String = str(nd.get("type", "BATTLE"))

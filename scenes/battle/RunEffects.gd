@@ -105,7 +105,8 @@ func first(block: String) -> Dictionary:
 
 ## Runs every trigger listening to `event`. Info: turn_start {"player": bool}; parry {"perfect": bool}.
 ## A trigger can ask for `side` ("player" / "enemy", turn_start) or `perfect` (parry). Its actions are summed over all
-## matching triggers and applied once, so two heals show as one number: loseMaxHpPct, healMaxHpPct, gainAp, cleanse.
+## matching triggers and applied once, so two heals show as one number: healMaxHpPct, gainAp, cleanse. loseMaxHpPct (as the hero's turn
+## begins) goes to the fight's StageToll, which shows why before it takes it.
 func fire(event: String, fsm: BattleFSM, info: Dictionary = {}) -> Dictionary:
 	var sum: Dictionary = {"loseMaxHpPct": 0.0, "healMaxHpPct": 0.0, "gainAp": 0, "cleanse": false, "fired": []}
 	if sky != null and event == "turn_start": sky.on_turn_start(fsm, bool(info.get("player", true)))
@@ -114,7 +115,9 @@ func fire(event: String, fsm: BattleFSM, info: Dictionary = {}) -> Dictionary:
 			var tr: Dictionary = t as Dictionary
 			if not _matches(tr, event, info):
 				continue
-			sum["loseMaxHpPct"] = float(sum["loseMaxHpPct"]) + float(tr.get("loseMaxHpPct", 0.0))
+			var lose: float = float(tr.get("loseMaxHpPct", 0.0))
+			sum["loseMaxHpPct"] = float(sum["loseMaxHpPct"]) + lose
+			if lose > 0.0: fsm.toll.owe(fsm, str(e.get("mutator", e.get("id", ""))), lose)   # a drain never kills: it stops at 1 HP
 			sum["healMaxHpPct"] = float(sum["healMaxHpPct"]) + float(tr.get("healMaxHpPct", 0.0))
 			sum["gainAp"] = int(sum["gainAp"]) + int(tr.get("gainAp", 0))
 			sum["cleanse"] = bool(sum["cleanse"]) or bool(tr.get("cleanse", false))
@@ -134,11 +137,6 @@ static func _matches(tr: Dictionary, event: String, info: Dictionary) -> bool:
 
 
 static func _apply(sum: Dictionary, fsm: BattleFSM) -> void:
-	var bus: Node = fsm._autoload("EventBus")
-	var lose: float = float(sum["loseMaxHpPct"])
-	if lose > 0.0 and fsm.player_hp > 1:   # a drain never kills: it stops at 1 HP
-		fsm.player_hp = maxi(1, fsm.player_hp - maxi(1, roundi(float(fsm.player_max_hp) * lose)))
-		bus.emit_signal("unit_hp_changed", true, fsm.player_hp, fsm.player_max_hp)
 	if bool(sum["cleanse"]):
 		(fsm._statuses["player"] as Array).clear()
 	var heal: float = float(sum["healMaxHpPct"])

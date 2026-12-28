@@ -80,8 +80,6 @@ class Tap extends Button:
 		face = ArchiveKit.card()
 		face.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		add_child(face)
-		button_down.connect(func() -> void: modulate = Color(1.25, 1.25, 1.25))
-		button_up.connect(func() -> void: modulate = Color.WHITE)
 
 	func set_lit(on: bool) -> void: face.self_modulate = ArchiveKit.LIT if on else Color.WHITE
 

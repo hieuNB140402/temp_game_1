@@ -248,7 +248,7 @@ static func _riposte(host: Node, e: Vector2) -> void:
 
 
 # ---------------------------------------------------------------- Khai Mở: A Tu La Giới: the gather, the leap's slashes, the tear in the air, the impact and the floor split across the
-# arena are pixel sheets (data/karma_fx.json, make_realm_fx.py; the realm's floor while it lasts is RealmFloor's); here only their camera beats: a layer's
+# arena are pixel sheets (data/karma_fx.json, make_realm_fx.py; the ground sealing again is RealmFloor's); here only their camera beats: a layer's
 # "shake" at "shakeT" for "shakeSecs", and "hitStop" [secs, time scale] at "hitStopT" (s from the action start). The old violet rift stays without the sheets.
 
 static func _realm(host: Node, h: Vector2, e: Vector2) -> void:

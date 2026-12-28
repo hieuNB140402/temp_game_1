@@ -202,11 +202,11 @@ static func is_paid(hero_id: String, gift: Dictionary) -> bool:
 static func is_ready(hero_id: String, gift: Dictionary) -> bool: return level(hero_id) >= int(gift["level"]) and not is_paid(hero_id, gift)
 
 
-## Marks every waiting gift as taken and returns them; ArchiveBook.claim pays and saves.
-static func take_gifts(hero_id: String) -> Array[Dictionary]:
+## Marks the waiting gifts as taken and returns them, all or only that of the level `only`; ArchiveBook.claim pays and saves.
+static func take_gifts(hero_id: String, only: int = 0) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for g: Variant in gifts():
-		if is_ready(hero_id, g as Dictionary): out.append(g as Dictionary)
+		if is_ready(hero_id, g as Dictionary) and only in [0, int((g as Dictionary)["level"])]: out.append(g as Dictionary)
 	if out.is_empty(): return out
 	var e: Dictionary = _entry(hero_id)
 	for g: Dictionary in out: (e["gifts"] as Array).append(int(g["level"]))

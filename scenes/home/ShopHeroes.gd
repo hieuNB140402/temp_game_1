@@ -108,7 +108,7 @@ static func picture(hero_id: String, open: bool, rank: String, side: float = PIC
 	var path: String = ART_DIR % hero_id   # the owner's avatar art when it exists, the helmet icon until then
 	if ResourceLoader.exists(path):
 		art.texture = load(path) as Texture2D
-		UiKit.crisp(art)
+		art.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS   # a painting, no pixel picture
 	else:
 		art.texture = UiKit.icon("helmet")
 		art.texture_filter = UiKit.ICON_FILTER

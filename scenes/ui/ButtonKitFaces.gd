@@ -2,7 +2,7 @@ class_name ButtonKitFaces
 extends RefCounted
 ## The faces behind ButtonKit (docs/ai_specs/10_redesign.md section 7): the six NORMAL recipes (primary, reward, secondary, danger,
 ## special and the shared selected face) and the three transforms that make every other state from a normal face: hover (a little
-## lighter), pressed (the face sinks, the bevel turns over) and locked (desaturated, dark, no glow, no studs).
+## lighter), pressed (the same face, UiPress lays black over it) and locked (desaturated, dark, no glow, no studs).
 ## Never call this directly: ButtonKit.box caches what it returns, and a cached box is never changed.
 
 const STUD: Color = Color("8f97ab")
@@ -62,11 +62,7 @@ static func derive(src: ChamferBox, state: String) -> ChamferBox:
 		"hover":
 			b.fill_top = src.fill_top.lightened(0.10); b.fill_bottom = src.fill_bottom.lightened(0.06)
 			b.rim = src.rim.lightened(0.08); b.light = 1.14
-		"pressed":   # the face sinks (the gradient turns over, darker) and the bevel turns over: a lit bottom-right edge
-			b.fill_top = src.fill_bottom.darkened(0.16); b.fill_bottom = src.fill_bottom.lerp(src.fill_top, 0.25)
-			b.rim = src.rim.darkened(0.19); b.rim_light = src.rim_dark; b.rim_dark = src.rim_light.darkened(0.16)
-			b.glow = Color(src.glow, src.glow.a * 0.5); b.face_glow = Color(src.face_glow, src.face_glow.a * 0.5)
-			b.inner = Color(src.inner, src.inner.a * 0.5); b.light = 0.8
+		"pressed": pass   # the same face: the black layer over it is UiPress
 		"locked":   # clearly out of use: grey, dark, flat; the rim stays a little lighter than the face so the shape still reads
 			b.fill_top = _dull(src.fill_top, 1.0); b.fill_bottom = _dull(src.fill_bottom, 1.0)
 			b.rim = _dull(src.rim, 0.8); b.rim_light = _dull(src.rim_light, 0.78); b.rim_dark = _dull(src.rim_dark, 0.9)

@@ -70,7 +70,7 @@ func _on_passive(kind: String, value: int) -> void:
 
 
 func _on_state(state: int) -> void:
-	if state == BattleFSM.State.BATTLE_INIT or state == BattleFSM.State.BATTLE_DEFEAT:
+	if state == FightState.BATTLE_INIT or state == FightState.BATTLE_DEFEAT:
 		drop()
 
 

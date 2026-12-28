@@ -65,6 +65,7 @@ static func _rows(hud: Node) -> void:
 	_status_row(hvb, BoxContainer.ALIGNMENT_BEGIN)
 	var evb: VBoxContainer = (hud.get("enemy_card") as Node).get_node("VBox") as VBoxContainer
 	var row: HBoxContainer = _status_row(evb, BoxContainer.ALIGNMENT_END)
+	_break_row(hud.get("enemy_break_bar") as ProgressBar, evb)
 	var wave: Label = hud.get("wave_lbl") as Label
 	wave.reparent(row)
 	wave.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -72,6 +73,31 @@ static func _rows(hud: Node) -> void:
 	title.name = "EnemyTitle"
 	title.visible = false
 	(hud.get("enemy_name_lbl") as Node).get_parent().add_child(title)
+
+
+## The Break bar carries its name at its empty end; the row is no taller than the bar, so both sides stay level.
+static func _break_row(bar: ProgressBar, vb: VBoxContainer) -> void:
+	var row := HBoxContainer.new()
+	row.name = "BreakRow"
+	row.add_theme_constant_override("separation", 14)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	vb.add_child(row)
+	vb.move_child(row, bar.get_index())
+	var name_lbl := Label.new()
+	name_lbl.name = "BreakName"
+	name_lbl.text = Loc.tc("bar", "BREAK"); name_lbl.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	UiTokens.style(name_lbl, "caption", UiTokens.ICE_LIGHT)
+	name_lbl.add_theme_font_size_override("font_size", 24)
+	name_lbl.add_theme_constant_override("outline_size", 6)
+	var seat := Control.new()
+	seat.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	seat.add_child(name_lbl)
+	var need: Vector2 = name_lbl.get_theme_font("font").get_string_size(name_lbl.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 24)
+	seat.custom_minimum_size = Vector2(ceilf(need.x) + 2.0, BREAK_H)
+	name_lbl.position = Vector2(0.0, roundf((BREAK_H - need.y) * 0.5))
+	row.add_child(seat)
+	bar.reparent(row)
+	bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
 
 static func _status_row(vb: VBoxContainer, align: BoxContainer.AlignmentMode) -> HBoxContainer:

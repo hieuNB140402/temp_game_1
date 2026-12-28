@@ -120,7 +120,22 @@ func _starters(stm: Node) -> void:
 	sm.set("data", old)
 	chk("an old save keeps Armor-Rending Edge and Raise the Bulwark", old["skillTree"][HERO]["unlocked"] == ["n_pierce", "n_rend", "n_bulwark"])
 	chk("its loadout and levels stay", stm.call("get_loadout", HERO) == (["sk_aldric_rend", "sk_aldric_pierce", "sk_aldric_bulwark"] as Array[String]) and int(stm.call("get_level", HERO, "sk_aldric_bulwark")) == 3)
+	_branches(stm, sm)
 	sm.set("data", was)
+
+
+## Every other hero starts with his whole first branch; an older save keeps the two that were free, for the heroes it owns.
+func _branches(stm: Node, sm: Node) -> void:
+	for hero: String in ["hero_hellfire_samurai", "hero_althea_cineris", "hero_valeria_veyr"]:
+		sm.set("data", sm.call("create_default_save"))
+		var nodes: Array = (stm.call("get_tree_def", hero) as Dictionary)["nodes"]
+		var first: String = str(((stm.call("get_tree_def", hero) as Dictionary)["branches"] as Array)[0]["id"])
+		var want: Array = nodes.filter(func(n: Dictionary) -> bool: return str(n["branch"]) == first).map(func(n: Dictionary) -> String: return str(n["skillId"]))
+		chk("%s has his first branch open and equipped (%d)" % [hero, want.size()], stm.call("get_unlocked_skill_ids", hero) == want and stm.call("get_loadout", hero) == want and want.size() == (4 if hero == "hero_hellfire_samurai" else 3))
+		var keep: Array = SaveMigration.OLD_STARTERS["branchStarters"][hero]
+		var old: Dictionary = {"migrations": {"aldricStarters": true}, "roster": {"unlockedHeroes": [HERO, hero]}, "skillTree": {}}
+		SaveMigration.keep_old_starters(old); SaveMigration.keep_old_starters(old)
+		chk("an old save keeps the two of %s, and only his" % hero, (old["skillTree"] as Dictionary).size() == 1 and old["skillTree"][hero]["unlocked"] == keep)
 
 
 func test_tree_and_sound() -> void:

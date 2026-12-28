@@ -27,6 +27,7 @@ Mỗi dòng là một file. Đặt tên file đúng **id** (đuôi tuỳ ý: wav
 | ★ | `tail_crack` | `atk_tailwhip` 440 | Đuôi quất, chạm ở 120 ms | 0.6 s | roi da dày, đanh |
 | ★ | `roar_howl` | `atk_roar` 1190 | Frenzied Howl, mở pha 2 | 1.35 s | sư tử và gấu gầm, hạ một quãng tám |
 | ★ | `roar_wave` | `atk_roar` 1450 | Sóng gầm quét tới hero | 0.6 s | không khí đập, bụi đá |
+| ★ | `enter_roar` | `enter` 1030 | Vào trận: há miệng gầm, tiếng bật ra ở 120 ms | 1.35 s | gầm thú lớn, trầm, rách, xích và chìa khóa rung theo |
 |  | `hurt_grunt` | `hurt` 0, `hurt_stunned` 0 | Trúng đòn | 0.34 s | gằn cụt, giáp sắt |
 |  | `stagger_groan` | `stagger` 40 | Choáng: khuỵu gối, chống đao | 1.1 s | rên trầm, sắt nện sàn |
 |  | `rise_growl` | `recover` 60 | Hết choáng: chống đao đứng dậy, gầm | 0.95 s | thở phì rồi gầm |

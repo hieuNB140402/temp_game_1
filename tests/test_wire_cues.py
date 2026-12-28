@@ -47,6 +47,10 @@ with tempfile.TemporaryDirectory() as tmp:
         scratch_audio["sounds"].pop("hs_" + cue["id"], None)
         (scratch_hero["skills"].get(cue["skill"], {}) if cue["skill"] else scratch_hero).pop(cue["event"], None)
         (root / "assets/audio/sfx/heroes" / manifest["hero"] / f"{cue['id']}.wav").unlink(missing_ok=True)
+    for key, entry in list(scratch_audio["sounds"].items()):   # a sound of something else that borrows one of those files (rule_flame_bite)
+        name = str(entry.get("file", "")).removeprefix("res://")
+        if name.startswith("assets/audio/sfx/heroes/" + manifest["hero"]) and not (root / name).exists():
+            del scratch_audio["sounds"][key]
     (root / "data" / "audio.json").write_text(json.dumps(scratch_audio), encoding="utf-8")
     for name in ("step_pop2.wav", "pyre_burst2.WAV", "stance_inferno.wav", "not_a_cue.wav"):
         tone(files / name)
@@ -99,6 +103,6 @@ with tempfile.TemporaryDirectory() as tmp:
     erun("wire", str(efiles))
     mv = json.loads((root / "data" / "audio.json").read_text(encoding="utf-8"))["enemies"]["enemy_malvok"]
     chk("an enemy cue without a sound is removed again", "atk_cleave" not in mv["clips"] and "atk_claw" in mv["clips"])
-    chk("enemy status counts the cues with a sound", "2/30" in erun("status").stdout)
+    chk("enemy status counts the cues with a sound", "2/31" in erun("status").stdout)
 print("WIRETEST pass=%d fail=%d" % (ok, bad))
 sys.exit(1 if bad else 0)

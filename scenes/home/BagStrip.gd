@@ -31,7 +31,11 @@ var _rows: int = 1
 func _ready() -> void:
 	add_theme_stylebox_override("panel", HomeChrome.make("plate"))
 	gui_input.connect(func(ev: InputEvent) -> void:
-		if ev is InputEventMouseButton and not (ev as InputEventMouseButton).pressed and (ev as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT: open_pressed.emit())
+		var tap: InputEventMouseButton = ev as InputEventMouseButton
+		if tap == null or tap.button_index != MOUSE_BUTTON_LEFT: return
+		if tap.pressed: UiTap.hold(self); UiPress.down(self); return
+		UiTap.let_go(self); UiPress.up(self)
+		if not tap.canceled: open_pressed.emit())
 	var title: Label = ArchiveArt.text("INVENTORY", 38, UiTokens.GOLD_LIGHT, false)
 	UiTokens.style(title, "title", UiTokens.GOLD_LIGHT)
 	title.add_theme_font_size_override("font_size", 38)

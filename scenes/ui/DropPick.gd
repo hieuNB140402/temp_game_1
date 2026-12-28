@@ -24,8 +24,6 @@ static func make(icon_name: String, new_options: Array[String], start: int, appl
 	d.custom_minimum_size = Vector2(0.0, HEIGHT)
 	ButtonKit.card(d, "the closed row of a list that drops down")
 	for state: String in ["normal", "hover", "pressed", "hover_pressed"]: d.add_theme_stylebox_override(state, StoneFrame.make("slot"))
-	d.button_down.connect(func() -> void: d.modulate = Color(0.72, 0.72, 0.78))
-	d.button_up.connect(func() -> void: d.modulate = Color.WHITE)
 	var hb := HBoxContainer.new()
 	hb.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	hb.offset_left = 26.0; hb.offset_right = -30.0

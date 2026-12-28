@@ -32,9 +32,10 @@ static func at(sk: Dictionary, level: int) -> Dictionary:
 			if kf.has(key): kf[key] = float(kf[key]) * k
 		for b: Variant in kf.get("bonus", []) as Array:
 			if (b as Dictionary).has("mult"): (b as Dictionary)["mult"] = float((b as Dictionary)["mult"]) * k
-	else:
+	if kf.has("blast"): kf["blastK"] = k   # Netherworld Step cuts and sets the fire off: both grow
+	if float(sk.get("damageMultiplier", 0.0)) <= 0.0:
 		if kf.has("healPctPerAbsorb"): kf["healPctPerAbsorb"] = float(kf["healPctPerAbsorb"]) * k
-		for key: String in ["blast", "mark", "body"]:
+		for key: String in ["mark", "body"]:
 			if kf.has(key): kf[key + "K"] = k
 		if wd.has("heal"):
 			var hl: Array = wd["heal"] as Array

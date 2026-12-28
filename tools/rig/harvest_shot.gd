@@ -85,7 +85,7 @@ func g_entry() -> void:
 	home.popup_host.add_child(page)
 	page.open_for("HEROES", "hero_aldric_veyr")
 	await _wait(20)
-	page.call("_on_claim")
+	page.claim_btn.pressed.emit()
 	await _film("entry")
 
 
@@ -95,7 +95,7 @@ func g_feats() -> void:
 	await _wait(20)
 	var page: ArchiveFeats = last_of(home.popup_host, "ArchiveFeats") as ArchiveFeats
 	if page == null: page = home.popup_host.get_child(-1) as ArchiveFeats
-	page.call("_on_claim")
+	page.claim_btn.pressed.emit()
 	await _film("feats")
 
 

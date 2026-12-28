@@ -55,10 +55,10 @@ const FS_SMALL: int = 25
 const FS_CAPTION: int = 22
 const FS_NUMBER: int = 40
 
-const FONT_BODY: String = "res://assets/fonts/BeVietnamPro-SemiBold.ttf"
-const FONT_BODY_BOLD: String = "res://assets/fonts/BeVietnamPro-Bold.ttf"
+const FONT_BODY: String = "res://assets/fonts/Grenze-SemiBold.ttf"
+const FONT_BODY_BOLD: String = "res://assets/fonts/Grenze-Bold.ttf"
 const FONT_TITLE: String = "res://assets/fonts/GrenzeGotisch[wght].ttf"
-const FONT_NUMBER: String = "res://assets/fonts/VT323-Regular.ttf"
+const FONT_NUMBER: String = "res://assets/fonts/Grenze-Number.ttf"
 
 ## Japanese and Korean letters, only those the game's texts hold (tools/i18n/make_cjk_fonts.py: run it after changing a ja_ or ko_ table): the serif stands behind the gothic titles, the sans behind the rest.
 const CJK_SERIF: String = "res://assets/fonts/CjkSerif-Bold.otf"
@@ -67,7 +67,7 @@ const CJK_SANS: String = "res://assets/fonts/CjkSans-Bold.otf"
 static var _fonts: Dictionary = {}
 
 
-## Body text: Be Vietnam Pro (full Vietnamese set).
+## Body text: Grenze, the roman sister of the gothic titles, brought to the size of the layouts (tools/i18n/make_text_fonts.py).
 static func body_font() -> Font:
 	return _font("body", FONT_BODY, 0)
 
@@ -81,7 +81,7 @@ static func title_font() -> Font:
 	return _font("title", FONT_TITLE, 700)
 
 
-## Numbers (currencies, HP, costs): VT323 pixel digits.
+## Numbers (currencies, HP, costs): Grenze with digits of one width.
 static func number_font() -> Font:
 	return _font("number", FONT_NUMBER, 0)
 
@@ -95,7 +95,9 @@ static func _font(key: String, path: String, weight: int) -> Font:
 	if weight > 0:
 		var v := FontVariation.new()
 		v.base_font = base
-		v.variation_opentype = {TextServerManager.get_primary_interface().name_to_tag("wght"): weight}
+		var ts: TextServer = TextServerManager.get_primary_interface()
+		v.variation_opentype = {ts.name_to_tag("wght"): weight}
+		v.opentype_features = {ts.name_to_tag("lnum"): 1}   # digits as tall as the capitals
 		f = v
 	_fonts[key] = f
 	return f

@@ -15,26 +15,15 @@ static func _additive(n: CanvasItem) -> void:
 
 ## Streak sparks: a bright head with a fading tail, thrown outward fast and shrinking. `aim` (radians) + `cone` limit the directions (cone = TAU for all around).
 static func streaks(host: Node, p: Vector2, count: int, len_min: float, len_max: float, dist: float, head: Color, life: float, aim: float = 0.0, cone: float = TAU) -> void:
+	var all: Streaks = Streaks.burst(host, head, life)
 	for i: int in range(count):
 		var a: float = aim + randf_range(-cone * 0.5, cone * 0.5)
 		var d := Vector2(cos(a), sin(a))
-		var line := Line2D.new()
-		line.points = PackedVector2Array([Vector2.ZERO, Vector2(randf_range(len_min, len_max), 0.0)])
-		var g := Gradient.new()
-		g.set_color(0, Color(head.r, head.g * 0.55, head.b * 0.2, 0.0))
-		g.set_color(1, head)
-		line.gradient = g
-		line.width = randf_range(2.0, 4.5)
-		line.rotation = a
-		line.position = p + d * randf_range(6.0, 26.0)
-		line.z_index = 62
-		_additive(line)
-		host.add_child(line)
-		var tw: Tween = _tw(line).set_parallel(true)
-		tw.tween_property(line, "position", line.position + d * dist * randf_range(0.55, 1.0), life).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
-		tw.tween_property(line, "scale:x", 0.2, life)
-		tw.tween_property(line, "modulate:a", 0.0, life * 0.45).set_delay(life * 0.55)
-		tw.chain().tween_callback(line.queue_free)
+		var length: float = randf_range(len_min, len_max)
+		var width: float = randf_range(2.0, 4.5)
+		var from: Vector2 = p + d * randf_range(6.0, 26.0)
+		all.add(from, d, dist * randf_range(0.55, 1.0), length, width)
+	all.fly()
 
 
 ## Embers that arc up and fall (they follow the game's time scale, so they hang in the slow-motion).

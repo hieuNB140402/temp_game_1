@@ -7,10 +7,10 @@ signal picked(index: int)
 var buttons: Array[SlateButton] = []
 
 
-## `first`: the language of the phone, the lit button.
-func languages(first: String) -> void:
+## No button is lit: none is suggested (the owner).
+func languages() -> void:
 	var names: Array = Loc.LANGS.map(func(c: String) -> String: return str(Loc.NAMES[c]))
-	_ask("Language", names, Loc.LANGS.find(first))
+	_ask("Language", names, -1)
 	dim.color.a = 0.0
 
 

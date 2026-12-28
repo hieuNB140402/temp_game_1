@@ -80,14 +80,12 @@ static func cell(rank: String, state: String = "", selected: bool = false) -> Ch
 		b.rim = Color("e9b23c"); b.rim_light = Color("fff0a8"); b.glow = Color("ffbe3c", 0.6); b.glow_px = 9.0
 	if state == "hover":
 		b.fill_top = b.fill_top.lightened(0.08)
-	elif state == "press":
-		b.fill_top = b.fill_top.darkened(0.25); b.fill_bottom = b.fill_bottom.darkened(0.2)
 	return b
 
 
 static func cell_states(btn: Button, rank: String, selected: bool = false) -> void:
 	for st: String in ["normal", "hover", "pressed", "disabled", "focus"]:
-		var kind: String = {"hover": "hover", "pressed": "press"}.get(st, "") as String
+		var kind: String = "hover" if st == "hover" else ""
 		btn.add_theme_stylebox_override(st, StyleBoxEmpty.new() if st == "focus" else cell(rank, kind, selected))
 
 
@@ -187,8 +185,6 @@ class HangTab extends Button:
 		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_body.add_child(row)
 		resized.connect(_fit)
-		button_down.connect(func() -> void: _body.modulate = Color(0.72, 0.72, 0.78))
-		button_up.connect(func() -> void: _body.modulate = Color.WHITE)
 		ButtonKit.attach_lock_dim(self, [row])   # the face is not dimmed again: the locked box is already grey
 		draw.connect(func() -> void:
 			if disabled != _shown_locked:

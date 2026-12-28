@@ -106,6 +106,13 @@ func node() -> Dictionary:
 	return {"type": "BATTLE", "role": role, "enemyId": eid, "statScale": sc["statScale"], "hpScale": sc["hpScale"], "atkScale": sc["atkScale"], "shieldLayers": shields_of(floor_num, role), "floor": floor_num}
 
 
+## The enemies of the next `n` floors, as next_floor() will draw them; nothing moves. A Curse taken on the way may change a draw: that enemy is then read as he comes.
+func peek(n: int) -> Array[String]:
+	var was: Array = [rng.state, floor_num, _last_enemy, rules.duplicate(), new_rules.duplicate()]; var out: Array[String] = []
+	for i: int in range(n): out.append(str(next_floor()["enemyId"]))
+	rng.state = int(was[0]); floor_num = int(was[1]); _last_enemy = str(was[2]); rules.assign(was[3] as Array); new_rules.assign(was[4] as Array)
+	return out
+
 ## Moves to the next floor; the ladder rules due there join (new_rules).
 func next_floor() -> Dictionary:
 	floor_num += 1
@@ -168,7 +175,7 @@ func floor_loot(role: String, execution_kills: int = 0) -> Dictionary:
 	var g: Array = rw.get("gold", [70, 8]) as Array
 	var s: Array = rw.get("upgradeStones", [3, 0.25]) as Array
 	var gold: float = (float(g[0]) + float(g[1]) * float(floor_num)) * mult
-	gold *= 1.0 + float(CombatMech.cfg().get("execution", {}).get("killBonusGoldPct", 0.0)) * float(execution_kills)   # a kill by EXECUTE pays more, as in a stage
+	gold *= 1.0 + float(MechCfg.cfg().get("execution", {}).get("killBonusGoldPct", 0.0)) * float(execution_kills)   # a kill by EXECUTE pays more, as in a stage
 	return {"gold": ModePay.amount("gold", gold), "upgradeStones": ModePay.amount("upgradeStones", (float(s[0]) + float(s[1]) * float(floor_num)) * mult),
 		"gems": ModePay.amount("gems", float((rw.get("gems", {}) as Dictionary).get(role, 0)) * (1.0 + reward_pct())), "hellEmber": int((rw.get("hellEmber", {}) as Dictionary).get(role, 0))}
 

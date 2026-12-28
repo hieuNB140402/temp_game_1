@@ -3,6 +3,31 @@
 Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đến 15.7, 16.1, 16.2 đang làm). Việc phát hành chi tiết nằm ở
 `docs/release_checklist_android.md`. Ở đây chỉ gom những việc còn dở, theo thứ tự nên làm.
 
+- [ ] Trên Pixel 3 (Task 20.231): chuyển chặng còn khựng không, màn Loading lâu thêm bao nhiêu, và bộ nhớ ở ải 5-5 (trên máy tính bộ nhớ hình 289 MB, mức đã duyệt 256).
+- [ ] **Quảng cáo thật:** điện thoại chưa có plugin quảng cáo, nên mọi nút XEM AD ở đó, kể cả nút dùng thử nhân vật ở Trang chủ (Task 20.227), đang ghi NGOẠI TUYẾN. Gắn plugin rồi thử lại từng nút.
+- [ ] Trên điện thoại: nút dùng thử nhân vật dưới ĐIỂM DANH (Task 20.227): có dễ thấy và dễ hiểu không, đếm ngược có chạy đúng không.
+- [ ] Trên điện thoại: chấm đỏ ở nút KỸ NĂNG (Task 20.224): bấm vào có thấy ngay chiêu mở được không, mở xong quay ra chấm có tắt không.
+- [ ] Trên điện thoại: Thư khố, trang nhân vật và quái vật (Task 20.223): chạm từng hộp quà có dễ trúng không, nhất là sáu hộp quà theo cấp nằm sát nhau.
+- [ ] Trên điện thoại: học lại hướng dẫn từ Cài đặt khi đang chọn nhân vật khác Aldric (Task 20.222): tiếng dừng và vang tiếp đúng lúc bấm, tuyệt kỹ có giọng.
+- [ ] Trên điện thoại: từ chối Khế Ước Huyết nhiều lần (Task 20.221): đầu lâu trêu có vừa tần suất không, đóng hộp thoại có tiện không.
+- [ ] Trên điện thoại: trận học tân thủ (Task 20.217): bấm loạn lúc địch lao tới xem có còn rối hình không, và chữ CHOÁNG cạnh thanh có đủ to để đọc không.
+- [ ] Trên điện thoại: lớp đen khi bấm nút (Task 20.219): chạm nhanh có kịp thấy không, độ đậm 40% có vừa không.
+- [ ] `python3 tests/test_wire_cues.py` báo 2 lỗi (dữ liệu tiếng sau khi nối không qua kiểm tra), có từ trước Task 20.219: tìm nguyên nhân.
+- [ ] Trên điện thoại: hướng dẫn nút luật ở màn 2-1 (Task 20.218): nút cuộn giấy có dễ thấy và dễ chạm không.
+- [ ] Trên điện thoại: thanh PERFECT đã căn lại (Task 20.220): xem số đếm có thẳng hàng với dãy viên ngọc không.
+- [ ] Trên máy tính bảng: bảng ĐUỐC mở trên màn chiến thắng (Task 20.225) không còn bị hàng cấp đè lên.
+- [ ] Trên điện thoại: U Minh Bộ của Samurai (Task 20.228) trừ HP cả khi địch không có Nghiệp Hỏa.
+- [ ] Trên điện thoại: chạm đúp và chạm hai ngón ở Trang chủ, Hero, Cửa hàng, Thư khố (Task 20.216): không còn mở hai màn; xem 0,3 giây nghỉ sau khi đổi màn có thấy chậm tay không.
+- [ ] Trên điện thoại: đánh vài lượt ở chương 2 và chương 5 (Task 20.214): khoảng nghỉ trước khi màn trừ HP có vừa không, hoạt ảnh khí độc và lửa đen có dễ hiểu không, tiếng có nghe rõ không.
+- [ ] Chơi thật vài ngày với giá nâng cấp kỹ năng mới (Task 20.212): Vàng có đủ cho cả trang bị lẫn kỹ năng không, cấp 4 và 5 có bị nản không. Số ngày hiện chỉ từ mô phỏng.
+- [ ] Trên điện thoại: cài bản đã giảm dung lượng (Task 20.209), đánh vài trận với cả bốn hero: hiệu ứng có hiện đủ không, mở game có chậm hơn không.
+- [ ] Trên điện thoại: bấm nút đổi kiểu nhân vật ở Trang chủ và màn Hero (Task 20.208): nút có đủ to không, đổi có khựng không, tranh có rõ không.
+- [ ] Trên điện thoại: mở CHỌN NHÂN VẬT, THƯ KHỐ > NHÂN VẬT và mua một nhân vật (Task 20.207): tranh có rõ mặt không, lúc mở trang có khựng không.
+- [ ] Hiệu năng màn trận (Task 20.206): p95 còn 21,7 ms, mục tiêu 18; còn nặng lúc tuyệt kỹ phủ kín màn hình và lúc bộ nút chiêu hiện lại sau tuyệt kỹ. Chưa đo ở mức 30 FPS và ở các chế độ khác.
+- [ ] Trên điện thoại: xem phông chữ Grenze (Task 20.205) có dễ đọc không, nhất là chữ nhỏ và mô tả chiêu.
+- [ ] Trên điện thoại: mua Samurai, Althea hoặc Valeria rồi đánh bằng bộ chiêu mở sẵn mới, cả nhánh đầu (Task 20.204); xem Althea có quá mỏng khi chưa có Hộ Thuẫn không.
+- [ ] Trên điện thoại: Home mới (Task 20.203): chạm các ải trên đường đi có dễ trúng không, chữ ĐIỂM DANH và NHIỆM VỤ có đủ to không; nhờ một người chưa chơi bao giờ nhìn Home và nói họ sẽ bấm gì trước.
+- [ ] Khi build bản phát hành (Gradle): đổi Java SDK Path trong Editor Settings sang `/usr/lib/jvm/java-21-openjdk-amd64` (Java 25 của Android Studio làm Gradle hỏng, Task 20.202).
 - [ ] Trên điện thoại: nút luật cạnh nút "?" (Task 20.201) có dễ bấm không, có bấm nhầm giữa hai nút không; thanh chặng của Kho Báu (9 ô) có đủ to để nhìn không.
 - [ ] Trên điện thoại: xem các tên mới (Task 20.197) có dễ đọc không, nhất là tên đòn của địch giữa trận (Vặn Chìa, Không Trả Lời, Mặt Trời Than).
 - [ ] Trên điện thoại: luật đỡ và né mới (Task 20.196): đỡ các đòn cuối vừa thành đỡ được (Malvok, Vaelor, Kẻ Gọi Triều Đen, Kỵ Sĩ Nhật Thực, Azkarn) xem có vừa tay không; xem Samurai và Valeria ở 4-5 có khó quá không; chơi lại bài dạy né.
@@ -39,6 +64,7 @@ Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đ�
 - [ ] Trên điện thoại: chơi thật chương 1 và 2 với số mới (Task 20.163), xem độ khó có dốc đều không, nhất là 2-4, 2-5 và 3-1; chơi Aldric ở chương 3 khi khiên Thành Lũy chỉ còn giữ tới lượt sau.
 - [ ] Cân bằng để sau (`build/playtest/tong_hop.md`, phần C): sương mù chương 3, độ chênh bốn hero ở 5-5, độ khó khi đủ đồ, Đá Nâng Cấp thừa; Althea và Valeria chưa mô phỏng ở chương 1 và 2.
 - [ ] Phát hiện khi chơi thử, chưa sửa: chỉnh lùi đồng hồ máy khóa phần thưởng ngày; save từ bản rất cũ bị thay mới; Khát Huyết không chạy ở đúng 50% máu; thua Vua Auremont rồi RETRY phải đánh lại từ đầu ải.
+- [ ] Trên Pixel 3: quái chặng sau chờ quái trước chết xong (Task 20.213): chọn Phước Lành thật nhanh sau Malvok, Veyrath, và chơi Đấu Trường, Vực Thẳm vài trận xem nhịp chờ có bị lâu không.
 - [ ] Trên Pixel 3: giọng đọc tên tuyệt kỹ của bốn nhân vật (Task 20.198): nghe loa máy có rõ lời không, nhất là Althea (tên dài, phép kêu cùng lúc) và Valeria lúc Hắc Hóa.
 - [ ] Trên Pixel 3: sáu chiêu mới của vua Auremont bằng vàng nấu chảy (Task 20.187): xem vàng có che hero quá lâu không, FPS của Hai Đêm và Mặt Trời Không Lặn, nghe sáu chiêu trên loa máy.
 - [ ] Trên Pixel 3: vua Auremont (Task 20.160), cuối ải 5-5: xem cảnh lộ diện có khựng không (lúc màn hình tối), FPS của Mặt Trời Không Lặn, cảnh vua gục, nghe tiếng trên loa điện thoại, và chơi thật xem độ khó mức C có quá tay không.
@@ -51,7 +77,8 @@ Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đ�
   - Khựng từ 100 ms: 3,9 lần/phút (mức 0,5), chủ yếu khi bấm ở Home và mở các bảng; p95 24,2 ms (mức 18).
   - Đo lại bản cuối (lượt chơi khác, chủ yếu ở Vực Thẳm): 452 MB, bộ nhớ hình 253 MB, khựng 1,1 lần/phút, p95 22,5 ms, đổi màn lâu nhất 0,5 giây. Khựng 0,3 giây sau EXECUTE của Aldric và khi chọn Phước Lành.
   - Lần đổi màn lâu nhất 1,6 giây (mức 1,5), khi thua rồi bấm CHỈ SỐ.
-  - Splash khoảng 6 giây vì phải đọc toàn bộ code; chưa đo bản release.
+  - Splash (Task 20.202, đo với engine kiểu phát hành): nhật thực sẵn sàng sau 2,9 giây, vào Home sau khoảng 8,5 giây. Muốn nhanh nữa phải tách `UnitActor` (nhân vật ở Home) khỏi code trận đấu.
+  - `tools/android/autoplay.sh` ghi thiếu phần bộ nhớ bị nén (swap): ngày 2026-12-28 nó ghi 316 MB trong khi Android tính khoảng 510 MB. Sửa cách đo (cộng `SwapPss`) rồi đo lại khi máy đã sạc và vừa khởi động lại; lần đó khựng 8 lần/phút, chủ yếu ở Home và kho trang bị, nhưng máy đang thiếu bộ nhớ.
 - [ ] Trên Pixel 3: đo lại bộ nhớ sau Task 20.154 (trên máy tính bộ nhớ hình giảm 22 đến 35 MB), xem có khựng khi về Home (tranh các trang được đọc lại) và khi tiếng của địch kế tiếp phát lần đầu không.
 - [ ] Bộ nhớ, còn có thể giảm: lưu các mảnh thân (rig) ở đúng pixel gốc thay vì phóng to 4 đến 6 lần (8 đến 14 MB mỗi hero); chỉ giữ một dạng của Syzareth (bớt khoảng 30 đến 50 MB, bạn đã chọn chưa làm).
 - [ ] Trên Pixel 3: bảy chiêu bằng tro của Aldric, nhất là tuyệt kỹ (tro rơi, thành trì, khổng lồ), xem hình, FPS và nghe tiếng vỡ tro (Task 20.139).
@@ -93,6 +120,8 @@ Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đ�
 - [ ] Trên Pixel 3: chạm một món trong Kho đồ, đổi đồ, bấm búa đe để sang Nâng cấp; giữ nút + ở Chỉ số; lật Cốt truyện bằng con dấu sáp; đóng cả ba bằng phím Back (Task 20.106).
 - [ ] Trên Pixel 3: mở rương AFK, bấm dấu + ở Vàng và Đá quý, đóng bằng phím Back; trong trận mở bảng luật rồi đóng bằng X (Task 20.107).
 - [ ] Trên Pixel 3: mở năm trang trước khi vào chế độ (Truy Nã, Tháp, Dồn Boss, Kho Báu, Nguyền Rủa), chạm tờ lệnh và tầng tháp, xem chữ trên giấy có dễ đọc không (Task 20.102).
+- [ ] Trên Pixel 3: tung tuyệt chiêu của cả bốn nhân vật và Valeria Sa Ngã, xem vệt chém có mắt nhân vật (độ nét, tốc độ khung hình); xem avatar mới ở Cửa hàng và cuối trận (Task 20.200).
+- [ ] Vệt chém tuyệt chiêu, ý chưa làm (Task 20.200): mép theo ô pixel, chiều sâu giữa nền và mặt, tiếng xé khi mở, biểu tượng trạng thái đè lên vệt.
 - [ ] Tiếng Nhật, Hàn, Đức (Task 20.199): nhờ người bản xứ đọc lại; trên Pixel 3 đổi qua từng ngôn ngữ, xem chữ và bộ nhớ.
 - [ ] Trên Pixel 3: mở Cài đặt và Tạm dừng, chạm icon để tắt tiếng, xổ danh sách ngôn ngữ (Task 20.100).
 - [ ] Trên Pixel 3: xem trang Điểm danh cả tháng, chữ và số ở ô nhỏ có dễ đọc không (Task 20.99).
@@ -172,6 +201,7 @@ Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đ�
 **Hiệu ứng mới của Samurai và động tác tra kiếm (Task 20.52, 2026-12-24): đã duyệt, đã vào game.** Việc còn lại:
 - [ ] Nghe lại: tiếng tra kiếm ở mọi chiêu, tiếng của Hellrend và Soulsever (đã dời theo động tác, chưa ai nghe).
 - [ ] Trên Pixel 3: xem 13 chiêu mới và đo FPS, nhất là Asura Realm và Yama's Slash.
+- [ ] Trên Pixel 3: xem vết nứt của A Tu La Giới khép ngay sau nhát chém (Task 20.230).
 
 **Nhịp khung hình trên điện thoại (Task 20.51, 2026-12-24): mặc định nay là 60, đã vào game.** Trận đấu ở mức 60 đều 99 đến 100% số hình; mức 30 (vẫn chọn được) chỉ khoảng 77%. Việc còn lại:
 - [ ] Đo pin và nhiệt khi chơi lâu ở mức 60.
@@ -307,12 +337,11 @@ Còn mở sau Giai đoạn 3: (a) người chơi trong sim là người tối ư
 (c) Abyss: tầng boss 10 và 20 dùng cùng một Veyrath (30 và 40 cũng vậy), nếu muốn mượt hơn thì thêm mốc tham chiếu cho Veyrath; (d) Samurai mỏng hơn Aldric (450 máu, 24 giáp) và nhanh hơn ở elite, cần cân riêng;
 (e) đòn trung bình của Malvok 8,7% máu tối đa (trần 9% cho hạng A); (f) người chơi thường (sigma 130) chỉ thắng 49% trận Veyrath, và không đỡ đòn thì không thắng được trận nào; (g) các chỗ hồi máu của chế độ giữ nguyên;
 (h) Pixel 3 chưa chạy bản này (Shop mới, giá, độ khó chế độ); (i) tiếng Việt chưa xem trên Pixel 3; chuỗi mới thêm phải có mục trong bảng (`validate_code.py`).
-Còn mở: ảnh avatar của Aldric và Samurai.
+Ảnh avatar của cả bốn nhân vật là tranh vẽ từ Task 20.200.
 
 **Màn Hero theo khuôn Home (Task 18.11, 2026-12-21): xong.** Hàng avatar (chạm là đổi hero đang dùng), hero giữa bục với 4 ô trang bị hai bên,
 bảng tên có STATS (hộp thoại 6 chỉ số) và SKILLS, 3 relic, kho đồ 5 cột có lọc, hộp thoại món đồ (so sánh, mặc / bỏ mặc), màn NÂNG CẤP và
-màn GHÉP riêng (luật ghép đổi: tự chọn 3 món chưa mặc, cấp thấp nhất). Còn mở: **ảnh avatar của bạn** (đặt `assets/sprites/ui/avatars/<id hero>.png`,
-vuông, nên 128x128, nền trong suốt; ví dụ `hero_hellfire_samurai.png`; tới lúc đó hiện biểu tượng mũ trụ), và xem trên Pixel 3.
+màn GHÉP riêng (luật ghép đổi: tự chọn 3 món chưa mặc, cấp thấp nhất). Avatar đã có (Task 20.200). Còn mở: xem trên Pixel 3.
 
 ## 1. Kế hoạch nâng cấp 5 giai đoạn
 

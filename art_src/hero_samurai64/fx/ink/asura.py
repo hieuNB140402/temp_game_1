@@ -1,7 +1,7 @@
 """Unseal: Asura Realm. Fire gathers under him and throws him up; behind him, out of ink smoke, a giant oni rises with one great katana over its head. He falls and
-it chops with him: one giant brush stroke. The great one tears the air open, and the floor cracks from the blow to both ends of the hall and stays open.
+it chops with him: one giant brush stroke. The great one tears the air open, and the floor cracks from the blow to both ends of the hall and seals again.
   python -I asura.py <out root>   asura_ink_gather (his feet, 0.0), asura_ink_body (his feet at home + 80 px, 0.46), asura_ink_cut (0.985), asura_ink_tear (1.07, behind him),
-  asura_ink_split (1.04), asura_ink_floor (loop), asura_ink_close: the last five from the enemy's feet"""
+  asura_ink_split (1.04), asura_ink_close (asura_ink_floor, a loop, is unused since Task 20.230: name it to draw it): the last four from the enemy's feet"""
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -148,7 +148,7 @@ def close():
 
 if __name__ == "__main__":
     from concurrent.futures import ProcessPoolExecutor as Pool
-    o = sys.argv[1]; names = sys.argv[3].split(",") if len(sys.argv) > 3 else ["gather", "body", "cut", "tear", "split", "floor", "close"]
+    o = sys.argv[1]; names = sys.argv[3].split(",") if len(sys.argv) > 3 else ["gather", "body", "cut", "tear", "split", "close"]
     with Pool(7) as p:
         J = {k: p.submit(globals()[k]) for k in names}
         for k, j in J.items(): fr, c = j.result(); write(o, "asura_ink_" + k, fr, c, 67 if k == "floor" else 1000 / 60)

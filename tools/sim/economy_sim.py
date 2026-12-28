@@ -567,7 +567,7 @@ class Player:
         while self.w['goldenKeys'] >= 1: self.w['goldenKeys'] -= 1; self.open_chest('box_golden')
         ga = a['fallbackCost']['amount'] * S['chest_gold_mult']
         n = 0
-        while self.w['gold'] - ga >= S['reserve_gold'] * 1.5 and n < S['max_gold_chests'] and S['buy_a_chests']: self.pay('gold', ga, 'chest_gold'); self.open_chest('box_standard'); n += 1
+        while self.w['gold'] - ga >= S['reserve_gold'] * 1.5 and n < S['max_gold_chests'] and S['buy_a_chests'] and not self.gear_done(): self.pay('gold', ga, 'chest_gold'); self.open_chest('box_standard'); n += 1
         gs = s['fallbackCost']['amount'] * S['chest_gem_mult']
         nxt = self.next_hero()
         keep = self.hero_price(nxt) if nxt and (len(self.heroes) < 2 or S['save_for_third']) else 0   # the first hero comes before S chests; the next ones share the Gems with them

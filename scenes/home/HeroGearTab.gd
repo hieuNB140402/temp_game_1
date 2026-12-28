@@ -211,12 +211,7 @@ func _on_ad_rewarded(placement_id: String) -> void:
 
 
 func _activate_trial_hero(hero_id: String) -> void:
-	var sm: Node = _root("SaveManager")
-	var roster: Dictionary = sm.get("data").get("roster", {})
-	roster["selectedHeroId"] = hero_id
-	roster["heroTrial"] = {"heroId": hero_id, "expiresAt": int(sm.call("get_now_unix")) + Economy.hero_trial_seconds()}
-	sm.get("data")["roster"] = roster
-	sm.call("save_game")
+	HeroTrial.start(hero_id)
 	_close_picker()
 	refresh()
 

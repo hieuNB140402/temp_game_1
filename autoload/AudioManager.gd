@@ -24,6 +24,8 @@ var _last_parry_idx: int = -1
 var _break_sfx_armed: bool = true
 var muted: bool = false
 var _fight: int = 0; var held: bool = false   # one more each time a fight is left: a sound still waiting for its moment belongs to the old one; held: a critical blow holds the picture (HitNumbers), what still has to sound waits with it
+var fighter: String = ""   # who fights now when he is not the chosen hero (the teaching fight is always Aldric's); "" is the chosen one
+var pace := SfxPace.new()   # the fight's sounds at the speed of the fight (TutorialCoach)
 var _loaded: bool = false   # the sound effects are in memory (load_sounds)
 var music_volume: float = 1.0   # 0..1, SaveManager settings.musicVolume (the theme / background music)
 var sfx_volume: float = 1.0     # 0..1, settings.sfxVolume (every sound effect)
@@ -128,8 +130,8 @@ func _connect_bus() -> void:
 	bus.connect("karma_changed", _on_karma_changed)
 	bus.connect("karma_burn", func(_stacks: int, _damage: int) -> void: play_event("karmaBurn"))
 	bus.connect("karma_reflect", func(_damage: int) -> void: play_event("bodyReflect"))
-	bus.connect("player_action_started", _on_player_action_started)
-	bus.connect("player_action_impact", _on_player_action_impact)
+	bus.connect("player_action_started", func(skill_name: String, _is_counter: bool) -> void: play_event("start", skill_name))
+	bus.connect("player_action_impact", func(skill_name: String, _damage: int, is_crit: bool) -> void: play_event("impactCrit" if is_crit else "impact", skill_name))
 	bus.connect("battle_state_changed", _on_battle_state_changed)
 	bus.connect("home_entered", func() -> void: load_sounds(); play_music("theme"))
 	_enemy_sfx = EnemySfx.make(play_key)
@@ -153,7 +155,7 @@ func play_key(key: String, extra_delay: float = 0.0, extra_db: float = 0.0) -> v
 		var of: int = _fight
 		while delay > 0.0:   # real time, but it stands still while the fight is held
 			await get_tree().process_frame
-			if not held: delay -= get_process_delta_time() / maxf(0.01, Engine.time_scale)
+			if not held: delay -= get_process_delta_time() / maxf(0.01, Engine.time_scale) * pace.speed
 		if muted or of != _fight: return
 	if sound.is_empty(): play_sfx(key, extra_db); return
 	var jitter: float = float(sound["pitch"])
@@ -165,7 +167,7 @@ func sound(key: String) -> Dictionary: return _custom.get(key, {}) as Dictionary
 
 ## Plays everything the selected hero's map gives an event (hero event, or skill event of `skill_name`): one sound or a timeline of layers.
 func play_event(event: String, skill_name: String = "") -> void:
-	var hero_id: String = str((SaveManager.data.get("roster", {}) as Dictionary).get("selectedHeroId", ""))
+	var hero_id: String = fighter if not fighter.is_empty() else str((SaveManager.data.get("roster", {}) as Dictionary).get("selectedHeroId", ""))
 	for layer: Variant in SfxBank.layers(DataManager.get_audio_map(), hero_id, DataManager.get_skill_id_by_name(skill_name), event):
 		if int((layer as Dictionary)["minStacks"]) > int(FxCtx.now.get("stacks", _karma_prev.get("stacks", 0))): continue   # as FxLayers: a shard for each Moonwick she has, a burst for each Karma Fire on the enemy
 		if not str((layer as Dictionary)["form"]).is_empty() and (str((layer as Dictionary)["form"]) == "dark") != bool(FxCtx.now.get("dark", false)): continue   # Valeria has a voice for each of her forms
@@ -187,17 +189,19 @@ func play_random_parry_sfx() -> void:
 
 func _play_stream(stream: AudioStream, volume_db: float = 0.0, pitch: float = 1.0) -> void:
 	if stream == null: return
+	_pool_idx = pace.free_from(_sfx_pool, _pool_idx)
 	var player: AudioStreamPlayer = _sfx_pool[_pool_idx]
 	_pool_idx = (_pool_idx + 1) % _sfx_pool.size()
 	player.stream = stream
 	player.volume_db = volume_db + _db(sfx_volume)
 	player.pitch_scale = pitch
+	pace.begins(player)
 	player.play()
 
 
 ## The fight's scene goes (BattleHUD): the sounds it still had to play are dropped and those being heard die away at once; only the tap on the button rings out.
 func leave_fight() -> void:
-	_fight += 1; held = false; _enemy_sfx.drop()
+	_fight += 1; held = false; fighter = ""; pace.run(_sfx_pool, 1.0); _enemy_sfx.drop()
 	for i: int in range(_sfx_pool.size()):
 		var old: AudioStreamPlayer = _sfx_pool[i]
 		if not old.playing or old.stream == _sfx_streams.get("sfx_ui_click"): continue
@@ -267,14 +271,6 @@ func _on_enemy_break_changed(current_break: int, max_break: int) -> void:
 		_break_sfx_armed = true
 
 
-func _on_player_action_started(skill_name: String, _is_counter: bool) -> void:
-	play_event("start", skill_name)
-
-
-func _on_player_action_impact(skill_name: String, _damage_dealt: int, is_crit: bool) -> void:
-	play_event("impactCrit" if is_crit else "impact", skill_name)
-
-
 ## Vô Vỏ Chi Kiếm: a stance change (stanceAsh / stanceInferno / stancePurgatory / stanceRealm) and the fire shield eating a hit (shieldBlock) or going out (shieldBreak).
 ## The first state of a fight only records the stance, so a new fight does not sound like a switch.
 func _on_karma_changed(state: Dictionary) -> void:
@@ -290,11 +286,11 @@ func _on_karma_changed(state: Dictionary) -> void:
 
 
 func _on_battle_state_changed(new_state: int) -> void:
-	if new_state == BattleFSM.State.BATTLE_INIT:
+	if new_state == FightState.BATTLE_INIT:
 		_karma_prev = {}
 		load_sounds()
 		play_music("battle")
-	elif new_state == BattleFSM.State.BATTLE_VICTORY:
+	elif new_state == FightState.BATTLE_VICTORY:
 		play_sfx("sfx_victory"); music.duck(true)
-	elif new_state == BattleFSM.State.BATTLE_DEFEAT:
+	elif new_state == FightState.BATTLE_DEFEAT:
 		play_sfx("sfx_defeat"); music.duck(true)

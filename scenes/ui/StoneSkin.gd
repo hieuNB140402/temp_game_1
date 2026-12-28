@@ -35,6 +35,23 @@ static func draw(ci: RID, kind: String, r: Rect2, top: Color = Color(0, 0, 0, 0)
 	if r.size.x < 4.0 or r.size.y < 4.0:
 		return
 	sheet()
+	var faced: bool = int((PATCH[kind] as Array)[4]) > 0 and top.a > 0.0
+	var ringed: bool = int((PATCH[kind] as Array)[4]) > 0 and ring.a > 0.0
+	var key: Array = [kind, r, px, faced, ringed]
+	if not _shapes.has(key):
+		if _shapes.size() >= KEPT: _shapes.clear()
+		_shapes[key] = _shape(kind, r, px, faced, ringed)
+	var s: Array = _shapes[key]   # points, places in the sheet, triangles, rows [[from, to] of the height, 0..1], columns, the last colours, what they were made of
+	var dye: Array = [top, bottom, light, ring]
+	if s[6] != dye: s[5] = _dye(s, dye, faced, ringed); s[6] = dye
+	RenderingServer.canvas_item_add_triangle_array(ci, s[2], s[0], s[5], s[1], PackedInt32Array(), PackedFloat32Array(), _tex.get_rid())
+
+
+const KEPT: int = 500
+static var _shapes: Dictionary = {}   # what was drawn before, ready to be drawn again: working a patch out took ten times as long as drawing it
+
+
+static func _shape(kind: String, r: Rect2, px: float, faced: bool, ringed: bool) -> Array:
 	var p: Array = PATCH[kind]
 	var src: Rect2i = p[0]
 	var o: Vector4 = p[3]
@@ -49,29 +66,42 @@ static func draw(ci: RID, kind: String, r: Rect2, top: Color = Color(0, 0, 0, 0)
 	var ys: Array[Vector4] = _cells(src.size.y, gy, out.size.y, k)
 	var pts := PackedVector2Array()
 	var uvs := PackedVector2Array()
-	var cols := PackedColorArray()
 	var idx := PackedInt32Array()
-	var frame := Color(light, light, light, 1.0)
-	var layers: Array = [[0.0, frame, frame]]
-	if int(p[4]) > 0 and top.a > 0.0:
-		layers.append([float(p[4]), Color(top.r / NEUTRAL, top.g / NEUTRAL, top.b / NEUTRAL, top.a), Color(bottom.r / NEUTRAL, bottom.g / NEUTRAL, bottom.b / NEUTRAL, bottom.a)])
-	if int(p[4]) > 0 and ring.a > 0.0:
-		layers.append([float(p[4]) * 2.0, ring, ring])
+	var rows: Array[Vector2] = []
+	var layers: Array[float] = [0.0]
+	if faced: layers.append(float(p[4]))
+	if ringed: layers.append(float(p[4]) * 2.0)
 	var dims: Vector2 = _tex.get_size()
-	for l: Array in layers:
-		var from := Vector2(src.position) + Vector2(float(l[0]), 0.0)
+	for y: Vector4 in ys: rows.append(Vector2(y.x, y.y) / out.size.y)
+	for l: float in layers:
+		var from := Vector2(src.position) + Vector2(l, 0.0)
 		for y: Vector4 in ys:
-			var ca: Color = (l[1] as Color).lerp(l[2] as Color, y.x / out.size.y)
-			var cb: Color = (l[1] as Color).lerp(l[2] as Color, y.y / out.size.y)
 			for x: Vector4 in xs:
 				var b: int = pts.size()
 				pts.append(out.position + Vector2(x.x, y.x)); pts.append(out.position + Vector2(x.y, y.x))
 				pts.append(out.position + Vector2(x.y, y.y)); pts.append(out.position + Vector2(x.x, y.y))
 				uvs.append((from + Vector2(x.z, y.z)) / dims); uvs.append((from + Vector2(x.w, y.z)) / dims)
 				uvs.append((from + Vector2(x.w, y.w)) / dims); uvs.append((from + Vector2(x.z, y.w)) / dims)
-				cols.append(ca); cols.append(ca); cols.append(cb); cols.append(cb)
 				for i: int in [0, 1, 2, 0, 2, 3]: idx.append(b + i)
-	RenderingServer.canvas_item_add_triangle_array(ci, idx, pts, cols, uvs, PackedInt32Array(), PackedFloat32Array(), _tex.get_rid())
+	return [pts, uvs, idx, rows, xs.size(), PackedColorArray(), []]
+
+
+static func _dye(s: Array, dye: Array, faced: bool, ringed: bool) -> PackedColorArray:
+	var light: float = dye[2]
+	var frame := Color(light, light, light, 1.0)
+	var layers: Array = [[frame, frame]]
+	var a: Color = dye[0]
+	var b: Color = dye[1]
+	if faced: layers.append([Color(a.r / NEUTRAL, a.g / NEUTRAL, a.b / NEUTRAL, a.a), Color(b.r / NEUTRAL, b.g / NEUTRAL, b.b / NEUTRAL, b.a)])
+	if ringed: layers.append([dye[3], dye[3]])
+	var cols := PackedColorArray()
+	for l: Array in layers:
+		for y: Vector2 in s[3] as Array[Vector2]:
+			var ca: Color = (l[0] as Color).lerp(l[1] as Color, y.x)
+			var cb: Color = (l[0] as Color).lerp(l[1] as Color, y.y)
+			for i: int in int(s[4]):
+				cols.append(ca); cols.append(ca); cols.append(cb); cols.append(cb)
+	return cols
 
 
 ## The title ribbon is never drawn taller than its art: its split ends and its lace would be pulled out of shape. It takes the largest whole pixel that fits

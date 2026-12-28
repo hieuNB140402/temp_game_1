@@ -32,7 +32,6 @@ static func show_on(host: Control) -> void:
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	z_index = 2
 	modulate.a = 0.0
 	add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 	var hb := HBoxContainer.new()

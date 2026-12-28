@@ -226,12 +226,14 @@ func test_fight() -> void:
 	var gold0: int = int(r.pot["gold"])
 	ov._on_pick_blessing("br_spoils")
 	await create_timer(1.3).timeout   # the spoils fly from the fallen boss, then the next walks in
+	await _next_fight(fsm)
 	chk("spoils: more gold in the pot, the second boss walks in: Vaelor", int(r.pot["gold"]) > gold0 and int(em.get("node_index")) == 1 and str(fsm.enemy_data["id"]) == "enemy_vaelor")
 	fsm.player_hp = 50
 	_kill(fsm)
 	await create_timer(1.2).timeout
 	ov._on_pick_blessing("br_rest")
 	await create_timer(1.3).timeout
+	await _next_fight(fsm)
 	chk("rest: healed, the finale walks in: Veyrath, Abyssal Reaper", int(em.get("persistent_hp")) > 50 and str(fsm.enemy_data["id"]) == "enemy_veyrath" and str(fsm.enemy_data["title"]) == "Abyssal Reaper" and ov._floor_lbl.text == "BOSS 3/3")
 	_kill(fsm)
 	await create_timer(1.8).timeout
@@ -321,3 +323,11 @@ func _texts(n: Node) -> String:
 	for l: Node in n.find_children("*", "Label", true, false): t += (l as Label).text + "\n"
 	for b: Node in n.find_children("*", "Button", true, false): t += (b as Button).text + "\n"
 	return t
+
+
+## The next fight begins once the fallen enemy is gone.
+func _next_fight(f: BattleFSM) -> void:
+	for i: int in range(50):
+		if f.current_state != BattleFSM.State.BATTLE_VICTORY: break
+		await create_timer(0.1).timeout
+	await process_frame; await process_frame   # the old marks on his card go with the frame

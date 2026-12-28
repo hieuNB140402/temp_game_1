@@ -15,7 +15,7 @@ Vaelor, Veyrath) stay the same in Vietnamese, everything else is translated (Hel
   `scan_code.py` / `validate_code.py` list and check the string literals of GDScript (`data/i18n/code_ignore.json` holds the literals that are not player text), `LocAudit.gd` finds texts still English on a Vietnamese screen (the capture scripts print `LOCMISS <screen> | <text>`;
   `tests/test_loc.gd` runs it over the screens). A new English string needs one table entry in the right file: `vi_data_a.json` skills / tree / heroes, `vi_data_b.json` gear / stages / quests / relics / enemies, `vi_data_c.json` blessings / events / modes data,
   `vi_home.json`, `vi_battle.json`, `vi_modes.json` for the code.
-- **Fonts:** the three UI fonts (Be Vietnam Pro, Grenze Gotisch, VT323) have every Vietnamese letter (checked with `Font.has_char`). Vietnamese is 20 to 30 percent longer: layouts were checked with `BLADE_LANG=vi tests/test_layout.gd` and captures.
+- **Fonts:** the UI fonts (Grenze Gotisch for titles, Grenze for text and numbers) have every Vietnamese letter (checked with `Font.has_char`). Vietnamese is 20 to 30 percent longer: layouts were checked with `BLADE_LANG=vi tests/test_layout.gd` and captures.
 
 ## Content owned by the data tables
 Skills and the skill tree were Vietnamese; the JSON now holds the English and `vi_data_a.json` the old Vietnamese verbatim. The four relic descriptions that mixed languages are rewritten. English source fixes made on the way: "Standard Key" is "Normal Key" everywhere,
@@ -23,8 +23,8 @@ stage 3-3 is "Lantern Grave", the quest "Own 3+ Reliquary Gear" is "Own 3+ Gear"
 chest = rương, Abyss = Vực Thẳm Vô Tận...); rarity tags are THƯỜNG / HIẾM / SỬ THI.
 
 ## Japanese, Korean and German (Task 20.199, 2026-12-27)
-- **Languages:** `Loc.LANGS` = en, vi, ja, ko, de. `Loc` loads the table of the language in use only (`data/i18n/<lang>_*.json`, 13 files, 1,781 entries each: the 12 of Vietnamese and `<lang>_names.json`, the texts that Vietnamese leaves in English through `keep.json`).
-  A new or changed English text needs its entry in **all four** tables: run `python3 tools/i18n/validate_lang.py all` (missing entries, placeholders, their order) beside `validate_i18n.py`. A new player is offered the language of the phone (`Loc.of_system`).
+- **Languages:** `Loc.LANGS` = en, ja, ko, de, vi. `Loc` loads the table of the language in use only (`data/i18n/<lang>_*.json`, 13 files, 1,781 entries each: the 12 of Vietnamese and `<lang>_names.json`, the texts that Vietnamese leaves in English through `keep.json`).
+  A new or changed English text needs its entry in **all four** tables: run `python3 tools/i18n/validate_lang.py all` (missing entries, placeholders, their order) beside `validate_i18n.py`. The game starts in English and the first question lights no language; the phone's own language is not read (the owner, 2026-12-28). `Loc.LANGS` is the order of both lists: English first, Vietnamese last.
 - **Fonts:** `CjkSans-Bold.otf` and `CjkSerif-Bold.otf` stand behind the Latin fonts as fallbacks (`UiTokens`) and hold only the letters the tables use. After any change of a ja or ko text run `<venv python with fontTools> tools/i18n/make_cjk_fonts.py`, then import; `tests/test_loc.gd` names a letter that is missing.
 - **Numbers:** `Loc.comma_decimal()` (vi, de: 12.000 and 0,8; the others 12,000 and 0.8). `Loc.is_cjk()`: no spaces between words. `Loc.noun(text)` keeps the capital of a German noun where the code lowers a word inside a sentence. `Loc.up` turns the German sharp s into SS.
 - **Colour words** of the skill texts: `data/skill_terms.json` has the words of each language; `SkillText` builds its patterns again when the language changes.

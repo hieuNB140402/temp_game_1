@@ -26,6 +26,7 @@ func _ready() -> void:
 	add_child(layer)
 	_flash = ColorRect.new()
 	_flash.color = Color(1, 1, 1, 0)
+	_flash.visible = false   # a clear sheet costs the phone as much as a white one: it is there for the flash only
 	_flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_flash.set_anchors_preset(Control.PRESET_FULL_RECT)
 	layer.add_child(_flash)
@@ -219,9 +220,10 @@ func _vibrate(secs: float, amp: float) -> void:
 
 
 func _flash_screen(col: Color, alpha: float, secs: float) -> void:
-	_flash.color = Color(col, alpha)
+	_flash.color = Color(col, alpha); _flash.visible = true
 	var tw: Tween = create_tween().set_ignore_time_scale(true)
 	tw.tween_property(_flash, "color:a", 0.0, secs).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.tween_callback(func() -> void: _flash.visible = _flash.color.a > 0.0)
 
 
 ## Camera punches in towards the clash point, holds through the freeze, then eases back.

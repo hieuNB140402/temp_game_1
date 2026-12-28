@@ -59,7 +59,7 @@ func _fill(hud: BattleHUD, on_enemy: bool) -> void:
 	await get_tree().process_frame
 	_panel.reset_size()
 	_panel.position = Vector2((size.x - _panel.size.x) * 0.5, hud.enemy_card.get_global_rect().end.y + 12.0)
-	UiMotion.pop_in(_panel)
+	UiTap.view(self); UiMotion.pop_in(_panel)
 
 
 func _gui_input(event: InputEvent) -> void:

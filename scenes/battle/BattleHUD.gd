@@ -72,7 +72,7 @@ func _ready() -> void:
 	_pause = PauseMenu.attach(self); _pause.exit_confirmed.connect(_on_home_pressed)
 	_apply_responsive_layout()
 	if get_viewport() != null: get_viewport().size_changed.connect(_apply_responsive_layout); Responsive.on_safe_area_changed(self, _apply_responsive_layout)
-	_hits = HitNumbers.attach(self); _turn_plate = TurnPlate.attach(self); _turn_plate.done.connect(func() -> void: decision_box.visible = fsm.current_state == BattleFSM.State.PLAYER_DECISION; UiMotion.fade_in(decision_box, 0.12))
+	_hits = HitNumbers.attach(self); _turn_plate = TurnPlate.attach(self); StageTollHud.attach(self); _turn_plate.done.connect(func() -> void: decision_box.visible = fsm.current_state == BattleFSM.State.PLAYER_DECISION; UiMotion.fade_in(decision_box, 0.12))
 	DefenseGuard.attach(dodge_btn, fsm, Color("5fe3ff")); DefenseGuard.attach(parry_btn, fsm, Color("ffd35a"))
 	_connect_signals(); moves = EnemyMoveDirector.new(); add_child(moves); moves.setup(self); KingReveal.attach(self); _start_configured_battle()
 
@@ -114,12 +114,14 @@ func sync_combat_actors() -> void:
 	_ap_orbs = ThemeHelper.build_ap_orbs(ap_orbs_row, fsm.player_max_ap)
 	ThemeHelper.update_ap_orbs(_ap_orbs, fsm.player_ap, -1)
 	hero_actor.place_home()
-	hero_actor.setup_unit(str(fsm.hero_data.get("id", SaveMigration.DEFAULT_HERO)), true, false); FxWarm.hero(fsm.hero_data, hero_actor.has_meta(&"entered"))
-	if fsm.mech.hero is CrimsonCombat and (fsm.mech.hero as CrimsonCombat).dark and hero_actor.rig_view() != null: RigForm.wear(hero_actor.rig_view().rig, "dark")   # she changed in an earlier fight of the run
+	var dark: String = "dark" if fsm.mech.hero is CrimsonCombat and (fsm.mech.hero as CrimsonCombat).dark else ""   # she changed in an earlier fight of the run
+	if not UnitStance.stand_again(hero_actor, str(fsm.hero_data["id"]), dark): hero_actor.setup_unit(str(fsm.hero_data.get("id", SaveMigration.DEFAULT_HERO)), true, false)
+	FxWarm.hero(fsm.hero_data, hero_actor.has_meta(&"entered"))
+	if not dark.is_empty() and hero_actor.rig_view() != null: RigForm.wear(hero_actor.rig_view().rig, dark)
 	_sync_enemy_header(); _refresh_enemy_hp_text()
 	_skill_btn_map = SkillDeck.rebuild(decision_box, skill_buttons_box, get_tree().root.get_node("DataManager"), fsm.hero_data, fsm, func(sid: String) -> void: fsm.submit_player_action(sid), func() -> void: ActTag.skip(self))
 	_refresh_skill_buttons(fsm.player_ap); StatusStrip.attach(self); KarmaHud.attach(self, fsm)
-	CombatMechHud.attach(self, fsm); PassiveHud.attach(self, fsm); RelicHud.attach(self, fsm); GearHud.attach(self, fsm); AffixHud.attach(self, fsm); SkyHud.attach(self); UnitEntrance.play(hero_actor, fsm); UnitEntrance.foe(enemy_actor, hero_actor, fsm)   # EXECUTE, STAGGERED, Perfect Chain, fog; enemy passives; the hero's Relics; a Survival enemy's affixes
+	CombatMechHud.attach(self, fsm); PassiveHud.attach(self, fsm); RelicHud.attach(self, fsm); GearHud.attach(self, fsm); AffixHud.attach(self, fsm); SkyHud.attach(self); StageTollHud.warm(fsm.run_fx); UnitEntrance.play(hero_actor, fsm); UnitEntrance.foe(enemy_actor, hero_actor, fsm); FightLetters.warm(self, _turn_plate._word)   # EXECUTE, STAGGERED, Perfect Chain, fog; enemy passives; the hero's Relics; a Survival enemy's affixes
 
 func _sync_enemy_header() -> void:
 	if _last_wave_idx == fsm.wave_index: return
@@ -196,7 +198,8 @@ func _on_unit_hp_changed(is_player: bool, current_hp: int, max_hp: int) -> void:
 		HudFx.set_bar(_hero_fx, current_hp, max_hp); HudFx.count_label(hero_hp_lbl, _prev_player_hp if _prev_player_hp >= 0 else current_hp, current_hp, func(v: int) -> String: return "%d / %d" % [v, max_hp])
 		if _prev_player_hp >= 0 and _prev_player_hp < current_hp: HudFx.pulse(hero_card, Color(0.8, 1.3, 0.95))
 		if _prev_player_hp > current_hp:
-			if fsm.mech.hero == null or not fsm.mech.hero.pays_hp(): hero_actor.play_hurt()   # the awakening goes on while it takes her HP
+			if not fsm.toll.paying.is_empty(): UnitStance.ache(hero_actor, StageTollHud.TINTS.get(fsm.toll.paying, Color.WHITE) as Color)
+			elif fsm.mech.hero == null or not fsm.mech.hero.pays_hp(): hero_actor.play_hurt()   # the awakening goes on while it takes her HP
 			HudFx.shake(hero_card); _hits.lost(true, _prev_player_hp - current_hp)
 		_prev_player_hp = current_hp
 	else:
@@ -257,7 +260,7 @@ func _on_next_stage() -> void:
 	var prog: Dictionary = (sm.get("data") as Dictionary)["progression"]
 	prog["selectedChapter"] = nx.x; prog["selectedStage"] = nx.y; sm.call("save_game")
 	em.call("start_stage_expedition", nx.x, nx.y)
-	AssetLoad.run.clear(); FxFlip.release()   # what the last stage read (Home does the same)
+	AssetLoad.run.clear(); FxFlip.release(); FxWarm.release()   # what the last stage read (Home does the same)
 	router.call("go", "res://scenes/battle/BattleScene.tscn")
 func _on_retry_pressed() -> void:
 	var em: Node = get_tree().root.get_node_or_null("ExpeditionManager")

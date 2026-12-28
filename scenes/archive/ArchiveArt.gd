@@ -22,7 +22,8 @@ static func portrait(section: String, id: String, rank: String, open: bool) -> P
 	var art := TextureRect.new()
 	art.name = "Art"
 	art.texture = portrait_tex(section, id)
-	if section == "RELICS": art.texture_filter = UiKit.ICON_FILTER
+	if section == "HEROES": art.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS   # paintings
+	elif section == "RELICS": art.texture_filter = UiKit.ICON_FILTER
 	else: UiKit.crisp(art)
 	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED

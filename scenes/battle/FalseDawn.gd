@@ -1,5 +1,5 @@
 class_name FalseDawn
-extends ColorRect
+extends TextureRect
 ## The light of a sun that an attack brings up over the field: "dawn": [how much day, 0 to 1.3, in how many seconds] beside a hit effect's "dim" (King Auremont's last move).
 ## One sheet behind the two fighters, drawn by dawn_light.gdshader; it goes out by itself if the enemy's turn ends before the night comes back.
 
@@ -30,21 +30,22 @@ static func turn(h: BattleHUD, a: Array) -> void:
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	lay(self)
-	var m: ShaderMaterial = material as ShaderMaterial
+	var m: ShaderMaterial = ink(self)
 	m.set_shader_parameter("level", 0.0)
 	var hero: UnitActor = _hud.hero_actor
 	m.set_shader_parameter("sun", (hero.global_position + hero._home_pos - hero.position + SUN - global_position) / PX)
 
 
 ## Lays the daylight over all the arena, in whole pixels of the hero's (KingReveal and KingDawn use it too): a long phone shows more floor, a square screen more to the right.
-static func lay(day: ColorRect) -> void:
+static func lay(day: TextureRect) -> void:
 	var seen: Vector2 = (Engine.get_main_loop() as SceneTree).root.get_visible_rect().size
 	var cells: Vector2 = ((seen - FROM) / PX).ceil().max(Vector2(480.0, 320.0))
+	day.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	CellPaint.on(day, DAY, cells).ink().set_shader_parameter("cells", cells)
 	day.position = FROM; day.size = cells * PX
-	var m := ShaderMaterial.new()
-	m.shader = DAY
-	m.set_shader_parameter("cells", cells)
-	day.material = m
+
+
+static func ink(day: TextureRect) -> ShaderMaterial: return (day.get_child(0) as CellPaint).ink()
 
 
 func _go(to: float, sec: float) -> void:
@@ -56,7 +57,7 @@ func _go(to: float, sec: float) -> void:
 
 func _process(delta: float) -> void:
 	_t += delta
-	var m: ShaderMaterial = material as ShaderMaterial
+	var m: ShaderMaterial = ink(self)
 	m.set_shader_parameter("t", _t)
 	m.set_shader_parameter("level", _level)
 	if _hud.fsm.current_state in [BattleFSM.State.ENEMY_TELEGRAPH, BattleFSM.State.ENEMY_HIT_RESOLVE] or _t < 0.2: return

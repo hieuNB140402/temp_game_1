@@ -87,7 +87,15 @@ func _initialize() -> void:
 		chain.show_count(int(step[0]), bool(step[1]))
 		var told: RichTextLabel = chain._next
 		chk("the Perfect bar shows all of \"%s\"" % chain._told, told.get_line_count() == 1 and told.get_content_width() <= told.size.x and told.size.y <= PerfectChainBar.H and told.position.x + told.size.x <= chain._help.position.x)
+		var left: float = chain._num.position.x - chain._word.position.x - chain._word.size.x; var right: float = PerfectChainBar.FIRST - 13.5 - chain._num.position.x - chain._num.size.x
+		chk("its count stands half way between the word and the stones (%.0f, %.0f)" % [left, right], absf(left - right) <= 2.0 and left >= 12.0)
 	chain.show_count(0, false)
+	for lang: String in Loc.LANGS:   # the words of SKIP TURN inside its frame in every language
+		var was: String = Loc._lang; Loc.set_language(lang)
+		var box := VBoxContainer.new(); hud.add_child(box); SkillDeck._head(box, func() -> void: pass); await _wait(0.05)
+		var words: Label = box.find_child("Words", true, false) as Label; var btn: Rect2 = (box.find_child("SkipTurnBtn", true, false) as Control).get_global_rect()
+		chk("SKIP TURN fits in %s (%.0f px to the edge)" % [lang, btn.end.x - words.get_global_rect().end.x], btn.end.x - words.get_global_rect().end.x >= 18.0 and btn.size.x <= SkillDeck.SKIP_W)
+		Loc.set_language(was); box.queue_free()
 	strip.set_process(true)
 	HudLayout.place_banner(hud)
 

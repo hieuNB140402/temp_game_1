@@ -20,13 +20,13 @@ Các mục chặn phát hành:
 
 | Mục | Trạng thái | Ghi chú | Ai làm |
 |---|---|---|---|
-| Build release bằng preset "Android" (Gradle) | CẦN KIỂM | Template Gradle 4.7.2 đã cài (`android/build`). Chưa build thử bản release lần nào. | Claude |
+| Build release bằng preset "Android" (Gradle) | CẦN KIỂM | Template Gradle 4.7.2 đã cài (`android/build`). 2026-12-28: build Gradle bản debug chạy được trên Pixel 3 với Java 21 (Java 25 thì hỏng); chưa ký bản release. | Claude |
 | Định dạng AAB | CHƯA | Preset đang xuất APK (`gradle_build/export_format=0`). Play cần AAB: đổi thành 1. | Claude |
 | Ký bằng keystore release, có bản sao lưu | CHƯA ĐÁNH GIÁ | Bạn tự tạo keystore và tự nhập mật khẩu trong editor (Claude không nhập). Nên bật Play App Signing. Mất keystore là không cập nhật được app. | Bạn |
 | Target API 36 | ĐẠT | Preset "Android" = 36. Play yêu cầu API 36 cho app mới và bản cập nhật từ 31/8/2026 ([Play Console Help](https://support.google.com/googleplay/android-developer/answer/11926878?hl=en)). Preset "Android Debug" để trống (dùng mặc định), chỉ để thử. | — |
 | Min SDK 24, có arm64-v8a | ĐẠT | Bật cả armeabi-v7a và arm64-v8a. | — |
 | versionCode / versionName | CHƯA | Đang 1 / 1.0.0. Tăng versionCode mỗi lần tải lên Play. | Claude |
-| Cỡ app | ĐẠT (ước tính) | APK debug 66 MB, gần hết là thư viện engine bản debug cho 2 kiến trúc; tài nguyên game khoảng 8 MB. AAB chia theo máy nên nhỏ hơn, dưới giới hạn tải về của Play. | — |
+| Cỡ app | ĐẠT (ước tính) | Đo 2026-12-28 (Task 20.209), bản debug: APK 64-bit 96,5 MB; AAB tải lên 124,9 MB, một máy 64-bit tải khoảng 93,2 MB (tính từ nội dung gói). Bản phát hành nhẹ hơn khoảng 4 MB vì engine nhỏ hơn. Cần xem lại giới hạn tải về của Play lúc phát hành. | — |
 | Không lộ công cụ test | ĐẠT | Nút QA chỉ hiện với cờ `qa`; `AutoplayRunner` tự tắt khi không có cờ `autoplay`. `art_src/` có `.gdignore` nên không vào APK. Lưu ý: không loại `tests/` khỏi bản release, vì autoload `AutoplayRunner` nằm trong `tests/autoplay/` (thư mục này chỉ khoảng 0,1 MB). | — |
 
 ## 2. Chất lượng

@@ -39,14 +39,14 @@ func open_for(id: String, from: Rect2) -> void:
 	hero_id = id
 	_from = from
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	mouse_filter = Control.MOUSE_FILTER_STOP
+	mouse_filter = Control.MOUSE_FILTER_STOP; UiTap.view(self)
 	var look: Array = PLACE.get(id, PLACE.values()[0]) as Array
 	_night = ColorRect.new()
 	_night.color = Color(0.02, 0.018, 0.028, 0.0)
 	_night.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_night.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(_night)
-	picture = BurningPicture.new().setup(HeroCard.ORDER.find(id), [Color(str(look[1])), Color(str(look[2])), Color(str(look[3]))] as Array[Color])
+	picture = BurningPicture.new().setup(id, [Color(str(look[1])), Color(str(look[2])), Color(str(look[3]))] as Array[Color])
 	add_child(picture)
 	_load = AssetLoad.new(AssetLoad.run)
 	_load.add(_files())

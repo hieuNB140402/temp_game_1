@@ -1,7 +1,7 @@
 class_name NextGoalBar
 extends Button
 ## Home, between DAILY and QUESTS: the one thing most worth doing next, with how far it is and what it pays. In this order: a finished quest
-## whose reward waits; the next stage that opens a mode or finishes a quest; the hero's next level. Hidden when nothing is left.
+## whose reward waits (a tap pays it: MainHome); the next stage that opens a mode or finishes a quest; the hero's next level. Hidden when nothing is left.
 
 signal picked(goal: Dictionary)
 
@@ -13,6 +13,7 @@ var _row: HBoxContainer
 var _bar: ProgressBar
 var _count: Label
 var _gain: HBoxContainer
+var _claim: SlateButton   # the word on the bar; the whole bar takes the tap
 static var _quests: Array = []
 
 
@@ -56,6 +57,11 @@ func _ready() -> void:
 	_gain = HBoxContainer.new()
 	_gain.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	hb.add_child(_gain)
+	_claim = SlateButton.new().setup("CLAIM", "", "gold", 28)
+	_claim.custom_minimum_size = Vector2(168.0, 84.0)
+	_claim.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	hb.add_child(_claim)
+	_claim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for c: Control in [hb, mid, row, _gain]: c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	pressed.connect(func() -> void: picked.emit(goal))
 
@@ -70,6 +76,8 @@ func refresh() -> void:
 	_bar.value = float(g["have"])
 	_count.text = "%d/%d" % [int(g["have"]), int(g["need"])]
 	_row.visible = str(g["kind"]) != "QUEST"   # done: only the reward counts
+	_claim.visible = not _row.visible
+	UiKit.fit_font(_claim.label, 116.0, 28, 18)
 	ButtonKit.set_faces(self, "gold" if str(g["kind"]) == "QUEST" else "slate")
 	for c: Node in _gain.get_children(): c.free()
 	if g.has("currency"): _gain.add_child(CostChip.new().setup(str(g["currency"]), int(g["amount"]), 26, false, true))
@@ -85,7 +93,7 @@ static func pick() -> Dictionary:
 	for q: Dictionary in quests():
 		if bool(claimed.get(str(q["id"]), false)): continue
 		if done(q, data):
-			return {"kind": "QUEST", "title": Loc.t("REWARD READY: %s") % Loc.t(str(q["title"])).get_slice(" (", 0), "have": 1, "need": 1, "currency": str(q["currency"]), "amount": int(q["amount"])}
+			return {"kind": "QUEST", "quest": q, "title": Loc.t(str(q["title"])).get_slice(" (", 0), "have": 1, "need": 1, "currency": str(q["currency"]), "amount": int(q["amount"])}
 		if str(q["type"]) == "CLEAR_STAGE": stage_quests[str(q["target"])] = q
 	var at: int = 0
 	var have: int = 0
@@ -107,6 +115,19 @@ static func pick() -> Dictionary:
 	var p: Dictionary = HeroLevels.progress(str((data.get("roster", {}) as Dictionary).get("selectedHeroId", SaveMigration.DEFAULT_HERO)))
 	if int(p["need"]) <= 0: return {}
 	return {"kind": "LEVEL", "title": Loc.t("REACH LEVEL %d FOR A STAT POINT") % (int(p["level"]) + 1), "have": int(p["have"]), "need": int(p["need"]), "icon": "stats_up"}
+
+
+## Pays a finished quest, once; false when there is nothing to pay.
+static func take(q: Dictionary) -> bool:
+	var sm: Node = ModeCatalog._sm()
+	var data: Dictionary = sm.get("data") as Dictionary
+	var claimed: Dictionary = data.get("claimedQuests", {}) as Dictionary
+	var qid: String = str(q.get("id", ""))
+	if bool(claimed.get(qid, false)) or not done(q, data): return false
+	claimed[qid] = true
+	data["claimedQuests"] = claimed
+	sm.call("add_currency", str(q.get("currency", "gold")), int(q.get("amount", 0)), true)
+	return true
 
 
 static func quests() -> Array:

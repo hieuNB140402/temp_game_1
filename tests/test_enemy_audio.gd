@@ -61,7 +61,7 @@ func _initialize() -> void:
 	for k: String in (map.get("sounds", {}) as Dictionary):
 		if k.begins_with("malvok_"): keys.append(k)
 	var loaded: int = keys.filter(func(k: Variant) -> bool: return _stream(str(k)) != null).size()
-	chk("Malvok's 30 cues are declared and loaded (%d / %d)" % [loaded, keys.size()], keys.size() == 30 and loaded == 30)
+	chk("Malvok's 31 cues are declared and loaded (%d / %d)" % [loaded, keys.size()], keys.size() == 31 and loaded == 31)
 	# --- a clip's timeline
 	_clip("hurt")
 	chk("hurt grunts at once", _playing("malvok_hurt_grunt"))

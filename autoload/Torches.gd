@@ -72,6 +72,12 @@ static func is_free(ch: int, st: int) -> bool:
 	return ch < int(upto.get("chapter", 0)) or (ch == int(upto.get("chapter", 0)) and st <= int(upto.get("stage", 0)))
 
 
+## Whether the player has come to a stage that costs one; before that Home does not show them.
+static func needed() -> bool:
+	var prog: Dictionary = (_sm().get("data") as Dictionary).get("progression", {}) as Dictionary
+	return not is_free(int(prog.get("highestChapter", 1)), int(prog.get("highestStage", 1)))
+
+
 ## Takes the Torch a run of stage `ch`-`st` costs, and saves; false when none is left (nothing is taken then).
 static func enter(ch: int, st: int, now: int = -1) -> bool:
 	if is_free(ch, st): return true

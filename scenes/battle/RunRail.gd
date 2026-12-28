@@ -6,7 +6,7 @@ extends Control
 
 signal arrived
 
-const ICONS: Dictionary = {"NORMAL": "swords", "EVENT": "torii", "ELITE": "helmet", "REST": "heart", "BOSS": "skull", "CHEST": "chest", "MERCHANT": "shop", "ALTAR": "drop"}
+const ICONS: Dictionary = {"NORMAL": "swords", "EVENT": "torii", "ELITE": "helmet", "REST": "heart", "BOSS": "skull", "CHEST": "chest", "MERCHANT": "shop", "ALTAR": "drop", "WON": "check"}
 const SIGNS: Dictionary = {"START": "gate", "TRAP": "trap"}   # drawn for the Treasure map (TreasureMapArt); UNKNOWN has no picture
 const COLD: Color = Color(0.86, 0.88, 1.0, 0.72)
 const SPENT: Color = Color(1.15, 0.86, 0.52)
@@ -20,6 +20,7 @@ var _head: float = 0.0       # how far the rail burns, in nodes
 var _pop: float = 0.0        # 1 > 0 after a stamp or an arrival
 var _bits: Array[Dictionary] = []
 var _run: Tween
+var _dark: Dictionary = {}     # plate -> its tint while a finger holds it (StageRoad)
 var _trough: StoneBar = StoneBar.frame(3.0)
 var _fire: StoneBar = StoneBar.fill(UiTokens.EMBER_LIGHT, UiTokens.EMBER, 3.0)
 
@@ -109,6 +110,7 @@ func _draw() -> void:
 	for i: int in range(kinds.size()):
 		var s: float = _side(i) * 0.70
 		var tone: Color = Color.WHITE if _is_here(i) else (SPENT if _is_done(i) else COLD)
+		tone *= _tint(i)
 		if SIGNS.has(kinds[i]): TreasureMapArt.put(self, str(SIGNS[kinds[i]]), spot(float(i)), s * 0.5 / maxf(1.0, TreasureMapArt.half(str(SIGNS[kinds[i]]), 1.0).y), tone)
 		elif ICONS.has(kinds[i]): draw_texture_rect(UiKit.icon(str(ICONS[kinds[i]])), Rect2((spot(float(i)) - Vector2(s, s) * 0.5).round(), Vector2(s, s)), false, tone)
 	if _run != null: _flame(tb, spot(_head))
@@ -135,12 +137,16 @@ func _plate(tb: TriBatch, i: int) -> void:
 	var done: bool = _is_done(i)
 	var rim: Color = Color("f0c766") if here else (Color("a8702c") if done else Color("73737f"))
 	tb.poly(_oct(c, r + 3.0), PackedColorArray([Color("0c0a0b")]))
-	tb.poly(_oct(c, r), PackedColorArray([rim]))
+	tb.poly(_oct(c, r), PackedColorArray([rim * _tint(i)]))
 	tb.poly(_oct(c, r - 4.0), PackedColorArray([Color("0c0a0b")]))
 	var top: Color = Color("7a2f16") if here else (Color("3a2415") if done else Color("3c3c45"))
 	var low: Color = Color("3c120a") if here else (Color("20130c") if done else Color("26262d"))
 	if i == at and _pop > 0.0: top = top.lerp(Color("ffb44a"), _pop * 0.7)
+	top *= _tint(i); low *= _tint(i)
 	tb.poly(_oct(c, r - 6.0), PackedColorArray([top, top, top, low, low, low, low, top]))
+
+
+func _tint(i: int) -> Color: return _dark.get(i, Color.WHITE) as Color
 
 
 ## A square with its corners cut, from the top edge round.

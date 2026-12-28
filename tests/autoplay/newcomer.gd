@@ -1,8 +1,9 @@
 extends SceneTree
 ## A new player by finger, from an empty save: language, cutscenes, the teaching fight, Home's steps, then stage after stage with what he earns. Every press is a real touch at the
 ## middle of a button, and a button that does not answer it is written down (DEAD). It also writes what each run cost and paid and when the Torches were out.
+##   FROM=1: past the tutorial; FROM=2-1: with that stage open.
 ##   KEEP=1: goes on with the save of this seed (kill it and start it again).
-##   LANGUAGE=<0 en|1 vi> HAND=<sigma ms>[s] godot --headless --fixed-fps 60 --path . -s tests/autoplay/newcomer.gd -- <seed> <game seconds> [MONKEY]
+##   LANGUAGE=<0 en|1 ja|2 ko|3 de|4 vi> HAND=<sigma ms>[s] godot --headless --fixed-fps 60 --path . -s tests/autoplay/newcomer.gd -- <seed> <game seconds> [MONKEY]
 ## MONKEY: after the teaching steps he stays outside of the fights and presses whatever he sees, the phone's Back and closing the game in between.
 const ErrLog = preload("res://tests/autoplay/ErrLog.gd")
 var log: ErrLog
@@ -138,6 +139,9 @@ func _go() -> void:
 	root.get_node("MonetizationManager").set("mock_ad_delay_sec", 0.3)
 	sm.set("save_path", "user://newcomer_%s.dat" % a[0]); sm.call("load_game" if OS.get_environment("KEEP") != "" and FileAccess.file_exists(str(sm.get("save_path"))) else "reset_save")
 	if OS.get_environment("FROM") != "": TutorialFlow.give(); TutorialFlow.to("DONE")
+	if OS.get_environment("FROM").contains("-"):
+		var pr: Dictionary = sm.get("data")["progression"]; var at: PackedStringArray = OS.get_environment("FROM").split("-")
+		pr["highestChapter"] = int(at[0]); pr["highestStage"] = int(at[1]); pr["selectedChapter"] = int(at[0]); pr["selectedStage"] = int(at[1]); sm.call("save_game")
 	var bus: Node = root.get_node("EventBus")
 	bus.connect("battle_state_changed", _on_state)
 	change_scene_to_file("res://scenes/boot/Splash.tscn")
@@ -192,6 +196,7 @@ func _battle() -> void:
 		var want: Button = hud.parry_btn if can(hud.parry_btn) and coach.veil.holes.size() > 0 and coach.veil.holes[0].intersects(hud.parry_btn.get_global_rect()) else hud.dodge_btn
 		if can(want): await press(want)
 		return
+	if coach != null and is_instance_valid(coach) and fsm.current_state == BattleFSM.State.ENEMY_HIT_RESOLVE and not coach.defends("PARRY") and not coach.defends("DODGE"): await wait(0.05); return   # no touch counts between two lessons
 	if fsm.current_state == BattleFSM.State.ENEMY_HIT_RESOLVE and fsm.active_attack.has("hits"):
 		await _defend(hud, fsm); return
 	if fsm.current_state == BattleFSM.State.PLAYER_DECISION or not fsm.current_state in [BattleFSM.State.ENEMY_TELEGRAPH]:
@@ -205,13 +210,20 @@ func _battle() -> void:
 			var b: BaseButton = over[rng.randi() % over.size()]
 			if can(b): await press(b, "moving")
 			await wait(0.4); return
+	var rules: RulesGuide = hud.get_node_or_null("RulesGuide") as RulesGuide
+	if rules != null and rules.veil.visible:   # the first place with a rule of its own: he reads it
+		await wait(0.6); await press(rules._btn, "moving"); await wait(1.0)
+		note("RULES read: %s" % str(is_instance_valid(hud) and hud.get_node_or_null("RunSheet") != null))
+		if is_instance_valid(hud) and hud.get_node_or_null("RunSheet") != null: (hud.get_node("RunSheet") as RunSheet).close()
+		return
 	if fsm.current_state == BattleFSM.State.PLAYER_DECISION and hud.decision_box.is_visible_in_tree():
 		await wait(rng.randf_range(0.5, 1.4))
 		if fsm.current_state != BattleFSM.State.PLAYER_DECISION: return
 		var ok: Array[BaseButton] = buttons(hud.decision_box).filter(func(b: BaseButton) -> bool: return b.name != &"SkipTurnBtn" and bool(b.get_meta(&"affordable", true)))
 		if coach != null and is_instance_valid(coach):   # only what the lesson leaves open
 			ok = ok.filter(func(b: BaseButton) -> bool: return coach.veil.holes.any(func(r: Rect2) -> bool: return r.has_point(b.get_global_rect().get_center())))
-			if not ok.is_empty(): await press(ok[0], "moving")
+			if bool(coach.step().get("tell", false)): await wait(1.2); coach.tell.tap()   # it only shows something: a tap anywhere
+			elif not ok.is_empty(): await press(ok[0], "moving")
 			await wait(0.3); return
 		if ok.is_empty(): await _tap_cards(hud); return
 		ok.sort_custom(func(x: BaseButton, y: BaseButton) -> bool: return int(x.get_meta(&"ap_cost", 0)) > int(y.get_meta(&"ap_cost", 0)))

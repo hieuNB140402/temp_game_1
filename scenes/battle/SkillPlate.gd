@@ -7,6 +7,8 @@ extends RefCounted
 const RIM: float = 8.0         # the stone of the frame shows round the picture
 const FOOT: float = 84.0       # room for a name of two lines
 const NAME: Color = UiTokens.TEXT
+const ALONE: int = 42   # the basic attack's name over the whole row
+const BESIDE: Array[int] = [34, 27]   # the basic attack's name while EXECUTE stands beside it, on a wide screen and on a narrow one
 
 
 static func card(sk: Dictionary) -> Button:
@@ -69,7 +71,7 @@ static func bar(sk: Dictionary) -> Button:
 	btn.resized.connect(func() -> void:   # beside EXECUTE there is no room for the picture
 		tile.visible = btn.size.x > 600.0
 		nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT if tile.visible else HORIZONTAL_ALIGNMENT_CENTER
-		nm.add_theme_font_size_override("font_size", 42 if tile.visible else (34 if btn.size.x > 420.0 else 27)))
+		nm.add_theme_font_size_override("font_size", ALONE if tile.visible else BESIDE[0 if btn.size.x > 420.0 else 1]))
 	row.add_child(nm)
 	var chip: PanelContainer = _cost()
 	chip.size_flags_vertical = Control.SIZE_SHRINK_CENTER

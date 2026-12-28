@@ -1,4 +1,5 @@
 {
+ "This place has a rule of its own. Tap the scroll to read it.": "この場所には独自のルールがあります。巻物をタップして読みましょう。",
  "Strike. Every Iron Cut gives 1 AP.": "攻撃しましょう。鉄斬り1回で1 APを得ます。",
  "Gold light: PARRY as the blade lands.": "金の光：刃が届く瞬間にPARRY。",
  "Parry every blow and you strike back.": "すべてパリィすれば、反撃できます。",
@@ -8,7 +9,10 @@
  "Two blows. Now on your own.": "二連撃です。今度は自分の力で。",
  "Wait for the light, then press.": "光が見えてから押しましょう。",
  "One more skill fills the Break bar.": "あと1つの技でブレイクゲージが満ちます。",
- "He is stunned. End it.": "敵はスタンしました。とどめを。",
+ "Fill his BREAK bar and he is stunned: he loses a turn and your ULTIMATE is ready.": "敵のブレイクゲージを満たすとスタンします。敵はターンを失い、奥義を使えます。",
+ "Tap to go on": "タップして続ける",
+ "bar|BREAK": "ブレイク",
+ "The BREAK bar is full: he is stunned. Finish him with your ULTIMATE.": "ブレイクゲージが満ち、敵はスタンしました。奥義でとどめを。",
  "SKIP THE TUTORIAL?": "チュートリアルをスキップしますか？",
  "SKIP THE TUTORIAL": "チュートリアルをスキップ",
  "You can play it again from the settings.": "設定からいつでもやり直せます。",

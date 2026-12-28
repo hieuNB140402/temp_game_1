@@ -13,6 +13,7 @@ const CARD: Vector2 = Vector2(236.0, 214.0)   # a skill of the tree, the same ev
 const LINK_H: float = 28.0
 const LINK_MORE: float = 60.0         # how much longer a link gets when there is still room
 const EDGE: float = 12.0              # room for the glow of a picked picture
+const TOP: float = RedDot.OVER        # and above the first row for the red dots
 
 var hero_id: String = ""
 var _sel: String = ""
@@ -34,9 +35,13 @@ func open_for(new_hero_id: String) -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	var nodes: Array = _tree().get("nodes", []) as Array
-	if not nodes.is_empty(): _sel = str((nodes[0] as Dictionary)["id"])
+	var waits: Array[String] = HeroWaits.skills(hero_id)
+	if not nodes.is_empty(): _sel = str((nodes[0] as Dictionary)["id"]) if waits.is_empty() else waits[0]   # what the red dot outside called for is on show
 	_build()
 	_refresh()
+	UiTap.view(self)
+	for i: int in range(3): await get_tree().process_frame   # the tree has its size now
+	if is_inside_tree(): _show_node(_sel)
 
 
 func _stm() -> Node:
@@ -109,7 +114,7 @@ func _build() -> void:
 func _share_height() -> void:
 	var gap: float = float(_column.get_theme_constant("separation"))
 	var spare: float = _column.size.y - _head.get_combined_minimum_size().y - PassiveBar.H - SkillTreeDetail.H - SkillActions.H - SLOTS_H - gap * 5.0
-	spare -= float(_rows()) * (CARD.y + LINK_H) - LINK_H + EDGE * 2.0
+	spare -= float(_rows()) * (CARD.y + LINK_H) - LINK_H + EDGE + TOP
 	var words: bool = spare >= PassiveBar.MORE
 	_nature.open_up(words)
 	if words: spare -= PassiveBar.MORE
@@ -169,12 +174,12 @@ func _place_nodes() -> void:
 	for n: Dictionary in nodes:
 		cols = maxi(cols, int((n["pos"] as Array)[0]) + 1)
 	var room: Vector2 = _tree_scroll.size
-	var spare: float = room.y - (CARD.y + LINK_H) * float(rows) + LINK_H - EDGE * 2.0
+	var spare: float = room.y - (CARD.y + LINK_H) * float(rows) + LINK_H - EDGE - TOP
 	var step := Vector2((room.x - EDGE * 2.0) / float(cols), CARD.y + LINK_H + clampf(spare / float(rows), 0.0, LINK_MORE))
-	var tall: float = step.y * float(rows) - (step.y - CARD.y) + EDGE * 2.0
+	var tall: float = step.y * float(rows) - (step.y - CARD.y) + EDGE + TOP
 	if spare < 0.0: step.x = (room.x - StoneScroll.BAR_W - EDGE * 2.0) / float(cols)   # the bar has its own strip
 	_tree_area.custom_minimum_size = Vector2(0.0, floorf(tall))
-	var top: float = maxf(0.0, (room.y - tall) * 0.5) + EDGE
+	var top: float = maxf(0.0, (room.y - tall) * 0.5) + TOP
 	for n: Dictionary in nodes:
 		var nid: String = str(n["id"])
 		var pos: Array = n["pos"]
@@ -205,7 +210,7 @@ func _card_state(n: Dictionary) -> Dictionary:
 	var level: int = int(_stm().call("get_level", hero_id, sid))
 	var on: bool = level > 0 and bool(_stm().call("is_equipped", hero_id, sid))
 	return {"skill": sid, "name": str((_dm().call("get_skill", sid) as Dictionary).get("name", sid)), "level": level, "equipped": on, "picked": str(n["id"]) == _sel,
-		"ready": level == 0 and bool((_stm().call("can_unlock", hero_id, str(n["id"])) as Dictionary)["ok"]), "call": _calling and level > 0 and not on, "tint": SkillTreeArt.branch_color(_tree(), str(n["branch"]))}
+		"ready": level == 0 and bool((_stm().call("can_unlock", hero_id, str(n["id"])) as Dictionary)["ok"]), "waits": HeroWaits.skills(hero_id).has(str(n["id"])), "call": _calling and level > 0 and not on, "tint": SkillTreeArt.branch_color(_tree(), str(n["branch"]))}
 
 
 func _draw_lines() -> void:

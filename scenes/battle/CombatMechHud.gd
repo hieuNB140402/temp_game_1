@@ -12,6 +12,7 @@ var hud: BattleHUD
 var fsm: BattleFSM
 var _exec_btn: Button
 var _face: UltimateFace
+var _cut: UltimateCut   # his face in a slash across the sky as the ultimate begins
 var _stagger_lbl: Label
 var _chain: PerfectChainBar
 var _fog: Node2D
@@ -81,6 +82,15 @@ func _build_execute() -> void:
 	_exec_btn.visible = false
 	hud.decision_box.add_child(_exec_btn)   # in the deck's tree: it hides with the deck (and the bot finds it there)
 	UiLive.shine(_exec_btn, 0.0)
+	_cut = UltimateCut.attach(hud.hero_actor, str(fsm.hero_data.get("id", "")))
+	var bus: Node = get_tree().root.get_node("EventBus")
+	bus.connect("player_action_started", _on_action)
+	bus.connect("battle_state_changed", func(st: int) -> void: if st != BattleFSM.State.PLAYER_ACTION: _cut.leave())
+
+
+func _on_action(_skill: String, is_counter: bool) -> void:
+	if is_counter or str(fsm._active_skill.get("id", "")) != str(fsm.hero_data.get("executionId", "-")): return
+	_cut.play(str(fsm.hero_data.get("id", "")), fsm.mech.hero is CrimsonCombat and (fsm.mech.hero as CrimsonCombat).dark)
 
 
 ## On the right two thirds of the basic attack's row. The deck is built again for each fight, so the slot is looked up each time.

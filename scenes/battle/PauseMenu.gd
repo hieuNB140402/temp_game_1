@@ -79,7 +79,7 @@ func open() -> void:
 	if not available or _overlay.visible:
 		return
 	_show_main()
-	_overlay.visible = true
+	_overlay.visible = true; UiTap.view(_overlay)
 	get_tree().paused = true
 
 
@@ -94,7 +94,9 @@ func close() -> void:
 ## Back or Esc: a sheet being read closes first, then the pause menu opens or closes.
 func _back() -> void:
 	var sheet: RunSheet = get_parent().get_node_or_null("RunSheet") as RunSheet
+	var taunt: ContractTaunt = get_parent().get_node_or_null("ContractTaunt") as ContractTaunt
 	if sheet != null: sheet.close()
+	elif taunt != null and not _overlay.visible: taunt.close()
 	elif _overlay.visible: close()
 	else: open()
 
@@ -181,14 +183,14 @@ func _audio() -> Node:
 
 
 func _show_main() -> void:
-	_main.visible = true
+	_main.visible = true; UiTap.turn()
 	_confirm.visible = false
 	_music.show_volume(float(_audio().get("music_volume")))
 	_sfx.show_volume(float(_audio().get("sfx_volume")))
 
 
 func _show_confirm() -> void:
-	_main.visible = false
+	_main.visible = false; UiTap.turn()
 	_confirm.visible = true
 	var em: Node = get_tree().root.get_node_or_null("ExpeditionManager")
 	if em != null and bool(em.get("active_run")) and str(em.get("mode")) == "ABYSS": (_confirm.get_child(1) as Label).text = "This counts as giving up: everything won in the Abyss is lost, also what the milestones banked."

@@ -31,7 +31,7 @@ func _initialize() -> void:
 	home = load("res://scenes/home/MainHome.tscn").instantiate() as MainHome
 	root.add_child(home)
 	await _wait(20)
-	test_top_bar(); test_moon(); await test_boost(); await test_afk_board(); await test_shop_ads(); await test_stage(); await test_afk(); await test_today_and_goal()
+	await test_top_bar(); sm.data["progression"]["highestStage"] = 1; test_moon(); await test_boost(); await test_afk_board(); await test_shop_ads(); await test_stage(); await test_afk(); await test_today_and_goal(); await test_newcomer(); await test_hero_art()
 	home.queue_free()
 	await _wait(3)
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://test_home_tmp.dat"))
@@ -41,6 +41,10 @@ func _initialize() -> void:
 
 func test_top_bar() -> void:
 	var bar: HomeTopBar = home.top_bar
+	chk("a new player sees no Torches: 1-1 to 1-4 cost none", not bar.torch_chip.visible and not (bar.get_node("TorchesPlusBtn") as Button).visible)
+	sm.data["progression"]["highestStage"] = 5
+	home.call("_refresh_currencies")
+	await _wait(3)
 	chk("thousands separators (50,431)", UiKit.fmt_int(50431) == "50,431" and UiKit.fmt_int(999) == "999" and UiKit.fmt_int(1234567) == "1,234,567" and UiKit.fmt_int(0) == "0")
 	chk("the gold chip shows 50.4K", bar.gold_chip.value_label.text == UiKit.fmt_short(50431))
 	chk("four chips: gold, gems, Hell Ember, Torches (no keys chip)", bar.find_children("*", "CurrencyChip", true, false).size() == 4 and bar.torch_chip.is_visible_in_tree() and bar.ember_chip.is_visible_in_tree() and bar.get("keys_chip") == null)
@@ -233,6 +237,51 @@ func test_today_and_goal() -> void:
 	await _wait(3)
 
 
+func _touch(at: Vector2) -> void:
+	UiTap.clock += 1.0   # a moment after the last page
+	for down: bool in [true, false]:
+		var e := InputEventScreenTouch.new()
+		e.pressed = down; e.position = root.get_final_transform() * at
+		Input.parse_input_event(e)
+		await _wait(2)
+
+
+## Home for a new player: the road over PLAY, one gold face at a time, a reward taken on the bar, the lock on MODES.
+func test_newcomer() -> void:
+	var hv: HomeStageView = home.home_view
+	var tile: HomeTile = hv.tabs["MODES"] as HomeTile
+	var lock: Control = tile.get("_lock") as Control
+	sm.reset_save()
+	home.call("_refresh_all"); await _wait(3)
+	chk("nothing won: five stages, the first stands out", hv.road.kinds == (["NORMAL", "NORMAL", "NORMAL", "NORMAL", "BOSS"] as Array[String]) and hv.road.at == 0)
+	chk("MODES is shut and says 1-5", lock.visible and (tile.get("_lock_at") as Label).text == "1-5")
+	chk("the daily gift is the one gold face", hv.daily_btn.get("_ready_on") and hv.daily_btn.dot.visible and str(hv.next_goal.goal["kind"]) == "STAGE")
+	var prog: Dictionary = sm.data["progression"]
+	(prog["clearedStages"] as Dictionary)["1:1"] = true
+	prog["highestStage"] = 2; prog["selectedStage"] = 2
+	(sm.data["afkRewards"] as Dictionary)["lastClaimTimestamp"] = int(sm.call("get_now_unix")) - 4 * 3600
+	home.call("_refresh_all"); await _wait(3)
+	chk("1-1 won: a check, PLAY's stage beside it", hv.road.kinds[0] == "WON" and hv.road.at == 1)
+	chk("a finished quest takes the gold; DAILY and the chest keep their dots", not hv.daily_btn.get("_ready_on") and hv.daily_btn.dot.visible and (hv.get("_afk_tab") as HomeSlab).dot.visible)
+	var gold: int = int(sm.call("get_currency", "gold"))
+	await _touch(hv.next_goal.get_global_rect().get_center())
+	Harvest.finish(); await _wait(4)
+	chk("a tap on the bar pays the quest there and then", int(sm.call("get_currency", "gold")) == gold + 1500 and bool(sm.data["claimedQuests"].get("q_clear_1", false)))
+	chk("... no page opens, and the gold goes on to DAILY", not home.popup_host.get_children().any(func(p: Node) -> bool: return (p as Control).visible) and hv.daily_btn.get("_ready_on"))
+	var at: Vector2 = hv.road.get_global_rect().position
+	await _touch(at + hv.road.spot(0.0)); await _wait(2)
+	chk("a tap on 1-1 chooses it", int(prog["selectedStage"]) == 1 and hv.stage_lbl.text.begins_with("1-1"))
+	await _touch(at + hv.road.spot(3.0)); await _wait(2)
+	chk("a stage not open yet cannot be chosen", int(prog["selectedStage"]) == 1)
+	(sm.data["afkRewards"] as Dictionary)["lastClaimTimestamp"] = int(sm.call("get_now_unix")) - 1200
+	home.call("_refresh_badges")
+	chk("a chest of twenty minutes does not call", not (hv.get("_afk_tab") as HomeSlab).dot.visible)
+	(prog["clearedStages"] as Dictionary)["1:5"] = true
+	prog["highestStage"] = 7; prog["selectedStage"] = 7
+	home.call("_refresh_all"); await _wait(3)
+	chk("1-5 won: MODES opens; the road shows 1-6 to 1-10", not lock.visible and hv.road.at == 1 and (hv.road.get("_names") as Array)[4].text == "1-10")
+
+
 func test_afk() -> void:
 	var hv: HomeStageView = home.home_view
 	var amount: Label = (hv.get("_afk_tab") as HomeSlab).sub_label
@@ -261,3 +310,22 @@ func test_afk() -> void:
 	chk("Home again: Back may leave the game", quit_on_go_back)
 	chk("a skill taken off in the tree is off the count at once", (hv.get("_skills_btn") as HomeSlab).sub_label.text == "2 / 6")
 	stm.call("toggle_equip", who, taken)
+
+
+## The hero as a pixel figure or as his painting: a touch on the small button changes both screens, and the save keeps it.
+func test_hero_art() -> void:
+	var v: HomeStageView = home.home_view
+	var stage: HeroStage = home.find_children("*", "HeroStage", true, false)[0] as HeroStage
+	var seen := func(a: HeroArt, on: bool, back: CanvasItem) -> bool: return (a.get("_pic") as Control).visible == on and back.visible != on
+	chk("a new save shows the pixel figure", not HeroArt.painted() and seen.call(v.art, false, v.hero_preview.get_parent()))
+	for on: bool in [true, false]:
+		var at: Vector2 = v.art.switch_btn.get_global_rect().get_center()
+		UiTap.clock += 1.0
+		for down: bool in [true, false]:
+			var ev := InputEventMouseButton.new()
+			ev.button_index = MOUSE_BUTTON_LEFT; ev.pressed = down; ev.position = at; ev.global_position = at
+			root.push_input(ev, true)
+			await _wait(2)
+		chk("a touch on the button: %s" % ("his painting" if on else "the pixel figure again"), HeroArt.painted() == on and seen.call(v.art, on, v.hero_preview.get_parent()))
+		chk("... on the HERO screen too", seen.call(stage.art, on, stage.preview.get_parent()))
+	for id: String in HeroCard.ORDER: chk("%s has a painting and a pixel head" % id, ResourceLoader.exists(HeroArt.PAINT % id) and ResourceLoader.exists(HeroArt.HEAD % id))

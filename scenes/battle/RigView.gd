@@ -89,8 +89,10 @@ func hit_time(clip: String) -> float:
 func snapshot() -> Dictionary:
 	if DisplayServer.get_name() == "headless":
 		return {}   # no frames are drawn without a renderer
-	var img: Image = _vp.get_texture().get_image()
-	if img == null or img.is_empty():
-		return {}   # no frame to copy (the headless dummy renderer)
-	var tex: ImageTexture = ImageTexture.create_from_image(img)
+	var tex: Texture2D = RigShot.take(_vp.get_texture())
+	if tex == null:
+		var img: Image = _vp.get_texture().get_image()
+		if img == null or img.is_empty():
+			return {}   # no frame to copy (the headless dummy renderer)
+		tex = ImageTexture.create_from_image(img)
 	return {"tex": tex, "centered": false, "offset": view.offset, "pos": view.global_position, "scale": view.scale}

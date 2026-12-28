@@ -36,6 +36,18 @@ static func wounded(enemy: UnitActor, state: int) -> void:
 	else: enemy.play_hurt()
 
 
+## HP that no blow took (a rule of the place, StageToll): he winces where he stands, in the rule's colour, without the burst and sparks of a hit.
+static func ache(who: UnitActor, tint: Color) -> void:
+	who._kill_action_tween()
+	var rig: CutoutRig = who.rig_view().rig if who.rig_view() != null else null
+	if rig != null and who.rest_pose == "idle" and rig.has_anim("hurt"): who.current_pose = "hurt"; rig.play("hurt")
+	else: who.set_pose("hurt")
+	who.visual_root.modulate = tint
+	who.create_tween().tween_property(who.visual_root, "modulate", Color.WHITE, 0.26)   # by itself: another move may cut the wince short
+	who._action_tween = who.create_tween()
+	who._action_tween.tween_callback(who.set_pose.bind("idle")).set_delay(0.24)
+
+
 ## A parry with more blows to come. `met`: the clip whose blow was parried; when the next blow's clip already plays, only the body is rocked.
 static func knock(enemy: UnitActor, met: String) -> void:
 	if enemy.has_meta(&"regain"):   # a flyer on a written path (EnemyMoveDirector "path") is rocked and finds its line again
@@ -75,3 +87,12 @@ static func _drop(actor: UnitActor, key: StringName) -> void:
 	var tw: Tween = actor.get_meta(key) as Tween
 	if tw != null and tw.is_valid(): tw.kill()
 	actor.remove_meta(key)
+
+
+## The next fight of a run: the hero who stands there already is not built anew (it took half of the picture in which the next enemy comes in). False: he must be.
+static func stand_again(who: UnitActor, id: String, form: String) -> bool:
+	var rv: RigView = who.rig_view()
+	if rv == null or who.unit_id != id or who.current_pose == "defeated" or RigForm.worn(rv.rig) != form: return false
+	who.rest_pose = "idle"; who.visual_root.scale = Vector2.ONE * float(rv.rig.meta.get("display", 1.0))
+	who.set_pose("idle"); who.start_idle_breathing()
+	return true

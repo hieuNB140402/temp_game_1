@@ -82,6 +82,7 @@ func _init() -> void:
 	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_body.add_theme_constant_override("separation", GAP)
 	column.add_child(_body)
+	_body.show_behind_parent = true   # LEVEL UP and its fire go over the loot; a z_index on them would show through the boards opened over this screen
 
 
 func _ready() -> void:
@@ -107,7 +108,7 @@ func open(s: Dictionary, after: float = 0.0) -> void:
 	_build_body()
 	var was: bool = _hud.modal_overlay.visible
 	_hud.modal_overlay.visible = true
-	if not was: UiMotion.slide_in(_plate, 60.0, 0.32)
+	if not was: UiTap.view(self); UiMotion.slide_in(_plate, 60.0, 0.32)
 	_pose()
 
 

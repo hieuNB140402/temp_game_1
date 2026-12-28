@@ -15,7 +15,7 @@ const HILT_AT: Vector2 = Vector2(44.7, -144.0)    # the samurai's hilt at rest, 
 var fsm: BattleFSM
 var hero: UnitActor
 var enemy: UnitActor
-var _realm: RealmFloor           # the A Tu La realm's crevasse on the floor while it lasts
+var _realm: RealmFloor           # the ground the A Tu La cast splits, sealed right after the blow
 var _prev: Dictionary = {}
 var _last: Dictionary = {}
 var _fire: CPUParticles2D
@@ -179,7 +179,7 @@ func _on_changed(s: Dictionary) -> void:
 		_extra_turn()
 	_brittle.visible = int(s["brittle_turns"]) > 0
 	_shield_hit(not _prev.is_empty() and int(s["shield"]) < int(_prev.get("shield", 0)))
-	_realm.set_turns(int(s["realm_turns"]), hero, enemy, not _prev.is_empty())
+	_realm.set_turns(int(s["realm_turns"]), hero, enemy, not _prev.is_empty() and not bool(s.get("reset", false)))
 	_prev = s.duplicate()
 
 

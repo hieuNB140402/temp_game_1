@@ -40,7 +40,7 @@ func _initialize() -> void:
 	# --- data
 	chk("skill name -> id", dm.get_skill_id_by_name(n_basic) == "sk_hellfire_basic" and dm.get_skill_id_by_name(n_chain) == "sk_karma_chain" and dm.get_skill_id_by_name("nope") == "")
 	var real: Dictionary = dm.get_audio_map()
-	chk("audio.json loaded", (real.get("heroes", {}) as Dictionary).has("hero_hellfire_samurai") and (real.get("sounds", {}) as Dictionary).has("samurai_basic_attack"))
+	chk("audio.json loaded", (real.get("heroes", {}) as Dictionary).has("hero_hellfire_samurai") and (real.get("sounds", {}) as Dictionary).has("hs_chain_wind"))
 	# --- AudioManager with the real map
 	var hit: AudioStream = load(str((am._custom.get("hs_hit_slash", {}) as Dictionary).get("file"))) as AudioStream
 	chk("the samurai's hit sound loaded (%s)" % str(hit), hit != null and absf(hit.get_length() - 0.538) < 0.03)

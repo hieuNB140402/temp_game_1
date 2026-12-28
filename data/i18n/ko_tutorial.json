@@ -1,4 +1,5 @@
 {
+ "This place has a rule of its own. Tap the scroll to read it.": "이곳에는 고유한 규칙이 있습니다. 두루마리를 눌러 읽어 보세요.",
  "Strike. Every Iron Cut gives 1 AP.": "공격하세요. 철참은 매번 AP 1을 줍니다.",
  "Gold light: PARRY as the blade lands.": "금빛: 칼날이 닿는 순간 PARRY.",
  "Parry every blow and you strike back.": "모든 공격을 패링하면 반격합니다.",
@@ -8,7 +9,10 @@
  "Two blows. Now on your own.": "이번엔 두 번입니다. 혼자 해 보세요.",
  "Wait for the light, then press.": "빛을 기다렸다가 누르세요.",
  "One more skill fills the Break bar.": "스킬 한 번이면 브레이크 게이지가 가득 찹니다.",
- "He is stunned. End it.": "그로기 상태입니다. 끝내세요.",
+ "Fill his BREAK bar and he is stunned: he loses a turn and your ULTIMATE is ready.": "적의 브레이크 게이지를 가득 채우면 그로기에 빠집니다. 적은 턴을 잃고, 필살기를 쓸 수 있습니다.",
+ "Tap to go on": "탭하여 계속",
+ "bar|BREAK": "브레이크",
+ "The BREAK bar is full: he is stunned. Finish him with your ULTIMATE.": "브레이크 게이지가 가득 차 적이 그로기에 빠졌습니다. 필살기로 끝내세요.",
  "SKIP THE TUTORIAL?": "튜토리얼을 건너뛸까요?",
  "SKIP THE TUTORIAL": "튜토리얼 건너뛰기",
  "You can play it again from the settings.": "설정에서 다시 할 수 있습니다.",

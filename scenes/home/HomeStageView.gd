@@ -2,7 +2,7 @@ class_name HomeStageView
 extends Control
 ## The Home screen (rebuilt around posters on 2026-12-25). The next goal between DAILY and QUESTS; the chosen hero (changed on the HERO screen only) on a
 ## runed dais between two torches (HomeScenery), the name between the AFK chest and SKILLS (HomeSlab); under it the four screens as posters (HomeTile), and
-## lowest, by the thumb, one card with the stage, PLAY and, on a cleared stage, the CURSED button.
+## lowest, by the thumb, one card with the stage, its place on the road (StageRoad), PLAY and, on a cleared stage, the CURSED button.
 
 signal daily_pressed
 signal quests_pressed
@@ -16,13 +16,13 @@ signal cursed_pressed
 const ACTOR_SCENE: PackedScene = preload("res://scenes/battle/UnitActor.tscn")
 const EDGE: float = 18.0          # everything keeps this from the sides
 const GAP: float = 14.0
-const SIDE: Vector2 = Vector2(168.0, 160.0)   # DAILY and QUESTS
+const SIDE: Vector2 = Vector2(186.0, 168.0)   # DAILY and QUESTS
 const PLATE_H: float = 116.0
 const SLAB_W: float = 312.0       # AFK and SKILLS, on both sides of the name
-const TILE_H: Vector2 = Vector2(186.0, 228.0)   # a short screen has lower posters
-const CARD_H: float = 302.0
+const TILE_H: Vector2 = Vector2(210.0, 228.0)   # a short screen has lower posters
+const CARD_H: float = 408.0
 const FOOT: float = 28.0
-const BANNER_H: float = 124.0
+const BANNER_H: float = 106.0
 const PLAY_H: float = 146.0
 const HERO_SIZE: float = 0.62     # the hero and his dais against the room there is (the owner wants them small)
 const HERO_TALL: float = 374.0    # his height with the dais, at scale 1
@@ -31,6 +31,8 @@ const TAGS: Dictionary = {"POISON_MIASMA": ["drop", "POISON", Color("80f28c")], 
 const TORCHES: Array[Vector2] = [Vector2(176.0, 800.0), Vector2(962.0, 780.0)]   # on the pillars of bg_home.png (1080 x 1920)
 
 var hero_preview: UnitActor
+var trial: HeroTrialBtn      # under DAILY: a hero to try for an ad
+var art: HeroArt             # the hero as a painting, when the player likes him so
 var hero_name_lbl: Label
 var hero_role_lbl: Label
 var stage_lbl: Label
@@ -48,6 +50,7 @@ var _afk_tab: HomeSlab
 var _banner: PanelContainer
 var _tags: HBoxContainer
 var _card: Panel              # behind the stage, PLAY and CURSED
+var road: StageRoad
 var _play: Button
 var _cursed: CursedButton   # beside PLAY on a cleared stage (Cursed Expedition)
 
@@ -63,10 +66,13 @@ func _ready() -> void:
 	_front = HomeScenery.new()
 	_front.front = true
 	add_child(_front)
+	art = HeroArt.attach(self, [_hero_anchor, _front, _back] as Array[CanvasItem])
 	daily_btn = _side_button("DailyBtn", "daily", "DAILY", daily_pressed)
 	quests_btn = _side_button("QuestsBtn", "quests", "QUESTS", quests_pressed)
 	next_goal = NextGoalBar.new()
 	add_child(next_goal)
+	trial = HeroTrialBtn.new()
+	add_child(trial)
 	for id: String in HomeTile.ORDER:
 		var tile := HomeTile.new(id)
 		tile.pressed.connect(func() -> void: tab_pressed.emit(id))
@@ -84,8 +90,9 @@ func _side_button(node_name: String, icon: String, text: String, sig: Signal) ->
 	b.name = node_name
 	b.icon_name = icon
 	b.caption = text
-	b.icon_px = 100
-	b.font_size = 18
+	b.icon_px = 98
+	b.font_size = 21
+	b.caption_foot = 22.0
 	b.frame_name = "slate"
 	b.pressed.connect(func() -> void: sig.emit())
 	add_child(b)
@@ -93,6 +100,7 @@ func _side_button(node_name: String, icon: String, text: String, sig: Signal) ->
 
 
 ## A reward or a point to spend waits on that screen.
+func lock_skills(on: bool) -> void: _skills_btn.disabled = on   # a hero on trial, as on the HERO screen
 func set_dot(id: String, on: bool) -> void: (_skills_btn.dot if id == "SKILLS" else (tabs[id] as HomeTile).dot).visible = on
 
 
@@ -185,27 +193,9 @@ func _build_banner() -> void:
 
 
 func _build_play() -> void:
-	_play = Button.new()
-	_play.name = "PlayBtn"
-	_play.focus_mode = Control.FOCUS_NONE
-	HomeChrome.states(_play, "play")
-	UiLive.breathe(_play)
-	UiLive.embers(_play)
-	UiLive.shine(_play, 0.0, 20.0)
-	var hb := HBoxContainer.new()
-	hb.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	hb.alignment = BoxContainer.ALIGNMENT_CENTER
-	hb.add_theme_constant_override("separation", 20)
-	hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_play.add_child(hb)
-	hb.add_child(UiKit.icon_rect("swords", 104))
-	var lbl: Label = _text("PLAY", 96, Color.WHITE)
-	UiTokens.style(lbl, "title", Color("ffe08a"))   # the letters of the posters
-	lbl.add_theme_font_size_override("font_size", 96)
-	lbl.add_theme_color_override("font_outline_color", Color("5a1c05"))
-	lbl.add_theme_constant_override("outline_size", 14)
-	lbl.add_theme_constant_override("shadow_offset_y", 6)
-	hb.add_child(lbl)
+	road = StageRoad.new()
+	add_child(road)
+	_play = HomePlay.new()
 	_play.pressed.connect(func() -> void: play_pressed.emit())
 	add_child(_play)
 
@@ -225,18 +215,22 @@ func set_stage(title: String, boss: bool, mutator: String, curse_mark: int = 0, 
 	_place_play()
 
 
-## A gift waits: the dot and the reward gold on DAILY, its light held low like a candle.
-func set_daily(waits: bool) -> void:
-	daily_btn.dot.visible = waits
-	daily_btn.set_ready(waits)
-	daily_btn.self_modulate = Color(0.74, 0.66, 0.56) if waits else Color.WHITE
-
-
-## The AFK chest's waiting gold: bright on a gold face, dim while there is none.
+## The AFK chest's waiting gold, dim while there is none.
 func set_afk(gold: int) -> void:
 	_afk_tab.sub_label.text = "+%s" % UiKit.fmt_short(gold)
 	_afk_tab.sub_label.modulate = Color.WHITE if gold > 0 else Color(0.62, 0.62, 0.68)
-	_afk_tab.set_ready(gold > 0)
+
+
+## What calls the player: each its red dot, but one gold face at a time, or none of them says where to begin (a finished quest on the goal bar, then the
+## daily gift, then a chest that has filled for a while).
+func set_calls(daily: bool, afk: bool) -> void:
+	var quest: bool = next_goal.visible and str(next_goal.goal.get("kind", "")) == "QUEST"
+	var gift: bool = daily and not quest
+	daily_btn.dot.visible = daily
+	daily_btn.set_ready(gift)
+	daily_btn.self_modulate = Color(0.74, 0.66, 0.56) if gift else Color.WHITE   # its light held low like a candle
+	_afk_tab.dot.visible = afk
+	_afk_tab.set_ready(afk and not daily and not quest)
 
 
 func _add_tag(icon: String, text: String, col: Color) -> void:
@@ -246,12 +240,12 @@ func _add_tag(icon: String, text: String, col: Color) -> void:
 
 func _relayout() -> void:
 	var w: float = size.x
-	daily_btn.position = Vector2(EDGE, 16.0); daily_btn.size = SIDE
-	quests_btn.position = Vector2(w - EDGE - SIDE.x, 16.0); quests_btn.size = SIDE
-	next_goal.position = Vector2(EDGE + SIDE.x + 10.0, 30.0)
+	daily_btn.position = Vector2(EDGE, 14.0); daily_btn.size = SIDE; trial.position = Vector2(EDGE, 14.0 + SIDE.y + 14.0)
+	quests_btn.position = Vector2(w - EDGE - SIDE.x, 14.0); quests_btn.size = SIDE
+	next_goal.position = Vector2(EDGE + SIDE.x + 8.0, 28.0)
 	next_goal.size = Vector2(w - 2.0 * next_goal.position.x, SIDE.y - 28.0)
 	var card_top: float = size.y - FOOT - CARD_H
-	var tile := Vector2((w - EDGE * 2.0 - GAP) * 0.5, roundf(clampf(TILE_H.x + (size.y - 1500.0) * 0.16, TILE_H.x, TILE_H.y)))
+	var tile := Vector2((w - EDGE * 2.0 - GAP) * 0.5, roundf(clampf(TILE_H.x + (size.y - 1780.0) * 0.16, TILE_H.x, TILE_H.y)))
 	var tiles_top: float = card_top - (tile.y + GAP) * 2.0
 	for i: int in range(tabs.size()):
 		var b: HomeTile = tabs.values()[i]
@@ -267,8 +261,10 @@ func _relayout() -> void:
 	_hero_anchor.position = Vector2(w * 0.5, feet_y - 4.0)
 	_hero_anchor.scale = Vector2(hs, hs)
 	_place_scenery(Vector2(w * 0.5, feet_y + 6.0), hs)
+	art.place(Rect2(0.0, SIDE.y - 24.0, w, plate_top + 60.0 - SIDE.y), 200.0, Vector2(w - EDGE - SIDE.x * 0.5 - HeroArt.SWITCH * 0.5, 14.0 + SIDE.y + 14.0), true)
 	_card.position = Vector2(EDGE, card_top); _card.size = Vector2(w - EDGE * 2.0, CARD_H)
 	_banner.position = _card.position + Vector2(16.0, 10.0); _banner.size = Vector2(_card.size.x - 32.0, BANNER_H)
+	road.position = Vector2(_card.position.x + 56.0, _banner.position.y + BANNER_H); road.size = Vector2(_card.size.x - 112.0, StageRoad.TALL)
 	_place_play()
 
 

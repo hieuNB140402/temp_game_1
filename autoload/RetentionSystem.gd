@@ -21,6 +21,11 @@ func preview_afk_rewards(now_ts: int = -1) -> Dictionary:
 	}
 
 
+## The AFK chest calls the player to it once a quarter of its time has gone by: a few coins are not worth a light.
+func afk_calls(now_ts: int = -1) -> bool:
+	return SaveManager.get_afk_elapsed_seconds(now_ts) * 4 >= Economy.afk_max_seconds()
+
+
 func claim_afk_rewards(now_ts: int = -1) -> Dictionary:
 	var preview: Dictionary = preview_afk_rewards(now_ts)
 	var elapsed: int = int(preview["elapsedSeconds"])

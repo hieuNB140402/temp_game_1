@@ -6,6 +6,8 @@ extends RefCounted
 ## press casts nothing). The faces are SkillPlate's.
 
 const HOLD_SEC: float = 0.35
+const SKIP_W: float = 250.0
+const SKIP_ROOM: float = SKIP_W - 100.0   # for the words of SKIP TURN: inside its frame, beside the hourglass
 const HEAD_H: float = 96.0     # SKIP TURN, level with the AP row
 const GAP: float = 12.0
 const COLS: int = 3
@@ -148,7 +150,7 @@ static func _head(decision_box: VBoxContainer, on_skip: Callable) -> void:
 	decision_box.move_child(line, 0)
 	var skip := Button.new()
 	skip.name = "SkipTurnBtn"
-	skip.custom_minimum_size = Vector2(250.0, HEAD_H)
+	skip.custom_minimum_size = Vector2(SKIP_W, HEAD_H)
 	skip.focus_mode = Control.FOCUS_NONE
 	HudChrome.states(skip, "btn")
 	var hb := HBoxContainer.new()
@@ -171,6 +173,7 @@ static func _head(decision_box: VBoxContainer, on_skip: Callable) -> void:
 	UiTokens.style(l, "body", UiTokens.TEXT)
 	l.add_theme_font_override("font", UiTokens.bold_font())
 	hb.add_child(l)
+	UiKit.fit_font(l, SKIP_ROOM, l.get_theme_font_size("font_size"))
 	skip.tooltip_text = "Pass the turn to the enemy (no AP)"
 	skip.pressed.connect(on_skip)
 	line.add_child(skip)

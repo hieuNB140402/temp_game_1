@@ -10,7 +10,7 @@ var cfg: Dictionary = {}
 var kind: String = ""
 var round_no: int = -1     # moon: rounds begun, from 0
 var flames: int = 0
-var burned: int = 0        # HP the flames took as this turn started (SkyHud shows it)
+var burned: int = 0        # HP the flames take as this turn starts (StageToll)
 var _foe_acted: bool = false
 var _clean: bool = false   # a Perfect in the enemy's last turn
 
@@ -57,9 +57,7 @@ func on_turn_start(fsm: BattleFSM, player: bool) -> void:
 	if _foe_acted and not _clean: flames = mini(int(cfg.get("max", 3)), flames + 1)
 	_foe_acted = false
 	if flames <= 0 or fsm.player_hp <= 1: return
-	burned = mini(fsm.player_hp - 1, maxi(1, roundi(float(fsm.player_max_hp) * float(cfg.get("burnPct", 0.0)) * float(flames))))
-	fsm.player_hp -= burned
-	fsm._autoload("EventBus").emit_signal("unit_hp_changed", true, fsm.player_hp, fsm.player_max_hp)
+	burned = fsm.toll.owe(fsm, "BLACK_FLAME", float(cfg.get("burnPct", 0.0)) * float(flames), flames)
 
 
 func on_defense(outcome: String) -> void:

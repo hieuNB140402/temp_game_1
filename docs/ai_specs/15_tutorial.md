@@ -8,7 +8,7 @@ A new player goes from the splash to stage 1-1 without a dead end; everybody els
 
 | Step | Where | What |
 |---|---|---|
-| LANG | `Story.tscn` | English / Tiếng Việt once, the phone's language lit (`StoryBoard`) |
+| LANG | `Story.tscn` | the five languages once, English first and Vietnamese last, none lit (`StoryBoard`) |
 | NIGHT, LEGION, GATE | `Story.tscn` | a cutscene (`Cutscene`) |
 | FIGHT | the battle, mode `TUTORIAL` | the teaching fight (`TutorialCoach`) |
 | GEAR, SKILLS, PLAY | Home | `HomeGuide`: wear the sword, see the skills, press PLAY |
@@ -20,11 +20,12 @@ A new player goes from the splash to stage 1-1 without a dead end; everybody els
 - SKIP: a cutscene asks once (go on, this scene, the whole tutorial), the fight asks through the pause board, Home does not ask.
 - REPLAY THE TUTORIAL in the settings: `TutorialFlow.again` runs the three cutscenes and the fight, saves nothing, gives nothing.
 - After it, SHOP, QUESTS, the ARCHIVE and UPGRADE say one line the first time they open (`HomeGuide.FIRST`, `seen`). A new such screen needs its line there and its name in `TutorialFlow.LOOKS` and `no_tutorial`.
+- The first fight with a rule of its own (2-1, or a mode met before it): `RulesGuide` lights the scroll beside the Perfect bar at the hero's turn; the press opens the rules and puts `RULES` in `seen` (Task 20.218, `test_rules_guide`).
 
 ## The teaching fight (`data/tutorial.json`, `TutorialCoach`, `TutorialVeil`, `TutorialLine`)
 
-Aldric with his three free skills against one Gargoyle; he cannot fall. Eight lessons, each a row: the basic attack, PARRY and its counter, a skill for AP, DODGE, a heavy blow that fills the Break gauge, two parries at full speed (`alone`), the stagger, the ultimate.
-The veil darkens all but the lit button and swallows every other touch. An enemy blow slows, then halts 42 ms before it lands until the right button is pressed; `alone` does not halt until he has failed twice.
+Aldric with his three free skills against one Gargoyle; he cannot fall. Nine steps, each a row: the basic attack, PARRY and its counter, a skill for AP, DODGE, what the Break bar is (`tell`: it fills until a tap), a heavy blow that fills the Break gauge, two parries at full speed (`alone`), the stagger, the ultimate.
+The veil darkens all but the lit button and swallows every other touch. `TutorialGuard` does the same between the lessons and for the keys (Task 20.217), and a lesson takes no press in its first 0.35 s. `TutorialNeeds` keeps the Break bar under 75% before its lesson, or EXECUTE would never come. An enemy blow slows, then halts 42 ms before it lands until the right button is pressed; `alone` does not halt until he has failed twice.
 It halts with `Engine.time_scale` near 0: what must go on meanwhile counts real time.
 
 ## The cutscenes (`data/cutscenes.json`, `Cutscene`, `CutsceneStage`, `CutsceneSky`, `CutsceneGate`)
@@ -52,4 +53,6 @@ Scenes `end_*` of `cutscenes.json`; `Ending.PARTS` says which ones a hero has: `
 
 `test_tutorial` (the fight), `test_tutorial_flow` (the whole way by finger, every resume, skips, replay, old save, introductions; `PART=WAY|SKIP|MORE`), both `--fixed-fps 60`.
 `test_ending` (`--fixed-fps 60`).
+Sound (Task 20.222): `TutorialCoach._sounds(speed)` puts the sounds of the fight at the speed of the lesson (0.4 before the halt, 0 in it, 1 as it is answered) through `SfxPace`; the fight always plays with the sounds of its own hero (`AudioManager.fighter`).
+
 Films: `tools/rig/tutorial_shot.gd`, `cutscene_shot.gd`, `home_guide_shot.gd`, the ending with sound `ending_sound.gd` (`HERO=<id>`).

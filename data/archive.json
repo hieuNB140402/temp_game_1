@@ -822,8 +822,8 @@
      "icon": "star"
     },
     {
-     "name": "Break and Stagger",
-     "text": "Parries and heavy skills fill the Break bar. When it is full the enemy is Staggered: it loses its turn and takes more damage.",
+     "name": "Break bar",
+     "text": "The blue bar under the HP of the enemy. Parries and heavy skills fill it; a turn with no parry lets it sink a little. When it is full the enemy is Staggered: it loses its turn, takes more damage and is open to your ultimate. Then the bar empties, and nothing fills it for 2 turns.",
      "icon": "break"
     },
     {

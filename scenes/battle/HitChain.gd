@@ -138,6 +138,7 @@ func _close(alive: bool) -> void:
 	if _damaging: f.relics.on_hit(f, _in, _any_crit, _counter)   # Serrated Tsuba: the basic attack makes the enemy Bleed
 	f.mech.after_skill(f, _in)   # Aldric: what the skill's "bastion" block puts on
 	_extra = PlayerActionResolver._after(f, k, _in, _plan, _ctx, _counter, _damaging) if k != null else 0
+	if _extra > 0 and count > 1: bus.emit_signal("unit_hp_changed", false, f.enemy_hp, f.enemy_max_hp)
 
 
 func _steal() -> void:

@@ -25,7 +25,7 @@ var _popups: Dictionary = {}
 
 
 func _ready() -> void:
-	FxFlip.release(); RigForm.release()   # the battle's effect sheets
+	FxFlip.release(); RigForm.release(); FxWarm.release()   # the battle's effect sheets
 	UiTokens.forget_letters()   # and its letters
 	HomeModals.setup(self, settings_modal); HomeBack.attach(self)
 	_load_home_background(); AssetLoad.run.clear()   # the last run's fighters
@@ -81,9 +81,10 @@ func _connect_ui() -> void:
 	home_view.tab_pressed.connect(switch_tab)
 	home_view.skills_pressed.connect(_open_skill_tree)
 	home_view.stage_step.connect(_shift_stage)
+	home_view.road.picked.connect(_choose_stage)
 	home_view.play_pressed.connect(_on_play_pressed)
 	home_view.cursed_pressed.connect(_open_cursed_picker)
-	home_view.next_goal.picked.connect(_on_goal)
+	home_view.next_goal.picked.connect(_on_goal); home_view.trial.changed.connect(_refresh_all)
 
 	modes_view.abyss_pressed.connect(_launch_abyss)
 	for v: Control in [modes_view, archive_view]: v.connect("back_pressed", switch_tab.bind("HOME"))
@@ -106,7 +107,7 @@ func _mount_child_scene(scene_path: String, host: Control) -> void:
 
 
 func switch_tab(tab_name: String) -> void:
-	_active_tab = tab_name
+	_active_tab = tab_name; UiTap.turn()
 	top_bar.settings_btn.visible = tab_name == "HOME"
 	home_view.visible = tab_name == "HOME"
 	shop_tab_host.visible = tab_name == "SHOP"
@@ -135,7 +136,7 @@ func _open_popup(key: String, scene_path: String) -> void:
 		_popups[key] = inst
 		inst.visibility_changed.connect(func() -> void: if not inst.visible: _refresh_badges())   # something was claimed there
 	var pop: Control = _popups[key]
-	pop.visible = true
+	pop.visible = true; UiTap.view(pop)
 	HomeModals.animate_popup(pop)
 	if pop.has_method("refresh"): pop.call("refresh")
 
@@ -157,6 +158,7 @@ func _refresh_currencies() -> void:
 
 
 func _refresh_hero_and_stage() -> void:
+	_root_node("SaveManager").call("expire_hero_trial")   # his hour may have ended in a fight
 	var sm_data: Dictionary = _root_node("SaveManager").get("data")
 	var dm: Node = _root_node("DataManager")
 	var roster: Dictionary = sm_data.get("roster", {})
@@ -164,15 +166,15 @@ func _refresh_hero_and_stage() -> void:
 	var hero: Dictionary = dm.call("get_hero", hero_id)
 	var stm: Node = _root_node("SkillTreeManager")
 	home_view.set_hero(Loc.up(str(hero.get("name", "Hero"))), str(hero.get("archetype", "")), (stm.call("get_loadout", hero_id) as Array).size(), int(stm.call("get_max_loadout", hero_id)))
+	home_view.lock_skills(not HeroWaits.has_skills(hero_id)); home_view.art.show_hero(hero_id)
 	if home_view.hero_preview.unit_id != hero_id: home_view.hero_preview.setup_unit(hero_id, true, false)   # a tab change keeps the hero that stands there
 
 	var prog: Dictionary = sm_data.get("progression", {})
 	var ch: int = int(prog.get("selectedChapter", 1))
 	var st: int = int(prog.get("selectedStage", 1))
 	var stage_info: Dictionary = dm.call("get_stage", ch, st)
-	var n_cnt: int = (stage_info.get("nodes", []) as Array).size()
-	var n_tag: String = (Loc.t(" (%d nodes)") % n_cnt) if n_cnt > 0 else ""
-	home_view.set_stage("%d-%d  %s%s" % [ch, st, Loc.t(str(stage_info.get("name", ""))), n_tag], bool(stage_info.get("isBoss", false)), str(stage_info.get("mutator", "NONE")),
+	home_view.road.show_stage(ch, st, prog, dm.call("get_all_stages") as Array)
+	home_view.set_stage("%d-%d  %s" % [ch, st, Loc.t(str(stage_info.get("name", "")))], bool(stage_info.get("isBoss", false)), str(stage_info.get("mutator", "NONE")),
 		CursedRun.mark(ch, st), CursedRun.available(ch, st))
 	var at: Dictionary = _stage_pos()   # the arrows lock at the first and at the last open stage
 	(home_view.find_child("PrevStageBtn", true, false) as Button).disabled = int(at["idx"]) <= 0
@@ -182,11 +184,12 @@ func _refresh_hero_and_stage() -> void:
 func _refresh_badges() -> void:
 	var rs: Node = _root_node("RetentionSystem")
 	var dl: Dictionary = rs.call("get_daily_login_status")
-	home_view.set_daily(bool(dl.get("canClaim", false)) or bool(dl.get("milestoneReady", false)))
 	home_view.quests_btn.dot.visible = DailyTasks.has_waiting()
 	home_view.set_afk(int((rs.call("preview_afk_rewards") as Dictionary).get("gold", 0)))
 	home_view.set_left(DayModes.all_left())
-	home_view.next_goal.refresh()
+	home_view.next_goal.refresh(); home_view.trial.refresh()
+	home_view.set_calls(bool(dl.get("canClaim", false)) or bool(dl.get("milestoneReady", false)), bool(rs.call("afk_calls")))
+	(home_view.tabs["MODES"] as HomeTile).set_lock(DayModes.first_lock())
 	home_view.set_dot("ARCHIVE", ArchiveBook.has_waiting())
 	var hero: String = str((_root_node("SaveManager").get("data").get("roster", {}) as Dictionary).get("selectedHeroId", ""))
 	home_view.set_dot("HERO", HeroWaits.any(hero))
@@ -195,7 +198,11 @@ func _refresh_badges() -> void:
 
 func _on_goal(goal: Dictionary) -> void:
 	match str(goal.get("kind", "")):
-		"QUEST": _open_quests("MILESTONES")
+		"QUEST":
+			var was: Dictionary = Harvest.purse()
+			if not NextGoalBar.take(goal["quest"] as Dictionary): return
+			Harvest.play(self, Harvest.rect_of(home_view.next_goal), was, HomeTopBar.purse(self))
+			_refresh_badges()
 		"LEVEL": switch_tab("HERO")
 		"STAGE":
 			_shift_stage(99)   # the last open stage is the way there: it stands over PLAY
@@ -213,38 +220,29 @@ func _open_boost(currency: String) -> void:
 
 func _open_skill_tree() -> void:
 	var hero_id: String = str(_root_node("SaveManager").get("data").get("roster", {}).get("selectedHeroId", SaveMigration.DEFAULT_HERO))
-	if not bool(_root_node("SkillTreeManager").call("has_tree", hero_id)):
-		return
+	if not HeroWaits.has_skills(hero_id): return   # only on trial: nothing is spent on him
 	var popup := SkillTreePopup.new()
-	popup.closed.connect(_refresh_hero_and_stage)   # SKILLS counts the filled slots
+	popup.closed.connect(_refresh_all)   # SKILLS counts the filled slots, and its dot goes out with the last skill that could be opened
 	popup_host.add_child(popup)
 	popup.open_for(hero_id)
 
 
-## The open stages in order ("list": [{"ch", "st"}]) and where the selected one stands ("idx").
 func _stage_pos() -> Dictionary:
-	var prog: Dictionary = _root_node("SaveManager").get("data").get("progression", {})
-	var hi_ch: int = int(prog.get("highestChapter", 1)); var hi_st: int = int(prog.get("highestStage", 1))
-	var unlocked: Array[Dictionary] = []
-	var cur_idx: int = 0
-	for s: Dictionary in _root_node("DataManager").call("get_all_stages"):
-		var sch: int = int(s.get("chapter", 1)); var sst: int = int(s.get("stage", 1))
-		if sch < hi_ch or (sch == hi_ch and sst <= hi_st):
-			if sch == int(prog.get("selectedChapter", 1)) and sst == int(prog.get("selectedStage", 1)):
-				cur_idx = unlocked.size()
-			unlocked.append({"ch": sch, "st": sst})
-	return {"list": unlocked, "idx": cur_idx}
+	return StageRoad.places(_root_node("SaveManager").get("data").get("progression", {}) as Dictionary, _root_node("DataManager").call("get_all_stages") as Array)
 
 
 func _shift_stage(delta: int) -> void:
-	var sm: Node = _root_node("SaveManager")
-	var prog: Dictionary = sm.get("data").get("progression", {})
 	var at: Dictionary = _stage_pos()
 	var unlocked: Array = at["list"] as Array
 	if unlocked.is_empty(): return
 	var pick: Dictionary = unlocked[clampi(int(at["idx"]) + delta, 0, unlocked.size() - 1)] as Dictionary
-	prog["selectedChapter"] = int(pick["ch"]); prog["selectedStage"] = int(pick["st"])
-	sm.get("data")["progression"] = prog
+	_choose_stage(int(pick["ch"]), int(pick["st"]))
+
+
+func _choose_stage(ch: int, st: int) -> void:
+	var sm: Node = _root_node("SaveManager")
+	var prog: Dictionary = sm.get("data")["progression"]
+	prog["selectedChapter"] = ch; prog["selectedStage"] = st
 	sm.call("save_game")
 	_refresh_hero_and_stage()
 

@@ -207,12 +207,6 @@
       "delayMs": 0,
       "pitchVariance": 0.0
     },
-    "samurai_basic_attack": {
-      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/basic_attack.wav",
-      "volumeDb": 0.0,
-      "delayMs": 0,
-      "pitchVariance": 0.0
-    },
     "hs_chain_wind": {
       "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/chain_wind.wav",
       "volumeDb": -2,
@@ -396,6 +390,30 @@
     "hs_karma_burn": {
       "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/karma_burn.wav",
       "volumeDb": -6,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "rule_miasma_breath": {
+      "file": "res://assets/audio/sfx/enemies/enemy_lantern_warlock/wl_breath.wav",
+      "volumeDb": -4,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "rule_miasma_bite": {
+      "file": "res://assets/audio/sfx/enemies/enemy_veyrath/miasma_mark.wav",
+      "volumeDb": -5,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "rule_flame_rise": {
+      "file": "res://assets/audio/sfx/enemies/enemy_auremont/rv_burn.wav",
+      "volumeDb": -7,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "rule_flame_bite": {
+      "file": "res://assets/audio/sfx/heroes/hero_hellfire_samurai/karma_burn.wav",
+      "volumeDb": -5,
       "delayMs": 0,
       "pitchVariance": 0.04
     },
@@ -890,6 +908,12 @@
       "volumeDb": -3,
       "delayMs": 0,
       "pitchVariance": 0.05
+    },
+    "malvok_enter_roar": {
+      "file": "res://assets/audio/sfx/enemies/enemy_malvok/enter_roar.wav",
+      "volumeDb": 2,
+      "delayMs": 0,
+      "pitchVariance": 0.03
     },
     "malvok_hurt_grunt": {
       "file": "res://assets/audio/sfx/enemies/enemy_malvok/hurt_grunt.wav",
@@ -6938,8 +6962,8 @@
               "delayMs": 960
             },
             {
-              "key": "malvok_rise_growl",
-              "delayMs": 1040
+              "key": "malvok_enter_roar",
+              "delayMs": 1030
             }
           ]
         }

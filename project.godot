@@ -38,6 +38,10 @@ gdscript/warnings/untyped_declaration=2
 gdscript/warnings/unsafe_property_access=1
 gdscript/warnings/unsafe_method_access=1
 
+[compression]
+
+formats/zstd/compression_level=22
+
 [display]
 
 window/size/viewport_width=1080

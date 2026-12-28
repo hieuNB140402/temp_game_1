@@ -1,6 +1,6 @@
 class_name HeroCard
 extends Control
-## One hero in the list of heroes (HeroPicker): his picture (art_src/ui_modes/hero_cards.py) on a card, his rank in the corner, his name, his
+## One hero in the list of heroes (HeroPicker): his painting (art_src/hero_pictures/make.py, CARDS) on a card, his rank in the corner, his name, his
 ## archetype and two lines that say what can be done with him. An open hero, or the one on trial, is picked by a tap on the card
 ## (`tap`, all of it over the buttons) or by CHOOSE; a locked one has no `tap`, only UNLOCK and FREE TRIAL. The hero in use has the gold frame.
 
@@ -8,9 +8,9 @@ signal picked
 signal unlock_pressed
 signal trial_pressed
 
-const SHEET: String = "res://assets/sprites/ui/hero_cards.png"
-const CELL: Vector2 = Vector2(100.0, 200.0)
-const PX: float = 5.0
+const PAINTING: String = "res://assets/sprites/ui/heroes/%s.png"
+const FADE: float = 150.0    # over the foot the painting sinks into the dark
+const DARK: Color = Color("0a090d")
 const ORDER: Array[String] = ["hero_aldric_veyr", "hero_hellfire_samurai", "hero_althea_cineris", "hero_valeria_veyr"]
 const FOOT: float = 322.0    # the name and the two lines
 const LINE_H: float = 100.0
@@ -20,6 +20,8 @@ const IN_USE: Color = Color(1.9, 1.35, 0.6)
 
 var tap: Button = null
 var _art: TextureRect
+var _id: String
+var _shade: TextureRect
 var _window: Control   # the inside of the frame, where the picture shows
 var _frame: Panel
 var _foot: Array[Control] = []   # name, archetype, line 1, line 2
@@ -36,7 +38,8 @@ func setup(hero: Dictionary, active: bool, soon: bool = false) -> HeroCard:
 	_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_frame.self_modulate = IN_USE if active else Color.WHITE
 	add_child(_frame)
-	_picture(ORDER.find(hid), playable)
+	_id = hid
+	_picture(playable)
 	if playable:
 		tap = Button.new()
 		tap.name = "Tap"
@@ -44,8 +47,7 @@ func setup(hero: Dictionary, active: bool, soon: bool = false) -> HeroCard:
 		tap.focus_mode = Control.FOCUS_NONE
 		for state: String in ["normal", "hover", "pressed", "disabled", "hover_pressed", "focus"]:
 			tap.add_theme_stylebox_override(state, StyleBoxEmpty.new())
-		tap.button_down.connect(func() -> void: modulate = Color(0.78, 0.78, 0.84))
-		tap.button_up.connect(func() -> void: modulate = Color.WHITE)
+		UiPress.face(tap, self)
 		tap.pressed.connect(picked.emit)
 		add_child(tap)
 	var rank: String = str(hero.get("rank", ""))
@@ -76,7 +78,19 @@ func setup(hero: Dictionary, active: bool, soon: bool = false) -> HeroCard:
 	return self
 
 
-func _picture(at: int, playable: bool) -> void:
+## The part of a hero's painting that fills a frame of this shape, his head always in it.
+static func painting(id: String, shape: Vector2) -> AtlasTexture:
+	var path: String = PAINTING % id
+	if not ResourceLoader.exists(path): return null
+	var part := AtlasTexture.new()
+	part.atlas = load(path) as Texture2D
+	var whole: Vector2 = part.atlas.get_size()
+	var side: Vector2 = shape * minf(whole.x / shape.x, whole.y / shape.y)
+	part.region = Rect2(Vector2((whole.x - side.x) * 0.5, 0.0), side)
+	return part
+
+
+func _picture(playable: bool) -> void:
 	_window = Control.new()
 	_window.clip_contents = true
 	_window.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -85,14 +99,18 @@ func _picture(at: int, playable: bool) -> void:
 	_art.name = "Picture"
 	_art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_art.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	if at >= 0:
-		var part := AtlasTexture.new()
-		part.atlas = load(SHEET) as Texture2D
-		part.region = Rect2(Vector2(CELL.x * float(at), 0.0), CELL)
-		_art.texture = part
-	_art.modulate = Color.WHITE if playable else Color(0.72, 0.72, 0.78)
+	_art.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	_art.modulate = Color.WHITE if playable else Color(0.86, 0.86, 0.9)
 	_window.add_child(_art)
+	_shade = TextureRect.new()
+	_shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_shade.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	var fall := GradientTexture2D.new()
+	fall.width = 4; fall.height = 128
+	fall.fill_to = Vector2(0.0, 1.0)
+	fall.gradient = Gradient.new()
+	_shade.texture = fall
+	_window.add_child(_shade)
 
 
 func _line(c: Control) -> void:
@@ -133,12 +151,18 @@ func _choose() -> SlateButton:
 	return b
 
 
-## The foot keeps its height; a taller card shows more of the picture's top.
+## The foot keeps its height; a taller card shows more of the painting.
 func _place() -> void:
 	_window.position = Vector2(RIM, RIM)
 	_window.size = size - Vector2(RIM, RIM) * 2.0
-	_art.size = CELL * PX
-	_art.position = Vector2(roundf((_window.size.x - _art.size.x) * 0.5), _window.size.y - _art.size.y)
+	var foot: float = FOOT - RIM
+	_art.size = Vector2(_window.size.x, _window.size.y - foot + FADE * 0.5)
+	_art.texture = painting(_id, _art.size)
+	_shade.size = Vector2(_window.size.x, foot + FADE)
+	_shade.position = Vector2(0.0, _window.size.y - _shade.size.y)
+	var g: Gradient = (_shade.texture as GradientTexture2D).gradient
+	g.offsets = PackedFloat32Array([0.0, FADE * 1.2 / _shade.size.y])
+	g.colors = PackedColorArray([Color(DARK, 0.0), DARK])
 	_frame.size = size
 	var top: float = size.y - FOOT
 	var w: float = size.x - PAD * 2.0

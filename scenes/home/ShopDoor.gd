@@ -44,8 +44,6 @@ func _init(page: String) -> void:
 func _ready() -> void:
 	for state: String in ["normal", "hover", "pressed", "disabled", "hover_pressed"]:   # the thin frame of a card, as on Home
 		add_theme_stylebox_override(state, get_theme_stylebox("panel", "Card"))
-	button_down.connect(func() -> void: modulate = Color(0.72, 0.72, 0.78))
-	button_up.connect(func() -> void: modulate = Color.WHITE)
 
 
 ## The dot, and the pictures (rebuilt only when the heroes still locked change).

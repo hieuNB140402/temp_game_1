@@ -175,7 +175,12 @@ func _archive() -> void:
 	page.open_for("HEROES", "hero_aldric_veyr")
 	await _wait(4)
 	var was: Dictionary = Harvest.purse()
-	page.call("_on_claim")
+	(page.find_child("Take_Goal0", true, false) as Button).pressed.emit()
+	await _follow("one gift of a page of the ARCHIVE", ["gems", "gold"], was)
+	((sm.data["archive"] as Dictionary)["wins"] as Dictionary)["hero_aldric_veyr"] = 500
+	page.refresh()
+	was = Harvest.purse()
+	page.claim_btn.pressed.emit()
 	await _follow("a page of the ARCHIVE", ["gems", "gold"], was)
 	page.close()
 	await _wait(2)

@@ -111,7 +111,7 @@ static func set_faces(btn: Button, role_or_family: String, selected: bool = fals
 static func style(btn: Button, role: String, selected: bool = false) -> void:
 	set_faces(btn, role, selected)
 	for c: Array in [["font_color", TEXT], ["font_focus_color", TEXT], ["font_hover_color", TEXT.lightened(0.12)],
-			["font_pressed_color", TEXT.darkened(0.08)], ["font_hover_pressed_color", TEXT.darkened(0.08)],
+			["font_pressed_color", TEXT], ["font_hover_pressed_color", TEXT],
 			["font_disabled_color", TEXT_LOCKED], ["font_outline_color", UiTokens.INK]]:
 		btn.add_theme_color_override(str(c[0]), c[1] as Color)
 	btn.add_theme_constant_override("outline_size", 4)

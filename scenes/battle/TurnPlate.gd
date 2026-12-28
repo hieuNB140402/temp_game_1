@@ -6,6 +6,7 @@ extends Control
 ## The other way round after the hero's turn: "ENEMY TURN", blood red, glides by from the right for the length of the FSM's rest (EnemyMoves.REST_MS); then DODGE and PARRY show.
 
 signal done
+signal glides   # YOUR TURN comes in now: both fighters are home (StageTollHud)
 
 const SECS: float = 1.2
 const IN_SECS: float = 0.28
@@ -77,6 +78,14 @@ func holds(state: int, foe: bool = false) -> bool:
 func again() -> void: _due = true
 
 
+## The hero's turn comes with a toll of the place first (StageToll): the plate glides over it, so the skills come no later. False: no plate now, the fight has stopped.
+func turn_first() -> bool:
+	if _halted: return false
+	if _tw != null: _tw.kill(); _tw = null
+	_due = false; _on = true; _foe = false; _run()
+	return true
+
+
 ## The fight stopped on its own (a broken bounty): no turn comes, so the plate goes at once and the skills stay hidden.
 func stop() -> void:
 	if _tw != null: _tw.kill(); _tw = null
@@ -97,6 +106,7 @@ func _run(foe: bool = false) -> void:
 			await get_tree().process_frame
 			waited += get_process_delta_time()   # the fight's time: a parry's freeze does not count
 	if not _on or not is_inside_tree(): return
+	if not foe: glides.emit()
 	_word.text = "ENEMY TURN" if foe else "YOUR TURN"
 	_word.add_theme_color_override("font_color", Color("ff8a78") if foe else Color("ffdc8a"))
 	_plate.self_modulate = Color(1.9, 0.62, 0.56) if foe else Color.WHITE   # the same stone, blood red

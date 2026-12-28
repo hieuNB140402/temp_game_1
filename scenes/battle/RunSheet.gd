@@ -133,7 +133,7 @@ func _fit() -> void:
 	_card.position = ((vp - _card.size) * 0.5).round()
 	_close.size = Vector2(UiTokens.TOUCH, UiTokens.TOUCH)
 	_close.position = _card.position + Vector2(_card.size.x - UiTokens.TOUCH - 14.0, 14.0)
-	UiMotion.pop_in(_card)
+	UiTap.view(self); UiMotion.pop_in(_card)
 	UiMotion.pop_in(_close)
 
 

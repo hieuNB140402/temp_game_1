@@ -15,6 +15,7 @@ static var _pivot: Dictionary = {}
 static var _colours: Dictionary = {}   # id -> the palette of such a sheet, for its other tones
 static var _ink: Dictionary = {}   # id -> the material of a sheet of colour numbers
 static var _coming: Dictionary = {}   # sheet path -> true: being read on a worker thread (warm)
+static var _asked: Array[String] = []   # warmed in the middle of a fight: opened one a picture, for opening thirty files at once stops the game for a moment
 static var _todo: Array[String] = []   # warmed effects whose frames are still to be built (_settle)
 static var _reading: Dictionary = {}   # id -> [task, sheet.json once parsed]: read on a worker thread as well
 static var hurry: bool = false   # the Loading screen covers the game: _settle builds as many effects a picture as 8 ms allow, instead of one in three pictures
@@ -23,7 +24,7 @@ static var _first: Array = []   # what the very first speck is drawn with, kept 
 
 
 static func available(id: String) -> bool:
-	return FileAccess.file_exists(_dir(id) + "sheet.json")
+	return SheetBook.has(_dir(id))
 
 
 static func _dir(id: String) -> String:
@@ -34,16 +35,11 @@ static func _dir(id: String) -> String:
 static func warm(ids: Array[String]) -> void:
 	if DisplayServer.get_name() == "headless": return   # its dummy texture storage is not made for two threads
 	for id: String in ids:
-		var path: String = _dir(id) + "sheet.png"
-		if id.is_empty() or _cache.has(id) or _coming.has(path) or not available(id): continue
-		if ResourceLoader.load_threaded_request(path) == OK:
-			_coming[path] = true
-			_todo.append(id)
-			var got: Array = [0, null]
-			got[0] = WorkerThreadPool.add_task(_read.bind(_dir(id) + "sheet.json", got))
-			_reading[id] = got
+		if id.is_empty() or _cache.has(id) or _coming.has(_dir(id) + "sheet.png") or id in _asked or not available(id): continue
+		if hurry: _open(id)
+		else: _asked.append(id)
 	var tree: SceneTree = Engine.get_main_loop() as SceneTree
-	if _todo.is_empty() or tree.process_frame.is_connected(_settle): return
+	if left() == 0 or tree.process_frame.is_connected(_settle): return
 	tree.process_frame.connect(_settle)
 	if not _taste.is_empty(): return
 	var one: ImageTexture = ImageTexture.create_from_image(Image.create_empty(2, 2, false, Image.FORMAT_R8))   # the palette shader is made ready in the picture that loads the battle, where nobody sees it take 0.1 s
@@ -51,11 +47,21 @@ static func warm(ids: Array[String]) -> void:
 	mat.shader = PALETTE
 	mat.set_shader_parameter("palette", one)
 	_show_speck(one, Rect2(0.0, 0.0, 2.0, 2.0), mat)
-	_first = [one, mat]
+	_first = [one, mat, _lens(WorldCut.sheet_material()), _lens(StarkFx.sheet_material())]
 
 
 ## How many warmed effects are still to be built.
-static func left() -> int: return _todo.size()
+static func left() -> int: return _todo.size() + _asked.size()
+
+
+static func _open(id: String) -> void:
+	var path: String = _dir(id) + "sheet.png"
+	if _cache.has(id) or ResourceLoader.load_threaded_request(path) != OK: return
+	_coming[path] = true
+	_todo.append(id)
+	var got: Array = [0, null]
+	got[0] = WorkerThreadPool.add_task(_read.bind(_dir(id), got))
+	_reading[id] = got
 
 
 static func _show_speck(tex: Texture2D, region: Rect2, mat: Material) -> void:
@@ -68,12 +74,25 @@ static func _show_speck(tex: Texture2D, region: Rect2, mat: Material) -> void:
 	RenderingServer.canvas_item_add_texture_rect_region(speck, Rect2(root.get_visible_rect().get_center(), Vector2(2.0, 2.0)), tex.get_rid(), region)
 
 
-static func _read(path: String, got: Array) -> void: got[1] = JSON.parse_string(FileAccess.get_file_as_string(path))
+## The sheets that read the screen (a cut through the arena, an impact frame) are polygons, a drawing of another kind: made ready as one, for they come at the height of
+## an ultimate and cost 100 to 250 ms there, once.
+static func _lens(mat: ShaderMaterial) -> ShaderMaterial:
+	var root: Window = (Engine.get_main_loop() as SceneTree).root
+	var speck: RID = RenderingServer.canvas_item_create()
+	_taste.append(speck)
+	RenderingServer.canvas_item_set_parent(speck, root.world_2d.canvas)
+	RenderingServer.canvas_item_set_material(speck, mat.get_rid())
+	var c: Vector2 = root.get_visible_rect().get_center()
+	RenderingServer.canvas_item_add_polygon(speck, PackedVector2Array([c, c + Vector2(2.0, 0.0), c + Vector2(2.0, 2.0), c + Vector2(0.0, 2.0)]), PackedColorArray([Color.WHITE]))
+	return mat
+
+
+static func _read(dir: String, got: Array) -> void: got[1] = SheetBook.read(dir)
 
 
 ## What sheet.json says, from the worker thread when it was warmed.
 static func _meta(id: String) -> Variant:
-	if not _reading.has(id): return JSON.parse_string(FileAccess.get_file_as_string(_dir(id) + "sheet.json"))
+	if not _reading.has(id): return SheetBook.read(_dir(id))
 	var got: Array = _reading[id] as Array
 	WorkerThreadPool.wait_for_task_completion(int(got[0]))
 	_reading.erase(id)
@@ -83,9 +102,11 @@ static func _meta(id: String) -> Variant:
 ## Builds the frames of one warmed effect every third picture and shows a speck of it, almost clear, for a moment: its first real use then has nothing left to build
 ## (frames, colours, the shader's pipeline), which cost the first cast of a skill up to 100 ms on the phone.
 static func _settle() -> void:
+	if not _asked.is_empty(): _open(_asked.pop_front())
 	if not hurry and Engine.get_process_frames() % 3 != 0: return
 	for r: RID in _taste: RenderingServer.free_rid(r)
 	_taste.clear(); _first.clear()
+	if _todo.is_empty() and not _asked.is_empty(): return
 	if _todo.is_empty(): (Engine.get_main_loop() as SceneTree).process_frame.disconnect(_settle); return
 	for id: String in _todo:   # not while the threads still read: they need the cores
 		if _reading.has(id) and not WorkerThreadPool.is_task_completed(int((_reading[id] as Array)[0])): return
@@ -108,16 +129,18 @@ static func _build(next: String) -> void:
 static func release() -> void:
 	for path: String in _coming: ResourceLoader.load_threaded_get(path)
 	_coming.clear()
-	_todo.clear()
+	_todo.clear(); _asked.clear()
 	for id: String in _reading.keys(): _meta(id)
 	_cache.clear()
 	_pivot.clear()
 	_ink.clear()
 	_colours.clear()
+	RigShot.release()
 
 
 ## Lets go of the sheets in one folder (an enemy who is beaten): what still plays keeps its own.
 static func drop(dir: String) -> void:
+	_asked = _asked.filter(func(id: String) -> bool: return not id.begins_with(dir))
 	for d: Dictionary in [_cache, _pivot, _ink, _colours] as Array[Dictionary]:
 		for id: String in d.keys():
 			if id.begins_with(dir): d.erase(id)

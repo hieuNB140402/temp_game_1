@@ -24,6 +24,7 @@ var _shown: int = -1
 var _lit: int = 0
 var _t: float = 0.0
 var _tw: Tween
+var _high: Array[Node] = []   # the flames that are up along him just now (surge): the small ones wait
 
 
 ## An attack that takes the sun out of the sky ("sky": true beside its "dim"): it is gone for as long as the field is dark.
@@ -90,7 +91,7 @@ func _process(delta: float) -> void:
 	for i: int in range(_fire.size()):
 		_fire[i].frame = (int(_t * FPS) + i * 3) % 8
 		_fire[i].global_position = hud.hero_actor.global_position + (FLAMES[i] as Vector2) - Vector2(0.0, 15.0 * PX * _fire[i].scale.y / PX)
-		_fire[i].visible = hud.fsm.player_hp > 0
+		_fire[i].visible = hud.fsm.player_hp > 0 and not (i < _high.size() and is_instance_valid(_high[i]))
 
 
 ## The next phase: the pictures change places slowly, the arena takes its light.
@@ -130,6 +131,16 @@ func _draw_marks() -> void:
 		var c: Vector2 = AT + Vector2((float(i) - float(n - 1) * 0.5) * 11.0 * PX, 176.0)
 		var cell := Rect2(float(i % 4) * MARK, MARK if i == _shown else 0.0, MARK, MARK)
 		_marks.draw_texture_rect_region(_mark_art, Rect2(c - Vector2.ONE * MARK * PX * 0.5, Vector2.ONE * MARK * PX), cell)
+
+
+## The flames take their toll (StageToll): each shoots up along him from its place, bites and sinks back.
+func surge(n: int) -> void:
+	var world: Node = hud.hero_actor.get_parent()
+	if _lit != n: _light(n)
+	_high.clear()
+	for i: int in range(mini(n, FLAMES.size())):
+		var at: Vector2 = hud.hero_actor._home_pos + (FLAMES[i] as Vector2) + Vector2(0.0, PX)
+		_high.append(FxFlip.play(world, StageTollHud.DIR + "flame_lick", at, {"px": PX, "z": 21, "flip_x": i == 1} if i < 2 else {"px": PX, "z": 0, "behind": hud.hero_actor}))   # two at his sides lean in over him, the third stands up behind
 
 
 func _light(n: int) -> void:

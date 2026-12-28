@@ -160,12 +160,12 @@ func fill() -> void:
 	_raise_shadow()
 	first = null
 	var units := AssetLoad.new(AssetLoad.run)
-	if not ids.is_empty(): units.add(AssetLoad.unit(ids[0]) + AssetLoad.sounds(ids[0]))   # the others one by one, as he gets to them (FxWarm.ahead)
-	if not _last.is_empty() and _last != ids[0]: FxFlip.drop(FxWarm.VFX_DIR + _last + "/")   # what his shadow has read of them
-	units.add(AssetLoad.unit(_hero_id()) + AssetLoad.sounds(_hero_id()))
+	var all_foes: Array[String] = RunFoes.ahead(_root("ExpeditionManager"))   # every one of them: from fight to fight nothing is left to read
+	for id: String in all_foes: units.add(AssetLoad.unit(id) + AssetLoad.sounds(id))
+	units.add(AssetLoad.unit(_hero_id()) + AssetLoad.sounds(_hero_id()) + UltimateCut.files(_hero_id()))
 	FxFlip.hurry = true
 	FxWarm.hero(SkillEffects.hero_with_loadout(_root("DataManager").call("get_hero", _hero_id()) as Dictionary, _hero_id()))
-	if not ids.is_empty(): FxWarm.enemy(ids[0])
+	FxWarm.run(all_foes)
 	var fx: int = maxi(1, FxFlip.left())
 	var all: bool = false
 	while not all or _shown < 0.94:
@@ -176,8 +176,22 @@ func fill() -> void:
 		_shown = aim if least <= 0.0 else move_toward(_shown, aim, get_process_delta_time() * 1.8)
 		LoadBar.show(_bar, _pct, _shown)
 		await get_tree().process_frame
+	for id: String in all_foes: RigForm.hold(FxWarm._rig(id))   # Syzareth: his second state
+	await _rehearse(all_foes)
 	FxFlip.hurry = false
 	print_verbose("LoadingScreen: %d files, %d effects in %d ms" % [units.total, fx, Time.get_ticks_msec() - t0])
+
+
+## Every enemy stands behind the picture for a moment, as good as clear: what is made at a fighter's first showing (shaders, his loops, his picture; up to 70 ms on a PC)
+## is made here and not as he walks into the fight.
+func _rehearse(ids: Array[String]) -> void:
+	for id: String in ids:
+		var a: UnitActor = ACTOR.instantiate() as UnitActor
+		a.modulate.a = 0.01
+		_far.add_child(a)
+		a.setup_unit(id, false, false)
+		for i: int in range(2): await get_tree().process_frame
+		a.queue_free()
 
 
 ## The last enemy, black in the mist, coming out of it.

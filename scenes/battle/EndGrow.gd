@@ -11,12 +11,13 @@ static func make(hud: BattleHUD) -> EndGrow:
 	r.name = "Grow"
 	r.add_theme_constant_override("separation", 20)
 	var hero: String = str(hud.fsm.hero_data.get("id", ""))
-	for d: Array in [["GEAR", "swords", _gear()], ["SKILLS", "skills_up", _skills(hero)], ["STATS", "stats_up", HeroLevels.free_points(hero) > 0]]:
+	for d: Array in [["GEAR", "swords", _gear()], ["SKILLS", "skills_up", _skills(hero)], ["STATS", "stats_up", HeroWaits._owned(hero) and HeroLevels.free_points(hero) > 0]]:
 		var b := HomeIconButton.new()
 		b.name = "Grow_" + str(d[0])
 		b.icon_name = str(d[1]); b.caption = str(d[0]); b.icon_px = 100; b.font_size = 24; b.frame_name = "slate"
 		b.custom_minimum_size.y = H
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.disabled = str(d[0]) == "SKILLS" and not HeroWaits.has_skills(hero)   # a hero on trial
 		r.add_child(b)
 		b.ready.connect(func() -> void: b.dot.visible = bool(d[2]))
 		b.pressed.connect(func() -> void:
@@ -39,7 +40,7 @@ static func _gear() -> bool:
 ## A skill can be opened, or one that is open can go up a level.
 static func _skills(hero: String) -> bool:
 	var stm: Node = GearInfo._n("SkillTreeManager")
-	if not bool(stm.call("has_tree", hero)): return false
+	if not HeroWaits.has_skills(hero): return false
 	var gold: int = int(GearInfo._n("SaveManager").call("get_currency", "gold"))
 	for n: Dictionary in (stm.call("get_tree_def", hero) as Dictionary).get("nodes", []) as Array:
 		var id: String = str(n.get("id", ""))

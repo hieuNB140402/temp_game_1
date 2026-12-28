@@ -175,6 +175,15 @@ func battle_cfg(nd: Dictionary) -> Dictionary:
 		"shieldLayers": int((tdef().get("shields", {}) as Dictionary).get(role, 0)), "treasureId": str(nd["id"])}
 
 
+## The enemies of the map in the rows not yet reached, and of the node at hand.
+func foes_ahead() -> Array[String]:
+	var out: Array[String] = []
+	for r: int in range(row_of(pos()), rows().size()):
+		for nd: Variant in rows()[r] as Array:
+			if ROLE.has(str((nd as Dictionary)["type"])): out.append(str(battle_cfg(nd as Dictionary)["enemyId"]))
+	return out
+
+
 ## A trap node: a stand-in enemy (put in DataManager) whose one attack is 3-5 traps, each a hazard hit (dodge only) for a share of
 ## Max HP; the hero has no turn and the node is won when the last trap is past (EnemyMoves.finish).
 func trap_cfg(nd: Dictionary) -> Dictionary:

@@ -4,7 +4,9 @@ extends RefCounted
 ## The hero's sheets come from his loadout (data/karma_fx.json layers), the enemy's from his folder of effects.
 
 const VFX_DIR: String = "res://assets/sprites/vfx/"
-static var _held: String = ""   # the enemy whose sheets are in memory
+static var _held: String = ""   # the enemy at hand
+static var _kept: Array[String] = []   # the enemies in memory: he and those the run still has in store
+static var _later: Array[String] = []
 static var _job: AssetLoad
 static var _uses: Dictionary = {}   # the sheets the hero's skills and states need: an entrance that shares one leaves it
 
@@ -81,15 +83,33 @@ static func _named(v: Variant) -> Dictionary:
 	return out
 
 
+## Every enemy of the run, behind the Loading screen: from one fight to the next nothing is left to read.
+static func run(ids: Array[String]) -> void:
+	_later = ids.duplicate()
+	_held = "" if ids.is_empty() else ids[0]
+	for id: String in _kept.duplicate(): if not id in ids: _forget(id)
+	RigFile.room = maxi(RigFile.KEEP, ids.size() + 3)   # the hero, a second state, one more
+	for id: String in ids: _open(id)
+
+
+## He is the one at hand now; the one before him goes, unless the run meets him again.
 static func enemy(enemy_id: String) -> void:
-	if _held != enemy_id: _forget(_held)   # one enemy at a time: together those of a run took 100 MB on the phone
 	_held = enemy_id
+	for id: String in _kept.duplicate(): if id != enemy_id and not id in _later: _forget(id)
+	_open(enemy_id)
+	if _job == null: RigForm.hold(_rig(enemy_id))   # Syzareth: his second state
+
+
+static func _rig(id: String) -> String: return "res://assets/sprites/units/%s/rig/rig.json" % id
+
+
+static func _open(id: String) -> void:
+	if not id in _kept: _kept.append(id)
 	var ids: Array[String] = []
-	var dir: String = VFX_DIR + enemy_id
+	var dir: String = VFX_DIR + id
 	if DirAccess.dir_exists_absolute(dir):
 		for d: String in DirAccess.get_directories_at(dir):
 			if not d.ends_with("_wide") or RigForm.wide(): ids.append(dir + "/" + d)
-	RigForm.hold("res://assets/sprites/units/%s/rig/rig.json" % enemy_id, true)   # Syzareth: his second state
 	FxFlip.warm(ids)
 
 
@@ -102,32 +122,49 @@ static func inside(id: String, sheets: Array[String]) -> void:
 
 ## Reads a fighter and his sounds from frame to frame.
 static func _read(id: String) -> void:
-	if _job == null: (Engine.get_main_loop() as SceneTree).process_frame.connect(_read_on)
-	_job = AssetLoad.new(AssetLoad.run)
+	if _job == null:
+		(Engine.get_main_loop() as SceneTree).process_frame.connect(_read_on)
+		_job = AssetLoad.new(AssetLoad.run)
 	_job.add(AssetLoad.unit(id) + AssetLoad.sounds(id))
 
 
 static func _forget(id: String) -> void:
+	_kept.erase(id)
 	if id.is_empty(): return
 	FxFlip.drop(VFX_DIR + id + "/")
+	RigForm.let_go(_rig(id))
 	for p: String in AssetLoad.sounds(id): AssetLoad.run.erase(p)
 	for p: String in AssetLoad.run.keys():
 		if p.begins_with("res://assets/sprites/units/%s/" % id): AssetLoad.run.erase(p)
 
 
-## A fight is won: the next enemy of the run is read while the player looks at what he has won, the beaten one is let go.
+## A fight is won: what the run has in store now (an endless one shows one enemy more) is read while the player looks at what he has won. The beaten one stays until
+## the next comes in (enemy): his death still plays.
 static func ahead(em: Node) -> void:
-	var nodes: Array = em.get("nodes") as Array
-	for i: int in range(int(em.get("node_index")) + 1, nodes.size()):
-		var id: String = str((nodes[i] as Dictionary).get("enemyId", ""))
-		if id.is_empty(): continue
-		if id == _held: enemy(id); return   # the same one again: only his entrance is read once more
-		enemy(id)
-		_read(id)
-		return
+	_later = RunFoes.ahead(em)
+	if str((em.call("get_current_node") as Dictionary).get("enemyId", "")) == _held and not _again(em): _later.erase(_held)
+	RigFile.room = maxi(RigFile.room, _later.size() + 4)   # never fewer in a run: the hero, read first, would be the first to go
+	for id: String in _later:
+		var new: bool = not id in _kept
+		_open(id)   # met again: only his entrance is read once more
+		if new: _read(id)
+
+
+## The enemy at hand waits once more further on.
+static func _again(em: Node) -> bool:
+	if str(em.get("mode")) == "SURVIVAL": return true
+	if str(em.get("mode")) == "ABYSS": return _held in (em.get("abyss") as AbyssRun).peek(RunFoes.FLOORS)
+	if str(em.get("mode")) == "TREASURE": return _held in _later
+	return (em.get("nodes") as Array).slice(int(em.get("node_index")) + 1).any(func(n: Variant) -> bool: return str((n as Dictionary).get("enemyId", "")) == _held)
+
+
+## Home: the run is over.
+static func release() -> void:
+	_kept.clear(); _later.clear(); _held = ""
 
 
 static func _read_on() -> void:
 	if not _job.step(): return
 	(Engine.get_main_loop() as SceneTree).process_frame.disconnect(_read_on)
 	_job = null
+	for id: String in _kept: RigForm.hold(_rig(id))

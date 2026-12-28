@@ -1,6 +1,6 @@
 class_name BurningPicture
 extends Control
-## A hero's picture (the cell of HeroCard) that catches fire in its middle and burns away to the edges: `burn` from 0 to 1. The paper chars ahead of the
+## A hero's painting (HeroCard) that catches fire in its middle and burns away to the edges: `burn` from 0 to 1. The paper chars ahead of the
 ## fire, small flames lick up from its edge, embers rise and flakes of ash whirl over the whole screen. Everything lies on the picture's own pixels; the
 ## colours are the hero's.
 
@@ -38,8 +38,7 @@ void fragment() {
 	else if (d < 0.26) c = mix(c * 0.55 + rim * 0.10, c, floor((d - 0.13) / 0.033) * 0.25);
 	COLOR = vec4(c, COLOR.a);
 }"
-const CELL: Vector2 = Vector2(100.0, 146.0)   # of the cell of HeroCard: without the dark foot its words stand on
-const TOP: float = 14.0
+const CELL: Vector2 = Vector2(100.0, 146.0)   # the fire goes from cell to cell
 const MOST: int = 340
 const N: int = 8              # numbers a flying bit
 const ASH: Color = Color("2c2628")
@@ -57,7 +56,7 @@ var _buf := PackedFloat32Array()
 
 
 ## `tones`: the flame's core, its rim, the dying edge.
-func setup(cell: int, tones: Array[Color]) -> BurningPicture:
+func setup(id: String, tones: Array[Color]) -> BurningPicture:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_tones = tones
 	if _shader == null:
@@ -69,11 +68,12 @@ func setup(cell: int, tones: Array[Color]) -> BurningPicture:
 	mat.set_shader_parameter("when", ImageTexture.create_from_image(_when))
 	for i: int in range(3): mat.set_shader_parameter(["core", "rim", "ember"][i], Vector3(tones[i].r, tones[i].g, tones[i].b))
 	_pic = Sprite2D.new()
-	_pic.texture = load(HeroCard.SHEET) as Texture2D
+	var part: AtlasTexture = HeroCard.painting(id, CELL)
+	_pic.texture = part.atlas
 	_pic.region_enabled = true
-	_pic.region_rect = Rect2(Vector2(HeroCard.CELL.x * float(cell), TOP), CELL)
+	_pic.region_rect = part.region
 	_pic.centered = false
-	_pic.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_pic.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	_pic.material = mat
 	add_child(_pic)
 	_bits.resize(MOST * N)
@@ -89,7 +89,7 @@ func setup(cell: int, tones: Array[Color]) -> BurningPicture:
 	var over := MultiMeshInstance2D.new()   # all of them in one draw call
 	over.multimesh = _mesh
 	add_child(over)
-	resized.connect(func() -> void: _pic.scale = size / CELL)
+	resized.connect(func() -> void: _pic.scale = size / _pic.region_rect.size)
 	return self
 
 

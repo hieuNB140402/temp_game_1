@@ -37,7 +37,7 @@ var _sun: AnimatedSprite2D
 var _moon: AnimatedSprite2D
 var _ember: AnimatedSprite2D
 var _coal: AnimatedSprite2D
-var _day: ColorRect
+var _day: TextureRect
 var _night: Polygon2D
 var _name: VBoxContainer
 var _from: Vector2
@@ -155,7 +155,7 @@ func _stand() -> void:
 	_coal.queue_free()
 	_coal = _fx("husk", _hud.enemy_actor.global_position, COAL_PX, 2, true)
 	_hud.enemy_actor.visual_root.modulate.a = 0.0
-	_day = ColorRect.new()
+	_day = TextureRect.new()
 	_day.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	FalseDawn.lay(_day)
 	_arena().add_child(_day)
@@ -163,7 +163,7 @@ func _stand() -> void:
 
 
 func _shine() -> void:
-	var m: ShaderMaterial = _day.material as ShaderMaterial
+	var m: ShaderMaterial = FalseDawn.ink(_day)
 	var u: float = smoothstep(PART + 0.15, PART + 1.0, _t)
 	m.set_shader_parameter("t", _t)
 	m.set_shader_parameter("level", u)

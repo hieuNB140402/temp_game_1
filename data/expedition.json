@@ -135,6 +135,23 @@
       "guaranteedEpicBlessing": true
     }
   ],
+  "taunts": {
+    "_doc": "ContractTaunt: the skull mocks who turns the Blood Contract down. afterRefusals: from this refusal in a row on (counted in the save, a signed contract wipes it); chance: of each one after that; never two running, never the same line twice in a row.",
+    "afterRefusals": 3,
+    "chance": 0.4,
+    "lines": [
+      { "id": "afraid", "text": "Are you afraid?" },
+      { "id": "weak", "text": "That weak, are you?" },
+      { "id": "ink", "text": "No again? The ink dried waiting for you." },
+      { "id": "drop", "text": "One drop of blood. Is that too much to ask?" },
+      { "id": "dead", "text": "The dead sign faster than you do." },
+      { "id": "easy", "text": "Shall I ask the foe to go easy on you?" },
+      { "id": "cold", "text": "Your hand shakes. It must be the cold." },
+      { "id": "gold", "text": "Never mind. Braver hands will take the reward." },
+      { "id": "candle", "text": "This candle has more courage than you." },
+      { "id": "tell", "text": "I will tell no one. The bones will." }
+    ]
+  },
   "mutators": [
     {
       "id": "POISON_MIASMA",

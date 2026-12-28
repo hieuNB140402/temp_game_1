@@ -13,6 +13,7 @@ func _go() -> void:
 	sm = root.get_node("SaveManager"); em = root.get_node("ExpeditionManager")
 	await _skips()
 	await _reach()
+	await _fingers()
 	await _thorns()
 	for eid: String in ["enemy_malvok", "enemy_veyrath", "enemy_vaelor", "enemy_syzareth"]: await _leaves(eid)
 	print("ANSWERTEST pass=%d fail=%d" % [checks - fails, fails])
@@ -36,6 +37,34 @@ func _tap(b: Button) -> void:
 	var at: Vector2 = root.get_final_transform() * b.get_global_rect().get_center()
 	_touch(0, at, true); await _frames(3)
 	_touch(0, at, false); await _frames(1)
+
+
+## One finger at a time (UiTap): a skill held while another is tapped is the only one cast; a double tap on the pause leaves the pause open; both thumbs work on DODGE and PARRY.
+func _fingers() -> void:
+	await _fresh("enemy_gargoyle"); await _frames(30)
+	fsm.player_ap = 9; hud._refresh_skill_buttons(9); await _frames(4)
+	var two: Array = (hud._skill_btn_map.values() as Array).map(func(v: Dictionary) -> Button: return v["btn"] as Button)
+	var hits: Array[int] = [0, 0]
+	for i: int in 2: (two[i] as Button).pressed.connect(func() -> void: hits[i] += 1)
+	var at: Array = [0, 1].map(func(i: int) -> Vector2: return root.get_final_transform() * (two[i] as Button).get_global_rect().get_center())
+	_touch(0, at[0], true); await _frames(3); _touch(1, at[1], true); await _frames(3); _touch(1, at[1], false); await _frames(3)
+	ok(hits == ([0, 0] as Array[int]), "a second finger casts nothing while one holds a skill")
+	_touch(0, at[0], false); await _frames(3)
+	ok(hits == ([1, 0] as Array[int]), "... and the held one is cast")
+	await _fresh("enemy_gargoyle"); await _frames(30)
+	await _tap(hud._pause.button); await _frames(4); await _tap(hud._pause.button); await _frames(30)
+	ok(hud._pause._overlay.visible and paused, "a double tap on the pause leaves it open")
+	hud._pause.close(); fsm.skip_turn()
+	for g: int in range(600):
+		if hud.parry_btn.is_visible_in_tree(): break
+		await process_frame
+	await _frames(4)
+	var said: Array[String] = []
+	hud.parry_btn.button_down.connect(func() -> void: said.append("P")); hud.dodge_btn.button_down.connect(func() -> void: said.append("D"))
+	var p: Vector2 = root.get_final_transform() * hud.parry_btn.get_global_rect().get_center()
+	var d: Vector2 = root.get_final_transform() * hud.dodge_btn.get_global_rect().get_center()
+	_touch(0, d, true); await _frames(3); _touch(1, p, true); await _frames(3); _touch(1, p, false); _touch(0, d, false); await _frames(3)
+	ok(said == (["D", "P"] as Array[String]), "both thumbs answer: DODGE held, PARRY pressed")
 
 
 ## Every button of the fight that can be seen gets a tap of its own middle, on four shapes of screen.

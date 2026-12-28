@@ -9,6 +9,7 @@ const SIZE: Vector2i = Vector2i(248, 210)
 const BACK: Vector2 = Vector2(124.0, 124.0)   # his back in the viewport
 const SMALL: float = 0.39   # as large as his own
 const SHADER: Shader = preload("res://assets/shaders/great_wing.gdshader")
+const PICTURE: String = "res://assets/sprites/units/enemy_veyrath/rig/great_%s.png"
 const OWN: Array[String] = ["wing_back", "wing_front_outer", "wing_front_inner"]
 
 enum Step { GROW, STAND, HOLD, SHRINK }
@@ -20,6 +21,17 @@ var _rv: RigView
 var _view: Sprite2D
 var _mat: ShaderMaterial
 var _parts: Array[Array] = []   # node, part
+
+
+## Reads the pictures and makes the shader ready while the fight opens: grown on the spot they cost 36 ms on the phone. Whoever calls keeps what comes back.
+static func warm() -> Array[Resource]:
+	var out: Array[Resource] = []
+	var mat := ShaderMaterial.new()
+	mat.shader = SHADER
+	out.append(mat)
+	for part: String in OWN: out.append(load(PICTURE % part) as Texture2D)
+	if DisplayServer.get_name() != "headless": FxFlip._show_speck(out[1] as Texture2D, Rect2(0.0, 0.0, 2.0, 2.0), mat)
+	return out
 
 
 static func rise(world: Node, rv: RigView, before: Node) -> VeyrathWings:
@@ -51,7 +63,7 @@ func _build() -> void:
 		back.add_child(joint)
 		var d: Dictionary = rest[part] as Dictionary
 		var spr := Sprite2D.new()
-		spr.texture = load("res://assets/sprites/units/enemy_veyrath/rig/great_%s.png" % part) as Texture2D
+		spr.texture = load(PICTURE % part) as Texture2D
 		spr.region_enabled = true
 		spr.region_rect = Rect2(Vector2.ZERO, spr.texture.get_size() * Vector2(0.5, 1.0))
 		spr.centered = false

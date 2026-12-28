@@ -29,14 +29,19 @@ const FIELD: Array[Vector2] = [Vector2(-800, -800), Vector2(2700, -800), Vector2
 static var _shader: Shader = null
 
 
-static func open(arena: Node, at: Vector2, cfg: Dictionary, dark: bool) -> void:
-	var frames: Array = cfg.get("dark" if dark and cfg.has("dark") else "frames", []) as Array
-	if arena == null or not is_instance_valid(arena) or frames.is_empty(): return
+static func sheet_material() -> ShaderMaterial:
 	if _shader == null:
 		_shader = Shader.new()
 		_shader.code = CODE
 	var mat := ShaderMaterial.new()
 	mat.shader = _shader
+	return mat
+
+
+static func open(arena: Node, at: Vector2, cfg: Dictionary, dark: bool) -> void:
+	var frames: Array = cfg.get("dark" if dark and cfg.has("dark") else "frames", []) as Array
+	if arena == null or not is_instance_valid(arena) or frames.is_empty(): return
+	var mat: ShaderMaterial = sheet_material()
 	mat.set_shader_parameter("at", at)
 	var under: Polygon2D = _sheet(arena)   # pure green: the one colour nothing in the game has, so the sheet above knows the ground
 	under.color = Color(0, 1, 0)

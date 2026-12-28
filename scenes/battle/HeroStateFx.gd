@@ -27,6 +27,13 @@ static func death_secs(actor: UnitActor) -> float:
 	return rv.rig.duration("defeated") + 0.1 if rv != null and (rv.rig.meta.has("ash") or rv.rig.meta.has("death_shown")) else 0.0
 
 
+## What is left of a fallen fighter's death clip (s); 0 when it is over, cut short or he has none.
+static func dying_secs(actor: UnitActor) -> float:
+	var rv: RigView = actor.rig_view() if actor != null else null
+	if rv == null or not actor.is_visible_in_tree() or rv.rig.current != "defeated" or not rv.rig.playing: return 0.0
+	return maxf(0.0, rv.rig.duration("defeated") - rv.rig.time) + 0.03
+
+
 ## The counter of a hero who stays where he is: the "counter" clip on the spot, its layers sent across to the enemy.
 static func counter(actor: UnitActor, enemy: UnitActor) -> bool:
 	var rv: RigView = actor.rig_view()

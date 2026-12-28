@@ -24,8 +24,6 @@ static func make(icon_name: String, start: float, apply: Callable) -> VolumeRow:
 	row.tile.custom_minimum_size = Vector2(TILE, TILE)
 	ButtonKit.card(row.tile, "an icon on a stone tile: it turns the sound off and on")
 	for state: String in ["normal", "hover", "pressed", "hover_pressed"]: row.tile.add_theme_stylebox_override(state, StoneFrame.make("slot"))
-	row.tile.button_down.connect(func() -> void: row.tile.modulate = Color(0.72, 0.72, 0.78))
-	row.tile.button_up.connect(func() -> void: row.tile.modulate = Color.WHITE)
 	row.tile.pressed.connect(row.toggle)
 	row.add_child(row.tile)
 	row._icon = UiKit.icon_rect(icon_name, 72)

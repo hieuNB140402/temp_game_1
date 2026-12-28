@@ -18,6 +18,7 @@ static func pop_in(card: Control) -> void:
 
 ## A dialog leaving: shrinks a little and fades, then hides (and calls `done` if given).
 static func pop_out(card: Control, done: Callable = Callable()) -> void:
+	UiTap.turn()
 	card.pivot_offset = card.size * 0.5
 	var tw: Tween = card.create_tween().set_parallel(true)
 	tw.tween_property(card, "scale", Vector2(0.94, 0.94), 0.12).set_ease(Tween.EASE_IN)
@@ -30,7 +31,10 @@ static func pop_out(card: Control, done: Callable = Callable()) -> void:
 			done.call())
 
 
+## What fills the screen and stops touches is a page: it takes no tap for a moment (UiTap).
 static func fade_in(c: CanvasItem, sec: float = FADE_SEC) -> void:
+	var page: Control = c as Control
+	if page != null and page.mouse_filter == Control.MOUSE_FILTER_STOP and page.is_inside_tree() and page.size.x >= page.get_viewport_rect().size.x * 0.6 and page.size.y >= page.get_viewport_rect().size.y * 0.6: UiTap.view(page)
 	c.modulate.a = 0.0
 	c.create_tween().tween_property(c, "modulate:a", 1.0, sec)
 

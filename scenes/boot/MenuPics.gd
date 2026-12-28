@@ -1,6 +1,6 @@
 class_name MenuPics
 extends RefCounted
-## The large pictures only Home's pages show (the SKILLS screen, the ARCHIVE, the pages before a mode), 13 MB of those the splash read: let go while a fight
+## The large pictures only Home's pages show (the SKILLS screen, the ARCHIVE, the pages before a mode, the paintings of the heroes), 20 MB of those the splash read: let go while a fight
 ## goes on (UiRouter) and read again on worker threads once Home stands (MainHome). A page opened sooner reads its own itself.
 
 const UI: String = "res://assets/sprites/ui/"
@@ -14,7 +14,7 @@ static var _gone: bool = false
 
 static func _ours(path: String) -> bool:
 	if path.begins_with(UI + "skills/"): return not path.ends_with("_s.png") and not path.ends_with("_w.png")   # those two are the battle panel's
-	return path.begins_with(UI + "archive/") or path.get_file().get_basename() in FILES
+	return path.begins_with(UI + "archive/") or path.begins_with(UI + "heroes/") or path.get_file().get_basename() in FILES
 
 
 static func away() -> void:

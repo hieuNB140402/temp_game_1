@@ -126,7 +126,7 @@ func test_structure() -> void:
 	chk("... and a worn slot does not", not HeroWaits.free_slots().has("WEAPON"))
 	chk("no such dot in the bag", (tab.get("_strip") as Node).find_children("Dot", "TextureRect", true, false).all(func(d: Node) -> bool: return not d.get_parent() is GearCell))
 	chk("STATS left and SKILLS right under the name, over the bag", stage.stats_btn.position.x < stage.skills_btn.position.x and stage.skills_btn.visible and not stage.skills_btn.disabled and stage.position.y + stage.size.y <= strip.position.y)
-	chk("STATS shows HP and ATK, SKILLS the filled slots", stage.stats_btn.sub_label.text.begins_with("HP ") and stage.skills_btn.sub_label.text == "3 / 6")
+	chk("STATS shows HP and ATK, SKILLS the filled slots", stage.stats_btn.sub_label.text.begins_with("HP ") and stage.skills_btn.sub_label.text == "4 / 6")
 	var shown: Array = strip.find_children("*", "GearCell", true, false).filter(func(c: Node) -> bool: return (c as Control).visible)
 	chk("the strip shows six pieces that are not worn, the best first", shown.size() == 6 and (shown[0] as GearCell).instance_id == ids[6] and shown.all(func(c: Node) -> bool: return not (c as GearCell).instance_id in [ids[3], ids[4]]))
 	var hall: Callable = func(tall: float) -> float: return tall - BagStrip.tall_for(tall - HeroGearTab.HALL - 36.0) - 32.0   # what _relayout leaves the hero

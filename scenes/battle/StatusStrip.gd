@@ -22,7 +22,8 @@ var _poll: float = 0.0
 static func attach(h: BattleHUD) -> void:
 	for side: Array in [[h.hero_card, false], [h.enemy_card, true]]:
 		var row: HBoxContainer = (side[0] as Node).get_node("VBox/StatusRow") as HBoxContainer
-		if row.get_node_or_null("Strip") != null: continue
+		var there: StatusStrip = row.get_node_or_null("Strip") as StatusStrip
+		if there != null: there._poll = 0.0; continue   # the next fight of a run: the last enemy's marks go with this picture
 		var s := StatusStrip.new()
 		s.name = "Strip"; s.hud = h; s.on_enemy = bool(side[1])
 		row.add_child(s)

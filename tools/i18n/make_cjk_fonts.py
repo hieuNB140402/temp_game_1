@@ -10,7 +10,7 @@ from fontTools.ttLib.scaleUpem import scale_upem
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else os.getcwd()
 SRC = '/usr/share/fonts/opentype/noto/'
-JOBS = [('NotoSansCJK-Bold.ttc', 'CjkSans-Bold.otf', 'BeVietnamPro-Bold.ttf', 0.96), ('NotoSerifCJK-Bold.ttc', 'CjkSerif-Bold.otf', 'GrenzeGotisch[wght].ttf', 0.9)]
+JOBS = [('NotoSansCJK-Bold.ttc', 'CjkSans-Bold.otf', 'Grenze-Bold.ttf', 0.96), ('NotoSerifCJK-Bold.ttc', 'CjkSerif-Bold.otf', 'GrenzeGotisch[wght].ttf', 0.9)]
 
 chars = set('日本語한국어')
 for f in glob.glob(os.path.join(ROOT, 'data', 'i18n', 'ja_*.json')) + glob.glob(os.path.join(ROOT, 'data', 'i18n', 'ko_*.json')):

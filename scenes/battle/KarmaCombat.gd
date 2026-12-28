@@ -178,7 +178,7 @@ func finish(fsm: BattleFSM, skill: Dictionary, plan_dict: Dictionary, is_counter
 		if mark_turns > 0:
 			count *= 2.0
 			mark_turns = 0
-		engrave(roundi(count))
+		if not bool(plan_dict.get("blast", false)): engrave(roundi(count))   # the cut of Netherworld Step sets off the fire that is there and adds none
 	var absorbed: int = mini(int(plan_dict.get("absorb", 0)), stacks)
 	if absorbed > 0:
 		stacks -= absorbed

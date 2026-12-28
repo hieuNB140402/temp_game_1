@@ -50,6 +50,7 @@ func open_for(enemy_id: String) -> void:
 func _row(attack: String, hits: Array, n: int) -> Button:
 	var b: Button = ScenePage.tap("Attack%d" % n, "a line of the paper: trains this attack", start.bind(_enemy, attack))
 	_sheet.add_child(b)
+	UiPress.ground(b)
 	var words: Label = ArchivePaper.ink(b, attack, 42, Rect2(6.0, 0.0, 520.0, ROW_MIN), ArchivePaper.INK, true, false)
 	words.name = "Words"
 	var marks := HitMarks.new(hits)

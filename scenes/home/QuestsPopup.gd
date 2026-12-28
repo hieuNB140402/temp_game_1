@@ -139,15 +139,8 @@ func _claim_chest(i: int) -> void:
 
 
 func _claim_quest(q: Dictionary) -> void:
-	var sm: Node = get_tree().root.get_node("SaveManager")
-	var data: Dictionary = sm.get("data")
-	var claimed: Dictionary = data.get("claimedQuests", {})
-	var qid: String = str(q.get("id", ""))
-	if bool(claimed.get(qid, false)) or not NextGoalBar.done(q, data): return
 	var was: Dictionary = Harvest.purse()
 	var from: Rect2 = Harvest.rect_of(miles[NextGoalBar.quests().find(q)])
-	claimed[qid] = true
-	data["claimedQuests"] = claimed
-	sm.call("add_currency", str(q.get("currency", "gold")), int(q.get("amount", 0)), true)
+	if not NextGoalBar.take(q): return
 	refresh()
 	Harvest.play(self, from, was, _wallet)

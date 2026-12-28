@@ -38,8 +38,7 @@ static func resolve(fsm: BattleFSM, skill_in: Dictionary, extra_ap: int) -> void
 static func _after(fsm: BattleFSM, k: KarmaCombat, skill: Dictionary, plan: Dictionary, c: Dictionary, is_counter: bool, damaged: bool) -> int:
 	var out: Dictionary = k.finish(fsm, skill, plan, is_counter, damaged)
 	if int(out["extra_damage"]) > 0:
-		fsm.enemy_hp = maxi(0, fsm.enemy_hp - int(out["extra_damage"]))
-		fsm._autoload("EventBus").emit_signal("unit_hp_changed", false, fsm.enemy_hp, fsm.enemy_max_hp)
+		fsm.enemy_hp = maxi(0, fsm.enemy_hp - int(out["extra_damage"]))   # HitChain tells of it: with the blow of a single cut, so that both are one number
 	if int(out["heal"]) > 0: fsm._heal_player(int(out["heal"]))
 	if bool(out["cleanse"]): (fsm._statuses["player"] as Array).clear()
 	var killed_ctx: Dictionary = c.duplicate()

@@ -1,10 +1,9 @@
 extends CanvasLayer
 ## Global UI behaviour: the project theme on the root window, press feedback for every button
-## (squash, click sound, a short buzz on phones) and fade transitions between scenes.
+## (a black layer, click sound, a short buzz on phones) and fade transitions between scenes.
 ## A button opts out of the feedback with the group "no_press_fx" (the time-critical DODGE / PARRY buttons).
 
 const BATTLE: String = "res://scenes/battle/BattleScene.tscn"
-const PRESS_SCALE: float = 0.93
 const FADE_OUT_SEC: float = 0.18
 const FADE_IN_SEC: float = 0.26
 const SWIPE_SLOP: int = 12          # how far a finger moves before a press inside a list becomes a swipe (less is still a tap)
@@ -26,6 +25,21 @@ func _ready() -> void:
 	_fade.modulate.a = 0.0
 	add_child(_fade)
 	get_tree().node_added.connect(_on_node_added)
+
+
+func _process(delta: float) -> void:
+	var real: float = delta / maxf(Engine.time_scale, 0.001)
+	UiTap.clock += real
+	UiPress.tick(real)
+
+
+## Every touch passes UiTap before the interface sees it.
+func _input(ev: InputEvent) -> void:
+	if UiTap.refuses(ev, get_tree()): get_viewport().set_input_as_handled()
+
+
+func _notification(what: int) -> void:
+	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_WM_WINDOW_FOCUS_OUT]: UiTap.forget()
 
 
 func _on_node_added(n: Node) -> void:
@@ -65,16 +79,13 @@ func _skip(b: BaseButton) -> bool:
 func _on_down(b: BaseButton) -> void:
 	if _skip(b):
 		return
-	b.pivot_offset = b.size * 0.5
-	var tw: Tween = b.create_tween()
-	tw.tween_property(b, "scale", Vector2.ONE * PRESS_SCALE, 0.05).set_ease(Tween.EASE_OUT)
+	UiTap.hold(b)
+	UiPress.down(b)
 
 
 func _on_up(b: BaseButton) -> void:
-	if b.is_in_group("no_press_fx"):
-		return
-	var tw: Tween = b.create_tween()
-	tw.tween_property(b, "scale", Vector2.ONE, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	UiTap.let_go(b)
+	UiPress.up(b)
 
 
 func _on_pressed(b: BaseButton) -> void:

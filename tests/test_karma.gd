@@ -133,6 +133,7 @@ func _initialize() -> void:
 	fsm.player_ap = 4
 	fsm.karma.stacks = 6
 	act("sk_karma_step")
+	chk("... its cut and its blast are one number", last_impact > 6 * roundi(float(fsm.karma.cfg["blastTrueDmgPerStackAtk"]) * float(fsm.player_stats["attack"])))
 	chk("Netherworld Step on 6 stacks: +3 AP, stacks gone, marked again, back to Ash", fsm.player_ap == 3 and fsm.karma.stacks == 0 and fsm.karma.mark_turns == 2 and fsm.karma.stance == KarmaCombat.Stance.ASH)
 
 	# ---------------------------------------------------------------- the extra action does not chain
@@ -254,6 +255,26 @@ func _initialize() -> void:
 	fsm.karma.on_turn_start(true)
 	chk("the realm ends after its 3 turns: back to Ash", fsm.karma.stance == KarmaCombat.Stance.ASH and fsm.karma.realm_turns == 0)
 
+	# ---------------------------------------------------------------- the split floor: it seals right after the blow, whatever the realm's turns
+	var arena := Node2D.new()
+	root.add_child(arena)
+	var man := Node2D.new()
+	arena.add_child(man)
+	var ground := RealmFloor.new()
+	arena.add_child(ground)
+	var on_floor: Callable = func() -> int: return arena.find_children("*", "AnimatedSprite2D", true, false).size()
+	ground.set_turns(3, man, man, true)
+	await create_timer(1.15).timeout
+	var sealing: int = on_floor.call()
+	await create_timer(1.6).timeout
+	chk("Asura Realm: the ground seals after the cast and nothing stays on it while the realm lasts", sealing == 1 and int(on_floor.call()) == 0 and RealmFloor.layer("floor").is_empty())
+	ground.set_turns(2, man, man, true)    # the realm runs on
+	ground.set_turns(0, man, man, true)
+	ground.set_turns(2, man, man, false)   # carried into the next fight
+	await create_timer(1.15).timeout
+	chk("... only the cast splits it, not the turns that run out or are carried on", int(on_floor.call()) == 0)
+	arena.free()
+
 	# ---------------------------------------------------------------- shield refresh, new wave, cost / AP gates
 	fresh()
 	fsm.karma.stacks = 5
@@ -274,11 +295,11 @@ func _initialize() -> void:
 	var stm: Node = root.get_node("SkillTreeManager")
 	var refunded: Dictionary = stm.migrate("hero_hellfire_samurai")
 	chk("old tree progress is refunded (5+15 Ember, 250+700 Gold)", int(refunded.get("hellEmber", -1)) == 20 and int(refunded.get("gold", -1)) == 950 and sm.get_currency("hellEmber") == e0 + 20 and sm.get_currency("gold") == g0 + 950)
-	chk("... and the new tree starts clean with the first skill of each branch", stm.get_unlocked_skill_ids("hero_hellfire_samurai") == ["sk_karma_chain", "sk_karma_guard", "sk_karma_mark"] and stm.get_loadout("hero_hellfire_samurai") == ["sk_karma_chain", "sk_karma_guard", "sk_karma_mark"])
+	chk("... and the new tree starts clean with the whole first branch", stm.get_unlocked_skill_ids("hero_hellfire_samurai") == ["sk_karma_chain", "sk_karma_wave", "sk_karma_rush", "sk_karma_pyre"] and stm.get_loadout("hero_hellfire_samurai") == ["sk_karma_chain", "sk_karma_wave", "sk_karma_rush", "sk_karma_pyre"])
 	chk("migration runs once", stm.migrate("hero_hellfire_samurai").is_empty())
 	sm.add_currency("hellEmber", 200, false)
 	sm.add_currency("gold", 9000, false)
-	chk("tree order: Hellrend needs Bloodfire Cross first", not bool(stm.can_unlock("hero_hellfire_samurai", "n_rush")["ok"]) and stm.unlock("hero_hellfire_samurai", "n_wave") and bool(stm.can_unlock("hero_hellfire_samurai", "n_rush")["ok"]))
+	chk("tree order: Ember Devour needs Oni Guard first", not bool(stm.can_unlock("hero_hellfire_samurai", "n_absorb")["ok"]) and stm.unlock("hero_hellfire_samurai", "n_guard") and bool(stm.can_unlock("hero_hellfire_samurai", "n_absorb")["ok"]))
 
 	# ---------------------------------------------------------------- effects wiring: karma_burn / last_blast, and the pilot skills' clips (docs/ai_specs/04)
 	fresh()
@@ -295,6 +316,12 @@ func _initialize() -> void:
 	fsm.karma.stacks = 6
 	act("sk_karma_step")
 	chk("Netherworld Step records how many stacks it blasted (the effect needs it)", int(fsm.karma.snapshot()["last_blast"]) == 6 and fsm.karma.stacks == 0)
+	for st: int in [KarmaCombat.Stance.ASH, KarmaCombat.Stance.INFERNO, KarmaCombat.Stance.REALM]:   # nothing to set off: the cut lands all the same (once it did nothing at all)
+		fresh()
+		fsm.karma.stance = st as KarmaCombat.Stance; fsm.karma.stacks = 0
+		var hp_s: int = fsm.enemy_hp
+		act("sk_karma_step")
+		chk("Netherworld Step without Karma Fire still cuts (%d HP), and engraves none" % (hp_s - fsm.enemy_hp), hp_s > fsm.enemy_hp and fsm.karma.stacks == 0)
 	var rig: Dictionary = (JSON.parse_string(FileAccess.get_file_as_string("res://assets/sprites/units/hero_hellfire_samurai/rig/rig.json")) as Dictionary)["anims"] as Dictionary
 	for nm: String in ["idle", "telegraph", "hurt", "parry_dodge"]:   # the katana is in the scabbard: both of its blades ("blade", "blade_in") must be hidden the whole clip
 		var gone: bool = true
@@ -377,9 +404,9 @@ func _initialize() -> void:
 	chk("when it ends his own head is back and the fire is gone", oni_rig.sprite("head").texture == own and oni_rig.sprite("ponytail").visible and OniHead.sheet(act, shade) == shade and oni_rig.joint("head").find_children("*", "AnimatedSprite2D", false, false).is_empty())
 	# --- the fire on his whole body (BodyBlaze)
 	var blaze: BodyBlaze = BodyBlaze.light(act)
-	chk("the body fire burns over his own picture, on his art pixels", blaze != null and blaze.texture == act.rig_view().view.texture and is_equal_approx(float((blaze.material as ShaderMaterial).get_shader_parameter("cells")), 144.0))
+	chk("the body fire burns over his own picture, on his art pixels", blaze != null and (blaze._ink == (blaze.find_children("*", "CellPaint", true, false)[0] as CellPaint).ink()) and (((blaze.find_children("*", "CellPaint", true, false)[0] as CellPaint).paint as TextureRect).texture == act.rig_view().view.texture) and is_equal_approx(float(blaze._ink.get_shader_parameter("cells")), 144.0))
 	blaze._process(0.5); blaze.flare(); blaze._feed()
-	chk("it catches, and a parry makes it flare", is_equal_approx(blaze._power, 1.0) and is_equal_approx(float((blaze.material as ShaderMaterial).get_shader_parameter("flare")), 1.0))
+	chk("it catches, and a parry makes it flare", is_equal_approx(blaze._power, 1.0) and is_equal_approx(float(blaze._ink.get_shader_parameter("flare")), 1.0))
 	blaze.die(); blaze._process(0.6)
 	chk("when the buff ends it goes out", blaze.is_queued_for_deletion())
 	oni.queue_free(); act.queue_free()

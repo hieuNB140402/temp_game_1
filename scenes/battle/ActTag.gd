@@ -32,6 +32,11 @@ static func gear(hud: BattleHUD, id: String) -> void:
 	if not sig.is_empty(): _make(hud, id, "gear", StatusBook.picture({"item": str(sig["kind"])}), Loc.t(str(sig["name"])))
 
 
+## A rule of the place takes its toll (StageTollHud): its picture and its name.
+static func rule(hud: BattleHUD, id: String, title: String) -> void:
+	_make(hud, id, "gear", UiKit.icon(str(RunBook.MUTATOR_ICONS.get(id, "skull"))), Loc.t(title))
+
+
 ## A bonus that grows in the fight (Valeria's corrupted form): what it stands at now.
 static func grown(hud: BattleHUD, it: Dictionary) -> void:
 	_make(hud, "%s %d" % [it["kind"], it["n"]], "gear", StatusBook.picture(it), str(it["show"]))

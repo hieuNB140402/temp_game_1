@@ -152,7 +152,7 @@ func _initialize() -> void:
 	chk("then a small heal and a Ward", fsm.player_hp == 100 + hp_share(num("execute", "heal", 0)) and w.shield == hp_share(num("execute", "ward", 0)))
 	var tree: Dictionary = ((JSON.parse_string(FileAccess.get_file_as_string("res://data/skill_tree.json")) as Dictionary)["trees"] as Dictionary)[HERO] as Dictionary
 	var free: Array = (tree["nodes"] as Array).filter(func(n: Variant) -> bool: return int((n as Dictionary)["cost"]["hellEmber"]) == 0)
-	chk("her tree: 4 branches of 3, the first skill of the first 3 branches free, 6 slots", (tree["branches"] as Array).size() == 4 and (tree["nodes"] as Array).size() == 12 and free.map(func(n: Variant) -> String: return str((n as Dictionary)["skillId"])) == ["sk_althea_spark", "sk_althea_moonmark", "sk_althea_aegis"] and int(tree["maxLoadout"]) == 6)
+	chk("her tree: 4 branches of 3, the whole first branch free, 6 slots", (tree["branches"] as Array).size() == 4 and (tree["nodes"] as Array).size() == 12 and free.map(func(n: Variant) -> String: return str((n as Dictionary)["skillId"])) == ["sk_althea_spark", "sk_althea_lash", "sk_althea_crucible"] and int(tree["maxLoadout"]) == 6)
 	_gown()
 	print("ALTHEATEST pass=%d fail=%d" % [ok, bad])
 	quit(1 if bad > 0 else 0)

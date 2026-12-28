@@ -296,6 +296,20 @@
    "pitchVariance": 0.05
   },
   {
+   "id": "enter_roar",
+   "clips": {
+    "enter": [
+     1030
+    ]
+   },
+   "priority": 1,
+   "moment": "Vào trận: há miệng gầm, tiếng bật ra ở 120 ms (hàm mở ở 1150 ms)",
+   "length": "1.35 s",
+   "feel": "tiếng gầm thú lớn, trầm, rách, xích và chìa khóa rung theo",
+   "volumeDb": 2,
+   "pitchVariance": 0.03
+  },
+  {
    "id": "hurt_grunt",
    "clips": {
     "hurt": [

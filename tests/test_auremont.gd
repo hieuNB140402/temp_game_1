@@ -85,10 +85,10 @@ func test_daylight() -> void:
 	for s: Vector2i in [Vector2i(1080, 1920), Vector2i(1080, 2520), Vector2i(1800, 1920), Vector2i(2160, 1920)]:
 		root.size = s
 		await process_frame
-		var day := ColorRect.new()
+		var day := TextureRect.new()
 		root.add_child(day)
 		FalseDawn.lay(day)
-		var cells: Vector2 = (day.material as ShaderMaterial).get_shader_parameter("cells")
+		var cells: Vector2 = FalseDawn.ink(day).get_shader_parameter("cells")
 		chk("the daylight covers all of %s" % s, Rect2(day.position, day.size).encloses(root.get_visible_rect()) and cells == cells.round() and day.size.is_equal_approx(cells * FalseDawn.PX))
 		day.free()
 	root.size = was

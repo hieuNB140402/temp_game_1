@@ -139,8 +139,8 @@ func record_battle_clear(saved_hp: int, saved_ap: int, carry: Dictionary = {}, e
 	if not relic.is_empty(): bonus_loot["relics"] = (bonus_loot.get("relics", []) as Array) + [relic]   # into the bag, like the Elite's stones
 	var hero: String = str(get_tree().root.get_node("SaveManager").get("data").get("roster", {}).get("selectedHeroId", ""))
 	for foe: Variant in [get_current_node(), get_current_node().get("becomes")]: if foe != null: ArchiveBook.note_win(str((foe as Dictionary).get("enemyId", "")), hero if foe == get_current_node() else "")   # Syzareth and the king inside him: one fight, two fallen
-	var exec_pct: float = (float(CombatMech.cfg().get("execution", {}).get("killBonusGoldPct", 0.0)) + RelicVault.bonus("executeGoldPct")) * float(execution_kills)   # kills by EXECUTE: extra gold (Headsman's Seal adds)
-	var gold_pct: float = float(run_effects().mods().get("goldPct", 0.0)) if mode == "STAGE" else 0.0   # Gilded Hand: pays for the battles won after the pick
+	var exec_pct: float = (float(MechCfg.cfg().get("execution", {}).get("killBonusGoldPct", 0.0)) + RelicVault.bonus("executeGoldPct")) * float(execution_kills)   # kills by EXECUTE: extra gold (Headsman's Seal adds)
+	var gold_pct: float = float(compute_blessing_modifiers().get("goldPct", 0.0)) if mode == "STAGE" else 0.0   # Gilded Hand: pays for the battles won after the pick
 	if mode == "STAGE": bonus_loot["gold"] = int(bonus_loot["gold"]) + roundi(float(StagePay.base(stage_data, first)["gold"]) * (exec_pct + gold_pct) / float(maxi(1, battle_node_count())))
 	elif mode == "ABYSS": last_clear = abyss.on_clear(str(get_current_node().get("role", "NORMAL")), execution_kills)
 	elif mode == "TRIAL": last_clear = TrialRun.on_clear(stage)
@@ -222,13 +222,13 @@ func set_active_contract(contract_id: String) -> void:
 
 
 ## Blessings, the contract and the mutator of this run as one effect list (stat bonuses and battle triggers).
-func run_effects() -> RunEffects:
+func run_effects() -> RefCounted:   # a RunEffects, by its path: naming it here would read the whole battle before the splash screen
 	var extra: Array = TrialRun.effects(stage) if mode == "TRIAL" else (BountyRun.effects(stage) if mode == "BOUNTY" else (abyss.effects() if mode == "ABYSS" and abyss != null else (rush.effects() if mode == "BOSSRUSH" else (survival.effects() if mode == "SURVIVAL" else curses))))   # Treasure: its Curses
-	return RunEffects.build(active_blessings, active_contract, mutator, extra)
+	return (load("res://scenes/battle/RunEffects.gd") as GDScript).call("build", active_blessings, active_contract, mutator, extra)
 
 
 func compute_blessing_modifiers() -> Dictionary:
-	return run_effects().mods()
+	return run_effects().call("mods") as Dictionary
 
 
 ## HP, AP and the rest of the hero's state for the next node ({} on the first).

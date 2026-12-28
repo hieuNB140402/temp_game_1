@@ -2,7 +2,7 @@ class_name ArchiveEntry
 extends ArchivePage
 ## The page of one enemy or hero in the ARCHIVE, one paper on the wall: the figure in its window, the milestones on a line with what they pay, the story a part at
 ## a time (a wax seal for each part; a part opens with its milestone), then the attacks of an enemy with a mark for every hit, or the level of a hero and his
-## gifts. The foot has the arrows to the next open page and CLAIM, which takes every waiting reward of the page.
+## gifts. A tap on a milestone or gift that waits takes that one; the foot has the arrows to the next open page and CLAIM ALL, which takes the rest.
 
 const MOVES_GOAL: int = 1   # the attacks open with the second milestone
 const EDGE: float = 48.0
@@ -50,11 +50,11 @@ func open_for(new_section: String, new_id: String) -> void:
 		a.disabled = _open_ids().size() < 2
 		a.pressed.connect(_turn.bind(dir))
 		foot.add_child(a)
-	claim_btn = _button("CLAIM", "play", 110.0, "gift")
+	claim_btn = _button("CLAIM ALL", "play", 110.0, "gift")
 	claim_btn.name = "ClaimBtn"
 	claim_btn.label.add_theme_font_override("font", UiTokens.title_font())
 	claim_btn.label.add_theme_font_size_override("font_size", 46)
-	claim_btn.pressed.connect(_on_claim)
+	claim_btn.pressed.connect(func() -> void: _take({}, claim_btn))
 	foot.add_child(claim_btn)
 	foot.move_child(claim_btn, 1)
 	show_page(new_id)
@@ -117,6 +117,7 @@ func _goals(r: Rect2) -> void:
 		ScenePage.pic(stud, "check" if claimed else ("gift" if ready_now else str(ICONS.get(str(g.get("type", "")), "skull"))), 60.0, Vector2(14.0, 14.0))
 		ArchivePaper.ink(_lines, "%d / %d" % [ArchiveBook.progress(id, g), int(g.get("need", 1))], 30, Rect2(x - step * 0.5, r.position.y + 90.0, step, 42.0))
 		_pay(g, claimed, Rect2(x - step * 0.5, r.position.y + 134.0, step, r.size.y - 146.0))
+		if ready_now: _takes(stud, {"goal": i}, Rect2(x - step * 0.5, r.position.y - 14.0, step, r.size.y))
 
 
 ## The light behind what can be taken now.
@@ -133,6 +134,13 @@ func _stud(node_name: String, ready_now: bool, claimed: bool, r: Rect2) -> Panel
 	ScenePage.put(_lines, p, r)
 	if ready_now: RedDot.on(p, true)
 	return p
+
+
+## A finger's room over something that waits: a tap takes this one (`one` as in ArchiveBook.claim). The box under it darkens while it is held.
+func _takes(box: Panel, one: Dictionary, r: Rect2) -> void:
+	var b: Button = ScenePage.tap("Take_%s" % box.name, "takes this one reward", func() -> void: _take(one, box))
+	UiPress.face(b, box)
+	ScenePage.put(_lines, b, r)
 
 
 ## Gold and Gems: beside each other where there is room, else one over the other.
@@ -251,6 +259,7 @@ func _gifts(r: Rect2) -> void:
 		ScenePage.put(box, lv, Rect2(0.0, 8.0, wide, 46.0))
 		if paid: ScenePage.pic(box, "check", 60.0, Vector2(wide * 0.5 - 30.0, 70.0))   # what was taken needs no more words
 		else: ScenePage.put(box, ArchiveArt.reward(g, not ready_now), Rect2(0.0, 60.0, wide, 88.0))
+		if ready_now: _takes(box, {"level": int(g["level"])}, places[i].grow(7.0))
 
 
 # --- the foot -----------------------------------------------------------------------
@@ -264,9 +273,11 @@ func _turn(dir: int) -> void:
 	show_page(list[posmod(list.find(id) + dir, list.size())])
 
 
-func _on_claim() -> void:
+## Takes all that waits ({}) or `one`; it flies out of `from`.
+func _take(one: Dictionary, from: Control) -> void:
 	var was: Dictionary = Harvest.purse()
-	var paid: Dictionary = ArchiveBook.claim(section, id)
+	var at: Rect2 = Harvest.rect_of(from)
+	var paid: Dictionary = ArchiveBook.claim(section, id, one)
 	if int(paid["gold"]) + int(paid["gems"]) <= 0: return
 	refresh()
-	Harvest.play(self, Harvest.rect_of(claim_btn), was)
+	Harvest.play(self, at, was)

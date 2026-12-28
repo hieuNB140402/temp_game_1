@@ -27,6 +27,7 @@ var _blessing_choices: Array[Dictionary] = []
 var _blessing_min_rarity: String = "COMMON"
 var _reroll_used_this_popup: bool = false   # one pick a fight; the reroll ad once a popup
 var _pending_ad: String = ""
+var _next: int = 0   # counts what waits for the fallen enemy (once_fallen): only the last of them comes
 var _fall_secs: float = 0.0   # how long the hero takes to fall, for the EndScreen
 
 func _ready() -> void:
@@ -55,7 +56,7 @@ func setup(hud: CanvasLayer, fsm: BattleFSM) -> void:
 func begin_or_resume_expedition(hero_id: String) -> void:
 	_hero_id = hero_id; _entered = false; HeroLevels.begin_run(); refresh_strip()
 	if str(_em().get("mode")) == "PRACTICE": _launch_battle_node(_em().call("get_current_node")); PracticeCoach.attach(_hud as BattleHUD); return
-	if str(_em().get("mode")) == "TUTORIAL": _hero_id = str(TutorialCoach.cfg()["hero"]); _launch_battle_node(_em().call("get_current_node")); TutorialCoach.attach(_hud as BattleHUD); return
+	if str(_em().get("mode")) == "TUTORIAL": _hero_id = str(TutorialCoach.cfg()["hero"]); get_tree().root.get_node("AudioManager").set("fighter", _hero_id); _launch_battle_node(_em().call("get_current_node")); TutorialCoach.attach(_hud as BattleHUD); return
 	if _tally == null: _tally = BattleTally.attach(_hud as BattleHUD)
 	if not TreasureOverlay.begin(self): _enter_current_node()   # a Treasure map opens on the map
 	CursedOverlay.announce(self); TrialOverlay.announce(self); BountyOverlay.announce(self); BossRushOverlay.announce(self); SurvivalOverlay.announce(self)
@@ -63,7 +64,7 @@ func begin_or_resume_expedition(hero_id: String) -> void:
 func refresh_strip() -> void:
 	var em: Node = _em()
 	if em == null or not bool(em.get("active_run")) or str(em.get("mode")) in ["PRACTICE", "TUTORIAL"]: _strip_panel.visible = false; _rules_btn.visible = false; return
-	_strip_panel.visible = true; _rules_btn.show_run(em)
+	_strip_panel.visible = true; _rules_btn.show_run(em); RulesGuide.attach(_hud as BattleHUD, _rules_btn)
 	_strip_lbl.text = Builder.format_strip_text(em)
 	var fl: String = Builder.format_floor(em)
 	_strip_lbl.add_theme_font_size_override("font_size", 26 if not fl.is_empty() else 28)
@@ -90,8 +91,19 @@ func _enter_current_node() -> void:
 			em.set("contract_prompted_for_node", nidx); _show_contract_modal(role)
 		else: _launch_battle_node(node)
 
+## `then` once the last enemy's death has played to its end, at once when there is nothing left to see: his place is his until he is gone.
+func once_fallen(then: Callable) -> void:
+	_next += 1
+	var mine: int = _next
+	var left: float = HeroStateFx.dying_secs(_hud.get("enemy_actor") as UnitActor) if _hud != null else 0.0
+	if left <= 0.0: then.call(); return
+	VfxKit.later(self, left, func() -> void: if mine == _next: then.call(), false)   # the fight's clock: it stands still with his clip
+
 func _launch_battle_node(node: Dictionary) -> void:
 	_board.dismiss(); _sheet.dismiss()
+	once_fallen(_begin_node.bind(node))
+
+func _begin_node(node: Dictionary) -> void:
 	ArchiveBook.note_met(str(node.get("enemyId", "")))
 	var em: Node = _em()
 	_fsm.start_expedition_node(_hero_id, em.get("stage_data"), node, em.call("run_effects"), em.call("carry_for_next_node"), bool(em.get("second_wind_used")))
@@ -216,9 +228,16 @@ func _show_event_modal(is_rest_only: bool) -> void:
 	_sheet.deal("PRE-BOSS SANCTUARY" if is_rest_only else "ASHEN CROSSROADS", PickBook.roads(get_tree().root.get_node("DataManager").call("get_expedition_crossroads"), is_rest_only, _is_online(), gold, act),
 		RewardSheet.purse(cur_ap, max_ap, gold), true)
 
-func _show_contract_modal(_role: String) -> void:
-	var sign_it: Callable = func(cid: String) -> void: _em().call("set_active_contract", cid); _launch_battle_node(_em().call("get_current_node"))
-	_sheet.deal("BLOOD CONTRACT", PickBook.contracts(StagePay.contracts(get_tree().root.get_node("DataManager").call("get_expedition_contracts") as Array, bool(_em().call("pays_first"))), sign_it), [] as Array[Control], true)
+func _show_contract_modal(role: String, fresh: bool = true) -> void:
+	var fight: Callable = func() -> void: _launch_battle_node(_em().call("get_current_node"))
+	var sign_it: Callable = func(cid: String) -> void:
+		_em().call("set_active_contract", cid)
+		var line: Dictionary = {}
+		if cid.is_empty(): line = ContractTaunt.refused()
+		else: ContractTaunt.signed()
+		if line.is_empty(): fight.call()
+		else: ContractTaunt.show_line(_hud, str(line["text"]), fight, _show_contract_modal.bind(role, false))
+	_sheet.deal("BLOOD CONTRACT", PickBook.contracts(StagePay.contracts(get_tree().root.get_node("DataManager").call("get_expedition_contracts") as Array, bool(_em().call("pays_first"))), sign_it), [] as Array[Control], fresh)
 
 func _step_to_next_node() -> void:
 	if _pending_ad.begins_with("blessing_"): _pending_ad = ""   # a late reroll reward must not reopen the cards on the next node

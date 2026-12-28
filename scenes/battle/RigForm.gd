@@ -7,18 +7,20 @@ extends RefCounted
 ##   clip "form": [[t, name]]   from t on she is the other one, and stays so in every clip after it
 
 
-static var _held: Dictionary = {}   # hero / enemy -> the pictures of its other form in this fight: read as the fight loads, so the change does not stop the game
+static var _held: Dictionary = {}   # rig.json path -> the pictures of its other form in this fight: read as the fight loads, so the change does not stop the game
 
 
-static func hold(json_path: String, foe: bool = false) -> void:
+static func hold(json_path: String) -> void:
+	if _held.has(json_path): return
 	var pics: Array[Texture2D] = []
-	_held[foe] = pics
+	_held[json_path] = pics
 	var data: Dictionary = RigFile.read(json_path)
 	for f: Variant in (data.get("forms", {}) as Dictionary).values():
 		for p: Variant in data.get("parts", []) as Array: pics.append(load(json_path.get_base_dir() + "/" + str((f as Dictionary)["dir"]) + str((p as Dictionary)["texture"])) as Texture2D)
 
 
 static func release() -> void: _held.clear()
+static func let_go(json_path: String) -> void: _held.erase(json_path)
 
 
 static func turn(rig: CutoutRig, clip: Dictionary, t: float) -> void:

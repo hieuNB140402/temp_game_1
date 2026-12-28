@@ -192,20 +192,18 @@ static func go(host: Node, id: String, text_: String, role: String, r: Rect2, si
 	return b
 
 
-## A tappable thing drawn by its children: no face of its own, darker while it is held.
+## A tappable thing drawn by its children: no face of its own.
 static func tap(id: String, why: String, on_press: Callable) -> Button:
 	var b := Button.new()
 	b.name = id
 	b.focus_mode = Control.FOCUS_NONE
 	ButtonKit.card(b, why)
 	for state: String in ["normal", "hover", "pressed", "disabled", "focus", "hover_pressed"]: b.add_theme_stylebox_override(state, StyleBoxEmpty.new())
-	b.button_down.connect(func() -> void: b.self_modulate = Color.WHITE; b.modulate = b.modulate * Color(0.8, 0.8, 0.85, 1.0))
-	b.button_up.connect(func() -> void: b.modulate = b.get_meta("tone", Color.WHITE) as Color)
 	b.pressed.connect(on_press)
 	return b
 
 
-## The colour a tappable thing keeps (and goes back to after a tap).
+## The colour a tappable thing keeps.
 static func tone(b: Button, col: Color) -> void:
 	b.set_meta("tone", col)
 	b.modulate = col

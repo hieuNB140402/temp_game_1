@@ -20,6 +20,7 @@ const NAME_H: float = 152.0                   # the name, the archetype and the 
 const SLAB_H: float = 130.0
 
 var preview: UnitActor
+var art: HeroArt
 var gear: Dictionary = {}   # slot -> GearCell
 var gear_dots: Dictionary = {}   # slot -> its red dot: free, and a piece in the bag fits
 var relics: RelicSlots
@@ -51,6 +52,7 @@ func _ready() -> void:
 	_front = HomeScenery.new()
 	_front.front = true
 	add_child(_front)
+	art = HeroArt.attach(self, [_anchor, _front, _back] as Array[CanvasItem])
 	for slot: String in GearInfo.SLOTS:
 		var cell := GearCell.new()
 		cell.name = "Slot_%s" % slot
@@ -126,6 +128,7 @@ func set_hero(hero: Dictionary, locked: bool, stats: Dictionary = {}, skills: in
 	if hid != _hero_id:
 		_hero_id = hid
 		preview.setup_unit(hid, true, false)
+		art.show_hero(hid)
 	_hero_scale = float(hero.get("showcaseScale", 1.05))   # heroes.json: a taller hero is drawn smaller
 	_name_lbl.text = Loc.up(str(hero.get("name", "")))
 	_role_lbl.text = str(hero.get("archetype", ""))
@@ -182,8 +185,10 @@ func _relayout() -> void:
 	story_btn.position = Vector2(right, HEAD_H + 3.0 * (cell + GAP)); story_btn.size = Vector2(cell, cell)
 	change_btn.position = Vector2(cx - CHANGE.x * 0.5, 0.0); change_btn.size = CHANGE
 	var placed: bool = name_y > 300.0 and w > 300.0   # before the tab has its size there is no stage to draw the dais on
-	_back.visible = placed
-	_front.visible = placed
+	if not HeroArt.painted():
+		_back.visible = placed
+		_front.visible = placed
+	art.place(Rect2(0.0, CHANGE.y - 26.0, w, name_y + 78.0 - CHANGE.y), 220.0, Vector2(cx + CHANGE.x * 0.5 + 18.0, 0.0))
 	var base: float = clampf((name_y - CHANGE.y - 20.0) / 420.0, 0.7, 1.4)
 	var feet: float = name_y - 78.0 * base
 	var hs: float = base * _hero_scale * 1.2

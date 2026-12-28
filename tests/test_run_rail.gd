@@ -64,9 +64,11 @@ func _initialize() -> void:
 	ov._on_pick_blessing(str(ov._blessing_choices[0]["id"]))
 	var step: NodeStep = ov.get_node_or_null("NodeStep") as NodeStep
 	chk("the road comes up large, the small one waits", step != null and rail.held and rail.at == 0)
-	chk("the next fight has begun under it", int(em.get("node_index")) == 1 and fsm.current_state != BattleFSM.State.BATTLE_VICTORY)
+	chk("the run is on the next node, the fallen enemy still has his place", int(em.get("node_index")) == 1 and fsm.current_state == BattleFSM.State.BATTLE_VICTORY and hud.enemy_actor.current_pose == "defeated")
 	took = await _until(func() -> bool: return ov.get_node_or_null("NodeStep") == null)
 	chk("it is gone within a second and a half (%d frames)" % took, took < 96)
+	took = await _until(func() -> bool: return fsm.current_state != BattleFSM.State.BATTLE_VICTORY)
+	chk("the next fight begins once he is gone (%d frames)" % took, took < 130)
 	chk("the small road stands on the next node", rail.at == 1 and not rail.won and not rail.held)
 	await _until(func() -> bool: return not rail.is_processing())
 	chk("and it stops redrawing", not rail.is_processing())

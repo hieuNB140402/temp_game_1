@@ -65,7 +65,7 @@ func _corner(node_name: String, icon: String, px: int, sig: Signal) -> HomeIconB
 	return b
 
 
-## An unseen button over the whole chip (a "+" alone would be too small to hit); it dims the chip while held.
+## An unseen button over the whole chip (a "+" alone would be too small to hit); the chip darkens while it is held.
 func _plus_target(chip: CurrencyChip, currency: String, node_name: String) -> void:
 	var b := Button.new()
 	b.name = node_name
@@ -73,8 +73,7 @@ func _plus_target(chip: CurrencyChip, currency: String, node_name: String) -> vo
 	b.set_meta(&"btn_accent", Color("4fc143"))   # the green "+" is the owner's mock-up: a deliberate accent, not a role
 	for st: String in ["normal", "hover", "pressed", "disabled", "focus"]:
 		b.add_theme_stylebox_override(st, StyleBoxEmpty.new())
-	b.button_down.connect(func() -> void: chip.modulate = Color(0.75, 0.75, 0.8))
-	b.button_up.connect(func() -> void: chip.modulate = Color.WHITE)
+	UiPress.face(b, chip)
 	b.pressed.connect(func() -> void:
 		UiMotion.pulse(chip.plus_badge, 0.2)
 		plus_pressed.emit(currency))
@@ -104,6 +103,8 @@ func apply_insets(top: float, left: float, right: float) -> void:
 
 
 func set_currencies(c: Dictionary) -> void:
+	torch_chip.visible = Torches.needed()
+	(_taps["torches"] as Button).visible = torch_chip.visible
 	gold_chip.show_amount(Harvest.shown("gold", int(c.get("gold", 0))))
 	gems_chip.show_amount(Harvest.shown("gems", int(c.get("gems", 0))))
 	ember_chip.show_amount(Harvest.shown("hellEmber", int(c.get("hellEmber", 0))))

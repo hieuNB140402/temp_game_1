@@ -66,6 +66,8 @@ func _choose_starter(fsm: BattleFSM, basic: String) -> String:
 	if hero_id == HEROES["althea"]:
 		var w: WardenCombat = fsm.mech.hero as WardenCombat
 		if WardenCombat.hex_stacks(fsm) == 0 and _can(fsm, "sk_althea_spark"): return "sk_althea_spark"
+		if _can(fsm, "sk_althea_crucible"): return "sk_althea_crucible"
+		if fsm.player_ap >= 4 and _can(fsm, "sk_althea_lash"): return "sk_althea_lash"
 		if not w.has("MOONMARK") and _can(fsm, "sk_althea_moonmark"): return "sk_althea_moonmark"
 		if w.shield <= 0 and fsm.player_ap >= 3 and _can(fsm, "sk_althea_aegis"): return "sk_althea_aegis"
 		return "sk_althea_moonmark" if _can(fsm, "sk_althea_moonmark") else basic
@@ -73,9 +75,14 @@ func _choose_starter(fsm: BattleFSM, basic: String) -> String:
 		var c: CrimsonCombat = fsm.mech.hero as CrimsonCombat
 		if c.parried_last and _can(fsm, "sk_valeria_riposte"): return "sk_valeria_riposte"
 		if _can(fsm, "sk_valeria_wave"): return "sk_valeria_wave"
+		if _can(fsm, "sk_valeria_barrage"): return "sk_valeria_barrage"
+		if _can(fsm, "sk_valeria_tendon") and c.marks < 5: return "sk_valeria_tendon"
 		return "sk_valeria_nib" if c.marks < 5 and _can(fsm, "sk_valeria_nib") else basic
 	var k: KarmaCombat = fsm.karma
 	if _can(fsm, "sk_karma_mark") and k.stacks == 0 and k.mark_turns == 0: return "sk_karma_mark"
+	if _can(fsm, "sk_karma_pyre"): return "sk_karma_pyre"
+	if k.stacks >= 5 and _can(fsm, "sk_karma_rush"): return "sk_karma_rush"
+	if k.stacks >= 2 and _can(fsm, "sk_karma_wave"): return "sk_karma_wave"
 	return "sk_karma_chain" if _can(fsm, "sk_karma_chain") else basic
 
 

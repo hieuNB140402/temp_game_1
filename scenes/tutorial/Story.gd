@@ -47,7 +47,7 @@ func _go(path: String) -> void:
 func _language() -> void:
 	board = StoryBoard.new()
 	add_child(board)
-	board.languages(Loc.of_system())
+	board.languages()
 	board.picked.connect(func(i: int) -> void:
 		Loc.choose(_root("SaveManager"), Loc.LANGS[i])
 		_root("AudioManager").call("load_volumes")

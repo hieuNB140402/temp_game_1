@@ -29,15 +29,20 @@ void fragment() {
 static var _shader: Shader = null
 
 
-static func open(arena: Node, at: Vector2, cfg: Dictionary) -> void:
-	var steps: Array = cfg.get("steps", []) as Array
-	if arena == null or steps.is_empty():
-		return
+static func sheet_material() -> ShaderMaterial:
 	if _shader == null:
 		_shader = Shader.new()
 		_shader.code = CODE
 	var mat := ShaderMaterial.new()
 	mat.shader = _shader
+	return mat
+
+
+static func open(arena: Node, at: Vector2, cfg: Dictionary) -> void:
+	var steps: Array = cfg.get("steps", []) as Array
+	if arena == null or steps.is_empty():
+		return
+	var mat: ShaderMaterial = sheet_material()
 	mat.set_shader_parameter("at", at)
 	mat.set_shader_parameter("slope", float(cfg.get("slope", 0.0)))
 	mat.set_shader_parameter("px", float(cfg.get("px", 4.963)))

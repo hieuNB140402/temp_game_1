@@ -8,7 +8,8 @@ extends RefCounted
 ## `Loc.n(one, many, count)` picks the English form by `count`; a language without a plural gives both forms the same text.
 ## The choice lives in the save (`settings.language`, "en" default); `Loc.set_language` applies it, the Settings choice saves it and reloads Home.
 
-const LANGS: Array[String] = ["en", "vi", "ja", "ko", "de"]
+## In the order of the lists a player sees: English first, Vietnamese last (the owner). The save holds the code, never the place.
+const LANGS: Array[String] = ["en", "ja", "ko", "de", "vi"]
 const DIR: String = "res://data/i18n/"
 const NAMES: Dictionary = {"en": "English", "vi": "Tiếng Việt", "ja": "日本語", "ko": "한국어", "de": "Deutsch"}
 
@@ -42,11 +43,6 @@ static func comma_decimal() -> bool:
 ## Text without a space between its words, or with endings on them: a word is matched anywhere in it.
 static func is_cjk() -> bool:
 	return _lang in ["ja", "ko"]
-
-
-## The phone's own language when the game speaks it, else English: what a new player's list is set to.
-static func of_system() -> String:
-	return sanitize(OS.get_locale_language())
 
 
 ## The saved code, or "en" for anything unknown.

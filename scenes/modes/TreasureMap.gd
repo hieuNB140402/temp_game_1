@@ -36,6 +36,7 @@ var _sub: Label
 var _hint: Label
 var _home: Button
 var _btns: Dictionary = {}     # id -> Button
+var _held: Array = ["", Color.WHITE]   # the room under the finger and its tint (UiPress)
 var _at: Dictionary = {}       # id -> centre in the chart
 var _box: Rect2
 var _t: float = 0.0
@@ -98,6 +99,7 @@ func show_run(tr: TreasureRun) -> void:
 			b.add_child(cap)
 			b.disabled = not ch.has(id)
 			b.pressed.connect(func() -> void: _pick(id))
+			UiPress.paint(b, func(k: float) -> void: _held = [id, UiPress.shade(k)]; b.modulate = UiPress.shade(k); _live.queue_redraw(); _signs.queue_redraw())
 			add_child(b); _btns[id] = b
 	move_child(_home, -1)
 	var td: Dictionary = tr.tdef()
@@ -152,7 +154,7 @@ func _layout() -> void:
 			if b != null: b.size = Vector2(194.0, 2.0 * hs + 44.0); b.position = c - Vector2(97.0, hs + 8.0)   # the plate, the caption under it
 	_way = _ways(); _lit.clear()
 	for id: Variant in _at:
-		if _light(str(id)) in ["lit", "here"]: _lit.append([_at[id], _room(str(id)), _light(str(id))])
+		if _light(str(id)) in ["lit", "here"]: _lit.append([_at[id], _room(str(id)), _light(str(id)), str(id)])
 	for c: Control in [_ground, _chart, _live, _signs, _top]: c.queue_redraw()
 
 
@@ -224,8 +226,11 @@ func _draw_live() -> void:
 		var h: Vector2 = TreasureMapArt.half(str(r[1]), _px)
 		if str(r[2]) == "lit":
 			_live.draw_rect(Rect2(at - h, h * 2.0).grow(_px * (1.0 + roundf(pulse))), Color(UiTokens.GOLD_LIGHT, 0.35 + 0.6 * pulse), false, _px)
-			TreasureMapArt.put(_live, str(r[1]), at, _px, Color.WHITE.lerp(Color(1.3, 1.22, 1.05), pulse))
+			TreasureMapArt.put(_live, str(r[1]), at, _px, Color.WHITE.lerp(Color(1.3, 1.22, 1.05), pulse) * _tint(str(r[3])))
 		for sx: float in [-1.0, 1.0]: _torch(at + Vector2(sx * (h.x - 3.0 * _px), -h.y - 2.0 * _px), k); k += 1
+
+
+func _tint(id: String) -> Color: return _held[1] as Color if str(_held[0]) == id else Color.WHITE
 
 
 func _torch(at: Vector2, k: int) -> void:
@@ -238,6 +243,7 @@ func _draw_signs() -> void:
 		var light: String = _light(str(id)); var at: Vector2 = _at[id]
 		var t: String = str(_tr.node(str(id)).get("type", "BATTLE"))
 		var tone: Color = {"dark": Color(0.72, 0.74, 0.8), "gone": Color(0.4, 0.42, 0.5, 0.55), "walked": Color(0.5, 0.45, 0.42)}.get(light, Color.WHITE)
+		tone *= _tint(str(id))
 		var isz: float = (22.0 if t == "BOSS" else 17.0) * _px
 		if OWN.has(t): TreasureMapArt.put(_signs, str(ICONS[t]), at - Vector2(0.0, _px), _px * 0.5, tone)
 		else: _signs.draw_texture_rect(UiKit.icon(str(ICONS.get(t, "star"))), Rect2(at - Vector2(isz * 0.5, isz * 0.5 + _px), Vector2(isz, isz)), false, tone * (HUE.get(t, Color.WHITE) as Color))

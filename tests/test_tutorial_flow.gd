@@ -66,7 +66,9 @@ func _way() -> void:
 	ok(await _until(func() -> bool: return _at("Story") and _story().board != null), "a new player: the language first")
 	for i: int in range(20): await process_frame
 	ok(_story().board.buttons.size() == Loc.LANGS.size(), "a button for every language")
-	await _tap(_mid(_story().board.buttons[1]))
+	ok(Loc.is_en() and _story().board.buttons.all(func(b: SlateButton) -> bool: return str(b.get_meta(&"btn_role")) != "primary"), "in English, no button lit")
+	ok(_story().board.buttons[0].label.text == "English" and _story().board.buttons[-1].label.text == "Tiếng Việt", "English first, Vietnamese last")
+	await _tap(_mid(_story().board.buttons[Loc.LANGS.find("vi")]))
 	ok(await _until(func() -> bool: return _story().scene != null and _story().scene.beat >= 0), "then the night")
 	ok(Loc.is_vi() and str(sm.get("data")["settings"]["language"]) == "vi", "in Vietnamese")
 	ok(_step() == "NIGHT", "the step is saved")
@@ -87,7 +89,7 @@ func _way() -> void:
 	for i: int in range(20): await process_frame
 	ok(is_equal_approx(t, c._t), "the scene stands still under the question")
 	await _tap(_mid(_story().board.buttons[0]))
-	for i: int in range(10): await process_frame
+	for i: int in range(24): await process_frame   # 0.3 s after the board is gone the scene takes taps again (UiTap)
 	ok(_story().board == null and c._t > t, "KEEP WATCHING goes on")
 	# taps lead through it
 	var beats: int = c._beats.size()
@@ -164,6 +166,7 @@ func _skips() -> void:
 	ok(await _until(func() -> bool: return _at("Story") and _story().scene != null and _story().scene.beat >= 0), "the night")
 	for i: int in range(40): await process_frame
 	await _tap(_mid(_story().scene.skip_btn))
+	for i: int in range(24): await process_frame   # the board has just opened
 	await _tap(_mid(_story().board.buttons[2]))
 	ok(await _until(func() -> bool: return _at("MainHome")), "SKIP THE TUTORIAL: Home")
 	ok(_step() == "DONE" and (sm.get("data")["inventory"] as Array).size() == 1, "over, with the sword")
