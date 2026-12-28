@@ -60,7 +60,7 @@ func setup(mode_id: String, icon: String, title: String, desc_text: String = "")
 	lock_label = ArchiveArt.text("", 28, UiKit.CREAM)
 	_lock.add_child(lock_label)
 	add_child(_lock)
-	var more: MoreButton = MoreButton.make("MoreBtn", func() -> void: more_pressed.emit())
+	var more: MoreButton = MoreButton.make("MoreBtn", func() -> void: more_pressed.emit(), true, 84.0)
 	add_child(more)
 	more.name = "More"
 	more.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)   # over the end of the name: the corner above is the dot's

@@ -7,7 +7,7 @@ Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
   encryption, safe area). It also says which spec in `docs/ai_specs/` to read for each feature.
 - `.claude/rules/scene-files.md`: before hand-editing `.tscn`, `.tres`, `.uid`, `project.godot` or `export_presets.cfg`.
-- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.232).
+- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.233).
 - `docs/TODO.md`: what is still open, in Vietnamese.
 
 ## Working with the owner
@@ -509,7 +509,7 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
   It carries no red dot, and trials have no daily limit (the owner). A phone has no ad plugin yet, so every ad there reads OFFLINE. Captures: `tools/rig/home_trial_shot.gd`.
   A dot on Home is asked of the same function that marks the thing inside (`HeroWaits.skills`, Task 20.224), the page opens on that thing, and Home reads its dots again when the page closes; it stays lit until the thing is done (the owner). Test: `test_red_dots`.
 
-**The MODES screen (PLAN Tasks 20.53 and 20.94, 2026-12-25):** posters in three groups, TODAY, THIS WEEK and NO LIMIT (`ModesTab`, `ModeTile`): the whole poster is the button, an emblem and a number in its corner, a red dot (`call_out`) when something waits; the rules are behind the three dots (`MoreButton`, `ModeInfoDialog`; spec 09).
+**The MODES screen (PLAN Tasks 20.53 and 20.94, 2026-12-25):** posters in three groups, TODAY, THIS WEEK and NO LIMIT (`ModesTab`, `ModeTile`): the whole poster is the button, an emblem and a number in its corner, a red dot (`call_out`) when something waits; the rules are behind the three dots (`MoreButton`, large with a gold rim since Task 20.233; `ModeInfoDialog`; spec 09).
   Posters grow with the width and the page scrolls; never fit them to the height. A new mode needs a poster: `art_src/ui_modes/posters.py`, painted from the game's own figures, and its cell in `ModePoster.CELLS`.
 
 **The harvest of a claim (PLAN Task 20.121, 2026-12-25, spec 02):** everything paid outside a fight flies into the wallet: `var was: Dictionary = Harvest.purse()` before the claim, `Harvest.play(self, <rect it came from>, was, <currency id -> chip>, <gear or Relics>)` after it. A new place that pays must do the same, and gets a case in `test_harvest`.

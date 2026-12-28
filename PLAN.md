@@ -1956,3 +1956,7 @@
   - The buttons read key x1 / x10, a price only when keys do not pay; the keys held stand at the stage's top left. `MoreButton.make(..., true)`: larger, gold rim (the Shop only).
   - Art: `art_src/ui_shop/make_chest.py` cuts the owner's two chests along the seam and paints the open lid. Sounds: `tools/audio/synth_chest.py`, 11 files from the project's CC0 recordings.
   - DoD: `test_shop` 139 with a new part for the opening, 119 suite runs and a bot clean on the final code (two outdated checks in `test_home` and `test_one_tap` corrected and rerun), data validation 0 errors. Films: `tools/rig/chest_shot.gd`, with sound `chest_sound.gd`; demo `build/demo/shop_mo_ruong/v2/`. Not tried on a phone.
+
+- [x] **Task 20.233: A larger "more" button on the mode posters** DONE 2026-12-28
+  - Owner: "Tại màn chọn chế độ chơi, làm to hơn, nổi bật hơn nút more". `ModeTile` takes the Shop's gold-rimmed `MoreButton`, 84 px instead of 48 (the Shop's is 68: `side`); same corner, same touch area.
+  - DoD: `test_shop` 139, `test_button_roles` 395, `test_layout` (vi 16:9 and 1:1), `test_one_tap` MODES, `test_scroll`, `test_red_dots` 0 failures. Picture: `build/demo/modes_more/`. Not seen on a phone.
