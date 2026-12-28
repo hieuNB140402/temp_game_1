@@ -118,9 +118,9 @@ func g_shop() -> void:
 	sm.data["currencies"]["goldenKeys"] = 12
 	sm.data["pityCounters"]["box_golden"] = 45
 	tab.call("_open_ten", "box_golden", "PRIMARY")
-	await _wait(40)
+	(home.find_child("ChestShow", true, false) as ChestShow).skip(); await _wait(20)
 	snap(46, "shop_ten")
-	home.find_child("ChestTenDialog", true, false).queue_free()
+	home.find_child("ChestShow", true, false).queue_free()
 	await _wait(12)
 	snap(47, "shop_after_ten")
 	await _scroll_shop(tab, "middle")

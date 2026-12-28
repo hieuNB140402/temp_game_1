@@ -7,7 +7,7 @@ Read before coding:
 - `SKILL.md`: the master rules (EventBus decoupling, JSON data, every game `.gd` at most 300 lines, static types, save
   encryption, safe area). It also says which spec in `docs/ai_specs/` to read for each feature.
 - `.claude/rules/scene-files.md`: before hand-editing `.tscn`, `.tres`, `.uid`, `project.godot` or `export_presets.cfg`.
-- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.231).
+- `PLAN.md`: every task done so far, with its DoD (the latest is Task 20.232).
 - `docs/TODO.md`: what is still open, in Vietnamese.
 
 ## Working with the owner
@@ -358,6 +358,8 @@ old rules: skill names stay Vietnamese (now English in the data, Vietnamese in t
   The owner's taste: about 30 s, a small soft sun without fire, a fighter gets up with weight, never in one frame (measure the steps between frames). Film with sound: `HERO=<id> tools/rig/ending_sound.gd`.
 
 **The Shop around one chest (PLAN Task 20.88, 2026-12-25):** `ShopShrine` (the chest on the plinth, x1 and x10, keys used first), `ShopStage`, `ShopDoor`; the store's three pages lie behind the doors (`ShopLootboxTab.open_page`).
+  Opening a chest is a scene (Task 20.232, 2026-12-28): `ChestShow` (beats), `ChestPrizes`, `ChestBox`, `ChestSparks`, all light in `chest_light.gdshader`; the pieces are in the bag before it begins. A new chest needs its row in `ChestBox.KIND` and its cells from `art_src/ui_shop/make_chest.py`.
+  The owner's taste there: splendid, more than elsewhere (thick rays, coins, a wave of light, a great eclipse for SSS). A test that opens a chest closes it: `ChestShow.close()`. Films: `tools/rig/chest_shot.gd`, `chest_sound.gd`.
   The owner's rules for every screen from now on: no word on a button's rim or a card's frame (one line inside a button, a side word above it, card margins of about 40), and as few words as possible (an icon, a number or a rank badge says it).
 
 **The settings and the pause (PLAN Task 20.100, 2026-12-25):** one compact board each (`HomeModals`, `PauseMenu`) from shared rows: `VolumeRow` (a tap on the icon turns the sound off and on), `PickTiles` (30 / 60 FPS), `DropPick` (a list that drops down).

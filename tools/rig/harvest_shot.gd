@@ -126,6 +126,7 @@ func g_rewards() -> void:
 func g_chest() -> void:
 	var tab: ShopLootboxTab = await _shop("CHESTS")
 	tab.call("_open_box", tab.shrine.box_id, "FALLBACK")
+	(root.find_child("ChestShow", true, false) as ChestShow).close()
 	await _film("chest")
 
 
@@ -133,7 +134,7 @@ func g_ten() -> void:
 	var tab: ShopLootboxTab = await _shop("CHESTS")
 	tab.call("_open_ten", tab.shrine.box_id, "FALLBACK")
 	await _wait(40)
-	(root.find_child("ChestTenDialog", true, false) as ChestTenDialog).close()
+	(root.find_child("ChestShow", true, false) as ChestShow).close()
 	await _film("ten", 90)
 
 

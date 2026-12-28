@@ -183,6 +183,72 @@
       "delayMs": 0,
       "pitchVariance": 0.04
     },
+    "chest_key": {
+      "file": "res://assets/audio/sfx/chest/chest_key.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.0
+    },
+    "chest_climb1": {
+      "file": "res://assets/audio/sfx/chest/chest_climb1.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.0
+    },
+    "chest_climb2": {
+      "file": "res://assets/audio/sfx/chest/chest_climb2.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.0
+    },
+    "chest_climb3": {
+      "file": "res://assets/audio/sfx/chest/chest_climb3.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.0
+    },
+    "chest_climb4": {
+      "file": "res://assets/audio/sfx/chest/chest_climb4.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.0
+    },
+    "chest_climb5": {
+      "file": "res://assets/audio/sfx/chest/chest_climb5.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.0
+    },
+    "chest_dark": {
+      "file": "res://assets/audio/sfx/chest/chest_dark.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.0
+    },
+    "chest_open": {
+      "file": "res://assets/audio/sfx/chest/chest_open.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.0
+    },
+    "chest_open_great": {
+      "file": "res://assets/audio/sfx/chest/chest_open_great.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.0
+    },
+    "chest_land": {
+      "file": "res://assets/audio/sfx/chest/chest_land.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.04
+    },
+    "chest_land_great": {
+      "file": "res://assets/audio/sfx/chest/chest_land_great.wav",
+      "volumeDb": 0.0,
+      "delayMs": 0,
+      "pitchVariance": 0.0
+    },
     "hv_gear": {
       "file": "res://assets/audio/sfx/harvest/hv_gear.wav",
       "volumeDb": -4.0,

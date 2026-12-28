@@ -2,7 +2,8 @@ class_name ShopShrine
 extends VBoxContainer
 ## The Shop's first page (owner, 2026-12-25): one chest large on the candle plinth, arrows to the other one, and under it a plate with
 ## two buttons, OPEN x1 and OPEN x10. Each pays with keys when there are enough and with the chest's currency when there are not
-## (`mode_for`); a button shows the chest, how many, and the price (the owner wants as few words as can be). The S chest has its pity bar on the plate, the A chest its FREE ad button. Three doors
+## (`mode_for`); a button shows the key and how many, and
+## the price only when the keys do not pay (owner, 2026-12-28). The S chest has its pity bar on the plate, the A chest its FREE ad button. Three doors
 ## at the foot lead to the store's pages (ShopDoor). The chest itself is the ShopStage.
 
 signal open_requested(box_id: String, mode: String)
@@ -122,7 +123,8 @@ func show_box(id: String) -> void:
 		pity_bar.max_value = float(int(pity["maxPulls"]))
 		for c: Node in _sure.get_children(): c.queue_free()
 		_sure.add_child(RankStyle.badge(str(pity["guaranteedRank"]), true, 48.0))
-	for b: ShopButton in [one_btn, ten_btn]: b.set_lead(str(PICTURES.get(id, "chest")), "×%d" % int(b.get_meta(&"count")))
+	var key: String = str(UiKit.CURRENCY_ICONS[str((_box["cost"] as Dictionary)["currency"])])
+	for b: ShopButton in [one_btn, ten_btn]: b.set_lead(key, "×%d" % int(b.get_meta(&"count")))
 	ad_btn.visible = int(_box.get("dailyAdFreeLimit", 0)) > 0
 	if is_inside_tree(): refresh(_online())
 
@@ -136,6 +138,9 @@ func show_best() -> void:
 			show_box(str(_boxes[i]["id"]))
 			return
 	show_box(str(_boxes.back()["id"]))
+
+
+func picture() -> String: return str(PICTURES.get(box_id, "chest"))
 
 
 func is_special() -> bool:
@@ -159,9 +164,9 @@ func refresh(online: bool) -> void:
 		var b: ShopButton = pair[0] as ShopButton
 		var mode: String = mode_for(int(pair[1]))
 		var c: Dictionary = _price(int(pair[1]), mode)
-		b.label.text = "%s/%d" % [UiKit.fmt_short(_have(keys)), int(c["amount"])] if mode == "PRIMARY" else UiKit.fmt_short(int(c["amount"]), true)
-		b.set_currency_icon(str(c["currency"]))
+		b.set_price(str(c["currency"]), "" if mode == "PRIMARY" else UiKit.fmt_short(int(c["amount"]), true))
 		b.disabled = _have(str(c["currency"])) < int(c["amount"])
+	stage.show_keys(keys, _have(keys))
 	if _pity.visible:
 		var cfg: Dictionary = _box["pityConfig"] as Dictionary
 		var pulls: int = int(_node("InventoryManager").call("get_pity_count", box_id))

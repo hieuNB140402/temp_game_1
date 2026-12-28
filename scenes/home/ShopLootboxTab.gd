@@ -146,25 +146,35 @@ func _open_box(box_id: String, mode: String) -> void:
 	shrine.stage.show_result(res)
 	refresh()
 	if not bool(res.get("opened", false)): return
-	var things: Array[Dictionary] = [{"item": res["item"]}]
-	Harvest.play(self, shrine.stage.chest_rect(), was, HomeTopBar.purse(self), things)
+	_present([res], was)
 
 
-## Ten at once: a dialog shows all ten, the strip keeps the best.
+## The opening as a scene of its own (ChestShow). The pieces are in the bag already; they fly there when it closes.
+func _present(results: Array[Dictionary], was: Dictionary) -> void:
+	var old: ChestShow = GearInfo.popup_host(self).get_node_or_null("ChestShow") as ChestShow
+	if old != null:
+		old.name = "ChestShowOld"
+		old.close()
+	var show := ChestShow.new()
+	GearInfo.popup_host(self).add_child(show)
+	show.open_for(results, shrine.picture(), shrine.stage.chest_rect())
+	shrine.stage.hide_chest(true)
+	show.closed.connect(func() -> void:
+		shrine.stage.hide_chest(false)
+		Harvest.play(self, shrine.stage.chest_rect(), was, HomeTopBar.purse(self), show.things()))
+
+
+## Ten at once: the show has all ten, the strip keeps the best.
 func _open_ten(box_id: String, mode: String) -> void:
 	if mode == "FALLBACK" and _too_soon(): return
 	var was: Dictionary = Harvest.purse()
 	var res: Dictionary = ChestTen.open(box_id, mode)
-	var box_name: String = str((_root("DataManager").call("get_lootbox", box_id) as Dictionary).get("name", ""))
 	if bool(res["opened"]):
 		var results: Array[Dictionary] = res["results"]
 		var top: Dictionary = ChestTen.best(results).duplicate()
 		top["opened"] = true
 		shrine.stage.show_result(top)
-		var dlg := ChestTenDialog.new()
-		GearInfo.popup_host(self).add_child(dlg)
-		dlg.open_for(results, box_name)
-		dlg.closed.connect(func() -> void: Harvest.play(self, shrine.stage.chest_rect(), was, HomeTopBar.purse(self), dlg.things()))
+		_present(results, was)
 	else:
 		shrine.stage.show_result(res)
 	refresh()

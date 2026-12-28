@@ -1,7 +1,7 @@
 class_name ShopStage
 extends Control
 ## The upper part of the Shop's first page: the chest on the candle plinth with a glow behind it, its name and a badge for each rank it gives, the
-## arrows to the other chest (a red dot when something free waits there), the "more" button (the odds), and the result strip over the plinth.
+## arrows to the other chest (a red dot when something free waits there), the keys held, the "more" button (the odds), and the result strip over the plinth.
 
 signal turned(dir: int)
 signal rates_pressed
@@ -19,6 +19,7 @@ var _pic: TextureRect
 var _name: Label
 var _ranks: HBoxContainer
 var _more: MoreButton
+var _keys: CostChip
 var _arrows: Array[Button] = []
 
 
@@ -52,8 +53,12 @@ func _init() -> void:
 	_ranks.add_theme_constant_override("separation", 12)
 	_ranks.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_ranks)
-	_more = MoreButton.make("RatesBtn", func() -> void: rates_pressed.emit())
+	_more = MoreButton.make("RatesBtn", func() -> void: rates_pressed.emit(), true)
 	add_child(_more)
+	_keys = CostChip.new().setup("goldenKeys", 0, 28)
+	_keys.name = "KeysHeld"
+	_keys.position = Vector2(6.0, 24.0)
+	add_child(_keys)
 	for dir: int in [-1, 1]:
 		var a: Button = HomeChrome.arrow(dir, "PrevChestBtn" if dir < 0 else "NextChestBtn")
 		a.pressed.connect(turned.emit.bind(dir))
@@ -127,6 +132,14 @@ func show_chest(picture: String, title: String, ranks: Array, special: bool) -> 
 		c.queue_free()
 	for k: String in ranks: _ranks.add_child(RankStyle.badge(k, true, 42.0))
 	if is_inside_tree(): UiMotion.pulse(_pic, 0.06)
+
+
+## The keys held for the chest that shows.
+func show_keys(currency: String, held: int) -> void: _keys.set_currency(currency); _keys.set_amount(held)
+
+
+## While its opening shows it, the chest is not on the page too.
+func hide_chest(on: bool) -> void: _pic.self_modulate.a = 0.0 if on else 1.0
 
 
 func chest_rect() -> Rect2: return Harvest.rect_of(_pic)

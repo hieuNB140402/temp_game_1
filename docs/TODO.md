@@ -3,6 +3,7 @@
 Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đến 15.7, 16.1, 16.2 đang làm). Việc phát hành chi tiết nằm ở
 `docs/release_checklist_android.md`. Ở đây chỉ gom những việc còn dở, theo thứ tự nên làm.
 
+- [ ] Trên điện thoại (Task 20.232): mở rương ×1 và ×10 ở Cửa hàng: lần mở đầu có khựng không, có giữ 60 khung/giây lúc ánh sáng phủ kín màn không, nghe tiếng trên loa điện thoại.
 - [ ] Trên Pixel 3 (Task 20.231): chuyển chặng còn khựng không, màn Loading lâu thêm bao nhiêu, và bộ nhớ ở ải 5-5 (trên máy tính bộ nhớ hình 289 MB, mức đã duyệt 256).
 - [ ] **Quảng cáo thật:** điện thoại chưa có plugin quảng cáo, nên mọi nút XEM AD ở đó, kể cả nút dùng thử nhân vật ở Trang chủ (Task 20.227), đang ghi NGOẠI TUYẾN. Gắn plugin rồi thử lại từng nút.
 - [ ] Trên điện thoại: nút dùng thử nhân vật dưới ĐIỂM DANH (Task 20.227): có dễ thấy và dễ hiểu không, đếm ngược có chạy đúng không.

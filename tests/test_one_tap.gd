@@ -90,7 +90,7 @@ func _screen(tab: String) -> void:
 			who = str(all[i].name)
 			var at: Vector2 = all[i].get_global_rect().get_center()
 			if who.contains("PlayBtn"): break
-			await tap(at, times); await wait(0.5)
+			await tap(at, times); await wait(2.0 if who == "ChestAdBtn" else 0.5)   # the ad runs first, then the chest opens
 			ends.append(shown())
 		if ends.size() < 2: continue
 		if ends[0] != before: openers.append(i)

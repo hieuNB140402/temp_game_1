@@ -32,6 +32,10 @@ Every enemy hit MUST sync SFX with `telegraphCueMs` and `impactTimeMs`:
 - `tracks.<key>`: `{file (.ogg), loopStartSec, volumeDb, resume}`. A track is an intro, then a body that repeats from `loopStartSec` to the end of the file; `tools/audio/make_music.py` cuts it on whole bars and fades the joint. `theme` starts at launch and on `EventBus.home_entered`, `battle` on `BATTLE_INIT` (every fight, bosses too).
 - One track at a time: a change crossfades (`fadeInSec`, `fadeOutSec`, real time), asking for the track already playing does nothing, `resume` goes on from where the track was left. The result screen lowers the music by `resultDuckDb` until the next fight or Home. A track is in memory only while it is heard. A paused battle keeps its music.
 
+### The opening of a chest (`scenes/home/ChestShow.gd`, Task 20.232)
+- Keys `chest_key`, `chest_climb1` to `5` (a rank each), `chest_dark` (before an SSS), `chest_open` / `chest_open_great` (SS and up), `chest_land` / `chest_land_great`. `<venv python> -I tools/audio/synth_chest.py <out folder> [ids]` mixes them; copy them into `assets/audio/sfx/chest/`.
+- The chests in parts: `<venv python> -I art_src/ui_shop/make_chest.py assets/sprites/ui/big assets/sprites/ui/chest_show.png` (run it again if a chest's picture changes).
+
 ### The harvest of a claim (`data/audio.json` `harvest`, `scenes/ui/HarvestSound.gd`, Task 20.152)
 - `leave` (the icons jump up), `land.<currency id | gear | relic>` (a list of takes that take turns, as one goes into its chip), `chainDown` / `chainUp` (a chip the screen lacks). A new currency needs its row in `land`; `test_harvest` checks it.
 - One kind sounds at most every 75 ms (gear 0.16 s, a Relic 0.3 s), any two landings 30 ms apart; the last of a kind is always heard, 2 dB louder. The five players belong to the `Harvest`, so nothing here cuts another sound and all of it stops when the screen is left.

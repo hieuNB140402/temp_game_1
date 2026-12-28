@@ -46,6 +46,7 @@ func _initialize() -> void:
 	await test_weekly()
 	await test_chests()
 	await test_free_ad()
+	await test_show()
 	await test_rates()
 	await test_ten()
 	await test_layout()
@@ -143,11 +144,11 @@ func test_page() -> void:
 	chk("... the other arrow brings the S chest back, a dot on the arrows for the free opening that waits", shr.box_id == "box_golden" and shr.stage.dots[0].visible and shr.stage.dots[1].visible)
 	# the payment: keys first, the currency without enough of them
 	_chest("box_golden", {"goldenKeys": 1, "gems": 900})
-	chk("one key: OPEN x1 takes the key (1/1), OPEN x10 asks Gems and is shut at 900", shr.mode_for(1) == "PRIMARY" and shr.one_btn.label.text == "1/1" and shr.mode_for(10) == "FALLBACK" and shr.ten_btn.label.text == UiKit.fmt_short(ShopData.price("specialKey", 10), true) and shr.ten_btn.disabled)
+	chk("one key: OPEN x1 takes the key and shows no price, OPEN x10 asks Gems and is shut at 900", shr.mode_for(1) == "PRIMARY" and not shr.one_btn.label.visible and shr.one_btn.caption.text == "×1" and shr.mode_for(10) == "FALLBACK" and shr.ten_btn.label.text == UiKit.fmt_short(ShopData.price("specialKey", 10), true) and shr.ten_btn.disabled)
 	_chest("box_golden", {"goldenKeys": 0})
 	chk("no key: OPEN x1 asks the Gem price", shr.mode_for(1) == "FALLBACK" and shr.one_btn.label.text == UiKit.fmt_short(_fb("box_golden"), true) and not shr.one_btn.disabled)
 	_chest("box_standard", {"standardKeys": 10, "gold": 0})
-	chk("ten keys: OPEN x10 takes them (10/10) with no Gold at all", shr.mode_for(10) == "PRIMARY" and shr.ten_btn.label.text == "10/10" and not shr.ten_btn.disabled)
+	chk("ten keys: OPEN x10 takes them with no Gold at all", shr.mode_for(10) == "PRIMARY" and not shr.ten_btn.label.visible and not shr.ten_btn.disabled)
 
 
 ## The three doors, what they say, and BACK: a page, the chests, Home.
@@ -200,7 +201,8 @@ func test_keys() -> void:
 	_btn("KeyBuy_specialKey_1").pressed.emit()
 	await _wait(3)
 	chk("one special key: -%d Gems, +1 key" % s1, _cur("gems") == 1 and _cur("goldenKeys") == 6 and tab.find_child("Held_specialKey", true, false).text == "×6")
-	chk("the chest buttons read the keys bought: 7/1 and 6/1", _chest("box_standard").one_btn.label.text == "7/1" and _chest("box_golden").one_btn.label.text == "6/1")
+	var held: Callable = func(b: String) -> String: return (_chest(b).stage.find_child("KeysHeld", true, false) as CostChip).value_label.text
+	chk("the plate beside the chest reads the keys bought: 7 and 6", held.call("box_standard") == "7" and held.call("box_golden") == "6")
 	chk("a purchase leaves the other wallets alone", _cur("upgradeStones") == stones)
 
 
@@ -396,6 +398,60 @@ func test_chests() -> void:
 	chk("a chest the wallet cannot pay stays shut and the strip says why", strip.result_lbl.text.begins_with("Not enough") and not strip.find_child("ResultCell", true, false).visible)
 
 
+## The opening itself: shut until its beats are done, a tap jumps to the end, only CONTINUE closes it, what it shows is what went into the bag, Back does the same, the stage's own chest hides.
+func test_show() -> void:
+	_fresh(0, 0, 0, 30)
+	sm.data["pityCounters"]["box_golden"] = 49
+	await _show()
+	var pic: TextureRect = tab.shrine.find_child("ChestPicture", true, false) as TextureRect
+	var items0: int = (im.call("get_inventory") as Array).size()
+	_chest("box_golden").one_btn.pressed.emit()
+	await _wait(3)
+	var show: ChestShow = home.find_child("ChestShow", true, false) as ChestShow
+	var inv: Array = im.call("get_inventory") as Array
+	chk("the opening lies over the page, the page's own chest is gone, the piece is in the bag already", show != null and pic.self_modulate.a == 0.0 and inv.size() == items0 + 1)
+	chk("... nothing to press before it is done", not show.is_done() and not show.button.visible)
+	chk("... it shows what was granted", str((show.things()[0]["item"] as Dictionary)["instanceId"]) == str((inv.back() as Dictionary)["instanceId"]))
+	var click := InputEventMouseButton.new()
+	click.button_index = MOUSE_BUTTON_LEFT; click.pressed = true
+	show._gui_input(click)
+	await _wait(2)
+	chk("a tap jumps to the end: CONTINUE, the name, PITY!", show.is_done() and show.button.visible and (show.find_child("PickedName", true, false) as Label).is_visible_in_tree() and show.find_children("*", "Label", true, false).any(func(l: Node) -> bool: return (l as Label).text == "PITY!"))
+	show._gui_input(click)
+	await _wait(2)
+	chk("... a second tap beside the button closes nothing", is_instance_valid(show) and not show.is_queued_for_deletion())
+	show.button.pressed.emit()
+	await _wait(3)
+	chk("CONTINUE closes it and the chest is back on the page", home.find_child("ChestShow", true, false) == null and pic.self_modulate.a == 1.0)
+	Harvest.finish()
+	_chest("box_golden").ten_btn.pressed.emit()
+	await _wait(3)
+	show = home.find_child("ChestShow", true, false) as ChestShow
+	var last: Array = (im.call("get_inventory") as Array).slice(-10).map(func(i: Dictionary) -> String: return str(i["instanceId"]))
+	var shown: Array = show.things().map(func(t: Dictionary) -> String: return str((t["item"] as Dictionary)["instanceId"]))
+	last.sort(); shown.sort()
+	chk("ten: exactly the ten that were granted", last == shown)
+	show.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	await _wait(2)
+	chk("Back jumps to the end first", is_instance_valid(show) and show.is_done())
+	var cell: GearCell = show.find_child("Cell3", true, false) as GearCell
+	cell.pressed.emit()
+	chk("a tap on one of the ten names it", (show.find_child("PickedName", true, false) as Label).is_visible_in_tree() and (show.find_child("PickedName", true, false) as Label).text != "")
+	show.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	await _wait(3)
+	chk("... then closes it", home.find_child("ChestShow", true, false) == null)
+	Harvest.finish()
+	seed(3)
+	_chest("box_golden").one_btn.pressed.emit()   # left alone it comes to its end by itself
+	show = home.find_child("ChestShow", true, false) as ChestShow
+	var n: int = 0
+	while not show.is_done() and n < 600:
+		show._process(1.0 / 60.0); n += 1
+	chk("left alone it ends by itself within 4 s (%.1f)" % (float(n) / 60.0), show.is_done() and n < 240 and show.button.visible)
+	show.close()
+	Harvest.finish()
+
+
 ## The RATES button: a dialog with a row per rank, and the pity rule on the S chest only.
 func test_rates() -> void:
 	_fresh(0, 0, 0, 0)
@@ -432,13 +488,14 @@ func test_ten() -> void:
 		var items0: int = (im.call("get_inventory") as Array).size()
 		_chest(t[0]).ten_btn.pressed.emit()
 		await _wait(6)
-		var dlg: Node = home.find_child("ChestTenDialog", true, false)
+		var dlg: ChestShow = home.find_child("ChestShow", true, false) as ChestShow
 		chk("%s ten costs %d %s and gives ten items" % [t[0], t[2], t[1]], _cur(t[1]) == 1 and (im.call("get_inventory") as Array).size() == items0 + 10)
-		chk("... shown as ten cells, the strip keeps the best", dlg != null and dlg.find_children("Cell*", "GearCell", true, false).size() + dlg.find_children("@*", "GearCell", true, false).size() == 10)
+		chk("... shown as ten cells, the strip keeps the best", dlg != null and dlg.find_children("Cell*", "GearCell", true, false).size() == 10)
 		if t[0] == "box_golden":
 			chk("... an SSS from 45/50, the count started again", tab.strip.result_lbl.text.begins_with("SSS ") and int(im.call("get_pity_count", "box_golden")) <= 9)
 		else:
 			chk("... the S chest's count is untouched", int(im.call("get_pity_count", "box_golden")) == 45)
+		dlg.skip()
 		(dlg.find_child("ContinueBtn", true, false) as Button).pressed.emit()
 		await _wait(4)
 	var got: Dictionary = {}   # the 50th pull: one of all 16 SSS items at random

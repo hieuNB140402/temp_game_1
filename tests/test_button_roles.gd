@@ -210,7 +210,8 @@ func t_shop() -> void:
 	a.sm.data["currencies"]["goldenKeys"] = 10
 	tab.call("_open_ten", "box_golden", "PRIMARY")
 	await a.wait(4)
-	var ten: Node = home.find_child("ChestTenDialog", true, false)
+	var ten: Node = home.find_child("ChestShow", true, false)
+	(ten as ChestShow).skip()
 	a.screen("Shop ten openings", ten)
 	ten.free()
 	var buy: Button = tab.find_child("BuyBtn_hero_hellfire_samurai", true, false) as Button

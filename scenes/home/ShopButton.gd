@@ -91,6 +91,14 @@ func set_lead(picture: String, text_: String, tex: Texture2D = null) -> void:
 	_fit_label()
 
 
+## What it costs after the lead; "" for nothing more to pay than the lead says.
+func set_price(currency: String, text_: String) -> void:
+	label.text = text_
+	set_currency_icon(currency)
+	for c: Control in [_icon, label, _apart]: c.visible = not text_.is_empty()
+	_fit_label()
+
+
 ## A currency icon with its own tint (the special key is gold-tinted).
 func set_currency_icon(currency: String) -> void:
 	_icon.visible = true

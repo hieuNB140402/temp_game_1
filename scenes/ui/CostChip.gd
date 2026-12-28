@@ -6,6 +6,7 @@ extends PanelContainer
 const SHORT_COL: Color = Color("ff8a78")
 
 var value_label: Label
+var _pic: TextureRect
 var _sign: String = ""
 var _amount: int = 0
 var _price: bool = false
@@ -28,7 +29,8 @@ func setup(currency: String, amount: int, text_size: int = 32, short: bool = fal
 	hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hb.add_theme_constant_override("separation", roundi(lerpf(5.0, 12.0, k)))
 	add_child(hb)
-	hb.add_child(UiKit.currency_icon(currency, roundi(lerpf(32.0, 48.0, k))))
+	_pic = UiKit.currency_icon(currency, roundi(lerpf(32.0, 48.0, k))) as TextureRect
+	hb.add_child(_pic)
 	value_label = Label.new()
 	value_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	value_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -37,6 +39,9 @@ func setup(currency: String, amount: int, text_size: int = 32, short: bool = fal
 	hb.add_child(value_label)
 	set_amount(amount)
 	return self
+
+
+func set_currency(currency: String) -> void: _pic.texture = UiKit.currency_tex(currency)
 
 
 func set_amount(amount: int) -> void:
