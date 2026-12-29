@@ -75,6 +75,24 @@ func _fall(tick: Callable = Callable()) -> Dictionary:
 	return {"cut": secs - seen, "late": float(late) / 60.0, "came": g < 1500}
 
 
+## The next one is not seen for a moment before his own entrance begins (the owner saw him stand there, vanish and come in).
+func _comes(what: String) -> void:
+	var a: UnitActor = hud.enemy_actor
+	await _until(func() -> bool: return UnitEntrance.of(a) != null, 300)
+	var e: UnitEntrance = UnitEntrance.of(a)
+	var early: int = 0
+	var frames: int = 0
+	var astray: float = 0.0
+	while e != null and is_instance_valid(e) and not e.is_queued_for_deletion():
+		var begun: bool = a.current_pose == UnitEntrance.CLIP
+		if (not begun or e._t < e._hidden) and a.visible and a.modulate.a * a.visual_root.modulate.a > 0.01: early += 1
+		if begun: astray = maxf(astray, a.position.distance_to(a._home_pos + UnitEntrance._along(e._path, e._t)))
+		frames += 1
+		await process_frame
+	chk("%s: %s is not seen before he comes in (%d frames, entrance %d)" % [what, a.unit_id, early, frames], early == 0 and frames > 10)
+	chk("... and comes along his own path only (%.0f px off), whole at the end" % astray, astray < 1.0 and a.modulate.a * a.visual_root.modulate.a > 0.99 and a.position.distance_to(a._home_pos) < 1.0)
+
+
 func _judge(what: String, f: Dictionary, empty_most: float = 0.3) -> void:
 	chk("%s: his death is seen to its end (%.2f s cut)" % [what, f["cut"]], bool(f["came"]) and float(f["cut"]) < 0.05)
 	if empty_most > 0.0: chk("%s: then the next one comes at once (%.2f s)" % [what, f["late"]], float(f["late"]) < empty_most)
@@ -133,6 +151,7 @@ func _case_twins() -> void:
 	await _stage("enemy_gargoyle", "enemy_gargoyle")
 	await _kill()
 	_judge("the same enemy twice", await _fall(_pick_fast))
+	await _comes("the campaign")
 	await _my_turn()
 	chk("... stands there whole", hud.enemy_actor.current_pose == "idle" and hud.enemy_actor.visual_root.modulate.a > 0.99)
 	await _close()
@@ -173,6 +192,7 @@ func _case_abyss() -> void:
 				if hud.enemy_actor.rig_view().rig.playing: early[0] = true
 				ov._board.dismiss(); ov._step_to_next_node()), 0.0)
 		chk("... no board over a dying enemy", not early[0])
+		await _comes("Abyss floor %d" % (i + 2))
 		await _my_turn()
 	await _close()
 
@@ -182,6 +202,7 @@ func _case_survival() -> void:
 	await _open(); await _my_turn()
 	await _kill()
 	_judge("Survival", await _fall())
+	await _comes("Survival")
 	await _close()
 
 
@@ -190,6 +211,7 @@ func _case_bossrush() -> void:
 	await _open(); await _my_turn()
 	await _kill()
 	_judge("Boss Rush, spoils taken at once", await _fall(func() -> void: if ov._sheet.is_open(): ov._on_pick_blessing("br_rest")), 0.0)
+	await _comes("Boss Rush")
 	await _close()
 
 

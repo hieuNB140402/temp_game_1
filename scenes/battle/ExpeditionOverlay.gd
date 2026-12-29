@@ -112,10 +112,11 @@ func _begin_node(node: Dictionary) -> void:
 	if _entered: _enemy_walks_in()
 	_entered = true
 
-## The next enemy comes in from the right instead of popping up where the last one fell.
+## The next enemy comes in from the right instead of popping up where the last one fell. One with an entrance of his own is left to it: he stays unseen until it begins.
 func _enemy_walks_in() -> void:
 	var ea: Node2D = _hud.get("enemy_actor") as Node2D if _hud != null else null
 	if ea == null: return
+	if UnitEntrance.of(ea as UnitActor) != null: ea.modulate.a = 1.0; return
 	var vr: CanvasItem = ea.get("visual_root") as CanvasItem
 	if vr != null: vr.modulate.a = 1.0   # the fallen enemy's fade is not the new one's
 	var home: Vector2 = ea.position

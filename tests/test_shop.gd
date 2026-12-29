@@ -363,6 +363,11 @@ func test_weekly() -> void:
 	chk("a WATCH AD counts in the week's progress", tab.find_child("WeeklyProgress", true, false).text == "1/%d" % int(tiers.back()["ads"]))
 
 
+## The opening that shows: its item's name, and its best rank.
+func _picked() -> String: return ((home.find_child("ChestShow", true, false) as Node).find_child("PickedName", true, false) as Label).text
+func _best_rank() -> String: return str(((home.find_child("ChestShow", true, false) as ChestShow)._prizes._results.back() as Dictionary)["rank"])
+
+
 func test_chests() -> void:
 	_fresh(12000, 900, 2, 1)
 	await _show()
@@ -370,18 +375,17 @@ func test_chests() -> void:
 	_chest("box_standard").one_btn.pressed.emit()
 	await _wait(4)
 	var strip: ShopResultStrip = tab.strip
-	chk("the strip comes over the plinth and stays low", strip.is_visible_in_tree() and strip.size.y < 260.0 and strip.get_global_rect().end.y <= tab.shrine.stage.get_global_rect().end.y + 1.0)
-	var rank_names: Array[String] = ["R ", "SR ", "S ", "SS ", "SSS "]
-	var shown: String = strip.result_lbl.text
+	chk("no strip tells again what the opening shows", not strip.visible)
+	var shown: String = _picked()
 	chk("opening the A chest with a key spends the key and adds an item (%s)" % shown, _cur("standardKeys") == 1 and (im.call("get_inventory") as Array).size() == items0 + 1)
 	var item_name: String = str((dm.call("get_equipment", str((im.call("get_inventory") as Array)[items0]["templateId"])) as Dictionary)["name"])
-	chk("the strip shows the rank and the item's name, its icon in a cell", shown.contains(item_name) and rank_names.any(func(r: String) -> bool: return shown.begins_with(r)) and strip.find_child("ResultCell", true, false).visible)
+	chk("the opening names the item", shown == item_name)
 	_chest("box_standard", {"standardKeys": 0}).one_btn.pressed.emit()
 	await _wait(4)
 	chk("opening the A chest with Gold costs its Gold price", _cur("gold") == 12000 - _fb("box_standard") and (im.call("get_inventory") as Array).size() == items0 + 2)
 	_chest("box_golden").one_btn.pressed.emit()
 	await _wait(4)
-	chk("opening the S chest with its special key spends it and counts a pull", _cur("goldenKeys") == 0 and (int(im.call("get_pity_count", "box_golden")) >= 1 or strip.result_lbl.text.begins_with("SSS")))
+	chk("opening the S chest with its special key spends it and counts a pull", _cur("goldenKeys") == 0 and (int(im.call("get_pity_count", "box_golden")) >= 1 or _best_rank() == "SSS"))
 	_chest("box_golden").one_btn.pressed.emit()
 	await _wait(4)
 	chk("opening the S chest with Gems costs its Gem price", _cur("gems") == 900 - _fb("box_golden") and (im.call("get_inventory") as Array).size() == items0 + 4)
@@ -390,12 +394,17 @@ func test_chests() -> void:
 	await _show()
 	_chest("box_golden").one_btn.pressed.emit()
 	await _wait(4)
-	chk("the 50th pull is an SSS, the strip says PITY! and the bar starts again", strip.result_lbl.text.begins_with("SSS ") and strip.result_lbl.text.ends_with("PITY!") and tab.shrine.pity_lbl.text == "0/50")
+	var says: Array = home.find_child("ChestShow", true, false).find_children("*", "Label", true, false)
+	chk("the 50th pull is an SSS, the opening says PITY! and the bar starts again", _best_rank() == "SSS" and says.any(func(l: Node) -> bool: return (l as Label).text == "PITY!") and tab.shrine.pity_lbl.text == "0/50")
 	_fresh(0, 0, 0, 0)
 	await _show()
 	tab.call("_open_box", "box_standard", "PRIMARY")   # a chest forced shut by a press that gets through
 	await _wait(2)
-	chk("a chest the wallet cannot pay stays shut and the strip says why", strip.result_lbl.text.begins_with("Not enough") and not strip.find_child("ResultCell", true, false).visible)
+	chk("a chest the wallet cannot pay stays shut and the strip says why", tab.strip.result_lbl.text.begins_with("Not enough") and tab.strip.is_visible_in_tree() and tab.strip.size.y < 260.0 and tab.strip.get_global_rect().end.y <= tab.shrine.stage.get_global_rect().end.y + 1.0)
+	sm.data["currencies"]["standardKeys"] = 1
+	tab.call("_open_box", "box_standard", "PRIMARY")
+	await _wait(2)
+	chk("... and it goes when a chest opens", not tab.strip.visible)
 
 
 ## The opening itself: shut until its beats are done, a tap jumps to the end, only CONTINUE closes it, what it shows is what went into the bag, Back does the same, the stage's own chest hides.
@@ -490,9 +499,9 @@ func test_ten() -> void:
 		await _wait(6)
 		var dlg: ChestShow = home.find_child("ChestShow", true, false) as ChestShow
 		chk("%s ten costs %d %s and gives ten items" % [t[0], t[2], t[1]], _cur(t[1]) == 1 and (im.call("get_inventory") as Array).size() == items0 + 10)
-		chk("... shown as ten cells, the strip keeps the best", dlg != null and dlg.find_children("Cell*", "GearCell", true, false).size() == 10)
+		chk("... shown as ten cells, no strip on the page", not tab.strip.visible and dlg != null and dlg.find_children("Cell*", "GearCell", true, false).size() == 10)
 		if t[0] == "box_golden":
-			chk("... an SSS from 45/50, the count started again", tab.strip.result_lbl.text.begins_with("SSS ") and int(im.call("get_pity_count", "box_golden")) <= 9)
+			chk("... an SSS from 45/50, the count started again", _best_rank() == "SSS" and int(im.call("get_pity_count", "box_golden")) <= 9)
 		else:
 			chk("... the S chest's count is untouched", int(im.call("get_pity_count", "box_golden")) == 45)
 		dlg.skip()
@@ -539,7 +548,7 @@ func test_layout() -> void:
 	var column: Rect2 = home.shop_tab_host.get_global_rect()
 	for p: String in ["box_golden", "box_standard", "strip", "HEROES", "KEYS", "REWARDS"]:
 		if ShopLootboxTab.TITLES.has(p): tab.open_page(p)
-		elif p == "strip": tab.call("_open_box", "box_standard", "PRIMARY")
+		elif p == "strip": tab.shrine.stage.answer({"opened": false, "reason": "PAYMENT_FAILED"})
 		else: _chest(p)
 		await _wait(10)
 		Harvest.finish()   # the pieces still on their way to the bag are no buttons

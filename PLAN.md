@@ -1960,3 +1960,18 @@
 - [x] **Task 20.233: A larger "more" button on the mode posters** DONE 2026-12-28
   - Owner: "Tại màn chọn chế độ chơi, làm to hơn, nổi bật hơn nút more". `ModeTile` takes the Shop's gold-rimmed `MoreButton`, 84 px instead of 48 (the Shop's is 68: `side`); same corner, same touch area.
   - DoD: `test_shop` 139, `test_button_roles` 395, `test_layout` (vi 16:9 and 1:1), `test_one_tap` MODES, `test_scroll`, `test_red_dots` 0 failures. Picture: `build/demo/modes_more/`. Not seen on a phone.
+
+- [x] **Task 20.234: No result strip after a chest opens** DONE 2026-12-29
+  - Owner: "Bỏ phần này sau khi mở rương (vì đã có hiệu ứng mở rương)". `ChestShow` alone tells what came, for one and for ten; `ShopResultStrip` only says why a chest did not open (`ShopStage.answer`) and goes at the next opening. `ChestTen.best` is gone with it.
+  - DoD: `test_shop` 140, `test_button_roles` 395, `test_harvest` 230, `test_home` 96, `test_one_tap` SHOP, `test_layout` (vi 16:9, 1:1, 21:9) 0 failures. Picture: `build/demo/shop_bo_khung/`.
+
+- [x] **Task 20.235: The next enemy no longer shows, vanishes and comes in again** DONE 2026-12-29
+  - Owner: "Tại luồng Endless abyss xuất hiện hiện tượng kẻ địch tại chặng sau giật hình". In every run, not only the Abyss: `ExpeditionOverlay._enemy_walks_in` (the old slide from the right) ran over `UnitEntrance`, so the enemy was seen for 1 or 2 frames, hidden, then came in, and the slide pulled his entrance up to 322 px off its path.
+  - Now an enemy with an entrance of his own is left to it; the slide is only for a rig without the clip `enter`.
+  - DoD: `test_foe_fall` counts the frames he is seen too early and his distance from his path (campaign, Abyss floors 2 to 6, Survival, Boss Rush: 16 of 32 checks failed before, 0 now); `test_enemy_entrance` 577, `test_entrance` 144, `test_fight_flow` 219, `test_abyss` 77, `test_survival` 61, `test_bossrush` 75, `test_treasure` 74, `test_run_ahead` 180, bot 0 errors. Film: `tools/rig/next_foe_shot.gd`, `build/demo/next_foe/`. Not seen on a phone.
+
+- [x] **Task 20.236: The dots of a mode poster open the rules only** DONE 2026-12-29
+  - Owner: "Tại màn trial modes, bug: Nút more không bấm được, nếu có bấm thì nhận sự kiện chuyển tới màn sau". Inside a list every button passes its press on so that the list can swipe (`_let_swipes_through`), and the poster under the dots is a button too: one touch pressed both, the mode's page covered the rules (Survival and the Abyss even began a run).
+  - `UiRouter._alone`: a button that lies on another button takes the touch alone, in the whole game; the list still swipes from there.
+  - DoD: new `test_more_button` (real touches, six modes shut and open, three spots of the dots each, the poster itself, a swipe from the dots): 38 failures before, 0 now; 36 runs of the screen, touch and mode suites 0 failures. Not tried on a phone.
+

@@ -77,10 +77,23 @@ func _skip(b: BaseButton) -> bool:
 
 
 func _on_down(b: BaseButton) -> void:
+	_alone(b)
 	if _skip(b):
 		return
 	UiTap.hold(b)
 	UiPress.down(b)
+
+
+## A button on another button (the dots of a poster) takes the touch alone: inside a list the press goes on to what lies under it (`_let_swipes_through`),
+## so the buttons it lies on are deaf while this one event passes them by. The list still hears it and can swipe.
+func _alone(b: BaseButton) -> void:
+	var p: Node = b.get_parent()
+	while p is Control:
+		var under: BaseButton = p as BaseButton
+		if under != null and under.mouse_filter != Control.MOUSE_FILTER_IGNORE:   # not its `button_mask`: a touch asks nothing of that
+			under.set_deferred(&"mouse_filter", under.mouse_filter)
+			under.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		p = p.get_parent()
 
 
 func _on_up(b: BaseButton) -> void:

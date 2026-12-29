@@ -2,8 +2,8 @@ extends SceneTree
 ## Capture of the Shop tab (Phase 3), run on a copy under Xvfb:
 ##   godot --path <copy> --resolution 540x960 --fixed-fps 30 -s res://tools/rig/shop_shot.gd -- <out dir> [scenes: top,middle,bottom,opened,poor]
 ## A mid-game save: gold 12,000, gems 900, 3 normal keys, 1 special key, the S chest's pity at 17, the Hellfire Samurai not yet bought.
-## top / middle / bottom: the page scrolled to the chests, the heroes and keys, the free rewards; opened: after one S chest opening (the
-## strip shows the item); poor: an empty wallet (every price greyed) and the A chest's free ad on its cooldown.
+## top / middle / bottom: the page scrolled to the chests, the heroes and keys, the free rewards; opened: after one S chest opening,
+## closed again; poor: an empty wallet (every price greyed) and the A chest's free ad on its cooldown.
 
 var out: String = ""
 var sm: Node
@@ -75,6 +75,8 @@ func opened() -> void:
 	var home: MainHome = await _shop()
 	var tab: ShopLootboxTab = home.shop_tab_host.get_child(0) as ShopLootboxTab
 	tab.call("_open_box", "box_golden", "PRIMARY")
+	(home.find_child("ChestShow", true, false) as ChestShow).close()
+	Harvest.finish()
 	await _wait(20)
 	_snap("opened")
 	home.queue_free()

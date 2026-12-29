@@ -39,14 +39,5 @@ static func open(box_id: String, payment_mode: String) -> Dictionary:
 	return {"opened": true, "results": results}
 
 
-## The best of the ten: the highest rank, the first of its rank.
-static func best(results: Array[Dictionary]) -> Dictionary:
-	var top: Dictionary = {}
-	for r: Dictionary in results:
-		if top.is_empty() or RankStyle.gear_index(str(r["rank"])) > RankStyle.gear_index(str(top["rank"])):
-			top = r
-	return top
-
-
 static func _root(node_name: String) -> Node:
 	return (Engine.get_main_loop() as SceneTree).root.get_node(node_name)

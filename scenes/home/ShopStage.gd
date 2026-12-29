@@ -1,7 +1,7 @@
 class_name ShopStage
 extends Control
 ## The upper part of the Shop's first page: the chest on the candle plinth with a glow behind it, its name and a badge for each rank it gives, the
-## arrows to the other chest (a red dot when something free waits there), the keys held, the "more" button (the odds), and the result strip over the plinth.
+## arrows to the other chest (a red dot when something free waits there), the keys held, the "more" button (the odds), and a strip over the plinth when a chest did not open.
 
 signal turned(dir: int)
 signal rates_pressed
@@ -145,9 +145,9 @@ func hide_chest(on: bool) -> void: _pic.self_modulate.a = 0.0 if on else 1.0
 func chest_rect() -> Rect2: return Harvest.rect_of(_pic)
 
 
-## What an opening gave, over the plinth.
-func show_result(res: Dictionary) -> void:
-	strip.show_result(res)
-	strip.visible = true
+## An opening's answer: the strip tells why nothing opened, and goes when something did.
+func answer(res: Dictionary) -> void:
+	strip.visible = not bool(res.get("opened", false))
+	if not strip.visible: return
+	strip.show_reason(str(res.get("reason", "")))
 	_place_strip()
-	if bool(res.get("opened", false)): UiMotion.pulse(_pic, 0.1)

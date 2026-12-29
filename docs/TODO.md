@@ -3,6 +3,8 @@
 Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đến 15.7, 16.1, 16.2 đang làm). Việc phát hành chi tiết nằm ở
 `docs/release_checklist_android.md`. Ở đây chỉ gom những việc còn dở, theo thứ tự nên làm.
 
+- [ ] Trên điện thoại (Task 20.236): ở màn chọn chế độ, nút ba chấm chỉ mở luật chơi, không vào chế độ; vuốt từ nút đó trang vẫn cuộn.
+- [ ] Trên điện thoại (Task 20.235): chơi Vực Thẳm vài tầng xem quái tầng sau còn nháy lên trước khi xuất hiện không.
 - [ ] Trên điện thoại (Task 20.232): mở rương ×1 và ×10 ở Cửa hàng: lần mở đầu có khựng không, có giữ 60 khung/giây lúc ánh sáng phủ kín màn không, nghe tiếng trên loa điện thoại.
 - [ ] Trên Pixel 3 (Task 20.231): chuyển chặng còn khựng không, màn Loading lâu thêm bao nhiêu, và bộ nhớ ở ải 5-5 (trên máy tính bộ nhớ hình 289 MB, mức đã duyệt 256).
 - [ ] **Quảng cáo thật:** điện thoại chưa có plugin quảng cáo, nên mọi nút XEM AD ở đó, kể cả nút dùng thử nhân vật ở Trang chủ (Task 20.227), đang ghi NGOẠI TUYẾN. Gắn plugin rồi thử lại từng nút.

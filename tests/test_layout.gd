@@ -184,7 +184,7 @@ func _home(tag: String, vp: Vector2, safe: Rect2) -> void:
 	await _wait(2)
 
 
-## The Shop's page (one scroll of two parts) at its top, middle and bottom, with a chest result in the strip, a hero for sale, the A chest's free ad
+## The Shop's page (one scroll of two parts) at its top, middle and bottom, with the strip of a chest that did not open, a hero for sale, the A chest's free ad
 ## on its cooldown, the owner's ad offers and the weekly bonus half taken (Gold x3, Gems x3, one special key); short screens scroll, so each position is checked.
 func _shop_states(tag: String, sc: Node, safe: Rect2) -> void:
 	var sm: Node = root.get_node("SaveManager")
@@ -203,7 +203,7 @@ func _shop_states(tag: String, sc: Node, safe: Rect2) -> void:
 	sc.call("switch_tab", "SHOP")
 	await _wait(8)
 	var tab: ShopLootboxTab = (sc.get("shop_tab_host") as Control).get_child(0) as ShopLootboxTab
-	tab.call("_open_box", "box_golden", "PRIMARY")   # the strip shows an item
+	tab.call("_open_box", "box_golden", "PRIMARY")
 	var show: ChestShow = sc.find_child("ChestShow", true, false) as ChestShow
 	show.skip()
 	await _wait(4)
@@ -213,7 +213,8 @@ func _shop_states(tag: String, sc: Node, safe: Rect2) -> void:
 	await _wait(8)
 	for p: String in ["strip", "box_golden", "box_standard", "HEROES", "KEYS", "REWARDS"]:
 		if p.begins_with("box"): tab.shrine.show_box(p)
-		elif p != "strip": tab.open_page(p)
+		elif p == "strip": tab.shrine.stage.answer({"opened": false, "reason": "PAYMENT_FAILED"})
+		else: tab.open_page(p)
 		await _wait(4)
 		var far: int = int(tab.scroll.get_v_scroll_bar().max_value) if tab.scroll.visible else 0
 		for at: int in ([0, far] if far > tab.scroll.size.y else [0]):

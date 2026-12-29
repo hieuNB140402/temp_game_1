@@ -143,7 +143,7 @@ func _open_box(box_id: String, mode: String) -> void:
 	if mode == "FALLBACK" and _too_soon(): return
 	var was: Dictionary = Harvest.purse()
 	var res: Dictionary = _root("InventoryManager").call("open_lootbox", box_id, mode)
-	shrine.stage.show_result(res)
+	shrine.stage.answer(res)
 	refresh()
 	if not bool(res.get("opened", false)): return
 	_present([res], was)
@@ -164,19 +164,15 @@ func _present(results: Array[Dictionary], was: Dictionary) -> void:
 		Harvest.play(self, shrine.stage.chest_rect(), was, HomeTopBar.purse(self), show.things()))
 
 
-## Ten at once: the show has all ten, the strip keeps the best.
+## Ten at once, in one show.
 func _open_ten(box_id: String, mode: String) -> void:
 	if mode == "FALLBACK" and _too_soon(): return
 	var was: Dictionary = Harvest.purse()
 	var res: Dictionary = ChestTen.open(box_id, mode)
+	shrine.stage.answer(res)
 	if bool(res["opened"]):
 		var results: Array[Dictionary] = res["results"]
-		var top: Dictionary = ChestTen.best(results).duplicate()
-		top["opened"] = true
-		shrine.stage.show_result(top)
 		_present(results, was)
-	else:
-		shrine.stage.show_result(res)
 	refresh()
 
 
