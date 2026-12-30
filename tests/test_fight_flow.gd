@@ -60,11 +60,13 @@ func _turns() -> void:
 				fsm.active_attack = atk.duplicate(true)
 				fsm.skip_turn()
 				var up: bool = false
+				var seen: bool = false   # it may glide over a debuff that takes its share first (StageToll)
 				for g: int in range(4000):
 					await process_frame
+					if fsm.is_player_turn and hud._turn_plate._plate.visible and hud._turn_plate.visible and fsm.current_state in [BattleFSM.State.TURN_START, BattleFSM.State.PLAYER_DECISION]: seen = true
 					if parried and fsm.current_state == BattleFSM.State.ENEMY_HIT_RESOLVE and fsm.hit_index == (atk["hits"] as Array).size() - 1 \
 						and fsm._state_elapsed_ms >= int(((fsm.active_attack["hits"] as Array)[-1] as Dictionary)["impactTimeMs"]): hud._submit_defense("PARRY")   # the last one only: no counter
-					if fsm.current_state == BattleFSM.State.PLAYER_DECISION and hud._turn_plate._plate.visible and hud._turn_plate.visible: up = true; break
+					if fsm.current_state == BattleFSM.State.PLAYER_DECISION and seen: up = true; break
 				ok(up, "%s: YOUR TURN comes" % atk["id"])
 				var off: float = absf(hud.enemy_actor.position.x - hud.enemy_actor._home_pos.x)
 				ok(off <= 3.0, "%s: YOUR TURN with the enemy %d px from his place" % [atk["id"], roundi(off)])

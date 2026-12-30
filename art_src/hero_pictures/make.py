@@ -7,21 +7,21 @@ from PIL import Image
 
 LEFT, RIGHT, HIGH = 720, 760, 270   # source pixels kept round the face
 SIDE = 320
-LIFT = {'hero_hellfire_samurai': 0.74, 'hero_valeria_veyr': 0.74, 'hero_aldric_veyr': 0.92, 'hero_althea_cineris': 0.92}   # gamma of the avatars: small, the dark ones sank into their frames
+LIFT = {'hero_hellfire_samurai': 0.9, 'hero_valeria_veyr': 0.88, 'hero_aldric_veyr': 0.92, 'hero_althea_cineris': 0.86}   # gamma of the avatars: small, the dark ones sank into their frames
 CARDS = {   # x, y, width, height: a low wide card shows all of the width, a high one all of the height round its middle (HeroCard.painting)
-    'hero_aldric_veyr': (415, 0, 760, 900),
-    'hero_hellfire_samurai': (640, 0, 760, 900),
-    'hero_althea_cineris': (388, 0, 523, 620),
-    'hero_valeria_veyr': (425, 0, 760, 900),
+    'hero_aldric_veyr': (428, 0, 760, 900),
+    'hero_hellfire_samurai': (646, 0, 760, 900),
+    'hero_althea_cineris': (466, 0, 700, 829),
+    'hero_valeria_veyr': (435, 0, 760, 900),
 }
 CARD = (608, 720)
-CARD_LIFT = {'hero_hellfire_samurai': 0.76, 'hero_valeria_veyr': 0.7, 'hero_aldric_veyr': 0.95, 'hero_althea_cineris': 0.95}
+CARD_LIFT = {'hero_hellfire_samurai': 0.92, 'hero_valeria_veyr': 0.92, 'hero_aldric_veyr': 0.95, 'hero_althea_cineris': 0.9}
 PICS = {
-    'hero_aldric_veyr': ((815, 224), (560, 15, 440), ((788, 204), (846, 222))),
-    'hero_hellfire_samurai': ((1040, 356), (775, 5, 490), ((1011, 335), (1078, 352))),
-    'hero_althea_cineris': ((643, 151), (485, 20, 280), ((625, 137), (661, 155))),
-    'hero_valeria_veyr': ((823, 297), (590, 30, 420), ((792, 280), (859, 287))),
-    'hero_valeria_veyr_dark': ((801, 299), None, ((770, 285), (836, 290))),
+    'hero_aldric_veyr': ((828, 190), (583, 0, 430), ((800, 170), (858, 189))),
+    'hero_hellfire_samurai': ((1047, 356), (782, 5, 490), ((1016, 335), (1086, 352))),
+    'hero_althea_cineris': ((816, 212), (610, 20, 400), ((791, 191), (844, 213))),
+    'hero_valeria_veyr': ((833, 255), (605, 0, 420), ((802, 236), (867, 246))),
+    'hero_valeria_veyr_dark': ((882, 300), None, ((845, 284), (922, 300))),
 }
 
 HEADS = {   # the pixel figure's head for the button that changes between the two looks (HeroArt): file beside hero_pictures, x, y; 24 cells

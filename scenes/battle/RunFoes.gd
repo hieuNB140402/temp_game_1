@@ -14,7 +14,7 @@ static func ahead(em: Node) -> Array[String]:
 		"ABYSS": for id: String in (em.get("abyss") as AbyssRun).peek(FLOORS): _add(out, id)
 		"SURVIVAL":
 			var c: Dictionary = SurvivalRun.cfg()
-			for id: Variant in (c.get("mains", []) as Array) + (c.get("bosses", []) as Array): _add(out, str(id))
+			for id: Variant in (c.get("mains", []) as Array) + ModeCatalog.bosses("SURVIVAL", c.get("bosses", []) as Array): _add(out, str(id))
 		"TREASURE": for id: String in (em.get("treasure") as TreasureRun).foes_ahead(): _add(out, id)
 	return out
 

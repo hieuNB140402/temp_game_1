@@ -1,7 +1,7 @@
 """The words of the defence in the game's own letters (the damage digits' hand: tall, thick and thin strokes, blade ends): PARRY and DODGE on their buttons (DefenseFace),
 PERFECT over the hero, gold for a parry and ice for a dodge (DefenseWord). One picture a word; a swept cut runs out of the last letter and under the word.
   python3 -I art_src/ui_numbers/make_words.py assets/sprites/ui/words [preview.png]
-The files: parry.png, dodge.png (buttons), perfect_parry.png (gold), perfect_dodge.png (ice), gain.png (+1 to +9, a cell each, set to the right: the energy icon follows)."""
+The files: parry.png, dodge.png (buttons), perfect_parry.png (gold), perfect_dodge.png (ice), gain.png (+1 to +9, a cell each, set to the right: the energy icon follows), loss.png (-1 to -9, energy a debuff takes)."""
 import os
 import sys
 import numpy as np
@@ -35,6 +35,8 @@ GOLD = [(30,14,10),(108,46,16),(172,92,26),(232,156,48),(252,208,104),(255,246,2
 ICE = [(10,16,32),(38,62,104),(70,112,156),(136,184,212),(204,232,242),(255,255,255)]   # the moon's own light, as on DODGE
 
 POWER = [(8,12,48),(26,40,132),(38,78,206),(82,150,250),(164,218,255),(255,255,255)]   # the energy icon's blue
+LOST = [(30,8,14),(86,16,30),(142,30,40),(206,66,58),(250,146,120),(255,232,214)]    # energy that is taken
+L['-'] = (15.0, [[(1.0,18.6,.8),(5.0,16.4,3.4),(10.0,16.8,3.6),(15.4,14.4,.8)]])
 for c, a in zip('0123456789+', (18, 13, 18, 17.5, 18, 17.5, 17.5, 16.5, 17.5, 18, 17.5)): L[c] = (a, G[c])
 
 
@@ -106,10 +108,11 @@ if __name__ == '__main__':
     ims = []
     for n, spec in WORDS.items():
         im = Image.fromarray(paint(*word(*spec[:4]), spec[4])); im.save(f'{sys.argv[1]}/{n}.png'); print(n, im.size); ims.append(im)
-    nine = [Image.fromarray(paint(*word(f'+{n}', .52, None), POWER)) for n in range(1, 10)]
-    w, h = max(i.width for i in nine), max(i.height for i in nine); im = Image.new('RGBA', (w*9, h))
-    for n, i in enumerate(nine): im.paste(i, (w*(n+1)-i.width, h-i.height))
-    im.save(f'{sys.argv[1]}/gain.png'); print('gain', im.size, 'cell', w, h); ims.append(im)
+    for name, sign, tone in (('gain', '+', POWER), ('loss', '-', LOST)):
+        nine = [Image.fromarray(paint(*word(f'{sign}{n}', .52, None), tone)) for n in range(1, 10)]
+        w, h = max(i.width for i in nine), max(i.height for i in nine); im = Image.new('RGBA', (w*9, h))
+        for n, i in enumerate(nine): im.paste(i, (w*(n+1)-i.width, h-i.height))
+        im.save(f'{sys.argv[1]}/{name}.png'); print(name, im.size, 'cell', w, h); ims.append(im)
     if len(sys.argv) > 2:
         z = 7; bg = Image.new('RGBA', (max(i.width for i in ims)*z + 20, sum(i.height*z + 14 for i in ims)), (58, 62, 68, 255)); y = 6
         for i in ims: b = i.resize((i.width*z, i.height*z), 0); bg.alpha_composite(b, (10, y)); y += b.height + 14

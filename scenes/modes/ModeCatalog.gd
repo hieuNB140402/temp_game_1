@@ -13,9 +13,35 @@ static func cfg() -> Dictionary: return _dm().call("get_modes_config") as Dictio
 ## A mode is open once its unlock stage is cleared (no entry: open).
 static func is_open(mode: String) -> bool:
 	var u: Dictionary = (cfg().get("unlocks", {}) as Dictionary).get(mode, {}) as Dictionary
-	if u.is_empty(): return true
-	var cleared: Dictionary = ((_sm().get("data") as Dictionary).get("progression", {}) as Dictionary).get("clearedStages", {}) as Dictionary
-	return bool(cleared.get(str(u.get("stage", "")), false))
+	return u.is_empty() or is_cleared(str(u.get("stage", "")))
+
+
+static func is_cleared(stage: String) -> bool:
+	return bool((((_sm().get("data") as Dictionary).get("progression", {}) as Dictionary).get("clearedStages", {}) as Dictionary).get(stage, false))
+
+
+## The last boss as a guest of the modes (data `guest`): once the player has cleared `after` he joins the bosses of each mode listed, with both of his forms and never
+## what comes after them (that is the campaign node's `becomes`). {enemyId, hp, atk (on the numbers the mode gives him), ...}, or {} while he stays away.
+static func guest(mode: String) -> Dictionary:
+	var g: Dictionary = cfg().get("guest", {}) as Dictionary
+	var m: Dictionary = (g.get("modes", {}) as Dictionary).get(mode, {}) as Dictionary
+	return m.merged({"enemyId": str(g["enemyId"])}) if not m.is_empty() and is_cleared(str(g.get("after", ""))) else {}
+
+
+## A mode's list of bosses, the guest last: whoever takes them in turn or draws one meets him too.
+static func bosses(mode: String, pool: Array) -> Array:
+	var g: Dictionary = guest(mode)
+	return pool if g.is_empty() else pool + [g["enemyId"]]
+
+
+## A mode's scales for its enemy `eid`, the guest's own multipliers in.
+static func guest_scales(mode: String, eid: String, sc: Dictionary) -> Dictionary:
+	var g: Dictionary = guest(mode)
+	if g.is_empty() or eid != str(g["enemyId"]): return sc
+	var out: Dictionary = sc.duplicate()
+	out["hpScale"] = snappedf(float(sc["hpScale"]) * float(g["hp"]), 0.01); out["atkScale"] = snappedf(float(sc["atkScale"]) * float(g["atk"]), 0.01)
+	out["statScale"] = snappedf(sqrt(float(out["hpScale"]) * float(out["atkScale"])), 0.01)
+	return out
 
 
 static func lock_label(mode: String) -> String:

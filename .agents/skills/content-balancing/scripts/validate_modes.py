@@ -49,6 +49,16 @@ def _num_in(v: Any, lo: float, hi: float) -> bool:
     return isinstance(v, (int, float)) and not isinstance(v, bool) and lo <= v <= hi
 
 
+def validate_guest(doc: Dict[str, Any], enemy_ids: set, errors: List[str]) -> None:
+    """`guest` (ModeCatalog.guest): the last boss among the modes' bosses once `after` is cleared, with his own multipliers in each mode."""
+    g = doc.get("guest", {})
+    if g.get("enemyId") not in enemy_ids or not re.fullmatch(r"\d+:\d+", str(g.get("after", ""))):
+        errors.append("[modes.guest] needs an enemy of enemies.json and the stage (\"5:5\") that brings him")
+    for m, v in g.get("modes", {}).items():
+        if m not in ("TRIAL", "ABYSS", "TREASURE", "BOSS_RUSH", "SURVIVAL") or not _num_in(v.get("hp"), 0.1, 10.0) or not _num_in(v.get("atk"), 0.1, 10.0):
+            errors.append(f"[modes.guest.{m}] must be a mode with bosses of its own, hp and atk in 0.1..10")
+
+
 def validate_rules(eff: Dict[str, Any], ctx: str, errors: List[str]) -> None:
     """The run-rule keys of one effect (mutator, Curse, Abyss rule): known, and in range."""
     for k, v in eff.items():
@@ -231,6 +241,7 @@ def validate_modes(root: Path, data_dir: Path, enemy_ids: set, stage_keys: set, 
     validate_treasure(doc, _icons(root), enemy_ids, stage_keys, equipment_ids(data_dir), errors)
     validate_bounty(doc, _icons(root), enemy_ids, errors)
     validate_bossrush(doc, _icons(root), enemy_ids, errors)
+    validate_guest(doc, enemy_ids, errors)
     validate_survival(doc, _icons(root), enemy_ids, data_dir, errors)
     ab = doc.get("abyss") or {}
     if not ab:

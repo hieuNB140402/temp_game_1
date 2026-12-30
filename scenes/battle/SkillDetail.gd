@@ -119,8 +119,12 @@ func _fill(sk: Dictionary, cost: int, fsm: BattleFSM, desc: String) -> void:
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 14)
 		vb.add_child(row)
-		row.add_child(_icon(str(e[0]), 48.0))
-		var t: RichTextLabel = SkillText.label(str(e[1]), 28, str(e[0]) != "energy")
+		var pics := HBoxContainer.new()
+		pics.add_theme_constant_override("separation", 6)
+		pics.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(pics)
+		for kind: String in e[0] as Array: pics.add_child(_icon(kind, 48.0 if (e[0] as Array).size() < 3 else 40.0))
+		var t: RichTextLabel = SkillText.label(str(e[1]), 28, not (e[0] as Array).has("energy"))
 		t.add_theme_color_override("default_color", UiTokens.TEXT)
 		t.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		row.add_child(t)

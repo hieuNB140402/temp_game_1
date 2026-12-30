@@ -3,7 +3,7 @@ extends Node
 ## The battle screen's side of VeyrathRend (Tử Trảo & Vĩ Gai). Its Bleed shows in PassiveHud's Bleed row (VeyrathRend.bleeds). Here:
 ##   on the hit: Bleed, a spurt off the chest and "BLEEDING -n A TURN"; Daze, gold stars circling the head and "DAZED"; the Bleed burst,
 ##   a blood spray, a cross flare, a shake and "BLEED BURST -n"; Armor Break, steel shards off the chest, a flare and "ARMOR BROKEN: DMG TAKEN +15%".
-##   as the hero's next turn starts (a beat after the last hit's calls): the stars again and "DAZED: -1 AP" ("DAZED: NO AP" when he had none).
+##   as the hero's next turn starts and the Daze takes its AP (StageTollHud): the stars again.
 ##   a chip row under the hero's feet (below the Bleed and Miasma rows): "DAZED -1 AP" from the hit through the turn it costs, and
 ##   "ARMOR +15% n" (enemy turns left) while Armor Break lasts.
 ## Attached by PassiveHud (it shows nothing until a hit carries these); a second attach only rebinds the FSM.
@@ -106,15 +106,13 @@ func _flare(col: Color, size: float, slant: float) -> void:
 	if host != null: VfxKit.flare(host, _chest(), col, size, 0.5, slant)
 
 
-func _on_passive(kind: String, value: int) -> void:
+func _on_passive(kind: String, _value: int) -> void:
 	if fsm == null or not kind.begins_with("rend_"): return
 	match kind:
 		"rend_bleed":
 			if _spurt != null: EnemyFxKit.fire(_spurt, _chest())
 		"rend_daze":
 			if _stars != null: _stars.pop(1.4)
-		"rend_daze_drain":   # a beat later: the last hit's own calls (the burst, Armor Break) read first
-			VfxKit.later(hud, 0.7, _drain_call.bind(value))
 		"rend_burst":
 			if _spray != null: EnemyFxKit.fire(_spray, _chest())
 			_flare(BLOOD, 170.0, 0.4)
@@ -124,8 +122,10 @@ func _on_passive(kind: String, value: int) -> void:
 			_flare(ARMOR_COL, 150.0, -0.3)
 
 
-func _drain_call(value: int) -> void:
-	if _stars != null: _stars.pop(1.2)
+## The Daze takes its AP (StageTollHud): the stars once more.
+static func stars(h: BattleHUD) -> void:
+	var v: VeyrathRendHud = h.get_node_or_null("VeyrathRendHud") as VeyrathRendHud
+	if v != null and v._stars != null: v._stars.pop(1.2)
 
 
 func _process(delta: float) -> void:

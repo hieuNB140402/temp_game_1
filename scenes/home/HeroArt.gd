@@ -7,7 +7,7 @@ const PAINT: String = "res://assets/sprites/paint/%s.png"      # not under ui/: 
 const HEAD: String = "res://assets/sprites/ui/heroes/%s_px.png"
 const GROUP: StringName = &"hero_art"
 const SWITCH: float = 100.0
-const FACE_X: Dictionary = {"hero_aldric_veyr": 0.52, "hero_hellfire_samurai": 0.65, "hero_althea_cineris": 0.52, "hero_valeria_veyr": 0.52}   # what stays in the middle where the sides are cut
+const FACE_X: Dictionary = {"hero_aldric_veyr": 0.53, "hero_hellfire_samurai": 0.66, "hero_althea_cineris": 0.53, "hero_valeria_veyr": 0.53}   # what stays in the middle where the sides are cut
 const EDGES: String = "shader_type canvas_item;
 uniform vec2 room; uniform vec3 fade;   // the sides, top, foot: points
 varying vec2 at;

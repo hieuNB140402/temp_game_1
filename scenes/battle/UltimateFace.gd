@@ -77,6 +77,7 @@ func _build(sk: Dictionary) -> void:
 	col.add_theme_constant_override("separation", -12)
 	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(col)
+	SkillPlate.marks(self, sk, Vector2(RIM + 4.0, RIM + 4.0))
 	var big := Label.new()
 	big.text = "EXECUTE"
 	UiTokens.style(big, "title", Color("ffe9a8"))

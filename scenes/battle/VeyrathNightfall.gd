@@ -73,5 +73,5 @@ static func on_turn_end(fsm: BattleFSM, was_player: bool) -> void:
 	if f.is_empty() or not bool(f.get("apDue", false)): return
 	f["apDue"] = false
 	var n: int = mini(int(f.get("ap", 1)), fsm.player_ap)
-	if n > 0: fsm._set_player_ap(fsm.player_ap - n)
+	if n > 0: fsm.toll.debuff(fsm, "FEAR", n, 0, func() -> void: fsm._set_player_ap(fsm.player_ap - n))
 	fsm._autoload("EventBus").emit_signal("enemy_passive", "nightfall_fear_ap", n)

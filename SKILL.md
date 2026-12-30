@@ -1,4 +1,4 @@
-# PROJECT SKILL & MASTER RULES: BLADE PULSE (GODOT 4 2D)
+# PROJECT SKILL & MASTER RULES: SUNLESS DUEL (GODOT 4 2D)
 
 ## 1. Project Identity & Tech Stack
 - **Engine:** Godot 4.x (GDScript, strict static typing enabled).

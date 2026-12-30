@@ -78,11 +78,11 @@ func _done() -> void:
 ## In the light over the hero, as on the splash; it goes dark with the scene.
 func _title() -> void:
 	_name = Label.new()
-	_name.text = "BLADE PULSE"
+	_name.text = "Sunless Duel"
 	_name.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	UiTokens.style(_name, "display", Color("fff0c8"))
-	_name.add_theme_font_size_override("font_size", int(minf(150.0, _root.size.x * 0.139)))
+	_name.add_theme_font_size_override("font_size", int(minf(168.0, _root.size.x * 0.156)))
 	_name.add_theme_color_override("font_outline_color", Color("2a1410"))
 	_name.add_theme_constant_override("outline_size", 22)
 	_name.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -91,6 +91,16 @@ func _title() -> void:
 	scene.move_child(_name, scene.stage.get_index() + 1)     # under the dark at the end
 	_name.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
 	_name.offset_top = _root.size.y * 0.3
+	var sub: Label = _name.duplicate() as Label   # the full name is "Sunless Duel: Parry RPG"
+	var px: int = _name.get_theme_font_size("font_size")
+	sub.text = "Parry RPG"
+	sub.add_theme_font_size_override("font_size", int(px * 0.45))
+	sub.add_theme_color_override("font_color", Color("ffcf8a"))
+	sub.add_theme_constant_override("outline_size", 14)
+	sub.modulate.a = 1.0
+	_name.add_child(sub)
+	sub.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	sub.offset_top = px * 1.1; sub.offset_bottom = px * 1.7
 	_name.create_tween().tween_property(_name, "modulate:a", 1.0, 1.6).set_trans(Tween.TRANS_SINE)
 
 

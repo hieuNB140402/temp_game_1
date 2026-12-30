@@ -19,6 +19,7 @@ const LEAST_SEC: float = 1.4     # it stands at least that long, so it is not a 
 var _picture: TextureRect
 var _ring: EclipseRing
 var _title: Label
+var _sub: Label
 var _bar: ProgressBar
 var _pct: Label
 var _shown: float = 0.0
@@ -38,17 +39,25 @@ func _ready() -> void:
 	_ring = EclipseRing.new(DISC)
 	add_child(_ring)
 	_title = Label.new()
-	_title.text = "BLADE PULSE"
+	_title.text = "Sunless Duel"
 	_title.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	UiTokens.style(_title, "display", Color("f6dfae"))
-	_title.add_theme_font_size_override("font_size", 168)
+	_title.add_theme_font_size_override("font_size", 188)
 	_title.add_theme_color_override("font_outline_color", Color("0a0508"))
 	_title.add_theme_constant_override("outline_size", 26)
 	_title.add_theme_color_override("font_shadow_color", Color("7a2410"))
 	_title.add_theme_constant_override("shadow_offset_y", 7)
 	_title.add_theme_constant_override("shadow_outline_size", 26)
 	add_child(_title)
+	_sub = _title.duplicate() as Label   # the full name is "Sunless Duel: Parry RPG"
+	_sub.text = "Parry RPG"
+	_sub.add_theme_font_size_override("font_size", 84)
+	_sub.add_theme_color_override("font_color", Color("e0a052"))
+	_sub.add_theme_constant_override("outline_size", 18)
+	_sub.add_theme_constant_override("shadow_outline_size", 14)
+	_sub.add_theme_constant_override("shadow_offset_y", 4)
+	add_child(_sub)
 	_bar = LoadBar.bar()
 	add_child(_bar)
 	_pct = LoadBar.percent()
@@ -66,6 +75,8 @@ func _place() -> void:
 	_ring.position = _picture.position + SUN * k - _ring.size * _ring.scale * 0.5
 	_title.size = Vector2(size.x, 200.0)
 	_title.position = Vector2(0.0, _picture.position.y + (SUN.y + DISC) * k + 84.0)
+	_sub.size = Vector2(size.x, 100.0)
+	_sub.position = _title.position + Vector2(0.0, 202.0)
 	LoadBar.place(self, _bar, _pct)
 
 

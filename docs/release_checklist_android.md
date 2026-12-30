@@ -1,4 +1,4 @@
-# Checklist phát hành Android: Blade Pulse
+# Checklist phát hành Android: Sunless Duel
 
 Cập nhật lần cuối: 2026-12-17, theo tình trạng thật của project (preset, code, test, bot trên Pixel 3). Khung lấy ý từ
 `/release-checklist` của Donchitos/Claude-Code-Game-Studios (MIT); phần Android và nội dung từng mục là của project này.
@@ -47,7 +47,7 @@ Các mục chặn phát hành:
 
 | Mục | Trạng thái | Ghi chú | Ai làm |
 |---|---|---|---|
-| Thay hết asset tạm | CHƯA | 48 âm thanh của samurai là âm tổng hợp tạm. App icon là `app_icon.png` (và bản 192), các ô launcher icon trong preset để trống. Splash là logo Godot mặc định. | Bạn (âm thanh) / Claude |
+| Thay hết asset tạm | CHƯA | 48 âm thanh của samurai là âm tổng hợp tạm. App icon là logo 3B do chủ game chọn, đủ ba lớp adaptive (Task 20.238). Splash là logo Godot mặc định. | Bạn (âm thanh) / Claude |
 | Credit trong game | CHƯA | Font (giấy phép OFL) và pixelfx (MIT) mới ghi trong README và `CREDITS.txt`; file `.txt` không được đóng vào APK. Cần một màn Credits trong game. | Claude |
 | Soát chữ hiển thị | CẦN KIỂM | UI tiếng Anh, tên chiêu tiếng Việt. Chuỗi đang viết thẳng trong code, chưa sẵn sàng để dịch. | Bạn / Claude |
 | Mix âm thanh | CHƯA | Chờ âm thanh thật. | Bạn |

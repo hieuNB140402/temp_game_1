@@ -123,15 +123,18 @@ static func apply_break_damage(
 
 static func tick_status_list(statuses: Array[Dictionary]) -> Dictionary:
 	var total_dot: int = 0
+	var by: Dictionary = {}   # status type -> what it takes now
 	var kept: Array[Dictionary] = []
 	for eff: Dictionary in statuses:
-		total_dot += maxi(0, int(eff.get("damagePerTurn", 0)))
+		var dot: int = maxi(0, int(eff.get("damagePerTurn", 0)))
+		total_dot += dot
+		if dot > 0: by[str(eff.get("type", ""))] = int(by.get(str(eff.get("type", "")), 0)) + dot
 		var dur: int = int(eff.get("duration", 1)) - 1
 		if dur > 0:
 			var next_eff: Dictionary = eff.duplicate()
 			next_eff["duration"] = dur
 			kept.append(next_eff)
-	return {"dot": total_dot, "remaining": kept}
+	return {"dot": total_dot, "by": by, "remaining": kept}
 
 
 static func consume_status_burst(statuses: Array, st_type: String, mult: float) -> Dictionary:

@@ -1,4 +1,4 @@
-# EXECUTION PLAN: BLADE PULSE (GODOT 4 2D MVP)
+# EXECUTION PLAN: SUNLESS DUEL (ONCE BLADE PULSE) (GODOT 4 2D MVP)
 
 ## AGENT EXECUTION PROTOCOL (MANDATORY)
 1. **Sequential Execution:** Execute tasks strictly in order (Phase 0 -> Phase 6). Do NOT skip phases or combine multiple tasks into one giant commit.
@@ -1974,4 +1974,50 @@
   - Owner: "Tại màn trial modes, bug: Nút more không bấm được, nếu có bấm thì nhận sự kiện chuyển tới màn sau". Inside a list every button passes its press on so that the list can swipe (`_let_swipes_through`), and the poster under the dots is a button too: one touch pressed both, the mode's page covered the rules (Survival and the Abyss even began a run).
   - `UiRouter._alone`: a button that lies on another button takes the touch alone, in the whole game; the list still swipes from there.
   - DoD: new `test_more_button` (real touches, six modes shut and open, three spots of the dots each, the poster itself, a swipe from the dots): 38 failures before, 0 now; 36 runs of the screen, touch and mode suites 0 failures. Not tried on a phone.
+
+- [x] **Task 20.237: The game is called Sunless Duel** DONE 2026-12-29
+  - Owner: "Trước khi chốt, tôi muốn bạn đặt lại tên cho game sao cho gắn gọn, toát lên được context của game"; chosen from four names: Sunless Duel. No game of that name on the App Store or Google Play (US); Steam and trademarks not checked.
+  - The splash (188 px) and the ending (0.156 of the width) write "Sunless Duel" in small letters: in the gothic capitals the L reads as a C. The app names of the three presets and `config/name` follow; the package id `com.bladepulse.darkrpg` stays, so an installed game keeps its save.
+  - `user://` follows `config/name`: the desktop save was copied into the new folder, the old one is untouched.
+  - DoD: splash seen on 9:16 and on a wide screen, the ending with Aldric; `test_ending` 199, `test_boot` 94, `test_tutorial_flow` 92, no failure. Not tried on a phone.
+
+- [x] **Task 20.238: The icon is Aldric in the dead sun** DONE 2026-12-29
+  - Owner, after several sets of logos: first "Giữ 3A. Và làm thêm 2 logo dự phòng nữa", then "3B" (the whole helm). `app_icon.png`, `app_icon_192.png` and the three Android layers (`app_icon_fg`, `_bg`, `_mono`) are the mark 3B, drawn by `art_src/app_icon/` (README there); the two older icon scripts no longer write the app's picture.
+  - DoD: a debug APK exported from a copy carries the name Sunless Duel and the new layers, seen under a round, a squircle and a rounded mask. Not seen on a phone.
+
+- [x] **Task 20.239: Every effect of a skill has its icon** DONE 2026-12-30
+  - Owner: "Kiểm tra, sửa và bổ xung các icon biểu thị cho chiêu thức... tại tất cả các skill của nhân vật (Hiện tại có hiện tượng có hiệu ứng skill nhưng không có icon biểu thị)". The button showed two icons at most and each line of the card only the first word it found, so that effects were missing or wrong (Flesh-Splitting Point wore Armor Break and not Bleed).
+  - `skills.json`: `icons` (what the skill brings) and `iconsWith` (what makes it stronger or what it spends) for every skill, basic attack and ultimate of the four heroes. On the button and on EXECUTE the first row is large, the second small; the skill screen has them under the numbers; a line of the hold card wears every icon it names.
+  - 15 `info` lines told less than the skill does (Armor Break of Heavenfire Descent, the shield of Bastion Verdict, +2 AP of Hellrend...): completed in five languages. No number of the game changed. Four new icons: `pierce`, `cleanse`, `extra`, `crit` (`art_src/ui_icons/make_effects.py`).
+  - DoD: `test_battle_read` 1267 holds the icons to the real effects in the data (an icon taken out makes it fail); the suites of the fight, the heroes and the skill screen; layout in vi, en, de on six shapes, 0 failures. Approved on pictures (`build/demo/icon_chieu/`). Not seen on a phone.
+
+- [x] **Task 20.240: A large amount no longer runs under its frame** DONE 2026-12-30
+  - Owner: "có hiện tượng nếu tài nguyên nhiều sẽ gây đầy ô hiển thị tài nguyên -> text tài nguyên bị che". The chips of the top bar (`CurrencyChip`: Home, the four screens, the dialogs) cut a number that did not fit: 14.4K touched the "+", 88.8M lost its M.
+  - The number is 36 px instead of 40, the picture and the "+" stand 16 px from the edge instead of 20, and the chip asks for the room its number needs instead of cutting it. The skill screen's wallet follows.
+  - DoD: `test_amounts` holds the bar at 1080 with the widest numbers and the Torch clock running (the old chip fails it); every screen of Home, HERO, MODES, ARCHIVE and SHOP with 88.8M of everything in vi and en, the fights and modes in vi before the change: nothing else cut. `test_home`, `test_shop`, `test_harvest`, `test_torches`, layout on 1:1, 16:9 and 21:9: 0 failures. Pictures: `tools/rig/chip_shot.gd`, `build/demo/o_tai_nguyen/`. Not seen on a phone.
+
+- [x] **Task 20.241: The full name is Sunless Duel: Parry RPG** DONE 2026-12-30
+  - Owner: "Đổi tên game thành: Sunless Duel: Parry RPG". The splash and the ending keep "Sunless Duel" large with "Parry RPG" as a small gold line under it (approved on `build/demo/ten_day_du/`). The label under the icon is the full name in "Android" and "Android Debug" (the owner's choice, though many launchers cut it after some 12 letters); the store title is the same in both languages.
+  - Not changed: `config/name` (the save folder on a computer), the package id, the "Android Autoplay" label. The feature picture has the second line too (`build/store/feature/`, `feature_sub.py`). Picture: `tools/rig/name_shot.gd`.
+  - DoD: splash on 9:16, 9:20 and 3:4, the ending with Aldric; `test_boot` 94, `test_ending` 199, `test_tutorial_flow` 92, no failure; a debug APK carries the label. Not seen on a phone.
+
+- [x] **Task 20.242: What an enemy left on the hero takes its share apart from the attack** DONE 2026-12-30
+  - Owner: "Các hiệu ứng bất lợi mà địch gây ra, hãy thể hiện rõ ràng thay vì trừ ngay khi lượt kẻ địch kết thúc". Bleed went in the very frame the last blow was over, Daze and Fear took their AP even before.
+  - `StageToll` (Task 20.214) now holds these too (`toll.debuff`): on the hero's turn, both home, 0.4 s of quiet, each shows a tag with its picture and name and an effect of its own, and takes its HP or AP at 0.62 s of it: Daze (stars, the energy in his chest cracks), Fear (strips of darkness clench round him, the energy breaks), Bleed (three cuts open again and pour). "-1" in red beside the energy icon (`EnergyGain.lose`, `loss.png`). Then the turn's own effects (heals), then the rules of the place.
+  - No amount changed, the order of taking and healing is the old one; without a screen all is paid at once. One debuff makes a turn no longer; each one more adds 1.05 s, so that a number is read under its own name. A Bleed may still kill: the revive comes at once.
+  - Art: `art_src/rules/debuffs.py`, `make_words.py`; sounds are recordings the game already had (`debuff_*`).
+  - DoD: `test_stage_toll` 61 (15 new: order, amounts, no AP left, a Bleed that kills, the same with and without a screen), `test_fight_flow` 219 (its check allows the plate to glide over a debuff), the suites of passives, mechanics, Malvok, Vaelor, Nightfall, Survival, audio, layout, and a bot clean. Films: `LEAVE=BLEED,DAZE,FEAR tools/rig/toll_shot.gd`, `build/demo/debuff_toll/`. Not tried on a phone.
+  - Found before the commit: in practice (ARCHIVE) Malvok's and Vaelor's debuffs brought up YOUR TURN, though the hero has no turn there; `PracticeCoach` now sets `toll.watched` to false (`test_archive_more` 377, 0 failures).
+
+- [x] **Task 20.243: Syzareth in the modes, with two of his three rounds** DONE 2026-12-30
+  - Owner: "Cho boss cuối syzareth cho gặp nhiều hơn ở các chế độ nhưng chỉ có 2/3 hiệp". Once 5-5 is cleared (approved) he joins the modes' bosses in his black and his twin form; the king stays the campaign's (`becomes` of the 5-5 node).
+  - Where: Boss Rush, its finale every run (for Veyrath); Trial floor 10 every second week, never under Parry Only; Abyss floors 20, 40, 60...; Arena waves 10, 20...; Treasure tier 3, about every second map; the Hard Bounty on 50% of the days (was 34%).
+  - Data `modes.json` `guest`: his HP | attack on the numbers each mode gives him: Trial 1.6 | 2.2, Abyss 1.3 | 1.1, Treasure 3 | 4, Boss Rush 0.75 | 0.75, Arena 0.6 | 0.6. From `tools/sim/guest_sim.gd` (four heroes, gear of 5-5), approved; rewards unchanged. For a casual hand Abyss 60 is won 46% (Veyrath 60%), and 19% end by the Arena's wave 10 (10%).
+  - DoD: new `test_guest_boss` (where he stands before and after 5-5, met twice in one Arena run he begins in his first form, no king), 26 runs of the mode suites 0 failures, data validation 0 errors. Pictures: `build/demo/syzareth_che_do/`. Not seen on a phone.
+
+- [x] **Task 20.244: New paintings of all four heroes** DONE 2026-12-30
+  - Owner: "Thay đổi toàn bộ ảnh của nhân vật" (five new pictures, flatter and cleaner; the same poses, Valeria's Corrupted form too). They replace the old ones in `art_src/hero_pictures/source/` (git keeps those) and everywhere a painting shows: Home, HERO, the list of heroes, Shop, trial board, unlock, avatars, the face in the slash.
+  - New eyes, middles and cuts in `make.py`, its tables in `UltimateCut.gd`; Althea's and the Corrupted form's faces are larger in the new pictures, so their `LOOK` zoom is 1.5 and 1.47. The new ones are brighter: the gammas are near 0.9.
+  - DoD: 19 runs of the screen suites 0 failures (`test_ultimate_cut`, `test_hero_unlock` for each hero, `test_layout` on three shapes...), the pictures take 1 MB less. Approved on `build/demo/anh_nhan_vat_moi/`. Not seen on a phone.
+
 

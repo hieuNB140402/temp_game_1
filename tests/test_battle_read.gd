@@ -56,6 +56,7 @@ func _initialize() -> void:
 	var sm: Node = root.get_node("SaveManager")
 	sm.save_path = "user://test_battle_read.dat"
 	sm.reset_save()
+	every_effect_has_its_icon()
 	_estimates()
 	_book()
 	_names()
@@ -93,8 +94,71 @@ func _estimates() -> void:
 				chk("%s (%s): the card says %d, the hit does %d" % [sid, "dressed" if dressed else "bare", int(est.get("total", 0)), told[0]], int(est.get("total", 0)) == maxi(0, told[0]))
 				chk("%s: art and small art" % sid, SkillTreeArt.picture(sid, false) != null and SkillTreeArt.picture(sid, true) != null)
 				if sid == "sk_aldric_ram": chk("Shield Ram's AP wears the energy icon", SkillFacts.badges(sk) == (["energy"] as Array[String]))
-				for e: Array in SkillFacts.effects(sk): chk("%s: icon %s" % [sid, e[0]], StatusBook.icon(str(e[0])) != null)
+				for e: Array in SkillFacts.effects(sk):
+					for kind: String in e[0] as Array: chk("%s: icon %s" % [sid, kind], StatusBook.icon(kind) != null)
 				if sid != str(data["basicAttackId"]): chk("%s: at least one effect or a hit count" % sid, not SkillFacts.effects(sk).is_empty() or not est.is_empty())
+
+
+## Every effect in a skill's data has its icon in "icons" (what it brings) or "iconsWith" (what makes it stronger or what it spends), nothing else is there, and
+## the lines of its info name the same ones: field of the data -> [icons it brings, icons it feeds on].
+const FIELDS: Dictionary = {
+	"engrave": ["karma_fire"], "blast": ["", "karma_fire"], "perStackMult": ["", "karma_fire"], "stackMult": ["", "karma_fire"], "absorb": ["heal", "karma_fire"], "body": ["flame_body karma_fire"], "shield": ["fire_shield parry_up"],
+	"mark@KARMA": ["mark"], "realm": ["realm"], "brittle": ["armor_break"], "refundAp": ["energy"], "apGain": ["energy"], "cleanse": ["cleanse"], "forceCrit": ["crit", "counter"], "extraAction": ["extra"], "autoMark": ["mark"], "ignoreDef": ["pierce"],
+	"armorBreak": ["armor_break"], "bleed": ["bleed"], "bleedIfArmorBreak": ["bleed", "armor_break"], "refreshBleed": ["break", "bleed"], "breakIfBleed": ["break", "bleed"], "breakIfWeak": ["break", "weaken"], "breakPctIfDebuffs": ["break"], "weak": ["weaken"],
+	"weakIfShield": ["weaken", "shield"], "atkUp": ["atk_up"], "atkUpMult": ["", "atk_up"], "counter": ["counter"], "shieldPct": ["shield"], "shieldPctIfParried": ["shield"], "shieldToDamage": ["", "shield"], "detonateBleed": ["", "bleed"], "dmgIfArmorBreak": ["", "armor_break"],
+	"dmgIfAtkUp": ["", "atk_up"], "dmgIfBleed": ["", "bleed"], "ignoreDefIfArmorBreak": ["", "armor_break"], "apIfDebuffed": ["energy", "armor_break weaken"], "apIfWeak": ["energy", "weaken"], "apOnBreak": ["energy"], "apOnHit": ["energy"], "apPerDefBuff": ["energy", "shield counter"],
+	"mark@CRIMSON": ["crimson_mark"], "markIfParried": ["crimson_mark"], "breakIfParried": ["break"], "breakIfMarks": ["break", "crimson_mark"], "breakPctIfMarks": ["break", "crimson_mark"], "dmgPerMark": ["", "crimson_mark"], "apIfMarked": ["energy", "crimson_mark"],
+	"spendIgnoreDef": ["pierce break", "crimson_mark"], "spendMarks": ["heal", "crimson_mark"], "awaken": ["corrupted atk_up heal"], "hexburn": ["hexburn"], "refreshHexburn": ["hexburn"], "detonateHexburn": ["", "hexburn"], "dmgIfHexburn": ["hexburn"], "moonwick": ["moonwick"],
+	"spendMoonwick": ["", "moonwick"], "moonmark": ["moonmark"], "enfeeble": ["enfeeble"], "fracture": ["fracture"], "renewCurses": ["enfeeble fracture"], "ward": ["ward"], "ironVeil": ["iron_veil"], "mirror": ["spellmirror"], "astralMight": ["astral_might"]}
+const PLAIN: Array[String] = ["dmgPerDebuff", "lostHpMult", "healPctPerAbsorb", "shieldTurns", "apGainIn", "when", "mult", "costTo", "ignoreShield", "awakenK", "blastK", "markK", "bodyK"]   # numbers of an effect named above, or plain damage
+
+
+func every_effect_has_its_icon() -> void:
+	for h: String in HEROES:
+		var list: Array = ((root.get_node("SkillTreeManager").call("get_tree_def", h) as Dictionary)["nodes"] as Array).map(func(n: Dictionary) -> String: return str(n["skillId"]))
+		var hd: Dictionary = root.get_node("DataManager").call("get_hero", h)
+		list.append_array([str(hd["basicAttackId"]), str((hd.get("mechanicConfig", {}) as Dictionary).get("executionId", hd.get("executionId", "")))])
+		for sid: String in list:
+			var sk: Dictionary = root.get_node("DataManager").call("get_skill", sid)
+			chk("%s is a skill" % sid, not sk.is_empty())
+			var want: Array = [[], []]
+			for mech: String in ["karma", "bastion", "warden", "crimson"]:
+				var d: Dictionary = (sk.get(mech, {}) as Dictionary).duplicate()
+				for b: Variant in d.get("bonus", []) as Array: d.merge(b as Dictionary)
+				d.erase("bonus")
+				if d.has("stanceTo"): want[0].append(str(d["stanceTo"]).to_lower()); d.erase("stanceTo")
+				if d.has("detonateMark"):
+					var dm: Array = d["detonateMark"] as Array
+					want[1].append("moonmark"); want[0].append("break"); d.erase("detonateMark")
+					if int(dm[2]) > 0: want[0].append("energy")
+				if d.has("spendAll"):
+					want[1].append("crimson_mark")
+					if int((d["spendAll"] as Array)[1]) > 0: want[0].append("break")
+					d.erase("spendAll")
+				if d.has("heal"):
+					want[0].append("heal")
+					if int((d["heal"] as Array)[2]) > 0: want[1].append("moonwick"); want[0].append("ward")
+					d.erase("heal")
+				for k: String in d:
+					var f: String = k if not k == "mark" else "mark@" + mech.to_upper()
+					if PLAIN.has(f): continue
+					chk("%s: the test knows %s" % [sid, f], FIELDS.has(f))
+					var row: Array = FIELDS.get(f, [""]) as Array
+					for side: int in row.size():
+						for kind: String in str(row[side]).split(" ", false): want[side].append(kind)
+			if sk.has("lifestealRatio"): want[0].append("lifesteal")
+			if sid == "sk_valeria_breaker": want[0].append("break")   # its whole point, a plain number in the data
+			var brings: Array[String] = SkillFacts.badges(sk)
+			var feeds: Array[String] = SkillFacts.badges(sk, true)
+			for kind: String in want[0]: chk("%s brings %s: its icon is there" % [sid, kind], brings.has(kind))
+			for kind: String in want[1]: chk("%s lives on %s: its icon is there" % [sid, kind], brings.has(kind) or feeds.has(kind))
+			for kind: String in brings + feeds:
+				chk("%s: %s is in its data" % [sid, kind], (want[0] as Array).has(kind) or (want[1] as Array).has(kind)); chk("%s: picture %s" % [sid, kind], StatusBook.icon(kind) != null)
+			for kind: String in feeds: chk("%s: %s once only" % [sid, kind], not brings.has(kind))
+			chk("%s: four icons a row at most" % sid, brings.size() <= 4 and feeds.size() <= 4)
+			var told: Array[String] = []
+			for e: Array in SkillFacts.effects(sk): told.append_array(e[0] as Array)
+			for kind: String in brings + feeds: chk("%s: a line of its card tells of %s" % [sid, kind], told.has(kind))
 
 
 func _kinds(rows: Array[Dictionary]) -> Array: return rows.map(func(r: Dictionary) -> String: return str(r["kind"]))

@@ -40,10 +40,7 @@ static func card(sk: Dictionary) -> Button:
 		nm.size = Vector2(row.size.x - 12.0, row.size.y - nm.position.y - 4.0)
 		nm.add_theme_font_size_override("font_size", UiKit.near_px(UiTokens.bold_font(), nm.tr(nm.text), nm.size.x - 44.0, 28, 24)))   # a long name keeps off the frame
 	row.add_child(nm)
-	var x: float = 6.0
-	for kind: String in SkillFacts.badges(sk):
-		row.add_child(_badge(kind, Vector2(x, 6.0)))
-		x += 50.0
+	marks(row, sk, Vector2(6.0, 6.0))
 	var chip: PanelContainer = _cost()
 	chip.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
 	chip.grow_horizontal = Control.GROW_DIRECTION_BEGIN
@@ -68,11 +65,20 @@ static func bar(sk: Dictionary) -> Button:
 	var nm: Label = _name(sk, 34)
 	UiTokens.style(nm, "title", NAME)
 	nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	btn.resized.connect(func() -> void:   # beside EXECUTE there is no room for the picture
+	var pics := HBoxContainer.new()
+	pics.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	btn.resized.connect(func() -> void:   # beside EXECUTE there is no room for the picture and the icons
 		tile.visible = btn.size.x > 600.0
+		pics.visible = tile.visible and pics.get_child_count() > 0
 		nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT if tile.visible else HORIZONTAL_ALIGNMENT_CENTER
 		nm.add_theme_font_size_override("font_size", ALONE if tile.visible else BESIDE[0 if btn.size.x > 420.0 else 1]))
 	row.add_child(nm)
+	for kind: String in SkillFacts.badges(sk):
+		var b: Control = _badge(kind, Vector2.ZERO, 46.0)
+		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		pics.add_child(b)
+	row.add_child(pics)
+	pics.visible = pics.get_child_count() > 0
 	var chip: PanelContainer = _cost()
 	chip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(chip)
@@ -141,14 +147,24 @@ static func _tile(sk: Dictionary, wide: bool) -> Control:
 	return box
 
 
+## The icons of a skill from `at` on: what it brings in a row, and under it, smaller, what makes it stronger or what it spends.
+static func marks(into: Control, sk: Dictionary, at: Vector2) -> void:
+	var y: float = at.y
+	for with: bool in [false, true]:
+		var px: float = 34.0 if with else 46.0
+		var kinds: Array[String] = SkillFacts.badges(sk, with)
+		for i: int in kinds.size(): into.add_child(_badge(kinds[i], Vector2(at.x + float(i) * (px + 4.0), y), px))
+		if not kinds.is_empty(): y += px + 4.0
+
+
 ## An effect's icon on ink: the pictures are busy.
-static func _badge(kind: String, at: Vector2) -> Control:
+static func _badge(kind: String, at: Vector2, px: float) -> Control:
 	var plate := ColorRect.new()
 	plate.color = Color("17131ae0")
-	plate.position = at; plate.size = Vector2(46.0, 46.0)
+	plate.position = at; plate.size = Vector2(px, px); plate.custom_minimum_size = plate.size
 	plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var ic: TextureRect = SkillDetail._icon(kind, 40.0)
-	ic.position = Vector2(3.0, 3.0); ic.size = Vector2(40.0, 40.0)
+	var ic: TextureRect = SkillDetail._icon(kind, px - 6.0)
+	ic.position = Vector2(3.0, 3.0); ic.size = Vector2(px - 6.0, px - 6.0)
 	plate.add_child(ic)
 	return plate
 

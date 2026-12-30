@@ -162,13 +162,14 @@ static func ref_stage(t: int) -> String:
 static func scales(t: int, role: String, eid: String = "") -> Dictionary:
 	var mm: Variant = tier_def(t).get("scaleMult", 1.0)   # a number for every role, or one a role
 	var m: float = float((mm as Dictionary).get(role, 1.0)) if typeof(mm) == TYPE_DICTIONARY else float(mm)
-	return ModeScale.times(ModeScale.node_at(role, eid, ModeScale.stage_index(ref_stage(t))), m)
+	return ModeCatalog.guest_scales("TREASURE", eid, ModeScale.times(ModeScale.node_at(role, eid, ModeScale.stage_index(ref_stage(t))), m))
 
 
 ## What BattleFSM fights on a battle node: an enemy from the tier's pool for its role, the tier's scale and shields.
 func battle_cfg(nd: Dictionary) -> Dictionary:
 	var role: String = str(ROLE.get(str(nd["type"]), "NORMAL"))
 	var pool: Array = (tdef().get("pools", {}) as Dictionary).get(role, ["enemy_gargoyle"]) as Array
+	if role == "BOSS" and (ModeCatalog.guest("TREASURE").get("tiers", []) as Array).has(float(tier())): pool = ModeCatalog.bosses("TREASURE", pool)
 	var eid: String = str(pool[die(str(nd["id"]), "enemy").randi_range(0, pool.size() - 1)])
 	var sc: Dictionary = scales(tier(), role, eid)
 	return {"type": "BATTLE", "role": role, "enemyId": eid, "statScale": sc["statScale"], "hpScale": sc["hpScale"], "atkScale": sc["atkScale"],

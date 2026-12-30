@@ -54,6 +54,20 @@ paid; a missing key is 1.0). Keys, Hell Ember, Relics and gear are untouched. Se
 - A fight that stops on its own (a broken bounty) calls `TurnPlate.stop()`: no plate and no skills until the next `BATTLE_INIT`.
 - Cursed Rush: the call only names its Curses; their icons sit under the hero's HP bar (`StatusBook.hero`).
 
+
+**The last boss as a guest (Task 20.243, 2026-12-30, data `guest`).** Once the player has cleared `after` (5-5), Syzareth joins the bosses of the modes listed, in both of his forms and never followed by the king, who belongs to the campaign node (`becomes`).
+`ModeCatalog.guest(mode)` says whether he is there, `bosses(mode, pool)` adds him at the end of a mode's list, `guest_scales` puts his own `hp` and `atk` on the numbers the mode gives him.
+
+| Mode | Where he stands | HP, attack |
+|---|---|---|
+| Boss Rush | the finale of every run, for Veyrath | x0.75, x0.75 |
+| Trial Tower | floor 10, every second week, never with Parry Only (`without`) | x1.6, x2.2 |
+| Endless Abyss | floors 20, 40, 60... | x1.3, x1.1 |
+| Survival Arena | waves 10, 20... | x0.6, x0.6 |
+| Treasure Hunt | the keeper of tier 3 (`tiers`), about every second map | x3, x4 |
+
+The Bounty has him by its own list (`late`). Numbers: `tools/sim/guest_sim.gd`; test: `tests/test_guest_boss.gd`.
+
 ## 2. Run rules (`RunRules.gd`)
 
 | Key | Range | Effect |
@@ -268,6 +282,7 @@ the boss. A trap node costs a strong player 0-1% HP, an average one 2-8%, a weak
   Wrathful (Wrath of the Deep), the Unyielding (Iron Hide), of Echoes (Void Whispers), the Cinderborn (Burning Floor), each a
   Curse's rule, or the Warded (`shieldBonus` 2 more shield layers). The trait gives the target an epithet and a `tint`.
 - **The late targets** (`late`, a list; approved 2026-12-24 and, for Azkarn, 2026-12-25). One roll a day from the day key, each owns its own `chance` of it, so never two on a day. Azkarn: a quarter of the days, after 4-5, at 85% of his strength there, the same `without` (spec 11, 7b, has his figures). Syzareth takes the Hard target's place on about a third of the days (`chance`, drawn from the day key), for a player who has cleared 5-5 (`after`). He has 75% of his 5-5 strength (`statScale`)
+  Syzareth's share of the days is 50% since Task 20.243 (it was 34%).
   and never gets Dodge Only, Parry Only, Swift Hunt or Untouched (`without`: some of his blows have one answer, and the fight is long). The other targets and the rewards do not change. `tools/sim/bounty_late_sim.gd`, geared, 80 days: at sigma 130
   Aldric wins 58% and claims 36%, the Samurai 69 / 39% (the usual Hard: 70 / 23% and 77 / 30%); at sigma 90 100% and 54 to 58%.
 - **Conditions** (`conditions[]`, each with `tiers` it may appear in and optional `excludes`): Swift Hunt (win within N of your

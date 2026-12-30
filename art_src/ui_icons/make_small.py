@@ -46,9 +46,5 @@ for path in sorted(glob.glob(SRC + "/*.png")):
         im.save(UI + "status/%s.png" % name, optimize=True)
     elif n <= 69:
         im.save(UI + name + ".png", optimize=True)
-    else:
-        art = im.crop(im.getbbox())
-        for side, file in ((512, "app_icon.png"), (192, "app_icon_192.png")):
-            big = art.resize((art.width * 24, art.height * 24), Image.NEAREST).convert("RGBa").resize((side, side), Image.BOX).convert("RGBA")
-            big.save(APP + file, optimize=True)
+    # the picture of the app is no longer drawn here: art_src/app_icon (Task 20.238)
 atlas.save(UI + "home_icons.png", optimize=True)

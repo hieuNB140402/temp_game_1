@@ -1,8 +1,12 @@
-# Việc chưa làm: Blade Pulse
+# Việc chưa làm: Sunless Duel
 
 Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đến 15.7, 16.1, 16.2 đang làm). Việc phát hành chi tiết nằm ở
 `docs/release_checklist_android.md`. Ở đây chỉ gom những việc còn dở, theo thứ tự nên làm.
 
+- [ ] Trên điện thoại (Task 20.244): xem ảnh mới của bốn nhân vật ở Trang chủ, danh sách nhân vật và vết chém tuyệt kỹ: màu, độ sáng, độ nét.
+- [ ] Trên điện thoại (Task 20.243): sau khi qua 5-5, gặp Syzareth ở Dồn Boss và các chế độ: có khựng lúc hắn đổi dạng không, bộ nhớ và độ khó ra sao.
+- [ ] Trên điện thoại (Task 20.241): tên "Sunless Duel: Parry RPG" dưới icon hiện ra sao, có bị cắt xấu không; nếu xấu thì đổi nhãn về "Sunless Duel".
+- [ ] Trên điện thoại (Task 20.239): icon hiệu ứng trên nút chiêu có đủ rõ không, nhất là hàng icon nhỏ.
 - [ ] Trên điện thoại (Task 20.236): ở màn chọn chế độ, nút ba chấm chỉ mở luật chơi, không vào chế độ; vuốt từ nút đó trang vẫn cuộn.
 - [ ] Trên điện thoại (Task 20.235): chơi Vực Thẳm vài tầng xem quái tầng sau còn nháy lên trước khi xuất hiện không.
 - [ ] Trên điện thoại (Task 20.232): mở rương ×1 và ×10 ở Cửa hàng: lần mở đầu có khựng không, có giữ 60 khung/giây lúc ánh sáng phủ kín màn không, nghe tiếng trên loa điện thoại.
@@ -21,6 +25,7 @@ Cập nhật: 2026-12-24. Phần đã làm nằm trong `PLAN.md` (Task 15.1 đ�
 - [ ] Trên máy tính bảng: bảng ĐUỐC mở trên màn chiến thắng (Task 20.225) không còn bị hàng cấp đè lên.
 - [ ] Trên điện thoại: U Minh Bộ của Samurai (Task 20.228) trừ HP cả khi địch không có Nghiệp Hỏa.
 - [ ] Trên điện thoại: chạm đúp và chạm hai ngón ở Trang chủ, Hero, Cửa hàng, Thư khố (Task 20.216): không còn mở hai màn; xem 0,3 giây nghỉ sau khi đổi màn có thấy chậm tay không.
+- [ ] Trên điện thoại: đánh Malvok, Vaelor, Veyrath (Task 20.242): Chảy máu, Choáng váng, Sợ hãi có dễ hiểu không, tiếng có hợp không, dồn nhiều cái có bị lâu không.
 - [ ] Trên điện thoại: đánh vài lượt ở chương 2 và chương 5 (Task 20.214): khoảng nghỉ trước khi màn trừ HP có vừa không, hoạt ảnh khí độc và lửa đen có dễ hiểu không, tiếng có nghe rõ không.
 - [ ] Chơi thật vài ngày với giá nâng cấp kỹ năng mới (Task 20.212): Vàng có đủ cho cả trang bị lẫn kỹ năng không, cấp 4 và 5 có bị nản không. Số ngày hiện chỉ từ mô phỏng.
 - [ ] Trên điện thoại: cài bản đã giảm dung lượng (Task 20.209), đánh vài trận với cả bốn hero: hiệu ứng có hiện đủ không, mở game có chậm hơn không.

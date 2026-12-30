@@ -12,6 +12,7 @@ extends RefCounted
 const LOOT: Array[String] = ["gold", "upgradeStones", "gems", "goldenKeys"]
 
 static var _cache_week: int = -100000
+static var _cache_guest: bool = false
 static var _cache: Array[Dictionary] = []
 
 
@@ -62,7 +63,8 @@ static func _clash(a: Dictionary, b: Dictionary) -> bool:
 ## The tower of week `week` (default: this week): one entry a floor {floor, role, enemyId, statScale, hpScale, atkScale, shieldLayers, rules}.
 static func tower(week: int = -100000) -> Array[Dictionary]:
 	var w: int = week if week > -100000 else week_index()
-	if w == _cache_week: return _cache
+	var g: Dictionary = ModeCatalog.guest("TRIAL")
+	if w == _cache_week and g.is_empty() != _cache_guest: return _cache   # the guest changes the top of the tower
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash("trial_tower:%d" % w)
 	var by_tier: Dictionary = {}
@@ -81,17 +83,21 @@ static func tower(week: int = -100000) -> Array[Dictionary]:
 	for f: int in range(1, floors() + 1):
 		var slots: Array = c.get("slots", []) as Array
 		var tiers: Array = slots[f - 1] as Array if f - 1 < slots.size() else [1]
-		var picks: Array[Dictionary] = _pick(tiers, 0, by_tier, used, [])
-		for p: Dictionary in picks: used.append(str(p["id"]))
 		var role: String = role_of(f)
 		var eid: String = ""
 		if role == "NORMAL": eid = str(normals[ni % normals.size()]); ni += 1
 		else:
 			var p: Array = pools.get(role, []) as Array
+			if role == "BOSS": p = ModeCatalog.bosses("TRIAL", p)
 			eid = str(p[posmod(w, p.size())]) if not p.is_empty() else "enemy_gargoyle"   # the bosses take turns by week
+		var out_of: Array[String] = used.duplicate()
+		if eid == str(g.get("enemyId", "")):   # a rule that leaves his blows without an answer
+			for id: Variant in g.get("without", []) as Array: out_of.append(str(id))
+		var picks: Array[Dictionary] = _pick(tiers, 0, by_tier, out_of, [])
+		for r: Dictionary in picks: used.append(str(r["id"]))
 		var sc: Dictionary = scales(f, role, eid)
 		out.append({"floor": f, "role": role, "enemyId": eid, "statScale": sc["statScale"], "hpScale": sc["hpScale"], "atkScale": sc["atkScale"], "shieldLayers": _shields(f, role), "rules": picks})
-	_cache_week = w; _cache = out
+	_cache_week = w; _cache_guest = not g.is_empty(); _cache = out
 	return out
 
 
@@ -138,7 +144,7 @@ static func scale_mult(f: int) -> float:
 static func scales(f: int, role: String, eid: String = "") -> Dictionary:
 	var pool: Array = (cfg().get("pools", {}) as Dictionary).get(role, []) as Array
 	var e: String = eid if not eid.is_empty() else (str(pool[0]) if not pool.is_empty() else "")
-	return ModeScale.times(ModeScale.node_at(role, e, ModeScale.stage_index(ref_stage(f))), scale_mult(f))
+	return ModeCatalog.guest_scales("TRIAL", e, ModeScale.times(ModeScale.node_at(role, e, ModeScale.stage_index(ref_stage(f))), scale_mult(f)))
 
 
 ## The enemy's stat scale on floor `f` (the geometric mean of its HP and attack scales: what a screen may print).

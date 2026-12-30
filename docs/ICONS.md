@@ -89,7 +89,7 @@ Trước đây ba icon này được vẽ bằng code, giờ là file ảnh.
 ## 5. Icon app
 
 - `assets/sprites/app_icon.png` (512×512) là icon app trong `project.godot` (`config/icon`).
-- `assets/sprites/app_icon_192.png` là `launcher_icons/main_192x192` của cả 3 preset Android. Các ô adaptive icon (foreground/background/monochrome) vẫn để trống.
+- `assets/sprites/app_icon_192.png` là `launcher_icons/main_192x192` của cả 3 preset Android; `app_icon_fg.png`, `app_icon_bg.png`, `app_icon_mono.png` là ba lớp adaptive icon. Tất cả dựng từ `art_src/app_icon/` (Task 20.238).
 
 ## Không tính vào danh sách
 

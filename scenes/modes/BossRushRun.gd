@@ -76,7 +76,7 @@ static func roster() -> Array[String]:
 	var c: Dictionary = cfg()
 	for v: Variant in c.get("bosses", []) as Array:
 		if out.size() < int(c.get("maxBosses", 5)) - 1: out.append(str(v))
-	out.append(str((c.get("finale", {}) as Dictionary).get("enemyId", "enemy_veyrath")))
+	out.append(str(ModeCatalog.guest("BOSS_RUSH").get("enemyId", (c.get("finale", {}) as Dictionary).get("enemyId", "enemy_veyrath"))))   # the last boss, once beaten in the campaign, ends the rush
 	return out
 
 
@@ -89,14 +89,14 @@ static func boss_nodes(id: String, lv: Dictionary) -> Array[Dictionary]:
 	var ids: Array[String] = roster()
 	var out: Array[Dictionary] = []
 	for i: int in ids.size():
-		var tn: Dictionary = BountyRun.target_node(ids[i], lv)
+		var tn: Dictionary = ModeCatalog.guest_scales("BOSS_RUSH", ids[i], BountyRun.target_node(ids[i], lv))
 		var n: Dictionary = {"type": "BATTLE", "role": "BOSS", "enemyId": ids[i], "statScale": snappedf(float(tn["statScale"]) * mult, 0.01),
 			"hpScale": snappedf(float(tn["hpScale"]) * mult, 0.01), "atkScale": snappedf(float(tn["atkScale"]) * mult, 0.01),
 			"shieldLayers": int(tn["shieldLayers"]), "rush": i}
 		if i == ids.size() - 1:
 			var f: Dictionary = c.get("finale", {}) as Dictionary
 			var e: Dictionary = ModeCatalog._dm().call("get_enemy", ids[i]) as Dictionary
-			n.merge({"name": str(e.get("name", "")), "title": str(f.get("title", "")), "enemy": (f.get("enemy", {}) as Dictionary).duplicate(true),
+			n.merge({"name": str(e.get("name", "")), "title": str(f.get("title", "")) if ids[i] == str(f.get("enemyId", "")) else str(e.get("title", "")), "enemy": (f.get("enemy", {}) as Dictionary).duplicate(true),
 				"tint": str(f.get("tint", "#ffffff")), "finale": true}, true)
 			n["shieldLayers"] = int(n["shieldLayers"]) + int(f.get("shieldBonus", 0))
 		out.append(n)

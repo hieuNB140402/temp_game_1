@@ -3,38 +3,53 @@ extends RefCounted
 ## What the player needs to know of a skill in the middle of a fight: the damage it would do to THIS enemy right now (estimate) and its effects as
 ## short pieces with an icon (effects), for the hold card (SkillDetail) and the badges on the skill buttons (SkillDeck).
 
-## The first word found in a piece of a skill's "info" (English) gives its icon.
-const WORDS: Array = [["Crimson Mark", "crimson_mark"], ["Corrupted form", "corrupted"], ["Lifesteal", "lifesteal"], ["Counter", "counter"], ["Break:", "break"], ["Armor Break", "armor_break"], ["Enfeeble", "enfeeble"], ["Fracture", "fracture"], ["Bleed", "bleed"], ["Weak", "weaken"],
-	["Shield", "shield"], ["Atk Up", "atk_up"], ["Hexburn", "hexburn"], ["Moonmark", "moonmark"], ["Moonwick", "moonwick"], ["Iron Veil", "iron_veil"], ["Ward", "ward"], ["Spellmirror", "spellmirror"],
-	["Astral", "astral_might"], ["renews curses", "enfeeble"], ["Heal", "heal"], ["heal", "heal"], ["debuffs", "break"], ["Armor pierce", "armor_break"], ["Mark", "mark"], ["KF", "karma_fire"], ["Inferno", "inferno"],
-	["Purgatory", "purgatory"], ["Asura", "realm"], ["Ash", "ash"], ["Break", "break"]]
+## The words of a skill's "info" (English) that have an icon, the longer ones first: a word found is taken out before the next is looked for.
+const WORDS: Array = [["Crimson Mark", "crimson_mark"], ["Corrupted form", "corrupted"], ["Lifesteal", "lifesteal"], ["Counter-blast", "flame_body"], ["Counter", "counter"], ["Armor Break", "armor_break"],
+	["Armor pierce", "pierce"], ["ignores armor", "pierce"], ["Enfeeble", "enfeeble"], ["Fracture", "fracture"], ["Bleed", "bleed"], ["Weak", "weaken"], ["Fire shield", "fire_shield"], ["Wide guard", "parry_up"],
+	["Shield", "shield"], ["Atk Up", "atk_up"], ["+35% damage", "atk_up"], ["takes 50% more damage", "armor_break"], ["Hexburn", "hexburn"], ["Moonmark", "moonmark"], ["Moonwick", "moonwick"], ["Iron Veil", "iron_veil"],
+	["Ward", "ward"], ["Spellmirror", "spellmirror"], ["Astral", "astral_might"], ["renews curses", "enfeeble fracture"], ["cannot be healed", "heal_block"], ["Heal", "heal"], ["heal", "heal"], ["removes debuffs", "cleanse"],
+	["always crits", "crit"], ["one more action", "extra"], ["Mark", "mark"], ["Karma Fire", "karma_fire"], ["KF", "karma_fire"], ["Inferno", "inferno"], ["Purgatory", "purgatory"], ["Asura", "realm"], ["Ash", "ash"], ["Break", "break"]]
+
+static var _ap: RegEx
 
 
-## [[icon kind, text]] of the pieces of `sk`'s info line, without its hit count and its plain AP gain (the card shows those as numbers).
+## [[icon kinds, text]] of the pieces of `sk`'s info line, without its hit count and its plain AP gain (the card shows those as numbers).
 static func effects(sk: Dictionary) -> Array:
 	var out: Array = []
 	var src: PackedStringArray = str(sk.get("info", "")).split(" | ")
 	var shown: PackedStringArray = SkillLevels.text(Loc.t(str(sk.get("info", ""))), str(sk.get("id", "")), int(sk.get("level", 1))).split(" | ")
 	if shown.size() != src.size(): return out
 	for i: int in range(src.size()):
-		for w: Array in ([["AP", "energy"]] if _gives_ap(src[i]) else WORDS):
-			if src[i].contains(str(w[0])):
-				var t: String = (" " + shown[i] + " ").replace("KF", Loc.t("Karma Fire")).replace("NH", Loc.t("Karma Fire")).strip_edges()   # the short form is for the small rows
-				out.append([str(w[1]), t.left(1).to_upper() + t.substr(1)])
-				break
+		var kinds: Array[String] = kinds_of(src[i])
+		if kinds.is_empty(): continue
+		var t: String = (" " + shown[i] + " ").replace("KF", Loc.t("Karma Fire")).replace("NH", Loc.t("Karma Fire")).strip_edges()   # the short form is for the small rows
+		out.append([kinds, t.left(1).to_upper() + t.substr(1)])
 	return out
 
 
-## A piece that is about AP won on a condition ("+1 AP (+2 if Weak)", "on Break: +1 AP"): the statuses it names are not what it does.
-static func _gives_ap(piece: String) -> bool:
-	return piece.begins_with("on Break: +") and piece.ends_with(" AP") or (piece.begins_with("+") and piece.contains(" AP "))
-
-
-## The icons for a skill button: at most `most`, each once.
-static func badges(sk: Dictionary, most: int = 2) -> Array[String]:
+## Every icon a piece of an info line names, in the order of its words; none for a hit count or a plain "+1 AP".
+static func kinds_of(piece: String) -> Array[String]:
+	if _ap == null: _ap = RegEx.create_from_string("\\+\\d+ AP\\b")
+	var at: Array = []   # [place, kind]
+	var ap: RegExMatch = _ap.search(piece)
+	if ap != null and ap.get_string() != piece: at.append([ap.get_start(), "energy"])
+	for w: Array in WORDS:
+		var word: String = str(w[0])
+		while piece.contains(word):
+			var p: int = piece.find(word)
+			for kind: String in str(w[1]).split(" "): at.append([p, kind])
+			piece = piece.substr(0, p) + "_".repeat(word.length()) + piece.substr(p + word.length())
+	at.sort_custom(func(a: Array, b: Array) -> bool: return int(a[0]) < int(b[0]))
 	var out: Array[String] = []
-	for e: Array in effects(sk):
-		if out.size() < most and not out.has(str(e[0])): out.append(str(e[0]))
+	for e: Array in at:
+		if not out.has(str(e[1])): out.append(str(e[1]))
+	return out
+
+
+## What `sk` brings (its "icons" in skills.json), or with `with` what makes it stronger or what it spends ("iconsWith").
+static func badges(sk: Dictionary, with: bool = false) -> Array[String]:
+	var out: Array[String] = []
+	out.assign(sk.get("iconsWith" if with else "icons", []) as Array)
 	return out
 
 

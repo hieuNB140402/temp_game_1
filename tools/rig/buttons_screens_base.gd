@@ -6,6 +6,7 @@ extends SceneTree
 ## Run unchanged on the "before" copy and on the work copy. Only the public surface of the game is used (scene paths, node names, public
 ## methods and a few well known private members); a missing piece prints "MISSING ..." and the capture goes on.
 ##
+## RICH=1: every resource at 88.8M, as wide as an amount reads; WIDE lines name a chip that runs out of its frame.
 ## The mid-game save (`rich_save`): gold 12,000, gems 900, 3 keys and 1 golden key, 20 stones, 60 Hell Ember; stages 1-1..1-10 and 2-1
 ## cleared (the next one is 2-2), stage 1-5 chosen, Aldric active, the Samurai (2,400 Gems) still locked; 14 pieces of gear of every rank
 ## (three Worn Iron Katanas and three Ashen Haoris to merge), 4 worn; 3 Relics (Abyss best floor 12: two slots open, the third closed);
@@ -115,7 +116,21 @@ func _scale_audit(shot_name: String) -> void:
 		if r.is_visible_in_tree() and not r.text.is_empty() and (r.get_content_height() > r.size.y + 2.0 or r.get_line_count() > 1 and r.size.x < 60.0): print("CUT rich | ", r.get_parsed_text().left(50), " | %d in %d" % [r.get_content_height(), r.size.y], " | ", shot_name)
 
 
+## A chip of a resource that runs out of what holds it, sideways (WIDE).
+func _chip_audit(shot_name: String) -> void:
+	for n: Node in root.find_children("*", "PanelContainer", true, false):
+		if not (n is CostChip or n is CurrencyChip) or not (n as Control).is_visible_in_tree(): continue
+		var r: Rect2 = (n as Control).get_global_rect()
+		var up: Node = n.get_parent()
+		while up is Control:
+			var u: Rect2 = (up as Control).get_global_rect()
+			if (up is Button or up is PanelContainer or up is Panel or up.get_parent() == root or not up.get_parent() is Control) and u.size.x > 1.0 and (r.end.x > u.end.x + 1.0 or r.position.x < u.position.x - 1.0):
+				print("WIDE ", n.name, " | ", (n.get("value_label") as Label).text, " | chip %d..%d in %s %d..%d | " % [r.position.x, r.end.x, up.name, u.position.x, u.end.x], shot_name); break
+			up = up.get_parent()
+
+
 func snap(num: int, shot_name: String) -> void:
+	_chip_audit(shot_name)
 	_cut_audit(shot_name)
 	_scale_audit(shot_name)
 	if DisplayServer.get_name() == "headless":
@@ -193,6 +208,8 @@ func rich_save(opts: Dictionary = {}) -> void:
 	d["claimedQuests"] = {"q_clear_1": true}
 	d["pityCounters"]["box_golden"] = 17
 	cur["gold"] = 12000; cur["gems"] = 900; cur["standardKeys"] = 3; cur["goldenKeys"] = 1; cur["upgradeStones"] = 20; cur["hellEmber"] = 60
+	if OS.has_environment("RICH"):   # as wide as an amount can read
+		for c: String in cur: cur[c] = 88888888
 	if bool(opts.get("both_heroes", false)):
 		var roster: Dictionary = d["roster"]
 		roster["unlockedHeroes"] = ["hero_aldric_veyr", "hero_hellfire_samurai"]

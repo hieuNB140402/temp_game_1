@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 2,
+  "provider": "openai",
+  "kind": "image",
+  "route": "codex-cli",
+  "requestedModel": "codex-image_gen",
+  "options": {
+    "tool": "image_gen"
+  },
+  "promptSha256": "dc8532f2744e4c11785417876a3b5fe1773c760a82690bee085451789008d0ec",
+  "references": [
+    {
+      "sha256": "becec74caaf112a2128fac5ca8d09d31e0b798d4d6ea048dbb5890859dcd7dfa",
+      "bytes": 2211566
+    }
+  ],
+  "fingerprint": "052c025da13726e048cd2c459422f1dea21f7a75c5bf9ded30d93fca7802bff8",
+  "estimate": {
+    "usd": 0.0,
+    "currency": "USD",
+    "pricesVersion": "2026-10-06",
+    "items": [],
+    "basis": "subscription quota call: no per-call USD price; counted by call caps"
+  },
+  "consent": {
+    "provider": "openai",
+    "model": "codex-image_gen",
+    "calls": 1,
+    "estimateUsd": 0.0,
+    "route": "codex-cli",
+    "quota": true,
+    "account": "the user's own Codex sign-in (ChatGPT)",
+    "note": "uses the subscription quota of that sign-in, never API credit"
+  },
+  "artSource": "host_image",
+  "execution": "execute",
+  "status": "failed",
+  "outputDir": "../../build/store/antigravity_raw/logo",
+  "receipt": {
+    "startedAt": "2026-12-30T04:13:41.819Z",
+    "submittedAt": "2026-12-30T04:13:41.835Z",
+    "completedAt": "2026-12-30T04:13:58.590Z",
+    "wallMs": 16771,
+    "providerMs": 16741,
+    "attempt": 1,
+    "purpose": "route_media image",
+    "toolVersion": "cli_media/0.7.0",
+    "outcomeCode": "TOOL_UNAVAILABLE"
+  },
+  "ledger": {
+    "projectDir": "../..",
+    "reservationId": "cd5e97a647d0495db46124115aebc172",
+    "status": "failed"
+  },
+  "cliRun": {
+    "tool": "codex",
+    "runId": "2e58ee342a2c4a8e9e6aaf0744287980",
+    "cwd": "<tmp>/forge-cli-2e58ee342a2c-ec807796",
+    "startedAt": "2026-12-30T04:13:41.819Z",
+    "version": "0.155.1",
+    "versionText": "codex-cli 0.155.1",
+    "recipe": "codex-exec-imagegen/1",
+    "home": "CODEX_HOME",
+    "verifiedBefore": false,
+    "threadId": "01a2c527-694c-75d2-9d9c-775d08949f48"
+  },
+  "error": {
+    "code": "TOOL_UNAVAILABLE",
+    "message": "the CLI does not offer its native image tool to this sign-in"
+  },
+  "errorType": "CliMediaError"
+}

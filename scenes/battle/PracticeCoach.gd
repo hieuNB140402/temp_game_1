@@ -60,6 +60,7 @@ func _ready() -> void:
 	for a: Dictionary in trainable(fsm.enemy_data):
 		if want.is_empty() or str(a.get("name", "")) == want: _attacks.append(a)
 	fsm.enemy_hp_floor = 1   # a counter, reflected fire or a bleed that would kill it leaves 1 HP: a victory would end the practice
+	fsm.toll.watched = false   # what an attack leaves is paid at once: he has no turn here in which it could show itself
 	_hud._pause.ask_first = false
 	_back = true
 	_build()

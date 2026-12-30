@@ -156,10 +156,20 @@
     ],
     "altar": {"bloodPct": 0.25, "blessingRarity": "RARE"}
   },
+  "guest": {
+    "enemyId": "enemy_syzareth", "after": "5:5",
+    "modes": {
+      "TRIAL": {"hp": 1.6, "atk": 2.2, "without": ["tr_parry_only"]},
+      "ABYSS": {"hp": 1.3, "atk": 1.1},
+      "TREASURE": {"hp": 3.0, "atk": 4.0, "tiers": [3]},
+      "BOSS_RUSH": {"hp": 0.75, "atk": 0.75},
+      "SURVIVAL": {"hp": 0.6, "atk": 0.6}
+    }
+  },
   "bounty": {
     "targets": ["enemy_malvok", "enemy_vaelor", "enemy_veyrath"],
     "late": [
-      {"enemyId": "enemy_syzareth", "after": "5:5", "tier": "HARD", "chance": 0.34, "statScale": 0.75, "without": ["dodge_only", "parry_only", "turns", "hits"]},
+      {"enemyId": "enemy_syzareth", "after": "5:5", "tier": "HARD", "chance": 0.5, "statScale": 0.75, "without": ["dodge_only", "parry_only", "turns", "hits"]},
       {"enemyId": "enemy_azkarn", "after": "4:5", "tier": "HARD", "chance": 0.25, "statScale": 0.85, "without": ["dodge_only", "parry_only", "turns", "hits"]}
     ],
     "tiers": [

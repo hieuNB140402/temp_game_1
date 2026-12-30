@@ -31,6 +31,7 @@ func _initialize() -> void:
 	await _order(2, "POISON_MIASMA", 0.02)
 	await _order(5, "BLACK_FLAME", 0.01)
 	await _corners()
+	await _debuffs()
 	await _valeria()
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://test_toll_tmp.dat"))
 	print("TOLLTEST pass=%d fail=%d" % [ok, bad])
@@ -118,7 +119,7 @@ func _corners() -> void:
 	(_fsm._statuses["player"] as Array).append({"type": "BURN", "damagePerTurn": 7, "duration": 1})
 	await _round()
 	var burn: int = -1
-	for i: int in _log.size(): if str(_log[i]["what"]) == "hp" and int(_log[i]["lost"]) == 7: burn = i
+	for i: int in _log.size(): if str(_log[i]["what"]) == "rule:BURN" and int(_log[i]["lost"]) == 7: burn = i
 	chk("a burn goes apart from the rules", burn >= 0 and int(_log[burn]["at"]) + 30 <= int(_log[_find("rule:BLACK_FLAME")]["at"]))
 	# the end of his HP
 	_fsm.player_hp = 1; _was = 1
@@ -156,6 +157,73 @@ func _corners() -> void:
 	bare.start_expedition_node(HERO, {"chapter": 2, "stage": 1, "rewards": {}}, {"type": "BATTLE", "role": "NORMAL", "enemyId": "enemy_gargoyle", "hpScale": 5.0, "atkScale": 0.2, "shieldLayers": 0}, RunEffects.build([], {}, "POISON_MIASMA"), {}, 1.0)
 	chk("without a screen it is taken at once", bare.current_state == BattleFSM.State.PLAYER_DECISION and bare.player_hp == bare.player_max_hp - roundi(float(bare.player_max_hp) * 0.02))
 	bare.queue_free()
+
+
+func _leave(f: BattleFSM, kinds: Array) -> void:
+	var l: Array = f._statuses["player"] as Array
+	if "BLEED" in kinds: l.append({"type": "BLEED", "damagePerTurn": 9, "duration": 2}); l.append({"type": "BLEED", "damagePerTurn": 4, "duration": 1})
+	if "DAZE" in kinds: l.append({"type": "DAZE", "apLoss": 1, "damagePerTurn": 0, "duration": 2})
+	if "FEAR" in kinds: l.append({"type": VeyrathNightfall.FEAR, "src": str(f.enemy_data["id"]), "vuln": 0.0, "ap": 2, "apDue": true, "damagePerTurn": 0, "duration": 3})
+
+
+## What the enemy left on him: each by itself, before the rules, on his own turn, by the same amounts as ever.
+func _debuffs() -> void:
+	await _open(2)
+	await _ready_turn()
+	var drops: Array[Array] = []   # [frame, AP]
+	var seen: Array[Array] = []
+	_fsm.toll.shows.connect(func(id: String, _n: int) -> void: seen.append([_f, id]))
+	root.get_node("EventBus").connect("player_ap_changed", func(ap: int, _m: int) -> void: drops.append([_f, ap]))
+	_fsm._set_player_ap(5)
+	_log.clear(); _fsm.skip_turn()
+	while _fsm.current_state != BattleFSM.State.ENEMY_HIT_RESOLVE: await process_frame; _f += 1
+	_leave(_fsm, ["BLEED", "DAZE", "FEAR"])
+	var ap: int = _fsm.player_ap
+	drops.clear(); seen.clear()
+	while _fsm.current_state != BattleFSM.State.TURN_START: await process_frame; _f += 1
+	var began: int = _f
+	chk("nothing is taken as the enemy's turn ends", _fsm.player_ap == ap and _find("rule:BLEED") < 0)
+	chk("the skills come back", await _ready_turn())
+	var bleed: int = _find("rule:BLEED"); var poison: int = _find("rule:POISON_MIASMA"); var open: int = _find("state:PLAYER_DECISION")
+	chk("Daze, Fear, Bleed, then the rule, each shown once %s" % [seen], seen.map(func(x: Array) -> String: return x[1]) == ["DAZE", "FEAR", "BLEED", "POISON_MIASMA"])
+	chk("Bleed: both cuts in one number, before the rule and the skills", bleed >= 0 and int(_log[bleed]["lost"]) == 13 and bleed < poison and poison < open)
+	chk("he and the enemy are home", bleed >= 0 and bool(_log[bleed]["home"]))
+	chk("the AP goes in two steps %s from %d" % [drops, ap], drops.size() == 2 and int(drops[0][1]) == ap - 1 and int(drops[1][1]) == ap - 3 and int(drops[1][0]) - int(drops[0][0]) >= 30)
+	for i: int in range(3): chk("%s is seen %d frames before the next" % [seen[i][1], int(seen[i + 1][0]) - int(seen[i][0])], int(seen[i + 1][0]) - int(seen[i][0]) >= 50)
+	chk("well after his last blow, and it stays short (%d, %d frames)" % [int(seen[0][0]) - began, _f - began], int(seen[0][0]) - began >= 24 and _f - began <= 310)
+	_log.clear(); seen.clear(); await _round()
+	chk("next turn: the cut that is left, nothing else of theirs %s" % [seen], seen.map(func(x: Array) -> String: return x[1]) == ["BLEED", "POISON_MIASMA"] and int(_log[_find("rule:BLEED")]["lost"]) == 9)
+	# no AP to take
+	_log.clear(); seen.clear(); _fsm.skip_turn()
+	while _fsm.current_state != BattleFSM.State.ENEMY_HIT_RESOLVE: await process_frame; _f += 1
+	_leave(_fsm, ["DAZE"]); _fsm._set_player_ap(0)
+	await _ready_turn()
+	chk("without AP a Daze shows nothing", not seen.any(func(x: Array) -> bool: return x[1] == "DAZE"))
+	# a Bleed may kill, and the fight goes to the revive at once
+	_log.clear(); _fsm.skip_turn()
+	while _fsm.current_state != BattleFSM.State.ENEMY_HIT_RESOLVE: await process_frame; _f += 1
+	(_fsm._statuses["player"] as Array).clear(); (_fsm._statuses["player"] as Array).append({"type": "BLEED", "damagePerTurn": 9999, "duration": 2})
+	for i: int in range(900):
+		if _fsm.current_state in [BattleFSM.State.REVIVE_PROMPT, BattleFSM.State.BATTLE_DEFEAT]: break
+		await process_frame; _f += 1
+	chk("a Bleed that kills: the revive, and no rule after it", _fsm.current_state == BattleFSM.State.REVIVE_PROMPT and _find("rule:BLEED") >= 0 and _find("rule:POISON_MIASMA") < 0 and _fsm.toll.due.is_empty())
+	# the same amounts with and without a screen
+	var got: Array = []
+	for screen: bool in [false, true]:
+		seed(5); var f := BattleFSM.new()
+		f.auto_process = false; root.add_child(f)
+		f.start_expedition_node(HERO, {"chapter": 2, "stage": 1, "rewards": {}}, {"type": "BATTLE", "role": "NORMAL", "enemyId": "enemy_gargoyle", "hpScale": 5.0, "atkScale": 0.2, "shieldLayers": 0}, RunEffects.new())
+		f.toll.watched = screen; f.force_crit_override = 0
+		f._set_player_ap(5); f.skip_turn()
+		var left: bool = false
+		for i: int in range(4000):
+			if not left and f.current_state == BattleFSM.State.ENEMY_HIT_RESOLVE: left = true; _leave(f, ["BLEED", "DAZE", "FEAR"])
+			if screen and not f.toll.due.is_empty() and f.is_player_turn: f.toll.start(f)
+			if left and f.current_state == BattleFSM.State.PLAYER_DECISION: break
+			f.step_combat(10)
+		got.append([f.player_hp, f.player_ap])
+		f.queue_free()
+	chk("with and without a screen alike %s" % [got], got[0] == got[1])
 
 
 ## The miasma takes her under half her HP: she changes by herself, then acts.

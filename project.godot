@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Blade Pulse"
+config/name="Sunless Duel"
 run/main_scene="res://scenes/boot/Splash.tscn"
 config/features=PackedStringArray("4.7", "Mobile")
 boot_splash/bg_color=Color(0.039216, 0.035294, 0.05098, 1)
@@ -32,15 +32,15 @@ AutoplayRunner="*res://tests/autoplay/AutoplayRunner.gd"
 ExpeditionManager="*res://autoload/ExpeditionManager.gd"
 SkillTreeManager="*res://autoload/SkillTreeManager.gd"
 
+[compression]
+
+formats/zstd/compression_level=22
+
 [debug]
 
 gdscript/warnings/untyped_declaration=2
 gdscript/warnings/unsafe_property_access=1
 gdscript/warnings/unsafe_method_access=1
-
-[compression]
-
-formats/zstd/compression_level=22
 
 [display]
 

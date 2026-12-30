@@ -170,6 +170,9 @@ func step_combat(delta_ms: int) -> void:
 
 func _enter_turn_start() -> void:
 	_flags["rest"] = false; change_state(State.TURN_START); _tick_active_statuses()
+	if not is_player_turn or not toll.holds(): _turn_effects()   # what the enemy left on him takes its share first, each seen by itself
+
+func _turn_effects() -> void:
 	if karma != null: karma.on_turn_start(is_player_turn)
 	relics.on_turn_start(is_player_turn); relics.gear.on_turn_start(self, is_player_turn)
 	if is_player_turn: SkillEffects.tick_buffs(player_stats, _buffs); mech.on_player_turn(self)
@@ -212,8 +215,7 @@ func _advance_enemy_hit_or_finish() -> void:
 		hit_index += 1; _flags["hitCue"] = false; _flags["feintCue"] = false; _flags["strikeCue"] = false; return
 	if both_up and all_hits_parried and bool(_flags["anyParry"]):
 		_active_skill = _autoload("DataManager").call("get_skill", str(hero_data.get("counterAttackId", "")))
-		_flags["impactDone"] = false; change_state(State.PLAYER_COUNTERATTACK)
-		var bus: Node = _autoload("EventBus")
+		_flags["impactDone"] = false; change_state(State.PLAYER_COUNTERATTACK); var bus: Node = _autoload("EventBus")
 		if karma != null: karma.on_counter_triggered()
 		bus.emit_signal("counterattack_triggered"); bus.emit_signal("player_action_started", str(_active_skill.get("name", "Counter")), true)
 		return
@@ -250,8 +252,7 @@ func _apply_enemy_hit_to_player(hit: Dictionary) -> void:
 
 func _spawn_wave(idx: int) -> void:
 	var rw: Variant = waves[idx] if idx < waves.size() else ""
-	var is_dict: bool = (typeof(rw) == TYPE_DICTIONARY)
-	enemy_data = _autoload("DataManager").call("get_enemy", str((rw as Dictionary).get("enemyId", "")) if is_dict else str(rw))
+	var is_dict: bool = (typeof(rw) == TYPE_DICTIONARY); enemy_data = _autoload("DataManager").call("get_enemy", str((rw as Dictionary).get("enemyId", "")) if is_dict else str(rw))
 	if is_dict: enemy_data = RunRules.dress(enemy_data, rw as Dictionary)   # a bounty's target, the Boss Rush finale
 	var scale: float = float((rw as Dictionary).get("hpScale", (rw as Dictionary).get("statScale", 1.0))) if is_dict else 1.0   # a node scales HP by hpScale and attack by atkScale, each defaulting to statScale
 	var ov_sh: int = int((rw as Dictionary).get("shieldLayers", -1)) if is_dict else -1
@@ -269,12 +270,11 @@ func _spawn_wave(idx: int) -> void:
 	bus.emit_signal("enemy_break_changed", 0, enemy_max_break); bus.emit_signal("enemy_shield_changed", enemy_shield, enemy_max_shield)
 
 func _tick_active_statuses() -> void:
-	var key: String = "player" if is_player_turn else "enemy"
-	var list: Array[Dictionary] = []
+	var key: String = "player" if is_player_turn else "enemy"; var list: Array[Dictionary] = []
 	for item: Variant in _statuses[key]: list.append(item)
 	var tick: Dictionary = CombatFormula.tick_status_list(list)
 	_statuses[key] = tick["remaining"]
-	if is_player_turn: player_hp = maxi(0, player_hp - int(tick["dot"]))
+	if is_player_turn: for kind: String in (tick["by"] as Dictionary): toll.debuff(self, kind, int(tick["by"][kind]), int(tick["by"][kind]))
 	else: enemy_hp = maxi(0, enemy_hp - int(tick["dot"]) - (karma.burn(player_stats) if karma != null else 0) - mech.interactions(self, list)); relics.on_enemy_tick(self, list)
 	_autoload("EventBus").emit_signal("unit_hp_changed", is_player_turn, player_hp if is_player_turn else enemy_hp, player_max_hp if is_player_turn else enemy_max_hp)
 

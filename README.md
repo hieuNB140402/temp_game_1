@@ -1,4 +1,4 @@
-# Blade Pulse — Dark Fantasy Pixel Art RPG (Godot 4)
+# Sunless Duel: Parry RPG — Dark Fantasy Pixel Art RPG (Godot 4)
 
 Portrait `1080×1920` Dark Fantasy Pixel Art Roguelite Mini-Expedition + Real-Time Parry/Dodge RPG built with **Godot 4.7+**.
 

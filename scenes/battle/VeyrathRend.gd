@@ -99,5 +99,5 @@ static func on_enemy_turn_end(fsm: BattleFSM) -> void:
 	var n: int = mini(int(st.get("apLoss", 1)), fsm.player_ap)
 	st["spent"] = true
 	st["drained"] = n
-	if n > 0: fsm._set_player_ap(fsm.player_ap - n)
+	if n > 0: fsm.toll.debuff(fsm, "DAZE", n, 0, func() -> void: fsm._set_player_ap(fsm.player_ap - n))
 	fsm._autoload("EventBus").emit_signal("enemy_passive", "rend_daze_drain", n)

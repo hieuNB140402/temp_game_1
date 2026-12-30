@@ -37,6 +37,11 @@ static func rule(hud: BattleHUD, id: String, title: String) -> void:
 	_make(hud, id, "gear", UiKit.icon(str(RunBook.MUTATOR_ICONS.get(id, "skull"))), Loc.t(title))
 
 
+## A debuff of the enemy's takes its share (StageTollHud): its picture and its name.
+static func debuff(hud: BattleHUD, kind: String) -> void:
+	_make(hud, kind, "gear", StatusBook.icon(kind), Loc.t(str((StatusBook.TEXTS[kind] as Array)[0])))
+
+
 ## A bonus that grows in the fight (Valeria's corrupted form): what it stands at now.
 static func grown(hud: BattleHUD, it: Dictionary) -> void:
 	_make(hud, "%s %d" % [it["kind"], it["n"]], "gear", StatusBook.picture(it), str(it["show"]))

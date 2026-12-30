@@ -96,7 +96,7 @@ static func growth(w: int) -> float:
 ## drawn for that wave from the run's seed, so the wave call, the card and the fight agree.
 static func main_of(w: int, seed_v: int = 0) -> String:
 	var c: Dictionary = cfg()
-	var bosses: Array = c.get("bosses", []) as Array
+	var bosses: Array = ModeCatalog.bosses("SURVIVAL", c.get("bosses", []) as Array)
 	if is_boss_wave(w) and not bosses.is_empty():
 		return str(bosses[(w / maxi(1, int(c.get("bossEvery", 5))) - 1) % bosses.size()])
 	var mains: Array = c.get("mains", [c.get("main", "enemy_malvok")]) as Array
@@ -115,7 +115,7 @@ func _init(seed_value: int = 0) -> void:
 func node(w: int = -1) -> Dictionary:
 	var ww: int = wave if w < 0 else w
 	var main_id: String = main_of(ww, seed_base)
-	var tn: Dictionary = BountyRun.target_node(main_id, lv)
+	var tn: Dictionary = ModeCatalog.guest_scales("SURVIVAL", main_id, BountyRun.target_node(main_id, lv))
 	var mult: float = float(cfg().get("statScale", 1.0)) * growth(ww)
 	var sc: float = snappedf(float(tn["statScale"]) * mult, 0.01)
 	var role: String = "BOSS" if is_boss_wave(ww) else "ELITE"

@@ -70,6 +70,8 @@ func show_skill(st: Dictionary) -> void:
 	var after: String = "" if (st["next"] as Dictionary).is_empty() else str(main_number(st["next"] as Dictionary, st["mechanic"] as Dictionary)[1])
 	nums.add_child(_number(UiKit.icon_rect(str(main[2]), 56), str(main[1]), UiTokens.TEXT, after if after != str(main[1]) else ""))
 	nums.add_child(_number(EnergyIcon.make("energy"), str(int((st["sk"] as Dictionary).get("apCost", 0))), UiTokens.ICE_LIGHT))
+	var pics: Control = _effects(st["sk"] as Dictionary)
+	if pics != null: vb.add_child(pics)
 	vb.add_child(StoneScroll.make(SkillText.label(SkillLevels.text(Loc.t(str(st["desc"])), str(st["skill"]), int(st["level"])), 28)))   # a long text scrolls
 
 
@@ -94,6 +96,30 @@ static func main_number(sk: Dictionary, mech: Dictionary) -> Array:
 static func _pct(v: float) -> String:
 	var p: float = v * 100.0
 	return ("%d%%" % roundi(p)) if absf(p - roundf(p)) < 0.05 else ("%.1f%%" % p)
+
+
+## The icons of what the skill brings, then smaller those of what makes it stronger or what it spends, as on its button in the fight.
+func _effects(sk: Dictionary) -> Control:
+	var row := HBoxContainer.new()
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_theme_constant_override("separation", 8)
+	for with: bool in [false, true]:
+		var kinds: Array[String] = []
+		kinds.assign(sk.get("iconsWith" if with else "icons", []) as Array)
+		if with and row.get_child_count() > 0 and not kinds.is_empty():
+			var gap := Control.new()
+			gap.custom_minimum_size.x = 8.0
+			row.add_child(gap)
+		for kind: String in kinds: row.add_child(_effect(kind, 36.0 if with else 48.0))
+	if row.get_child_count() > 0: return row
+	row.queue_free()
+	return null
+
+
+static func _effect(kind: String, px: float) -> TextureRect:
+	var t: TextureRect = UiKit.icon_rect("star" if kind == "energy" else "st_" + kind, int(px))
+	if kind == "energy": t.texture = load(EnergyIcon.DIR + "badge.png") as Texture2D
+	return t
 
 
 func _picture(st: Dictionary) -> Control:

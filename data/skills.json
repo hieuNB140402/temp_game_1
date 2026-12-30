@@ -13,6 +13,7 @@
       "hits": 2, "hitMs": [400, 590],
       "karma": {"engrave": 1, "apGainIn": {"ASH": 1}},
       "info": "2 hits | +1 Karma Fire",
+      "icons": ["karma_fire"],
       "anim": "basic_twin",
       "motion": "march",
       "impactMs": 400,
@@ -84,6 +85,7 @@
       "statusEffects": [],
       "karma": {"stanceTo": "INFERNO", "engrave": 2, "bonus": [{"when": {"stance": "ASH"}, "mult": 0.25, "engrave": 1}]},
       "info": "3 hits | +2 KF | Inferno",
+      "icons": ["karma_fire", "inferno"],
       "anim": "skill_chain3",
       "vfxId": "vfx_crimson_chain",
       "motion": "march",
@@ -116,6 +118,7 @@
         ]
       },
       "info": "2 hits | +2 KF | Ash",
+      "icons": ["karma_fire", "ash"],
       "anim": "skill_wave2",
       "motion": "stay",
       "vfxId": "vfx_karma_wave",
@@ -145,7 +148,9 @@
           }
         ]
       },
-      "info": "Armor pierce | +10% per KF",
+      "info": "Armor pierce | +10% per KF | 5+ KF: +2 AP",
+      "icons": ["pierce", "energy"],
+      "iconsWith": ["karma_fire"],
       "behindPx": 100,
       "dashGhost": {"every": 125, "body": [0.48, 0.05, 0.09, 0.3], "rim": [0.96, 0.38, 0.15, 0.75], "life": [0.05, 0.26]},
       "anim": "skill_rush2",
@@ -178,7 +183,8 @@
           }
         ]
       },
-      "info": "5 waves | +5 KF | Inferno",
+      "info": "5 waves | +5 KF | Inferno | in Inferno stance: Armor Break",
+      "icons": ["karma_fire", "armor_break", "inferno"],
       "anim": "skill_pyre",
       "motion": "stay",
       "vfxId": "vfx_karma_pyre",
@@ -221,7 +227,8 @@
           }
         ]
       },
-      "info": "Shield | Purgatory",
+      "info": "Fire shield | Wide guard | Purgatory | below 60% HP or with a debuff: +1 AP",
+      "icons": ["fire_shield", "parry_up", "energy", "purgatory"],
       "windupAnim": "skill_guard",
       "windupMs": 1400,
       "vfxId": "vfx_karma_guard"
@@ -251,7 +258,9 @@
           }
         ]
       },
-      "info": "Drain KF, heal | Ash",
+      "info": "Drain KF, heal | Ash | in Inferno stance: removes debuffs",
+      "icons": ["heal", "cleanse", "ash"],
+      "iconsWith": ["karma_fire"],
       "anim": "skill_absorb",
       "motion": "stay",
       "vfxId": "vfx_karma_absorb",
@@ -269,7 +278,9 @@
       "ignoreDefRatio": 0.1,
       "statusEffects": [],
       "karma": {"stanceTo": "INFERNO", "engrave": 3, "bonus": [{"when": {"counterLast": true}, "costTo": 1, "forceCrit": true}]},
-      "info": "+3 KF | Inferno",
+      "info": "+3 KF | Inferno | after a Counterattack: always crits",
+      "icons": ["karma_fire", "crit", "inferno"],
+      "iconsWith": ["counter"],
       "anim": "skill_riposte",
       "motion": "march",
       "impactMs": 440,
@@ -295,7 +306,8 @@
         "stanceTo": "PURGATORY",
         "body": 2
       },
-      "info": "Counter-blast 2 turns | Purgatory",
+      "info": "Counter-blast 2 turns | each Parry: +1 KF | Purgatory",
+      "icons": ["flame_body", "karma_fire", "purgatory"],
       "windupAnim": "skill_body",
       "windupMs": 1150,
       "vfxId": "vfx_karma_body"
@@ -323,7 +335,8 @@
           }
         ]
       },
-      "info": "Mark until your next turn ends",
+      "info": "Mark until your next turn ends | no KF on the enemy: one more action",
+      "icons": ["mark", "extra"],
       "anim": "skill_mark",
       "motion": "stay",
       "vfxId": "vfx_karma_mark",
@@ -360,7 +373,9 @@
           }
         ]
       },
-      "info": "1 hit | Detonate KF | Ash",
+      "info": "1 hit | Detonate KF | 6+ KF or a kill: +3 AP, Mark | Ash",
+      "icons": ["mark", "energy", "ash"],
+      "iconsWith": ["karma_fire"],
       "anim": "skill_step",
       "motion": "shadow_step",
       "vfxId": "vfx_karma_step",
@@ -394,7 +409,9 @@
           }
         ]
       },
-      "info": "Scales with HP lost and KF | Ash",
+      "info": "Scales with HP lost and KF | in Inferno stance, 7+ KF: ignores armor | Ash",
+      "icons": ["pierce", "ash"],
+      "iconsWith": ["karma_fire"],
       "anim": "skill_sever",
       "motion": "leap",
       "impactMs": 1040,
@@ -418,6 +435,7 @@
         "realm": 3
       },
       "info": "+4 KF | Asura 3 turns",
+      "icons": ["karma_fire", "realm"],
       "anim": "skill_realm",
       "motion": "leap",
       "leap": true,
@@ -439,20 +457,20 @@
       }
     },
     {"id": "sk_althea_basic", "name": "Wick Flick", "type": "BASIC", "apCost": 0, "apGain": 1, "damageMultiplier": 1.0, "breakDamage": 8, "ignoreDefRatio": 0.0, "statusEffects": [], "hits": 1, "info": "1 hit | +1 AP", "anim": "basic", "motion": "stay", "impactMs": 520, "stayMs": 760, "vfxId": "vfx_althea_basic"},
-    {"id": "sk_althea_spark", "name": "Warden's Spark", "type": "SKILL", "apCost": 1, "apGain": 0, "damageMultiplier": 0.9, "hits": 1, "breakDamage": 18, "ignoreDefRatio": 0.0, "statusEffects": [], "info": "1 hit | Hexburn | +1 Moonwick", "anim": "s01", "motion": "stay", "impactMs": 720, "stayMs": 1000, "vfxId": "vfx_althea_s01", "warden": {"hexburn": 1, "moonwick": 1}},
-    {"id": "sk_althea_aegis", "name": "Gilded Aegis", "type": "SKILL", "apCost": 2, "apGain": 0, "damageMultiplier": 0, "hits": 1, "breakDamage": 0, "ignoreDefRatio": 0.0, "statusEffects": [], "info": "Ward 14% | Iron Veil 2 turns | +1 Moonwick", "anim": "s02", "motion": "stay", "impactMs": 340, "stayMs": 900, "vfxId": "vfx_althea_s02", "warden": {"ward": [0.14, 2], "ironVeil": 2, "moonwick": 1}, "selfOnly": true, "windupAnim": "s02", "windupMs": 1080},
-    {"id": "sk_althea_moonmark", "name": "Moonmark Bolt", "type": "SKILL", "apCost": 2, "apGain": 0, "damageMultiplier": 0.75, "hits": 2, "hitMs": [503, 554], "breakDamage": 32, "ignoreDefRatio": 0.0, "statusEffects": [], "info": "2 hits | Moonmark 3 turns", "anim": "s03", "motion": "stay", "impactMs": 590, "stayMs": 1050, "vfxId": "vfx_althea_s03", "warden": {"moonmark": 3}},
-    {"id": "sk_althea_lash", "name": "Cinder Lash", "type": "SKILL", "apCost": 3, "apGain": 0, "damageMultiplier": 0.6, "hits": 3, "hitMs": [500, 634, 850], "breakDamage": 34, "ignoreDefRatio": 0.0, "statusEffects": [], "info": "3 hits | Hexburn: +25% and renewed", "anim": "s04", "motion": "stay", "impactMs": 920, "stayMs": 1250, "vfxId": "vfx_althea_s04", "warden": {"dmgIfHexburn": 0.25, "refreshHexburn": true}},
-    {"id": "sk_althea_shackle", "name": "Searing Shackle", "type": "SKILL", "apCost": 3, "apGain": 0, "damageMultiplier": 0.8, "hits": 2, "hitMs": [667, 865], "breakDamage": 40, "ignoreDefRatio": 0.0, "statusEffects": [], "info": "2 hits | Enfeeble 2 turns | Fracture until your next turn ends", "anim": "s05", "motion": "stay", "impactMs": 920, "stayMs": 1250, "vfxId": "vfx_althea_s05", "warden": {"enfeeble": 2, "fracture": 2}},
-    {"id": "sk_althea_mend", "name": "Crimson Mend", "type": "SKILL", "apCost": 4, "apGain": 0, "damageMultiplier": 0, "hits": 1, "breakDamage": 0, "ignoreDefRatio": 0.0, "statusEffects": [], "info": "Heal 6% | up to 2 Moonwick: more heal and Ward", "anim": "s06", "motion": "stay", "impactMs": 340, "stayMs": 900, "vfxId": "vfx_althea_s06", "warden": {"heal": [0.06, 0.02, 2, 0.02]}, "selfOnly": true, "windupAnim": "s06", "windupMs": 1080},
-    {"id": "sk_althea_mirror", "name": "Mirror of the Vigil", "type": "SKILL", "apCost": 4, "apGain": 0, "damageMultiplier": 1.7, "hits": 1, "breakDamage": 24, "ignoreDefRatio": 0.0, "statusEffects": [], "info": "1 hit | Spellmirror 2 turns | +1 Moonwick", "anim": "s07", "motion": "stay", "impactMs": 510, "stayMs": 950, "vfxId": "vfx_althea_s07", "warden": {"mirror": true, "moonwick": 1}},
-    {"id": "sk_althea_rift", "name": "Moonbreak", "type": "SKILL", "apCost": 5, "apGain": 0, "damageMultiplier": 0.72, "hits": 4, "hitMs": [583, 634, 766, 808], "breakDamage": 40, "ignoreDefRatio": 0.0, "statusEffects": [], "info": "4 hits | shatters Moonmark: +60%, +1 AP", "anim": "s08", "motion": "stay", "impactMs": 925, "stayMs": 1400, "vfxId": "vfx_althea_s08", "warden": {"detonateMark": [0.6, 40, 1]}},
-    {"id": "sk_althea_renewal", "name": "Sanctum Renewal", "type": "SKILL", "apCost": 5, "apGain": 0, "damageMultiplier": 2.1, "hits": 1, "breakDamage": 30, "ignoreDefRatio": 0.0, "statusEffects": [], "info": "1 hit | Lifesteal | Astral Might 3 turns | renews Hexburn", "anim": "s09", "motion": "stay", "impactMs": 675, "stayMs": 1300, "vfxId": "vfx_althea_s09", "warden": {"astralMight": [0.2, 3], "refreshHexburn": true}, "lifestealRatio": 0.1},
-    {"id": "sk_althea_judgement", "name": "Astral Judgment", "type": "SKILL", "apCost": 6, "apGain": 0, "damageMultiplier": 1.15, "hits": 3, "hitMs": [583, 707, 922], "breakDamage": 60, "ignoreDefRatio": 0.0, "statusEffects": [], "info": "3 hits | Fracture | up to 3 Moonwick: one more shard each", "anim": "s10", "motion": "stay", "impactMs": 1000, "stayMs": 1700, "vfxId": "vfx_althea_s10", "warden": {"spendMoonwick": [3, 0.14], "fracture": 3}},
-    {"id": "sk_althea_crucible", "name": "Eclipse Crucible", "type": "SKILL", "apCost": 7, "apGain": 0, "damageMultiplier": 0.66, "hits": 5, "hitMs": [417, 462, 596, 728, 931], "breakDamage": 45, "ignoreDefRatio": 0.0, "statusEffects": [], "info": "5 hits | 2 Hexburn | renews curses | Ward", "anim": "s11", "motion": "stay", "impactMs": 1085, "stayMs": 1800, "vfxId": "vfx_althea_s11", "warden": {"hexburn": 2, "renewCurses": 3, "ward": [0.04, 2]}},
-    {"id": "sk_althea_sovereign", "name": "Sovereign Crescent", "type": "SKILL", "apCost": 9, "apGain": 0, "damageMultiplier": 0.8, "hits": 6, "hitMs": [583, 639, 776, 822, 880, 1013], "breakDamage": 80, "ignoreDefRatio": 0.0, "statusEffects": [], "info": "6 hits | detonates Hexburn, Moonmark and all Moonwick | Ward | Astral Might", "anim": "s12", "motion": "stay", "impactMs": 1170, "stayMs": 2050, "vfxId": "vfx_althea_s12", "warden": {"spendMoonwick": [5, 0.06], "detonateHexburn": 0.1, "detonateMark": [0.35, 40, 0], "ward": [0.06, 2], "astralMight": [0.2, 2]}},
+    {"id": "sk_althea_spark", "name": "Warden's Spark", "type": "SKILL", "apCost": 1, "apGain": 0, "damageMultiplier": 0.9, "hits": 1, "breakDamage": 18, "ignoreDefRatio": 0.0, "statusEffects": [], "info": "1 hit | Hexburn | +1 Moonwick", "icons": ["hexburn", "moonwick"], "anim": "s01", "motion": "stay", "impactMs": 720, "stayMs": 1000, "vfxId": "vfx_althea_s01", "warden": {"hexburn": 1, "moonwick": 1}},
+    {"id": "sk_althea_aegis", "name": "Gilded Aegis", "type": "SKILL", "apCost": 2, "apGain": 0, "damageMultiplier": 0, "hits": 1, "breakDamage": 0, "ignoreDefRatio": 0.0, "statusEffects": [], "info": "Ward 14% | Iron Veil 2 turns | +1 Moonwick", "icons": ["ward", "iron_veil", "moonwick"], "anim": "s02", "motion": "stay", "impactMs": 340, "stayMs": 900, "vfxId": "vfx_althea_s02", "warden": {"ward": [0.14, 2], "ironVeil": 2, "moonwick": 1}, "selfOnly": true, "windupAnim": "s02", "windupMs": 1080},
+    {"id": "sk_althea_moonmark", "name": "Moonmark Bolt", "type": "SKILL", "apCost": 2, "apGain": 0, "damageMultiplier": 0.75, "hits": 2, "hitMs": [503, 554], "breakDamage": 32, "ignoreDefRatio": 0.0, "statusEffects": [], "info": "2 hits | Moonmark 3 turns", "icons": ["moonmark"], "anim": "s03", "motion": "stay", "impactMs": 590, "stayMs": 1050, "vfxId": "vfx_althea_s03", "warden": {"moonmark": 3}},
+    {"id": "sk_althea_lash", "name": "Cinder Lash", "type": "SKILL", "apCost": 3, "apGain": 0, "damageMultiplier": 0.6, "hits": 3, "hitMs": [500, 634, 850], "breakDamage": 34, "ignoreDefRatio": 0.0, "statusEffects": [], "info": "3 hits | Hexburn: +25% and renewed", "icons": ["hexburn"], "anim": "s04", "motion": "stay", "impactMs": 920, "stayMs": 1250, "vfxId": "vfx_althea_s04", "warden": {"dmgIfHexburn": 0.25, "refreshHexburn": true}},
+    {"id": "sk_althea_shackle", "name": "Searing Shackle", "type": "SKILL", "apCost": 3, "apGain": 0, "damageMultiplier": 0.8, "hits": 2, "hitMs": [667, 865], "breakDamage": 40, "ignoreDefRatio": 0.0, "statusEffects": [], "info": "2 hits | Enfeeble 2 turns | Fracture until your next turn ends", "icons": ["enfeeble", "fracture"], "anim": "s05", "motion": "stay", "impactMs": 920, "stayMs": 1250, "vfxId": "vfx_althea_s05", "warden": {"enfeeble": 2, "fracture": 2}},
+    {"id": "sk_althea_mend", "name": "Crimson Mend", "type": "SKILL", "apCost": 4, "apGain": 0, "damageMultiplier": 0, "hits": 1, "breakDamage": 0, "ignoreDefRatio": 0.0, "statusEffects": [], "info": "Heal 6% | up to 2 Moonwick: more heal and Ward", "icons": ["heal", "ward"], "iconsWith": ["moonwick"], "anim": "s06", "motion": "stay", "impactMs": 340, "stayMs": 900, "vfxId": "vfx_althea_s06", "warden": {"heal": [0.06, 0.02, 2, 0.02]}, "selfOnly": true, "windupAnim": "s06", "windupMs": 1080},
+    {"id": "sk_althea_mirror", "name": "Mirror of the Vigil", "type": "SKILL", "apCost": 4, "apGain": 0, "damageMultiplier": 1.7, "hits": 1, "breakDamage": 24, "ignoreDefRatio": 0.0, "statusEffects": [], "info": "1 hit | Spellmirror 2 turns | +1 Moonwick", "icons": ["spellmirror", "moonwick"], "anim": "s07", "motion": "stay", "impactMs": 510, "stayMs": 950, "vfxId": "vfx_althea_s07", "warden": {"mirror": true, "moonwick": 1}},
+    {"id": "sk_althea_rift", "name": "Moonbreak", "type": "SKILL", "apCost": 5, "apGain": 0, "damageMultiplier": 0.72, "hits": 4, "hitMs": [583, 634, 766, 808], "breakDamage": 40, "ignoreDefRatio": 0.0, "statusEffects": [], "info": "4 hits | shatters Moonmark: +60%, +40 Break, +1 AP", "icons": ["break", "energy"], "iconsWith": ["moonmark"], "anim": "s08", "motion": "stay", "impactMs": 925, "stayMs": 1400, "vfxId": "vfx_althea_s08", "warden": {"detonateMark": [0.6, 40, 1]}},
+    {"id": "sk_althea_renewal", "name": "Sanctum Renewal", "type": "SKILL", "apCost": 5, "apGain": 0, "damageMultiplier": 2.1, "hits": 1, "breakDamage": 30, "ignoreDefRatio": 0.0, "statusEffects": [], "info": "1 hit | Lifesteal | Astral Might 3 turns | renews Hexburn", "icons": ["lifesteal", "astral_might", "hexburn"], "anim": "s09", "motion": "stay", "impactMs": 675, "stayMs": 1300, "vfxId": "vfx_althea_s09", "warden": {"astralMight": [0.2, 3], "refreshHexburn": true}, "lifestealRatio": 0.1},
+    {"id": "sk_althea_judgement", "name": "Astral Judgment", "type": "SKILL", "apCost": 6, "apGain": 0, "damageMultiplier": 1.15, "hits": 3, "hitMs": [583, 707, 922], "breakDamage": 60, "ignoreDefRatio": 0.0, "statusEffects": [], "info": "3 hits | Fracture | up to 3 Moonwick: one more shard each", "icons": ["fracture"], "iconsWith": ["moonwick"], "anim": "s10", "motion": "stay", "impactMs": 1000, "stayMs": 1700, "vfxId": "vfx_althea_s10", "warden": {"spendMoonwick": [3, 0.14], "fracture": 3}},
+    {"id": "sk_althea_crucible", "name": "Eclipse Crucible", "type": "SKILL", "apCost": 7, "apGain": 0, "damageMultiplier": 0.66, "hits": 5, "hitMs": [417, 462, 596, 728, 931], "breakDamage": 45, "ignoreDefRatio": 0.0, "statusEffects": [], "info": "5 hits | 2 Hexburn | renews curses | Ward", "icons": ["hexburn", "enfeeble", "fracture", "ward"], "anim": "s11", "motion": "stay", "impactMs": 1085, "stayMs": 1800, "vfxId": "vfx_althea_s11", "warden": {"hexburn": 2, "renewCurses": 3, "ward": [0.04, 2]}},
+    {"id": "sk_althea_sovereign", "name": "Sovereign Crescent", "type": "SKILL", "apCost": 9, "apGain": 0, "damageMultiplier": 0.8, "hits": 6, "hitMs": [583, 639, 776, 822, 880, 1013], "breakDamage": 80, "ignoreDefRatio": 0.0, "statusEffects": [], "info": "6 hits | detonates Hexburn, Moonmark and all Moonwick | Moonmark: +40 Break | Ward | Astral Might", "icons": ["break", "ward", "astral_might"], "iconsWith": ["hexburn", "moonmark", "moonwick"], "anim": "s12", "motion": "stay", "impactMs": 1170, "stayMs": 2050, "vfxId": "vfx_althea_s12", "warden": {"spendMoonwick": [5, 0.06], "detonateHexburn": 0.1, "detonateMark": [0.35, 40, 0], "ward": [0.06, 2], "astralMight": [0.2, 2]}},
     {"id": "sk_althea_counter", "name": "Wick Counter", "type": "COUNTER", "apCost": 0, "apGain": 1, "damageMultiplier": 2.05, "breakDamage": 52, "ignoreDefRatio": 0.15, "statusEffects": [], "info": "Counter"},
-    {"id": "sk_althea_execute", "name": "Sanctum of the Waning Moon", "type": "EXECUTION", "apCost": 0, "apGain": 0, "damageMultiplier": 0.5, "hits": 7, "hitMs": [580, 702, 830, 945, 1055, 1170, 1500], "breakDamage": 0, "ignoreDefRatio": 0.3, "statusEffects": [], "execution": true, "info": "7 hits | Finisher | all Moonwick: more damage | heal and Ward", "anim": "ult", "motion": "stay", "impactMs": 1620, "stayMs": 2350, "vfxId": "vfx_althea_ult", "landedFx": "none", "warden": {"spendMoonwick": [5, 0.06], "heal": [0.03, 0.0, 0, 0.0], "ward": [0.05, 2]}},
+    {"id": "sk_althea_execute", "name": "Sanctum of the Waning Moon", "type": "EXECUTION", "apCost": 0, "apGain": 0, "damageMultiplier": 0.5, "hits": 7, "hitMs": [580, 702, 830, 945, 1055, 1170, 1500], "breakDamage": 0, "ignoreDefRatio": 0.3, "statusEffects": [], "execution": true, "info": "7 hits | Finisher | all Moonwick: more damage | heal and Ward", "icons": ["heal", "ward"], "iconsWith": ["moonwick"], "anim": "ult", "motion": "stay", "impactMs": 1620, "stayMs": 2350, "vfxId": "vfx_althea_ult", "landedFx": "none", "warden": {"spendMoonwick": [5, 0.06], "heal": [0.03, 0.0, 0, 0.0], "ward": [0.05, 2]}},
     {
       "id": "sk_aldric_basic",
       "name": "Iron Cut",
@@ -495,7 +513,8 @@
       "ignoreDefRatio": 0.3,
       "statusEffects": [],
       "execution": true,
-      "info": "4 hits | Finisher",
+      "info": "4 hits | Finisher | Armor Break until your next turn ends | Shield 15%",
+      "icons": ["armor_break", "shield"],
       "hits": 4, "hitMs": [960, 1240, 1620, 2550],
       "anim": "skill_ultimate",
       "motion": "march", "landedFx": "none", "push": [[0.0, 0], [0.955, 0], [0.975, 40], [1.02, 70], [1.1, 80], [1.235, 74], [1.26, 92], [1.32, 98], [1.6, 88], [1.66, 98], [1.8, 98], [2.5, 88], [2.58, 74], [2.92, 74], [3.1, 96], [3.22, 96], [3.42, 0]], "sink": [[0.0, 0], [0.96, 0], [0.99, -20], [1.04, 0], [1.24, 0], [1.27, -26], [1.33, 0], [1.605, 0], [1.63, -80], [1.69, -142], [1.76, -150], [1.84, -112], [1.88, -170], [1.95, -236], [2.05, -262], [2.2, -252], [2.34, -262], [2.48, -258], [2.52, -150], [2.55, 44], [2.59, 58], [2.68, 42], [2.88, 40], [2.92, -70], [2.98, -128], [3.05, -146], [3.12, -112], [3.185, 34], [3.23, 20], [3.29, 0], [3.42, 0]], "march": [[0.0, 0.0], [0.0167, 0.0], [0.0333, 0.0], [0.05, 0.0], [0.0667, 0.0], [0.0833, 0.0], [0.1, 0.0], [0.1167, 0.0], [0.1333, 0.0], [0.15, 0.0], [0.1667, 0.0], [0.1833, 0.0], [0.2, 0.0], [0.2167, 0.0], [0.2333, 0.0], [0.25, 0.0], [0.2667, 0.0], [0.2833, 0.0], [0.3, 0.0], [0.3167, 0.0], [0.3333, 0.0], [0.35, 0.0], [0.3667, 0.0], [0.3833, 0.0], [0.4, 0.0], [0.4167, 0.0], [0.4333, 0.0], [0.45, 0.0], [0.4667, 0.0], [0.4833, 0.0], [0.5, 0.0], [0.5167, 0.0], [0.5333, 0.0], [0.55, 0.0], [0.5667, 0.0], [0.5833, 0.0], [0.6, 0.0], [0.6167, 0.0], [0.6333, 0.0033], [0.65, 0.0283], [0.6667, 0.0533], [0.6833, 0.0992], [0.7, 0.1702], [0.7167, 0.2444], [0.7333, 0.3187], [0.75, 0.3971], [0.7667, 0.476], [0.7833, 0.5583], [0.8, 0.6406], [0.8167, 0.7146], [0.8333, 0.7763], [0.85, 0.8379], [0.8667, 0.8995], [0.8833, 0.9365], [0.9, 0.9633], [0.9167, 1.0012], [0.9333, 1.0409], [0.95, 1.0732], [0.9667, 1.0896], [0.9833, 1.1282], [1.0, 1.1799], [1.0167, 1.2119], [1.0333, 1.2194], [1.05, 1.2337], [1.0667, 1.2249], [1.0833, 1.1905], [1.1, 1.1377], [1.1167, 1.0873], [1.1333, 1.0397], [1.15, 1.0064], [1.1667, 1.0], [1.1833, 1.0], [1.2, 1.0], [1.2167, 1.0], [1.2333, 1.0], [1.25, 1.0], [1.2667, 1.0], [1.2833, 1.0], [1.3, 1.0], [1.3167, 1.0], [1.3333, 1.0], [1.35, 1.0], [1.3667, 1.0], [1.3833, 1.0], [1.4, 1.0], [1.4167, 1.0], [1.4333, 0.99], [1.45, 0.9876], [1.4667, 0.9913], [1.4833, 0.9987], [1.5, 1.0], [1.5167, 1.0], [1.5333, 1.0], [1.55, 1.0], [1.5667, 1.0], [1.5833, 1.0], [1.6, 1.0], [1.6167, 1.0], [1.6333, 1.0], [1.65, 1.0], [1.6667, 1.0], [1.6833, 1.0], [1.7, 1.0], [1.7167, 1.0], [1.7333, 1.0], [1.75, 1.0], [1.7667, 1.0], [1.7833, 1.0], [1.8, 1.0], [1.8167, 1.0], [1.8333, 1.0], [1.85, 1.0], [1.8667, 1.0], [1.8833, 1.0], [1.9, 1.0], [1.9167, 1.0], [1.9333, 1.0], [1.95, 1.0], [1.9667, 1.0], [1.9833, 1.0], [2.0, 1.0], [2.0167, 1.0], [2.0333, 1.0], [2.05, 1.0], [2.0667, 1.0], [2.0833, 1.0], [2.1, 1.0], [2.1167, 1.0], [2.1333, 1.0], [2.15, 1.0], [2.1667, 1.0], [2.1833, 1.0], [2.2, 1.0], [2.2167, 1.0], [2.2333, 1.0], [2.25, 1.0], [2.2667, 1.0], [2.2833, 1.0002], [2.3, 1.0078], [2.3167, 1.024], [2.3333, 1.0458], [2.35, 1.073], [2.3667, 1.105], [2.3833, 1.1379], [2.4, 1.1677], [2.4167, 1.189], [2.4333, 1.2013], [2.45, 1.213], [2.4667, 1.2239], [2.4833, 1.2337], [2.5, 1.2415], [2.5167, 1.2478], [2.5333, 1.2535], [2.55, 1.2557], [2.5667, 1.2557], [2.5833, 1.2557], [2.6, 1.2557], [2.6167, 1.2557], [2.6333, 1.2557], [2.65, 1.2557], [2.6667, 1.2557], [2.6833, 1.2557], [2.7, 1.2557], [2.7167, 1.2557], [2.7333, 1.2557], [2.75, 1.2557], [2.7667, 1.2557], [2.7833, 1.2557], [2.8, 1.2557], [2.8167, 1.2557], [2.8333, 1.2557], [2.85, 1.2557], [2.8667, 1.2557], [2.8833, 1.2557], [2.9, 1.2557], [2.9167, 1.2557], [2.9333, 1.2557], [2.95, 1.2557], [2.9667, 1.2565], [2.9833, 1.2589], [3.0, 1.2628], [3.0167, 1.2633], [3.0333, 1.2568], [3.05, 1.2441], [3.0667, 1.2264], [3.0833, 1.2047], [3.1, 1.18], [3.1167, 1.1534], [3.1333, 1.0911], [3.15, 1.0231], [3.1667, 0.9149], [3.1833, 0.8034], [3.2, 0.6931], [3.2167, 0.581], [3.2333, 0.4742], [3.25, 0.3778], [3.2667, 0.2901], [3.2833, 0.2063], [3.3, 0.1226], [3.3167, 0.0575], [3.3333, 0.022], [3.35, 0.0], [3.3667, 0.0], [3.3833, 0.0], [3.4, 0.0], [3.4167, 0.0], [3.4333, 0.0], [3.45, 0.0], [3.4667, 0.0]], "impactMs": 2550,
@@ -529,7 +548,8 @@
       "bastion": {
         "armorBreak": 2
       },
-      "info": "1 hit | Armor Break until your next turn ends"
+      "info": "1 hit | Armor Break until your next turn ends",
+      "icons": ["armor_break"]
     },
     {
       "id": "sk_aldric_pierce",
@@ -550,7 +570,9 @@
         "bleed": 2,
         "bleedIfArmorBreak": 1
       },
-      "info": "2 hits | Bleed 2 (3 if Armor Break)"
+      "info": "2 hits | Bleed 2 (3 if Armor Break)",
+      "icons": ["bleed"],
+      "iconsWith": ["armor_break"]
     },
     {
       "id": "sk_aldric_shieldslam",
@@ -572,7 +594,9 @@
         "refreshBleed": true,
         "breakIfBleed": 10
       },
-      "info": "2 hits | Weak 2 turns | refreshes Bleed"
+      "info": "2 hits | Weak 2 turns | refreshes Bleed: +10 Break",
+      "icons": ["weaken", "break"],
+      "iconsWith": ["bleed"]
     },
     {
       "id": "sk_aldric_ram",
@@ -593,7 +617,9 @@
         "apOnHit": 1,
         "apIfDebuffed": 2
       },
-      "info": "1 hit | +1 AP (+2 if Armor Break / Weak)"
+      "info": "1 hit | +1 AP (+2 if Armor Break / Weak)",
+      "icons": ["energy"],
+      "iconsWith": ["armor_break", "weaken"]
     },
     {
       "id": "sk_aldric_combo",
@@ -613,7 +639,9 @@
         "breakIfWeak": 12,
         "apIfWeak": 1
       },
-      "info": "3 hits | Weak: +12 Break, +1 AP"
+      "info": "3 hits | Weak: +12 Break, +1 AP",
+      "icons": ["break", "energy"],
+      "iconsWith": ["weaken"]
     },
     {
       "id": "sk_aldric_quake",
@@ -637,7 +665,8 @@
         ],
         "apOnBreak": 1
       },
-      "info": "2 hits | 2+ debuffs: +25% Break | on Break: +1 AP"
+      "info": "2 hits | 2+ debuffs: +25% Break | on Break: +1 AP",
+      "icons": ["break", "energy"]
     },
     {
       "id": "sk_aldric_bulwark",
@@ -662,7 +691,8 @@
           1
         ]
       },
-      "info": "1 hit | Shield 30% (until your next turn) | Atk Up 20%"
+      "info": "1 hit | Shield 30% (until your next turn) | Atk Up 20%",
+      "icons": ["shield", "atk_up"]
     },
     {
       "id": "sk_aldric_ironwall",
@@ -684,7 +714,8 @@
         "shieldPct": 0.15,
         "shieldTurns": 2
       },
-      "info": "1 hit | Counter 2 turns | Shield 15%"
+      "info": "1 hit | Counter 2 turns | Shield 15%",
+      "icons": ["counter", "shield"]
     },
     {
       "id": "sk_aldric_warcry",
@@ -708,7 +739,9 @@
         "apPerDefBuff": 2,
         "weakIfShield": 1
       },
-      "info": "2 hits | Atk Up 30% (2 turns) | +1 AP per Shield / Counter"
+      "info": "2 hits | Atk Up 30% (2 turns) | +1 AP per Shield / Counter | with a Shield: Weak 1 turn",
+      "icons": ["atk_up", "weaken", "energy"],
+      "iconsWith": ["shield", "counter"]
     },
     {
       "id": "sk_aldric_collapse",
@@ -728,7 +761,9 @@
         "dmgIfArmorBreak": 0.35,
         "detonateBleed": 1
       },
-      "info": "2 hits | Armor Break: +35% | detonates 1 Bleed"
+      "info": "2 hits | Armor Break: +35% | detonates 1 Bleed",
+      "icons": [],
+      "iconsWith": ["armor_break", "bleed"]
     },
     {
       "id": "sk_aldric_triple",
@@ -748,7 +783,9 @@
         "atkUpMult": 1.5,
         "shieldToDamage": 0.15
       },
-      "info": "3 hits | Atk Up x1.5 | Shield becomes damage"
+      "info": "3 hits | Atk Up x1.5 | Shield becomes damage",
+      "icons": [],
+      "iconsWith": ["atk_up", "shield"]
     },
     {
       "id": "sk_aldric_heaven",
@@ -770,7 +807,9 @@
         "breakIfWeak": 20,
         "dmgIfAtkUp": 0.2
       },
-      "info": "3 hits | resonates with Armor Break, Bleed, Weak, Atk Up"
+      "info": "3 hits | resonates with Armor Break, Bleed, Weak, Atk Up | Weak: +20 Break",
+      "icons": ["break"],
+      "iconsWith": ["armor_break", "bleed", "weaken", "atk_up"]
     },
     {
       "id": "sk_valeria_basic",
@@ -803,6 +842,7 @@
       "ignoreDefRatio": 0.0,
       "statusEffects": [],
       "info": "1 hit | Crimson Mark +1",
+      "icons": ["crimson_mark"],
       "anim": "crimson_nib",
       "motion": "march",
       "impactMs": 405,
@@ -826,6 +866,7 @@
       "ignoreDefRatio": 0.0,
       "statusEffects": [],
       "info": "1 hit | after a Parry: Break x2 | after a Parry: Crimson Mark +1",
+      "icons": ["crimson_mark", "break"],
       "anim": "riposte_cut",
       "motion": "march",
       "impactMs": 535,
@@ -850,6 +891,8 @@
       "ignoreDefRatio": 0.0,
       "statusEffects": [],
       "info": "1 hit | 2+ Crimson Marks: +15% Break",
+      "icons": ["break"],
+      "iconsWith": ["crimson_mark"],
       "anim": "scarlet_wave",
       "motion": "march",
       "impactMs": 688,
@@ -873,6 +916,7 @@
       "ignoreDefRatio": 0.0,
       "statusEffects": [],
       "info": "2 hits | Crimson Mark +1 | Weak 1 turn",
+      "icons": ["crimson_mark", "weaken"],
       "anim": "tendon_slice",
       "motion": "march",
       "impactMs": 665,
@@ -897,6 +941,8 @@
       "ignoreDefRatio": 0.0,
       "statusEffects": [],
       "info": "2 hits | +1 AP if the enemy has a Crimson Mark",
+      "icons": ["energy"],
+      "iconsWith": ["crimson_mark"],
       "anim": "twin_fang",
       "motion": "march",
       "impactMs": 760,
@@ -922,6 +968,7 @@
       "ignoreDefRatio": 0.0,
       "statusEffects": [],
       "info": "2 hits | huge Break",
+      "icons": ["break"],
       "anim": "iron_breaker",
       "motion": "march",
       "impactMs": 805,
@@ -942,6 +989,7 @@
       "ignoreDefRatio": 0.0,
       "statusEffects": [],
       "info": "3 hits | Crimson Mark +2",
+      "icons": ["crimson_mark"],
       "anim": "bleeding_barrage",
       "motion": "march",
       "impactMs": 1110,
@@ -966,6 +1014,8 @@
       "ignoreDefRatio": 0.0,
       "statusEffects": [],
       "info": "1 hit | spends 1 Crimson Mark: ignores armor, more Break",
+      "icons": ["pierce", "break"],
+      "iconsWith": ["crimson_mark"],
       "anim": "crimson_lance",
       "motion": "march",
       "impactMs": 880,
@@ -990,6 +1040,8 @@
       "ignoreDefRatio": 0.0,
       "statusEffects": [],
       "info": "2 hits | spends up to 3 Crimson Marks: more damage, heals",
+      "icons": ["heal"],
+      "iconsWith": ["crimson_mark"],
       "anim": "blood_harvest",
       "motion": "march",
       "impactMs": 1150,
@@ -1014,6 +1066,8 @@
       "ignoreDefRatio": 0.0,
       "statusEffects": [],
       "info": "1 hit | 3+ Crimson Marks: +60 Break",
+      "icons": ["break"],
+      "iconsWith": ["crimson_mark"],
       "anim": "guillotine_edge",
       "motion": "march",
       "impactMs": 980,
@@ -1037,6 +1091,8 @@
       "ignoreDefRatio": 0.0,
       "statusEffects": [],
       "info": "4 hits | +5% damage per Crimson Mark",
+      "icons": [],
+      "iconsWith": ["crimson_mark"],
       "anim": "scarlet_storm",
       "motion": "march",
       "impactMs": 1450,
@@ -1060,6 +1116,8 @@
       "ignoreDefRatio": 0.0,
       "statusEffects": [],
       "info": "6 hits | spends all Crimson Marks: damage and Break",
+      "icons": ["break"],
+      "iconsWith": ["crimson_mark"],
       "anim": "veyrs_judgment",
       "motion": "march",
       "impactMs": 1330,
@@ -1086,6 +1144,8 @@
       "statusEffects": [],
       "execution": true,
       "info": "5 hits | Finisher | spends all Crimson Marks",
+      "icons": [],
+      "iconsWith": ["crimson_mark"],
       "anim": "sovereign_execution",
       "motion": "march",
       "impactMs": 3880,
@@ -1123,6 +1183,7 @@
       "ignoreDefRatio": 0.0,
       "statusEffects": [],
       "info": "Corrupted form to the end of the run | HP drops to 50% and cannot be healed above it | +35% damage | each attack heals 1.5% HP; each 1% above 50% HP: 2% more damage, at most 50% | takes 50% more damage",
+      "icons": ["corrupted", "atk_up", "heal"],
       "anim": "ashen_awakening",
       "motion": "stay",
       "impactMs": 340,

@@ -18,7 +18,6 @@ func _init() -> void:
 	_pic.texture_filter = UiKit.ICON_FILTER
 	setup(_pic, Color("ffb45a"), true)
 	value_label.size_flags_horizontal = Control.SIZE_FILL
-	value_label.clip_text = false
 	clock = Label.new()
 	clock.name = "NextTorch"
 	clock.size_flags_horizontal = Control.SIZE_EXPAND_FILL

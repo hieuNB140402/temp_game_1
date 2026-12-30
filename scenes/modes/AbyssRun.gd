@@ -70,7 +70,7 @@ static func beyond_mult(f: int) -> float:
 
 ## The enemy of a Boss floor (the bosses take turns).
 static func boss_enemy(f: int) -> String:
-	var pool: Array = (cfg().get("pools", {}) as Dictionary).get("BOSS", []) as Array
+	var pool: Array = ModeCatalog.bosses("ABYSS", (cfg().get("pools", {}) as Dictionary).get("BOSS", []) as Array)
 	return str(pool[(floori(float(f) / float(maxi(1, int(cfg().get("bossEvery", 10))))) - 1) % pool.size()]) if not pool.is_empty() else ""
 
 
@@ -80,7 +80,7 @@ static func scales(f: int, role: String, eid: String = "") -> Dictionary:
 	var s: Dictionary = cfg().get("scale", {}) as Dictionary
 	var e: String = eid if not eid.is_empty() else (boss_enemy(f) if role == "BOSS" else "")
 	var m: float = float(s.get("scaleMult", 1.0)) * float((s.get("roleMult", {}) as Dictionary).get(role, 1.0)) * beyond_mult(f)
-	return ModeScale.times(ModeScale.node_at(role, e, ref_index(f)), m)
+	return ModeCatalog.guest_scales("ABYSS", e, ModeScale.times(ModeScale.node_at(role, e, ref_index(f)), m))
 
 
 ## The enemy's stat scale on floor `f` (the geometric mean of its HP and attack scales: what a screen may print).

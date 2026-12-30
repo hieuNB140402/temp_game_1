@@ -23,6 +23,7 @@ func _initialize() -> void:
 		numbers("," if lang == "vi" else ".")
 	Loc.set_language("en")
 	chips()
+	await room()
 	var files: Array[String] = []
 	_walk("res://scenes", files); _walk("res://autoload", files)
 	chk("the code is there to read (%d files)" % files.size(), files.size() > 300)
@@ -44,6 +45,35 @@ func numbers(dot: String) -> void:
 
 func _worth(txt: String, dot: String) -> int:
 	return roundi(txt.trim_suffix("K").replace(dot, ".").to_float() * (1000.0 if txt.ends_with("K") else 1.0))
+
+
+## The widest numbers in the top bar at 1080, the Torch clock running: each has its room, the bar keeps inside the screen.
+func room() -> void:
+	var sm: Node = root.get_node("SaveManager")
+	var data: Dictionary = sm.get("data") as Dictionary
+	var kept: Dictionary = data.duplicate(true)
+	(((data["progression"] as Dictionary)["clearedStages"]) as Dictionary)["1:4"] = true
+	(data["progression"] as Dictionary)["highestStage"] = 6
+	data["torches"] = {"left": 3, "part": 1, "seen": int(sm.call("get_now_unix")), "day": "", "ads": 0, "owed": false}
+	var host := Control.new()
+	host.size = Vector2(1080.0, 1920.0)
+	root.add_child(host)
+	var bar := HomeTopBar.new()
+	host.add_child(bar)
+	bar.offset_left = 0.0; bar.offset_right = 0.0
+	for lang: String in ["en", "vi"]:
+		Loc.set_language(lang)
+		bar.set_currencies({"gold": 88888888, "gems": 888888888, "hellEmber": 88888})
+		for i: int in 4: await process_frame
+		chk("%s: the Torches and their clock are there" % lang, bar.torch_chip.visible and not bar.torch_chip.clock.text.is_empty())
+		for c: CurrencyChip in [bar.gold_chip, bar.gems_chip, bar.ember_chip, bar.torch_chip]:
+			var l: Label = c.value_label
+			var w: float = l.get_theme_font("font").get_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, l.get_theme_font_size("font_size")).x
+			chk("%s: %s has its room (%d in %d)" % [lang, l.text, w, l.size.x], w <= l.size.x + 0.5)
+		chk("%s: the bar ends inside the screen (%d)" % [lang, bar.settings_btn.get_global_rect().end.x], bar.settings_btn.get_global_rect().end.x <= 1080.0 - 20.0)
+	Loc.set_language("en")
+	host.queue_free()
+	sm.set("data", kept)
 
 
 func chips() -> void:

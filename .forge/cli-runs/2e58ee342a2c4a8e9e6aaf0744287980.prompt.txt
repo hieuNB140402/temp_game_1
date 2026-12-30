@@ -1,0 +1,10 @@
+Create a 1024x1024 square mobile game app icon / logo illustration (STRICTLY NO TEXT, NO LETTERS, NO WATERMARK) for the dark fantasy duel RPG "Sunless Duel".
+
+Match the exact character helmet and dark fantasy painted art style of the attached reference image (hero_aldric_veyr.png):
+- Centerpiece: Close-up front-facing emblem of Aldric Veyr's battle-worn dark iron knight helmet with curved tarnished-bronze horns and bronze T-shaped visor trim, faint glowing ember-white light deep inside the dark T-visor slit.
+- Behind the helmet: A dramatic BLACK SOLAR ECLIPSE (Dead Sun) halo accompanied by a ring of ancient iron blades radiating outward like dark sunrays.
+- Dual-tone rim lighting: fiery molten amber-gold and crimson parry sparks illuminating the left half of the helmet and eclipse corona; cold void-violet moonlight and drifting ash illuminating the right half.
+- Below the chin of the helm: two crossed dark-steel sword blades clashing in a bright golden parry spark.
+- Full-bleed deep obsidian-black atmospheric vignette background extending all the way to all 4 square corners (NO white border, NO pre-rounded app icon frame).
+- Keep the helmet, horns, and eclipse blade-halo safely inside the central 78% of the canvas so Google Play's rounded/circular icon mask never clips any horn or blade tip.
+- Strictly NO text anywhere in the image.

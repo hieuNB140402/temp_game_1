@@ -7,24 +7,24 @@ extends Polygon2D
 const DIR: String = "res://assets/sprites/cutin/%s.png"
 ## What of a picture stands in the middle of the face.
 const FACE: Dictionary = {
-	"hero_aldric_veyr": Vector2(720, 224),
+	"hero_aldric_veyr": Vector2(720, 190),
 	"hero_hellfire_samurai": Vector2(720, 270),
-	"hero_althea_cineris": Vector2(643, 151),
-	"hero_valeria_veyr": Vector2(720, 270),
+	"hero_althea_cineris": Vector2(720, 212),
+	"hero_valeria_veyr": Vector2(720, 255),
 	"hero_valeria_veyr_dark": Vector2(720, 270),
 }
 ## His two eyes in the picture.
 const EYES: Dictionary = {
-	"hero_aldric_veyr": [Vector2(693, 204), Vector2(751, 222)],
-	"hero_hellfire_samurai": [Vector2(691, 249), Vector2(758, 266)],
-	"hero_althea_cineris": [Vector2(625, 137), Vector2(661, 155)],
-	"hero_valeria_veyr": [Vector2(689, 253), Vector2(756, 260)],
-	"hero_valeria_veyr_dark": [Vector2(689, 256), Vector2(755, 261)],
+	"hero_aldric_veyr": [Vector2(692, 170), Vector2(750, 189)],
+	"hero_hellfire_samurai": [Vector2(689, 249), Vector2(759, 266)],
+	"hero_althea_cineris": [Vector2(695, 191), Vector2(748, 213)],
+	"hero_valeria_veyr": [Vector2(689, 236), Vector2(754, 246)],
+	"hero_valeria_veyr_dark": [Vector2(683, 254), Vector2(760, 270)],
 }
 ## Units a pixel of the picture takes, what the cut is torn out of (`kind` of the shader), how far the blade is bent, the light of its edge, what flies off it.
 const LOOK: Dictionary = {
-	"hero_aldric_veyr": [1.42, 0, 30.0, "b9a3d6", "7d6a93"], "hero_hellfire_samurai": [1.72, 1, 34.0, "e8501f", "f08a34"], "hero_althea_cineris": [2.2, 2, 74.0, "c3aef5", "dcd6f4"],
-	"hero_valeria_veyr": [1.72, 3, 26.0, "cdb79a", "8f8782"], "hero_valeria_veyr_dark": [1.72, 4, 26.0, "e0263a", "7a1420"],
+	"hero_aldric_veyr": [1.42, 0, 30.0, "b9a3d6", "7d6a93"], "hero_hellfire_samurai": [1.72, 1, 34.0, "e8501f", "f08a34"], "hero_althea_cineris": [1.5, 2, 74.0, "c3aef5", "dcd6f4"],
+	"hero_valeria_veyr": [1.72, 3, 26.0, "cdb79a", "8f8782"], "hero_valeria_veyr_dark": [1.47, 4, 26.0, "e0263a", "7a1420"],
 }
 const TILT: float = -0.24        # it rises to the right
 const HALF: float = 122.0        # its half width at the eyes on a screen of 1080

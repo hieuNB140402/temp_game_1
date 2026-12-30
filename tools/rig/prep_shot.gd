@@ -15,6 +15,14 @@ func snap(n: int, shot_name: String) -> void:
 	root.get_texture().get_image().save_png("%s/%02d_%s.png" % [out, n, shot_name])
 
 
+## GUEST=1: 5-5 is cleared too, so Syzareth is among the bosses (ModeCatalog.guest).
+func rich_save(opts: Dictionary = {}) -> void:
+	super(opts)
+	if not OS.has_environment("GUEST"): return
+	for ch: int in [4, 5]:
+		for st: int in range(1, 6): sm.data["progression"]["clearedStages"]["%d:%d" % [ch, st]] = true
+
+
 func _open(kind: String, opener: Callable) -> Node:
 	opener.call()
 	await _wait(16)
